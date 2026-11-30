@@ -72,6 +72,7 @@ public final class AgvnLightDoctor {
         if (!error.isEmpty()) {
             ev.scriptError = true;
             ev.params.put("error", error);
+            ev.lines.addAll(java.util.Arrays.asList(error.split("\\r?\\n"))); // a file it lacks: "corrupt-files"
         }
         if (exit != null) {
             ev.killedReason = exit.reason;

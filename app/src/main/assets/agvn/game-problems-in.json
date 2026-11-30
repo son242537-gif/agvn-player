@@ -1,5 +1,13 @@
 {
   "problems": {
+    "corrupt-files": {
+      "title": "Game yang diunduh rusak: ada file yang hilang atau rusak",
+      "cause": "Game berhenti karena salah satu filenya hilang atau rusak. Masalahnya ada pada file game yang diunduh (unduhan belum selesai, atau ekstrak terputus), bukan pada aplikasi atau ponsel Anda. Cara memperbaiki: hapus folder game dan file arsip lama, lalu unduh ulang dengan Cốc Cốc atau ADM (Advanced Download Manager). Selama mengunduh, jangan berpindah-pindah tab atau aplikasi lain, dan biarkan layar tetap menyala agar unduhan tidak terputus. Setelah selesai, ekstrak lalu tambahkan game lagi."
+    },
+    "corrupt-files-wine": {
+      "title": "Game yang diunduh rusak: ada file yang hilang atau rusak",
+      "cause": "Game berhenti karena salah satu filenya hilang atau rusak. Masalahnya ada pada file game yang diunduh (unduhan belum selesai, atau ekstrak terputus), bukan pada aplikasi atau ponsel Anda. Cara memperbaiki: hapus folder game dan file arsip lama, lalu unduh ulang dengan Cốc Cốc atau ADM (Advanced Download Manager). Selama mengunduh, jangan berpindah-pindah tab atau aplikasi lain, dan biarkan layar tetap menyala agar unduhan tidak terputus. Setelah selesai, ekstrak lalu tambahkan game lagi."
+    },
     "light-script-error": {
       "title": "Game error saat Mode Ringan",
       "cause": "Game melaporkan error: {error}. Jika game berhenti atau berjalan tidak benar, versi Windows game biasanya bisa berjalan."
@@ -147,10 +155,6 @@
     "memory": {
       "title": "Game kehabisan RAM",
       "cause": "Game butuh RAM lebih banyak daripada yang masih kosong di ponsel Anda. Mulai pembukaan berikutnya, aplikasi otomatis memakai tingkat hemat RAM tertinggi yang dimiliki game ini."
-    },
-    "corrupt-files": {
-      "title": "File game rusak",
-      "cause": "Salah satu file game rusak atau belum selesai disalin. Salin ulang folder game dari versi aslinya."
     },
     "file-not-found": {
       "title": "File game tidak ditemukan",

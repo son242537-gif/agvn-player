@@ -488,6 +488,7 @@
     <string name="agvn_unpack_err_write">Tidak bisa menulis ke Penyimpanan internal/AGVN (%1$s). Periksa izin penyimpanan dan ruang kosong, lalu coba lagi.</string>
     <string name="agvn_unpack_err_damaged_file">File arsip rusak pada file \"%1$s\", biasanya karena unduhan belum lengkap. Kata sandinya tidak salah. Unduh ulang file arsip, lalu coba lagi.</string>
     <string name="agvn_unpack_err_damaged">File arsip rusak atau unduhan belum selesai. Unduh ulang, lalu coba lagi.</string>
+    <string name="agvn_redownload">Hapus file arsip lama, lalu unduh ulang dengan Cốc Cốc atau ADM. Selama mengunduh, jangan berpindah-pindah tab atau aplikasi lain, dan biarkan layar tetap menyala agar unduhan tidak terputus.</string>
     <string name="agvn_unpack_done">Sudah diekstrak ke %1$s</string>
     <string name="agvn_unpack_done_many">Sudah diekstrak ke %1$s. Ketuk game di daftar untuk menambahkannya.</string>
     <string name="agvn_unpack_no_game_title">Tidak ada game di file arsip</string>

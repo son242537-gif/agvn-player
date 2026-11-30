@@ -475,6 +475,7 @@
     <string name="agvn_unpack_err_write">Hindi makasulat sa Internal storage/AGVN (%1$s). Tingnan ang pahintulot sa storage at bakanteng espasyo, saka subukan ulit.</string>
     <string name="agvn_unpack_err_damaged_file">Sira ang archive sa file na \"%1$s\", kadalasan dahil hindi kumpleto ang download. Hindi mali ang password. I-download ulit ang archive, saka subukan ulit.</string>
     <string name="agvn_unpack_err_damaged">Sira ang archive o hindi natapos ang download. I-download ulit, saka subukan ulit.</string>
+    <string name="agvn_redownload">Burahin ang lumang archive at i-download ulit gamit ang Cốc Cốc o ADM. Habang nagda-download, huwag magpalipat-lipat ng tab o app, at panatilihing bukas ang screen para hindi maputol ang download.</string>
     <string name="agvn_unpack_done">Na-extract sa %1$s</string>
     <string name="agvn_unpack_done_many">Na-extract sa %1$s. I-tap ang game sa listahan para idagdag.</string>
     <string name="agvn_unpack_no_game_title">Walang nakitang game sa archive</string>

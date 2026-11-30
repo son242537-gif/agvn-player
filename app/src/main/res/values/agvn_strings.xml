@@ -488,6 +488,7 @@
     <string name="agvn_unpack_err_write">Không ghi được vào Bộ nhớ trong/AGVN (%1$s). Kiểm tra quyền truy cập bộ nhớ và chỗ trống rồi thử lại.</string>
     <string name="agvn_unpack_err_damaged_file">Tệp nén bị hỏng ở file \"%1$s\", thường do tải về chưa trọn vẹn. Mật khẩu không sai. Hãy tải lại tệp nén rồi thử lại.</string>
     <string name="agvn_unpack_err_damaged">Tệp nén bị hỏng hoặc tải về chưa xong. Hãy tải lại rồi thử lại.</string>
+    <string name="agvn_redownload">Xóa tệp nén cũ rồi tải lại bằng Cốc Cốc hoặc ADM. Trong lúc tải, đừng chuyển qua lại giữa các tab hay ứng dụng khác, và giữ màn hình luôn sáng để tải không bị ngắt.</string>
     <string name="agvn_unpack_done">Đã giải nén vào %1$s</string>
     <string name="agvn_unpack_done_many">Đã giải nén vào %1$s. Chạm vào game trong danh sách để thêm.</string>
     <string name="agvn_unpack_no_game_title">Không thấy game trong tệp nén</string>

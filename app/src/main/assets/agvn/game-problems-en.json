@@ -1,5 +1,13 @@
 {
   "problems": {
+    "corrupt-files": {
+      "title": "The downloaded game is broken: files missing or damaged",
+      "cause": "The game stopped because one of its files is missing or damaged. The problem is in the game files you downloaded (the download didn't finish, or unpacking was cut off), not in the app or your phone. To fix it: delete the old game folder and archive, then download again with Cốc Cốc or ADM (Advanced Download Manager). While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off. When it's done, unpack it and add the game again."
+    },
+    "corrupt-files-wine": {
+      "title": "The downloaded game is broken: files missing or damaged",
+      "cause": "The game stopped because one of its files is missing or damaged. The problem is in the game files you downloaded (the download didn't finish, or unpacking was cut off), not in the app or your phone. To fix it: delete the old game folder and archive, then download again with Cốc Cốc or ADM (Advanced Download Manager). While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off. When it's done, unpack it and add the game again."
+    },
     "light-script-error": {
       "title": "The game reports an error in Lite Run",
       "cause": "The game reports an error: {error}. If the game stops or misbehaves, its Windows version usually works."
@@ -147,10 +155,6 @@
     "memory": {
       "title": "The game ran out of RAM",
       "cause": "The game needs more RAM than your phone has free. From the next start, the app uses this game's highest RAM saving level."
-    },
-    "corrupt-files": {
-      "title": "The game's files are broken",
-      "cause": "One of the game's files is broken or wasn't fully copied. Copy the game folder again from the original."
     },
     "file-not-found": {
       "title": "The game's files can't be found",

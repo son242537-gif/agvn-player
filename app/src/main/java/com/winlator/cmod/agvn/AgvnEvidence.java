@@ -102,6 +102,7 @@ final class AgvnEvidence {
             case "low-ram": return lowRamFreeMb >= 0;
             case "ram-saved": return ramSaved;
             case "light": return !runner.isEmpty();
+            case "windows": return runner.isEmpty(); // the game ran in Wine, whose files are found in any case
             case "script-error": return scriptError;
             case "page-crash": return pageCrash;
             case "frozen": return frozen;

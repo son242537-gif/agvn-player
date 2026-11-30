@@ -1,5 +1,13 @@
 {
   "problems": {
+    "corrupt-files": {
+      "title": "Sira ang na-download na game: may file na kulang o sira",
+      "cause": "Huminto ang game dahil may file nito na nawawala o sira. Nasa mga file ng game na na-download ang problema (hindi natapos ang download, o naputol ang pag-extract), hindi sa app o sa phone mo. Paano ayusin: burahin ang lumang folder ng game at ang archive, saka i-download ulit gamit ang Cốc Cốc o ADM (Advanced Download Manager). Habang nagda-download, huwag magpalipat-lipat ng tab o app, at panatilihing bukas ang screen para hindi maputol ang download. Pagkatapos, i-extract ito at idagdag ulit ang game."
+    },
+    "corrupt-files-wine": {
+      "title": "Sira ang na-download na game: may file na kulang o sira",
+      "cause": "Huminto ang game dahil may file nito na nawawala o sira. Nasa mga file ng game na na-download ang problema (hindi natapos ang download, o naputol ang pag-extract), hindi sa app o sa phone mo. Paano ayusin: burahin ang lumang folder ng game at ang archive, saka i-download ulit gamit ang Cốc Cốc o ADM (Advanced Download Manager). Habang nagda-download, huwag magpalipat-lipat ng tab o app, at panatilihing bukas ang screen para hindi maputol ang download. Pagkatapos, i-extract ito at idagdag ulit ang game."
+    },
     "light-script-error": {
       "title": "May error ang game sa Magaang Takbo",
       "cause": "May error ang game: {error}. Kung huminto o mali ang takbo ng game, kadalasang gumagana ang Windows na bersyon nito."
@@ -147,10 +155,6 @@
     "memory": {
       "title": "Naubusan ng RAM ang game",
       "cause": "Mas maraming RAM ang kailangan ng game kaysa sa bakante sa phone mo. Simula sa susunod na pagbukas, kusang gagamitin ng app ang pinakatipid sa RAM na antas na mayroon ang game na ito."
-    },
-    "corrupt-files": {
-      "title": "Sira ang file ng game",
-      "cause": "May file ng game na sira o hindi natapos makopya. Kopyahin ulit ang folder ng game mula sa orihinal."
     },
     "file-not-found": {
       "title": "Hindi makita ang file ng game",

@@ -38,7 +38,7 @@ public class AgvnDoctorTest {
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",
             "closed-on-start", "froze", "chromium", "helper-exe", "media-new", "gpu-room",
-            "swapchain-last", "dotnet-crash", "movie-end"));
+            "swapchain-last", "dotnet-crash", "movie-end", "windows"));
     static AgvnProblemCatalog catalog;
 
     @BeforeClass
@@ -787,5 +787,56 @@ public class AgvnDoctorTest {
         assertEquals("crash", AgvnDoctor.asChanged("crash", true));
         assertTrue(AgvnDoctor.refusedScreen(AgvnDoctor.asChanged("no-start", true), true, keys, "640x360", "854x480"));
         assertFalse(AgvnDoctor.refusedScreen(AgvnDoctor.asChanged("no-start", false), false, keys, "640x360", "854x480"));
+    }
+
+    /**
+     * A game whose download did not finish: the player is told so, and how to download it whole (maintainer,
+     * 30/11/2026). A Ren'Py game in Wine stopped "Before loading the script" with "error: Error -5 while decompressing
+     * data: incomplete or truncated stream": one of its .rpa archives was cut short.
+     */
+    @Test
+    public void aBrokenDownloadIsToldAsSuch() {
+        AgvnEvidence renpy = new AgvnEvidence();
+        renpy.started = true; // its window showed, then Notepad with traceback.txt; the player closed both
+        renpy.playerQuit = true;
+        renpy.seconds = 40;
+        renpy.lines.addAll(Arrays.asList("  File \"renpy/loader.py\", line 129, in read_index",
+                "    index = loads(zlib.decompress(infile.read()))",
+                "error: Error -5 while decompressing data: incomplete or truncated stream"));
+        assertEquals("corrupt-files", found(renpy));
+        String cause = catalog.byId("corrupt-files").cause;
+        assertTrue(cause, cause.contains("Cốc Cốc") && cause.contains("ADM") && cause.contains("màn hình"));
+        assertEquals("the same words for a file Ren'Py cannot find in Wine", cause, catalog.byId("corrupt-files-wine").cause);
+
+        AgvnEvidence missing = new AgvnEvidence();
+        missing.endedByGame = true;
+        missing.lines.add("IOError: Couldn't find file 'images/bg room.png'.");
+        assertEquals("corrupt-files-wine", found(missing));
+        missing.runner = AgvnHtmlGame.RUNNER_RENPY; // Lite Run: Android tells file names by case, not a download
+        missing.scriptError = true;
+        assertEquals("light-script-error", found(missing));
+
+        AgvnEvidence html = new AgvnEvidence();
+        html.runner = AgvnHtmlGame.RUNNER_HTML;
+        html.scriptError = true;
+        html.lines.add("Failed to load: data/Map012.json");
+        assertEquals("corrupt-files", found(html));
+
+        for (String line : new String[]{"The file 'C:/Game/Game_Data/sharedassets3.assets' is corrupted! Remove it and launch",
+                "trace:msgbox:MSGBOX_OnInit L\"Corrupt data found, please verify your installation.\"",
+                "Error: Couldn't load project data at path \".\". Is the .pck file missing?",
+                "trace:msgbox:MSGBOX_OnInit L\"Unable to find file Graphics/Characters/Actor1.\"",
+                "Script 'Cache' line 106: Errno::ENOENT occurred. No such file or directory - Graphics/Pictures/title"}) {
+            AgvnEvidence ev = new AgvnEvidence();
+            ev.started = true;
+            ev.lines.add(line);
+            assertEquals(line, "corrupt-files", found(ev));
+        }
+        AgvnEvidence fine = new AgvnEvidence();
+        fine.started = true;
+        fine.playerQuit = true;
+        fine.seconds = 600;
+        fine.lines.add("info:  DXVK: Using 8 compiler threads");
+        assertNull("a game that ran well is not asked about", found(fine));
     }
 }

@@ -4914,3 +4914,43 @@ Báo cáo ngày 27/11/2026 (phiếu KiriKiri 2.30 bản Trung): thêm `"locale":
 - Hộp lỗi là `Application->ShowException` của VCL (tiêu đề là tên exe) với một ngoại lệ không có lời. Chưa biết ngoại lệ
   nào. Cần nhật ký Wine có kênh `seh`, `loaddll`, `file`: bật "Bật debug Wine" trong Cài đặt, đặt
   `"env": {"WINEDEBUG": "+seh,+loaddll,+file,+msgbox"}` trong hồ sơ, mở game một lần rồi "Gửi nhật ký".
+
+## Game tải về bị thiếu hoặc hỏng file: nói thẳng với người chơi (bản 0.1.112)
+
+Anh Sơn yêu cầu ngày 30/11/2026: một game Ren'Py chạy bằng Windows dừng "Before loading the script" với
+`error: Error -5 while decompressing data: incomplete or truncated stream` (`renpy/loader.py`, `read_index`).
+
+- **Lỗi đó nghĩa là gì:** một tệp `.rpa` bị cụt đuôi. Mục lục nén zlib nằm ở cuối tệp nên đọc dở thì đứt, và tệp trên
+  máy ngắn hơn tệp gốc. Thường do tải hoặc chép chưa xong.
+- **Vấn đề:** app không nói đó là lỗi tải, nên người chơi cứ gửi báo lỗi.
+  - Mục cũ `corrupt-files` chỉ nhận đúng một câu của Unity.
+  - Mục đó chỉ được hỏi khi game "failed". Game đã hiện cửa sổ rồi mới lỗi (Ren'Py mở Notepad với `traceback.txt`)
+    thì không bao giờ được hỏi.
+- **Sửa (`game-problems.json`):** hai mục đứng đầu danh sách, nên thắng mọi mục khác.
+  - `corrupt-files`, hỏi bất kể game đã hiện hình hay chưa (`"when": []`). Nhận các câu sau:
+    - zlib `Error -5 while decompressing data` (Ren'Py `.rpa` hay `.rpyc` cụt đuôi);
+    - Unity `is corrupted! Remove it and launch`, `The file '…' is corrupted`;
+    - Unreal `Corrupt data found, please verify your installation`;
+    - Godot `Is the .pck file missing`;
+    - RPG Maker trên Windows `Unable to find file …`, mkxp-z `No such file or directory - Graphics/…` (cả `Audio`,
+      `Data`, `Fonts`, `Movies`);
+    - KiriKiri `Cannot find storage`;
+    - RPG Maker MV/MZ `Failed to load: data/…` (cả `img`, `audio`, `movies`, `fonts`).
+  - `corrupt-files-wine` (điều kiện mới `windows`): Ren'Py `Couldn't find file '…'`, chỉ khi game chạy bằng Wine.
+    - Wine tìm file không phân biệt hoa thường như Windows, nên không thấy là thiếu thật.
+    - "Chạy nhẹ" chạy trên ổ của Android, có phân biệt hoa thường, nên câu đó có thể chỉ do tên viết khác. Ở đó app
+      không nói là lỗi tải.
+  - Tiêu đề: "Game tải về bị lỗi: thiếu hoặc hỏng file".
+  - Lời giải thích nói rõ đây là lỗi của file game đã tải về, không phải của app hay của máy, rồi cách sửa:
+    - xóa thư mục game và tệp nén cũ;
+    - tải lại bằng Cốc Cốc hoặc ADM (Advanced Download Manager);
+    - trong lúc tải, đừng chuyển qua lại giữa các tab hay ứng dụng khác, và giữ màn hình luôn sáng;
+    - tải xong thì giải nén và thêm lại game.
+  - Có đủ 6 ngôn ngữ.
+- **"Chạy nhẹ":** lỗi của game (traceback Ren'Py, hộp lỗi của trang HTML, lỗi mkxp-z) giờ được đưa vào các dòng
+  "Tự sửa lỗi" đọc (`AgvnLightDoctor`), nên các câu trên được nhận ra ở đó.
+- **Giải nén trong app (`AgvnUnpackPassword.message`):** tệp nén hỏng hoặc thiếu phần được nói kèm cùng lời khuyên
+  tải lại (`agvn_redownload`).
+- **Kiểm:** `AgvnDoctorTest.aBrokenDownloadIsToldAsSuch`.
+- **Thử máy:** chép một game Ren'Py, cắt bớt cuối một tệp `.rpa`, rồi mở game bằng Windows. Sau khi đóng Notepad,
+  "Tự sửa lỗi" hiện "Game tải về bị lỗi: thiếu hoặc hỏng file" cùng lời khuyên tải bằng Cốc Cốc hoặc ADM.

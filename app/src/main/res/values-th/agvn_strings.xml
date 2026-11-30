@@ -488,6 +488,7 @@
     <string name="agvn_unpack_err_write">เขียนลง ที่เก็บข้อมูลภายใน/AGVN ไม่ได้ (%1$s) ตรวจสิทธิ์เข้าถึงที่เก็บข้อมูลและพื้นที่ว่างแล้วลองใหม่</string>
     <string name="agvn_unpack_err_damaged_file">ไฟล์บีบอัดเสียที่ไฟล์ \"%1$s\" มักเพราะดาวน์โหลดไม่ครบ รหัสผ่านไม่ได้ผิด โปรดดาวน์โหลดไฟล์บีบอัดใหม่แล้วลองอีกครั้ง</string>
     <string name="agvn_unpack_err_damaged">ไฟล์บีบอัดเสียหรือดาวน์โหลดไม่เสร็จ โปรดดาวน์โหลดใหม่แล้วลองอีกครั้ง</string>
+    <string name="agvn_redownload">ลบไฟล์บีบอัดเดิม แล้วดาวน์โหลดใหม่ด้วย Cốc Cốc หรือ ADM ระหว่างดาวน์โหลด อย่าสลับไปมาระหว่างแท็บหรือแอปอื่น และเปิดหน้าจอค้างไว้เพื่อไม่ให้การดาวน์โหลดถูกตัด</string>
     <string name="agvn_unpack_done">แตกไฟล์ไปที่ %1$s แล้ว</string>
     <string name="agvn_unpack_done_many">แตกไฟล์ไปที่ %1$s แล้ว แตะเกมในรายการเพื่อเพิ่ม</string>
     <string name="agvn_unpack_no_game_title">ไม่พบเกมในไฟล์บีบอัด</string>

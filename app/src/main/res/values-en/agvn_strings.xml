@@ -488,6 +488,7 @@
     <string name="agvn_unpack_err_write">Could not write to Internal storage/AGVN (%1$s). Check storage access and free space, then try again.</string>
     <string name="agvn_unpack_err_damaged_file">The archive is damaged at file \"%1$s\", usually because the download was incomplete. The password is not wrong. Download the archive again, then try again.</string>
     <string name="agvn_unpack_err_damaged">The archive is damaged or the download did not finish. Download it again, then try again.</string>
+    <string name="agvn_redownload">Delete the old archive and download it again with Cốc Cốc or ADM. While downloading, don\'t switch between tabs or other apps, and keep the screen on so the download isn\'t cut off.</string>
     <string name="agvn_unpack_done">Extracted to %1$s</string>
     <string name="agvn_unpack_done_many">Extracted to %1$s. Tap the game in the list to add it.</string>
     <string name="agvn_unpack_no_game_title">No game found in the archive</string>
