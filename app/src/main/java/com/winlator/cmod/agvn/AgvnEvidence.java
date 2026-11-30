@@ -72,6 +72,8 @@ final class AgvnEvidence {
     int frozenPresses;
     /** Mali's tiler heap ran out this many times in the session ({@link AgvnWineTail#tilerOoms}). */
     int tilerOoms;
+    /** The busiest thread's share of a core while the game showed nothing at its end ({@link AgvnFrozenRest}); -1. */
+    double frozenCpu = -1;
 
     /** The game never drew its window and then closed, or the player gave up on it. */
     boolean noStart() {
@@ -107,6 +109,7 @@ final class AgvnEvidence {
             case "page-crash": return pageCrash;
             case "frozen": return frozen;
             case "froze": return frozeAtEnd() || loadingOnly();
+            case "at-rest": return frozenCpu >= 0 && frozenCpu < AgvnFrozenRest.REST; // frozen, its threads waiting
             case "chromium": return chromium;
             case "helper-exe": return helperExe;
             case "media-new": return newMediaSource;

@@ -4954,3 +4954,48 @@ Anh Sơn yêu cầu ngày 30/11/2026: một game Ren'Py chạy bằng Windows d�
 - **Kiểm:** `AgvnDoctorTest.aBrokenDownloadIsToldAsSuch`.
 - **Thử máy:** chép một game Ren'Py, cắt bớt cuối một tệp `.rpa`, rồi mở game bằng Windows. Sau khi đóng Notepad,
   "Tự sửa lỗi" hiện "Game tải về bị lỗi: thiếu hoặc hỏng file" cùng lời khuyên tải bằng Cốc Cốc hoặc ADM.
+
+## Game đứng hình mà CPU gần như nghỉ: các luồng chờ nhau, không phải swapchain (bản 0.1.113)
+
+Báo cáo ngày 30/11/2026: Fuck Everything (Unity 6000.3.11f1, Mono, Naninovel, D3D11 qua DXVK 2.3.1). Máy vivo V2453A,
+Snapdragon 8 Elite (SM8735), Adreno 825, Android 16, Proton 9 arm64ec, FEX 2601, app 0.1.112. Gói game của AGVN có
+`AGVN.dll` (Việt hóa và bảng cheat) và `Plugins\x86_64\steam_api64.dll`.
+
+- **Game làm gì (10 lần chạy, giống nhau):**
+  - Hiện logo Unity, DXVK dựng swapchain hai lần như mọi game Unity.
+  - 5 giây sau, game nạp `steam_api64.dll` và khởi động Steam.
+  - 1–2 giây sau đó, luồng chính và `UnityGfxDeviceWorker` không chạy thêm mã nào. FPS 0 suốt nhiều phút, luồng bận
+    nhất chỉ 1–17% một nhân. `Player.log` dừng sau dòng nạp cheat. Wine không ghi lỗi nào.
+  - Không có báo khoá `RtlpWaitForCriticalSection` (`AgvnLockWatch`): Mono và Unity chờ bằng SRW lock, condition
+    variable và WaitOnAddress, những thứ Wine không báo.
+- **App đã nói sai:** "Tự sửa lỗi" báo `swapchain-frozen` ("đứng hình ngay sau khi đổi chế độ hình"). `AgvnSwapchainStuck`
+  chỉ đọc dòng của DXVK, mà sau khi chạy bình thường DXVK không ghi gì nữa.
+  - Người chơi bật "Tắt Present Wait" (lần 23:14): vẫn đứng.
+  - Bật cả "Đồng bộ khung hình" (lần 23:32): vẫn đứng.
+  - Hạ Đồ họa xuống 640×360, tắt mạng của Steam (lần cuối không còn `sendmsg`): vẫn đứng.
+- **Nghi nhất:** FEX chạy game với `FEX_HALFBARRIERTSOENABLED=1`. Vé ngày 21/10/2026 (một game Unity đứng mãi lúc nạp
+  cảnh, luồng chính chờ khoá) chạy được khi tắt thiết lập này (`AgvnLockFixes`, `emulator-order`). Chưa đo trên máy.
+- **Sửa:**
+  - **`AgvnSwapchainStuck`:** game nạp hay tìm DLL sau swapchain cuối (dòng `module` của Wine, có số luồng) thì mã của
+    game đã chạy qua swapchain đó. Khi đó không còn là `swapchain-last`.
+  - **`AgvnFrozenRest`:** lúc game kết thúc, `AgvnSlowWatch.finish` ghi mức bận của luồng bận nhất trong các lần đo
+    không có khung nào ở cuối. Lần đo mà game đứng giữa chừng bị bỏ, vì nó còn tính lúc đang nạp.
+  - **Điều kiện mới `at-rest`:** mức đó đã đo được và dưới 30% một nhân. Game đang nạp hay chạy vòng lặp thì gần trọn
+    một nhân (lần 23:31 còn nạp Mono: 67%).
+  - **Mục mới `froze-waiting`** ("Game đứng hình: các luồng của game chờ nhau mãi"): khi `froze`, `windows` và
+    `at-rest`. Đứng sau `deadlock` và `swapchain-frozen`.
+    - Thứ tự cách sửa: giả lập CPU giữ đúng thứ tự bộ nhớ (`emulator-order`), tắt Esync (`esync-off`), giả lập ổn định,
+      "Tắt Present Wait", Wine cũ, tắt mod, gửi nhật ký.
+    - Mỗi cách chỉ hiện khi đổi được gì cho game, và không hiện lại khi đã thử từ lần chạy tốt gần nhất.
+  - Có đủ 6 ngôn ngữ.
+- **Không đổi:** game đứng ngay sau khi dựng lại swapchain, không nạp gì thêm (báo cáo 03/11), vẫn là `swapchain-frozen`,
+  kể cả khi CPU nghỉ.
+- **Kiểm:** `AgvnFrozenRestTest` (số đo trong `su-kien.txt` của các lần chạy), `AgvnSwapchainStuckTest` (đoạn cuối
+  `wine-cuoi.txt` của game), `AgvnDoctorTest`.
+- **Thử máy:**
+  1. Mở game, chờ nó đứng hình, bấm vài lần rồi thoát. "Tự sửa lỗi" hiện "Game đứng hình: các luồng của game chờ nhau
+     mãi", nút đầu là "Giả lập CPU giữ đúng thứ tự bộ nhớ (chậm hơn một chút)".
+  2. Bấm nút đó: `moi-truong.txt` của lần sau có `FEX_HALFBARRIERTSOENABLED=0`. Ghi lại game có qua chỗ đứng không.
+  3. Nếu vẫn đứng: thoát, thử nút kế tiếp ("Tắt Esync: Wine đồng bộ các luồng theo cách cũ"), rồi gửi nhật ký.
+  4. Hồi quy: một game Unity D3D11 chạy được vẫn như cũ; game đứng ngay sau khi đổi độ phân giải vẫn được đề nghị
+     "Tắt Present Wait".

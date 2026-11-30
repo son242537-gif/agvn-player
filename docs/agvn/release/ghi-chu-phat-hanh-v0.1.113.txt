@@ -1,0 +1,5 @@
+AGVN Player v0.1.113 - agvn.io
+
+Sửa:
+- Game đứng hình mà máy gần như không chạy gì (thường lúc nạp cảnh hoặc ngay sau khi game khởi động): "Tự sửa lỗi" giờ nói đúng là các luồng của game đang chờ nhau, và đề nghị trước hết "Giả lập CPU giữ đúng thứ tự bộ nhớ", rồi "Tắt Esync". Trước đây app có thể báo nhầm là game đứng vì đổi chế độ hình và đề nghị "Tắt Present Wait", cách không giúp được trường hợp này.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

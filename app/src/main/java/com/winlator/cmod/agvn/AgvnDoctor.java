@@ -95,6 +95,7 @@ public final class AgvnDoctor {
             AgvnUnityCrash.into(ev, unity);
             AgvnGodotGame.version(ev, AgvnEngineLogs.exe(s), AgvnEngineLogs.gameDir(s));
             ev.godotSwitched = AgvnFixEdits.godotSwitched(ranWith.get("execArgs"));
+            ev.frozenCpu = AgvnFrozenRest.cpu();
             if (ev.frozeAtEnd()) AgvnSessionLog.event("Game đứng hình " + ev.frozenS + " giây trước khi tắt (người chơi "
                     + "bấm " + ev.frozenPresses + " lần mà hình không đổi): không tính là lần chạy tốt");
             if (ev.movieEnd()) AgvnSessionLog.event("Game tắt " + ev.movieEndMs / 1000.0

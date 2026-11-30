@@ -38,7 +38,7 @@ public class AgvnDoctorTest {
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",
             "closed-on-start", "froze", "chromium", "helper-exe", "media-new", "gpu-room",
-            "swapchain-last", "dotnet-crash", "movie-end", "windows"));
+            "swapchain-last", "dotnet-crash", "movie-end", "windows", "at-rest"));
     static AgvnProblemCatalog catalog;
 
     @BeforeClass
@@ -496,6 +496,44 @@ public class AgvnDoctorTest {
         ev.frozenS = 2;
         ev.shownS = 85;
         assertNull("one that ran on after it", found(ev));
+    }
+
+    @Test
+    public void aGameFrozenAtRestAfterItRanPastItsSwapChainIsOfferedTheLockFixes() {
+        // Fuck Everything (Unity 6000.3 Mono, Adreno 825, 0.1.112, 30/11/2026): its logo, steam_api64.dll, then no
+        // frame for 245 s, the busiest thread at 1% of a core; Present Wait and frame sync off or on alike
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.started = true;
+        ev.playerQuit = true;
+        ev.seconds = 270;
+        ev.shownS = 6;
+        ev.frozenS = 245;
+        ev.frozenPresses = 16;
+        ev.frozenCpu = 0.01;
+        ev.lines.addAll(AgvnSwapchainStuckTest.FUCK_EVERYTHING);
+        assertEquals("froze-waiting", found(ev));
+        assertEquals(Arrays.asList("emulator-order", "esync-off"), catalog.byId("froze-waiting").fixes.subList(0, 2));
+        ev.frozenCpu = 0.67;
+        assertNull("frozen while a thread works: loading or a loop, not threads waiting", found(ev));
+        ev.frozenCpu = -1;
+        assertNull("not measured (paused, then quit)", found(ev));
+        ev.frozenCpu = 0.01;
+        ev.runner = AgvnHtmlGame.RUNNER_RENPY;
+        assertNull("a \"Chạy nhẹ\" game has no FEX nor Wine", found(ev));
+    }
+
+    @Test
+    public void aFrozenGameAtRestRightAfterItsSwapChainIsStillTheSwapChainsFirst() {
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.started = true;
+        ev.playerQuit = true;
+        ev.seconds = 90;
+        ev.shownS = 4;
+        ev.frozenS = 80;
+        ev.frozenPresses = 9;
+        ev.frozenCpu = 0;
+        ev.lines.addAll(AgvnSwapchainStuckTest.REPORT);
+        assertEquals("swapchain-frozen", found(ev));
     }
 
     @Test
