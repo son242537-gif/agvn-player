@@ -3,8 +3,13 @@ AGVN Player v0.1.116 - agvn.io
 Sửa lỗi:
 - Game tự thoát bình thường (bấm Thoát trong game) lúc RAM máy còn ít không còn bị báo "tự tắt vì gần hết RAM", và không còn bị ép tiết kiệm RAM làm hình xấu đi từ đó về sau. Game nào đang bị ép từ bản cũ: vào Đồ họa của game, bỏ chọn "Tiết kiệm RAM tối đa" rồi Lưu.
 - Thanh cảnh báo RAM tính cả bộ nhớ đồ họa của game, nên con số gần với lượng RAM máy thật sự mất hơn.
+- Game Windows phát nhạc MIDI qua DirectMusic (nhiều game Wolf RPG và game đời cũ) trước đây không có nhạc. App đã thêm bộ nhạc cụ để các game này có nhạc.
+- Khi Android tắt AGVN vì game còn chạy lúc bạn chuyển sang app khác, "Tự sửa lỗi" giờ nhận ra và chỉ cách cho AGVN chạy nền không hạn chế.
 
 Mới:
+- Hộp "Gửi nhật ký" có thêm nút "Gửi cho AGVN": gửi nhật ký thẳng cho AGVN bằng một chạm. App cho xem gói có những tệp gì trước khi gửi, và chỉ gửi khi bạn bấm.
+- Game 32-bit hết bộ nhớ: "Tự sửa lỗi" mời thêm cách cho game dùng tới 4 GB bộ nhớ.
+- Mở game lúc âm lượng của máy đang tắt: app nhắc một dòng, để bạn khỏi tưởng game mất tiếng.
 - Cập nhật ứng dụng có thêm ô "Nhận bản thử": ai bật sẽ nhận tính năng mới sớm hơn để thử giúp. Bản thử chưa thử kỹ nên có thể lỗi. Mặc định tắt.
 - Dành cho người làm game: giá trị env trong agvn-profile.json được có dấu \ (đường dẫn Windows). moi-truong.txt ghi tệp hồ sơ đã đọc và lý do khi env bị từ chối.
 Góp ý và báo lỗi: gửi nhật ký qua agvn.io.
