@@ -37,6 +37,7 @@
     <string name="agvn_fix_locale_zh">Run the game in Chinese (fixes broken text in Chinese games)</string>
     <string name="agvn_fix_godot_light">Lite Run: run the Godot game directly on Android, without Wine (much smoother)</string>
     <string name="agvn_fix_media_old">Read movies Wine\'s old way (for movies Wine can\'t open, like MP4 with MP3 audio)</string>
+    <string name="agvn_fix_large_address">Let this 32-bit game use up to 4 GB of memory (instead of 2 GB)</string>
     <string name="agvn_fix_page_light">Lite Run: run the game\'s page (Electron, NW.js) directly on Android, without Wine (much smoother)</string>
     <string name="agvn_fix_rgss_light">Lite Run: run the RPG Maker game directly on Android, without Wine (much smoother)</string>
     <string name="agvn_fix_godot_light_gl">Let the Godot game (Lite Run) draw with OpenGL</string>

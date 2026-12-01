@@ -227,7 +227,7 @@
       "lines": ["Could not allocate memory: System out of memory", "std::bad_alloc", "OutOfMemoryException"],
       "title": "Game hết RAM",
       "cause": "Game cần nhiều RAM hơn máy của bạn còn trống. Từ lần mở sau, app tự dùng mức tiết kiệm RAM cao nhất mà game này có.",
-      "fixes": ["quality-down", "exe-64", "send-logs"] },
+      "fixes": ["large-address","quality-down", "exe-64", "send-logs"] },
     { "id": "file-not-found",
       "lines": ["MSGBOX_OnInit L\"File not found\\."],
       "title": "Không tìm thấy file của game",

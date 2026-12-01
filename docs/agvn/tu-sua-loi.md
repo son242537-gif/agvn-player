@@ -5176,3 +5176,21 @@ Báo cáo ngày 01/12/2026: Wizard School Exchange Student 0.9.3 (Unity 2021.3, 
    (GPU ước lượng) với `dumpsys meminfo` của tiến trình game nếu có máy tính.
 4. Hồ sơ có `"env": {"AGVN_WSES_KIEM": "F:\\AGVN\\...\\_kiem"}`: `moi-truong.txt` ghi tệp đã đọc và biến đó, game đọc
    được biến. Đổi giá trị thành có dấu cách: `moi-truong.txt` ghi "KHÔNG ÁP ĐƯỢC" kèm lý do.
+
+## Game 32-bit hết bộ nhớ: mời dùng 4 GB địa chỉ thay vì 2 GB (đợt 1 học từ MTool, nhánh `agvn/p88-kirikiri-wolf`)
+
+Mục A4 của `hoc-tu-app-khac.md`. Chưa thử máy.
+
+- **Vì sao:** Windows chỉ cho chương trình 32-bit 2 GB địa chỉ, trừ khi exe có dấu "large address aware". Game giữ nhiều
+  hình trong bộ nhớ (KiriKiri, Wolf RPG, RPG Maker bản đồ lớn) dùng hết 2 GB đó dù máy còn RAM. MTool tự bật dấu đó
+  trong exe của game ("anti-crash patch").
+- **Sửa:** `AgvnLargeAddress`. Hộp "Game hết RAM" (`memory`) có thêm nút "Cho game 32-bit này dùng tới 4 GB bộ nhớ", đặt
+  `WINE_LARGE_ADDRESS_AWARE=1` trong biến của game. AGVN không sửa exe của game.
+  - Chỉ mời khi exe là 32-bit và chưa có dấu đó (`AgvnPeFacts.smallAddressSpace`), và game chưa có biến này.
+  - Là lời mời, không tự bật cho mọi game 32-bit: chương trình chưa từng chạy trên 2 GB có thể không chịu được địa
+    chỉ cao.
+  - Tên biến có trong `ntdll.so` của Proton 9 và 10 mà app đang gói. Hiệu quả thật phải thử máy.
+- **Thử máy:**
+  1. Một game 32-bit từng báo hết bộ nhớ (hộp "Game hết RAM"): hộp có nút mới ở trên cùng. Bấm, game mở lại,
+     `moi-truong.txt` có `WINE_LARGE_ADDRESS_AWARE=1`. Chơi tới chỗ từng hết bộ nhớ.
+  2. Một game 64-bit báo hết bộ nhớ: không có nút đó.

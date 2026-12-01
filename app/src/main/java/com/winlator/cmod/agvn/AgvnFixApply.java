@@ -115,6 +115,9 @@ final class AgvnFixApply {
             case "rgss-light":
                 s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, fix.to); // the next start is Wine's, or mkxp-z's
                 break;
+            case AgvnLargeAddress.FIX: // WINE_LARGE_ADDRESS_AWARE=1 among the game's own variables
+                AgvnLargeAddress.apply(s);
+                break;
             case AgvnMediaFoundation.FIX: // WINE_OLD_MEDIA_SOURCE=1 among the game's own variables
                 AgvnMediaFoundation.useOldSource(s);
                 break;
