@@ -449,7 +449,7 @@
     <string name="agvn_camera_on_drag">Xoay camera khi kéo</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
     <string name="agvn_profile_save_action">Lưu hồ sơ game (agvn-profile.json)</string>
-    <string name="agvn_profile_saved">Đã lưu cấu hình của game vào %1$s. Chép thư mục game sang máy khác thì game nhận lại cấu hình này.</string>
+    <string name="agvn_profile_saved">Đã lưu cấu hình của game vào %1$s. Thêm lại game trên máy này thì giữ nguyên toàn bộ cấu hình đã chỉnh. Chép thư mục game sang máy khác thì game nhận phần cấu hình dùng được cho mọi máy (DXVK, thư viện Windows, âm thanh, giả lập, biến môi trường, tham số chạy).</string>
     <string name="agvn_profile_save_failed">Không ghi được agvn-profile.json vào thư mục game.</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->
     <string name="agvn_runner_action">Cách chạy</string>

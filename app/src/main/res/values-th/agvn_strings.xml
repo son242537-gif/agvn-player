@@ -449,7 +449,7 @@
     <string name="agvn_camera_on_drag">หมุนกล้องเมื่อลาก</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
     <string name="agvn_profile_save_action">บันทึกโปรไฟล์เกม (agvn-profile.json)</string>
-    <string name="agvn_profile_saved">บันทึกการตั้งค่าของเกมไว้ที่ %1$s แล้ว คัดลอกโฟลเดอร์เกมไปเครื่องอื่น เกมจะใช้การตั้งค่านี้</string>
+    <string name="agvn_profile_saved">บันทึกการตั้งค่าของเกมไว้ที่ %1$s แล้ว เพิ่มเกมอีกครั้งบนโทรศัพท์เครื่องนี้ การตั้งค่าทั้งหมดที่คุณปรับไว้จะยังคงเดิม คัดลอกโฟลเดอร์เกมไปยังโทรศัพท์เครื่องอื่น เกมจะได้รับการตั้งค่าที่ใช้ได้กับทุกเครื่อง (DXVK, ไลบรารี Windows, เสียง, ตัวจำลอง, ตัวแปร, อาร์กิวเมนต์ตอนเปิด)</string>
     <string name="agvn_profile_save_failed">เขียน agvn-profile.json ลงโฟลเดอร์เกมไม่ได้</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->
     <string name="agvn_runner_action">วิธีรัน</string>

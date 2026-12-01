@@ -5062,3 +5062,47 @@ Báo cáo ngày 01/12/2026: KAMEKO: Cosplay Love Story (Unity 6000.0.69 Mono, Na
   4. Fuck Everything trên máy vivo của người báo lỗi: qua được logo.
   5. Hồi quy: lưu game trong thư mục game (RPG Maker VX Ace, Ren'Py) rồi tải lại ngay; game Unity cài ở bộ nhớ trong
      của app vẫn như cũ; `adb logcat | grep 7201` không còn dòng SELinux chặn khi game đang dò.
+
+## Cấu hình người chơi đã chỉnh được giữ khi thêm lại game và sau "Lưu hồ sơ game" (bản 0.1.115)
+
+Anh Sơn yêu cầu ngày 01/12/2026: bấm lưu cấu hình cho một game nào cũng vậy, lần sau vào game đó phải giữ nguyên cấu
+hình đã chỉnh.
+
+- **Đã kiểm, không mất cấu hình:**
+  - Hộp "Cài đặt game" (`ShortcutEditorV2`) ghi ngay mỗi lần đổi. Lúc chạy, app đọc lại đủ các khoá đã lưu.
+  - Thư viện và trang game đọc lại tệp game trước khi chạy (`AgvnShortcutReload`).
+- **Chỗ làm mất cấu hình:**
+  - **Thêm lại game** ("Thêm game" trên thư mục đã có trong thư viện, "Cập nhật"): `AgvnGameImporter` viết lại tệp game
+    từ hồ sơ và hạng máy, chỉ giữ `uuid`, yêu thích, lần chạy cuối, ảnh bìa, cách chạy. Driver, tuỳ chọn driver ("Tắt
+    Present Wait"…), độ phân giải, Đồ họa, DXVK, phím, FPS, renderer người chơi đã chọn đều về mặc định.
+  - **"Lưu hồ sơ game"** chỉ ghi phần dùng được cho mọi máy (`AgvnProfileSettings.KEYS`, ngôn ngữ, biến môi trường, tham
+    số). Xoá game rồi thêm lại thì mất phần còn lại.
+  - Sau "Lưu hồ sơ game", tham số người chơi thêm bị nhân đôi ở lần chạy sau. `AgvnProfileArgs` thấy hồ sơ mới và thay
+    phần hồ sơ cũ cho bằng toàn bộ tham số mới: `-screen-fullscreen 0 -popupwindow` thành `… -popupwindow -popupwindow`.
+- **Sửa:**
+  - **`AgvnReimport`:** thêm lại game thì mọi cài đặt người chơi của mục cũ được giữ (`PLAYER`: các khoá của hộp Cài đặt
+    game, menu trong game, Đồ họa, phím, camera, FPS).
+    - Một mục `settings` của hồ sơ mà người chơi chưa đổi (còn đúng giá trị bản sao hồ sơ cũ đã cho) thì theo hồ sơ mới.
+    - Biến môi trường, tham số, ngôn ngữ giữ cùng bản ghi của chúng, nên lần chạy sau vẫn theo hồ sơ sửa sau đó mà không
+      mất phần người chơi thêm (`AgvnProfileEnv`).
+    - Thông tin của thư mục (exe, engine, index, đường dẫn hồ sơ) vẫn tìm lại. DLL mod vẫn dò lại mỗi lần chạy.
+  - **`AgvnSavedConfig`:** "Lưu hồ sơ game" còn ghi toàn bộ cài đặt người chơi của game trên máy này vào
+    `AGVN-Player/game-configs/<mã thư mục>.txt` (bộ nhớ máy, cài lại app vẫn còn). Thêm lại game từ thư mục đó (đã xoá
+    khỏi thư viện) thì lấy lại đủ, nếu exe vẫn là exe cũ.
+  - **`AgvnProfileSettings.save`:** ghi hồ sơ xong thì đặt bản ghi env, tham số, ngôn ngữ của game theo hồ sơ vừa ghi.
+    Lần chạy sau không đổi gì nữa.
+  - Thông báo "Đã lưu cấu hình…" nói rõ: thêm lại trên máy này thì giữ toàn bộ; máy khác nhận phần dùng được cho mọi máy.
+    Có đủ 6 ngôn ngữ.
+- **Không đổi:**
+  - Hồ sơ trong thư mục game vẫn chỉ chứa phần dùng được cho mọi máy, nên máy khác không nhận driver hay độ phân giải
+    của máy này.
+  - Muốn về cấu hình gốc: "Tự sửa lỗi" → "Về cấu hình gốc của AGVN".
+- **Kiểm:** `AgvnReimportTest` (giữ cài đặt khi thêm lại, `settings` theo hồ sơ mới khi chưa đổi, tệp game-configs, tham
+  số không còn nhân đôi), `AgvnProfileSettingsTest`, `AgvnProfileArgsTest`.
+- **Thử máy:**
+  1. Một game bất kỳ: đổi độ phân giải, Đồ họa, bật "Tắt Present Wait", đổi bố cục phím, thêm một tham số.
+  2. "Thêm game" → cùng thư mục → "Cập nhật": mọi thứ trên còn nguyên; chạy game, `moi-truong.txt` có
+     `WRAPPER_DISABLE_PRESENT_WAIT=1` và tham số không lặp.
+  3. "Lưu hồ sơ game", xoá game khỏi thư viện, thêm lại từ thư mục đó: cấu hình như bước 1.
+  4. Chép thư mục game sang máy khác rồi thêm: chỉ DXVK, thư viện Windows, âm thanh, giả lập, biến môi trường, tham số
+     theo hồ sơ; driver và độ phân giải theo máy đó.

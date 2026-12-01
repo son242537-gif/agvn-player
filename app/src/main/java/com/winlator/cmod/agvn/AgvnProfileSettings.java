@@ -91,7 +91,12 @@ public final class AgvnProfileSettings {
         return path.substring(dir.length() + 1).replace(File.separatorChar, '/');
     }
 
-    /** Writes the game's profile into its folder; the file written, or null when the folder cannot be written. */
+    /**
+     * Writes the game's profile into its folder; the file written, or null when the folder cannot be written. The game
+     * then counts that profile as the one its variables, arguments and language came from: read at the next start, it
+     * changes nothing (before, arguments the player had added came twice). All its settings on this phone go to
+     * {@link AgvnSavedConfig}, for when it is added again.
+     */
     public static File save(Shortcut s) {
         File gameDir = AgvnEngineLogs.gameDir(s);
         if (gameDir == null || !gameDir.isDirectory()) return null;
@@ -101,6 +106,18 @@ public final class AgvnProfileSettings {
         for (String key : read) extras.put(key, s.getExtra(key));
         AgvnProfile p = export(AgvnQuality.profileOf(s), s.name, gameDir, AgvnHtmlGame.exeIn(s.file), extras);
         File out = new File(gameDir, AgvnProfile.FILE_NAME);
-        return FileUtils.writeString(out, p.toPrettyJson()) ? out : null;
+        if (!FileUtils.writeString(out, p.toPrettyJson())) return null;
+        written(s, p);
+        s.saveData();
+        AgvnSavedConfig.save(AgvnSavedConfig.root(), s, gameDir, p.exe);
+        return out;
+    }
+
+    /** {@code s} as written from {@code p}: what the profile gives its variables, arguments and language now. */
+    static void written(Shortcut s, AgvnProfile p) {
+        String env = AgvnProfileEnv.given(p);
+        s.putExtra(AgvnProfileEnv.EXTRA, env.isEmpty() ? null : env);
+        s.putExtra(AgvnProfileArgs.EXTRA, AgvnProfileArgs.record(AgvnProfileArgs.given(p)));
+        if (AgvnLocale.isValid(p.locale)) s.putExtra(AgvnProfileLocale.EXTRA, AgvnProfileLocale.record(p.locale));
     }
 }

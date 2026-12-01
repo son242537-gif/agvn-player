@@ -449,7 +449,7 @@
     <string name="agvn_camera_on_drag">拖动时转动视角</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
     <string name="agvn_profile_save_action">保存游戏配置档 (agvn-profile.json)</string>
-    <string name="agvn_profile_saved">已把游戏设置保存到 %1$s。把游戏文件夹复制到另一台手机，游戏会沿用这些设置。</string>
+    <string name="agvn_profile_saved">已把游戏设置保存到 %1$s。在这台手机上重新添加游戏，你调整过的所有设置都会保持不变。把游戏文件夹复制到另一台手机，游戏会沿用适用于任何手机的设置（DXVK、Windows 库、声音、模拟器、环境变量、启动参数）。</string>
     <string name="agvn_profile_save_failed">无法把 agvn-profile.json 写入游戏文件夹。</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->
     <string name="agvn_runner_action">运行方式</string>

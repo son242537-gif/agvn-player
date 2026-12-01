@@ -449,7 +449,7 @@
     <string name="agvn_camera_on_drag">Turn the camera when dragged</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
     <string name="agvn_profile_save_action">Save game profile (agvn-profile.json)</string>
-    <string name="agvn_profile_saved">Saved the game\'s settings to %1$s. Copy the game folder to another phone and the game takes these settings.</string>
+    <string name="agvn_profile_saved">Saved the game\'s settings to %1$s. Add the game again on this phone and it keeps all the settings you made. Copy the game folder to another phone and the game takes the settings that suit any phone (DXVK, Windows libraries, sound, emulator, variables, launch arguments).</string>
     <string name="agvn_profile_save_failed">Could not write agvn-profile.json into the game folder.</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->
     <string name="agvn_runner_action">Run mode</string>

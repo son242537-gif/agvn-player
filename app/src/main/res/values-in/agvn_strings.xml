@@ -449,7 +449,7 @@
     <string name="agvn_camera_on_drag">Putar kamera saat diseret</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
     <string name="agvn_profile_save_action">Simpan profil game (agvn-profile.json)</string>
-    <string name="agvn_profile_saved">Pengaturan game disimpan ke %1$s. Salin folder game ke ponsel lain dan game memakai pengaturan ini.</string>
+    <string name="agvn_profile_saved">Pengaturan game disimpan ke %1$s. Tambahkan lagi game di ponsel ini dan semua pengaturan yang Anda buat tetap sama. Salin folder game ke ponsel lain dan game memakai pengaturan yang cocok untuk ponsel mana pun (DXVK, pustaka Windows, suara, emulator, variabel, argumen peluncuran).</string>
     <string name="agvn_profile_save_failed">Tidak bisa menulis agvn-profile.json ke folder game.</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->
     <string name="agvn_runner_action">Cara menjalankan</string>

@@ -144,6 +144,11 @@ public final class AgvnGameImporter {
         c.profile.name = name;
         // by the entry's name, one per entry: by the folder's name, two games unpacked into folders both called
         // "Windows" shared one copy, and one ran with the other's env and args (AgvnProfileEnv)
+        File desktopFile = new File(desktopDir, name + ".desktop");
+        // what the player set, before the entry and its profile copy are written anew: kept below (AgvnReimport)
+        Map<String, String> old = AgvnReimport.extras(desktopFile);
+        Map<String, String> gave = AgvnReimport.profileSettings(old.get(EXTRA_PROFILE_PATH));
+        if (old.isEmpty()) old = AgvnSavedConfig.load(AgvnSavedConfig.root(), c.gameDir, c.exe); // "Lưu hồ sơ game"
         File profileDir = new File(getProfilesRoot(), name);
         profileDir.mkdirs();
         File profileCopy = new File(profileDir, AgvnProfile.FILE_NAME);
@@ -151,7 +156,6 @@ public final class AgvnGameImporter {
             throw new IOException("cannot write profile to " + profileCopy);
 
         File exeFile = new File(c.gameDir, c.exe);
-        File desktopFile = new File(desktopDir, name + ".desktop");
         Map<String, String> kept = keptExtras(container, desktopFile);
         try (PrintWriter writer = new PrintWriter(desktopFile, "UTF-8")) {
             writer.println("[Desktop Entry]");
@@ -168,6 +172,7 @@ public final class AgvnGameImporter {
         applyProfile(shortcut, c, profileCopy, eff);
         AgvnProfileControls.apply(ctx, shortcut, c.gameDir, c.profile); // the game's own .icp, when it names one
         shortcut.putExtra(EXTRA_TIER, tier.name());
+        AgvnReimport.keep(shortcut, old, gave); // the player's settings, over the profile's and the tier's
         shortcut.saveData();
         shortcut.genUUID();
         PreLaunchCheck.applyUeConfig(ctx, shortcut);

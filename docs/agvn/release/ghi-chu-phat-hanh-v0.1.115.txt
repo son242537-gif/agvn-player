@@ -1,0 +1,7 @@
+AGVN Player v0.1.115 - agvn.io
+
+Sửa:
+- Cấu hình bạn đã chỉnh cho một game (độ phân giải, Đồ họa, driver và tuỳ chọn driver, DXVK, bố cục phím, FPS, tham số chạy...) giờ được giữ nguyên khi thêm lại hay "Cập nhật" game đó. Trước đây thêm lại game làm cấu hình về mặc định.
+- "Lưu hồ sơ game" giờ cất đủ cấu hình của game trên máy này: xoá game khỏi thư viện rồi thêm lại từ thư mục đó thì game có lại đúng cấu hình đã lưu.
+- Sau "Lưu hồ sơ game", tham số chạy bạn thêm không còn bị lặp hai lần ở lần chơi sau.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

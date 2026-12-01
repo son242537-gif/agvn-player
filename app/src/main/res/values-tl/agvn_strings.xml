@@ -436,7 +436,7 @@
     <string name="agvn_camera_on_drag">Iikot ang camera kapag hinila</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
     <string name="agvn_profile_save_action">I-save ang profile ng game (agvn-profile.json)</string>
-    <string name="agvn_profile_saved">Na-save ang settings ng game sa %1$s. Kopyahin ang folder ng game sa ibang phone at gagamitin ng game ang settings na ito.</string>
+    <string name="agvn_profile_saved">Na-save ang settings ng game sa %1$s. Idagdag ulit ang game sa phone na ito at mananatili ang lahat ng settings na inayos mo. Kopyahin ang folder ng game sa ibang phone at makukuha ng game ang settings na bagay sa kahit anong phone (DXVK, Windows libraries, tunog, emulator, variables, launch arguments).</string>
     <string name="agvn_profile_save_failed">Hindi maisulat ang agvn-profile.json sa folder ng game.</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->
     <string name="agvn_runner_action">Paraan ng pagtakbo</string>
