@@ -55,7 +55,7 @@ public final class AgvnOpenArchiveActivity extends AppCompatActivity {
             say(getString(R.string.agvn_open_not_ready), true);
         } else if (AgvnGameImporter.storageBlocked()) {
             say(getString(R.string.agvn_import_no_permission), true);
-        } else if (busy()) {
+        } else if (busy(this)) {
             say(getString(R.string.agvn_open_busy), false);
         } else {
             new Thread(() -> find(uri), "AgvnOpenArchive").start();
@@ -92,7 +92,7 @@ public final class AgvnOpenArchiveActivity extends AppCompatActivity {
             } else {
                 pending = file;
                 pendingAt = SystemClock.elapsedRealtime();
-                openApp();
+                openApp(this);
                 finish();
             }
         });
@@ -107,13 +107,13 @@ public final class AgvnOpenArchiveActivity extends AppCompatActivity {
     }
 
     /** A game or another screen of the app is open above the library: it is not covered or closed for this. */
-    private boolean busy() {
+    static boolean busy(android.app.Activity self) {
         try {
-            ActivityManager manager = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            ActivityManager manager = (ActivityManager) self.getSystemService(ACTIVITY_SERVICE);
             for (ActivityManager.AppTask task : manager.getAppTasks()) {
                 ComponentName top = task.getTaskInfo().topActivity;
                 String name = top != null ? top.getClassName() : null;
-                if (name != null && !name.equals(getClass().getName()) && !name.equals(MainActivity.class.getName())
+                if (name != null && !name.equals(self.getClass().getName()) && !name.equals(MainActivity.class.getName())
                         && !name.equals(SplashActivity.class.getName())) return true;
             }
         } catch (RuntimeException e) {
@@ -128,15 +128,15 @@ public final class AgvnOpenArchiveActivity extends AppCompatActivity {
                 .setMessage(message)
                 .setNegativeButton(R.string.agvn_close, null)
                 .setOnDismissListener(d -> finish());
-        if (offerApp) dialog.setPositiveButton(R.string.agvn_open_app, (d, w) -> openApp());
+        if (offerApp) dialog.setPositiveButton(R.string.agvn_open_app, (d, w) -> openApp(this));
         dialog.show();
     }
 
     /** The app as the player left it, or started. */
-    private void openApp() {
-        Intent open = getPackageManager().getLaunchIntentForPackage(getPackageName());
-        if (open == null) open = new Intent(this, SplashActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        startActivity(open);
+    static void openApp(android.app.Activity self) {
+        Intent open = self.getPackageManager().getLaunchIntentForPackage(self.getPackageName());
+        if (open == null) open = new Intent(self, SplashActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        self.startActivity(open);
     }
 
     /** The library is on screen: the archive handed over just now is unpacked. */

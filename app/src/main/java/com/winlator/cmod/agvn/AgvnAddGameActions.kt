@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.FolderZip
 import androidx.compose.material3.Icon
@@ -26,15 +27,25 @@ import com.winlator.cmod.R
 
 /**
  * The other ways to add a game, at the bottom of "Thêm game": a folder the scan does not reach, a downloaded archive
- * (unpacked by the app, [AgvnUnpackDialog]) and an .exe picked by hand.
+ * (unpacked by the app, [AgvnUnpackDialog]), a game's link the app downloads itself ([AgvnGameLinkDialog]) and an
+ * .exe picked by hand.
  */
 @Composable
-fun AgvnAddGameActions(landscape: Boolean, onPickFolder: () -> Unit, onPickArchive: () -> Unit, onPickExe: () -> Unit) {
+fun AgvnAddGameActions(
+    landscape: Boolean,
+    onPickFolder: () -> Unit,
+    onPickArchive: () -> Unit,
+    onPickLink: () -> Unit,
+    onPickExe: () -> Unit
+) {
     val folder: @Composable (Modifier) -> Unit = { m ->
         ActionButton(Icons.Outlined.FolderOpen, stringResource(R.string.agvn_add_pick_folder), onPickFolder, m)
     }
     val archive: @Composable (Modifier) -> Unit = { m ->
         ActionButton(Icons.Outlined.FolderZip, stringResource(R.string.agvn_unpack_action), onPickArchive, m)
+    }
+    val link: @Composable (Modifier) -> Unit = { m ->
+        ActionButton(Icons.Outlined.Download, stringResource(R.string.agvn_link_action), onPickLink, m)
     }
     val exe: @Composable (Modifier) -> Unit = { m ->
         TextButton(onClick = onPickExe, modifier = m) { Text(stringResource(R.string.agvn_add_pick_exe), textAlign = TextAlign.Center) }
@@ -43,12 +54,14 @@ fun AgvnAddGameActions(landscape: Boolean, onPickFolder: () -> Unit, onPickArchi
         Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             folder(Modifier.weight(1f))
             archive(Modifier.weight(1f))
+            link(Modifier.weight(1f))
             exe(Modifier.weight(1f))
         }
     } else {
         Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
             folder(Modifier.fillMaxWidth())
             archive(Modifier.fillMaxWidth())
+            link(Modifier.fillMaxWidth())
             exe(Modifier.fillMaxWidth())
         }
     }

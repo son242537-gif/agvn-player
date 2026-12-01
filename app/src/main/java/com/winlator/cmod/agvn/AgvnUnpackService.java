@@ -100,14 +100,14 @@ public final class AgvnUnpackService extends Service {
         }
     }
 
-    private static void channel(NotificationManager manager, Context context) {
+    static void channel(NotificationManager manager, Context context) {
         if (manager.getNotificationChannel(MainActivity.NOTIFICATION_CHANNEL_ID) == null)
             manager.createNotificationChannel(new NotificationChannel(MainActivity.NOTIFICATION_CHANNEL_ID,
                     context.getString(R.string.app_name), NotificationManager.IMPORTANCE_LOW));
     }
 
     /** Back to the app as the player left it. */
-    private static PendingIntent openApp(Context context) {
+    static PendingIntent openApp(Context context) {
         Intent open = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
         if (open == null) open = new Intent(context, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         return PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);

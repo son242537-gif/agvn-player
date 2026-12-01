@@ -150,7 +150,7 @@ Luật mới đã ghi vào `CLAUDE.md` (mục "Fixes Apply to Every Phone", lu�
 |---|---|---|---|
 | C1 | Tải thành phần tuỳ chọn từ GitHub Releases của mình | "Không liên kết ngoài" | APK 718 MB nhỏ lại |
 | C2 | Danh mục hồ sơ game cập nhật qua Releases | Như trên | Hồ sơ mới không chờ bản app |
-| C3 | Tải game từ agvn.io trong app, nối tiếp khi đứt mạng | Như trên | Hết lỗi tệp tải hỏng |
+| C3 | Tải game trong app từ đường dẫn Pixeldrain lấy trên agvn.io, nối tiếp khi đứt mạng | Như trên | Hết lỗi tệp tải hỏng |
 | C4 | Tải RTP từ trang chính thức khi game cần | Như trên | Khỏi bắt người chơi tự chép |
 | C5 | Gói Live2D Cubism Core | "Không mã đóng" | Game Live2D chạy bằng Chạy nhẹ |
 | C6 | Gửi nhật ký một chạm | "Không thu thập" | Người chơi báo lỗi dễ hơn |
@@ -175,9 +175,10 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 
 Ba mục nhóm C chưa làm được ngay dù luật đã cho:
 
-- **C3 (tải game trong app):** anh Sơn cho biết (01/12/2026) agvn.io cần đăng nhập và chỉ dẫn đường tới tệp ở
-  pixeldrain, MediaFire, Google Drive. Luật đang ghi "chỉ từ agvn.io" nên chưa khớp. Đề xuất: tải theo đường dẫn người
-  chơi dán vào, pixeldrain trước (có đường tải thẳng, nối tiếp được, có SHA-256). Chờ anh Sơn đồng ý câu chữ của luật.
+- **C3 (tải game trong app):** mã xong 01/12/2026 ([`tai-game-tu-duong-dan.md`](./tai-game-tu-duong-dan.md)). Anh
+  Sơn cho biết agvn.io chỉ dẫn đường tới tệp ở Pixeldrain, MediaFire, Drive, Buzz. App tải theo đường dẫn người chơi
+  chia sẻ hoặc dán vào, chỉ ở Pixeldrain (tải thẳng được, nối tiếp được, có SHA-256). Câu luật trong `CLAUDE.md` đã
+  sửa theo đó và **chờ anh Sơn xác nhận**. Chưa thử máy.
 - **C5 (Live2D Cubism Core):** phải đọc giấy phép của Live2D và ghi vào `LICENSES.md` trước.
 - **C6 (gửi nhật ký một chạm):** mã xong 01/12/2026 ([`gui-nhat-ky.md`](./gui-nhat-ky.md)). Chờ anh Sơn dựng trạm
   theo `tools/agvn/nhat-ky-worker/README.md` rồi thử máy. Dựng trạm trước, ra bản app có nút sau.

@@ -76,6 +76,12 @@
             android:exported="false" />
 
         <!-- AGVN: unpacking a game archive goes on with the app in the background; dataSync: work on the phone's own files -->
+        <!-- AGVN: "Tải game từ đường dẫn" keeps downloading while the player is elsewhere (agvn/AgvnGameDownload) -->
+        <service
+            android:name="com.winlator.cmod.agvn.AgvnGameDownloadService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+
         <service
             android:name="com.winlator.cmod.agvn.AgvnUnpackService"
             android:foregroundServiceType="dataSync"
@@ -187,6 +193,22 @@
             android:launchMode="singleTop"
             android:excludeFromRecents="true"
             android:exported="false" />
+
+        <!-- AGVN: "Tải game từ đường dẫn" in the share sheet: a game's Pixeldrain link shared from the browser
+             (agvn/AgvnGameLinkActivity). It only hands the link to the library, which asks before downloading. -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnGameLinkActivity"
+            android:label="@string/agvn_link_action"
+            android:theme="@style/AgvnTranslucent"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
 
         <!-- AGVN: "Mở bằng AGVN Player" for a downloaded game archive, from a browser's downloads or a file manager
              (agvn/AgvnOpenArchiveActivity). Archive types by name; a file of an unknown type only when its address ends
