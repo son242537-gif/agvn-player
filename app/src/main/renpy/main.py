@@ -12,8 +12,9 @@
 #   - AGVN_RENPY_PY2: "1" for a Ren'Py 6 or 7 game (Python 2) on trial: agvn_py2.py gives it Python 2's builtins,
 #     division and dict methods.
 #   - AGVN_RENPY_LIVE2D_MISSING: what the error screen says to a Live2D game, in the app's language.
-# Live2D is checked as Ren'Py meant, each start time goes into log.txt once, and Ren'Py waits for the app to be in
-# front instead of closing (agvn_mobile.py), all through ModuleHooks. Then Ren'Py's renpy.py
+# Live2D is checked as Ren'Py meant, each start time goes into log.txt once, Ren'Py waits for the app to be in
+# front instead of closing (agvn_mobile.py), and scripts an older Ren'Py compiled are used as they are
+# (agvn_rpyc.py), all through ModuleHooks. Then Ren'Py's renpy.py
 # runs unchanged, in this module, so its path functions are the ones Ren'Py calls.
 
 import importlib.abc
@@ -215,6 +216,12 @@ if os.environ.get("AGVN_RENPY_PY2") == "1":
         agvn_py2.install(ModuleHooks.HOOKS)
     except Exception as e:
         print("AGVN: Python 2 support:", e)
+
+try:  # scripts compiled by an older Ren'Py are used as they are, not compiled again (agvn_rpyc.py)
+    import agvn_rpyc
+    agvn_rpyc.hook(ModuleHooks.HOOKS)
+except Exception as e:
+    print("AGVN: older scripts:", e)
 
 sys.meta_path.insert(0, ModuleHooks())
 quit_file = os.environ.get("AGVN_RENPY_QUIT_FILE")

@@ -82,16 +82,25 @@ Ghi chú từng mục:
 
 Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản thử mã 120):
 
-- **A6 (Ren'Py), hai trong ba việc** (`app/src/main/renpy/agvn_mobile.py`):
+- **A6 (Ren'Py), cả ba việc** (`app/src/main/renpy/agvn_mobile.py`, `agvn_rpyc.py`):
   - Ren'Py 8.5.3 tự thoát nếu app không ở trước màn hình đúng lúc nó vẽ màn đầu ("App not focused at interface
     start, shutting down early"): người chơi liếc sang app khác lúc game nạp lâu, một hộp thoại che game, hoặc màn
     hình tắt. Giờ nó chờ app trở lại, bao lâu cũng chờ.
   - Android báo "sắp hết bộ nhớ" mà Ren'Py không làm gì. Giờ nó xả bộ đệm ảnh (tới 400 MB), nhiều nhất 30 giây một lần.
-  - **Chưa làm: nhận `.rpyc` đời cũ.** Ren'Py chỉ dịch lại `.rpy` khi mã băm của `.rpy` khác mã ghi trong `.rpyc`.
-    Bỏ qua bước so đó thì bản dịch hay bản mod chép đè `.rpy` sẽ không được nạp. Muốn làm đúng phải biết cách tính mã
-    băm của từng đời Ren'Py cũ, chưa có trong tay.
+  - **Nhận `.rpyc` đời cũ** (01/12/2026, `agvn_rpyc.py`). Ren'Py ghi ở cuối mỗi `.rpyc` mã MD5 của tệp `.rpy` gốc.
+    Mã khác thì nó biên dịch lại `.rpy`. Từ 8.4, mã được tính kèm một dấu riêng, nên game làm bằng Ren'Py 6.99 tới 8.3
+    mà có kèm tệp `.rpy` (hay gặp ở bản Việt hóa) bị biên dịch lại toàn bộ lúc mở lần đầu: vài phút trên điện thoại, và
+    tốn RAM mà máy yếu không có. Em đọc `renpy/script.py` ở từng bản phát hành trong kho công khai của Ren'Py:
+    6.99 tới 8.3.7 và 7.8.7 tính `md5(rpy)`; 8.4 trước khi phát hành dùng dấu `_2025-06-10` rồi `_2025-06-16`; 8.4.0
+    tới 8.5.3 dùng `_2025-07-06`. Giờ `.rpyc` nào khớp với `.rpy` theo một trong các cách cũ thì được dùng luôn.
+    `.rpy` đã bị sửa sau đó (bản dịch, bản mod chép đè) thì không khớp và vẫn được biên dịch như trước. Game Ren'Py
+    6.18 trở về trước (đọc `.rpy` kiểu văn bản) vẫn biên dịch lại như cũ. Đã chạy thử với đúng hàm
+    `Script.load_appropriate_file` của Ren'Py 8.5.3.
   - Thử máy: mở một game Ren'Py lớn, trong lúc nó nạp thì chuyển sang app khác 20 giây rồi quay lại: game vẫn vào, không
     văng về thư viện. `log.txt` có dòng "the app is not in front…: waiting, not closing".
+  - Thử máy (`.rpyc` đời cũ): một game Ren'Py 7 hoặc 8.0–8.3 có cả `.rpy` và `.rpyc` trong thư mục `game`, chưa mở lần
+    nào trên bản này. Mở lần đầu: vào nhanh như các lần sau, `log.txt` có dòng "scripts compiled by an older Ren'Py
+    are used as they are". Sửa một chữ trong một tệp `.rpy` rồi mở lại: chữ mới hiện trong game.
 - **A7 (MV/MZ), ba việc:**
   - `html-recover.js`: lỗi "The play() request was interrupted" không còn làm game MZ dừng với màn lỗi.
   - `html-recover.js`: khi trình duyệt thu hồi bộ nhớ đồ họa (mất ngữ cảnh WebGL) và 5 giây sau chưa trả lại, trang
@@ -169,7 +178,7 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 |---|---|---|
 | 0 | Lưới an toàn: nhánh dự phòng, cách quay về, kênh bản thử (C8), luật mới | Xong 01/12/2026, chưa thử máy |
 | 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A2 và A4 xong, chưa thử máy |
-| 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Xong 01/12/2026 trừ một phần của A6 (`.rpyc` đời cũ), chưa thử máy |
+| 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Xong 01/12/2026, chưa thử máy |
 | 3 | Tải game từ đường dẫn (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C2, C1, C4 chưa làm |
 | 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | Chưa làm |
 
