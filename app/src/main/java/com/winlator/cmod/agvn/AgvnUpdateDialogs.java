@@ -28,6 +28,8 @@ import java.net.UnknownHostException;
 public final class AgvnUpdateDialogs {
     private static final String TAG = "AGVN";
     static final String PREF_AUTO = "agvn_update_auto";
+    /** "Nhận bản thử": this phone also reads the test build (AgvnUpdateInfo.BETA_URL). Off unless the player asks. */
+    static final String PREF_BETA = "agvn_update_beta";
     static final String PREF_LAST_CHECK = "agvn_update_last_check";
 
     private AgvnUpdateDialogs() {}
@@ -44,6 +46,7 @@ public final class AgvnUpdateDialogs {
         current.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         box.addView(current);
         box.addView(checkBox(activity, R.string.agvn_update_auto, prefs, PREF_AUTO, true));
+        box.addView(checkBox(activity, R.string.agvn_update_beta, prefs, PREF_BETA, false));
         new AlertDialog.Builder(activity)
                 .setTitle(R.string.agvn_update_title)
                 .setView(box)

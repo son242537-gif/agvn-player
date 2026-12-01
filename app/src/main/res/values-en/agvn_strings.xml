@@ -320,6 +320,7 @@
     <string name="agvn_update_summary">Using version %1$s</string>
     <string name="agvn_update_current">Current version: %1$s</string>
     <string name="agvn_update_auto">Check for a new version daily when the app opens</string>
+    <string name="agvn_update_beta">Get test builds: new features earlier, less tested, may have bugs</string>
     <string name="agvn_update_check">Check for updates</string>
     <string name="agvn_update_close">Close</string>
     <string name="agvn_update_checking">Checking for a new version…</string>

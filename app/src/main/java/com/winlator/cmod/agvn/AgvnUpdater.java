@@ -47,9 +47,26 @@ public final class AgvnUpdater {
         return fetch(null);
     }
 
-    /** {@link #fetch()}, a server's error for the player in {@code context}'s language (null: Vietnamese). */
+    /**
+     * {@link #fetch()}, a server's error for the player in {@code context}'s language (null: Vietnamese). With "Nhận
+     * bản thử" on, the test build when it is the newer one; a test build that cannot be read is no error.
+     */
     public static AgvnUpdateInfo fetch(Context context) throws IOException {
-        return AgvnUpdateInfo.parse(getText(context, AgvnUpdateInfo.LATEST_URL));
+        AgvnUpdateInfo stable = AgvnUpdateInfo.parse(getText(context, AgvnUpdateInfo.LATEST_URL));
+        if (context == null || !wantsBeta(context)) return stable;
+        AgvnUpdateInfo beta = null;
+        try {
+            beta = AgvnUpdateInfo.parse(getText(context, AgvnUpdateInfo.BETA_URL));
+        } catch (IOException e) {
+            android.util.Log.i("AGVN", "test build not read: " + e.getMessage());
+        }
+        return AgvnUpdateInfo.newest(stable, beta != null && beta.isBeta() ? beta : null);
+    }
+
+    /** True when the player turned "Nhận bản thử" on (off unless they did). */
+    public static boolean wantsBeta(Context context) {
+        return androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
+                .getBoolean(AgvnUpdateDialogs.PREF_BETA, false);
     }
 
     public static long installedCode(Context context) {

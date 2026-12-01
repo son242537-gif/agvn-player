@@ -320,6 +320,7 @@
     <string name="agvn_update_summary">当前版本 %1$s</string>
     <string name="agvn_update_current">当前版本：%1$s</string>
     <string name="agvn_update_auto">每天打开应用时自动检查新版本</string>
+    <string name="agvn_update_beta">接收测试版：更早获得新功能，测试较少，可能有问题</string>
     <string name="agvn_update_check">检查更新</string>
     <string name="agvn_update_close">关闭</string>
     <string name="agvn_update_checking">正在检查新版本…</string>

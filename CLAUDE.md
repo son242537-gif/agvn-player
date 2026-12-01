@@ -23,8 +23,12 @@ A Vietnamese-first emulation environment for PC games on weak Android phones (Ad
 - **File size:** Keep newly created files ≤ 200 lines; split if larger.
 - **Naming:** Kebab-case files/directories (already enforced by upstream); class names in PascalCase; constants in SCREAMING_SNAKE_CASE.
 
-### Fixes Apply to Every Phone (maintainer's rule, 2026-10-05)
-- A fix is general: it works from what a game did on the phone (its log: an error box, a crash, a black screen, running out of RAM), on any phone. It is never switched on by the phone's model, GPU or RAM alone.
+### Fixes Apply to Every Phone (maintainer's rule, 2026-10-05; widened 2026-12-01)
+- A fix is general: it works from what a game did on the phone (its log: an error box, a crash, a black screen, running out of RAM), on any phone.
+- Since 2026-12-01 a fix may also be switched on before any game fails, so that a phone need not fail once first:
+  - from what the app's own check on that phone found (does this driver open the GPU, does this decoder start);
+  - from the phone's hardware (GPU, chip, RAM), when a report from such a phone showed the failure. The code names
+    that report, and gives way to a check on the phone once one can tell.
 - Never sacrifice games that already run well to fix one game on one phone: no lower quality, fewer frames or extra prompts for them. A fix with a cost is offered when its problem shows, not turned on for every phone of a kind.
 - An offer that did not help is not made again, and a run that froze or failed never counts as one that ran well.
 
@@ -49,6 +53,15 @@ A Vietnamese-first emulation environment for PC games on weak Android phones (Ad
 2. **No features requiring root or in-app ADB self-pairing** (security risk for non-technical users).
 
 3. **No in-app telemetry, ads, or external links** (except agvn.io in About screen and diagnostic exports).
+   - Nothing is sent or fetched by itself, and no third-party account is ever needed. What follows are the
+     maintainer's exceptions; each sends nothing about the device.
+   - Downloads the player asks for (maintainer's decision, 2026-12-01), checked by size and SHA-256 wherever the app
+     knows them:
+     - optional parts of the app and the game profile list, only from this repository's GitHub Releases;
+     - AGVN's games, only from agvn.io;
+     - a game's run-time package (RTP), only from its maker's official site.
+   - A log the player chooses to send (2026-12-01): only on their tap, and they can see what goes. No key or token
+     for it is ever in the APK.
    - Exception, approved by the maintainer: the in-app updater (`agvn/AgvnUpdater`).
      - It reads `agvn-update.txt` and the APK named there, only from this repository's GitHub Releases.
      - It sends nothing about the device.
@@ -91,13 +104,20 @@ rarer methods through 7-Zip 25.01, a separate program committed as `app/src/main
 `scripts/agvn/7zip/build-7zz.sh` (`--host` builds a PC copy the unit tests use when it is there).
 
 ### Publish an Update (maintainer's PC only)
-Phones update themselves from GitHub Releases (Cài đặt → Cập nhật ứng dụng). There is one channel: every phone gets the
-newest release, and there are no test builds. The script builds with the release key, so it runs only on the
+Phones update themselves from GitHub Releases (Cài đặt → Cập nhật ứng dụng). There are two channels (maintainer's
+decision, 2026-12-01): the release every phone gets, and a test build ("bản thử") that only a phone whose player
+turned "Nhận bản thử" on reads. A large change, or one no device has run, goes to the test build first and to every
+phone some days later, with a higher version code. The script builds with the release key, so it runs only on the
 maintainer's PC, after `gh auth login`:
 ```powershell
 # release v<AGVN_VERSION_NAME> from gradle.properties; Bypass because Windows blocks .ps1 files by default
 powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1
+# the test build: one pre-release with the fixed tag "ban-thu", replaced each time
+powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -BanThu
 ```
+- Going back: the last version that ran well on every phone is kept on a branch (`agvn/backup-<version>`, now
+  `agvn/backup-0.1.115`). Android installs only a higher code, so going back means releasing that branch again with a
+  higher code. See "Quay về bản cũ" in [`docs/agvn/cap-nhat-ung-dung.md`](./docs/agvn/cap-nhat-ung-dung.md).
 - Before each release, a cloud session raises `AGVN_VERSION_CODE` and `AGVN_VERSION_NAME` in `gradle.properties`.
   Android only installs a higher code over the installed one.
 - It also writes the player-facing notes to `docs/agvn/release/ghi-chu-phat-hanh-v<version>.txt`.

@@ -107,6 +107,12 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   và GPL 3.
 - **Chương trình chạy riêng** (ví dụ proot, 7-Zip) chỉ đi kèm app, không ảnh hưởng giấy phép của app.
 - **Không dùng:**
-  - Mã đóng, ví dụ JoiPlay và MTool.
+  - Mã đóng, ví dụ JoiPlay và MTool. Xem cách họ làm, phiên bản và cấu hình họ dùng thì được
+    (`hoc-tu-app-khac.md`); chép mã, script hay tệp chạy của họ thì không.
   - Mã có giấy phép cấm sửa hoặc cấm thương mại.
+- **Xét từng món** (quyết định của anh Sơn, 01/12/2026): thư viện hoặc dữ liệu có bản quyền riêng nhưng nhà làm cho
+  phát lại miễn phí, ví dụ Live2D Cubism Core và gói RTP của RPG Maker.
+  - Trước khi gói vào APK hay cho app tải về, đọc giấy phép của món đó và ghi vào tệp này: tên, phiên bản, nguồn chính
+    thức, điều khoản cho phép, và cách nó đi cùng app GPL 3 (tiến trình riêng hay cùng tiến trình).
+  - Chưa ghi ở đây thì chưa dùng. Đến 01/12/2026 chưa món nào được xét.
 - **Nguồn tải:** chỉ tải từ nguồn chính thức, và ghi phiên bản cùng SHA-256 vào `scripts/agvn/pins.txt`.

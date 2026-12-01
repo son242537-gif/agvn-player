@@ -31,10 +31,47 @@ cần bấm "Cập nhật", rồi bấm "Cập nhật" thêm một lần trên h
   kiểm tra", và bản cũ vẫn chạy bình thường. App không tự tải, không tự cài. Mọi thay đổi ở phần cập nhật phải giữ
   đúng điều này.
 
-## Một kênh
+## Hai kênh: bản cho mọi máy và bản thử
 
-Mỗi bản là một release `v0.1.3`, `v0.1.4`… trên GitHub. App chỉ đọc release mới nhất ("Latest"), nên mọi máy nhận cùng
-một bản. Không có bản thử nghiệm.
+Quyết định của anh Sơn ngày 01/12/2026, thay cho "một kênh, không có bản thử" trước đó.
+
+- **Bản cho mọi máy:** mỗi bản là một release `v0.1.3`, `v0.1.4`… trên GitHub. App đọc release mới nhất ("Latest").
+- **Bản thử:** một pre-release duy nhất, thẻ cố định `ban-thu`, mỗi lần đăng thay bản thử trước. GitHub không bao giờ
+  coi pre-release là "Latest", nên máy thường không thấy nó.
+  - Chỉ máy có người chơi tự bật "Nhận bản thử" (Cài đặt → Cập nhật ứng dụng) mới đọc thêm
+    `releases/download/ban-thu/agvn-update.txt`, và nhận bản nào có mã cao hơn trong hai bản.
+  - Trong app, bản thử có tên dạng `0.1.116-thu118` (phiên bản, rồi mã), để đọc nhật ký biết ngay là bản thử.
+  - Thẻ `ban-thu` trỏ đúng commit đã dựng bản thử đang đăng, nên mã nguồn của bản thử vẫn công khai.
+- **Mã phiên bản tăng chung cho cả hai kênh.** Bản cho mọi máy đăng sau một bản thử phải có mã cao hơn bản thử đó, để
+  máy đang dùng bản thử chuyển sang được. Script tự kiểm điều này.
+- **Cách dùng:** việc lớn hoặc chưa thử trên máy thì đăng bản thử trước. Ổn vài ngày, không ai báo lỗi, mới tăng mã và
+  đăng cho mọi máy.
+
+```powershell
+# Đăng bản thử (cùng nhánh, cùng gradle.properties; tên trong app tự thêm -thu<mã>)
+powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -BanThu
+```
+
+## Quay về bản cũ khi bản mới lỗi
+
+Android không cài đè bản có mã thấp hơn, nên "quay về" nghĩa là **phát hành lại mã nguồn cũ với mã phiên bản cao hơn**.
+
+- **Bản dự phòng hiện tại:** 0.1.115 (mã 117), commit `952b1794`.
+  - Nhánh giữ mã nguồn: `agvn/backup-0.1.115` (cũng là thẻ `v0.1.115`).
+  - APK đã ký, đường dẫn cố định, không đổi khi có bản mới:
+    `https://github.com/son242537-gif/agvn-player/releases/download/v0.1.115/AGVN-Player.apk`
+    (SHA-256 `5094fa791f335b0b9cb029538e41d722fe364384b9e0e66b4e09bd3dcf92bd1c`).
+- **Một máy muốn quay về ngay:** gỡ app rồi cài APK ở đường dẫn trên. Gỡ app thì mất cài đặt và thư viện trong app;
+  thư mục game trên bộ nhớ máy vẫn còn, thêm lại là được. Không gỡ thì Android từ chối cài bản mã thấp hơn.
+- **Mọi máy quay về, không ai phải gỡ app:**
+  1. Phiên cloud tạo commit trên nhánh `agvn/backup-0.1.115`: chỉ tăng `AGVN_VERSION_CODE` lên cao hơn mọi bản đã
+     đăng (cả bản thử) và đặt `AGVN_VERSION_NAME` mới, kèm ghi chú phát hành.
+  2. Trên PC: `git fetch origin`, `git checkout agvn/backup-0.1.115`, `git pull`, rồi chạy script như thường.
+  3. Máy nào cũng nhận nó như một bản cập nhật bình thường. Cài đặt và game của người chơi giữ nguyên.
+- **Bản vá gấp trong lúc nhánh chính đang có việc lớn chưa thử:** cũng làm trên nhánh dự phòng, chỉ lấy đúng commit
+  cần vá, rồi phát hành từ đó.
+- Khi một bản mới đã chạy ổn trên mọi máy, bản đó thành bản dự phòng mới: tạo nhánh `agvn/backup-<phiên bản>` tại
+  commit của nó và sửa ba dòng ở mục "Bản dự phòng hiện tại".
 
 ## Đăng bản mới (trên PC của anh Sơn)
 

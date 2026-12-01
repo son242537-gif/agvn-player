@@ -320,6 +320,7 @@
     <string name="agvn_update_summary">Memakai versi %1$s</string>
     <string name="agvn_update_current">Versi saat ini: %1$s</string>
     <string name="agvn_update_auto">Periksa versi baru tiap hari saat aplikasi dibuka</string>
+    <string name="agvn_update_beta">Terima versi uji: fitur baru lebih awal, belum banyak diuji, mungkin ada bug</string>
     <string name="agvn_update_check">Periksa pembaruan</string>
     <string name="agvn_update_close">Tutup</string>
     <string name="agvn_update_checking">Memeriksa versi baru…</string>

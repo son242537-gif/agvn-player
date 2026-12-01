@@ -320,6 +320,7 @@
     <string name="agvn_update_summary">Đang dùng bản %1$s</string>
     <string name="agvn_update_current">Bản đang dùng: %1$s</string>
     <string name="agvn_update_auto">Tự kiểm tra bản mới mỗi ngày khi mở app</string>
+    <string name="agvn_update_beta">Nhận bản thử: có tính năng mới sớm hơn, chưa thử kỹ nên có thể lỗi</string>
     <string name="agvn_update_check">Kiểm tra cập nhật</string>
     <string name="agvn_update_close">Đóng</string>
     <string name="agvn_update_checking">Đang kiểm tra bản mới…</string>

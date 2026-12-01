@@ -314,6 +314,7 @@
     <string name="agvn_update_summary">Gamit ang bersyon %1$s</string>
     <string name="agvn_update_current">Kasalukuyang bersyon: %1$s</string>
     <string name="agvn_update_auto">Kusang tingnan ang bagong bersyon araw-araw pagbukas ng app</string>
+    <string name="agvn_update_beta">Tumanggap ng test build: mas maagang bagong feature, kulang pa sa pagsubok, maaaring may bug</string>
     <string name="agvn_update_check">Tingnan kung may update</string>
     <string name="agvn_update_close">Isara</string>
     <string name="agvn_update_checking">Tinitingnan kung may bagong bersyon…</string>

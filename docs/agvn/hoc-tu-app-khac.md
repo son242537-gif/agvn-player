@@ -84,7 +84,10 @@ Ghi chú từng mục:
 - **B7:** APK của MTool kèm bản vá mã nguồn và ghi kho `github.com/zths/mtool-proton-wine`. Phải tự build Proton từ mã
   nguồn; không lấy DLL của họ. Chưa mở được kho đó để kiểm.
 
-## C. Cần anh Sơn quyết về luật trước
+## C. Việc cần đổi luật (anh Sơn đã đồng ý cả nhóm, 01/12/2026)
+
+Luật mới đã ghi vào `CLAUDE.md` (mục "Fixes Apply to Every Phone", luật cứng 3, "Publish an Update") và `LICENSES.md`
+(mục "Xét từng món").
 
 | # | Việc | Luật đang chặn | Lợi |
 |---|---|---|---|
@@ -99,6 +102,26 @@ Ghi chú từng mục:
 
 Lý lẽ từng mục ở phần trả lời anh ngày 01/12/2026. C5 và C6 còn vướng ngoài luật: giấy phép của Live2D chưa đọc; gửi
 nhật ký cần máy chủ nhận và không được để khoá bí mật trong APK.
+
+## Thứ tự làm (anh Sơn: làm cả A, B, C, chậm mà chắc)
+
+Mỗi đợt lên **bản thử** trước (`dang-ban-cap-nhat.ps1 -BanThu`), anh Sơn thử máy, ổn mới phát hành cho mọi máy. Bản dự
+phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về bản cũ").
+
+| Đợt | Việc | Trạng thái |
+|---|---|---|
+| 0 | Lưới an toàn: nhánh dự phòng, cách quay về, kênh bản thử (C8), luật mới | Xong 01/12/2026, chưa thử máy |
+| 1 | KiriKiri và Wolf trên Wine: A1–A5 | Chưa làm |
+| 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Chưa làm |
+| 3 | Phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | Chưa làm |
+| 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | Chưa làm |
+
+Ba mục nhóm C chưa làm được ngay dù luật đã cho:
+
+- **C3 (tải game từ agvn.io):** cần anh Sơn cho biết agvn.io phát tệp game ra sao (đường dẫn, có cần đăng nhập không,
+  có mã băm không).
+- **C5 (Live2D Cubism Core):** phải đọc giấy phép của Live2D và ghi vào `LICENSES.md` trước.
+- **C6 (gửi nhật ký một chạm):** cần một nơi nhận do anh Sơn dựng. Không để khoá hay token trong APK.
 
 ## D. Không làm
 

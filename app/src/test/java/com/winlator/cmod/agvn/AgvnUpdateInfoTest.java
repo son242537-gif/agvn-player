@@ -33,6 +33,29 @@ public class AgvnUpdateInfoTest {
         assertFalse(info.isNewerThan(7));
     }
 
+    /** "Nhận bản thử" (01/12/2026): the test build is one pre-release with a fixed tag; a phone takes the newer one. */
+    @Test
+    public void aPhoneThatAskedGetsTheTestBuildWhileItIsTheNewerOne() {
+        String releases = "https://github.com/son242537-gif/agvn-player/releases/download/";
+        assertEquals(releases + "ban-thu/agvn-update.txt", AgvnUpdateInfo.BETA_URL);
+        AgvnUpdateInfo stable = AgvnUpdateInfo.parse(manifest(APK, SHA));
+        AgvnUpdateInfo beta = AgvnUpdateInfo.parse(manifest(releases + "ban-thu/AGVN-Player.apk", SHA)
+                .replace("versionCode=7", "versionCode=9").replace("versionName=0.1.3", "versionName=0.1.4-thu9"));
+        assertNotNull(beta);
+        assertTrue(beta.isBeta());
+        assertFalse(stable.isBeta());
+        assertEquals("0.1.4-thu9", AgvnUpdateInfo.newest(stable, beta).versionName);
+        assertEquals("no test build published, or it could not be read", stable, AgvnUpdateInfo.newest(stable, null));
+        assertEquals(beta, AgvnUpdateInfo.newest(null, beta));
+        assertNull(AgvnUpdateInfo.newest(null, null));
+        // the release for every phone that follows has a higher code: a phone on the test build moves on to it
+        AgvnUpdateInfo next = AgvnUpdateInfo.parse(manifest(APK, SHA).replace("versionCode=7", "versionCode=10"));
+        assertEquals(10, AgvnUpdateInfo.newest(next, beta).versionCode);
+        assertFalse(AgvnUpdateInfo.newest(next, beta).isBeta());
+        assertEquals("the same code: the release for every phone", stable, AgvnUpdateInfo.newest(stable,
+                AgvnUpdateInfo.parse(manifest(releases + "ban-thu/AGVN-Player.apk", SHA))));
+    }
+
     @Test
     public void refusesApksFromElsewhereAndBrokenFiles() {
         assertNull(AgvnUpdateInfo.parse(manifest("http://github.com/son242537-gif/agvn-player/releases/download/v1/a.apk", SHA)));

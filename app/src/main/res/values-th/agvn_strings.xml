@@ -320,6 +320,7 @@
     <string name="agvn_update_summary">กำลังใช้เวอร์ชัน %1$s</string>
     <string name="agvn_update_current">เวอร์ชันที่ใช้อยู่: %1$s</string>
     <string name="agvn_update_auto">ตรวจหาเวอร์ชันใหม่ทุกวันเมื่อเปิดแอป</string>
+    <string name="agvn_update_beta">รับเวอร์ชันทดสอบ: ได้ฟีเจอร์ใหม่ก่อน ยังทดสอบไม่มาก อาจมีบั๊ก</string>
     <string name="agvn_update_check">ตรวจหาอัปเดต</string>
     <string name="agvn_update_close">ปิด</string>
     <string name="agvn_update_checking">กำลังตรวจหาเวอร์ชันใหม่…</string>
