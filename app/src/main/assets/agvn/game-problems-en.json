@@ -100,6 +100,10 @@
       "title": "The game froze right after changing display mode",
       "cause": "The game just changed resolution or turned on vsync (DXVK rebuilds the swapchain, often when entering a menu), then drew no more frames and froze: it is waiting for the screen to report that the last frame was shown, and that report never comes. With Present Wait off, the game stops waiting for it. If that doesn't work, \"Frame sync\" makes the game wait for each frame another way."
     },
+    "froze-probing": {
+      "title": "The game searched tens of thousands of times for a file that isn't there",
+      "cause": "The game froze because it looks for a file that isn't in its folder over and over, tens of thousands of times (common in Unity games: Mono looks for a DLL only the Unity Editor has). On a PC each search costs almost nothing; on Android's storage each one is much slower, so the game can stand still for a few minutes before it goes on. The app already answers these searches as fast as it can. Try waiting a few more minutes; if the game still doesn't move, send the logs so AGVN can look further. This isn't a fault of the game or the phone, and the CPU emulator fixes don't help."
+    },
     "froze-waiting": {
       "title": "The game froze: its threads wait for each other forever",
       "cause": "The game stopped drawing and stands still while the CPU barely runs: the game is no longer loading anything, its threads are waiting for each other and none of them goes on (often while loading a scene or right after the game starts up). This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. Lowering Graphics doesn't help. Each fix below makes the game a bit slower, so the app only offers them when the game freezes like this."

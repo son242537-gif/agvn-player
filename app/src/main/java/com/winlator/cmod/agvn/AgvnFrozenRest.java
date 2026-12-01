@@ -14,7 +14,12 @@ import java.util.List;
  * no critical section timeout ({@link AgvnLockWatch}): Mono and Unity wait through SRW locks, condition variables and
  * WaitOnAddress, which Wine does not report. "Tắt Present Wait" and "Đồng bộ khung hình" changed nothing. Its FEX
  * ran with half-barrier rewrites on, the setting {@link AgvnLockFixes} turns off for a game stuck on a lock.
- * Pure Java but for {@link AgvnSlowWatch.Sample}, itself pure.
+ *
+ * <p>Kameko (Unity 6000.0, Naninovel, POCO F8 Pro, 01/12/2026) stopped at the same step and went on after 3.5 minutes:
+ * with WINEDEBUG=+file its main thread looked for UnityEditor.CoreModule 250,000 times, each miss on shared storage a
+ * trip to Android's storage service, at about 10% of a core. Fuck Everything most likely did the same; 0.1.114 answers
+ * those misses ({@link AgvnFastDir}), and a game that still freezes while they come is told so ("froze-probing", before
+ * "froze-waiting"). Pure Java but for {@link AgvnSlowWatch.Sample}, itself pure.
  */
 final class AgvnFrozenRest {
     /** A busiest thread under this share of a core, frozen: at rest. */

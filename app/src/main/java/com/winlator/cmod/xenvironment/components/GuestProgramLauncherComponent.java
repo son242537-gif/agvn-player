@@ -420,6 +420,8 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
             ld_preload += fakeinputDest.getAbsolutePath();
         }
 
+        ld_preload = com.winlator.cmod.agvn.AgvnFastDir.preload(ld_preload, nativeLibDir, imageFs.getLibDir(), this.envVars); // AGVN
+
         File[] jpegCandidates = new File[] {
             new File("/system/lib64/libjpeg.so"),
             new File("/system_ext/lib64/libjpeg.so"),

@@ -523,6 +523,26 @@ public class AgvnDoctorTest {
     }
 
     @Test
+    public void aGameFrozenWhileItSearchesForAMissingFileIsToldSo() {
+        // Kameko (Unity 6000.0 Mono, POCO F8 Pro, 01/12/2026): Mono looked for UnityEditor.CoreModule 250,000 times;
+        // libagvnfastdir.so says so in Wine's output from the 10,000th answer on
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.started = true;
+        ev.playerQuit = true;
+        ev.seconds = 120;
+        ev.shownS = 5;
+        ev.frozenS = 100;
+        ev.frozenPresses = 8;
+        ev.frozenCpu = 0.1;
+        ev.lines.addAll(AgvnSwapchainStuckTest.FUCK_EVERYTHING);
+        ev.lines.add("[AGVN] Tra tệp: 10000 lần tìm tệp không có trong thư mục game được trả lời từ danh sách đã đọc, lần"
+                + " cuối: /data/user/0/com.agvn.player/files/imagefs/home/xuser/.wine/dosdevices/f:/AGVN/KAMEKO/Kameko_Data"
+                + "/Managed/Facades/UnityEditor.CoreModule.exe");
+        assertEquals("not the threads, nor the CPU emulator", "froze-probing", found(ev));
+        assertEquals(Arrays.asList("send-logs"), catalog.byId("froze-probing").fixes);
+    }
+
+    @Test
     public void aFrozenGameAtRestRightAfterItsSwapChainIsStillTheSwapChainsFirst() {
         AgvnEvidence ev = new AgvnEvidence();
         ev.started = true;

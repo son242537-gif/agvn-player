@@ -1,0 +1,6 @@
+AGVN Player v0.1.114 - agvn.io
+
+Sửa:
+- Game Unity (như KAMEKO, Fuck Everything) đứng màn hình đen vài phút ngay sau khi khởi động: app giờ tìm tệp trong thư mục game trên bộ nhớ máy nhanh hơn nhiều. Game tìm đi tìm lại một tệp không có hàng trăm nghìn lần; trước đây mỗi lần phải đọc lại cả thư mục trên bộ nhớ máy, nay app nhớ danh sách thư mục nên trả lời ngay. Không cần sửa tệp game.
+- Nếu game vẫn đứng vì việc tìm tệp này, "Tự sửa lỗi" nói đúng nguyên nhân thay vì đề nghị các cách sửa giả lập CPU.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

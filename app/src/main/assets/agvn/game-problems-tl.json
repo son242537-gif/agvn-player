@@ -100,6 +100,10 @@
       "title": "Nag-freeze ang game pagkatapos magpalit ng display mode",
       "cause": "Kakapalit lang ng game ng resolution o kaka-on lang ng vsync (binuo ulit ng DXVK ang swapchain, kadalasan pagpasok sa menu), saka hindi na gumuhit ng bagong frame at tumigil: hinihintay nito ang abiso ng screen na lumabas na ang naunang frame, pero hindi dumarating ang abisong iyon. Kapag naka-off ang Present Wait, hindi na hihintayin ng game ang abisong ito. Kung hindi pa rin gumana, ipinaghihintay ng \"Frame sync\" ang game sa bawat frame sa ibang paraan."
     },
+    "froze-probing": {
+      "title": "Libu-libong beses hinanap ng laro ang isang file na wala",
+      "cause": "Nag-freeze ang laro dahil paulit-ulit nitong hinahanap ang isang file na wala sa folder nito, libu-libong beses (karaniwan sa mga larong Unity: hinahanap ng Mono ang isang DLL na nasa Unity Editor lang). Sa PC halos walang gastos ang bawat paghahanap; sa storage ng Android mas mabagal ang bawat isa, kaya maaaring nakatigil ang laro nang ilang minuto bago magpatuloy. Sinasagot na ng app ang mga paghahanap na ito nang pinakamabilis na kaya nito. Subukang maghintay pa nang ilang minuto; kung nakatigil pa rin ang laro, ipadala ang logs para masuri pa ng AGVN. Hindi ito kasalanan ng laro o ng telepono, at hindi nakakatulong ang mga ayos sa CPU emulator."
+    },
     "froze-waiting": {
       "title": "Nag-freeze ang laro: naghihintayan nang walang hanggan ang mga thread nito",
       "cause": "Tumigil sa pagguhit ang laro at nakatigil lang habang halos hindi gumagana ang CPU: wala nang nilo-load ang laro, naghihintayan ang mga thread nito at walang isa man ang nagpapatuloy (madalas habang naglo-load ng eksena o pagkasimula ng laro). Hindi ito problema sa data ng laro: nasa paraan ng pagpapatakbo ng CPU emulator o ng Wine sa mga thread ng laro sa telepono ang problema. Hindi nakakatulong ang pagbaba ng Graphics. Bawat ayos sa ibaba ay nagpapabagal nang kaunti sa laro, kaya inaalok lang ito ng app kapag ganito nag-freeze ang laro."

@@ -4957,6 +4957,10 @@ Anh Sơn yêu cầu ngày 30/11/2026: một game Ren'Py chạy bằng Windows d�
 
 ## Game đứng hình mà CPU gần như nghỉ: các luồng chờ nhau, không phải swapchain (bản 0.1.113)
 
+> **Sửa lại ngày 01/12/2026:** báo cáo Kameko (mục bản 0.1.114 bên dưới) cho thấy chỗ đứng này của game Unity 6 +
+> Naninovel nhiều khả năng là Mono dò một DLL không có hàng trăm nghìn lần trên bộ nhớ máy, không phải các luồng chờ
+> nhau. Mục `froze-waiting` vẫn giữ cho game đứng mà không có dấu hiệu dò tệp.
+
 Báo cáo ngày 30/11/2026: Fuck Everything (Unity 6000.3.11f1, Mono, Naninovel, D3D11 qua DXVK 2.3.1). Máy vivo V2453A,
 Snapdragon 8 Elite (SM8735), Adreno 825, Android 16, Proton 9 arm64ec, FEX 2601, app 0.1.112. Gói game của AGVN có
 `AGVN.dll` (Việt hóa và bảng cheat) và `Plugins\x86_64\steam_api64.dll`.
@@ -4999,3 +5003,62 @@ Snapdragon 8 Elite (SM8735), Adreno 825, Android 16, Proton 9 arm64ec, FEX 2601,
   3. Nếu vẫn đứng: thoát, thử nút kế tiếp ("Tắt Esync: Wine đồng bộ các luồng theo cách cũ"), rồi gửi nhật ký.
   4. Hồi quy: một game Unity D3D11 chạy được vẫn như cũ; game đứng ngay sau khi đổi độ phân giải vẫn được đề nghị
      "Tắt Present Wait".
+
+## Game Unity đứng vài phút vì Mono dò một DLL không có: tra tệp nhanh trên bộ nhớ máy (bản 0.1.114)
+
+Báo cáo ngày 01/12/2026: KAMEKO: Cosplay Love Story (Unity 6000.0.69 Mono, Naninovel, gbe_fork). Máy POCO F8 Pro, app
+0.1.102, Proton 9 arm64ec. Bản gốc và bản Việt hóa đều đen màn hình khoảng 3,5 phút sau dòng Odin của `Player.log`.
+
+- **Đã đo (`WINEDEBUG=+file`):**
+  - Luồng chính của Mono tìm `UnityEditor.CoreModule` (DLL chỉ có trong Unity Editor) khoảng 1.200 lần mỗi giây,
+    mỗi lần 8 đường trong `Kameko_Data\Managed` (`.dll`, `.exe`, thư mục cùng tên, `Facades`). Tổng khoảng 250.000 lần.
+  - Xong thì game chạy tiếp bình thường.
+  - Mono không nhớ lần tìm thất bại. Trên Windows mỗi lần chỉ vài micro giây nên không ai thấy.
+  - Đã loại trừ Goldberg: tắt mạng và overlay của gbe_fork vẫn đen.
+- **Vì sao chậm (đọc mã Wine 9 và dịch ngược `ntdll.so` của Proton 9 và 10 trong app):** tên không có chính xác thì Wine
+  tìm không phân biệt hoa thường (`find_file_in_dir`). Mỗi lần nó làm:
+  - `stat` tên đó;
+  - `open` thư mục, `ioctl` hỏi cờ casefold, `fstatfs`, `fstatat(".ciopfs")` để biết luật hoa thường;
+  - với tên dạng 8.3 (`Facades`): thêm `ioctl VFAT_IOCTL_READDIR_BOTH`, bị SELinux chặn (dòng `avc: denied ioctl
+    0x7201` trong logcat);
+  - `opendir` và đọc hết ~150 mục.
+
+  Trên `/storage` (FUSE), mỗi bước là một lượt hỏi dịch vụ bộ nhớ của Android.
+- **Fuck Everything (30/11, mục 0.1.113) nhiều khả năng cũng vậy:** cùng Unity 6 + Naninovel + Odin + gbe_fork, cùng đứng
+  ngay sau bước Steam, luồng chính tốn 10–17% một nhân.
+- **Sửa: `libagvnfastdir.so`** (`app/src/main/cpp/agvn/fast-dir*.c`), nạp trước vào mọi tiến trình Wine (LD_PRELOAD,
+  cạnh `libfakeinput.so`), chỉ cho các ổ trên bộ nhớ dùng chung (`AgvnFastDir.java`: mặc định F: và D:, cả hai tên
+  `…/dosdevices/f:/` và `/storage/emulated/0/`), chỉ trên FUSE hoặc sdcardfs.
+  - Mỗi thư mục được đọc danh sách một lần, giữ tối đa 1 giây.
+  - `stat` một tên không có trong danh sách (bất kể hoa thường) trả "không có" ngay. Tên có trong danh sách vẫn hỏi đĩa
+    như cũ.
+  - Hai lệnh `open` thư mục của Wine (đúng cờ `O_DIRECTORY` và `O_NONBLOCK`) nhận một bản sao fd của thư mục đang giữ.
+    `ioctl`, `fstatfs`, `fstatat(".ciopfs")` trên bản sao được trả từ danh sách; VFAT ioctl thất bại ngay (ENOTTY) như
+    trên mọi ổ không phải VFAT.
+  - `opendir` thư mục đó đọc từ danh sách.
+  - Mọi tạo, đổi tên, xoá trong ổ (kể cả của wineserver, nơi Wine đổi tên và xoá tệp cho game) tăng một bộ đếm dùng
+    chung giữa các tiến trình (`AGVN_FASTDIR_GEN`, tệp 8 byte trong `usr/tmp`). Danh sách cũ hơn bị đọc lại. Mở tệp đã có
+    với cờ tạo (ghi log nối đuôi) không tính.
+  - Thư mục phải đọc lại quá 20 lần trong một giây (tệp thay đổi liên tục) thì tạm đi thẳng xuống đĩa 1 giây.
+  - Tên có chữ ngoài ASCII, và thư mục có chữ có thể gấp thành ASCII (ß, ſ, K, chữ ghép ﬀ–ﬆ), vẫn hỏi đĩa.
+  - Thiếu biến môi trường hay không dựng được gì thì mọi lệnh đi thẳng như cũ. Người chơi đặt `AGVN_FASTDIR=0` trong biến
+    môi trường của container hay game để tắt.
+- **"Tự sửa lỗi":** từ lần trả lời thứ 10.000, thư viện ghi `[AGVN] Tra tệp: N lần …` vào nhật ký Wine. Game vẫn đứng mà
+  có dòng này thì báo `froze-probing` ("Game dò tìm tệp không có hàng chục nghìn lần"): chờ thêm hoặc gửi nhật ký. App
+  không đề nghị các cách sửa giả lập CPU của `froze-waiting` nữa. Có đủ 6 ngôn ngữ.
+- **Kiểm (trên PC, `bash scripts/agvn/fastdir/run-test.sh`):** `wine-lookup.c` chép lại đúng cách Wine 9 tra tệp.
+  - Mọi tình huống in ra giống hệt khi có và không có thư viện: tệp có thật, sai hoa thường, tệp không có, thư mục không
+    có, tên 8.3, tệp vừa tạo trong cùng tiến trình, tệp đổi tên ở tiến trình khác, tệp app Java thêm (thấy sau 1 giây).
+  - Mono dò 8 đường × 2.000 lần: số lệnh chạm thư mục giảm từ 168.004 xuống 4.123.
+  - Thử tải 8 luồng tra tệp cùng một luồng tạo, đổi tên, xoá liên tục: không lỗi, không khoá chết, không chậm hơn khi
+    không có thư viện.
+  - Java: `AgvnFastDirTest`, `AgvnDoctorTest.aGameFrozenWhileItSearchesForAMissingFileIsToldSo`.
+- **Thử máy (POCO F8 Pro):**
+  1. Mở `KAMEKO-VIET-HOA-CHEAT-AGVN-PLAYER` không sửa tệp game. `moi-truong.txt` có `AGVN_FASTDIR=` và `su-kien.txt` có
+     "Tra tệp nhanh trên bộ nhớ máy".
+  2. Ghi thời gian từ dòng Odin tới `[Achievements] Steam ready` trong `Player.log`: mục tiêu dưới khoảng 10 giây.
+     Game vào được màn chọn ngôn ngữ.
+  3. Nhật ký Wine có dòng `[AGVN] Tra tệp: 10000 lần …` (và 100000): thư viện đã trả lời các lần dò.
+  4. Fuck Everything trên máy vivo của người báo lỗi: qua được logo.
+  5. Hồi quy: lưu game trong thư mục game (RPG Maker VX Ace, Ren'Py) rồi tải lại ngay; game Unity cài ở bộ nhớ trong
+     của app vẫn như cũ; `adb logcat | grep 7201` không còn dòng SELinux chặn khi game đang dò.
