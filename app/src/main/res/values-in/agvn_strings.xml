@@ -348,6 +348,7 @@
     <string name="agvn_logs_working">Mengumpulkan log game…</string>
     <string name="agvn_logs_none">Belum ada log untuk game ini. Buka game sekali lalu coba lagi.</string>
     <string name="agvn_logs_saved">Log game disimpan di:\n%1$s\n\nKirim file ini ke AGVN agar dibantu memperbaiki error.</string>
+    <string name="agvn_volume_muted">Volume ponsel sedang mati, jadi game tidak akan bersuara. Tekan tombol volume naik untuk mendengarnya.</string>
     <string name="agvn_logs_share">Bagikan</string>
     <string name="agvn_logs_to_agvn">Kirim ke AGVN</string>
     <string name="agvn_logs_to_agvn_title">Kirim log ke AGVN</string>

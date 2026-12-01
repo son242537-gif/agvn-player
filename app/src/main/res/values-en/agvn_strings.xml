@@ -348,6 +348,7 @@
     <string name="agvn_logs_working">Collecting the game\'s logs…</string>
     <string name="agvn_logs_none">This game has no logs yet. Open the game once, then try again.</string>
     <string name="agvn_logs_saved">Saved the game\'s logs to:\n%1$s\n\nSend this file to AGVN to get help fixing the problem.</string>
+    <string name="agvn_volume_muted">The phone\'s volume is off, so the game will be silent. Press the volume up button to hear it.</string>
     <string name="agvn_logs_share">Share</string>
     <string name="agvn_logs_to_agvn">Send to AGVN</string>
     <string name="agvn_logs_to_agvn_title">Send the logs to AGVN</string>

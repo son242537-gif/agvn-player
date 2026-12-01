@@ -67,6 +67,18 @@ Ghi chú từng mục:
 - **A7:** GVNVH tự hạ giới hạn texture xuống 2048 px sau khi mất ngữ cảnh WebGL rồi nạp lại. MTool kiểm trước khi mở:
   tệp rỗng, tệp toàn số 0, thiếu `www/index.html`, thư mục chỉ có các phần tệp nén.
 - **A8:** cũng là góp ý trong báo cáo Wizard School (Unity vẽ một khung rồi nạp cảnh 46 giây, màn đen).
+- **A9: đã làm 01/12/2026** (nhánh `agvn/p90-tien-ich`, chưa thử máy). Game mở lúc âm lượng nhạc của máy bằng 0, hoặc
+  đang tắt tiếng: app hiện một dòng "Âm lượng của máy đang tắt…". Áp dụng cho game Windows và game "Chạy nhẹ". Nhắc tối
+  đa một lần mỗi ngày, để người cố ý tắt tiếng không bị làm phiền (`AgvnVolumeHint`).
+- **A12: đã làm 01/12/2026** (cùng nhánh, chưa thử máy). Android ghi lý do số 9 khi nó tắt app vì "dùng quá nhiều tài
+  nguyên", thường là CPU của game còn chạy sau khi người chơi chuyển sang app khác. Trước đây `tom-tat.txt` ghi "Lý do
+  khác (9)" và "Tự sửa lỗi" không nhận ra. Giờ có tên riêng, và khi app không ở trước màn hình thì được xếp vào lỗi
+  "Máy tự tắt game khi bạn chuyển app" (mời cho AGVN chạy nền không hạn chế). Các lý do 7, 8, 11, 12, 14, 16 cũng có
+  tên (`AgvnExitReason`, `AgvnEvidence.killedInBackground`).
+  - Thử máy: mở một game, chuyển sang app khác vài phút cho tới khi Android tắt AGVN, mở lại. Nếu `tom-tat.txt` ghi
+    `reason=9` thì hộp "Máy tự tắt game khi bạn chuyển app" phải hiện.
+  - Thử máy A9: vặn âm lượng nhạc về 0, mở một game Windows rồi một game "Chạy nhẹ": dòng nhắc hiện một lần. Mở game
+    khác ngay sau đó: không nhắc lại.
 
 ## B. Việc lớn: thêm runtime mã mở
 
