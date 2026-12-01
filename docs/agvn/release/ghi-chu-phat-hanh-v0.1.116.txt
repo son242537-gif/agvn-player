@@ -9,8 +9,10 @@ Sửa lỗi:
 - Game RPG Maker MZ không còn dừng với lỗi "The play() request was interrupted".
 - Game RPG Maker MV/MZ bị đen màn vì máy thu hồi bộ nhớ đồ họa: app tự nạp lại game (save còn nguyên) và báo một dòng.
 - Game RPG Maker MV/MZ tải về bị thiếu hoặc hỏng file: app báo ngay lúc mở game, kèm tên file, thay vì để màn đen.
+- Máy nội địa Trung Quốc mở app ra tiếng Trung và không đổi lại được: app giờ giữ đúng ngôn ngữ bạn chọn (mặc định tiếng Việt).
 
 Mới:
+- "Tải game từ đường dẫn": app tự tải game từ đường dẫn Pixeldrain lấy trên agvn.io. Ở trang Pixeldrain bấm Chia sẻ rồi chọn AGVN Player, hoặc dán đường dẫn trong "Thêm game". Đứt mạng thì tải tiếp, tải xong app kiểm tra tệp rồi giải nén luôn. Đường dẫn Drive, Buzz, MediaFire vẫn tải bằng trình duyệt như cũ.
 - Hộp "Gửi nhật ký" có thêm nút "Gửi cho AGVN": gửi nhật ký thẳng cho AGVN bằng một chạm. App cho xem gói có những tệp gì trước khi gửi, và chỉ gửi khi bạn bấm.
 - Game 32-bit hết bộ nhớ: "Tự sửa lỗi" mời thêm cách cho game dùng tới 4 GB bộ nhớ.
 - Mở game lúc âm lượng của máy đang tắt: app nhắc một dòng, để bạn khỏi tưởng game mất tiếng.
