@@ -12,14 +12,35 @@ lại từ đầu. Tệp tải hỏng thì tới lúc giải nén mới biết.
 Giờ app tự tải được tệp ở **Pixeldrain**: đứt mạng thì tải tiếp, tải xong thì so với dung lượng và mã SHA-256 mà
 Pixeldrain công bố, rồi giải nén luôn.
 
-## Vì sao chỉ Pixeldrain
+## Vì sao bản đầu chỉ có Pixeldrain
 
-| Nơi giữ tệp | App tự tải | Lý do |
+Không phải ba nơi kia "không thể". Mỗi nơi vướng một chuyện khác nhau. Em kiểm ngày 01/12/2026 từ máy chủ, bằng
+tài liệu công khai của họ và các địa chỉ công khai, chưa có đường dẫn game thật nào của AGVN ở ba nơi này.
+
+| Nơi giữ tệp | App tự tải | Điều đã kiểm |
 |---|---|---|
-| Pixeldrain | Có | Có địa chỉ tải thẳng, tải tiếp được, cho biết dung lượng và SHA-256 |
-| Drive, Buzz, MediaFire | Không | Phải qua trang web của họ (xác nhận, quảng cáo, đếm ngược). Không có cách tải thẳng được phép |
+| Pixeldrain | Có | Có địa chỉ tải thẳng cho mọi người, tải tiếp được, cho biết dung lượng và SHA-256 |
+| Google Drive | Chưa, làm được | Có địa chỉ tải thẳng của Google cho tệp chia sẻ công khai. Xem dưới |
+| MediaFire | Không | Tài liệu của MediaFire: muốn lấy đường tải thẳng phải có `session_token`, tức là đăng nhập tài khoản |
+| Buzz (buzzheavier) | Không | Trang trả về màn kiểm tra "Just a moment…" của Cloudflare cho mọi thứ không phải trình duyệt |
 
-Với ba nơi kia, người chơi tải bằng trình duyệt như cũ, rồi bấm vào tệp đã tải và chọn AGVN Player (tính năng đã có).
+- **Google Drive:** làm được mà không cần tài khoản. Hai điều kém Pixeldrain:
+  - Không có SHA-256 nếu không dùng khóa API của Google. App chỉ so được dung lượng; tệp hỏng thì bước giải nén vẫn
+    bắt được nhờ mã kiểm của tệp nén.
+  - Tệp nhiều người tải bị Google khóa khoảng một ngày ("quá nhiều người đã tải tệp này"). App không vượt được, chỉ
+    báo lại.
+  - Còn thiếu: một đường dẫn Drive thật của một game AGVN để thử trước khi đưa vào app.
+- **MediaFire:** có hai đường, cả hai đều không hợp luật của app.
+  - Đường chính thức (`file/get_links.php`) cần đăng nhập. Người chơi không có tài khoản, và luật cấm để mật khẩu hay
+    token của anh trong APK.
+  - Đường không chính thức là giả làm trình duyệt để đọc trang có quảng cáo của họ rồi lấy địa chỉ nút tải. Trang đổi
+    là hỏng, và đó là lấy tệp theo cách họ không cho phép.
+  - Phần hỏi thông tin tệp (`file/get_info.php`: tên, dung lượng, mã băm) thì không cần tài khoản.
+- **Buzz:** chưa thấy cách nào cho một chương trình không phải trình duyệt. Trang tài liệu cho lập trình viên của họ
+  cũng bị chặn bởi màn kiểm tra đó khi gọi từ máy chủ này.
+
+Với nơi app chưa tải được, người chơi tải bằng trình duyệt như cũ, rồi bấm vào tệp đã tải và chọn AGVN Player (tính
+năng đã có).
 
 ## Người chơi thấy gì
 
