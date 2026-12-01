@@ -1,0 +1,60 @@
+# "Gửi cho AGVN": gửi nhật ký bằng một chạm (C6)
+
+Quyết định của anh Sơn ngày 01/12/2026. Trước đây người chơi bấm "Gửi nhật ký", app lưu một tệp .zip vào Download,
+rồi họ phải tự tìm tệp và tự chọn app để gửi. Nhiều người dừng ở bước đó. Giờ hộp "Đã lưu nhật ký" có thêm nút
+**"Gửi cho AGVN"**. Nút "Chia sẻ" vẫn còn như cũ.
+
+## Người chơi thấy gì
+
+1. Bấm "Gửi nhật ký" (menu ⋮ của game, menu bên khi đang chơi, menu "Chạy nhẹ", hoặc hộp "Tự sửa lỗi").
+2. Hộp "Đã lưu nhật ký của game vào…" có ba nút: OK, "Gửi cho AGVN", "Chia sẻ".
+3. Bấm "Gửi cho AGVN": một hộp nói rõ gói có gì, liệt kê 8 tệp đầu trong gói, và có ô ghi chú không bắt buộc (game
+   lỗi gì, liên lạc qua đâu, tối đa 500 ký tự). Bấm huỷ thì không có gì được gửi.
+4. Bấm "Gửi cho AGVN" lần nữa: app gửi, rồi báo "Đã gửi nhật ký cho AGVN".
+5. Gửi không được: app nói lý do, nhắc tệp vẫn nằm ở Download, và có nút "Chia sẻ" để gửi cách khác.
+
+## Thứ được gửi, và gửi đi đâu
+
+- **Chỉ khi người chơi bấm.** App không tự gửi gì, kể cả khi game văng.
+- **Gói .zip** đúng như tệp trong Download: nhật ký các lần chơi của game đó, `app/logcat.txt`, `app/thiet-bi.txt` (tên
+  máy, Android, GPU, RAM), nhật ký của engine và của game. Không có ảnh hay tệp nào khác trên máy.
+- **Bốn dòng kèm theo** để anh Sơn đọc nhanh trong kênh: tên game, phiên bản app, tên máy và bản Android, ghi chú.
+- **Nơi nhận:** `https://nhat-ky.agvn.io/`, một trạm trung chuyển trên Cloudflare của anh Sơn. Trạm chuyển gói vào một
+  kênh Discord. Trạm không lưu gì. Cách dựng trạm:
+  [`tools/agvn/nhat-ky-worker/README.md`](../../tools/agvn/nhat-ky-worker/README.md).
+- **Không có khoá hay token nào trong APK.** Địa chỉ webhook của Discord là bí mật của trạm. Ai mở APK ra cũng chỉ thấy
+  địa chỉ trạm, mà trạm chỉ nhận tệp .zip tối đa 9 MB và mỗi địa chỉ mạng 6 lần một giờ.
+
+## Khi gửi không được
+
+| App nói | Nguyên nhân |
+|---|---|
+| không có mạng, hoặc không tới được agvn.io | Máy mất mạng, hoặc trạm chưa dựng hay đang tắt |
+| tệp nhật ký lớn hơn 9 MB | Discord chỉ nhận tệp tới 10 MB. App kiểm trước khi gửi |
+| máy này vừa gửi nhiều lần, hãy thử lại sau một giờ | Quá 6 lần một giờ từ một địa chỉ mạng |
+| trạm nhận nhật ký báo lỗi 502 | Discord từ chối hoặc không tới được Discord |
+| trạm nhận nhật ký báo lỗi 503 | Trạm chưa có bí mật `DISCORD_WEBHOOK` |
+
+## Mã
+
+- `agvn/AgvnLogSend.java`: hộp hỏi, việc gửi, lý do lỗi. `agvn/AgvnLogShare.java`: thêm nút vào hộp "Đã lưu nhật ký".
+- `tools/agvn/nhat-ky-worker/worker.mjs`: trạm. Thử bằng `node tools/agvn/tests/nhat_ky_worker_sim.mjs`.
+- Test: `AgvnLogSendTest`.
+
+## Thứ tự phát hành
+
+**Dựng trạm trước, ra bản app sau.** Bản app có nút mà trạm chưa có thì người chơi bấm sẽ gặp "không tới được
+agvn.io" (họ vẫn còn nút "Chia sẻ").
+
+## Thử máy
+
+1. Dựng trạm theo README. Mở `https://nhat-ky.agvn.io/` bằng trình duyệt: hiện dòng "AGVN Player: trạm nhận nhật ký".
+2. Menu ⋮ của một game đã chơi → "Gửi nhật ký": hộp có ba nút OK, "Gửi cho AGVN", "Chia sẻ".
+3. "Gửi cho AGVN": hộp ghi tên gói, danh sách tệp, ô ghi chú. Bấm huỷ: kênh Discord không có tin mới.
+4. Gõ ghi chú tiếng Việt có dấu kèm `@everyone`, bấm gửi: app báo đã gửi. Kênh Discord có một tin gồm tên game, bản
+   app, tên máy, ghi chú, không nhắc tên ai, kèm tệp .zip mở ra được.
+5. Tắt mạng rồi gửi: app báo "không có mạng…", tệp vẫn ở Download, nút "Chia sẻ" mở bảng chia sẻ.
+6. Gửi 7 lần liền: lần thứ bảy báo "máy này vừa gửi nhiều lần".
+7. Đang chơi game "Chạy nhẹ" (Ren'Py hoặc RPG Maker): menu → "Gửi nhật ký" → gửi được, đóng hộp thì game chạy tiếp.
+8. Xoay ngang máy, mở hộp ghi chú, bật bàn phím: vẫn cuộn được để thấy nút gửi.
+9. "Chia sẻ" vẫn chạy như trước.

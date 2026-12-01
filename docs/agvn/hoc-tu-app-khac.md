@@ -106,8 +106,8 @@ Luật mới đã ghi vào `CLAUDE.md` (mục "Fixes Apply to Every Phone", lu�
 | C7 | App tự thử trên máy thay vì chờ lỗi đầu tiên | "Không bật theo máy" | Khỏi lần văng đầu |
 | C8 | Kênh "bản thử" tự nguyện | "Một kênh duy nhất" | Lỗi không lên thẳng mọi máy |
 
-Lý lẽ từng mục ở phần trả lời anh ngày 01/12/2026. C5 và C6 còn vướng ngoài luật: giấy phép của Live2D chưa đọc; gửi
-nhật ký cần máy chủ nhận và không được để khoá bí mật trong APK.
+Lý lẽ từng mục ở phần trả lời anh ngày 01/12/2026. C5 còn vướng ngoài luật: giấy phép của Live2D chưa đọc. C6 đã có
+mã ([`gui-nhat-ky.md`](./gui-nhat-ky.md)): trạm nhận ở `nhat-ky.agvn.io` giữ webhook Discord, APK không có khoá nào.
 
 ## Thứ tự làm (anh Sơn: làm cả A, B, C, chậm mà chắc)
 
@@ -124,10 +124,12 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 
 Ba mục nhóm C chưa làm được ngay dù luật đã cho:
 
-- **C3 (tải game từ agvn.io):** cần anh Sơn cho biết agvn.io phát tệp game ra sao (đường dẫn, có cần đăng nhập không,
-  có mã băm không).
+- **C3 (tải game trong app):** anh Sơn cho biết (01/12/2026) agvn.io cần đăng nhập và chỉ dẫn đường tới tệp ở
+  pixeldrain, MediaFire, Google Drive. Luật đang ghi "chỉ từ agvn.io" nên chưa khớp. Đề xuất: tải theo đường dẫn người
+  chơi dán vào, pixeldrain trước (có đường tải thẳng, nối tiếp được, có SHA-256). Chờ anh Sơn đồng ý câu chữ của luật.
 - **C5 (Live2D Cubism Core):** phải đọc giấy phép của Live2D và ghi vào `LICENSES.md` trước.
-- **C6 (gửi nhật ký một chạm):** cần một nơi nhận do anh Sơn dựng. Không để khoá hay token trong APK.
+- **C6 (gửi nhật ký một chạm):** mã xong 01/12/2026 ([`gui-nhat-ky.md`](./gui-nhat-ky.md)). Chờ anh Sơn dựng trạm
+  theo `tools/agvn/nhat-ky-worker/README.md` rồi thử máy. Dựng trạm trước, ra bản app có nút sau.
 
 ## D. Không làm
 

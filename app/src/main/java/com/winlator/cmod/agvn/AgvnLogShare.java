@@ -51,7 +51,7 @@ public final class AgvnLogShare {
     /** As above; {@code after} runs once the last of its messages closes (null: nothing). */
     public static void share(Activity activity, String gameName, File gameDir, Runnable after) {
         File[] sessions = new File(AgvnSessionLog.root(), AgvnLogFolders.safeName(gameName)).listFiles(File::isDirectory);
-        Dialog working = dialog(activity, activity.getString(R.string.agvn_logs_working), null, false);
+        Dialog working = dialog(activity, activity.getString(R.string.agvn_logs_working), null, false, null);
         working.setCancelable(false);
         working.show();
         new Thread(() -> {
@@ -81,8 +81,16 @@ public final class AgvnLogShare {
                 String text = failed != null ? activity.getString(R.string.agvn_logs_error, failed)
                         : none ? activity.getString(R.string.agvn_logs_none)
                         : activity.getString(R.string.agvn_logs_saved, AgvnSaveDialogs.readable(zip));
-                Dialog shown = dialog(activity, text, failed == null && !none ? zip : null, true);
-                if (after != null) shown.setOnDismissListener(d -> after.run());
+                // "Gửi cho AGVN" takes over: what comes after waits until the player is done there
+                boolean[] sending = {false};
+                Runnable toAgvn = () -> {
+                    sending[0] = true;
+                    AgvnLogSend.ask(activity, zip, gameName, after);
+                };
+                Dialog shown = dialog(activity, text, failed == null && !none ? zip : null, true, toAgvn);
+                shown.setOnDismissListener(d -> {
+                    if (after != null && !sending[0]) after.run();
+                });
                 shown.show();
             });
         }, "AgvnLogShare").start();
@@ -124,24 +132,28 @@ public final class AgvnLogShare {
     }
 
     /**
-     * A message, with OK when {@code ok}, and "Chia sẻ" when {@code zip} is given. The app's screens use AppCompat
-     * dialogs; the "Chạy nhẹ" engines' screens are plain activities, which need the platform's.
+     * A message, with OK when {@code ok}, and for a {@code zip} "Chia sẻ" and "Gửi cho AGVN" ({@code toAgvn},
+     * {@link AgvnLogSend}). The app's screens use AppCompat dialogs; the "Chạy nhẹ" engines' screens are plain
+     * activities, which need the platform's.
      */
-    private static Dialog dialog(Activity activity, String text, File zip, boolean ok) {
+    private static Dialog dialog(Activity activity, String text, File zip, boolean ok, Runnable toAgvn) {
         if (activity instanceof AppCompatActivity) {
             AlertDialog.Builder b = new AlertDialog.Builder(activity).setMessage(text);
             if (ok) b.setNegativeButton(android.R.string.ok, null);
             if (zip != null) b.setPositiveButton(R.string.agvn_logs_share, (d, w) -> send(activity, zip));
+            if (zip != null) b.setNeutralButton(R.string.agvn_logs_to_agvn, (d, w) -> toAgvn.run());
             return b.create();
         }
         android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(activity,
                 android.R.style.Theme_DeviceDefault_Dialog_Alert).setMessage(text);
         if (ok) b.setNegativeButton(android.R.string.ok, null);
         if (zip != null) b.setPositiveButton(R.string.agvn_logs_share, (d, w) -> send(activity, zip));
+        if (zip != null) b.setNeutralButton(R.string.agvn_logs_to_agvn, (d, w) -> toAgvn.run());
         return b.create();
     }
 
-    private static void send(Activity activity, File zip) {
+    /** The share sheet for {@code zip}: "Chia sẻ". */
+    static void send(Activity activity, File zip) {
         try {
             Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".tileprovider", zip);
             Intent intent = new Intent(Intent.ACTION_SEND).setType("application/zip")

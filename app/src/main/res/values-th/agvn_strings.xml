@@ -349,6 +349,18 @@
     <string name="agvn_logs_none">ยังไม่มีล็อกของเกมนี้ โปรดเปิดเกมหนึ่งครั้งแล้วลองใหม่</string>
     <string name="agvn_logs_saved">บันทึกล็อกของเกมไว้ที่:\n%1$s\n\nส่งไฟล์นี้ให้ AGVN เพื่อขอความช่วยเหลือในการแก้ปัญหา</string>
     <string name="agvn_logs_share">แชร์</string>
+    <string name="agvn_logs_to_agvn">ส่งให้ AGVN</string>
+    <string name="agvn_logs_to_agvn_title">ส่งล็อกให้ AGVN</string>
+    <string name="agvn_logs_to_agvn_message">ไฟล์ล็อก %1$s จะถูกส่งไปที่ AGVN ผ่าน agvn.io\n\nในนั้นมีแต่ไฟล์ล็อก: รุ่นเครื่อง เวอร์ชัน Android GPU และ RAM; ชื่อและโฟลเดอร์ของเกม; ล็อกของแอปและของเกม ไม่มีรูปภาพ รายชื่อติดต่อ ข้อความ หรือไฟล์ส่วนตัวของคุณ\n\nไฟล์ที่จะส่ง:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_more">… และอีก %1$d ไฟล์</string>
+    <string name="agvn_logs_to_agvn_note">หมายเหตุ (ไม่บังคับ): เกิดปัญหาอะไร ติดต่อคุณได้ทางไหน</string>
+    <string name="agvn_logs_to_agvn_sending">กำลังส่งล็อก…</string>
+    <string name="agvn_logs_to_agvn_sent">ส่งล็อกให้ AGVN แล้ว ขอบคุณ</string>
+    <string name="agvn_logs_to_agvn_failed">ยังส่งไม่ได้: %1$s\n\nไฟล์ล็อกยังอยู่ที่:\n%2$s\n\nแตะ \"แชร์\" เพื่อส่งด้วยวิธีอื่น</string>
+    <string name="agvn_logs_to_agvn_big">ไฟล์ล็อกใหญ่กว่า 9 MB</string>
+    <string name="agvn_logs_to_agvn_no_network">ไม่มีเครือข่าย หรือเชื่อมต่อ agvn.io ไม่ได้</string>
+    <string name="agvn_logs_to_agvn_often">เครื่องนี้เพิ่งส่งไปหลายครั้ง ลองใหม่ในอีกหนึ่งชั่วโมง</string>
+    <string name="agvn_logs_to_agvn_refused">ตัวรับล็อกตอบกลับด้วยข้อผิดพลาด %1$d</string>
     <string name="agvn_logs_send">ส่งล็อก</string>
     <string name="agvn_logs_error">รวบรวมล็อกไม่สำเร็จ: %1$s</string>
     <!-- In-game memory warning (AgvnMemoryWatch) -->
