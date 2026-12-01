@@ -25,6 +25,11 @@ import java.util.Locale;
  * <p>On Android 13 and later the pick is also Android's own language for the app ({@link #toAndroid}), which every
  * screen and the app's texts then take from Android itself: with {@link #wrap} alone, a POCO F8 Pro (HyperOS 3,
  * 09/11/2026) showed its screens in Chinese while Tiếng Việt was picked, and another pick changed nothing.
+ * <p>Phones sold in China opened the app in Chinese and no pick changed it (02/12/2026): an Android before 13 has
+ * only {@link #wrap}, which those ROMs do not keep to, and one that will not take the app's language from
+ * {@link #toAndroid} is left the same way. So the pick is also put on the texts of every screen as it is made
+ * ({@link #enforce}, AgvnLanguageGuard), and it is Android's language for the app from the first start, before the
+ * player picks: Vietnamese, as said above.
  */
 public final class AgvnLanguage {
     static final String PREF = "agvn_language", SYSTEM = "system", VIETNAMESE = "vi";
@@ -54,18 +59,38 @@ public final class AgvnLanguage {
         PreferenceManager.getDefaultSharedPreferences(ctx).edit().putString(PREF, code).commit();
         AgvnDoctor.forgetCatalog(); // its texts are the old language's
         boolean remade = toAndroid(ctx, code);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return remade; // Android gives the app's texts too
-        try {
-            android.content.res.Resources res = ctx.getApplicationContext().getResources();
-            Configuration config = new Configuration(res.getConfiguration());
-            Locale locale = locale(code, Locale.getDefault());
-            config.setLocale(locale);
-            config.setLocales(new LocaleList(locale));
-            res.updateConfiguration(config, res.getDisplayMetrics());
-        } catch (RuntimeException e) {
-            // the app's own texts follow at its next start
-        }
+        enforce(ctx, ctx.getApplicationContext().getResources()); // the app's own texts, where Android did not
         return remade;
+    }
+
+    /**
+     * Puts the language picked on {@code res} where it shows another: the texts of a screen as it is made, the app's
+     * own. Nothing is done when the language is the one picked already, which is so wherever {@link #wrap} or
+     * Android's own language for the app was kept to. True when it changed the texts' language.
+     */
+    static boolean enforce(Context ctx, android.content.res.Resources res) {
+        try {
+            Locale want = locale(picked(ctx), Locale.getDefault());
+            Configuration now = res.getConfiguration();
+            if (sameLanguage(now.getLocales().get(0), want)) return false;
+            Configuration config = new Configuration(now);
+            config.setLocale(want);
+            config.setLocales(new LocaleList(want));
+            res.updateConfiguration(config, res.getDisplayMetrics());
+            return true;
+        } catch (RuntimeException e) {
+            return false; // the phone's language, rather than no screen
+        }
+    }
+
+    /** True when texts for {@code shown} are those for {@code want}: one language, by any of its names. */
+    static boolean sameLanguage(Locale shown, Locale want) {
+        return shown != null && want != null && folder(shown.getLanguage()).equals(folder(want.getLanguage()));
+    }
+
+    /** A language under the name Android's folders have it: "id" is "in", "fil" is "tl". */
+    private static String folder(String language) {
+        return language.equals("id") ? "in" : language.equals("fil") ? "tl" : language;
     }
 
     /**
@@ -87,9 +112,12 @@ public final class AgvnLanguage {
         }
     }
 
-    /** At the app's start (AgvnApp): Android's language for the app is the one picked, also after an update. */
+    /**
+     * At the app's start (AgvnApp): Android's language for the app is the one picked, also after an update, and
+     * Vietnamese before the player has picked.
+     */
     public static void sync(Context ctx) {
-        if (chosen(ctx)) toAndroid(ctx, picked(ctx));
+        toAndroid(ctx, picked(ctx));
     }
 
     /** The locale for {@code code}; for {@link #SYSTEM}, the phone's, under the codes the app's folders use. */
@@ -147,7 +175,8 @@ public final class AgvnLanguage {
                     dialog.dismiss();
                     String code = which < CHOICES.length ? CHOICES[which][0] : SYSTEM;
                     if (code.equals(now)) return;
-                    if (!choose(a, code)) a.recreate(); // else Android makes it again in the new language
+                    // Android makes the screen again when it took the language; where it did not, this does
+                    if (!choose(a, code) || enforce(a, a.getResources())) a.recreate();
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();

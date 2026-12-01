@@ -3865,6 +3865,30 @@ Language" ghi "Tiếng Việt"; đổi sang ngôn ngữ khác không có tác d�
   4. Chọn "Theo ngôn ngữ của máy": app theo ngôn ngữ của máy.
   5. Mở một game: thanh bên trong game theo ngôn ngữ đã chọn.
 
+## Máy nội địa Trung: app mở ra tiếng Trung, không đổi lại được (sau bản 0.1.116)
+
+Anh Sơn báo ngày 02/12/2026: trên các máy bán ở Trung Quốc, app mở lên mặc định tiếng Trung và chọn ngôn ngữ khác
+không có tác dụng. Chưa có nhật ký từ máy nào như vậy; phần dưới là suy từ mã và từ lỗi của bản 0.1.89.
+
+- **Vì sao:**
+  - Android dưới 13 không có "ngôn ngữ riêng cho app" (`LocaleManager`). Trên các máy đó app chỉ còn `wrap()`, mà
+    bản 0.1.89 đã cho thấy ROM kiểu Xiaomi không giữ theo `wrap()`. Rất nhiều máy nội địa Trung chạy Android 10 đến 12.
+  - Android 13 trở lên mà ROM không nhận `setApplicationLocales` thì cũng rơi về `wrap()`.
+  - Lần mở đầu tiên, trước khi người chơi chọn, app không đặt ngôn ngữ nào với Android, nên các màn theo tiếng của máy.
+- **Sửa:**
+  - `AgvnLanguage.enforce`: đặt thẳng ngôn ngữ đã chọn lên tài nguyên chữ của một màn, chỉ khi màn đó đang hiện
+    ngôn ngữ khác. Máy nào đã theo đúng lựa chọn thì không bị đụng tới.
+  - `AgvnLanguageGuard` (đăng ký trong `AgvnApp`): gọi `enforce` cho mọi màn lúc nó được tạo, trước khi nó đọc dòng chữ
+    đầu tiên, và mỗi lần nó trở lại trước màn hình. Chữ của chính app cũng được đặt lại mỗi khi cấu hình máy đổi.
+  - `sync` chạy cả khi người chơi chưa chọn: app là tiếng Việt ngay từ lần mở đầu, kể cả màn chọn ngôn ngữ.
+  - Chọn ngôn ngữ xong, màn đang mở luôn được dựng lại, không chờ Android làm.
+- **Thử máy (cần một máy nội địa Trung, máy để tiếng Trung):**
+  1. Cài mới, mở app: màn chọn ngôn ngữ hiện, chọn "Tiếng Việt": màn chính, Cài đặt, thêm game đều tiếng Việt.
+  2. Bấm cờ góc trên, đổi sang English rồi về Tiếng Việt: mỗi lần màn đổi theo ngay.
+  3. Xoay máy, đổi giao diện sáng/tối của máy, rồi quay lại app: vẫn ngôn ngữ đã chọn.
+  4. Mở một game Windows và một game "Chạy nhẹ": thanh bên và các hộp thoại theo ngôn ngữ đã chọn.
+  5. Máy của anh Sơn (POCO F8 Pro): mọi thứ như trước, không có màn nào nháy lại lúc mở app.
+
 ## Game RPG Maker MZ "Chạy nhẹ": `fs.constants`, và JSON không tải được (bản 0.1.90)
 
 Báo cáo ngày 09/11/2026 (bản 0.1.88, máy POCO, RPG Maker MZ chạy không có NW.js).

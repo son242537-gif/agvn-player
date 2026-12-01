@@ -74,6 +74,7 @@ public class AgvnLanguageActivity extends Activity {
         b.setLayoutParams(lp);
         b.setOnClickListener(v -> {
             AgvnLanguage.choose(this, code);
+            AgvnLanguage.enforce(this, getResources());
             startActivity(new Intent(this, MainActivity.class));
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
             finish();

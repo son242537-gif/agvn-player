@@ -15,5 +15,6 @@ public class AgvnApp extends Application {
         super.onCreate();
         CrashRecorder.install(this);
         AgvnLanguage.sync(this); // Android 13+: Android's language for the app is the one picked
+        AgvnLanguageGuard.install(this); // and every screen's texts, on a phone that keeps to neither
     }
 }
