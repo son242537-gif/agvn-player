@@ -349,6 +349,18 @@
     <string name="agvn_logs_none">This game has no logs yet. Open the game once, then try again.</string>
     <string name="agvn_logs_saved">Saved the game\'s logs to:\n%1$s\n\nSend this file to AGVN to get help fixing the problem.</string>
     <string name="agvn_logs_share">Share</string>
+    <string name="agvn_logs_to_agvn">Send to AGVN</string>
+    <string name="agvn_logs_to_agvn_title">Send the logs to AGVN</string>
+    <string name="agvn_logs_to_agvn_message">The log package %1$s will be sent to AGVN through agvn.io.\n\nIt holds log files only: the phone\'s model, Android version, GPU and RAM; the game\'s name and folder; the app\'s and the game\'s logs. No photos, contacts, messages or personal files of yours.\n\nFiles in the package:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_more">… and %1$d more files</string>
+    <string name="agvn_logs_to_agvn_note">Note (optional): what went wrong, how to reach you</string>
+    <string name="agvn_logs_to_agvn_sending">Sending the logs…</string>
+    <string name="agvn_logs_to_agvn_sent">The logs were sent to AGVN. Thank you.</string>
+    <string name="agvn_logs_to_agvn_failed">Not sent: %1$s.\n\nThe log file is still at:\n%2$s\n\nTap \"Share\" to send it another way.</string>
+    <string name="agvn_logs_to_agvn_big">the log file is larger than 9 MB</string>
+    <string name="agvn_logs_to_agvn_no_network">no network, or agvn.io cannot be reached</string>
+    <string name="agvn_logs_to_agvn_often">this phone has just sent several times, try again in an hour</string>
+    <string name="agvn_logs_to_agvn_refused">the log relay answered error %1$d</string>
     <string name="agvn_logs_send">Send logs</string>
     <string name="agvn_logs_error">Could not collect logs: %1$s</string>
     <!-- In-game memory warning (AgvnMemoryWatch) -->

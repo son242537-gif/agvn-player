@@ -54,14 +54,15 @@ A Vietnamese-first emulation environment for PC games on weak Android phones (Ad
 
 3. **No in-app telemetry, ads, or external links** (except agvn.io in About screen and diagnostic exports).
    - Nothing is sent or fetched by itself, and no third-party account is ever needed. What follows are the
-     maintainer's exceptions; each sends nothing about the device.
+     maintainer's exceptions; nothing about the device goes out but in a log the player sends.
    - Downloads the player asks for (maintainer's decision, 2026-12-01), checked by size and SHA-256 wherever the app
      knows them:
      - optional parts of the app and the game profile list, only from this repository's GitHub Releases;
      - AGVN's games, only from agvn.io;
      - a game's run-time package (RTP), only from its maker's official site.
-   - A log the player chooses to send (2026-12-01): only on their tap, and they can see what goes. No key or token
-     for it is ever in the APK.
+   - A log the player chooses to send (2026-12-01): only on their tap, and they can see what goes. It goes to
+     `nhat-ky.agvn.io`, a relay to the maintainer's Discord channel (`tools/agvn/nhat-ky-worker`). No key or token
+     for it is ever in the APK. See [`docs/agvn/gui-nhat-ky.md`](./docs/agvn/gui-nhat-ky.md).
    - Exception, approved by the maintainer: the in-app updater (`agvn/AgvnUpdater`).
      - It reads `agvn-update.txt` and the APK named there, only from this repository's GitHub Releases.
      - It sends nothing about the device.

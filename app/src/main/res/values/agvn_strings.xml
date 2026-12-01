@@ -349,6 +349,18 @@
     <string name="agvn_logs_none">Chưa có nhật ký nào của game này. Hãy mở game một lần rồi thử lại.</string>
     <string name="agvn_logs_saved">Đã lưu nhật ký của game vào:\n%1$s\n\nGửi file này cho AGVN để được giúp sửa lỗi.</string>
     <string name="agvn_logs_share">Chia sẻ</string>
+    <string name="agvn_logs_to_agvn">Gửi cho AGVN</string>
+    <string name="agvn_logs_to_agvn_title">Gửi nhật ký cho AGVN</string>
+    <string name="agvn_logs_to_agvn_message">Gói nhật ký %1$s sẽ được gửi tới AGVN qua agvn.io.\n\nTrong gói chỉ có tệp nhật ký: tên máy, bản Android, GPU, RAM; tên và thư mục game; nhật ký của app và của game. Không có ảnh, danh bạ, tin nhắn hay tệp riêng nào của bạn.\n\nCác tệp trong gói:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_more">… và %1$d tệp khác</string>
+    <string name="agvn_logs_to_agvn_note">Ghi chú (không bắt buộc): game lỗi gì, liên lạc với bạn qua đâu</string>
+    <string name="agvn_logs_to_agvn_sending">Đang gửi nhật ký…</string>
+    <string name="agvn_logs_to_agvn_sent">Đã gửi nhật ký cho AGVN. Cảm ơn bạn.</string>
+    <string name="agvn_logs_to_agvn_failed">Chưa gửi được: %1$s.\n\nTệp nhật ký vẫn nằm ở:\n%2$s\n\nBấm \"Chia sẻ\" để gửi bằng cách khác.</string>
+    <string name="agvn_logs_to_agvn_big">tệp nhật ký lớn hơn 9 MB</string>
+    <string name="agvn_logs_to_agvn_no_network">không có mạng, hoặc không tới được agvn.io</string>
+    <string name="agvn_logs_to_agvn_often">máy này vừa gửi nhiều lần, hãy thử lại sau một giờ</string>
+    <string name="agvn_logs_to_agvn_refused">trạm nhận nhật ký báo lỗi %1$d</string>
     <string name="agvn_logs_send">Gửi nhật ký</string>
     <string name="agvn_logs_error">Không gom được nhật ký: %1$s</string>
     <!-- In-game memory warning (AgvnMemoryWatch) -->

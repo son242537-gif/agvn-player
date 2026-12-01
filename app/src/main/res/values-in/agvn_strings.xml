@@ -349,6 +349,18 @@
     <string name="agvn_logs_none">Belum ada log untuk game ini. Buka game sekali lalu coba lagi.</string>
     <string name="agvn_logs_saved">Log game disimpan di:\n%1$s\n\nKirim file ini ke AGVN agar dibantu memperbaiki error.</string>
     <string name="agvn_logs_share">Bagikan</string>
+    <string name="agvn_logs_to_agvn">Kirim ke AGVN</string>
+    <string name="agvn_logs_to_agvn_title">Kirim log ke AGVN</string>
+    <string name="agvn_logs_to_agvn_message">Paket log %1$s akan dikirim ke AGVN melalui agvn.io.\n\nIsinya hanya file log: model ponsel, versi Android, GPU dan RAM; nama dan folder game; log aplikasi dan log game. Tidak ada foto, kontak, pesan, atau file pribadi Anda.\n\nFile dalam paket:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_more">… dan %1$d file lainnya</string>
+    <string name="agvn_logs_to_agvn_note">Catatan (opsional): apa masalahnya, cara menghubungi Anda</string>
+    <string name="agvn_logs_to_agvn_sending">Mengirim log…</string>
+    <string name="agvn_logs_to_agvn_sent">Log sudah dikirim ke AGVN. Terima kasih.</string>
+    <string name="agvn_logs_to_agvn_failed">Belum terkirim: %1$s.\n\nFile log masih ada di:\n%2$s\n\nKetuk \"Bagikan\" untuk mengirim dengan cara lain.</string>
+    <string name="agvn_logs_to_agvn_big">file log lebih besar dari 9 MB</string>
+    <string name="agvn_logs_to_agvn_no_network">tidak ada jaringan, atau agvn.io tidak dapat dijangkau</string>
+    <string name="agvn_logs_to_agvn_often">ponsel ini baru saja mengirim beberapa kali, coba lagi satu jam lagi</string>
+    <string name="agvn_logs_to_agvn_refused">penerima log menjawab dengan kesalahan %1$d</string>
     <string name="agvn_logs_send">Kirim log</string>
     <string name="agvn_logs_error">Gagal mengumpulkan log: %1$s</string>
     <!-- In-game memory warning (AgvnMemoryWatch) -->
