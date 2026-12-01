@@ -1,0 +1,121 @@
+# Học từ MTool, GVNVH18 Player và GameHub (01/12/2026)
+
+Anh Sơn gửi APK của ba app khác để xem họ làm tốt hơn AGVN Player ở đâu, nhất là KiriKiri và Wolf RPG.
+
+- **Cách làm:** chỉ đọc tệp trong APK (manifest, tên thư viện, chuỗi, tài nguyên). Không chạy thử gì, không có máy
+  thật. Mỗi mục dưới đây ghi rõ là **đã thấy trong tệp** hay **suy đoán**.
+- **Giới hạn:** không chép mã, script hay tệp nhị phân của họ vào AGVN (`LICENSES.md`). Chỉ học cách làm, phiên bản,
+  cấu hình, và dùng thành phần mã mở.
+- **Bản đã xem:** MTool 1.0.2311 cùng các plugin mkxp-z 0.2.612, Ren'Py 1.0.311, EasyRPG và bản Winlator 4.1.48 của
+  họ; GVNVH18 Player 0.9.24; GameHub 6.3.2. AGVN lúc so là 0.1.115.
+
+## Mỗi app là gì
+
+- **MTool:** bản Android của công cụ dịch game trên PC.
+  - Game MV/MZ chạy trong app chính, trên Chromium riêng của họ (có cả GeckoView và WebView hệ thống để đổi).
+  - Plugin Ren'Py mang 28 bản runtime, từ 6.18.3 đến 8.6.1, mỗi bản có Python riêng (2.7, 3.9, 3.12).
+  - Plugin mkxp-z có ba bản, với Ruby 1.8.7, 1.9.3 và 3.1.3, kèm sẵn RTP và bộ tiếng MIDI.
+  - Plugin EasyRPG Player 0.8.1 cho RPG Maker 2000/2003.
+  - **KiriKiri và Wolf chạy bằng Wine**, trên cùng nền Winlator Ludashi như AGVN. Hệ tệp gốc, phông, DXVK, Turnip
+    trùng từng byte với của AGVN.
+- **GVNVH18 Player:** app Kotlin riêng, APK 80 MB.
+  - Có sẵn Ren'Py 8.6.2 và Ren'Py 7.8.7 (Python 2.7), KiriKiri bản địa (Kirikiroid2Yuri), WebView cho MV/MZ.
+  - RGSS, Godot và Unity (Wine + Box64) là APK riêng, tải khi cần. Chưa xem được các APK đó.
+- **GameHub:** APK 72 MB chỉ là vỏ. Toàn bộ phần giả lập và thành phần tải từ máy chủ của họ, nên chưa xem được
+  phiên bản hay cấu hình. Dùng được là cách tổ chức.
+
+## A. Làm được ngay, không cần đổi luật
+
+Xếp theo giá trị cho người chơi. Mục nào cũng phải thử máy trước khi phát hành.
+
+| # | Việc | Học từ | Căn cứ |
+|---|---|---|---|
+| A1 | Game KiriKiri chạy trên Proton 10, màn ảo bằng khổ game | MTool | Suy đoán, cần thử |
+| A2 | Bộ tiếng MIDI (DLS) cho DirectMusic | MTool | Đã thấy |
+| A3 | Wolf RPG: chạy cửa sổ (`WindowModeFlag=1` trong `Game.ini`) | MTool | Đã thấy |
+| A4 | Mời mở rộng bộ nhớ cho game 32-bit khi hết bộ nhớ | MTool | Đã thấy |
+| A5 | FEXCore 2605 | MTool | Đã thấy |
+| A6 | Ren'Py: chờ khi mất tiêu điểm, nhận `.rpyc` đời cũ, xả đệm khi RAM thấp | GVNVH | Đã thấy |
+| A7 | MV/MZ: phục hồi khi mất WebGL, bỏ qua lỗi "play() interrupted", kiểm tệp hỏng | GVNVH, MTool | Đã thấy |
+| A8 | Chỉ báo "đang nạp" cho tới khung hình thật đầu tiên | MTool, GVNVH | Đã thấy |
+| A9 | Nhắc khi âm lượng máy đang tắt | GVNVH | Đã thấy |
+| A10 | Giữ để tua nhanh cho MV/MZ và RGSS | MTool, GVNVH | Đã thấy |
+| A11 | "Chia sẻ cấu hình": xuất mọi cài đặt của game kèm tên GPU | GameHub | Đã thấy |
+| A12 | Gọi đúng tên lý do Android tắt app số 9 (dùng quá tài nguyên) | GameHub | Đã thấy |
+
+Ghi chú từng mục:
+
+- **A1:** Proton 10 và 11 có phần giả lập đổi chế độ màn hình (`EmulateModeset`), Proton 9 không có. AGVN đã gói
+  Proton 10.0-4 và đã ghi các khoá registry đó. Nếu KAG vào toàn màn hình trên Proton 10 mà không treo đen thì bỏ
+  được việc nới màn ảo (`AgvnKirikiriScreen`). MTool mặc định Proton 11.
+- **A2:** game Wolf (GuruGuruSMF) và RPG Maker cũ phát MIDI qua DirectMusic. Không có bộ tiếng thì nhạc im. MTool
+  dùng GeneralUser GS 2.0.3 và khoá `GMFilePath` ở HKLM `Software\Microsoft\DirectMusic` (cả nhánh Wow6432Node). Phải
+  đọc giấy phép GeneralUser GS và ghi vào `pins.txt` trước khi gói.
+- **A3:** MTool sửa giá trị này lúc game đọc tệp. AGVN ghi vào `Game.ini` lúc mở game thì là đổi cài đặt của game, như
+  người chơi tự chọn trong `Config.exe`. Chỉ nên làm khi toàn màn hình của Wolf thật sự lỗi trên AGVN: cần một nhật ký.
+- **A4:** biến `WINE_LARGE_ADDRESS_AWARE=1` có trong Wine của AGVN (đã kiểm chuỗi trong `ntdll.so`). Mời trong hộp
+  "Game hết RAM" cho game 32-bit, cạnh nút "exe 64-bit".
+- **A6:** Ren'Py 8.5.3 gốc thoát hẳn khi không lấy được tiêu điểm, và biên dịch lại mọi `.rpy` nếu `.rpyc` của bản
+  Ren'Py khác. Phải tự viết trong `app/src/main/renpy/main.py`, không chép bản vá của họ. Giới hạn bộ đệm theo RAM
+  máy như GVNVH thì trái luật "sửa cho mọi máy"; xả đệm khi RAM trống thật sự thấp thì không trái.
+- **A7:** GVNVH tự hạ giới hạn texture xuống 2048 px sau khi mất ngữ cảnh WebGL rồi nạp lại. MTool kiểm trước khi mở:
+  tệp rỗng, tệp toàn số 0, thiếu `www/index.html`, thư mục chỉ có các phần tệp nén.
+- **A8:** cũng là góp ý trong báo cáo Wizard School (Unity vẽ một khung rồi nạp cảnh 46 giây, màn đen).
+
+## B. Việc lớn: thêm runtime mã mở
+
+| # | Việc | Giấy phép | Lợi |
+|---|---|---|---|
+| B1 | Ren'Py 7.8.7 (Python 2.7) làm runtime thứ hai | MIT, PSF | Game Ren'Py 6/7 khỏi qua Wine |
+| B2 | Thêm một Ren'Py 8.3 (Python 3.9) | MIT, PSF | Game mang gói Python biên dịch cho 3.9 |
+| B3 | mkxp-z với Ruby 1.9.3 và 1.8.7 | GPL 2+, BSD | Script XP/VX chạy đúng đời Ruby |
+| B4 | EasyRPG Player cho RPG Maker 2000/2003 | GPL 3+ | Khỏi qua Wine |
+| B5 | KiriKiri bản địa từ Kirikiroid2Yuri | Cần xét | Lớn nhất cho visual novel Nhật |
+| B6 | Tự viết bản thay cho TRGSSX, tktk_bitmap, Mode7, KGL2 | Của mình | Game RGSS dùng các DLL này |
+| B7 | Vá Wine: quartz, winegstreamer, dmsynth, dmime | LGPL | Phim và MIDI trong KiriKiri, Wolf |
+| B8 | Chơi thẳng từ tệp ZIP | Của mình | Đỡ tốn chỗ, đỡ bước giải nén |
+| B9 | Giả lập Steam cho game Ren'Py | Của mình | Game gọi Steam API khỏi lỗi |
+
+- **B1:** `engine-rieng.md` đã có "Đợt 2: Ren'Py 7". GVNVH giải bài trùng tên lớp Java bằng một bản sao RAPT dưới tên
+  gói khác, chạy trong tiến trình riêng. Tốn khoảng 30 MB.
+- **B2:** có thể chữa lỗi Summer Time Saga (`No module named 'saga'`) nếu gói đó là `.pyc` của Python 3.9. Mới là
+  suy đoán; phải xem thư mục `game` của game trước.
+- **B5:** nhị phân của GVNVH có mã UnRAR và FFmpeg cũ, và dự án gốc thiếu mã nguồn vài plugin. Phải xét giấy phép kỹ.
+- **B7:** APK của MTool kèm bản vá mã nguồn và ghi kho `github.com/zths/mtool-proton-wine`. Phải tự build Proton từ mã
+  nguồn; không lấy DLL của họ. Chưa mở được kho đó để kiểm.
+
+## C. Cần anh Sơn quyết về luật trước
+
+| # | Việc | Luật đang chặn | Lợi |
+|---|---|---|---|
+| C1 | Tải thành phần tuỳ chọn từ GitHub Releases của mình | "Không liên kết ngoài" | APK 718 MB nhỏ lại |
+| C2 | Danh mục hồ sơ game cập nhật qua Releases | Như trên | Hồ sơ mới không chờ bản app |
+| C3 | Tải game từ agvn.io trong app, nối tiếp khi đứt mạng | Như trên | Hết lỗi tệp tải hỏng |
+| C4 | Tải RTP từ trang chính thức khi game cần | Như trên | Khỏi bắt người chơi tự chép |
+| C5 | Gói Live2D Cubism Core | "Không mã đóng" | Game Live2D chạy bằng Chạy nhẹ |
+| C6 | Gửi nhật ký một chạm | "Không thu thập" | Người chơi báo lỗi dễ hơn |
+| C7 | App tự thử trên máy thay vì chờ lỗi đầu tiên | "Không bật theo máy" | Khỏi lần văng đầu |
+| C8 | Kênh "bản thử" tự nguyện | "Một kênh duy nhất" | Lỗi không lên thẳng mọi máy |
+
+Lý lẽ từng mục ở phần trả lời anh ngày 01/12/2026. C5 và C6 còn vướng ngoài luật: giấy phép của Live2D chưa đọc; gửi
+nhật ký cần máy chủ nhận và không được để khoá bí mật trong APK.
+
+## D. Không làm
+
+- Chép DLL móc của MTool (`krkr2Hook.dll`, `wolfHook*.dll`), tệp exe Wolf riêng và phần sửa chuột của họ: mã đóng.
+- Dịch trực tuyến, vá qua mạng, báo lỗi bằng AI, tài khoản, Steam/Epic, đồng bộ đám mây, cộng đồng, quảng cáo.
+- Trình duyệt trong app tới trang ngoài, cập nhật bắt buộc.
+- Gói RTP của Enterbrain vào APK: dữ liệu có bản quyền riêng (khác với C4, tải từ trang chính thức).
+- Bản sửa bật theo chip máy, như MTool làm với Xiaomi XRing.
+- Sinh khung hình của GameHub: mã đóng, ít lợi cho visual novel.
+- GeckoView làm trình duyệt thứ hai: thêm hơn 100 MB, ít lợi trên máy yếu.
+
+## E. Chưa biết
+
+- MTool chọn Proton nào cho từng engine, và ép locale gì cho KiriKiri: nằm trong mã JS bị khoá.
+- Các shim MV/MZ và script Ruby nạp trước của MTool: cũng bị khoá.
+- Proton 10 hay 11 có thật sự chữa được KAG treo toàn màn hình: phải thử máy.
+- MTool có chạy được KiriKiri 2.30 bản Trung đang lỗi ở AGVN: app của họ ghi "chưa hỗ trợ các bản KiriKiri 2 cũ".
+- Runtime RGSS, Godot, Unity của GVNVH; mọi phiên bản thành phần của GameHub.
+- Tốc độ và độ tương thích thật của cả ba app: không có số đo nào.
+- Các biến heap của Proton mà GameHub đặt (`WINE_HEAP_DELAY_FREE`...): Wine của AGVN chưa chắc đọc.
