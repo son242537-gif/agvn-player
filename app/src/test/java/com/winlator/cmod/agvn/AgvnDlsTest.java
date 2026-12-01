@@ -8,6 +8,7 @@ import static org.junit.Assert.assertTrue;
 
 import com.winlator.cmod.core.WineRegistryEditor;
 
+import org.junit.Assume;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -101,7 +102,7 @@ public class AgvnDlsTest {
     }
 
     @Test
-    public void theCollectionIsMadeOnceAndNamedToWine() throws Exception {
+    public void theCollectionIsMadeAndAnEarlierOneGoes() throws Exception {
         File dir = new File(tmp.getRoot(), AgvnMidiBank.DIR);
         File dls = new File(dir, AgvnMidiBank.FILE), older = new File(dir, "gm-0.dls");
         assertTrue(dir.mkdirs() && older.createNewFile());
@@ -109,7 +110,12 @@ public class AgvnDlsTest {
         assertTrue(dls.length() > 1_000_000);
         assertFalse("an earlier version's file goes", older.exists());
         assertEquals("Z:\\usr\\share\\agvn\\" + AgvnMidiBank.FILE, AgvnMidiBank.path());
+    }
 
+    @Test
+    public void theCollectionIsNamedToWineOnce() throws Exception {
+        // WineRegistryEditor saves by renaming over system.reg, which a Windows PC's file system refuses
+        Assume.assumeTrue("rename-over needs a POSIX file system", File.separatorChar == '/');
         File reg = tmp.newFile("system.reg");
         String empty = "WINE REGISTRY Version 2\n;; All keys relative to \\\\Machine\n\n#arch=win64\n";
         Files.write(reg.toPath(), empty.getBytes());
