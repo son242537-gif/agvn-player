@@ -9,6 +9,8 @@ import os
 import re
 
 SAFE_VALUE = re.compile(r"^[A-Za-z0-9_\-=./:,+]*$")
+# Mirrors AgvnProfileValidator.ENV_VALUE: an env value may also hold a backslash (a Windows path).
+ENV_VALUE = re.compile(r"^[A-Za-z0-9_\-=./:,+\\]*$")
 ENV_KEY = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 # Mirrors AgvnProfileSettings.KEYS: the game settings a profile may give, whatever the phone.
 SETTINGS = ("dxwrapper", "dxwrapperConfig", "wincomponents", "audioDriver", "emulator", "box64Preset", "fexcorePreset",
@@ -459,8 +461,9 @@ def validate(profile, game_dir):
         if not isinstance(arg, str) or not SAFE_VALUE.match(arg):
             raise ProfileError("Tham số chạy (args) có ký tự không an toàn: %s" % arg)
     for k, v in (profile.get("env") or {}).items():
-        if not ENV_KEY.match(k) or not isinstance(v, str) or not SAFE_VALUE.match(v):
-            raise ProfileError("Biến môi trường (env) không an toàn: %s" % k)
+        if not ENV_KEY.match(k) or not isinstance(v, str) or not ENV_VALUE.match(v):
+            raise ProfileError("Biến môi trường (env) không an toàn: %s (giá trị chỉ gồm chữ, số và "
+                               "_ - = . / \\ : , +, không có dấu cách)" % k)
     for k, v in (profile.get("dllOverrides") or {}).items():
         # mirrors GameDllOverrides.MODE: "", "d" and "disabled" turn the DLL off, as Wine reads them
         if not re.match(r"^[A-Za-z0-9_.-]+$", k) or v not in ("n", "b", "n,b", "b,n", "d", "disabled", ""):

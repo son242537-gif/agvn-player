@@ -266,6 +266,7 @@
     <string name="agvn_vsync_pacing">Match screen refresh (experimental)</string>
     <string name="agvn_vsync_pacing_hint">Smoother frames. Turn this off if the game freezes for a few seconds.</string>
     <string name="agvn_quality_detail">Resolution %1$s · %2$s</string>
+    <string name="agvn_quality_ram_saver">Save the most RAM (this game ran out of RAM on this phone before)</string>
     <string name="agvn_quality_refused">⚠ Last time this game refused to run at this resolution.</string>
     <string name="agvn_quality_applied">Graphics set to: %1$s</string>
     <!-- "Add game" screen -->

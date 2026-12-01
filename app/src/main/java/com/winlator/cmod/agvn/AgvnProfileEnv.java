@@ -28,6 +28,8 @@ public final class AgvnProfileEnv {
     static final String EXTRA = "agvnProfileEnv";
     static final String OVERRIDES = "WINEDLLOVERRIDES";
     private static volatile String note;
+    /** For moi-truong.txt: the profile file the last start read, and why its env was not taken; null for none. */
+    private static volatile String read, problem;
 
     private AgvnProfileEnv() {}
 
@@ -40,6 +42,7 @@ public final class AgvnProfileEnv {
     public static void atLaunch(Shortcut s) {
         if (s == null) return;
         File file = null;
+        read = problem = null;
         try {
             String dir = s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR);
             String copy = s.getExtra(AgvnGameImporter.EXTRA_PROFILE_PATH);
@@ -47,9 +50,11 @@ public final class AgvnProfileEnv {
             File own = copy.isEmpty() ? null : new File(copy);
             file = edited(inGame, own);
             if (file == null) return;
+            read = file.getPath();
             AgvnProfile p = AgvnProfile.parse(FileUtils.readString(file));
             AgvnProfileValidator.checkEnv(p);
             AgvnProfileValidator.checkArgs(p);
+            read = file.getPath() + " (env: " + p.env.size() + " biến, dllOverrides: " + p.dllOverrides.size() + ")";
             String said = null, now = given(p), before = s.getExtra(EXTRA);
             boolean save = !now.equals(before);
             if (save) {
@@ -74,6 +79,7 @@ public final class AgvnProfileEnv {
                 Log.i(TAG, s.name + ": " + note);
             }
         } catch (AgvnProfileException e) {
+            problem = e.getMessage(); // in moi-truong.txt too: "(không có)" there sent a game maker looking elsewhere
             note = "agvn-profile.json (" + file.getPath() + ") không áp được env/dllOverrides/args: " + e.getMessage();
         } catch (RuntimeException e) {
             Log.w(TAG, "profile variables not rechecked", e);
@@ -139,6 +145,16 @@ public final class AgvnProfileEnv {
             }
         }
         return map;
+    }
+
+    /** The profile file the last start read, with what it holds; null when the game has none. */
+    static String lastRead() {
+        return read;
+    }
+
+    /** Why the last start did not take the profile's env, dllOverrides and args; null when it took them. */
+    static String lastProblem() {
+        return problem;
     }
 
     /** The line for the session's events, once; null when nothing changed. */

@@ -690,6 +690,46 @@ public class AgvnDoctorTest {
     }
 
     @Test
+    public void aGameThatLeftByItselfWithRamLowDidNotRunOutOfRam() {
+        // Wizard School Exchange Student (Unity, 3D) on a POCO with 11 GB, 01/12/2026: its own test called
+        // Application.Quit(), exit code 0, with 796 and 738 MB free. Both runs read "low-ram-saved", and the game
+        // had started with the most RAM savings ever since. A heavy game is under a tenth of the RAM all the time.
+        long level = new AgvnMemoryRules(11_121).lowFreeMb;
+        assertEquals(1112, level);
+        assertEquals("a quarter of the bar's level", 278, AgvnMemoryRules.floorMb(level, 216));
+        assertEquals("Android's own level when higher", 400, AgvnMemoryRules.floorMb(level, 400));
+        assertEquals("never above the bar's", level, AgvnMemoryRules.floorMb(level, 5000));
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.started = ev.endedByGame = ev.exitKnown = ev.exitClean = true;
+        ev.seconds = 247;
+        ev.lowRamFreeMb = 796;
+        ev.lowRamFloorMb = 278;
+        ev.ramSaved = true;
+        assertFalse(ev.lowRam());
+        assertNull("it left by itself: no problem, and a run that went well", found(ev));
+        assertTrue(ev.good());
+        ev.ramSaved = false;
+        assertNull(found(ev));
+        // the same end with a code of its own, or a crash code, did fail while RAM was low
+        ev.exitClean = false;
+        assertEquals("low-ram-end", found(ev));
+        assertEquals("RAM trống thấp nhất 30 giây cuối 796 MB (mức sàn 278 MB); mã thoát 0xC0000005 (lỗi truy cập "
+                + "bộ nhớ)", ev.ramBasis(AgvnGameEnd.code(0xC0000005)));
+        // code 0 with next to no RAM left: Wine gives 0 for a process the kernel killed
+        ev.exitClean = true;
+        ev.lowRamFreeMb = 150;
+        assertEquals("low-ram-end", found(ev));
+        assertEquals("RAM trống thấp nhất 30 giây cuối 150 MB (mức sàn 278 MB); mã thoát 0", ev.ramBasis("0"));
+        // the floor not known (no memory watch): as before
+        ev.lowRamFreeMb = 796;
+        ev.lowRamFloorMb = 0;
+        assertNull(found(ev));
+        ev.exitClean = false; // nor the exit code: a game that closed with RAM low, as The Devilish Her
+        assertEquals("low-ram-end", found(ev));
+        assertEquals("RAM trống thấp nhất 30 giây cuối 796 MB; mã thoát không rõ", ev.ramBasis(null));
+    }
+
+    @Test
     public void aGameThatRanOutOfRamWhileLoadingRanOutOfRam() {
         // Lg Light (Lifeguard Holic, Unity 6) on a Mali-G925 with 11.1 GB: it never showed its first scene, reached
         // 5.6-7.1 GB and closed 10-19 s after free RAM fell to 242 and 367 MB. 0.1.17 read two of those runs as

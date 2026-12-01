@@ -266,6 +266,7 @@
     <string name="agvn_vsync_pacing">Khớp nhịp màn hình (thử nghiệm)</string>
     <string name="agvn_vsync_pacing_hint">Khung hình đều hơn. Game đứng hình vài giây thì tắt mục này.</string>
     <string name="agvn_quality_detail">Độ phân giải %1$s · %2$s</string>
+    <string name="agvn_quality_ram_saver">Tiết kiệm RAM tối đa (game từng hết RAM trên máy này)</string>
     <string name="agvn_quality_refused">⚠ Lần trước game này không chịu chạy ở độ phân giải này.</string>
     <string name="agvn_quality_applied">Đã đặt đồ họa: %1$s</string>
     <!-- "Thêm game" screen -->

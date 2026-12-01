@@ -60,6 +60,10 @@ final class AgvnEvidence {
     int killedReason = -1, killedImportance;
     /** Free RAM (MB) when it last fell under the RAM bar's level, shortly before the game ended; -1 when it did not. */
     long lowRamFreeMb = -1;
+    /** Under this much free RAM (MB) the phone had none left ({@link AgvnMemoryRules#floorMb}); 0: not known. */
+    long lowRamFloorMb;
+    /** The game ended with exit code 0 and no crash ({@link AgvnGameEnd#clean}). */
+    boolean exitClean;
     /** The game started with the most RAM savings, having run out of RAM before ({@link AgvnMemorySaver#ranOut}). */
     boolean ramSaved;
     /** Seconds from the game's last frame to its end (-1: none), and the player's presses in them. */
@@ -101,7 +105,7 @@ final class AgvnEvidence {
             case "small-screen": return smallScreen;
             case "killed-low-memory": return killedReason == REASON_LOW_MEMORY;
             case "killed-background": return killedReason == REASON_SIGNALED && killedImportance > IMPORTANCE_FOREGROUND;
-            case "low-ram": return lowRamFreeMb >= 0;
+            case "low-ram": return lowRam();
             case "ram-saved": return ramSaved;
             case "light": return !runner.isEmpty();
             case "windows": return runner.isEmpty(); // the game ran in Wine, whose files are found in any case
@@ -119,6 +123,33 @@ final class AgvnEvidence {
             case "swapchain-last": return AgvnSwapchainStuck.lastWords(lines);
             default: return false; // "live" problems are found while playing; names a newer file may add stay unmet
         }
+    }
+
+    /**
+     * The game ended while the phone was short of RAM. Not one that ended with code 0 while RAM, though under the
+     * bar's level, was not all but gone: it left by itself. Wizard School Exchange Student quit after its own test,
+     * code 0, with 796 and 738 MB free of 11 GB; "Tự sửa lỗi" said it had run out of RAM, twice, and from then on it
+     * started with the most RAM savings (01/12/2026). A heavy game sits under a tenth of the phone's RAM all the
+     * time, so every "Thoát" in its own menu read so. A game the kernel killed for RAM also shows code 0, but with
+     * free RAM under the floor; one that failed to get memory ends with a crash or a code of its own.
+     */
+    boolean lowRam() {
+        if (lowRamFreeMb < 0) return false;
+        return !exitClean || crashed || lowRamFreeMb < lowRamFloorMb;
+    }
+
+    /** What a RAM verdict rests on, for su-kien.txt and the game's note; {@code exitCode}: as told, or null. */
+    String ramBasis(String exitCode) {
+        StringBuilder s = new StringBuilder();
+        if (killedReason == REASON_LOW_MEMORY) s.append("Android báo đã tắt app vì hết RAM");
+        if (lowRamFreeMb >= 0) {
+            s.append(s.length() > 0 ? "; " : "").append("RAM trống thấp nhất 30 giây cuối ").append(lowRamFreeMb)
+                    .append(" MB");
+            if (lowRamFloorMb > 0) s.append(" (mức sàn ").append(lowRamFloorMb).append(" MB)");
+        }
+        if (crashed) s.append(s.length() > 0 ? "; " : "").append("game văng");
+        s.append(s.length() > 0 ? "; " : "").append("mã thoát ").append(exitCode != null ? exitCode : "không rõ");
+        return s.toString();
     }
 
     boolean holdsAll(List<String> conditions) {

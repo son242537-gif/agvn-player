@@ -105,6 +105,14 @@ public final class AgvnQualityDialog {
         boolean[] sharpTouched = {false};
         sharp.setOnCheckedChangeListener((b, on) -> sharpTouched[0] = true);
         if (!AgvnHtmlGame.isLight(shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER))) root.addView(sharp);
+        // A game found short of RAM here saves the most RAM whatever its step (AgvnMemorySaver): shown, and the
+        // player's to turn off. It stayed on for good, unseen, after a verdict that was wrong (01/12/2026).
+        android.widget.CheckBox ramSaver = new android.widget.CheckBox(activity);
+        ramSaver.setText(R.string.agvn_quality_ram_saver);
+        ramSaver.setTextSize(14);
+        ramSaver.setChecked(true);
+        boolean ramSaved = AgvnMemorySaver.ranOut(shortcut);
+        if (ramSaved) root.addView(ramSaver);
         root.addView(note);
         refresh.run();
 
@@ -115,6 +123,7 @@ public final class AgvnQualityDialog {
                     AgvnQuality.Level level = auto[0] ? AgvnQuality.Level.AUTO : AgvnQuality.Level.atStep(slider.getProgress());
                     if (sharpTouched[0] && sharp.isChecked() != sharpWas) // a choice only when the player made one
                         shortcut.putExtra(AgvnSharpScreen.EXTRA_CHOICE, sharp.isChecked() ? "1" : "0");
+                    if (ramSaved && !ramSaver.isChecked()) AgvnMemorySaver.clearRamShort(shortcut); // saved just below
                     AgvnQuality.apply(activity, shortcut, level);
                     AppUtils.showToast(activity, activity.getString(R.string.agvn_quality_applied, name(activity, AgvnQuality.Level.atStep(slider.getProgress()))));
                     if (onChanged != null) onChanged.run();

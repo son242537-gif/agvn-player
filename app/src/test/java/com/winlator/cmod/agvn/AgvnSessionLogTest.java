@@ -124,8 +124,36 @@ public class AgvnSessionLogTest {
         assertTrue(note, note.contains("# Tham số chạy của game (Cài đặt game): --disable-gpu\n"));
         assertTrue(note, note.endsWith("\"Game.exe\" --disable-gpu\n"));
         String none = AgvnLaunchNote.text(env, "", null, "", "", null);
-        assertTrue(none, none.contains("(không có)\n# agvn-profile.json (env, dllOverrides) cho game: (không có)\n"
+        assertTrue(none, none.contains("(không có)\n# agvn-profile.json đã đọc lúc mở game: (game không có tệp hồ sơ)\n"
+                + "# agvn-profile.json (env, dllOverrides) cho game: (không có)\n"
                 + "# Tham số chạy của game (Cài đặt game): (không có)\n# Lệnh chạy Wine: ?\n"));
+    }
+
+    @Test
+    public void theProfileReadAndWhyItsEnvWasRefusedAreWritten() throws Exception {
+        // Wizard School Exchange Student, 01/12/2026: an env value with a Windows path was refused for its backslashes
+        // and moi-truong.txt said only "(không có)", so the game's maker took the profile for one the app never read
+        String json = "{\"schemaVersion\":1,\"name\":\"Wizard School Exchange Student Player\",\"env\":"
+                + "{\"AGVN_WSES_KIEM\":\"F:\\\\AGVN\\\\WIZARD-SCHOOL-EXCHANGE-STUDENT-AGVN-PLAYER\\\\_kiem\"}}";
+        AgvnProfile p = AgvnProfile.parse(json);
+        AgvnProfileValidator.checkEnv(p); // a Windows path is taken now
+        String given = AgvnProfileEnv.given(p);
+        assertEquals("AGVN_WSES_KIEM=F:\\AGVN\\WIZARD-SCHOOL-EXCHANGE-STUDENT-AGVN-PLAYER\\_kiem", given);
+        assertEquals("as Wine gets it", "F:\\AGVN\\WIZARD-SCHOOL-EXCHANGE-STUDENT-AGVN-PLAYER\\_kiem",
+                new EnvVars(AgvnProfileEnv.apply("", "", given)).get("AGVN_WSES_KIEM"));
+        p.env.put("TWO", "a b"); // a space would start another variable
+        String why = null;
+        try {
+            AgvnProfileValidator.checkEnv(p);
+        } catch (AgvnProfileException e) {
+            why = e.getMessage();
+        }
+        assertTrue(why, why != null && why.contains("TWO") && why.contains("không có dấu cách"));
+        String note = AgvnLaunchNote.text(new EnvVars(""), "", "", "", "", "wine explorer",
+                "/sdcard/AGVN-Player/profiles/Wizard/agvn-profile.json", why);
+        assertTrue(note, note.contains("# agvn-profile.json đã đọc lúc mở game: /sdcard/AGVN-Player/profiles/Wizard/"
+                + "agvn-profile.json\n# agvn-profile.json (env, dllOverrides) cho game: KHÔNG ÁP ĐƯỢC: "
+                + "Biến môi trường"));
     }
 
     @Test

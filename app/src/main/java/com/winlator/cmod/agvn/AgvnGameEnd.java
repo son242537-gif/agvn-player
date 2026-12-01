@@ -35,6 +35,20 @@ public final class AgvnGameEnd {
         return ended;
     }
 
+    /**
+     * True once agvn-winhandler.exe told that the game ended with code 0: it left by itself, as when the player picks
+     * "Thoát" in its menu. Wine also gives 0 for a process the kernel killed, so only free RAM tells those apart
+     * ({@link AgvnEvidence#lowRam}).
+     */
+    static boolean clean() {
+        return ended && lastCode == 0;
+    }
+
+    /** The exit code as su-kien.txt has it ("0", "0xC0000005 (...)"), or null when it was not told. */
+    static String told() {
+        return ended ? code(lastCode) : null;
+    }
+
     /** The crash code the game ended with in this session, or 0 when it did not end with one. */
     static int crashCode() {
         return ended && crash(lastCode) ? lastCode : 0;

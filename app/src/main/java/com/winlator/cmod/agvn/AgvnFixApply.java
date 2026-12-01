@@ -151,6 +151,7 @@ final class AgvnFixApply {
     static void reset(Context ctx, Shortcut s) {
         String env = s.getExtra("envVars");
         for (String key : AgvnGoodConfig.KEYS) s.putExtra(key, null);
+        AgvnMemorySaver.clearRamShort(s); // found again should the game run out of RAM again
         AgvnProfile p = AgvnQuality.profileOf(s);
         File gameDir = new File(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR));
         File exe = new File(s.path.replace("\"", ""));

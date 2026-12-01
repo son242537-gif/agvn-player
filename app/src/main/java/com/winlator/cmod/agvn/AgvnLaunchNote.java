@@ -35,6 +35,17 @@ public final class AgvnLaunchNote {
      * whether the profile's WINEDEBUG and dllOverrides reached the game (07/11/2026).
      */
     static String text(EnvVars env, String containerEnv, String gameEnv, String profileEnv, String execArgs, String command) {
+        return text(env, containerEnv, gameEnv, profileEnv, execArgs, command, null, null);
+    }
+
+    /**
+     * As above, with the profile file this start read ({@code profileRead}, null: the game has none) and why its env
+     * was not taken ({@code profileProblem}, null: it was). A profile whose env held a Windows path was refused for its
+     * backslashes, and this file said only "(không có)": the game's maker took it for a file the app never read
+     * (Wizard School Exchange Student, 01/12/2026).
+     */
+    static String text(EnvVars env, String containerEnv, String gameEnv, String profileEnv, String execArgs,
+                       String command, String profileRead, String profileProblem) {
         Set<String> names = new TreeSet<>();
         for (String set : new String[]{containerEnv, gameEnv}) for (String name : new EnvVars(set == null ? "" : set)) names.add(name);
         EnvVars profile = new EnvVars(profileEnv == null ? "" : profileEnv);
@@ -45,8 +56,11 @@ public final class AgvnLaunchNote {
             s.append('\n');
         }
         if (names.isEmpty()) s.append("(không có)\n");
-        s.append("# agvn-profile.json (env, dllOverrides) cho game: ")
-                .append(profileEnv == null || profileEnv.trim().isEmpty() ? "(không có)" : profileEnv.trim()).append('\n');
+        s.append("# agvn-profile.json đã đọc lúc mở game: ")
+                .append(profileRead == null ? "(game không có tệp hồ sơ)" : profileRead).append('\n');
+        s.append("# agvn-profile.json (env, dllOverrides) cho game: ");
+        if (profileProblem != null) s.append("KHÔNG ÁP ĐƯỢC: ").append(profileProblem).append(" · đang dùng: ");
+        s.append(profileEnv == null || profileEnv.trim().isEmpty() ? "(không có)" : profileEnv.trim()).append('\n');
         s.append("# Tham số chạy của game (Cài đặt game): ")
                 .append(execArgs == null || execArgs.trim().isEmpty() ? "(không có)" : execArgs.trim()).append('\n');
         return s.append("# Lệnh chạy Wine: ").append(command == null || command.isEmpty() ? "?" : command).append('\n').toString();

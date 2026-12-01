@@ -76,7 +76,7 @@ public final class AgvnDoctor {
         AgvnProblemCatalog.Finding f = catalog(ctx).find(ev);
         if (f == null) return;
         Log.i(TAG, "doctor: " + f.id() + " for " + s.name);
-        if (AgvnMemorySaver.ranOutOfRam(f.id())) AgvnMemorySaver.markRamShort(s);
+        if (AgvnMemorySaver.ranOutOfRam(f.id())) AgvnMemorySaver.markRamShort(s, f.id() + ": " + ev.ramBasis(null));
         AgvnDoctorStore.ask(ctx, s, f);
     }
 
@@ -168,7 +168,11 @@ public final class AgvnDoctor {
         if (AgvnOpenGlCheck.keepShort(ctx, s, state, f.id(), now)) AgvnGoodConfig.save(ctx, s, state); // no more WineD3D
         AgvnSessionLog.event("Tự sửa lỗi: " + f.id() + " – " + f.title());
         Log.i(TAG, "doctor: " + f.id() + " for " + s.name);
-        if (AgvnMemorySaver.ranOutOfRam(f.id())) AgvnMemorySaver.markRamShort(s); // its next starts save the most RAM
+        if (AgvnMemorySaver.ranOutOfRam(f.id())) { // its next starts save the most RAM
+            String basis = ev.ramBasis(timed ? AgvnGameEnd.told() : null);
+            AgvnSessionLog.event("Căn cứ kết luận hết RAM: " + basis);
+            AgvnMemorySaver.markRamShort(s, f.id() + ": " + basis);
+        }
         AgvnDoctorStore.ask(ctx, s, f);
     }
 
@@ -229,6 +233,8 @@ public final class AgvnDoctor {
         ev.newMediaSource = AgvnMediaFoundation.canReadOldWay(s); // as the game is now: the bar may have switched it already
         AgvnMlangFix.evidence(ev, s, AgvnGameEnd.crashCode()); // a .NET game that ended with a crash code
         ev.exitKnown = AgvnGameEnd.known();
+        ev.exitClean = AgvnGameEnd.clean() && !ev.crashed;
+        ev.lowRamFloorMb = AgvnSessionTrack.lowRamFloorMb();
         ev.movieEndMs = AgvnMovieEnd.msBefore(AgvnSessionTrack.endMs()); // a game that ended as its movie began
         if (ev.lowRamFreeMb >= 0) ev.params.put("free", String.valueOf(ev.lowRamFreeMb));
         return ev;

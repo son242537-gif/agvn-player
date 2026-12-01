@@ -9,6 +9,12 @@ import java.util.regex.Pattern;
 /** Validation rules for {@link AgvnProfile} v1. Pure Java so it runs in JVM unit tests. */
 public final class AgvnProfileValidator {
     static final Pattern SAFE_VALUE = Pattern.compile("^[A-Za-z0-9_\\-=./:,+]*$");
+    /**
+     * An env value may also hold a backslash, for a Windows path ("F:\\AGVN\\Game\\_kiem"): the game's variables go
+     * to Wine as a list, never through a shell, and a value has no space to start another variable with. Arguments
+     * keep {@link #SAFE_VALUE}: the command line reads a backslash as an escape.
+     */
+    static final Pattern ENV_VALUE = Pattern.compile("^[A-Za-z0-9_\\-=./:,+\\\\]*$");
     static final Pattern ENV_KEY = Pattern.compile("^[A-Za-z_][A-Za-z0-9_]*$");
     static final Pattern RESOLUTION = Pattern.compile("^(\\d{3,4})x(\\d{3,4})$");
     static final Pattern INI_SECTION = Pattern.compile("^(/Script/[A-Za-z0-9_.]+|SystemSettings|ConsoleVariables|TextureStreaming)$");
@@ -109,8 +115,10 @@ public final class AgvnProfileValidator {
 
     static void checkEnv(AgvnProfile p) throws AgvnProfileException {
         for (Map.Entry<String, String> e : p.env.entrySet()) {
-            if (!ENV_KEY.matcher(e.getKey()).matches() || e.getValue() == null || !SAFE_VALUE.matcher(e.getValue()).matches())
-                throw new AgvnProfileException("Biến môi trường (env) không an toàn: " + e.getKey());
+            String v = e.getValue();
+            if (!ENV_KEY.matcher(e.getKey()).matches() || v == null || !ENV_VALUE.matcher(v).matches())
+                throw new AgvnProfileException("Biến môi trường (env) không an toàn: " + e.getKey() + " (tên chỉ gồm "
+                        + "chữ, số, _; giá trị chỉ gồm chữ, số và _ - = . / \\ : , +, không có dấu cách)");
         }
         for (Map.Entry<String, String> e : p.dllOverrides.entrySet()) {
             if (!GameDllOverrides.isValid(e.getKey(), e.getValue()))

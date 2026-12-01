@@ -266,6 +266,7 @@
     <string name="agvn_vsync_pacing">Ikuti ritme layar (eksperimental)</string>
     <string name="agvn_vsync_pacing_hint">Frame lebih merata. Jika game membeku beberapa detik, matikan opsi ini.</string>
     <string name="agvn_quality_detail">Resolusi %1$s · %2$s</string>
+    <string name="agvn_quality_ram_saver">Hemat RAM maksimal (game ini pernah kehabisan RAM di ponsel ini)</string>
     <string name="agvn_quality_refused">⚠ Sebelumnya game ini tidak mau berjalan di resolusi ini.</string>
     <string name="agvn_quality_applied">Grafis diatur ke: %1$s</string>
     <!-- "Thêm game" (Tambah game) screen -->

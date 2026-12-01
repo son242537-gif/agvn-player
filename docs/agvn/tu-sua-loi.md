@@ -5106,3 +5106,73 @@ hình đã chỉnh.
   3. "Lưu hồ sơ game", xoá game khỏi thư viện, thêm lại từ thư mục đó: cấu hình như bước 1.
   4. Chép thư mục game sang máy khác rồi thêm: chỉ DXVK, thư viện Windows, âm thanh, giả lập, biến môi trường, tham số
      theo hồ sơ; driver và độ phân giải theo máy đó.
+
+## Game tự thoát bị xếp là "hết RAM"; số RAM thiếu bộ nhớ GPU; `env` có dấu `\` bị từ chối (sau bản 0.1.115)
+
+Báo cáo ngày 01/12/2026: Wizard School Exchange Student 0.9.3 (Unity 2021.3, 3D), POCO 2510DPC44G (11 GB RAM), Android
+16, Proton 9 arm64ec, bản 0.1.102. Đã đối chiếu với code 0.1.115: cả ba lỗi vẫn còn.
+
+### Lỗi 1: game tự thoát mã 0 lúc RAM thấp bị kết luận "tự tắt vì gần hết RAM"
+
+- **Hiện tượng:** bộ kiểm của bản thử gọi `Application.Quit()`, mã thoát 0, lúc RAM trống 796 và 738 MB. "Tự sửa lỗi"
+  ghi `low-ram-saved` hai lần, và game mang cờ "Tiết kiệm RAM như Siêu nhẹ" mãi mãi (game Unity bị ép mức chất lượng
+  thấp nhất).
+- **Vì sao:** `low-ram` chỉ cần "game tự đóng" cộng "RAM trống dưới mức cảnh báo (một phần mười RAM máy) trong 30 giây
+  cuối". Game nặng luôn ở dưới mức đó, nên mỗi lần người chơi bấm "Thoát" trong menu của game đều thành hết RAM. Cờ
+  `agvnRamShort` chỉ có chỗ bật, không có chỗ gỡ.
+- **Sửa:**
+  - `AgvnEvidence.lowRam`: game kết thúc với mã thoát 0, không văng, khi RAM trống còn trên **mức sàn** thì là tự
+    thoát, không phải hết RAM. Mức sàn (`AgvnMemoryRules.floorMb`) là mức Android bắt đầu tắt app trên máy đó, ít nhất một phần
+    tư mức cảnh báo.
+  - Vẫn tính là hết RAM khi: game văng, mã thoát khác 0, không biết mã thoát, RAM trống dưới mức sàn, hoặc Android báo
+    đã tắt app vì hết RAM. Wine trả mã 0 cả cho tiến trình bị nhân hệ điều hành giết, nên mã 0 một mình không đủ để loại.
+  - Căn cứ được ghi ra: `su-kien.txt` có dòng "Căn cứ kết luận hết RAM: ..."; game lưu căn cứ kèm ngày
+    (`agvnRamShortWhy`) và mỗi phiên sau nhắc lại trong dòng "Tiết kiệm RAM như Siêu nhẹ".
+  - Gỡ cờ: hộp "Đồ họa" của game hiện ô "Tiết kiệm RAM tối đa (game từng hết RAM trên máy này)" khi cờ đang bật, bỏ
+    chọn rồi Lưu là gỡ. "Đặt lại cấu hình" cũng gỡ. Cờ không tự hết hạn: chạy ổn khi đang tiết kiệm không chứng minh
+    được là không cần tiết kiệm.
+  - Cờ đã bật từ bản cũ không có căn cứ lưu lại nên app không tự gỡ; người chơi gỡ bằng ô trên.
+
+### Lỗi 2: số RAM app hiện thấp hơn nhiều so với RAM máy mất
+
+- **Số đo của người báo:** RAM trống của máy giảm 5,2 GB trong khi RSS 1,7 GB, DMA-BUF 0,2 GB. Texture của game 2,3 GB.
+- **Vì sao:** `AgvnMemoryProbe` chỉ cộng RSS và DMA-BUF. Bộ nhớ của trình điều khiển GPU (texture, buffer) là RAM của
+  máy nhưng không nằm trong RSS. Bộ nhớ Android đã nén sang swap (zram) cũng không còn trong RSS.
+- **Sửa:**
+  - Đọc thêm vùng bộ nhớ GPU mà tiến trình game đã ánh xạ (`/dev/kgsl-3d0` của Adreno, `/dev/mali0` của Mali trong
+    `/proc/<pid>/maps`), 30 giây một lần, và `VmSwap`.
+  - Đây là **ước lượng**: buffer chưa ánh xạ thì không thấy, vùng ánh xạ chưa chắc đã dùng hết. Số GPU không bao giờ
+    vượt phần RAM máy đang thiếu sau khi trừ RSS và DMA-BUF (`AgvnMemoryRules.gpuMb`).
+  - Thanh cảnh báo RAM cộng số GPU vào "App và game đang dùng" và "bộ nhớ đồ họa". `ram.txt`, `tom-tat.txt` và dòng
+    "Cảnh báo RAM" ghi riêng: RSS, DMA-BUF, GPU (ước lượng), đã nén sang swap.
+  - Điều kiện cảnh báo không đổi (vẫn theo RAM trống và mức tăng RSS + DMA-BUF), để game đang chạy tốt không bị nhắc
+    thêm.
+
+### Lỗi 3: `env` trong agvn-profile.json "không được truyền"
+
+- **Thật ra:** app có đọc tệp hồ sơ, nhưng từ chối giá trị `F:\AGVN\...\_kiem` vì có dấu `\`. Lý do chỉ ghi ở
+  `su-kien.txt`; `moi-truong.txt` ghi "(không có)" nên người làm game tưởng app không đọc tệp.
+- **Sửa:**
+  - Giá trị `env` được có dấu `\` (đường dẫn Windows). Biến của game tới Wine dưới dạng danh sách, không qua shell,
+    nên dấu `\` không gây hại. `args` vẫn không nhận `\` vì dòng lệnh đọc nó là ký tự thoát.
+    `tools/agvn/agvn_profile_lib.py` theo cùng luật.
+  - `moi-truong.txt` ghi tệp hồ sơ đã đọc lúc mở game kèm số biến, và khi bị từ chối thì ghi "KHÔNG ÁP ĐƯỢC: lý do".
+    Lời từ chối nói rõ ký tự nào được dùng.
+
+### Hai góp ý nhỏ trong báo cáo
+
+- "Màn xám/đen 60–100 giây không có chỉ báo": app đã có dòng "Đang khởi động m:ss" (`AgvnStartupProgress`) từ trước bản
+  0.1.102, nhưng dòng đó tắt khi game vẽ khung đầu. Trường hợp Unity vẽ một khung rồi nạp cảnh 46 giây chưa có chỉ báo.
+  Chưa sửa.
+- "Giữ phiên đã bật cờ": căn cứ nay lưu trên game, nên không cần giữ cả phiên.
+
+### Thử máy
+
+1. Game Unity nặng, RAM trống dưới một phần mười RAM máy: thoát bằng menu của game. Không có hộp "Game tự tắt lúc máy
+   gần hết RAM", lần mở sau không có dòng "Tiết kiệm RAM như Siêu nhẹ".
+2. Wizard School Exchange Student (đang mang cờ từ bản cũ): "Đồ họa" có ô "Tiết kiệm RAM tối đa". Bỏ chọn, Lưu, mở
+   game: `su-kien.txt` không còn dòng "Tiết kiệm RAM như Siêu nhẹ", chất lượng hình trở lại như game tự chọn.
+3. Cùng game, lúc thanh cảnh báo RAM hiện: số "App và game đang dùng" gần với phần RAM máy đã mất. So `ram.txt`
+   (GPU ước lượng) với `dumpsys meminfo` của tiến trình game nếu có máy tính.
+4. Hồ sơ có `"env": {"AGVN_WSES_KIEM": "F:\\AGVN\\...\\_kiem"}`: `moi-truong.txt` ghi tệp đã đọc và biến đó, game đọc
+   được biến. Đổi giá trị thành có dấu cách: `moi-truong.txt` ghi "KHÔNG ÁP ĐƯỢC" kèm lý do.

@@ -103,7 +103,8 @@ public final class AgvnSlowWatch {
             if (!asked && AgvnWineTail.get().tilerOoms() >= AgvnEvidence.TILER_OOM_MANY) {
                 asked = true; // a GPU short of tiler memory stalls the game: asked at once, RAM saved from next start
                 AgvnSessionLog.event(TILER_EVENT + AgvnWineTail.get().tilerOoms() + " lần");
-                AgvnMemorySaver.markRamShort(shortcut);
+                AgvnMemorySaver.markRamShort(shortcut, TILER_PROBLEM + ": GPU hết bộ nhớ dựng hình "
+                        + AgvnWineTail.get().tilerOoms() + " lần");
                 AgvnSlowBar.ask(activity, shortcut, TILER_PROBLEM, params(window), exitGame);
                 return;
             }

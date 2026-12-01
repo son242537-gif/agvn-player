@@ -35,6 +35,25 @@ final class AgvnMemoryRules {
         lowFreeMb = totalMb > 0 ? Math.max(600, Math.min(1200, totalMb / 10)) : 1200;
     }
 
+    /**
+     * The free RAM (MB) under which the phone has none left to give: the level Android starts ending apps at
+     * ({@code androidKillMb}, ActivityManager.MemoryInfo.threshold; 0 when unknown), at least a quarter of the bar's
+     * level and never above it. A game that ended with code 0 above it left by itself ({@link AgvnEvidence#lowRam}).
+     */
+    static long floorMb(long lowFreeMb, long androidKillMb) {
+        return Math.min(lowFreeMb, Math.max(lowFreeMb / 4, androidKillMb));
+    }
+
+    /**
+     * The GPU driver memory to count for the app and the game: what they have mapped ({@code mappedMb}), but never
+     * more than the RAM the phone is short of beyond what is already counted. A mapping is not always filled, and a
+     * number above what the phone lost would mislead more than none.
+     */
+    static long gpuMb(long mappedMb, long totalMb, long freeMb, long rssMb, long dmabufMb) {
+        if (mappedMb <= 0 || totalMb <= 0 || freeMb < 0) return Math.max(0, mappedMb);
+        return Math.max(0, Math.min(mappedMb, totalMb - freeMb - rssMb - dmabufMb));
+    }
+
     /** The player answered the bar with "Để sau": no warning again this game unless free RAM halves. Any thread. */
     void later() {
         later = true;

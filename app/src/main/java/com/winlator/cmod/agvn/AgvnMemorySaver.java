@@ -36,6 +36,8 @@ public final class AgvnMemorySaver {
     static final String DXVK_FREE_PIPELINES = "dxvk.trackPipelineLifetime=True";
     /** "1" once "Tự sửa lỗi" found that the game ran out of RAM on this phone ({@link #markRamShort}). */
     static final String EXTRA_RAM_SHORT = "agvnRamShort";
+    /** What that was found from, with its day ("low-ram-end, 01/12/2026: RAM trống ... MB; mã thoát ..."). */
+    static final String EXTRA_RAM_SHORT_WHY = "agvnRamShortWhy";
     /** The problems of game-problems.json that say a game ran out of RAM (the -saved ones: with these savings on). */
     static final List<String> OUT_OF_RAM = Arrays.asList("memory", "gpu-memory", "killed-low-memory", "low-ram-end",
             "killed-low-memory-saved", "low-ram-saved");
@@ -71,11 +73,26 @@ public final class AgvnMemorySaver {
         return OUT_OF_RAM.contains(problem);
     }
 
-    /** "Tự sửa lỗi" found that the game ran out of RAM: from its next start, it saves the most RAM it can. */
-    static void markRamShort(Shortcut s) {
+    /**
+     * "Tự sửa lỗi" found that the game ran out of RAM: from its next start, it saves the most RAM it can.
+     * {@code why}: the problem and what it rests on, kept on the game with the day, so each later session's log can
+     * say it (the session that set this is long gone from the phone's logs by the time someone asks).
+     */
+    static void markRamShort(Shortcut s, String why) {
         if (ranOut(s)) return;
         s.putExtra(EXTRA_RAM_SHORT, "1");
+        String day = new java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.ROOT).format(new java.util.Date());
+        s.putExtra(EXTRA_RAM_SHORT_WHY, (why == null ? "" : why.replace('\n', ' ') + ", ") + day);
         s.saveData();
+    }
+
+    /**
+     * The game no longer saves the most RAM: the player turned it off ("Đồ họa"), or its settings went back to what
+     * the import gave. Found again, with its reason, should the game run out of RAM again. The caller saves.
+     */
+    static void clearRamShort(Shortcut s) {
+        s.putExtra(EXTRA_RAM_SHORT, null);
+        s.putExtra(EXTRA_RAM_SHORT_WHY, null);
     }
 
     /** Why the game about to start saves the most RAM, once, for its session log; null when it does not. */
@@ -85,8 +102,11 @@ public final class AgvnMemorySaver {
         return n;
     }
 
-    private static void noteTight() {
-        note = "Tiết kiệm RAM như Siêu nhẹ: game từng bị tắt vì hết RAM trên máy này";
+    private static void noteTight(Shortcut s) {
+        String why = s.getExtra(EXTRA_RAM_SHORT_WHY);
+        note = "Tiết kiệm RAM như Siêu nhẹ: game từng bị tắt vì hết RAM trên máy này ("
+                + (why.isEmpty() ? "ghi nhận ở bản app cũ, chưa lưu căn cứ" : "căn cứ: " + why)
+                + "). Bỏ được trong \"Đồ họa\" của game";
     }
 
     /** Ren'Py image cache in MB for {@code level}, or 0 to keep the game's own. */
@@ -139,7 +159,7 @@ public final class AgvnMemorySaver {
     /** At launch, after the DXVK settings: adds this step's DXVK memory options to DXVK_CONFIG. */
     public static void applyDxvk(Context ctx, Shortcut shortcut, EnvVars envVars) {
         boolean tight = ranOut(shortcut);
-        if (tight) noteTight();
+        if (tight) noteTight(shortcut);
         String options = dxvkOptions(memoryStep(stepOf(ctx, shortcut), tight));
         if (options.isEmpty()) return;
         envVars.put("DXVK_CONFIG", mergeDxvkConfig(envVars.get("DXVK_CONFIG"), options));
@@ -157,7 +177,7 @@ public final class AgvnMemorySaver {
             if (engine.isEmpty() || gameDir.isEmpty()) return;
             AgvnQuality.Level step = stepOf(ctx, shortcut);
             if (GameExeResolver.Engine.RENPY.name().equals(engine)) {
-                if (ranOut(shortcut)) noteTight();
+                if (ranOut(shortcut)) noteTight(shortcut);
                 AgvnRenpyCache.apply(new File(gameDir), renpyCacheMb(memoryStep(step, ranOut(shortcut))));
             } else if (GameExeResolver.Engine.UNITY.name().equals(engine)) {
                 File userReg = new File(shortcut.container.getRootDir(), ".wine/user.reg");

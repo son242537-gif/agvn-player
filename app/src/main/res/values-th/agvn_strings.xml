@@ -266,6 +266,7 @@
     <string name="agvn_vsync_pacing">ตรงจังหวะหน้าจอ (ทดลอง)</string>
     <string name="agvn_vsync_pacing_hint">เฟรมสม่ำเสมอขึ้น ถ้าเกมภาพค้างไปหลายวินาทีให้ปิดตัวเลือกนี้</string>
     <string name="agvn_quality_detail">ความละเอียด %1$s · %2$s</string>
+    <string name="agvn_quality_ram_saver">ประหยัด RAM สูงสุด (เกมนี้เคย RAM ไม่พอบนเครื่องนี้)</string>
     <string name="agvn_quality_refused">⚠ ครั้งก่อนเกมนี้ไม่ยอมรันที่ความละเอียดนี้</string>
     <string name="agvn_quality_applied">ตั้งกราฟิกแล้ว: %1$s</string>
     <!-- "Thêm game" screen -->

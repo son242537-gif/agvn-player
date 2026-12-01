@@ -65,7 +65,7 @@ public final class AgvnProfileSettings {
             String value = vars.get(key);
             // DLL overrides are found again from the game's folder at import, and the profile's own stay in dllOverrides
             if (!key.equals("WINEDLLOVERRIDES") && AgvnProfileValidator.ENV_KEY.matcher(key).matches()
-                    && AgvnProfileValidator.SAFE_VALUE.matcher(value).matches()) env.put(key, value);
+                    && AgvnProfileValidator.ENV_VALUE.matcher(value).matches()) env.put(key, value);
         }
         p.env = env;
         String args = extras.get("execArgs") == null ? "" : extras.get("execArgs").trim();

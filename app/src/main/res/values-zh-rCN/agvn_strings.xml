@@ -266,6 +266,7 @@
     <string name="agvn_vsync_pacing">匹配屏幕节奏（实验性）</string>
     <string name="agvn_vsync_pacing_hint">帧更均匀。如果游戏卡住几秒，请关闭此项。</string>
     <string name="agvn_quality_detail">分辨率 %1$s · %2$s</string>
+    <string name="agvn_quality_ram_saver">最大限度节省内存（此游戏曾在本机内存不足）</string>
     <string name="agvn_quality_refused">⚠ 上次这个游戏拒绝以这个分辨率运行。</string>
     <string name="agvn_quality_applied">已设置画质：%1$s</string>
     <!-- "Thêm game" screen -->

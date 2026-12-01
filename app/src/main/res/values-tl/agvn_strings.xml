@@ -263,6 +263,7 @@
     <string name="agvn_vsync_pacing">Sabay sa refresh ng screen (experimental)</string>
     <string name="agvn_vsync_pacing_hint">Mas pantay ang mga frame. Kapag nag-freeze ang game nang ilang segundo, i-off ito.</string>
     <string name="agvn_quality_detail">Resolution %1$s · %2$s</string>
+    <string name="agvn_quality_ram_saver">Pinakamatipid sa RAM (naubusan na ng RAM ang game na ito sa phone na ito)</string>
     <string name="agvn_quality_refused">⚠ Noong nakaraan, ayaw tumakbo ng game na ito sa resolution na ito.</string>
     <string name="agvn_quality_applied">Itinakda ang Graphics: %1$s</string>
     <string name="agvn_add_hint">I-tap ang isang game para idagdag sa library. Kusang naghahanap ang app sa AGVN, Download at SD card.</string>
