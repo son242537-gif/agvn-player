@@ -770,6 +770,9 @@ public class ShortcutsFragment extends Fragment {
         else if (LibraryComposeHost.ACTION_SEND_LOGS.equals(action)) {
             com.winlator.cmod.agvn.AgvnLogShare.share(requireActivity(), shortcut);
         }
+        else if (LibraryComposeHost.ACTION_SHARE_CONFIG.equals(action)) { // AGVN: "Chia sẻ cấu hình"
+            com.winlator.cmod.agvn.AgvnConfigShare.share(requireActivity(), shortcut);
+        }
         else if (LibraryComposeHost.ACTION_REPAIR.equals(action)) {
             com.winlator.cmod.agvn.AgvnRepairDialog.pick(requireActivity(), shortcut, null); // AGVN: "Tự sửa lỗi"
         }

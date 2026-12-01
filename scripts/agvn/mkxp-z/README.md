@@ -22,6 +22,10 @@ Cùng thư mục `assets/agvn/mkxp-z` còn có phần của AGVN, script này kh
   - `normalize.rb`: `089c87f05934646902828f97385aa7843a4a79e6863d90a66033fdac3b1bc4a1`
   - `tables.rb`: `a19a5ccdc58df5ac5c21cb2068513c7c6772fd2dfcc6c2dcc06d8cb415a802eb`
 - `agvn_fps.rb`: báo số khung hình mỗi giây của game cho HUD và "Tự sửa lỗi".
+- `agvn_fast.rb` (01/12/2026): phím "Tua nhanh". Lúc tệp cờ của app còn đó (`AGVN_RGSS_FAST_FILE`), ba lần
+  `Graphics.update` chỉ vẽ một, nên vòng lặp của game chạy nhanh gấp 3; `Graphics.frame_count` vẫn đếm đủ và
+  `Graphics.wait` chờ ngắn bằng một phần ba. Nạp trước mọi script khác có bọc `Graphics.update`. Thử:
+  `ruby scripts/agvn/mkxp-z/test-agvn-fast.rb`.
 - `agvn_win32.rb`, `agvn_win32_screen.rb`, `agvn_win32_ini.rb` (từ bản 0.1.77): nạp ngay sau `win32_wrap.rb`, không
   sửa file đó. Tên DLL viết kiểu nào (`USER32.DLL`, `System/KGL2.klib`) cũng tra được, không bao giờ làm văng game; hàm
   không có bản giả trả 0 và ghi một dòng `Win32API giả: <dll>!<hàm>` vào `tim-tep.txt`. Các hàm đo màn hình, cửa sổ và

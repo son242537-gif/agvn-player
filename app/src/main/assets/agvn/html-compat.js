@@ -31,7 +31,8 @@
  * 11. path.parse and path.format as Node has them, and process.execPath names the game's own exe (the app sets
  *     __agvnExe first): a game that picks its language from path.parse(process.execPath).name gets a PC's answer.
  * 12. A picture larger than the phone's GPU takes (WebGL's MAX_TEXTURE_SIZE: 16384 on a PC, often 8192 or 4096 on a
- *     phone) is drawn from a copy shrunk to that size instead of black, and the console names it once.
+ *     phone) is drawn from a copy shrunk to that size instead of black, and the console names it once. So is one
+ *     over 2048 px once the page was loaded again for a WebGL context the browser took away (html-recover.js).
  * 13. Node's Buffer and require('crypto') (html-node-*.js, loaded first) for a plugin that decrypts its settings, and
  *     require('child_process') as an error it can catch. A module the app has not is an empty object, as before, but
  *     the console names it and so does the error that stops the game (5); so is an error in a script as it loads.
@@ -994,7 +995,8 @@
             var w = source.videoWidth || source.naturalWidth || source.width;
             var h = source.videoHeight || source.naturalHeight || source.height;
             if (!gl.__agvnMax) gl.__agvnMax = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096;
-            var max = gl.__agvnMax;
+            // after the browser took the WebGL context away for good (html-recover.js): less for the GPU to hold
+            var max = window.__agvnTextureCap ? Math.min(gl.__agvnMax, window.__agvnTextureCap) : gl.__agvnMax;
             if (!(w > max || h > max)) return source;
             var scale = Math.min(max / w, max / h), copy = document.createElement('canvas');
             copy.width = Math.max(1, Math.floor(w * scale));

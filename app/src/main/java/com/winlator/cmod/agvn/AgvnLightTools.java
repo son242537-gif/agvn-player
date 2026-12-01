@@ -50,6 +50,14 @@ public final class AgvnLightTools {
 
         /** Keys the game needs beyond its key set, added while it has no key set of its own. */
         default void addKeys(AgvnLightLayout layout) {}
+
+        /** True for a runner that can run its game faster while a key is held ({@link AgvnFastForward}). */
+        default boolean canFastForward() {
+            return false;
+        }
+
+        /** The "Tua nhanh" key went down ({@code on}) or came up. */
+        default void fastForward(boolean on) {}
     }
 
     final Activity activity;
@@ -86,8 +94,19 @@ public final class AgvnLightTools {
         if (!made && pick.id != AgvnLightPick.OFF) AgvnLightSets.keep(activity, prefs, game, this.gameName); // not lost
         if (!own && pick.json == null) layout.apply(prefs.positions(kind)); // else the places of AGVN 0.1.6-0.1.8
         if (!own) host.addKeys(layout); // an HTML game's right mouse button
+        if (host.canFastForward() && pick.id != AgvnLightPick.OFF) { // "Tua nhanh" (AgvnFastForward)
+            boolean offered = prefs.fastOffered(game);
+            if (AgvnFastForward.adds(own, offered)
+                    && AgvnFastForward.add(layout, activity.getString(R.string.agvn_light_fast_forward)) && own) {
+                prefs.setLayout(game, layout.toJson(), prefs.layoutBase(game)); // the player's own keys, with this one
+            }
+            if (!offered) prefs.setFastOffered(game);
+        }
         if (pick.id != prefs.lastPick(game)) prefs.picked(game, pick.id);
-        keys = new AgvnLightKeys(activity, layout, host::binding);
+        keys = new AgvnLightKeys(activity, layout, (binding, down) -> {
+            if (AgvnFastForward.BINDING.equals(binding)) host.fastForward(down);
+            else host.binding(binding, down);
+        });
         keys.setAlpha(prefs.opacity());
         keys.setVisibility(pick.id == AgvnLightPick.OFF || prefs.keysHidden(game) ? View.GONE : View.VISIBLE);
         activity.addContentView(keys, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

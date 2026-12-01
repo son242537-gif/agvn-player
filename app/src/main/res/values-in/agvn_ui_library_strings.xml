@@ -35,6 +35,8 @@
     <string name="agvn_ui_library_export">Ekspor</string>
     <string name="agvn_ui_library_repair">Perbaikan Otomatis</string>
     <string name="agvn_ui_library_send_logs">Kirim log</string>
+    <string name="agvn_ui_library_share_config">Bagikan pengaturan</string>
+    <string name="agvn_ui_library_share_config_failed">Pengaturan game ini belum bisa dikumpulkan.</string>
     <string name="agvn_ui_library_pick_many">Pilih beberapa game (untuk dihapus)</string>
     <string name="agvn_ui_library_remove_from_library">Hapus dari pustaka</string>
     <string name="agvn_ui_library_exit_pick">Berhenti memilih</string>

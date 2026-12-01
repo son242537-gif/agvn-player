@@ -40,6 +40,18 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
         }
     }
 
+    /** An RPG Maker page: html-fast.js steps its scene {@link AgvnFastForward#SPEED} times a frame while held. */
+    @Override
+    public boolean canFastForward() {
+        return AgvnHtmlFiles.resolve(root, "/js/rpg_core.js") != null
+                || AgvnHtmlFiles.resolve(root, "/js/rmmz_core.js") != null;
+    }
+
+    @Override
+    public void fastForward(boolean on) {
+        web.evaluateJavascript("window.__agvnFast&&window.__agvnFast(" + (on ? AgvnFastForward.SPEED : 1) + ")", null);
+    }
+
     /** A game whose plugins give the right mouse button a key gets a key for it ({@link AgvnHtmlRightButton}). */
     @Override
     public void addKeys(AgvnLightLayout layout) {

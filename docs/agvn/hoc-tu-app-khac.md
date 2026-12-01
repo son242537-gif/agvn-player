@@ -80,6 +80,45 @@ Ghi chú từng mục:
   - Thử máy A9: vặn âm lượng nhạc về 0, mở một game Windows rồi một game "Chạy nhẹ": dòng nhắc hiện một lần. Mở game
     khác ngay sau đó: không nhắc lại.
 
+Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản thử mã 120):
+
+- **A6 (Ren'Py), hai trong ba việc** (`app/src/main/renpy/agvn_mobile.py`):
+  - Ren'Py 8.5.3 tự thoát nếu app không ở trước màn hình đúng lúc nó vẽ màn đầu ("App not focused at interface
+    start, shutting down early"): người chơi liếc sang app khác lúc game nạp lâu, một hộp thoại che game, hoặc màn
+    hình tắt. Giờ nó chờ app trở lại, bao lâu cũng chờ.
+  - Android báo "sắp hết bộ nhớ" mà Ren'Py không làm gì. Giờ nó xả bộ đệm ảnh (tới 400 MB), nhiều nhất 30 giây một lần.
+  - **Chưa làm: nhận `.rpyc` đời cũ.** Ren'Py chỉ dịch lại `.rpy` khi mã băm của `.rpy` khác mã ghi trong `.rpyc`.
+    Bỏ qua bước so đó thì bản dịch hay bản mod chép đè `.rpy` sẽ không được nạp. Muốn làm đúng phải biết cách tính mã
+    băm của từng đời Ren'Py cũ, chưa có trong tay.
+  - Thử máy: mở một game Ren'Py lớn, trong lúc nó nạp thì chuyển sang app khác 20 giây rồi quay lại: game vẫn vào, không
+    văng về thư viện. `log.txt` có dòng "the app is not in front…: waiting, not closing".
+- **A7 (MV/MZ), ba việc:**
+  - `html-recover.js`: lỗi "The play() request was interrupted" không còn làm game MZ dừng với màn lỗi.
+  - `html-recover.js`: khi trình duyệt thu hồi bộ nhớ đồ họa (mất ngữ cảnh WebGL) và 5 giây sau chưa trả lại, trang
+    game được nạp lại một lần: game về màn tiêu đề, save còn nguyên, có một dòng báo. Từ đó tới khi thoát game, ảnh
+    lớn hơn 2048 px được thu nhỏ để đỡ tốn bộ nhớ. Mất lần nữa trong 3 phút thì không nạp lại, chỉ báo.
+  - `AgvnHtmlBroken`: lúc mở game, app kiểm các tệp game không thể thiếu (các script mà `index.html` và `js/main.js`
+    nêu tên, và `data/System.json`). Tệp nào thiếu, rỗng hoặc toàn số 0 thì báo ngay "Game tải về bị lỗi", kèm tên
+    tệp, thay vì để màn đen.
+  - Thử máy: mở một game MZ có phim hoặc nhiều âm thanh, chơi qua vài cảnh: không có màn lỗi "play()". Xoá nội dung một
+    tệp `js/rpg_core.js` (để tệp 0 byte) rồi mở game: hộp báo hiện, nêu đúng tên tệp.
+- **A8 (chỉ báo đang nạp)** (`AgvnLoadingHint`): game Windows vẽ bằng Vulkan/OpenGL, đã 3 giây không ra khung hình
+  mới mà vẫn có một luồng chạy từ nửa nhân CPU trở lên, thì góc trên phải hiện "Game đang nạp… 0:07". Khung hình
+  kế tiếp tới là dòng này biến mất. Không hiện với game chỉ vẽ khi hình đổi (visual novel đang chờ chạm), game đứng
+  hẳn (CPU nghỉ), game đang tạm dừng, và lúc dòng "Đang khởi động" của app còn hiện.
+  - Thử máy: Wizard School Exchange Student, lúc nạp cảnh màn đen 46 giây: dòng "Game đang nạp…" hiện và đếm giây,
+    vào cảnh thì mất. Chơi bình thường 10 phút: dòng này không hiện lần nào.
+- **A10 (giữ để tua nhanh)** (`AgvnFastForward`, `html-fast.js`, `agvn_fast.rb`): game RPG Maker chạy bằng "Chạy nhẹ"
+  (MV/MZ và XP/VX/VX Ace) có thêm phím ảo "Tua nhanh" ở mép trái, trên phím mũi tên. Giữ phím thì game chạy nhanh gấp
+  3, thả ra là về bình thường. Tiếng giữ nguyên tốc độ. Game mà người chơi đã tự xếp phím thì được thêm phím này một
+  lần; xoá đi thì không thêm lại. Ren'Py không có vì đã có chức năng bỏ qua thoại của riêng nó.
+  - Thử máy: một game MV hoặc MZ và một game VX Ace: giữ "Tua nhanh" lúc nhân vật đi bộ và lúc đánh nhau: nhanh rõ
+    rệt, thả ra thì bình thường. Bấm ✎ xoá phím, mở lại game: phím không quay lại.
+- **A11 (chia sẻ cấu hình)** (`AgvnConfigShare`): menu ⋮ của game có "Chia sẻ cấu hình". App gom cài đặt riêng của
+  game, cài đặt của container và thông tin máy (tên máy, GPU, RAM, bản app) thành văn bản rồi mở bảng chia sẻ của
+  Android. Không có đường dẫn thư mục nào của máy trong văn bản, và app không tự gửi đi đâu.
+  - Thử máy: ⋮ → "Chia sẻ cấu hình" → chọn Zalo hoặc ghi chú: văn bản có tên game, các dòng `tên=giá trị`, và tên GPU.
+
 ## B. Việc lớn: thêm runtime mã mở
 
 | # | Việc | Giấy phép | Lợi |
@@ -130,7 +169,7 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 |---|---|---|
 | 0 | Lưới an toàn: nhánh dự phòng, cách quay về, kênh bản thử (C8), luật mới | Xong 01/12/2026, chưa thử máy |
 | 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A2 và A4 xong, chưa thử máy |
-| 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Đang làm: A9 và A12 xong (nhánh `agvn/p90-tien-ich`), chưa thử máy |
+| 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Xong 01/12/2026 trừ một phần của A6 (`.rpyc` đời cũ), chưa thử máy |
 | 3 | Phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | Chưa làm |
 | 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | Chưa làm |
 

@@ -35,6 +35,8 @@
     <string name="agvn_ui_library_export">导出</string>
     <string name="agvn_ui_library_repair">自动修复</string>
     <string name="agvn_ui_library_send_logs">发送日志</string>
+    <string name="agvn_ui_library_share_config">分享设置</string>
+    <string name="agvn_ui_library_share_config_failed">暂时无法整理这个游戏的设置。</string>
     <string name="agvn_ui_library_pick_many">选择多个游戏（用于移除）</string>
     <string name="agvn_ui_library_remove_from_library">从游戏库移除</string>
     <string name="agvn_ui_library_exit_pick">退出多选</string>

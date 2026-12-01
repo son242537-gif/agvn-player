@@ -64,6 +64,7 @@
     <string name="agvn_power_save_on">Penghemat Baterai sedang aktif sehingga game akan lebih lambat dan tersendat. Matikan Penghemat Baterai agar main lebih lancar.</string>
     <string name="agvn_power_save_quiet">Pilih \"Langsung main\" agar aplikasi tidak bertanya lagi selama 24 jam ke depan.</string>
     <string name="agvn_startup_progress">Memulai %1$s</string>
+    <string name="agvn_loading_hint">Game sedang memuat… %1$s</string>
     <string name="agvn_startup_stalled">Mungkin macet (%1$s)</string>
     <string name="agvn_startup_last">sebelumnya %1$s</string>
     <string name="agvn_import_empty">Belum ada game yang ditemukan.\n\nSalin folder game ke Penyimpanan internal (misalnya Penyimpanan internal/AGVN/Nama game), folder Download, atau kartu SD, lalu buka lagi bagian ini. Aplikasi juga mencari di subfolder.</string>
@@ -77,6 +78,8 @@
     <string name="agvn_html_exit">Keluar game</string>
     <string name="agvn_html_use_windows">Game error? Jalankan dengan Windows</string>
     <string name="agvn_html_keep_playing">Lanjut main</string>
+    <string name="agvn_html_broken_title">Game yang diunduh rusak: ada file yang hilang atau rusak</string>
+    <string name="agvn_html_broken_message">File %1$s milik game hilang, kosong, atau rusak, sehingga game mungkin tidak berjalan. Masalahnya ada pada file game yang diunduh (unduhan tidak lengkap, atau ekstraksi terputus), bukan pada aplikasi atau ponsel. Cara memperbaiki: hapus folder game dan arsip lama, unduh lagi, ekstrak, lalu tambahkan game lagi.</string>
     <string name="agvn_html_no_webview">\"Android System WebView\" di ponsel sedang nonaktif atau sedang diperbarui, jadi game dijalankan dengan Windows.</string>
     <string name="agvn_html_no_webview_no_exe">\"Android System WebView\" di ponsel sedang nonaktif atau sedang diperbarui, jadi game ini belum bisa dibuka. Aktifkan atau perbarui WebView lalu buka lagi.</string>
     <string name="agvn_html_crashed">Game berhenti karena kurang memori atau error. Buka lagi, jika masih error pilih \"Jalankan dengan Windows\".</string>
@@ -173,6 +176,7 @@
     <string name="agvn_light_hud">HUD: RAM, baterai, suhu</string>
     <string name="agvn_light_reset">Bawaan</string>
     <string name="agvn_light_right_button">Klik kanan</string>
+    <string name="agvn_light_fast_forward">Cepat</string>
     <string name="agvn_light_reset_desc">Kembalikan set tombol seperti awal</string>
     <string name="agvn_light_reset_ask">Kembalikan set tombol game ini seperti awal? Tombol yang ditambah atau diubah akan hilang.</string>
     <string name="agvn_controls_auto">Otomatis (AGVN)</string>

@@ -40,9 +40,11 @@ final class AgvnRgssFiles {
      * text files as Windows does ("\r\n" as "\n"); agvn_names.rb and agvn_files.rb, which open a game's file whose
      * name the phone writes otherwise; agvn_bools.rb, whose yes/no settings (Sprite#visible=...) take any value as on
      * Windows; agvn_ruby19_cvars.rb, which lets a top-level "class << X" use @@ as Ruby 1.9 did; and agvn_fps.rb,
-     * which reports the frames the game runs per second (the HUD, "Tự sửa lỗi").
+     * which reports the frames the game runs per second (the HUD, "Tự sửa lỗi"). agvn_fast.rb ("Tua nhanh",
+     * {@link AgvnFastForward}) comes before every script that wraps Graphics.update, so theirs still run each step.
      */
-    static final String[] PRELOAD = {"ruby_classic_wrap.rb", "agvn_ruby19.rb", "agvn_ruby19_cvars.rb", "mkxp_wrap.rb",
+    static final String[] PRELOAD = {"ruby_classic_wrap.rb", "agvn_ruby19.rb", "agvn_ruby19_cvars.rb", "agvn_fast.rb",
+            "mkxp_wrap.rb",
             "win32_wrap.rb", "agvn_win32.rb", "agvn_win32_screen.rb", "agvn_win32_ini.rb", "agvn_win32_text.rb",
             "agvn_win32_rescue.rb", "agvn_win32_input.rb", "agvn_win32_mouse.rb", "agvn_dl.rb", "agvn_dl_cfunc.rb",
             "agvn_text_files.rb", "agvn_names.rb", "agvn_files.rb", "agvn_bools.rb", "agvn_fps.rb"};

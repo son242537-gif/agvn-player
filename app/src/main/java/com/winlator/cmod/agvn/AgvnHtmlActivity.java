@@ -145,14 +145,29 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         tools = AgvnLightTools.attach(this, rpgMaker ? AgvnLayouts.RPG : AgvnLayouts.VN, getIntent().getStringExtra("shortcut_name"),
                 AgvnLightGame.folderOf(index), new AgvnHtmlHost(this, webView, root));
         webView.postDelayed(fatalPoll, AgvnHtmlConsole.FATAL_POLL_MS);
+        if (rpgMaker && asar == null) tellBroken(AgvnHtmlBroken.find(root, index));
     }
 
-    /** The texts html-compat.js shows on the game screen, put before it: window.__agvnText = {...}; */
+    /** A file the game cannot start without is missing, empty or zeroed ({@link AgvnHtmlBroken}): said at once. */
+    private void tellBroken(String file) {
+        if (file == null) return;
+        missing.accept(file + " (thiếu, rỗng hoặc hỏng)");
+        android.util.Log.w("AGVN", "game file missing, empty or zeroed: " + file);
+        new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(R.string.agvn_html_broken_title)
+                .setMessage(getString(R.string.agvn_html_broken_message, file))
+                .setNegativeButton(R.string.agvn_html_keep_playing, null)
+                .setPositiveButton(R.string.agvn_html_exit, (d, w) -> finish()).show();
+    }
+
+    /** The texts html-compat.js and html-recover.js show on the game screen, before them: window.__agvnText = {...}; */
     private String pageTexts() {
         return "window.__agvnText = {loadTitle: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_load_title))
                 + ", noFirstScene: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_no_first_scene))
                 + ", missingModules: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_missing_modules))
-                + ", nwBin: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_nw_bin)) + "};\n";
+                + ", nwBin: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_nw_bin))
+                + ", glReloaded: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_gl_reloaded))
+                + ", glLostAgain: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_gl_lost_again)) + "};\n";
     }
 
     /** "Tự sửa lỗi": an error that stopped the game (html-compat.js keeps it in __agvnFatal), asked about at the end. */

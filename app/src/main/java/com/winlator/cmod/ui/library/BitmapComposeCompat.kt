@@ -46,6 +46,7 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Save
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Build
@@ -609,6 +610,10 @@ internal fun LibraryItemMenuCompat(item: LibraryItem, cb: LibraryCallbacks, clos
             LibraryActionTileCompat(Icons.Outlined.Save, stringResource(R.string.agvn_profile_save_action), Modifier.fillMaxWidth().padding(top = 8.dp), horizontal = true) {
                 close()
                 cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_SAVE_PROFILE)
+            }
+            LibraryActionTileCompat(Icons.Outlined.Share, stringResource(R.string.agvn_ui_library_share_config), Modifier.fillMaxWidth().padding(top = 8.dp), horizontal = true) {
+                close()
+                cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_SHARE_CONFIG)
             }
             val selection = LocalLibrarySelection.current
             if (selection != null) {

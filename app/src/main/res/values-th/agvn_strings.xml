@@ -64,6 +64,7 @@
     <string name="agvn_power_save_on">เครื่องเปิดประหยัดแบตเตอรี่อยู่ เกมจะช้าและกระตุกกว่าเดิม ปิดประหยัดแบตเตอรี่เพื่อเล่นได้ลื่นขึ้น</string>
     <string name="agvn_power_save_quiet">เลือก \"เล่นเลย\" แล้วแอปจะไม่ถามอีกใน 24 ชั่วโมง</string>
     <string name="agvn_startup_progress">กำลังเริ่ม %1$s</string>
+    <string name="agvn_loading_hint">เกมกำลังโหลด… %1$s</string>
     <string name="agvn_startup_stalled">อาจค้างอยู่ (%1$s)</string>
     <string name="agvn_startup_last">ครั้งก่อน %1$s</string>
     <string name="agvn_import_empty">ยังไม่พบเกมเลย\n\nโปรดคัดลอกโฟลเดอร์เกมไปไว้ในที่เก็บข้อมูลภายใน (เช่น ที่เก็บข้อมูลภายใน/AGVN/ชื่อเกม) โฟลเดอร์ Download หรือการ์ด SD แล้วเปิดหน้านี้ใหม่ แอปจะค้นหาในโฟลเดอร์ย่อยด้วย</string>
@@ -77,6 +78,8 @@
     <string name="agvn_html_exit">ออกจากเกม</string>
     <string name="agvn_html_use_windows">เกมมีปัญหา? รันด้วย Windows</string>
     <string name="agvn_html_keep_playing">เล่นต่อ</string>
+    <string name="agvn_html_broken_title">เกมที่ดาวน์โหลดมาเสีย: ไฟล์หายหรือเสียหาย</string>
+    <string name="agvn_html_broken_message">ไฟล์ %1$s ของเกมหายไป ว่างเปล่า หรือเสียหาย เกมจึงอาจรันไม่ได้ ปัญหาอยู่ที่ไฟล์เกมที่ดาวน์โหลดมา (ดาวน์โหลดไม่ครบ หรือแตกไฟล์ค้างกลางคัน) ไม่ใช่ที่แอปหรือเครื่อง วิธีแก้: ลบโฟลเดอร์เกมและไฟล์บีบอัดเดิม ดาวน์โหลดใหม่ แตกไฟล์ แล้วเพิ่มเกมอีกครั้ง</string>
     <string name="agvn_html_no_webview">เครื่องปิดหรือกำลังอัปเดต \"Android System WebView\" อยู่ เกมจึงรันด้วย Windows</string>
     <string name="agvn_html_no_webview_no_exe">เครื่องปิดหรือกำลังอัปเดต \"Android System WebView\" อยู่ จึงยังเปิดเกมนี้ไม่ได้ โปรดเปิดหรืออัปเดต WebView แล้วเปิดเกมใหม่</string>
     <string name="agvn_html_crashed">เกมหยุดทำงานเพราะหน่วยความจำไม่พอหรือเกิดข้อผิดพลาด โปรดเปิดใหม่ ถ้ายังมีปัญหาให้เลือก \"รันด้วย Windows\"</string>
@@ -173,6 +176,7 @@
     <string name="agvn_light_hud">HUD: RAM แบตเตอรี่ อุณหภูมิ</string>
     <string name="agvn_light_reset">ค่าเริ่มต้น</string>
     <string name="agvn_light_right_button">คลิกขวา</string>
+    <string name="agvn_light_fast_forward">เร่ง</string>
     <string name="agvn_light_reset_desc">คืนชุดปุ่มเป็นแบบเริ่มต้น</string>
     <string name="agvn_light_reset_ask">คืนชุดปุ่มของเกมนี้เป็นแบบเริ่มต้น? ปุ่มที่เพิ่มหรือเปลี่ยนไว้จะหายไป</string>
     <string name="agvn_controls_auto">อัตโนมัติ (AGVN)</string>

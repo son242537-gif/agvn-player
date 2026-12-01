@@ -63,6 +63,7 @@
     <string name="agvn_power_save_on">Naka-on ang Battery Saver kaya mas mabagal at mas magla-lag ang game. I-off ang Battery Saver para mas smooth ang laro.</string>
     <string name="agvn_power_save_quiet">Kapag pinili ang \"Laruin na\", hindi na magtatanong ang app sa susunod na 24 oras.</string>
     <string name="agvn_startup_progress">Sinisimulan ang %1$s</string>
+    <string name="agvn_loading_hint">Naglo-load ang game… %1$s</string>
     <string name="agvn_startup_stalled">Maaaring naka-hang (%1$s)</string>
     <string name="agvn_startup_last">noong nakaraan %1$s</string>
     <string name="agvn_import_empty">Wala pang nakitang game.\n\nKopyahin ang folder ng game sa Internal storage (halimbawa Internal storage/AGVN/Pangalan ng game), sa Download folder o sa SD card, saka buksan ulit ito. Hinahanap din ng app sa mga subfolder.</string>
@@ -76,6 +77,8 @@
     <string name="agvn_html_exit">Lumabas sa game</string>
     <string name="agvn_html_use_windows">May error ang game? Patakbuhin sa Windows</string>
     <string name="agvn_html_keep_playing">Ituloy ang laro</string>
+    <string name="agvn_html_broken_title">Sira ang na-download na game: may file na kulang o sira</string>
+    <string name="agvn_html_broken_message">Ang file na %1$s ng game ay kulang, walang laman o sira, kaya maaaring hindi tumakbo ang game. Nasa na-download na mga file ng game ang problema (hindi kumpleto ang download, o naputol ang pag-unpack), hindi sa app o sa phone. Para ayusin: burahin ang folder ng game at ang lumang archive, i-download ulit, i-unpack, saka idagdag ulit ang game.</string>
     <string name="agvn_html_no_webview">Naka-off o nag-a-update ang \"Android System WebView\" sa phone, kaya pinatakbo ang game sa Windows.</string>
     <string name="agvn_html_no_webview_no_exe">Naka-off o nag-a-update ang \"Android System WebView\" sa phone, kaya hindi pa mabuksan ang game na ito. I-on o i-update ang WebView at buksan ulit.</string>
     <string name="agvn_html_crashed">Huminto ang game dahil kulang ang memory o may error. Buksan ulit; kung may error pa rin, piliin ang \"Patakbuhin sa Windows\".</string>
@@ -171,6 +174,7 @@
     <string name="agvn_light_hud">HUD: RAM, baterya, temperatura</string>
     <string name="agvn_light_reset">Default</string>
     <string name="agvn_light_right_button">Right click</string>
+    <string name="agvn_light_fast_forward">Bilis</string>
     <string name="agvn_light_reset_desc">Ibalik sa orihinal ang key layout</string>
     <string name="agvn_light_reset_ask">Ibalik sa orihinal ang key layout ng game na ito? Mawawala ang mga key na idinagdag o pinalitan.</string>
     <string name="agvn_controls_auto">Auto (AGVN)</string>

@@ -64,6 +64,7 @@
     <string name="agvn_power_save_on">Máy đang bật Tiết kiệm pin nên game sẽ chậm và giật hơn. Tắt Tiết kiệm pin để chơi mượt hơn.</string>
     <string name="agvn_power_save_quiet">Chọn \"Chơi luôn\" thì 24 giờ tới app không hỏi lại.</string>
     <string name="agvn_startup_progress">Đang khởi động %1$s</string>
+    <string name="agvn_loading_hint">Game đang nạp… %1$s</string>
     <string name="agvn_startup_stalled">Có thể đang treo (%1$s)</string>
     <string name="agvn_startup_last">lần trước %1$s</string>
     <string name="agvn_import_empty">Chưa tìm thấy game nào.\n\nHãy chép thư mục game vào Bộ nhớ trong (ví dụ Bộ nhớ trong/AGVN/Tên game), thư mục Download hoặc thẻ nhớ, rồi mở lại mục này. App tự tìm cả trong các thư mục con.</string>
@@ -77,6 +78,8 @@
     <string name="agvn_html_exit">Thoát game</string>
     <string name="agvn_html_use_windows">Game bị lỗi? Chạy bằng Windows</string>
     <string name="agvn_html_keep_playing">Chơi tiếp</string>
+    <string name="agvn_html_broken_title">Game tải về bị lỗi: thiếu hoặc hỏng file</string>
+    <string name="agvn_html_broken_message">File %1$s của game bị thiếu, rỗng hoặc hỏng, nên game có thể không chạy được. Lỗi này nằm ở file game đã tải về (tải chưa trọn vẹn, hoặc giải nén bị ngắt giữa chừng), không phải lỗi của app hay của máy. Cách sửa: xóa thư mục game và tệp nén cũ, tải lại, giải nén rồi thêm lại game.</string>
     <string name="agvn_html_no_webview">Máy đang tắt hoặc đang cập nhật \"Android System WebView\", nên game được chạy bằng Windows.</string>
     <string name="agvn_html_no_webview_no_exe">Máy đang tắt hoặc đang cập nhật \"Android System WebView\", nên chưa mở được game này. Hãy bật hoặc cập nhật WebView rồi mở lại.</string>
     <string name="agvn_html_crashed">Game bị dừng vì thiếu bộ nhớ hoặc lỗi. Hãy mở lại, nếu vẫn lỗi thì chọn \"Chạy bằng Windows\".</string>
@@ -173,6 +176,7 @@
     <string name="agvn_light_hud">HUD: RAM, pin, nhiệt độ</string>
     <string name="agvn_light_reset">Mặc định</string>
     <string name="agvn_light_right_button">Chuột phải</string>
+    <string name="agvn_light_fast_forward">Tua nhanh</string>
     <string name="agvn_light_reset_desc">Đưa bộ phím về như ban đầu</string>
     <string name="agvn_light_reset_ask">Đưa bộ phím của game này về như ban đầu? Phím đã thêm hoặc đã đổi sẽ mất.</string>
     <string name="agvn_controls_auto">Tự động (AGVN)</string>

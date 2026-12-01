@@ -85,7 +85,13 @@ public enum Binding {
             case "KEY_ALT":
                 return Binding.KEY_ALT_L;
             default:
-                return valueOf(name);
+                try {
+                    return valueOf(name);
+                } catch (IllegalArgumentException e) {
+                    // AGVN: a key only "Chạy nhẹ" knows ("AGVN_FAST", agvn/AgvnFastForward) in a key set a Windows
+                    // game was given: a key that does nothing, not a crash
+                    return NONE;
+                }
         }
     }
 

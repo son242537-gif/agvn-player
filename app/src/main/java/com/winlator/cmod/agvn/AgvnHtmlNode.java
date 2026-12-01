@@ -12,12 +12,14 @@ import com.winlator.cmod.core.FileUtils;
  * html-node-modules.js: events, stream, util and the other modules a bundled logger asked for as it loaded (RPG Maker
  * MV, 0.1.77, 06/11/2026). html-steam.js: greenworks and steamworks.js, as JoiPlay ships its own greenworks.js, for a
  * game that asks Steam for its achievements or player name. Also html-shader-precision.js: WebGL 2 shaders get the sampler precisions Android's WebView requires (mv3d's
- * babylon.js drew every map black, 27/10/2026).
+ * babylon.js drew every map black, 27/10/2026). And html-recover.js: an interrupted play() no longer stops an MZ game,
+ * and a WebGL context the browser took away for good loads the page again (01/12/2026). And html-fast.js: "Tua nhanh".
  */
 final class AgvnHtmlNode {
     /** In the order they need each other. */
     static final String[] SCRIPTS = {"agvn/html-node-buffer.js", "agvn/html-node-hash.js", "agvn/html-node-aes.js",
-            "agvn/html-node-crypto.js", "agvn/html-node-modules.js", "agvn/html-steam.js", "agvn/html-shader-precision.js"};
+            "agvn/html-node-crypto.js", "agvn/html-node-modules.js", "agvn/html-steam.js",
+            "agvn/html-shader-precision.js", "agvn/html-recover.js", "agvn/html-fast.js"};
 
     private AgvnHtmlNode() {}
 

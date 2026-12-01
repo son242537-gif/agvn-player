@@ -7,6 +7,7 @@
 //   assets/agvn/renpy8.zip              the engine the app unpacks on the first Ren'Py game: main.py and
 //                                       agvn_py2.py (AGVN: Python 2 for a Ren'Py 6/7 game on trial) and
 //                                       agvn_syntax.py (AGVN: Ren'Py's fixes of Python 2 syntax, mended),
+//                                       agvn_mobile.py (AGVN: waits for the app to be in front, frees memory),
 //                                       renpy.py, renpy/ (compiled modules and common/) and lib/python3.12/
 //   assets/agvn/renpy8.txt              the version of that zip, so the app unpacks it again only when it changes
 //   assets/agvn/renpy-license.txt       Ren'Py's license and the list of libraries in librenpython.so
@@ -35,6 +36,7 @@ def renpyMain = new File(projectDir, "src/main/renpy/main.py")
 def renpyPy2 = new File(projectDir, "src/main/renpy/agvn_py2.py")
 def renpyPy2Ways = new File(projectDir, "src/main/renpy/agvn_py2_ways.py")
 def renpySyntax = new File(projectDir, "src/main/renpy/agvn_syntax.py")
+def renpyMobile = new File(projectDir, "src/main/renpy/agvn_mobile.py")
 def renpyOut = layout.buildDirectory.dir("generated/agvn/renpy").get().asFile
 def renpyPins = new Properties()
 rootProject.file("scripts/agvn/pins.txt").withInputStream { renpyPins.load(it) }
@@ -73,7 +75,8 @@ tasks.register("prepareRenpy") {
     doLast {
         String stamp = "renpy=${renpyVersion} rules=${renpyRules} rapt=${renpyPins.getProperty("renpy8_rapt_sha256")} " +
                 "sdk=${renpyPins.getProperty("renpy8_sdk_sha256")} main=${renpySha256(renpyMain.bytes)} " +
-                "py2=${renpySha256(renpyPy2.bytes)} ways=${renpySha256(renpyPy2Ways.bytes)} syntax=${renpySha256(renpySyntax.bytes)}"
+                "py2=${renpySha256(renpyPy2.bytes)} ways=${renpySha256(renpyPy2Ways.bytes)} syntax=${renpySha256(renpySyntax.bytes)}" +
+                " mobile=${renpySha256(renpyMobile.bytes)}"
         File stampFile = new File(renpyOut, "stamp.txt")
         if (stampFile.isFile() && stampFile.text == stamp) return
         println("Preparing Ren'Py ${renpyVersion} for the app...")
@@ -103,6 +106,7 @@ tasks.register("prepareRenpy") {
         files.put("agvn_py2.py", renpyPy2.bytes)
         files.put("agvn_py2_ways.py", renpyPy2Ways.bytes)
         files.put("agvn_syntax.py", renpySyntax.bytes)
+        files.put("agvn_mobile.py", renpyMobile.bytes)
         renpyArchives.tarTree(renpyArchives.bzip2(renpySdk)).matching {
             include sdkRoot + "renpy.py", sdkRoot + "LICENSE.txt", sdkRoot + "renpy/**", sdkRoot + "lib/python3.12/**"
         }.visit { FileVisitDetails d ->

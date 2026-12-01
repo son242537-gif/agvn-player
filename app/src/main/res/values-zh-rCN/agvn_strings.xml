@@ -64,6 +64,7 @@
     <string name="agvn_power_save_on">手机开启了省电模式，游戏会更慢、更卡。关闭省电模式可以玩得更流畅。</string>
     <string name="agvn_power_save_quiet">选择“直接玩”后，24 小时内应用不再询问。</string>
     <string name="agvn_startup_progress">正在启动 %1$s</string>
+    <string name="agvn_loading_hint">游戏正在加载… %1$s</string>
     <string name="agvn_startup_stalled">可能卡住了（%1$s）</string>
     <string name="agvn_startup_last">上次 %1$s</string>
     <string name="agvn_import_empty">还没有找到游戏。\n\n请将游戏文件夹复制到内部存储（例如 内部存储/AGVN/游戏名）、Download 文件夹或存储卡，然后重新打开此页面。应用也会在子文件夹中查找。</string>
@@ -77,6 +78,8 @@
     <string name="agvn_html_exit">退出游戏</string>
     <string name="agvn_html_use_windows">游戏出错？用 Windows 运行</string>
     <string name="agvn_html_keep_playing">继续玩</string>
+    <string name="agvn_html_broken_title">下载的游戏有问题：文件缺失或损坏</string>
+    <string name="agvn_html_broken_message">游戏的文件 %1$s 缺失、为空或已损坏，游戏可能无法运行。问题出在下载的游戏文件上（下载不完整，或解压中途中断），不是应用或手机的问题。解决方法：删除游戏文件夹和旧的压缩包，重新下载、解压，然后重新添加游戏。</string>
     <string name="agvn_html_no_webview">手机的“Android System WebView”已停用或正在更新，因此改为用 Windows 运行游戏。</string>
     <string name="agvn_html_no_webview_no_exe">手机的“Android System WebView”已停用或正在更新，暂时无法打开这个游戏。请启用或更新 WebView 后重新打开。</string>
     <string name="agvn_html_crashed">游戏因内存不足或出错而停止。请重新打开，如果仍然出错，请选择“用 Windows 运行”。</string>
@@ -173,6 +176,7 @@
     <string name="agvn_light_hud">HUD：内存、电量、温度</string>
     <string name="agvn_light_reset">默认</string>
     <string name="agvn_light_right_button">鼠标右键</string>
+    <string name="agvn_light_fast_forward">快进</string>
     <string name="agvn_light_reset_desc">将按键布局恢复初始状态</string>
     <string name="agvn_light_reset_ask">将这个游戏的按键布局恢复初始状态？已添加或更改的按键将丢失。</string>
     <string name="agvn_controls_auto">自动（AGVN）</string>

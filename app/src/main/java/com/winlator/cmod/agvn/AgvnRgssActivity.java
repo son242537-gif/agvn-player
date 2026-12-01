@@ -36,6 +36,8 @@ public class AgvnRgssActivity extends SDLActivity {
     private File errorFile;
     /** "<frames per second> <the game's frame rate>", written by agvn_fps.rb every 2 s. */
     private File fpsFile;
+    /** There while "Tua nhanh" is held: agvn_fast.rb looks for it. */
+    private File fastFile;
     private AgvnLightTools tools;
     private boolean failed;
 
@@ -53,6 +55,8 @@ public class AgvnRgssActivity extends SDLActivity {
         errorFile.delete();
         fpsFile = new File(runDir, "fps.txt");
         fpsFile.delete();
+        fastFile = new File(runDir, "fast");
+        fastFile.delete();
         if (dir != null) config = AgvnRgssFiles.prepare(this, new File(dir), driveC != null ? new File(driveC) : null, runDir,
                 getIntent().getBooleanExtra(EXTRA_FRAME_SKIP, false),
                 getIntent().getBooleanExtra(AgvnFullscreen.INTENT, false));
@@ -65,6 +69,7 @@ public class AgvnRgssActivity extends SDLActivity {
         nativeSetenv("SRCDIR", runDir.getPath()); // mkxp-z reads mkxp.json there, then switches into the game folder
         nativeSetenv("AGVN_MKXPZ_ERROR_FILE", errorFile.getPath());
         nativeSetenv("AGVN_RGSS_FPS_FILE", fpsFile.getPath());
+        nativeSetenv("AGVN_RGSS_FAST_FILE", fastFile.getPath()); // agvn_fast.rb
         nativeSetenv("AGVN_RGSS_FILES_LOG", config.filesLog.getPath()); // agvn_files.rb
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_RGSS, config.gameDir); // "Tự sửa lỗi" reads how it ends
         tools = AgvnLightTools.attach(this, AgvnLayouts.RPG, getIntent().getStringExtra("shortcut_name"), config.gameDir, new Host());
@@ -122,6 +127,21 @@ public class AgvnRgssActivity extends SDLActivity {
         @Override
         public void quit() {
             nativeSendQuit(); // as when a PC window is closed
+        }
+
+        @Override
+        public boolean canFastForward() {
+            return true;
+        }
+
+        @Override
+        public void fastForward(boolean on) {
+            try {
+                if (!on) fastFile.delete();
+                else if (!fastFile.createNewFile() && !fastFile.isFile()) Log.w("AGVN", "no flag file for Tua nhanh");
+            } catch (java.io.IOException | RuntimeException e) {
+                Log.w("AGVN", "Tua nhanh not switched", e);
+            }
         }
 
         @Override

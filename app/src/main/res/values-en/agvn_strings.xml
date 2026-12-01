@@ -64,6 +64,7 @@
     <string name="agvn_power_save_on">Battery saver is on, so the game will be slower and choppier. Turn off Battery saver for smoother play.</string>
     <string name="agvn_power_save_quiet">Pick \"Just play\" and the app won\'t ask again for the next 24 hours.</string>
     <string name="agvn_startup_progress">Starting %1$s</string>
+    <string name="agvn_loading_hint">The game is loading… %1$s</string>
     <string name="agvn_startup_stalled">May be stuck (%1$s)</string>
     <string name="agvn_startup_last">last time %1$s</string>
     <string name="agvn_import_empty">No games found yet.\n\nCopy the game folder to Internal storage (for example Internal storage/AGVN/Game name), the Download folder or the SD card, then open this again. The app looks in subfolders too.</string>
@@ -77,6 +78,8 @@
     <string name="agvn_html_exit">Exit game</string>
     <string name="agvn_html_use_windows">Game broken? Run with Windows</string>
     <string name="agvn_html_keep_playing">Keep playing</string>
+    <string name="agvn_html_broken_title">The downloaded game is broken: a file is missing or damaged</string>
+    <string name="agvn_html_broken_message">The game\'s file %1$s is missing, empty or damaged, so the game may not run. The fault is in the downloaded game files (an incomplete download, or unpacking that was cut short), not in the app or the phone. To fix it: delete the game folder and the old archive, download again, unpack, then add the game again.</string>
     <string name="agvn_html_no_webview">\"Android System WebView\" is off or updating on this phone, so the game runs with Windows.</string>
     <string name="agvn_html_no_webview_no_exe">\"Android System WebView\" is off or updating on this phone, so this game can\'t open yet. Turn on or update WebView, then open it again.</string>
     <string name="agvn_html_crashed">The game stopped because of low memory or an error. Open it again; if it still fails, pick \"Run with Windows\".</string>
@@ -173,6 +176,7 @@
     <string name="agvn_light_hud">HUD: RAM, battery, temperature</string>
     <string name="agvn_light_reset">Default</string>
     <string name="agvn_light_right_button">Right click</string>
+    <string name="agvn_light_fast_forward">Fast</string>
     <string name="agvn_light_reset_desc">Put the keys back as they were</string>
     <string name="agvn_light_reset_ask">Put this game\'s keys back as they were? Keys you added or changed will be lost.</string>
     <string name="agvn_controls_auto">Auto (AGVN)</string>
