@@ -170,7 +170,7 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 | 0 | Lưới an toàn: nhánh dự phòng, cách quay về, kênh bản thử (C8), luật mới | Xong 01/12/2026, chưa thử máy |
 | 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A2 và A4 xong, chưa thử máy |
 | 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Xong 01/12/2026 trừ một phần của A6 (`.rpyc` đời cũ), chưa thử máy |
-| 3 | Phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | Chưa làm |
+| 3 | Tải game từ đường dẫn (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C2, C1, C4 chưa làm |
 | 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | Chưa làm |
 
 Ba mục nhóm C chưa làm được ngay dù luật đã cho:
@@ -182,6 +182,10 @@ Ba mục nhóm C chưa làm được ngay dù luật đã cho:
 - **C5 (Live2D Cubism Core):** phải đọc giấy phép của Live2D và ghi vào `LICENSES.md` trước.
 - **C6 (gửi nhật ký một chạm):** mã xong 01/12/2026 ([`gui-nhat-ky.md`](./gui-nhat-ky.md)). Chờ anh Sơn dựng trạm
   theo `tools/agvn/nhat-ky-worker/README.md` rồi thử máy. Dựng trạm trước, ra bản app có nút sau.
+- **C7 (app tự biết trước):** phần đầu xong 01/12/2026 (`tu-sua-loi.md`, mục "Adreno 8xx: driver OpenGL freedreno").
+  Máy Adreno 825 chạy OpenGL qua Zink từ game đầu, và lỗi freedreno được nhớ theo bản driver chứ không theo bản app.
+  Phép thử Vulkan cho từng driver đã có từ trước (`DriverSafety`). Còn lại: một phép thử OpenGL thật chạy trên máy
+  (cần máy thật để kiểm, vì thử sai sẽ đẩy máy đang chạy tốt sang Zink).
 
 ## D. Không làm
 

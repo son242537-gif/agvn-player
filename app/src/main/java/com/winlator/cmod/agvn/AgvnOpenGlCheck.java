@@ -24,7 +24,10 @@ import java.util.Properties;
  * to retrieve device information", "failed to load driver: kgsl", then no GLX, and Kim Dung Quần Hiệp Truyện 5 (RPG
  * Maker in Wine, drawing with OpenGL) closed after 9 s, four times (Xiaomi 25053RT47C, 0.1.110, 27/11/2026). Once
  * freedreno failed so on a phone, OpenGL there goes through Zink on Turnip ({@link #freedrenoUnusable}), for every
- * game: freedreno draws nothing on it. Kept per app version, as a newer one may bring a Mesa that knows the GPU.
+ * game: freedreno draws nothing on it. Kept per bundled freedreno ({@link #FREEDRENO_BUILD}), as a newer one may know
+ * the GPU; it was kept per app version, which made such a phone fail once more after every update.
+ * <p>A phone with a GPU that report named need not fail once first (maintainer's rule, 01/12/2026): the bundled
+ * freedreno does not hold that GPU at all ({@link #NOT_KNOWN}), so OpenGL goes through Zink there from the first game.
  */
 public final class AgvnOpenGlCheck {
     static final String PROBLEM = "opengl-unavailable", PREFS = "agvn_opengl", ZINK_FAILED = "failed to load driver: zink";
@@ -33,6 +36,17 @@ public final class AgvnOpenGlCheck {
     /** freedreno's OpenGL (the "freedreno" driver's kgsl) could not open the GPU. */
     static final String KGSL_FAILED = "failed to load driver: kgsl";
     private static final String FREEDRENO = "freedreno-gl";
+    /**
+     * The bundled freedreno OpenGL (assets/graphics_driver/opengl_freedreno.tzst). Bump when that file changes, and
+     * look through {@link #NOT_KNOWN} again. 1 = Mesa 26.3.0-devel (git-3ba8711559).
+     */
+    static final int FREEDRENO_BUILD = 1;
+    /**
+     * GPUs build {@link #FREEDRENO_BUILD} does not know, each from a phone's report: Adreno 825 (Xiaomi 25053RT47C,
+     * 0.1.110, 27/11/2026, "failed to load driver: kgsl"; the build's own list of GPUs has 810, 829, 830 and 840, and
+     * no 825). A phone's own failure ({@link #freedrenoFailed(Context)}) finds any other.
+     */
+    private static final String[] NOT_KNOWN = {"Adreno (TM) 825"};
     private static final String TAG = "AGVN";
 
     private AgvnOpenGlCheck() {}
@@ -59,19 +73,44 @@ public final class AgvnOpenGlCheck {
         return false;
     }
 
+    /** True when the bundled freedreno is known not to hold {@code gpuRenderer} ("Adreno (TM) 825"). */
+    static boolean notKnown(String gpuRenderer) {
+        String gpu = gpuRenderer == null ? "" : gpuRenderer.trim();
+        for (String name : NOT_KNOWN) if (name.equalsIgnoreCase(gpu)) return true;
+        return false;
+    }
+
+    /** The key freedreno's failure on this phone is kept under: per bundled build. */
+    static String freedrenoKey(int build) {
+        return FREEDRENO + "#" + build;
+    }
+
+    /** True when {@code keys} hold a failure kept per app version ("freedreno-gl@118"): all were of build 1. */
+    static boolean failedBefore(java.util.Set<String> keys, int build) {
+        if (build != 1) return false;
+        for (String key : keys) if (key.startsWith(FREEDRENO + "@")) return true;
+        return false;
+    }
+
     /** freedreno's OpenGL did not open this phone's GPU: from now on Zink. True when it was not known before. */
     static boolean freedrenoFailed(Context ctx) {
         if (freedrenoUnusable(ctx)) return false;
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                .putBoolean(key(FREEDRENO, DriverSafety.appVersionCode(ctx)), true).apply();
+                .putBoolean(freedrenoKey(FREEDRENO_BUILD), true).apply();
         Log.i(TAG, "freedreno's OpenGL does not open this GPU: OpenGL goes through Zink from now on");
         return true;
     }
 
-    /** True when freedreno's OpenGL did not open this phone's GPU, in this app version: OpenGL goes through Zink. */
+    /** True when the bundled freedreno's OpenGL did not open this phone's GPU: OpenGL goes through Zink. */
+    private static boolean failedHere(Context ctx) {
+        android.content.SharedPreferences prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        return prefs.getBoolean(freedrenoKey(FREEDRENO_BUILD), false)
+                || failedBefore(prefs.getAll().keySet(), FREEDRENO_BUILD);
+    }
+
+    /** True when freedreno's OpenGL does not open this phone's GPU: it failed here, or does not know the GPU. */
     public static boolean freedrenoUnusable(Context ctx) {
-        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .getBoolean(key(FREEDRENO, DriverSafety.appVersionCode(ctx)), false);
+        return failedHere(ctx) || notKnown(DriverSafety.getGpuRenderer(ctx));
     }
 
     /** The OpenGL driver for {@code graphicsDriver}: "freedreno" with Turnip unless it failed, else "zink". */
@@ -81,9 +120,14 @@ public final class AgvnOpenGlCheck {
 
     /** At the start of a session: why a Turnip game's OpenGL goes through Zink, when it does. */
     public static void noteAtStart(Context ctx, String graphicsDriver) {
-        if ("freedreno".equalsIgnoreCase(graphicsDriver) && freedrenoUnusable(ctx))
+        if (!"freedreno".equalsIgnoreCase(graphicsDriver) || !freedrenoUnusable(ctx)) return;
+        if (failedHere(ctx)) {
             AgvnSessionLog.event("OpenGL chạy qua Vulkan (Zink): driver OpenGL freedreno không mở được GPU của máy này"
                     + " (\"" + KGSL_FAILED + "\")");
+        } else {
+            AgvnSessionLog.event("OpenGL chạy qua Vulkan (Zink): driver OpenGL freedreno của bản này chưa biết GPU "
+                    + DriverSafety.getGpuRenderer(ctx));
+        }
     }
 
     /** {@code s} ended with Zink not starting: OpenGL does not work with its driver. */

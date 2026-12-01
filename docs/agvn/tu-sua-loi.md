@@ -4909,6 +4909,18 @@ Báo cáo ngày 27/11/2026: Kim Dung Quần Hiệp Truyện 5 (RPG Maker chạy 
   1. Máy Adreno 825: mở Kim Dung Quần Hiệp Truyện 5. Lần đầu game tắt rồi tự mở lại; lần này `moi-truong.txt` ghi
      `GALLIUM_DRIVER=zink`, game vào màn tiêu đề. Các lần sau mở thẳng bằng Zink.
   2. POCO F8 Pro (Adreno 830): một game RPG Maker XP và một game OpenGL vẫn dùng freedreno nếu trước đây chạy được.
+- **Sửa thêm ngày 01/12/2026 (C7, theo luật mới "bật trước khi lỗi"), chưa thử máy:**
+  - **Adreno 825 khỏi văng lần đầu.** Em mở tệp driver đang gói (`opengl_freedreno.tzst`, Mesa 26.3.0-devel): danh sách
+    GPU của nó có Adreno 810, 829, 830, 840, không có 825. Máy có GPU tên đúng "Adreno (TM) 825" giờ chạy OpenGL qua
+    Zink ngay từ game đầu tiên (`AgvnOpenGlCheck.NOT_KNOWN`, mã có ghi báo cáo ngày 27/11/2026). GPU khác không đổi gì.
+  - **Hết cảnh văng lại sau mỗi lần cập nhật.** Trước đây app nhớ "freedreno không mở được" theo bản app, nên mỗi lần
+    cập nhật, game OpenGL đầu tiên lại tắt một lần rồi mới tự mở lại. Giờ app nhớ theo bản driver đang gói
+    (`FREEDRENO_BUILD`). Chỉ khi đổi tệp driver mới thử lại freedreno. Máy đã bị ghi nhớ từ bản trước được giữ nguyên.
+  - Test `theBundledFreedrenoIsTheOneItsGpuListWasMadeFor` so mã SHA-256 của tệp driver: ai đổi tệp thì test nhắc tăng
+    `FREEDRENO_BUILD` và soát lại danh sách.
+  - `su-kien.txt` ghi "driver OpenGL freedreno của bản này chưa biết GPU Adreno (TM) 825" khi bật theo tên GPU.
+  - **Thử máy:** máy Adreno 825 mới cài app (hoặc xóa dữ liệu app): mở một game OpenGL (RPG Maker chạy bằng Wine). Game
+    vào ngay, không tắt lần nào. Cập nhật app lên bản sau: game vẫn vào ngay.
 
 ## `"locale"` sửa trong agvn-profile.json sau khi thêm game không có tác dụng (sau bản 0.1.110)
 
