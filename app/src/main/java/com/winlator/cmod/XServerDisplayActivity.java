@@ -1212,6 +1212,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
         com.winlator.cmod.agvn.AgvnFontFallback.apply(new File(container.getRootDir(), ".wine/user.reg")); // AGVN: MS Gothic etc. for Japanese games
         com.winlator.cmod.agvn.AgvnDwriteFonts.apply(new File(container.getRootDir(), ".wine"), // AGVN: DirectWrite's fonts
                 wineInfo.path != null ? new File(wineInfo.path, "share/wine/fonts") : null, imageFs.getRootDir());
+        if (com.winlator.cmod.agvn.AgvnMidiBank.apply(this, container, imageFs.getRootDir())) // AGVN: instruments for
+            containerDataChanged = true; // DirectMusic's MIDI music
 
         if (shortcut != null)
             startupSelection = shortcut.getExtra("startupSelection", String.valueOf(container.getStartupSelection()));

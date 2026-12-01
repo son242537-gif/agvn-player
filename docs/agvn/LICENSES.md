@@ -110,6 +110,10 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - Mã đóng, ví dụ JoiPlay và MTool. Xem cách họ làm, phiên bản và cấu hình họ dùng thì được
     (`hoc-tu-app-khac.md`); chép mã, script hay tệp chạy của họ thì không.
   - Mã có giấy phép cấm sửa hoặc cấm thương mại.
+- **Bộ nhạc cụ MIDI `wt_210k_G.sf2`** (SONiVOX EAS GM Wavetable, Copyright 1993 Sonic Network, Inc.): Creative Commons
+  Attribution 3.0, nguyên văn ở `app/src/main/assets/soundfonts/wt_210k_G_LICENSE.txt`. Winlator đã gói sẵn tệp này.
+  CC BY cho phép chuyển thể, miễn ghi công: AGVN chuyển nó sang DLS trên máy (`docs/agvn/nhac-midi.md`), và ghi công ở
+  màn giấy phép cùng trong chính tệp DLS (mục `ICOP`).
 - **Xét từng món** (quyết định của anh Sơn, 01/12/2026): thư viện hoặc dữ liệu có bản quyền riêng nhưng nhà làm cho
   phát lại miễn phí, ví dụ Live2D Cubism Core và gói RTP của RPG Maker.
   - Trước khi gói vào APK hay cho app tải về, đọc giấy phép của món đó và ghi vào tệp này: tên, phiên bản, nguồn chính

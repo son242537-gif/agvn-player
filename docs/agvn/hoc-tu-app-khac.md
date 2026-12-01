@@ -49,8 +49,14 @@ Ghi chú từng mục:
   Proton 10.0-4 và đã ghi các khoá registry đó. Nếu KAG vào toàn màn hình trên Proton 10 mà không treo đen thì bỏ
   được việc nới màn ảo (`AgvnKirikiriScreen`). MTool mặc định Proton 11.
 - **A2:** game Wolf (GuruGuruSMF) và RPG Maker cũ phát MIDI qua DirectMusic. Không có bộ tiếng thì nhạc im. MTool
-  dùng GeneralUser GS 2.0.3 và khoá `GMFilePath` ở HKLM `Software\Microsoft\DirectMusic` (cả nhánh Wow6432Node). Phải
-  đọc giấy phép GeneralUser GS và ghi vào `pins.txt` trước khi gói.
+  dùng GeneralUser GS 2.0.3 và khoá `GMFilePath` ở HKLM `Software\Microsoft\DirectMusic` (cả nhánh Wow6432Node).
+  - **Đã làm 01/12/2026**, chưa thử máy: [`nhac-midi.md`](./nhac-midi.md). Thử trên Wine của máy chủ với đúng các DLL
+    nhạc của Proton 9 và 10 trong app: không có bộ tiếng thì im, bộ tiếng SF2 cũng im, bộ tiếng DLS thì đúng nốt.
+  - Kho chính thức của GeneralUser GS chỉ có SF2, và tệp DLS của MTool do họ tự chuyển (không lấy). Nên AGVN tự viết
+    bộ chuyển SF2 sang DLS chạy trên máy, bắt đầu bằng bộ `wt_210k_G.sf2` 1,3 MB app đã có sẵn: APK không lớn thêm.
+  - GeneralUser GS (32 MB, hay hơn nhiều) để thành phần tải khi cần ở đợt 3 (C1), qua cùng bộ chuyển.
+  - Còn hở, ghi trong `nhac-midi.md`: game nạp `.mid` làm segment vẫn im trên Proton 9; đường `midiOut` của winmm
+    mặc định tắt.
 - **A3:** MTool sửa giá trị này lúc game đọc tệp. AGVN ghi vào `Game.ini` lúc mở game thì là đổi cài đặt của game, như
   người chơi tự chọn trong `Config.exe`. Chỉ nên làm khi toàn màn hình của Wolf thật sự lỗi trên AGVN: cần một nhật ký.
 - **A4:** biến `WINE_LARGE_ADDRESS_AWARE=1` có trong Wine của AGVN (đã kiểm chuỗi trong `ntdll.so`). Mời trong hộp
@@ -111,7 +117,7 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 | Đợt | Việc | Trạng thái |
 |---|---|---|
 | 0 | Lưới an toàn: nhánh dự phòng, cách quay về, kênh bản thử (C8), luật mới | Xong 01/12/2026, chưa thử máy |
-| 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A4 xong, chưa thử máy |
+| 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A2 và A4 xong, chưa thử máy |
 | 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Chưa làm |
 | 3 | Phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | Chưa làm |
 | 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | Chưa làm |
