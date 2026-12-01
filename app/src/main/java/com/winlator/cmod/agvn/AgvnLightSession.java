@@ -53,6 +53,7 @@ public final class AgvnLightSession {
         p.setProperty(PROCESS, Application.getProcessName());
         p.setProperty(PID, String.valueOf(Process.myPid()));
         store(a, p);
+        AgvnVolumeHint.show(a);
     }
 
     /** The game's first screen is up. */

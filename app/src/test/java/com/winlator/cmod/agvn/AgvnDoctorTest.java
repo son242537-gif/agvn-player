@@ -650,6 +650,11 @@ public class AgvnDoctorTest {
         assertEquals("killed-background", found(ev));
         ev.killedImportance = 100; // on screen: not a background clean-up
         assertNull(found(ev));
+        ev.killedReason = AgvnEvidence.REASON_TOO_MUCH; // Android's "excessive resource usage", behind another app
+        ev.killedImportance = 400;
+        assertEquals("killed-background", found(ev));
+        assertTrue(AgvnExitReason.describe(9).contains("EXCESSIVE_RESOURCE_USAGE"));
+        assertTrue("an unknown reason keeps its number", AgvnExitReason.describe(99).contains("99"));
         ev.killedReason = 10; // the player swiped AGVN away
         assertNull(found(ev));
     }

@@ -348,6 +348,7 @@
     <string name="agvn_logs_working">กำลังรวบรวมล็อกของเกม…</string>
     <string name="agvn_logs_none">ยังไม่มีล็อกของเกมนี้ โปรดเปิดเกมหนึ่งครั้งแล้วลองใหม่</string>
     <string name="agvn_logs_saved">บันทึกล็อกของเกมไว้ที่:\n%1$s\n\nส่งไฟล์นี้ให้ AGVN เพื่อขอความช่วยเหลือในการแก้ปัญหา</string>
+    <string name="agvn_volume_muted">เสียงของเครื่องปิดอยู่ เกมจึงจะไม่มีเสียง กดปุ่มเพิ่มเสียงเพื่อฟัง</string>
     <string name="agvn_logs_share">แชร์</string>
     <string name="agvn_logs_send">ส่งล็อก</string>
     <string name="agvn_logs_error">รวบรวมล็อกไม่สำเร็จ: %1$s</string>

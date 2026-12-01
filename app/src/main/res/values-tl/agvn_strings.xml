@@ -341,6 +341,7 @@
     <string name="agvn_logs_working">Kinokolekta ang logs ng game…</string>
     <string name="agvn_logs_none">Wala pang logs ang game na ito. Buksan ang game nang isang beses at subukan ulit.</string>
     <string name="agvn_logs_saved">Na-save ang logs ng game sa:\n%1$s\n\nIpadala ang file na ito sa AGVN para matulungan kang ayusin ang error.</string>
+    <string name="agvn_volume_muted">Naka-off ang volume ng phone kaya walang tunog ang game. Pindutin ang volume up para marinig ito.</string>
     <string name="agvn_logs_share">Ibahagi</string>
     <string name="agvn_logs_send">Ipadala ang logs</string>
     <string name="agvn_logs_error">Hindi makolekta ang logs: %1$s</string>

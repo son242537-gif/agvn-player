@@ -11,8 +11,8 @@ import java.util.Map;
  * printed, how the session ended, and the conditions game-problems.json names in "when". Pure Java (JVM-testable).
  */
 final class AgvnEvidence {
-    /** ApplicationExitInfo.REASON_SIGNALED, REASON_LOW_MEMORY and IMPORTANCE_FOREGROUND. */
-    static final int REASON_SIGNALED = 2, REASON_LOW_MEMORY = 3, IMPORTANCE_FOREGROUND = 100;
+    /** ApplicationExitInfo's REASON_SIGNALED, REASON_LOW_MEMORY and REASON_EXCESSIVE_RESOURCE_USAGE; its importance. */
+    static final int REASON_SIGNALED = 2, REASON_LOW_MEMORY = 3, REASON_TOO_MUCH = 9, IMPORTANCE_FOREGROUND = 100;
     /** A player who quits a game that showed nothing for this long, besides maybe an error box, saw it fail. */
     static final long QUIT_AFTER_S = 10;
     /** A session that ran this long without a crash ran well, however it ended, unless it froze. */
@@ -104,7 +104,7 @@ final class AgvnEvidence {
             case "changed": return changed;
             case "small-screen": return smallScreen;
             case "killed-low-memory": return killedReason == REASON_LOW_MEMORY;
-            case "killed-background": return killedReason == REASON_SIGNALED && killedImportance > IMPORTANCE_FOREGROUND;
+            case "killed-background": return killedInBackground();
             case "low-ram": return lowRam();
             case "ram-saved": return ramSaved;
             case "light": return !runner.isEmpty();
@@ -133,6 +133,15 @@ final class AgvnEvidence {
      * time, so every "Thoát" in its own menu read so. A game the kernel killed for RAM also shows code 0, but with
      * free RAM under the floor; one that failed to get memory ends with a crash or a code of its own.
      */
+    /**
+     * Android ended the app while another one was in front: by a plain kill, or (reason 9) for the CPU the game went
+     * on using there, which the summary used to call "Lý do khác (9)" and no problem named.
+     */
+    boolean killedInBackground() {
+        boolean kill = killedReason == REASON_SIGNALED || killedReason == REASON_TOO_MUCH;
+        return kill && killedImportance > IMPORTANCE_FOREGROUND;
+    }
+
     boolean lowRam() {
         if (lowRamFreeMb < 0) return false;
         return !exitClean || crashed || lowRamFreeMb < lowRamFloorMb;

@@ -84,6 +84,15 @@ final class AgvnExitReason {
             case 2: return "Hệ thống tắt app (SIGKILL): do vuốt tắt app, hoặc HyperOS dọn app khi chuyển sang app khác";
             case 10: return "Người dùng tắt app (USER_REQUESTED)";
             case 1: return "App tự thoát (EXIT_SELF)";
+            // a game left running behind another app is what Android counts as too much: its CPU, mostly
+            case 9: return "Android tắt app vì dùng quá nhiều tài nguyên, thường là CPU lúc chạy nền"
+                    + " (EXCESSIVE_RESOURCE_USAGE)";
+            case 7: return "App không khởi động được (INITIALIZATION_FAILURE)";
+            case 8: return "Quyền của app vừa bị đổi nên Android tắt app (PERMISSION_CHANGE)";
+            case 11: return "App bị buộc dừng trong Cài đặt của máy (USER_STOPPED)";
+            case 12: return "Một thành phần hệ thống mà app dùng đã chết (DEPENDENCY_DIED)";
+            case 14: return "Android tắt app lúc đang đóng băng app chạy nền (FREEZER)";
+            case 16: return "App vừa được cập nhật (PACKAGE_UPDATED)";
             default: return "Lý do khác (" + reason + ")";
         }
     }
