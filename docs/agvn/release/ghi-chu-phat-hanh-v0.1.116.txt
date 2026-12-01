@@ -5,11 +5,18 @@ Sửa lỗi:
 - Thanh cảnh báo RAM tính cả bộ nhớ đồ họa của game, nên con số gần với lượng RAM máy thật sự mất hơn.
 - Game Windows phát nhạc MIDI qua DirectMusic (nhiều game Wolf RPG và game đời cũ) trước đây không có nhạc. App đã thêm bộ nhạc cụ để các game này có nhạc.
 - Khi Android tắt AGVN vì game còn chạy lúc bạn chuyển sang app khác, "Tự sửa lỗi" giờ nhận ra và chỉ cách cho AGVN chạy nền không hạn chế.
+- Game Ren'Py không còn tự thoát khi bạn chuyển sang app khác đúng lúc game đang nạp: game chờ bạn quay lại.
+- Game RPG Maker MZ không còn dừng với lỗi "The play() request was interrupted".
+- Game RPG Maker MV/MZ bị đen màn vì máy thu hồi bộ nhớ đồ họa: app tự nạp lại game (save còn nguyên) và báo một dòng.
+- Game RPG Maker MV/MZ tải về bị thiếu hoặc hỏng file: app báo ngay lúc mở game, kèm tên file, thay vì để màn đen.
 
 Mới:
 - Hộp "Gửi nhật ký" có thêm nút "Gửi cho AGVN": gửi nhật ký thẳng cho AGVN bằng một chạm. App cho xem gói có những tệp gì trước khi gửi, và chỉ gửi khi bạn bấm.
 - Game 32-bit hết bộ nhớ: "Tự sửa lỗi" mời thêm cách cho game dùng tới 4 GB bộ nhớ.
 - Mở game lúc âm lượng của máy đang tắt: app nhắc một dòng, để bạn khỏi tưởng game mất tiếng.
+- Phím ảo "Tua nhanh" cho game RPG Maker chạy bằng Chạy nhẹ: giữ phím thì game chạy nhanh gấp 3, thả ra là về bình thường.
+- Game Windows đang nạp cảnh mà màn hình đứng yên: góc trên phải hiện "Game đang nạp…" kèm số giây, để bạn biết game chưa treo.
+- Menu của game có thêm "Chia sẻ cấu hình": gửi cài đặt đang chạy tốt của game kèm tên máy và GPU cho người khác hoặc cho AGVN.
 - Cập nhật ứng dụng có thêm ô "Nhận bản thử": ai bật sẽ nhận tính năng mới sớm hơn để thử giúp. Bản thử chưa thử kỹ nên có thể lỗi. Mặc định tắt.
 - Dành cho người làm game: giá trị env trong agvn-profile.json được có dấu \ (đường dẫn Windows). moi-truong.txt ghi tệp hồ sơ đã đọc và lý do khi env bị từ chối.
 Góp ý và báo lỗi: gửi nhật ký qua agvn.io.
