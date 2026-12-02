@@ -1,0 +1,116 @@
+AGVN Player: mkxp-z builds against Ruby 1.8.7 and 1.9.3 again (scripts/agvn/mkxp-z/old-ruby/README.md). Its code for
+the old Rubies had fallen behind: a name only Ruby 2 has (RB_INT2FIX), a call Ruby 1.8 lacks (rb_get_argv), a
+missing semicolon in a macro only Ruby 1.8 expands, and in the HTTP binding helpers that every Ruby needs but only
+Ruby 2 got. Nothing changes for Ruby 3.1. Applied after patches/0001-0006.
+
+--- a/binding/binding-mri.cpp
++++ b/binding/binding-mri.cpp
+@@ -1265,7 +1265,11 @@
+     
+     topSelf = rgssVer == 1 ? Qnil : rb_eval_string("self");
+     
++#if RAPI_FULL > 187
+     VALUE rbArgv = rb_get_argv();
++#else
++    VALUE rbArgv = rb_gv_get("$*"); // AGVN Player: Ruby 1.8 has no rb_get_argv
++#endif
+     for (const auto &str : conf.launchArgs)
+         rb_ary_push(rbArgv, rb_utf8_str_new_cstr(str.c_str()));
+     
+--- a/binding/binding-util.h
++++ b/binding/binding-util.h
+@@ -42,6 +42,11 @@
+ #endif
+ #define RAPI_FULL ((RAPI_MAJOR * 100) + (RAPI_MINOR * 10) + RAPI_TEENY)
+ 
++// AGVN Player: Ruby 1.8 and 1.9 name it INT2FIX only
++#ifndef RB_INT2FIX
++#define RB_INT2FIX INT2FIX
++#endif
++
+ enum RbException {
+     RGSS = 0,
+     Reset,
+@@ -539,7 +544,7 @@
+ prop = 0;                                                                \
+ else                                                                       \
+ prop = getPrivateDataCheck<PropKlass>(propObj, PropKlass##Type);         \
+-k->set##PropName(prop)                                                     \
++k->set##PropName(prop);                                                    \
+ rb_iv_set(self, prop_iv, propObj);                                         \
+ return propObj;                                                            \
+ }                                                                          \
+@@ -560,7 +565,7 @@
+ prop = 0;                                                                \
+ else                                                                       \
+ prop = getPrivateDataCheck<PropKlass>(propObj, #PropKlass);              \
+-k->set##PropName(prop)                                                     \
++k->set##PropName(prop);                                                    \
+ rb_iv_set(self, prop_iv, propObj);                                         \
+ return propObj;                                                            \
+ }                                                                          \
+--- a/binding/http-binding.cpp
++++ b/binding/http-binding.cpp
+@@ -70,7 +70,6 @@
+     return ret;
+ }
+ 
+-#if RAPI_MAJOR >= 2
+ void* httpGetInternal(void *req) {
+     VALUE ret;
+     
+@@ -79,7 +78,6 @@
+     
+     return (void*)ret;
+ }
+-#endif
+ 
+ RB_METHOD_GUARD(httpGet) {
+     RB_UNUSED_PARAM;
+@@ -103,7 +101,6 @@
+ }
+ RB_METHOD_GUARD_END
+ 
+-#if RAPI_MAJOR >= 2
+ 
+ typedef struct {
+     mkxp_net::HTTPRequest *req;
+@@ -121,7 +118,6 @@
+     
+     return (void*)ret;
+ }
+-#endif
+ 
+ RB_METHOD_GUARD(httpPost) {
+     RB_UNUSED_PARAM;
+@@ -143,12 +139,11 @@
+ #if RAPI_MAJOR >= 2
+     return (VALUE)drop_gvl_guard(httpPostInternal, &args, 0, 0);
+ #else
+-    return httpPostInternal(&args);
++    return (VALUE)httpPostInternal(&args);
+ #endif
+ }
+ RB_METHOD_GUARD_END
+ 
+-#if RAPI_MAJOR >= 2
+ typedef struct {
+     mkxp_net::HTTPRequest *req;
+     const char *body;
+@@ -167,7 +162,6 @@
+     
+     return (void*)ret;
+ }
+-#endif
+ 
+ RB_METHOD_GUARD(httpPostBody) {
+     RB_UNUSED_PARAM;
+@@ -189,7 +183,7 @@
+ #if RAPI_MAJOR >= 2
+     return (VALUE)drop_gvl_guard(httpPostBodyInternal, &args, 0, 0);
+ #else
+-    return httpPostBodyInternal(&args);
++    return (VALUE)httpPostBodyInternal(&args);
+ #endif
+ }
+ RB_METHOD_GUARD_END
