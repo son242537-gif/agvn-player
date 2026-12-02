@@ -137,10 +137,6 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
                 archives = true
                 browsing = true
             },
-            onPickLink = {
-                onClose() // the download and what follows it show above the library
-                AgvnGameLinkDialog.ask(activity)
-            },
             onPickExe = {
                 onClose()
                 activity.openFileManagerFromLibrary()

@@ -55,7 +55,6 @@ fun AgvnAddGameScreen(
     onPick: (AgvnImportEntry) -> Unit,
     onPickFolder: () -> Unit,
     onPickArchive: () -> Unit,
-    onPickLink: () -> Unit,
     onPickExe: () -> Unit
 ) {
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -89,7 +88,7 @@ fun AgvnAddGameScreen(
                     else -> GameList(entries.filter { AgvnGameTitle.matches(it.title, query) }, query, icons, onPick)
                 }
             }
-            AgvnAddGameActions(landscape, onPickFolder, onPickArchive, onPickLink, onPickExe)
+            AgvnAddGameActions(landscape, onPickFolder, onPickArchive, onPickExe)
         }
     }
 }

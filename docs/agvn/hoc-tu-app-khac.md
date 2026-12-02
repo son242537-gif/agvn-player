@@ -159,7 +159,7 @@ Luật mới đã ghi vào `CLAUDE.md` (mục "Fixes Apply to Every Phone", lu�
 |---|---|---|---|
 | C1 | Tải thành phần tuỳ chọn từ GitHub Releases của mình | "Không liên kết ngoài" | APK 718 MB nhỏ lại |
 | C2 | Danh mục hồ sơ game cập nhật qua Releases | Như trên | Hồ sơ mới không chờ bản app |
-| C3 | Tải game trong app từ đường dẫn Pixeldrain lấy trên agvn.io, nối tiếp khi đứt mạng | Như trên | Hết lỗi tệp tải hỏng |
+| C3 | Trình duyệt tải game, app mời giải nén tệp nén mới trong Download (không tải game trong app) | Không đụng luật | Khỏi phải tìm tệp đã tải |
 | C4 | Tải RTP từ trang chính thức khi game cần | Như trên | Khỏi bắt người chơi tự chép |
 | C5 | Gói Live2D Cubism Core | "Không mã đóng" | Game Live2D chạy bằng Chạy nhẹ |
 | C6 | Gửi nhật ký một chạm | "Không thu thập" | Người chơi báo lỗi dễ hơn |
@@ -179,17 +179,16 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 | 0 | Lưới an toàn: nhánh dự phòng, cách quay về, kênh bản thử (C8), luật mới | Xong 01/12/2026, chưa thử máy |
 | 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A2 và A4 xong, chưa thử máy |
 | 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Xong 01/12/2026, chưa thử máy |
-| 3 | Tải game từ đường dẫn (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C2, C1, C4 chưa làm |
+| 3 | Tệp nén mới trong Download (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C2, C1, C4 chưa làm |
 | 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | Chưa làm |
 
 Ba mục nhóm C chưa làm được ngay dù luật đã cho:
 
-- **C3 (tải game trong app):** mã xong 01/12/2026 ([`tai-game-tu-duong-dan.md`](./tai-game-tu-duong-dan.md)). Anh
-  Sơn cho biết agvn.io chỉ dẫn đường tới tệp ở Pixeldrain, MediaFire, Drive, Buzz. App tải theo đường dẫn người chơi
-  chia sẻ hoặc dán vào, chỉ ở Pixeldrain (tải thẳng được, nối tiếp được, có SHA-256). Câu luật trong `CLAUDE.md` đã
-  sửa theo đó và **chờ anh Sơn xác nhận**. Chưa thử máy.
-  Với MediaFire và Buzz (nhanh hơn, nhưng chỉ trình duyệt tải được), anh Sơn chọn ngày 02/12/2026: trình duyệt của máy
-  tải, app thấy tệp nén mới trong Download và mời giải nén. Không làm trình duyệt trong app.
+- **C3 (game tải về):** xong 02/12/2026 theo cách khác với dự định
+  ([`tep-nen-moi-trong-download.md`](./tep-nen-moi-trong-download.md)). agvn.io chỉ dẫn đường tới tệp ở Pixeldrain,
+  MediaFire, Drive, Buzz. Các bản thử 121–124 có "Tải game từ đường dẫn" (app tự tải từ Pixeldrain); anh Sơn cho gỡ vì
+  Pixeldrain là đường chậm nhất. Giờ trình duyệt của máy tải, app thấy tệp nén mới trong Download và mời giải nén.
+  App không tải game, không có trình duyệt trong app. Chưa thử máy.
 - **C5 (Live2D Cubism Core):** phải đọc giấy phép của Live2D và ghi vào `LICENSES.md` trước.
 - **C6 (gửi nhật ký một chạm):** mã xong 01/12/2026 ([`gui-nhat-ky.md`](./gui-nhat-ky.md)). Chờ anh Sơn dựng trạm
   theo `tools/agvn/nhat-ky-worker/README.md` rồi thử máy. Dựng trạm trước, ra bản app có nút sau.

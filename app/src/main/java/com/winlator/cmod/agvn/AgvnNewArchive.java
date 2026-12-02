@@ -3,6 +3,7 @@ package com.winlator.cmod.agvn;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Environment;
 import android.text.format.Formatter;
 import android.util.Log;
 
@@ -22,14 +23,14 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * A game archive that has just arrived in Download is offered to be unpacked when the player comes back to the
- * library (maintainer's decision, 02/12/2026). Of the hosts agvn.io lists, MediaFire and Buzzheavier are the fast
- * ones, and only a browser can download from them; so the phone's browser downloads, and the app goes on from the
- * file without the player looking for it. The app reads the names, sizes and times of the files in Download and
- * nothing else; no network. What was there more than a day before the first look is never offered, each archive is
- * offered once, and one the player unpacked another way is not offered at all. What is new and what to offer:
- * {@link AgvnNewArchives}.
+ * library (maintainer's decision, 02/12/2026). The app downloads no game: of the hosts agvn.io lists, the fast ones
+ * (MediaFire, Buzzheavier) give their files to a browser only, so the phone's browser downloads, and the app goes on
+ * from the file without the player looking for it. The app reads the names, sizes and times of the files in Download
+ * and nothing else; no network. What was there more than a day before the first look is never offered, each archive
+ * is offered once, and one the player unpacked another way is not offered at all. What is new and what to offer:
+ * {@link AgvnNewArchives}. See docs/agvn/tep-nen-moi-trong-download.md.
  */
-final class AgvnNewArchive {
+public final class AgvnNewArchive {
     /** The archives known (name and size), and whether Download was looked at before. */
     private static final String TAG = "AGVN", PREF = "agvn_new_archive_known", PREF_LOOKED = "agvn_new_archive_looked";
     private static final AtomicBoolean LOOKING = new AtomicBoolean();
@@ -37,15 +38,21 @@ final class AgvnNewArchive {
 
     private AgvnNewArchive() {}
 
-    /** The library is on screen, and nothing else of the app's has something to ask. */
-    static void onResume(MainActivity a) {
+    /** Where the phone's browsers put what they download. */
+    static File folder() {
+        return Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+    }
+
+    /** The library is on screen. */
+    public static void onResume(MainActivity a) {
+        if (a.isFinishing() || a.getIntent().getBooleanExtra("edit_input_controls", false)) return;
         if (asking || !AgvnOpenArchiveActivity.ready(a) || AgvnGameImporter.storageBlocked()) return;
         if (!LOOKING.compareAndSet(false, true)) return;
         Context app = a.getApplicationContext();
         new Thread(() -> {
             AgvnNewArchives.Entry found = null;
             try {
-                found = look(app, AgvnGameDownload.folder(), System.currentTimeMillis());
+                found = look(app, folder(), System.currentTimeMillis());
             } catch (RuntimeException e) {
                 Log.w(TAG, "Download not looked at", e);
             } finally {
@@ -77,8 +84,8 @@ final class AgvnNewArchive {
     private static void ask(MainActivity a, AgvnNewArchives.Entry e) {
         boolean shown = !a.isFinishing() && !a.isDestroyed()
                 && a.getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED);
-        File archive = new File(AgvnGameDownload.folder(), e.name);
-        if (asking || !shown || AgvnGameDownload.current() != null || !archive.isFile()) return;
+        File archive = new File(folder(), e.name);
+        if (asking || !shown || !archive.isFile()) return;
         remember(a, AgvnNewArchives.key(e.name, e.size)); // offered once, whatever the answer
         asking = true;
         new AlertDialog.Builder(a)
@@ -96,7 +103,7 @@ final class AgvnNewArchive {
     /** {@code archive} goes into unpacking (any way the player chose): it is not offered afterwards. */
     static void seen(Context ctx, File archive) {
         try {
-            if (archive == null || !AgvnGameDownload.folder().equals(archive.getParentFile())) return;
+            if (archive == null || !folder().equals(archive.getParentFile())) return;
             remember(ctx, AgvnNewArchives.key(archive.getName(), archive.length()));
         } catch (RuntimeException e) {
             Log.w(TAG, "archive not noted", e);

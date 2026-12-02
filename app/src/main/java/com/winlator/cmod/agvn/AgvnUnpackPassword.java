@@ -71,7 +71,7 @@ final class AgvnUnpackPassword {
         input.requestFocus();
     }
 
-    static String clipboard(Context ctx) {
+    private static String clipboard(Context ctx) {
         try {
             ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
             ClipData clip = cm != null ? cm.getPrimaryClip() : null;

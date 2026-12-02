@@ -58,12 +58,11 @@ A Vietnamese-first emulation environment for PC games on weak Android phones (Ad
    - Downloads the player asks for (maintainer's decision, 2026-12-01), checked by size and SHA-256 wherever the app
      knows them:
      - optional parts of the app and the game profile list, only from this repository's GitHub Releases;
-     - AGVN's games, from a link the player gives the app: agvn.io lists each game's files on file hosts, and the
-       app downloads only from Pixeldrain (`pixeldrain.com`), which states a file's size and SHA-256. Links to the
-       other hosts stay with the browser. See
-       [`docs/agvn/tai-game-tu-duong-dan.md`](./docs/agvn/tai-game-tu-duong-dan.md).
-       (Worded by the cloud session from the maintainer's notes of 2026-12-01; awaiting his confirmation.)
      - a game's run-time package (RTP), only from its maker's official site.
+   - The app downloads no game (maintainer's decision, 2026-12-02): agvn.io lists each game's files on file hosts,
+     and the phone's browser downloads them. The app offers to unpack a game archive that has just arrived in
+     Download; for that it reads the names, sizes and times of the files there, and uses no network. See
+     [`docs/agvn/tep-nen-moi-trong-download.md`](./docs/agvn/tep-nen-moi-trong-download.md).
    - A log the player chooses to send (2026-12-01): only on their tap, and they can see what goes. It goes to
      `nhat-ky.agvn.io`, a relay to the maintainer's Discord channel (`tools/agvn/nhat-ky-worker`). No key or token
      for it is ever in the APK. See [`docs/agvn/gui-nhat-ky.md`](./docs/agvn/gui-nhat-ky.md).
