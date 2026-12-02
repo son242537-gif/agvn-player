@@ -53,6 +53,9 @@ public class LicensesActivity extends AppCompatActivity {
         // EasyRPG Player and the libraries in libeasyrpg.so (scripts/agvn/easyrpg/licenses.sh), after mkxp-z's
         String easyRpg = FileUtils.readString(this, "agvn/easyrpg-license.txt");
         if (mkxpz != null && easyRpg != null && !easyRpg.isEmpty()) mkxpz += "\n\n" + easyRpg;
+        // the KiriKiri engine and the libraries in libkrkr2yuri.so (scripts/agvn/kirikiri/licenses.sh), after EasyRPG's
+        String krkr2 = FileUtils.readString(this, "agvn/krkr2-license.txt");
+        if (mkxpz != null && krkr2 != null && !krkr2.isEmpty()) mkxpz += "\n\n" + krkr2;
         String godot = FileUtils.readString(this, "agvn/godot-license.txt");
         String sevenZip = FileUtils.readString(this, "agvn/7zip-license.txt");
         text.setText(TextUtils.concat(Html.fromHtml(html != null ? html : "", Html.FROM_HTML_MODE_LEGACY), "\n",

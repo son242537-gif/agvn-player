@@ -76,6 +76,13 @@
             android:foregroundServiceType="specialUse"
             android:exported="false" />
 
+        <!-- AGVN: and in the KiriKiri process -->
+        <service
+            android:name="com.winlator.cmod.agvn.AgvnKeepAlive$Krkr2"
+            android:process=":krkr2"
+            android:foregroundServiceType="specialUse"
+            android:exported="false" />
+
         <!-- AGVN: and in the Godot process -->
         <service
             android:name="com.winlator.cmod.agvn.AgvnKeepAlive$Godot"
@@ -194,6 +201,18 @@
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
             android:screenOrientation="sensorLandscape"
             android:launchMode="singleTop"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+
+        <!-- AGVN: KiriKiri visual novels on "Chạy nhẹ" with the Kirikiroid2 engine (agvn/AgvnKrkr2Activity), in their
+             own process -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnKrkr2Activity"
+            android:process=":krkr2"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustPan"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
             android:exported="false" />
 

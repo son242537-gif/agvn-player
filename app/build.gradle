@@ -308,3 +308,5 @@ apply from: "agvn-easyrpg.gradle"
 apply from: "agvn-godot.gradle"
 // AGVN: Proton 10, a second Wine for games Proton 9 cannot play (WMV3 movies), see agvn-wine.gradle
 apply from: "agvn-wine.gradle"
+// AGVN: the KiriKiri runner (libkrkr2yuri.so is checked; the Java classes it calls are in src/krkr2/java)
+apply from: "agvn-krkr2.gradle"
