@@ -1,0 +1,21 @@
+# AGVN Player - pinned inputs of build-easyrpg.sh (RPG Maker 2000/2003 runner). One input per line.
+ndk 29.0.14206865
+api 28
+meson 1.9.1
+# git <name> <repo> <commit>: fetched by commit (the commit of the release tag named after it)
+git player https://github.com/EasyRPG/Player 78328fa29f465315291e161130e6682f69410370 0.8.1.1
+git liblcf https://github.com/EasyRPG/liblcf 92c4450a1bc1acb58bd02bbb99b57e5036919cdf 0.8.1
+git fmt https://github.com/fmtlib/fmt 40626af88bd7df9a5fb80be7b25ac85b122d6c21 11.2.0
+git libpng https://github.com/pnggroup/libpng 2b978915d82377df13fcbb1fb56660195ded868a v1.6.50
+git freetype https://github.com/freetype/freetype 0a0221a1347e2f1e07c395263540026e9a0aa7c7 VER-2-14-3
+git ogg https://github.com/xiph/ogg be05b13e98b048f0b5a0f5fa8ce514d56db5f822 v1.3.6
+git vorbis https://github.com/xiph/vorbis 0657aee69dec8508a0011f47f3b69d7538e9d262 v1.3.7
+git speexdsp https://github.com/xiph/speexdsp 1b28a0f61bc31162979e1f26f3981fc3637095c8 SpeexDSP-1.2.1
+git fluidlite https://github.com/divideconcept/FluidLite 4a01cf1c67419e71da971d209f2855bbf4f3bab8 2025
+git inih https://github.com/benhoyt/inih 26254ee9de7681f8825433415443e7116ff24b98 r62
+# url <name> <address> <sha256>: a release file, checked against this SHA-256
+url pixman http://archive.ubuntu.com/ubuntu/pool/main/p/pixman/pixman_0.46.4.orig.tar.gz d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c
+url mpg123 http://archive.ubuntu.com/ubuntu/pool/main/m/mpg123/mpg123_1.33.3.orig.tar.bz2 6a0c6472dd156e213c2068f40115ebbb73978c2d873e66bae2a250e2d2198d26
+url icu https://github.com/unicode-org/icu/releases/download/release-77-1/icu4c-77_1-src.tgz 588e431f77327c39031ffbb8843c0e3bc122c211374485fa87dc5f3faff24061
+# SDL2 2.28.1 is the tarball the app's build already pins (app/agvn-downloads, mkxpz_sdl2_sha256 in pins.txt): its Java
+# classes are the ones in the APK (package com.winlator.cmod.agvn.sdl, app/agvn-rgss.gradle).
