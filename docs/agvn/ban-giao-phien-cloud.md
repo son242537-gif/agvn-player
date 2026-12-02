@@ -27,7 +27,7 @@ phải tệp này.
 |---|---|
 | Nhánh phát hành (PC của anh đang theo nhánh này) | `claude/determined-heisenberg-b3f8co` |
 | Bản đã phát hành cho mọi máy | 0.1.117 (code 126), tag `v0.1.117` |
-| Bản thử đã chuẩn bị, **anh chưa đăng** | 0.1.118 (code 130) trên nhánh phát hành |
+| Bản thử đã chuẩn bị, **anh chưa đăng** | 0.1.118 (code 131) trên nhánh phát hành |
 | Tag `ban-thu` hiện tại | vẫn là bản cũ `d42720a4` |
 | Bản dự phòng để quay về | `agvn/backup-0.1.115` |
 | `agvn/main` | cũ (`425772ef`); chỉ anh gộp qua PR, phiên cloud không đẩy thẳng |
@@ -46,7 +46,7 @@ phải tệp này.
   powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -BanThu
   ```
 
-## Trong bản thử 130 có gì (chưa thứ nào chạy trên máy thật)
+## Trong bản thử 131 có gì (chưa thứ nào chạy trên máy thật)
 
 | Mục | Nhánh | Tài liệu và các bước thử máy |
 |---|---|---|
@@ -56,14 +56,16 @@ phải tệp này.
 | C1: tải Proton 10 và Wine Mono khi cần, **đang tắt** | `agvn/p96-thanh-phan-tai-khi-can` | `thanh-phan-tai-khi-can.md` |
 | B3: Ruby đời cũ (1.8.7, 1.9.3) cho game RPG Maker dừng vì lỗi script | `agvn/p100-mkxpz-ruby-cu` | `engine-rieng.md`, "Đợt 6" |
 | B7: Proton 11, bản Wine thứ ba, luôn tải khi cần (không nằm trong APK) | `agvn/p101-proton-11` | `proton-11.md` |
+| B5: engine KiriKiri riêng, bản đầu, người chơi tự chọn trong "Cách chạy" | `agvn/p102-kirikiri` | `kirikiri.md` |
 
 Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md).
 
 ## Đang chờ anh Sơn
 
-1. Đưa gói Proton 11 lên `thanh-phan-1` (hai lệnh trong `proton-11.md`), rồi đăng bản thử 130 và thử máy năm mục
-   C4, B4, B1, B3, B7. APK nặng hơn bản 0.1.117 khoảng 13 MB vì hai thư viện của B3; nếu anh muốn nhẹ lại, hai
-   thư viện đó chuyển được sang "tải khi cần" (C1). Proton 11 không làm APK nặng thêm.
+1. Đưa gói Proton 11 lên `thanh-phan-1` (hai lệnh trong `proton-11.md`), rồi đăng bản thử 131 và thử máy sáu mục
+   C4, B4, B1, B3, B7, B5. APK nặng hơn bản 0.1.117 khoảng 28 MB: 13 MB vì hai thư viện của B3, 15 MB vì engine
+   KiriKiri của B5; nếu anh muốn nhẹ lại, các thư viện đó chuyển được sang "tải khi cần" (C1). Proton 11 không làm
+   APK nặng thêm.
 2. Giấy phép RTP (`LICENSES.md`, mục "Gói RTP"): app lấy tệp ra khỏi bộ cài của hãng mà không chạy bộ cài. Em đọc đó
    là giải nén, không phải dịch ngược; anh chưa nói đồng ý hay không.
 3. Bộ dọn rác của Ruby và thanh ghi trên Android (`scripts/agvn/mkxp-z/old-ruby/README.md`, mục "Bộ dọn rác"). Đã đo
@@ -84,7 +86,7 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 
 ## Việc kế tiếp của phiên cloud (theo thứ tự)
 
-1. **Nghe kết quả thử máy bản 130** nếu anh có, sửa trước.
+1. **Nghe kết quả thử máy bản 131** nếu anh có, sửa trước.
 2. **B3 đã xong phần mã** (02/12/2026). Còn lại sau khi thử máy: các script nạp trước chưa có cho Ruby cũ (tìm tệp
    sai bảng mã, DLL của game trong `rescue`), và đo chỗ hở của bộ dọn rác trên Ruby 3.1.3 nếu anh muốn
    (`scripts/agvn/mkxp-z/old-ruby/README.md`).
@@ -98,7 +100,7 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 
    EasyRPG tìm RTP ở `AGVN-Player/RTP/2000` và `AGVN-Player/RTP/2003`.
 4. **B8** (chơi thẳng từ tệp ZIP): chưa bắt đầu. EasyRPG Player tự đọc được game trong ZIP.
-5. **B5** (engine KiriKiri từ `YuriSizuku/Kirikiroid2Yuri`, dùng nguyên bản theo lời anh): bản đầu đã có mã trên nhánh
+5. **B5** (engine KiriKiri từ `YuriSizuku/Kirikiroid2Yuri`, dùng nguyên bản theo lời anh): bản đầu đã có mã, đã gộp vào nhánh phát hành từ
    `agvn/p102-kirikiri` (script dựng `scripts/agvn/kirikiri`, thư viện đã commit, `AgvnKrkr2Activity`, chọn trong
    "Cách chạy"). Việc tiếp theo ở `kirikiri.md`, mục "Bản đầu chưa có gì"; làm sau khi nghe kết quả thử máy.
 
