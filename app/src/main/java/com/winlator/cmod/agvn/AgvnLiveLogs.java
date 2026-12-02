@@ -76,6 +76,10 @@ final class AgvnLiveLogs {
         File godotLog = new File(AgvnGodotLight.publicDir(AgvnSessionLog.root().getParentFile(), gameDir), "godot.log");
         File godot = new File(into, GODOT);
         if (godotLog.isFile() && godot.mkdirs()) AgvnEngineLogs.copy(Collections.singletonList(godotLog), godot, 0);
+        File easyRpgLog = AgvnEasyRpgFiles.playerLog(gameDir); // EasyRPG Player's own log of the last run
+        File easyRpg = new File(into, AgvnEasyRpgFiles.RUN_DIR);
+        if (easyRpgLog.isFile() && easyRpg.mkdirs())
+            AgvnEngineLogs.copy(Collections.singletonList(easyRpgLog), easyRpg, 0);
         List<File> own = AgvnGameDirLogs.beside(gameDir);
         long since = lastIsThis ? startOf(last) : 0;
         File game = new File(into, GAME);

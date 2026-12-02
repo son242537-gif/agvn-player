@@ -146,6 +146,10 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   trình riêng, dùng chung phần Java với Ren'Py 8.5.3. Chi tiết và các bước thử máy ở `engine-rieng.md`, "Đợt 2".
   Ghi chú cũ: `engine-rieng.md` đã có "Đợt 2: Ren'Py 7". GVNVH giải bài trùng tên lớp Java bằng một bản sao RAPT dưới tên
   gói khác, chạy trong tiến trình riêng. Tốn khoảng 30 MB.
+- **B4:** mã xong 02/12/2026 trên nhánh `agvn/p99-easyrpg`, chưa thử máy: EasyRPG Player 0.8.1.1 dựng từ mã nguồn
+  thành `libeasyrpg.so` (9 MB), chạy trong tiến trình riêng `:easyrpg`. Game 2000/2003 mới thêm chạy bằng "Chạy nhẹ";
+  game đang chạy bằng Windows giữ nguyên. Chi tiết và các bước thử máy ở `engine-rieng.md`, "Đợt 5". Còn thiếu: tải
+  RTP 2000/2003 (bộ cài của hãng là NSIS, khác ba gói đã làm ở C4).
 - **B2:** có thể chữa lỗi Summer Time Saga (`No module named 'saga'`) nếu gói đó là `.pyc` của Python 3.9. Mới là
   suy đoán; phải xem thư mục `game` của game trước.
 - **B5:** nhị phân của GVNVH có mã UnRAR và FFmpeg cũ, và dự án gốc thiếu mã nguồn vài plugin. Phải xét giấy phép kỹ.
@@ -182,7 +186,7 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 | 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A2 và A4 xong, chưa thử máy |
 | 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Xong 01/12/2026, chưa thử máy |
 | 3 | Tệp nén mới trong Download (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C1 có mã, đang tắt; C4 có mã, chờ thử máy (bản thử code 127); C2 chưa làm |
-| 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | B1 có mã, chờ thử máy (bản thử code 127); còn lại chưa làm |
+| 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | B1 có mã, chờ thử máy (bản thử code 127); B4 có mã trên nhánh `agvn/p99-easyrpg`, chờ thử máy; còn lại chưa làm |
 
 Ba mục nhóm C chưa làm được ngay dù luật đã cho:
 

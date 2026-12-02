@@ -249,8 +249,12 @@ public final class AgvnGameImporter {
         boolean renpy = !html && !pickedWine && AgvnRenpyGame.useRenpy(p, c.engine, c.gameDir);
         boolean rgss = !html && !renpy && !pickedWine && AgvnRgssGame.useRgss(p, c.engine, c.gameDir);
         boolean godot = !html && !renpy && !rgss && !pickedWine && AgvnGodotLight.useGodot(p, c.engine, new File(c.gameDir, c.exe));
+        // RPG Maker 2000/2003 on EasyRPG Player; a game added before it had "Chạy nhẹ" stays on Wine (AgvnLightRecheck)
+        boolean easyRpg = !html && !renpy && !rgss && !godot && !pickedWine
+                && AgvnEasyRpgGame.useEasyRpg(p, c.engine, c.gameDir);
         shortcut.putExtra(AgvnHtmlGame.EXTRA_RUNNER, html ? AgvnHtmlGame.RUNNER_HTML : renpy ? AgvnHtmlGame.RUNNER_RENPY
-                : rgss ? AgvnHtmlGame.RUNNER_RGSS : godot ? AgvnHtmlGame.RUNNER_GODOT : pickedWine ? AgvnHtmlGame.RUNNER_WINE : null);
+                : rgss ? AgvnHtmlGame.RUNNER_RGSS : godot ? AgvnHtmlGame.RUNNER_GODOT
+                : easyRpg ? AgvnHtmlGame.RUNNER_EASYRPG : pickedWine ? AgvnHtmlGame.RUNNER_WINE : null);
         shortcut.putExtra(AgvnHtmlGame.EXTRA_INDEX, html ? index.getAbsolutePath() : null);
     }
 

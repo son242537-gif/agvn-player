@@ -1,0 +1,189 @@
+AGVN Player: EasyRPG Player as libeasyrpg.so for the app's own screen (AgvnEasyRpgActivity).
+- One shared library without EasyRPG's Android app: no game browser, no apk:// and content:// file systems (they call
+  that app's Java classes). Only JNI_OnLoad, SDL_main and the JNI functions are exported.
+- A fatal error is written to $AGVN_EASYRPG_ERROR_FILE and the Player returns from main(), so the app shows it; the
+  red page that waits for [ENTER] is not shown.
+- nativeFps for the app's HUD.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index a12ca82..e0e08a9 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1409,20 +1409,19 @@ else() # library
+ 			set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT easyrpg_libretro)
+ 		endif()
+ 	elseif(ANDROID AND ${PLAYER_TARGET_PLATFORM} MATCHES "^SDL.*$")
+-		add_library(easyrpg_android
++		# AGVN Player: one library, libeasyrpg.so, which AGVN's own screen loads (AgvnEasyRpgActivity). It leaves out
++		# EasyRPG's Android app: its game browser, and the file systems that call that app's Java classes.
++		add_library(easyrpg SHARED
+ 			src/platform/android/android.cpp
+ 			src/platform/android/android.h
+-			src/platform/android/org_easyrpg_player_player_EasyRpgPlayerActivity.cpp
+-			src/platform/android/org_easyrpg_player_player_EasyRpgPlayerActivity.h
+-			src/platform/android/filesystem_apk.cpp
+-			src/platform/android/filesystem_apk.h
+-			src/platform/android/filesystem_saf.cpp
+-			src/platform/android/filesystem_saf.h
++			src/platform/android/agvn.cpp
+ 			src/platform/sdl/main.cpp)
+-		target_link_libraries(easyrpg_android ${PROJECT_NAME})
+-		set_target_properties(easyrpg_android PROPERTIES DEBUG_POSTFIX "")
+-		add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/builds/android/app/src/gamebrowser)
+-		set(PLAYER_TEST_LIBRARIES "easyrpg_android")
++		target_link_libraries(easyrpg ${PROJECT_NAME})
++		target_link_options(easyrpg PRIVATE
++			"-Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/src/platform/android/agvn-exports.map"
++			"-Wl,--gc-sections")
++		set_target_properties(easyrpg PROPERTIES DEBUG_POSTFIX "")
++		set(PLAYER_TEST_LIBRARIES "easyrpg")
+ 	else()
+ 		message(FATAL_ERROR "Unsupported library target platform ${PLAYER_TARGET_PLATFORM}")
+ 	endif()
+diff --git a/src/filesystem_root.cpp b/src/filesystem_root.cpp
+index 4cb3345..ae42fed 100644
+--- a/src/filesystem_root.cpp
++++ b/src/filesystem_root.cpp
+@@ -18,19 +18,12 @@
+ #include "filesystem_root.h"
+ #include "output.h"
+ 
+-#if defined(__ANDROID__) && !defined(USE_LIBRETRO)
+-#  include "platform/android/filesystem_apk.h"
+-#  include "platform/android/filesystem_saf.h"
+-#endif
+-
+ constexpr const std::string_view root_ns = "root://";
+ 
+ RootFilesystem::RootFilesystem() : Filesystem("", FilesystemView()) {
+ 	// Add platform specific namespaces here
+-#if defined(__ANDROID__) && !defined(USE_LIBRETRO)
+-	fs_list.push_back(std::make_pair("apk", std::make_unique<ApkFilesystem>()));
+-	fs_list.push_back(std::make_pair("content", std::make_unique<SafFilesystem>("", FilesystemView())));
+-#endif
++	// AGVN Player: games are plain folders the app may read; the apk:// and content:// file systems of EasyRPG's
++	// Android app call Java classes of that app, which AGVN Player does not have
+ 
+ 	// IMPORTANT: This must be the last filesystem in the list, do not push anything to fs_list afterwards!
+ 	fs_list.push_back(std::make_pair("file", std::make_unique<NativeFilesystem>("", FilesystemView())));
+diff --git a/src/output.cpp b/src/output.cpp
+index f12f569..48e9a80 100644
+--- a/src/output.cpp
++++ b/src/output.cpp
+@@ -40,6 +40,10 @@
+ #include "message_overlay.h"
+ #include "font.h"
+ #include "baseui.h"
++#if defined(__ANDROID__) && !defined(USE_LIBRETRO)
++#  include "game_config.h"
++#  include "platform/android/android.h"
++#endif
+ 
+ // fmt 7 has renamed the namespace
+ #if FMT_VERSION < 70000
+@@ -270,6 +274,18 @@ void Output::ToggleLog() {
+ 
+ void Output::ErrorStr(std::string const& err) {
+ 	WriteLog(LogLevel::Error, err);
++#if defined(__ANDROID__) && !defined(USE_LIBRETRO)
++	// AGVN Player: the app shows the error (AgvnEasyRpgActivity), in its language and with what to do next,
++	// instead of the red page that waits for an [ENTER] key a phone does not have
++	if (const char* file = getenv("AGVN_EASYRPG_ERROR_FILE")) {
++		if (FILE* out = fopen(file, "w")) {
++			fputs(err.c_str(), out);
++			fclose(out);
++		}
++		Game_Config::CloseLogFile();
++		throw EpAndroid::Fatal();
++	}
++#endif
+ 	std::string error = "Error:\n" + err + "\n\nEasyRPG Player will close now.";
+ 
+ 	static bool recursive_call = false;
+diff --git a/src/platform/android/agvn-exports.map b/src/platform/android/agvn-exports.map
+new file mode 100644
+index 0000000..8025362
+--- /dev/null
++++ b/src/platform/android/agvn-exports.map
+@@ -0,0 +1,9 @@
++# AGVN Player: all libeasyrpg.so gives out: what Android and SDL's Java classes call.
++{
++	global:
++		JNI_OnLoad;
++		SDL_main;
++		Java_*;
++	local:
++		*;
++};
+diff --git a/src/platform/android/agvn.cpp b/src/platform/android/agvn.cpp
+new file mode 100644
+index 0000000..4f1d19f
+--- /dev/null
++++ b/src/platform/android/agvn.cpp
+@@ -0,0 +1,25 @@
++/*
++ * AGVN Player: what its screen for RPG Maker 2000/2003 games (com.winlator.cmod.agvn.AgvnEasyRpgActivity) asks of
++ * EasyRPG Player beyond SDL's keys and its quit event: the frame rate, for its HUD.
++ *
++ * Copyright (c) 2026 agvn.io
++ *
++ * This file is part of EasyRPG Player as AGVN Player builds it, and is under the same license:
++ * EasyRPG Player is free software: you can redistribute it and/or modify it under the terms of the GNU General
++ * Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option)
++ * any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
++ * the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
++ * for more details: <http://www.gnu.org/licenses/>.
++ */
++
++#include <jni.h>
++#include "game_clock.h"
++
++extern "C" {
++
++/** The frames drawn in the last second, for the app's HUD. */
++JNIEXPORT jint JNICALL Java_com_winlator_cmod_agvn_AgvnEasyRpgActivity_nativeFps(JNIEnv*, jclass) {
++	return static_cast<jint>(Game_Clock::GetFPS() + 0.5f);
++}
++
++}
+diff --git a/src/platform/android/android.h b/src/platform/android/android.h
+index c133961..619fbaf 100644
+--- a/src/platform/android/android.h
++++ b/src/platform/android/android.h
+@@ -23,6 +23,12 @@
+ #include <jni.h>
+ 
+ namespace EpAndroid {
++	/**
++	 * AGVN Player: thrown by Output::ErrorStr after it wrote the error to $AGVN_EASYRPG_ERROR_FILE, and caught in
++	 * main(): the Player returns to the app's screen, which shows the error and what to do about it.
++	 */
++	struct Fatal {};
++
+ 	extern JNIEnv* env;
+ 	extern std::function<void()> android_fn;
+ 	extern std::mutex android_mutex;
+diff --git a/src/platform/sdl/main.cpp b/src/platform/sdl/main.cpp
+index b0fc202..2474c28 100644
+--- a/src/platform/sdl/main.cpp
++++ b/src/platform/sdl/main.cpp
+@@ -81,8 +81,19 @@ extern "C" int main(int argc, char* argv[]) {
+ 	EpAndroid::env = (JNIEnv*)SDL_AndroidGetJNIEnv();
+ #endif
+ 
++#if defined(__ANDROID__)
++	try {
++		Player::Init(std::move(args));
++		Player::Run();
++	} catch (const EpAndroid::Fatal&) {
++		// AGVN Player: Output::ErrorStr wrote the error for the app; no sound goes on behind its message
++		SDL_QuitSubSystem(SDL_INIT_AUDIO);
++		return EXIT_FAILURE;
++	}
++#else
+ 	Player::Init(std::move(args));
+ 	Player::Run();
++#endif
+ 
+ 	// Close
+ 	return Player::exit_code;

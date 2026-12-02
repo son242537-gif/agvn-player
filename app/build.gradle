@@ -302,6 +302,8 @@ apply from: "agvn-renpy.gradle"
 apply from: "agvn-renpy7.gradle"
 // AGVN: RPG Maker XP/VX/VX Ace runner (libmkxp-z.so is checked, SDL's Java classes are generated), see agvn-rgss.gradle
 apply from: "agvn-rgss.gradle"
+// AGVN: RPG Maker 2000/2003 runner (libeasyrpg.so is checked; it shares SDL's Java classes), see agvn-easyrpg.gradle
+apply from: "agvn-easyrpg.gradle"
 // AGVN: the Godot runner's engine, Godot's Java library with AGVN's build of Godot (see the file)
 apply from: "agvn-godot.gradle"
 // AGVN: Proton 10, a second Wine for games Proton 9 cannot play (WMV3 movies), see agvn-wine.gradle

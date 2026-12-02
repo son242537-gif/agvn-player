@@ -86,11 +86,14 @@ final class AgvnLightActions {
         return AgvnHtmlGame.RUNNER_RGSS.equals(runner) && "KEY_Z".equals(binding) ? "KEY_ENTER" : binding;
     }
 
-    /** True when {@code runner}'s game gets {@code binding}: mkxp-z takes no mouse, an HTML page the keys {@link #dom} knows. */
+    /**
+     * True when {@code runner}'s game gets {@code binding}: mkxp-z and EasyRPG Player take no mouse, an HTML page the
+     * keys {@link #dom} knows.
+     */
     static boolean sendable(String runner, String binding) {
         int action = of(binding);
         if (action == NONE) return false;
-        if (action < 0) return !AgvnHtmlGame.RUNNER_RGSS.equals(runner);
+        if (action < 0) return !AgvnHtmlGame.RUNNER_RGSS.equals(runner) && !AgvnHtmlGame.RUNNER_EASYRPG.equals(runner);
         return !AgvnHtmlGame.RUNNER_HTML.equals(runner) || dom(action) != null;
     }
 

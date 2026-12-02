@@ -23,6 +23,7 @@ Anh Sơn quyết định ngày 02/10/2026:
 | 2 | Ren'Py 7: game Python 2 (Ren'Py 6.x và 7.x) | `agvn/p51-renpy7` |
 | 3 | RPG Maker XP/VX/VX Ace bằng mkxp-z | `claude/great-goodall-qjemo1` |
 | 4 | Godot 4 bằng Godot cho Android | `agvn/p54-godot-native` |
+| 5 | RPG Maker 2000/2003 bằng EasyRPG Player | `agvn/p99-easyrpg` |
 
 - **Ren'Py làm trước** vì Ren'Py có bản Android chính thức (RAPT), kèm thư viện dựng sẵn. Đợt này nhanh và ít rủi ro.
 - **mkxp-z làm sau** vì chưa có bản Android chính thức: phải tự dựng Ruby, SDL2 và mkxp-z cho Android. Đây là việc lớn
@@ -361,6 +362,66 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
   10. Màn "Giấy phép mã nguồn mở" có phần Godot.
   11. Các màn của app vẫn như cũ: thư viện, "Thêm game", menu ⋮ của game, cấu hình lối tắt, tạo container, Cài đặt.
       Thư viện Godot cần AndroidX Fragment 1.8.6 (trước là 1.4.0) và Kotlin stdlib 2.1.21, nên cả app dùng bản mới này.
+
+## Đợt 5: RPG Maker 2000/2003 (EasyRPG Player)
+
+Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B4), trên nhánh `agvn/p99-easyrpg`. **Chưa chạy
+trên máy thật nào.**
+
+- **Vì sao:** game RPG Maker 2000/2003 chạy bằng Windows phải qua Wine và giả lập x86, dù bản thân game rất nhẹ
+  (320×240, 60 khung hình). EasyRPG Player là engine mã mở viết lại `RPG_RT.exe`, có sẵn bản Android. MTool cũng dùng
+  nó (bản 0.8.1) cho loại game này.
+- **Nguồn và giấy phép:** EasyRPG Player 0.8.1.1 (GPL 3 hoặc mới hơn, hợp với app) cùng liblcf, ICU, SDL 2.28.1 và
+  các thư viện âm thanh. Danh sách, cách ghim nguồn và bản vá: [`scripts/agvn/easyrpg/README.md`](../../scripts/agvn/easyrpg/README.md).
+  Giấy phép đầy đủ nằm cuối màn "Giấy phép mã nguồn mở".
+- **Dựng:** `scripts/agvn/easyrpg/build-easyrpg.sh` ra `app/src/main/jniLibs/arm64-v8a/libeasyrpg.so` (9 MB, căn trang
+  16 KB). SHA-256 ghi ở `easyrpg_so_sha256` trong `scripts/agvn/pins.txt`; bản dựng của app kiểm lại
+  (`app/agvn-easyrpg.gradle`). APK nặng thêm khoảng 9 MB.
+- **Trong app:**
+  - **Nhận diện** (`AgvnEasyRpgGame`): thư mục có `RPG_RT.ldb` và `RPG_RT.lmt` (hoa thường thế nào cũng được). Game
+    không kèm `RPG_RT.exe` (bản chép cho điện thoại) vẫn thêm được; khi đó không có "Chạy bằng Windows".
+  - **Game mới thêm** chạy bằng "Chạy nhẹ" (runner `easyrpg`), trừ khi hồ sơ ghi `"runner": "wine"`.
+  - **Game đã có trong thư viện, đang chạy bằng Windows, giữ nguyên.** App không tự chuyển. Người chơi chuyển trong
+    "Cách chạy" của thư viện, hoặc "Tự sửa lỗi" mời khi game tắt ngay hoặc bị crash trên Windows (`easyrpg-light`).
+  - **Màn chạy game** (`AgvnEasyRpgActivity`, tiến trình riêng `:easyrpg`): dùng chung lớp Java của SDL với mkxp-z,
+    và chung bộ công cụ "Chạy nhẹ" (`AgvnLightTools`): bộ phím RPG, thanh ⌨ ✎ 👁 ☰, menu nút Quay lại, HUD.
+  - **Phím:** OK gửi Z, Hủy gửi X (mở menu khi ở bản đồ), Shift, phím số. "Tua nhanh" giữ phím F, là phím tăng tốc có
+    sẵn của EasyRPG. Engine không nhận chuột.
+  - **Save:** nằm trong thư mục game (`Save01.lsd`…), cùng chỗ và cùng định dạng với `RPG_RT.exe`. Đổi cách chạy vẫn
+    còn save.
+  - **Hình:** giữ tỉ lệ 4:3, điểm ảnh đều (`--scaling bilinear`). Bật "Toàn màn hình cho mọi game" thì kéo kín màn.
+  - **Nhạc MIDI:** FluidLite với bộ tiếng `wt_210k_G.sf2` của app; MP3, Ogg, WAV đọc được.
+  - **Bảng mã:** engine tự đoán (Nhật, Hàn, Trung, Việt, Thái, Nga, Tây Âu…), hoặc theo `RPG_RT.ini`.
+  - **RTP:** engine tìm ở `AGVN-Player/RTP/2000` và `AGVN-Player/RTP/2003`. Thiếu RTP thì game vẫn chạy nhưng thiếu
+    hình hoặc nhạc của RTP; engine hiện dòng cảnh báo. **App chưa tải được RTP 2000/2003** (mục C4 mới làm cho XP, VX,
+    VX Ace): người chơi phải tự chép.
+  - **Game dừng vì lỗi:** engine ghi lỗi ra tệp, app hiện hộp "Game bị dừng vì lỗi" với lỗi gốc, mời "Chạy bằng
+    Windows" và "Gửi nhật ký" (cùng hộp với mkxp-z).
+  - **Nhật ký:** engine ghi `AGVN-Player/easyrpg/<thư mục game>/easyrpg-player.log`; "Gửi nhật ký" kèm tệp này trong
+    thư mục `easyrpg/`.
+- **Điều chưa biết, phải thử máy:**
+  - Thư viện chưa chạy lần nào: máy cloud không chạy được thư viện Android. Trên máy dựng em chỉ kiểm được phần liên
+    kết, các hàm JNI, và dữ liệu bảng mã của ICU.
+  - Cách engine trả lỗi về app dùng ngoại lệ C++ đi từ chỗ lỗi về `main()`. Nếu một lỗi xảy ra ở chỗ ngoại lệ không
+    đi qua được, tiến trình game tắt mà không có hộp thoại (app coi như game tự tắt).
+- **Thử máy:** cần một game RPG Maker 2000, một game 2003 (tốt nhất một game tiếng Nhật, một game có nhạc MIDI, một
+  game có nhạc MP3).
+  1. "Thêm game" với thư mục game: game được thêm, mở lên chạy bằng "Chạy nhẹ" (không thấy màn khởi động của Wine),
+     vào màn tiêu đề trong vài giây, có hình và nhạc.
+  2. Bộ phím ảo: đi lại, OK, Hủy mở menu, vào trận đánh. Giữ "Tua nhanh": game chạy nhanh hơn, thả ra thì về bình
+     thường.
+  3. Lưu game, thoát bằng ☰ → "Thoát game", mở lại, nạp save. Trong thư mục game có `Save01.lsd`.
+  4. Nút Quay lại: thử từng mục của menu. "Chạy bằng Windows": game mở bằng Wine và thấy save vừa lưu.
+  5. Game tiếng Nhật: chữ hiện đúng, không thành ô vuông hay ký tự lạ.
+  6. Bấm Home rồi quay lại game: game chạy tiếp, có tiếng.
+  7. Một game đã có trong thư viện từ trước (đang chạy bằng Windows): mở vẫn bằng Windows. Vào "Cách chạy" đổi sang
+     "Chạy nhẹ": mở bằng EasyRPG.
+  8. Game cần RTP mà máy chưa có: game vẫn vào, thiếu vài hình hoặc nhạc. Chép RTP vào `AGVN-Player/RTP/2000` (hoặc
+     `2003`), mở lại: đủ hình và nhạc.
+  9. "Gửi nhật ký" sau một lần chơi: gói có `easyrpg/easyrpg-player.log`.
+  10. Hồi quy: một game RPG Maker XP/VX/VX Ace, một game Ren'Py 8 và một game Windows vẫn chạy như cũ. Màn "Giấy phép
+      mã nguồn mở" có thêm phần "RPG Maker 2000/2003".
+  11. So RAM và nhiệt với khi chạy bằng Windows: `adb shell dumpsys meminfo com.agvn.player:easyrpg`.
 
 ## Save của game Chạy nhẹ (bản 0.1.24)
 

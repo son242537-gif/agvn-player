@@ -57,6 +57,11 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     các thư viện khác. Danh sách và giấy phép đầy đủ: `app/src/main/assets/agvn/mkxp-z-license.txt`, tạo bởi
     `scripts/agvn/mkxp-z/licenses.sh`. Mã nguồn: https://github.com/mkxp-z/mkxp-z; bản vá và script dựng cho Android:
     `scripts/agvn/mkxp-z`.
+  - EasyRPG Player 0.8.1.1 ("Chạy nhẹ" cho game RPG Maker 2000/2003, từ 02/12/2026): GPL 3 hoặc mới hơn.
+    `libeasyrpg.so` còn chứa liblcf (MIT), ICU (Unicode License V3), SDL (zlib), pixman, libpng, FreeType, {fmt},
+    libogg và libvorbis (BSD), mpg123 và FluidLite (LGPL 2.1), bộ đổi tần số của speexdsp (BSD), inih (BSD). Danh sách
+    và giấy phép đầy đủ: `app/src/main/assets/agvn/easyrpg-license.txt`, tạo bởi `scripts/agvn/easyrpg/licenses.sh`.
+    Mã nguồn: https://github.com/EasyRPG/Player; bản vá và script dựng cho Android: `scripts/agvn/easyrpg`.
   - Hai file của Ruby 3.1.3 cho `String#unicode_normalize` (`assets/agvn/mkxp-z/ruby/unicode_normalize/normalize.rb` và
     `tables.rb`, từ bản 0.1.53): giấy phép Ruby, như Ruby trong `libmkxp-z.so`; nguyên văn giấy phép có trong
     `mkxp-z-license.txt`. Xem `scripts/agvn/mkxp-z/README.md`.
@@ -91,7 +96,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
 
 - App đã chứa mã của Termux:X11 (GPL 3).
 - Engine riêng mkxp-z (RPG Maker XP/VX/VX Ace, GPL) là thư viện app nạp vào tiến trình của mình (`:rgss`), nên cả app
-  phải theo GPL. Xem [`engine-rieng.md`](./engine-rieng.md).
+  phải theo GPL. Xem [`engine-rieng.md`](./engine-rieng.md). EasyRPG Player (RPG Maker 2000/2003, GPL 3 hoặc mới hơn,
+  tiến trình `:easyrpg`) cũng vậy.
 
 ## Nghĩa là gì
 
