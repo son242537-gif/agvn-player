@@ -18,26 +18,40 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
 /**
- * The Ren'Py engine for "Chạy nhẹ" (assets/agvn/renpy8.zip, made by app/agvn-renpy.gradle), unpacked into the app's
- * own files, where librenpython.so runs it from (ANDROID_PRIVATE). Unpacked on the first Ren'Py game, and again only
- * when an app update brings a different engine (assets/agvn/renpy8.txt). It goes into a new folder first, so an unpack
- * cut short (phone full, app closed) is never used. Pure Java (JVM-testable) except prepare().
+ * A Ren'Py engine for "Chạy nhẹ", unpacked into the app's own files, where its library runs it from
+ * (ANDROID_PRIVATE): Ren'Py 8 (assets/agvn/renpy8.zip, made by app/agvn-renpy.gradle, for librenpython.so) or Ren'Py 7
+ * (renpy7.zip, app/agvn-renpy7.gradle, for librenpython7.so; {@link AgvnRenpy7}). Unpacked on the first game that
+ * needs it, and again only when an app update brings a different engine (assets/agvn/renpy8.txt, renpy7.txt). It goes
+ * into a new folder first, so an unpack cut short (phone full, app closed) is never used. Pure Java (JVM-testable)
+ * except prepare().
  */
 final class AgvnRenpyFiles {
     private static final String TAG = "AGVN";
-    static final String DIR = "renpy8";
-    private static final String ZIP = "agvn/renpy8.zip", VERSION = "agvn/renpy8.txt", STAMP = ".agvn-version";
+    private static final String STAMP = ".agvn-version";
 
     private AgvnRenpyFiles() {}
 
+    /** The folder of engine 8 or 7 in the app's files: "renpy8", "renpy7". */
+    static String dir(int engine) {
+        return "renpy" + engine;
+    }
+
+    static String zip(int engine) {
+        return "agvn/renpy" + engine + ".zip";
+    }
+
+    private static String versionAsset(int engine) {
+        return "agvn/renpy" + engine + ".txt";
+    }
+
     /** The engine folder, unpacked first when missing or from another app version. */
-    static File prepare(Context ctx) throws IOException {
-        File dir = new File(ctx.getFilesDir(), DIR);
-        String version = version(ctx);
+    static File prepare(Context ctx, int engine) throws IOException {
+        File dir = new File(ctx.getFilesDir(), dir(engine));
+        String version = version(ctx, engine);
         if (ready(dir, version)) return dir;
-        Log.i(TAG, "unpacking Ren'Py engine " + version + " into " + dir);
+        Log.i(TAG, "unpacking Ren'Py " + engine + " engine " + version + " into " + dir);
         long start = System.currentTimeMillis();
-        try (InputStream zip = ctx.getAssets().open(ZIP)) {
+        try (InputStream zip = ctx.getAssets().open(zip(engine))) {
             unpack(zip, dir, version);
         }
         Log.i(TAG, "Ren'Py engine unpacked in " + (System.currentTimeMillis() - start) + " ms");
@@ -45,16 +59,25 @@ final class AgvnRenpyFiles {
     }
 
     /** True when the engine still has to be unpacked (the first Ren'Py game after install or update). */
-    static boolean needsUnpack(Context ctx) {
+    static boolean needsUnpack(Context ctx, int engine) {
         try {
-            return !ready(new File(ctx.getFilesDir(), DIR), version(ctx));
+            return !ready(new File(ctx.getFilesDir(), dir(engine)), version(ctx, engine));
         } catch (IOException e) {
             return true;
         }
     }
 
-    private static String version(Context ctx) throws IOException {
-        try (InputStream in = ctx.getAssets().open(VERSION)) {
+    /** True when this APK holds the engine. */
+    static boolean bundled(Context ctx, int engine) {
+        try (InputStream in = ctx.getAssets().open(versionAsset(engine))) {
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    private static String version(Context ctx, int engine) throws IOException {
+        try (InputStream in = ctx.getAssets().open(versionAsset(engine))) {
             return new String(readAll(in), StandardCharsets.UTF_8).trim();
         }
     }

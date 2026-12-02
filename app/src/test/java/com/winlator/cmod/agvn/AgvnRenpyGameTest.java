@@ -93,7 +93,7 @@ public class AgvnRenpyGameTest {
         File engine = new File("/data/user/0/com.agvn.player/files/renpy8");
         File logs = new File("/storage/emulated/0/AGVN-Player/renpy/env");
         File quit = new File("/data/user/0/com.agvn.player/cache/agvn-renpy-quit");
-        Map<String, String> env = AgvnRenpyGame.environment(engine, dir, logs, "/data/app/base.apk", quit);
+        Map<String, String> env = AgvnRenpyGame.environment(engine, dir, logs, "/data/app/base.apk", quit, false);
         assertEquals(engine.getPath(), env.get("ANDROID_PRIVATE"));
         assertEquals(logs.getPath(), env.get("ANDROID_PUBLIC"));
         // Ren'Py's first save folder is ANDROID_OLD_PUBLIC/game/saves: the one a PC (and Wine) uses

@@ -28,6 +28,14 @@ public final class AgvnKeepAlive {
         }
     }
 
+    /** The same service in the Ren'Py 7 process (":renpy7"). */
+    public static final class Renpy7 extends NotificationService {
+        @Override
+        protected int notificationId() {
+            return MainActivity.NOTIFICATION_ID + 4;
+        }
+    }
+
     /** The same service in the RPG Maker XP/VX/VX Ace process (":rgss"). */
     public static final class Rgss extends NotificationService {
         @Override
@@ -66,6 +74,11 @@ public final class AgvnKeepAlive {
     /** A Ren'Py game starts in the Ren'Py process. */
     static void startRenpy(Context context, String game) {
         start(context, Renpy.class, game);
+    }
+
+    /** A Ren'Py 6/7 game starts in the Ren'Py 7 process. */
+    static void startRenpy7(Context context, String game) {
+        start(context, Renpy7.class, game);
     }
 
     /** An RPG Maker XP/VX/VX Ace game starts in the RGSS process. */

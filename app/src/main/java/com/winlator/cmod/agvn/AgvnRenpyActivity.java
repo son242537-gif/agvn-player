@@ -72,14 +72,25 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         }
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_RENPY, gameDir); // "Tự sửa lỗi" reads how it ends
         AgvnRefreshCap.apply(this); // 60 Hz: Ren'Py draws every refresh
-        AgvnKeepAlive.startRenpy(this, getIntent().getStringExtra("shortcut_name")); // the game keeps running in the background
+        keepAlive(getIntent().getStringExtra("shortcut_name")); // the game keeps running in the background
         showSplash();
+    }
+
+    /** The Ren'Py this screen runs: 8 here, 7 in {@link AgvnRenpy7Activity}. */
+    protected int engine() {
+        return 8;
+    }
+
+    /** The foreground service of this screen's process. */
+    protected void keepAlive(String game) {
+        AgvnKeepAlive.startRenpy(this, game);
     }
 
     private void showSplash() {
         String name = getIntent().getStringExtra("shortcut_name");
         String text = name != null ? name + "\n\n" : "";
-        text += getString(AgvnRenpyFiles.needsUnpack(this) ? R.string.agvn_renpy_first_start : R.string.agvn_renpy_starting);
+        boolean first = AgvnRenpyFiles.needsUnpack(this, engine());
+        text += getString(first ? R.string.agvn_renpy_first_start : R.string.agvn_renpy_starting);
         splash = new TextView(this);
         splash.setText(text);
         splash.setTextColor(Color.parseColor("#E6E6EA"));
@@ -94,7 +105,7 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
     protected void prepare() {
         File engine;
         try {
-            engine = AgvnRenpyFiles.prepare(this);
+            engine = AgvnRenpyFiles.prepare(this, engine());
         } catch (IOException e) {
             Log.e(TAG, "Ren'Py engine could not be unpacked", e);
             runOnUiThread(() -> Toast.makeText(this, R.string.agvn_renpy_unpack_failed, Toast.LENGTH_LONG).show());
@@ -108,12 +119,14 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         }
         File game = new File(gameDir, "game");
         File saves = new File(game, "saves");
-        boolean py2 = AgvnRenpyPy2.canTry(gameDir); // Ren'Py 7 on trial: its own saves (AgvnRenpyPy2)
+        // Ren'Py 7 on trial on Ren'Py 8: its own saves (AgvnRenpyPy2). On Ren'Py 7 itself the game's saves are its own
+        boolean py2 = engine() == 8 && AgvnRenpyPy2.canTry(gameDir);
         if (!py2 && game.isDirectory() && !saves.isDirectory() && !saves.mkdirs()) Log.w(TAG, "cannot create " + saves);
         if (!publicDir.isDirectory() && !publicDir.mkdirs()) Log.w(TAG, "cannot create " + publicDir);
         int copied = py2 ? AgvnRenpyPy2.prepareSaves(gameDir, publicDir) : 0;
         quitFile.delete();
-        Map<String, String> env = AgvnRenpyGame.environment(engine, gameDir, publicDir, getApplicationInfo().sourceDir, quitFile);
+        Map<String, String> env = AgvnRenpyGame.environment(engine, gameDir, publicDir, getApplicationInfo().sourceDir,
+                quitFile, py2);
         if (py2) env.put("AGVN_RENPY_PY2_SAVES", String.valueOf(copied));
         for (Map.Entry<String, String> e : env.entrySet()) nativeSetEnv(e.getKey(), e.getValue());
         // "Toàn màn hình cho mọi game" (AgvnFullscreen): main.py stretches the game over the whole screen

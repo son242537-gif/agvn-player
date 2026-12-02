@@ -55,6 +55,13 @@
             android:foregroundServiceType="specialUse"
             android:exported="false" />
 
+        <!-- AGVN: and in the Ren'Py 7 process -->
+        <service
+            android:name="com.winlator.cmod.agvn.AgvnKeepAlive$Renpy7"
+            android:process=":renpy7"
+            android:foregroundServiceType="specialUse"
+            android:exported="false" />
+
         <!-- AGVN: and in the RPG Maker XP/VX/VX Ace process -->
         <service
             android:name="com.winlator.cmod.agvn.AgvnKeepAlive$Rgss"
@@ -145,6 +152,17 @@
         <activity
             android:name="com.winlator.cmod.agvn.AgvnRenpyActivity"
             android:process=":renpy"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:launchMode="singleTop"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+
+        <!-- AGVN: Ren'Py 6 and 7 games on "Chạy nhẹ" with Ren'Py 7.8.7 (agvn/AgvnRenpy7Activity): another library,
+             so another process than Ren'Py 8's -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnRenpy7Activity"
+            android:process=":renpy7"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
             android:screenOrientation="sensorLandscape"
             android:launchMode="singleTop"

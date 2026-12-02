@@ -98,7 +98,8 @@ The first build downloads large archives and checks each against `scripts/agvn/p
 10.0-4 (the second Wine, for WMV movies Proton 9 cannot play; new games go to Proton 9; a `.wcp` in `assets/agvn/`, see
 `app/agvn-wine.gradle`) and Wine Mono 9.3.1 (the .NET runtime, unpacked on the phone only for .NET games) from GitHub,
 and Ren'Py 8.5.3 (RAPT and SDK, for the Ren'Py runner) from renpy.org into `app/agvn-downloads/` (see
-`app/agvn-renpy.gradle`), and Godot's Android library 4.7.2 from Maven Central (for the Godot runner; its engine is
+`app/agvn-renpy.gradle`), Ren'Py 7.8.7 the same way (the runner for Ren'Py 6 and 7 games, Python 2.7; see
+`app/agvn-renpy7.gradle`), and Godot's Android library 4.7.2 from Maven Central (for the Godot runner; its engine is
 AGVN's own build, `app/agvn-godot/`, made by `scripts/agvn/godot/build-godot.sh`, see `app/agvn-godot.gradle`). In a
 fresh cloud checkout, run `scripts/agvn/prepare-native-deps.sh` first.
 
