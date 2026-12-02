@@ -163,15 +163,27 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - **Đi cùng app GPL 3 thế nào:** RTP là dữ liệu của game, nằm ở bộ nhớ chung của máy (`AGVN-Player/RTP`), không
     thuộc APK và không liên kết với mã của app.
 - **Kirikiroid2Yuri, engine KiriKiri cho Android** (quyết định của anh Sơn, 02/12/2026; mục B5 của
-  [`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md)). **Chưa dựng, chưa vào app**; mục này ghi quyết định trước khi làm.
+  [`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md)). **Đã dựng được từ mã nguồn (02/12/2026), chưa vào app**; trạng thái ở
+  [`kirikiri.md`](./kirikiri.md), nguồn và giấy phép từng thư viện ở `scripts/agvn/kirikiri/README.md` (nhánh
+  `agvn/p102-kirikiri`).
   - **Món gì:** `YuriSizuku/Kirikiroid2Yuri`, bản nối dài của `zeas2/Kirikiroid2`. Mã nguồn công khai trên GitHub.
   - **Giấy phép ghi trong kho:** engine theo giấy phép Kirikiri Z (kiểu BSD 3 điều khoản); phần phát phim lấy từ Kodi
     (GPL 2 hoặc mới hơn). Cả hai đi được cùng app GPL 3.
   - **Điểm đã cân nhắc:** README của bản Yuri ghi một số tính năng được thêm "bằng dịch ngược" bản APK Kirikiroid2
     gốc, vì tác giả gốc không công bố đủ mã plugin. Em đã nêu rủi ro này và hai cách tránh (dùng bản gốc, hoặc bỏ các
     phần đó). **Anh Sơn chọn dùng nguyên bản Yuri**, vì app không vì lợi nhuận và đây là đường nhanh nhất.
-  - **Vẫn phải bỏ khi dựng:** `unrar` và phần RAR của p7zip mà engine liên kết. Giấy phép unRAR không đi cùng mã GPL
-    trong một thư viện; đây là chuyện tương thích giấy phép, không thuộc phần anh đã quyết. FFmpeg dựng kiểu LGPL.
+  - **Đã bỏ khi dựng** (bản vá `scripts/agvn/kirikiri/patches`, kiểm lại sau mỗi lần dựng):
+    - `unrar`: giấy phép unRAR không đi cùng mã GPL trong một thư viện; đây là chuyện tương thích giấy phép, không
+      thuộc phần anh đã quyết. Tệp RAR do libarchive (BSD) đọc. p7zip dựng bản `7za`, vốn không có mã RAR.
+    - **Phần gửi tệp báo lỗi tới máy chủ bên ngoài** (`avgfun.net`) và bộ ghi crash breakpad: luật cứng 3.
+    - **Đường dẫn mở trang web bên ngoài** (`zeas2.github.io`): luật cứng 3.
+    - Phần mạng của FFmpeg. FFmpeg dựng kiểu LGPL (không `--enable-gpl`, không `--enable-nonfree`).
+  - **Tệp không dựng lại được ở đây**, lấy nguyên từ nguồn chính thức và ghim SHA-256 hoặc commit:
+    - assets của engine (ảnh, chữ, tệp bố cục menu, phông DroidSansFallback) lấy từ APK phát hành 1.3.9 của bản Yuri;
+      chỉ nhận tệp dữ liệu, không lấy mã hay thư viện nào trong APK đó;
+    - các thư viện `.a` mà dự án cocos2d-x dựng sẵn (zlib, libpng, libtiff, libwebp, FreeType, Chipmunk, Bullet).
+  - **Thư viện cũ:** FFmpeg 3.3 (2017) và các thư viện ảnh của cocos2d-x (2019) có lỗi bảo mật đã biết khi đọc tệp
+    cố tình làm hỏng. Engine chỉ đọc tệp của game người chơi tự thêm. Nên thay bằng bản mới sau khi engine chạy được.
   - **App không kèm khoá giải mã nào.** Engine chỉ đọc gói XP3 không khoá, hoặc gói có `xp3filter.tjs` do người chơi
     tự thêm.
   - **Nếu có yêu cầu gỡ:** engine là một thư viện và một cách chạy riêng; gỡ là bỏ thư viện và tắt cách chạy đó, game

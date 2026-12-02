@@ -36,7 +36,7 @@ phải tệp này.
   đó về bằng tên (`git fetch origin claude/determined-heisenberg-b3f8co`). Nếu buộc phải dùng nhánh khác thì báo anh,
   vì PC của anh phải đổi nhánh theo.
 - Mỗi việc lớn làm trên nhánh riêng `agvn/pNN-<tên>` rồi gộp vào nhánh phát hành bằng `--no-ff`. Nhánh kế tiếp là
-  `agvn/p102-…`.
+  `agvn/p103-…`.
 - Lệnh anh chạy để đăng bản thử (script dừng và nhắc nếu `thanh-phan-1` chưa có tệp Proton 11; cách đưa tệp lên
   ở `proton-11.md`, mục "Việc anh Sơn cần làm"):
 
@@ -70,7 +70,9 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
    lại: Ruby 1.9.3 hở thật ở fiber và ở luồng đang chờ, đã vá; đoạn mã đang chạy thì an toàn. Ruby 3.1 trong
    `libmkxp-z.so` đang phát hành không dính chỗ hở của fiber; chỗ luồng đang chờ thì chưa đo. Lời em viết trước đó
    ("kể cả Ruby 3.1 đang phát hành") nặng hơn sự thật. Có đo và dựng lại bản 3.1 hay không là do anh quyết.
-4. B5 và B7: anh đã quyết ngày 02/12/2026 ("thêm proton 11", "Bản Yuri nguyên vẹn"). B7 đã có mã; B5 đang làm.
+4. B5 và B7: anh đã quyết ngày 02/12/2026 ("thêm proton 11", "Bản Yuri nguyên vẹn"). B7 đã có mã. B5: engine dựng
+   được; trong mã bản Yuri có phần gửi tệp báo lỗi ra máy chủ ngoài và một đường dẫn web, em đã cắt theo luật cứng 3
+   và báo anh trong `kirikiri.md`. Anh cho biết: engine nằm trong APK (nặng thêm khoảng 14 MB) hay "tải khi cần".
 5. C1: lệnh `gh release create thanh-phan-1 …` trong `proton-11.md` đưa lên luôn hai tệp của C1; sau đó bật C1 được
    khi anh nói.
 6. Việc cũ hơn còn treo:
@@ -96,8 +98,11 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 
    EasyRPG tìm RTP ở `AGVN-Player/RTP/2000` và `AGVN-Player/RTP/2003`.
 4. **B8** (chơi thẳng từ tệp ZIP): chưa bắt đầu. EasyRPG Player tự đọc được game trong ZIP.
-5. **B5** (engine KiriKiri từ `YuriSizuku/Kirikiroid2Yuri`, dùng nguyên bản theo lời anh): xem mục B5 trong
-   `hoc-tu-app-khac.md` để biết đã tới đâu.
+5. **B5** (engine KiriKiri từ `YuriSizuku/Kirikiroid2Yuri`, dùng nguyên bản theo lời anh): làm tiếp trên nhánh
+   **`agvn/p102-kirikiri`** (chưa gộp vào nhánh phát hành). Đã xong: script dựng `scripts/agvn/kirikiri` (ra
+   `libkrkr2yuri.so`, khoảng 45 phút), bản vá cắt phần gửi dữ liệu, và `AgvnKrkr2Game`/`AgvnXp3Lock` (app tự kiểm game
+   có khoá không). Còn lại là phần app gọi engine; danh sách việc theo thứ tự ở `kirikiri.md`, mục "Việc còn lại".
+   Thư viện chưa commit vào `jniLibs`: dựng lại bằng script khi làm tới bước đó.
 
 ## Môi trường của tài khoản mới
 
@@ -113,6 +118,7 @@ Môi trường "AGVN" của tài khoản cũ không đi theo. Tài khoản mới
   | `www.renpy.org` | Ren'Py 8.5.3 và 7.8.7 (bản dựng app tải) |
   | `www.rpgmakerweb.com`, `assets.rpgmakerweb.com` | trang và bộ cài RTP (làm lại công thức, kiểm thử với bộ cài thật) |
   | `cache.ruby-lang.org` | mã nguồn Ruby 1.9.3 và 1.8.7 (B3) |
+  | `sourceforge.net` (và máy chủ tải của nó) | mã nguồn p7zip 16.02 (B5) |
   | `pixeldrain.com`, `drive.google.com`, `drive.usercontent.google.com` | tệp anh gửi (nhật ký, game mẫu) |
 
   Thiếu máy chủ nào thì xin anh thêm qua công cụ của môi trường, kèm lý do.
