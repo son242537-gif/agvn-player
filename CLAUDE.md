@@ -192,6 +192,8 @@ See [`docs/agvn/ROADMAP.md`](./docs/agvn/ROADMAP.md) for the full 10-phase plan,
 
 ## Further Reading
 
+- [`docs/agvn/ban-giao-phien-cloud.md`](./docs/agvn/ban-giao-phien-cloud.md) — hand-over notes of the last cloud
+  session (2026-12-02): branches, what waits on the maintainer, what comes next. Read it first when continuing.
 - [`docs/agvn/ROADMAP.md`](./docs/agvn/ROADMAP.md) — phase overview, dependencies, effort estimates
 - [`docs/agvn/phases/phase-02-*.md`](./docs/agvn/phases/) through phase-10 — detailed requirements, code references, success criteria, test checklists
 - [`docs/agvn/device-findings.md`](./docs/agvn/device-findings.md) — measured performance characteristics (Adreno 830, 960×544 resolution, thermal limits)

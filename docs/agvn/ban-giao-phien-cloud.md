@@ -1,0 +1,155 @@
+# Bàn giao cho phiên cloud kế tiếp (02/12/2026)
+
+Anh Sơn đổi tài khoản Claude. Phiên mới không có ký ức của phiên này: mọi thứ cần biết nằm ở đây và trong các tài
+liệu được dẫn. `CLAUDE.md` vẫn là luật. Tệp `handoff-pc.md` là bàn giao cũ (30/09/2026) cho phiên chạy trên PC, không
+phải tệp này.
+
+## Cách làm việc với anh Sơn
+
+- Anh Sơn là người bảo trì, không phải lập trình viên. Xưng "em", gọi "anh", viết tiếng Việt thường, ngắn, không
+  thuật ngữ khi không cần.
+- Anh phát hành trên PC Windows (`C:\AGVN\ap`) bằng `tools\agvn\dang-ban-cap-nhat.ps1`. Phiên cloud không ký và không
+  phát hành được.
+- Anh nói **"up"** nghĩa là chuẩn bị phát hành:
+  1. tăng `AGVN_VERSION_CODE` và `AGVN_VERSION_NAME` trong `gradle.properties`;
+  2. viết `docs/agvn/release/ghi-chu-phat-hanh-v<bản>.txt` cho người chơi (UTF-8, LF, dòng cuối là
+     "Góp ý và báo lỗi: gửi nhật ký qua agvn.io.");
+  3. chạy đủ kiểm thử Java, Python, Ruby;
+  4. commit "chore(release): prepare AGVN Player X (code N)", đẩy lên, rồi đưa anh khối lệnh PowerShell.
+- Script phát hành từ chối khi PC còn thiếu commit so với GitHub, khi mã phiên bản không lớn hơn bản đã đăng (tính cả
+  bản thử), và khi tag đã có. Nó chạy kiểm thử Java **trên Windows**.
+- Anh đã dặn: "làm chậm mà chắc", và "đừng đợi anh nữa lâu quá". Việc nào không cần anh quyết thì cứ làm tiếp.
+- Luật anh nhắc nhiều lần: lỗi của app thì sửa app, không sửa game cho vừa app.
+
+## Nhánh và phiên bản
+
+| Thứ | Ở đâu |
+|---|---|
+| Nhánh phát hành (PC của anh đang theo nhánh này) | `claude/determined-heisenberg-b3f8co`, đầu `26bae94c` |
+| Bản đã phát hành cho mọi máy | 0.1.117 (code 126), tag `v0.1.117` |
+| Bản thử đã chuẩn bị, **anh chưa đăng** | 0.1.118 (code 128) trên nhánh phát hành |
+| Tag `ban-thu` hiện tại | vẫn là bản cũ `d42720a4` |
+| Bản dự phòng để quay về | `agvn/backup-0.1.115` |
+| `agvn/main` | cũ (`425772ef`); chỉ anh gộp qua PR, phiên cloud không đẩy thẳng |
+
+- **Làm tiếp trên nhánh phát hành ở trên**, kể cả khi phiên mới được tạo với một nhánh `claude/...` khác: lấy nhánh
+  đó về bằng tên (`git fetch origin claude/determined-heisenberg-b3f8co`). Nếu buộc phải dùng nhánh khác thì báo anh,
+  vì PC của anh phải đổi nhánh theo.
+- Mỗi việc lớn làm trên nhánh riêng `agvn/pNN-<tên>` rồi gộp vào nhánh phát hành bằng `--no-ff`. Nhánh kế tiếp là
+  `agvn/p101-…`.
+- Lệnh anh chạy để đăng bản thử:
+
+  ```powershell
+  cd C:\AGVN\ap
+  git pull
+  powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -BanThu
+  ```
+
+## Trong bản thử 128 có gì (chưa thứ nào chạy trên máy thật)
+
+| Mục | Nhánh | Tài liệu và các bước thử máy |
+|---|---|---|
+| C4: tải RTP của RPG Maker XP, VX, VX Ace từ trang của hãng | `agvn/p98-rtp` | `tai-rtp-rpg-maker.md` |
+| B4: RPG Maker 2000/2003 bằng EasyRPG Player (`libeasyrpg.so`) | `agvn/p99-easyrpg` | `engine-rieng.md`, "Đợt 5" |
+| B1: Ren'Py 6/7 bằng Ren'Py 7.8.7 | `agvn/p97-renpy7` | `engine-rieng.md`, "Đợt 2" |
+| C1: tải Proton 10 và Wine Mono khi cần, **đang tắt** | `agvn/p96-thanh-phan-tai-khi-can` | `thanh-phan-tai-khi-can.md` |
+| Phần nền của B3 (chỉ script và tài liệu, không vào APK) | `agvn/p100-mkxpz-ruby-cu` | `scripts/agvn/mkxp-z/old-ruby/README.md` |
+
+Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md).
+
+## Đang chờ anh Sơn
+
+1. Đăng bản thử 128 và thử máy ba mục C4, B4, B1.
+2. Giấy phép RTP (`LICENSES.md`, mục "Gói RTP"): app lấy tệp ra khỏi bộ cài của hãng mà không chạy bộ cài. Em đọc đó
+   là giải nén, không phải dịch ngược; anh chưa nói đồng ý hay không.
+3. Bộ dọn rác của Ruby không đọc được thanh ghi trên Android, kể cả Ruby 3.1 trong `libmkxp-z.so` đang phát hành
+   (`scripts/agvn/mkxp-z/old-ruby/README.md`, mục "Phát hiện"). Có dựng lại bản 3.1 để sửa không là do anh quyết.
+4. B5 (KiriKiri bản địa): dùng bản `zeas2/Kirikiroid2`, bản `Kirikiroid2Yuri` (có phần "dịch ngược"), hay bỏ.
+5. B7 (Proton 11): bật GitHub Actions để dựng, hay tìm bản dựng công khai.
+6. C1: anh chạy một lệnh `gh release create thanh-phan-1 …` (ghi trong `thanh-phan-tai-khi-can.md`) rồi mới bật được.
+7. Việc cũ hơn còn treo:
+   - UploadTool ở `C:\Users\Admin\Desktop\UploadTool`: phiên cloud không với tới PC. Anh nén lại, bỏ khoá và mật khẩu,
+     đưa đường dẫn tải.
+   - Game mẫu cho B2, B6, B9.
+   - Nhật ký và `Game.ini` của game Wolf bị lag.
+   - Dựng trạm nhận nhật ký theo `tools/agvn/nhat-ky-worker/README.md`.
+
+## Việc kế tiếp của phiên cloud (theo thứ tự)
+
+1. **Nghe kết quả thử máy bản 128** nếu anh có, sửa trước.
+2. **B3 phần còn lại**, theo đúng danh sách "Còn phải làm trước khi vào app" trong
+   `scripts/agvn/mkxp-z/old-ruby/README.md`: bản vá dọn rác, Zlib, bảng mã, đưa bước dựng mkxp-z vào script, 20 script
+   nạp trước cho Ruby cũ, lời mời trong app. Ruby 3.1 vẫn là mặc định; Ruby cũ chỉ được mời khi game dừng vì lỗi script.
+3. **RTP 2000/2003** cho B4: bộ cài của hãng khác ba gói đã làm ở C4, nên phải viết cách giải nén riêng, và xét
+   giấy phép của từng gói trên `https://www.rpgmakerweb.com/run-time-package` trước khi làm. Hai tệp ở
+   `https://assets.rpgmakerweb.com/`, đo ngày 02/12/2026 (kiểm lại khi tải):
+   - `rpg2000_rtp_installer.exe` (bộ cài NSIS), 10 609 639 byte, SHA-256
+     `ec82b92da65ca6fdb2d3df25dfbcd7f2bb716e4fe63a079e8e5e396e91fa5e29`;
+   - `rpg2003_rtp_installer.zip` (zip chứa bộ cài), 13 268 108 byte, SHA-256
+     `ddd519b50a22a2a95beeb831d29f7d7d92ae6263f953491163b446b808b66863`.
+
+   EasyRPG tìm RTP ở `AGVN-Player/RTP/2000` và `AGVN-Player/RTP/2003`.
+4. **B8** (chơi thẳng từ tệp ZIP): chưa bắt đầu. EasyRPG Player tự đọc được game trong ZIP.
+5. B5 và B7 chỉ làm sau khi anh quyết.
+
+## Môi trường của tài khoản mới
+
+Môi trường "AGVN" của tài khoản cũ không đi theo. Tài khoản mới cần:
+
+- **Script cài đặt:** `scripts/agvn/cloud-setup.sh` (SDK, NDK 29.0.14206865 vào `/opt/android-sdk`), và biến
+  `ANDROID_HOME=/opt/android-sdk`.
+- **Máy chủ được phép** (ngoài các kho gói mặc định), mỗi cái chỉ cần khi làm việc tương ứng:
+
+  | Máy chủ | Dùng cho |
+  |---|---|
+  | `dl.google.com` | SDK và NDK của Android |
+  | `www.renpy.org` | Ren'Py 8.5.3 và 7.8.7 (bản dựng app tải) |
+  | `www.rpgmakerweb.com`, `assets.rpgmakerweb.com` | trang và bộ cài RTP (làm lại công thức, kiểm thử với bộ cài thật) |
+  | `cache.ruby-lang.org` | mã nguồn Ruby 1.9.3 và 1.8.7 (B3) |
+  | `pixeldrain.com`, `drive.google.com`, `drive.usercontent.google.com` | tệp anh gửi (nhật ký, game mẫu) |
+
+  Thiếu máy chủ nào thì xin anh thêm qua công cụ của môi trường, kèm lý do.
+- **Gói cài thêm bằng apt** khi cần: `innoextract p7zip-full` (công thức RTP), `qemu-user-static automake` (B3),
+  `ninja-build cmake pkgconf patch bison ruby` (dựng engine).
+- **Thư mục dựng không còn:** `build/agvn-easyrpg`, `build/agvn-mkxp-z`, `build/agvn-old-ruby` và mọi tệp tạm. Hai
+  thư viện engine đã commit sẵn, nên chỉ dựng lại khi đổi phiên bản hoặc bản vá (`build-easyrpg.sh` khoảng 15 phút,
+  `build-mkxp-z.sh` khoảng 40 phút, `build-old-ruby.sh` khoảng 4 phút mỗi bản). Đĩa của phiên chỉ có khoảng 10 GB
+  trống.
+- **Tệp của MTool, GVNVH, GameHub** mà anh từng gửi qua Pixeldrain đã mất theo phiên cũ. Cần xem lại thì xin anh
+  đường dẫn. Chỉ xem cách họ làm; không chép mã, script hay tệp chạy của họ (`LICENSES.md`).
+
+## Kiểm thử
+
+```bash
+export ANDROID_HOME=/opt/android-sdk
+./gradlew testReleaseUnitTest --no-daemon          # 869 bài, 13 bài tự bỏ qua, khoảng 10 phút
+(cd tools/agvn/tests && for t in test_*.py; do python3 $t; done)
+for t in scripts/agvn/mkxp-z/test-agvn-*.rb; do ruby $t; done
+node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js mất khoảng 60 giây
+```
+
+- `mergeReleaseNativeLibs` không chạy được trên máy cloud (thiếu phần CMake). Để kiểm đóng gói, dùng
+  `:app:mergeReleaseAssets` và `:app:mergeReleaseJniLibFolders`.
+- Kiểm thử với bộ cài RTP thật chỉ chạy khi đặt `AGVN_RTP_DOWNLOADS` (xem `tai-rtp-rpg-maker.md`).
+
+## Những điều đã vấp, đừng vấp lại
+
+- **Windows:** kiểm thử chạy trên PC của anh. Bài nào sửa tệp registry hoặc đổi tên đè lên tệp đang có phải bọc
+  `Assume.assumeTrue("rename-over needs a POSIX file system", File.separatorChar == '/')`. Bản 0.1.116 từng hỏng bước
+  dựng vì thiếu dòng này.
+- **`tools/agvn/dang-ban-cap-nhat.ps1`** là UTF-8 có BOM và CRLF: sửa bằng cách ghi byte, không dùng công cụ sửa văn bản.
+- **Tệp mới:** không quá 200 dòng, dòng không quá 120 ký tự (đếm ký tự, không đếm byte), đầu tệp Java là
+  `/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */`.
+- **Commit:** dạng conventional, không nhắc tới AI hay tên mô hình ở bất cứ đâu trong kho. Cuối thông điệp commit dùng
+  hai dòng ghi công mà **phiên mới** được cấp, không chép của phiên cũ.
+- **Không mở PR** khi anh chưa bảo. Không đổi tên tệp `AGVN-Player.apk`. Không tạo khoá ký.
+- **Bản chưa chạy trên máy thật** đi bản thử trước, không đi thẳng bản cho mọi máy.
+- **Game đang chạy tốt không bị đổi gì:** runner hay cách sửa mới chỉ áp cho game mới thêm, hoặc được mời khi lỗi của
+  nó hiện ra. `AgvnLightRecheck` cố ý không chuyển game 2000/2003 cũ sang EasyRPG.
+- **Tệp tải về** không bao giờ được chạy trên máy dựng. Đặt mỗi tệp trong thư mục riêng, đọc bằng `python3 -I`.
+- **Đã bị từ chối, đừng thử lại:** dò MediaFire và Buzzheavier bằng mã tệp bịa và tiêu đề giả trình duyệt; tải PowerShell.
+- **App không tải game** (quyết định 02/12/2026): tính năng tải từ Pixeldrain đã gỡ ở 0.1.117. Trình duyệt tải, app
+  mời giải nén tệp nén mới trong Download.
+- **`archive.ubuntu.com` trả 403** cho tên client mặc định của Python: script tải nguồn phải gửi `User-Agent` thường.
+- **Meson dựng chéo** thêm sysroot của NDK vào đường dẫn pkg-config, và nhớ đệm kết quả cũ: xem cách xử lý trong
+  `scripts/agvn/mkxp-z/old-ruby/README.md`.
