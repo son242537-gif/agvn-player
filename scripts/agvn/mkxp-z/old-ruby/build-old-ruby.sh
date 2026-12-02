@@ -2,10 +2,10 @@
 # AGVN Player - Ruby 1.9.3 or 1.8.7 as a static library for Android arm64, for an mkxp-z that runs RPG Maker XP/VX/VX
 # Ace scripts on the Ruby they were written for (scripts/agvn/mkxp-z/old-ruby/README.md). Usage:
 #   build-old-ruby.sh 1.9|1.8
-# Builds the Ruby for this computer first (its minimal interpreter drives the cross build), then for Android, then
-# runs the Android build itself under qemu: its version line, ruby-stress.rb and gc-registers-test.c. Output, for
-# mkxp-z's -Dmri_version=<version> -Druby_system=enabled: $WORK/ruby-<version>/{include,lib/libruby-static.a,
-# lib/pkgconfig}.
+# Builds the Ruby for this computer first (its minimal interpreter drives the cross build), then for Android with
+# zlib and the encodings inside (ext.sh), then runs the Android build itself under qemu: its version line,
+# ruby-stress.rb, ext-check.rb, test-old-preload.rb and gc-registers-test.c. Output, for mkxp-z's
+# -Dmri_version=<version> -Druby_system=enabled: $WORK/ruby-<version>/{include,lib/libruby-static.a,lib/pkgconfig}.
 # Linux x86_64 only. Copyright (c) 2026 agvn.io - MIT License.
 set -euo pipefail
 
@@ -61,35 +61,46 @@ CROSS=(--host=aarch64-linux-android --build=x86_64-pc-linux-gnu --disable-shared
     "STRIP=$TC/bin/llvm-strip" ac_cv_func_setpgrp_void=yes ac_cv_func_getpgrp_void=yes ac_cv_func_memcmp_working=yes
     rb_cv_binary_elf=yes)
 if [ "$V" = 1.9 ]; then
+    ANDROID_CFLAGS="-O2 -fPIC $LENIENT"
     MINI="$HOST/miniruby -I$SRC/lib -I. -r./aarch64-linux-android-fake"
     (cd "$AND" && "$SRC/configure" "${CROSS[@]}" "--with-baseruby=$HOST/miniruby" --disable-rubygems \
-        "--with-out-ext=$NO_EXT" \
-        "OBJDUMP=$TC/bin/llvm-objdump" "CFLAGS=-O2 -fPIC $LENIENT" > configure.log 2>&1 \
-        && make -j "$JOBS" "MINIRUBY=$MINI" "BASERUBY=$HOST/miniruby -I$SRC/lib" libruby-static.a main.o dmyext.o \
+        "--with-out-ext=$NO_EXT" "OBJDUMP=$TC/bin/llvm-objdump" "CFLAGS=$ANDROID_CFLAGS" > configure.log 2>&1 \
+        && make -j "$JOBS" "MINIRUBY=$MINI" "BASERUBY=$HOST/miniruby -I$SRC/lib" libruby-static.a main.o \
         > make.log 2>&1) || fail "Ruby 1.9 cho Android (xem $AND/make.log)"
 else
+    ANDROID_CFLAGS="-O1 -fPIC -fno-strict-aliasing -std=gnu89 $LENIENT"
+    MINI="$HOST/miniruby -I$SRC/lib"
     (cd "$AND" && "$SRC/configure" "${CROSS[@]}" --disable-pthread rb_cv_stack_grow_dir=-1 ac_cv_c_bigendian=no \
-        "CFLAGS=-O1 -fPIC -fno-strict-aliasing -std=gnu89 $LENIENT" > configure.log 2>&1 \
-        && make -j "$JOBS" "MINIRUBY=$HOST/miniruby -I$SRC/lib" libruby-static.a main.o dmyext.o > make.log 2>&1) \
+        "CFLAGS=$ANDROID_CFLAGS" > configure.log 2>&1 \
+        && make -j "$JOBS" "MINIRUBY=$MINI" libruby-static.a main.o > make.log 2>&1) \
         || fail "Ruby 1.8 cho Android (xem $AND/make.log)"
 fi
+# shellcheck source=/dev/null
+. "$HERE/ext.sh" # zlib, and for Ruby 1.9 the encodings, into libruby-static.a
 
-# --- 4. the Android build runs, under qemu: its own version, the stress script with the same answer, and the
-#        collector keeps what only a register refers to ----------------------------------------------------------------
-"$TC/bin/aarch64-linux-android$API-clang" -static -O1 -o "$AND/ruby-static" "$AND/main.o" "$AND/dmyext.o" \
-    "$AND/libruby-static.a" -ldl -lm || fail "không liên kết được bản chạy thử"
+# --- 4. the Android build runs, under qemu: its own version, the stress script with the same answer, what ext.sh
+#        built in, and the collector keeps what only a register refers to ----------------------------------------------
+"$TC/bin/aarch64-linux-android$API-clang" -static -O1 -o "$AND/ruby-static" "$AND/main.o" "$AND/libruby-static.a" \
+    -lz -ldl -lm || fail "không liên kết được bản chạy thử"
 version=$(qemu-aarch64-static "$AND/ruby-static" -v)
 grep -q 'aarch64-linux-android' <<< "$version" || fail "bản Android không chạy dưới qemu: $version"
 want=$("$HOST/miniruby" "$HERE/ruby-stress.rb" | sed 's/ on .*//')
 got=$(qemu-aarch64-static "$AND/ruby-static" "$HERE/ruby-stress.rb" | sed 's/ on .*//')
 [ -n "$want" ] && [ "$got" = "$want" ] || fail "ruby-stress.rb trên bản Android: '$got', trên máy này: '$want'"
 log "$version: ruby-stress.rb qua ($got)"
+qemu-aarch64-static "$AND/ruby-static" "$HERE/ext-check.rb" > "$AND/ext-check.log" 2>&1 \
+    || fail "zlib hoặc bảng mã dựng sẵn không chạy đúng (xem $AND/ext-check.log)"
+log "$(tail -n 1 "$AND/ext-check.log")"
+# the scripts mkxp-z loads before a game on this Ruby (app/src/main/assets/agvn/mkxp-z/old)
+qemu-aarch64-static "$AND/ruby-static" "$HERE/test-old-preload.rb" > "$AND/test-old-preload.log" 2>&1 \
+    || fail "script nạp trước cho Ruby cũ không chạy đúng (xem $AND/test-old-preload.log)"
+log "$(tail -n 1 "$AND/test-old-preload.log")"
 "$TC/bin/aarch64-linux-android$API-clang" -static -O2 -o "$AND/registers-probe" "$HERE/registers-probe.c"
 qemu-aarch64-static "$AND/registers-probe" | sed "s/^/[AGVN ruby $V] /"
 if [ "$V" = 1.9 ]; then TEST_FLAGS=("-I$SRC/include" "-I$AND/.ext/include/aarch64-linux-android")
 else TEST_FLAGS=(-DAGVN_RUBY_18 "-I$SRC" "-I$AND"); fi
 "$TC/bin/aarch64-linux-android$API-clang" -static -O2 -Wno-compound-token-split-by-macro "${TEST_FLAGS[@]}" \
-    -o "$AND/gc-registers-test" "$HERE/gc-registers-test.c" "$AND/dmyext.o" "$AND/libruby-static.a" -ldl -lm \
+    -o "$AND/gc-registers-test" "$HERE/gc-registers-test.c" "$AND/libruby-static.a" -lz -ldl -lm \
     || fail "không dựng được gc-registers-test"
 qemu-aarch64-static "$AND/gc-registers-test" > "$AND/gc-registers-test.log" 2>&1 \
     || fail "bộ dọn rác bỏ sót vật chỉ còn trong thanh ghi (xem $AND/gc-registers-test.log)"
@@ -114,4 +125,5 @@ Version: $FULL
 Cflags: $CFLAGS_PC
 Libs: -L\${prefix}/lib -lruby-static -ldl -lm
 PC
+# no -lz above: the zlib that Ruby's Zlib calls is the one mkxp-z builds for itself and links in whole
 log "xong: $OUT"

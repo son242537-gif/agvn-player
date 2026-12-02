@@ -1,0 +1,111 @@
+AGVN Player: mkxp-z starts Ruby 1.8.7 and 1.9.3 the way a phone needs (scripts/agvn/mkxp-z/old-ruby/README.md).
+Applied after 0001-binding-ruby-1.8-1.9.patch; nothing changes for Ruby 3.1.
+
+mkxp-z does not run ruby_options for an old Ruby, so nothing loaded the extensions built into the library (Init_ext:
+zlib, and for 1.9 the encodings), Ruby 1.9 took the text of files for US-ASCII, and the strings mkxp-z itself makes
+were binary. The collector's stack began below mriBindingExecute (RUBY_INIT_STACK). Scripts run on a thread with a
+16 MB stack instead of 1 MB, and Ruby 1.8 is told that size.
+
+--- a/binding/binding-mri.cpp
++++ b/binding/binding-mri.cpp
+@@ -60,6 +60,15 @@
+ #include <string>
+ #include <zlib.h>
+ 
++#if RAPI_MAJOR < 2
++// AGVN Player: the old Rubies are built with zlib, and for 1.9 the encodings, inside (scripts/agvn/mkxp-z/old-ruby)
++#include <pthread.h>
++extern "C" {
++void Init_ext(void);
++void ruby_set_stack_size(size_t);
++}
++#endif
++
+ #include <SDL_cpuinfo.h>
+ #include <SDL_filesystem.h>
+ #include <SDL_loadso.h>
+@@ -1251,8 +1260,32 @@
+     rb_enc_set_default_internal(rb_enc_from_encoding(rb_utf8_encoding()));
+     rb_enc_set_default_external(rb_enc_from_encoding(rb_utf8_encoding()));
+ #else
++    // AGVN Player: without this the collector starts scanning below this function, and misses what it holds
++    RUBY_INIT_STACK;
+     ruby_init();
++    // ruby_options is not run here, so what it would do is done by hand: the built-in extensions, ...
++    Init_ext();
++#if RAPI_FULL >= 190
++    // ... and UTF-8 as the encoding of text read from files. No default_internal, unlike Ruby 3 above: with one,
++    // Ruby 1.9 converts what a script writes to a file, and a string of bytes with one over 127 raises there
++    rb_enc_set_default_external(rb_enc_from_encoding(rb_utf8_encoding()));
++#else
+     rb_eval_string("$KCODE='U'");
++#ifdef __ANDROID__
++    {
++        // Ruby 1.8 takes its depth limit from the process' stack limit, but scripts run on a thread with its own
++        // stack (src/main.cpp): with the real size, endless recursion ends in SystemStackError and not in a crash
++        pthread_attr_t attr;
++        size_t stackSize = 0;
++        if (pthread_getattr_np(pthread_self(), &attr) == 0) {
++            pthread_attr_getstacksize(&attr, &stackSize);
++            pthread_attr_destroy(&attr);
++        }
++        if (stackSize >= 8 * 1024 * 1024)
++            ruby_set_stack_size(stackSize - 4 * 1024 * 1024);
++    }
++#endif
++#endif
+ #ifdef __WIN32__
+     if (!conf.winConsole) {
+         VALUE iostr = rb_str_new2("NUL");
+--- a/binding/binding-util.h
++++ b/binding/binding-util.h
+@@ -185,9 +185,22 @@
+ #endif
+ 
+ #if RAPI_FULL < 220
++#if RAPI_FULL >= 190
++// AGVN Player: on Ruby 1.9 a string has an encoding, and rb_str_new makes a binary one (ASCII-8BIT); joined with a
++// game's UTF-8 text that raises Encoding::CompatibilityError
++#include <ruby/encoding.h>
++#include <string.h>
++static inline VALUE rb_utf8_str_new(const char *ptr, long len) {
++    return rb_enc_str_new(ptr, len, rb_utf8_encoding());
++}
++static inline VALUE rb_utf8_str_new_cstr(const char *ptr) {
++    return rb_utf8_str_new(ptr, (long)strlen(ptr));
++}
++#else
+ #define rb_utf8_str_new_cstr rb_str_new2
+ #define rb_utf8_str_new rb_str_new
+ #endif
++#endif
+ 
+ // end
+ 
+--- a/binding/meson.build
++++ b/binding/meson.build
+@@ -1,4 +1,7 @@
+ ver = get_option('mri_version')
++if ver.version_compare('<2.0')
++    global_args += '-DAGVN_OLD_RUBY' # AGVN Player: src/main.cpp gives the script thread a deeper stack
++endif
+ if ver.version_compare('<=1.8')
+     global_args += '-DMKXPZ_LEGACY_RUBY'
+ elif ver.version_compare('>=3.0') and compilers['cpp'].get_id() == 'clang'
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -707,7 +707,14 @@
+ #endif
+ 
+     /* Start RGSS thread */
++#ifdef AGVN_OLD_RUBY
++    // AGVN Player: Ruby 1.8 keeps every call of a script on the C stack (Ruby 1.9 every block), and on 64-bit ARM each
++    // takes about twice what it took on the 32-bit Windows the games were written on. The default 1 MB would end a
++    // deep recursion that the game's own engine ran fine.
++    SDL_Thread *rgssThread = SDL_CreateThreadWithStackSize(rgssThreadFun, "rgss", 16 * 1024 * 1024, &rtData);
++#else
+     SDL_Thread *rgssThread = SDL_CreateThread(rgssThreadFun, "rgss", &rtData);
++#endif
+ 
+     /* Start event processing */
+     eventThread.process(rtData);

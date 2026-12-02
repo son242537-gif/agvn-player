@@ -25,6 +25,8 @@ total = 0
   data = Marshal.load(Marshal.dump(keep[0, 200]))
   raise "marshal" unless data[199][0] == "k200"
 end
-threads = (1..4).map { |t| Thread.new { s = 0; 2000.times { |i| s += [i, t].inspect.size; Thread.pass if i % 50 == 0 }; s } }
+threads = (1..4).map do |t|
+  Thread.new { s = 0; 2000.times { |i| s += [i, t].inspect.size; Thread.pass if i % 50 == 0 }; s }
+end
 total += threads.inject(0) { |a, t| a + t.value }
 puts "stress ok #{total} on #{RUBY_VERSION} #{RUBY_PLATFORM}"
