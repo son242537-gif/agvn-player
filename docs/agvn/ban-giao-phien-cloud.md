@@ -27,7 +27,7 @@ phải tệp này.
 |---|---|
 | Nhánh phát hành (PC của anh đang theo nhánh này) | `claude/determined-heisenberg-b3f8co` |
 | Bản đã phát hành cho mọi máy | 0.1.117 (code 126), tag `v0.1.117` |
-| Bản thử đã chuẩn bị, **anh chưa đăng** | 0.1.118 (code 129) trên nhánh phát hành |
+| Bản thử đã chuẩn bị, **anh chưa đăng** | 0.1.118 (code 130) trên nhánh phát hành |
 | Tag `ban-thu` hiện tại | vẫn là bản cũ `d42720a4` |
 | Bản dự phòng để quay về | `agvn/backup-0.1.115` |
 | `agvn/main` | cũ (`425772ef`); chỉ anh gộp qua PR, phiên cloud không đẩy thẳng |
@@ -36,8 +36,9 @@ phải tệp này.
   đó về bằng tên (`git fetch origin claude/determined-heisenberg-b3f8co`). Nếu buộc phải dùng nhánh khác thì báo anh,
   vì PC của anh phải đổi nhánh theo.
 - Mỗi việc lớn làm trên nhánh riêng `agvn/pNN-<tên>` rồi gộp vào nhánh phát hành bằng `--no-ff`. Nhánh kế tiếp là
-  `agvn/p101-…`.
-- Lệnh anh chạy để đăng bản thử:
+  `agvn/p102-…`.
+- Lệnh anh chạy để đăng bản thử (script dừng và nhắc nếu `thanh-phan-1` chưa có tệp Proton 11; cách đưa tệp lên
+  ở `proton-11.md`, mục "Việc anh Sơn cần làm"):
 
   ```powershell
   cd C:\AGVN\ap
@@ -45,7 +46,7 @@ phải tệp này.
   powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -BanThu
   ```
 
-## Trong bản thử 129 có gì (chưa thứ nào chạy trên máy thật)
+## Trong bản thử 130 có gì (chưa thứ nào chạy trên máy thật)
 
 | Mục | Nhánh | Tài liệu và các bước thử máy |
 |---|---|---|
@@ -54,32 +55,34 @@ phải tệp này.
 | B1: Ren'Py 6/7 bằng Ren'Py 7.8.7 | `agvn/p97-renpy7` | `engine-rieng.md`, "Đợt 2" |
 | C1: tải Proton 10 và Wine Mono khi cần, **đang tắt** | `agvn/p96-thanh-phan-tai-khi-can` | `thanh-phan-tai-khi-can.md` |
 | B3: Ruby đời cũ (1.8.7, 1.9.3) cho game RPG Maker dừng vì lỗi script | `agvn/p100-mkxpz-ruby-cu` | `engine-rieng.md`, "Đợt 6" |
+| B7: Proton 11, bản Wine thứ ba, luôn tải khi cần (không nằm trong APK) | `agvn/p101-proton-11` | `proton-11.md` |
 
 Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md).
 
 ## Đang chờ anh Sơn
 
-1. Đăng bản thử 129 và thử máy bốn mục C4, B4, B1, B3. APK nặng hơn bản 0.1.117 khoảng 13 MB vì hai thư viện của
-   B3; nếu anh muốn nhẹ lại, hai thư viện đó chuyển được sang "tải khi cần" (C1).
+1. Đưa gói Proton 11 lên `thanh-phan-1` (hai lệnh trong `proton-11.md`), rồi đăng bản thử 130 và thử máy năm mục
+   C4, B4, B1, B3, B7. APK nặng hơn bản 0.1.117 khoảng 13 MB vì hai thư viện của B3; nếu anh muốn nhẹ lại, hai
+   thư viện đó chuyển được sang "tải khi cần" (C1). Proton 11 không làm APK nặng thêm.
 2. Giấy phép RTP (`LICENSES.md`, mục "Gói RTP"): app lấy tệp ra khỏi bộ cài của hãng mà không chạy bộ cài. Em đọc đó
    là giải nén, không phải dịch ngược; anh chưa nói đồng ý hay không.
 3. Bộ dọn rác của Ruby và thanh ghi trên Android (`scripts/agvn/mkxp-z/old-ruby/README.md`, mục "Bộ dọn rác"). Đã đo
    lại: Ruby 1.9.3 hở thật ở fiber và ở luồng đang chờ, đã vá; đoạn mã đang chạy thì an toàn. Ruby 3.1 trong
    `libmkxp-z.so` đang phát hành không dính chỗ hở của fiber; chỗ luồng đang chờ thì chưa đo. Lời em viết trước đó
    ("kể cả Ruby 3.1 đang phát hành") nặng hơn sự thật. Có đo và dựng lại bản 3.1 hay không là do anh quyết.
-4. B5 (KiriKiri bản địa): dùng bản `zeas2/Kirikiroid2`, bản `Kirikiroid2Yuri` (có phần "dịch ngược"), hay bỏ.
-5. B7 (Proton 11): bật GitHub Actions để dựng, hay tìm bản dựng công khai.
-6. C1: anh chạy một lệnh `gh release create thanh-phan-1 …` (ghi trong `thanh-phan-tai-khi-can.md`) rồi mới bật được.
-7. Việc cũ hơn còn treo:
+4. B5 và B7: anh đã quyết ngày 02/12/2026 ("thêm proton 11", "Bản Yuri nguyên vẹn"). B7 đã có mã; B5 đang làm.
+5. C1: lệnh `gh release create thanh-phan-1 …` trong `proton-11.md` đưa lên luôn hai tệp của C1; sau đó bật C1 được
+   khi anh nói.
+6. Việc cũ hơn còn treo:
    - UploadTool ở `C:\Users\Admin\Desktop\UploadTool`: phiên cloud không với tới PC. Anh nén lại, bỏ khoá và mật khẩu,
      đưa đường dẫn tải.
-   - Game mẫu cho B2, B6, B9.
+   - Game mẫu cho B2, B6, B9; game KiriKiri hoặc Wolf lỗi phim hay mất nhạc (thử B7); vài game KiriKiri (thử B5).
    - Nhật ký và `Game.ini` của game Wolf bị lag.
    - Dựng trạm nhận nhật ký theo `tools/agvn/nhat-ky-worker/README.md`.
 
 ## Việc kế tiếp của phiên cloud (theo thứ tự)
 
-1. **Nghe kết quả thử máy bản 129** nếu anh có, sửa trước.
+1. **Nghe kết quả thử máy bản 130** nếu anh có, sửa trước.
 2. **B3 đã xong phần mã** (02/12/2026). Còn lại sau khi thử máy: các script nạp trước chưa có cho Ruby cũ (tìm tệp
    sai bảng mã, DLL của game trong `rescue`), và đo chỗ hở của bộ dọn rác trên Ruby 3.1.3 nếu anh muốn
    (`scripts/agvn/mkxp-z/old-ruby/README.md`).
@@ -93,7 +96,8 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 
    EasyRPG tìm RTP ở `AGVN-Player/RTP/2000` và `AGVN-Player/RTP/2003`.
 4. **B8** (chơi thẳng từ tệp ZIP): chưa bắt đầu. EasyRPG Player tự đọc được game trong ZIP.
-5. B5 và B7 chỉ làm sau khi anh quyết.
+5. **B5** (engine KiriKiri từ `YuriSizuku/Kirikiroid2Yuri`, dùng nguyên bản theo lời anh): xem mục B5 trong
+   `hoc-tu-app-khac.md` để biết đã tới đâu.
 
 ## Môi trường của tài khoản mới
 
