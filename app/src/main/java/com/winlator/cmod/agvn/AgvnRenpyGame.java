@@ -4,6 +4,7 @@ package com.winlator.cmod.agvn;
 import android.app.Activity;
 import android.content.Intent;
 
+import com.winlator.cmod.SettingsFragment;
 import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
@@ -122,9 +123,9 @@ public final class AgvnRenpyGame {
      * so with game/saves made beforehand the saves stay in the game folder, where a PC and "Chạy bằng Windows" keep
      * them too. PUBLIC also gets log.txt and traceback.txt.
      */
-    static Map<String, String> environment(File engine, File gameDir, File publicDir, String apk, File quitFile) {
+    static Map<String, String> environment(File engine, File gameDir, File publicDir, String apk, File quitFile,
+            boolean py2) { // py2: a Ren'Py 6/7 game on trial on Ren'Py 8, its saves in the app's folder (AgvnRenpyPy2)
         Map<String, String> env = new LinkedHashMap<>();
-        boolean py2 = pythonOf(gameDir) == 2; // on trial: its saves in the app's folder (AgvnRenpyPy2)
         env.put("ANDROID_PRIVATE", engine.getPath());
         env.put("ANDROID_PUBLIC", publicDir.getPath());
         env.put("ANDROID_OLD_PUBLIC", py2 ? publicDir.getPath() : gameDir.getPath());
@@ -147,7 +148,11 @@ public final class AgvnRenpyGame {
         if (!canRun(gameDir) && !AgvnRenpyPy2.canTry(gameDir)) return false;
         AgvnMemorySaver.applyRenpyLight(activity, gameDir, extras.get(AgvnQuality.EXTRA_QUALITY),
                 "1".equals(extras.get(AgvnMemorySaver.EXTRA_RAM_SHORT)));
-        Intent intent = new Intent(activity, AgvnRenpyActivity.class);
+        // a Ren'Py 6/7 game runs on Ren'Py 7 itself, unless its trial on Ren'Py 8 has saves Ren'Py 7 cannot read
+        File trialSaves = AgvnRenpyPy2.savesDir(publicDir(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), gameDir));
+        boolean seven = AgvnRenpy7.wanted(AgvnRenpyFiles.bundled(activity, 7), pythonOf(gameDir),
+                AgvnRenpy7.hasFiles(trialSaves));
+        Intent intent = new Intent(activity, seven ? AgvnRenpy7Activity.class : AgvnRenpyActivity.class);
         if (from.getExtras() != null) intent.putExtras(from.getExtras());
         intent.putExtra(AgvnRenpyActivity.EXTRA_GAME_DIR, gameDir.getPath());
         activity.startActivity(intent);

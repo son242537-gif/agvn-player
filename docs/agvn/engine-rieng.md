@@ -164,6 +164,44 @@ Anh Sơn quyết định ngày 02/10/2026:
 - **Thử máy:** 3 game Ren'Py 6 hoặc 7.
 - **Trong lúc chờ (bản 0.1.87):** game Ren'Py 6/7 chạy thử được trên chính Ren'Py 8.5.3 của app, không thêm gì vào
   APK. Xem "Ren'Py 7 chạy thử trên Ren'Py 8" ở cuối tệp. Đợt 2 vẫn cần cho game mà cách thử này không chạy được.
+- **Đã làm ngày 02/12/2026** (nhánh `agvn/p97-renpy7`, chưa thử máy): chọn hướng thứ hai, giữ Ren'Py 8.5.3.
+  - **Đã so hai bản:** mã Java của RAPT 7.8.7 và 8.5.3 giống nhau, trừ một hàm mở trình soạn thảo có thêm ở 8.5.3 và
+    một dòng ghi nhật ký. Các lớp SDL giống từng byte. `librenpython.so` của 7.8.7 (Python 2.7.18) có đúng 43 hàm JNI
+    như của 8.5.3, và cần cùng các thư viện hệ thống. Nên không phải sao chép RAPT dưới tên gói khác như GVNVH.
+  - **Bản dựng** (`app/agvn-renpy7.gradle`): tải RAPT và SDK 7.8.7 từ renpy.org, kiểm theo `pins.txt`
+    (`renpy7_rapt_sha256`, `renpy7_sdk_sha256`), rồi làm ra:
+    - `librenpython7.so`: tệp `librenpython.so` của RAPT 7.8.7, chỉ đổi tên tệp (25 MB);
+    - `renpy7.zip`: `main.py` và `agvn7.py` của app, `agvn_mobile.py` (dùng chung với Ren'Py 8), `renpy.py`, `renpy/`
+      (bản `.pyo` và `common/`) và `lib/python2.7/`: 1044 tệp, 13 MB;
+    - `renpy7-license.txt`, hiện ở màn giấy phép.
+    APK lớn thêm khoảng 16 MB.
+  - **Trong app:** `AgvnRenpy7Activity` (lớp con của `AgvnRenpyActivity`) chạy trong tiến trình riêng `:renpy7`, nạp
+    `librenpython7.so` và engine ở `files/renpy7`. Bộ phím, menu, HUD, nhật ký, "Thoát game", "Toàn màn hình" dùng
+    chung mã với Ren'Py 8.
+  - **Game nào chạy bằng Ren'Py 7** (`AgvnRenpy7.wanted`): game Python 2 mà runner là "Chạy nhẹ" (người chơi chọn
+    trong "Tự sửa lỗi", hoặc hồ sơ ghi `"runner": "renpy"`), như điều kiện của cách chạy thử trước đây. Game Ren'Py 6/7
+    mặc định vẫn chạy bằng Windows.
+    - Game **đã chơi bằng cách chạy thử trên Ren'Py 8 và có save ở đó** thì giữ nguyên cách chạy thử: save đó do
+      Ren'Py 8 ghi, Ren'Py 7 không đọc được.
+    - Trên Ren'Py 7 thật, save nằm trong `game/saves` của game, bản Windows đọc được và ngược lại.
+  - **Tệp khởi động** (`app/src/main/renpy7/`): viết bằng phần chung của Python 2.7 và Python 3, để test chạy được trên
+    máy dựng (`tools/agvn/tests/test_renpy7_start.py`, kèm phép soát không có cú pháp chỉ Python 3 mới có). Chờ app trở
+    lại trước màn hình và xả đệm ảnh khi RAM thấp: dùng lại `agvn_mobile.py`, vì Ren'Py 7.8.7 có đúng hai chỗ đó.
+    `.rpyc` của game Ren'Py 6.99–7.x được dùng luôn, vì 7.8.7 tính mã băm theo cách cũ.
+  - **Điều chưa biết, phải thử máy:**
+    - Thư viện 7.8.7 dựng bằng NDK r25c, căn trang 4 KB. Máy Android chạy trang 16 KB có thể không nạp được.
+    - Hai thư viện Ren'Py nằm trong hai tiến trình riêng; em chưa chạy được trên máy nào.
+  - **Thử máy:**
+    1. Một game Ren'Py 6 hoặc 7 (thư mục `lib` có `py2-…`, `windows-i686`…), đặt chạy bằng "Chạy nhẹ" như cách chạy
+       thử trước đây (lựa chọn trong "Tự sửa lỗi", hoặc hồ sơ ghi `"runner": "renpy"`). Game vào màn tiêu đề. `AGVN-Player/renpy/<tên game>/log.txt` ghi `Ren'Py 7.8.7` và `Python 2.7.18`.
+    2. Lưu game, thoát bằng menu ☰ → "Thoát game". Tệp save nằm trong `game/saves` của game. Mở lại: nạp được save.
+    3. Chép thư mục game sang PC (hoặc "Chạy bằng Windows"): bản Windows nạp được save đó.
+    4. Một game Ren'Py 7 trước đây đã chạy thử trên Ren'Py 8 và có save: vẫn mở như cũ, save còn, `log.txt` ghi
+       `Ren'Py 8.5.3`.
+    5. Trong lúc game nạp, chuyển sang app khác 20 giây rồi quay lại: game vẫn vào.
+    6. Bật "Toàn màn hình cho mọi game": hình phủ kín màn. Bộ phím ảo và phím Back mở menu như game Ren'Py 8.
+    7. Một game Ren'Py 8: mở như cũ.
+    8. Màn "Giấy phép mã nguồn mở": cuối trang có thêm "Ren'Py 7.8.7 (Python 2.7)".
 
 ## Đợt 3: RPG Maker XP/VX/VX Ace (mkxp-z)
 

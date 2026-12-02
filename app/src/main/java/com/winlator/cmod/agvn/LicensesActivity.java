@@ -40,6 +40,9 @@ public class LicensesActivity extends AppCompatActivity {
         String html = page();
         String gpl = FileUtils.readString(this, "agvn/gpl-3.0.txt");
         String renpy = FileUtils.readString(this, "agvn/renpy-license.txt");
+        // Ren'Py 7.8.7 (librenpython7.so, for Ren'Py 6 and 7 games): its own LICENSE.txt, under its name
+        String renpy7 = FileUtils.readString(this, "agvn/renpy7-license.txt");
+        if (renpy != null && renpy7 != null && !renpy7.isEmpty()) renpy += "\n\nRen'Py 7.8.7 (Python 2.7)\n\n" + renpy7;
         String mkxpz = FileUtils.readString(this, "agvn/mkxp-z-license.txt");
         String godot = FileUtils.readString(this, "agvn/godot-license.txt");
         String sevenZip = FileUtils.readString(this, "agvn/7zip-license.txt");

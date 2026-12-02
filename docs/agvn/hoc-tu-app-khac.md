@@ -142,7 +142,9 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
 | B8 | Chơi thẳng từ tệp ZIP | Của mình | Đỡ tốn chỗ, đỡ bước giải nén |
 | B9 | Giả lập Steam cho game Ren'Py | Của mình | Game gọi Steam API khỏi lỗi |
 
-- **B1:** `engine-rieng.md` đã có "Đợt 2: Ren'Py 7". GVNVH giải bài trùng tên lớp Java bằng một bản sao RAPT dưới tên
+- **B1:** mã xong 02/12/2026 trên nhánh `agvn/p97-renpy7`, chưa thử máy: Ren'Py 7.8.7 (Python 2.7) chạy trong tiến
+  trình riêng, dùng chung phần Java với Ren'Py 8.5.3. Chi tiết và các bước thử máy ở `engine-rieng.md`, "Đợt 2".
+  Ghi chú cũ: `engine-rieng.md` đã có "Đợt 2: Ren'Py 7". GVNVH giải bài trùng tên lớp Java bằng một bản sao RAPT dưới tên
   gói khác, chạy trong tiến trình riêng. Tốn khoảng 30 MB.
 - **B2:** có thể chữa lỗi Summer Time Saga (`No module named 'saga'`) nếu gói đó là `.pyc` của Python 3.9. Mới là
   suy đoán; phải xem thư mục `game` của game trước.
@@ -180,7 +182,7 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 | 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A2 và A4 xong, chưa thử máy |
 | 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Xong 01/12/2026, chưa thử máy |
 | 3 | Tệp nén mới trong Download (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C2, C1, C4 chưa làm |
-| 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | Chưa làm |
+| 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | B1 có mã (nhánh `agvn/p97-renpy7`), chờ thử máy; còn lại chưa làm |
 
 Ba mục nhóm C chưa làm được ngay dù luật đã cho:
 

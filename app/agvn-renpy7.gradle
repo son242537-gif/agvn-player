@@ -1,0 +1,141 @@
+// Copyright (c) 2026 agvn.io — MIT License (see LICENSE).
+//
+// AGVN: Ren'Py 7 runner, a second Ren'Py beside agvn-renpy.gradle's Ren'Py 8 ("Chạy nhẹ" for Ren'Py 6 and 7 games,
+// which are written in Python 2; docs/agvn/engine-rieng.md, "Đợt 2"). Fetches Ren'Py 7.8.7's own Android build (RAPT)
+// and SDK from renpy.org, checked against scripts/agvn/pins.txt, and makes from them in build/generated/agvn/renpy7:
+//   jniLibs/arm64-v8a/librenpython7.so  Python 2.7, Ren'Py's C modules and SDL2, built by Ren'Py; its
+//                                       librenpython.so under another file name, as the APK holds one file per name
+//   assets/agvn/renpy7.zip              the engine the app unpacks on the first Ren'Py 6/7 game: main.py and agvn7.py
+//                                       (src/main/renpy7), agvn_mobile.py (shared with Ren'Py 8), renpy.py, renpy/
+//                                       (compiled modules and common/) and lib/python2.7/
+//   assets/agvn/renpy7.txt              the version of that zip, so the app unpacks it again only when it changes
+//   assets/agvn/renpy7-license.txt      Ren'Py 7.8.7's license and the list of libraries in the library
+// No Java comes from here: Ren'Py 7.8.7's SDL2 and pyjnius classes are the ones Ren'Py 8.5.3 has (the files are the
+// same but for a logging line), and its library has the same 43 native methods; each Ren'Py runs in its own process.
+// Nothing downloaded is run on the build machine: files are only copied out of the two archives.
+// Applied from build.gradle, which provides agvnPinnedAsset.
+
+import java.security.MessageDigest
+import java.util.zip.CRC32
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+
+interface AgvnRenpy7Archives {
+    @javax.inject.Inject
+    ArchiveOperations getArchives()
+}
+
+def renpy7Version = "7.8.7"
+// Bump when the rules below change what goes into the outputs.
+def renpy7Rules = "1"
+def renpy7Pinned = project.ext.agvnPinnedAsset
+def renpy7Archives = project.objects.newInstance(AgvnRenpy7Archives).archives
+def renpy7Downloads = new File(projectDir, "agvn-downloads")
+def renpy7Rapt = new File(renpy7Downloads, "renpy-${renpy7Version}-rapt.zip")
+def renpy7Sdk = new File(renpy7Downloads, "renpy-${renpy7Version}-sdk.tar.bz2")
+// The start files, by their name in the engine
+def renpy7Start = ["main.py"       : new File(projectDir, "src/main/renpy7/main.py"),
+                   "agvn7.py"      : new File(projectDir, "src/main/renpy7/agvn7.py"),
+                   "agvn_mobile.py": new File(projectDir, "src/main/renpy/agvn_mobile.py")]
+def renpy7Out = layout.buildDirectory.dir("generated/agvn/renpy7").get().asFile
+def renpy7Pins = new Properties()
+rootProject.file("scripts/agvn/pins.txt").withInputStream { renpy7Pins.load(it) }
+
+def renpy7Sha256 = { byte[] data ->
+    MessageDigest.getInstance("SHA-256").digest(data).collect { String.format("%02x", ((int) it) & 0xff) }.join()
+}
+
+// Python 2 keeps a compiled module beside its source: renpy/display/core.pyo. Sources and the rest of renpy/ are
+// left out, as in Ren'Py's own Android build; common/ is kept whole except the .rpy scripts, which are compiled.
+def renpy7EnginePath = { String path ->
+    if (path == "renpy.py" || path.startsWith("lib/python2.7/")) return path
+    if (path.startsWith("renpy/common/")) return path.endsWith(".rpy") ? null : path
+    return path.startsWith("renpy/") && path.endsWith(".pyo") ? path : null
+}
+
+tasks.register("downloadRenpy7") {
+    doLast {
+        [renpy7Rapt, renpy7Sdk].each { File archive ->
+            String pin = archive == renpy7Rapt ? "renpy7_rapt_sha256" : "renpy7_sdk_sha256"
+            renpy7Pinned(archive, pin) { File target ->
+                target.parentFile.mkdirs()
+                new URL("https://www.renpy.org/dl/${renpy7Version}/${target.name}").withInputStream { input ->
+                    target.withOutputStream { output -> output << input }
+                }
+            }
+        }
+    }
+}
+
+tasks.register("prepareRenpy7") {
+    dependsOn "downloadRenpy7"
+    doLast {
+        String stamp = "renpy=${renpy7Version} rules=${renpy7Rules} rapt=${renpy7Pins.getProperty("renpy7_rapt_sha256")} " +
+                "sdk=${renpy7Pins.getProperty("renpy7_sdk_sha256")} " +
+                renpy7Start.collect { name, file -> "${name}=${renpy7Sha256(file.bytes)}" }.join(" ")
+        File stampFile = new File(renpy7Out, "stamp.txt")
+        if (stampFile.isFile() && stampFile.text == stamp) return
+        println("Preparing Ren'Py ${renpy7Version} for the app...")
+        renpy7Out.deleteDir()
+
+        // the library, under the name the app loads it by (agvn/AgvnRenpy7Activity)
+        File library = new File(renpy7Out, "jniLibs/arm64-v8a/librenpython7.so")
+        library.parentFile.mkdirs()
+        renpy7Archives.zipTree(renpy7Rapt).matching {
+            include "rapt/prototype/renpyandroid/src/main/jniLibs/arm64-v8a/librenpython.so"
+        }.visit { FileVisitDetails d ->
+            if (!d.directory) d.copyTo(library)
+        }
+        if (!library.isFile()) throw new GradleException("Ren'Py ${renpy7Version} RAPT: librenpython.so not found")
+
+        // the engine zip; stored, since the APK compresses its assets
+        File assets = new File(renpy7Out, "assets/agvn")
+        assets.mkdirs()
+        String sdkRoot = "renpy-${renpy7Version}-sdk/"
+        Map<String, byte[]> files = new TreeMap<>()
+        renpy7Start.each { name, file -> files.put(name, file.bytes) }
+        renpy7Archives.tarTree(renpy7Archives.bzip2(renpy7Sdk)).matching {
+            include sdkRoot + "renpy.py", sdkRoot + "LICENSE.txt", sdkRoot + "renpy/**", sdkRoot + "lib/python2.7/**"
+        }.visit { FileVisitDetails d ->
+            if (d.directory) return
+            String path = d.relativePath.pathString.substring(sdkRoot.length())
+            if (path == "LICENSE.txt") {
+                d.copyTo(new File(assets, "renpy7-license.txt"))
+                return
+            }
+            String target = renpy7EnginePath(path)
+            if (target == null) return
+            ByteArrayOutputStream data = new ByteArrayOutputStream()
+            d.copyTo(data)
+            files.put(target, data.toByteArray())
+        }
+        if (!files.containsKey("renpy/bootstrap.pyo") || !files.containsKey("lib/python2.7/os.pyo"))
+            throw new GradleException("Ren'Py ${renpy7Version} SDK: renpy/ or lib/python2.7/ not found")
+        new File(assets, "renpy7.zip").withOutputStream { stream ->
+            ZipOutputStream zip = new ZipOutputStream(stream)
+            files.each { String name, byte[] data ->
+                ZipEntry entry = new ZipEntry(name)
+                CRC32 crc = new CRC32()
+                crc.update(data)
+                entry.method = ZipEntry.STORED
+                entry.size = data.length
+                entry.compressedSize = data.length
+                entry.crc = crc.value
+                entry.time = 0L
+                zip.putNextEntry(entry)
+                zip.write(data)
+                zip.closeEntry()
+            }
+            zip.finish()
+        }
+        new File(assets, "renpy7.txt").text = renpy7Sha256(stamp.getBytes("UTF-8")).substring(0, 16)
+        stampFile.text = stamp
+        println("Ren'Py ${renpy7Version}: ${files.size()} engine files")
+    }
+}
+
+android.sourceSets.main {
+    jniLibs.srcDir(new File(renpy7Out, "jniLibs"))
+    assets.srcDir(new File(renpy7Out, "assets"))
+}
+preBuild.dependsOn("prepareRenpy7")
