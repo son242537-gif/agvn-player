@@ -26,7 +26,8 @@ public final class AgvnSurfaceFormat {
      */
     public static String defaultFor(String engine, String runner) {
         boolean rgss = GameExeResolver.Engine.RPGMAKER.name().equals(engine);
-        return rgss && !AgvnHtmlGame.RUNNER_RGSS.equals(runner) ? RGBA : null;
+        boolean light = AgvnHtmlGame.RUNNER_RGSS.equals(runner) || AgvnHtmlGame.RUNNER_EASYRPG.equals(runner);
+        return rgss && !light ? RGBA : null;
     }
 
     /** True for a value a profile may give: rgba8 or bgra8. */

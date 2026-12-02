@@ -128,7 +128,7 @@ final class AgvnRgssFiles {
      * Copies an asset (the APK's assets cannot be read by path). The scripts are small and copied every time; the sound
      * font only when the copy there is missing or has another size.
      */
-    private static File copyAsset(Context context, String asset, File target, boolean keepSameSize) throws IOException {
+    static File copyAsset(Context context, String asset, File target, boolean keepSameSize) throws IOException {
         try (InputStream in = context.getAssets().open(asset)) {
             int size = in.available();
             if (keepSameSize && target.isFile() && size > 0 && target.length() == size) return target;

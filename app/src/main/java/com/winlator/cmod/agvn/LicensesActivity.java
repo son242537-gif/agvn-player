@@ -44,6 +44,9 @@ public class LicensesActivity extends AppCompatActivity {
         String renpy7 = FileUtils.readString(this, "agvn/renpy7-license.txt");
         if (renpy != null && renpy7 != null && !renpy7.isEmpty()) renpy += "\n\nRen'Py 7.8.7 (Python 2.7)\n\n" + renpy7;
         String mkxpz = FileUtils.readString(this, "agvn/mkxp-z-license.txt");
+        // EasyRPG Player and the libraries in libeasyrpg.so (scripts/agvn/easyrpg/licenses.sh), after mkxp-z's
+        String easyRpg = FileUtils.readString(this, "agvn/easyrpg-license.txt");
+        if (mkxpz != null && easyRpg != null && !easyRpg.isEmpty()) mkxpz += "\n\n" + easyRpg;
         String godot = FileUtils.readString(this, "agvn/godot-license.txt");
         String sevenZip = FileUtils.readString(this, "agvn/7zip-license.txt");
         text.setText(TextUtils.concat(Html.fromHtml(html != null ? html : "", Html.FROM_HTML_MODE_LEGACY), "\n",

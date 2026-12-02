@@ -35,6 +35,7 @@ public final class AgvnRunMode {
         if (AgvnHtmlGame.useHtml(profile, index)) return new Light(AgvnHtmlGame.RUNNER_HTML, index.getAbsolutePath());
         if (AgvnRenpyGame.useRenpy(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_RENPY, null);
         if (AgvnRgssGame.useRgss(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_RGSS, null);
+        if (AgvnEasyRpgGame.useEasyRpg(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_EASYRPG, null);
         if (exe != null && AgvnGodotLight.useGodot(profile, engine, exe)) return new Light(AgvnHtmlGame.RUNNER_GODOT, null);
         if (engine == GameExeResolver.Engine.RENPY && AgvnRenpyPy2.canTry(gameDir))
             return new Light(AgvnHtmlGame.RUNNER_RENPY, null);

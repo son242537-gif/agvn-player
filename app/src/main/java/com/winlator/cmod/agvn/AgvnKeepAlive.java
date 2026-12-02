@@ -44,6 +44,14 @@ public final class AgvnKeepAlive {
         }
     }
 
+    /** The same service in the RPG Maker 2000/2003 process (":easyrpg"). */
+    public static final class EasyRpg extends NotificationService {
+        @Override
+        protected int notificationId() {
+            return MainActivity.NOTIFICATION_ID + 5;
+        }
+    }
+
     /** The same service in the Godot process (":godot"). */
     public static final class Godot extends NotificationService {
         @Override
@@ -84,6 +92,11 @@ public final class AgvnKeepAlive {
     /** An RPG Maker XP/VX/VX Ace game starts in the RGSS process. */
     static void startRgss(Context context, String game) {
         start(context, Rgss.class, game);
+    }
+
+    /** An RPG Maker 2000/2003 game starts in the EasyRPG process. */
+    static void startEasyRpg(Context context, String game) {
+        start(context, EasyRpg.class, game);
     }
 
     /** A Godot game starts in the Godot process. */

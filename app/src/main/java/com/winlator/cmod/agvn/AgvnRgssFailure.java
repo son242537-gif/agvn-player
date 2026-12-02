@@ -92,10 +92,16 @@ final class AgvnRgssFailure {
      */
     static void ask(Activity a, String error, AgvnRgssConfig config, boolean windows, Runnable toWindows,
             Runnable close) {
+        ask(a, error, config, config != null ? config.gameDir : null, windows, toWindows, close);
+    }
+
+    /** As above, for a game in {@code gameDir} with no RGSS config: one EasyRPG Player ran (AgvnEasyRpgActivity). */
+    static void ask(Activity a, String error, AgvnRgssConfig config, File gameDir, boolean windows,
+            Runnable toWindows, Runnable close) {
         boolean script = scriptError(error, config);
         String gameName = a.getIntent().getStringExtra("shortcut_name");
-        Runnable logs = () -> AgvnLogShare.share(a, gameName, config != null ? config.gameDir : null,
-                () -> ask(a, error, config, windows, toWindows, close));
+        Runnable logs = () -> AgvnLogShare.share(a, gameName, gameDir,
+                () -> ask(a, error, config, gameDir, windows, toWindows, close));
         AlertDialog.Builder b = new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(R.string.agvn_rgss_failed_title)
                 .setMessage(message(a, error, config))
@@ -106,7 +112,7 @@ final class AgvnRgssFailure {
         if (rtp != null) {
             File root = new File(SettingsFragment.DEFAULT_WINLATOR_PATH, AgvnRgssConfig.RTP_FOLDER);
             b.setPositiveButton(AgvnRtpDialog.button(a, rtp), (d, w) -> AgvnRtpDialog.offer(a, rtp,
-                    new File(root, rtp.name), close, () -> ask(a, error, config, windows, toWindows, close)));
+                    new File(root, rtp.name), close, () -> ask(a, error, config, gameDir, windows, toWindows, close)));
             if (windows) b.setNeutralButton(R.string.agvn_html_use_windows, (d, w) -> toWindows.run());
             else b.setNeutralButton(R.string.agvn_fix_send_logs, (d, w) -> logs.run());
         } else if (script) {

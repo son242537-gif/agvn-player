@@ -1,0 +1,83 @@
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+package com.winlator.cmod.agvn;
+
+import android.os.Handler;
+import android.os.Looper;
+import android.view.KeyEvent;
+
+import com.winlator.cmod.agvn.sdl.SDLActivity;
+
+/**
+ * What the "Chạy nhẹ" toolkit ({@link AgvnLightTools}) asks of EasyRPG Player: keys through SDL, its cancel key for
+ * the game's menu, its own "fast forward" key for "Tua nhanh", SDL's quit event to close.
+ */
+final class AgvnEasyRpgHost implements AgvnLightTools.Host {
+    /** RPG Maker 2000 and 2003 draw 60 frames a second. */
+    static final int FPS = 60;
+    private final AgvnEasyRpgActivity activity;
+    private final Handler main = new Handler(Looper.getMainLooper());
+
+    AgvnEasyRpgHost(AgvnEasyRpgActivity activity) {
+        this.activity = activity;
+    }
+
+    @Override
+    public void binding(String binding, boolean down) {
+        int key = AgvnLightActions.of(binding);
+        if (key <= 0) return;
+        if (down) SDLActivity.onNativeKeyDown(key);
+        else SDLActivity.onNativeKeyUp(key);
+    }
+
+    @Override
+    public void openGameMenu() {
+        SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_X); // the cancel key: opens the menu on the map, or goes back
+        main.postDelayed(() -> SDLActivity.onNativeKeyUp(KeyEvent.KEYCODE_X), 100); // held for a few frames
+    }
+
+    @Override
+    public void showKeyboard() {
+        SDLActivity.showTextInput(0, 0, 1, 1);
+    }
+
+    @Override
+    public void quit() {
+        SDLActivity.nativeSendQuit(); // as when a PC window is closed
+    }
+
+    @Override
+    public boolean canFastForward() {
+        return true;
+    }
+
+    @Override
+    public void fastForward(boolean on) {
+        if (on) SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_F); // EasyRPG Player's own speed-up key, while held
+        else SDLActivity.onNativeKeyUp(KeyEvent.KEYCODE_F);
+    }
+
+    @Override
+    public Runnable windows() {
+        return AgvnHtmlGame.hasWindowsExe(activity) ? activity::switchToWindows : null;
+    }
+
+    @Override
+    public int fps() {
+        return AgvnEasyRpgActivity.fps();
+    }
+
+    @Override
+    public String runner() {
+        return AgvnHtmlGame.RUNNER_EASYRPG;
+    }
+
+    @Override
+    public int targetFps() {
+        return FPS;
+    }
+
+    @Override
+    public long gameMb() {
+        return AgvnMemoryProbe.processMb();
+    }
+}

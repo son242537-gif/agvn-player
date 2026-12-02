@@ -130,6 +130,11 @@ final class AgvnFixes {
                 return !light && !dir.isEmpty() && AgvnRgssGame.canRun(new File(dir))
                         ? new Fix(id, a.getString(R.string.agvn_fix_rgss_light), AgvnHtmlGame.RUNNER_RGSS) : null;
             }
+            case "easyrpg-light": { // an RPG Maker 2000/2003 game on Windows, on EasyRPG Player (AgvnEasyRpgGame)
+                String dir = s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR);
+                return !light && !dir.isEmpty() && AgvnEasyRpgGame.canRun(new File(dir))
+                        ? new Fix(id, a.getString(R.string.agvn_fix_rgss_light), AgvnHtmlGame.RUNNER_EASYRPG) : null;
+            }
             case AgvnRenpyWine.LIGHT: // a Ren'Py 6 or 7 game tried on "Chạy nhẹ" (AgvnRenpyPy2)
             case AgvnRenpyWine.ANGLE: // Ren'Py through ANGLE for a black game
                 return AgvnRenpyWine.fix(a, s, id);

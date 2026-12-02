@@ -3,7 +3,7 @@ AGVN Player: EasyRPG Player as libeasyrpg.so for the app's own screen (AgvnEasyR
   that app's Java classes). Only JNI_OnLoad, SDL_main and the JNI functions are exported.
 - A fatal error is written to $AGVN_EASYRPG_ERROR_FILE and the Player returns from main(), so the app shows it; the
   red page that waits for [ENTER] is not shown.
-- nativeFps and nativeReset for the app's HUD and menu.
+- nativeFps for the app's HUD.
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index a12ca82..e0e08a9 100644
@@ -117,13 +117,13 @@ index 0000000..8025362
 +};
 diff --git a/src/platform/android/agvn.cpp b/src/platform/android/agvn.cpp
 new file mode 100644
-index 0000000..246f43f
+index 0000000..4f1d19f
 --- /dev/null
 +++ b/src/platform/android/agvn.cpp
-@@ -0,0 +1,34 @@
+@@ -0,0 +1,25 @@
 +/*
 + * AGVN Player: what its screen for RPG Maker 2000/2003 games (com.winlator.cmod.agvn.AgvnEasyRpgActivity) asks of
-+ * EasyRPG Player beyond SDL's keys and its quit event.
++ * EasyRPG Player beyond SDL's keys and its quit event: the frame rate, for its HUD.
 + *
 + * Copyright (c) 2026 agvn.io
 + *
@@ -136,22 +136,13 @@ index 0000000..246f43f
 + */
 +
 +#include <jni.h>
-+#include "android.h"
 +#include "game_clock.h"
-+#include "player.h"
 +
 +extern "C" {
 +
 +/** The frames drawn in the last second, for the app's HUD. */
 +JNIEXPORT jint JNICALL Java_com_winlator_cmod_agvn_AgvnEasyRpgActivity_nativeFps(JNIEnv*, jclass) {
 +	return static_cast<jint>(Game_Clock::GetFPS() + 0.5f);
-+}
-+
-+/** Back to the title screen, as F12 does on a PC. */
-+JNIEXPORT void JNICALL Java_com_winlator_cmod_agvn_AgvnEasyRpgActivity_nativeReset(JNIEnv*, jclass) {
-+	EpAndroid::schedule([]() {
-+		Player::reset_flag = true;
-+	});
 +}
 +
 +}

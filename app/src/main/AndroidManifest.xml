@@ -69,6 +69,13 @@
             android:foregroundServiceType="specialUse"
             android:exported="false" />
 
+        <!-- AGVN: and in the RPG Maker 2000/2003 process -->
+        <service
+            android:name="com.winlator.cmod.agvn.AgvnKeepAlive$EasyRpg"
+            android:process=":easyrpg"
+            android:foregroundServiceType="specialUse"
+            android:exported="false" />
+
         <!-- AGVN: and in the Godot process -->
         <service
             android:name="com.winlator.cmod.agvn.AgvnKeepAlive$Godot"
@@ -173,6 +180,17 @@
         <activity
             android:name="com.winlator.cmod.agvn.AgvnRgssActivity"
             android:process=":rgss"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:launchMode="singleTop"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+
+        <!-- AGVN: RPG Maker 2000/2003 games on "Chạy nhẹ" with EasyRPG Player (agvn/AgvnEasyRpgActivity), in their own
+             process -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnEasyRpgActivity"
+            android:process=":easyrpg"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
             android:screenOrientation="sensorLandscape"
             android:launchMode="singleTop"

@@ -107,6 +107,11 @@ and Ren'Py 8.5.3 (RAPT and SDK, for the Ren'Py runner) from renpy.org into `app/
 AGVN's own build, `app/agvn-godot/`, made by `scripts/agvn/godot/build-godot.sh`, see `app/agvn-godot.gradle`). In a
 fresh cloud checkout, run `scripts/agvn/prepare-native-deps.sh` first.
 
+Two engines are built from source and committed as libraries in `app/src/main/jniLibs/arm64-v8a/`, each checked
+against its pin at every build: `libmkxp-z.so` (RPG Maker XP/VX/VX Ace, `scripts/agvn/mkxp-z/build-mkxp-z.sh`) and
+`libeasyrpg.so` (RPG Maker 2000/2003, EasyRPG Player, `scripts/agvn/easyrpg/build-easyrpg.sh`). Rebuild one only to
+change its version or its patches, and commit the library with `scripts/agvn/pins.txt`.
+
 `AGVN_OPTIONAL_PARTS` in `gradle.properties` is `bundled` by default. `download` leaves Proton 10 and Wine Mono out of
 the APK (151 MB); the app then downloads one, with the player's yes, when a game needs it. Switch it only on the
 maintainer's word, after he has put both files on the `thanh-phan-1` release.
