@@ -434,6 +434,30 @@
     <string name="agvn_wine_mono_installing">Đang cài .NET cho game, chỉ lần đầu: %1$d%%</string>
     <string name="agvn_wine_mono_no_space">Chưa cài được .NET cho game: cần %1$d MB trống, máy chỉ còn %2$d MB. Hãy xoá bớt file rồi mở lại game.</string>
     <string name="agvn_wine_mono_failed">Chưa cài được .NET cho game. Hãy mở lại game, nếu vẫn lỗi thì gửi nhật ký cho AGVN.</string>
+    <string name="agvn_part_ask">Game này cần %1$s. Thành phần này không nằm sẵn trong app, để app nhẹ hơn. App sẽ tải nó (%2$s) một lần từ trang phát hành của AGVN Player trên GitHub.</string>
+    <string name="agvn_part_metered">Máy đang dùng dữ liệu di động.</string>
+    <string name="agvn_part_download">Tải</string>
+    <string name="agvn_part_progress">Đã tải %1$s / %2$s</string>
+    <string name="agvn_part_checking">Đang kiểm tra tệp đã tải…</string>
+    <string name="agvn_part_no_space">Không đủ bộ nhớ để tải %1$s: cần %2$s, còn trống %3$s.</string>
+    <string name="agvn_part_network">Chưa tải được %1$s: không có mạng, hoặc không tới được GitHub. Phần đã tải được giữ lại, lần sau app tải tiếp.</string>
+    <string name="agvn_part_server">Chưa tải được %1$s: GitHub báo lỗi %2$d.</string>
+    <string name="agvn_part_damaged">Tệp %1$s tải về không khớp với bản gốc nên app đã xóa. Hãy thử lại.</string>
+    <string name="agvn_part_write">Chưa tải được %1$s: không ghi được vào bộ nhớ của app. Hãy kiểm tra bộ nhớ còn trống.</string>
+    <!-- An official RPG Maker RTP downloaded from its maker when a game misses it (agvn/AgvnRtp) -->
+    <string name="agvn_rtp_missing">Game cần gói RTP \"%1$s\" của RPG Maker mà máy chưa có.\n\nBấm \"Tải RTP\" để app tải gói này từ trang chính thức của RPG Maker và cài vào %2$s. Chỉ cần làm một lần cho mọi game dùng RTP này.\n\nLỗi gốc của game:</string>
+    <string name="agvn_rtp_download">Tải RTP (%1$s)</string>
+    <string name="agvn_rtp_title">RTP %1$s của RPG Maker</string>
+    <string name="agvn_rtp_license_intro">RTP là bộ hình và nhạc dùng chung của RPG Maker. Hãng cho tải miễn phí để chơi game làm bằng RPG Maker, và không cho bán hay chia sẻ lại. App sẽ tải RTP %1$s (%2$s) từ trang chính thức rpgmakerweb.com rồi cài vào máy.\n\nDưới đây là giấy phép của hãng (bằng tiếng Anh). Bấm \"Đồng ý và tải\" nghĩa là bạn đồng ý với giấy phép này.</string>
+    <string name="agvn_rtp_agree">Đồng ý và tải</string>
+    <string name="agvn_rtp_progress">Đã tải %1$s / %2$s</string>
+    <string name="agvn_rtp_unpacking">Đang cài %1$s / %2$s</string>
+    <string name="agvn_rtp_done">Đã cài RTP %1$s. Hãy mở lại game.</string>
+    <string name="agvn_rtp_no_space">Không đủ bộ nhớ để tải và cài RTP: cần %1$s, còn trống %2$s.</string>
+    <string name="agvn_rtp_network">Chưa tải được RTP: không có mạng, hoặc không tới được trang của RPG Maker. Phần đã tải được giữ lại, lần sau app tải tiếp.</string>
+    <string name="agvn_rtp_server">Chưa tải được RTP: trang của RPG Maker báo lỗi %1$d.</string>
+    <string name="agvn_rtp_changed">Tệp tải về không phải bản RTP mà app biết nên app đã xóa. Hãy thử lại. Nếu vẫn vậy thì hãng đã đổi tệp: hãy gửi nhật ký để AGVN cập nhật.</string>
+    <string name="agvn_rtp_write">Chưa cài được RTP: không ghi được vào bộ nhớ. Hãy kiểm tra bộ nhớ còn trống rồi thử lại.</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">Thiết bị này vừa ngắt kết nối. Hãy bật hoặc cắm lại rồi mở lại.</string>
     <!-- "Bộ phím ảo" of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->

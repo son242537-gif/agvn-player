@@ -145,6 +145,17 @@ android {
         disable 'ExpiredTargetSdkVersion'
     }
 
+    // AGVN: AGVN_OPTIONAL_PARTS=download (gradle.properties or -P) leaves out of the APK the parts only some games
+    // need, 150 MB: the app then downloads one, with the player's yes, when a game needs it (agvn/AgvnParts.java).
+    // The build still fetches and pins both files: they are what the maintainer uploads to the release that
+    // AgvnParts.TAG names. "bundled", the default, keeps them in the APK as before.
+    if ((project.findProperty("AGVN_OPTIONAL_PARTS") ?: "bundled").toString() == "download") {
+        androidResources {
+            ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~" +
+                    ":!proton-10.0-4-arm64ec.wcp:!wine-mono-9.3.1-x86.tar.xz"
+        }
+    }
+
     defaultConfig {
         // AGVN identity block: package name and version (AGVN_VERSION_CODE / AGVN_VERSION_NAME in
         // gradle.properties; environment variables of the same name win, for CI).

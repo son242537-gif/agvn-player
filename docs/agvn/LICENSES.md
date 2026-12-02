@@ -121,5 +121,28 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   phát lại miễn phí, ví dụ Live2D Cubism Core và gói RTP của RPG Maker.
   - Trước khi gói vào APK hay cho app tải về, đọc giấy phép của món đó và ghi vào tệp này: tên, phiên bản, nguồn chính
     thức, điều khoản cho phép, và cách nó đi cùng app GPL 3 (tiến trình riêng hay cùng tiến trình).
-  - Chưa ghi ở đây thì chưa dùng. Đến 01/12/2026 chưa món nào được xét.
+  - Chưa ghi ở đây thì chưa dùng. Đã xét: gói RTP của RPG Maker (dưới đây). Live2D Cubism Core chưa xét.
+- **Gói RTP của RPG Maker XP, VX, VX Ace** (xét ngày 02/12/2026, [`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md)):
+  - **Món gì:** bộ hình, nhạc và phông dùng chung của game RPG Maker. Bản XP 1.04, VX 1.02, VX Ace 1.00, bản tiếng
+    Anh. Giấy phép ghi chủ bản quyền là ENTERBRAIN, INC.
+  - **Nguồn chính thức:** `https://www.rpgmakerweb.com/run-time-package`, tệp ở `https://assets.rpgmakerweb.com/`.
+    SHA-256 của ba tệp ghi trong `scripts/agvn/pins.txt` (`rtp_xp_sha256`, `rtp_vx_sha256`, `rtp_ace_sha256`).
+  - **Giấy phép cho gì:** dùng miễn phí, "only for the purpose to play the game created and distributed by RPG MAKER
+    … users".
+  - **Giấy phép cấm gì:** "shall not reverse engineer, de-compile, or disassemble the RTP SOFTWARE", và "shall not
+    sell, distribute, assign, lease, sublicense, encumber, or otherwise transfer the RTP SOFTWARE and/or its data"
+    khi chưa có văn bản đồng ý của hãng.
+  - **App làm gì cho khớp:**
+    - Không gói RTP vào APK, không đặt RTP ở Releases hay máy chủ nào của AGVN. Mỗi máy tự tải từ trang của hãng.
+    - Trước khi tải, app hiện nguyên văn giấy phép của hãng (lưu ở `app/src/main/assets/agvn/rtp/*-license.txt`, có
+      ghi nguồn và ngày đọc). Người chơi bấm "Đồng ý và tải" thì mới tải. Người đồng ý giấy phép là người chơi.
+    - RTP chỉ dùng để chơi game RPG Maker trên máy đó.
+    - App không chạy và không dịch ngược bộ cài. Nó lấy các tệp dữ liệu (hình, nhạc, phông) ra khỏi bộ cài như một
+      chương trình giải nén. Thư viện `RGSS*.dll` của hãng nằm trong bộ cài thì app không lấy ra.
+  - **Điểm cần anh Sơn biết:** giấy phép viết cho việc cài bằng bộ cài của hãng trên Windows. Việc app tự lấy tệp ra
+    khỏi bộ cài không bị điều khoản nào cấm theo cách em đọc (giải nén không phải dịch ngược), nhưng đó là cách đọc
+    của em, không phải ý kiến của hãng hay của luật sư. Nếu hãng yêu cầu thì gỡ tính năng này là một commit, và
+    không có dữ liệu nào của hãng nằm trong kho mã hay APK.
+  - **Đi cùng app GPL 3 thế nào:** RTP là dữ liệu của game, nằm ở bộ nhớ chung của máy (`AGVN-Player/RTP`), không
+    thuộc APK và không liên kết với mã của app.
 - **Nguồn tải:** chỉ tải từ nguồn chính thức, và ghi phiên bản cùng SHA-256 vào `scripts/agvn/pins.txt`.

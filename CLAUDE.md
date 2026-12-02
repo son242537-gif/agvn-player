@@ -57,8 +57,12 @@ A Vietnamese-first emulation environment for PC games on weak Android phones (Ad
      maintainer's exceptions; nothing about the device goes out but in a log the player sends.
    - Downloads the player asks for (maintainer's decision, 2026-12-01), checked by size and SHA-256 wherever the app
      knows them:
-     - optional parts of the app and the game profile list, only from this repository's GitHub Releases;
-     - a game's run-time package (RTP), only from its maker's official site.
+     - optional parts of the app and the game profile list, only from this repository's GitHub Releases
+       (`agvn/AgvnParts`: Proton 10 and Wine Mono, when a build leaves them out of the APK; see
+       [`docs/agvn/thanh-phan-tai-khi-can.md`](./docs/agvn/thanh-phan-tai-khi-can.md));
+     - a game's run-time package (RTP), only from its maker's official site, after the player has read and accepted
+       the maker's license; the app holds no RTP (see
+       [`docs/agvn/tai-rtp-rpg-maker.md`](./docs/agvn/tai-rtp-rpg-maker.md)).
    - The app downloads no game (maintainer's decision, 2026-12-02): agvn.io lists each game's files on file hosts,
      and the phone's browser downloads them. The app offers to unpack a game archive that has just arrived in
      Download; for that it reads the names, sizes and times of the files there, and uses no network. See
@@ -102,6 +106,10 @@ and Ren'Py 8.5.3 (RAPT and SDK, for the Ren'Py runner) from renpy.org into `app/
 `app/agvn-renpy7.gradle`), and Godot's Android library 4.7.2 from Maven Central (for the Godot runner; its engine is
 AGVN's own build, `app/agvn-godot/`, made by `scripts/agvn/godot/build-godot.sh`, see `app/agvn-godot.gradle`). In a
 fresh cloud checkout, run `scripts/agvn/prepare-native-deps.sh` first.
+
+`AGVN_OPTIONAL_PARTS` in `gradle.properties` is `bundled` by default. `download` leaves Proton 10 and Wine Mono out of
+the APK (151 MB); the app then downloads one, with the player's yes, when a game needs it. Switch it only on the
+maintainer's word, after he has put both files on the `thanh-phan-1` release.
 
 "Thêm từ tệp nén" unpacks game archives in the app: ZIP through zip4j, 7z through commons-compress, and RAR, tar and the
 rarer methods through 7-Zip 25.01, a separate program committed as `app/src/main/jniLibs/arm64-v8a/libagvn7zz.so`

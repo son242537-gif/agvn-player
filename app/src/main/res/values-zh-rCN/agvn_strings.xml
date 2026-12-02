@@ -434,6 +434,30 @@
     <string name="agvn_wine_mono_installing">正在为游戏安装 .NET，仅首次需要：%1$d%%</string>
     <string name="agvn_wine_mono_no_space">暂时无法为游戏安装 .NET：需要 %1$d MB 可用空间，手机只剩 %2$d MB。请删除一些文件后重新打开游戏。</string>
     <string name="agvn_wine_mono_failed">暂时无法为游戏安装 .NET。请重新打开游戏，如果仍然出错，请发送日志给 AGVN。</string>
+    <string name="agvn_part_ask">这个游戏需要 %1$s。为了让应用更小，这个组件没有包含在应用内。应用将从 AGVN Player 在 GitHub 上的发布页下载它（%2$s），只需一次。</string>
+    <string name="agvn_part_metered">手机正在使用移动数据。</string>
+    <string name="agvn_part_download">下载</string>
+    <string name="agvn_part_progress">已下载 %1$s / %2$s</string>
+    <string name="agvn_part_checking">正在检查下载的文件…</string>
+    <string name="agvn_part_no_space">存储空间不足，无法下载 %1$s：需要 %2$s，剩余 %3$s。</string>
+    <string name="agvn_part_network">未能下载 %1$s：没有网络，或无法连接 GitHub。已下载的部分已保留，下次应用会接着下载。</string>
+    <string name="agvn_part_server">未能下载 %1$s：GitHub 返回错误 %2$d。</string>
+    <string name="agvn_part_damaged">下载的 %1$s 与原文件不一致，应用已将其删除。请重试。</string>
+    <string name="agvn_part_write">未能下载 %1$s：无法写入应用的存储空间。请检查剩余存储空间。</string>
+    <!-- An official RPG Maker RTP downloaded from its maker when a game misses it (agvn/AgvnRtp) -->
+    <string name="agvn_rtp_missing">游戏需要 RPG Maker 的 RTP 包“%1$s”，但手机上还没有。\n\n点“下载 RTP”，应用会从 RPG Maker 官方网站下载并安装到 %2$s。只需一次，所有使用这个 RTP 的游戏都能用。\n\n游戏的原始错误：</string>
+    <string name="agvn_rtp_download">下载 RTP（%1$s）</string>
+    <string name="agvn_rtp_title">RPG Maker 的 RTP %1$s</string>
+    <string name="agvn_rtp_license_intro">RTP 是 RPG Maker 游戏共用的图片和音乐素材。官方免费提供，用于游玩 RPG Maker 制作的游戏，不允许出售或再分发。应用将从官方网站 rpgmakerweb.com 下载 RTP %1$s（%2$s）并安装到手机。\n\n下面是官方的许可协议（英文）。点“同意并下载”即表示你同意该协议。</string>
+    <string name="agvn_rtp_agree">同意并下载</string>
+    <string name="agvn_rtp_progress">已下载 %1$s / %2$s</string>
+    <string name="agvn_rtp_unpacking">正在安装 %1$s / %2$s</string>
+    <string name="agvn_rtp_done">RTP %1$s 已安装。请重新打开游戏。</string>
+    <string name="agvn_rtp_no_space">存储空间不足，无法下载并安装 RTP：需要 %1$s，剩余 %2$s。</string>
+    <string name="agvn_rtp_network">未能下载 RTP：没有网络，或无法连接 RPG Maker 官方网站。已下载的部分已保留，下次应用会接着下载。</string>
+    <string name="agvn_rtp_server">未能下载 RTP：RPG Maker 官方网站返回错误 %1$d。</string>
+    <string name="agvn_rtp_changed">下载的文件不是应用所认识的 RTP，应用已将其删除。请重试。如果仍然如此，说明官方更换了文件：请发送日志，以便 AGVN 更新。</string>
+    <string name="agvn_rtp_write">未能安装 RTP：无法写入存储空间。请检查剩余存储空间后重试。</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">这个设备刚刚断开了连接。请重新开启或插上设备，然后重新打开此页面。</string>
     <!-- "Bộ phím ảo" of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->
