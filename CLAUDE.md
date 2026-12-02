@@ -58,8 +58,9 @@ A Vietnamese-first emulation environment for PC games on weak Android phones (Ad
    - Downloads the player asks for (maintainer's decision, 2026-12-01), checked by size and SHA-256 wherever the app
      knows them:
      - optional parts of the app and the game profile list, only from this repository's GitHub Releases
-       (`agvn/AgvnParts`: Proton 10 and Wine Mono, when a build leaves them out of the APK; see
-       [`docs/agvn/thanh-phan-tai-khi-can.md`](./docs/agvn/thanh-phan-tai-khi-can.md));
+       (`agvn/AgvnParts`: Proton 10 and Wine Mono, when a build leaves them out of the APK, see
+       [`docs/agvn/thanh-phan-tai-khi-can.md`](./docs/agvn/thanh-phan-tai-khi-can.md); and Proton 11, the third Wine,
+       which no build bundles, see [`docs/agvn/proton-11.md`](./docs/agvn/proton-11.md));
      - a game's run-time package (RTP), only from its maker's official site, after the player has read and accepted
        the maker's license; the app holds no RTP (see
        [`docs/agvn/tai-rtp-rpg-maker.md`](./docs/agvn/tai-rtp-rpg-maker.md)).
@@ -116,7 +117,9 @@ one only to change its version or its patches, and commit the library with `scri
 
 `AGVN_OPTIONAL_PARTS` in `gradle.properties` is `bundled` by default. `download` leaves Proton 10 and Wine Mono out of
 the APK (151 MB); the app then downloads one, with the player's yes, when a game needs it. Switch it only on the
-maintainer's word, after he has put both files on the `thanh-phan-1` release.
+maintainer's word, after he has put both files on the `thanh-phan-1` release. Proton 11.0-3 (the third Wine, for a
+game Proton 10 does not cure; maintainer's decision 2026-12-02) is always such a download: `./gradlew
+:app:downloadWine11` fetches and checks its package for him to put on that release, and no build needs it.
 
 "Thêm từ tệp nén" unpacks game archives in the app: ZIP through zip4j, 7z through commons-compress, and RAR, tar and the
 rarer methods through 7-Zip 25.01, a separate program committed as `app/src/main/jniLibs/arm64-v8a/libagvn7zz.so`

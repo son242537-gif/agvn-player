@@ -160,6 +160,12 @@
     <string name="agvn_wine10_failed">Could not install the new Wine (Proton 10): the phone needs about 900 MB free.</string>
     <string name="agvn_fix_wine_old">Run with the old Wine (Proton 9)</string>
     <string name="agvn_fix_wine_new">Run with the new Wine (Proton 10)</string>
+    <string name="agvn_fix_wine_11">Run with the newest Wine (Proton 11, a download)</string>
+    <string name="agvn_fix_wine_before">Go back to the Wine it had</string>
+    <string name="agvn_wine11_installing">Installing the newest Wine (Proton 11), first time only: %1$d%%</string>
+    <string name="agvn_wine11_failed">The newest Wine (Proton 11) could not be installed: the phone needs about 1.3 GB free.</string>
+    <string name="agvn_wine11_move">Run again with Proton 11</string>
+    <string name="agvn_movie_wine11">The app\'s newest Wine (Proton 11) has newer movie code and may play this movie. Choose \"Run again with Proton 11\": the app downloads Proton 11 once (over 100 MB), installs it (about 1.3 GB free needed) and opens the game again on it; saves come along. If it is no better, the game can go back to the Wine it had.</string>
     <string name="agvn_fit_on">Scaled the game to fit the screen</string>
     <string name="agvn_fit_off">Put the game back as it was</string>
     <string name="agvn_fit_unsupported">This game draws with EGL or DisplayX, so it can\'t be scaled yet. Pick the Vulkan renderer in Game settings to use ⛶.</string>

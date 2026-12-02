@@ -159,8 +159,10 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   RTP 2000/2003 (bộ cài của hãng là NSIS, khác ba gói đã làm ở C4).
 - **B2:** có thể chữa lỗi Summer Time Saga (`No module named 'saga'`) nếu gói đó là `.pyc` của Python 3.9. Mới là
   suy đoán; phải xem thư mục `game` của game trước.
-- **B5:** đã xem mã nguồn ngày 02/12/2026 (`zeas2/Kirikiroid2` và bản nối dài `YuriSizuku/Kirikiroid2Yuri`), **chưa
-  dựng gì, chờ anh Sơn quyết**:
+- **B5:** đã xem mã nguồn ngày 02/12/2026 (`zeas2/Kirikiroid2` và bản nối dài `YuriSizuku/Kirikiroid2Yuri`).
+  **Anh Sơn quyết ngày 02/12/2026: dùng nguyên bản Yuri** ("mình không lợi nhuận, cứ làm"), kể cả các phần README của
+  họ ghi là thêm "bằng dịch ngược"; ghi ở `LICENSES.md`, mục "Xét từng món". Phần RAR vẫn phải bỏ vì giấy phép unRAR
+  không đi cùng GPL trong một thư viện. Chưa dựng gì. Những điều đã biết:
   - Giấy phép của engine là giấy phép Kirikiri Z (kiểu BSD 3 điều khoản), dùng được trong app GPL 3. Phần phát phim
     lấy từ Kodi (GPL 2 hoặc mới hơn), cũng hợp.
   - Phải bỏ khi dựng: `unrar` và phần RAR của p7zip mà engine liên kết để đọc game nén (giấy phép unRAR không đi
@@ -172,18 +174,16 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   - Engine chỉ đọc được gói XP3 không khoá, hoặc gói có `xp3filter.tjs` do người chơi tự thêm. Game thương mại có
     khoá riêng không chạy; app không kèm khoá nào.
   - Khối lượng: khoảng 200 nghìn dòng C++ cùng cocos2d-x, FFmpeg và OpenCV. Đây là mục lớn nhất trong cả danh sách.
-- **B7:** APK của MTool kèm bản vá mã nguồn và ghi kho `github.com/zths/mtool-proton-wine`. Phải tự build Proton từ mã
-  nguồn; không lấy DLL của họ. Đã mở kho đó ngày 02/12/2026, **chưa dựng gì, chờ anh Sơn quyết**:
-  - Kho là Wine của Valve nhánh `proton_11.0` (LGPL 2.1), thêm phần chạy trên Android/ARM64EC lấy từ
-    `AndreVto/proton-wine`, và một thay đổi của MTool: biến `WINLATOR_LOCALE` chọn trang mã của Windows (ví dụ
-    `ja_JP.UTF-8` thành 932). Có 48 bản vá Android trong `android/patches` (esync, bàn phím, MIDI…).
-  - Nghĩa là "vá quartz, winegstreamer, dmsynth, dmime" thực chất là **dùng Proton 11 thay cho Proton 10**: phần phim
-    và nhạc mới nằm sẵn trong Proton 11 của Valve.
-  - Cách dựng của họ là một quy trình GitHub Actions (NDK r27d, llvm-mingw, bộ tệp Termux của GameNative), ra tệp
-    `.wcp` như Proton 9 và 10 mà app đang dùng. Máy cloud này không đủ đĩa cho việc đó (cần trên 15 GB, còn 9 GB).
-  - Hai cách làm: chạy quy trình đó trên GitHub Actions của kho anh (anh bật Actions, em viết quy trình), hoặc tìm
-    một bản dựng Proton 11 ARM64EC công khai của nhóm làm Proton cho Winlator như app đã làm với Proton 9 và 10.
-    Proton 11 nên là thành phần tải khi cần (C1), không gói vào APK.
+- **B7:** mã xong 02/12/2026 trên nhánh `agvn/p101-proton-11`, **chưa thử máy**, theo quyết định của anh Sơn cùng
+  ngày ("thêm proton 11"). Chi tiết, lệnh anh cần chạy và các bước thử máy: [`proton-11.md`](./proton-11.md).
+  - APK của MTool ghi kho `github.com/zths/mtool-proton-wine`: Wine của Valve nhánh `proton_11.0` (LGPL 2.1), thêm
+    phần chạy trên Android lấy từ `AndreVto/proton-wine` và biến `WINLATOR_LOCALE` chọn trang mã. Tức "vá quartz,
+    winegstreamer, dmsynth, dmime" thực chất là **dùng Proton 11**: phần phim và nhạc mới nằm sẵn trong đó.
+  - Không phải tự dựng: `The412Banner/proton-wine`, nơi app lấy Proton 10, có bản Proton 11.0-3 công khai cùng gốc
+    Valve. App dùng nguyên gói đó, ghim SHA-256. Không lấy tệp nào của MTool.
+  - Proton 11 là bản Wine thứ ba, luôn "tải khi cần" (117 MB, giải nén 746 MB), mời khi game ở Proton 10 vẫn lỗi
+    phim, hoặc khi người chơi báo không có tiếng. Không hơn thì game quay về và không được mời lại.
+  - Sửa kèm một lỗi của mã gốc: tên bản Wine có mã phiên bản hai chữ số bị đọc sai, game sẽ chạy nhầm tệp Proton 9.
 
 ## C. Việc cần đổi luật (anh Sơn đã đồng ý cả nhóm, 01/12/2026)
 
@@ -215,7 +215,7 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 | 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A2 và A4 xong, chưa thử máy |
 | 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Xong 01/12/2026, chưa thử máy |
 | 3 | Tệp nén mới trong Download (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C1 có mã, đang tắt; C4 có mã, chờ thử máy (bản thử code 128); C2 chưa làm |
-| 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | B1, B4 và B3 có mã, chờ thử máy (bản thử code 129); B5 và B7 đã xem nguồn, chờ anh Sơn quyết; còn lại chưa làm |
+| 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | B1, B4 và B3 có mã, chờ thử máy (bản thử code 129); B7 có mã trên nhánh riêng, chờ anh đưa gói lên GitHub rồi thử máy; B5 đã quyết dùng bản Yuri, đang dựng; còn lại chưa làm |
 
 Ba mục nhóm C chưa làm được ngay dù luật đã cho:
 

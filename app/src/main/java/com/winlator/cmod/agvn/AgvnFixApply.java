@@ -104,11 +104,16 @@ final class AgvnFixApply {
             case AgvnWine10Fix.ID: // to Proton 10 at the next start, unpacked first if it is not yet
                 AgvnWine10Fix.apply(a, s);
                 break;
+            case AgvnWine11Fix.ID: // to Proton 11 at the next start, downloaded and unpacked first if it is not yet
+                AgvnWine11Fix.apply(a, s);
+                break;
             case "wine-old": {
                 Container old = new ContainerManager(a).getContainerById(Integer.parseInt(fix.to));
                 if (old == null) return false;
-                AgvnGameMove.request(s, old); // the next start moves it back to Proton 9
-                s.putExtra(AgvnGameMove.EXTRA_NOT_TEN, "1"); // and Proton 10 is not offered to it again
+                boolean eleven = AgvnWine11.runs(s.container);
+                AgvnGameMove.request(s, old); // the next start moves it back to the Wine it had
+                // and the Wine it failed on is not offered to it again
+                s.putExtra(eleven ? AgvnWine11.EXTRA_NOT : AgvnGameMove.EXTRA_NOT_TEN, "1");
                 break;
             }
             case "run-windows":

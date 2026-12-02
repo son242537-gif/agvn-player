@@ -159,6 +159,12 @@
     <string name="agvn_wine10_failed">Hindi ma-install ang bagong Wine (Proton 10): kailangan ng mga 900 MB na bakanteng espasyo sa phone.</string>
     <string name="agvn_fix_wine_old">Patakbuhin sa lumang Wine (Proton 9)</string>
     <string name="agvn_fix_wine_new">Patakbuhin sa bagong Wine (Proton 10)</string>
+    <string name="agvn_fix_wine_11">Patakbuhin sa pinakabagong Wine (Proton 11, kailangang i-download)</string>
+    <string name="agvn_fix_wine_before">Bumalik sa dating Wine</string>
+    <string name="agvn_wine11_installing">Ini-install ang pinakabagong Wine (Proton 11), sa unang beses lang: %1$d%%</string>
+    <string name="agvn_wine11_failed">Hindi na-install ang pinakabagong Wine (Proton 11): kailangan ng telepono ng humigit-kumulang 1.3 GB na bakante.</string>
+    <string name="agvn_wine11_move">Patakbuhin ulit sa Proton 11</string>
+    <string name="agvn_movie_wine11">Mas bago ang pang-play ng video ng pinakabagong Wine ng app (Proton 11) at baka ma-play nito ang video na ito. Piliin ang \"Patakbuhin ulit sa Proton 11\": ida-download ng app ang Proton 11 nang isang beses (higit 100 MB), i-install (kailangan ng mga 1.3 GB na bakante), saka bubuksan ulit ang game doon; kasama ang save. Kung hindi gumanda, puwedeng bumalik ang game sa dating Wine.</string>
     <string name="agvn_fit_on">Pinalaki ang game para kumasya sa screen</string>
     <string name="agvn_fit_off">Ibinalik sa dati ang laki ng game</string>
     <string name="agvn_fit_unsupported">Gumuguhit ang game na ito gamit ang EGL o DisplayX kaya hindi pa ito mapapalaki. Piliin ang Vulkan renderer sa settings ng game para magamit ang ⛶.</string>
