@@ -32,6 +32,8 @@ public final class AgvnHtmlGame {
     public static final String RUNNER_GODOT = "godot";
     /** RPG Maker 2000/2003 on EasyRPG Player ({@link AgvnEasyRpgGame}). */
     public static final String RUNNER_EASYRPG = "easyrpg";
+    /** KiriKiri visual novels on AGVN's build of Kirikiroid2 ({@link AgvnKrkr2Game}). */
+    public static final String RUNNER_KRKR2 = "krkr2";
     public static final String RUNNER_WINE = "wine";
 
     private AgvnHtmlGame() {}
@@ -61,13 +63,14 @@ public final class AgvnHtmlGame {
 
     public static boolean isValidRunner(String runner) {
         return runner == null || RUNNER_HTML.equals(runner) || RUNNER_RENPY.equals(runner) || RUNNER_RGSS.equals(runner)
-                || RUNNER_GODOT.equals(runner) || RUNNER_EASYRPG.equals(runner) || RUNNER_WINE.equals(runner);
+                || RUNNER_GODOT.equals(runner) || RUNNER_EASYRPG.equals(runner) || RUNNER_KRKR2.equals(runner)
+                || RUNNER_WINE.equals(runner);
     }
 
-    /** True for "Chạy nhẹ" (HTML, Ren'Py, RGSS, Godot, EasyRPG): the game runs on Android itself, without Wine. */
+    /** True for "Chạy nhẹ" (HTML, Ren'Py, RGSS, Godot, EasyRPG, KiriKiri): the game runs on Android itself, no Wine. */
     public static boolean isLight(String runner) {
         return RUNNER_HTML.equals(runner) || RUNNER_RENPY.equals(runner) || RUNNER_RGSS.equals(runner)
-                || RUNNER_GODOT.equals(runner) || RUNNER_EASYRPG.equals(runner);
+                || RUNNER_GODOT.equals(runner) || RUNNER_EASYRPG.equals(runner) || RUNNER_KRKR2.equals(runner);
     }
 
     /**
@@ -86,6 +89,7 @@ public final class AgvnHtmlGame {
         if (RUNNER_RENPY.equals(extras.get(EXTRA_RUNNER))) return AgvnRenpyGame.start(activity, from, extras);
         if (RUNNER_RGSS.equals(extras.get(EXTRA_RUNNER))) return AgvnRgssFiles.start(activity, from, extras);
         if (RUNNER_EASYRPG.equals(extras.get(EXTRA_RUNNER))) return AgvnEasyRpgFiles.start(activity, from, extras);
+        if (RUNNER_KRKR2.equals(extras.get(EXTRA_RUNNER))) return AgvnKrkr2Activity.start(activity, from, extras);
         String runner = extras.get(EXTRA_RUNNER);
         boolean godot = RUNNER_GODOT.equals(runner) || ((runner == null || runner.isEmpty())
                 && GameExeResolver.Engine.GODOT.name().equals(extras.get(AgvnGameImporter.EXTRA_ENGINE)));

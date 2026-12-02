@@ -1,0 +1,33 @@
+// Copyright (c) 2026 agvn.io — MIT License (see LICENSE).
+//
+// AGVN: the KiriKiri runner ("Chạy nhẹ" for KiriKiri visual novels, docs/agvn/kirikiri.md). libkrkr2yuri.so is built by
+// scripts/agvn/kirikiri/build-krkr2.sh and kept in src/main/jniLibs, checked here against scripts/agvn/pins.txt. The
+// Java classes the library calls by name keep their own packages (org.cocos2dx.lib from cocos2d-x 3.17.2,
+// org.tvp.kirikiri2 from Kirikiroid2Yuri) and live in src/krkr2/java, apart from AGVN's code; src/krkr2/NOTICE.md says
+// where each file comes from and what AGVN changed. Applied from build.gradle.
+
+import java.security.MessageDigest
+
+android.sourceSets.main.java.srcDirs += ['src/krkr2/java']
+
+def krkr2Lib = new File(projectDir, "src/main/jniLibs/arm64-v8a/libkrkr2yuri.so")
+def krkr2Pins = new Properties()
+rootProject.file("scripts/agvn/pins.txt").withInputStream { krkr2Pins.load(it) }
+
+tasks.register("checkKrkr2") {
+    doLast {
+        String want = krkr2Pins.getProperty("krkr2_so_sha256")
+        MessageDigest md = MessageDigest.getInstance("SHA-256")
+        if (krkr2Lib.isFile()) {
+            krkr2Lib.withInputStream { input ->
+                byte[] buf = new byte[1 << 16]
+                for (int n; (n = input.read(buf)) > 0; ) md.update(buf, 0, n)
+            }
+        }
+        String have = md.digest().collect { String.format("%02x", ((int) it) & 0xff) }.join()
+        if (!krkr2Lib.isFile() || have != want)
+            throw new GradleException("libkrkr2yuri.so is missing or is not the build pinned as krkr2_so_sha256 " +
+                    "(scripts/agvn/kirikiri/build-krkr2.sh)")
+    }
+}
+preBuild.dependsOn("checkKrkr2")

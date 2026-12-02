@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # AGVN Player - the KiriKiri (krkr2, KAG) engine for Android arm64, from YuriSizuku/Kirikiroid2Yuri: the runner of
 # visual novels made with KiriKiri 2 / KiriKiri Z ("Chạy nhẹ", docs/agvn/kirikiri.md).
-# Output, in $WORK/out (the app's build takes them from where README.md says):
-#   libkrkr2yuri.so   stripped
-#   assets/           the engine's own screens, pictures, texts and font
+# Output:
+#   app/src/main/jniLibs/arm64-v8a/libkrkr2yuri.so   stripped; its SHA-256 goes into scripts/agvn/pins.txt by hand
+#   app/src/main/assets/agvn/krkr2/                  the engine's own screens, pictures, texts and font
+#   app/src/main/assets/agvn/krkr2-license.txt       the licenses of everything inside the library
 # Inputs are pinned in scripts/agvn/kirikiri/sources.lock: git sources by commit, release files by SHA-256. AGVN's
 # changes are scripts/agvn/kirikiri/patches. Linux x86_64 only (the cloud container or WSL); about 45 minutes and
 # 3 GB the first time. See scripts/agvn/kirikiri/README.md.
@@ -113,5 +114,15 @@ SO="$OUT/libkrkr2yuri.so"
 rm -rf "$OUT/assets" && mkdir -p "$OUT/assets"
 python3 -I "$HERE/apk-assets.py" "$DL/apk/$(awk '$1 == "url" && $2 == "apk" { print $3 }' "$LOCK")" "$OUT/assets" \
     || fail "không lấy được assets của engine"
-log "xong: $SO ($(stat -c %s "$SO") byte), SHA-256 $(sha256sum "$SO" | cut -c1-64)"
-log "assets của engine: $OUT/assets ($(find "$OUT/assets" -type f | wc -l) tệp)"
+# into the app; app/agvn-krkr2.gradle checks the library against the pin at every build
+APP="$ROOT/app/src/main"
+cp -f "$SO" "$APP/jniLibs/arm64-v8a/libkrkr2yuri.so"
+rm -rf "$APP/assets/agvn/krkr2" && cp -a "$OUT/assets" "$APP/assets/agvn/krkr2"
+bash "$HERE/licenses.sh" "$SRC" "$APP/assets/agvn/krkr2-license.txt"
+SUM=$(sha256sum "$SO" | cut -c1-64)
+log "xong: libkrkr2yuri.so ($(stat -c %s "$SO") byte), $(find "$OUT/assets" -type f | wc -l) tệp assets"
+if grep -qx "krkr2_so_sha256=$SUM" "$ROOT/scripts/agvn/pins.txt"; then
+    log "thư viện khớp krkr2_so_sha256 trong scripts/agvn/pins.txt"
+else
+    log "THƯ VIỆN ĐÃ ĐỔI: ghi krkr2_so_sha256=$SUM vào scripts/agvn/pins.txt rồi commit cùng thư viện"
+fi

@@ -1,7 +1,9 @@
 # Engine KiriKiri cho AGVN Player (visual novel KiriKiri 2 / KiriKiri Z "Chạy nhẹ")
 
 `build-krkr2.sh` dựng engine **Kirikiroid2** (bản nối dài `YuriSizuku/Kirikiroid2Yuri`) cho Android arm64 thành
-`libkrkr2yuri.so`, cùng thư mục `assets/` của chính engine (màn hình menu, ảnh, chữ, phông). Đây là mục B5 của
+`app/src/main/jniLibs/arm64-v8a/libkrkr2yuri.so`, đặt các tệp của chính engine (màn hình menu, ảnh, chữ, phông) vào
+`app/src/main/assets/agvn/krkr2/`, và ghi `app/src/main/assets/agvn/krkr2-license.txt` (giấy phép của engine và mọi thư
+viện trong `libkrkr2yuri.so`, hiện ở màn "Giấy phép mã nguồn mở"). Đây là mục B5 của
 [`docs/agvn/hoc-tu-app-khac.md`](../../../docs/agvn/hoc-tu-app-khac.md); quyết định dùng bản này và các điều kiện kèm
 theo ghi ở [`docs/agvn/LICENSES.md`](../../../docs/agvn/LICENSES.md), mục "Xét từng món". Trạng thái, phần app và các
 bước thử máy: [`docs/agvn/kirikiri.md`](../../../docs/agvn/kirikiri.md).
@@ -12,8 +14,10 @@ bash scripts/agvn/kirikiri/build-krkr2.sh        # lần đầu khoảng 45 phú
 AGVN_KRKR2_ONLY=deps bash scripts/agvn/kirikiri/build-krkr2.sh   # chỉ dựng các thư viện phụ
 ```
 
-Kết quả nằm ở `build/agvn-krkr2/out/`. **Thư viện chưa được commit vào `app/src/main/jniLibs`**: nó chỉ vào APK cùng
-lúc với phần app gọi nó (xem `docs/agvn/kirikiri.md`), để APK không nặng thêm vì một thư viện chưa ai dùng.
+Thư viện đã commit sẵn; bản dựng app kiểm nó theo `krkr2_so_sha256` trong `scripts/agvn/pins.txt`
+(`app/agvn-krkr2.gradle`). Chỉ dựng lại khi đổi phiên bản hoặc bản vá; script báo SHA-256 mới để ghi vào `pins.txt`,
+rồi commit thư viện, assets, tệp giấy phép và `pins.txt` cùng nhau. Mã Java mà thư viện gọi theo tên nằm ở
+`app/src/krkr2` (xem `NOTICE.md` ở đó).
 
 ## Nguồn (ghim trong `sources.lock`)
 
@@ -62,8 +66,8 @@ Bản vá thêm hai thứ để chạy trong AGVN Player:
 ## Điều cần biết trước khi phát hành
 
 - **Chưa chạy trên máy nào.** Ở đây chỉ dựng và liên kết được; engine cần màn hình và OpenGL ES của điện thoại.
-- **Thư viện nặng 27,7 MB** (APK nặng thêm khoảng 11 MB), cùng 7,5 MB assets mà 7,3 MB là phông
-  `DroidSansFallback.ttf`.
+- **Thư viện nặng 27,7 MB**, cùng 7,5 MB assets mà 7,3 MB là phông `DroidSansFallback.ttf`: APK nặng thêm khoảng
+  15 MB sau khi nén.
 - **Assets lấy từ APK phát hành của bản Yuri** (`apk-assets.py`, chỉ đọc như tệp ZIP, không chạy gì): các tệp
   `ui/*.csb` phải làm bằng Cocos Studio trên PC từ nguồn `project/ui` trong kho của họ, ở đây không làm lại được.
   Script chỉ nhận tệp dữ liệu (ảnh, XML, phông, `.csb`), gặp loại khác là dừng.

@@ -112,8 +112,12 @@ Two engines are built from source and committed as libraries in `app/src/main/jn
 against its pin at every build: `libmkxp-z.so` (RPG Maker XP/VX/VX Ace, `scripts/agvn/mkxp-z/build-mkxp-z.sh`) and
 `libeasyrpg.so` (RPG Maker 2000/2003, EasyRPG Player, `scripts/agvn/easyrpg/build-easyrpg.sh`). mkxp-z is there
 twice more, with the Ruby the old RPG Makers had: `libmkxp-z-19.so` (Ruby 1.9.3) and `libmkxp-z-18.so` (Ruby 1.8.7),
-offered to a game whose scripts stop on Ruby 3.1 (`scripts/agvn/mkxp-z/old-ruby/build-mkxp-z-old-ruby.sh`). Rebuild
-one only to change its version or its patches, and commit the library with `scripts/agvn/pins.txt`.
+offered to a game whose scripts stop on Ruby 3.1 (`scripts/agvn/mkxp-z/old-ruby/build-mkxp-z-old-ruby.sh`). A third
+engine is there the same way: `libkrkr2yuri.so` (KiriKiri visual novels, Kirikiroid2Yuri on cocos2d-x,
+`scripts/agvn/kirikiri/build-krkr2.sh`; maintainer's decision 2026-12-02), with the Java classes it calls by name in
+`app/src/krkr2` and its own files in `assets/agvn/krkr2`; a game runs on it only by the player's choice in "Cách chạy",
+and only when the app finds none of its archives locked (see [`docs/agvn/kirikiri.md`](./docs/agvn/kirikiri.md)).
+Rebuild one only to change its version or its patches, and commit the library with `scripts/agvn/pins.txt`.
 
 `AGVN_OPTIONAL_PARTS` in `gradle.properties` is `bundled` by default. `download` leaves Proton 10 and Wine Mono out of
 the APK (151 MB); the app then downloads one, with the player's yes, when a game needs it. Switch it only on the

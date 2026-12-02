@@ -163,9 +163,10 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - **Đi cùng app GPL 3 thế nào:** RTP là dữ liệu của game, nằm ở bộ nhớ chung của máy (`AGVN-Player/RTP`), không
     thuộc APK và không liên kết với mã của app.
 - **Kirikiroid2Yuri, engine KiriKiri cho Android** (quyết định của anh Sơn, 02/12/2026; mục B5 của
-  [`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md)). **Đã dựng được từ mã nguồn (02/12/2026), chưa vào app**; trạng thái ở
-  [`kirikiri.md`](./kirikiri.md), nguồn và giấy phép từng thư viện ở `scripts/agvn/kirikiri/README.md` (nhánh
-  `agvn/p102-kirikiri`).
+  [`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md)). **Dựng từ mã nguồn và đã vào app (02/12/2026)** dưới dạng một cách chạy người chơi tự
+  chọn; trạng thái ở [`kirikiri.md`](./kirikiri.md), nguồn và giấy phép từng thư viện ở
+  `scripts/agvn/kirikiri/README.md`, nguyên văn các giấy phép ở `assets/agvn/krkr2-license.txt` (màn "Giấy phép mã
+  nguồn mở").
   - **Món gì:** `YuriSizuku/Kirikiroid2Yuri`, bản nối dài của `zeas2/Kirikiroid2`. Mã nguồn công khai trên GitHub.
   - **Giấy phép ghi trong kho:** engine theo giấy phép Kirikiri Z (kiểu BSD 3 điều khoản); phần phát phim lấy từ Kodi
     (GPL 2 hoặc mới hơn). Cả hai đi được cùng app GPL 3.
@@ -178,6 +179,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     - **Phần gửi tệp báo lỗi tới máy chủ bên ngoài** (`avgfun.net`) và bộ ghi crash breakpad: luật cứng 3.
     - **Đường dẫn mở trang web bên ngoài** (`zeas2.github.io`): luật cứng 3.
     - Phần mạng của FFmpeg. FFmpeg dựng kiểu LGPL (không `--enable-gpl`, không `--enable-nonfree`).
+    - Trong mã Java của cocos2d-x: kết nối tới dịch vụ game của Samsung, lời gọi SDK của OPPO, bộ tải tệp qua HTTP,
+      WebView (`app/src/krkr2/NOTICE.md`).
   - **Tệp không dựng lại được ở đây**, lấy nguyên từ nguồn chính thức và ghim SHA-256 hoặc commit:
     - assets của engine (ảnh, chữ, tệp bố cục menu, phông DroidSansFallback) lấy từ APK phát hành 1.3.9 của bản Yuri;
       chỉ nhận tệp dữ liệu, không lấy mã hay thư viện nào trong APK đó;
