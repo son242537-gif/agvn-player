@@ -46,6 +46,15 @@ final class AgvnRgssFailure {
      * one the app can download from its maker ({@link AgvnRtp}). Else the error itself.
      */
     static String message(Context context, String error, AgvnRgssConfig config) {
+        return message(context, error, config, false, false);
+    }
+
+    /**
+     * As above. {@code offerOldRuby}: a script error that the Ruby the game's engine had may not have
+     * ({@link AgvnRgssRuby}); {@code oldRubyGaveUp}: this run was on that Ruby and got no further, which is said first.
+     */
+    static String message(Context context, String error, AgvnRgssConfig config, boolean offerOldRuby,
+            boolean oldRubyGaveUp) {
         String brief = brief(error, context.getString(R.string.agvn_rgss_frames_left_out));
         String first = brief.length() > SHOWN ? brief.substring(0, SHOWN) + "…" : brief;
         if (missingRtp(error, config)) {
@@ -55,8 +64,10 @@ final class AgvnRgssFailure {
                     : R.string.agvn_rgss_missing_rtp;
             return context.getString(how, name, folder.getPath()) + "\n\n" + first;
         }
-        int intro = scriptError(error, config) ? R.string.agvn_rgss_script_failed : R.string.agvn_rgss_failed_message;
-        return context.getString(intro) + "\n\n" + first;
+        int intro = !scriptError(error, config) ? R.string.agvn_rgss_failed_message
+                : offerOldRuby ? R.string.agvn_rgss_script_failed_old_ruby : R.string.agvn_rgss_script_failed;
+        String note = oldRubyGaveUp ? context.getString(R.string.agvn_rgss_old_ruby_no_help) + "\n\n" : "";
+        return note + context.getString(intro) + "\n\n" + first;
     }
 
     /**
@@ -98,13 +109,23 @@ final class AgvnRgssFailure {
     /** As above, for a game in {@code gameDir} with no RGSS config: one EasyRPG Player ran (AgvnEasyRpgActivity). */
     static void ask(Activity a, String error, AgvnRgssConfig config, File gameDir, boolean windows,
             Runnable toWindows, Runnable close) {
+        ask(a, error, config, gameDir, windows, toWindows, close, null, false);
+    }
+
+    /**
+     * As above. {@code tryOldRuby}, when not null: the first choice of a script error is to run the game again on the
+     * Ruby its engine had, then the logs; Windows comes back if that Ruby does no better. {@code oldRubyGaveUp}: it
+     * did no better, and the message says the game is back on the Ruby it had.
+     */
+    static void ask(Activity a, String error, AgvnRgssConfig config, File gameDir, boolean windows,
+            Runnable toWindows, Runnable close, Runnable tryOldRuby, boolean oldRubyGaveUp) {
         boolean script = scriptError(error, config);
         String gameName = a.getIntent().getStringExtra("shortcut_name");
-        Runnable logs = () -> AgvnLogShare.share(a, gameName, gameDir,
-                () -> ask(a, error, config, gameDir, windows, toWindows, close));
+        Runnable again = () -> ask(a, error, config, gameDir, windows, toWindows, close, tryOldRuby, oldRubyGaveUp);
+        Runnable logs = () -> AgvnLogShare.share(a, gameName, gameDir, again);
         AlertDialog.Builder b = new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(R.string.agvn_rgss_failed_title)
-                .setMessage(message(a, error, config))
+                .setMessage(message(a, error, config, script && tryOldRuby != null, oldRubyGaveUp))
                 .setNegativeButton(R.string.agvn_close, (d, w) -> close.run())
                 .setCancelable(false);
         AgvnRtpRecipe rtp = !missingRtp(error, config) ? null
@@ -112,9 +133,12 @@ final class AgvnRgssFailure {
         if (rtp != null) {
             File root = new File(SettingsFragment.DEFAULT_WINLATOR_PATH, AgvnRgssConfig.RTP_FOLDER);
             b.setPositiveButton(AgvnRtpDialog.button(a, rtp), (d, w) -> AgvnRtpDialog.offer(a, rtp,
-                    new File(root, rtp.name), close, () -> ask(a, error, config, gameDir, windows, toWindows, close)));
+                    new File(root, rtp.name), close, again));
             if (windows) b.setNeutralButton(R.string.agvn_html_use_windows, (d, w) -> toWindows.run());
             else b.setNeutralButton(R.string.agvn_fix_send_logs, (d, w) -> logs.run());
+        } else if (script && tryOldRuby != null) {
+            b.setPositiveButton(R.string.agvn_rgss_try_old_ruby, (d, w) -> tryOldRuby.run());
+            b.setNeutralButton(R.string.agvn_fix_send_logs, (d, w) -> logs.run());
         } else if (script) {
             b.setPositiveButton(R.string.agvn_fix_send_logs, (d, w) -> logs.run());
             if (windows) b.setNeutralButton(R.string.agvn_rgss_try_windows, (d, w) -> toWindows.run());
@@ -133,7 +157,8 @@ final class AgvnRgssFailure {
         File dir = new File(new File(AgvnSessionLog.root(), AgvnLogFolders.safeName(gameName)),
                 new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new Date()));
         if (config == null || !dir.mkdirs()) return;
-        FileUtils.writeString(new File(dir, AgvnSessionLog.SUMMARY), "runner=rgss (mkxp-z)\nrgss=" + config.rgss + "\ngame="
+        FileUtils.writeString(new File(dir, AgvnSessionLog.SUMMARY), "runner=rgss (mkxp-z)\nruby=" + config.ruby
+                + "\nrgss=" + config.rgss + "\ngame="
                 + config.gameDir + "\nrtp=" + config.rtpDirs + "\nmissingRtp=" + config.missingRtp + "\nend=error\n");
         FileUtils.writeString(new File(dir, "loi-game.txt"), error);
         String files = config.filesLog != null

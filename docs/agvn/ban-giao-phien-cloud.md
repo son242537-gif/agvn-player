@@ -27,7 +27,7 @@ phải tệp này.
 |---|---|
 | Nhánh phát hành (PC của anh đang theo nhánh này) | `claude/determined-heisenberg-b3f8co` |
 | Bản đã phát hành cho mọi máy | 0.1.117 (code 126), tag `v0.1.117` |
-| Bản thử đã chuẩn bị, **anh chưa đăng** | 0.1.118 (code 128) trên nhánh phát hành |
+| Bản thử đã chuẩn bị, **anh chưa đăng** | 0.1.118 (code 129) trên nhánh phát hành |
 | Tag `ban-thu` hiện tại | vẫn là bản cũ `d42720a4` |
 | Bản dự phòng để quay về | `agvn/backup-0.1.115` |
 | `agvn/main` | cũ (`425772ef`); chỉ anh gộp qua PR, phiên cloud không đẩy thẳng |
@@ -45,7 +45,7 @@ phải tệp này.
   powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -BanThu
   ```
 
-## Trong bản thử 128 có gì (chưa thứ nào chạy trên máy thật)
+## Trong bản thử 129 có gì (chưa thứ nào chạy trên máy thật)
 
 | Mục | Nhánh | Tài liệu và các bước thử máy |
 |---|---|---|
@@ -53,13 +53,14 @@ phải tệp này.
 | B4: RPG Maker 2000/2003 bằng EasyRPG Player (`libeasyrpg.so`) | `agvn/p99-easyrpg` | `engine-rieng.md`, "Đợt 5" |
 | B1: Ren'Py 6/7 bằng Ren'Py 7.8.7 | `agvn/p97-renpy7` | `engine-rieng.md`, "Đợt 2" |
 | C1: tải Proton 10 và Wine Mono khi cần, **đang tắt** | `agvn/p96-thanh-phan-tai-khi-can` | `thanh-phan-tai-khi-can.md` |
-| Phần nền của B3 (chỉ script và tài liệu, không vào APK) | `agvn/p100-mkxpz-ruby-cu` | `scripts/agvn/mkxp-z/old-ruby/README.md` |
+| B3: Ruby đời cũ (1.8.7, 1.9.3) cho game RPG Maker dừng vì lỗi script | `agvn/p100-mkxpz-ruby-cu` | `engine-rieng.md`, "Đợt 6" |
 
 Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md).
 
 ## Đang chờ anh Sơn
 
-1. Đăng bản thử 128 và thử máy ba mục C4, B4, B1.
+1. Đăng bản thử 129 và thử máy bốn mục C4, B4, B1, B3. APK nặng hơn bản 0.1.117 khoảng 13 MB vì hai thư viện của
+   B3; nếu anh muốn nhẹ lại, hai thư viện đó chuyển được sang "tải khi cần" (C1).
 2. Giấy phép RTP (`LICENSES.md`, mục "Gói RTP"): app lấy tệp ra khỏi bộ cài của hãng mà không chạy bộ cài. Em đọc đó
    là giải nén, không phải dịch ngược; anh chưa nói đồng ý hay không.
 3. Bộ dọn rác của Ruby và thanh ghi trên Android (`scripts/agvn/mkxp-z/old-ruby/README.md`, mục "Bộ dọn rác"). Đã đo
@@ -78,10 +79,10 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 
 ## Việc kế tiếp của phiên cloud (theo thứ tự)
 
-1. **Nghe kết quả thử máy bản 128** nếu anh có, sửa trước.
-2. **B3 phần còn lại**, theo đúng danh sách "Còn phải làm trước khi vào app" trong
-   `scripts/agvn/mkxp-z/old-ruby/README.md`: bản vá dọn rác, Zlib, bảng mã, đưa bước dựng mkxp-z vào script, 20 script
-   nạp trước cho Ruby cũ, lời mời trong app. Ruby 3.1 vẫn là mặc định; Ruby cũ chỉ được mời khi game dừng vì lỗi script.
+1. **Nghe kết quả thử máy bản 129** nếu anh có, sửa trước.
+2. **B3 đã xong phần mã** (02/12/2026). Còn lại sau khi thử máy: các script nạp trước chưa có cho Ruby cũ (tìm tệp
+   sai bảng mã, DLL của game trong `rescue`), và đo chỗ hở của bộ dọn rác trên Ruby 3.1.3 nếu anh muốn
+   (`scripts/agvn/mkxp-z/old-ruby/README.md`).
 3. **RTP 2000/2003** cho B4: bộ cài của hãng khác ba gói đã làm ở C4, nên phải viết cách giải nén riêng, và xét
    giấy phép của từng gói trên `https://www.rpgmakerweb.com/run-time-package` trước khi làm. Hai tệp ở
    `https://assets.rpgmakerweb.com/`, đo ngày 02/12/2026 (kiểm lại khi tải):

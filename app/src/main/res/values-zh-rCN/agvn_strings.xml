@@ -98,6 +98,9 @@
     <string name="agvn_rgss_script_failed">游戏脚本因下面的错误而停止。用 Windows 运行通常也会停在同一处，所以请把日志发给 AGVN。游戏的原始错误：</string>
     <string name="agvn_rgss_frames_left_out">… 省略了中间的 %1$d 行 …</string>
     <string name="agvn_rgss_try_windows">试试用 Windows 运行</string>
+    <string name="agvn_rgss_try_old_ruby">试试旧版 Ruby</string>
+    <string name="agvn_rgss_script_failed_old_ruby">游戏脚本因下面的错误而停止。老的 RPG Maker 游戏有时只有在它当年用的旧版 Ruby 上才能正常运行。点“试试旧版 Ruby”，用旧版重新运行游戏。如果没有更好，下次应用会让游戏按原来的方式运行。游戏的原始错误：</string>
+    <string name="agvn_rgss_old_ruby_no_help">旧版 Ruby 也无法运行这个游戏，所以从下次起游戏按原来的方式运行。</string>
     <string name="agvn_rgss_missing_rtp">游戏需要 RPG Maker 的 RTP 包“%1$s”，但手机上还没有。\n\n解决方法：把 RTP %1$s 文件夹（从已安装 RTP 的电脑上获取）复制到 %2$s，然后重新打开游戏。或者点“用 Windows 运行”，在 Windows 中安装 RTP：轻量运行也能使用这个 RTP。\n\n游戏的原始错误：</string>
     <string name="agvn_import_preview_japanese">Windows 语言：日语（让日文游戏的文字正常显示）</string>
     <string name="agvn_controls_pc">电脑</string>

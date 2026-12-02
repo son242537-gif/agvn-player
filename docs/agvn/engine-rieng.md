@@ -423,6 +423,44 @@ trên máy thật nào.**
       mã nguồn mở" có thêm phần "RPG Maker 2000/2003".
   11. So RAM và nhiệt với khi chạy bằng Windows: `adb shell dumpsys meminfo com.agvn.player:easyrpg`.
 
+## Đợt 6: Ruby đời cũ cho RPG Maker XP/VX/VX Ace
+
+Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B3), trên nhánh `agvn/p100-mkxpz-ruby-cu`.
+**Chưa chạy trên máy thật nào.** Phần dựng thư viện và các kiểm tra trên máy dựng ghi ở
+[`scripts/agvn/mkxp-z/old-ruby/README.md`](../../scripts/agvn/mkxp-z/old-ruby/README.md).
+
+- **Vì sao:** "Chạy nhẹ" chạy script của game bằng Ruby 3.1. RPG Maker XP và VX viết cho Ruby 1.8, VX Ace cho Ruby
+  1.9. Phần lớn script chạy được nhờ các script nạp trước, nhưng có thứ không bù được, như cú pháp chỉ Ruby 1.8 có
+  (`when 1: lệnh`): game dừng ở hộp "Script của game dừng vì lỗi" ngay khi nạp. MTool mang ba bản mkxp-z vì lý do này.
+- **Cách làm:** mkxp-z được dựng thêm hai lần, với Ruby 1.9.3 (`libmkxp-z-19.so`) và Ruby 1.8.7
+  (`libmkxp-z-18.so`), từ bản phát hành chính thức của Ruby. APK nặng thêm khoảng 13 MB (30 MB trên máy sau khi
+  cài).
+- **Trong app (`AgvnRgssRuby`):**
+  - **Mọi game vẫn mở bằng Ruby 3.1.** Game đang chạy tốt không đổi gì, không thêm câu hỏi nào.
+  - Khi game dừng vì **lỗi script** (không phải thiếu RTP, không phải DLL của Windows), hộp báo lỗi có nút **"Thử
+    Ruby đời cũ"** ở vị trí chính, "Gửi nhật ký" bên cạnh. Bấm thì game mở lại ngay bằng Ruby của đời máy nó: 1.8 cho
+    XP và VX, 1.9 cho VX Ace.
+  - Ruby cũ **được giữ** cho game đó khi nó chạy game xa hơn Ruby 3.1 ít nhất 15 giây (cộng dồn qua các lần chơi).
+  - Ruby cũ **bị bỏ** khi nó dừng vì lỗi mà chưa đi xa hơn, hoặc khi hai lần mở liền đều tắt đột ngột. Game quay về
+    Ruby 3.1, hộp báo lỗi nói rõ điều đó, và **không mời lại**. Lúc này nút "Thử chạy bằng Windows" trở lại như cũ.
+  - Nhật ký ghi `ruby=1.8.7` hoặc `ruby=1.9.3` trong `tom-tat.txt` khi game chạy bằng Ruby cũ.
+- **Khác với Ruby 3.1 khi chạy bằng Ruby cũ:** bộ script nạp trước là bản viết riêng (`assets/agvn/mkxp-z/old/`), đủ
+  Win32API giả, màn hình, `.ini`, phím, chuột, DL, tua nhanh và HUD. Chưa có: tìm tệp khi tên bị sai bảng mã, và DLL
+  riêng của game báo lỗi trong `rescue`. Game cần hai thứ đó có thể chạy kém hơn trên Ruby cũ.
+- **Điều chưa biết, phải thử máy:** hai thư viện chưa chạy lần nào trên điện thoại. Trên máy dựng em chạy được
+  chính bản Ruby Android (qua giả lập) với script thử, nhưng không chạy được mkxp-z (cần màn hình và GPU của Android).
+- **Thử máy:** cần một game XP hoặc VX và một game VX Ace đang dừng vì lỗi script khi "Chạy nhẹ". Dễ kiếm nhất là
+  game XP báo `SyntaxError` ngay lúc mở.
+  1. Mở game đó: hộp "Game bị dừng vì lỗi" có nút "Thử Ruby đời cũ". Bấm: game tự mở lại.
+  2. Game vào được màn tiêu đề, có hình, có tiếng, phím ảo đi lại được, lưu và tải save được.
+  3. Chơi quá nửa phút, thoát bằng menu của app, mở lại: game vẫn chạy bằng Ruby cũ, không hỏi gì.
+  4. "Tua nhanh" và số khung hình trên HUD hoạt động như với game khác.
+  5. Gửi nhật ký của game này: `tom-tat.txt` có dòng `ruby=1.8.7` (XP, VX) hoặc `ruby=1.9.3` (VX Ace).
+  6. Một game dừng vì lỗi script mà Ruby cũ cũng không cứu được: sau khi bấm "Thử Ruby đời cũ", hộp lỗi hiện lại với
+     câu "Ruby đời cũ cũng không chạy được game này…"; mở lần nữa thì hộp lỗi như cũ, không còn nút "Thử Ruby đời cũ".
+  7. Một game XP/VX/VX Ace đang chạy tốt: không thấy gì khác trước.
+  8. Game thiếu RTP: hộp vẫn mời "Tải RTP" như bản 0.1.118, không mời Ruby cũ.
+
 ## Save của game Chạy nhẹ (bản 0.1.24)
 
 Chỗ để save của từng loại game: xem "Save, Nhập save và Xuất save" ở phần chung bên trên.

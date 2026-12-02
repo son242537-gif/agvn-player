@@ -2,8 +2,8 @@
 
 Làm ngày 02/12/2026 trên nhánh `agvn/p100-mkxpz-ruby-cu` (mục B3 của
 [`hoc-tu-app-khac.md`](../../../../docs/agvn/hoc-tu-app-khac.md)). Hai thư viện `libmkxp-z-19.so` và `libmkxp-z-18.so`
-dựng lại được bằng script và đã nằm trong `app/src/main/jniLibs`. **Chưa thư viện nào chạy trên máy thật:** mọi kiểm
-tra dưới đây là trên máy dựng (chạy bản Android bằng qemu). Phần còn lại ghi ở cuối tệp.
+dựng lại được bằng script, nằm trong `app/src/main/jniLibs`, và app đã biết dùng. **Chưa thư viện nào chạy trên máy
+thật:** mọi kiểm tra dưới đây là trên máy dựng (chạy bản Android bằng qemu). Phần còn lại ghi ở cuối tệp.
 
 ## Vì sao
 
@@ -109,13 +109,18 @@ cũ nên Ruby cũ không cần.
   **chưa đo** (cần dựng riêng Ruby 3.1.3 rồi chạy cùng bài thử). Game RPG Maker hiếm khi tạo luồng, chưa có báo cáo
   nào quy được về nó, và thư viện đó chỉ dựng lại khi anh Sơn đồng ý.
 
+## Trong app
+
+Mọi game vẫn mở bằng Ruby 3.1. Khi game dừng vì lỗi script, hộp báo lỗi mời "Thử Ruby đời cũ" (1.8 cho XP và VX, 1.9
+cho VX Ace); Ruby cũ được giữ khi nó chạy game xa hơn, bị bỏ và không mời lại khi không hơn (`AgvnRgssRuby`). Cách
+hoạt động và các bước thử máy: [`docs/agvn/engine-rieng.md`](../../../../docs/agvn/engine-rieng.md), "Đợt 6".
+
 ## Còn phải làm
 
-1. **Trong app** (đang làm): Ruby 3.1 vẫn là mặc định cho mọi game. Khi game dừng vì lỗi script, hộp báo lỗi mời
-   "thử Ruby đời cũ" (1.8 cho XP và VX, 1.9 cho VX Ace); không giúp được thì không mời lại.
-2. **Thử máy:** một game XP dùng cú pháp `when x:`; một game VX; một game VX Ace đang lỗi script trên Ruby 3.1.
-3. Đo chỗ hở "luồng đang chờ" trên Ruby 3.1.3 (mục "Bộ dọn rác"), nếu anh Sơn muốn.
-4. Các script còn thiếu của thư mục `old/` (mục trên), khi có game cần.
+1. **Thử máy** (`engine-rieng.md`, "Đợt 6"): chưa thư viện nào chạy trên điện thoại.
+2. Đo chỗ hở "luồng đang chờ" trên Ruby 3.1.3 (mục "Bộ dọn rác"), nếu anh Sơn muốn.
+3. Các script còn thiếu của thư mục `old/` (mục "Script nạp trước"), khi có game cần.
+4. Nếu muốn APK nhẹ lại: hai thư viện này hợp với cách "tải khi cần" của mục C1 (chỉ game lỗi script mới dùng tới).
 
 ## Cách chạy
 

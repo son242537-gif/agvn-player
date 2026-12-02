@@ -98,6 +98,9 @@
     <string name="agvn_rgss_script_failed">Script của game dừng vì lỗi bên dưới. Chạy bằng Windows thường cũng dừng ở cùng chỗ đó, nên hãy gửi nhật ký cho AGVN. Lỗi gốc của game:</string>
     <string name="agvn_rgss_frames_left_out">… bỏ bớt %1$d dòng ở giữa …</string>
     <string name="agvn_rgss_try_windows">Thử chạy bằng Windows</string>
+    <string name="agvn_rgss_try_old_ruby">Thử Ruby đời cũ</string>
+    <string name="agvn_rgss_script_failed_old_ruby">Script của game dừng vì lỗi bên dưới. Game RPG Maker đời cũ đôi khi chỉ chạy đúng với bản Ruby đời cũ của nó. Bấm \"Thử Ruby đời cũ\" để chạy lại game bằng bản đó. Nếu không hơn, lần sau app tự cho game chạy lại như trước. Lỗi gốc của game:</string>
+    <string name="agvn_rgss_old_ruby_no_help">Ruby đời cũ cũng không chạy được game này, nên từ lần sau game chạy lại như trước.</string>
     <string name="agvn_rgss_missing_rtp">Game cần gói RTP \"%1$s\" của RPG Maker mà máy chưa có.\n\nCách sửa: chép thư mục RTP %1$s (lấy từ máy tính đã cài RTP) vào %2$s rồi mở lại game. Hoặc bấm \"Chạy bằng Windows\" và cài RTP trong Windows: Chạy nhẹ cũng dùng được RTP đó.\n\nLỗi gốc của game:</string>
     <string name="agvn_import_preview_japanese">Ngôn ngữ Windows: tiếng Nhật (để chữ trong game Nhật không bị lỗi)</string>
     <string name="agvn_controls_pc">Máy tính</string>

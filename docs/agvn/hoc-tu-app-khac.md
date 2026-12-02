@@ -146,12 +146,13 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   trình riêng, dùng chung phần Java với Ren'Py 8.5.3. Chi tiết và các bước thử máy ở `engine-rieng.md`, "Đợt 2".
   Ghi chú cũ: `engine-rieng.md` đã có "Đợt 2: Ren'Py 7". GVNVH giải bài trùng tên lớp Java bằng một bản sao RAPT dưới tên
   gói khác, chạy trong tiến trình riêng. Tốn khoảng 30 MB.
-- **B3:** phần nền xong 02/12/2026 trên nhánh `agvn/p100-mkxpz-ruby-cu`, **chưa vào app**
-  ([`scripts/agvn/mkxp-z/old-ruby/README.md`](../../scripts/agvn/mkxp-z/old-ruby/README.md)). Ruby 1.9.3 và 1.8.7 dựng
-  được cho Android arm64 và chạy đúng dưới giả lập; mkxp-z dựng và liên kết được với cả hai (14 MB và 13 MB). Đã vá
-  bộ dọn rác: trên Android nó không đọc được thanh ghi qua `jmp_buf`, và Ruby 1.9.3 vì thế bỏ sót đối tượng khi một
-  fiber nhường hoặc một luồng đang chờ (đo và vá trong README đó). Còn: Zlib, bảng mã, script nạp trước cho Ruby cũ,
-  lời mời trong app.
+- **B3:** mã xong 02/12/2026 trên nhánh `agvn/p100-mkxpz-ruby-cu`, **chưa thử máy**. mkxp-z dựng thêm với Ruby 1.9.3
+  (`libmkxp-z-19.so`) và Ruby 1.8.7 (`libmkxp-z-18.so`), có Zlib, bảng mã và bản vá cho bộ dọn rác (trên Android nó
+  không đọc được thanh ghi qua `jmp_buf`; Ruby 1.9.3 vì thế bỏ sót đối tượng khi một fiber nhường hoặc một luồng đang
+  chờ). Mọi game vẫn mở bằng Ruby 3.1; game dừng vì lỗi script thì hộp lỗi mời "Thử Ruby đời cũ", giữ khi nó đi xa
+  hơn, bỏ và không mời lại khi không hơn. APK nặng thêm khoảng 13 MB. Chi tiết dựng:
+  [`scripts/agvn/mkxp-z/old-ruby/README.md`](../../scripts/agvn/mkxp-z/old-ruby/README.md); trong app và các bước thử
+  máy: `engine-rieng.md`, "Đợt 6".
 - **B4:** mã xong 02/12/2026 trên nhánh `agvn/p99-easyrpg`, chưa thử máy: EasyRPG Player 0.8.1.1 dựng từ mã nguồn
   thành `libeasyrpg.so` (9 MB), chạy trong tiến trình riêng `:easyrpg`. Game 2000/2003 mới thêm chạy bằng "Chạy nhẹ";
   game đang chạy bằng Windows giữ nguyên. Chi tiết và các bước thử máy ở `engine-rieng.md`, "Đợt 5". Còn thiếu: tải

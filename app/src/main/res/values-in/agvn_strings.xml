@@ -98,6 +98,9 @@
     <string name="agvn_rgss_script_failed">Script game berhenti karena error di bawah. Dengan Windows biasanya juga berhenti di tempat yang sama, jadi kirim log ke AGVN. Error asli dari game:</string>
     <string name="agvn_rgss_frames_left_out">… %1$d baris di tengah dilewati …</string>
     <string name="agvn_rgss_try_windows">Coba jalankan dengan Windows</string>
+    <string name="agvn_rgss_try_old_ruby">Coba Ruby lama</string>
+    <string name="agvn_rgss_script_failed_old_ruby">Script game berhenti karena error di bawah. Game RPG Maker lama kadang hanya berjalan benar dengan Ruby lama yang dipakainya dulu. Ketuk \"Coba Ruby lama\" untuk menjalankan game lagi dengan Ruby itu. Kalau tidak lebih baik, lain kali aplikasi kembali ke cara sebelumnya. Error asli dari game:</string>
+    <string name="agvn_rgss_old_ruby_no_help">Ruby lama juga tidak bisa menjalankan game ini, jadi mulai lain kali game berjalan seperti sebelumnya.</string>
     <string name="agvn_rgss_missing_rtp">Game butuh paket RTP \"%1$s\" dari RPG Maker yang belum ada di ponsel.\n\nCara memperbaiki: salin folder RTP %1$s (dari komputer yang sudah memasang RTP) ke %2$s lalu buka lagi game. Atau ketuk \"Jalankan dengan Windows\" dan pasang RTP di Windows: Mode Ringan juga bisa memakai RTP itu.\n\nError asli dari game:</string>
     <string name="agvn_import_preview_japanese">Bahasa Windows: Jepang (agar teks di game Jepang tidak rusak)</string>
     <string name="agvn_controls_pc">Komputer</string>
