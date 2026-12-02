@@ -79,7 +79,8 @@ public class AgvnRenpyPy2Test {
         File engine7 = new File("/data/renpy7");
         Map<String, String> seven = AgvnRenpyGame.environment(engine7, r7, logs, "/base.apk", q, false);
         assertEquals(r7.getPath(), seven.get("ANDROID_OLD_PUBLIC"));
-        assertEquals("/data/renpy7", seven.get("ANDROID_PRIVATE"));
+        // spelled as the machine running the tests spells paths: a Windows PC writes it with backslashes
+        assertEquals(engine7.getPath(), seven.get("ANDROID_PRIVATE"));
         assertFalse(seven.containsKey("AGVN_RENPY_PY2"));
     }
 
