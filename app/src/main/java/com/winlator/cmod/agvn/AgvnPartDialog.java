@@ -146,7 +146,7 @@ final class AgvnPartDialog {
     }
 
     /** The phone is on a network that is paid by the byte (mobile data, mostly). */
-    private static boolean metered(Context ctx) {
+    static boolean metered(Context ctx) {
         try {
             ConnectivityManager cm = (ConnectivityManager) ctx.getSystemService(Context.CONNECTIVITY_SERVICE);
             return cm != null && cm.getActiveNetworkInfo() != null && cm.isActiveNetworkMetered();

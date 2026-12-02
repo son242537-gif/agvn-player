@@ -41,14 +41,19 @@ final class AgvnRgssFailure {
         return missingFile && config != null && !config.missingRtp.isEmpty();
     }
 
-    /** A missing file while an RTP the game asks for is not on the phone: how to add that RTP. Else the error itself. */
+    /**
+     * A missing file while an RTP the game asks for is not on the phone: how to add that RTP, by "Tải RTP" when it is
+     * one the app can download from its maker ({@link AgvnRtp}). Else the error itself.
+     */
     static String message(Context context, String error, AgvnRgssConfig config) {
         String brief = brief(error, context.getString(R.string.agvn_rgss_frames_left_out));
         String first = brief.length() > SHOWN ? brief.substring(0, SHOWN) + "…" : brief;
         if (missingRtp(error, config)) {
             String name = config.missingRtp.get(0);
             File folder = new File(new File(SettingsFragment.DEFAULT_WINLATOR_PATH, AgvnRgssConfig.RTP_FOLDER), name);
-            return context.getString(R.string.agvn_rgss_missing_rtp, name, folder.getPath()) + "\n\n" + first;
+            int how = AgvnRtp.idFor(config.rgss, name) != null ? R.string.agvn_rtp_missing
+                    : R.string.agvn_rgss_missing_rtp;
+            return context.getString(how, name, folder.getPath()) + "\n\n" + first;
         }
         int intro = scriptError(error, config) ? R.string.agvn_rgss_script_failed : R.string.agvn_rgss_failed_message;
         return context.getString(intro) + "\n\n" + first;
@@ -82,6 +87,8 @@ final class AgvnRgssFailure {
      * Asks what to do about {@code error}. A script error offers "Gửi nhật ký" first and Windows only as a try: report
      * of 21/10/2026, the player took "Chạy bằng Windows" for an OK, and the game moved to Wine for good and stayed
      * black. Anything else offers Windows first. After the logs are sent, the same question comes back.
+     * <p>A game that stopped for a file of an RTP the phone lacks, when that RTP is one its maker gives away
+     * ({@link AgvnRtp}): the first choice is to download it, then Windows, and the logs stay in the game's ⋮ menu.
      */
     static void ask(Activity a, String error, AgvnRgssConfig config, boolean windows, Runnable toWindows,
             Runnable close) {
@@ -94,7 +101,15 @@ final class AgvnRgssFailure {
                 .setMessage(message(a, error, config))
                 .setNegativeButton(R.string.agvn_close, (d, w) -> close.run())
                 .setCancelable(false);
-        if (script) {
+        AgvnRtpRecipe rtp = !missingRtp(error, config) ? null
+                : AgvnRtp.forMissing(a, config.rgss, config.missingRtp.get(0));
+        if (rtp != null) {
+            File root = new File(SettingsFragment.DEFAULT_WINLATOR_PATH, AgvnRgssConfig.RTP_FOLDER);
+            b.setPositiveButton(AgvnRtpDialog.button(a, rtp), (d, w) -> AgvnRtpDialog.offer(a, rtp,
+                    new File(root, rtp.name), close, () -> ask(a, error, config, windows, toWindows, close)));
+            if (windows) b.setNeutralButton(R.string.agvn_html_use_windows, (d, w) -> toWindows.run());
+            else b.setNeutralButton(R.string.agvn_fix_send_logs, (d, w) -> logs.run());
+        } else if (script) {
             b.setPositiveButton(R.string.agvn_fix_send_logs, (d, w) -> logs.run());
             if (windows) b.setNeutralButton(R.string.agvn_rgss_try_windows, (d, w) -> toWindows.run());
         } else {

@@ -434,6 +434,20 @@
     <string name="agvn_part_server">Hindi na-download ang %1$s: sumagot ng error %2$d ang GitHub.</string>
     <string name="agvn_part_damaged">Hindi tugma sa orihinal ang na-download na %1$s, kaya binura ito ng app. Subukan muli.</string>
     <string name="agvn_part_write">Hindi na-download ang %1$s: hindi masulatan ang storage ng app. Tingnan ang bakanteng storage.</string>
+    <!-- An official RPG Maker RTP downloaded from its maker when a game misses it (agvn/AgvnRtp) -->
+    <string name="agvn_rtp_missing">Kailangan ng game ang RTP package na \"%1$s\" ng RPG Maker na wala pa sa phone.\n\nPindutin ang \"I-download ang RTP\" para i-download ito ng app mula sa opisyal na site ng RPG Maker at i-install sa %2$s. Isang beses lang ito para sa lahat ng game na gumagamit ng RTP na ito.\n\nOrihinal na error ng game:</string>
+    <string name="agvn_rtp_download">I-download ang RTP (%1$s)</string>
+    <string name="agvn_rtp_title">RTP %1$s ng RPG Maker</string>
+    <string name="agvn_rtp_license_intro">Ang RTP ay ang pinagsasaluhang mga larawan at musika ng RPG Maker. Libre itong ibinibigay ng gumawa para malaro ang mga game na gawa sa RPG Maker, at hindi nito pinapayagang ibenta o ipamahagi ulit. Ida-download ng app ang RTP %1$s (%2$s) mula sa opisyal na site na rpgmakerweb.com at ii-install sa phone.\n\nNasa ibaba ang lisensya ng gumawa (Ingles). Kapag pinindot ang \"Sumang-ayon at i-download\", tinatanggap mo ang lisensyang ito.</string>
+    <string name="agvn_rtp_agree">Sumang-ayon at i-download</string>
+    <string name="agvn_rtp_progress">%1$s sa %2$s ang na-download</string>
+    <string name="agvn_rtp_unpacking">Ini-install: %1$s sa %2$s</string>
+    <string name="agvn_rtp_done">Naka-install na ang RTP %1$s. Buksan ulit ang game.</string>
+    <string name="agvn_rtp_no_space">Kulang ang storage para i-download at i-install ang RTP: %1$s ang kailangan, %2$s ang bakante.</string>
+    <string name="agvn_rtp_network">Hindi na-download ang RTP: walang network, o hindi maabot ang site ng RPG Maker. Nakatago ang na-download na; itutuloy ito ng app sa susunod.</string>
+    <string name="agvn_rtp_server">Hindi na-download ang RTP: sumagot ng error %1$d ang site ng RPG Maker.</string>
+    <string name="agvn_rtp_changed">Hindi ang RTP na kilala ng app ang na-download na file, kaya binura ito ng app. Subukan muli. Kung maulit, pinalitan na ng gumawa ang file: ipadala ang logs para ma-update ng AGVN.</string>
+    <string name="agvn_rtp_write">Hindi na-install ang RTP: hindi masulatan ang storage. Tingnan ang bakanteng storage at subukan muli.</string>
     <string name="agvn_controller_gone">Kaka-disconnect lang ng device na ito. I-on o ikabit ulit, saka buksan ulit.</string>
     <string name="agvn_bar_sets">On-screen key layouts: i-load, i-save, i-edit</string>
     <string name="agvn_light_sets">Key layouts: i-load, i-save</string>

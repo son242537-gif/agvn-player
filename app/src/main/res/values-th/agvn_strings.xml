@@ -444,6 +444,20 @@
     <string name="agvn_part_server">ยังดาวน์โหลด %1$s ไม่ได้: GitHub ตอบกลับด้วยข้อผิดพลาด %2$d</string>
     <string name="agvn_part_damaged">ไฟล์ %1$s ที่ดาวน์โหลดไม่ตรงกับต้นฉบับ แอปจึงลบทิ้ง ลองอีกครั้ง</string>
     <string name="agvn_part_write">ยังดาวน์โหลด %1$s ไม่ได้: เขียนลงพื้นที่ของแอปไม่ได้ ตรวจสอบพื้นที่ว่าง</string>
+    <!-- An official RPG Maker RTP downloaded from its maker when a game misses it (agvn/AgvnRtp) -->
+    <string name="agvn_rtp_missing">เกมต้องใช้แพ็ก RTP \"%1$s\" ของ RPG Maker ที่เครื่องยังไม่มี\n\nกด \"ดาวน์โหลด RTP\" เพื่อให้แอปดาวน์โหลดจากเว็บไซต์ทางการของ RPG Maker แล้วติดตั้งไว้ที่ %2$s ทำครั้งเดียวใช้ได้กับทุกเกมที่ใช้ RTP นี้\n\nข้อผิดพลาดต้นฉบับของเกม:</string>
+    <string name="agvn_rtp_download">ดาวน์โหลด RTP (%1$s)</string>
+    <string name="agvn_rtp_title">RTP %1$s ของ RPG Maker</string>
+    <string name="agvn_rtp_license_intro">RTP คือชุดภาพและเพลงที่เกม RPG Maker ใช้ร่วมกัน ผู้ผลิตแจกฟรีเพื่อใช้เล่นเกมที่สร้างด้วย RPG Maker และไม่อนุญาตให้ขายหรือแจกจ่ายต่อ แอปจะดาวน์โหลด RTP %1$s (%2$s) จากเว็บไซต์ทางการ rpgmakerweb.com แล้วติดตั้งลงในเครื่อง\n\nด้านล่างคือสัญญาอนุญาตของผู้ผลิต (ภาษาอังกฤษ) การกด \"ยอมรับและดาวน์โหลด\" หมายความว่าคุณยอมรับสัญญาอนุญาตนี้</string>
+    <string name="agvn_rtp_agree">ยอมรับและดาวน์โหลด</string>
+    <string name="agvn_rtp_progress">ดาวน์โหลดแล้ว %1$s จาก %2$s</string>
+    <string name="agvn_rtp_unpacking">กำลังติดตั้ง %1$s จาก %2$s</string>
+    <string name="agvn_rtp_done">ติดตั้ง RTP %1$s แล้ว เปิดเกมใหม่อีกครั้ง</string>
+    <string name="agvn_rtp_no_space">พื้นที่ไม่พอสำหรับดาวน์โหลดและติดตั้ง RTP: ต้องใช้ %1$s เหลือว่าง %2$s</string>
+    <string name="agvn_rtp_network">ยังดาวน์โหลด RTP ไม่ได้: ไม่มีเครือข่าย หรือเชื่อมต่อเว็บไซต์ของ RPG Maker ไม่ได้ ส่วนที่ดาวน์โหลดแล้วถูกเก็บไว้ ครั้งหน้าแอปจะดาวน์โหลดต่อ</string>
+    <string name="agvn_rtp_server">ยังดาวน์โหลด RTP ไม่ได้: เว็บไซต์ของ RPG Maker ตอบกลับด้วยข้อผิดพลาด %1$d</string>
+    <string name="agvn_rtp_changed">ไฟล์ที่ดาวน์โหลดไม่ใช่ RTP ที่แอปรู้จัก แอปจึงลบทิ้ง ลองอีกครั้ง หากยังเป็นเหมือนเดิม แสดงว่าผู้ผลิตเปลี่ยนไฟล์แล้ว: ส่งล็อกเพื่อให้ AGVN อัปเดต</string>
+    <string name="agvn_rtp_write">ยังติดตั้ง RTP ไม่ได้: เขียนลงพื้นที่จัดเก็บไม่ได้ ตรวจสอบพื้นที่ว่างแล้วลองอีกครั้ง</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">อุปกรณ์นี้เพิ่งตัดการเชื่อมต่อ โปรดเปิดหรือเสียบใหม่แล้วเปิดหน้านี้อีกครั้ง</string>
     <!-- "Bộ phím ảo" of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->

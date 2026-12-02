@@ -444,6 +444,20 @@
     <string name="agvn_part_server">%1$s was not downloaded: GitHub answered error %2$d.</string>
     <string name="agvn_part_damaged">The downloaded %1$s does not match the original, so the app deleted it. Try again.</string>
     <string name="agvn_part_write">%1$s was not downloaded: the app\'s storage could not be written. Check the free storage.</string>
+    <!-- An official RPG Maker RTP downloaded from its maker when a game misses it (agvn/AgvnRtp) -->
+    <string name="agvn_rtp_missing">The game needs RPG Maker\'s RTP \"%1$s\", which this phone doesn\'t have.\n\nTap \"Download RTP\" and the app downloads it from RPG Maker\'s official site and installs it into %2$s. Once is enough for every game that uses this RTP.\n\nThe game\'s original error:</string>
+    <string name="agvn_rtp_download">Download RTP (%1$s)</string>
+    <string name="agvn_rtp_title">RPG Maker\'s RTP %1$s</string>
+    <string name="agvn_rtp_license_intro">The RTP is RPG Maker\'s shared set of pictures and music. Its maker gives it away for playing games made with RPG Maker, and does not allow selling or sharing it. The app will download RTP %1$s (%2$s) from the official site rpgmakerweb.com and install it on the phone.\n\nBelow is the maker\'s license. By tapping \"Agree and download\" you accept it.</string>
+    <string name="agvn_rtp_agree">Agree and download</string>
+    <string name="agvn_rtp_progress">%1$s of %2$s downloaded</string>
+    <string name="agvn_rtp_unpacking">Installing %1$s of %2$s</string>
+    <string name="agvn_rtp_done">RTP %1$s is installed. Open the game again.</string>
+    <string name="agvn_rtp_no_space">Not enough storage to download and install the RTP: %1$s needed, %2$s free.</string>
+    <string name="agvn_rtp_network">The RTP was not downloaded: no network, or RPG Maker\'s site cannot be reached. What was downloaded is kept; the app goes on from it next time.</string>
+    <string name="agvn_rtp_server">The RTP was not downloaded: RPG Maker\'s site answered error %1$d.</string>
+    <string name="agvn_rtp_changed">The downloaded file is not the RTP the app knows, so the app deleted it. Try again. If it happens again, the maker has changed the file: send the logs so AGVN can update.</string>
+    <string name="agvn_rtp_write">The RTP was not installed: the storage could not be written. Check the free storage and try again.</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">This device just disconnected. Turn it on or plug it back in, then open this again.</string>
     <!-- On-screen key sets of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->
