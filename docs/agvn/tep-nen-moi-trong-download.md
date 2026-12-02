@@ -48,8 +48,9 @@ Mã: `AgvnNewArchives` (chọn tệp nào để mời, Java thuần), `AgvnNewAr
 
 ## Đã thử rồi gỡ: app tự tải từ Pixeldrain
 
-Các bản thử code 121 đến 124 có "Tải game từ đường dẫn": người chơi chia sẻ hoặc dán đường dẫn Pixeldrain, app tải
-(đứt mạng thì tải tiếp), so dung lượng và SHA-256, rồi giải nén. Anh Sơn cho gỡ ngày 02/12/2026:
+Bản 0.1.116 đã phát hành (code 124) và các bản thử trước nó (code 121 đến 123) có "Tải game từ đường dẫn": người
+chơi chia sẻ hoặc dán đường dẫn Pixeldrain, app tải (đứt mạng thì tải tiếp), so dung lượng và SHA-256, rồi giải nén.
+Anh Sơn cho gỡ ngày 02/12/2026; bản 0.1.117 không còn mục đó:
 
 - Pixeldrain là một trong hai đường chậm nhất. Tệp em thử bị giới hạn 1 MB/giây; game 5,29 GB sẽ mất khoảng 90 phút.
 - Hai đường nhanh (MediaFire, Buzz) thì app không tự tải được, xem bảng dưới. Trình duyệt tải được cả bốn nơi.

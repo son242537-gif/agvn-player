@@ -186,8 +186,8 @@ Ba mục nhóm C chưa làm được ngay dù luật đã cho:
 
 - **C3 (game tải về):** xong 02/12/2026 theo cách khác với dự định
   ([`tep-nen-moi-trong-download.md`](./tep-nen-moi-trong-download.md)). agvn.io chỉ dẫn đường tới tệp ở Pixeldrain,
-  MediaFire, Drive, Buzz. Các bản thử 121–124 có "Tải game từ đường dẫn" (app tự tải từ Pixeldrain); anh Sơn cho gỡ vì
-  Pixeldrain là đường chậm nhất. Giờ trình duyệt của máy tải, app thấy tệp nén mới trong Download và mời giải nén.
+  MediaFire, Drive, Buzz. Bản 0.1.116 (code 124) có "Tải game từ đường dẫn" (app tự tải từ Pixeldrain); anh Sơn cho
+  gỡ từ 0.1.117 vì Pixeldrain là đường chậm nhất. Giờ trình duyệt của máy tải, app thấy tệp nén mới trong Download và mời giải nén.
   App không tải game, không có trình duyệt trong app. Chưa thử máy.
 - **C5 (Live2D Cubism Core):** phải đọc giấy phép của Live2D và ghi vào `LICENSES.md` trước.
 - **C6 (gửi nhật ký một chạm):** mã xong 01/12/2026 ([`gui-nhat-ky.md`](./gui-nhat-ky.md)). Chờ anh Sơn dựng trạm
