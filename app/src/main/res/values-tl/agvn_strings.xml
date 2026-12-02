@@ -97,6 +97,9 @@
     <string name="agvn_rgss_script_failed">Huminto ang script ng game dahil sa error sa ibaba. Kadalasang humihinto rin ito sa parehong lugar kapag pinatakbo sa Windows, kaya ipadala ang logs sa AGVN. Orihinal na error ng game:</string>
     <string name="agvn_rgss_frames_left_out">… inalis ang %1$d linya sa gitna …</string>
     <string name="agvn_rgss_try_windows">Subukang patakbuhin sa Windows</string>
+    <string name="agvn_rgss_try_old_ruby">Subukan ang lumang Ruby</string>
+    <string name="agvn_rgss_script_failed_old_ruby">Huminto ang script ng game dahil sa error sa ibaba. May mga lumang RPG Maker game na tama lang ang takbo sa lumang Ruby na ginamit sa paggawa nito. I-tap ang \"Subukan ang lumang Ruby\" para patakbuhin ulit ang game gamit iyon. Kung hindi rin gumanda, babalik ang app sa dating paraan sa susunod. Orihinal na error ng game:</string>
+    <string name="agvn_rgss_old_ruby_no_help">Hindi rin napatakbo ng lumang Ruby ang game na ito, kaya sa susunod ay tatakbo ito gaya ng dati.</string>
     <string name="agvn_rgss_missing_rtp">Kailangan ng game ang RTP package na \"%1$s\" ng RPG Maker na wala pa sa phone.\n\nPaano ayusin: kopyahin ang RTP folder na %1$s (mula sa computer na may naka-install na RTP) sa %2$s at buksan ulit ang game. O pindutin ang \"Patakbuhin sa Windows\" at i-install ang RTP sa Windows: magagamit din ng Magaang Takbo ang RTP na iyon.\n\nOrihinal na error ng game:</string>
     <string name="agvn_import_preview_japanese">Wika ng Windows: Japanese (para hindi masira ang text ng Japanese na game)</string>
     <string name="agvn_controls_pc">Computer</string>

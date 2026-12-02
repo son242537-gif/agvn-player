@@ -98,6 +98,9 @@
     <string name="agvn_rgss_script_failed">สคริปต์ของเกมหยุดเพราะข้อผิดพลาดด้านล่าง ถ้ารันด้วย Windows ก็มักหยุดที่จุดเดียวกัน โปรดส่งล็อกให้ AGVN ข้อผิดพลาดต้นฉบับของเกม:</string>
     <string name="agvn_rgss_frames_left_out">… ตัดออก %1$d บรรทัดตรงกลาง …</string>
     <string name="agvn_rgss_try_windows">ลองรันด้วย Windows</string>
+    <string name="agvn_rgss_try_old_ruby">ลองใช้ Ruby รุ่นเก่า</string>
+    <string name="agvn_rgss_script_failed_old_ruby">สคริปต์ของเกมหยุดเพราะข้อผิดพลาดด้านล่าง เกม RPG Maker รุ่นเก่าบางเกมทำงานถูกต้องได้เฉพาะกับ Ruby รุ่นเก่าที่เกมถูกสร้างมา แตะ \"ลองใช้ Ruby รุ่นเก่า\" เพื่อรันเกมอีกครั้งด้วยรุ่นนั้น ถ้าไม่ดีขึ้น ครั้งต่อไปแอปจะกลับไปรันแบบเดิม ข้อผิดพลาดต้นฉบับของเกม:</string>
+    <string name="agvn_rgss_old_ruby_no_help">Ruby รุ่นเก่าก็รันเกมนี้ไม่ได้เช่นกัน ครั้งต่อไปเกมจึงรันแบบเดิม</string>
     <string name="agvn_rgss_missing_rtp">เกมต้องใช้แพ็ก RTP \"%1$s\" ของ RPG Maker ที่เครื่องยังไม่มี\n\nวิธีแก้: คัดลอกโฟลเดอร์ RTP %1$s (จากคอมพิวเตอร์ที่ติดตั้ง RTP แล้ว) ไปที่ %2$s แล้วเปิดเกมใหม่ หรือกด \"รันด้วย Windows\" แล้วติดตั้ง RTP ใน Windows: โหมดเบาก็ใช้ RTP นั้นได้\n\nข้อผิดพลาดต้นฉบับของเกม:</string>
     <string name="agvn_import_preview_japanese">ภาษา Windows: ญี่ปุ่น (ให้ตัวอักษรในเกมญี่ปุ่นไม่เพี้ยน)</string>
     <string name="agvn_controls_pc">คอมพิวเตอร์</string>

@@ -98,6 +98,9 @@
     <string name="agvn_rgss_script_failed">The game\'s script stopped with the error below. Run with Windows usually stops at the same spot, so please send the logs to AGVN. The game\'s original error:</string>
     <string name="agvn_rgss_frames_left_out">… %1$d lines left out in the middle …</string>
     <string name="agvn_rgss_try_windows">Try Run with Windows</string>
+    <string name="agvn_rgss_try_old_ruby">Try the old Ruby</string>
+    <string name="agvn_rgss_script_failed_old_ruby">The game\'s script stopped with the error below. An old RPG Maker game sometimes only runs right on the old Ruby it was made for. Tap \"Try the old Ruby\" to run the game again on it. If that is no better, the app goes back to the way it ran before. The game\'s original error:</string>
+    <string name="agvn_rgss_old_ruby_no_help">The old Ruby could not run this game either, so from next time it runs the way it did before.</string>
     <string name="agvn_rgss_missing_rtp">The game needs RPG Maker\'s RTP \"%1$s\", which this phone doesn\'t have.\n\nTo fix it: copy the RTP folder %1$s (from a computer with the RTP installed) to %2$s, then open the game again. Or tap \"Run with Windows\" and install the RTP in Windows: Lite Run can use that RTP too.\n\nThe game\'s original error:</string>
     <string name="agvn_import_preview_japanese">Windows language: Japanese (so text in Japanese games shows correctly)</string>
     <string name="agvn_controls_pc">PC</string>

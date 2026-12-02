@@ -22,6 +22,8 @@ final class AgvnRgssConfig {
     final List<String> missingRtp = new ArrayList<>();
     /** The picture stretched over the whole screen ("Toàn màn hình cho mọi game", {@link AgvnFullscreen}). */
     boolean stretch;
+    /** The Ruby that runs the scripts: mkxp-z's 3.1.3, or the engine's own once the player took it (AgvnRgssRuby). */
+    String ruby = "3.1.3";
     /** agvn_files.rb's log (AgvnRgssFiles.FILES_LOG), which AgvnRgssFiles.prepare starts with {@link #filesHeader}. */
     File filesLog;
 

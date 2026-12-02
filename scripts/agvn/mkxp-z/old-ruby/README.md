@@ -1,8 +1,9 @@
-# mkxp-z với Ruby 1.9.3 và 1.8.7 (mục B3): phần nền, chưa vào app
+# mkxp-z với Ruby 1.9.3 và 1.8.7 (mục B3)
 
-Làm ngày 02/12/2026 trên nhánh `agvn/p100-mkxpz-ruby-cu` ([`hoc-tu-app-khac.md`](../../../../docs/agvn/hoc-tu-app-khac.md),
-mục B3). **Chưa có gì trong thư mục này đi vào APK.** Đây là phần đã làm chắc được trên máy dựng; phần còn lại ghi ở
-cuối tệp.
+Làm ngày 02/12/2026 trên nhánh `agvn/p100-mkxpz-ruby-cu` (mục B3 của
+[`hoc-tu-app-khac.md`](../../../../docs/agvn/hoc-tu-app-khac.md)). Hai thư viện `libmkxp-z-19.so` và `libmkxp-z-18.so`
+dựng lại được bằng script, nằm trong `app/src/main/jniLibs`, và app đã biết dùng. **Chưa thư viện nào chạy trên máy
+thật:** mọi kiểm tra dưới đây là trên máy dựng (chạy bản Android bằng qemu). Phần còn lại ghi ở cuối tệp.
 
 ## Vì sao
 
@@ -19,70 +20,116 @@ Game như vậy hôm nay dừng ở hộp "Script của game dừng vì lỗi" v
 
 | Việc | Kết quả | Kiểm bằng |
 |---|---|---|
-| Dựng Ruby 1.9.3-p551 cho Android arm64 (NDK 29, tĩnh) | `libruby-static.a` 3,8 MB | chạy bản Android dưới qemu |
-| Dựng Ruby 1.8.7-p374 cho Android arm64 | `libruby-static.a` 2,1 MB | chạy bản Android dưới qemu |
-| Dựng mkxp-z (cùng commit, cùng 6 bản vá của app) với Ruby 1.9.3 | `libmkxp-z.so` 14,1 MB | kiểm liên kết và hàm xuất |
-| Dựng mkxp-z với Ruby 1.8.7 | `libmkxp-z.so` 13,2 MB | kiểm liên kết và hàm xuất |
+| Ruby 1.9.3-p551 cho Android arm64 (NDK 29, tĩnh), có Zlib và mọi bảng mã | `libruby-static.a` | chạy bản Android dưới qemu |
+| Ruby 1.8.7-p374 cho Android arm64, có Zlib | `libruby-static.a` | chạy bản Android dưới qemu |
+| mkxp-z (cùng commit, cùng 6 bản vá của app) với Ruby 1.9.3 | `libmkxp-z-19.so` 16,6 MB | kiểm liên kết, hàm xuất, Ruby bên trong |
+| mkxp-z với Ruby 1.8.7 | `libmkxp-z-18.so` 13,2 MB | như trên |
+| Script nạp trước cho Ruby cũ (`assets/agvn/mkxp-z/old/`, 11 tệp) | 33 phép kiểm | chạy bằng hai bản Ruby Android dưới qemu |
 
 - **Nguồn Ruby:** tệp phát hành chính thức ở `cache.ruby-lang.org`, ghim SHA-256 trong `../sources.lock` (`ruby-1.9`,
   `ruby-1.8`).
-- **`build-old-ruby.sh 1.9|1.8`** làm lại được toàn bộ phần Ruby: dựng cho máy dựng trước (trình thông dịch tối thiểu
-  của nó điều khiển bước dựng chéo), dựng cho Android, rồi **chạy chính bản Android** bằng `qemu-aarch64-static`
-  (bản liên kết tĩnh với thư viện C của Android chạy được trên nhân Linux): dòng phiên bản phải ghi
-  `aarch64-linux-android`, và `ruby-stress.rb` phải cho cùng kết quả với bản của máy dựng. `ruby-stress.rb` thử dọn
-  rác khi đối tượng chỉ còn được giữ qua biến cục bộ, đệ quy sâu, ngoại lệ, luồng và `Marshal`.
-- **mkxp-z:** mã của nó cho Ruby cũ đã lạc hậu ở 4 chỗ nhỏ; `0001-binding-ruby-1.8-1.9.patch` sửa (áp sau
-  `../patches/0001`–`0006`, không đổi gì với Ruby 3.1). Lệnh đã dùng, trong cây mã mà `../build-mkxp-z.sh` chuẩn bị:
+- **`build-old-ruby.sh 1.9|1.8`** làm lại toàn bộ phần Ruby: dựng cho máy dựng trước (trình thông dịch tối thiểu của
+  nó điều khiển bước dựng chéo), dựng cho Android, rồi **chạy chính bản Android** bằng `qemu-aarch64-static` (bản liên
+  kết tĩnh với thư viện C của Android chạy được trên nhân Linux). Sai một bước là dừng:
+  - dòng phiên bản phải ghi `aarch64-linux-android`;
+  - `ruby-stress.rb` (dọn rác, đệ quy sâu, ngoại lệ, luồng, `Marshal`) phải cho cùng kết quả với bản của máy dựng;
+  - `ext-check.rb`: Zlib nén và giải nén đúng; với 1.9, chuyển chữ qua lại Shift_JIS, Windows-31J, EUC-JP, GBK,
+    Big5, GB18030, EUC-KR, UTF-16 và các bảng mã Tây Âu, Nga cho đúng byte;
+  - `test-old-preload.rb`: các script nạp trước của thư mục `old/` làm đúng việc (mục dưới);
+  - `gc-registers-test.c`: bộ dọn rác không bỏ sót đối tượng chỉ còn trong thanh ghi (mục dưới).
+- **Zlib và bảng mã (`ext.sh`):** trên điện thoại Ruby không nạp được phần mở rộng từ tệp, nên Zlib (cả hai bản) và 32
+  bảng mã cùng 18 bộ chuyển mã (1.9.3) được dựng thẳng vào `libruby-static.a`, kèm `Init_ext()` liệt kê chúng. Bản
+  Ruby 1.8 không có khái niệm bảng mã: chuỗi là dãy byte.
+- **`build-mkxp-z-old-ruby.sh 1.9|1.8`** dựng mkxp-z với Ruby đó: cùng commit, cùng thư viện, cùng 6 bản vá
+  `../patches`, thêm hai bản vá ở đây. Script kiểm thư viện như `../build-mkxp-z.sh` (chỉ cần thư viện có sẵn của
+  Android, xuất `SDL_main`, `JNI_OnLoad`, hàm JNI của `com.winlator.cmod.agvn.sdl`), kiểm đúng bản Ruby, Zlib và bảng
+  mã nằm bên trong, rồi ghi SHA-256 vào `pins.txt` (`mkxpz19_so_sha256`, `mkxpz18_so_sha256`; `app/agvn-rgss.gradle`
+  kiểm mỗi lần dựng app). Nó **không đụng** `libmkxp-z.so` (Ruby 3.1) đang phát hành.
+  - `0001-binding-ruby-1.8-1.9.patch`: mã của mkxp-z cho Ruby cũ đã lạc hậu ở 4 chỗ nhỏ.
+  - `0002-start-old-ruby.patch`: mkxp-z không chạy `ruby_options` cho Ruby cũ, nên phải tự gọi `Init_ext()`, đặt
+    UTF-8 làm bảng mã của tệp chữ (1.9), cho chuỗi do mkxp-z tạo mang nhãn UTF-8 (1.9), báo cho bộ dọn rác chỗ ngăn
+    xếp bắt đầu, và cho luồng chạy script ngăn xếp 16 MB thay vì 1 MB (Ruby 1.8 giữ mọi lời gọi của script trên ngăn
+    xếp C, và trên ARM 64-bit mỗi lời gọi tốn gấp đôi so với Windows 32-bit).
+- **Giấy phép:** Ruby 1.9.3 theo Ruby License hoặc BSD 2 điều khoản; Ruby 1.8.7 theo Ruby License (phần `regex.c` là
+  LGPL 2.1). `licenses-old-ruby.sh` chép nguyên văn vào `assets/agvn/mkxp-z-ruby-<bản>-license.txt`, màn "Giấy phép mã
+  nguồn mở" hiện cả hai.
 
-  ```bash
-  meson setup build mkxp-z --cross-file android-aarch64.ini --buildtype release -Db_ndebug=true -Dgfx_backend=gles \
-      -Dangle=disabled -Dopenssl=disabled -Diconv_system=enabled -Dcjk_fallback_font=true \
-      -Dmri_version=1.9 -Druby_system=enabled     # hoặc 1.8
-  ```
+## Script nạp trước cho Ruby cũ
 
-  với `pkg_config_libdir` trong tệp cross trỏ tới `ruby-1.9/lib/pkgconfig`, và `pkg-config` là một script bỏ
-  `PKG_CONFIG_SYSROOT_DIR` (Meson thêm sysroot của NDK vào trước mọi đường dẫn). Hai thư viện ra chỉ cần thư viện có
-  sẵn của Android, xuất `SDL_main`, `JNI_OnLoad` và 44 hàm JNI của `com.winlator.cmod.agvn.sdl`, như bản Ruby 3.1.
-  Bước này **chưa đưa vào script**, mới chạy tay.
+20 script trong `assets/agvn/mkxp-z/` viết bằng Ruby 3 (`&.`, `%i[]`, `String#b`, `prepend`…): 13 cái Ruby cũ không đọc
+nổi. Chúng đang chạy tốt trên máy thật nên **giữ nguyên**; thư mục `old/` là bản viết lại bằng thứ Ruby mà cả 1.8.7
+lẫn 1.9.3 đều đọc được, cho nhóm việc mà Ruby nào cũng cần:
 
-## Phát hiện: bộ dọn rác của Ruby không thấy thanh ghi trên Android
+| Tệp trong `old/` | Việc |
+|---|---|
+| `agvn_old.rb` | phần chung: chuỗi là byte (1.8) hay có bảng mã (1.9) |
+| `agvn_win32.rb` | tên DLL viết kiểu nào cũng ra; hàm không có bản thay trả 0 và ghi vào `tim-tep.txt` |
+| `agvn_win32_screen.rb`, `_ini.rb`, `_text.rb`, `_input.rb`, `_mouse.rb` | màn hình, tệp `.ini`, đổi bảng mã, phím, chuột |
+| `agvn_dl.rb`, `agvn_dl_cfunc.rb` | thư viện DL mà script VX Ace dùng |
+| `agvn_text_files.rb` | đọc tệp chữ như Windows (chỉ Ruby 1.9; Ruby 1.8 không có chế độ đó) |
+| `agvn_fps.rb` | số khung hình cho HUD |
+
+Dùng chung với Ruby 3.1, không sửa: `agvn_fast.rb` (tua nhanh), `mkxp_wrap.rb`, `win32_wrap.rb` (của mkxp-z).
+
+**Chưa có cho Ruby cũ:** tìm tệp khi tên bị sai bảng mã hay khác dạng Unicode (`agvn_files.rb`, `agvn_names.rb`), DLL
+của game báo lỗi trong `rescue` (`agvn_win32_rescue.rb`, đọc mã đã biên dịch của Ruby 3), và đổi bảng mã Nhật trên
+Ruby 1.8 (chỉ UTF-8 ↔ UTF-16). Nhóm `ruby_classic_wrap.rb`, `agvn_ruby19*.rb`, `agvn_bools.rb` làm Ruby 3 giống Ruby
+cũ nên Ruby cũ không cần.
+
+## Bộ dọn rác của Ruby và thanh ghi trên Android: đã đo, đã vá
 
 - Ruby dọn rác kiểu "dò": nó coi mọi giá trị trên ngăn xếp và trong thanh ghi là có thể đang trỏ tới đối tượng.
   Để đọc thanh ghi, Ruby gọi `setjmp` rồi dò vùng nhớ `jmp_buf`.
 - Thư viện C của Android lưu các thanh ghi vào `jmp_buf` ở dạng đã xáo trộn (chống tấn công). `registers-probe.c`
   đo đúng điều đó trên bản Android dưới qemu: giá trị đặt trong thanh ghi x27 **không** đọc được trong `jmp_buf`, còn
   ghi tay 12 thanh ghi ra bộ nhớ thì đọc được.
-- Hệ quả: một đối tượng chỉ còn được giữ qua thanh ghi lúc dọn rác có thể bị thu hồi nhầm. Hiếm (trình biên dịch
-  thường đẩy thanh ghi ra ngăn xếp), `ruby-stress.rb` không bắt được, nhưng là lỗi thật.
-- Điều này đúng cho **cả Ruby 3.1.3 trong `libmkxp-z.so` đang phát hành** (cùng cách đọc thanh ghi). Chưa có báo cáo
-  nào quy được về nó. Em đề nghị sửa cùng lúc cho cả ba bản Ruby khi dựng lại, và chỉ dựng lại bản 3.1 khi anh Sơn
-  đồng ý, vì đó là thư viện đang chạy tốt trên máy thật.
-- Cách sửa đã xác định: ghi tay x19–x30 ra một mảng rồi cho bộ dọn rác dò mảng đó, ở chỗ dọn rác của luồng hiện tại
-  và ở chỗ một luồng nhường quyền chạy (Ruby 1.9: `RB_GC_SAVE_MACHINE_CONTEXT`; Ruby 1.8: `rb_thread_save_context` và
-  `thread_mark`). Chưa viết bản vá.
+- Vậy bộ dọn rác chỉ thấy một thanh ghi khi có hàm nào trên đường đi đã đẩy nó ra ngăn xếp. `gc-registers-test.c` đo
+  từng thanh ghi x19–x28 (một chuỗi chỉ còn được giữ trong đúng thanh ghi đó, 20 lượt mỗi trường hợp, chạy bản
+  Android dưới qemu):
 
-## Còn phải làm trước khi vào app
+  | Chỗ giữ chuỗi lúc dọn rác | Ruby 1.9.3 chưa vá | Ruby 1.9.3 đã vá | Ruby 1.8.7 |
+  |---|---|---|---|
+  | đoạn mã đang chạy (`current`) | giữ đủ | giữ đủ | giữ đủ |
+  | fiber đã nhường, luồng đã bị lưu lại (`parked`) | **mất** x26–x28 | giữ đủ | giữ đủ |
+  | luồng khác đang chờ trong lệnh đọc (`blocked`) | **mất** x24–x28 | giữ đủ | (không có) |
 
-1. **Bản vá dọn rác** ở mục trên, kiểm bằng qemu.
-2. **Zlib:** mkxp-z gọi `require 'zlib'` lúc khởi động và script game dùng `Zlib` (save nén). Hai bản Ruby ở đây
-   chưa có phần mở rộng nào. Cần dựng `zlib` liên kết tĩnh (`--with-static-linked-ext`), và với Ruby 1.9 thêm các
-   bảng mã (Shift_JIS, Windows-31J, EUC-JP, GBK, Big5, UTF-16).
-3. **Đưa bước dựng mkxp-z vào script**, ra `libmkxp-z-19.so` và `libmkxp-z-18.so` với SHA-256 ghim trong `pins.txt`.
-   APK nặng thêm khoảng 27 MB.
-4. **Script nạp trước:** 20 script trong `AgvnRgssFiles.PRELOAD` viết và thử với Ruby 3.1. Trên Ruby cũ, nhóm làm
-   Ruby 3 giống Ruby cũ (`ruby_classic_wrap.rb`, `agvn_ruby19*.rb`) không cần; nhóm còn lại (Win32API giả, tên tệp,
-   tệp văn bản, FPS, tua nhanh) phải chạy được trên 1.8.7 và 1.9.3. Các bài thử `test-agvn-*.rb` chạy được bằng
-   `miniruby` của máy dựng mà script này dựng ra.
-5. **Trong app:** Ruby 3.1 vẫn là mặc định cho mọi game (game đang chạy tốt không đổi gì). Khi game dừng vì lỗi
-   script, hộp báo lỗi mời "thử Ruby đời cũ" (1.8 cho XP và VX, 1.9 cho VX Ace); không giúp được thì không mời lại.
-6. **Thử máy:** một game XP dùng cú pháp `when x:`; một game VX; một game VX Ace đang lỗi script trên Ruby 3.1.
+- Đoạn mã đang chạy an toàn vì chính hàm dò (`garbage_collect`, `mark_current_machine_context`) đẩy cả mười thanh
+  ghi ra ngăn xếp trong bản dựng này. Chỗ hở thật là **Ruby 1.9.3 khi một fiber nhường hoặc một luồng đang chờ**:
+  các hàm trên đường đi (`rb_thread_blocking_region`, `fiber_store`…) chỉ đẩy vài thanh ghi. Script VX Ace dùng
+  `Fiber` cho mọi sự kiện, nên đây là chỗ phải vá trước khi dùng.
+- **Bản vá** `ruby-1.9-registers.patch` và `ruby-1.8-registers.patch`: cạnh mỗi `setjmp` mà bộ dọn rác đọc, ghi
+  x19–x30 ra một mảng đọc được (`AGVN_SAVE_REGISTERS`) rồi cho bộ dọn rác dò mảng đó. Ruby 1.9.3: luồng nhường quyền
+  (`RB_GC_SAVE_MACHINE_CONTEXT`, `rb_thread_mark`), fiber và continuation (`cont_save_machine_stack`, `cont_mark`),
+  luồng hiện tại (`mark_current_machine_context`). Ruby 1.8.7: `rb_thread_save_context`, `thread_mark`,
+  `garbage_collect`. `build-old-ruby.sh` áp bản vá rồi chạy `gc-registers-test.c`; mất một chuỗi là dừng.
+- Với Ruby 1.8.7 em không tìm được trường hợp nào mất khi chưa vá (mọi đường lưu luồng đều qua một hàm đẩy đủ mười
+  thanh ghi). Bản vá ở đó là lưới an toàn nếu sau này đổi NDK hay cờ dựng làm trình biên dịch xếp thanh ghi khác đi.
+- **Ruby 3.1.3 trong `libmkxp-z.so` đang phát hành:** fiber của nó có ngăn xếp riêng và tự đẩy thanh ghi ra đó, nên
+  không dính chỗ hở của fiber. Luồng đang chờ thì dùng cùng cách đọc `jmp_buf` như 1.9.3, có thể hở như vậy; em
+  **chưa đo** (cần dựng riêng Ruby 3.1.3 rồi chạy cùng bài thử). Game RPG Maker hiếm khi tạo luồng, chưa có báo cáo
+  nào quy được về nó, và thư viện đó chỉ dựng lại khi anh Sơn đồng ý.
+
+## Trong app
+
+Mọi game vẫn mở bằng Ruby 3.1. Khi game dừng vì lỗi script, hộp báo lỗi mời "Thử Ruby đời cũ" (1.8 cho XP và VX, 1.9
+cho VX Ace); Ruby cũ được giữ khi nó chạy game xa hơn, bị bỏ và không mời lại khi không hơn (`AgvnRgssRuby`). Cách
+hoạt động và các bước thử máy: [`docs/agvn/engine-rieng.md`](../../../../docs/agvn/engine-rieng.md), "Đợt 6".
+
+## Còn phải làm
+
+1. **Thử máy** (`engine-rieng.md`, "Đợt 6"): chưa thư viện nào chạy trên điện thoại.
+2. Đo chỗ hở "luồng đang chờ" trên Ruby 3.1.3 (mục "Bộ dọn rác"), nếu anh Sơn muốn.
+3. Các script còn thiếu của thư mục `old/` (mục "Script nạp trước"), khi có game cần.
+4. Nếu muốn APK nhẹ lại: hai thư viện này hợp với cách "tải khi cần" của mục C1 (chỉ game lỗi script mới dùng tới).
 
 ## Cách chạy
 
 ```bash
 apt-get install -y gcc make curl automake qemu-user-static
-bash scripts/agvn/mkxp-z/old-ruby/build-old-ruby.sh 1.9   # khoảng 4 phút; ra build/agvn-mkxp-z/ruby-1.9
-bash scripts/agvn/mkxp-z/old-ruby/build-old-ruby.sh 1.8   # khoảng 4 phút; ra build/agvn-mkxp-z/ruby-1.8
+bash scripts/agvn/mkxp-z/old-ruby/build-mkxp-z-old-ruby.sh 1.9   # dựng Ruby 1.9.3 (4 phút) rồi mkxp-z (10 phút)
+bash scripts/agvn/mkxp-z/old-ruby/build-mkxp-z-old-ruby.sh 1.8
 ```
 
-`cache.ruby-lang.org` phải nằm trong danh sách máy chủ được phép của môi trường dựng.
+`cache.ruby-lang.org` phải nằm trong danh sách máy chủ được phép của môi trường dựng. Bài thử script nạp trước chạy
+tay được bằng Ruby 1.8.7 của máy dựng (`build/agvn-mkxp-z/ruby-host-1.8/miniruby`); bản 1.9.3 của máy dựng thì sập ở
+`Dir[]` (lỗi của riêng bản dựng cho máy dựng với glibc mới, bản Android không bị).

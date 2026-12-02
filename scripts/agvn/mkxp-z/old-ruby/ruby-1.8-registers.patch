@@ -1,0 +1,73 @@
+--- a/eval.c
++++ b/eval.c
+@@ -10474,6 +10474,7 @@
+     if (th->stk_len == 0) return;  /* stack not active, no need to mark. */
+     if (th->stk_ptr) {
+ 	rb_gc_mark_locations(th->stk_ptr, th->stk_ptr+th->stk_len);
++	rb_gc_mark_locations(th->agvn_regs, th->agvn_regs+AGVN_REGISTERS); /* AGVN */
+ #if defined(THINK_C) || defined(__human68k__)
+ 	rb_gc_mark_locations(th->stk_ptr+2, th->stk_ptr+th->stk_len+2);
+ #endif
+@@ -10623,6 +10624,7 @@
+     size_t len;
+     static VALUE tval;
+ 
++    AGVN_SAVE_REGISTERS(th->agvn_regs);
+     len = ruby_stack_length(&pos);
+     th->stk_len = 0;
+     th->stk_pos = pos;
+@@ -12218,6 +12220,7 @@
+ \
+     th->stk_ptr = 0;\
+     th->stk_len = 0;\
++    MEMZERO(th->agvn_regs, VALUE, AGVN_REGISTERS);\
+     th->stk_max = 0;\
+     th->wait_for = 0;\
+     IA64_INIT(th->bstr_ptr = 0);\
+--- a/gc.c
++++ b/gc.c
+@@ -1431,6 +1431,7 @@
+     struct gc_list *list;
+     struct FRAME * volatile frame; /* gcc 2.7.2.3 -O2 bug??  */
+     jmp_buf save_regs_gc_mark;
++    VALUE agvn_regs[AGVN_REGISTERS]; /* AGVN: the jmp_buf cannot be read on Android */
+     SET_STACK_END;
+ 
+ #ifdef HAVE_NATIVETHREAD
+@@ -1472,6 +1473,8 @@
+     /* This assumes that all registers are saved into the jmp_buf (and stack) */
+     rb_setjmp(save_regs_gc_mark);
+     mark_locations_array((VALUE*)save_regs_gc_mark, sizeof(save_regs_gc_mark) / sizeof(VALUE *));
++    AGVN_SAVE_REGISTERS(agvn_regs);
++    mark_locations_array(agvn_regs, AGVN_REGISTERS);
+ #if STACK_GROW_DIRECTION < 0
+     rb_gc_mark_locations((VALUE*)STACK_END, rb_gc_stack_start);
+ #elif STACK_GROW_DIRECTION > 0
+--- a/node.h
++++ b/node.h
+@@ -400,9 +400,25 @@
+ 
+ typedef struct rb_thread *rb_thread_t;
+ 
++/* AGVN: Android's C library keeps the registers scrambled inside a jmp_buf, so the collector, which reads a jmp_buf
++ * to see the registers, cannot find an object that only a register refers to. Next to every setjmp() the collector
++ * reads, the registers a function has to keep (x19-x28 and the frame pair) are written here in the clear. Run it in a
++ * function whose own frame the collector scans: what that function changed, it has put on its stack already. */
++#if defined(__aarch64__) && defined(__GNUC__)
++#define AGVN_REGISTERS 12
++#define AGVN_SAVE_REGISTERS(regs) __asm__ volatile ( \
++    "stp x19, x20, [%0]\n\tstp x21, x22, [%0, #16]\n\tstp x23, x24, [%0, #32]\n\t" \
++    "stp x25, x26, [%0, #48]\n\tstp x27, x28, [%0, #64]\n\tstp x29, x30, [%0, #80]" \
++    : : "r" ((VALUE *)(regs)) : "memory")
++#else
++#define AGVN_REGISTERS 1
++#define AGVN_SAVE_REGISTERS(regs) ((void)((regs)[0] = 0))
++#endif
++
+ struct rb_thread {
+     rb_thread_t next, prev;
+     rb_jmpbuf_t context;
++    VALUE agvn_regs[AGVN_REGISTERS]; /* AGVN: the registers of context, readable (AGVN_SAVE_REGISTERS) */
+ #if (defined _WIN32 && !defined _WIN32_WCE) || defined __CYGWIN__
+     unsigned long win32_exception_list;
+ #endif
