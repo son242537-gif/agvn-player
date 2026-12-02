@@ -162,7 +162,11 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
 - **B5:** đã xem mã nguồn ngày 02/12/2026 (`zeas2/Kirikiroid2` và bản nối dài `YuriSizuku/Kirikiroid2Yuri`).
   **Anh Sơn quyết ngày 02/12/2026: dùng nguyên bản Yuri** ("mình không lợi nhuận, cứ làm"), kể cả các phần README của
   họ ghi là thêm "bằng dịch ngược"; ghi ở `LICENSES.md`, mục "Xét từng món". Phần RAR vẫn phải bỏ vì giấy phép unRAR
-  không đi cùng GPL trong một thư viện. Chưa dựng gì. Những điều đã biết:
+  không đi cùng GPL trong một thư viện.
+  **02/12/2026: engine đã dựng được từ mã nguồn** (nhánh `agvn/p102-kirikiri`, `scripts/agvn/kirikiri`), thư viện
+  27,7 MB, và app đã biết tự kiểm tra game có khoá hay không. Chưa có phần app gọi engine, chưa chạy trên máy nào.
+  Trong mã của bản Yuri có phần gửi tệp báo lỗi ra máy chủ bên ngoài và một đường dẫn ra trang web: đã cắt theo luật
+  cứng 3. Chi tiết và việc còn lại: [`kirikiri.md`](./kirikiri.md). Những điều đã biết từ trước:
   - Giấy phép của engine là giấy phép Kirikiri Z (kiểu BSD 3 điều khoản), dùng được trong app GPL 3. Phần phát phim
     lấy từ Kodi (GPL 2 hoặc mới hơn), cũng hợp.
   - Phải bỏ khi dựng: `unrar` và phần RAR của p7zip mà engine liên kết để đọc game nén (giấy phép unRAR không đi
@@ -215,7 +219,7 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 | 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A2 và A4 xong, chưa thử máy |
 | 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Xong 01/12/2026, chưa thử máy |
 | 3 | Tệp nén mới trong Download (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C1 có mã, đang tắt; C4 có mã, chờ thử máy (bản thử code 128); C2 chưa làm |
-| 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | B1, B4, B3 và B7 có mã, chờ thử máy (bản thử code 130; B7 cần anh đưa gói lên GitHub trước khi đăng); B5 đã quyết dùng bản Yuri, đang dựng; còn lại chưa làm |
+| 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | B1, B4, B3 và B7 có mã, chờ thử máy (bản thử code 130; B7 cần anh đưa gói lên GitHub trước khi đăng); B5: engine dựng được và app biết kiểm tra khoá (nhánh `agvn/p102-kirikiri`), còn phần app gọi engine; còn lại chưa làm |
 
 Ba mục nhóm C chưa làm được ngay dù luật đã cho:
 
