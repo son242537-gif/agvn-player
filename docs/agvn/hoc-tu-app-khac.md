@@ -174,7 +174,7 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   nguồn; không lấy DLL của họ. Đã mở kho đó ngày 02/12/2026, **chưa dựng gì, chờ anh Sơn quyết**:
   - Kho là Wine của Valve nhánh `proton_11.0` (LGPL 2.1), thêm phần chạy trên Android/ARM64EC lấy từ
     `AndreVto/proton-wine`, và một thay đổi của MTool: biến `WINLATOR_LOCALE` chọn trang mã của Windows (ví dụ
-    `ja_JP.UTF-8` thành 932). Có 49 bản vá Android trong `android/patches` (esync, bàn phím, MIDI…).
+    `ja_JP.UTF-8` thành 932). Có 48 bản vá Android trong `android/patches` (esync, bàn phím, MIDI…).
   - Nghĩa là "vá quartz, winegstreamer, dmsynth, dmime" thực chất là **dùng Proton 11 thay cho Proton 10**: phần phim
     và nhạc mới nằm sẵn trong Proton 11 của Valve.
   - Cách dựng của họ là một quy trình GitHub Actions (NDK r27d, llvm-mingw, bộ tệp Termux của GameNative), ra tệp
