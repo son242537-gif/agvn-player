@@ -25,7 +25,7 @@ phải tệp này.
 
 | Thứ | Ở đâu |
 |---|---|
-| Nhánh phát hành (PC của anh đang theo nhánh này) | `claude/determined-heisenberg-b3f8co`, đầu `26bae94c` |
+| Nhánh phát hành (PC của anh đang theo nhánh này) | `claude/determined-heisenberg-b3f8co` |
 | Bản đã phát hành cho mọi máy | 0.1.117 (code 126), tag `v0.1.117` |
 | Bản thử đã chuẩn bị, **anh chưa đăng** | 0.1.118 (code 128) trên nhánh phát hành |
 | Tag `ban-thu` hiện tại | vẫn là bản cũ `d42720a4` |
@@ -137,7 +137,8 @@ node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js m
 - **Windows:** kiểm thử chạy trên PC của anh. Bài nào sửa tệp registry hoặc đổi tên đè lên tệp đang có phải bọc
   `Assume.assumeTrue("rename-over needs a POSIX file system", File.separatorChar == '/')`. Bản 0.1.116 từng hỏng bước
   dựng vì thiếu dòng này.
-- **`tools/agvn/dang-ban-cap-nhat.ps1`** là UTF-8 có BOM và CRLF: sửa bằng cách ghi byte, không dùng công cụ sửa văn bản.
+- **`tools/agvn/dang-ban-cap-nhat.ps1`** là UTF-8 có BOM và CRLF: sửa bằng cách ghi byte, không dùng công cụ sửa văn
+  bản.
 - **Tệp mới:** không quá 200 dòng, dòng không quá 120 ký tự (đếm ký tự, không đếm byte), đầu tệp Java là
   `/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */`.
 - **Commit:** dạng conventional, không nhắc tới AI hay tên mô hình ở bất cứ đâu trong kho. Cuối thông điệp commit dùng
@@ -147,7 +148,8 @@ node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js m
 - **Game đang chạy tốt không bị đổi gì:** runner hay cách sửa mới chỉ áp cho game mới thêm, hoặc được mời khi lỗi của
   nó hiện ra. `AgvnLightRecheck` cố ý không chuyển game 2000/2003 cũ sang EasyRPG.
 - **Tệp tải về** không bao giờ được chạy trên máy dựng. Đặt mỗi tệp trong thư mục riêng, đọc bằng `python3 -I`.
-- **Đã bị từ chối, đừng thử lại:** dò MediaFire và Buzzheavier bằng mã tệp bịa và tiêu đề giả trình duyệt; tải PowerShell.
+- **Đã bị từ chối, đừng thử lại:** dò MediaFire và Buzzheavier bằng mã tệp bịa và tiêu đề giả trình duyệt; tải
+  PowerShell.
 - **App không tải game** (quyết định 02/12/2026): tính năng tải từ Pixeldrain đã gỡ ở 0.1.117. Trình duyệt tải, app
   mời giải nén tệp nén mới trong Download.
 - **`archive.ubuntu.com` trả 403** cho tên client mặc định của Python: script tải nguồn phải gửi `User-Agent` thường.
