@@ -188,6 +188,8 @@ Ba mục nhóm C chưa làm được ngay dù luật đã cho:
   Sơn cho biết agvn.io chỉ dẫn đường tới tệp ở Pixeldrain, MediaFire, Drive, Buzz. App tải theo đường dẫn người chơi
   chia sẻ hoặc dán vào, chỉ ở Pixeldrain (tải thẳng được, nối tiếp được, có SHA-256). Câu luật trong `CLAUDE.md` đã
   sửa theo đó và **chờ anh Sơn xác nhận**. Chưa thử máy.
+  Với MediaFire và Buzz (nhanh hơn, nhưng chỉ trình duyệt tải được), anh Sơn chọn ngày 02/12/2026: trình duyệt của máy
+  tải, app thấy tệp nén mới trong Download và mời giải nén. Không làm trình duyệt trong app.
 - **C5 (Live2D Cubism Core):** phải đọc giấy phép của Live2D và ghi vào `LICENSES.md` trước.
 - **C6 (gửi nhật ký một chạm):** mã xong 01/12/2026 ([`gui-nhat-ky.md`](./gui-nhat-ky.md)). Chờ anh Sơn dựng trạm
   theo `tools/agvn/nhat-ky-worker/README.md` rồi thử máy. Dựng trạm trước, ra bản app có nút sau.

@@ -513,6 +513,8 @@
     <string name="agvn_unpack_no_game_title">Tidak ada game di file arsip</string>
     <string name="agvn_unpack_no_game">Sudah diekstrak ke %1$s, tetapi aplikasi tidak menemukan game di dalamnya. Jika ini patch atau tambahan, salin ke folder game.</string>
     <string name="agvn_unpack_offer">Folder ini belum berisi game yang sudah diekstrak, tetapi ada file arsip: %1$s.\n\nEkstrak ke Penyimpanan internal/AGVN lalu tambahkan game?</string>
+    <string name="agvn_new_archive_title">Arsip baru di Download</string>
+    <string name="agvn_new_archive_message">%1$s (%2$s) baru saja ada di folder Download.\n\nEkstrak ke Penyimpanan internal/AGVN lalu tambahkan game?\n\nJika dilewati, Anda tetap bisa mengekstraknya nanti dari \"Tambah game\" → \"Tambah dari file arsip\".</string>
     <string name="agvn_unpack_delete_title">Hapus file arsip untuk menghemat ruang?</string>
     <string name="agvn_unpack_delete_message">Game sudah diekstrak ke %1$s. File arsip \"%2$s\" tidak diperlukan lagi; menghapusnya membebaskan %3$s.</string>
     <string name="agvn_unpack_delete_message_set">Game sudah diekstrak ke %1$s. Kumpulan file arsip \"%2$s\" (%3$d bagian) tidak diperlukan lagi; menghapusnya membebaskan %4$s.</string>

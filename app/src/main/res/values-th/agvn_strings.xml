@@ -513,6 +513,8 @@
     <string name="agvn_unpack_no_game_title">ไม่พบเกมในไฟล์บีบอัด</string>
     <string name="agvn_unpack_no_game">แตกไฟล์ไปที่ %1$s แล้ว แต่แอปไม่พบเกมในนั้น ถ้าเป็นแพตช์หรือส่วนเสริม ให้คัดลอกไปไว้ในโฟลเดอร์ของเกม</string>
     <string name="agvn_unpack_offer">โฟลเดอร์นี้ยังไม่มีเกมที่แตกไฟล์แล้ว แต่มีไฟล์บีบอัด: %1$s\n\nแตกไฟล์ไปที่ ที่เก็บข้อมูลภายใน/AGVN แล้วเพิ่มเกมไหม</string>
+    <string name="agvn_new_archive_title">ไฟล์บีบอัดใหม่ใน Download</string>
+    <string name="agvn_new_archive_message">%1$s (%2$s) เพิ่งมาอยู่ในโฟลเดอร์ Download\n\nแตกไฟล์ไปที่ ที่เก็บข้อมูลภายใน/AGVN แล้วเพิ่มเกมไหม\n\nถ้าข้าม คุณยังแตกไฟล์ภายหลังได้ที่ \"เพิ่มเกม\" → \"เพิ่มจากไฟล์บีบอัด\"</string>
     <string name="agvn_unpack_delete_title">ลบไฟล์บีบอัดเพื่อประหยัดพื้นที่ไหม</string>
     <string name="agvn_unpack_delete_message">แตกไฟล์เกมไปที่ %1$s เรียบร้อยแล้ว ไฟล์บีบอัด \"%2$s\" ไม่จำเป็นแล้ว ลบแล้วจะได้พื้นที่คืน %3$s</string>
     <string name="agvn_unpack_delete_message_set">แตกไฟล์เกมไปที่ %1$s เรียบร้อยแล้ว ชุดไฟล์บีบอัด \"%2$s\" (%3$d ส่วน) ไม่จำเป็นแล้ว ลบแล้วจะได้พื้นที่คืน %4$s</string>

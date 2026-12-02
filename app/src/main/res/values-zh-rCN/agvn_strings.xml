@@ -513,6 +513,8 @@
     <string name="agvn_unpack_no_game_title">压缩包中没有找到游戏</string>
     <string name="agvn_unpack_no_game">已解压到 %1$s，但应用没有在其中找到游戏。如果这是补丁或附加内容，请把它复制到游戏的文件夹中。</string>
     <string name="agvn_unpack_offer">这个文件夹中还没有解压好的游戏，但有压缩包：%1$s。\n\n解压到 内部存储/AGVN 并添加游戏吗？</string>
+    <string name="agvn_new_archive_title">Download 中有新压缩包</string>
+    <string name="agvn_new_archive_message">%1$s（%2$s）刚刚出现在 Download 文件夹中。\n\n解压到 内部存储/AGVN 并添加游戏吗？\n\n如果跳过，之后仍可在“添加游戏”→“从压缩包添加”中解压。</string>
     <string name="agvn_unpack_delete_title">删除压缩包以节省空间吗？</string>
     <string name="agvn_unpack_delete_message">游戏已解压到 %1$s。压缩包“%2$s”已不再需要，删除后可腾出 %3$s。</string>
     <string name="agvn_unpack_delete_message_set">游戏已解压到 %1$s。分卷压缩包“%2$s”（共 %3$d 卷）已不再需要，删除后可腾出 %4$s。</string>

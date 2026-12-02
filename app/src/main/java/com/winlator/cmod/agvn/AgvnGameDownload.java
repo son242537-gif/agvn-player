@@ -133,6 +133,8 @@ public final class AgvnGameDownload {
             else prefs(a).edit().remove(PREF_READY).apply();
         } else if (shared != null && AgvnOpenArchiveActivity.ready(a)) {
             AgvnGameLinkDialog.look(a, shared);
+        } else if (shared == null) {
+            AgvnNewArchive.onResume(a); // nothing of the app's own: an archive the browser just downloaded?
         }
     }
 

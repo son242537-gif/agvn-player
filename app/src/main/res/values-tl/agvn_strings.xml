@@ -500,6 +500,8 @@
     <string name="agvn_unpack_no_game_title">Walang nakitang game sa archive</string>
     <string name="agvn_unpack_no_game">Na-extract sa %1$s, pero walang nakitang game ang app doon. Kung patch o add-on ito, kopyahin ito sa folder ng game.</string>
     <string name="agvn_unpack_offer">Wala pang na-extract na game sa folder na ito, pero may mga archive: %1$s.\n\nI-extract sa Internal storage/AGVN at idagdag ang game?</string>
+    <string name="agvn_new_archive_title">Bagong archive sa Download</string>
+    <string name="agvn_new_archive_message">Kararating lang ng %1$s (%2$s) sa folder na Download.\n\nI-extract sa Internal storage/AGVN at idagdag ang game?\n\nKapag nilaktawan, mae-extract mo pa rin ito mamaya sa \"Magdagdag ng game\" → \"Magdagdag mula sa archive\".</string>
     <string name="agvn_unpack_delete_title">Burahin ang archive para makatipid ng space?</string>
     <string name="agvn_unpack_delete_message">Na-extract na ang game sa %1$s. Hindi na kailangan ang archive na \"%2$s\"; kapag binura, mababawi ang %3$s.</string>
     <string name="agvn_unpack_delete_message_set">Na-extract na ang game sa %1$s. Hindi na kailangan ang set ng archive na \"%2$s\" (%3$d bahagi); kapag binura, mababawi ang %4$s.</string>

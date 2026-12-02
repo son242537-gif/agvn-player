@@ -513,6 +513,8 @@
     <string name="agvn_unpack_no_game_title">No game found in the archive</string>
     <string name="agvn_unpack_no_game">Extracted to %1$s, but the app found no game in it. If this is a patch or an add-on, copy it into the game\'s folder.</string>
     <string name="agvn_unpack_offer">This folder has no extracted game yet, but it has archives: %1$s.\n\nExtract to Internal storage/AGVN and add the game?</string>
+    <string name="agvn_new_archive_title">New archive in Download</string>
+    <string name="agvn_new_archive_message">%1$s (%2$s) has just arrived in the Download folder.\n\nExtract to Internal storage/AGVN and add the game?\n\nIf you skip, you can still extract it later from \"Add game\" → \"Add from an archive\".</string>
     <string name="agvn_unpack_delete_title">Delete the archive to free space?</string>
     <string name="agvn_unpack_delete_message">The game is extracted to %1$s. The archive \"%2$s\" is no longer needed; deleting it frees %3$s.</string>
     <string name="agvn_unpack_delete_message_set">The game is extracted to %1$s. The archive set \"%2$s\" (%3$d parts) is no longer needed; deleting it frees %4$s.</string>
