@@ -9,6 +9,7 @@ Sửa lỗi:
 - Game RPG Maker MZ không còn dừng với lỗi "The play() request was interrupted".
 - Game RPG Maker MV/MZ bị đen màn vì máy thu hồi bộ nhớ đồ họa: app tự nạp lại game (save còn nguyên) và báo một dòng.
 - Game RPG Maker MV/MZ tải về bị thiếu hoặc hỏng file: app báo ngay lúc mở game, kèm tên file, thay vì để màn đen.
+- Game RPG Maker dừng lúc nạp với lỗi "mCrypto.scryptSync is not a function" (game dùng plugin NRP_DynamicReadTxt) giờ vào được.
 - Máy nội địa Trung Quốc mở app ra tiếng Trung và không đổi lại được: app giờ giữ đúng ngôn ngữ bạn chọn (mặc định tiếng Việt).
 - Game Ren'Py làm bằng bản Ren'Py cũ và có kèm tệp .rpy (hay gặp ở bản Việt hóa) không còn mất vài phút biên dịch lại lúc mở lần đầu.
 - Máy dùng GPU Adreno 825: game OpenGL không còn tự tắt một lần lúc mở lần đầu, và không còn tự tắt lại sau mỗi lần cập nhật app.

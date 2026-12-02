@@ -18,7 +18,7 @@ import com.winlator.cmod.core.FileUtils;
 final class AgvnHtmlNode {
     /** In the order they need each other. */
     static final String[] SCRIPTS = {"agvn/html-node-buffer.js", "agvn/html-node-hash.js", "agvn/html-node-aes.js",
-            "agvn/html-node-crypto.js", "agvn/html-node-modules.js", "agvn/html-steam.js",
+            "agvn/html-node-scrypt.js", "agvn/html-node-crypto.js", "agvn/html-node-modules.js", "agvn/html-steam.js",
             "agvn/html-shader-precision.js", "agvn/html-recover.js", "agvn/html-fast.js"};
 
     private AgvnHtmlNode() {}

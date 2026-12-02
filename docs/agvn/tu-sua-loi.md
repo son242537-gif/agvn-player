@@ -2113,7 +2113,8 @@ trên điện thoại thì không.
     Sai khoá thì báo "bad decrypt" như Node.
   - `createCipher` / `createDecipher` (mật khẩu, qua EVP_BytesToKey MD5).
   - `createHash` và `createHmac` cho md5, sha1, sha256.
-  - `pbkdf2Sync`, `randomBytes`, `randomUUID`, `timingSafeEqual`, `getHashes`, `getCiphers`.
+  - `pbkdf2Sync`, `scryptSync` và `scrypt` (thêm 02/12/2026), `randomBytes`, `randomUUID`, `timingSafeEqual`,
+    `getHashes`, `getCiphers`.
   - Tên app chưa có (aes-gcm, sha512...) thì báo "AGVN Player chưa hỗ trợ … của Node crypto".
   - WebCrypto (`crypto.subtle`) không dùng được, vì nó chỉ trả kết quả bất đồng bộ.
 - **`html-compat.js` (mục 13):**
@@ -5230,3 +5231,20 @@ Mục A4 của `hoc-tu-app-khac.md`. Chưa thử máy.
   1. Một game 32-bit từng báo hết bộ nhớ (hộp "Game hết RAM"): hộp có nút mới ở trên cùng. Bấm, game mở lại,
      `moi-truong.txt` có `WINE_LARGE_ADDRESS_AWARE=1`. Chơi tới chỗ từng hết bộ nhớ.
   2. Một game 64-bit báo hết bộ nhớ: không có nút đó.
+
+## Game RPG Maker dừng với "mCrypto.scryptSync is not a function" (sau bản 0.1.116-thu122)
+
+Báo cáo của anh Sơn ngày 02/12/2026 (ảnh chụp màn hình): một game RPG Maker chạy bằng "Chạy nhẹ" dừng ngay lúc nạp
+với `TypeError: mCrypto.scryptSync is not a function`.
+
+- **Nguyên nhân:** plugin gốc của game, `NRP_DynamicReadTxt.js`, gọi `crypto.scryptSync` để tạo khóa ngay khi được nạp,
+  dù game không mã hóa văn bản. Bản `crypto` của app (`html-node-crypto.js`) chưa có hàm đó. Lỗi của app, không phải
+  của game.
+- **Sửa:** thêm `scryptSync` và `scrypt` như của Node (`html-node-scrypt.js`, thuật toán scrypt theo RFC 7914, viết
+  bằng JavaScript thuần vì plugin gọi đồng bộ).
+  - Tham số như Node: `N`/`cost`, `r`/`blockSize`, `p`/`parallelization`, `maxmem`; không ghi hoặc ghi 0 thì lấy mặc
+    định của Node (16384, 8, 1, 32 MB). Tham số sai thì ném lỗi "Invalid scrypt params" như Node.
+  - Với mặc định, một lần gọi dùng 16 MB trong chốc lát.
+- **Đã kiểm:** `tools/agvn/tests/html_node_sim.js` so với hai đáp án mẫu trong RFC 7914 và với `scryptSync` của Node
+  thật cho nhiều bộ tham số và độ dài khóa; khóa tạo ra mở được văn bản mã hóa `aes-256-cbc` của Node.
+- **Thử máy:** mở lại game đó: qua màn nạp, vào màn tiêu đề. Ghi lại thời gian nạp có lâu hơn rõ rệt không.
