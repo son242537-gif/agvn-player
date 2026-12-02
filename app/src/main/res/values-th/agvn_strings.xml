@@ -434,6 +434,16 @@
     <string name="agvn_wine_mono_installing">กำลังติดตั้ง .NET ให้เกม เฉพาะครั้งแรก: %1$d%%</string>
     <string name="agvn_wine_mono_no_space">ยังติดตั้ง .NET ให้เกมไม่ได้: ต้องมีพื้นที่ว่าง %1$d MB แต่เครื่องเหลือแค่ %2$d MB โปรดลบไฟล์บางส่วนแล้วเปิดเกมใหม่</string>
     <string name="agvn_wine_mono_failed">ยังติดตั้ง .NET ให้เกมไม่ได้ โปรดเปิดเกมใหม่ ถ้ายังมีปัญหาให้ส่งล็อกให้ AGVN</string>
+    <string name="agvn_part_ask">เกมนี้ต้องใช้ %1$s ส่วนนี้ไม่ได้อยู่ในแอป เพื่อให้แอปมีขนาดเล็กลง แอปจะดาวน์โหลด (%2$s) หนึ่งครั้งจากหน้ารีลีสของ AGVN Player บน GitHub</string>
+    <string name="agvn_part_metered">เครื่องกำลังใช้เน็ตมือถือ</string>
+    <string name="agvn_part_download">ดาวน์โหลด</string>
+    <string name="agvn_part_progress">ดาวน์โหลดแล้ว %1$s จาก %2$s</string>
+    <string name="agvn_part_checking">กำลังตรวจสอบไฟล์ที่ดาวน์โหลด…</string>
+    <string name="agvn_part_no_space">พื้นที่ไม่พอสำหรับดาวน์โหลด %1$s: ต้องใช้ %2$s เหลือว่าง %3$s</string>
+    <string name="agvn_part_network">ยังดาวน์โหลด %1$s ไม่ได้: ไม่มีเครือข่าย หรือเชื่อมต่อ GitHub ไม่ได้ ส่วนที่ดาวน์โหลดแล้วถูกเก็บไว้ ครั้งหน้าแอปจะดาวน์โหลดต่อ</string>
+    <string name="agvn_part_server">ยังดาวน์โหลด %1$s ไม่ได้: GitHub ตอบกลับด้วยข้อผิดพลาด %2$d</string>
+    <string name="agvn_part_damaged">ไฟล์ %1$s ที่ดาวน์โหลดไม่ตรงกับต้นฉบับ แอปจึงลบทิ้ง ลองอีกครั้ง</string>
+    <string name="agvn_part_write">ยังดาวน์โหลด %1$s ไม่ได้: เขียนลงพื้นที่ของแอปไม่ได้ ตรวจสอบพื้นที่ว่าง</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">อุปกรณ์นี้เพิ่งตัดการเชื่อมต่อ โปรดเปิดหรือเสียบใหม่แล้วเปิดหน้านี้อีกครั้ง</string>
     <!-- "Bộ phím ảo" of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->

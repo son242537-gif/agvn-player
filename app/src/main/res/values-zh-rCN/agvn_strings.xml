@@ -434,6 +434,16 @@
     <string name="agvn_wine_mono_installing">正在为游戏安装 .NET，仅首次需要：%1$d%%</string>
     <string name="agvn_wine_mono_no_space">暂时无法为游戏安装 .NET：需要 %1$d MB 可用空间，手机只剩 %2$d MB。请删除一些文件后重新打开游戏。</string>
     <string name="agvn_wine_mono_failed">暂时无法为游戏安装 .NET。请重新打开游戏，如果仍然出错，请发送日志给 AGVN。</string>
+    <string name="agvn_part_ask">这个游戏需要 %1$s。为了让应用更小，这个组件没有包含在应用内。应用将从 AGVN Player 在 GitHub 上的发布页下载它（%2$s），只需一次。</string>
+    <string name="agvn_part_metered">手机正在使用移动数据。</string>
+    <string name="agvn_part_download">下载</string>
+    <string name="agvn_part_progress">已下载 %1$s / %2$s</string>
+    <string name="agvn_part_checking">正在检查下载的文件…</string>
+    <string name="agvn_part_no_space">存储空间不足，无法下载 %1$s：需要 %2$s，剩余 %3$s。</string>
+    <string name="agvn_part_network">未能下载 %1$s：没有网络，或无法连接 GitHub。已下载的部分已保留，下次应用会接着下载。</string>
+    <string name="agvn_part_server">未能下载 %1$s：GitHub 返回错误 %2$d。</string>
+    <string name="agvn_part_damaged">下载的 %1$s 与原文件不一致，应用已将其删除。请重试。</string>
+    <string name="agvn_part_write">未能下载 %1$s：无法写入应用的存储空间。请检查剩余存储空间。</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">这个设备刚刚断开了连接。请重新开启或插上设备，然后重新打开此页面。</string>
     <!-- "Bộ phím ảo" of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->

@@ -434,6 +434,16 @@
     <string name="agvn_wine_mono_installing">Memasang .NET untuk game, hanya pertama kali: %1$d%%</string>
     <string name="agvn_wine_mono_no_space">.NET untuk game belum bisa dipasang: perlu %1$d MB kosong, ponsel hanya punya %2$d MB. Hapus sebagian file lalu buka lagi game.</string>
     <string name="agvn_wine_mono_failed">.NET untuk game belum bisa dipasang. Buka lagi game, jika masih error kirim log ke AGVN.</string>
+    <string name="agvn_part_ask">Game ini membutuhkan %1$s. Bagian ini tidak ada di dalam aplikasi, agar aplikasi lebih kecil. Aplikasi akan mengunduhnya (%2$s) satu kali dari halaman rilis AGVN Player di GitHub.</string>
+    <string name="agvn_part_metered">Ponsel memakai data seluler.</string>
+    <string name="agvn_part_download">Unduh</string>
+    <string name="agvn_part_progress">%1$s dari %2$s terunduh</string>
+    <string name="agvn_part_checking">Memeriksa file yang diunduh…</string>
+    <string name="agvn_part_no_space">Penyimpanan tidak cukup untuk mengunduh %1$s: butuh %2$s, kosong %3$s.</string>
+    <string name="agvn_part_network">%1$s belum terunduh: tidak ada jaringan, atau GitHub tidak dapat dijangkau. Yang sudah terunduh disimpan; lain kali aplikasi melanjutkannya.</string>
+    <string name="agvn_part_server">%1$s belum terunduh: GitHub menjawab dengan kesalahan %2$d.</string>
+    <string name="agvn_part_damaged">%1$s yang diunduh tidak cocok dengan aslinya, jadi aplikasi menghapusnya. Coba lagi.</string>
+    <string name="agvn_part_write">%1$s belum terunduh: penyimpanan aplikasi tidak bisa ditulis. Periksa penyimpanan kosong.</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">Perangkat ini baru saja terputus. Nyalakan atau colok lagi lalu buka lagi.</string>
     <!-- "Bộ phím ảo" (set tombol layar) of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->

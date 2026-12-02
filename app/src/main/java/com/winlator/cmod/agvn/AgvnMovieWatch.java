@@ -132,12 +132,17 @@ public final class AgvnMovieWatch implements Callback<String> {
         AgvnSessionLog.event("Người chơi chọn chạy lại bằng Wine mới (Proton 10)");
         AgvnStatusLine line = activity.agvnStatus();
         new Thread(() -> {
-            Container ten = AgvnWine10.container(activity, percent -> activity.runOnUiThread(() -> {
+            boolean fetched = AgvnWine10.fetched(activity); // a build without Proton 10 asks to download it
+            Container ten = !fetched ? null : AgvnWine10.container(activity, percent -> activity.runOnUiThread(() -> {
                 if (line != null) line.setWork(activity.getString(R.string.agvn_wine10_installing, percent));
             }));
             activity.runOnUiThread(() -> {
                 if (line != null) line.setWork(null);
                 if (activity.isFinishing() || activity.isDestroyed()) return;
+                if (!fetched) {
+                    AgvnSessionLog.event("Chưa tải gói Wine mới (Proton 10): game chạy tiếp trên Wine cũ");
+                    return;
+                }
                 if (ten == null) {
                     AgvnSessionLog.event("Không cài được Wine mới (Proton 10)");
                     Toast.makeText(activity, R.string.agvn_wine10_failed, Toast.LENGTH_LONG).show();

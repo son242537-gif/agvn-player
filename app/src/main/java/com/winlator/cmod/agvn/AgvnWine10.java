@@ -73,7 +73,8 @@ public final class AgvnWine10 {
         String root = tmp.getPath() + File.separator;
         AtomicLong done = new AtomicLong();
         AtomicInteger said = new AtomicInteger(-1);
-        boolean unpacked = TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, ctx, ASSET, tmp, (file, size) -> {
+        TarCompressorUtils.Type zstd = TarCompressorUtils.Type.ZSTD;
+        boolean unpacked = AgvnParts.extract(ctx, AgvnParts.PROTON10, zstd, tmp, (file, size) -> {
             String path = file.getPath();
             if (skip(path.startsWith(root) ? path.substring(root.length()) : path)) return null;
             int now = (int) Math.min(99, done.addAndGet(Math.max(0, size)) * 100 / UNPACKED_BYTES);
@@ -99,7 +100,19 @@ public final class AgvnWine10 {
             }
         });
         if (percent != null) percent.accept(100);
-        return installed(ctx);
+        boolean there = installed(ctx);
+        if (there) AgvnParts.unpacked(ctx, AgvnParts.PROTON10);
+        return there;
+    }
+
+    /**
+     * Off the main thread, before {@link #container}: Proton 10 is unpacked already, or its package is there to
+     * unpack: in the APK, downloaded before, or downloaded now with the player's yes ({@link AgvnPartDialog}). False
+     * when the player said later or the download failed, which the box has told them.
+     */
+    static boolean fetched(android.app.Activity asker) {
+        return find(new ContainerManager(asker).getContainers(), true) != null || installed(asker)
+                || AgvnPartDialog.await(asker, AgvnParts.PROTON10);
     }
 
     /** Proton 10's container: the one made before, else a new one like the first container; null when it cannot be. */

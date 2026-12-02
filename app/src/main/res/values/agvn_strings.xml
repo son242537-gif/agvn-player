@@ -434,6 +434,16 @@
     <string name="agvn_wine_mono_installing">Đang cài .NET cho game, chỉ lần đầu: %1$d%%</string>
     <string name="agvn_wine_mono_no_space">Chưa cài được .NET cho game: cần %1$d MB trống, máy chỉ còn %2$d MB. Hãy xoá bớt file rồi mở lại game.</string>
     <string name="agvn_wine_mono_failed">Chưa cài được .NET cho game. Hãy mở lại game, nếu vẫn lỗi thì gửi nhật ký cho AGVN.</string>
+    <string name="agvn_part_ask">Game này cần %1$s. Thành phần này không nằm sẵn trong app, để app nhẹ hơn. App sẽ tải nó (%2$s) một lần từ trang phát hành của AGVN Player trên GitHub.</string>
+    <string name="agvn_part_metered">Máy đang dùng dữ liệu di động.</string>
+    <string name="agvn_part_download">Tải</string>
+    <string name="agvn_part_progress">Đã tải %1$s / %2$s</string>
+    <string name="agvn_part_checking">Đang kiểm tra tệp đã tải…</string>
+    <string name="agvn_part_no_space">Không đủ bộ nhớ để tải %1$s: cần %2$s, còn trống %3$s.</string>
+    <string name="agvn_part_network">Chưa tải được %1$s: không có mạng, hoặc không tới được GitHub. Phần đã tải được giữ lại, lần sau app tải tiếp.</string>
+    <string name="agvn_part_server">Chưa tải được %1$s: GitHub báo lỗi %2$d.</string>
+    <string name="agvn_part_damaged">Tệp %1$s tải về không khớp với bản gốc nên app đã xóa. Hãy thử lại.</string>
+    <string name="agvn_part_write">Chưa tải được %1$s: không ghi được vào bộ nhớ của app. Hãy kiểm tra bộ nhớ còn trống.</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">Thiết bị này vừa ngắt kết nối. Hãy bật hoặc cắm lại rồi mở lại.</string>
     <!-- "Bộ phím ảo" of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->

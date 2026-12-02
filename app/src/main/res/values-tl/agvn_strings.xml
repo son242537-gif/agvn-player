@@ -424,6 +424,16 @@
     <string name="agvn_wine_mono_installing">Ini-install ang .NET para sa game, unang beses lang: %1$d%%</string>
     <string name="agvn_wine_mono_no_space">Hindi ma-install ang .NET para sa game: kailangan ng %1$d MB na bakante, %2$d MB na lang ang mayroon. Magbura ng ilang file at buksan ulit ang game.</string>
     <string name="agvn_wine_mono_failed">Hindi ma-install ang .NET para sa game. Buksan ulit ang game; kung may error pa rin, ipadala ang logs sa AGVN.</string>
+    <string name="agvn_part_ask">Kailangan ng game na ito ang %1$s. Wala ang bahaging ito sa loob ng app, para mas maliit ang app. Ida-download ito ng app (%2$s) nang isang beses mula sa release page ng AGVN Player sa GitHub.</string>
+    <string name="agvn_part_metered">Naka-mobile data ang phone.</string>
+    <string name="agvn_part_download">I-download</string>
+    <string name="agvn_part_progress">%1$s sa %2$s ang na-download</string>
+    <string name="agvn_part_checking">Sinusuri ang na-download na file…</string>
+    <string name="agvn_part_no_space">Kulang ang storage para i-download ang %1$s: %2$s ang kailangan, %3$s ang bakante.</string>
+    <string name="agvn_part_network">Hindi na-download ang %1$s: walang network, o hindi maabot ang GitHub. Nakatago ang na-download na; itutuloy ito ng app sa susunod.</string>
+    <string name="agvn_part_server">Hindi na-download ang %1$s: sumagot ng error %2$d ang GitHub.</string>
+    <string name="agvn_part_damaged">Hindi tugma sa orihinal ang na-download na %1$s, kaya binura ito ng app. Subukan muli.</string>
+    <string name="agvn_part_write">Hindi na-download ang %1$s: hindi masulatan ang storage ng app. Tingnan ang bakanteng storage.</string>
     <string name="agvn_controller_gone">Kaka-disconnect lang ng device na ito. I-on o ikabit ulit, saka buksan ulit.</string>
     <string name="agvn_bar_sets">On-screen key layouts: i-load, i-save, i-edit</string>
     <string name="agvn_light_sets">Key layouts: i-load, i-save</string>

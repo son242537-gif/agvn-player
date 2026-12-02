@@ -71,14 +71,16 @@ final class AgvnWine10Fix {
                 .show();
         Context app = a.getApplicationContext();
         new Thread(() -> {
-            Container ten = AgvnWine10.container(app, percent -> a.runOnUiThread(() -> {
+            // a build without Proton 10 asks to download it; "Để sau" leaves the game wanting it, on Proton 9 for now
+            boolean fetched = AgvnWine10.fetched(a);
+            Container ten = !fetched ? null : AgvnWine10.container(app, percent -> a.runOnUiThread(() -> {
                 if (dialog.isShowing()) dialog.setMessage(a.getString(R.string.agvn_wine10_installing, percent));
             }));
             a.runOnUiThread(() -> {
                 if (dialog.isShowing()) dialog.dismiss();
-                s.putExtra(EXTRA_WANTED, null);
+                if (fetched) s.putExtra(EXTRA_WANTED, null);
                 if (ten != null) s.putExtra(AgvnGameMove.EXTRA_TO, String.valueOf(ten.id));
-                else Toast.makeText(a, R.string.agvn_wine10_failed, Toast.LENGTH_LONG).show();
+                else if (fetched) Toast.makeText(a, R.string.agvn_wine10_failed, Toast.LENGTH_LONG).show();
                 s.saveData();
                 if (!a.isFinishing() && !a.isDestroyed()) next.run(); // on Proton 9 as before when it could not
             });
