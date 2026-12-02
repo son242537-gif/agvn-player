@@ -146,15 +146,42 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   trình riêng, dùng chung phần Java với Ren'Py 8.5.3. Chi tiết và các bước thử máy ở `engine-rieng.md`, "Đợt 2".
   Ghi chú cũ: `engine-rieng.md` đã có "Đợt 2: Ren'Py 7". GVNVH giải bài trùng tên lớp Java bằng một bản sao RAPT dưới tên
   gói khác, chạy trong tiến trình riêng. Tốn khoảng 30 MB.
+- **B3:** phần nền xong 02/12/2026 trên nhánh `agvn/p100-mkxpz-ruby-cu`, **chưa vào app**
+  ([`scripts/agvn/mkxp-z/old-ruby/README.md`](../../scripts/agvn/mkxp-z/old-ruby/README.md)). Ruby 1.9.3 và 1.8.7 dựng
+  được cho Android arm64 và chạy đúng dưới giả lập; mkxp-z dựng và liên kết được với cả hai (14 MB và 13 MB). Còn: bản
+  vá dọn rác, Zlib, bảng mã, script nạp trước cho Ruby cũ, lời mời trong app. Phát hiện kèm: bộ dọn rác của Ruby
+  (cả bản 3.1 đang phát hành) không đọc được thanh ghi trên Android.
 - **B4:** mã xong 02/12/2026 trên nhánh `agvn/p99-easyrpg`, chưa thử máy: EasyRPG Player 0.8.1.1 dựng từ mã nguồn
   thành `libeasyrpg.so` (9 MB), chạy trong tiến trình riêng `:easyrpg`. Game 2000/2003 mới thêm chạy bằng "Chạy nhẹ";
   game đang chạy bằng Windows giữ nguyên. Chi tiết và các bước thử máy ở `engine-rieng.md`, "Đợt 5". Còn thiếu: tải
   RTP 2000/2003 (bộ cài của hãng là NSIS, khác ba gói đã làm ở C4).
 - **B2:** có thể chữa lỗi Summer Time Saga (`No module named 'saga'`) nếu gói đó là `.pyc` của Python 3.9. Mới là
   suy đoán; phải xem thư mục `game` của game trước.
-- **B5:** nhị phân của GVNVH có mã UnRAR và FFmpeg cũ, và dự án gốc thiếu mã nguồn vài plugin. Phải xét giấy phép kỹ.
+- **B5:** đã xem mã nguồn ngày 02/12/2026 (`zeas2/Kirikiroid2` và bản nối dài `YuriSizuku/Kirikiroid2Yuri`), **chưa
+  dựng gì, chờ anh Sơn quyết**:
+  - Giấy phép của engine là giấy phép Kirikiri Z (kiểu BSD 3 điều khoản), dùng được trong app GPL 3. Phần phát phim
+    lấy từ Kodi (GPL 2 hoặc mới hơn), cũng hợp.
+  - Phải bỏ khi dựng: `unrar` và phần RAR của p7zip mà engine liên kết để đọc game nén (giấy phép unRAR không đi
+    cùng GPL trong một thư viện). FFmpeg phải dựng kiểu LGPL.
+  - Thư viện kèm: cocos2d-x 3.17 (MIT), OpenCV (Apache 2.0), FFmpeg, oboe, OpenAL Soft, libarchive, SDL2… đều hợp.
+  - **Điểm cần anh cân nhắc:** README của bản Yuri ghi một số tính năng được thêm "bằng dịch ngược" bản APK gốc, vì
+    tác giả gốc không công bố đủ mã plugin. Dùng bản gốc `zeas2/Kirikiroid2` thì tránh được, nhưng bản đó cũ (không
+    chạy trên Android mới nếu không sửa) và thiếu vài plugin.
+  - Engine chỉ đọc được gói XP3 không khoá, hoặc gói có `xp3filter.tjs` do người chơi tự thêm. Game thương mại có
+    khoá riêng không chạy; app không kèm khoá nào.
+  - Khối lượng: khoảng 200 nghìn dòng C++ cùng cocos2d-x, FFmpeg và OpenCV. Đây là mục lớn nhất trong cả danh sách.
 - **B7:** APK của MTool kèm bản vá mã nguồn và ghi kho `github.com/zths/mtool-proton-wine`. Phải tự build Proton từ mã
-  nguồn; không lấy DLL của họ. Chưa mở được kho đó để kiểm.
+  nguồn; không lấy DLL của họ. Đã mở kho đó ngày 02/12/2026, **chưa dựng gì, chờ anh Sơn quyết**:
+  - Kho là Wine của Valve nhánh `proton_11.0` (LGPL 2.1), thêm phần chạy trên Android/ARM64EC lấy từ
+    `AndreVto/proton-wine`, và một thay đổi của MTool: biến `WINLATOR_LOCALE` chọn trang mã của Windows (ví dụ
+    `ja_JP.UTF-8` thành 932). Có 48 bản vá Android trong `android/patches` (esync, bàn phím, MIDI…).
+  - Nghĩa là "vá quartz, winegstreamer, dmsynth, dmime" thực chất là **dùng Proton 11 thay cho Proton 10**: phần phim
+    và nhạc mới nằm sẵn trong Proton 11 của Valve.
+  - Cách dựng của họ là một quy trình GitHub Actions (NDK r27d, llvm-mingw, bộ tệp Termux của GameNative), ra tệp
+    `.wcp` như Proton 9 và 10 mà app đang dùng. Máy cloud này không đủ đĩa cho việc đó (cần trên 15 GB, còn 9 GB).
+  - Hai cách làm: chạy quy trình đó trên GitHub Actions của kho anh (anh bật Actions, em viết quy trình), hoặc tìm
+    một bản dựng Proton 11 ARM64EC công khai của nhóm làm Proton cho Winlator như app đã làm với Proton 9 và 10.
+    Proton 11 nên là thành phần tải khi cần (C1), không gói vào APK.
 
 ## C. Việc cần đổi luật (anh Sơn đã đồng ý cả nhóm, 01/12/2026)
 
@@ -186,7 +213,7 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 | 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A2 và A4 xong, chưa thử máy |
 | 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Xong 01/12/2026, chưa thử máy |
 | 3 | Tệp nén mới trong Download (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C1 có mã, đang tắt; C4 có mã, chờ thử máy (bản thử code 128); C2 chưa làm |
-| 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | B1 và B4 có mã, chờ thử máy (bản thử code 128); còn lại chưa làm |
+| 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | B1 và B4 có mã, chờ thử máy (bản thử code 128); B3 xong phần nền, chưa vào app; B5 và B7 đã xem nguồn, chờ anh Sơn quyết; còn lại chưa làm |
 
 Ba mục nhóm C chưa làm được ngay dù luật đã cho:
 
