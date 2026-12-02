@@ -215,7 +215,7 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 | 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A2 và A4 xong, chưa thử máy |
 | 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Xong 01/12/2026, chưa thử máy |
 | 3 | Tệp nén mới trong Download (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C1 có mã, đang tắt; C4 có mã, chờ thử máy (bản thử code 128); C2 chưa làm |
-| 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | B1 và B4 có mã, chờ thử máy (bản thử code 128); B3 xong phần nền, chưa vào app; B5 và B7 đã xem nguồn, chờ anh Sơn quyết; còn lại chưa làm |
+| 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | B1, B4 và B3 có mã, chờ thử máy (bản thử code 129); B5 và B7 đã xem nguồn, chờ anh Sơn quyết; còn lại chưa làm |
 
 Ba mục nhóm C chưa làm được ngay dù luật đã cho:
 
