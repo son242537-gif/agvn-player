@@ -157,9 +157,31 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   RTP 2000/2003 (bộ cài của hãng là NSIS, khác ba gói đã làm ở C4).
 - **B2:** có thể chữa lỗi Summer Time Saga (`No module named 'saga'`) nếu gói đó là `.pyc` của Python 3.9. Mới là
   suy đoán; phải xem thư mục `game` của game trước.
-- **B5:** nhị phân của GVNVH có mã UnRAR và FFmpeg cũ, và dự án gốc thiếu mã nguồn vài plugin. Phải xét giấy phép kỹ.
+- **B5:** đã xem mã nguồn ngày 02/12/2026 (`zeas2/Kirikiroid2` và bản nối dài `YuriSizuku/Kirikiroid2Yuri`), **chưa
+  dựng gì, chờ anh Sơn quyết**:
+  - Giấy phép của engine là giấy phép Kirikiri Z (kiểu BSD 3 điều khoản), dùng được trong app GPL 3. Phần phát phim
+    lấy từ Kodi (GPL 2 hoặc mới hơn), cũng hợp.
+  - Phải bỏ khi dựng: `unrar` và phần RAR của p7zip mà engine liên kết để đọc game nén (giấy phép unRAR không đi
+    cùng GPL trong một thư viện). FFmpeg phải dựng kiểu LGPL.
+  - Thư viện kèm: cocos2d-x 3.17 (MIT), OpenCV (Apache 2.0), FFmpeg, oboe, OpenAL Soft, libarchive, SDL2… đều hợp.
+  - **Điểm cần anh cân nhắc:** README của bản Yuri ghi một số tính năng được thêm "bằng dịch ngược" bản APK gốc, vì
+    tác giả gốc không công bố đủ mã plugin. Dùng bản gốc `zeas2/Kirikiroid2` thì tránh được, nhưng bản đó cũ (không
+    chạy trên Android mới nếu không sửa) và thiếu vài plugin.
+  - Engine chỉ đọc được gói XP3 không khoá, hoặc gói có `xp3filter.tjs` do người chơi tự thêm. Game thương mại có
+    khoá riêng không chạy; app không kèm khoá nào.
+  - Khối lượng: khoảng 200 nghìn dòng C++ cùng cocos2d-x, FFmpeg và OpenCV. Đây là mục lớn nhất trong cả danh sách.
 - **B7:** APK của MTool kèm bản vá mã nguồn và ghi kho `github.com/zths/mtool-proton-wine`. Phải tự build Proton từ mã
-  nguồn; không lấy DLL của họ. Chưa mở được kho đó để kiểm.
+  nguồn; không lấy DLL của họ. Đã mở kho đó ngày 02/12/2026, **chưa dựng gì, chờ anh Sơn quyết**:
+  - Kho là Wine của Valve nhánh `proton_11.0` (LGPL 2.1), thêm phần chạy trên Android/ARM64EC lấy từ
+    `AndreVto/proton-wine`, và một thay đổi của MTool: biến `WINLATOR_LOCALE` chọn trang mã của Windows (ví dụ
+    `ja_JP.UTF-8` thành 932). Có 49 bản vá Android trong `android/patches` (esync, bàn phím, MIDI…).
+  - Nghĩa là "vá quartz, winegstreamer, dmsynth, dmime" thực chất là **dùng Proton 11 thay cho Proton 10**: phần phim
+    và nhạc mới nằm sẵn trong Proton 11 của Valve.
+  - Cách dựng của họ là một quy trình GitHub Actions (NDK r27d, llvm-mingw, bộ tệp Termux của GameNative), ra tệp
+    `.wcp` như Proton 9 và 10 mà app đang dùng. Máy cloud này không đủ đĩa cho việc đó (cần trên 15 GB, còn 9 GB).
+  - Hai cách làm: chạy quy trình đó trên GitHub Actions của kho anh (anh bật Actions, em viết quy trình), hoặc tìm
+    một bản dựng Proton 11 ARM64EC công khai của nhóm làm Proton cho Winlator như app đã làm với Proton 9 và 10.
+    Proton 11 nên là thành phần tải khi cần (C1), không gói vào APK.
 
 ## C. Việc cần đổi luật (anh Sơn đã đồng ý cả nhóm, 01/12/2026)
 
