@@ -62,8 +62,10 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 1. Đăng bản thử 128 và thử máy ba mục C4, B4, B1.
 2. Giấy phép RTP (`LICENSES.md`, mục "Gói RTP"): app lấy tệp ra khỏi bộ cài của hãng mà không chạy bộ cài. Em đọc đó
    là giải nén, không phải dịch ngược; anh chưa nói đồng ý hay không.
-3. Bộ dọn rác của Ruby không đọc được thanh ghi trên Android, kể cả Ruby 3.1 trong `libmkxp-z.so` đang phát hành
-   (`scripts/agvn/mkxp-z/old-ruby/README.md`, mục "Phát hiện"). Có dựng lại bản 3.1 để sửa không là do anh quyết.
+3. Bộ dọn rác của Ruby và thanh ghi trên Android (`scripts/agvn/mkxp-z/old-ruby/README.md`, mục "Bộ dọn rác"). Đã đo
+   lại: Ruby 1.9.3 hở thật ở fiber và ở luồng đang chờ, đã vá; đoạn mã đang chạy thì an toàn. Ruby 3.1 trong
+   `libmkxp-z.so` đang phát hành không dính chỗ hở của fiber; chỗ luồng đang chờ thì chưa đo. Lời em viết trước đó
+   ("kể cả Ruby 3.1 đang phát hành") nặng hơn sự thật. Có đo và dựng lại bản 3.1 hay không là do anh quyết.
 4. B5 (KiriKiri bản địa): dùng bản `zeas2/Kirikiroid2`, bản `Kirikiroid2Yuri` (có phần "dịch ngược"), hay bỏ.
 5. B7 (Proton 11): bật GitHub Actions để dựng, hay tìm bản dựng công khai.
 6. C1: anh chạy một lệnh `gh release create thanh-phan-1 …` (ghi trong `thanh-phan-tai-khi-can.md`) rồi mới bật được.

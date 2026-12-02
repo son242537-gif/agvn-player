@@ -3,8 +3,9 @@
 # Ace scripts on the Ruby they were written for (scripts/agvn/mkxp-z/old-ruby/README.md). Usage:
 #   build-old-ruby.sh 1.9|1.8
 # Builds the Ruby for this computer first (its minimal interpreter drives the cross build), then for Android, then
-# runs the Android build itself under qemu: its version line and ruby-stress.rb. Output, for mkxp-z's
-# -Dmri_version=<version> -Druby_system=enabled: $WORK/ruby-<version>/{include,lib/libruby-static.a,lib/pkgconfig}.
+# runs the Android build itself under qemu: its version line, ruby-stress.rb and gc-registers-test.c. Output, for
+# mkxp-z's -Dmri_version=<version> -Druby_system=enabled: $WORK/ruby-<version>/{include,lib/libruby-static.a,
+# lib/pkgconfig}.
 # Linux x86_64 only. Copyright (c) 2026 agvn.io - MIT License.
 set -euo pipefail
 
@@ -28,28 +29,30 @@ done
 JOBS=$(nproc)
 SRC="$WORK/ruby-src-$V"; HOST="$WORK/ruby-host-$V"; AND="$WORK/ruby-android-$V"; OUT="$WORK/ruby-$V"
 
-# --- 1. the release tarball, checked, and a config.sub that knows aarch64 ---------------------------------------------
+# --- 1. the release tarball, checked, AGVN's patch, and a config.sub that knows aarch64 ------------------------------
 mkdir -p "$WORK/dl"
 TGZ="$WORK/dl/$(basename "$URL")"
 [ -s "$TGZ" ] || curl -sSfL --retry 3 -o "$TGZ" "$URL" || fail "không tải được $URL"
 [ "$(sha256sum "$TGZ" | cut -c1-64)" = "$SHA" ] || fail "$(basename "$TGZ") không khớp SHA-256 trong sources.lock"
 rm -rf "$SRC" "$HOST" "$AND" "$OUT" && mkdir -p "$SRC" "$HOST" "$AND"
 tar -xf "$TGZ" -C "$SRC" --strip-components=1
+patch -d "$SRC" -p1 --forward --fuzz=0 --no-backup-if-mismatch -s < "$HERE/ruby-$V-registers.patch" \
+    || fail "không áp được ruby-$V-registers.patch"
 AUX=$(automake --print-libdir)
 for f in config.sub config.guess; do
     [ "$V" = 1.9 ] && cp "$AUX/$f" "$SRC/tool/$f" || cp "$AUX/$f" "$SRC/$f"
 done
 
-# --- 2. for this computer: miniruby, which runs the cross build's scripts ----------------------------------------------
+# --- 2. for this computer: miniruby, which runs the cross build's scripts --------------------------------------------
 log "dựng cho máy này"
-if [ "$V" = 1.9 ]; then HOST_ARGS=(--with-out-ext=openssl,readline,tk,dbm,gdbm,fiddle,dl,curses,syslog,zlib,psych,nkf,ripper)
-    HOST_CFLAGS="-O1 -fcommon -Wno-error"
+NO_EXT=openssl,readline,tk,dbm,gdbm,fiddle,dl,curses,syslog,zlib,psych,nkf,ripper
+if [ "$V" = 1.9 ]; then HOST_ARGS=("--with-out-ext=$NO_EXT"); HOST_CFLAGS="-O1 -fcommon -Wno-error"
 else HOST_ARGS=(--disable-pthread); HOST_CFLAGS="-O1 -fcommon -fno-strict-aliasing -std=gnu89 -Wno-error"; fi
 (cd "$HOST" && "$SRC/configure" --disable-install-doc --disable-shared "${HOST_ARGS[@]}" CFLAGS="$HOST_CFLAGS" \
     > configure.log 2>&1 && make -j "$JOBS" miniruby > make.log 2>&1) || fail "Ruby $V cho máy này (xem $HOST/make.log)"
 "$HOST/miniruby" "$HERE/ruby-stress.rb" > /dev/null || fail "miniruby của máy này không qua ruby-stress.rb"
 
-# --- 3. for Android arm64: libruby-static.a ----------------------------------------------------------------------------
+# --- 3. for Android arm64: libruby-static.a --------------------------------------------------------------------------
 log "dựng cho Android"
 LENIENT="-Wno-error=implicit-function-declaration -Wno-error=int-conversion -Wno-error=incompatible-pointer-types"
 LENIENT="$LENIENT -Wno-error=implicit-int -Wno-error=return-type -Wno-error=incompatible-function-pointer-types"
@@ -60,7 +63,7 @@ CROSS=(--host=aarch64-linux-android --build=x86_64-pc-linux-gnu --disable-shared
 if [ "$V" = 1.9 ]; then
     MINI="$HOST/miniruby -I$SRC/lib -I. -r./aarch64-linux-android-fake"
     (cd "$AND" && "$SRC/configure" "${CROSS[@]}" "--with-baseruby=$HOST/miniruby" --disable-rubygems \
-        --with-out-ext=openssl,readline,tk,dbm,gdbm,fiddle,dl,curses,syslog,psych,nkf,ripper,pty,socket,etc,io/console,win32ole,sdbm,objspace,coverage,fcntl,date,bigdecimal,digest,json,racc,strscan,stringio,pathname,mathn,io/wait,io/nonblock,continuation,fiber \
+        "--with-out-ext=$NO_EXT" \
         "OBJDUMP=$TC/bin/llvm-objdump" "CFLAGS=-O2 -fPIC $LENIENT" > configure.log 2>&1 \
         && make -j "$JOBS" "MINIRUBY=$MINI" "BASERUBY=$HOST/miniruby -I$SRC/lib" libruby-static.a main.o dmyext.o \
         > make.log 2>&1) || fail "Ruby 1.9 cho Android (xem $AND/make.log)"
@@ -71,7 +74,8 @@ else
         || fail "Ruby 1.8 cho Android (xem $AND/make.log)"
 fi
 
-# --- 4. the Android build runs, under qemu: its own version, and the stress script with the same answer ----------------
+# --- 4. the Android build runs, under qemu: its own version, the stress script with the same answer, and the
+#        collector keeps what only a register refers to ----------------------------------------------------------------
 "$TC/bin/aarch64-linux-android$API-clang" -static -O1 -o "$AND/ruby-static" "$AND/main.o" "$AND/dmyext.o" \
     "$AND/libruby-static.a" -ldl -lm || fail "không liên kết được bản chạy thử"
 version=$(qemu-aarch64-static "$AND/ruby-static" -v)
@@ -82,8 +86,16 @@ got=$(qemu-aarch64-static "$AND/ruby-static" "$HERE/ruby-stress.rb" | sed 's/ on
 log "$version: ruby-stress.rb qua ($got)"
 "$TC/bin/aarch64-linux-android$API-clang" -static -O2 -o "$AND/registers-probe" "$HERE/registers-probe.c"
 qemu-aarch64-static "$AND/registers-probe" | sed "s/^/[AGVN ruby $V] /"
+if [ "$V" = 1.9 ]; then TEST_FLAGS=("-I$SRC/include" "-I$AND/.ext/include/aarch64-linux-android")
+else TEST_FLAGS=(-DAGVN_RUBY_18 "-I$SRC" "-I$AND"); fi
+"$TC/bin/aarch64-linux-android$API-clang" -static -O2 -Wno-compound-token-split-by-macro "${TEST_FLAGS[@]}" \
+    -o "$AND/gc-registers-test" "$HERE/gc-registers-test.c" "$AND/dmyext.o" "$AND/libruby-static.a" -ldl -lm \
+    || fail "không dựng được gc-registers-test"
+qemu-aarch64-static "$AND/gc-registers-test" > "$AND/gc-registers-test.log" 2>&1 \
+    || fail "bộ dọn rác bỏ sót vật chỉ còn trong thanh ghi (xem $AND/gc-registers-test.log)"
+log "$(tail -n 1 "$AND/gc-registers-test.log")"
 
-# --- 5. headers, library and a pkg-config file where mkxp-z's build finds them ----------------------------------------
+# --- 5. headers, library and a pkg-config file where mkxp-z's build finds them ---------------------------------------
 mkdir -p "$OUT/lib/pkgconfig" "$OUT/include"
 cp "$AND/libruby-static.a" "$OUT/lib/"
 if [ "$V" = 1.9 ]; then

@@ -148,9 +148,10 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   gói khác, chạy trong tiến trình riêng. Tốn khoảng 30 MB.
 - **B3:** phần nền xong 02/12/2026 trên nhánh `agvn/p100-mkxpz-ruby-cu`, **chưa vào app**
   ([`scripts/agvn/mkxp-z/old-ruby/README.md`](../../scripts/agvn/mkxp-z/old-ruby/README.md)). Ruby 1.9.3 và 1.8.7 dựng
-  được cho Android arm64 và chạy đúng dưới giả lập; mkxp-z dựng và liên kết được với cả hai (14 MB và 13 MB). Còn: bản
-  vá dọn rác, Zlib, bảng mã, script nạp trước cho Ruby cũ, lời mời trong app. Phát hiện kèm: bộ dọn rác của Ruby
-  (cả bản 3.1 đang phát hành) không đọc được thanh ghi trên Android.
+  được cho Android arm64 và chạy đúng dưới giả lập; mkxp-z dựng và liên kết được với cả hai (14 MB và 13 MB). Đã vá
+  bộ dọn rác: trên Android nó không đọc được thanh ghi qua `jmp_buf`, và Ruby 1.9.3 vì thế bỏ sót đối tượng khi một
+  fiber nhường hoặc một luồng đang chờ (đo và vá trong README đó). Còn: Zlib, bảng mã, script nạp trước cho Ruby cũ,
+  lời mời trong app.
 - **B4:** mã xong 02/12/2026 trên nhánh `agvn/p99-easyrpg`, chưa thử máy: EasyRPG Player 0.8.1.1 dựng từ mã nguồn
   thành `libeasyrpg.so` (9 MB), chạy trong tiến trình riêng `:easyrpg`. Game 2000/2003 mới thêm chạy bằng "Chạy nhẹ";
   game đang chạy bằng Windows giữ nguyên. Chi tiết và các bước thử máy ở `engine-rieng.md`, "Đợt 5". Còn thiếu: tải

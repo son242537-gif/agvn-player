@@ -1,0 +1,107 @@
+--- a/cont.c
++++ b/cont.c
+@@ -78,6 +78,7 @@
+     rb_thread_t saved_thread;
+     rb_jmpbuf_t jmpbuf;
+     size_t machine_stack_size;
++    VALUE agvn_regs[AGVN_REGISTERS]; /* AGVN: the registers of jmpbuf, readable (AGVN_SAVE_REGISTERS) */
+ } rb_context_t;
+ 
+ enum fiber_status {
+@@ -156,6 +157,7 @@
+ 		/* cont */
+ 		rb_gc_mark_locations(cont->machine_stack,
+ 				     cont->machine_stack + cont->machine_stack_size);
++		rb_gc_mark_locations(cont->agvn_regs, cont->agvn_regs + AGVN_REGISTERS); /* AGVN */
+             }
+             else {
+ 		/* fiber */
+@@ -165,6 +167,7 @@
+ 		if ((th->fiber != cont->self) && fib->status == RUNNING) {
+ 		    rb_gc_mark_locations(cont->machine_stack,
+ 					 cont->machine_stack + cont->machine_stack_size);
++		    rb_gc_mark_locations(cont->agvn_regs, cont->agvn_regs + AGVN_REGISTERS); /* AGVN */
+ 		}
+ 	    }
+ 	}
+@@ -340,6 +343,7 @@
+ {
+     size_t size;
+ 
++    AGVN_SAVE_REGISTERS(cont->agvn_regs);
+     SET_MACHINE_STACK_END(&th->machine_stack_end);
+ #ifdef __ia64
+     th->machine_register_stack_end = rb_ia64_bsp();
+--- a/gc.c
++++ b/gc.c
+@@ -2519,15 +2519,18 @@
+ 	VALUE v[sizeof(rb_jmp_buf) / sizeof(VALUE)];
+     } save_regs_gc_mark;
+     VALUE *stack_start, *stack_end;
++    VALUE agvn_regs[AGVN_REGISTERS]; /* AGVN: the jmp_buf below cannot be read on Android */
+ 
+     FLUSH_REGISTER_WINDOWS;
+     /* This assumes that all registers are saved into the jmp_buf (and stack) */
+     rb_setjmp(save_regs_gc_mark.j);
++    AGVN_SAVE_REGISTERS(agvn_regs);
+ 
+     SET_STACK_END;
+     GET_STACK_BOUNDS(stack_start, stack_end, 1);
+ 
+     mark_locations_array(objspace, save_regs_gc_mark.v, numberof(save_regs_gc_mark.v));
++    mark_locations_array(objspace, agvn_regs, AGVN_REGISTERS);
+ 
+     rb_gc_mark_locations(stack_start, stack_end);
+ #ifdef __ia64
+--- a/thread.c
++++ b/thread.c
+@@ -112,6 +112,7 @@
+ 
+ #define RB_GC_SAVE_MACHINE_CONTEXT(th) \
+   do { \
++    AGVN_SAVE_REGISTERS((th)->agvn_machine_regs); \
+     rb_gc_save_machine_context(th); \
+     SET_MACHINE_STACK_END(&(th)->machine_stack_end); \
+   } while (0)
+--- a/vm.c
++++ b/vm.c
+@@ -1778,6 +1778,7 @@
+ 	    rb_gc_mark_locations((VALUE *)&th->machine_regs,
+ 				 (VALUE *)(&th->machine_regs) +
+ 				 sizeof(th->machine_regs) / sizeof(VALUE));
++	    rb_gc_mark_locations(th->agvn_machine_regs, th->agvn_machine_regs + AGVN_REGISTERS); /* AGVN */
+ 	}
+ 
+ 	mark_event_hooks(th->event_hooks);
+--- a/vm_core.h
++++ b/vm_core.h
+@@ -50,6 +50,21 @@
+ #include <setjmp.h>
+ #include <signal.h>
+ 
++/* AGVN: Android's C library keeps the registers scrambled inside a jmp_buf, so the collector, which reads a jmp_buf
++ * to see the registers, cannot find an object that only a register refers to. Next to every setjmp() the collector
++ * reads, the registers a function has to keep (x19-x28 and the frame pair) are written here in the clear. Run it in a
++ * function whose own frame the collector scans: what that function changed, it has put on its stack already. */
++#if defined(__aarch64__) && defined(__GNUC__)
++#define AGVN_REGISTERS 12
++#define AGVN_SAVE_REGISTERS(regs) __asm__ volatile ( \
++    "stp x19, x20, [%0]\n\tstp x21, x22, [%0, #16]\n\tstp x23, x24, [%0, #32]\n\t" \
++    "stp x25, x26, [%0, #48]\n\tstp x27, x28, [%0, #64]\n\tstp x29, x30, [%0, #80]" \
++    : : "r" ((VALUE *)(regs)) : "memory")
++#else
++#define AGVN_REGISTERS 1
++#define AGVN_SAVE_REGISTERS(regs) ((void)((regs)[0] = 0))
++#endif
++
+ #ifndef NSIG
+ # define NSIG (_SIGMAX + 1)      /* For QNX */
+ #endif
+@@ -469,6 +484,7 @@
+     size_t machine_register_stack_maxsize;
+ #endif
+     jmp_buf machine_regs;
++    VALUE agvn_machine_regs[AGVN_REGISTERS]; /* AGVN: see AGVN_SAVE_REGISTERS */
+     int mark_stack_len;
+ 
+     /* statistics data for profiler */
