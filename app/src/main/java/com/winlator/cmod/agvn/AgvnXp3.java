@@ -21,34 +21,39 @@ import java.util.zip.Inflater;
  * bytes are, raw or zlib-packed). An archive the game encrypts gives bytes only its own exe can decode. Pure Java.
  */
 final class AgvnXp3 {
-    private static final byte[] MARK = {'X', 'P', '3', 0x0d, 0x0a, ' ', 0x0a, 0x1a, (byte) 0x8b, 0x67, 0x01};
+    static final byte[] MARK = {'X', 'P', '3', 0x0d, 0x0a, ' ', 0x0a, 0x1a, (byte) 0x8b, 0x67, 0x01};
     private static final int INDEX_CONTINUE = 0x80, METHOD = 0x07, ZLIB = 1, SEGMENT = 28;
-    private static final int FILE = tag("File"), INFO = tag("info"), SEGM = tag("segm");
+    private static final int FILE = tag("File"), INFO = tag("info"), SEGM = tag("segm"), ADLR = tag("adlr");
     /** Bounds against a damaged or foreign file. */
     static final int MAX_INDEX = 32 << 20, MAX_CHAINED = 4;
 
-    /** A file in the archive: its path ("system/Config.tjs") and its segments, {flags, offset, size, packed size}. */
+    /**
+     * A file in the archive: its path ("system/Config.tjs"), its segments, {flags, offset, size, packed size}, and the
+     * Adler-32 sum the index keeps of its real content (null when it keeps none; {@link AgvnXp3Lock} compares it).
+     */
     static final class Entry {
         final String path;
         final long size;
         final List<long[]> segments;
+        final Integer adler;
 
-        Entry(String path, long size, List<long[]> segments) {
+        Entry(String path, long size, List<long[]> segments, Integer adler) {
             this.path = path;
             this.size = size;
             this.segments = segments;
+            this.adler = adler;
         }
     }
 
     private AgvnXp3() {}
 
     /**
-     * The files named {@code name} (any case) in any folder of the archive, in index order; empty when it is not an
-     * XP3 archive.
+     * The files named {@code name} (any case) in any folder of the archive, in index order ({@code null}: every
+     * file); empty when it is not an XP3 archive.
      */
     static List<Entry> find(File archive, String name) throws IOException {
         List<Entry> found = new ArrayList<>();
-        String wanted = name.toLowerCase(Locale.ROOT);
+        String wanted = name != null ? name.toLowerCase(Locale.ROOT) : null;
         try (RandomAccessFile f = new RandomAccessFile(archive, "r")) {
             byte[] mark = new byte[MARK.length];
             if (f.length() < MARK.length + 8) return found;
@@ -140,6 +145,7 @@ final class AgvnXp3 {
         String path = null;
         long size = -1;
         List<long[]> segments = new ArrayList<>();
+        Integer adler = null;
         while (end - b.position() >= 12) {
             int tag = b.getInt();
             long length = b.getLong();
@@ -157,15 +163,17 @@ final class AgvnXp3 {
             } else if (tag == SEGM) {
                 for (long n = length / SEGMENT; n > 0; n--)
                     segments.add(new long[]{b.getInt() & 0xffffffffL, b.getLong(), b.getLong(), b.getLong()});
+            } else if (tag == ADLR && length >= 4) {
+                adler = b.getInt();
             }
             b.position(next);
         }
-        return path == null || segments.isEmpty() ? null : new Entry(path, size, segments);
+        return path == null || segments.isEmpty() ? null : new Entry(path, size, segments, adler);
     }
 
     private static boolean named(String path, String wanted) {
         String p = path.toLowerCase(Locale.ROOT);
-        return p.equals(wanted) || p.endsWith("/" + wanted);
+        return wanted == null || p.equals(wanted) || p.endsWith("/" + wanted);
     }
 
     private static long readLong(RandomAccessFile f) throws IOException {

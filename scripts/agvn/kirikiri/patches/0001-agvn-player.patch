@@ -1,0 +1,151 @@
+diff --git a/project/android/app/cpp/krkr2_android.cpp b/project/android/app/cpp/krkr2_android.cpp
+index ea4bba3..b28aa82 100644
+--- a/project/android/app/cpp/krkr2_android.cpp
++++ b/project/android/app/cpp/krkr2_android.cpp
+@@ -13,16 +13,9 @@
+ #include <string>
+ #include <condition_variable>
+ #include <mutex>
+-#include "breakpad/client/linux/handler/exception_handler.h"
+-#include "breakpad/client/linux/handler/minidump_descriptor.h"
+ 
+ //std::string Android_GetDumpStoragePath();
+ 
+-static bool __DumpCallback(const google_breakpad::MinidumpDescriptor& descriptor,
+-	void* context, bool succeeded)
+-{
+-	return succeeded;
+-}
+ 
+ extern bool TVPSystemUninitCalled;
+ 
+@@ -54,13 +47,7 @@ void Android_PushEvents(const std::function<void()> &func);
+ using namespace kr2android;
+ extern "C" {
+ 	JNIEXPORT void JNICALL Java_org_tvp_kirikiri2_KR2Activity_initDump(JNIEnv* env, jclass cls, jstring path) {
+-		const char* pszPath = env->GetStringUTFChars(path, NULL);
+-		if (pszPath && *pszPath) {
+-			static google_breakpad::MinidumpDescriptor descriptor(pszPath);
+-			static google_breakpad::ExceptionHandler eh(descriptor, __DumpFilter, __DumpCallback,
+-				NULL, true, -1);
+-		}
+-		env->ReleaseStringUTFChars(path, pszPath);
++		// AGVN: no breakpad and no dump files; a crash is in the phone's log, which AGVN Player keeps for the player
+ 	}
+ 	
+ 	JNIEXPORT void JNICALL Java_org_tvp_kirikiri2_KR2Activity_onMessageBoxOK(JNIEnv* env, jclass cls, jint nButton) {
+diff --git a/src/core/CMakeLists.txt b/src/core/CMakeLists.txt
+index 9e6efd5..f16a8ef 100644
+--- a/src/core/CMakeLists.txt
++++ b/src/core/CMakeLists.txt
+@@ -77,6 +77,7 @@ file(GLOB KRKR2CORE_CODEANDROID
+ list(REMOVE_ITEM KRKR2CORE_CODE
+     ${KRKR2CORE_PATH}/base/win32/FuncStubs.cpp
+     ${KRKR2CORE_PATH}/base/win32/SusieArchive.cpp
++    ${KRKR2CORE_PATH}/environ/DumpSend.cpp # AGVN: nothing is sent off the phone
+     ${KRKR2CORE_PATH}/environ/MainFormUnit.cpp
+     ${KRKR2CORE_PATH}/environ/XP3ArchiveRepack.cpp
+     ${KRKR2CORE_PATH}/environ/ui/XP3RepackForm.cpp
+@@ -192,16 +193,13 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
+     swscale_static
+     swresample_static
+ 
+-    # archive
+-    unrar
++    # archive (AGVN: no unrar; nothing in the engine calls it, and its license does not go with GPL code)
+     lz4
+     archive_static #  libbpg_static jxrlib_static
+     7za
+ 
+     # others
+     onig_static
+-    breakpad
+-    breakpad_client
+     
+     # framework
+     sdl2_static
+diff --git a/src/core/base/UtilStreams.cpp b/src/core/base/UtilStreams.cpp
+index 55c68a0..b29f143 100644
+--- a/src/core/base/UtilStreams.cpp
++++ b/src/core/base/UtilStreams.cpp
+@@ -833,6 +833,7 @@ public:
+ 	}
+ };
+ 
++#if 0 // AGVN: no unRAR code (its license does not go with GPL code); libarchive reads RAR itself
+ #include "unrar/raros.hpp"
+ #include "unrar/dll.hpp"
+ class tTVPUnpackArchiveImplUnRAR : public iTVPUnpackArchiveImpl {
+@@ -979,6 +980,8 @@ public:
+ 	}
+ };
+ 
++#endif // AGVN: no unRAR
++
+ int tTVPUnpackArchive::Prepare(const std::string &path, const std::string &_outpath, tjs_uint64 *totalSize) {
+ 	FILE *FpIn = fopen(path.c_str(), "rb");
+ 	if (!FpIn) return -1;
+@@ -990,7 +993,7 @@ int tTVPUnpackArchive::Prepare(const std::string &path, const std::string &_outp
+ 	OutPath = _outpath + "/";
+ 	fclose(FpIn);
+ 	if (!memcmp(signature, "Rar!", 4)) {
+-		_impl = new tTVPUnpackArchiveImplUnRAR();
++		_impl = new tTVPUnpackArchiveImplLibArchive(); // AGVN: was unRAR
+ 	} else if (!memcmp(signature, "PK", 2)) {
+ 		_impl = new tTVPUnpackArchiveImplLibArchive();
+ 	} else if (!memcmp(signature, "7z", 2)) {
+diff --git a/src/core/environ/android/AndroidUtils.cpp b/src/core/environ/android/AndroidUtils.cpp
+index aac3a00..dd0030a 100644
+--- a/src/core/environ/android/AndroidUtils.cpp
++++ b/src/core/environ/android/AndroidUtils.cpp
+@@ -30,6 +30,7 @@
+ #include "ConfigManager/IndividualConfigManager.h"
+ #include "EventIntf.h"
+ #include "RenderManager.h"
++#include "cocos2d/MainScene.h" // AGVN: TVPCheckStartupArg starts the game
+ #include <sys/stat.h>
+ #include "deprecated/CCString.h"
+ 
+@@ -586,10 +587,20 @@ void Android_PushEvents(const std::function<void()> &func) {
+ 	while (!_lastQueuedEvents.compare_exchange_weak(node->prev, node)) {}
+ }
+ #endif
+-void TVPCheckAndSendDumps(const std::string &dumpdir, const std::string &packageName, const std::string &versionStr);
+ bool TVPCheckStartupArg() {
+-	// check dump
+-	TVPCheckAndSendDumps(Android_GetDumpStoragePath(), GetPackageName(), TVPGetPackageVersionString());
++	// AGVN: no crash dump is sent anywhere (DumpSend.cpp is not built). The game AGVN Player opened starts at once:
++	// the activity names its startup file (data.xp3, startup.tjs...), and the file browser shows only without one.
++	std::string startup;
++	JniMethodInfo startupInfo;
++	if (JniHelper::getStaticMethodInfo(startupInfo, "org/tvp/kirikiri2/KR2Activity", "getStartupPath", "()Ljava/lang/String;")) {
++		jstring result = (jstring)startupInfo.env->CallStaticObjectMethod(startupInfo.classID, startupInfo.methodID);
++		if (result) {
++			startup = JniHelper::jstring2string(result);
++			startupInfo.env->DeleteLocalRef(result);
++		}
++		startupInfo.env->DeleteLocalRef(startupInfo.classID);
++	}
++	if (!startup.empty() && TVPMainScene::GetInstance()->startupFrom(startup)) return true;
+ #if 0
+ 	// register event dispatcher
+ 	cocos2d::Director *director = cocos2d::Director::getInstance();
+diff --git a/src/core/environ/cocos2d/AppDelegate.cpp b/src/core/environ/cocos2d/AppDelegate.cpp
+index 735614e..b819b66 100644
+--- a/src/core/environ/cocos2d/AppDelegate.cpp
++++ b/src/core/environ/cocos2d/AppDelegate.cpp
+@@ -63,6 +63,7 @@ bool TVPAppDelegate::applicationDidFinishLaunching() {
+ 	// We use the ratio of resource's height to the height of design resolution,
+ 	// this can make sure that the resource's height could fit for the height of design resolution.
+ 	searchPath.emplace_back("res");
++	searchPath.emplace_back("agvn/krkr2"); // AGVN: the engine's own files (ui, img, locale, font) inside AGVN Player's APK
+ 
+ 	TVPSkinManager::getInstance()->InitSkin();
+ 
+@@ -112,5 +113,5 @@ void TVPAppDelegate::applicationScreenSizeChanged(int newWidth, int newHeight)
+ }
+ 
+ void TVPOpenPatchLibUrl() {
+-	cocos2d::Application::getInstance()->openURL("https://zeas2.github.io/Kirikiroid2_patch/patch");
++	// AGVN: no link out of the app (it opened zeas2.github.io/Kirikiroid2_patch in the browser)
+ }

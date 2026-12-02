@@ -1,0 +1,29 @@
+# AGVN Player - pinned inputs of build-krkr2.sh (the KiriKiri runner, libkrkr2yuri.so). One input per line.
+ndk 29.0.14206865
+api 28
+# git <name> <repo> <commit> <what>: fetched by commit (the commit of the tag named after it, or the branch head of
+# the day it was pinned, 02/12/2026, where the project makes no releases)
+git krkr2 https://github.com/YuriSizuku/Kirikiroid2Yuri 6e61ce3b81416ceb2be3427a5f0471edefab7151 1.4.0beta
+git ogg https://github.com/xiph/ogg e1774cd77f471443541596e09078e78fdc342e4f v1.3.5
+git vorbis https://github.com/xiph/vorbis 0657aee69dec8508a0011f47f3b69d7538e9d262 v1.3.7
+git opus https://github.com/xiph/opus e85ed7726db5d677c9c0677298ea0cb9c65bdd23 v1.3.1
+git opusfile https://github.com/xiph/opusfile a55c164e9891a9326188b7d4d216ec9a88373739 v0.12
+git oboe https://github.com/google/oboe 8740d0fc321a55489dbbf6067298201b7d2e106d 1.7.0
+git openal https://github.com/kcat/openal-soft 70c14cd560db819f180073052f4c2bfae5cf3c31 1.23.0
+git jpeg https://github.com/libjpeg-turbo/libjpeg-turbo 8ecba3647edb6dd940463fedf38ca33a8e2a73d1 2.1.5.1
+git lz4 https://github.com/lz4/lz4 5ff839680134437dbf4678f3d0c7b371d84f4964 v1.9.4
+git libarchive https://github.com/libarchive/libarchive ba80276ccc3c941c4918ec6e2460059f0c525c43 v3.6.2
+git oniguruma https://github.com/krkrz/oniguruma 8c8b22809b7cd22548698a413c987fe2969f7119 head
+git sdl2 https://github.com/libsdl-org/SDL 4cd981609b50ed273d80c635c1ca4c1e5518fb21 release-2.0.14
+git ffmpeg https://github.com/zeas2/ffmpeg 896ab301a75f47aca086936c033f10afc2f9e6d8 3.3-head
+git opencv https://github.com/opencv/opencv 725e440d278aca07d35a5e8963ef990572b07316 4.7.0
+git cocos2d-x https://github.com/cocos2d/cocos2d-x 1528ea01d2749b4ef65e97f79cffa6135fe13c4d cocos2d-x-3.17.2
+# part <name> <repo> <commit> <what>: only the headers, sources and Android arm64 libraries of a large repository.
+# cocos2d-x keeps the libraries it links in this one (zlib, png, tiff, webp, freetype, chipmunk, bullet), built by the
+# cocos2d-x project; the engine links them as they are.
+part cocos-deps https://github.com/cocos2d/cocos2d-x-3rd-party-libs-bin 793062ed3c0996e9c14c57b14ce338a029b4aa20 v3-deps-158
+# url <name> <file name> <address> <sha256>: a release file, checked against this SHA-256
+url p7zip p7zip_16.02_src_all.tar.bz2 https://sourceforge.net/projects/p7zip/files/p7zip/16.02/p7zip_16.02_src_all.tar.bz2/download 5eb20ac0e2944f6cb9c2d51dd6c4518941c185347d4089ea89087ffdd6e2341f
+# The fork's released APK: only its assets folder is taken (the engine's own screens, pictures, texts and font; their
+# sources are project/ui in the fork). Nothing in it is run, and none of its code or libraries is used.
+url apk Kirikiroid2_yuri_1.3.9.apk https://github.com/YuriSizuku/Kirikiroid2Yuri/releases/download/1.3.9_yuri/Kirikiroid2_yuri_1.3.9.apk 782d85ed767ec8c07d69709b668275f3872ae6472b02343038538f011337c83d
