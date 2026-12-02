@@ -196,6 +196,8 @@ Anh Sơn chốt ngày 02/10/2026:
     đó để game giữ đúng tốc độ thay vì chạy chậm lại; máy kịp thì không có tác dụng.
   - **Save:** nằm trong thư mục game như trên PC và khi "Chạy bằng Windows", nên đổi cách chạy vẫn còn save.
   - **RTP:** tìm theo thứ tự `AGVN-Player/RTP/<tên>` rồi RTP đã cài trong Wine của game. Không đóng RTP vào app.
+    Từ 02/12/2026 app tải được ba gói RTP mặc định từ trang của hãng khi người chơi đồng ý
+    ([`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md)).
   - **Phím ảo:** D-pad và các nút OK, Hủy, Chạy, Menu, đặt đúng chỗ như bố cục RPG khi chạy Windows. OK gửi Enter, vì
     trong XP phím Z là nút chạy nhanh. Ẩn/hiện được trong menu nút Quay lại. Tay cầm và bàn phím thật cũng dùng được.
   - **Nút Quay lại:** cùng menu với Ren'Py: mở menu game (nút B), ẩn/hiện phím ảo, thoát game, "Chạy bằng Windows".
@@ -227,6 +229,7 @@ Anh Sơn chốt ngày 02/10/2026:
   3. Nút Quay lại: thử cả bốn mục.
   4. Lưu khi "Chạy nhẹ", rồi "Chạy bằng Windows": vẫn thấy save đó.
   5. Game cần RTP mà máy chưa có: app báo cách chép RTP. Chép RTP vào `AGVN-Player/RTP/<tên>`, mở lại: game chạy.
+     Với RTP mặc định của XP, VX, VX Ace thì có nút "Tải RTP" (các bước thử ở `tai-rtp-rpg-maker.md`).
   6. Bấm Home rồi quay lại game: game chạy tiếp, có tiếng.
   7. So RAM và nhiệt với khi chạy bằng Windows: `adb shell dumpsys meminfo com.agvn.player:rgss`.
   8. Hồi quy: game RPG Maker 2000/2003, MV/MZ "Chạy nhẹ", Ren'Py 8 và game Windows vẫn chạy như cũ.

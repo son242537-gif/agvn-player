@@ -40,8 +40,19 @@ final class AgvnRtpUnpack {
         File fresh = new File(target.getPath() + ".part");
         delete(fresh);
         if (!fresh.mkdirs()) throw new IOException("cannot create " + fresh);
-        ZipFile zip = r.entry.isEmpty() ? null : new ZipFile(download);
-        try (InputStream raw = open(download, zip, r.entry)) {
+        try {
+            read(download, r, fresh, progress, cancel);
+        } catch (IOException | RuntimeException e) {
+            delete(fresh);
+            throw e instanceof IOException ? (IOException) e : new IOException(e);
+        }
+        settle(fresh, target);
+    }
+
+    private static void read(File download, AgvnRtpRecipe r, File fresh, Progress progress, AtomicBoolean cancel)
+            throws IOException {
+        try (ZipFile zip = r.entry.isEmpty() ? null : new ZipFile(download);
+                InputStream raw = open(download, zip, r.entry)) {
             InputStream in = new BufferedInputStream(raw, 1 << 16);
             skip(in, r.chunk);
             byte[] head = new byte[9];
@@ -74,13 +85,7 @@ final class AgvnRtpUnpack {
                 at = item.offset + item.size;
                 progress.at(done += item.size, r.bytes);
             }
-        } catch (IOException | RuntimeException e) {
-            delete(fresh);
-            throw e instanceof IOException ? (IOException) e : new IOException(e);
-        } finally {
-            if (zip != null) zip.close();
         }
-        settle(fresh, target);
     }
 
     private static InputStream open(File download, ZipFile zip, String entry) throws IOException {

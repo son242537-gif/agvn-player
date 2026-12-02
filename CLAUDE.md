@@ -60,7 +60,9 @@ A Vietnamese-first emulation environment for PC games on weak Android phones (Ad
      - optional parts of the app and the game profile list, only from this repository's GitHub Releases
        (`agvn/AgvnParts`: Proton 10 and Wine Mono, when a build leaves them out of the APK; see
        [`docs/agvn/thanh-phan-tai-khi-can.md`](./docs/agvn/thanh-phan-tai-khi-can.md));
-     - a game's run-time package (RTP), only from its maker's official site.
+     - a game's run-time package (RTP), only from its maker's official site, after the player has read and accepted
+       the maker's license; the app holds no RTP (see
+       [`docs/agvn/tai-rtp-rpg-maker.md`](./docs/agvn/tai-rtp-rpg-maker.md)).
    - The app downloads no game (maintainer's decision, 2026-12-02): agvn.io lists each game's files on file hosts,
      and the phone's browser downloads them. The app offers to unpack a game archive that has just arrived in
      Download; for that it reads the names, sizes and times of the files there, and uses no network. See
