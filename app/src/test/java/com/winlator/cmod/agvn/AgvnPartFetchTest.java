@@ -174,7 +174,13 @@ public class AgvnPartFetchTest {
         }
         assertEquals(pins.getProperty("proton10_wcp_sha256"), AgvnParts.PROTON10.sha256);
         assertEquals(pins.getProperty("wine_mono_sha256"), AgvnParts.MONO.sha256);
-        for (AgvnParts.Part p : new AgvnParts.Part[]{AgvnParts.PROTON10, AgvnParts.MONO}) {
+        assertEquals(pins.getProperty("proton11_wcp_sha256"), AgvnParts.PROTON11.sha256);
+        // Proton 11 is never in the APK; app/agvn-wine.gradle's downloadWine11 leaves it here for the upload
+        File eleven = new File("agvn-downloads/" + AgvnParts.PROTON11.file);
+        if (eleven.isFile()) assertEquals(AgvnParts.PROTON11.size, eleven.length());
+        assertFalse(new File("src/main/assets/" + AgvnParts.PROTON11.asset).exists());
+        assertEquals("proton-11.0-3-arm64ec.wcp", AgvnParts.PROTON11.file);
+        for (AgvnParts.Part p : new AgvnParts.Part[]{AgvnParts.PROTON10, AgvnParts.MONO, AgvnParts.PROTON11}) {
             File asset = new File("src/main/assets/" + p.asset);
             if (asset.isFile()) assertEquals(p.file, p.size, asset.length());
             String releases = "https://github.com/son242537-gif/agvn-player/releases/download/";

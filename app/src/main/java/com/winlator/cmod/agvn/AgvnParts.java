@@ -51,6 +51,9 @@ final class AgvnParts {
     /** Sizes and SHA-256 as scripts/agvn/pins.txt pins them for the build (proton10_wcp_sha256, wine_mono_sha256). */
     static final Part PROTON10 = new Part("Proton 10", AgvnWine10.ASSET, 113_887_106L,
             "3f1bf93062c582912f83f3921c39ab5a9939a9cd79ae8109bbb08c9eaaafa947");
+    /** Never bundled (scripts/agvn/pins.txt: proton11_wcp_sha256; app/agvn-wine.gradle fetches it for the upload). */
+    static final Part PROTON11 = new Part("Proton 11", AgvnWine11.ASSET, 117_421_572L,
+            "7b55c16da9aeb3f128023d000bb74861d28716a69e29adc3f48038b6a9968f4d");
     static final Part MONO = new Part("Wine Mono " + AgvnWineMono.VERSION, AgvnWineMono.ASSET, 43_896_120L,
             "32eff652b96390f04fb52ee695fc3a6d197b1bb616ed2df7e25119fe5700c950");
 

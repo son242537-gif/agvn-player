@@ -45,7 +45,7 @@ final class AgvnWine10Fix {
      * ended as its movie began ({@link #MOVIE_CRASH}), a movie Proton 10 may read.
      */
     static AgvnFixes.Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding) {
-        if (AgvnWine10.runs(s.container) || "1".equals(s.getExtra(AgvnGameMove.EXTRA_NOT_TEN))) return null;
+        if (AgvnWine10.newer(s.container) || "1".equals(s.getExtra(AgvnGameMove.EXTRA_NOT_TEN))) return null;
         boolean any = finding != null && (WINE_GONE.equals(finding.id()) || MOVIE_CRASH.equals(finding.id()));
         if (!any && !GameExeResolver.chromiumShell(AgvnEngineLogs.gameDir(s))) return null;
         return new AgvnFixes.Fix(ID, a.getString(R.string.agvn_fix_wine_new), null);

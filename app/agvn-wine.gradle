@@ -23,3 +23,23 @@ tasks.register("downloadWine10") {
     }
 }
 preBuild.dependsOn("downloadWine10")
+
+// AGVN: Proton 11, the third Wine (agvn/AgvnWine11.java): Valve's Proton 11.0-3 for Android, from the same builder
+// (branch proton_11.0-3, release build-bionic-layers-20261124-v18). It is never in the APK: the app downloads it when a
+// game needs it, from this repository's release "thanh-phan-1" (agvn/AgvnParts.java). This task only fetches the
+// package and checks it against proton11_wcp_sha256, into agvn-downloads/, for the maintainer to put on that release
+// (docs/agvn/proton-11.md). No build depends on it.
+def wine11Wcp = new File(projectDir, "agvn-downloads/proton-11.0-3-arm64ec.wcp")
+def wine11Url = "https://github.com/The412Banner/proton-wine/releases/download/build-bionic-layers-20261124-v18/proton-11.0-3-arm64ec.wcp"
+
+tasks.register("downloadWine11") {
+    doLast {
+        wine10Pinned(wine11Wcp, "proton11_wcp_sha256") { File target ->
+            target.parentFile.mkdirs()
+            new URL(wine11Url).withInputStream { input ->
+                target.withOutputStream { output -> output << input }
+            }
+        }
+        println("Proton 11: ${wine11Wcp} (${wine11Wcp.length()} bytes), checked against proton11_wcp_sha256")
+    }
+}

@@ -35,6 +35,9 @@ Bỏ hai tệp này khỏi APK thì APK và mỗi lần cập nhật nhẹ đi 1
 
 ## Việc anh Sơn cần làm trước khi bật
 
+**Từ 02/12/2026 có thêm Proton 11**, một thành phần không bao giờ gói trong APK ([`proton-11.md`](./proton-11.md)).
+Lệnh trong tệp đó tạo `thanh-phan-1` với cả ba tệp; chạy lệnh đó thì bỏ qua bước 1 dưới đây.
+
 1. **Đưa hai tệp lên Releases, một lần.** Sau một lần dựng bản trên PC, hai tệp đã nằm trong thư mục mã nguồn:
 
    ```powershell

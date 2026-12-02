@@ -52,6 +52,11 @@ public final class AgvnWine10 {
         return c != null && IDENTIFIER.equals(c.getWineVersion());
     }
 
+    /** True when {@code c} runs a Wine newer than the first one: Proton 10, or Proton 11 ({@link AgvnWine11}). */
+    public static boolean newer(Container c) {
+        return runs(c) || AgvnWine11.runs(c);
+    }
+
     static boolean installed(Context ctx) {
         ContentsManager contents = new ContentsManager(ctx);
         contents.syncContents();
@@ -135,9 +140,9 @@ public final class AgvnWine10 {
         }
     }
 
-    /** The first container that runs Proton 10 ({@code ten}) or another Wine, or null. */
+    /** The first container that runs Proton 10 ({@code ten}) or the first Wine (not Proton 11's either), or null. */
     static Container find(List<Container> containers, boolean ten) {
-        for (Container c : containers) if (runs(c) == ten) return c;
+        for (Container c : containers) if (ten ? runs(c) : !newer(c)) return c;
         return null;
     }
 

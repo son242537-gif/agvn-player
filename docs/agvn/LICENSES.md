@@ -17,6 +17,11 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     App giữ nguyên gói `proton-10.0-4-arm64ec.wcp` của bản phát hành `build-bionic-layers-20260930-v9` tại
     https://github.com/The412Banner/proton-wine (SHA-256 ghim trong `scripts/agvn/pins.txt`); mã nguồn đúng bản này là
     nhánh `proton_10.0` của kho đó, dựng từ Proton 10 của Valve (https://github.com/ValveSoftware/wine).
+  - Proton 11.0-3 arm64ec (Wine thứ ba, từ 02/12/2026, cho game mà Proton 10 vẫn không phát được phim hay nhạc):
+    LGPL 2.1. Không nằm trong APK: app tải khi game cần, từ bản phát hành `thanh-phan-1` của kho này, nơi anh Sơn đặt
+    nguyên gói `proton-11.0-3-arm64ec.wcp` của bản phát hành `build-bionic-layers-20261124-v18` tại
+    https://github.com/The412Banner/proton-wine (SHA-256 ghim trong `scripts/agvn/pins.txt`). Mã nguồn đúng bản này
+    là nhánh `proton_11.0-3` của kho đó, dựng từ Proton 11 của Valve. Xem [`proton-11.md`](./proton-11.md).
   - Wine Mono 9.3.1 (bộ chạy .NET cho Wine, chỉ giải nén cho game cần .NET): nhiều giấy phép, theo `COPYING` của nó.
     Phần Mono là MIT X11 hoặc LGPL; FNA là MS-PL và MIT; FAudio, SDL2 và các thư viện đi kèm FNA là zlib; WinForms và
     WPF là MIT; SharpZipLib là GPL có ngoại lệ. Wine Mono chạy riêng trong Wine, không liên kết vào app. App giữ
@@ -157,4 +162,18 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     không có dữ liệu nào của hãng nằm trong kho mã hay APK.
   - **Đi cùng app GPL 3 thế nào:** RTP là dữ liệu của game, nằm ở bộ nhớ chung của máy (`AGVN-Player/RTP`), không
     thuộc APK và không liên kết với mã của app.
+- **Kirikiroid2Yuri, engine KiriKiri cho Android** (quyết định của anh Sơn, 02/12/2026; mục B5 của
+  [`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md)). **Chưa dựng, chưa vào app**; mục này ghi quyết định trước khi làm.
+  - **Món gì:** `YuriSizuku/Kirikiroid2Yuri`, bản nối dài của `zeas2/Kirikiroid2`. Mã nguồn công khai trên GitHub.
+  - **Giấy phép ghi trong kho:** engine theo giấy phép Kirikiri Z (kiểu BSD 3 điều khoản); phần phát phim lấy từ Kodi
+    (GPL 2 hoặc mới hơn). Cả hai đi được cùng app GPL 3.
+  - **Điểm đã cân nhắc:** README của bản Yuri ghi một số tính năng được thêm "bằng dịch ngược" bản APK Kirikiroid2
+    gốc, vì tác giả gốc không công bố đủ mã plugin. Em đã nêu rủi ro này và hai cách tránh (dùng bản gốc, hoặc bỏ các
+    phần đó). **Anh Sơn chọn dùng nguyên bản Yuri**, vì app không vì lợi nhuận và đây là đường nhanh nhất.
+  - **Vẫn phải bỏ khi dựng:** `unrar` và phần RAR của p7zip mà engine liên kết. Giấy phép unRAR không đi cùng mã GPL
+    trong một thư viện; đây là chuyện tương thích giấy phép, không thuộc phần anh đã quyết. FFmpeg dựng kiểu LGPL.
+  - **App không kèm khoá giải mã nào.** Engine chỉ đọc gói XP3 không khoá, hoặc gói có `xp3filter.tjs` do người chơi
+    tự thêm.
+  - **Nếu có yêu cầu gỡ:** engine là một thư viện và một cách chạy riêng; gỡ là bỏ thư viện và tắt cách chạy đó, game
+    KiriKiri quay về chạy bằng Windows.
 - **Nguồn tải:** chỉ tải từ nguồn chính thức, và ghi phiên bản cùng SHA-256 vào `scripts/agvn/pins.txt`.

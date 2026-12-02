@@ -160,6 +160,12 @@
     <string name="agvn_wine10_failed">ติดตั้ง Wine ใหม่ (Proton 10) ไม่สำเร็จ: เครื่องต้องมีพื้นที่ว่างประมาณ 900 MB</string>
     <string name="agvn_fix_wine_old">รันด้วย Wine เก่า (Proton 9)</string>
     <string name="agvn_fix_wine_new">รันด้วย Wine ใหม่ (Proton 10)</string>
+    <string name="agvn_fix_wine_11">รันด้วย Wine รุ่นใหม่สุด (Proton 11 ต้องดาวน์โหลดเพิ่ม)</string>
+    <string name="agvn_fix_wine_before">กลับไปใช้ Wine ตัวก่อนหน้า</string>
+    <string name="agvn_wine11_installing">กำลังติดตั้ง Wine รุ่นใหม่สุด (Proton 11) เฉพาะครั้งแรก: %1$d%%</string>
+    <string name="agvn_wine11_failed">ติดตั้ง Wine รุ่นใหม่สุด (Proton 11) ไม่ได้: เครื่องต้องมีพื้นที่ว่างประมาณ 1.3 GB</string>
+    <string name="agvn_wine11_move">รันใหม่ด้วย Proton 11</string>
+    <string name="agvn_movie_wine11">Wine รุ่นใหม่สุดของแอป (Proton 11) มีส่วนเล่นวิดีโอที่ใหม่กว่า และอาจเล่นวิดีโอนี้ได้ เลือก \"รันใหม่ด้วย Proton 11\": แอปจะดาวน์โหลด Proton 11 หนึ่งครั้ง (มากกว่า 100 MB) ติดตั้ง (ต้องมีที่ว่างประมาณ 1.3 GB) แล้วเปิดเกมใหม่บนนั้น เซฟจะตามไปด้วย ถ้าไม่ดีขึ้น เกมกลับไปใช้ Wine ตัวก่อนหน้าได้</string>
     <string name="agvn_fit_on">ขยายกรอบเกมให้พอดีจอแล้ว</string>
     <string name="agvn_fit_off">คืนกรอบเกมเป็นแบบเดิมแล้ว</string>
     <string name="agvn_fit_unsupported">เกมนี้เรนเดอร์ด้วย EGL หรือ DisplayX จึงยังขยายกรอบไม่ได้ เลือกตัวเรนเดอร์ Vulkan ในตั้งค่าเกมเพื่อใช้ ⛶</string>

@@ -114,15 +114,21 @@ public final class AgvnMovieWatch implements Callback<String> {
         AgvnStartupProgress.problem(R.string.agvn_movie_progress);
         Shortcut s = activity.agvnShortcut();
         boolean skip = s == null || !"0".equals(s.getExtra(EXTRA_SKIP));
-        boolean wine = s != null && !AgvnWine10.runs(s.container) && !"1".equals(s.getExtra(AgvnGameMove.EXTRA_NOT_TEN));
+        boolean wine = s != null && !AgvnWine10.newer(s.container)
+                && !"1".equals(s.getExtra(AgvnGameMove.EXTRA_NOT_TEN));
+        // on Proton 10 already: Proton 11's movie code is newer still (AgvnWine11), unless the game came back from it
+        boolean eleven = s != null && AgvnWine10.runs(s.container) && !"1".equals(s.getExtra(AgvnWine11.EXTRA_NOT));
         String detail = activity.getString(R.string.agvn_movie_detail,
                 rules.movie() != null ? movie : activity.getString(R.string.agvn_ui_agvn2_movie_unnamed))
-                + (wine ? "\n" + activity.getString(R.string.agvn_movie_wine10) : "") + "\n"
-                + activity.getString(skip || wine ? R.string.agvn_doctor_lead : R.string.agvn_movie_no_skip);
+                + (wine ? "\n" + activity.getString(R.string.agvn_movie_wine10) : "")
+                + (eleven ? "\n" + activity.getString(R.string.agvn_movie_wine11) : "") + "\n"
+                + activity.getString(skip || wine || eleven ? R.string.agvn_doctor_lead : R.string.agvn_movie_no_skip);
         List<AgvnWarningBar.Choice> choices = new ArrayList<>();
         if (wine) choices.add(new AgvnWarningBar.Choice(R.string.agvn_wine10_move, () -> toWine10(s)));
+        if (eleven) choices.add(new AgvnWarningBar.Choice(R.string.agvn_wine11_move, () -> toWine11(s)));
         if (skip) choices.add(new AgvnWarningBar.Choice(R.string.agvn_movie_skip, () -> skip(s)));
-        choices.add(new AgvnWarningBar.Choice(skip || wine ? R.string.agvn_black_wait : R.string.agvn_movie_ok, null));
+        boolean more = skip || wine || eleven;
+        choices.add(new AgvnWarningBar.Choice(more ? R.string.agvn_black_wait : R.string.agvn_movie_ok, null));
         AgvnWarningBar.show(activity, activity.getString(R.string.agvn_movie_title), detail,
                 choices.toArray(new AgvnWarningBar.Choice[0]));
     }
@@ -154,6 +160,28 @@ public final class AgvnMovieWatch implements Callback<String> {
                 activity.agvnExit();
             });
         }, "AgvnWine10").start();
+    }
+
+    /** Proton 11 (downloaded with the player's yes, unpacked once), then the game starts again on it. */
+    private void toWine11(Shortcut s) {
+        AgvnSessionLog.event("Người chơi chọn chạy lại bằng Wine mới nhất (Proton 11)");
+        AgvnStatusLine line = activity.agvnStatus();
+        AgvnWine11Fix.fetch(activity, percent -> {
+            if (line != null) line.setWork(activity.getString(R.string.agvn_wine11_installing, percent));
+        }, (fetched, eleven) -> {
+            if (line != null) line.setWork(null);
+            if (activity.isFinishing() || activity.isDestroyed()) return;
+            if (eleven == null) {
+                AgvnSessionLog.event(fetched ? "Không cài được Wine mới nhất (Proton 11)"
+                        : "Chưa tải gói Wine mới nhất (Proton 11): game chạy tiếp trên Wine đang dùng");
+                if (fetched) Toast.makeText(activity, R.string.agvn_wine11_failed, Toast.LENGTH_LONG).show();
+                return;
+            }
+            AgvnWine11Fix.request(s, eleven);
+            AgvnSessionLog.event("Game chuyển sang Wine mới nhất (Proton 11) khi mở lại");
+            AgvnDoctor.requestRelaunch(activity, s);
+            activity.agvnExit();
+        });
     }
 
     /** A click in the middle of the game's window; Esc if the movie is still stuck; then what came of it. */

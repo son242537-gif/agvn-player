@@ -36,8 +36,8 @@ final class AgvnFixes {
             "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
             "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", "ue-wait",
             AgvnExe64.FIX, AgvnExeMain.FIX, AgvnDllProxy.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
-            AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT, AgvnMlangFix.FIX,
-            AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX);
+            AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
+            AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX);
     static final String SYSTEM = "System";
 
     /** A button: its fix id, its words, and what it sets ({@code to}). */
@@ -209,7 +209,15 @@ final class AgvnFixes {
                 return AgvnWineMono.offered(a, s) ? new Fix(id, a.getString(R.string.agvn_fix_wine_mono), "1") : null;
             case AgvnWine10Fix.ID: // an Electron or NW.js game that froze on Proton 9, or Wine that did not start
                 return AgvnWine10Fix.make(a, s, finding);
+            case AgvnWine11Fix.ID: // Proton 10 did not cure it, or the player reports the game's sound
+                return AgvnWine11Fix.make(a, s, finding);
             case "wine-old": { // a game that fails on Proton 10 goes back to Proton 9's container (AgvnWine10)
+                if (AgvnWine11.runs(s.container)) { // and one that fails on Proton 11, to where it came from
+                    Container before = AgvnWine11.back(new ContainerManager(a).getContainers(),
+                            s.getExtra(AgvnWine11.EXTRA_FROM));
+                    if (before == null) return null;
+                    return new Fix(id, a.getString(R.string.agvn_fix_wine_before), String.valueOf(before.id));
+                }
                 Container old = AgvnWine10.runs(s.container) ? AgvnWine10.find(new ContainerManager(a).getContainers(), false) : null;
                 return old != null ? new Fix(id, a.getString(R.string.agvn_fix_wine_old), String.valueOf(old.id)) : null;
             }

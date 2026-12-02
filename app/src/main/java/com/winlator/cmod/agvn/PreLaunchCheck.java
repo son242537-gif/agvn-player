@@ -28,7 +28,8 @@ public final class PreLaunchCheck {
     private PreLaunchCheck() {}
 
     public static void run(Activity activity, Shortcut shortcut, Runnable launch) {
-        AgvnWine10Fix.prepare(activity, shortcut, () -> checks(activity, shortcut, launch));
+        AgvnWine10Fix.prepare(activity, shortcut,
+                () -> AgvnWine11Fix.prepare(activity, shortcut, () -> checks(activity, shortcut, launch)));
     }
 
     private static void checks(Activity activity, Shortcut shortcut, Runnable launch) {

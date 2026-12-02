@@ -160,6 +160,12 @@
     <string name="agvn_wine10_failed">Gagal memasang Wine baru (Proton 10): ponsel perlu ruang kosong sekitar 900 MB.</string>
     <string name="agvn_fix_wine_old">Jalankan dengan Wine lama (Proton 9)</string>
     <string name="agvn_fix_wine_new">Jalankan dengan Wine baru (Proton 10)</string>
+    <string name="agvn_fix_wine_11">Jalankan dengan Wine terbaru (Proton 11, perlu diunduh)</string>
+    <string name="agvn_fix_wine_before">Kembali ke Wine sebelumnya</string>
+    <string name="agvn_wine11_installing">Memasang Wine terbaru (Proton 11), hanya pertama kali: %1$d%%</string>
+    <string name="agvn_wine11_failed">Wine terbaru (Proton 11) tidak bisa dipasang: ponsel perlu ruang kosong sekitar 1,3 GB.</string>
+    <string name="agvn_wine11_move">Jalankan lagi dengan Proton 11</string>
+    <string name="agvn_movie_wine11">Wine terbaru aplikasi (Proton 11) punya pemutar film yang lebih baru dan mungkin bisa memutar film ini. Pilih \"Jalankan lagi dengan Proton 11\": aplikasi mengunduh Proton 11 sekali (lebih dari 100 MB), memasangnya (perlu sekitar 1,3 GB kosong), lalu membuka game lagi di sana; save ikut pindah. Kalau tidak lebih baik, game bisa kembali ke Wine sebelumnya.</string>
     <string name="agvn_fit_on">Bingkai game diperbesar agar pas layar</string>
     <string name="agvn_fit_off">Bingkai game dikembalikan seperti semula</string>
     <string name="agvn_fit_unsupported">Game ini menggambar dengan EGL atau DisplayX sehingga bingkainya belum bisa diperbesar. Pilih renderer Vulkan di pengaturan game untuk memakai ⛶.</string>

@@ -32,7 +32,7 @@ public class AgvnDoctorTest {
             "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
             "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "godot-light",
             "godot-light-renderer", "mods-off", "raw-mouse", "ue-wait", "exe-64", "exe-main", "dll-wine", "emulator-order",
-            "esync-off", "emulator-wowbox64", "page-light", "media-old", "wine-new", "vk-no-shared",
+            "esync-off", "emulator-wowbox64", "page-light", "media-old", "wine-new", "wine-11", "vk-no-shared",
             "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address"));
     private static final Set<String> CONDITIONS = new HashSet<>(Arrays.asList("failed", "no-start", "crash", "ended",
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
@@ -410,7 +410,7 @@ public class AgvnDoctorTest {
                 "0:00:00.124088125 22712 0xb40000773b2cc9e0 WARN                    WINE wg_parser.c:1466:pad_removed_cb: No pin matching pad \"src_0\" found.",
                 "0:00:00.145314219 22712 0xb40000773b2cf500 WARN                    WINE wg_parser.c:999:sink_event_cb: Ignoring \"stream-start\" event."));
         assertEquals("movie-crash", found(ev));
-        assertEquals(Arrays.asList("wine-new", "emulator-stable", "wine-old", "send-logs"),
+        assertEquals(Arrays.asList("wine-new", "emulator-stable", "wine-11", "wine-old", "send-logs"),
                 catalog.byId("movie-crash").fixes);
         assertFalse("not a good run", ev.good());
         ev.exitKnown = true;
@@ -467,7 +467,8 @@ public class AgvnDoctorTest {
         ev.smallScreen = true;
         ev.params.put("screen", "854×480");
         assertEquals("wine-gone", found(ev));
-        assertEquals(Arrays.asList("esync-off", "wine-new", "wine-old", "send-logs"), catalog.byId("wine-gone").fixes);
+        assertEquals(Arrays.asList("esync-off", "wine-new", "wine-11", "wine-old", "send-logs"),
+                catalog.byId("wine-gone").fixes);
         assertEquals("low-resolution", found(noStartSmall("esync: up and running.")));
     }
 
@@ -569,7 +570,8 @@ public class AgvnDoctorTest {
         ev.chromium = true;
         assertEquals("chromium-frozen", found(ev));
         // Proton 10 first: it ran that game at 30 FPS, Steam included (27/10/2026); its page in Chạy nhẹ has no Steam
-        assertEquals(Arrays.asList("wine-new", "page-light", "emulator-stable", "emulator-order", "esync-off", "send-logs"),
+        assertEquals(Arrays.asList("wine-new", "page-light", "emulator-stable", "emulator-order", "esync-off", "wine-11",
+                        "send-logs"),
                 catalog.byId("chromium-frozen").fixes);
         ev.frozenPresses = 0;
         ev.shownS = 3; // its first frames only: a loading screen
@@ -592,7 +594,7 @@ public class AgvnDoctorTest {
         ev.seconds = 9;
         ev.chromium = true;
         assertEquals("chromium-closed", found(ev));
-        assertEquals(Arrays.asList("page-light", "wine-new", "send-logs"), catalog.byId("chromium-closed").fixes);
+        assertEquals(Arrays.asList("page-light", "wine-new", "wine-11", "send-logs"), catalog.byId("chromium-closed").fixes);
         ev.chromium = false;
         assertEquals("no-start", found(ev));
         ev.chromium = true;

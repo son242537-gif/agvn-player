@@ -42,7 +42,7 @@ final class AgvnMedia32 {
 
     /** True for a 32-bit game on Proton 9: its movies open the old way only. */
     static boolean applies(Shortcut s) {
-        if (s == null || s.container == null || AgvnWine10.runs(s.container)) return false;
+        if (s == null || s.container == null || AgvnWine10.newer(s.container)) return false;
         String path = AgvnExeRedirect.toUnixPath(s.path, s.container);
         return path != null && thirtyTwo(new File(path));
     }

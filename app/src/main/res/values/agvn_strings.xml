@@ -160,6 +160,12 @@
     <string name="agvn_wine10_failed">Không cài được Wine mới (Proton 10): máy cần còn trống khoảng 900 MB.</string>
     <string name="agvn_fix_wine_old">Chạy bằng Wine cũ (Proton 9)</string>
     <string name="agvn_fix_wine_new">Chạy bằng Wine mới (Proton 10)</string>
+    <string name="agvn_fix_wine_11">Chạy bằng Wine mới nhất (Proton 11, phải tải thêm)</string>
+    <string name="agvn_fix_wine_before">Quay về Wine trước đó</string>
+    <string name="agvn_wine11_installing">Đang cài Wine mới nhất (Proton 11), chỉ lần đầu: %1$d%%</string>
+    <string name="agvn_wine11_failed">Không cài được Wine mới nhất (Proton 11): máy cần còn trống khoảng 1,3 GB.</string>
+    <string name="agvn_wine11_move">Chạy lại bằng Proton 11</string>
+    <string name="agvn_movie_wine11">Wine mới nhất của app (Proton 11) có phần phát phim mới hơn và có thể phát được phim này. Chọn \"Chạy lại bằng Proton 11\": app tải Proton 11 một lần (hơn 100 MB), cài (cần khoảng 1,3 GB trống), rồi mở lại game trên đó; save đi theo. Nếu không hơn, game quay về Wine trước đó được.</string>
     <string name="agvn_fit_on">Đã phóng khung game cho vừa màn hình</string>
     <string name="agvn_fit_off">Đã trả khung game về như cũ</string>
     <string name="agvn_fit_unsupported">Game này vẽ bằng EGL hoặc DisplayX nên chưa phóng khung được. Chọn trình vẽ Vulkan trong cài đặt game để dùng ⛶.</string>

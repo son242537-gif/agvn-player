@@ -160,6 +160,12 @@
     <string name="agvn_wine10_failed">无法安装新版 Wine（Proton 10）：手机需要约 900 MB 可用空间。</string>
     <string name="agvn_fix_wine_old">用旧版 Wine（Proton 9）运行</string>
     <string name="agvn_fix_wine_new">用新版 Wine（Proton 10）运行</string>
+    <string name="agvn_fix_wine_11">用最新的 Wine 运行（Proton 11，需要另外下载）</string>
+    <string name="agvn_fix_wine_before">回到之前的 Wine</string>
+    <string name="agvn_wine11_installing">正在安装最新的 Wine（Proton 11），仅第一次：%1$d%%</string>
+    <string name="agvn_wine11_failed">无法安装最新的 Wine（Proton 11）：手机需要约 1.3 GB 可用空间。</string>
+    <string name="agvn_wine11_move">用 Proton 11 重新运行</string>
+    <string name="agvn_movie_wine11">应用最新的 Wine（Proton 11）的视频播放部分更新，可能可以播放这个视频。选择“用 Proton 11 重新运行”：应用会下载一次 Proton 11（100 MB 以上），安装（需要约 1.3 GB 可用空间），然后在上面重新打开游戏；存档会一起转过去。如果没有更好，游戏可以回到之前的 Wine。</string>
     <string name="agvn_fit_on">已放大游戏画面以适应屏幕</string>
     <string name="agvn_fit_off">已将游戏画面恢复原样</string>
     <string name="agvn_fit_unsupported">这个游戏用 EGL 或 DisplayX 绘制，暂时无法放大画面。请在游戏设置中选择 Vulkan 渲染器，才能使用 ⛶。</string>
