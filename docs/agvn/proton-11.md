@@ -70,13 +70,15 @@ gh release create thanh-phan-1 `
 - Nếu anh đã tạo `thanh-phan-1` rồi thì chỉ cần thêm tệp:
   `gh release upload thanh-phan-1 app\agvn-downloads\proton-11.0-3-arm64ec.wcp --repo son242537-gif/agvn-player`.
 - Đừng đổi tên tệp. Chưa đưa lên thì nút Proton 11 trong app báo "GitHub báo lỗi 404" và game chạy như cũ.
+- Script đăng bản (`tools\agvn\dang-ban-cap-nhat.ps1`) tự kiểm việc này: `thanh-phan-1` chưa có tệp Proton 11 thì
+  nó dừng và nhắc, không đăng. Nhờ vậy không bản nào tới tay người chơi mà nút Proton 11 tải không được.
 
 ## Thử máy
 
 Cần một game đang ở Proton 10 mà phim vẫn lỗi, hoặc một game KiriKiri hay Wolf không có nhạc.
 
 1. Game ở Proton 10, phim không phát: thanh cảnh báo có nút "Chạy lại bằng Proton 11". Bấm: app hỏi tải "Proton 11"
-   (khoảng 112 MB), tải xong hiện "Đang cài Wine mới nhất (Proton 11)…" tới 100%, rồi game mở lại.
+   (khoảng 117 MB), tải xong hiện "Đang cài Wine mới nhất (Proton 11)…" tới 100%, rồi game mở lại.
 2. Game vào được và chạy trên Proton 11: gửi nhật ký, `tom-tat.txt` có dòng `winever=Proton-11.0-3-arm64ec-18`.
    Phim phát được hay không: ghi lại cho em.
 3. Save của game trước khi chuyển vẫn còn.

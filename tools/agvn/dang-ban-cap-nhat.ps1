@@ -99,6 +99,12 @@ if (-not $DryRun) {
         }
         Stop-With "Release $tag đã có trên GitHub. Cần tăng phiên bản trong gradle.properties."
     }
+    # Proton 11 is never in the APK: the app downloads it from the thanh-phan-1 release when a game needs it
+    # (AgvnWine11.ASSET). A build that offers it to players must find it there: see docs/agvn/proton-11.md
+    $parts = "$(gh release view thanh-phan-1 --repo $Repo --json assets 2>$null)"
+    if ($parts -notmatch 'proton-11\.0-3-arm64ec\.wcp') {
+        Stop-With "Release thanh-phan-1 chưa có tệp proton-11.0-3-arm64ec.wcp, mà bản này mời người chơi tải Proton 11 từ đó. Làm theo mục Việc anh Sơn cần làm trong docs\agvn\proton-11.md, rồi chạy lại script."
+    }
 }
 $defaultNotes = "docs\agvn\release\ghi-chu-phat-hanh-v$name.txt"
 if ($NotesFile) { $Notes = (Get-Content -Encoding UTF8 -Raw -ErrorAction Stop $NotesFile).Trim() }

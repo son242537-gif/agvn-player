@@ -119,7 +119,8 @@ one only to change its version or its patches, and commit the library with `scri
 the APK (151 MB); the app then downloads one, with the player's yes, when a game needs it. Switch it only on the
 maintainer's word, after he has put both files on the `thanh-phan-1` release. Proton 11.0-3 (the third Wine, for a
 game Proton 10 does not cure; maintainer's decision 2026-12-02) is always such a download: `./gradlew
-:app:downloadWine11` fetches and checks its package for him to put on that release, and no build needs it.
+:app:downloadWine11` fetches and checks its package for him to put on that release, and no build needs it. The publish script stops
+until that release holds the package, so no build offers players a download that is not there.
 
 "Thêm từ tệp nén" unpacks game archives in the app: ZIP through zip4j, 7z through commons-compress, and RAR, tar and the
 rarer methods through 7-Zip 25.01, a separate program committed as `app/src/main/jniLibs/arm64-v8a/libagvn7zz.so`

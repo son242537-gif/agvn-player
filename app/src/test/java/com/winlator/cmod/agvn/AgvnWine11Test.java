@@ -99,6 +99,20 @@ public class AgvnWine11Test {
         assertTrue(watch.contains("AgvnWine10.runs(s.container) && !\"1\".equals(s.getExtra(AgvnWine11.EXTRA_NOT))"));
     }
 
+    /**
+     * A build that offers Proton 11 must find it on the release the app downloads it from: the publish script stops
+     * until the maintainer has put the package there (docs/agvn/proton-11.md).
+     */
+    @Test
+    public void thePublishScriptStopsUntilThePackageIsOnTheRelease() throws Exception {
+        String script = source("../tools/agvn/dang-ban-cap-nhat.ps1");
+        String file = AgvnWine11.ASSET.substring(AgvnWine11.ASSET.lastIndexOf('/') + 1);
+        assertTrue(script.contains("gh release view " + AgvnParts.TAG + " --repo $Repo --json assets"));
+        assertTrue(script.contains("$parts -notmatch '" + file.replace(".", "\\.") + "'"));
+        assertTrue(script.contains(AgvnParts.TAG + " chưa có tệp " + file));
+        assertTrue(source("../docs/agvn/proton-11.md").contains("gh release create " + AgvnParts.TAG));
+    }
+
     @Test
     public void neverInTheApkAndItsRoomIsSaid() {
         assertEquals("agvn/proton-11.0-3-arm64ec.wcp", AgvnWine11.ASSET);
