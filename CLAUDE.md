@@ -121,9 +121,10 @@ engine is there the same way: `libkrkr2yuri.so` (KiriKiri visual novels, Kirikir
 and only when the app finds none of its archives locked (see [`docs/agvn/kirikiri.md`](./docs/agvn/kirikiri.md)).
 Rebuild one only to change its version or its patches, and commit the library with `scripts/agvn/pins.txt`.
 
-`AGVN_OPTIONAL_PARTS` in `gradle.properties` is `bundled` by default. `download` leaves Proton 10 and Wine Mono out of
-the APK (151 MB); the app then downloads one, with the player's yes, when a game needs it. Switch it only on the
-maintainer's word, after he has put both files on the `thanh-phan-1` release. Proton 11.0-3 (the third Wine, for a
+`AGVN_OPTIONAL_PARTS` in `gradle.properties` is `download` since 0.1.119 (maintainer's word, 2026-12-03; first in a
+test build): Proton 10 and Wine Mono are left out of the APK (151 MB), and the app downloads one, with the player's
+yes, when a game needs it. `bundled` puts them back in the APK. Both files are on the `thanh-phan-1` release, and the
+publish script stops when one is missing there. Switch it only on the maintainer's word. Proton 11.0-3 (the third Wine, for a
 game Proton 10 does not cure; maintainer's decision 2026-12-02) is always such a download: `./gradlew
 :app:downloadWine11` fetches and checks its package for him to put on that release, and no build needs it. The publish script stops
 until that release holds the package, so no build offers players a download that is not there.

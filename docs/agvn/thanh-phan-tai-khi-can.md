@@ -1,7 +1,9 @@
 # Thành phần tải khi cần: Proton 10 và Wine Mono (C1)
 
-Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục C1). Chưa thử trên máy thật. **Đang tắt:**
-bản dựng mặc định vẫn gói sẵn hai thành phần như trước.
+Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục C1). Chưa thử trên máy thật. **Đang bật từ
+bản 0.1.119** (anh Sơn nói "bật c1" ngày 03/12/2026): bản thử mã 133 là bản đầu tiên không gói sẵn hai thành phần.
+Ổn trên bản thử thì bản cho mọi máy kế tiếp giữ nguyên; có vấn đề thì đổi `AGVN_OPTIONAL_PARTS` về `bundled` là quay
+lại như cũ.
 
 ## Vì sao
 
@@ -18,8 +20,9 @@ Bỏ hai tệp này khỏi APK thì APK và mỗi lần cập nhật nhẹ đi 1
 ## Cách chạy
 
 - **Công tắc:** `AGVN_OPTIONAL_PARTS` trong `gradle.properties`.
-  - `bundled` (mặc định): APK gói sẵn hai tệp. App không hỏi, không tải gì. Chạy y như trước.
-  - `download`: bản dựng vẫn tải và kiểm hai tệp theo `pins.txt`, nhưng không đưa vào APK.
+  - `bundled`: APK gói sẵn hai tệp. App không hỏi, không tải gì. Chạy y như các bản tới 0.1.118.
+  - `download` (đang dùng từ 0.1.119): bản dựng vẫn tải và kiểm hai tệp theo `pins.txt`, nhưng không đưa vào APK.
+    Script phát hành dừng nếu `thanh-phan-1` thiếu một trong hai tệp.
 - **Khi APK không có thành phần mà game cần** (`AgvnParts`, `AgvnPartDialog`, `AgvnPartFetch`):
   1. App hỏi: tên thành phần, dung lượng, và báo nếu máy đang dùng dữ liệu di động. Nút "Tải" và "Để sau".
   2. Bấm "Tải": hộp tiến độ có nút "Hủy". Đứt mạng thì app tự thử lại 5 lần, lần sau tải tiếp phần còn thiếu.
