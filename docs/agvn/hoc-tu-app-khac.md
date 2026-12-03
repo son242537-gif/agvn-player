@@ -167,7 +167,8 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   có khoá hay không; và có bản đầu của phần app: người chơi chọn "Chạy nhẹ" trong "Cách chạy" của game KiriKiri
   không khoá. Game đang có và game mới thêm vẫn vào Windows như cũ. **Chưa chạy trên máy nào.**
   Trong mã của bản Yuri có phần gửi tệp báo lỗi ra máy chủ bên ngoài và một đường dẫn ra trang web: đã cắt theo luật
-  cứng 3. Chi tiết và việc còn lại: [`kirikiri.md`](./kirikiri.md). Những điều đã biết từ trước:
+  cứng 3. Chi tiết và việc còn lại: [`kirikiri.md`](./kirikiri.md). 03/12/2026: menu của engine có tiếng Việt
+  (nhánh `agvn/p105-kirikiri-tieng-viet`, bản 0.1.119). Những điều đã biết từ trước:
   - Giấy phép của engine là giấy phép Kirikiri Z (kiểu BSD 3 điều khoản), dùng được trong app GPL 3. Phần phát phim
     lấy từ Kodi (GPL 2 hoặc mới hơn), cũng hợp.
   - Phải bỏ khi dựng: `unrar` và phần RAR của p7zip mà engine liên kết để đọc game nén (giấy phép unRAR không đi

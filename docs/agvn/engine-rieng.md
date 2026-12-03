@@ -393,8 +393,8 @@ trên máy thật nào.**
   - **Nhạc MIDI:** FluidLite với bộ tiếng `wt_210k_G.sf2` của app; MP3, Ogg, WAV đọc được.
   - **Bảng mã:** engine tự đoán (Nhật, Hàn, Trung, Việt, Thái, Nga, Tây Âu…), hoặc theo `RPG_RT.ini`.
   - **RTP:** engine tìm ở `AGVN-Player/RTP/2000` và `AGVN-Player/RTP/2003`. Thiếu RTP thì game vẫn chạy nhưng thiếu
-    hình hoặc nhạc của RTP; engine hiện dòng cảnh báo. **App chưa tải được RTP 2000/2003** (mục C4 mới làm cho XP, VX,
-    VX Ace): người chơi phải tự chép.
+    hình hoặc nhạc của RTP; engine hiện dòng cảnh báo. Từ 03/12/2026 (bản 0.1.119) app mời tải RTP 2000/2003 từ
+    trang của hãng trước khi mở game cần nó: [`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md). Tự chép vẫn được.
   - **Game dừng vì lỗi:** engine ghi lỗi ra tệp, app hiện hộp "Game bị dừng vì lỗi" với lỗi gốc, mời "Chạy bằng
     Windows" và "Gửi nhật ký" (cùng hộp với mkxp-z).
   - **Nhật ký:** engine ghi `AGVN-Player/easyrpg/<thư mục game>/easyrpg-player.log`; "Gửi nhật ký" kèm tệp này trong
@@ -416,8 +416,9 @@ trên máy thật nào.**
   6. Bấm Home rồi quay lại game: game chạy tiếp, có tiếng.
   7. Một game đã có trong thư viện từ trước (đang chạy bằng Windows): mở vẫn bằng Windows. Vào "Cách chạy" đổi sang
      "Chạy nhẹ": mở bằng EasyRPG.
-  8. Game cần RTP mà máy chưa có: game vẫn vào, thiếu vài hình hoặc nhạc. Chép RTP vào `AGVN-Player/RTP/2000` (hoặc
-     `2003`), mở lại: đủ hình và nhạc.
+  8. Game cần RTP mà máy chưa có: từ bản 0.1.119 app hỏi tải RTP trước khi mở (các bước thử ở
+     `tai-rtp-rpg-maker.md`). Chọn "Chơi không cần RTP": game vẫn vào, thiếu vài hình hoặc nhạc. Tự chép RTP vào
+     `AGVN-Player/RTP/2000` (hoặc `2003`) rồi mở lại: đủ hình và nhạc, app không hỏi nữa.
   9. "Gửi nhật ký" sau một lần chơi: gói có `easyrpg/easyrpg-player.log`.
   10. Hồi quy: một game RPG Maker XP/VX/VX Ace, một game Ren'Py 8 và một game Windows vẫn chạy như cũ. Màn "Giấy phép
       mã nguồn mở" có thêm phần "RPG Maker 2000/2003".

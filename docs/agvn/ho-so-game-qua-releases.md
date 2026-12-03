@@ -20,7 +20,7 @@ Danh sách hiện có 2 game, nên lợi ích hôm nay còn nhỏ. Nó lớn d�
   sách thì nói em, đổi một dòng, và em ghi thêm vào luật.
 - App đọc đúng một tệp:
   `https://github.com/son242537-gif/agvn-player/releases/download/ho-so-game/game-profiles.json`.
-  Không gửi gì về máy (cùng cách hỏi của phần cập nhật app).
+  Không gửi đi thông tin gì của máy (cùng cách hỏi của phần cập nhật app).
 - App chỉ giữ tệp đó khi:
   1. nó là một danh sách đúng định dạng của app (cùng bộ kiểm với danh sách trong APK), có ít nhất một game;
   2. số `catalogVersion` của nó **lớn hơn** số của danh sách máy đang có.

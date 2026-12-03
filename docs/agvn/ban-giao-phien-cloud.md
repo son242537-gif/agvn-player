@@ -1,4 +1,4 @@
-# Bàn giao cho phiên cloud kế tiếp (02/12/2026)
+# Bàn giao cho phiên cloud kế tiếp (03/12/2026)
 
 Anh Sơn đổi tài khoản Claude. Phiên mới không có ký ức của phiên này: mọi thứ cần biết nằm ở đây và trong các tài
 liệu được dẫn. `CLAUDE.md` vẫn là luật. Tệp `handoff-pc.md` là bàn giao cũ (30/09/2026) cho phiên chạy trên PC, không
@@ -26,10 +26,11 @@ phải tệp này.
 | Thứ | Ở đâu |
 |---|---|
 | Nhánh phát hành (PC của anh đang theo nhánh này) | `claude/determined-heisenberg-b3f8co` |
-| Bản đã phát hành cho mọi máy | 0.1.117 (code 126), tag `v0.1.117` |
-| Bản cho mọi máy đã chuẩn bị, **anh chưa đăng** | 0.1.118 (code 132) trên nhánh phát hành; anh Sơn bảo phát hành ngày 03/12/2026, cùng nội dung với bản thử 131 |
-| Bản thử | 0.1.118 mã 131 đã chuẩn bị; trên GitHub ngày 03/12/2026 tag `ban-thu` vẫn là bản cũ mã 122 |
+| Bản đã phát hành cho mọi máy | 0.1.118 (code 132), tag `v0.1.118`, anh đăng ngày 03/12/2026 |
+| Bản thử đang trên GitHub | 0.1.118 mã 131 (tag `ban-thu`), cùng nội dung với bản 132 |
+| Bản thử đã chuẩn bị, **anh chưa đăng** | 0.1.119 (code 133) trên nhánh phát hành: RTP 2000/2003, C2, menu KiriKiri tiếng Việt |
 | Bản phát hành `thanh-phan-1` | đã có đủ ba tệp: Proton 11.0-3, Proton 10.0-4, Wine Mono 9.3.1 |
+| Bản phát hành `ho-so-game` (danh sách cấu hình game, C2) | chưa có; anh tạo khi muốn đưa danh sách mới tới người chơi |
 | Bản dự phòng để quay về | `agvn/backup-0.1.115` |
 | `agvn/main` | cũ (`425772ef`); chỉ anh gộp qua PR, phiên cloud không đẩy thẳng |
 
@@ -37,7 +38,7 @@ phải tệp này.
   đó về bằng tên (`git fetch origin claude/determined-heisenberg-b3f8co`). Nếu buộc phải dùng nhánh khác thì báo anh,
   vì PC của anh phải đổi nhánh theo.
 - Mỗi việc lớn làm trên nhánh riêng `agvn/pNN-<tên>` rồi gộp vào nhánh phát hành bằng `--no-ff`. Nhánh kế tiếp là
-  `agvn/p103-…`.
+  `agvn/p106-…`.
 - Lệnh anh chạy để đăng bản cho mọi máy (thêm `-BanThu` ở cuối là đăng bản thử). Script dừng và nhắc nếu
   `thanh-phan-1` chưa có tệp Proton 11:
 
@@ -46,6 +47,16 @@ phải tệp này.
   git pull
   powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1
   ```
+
+## Trong bản 0.1.119 (mã 133, bản thử) có gì
+
+Ba mục, chưa mục nào chạy trên máy thật:
+
+| Mục | Nhánh | Tài liệu và các bước thử máy |
+|---|---|---|
+| RTP của RPG Maker 2000 và 2003 cho game chạy bằng EasyRPG: app mời tải từ trang của hãng trước khi mở game | `agvn/p103-rtp-2000` | `tai-rtp-rpg-maker.md`, mục RTP 2000/2003 |
+| C2: bấm "Kiểm tra cập nhật" thì nhận danh sách cấu hình game mới từ bản phát hành `ho-so-game` | `agvn/p104-profile-list` | `ho-so-game-qua-releases.md` |
+| B5: menu của engine KiriKiri bằng tiếng Việt (theo ngôn ngữ chọn trong app) | `agvn/p105-kirikiri-tieng-viet` | `kirikiri.md`, bước thử 10 |
 
 ## Trong bản 0.1.118 (mã 131 bản thử, mã 132 cho mọi máy) có gì
 
@@ -67,10 +78,10 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 
 ## Đang chờ anh Sơn
 
-1. Đăng bản 0.1.118 cho mọi máy (mã 132), rồi cho em biết sáu mục C4, B4, B1, B3, B7, B5 chạy thế nào trên máy. Gói
-   Proton 11 đã có trên `thanh-phan-1`. APK nặng hơn bản 0.1.117 khoảng 28 MB: 13 MB vì hai thư viện của B3, 15 MB vì
-   engine KiriKiri của B5; nếu anh muốn nhẹ lại, các thư viện đó chuyển được sang "tải khi cần" (C1). Proton 11
-   không làm APK nặng thêm.
+1. Cho em biết sáu mục C4, B4, B1, B3, B7, B5 của bản 0.1.118 (anh đã đăng cho mọi máy ngày 03/12/2026) chạy thế
+   nào trên máy. APK nặng hơn bản 0.1.117 khoảng 28 MB: 13 MB vì hai thư viện của B3, 15 MB vì engine KiriKiri của
+   B5; nếu anh muốn nhẹ lại, các thư viện đó chuyển được sang "tải khi cần" (C1). Proton 11 không làm APK nặng thêm.
+   Rồi đăng bản thử 0.1.119 (mã 133) và thử ba mục của nó.
 2. Giấy phép RTP (`LICENSES.md`, mục "Gói RTP"): app lấy tệp ra khỏi bộ cài của hãng mà không chạy bộ cài. Em đọc đó
    là giải nén, không phải dịch ngược; anh chưa nói đồng ý hay không.
 3. Bộ dọn rác của Ruby và thanh ghi trên Android (`scripts/agvn/mkxp-z/old-ruby/README.md`, mục "Bộ dọn rác"). Đã đo
@@ -80,14 +91,18 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 4. B5 và B7: anh đã quyết ngày 02/12/2026 ("thêm proton 11", "Bản Yuri nguyên vẹn"). B7 đã có mã. B5: bản đầu đã
    có mã; trong mã bản Yuri có phần gửi tệp báo lỗi ra máy chủ ngoài và một đường dẫn web, em đã cắt theo luật cứng 3
    và báo anh trong `kirikiri.md`. Anh cho biết: engine nằm trong APK (nặng thêm khoảng 15 MB) hay "tải khi cần".
-5. C1: lệnh `gh release create thanh-phan-1 …` trong `proton-11.md` đưa lên luôn hai tệp của C1; sau đó bật C1 được
-   khi anh nói.
+5. C1: ba tệp đã có trên `thanh-phan-1` (kiểm ngày 03/12/2026). Công tắc `AGVN_OPTIONAL_PARTS=download` vẫn tắt:
+   chỉ bật khi anh nói, và bật cho một bản thử trước (APK nhẹ đi 151 MB).
 6. Việc cũ hơn còn treo:
    - UploadTool ở `C:\Users\Admin\Desktop\UploadTool`: phiên cloud không với tới PC. Anh nén lại, bỏ khoá và mật khẩu,
      đưa đường dẫn tải.
    - Game mẫu cho B2, B6, B9; game KiriKiri hoặc Wolf lỗi phim hay mất nhạc (thử B7); vài game KiriKiri (thử B5).
    - Nhật ký và `Game.ini` của game Wolf bị lag.
    - Dựng trạm nhận nhật ký theo `tools/agvn/nhat-ky-worker/README.md`.
+   - C5 (Live2D): trang giấy phép ở `www.live2d.com` không mở được từ phiên cloud. Anh xin thêm máy chủ đó vào môi
+     trường, hoặc tải bộ Cubism SDK for Native cùng văn bản giấy phép rồi gửi đường dẫn.
+   - B6 (TRGSSX, tktk_bitmap…): cần một game dùng các DLL đó, để đọc đúng các lời gọi trong script của game. Ngày
+     03/12/2026 em tìm mã script công khai trên mạng mà không ra.
 
 ## Việc kế tiếp của phiên cloud (theo thứ tự)
 
@@ -96,19 +111,18 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 2. **B3 đã xong phần mã** (02/12/2026). Còn lại sau khi thử máy: các script nạp trước chưa có cho Ruby cũ (tìm tệp
    sai bảng mã, DLL của game trong `rescue`), và đo chỗ hở của bộ dọn rác trên Ruby 3.1.3 nếu anh muốn
    (`scripts/agvn/mkxp-z/old-ruby/README.md`).
-3. **RTP 2000/2003** cho B4: bộ cài của hãng khác ba gói đã làm ở C4, nên phải viết cách giải nén riêng, và xét
-   giấy phép của từng gói trên `https://www.rpgmakerweb.com/run-time-package` trước khi làm. Hai tệp ở
-   `https://assets.rpgmakerweb.com/`, đo ngày 02/12/2026 (kiểm lại khi tải):
-   - `rpg2000_rtp_installer.exe` (bộ cài NSIS), 10 609 639 byte, SHA-256
-     `ec82b92da65ca6fdb2d3df25dfbcd7f2bb716e4fe63a079e8e5e396e91fa5e29`;
-   - `rpg2003_rtp_installer.zip` (zip chứa bộ cài), 13 268 108 byte, SHA-256
-     `ddd519b50a22a2a95beeb831d29f7d7d92ae6263f953491163b446b808b66863`.
-
-   EasyRPG tìm RTP ở `AGVN-Player/RTP/2000` và `AGVN-Player/RTP/2003`.
+3. **RTP 2000/2003** cho B4: xong phần mã ngày 03/12/2026 (`tai-rtp-rpg-maker.md`), chờ thử máy. Hai bộ cài là NSIS
+   kiểu "mỗi tệp một khối", công thức làm bằng `scripts/agvn/rtp/make-nsis-recipe.py`.
 4. **B8** (chơi thẳng từ tệp ZIP): chưa bắt đầu. EasyRPG Player tự đọc được game trong ZIP.
-5. **B5** (engine KiriKiri từ `YuriSizuku/Kirikiroid2Yuri`, dùng nguyên bản theo lời anh): bản đầu đã có mã, đã gộp vào nhánh phát hành từ
-   `agvn/p102-kirikiri` (script dựng `scripts/agvn/kirikiri`, thư viện đã commit, `AgvnKrkr2Activity`, chọn trong
+5. **B5** (engine KiriKiri từ `YuriSizuku/Kirikiroid2Yuri`, dùng nguyên bản theo lời anh): bản đầu đã có mã, đã gộp
+   vào nhánh phát hành từ `agvn/p102-kirikiri` (script dựng `scripts/agvn/kirikiri`, thư viện đã commit,
+   `AgvnKrkr2Activity`, chọn trong
    "Cách chạy"). Việc tiếp theo ở `kirikiri.md`, mục "Bản đầu chưa có gì"; làm sau khi nghe kết quả thử máy.
+6. **C2** (danh sách cấu hình game qua Releases): xong phần mã ngày 03/12/2026 (`ho-so-game-qua-releases.md`). Danh
+   sách mới có 2 game; thêm game vào danh sách thì nhớ tăng `catalogVersion` (công cụ
+   `tools/agvn/them-vao-kho-cau-hinh.py` tự tăng).
+7. **Các mục còn lại đều chờ anh Sơn** (mục "Đang chờ anh Sơn"): A1, A3, A5 cần kết quả hoặc nhật ký từ máy thật; B2,
+   B6, B9 cần game mẫu; B8 chờ B4 chạy được trên máy; C1 chờ anh nói bật; C5 chờ giấy phép Live2D.
 
 ## Môi trường của tài khoản mới
 
