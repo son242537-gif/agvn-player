@@ -333,6 +333,7 @@
     <string name="agvn_update_checking">Tinitingnan kung may bagong bersyon…</string>
     <string name="agvn_update_latest">Ito na ang pinakabagong bersyon (%1$s).</string>
     <string name="agvn_update_not_published">Wala pang na-publish na update.</string>
+    <string name="agvn_profiles_updated">Nakuha na ang bagong listahan ng Config ng AGVN (%1$d laro). Ito na ang gagamitin ng mga larong idadagdag mula ngayon.</string>
     <string name="agvn_update_available_title">May bagong bersyon na %1$s</string>
     <string name="agvn_update_channel">Mga update ng AGVN Player</string>
     <string name="agvn_update_notify_text">I-tap para makita ang bago at mag-update sa loob ng app.</string>

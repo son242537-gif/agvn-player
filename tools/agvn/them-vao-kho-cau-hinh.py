@@ -6,6 +6,8 @@ Ví dụ:
   python them-vao-kho-cau-hinh.py D:/AGVN/Game --match "Game.exe" --match "www/js/plugins/MyPlugin.js"
 
 Game đã có trong kho (cùng id) thì được thay bằng bản mới. Profile được kiểm tra bằng đúng luật của app.
+Mỗi lần thêm, "catalogVersion" của kho tăng một: app chỉ nhận danh sách trên GitHub Releases khi số này lớn hơn số
+của danh sách máy đang có (docs/agvn/ho-so-game-qua-releases.md).
 "match": các file phải có trong thư mục game; mặc định là exe của profile. Tên exe chung chung (Game.exe…)
 phải kèm thêm một file riêng của game đó. Không truy cập mạng.
 Copyright (c) 2026 agvn.io - MIT License.
@@ -50,6 +52,9 @@ def add(catalog_path, entry):
     with open(catalog_path, encoding="utf-8") as f:
         catalog = json.load(f)
     catalog["entries"] = [e for e in catalog["entries"] if e.get("id") != entry["id"]] + [entry]
+    # "catalogVersion" right after "schemaVersion", one higher: a phone takes the list on Releases only when it is newer
+    version = int(catalog.pop("catalogVersion", 0)) + 1
+    catalog = {"schemaVersion": catalog.pop("schemaVersion"), "catalogVersion": version, **catalog}
     with open(catalog_path, "w", encoding="utf-8") as f:
         json.dump(catalog, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -68,7 +73,8 @@ def main():
         print("LỖI: %s" % e)
         return 1
     total = add(args.catalog, entry)
-    print("Đã thêm %s vào kho (%d game). Dựng lại app để người chơi nhận." % (entry["profile"]["name"], total))
+    print("Đã thêm %s vào kho (%d game). Người chơi nhận khi có bản app mới, hoặc sớm hơn khi anh Sơn đưa kho lên"
+          " GitHub Releases (docs/agvn/ho-so-game-qua-releases.md)." % (entry["profile"]["name"], total))
     return 0
 
 

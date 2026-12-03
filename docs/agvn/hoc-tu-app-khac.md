@@ -219,7 +219,7 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 | 0 | Lưới an toàn: nhánh dự phòng, cách quay về, kênh bản thử (C8), luật mới | Xong 01/12/2026, chưa thử máy |
 | 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A2 và A4 xong, chưa thử máy |
 | 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Xong 01/12/2026, chưa thử máy |
-| 3 | Tệp nén mới trong Download (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C1 có mã, đang tắt; C4 có mã, chờ thử máy (bản thử code 128); C2 chưa làm |
+| 3 | Tệp nén mới trong Download (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C1 có mã, đang tắt; C4 có mã, chờ thử máy (bản thử code 128); C2 có mã 03/12/2026, chưa thử máy |
 | 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | B1, B4, B3, B7 và bản đầu của B5 có mã, vào bản 0.1.118 cho mọi máy (mã 132, anh Sơn bảo phát hành 03/12/2026); phiên cloud chưa có kết quả thử máy; còn lại chưa làm |
 
 Ba mục nhóm C chưa làm được ngay dù luật đã cho:
@@ -236,7 +236,12 @@ Ba mục nhóm C chưa làm được ngay dù luật đã cho:
   Game "Chạy nhẹ" dừng vì thiếu RTP thì có nút "Tải RTP": người chơi đọc và đồng ý giấy phép của hãng, app tải bộ cài
   từ trang của hãng, kiểm SHA-256 rồi lấy hình và nhạc ra, không chạy bộ cài. Giấy phép đã xét ở `LICENSES.md`.
   Chưa thử máy. Chưa có cho game "Chạy bằng Windows" và cho RPG Maker 2000/2003 (đợi B4).
-- **C5 (Live2D Cubism Core):** phải đọc giấy phép của Live2D và ghi vào `LICENSES.md` trước.
+- **C2 (danh sách cấu hình game qua Releases):** mã xong 03/12/2026 trên nhánh `agvn/p104-profile-list`, chưa thử máy
+  ([`ho-so-game-qua-releases.md`](./ho-so-game-qua-releases.md)). Anh Sơn đưa tệp `game-profiles.json` lên bản phát
+  hành `ho-so-game` bằng một lệnh `gh`; máy nào bấm "Kiểm tra cập nhật" thì nhận, khi danh sách đó mới hơn danh sách
+  máy đang có. Lần kiểm tra tự động mỗi ngày không đọc danh sách. Game đã có trong thư viện không đổi gì.
+- **C5 (Live2D Cubism Core):** phải đọc giấy phép của Live2D và ghi vào `LICENSES.md` trước. Trang giấy phép
+  (`www.live2d.com`) không mở được từ phiên cloud ngày 03/12/2026.
 - **C6 (gửi nhật ký một chạm):** mã xong 01/12/2026 ([`gui-nhat-ky.md`](./gui-nhat-ky.md)). Chờ anh Sơn dựng trạm
   theo `tools/agvn/nhat-ky-worker/README.md` rồi thử máy. Dựng trạm trước, ra bản app có nút sau.
 - **C7 (app tự biết trước):** phần đầu xong 01/12/2026 (`tu-sua-loi.md`, mục "Adreno 8xx: driver OpenGL freedreno").

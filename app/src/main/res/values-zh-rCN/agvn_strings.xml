@@ -339,6 +339,7 @@
     <string name="agvn_update_checking">正在检查新版本…</string>
     <string name="agvn_update_latest">已是最新版本（%1$s）。</string>
     <string name="agvn_update_not_published">还没有发布任何更新。</string>
+    <string name="agvn_profiles_updated">已收到新的 AGVN 配置列表（%1$d 个游戏）。此后添加的游戏会使用这份列表。</string>
     <string name="agvn_update_available_title">有新版本 %1$s</string>
     <string name="agvn_update_channel">AGVN Player 更新</string>
     <string name="agvn_update_notify_text">点按查看新功能，并直接在应用内更新。</string>

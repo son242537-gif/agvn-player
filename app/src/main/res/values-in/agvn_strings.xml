@@ -339,6 +339,7 @@
     <string name="agvn_update_checking">Memeriksa versi baru…</string>
     <string name="agvn_update_latest">Ini sudah versi terbaru (%1$s).</string>
     <string name="agvn_update_not_published">Belum ada pembaruan yang dirilis.</string>
+    <string name="agvn_profiles_updated">Daftar Konfigurasi AGVN yang baru sudah diterima (%1$d game). Game yang ditambahkan mulai sekarang memakai daftar ini.</string>
     <string name="agvn_update_available_title">Ada versi baru %1$s</string>
     <string name="agvn_update_channel">Pembaruan AGVN Player</string>
     <string name="agvn_update_notify_text">Ketuk untuk melihat yang baru dan memperbarui langsung di aplikasi.</string>
