@@ -232,8 +232,8 @@ Ba mục nhóm C chưa làm được ngay dù luật đã cho:
   gỡ từ 0.1.117 vì Pixeldrain là đường chậm nhất. Giờ trình duyệt của máy tải, app thấy tệp nén mới trong Download và mời giải nén.
   App không tải game, không có trình duyệt trong app. Chưa thử máy.
 - **C1 (tải thành phần khi cần):** mã xong 02/12/2026 cho Proton 10 và Wine Mono, APK nhẹ đi 151 MB
-  ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)). **Bật từ bản thử 0.1.119** (mã 133) theo lời anh
-  Sơn ngày 03/12/2026; hai tệp đã có trên `thanh-phan-1`. Chưa thử máy.
+  ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)). **Bật từ bản 0.1.119** (mã 133, cho mọi máy)
+  theo lời anh Sơn ngày 03/12/2026; hai tệp đã có trên `thanh-phan-1`. Chưa thử máy.
 - **C4 (RTP):** mã xong 02/12/2026 cho RPG Maker XP, VX, VX Ace ([`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md)).
   Game "Chạy nhẹ" dừng vì thiếu RTP thì có nút "Tải RTP": người chơi đọc và đồng ý giấy phép của hãng, app tải bộ cài
   từ trang của hãng, kiểm SHA-256 rồi lấy hình và nhạc ra, không chạy bộ cài. Giấy phép đã xét ở `LICENSES.md`.

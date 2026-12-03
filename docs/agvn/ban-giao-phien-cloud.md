@@ -28,7 +28,7 @@ phải tệp này.
 | Nhánh phát hành (PC của anh đang theo nhánh này) | `claude/determined-heisenberg-b3f8co` |
 | Bản đã phát hành cho mọi máy | 0.1.118 (code 132), tag `v0.1.118`, anh đăng ngày 03/12/2026 |
 | Bản thử đang trên GitHub | 0.1.118 mã 131 (tag `ban-thu`), cùng nội dung với bản 132 |
-| Bản thử đã chuẩn bị, **anh chưa đăng** | 0.1.119 (code 133) trên nhánh phát hành: RTP 2000/2003, C2, menu KiriKiri tiếng Việt, C1 bật |
+| Bản cho mọi máy đã chuẩn bị, **anh chưa đăng** | 0.1.119 (code 133) trên nhánh phát hành: RTP 2000/2003, C2, menu KiriKiri tiếng Việt, C1 bật. Chuẩn bị làm bản thử; ngày 03/12/2026 anh Sơn bảo đưa thẳng cho mọi máy ("cập nhật bản thật lên cùng ver bản thử"). Bản thử 133 chưa từng được đăng |
 | Bản phát hành `thanh-phan-1` | đã có đủ ba tệp: Proton 11.0-3, Proton 10.0-4, Wine Mono 9.3.1 |
 | Bản phát hành `ho-so-game` (danh sách cấu hình game, C2) | chưa có; anh tạo khi muốn đưa danh sách mới tới người chơi |
 | Bản dự phòng để quay về | `agvn/backup-0.1.115` |
@@ -48,7 +48,7 @@ phải tệp này.
   powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1
   ```
 
-## Trong bản 0.1.119 (mã 133, bản thử) có gì
+## Trong bản 0.1.119 (mã 133, cho mọi máy theo lời anh Sơn ngày 03/12/2026) có gì
 
 Bốn mục, chưa mục nào chạy trên máy thật:
 
@@ -82,7 +82,7 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 1. Cho em biết sáu mục C4, B4, B1, B3, B7, B5 của bản 0.1.118 (anh đã đăng cho mọi máy ngày 03/12/2026) chạy thế
    nào trên máy. APK nặng hơn bản 0.1.117 khoảng 28 MB: 13 MB vì hai thư viện của B3, 15 MB vì engine KiriKiri của
    B5; nếu anh muốn nhẹ lại, các thư viện đó chuyển được sang "tải khi cần" (C1). Proton 11 không làm APK nặng thêm.
-   Rồi đăng bản thử 0.1.119 (mã 133) và thử bốn mục của nó.
+   Rồi đăng bản 0.1.119 (mã 133) cho mọi máy và thử bốn mục của nó.
 2. Giấy phép RTP (`LICENSES.md`, mục "Gói RTP"): app lấy tệp ra khỏi bộ cài của hãng mà không chạy bộ cài. Em đọc đó
    là giải nén, không phải dịch ngược; anh chưa nói đồng ý hay không.
 3. Bộ dọn rác của Ruby và thanh ghi trên Android (`scripts/agvn/mkxp-z/old-ruby/README.md`, mục "Bộ dọn rác"). Đã đo
@@ -94,7 +94,8 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
    và báo anh trong `kirikiri.md`. Anh cho biết: engine nằm trong APK (nặng thêm khoảng 15 MB) hay "tải khi cần".
 5. C1: **đã bật** theo lời anh ngày 03/12/2026 (`AGVN_OPTIONAL_PARTS=download` từ bản thử 0.1.119, APK nhẹ đi
    151 MB). Ba tệp có trên `thanh-phan-1` (kiểm cùng ngày). Chờ anh thử theo `thanh-phan-tai-khi-can.md`, mục "Thử
-   máy". Bản cho mọi máy chỉ ra sau khi bản thử này ổn; cần quay lại thì đổi công tắc về `bundled`.
+   máy". Anh cho bản này ra thẳng mọi máy; nếu người chơi báo không tải được thành phần thì đổi công tắc về
+   `bundled` và ra bản mã cao hơn.
 6. Việc cũ hơn còn treo:
    - UploadTool ở `C:\Users\Admin\Desktop\UploadTool`: phiên cloud không với tới PC. Anh nén lại, bỏ khoá và mật khẩu,
      đưa đường dẫn tải.

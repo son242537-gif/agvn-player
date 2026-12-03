@@ -1,9 +1,9 @@
 # Thành phần tải khi cần: Proton 10 và Wine Mono (C1)
 
 Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục C1). Chưa thử trên máy thật. **Đang bật từ
-bản 0.1.119** (anh Sơn nói "bật c1" ngày 03/12/2026): bản thử mã 133 là bản đầu tiên không gói sẵn hai thành phần.
-Ổn trên bản thử thì bản cho mọi máy kế tiếp giữ nguyên; có vấn đề thì đổi `AGVN_OPTIONAL_PARTS` về `bundled` là quay
-lại như cũ.
+bản 0.1.119** (anh Sơn nói "bật c1" ngày 03/12/2026): bản mã 133 là bản đầu tiên không gói sẵn hai thành phần, và
+theo lời anh cùng ngày nó ra thẳng cho mọi máy, không qua bản thử. Có vấn đề thì đổi `AGVN_OPTIONAL_PARTS` về
+`bundled` và ra bản mã cao hơn là quay lại như cũ.
 
 ## Vì sao
 
