@@ -207,7 +207,8 @@ Luật mới đã ghi vào `CLAUDE.md` (mục "Fixes Apply to Every Phone", lu�
 | C7 | App tự thử trên máy thay vì chờ lỗi đầu tiên | "Không bật theo máy" | Khỏi lần văng đầu |
 | C8 | Kênh "bản thử" tự nguyện | "Một kênh duy nhất" | Lỗi không lên thẳng mọi máy |
 
-Lý lẽ từng mục ở phần trả lời anh ngày 01/12/2026. C5 còn vướng ngoài luật: giấy phép của Live2D chưa đọc. C6 đã có
+Lý lẽ từng mục ở phần trả lời anh ngày 01/12/2026. C5 vướng ngoài luật của mình: giấy phép của Live2D không cho
+(đọc ngày 03/12/2026, xem dưới). C6 đã có
 mã ([`gui-nhat-ky.md`](./gui-nhat-ky.md)): trạm nhận ở `nhat-ky.agvn.io` giữ webhook Discord, APK không có khoá nào.
 
 ## Thứ tự làm (anh Sơn: làm cả A, B, C, chậm mà chắc)
@@ -241,8 +242,10 @@ Ba mục nhóm C chưa làm được ngay dù luật đã cho:
   ([`ho-so-game-qua-releases.md`](./ho-so-game-qua-releases.md)). Anh Sơn đưa tệp `game-profiles.json` lên bản phát
   hành `ho-so-game` bằng một lệnh `gh`; máy nào bấm "Kiểm tra cập nhật" thì nhận, khi danh sách đó mới hơn danh sách
   máy đang có. Lần kiểm tra tự động mỗi ngày không đọc danh sách. Game đã có trong thư viện không đổi gì.
-- **C5 (Live2D Cubism Core):** phải đọc giấy phép của Live2D và ghi vào `LICENSES.md` trước. Trang giấy phép
-  (`www.live2d.com`) không mở được từ phiên cloud ngày 03/12/2026.
+- **C5 (Live2D Cubism Core):** đã đọc giấy phép ngày 03/12/2026 (`LICENSES.md`, mục "Live2D Cubism Core"): **chưa
+  làm được.** Live2D xếp app kiểu AGVN Player (mở mô hình của game bất kỳ) vào loại "Expandable Application": phải
+  nộp đơn và được họ duyệt trước khi phát hành, không lợi nhuận cũng không được miễn. Game Ren'Py có Live2D vẫn chạy
+  bằng Windows như bây giờ. Làm tiếp hay không tuỳ anh Sơn có nộp đơn cho Live2D không.
 - **C6 (gửi nhật ký một chạm):** mã xong 01/12/2026 ([`gui-nhat-ky.md`](./gui-nhat-ky.md)). Chờ anh Sơn dựng trạm
   theo `tools/agvn/nhat-ky-worker/README.md` rồi thử máy. Dựng trạm trước, ra bản app có nút sau.
 - **C7 (app tự biết trước):** phần đầu xong 01/12/2026 (`tu-sua-loi.md`, mục "Adreno 8xx: driver OpenGL freedreno").
