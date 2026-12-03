@@ -61,7 +61,10 @@ Không đoán theo tên game, và không chạy thử rồi mới biết.
 
 1. **Thanh công cụ và phím ảo của AGVN** (`AgvnLightTools`). Game chơi bằng chạm, theo cách của engine; menu là menu
    của engine (nút Back của máy).
-2. **Chữ tiếng Việt cho menu của engine.** Engine có Anh, Nhật, Trung; máy tiếng Việt sẽ thấy tiếng Anh.
+2. ~~Chữ tiếng Việt cho menu của engine.~~ **Có từ 03/12/2026** (bản 0.1.119), chưa thử máy: tệp
+   `locale/vi_vn.xml` (119 mục, bản gốc để ở `scripts/agvn/kirikiri/assets/`), và app báo cho engine ngôn ngữ người
+   chơi chọn trong AGVN Player (`AgvnKrkr2Game.localeName`). Ngôn ngữ engine không có chữ (Thái, Indonesia, Filipino)
+   thì menu bằng tiếng Anh. Không phải dựng lại thư viện: engine tự tìm tệp theo tên ngôn ngữ.
 3. **Nhận ra game dừng vì lỗi.** Engine tự hiện hộp báo lỗi của nó rồi thoát; app chưa phân biệt với thoát thường, nên
    chưa tự mời "Chạy bằng Windows". Người chơi đổi lại trong "Cách chạy". Engine sập hẳn thì app biết (như các "Chạy
    nhẹ" khác).
@@ -86,6 +89,8 @@ Cần hai, ba game KiriKiri: một game miễn phí hoặc bản dịch không k
    mới: vẫn vào Windows.
 8. Tắt mạng rồi mở game bằng "Chạy nhẹ": chạy như thường (engine không dùng mạng).
 9. "Cài đặt" → "Giấy phép mã nguồn mở": cuối phần engine có mục KiriKiri.
+10. (Từ 0.1.119) App đang để tiếng Việt: menu của engine (nút Back) bằng tiếng Việt, đủ dấu, không có ô vuông thay
+    chữ. Đổi app sang English rồi mở lại game: menu bằng tiếng Anh.
 
 ## Mã
 
@@ -95,4 +100,4 @@ Cần hai, ba game KiriKiri: một game miễn phí hoặc bản dịch không k
   và những chỗ AGVN sửa. `app/agvn-krkr2.gradle` thêm thư mục này và kiểm `libkrkr2yuri.so` theo `krkr2_so_sha256`.
 - `AgvnKrkr2Activity` (mở game, báo app biết lượt chơi kết thúc thế nào), `AgvnKrkr2Game`, `AgvnXp3Lock`, `AgvnXp3`.
 - `AgvnHtmlGame.RUNNER_KRKR2`, `AgvnRunMode.lightFor` (cuối danh sách: chỉ "Cách chạy" dùng), `AgvnKeepAlive.Krkr2`.
-- Bài thử: `AgvnKrkr2GameTest`, `AgvnKrkr2WiringTest`.
+- Bài thử: `AgvnKrkr2GameTest`, `AgvnKrkr2WiringTest`, `AgvnKrkr2LocaleTest`.

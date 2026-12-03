@@ -1178,7 +1178,11 @@ public class KR2Activity extends Cocos2dxActivity implements ActivityCompat.OnRe
     	}
     }
     
+    // AGVN: the language of the engine's own menus as the app names it (null: the phone's, as upstream)
+    protected static String sLocaleName;
+
     static public String getLocaleName() {
+    	if (sLocaleName != null) return sLocaleName; // AGVN
     	Locale defloc = Locale.getDefault();
     	String lang = defloc.getLanguage();
     	String country = defloc.getCountry();
