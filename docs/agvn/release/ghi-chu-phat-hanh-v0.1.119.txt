@@ -1,7 +1,7 @@
 AGVN Player v0.1.119 - agvn.io
 
 Mới:
-- Game RPG Maker 2000 và 2003 chạy bằng "Chạy nhẹ" mà cần gói RTP (bộ hình và nhạc dùng chung) máy chưa có: trước khi mở game, app hỏi có tải RTP không. Bấm "Tải RTP", app hiện giấy phép của hãng làm RPG Maker; bạn bấm "Đồng ý và tải" thì app tải gói từ trang chính thức của hãng và cài vào máy. Cài một lần, dùng cho mọi game cần gói đó. Bấm "Chơi không cần RTP" thì game vẫn mở, có thể thiếu hình hoặc nhạc; app chỉ hỏi lại một lần nữa khi game thật sự thiếu tệp. Game tự mang đủ hình và nhạc thì không bị hỏi. Không còn phải chép RTP từ máy tính.
+- Game RPG Maker 2000 và 2003 chạy bằng "Chạy nhẹ" mà cần gói RTP (bộ hình và nhạc dùng chung) máy chưa có: app hỏi có tải RTP không, ngay trước khi mở game. Game mới thêm được hỏi ở lần mở đầu; game đã chơi rồi chỉ được hỏi khi lần chơi trước thật sự thiếu hình hoặc nhạc của RTP. Bấm "Tải RTP", app hiện giấy phép của hãng làm RPG Maker; bạn bấm "Đồng ý và tải" thì app tải gói từ trang chính thức của hãng và cài vào máy. Cài một lần, dùng cho mọi game cần gói đó. Bấm "Chơi không cần RTP" thì game vẫn mở; app chỉ hỏi lại một lần nữa nếu game thiếu tệp, rồi thôi. Game đang chạy đủ hình đủ nhạc không bị hỏi gì. Không còn phải chép RTP từ máy tính.
 - "Kiểm tra cập nhật" (Cài đặt → Cập nhật ứng dụng) nay lấy luôn danh sách "Cấu hình AGVN" mới nhất: cài đặt đã thử sẵn cho từng game, được dùng khi bạn thêm game đó vào thư viện. Không còn phải chờ bản app mới. Game đã có trong thư viện không đổi gì.
 - Game KiriKiri chạy bằng "Chạy nhẹ": menu của engine (nút Back) nay bằng tiếng Việt khi app để tiếng Việt.
 Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

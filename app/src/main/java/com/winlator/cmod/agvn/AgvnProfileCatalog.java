@@ -109,6 +109,7 @@ public final class AgvnProfileCatalog {
             for (JsonElement el : root.getAsJsonArray("entries")) {
                 JsonObject e = el.getAsJsonObject();
                 JsonObject profile = e.getAsJsonObject("profile");
+                if (profile == null) throw new AgvnProfileException("Kho cấu hình: một mục thiếu \"profile\".");
                 List<String> match = new ArrayList<>();
                 JsonArray m = e.getAsJsonArray("match");
                 if (m != null) for (JsonElement p : m) match.add(p.getAsString().replace('\\', '/'));
@@ -150,7 +151,7 @@ public final class AgvnProfileCatalog {
                 if (p.schemaVersion == 0) p.schemaVersion = AgvnProfile.SCHEMA_VERSION;
                 if (p.name == null || p.name.trim().isEmpty()) p.name = AgvnProfile.defaultFor(gameDir.getName()).name;
                 return p;
-            } catch (AgvnProfileException ignored) {
+            } catch (AgvnProfileException | RuntimeException ignored) {
                 // a broken entry never blocks the import: the folder falls back to auto settings
             }
         }

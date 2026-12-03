@@ -1,6 +1,6 @@
 Source: the license page of the maker's installer rpg2000_rtp_installer.exe (https://assets.rpgmakerweb.com/)
 
-===============================================================================
+===============================================================================
                 RPG MAKER 2000 Runtime Package Ver. 1.00
                           End User License Agreement
 ===============================================================================
