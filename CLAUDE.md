@@ -60,7 +60,9 @@ A Vietnamese-first emulation environment for PC games on weak Android phones (Ad
      - optional parts of the app and the game profile list, only from this repository's GitHub Releases
        (`agvn/AgvnParts`: Proton 10 and Wine Mono, when a build leaves them out of the APK, see
        [`docs/agvn/thanh-phan-tai-khi-can.md`](./docs/agvn/thanh-phan-tai-khi-can.md); and Proton 11, the third Wine,
-       which no build bundles, see [`docs/agvn/proton-11.md`](./docs/agvn/proton-11.md));
+       which no build bundles, see [`docs/agvn/proton-11.md`](./docs/agvn/proton-11.md); the profile list only on
+       the player's tap of "Kiểm tra cập nhật", never by the daily check, see
+       [`docs/agvn/ho-so-game-qua-releases.md`](./docs/agvn/ho-so-game-qua-releases.md));
      - a game's run-time package (RTP), only from its maker's official site, after the player has read and accepted
        the maker's license; the app holds no RTP (see
        [`docs/agvn/tai-rtp-rpg-maker.md`](./docs/agvn/tai-rtp-rpg-maker.md)).

@@ -398,6 +398,11 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(["MyGame/Binaries/Win64/MyGame-Win64-Shipping.exe"], entry["match"])
         self.assertEqual(1, kho.add(self.catalog, entry))
         self.assertEqual(1, kho.add(self.catalog, entry))
+        # each change raises the list's version: a phone takes the list on Releases only when it is the newer one
+        with open(self.catalog, encoding="utf-8") as f:
+            catalog = json.load(f)
+        self.assertEqual(2, catalog["catalogVersion"])
+        self.assertEqual(["schemaVersion", "catalogVersion", "entries"], list(catalog))
 
     def test_generic_exe_needs_a_second_file(self):
         kho = load_script("them-vao-kho-cau-hinh.py")
@@ -410,6 +415,7 @@ class CatalogTest(unittest.TestCase):
         with open(kho.CATALOG, encoding="utf-8") as f:
             catalog = json.load(f)
         self.assertEqual(1, catalog["schemaVersion"])
+        self.assertGreaterEqual(catalog["catalogVersion"], 1)
         for e in catalog["entries"]:
             self.assertTrue(kho.is_specific(e["match"]), e["id"])
             self.assertEqual(1, e["profile"]["schemaVersion"], e["id"])

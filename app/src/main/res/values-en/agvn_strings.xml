@@ -339,6 +339,7 @@
     <string name="agvn_update_checking">Checking for a new version…</string>
     <string name="agvn_update_latest">You have the latest version (%1$s).</string>
     <string name="agvn_update_not_published">No update has been published yet.</string>
+    <string name="agvn_profiles_updated">Got the new list of AGVN profiles (%1$d games). Games added from now on use it.</string>
     <string name="agvn_update_available_title">New version %1$s</string>
     <string name="agvn_update_channel">AGVN Player updates</string>
     <string name="agvn_update_notify_text">Tap to see what\'s new and update right in the app.</string>

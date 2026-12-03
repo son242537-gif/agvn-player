@@ -339,6 +339,7 @@
     <string name="agvn_update_checking">Đang kiểm tra bản mới…</string>
     <string name="agvn_update_latest">Đây đã là bản mới nhất (%1$s).</string>
     <string name="agvn_update_not_published">Chưa có bản cập nhật nào được đăng.</string>
+    <string name="agvn_profiles_updated">Đã nhận danh sách Cấu hình AGVN mới (%1$d game). Game thêm từ bây giờ sẽ dùng danh sách này.</string>
     <string name="agvn_update_available_title">Có bản mới %1$s</string>
     <string name="agvn_update_channel">Bản cập nhật AGVN Player</string>
     <string name="agvn_update_notify_text">Chạm để xem điểm mới và cập nhật ngay trong app.</string>

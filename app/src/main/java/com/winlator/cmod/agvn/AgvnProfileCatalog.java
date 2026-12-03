@@ -24,6 +24,9 @@ import java.util.Locale;
  * </pre>
  * An entry matches when every "match" path exists in the folder ("match" defaults to the profile exe). A generic exe
  * name such as Game.exe alone is rejected: add a second path that only this game has.
+ * <p>The root's "catalogVersion" says which of two lists is the newer: the phone uses the one in the APK unless the
+ * player's "Kiểm tra cập nhật" brought a newer one from this repository's Releases ({@link AgvnProfileList}). An
+ * entry with "minApp" is for apps of that version code and up; an older app passes it by.
  */
 public final class AgvnProfileCatalog {
     public static final String ASSET = "agvn/game-profiles.json";
@@ -32,43 +35,77 @@ public final class AgvnProfileCatalog {
             "play.exe", "main.exe", "setup.exe");
     static final AgvnProfileCatalog EMPTY = new AgvnProfileCatalog(new ArrayList<>());
 
-    private static AgvnProfileCatalog bundled;
+    private static AgvnProfileCatalog current;
 
     static final class Entry {
         final String id;
         final List<String> match;
         final JsonObject profile;
+        /** The lowest app version code this entry is for; 0: every app. */
+        final long minApp;
 
-        Entry(String id, List<String> match, JsonObject profile) {
+        Entry(String id, List<String> match, JsonObject profile, long minApp) {
             this.id = id;
             this.match = match;
             this.profile = profile;
+            this.minApp = minApp;
         }
     }
 
     private final List<Entry> entries;
+    /** The list's "catalogVersion"; 0 when it has none. */
+    final int version;
 
     private AgvnProfileCatalog(List<Entry> entries) {
-        this.entries = entries;
+        this(entries, 0);
     }
 
-    /** The catalog bundled with the app; empty (never null) when the asset is missing or broken. */
+    private AgvnProfileCatalog(List<Entry> entries, int version) {
+        this.entries = entries;
+        this.version = version;
+    }
+
+    /**
+     * The list this phone uses: the one in the APK, or the downloaded one when that is the newer. Empty (never
+     * null) when the asset is missing or broken.
+     */
     public static synchronized AgvnProfileCatalog get(Context ctx) {
-        if (bundled == null) {
+        if (current == null) {
+            AgvnProfileCatalog own = EMPTY;
             try {
-                bundled = parse(FileUtils.readString(ctx, ASSET));
-            } catch (Exception e) {
-                bundled = EMPTY;
+                own = parse(FileUtils.readString(ctx, ASSET));
+            } catch (Exception ignored) {
+                // a broken asset: games get automatic settings
             }
+            current = newer(own, AgvnProfileList.stored(ctx, own.version)).forApp(AgvnUpdater.installedCode(ctx));
         }
-        return bundled;
+        return current;
+    }
+
+    /** A newer list has just been stored: the next {@link #get} reads it. */
+    static synchronized void reload() {
+        current = null;
+    }
+
+    /** Pure: {@code downloaded} only when it is there and newer than the app's {@code own} list. */
+    static AgvnProfileCatalog newer(AgvnProfileCatalog own, AgvnProfileCatalog downloaded) {
+        return downloaded != null && downloaded.version > own.version ? downloaded : own;
+    }
+
+    /** Pure: this list without the entries meant for a newer app than {@code appCode}. */
+    AgvnProfileCatalog forApp(long appCode) {
+        List<Entry> fit = new ArrayList<>();
+        for (Entry e : entries) if (e.minApp <= appCode) fit.add(e);
+        return fit.size() == entries.size() ? this : new AgvnProfileCatalog(fit, version);
     }
 
     public static AgvnProfileCatalog parse(String json) throws AgvnProfileException {
         List<Entry> entries = new ArrayList<>();
+        int version;
         try {
             JsonObject root = JsonParser.parseString(json).getAsJsonObject();
             if (root.get("schemaVersion").getAsInt() != 1) throw new AgvnProfileException("Kho cấu hình: sai schemaVersion.");
+            version = root.has("catalogVersion") ? root.get("catalogVersion").getAsInt() : 0;
             for (JsonElement el : root.getAsJsonArray("entries")) {
                 JsonObject e = el.getAsJsonObject();
                 JsonObject profile = e.getAsJsonObject("profile");
@@ -78,14 +115,15 @@ public final class AgvnProfileCatalog {
                 if (match.isEmpty() && profile.has("exe")) match.add(profile.get("exe").getAsString().replace('\\', '/'));
                 String id = e.has("id") ? e.get("id").getAsString() : String.valueOf(entries.size());
                 if (!isSpecific(match)) throw new AgvnProfileException("Kho cấu hình: \"" + id + "\" cần đường dẫn riêng của game.");
-                entries.add(new Entry(id, match, profile));
+                long minApp = e.has("minApp") ? e.get("minApp").getAsLong() : 0;
+                entries.add(new Entry(id, match, profile, minApp));
             }
         } catch (AgvnProfileException e) {
             throw e;
         } catch (RuntimeException e) {
             throw new AgvnProfileException("Kho cấu hình bị lỗi định dạng JSON.");
         }
-        return new AgvnProfileCatalog(entries);
+        return new AgvnProfileCatalog(entries, version);
     }
 
     /** True unless the paths are empty, climb out of the folder, or are just one generic exe name. */
