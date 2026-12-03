@@ -27,8 +27,9 @@ phải tệp này.
 |---|---|
 | Nhánh phát hành (PC của anh đang theo nhánh này) | `claude/determined-heisenberg-b3f8co` |
 | Bản đã phát hành cho mọi máy | 0.1.117 (code 126), tag `v0.1.117` |
-| Bản thử đã chuẩn bị, **anh chưa đăng** | 0.1.118 (code 131) trên nhánh phát hành |
-| Tag `ban-thu` hiện tại | vẫn là bản cũ `d42720a4` |
+| Bản cho mọi máy đã chuẩn bị, **anh chưa đăng** | 0.1.118 (code 132) trên nhánh phát hành; anh Sơn bảo phát hành ngày 03/12/2026, cùng nội dung với bản thử 131 |
+| Bản thử | 0.1.118 mã 131 đã chuẩn bị; trên GitHub ngày 03/12/2026 tag `ban-thu` vẫn là bản cũ mã 122 |
+| Bản phát hành `thanh-phan-1` | đã có đủ ba tệp: Proton 11.0-3, Proton 10.0-4, Wine Mono 9.3.1 |
 | Bản dự phòng để quay về | `agvn/backup-0.1.115` |
 | `agvn/main` | cũ (`425772ef`); chỉ anh gộp qua PR, phiên cloud không đẩy thẳng |
 
@@ -37,16 +38,20 @@ phải tệp này.
   vì PC của anh phải đổi nhánh theo.
 - Mỗi việc lớn làm trên nhánh riêng `agvn/pNN-<tên>` rồi gộp vào nhánh phát hành bằng `--no-ff`. Nhánh kế tiếp là
   `agvn/p103-…`.
-- Lệnh anh chạy để đăng bản thử (script dừng và nhắc nếu `thanh-phan-1` chưa có tệp Proton 11; cách đưa tệp lên
-  ở `proton-11.md`, mục "Việc anh Sơn cần làm"):
+- Lệnh anh chạy để đăng bản cho mọi máy (thêm `-BanThu` ở cuối là đăng bản thử). Script dừng và nhắc nếu
+  `thanh-phan-1` chưa có tệp Proton 11:
 
   ```powershell
   cd C:\AGVN\ap
   git pull
-  powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -BanThu
+  powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1
   ```
 
-## Trong bản thử 131 có gì (chưa thứ nào chạy trên máy thật)
+## Trong bản 0.1.118 (mã 131 bản thử, mã 132 cho mọi máy) có gì
+
+Phiên cloud chưa nhận được kết quả thử máy nào của sáu mục dưới đây. Mục đổi cách chạy mặc định là B4 (game RPG
+Maker 2000/2003 **mới thêm** chạy bằng EasyRPG) và B1 (game Ren'Py 6/7 trên "Chạy nhẹ" chạy bằng Ren'Py 7); các mục
+khác chỉ chạy khi một lỗi hiện ra hoặc khi người chơi tự chọn.
 
 | Mục | Nhánh | Tài liệu và các bước thử máy |
 |---|---|---|
@@ -62,10 +67,10 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 
 ## Đang chờ anh Sơn
 
-1. Đưa gói Proton 11 lên `thanh-phan-1` (hai lệnh trong `proton-11.md`), rồi đăng bản thử 131 và thử máy sáu mục
-   C4, B4, B1, B3, B7, B5. APK nặng hơn bản 0.1.117 khoảng 28 MB: 13 MB vì hai thư viện của B3, 15 MB vì engine
-   KiriKiri của B5; nếu anh muốn nhẹ lại, các thư viện đó chuyển được sang "tải khi cần" (C1). Proton 11 không làm
-   APK nặng thêm.
+1. Đăng bản 0.1.118 cho mọi máy (mã 132), rồi cho em biết sáu mục C4, B4, B1, B3, B7, B5 chạy thế nào trên máy. Gói
+   Proton 11 đã có trên `thanh-phan-1`. APK nặng hơn bản 0.1.117 khoảng 28 MB: 13 MB vì hai thư viện của B3, 15 MB vì
+   engine KiriKiri của B5; nếu anh muốn nhẹ lại, các thư viện đó chuyển được sang "tải khi cần" (C1). Proton 11
+   không làm APK nặng thêm.
 2. Giấy phép RTP (`LICENSES.md`, mục "Gói RTP"): app lấy tệp ra khỏi bộ cài của hãng mà không chạy bộ cài. Em đọc đó
    là giải nén, không phải dịch ngược; anh chưa nói đồng ý hay không.
 3. Bộ dọn rác của Ruby và thanh ghi trên Android (`scripts/agvn/mkxp-z/old-ruby/README.md`, mục "Bộ dọn rác"). Đã đo
@@ -86,7 +91,8 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 
 ## Việc kế tiếp của phiên cloud (theo thứ tự)
 
-1. **Nghe kết quả thử máy bản 131** nếu anh có, sửa trước.
+1. **Nghe phản hồi của bản 0.1.118** (mã 132, cho mọi máy), sửa trước. Cần quay về thì bản trước là tag `v0.1.117`
+   (cách làm: "Quay về bản cũ" trong `cap-nhat-ung-dung.md`).
 2. **B3 đã xong phần mã** (02/12/2026). Còn lại sau khi thử máy: các script nạp trước chưa có cho Ruby cũ (tìm tệp
    sai bảng mã, DLL của game trong `rescue`), và đo chỗ hở của bộ dọn rác trên Ruby 3.1.3 nếu anh muốn
    (`scripts/agvn/mkxp-z/old-ruby/README.md`).
