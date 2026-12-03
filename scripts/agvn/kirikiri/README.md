@@ -71,6 +71,9 @@ Bản vá thêm hai thứ để chạy trong AGVN Player:
 - **Assets lấy từ APK phát hành của bản Yuri** (`apk-assets.py`, chỉ đọc như tệp ZIP, không chạy gì): các tệp
   `ui/*.csb` phải làm bằng Cocos Studio trên PC từ nguồn `project/ui` trong kho của họ, ở đây không làm lại được.
   Script chỉ nhận tệp dữ liệu (ảnh, XML, phông, `.csb`), gặp loại khác là dừng.
+- **Tệp của riêng AGVN** nằm ở `scripts/agvn/kirikiri/assets/` và được chép đè lên sau bước trên: hiện có
+  `locale/vi_vn.xml`, chữ tiếng Việt cho menu của engine. Sửa chữ thì sửa ở đây rồi chép sang
+  `app/src/main/assets/agvn/krkr2/locale/` (bài thử `AgvnKrkr2LocaleTest` so hai tệp).
 - **Thư viện cũ.** FFmpeg 3.3 (2017) và các tệp `.a` của cocos2d-x (zlib, libpng, FreeType… năm 2019) có lỗi bảo
   mật đã biết khi đọc tệp ảnh hay phim cố tình làm hỏng. Engine chỉ đọc tệp của game người chơi tự thêm. Thay bằng
   bản mới là việc nên làm sau khi engine chạy được trên máy: FFmpeg cần sửa mã phát phim, các thư viện ảnh thì dựng

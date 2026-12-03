@@ -10,6 +10,7 @@ import android.util.Log;
 import org.tvp.kirikiri2.KR2Activity;
 
 import java.io.File;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -57,6 +58,8 @@ public class AgvnKrkr2Activity extends KR2Activity {
         File startup = AgvnKrkr2Game.startup(gameDir);
         // the engine asks for this as it starts; with none it shows its own file browser
         sStartupPath = startup != null ? startup.getPath() : "";
+        // its own menus in the app's language, where the engine has the texts (assets/agvn/krkr2/locale)
+        sLocaleName = AgvnKrkr2Game.localeName(AgvnLanguage.locale(AgvnLanguage.picked(this), Locale.getDefault()));
         Log.i(TAG, "KiriKiri engine starts " + (startup != null ? startup.getPath() : "with no game"));
         super.onCreate(savedInstanceState);
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_KRKR2, gameDir); // "Tự sửa lỗi" reads how it ends

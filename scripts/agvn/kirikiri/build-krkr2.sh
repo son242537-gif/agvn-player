@@ -114,6 +114,8 @@ SO="$OUT/libkrkr2yuri.so"
 rm -rf "$OUT/assets" && mkdir -p "$OUT/assets"
 python3 -I "$HERE/apk-assets.py" "$DL/apk/$(awk '$1 == "url" && $2 == "apk" { print $3 }' "$LOCK")" "$OUT/assets" \
     || fail "không lấy được assets của engine"
+# AGVN's own files on top: the Vietnamese texts of the engine's menus (assets/locale/vi_vn.xml)
+cp -a "$HERE/assets/." "$OUT/assets/"
 # into the app; app/agvn-krkr2.gradle checks the library against the pin at every build
 APP="$ROOT/app/src/main"
 cp -f "$SO" "$APP/jniLibs/arm64-v8a/libkrkr2yuri.so"

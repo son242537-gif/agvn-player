@@ -81,4 +81,19 @@ public final class AgvnKrkr2Game {
         }
         return true;
     }
+
+    /**
+     * Pure: the engine's name for the texts of its own menus ("vi_vn", "ja_jp", "zh_cn", "zh_tw", else "en_us":
+     * the files of assets/agvn/krkr2/locale) that goes with the language the app shows.
+     */
+    static String localeName(Locale shown) {
+        String lang = shown == null ? "" : shown.getLanguage();
+        if (lang.equals("vi")) return "vi_vn";
+        if (lang.equals("ja")) return "ja_jp";
+        if (!lang.equals("zh")) return "en_us";
+        String country = shown.getCountry();
+        boolean traditional = "Hant".equals(shown.getScript()) || country.equals("TW") || country.equals("HK")
+                || country.equals("MO");
+        return traditional ? "zh_tw" : "zh_cn";
+    }
 }

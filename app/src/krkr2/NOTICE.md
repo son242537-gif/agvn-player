@@ -26,6 +26,7 @@ cứng 3). Bài thử `AgvnKrkr2WiringTest` kiểm điều đó.
 - `Cocos2dxGLSurfaceView`, `Cocos2dxEditBox`, `Cocos2dxMusic`, `Cocos2dxSound`: các dòng dùng những thứ đã bỏ ở trên.
 - `KR2Activity`: thêm `getStartupPath()` (engine hỏi tệp khởi động của game) và `onEngineExit()` (app biết game tự
   thoát); bỏ `getDeviceId()`, phần xin quyền `READ_PHONE_STATE`, hướng dẫn thẻ SD và phần xin quyền lưu trữ lúc mở
-  (AGVN Player đã xin quyền từ trước), và thư mục ghi crash.
+  (AGVN Player đã xin quyền từ trước), và thư mục ghi crash. `getLocaleName()` trả `sLocaleName` khi app đã đặt:
+  menu của engine theo ngôn ngữ người chơi chọn trong AGVN Player (03/12/2026).
 
 Cập nhật từ nguồn: lấy lại tệp gốc ở đúng commit, rồi áp lại các chỗ có ghi chú `AGVN:`.
