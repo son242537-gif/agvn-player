@@ -158,7 +158,7 @@ Môi trường "AGVN" của tài khoản cũ không đi theo. Tài khoản mới
 
 ```bash
 export ANDROID_HOME=/opt/android-sdk
-./gradlew testReleaseUnitTest --no-daemon          # 912 bài, 14 bài tự bỏ qua; lần đầu của phiên mất khoảng 10 phút
+./gradlew testReleaseUnitTest --no-daemon          # 919 bài, 14 bài tự bỏ qua; lần đầu của phiên mất khoảng 10 phút
 (cd tools/agvn/tests && for t in test_*.py; do python3 $t; done)
 for t in scripts/agvn/mkxp-z/test-agvn-*.rb; do ruby $t; done
 node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js mất khoảng 60 giây
