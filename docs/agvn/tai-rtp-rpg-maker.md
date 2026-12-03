@@ -36,7 +36,7 @@ trang của hãng khi người chơi đồng ý.
 - Địa chỉ: `https://assets.rpgmakerweb.com/<tệp>`, là đường tải trên trang chính thức
   `https://www.rpgmakerweb.com/run-time-package`. App không tải RTP từ nơi nào khác (`AgvnRtpRecipe.HOST`).
 - Game ghi tên RTP khác (bản tiếng Nhật, RTP của bên thứ ba) thì không có nút tải, app báo cách chép như cũ.
-- RPG Maker 2000 và 2003 chưa làm: app chưa chạy được hai loại game này bằng "Chạy nhẹ" (mục B4).
+- RPG Maker 2000 và 2003: làm ngày 03/12/2026, xem mục "RPG Maker 2000 và 2003" dưới đây.
 - Game đang "Chạy bằng Windows" mà thiếu RTP: chưa có nút này. RTP tải về nằm ở `AGVN-Player/RTP`, nơi Wine không tìm.
 
 ## Cách làm
@@ -60,6 +60,70 @@ Tệp của hãng là bộ cài cho Windows (Inno Setup). App **không chạy b�
 
 Nếu hãng đổi tệp trên trang: SHA-256 không còn khớp, app báo "Tệp tải về không phải bản RTP mà app biết" và không cài.
 Khi đó làm lại công thức (mục dưới) và ra bản app mới.
+
+## RPG Maker 2000 và 2003 (03/12/2026)
+
+Làm trên nhánh `agvn/p103-rtp-2000`. Chưa thử trên máy thật. Từ bản 0.1.118, game 2000/2003 mới thêm chạy bằng EasyRPG
+Player, và trước đây RTP của chúng phải chép tay vào `AGVN-Player/RTP/2000` hoặc `2003`.
+
+| Game | Tệp của hãng | Tải | Sau khi cài |
+|---|---|---|---|
+| RPG Maker 2000 | `rpg2000_rtp_installer.exe` | 10,6 MB | 13,7 MB, 465 tệp, vào `AGVN-Player/RTP/2000` |
+| RPG Maker 2003 | `rpg2003_rtp_installer.zip` | 13,3 MB | 18,0 MB, 675 tệp, vào `AGVN-Player/RTP/2003` |
+
+**Khi nào app mời.** EasyRPG Player vẫn chạy game thiếu RTP, chỉ là mất hình hoặc mất nhạc, nên không có hộp lỗi để
+gắn nút. App mời ngay trước khi mở game từ thư viện, khi cả bốn điều sau đúng (`AgvnEasyRpgRtp`):
+
+1. game đang chạy bằng EasyRPG Player;
+2. game **tự nói nó cần RTP**: `RPG_RT.ini` không có `FullPackageFlag=1`. Đây cũng là cách `RPG_RT.exe` trên Windows
+   quyết định có đòi RTP hay không. Game không có `RPG_RT.ini` thì không mời;
+3. máy chưa có RTP đó. RTP nào (2000 hay 2003) thì đọc từ cơ sở dữ liệu của game (`RPG_RT.ldb`: RPG Maker 2003 ghi
+   số 2003 vào một ô, RPG Maker 2000 không ghi);
+4. thư mục game không tự mang gần đủ tệp của RTP (dưới 80% số tệp của RTP có mặt trong game).
+
+Hộp mời có hai nút: "Tải RTP (…)" và "Chơi không cần RTP". Bấm tải thì đi tiếp như ba gói kia: giấy phép của hãng,
+"Đồng ý và tải", tiến độ, rồi game mở.
+
+- "Chơi không cần RTP": game mở ngay, và app không hỏi lại game đó. Ngoại lệ một lần: nếu lượt chơi sau đó nhật ký
+  của chính EasyRPG ghi có tệp tìm không thấy (`Cannot find: …`), app mời lại đúng một lần nữa. Từ chối lần hai thì
+  thôi hẳn.
+- "Hủy" ở hộp giấy phép, hoặc tải hỏng: game vẫn mở; lần mở sau app mời lại, vì người chơi chưa nói không.
+- Game 2000/2003 đang chạy bằng Windows: không mời (RTP tải về nằm ở nơi Wine không tìm).
+
+**Cách giải nén.** Hai tệp này là bộ cài NSIS, khác ba gói kia (Inno Setup). Trong bộ cài NSIS loại này, mỗi tệp là
+một khối riêng: 4 byte độ dài (bit cao nhất: có nén LZMA), rồi dữ liệu. Công thức (`assets/agvn/rtp/2000.txt`,
+`2003.txt`, dòng `kind=nsis`) ghi vị trí từng khối và CRC-32 của tệp. App đọc bộ cài từ đầu tới cuối như một tệp dữ
+liệu (`AgvnRtpBlocks`), **không chạy bộ cài**, không lấy `uninst.exe`, biểu tượng hay plugin của bộ cài. Gói 2003 nằm
+trong một tệp `.zip`; app đọc thẳng bộ cài bên trong.
+
+**Giấy phép.** Trang của hãng không hiện giấy phép cho hai gói này; giấy phép nằm ở trang đầu của chính bộ cài. Công
+cụ làm công thức lấy nguyên văn đó ra (`2000-license.txt`, `2003-license.txt`), và app hiện nó trước khi tải. Điều
+khoản giống ba gói kia: dùng miễn phí để chơi game, không phát lại, không dịch ngược.
+
+**Làm lại công thức** (cần `7z` của `p7zip-full`; không chạy tệp nào tải về):
+
+```bash
+A=app/src/main/assets/agvn/rtp
+python3 scripts/agvn/rtp/make-nsis-recipe.py 2000 2000 rpg2000_rtp_installer.exe $A/2000.txt $A/2000-license.txt
+python3 scripts/agvn/rtp/make-nsis-recipe.py 2003 2003 rpg2003_rtp_installer.zip rpg2003_rtp_installer.exe \
+    $A/2003.txt $A/2003-license.txt
+AGVN_RTP_DOWNLOADS=/thư/mục/chứa/hai/tệp ./gradlew testReleaseUnitTest --no-daemon --tests '*AgvnRtpBlocksTest'
+```
+
+Công cụ đi qua từng khối, rồi so nội dung từng khối với kết quả giải nén của 7-Zip để biết tên tệp: mỗi dòng công
+thức đã được so từng byte. Đã chạy ngày 03/12/2026 với hai tệp tải từ trang của hãng: mã Java của app giải nén đúng cả
+hai. SHA-256 ở `scripts/agvn/pins.txt` (`rtp_2000_sha256`, `rtp_2003_sha256`).
+
+**Thử máy.** Cần một game RPG Maker 2000 hoặc 2003 không kèm RTP (mở bằng EasyRPG thấy thiếu hình nhân vật hoặc không
+có nhạc), và máy chưa có `AGVN-Player/RTP/2000` (hay `2003`).
+
+1. Mở game từ thư viện: hộp "RTP 2000 của RPG Maker" hiện, hai nút. Bấm "Tải RTP": thấy giấy phép, "Đồng ý và tải",
+   tiến độ, "Đã cài RTP 2000", OK: game mở, có đủ hình và nhạc.
+2. Mở game thứ hai cùng loại: vào thẳng, không hỏi.
+3. Game khác, bấm "Chơi không cần RTP": game mở. Mở lại: không hỏi nữa (trừ một lần nếu game thật sự thiếu tệp).
+4. Game 2000/2003 có kèm đủ tệp (bản "full"): mở như cũ, không thấy hộp nào.
+5. Game XP, VX, VX Ace, và game chạy bằng Windows: không thấy gì mới.
+6. `AGVN-Player/RTP/2000` có các thư mục `CharSet`, `Music`, `System`…; không còn thư mục `.part`.
 
 ## Giấy phép
 
@@ -115,3 +179,6 @@ Cần một game XP, một game VX hoặc VX Ace không kèm RTP (thư mục gam
 - Test: `AgvnRtpUnpackTest` (bộ cài tự làm trong test, và bộ cài thật khi có), `AgvnRtpTest` (tải từ máy chủ giả: đứt
   mạng, tệp sai, từ chối, hủy, giải nén hỏng thì giữ bộ cài).
 - `scripts/agvn/rtp/make-recipe.py`: công cụ làm công thức.
+- RPG Maker 2000/2003: `AgvnRtpBlocks` (đọc bộ cài NSIS theo khối), `AgvnEasyRpgRtp` (game nào cần RTP nào, hộp mời;
+  nối vào `PreLaunchCheck.run`), `scripts/agvn/rtp/make-nsis-recipe.py`; test `AgvnRtpBlocksTest`,
+  `AgvnEasyRpgRtpTest`.

@@ -44,7 +44,11 @@ final class AgvnRtp {
 
     /** The recipe of the official RTP a game misses, or null when the app knows none for it. */
     static AgvnRtpRecipe forMissing(Context ctx, int rgss, String name) {
-        String id = idFor(rgss, name);
+        return recipe(ctx, idFor(rgss, name));
+    }
+
+    /** The app's recipe {@code id} ("xp", "vx", "ace", "2000", "2003"); null when there is none or it does not read. */
+    static AgvnRtpRecipe recipe(Context ctx, String id) {
         if (id == null) return null;
         try {
             return AgvnRtpRecipe.parse(FileUtils.readString(ctx, ASSETS + id + ".txt"));

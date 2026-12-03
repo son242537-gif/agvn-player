@@ -467,6 +467,8 @@
     <string name="agvn_rtp_server">ยังดาวน์โหลด RTP ไม่ได้: เว็บไซต์ของ RPG Maker ตอบกลับด้วยข้อผิดพลาด %1$d</string>
     <string name="agvn_rtp_changed">ไฟล์ที่ดาวน์โหลดไม่ใช่ RTP ที่แอปรู้จัก แอปจึงลบทิ้ง ลองอีกครั้ง หากยังเป็นเหมือนเดิม แสดงว่าผู้ผลิตเปลี่ยนไฟล์แล้ว: ส่งล็อกเพื่อให้ AGVN อัปเดต</string>
     <string name="agvn_rtp_write">ยังติดตั้ง RTP ไม่ได้: เขียนลงพื้นที่จัดเก็บไม่ได้ ตรวจสอบพื้นที่ว่างแล้วลองอีกครั้ง</string>
+    <string name="agvn_easyrpg_rtp_ask">เกมนี้ใช้ RTP %1$s ของ RPG Maker (ชุดภาพและเพลงที่ใช้ร่วมกัน) ซึ่งเครื่องนี้ยังไม่มี หากไม่มี RTP เกมอาจไม่มีภาพหรือไม่มีเพลง\n\nแตะ \"ดาวน์โหลด RTP\" เพื่อให้แอปดาวน์โหลดจากเว็บไซต์ทางการของ RPG Maker ทำครั้งเดียวใช้ได้กับทุกเกมที่ใช้ RTP นี้</string>
+    <string name="agvn_easyrpg_rtp_skip">เล่นโดยไม่ใช้ RTP</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">อุปกรณ์นี้เพิ่งตัดการเชื่อมต่อ โปรดเปิดหรือเสียบใหม่แล้วเปิดหน้านี้อีกครั้ง</string>
     <!-- "Bộ phím ảo" of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->

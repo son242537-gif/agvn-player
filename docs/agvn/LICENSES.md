@@ -139,6 +139,11 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - Trước khi gói vào APK hay cho app tải về, đọc giấy phép của món đó và ghi vào tệp này: tên, phiên bản, nguồn chính
     thức, điều khoản cho phép, và cách nó đi cùng app GPL 3 (tiến trình riêng hay cùng tiến trình).
   - Chưa ghi ở đây thì chưa dùng. Đã xét: gói RTP của RPG Maker (dưới đây). Live2D Cubism Core chưa xét.
+- **Gói RTP của RPG Maker 2000 và 2003** (xét ngày 03/12/2026): cùng hãng, cùng nguồn, cùng điều khoản với ba gói
+  dưới đây, và app làm đúng những việc ghi ở đó. Khác một chỗ: trang của hãng không hiện giấy phép cho hai gói này,
+  nên app lấy nguyên văn giấy phép ở trang đầu của chính bộ cài ("RPG MAKER 2000 Runtime Package - End User License
+  Agreement (July 7th, 2015)", bản 2003 ngày 20/04/2015) và hiện nó trước khi tải. SHA-256: `rtp_2000_sha256`,
+  `rtp_2003_sha256` trong `scripts/agvn/pins.txt`.
 - **Gói RTP của RPG Maker XP, VX, VX Ace** (xét ngày 02/12/2026, [`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md)):
   - **Món gì:** bộ hình, nhạc và phông dùng chung của game RPG Maker. Bản XP 1.04, VX 1.02, VX Ace 1.00, bản tiếng
     Anh. Giấy phép ghi chủ bản quyền là ENTERBRAIN, INC.
