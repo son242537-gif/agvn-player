@@ -41,14 +41,18 @@ public class AgvnProfileListTest {
         assertNull("as new as the phone's", AgvnProfileList.accept(list(5, UE), 5));
         assertNull("older", AgvnProfileList.accept(list(3, UE), 5));
         String generic = "{\"id\":\"g\",\"profile\":{\"exe\":\"Game.exe\"}}";
-        String[] refused = {list(0, UE), list(9), list(9, generic), "{\"schemaVersion\":2,\"catalogVersion\":9,"
+        // a slip of the hand: "profiles"
+        String noProfile = "{\"id\":\"n\",\"match\":[\"a/b.exe\"],\"profiles\":{\"fpsLimit\":30}}";
+        String[] refused = {list(0, UE), list(9), list(9, generic), list(9, UE, noProfile),
+                "{\"schemaVersion\":2,\"catalogVersion\":9,"
                 + "\"entries\":[" + UE + "]}", list(9, UE).substring(0, 60), "<html>Not Found</html>", ""};
         for (String json : refused) {
             try {
                 AgvnProfileList.accept(json, 1);
                 fail("kept: " + json);
             } catch (AgvnProfileException expected) {
-                // no version, no game, a name many games share, another format, cut off, not a list
+                // no version, no game, a name many games share, an entry with no profile, another format, cut off,
+                // not a list
             }
         }
     }
@@ -92,6 +96,16 @@ public class AgvnProfileListTest {
         assertEquals("UE Game", old.find(game).name);
         assertEquals(1, old.size());
         assertEquals(7, old.version);
+    }
+
+    @Test
+    public void anEntryTheAppCannotUseNeverStopsAGameFromBeingAdded() throws Exception {
+        String broken = "{\"id\":\"b\",\"match\":[\"a/b.exe\"],\"profile\":{\"fpsLimit\":{\"a\":1},\"env\":7}}";
+        AgvnProfileCatalog list = AgvnProfileCatalog.parse(list(3, broken));
+        File game = tmp.newFolder("b");
+        assertTrue(new File(game, "a").mkdirs());
+        Files.write(new File(game, "a/b.exe").toPath(), new byte[0]);
+        assertNull("the game gets automatic settings", list.find(game));
     }
 
     @Test

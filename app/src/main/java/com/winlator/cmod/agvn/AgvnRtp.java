@@ -105,5 +105,16 @@ final class AgvnRtp {
             throw new NotUnpacked(e);
         }
         if (!whole.delete()) whole.deleteOnExit();
+        noMedia(target.getParentFile());
+    }
+
+    /** The RTPs' pictures and tunes are no photos or songs of the player's: gallery and music apps pass them by. */
+    private static void noMedia(File folder) {
+        try {
+            File mark = new File(folder, AgvnUnpack.NOMEDIA);
+            if (!mark.exists() && !mark.createNewFile()) Log.w(TAG, mark + " not written");
+        } catch (IOException | RuntimeException e) {
+            Log.w(TAG, "no " + AgvnUnpack.NOMEDIA + " in " + folder, e); // the RTP is in place all the same
+        }
     }
 }

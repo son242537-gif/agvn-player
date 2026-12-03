@@ -201,9 +201,12 @@ public final class AgvnGameImporter {
         return entryDir == null || entryDir.isEmpty() || new File(entryDir).equals(gameDir.getAbsoluteFile());
     }
 
-    /** Extras a re-import must not lose: the launcher-shortcut id, favourite flag, last run and a picked cover. */
+    /**
+     * Extras a re-import must not lose: the launcher-shortcut id, favourite flag, last run, a picked cover, and the
+     * player's no to the RTP offer (an offer turned down twice is not made again).
+     */
     static final String[] KEPT_EXTRAS = {"uuid", "favorite", "lastRunAt", "customCoverArtPath",
-            AgvnHtmlGame.EXTRA_RUNNER};
+            AgvnHtmlGame.EXTRA_RUNNER, AgvnEasyRpgRtp.EXTRA_DECLINED};
 
     private static Map<String, String> keptExtras(Container container, File desktopFile) {
         Map<String, String> kept = new java.util.HashMap<>();

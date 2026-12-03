@@ -9,7 +9,6 @@ import com.winlator.cmod.R;
 import com.winlator.cmod.SettingsFragment;
 import com.winlator.cmod.container.Shortcut;
 
-import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -24,78 +23,31 @@ import java.util.Set;
  * The RTP of RPG Maker 2000 or 2003 for a game on EasyRPG Player ({@link AgvnEasyRpgGame}). Whether a game wants it
  * is read from the game itself, as RPG_RT.exe decides it on Windows: a game that is not a "full package"
  * (FullPackageFlag=1 in RPG_RT.ini) asks for the RTP, and its database says which of the two. When the phone has
- * none and the game's own folders do not hold the RTP's files either, the library offers, before the game starts,
- * to download it from its maker's site ({@link AgvnRtpDialog}: license first, then the download). EasyRPG Player
- * runs a game without its RTP, with pictures or music missing. Said no to, the offer comes back once, when the
- * game's own log of a later run names files it could not find; said no to again, never.
+ * none, the library offers, before the game starts, to download it from its maker's site ({@link AgvnRtpDialog}:
+ * license first, then the download). EasyRPG Player runs a game without its RTP, with pictures or music missing.
+ * <p>A game that has run on EasyRPG Player before is offered it only when the log of its last run names a file the
+ * RTP has: a game that brings what it uses is never asked. A game that has not run yet is asked unless its own
+ * folders hold most of the RTP's files. Turned down, or the download did not bring the RTP: the offer comes back
+ * once, when the last run missed such a file; after that, never.
  */
 final class AgvnEasyRpgRtp {
     private static final String TAG = "AGVN";
-    /** Shortcut extra: "1" the player chose to play this game without the RTP, "2" chose so twice. */
+    /** Shortcut extra: "1" the offer was turned down or did not bring the RTP once, "2" twice. */
     static final String EXTRA_DECLINED = "agvnEasyRpgNoRtp";
-    /** What EasyRPG Player writes to its log for each file it looks for and does not find. */
+    /**
+     * EasyRPG Player's log line for a file it finds neither in the game nor in an RTP (filefinder.cpp). Every run
+     * writes one for "Font/Font", which no RTP has: the line alone says nothing of the RTP.
+     */
     static final String NOT_FOUND = "Cannot find: ";
+    /** What follows in its warning for a file of the RTP's own list, when the phone has no RTP (filefinder_rtp.cpp). */
+    static final String RTP_MISSED = ". Install RTP ";
     static final String INI = "RPG_RT.ini";
     /** A game folder that holds this share of the RTP's files brings its own RTP, whatever its ini says. */
     static final int OWN_PERCENT = 80;
-    private static final int SYSTEM = 0x16, LDB_ID = 0x0A, SYSTEM_LIMIT = 1 << 20;
+    /** As much of a log as is read. */
+    static final int LOG_LIMIT = 2 << 20;
 
     private AgvnEasyRpgRtp() {}
-
-    /** Pure: 2000 or 2003, the RPG Maker of the game's database (RPG_RT.ldb); 0 when it cannot be read. */
-    static int maker(File gameDir) {
-        File ldb = AgvnRgssGame.child(gameDir, AgvnEasyRpgGame.DATABASE);
-        if (ldb == null) return 0;
-        try (DataInputStream in = new DataInputStream(new BufferedInputStream(new FileInputStream(ldb), 1 << 16))) {
-            byte[] name = new byte[(int) Math.min(64, ber(in))];
-            in.readFully(name);
-            if (!"LcfDataBase".equals(new String(name, StandardCharsets.US_ASCII))) return 0;
-            for (long id = ber(in); id != 0; id = ber(in)) { // chunks: a number, a length, the content
-                long length = ber(in);
-                if (id != SYSTEM) {
-                    for (long left = length; left > 0; ) {
-                        long n = in.skip(left);
-                        if (n <= 0) return 0;
-                        left -= n;
-                    }
-                    continue;
-                }
-                if (length > SYSTEM_LIMIT) return 0;
-                byte[] system = new byte[(int) length];
-                in.readFully(system);
-                return system(system);
-            }
-            return 2000;
-        } catch (IOException | RuntimeException e) {
-            return 0;
-        }
-    }
-
-    /** The database's "system" part: RPG Maker 2003 writes 2003 into one of its fields, RPG Maker 2000 has none. */
-    private static int system(byte[] system) {
-        DataInputStream fields = new DataInputStream(new java.io.ByteArrayInputStream(system));
-        try {
-            for (long field = ber(fields); field != 0; field = ber(fields)) {
-                long size = ber(fields);
-                if (field == LDB_ID) return ber(fields) == 2003 ? 2003 : 2000;
-                if (fields.skip(size) != size) break;
-            }
-        } catch (IOException end) {
-            return 2000; // the part ends without its closing zero
-        }
-        return 2000;
-    }
-
-    /** A number as RPG Maker 2000 writes them: seven bits a byte, the top bit set on all but the last. */
-    private static long ber(DataInputStream in) throws IOException {
-        long value = 0;
-        for (int i = 0; i < 9; i++) {
-            int b = in.readUnsignedByte();
-            value = value << 7 | (b & 0x7f);
-            if ((b & 0x80) == 0) return value;
-        }
-        throw new IOException("not a number");
-    }
 
     /** Pure: true when the game is not a "full package": on Windows, RPG_RT.exe would ask for the RTP. */
     static boolean asksForRtp(File gameDir) {
@@ -139,25 +91,44 @@ final class AgvnEasyRpgRtp {
     /** Pure: "2000" or "2003", the RTP the game asks for and {@code rtpRoot} (AGVN-Player/RTP) lacks; else null. */
     static String wanted(File gameDir, File rtpRoot) {
         if (gameDir == null || !asksForRtp(gameDir)) return null;
-        int maker = maker(gameDir);
+        int maker = AgvnEasyRpgDatabase.maker(gameDir);
         if (maker == 0) return null;
         String[] there = new File(rtpRoot, String.valueOf(maker)).list();
         return there == null || there.length == 0 ? String.valueOf(maker) : null;
     }
 
-    /** Pure: true when the game's log of its last run on EasyRPG Player names a file it could not find. */
-    static boolean missedFiles(File log) {
-        if (log == null || !log.isFile() || log.length() > (8 << 20)) return false;
-        try {
-            return new String(Files.readAllBytes(log.toPath()), StandardCharsets.ISO_8859_1).contains(NOT_FOUND);
+    /** Pure: true when {@code log}, of the game's last run on EasyRPG Player, names a file the RTP {@code r} has. */
+    static boolean missed(File log, AgvnRtpRecipe r) {
+        if (log == null || !log.isFile()) return false;
+        Set<String> rtp = new HashSet<>();
+        for (AgvnRtpRecipe.Item item : r.items) rtp.add(key(item.path));
+        byte[] head = new byte[(int) Math.min(log.length(), LOG_LIMIT)];
+        try (DataInputStream in = new DataInputStream(new FileInputStream(log))) {
+            in.readFully(head);
         } catch (IOException e) {
             return false;
         }
+        for (String line : new String(head, StandardCharsets.ISO_8859_1).split("\n")) {
+            int at = line.indexOf(NOT_FOUND);
+            if (at < 0) continue;
+            String what = line.substring(at + NOT_FOUND.length());
+            if (what.contains(RTP_MISSED)) return true; // EasyRPG Player's own word that it is a file of the RTP
+            // a sound or a tune gets no such warning: "Music/Field1", or "Music/Field1 [3x]" when asked for again
+            what = what.replaceFirst(" \\[\\d+x]\\s*$", "").trim().toLowerCase(Locale.ROOT);
+            if (rtp.contains(what)) return true;
+        }
+        return false;
     }
 
-    /** Pure: whether a game is offered its RTP, by what the player said before ({@code declined}) and its last run. */
-    static boolean asks(String declined, boolean missedFiles) {
-        return !"2".equals(declined) && (!"1".equals(declined) || missedFiles);
+    /**
+     * Pure: whether a game that asks for the RTP {@code r}, which the phone lacks, is offered it now. {@code log}
+     * is of its last run on EasyRPG Player; no such file means it has not run there yet.
+     */
+    static boolean offers(File gameDir, AgvnRtpRecipe r, String declined, File log) {
+        if ("2".equals(declined)) return false;
+        boolean ran = log != null && log.isFile();
+        if (ran || "1".equals(declined)) return missed(log, r); // only what the last run shows
+        return own(gameDir, r) < OWN_PERCENT;
     }
 
     /** Before a library start (PreLaunchCheck): the offer, for a game on EasyRPG Player that wants an RTP. */
@@ -168,27 +139,27 @@ final class AgvnEasyRpgRtp {
         String dir = ours ? s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR) : null;
         File gameDir = dir == null || dir.isEmpty() ? null : new File(dir);
         File root = new File(SettingsFragment.DEFAULT_WINLATOR_PATH, AgvnRgssConfig.RTP_FOLDER);
-        boolean asks = gameDir != null && asks(declined, missedFiles(AgvnEasyRpgFiles.playerLog(gameDir)));
-        String id = asks ? wanted(gameDir, root) : null;
+        String id = gameDir != null ? wanted(gameDir, root) : null;
         AgvnRtpRecipe r = id != null ? AgvnRtp.recipe(a, id) : null;
-        int own = r != null ? own(gameDir, r) : 0;
-        if (r == null || own >= OWN_PERCENT) {
+        if (r == null || !offers(gameDir, r, declined, AgvnEasyRpgFiles.playerLog(gameDir))) {
             next.run();
             return;
         }
-        Log.i(TAG, s.name + " asks for the RTP " + id + ", which the phone lacks (its own folders hold " + own + "%)");
+        Log.i(TAG, s.name + " asks for the RTP " + id + ", which the phone lacks");
+        // turned down, or the download did not bring the RTP (no network, no room, "Hủy"): the game starts, and the
+        // offer comes back once more at most
+        Runnable no = () -> {
+            s.putExtra(EXTRA_DECLINED, "1".equals(declined) ? "2" : "1");
+            s.saveData();
+            next.run();
+        };
         new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(a.getString(R.string.agvn_rtp_title, r.name))
                 .setMessage(a.getString(R.string.agvn_easyrpg_rtp_ask, r.name))
                 .setCancelable(false)
-                // done or given up (no network, "Hủy"): the game starts; the offer comes back while the RTP is missing
                 .setPositiveButton(AgvnRtpDialog.button(a, r),
-                        (d, w) -> AgvnRtpDialog.offer(a, r, new File(root, r.name), next, next))
-                .setNegativeButton(R.string.agvn_easyrpg_rtp_skip, (d, w) -> {
-                    s.putExtra(EXTRA_DECLINED, "1".equals(declined) ? "2" : "1");
-                    s.saveData();
-                    next.run();
-                })
+                        (d, w) -> AgvnRtpDialog.offer(a, r, new File(root, r.name), next, no))
+                .setNegativeButton(R.string.agvn_easyrpg_rtp_skip, (d, w) -> no.run())
                 .show();
     }
 }

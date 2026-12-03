@@ -1,6 +1,6 @@
 Source: the license page of the maker's installer rpg2003_rtp_installer.zip (https://assets.rpgmakerweb.com/)
 
-===============================================================================
+===============================================================================
                 RPG MAKER 2003 Runtime Package Ver. 1.00
                           End User License Agreement
 ===============================================================================

@@ -72,7 +72,9 @@ def main(argv):
     i = text.find("End User License Agreement")
     if i < 0:
         sys.exit("no license in the installer")
-    license_text = text[text.rfind("\0", 0, i) + 1:text.find("\0", i)].replace("\r\n", "\n").strip()
+    license_text = text[text.rfind("\0", 0, i) + 1:text.find("\0", i)].replace("\r\n", "\n")
+    # the installer's own mark before the text (what kind of text it is) is no part of the license
+    license_text = "".join(c for c in license_text if c >= " " or c in "\n\t").strip()
 
     ref = os.path.join(work, "ref")
     subprocess.check_call(["7z", "x", "-y", "-bso0", "-bsp0", "-o" + ref, setup])
@@ -97,7 +99,11 @@ def main(argv):
                 sys.exit("a block with other LZMA properties at %d" % pos)
         else:
             content = block
-        for path in names.pop(hashlib.sha256(content).digest(), []):
+        paths = names.pop(hashlib.sha256(content).digest(), [])
+        if len(paths) > 1:
+            # the app reads a block once, into one file (AgvnRtpBlocks, AgvnRtpRecipe refuses an offset twice)
+            sys.exit("one block is several files, which the app cannot unpack: %s" % paths)
+        for path in paths:
             items.append((pos, len(content), zlib.crc32(content), path))
         pos += 4 + stored
     if names:

@@ -79,8 +79,13 @@ final class AgvnRtpDialog {
         text.setText(a.getString(R.string.agvn_rtp_progress, size(a, r.size - toFetch), size(a, r.size)));
         layout.addView(bar);
         layout.addView(text);
-        AlertDialog box = b.setView(layout).setCancelable(false)
-                .setNegativeButton(R.string.agvn_cancel, (d, w) -> cancel.set(true)).show();
+        AlertDialog box = b.setView(layout).setCancelable(false).setNegativeButton(R.string.agvn_cancel, null).show();
+        // "Hủy" stops the download; the box stays until it has stopped (a read that hangs takes its time-out), so
+        // what comes next ("back": the game starts, or the error box returns) never arrives over another screen
+        box.getButton(AlertDialog.BUTTON_NEGATIVE).setOnClickListener(v -> {
+            cancel.set(true);
+            v.setEnabled(false);
+        });
         long[] shown = {0};
         new Thread(() -> {
             IOException failed = null;
@@ -100,6 +105,7 @@ final class AgvnRtpDialog {
                 } catch (RuntimeException e) {
                     // its screen is gone already
                 }
+                if (a.isFinishing() || a.isDestroyed()) return; // nothing to go back to
                 if (why == null) tell(a, a.getString(R.string.agvn_rtp_done, r.name), done);
                 else if (why instanceof AgvnPartFetch.Stopped) back.run();
                 else tell(a, said(a, why), back);

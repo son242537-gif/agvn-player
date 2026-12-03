@@ -79,16 +79,27 @@ gắn nút. App mời ngay trước khi mở game từ thư viện, khi cả b�
    quyết định có đòi RTP hay không. Game không có `RPG_RT.ini` thì không mời;
 3. máy chưa có RTP đó. RTP nào (2000 hay 2003) thì đọc từ cơ sở dữ liệu của game (`RPG_RT.ldb`: RPG Maker 2003 ghi
    số 2003 vào một ô, RPG Maker 2000 không ghi);
-4. thư mục game không tự mang gần đủ tệp của RTP (dưới 80% số tệp của RTP có mặt trong game).
+4. có dấu hiệu game thiếu tệp của RTP:
+   - **game đã chạy bằng EasyRPG rồi:** nhật ký của lần chơi trước (`easyrpg-player.log`) nêu một tệp mà RTP có. Đó
+     là dòng cảnh báo của chính EasyRPG (`Cannot find: … Install RTP …`), hoặc một tệp nhạc, tiếng động có tên trong
+     danh sách tệp của RTP. Game chạy đủ hình đủ nhạc thì **không bao giờ bị hỏi**;
+   - **game chưa chạy lần nào:** thư mục game không tự mang gần đủ tệp của RTP (dưới 80% số tệp của RTP có mặt).
 
 Hộp mời có hai nút: "Tải RTP (…)" và "Chơi không cần RTP". Bấm tải thì đi tiếp như ba gói kia: giấy phép của hãng,
 "Đồng ý và tải", tiến độ, rồi game mở.
 
-- "Chơi không cần RTP": game mở ngay, và app không hỏi lại game đó. Ngoại lệ một lần: nếu lượt chơi sau đó nhật ký
-  của chính EasyRPG ghi có tệp tìm không thấy (`Cannot find: …`), app mời lại đúng một lần nữa. Từ chối lần hai thì
-  thôi hẳn.
-- "Hủy" ở hộp giấy phép, hoặc tải hỏng: game vẫn mở; lần mở sau app mời lại, vì người chơi chưa nói không.
+- "Chơi không cần RTP", "Hủy" ở hộp giấy phép hay hộp tiến độ, hoặc tải hỏng (mất mạng, hết chỗ, hãng đổi tệp): game
+  vẫn mở. App chỉ mời lại **một lần nữa**, và chỉ khi lần chơi sau đó thật sự thiếu tệp của RTP. Lần hai cũng không
+  thành thì thôi hẳn với game đó (luật "lời mời không giúp được thì không mời lại"). Thêm lại game ("Cập nhật") vẫn
+  giữ điều này.
+- Bấm "Hủy" lúc đang tải: hộp tiến độ ở lại (nút mờ đi) tới khi việc tải dừng hẳn, rồi game mới mở. Mạng treo thì có
+  thể mất tới 30 giây.
 - Game 2000/2003 đang chạy bằng Windows: không mời (RTP tải về nằm ở nơi Wine không tìm).
+- `AGVN-Player/RTP` có tệp `.nomedia`, để hình và nhạc của RTP không hiện trong ứng dụng ảnh và nhạc của máy.
+
+Bản đầu (nhánh `agvn/p103-rtp-2000`) hỏi cả game đang chạy tốt, và lời mời đã từ chối luôn hiện lại vì EasyRPG ghi
+`Cannot find: Font/Font` ở mọi lần chạy. Lượt soát mã ngày 03/12/2026 tìm ra; sửa trên nhánh `agvn/p106-rtp-2000-soat`
+trước khi có bản nào phát hành.
 
 **Cách giải nén.** Hai tệp này là bộ cài NSIS, khác ba gói kia (Inno Setup). Trong bộ cài NSIS loại này, mỗi tệp là
 một khối riêng: 4 byte độ dài (bit cao nhất: có nén LZMA), rồi dữ liệu. Công thức (`assets/agvn/rtp/2000.txt`,
@@ -117,13 +128,21 @@ hai. SHA-256 ở `scripts/agvn/pins.txt` (`rtp_2000_sha256`, `rtp_2003_sha256`).
 **Thử máy.** Cần một game RPG Maker 2000 hoặc 2003 không kèm RTP (mở bằng EasyRPG thấy thiếu hình nhân vật hoặc không
 có nhạc), và máy chưa có `AGVN-Player/RTP/2000` (hay `2003`).
 
-1. Mở game từ thư viện: hộp "RTP 2000 của RPG Maker" hiện, hai nút. Bấm "Tải RTP": thấy giấy phép, "Đồng ý và tải",
-   tiến độ, "Đã cài RTP 2000", OK: game mở, có đủ hình và nhạc.
+1. Game **mới thêm**, chưa mở lần nào: mở từ thư viện, hộp "RTP 2000 của RPG Maker" hiện, hai nút. Bấm "Tải RTP":
+   thấy giấy phép (chữ đầu tiên không có ô vuông lạ), "Đồng ý và tải", tiến độ, "Đã cài RTP 2000", OK: game mở, có
+   đủ hình và nhạc.
 2. Mở game thứ hai cùng loại: vào thẳng, không hỏi.
-3. Game khác, bấm "Chơi không cần RTP": game mở. Mở lại: không hỏi nữa (trừ một lần nếu game thật sự thiếu tệp).
-4. Game 2000/2003 có kèm đủ tệp (bản "full"): mở như cũ, không thấy hộp nào.
+3. Xoá `AGVN-Player/RTP/2000`. Game đã chơi ở bản 0.1.118 mà **thiếu hình hoặc nhạc**: mở lại, hộp mời hiện. Bấm
+   "Chơi không cần RTP": game mở. Mở lần nữa: hộp hiện thêm đúng một lần (game vẫn thiếu tệp). Từ chối tiếp: không
+   bao giờ hỏi lại.
+4. Game đã chơi ở bản 0.1.118 mà **đủ hình đủ nhạc** (tự mang tệp), kể cả khi `RPG_RT.ini` không ghi
+   `FullPackageFlag=1`: mở như cũ, không thấy hộp nào.
 5. Game XP, VX, VX Ace, và game chạy bằng Windows: không thấy gì mới.
-6. `AGVN-Player/RTP/2000` có các thư mục `CharSet`, `Music`, `System`…; không còn thư mục `.part`.
+6. `AGVN-Player/RTP/2000` có các thư mục `CharSet`, `Music`, `System`…; không còn thư mục `.part`. `AGVN-Player/RTP`
+   có tệp `.nomedia`; ứng dụng ảnh của máy không hiện hình của RTP.
+7. Tắt mạng, bấm "Tải RTP" → "Đồng ý và tải": báo không có mạng, OK, game mở. Bật mạng, mở lại game: hộp mời hiện
+   (game thiếu tệp), tải được.
+8. Đang tải thì bấm "Hủy": nút mờ đi, hộp đóng trong vài giây, game mở; không có gì tự bật lên sau đó.
 
 ## Giấy phép
 
@@ -179,6 +198,6 @@ Cần một game XP, một game VX hoặc VX Ace không kèm RTP (thư mục gam
 - Test: `AgvnRtpUnpackTest` (bộ cài tự làm trong test, và bộ cài thật khi có), `AgvnRtpTest` (tải từ máy chủ giả: đứt
   mạng, tệp sai, từ chối, hủy, giải nén hỏng thì giữ bộ cài).
 - `scripts/agvn/rtp/make-recipe.py`: công cụ làm công thức.
-- RPG Maker 2000/2003: `AgvnRtpBlocks` (đọc bộ cài NSIS theo khối), `AgvnEasyRpgRtp` (game nào cần RTP nào, hộp mời;
-  nối vào `PreLaunchCheck.run`), `scripts/agvn/rtp/make-nsis-recipe.py`; test `AgvnRtpBlocksTest`,
+- RPG Maker 2000/2003: `AgvnRtpBlocks` (đọc bộ cài NSIS theo khối), `AgvnEasyRpgRtp` (game nào cần RTP nào, khi nào
+  mời, hộp mời; nối vào `PreLaunchCheck.run`), `AgvnEasyRpgDatabase` (game làm bằng RPG Maker 2000 hay 2003), `scripts/agvn/rtp/make-nsis-recipe.py`; test `AgvnRtpBlocksTest`,
   `AgvnEasyRpgRtpTest`.
