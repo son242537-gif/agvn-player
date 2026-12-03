@@ -38,7 +38,7 @@ phải tệp này.
   đó về bằng tên (`git fetch origin claude/determined-heisenberg-b3f8co`). Nếu buộc phải dùng nhánh khác thì báo anh,
   vì PC của anh phải đổi nhánh theo.
 - Mỗi việc lớn làm trên nhánh riêng `agvn/pNN-<tên>` rồi gộp vào nhánh phát hành bằng `--no-ff`. Nhánh kế tiếp là
-  `agvn/p106-…`.
+  `agvn/p107-…`.
 - Lệnh anh chạy để đăng bản cho mọi máy (thêm `-BanThu` ở cuối là đăng bản thử). Script dừng và nhắc nếu
   `thanh-phan-1` chưa có tệp Proton 11:
 
@@ -54,7 +54,7 @@ Ba mục, chưa mục nào chạy trên máy thật:
 
 | Mục | Nhánh | Tài liệu và các bước thử máy |
 |---|---|---|
-| RTP của RPG Maker 2000 và 2003 cho game chạy bằng EasyRPG: app mời tải từ trang của hãng trước khi mở game | `agvn/p103-rtp-2000` | `tai-rtp-rpg-maker.md`, mục RTP 2000/2003 |
+| RTP của RPG Maker 2000 và 2003 cho game chạy bằng EasyRPG: app mời tải từ trang của hãng trước khi mở game | `agvn/p103-rtp-2000`, sửa sau lượt soát ở `agvn/p106-rtp-2000-soat` | `tai-rtp-rpg-maker.md`, mục RTP 2000/2003 |
 | C2: bấm "Kiểm tra cập nhật" thì nhận danh sách cấu hình game mới từ bản phát hành `ho-so-game` | `agvn/p104-profile-list` | `ho-so-game-qua-releases.md` |
 | B5: menu của engine KiriKiri bằng tiếng Việt (theo ngôn ngữ chọn trong app) | `agvn/p105-kirikiri-tieng-viet` | `kirikiri.md`, bước thử 10 |
 
@@ -155,7 +155,7 @@ Môi trường "AGVN" của tài khoản cũ không đi theo. Tài khoản mới
 
 ```bash
 export ANDROID_HOME=/opt/android-sdk
-./gradlew testReleaseUnitTest --no-daemon          # 869 bài, 13 bài tự bỏ qua, khoảng 10 phút
+./gradlew testReleaseUnitTest --no-daemon          # 912 bài, 14 bài tự bỏ qua; lần đầu của phiên mất khoảng 10 phút
 (cd tools/agvn/tests && for t in test_*.py; do python3 $t; done)
 for t in scripts/agvn/mkxp-z/test-agvn-*.rb; do ruby $t; done
 node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js mất khoảng 60 giây
@@ -167,6 +167,10 @@ node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js m
 
 ## Những điều đã vấp, đừng vấp lại
 
+- **Lời mời trước khi mở game phải dựa trên dấu hiệu thật.** Bản đầu của lời mời RTP 2000/2003 hỏi cả game đang
+  chạy tốt, và hỏi lại mãi vì EasyRPG ghi `Cannot find: Font/Font` ở mọi lần chạy. Một lượt soát mã độc lập (một
+  agent khác đọc diff, không được cho biết kết luận của mình) tìm ra trước khi phát hành. Việc lớn chưa thử máy thì
+  nên cho soát như vậy trước khi "up".
 - **Windows:** kiểm thử chạy trên PC của anh. Bài nào sửa tệp registry hoặc đổi tên đè lên tệp đang có phải bọc
   `Assume.assumeTrue("rename-over needs a POSIX file system", File.separatorChar == '/')`. Bản 0.1.116 từng hỏng bước
   dựng vì thiếu dòng này.
