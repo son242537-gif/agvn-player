@@ -449,7 +449,7 @@
     <string name="agvn_part_download">ดาวน์โหลด</string>
     <string name="agvn_part_progress">ดาวน์โหลดแล้ว %1$s จาก %2$s</string>
     <string name="agvn_part_checking">กำลังตรวจสอบไฟล์ที่ดาวน์โหลด…</string>
-    <string name="agvn_part_no_space">พื้นที่ไม่พอสำหรับดาวน์โหลด %1$s: ต้องใช้ %2$s เหลือว่าง %3$s</string>
+    <string name="agvn_part_no_space">พื้นที่ไม่พอสำหรับดาวน์โหลดและติดตั้ง %1$s: ต้องใช้ %2$s เหลือว่าง %3$s</string>
     <string name="agvn_part_network">ยังดาวน์โหลด %1$s ไม่ได้: ไม่มีเครือข่าย หรือเชื่อมต่อ GitHub ไม่ได้ ส่วนที่ดาวน์โหลดแล้วถูกเก็บไว้ ครั้งหน้าแอปจะดาวน์โหลดต่อ</string>
     <string name="agvn_part_server">ยังดาวน์โหลด %1$s ไม่ได้: GitHub ตอบกลับด้วยข้อผิดพลาด %2$d</string>
     <string name="agvn_part_damaged">ไฟล์ %1$s ที่ดาวน์โหลดไม่ตรงกับต้นฉบับ แอปจึงลบทิ้ง ลองอีกครั้ง</string>

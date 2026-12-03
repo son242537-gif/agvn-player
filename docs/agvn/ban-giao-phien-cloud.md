@@ -28,7 +28,7 @@ phải tệp này.
 | Nhánh phát hành (PC của anh đang theo nhánh này) | `claude/determined-heisenberg-b3f8co` |
 | Bản đã phát hành cho mọi máy | 0.1.118 (code 132), tag `v0.1.118`, anh đăng ngày 03/12/2026 |
 | Bản thử đang trên GitHub | 0.1.118 mã 131 (tag `ban-thu`), cùng nội dung với bản 132 |
-| Bản thử đã chuẩn bị, **anh chưa đăng** | 0.1.119 (code 133) trên nhánh phát hành: RTP 2000/2003, C2, menu KiriKiri tiếng Việt |
+| Bản thử đã chuẩn bị, **anh chưa đăng** | 0.1.119 (code 133) trên nhánh phát hành: RTP 2000/2003, C2, menu KiriKiri tiếng Việt, C1 bật |
 | Bản phát hành `thanh-phan-1` | đã có đủ ba tệp: Proton 11.0-3, Proton 10.0-4, Wine Mono 9.3.1 |
 | Bản phát hành `ho-so-game` (danh sách cấu hình game, C2) | chưa có; anh tạo khi muốn đưa danh sách mới tới người chơi |
 | Bản dự phòng để quay về | `agvn/backup-0.1.115` |
@@ -38,7 +38,7 @@ phải tệp này.
   đó về bằng tên (`git fetch origin claude/determined-heisenberg-b3f8co`). Nếu buộc phải dùng nhánh khác thì báo anh,
   vì PC của anh phải đổi nhánh theo.
 - Mỗi việc lớn làm trên nhánh riêng `agvn/pNN-<tên>` rồi gộp vào nhánh phát hành bằng `--no-ff`. Nhánh kế tiếp là
-  `agvn/p107-…`.
+  `agvn/p108-…`.
 - Lệnh anh chạy để đăng bản cho mọi máy (thêm `-BanThu` ở cuối là đăng bản thử). Script dừng và nhắc nếu
   `thanh-phan-1` chưa có tệp Proton 11:
 
@@ -50,13 +50,14 @@ phải tệp này.
 
 ## Trong bản 0.1.119 (mã 133, bản thử) có gì
 
-Ba mục, chưa mục nào chạy trên máy thật:
+Bốn mục, chưa mục nào chạy trên máy thật:
 
 | Mục | Nhánh | Tài liệu và các bước thử máy |
 |---|---|---|
 | RTP của RPG Maker 2000 và 2003 cho game chạy bằng EasyRPG: app mời tải từ trang của hãng trước khi mở game | `agvn/p103-rtp-2000`, sửa sau lượt soát ở `agvn/p106-rtp-2000-soat` | `tai-rtp-rpg-maker.md`, mục RTP 2000/2003 |
 | C2: bấm "Kiểm tra cập nhật" thì nhận danh sách cấu hình game mới từ bản phát hành `ho-so-game` | `agvn/p104-profile-list` | `ho-so-game-qua-releases.md` |
 | B5: menu của engine KiriKiri bằng tiếng Việt (theo ngôn ngữ chọn trong app) | `agvn/p105-kirikiri-tieng-viet` | `kirikiri.md`, bước thử 10 |
+| C1: Proton 10 và Wine Mono không còn trong APK, app tải khi game cần (**bật** từ bản này) | `agvn/p96-thanh-phan-tai-khi-can`, bật ở `agvn/p107-c1-bat-c5-giay-phep` | `thanh-phan-tai-khi-can.md`, mục "Thử máy" |
 
 ## Trong bản 0.1.118 (mã 131 bản thử, mã 132 cho mọi máy) có gì
 
@@ -69,7 +70,7 @@ khác chỉ chạy khi một lỗi hiện ra hoặc khi người chơi tự ch�
 | C4: tải RTP của RPG Maker XP, VX, VX Ace từ trang của hãng | `agvn/p98-rtp` | `tai-rtp-rpg-maker.md` |
 | B4: RPG Maker 2000/2003 bằng EasyRPG Player (`libeasyrpg.so`) | `agvn/p99-easyrpg` | `engine-rieng.md`, "Đợt 5" |
 | B1: Ren'Py 6/7 bằng Ren'Py 7.8.7 | `agvn/p97-renpy7` | `engine-rieng.md`, "Đợt 2" |
-| C1: tải Proton 10 và Wine Mono khi cần, **đang tắt** | `agvn/p96-thanh-phan-tai-khi-can` | `thanh-phan-tai-khi-can.md` |
+| C1: tải Proton 10 và Wine Mono khi cần, **tắt trong bản 0.1.118**, bật từ 0.1.119 | `agvn/p96-thanh-phan-tai-khi-can` | `thanh-phan-tai-khi-can.md` |
 | B3: Ruby đời cũ (1.8.7, 1.9.3) cho game RPG Maker dừng vì lỗi script | `agvn/p100-mkxpz-ruby-cu` | `engine-rieng.md`, "Đợt 6" |
 | B7: Proton 11, bản Wine thứ ba, luôn tải khi cần (không nằm trong APK) | `agvn/p101-proton-11` | `proton-11.md` |
 | B5: engine KiriKiri riêng, bản đầu, người chơi tự chọn trong "Cách chạy" | `agvn/p102-kirikiri` | `kirikiri.md` |
@@ -81,7 +82,7 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 1. Cho em biết sáu mục C4, B4, B1, B3, B7, B5 của bản 0.1.118 (anh đã đăng cho mọi máy ngày 03/12/2026) chạy thế
    nào trên máy. APK nặng hơn bản 0.1.117 khoảng 28 MB: 13 MB vì hai thư viện của B3, 15 MB vì engine KiriKiri của
    B5; nếu anh muốn nhẹ lại, các thư viện đó chuyển được sang "tải khi cần" (C1). Proton 11 không làm APK nặng thêm.
-   Rồi đăng bản thử 0.1.119 (mã 133) và thử ba mục của nó.
+   Rồi đăng bản thử 0.1.119 (mã 133) và thử bốn mục của nó.
 2. Giấy phép RTP (`LICENSES.md`, mục "Gói RTP"): app lấy tệp ra khỏi bộ cài của hãng mà không chạy bộ cài. Em đọc đó
    là giải nén, không phải dịch ngược; anh chưa nói đồng ý hay không.
 3. Bộ dọn rác của Ruby và thanh ghi trên Android (`scripts/agvn/mkxp-z/old-ruby/README.md`, mục "Bộ dọn rác"). Đã đo
@@ -91,16 +92,18 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 4. B5 và B7: anh đã quyết ngày 02/12/2026 ("thêm proton 11", "Bản Yuri nguyên vẹn"). B7 đã có mã. B5: bản đầu đã
    có mã; trong mã bản Yuri có phần gửi tệp báo lỗi ra máy chủ ngoài và một đường dẫn web, em đã cắt theo luật cứng 3
    và báo anh trong `kirikiri.md`. Anh cho biết: engine nằm trong APK (nặng thêm khoảng 15 MB) hay "tải khi cần".
-5. C1: ba tệp đã có trên `thanh-phan-1` (kiểm ngày 03/12/2026). Công tắc `AGVN_OPTIONAL_PARTS=download` vẫn tắt:
-   chỉ bật khi anh nói, và bật cho một bản thử trước (APK nhẹ đi 151 MB).
+5. C1: **đã bật** theo lời anh ngày 03/12/2026 (`AGVN_OPTIONAL_PARTS=download` từ bản thử 0.1.119, APK nhẹ đi
+   151 MB). Ba tệp có trên `thanh-phan-1` (kiểm cùng ngày). Chờ anh thử theo `thanh-phan-tai-khi-can.md`, mục "Thử
+   máy". Bản cho mọi máy chỉ ra sau khi bản thử này ổn; cần quay lại thì đổi công tắc về `bundled`.
 6. Việc cũ hơn còn treo:
    - UploadTool ở `C:\Users\Admin\Desktop\UploadTool`: phiên cloud không với tới PC. Anh nén lại, bỏ khoá và mật khẩu,
      đưa đường dẫn tải.
    - Game mẫu cho B2, B6, B9; game KiriKiri hoặc Wolf lỗi phim hay mất nhạc (thử B7); vài game KiriKiri (thử B5).
    - Nhật ký và `Game.ini` của game Wolf bị lag.
    - Dựng trạm nhận nhật ký theo `tools/agvn/nhat-ky-worker/README.md`.
-   - C5 (Live2D): trang giấy phép ở `www.live2d.com` không mở được từ phiên cloud. Anh xin thêm máy chủ đó vào môi
-     trường, hoặc tải bộ Cubism SDK for Native cùng văn bản giấy phép rồi gửi đường dẫn.
+   - C5 (Live2D): đã đọc giấy phép ngày 03/12/2026, **chưa dùng được** (`LICENSES.md`, mục "Live2D Cubism Core").
+     App kiểu AGVN Player là "Expandable Application": phải được Live2D duyệt trước, không lợi nhuận cũng không được
+     miễn. Làm tiếp chỉ khi anh nộp đơn cho Live2D và được duyệt.
    - B6 (TRGSSX, tktk_bitmap…): cần một game dùng các DLL đó, để đọc đúng các lời gọi trong script của game. Ngày
      03/12/2026 em tìm mã script công khai trên mạng mà không ra.
 
@@ -122,7 +125,7 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
    sách mới có 2 game; thêm game vào danh sách thì nhớ tăng `catalogVersion` (công cụ
    `tools/agvn/them-vao-kho-cau-hinh.py` tự tăng).
 7. **Các mục còn lại đều chờ anh Sơn** (mục "Đang chờ anh Sơn"): A1, A3, A5 cần kết quả hoặc nhật ký từ máy thật; B2,
-   B6, B9 cần game mẫu; B8 chờ B4 chạy được trên máy; C1 chờ anh nói bật; C5 chờ giấy phép Live2D.
+   B6, B9 cần game mẫu; B8 chờ B4 chạy được trên máy; C1 chờ kết quả thử máy; C5 chờ Live2D duyệt (nếu anh nộp đơn).
 
 ## Môi trường của tài khoản mới
 

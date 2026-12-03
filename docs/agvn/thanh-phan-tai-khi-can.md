@@ -1,7 +1,9 @@
 # Thành phần tải khi cần: Proton 10 và Wine Mono (C1)
 
-Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục C1). Chưa thử trên máy thật. **Đang tắt:**
-bản dựng mặc định vẫn gói sẵn hai thành phần như trước.
+Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục C1). Chưa thử trên máy thật. **Đang bật từ
+bản 0.1.119** (anh Sơn nói "bật c1" ngày 03/12/2026): bản thử mã 133 là bản đầu tiên không gói sẵn hai thành phần.
+Ổn trên bản thử thì bản cho mọi máy kế tiếp giữ nguyên; có vấn đề thì đổi `AGVN_OPTIONAL_PARTS` về `bundled` là quay
+lại như cũ.
 
 ## Vì sao
 
@@ -18,20 +20,34 @@ Bỏ hai tệp này khỏi APK thì APK và mỗi lần cập nhật nhẹ đi 1
 ## Cách chạy
 
 - **Công tắc:** `AGVN_OPTIONAL_PARTS` trong `gradle.properties`.
-  - `bundled` (mặc định): APK gói sẵn hai tệp. App không hỏi, không tải gì. Chạy y như trước.
-  - `download`: bản dựng vẫn tải và kiểm hai tệp theo `pins.txt`, nhưng không đưa vào APK.
+  - `bundled`: APK gói sẵn hai tệp. App không hỏi, không tải gì. Chạy y như các bản tới 0.1.118.
+  - `download` (đang dùng từ 0.1.119): bản dựng vẫn tải và kiểm hai tệp theo `pins.txt`, nhưng không đưa vào APK.
+    Script phát hành dừng nếu `thanh-phan-1` thiếu một trong hai tệp.
 - **Khi APK không có thành phần mà game cần** (`AgvnParts`, `AgvnPartDialog`, `AgvnPartFetch`):
-  1. App hỏi: tên thành phần, dung lượng, và báo nếu máy đang dùng dữ liệu di động. Nút "Tải" và "Để sau".
-  2. Bấm "Tải": hộp tiến độ có nút "Hủy". Đứt mạng thì app tự thử lại 5 lần, lần sau tải tiếp phần còn thiếu.
-  3. Tải xong app so dung lượng và SHA-256 với số ghi sẵn trong app (cùng số với `scripts/agvn/pins.txt`). Sai thì xóa.
-  4. App giải nén như trước, rồi xóa tệp đã tải để trả chỗ.
+  1. App kiểm chỗ trống **trước khi hỏi**: đủ cho tệp tải về và cho cả việc giải nén (Proton 10 khoảng 1 GB, Wine
+     Mono khoảng 330 MB). Thiếu thì báo ngay, không tải gì.
+  2. App hỏi: tên thành phần, dung lượng, và báo nếu máy đang dùng dữ liệu di động. Nút "Tải" và "Để sau".
+  3. Bấm "Tải": hộp tiến độ có nút "Hủy". Đứt mạng thì app tự thử lại 5 lần, lần sau tải tiếp phần còn thiếu.
+  4. Tải xong app so dung lượng và SHA-256 với số ghi sẵn trong app (cùng số với `scripts/agvn/pins.txt`). Sai thì xóa.
+     Tệp trên GitHub có dung lượng khác số ghi sẵn thì app từ chối ngay từ đầu, không tải.
+  5. App giải nén như trước. Tệp Proton 10 (và Proton 11) tải về được xóa sau khi giải nén. Tệp Wine Mono (42 MB) được
+     **giữ lại**: Wine Mono phải giải nén riêng cho từng bản Wine, và lại lần nữa mỗi khi app cài lại hệ tệp gốc; giữ
+     tệp thì những lần đó không phải hỏi và tải lại.
 - **Chỉ tải từ GitHub Releases của kho này**, ở bản phát hành có tag `thanh-phan-1` (`AgvnParts.TAG`). App chỉ gửi tên
-  "AGVN-Player", không gửi gì về máy.
-- **Máy đã cài Proton 10 hoặc Wine Mono từ trước** thì giữ nguyên, không bị hỏi gì.
-- **"Để sau" hoặc tải hỏng:**
-  - Proton 10: game chạy tiếp trên Proton 9 như đang chạy. Game đã chọn "Wine mới" trong "Tự sửa lỗi" sẽ được hỏi lại
-    ở lần mở sau.
-  - Wine Mono: game vẫn mở, và báo thiếu .NET như khi chưa cài. Lần mở sau app hỏi lại.
+  "AGVN-Player", không gửi đi thông tin gì của máy.
+- **Máy đã cài Proton 10 hoặc Wine Mono từ trước** thì giữ nguyên, không bị hỏi gì. Ngoại lệ: máy có Wine Mono từ bản
+  gói sẵn mà app phải cài lại hệ tệp gốc thì game .NET hỏi tải một lần (bản gói sẵn không để lại tệp nào để giữ).
+- **"Để sau", "Hủy" hoặc tải hỏng:** lý do được báo trong một hộp có nút OK; game chỉ mở sau khi người chơi bấm OK.
+  - Proton 10 (và Proton 11): game chạy tiếp trên bản Wine đang dùng. **App không hỏi lại ở mỗi lần mở.** Cách sửa
+    "Chạy bằng Wine mới" coi như chưa thử (nó chưa chạy lần nào), nên "Tự sửa lỗi" sẽ mời lại khi lỗi còn; người chơi
+    bấm lại thì app hỏi tải lại.
+  - Wine Mono: game vẫn mở, và báo thiếu .NET như khi chưa cài. Lần mở sau app hỏi lại, vì game .NET không chạy được
+    khi thiếu nó.
+- **Tệp tải dở** không ai tải tiếp trong 7 ngày thì app xóa lúc khởi động, trả chỗ cho máy.
+
+Tám điểm trên do một lượt soát mã độc lập ngày 03/12/2026 tìm ra trước khi bật công tắc (bản đầu tải xong mới báo
+hết chỗ, hỏi tải lại mãi sau "Để sau", và tải lặp vô hạn khi tệp trên GitHub sai dung lượng); đã sửa trên nhánh
+`agvn/p107-c1-bat-c5-giay-phep`.
 
 ## Việc anh Sơn cần làm trước khi bật
 
@@ -69,7 +85,13 @@ lượng và SHA-256. Test `thePartsAreTheOnesTheBuildPins` so các số đó v�
    tải tiếp phần đã có.
 6. Bấm "Để sau" ở game .NET: game mở và báo thiếu .NET như cũ. Bấm "Hủy" giữa chừng: như "Để sau".
 7. Máy đã có Proton 10 và Wine Mono từ bản trước, cập nhật lên bản này: các game đó mở như cũ, không bị hỏi.
-8. Sau khi cài xong một thành phần: thư mục `files/agvn-parts` của app không còn tệp lớn.
+8. Sau khi cài xong Proton 10: thư mục `files/agvn-parts` của app không còn tệp của nó. Sau khi cài Wine Mono: còn
+   đúng một tệp `wine-mono-9.3.1-x86.tar.xz` (42 MB), cố ý giữ.
+9. Máy còn trống dưới 1 GB, game cần Proton 10: app báo thiếu chỗ **ngay**, không tải gì.
+10. Game được mời "Chạy bằng Wine mới" trong "Tự sửa lỗi", bấm, rồi bấm "Để sau" ở hộp tải: game mở trên bản Wine cũ,
+    không có câu hỏi "lỗi còn không" về Wine mới. Mở lại game: **không** bị hỏi tải nữa. Vào "Tự sửa lỗi" với cùng lỗi:
+    "Chạy bằng Wine mới" vẫn còn trong danh sách.
+11. Tắt mạng, bấm "Tải": hộp báo không có mạng hiện và **ở lại** tới khi bấm OK, rồi game mới mở.
 
 ## Mã
 

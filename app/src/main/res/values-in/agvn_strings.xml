@@ -449,7 +449,7 @@
     <string name="agvn_part_download">Unduh</string>
     <string name="agvn_part_progress">%1$s dari %2$s terunduh</string>
     <string name="agvn_part_checking">Memeriksa file yang diunduh…</string>
-    <string name="agvn_part_no_space">Penyimpanan tidak cukup untuk mengunduh %1$s: butuh %2$s, kosong %3$s.</string>
+    <string name="agvn_part_no_space">Penyimpanan tidak cukup untuk mengunduh dan memasang %1$s: butuh %2$s, kosong %3$s.</string>
     <string name="agvn_part_network">%1$s belum terunduh: tidak ada jaringan, atau GitHub tidak dapat dijangkau. Yang sudah terunduh disimpan; lain kali aplikasi melanjutkannya.</string>
     <string name="agvn_part_server">%1$s belum terunduh: GitHub menjawab dengan kesalahan %2$d.</string>
     <string name="agvn_part_damaged">%1$s yang diunduh tidak cocok dengan aslinya, jadi aplikasi menghapusnya. Coba lagi.</string>

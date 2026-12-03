@@ -207,7 +207,8 @@ Luật mới đã ghi vào `CLAUDE.md` (mục "Fixes Apply to Every Phone", lu�
 | C7 | App tự thử trên máy thay vì chờ lỗi đầu tiên | "Không bật theo máy" | Khỏi lần văng đầu |
 | C8 | Kênh "bản thử" tự nguyện | "Một kênh duy nhất" | Lỗi không lên thẳng mọi máy |
 
-Lý lẽ từng mục ở phần trả lời anh ngày 01/12/2026. C5 còn vướng ngoài luật: giấy phép của Live2D chưa đọc. C6 đã có
+Lý lẽ từng mục ở phần trả lời anh ngày 01/12/2026. C5 vướng ngoài luật của mình: giấy phép của Live2D không cho
+(đọc ngày 03/12/2026, xem dưới). C6 đã có
 mã ([`gui-nhat-ky.md`](./gui-nhat-ky.md)): trạm nhận ở `nhat-ky.agvn.io` giữ webhook Discord, APK không có khoá nào.
 
 ## Thứ tự làm (anh Sơn: làm cả A, B, C, chậm mà chắc)
@@ -220,7 +221,7 @@ phòng để quay về là 0.1.115 (`cap-nhat-ung-dung.md`, mục "Quay về b�
 | 0 | Lưới an toàn: nhánh dự phòng, cách quay về, kênh bản thử (C8), luật mới | Xong 01/12/2026, chưa thử máy |
 | 1 | KiriKiri và Wolf trên Wine: A1–A5 | Đang làm trên nhánh `agvn/p88-kirikiri-wolf`: A2 và A4 xong, chưa thử máy |
 | 2 | Ren'Py, MV/MZ và tiện ích: A6–A12 | Xong 01/12/2026, chưa thử máy |
-| 3 | Tệp nén mới trong Download (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C1 có mã, đang tắt; C4 có mã, chờ thử máy (bản thử code 128); C2 có mã 03/12/2026, chưa thử máy |
+| 3 | Tệp nén mới trong Download (C3), phép thử trên máy (C7), hồ sơ game qua Releases (C2), tải thành phần khi cần (C1), RTP (C4) | C3 xong; C7 xong phần OpenGL trên Adreno 825; C1 bật từ bản thử 133; C4 có mã, chờ thử máy (bản thử code 128); C2 có mã 03/12/2026, chưa thử máy |
 | 4 | Runtime mới, từng cái một: B1, B2, B4, B3, B9, B8, B6, B7, B5 | B1, B4, B3, B7 và bản đầu của B5 có mã, vào bản 0.1.118 cho mọi máy (mã 132, anh Sơn bảo phát hành 03/12/2026); phiên cloud chưa có kết quả thử máy; còn lại chưa làm |
 
 Ba mục nhóm C chưa làm được ngay dù luật đã cho:
@@ -231,8 +232,8 @@ Ba mục nhóm C chưa làm được ngay dù luật đã cho:
   gỡ từ 0.1.117 vì Pixeldrain là đường chậm nhất. Giờ trình duyệt của máy tải, app thấy tệp nén mới trong Download và mời giải nén.
   App không tải game, không có trình duyệt trong app. Chưa thử máy.
 - **C1 (tải thành phần khi cần):** mã xong 02/12/2026 cho Proton 10 và Wine Mono, APK nhẹ đi 151 MB
-  ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)). **Đang tắt** (`AGVN_OPTIONAL_PARTS=bundled`): chờ anh
-  Sơn đưa hai tệp lên Releases (một lệnh `gh`, ghi trong tài liệu) rồi thử một bản thử.
+  ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)). **Bật từ bản thử 0.1.119** (mã 133) theo lời anh
+  Sơn ngày 03/12/2026; hai tệp đã có trên `thanh-phan-1`. Chưa thử máy.
 - **C4 (RTP):** mã xong 02/12/2026 cho RPG Maker XP, VX, VX Ace ([`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md)).
   Game "Chạy nhẹ" dừng vì thiếu RTP thì có nút "Tải RTP": người chơi đọc và đồng ý giấy phép của hãng, app tải bộ cài
   từ trang của hãng, kiểm SHA-256 rồi lấy hình và nhạc ra, không chạy bộ cài. Giấy phép đã xét ở `LICENSES.md`.
@@ -241,8 +242,10 @@ Ba mục nhóm C chưa làm được ngay dù luật đã cho:
   ([`ho-so-game-qua-releases.md`](./ho-so-game-qua-releases.md)). Anh Sơn đưa tệp `game-profiles.json` lên bản phát
   hành `ho-so-game` bằng một lệnh `gh`; máy nào bấm "Kiểm tra cập nhật" thì nhận, khi danh sách đó mới hơn danh sách
   máy đang có. Lần kiểm tra tự động mỗi ngày không đọc danh sách. Game đã có trong thư viện không đổi gì.
-- **C5 (Live2D Cubism Core):** phải đọc giấy phép của Live2D và ghi vào `LICENSES.md` trước. Trang giấy phép
-  (`www.live2d.com`) không mở được từ phiên cloud ngày 03/12/2026.
+- **C5 (Live2D Cubism Core):** đã đọc giấy phép ngày 03/12/2026 (`LICENSES.md`, mục "Live2D Cubism Core"): **chưa
+  làm được.** Live2D xếp app kiểu AGVN Player (mở mô hình của game bất kỳ) vào loại "Expandable Application": phải
+  nộp đơn và được họ duyệt trước khi phát hành, không lợi nhuận cũng không được miễn. Game Ren'Py có Live2D vẫn chạy
+  bằng Windows như bây giờ. Làm tiếp hay không tuỳ anh Sơn có nộp đơn cho Live2D không.
 - **C6 (gửi nhật ký một chạm):** mã xong 01/12/2026 ([`gui-nhat-ky.md`](./gui-nhat-ky.md)). Chờ anh Sơn dựng trạm
   theo `tools/agvn/nhat-ky-worker/README.md` rồi thử máy. Dựng trạm trước, ra bản app có nút sau.
 - **C7 (app tự biết trước):** phần đầu xong 01/12/2026 (`tu-sua-loi.md`, mục "Adreno 8xx: driver OpenGL freedreno").

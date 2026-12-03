@@ -60,7 +60,10 @@ public final class AgvnUpdateDialogs {
     /** At start: frees space of installed downloads, then checks at most once a day when "Tự kiểm tra" is on. */
     public static void checkDaily(Activity activity) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
-        new Thread(() -> AgvnUpdater.cleanupInstalled(activity), "AgvnUpdateCleanup").start();
+        new Thread(() -> {
+            AgvnUpdater.cleanupInstalled(activity);
+            AgvnParts.cleanup(activity); // and a part's download nobody went on with
+        }, "AgvnUpdateCleanup").start();
         if (!prefs.getBoolean(PREF_AUTO, true)) return;
         AgvnUpdateJob.schedule(activity);
         boolean tapped = activity.getIntent() != null && activity.getIntent().getBooleanExtra(AgvnUpdateJob.EXTRA_OFFER, false);

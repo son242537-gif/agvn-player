@@ -138,7 +138,40 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   phát lại miễn phí, ví dụ Live2D Cubism Core và gói RTP của RPG Maker.
   - Trước khi gói vào APK hay cho app tải về, đọc giấy phép của món đó và ghi vào tệp này: tên, phiên bản, nguồn chính
     thức, điều khoản cho phép, và cách nó đi cùng app GPL 3 (tiến trình riêng hay cùng tiến trình).
-  - Chưa ghi ở đây thì chưa dùng. Đã xét: gói RTP của RPG Maker (dưới đây). Live2D Cubism Core chưa xét.
+  - Chưa ghi ở đây thì chưa dùng. Đã xét: gói RTP của RPG Maker (dùng được, dưới đây); Live2D Cubism Core (**chưa
+    dùng được**, dưới đây).
+- **Live2D Cubism Core** (xét ngày 03/12/2026, mục C5 của [`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md)): **chưa
+  dùng được. Không gói vào APK, không cho app tải về, cho tới khi Live2D đồng ý bằng văn bản.**
+  - **Món gì:** thư viện đóng `libLive2DCubismCore.so` trong bộ "Cubism SDK for Native" của Live2D Inc. Game Ren'Py
+    có Live2D cần nó để chạy bằng "Chạy nhẹ".
+  - **Đã đọc:** "Live2D Proprietary Software License Agreement" bản 2.1, sửa ngày 03/02/2025
+    (`https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_en.html`), và trang tóm tắt
+    `https://www.live2d.com/en/sdk/license/`.
+  - **Điều khoản chặn:**
+    1. Điều 1.5 gọi là "Expandable Application" mọi sản phẩm "uses and generates any indefinite number of models by
+       adding or combining files or data", hoặc "containing multiple or other works in one title, or accessible to
+       such works through one title (e.g. collection of relevant works or portal)". AGVN Player đúng là loại này: nó
+       mở mô hình của bất kỳ game nào người chơi thêm vào, và nhiều game qua một app.
+    2. Điều 2.1: muốn phát hành Expandable Application thì phải nộp đơn trước, được Live2D duyệt, rồi ký một hợp đồng
+       phát hành riêng. Live2D có toàn quyền từ chối.
+    3. Điều 2.2 miễn hợp đồng và phí cho cá nhân, doanh nghiệp doanh thu dưới 10 triệu yên, nhưng trang giấy phép ghi
+       rõ "(except Expandable Application)". **App không lợi nhuận cũng không được miễn.**
+    4. Điều 6.2 cấm phát lại hay gói kèm ngoài những gì giấy phép cho. Điều 5.3.2 cấm phát phần mã được-phát-lại theo
+       cách khiến một giấy phép kiểu mã nguồn mở áp lên nó; APK của mình là GPL 3.
+    5. Điều 6.8 cấm dùng cho tác phẩm phạm luật, nêu đích danh tội phát tán văn hoá phẩm khiêu dâm theo luật hình sự
+       Nhật. Live2D có thể viện điều này khi xét đơn của một app chạy game người lớn.
+  - **Nếu cứ gói:** Live2D có quyền yêu cầu GitHub gỡ bản phát hành. Releases của kho này là nơi mọi máy lấy bản cập
+    nhật, nên một lần gỡ ảnh hưởng mọi người chơi.
+  - **Các đường còn lại:**
+    1. Anh Sơn nộp đơn "Expandable Applications" cho Live2D (biểu mẫu ở trang giấy phép trên). Được duyệt và ký thì
+       làm C5 theo điều kiện họ đưa.
+    2. Giữ như bây giờ: game Ren'Py có Live2D chạy bằng Windows. Bản Windows của game có sẵn
+       `Live2DCubismCore.dll` do chính nhà làm game phát hành (`engine-rieng.md`, mục "Game Ren'Py có Live2D").
+    3. Để người chơi tự tải SDK từ trang Live2D rồi app lấy thư viện ra (kiểu RTP): **không nên.** Giấy phép cấp cho
+       người làm tác phẩm, không cấp cho người chơi, và app vẫn là Expandable Application do mình phát hành.
+  - **Không dính tới điều này:** game MV/MZ có Live2D tự mang `live2dcubismcore.min.js` trong thư mục game, do nhà
+    làm game phát hành. App chỉ chạy tệp của game, không kèm gì của Live2D.
+  - Đây là cách đọc của em, không phải ý kiến của Live2D hay của luật sư.
 - **Gói RTP của RPG Maker 2000 và 2003** (xét ngày 03/12/2026): cùng hãng, cùng nguồn, cùng điều khoản với ba gói
   dưới đây, và app làm đúng những việc ghi ở đó. Khác một chỗ: trang của hãng không hiện giấy phép cho hai gói này,
   nên app lấy nguyên văn giấy phép ở trang đầu của chính bộ cài ("RPG MAKER 2000 Runtime Package - End User License

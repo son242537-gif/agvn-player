@@ -105,6 +105,15 @@ if (-not $DryRun) {
     if ($parts -notmatch 'proton-11\.0-3-arm64ec\.wcp') {
         Stop-With "Release thanh-phan-1 chưa có tệp proton-11.0-3-arm64ec.wcp, mà bản này mời người chơi tải Proton 11 từ đó. Làm theo mục Việc anh Sơn cần làm trong docs\agvn\proton-11.md, rồi chạy lại script."
     }
+    # AGVN_OPTIONAL_PARTS=download leaves Proton 10 and Wine Mono out of the APK as well (app/build.gradle): the
+    # app downloads them from the same release (AgvnParts.PROTON10, AgvnParts.MONO)
+    if ($props | Select-String '^AGVN_OPTIONAL_PARTS=download\s*$') {
+        foreach ($part in @('proton-10.0-4-arm64ec.wcp', 'wine-mono-9.3.1-x86.tar.xz')) {
+            if ($parts -notmatch [regex]::Escape($part)) {
+                Stop-With "Release thanh-phan-1 chưa có tệp $part, mà bản này không gói sẵn nó trong APK (AGVN_OPTIONAL_PARTS=download). Xem docs\agvn\thanh-phan-tai-khi-can.md, rồi chạy lại script."
+            }
+        }
+    }
 }
 $defaultNotes = "docs\agvn\release\ghi-chu-phat-hanh-v$name.txt"
 if ($NotesFile) { $Notes = (Get-Content -Encoding UTF8 -Raw -ErrorAction Stop $NotesFile).Trim() }

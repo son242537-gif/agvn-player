@@ -87,7 +87,8 @@ Cần một game đang ở Proton 10 mà phim vẫn lỗi, hoặc một game Kir
 5. Game KiriKiri hoặc Wolf không có nhạc, đang ở Proton 9: "Tự sửa lỗi" → "Không có tiếng…" → có nút "Chạy bằng Wine
    mới nhất (Proton 11, phải tải thêm)". Bấm, mở game từ thư viện: game chuyển sang Proton 11 (máy đã cài Proton 11
    ở bước 1 thì app không tải và không cài lại). Có nhạc hay không: ghi lại cho em.
-6. Bấm "Để sau" ở hộp hỏi tải: game mở như cũ; lần mở sau từ thư viện app hỏi lại.
+6. Bấm "Để sau" ở hộp hỏi tải: game mở như cũ, và app **không** hỏi lại ở lần mở sau (sửa ngày 03/12/2026). "Tự
+   sửa lỗi" vẫn mời "Chạy bằng Wine mới nhất" khi lỗi còn.
 7. Máy còn dưới 1,3 GB trống: app báo không cài được và game chạy như cũ.
 8. Một game đang chạy tốt ở Proton 9 và một game ở Proton 10: không thấy gì khác trước. Thêm game mới: vẫn vào
    Proton 9, kể cả khi đã có container "AGVN Proton 11".

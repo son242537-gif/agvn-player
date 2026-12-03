@@ -449,7 +449,7 @@
     <string name="agvn_part_download">Tải</string>
     <string name="agvn_part_progress">Đã tải %1$s / %2$s</string>
     <string name="agvn_part_checking">Đang kiểm tra tệp đã tải…</string>
-    <string name="agvn_part_no_space">Không đủ bộ nhớ để tải %1$s: cần %2$s, còn trống %3$s.</string>
+    <string name="agvn_part_no_space">Không đủ bộ nhớ để tải và cài %1$s: cần %2$s, còn trống %3$s.</string>
     <string name="agvn_part_network">Chưa tải được %1$s: không có mạng, hoặc không tới được GitHub. Phần đã tải được giữ lại, lần sau app tải tiếp.</string>
     <string name="agvn_part_server">Chưa tải được %1$s: GitHub báo lỗi %2$d.</string>
     <string name="agvn_part_damaged">Tệp %1$s tải về không khớp với bản gốc nên app đã xóa. Hãy thử lại.</string>

@@ -439,7 +439,7 @@
     <string name="agvn_part_download">I-download</string>
     <string name="agvn_part_progress">%1$s sa %2$s ang na-download</string>
     <string name="agvn_part_checking">Sinusuri ang na-download na file…</string>
-    <string name="agvn_part_no_space">Kulang ang storage para i-download ang %1$s: %2$s ang kailangan, %3$s ang bakante.</string>
+    <string name="agvn_part_no_space">Kulang ang storage para i-download at i-install ang %1$s: %2$s ang kailangan, %3$s ang bakante.</string>
     <string name="agvn_part_network">Hindi na-download ang %1$s: walang network, o hindi maabot ang GitHub. Nakatago ang na-download na; itutuloy ito ng app sa susunod.</string>
     <string name="agvn_part_server">Hindi na-download ang %1$s: sumagot ng error %2$d ang GitHub.</string>
     <string name="agvn_part_damaged">Hindi tugma sa orihinal ang na-download na %1$s, kaya binura ito ng app. Subukan muli.</string>

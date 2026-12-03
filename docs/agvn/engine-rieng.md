@@ -837,8 +837,9 @@ hình.
     Windows của game có sẵn `Live2DCubismCore.dll`: launcher của Ren'Py chép nó vào `lib/py3-windows-x86_64/` của mọi
     bản dựng (`launcher/game/install.rpy`).
   - Khi có thư viện thì không đổi gì.
-- **Vì sao không kèm Cubism Core:** Cubism Core là phần mềm đóng của Live2D Inc. Muốn tải phải đồng ý giấy phép của
-  hãng, và phát hành kèm thì theo điều khoản riêng của Live2D. Kèm nó vào app hay không là quyết định của anh Sơn.
+- **Vì sao không kèm Cubism Core:** Cubism Core là phần mềm đóng của Live2D Inc. Giấy phép đã đọc ngày 03/12/2026
+  (`LICENSES.md`, mục "Live2D Cubism Core"): app mở mô hình của game bất kỳ là "Expandable Application", phải được
+  Live2D duyệt trước khi phát hành, không lợi nhuận cũng không được miễn. Nên app không kèm, và cũng không tải nó về.
 - **`faulthandler.txt`:** `main.py` bật `faulthandler` của Python, ghi vào `AGVN-Player/renpy/<thư mục game>/`, cạnh
   `log.txt`. Tệp trống, trừ khi game văng vì lỗi mã máy: khi đó tệp có các dòng Python dẫn tới chỗ văng. "Gửi nhật ký"
   gửi kèm tệp khi nó có nội dung (`AgvnLiveLogs`).

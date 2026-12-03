@@ -41,6 +41,13 @@ final class AgvnPartFetch {
         }
     }
 
+    /** The host no longer has the bytes after the part the phone holds: the part goes, and the download starts over. */
+    static final class StartOver extends IOException {
+        StartOver() {
+            super("range refused");
+        }
+    }
+
     static final int TIMEOUT_MS = 30_000;
     /** Tries in a row that bring nothing before the download gives up; the wait before each grows by this. */
     static final int TRIES = 5;
@@ -51,14 +58,23 @@ final class AgvnPartFetch {
     /** Downloads {@code url} into {@code part}, going on from what is there. Returns when all of it is there. */
     static void download(String url, long size, File part, Progress progress, AtomicBoolean cancel)
             throws IOException {
-        int failed = 0;
+        int failed = 0, startedOver = 0;
         while (true) {
             long before = part.length();
             try {
                 attempt(url, size, part, progress, cancel);
                 return;
-            } catch (Refused | Stopped e) {
+            } catch (Refused e) {
+                // not the file the app knows: its bytes are of no use to a later try
+                if (e.status == 0 && part.exists() && !part.delete()) part.deleteOnExit();
                 throw e;
+            } catch (Stopped e) {
+                throw e;
+            } catch (StartOver e) {
+                // once, for a part that is stale; again, and the host's file is not the one the app knows: without
+                // this a shorter file there was downloaded over and over (it grows, is refused, grows again)
+                if (++startedOver > 1) throw new Refused(0);
+                failed = 1;
             } catch (IOException e) {
                 failed = part.length() > before ? 1 : failed + 1; // one that brought something starts the count again
                 if (failed >= TRIES) throw e;
@@ -93,13 +109,17 @@ final class AgvnPartFetch {
             int status = c.getResponseCode();
             if (status == 416) { // the part no longer fits the file: from the start
                 part.delete();
-                throw new IOException("range refused");
+                throw new StartOver();
             }
             if (status != HttpURLConnection.HTTP_OK && status != HttpURLConnection.HTTP_PARTIAL) {
                 throw new Refused(status);
             }
             boolean append = status == HttpURLConnection.HTTP_PARTIAL
                     && startsAt(c.getHeaderField("Content-Range"), have);
+            // the host says how large its file is: another size is another file, known before a byte is fetched
+            long whole = append ? total(c.getHeaderField("Content-Range"))
+                    : status == HttpURLConnection.HTTP_OK ? c.getContentLengthLong() : -1;
+            if (whole >= 0 && whole != size) throw new Refused(0);
             if (!append) have = 0;
             try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(part, append)) {
                 byte[] buf = new byte[256 * 1024];
@@ -114,6 +134,16 @@ final class AgvnPartFetch {
             if (have < size) throw new IOException("cut off at " + have + " of " + size);
         } finally {
             c.disconnect();
+        }
+    }
+
+    /** The whole file's size in "bytes 1000-4999/5000"; -1 when the host does not say ("bytes 1000-4999/*"). */
+    static long total(String contentRange) {
+        int slash = contentRange == null ? -1 : contentRange.lastIndexOf('/');
+        try {
+            return slash < 0 ? -1 : Long.parseLong(contentRange.substring(slash + 1).trim());
+        } catch (NumberFormatException e) {
+            return -1;
         }
     }
 

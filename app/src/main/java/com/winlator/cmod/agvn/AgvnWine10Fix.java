@@ -71,17 +71,24 @@ final class AgvnWine10Fix {
                 .show();
         Context app = a.getApplicationContext();
         new Thread(() -> {
-            // a build without Proton 10 asks to download it; "Để sau" leaves the game wanting it, on Proton 9 for now
+            // a build without Proton 10 asks to download it; "Để sau", or a download that did not come, leaves
+            // the game on Proton 9, and the question is not put again at every start: the fix never ran, so
+            // "Tự sửa lỗi" may offer it again (AgvnRepairCheck.notFetched)
             boolean fetched = AgvnWine10.fetched(a);
             Container ten = !fetched ? null : AgvnWine10.container(app, percent -> a.runOnUiThread(() -> {
                 if (dialog.isShowing()) dialog.setMessage(a.getString(R.string.agvn_wine10_installing, percent));
             }));
             a.runOnUiThread(() -> {
-                if (dialog.isShowing()) dialog.dismiss();
-                if (fetched) s.putExtra(EXTRA_WANTED, null);
+                try {
+                    if (dialog.isShowing()) dialog.dismiss();
+                } catch (RuntimeException e) {
+                    // its screen is gone already
+                }
+                s.putExtra(EXTRA_WANTED, null);
                 if (ten != null) s.putExtra(AgvnGameMove.EXTRA_TO, String.valueOf(ten.id));
                 else if (fetched) Toast.makeText(a, R.string.agvn_wine10_failed, Toast.LENGTH_LONG).show();
                 s.saveData();
+                if (ten == null) AgvnRepairCheck.notFetched(a, s, ID);
                 if (!a.isFinishing() && !a.isDestroyed()) next.run(); // on Proton 9 as before when it could not
             });
         }, "AgvnWine10").start();
