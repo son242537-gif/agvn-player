@@ -18,6 +18,7 @@ import com.winlator.cmod.R;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -34,11 +35,15 @@ final class AgvnPartDialog {
 
     private AgvnPartDialog() {}
 
-    /** Off the main thread: true when the part is there to unpack, now or already. */
-    static boolean await(Activity a, AgvnParts.Part part) {
+    /**
+     * Off the main thread: true when the part is there to unpack, now or already. {@code unpacked} is the room its
+     * caller needs after the download, to unpack it: the player is told there is none before anything is
+     * downloaded, not after.
+     */
+    static boolean await(Activity a, AgvnParts.Part part, long unpacked) {
         if (AgvnParts.ready(a, part)) return true;
         if (Looper.myLooper() == Looper.getMainLooper()) return false; // waiting here would stop the screen
-        long need = Math.max(0, part.size - AgvnParts.partFile(a, part).length()) + MARGIN;
+        long need = need(part.size, AgvnParts.partFile(a, part).length(), unpacked);
         long free = a.getFilesDir().getUsableSpace();
         if (free < need) {
             tell(a, a.getString(R.string.agvn_part_no_space, part.name, size(a, need), size(a, free)));
@@ -69,6 +74,7 @@ final class AgvnPartDialog {
         long[] shown = {0};
         try {
             AgvnParts.download(a, part, (have, size) -> {
+                if (a.isDestroyed()) cancel.set(true); // its screen is gone, and "Hủy" with it
                 long now = SystemClock.uptimeMillis();
                 if (now - shown[0] < 250 && have < size) return;
                 shown[0] = now;
@@ -109,6 +115,21 @@ final class AgvnPartDialog {
         return disk ? R.string.agvn_part_write : R.string.agvn_part_network;
     }
 
+    /** Pure: the free room a part of {@code size} bytes asks for, {@code have} of them downloaded before. */
+    static long need(long size, long have, long unpacked) {
+        return Math.max(0, size - have) + Math.max(0, unpacked) + MARGIN;
+    }
+
+    /** Waits for a box to be closed; false when its screen is gone, which closes no box. */
+    private static boolean closed(Activity a, CountDownLatch box) {
+        try {
+            while (!box.await(500, TimeUnit.MILLISECONDS)) if (a.isDestroyed()) return false;
+            return true;
+        } catch (InterruptedException e) {
+            return false;
+        }
+    }
+
     /** Asks on the screen and waits for the answer. */
     private static boolean ask(Activity a, AgvnParts.Part part) {
         CountDownLatch answered = new CountDownLatch(1);
@@ -126,19 +147,21 @@ final class AgvnPartDialog {
                     .setOnDismissListener(d -> answered.countDown())
                     .show();
         });
-        try {
-            answered.await();
-        } catch (InterruptedException e) {
-            return false;
-        }
-        return yes[0];
+        return closed(a, answered) && yes[0];
     }
 
+    /** Says why and waits for "OK": what the caller does next (a game that starts) never covers the words. */
     private static void tell(Activity a, String message) {
+        CountDownLatch read = new CountDownLatch(1);
         a.runOnUiThread(() -> {
-            if (a.isFinishing() || a.isDestroyed()) return;
-            new AlertDialog.Builder(a, THEME).setMessage(message).setPositiveButton(android.R.string.ok, null).show();
+            if (a.isFinishing() || a.isDestroyed()) {
+                read.countDown();
+                return;
+            }
+            new AlertDialog.Builder(a, THEME).setMessage(message).setPositiveButton(android.R.string.ok, null)
+                    .setOnDismissListener(d -> read.countDown()).show();
         });
+        closed(a, read);
     }
 
     private static String size(Context ctx, long bytes) {

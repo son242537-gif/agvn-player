@@ -117,7 +117,7 @@ public final class AgvnWine10 {
      */
     static boolean fetched(android.app.Activity asker) {
         return find(new ContainerManager(asker).getContainers(), true) != null || installed(asker)
-                || AgvnPartDialog.await(asker, AgvnParts.PROTON10);
+                || AgvnPartDialog.await(asker, AgvnParts.PROTON10, NEEDED_BYTES);
     }
 
     /** Proton 10's container: the one made before, else a new one like the first container; null when it cannot be. */

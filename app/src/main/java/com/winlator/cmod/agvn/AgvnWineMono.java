@@ -70,7 +70,9 @@ public final class AgvnWineMono {
             return "Game cần .NET: bản Wine này cần Wine Mono " + other + ", app chỉ có " + VERSION;
         }
         // a build without Wine Mono asks to download it; the game starts either way
-        if (!AgvnPartDialog.await(a, AgvnParts.MONO)) return "Game cần .NET: chưa tải Wine Mono " + VERSION;
+        if (!AgvnPartDialog.await(a, AgvnParts.MONO, UNPACKED_BYTES)) {
+            return "Game cần .NET: chưa tải Wine Mono " + VERSION;
+        }
         long freeMb = wine.getUsableSpace() >> 20, neededMb = (UNPACKED_BYTES + MARGIN_BYTES) >> 20;
         if (freeMb < neededMb) {
             toast(a, a.getString(R.string.agvn_wine_mono_no_space, neededMb, freeMb));

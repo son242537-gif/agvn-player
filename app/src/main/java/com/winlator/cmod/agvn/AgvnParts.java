@@ -34,13 +34,16 @@ final class AgvnParts {
         final String asset, file;
         final long size;
         final String sha256;
+        /** The downloaded file stays after it is unpacked: the part is unpacked more than once. */
+        final boolean kept;
 
-        Part(String name, String asset, long size, String sha256) {
+        Part(String name, String asset, long size, String sha256, boolean kept) {
             this.name = name;
             this.asset = asset;
             this.file = asset.substring(asset.lastIndexOf('/') + 1);
             this.size = size;
             this.sha256 = sha256;
+            this.kept = kept;
         }
 
         String url() {
@@ -50,12 +53,20 @@ final class AgvnParts {
 
     /** Sizes and SHA-256 as scripts/agvn/pins.txt pins them for the build (proton10_wcp_sha256, wine_mono_sha256). */
     static final Part PROTON10 = new Part("Proton 10", AgvnWine10.ASSET, 113_887_106L,
-            "3f1bf93062c582912f83f3921c39ab5a9939a9cd79ae8109bbb08c9eaaafa947");
+            "3f1bf93062c582912f83f3921c39ab5a9939a9cd79ae8109bbb08c9eaaafa947", false);
     /** Never bundled (scripts/agvn/pins.txt: proton11_wcp_sha256; app/agvn-wine.gradle fetches it for the upload). */
     static final Part PROTON11 = new Part("Proton 11", AgvnWine11.ASSET, 117_421_572L,
-            "7b55c16da9aeb3f128023d000bb74861d28716a69e29adc3f48038b6a9968f4d");
+            "7b55c16da9aeb3f128023d000bb74861d28716a69e29adc3f48038b6a9968f4d", false);
+    /**
+     * Kept after unpacking (44 MB): Wine Mono is unpacked into each Wine a .NET game runs on, and again when the
+     * app's system files are put in anew, which wipes it with them. A bundled build unpacked it again without a
+     * word; without the file kept, each of those times would ask for the download again.
+     */
     static final Part MONO = new Part("Wine Mono " + AgvnWineMono.VERSION, AgvnWineMono.ASSET, 43_896_120L,
-            "32eff652b96390f04fb52ee695fc3a6d197b1bb616ed2df7e25119fe5700c950");
+            "32eff652b96390f04fb52ee695fc3a6d197b1bb616ed2df7e25119fe5700c950", true);
+    static final Part[] ALL = {PROTON10, PROTON11, MONO};
+    /** A download not gone on with for this long gives its room back. */
+    static final long STALE_MS = 7L * 24 * 60 * 60 * 1000;
 
     private AgvnParts() {}
 
@@ -92,10 +103,39 @@ final class AgvnParts {
         return TarCompressorUtils.extract(type, ctx, part.asset, destination, listener);
     }
 
-    /** The part is unpacked where it runs from: its downloaded file gives its room back. */
+    /** The part is unpacked where it runs from: its downloaded file gives its room back, unless it is kept. */
     static void unpacked(Context ctx, Part part) {
         File downloaded = file(ctx, part);
-        if (downloaded.exists() && !downloaded.delete()) Log.w(TAG_LOG, part.file + " not deleted after unpacking");
+        if (part.kept || !downloaded.exists()) return;
+        if (!downloaded.delete()) Log.w(TAG_LOG, part.file + " not deleted after unpacking");
+    }
+
+    /** As the app starts, off the main thread: what no download will go on with gives its room back. */
+    static void cleanup(Context ctx) {
+        for (Part p : ALL) { // a build that holds the part has no use for a downloaded one
+            if (!bundled(ctx, p)) continue;
+            if (file(ctx, p).delete() | partFile(ctx, p).delete()) Log.i(TAG_LOG, p.file + " freed");
+        }
+        cleanup(new File(ctx.getFilesDir(), FOLDER), System.currentTimeMillis());
+    }
+
+    /**
+     * Pure: deletes from {@code folder} every file that is no part's, and a download left for {@link #STALE_MS}: a
+     * half one nobody went on with, or a whole one that was never unpacked (no room then). A kept part stays.
+     */
+    static void cleanup(File folder, long now) {
+        File[] files = folder.listFiles();
+        if (files == null) return;
+        for (File f : files) {
+            Part whole = null, half = null;
+            for (Part p : ALL) {
+                if (f.getName().equals(p.file)) whole = p;
+                if (f.getName().equals(p.file + ".part")) half = p;
+            }
+            boolean stale = now - f.lastModified() > STALE_MS;
+            boolean stays = whole != null && (whole.kept || !stale) || half != null && !stale;
+            if (!stays && f.isFile() && !f.delete()) Log.w(TAG_LOG, f + " not deleted");
+        }
     }
 
     /**

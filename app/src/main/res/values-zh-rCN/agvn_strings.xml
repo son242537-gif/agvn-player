@@ -449,7 +449,7 @@
     <string name="agvn_part_download">下载</string>
     <string name="agvn_part_progress">已下载 %1$s / %2$s</string>
     <string name="agvn_part_checking">正在检查下载的文件…</string>
-    <string name="agvn_part_no_space">存储空间不足，无法下载 %1$s：需要 %2$s，剩余 %3$s。</string>
+    <string name="agvn_part_no_space">存储空间不足，无法下载并安装 %1$s：需要 %2$s，剩余 %3$s。</string>
     <string name="agvn_part_network">未能下载 %1$s：没有网络，或无法连接 GitHub。已下载的部分已保留，下次应用会接着下载。</string>
     <string name="agvn_part_server">未能下载 %1$s：GitHub 返回错误 %2$d。</string>
     <string name="agvn_part_damaged">下载的 %1$s 与原文件不一致，应用已将其删除。请重试。</string>

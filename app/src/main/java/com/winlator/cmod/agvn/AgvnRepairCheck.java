@@ -23,8 +23,33 @@ final class AgvnRepairCheck {
 
     /** True when the game's settings {@code ran} have the fix on trial in {@code state}. */
     static boolean on(Shortcut s, Properties state, Map<String, String> ran) {
-        return on(AgvnRepair.trying(state), state.getProperty(AgvnRepair.TO, ""), ran, s.container.getDXWrapper(),
+        String id = AgvnRepair.trying(state);
+        if (!onWine(id, AgvnWine10.runs(s.container), AgvnWine11.runs(s.container))) return false;
+        return on(id, state.getProperty(AgvnRepair.TO, ""), ran, s.container.getDXWrapper(),
                 s.container.getDXWrapperConfig(), s.container.getGraphicsDriverConfig());
+    }
+
+    /**
+     * Pure: a fix that moves the game to another Wine is on only when the game runs on that Wine ({@code ten},
+     * {@code eleven}). It is not when the Wine was never unpacked: no room, or a download the player put off.
+     */
+    static boolean onWine(String id, boolean ten, boolean eleven) {
+        if (AgvnWine10Fix.ID.equals(id)) return ten || eleven;
+        if (AgvnWine11Fix.ID.equals(id)) return eleven;
+        return true;
+    }
+
+    /**
+     * At the library, before a start: fix {@code id} needed a Wine that did not come (the player said "Để sau" to
+     * its download, there was no network or no room). It never ran, so when it is the fix on trial it is let go
+     * ({@link #letGo}): nothing is asked about it, and "Tự sửa lỗi" may offer it again.
+     */
+    static void notFetched(Activity a, Shortcut s, String id) {
+        Properties state = AgvnGoodConfig.load(a, s);
+        if (!id.equals(AgvnRepair.trying(state))) return;
+        String label = letGo(state);
+        AgvnGoodConfig.save(a, s, state);
+        AgvnSessionLog.event("Tự sửa lỗi: " + label + " chưa chạy (chưa có bản Wine nó cần), chưa tính là đã thử");
     }
 
     /**

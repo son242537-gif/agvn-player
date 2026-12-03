@@ -75,11 +75,18 @@ final class AgvnWine11Fix {
         fetch(a, percent -> {
             if (dialog.isShowing()) dialog.setMessage(a.getString(R.string.agvn_wine11_installing, percent));
         }, (fetched, eleven) -> {
-            if (dialog.isShowing()) dialog.dismiss();
-            if (fetched) s.putExtra(EXTRA_WANTED, null); // "Để sau" leaves the game wanting it, on its Wine for now
+            try {
+                if (dialog.isShowing()) dialog.dismiss();
+            } catch (RuntimeException e) {
+                // its screen is gone already
+            }
+            // "Để sau", or a download that did not come: the game stays on its Wine, and is not asked again at
+            // every start; the fix never ran, so "Tự sửa lỗi" may offer it again (AgvnRepairCheck.notFetched)
+            s.putExtra(EXTRA_WANTED, null);
             if (eleven != null) to(s, eleven);
             else if (fetched) Toast.makeText(a, R.string.agvn_wine11_failed, Toast.LENGTH_LONG).show();
             s.saveData();
+            if (eleven == null) AgvnRepairCheck.notFetched(a, s, ID);
             if (!a.isFinishing() && !a.isDestroyed()) next.run(); // on the Wine it had when Proton 11 could not be
         });
     }
