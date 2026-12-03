@@ -18,7 +18,7 @@ import java.util.zip.ZipFile;
 
 /**
  * Unpacks an official RPG Maker RTP from the installer its maker publishes, by the app's recipe for that very file
- * ({@link AgvnRtpRecipe}): the files of the RTP folder (Graphics, Audio, Fonts), each checked against its CRC-32.
+ * ({@link AgvnRtpRecipe}): the files of the RTP folder (pictures, sounds, fonts), each checked against its CRC-32.
  * The installer is read as data and never run; the libraries of RPG Maker's own player in it are left alone. The
  * files go into a folder beside the target first, so an RTP cut short is never taken for a whole one. Pure Java.
  */
@@ -54,38 +54,53 @@ final class AgvnRtpUnpack {
         try (ZipFile zip = r.entry.isEmpty() ? null : new ZipFile(download);
                 InputStream raw = open(download, zip, r.entry)) {
             InputStream in = new BufferedInputStream(raw, 1 << 16);
+            byte[] buffer = new byte[1 << 16];
+            long done = 0;
+            if (r.blocks()) { // NSIS: a block for each file
+                AgvnRtpBlocks.read(in, r, fresh, buffer, progress, cancel);
+                return;
+            }
             skip(in, r.chunk);
             byte[] head = new byte[9];
             readFully(in, head, 9);
-            int dict = (head[5] & 0xff) | (head[6] & 0xff) << 8 | (head[7] & 0xff) << 16 | (head[8] & 0xff) << 24;
+            int dict = int32(head, 5);
             boolean ours = head[0] == MARK[0] && head[1] == MARK[1] && head[2] == MARK[2] && head[3] == MARK[3]
                     && (head[4] & 0xff) == r.props && dict == r.dict;
             if (!ours) throw new IOException("the installer's data is not where the recipe says");
             // no length given: the stream goes on past the last file the recipe takes, and xz would call that damage
             InputStream stream = new LZMAInputStream(in, -1, head[4], dict);
-            byte[] buffer = new byte[1 << 16];
-            long at = 0, done = 0;
+            long at = 0;
             for (AgvnRtpRecipe.Item item : r.items) {
                 skip(stream, item.offset - at);
-                File file = new File(fresh, item.path);
-                File parent = file.getParentFile();
-                if (!parent.isDirectory() && !parent.mkdirs()) throw new IOException("cannot create " + parent);
-                CRC32 crc = new CRC32();
-                try (OutputStream out = new BufferedOutputStream(new FileOutputStream(file), 1 << 16)) {
-                    for (long left = item.size; left > 0; ) {
-                        if (cancel.get()) throw new AgvnPartFetch.Stopped();
-                        int n = stream.read(buffer, 0, (int) Math.min(buffer.length, left));
-                        if (n < 0) throw new IOException("the installer's data ends inside " + item.path);
-                        out.write(buffer, 0, n);
-                        crc.update(buffer, 0, n);
-                        left -= n;
-                    }
-                }
-                if (crc.getValue() != item.crc) throw new IOException("damaged in the installer: " + item.path);
+                write(stream, item, fresh, buffer, cancel);
                 at = item.offset + item.size;
                 progress.at(done += item.size, r.bytes);
             }
         }
+    }
+
+    /** Writes {@code item} from {@code data} into {@code fresh}, checked against its CRC-32. */
+    static void write(InputStream data, AgvnRtpRecipe.Item item, File fresh, byte[] buffer,
+            AtomicBoolean cancel) throws IOException {
+        File file = new File(fresh, item.path);
+        File parent = file.getParentFile();
+        if (!parent.isDirectory() && !parent.mkdirs()) throw new IOException("cannot create " + parent);
+        CRC32 crc = new CRC32();
+        try (OutputStream out = new BufferedOutputStream(new FileOutputStream(file), 1 << 16)) {
+            for (long left = item.size; left > 0; ) {
+                if (cancel.get()) throw new AgvnPartFetch.Stopped();
+                int n = data.read(buffer, 0, (int) Math.min(buffer.length, left));
+                if (n < 0) throw new IOException("the installer's data ends inside " + item.path);
+                out.write(buffer, 0, n);
+                crc.update(buffer, 0, n);
+                left -= n;
+            }
+        }
+        if (crc.getValue() != item.crc) throw new IOException("damaged in the installer: " + item.path);
+    }
+
+    static int int32(byte[] b, int at) {
+        return (b[at] & 0xff) | (b[at + 1] & 0xff) << 8 | (b[at + 2] & 0xff) << 16 | (b[at + 3] & 0xff) << 24;
     }
 
     private static InputStream open(File download, ZipFile zip, String entry) throws IOException {
@@ -121,7 +136,7 @@ final class AgvnRtpUnpack {
         }
     }
 
-    private static void skip(InputStream in, long count) throws IOException {
+    static void skip(InputStream in, long count) throws IOException {
         byte[] waste = new byte[1 << 16];
         for (long left = count; left > 0; ) {
             int n = in.read(waste, 0, (int) Math.min(waste.length, left));
@@ -130,7 +145,7 @@ final class AgvnRtpUnpack {
         }
     }
 
-    private static void readFully(InputStream in, byte[] into, int count) throws IOException {
+    static void readFully(InputStream in, byte[] into, int count) throws IOException {
         for (int have = 0; have < count; ) {
             int n = in.read(into, have, count - have);
             if (n < 0) throw new IOException("the installer's data ends early");

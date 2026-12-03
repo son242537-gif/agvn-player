@@ -467,6 +467,8 @@
     <string name="agvn_rtp_server">The RTP was not downloaded: RPG Maker\'s site answered error %1$d.</string>
     <string name="agvn_rtp_changed">The downloaded file is not the RTP the app knows, so the app deleted it. Try again. If it happens again, the maker has changed the file: send the logs so AGVN can update.</string>
     <string name="agvn_rtp_write">The RTP was not installed: the storage could not be written. Check the free storage and try again.</string>
+    <string name="agvn_easyrpg_rtp_ask">This game uses RPG Maker\'s RTP %1$s (its shared pictures and music), which this phone does not have. Without it the game may miss pictures or music.\n\nTap \"Download RTP\" to have the app get it from RPG Maker\'s official site. Once is enough for every game that uses this RTP.</string>
+    <string name="agvn_easyrpg_rtp_skip">Play without the RTP</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">This device just disconnected. Turn it on or plug it back in, then open this again.</string>
     <!-- On-screen key sets of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->

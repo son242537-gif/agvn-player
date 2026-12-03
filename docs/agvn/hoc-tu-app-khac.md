@@ -155,8 +155,8 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   máy: `engine-rieng.md`, "Đợt 6".
 - **B4:** mã xong 02/12/2026 trên nhánh `agvn/p99-easyrpg`, chưa thử máy: EasyRPG Player 0.8.1.1 dựng từ mã nguồn
   thành `libeasyrpg.so` (9 MB), chạy trong tiến trình riêng `:easyrpg`. Game 2000/2003 mới thêm chạy bằng "Chạy nhẹ";
-  game đang chạy bằng Windows giữ nguyên. Chi tiết và các bước thử máy ở `engine-rieng.md`, "Đợt 5". Còn thiếu: tải
-  RTP 2000/2003 (bộ cài của hãng là NSIS, khác ba gói đã làm ở C4).
+  game đang chạy bằng Windows giữ nguyên. Chi tiết và các bước thử máy ở `engine-rieng.md`, "Đợt 5". Tải RTP
+  2000/2003 từ trang của hãng: có mã ngày 03/12/2026 (nhánh `agvn/p103-rtp-2000`, `tai-rtp-rpg-maker.md`), chưa thử máy.
 - **B2:** có thể chữa lỗi Summer Time Saga (`No module named 'saga'`) nếu gói đó là `.pyc` của Python 3.9. Mới là
   suy đoán; phải xem thư mục `game` của game trước.
 - **B5:** đã xem mã nguồn ngày 02/12/2026 (`zeas2/Kirikiroid2` và bản nối dài `YuriSizuku/Kirikiroid2Yuri`).

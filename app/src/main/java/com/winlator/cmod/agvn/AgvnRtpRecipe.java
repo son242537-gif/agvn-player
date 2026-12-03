@@ -8,9 +8,11 @@ import java.util.Locale;
 
 /**
  * Where the files of an official RPG Maker run-time package (RTP) lie in the installer its maker publishes
- * (assets/agvn/rtp/&lt;id&gt;.txt, made and checked by scripts/agvn/rtp/make-recipe.py). The installers are Inno Setup
- * programs that keep all their files in one LZMA stream; a recipe names the installer (its size and SHA-256, so the
- * app only ever unpacks that very file), where the stream starts, and each file's place in it with its CRC-32.
+ * (assets/agvn/rtp/&lt;id&gt;.txt, made and checked by scripts/agvn/rtp/make-recipe.py). The installers of XP, VX and
+ * VX Ace are Inno Setup programs that keep all their files in one LZMA stream; a recipe names the installer (its size
+ * and SHA-256, so the app only ever unpacks that very file), where the stream starts, and each file's place in it
+ * with its CRC-32. Those of 2000 and 2003 are NSIS programs ({@link #blocks}, make-nsis-recipe.py): every file is a
+ * block of its own in the installer, and the recipe names where each block starts.
  * {@link AgvnRtpUnpack} unpacks by it without running the installer. Pure Java.
  */
 final class AgvnRtpRecipe {
@@ -31,6 +33,8 @@ final class AgvnRtpRecipe {
 
     /** "xp", "vx", "ace"; the RTP's folder name ("Standard", "RPGVX", "RPGVXAce"); the download's file name. */
     String id = "", name = "", file = "", sha256 = "";
+    /** "": one LZMA stream (Inno Setup); "nsis": a block for each file, an item's offset being its block's. */
+    String kind = "";
     /** In a .zip download, the entry that holds the stream; empty when the download itself does. */
     String entry = "";
     /** The download's size; where the stream's "zlb" mark is; the stream's length; the bytes of all files. */
@@ -40,6 +44,10 @@ final class AgvnRtpRecipe {
 
     String url() {
         return HOST + file;
+    }
+
+    boolean blocks() {
+        return "nsis".equals(kind);
     }
 
     /** Reads a recipe; throws when a line is not one, or a file's path would leave the RTP's folder. */
@@ -56,7 +64,7 @@ final class AgvnRtpRecipe {
                             Long.parseLong(cells[2], 16), cells[3]);
                     boolean fits = item.offset >= end && item.size >= 0 && safe(item.path);
                     if (!fits) throw new IOException("bad file: " + line);
-                    end = item.offset + item.size;
+                    end = r.blocks() ? item.offset + 4 : item.offset + item.size;
                     r.items.add(item);
                 } else if (eq > 0) {
                     r.set(line.substring(0, eq), line.substring(eq + 1));
@@ -81,6 +89,7 @@ final class AgvnRtpRecipe {
             case "file": file = value; break;
             case "sha256": sha256 = value.toLowerCase(Locale.ROOT); break;
             case "entry": entry = value; break;
+            case "kind": kind = value; break;
             case "size": size = Long.parseLong(value); break;
             case "chunk": chunk = Long.parseLong(value); break;
             case "stream": stream = Long.parseLong(value); break;

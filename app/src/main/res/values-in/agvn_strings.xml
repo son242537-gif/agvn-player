@@ -467,6 +467,8 @@
     <string name="agvn_rtp_server">RTP belum terunduh: situs RPG Maker menjawab dengan kesalahan %1$d.</string>
     <string name="agvn_rtp_changed">File yang diunduh bukan RTP yang dikenal aplikasi, jadi aplikasi menghapusnya. Coba lagi. Jika terulang, pembuatnya sudah mengganti file: kirim log agar AGVN memperbarui.</string>
     <string name="agvn_rtp_write">RTP belum terpasang: penyimpanan tidak bisa ditulis. Periksa penyimpanan kosong lalu coba lagi.</string>
+    <string name="agvn_easyrpg_rtp_ask">Game ini memakai RTP %1$s dari RPG Maker (gambar dan musik bersama) yang belum ada di ponsel ini. Tanpa RTP, game bisa kehilangan gambar atau musik.\n\nKetuk \"Unduh RTP\" agar aplikasi mengunduhnya dari situs resmi RPG Maker. Cukup sekali untuk semua game yang memakai RTP ini.</string>
+    <string name="agvn_easyrpg_rtp_skip">Main tanpa RTP</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">Perangkat ini baru saja terputus. Nyalakan atau colok lagi lalu buka lagi.</string>
     <!-- "Bộ phím ảo" (set tombol layar) of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->
