@@ -3,6 +3,7 @@ package com.winlator.cmod.agvn;
 
 import com.winlator.cmod.winhandler.MouseEventFlags;
 import com.winlator.cmod.winhandler.WinHandler;
+import com.winlator.cmod.xserver.Pointer;
 import com.winlator.cmod.xserver.XServer;
 
 /**
@@ -23,6 +24,7 @@ public final class AgvnLook {
     private final XServer xServer;
     private final AgvnCamera camera = new AgvnCamera(), cursor = new AgvnCamera();
     private volatile AgvnCameraSettings settings = new AgvnCameraSettings();
+    private final AgvnOrbitDrag orbit = new AgvnOrbitDrag();
 
     public AgvnLook(XServer xServer) {
         this.xServer = xServer;
@@ -42,7 +44,9 @@ public final class AgvnLook {
      */
     public boolean finger(float dx, float dy, int width, int height) {
         AgvnMouseLook look = xServer.agvnMouseLook;
-        if (!look.locked()) return false;
+        if (!look.locked()) { // "Kéo để xoay": a drag with a mouse button held, by the finger's movement
+            return settings.drag != 0 && orbitMove(dx, dy, Math.max(8, Math.min(width, height) / 40), Math.max(width, height));
+        }
         look.moved(Math.abs(dx) + Math.abs(dy), Math.max(8, Math.min(width, height) / 40));
         turn(dx, dy, Math.max(width, height));
         return true;
@@ -51,6 +55,53 @@ public final class AgvnLook {
     /** A camera zone or a button that turns the camera was dragged ({@code dx}, {@code dy}) pixels: it turns. */
     public void zone(float dx, float dy, int width, int height) {
         turn(dx, dy, Math.max(width, height));
+    }
+
+    /** As {@link #zone}, for a camera zone itself: with "Kéo để xoay" its drag holds the button too, the cursor staying. */
+    public void zoneDrag(float dx, float dy, int width, int height) {
+        if (settings.drag == 0 || xServer.agvnMouseLook.locked()) {
+            zone(dx, dy, width, height);
+            return;
+        }
+        orbit.arm();
+        orbitMove(dx, dy, Math.max(8, Math.min(width, height) / 40), Math.max(width, height));
+    }
+
+    /** A finger off the controls went down (TouchpadView). */
+    public void fingerDown() {
+        orbit.fingerDown();
+    }
+
+    /**
+     * TouchpadView put the cursor at the finger: true when "Kéo để xoay" takes the touch from here (the game not
+     * holding the cursor), and the left press waits to know whether it is a tap ({@link AgvnMouseLook#holdPress}).
+     */
+    public boolean orbitArm() {
+        if (settings.drag == 0 || xServer.agvnMouseLook.locked()) return false;
+        orbit.arm();
+        return true;
+    }
+
+    /** The last finger lifted, a camera zone was let go or the touch was taken away: a drag's button comes up. */
+    public void fingerUp() {
+        if (orbit.end()) xServer.injectPointerButtonRelease(orbitButton());
+    }
+
+    private boolean orbitMove(float dx, float dy, int slop, int longSide) {
+        float[] by = orbit.move(dx, dy, slop);
+        if (by == null) return true; // still a tap: the cursor stays under the finger
+        if (orbit.takePress()) {
+            xServer.agvnMouseLook.takePress(); // a drag clicks nothing
+            xServer.injectPointerButtonPress(orbitButton());
+            AgvnSessionLog.event("Kéo để xoay: giữ " + orbitButton() + " và gửi độ dịch chuyển của ngón tay");
+        }
+        turn(by[0], by[1], longSide);
+        return true;
+    }
+
+    private Pointer.Button orbitButton() {
+        int drag = settings.drag;
+        return drag == 2 ? Pointer.Button.BUTTON_RIGHT : drag == 3 ? Pointer.Button.BUTTON_MIDDLE : Pointer.Button.BUTTON_LEFT;
     }
 
     /**

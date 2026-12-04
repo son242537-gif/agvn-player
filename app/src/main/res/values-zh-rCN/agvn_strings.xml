@@ -526,4 +526,9 @@
     <string name="agvn_sharp_switch">拉伸到屏幕时锐化画面（多占用一点 GPU）</string>
     <string name="agvn_add_from_phone">添加手机里已有的游戏</string>
     <string name="agvn_unpack_empty_subtitle">选择刚下载的 ZIP、RAR、7z 文件；应用会自动解压并添加游戏</string>
+    <string name="agvn_camera_drag">拖动手指旋转（按住鼠标键才旋转镜头的游戏）</string>
+    <string name="agvn_camera_drag_off">关闭：点哪里就点击哪里</string>
+    <string name="agvn_camera_drag_left">拖动时按住左键</string>
+    <string name="agvn_camera_drag_right">拖动时按住右键</string>
+    <string name="agvn_camera_drag_middle">拖动时按住中键</string>
 </resources>

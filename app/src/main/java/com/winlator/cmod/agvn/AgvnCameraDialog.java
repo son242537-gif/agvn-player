@@ -109,6 +109,28 @@ public final class AgvnCameraDialog {
             gyroSpeed.setEnabled(on);
             save.run();
         });
+        // "Kéo để xoay": a drag holds a mouse button and turns by the finger's movement (AgvnOrbitDrag)
+        TextView dragTitle = new TextView(a);
+        dragTitle.setText(R.string.agvn_camera_drag);
+        dragTitle.setPadding(0, dp(a, 14), 0, 0);
+        box.addView(dragTitle);
+        android.widget.RadioGroup drag = new android.widget.RadioGroup(a);
+        int[] dragLabels = {R.string.agvn_camera_drag_off, R.string.agvn_camera_drag_left, R.string.agvn_camera_drag_right,
+                R.string.agvn_camera_drag_middle};
+        for (int i = 0; i < dragLabels.length; i++) {
+            android.widget.RadioButton choice = new android.widget.RadioButton(a);
+            choice.setId(1000 + i);
+            choice.setText(dragLabels[i]);
+            drag.addView(choice);
+        }
+        drag.check(1000 + s.drag);
+        drag.setOnCheckedChangeListener((g, id) -> {
+            if (id < 1000 || id - 1000 == s.drag) return;
+            look.fingerUp(); // a button the old choice holds comes up
+            s.drag = id - 1000;
+            save.run();
+        });
+        box.addView(drag);
         Button reset = new Button(a);
         reset.setAllCaps(false);
         reset.setText(R.string.agvn_camera_default);
@@ -118,6 +140,7 @@ public final class AgvnCameraDialog {
             gyroSpeed.setProgress(AgvnCameraSettings.MIDDLE);
             s.speed = s.vertical = s.gyroSpeed = 1f;
             tilt.setChecked(false);
+            drag.check(1000);
             save.run();
         });
         box.addView(reset);

@@ -526,4 +526,9 @@
     <string name="agvn_sharp_switch">Làm nét hình khi phóng lên màn hình (tốn thêm một chút GPU)</string>
     <string name="agvn_add_from_phone">Thêm game có sẵn trong máy</string>
     <string name="agvn_unpack_empty_subtitle">Chọn tệp ZIP, RAR, 7z vừa tải về; app tự giải nén rồi thêm game</string>
+    <string name="agvn_camera_drag">Kéo ngón tay để xoay (game xoay camera khi giữ chuột)</string>
+    <string name="agvn_camera_drag_off">Tắt: chạm đâu bấm đó</string>
+    <string name="agvn_camera_drag_left">Giữ chuột trái khi kéo</string>
+    <string name="agvn_camera_drag_right">Giữ chuột phải khi kéo</string>
+    <string name="agvn_camera_drag_middle">Giữ chuột giữa khi kéo</string>
 </resources>

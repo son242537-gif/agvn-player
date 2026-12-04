@@ -4557,3 +4557,40 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   1. Thiếu Nữ Tu Tiên Truyện bằng Chạy nhẹ: qua "Now Loading", tới màn tiêu đề có video nền.
   2. Một game MV/MZ khác có phim (`movies/*.mp4` hoặc `.webm`): phim phát, tua được nếu game cho tua.
   3. Nhạc nền `.ogg`/`.m4a` dài vẫn phát và lặp như trước.
+
+## Camera 3D: không xoay đủ 360°, lần chạm sau camera về chỗ cũ → "Kéo để xoay" (bản 0.1.105)
+
+- **Maintainer (04/12/2026):** chạm vào vùng xoay hay giữ ngón tay không bao giờ xoay đủ một vòng quanh nhân vật, và
+  các lần chạm tiếp theo camera luôn về vị trí cũ; các app khác làm được.
+- **Nguyên nhân (đọc từ mã, chưa có nhật ký của game cụ thể):** với game **không giữ chuột** (con trỏ vẫn hiện, camera
+  quay khi giữ một nút chuột rồi kéo), app gửi cú chạm theo kiểu màn hình cảm ứng (`TouchpadView`, `simTouchScreen`):
+  con trỏ được đặt đúng chỗ ngón tay rồi đi theo ngón tay.
+  1. Con trỏ không ra khỏi màn hình, nên một lần kéo chỉ xoay được bằng bề rộng màn hình.
+  2. Mỗi lần chạm mới, con trỏ nhảy từ chỗ cũ về chỗ ngón tay **cùng lúc** nút chuột được nhấn (`clickDelay`: di chuyển
+     rồi nhấn ngay). Game thấy chuột vừa nhấn vừa dịch ngược đúng quãng đã kéo, nên quay camera về chỗ cũ.
+  Chuột thật không gặp việc này: nhấc chuột lên đặt lại thì con trỏ đứng yên. Các app khác mặc định dùng kiểu bàn rê
+  (ngón tay là độ dịch chuyển, không phải vị trí) nên không bị. Game **có giữ chuột** (Unity `CursorLockMode.Locked`…)
+  đã chạy theo độ dịch chuyển từ 0.1.7x (`AgvnMouseLook`) và không thuộc lỗi này.
+- **Sửa:** `AgvnOrbitDrag` + lựa chọn "Kéo ngón tay để xoay" trong "Camera 3D" (`AgvnCameraSettings.drag`: 0 tắt, 1
+  trái, 2 phải, 3 giữa; lưu theo game). Khi bật và game không giữ chuột:
+  - ngón tay chạm: con trỏ về chỗ ngón tay, **chưa nhấn nút nào**;
+  - ngón tay đi quá tầm một cú chạm: nút đã chọn được nhấn tại chỗ con trỏ, rồi chuyển động của ngón tay được gửi như
+    chuyển động của chuột (SendInput tương đối qua agvn-winhandler, theo "Độ nhạy xoay"), không phải vị trí;
+  - nhấc ngón tay: nhả nút. Ngón tay không đi là một cú chạm, bấm chuột trái như cũ.
+  - Vùng xoay camera (trackpad đặt "Xoay camera khi kéo") cũng giữ nút đó khi kéo, con trỏ đứng yên. Nút Bắn/Ngắm
+    không đổi (chúng nhấn phím của riêng chúng).
+- **Vì sao là lựa chọn, không tự bật:** app không phân biệt được kéo để xoay camera với kéo thanh trượt hay kéo vật
+  phẩm; bật cho mọi game sẽ làm hỏng game đang chạy tốt. Mặc định tắt.
+- **Giới hạn:** game tính góc xoay từ **vị trí** con trỏ (không dùng raw input/DirectInput) vẫn dừng khi con trỏ chạm
+  mép màn hình trong một lần kéo; nhấc lên kéo tiếp thì xoay tiếp. Vuốt cực nhanh (dưới 80 ms) vẫn tính là chạm. Game
+  quay camera theo chuột mà không cần giữ nút và không giữ chuột: dùng vùng xoay camera, cú chạm ngoài vùng vẫn làm
+  con trỏ nhảy.
+- **Test:** `AgvnOrbitDragTest`.
+- **Thử máy (chưa thử trên điện thoại):**
+  1. Game 3D quay camera bằng giữ chuột trái/phải rồi kéo (ví dụ Sexy Beach Premium Resort): thanh bên → Camera 3D →
+     chọn đúng nút. Kéo ngang nhiều lần liên tiếp: camera quay tiếp mỗi lần, đủ một vòng, không giật về.
+  2. Chạm nhẹ vào nút trong menu game: vẫn bấm được. Kéo thanh trượt trong menu: nếu game cần chuột trái thì vẫn kéo
+     được khi chọn "chuột trái"; chọn chuột phải thì thanh trượt không kéo được (tắt lựa chọn khi cần).
+  3. Vùng xoay camera: kéo xoay được, nhấc ra đặt lại xoay tiếp.
+  4. Game có giữ chuột (FPS Unity): bật lựa chọn không làm đổi cách xoay.
+  5. `su-kien.txt` có dòng "Kéo để xoay: giữ BUTTON_… và gửi độ dịch chuyển của ngón tay".

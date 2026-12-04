@@ -344,6 +344,7 @@ public class TouchpadView extends View {
                 }
                 fingers[pointerId] = new Finger(event.getX(actionIndex), event.getY(actionIndex));
                 numFingers = countFingers();
+                xServer.agvnLook.fingerDown(); // AGVN
                 if (simTouchScreen) {
                     final Finger agvnFinger = fingers[pointerId]; // AGVN
                     final Runnable clickDelay = () -> {
@@ -352,7 +353,9 @@ public class TouchpadView extends View {
                             // a finger that already swept it (a flick quicker than this delay) clicks nothing (agvn/AgvnLook)
                             boolean held = xServer.agvnMouseLook.locked();
                             if (!held) xServer.injectPointerMove(lastTouchedPosX, lastTouchedPosY);
-                            if (!held || agvnFinger.travelDistance() <= agvnTapSlop()) agvnPress(Pointer.Button.BUTTON_LEFT);
+                            // AGVN: "Kéo để xoay": the cursor is at the finger, no button yet (agvn/AgvnOrbitDrag)
+                            if (xServer.agvnLook.orbitArm()) xServer.agvnMouseLook.holdPress(Pointer.Button.BUTTON_LEFT);
+                            else if (!held || agvnFinger.travelDistance() <= agvnTapSlop()) agvnPress(Pointer.Button.BUTTON_LEFT);
                         }
                     };
                     if (pointerId == 0) {
@@ -414,6 +417,7 @@ public class TouchpadView extends View {
                 // AGVN: as Android takes the touch (a system gesture), a button a finger held is let go, not left down
                 for (byte i = 0; i < MAX_FINGERS; i++) dropFinger(i);
                 numFingers = 0;
+                xServer.agvnLook.fingerUp(); // AGVN
                 break;
         }
 
@@ -538,6 +542,7 @@ public class TouchpadView extends View {
 
 
     private void handleFingerUp(Finger finger1) {
+        if (numFingers <= 1) xServer.agvnLook.fingerUp(); // AGVN: the button "Kéo để xoay" held comes up
         switch (numFingers) {
             case 1:
                 if (simTouchScreen) {

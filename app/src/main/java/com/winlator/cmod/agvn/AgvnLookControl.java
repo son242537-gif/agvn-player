@@ -32,16 +32,25 @@ public final class AgvnLookControl {
 
     /** The finger moved to (x, y): the camera turns by as much ({@link AgvnLook#zone}). */
     public void move(InputControlsView view, float x, float y) {
+        move(view, x, y, false);
+    }
+
+    /** As above; {@code zone}: a camera zone, whose drag also holds the button of "Kéo để xoay" ({@link AgvnLook#zoneDrag}). */
+    public void move(InputControlsView view, float x, float y, boolean zone) {
         float dx = x - lastX, dy = y - lastY;
         lastX = x;
         lastY = y;
         travel += Math.abs(dx) + Math.abs(dy);
         XServer xServer = view.getXServer();
-        if (xServer != null && (dx != 0 || dy != 0)) xServer.agvnLook.zone(dx, dy, view.getWidth(), view.getHeight());
+        if (xServer == null || (dx == 0 && dy == 0)) return;
+        if (zone) xServer.agvnLook.zoneDrag(dx, dy, view.getWidth(), view.getHeight());
+        else xServer.agvnLook.zone(dx, dy, view.getWidth(), view.getHeight());
     }
 
     /** The finger of a camera zone lifted: a tap clicks where it went down. */
     public void tapUp(InputControlsView view) {
+        XServer xServer = view.getXServer();
+        if (xServer != null) xServer.agvnLook.fingerUp(); // the button "Kéo để xoay" held
         TouchpadView touchpad = view.getTouchpadView();
         if (touchpad != null && isTap(SystemClock.uptimeMillis() - downMs, travel, slop(view))) {
             touchpad.agvnTapAt(startX, startY);

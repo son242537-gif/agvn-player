@@ -513,4 +513,9 @@
     <string name="agvn_sharp_switch">Patalasin ang larawan kapag pinalaki sa screen (kaunting dagdag na gamit ng GPU)</string>
     <string name="agvn_add_from_phone">Magdagdag ng game na nasa phone na</string>
     <string name="agvn_unpack_empty_subtitle">Piliin ang ZIP, RAR o 7z na na-download; ia-unpack ng app at idadagdag ang game</string>
+    <string name="agvn_camera_drag">I-drag ang daliri para umikot (mga game na umiikot ang camera habang pinipindot ang mouse)</string>
+    <string name="agvn_camera_drag_off">Off: kung saan tinapik, doon ang click</string>
+    <string name="agvn_camera_drag_left">Pindutin ang kaliwang button habang nagda-drag</string>
+    <string name="agvn_camera_drag_right">Pindutin ang kanang button habang nagda-drag</string>
+    <string name="agvn_camera_drag_middle">Pindutin ang gitnang button habang nagda-drag</string>
 </resources>

@@ -526,4 +526,9 @@
     <string name="agvn_sharp_switch">ทำให้ภาพคมขึ้นเมื่อขยายเต็มจอ (ใช้ GPU เพิ่มเล็กน้อย)</string>
     <string name="agvn_add_from_phone">เพิ่มเกมที่มีอยู่ในเครื่อง</string>
     <string name="agvn_unpack_empty_subtitle">เลือกไฟล์ ZIP, RAR, 7z ที่เพิ่งดาวน์โหลด แอปจะแตกไฟล์แล้วเพิ่มเกมให้</string>
+    <string name="agvn_camera_drag">ลากนิ้วเพื่อหมุน (เกมที่หมุนกล้องเมื่อกดปุ่มเมาส์ค้าง)</string>
+    <string name="agvn_camera_drag_off">ปิด: แตะตรงไหนคลิกตรงนั้น</string>
+    <string name="agvn_camera_drag_left">กดปุ่มซ้ายค้างขณะลาก</string>
+    <string name="agvn_camera_drag_right">กดปุ่มขวาค้างขณะลาก</string>
+    <string name="agvn_camera_drag_middle">กดปุ่มกลางค้างขณะลาก</string>
 </resources>

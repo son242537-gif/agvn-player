@@ -137,6 +137,12 @@ public final class AgvnMouseLook {
         return true;
     }
 
+    /** "Kéo để xoay" (AgvnLook): the press waits for the finger to lift, as while the game holds the cursor. */
+    public synchronized void holdPress(Pointer.Button button) {
+        heldPress = button;
+        travel = 0;
+    }
+
     /** The finger lifted: its held press if it did not drag (a tap, which clicks then), else null. */
     public synchronized Pointer.Button takePress() {
         Pointer.Button button = heldPress;

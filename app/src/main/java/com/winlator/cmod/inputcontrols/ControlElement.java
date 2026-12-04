@@ -929,7 +929,7 @@ public class ControlElement {
             return true;
         }
         else if (pointerId == currentPointerId && agvnLook != null && (type == Type.BUTTON || type == Type.TRACKPAD)) {
-            agvnLook.move(inputControlsView, x, y); // AGVN: the camera turns with the finger
+            agvnLook.move(inputControlsView, x, y, type == Type.TRACKPAD); // AGVN: the camera turns with the finger
             return true;
         }
         else if (pointerId == currentPointerId && (type == Type.D_PAD || type == Type.STICK || type == Type.TRACKPAD)) {

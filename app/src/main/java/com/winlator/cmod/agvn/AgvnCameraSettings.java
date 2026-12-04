@@ -19,6 +19,11 @@ public final class AgvnCameraSettings {
 
     public float speed = 1f, vertical = 1f, gyroSpeed = 1f;
     public boolean gyro;
+    /**
+     * "Kéo để xoay" ({@link AgvnOrbitDrag}): the mouse button a finger's drag holds, 0 for none (a touch is the cursor
+     * at the finger, as before), 1 left, 2 right, 3 middle.
+     */
+    public int drag;
 
     /** The settings {@code extra} holds; the defaults for anything missing or unreadable. */
     public static AgvnCameraSettings parse(String extra) {
@@ -33,6 +38,7 @@ public final class AgvnCameraSettings {
                 case "vertical": s.vertical = clamp(number(value, 1f), MIN_VERTICAL, MAX_VERTICAL); break;
                 case "gyroSpeed": s.gyroSpeed = clamp(number(value, 1f), MIN_SPEED, MAX_SPEED); break;
                 case "gyro": s.gyro = value.equals("1"); break;
+                case "drag": s.drag = (int) clamp(number(value, 0f), 0, 3); break;
                 default: break;
             }
         }
@@ -46,14 +52,16 @@ public final class AgvnCameraSettings {
         if (vertical != 1f) part(sb, "vertical", decimal(vertical));
         if (gyro) part(sb, "gyro", "1");
         if (gyroSpeed != 1f) part(sb, "gyroSpeed", decimal(gyroSpeed));
+        if (drag != 0) part(sb, "drag", String.valueOf(drag));
         return sb.toString();
     }
 
     /** For the session's events: what the player changed, or null for the defaults. */
     String describe() {
         if (format().isEmpty()) return null;
-        return String.format(Locale.ROOT, "Camera 3D do người chơi chỉnh: độ nhạy ×%.2f, lên xuống ×%.2f, con quay %s",
-                speed, vertical, gyro ? String.format(Locale.ROOT, "bật ×%.2f", gyroSpeed) : "tắt");
+        return String.format(Locale.ROOT, "Camera 3D do người chơi chỉnh: độ nhạy ×%.2f, lên xuống ×%.2f, con quay %s%s",
+                speed, vertical, gyro ? String.format(Locale.ROOT, "bật ×%.2f", gyroSpeed) : "tắt",
+                drag == 0 ? "" : ", kéo để xoay giữ chuột " + (drag == 1 ? "trái" : drag == 2 ? "phải" : "giữa"));
     }
 
     /** The speed at a slider's {@code step} (0..{@link #STEPS}). */

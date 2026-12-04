@@ -526,4 +526,9 @@
     <string name="agvn_sharp_switch">Pertajam gambar saat diperbesar ke layar (memakai sedikit lebih banyak GPU)</string>
     <string name="agvn_add_from_phone">Tambah game yang sudah ada di ponsel</string>
     <string name="agvn_unpack_empty_subtitle">Pilih file ZIP, RAR, 7z yang baru diunduh; aplikasi mengekstrak lalu menambahkan game</string>
+    <string name="agvn_camera_drag">Seret jari untuk memutar (game yang memutar kamera saat tombol mouse ditahan)</string>
+    <string name="agvn_camera_drag_off">Mati: sentuhan mengeklik di tempatnya</string>
+    <string name="agvn_camera_drag_left">Tahan tombol kiri saat menyeret</string>
+    <string name="agvn_camera_drag_right">Tahan tombol kanan saat menyeret</string>
+    <string name="agvn_camera_drag_middle">Tahan tombol tengah saat menyeret</string>
 </resources>
