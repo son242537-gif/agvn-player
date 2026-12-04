@@ -13,12 +13,13 @@ import com.winlator.cmod.R;
 
 /**
  * A small line of text at the top right of the game: that "Bật debug Wine" is on, how a slow start is going
- * ({@link AgvnStartupProgress}), and work the app does for the game meanwhile ({@link #setWork}: installing Proton 10).
+ * ({@link AgvnStartupProgress}), that the game is loading ({@link AgvnLoadingHint}), and work the app does for the
+ * game meanwhile ({@link #setWork}: installing Proton 10).
  * It takes no touches, so the game under it works as before. Call on the UI thread.
  */
 public final class AgvnStatusLine {
     private final Activity activity;
-    private String debug = "", progress = "", work = "";
+    private String debug = "", progress = "", work = "", loading = "";
     private TextView view;
 
     public AgvnStatusLine(Activity activity) {
@@ -45,6 +46,12 @@ public final class AgvnStatusLine {
         render();
     }
 
+    /** "Game đang nạp… 0:12" ({@link AgvnLoadingHint}); null when the game draws again. */
+    public void setLoading(String text) {
+        loading = text != null ? text : "";
+        render();
+    }
+
     /** Work the app does for the game ("Đang cài Wine mới… 42%"), above the rest; null when done. */
     public void setWork(String text) {
         work = text != null ? text : "";
@@ -53,7 +60,7 @@ public final class AgvnStatusLine {
 
     private void render() {
         if (activity.isFinishing() || activity.isDestroyed()) return;
-        String text = join(work, join(progress, debug));
+        String text = join(work, join(progress, join(loading, debug)));
         if (text.isEmpty()) {
             if (view != null && view.getParent() instanceof ViewGroup) ((ViewGroup) view.getParent()).removeView(view);
             view = null;

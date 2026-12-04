@@ -5,6 +5,8 @@
     <string name="agvn_ui_agvn1_html_no_first_scene">Hindi pa nakarating ang game sa unang eksena</string>
     <string name="agvn_ui_agvn1_html_missing_modules">Mga Node module na hindi pa suportado ng app: %1$s</string>
     <string name="agvn_ui_agvn1_html_nw_bin">Gumagamit ang game ng code na para lang sa NW.js (%1$s), na hindi tatakbo sa telepono</string>
+    <string name="agvn_ui_agvn1_html_gl_reloaded">Binawi ng phone ang graphics memory ng game kaya ni-load ulit ang game. Mula ngayon, paliliitin ang malalaking larawan para makatipid sa memory.</string>
+    <string name="agvn_ui_agvn1_html_gl_lost_again">Hindi mapanatili ng phone ang graphics memory para sa game na ito. Lumabas sa game, isara ang ibang app, saka buksan ulit.</string>
     <string name="agvn_ui_agvn1_picture_game_folder">folder ng game</string>
     <string name="agvn_ui_agvn1_picture_no_access_game">hindi mabasa ng app ang folder ng game</string>
     <string name="agvn_ui_agvn1_picture_short">%1$s byte lang ang file, hindi ito larawan</string>

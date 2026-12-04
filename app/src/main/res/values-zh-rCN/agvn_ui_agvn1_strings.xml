@@ -5,6 +5,8 @@
     <string name="agvn_ui_agvn1_html_no_first_scene">游戏未能进入第一个场景</string>
     <string name="agvn_ui_agvn1_html_missing_modules">应用尚不支持的 Node 模块：%1$s</string>
     <string name="agvn_ui_agvn1_html_nw_bin">游戏使用了专为 NW.js 编译的代码（%1$s），无法在手机上运行</string>
+    <string name="agvn_ui_agvn1_html_gl_reloaded">手机收回了游戏的图形内存，游戏已重新载入。此后大图片会被缩小以节省内存。</string>
+    <string name="agvn_ui_agvn1_html_gl_lost_again">手机无法为这个游戏保留图形内存。请退出游戏，关闭其他应用后再打开。</string>
     <string name="agvn_ui_agvn1_picture_game_folder">游戏文件夹</string>
     <string name="agvn_ui_agvn1_picture_no_access_game">应用无法读取游戏文件夹</string>
     <string name="agvn_ui_agvn1_picture_short">文件只有 %1$s 字节，不是图片</string>

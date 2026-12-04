@@ -76,9 +76,22 @@ final class AgvnPeFacts {
         }
     }
 
+    /**
+     * True for a 32-bit program Windows gives only 2 GB of addresses: its header lacks "large address aware" (0x20).
+     * False for a 64-bit one, one so marked, and a file that is no PE.
+     */
+    static boolean smallAddressSpace(File file) {
+        try (RandomAccessFile f = new RandomAccessFile(file, "r")) {
+            Header h = Header.read(f);
+            return h != null && h.machine == 0x14c && (h.flags & 0x20) == 0;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
     /** The PE headers {@link #describe} and {@link #imports} read. */
     private static final class Header {
-        int machine, count, dirs, entries;
+        int machine, count, flags, dirs, entries;
         byte[] opt, table;
         long base;
 
@@ -91,6 +104,7 @@ final class AgvnPeFacts {
             Header h = new Header();
             h.machine = u16(nt, 4);
             h.count = u16(nt, 6);
+            h.flags = u16(nt, 22);
             int optSize = u16(nt, 20);
             h.opt = AgvnPeFacts.read(f, pe + 24, optSize);
             h.table = AgvnPeFacts.read(f, pe + 24 + optSize, h.count * 40);

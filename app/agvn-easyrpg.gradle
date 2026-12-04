@@ -1,0 +1,29 @@
+// Copyright (c) 2026 agvn.io — MIT License (see LICENSE).
+//
+// AGVN: RPG Maker 2000/2003 runner ("Chạy nhẹ" with EasyRPG Player, docs/agvn/engine-rieng.md). libeasyrpg.so is built
+// by scripts/agvn/easyrpg/build-easyrpg.sh and kept in src/main/jniLibs, checked here against scripts/agvn/pins.txt.
+// Its SDL 2.28.1 uses the Java classes app/agvn-rgss.gradle prepares for mkxp-z (package com.winlator.cmod.agvn.sdl).
+// Applied from build.gradle.
+
+import java.security.MessageDigest
+
+def easyRpgLib = new File(projectDir, "src/main/jniLibs/arm64-v8a/libeasyrpg.so")
+def easyRpgPins = new Properties()
+rootProject.file("scripts/agvn/pins.txt").withInputStream { easyRpgPins.load(it) }
+
+tasks.register("checkEasyRpg") {
+    doLast {
+        String want = easyRpgPins.getProperty("easyrpg_so_sha256")
+        MessageDigest md = MessageDigest.getInstance("SHA-256")
+        if (easyRpgLib.isFile()) {
+            easyRpgLib.withInputStream { input ->
+                byte[] buf = new byte[1 << 16]
+                for (int n; (n = input.read(buf)) > 0; ) md.update(buf, 0, n)
+            }
+        }
+        String have = md.digest().collect { String.format("%02x", ((int) it) & 0xff) }.join()
+        if (!easyRpgLib.isFile() || have != want)
+            throw new GradleException("libeasyrpg.so is missing or is not the build pinned as easyrpg_so_sha256 (scripts/agvn/easyrpg/build-easyrpg.sh)")
+    }
+}
+preBuild.dependsOn("checkEasyRpg")

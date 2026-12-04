@@ -40,12 +40,24 @@ final class AgvnRgssFiles {
      * text files as Windows does ("\r\n" as "\n"); agvn_names.rb and agvn_files.rb, which open a game's file whose
      * name the phone writes otherwise; agvn_bools.rb, whose yes/no settings (Sprite#visible=...) take any value as on
      * Windows; agvn_ruby19_cvars.rb, which lets a top-level "class << X" use @@ as Ruby 1.9 did; and agvn_fps.rb,
-     * which reports the frames the game runs per second (the HUD, "Tự sửa lỗi").
+     * which reports the frames the game runs per second (the HUD, "Tự sửa lỗi"). agvn_fast.rb ("Tua nhanh",
+     * {@link AgvnFastForward}) comes before every script that wraps Graphics.update, so theirs still run each step.
      */
-    static final String[] PRELOAD = {"ruby_classic_wrap.rb", "agvn_ruby19.rb", "agvn_ruby19_cvars.rb", "mkxp_wrap.rb",
+    static final String[] PRELOAD = {"ruby_classic_wrap.rb", "agvn_ruby19.rb", "agvn_ruby19_cvars.rb", "agvn_fast.rb",
+            "mkxp_wrap.rb",
             "win32_wrap.rb", "agvn_win32.rb", "agvn_win32_screen.rb", "agvn_win32_ini.rb", "agvn_win32_text.rb",
             "agvn_win32_rescue.rb", "agvn_win32_input.rb", "agvn_win32_mouse.rb", "agvn_dl.rb", "agvn_dl_cfunc.rb",
             "agvn_text_files.rb", "agvn_names.rb", "agvn_files.rb", "agvn_bools.rb", "agvn_fps.rb"};
+    /**
+     * The preload scripts for the mkxp-z with Ruby 1.8.7 or 1.9.3 ({@link AgvnRgssRuby}): Ruby 3 syntax does not load
+     * there, so AGVN's are the ones in old/, written in the Ruby both read. mkxp-z's two and agvn_fast.rb are shared;
+     * what makes Ruby 3 behave like an old Ruby is left out. scripts/agvn/mkxp-z/old-ruby/test-old-preload.rb has the
+     * same list.
+     */
+    static final String[] PRELOAD_OLD = {"old/agvn_old.rb", "agvn_fast.rb", "mkxp_wrap.rb", "win32_wrap.rb",
+            "old/agvn_win32.rb", "old/agvn_win32_screen.rb", "old/agvn_win32_ini.rb", "old/agvn_win32_text.rb",
+            "old/agvn_win32_input.rb", "old/agvn_win32_mouse.rb", "old/agvn_dl.rb", "old/agvn_dl_cfunc.rb",
+            "old/agvn_text_files.rb", "old/agvn_fps.rb"};
     /** Ruby 3.1.3's own String#unicode_normalize (Ruby License), for agvn_files.rb: mkxp-z carries no Ruby library. */
     static final String[] RUBY_LIB = {"unicode_normalize/normalize.rb", "unicode_normalize/tables.rb"};
     /**
@@ -72,6 +84,7 @@ final class AgvnRgssFiles {
         if (from.getExtras() != null) intent.putExtras(from.getExtras());
         intent.putExtra(AgvnRgssActivity.EXTRA_GAME_DIR, gameDir.getPath());
         intent.putExtra(AgvnRgssActivity.EXTRA_FRAME_SKIP, "1".equals(extras.get(EXTRA_FRAME_SKIP)));
+        intent.putExtra(AgvnRgssActivity.EXTRA_OLD_RUBY, AgvnRgssRuby.start(activity, from, extras, gameDir));
         File driveC = driveC(activity, from);
         if (driveC != null) intent.putExtra(AgvnRgssActivity.EXTRA_DRIVE_C, driveC.getPath());
         activity.startActivity(intent);
@@ -92,13 +105,19 @@ final class AgvnRgssFiles {
         return DeviceTierManager.current(context) != DeviceTier.FLAGSHIP || "1".equals(shortcut.getExtra(EXTRA_FRAME_SKIP));
     }
 
-    /** Writes everything mkxp-z needs; returns the config, or null when the files cannot be written. */
+    /**
+     * Writes everything mkxp-z needs; returns the config, or null when the files cannot be written. {@code oldRuby}:
+     * for the mkxp-z with the Ruby the game's engine had ({@link AgvnRgssRuby}), which loads {@link #PRELOAD_OLD}.
+     */
     static AgvnRgssConfig prepare(Context context, File gameDir, File driveC, File runDir, boolean forceFrameSkip,
-                                  boolean stretch) {
+                                  boolean stretch, boolean oldRuby) {
         try {
-            if (!runDir.isDirectory() && !runDir.mkdirs()) throw new IOException("cannot create " + runDir);
+            File oldDir = new File(runDir, "old");
+            if (!oldDir.isDirectory() && !oldDir.mkdirs()) throw new IOException("cannot create " + oldDir);
             List<File> preload = new ArrayList<>();
-            for (String name : PRELOAD) preload.add(copyAsset(context, "agvn/mkxp-z/" + name, new File(runDir, name), false));
+            for (String name : oldRuby ? PRELOAD_OLD : PRELOAD) {
+                preload.add(copyAsset(context, "agvn/mkxp-z/" + name, new File(runDir, name), false));
+            }
             for (String name : RUBY_LIB) {
                 File target = new File(runDir, "ruby/" + name), dir = target.getParentFile();
                 if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("cannot create " + dir);
@@ -107,6 +126,7 @@ final class AgvnRgssFiles {
             File soundFont = copyAsset(context, SOUND_FONT, new File(runDir, new File(SOUND_FONT).getName()), true);
             AgvnRgssConfig config = new AgvnRgssConfig(gameDir, new File(SettingsFragment.DEFAULT_WINLATOR_PATH), driveC);
             config.stretch = stretch;
+            if (oldRuby) config.ruby = AgvnRgssRuby.version(config.rgss);
             config.filesLog = new File(runDir, FILES_LOG);
             Files.write(config.filesLog.toPath(), AgvnRgssConfig.filesHeader(gameDir).getBytes(StandardCharsets.UTF_8));
             try (OutputStream out = new FileOutputStream(new File(runDir, "mkxp.json"))) {
@@ -126,7 +146,7 @@ final class AgvnRgssFiles {
      * Copies an asset (the APK's assets cannot be read by path). The scripts are small and copied every time; the sound
      * font only when the copy there is missing or has another size.
      */
-    private static File copyAsset(Context context, String asset, File target, boolean keepSameSize) throws IOException {
+    static File copyAsset(Context context, String asset, File target, boolean keepSameSize) throws IOException {
         try (InputStream in = context.getAssets().open(asset)) {
             int size = in.available();
             if (keepSameSize && target.isFile() && size > 0 && target.length() == size) return target;

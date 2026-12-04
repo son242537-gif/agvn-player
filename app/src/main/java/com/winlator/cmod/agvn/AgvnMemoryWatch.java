@@ -21,16 +21,19 @@ import java.util.concurrent.TimeUnit;
  */
 public final class AgvnMemoryWatch {
     private static final String TAG = "AGVN";
-    private static final long POLL_S = 5, QUICK_MS = 1000, PEAKS_EVERY_MS = 60_000;
+    private static final long POLL_S = 5, QUICK_MS = 1000, PEAKS_EVERY_MS = 60_000, GPU_EVERY_MS = 30_000;
     private static volatile long lastInputMs = SystemClock.uptimeMillis();
     private static volatile long playerInputMs;
 
     private final Activity activity;
     private final Runnable exitGame;
-    private final AgvnMemoryRules rules = new AgvnMemoryRules(AgvnMemoryProbe.totalMb());
+    private final long totalMb = AgvnMemoryProbe.totalMb();
+    private final AgvnMemoryRules rules = new AgvnMemoryRules(totalMb);
     private final long startedMs = SystemClock.uptimeMillis();
     private ScheduledExecutorService poller;
-    private long minFreeMb = Long.MAX_VALUE, maxRssMb, maxDmabufMb, peaksWrittenMs;
+    private long minFreeMb = Long.MAX_VALUE, maxRssMb, maxDmabufMb, maxGpuMb, maxSwapMb, peaksWrittenMs;
+    /** GPU driver memory at its last reading ({@link AgvnMemoryRules#gpuMb}), and when that was. */
+    private long gpuMb, gpuAtMs = Long.MIN_VALUE / 2;
     /** The last poll found free RAM under twice the bar's level. */
     private volatile boolean nearLow;
 
@@ -52,9 +55,21 @@ public final class AgvnMemoryWatch {
 
     public synchronized void start() {
         if (poller != null) return;
+        AgvnSessionTrack.ramFloor(AgvnMemoryRules.floorMb(rules.lowFreeMb, androidKillMb()));
         poller = Executors.newSingleThreadScheduledExecutor();
         poller.scheduleWithFixedDelay(this::poll, POLL_S, POLL_S, TimeUnit.SECONDS);
         poller.scheduleWithFixedDelay(this::quick, QUICK_MS, QUICK_MS, TimeUnit.MILLISECONDS);
+    }
+
+    /** The free RAM (MB) at which Android starts ending apps on this phone; 0 when it does not say. */
+    private long androidKillMb() {
+        try {
+            android.app.ActivityManager.MemoryInfo info = new android.app.ActivityManager.MemoryInfo();
+            activity.getSystemService(android.app.ActivityManager.class).getMemoryInfo(info);
+            return info.threshold >> 20;
+        } catch (RuntimeException e) {
+            return 0;
+        }
     }
 
     public synchronized void stop() {
@@ -72,11 +87,18 @@ public final class AgvnMemoryWatch {
     private void poll() {
         try {
             long now = SystemClock.uptimeMillis(), free = AgvnMemoryProbe.freeMb();
-            AgvnMemoryProbe.Usage use = AgvnMemoryProbe.appUsage();
+            AgvnMemoryProbe.Usage use = AgvnMemoryProbe.appUsage(now - gpuAtMs >= GPU_EVERY_MS);
+            if (use.gpuMb >= 0) {
+                gpuMb = AgvnMemoryRules.gpuMb(use.gpuMb, totalMb, free, use.rssMb, use.dmabufMb);
+                gpuAtMs = now;
+            }
+            long gpu = gpuMb;
             synchronized (this) {
                 if (free >= 0) minFreeMb = Math.min(minFreeMb, free);
                 maxRssMb = Math.max(maxRssMb, use.rssMb);
                 maxDmabufMb = Math.max(maxDmabufMb, use.dmabufMb);
+                maxGpuMb = Math.max(maxGpuMb, gpu);
+                maxSwapMb = Math.max(maxSwapMb, use.swapMb);
             }
             AgvnSessionTrack.memory(System.currentTimeMillis(), free, rules.lowFreeMb); // for AgvnDoctor at the end
             AgvnSessionTrack.used(System.currentTimeMillis(), use.rssMb + use.dmabufMb); // for AgvnBlackScreen
@@ -85,8 +107,9 @@ public final class AgvnMemoryWatch {
             AgvnMemoryRules.Reason reason = rules.feed(now, startedMs, free, use.rssMb + use.dmabufMb, lastInputMs);
             if (reason == AgvnMemoryRules.Reason.NONE) return;
             AgvnSessionLog.event("Cảnh báo RAM (" + reason + "): còn trống " + free + " MB, app và game RSS "
-                    + use.rssMb + " MB, DMA-BUF " + use.dmabufMb + " MB");
-            activity.runOnUiThread(() -> showBar(reason, free, use));
+                    + use.rssMb + " MB, DMA-BUF " + use.dmabufMb + " MB, GPU (ước lượng) " + gpu
+                    + " MB, đã nén sang swap " + use.swapMb + " MB");
+            activity.runOnUiThread(() -> showBar(reason, free, use, gpu));
         } catch (RuntimeException e) {
             Log.w(TAG, "memory watch sample failed", e);
         }
@@ -111,11 +134,14 @@ public final class AgvnMemoryWatch {
         peaksWrittenMs = SystemClock.uptimeMillis();
         if (minFreeMb == Long.MAX_VALUE) return;
         AgvnSessionLog.note(AgvnSessionLog.RAM, "RAM trống thấp nhất " + minFreeMb + " MB; app và game cao nhất: RSS "
-                + maxRssMb + " MB, DMA-BUF " + maxDmabufMb + " MB\n");
+                + maxRssMb + " MB, DMA-BUF " + maxDmabufMb + " MB, GPU (ước lượng) " + maxGpuMb
+                + " MB, đã nén sang swap " + maxSwapMb + " MB\n");
     }
 
-    private void showBar(AgvnMemoryRules.Reason reason, long freeMb, AgvnMemoryProbe.Usage use) {
-        String detail = activity.getString(R.string.agvn_ram_detail, gb(freeMb), gb(use.rssMb + use.dmabufMb), gb(use.dmabufMb));
+    /** {@code gpuMb}: the GPU driver's memory, counted as the game's and as graphics memory. */
+    private void showBar(AgvnMemoryRules.Reason reason, long freeMb, AgvnMemoryProbe.Usage use, long gpuMb) {
+        String detail = activity.getString(R.string.agvn_ram_detail, gb(freeMb), gb(use.rssMb + use.dmabufMb + gpuMb),
+                gb(use.dmabufMb + gpuMb));
         if (reason == AgvnMemoryRules.Reason.GROWING) detail += "\n" + activity.getString(R.string.agvn_ram_growing);
         AgvnWarningBar.show(activity, activity.getString(R.string.agvn_ram_title), detail,
                 new AgvnWarningBar.Choice(R.string.agvn_ram_later, rules::later), // asked again only if RAM halves

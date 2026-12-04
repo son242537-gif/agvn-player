@@ -35,6 +35,8 @@
     <string name="agvn_ui_library_export">I-export</string>
     <string name="agvn_ui_library_repair">Kusang Ayos</string>
     <string name="agvn_ui_library_send_logs">Ipadala ang logs</string>
+    <string name="agvn_ui_library_share_config">Ibahagi ang settings</string>
+    <string name="agvn_ui_library_share_config_failed">Hindi pa mabuo ang settings ng game na ito.</string>
     <string name="agvn_ui_library_pick_many">Pumili ng ilang game (para alisin)</string>
     <string name="agvn_ui_library_remove_from_library">Alisin sa library</string>
     <string name="agvn_ui_library_exit_pick">Ihinto ang pagpili</string>

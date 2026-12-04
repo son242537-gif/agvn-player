@@ -28,11 +28,35 @@ public final class AgvnKeepAlive {
         }
     }
 
+    /** The same service in the Ren'Py 7 process (":renpy7"). */
+    public static final class Renpy7 extends NotificationService {
+        @Override
+        protected int notificationId() {
+            return MainActivity.NOTIFICATION_ID + 4;
+        }
+    }
+
     /** The same service in the RPG Maker XP/VX/VX Ace process (":rgss"). */
     public static final class Rgss extends NotificationService {
         @Override
         protected int notificationId() {
             return MainActivity.NOTIFICATION_ID + 2;
+        }
+    }
+
+    /** The same service in the RPG Maker 2000/2003 process (":easyrpg"). */
+    public static final class EasyRpg extends NotificationService {
+        @Override
+        protected int notificationId() {
+            return MainActivity.NOTIFICATION_ID + 5;
+        }
+    }
+
+    /** The same service in the KiriKiri process (":krkr2"). */
+    public static final class Krkr2 extends NotificationService {
+        @Override
+        protected int notificationId() {
+            return MainActivity.NOTIFICATION_ID + 6;
         }
     }
 
@@ -68,9 +92,24 @@ public final class AgvnKeepAlive {
         start(context, Renpy.class, game);
     }
 
+    /** A Ren'Py 6/7 game starts in the Ren'Py 7 process. */
+    static void startRenpy7(Context context, String game) {
+        start(context, Renpy7.class, game);
+    }
+
     /** An RPG Maker XP/VX/VX Ace game starts in the RGSS process. */
     static void startRgss(Context context, String game) {
         start(context, Rgss.class, game);
+    }
+
+    /** A KiriKiri game starts in the KiriKiri process. */
+    static void startKrkr2(Context context, String game) {
+        start(context, Krkr2.class, game);
+    }
+
+    /** An RPG Maker 2000/2003 game starts in the EasyRPG process. */
+    static void startEasyRpg(Context context, String game) {
+        start(context, EasyRpg.class, game);
     }
 
     /** A Godot game starts in the Godot process. */

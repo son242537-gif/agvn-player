@@ -1,0 +1,6 @@
+AGVN Player v0.1.112 - agvn.io
+
+Mới:
+- Khi game dừng vì thiếu hoặc hỏng file (như lỗi "Error -5 while decompressing data" của game Ren'Py), "Tự sửa lỗi" nói rõ: file game tải về bị lỗi, không phải lỗi của app. Cách sửa: xóa thư mục game và tệp nén cũ, tải lại bằng Cốc Cốc hoặc ADM; trong lúc tải đừng chuyển qua lại giữa các tab hay ứng dụng khác, và giữ màn hình luôn sáng.
+- Giải nén trong app gặp tệp nén hỏng hoặc thiếu phần cũng kèm lời khuyên tải lại đó.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

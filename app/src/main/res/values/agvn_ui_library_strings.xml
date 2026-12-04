@@ -38,6 +38,8 @@
     <string name="agvn_ui_library_export">Xuất</string>
     <string name="agvn_ui_library_repair">Tự sửa lỗi</string>
     <string name="agvn_ui_library_send_logs">Gửi nhật ký</string>
+    <string name="agvn_ui_library_share_config">Chia sẻ cấu hình</string>
+    <string name="agvn_ui_library_share_config_failed">Chưa gom được cấu hình của game này.</string>
     <string name="agvn_ui_library_pick_many">Chọn nhiều game (để xóa)</string>
     <string name="agvn_ui_library_remove_from_library">Xóa khỏi thư viện</string>
     <string name="agvn_ui_library_exit_pick">Thoát chọn nhiều</string>

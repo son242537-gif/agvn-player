@@ -1,0 +1,10 @@
+AGVN Player v0.1.118 - agvn.io
+
+Mới:
+- Game RPG Maker XP, VX, VX Ace báo thiếu RTP: hộp báo lỗi có thêm nút "Tải RTP". App hiện giấy phép của hãng làm RPG Maker; bạn bấm "Đồng ý và tải" thì app tải gói RTP từ trang chính thức của hãng và cài vào máy. Cài một lần, dùng cho mọi game cần gói đó. Không còn phải chép RTP từ máy tính.
+- Game RPG Maker 2000 và 2003 mới thêm vào nay chạy bằng "Chạy nhẹ" (engine EasyRPG Player), không cần giả lập Windows nữa. Save vẫn nằm trong thư mục game. Game đã có trong thư viện giữ cách chạy cũ; muốn đổi thì vào "Cách chạy" của game. Game dùng RTP 2000/2003: chép RTP vào AGVN-Player/RTP/2000 hoặc AGVN-Player/RTP/2003.
+- Game Ren'Py đời cũ (Ren'Py 6 và 7) khi chuyển sang "Chạy nhẹ" nay chạy bằng đúng Ren'Py 7. Nhiều game trước đây không vào được ở "Chạy nhẹ" giờ vào được, và save dùng chung với bản Windows của game. Game đã có save ở cách chạy cũ thì giữ nguyên như cũ.
+- Game RPG Maker XP, VX, VX Ace dừng vì lỗi script: hộp báo lỗi có thêm nút "Thử Ruby đời cũ". Bấm thì game mở lại bằng đúng bản Ruby của đời RPG Maker đó (một số game cũ chỉ chạy đúng với nó). Chạy được xa hơn thì app nhớ cho game này; không hơn thì app tự quay về như trước và không hỏi lại. Game đang chạy tốt không đổi gì.
+- Game chạy bằng giả lập Windows đã thử các cách sửa khác mà vẫn tự tắt khi mở phim, đứng hình hoặc không có tiếng: "Tự sửa lỗi" có thêm nút "Chạy bằng Wine mới nhất (Proton 11, phải tải thêm)". Bấm thì app hỏi rồi tải thêm khoảng 117 MB (máy cần còn trống khoảng 1,3 GB) và mở lại game bằng bản Wine mới hơn; save đi theo. Không hơn thì bấm "Quay về Wine trước đó", app không mời lại. Game đang chạy tốt không đổi gì.
+- Game KiriKiri (visual novel) không bị khoá: "Cách chạy" của game (Thư viện → giữ vào game) có thêm "Chạy nhẹ". Chọn thì game chạy bằng engine KiriKiri riêng của app, không giả lập Windows nên nhẹ và mát máy hơn. Đây là bản đầu: chơi bằng chạm, menu trong game còn bằng tiếng Anh. Không ưng thì chọn lại "Windows" trong "Cách chạy". Game có khoá, game đang có và game mới thêm vẫn chạy bằng Windows như cũ.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

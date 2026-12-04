@@ -35,6 +35,8 @@
     <string name="agvn_ui_library_export">ส่งออก</string>
     <string name="agvn_ui_library_repair">แก้ปัญหาอัตโนมัติ</string>
     <string name="agvn_ui_library_send_logs">ส่งล็อก</string>
+    <string name="agvn_ui_library_share_config">แชร์การตั้งค่า</string>
+    <string name="agvn_ui_library_share_config_failed">ยังรวบรวมการตั้งค่าของเกมนี้ไม่ได้</string>
     <string name="agvn_ui_library_pick_many">เลือกหลายเกม (เพื่อลบ)</string>
     <string name="agvn_ui_library_remove_from_library">ลบออกจากคลังเกม</string>
     <string name="agvn_ui_library_exit_pick">เลิกเลือกหลายเกม</string>

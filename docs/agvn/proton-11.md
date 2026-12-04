@@ -1,0 +1,104 @@
+# Proton 11: bản Wine thứ ba (B7)
+
+Làm ngày 02/12/2026 theo quyết định của anh Sơn ("thêm proton 11"), trên nhánh `agvn/p101-proton-11`
+([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B7). **Chưa chạy trên máy thật nào.**
+
+## Nó là gì
+
+App có hai bản Wine: Proton 9 (mọi game Windows mở bằng nó) và Proton 10 (game có phim mà Proton 9 không phát được).
+Proton 11 là bản thứ ba, có phần phát phim và nhạc mới hơn cả hai (quartz, winegstreamer, DirectMusic). MTool chạy
+game KiriKiri và Wolf trên Proton 11.
+
+- **Gói dùng:** Proton 11.0-3 của Valve cho Android (arm64ec), do `The412Banner/proton-wine` dựng từ mã nguồn công
+  khai. Đây cũng là nơi app lấy Proton 10. Tệp `proton-11.0-3-arm64ec.wcp` của bản phát hành
+  `build-bionic-layers-20261124-v18`, 117 421 572 byte, SHA-256 ghim trong `scripts/agvn/pins.txt`
+  (`proton11_wcp_sha256`). Mã nguồn đúng bản này: nhánh `proton_11.0-3` của kho đó.
+- **Không lấy gì của MTool.** Em không cần tự dựng: bản công khai này có cùng gốc (Wine của Valve nhánh Proton 11).
+- **Không nằm trong APK.** Gói nặng 117 MB, giải nén ra 746 MB, nên là thành phần "tải khi cần" như mục C1: app
+  chỉ tải khi một game cần và người chơi đồng ý, từ bản phát hành `thanh-phan-1` của kho AGVN Player.
+
+## Khi nào người chơi được mời
+
+Proton 11 tốn một lần tải hơn 100 MB và khoảng 1,3 GB bộ nhớ máy, nên chỉ mời khi lỗi đã hiện ra và cách rẻ hơn đã
+hết:
+
+| Tình huống | Nơi mời |
+|---|---|
+| Game đang ở Proton 10 mà phim vẫn không phát | thanh cảnh báo phim: nút "Chạy lại bằng Proton 11" |
+| Game đang ở Proton 10 mà vẫn tự tắt khi mở phim, Wine không khởi động, đứng ở trang đầu, đứng hình | "Tự sửa lỗi": "Chạy bằng Wine mới nhất (Proton 11, phải tải thêm)", sau mọi cách sửa không tốn gì |
+| Người chơi báo "Không có tiếng, tiếng rè hoặc lắp" (game ở Proton 9 hay 10) | "Tự sửa lỗi", sau cách sửa tiếng rẻ hơn |
+
+- Game đang chạy tốt không thấy gì mới. Game mới thêm vẫn vào Proton 9.
+- Bấm rồi: app hỏi tải (tên, dung lượng, cảnh báo dữ liệu di động), tải có nối tiếp, kiểm SHA-256, giải nén, tạo
+  container "AGVN Proton 11", rồi chuyển game sang đó ở lần mở kế. Save đi theo như khi chuyển sang Proton 10.
+- **Không hơn thì quay về:** game ở Proton 11 gặp lỗi sẽ thấy "Quay về Wine trước đó" trong "Tự sửa lỗi". Game về
+  đúng container nó đã đi ra, và **không được mời Proton 11 nữa**.
+
+## Lỗi của mã gốc phải sửa kèm
+
+`WineInfo.fromIdentifier` (mã Winlator gốc) cắt 2 ký tự cuối của tên bản Wine, tức coi mã phiên bản luôn có một chữ
+số (`-9` của Proton 10). Gói Proton 11 mang mã 18: tên không còn khớp, và game sẽ **chạy bằng tệp của Proton 9 trong
+container của Proton 11** mà không báo gì. Đã sửa thành cắt cả cụm `-<số>`; Proton 9 và 10 ra kết quả như cũ. Có
+test (`AgvnWine11Test`).
+
+## Điều chưa biết, phải thử máy
+
+- Gói v18 mới hơn gói Proton 10 app đang dùng (v9) hai tháng, và người dựng nó thử trên app khác (Bannerlator,
+  GameNative). Em không chạy được nó ở đây. Nếu nó cần thứ gì app mình chưa có (ví dụ bản FEX mới hơn), game sẽ
+  không khởi động trên Proton 11; khi đó "Quay về Wine trước đó" đưa game về, và nhật ký cho em biết thiếu gì.
+- Proton 11 có chữa được phim và nhạc của game KiriKiri, Wolf hay không: mới là suy ra từ việc MTool dùng nó. Chưa đo
+  trên game nào.
+
+## Việc anh Sơn cần làm (một lần, trước khi đăng bản thử có B7)
+
+Đưa gói Proton 11 lên bản phát hành `thanh-phan-1`. Lệnh đầu tải gói về PC và tự kiểm SHA-256; lệnh sau đưa lên:
+
+```powershell
+cd C:\AGVN\ap
+git pull
+.\gradlew.bat :app:downloadWine11
+gh release create thanh-phan-1 `
+  app\agvn-downloads\proton-11.0-3-arm64ec.wcp `
+  app\src\main\assets\agvn\proton-10.0-4-arm64ec.wcp `
+  app\src\main\assets\wine-mono-9.3.1-x86.tar.xz `
+  --repo son242537-gif/agvn-player --prerelease `
+  --title "AGVN Player: thành phần tải khi cần (1)" `
+  --notes "Proton 11.0-3 và Proton 10.0-4 (arm64ec), Wine Mono 9.3.1. AGVN Player tải các tệp này khi một game cần. Không cài bằng tay."
+```
+
+- Lệnh này làm luôn việc của mục C1 (hai tệp sau), nên anh không phải chạy lệnh trong `thanh-phan-tai-khi-can.md` nữa.
+- Nếu anh đã tạo `thanh-phan-1` rồi thì chỉ cần thêm tệp:
+  `gh release upload thanh-phan-1 app\agvn-downloads\proton-11.0-3-arm64ec.wcp --repo son242537-gif/agvn-player`.
+- Đừng đổi tên tệp. Chưa đưa lên thì nút Proton 11 trong app báo "GitHub báo lỗi 404" và game chạy như cũ.
+- Script đăng bản (`tools\agvn\dang-ban-cap-nhat.ps1`) tự kiểm việc này: `thanh-phan-1` chưa có tệp Proton 11 thì
+  nó dừng và nhắc, không đăng. Nhờ vậy không bản nào tới tay người chơi mà nút Proton 11 tải không được.
+
+## Thử máy
+
+Cần một game đang ở Proton 10 mà phim vẫn lỗi, hoặc một game KiriKiri hay Wolf không có nhạc.
+
+1. Game ở Proton 10, phim không phát: thanh cảnh báo có nút "Chạy lại bằng Proton 11". Bấm: app hỏi tải "Proton 11"
+   (khoảng 117 MB), tải xong hiện "Đang cài Wine mới nhất (Proton 11)…" tới 100%, rồi game mở lại.
+2. Game vào được và chạy trên Proton 11: gửi nhật ký, `tom-tat.txt` có dòng `winever=Proton-11.0-3-arm64ec-18`.
+   Phim phát được hay không: ghi lại cho em.
+3. Save của game trước khi chuyển vẫn còn.
+4. "Tự sửa lỗi" của game đó giờ có "Quay về Wine trước đó". Bấm, mở lại game: game về Proton 10, save còn, và
+   "Tự sửa lỗi" không còn mời Proton 11.
+5. Game KiriKiri hoặc Wolf không có nhạc, đang ở Proton 9: "Tự sửa lỗi" → "Không có tiếng…" → có nút "Chạy bằng Wine
+   mới nhất (Proton 11, phải tải thêm)". Bấm, mở game từ thư viện: game chuyển sang Proton 11 (máy đã cài Proton 11
+   ở bước 1 thì app không tải và không cài lại). Có nhạc hay không: ghi lại cho em.
+6. Bấm "Để sau" ở hộp hỏi tải: game mở như cũ, và app **không** hỏi lại ở lần mở sau (sửa ngày 03/12/2026). "Tự
+   sửa lỗi" vẫn mời "Chạy bằng Wine mới nhất" khi lỗi còn.
+7. Máy còn dưới 1,3 GB trống: app báo không cài được và game chạy như cũ.
+8. Một game đang chạy tốt ở Proton 9 và một game ở Proton 10: không thấy gì khác trước. Thêm game mới: vẫn vào
+   Proton 9, kể cả khi đã có container "AGVN Proton 11".
+
+## Mã
+
+- `AgvnWine11`: tên gói, cài, container, nơi quay về. `AgvnWine11Fix`: nút `wine-11`, tải và cài trước khi mở game.
+- `AgvnParts.PROTON11`: thành phần tải khi cần, không bao giờ gói trong APK.
+- `AgvnWine10.newer`: các chỗ hỏi "game có ở Proton 9 không" nay tính cả Proton 11 (`AgvnMedia32`,
+  `AgvnMediaFoundation`, `AgvnWine10Fix`, `AgvnMovieWatch`); `AgvnWine10.find(…, false)` chỉ trả container Proton 9.
+- `AgvnFixes`, `AgvnFixApply`: `wine-11`, và `wine-old` cho game ở Proton 11. `game-problems.json`: `wine-11` ở 5
+  lỗi có `wine-new` và ở "Không có tiếng", luôn đứng sau các cách sửa không tốn gì (test giữ thứ tự này).
+- `app/agvn-wine.gradle`: `downloadWine11` (không bản dựng nào phụ thuộc vào nó).

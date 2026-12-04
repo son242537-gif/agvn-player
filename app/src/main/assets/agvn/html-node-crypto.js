@@ -4,7 +4,8 @@
  * createCipheriv / createDecipheriv for aes-128/192/256 in cbc, ecb and ctr (PKCS#7 padding, setAutoPadding),
  * createCipher / createDecipher (a password, through EVP_BytesToKey), with AES from html-node-aes.js; createHash and
  * createHmac (html-node-hash.js),
- * pbkdf2Sync, randomBytes, randomUUID, timingSafeEqual. Kept in window.__agvnNodeCrypto for html-compat.js's require.
+ * pbkdf2Sync, scryptSync and scrypt (html-node-scrypt.js), randomBytes, randomUUID, timingSafeEqual. Kept in
+ * window.__agvnNodeCrypto for html-compat.js's require.
  */
 (function (g) {
     'use strict';
@@ -133,6 +134,14 @@
         return out;
     }
 
+    /** Node's scryptSync: the settings under either of their names; none, or 0, is Node's default. */
+    function scryptSync(password, salt, length, options) {
+        var o = options || {}, first = function (a, b, d) { return (a !== undefined ? a : b) || d; };
+        if (typeof g.__agvnNodeScrypt !== 'function') throw new Error('AGVN Player chưa hỗ trợ scrypt của Node crypto');
+        return Buffer.from(g.__agvnNodeScrypt(bytes(password), bytes(salt), length, first(o.N, o.cost, 16384),
+            first(o.r, o.blockSize, 8), first(o.p, o.parallelization, 1), first(o.maxmem, undefined, 32 * 1024 * 1024)));
+    }
+
     g.__agvnNodeCrypto = {
         createCipheriv: function (name, key, iv) { return new Cipher(name, key, iv, false); },
         createDecipheriv: function (name, key, iv) { return new Cipher(name, key, iv, true); },
@@ -144,6 +153,15 @@
             var fn = hashes.find(digest || 'sha1');
             if (!fn) throw new Error('AGVN Player chưa hỗ trợ hash "' + digest + '" của Node crypto');
             return Buffer.from(hashes.pbkdf2(fn, bytes(password), bytes(salt), iterations, length));
+        },
+        scryptSync: scryptSync,
+        scrypt: function (password, salt, length, options, cb) { // the answer later, as Node gives it
+            if (typeof options === 'function') { cb = options; options = undefined; }
+            setTimeout(function () {
+                var key, failed = null;
+                try { key = scryptSync(password, salt, length, options); } catch (e) { failed = e; }
+                cb(failed, key);
+            }, 0);
         },
         randomBytes: randomBytes,
         randomUUID: function () { return g.crypto.randomUUID(); },

@@ -23,8 +23,12 @@ A Vietnamese-first emulation environment for PC games on weak Android phones (Ad
 - **File size:** Keep newly created files ≤ 200 lines; split if larger.
 - **Naming:** Kebab-case files/directories (already enforced by upstream); class names in PascalCase; constants in SCREAMING_SNAKE_CASE.
 
-### Fixes Apply to Every Phone (maintainer's rule, 2026-10-05)
-- A fix is general: it works from what a game did on the phone (its log: an error box, a crash, a black screen, running out of RAM), on any phone. It is never switched on by the phone's model, GPU or RAM alone.
+### Fixes Apply to Every Phone (maintainer's rule, 2026-10-05; widened 2026-12-01)
+- A fix is general: it works from what a game did on the phone (its log: an error box, a crash, a black screen, running out of RAM), on any phone.
+- Since 2026-12-01 a fix may also be switched on before any game fails, so that a phone need not fail once first:
+  - from what the app's own check on that phone found (does this driver open the GPU, does this decoder start);
+  - from the phone's hardware (GPU, chip, RAM), when a report from such a phone showed the failure. The code names
+    that report, and gives way to a check on the phone once one can tell.
 - Never sacrifice games that already run well to fix one game on one phone: no lower quality, fewer frames or extra prompts for them. A fix with a cost is offered when its problem shows, not turned on for every phone of a kind.
 - An offer that did not help is not made again, and a run that froze or failed never counts as one that ran well.
 
@@ -49,6 +53,26 @@ A Vietnamese-first emulation environment for PC games on weak Android phones (Ad
 2. **No features requiring root or in-app ADB self-pairing** (security risk for non-technical users).
 
 3. **No in-app telemetry, ads, or external links** (except agvn.io in About screen and diagnostic exports).
+   - Nothing is sent or fetched by itself, and no third-party account is ever needed. What follows are the
+     maintainer's exceptions; nothing about the device goes out but in a log the player sends.
+   - Downloads the player asks for (maintainer's decision, 2026-12-01), checked by size and SHA-256 wherever the app
+     knows them:
+     - optional parts of the app and the game profile list, only from this repository's GitHub Releases
+       (`agvn/AgvnParts`: Proton 10 and Wine Mono, when a build leaves them out of the APK, see
+       [`docs/agvn/thanh-phan-tai-khi-can.md`](./docs/agvn/thanh-phan-tai-khi-can.md); and Proton 11, the third Wine,
+       which no build bundles, see [`docs/agvn/proton-11.md`](./docs/agvn/proton-11.md); the profile list only on
+       the player's tap of "Kiểm tra cập nhật", never by the daily check, see
+       [`docs/agvn/ho-so-game-qua-releases.md`](./docs/agvn/ho-so-game-qua-releases.md));
+     - a game's run-time package (RTP), only from its maker's official site, after the player has read and accepted
+       the maker's license; the app holds no RTP (see
+       [`docs/agvn/tai-rtp-rpg-maker.md`](./docs/agvn/tai-rtp-rpg-maker.md)).
+   - The app downloads no game (maintainer's decision, 2026-12-02): agvn.io lists each game's files on file hosts,
+     and the phone's browser downloads them. The app offers to unpack a game archive that has just arrived in
+     Download; for that it reads the names, sizes and times of the files there, and uses no network. See
+     [`docs/agvn/tep-nen-moi-trong-download.md`](./docs/agvn/tep-nen-moi-trong-download.md).
+   - A log the player chooses to send (2026-12-01): only on their tap, and they can see what goes. It goes to
+     `nhat-ky.agvn.io`, a relay to the maintainer's Discord channel (`tools/agvn/nhat-ky-worker`). No key or token
+     for it is ever in the APK. See [`docs/agvn/gui-nhat-ky.md`](./docs/agvn/gui-nhat-ky.md).
    - Exception, approved by the maintainer: the in-app updater (`agvn/AgvnUpdater`).
      - It reads `agvn-update.txt` and the APK named there, only from this repository's GitHub Releases.
      - It sends nothing about the device.
@@ -81,9 +105,29 @@ The first build downloads large archives and checks each against `scripts/agvn/p
 10.0-4 (the second Wine, for WMV movies Proton 9 cannot play; new games go to Proton 9; a `.wcp` in `assets/agvn/`, see
 `app/agvn-wine.gradle`) and Wine Mono 9.3.1 (the .NET runtime, unpacked on the phone only for .NET games) from GitHub,
 and Ren'Py 8.5.3 (RAPT and SDK, for the Ren'Py runner) from renpy.org into `app/agvn-downloads/` (see
-`app/agvn-renpy.gradle`), and Godot's Android library 4.7.2 from Maven Central (for the Godot runner; its engine is
+`app/agvn-renpy.gradle`), Ren'Py 7.8.7 the same way (the runner for Ren'Py 6 and 7 games, Python 2.7; see
+`app/agvn-renpy7.gradle`), and Godot's Android library 4.7.2 from Maven Central (for the Godot runner; its engine is
 AGVN's own build, `app/agvn-godot/`, made by `scripts/agvn/godot/build-godot.sh`, see `app/agvn-godot.gradle`). In a
 fresh cloud checkout, run `scripts/agvn/prepare-native-deps.sh` first.
+
+Two engines are built from source and committed as libraries in `app/src/main/jniLibs/arm64-v8a/`, each checked
+against its pin at every build: `libmkxp-z.so` (RPG Maker XP/VX/VX Ace, `scripts/agvn/mkxp-z/build-mkxp-z.sh`) and
+`libeasyrpg.so` (RPG Maker 2000/2003, EasyRPG Player, `scripts/agvn/easyrpg/build-easyrpg.sh`). mkxp-z is there
+twice more, with the Ruby the old RPG Makers had: `libmkxp-z-19.so` (Ruby 1.9.3) and `libmkxp-z-18.so` (Ruby 1.8.7),
+offered to a game whose scripts stop on Ruby 3.1 (`scripts/agvn/mkxp-z/old-ruby/build-mkxp-z-old-ruby.sh`). A third
+engine is there the same way: `libkrkr2yuri.so` (KiriKiri visual novels, Kirikiroid2Yuri on cocos2d-x,
+`scripts/agvn/kirikiri/build-krkr2.sh`; maintainer's decision 2026-12-02), with the Java classes it calls by name in
+`app/src/krkr2` and its own files in `assets/agvn/krkr2`; a game runs on it only by the player's choice in "Cách chạy",
+and only when the app finds none of its archives locked (see [`docs/agvn/kirikiri.md`](./docs/agvn/kirikiri.md)).
+Rebuild one only to change its version or its patches, and commit the library with `scripts/agvn/pins.txt`.
+
+`AGVN_OPTIONAL_PARTS` in `gradle.properties` is `download` since 0.1.119 (maintainer's word, 2026-12-03, for every
+phone): Proton 10 and Wine Mono are left out of the APK (151 MB), and the app downloads one, with the player's
+yes, when a game needs it. `bundled` puts them back in the APK. Both files are on the `thanh-phan-1` release, and the
+publish script stops when one is missing there. Switch it only on the maintainer's word. Proton 11.0-3 (the third Wine, for a
+game Proton 10 does not cure; maintainer's decision 2026-12-02) is always such a download: `./gradlew
+:app:downloadWine11` fetches and checks its package for him to put on that release, and no build needs it. The publish script stops
+until that release holds the package, so no build offers players a download that is not there.
 
 "Thêm từ tệp nén" unpacks game archives in the app: ZIP through zip4j, 7z through commons-compress, and RAR, tar and the
 rarer methods through 7-Zip 25.01, a separate program committed as `app/src/main/jniLibs/arm64-v8a/libagvn7zz.so`
@@ -91,13 +135,20 @@ rarer methods through 7-Zip 25.01, a separate program committed as `app/src/main
 `scripts/agvn/7zip/build-7zz.sh` (`--host` builds a PC copy the unit tests use when it is there).
 
 ### Publish an Update (maintainer's PC only)
-Phones update themselves from GitHub Releases (Cài đặt → Cập nhật ứng dụng). There is one channel: every phone gets the
-newest release, and there are no test builds. The script builds with the release key, so it runs only on the
+Phones update themselves from GitHub Releases (Cài đặt → Cập nhật ứng dụng). There are two channels (maintainer's
+decision, 2026-12-01): the release every phone gets, and a test build ("bản thử") that only a phone whose player
+turned "Nhận bản thử" on reads. A large change, or one no device has run, goes to the test build first and to every
+phone some days later, with a higher version code. The script builds with the release key, so it runs only on the
 maintainer's PC, after `gh auth login`:
 ```powershell
 # release v<AGVN_VERSION_NAME> from gradle.properties; Bypass because Windows blocks .ps1 files by default
 powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1
+# the test build: one pre-release with the fixed tag "ban-thu", replaced each time
+powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -BanThu
 ```
+- Going back: the last version that ran well on every phone is kept on a branch (`agvn/backup-<version>`, now
+  `agvn/backup-0.1.115`). Android installs only a higher code, so going back means releasing that branch again with a
+  higher code. See "Quay về bản cũ" in [`docs/agvn/cap-nhat-ung-dung.md`](./docs/agvn/cap-nhat-ung-dung.md).
 - Before each release, a cloud session raises `AGVN_VERSION_CODE` and `AGVN_VERSION_NAME` in `gradle.properties`.
   Android only installs a higher code over the installed one.
 - It also writes the player-facing notes to `docs/agvn/release/ghi-chu-phat-hanh-v<version>.txt`.
@@ -154,6 +205,8 @@ See [`docs/agvn/ROADMAP.md`](./docs/agvn/ROADMAP.md) for the full 10-phase plan,
 
 ## Further Reading
 
+- [`docs/agvn/ban-giao-phien-cloud.md`](./docs/agvn/ban-giao-phien-cloud.md) — hand-over notes of the last cloud
+  session (2026-12-02): branches, what waits on the maintainer, what comes next. Read it first when continuing.
 - [`docs/agvn/ROADMAP.md`](./docs/agvn/ROADMAP.md) — phase overview, dependencies, effort estimates
 - [`docs/agvn/phases/phase-02-*.md`](./docs/agvn/phases/) through phase-10 — detailed requirements, code references, success criteria, test checklists
 - [`docs/agvn/device-findings.md`](./docs/agvn/device-findings.md) — measured performance characteristics (Adreno 830, 960×544 resolution, thermal limits)

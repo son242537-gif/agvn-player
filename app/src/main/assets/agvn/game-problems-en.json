@@ -1,5 +1,13 @@
 {
   "problems": {
+    "corrupt-files": {
+      "title": "The downloaded game is broken: files missing or damaged",
+      "cause": "The game stopped because one of its files is missing or damaged. The problem is in the game files you downloaded (the download didn't finish, or unpacking was cut off), not in the app or your phone. To fix it: delete the old game folder and archive, then download again with Cốc Cốc or ADM (Advanced Download Manager). While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off. When it's done, unpack it and add the game again."
+    },
+    "corrupt-files-wine": {
+      "title": "The downloaded game is broken: files missing or damaged",
+      "cause": "The game stopped because one of its files is missing or damaged. The problem is in the game files you downloaded (the download didn't finish, or unpacking was cut off), not in the app or your phone. To fix it: delete the old game folder and archive, then download again with Cốc Cốc or ADM (Advanced Download Manager). While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off. When it's done, unpack it and add the game again."
+    },
     "light-script-error": {
       "title": "The game reports an error in Lite Run",
       "cause": "The game reports an error: {error}. If the game stops or misbehaves, its Windows version usually works."
@@ -92,6 +100,14 @@
       "title": "The game froze right after changing display mode",
       "cause": "The game just changed resolution or turned on vsync (DXVK rebuilds the swapchain, often when entering a menu), then drew no more frames and froze: it is waiting for the screen to report that the last frame was shown, and that report never comes. With Present Wait off, the game stops waiting for it. If that doesn't work, \"Frame sync\" makes the game wait for each frame another way."
     },
+    "froze-probing": {
+      "title": "The game searched tens of thousands of times for a file that isn't there",
+      "cause": "The game froze because it looks for a file that isn't in its folder over and over, tens of thousands of times (common in Unity games: Mono looks for a DLL only the Unity Editor has). On a PC each search costs almost nothing; on Android's storage each one is much slower, so the game can stand still for a few minutes before it goes on. The app already answers these searches as fast as it can. Try waiting a few more minutes; if the game still doesn't move, send the logs so AGVN can look further. This isn't a fault of the game or the phone, and the CPU emulator fixes don't help."
+    },
+    "froze-waiting": {
+      "title": "The game froze: its threads wait for each other forever",
+      "cause": "The game stopped drawing and stands still while the CPU barely runs: the game is no longer loading anything, its threads are waiting for each other and none of them goes on (often while loading a scene or right after the game starts up). This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. Lowering Graphics doesn't help. Each fix below makes the game a bit slower, so the app only offers them when the game freezes like this."
+    },
     "dxvk-map-32": {
       "title": "The game's 32-bit version can't use graphics memory",
       "cause": "The game is running its 32-bit version. With the chosen graphics driver, DXVK (which turns DirectX into Vulkan) can't give graphics memory to 32-bit programs, so it can't create DirectX and the game draws nothing, even though its window is open. Ren'Py games too: when OpenGL doesn't work, they draw with DirectX. The game's 64-bit version, if it has one, doesn't have this limit. Changing the DXVK version won't help."
@@ -147,10 +163,6 @@
     "memory": {
       "title": "The game ran out of RAM",
       "cause": "The game needs more RAM than your phone has free. From the next start, the app uses this game's highest RAM saving level."
-    },
-    "corrupt-files": {
-      "title": "The game's files are broken",
-      "cause": "One of the game's files is broken or wasn't fully copied. Copy the game folder again from the original."
     },
     "file-not-found": {
       "title": "The game's files can't be found",

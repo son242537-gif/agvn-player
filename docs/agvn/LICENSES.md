@@ -17,6 +17,11 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     App giữ nguyên gói `proton-10.0-4-arm64ec.wcp` của bản phát hành `build-bionic-layers-20260930-v9` tại
     https://github.com/The412Banner/proton-wine (SHA-256 ghim trong `scripts/agvn/pins.txt`); mã nguồn đúng bản này là
     nhánh `proton_10.0` của kho đó, dựng từ Proton 10 của Valve (https://github.com/ValveSoftware/wine).
+  - Proton 11.0-3 arm64ec (Wine thứ ba, từ 02/12/2026, cho game mà Proton 10 vẫn không phát được phim hay nhạc):
+    LGPL 2.1. Không nằm trong APK: app tải khi game cần, từ bản phát hành `thanh-phan-1` của kho này, nơi anh Sơn đặt
+    nguyên gói `proton-11.0-3-arm64ec.wcp` của bản phát hành `build-bionic-layers-20261124-v18` tại
+    https://github.com/The412Banner/proton-wine (SHA-256 ghim trong `scripts/agvn/pins.txt`). Mã nguồn đúng bản này
+    là nhánh `proton_11.0-3` của kho đó, dựng từ Proton 11 của Valve. Xem [`proton-11.md`](./proton-11.md).
   - Wine Mono 9.3.1 (bộ chạy .NET cho Wine, chỉ giải nén cho game cần .NET): nhiều giấy phép, theo `COPYING` của nó.
     Phần Mono là MIT X11 hoặc LGPL; FNA là MS-PL và MIT; FAudio, SDL2 và các thư viện đi kèm FNA là zlib; WinForms và
     WPF là MIT; SharpZipLib là GPL có ngoại lệ. Wine Mono chạy riêng trong Wine, không liên kết vào app. App giữ
@@ -36,6 +41,9 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     pyjnius (MIT), FFmpeg và FriBiDi (LGPL 2.1), OpenSSL (Apache 2.0) cùng các thư viện khác. Danh sách đủ nằm trong
     `LICENSE.txt` của Ren'Py; app hiện nguyên văn file này ở cuối màn giấy phép. Mã nguồn:
     https://github.com/renpy/renpy và https://github.com/renpy/renpy-build.
+  - Ren'Py 7.8.7 ("Chạy nhẹ" cho game Ren'Py 6 và 7, từ 02/12/2026): MIT, cùng nguồn và cùng bộ thư viện như trên, với
+    Python 2.7.18 (PSF). `librenpython7.so` là tệp `librenpython.so` trong gói RAPT 7.8.7 chính thức, chỉ đổi tên tệp.
+    `LICENSE.txt` của bản 7.8.7 cũng được hiện nguyên văn ở màn giấy phép, dưới dòng "Ren'Py 7.8.7 (Python 2.7)".
   - Godot Engine 4.7.2 ("Chạy nhẹ" cho game Godot 4): MIT. Phần Java là thư viện Android của chính Godot
     (`org.godotengine:godot`); `libgodot_android.so` được AGVN dựng lại từ mã nguồn chính thức (`disable_path_overrides=no`,
     thêm các bản vá trong `scripts/agvn/godot/patches`) và chứa thêm FreeType, HarfBuzz, ICU, mbedTLS, Swappy (Apache 2.0)
@@ -54,6 +62,17 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     các thư viện khác. Danh sách và giấy phép đầy đủ: `app/src/main/assets/agvn/mkxp-z-license.txt`, tạo bởi
     `scripts/agvn/mkxp-z/licenses.sh`. Mã nguồn: https://github.com/mkxp-z/mkxp-z; bản vá và script dựng cho Android:
     `scripts/agvn/mkxp-z`.
+  - Ruby 1.9.3-p551 và Ruby 1.8.7-p374 (trong `libmkxp-z-19.so` và `libmkxp-z-18.so`, từ 02/12/2026: cùng mkxp-z và
+    cùng các thư viện của `libmkxp-z.so`, với Ruby của đời RPG Maker cũ, cho game có script không chạy được trên Ruby
+    3.1). Ruby 1.9.3: Ruby License hoặc BSD-2-Clause. Ruby 1.8.7: Ruby License hoặc GPL 2; app dùng theo Ruby License,
+    riêng `regex.c` bên trong là LGPL 2.1. Bản dùng là bản phát hành chính thức ở cache.ruby-lang.org kèm bản vá của
+    AGVN (công khai trong `scripts/agvn/mkxp-z/old-ruby`, đúng điều kiện "sửa thì phải công bố" của Ruby License).
+    Nguyên văn giấy phép: `app/src/main/assets/agvn/mkxp-z-ruby-1.9-license.txt` và `mkxp-z-ruby-1.8-license.txt`.
+  - EasyRPG Player 0.8.1.1 ("Chạy nhẹ" cho game RPG Maker 2000/2003, từ 02/12/2026): GPL 3 hoặc mới hơn.
+    `libeasyrpg.so` còn chứa liblcf (MIT), ICU (Unicode License V3), SDL (zlib), pixman, libpng, FreeType, {fmt},
+    libogg và libvorbis (BSD), mpg123 và FluidLite (LGPL 2.1), bộ đổi tần số của speexdsp (BSD), inih (BSD). Danh sách
+    và giấy phép đầy đủ: `app/src/main/assets/agvn/easyrpg-license.txt`, tạo bởi `scripts/agvn/easyrpg/licenses.sh`.
+    Mã nguồn: https://github.com/EasyRPG/Player; bản vá và script dựng cho Android: `scripts/agvn/easyrpg`.
   - Hai file của Ruby 3.1.3 cho `String#unicode_normalize` (`assets/agvn/mkxp-z/ruby/unicode_normalize/normalize.rb` và
     `tables.rb`, từ bản 0.1.53): giấy phép Ruby, như Ruby trong `libmkxp-z.so`; nguyên văn giấy phép có trong
     `mkxp-z-license.txt`. Xem `scripts/agvn/mkxp-z/README.md`.
@@ -88,7 +107,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
 
 - App đã chứa mã của Termux:X11 (GPL 3).
 - Engine riêng mkxp-z (RPG Maker XP/VX/VX Ace, GPL) là thư viện app nạp vào tiến trình của mình (`:rgss`), nên cả app
-  phải theo GPL. Xem [`engine-rieng.md`](./engine-rieng.md).
+  phải theo GPL. Xem [`engine-rieng.md`](./engine-rieng.md). EasyRPG Player (RPG Maker 2000/2003, GPL 3 hoặc mới hơn,
+  tiến trình `:easyrpg`) cũng vậy.
 
 ## Nghĩa là gì
 
@@ -107,6 +127,106 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   và GPL 3.
 - **Chương trình chạy riêng** (ví dụ proot, 7-Zip) chỉ đi kèm app, không ảnh hưởng giấy phép của app.
 - **Không dùng:**
-  - Mã đóng, ví dụ JoiPlay và MTool.
+  - Mã đóng, ví dụ JoiPlay và MTool. Xem cách họ làm, phiên bản và cấu hình họ dùng thì được
+    (`hoc-tu-app-khac.md`); chép mã, script hay tệp chạy của họ thì không.
   - Mã có giấy phép cấm sửa hoặc cấm thương mại.
+- **Bộ nhạc cụ MIDI `wt_210k_G.sf2`** (SONiVOX EAS GM Wavetable, Copyright 1993 Sonic Network, Inc.): Creative Commons
+  Attribution 3.0, nguyên văn ở `app/src/main/assets/soundfonts/wt_210k_G_LICENSE.txt`. Winlator đã gói sẵn tệp này.
+  CC BY cho phép chuyển thể, miễn ghi công: AGVN chuyển nó sang DLS trên máy (`docs/agvn/nhac-midi.md`), và ghi công ở
+  màn giấy phép cùng trong chính tệp DLS (mục `ICOP`).
+- **Xét từng món** (quyết định của anh Sơn, 01/12/2026): thư viện hoặc dữ liệu có bản quyền riêng nhưng nhà làm cho
+  phát lại miễn phí, ví dụ Live2D Cubism Core và gói RTP của RPG Maker.
+  - Trước khi gói vào APK hay cho app tải về, đọc giấy phép của món đó và ghi vào tệp này: tên, phiên bản, nguồn chính
+    thức, điều khoản cho phép, và cách nó đi cùng app GPL 3 (tiến trình riêng hay cùng tiến trình).
+  - Chưa ghi ở đây thì chưa dùng. Đã xét: gói RTP của RPG Maker (dùng được, dưới đây); Live2D Cubism Core (**chưa
+    dùng được**, dưới đây).
+- **Live2D Cubism Core** (xét ngày 03/12/2026, mục C5 của [`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md)): **chưa
+  dùng được. Không gói vào APK, không cho app tải về, cho tới khi Live2D đồng ý bằng văn bản.**
+  - **Món gì:** thư viện đóng `libLive2DCubismCore.so` trong bộ "Cubism SDK for Native" của Live2D Inc. Game Ren'Py
+    có Live2D cần nó để chạy bằng "Chạy nhẹ".
+  - **Đã đọc:** "Live2D Proprietary Software License Agreement" bản 2.1, sửa ngày 03/02/2025
+    (`https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_en.html`), và trang tóm tắt
+    `https://www.live2d.com/en/sdk/license/`.
+  - **Điều khoản chặn:**
+    1. Điều 1.5 gọi là "Expandable Application" mọi sản phẩm "uses and generates any indefinite number of models by
+       adding or combining files or data", hoặc "containing multiple or other works in one title, or accessible to
+       such works through one title (e.g. collection of relevant works or portal)". AGVN Player đúng là loại này: nó
+       mở mô hình của bất kỳ game nào người chơi thêm vào, và nhiều game qua một app.
+    2. Điều 2.1: muốn phát hành Expandable Application thì phải nộp đơn trước, được Live2D duyệt, rồi ký một hợp đồng
+       phát hành riêng. Live2D có toàn quyền từ chối.
+    3. Điều 2.2 miễn hợp đồng và phí cho cá nhân, doanh nghiệp doanh thu dưới 10 triệu yên, nhưng trang giấy phép ghi
+       rõ "(except Expandable Application)". **App không lợi nhuận cũng không được miễn.**
+    4. Điều 6.2 cấm phát lại hay gói kèm ngoài những gì giấy phép cho. Điều 5.3.2 cấm phát phần mã được-phát-lại theo
+       cách khiến một giấy phép kiểu mã nguồn mở áp lên nó; APK của mình là GPL 3.
+    5. Điều 6.8 cấm dùng cho tác phẩm phạm luật, nêu đích danh tội phát tán văn hoá phẩm khiêu dâm theo luật hình sự
+       Nhật. Live2D có thể viện điều này khi xét đơn của một app chạy game người lớn.
+  - **Nếu cứ gói:** Live2D có quyền yêu cầu GitHub gỡ bản phát hành. Releases của kho này là nơi mọi máy lấy bản cập
+    nhật, nên một lần gỡ ảnh hưởng mọi người chơi.
+  - **Các đường còn lại:**
+    1. Anh Sơn nộp đơn "Expandable Applications" cho Live2D (biểu mẫu ở trang giấy phép trên). Được duyệt và ký thì
+       làm C5 theo điều kiện họ đưa.
+    2. Giữ như bây giờ: game Ren'Py có Live2D chạy bằng Windows. Bản Windows của game có sẵn
+       `Live2DCubismCore.dll` do chính nhà làm game phát hành (`engine-rieng.md`, mục "Game Ren'Py có Live2D").
+    3. Để người chơi tự tải SDK từ trang Live2D rồi app lấy thư viện ra (kiểu RTP): **không nên.** Giấy phép cấp cho
+       người làm tác phẩm, không cấp cho người chơi, và app vẫn là Expandable Application do mình phát hành.
+  - **Không dính tới điều này:** game MV/MZ có Live2D tự mang `live2dcubismcore.min.js` trong thư mục game, do nhà
+    làm game phát hành. App chỉ chạy tệp của game, không kèm gì của Live2D.
+  - Đây là cách đọc của em, không phải ý kiến của Live2D hay của luật sư.
+- **Gói RTP của RPG Maker 2000 và 2003** (xét ngày 03/12/2026): cùng hãng, cùng nguồn, cùng điều khoản với ba gói
+  dưới đây, và app làm đúng những việc ghi ở đó. Khác một chỗ: trang của hãng không hiện giấy phép cho hai gói này,
+  nên app lấy nguyên văn giấy phép ở trang đầu của chính bộ cài ("RPG MAKER 2000 Runtime Package - End User License
+  Agreement (July 7th, 2015)", bản 2003 ngày 20/04/2015) và hiện nó trước khi tải. SHA-256: `rtp_2000_sha256`,
+  `rtp_2003_sha256` trong `scripts/agvn/pins.txt`.
+- **Gói RTP của RPG Maker XP, VX, VX Ace** (xét ngày 02/12/2026, [`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md)):
+  - **Món gì:** bộ hình, nhạc và phông dùng chung của game RPG Maker. Bản XP 1.04, VX 1.02, VX Ace 1.00, bản tiếng
+    Anh. Giấy phép ghi chủ bản quyền là ENTERBRAIN, INC.
+  - **Nguồn chính thức:** `https://www.rpgmakerweb.com/run-time-package`, tệp ở `https://assets.rpgmakerweb.com/`.
+    SHA-256 của ba tệp ghi trong `scripts/agvn/pins.txt` (`rtp_xp_sha256`, `rtp_vx_sha256`, `rtp_ace_sha256`).
+  - **Giấy phép cho gì:** dùng miễn phí, "only for the purpose to play the game created and distributed by RPG MAKER
+    … users".
+  - **Giấy phép cấm gì:** "shall not reverse engineer, de-compile, or disassemble the RTP SOFTWARE", và "shall not
+    sell, distribute, assign, lease, sublicense, encumber, or otherwise transfer the RTP SOFTWARE and/or its data"
+    khi chưa có văn bản đồng ý của hãng.
+  - **App làm gì cho khớp:**
+    - Không gói RTP vào APK, không đặt RTP ở Releases hay máy chủ nào của AGVN. Mỗi máy tự tải từ trang của hãng.
+    - Trước khi tải, app hiện nguyên văn giấy phép của hãng (lưu ở `app/src/main/assets/agvn/rtp/*-license.txt`, có
+      ghi nguồn và ngày đọc). Người chơi bấm "Đồng ý và tải" thì mới tải. Người đồng ý giấy phép là người chơi.
+    - RTP chỉ dùng để chơi game RPG Maker trên máy đó.
+    - App không chạy và không dịch ngược bộ cài. Nó lấy các tệp dữ liệu (hình, nhạc, phông) ra khỏi bộ cài như một
+      chương trình giải nén. Thư viện `RGSS*.dll` của hãng nằm trong bộ cài thì app không lấy ra.
+  - **Điểm cần anh Sơn biết:** giấy phép viết cho việc cài bằng bộ cài của hãng trên Windows. Việc app tự lấy tệp ra
+    khỏi bộ cài không bị điều khoản nào cấm theo cách em đọc (giải nén không phải dịch ngược), nhưng đó là cách đọc
+    của em, không phải ý kiến của hãng hay của luật sư. Nếu hãng yêu cầu thì gỡ tính năng này là một commit, và
+    không có dữ liệu nào của hãng nằm trong kho mã hay APK.
+  - **Đi cùng app GPL 3 thế nào:** RTP là dữ liệu của game, nằm ở bộ nhớ chung của máy (`AGVN-Player/RTP`), không
+    thuộc APK và không liên kết với mã của app.
+- **Kirikiroid2Yuri, engine KiriKiri cho Android** (quyết định của anh Sơn, 02/12/2026; mục B5 của
+  [`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md)). **Dựng từ mã nguồn và đã vào app (02/12/2026)** dưới dạng một cách chạy người chơi tự
+  chọn; trạng thái ở [`kirikiri.md`](./kirikiri.md), nguồn và giấy phép từng thư viện ở
+  `scripts/agvn/kirikiri/README.md`, nguyên văn các giấy phép ở `assets/agvn/krkr2-license.txt` (màn "Giấy phép mã
+  nguồn mở").
+  - **Món gì:** `YuriSizuku/Kirikiroid2Yuri`, bản nối dài của `zeas2/Kirikiroid2`. Mã nguồn công khai trên GitHub.
+  - **Giấy phép ghi trong kho:** engine theo giấy phép Kirikiri Z (kiểu BSD 3 điều khoản); phần phát phim lấy từ Kodi
+    (GPL 2 hoặc mới hơn). Cả hai đi được cùng app GPL 3.
+  - **Điểm đã cân nhắc:** README của bản Yuri ghi một số tính năng được thêm "bằng dịch ngược" bản APK Kirikiroid2
+    gốc, vì tác giả gốc không công bố đủ mã plugin. Em đã nêu rủi ro này và hai cách tránh (dùng bản gốc, hoặc bỏ các
+    phần đó). **Anh Sơn chọn dùng nguyên bản Yuri**, vì app không vì lợi nhuận và đây là đường nhanh nhất.
+  - **Đã bỏ khi dựng** (bản vá `scripts/agvn/kirikiri/patches`, kiểm lại sau mỗi lần dựng):
+    - `unrar`: giấy phép unRAR không đi cùng mã GPL trong một thư viện; đây là chuyện tương thích giấy phép, không
+      thuộc phần anh đã quyết. Tệp RAR do libarchive (BSD) đọc. p7zip dựng bản `7za`, vốn không có mã RAR.
+    - **Phần gửi tệp báo lỗi tới máy chủ bên ngoài** (`avgfun.net`) và bộ ghi crash breakpad: luật cứng 3.
+    - **Đường dẫn mở trang web bên ngoài** (`zeas2.github.io`): luật cứng 3.
+    - Phần mạng của FFmpeg. FFmpeg dựng kiểu LGPL (không `--enable-gpl`, không `--enable-nonfree`).
+    - Trong mã Java của cocos2d-x: kết nối tới dịch vụ game của Samsung, lời gọi SDK của OPPO, bộ tải tệp qua HTTP,
+      WebView (`app/src/krkr2/NOTICE.md`).
+  - **Tệp không dựng lại được ở đây**, lấy nguyên từ nguồn chính thức và ghim SHA-256 hoặc commit:
+    - assets của engine (ảnh, chữ, tệp bố cục menu, phông DroidSansFallback) lấy từ APK phát hành 1.3.9 của bản Yuri;
+      chỉ nhận tệp dữ liệu, không lấy mã hay thư viện nào trong APK đó;
+    - các thư viện `.a` mà dự án cocos2d-x dựng sẵn (zlib, libpng, libtiff, libwebp, FreeType, Chipmunk, Bullet).
+  - **Thư viện cũ:** FFmpeg 3.3 (2017) và các thư viện ảnh của cocos2d-x (2019) có lỗi bảo mật đã biết khi đọc tệp
+    cố tình làm hỏng. Engine chỉ đọc tệp của game người chơi tự thêm. Nên thay bằng bản mới sau khi engine chạy được.
+  - **App không kèm khoá giải mã nào.** Engine chỉ đọc gói XP3 không khoá, hoặc gói có `xp3filter.tjs` do người chơi
+    tự thêm.
+  - **Nếu có yêu cầu gỡ:** engine là một thư viện và một cách chạy riêng; gỡ là bỏ thư viện và tắt cách chạy đó, game
+    KiriKiri quay về chạy bằng Windows.
 - **Nguồn tải:** chỉ tải từ nguồn chính thức, và ghi phiên bản cùng SHA-256 vào `scripts/agvn/pins.txt`.

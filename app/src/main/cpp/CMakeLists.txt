@@ -62,6 +62,23 @@ target_link_libraries(fakeinput
         dl
 )
 
+# AGVN: libagvnfastdir.so, preloaded into Wine for drives on Android's shared storage (AgvnFastDir.java): lookups of
+# files that are not there answered from each folder's list (agvn/fast-dir.h)
+add_library(agvnfastdir SHARED
+        agvn/fast-dir.c
+        agvn/fast-dir-calls.c
+        agvn/fast-dir-cache.c
+        agvn/fast-dir-table.c
+        agvn/fast-dir-copies.c
+        agvn/fast-dir-dirs.c
+)
+
+target_compile_options(agvnfastdir PRIVATE -Wall -Wextra -fvisibility=hidden -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0)
+
+target_link_libraries(agvnfastdir
+        dl
+)
+
 # Keep the Pypetto DisplayX/EGL target above untouched.  The optional Vulkan
 # renderer is a separate JNI library so selecting it cannot change the native
 # presentation path used by DisplayX or EGL.

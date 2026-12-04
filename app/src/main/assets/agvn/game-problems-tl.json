@@ -1,5 +1,13 @@
 {
   "problems": {
+    "corrupt-files": {
+      "title": "Sira ang na-download na game: may file na kulang o sira",
+      "cause": "Huminto ang game dahil may file nito na nawawala o sira. Nasa mga file ng game na na-download ang problema (hindi natapos ang download, o naputol ang pag-extract), hindi sa app o sa phone mo. Paano ayusin: burahin ang lumang folder ng game at ang archive, saka i-download ulit gamit ang Cốc Cốc o ADM (Advanced Download Manager). Habang nagda-download, huwag magpalipat-lipat ng tab o app, at panatilihing bukas ang screen para hindi maputol ang download. Pagkatapos, i-extract ito at idagdag ulit ang game."
+    },
+    "corrupt-files-wine": {
+      "title": "Sira ang na-download na game: may file na kulang o sira",
+      "cause": "Huminto ang game dahil may file nito na nawawala o sira. Nasa mga file ng game na na-download ang problema (hindi natapos ang download, o naputol ang pag-extract), hindi sa app o sa phone mo. Paano ayusin: burahin ang lumang folder ng game at ang archive, saka i-download ulit gamit ang Cốc Cốc o ADM (Advanced Download Manager). Habang nagda-download, huwag magpalipat-lipat ng tab o app, at panatilihing bukas ang screen para hindi maputol ang download. Pagkatapos, i-extract ito at idagdag ulit ang game."
+    },
     "light-script-error": {
       "title": "May error ang game sa Magaang Takbo",
       "cause": "May error ang game: {error}. Kung huminto o mali ang takbo ng game, kadalasang gumagana ang Windows na bersyon nito."
@@ -92,6 +100,14 @@
       "title": "Nag-freeze ang game pagkatapos magpalit ng display mode",
       "cause": "Kakapalit lang ng game ng resolution o kaka-on lang ng vsync (binuo ulit ng DXVK ang swapchain, kadalasan pagpasok sa menu), saka hindi na gumuhit ng bagong frame at tumigil: hinihintay nito ang abiso ng screen na lumabas na ang naunang frame, pero hindi dumarating ang abisong iyon. Kapag naka-off ang Present Wait, hindi na hihintayin ng game ang abisong ito. Kung hindi pa rin gumana, ipinaghihintay ng \"Frame sync\" ang game sa bawat frame sa ibang paraan."
     },
+    "froze-probing": {
+      "title": "Libu-libong beses hinanap ng laro ang isang file na wala",
+      "cause": "Nag-freeze ang laro dahil paulit-ulit nitong hinahanap ang isang file na wala sa folder nito, libu-libong beses (karaniwan sa mga larong Unity: hinahanap ng Mono ang isang DLL na nasa Unity Editor lang). Sa PC halos walang gastos ang bawat paghahanap; sa storage ng Android mas mabagal ang bawat isa, kaya maaaring nakatigil ang laro nang ilang minuto bago magpatuloy. Sinasagot na ng app ang mga paghahanap na ito nang pinakamabilis na kaya nito. Subukang maghintay pa nang ilang minuto; kung nakatigil pa rin ang laro, ipadala ang logs para masuri pa ng AGVN. Hindi ito kasalanan ng laro o ng telepono, at hindi nakakatulong ang mga ayos sa CPU emulator."
+    },
+    "froze-waiting": {
+      "title": "Nag-freeze ang laro: naghihintayan nang walang hanggan ang mga thread nito",
+      "cause": "Tumigil sa pagguhit ang laro at nakatigil lang habang halos hindi gumagana ang CPU: wala nang nilo-load ang laro, naghihintayan ang mga thread nito at walang isa man ang nagpapatuloy (madalas habang naglo-load ng eksena o pagkasimula ng laro). Hindi ito problema sa data ng laro: nasa paraan ng pagpapatakbo ng CPU emulator o ng Wine sa mga thread ng laro sa telepono ang problema. Hindi nakakatulong ang pagbaba ng Graphics. Bawat ayos sa ibaba ay nagpapabagal nang kaunti sa laro, kaya inaalok lang ito ng app kapag ganito nag-freeze ang laro."
+    },
     "dxvk-map-32": {
       "title": "Hindi magamit ng 32-bit na bersyon ng game ang graphics memory",
       "cause": "32-bit na bersyon ng game ang tumatakbo. Sa napiling graphics driver, hindi maipasok ng DXVK (ang bahaging nagsasalin ng DirectX sa Vulkan) ang graphics memory sa 32-bit na program, kaya hindi makagawa ng DirectX at walang maiguhit ang game, kahit bukas pa ang window. Ganoon din ang Ren'Py game: kapag hindi gumana ang OpenGL, DirectX ang gamit nito sa pagguhit. Walang ganitong limitasyon ang 64-bit na bersyon ng game, kung mayroon ang game. Hindi makakatulong ang pagpalit ng bersyon ng DXVK."
@@ -147,10 +163,6 @@
     "memory": {
       "title": "Naubusan ng RAM ang game",
       "cause": "Mas maraming RAM ang kailangan ng game kaysa sa bakante sa phone mo. Simula sa susunod na pagbukas, kusang gagamitin ng app ang pinakatipid sa RAM na antas na mayroon ang game na ito."
-    },
-    "corrupt-files": {
-      "title": "Sira ang file ng game",
-      "cause": "May file ng game na sira o hindi natapos makopya. Kopyahin ulit ang folder ng game mula sa orihinal."
     },
     "file-not-found": {
       "title": "Hindi makita ang file ng game",

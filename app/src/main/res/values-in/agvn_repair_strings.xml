@@ -37,6 +37,7 @@
     <string name="agvn_fix_locale_zh">Jalankan game dalam bahasa Mandarin (perbaiki teks rusak di game Tiongkok)</string>
     <string name="agvn_fix_godot_light">Mode Ringan: jalankan game Godot langsung di Android, tanpa Wine (jauh lebih lancar)</string>
     <string name="agvn_fix_media_old">Baca video dengan cara lama Wine (untuk video yang belum bisa dibuka Wine, seperti MP4 dengan audio MP3)</string>
+    <string name="agvn_fix_large_address">Izinkan game 32-bit ini memakai hingga 4 GB memori (bukan 2 GB)</string>
     <string name="agvn_fix_page_light">Mode Ringan: jalankan halaman game (Electron, NW.js) langsung di Android, tanpa Wine (jauh lebih lancar)</string>
     <string name="agvn_fix_rgss_light">Mode Ringan: jalankan game RPG Maker langsung di Android, tanpa Wine (jauh lebih lancar)</string>
     <string name="agvn_fix_godot_light_gl">Game Godot (Mode Ringan) menggambar dengan OpenGL</string>

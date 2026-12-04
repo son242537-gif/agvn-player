@@ -9,7 +9,8 @@ const ctx = { TextEncoder, TextDecoder, atob, btoa, crypto: node.webcrypto, setT
   localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} }, addEventListener: () => {} };
 ctx.window = ctx;
 vm.createContext(ctx);
-for (const f of ['html-node-buffer.js', 'html-node-hash.js', 'html-node-aes.js', 'html-node-crypto.js', 'html-compat.js'])
+for (const f of ['html-node-buffer.js', 'html-node-hash.js', 'html-node-aes.js', 'html-node-scrypt.js', 'html-node-crypto.js',
+  'html-compat.js'])
   vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 const B = ctx.Buffer, C = ctx.__agvnNodeCrypto;
 const hex = b => Buffer.from(b).toString('hex'), rnd = n => node.randomBytes(n), sizes = [0, 1, 15, 16, 17, 31, 32, 55, 56, 63, 64, 65, 100, 1000];
@@ -54,6 +55,36 @@ for (const n of sizes) {
 }
 assert.strictEqual(C.createHash('SHA-256').update('abc').update('def', 'utf8').digest('hex'), node.createHash('sha256').update('abcdef').digest('hex'));
 assert.strictEqual(hex(C.pbkdf2Sync('mat-khau', 'muoi', 1000, 40, 'sha256')), hex(node.pbkdf2Sync('mat-khau', 'muoi', 1000, 40, 'sha256')));
+
+// scrypt: RFC 7914's own answers, then Node's for its defaults and for each way to name a setting
+assert.strictEqual(hex(C.scryptSync('', '', 64, { N: 16, r: 1, p: 1 })), '77d6576238657b203b19ca42c18a0497f16b4844e3074ae8dfdffa3fede21442'
+  + 'fcd0069ded0948f8326a753a0fc81f17e8d3e0fb2e0d3628cf35e20c38d18906');
+assert.strictEqual(hex(C.scryptSync('password', 'NaCl', 64, { N: 1024, r: 8, p: 16 })),
+  'fdbabe1c9d3472007856e7190d01e9fe7c6ad7cbc8237830e77376634b373162' + '2eaf30d92e22a3886ff109279d9830dac727afb94a83ee6d8360cbdfa2cc0640');
+assert.strictEqual(hex(C.scryptSync('mật khẩu', 'muối', 32)), hex(node.scryptSync('mật khẩu', 'muối', 32)), 'Node defaults');
+assert.strictEqual(hex(C.scryptSync(B.from('k'), rnd(16).fill(7), 24)), hex(node.scryptSync(Buffer.from('k'), Buffer.alloc(16, 7), 24)));
+for (const o of [{ cost: 64, blockSize: 3, parallelization: 2 }, { N: 2, r: 1, p: 1 }, { N: 4096, r: 8, p: 1, maxmem: 8 << 20 }])
+  for (const n of [1, 31, 32, 33, 100])
+    assert.strictEqual(hex(C.scryptSync('mat-khau', 'muoi', n, o)), hex(node.scryptSync('mat-khau', 'muoi', n, o)), JSON.stringify(o) + n);
+assert.ok(B.isBuffer(C.scryptSync('a', 'b', 16)), 'a Buffer, as Node gives');
+assert.strictEqual(hex(C.scryptSync('a', 'b', 16, { N: 0, r: 0, p: 0, maxmem: 0 })), hex(node.scryptSync('a', 'b', 16, { N: 0, r: 0, p: 0, maxmem: 0 })),
+  '0 is the default, as in Node');
+for (const bad of [{ N: 1000 }, { N: 1 }, { N: 1 << 20, r: 8 }, { N: 16384, r: 8, maxmem: 1 << 20 }]) {
+  assert.throws(() => node.scryptSync('a', 'b', 16, bad), 'Node refuses ' + JSON.stringify(bad));
+  assert.throws(() => C.scryptSync('a', 'b', 16, bad), /Invalid scrypt params/, JSON.stringify(bad));
+}
+let later = null;
+C.scrypt('mat-khau', 'muoi', 16, (e, key) => { later = [e, hex(key)]; });
+assert.strictEqual(later, null, 'scrypt answers later');
+setTimeout(() => assert.deepStrictEqual(later, [null, hex(node.scryptSync('mat-khau', 'muoi', 16))]), 2000);
+// the plugin of the 02/12/2026 report makes its key as it loads, then deciphers with it only for an encrypted text
+{
+  const made = ctx.require('crypto').scryptSync('NRP', 'salt', 32);
+  const lock = node.createCipheriv('aes-256-cbc', node.scryptSync('NRP', 'salt', 32), Buffer.alloc(16, 1));
+  const secret = Buffer.concat([lock.update('Xin chào', 'utf8'), lock.final()]);
+  const unlock = ctx.require('crypto').createDecipheriv('aes-256-cbc', made, B.alloc(16, 1));
+  assert.strictEqual(unlock.update(B.from(secret), null, 'utf8') + unlock.final('utf8'), 'Xin chào');
+}
 assert.throws(() => C.createHash('sha512'), /chưa hỗ trợ/);
 
 // AES: what Node encrypts the app decrypts, and the other way round, in pieces too

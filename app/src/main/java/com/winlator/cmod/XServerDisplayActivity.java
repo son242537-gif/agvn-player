@@ -226,6 +226,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     private com.winlator.cmod.agvn.AgvnMemoryWatch agvnMemoryWatch;
     private com.winlator.cmod.agvn.AgvnHeatWatch agvnHeatWatch;
     private com.winlator.cmod.agvn.AgvnSlowWatch agvnSlowWatch;
+    private com.winlator.cmod.agvn.AgvnLoadingHint agvnLoadingHint; // AGVN: "Game đang nạp…" while it shows no frame
     private com.winlator.cmod.agvn.AgvnStatusLine agvnStatus; // AGVN: "Bật debug Wine" is on; how a slow start goes
     private volatile com.winlator.cmod.agvn.AgvnStartupProgress agvnStartup;
     /** AGVN: between onPause and onResume (not in picture-in-picture); UI thread. */
@@ -591,6 +592,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             Log.w("AGVN", "DXVK 1.11.1-sarek is not bundled, using 1.10.3");
             this.dxwrapperConfig.put("version", "1.10.3");
         }
+        com.winlator.cmod.agvn.AgvnVkd3d.atLaunch(shortcut, dxwrapper, this.dxwrapperConfig); // AGVN: a DirectX 12-only game gets VKD3D
 
         if (!wineInfo.isWin64()) {
             onExtractFileListener = (file, size) -> {
@@ -905,6 +907,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
         agvnHeatWatch.start();
         if (agvnSlowWatch == null) agvnSlowWatch = new com.winlator.cmod.agvn.AgvnSlowWatch(this, shortcut, this::exit); // AGVN
         agvnSlowWatch.start();
+        if (agvnLoadingHint == null) agvnLoadingHint = new com.winlator.cmod.agvn.AgvnLoadingHint(this, agvnStatus,
+                () -> agvnStartup != null && agvnStartup.starting()); // AGVN
+        agvnLoadingHint.start();
         if (agvnStatus != null) agvnStatus.followDebugSetting(preferences.getBoolean("enable_wine_debug", false)); // AGVN
         if (!isInPictureInPictureMode()) {
             agvnAway = false; // AGVN: a game that loaded on while away (agvn/AgvnLoadAway) has nothing to stop
@@ -924,6 +929,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (agvnMemoryWatch != null) agvnMemoryWatch.stop();
         if (agvnHeatWatch != null) agvnHeatWatch.stop();
         if (agvnSlowWatch != null) agvnSlowWatch.stop();
+        if (agvnLoadingHint != null) agvnLoadingHint.stop(); // AGVN
         super.onPause();
 
         if (!isInPictureInPictureMode()) {
@@ -1084,6 +1090,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (agvnMemoryWatch != null) agvnMemoryWatch.stop();
         if (agvnHeatWatch != null) agvnHeatWatch.stop();
         if (agvnSlowWatch != null) agvnSlowWatch.stop();
+        if (agvnLoadingHint != null) agvnLoadingHint.stop(); // AGVN
         super.onDestroy();
     }
 
@@ -1211,6 +1218,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
         com.winlator.cmod.agvn.AgvnFontFallback.apply(new File(container.getRootDir(), ".wine/user.reg")); // AGVN: MS Gothic etc. for Japanese games
         com.winlator.cmod.agvn.AgvnDwriteFonts.apply(new File(container.getRootDir(), ".wine"), // AGVN: DirectWrite's fonts
                 wineInfo.path != null ? new File(wineInfo.path, "share/wine/fonts") : null, imageFs.getRootDir());
+        if (com.winlator.cmod.agvn.AgvnMidiBank.apply(this, container, imageFs.getRootDir())) // AGVN: instruments for
+            containerDataChanged = true; // DirectMusic's MIDI music
 
         if (shortcut != null)
             startupSelection = shortcut.getExtra("startupSelection", String.valueOf(container.getStartupSelection()));
@@ -1280,6 +1289,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             if (!envVars.has("WINE_FAST_YIELD")) {
                 envVars.put("WINE_FAST_YIELD", "1");
             }
+            // AGVN: lookups of missing files on shared storage, from each folder's list (libagvnfastdir.so)
+            com.winlator.cmod.agvn.AgvnFastDir.apply(envVars, imageFs.wineprefix, container.drivesIterator(), imageFs.getTmpDir());
 
             ArrayList<String> bindingPaths = new ArrayList<>();
             for (String[] drive : container.drivesIterator()) {
@@ -1333,6 +1344,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
         guestProgramLauncherComponent.setEnvVars(envVars);
         com.winlator.cmod.agvn.AgvnGameTwin.prepareNote(this, shortcut); // AGVN: the same game's other entry, for the log
         if (shortcut != null) com.winlator.cmod.agvn.AgvnSessionLog.start(shortcut, envVars); // AGVN: logs of this play session
+        if (shortcut != null) com.winlator.cmod.agvn.AgvnVolumeHint.show(this); // AGVN: the phone's volume is at zero
+        com.winlator.cmod.agvn.AgvnOpenGlCheck.noteAtStart(this, graphicsDriver); // AGVN: why OpenGL goes through Zink
         if (shortcut != null && debugDialog != null) com.winlator.cmod.agvn.AgvnSessionLog.addLog(debugDialog.getLogFile()); // AGVN: and Wine's own log
         if (shortcut != null) agvnStartup = com.winlator.cmod.agvn.AgvnStartupProgress.start(this, shortcut, agvnStatus); // AGVN: a slow start shows how it goes
         guestProgramLauncherComponent.setTerminationCallback((status) -> {
@@ -2598,7 +2611,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     }
 
     private String getSelectedOpenGLDriver() {
-        return "freedreno".equalsIgnoreCase(graphicsDriver) ? "freedreno" : "zink";
+        return com.winlator.cmod.agvn.AgvnOpenGlCheck.openGl(this, graphicsDriver); // AGVN: Zink where freedreno failed
     }
 
     private void extractOpenGLDriver(File rootDir) {

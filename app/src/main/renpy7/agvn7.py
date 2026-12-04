@@ -1,0 +1,147 @@
+# -*- coding: utf-8 -*-
+# Copyright (c) 2026 agvn.io - MIT License (see LICENSE).
+#
+# What AGVN Player's start file does for a Ren'Py 6 or 7 game before Ren'Py 7.8.7 runs (main.py beside this file,
+# which librenpython7.so starts as ANDROID_PRIVATE/main.py). The same as for Ren'Py 8 (app/src/main/renpy/main.py),
+# in Python 2.7:
+#   - AGVN_RENPY_BASEDIR, AGVN_RENPY_NAME: the game's folder and launcher name; Ren'Py finds game/ from them, as
+#     "renpy.py <folder>" does on a PC.
+#   - AGVN_RENPY_QUIT_FILE: the app creates this file for "Thoat game"; the game then quits as when its window is
+#     closed on a PC.
+#   - AGVN_RENPY_STRETCH: "1" for "Toan man hinh cho moi game": config.adjust_view_size, unless the game sets it.
+#   - Ren'Py waits for the app to be in front instead of closing, and empties its image cache when Android says
+#     memory is short (agvn_mobile.py, the file Ren'Py 8 gets too): Ren'Py 7.8.7 has the same two spots.
+# Ren'Py 7 compares a script with its compiled file by the plain MD5 every Ren'Py 6.99 to 7.8 used, so a game's
+# .rpyc files are used as they are without help.
+# Written in what Python 2.7 and Python 3 both read: the test (tools/agvn/tests/test_renpy7_start.py) runs it on the
+# build machine's Python 3, and checks that nothing in it is Python 3 only.
+
+from __future__ import print_function
+
+import os
+import sys
+import threading
+import time
+
+
+def game_argv(environ):
+    """sys.argv for the game in AGVN_RENPY_BASEDIR; None when the app gave no folder."""
+
+    basedir = environ.get("AGVN_RENPY_BASEDIR")
+
+    if not basedir:
+        return None
+
+    return [os.path.join(basedir, environ.get("AGVN_RENPY_NAME") or "main") + ".py", basedir]
+
+
+def post_quit(path, modules):
+    """Asks the game to quit when the quit file is there. True when it asked."""
+
+    if not os.path.exists(path):
+        return False
+
+    pygame = modules.get("pygame_sdl2")
+    pygame.event.post(pygame.event.Event(pygame.QUIT))
+    os.unlink(path)
+    return True
+
+
+def watch_quit(path):
+    while True:
+        time.sleep(0.25)
+
+        try:
+            post_quit(path, sys.modules)
+        except Exception as e:
+            # Ren'Py not started yet: try again a little later
+            print("AGVN: quit request waits: %s" % (e,))
+            time.sleep(2)
+
+
+def whole_screen(width, height):
+    return width, height
+
+
+def stretch(modules):
+    """
+    Sets config.adjust_view_size once Ren'Py's config is there and the game has not set it; the name goes into the
+    list Ren'Py's backup of its modules leaves out, as a function of this file cannot be pickled. True when the
+    setting is in place (ours or the game's), or this Ren'Py keeps no such list.
+    """
+
+    config = modules.get("renpy.config")
+    blacklist = getattr(modules.get("renpy"), "name_blacklist", None)
+
+    if config is None or not hasattr(config, "adjust_view_size"):
+        return False
+
+    if not isinstance(blacklist, set):
+        return True
+
+    if config.adjust_view_size is None:
+        blacklist.add("renpy.config.adjust_view_size")
+        config.adjust_view_size = whole_screen
+
+    return True
+
+
+def stretch_to_screen():
+    while True:
+        time.sleep(1.0 if stretch(sys.modules) else 0.05)
+
+
+def patch_once(modules, done, install):
+    """Runs install on renpy.display.core as soon as it is imported whole. True once it has run."""
+
+    if done:
+        return True
+
+    core = modules.get("renpy.display.core")
+
+    if core is None or not hasattr(core, "Interface"):
+        return False
+
+    install(core)
+    return True
+
+
+def patch_when_imported(install):
+    done = False
+
+    while not done:
+        try:
+            done = patch_once(sys.modules, done, install)
+        except Exception as e:
+            print("AGVN: mobile: %s" % (e,))
+            return
+
+        time.sleep(0.05)
+
+
+def background(target, name, args=()):
+    thread = threading.Thread(target=target, name=name, args=args)
+    thread.daemon = True
+    thread.start()
+    return thread
+
+
+def begin(environ=os.environ):
+    """Before Ren'Py: the game's argv, and the threads that serve the app's settings."""
+
+    argv = game_argv(environ)
+
+    if argv:
+        sys.argv = argv
+
+    try:
+        import agvn_mobile
+        background(patch_when_imported, "agvn-mobile", (agvn_mobile.install,))
+    except Exception as e:
+        print("AGVN: mobile: %s" % (e,))
+
+    if environ.get("AGVN_RENPY_STRETCH") == "1":
+        background(stretch_to_screen, "agvn-stretch")
+
+    if environ.get("AGVN_RENPY_QUIT_FILE"):
+        background(watch_quit, "agvn-quit", (environ["AGVN_RENPY_QUIT_FILE"],))

@@ -28,17 +28,17 @@ public class AgvnDoctorTest {
     private static final Set<String> FIXES = new HashSet<>(Arrays.asList("restore-good", "reset", "quality-down",
             "quality-up", "dxvk-other", "dxvk-old", "dxvk-arm64ec", "driver-other", "wined3d", "godot-renderer", "godot-angle", "godot-undo",
             "render-gmem", "render-auto", "emulator-stable", "emulator-fast", "wincomponent", "power-save-settings",
-            "app-settings", "send-logs", "run-windows", "rgss-frameskip", "rgss-light", "wrapper-constants", "wrapper-clip", "wine-mono",
+            "app-settings", "send-logs", "run-windows", "rgss-frameskip", "rgss-light", "easyrpg-light", "wrapper-constants", "wrapper-clip", "wine-mono",
             "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
             "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "godot-light",
             "godot-light-renderer", "mods-off", "raw-mouse", "ue-wait", "exe-64", "exe-main", "dll-wine", "emulator-order",
-            "esync-off", "emulator-wowbox64", "page-light", "media-old", "wine-new", "vk-no-shared",
-            "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle"));
+            "esync-off", "emulator-wowbox64", "page-light", "media-old", "wine-new", "wine-11", "vk-no-shared",
+            "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address"));
     private static final Set<String> CONDITIONS = new HashSet<>(Arrays.asList("failed", "no-start", "crash", "ended",
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",
             "closed-on-start", "froze", "chromium", "helper-exe", "media-new", "gpu-room",
-            "swapchain-last", "dotnet-crash", "movie-end"));
+            "swapchain-last", "dotnet-crash", "movie-end", "windows", "at-rest"));
     static AgvnProblemCatalog catalog;
 
     @BeforeClass
@@ -410,7 +410,7 @@ public class AgvnDoctorTest {
                 "0:00:00.124088125 22712 0xb40000773b2cc9e0 WARN                    WINE wg_parser.c:1466:pad_removed_cb: No pin matching pad \"src_0\" found.",
                 "0:00:00.145314219 22712 0xb40000773b2cf500 WARN                    WINE wg_parser.c:999:sink_event_cb: Ignoring \"stream-start\" event."));
         assertEquals("movie-crash", found(ev));
-        assertEquals(Arrays.asList("wine-new", "emulator-stable", "wine-old", "send-logs"),
+        assertEquals(Arrays.asList("wine-new", "emulator-stable", "wine-11", "wine-old", "send-logs"),
                 catalog.byId("movie-crash").fixes);
         assertFalse("not a good run", ev.good());
         ev.exitKnown = true;
@@ -467,7 +467,8 @@ public class AgvnDoctorTest {
         ev.smallScreen = true;
         ev.params.put("screen", "854×480");
         assertEquals("wine-gone", found(ev));
-        assertEquals(Arrays.asList("esync-off", "wine-new", "wine-old", "send-logs"), catalog.byId("wine-gone").fixes);
+        assertEquals(Arrays.asList("esync-off", "wine-new", "wine-11", "wine-old", "send-logs"),
+                catalog.byId("wine-gone").fixes);
         assertEquals("low-resolution", found(noStartSmall("esync: up and running.")));
     }
 
@@ -499,6 +500,64 @@ public class AgvnDoctorTest {
     }
 
     @Test
+    public void aGameFrozenAtRestAfterItRanPastItsSwapChainIsOfferedTheLockFixes() {
+        // Fuck Everything (Unity 6000.3 Mono, Adreno 825, 0.1.112, 30/11/2026): its logo, steam_api64.dll, then no
+        // frame for 245 s, the busiest thread at 1% of a core; Present Wait and frame sync off or on alike
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.started = true;
+        ev.playerQuit = true;
+        ev.seconds = 270;
+        ev.shownS = 6;
+        ev.frozenS = 245;
+        ev.frozenPresses = 16;
+        ev.frozenCpu = 0.01;
+        ev.lines.addAll(AgvnSwapchainStuckTest.FUCK_EVERYTHING);
+        assertEquals("froze-waiting", found(ev));
+        assertEquals(Arrays.asList("emulator-order", "esync-off"), catalog.byId("froze-waiting").fixes.subList(0, 2));
+        ev.frozenCpu = 0.67;
+        assertNull("frozen while a thread works: loading or a loop, not threads waiting", found(ev));
+        ev.frozenCpu = -1;
+        assertNull("not measured (paused, then quit)", found(ev));
+        ev.frozenCpu = 0.01;
+        ev.runner = AgvnHtmlGame.RUNNER_RENPY;
+        assertNull("a \"Chạy nhẹ\" game has no FEX nor Wine", found(ev));
+    }
+
+    @Test
+    public void aGameFrozenWhileItSearchesForAMissingFileIsToldSo() {
+        // Kameko (Unity 6000.0 Mono, POCO F8 Pro, 01/12/2026): Mono looked for UnityEditor.CoreModule 250,000 times;
+        // libagvnfastdir.so says so in Wine's output from the 10,000th answer on
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.started = true;
+        ev.playerQuit = true;
+        ev.seconds = 120;
+        ev.shownS = 5;
+        ev.frozenS = 100;
+        ev.frozenPresses = 8;
+        ev.frozenCpu = 0.1;
+        ev.lines.addAll(AgvnSwapchainStuckTest.FUCK_EVERYTHING);
+        ev.lines.add("[AGVN] Tra tệp: 10000 lần tìm tệp không có trong thư mục game được trả lời từ danh sách đã đọc, lần"
+                + " cuối: /data/user/0/com.agvn.player/files/imagefs/home/xuser/.wine/dosdevices/f:/AGVN/KAMEKO/Kameko_Data"
+                + "/Managed/Facades/UnityEditor.CoreModule.exe");
+        assertEquals("not the threads, nor the CPU emulator", "froze-probing", found(ev));
+        assertEquals(Arrays.asList("send-logs"), catalog.byId("froze-probing").fixes);
+    }
+
+    @Test
+    public void aFrozenGameAtRestRightAfterItsSwapChainIsStillTheSwapChainsFirst() {
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.started = true;
+        ev.playerQuit = true;
+        ev.seconds = 90;
+        ev.shownS = 4;
+        ev.frozenS = 80;
+        ev.frozenPresses = 9;
+        ev.frozenCpu = 0;
+        ev.lines.addAll(AgvnSwapchainStuckTest.REPORT);
+        assertEquals("swapchain-frozen", found(ev));
+    }
+
+    @Test
     public void anElectronGameStuckOnItsFirstPageGetsItsPageInChayNhe() {
         // Electron 18 + Cocos Creator 2.4, Snapdragon 8 Elite, 0.1.68 (26/10/2026): its page and a loading bar at 0%,
         // then no frame for the last minute, the player pressing 11 times; Wine ended with 137 as the player quit
@@ -511,7 +570,8 @@ public class AgvnDoctorTest {
         ev.chromium = true;
         assertEquals("chromium-frozen", found(ev));
         // Proton 10 first: it ran that game at 30 FPS, Steam included (27/10/2026); its page in Chạy nhẹ has no Steam
-        assertEquals(Arrays.asList("wine-new", "page-light", "emulator-stable", "emulator-order", "esync-off", "send-logs"),
+        assertEquals(Arrays.asList("wine-new", "page-light", "emulator-stable", "emulator-order", "esync-off", "wine-11",
+                        "send-logs"),
                 catalog.byId("chromium-frozen").fixes);
         ev.frozenPresses = 0;
         ev.shownS = 3; // its first frames only: a loading screen
@@ -534,7 +594,7 @@ public class AgvnDoctorTest {
         ev.seconds = 9;
         ev.chromium = true;
         assertEquals("chromium-closed", found(ev));
-        assertEquals(Arrays.asList("page-light", "wine-new", "send-logs"), catalog.byId("chromium-closed").fixes);
+        assertEquals(Arrays.asList("page-light", "wine-new", "wine-11", "send-logs"), catalog.byId("chromium-closed").fixes);
         ev.chromium = false;
         assertEquals("no-start", found(ev));
         ev.chromium = true;
@@ -592,6 +652,11 @@ public class AgvnDoctorTest {
         assertEquals("killed-background", found(ev));
         ev.killedImportance = 100; // on screen: not a background clean-up
         assertNull(found(ev));
+        ev.killedReason = AgvnEvidence.REASON_TOO_MUCH; // Android's "excessive resource usage", behind another app
+        ev.killedImportance = 400;
+        assertEquals("killed-background", found(ev));
+        assertTrue(AgvnExitReason.describe(9).contains("EXCESSIVE_RESOURCE_USAGE"));
+        assertTrue("an unknown reason keeps its number", AgvnExitReason.describe(99).contains("99"));
         ev.killedReason = 10; // the player swiped AGVN away
         assertNull(found(ev));
     }
@@ -629,6 +694,46 @@ public class AgvnDoctorTest {
         ev.lowRamFreeMb = 641;
         ev.crashed = true;
         assertEquals("a crash names its own cause", "crash", found(ev));
+    }
+
+    @Test
+    public void aGameThatLeftByItselfWithRamLowDidNotRunOutOfRam() {
+        // Wizard School Exchange Student (Unity, 3D) on a POCO with 11 GB, 01/12/2026: its own test called
+        // Application.Quit(), exit code 0, with 796 and 738 MB free. Both runs read "low-ram-saved", and the game
+        // had started with the most RAM savings ever since. A heavy game is under a tenth of the RAM all the time.
+        long level = new AgvnMemoryRules(11_121).lowFreeMb;
+        assertEquals(1112, level);
+        assertEquals("a quarter of the bar's level", 278, AgvnMemoryRules.floorMb(level, 216));
+        assertEquals("Android's own level when higher", 400, AgvnMemoryRules.floorMb(level, 400));
+        assertEquals("never above the bar's", level, AgvnMemoryRules.floorMb(level, 5000));
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.started = ev.endedByGame = ev.exitKnown = ev.exitClean = true;
+        ev.seconds = 247;
+        ev.lowRamFreeMb = 796;
+        ev.lowRamFloorMb = 278;
+        ev.ramSaved = true;
+        assertFalse(ev.lowRam());
+        assertNull("it left by itself: no problem, and a run that went well", found(ev));
+        assertTrue(ev.good());
+        ev.ramSaved = false;
+        assertNull(found(ev));
+        // the same end with a code of its own, or a crash code, did fail while RAM was low
+        ev.exitClean = false;
+        assertEquals("low-ram-end", found(ev));
+        assertEquals("RAM trống thấp nhất 30 giây cuối 796 MB (mức sàn 278 MB); mã thoát 0xC0000005 (lỗi truy cập "
+                + "bộ nhớ)", ev.ramBasis(AgvnGameEnd.code(0xC0000005)));
+        // code 0 with next to no RAM left: Wine gives 0 for a process the kernel killed
+        ev.exitClean = true;
+        ev.lowRamFreeMb = 150;
+        assertEquals("low-ram-end", found(ev));
+        assertEquals("RAM trống thấp nhất 30 giây cuối 150 MB (mức sàn 278 MB); mã thoát 0", ev.ramBasis("0"));
+        // the floor not known (no memory watch): as before
+        ev.lowRamFreeMb = 796;
+        ev.lowRamFloorMb = 0;
+        assertNull(found(ev));
+        ev.exitClean = false; // nor the exit code: a game that closed with RAM low, as The Devilish Her
+        assertEquals("low-ram-end", found(ev));
+        assertEquals("RAM trống thấp nhất 30 giây cuối 796 MB; mã thoát không rõ", ev.ramBasis(null));
     }
 
     @Test
@@ -787,5 +892,56 @@ public class AgvnDoctorTest {
         assertEquals("crash", AgvnDoctor.asChanged("crash", true));
         assertTrue(AgvnDoctor.refusedScreen(AgvnDoctor.asChanged("no-start", true), true, keys, "640x360", "854x480"));
         assertFalse(AgvnDoctor.refusedScreen(AgvnDoctor.asChanged("no-start", false), false, keys, "640x360", "854x480"));
+    }
+
+    /**
+     * A game whose download did not finish: the player is told so, and how to download it whole (maintainer,
+     * 30/11/2026). A Ren'Py game in Wine stopped "Before loading the script" with "error: Error -5 while decompressing
+     * data: incomplete or truncated stream": one of its .rpa archives was cut short.
+     */
+    @Test
+    public void aBrokenDownloadIsToldAsSuch() {
+        AgvnEvidence renpy = new AgvnEvidence();
+        renpy.started = true; // its window showed, then Notepad with traceback.txt; the player closed both
+        renpy.playerQuit = true;
+        renpy.seconds = 40;
+        renpy.lines.addAll(Arrays.asList("  File \"renpy/loader.py\", line 129, in read_index",
+                "    index = loads(zlib.decompress(infile.read()))",
+                "error: Error -5 while decompressing data: incomplete or truncated stream"));
+        assertEquals("corrupt-files", found(renpy));
+        String cause = catalog.byId("corrupt-files").cause;
+        assertTrue(cause, cause.contains("Cốc Cốc") && cause.contains("ADM") && cause.contains("màn hình"));
+        assertEquals("the same words for a file Ren'Py cannot find in Wine", cause, catalog.byId("corrupt-files-wine").cause);
+
+        AgvnEvidence missing = new AgvnEvidence();
+        missing.endedByGame = true;
+        missing.lines.add("IOError: Couldn't find file 'images/bg room.png'.");
+        assertEquals("corrupt-files-wine", found(missing));
+        missing.runner = AgvnHtmlGame.RUNNER_RENPY; // Lite Run: Android tells file names by case, not a download
+        missing.scriptError = true;
+        assertEquals("light-script-error", found(missing));
+
+        AgvnEvidence html = new AgvnEvidence();
+        html.runner = AgvnHtmlGame.RUNNER_HTML;
+        html.scriptError = true;
+        html.lines.add("Failed to load: data/Map012.json");
+        assertEquals("corrupt-files", found(html));
+
+        for (String line : new String[]{"The file 'C:/Game/Game_Data/sharedassets3.assets' is corrupted! Remove it and launch",
+                "trace:msgbox:MSGBOX_OnInit L\"Corrupt data found, please verify your installation.\"",
+                "Error: Couldn't load project data at path \".\". Is the .pck file missing?",
+                "trace:msgbox:MSGBOX_OnInit L\"Unable to find file Graphics/Characters/Actor1.\"",
+                "Script 'Cache' line 106: Errno::ENOENT occurred. No such file or directory - Graphics/Pictures/title"}) {
+            AgvnEvidence ev = new AgvnEvidence();
+            ev.started = true;
+            ev.lines.add(line);
+            assertEquals(line, "corrupt-files", found(ev));
+        }
+        AgvnEvidence fine = new AgvnEvidence();
+        fine.started = true;
+        fine.playerQuit = true;
+        fine.seconds = 600;
+        fine.lines.add("info:  DXVK: Using 8 compiler threads");
+        assertNull("a game that ran well is not asked about", found(fine));
     }
 }

@@ -25,8 +25,9 @@ public final class AgvnRunMode {
     private AgvnRunMode() {}
 
     /**
-     * The "Chạy nhẹ" of the game in {@code gameDir}, in the importer's order, then the two "Tự sửa lỗi" also knows (a
-     * Ren'Py 6 or 7 game on trial, an Electron game's page); null when it has none or its profile says Windows.
+     * The "Chạy nhẹ" of the game in {@code gameDir}, in the importer's order, then the ones "Tự sửa lỗi" or "Cách chạy"
+     * also know (a Ren'Py 6 or 7 game on trial, an Electron game's page, a KiriKiri game the app's engine can read); null
+     * when it has none or its profile says Windows.
      */
     static Light lightFor(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe) {
         if (gameDir == null || !gameDir.isDirectory()) return null;
@@ -35,11 +36,15 @@ public final class AgvnRunMode {
         if (AgvnHtmlGame.useHtml(profile, index)) return new Light(AgvnHtmlGame.RUNNER_HTML, index.getAbsolutePath());
         if (AgvnRenpyGame.useRenpy(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_RENPY, null);
         if (AgvnRgssGame.useRgss(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_RGSS, null);
+        if (AgvnEasyRpgGame.useEasyRpg(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_EASYRPG, null);
         if (exe != null && AgvnGodotLight.useGodot(profile, engine, exe)) return new Light(AgvnHtmlGame.RUNNER_GODOT, null);
         if (engine == GameExeResolver.Engine.RENPY && AgvnRenpyPy2.canTry(gameDir))
             return new Light(AgvnHtmlGame.RUNNER_RENPY, null);
         File page = AgvnElectronGame.pageOf(gameDir);
-        return page != null ? new Light(AgvnHtmlGame.RUNNER_HTML, page.getPath()) : null;
+        if (page != null) return new Light(AgvnHtmlGame.RUNNER_HTML, page.getPath());
+        // a KiriKiri game none of whose archives is locked: the player's choice in "Cách chạy", never the importer's
+        boolean krkr2 = engine == GameExeResolver.Engine.KIRIKIRI && AgvnKrkr2Game.canRun(gameDir);
+        return krkr2 ? new Light(AgvnHtmlGame.RUNNER_KRKR2, null) : null;
     }
 
     public static Light lightFor(Shortcut s) {

@@ -1,0 +1,689 @@
+# AGVN Player: where the files of an official RPG Maker RTP lie in its installer (NSIS, one block a
+# file). Made by scripts/agvn/rtp/make-nsis-recipe.py; every line checked against 7-Zip's output.
+id=2003
+name=2003
+kind=nsis
+file=rpg2003_rtp_installer.zip
+size=13268108
+sha256=ddd519b50a22a2a95beeb831d29f7d7d92ae6263f953491163b446b808b66863
+entry=rpg2003_rtp_installer.exe
+props=93
+dict=8388608
+stream=13374927
+bytes=17958033
+count=675
+81484	42863	38aa7626	Backdrop/Arena.png
+124351	40806	7e8e4eef	Backdrop/Bathhouse.png
+165161	58508	4082bb88	Backdrop/Beach.png
+218186	48479	a7cacaaa	Backdrop/Bridge.png
+266669	48424	21fef9ae	Backdrop/Castle.png
+312022	65935	98278773	Backdrop/Desert.png
+373331	46288	2cbcbca0	Backdrop/Dungeon1.png
+419623	44799	c972d88d	Backdrop/Dungeon2.png
+464426	50956	5afbf46c	Backdrop/Dungeon3.png
+515386	65525	9a1e0eb9	Backdrop/Dungeon4.png
+580915	50600	916876ce	Backdrop/Dungeon5.png
+631519	52644	90c91bd8	Backdrop/Dungeon6.png
+684167	44076	2d8ca2af	Backdrop/Forest1.png
+728247	52389	bfa129cf	Backdrop/Forest2.png
+780640	50362	f0cbef28	Backdrop/Grassland.png
+831006	67348	d4d2efad	Backdrop/Graveyard.png
+898358	52204	0b8a2ed7	Backdrop/Mansion.png
+950301	49753	4cd62818	Backdrop/Mountain Road.png
+1000058	39930	de55cf4c	Backdrop/Old Town.png
+1039992	41444	b19560bd	Backdrop/Road.png
+1081440	70987	070190ec	Backdrop/Rocky Road.png
+1152431	40288	08476aa0	Backdrop/Ruins1.png
+1192723	63367	3b1f9d37	Backdrop/Ruins2.png
+1256094	48800	e3334918	Backdrop/Sea.png
+1301289	38088	e444299d	Backdrop/Ship.png
+1339381	38265	aa9b5afc	Backdrop/Sky.png
+1377650	47783	bf6d1200	Backdrop/Snow Field.png
+1425437	56363	e652844d	Backdrop/Space.png
+1481804	42070	3c9587f1	Backdrop/Swamp.png
+1523878	35447	ff3539ac	Backdrop/Temple1.png
+1559329	53967	37ed97e1	Backdrop/Temple2.png
+1613300	58984	17ff1b0d	Backdrop/Town.png
+1672288	31432	999b9429	Backdrop/Universe.png
+1703678	48064	4deb12a2	Backdrop/Wasteland.png
+1751746	5495	451c55ba	Battle/2003 Absorb.png
+1754873	4869	e999544b	Battle/2003 Axe.png
+1757033	6232	8d5816d5	Battle/2003 Barrier.png
+1759899	8269	31e4ff7f	Battle/2003 Blow.png
+1765997	4135	deb5ae4a	Battle/2003 Bow.png
+1767233	8559	d6e34e9f	Battle/2003 Breath.png
+1773518	4863	3e8a6fc1	Battle/2003 Claw.png
+1775670	7769	295eaaaa	Battle/2003 Cold.png
+1781260	4727	cbe8c6d2	Battle/2003 Cure.png
+1783260	16845	1df93b4c	Battle/2003 Dark.png
+1798293	7222	1813b81e	Battle/2003 Earth.png
+1803075	11391	266a266c	Battle/2003 Explosion.png
+1812501	19855	85db6eb5	Battle/2003 Fire.png
+1830909	4929	aa7f20ba	Battle/2003 Holy.png
+1835626	4582	c382ea45	Battle/2003 Light Pillar.png
+1837348	15788	5230ddc6	Battle/2003 Other1.png
+1852109	5218	bbe4e838	Battle/2003 Other2.png
+1854633	8972	fbc75ad6	Battle/2003 Paralysis.png
+1861813	5691	79f23e3b	Battle/2003 Recovery.png
+1864942	5749	7dae615e	Battle/2003 Revive.png
+1868060	6101	8f13960f	Battle/2003 Spear.png
+1871940	5242	1f933b1f	Battle/2003 Sword.png
+1874897	7437	787ee87e	Battle/2003 Thunder.png
+1880139	17370	07898e0d	Battle/2003 Water.png
+1895389	5575	56ff4f12	Battle/2003 Whip.png
+1898596	8547	5e241c14	Battle/2003 Wind.png
+1904783	1687	53ea8b35	Battle/Arrow.png
+1905880	2029	01ebb88e	Battle/Axe.png
+1907210	1982	e4ebfa48	Battle/Barrier.png
+1908491	1989	befccfe7	Battle/Bite.png
+1910074	4336	e2aa5f76	Battle/Blow.png
+1913815	4879	40155468	Battle/Breath.png
+1918083	4191	be35f4f5	Battle/Buff.png
+1921622	2455	71cda930	Battle/Claw.png
+1923617	10333	9032a816	Battle/Dark.png
+1933577	4165	7c005b26	Battle/Debuff.png
+1937076	3992	cecc1620	Battle/Earth.png
+1940554	7082	c88bc2f5	Battle/Explosion.png
+1947122	8049	159c0413	Battle/Fire1.png
+1954416	12861	f66ec537	Battle/Fire2.png
+1966609	3585	be102cf9	Battle/Holy.png
+1969591	7111	3163c37c	Battle/Ice.png
+1976013	11554	8aed8b94	Battle/Other.png
+1987335	5180	81a66e17	Battle/Paralysis.png
+1992249	2007	2e9c639d	Battle/Recovery.png
+1993641	2784	c73459dd	Battle/Ressurection.png
+1995860	2796	b176aa22	Battle/Spear.png
+1997936	1866	5dcd543e	Battle/Sword1.png
+1999132	2334	0dbbeff2	Battle/Sword2.png
+2000788	3944	7a4f36b7	Battle/Thunder.png
+2004224	1726	03951097	Battle/Treatment.png
+2005417	11088	00e4f317	Battle/Water.png
+2015883	2460	81e004b6	Battle/Whip.png
+2017921	2412	d5ac324e	Battle/Wind.png
+2019874	9665	63956775	BattleCharSet/Armored Warror A.png
+2028836	5836	e90c63f3	BattleCharSet/Armored Warror B.png
+2033225	9193	19d5c223	BattleCharSet/Chinese Man A.png
+2041716	5803	aa975666	BattleCharSet/Chinese Man B.png
+2046072	8375	182444e5	BattleCharSet/Chinese Woman A.png
+2053730	5214	8bd86807	BattleCharSet/Chinese Woman B.png
+2057482	8951	f75ad6d6	BattleCharSet/Female Bandit A.png
+2065746	5467	4ccd4fbc	BattleCharSet/Female Bandit B.png
+2069769	8701	fd7aec04	BattleCharSet/Female Elf A.png
+2077740	5349	cfb89071	BattleCharSet/Female Elf B.png
+2081632	9050	3545eec1	BattleCharSet/Female Fighter A.png
+2089986	5564	aefc9215	BattleCharSet/Female Fighter B.png
+2094121	9093	8352e7ee	BattleCharSet/Female Hero A.png
+2102553	5305	84e38195	BattleCharSet/Female Hero B.png
+2106392	9631	5982bf06	BattleCharSet/Female Mage A.png
+2115384	5641	148229d7	BattleCharSet/Female Mage B.png
+2119586	9234	d42cdd38	BattleCharSet/Female Monk A.png
+2128103	5297	d85b4f30	BattleCharSet/Female Monk B.png
+2131892	8469	c26881ac	BattleCharSet/Female Ninja A.png
+2139649	5230	e6d28881	BattleCharSet/Female Ninja B.png
+2143434	8557	9bc3b986	BattleCharSet/Female Pirate A.png
+2151261	5452	023c9cbc	BattleCharSet/Female Pirate B.png
+2155239	9496	c8db7bf6	BattleCharSet/Female Warrior A.png
+2163998	5723	e0f59793	BattleCharSet/Female Warrior B.png
+2168236	8531	588fbd4c	BattleCharSet/Male Bandit A.png
+2176056	5349	d013f09f	BattleCharSet/Male Bandit B.png
+2179942	8903	bcdf6a06	BattleCharSet/Male Elf A.png
+2188116	5549	473eb09f	BattleCharSet/Male Elf B.png
+2192205	9299	8031c321	BattleCharSet/Male Fighter A.png
+2200820	5573	955794a6	BattleCharSet/Male Fighter B.png
+2204948	10428	9b8bb0ac	BattleCharSet/Male Hero A.png
+2214730	5941	a1c17f8d	BattleCharSet/Male Hero B.png
+2219237	10034	285a0e23	BattleCharSet/Male Mage A.png
+2228578	6188	20a3f87a	BattleCharSet/Male Mage B.png
+2233300	9255	e4c4ae61	BattleCharSet/Male Monk A.png
+2241825	5438	66dab251	BattleCharSet/Male Monk B.png
+2245755	8388	3096aa21	BattleCharSet/Male Ninja A.png
+2253444	5162	248268b6	BattleCharSet/Male Ninja B.png
+2257183	9121	7b4f2ac5	BattleCharSet/Male Pirate A.png
+2265612	5430	ea0416ee	BattleCharSet/Male Pirate B.png
+2269578	9539	f6a319a0	BattleCharSet/Male Warrior A.png
+2278434	5616	2e07ccb7	BattleCharSet/Male Warrior B.png
+2282556	9051	73965d14	BattleCharSet/Man1 A.png
+2290883	5563	dfd1db3d	BattleCharSet/Man1 B.png
+2294961	8922	63b51f15	BattleCharSet/Man2 A.png
+2303169	5790	c1e11aa5	BattleCharSet/Man2 B.png
+2307535	9274	7875f2a6	BattleCharSet/Man3 A.png
+2316068	5655	2655615e	BattleCharSet/Man3 B.png
+2320270	8832	07975fc4	BattleCharSet/Man4 A.png
+2328460	5300	5753869c	BattleCharSet/Man4 B.png
+2332330	9144	35cab1bf	BattleCharSet/Man5 A.png
+2340742	5466	c49f2ada	BattleCharSet/Man5 B.png
+2344730	8781	2f026f8f	BattleCharSet/Samurai A.png
+2352831	5409	32022613	BattleCharSet/Samurai B.png
+2356785	8711	11b2a984	BattleCharSet/Woman1 A.png
+2364715	5403	c82161c8	BattleCharSet/Woman1 B.png
+2368627	8733	d9a6757b	BattleCharSet/Woman2 A.png
+2376608	5306	c68d72e6	BattleCharSet/Woman2 B.png
+2380436	8450	552129c7	BattleCharSet/Woman3 A.png
+2388198	5119	4c63935c	BattleCharSet/Woman3 B.png
+2391830	8929	a699873a	BattleCharSet/Woman4 A.png
+2400092	5298	425bad1e	BattleCharSet/Woman4 B.png
+2403939	9261	c5c1377d	BattleCharSet/Woman5 A.png
+2412519	5393	4fd3283b	BattleCharSet/Woman5 B.png
+2416448	5665	88fe07bd	BattleWeapon/Weapon.png
+2420477	11640	52b853c0	CharSet/Actor1.png
+2431832	12160	22e64809	CharSet/Actor2.png
+2443692	11827	77c73b88	CharSet/Actor3.png
+2455238	11803	a97b61a9	CharSet/Actor4.png
+2466741	8009	918e5809	CharSet/Animal.png
+2474422	11249	fb886f66	CharSet/Monster1.png
+2485414	16400	cca44aa3	CharSet/Monster2.png
+2501547	5821	623fcfd1	CharSet/Object1.png
+2507181	5394	6402d06b	CharSet/Object2.png
+2512400	10655	a713f1a0	CharSet/People1.png
+2522736	10799	8bb0ae2d	CharSet/People2.png
+2533236	11389	7f55a302	CharSet/People3.png
+2544303	10568	ba98ccd5	CharSet/People4.png
+2554560	10644	ba0f99a8	CharSet/People5.png
+2564911	11200	d8b14bfd	CharSet/Vehicles.png
+2575888	32109	ebe8cfc6	ChipSet/Dungeon.png
+2608001	37494	94323a1e	ChipSet/Exterior.png
+2645436	34926	c786c61e	ChipSet/Interior.png
+2680296	30404	5cb1fb27	ChipSet/Ship.png
+2710639	35006	7f8b4866	ChipSet/World.png
+2745639	28142	b580a91e	FaceSet/Actor1.png
+2773666	29491	5ee3b4a1	FaceSet/Actor2.png
+2803102	24592	b0f6d376	FaceSet/Monster.png
+2827541	30152	476ef018	FaceSet/People1.png
+2857485	27646	b427bf45	FaceSet/People2.png
+2885095	27367	f0859781	GameOver/Game Over.png
+2912466	3882	8c537421	Monster/Ahriman.png
+2916261	3067	30d6ff5c	Monster/Alligator.png
+2919293	4559	fcc5a4c3	Monster/Anaconda.png
+2923839	8599	6ec87582	Monster/Asura.png
+2932442	13132	91f13447	Monster/Bahamut.png
+2945578	3060	5e6cc1a7	Monster/Basilisk.png
+2948601	1551	6d7913a6	Monster/Bat.png
+2950094	10026	957d04e6	Monster/Behemoth.png
+2960124	4663	066d4bc1	Monster/Berserker.png
+2964721	3870	39b3346d	Monster/Big Foot.png
+2968547	6876	c8175b99	Monster/Byakko.png
+2975410	1958	91e88552	Monster/Cait Sith.png
+2977348	2385	0844b5a4	Monster/Carbuncle.png
+2979711	3562	423db4e0	Monster/Carmilla.png
+2983186	3979	f8ce6fec	Monster/Catoblepas.png
+2987168	3126	aef8fa49	Monster/Centaur.png
+2990284	2232	58852710	Monster/Centipede.png
+2992503	7698	1c4c0d9d	Monster/Cerberus.png
+3000205	5386	4ee5e003	Monster/Chimera.png
+3005595	3686	1e70b343	Monster/Cockatorice.png
+3009284	3164	a14303a6	Monster/Crab.png
+3012431	3565	a4a74565	Monster/Crawler.png
+3015989	8400	47b78062	Monster/Cyclops.png
+3024393	2892	94d95bff	Monster/Dark Elf.png
+3027268	4112	9acfc228	Monster/Dark Knight.png
+3031365	3932	96cf3355	Monster/Demon.png
+3035300	4556	34b4832b	Monster/Dragon Knight.png
+3039859	10210	140989c3	Monster/Dragon.png
+3050073	2875	0491d4b1	Monster/Elf.png
+3052884	2547	9d1c447f	Monster/Fenrir.png
+3055404	3432	6ad590ee	Monster/Gargoyle.png
+3058774	8981	32b335b8	Monster/Garuda.png
+3067759	2076	7a38b80c	Monster/Gazer.png
+3069813	8048	a32722ce	Monster/Genbu.png
+3077865	2649	c899c315	Monster/Ghost.png
+3080473	2584	72bc7097	Monster/Ghoul.png
+3083006	10328	f74cc3fd	Monster/Giant.png
+3093144	2715	398c1ab9	Monster/Goblin.png
+3095773	9261	1210dbe2	Monster/Golem.png
+3104987	2857	05f93911	Monster/Gorgon.png
+3107817	2050	a2c95230	Monster/Grell.png
+3109864	3267	f0ef7464	Monster/Griffon.png
+3113121	3218	6805e33c	Monster/Harpy.png
+3116332	1953	ed41ac49	Monster/Hornet.png
+3118275	3692	c4c51724	Monster/Horse.png
+3121907	9630	81a15503	Monster/Hydra.png
+3131541	8592	2bf0150a	Monster/Ifreet.png
+3140137	2047	53d72ec9	Monster/Imp.png
+3142181	2188	fe9b95d6	Monster/Jack-O-Lantern.png
+3144307	2486	e21ac3b0	Monster/Kappa.png
+3146767	4006	a5c43be8	Monster/Kirin.png
+3150777	2798	1d506e03	Monster/Kobold.png
+3153509	10263	2e4e35e9	Monster/Kraken.png
+3163776	9815	5459fce0	Monster/Kyuubi.png
+3173595	8524	54715acd	Monster/Lakshmi.png
+3182123	3688	a777ac76	Monster/Lamia.png
+3185807	6055	fe38b20f	Monster/Leviathan.png
+3191866	10247	6066bbdb	Monster/Lich.png
+3202117	9359	a81a4589	Monster/Lilith.png
+3211480	2944	da19f810	Monster/Lizard.png
+3214400	3145	a7e58721	Monster/Lizardman.png
+3217514	9920	ef7e7027	Monster/Mammoth.png
+3227150	5263	5799b120	Monster/Manticore.png
+3232417	2655	efe0df22	Monster/Mantis.png
+3235067	3020	3e01714d	Monster/Medusa.png
+3238074	9657	b742404a	Monster/Midgardsormr.png
+3247735	2774	82f7ac46	Monster/Mimic.png
+3250513	4346	f66bf65b	Monster/Minotaur.png
+3254838	2492	8dbe90ce	Monster/Mummy.png
+3257292	3656	aeb7a1c6	Monster/Necromancer.png
+3260927	3527	4ecacf8a	Monster/Nepenthes.png
+3264452	3096	ffd3bad4	Monster/Octopus.png
+3267538	5499	090f2539	Monster/Odin.png
+3273035	3989	5250b8d1	Monster/Ogre.png
+3277014	3575	11ad2dd3	Monster/Oni.png
+3280584	3347	43745941	Monster/Orc.png
+3283887	8514	4a486d7a	Monster/Ouroboros.png
+3292405	2379	d8ecae05	Monster/Parasite.png
+3294782	5071	c606c97a	Monster/Phoenix.png
+3299843	8628	2d509fdd	Monster/Quetzalcoatl.png
+3308475	1789	12b037bc	Monster/Remora.png
+3310242	8024	14582550	Monster/Ryuu.png
+3318270	3894	02960129	Monster/Sahagin.png
+3322083	2809	a8e1f09c	Monster/Salamander.png
+3324896	13874	107fb208	Monster/Satan.png
+3338774	2774	06b1c70b	Monster/Scorpion.png
+3341524	4454	b23a8827	Monster/Scylla.png
+3345972	5213	c63af929	Monster/Seraphim.png
+3351189	2131	a51bbba8	Monster/Shadow.png
+3353193	2863	f25bc527	Monster/Shark.png
+3356003	4246	cd5d304f	Monster/Siren.png
+3360246	2421	1fa187d7	Monster/Skeleton.png
+3362668	1773	cc3fc278	Monster/Slime.png
+3364406	2441	5c2d541e	Monster/Snake.png
+3366809	2979	7afd962f	Monster/Sorcerer.png
+3369769	2926	fd6a3ca0	Monster/Spectre.png
+3372680	4678	cfbec1ed	Monster/Sphinx.png
+3377362	2051	c1001205	Monster/Spirit.png
+3379383	7718	56a27a19	Monster/Suzaku.png
+3387105	2643	ccab0c69	Monster/Sylph.png
+3389752	1736	144025ec	Monster/Tarantula.png
+3391451	12500	ea436157	Monster/Tiamat.png
+3403955	7351	60b5ac2b	Monster/Titan.png
+3411310	2848	770285b1	Monster/Toad.png
+3414127	4446	36353cf8	Monster/Treant.png
+3418534	6978	eadd27d3	Monster/Troll.png
+3425516	5758	98650857	Monster/Undead Knight.png
+3431278	3743	305edb45	Monster/Unicorn.png
+3435025	2992	a73c5ccb	Monster/Vampire.png
+3437975	3104	ec007b4a	Monster/Werewolf.png
+3441068	3487	5609b62f	Monster/Wight.png
+3444554	3275	abee32a3	Monster/Worm.png
+3447784	2214	7109086c	Monster/Wraith.png
+3449945	6592	545b6ea8	Monster/Wyvern.png
+3456516	2868	3b4d5b65	Monster/Zombie.png
+3459344	42592	8bbc66ae	Music/2003Adventurers.mid
+3466169	10916	10459700	Music/2003Ancient City.mid
+3468762	23641	353096db	Music/2003Battle with an Evil God.mid
+3470733	25542	ba4c9043	Music/2003Beginning of a War.mid
+3476763	94402	5d402dc4	Music/2003Casino Indulgence.mid
+3489673	5220	c8020c27	Music/2003Cathedral.mid
+3491366	3252	595b2293	Music/2003Church.mid
+3492932	25530	2a832c3f	Music/2003City Bustle.mid
+3499320	50297	2d91f32a	Music/2003Colosseum.mid
+3508188	16942	30aaf464	Music/2003Creeping Darkness.mid
+3509847	42643	dc0912e9	Music/2003Cyber City.mid
+3515970	7951	a2f8f772	Music/2003DarkAltar.mid
+3517641	7566	b2775988	Music/2003Deep Memory.mid
+3519661	10635	9b7d5506	Music/2003Deserted Mansion.mid
+3521479	6693	c8c31f69	Music/2003Dream Forest.mid
+3523032	7222	b7dee85c	Music/2003Dream of Striking It Rich.mid
+3524702	5173	92a8dbed	Music/2003Dreaminess.mid
+3526059	48359	7d54481d	Music/2003Empire.mid
+3535229	27671	e01ef364	Music/2003Exploring Ruins.mid
+3537956	61424	406e0f02	Music/2003Fairy Forest.mid
+3542977	76631	8a1344f6	Music/2003Far Eastern Land.mid
+3553356	12647	0a796918	Music/2003Final Battleground.mid
+3556244	12886	ae654fe7	Music/2003Free For All.mid
+3557663	11504	9c56da1b	Music/2003Healing Spring.mid
+3559421	114307	b08c11ae	Music/2003Hero's Return.mid
+3576713	39351	6a81852c	Music/2003Ice Labyrinth.mid
+3582049	12027	08814900	Music/2003In the Eternal Flow of Time.mid
+3584150	7601	bab3be86	Music/2003Little Army's March.mid
+3585361	21971	a34a1da8	Music/2003Lonesome Journey.mid
+3587643	16074	25f98949	Music/2003Machine Fortress.mid
+3589598	28635	4876118b	Music/2003Maximum Battle.mid
+3594664	22257	0cae1516	Music/2003Otherworldly Corridor.mid
+3596884	18242	db6b31a1	Music/2003Palace Party.mid
+3600015	6080	502c92aa	Music/2003Panic.mid
+3600717	51720	f6bd8251	Music/2003Repeated Wars.mid
+3607374	16641	d62d0e4b	Music/2003Silence.mid
+3609577	4734	be2f12ee	Music/2003Snow Town.mid
+3610551	99072	6b7e252c	Music/2003Sorrow.mid
+3629983	23779	97607a8a	Music/2003Steady Breeze.mid
+3634666	71427	3a6c0ca4	Music/2003Subterranean Maze.mid
+3642953	19196	313d268a	Music/2003SunnyVillage.mid
+3649193	70921	2d0ea4fa	Music/2003Tavern.mid
+3654490	25639	04dc92ca	Music/2003Tension.mid
+3656568	8984	e1d348b4	Music/2003Village in the Valley.mid
+3658206	20261	87044679	Music/2003Village of Savages.mid
+3660393	83690	3ccd665f	Music/2003Waltz of Blessings.mid
+3668531	91543	f1a8b7b6	Music/2003Wings to the Sky.mid
+3676024	2267	d3c8983c	Music/2003Young Memories.mid
+3676965	9348	e0af4d5d	Music/Animal.mid
+3679443	63666	d133a48a	Music/Battle 1.mid
+3683055	31849	62bd86d9	Music/Battle 2.mid
+3685336	26296	15b2e3ed	Music/Battle 3.mid
+3689700	13813	46a86c77	Music/Black Market.mid
+3690873	74093	f8fa6eea	Music/Boss 1.mid
+3693198	9776	26921d58	Music/Boss 2.mid
+3694429	24471	a3c4e15b	Music/Boss 3.mid
+3697463	25836	cb2b580c	Music/Boss 4.mid
+3702334	7396	2e008b72	Music/Castle 1.mid
+3703362	7066	27d116b6	Music/Castle 2.mid
+3704236	10382	eaf318dd	Music/Castle 3.mid
+3705922	5575	0d5e1526	Music/Church.mid
+3706618	9807	b3effc8e	Music/Defeat.mid
+3707469	20383	96d01e72	Music/Demon Lord.mid
+3709743	5237	2802f135	Music/Dungeon 1.mid
+3710599	18648	b1ceb057	Music/Dungeon 2.mid
+3712834	13508	adc80171	Music/Dungeon 3.mid
+3714332	21844	c6646d7c	Music/Dungeon 4.mid
+3719093	25345	e66577f1	Music/Dungeon 5.mid
+3723328	26445	742d9615	Music/Ending 1.mid
+3725178	19181	236cdc16	Music/Ending 2.mid
+3729004	23436	0eeb88de	Music/Ending 3.mid
+3732306	3661	40397f99	Music/Exploration.mid
+3733008	15102	ca4a694c	Music/Fairy 1.mid
+3734363	6542	de0a0729	Music/Fairy 2.mid
+3735853	72636	dce4de7c	Music/Field 1.mid
+3737859	27225	5f424f06	Music/Field 2.mid
+3739578	30670	e7eb0bd4	Music/Field 3.mid
+3741143	30751	99b1e2c2	Music/Field 4.mid
+3744367	7038	f653da03	Music/Game Over 1.mid
+3745449	4247	50091bd1	Music/Game Over 2.mid
+3746247	6859	7066f505	Music/Game Over 3.mid
+3747692	7505	743a6b55	Music/Ghost Town 1.mid
+3748471	3979	8b1eaa7d	Music/Ghost Town 2.mid
+3749207	46974	8e41b360	Music/Hero 1.mid
+3750759	9928	c91b8990	Music/Hero 2.mid
+3753460	15998	70591a01	Music/In a Pinch.mid
+3755418	640	1012d7ad	Music/J2003Horn.mid
+3755785	659	93b1f74c	Music/JDoubt.mid
+3756168	1262	f325e798	Music/JEnd of Battle 1.mid
+3756739	1538	03fd41bc	Music/JEnd of Battle 2.mid
+3757405	1312	80239acd	Music/JEnd of Battle 3.mid
+3758057	1953	0df1c224	Music/JEnd of Battle 4.mid
+3759002	1276	2cdacc9f	Music/JFanfare 1.mid
+3759548	2197	46b8e250	Music/JFanfare 2.mid
+3760482	2918	d9e4551f	Music/JFanfare 3.mid
+3761533	2282	159e5db0	Music/JFanfare 4.mid
+3762219	1726	3be4a9cf	Music/JFanfare 5.mid
+3762993	2319	3fcab31f	Music/JFanfare 6.mid
+3763729	1642	124cfbb7	Music/JInn 1.mid
+3764367	736	ddc1bff9	Music/JInn 2.mid
+3764803	835	549b3ba5	Music/JItem.mid
+3765275	769	4b38eb01	Music/JJoke 1.mid
+3765710	847	6ee27dd0	Music/JJoke 2.mid
+3766174	1039	72d22da1	Music/JMystery.mid
+3766632	31028	4cc4324e	Music/Liveliness.mid
+3768089	43587	94fb3223	Music/Lively Market.mid
+3769704	26419	621b9bda	Music/Mystery 1.mid
+3772638	9841	83ad3039	Music/Mystery 2.mid
+3773619	8829	74de6d9e	Music/Mystery 3.mid
+3775287	48328	1d615db3	Music/Opening 1.mid
+3778760	26086	8b099afd	Music/Opening 2.mid
+3783634	31110	5c4459c1	Music/Opening 3.mid
+3788662	4409	200c291d	Music/Parting 1.mid
+3789799	8120	f73de50f	Music/Parting 2.mid
+3791800	13731	cccc193b	Music/Repose 1.mid
+3793411	7212	fb5afdc2	Music/Repose 2.mid
+3794302	9771	d6eccc0f	Music/Repose 3.mid
+3796444	19384	3a3a58e2	Music/SE2003Alarm.wav
+3813159	187472	5a0afea6	Music/SE2003Bird.wav
+3980328	191606	6aa6f649	Music/SE2003Bustle.wav
+4157710	151306	62af9cfe	Music/SE2003Jungle.wav
+4288710	215262	37b84c3b	Music/SE2003Wind.wav
+4495201	43922	cc6e782e	Music/SEClock.wav
+4500380	103724	9708cb13	Music/SEDownpour.wav
+4601991	126508	5ddb9257	Music/SEEarthquake.wav
+4723052	72748	740de20e	Music/SERain.wav
+4782533	234540	332a5f8c	Music/SESea.wav
+4996350	4939	bbda6df2	Music/Secret Treasure.mid
+4997152	20551	e8f55d01	Music/Ship 1.mid
+4998450	18360	1357cd53	Music/Ship 2.mid
+5000502	10112	3487e48a	Music/Ship 3.mid
+5002559	16281	d0165181	Music/Shop 1.mid
+5003836	13415	be950abc	Music/Shop 2.mid
+5004826	7499	7e64cf2d	Music/Shop 3.mid
+5005867	14166	7d680c4c	Music/Sorrow.mid
+5007229	5114	4701bdae	Music/Thief.mid
+5007911	8249	d4959430	Music/Tower 1.mid
+5009073	5515	6c2ccc21	Music/Tower 2.mid
+5010003	17062	b5e398a2	Music/Tower 3.mid
+5012898	29643	0d5b72f3	Music/Town 1.mid
+5014071	24171	971cc4ac	Music/Town 2.mid
+5015814	11339	78caed1d	Music/Town 3.mid
+5018571	18256	518a8d18	Music/Trial.mid
+5021965	27084	ddfe9b1b	Music/Vehicle 1.mid
+5023991	20724	6f912ffb	Music/Vehicle 2.mid
+5025512	21797	5b3a6bad	Music/Vehicle 3.mid
+5028281	13014	4a7b6223	Music/Victory.mid
+5029520	8749	410e3b25	Music/Village 1.mid
+5030608	10847	d3be1013	Music/Village 2.mid
+5032572	9286	5a00f891	Music/Village 3.mid
+5035119	18881	1750776d	Music/Wrath.mid
+5036407	106425	d2ca0563	Panorama/Cosmos1.png
+5142836	37144	0aa06f7b	Panorama/Dawn1.png
+5179984	97820	fe7a2844	Panorama/Dawn2.png
+5277808	203435	4cf475f0	Panorama/Dimension Rift.png
+5481247	24376	8ec35e9d	Panorama/Night Sky1.png
+5505396	64973	a9ba7930	Panorama/Night Sky2.png
+5570373	20459	9c002b01	Panorama/Planet1.png
+5590836	18429	64a0c4a4	Panorama/Planet2.png
+5609269	22891	9715dfc8	Panorama/Planet3.png
+5632164	31209	93e75349	Panorama/Sky1.png
+5663377	94873	7801ca3f	Panorama/Sky2.png
+5758254	28227	bbc7f4ba	Panorama/Sunset1.png
+5786476	83277	b4297824	Panorama/Sunset2.png
+5869757	32172	f0ca2f2d	Sound/Absorb1.wav
+5883082	51044	a88a1fae	Sound/Absorb2.wav
+5925557	23276	3a431d4a	Sound/Attack1.wav
+5945560	15404	4d304105	Sound/Attack2.wav
+5953323	31148	9213d9e4	Sound/Barrier.wav
+5973436	10092	b0027199	Sound/Barrier1.wav
+5981792	8812	d993ac2d	Sound/Barrier2.wav
+5989247	122636	ac901011	Sound/Bell.wav
+6087919	22030	330fe47b	Sound/Bite.wav
+6097644	60844	ed3dac3e	Sound/Blind.wav
+6149998	7040	ee4a2c71	Sound/Blow1.wav
+6153598	6190	e93e9736	Sound/Blow2.wav
+6156957	6012	c25c4ab6	Sound/Blow3.wav
+6161315	16118	35bfd6ce	Sound/Blow4.wav
+6169740	6668	a29a1ac8	Sound/Blow5.wav
+6174130	13398	826e9281	Sound/Blow6.wav
+6180416	14900	13d0c63e	Sound/Blow7.wav
+6185982	21420	8a6efde3	Sound/Bow1.wav
+6203313	29740	781bcf63	Sound/Bow2.wav
+6225737	37100	5270b889	Sound/Breath.wav
+6246415	23340	dab72250	Sound/Buff.wav
+6258105	13548	b8f45a1f	Sound/Buzzer1.wav
+6270036	26284	52b15a67	Sound/Buzzer2.wav
+6295083	11372	8bbed56c	Sound/Buzzer3.wav
+6299424	5130	88f3489c	Sound/Buzzer4.wav
+6301325	4720	4aee17fb	Sound/Cancel1.wav
+6302554	5602	62e5c49a	Sound/Cancel2.wav
+6305177	43470	4887e5c9	Sound/Cat.wav
+6346524	53548	52eb2c4c	Sound/Chicken.wav
+6389262	32360	a09fecf8	Sound/Chime1.wav
+6414198	57388	c8a38bd0	Sound/Chime2.wav
+6460133	4140	e26acc39	Sound/Clock.wav
+6463679	33094	cd75e1d9	Sound/Close1.wav
+6490128	34364	45af5f72	Sound/Close2.wav
+6518459	47532	900e08fb	Sound/Collapse1.wav
+6559986	25778	ef0cedc2	Sound/Collapse2.wav
+6573874	86060	4ddd2046	Sound/Combat1.wav
+6643258	65068	4570aabc	Sound/Combat2.wav
+6691153	82400	0eedb56b	Sound/Confusion.wav
+6758727	79916	9e5bc555	Sound/Cow.wav
+6826652	678	abaf5054	Sound/Cursor1.wav
+6827122	3618	e13f298f	Sound/Cursor2.wav
+6828752	13508	cb459277	Sound/Damage1.wav
+6837232	9098	c2f03325	Sound/Damage2.wav
+6844205	71724	8a2f8f02	Sound/Darkness1.wav
+6905235	66728	a3258371	Sound/Darkness2.wav
+6957826	58924	69b1c306	Sound/Darkness3.wav
+7007797	46124	1ecd17d5	Sound/Darkness4.wav
+7044874	84396	10eaf0f7	Sound/Darkness5.wav
+7117636	18922	87f149b1	Sound/Darkness6.wav
+7134290	37164	11de32cd	Sound/Debuff.wav
+7150377	11180	ecb111c0	Sound/Decision1.wav
+7159023	21548	5034b211	Sound/Decision2.wav
+7168136	14344	582a2104	Sound/Dog.wav
+7180356	36140	ea4232b5	Sound/Earth1.wav
+7211646	61228	aa77c0eb	Sound/Earth10.wav
+7261592	54060	6ea63754	Sound/Earth2.wav
+7302272	18156	17834df9	Sound/Earth3.wav
+7317909	59948	a874c720	Sound/Earth4.wav
+7371487	42540	80087afc	Sound/Earth5.wav
+7399026	47404	7d317844	Sound/Earth6.wav
+7439666	19500	21af2086	Sound/Earth7.wav
+7454106	22700	b8ea3a58	Sound/Earth8.wav
+7474302	64044	93c52417	Sound/Earth9.wav
+7528804	157740	4d936367	Sound/Earthquake1.wav
+7666666	285228	0c030cec	Sound/Earthquake2.wav
+7930631	40108	71948662	Sound/Ensnare.wav
+7967746	20396	ac234c31	Sound/Escape.wav
+7986146	16876	ea19e604	Sound/Evade1.wav
+8000401	8768	203b9018	Sound/Evade2.wav
+8004652	35372	febb9f27	Sound/Explosion1.wav
+8021255	40236	63d0430a	Sound/Explosion2.wav
+8046313	48812	941fd614	Sound/Explosion3.wav
+8074548	31980	885247ea	Sound/Explosion4.wav
+8093510	42348	142ce438	Sound/Explosion5.wav
+8122335	48812	7b4aafcb	Sound/Explosion6.wav
+8155206	48428	9e6f50bd	Sound/Explosion7.wav
+8177159	36908	030160b4	Sound/Fall1.wav
+8210740	27692	e7a61802	Sound/Fall2.wav
+8237161	19756	43eee7ff	Sound/Fire1.wav
+8248434	29228	ecf940df	Sound/Fire2.wav
+8260447	25132	33d7cc19	Sound/Fire3.wav
+8273975	27052	4a6c8124	Sound/Fire4.wav
+8289110	29740	78ad08b8	Sound/Fire5.wav
+8308712	31916	b5c44737	Sound/Fire6.wav
+8328797	33580	331c6b9d	Sound/Fire7.wav
+8349677	31596	0ed5aef5	Sound/Fire8.wav
+8369096	32684	a3846ddb	Sound/Flash1.wav
+8395781	72748	a28c1f4a	Sound/Flash2.wav
+8449651	130348	d931a846	Sound/Flash3.wav
+8556578	39468	584fcb17	Sound/Fog1.wav
+8586688	51244	0464efd5	Sound/Fog2.wav
+8632368	58156	cbd13d67	Sound/Glare.wav
+8679589	84736	72db8fca	Sound/GlassShatter.wav
+8756559	72236	016e57b9	Sound/Holy1.wav
+8813643	81196	f25c0e77	Sound/Holy2.wav
+8870698	23980	4f201e26	Sound/Holy3.wav
+8889939	78892	b1ddb996	Sound/Holy4.wav
+8956780	36652	e639211f	Sound/Holy5.wav
+8987561	74540	7658bd01	Sound/Holy6.wav
+9046432	83756	540ae4a0	Sound/Holy7.wav
+9110806	58924	86fe042f	Sound/Holy8.wav
+9163303	29484	83feb9d9	Sound/Holy9.wav
+9189717	60492	3f8dde62	Sound/Horse.wav
+9241495	24620	960b3d77	Sound/Ice1.wav
+9262403	74028	accf8f5d	Sound/Ice10.wav
+9324817	60972	3490c9c7	Sound/Ice11.wav
+9378623	38956	887488ae	Sound/Ice2.wav
+9410593	30260	a037b4d2	Sound/Ice3.wav
+9435648	63148	0368bde8	Sound/Ice4.wav
+9484286	34796	58c96e4b	Sound/Ice5.wav
+9514822	45356	acb62816	Sound/Ice6.wav
+9557125	75564	087eeb47	Sound/Ice7.wav
+9619644	73004	2008719f	Sound/Ice8.wav
+9680417	27308	b7580549	Sound/Ice9.wav
+9701021	31528	353c031a	Sound/Item1.wav
+9727626	50324	ec4e8cfd	Sound/Item2.wav
+9764364	10796	b8966245	Sound/Jump1.wav
+9774169	12908	24142a8c	Sound/Jump2.wav
+9786017	7590	02437c9d	Sound/Key.wav
+9792670	7976	379efef4	Sound/Knock.wav
+9798149	52588	a0a9b390	Sound/Lion.wav
+9842568	31596	bb7fd524	Sound/Magic1.wav
+9870041	32280	02754b3b	Sound/Magic2.wav
+9898051	131862	956f7706	Sound/Monster1.wav
+10018176	66860	d1c77e69	Sound/Monster2.wav
+10074397	33836	d1c57b92	Sound/Move.wav
+10095568	16402	0977f71f	Sound/Open1.wav
+10108472	27372	ca656f97	Sound/Open2.wav
+10130033	14884	83fc0767	Sound/Paralyze1.wav
+10140645	13612	89cfdd71	Sound/Paralyze2.wav
+10153141	37164	d791d8b1	Sound/Paralyze3.wav
+10186293	71212	ac3fab2b	Sound/Poison.wav
+10237201	43308	d1b2f5d8	Sound/Pollen.wav
+10257078	220660	a41fa5a7	Sound/Rain1.wav
+10446014	220660	100bb7c6	Sound/Rain2.wav
+10655956	49196	8b142e66	Sound/Raise1.wav
+10697565	49836	76dcaffa	Sound/Raise2.wav
+10737341	49964	8ced10fa	Sound/Raise3.wav
+10775641	41132	301512d2	Sound/Recovery1.wav
+10807706	23468	900fb07f	Sound/Recovery2.wav
+10827842	38188	1d4617a0	Sound/Recovery3.wav
+10858857	47532	e4175f16	Sound/Recovery4.wav
+10898407	94892	aa6f0530	Sound/Recovery5.wav
+10976285	43820	81cb9532	Sound/Recovery6.wav
+11011847	47532	6908e484	Sound/Recovery7.wav
+11052131	35244	84acdac5	Sound/Recovery8.wav
+11081691	48142	2612d0d7	Sound/Roar.wav
+11125446	67628	e02e2b72	Sound/Sandstorm.wav
+11181294	317998	d209b4c3	Sound/Sea1.wav
+11462332	135724	0cd0da9b	Sound/Sea2.wav
+11578707	42124	a18a79f4	Sound/Sheep.wav
+11617378	37420	6f799648	Sound/Shot1.wav
+11646142	23084	bf300599	Sound/Shot2.wav
+11664936	40236	65169d8a	Sound/Shot3.wav
+11698422	25260	26c0b64d	Sound/Silence.wav
+11719793	12112	b7a52aad	Sound/Slash1.wav
+11726213	6820	9b6c979f	Sound/Slash10.wav
+11730971	7592	8dd61ca7	Sound/Slash11.wav
+11736093	9320	c0c0808f	Sound/Slash2.wav
+11742753	9682	504b33fc	Sound/Slash3.wav
+11748927	8652	6b8b102f	Sound/Slash4.wav
+11754283	8622	c40861f1	Sound/Slash5.wav
+11759676	8400	0b93920a	Sound/Slash6.wav
+11765266	8842	fa1acbe8	Sound/Slash7.wav
+11770042	7482	5c165f59	Sound/Slash8.wav
+11774882	9650	1b57f1fb	Sound/Slash9.wav
+11782133	41516	8d8b13c3	Sound/Sleep.wav
+11811982	37164	691cfb94	Sound/Song.wav
+11841809	8768	30e48269	Sound/Switch1.wav
+11843822	3728	b4334723	Sound/Switch2.wav
+11845209	11410	e524e575	Sound/Sword1.wav
+11850637	30010	64aa2650	Sound/Sword2.wav
+11861606	17442	cc5454aa	Sound/Sword3.wav
+11869646	37396	eea1eb34	Sound/Teleport1.wav
+11888419	54558	5f4598ce	Sound/Teleport2.wav
+11910518	47916	eb1c6736	Sound/Thunder1.wav
+11954212	42796	f0672b11	Sound/Thunder10.wav
+11991872	18156	ea00c85c	Sound/Thunder2.wav
+12008896	31244	b289f2c9	Sound/Thunder3.wav
+12036890	43564	529a1d2a	Sound/Thunder4.wav
+12074917	35116	2ac7289b	Sound/Thunder5.wav
+12106766	54572	148144c3	Sound/Thunder6.wav
+12155502	54956	031e6824	Sound/Thunder7.wav
+12205122	35628	706b5406	Sound/Thunder8.wav
+12236702	84524	161af3b0	Sound/Thunder9.wav
+12314959	70700	490bb862	Sound/Tiger.wav
+12375580	50732	42bc075f	Sound/Water1.wav
+12412674	45612	e982fcc5	Sound/Water2.wav
+12446712	47916	5dbd288f	Sound/Water3.wav
+12483184	42028	f4f2f4ce	Sound/Water4.wav
+12515488	70956	6cb95ca0	Sound/Water5.wav
+12573242	71212	56c01ee3	Sound/Water6.wav
+12636016	44844	717d6559	Sound/Wave1.wav
+12675149	63916	ab78e8a7	Sound/Wave2.wav
+12733630	46124	cbbe168f	Sound/Wind1.wav
+12768962	54572	67c43a61	Sound/Wind10.wav
+12817021	51500	6f7d6957	Sound/Wind11.wav
+12864344	71212	10f3795e	Sound/Wind2.wav
+12920688	42796	810fba0f	Sound/Wind3.wav
+12957063	11372	fc7b4960	Sound/Wind4.wav
+12965160	56876	770ad696	Sound/Wind5.wav
+13017469	50860	0a68563a	Sound/Wind6.wav
+13060093	5330	6685dd3b	Sound/Wind7.wav
+13064884	73772	8a25407c	Sound/Wind8.wav
+13128555	36460	73c84a4e	Sound/Wind9.wav
+13161980	2075	e9afcba1	System/System.png
+13163950	2783	2b068180	System/SystemA.png
+13166552	3018	a42d66cb	System/SystemB.png
+13169495	3045	93c718ff	System/SystemC.png
+13172425	1437	90947f58	System2/System2A.png
+13173230	1604	1fcc8ec6	System2/System2B.png
+13174171	1526	27af6996	System2/System2C.png
+13175045	39218	baf7fc73	Title/Title1.png
+13214267	65527	0bf0e24f	Title/Title2.png
+13279798	42511	c266f56d	Title/Title3.png
+13322313	41800	45f25d19	Title/Title4.png

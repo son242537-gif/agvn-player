@@ -1,5 +1,13 @@
 {
   "problems": {
+    "corrupt-files": {
+      "title": "Game yang diunduh rusak: ada file yang hilang atau rusak",
+      "cause": "Game berhenti karena salah satu filenya hilang atau rusak. Masalahnya ada pada file game yang diunduh (unduhan belum selesai, atau ekstrak terputus), bukan pada aplikasi atau ponsel Anda. Cara memperbaiki: hapus folder game dan file arsip lama, lalu unduh ulang dengan Cốc Cốc atau ADM (Advanced Download Manager). Selama mengunduh, jangan berpindah-pindah tab atau aplikasi lain, dan biarkan layar tetap menyala agar unduhan tidak terputus. Setelah selesai, ekstrak lalu tambahkan game lagi."
+    },
+    "corrupt-files-wine": {
+      "title": "Game yang diunduh rusak: ada file yang hilang atau rusak",
+      "cause": "Game berhenti karena salah satu filenya hilang atau rusak. Masalahnya ada pada file game yang diunduh (unduhan belum selesai, atau ekstrak terputus), bukan pada aplikasi atau ponsel Anda. Cara memperbaiki: hapus folder game dan file arsip lama, lalu unduh ulang dengan Cốc Cốc atau ADM (Advanced Download Manager). Selama mengunduh, jangan berpindah-pindah tab atau aplikasi lain, dan biarkan layar tetap menyala agar unduhan tidak terputus. Setelah selesai, ekstrak lalu tambahkan game lagi."
+    },
     "light-script-error": {
       "title": "Game error saat Mode Ringan",
       "cause": "Game melaporkan error: {error}. Jika game berhenti atau berjalan tidak benar, versi Windows game biasanya bisa berjalan."
@@ -92,6 +100,14 @@
       "title": "Game membeku tepat setelah mengganti mode gambar",
       "cause": "Game baru saja mengganti resolusi atau mengaktifkan vsync (DXVK membangun ulang swapchain, biasanya saat masuk menu), lalu tidak menggambar frame lagi dan diam: game menunggu layar memberi tahu bahwa frame sebelumnya sudah tampil, tetapi pemberitahuan itu tidak pernah datang. Dengan Present Wait dimatikan, game tidak menunggu pemberitahuan ini lagi. Jika belum berhasil, \"Sinkron frame\" membuat game menunggu tiap frame dengan cara lain."
     },
+    "froze-probing": {
+      "title": "Game mencari file yang tidak ada puluhan ribu kali",
+      "cause": "Game macet karena berulang kali mencari file yang tidak ada di foldernya, puluhan ribu kali (umum di game Unity: Mono mencari DLL yang hanya ada di Unity Editor). Di PC setiap pencarian hampir tidak memakan waktu; di penyimpanan Android setiap pencarian jauh lebih lambat, sehingga game bisa diam beberapa menit sebelum berjalan lagi. Aplikasi sudah menjawab pencarian ini secepat mungkin. Coba tunggu beberapa menit lagi; jika game masih diam, kirim log agar AGVN bisa memeriksa lebih lanjut. Ini bukan kesalahan game atau ponsel, dan perbaikan emulator CPU tidak membantu."
+    },
+    "froze-waiting": {
+      "title": "Game macet: thread game saling menunggu tanpa akhir",
+      "cause": "Game berhenti menggambar dan diam saja sementara CPU hampir tidak bekerja: game tidak lagi memuat apa pun, thread-nya saling menunggu dan tidak ada yang berjalan lagi (sering saat memuat adegan atau tepat setelah game mulai). Ini bukan masalah data game: masalahnya ada pada cara emulator CPU atau Wine menjalankan thread game di ponsel. Menurunkan Grafis tidak membantu. Setiap perbaikan di bawah membuat game sedikit lebih lambat, jadi aplikasi hanya menawarkannya saat game macet seperti ini."
+    },
     "dxvk-map-32": {
       "title": "Versi 32-bit game tidak bisa memakai memori grafis",
       "cause": "Game sedang menjalankan versi 32-bit. Dengan driver grafis yang dipilih, DXVK (bagian yang mengubah DirectX ke Vulkan) tidak bisa memberikan memori grafis ke program 32-bit, jadi DirectX tidak bisa dibuat dan game tidak bisa menggambar apa pun, walau jendelanya tetap terbuka. Game Ren'Py juga begitu: saat OpenGL tidak berjalan, game menggambar dengan DirectX. Versi 64-bit game, jika ada, tidak punya batasan ini. Mengganti versi DXVK tidak membantu."
@@ -147,10 +163,6 @@
     "memory": {
       "title": "Game kehabisan RAM",
       "cause": "Game butuh RAM lebih banyak daripada yang masih kosong di ponsel Anda. Mulai pembukaan berikutnya, aplikasi otomatis memakai tingkat hemat RAM tertinggi yang dimiliki game ini."
-    },
-    "corrupt-files": {
-      "title": "File game rusak",
-      "cause": "Salah satu file game rusak atau belum selesai disalin. Salin ulang folder game dari versi aslinya."
     },
     "file-not-found": {
       "title": "File game tidak ditemukan",

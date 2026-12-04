@@ -53,4 +53,13 @@ assert.strictEqual(gl.calls[3][7], tileset);
 const pixels = new Uint8Array(4); // the 9-argument form with its own size and pixels: untouched
 gl.texImage2D(0x0DE1, 0, 0x1908, 1, 1, 0, 0x1908, 0x1401, pixels);
 assert.strictEqual(gl.calls[4][9], pixels);
+
+// loaded again after the browser took the WebGL context away (html-recover.js): 2048 px at most from then on
+ctx.__agvnTextureCap = 2048;
+const parallax = { src: 'http://localhost/img/parallaxes/Map012.png', width: 4096, height: 3072 };
+gl.texImage2D(0x0DE1, 0, 0x1908, 0x1908, 0x1401, parallax);
+assert.strictEqual(gl.calls[5][6].width, 2048);
+assert.strictEqual(gl.calls[5][6].height, 1536);
+gl.texImage2D(0x0DE1, 0, 0x1908, 0x1908, 0x1401, sheet);
+assert.strictEqual(gl.calls[6][6], sheet, 'a picture under the cap is left alone');
 console.log('html textures: ok');

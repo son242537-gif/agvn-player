@@ -68,12 +68,41 @@ public class AgvnRenpyPy2Test {
         assertEquals("copied once, never over the trial's own", 0, AgvnRenpyPy2.prepareSaves(r7, logs));
         assertEquals("game/saves/persistent", new String(Files.readAllBytes(new File(r7, "game/saves/persistent").toPath()),
                 StandardCharsets.UTF_8));
-        Map<String, String> env = AgvnRenpyGame.environment(new File("/data/renpy8"), r7, logs, "/base.apk", new File("/q"));
+        File q = new File("/q");
+        Map<String, String> env = AgvnRenpyGame.environment(new File("/data/renpy8"), r7, logs, "/base.apk", q, true);
         assertEquals("Ren'Py's first save folder is ANDROID_OLD_PUBLIC/game/saves", logs.getPath(), env.get("ANDROID_OLD_PUBLIC"));
         assertEquals("1", env.get("AGVN_RENPY_PY2"));
         Map<String, String> r8 = AgvnRenpyGame.environment(new File("/data/renpy8"), game("r85", "lib/py3-windows-x86_64/"),
-                logs, "/base.apk", new File("/q"));
+                logs, "/base.apk", q, false);
         assertFalse(r8.containsKey("AGVN_RENPY_PY2"));
+        // on Ren'Py 7 itself the game's saves are its own: in the game's folder, where its Windows version reads them
+        File engine7 = new File("/data/renpy7");
+        Map<String, String> seven = AgvnRenpyGame.environment(engine7, r7, logs, "/base.apk", q, false);
+        assertEquals(r7.getPath(), seven.get("ANDROID_OLD_PUBLIC"));
+        // spelled as the machine running the tests spells paths: a Windows PC writes it with backslashes
+        assertEquals(engine7.getPath(), seven.get("ANDROID_PRIVATE"));
+        assertFalse(seven.containsKey("AGVN_RENPY_PY2"));
+    }
+
+    @Test
+    public void aRenpy7GameGoesToRenpy7UnlessItsTrialHasSaves() throws Exception {
+        assertTrue(AgvnRenpy7.wanted(true, 2, false));
+        assertFalse("its trial's saves are Ren'Py 8's, which Ren'Py 7 cannot read", AgvnRenpy7.wanted(true, 2, true));
+        assertFalse("a Ren'Py 8 game", AgvnRenpy7.wanted(true, 3, false));
+        assertFalse("a folder that is no Ren'Py game", AgvnRenpy7.wanted(true, 0, false));
+        assertFalse("an APK without Ren'Py 7", AgvnRenpy7.wanted(false, 2, false));
+        File saves = new File(tmp.getRoot(), "AGVN-Player/renpy/seven/game/saves");
+        assertFalse("no folder yet", AgvnRenpy7.hasFiles(saves));
+        assertTrue(saves.mkdirs());
+        assertFalse("an empty folder", AgvnRenpy7.hasFiles(saves));
+        assertTrue(new File(saves, "persistent").createNewFile());
+        assertFalse("a file with nothing in it", AgvnRenpy7.hasFiles(saves));
+        Files.write(new File(saves, "persistent").toPath(), "x".getBytes(StandardCharsets.UTF_8));
+        assertTrue(AgvnRenpy7.hasFiles(saves));
+        assertFalse(AgvnRenpy7.hasFiles(null));
+        assertEquals("renpy7", AgvnRenpyFiles.dir(7));
+        assertEquals("renpy8", AgvnRenpyFiles.dir(8));
+        assertEquals("agvn/renpy7.zip", AgvnRenpyFiles.zip(7));
     }
 
     @Test

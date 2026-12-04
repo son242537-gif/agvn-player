@@ -7,7 +7,11 @@
   Chạy trong C:\AGVN\ap (PowerShell). Cần: Git, khoá ký (keystore.properties) và GitHub CLI đã đăng nhập
   (winget install GitHub.cli, rồi gh auth login một lần). Commit đang dựng phải đã push lên GitHub.
 
-  Một kênh duy nhất: mọi máy nhận cùng một bản.
+  Hai kênh (quyết định 01/12/2026):
+  - Mặc định: bản cho MỌI máy (release v<phiên bản>, GitHub đánh dấu "latest").
+  - -BanThu: bản thử. Chỉ máy đã bật "Nhận bản thử" trong Cập nhật ứng dụng mới thấy. Bản thử là MỘT pre-release có
+    thẻ cố định "ban-thu", mỗi lần chạy thay bản thử trước; "latest" không bao giờ trỏ tới nó. Trong app bản thử có
+    tên <phiên bản>-thu<mã>. Việc lớn nên lên bản thử trước, ổn vài ngày rồi mới phát hành cho mọi máy với mã cao hơn.
   - Phiên bản lấy từ gradle.properties (AGVN_VERSION_CODE, AGVN_VERSION_NAME). Mã phải lớn hơn bản đang đăng,
     vì Android chỉ cài đè bản có mã lớn hơn.
   - Ghi chú lấy từ docs\agvn\release\ghi-chu-phat-hanh-v<phiên bản>.txt, hoặc từ -Notes / -NotesFile.
@@ -18,11 +22,14 @@
   powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -DryRun
+.EXAMPLE
+  powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -BanThu
 #>
 param(
     [string]$Notes = "",
     [string]$NotesFile,
     [string]$Keystore = "C:\AGVN\Keys\keystore.properties",
+    [switch]$BanThu,
     [switch]$DryRun
 )
 # Errors are checked one by one: with "Stop", Windows PowerShell 5.1 turns any stderr line of git/gh into a failure
@@ -71,13 +78,20 @@ $code = [int](($props | Select-String '^AGVN_VERSION_CODE=(\d+)').Matches[0].Gro
 $name = ($props | Select-String '^AGVN_VERSION_NAME=(.+)$').Matches[0].Groups[1].Value.Trim()
 if ($name -notmatch '^\d+\.\d+\.\d+$') { Stop-With "AGVN_VERSION_NAME trong gradle.properties phải có dạng 0.1.3." }
 $tag = "v$name"
+$buildName = $name
+$title = "AGVN Player $name"
+# -BanThu: one pre-release with the fixed tag "ban-thu" (AgvnUpdateInfo.BETA_TAG), which "latest" never names
+if ($BanThu) { $tag = "ban-thu"; $buildName = "$name-thu$code"; $title = "AGVN Player $name (bản thử, mã $code)" }
 if (-not $DryRun) {
     $published = Get-PublishedCode "$Releases/latest/download/agvn-update.txt"
+    # newer than the test build too: a phone on the test build moves on only to a higher code
+    $test = Get-PublishedCode "$Releases/download/ban-thu/agvn-update.txt"
+    if ($test -gt $published) { $published = $test }
     if ($code -le $published) {
         Stop-With "Bản $name (mã $code) không mới hơn bản đang đăng (mã $published). Bản mới đã chuẩn bị trên GitHub thì: git fetch origin, git checkout <nhánh của bản đó>, git pull. Nếu chưa có: tăng AGVN_VERSION_CODE và AGVN_VERSION_NAME trong gradle.properties."
     }
     cmd /c "gh release view $tag --repo $Repo >nul 2>&1"
-    if ($LASTEXITCODE -eq 0) {
+    if ($LASTEXITCODE -eq 0 -and -not $BanThu) {
         # a run that stopped after "gh release create --draft" leaves a draft: phones never see one
         $draft = "$(gh release view $tag --repo $Repo --json isDraft --jq .isDraft 2>$null)".Trim()
         if ($draft -eq "true") {
@@ -85,15 +99,30 @@ if (-not $DryRun) {
         }
         Stop-With "Release $tag đã có trên GitHub. Cần tăng phiên bản trong gradle.properties."
     }
+    # Proton 11 is never in the APK: the app downloads it from the thanh-phan-1 release when a game needs it
+    # (AgvnWine11.ASSET). A build that offers it to players must find it there: see docs/agvn/proton-11.md
+    $parts = "$(gh release view thanh-phan-1 --repo $Repo --json assets 2>$null)"
+    if ($parts -notmatch 'proton-11\.0-3-arm64ec\.wcp') {
+        Stop-With "Release thanh-phan-1 chưa có tệp proton-11.0-3-arm64ec.wcp, mà bản này mời người chơi tải Proton 11 từ đó. Làm theo mục Việc anh Sơn cần làm trong docs\agvn\proton-11.md, rồi chạy lại script."
+    }
+    # AGVN_OPTIONAL_PARTS=download leaves Proton 10 and Wine Mono out of the APK as well (app/build.gradle): the
+    # app downloads them from the same release (AgvnParts.PROTON10, AgvnParts.MONO)
+    if ($props | Select-String '^AGVN_OPTIONAL_PARTS=download\s*$') {
+        foreach ($part in @('proton-10.0-4-arm64ec.wcp', 'wine-mono-9.3.1-x86.tar.xz')) {
+            if ($parts -notmatch [regex]::Escape($part)) {
+                Stop-With "Release thanh-phan-1 chưa có tệp $part, mà bản này không gói sẵn nó trong APK (AGVN_OPTIONAL_PARTS=download). Xem docs\agvn\thanh-phan-tai-khi-can.md, rồi chạy lại script."
+            }
+        }
+    }
 }
-$defaultNotes = "docs\agvn\release\ghi-chu-phat-hanh-$tag.txt"
+$defaultNotes = "docs\agvn\release\ghi-chu-phat-hanh-v$name.txt"
 if ($NotesFile) { $Notes = (Get-Content -Encoding UTF8 -Raw -ErrorAction Stop $NotesFile).Trim() }
 elseif (-not $Notes -and (Test-Path $defaultNotes)) { $Notes = (Get-Content -Encoding UTF8 -Raw $defaultNotes).Trim() }
 if (-not $Notes) { $Notes = "AGVN Player $name" }
-Write-Host "Dựng AGVN Player $name (mã $code) cho release $tag..." -ForegroundColor Cyan
+Write-Host "Dựng AGVN Player $buildName (mã $code) cho release $tag..." -ForegroundColor Cyan
 
 $env:AGVN_VERSION_CODE = "$code"
-$env:AGVN_VERSION_NAME = $name
+$env:AGVN_VERSION_NAME = $buildName
 if (-not $env:AGVN_KEYSTORE_PROPS) { $env:AGVN_KEYSTORE_PROPS = $Keystore }
 & .\gradlew.bat testReleaseUnitTest assembleRelease --no-daemon "-PagvnRequireReleaseSigning=true"
 if ($LASTEXITCODE -ne 0) { Stop-With "Dựng APK thất bại (xem lỗi ở trên)." }
@@ -107,7 +136,7 @@ $apk = Join-Path $out $apkName
 Copy-Item app\build\outputs\apk\release\app-release.apk $apk -Force -ErrorAction Stop
 $hash = (Get-FileHash $apk -Algorithm SHA256).Hash.ToLower()
 $size = (Get-Item $apk).Length
-$lines = @("# AGVN Player: thông tin bản cập nhật cho mục Cập nhật ứng dụng", "versionCode=$code", "versionName=$name",
+$lines = @("# AGVN Player: thông tin bản cập nhật cho mục Cập nhật ứng dụng", "versionCode=$code", "versionName=$buildName",
     "apk=$Releases/download/$tag/$apkName", "size=$size", "sha256=$hash")
 foreach ($line in ($Notes -split "`r?`n")) { if ($line.Trim()) { $lines += "notes=$($line.Trim())" } }
 $manifest = Join-Path $out "agvn-update.txt"
@@ -119,14 +148,25 @@ Write-Host "APK: $apk ($([math]::Round($size / 1MB)) MB)"
 if ($DryRun) { Write-Host "Chạy thử (-DryRun): không đăng lên GitHub."; exit 0 }
 
 # A draft first, published once both files are in: phones never see agvn-update.txt pointing to a missing APK
-gh release create $tag $apk $manifest --repo $Repo --target $commit --title "AGVN Player $name" --notes-file $notesFile --draft
+if ($BanThu) {
+    # the test build before this one goes, with its tag: the tag is made again on the commit built now
+    cmd /c "gh release delete $tag --repo $Repo --yes --cleanup-tag >nul 2>&1"
+    gh release create $tag $apk $manifest --repo $Repo --target $commit --title $title --notes-file $notesFile --draft --prerelease
+} else {
+    gh release create $tag $apk $manifest --repo $Repo --target $commit --title $title --notes-file $notesFile --draft
+}
 if ($LASTEXITCODE -ne 0) {
     # the upload broke off: the draft this run made goes, so that the next run starts clean
     $draft = "$(gh release view $tag --repo $Repo --json isDraft --jq .isDraft 2>$null)".Trim()
     if ($draft -eq "true") { cmd /c "gh release delete $tag --repo $Repo --yes >nul 2>&1" }
     Stop-With "Không tạo được release $tag (mạng chập chờn khi tải APK lên?). Chạy lại script."
 }
-gh release edit $tag --repo $Repo --draft=false --latest
+# A pre-release is never "latest": phones without "Nhận bản thử" go on reading the release before it
+if ($BanThu) { gh release edit $tag --repo $Repo --draft=false --prerelease } else { gh release edit $tag --repo $Repo --draft=false --latest }
 if ($LASTEXITCODE -ne 0) { Stop-With "Đã tải lên nhưng chưa công bố được release ${tag}: mở trang Releases trên GitHub và bấm Publish." }
-Write-Host "Xong: AGVN Player $name đã đăng. Trên điện thoại: Cài đặt > Cập nhật ứng dụng > Kiểm tra cập nhật." -ForegroundColor Green
+if ($BanThu) {
+    Write-Host "Xong: bản thử $buildName đã đăng. Chỉ máy đã bật 'Nhận bản thử' (Cài đặt > Cập nhật ứng dụng) mới thấy." -ForegroundColor Green
+} else {
+    Write-Host "Xong: AGVN Player $name đã đăng. Trên điện thoại: Cài đặt > Cập nhật ứng dụng > Kiểm tra cập nhật." -ForegroundColor Green
+}
 Write-Host "Muốn cài bằng cáp thì dùng đúng APK này: adb install -r $apk"

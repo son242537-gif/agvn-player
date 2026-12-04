@@ -30,6 +30,7 @@ public final class AgvnUnpackFlow {
      * goes on to the settings preview of the game. {@code onImported}: after the game was added (may be null).
      */
     public static void run(MainActivity a, File archive, Runnable onImported, After after) {
+        AgvnNewArchive.seen(a, archive); // unpacked by the player's own choice: not offered as "new in Download"
         AgvnUnpackCheck.step(a, archive, null, null, 0, onImported, after);
     }
 

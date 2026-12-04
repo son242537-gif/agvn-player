@@ -19,6 +19,15 @@ final class Xp3Fixture {
      * index flagged "continue"; {@code packIndex}, {@code packFiles}: zlib.
      */
     static byte[] archive(boolean v2, boolean packIndex, boolean packFiles, String[] names, byte[][] contents) {
+        return archive(v2, packIndex, packFiles, names, contents, null);
+    }
+
+    /**
+     * As above; {@code kept[i]}, when not null, is what the archive stores in place of {@code contents[i]}: a file
+     * locked with a game's key keeps the size and the sum of its real content in the index.
+     */
+    static byte[] archive(boolean v2, boolean packIndex, boolean packFiles, String[] names, byte[][] contents,
+            byte[][] kept) {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         out.write(MARK, 0, MARK.length);
         int header = v2 ? MARK.length + 8 + 4 + 1 + 8 + 8 : MARK.length + 8;
@@ -26,7 +35,8 @@ final class Xp3Fixture {
         ByteArrayOutputStream index = new ByteArrayOutputStream();
         for (int i = 0; i < names.length; i++) {
             long offset = out.size();
-            byte[] stored = packFiles ? zlib(contents[i]) : contents[i];
+            byte[] bytes = kept != null && kept[i] != null ? kept[i] : contents[i];
+            byte[] stored = packFiles ? zlib(bytes) : bytes;
             out.write(stored, 0, stored.length);
             byte[] name = names[i].getBytes(StandardCharsets.UTF_16LE);
             ByteBuffer info = le(4 + 8 + 8 + 2 + name.length).putInt(0).putLong(contents[i].length).putLong(stored.length)

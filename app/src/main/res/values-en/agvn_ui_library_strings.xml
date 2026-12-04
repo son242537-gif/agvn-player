@@ -35,6 +35,8 @@
     <string name="agvn_ui_library_export">Export</string>
     <string name="agvn_ui_library_repair">Auto Fix</string>
     <string name="agvn_ui_library_send_logs">Send logs</string>
+    <string name="agvn_ui_library_share_config">Share settings</string>
+    <string name="agvn_ui_library_share_config_failed">Could not put this game\'s settings together.</string>
     <string name="agvn_ui_library_pick_many">Select several games (to remove)</string>
     <string name="agvn_ui_library_remove_from_library">Remove from library</string>
     <string name="agvn_ui_library_exit_pick">Stop selecting</string>

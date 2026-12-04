@@ -91,7 +91,7 @@ public final class AgvnMediaFoundation {
 
     /** True when the game can switch to the old way: it runs Proton 9 ({@link AgvnWine10}) and does not read so yet. */
     static boolean canReadOldWay(Shortcut s) {
-        return !AgvnWine10.runs(s.container) && !oldSource(s);
+        return !AgvnWine10.newer(s.container) && !oldSource(s);
     }
 
     /** "Đọc phim bằng cách cũ của Wine" for a game that can switch to it ({@link #canReadOldWay}); else null. */

@@ -39,6 +39,8 @@ public final class AgvnSessionTrack {
     private static final AtomicInteger pressesSinceFrame = new AtomicInteger(), framesSeen = new AtomicInteger();
     private static final AtomicInteger pressesInStretch = new AtomicInteger();
     private static long lowRamAtMs, lowRamFreeMb = -1;
+    /** The RAM bar's level, and the level under which free RAM is all but gone ({@link AgvnMemoryRules#floorMb}). */
+    private static long lowRamLevelMb, lowRamFloorMb;
     private static long usedAtMs, usedMb = -1, usedBeforeMb = -1;
 
     private AgvnSessionTrack() {}
@@ -67,6 +69,7 @@ public final class AgvnSessionTrack {
         AgvnGameEnd.reset();
         AgvnMovieEnd.reset();
         AgvnUnrealBox.reset();
+        AgvnFrozenRest.reset();
         AgvnGamePause.reset(System.nanoTime());
         stoppedAtStartNs = AgvnGamePause.pausedNs(System.nanoTime());
     }
@@ -214,9 +217,24 @@ public final class AgvnSessionTrack {
 
     /** A memory sample while the game plays: {@code freeMb} under {@code lowFreeMb}, the RAM bar's level, is kept. */
     static synchronized void memory(long nowMs, long freeMb, long lowFreeMb) {
+        lowRamLevelMb = lowFreeMb;
         if (freeMb < 0 || freeMb >= lowFreeMb) return;
         lowRamAtMs = nowMs;
         lowRamFreeMb = freeMb;
+    }
+
+    /** The memory watch starts: under {@code floorMb} of free RAM the phone has none left to give. */
+    static synchronized void ramFloor(long floorMb) {
+        lowRamFloorMb = floorMb;
+    }
+
+    static synchronized long lowRamFloorMb() {
+        return lowRamFloorMb;
+    }
+
+    /** The RAM bar's level (MB), 0 before the first memory sample. */
+    static synchronized long lowRamLevelMb() {
+        return lowRamLevelMb;
     }
 
     /** The free RAM (MB) of the last sample under the RAM bar's level, if within {@code withinMs}; else -1. */

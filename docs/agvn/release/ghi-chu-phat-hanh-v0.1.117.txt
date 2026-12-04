@@ -1,0 +1,5 @@
+AGVN Player v0.1.117 - agvn.io
+
+Thay đổi:
+- Bỏ mục "Tải game từ đường dẫn" (tải từ Pixeldrain), vì đó là đường tải chậm nhất. Hãy tải game bằng trình duyệt ở nơi nào cũng được (MediaFire, Buzz, Drive, Pixeldrain), rồi mở lại AGVN Player: app thấy tệp nén mới trong Download và mời giải nén ngay.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

@@ -126,7 +126,9 @@ public class WineInfo implements Parcelable {
         ContentProfile wineProfile = contentsManager.getProfileByEntryName(identifier);
 
         if (wineProfile != null && (wineProfile.type == ContentProfile.ContentType.CONTENT_TYPE_WINE || wineProfile.type == ContentProfile.ContentType.CONTENT_TYPE_PROTON)) {
-            identifier = identifier.substring(0, identifier.length() - 2).toLowerCase();
+            // AGVN: "-<versionCode>" off, whatever its length; "length() - 2" took one digit for granted, and
+            // Proton 11.0-3's package is version 18 (it would have run on the first Wine's files)
+            identifier = identifier.replaceFirst("-\\d+$", "").toLowerCase();
         }
 
         Matcher matcher = pattern.matcher(identifier);

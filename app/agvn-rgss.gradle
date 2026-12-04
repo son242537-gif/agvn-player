@@ -22,7 +22,12 @@ def rgssPackage = "com.winlator.cmod.agvn.sdl"
 def rgssPinned = project.ext.agvnPinnedAsset
 def rgssArchives = project.objects.newInstance(AgvnRgssArchives).archives
 def rgssSdl = new File(projectDir, "agvn-downloads/SDL2-${rgssSdlVersion}.tar.gz")
-def rgssLib = new File(projectDir, "src/main/jniLibs/arm64-v8a/libmkxp-z.so")
+def rgssLibDir = new File(projectDir, "src/main/jniLibs/arm64-v8a")
+// libmkxp-z.so has Ruby 3.1 and starts every game. The other two have the Ruby the old RPG Makers had (1.9.3 for VX
+// Ace, 1.8.7 for XP and VX), for a game whose scripts stop on Ruby 3.1: scripts/agvn/mkxp-z/old-ruby.
+def rgssLibs = ["libmkxp-z.so"   : ["mkxpz_so_sha256", "build-mkxp-z.sh"],
+                "libmkxp-z-19.so": ["mkxpz19_so_sha256", "old-ruby/build-mkxp-z-old-ruby.sh 1.9"],
+                "libmkxp-z-18.so": ["mkxpz18_so_sha256", "old-ruby/build-mkxp-z-old-ruby.sh 1.8"]]
 def rgssOut = layout.buildDirectory.dir("generated/agvn/rgss").get().asFile
 def rgssPins = new Properties()
 rootProject.file("scripts/agvn/pins.txt").withInputStream { rgssPins.load(it) }
@@ -50,9 +55,12 @@ tasks.register("downloadRgssSdl") {
 tasks.register("prepareRgss") {
     dependsOn "downloadRgssSdl"
     doLast {
-        String want = rgssPins.getProperty("mkxpz_so_sha256")
-        if (!rgssLib.isFile() || rgssSha256(rgssLib) != want)
-            throw new GradleException("libmkxp-z.so is missing or is not the build pinned as mkxpz_so_sha256 (scripts/agvn/mkxp-z/build-mkxp-z.sh)")
+        rgssLibs.each { name, pin ->
+            File lib = new File(rgssLibDir, name)
+            if (!lib.isFile() || rgssSha256(lib) != rgssPins.getProperty(pin[0]))
+                throw new GradleException("${name} is missing or is not the build pinned as ${pin[0]} " +
+                        "(scripts/agvn/mkxp-z/${pin[1]})")
+        }
         String stamp = "sdl=${rgssSdlVersion} rules=${rgssRules} archive=${rgssPins.getProperty("mkxpz_sdl2_sha256")}"
         File stampFile = new File(rgssOut, "stamp.txt")
         if (stampFile.isFile() && stampFile.text == stamp) return

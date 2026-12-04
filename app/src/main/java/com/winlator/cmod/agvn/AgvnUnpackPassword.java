@@ -104,8 +104,8 @@ final class AgvnUnpackPassword {
     static String message(Context ctx, AgvnUnpackException e) {
         switch (e.reason) {
             case MISSING_PART:
-                return e.detail != null ? ctx.getString(R.string.agvn_unpack_err_missing_part, e.detail)
-                        : ctx.getString(R.string.agvn_unpack_err_missing_any);
+                return (e.detail != null ? ctx.getString(R.string.agvn_unpack_err_missing_part, e.detail)
+                        : ctx.getString(R.string.agvn_unpack_err_missing_any)) + redownload(ctx);
             case NO_SPACE:
                 return ctx.getString(R.string.agvn_unpack_err_no_space, Formatter.formatShortFileSize(ctx, e.bytes));
             case UNSUPPORTED_METHOD:
@@ -114,9 +114,14 @@ final class AgvnUnpackPassword {
                 return ctx.getString(R.string.agvn_unpack_err_not_archive);
             case CANNOT_WRITE:
                 return ctx.getString(R.string.agvn_unpack_err_write, String.valueOf(e.detail));
-            default:
-                return e.detail != null ? ctx.getString(R.string.agvn_unpack_err_damaged_file, e.detail)
-                        : ctx.getString(R.string.agvn_unpack_err_damaged);
+            default: // a download that did not finish, as a rule: how to download it whole (maintainer, 30/11/2026)
+                return (e.detail != null ? ctx.getString(R.string.agvn_unpack_err_damaged_file, e.detail)
+                        : ctx.getString(R.string.agvn_unpack_err_damaged)) + redownload(ctx);
         }
+    }
+
+    /** How to download an archive whole: Cốc Cốc or ADM, no switching away, the screen kept on. */
+    static String redownload(Context ctx) {
+        return "\n\n" + ctx.getString(R.string.agvn_redownload);
     }
 }

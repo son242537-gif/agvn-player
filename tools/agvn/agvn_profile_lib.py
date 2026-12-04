@@ -4,14 +4,17 @@ Mirrors app/src/main/java/com/winlator/cmod/agvn/GameExeResolver.java and AgvnPr
 Keep both sides in sync; tests/test_toolkit.py and the Java unit tests validate the same example profile.
 Copyright (c) 2026 agvn.io - MIT License.
 """
+import json
 import os
 import re
 
 SAFE_VALUE = re.compile(r"^[A-Za-z0-9_\-=./:,+]*$")
+# Mirrors AgvnProfileValidator.ENV_VALUE: an env value may also hold a backslash (a Windows path).
+ENV_VALUE = re.compile(r"^[A-Za-z0-9_\-=./:,+\\]*$")
 ENV_KEY = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 # Mirrors AgvnProfileSettings.KEYS: the game settings a profile may give, whatever the phone.
 SETTINGS = ("dxwrapper", "dxwrapperConfig", "wincomponents", "audioDriver", "emulator", "box64Preset", "fexcorePreset",
-            "fullscreenStretched")
+            "fullscreenStretched", "surfaceFormat")
 RESOLUTION = re.compile(r"^(\d{3,4})x(\d{3,4})$")
 INI_SECTION = re.compile(r"^(/Script/[A-Za-z0-9_.]+|SystemSettings|ConsoleVariables|TextureStreaming)$")
 INI_KEY = re.compile(r"^[A-Za-z0-9_.]+$")
@@ -86,6 +89,25 @@ def _is_rpgmaker(game_dir):
         or _any_file(_path(game_dir, "data"), "", ".rxdata", ".rvdata", ".rvdata2"))
 
 
+MAGINE_PACK = b"GEPK0001"
+
+
+def _is_magine(game_dir):
+    """Magine: content/catalog.json and packs in content/ that start with GEPK0001 (GameExeResolver.isMagine)."""
+    content = _path(game_dir, "content")
+    if not _is_file(_path(game_dir, "content", "catalog.json")):
+        return False
+    for n in _children(content):
+        p = os.path.join(content, n)
+        if n.lower().endswith(".pak") and os.path.isfile(p):
+            try:
+                with open(p, "rb") as f:
+                    return f.read(len(MAGINE_PACK)) == MAGINE_PACK
+            except OSError:
+                return False
+    return False
+
+
 GODOT_MAGIC = b"GDPC"
 
 
@@ -135,6 +157,8 @@ def detect_engine(game_dir):
     # SRPG Studio: its data and runtime packs beside game.exe, and no DLL
     if _is_file(sub("data.dts")) and (_is_file(sub("runtime.rts")) or _is_file(sub("environment.evs"))):
         return "SRPG_STUDIO"
+    if _is_magine(game_dir):
+        return "MAGINE"
     # a stray .xp3 or .nsa in an Electron or NW.js game is no KiriKiri or NScripter one
     chromium = any(_is_file(sub(*rel)) for rel in (("chrome_100_percent.pak",), ("v8_context_snapshot.bin",),
                                                    ("package.nw",), ("resources", "app.asar"),
@@ -366,9 +390,17 @@ def clean_name(name):
 
 
 def controls_for(engine, profile=None):
-    """Layout the app picks: the profile's "controls" when set, else by engine (like AgvnLayouts.kindFor)."""
+    """Keys the app gives: the profile's "controls" when set (a layout, or the game's own .icp), else by engine
+    (like AgvnLayouts.kindFor)."""
     chosen = (profile or {}).get("controls")
-    return chosen if chosen in CONTROLS else _ENGINE_CONTROLS.get(engine, "pc")
+    if chosen in CONTROLS or is_controls_file(chosen):
+        return chosen
+    return _ENGINE_CONTROLS.get(engine, "pc")
+
+
+def is_controls_file(controls):
+    """True when "controls" names the game's own .icp (AgvnProfileControls.isFile)."""
+    return isinstance(controls, str) and controls.strip().lower().endswith(".icp")
 
 
 def _check_resolution(res):
@@ -396,6 +428,25 @@ def _check_pool(pool):
         raise ProfileError("Texture pool phải từ 128 đến 4096 MB: %s" % pool)
 
 
+def _check_controls_file(game_dir, controls):
+    """Mirrors AgvnProfileControls.problem: a .icp inside the game folder that is a controls profile."""
+    path = controls.strip().replace("\\", "/")
+    if path.startswith("/") or re.match(r"^[A-Za-z]:", path) or ".." in path:
+        raise ProfileError("Tệp bộ phím (controls) phải nằm trong thư mục game: %s" % controls)
+    full = os.path.realpath(os.path.join(game_dir, path))
+    if not full.startswith(os.path.realpath(game_dir) + os.sep):
+        raise ProfileError("Tệp bộ phím (controls) phải nằm trong thư mục game: %s" % controls)
+    if not os.path.isfile(full):
+        raise ProfileError("Không thấy tệp bộ phím (controls): %s" % controls)
+    try:
+        with open(full, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        data = None
+    if not isinstance(data, dict) or not isinstance(data.get("elements"), list):
+        raise ProfileError("Tệp bộ phím (controls) không phải bộ phím ảo (.icp): %s" % controls)
+
+
 def validate(profile, game_dir):
     """Same rules as the app; returns the exe (relative, '/'-separated) the app would launch."""
     if profile.get("schemaVersion") != 1:
@@ -410,8 +461,9 @@ def validate(profile, game_dir):
         if not isinstance(arg, str) or not SAFE_VALUE.match(arg):
             raise ProfileError("Tham số chạy (args) có ký tự không an toàn: %s" % arg)
     for k, v in (profile.get("env") or {}).items():
-        if not ENV_KEY.match(k) or not isinstance(v, str) or not SAFE_VALUE.match(v):
-            raise ProfileError("Biến môi trường (env) không an toàn: %s" % k)
+        if not ENV_KEY.match(k) or not isinstance(v, str) or not ENV_VALUE.match(v):
+            raise ProfileError("Biến môi trường (env) không an toàn: %s (giá trị chỉ gồm chữ, số và "
+                               "_ - = . / \\ : , +, không có dấu cách)" % k)
     for k, v in (profile.get("dllOverrides") or {}).items():
         # mirrors GameDllOverrides.MODE: "", "d" and "disabled" turn the DLL off, as Wine reads them
         if not re.match(r"^[A-Za-z0-9_.-]+$", k) or v not in ("n", "b", "n,b", "b,n", "d", "disabled", ""):
@@ -426,11 +478,16 @@ def validate(profile, game_dir):
     for k, v in (profile.get("settings") or {}).items():
         if k not in SETTINGS or not isinstance(v, str) or len(v) > 400 or not SAFE_VALUE.match(v):
             raise ProfileError("Cài đặt (settings) không được phép: %s (chỉ dùng: %s)" % (k, ", ".join(SETTINGS)))
+        if k == "surfaceFormat" and v not in ("rgba8", "bgra8"):
+            raise ProfileError("surfaceFormat phải là rgba8 hoặc bgra8: %s" % v)
     controls = profile.get("controls")
-    if controls is not None and controls not in CONTROLS:
-        raise ProfileError("Bộ phím (controls) phải là một trong: %s: %s" % (", ".join(CONTROLS), controls))
-    if profile.get("runner") not in (None, "html", "renpy", "rgss", "godot", "wine"):
-        raise ProfileError("Cách chạy (runner) phải là html, renpy, rgss, godot hoặc wine: %s" % profile.get("runner"))
+    if is_controls_file(controls):
+        _check_controls_file(game_dir, controls)  # the game's own keys (AgvnProfileControls)
+    elif controls is not None and controls not in CONTROLS:
+        raise ProfileError("Bộ phím (controls) phải là một trong: %s, hoặc tên tệp .icp trong thư mục game: %s"
+                           % (", ".join(CONTROLS), controls))
+    if profile.get("runner") not in (None, "html", "renpy", "rgss", "godot", "easyrpg", "wine"):
+        raise ProfileError("Cách chạy (runner) phải là html, renpy, rgss, godot, easyrpg hoặc wine: %s" % profile.get("runner"))
     locale = profile.get("locale")
     if locale not in (None, "") and not (isinstance(locale, str) and re.match(r"^[a-z]{2}_[A-Z]{2}(\.UTF-8)?$", locale)):
         raise ProfileError("Ngôn ngữ (locale) phải có dạng ja_JP hoặc ja_JP.UTF-8: %s" % locale)

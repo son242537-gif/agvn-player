@@ -64,6 +64,7 @@
     <string name="agvn_power_save_on">Máy đang bật Tiết kiệm pin nên game sẽ chậm và giật hơn. Tắt Tiết kiệm pin để chơi mượt hơn.</string>
     <string name="agvn_power_save_quiet">Chọn \"Chơi luôn\" thì 24 giờ tới app không hỏi lại.</string>
     <string name="agvn_startup_progress">Đang khởi động %1$s</string>
+    <string name="agvn_loading_hint">Game đang nạp… %1$s</string>
     <string name="agvn_startup_stalled">Có thể đang treo (%1$s)</string>
     <string name="agvn_startup_last">lần trước %1$s</string>
     <string name="agvn_import_empty">Chưa tìm thấy game nào.\n\nHãy chép thư mục game vào Bộ nhớ trong (ví dụ Bộ nhớ trong/AGVN/Tên game), thư mục Download hoặc thẻ nhớ, rồi mở lại mục này. App tự tìm cả trong các thư mục con.</string>
@@ -77,6 +78,8 @@
     <string name="agvn_html_exit">Thoát game</string>
     <string name="agvn_html_use_windows">Game bị lỗi? Chạy bằng Windows</string>
     <string name="agvn_html_keep_playing">Chơi tiếp</string>
+    <string name="agvn_html_broken_title">Game tải về bị lỗi: thiếu hoặc hỏng file</string>
+    <string name="agvn_html_broken_message">File %1$s của game bị thiếu, rỗng hoặc hỏng, nên game có thể không chạy được. Lỗi này nằm ở file game đã tải về (tải chưa trọn vẹn, hoặc giải nén bị ngắt giữa chừng), không phải lỗi của app hay của máy. Cách sửa: xóa thư mục game và tệp nén cũ, tải lại, giải nén rồi thêm lại game.</string>
     <string name="agvn_html_no_webview">Máy đang tắt hoặc đang cập nhật \"Android System WebView\", nên game được chạy bằng Windows.</string>
     <string name="agvn_html_no_webview_no_exe">Máy đang tắt hoặc đang cập nhật \"Android System WebView\", nên chưa mở được game này. Hãy bật hoặc cập nhật WebView rồi mở lại.</string>
     <string name="agvn_html_crashed">Game bị dừng vì thiếu bộ nhớ hoặc lỗi. Hãy mở lại, nếu vẫn lỗi thì chọn \"Chạy bằng Windows\".</string>
@@ -95,6 +98,9 @@
     <string name="agvn_rgss_script_failed">Script của game dừng vì lỗi bên dưới. Chạy bằng Windows thường cũng dừng ở cùng chỗ đó, nên hãy gửi nhật ký cho AGVN. Lỗi gốc của game:</string>
     <string name="agvn_rgss_frames_left_out">… bỏ bớt %1$d dòng ở giữa …</string>
     <string name="agvn_rgss_try_windows">Thử chạy bằng Windows</string>
+    <string name="agvn_rgss_try_old_ruby">Thử Ruby đời cũ</string>
+    <string name="agvn_rgss_script_failed_old_ruby">Script của game dừng vì lỗi bên dưới. Game RPG Maker đời cũ đôi khi chỉ chạy đúng với bản Ruby đời cũ của nó. Bấm \"Thử Ruby đời cũ\" để chạy lại game bằng bản đó. Nếu không hơn, lần sau app tự cho game chạy lại như trước. Lỗi gốc của game:</string>
+    <string name="agvn_rgss_old_ruby_no_help">Ruby đời cũ cũng không chạy được game này, nên từ lần sau game chạy lại như trước.</string>
     <string name="agvn_rgss_missing_rtp">Game cần gói RTP \"%1$s\" của RPG Maker mà máy chưa có.\n\nCách sửa: chép thư mục RTP %1$s (lấy từ máy tính đã cài RTP) vào %2$s rồi mở lại game. Hoặc bấm \"Chạy bằng Windows\" và cài RTP trong Windows: Chạy nhẹ cũng dùng được RTP đó.\n\nLỗi gốc của game:</string>
     <string name="agvn_import_preview_japanese">Ngôn ngữ Windows: tiếng Nhật (để chữ trong game Nhật không bị lỗi)</string>
     <string name="agvn_controls_pc">Máy tính</string>
@@ -154,6 +160,12 @@
     <string name="agvn_wine10_failed">Không cài được Wine mới (Proton 10): máy cần còn trống khoảng 900 MB.</string>
     <string name="agvn_fix_wine_old">Chạy bằng Wine cũ (Proton 9)</string>
     <string name="agvn_fix_wine_new">Chạy bằng Wine mới (Proton 10)</string>
+    <string name="agvn_fix_wine_11">Chạy bằng Wine mới nhất (Proton 11, phải tải thêm)</string>
+    <string name="agvn_fix_wine_before">Quay về Wine trước đó</string>
+    <string name="agvn_wine11_installing">Đang cài Wine mới nhất (Proton 11), chỉ lần đầu: %1$d%%</string>
+    <string name="agvn_wine11_failed">Không cài được Wine mới nhất (Proton 11): máy cần còn trống khoảng 1,3 GB.</string>
+    <string name="agvn_wine11_move">Chạy lại bằng Proton 11</string>
+    <string name="agvn_movie_wine11">Wine mới nhất của app (Proton 11) có phần phát phim mới hơn và có thể phát được phim này. Chọn \"Chạy lại bằng Proton 11\": app tải Proton 11 một lần (hơn 100 MB), cài (cần khoảng 1,3 GB trống), rồi mở lại game trên đó; save đi theo. Nếu không hơn, game quay về Wine trước đó được.</string>
     <string name="agvn_fit_on">Đã phóng khung game cho vừa màn hình</string>
     <string name="agvn_fit_off">Đã trả khung game về như cũ</string>
     <string name="agvn_fit_unsupported">Game này vẽ bằng EGL hoặc DisplayX nên chưa phóng khung được. Chọn trình vẽ Vulkan trong cài đặt game để dùng ⛶.</string>
@@ -173,6 +185,7 @@
     <string name="agvn_light_hud">HUD: RAM, pin, nhiệt độ</string>
     <string name="agvn_light_reset">Mặc định</string>
     <string name="agvn_light_right_button">Chuột phải</string>
+    <string name="agvn_light_fast_forward">Tua nhanh</string>
     <string name="agvn_light_reset_desc">Đưa bộ phím về như ban đầu</string>
     <string name="agvn_light_reset_ask">Đưa bộ phím của game này về như ban đầu? Phím đã thêm hoặc đã đổi sẽ mất.</string>
     <string name="agvn_controls_auto">Tự động (AGVN)</string>
@@ -266,6 +279,7 @@
     <string name="agvn_vsync_pacing">Khớp nhịp màn hình (thử nghiệm)</string>
     <string name="agvn_vsync_pacing_hint">Khung hình đều hơn. Game đứng hình vài giây thì tắt mục này.</string>
     <string name="agvn_quality_detail">Độ phân giải %1$s · %2$s</string>
+    <string name="agvn_quality_ram_saver">Tiết kiệm RAM tối đa (game từng hết RAM trên máy này)</string>
     <string name="agvn_quality_refused">⚠ Lần trước game này không chịu chạy ở độ phân giải này.</string>
     <string name="agvn_quality_applied">Đã đặt đồ họa: %1$s</string>
     <!-- "Thêm game" screen -->
@@ -319,11 +333,13 @@
     <string name="agvn_update_summary">Đang dùng bản %1$s</string>
     <string name="agvn_update_current">Bản đang dùng: %1$s</string>
     <string name="agvn_update_auto">Tự kiểm tra bản mới mỗi ngày khi mở app</string>
+    <string name="agvn_update_beta">Nhận bản thử: có tính năng mới sớm hơn, chưa thử kỹ nên có thể lỗi</string>
     <string name="agvn_update_check">Kiểm tra cập nhật</string>
     <string name="agvn_update_close">Đóng</string>
     <string name="agvn_update_checking">Đang kiểm tra bản mới…</string>
     <string name="agvn_update_latest">Đây đã là bản mới nhất (%1$s).</string>
     <string name="agvn_update_not_published">Chưa có bản cập nhật nào được đăng.</string>
+    <string name="agvn_profiles_updated">Đã nhận danh sách Cấu hình AGVN mới (%1$d game). Game thêm từ bây giờ sẽ dùng danh sách này.</string>
     <string name="agvn_update_available_title">Có bản mới %1$s</string>
     <string name="agvn_update_channel">Bản cập nhật AGVN Player</string>
     <string name="agvn_update_notify_text">Chạm để xem điểm mới và cập nhật ngay trong app.</string>
@@ -346,7 +362,20 @@
     <string name="agvn_logs_working">Đang gom nhật ký của game…</string>
     <string name="agvn_logs_none">Chưa có nhật ký nào của game này. Hãy mở game một lần rồi thử lại.</string>
     <string name="agvn_logs_saved">Đã lưu nhật ký của game vào:\n%1$s\n\nGửi file này cho AGVN để được giúp sửa lỗi.</string>
+    <string name="agvn_volume_muted">Âm lượng của máy đang tắt nên game sẽ không có tiếng. Bấm nút tăng âm lượng để nghe.</string>
     <string name="agvn_logs_share">Chia sẻ</string>
+    <string name="agvn_logs_to_agvn">Gửi cho AGVN</string>
+    <string name="agvn_logs_to_agvn_title">Gửi nhật ký cho AGVN</string>
+    <string name="agvn_logs_to_agvn_message">Gói nhật ký %1$s sẽ được gửi tới AGVN qua agvn.io.\n\nTrong gói chỉ có tệp nhật ký: tên máy, bản Android, GPU, RAM; tên và thư mục game; nhật ký của app và của game. Không có ảnh, danh bạ, tin nhắn hay tệp riêng nào của bạn.\n\nCác tệp trong gói:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_more">… và %1$d tệp khác</string>
+    <string name="agvn_logs_to_agvn_note">Ghi chú (không bắt buộc): game lỗi gì, liên lạc với bạn qua đâu</string>
+    <string name="agvn_logs_to_agvn_sending">Đang gửi nhật ký…</string>
+    <string name="agvn_logs_to_agvn_sent">Đã gửi nhật ký cho AGVN. Cảm ơn bạn.</string>
+    <string name="agvn_logs_to_agvn_failed">Chưa gửi được: %1$s.\n\nTệp nhật ký vẫn nằm ở:\n%2$s\n\nBấm \"Chia sẻ\" để gửi bằng cách khác.</string>
+    <string name="agvn_logs_to_agvn_big">tệp nhật ký lớn hơn 9 MB</string>
+    <string name="agvn_logs_to_agvn_no_network">không có mạng, hoặc không tới được agvn.io</string>
+    <string name="agvn_logs_to_agvn_often">máy này vừa gửi nhiều lần, hãy thử lại sau một giờ</string>
+    <string name="agvn_logs_to_agvn_refused">trạm nhận nhật ký báo lỗi %1$d</string>
     <string name="agvn_logs_send">Gửi nhật ký</string>
     <string name="agvn_logs_error">Không gom được nhật ký: %1$s</string>
     <!-- In-game memory warning (AgvnMemoryWatch) -->
@@ -415,6 +444,32 @@
     <string name="agvn_wine_mono_installing">Đang cài .NET cho game, chỉ lần đầu: %1$d%%</string>
     <string name="agvn_wine_mono_no_space">Chưa cài được .NET cho game: cần %1$d MB trống, máy chỉ còn %2$d MB. Hãy xoá bớt file rồi mở lại game.</string>
     <string name="agvn_wine_mono_failed">Chưa cài được .NET cho game. Hãy mở lại game, nếu vẫn lỗi thì gửi nhật ký cho AGVN.</string>
+    <string name="agvn_part_ask">Game này cần %1$s. Thành phần này không nằm sẵn trong app, để app nhẹ hơn. App sẽ tải nó (%2$s) một lần từ trang phát hành của AGVN Player trên GitHub.</string>
+    <string name="agvn_part_metered">Máy đang dùng dữ liệu di động.</string>
+    <string name="agvn_part_download">Tải</string>
+    <string name="agvn_part_progress">Đã tải %1$s / %2$s</string>
+    <string name="agvn_part_checking">Đang kiểm tra tệp đã tải…</string>
+    <string name="agvn_part_no_space">Không đủ bộ nhớ để tải và cài %1$s: cần %2$s, còn trống %3$s.</string>
+    <string name="agvn_part_network">Chưa tải được %1$s: không có mạng, hoặc không tới được GitHub. Phần đã tải được giữ lại, lần sau app tải tiếp.</string>
+    <string name="agvn_part_server">Chưa tải được %1$s: GitHub báo lỗi %2$d.</string>
+    <string name="agvn_part_damaged">Tệp %1$s tải về không khớp với bản gốc nên app đã xóa. Hãy thử lại.</string>
+    <string name="agvn_part_write">Chưa tải được %1$s: không ghi được vào bộ nhớ của app. Hãy kiểm tra bộ nhớ còn trống.</string>
+    <!-- An official RPG Maker RTP downloaded from its maker when a game misses it (agvn/AgvnRtp) -->
+    <string name="agvn_rtp_missing">Game cần gói RTP \"%1$s\" của RPG Maker mà máy chưa có.\n\nBấm \"Tải RTP\" để app tải gói này từ trang chính thức của RPG Maker và cài vào %2$s. Chỉ cần làm một lần cho mọi game dùng RTP này.\n\nLỗi gốc của game:</string>
+    <string name="agvn_rtp_download">Tải RTP (%1$s)</string>
+    <string name="agvn_rtp_title">RTP %1$s của RPG Maker</string>
+    <string name="agvn_rtp_license_intro">RTP là bộ hình và nhạc dùng chung của RPG Maker. Hãng cho tải miễn phí để chơi game làm bằng RPG Maker, và không cho bán hay chia sẻ lại. App sẽ tải RTP %1$s (%2$s) từ trang chính thức rpgmakerweb.com rồi cài vào máy.\n\nDưới đây là giấy phép của hãng (bằng tiếng Anh). Bấm \"Đồng ý và tải\" nghĩa là bạn đồng ý với giấy phép này.</string>
+    <string name="agvn_rtp_agree">Đồng ý và tải</string>
+    <string name="agvn_rtp_progress">Đã tải %1$s / %2$s</string>
+    <string name="agvn_rtp_unpacking">Đang cài %1$s / %2$s</string>
+    <string name="agvn_rtp_done">Đã cài RTP %1$s. Hãy mở lại game.</string>
+    <string name="agvn_rtp_no_space">Không đủ bộ nhớ để tải và cài RTP: cần %1$s, còn trống %2$s.</string>
+    <string name="agvn_rtp_network">Chưa tải được RTP: không có mạng, hoặc không tới được trang của RPG Maker. Phần đã tải được giữ lại, lần sau app tải tiếp.</string>
+    <string name="agvn_rtp_server">Chưa tải được RTP: trang của RPG Maker báo lỗi %1$d.</string>
+    <string name="agvn_rtp_changed">Tệp tải về không phải bản RTP mà app biết nên app đã xóa. Hãy thử lại. Nếu vẫn vậy thì hãng đã đổi tệp: hãy gửi nhật ký để AGVN cập nhật.</string>
+    <string name="agvn_rtp_write">Chưa cài được RTP: không ghi được vào bộ nhớ. Hãy kiểm tra bộ nhớ còn trống rồi thử lại.</string>
+    <string name="agvn_easyrpg_rtp_ask">Game này dùng gói RTP %1$s của RPG Maker (bộ hình và nhạc dùng chung) mà máy chưa có. Thiếu RTP thì game có thể mất hình hoặc mất nhạc.\n\nBấm \"Tải RTP\" để app tải gói này từ trang chính thức của RPG Maker. Chỉ cần làm một lần cho mọi game dùng RTP này.</string>
+    <string name="agvn_easyrpg_rtp_skip">Chơi không cần RTP</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">Thiết bị này vừa ngắt kết nối. Hãy bật hoặc cắm lại rồi mở lại.</string>
     <!-- "Bộ phím ảo" of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->
@@ -449,7 +504,7 @@
     <string name="agvn_camera_on_drag">Xoay camera khi kéo</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
     <string name="agvn_profile_save_action">Lưu hồ sơ game (agvn-profile.json)</string>
-    <string name="agvn_profile_saved">Đã lưu cấu hình của game vào %1$s. Chép thư mục game sang máy khác thì game nhận lại cấu hình này.</string>
+    <string name="agvn_profile_saved">Đã lưu cấu hình của game vào %1$s. Thêm lại game trên máy này thì giữ nguyên toàn bộ cấu hình đã chỉnh. Chép thư mục game sang máy khác thì game nhận phần cấu hình dùng được cho mọi máy (DXVK, thư viện Windows, âm thanh, giả lập, biến môi trường, tham số chạy).</string>
     <string name="agvn_profile_save_failed">Không ghi được agvn-profile.json vào thư mục game.</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->
     <string name="agvn_runner_action">Cách chạy</string>
@@ -488,11 +543,14 @@
     <string name="agvn_unpack_err_write">Không ghi được vào Bộ nhớ trong/AGVN (%1$s). Kiểm tra quyền truy cập bộ nhớ và chỗ trống rồi thử lại.</string>
     <string name="agvn_unpack_err_damaged_file">Tệp nén bị hỏng ở file \"%1$s\", thường do tải về chưa trọn vẹn. Mật khẩu không sai. Hãy tải lại tệp nén rồi thử lại.</string>
     <string name="agvn_unpack_err_damaged">Tệp nén bị hỏng hoặc tải về chưa xong. Hãy tải lại rồi thử lại.</string>
+    <string name="agvn_redownload">Xóa tệp nén cũ rồi tải lại bằng Cốc Cốc hoặc ADM. Trong lúc tải, đừng chuyển qua lại giữa các tab hay ứng dụng khác, và giữ màn hình luôn sáng để tải không bị ngắt.</string>
     <string name="agvn_unpack_done">Đã giải nén vào %1$s</string>
     <string name="agvn_unpack_done_many">Đã giải nén vào %1$s. Chạm vào game trong danh sách để thêm.</string>
     <string name="agvn_unpack_no_game_title">Không thấy game trong tệp nén</string>
     <string name="agvn_unpack_no_game">Đã giải nén vào %1$s nhưng app không thấy game trong đó. Nếu đây là bản vá hay phần bổ sung, hãy chép nó vào thư mục của game.</string>
     <string name="agvn_unpack_offer">Thư mục này chưa có game đã giải nén, nhưng có tệp nén: %1$s.\n\nGiải nén vào Bộ nhớ trong/AGVN rồi thêm game?</string>
+    <string name="agvn_new_archive_title">Tệp nén mới trong Download</string>
+    <string name="agvn_new_archive_message">%1$s (%2$s) vừa có trong thư mục Download.\n\nGiải nén vào Bộ nhớ trong/AGVN rồi thêm game?\n\nBỏ qua thì lúc khác vẫn giải nén được ở \"Thêm game\" → \"Thêm từ tệp nén\".</string>
     <string name="agvn_unpack_delete_title">Xóa tệp nén cho đỡ tốn chỗ?</string>
     <string name="agvn_unpack_delete_message">Game đã giải nén xong vào %1$s. Tệp nén \"%2$s\" không còn cần nữa, xóa đi sẽ có thêm %3$s chỗ trống.</string>
     <string name="agvn_unpack_delete_message_set">Game đã giải nén xong vào %1$s. Bộ tệp nén \"%2$s\" (%3$d phần) không còn cần nữa, xóa đi sẽ có thêm %4$s chỗ trống.</string>

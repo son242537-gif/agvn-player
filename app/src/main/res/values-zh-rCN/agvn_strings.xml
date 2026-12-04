@@ -64,6 +64,7 @@
     <string name="agvn_power_save_on">手机开启了省电模式，游戏会更慢、更卡。关闭省电模式可以玩得更流畅。</string>
     <string name="agvn_power_save_quiet">选择“直接玩”后，24 小时内应用不再询问。</string>
     <string name="agvn_startup_progress">正在启动 %1$s</string>
+    <string name="agvn_loading_hint">游戏正在加载… %1$s</string>
     <string name="agvn_startup_stalled">可能卡住了（%1$s）</string>
     <string name="agvn_startup_last">上次 %1$s</string>
     <string name="agvn_import_empty">还没有找到游戏。\n\n请将游戏文件夹复制到内部存储（例如 内部存储/AGVN/游戏名）、Download 文件夹或存储卡，然后重新打开此页面。应用也会在子文件夹中查找。</string>
@@ -77,6 +78,8 @@
     <string name="agvn_html_exit">退出游戏</string>
     <string name="agvn_html_use_windows">游戏出错？用 Windows 运行</string>
     <string name="agvn_html_keep_playing">继续玩</string>
+    <string name="agvn_html_broken_title">下载的游戏有问题：文件缺失或损坏</string>
+    <string name="agvn_html_broken_message">游戏的文件 %1$s 缺失、为空或已损坏，游戏可能无法运行。问题出在下载的游戏文件上（下载不完整，或解压中途中断），不是应用或手机的问题。解决方法：删除游戏文件夹和旧的压缩包，重新下载、解压，然后重新添加游戏。</string>
     <string name="agvn_html_no_webview">手机的“Android System WebView”已停用或正在更新，因此改为用 Windows 运行游戏。</string>
     <string name="agvn_html_no_webview_no_exe">手机的“Android System WebView”已停用或正在更新，暂时无法打开这个游戏。请启用或更新 WebView 后重新打开。</string>
     <string name="agvn_html_crashed">游戏因内存不足或出错而停止。请重新打开，如果仍然出错，请选择“用 Windows 运行”。</string>
@@ -95,6 +98,9 @@
     <string name="agvn_rgss_script_failed">游戏脚本因下面的错误而停止。用 Windows 运行通常也会停在同一处，所以请把日志发给 AGVN。游戏的原始错误：</string>
     <string name="agvn_rgss_frames_left_out">… 省略了中间的 %1$d 行 …</string>
     <string name="agvn_rgss_try_windows">试试用 Windows 运行</string>
+    <string name="agvn_rgss_try_old_ruby">试试旧版 Ruby</string>
+    <string name="agvn_rgss_script_failed_old_ruby">游戏脚本因下面的错误而停止。老的 RPG Maker 游戏有时只有在它当年用的旧版 Ruby 上才能正常运行。点“试试旧版 Ruby”，用旧版重新运行游戏。如果没有更好，下次应用会让游戏按原来的方式运行。游戏的原始错误：</string>
+    <string name="agvn_rgss_old_ruby_no_help">旧版 Ruby 也无法运行这个游戏，所以从下次起游戏按原来的方式运行。</string>
     <string name="agvn_rgss_missing_rtp">游戏需要 RPG Maker 的 RTP 包“%1$s”，但手机上还没有。\n\n解决方法：把 RTP %1$s 文件夹（从已安装 RTP 的电脑上获取）复制到 %2$s，然后重新打开游戏。或者点“用 Windows 运行”，在 Windows 中安装 RTP：轻量运行也能使用这个 RTP。\n\n游戏的原始错误：</string>
     <string name="agvn_import_preview_japanese">Windows 语言：日语（让日文游戏的文字正常显示）</string>
     <string name="agvn_controls_pc">电脑</string>
@@ -154,6 +160,12 @@
     <string name="agvn_wine10_failed">无法安装新版 Wine（Proton 10）：手机需要约 900 MB 可用空间。</string>
     <string name="agvn_fix_wine_old">用旧版 Wine（Proton 9）运行</string>
     <string name="agvn_fix_wine_new">用新版 Wine（Proton 10）运行</string>
+    <string name="agvn_fix_wine_11">用最新的 Wine 运行（Proton 11，需要另外下载）</string>
+    <string name="agvn_fix_wine_before">回到之前的 Wine</string>
+    <string name="agvn_wine11_installing">正在安装最新的 Wine（Proton 11），仅第一次：%1$d%%</string>
+    <string name="agvn_wine11_failed">无法安装最新的 Wine（Proton 11）：手机需要约 1.3 GB 可用空间。</string>
+    <string name="agvn_wine11_move">用 Proton 11 重新运行</string>
+    <string name="agvn_movie_wine11">应用最新的 Wine（Proton 11）的视频播放部分更新，可能可以播放这个视频。选择“用 Proton 11 重新运行”：应用会下载一次 Proton 11（100 MB 以上），安装（需要约 1.3 GB 可用空间），然后在上面重新打开游戏；存档会一起转过去。如果没有更好，游戏可以回到之前的 Wine。</string>
     <string name="agvn_fit_on">已放大游戏画面以适应屏幕</string>
     <string name="agvn_fit_off">已将游戏画面恢复原样</string>
     <string name="agvn_fit_unsupported">这个游戏用 EGL 或 DisplayX 绘制，暂时无法放大画面。请在游戏设置中选择 Vulkan 渲染器，才能使用 ⛶。</string>
@@ -173,6 +185,7 @@
     <string name="agvn_light_hud">HUD：内存、电量、温度</string>
     <string name="agvn_light_reset">默认</string>
     <string name="agvn_light_right_button">鼠标右键</string>
+    <string name="agvn_light_fast_forward">快进</string>
     <string name="agvn_light_reset_desc">将按键布局恢复初始状态</string>
     <string name="agvn_light_reset_ask">将这个游戏的按键布局恢复初始状态？已添加或更改的按键将丢失。</string>
     <string name="agvn_controls_auto">自动（AGVN）</string>
@@ -266,6 +279,7 @@
     <string name="agvn_vsync_pacing">匹配屏幕节奏（实验性）</string>
     <string name="agvn_vsync_pacing_hint">帧更均匀。如果游戏卡住几秒，请关闭此项。</string>
     <string name="agvn_quality_detail">分辨率 %1$s · %2$s</string>
+    <string name="agvn_quality_ram_saver">最大限度节省内存（此游戏曾在本机内存不足）</string>
     <string name="agvn_quality_refused">⚠ 上次这个游戏拒绝以这个分辨率运行。</string>
     <string name="agvn_quality_applied">已设置画质：%1$s</string>
     <!-- "Thêm game" screen -->
@@ -319,11 +333,13 @@
     <string name="agvn_update_summary">当前版本 %1$s</string>
     <string name="agvn_update_current">当前版本：%1$s</string>
     <string name="agvn_update_auto">每天打开应用时自动检查新版本</string>
+    <string name="agvn_update_beta">接收测试版：更早获得新功能，测试较少，可能有问题</string>
     <string name="agvn_update_check">检查更新</string>
     <string name="agvn_update_close">关闭</string>
     <string name="agvn_update_checking">正在检查新版本…</string>
     <string name="agvn_update_latest">已是最新版本（%1$s）。</string>
     <string name="agvn_update_not_published">还没有发布任何更新。</string>
+    <string name="agvn_profiles_updated">已收到新的 AGVN 配置列表（%1$d 个游戏）。此后添加的游戏会使用这份列表。</string>
     <string name="agvn_update_available_title">有新版本 %1$s</string>
     <string name="agvn_update_channel">AGVN Player 更新</string>
     <string name="agvn_update_notify_text">点按查看新功能，并直接在应用内更新。</string>
@@ -346,7 +362,20 @@
     <string name="agvn_logs_working">正在收集游戏日志…</string>
     <string name="agvn_logs_none">这个游戏还没有日志。请先打开一次游戏，然后重试。</string>
     <string name="agvn_logs_saved">已将游戏日志保存到：\n%1$s\n\n把这个文件发给 AGVN，以便帮你修复问题。</string>
+    <string name="agvn_volume_muted">手机音量已关闭，游戏将没有声音。按音量加键即可听到。</string>
     <string name="agvn_logs_share">分享</string>
+    <string name="agvn_logs_to_agvn">发送给 AGVN</string>
+    <string name="agvn_logs_to_agvn_title">把日志发送给 AGVN</string>
+    <string name="agvn_logs_to_agvn_message">日志包 %1$s 将通过 agvn.io 发送给 AGVN。\n\n其中只有日志文件：手机型号、Android 版本、GPU 和内存；游戏的名称和文件夹；应用和游戏的日志。不包含你的照片、联系人、短信或个人文件。\n\n包内文件：\n%2$s</string>
+    <string name="agvn_logs_to_agvn_more">… 以及另外 %1$d 个文件</string>
+    <string name="agvn_logs_to_agvn_note">备注（可选）：出了什么问题，如何联系你</string>
+    <string name="agvn_logs_to_agvn_sending">正在发送日志…</string>
+    <string name="agvn_logs_to_agvn_sent">日志已发送给 AGVN，谢谢。</string>
+    <string name="agvn_logs_to_agvn_failed">未能发送：%1$s。\n\n日志文件仍在：\n%2$s\n\n点“分享”用其他方式发送。</string>
+    <string name="agvn_logs_to_agvn_big">日志文件超过 9 MB</string>
+    <string name="agvn_logs_to_agvn_no_network">没有网络，或无法连接 agvn.io</string>
+    <string name="agvn_logs_to_agvn_often">这台手机刚刚已发送多次，请一小时后再试</string>
+    <string name="agvn_logs_to_agvn_refused">日志接收站返回错误 %1$d</string>
     <string name="agvn_logs_send">发送日志</string>
     <string name="agvn_logs_error">无法收集日志：%1$s</string>
     <!-- In-game memory warning (AgvnMemoryWatch) -->
@@ -415,6 +444,32 @@
     <string name="agvn_wine_mono_installing">正在为游戏安装 .NET，仅首次需要：%1$d%%</string>
     <string name="agvn_wine_mono_no_space">暂时无法为游戏安装 .NET：需要 %1$d MB 可用空间，手机只剩 %2$d MB。请删除一些文件后重新打开游戏。</string>
     <string name="agvn_wine_mono_failed">暂时无法为游戏安装 .NET。请重新打开游戏，如果仍然出错，请发送日志给 AGVN。</string>
+    <string name="agvn_part_ask">这个游戏需要 %1$s。为了让应用更小，这个组件没有包含在应用内。应用将从 AGVN Player 在 GitHub 上的发布页下载它（%2$s），只需一次。</string>
+    <string name="agvn_part_metered">手机正在使用移动数据。</string>
+    <string name="agvn_part_download">下载</string>
+    <string name="agvn_part_progress">已下载 %1$s / %2$s</string>
+    <string name="agvn_part_checking">正在检查下载的文件…</string>
+    <string name="agvn_part_no_space">存储空间不足，无法下载并安装 %1$s：需要 %2$s，剩余 %3$s。</string>
+    <string name="agvn_part_network">未能下载 %1$s：没有网络，或无法连接 GitHub。已下载的部分已保留，下次应用会接着下载。</string>
+    <string name="agvn_part_server">未能下载 %1$s：GitHub 返回错误 %2$d。</string>
+    <string name="agvn_part_damaged">下载的 %1$s 与原文件不一致，应用已将其删除。请重试。</string>
+    <string name="agvn_part_write">未能下载 %1$s：无法写入应用的存储空间。请检查剩余存储空间。</string>
+    <!-- An official RPG Maker RTP downloaded from its maker when a game misses it (agvn/AgvnRtp) -->
+    <string name="agvn_rtp_missing">游戏需要 RPG Maker 的 RTP 包“%1$s”，但手机上还没有。\n\n点“下载 RTP”，应用会从 RPG Maker 官方网站下载并安装到 %2$s。只需一次，所有使用这个 RTP 的游戏都能用。\n\n游戏的原始错误：</string>
+    <string name="agvn_rtp_download">下载 RTP（%1$s）</string>
+    <string name="agvn_rtp_title">RPG Maker 的 RTP %1$s</string>
+    <string name="agvn_rtp_license_intro">RTP 是 RPG Maker 游戏共用的图片和音乐素材。官方免费提供，用于游玩 RPG Maker 制作的游戏，不允许出售或再分发。应用将从官方网站 rpgmakerweb.com 下载 RTP %1$s（%2$s）并安装到手机。\n\n下面是官方的许可协议（英文）。点“同意并下载”即表示你同意该协议。</string>
+    <string name="agvn_rtp_agree">同意并下载</string>
+    <string name="agvn_rtp_progress">已下载 %1$s / %2$s</string>
+    <string name="agvn_rtp_unpacking">正在安装 %1$s / %2$s</string>
+    <string name="agvn_rtp_done">RTP %1$s 已安装。请重新打开游戏。</string>
+    <string name="agvn_rtp_no_space">存储空间不足，无法下载并安装 RTP：需要 %1$s，剩余 %2$s。</string>
+    <string name="agvn_rtp_network">未能下载 RTP：没有网络，或无法连接 RPG Maker 官方网站。已下载的部分已保留，下次应用会接着下载。</string>
+    <string name="agvn_rtp_server">未能下载 RTP：RPG Maker 官方网站返回错误 %1$d。</string>
+    <string name="agvn_rtp_changed">下载的文件不是应用所认识的 RTP，应用已将其删除。请重试。如果仍然如此，说明官方更换了文件：请发送日志，以便 AGVN 更新。</string>
+    <string name="agvn_rtp_write">未能安装 RTP：无法写入存储空间。请检查剩余存储空间后重试。</string>
+    <string name="agvn_easyrpg_rtp_ask">这个游戏使用 RPG Maker 的 RTP %1$s（公用的图片和音乐），本机还没有。缺少 RTP 时，游戏可能没有图片或音乐。\n\n点“下载 RTP”，应用会从 RPG Maker 官方网站下载。只需下载一次，所有使用该 RTP 的游戏都能用。</string>
+    <string name="agvn_easyrpg_rtp_skip">不用 RTP 直接玩</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">这个设备刚刚断开了连接。请重新开启或插上设备，然后重新打开此页面。</string>
     <!-- "Bộ phím ảo" of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->
@@ -449,7 +504,7 @@
     <string name="agvn_camera_on_drag">拖动时转动视角</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
     <string name="agvn_profile_save_action">保存游戏配置档 (agvn-profile.json)</string>
-    <string name="agvn_profile_saved">已把游戏设置保存到 %1$s。把游戏文件夹复制到另一台手机，游戏会沿用这些设置。</string>
+    <string name="agvn_profile_saved">已把游戏设置保存到 %1$s。在这台手机上重新添加游戏，你调整过的所有设置都会保持不变。把游戏文件夹复制到另一台手机，游戏会沿用适用于任何手机的设置（DXVK、Windows 库、声音、模拟器、环境变量、启动参数）。</string>
     <string name="agvn_profile_save_failed">无法把 agvn-profile.json 写入游戏文件夹。</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->
     <string name="agvn_runner_action">运行方式</string>
@@ -488,11 +543,14 @@
     <string name="agvn_unpack_err_write">无法写入 内部存储/AGVN（%1$s）。请检查存储权限和可用空间，然后重试。</string>
     <string name="agvn_unpack_err_damaged_file">压缩包在文件“%1$s”处损坏，通常是下载不完整。密码没有错。请重新下载压缩包，然后重试。</string>
     <string name="agvn_unpack_err_damaged">压缩包已损坏或下载未完成。请重新下载，然后重试。</string>
+    <string name="agvn_redownload">删除旧的压缩包，然后用 Cốc Cốc 或 ADM 重新下载。下载时不要在标签页或其他应用之间来回切换，并保持屏幕常亮，以免下载中断。</string>
     <string name="agvn_unpack_done">已解压到 %1$s</string>
     <string name="agvn_unpack_done_many">已解压到 %1$s。点列表中的游戏即可添加。</string>
     <string name="agvn_unpack_no_game_title">压缩包中没有找到游戏</string>
     <string name="agvn_unpack_no_game">已解压到 %1$s，但应用没有在其中找到游戏。如果这是补丁或附加内容，请把它复制到游戏的文件夹中。</string>
     <string name="agvn_unpack_offer">这个文件夹中还没有解压好的游戏，但有压缩包：%1$s。\n\n解压到 内部存储/AGVN 并添加游戏吗？</string>
+    <string name="agvn_new_archive_title">Download 中有新压缩包</string>
+    <string name="agvn_new_archive_message">%1$s（%2$s）刚刚出现在 Download 文件夹中。\n\n解压到 内部存储/AGVN 并添加游戏吗？\n\n如果跳过，之后仍可在“添加游戏”→“从压缩包添加”中解压。</string>
     <string name="agvn_unpack_delete_title">删除压缩包以节省空间吗？</string>
     <string name="agvn_unpack_delete_message">游戏已解压到 %1$s。压缩包“%2$s”已不再需要，删除后可腾出 %3$s。</string>
     <string name="agvn_unpack_delete_message_set">游戏已解压到 %1$s。分卷压缩包“%2$s”（共 %3$d 卷）已不再需要，删除后可腾出 %4$s。</string>

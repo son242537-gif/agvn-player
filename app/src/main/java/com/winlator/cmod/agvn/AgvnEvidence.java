@@ -11,8 +11,8 @@ import java.util.Map;
  * printed, how the session ended, and the conditions game-problems.json names in "when". Pure Java (JVM-testable).
  */
 final class AgvnEvidence {
-    /** ApplicationExitInfo.REASON_SIGNALED, REASON_LOW_MEMORY and IMPORTANCE_FOREGROUND. */
-    static final int REASON_SIGNALED = 2, REASON_LOW_MEMORY = 3, IMPORTANCE_FOREGROUND = 100;
+    /** ApplicationExitInfo's REASON_SIGNALED, REASON_LOW_MEMORY and REASON_EXCESSIVE_RESOURCE_USAGE; its importance. */
+    static final int REASON_SIGNALED = 2, REASON_LOW_MEMORY = 3, REASON_TOO_MUCH = 9, IMPORTANCE_FOREGROUND = 100;
     /** A player who quits a game that showed nothing for this long, besides maybe an error box, saw it fail. */
     static final long QUIT_AFTER_S = 10;
     /** A session that ran this long without a crash ran well, however it ended, unless it froze. */
@@ -60,6 +60,10 @@ final class AgvnEvidence {
     int killedReason = -1, killedImportance;
     /** Free RAM (MB) when it last fell under the RAM bar's level, shortly before the game ended; -1 when it did not. */
     long lowRamFreeMb = -1;
+    /** Under this much free RAM (MB) the phone had none left ({@link AgvnMemoryRules#floorMb}); 0: not known. */
+    long lowRamFloorMb;
+    /** The game ended with exit code 0 and no crash ({@link AgvnGameEnd#clean}). */
+    boolean exitClean;
     /** The game started with the most RAM savings, having run out of RAM before ({@link AgvnMemorySaver#ranOut}). */
     boolean ramSaved;
     /** Seconds from the game's last frame to its end (-1: none), and the player's presses in them. */
@@ -72,6 +76,8 @@ final class AgvnEvidence {
     int frozenPresses;
     /** Mali's tiler heap ran out this many times in the session ({@link AgvnWineTail#tilerOoms}). */
     int tilerOoms;
+    /** The busiest thread's share of a core while the game showed nothing at its end ({@link AgvnFrozenRest}); -1. */
+    double frozenCpu = -1;
 
     /** The game never drew its window and then closed, or the player gave up on it. */
     boolean noStart() {
@@ -98,14 +104,16 @@ final class AgvnEvidence {
             case "changed": return changed;
             case "small-screen": return smallScreen;
             case "killed-low-memory": return killedReason == REASON_LOW_MEMORY;
-            case "killed-background": return killedReason == REASON_SIGNALED && killedImportance > IMPORTANCE_FOREGROUND;
-            case "low-ram": return lowRamFreeMb >= 0;
+            case "killed-background": return killedInBackground();
+            case "low-ram": return lowRam();
             case "ram-saved": return ramSaved;
             case "light": return !runner.isEmpty();
+            case "windows": return runner.isEmpty(); // the game ran in Wine, whose files are found in any case
             case "script-error": return scriptError;
             case "page-crash": return pageCrash;
             case "frozen": return frozen;
             case "froze": return frozeAtEnd() || loadingOnly();
+            case "at-rest": return frozenCpu >= 0 && frozenCpu < AgvnFrozenRest.REST; // frozen, its threads waiting
             case "chromium": return chromium;
             case "helper-exe": return helperExe;
             case "media-new": return newMediaSource;
@@ -115,6 +123,42 @@ final class AgvnEvidence {
             case "swapchain-last": return AgvnSwapchainStuck.lastWords(lines);
             default: return false; // "live" problems are found while playing; names a newer file may add stay unmet
         }
+    }
+
+    /**
+     * The game ended while the phone was short of RAM. Not one that ended with code 0 while RAM, though under the
+     * bar's level, was not all but gone: it left by itself. Wizard School Exchange Student quit after its own test,
+     * code 0, with 796 and 738 MB free of 11 GB; "Tự sửa lỗi" said it had run out of RAM, twice, and from then on it
+     * started with the most RAM savings (01/12/2026). A heavy game sits under a tenth of the phone's RAM all the
+     * time, so every "Thoát" in its own menu read so. A game the kernel killed for RAM also shows code 0, but with
+     * free RAM under the floor; one that failed to get memory ends with a crash or a code of its own.
+     */
+    /**
+     * Android ended the app while another one was in front: by a plain kill, or (reason 9) for the CPU the game went
+     * on using there, which the summary used to call "Lý do khác (9)" and no problem named.
+     */
+    boolean killedInBackground() {
+        boolean kill = killedReason == REASON_SIGNALED || killedReason == REASON_TOO_MUCH;
+        return kill && killedImportance > IMPORTANCE_FOREGROUND;
+    }
+
+    boolean lowRam() {
+        if (lowRamFreeMb < 0) return false;
+        return !exitClean || crashed || lowRamFreeMb < lowRamFloorMb;
+    }
+
+    /** What a RAM verdict rests on, for su-kien.txt and the game's note; {@code exitCode}: as told, or null. */
+    String ramBasis(String exitCode) {
+        StringBuilder s = new StringBuilder();
+        if (killedReason == REASON_LOW_MEMORY) s.append("Android báo đã tắt app vì hết RAM");
+        if (lowRamFreeMb >= 0) {
+            s.append(s.length() > 0 ? "; " : "").append("RAM trống thấp nhất 30 giây cuối ").append(lowRamFreeMb)
+                    .append(" MB");
+            if (lowRamFloorMb > 0) s.append(" (mức sàn ").append(lowRamFloorMb).append(" MB)");
+        }
+        if (crashed) s.append(s.length() > 0 ? "; " : "").append("game văng");
+        s.append(s.length() > 0 ? "; " : "").append("mã thoát ").append(exitCode != null ? exitCode : "không rõ");
+        return s.toString();
     }
 
     boolean holdsAll(List<String> conditions) {

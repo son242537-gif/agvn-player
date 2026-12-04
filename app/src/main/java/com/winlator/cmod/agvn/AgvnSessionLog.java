@@ -63,7 +63,7 @@ public final class AgvnSessionLog {
             write(new File(dir, RUNNING), running.toString(), false);
             write(new File(dir, ENV), graphicsEnv(env) + AgvnLaunchNote.text(env, shortcut.container.getEnvVars(),
                     shortcut.getExtra("envVars"), shortcut.getExtra(AgvnProfileEnv.EXTRA), shortcut.getExtra("execArgs"),
-                    AgvnLaunchNote.takeCommand()), false);
+                    AgvnLaunchNote.takeCommand(), AgvnProfileEnv.lastRead(), AgvnProfileEnv.lastProblem()), false);
             current = dir;
             for (String fact : AgvnGameFacts.of(shortcut)) event(fact); // what runs: exe, engine, DLLs, folders, mods
             String[] notes = {AgvnMemorySaver.takeNote(), AgvnWineMono.takeNote(), AgvnRawMouse.takeNote(),
@@ -71,7 +71,8 @@ public final class AgvnSessionLog {
                     AgvnExe64.takeNote(), AgvnPathLink.takeNote(), AgvnFrameLock.takeNote(),
                     AgvnExeMain.takeNote(), AgvnEngineRecheck.takeNote(), AgvnDxvkSet.takeNote(),
                     AgvnProfileEnv.takeNote(), AgvnHeapPad.takeNote(), AgvnMlangFix.takeNote(),
-                    AgvnMedia32.takeNote(), AgvnRenpyWine.why(shortcut), AgvnGameTwin.takeNote()};
+                    AgvnMedia32.takeNote(), AgvnVkd3d.takeNote(), AgvnRenpyWine.why(shortcut), AgvnGameTwin.takeNote(),
+                    AgvnFastDir.takeNote(), AgvnMidiBank.takeNote()};
             for (String note : notes) if (note != null) event(note);
             String stale = staleWine();
             if (stale != null) event(stale);

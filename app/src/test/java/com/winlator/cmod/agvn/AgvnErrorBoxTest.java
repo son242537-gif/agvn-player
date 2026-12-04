@@ -192,6 +192,48 @@ public class AgvnErrorBoxTest {
     }
 
     @Test
+    public void freedrenoThatCannotOpenTheGpuIsToldFromZink() {
+        // Kim Dung Quần Hiệp Truyện 5 (RPG Maker in Wine, OpenGL), Adreno 825 with Turnip, 27/11/2026: closed in 9 s
+        java.util.List<String> kimDung = Arrays.asList("MESA-LOADER: failed to retrieve device information",
+                "glx: failed to create dri3 screen", "failed to load driver: kgsl",
+                "glx: failed to create drisw screen", "X Error:  BadImplementation", "X Error:  GLXBadContext");
+        assertTrue(AgvnOpenGlCheck.freedrenoFailed(kimDung));
+        assertFalse("not Zink's failure: WineD3D stays offered", AgvnOpenGlCheck.zinkFailed(kimDung));
+        assertFalse(AgvnOpenGlCheck.freedrenoFailed(Collections.singletonList("failed to load driver: zink")));
+        // that phone's GPU, and no other, starts on Zink without failing once first
+        assertTrue(AgvnOpenGlCheck.notKnown("Adreno (TM) 825"));
+        assertTrue(AgvnOpenGlCheck.notKnown(" adreno (tm) 825 "));
+        String[] others = {"Adreno (TM) 830", "Adreno (TM) 8250", "Adreno (TM) 82", "Mali-G57", "", null};
+        for (String known : others) {
+            assertFalse(String.valueOf(known), AgvnOpenGlCheck.notKnown(known));
+        }
+        // a failure kept under an app version counts for the build it happened with, and for no later one
+        java.util.Set<String> kept = new java.util.HashSet<>(Arrays.asList("System@118", "freedreno-gl@118"));
+        assertTrue(AgvnOpenGlCheck.failedBefore(kept, 1));
+        assertFalse(AgvnOpenGlCheck.failedBefore(kept, 2));
+        assertFalse(AgvnOpenGlCheck.failedBefore(Collections.singleton("System@118"), 1));
+        assertEquals("freedreno-gl#1", AgvnOpenGlCheck.freedrenoKey(1));
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.lines.addAll(kimDung);
+        ev.endedByGame = true;
+        ev.seconds = 9;
+        assertTrue("it failed at once: started again with Zink", ev.endedEarly());
+    }
+
+    /** The list of GPUs the bundled freedreno lacks was made for one build: a new file means reading it again. */
+    @Test
+    public void theBundledFreedrenoIsTheOneItsGpuListWasMadeFor() throws Exception {
+        java.io.File driver = new java.io.File("src/main/assets/graphics_driver/opengl_freedreno.tzst");
+        java.security.MessageDigest sha = java.security.MessageDigest.getInstance("SHA-256");
+        StringBuilder hex = new StringBuilder();
+        byte[] file = java.nio.file.Files.readAllBytes(driver.toPath());
+        for (byte b : sha.digest(file)) hex.append(String.format("%02x", b));
+        assertEquals("opengl_freedreno.tzst changed: bump AgvnOpenGlCheck.FREEDRENO_BUILD, read NOT_KNOWN again",
+                "b79c1a55a3fe5870911ee2f7f441b0affbb484faa81dad2c0f07bf78ca3efae6", hex.toString());
+        assertEquals(1, AgvnOpenGlCheck.FREEDRENO_BUILD);
+    }
+
+    @Test
     public void anOrdinaryBoxSaysNothing() {
         AgvnEvidence ev = box("UNITY", "Do you want to save your game before quitting?");
         ev.endedByGame = false;

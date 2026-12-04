@@ -145,6 +145,17 @@ android {
         disable 'ExpiredTargetSdkVersion'
     }
 
+    // AGVN: AGVN_OPTIONAL_PARTS=download (gradle.properties or -P) leaves out of the APK the parts only some games
+    // need, 150 MB: the app then downloads one, with the player's yes, when a game needs it (agvn/AgvnParts.java).
+    // The build still fetches and pins both files: they are what the maintainer uploads to the release that
+    // AgvnParts.TAG names. "bundled", the default, keeps them in the APK as before.
+    if ((project.findProperty("AGVN_OPTIONAL_PARTS") ?: "bundled").toString() == "download") {
+        androidResources {
+            ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~" +
+                    ":!proton-10.0-4-arm64ec.wcp:!wine-mono-9.3.1-x86.tar.xz"
+        }
+    }
+
     defaultConfig {
         // AGVN identity block: package name and version (AGVN_VERSION_CODE / AGVN_VERSION_NAME in
         // gradle.properties; environment variables of the same name win, for CI).
@@ -287,9 +298,15 @@ dependencies {
 
 // AGVN: Ren'Py 8 runner (librenpython.so, its Java classes and the engine zip), see agvn-renpy.gradle
 apply from: "agvn-renpy.gradle"
+// AGVN: Ren'Py 7 runner for Ren'Py 6 and 7 games (librenpython7.so and its engine zip), see agvn-renpy7.gradle
+apply from: "agvn-renpy7.gradle"
 // AGVN: RPG Maker XP/VX/VX Ace runner (libmkxp-z.so is checked, SDL's Java classes are generated), see agvn-rgss.gradle
 apply from: "agvn-rgss.gradle"
+// AGVN: RPG Maker 2000/2003 runner (libeasyrpg.so is checked; it shares SDL's Java classes), see agvn-easyrpg.gradle
+apply from: "agvn-easyrpg.gradle"
 // AGVN: the Godot runner's engine, Godot's Java library with AGVN's build of Godot (see the file)
 apply from: "agvn-godot.gradle"
 // AGVN: Proton 10, a second Wine for games Proton 9 cannot play (WMV3 movies), see agvn-wine.gradle
 apply from: "agvn-wine.gradle"
+// AGVN: the KiriKiri runner (libkrkr2yuri.so is checked; the Java classes it calls are in src/krkr2/java)
+apply from: "agvn-krkr2.gradle"

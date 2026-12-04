@@ -108,6 +108,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         com.winlator.cmod.agvn.AgvnUpdateBadge.refresh(this); // AGVN: a red dot on "Cài đặt" while a newer version is out
         com.winlator.cmod.agvn.AgvnUpdateRetry.onResume(this); // AGVN: the other way to install, when one did not
         com.winlator.cmod.agvn.AgvnOpenArchiveActivity.onResume(this); // AGVN: an archive opened with the app from another app
+        com.winlator.cmod.agvn.AgvnNewArchive.onResume(this); // AGVN: a game archive that has just arrived in Download
     }
 
     @Override

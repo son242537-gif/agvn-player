@@ -63,6 +63,7 @@
     <string name="agvn_power_save_on">Naka-on ang Battery Saver kaya mas mabagal at mas magla-lag ang game. I-off ang Battery Saver para mas smooth ang laro.</string>
     <string name="agvn_power_save_quiet">Kapag pinili ang \"Laruin na\", hindi na magtatanong ang app sa susunod na 24 oras.</string>
     <string name="agvn_startup_progress">Sinisimulan ang %1$s</string>
+    <string name="agvn_loading_hint">Naglo-load ang game… %1$s</string>
     <string name="agvn_startup_stalled">Maaaring naka-hang (%1$s)</string>
     <string name="agvn_startup_last">noong nakaraan %1$s</string>
     <string name="agvn_import_empty">Wala pang nakitang game.\n\nKopyahin ang folder ng game sa Internal storage (halimbawa Internal storage/AGVN/Pangalan ng game), sa Download folder o sa SD card, saka buksan ulit ito. Hinahanap din ng app sa mga subfolder.</string>
@@ -76,6 +77,8 @@
     <string name="agvn_html_exit">Lumabas sa game</string>
     <string name="agvn_html_use_windows">May error ang game? Patakbuhin sa Windows</string>
     <string name="agvn_html_keep_playing">Ituloy ang laro</string>
+    <string name="agvn_html_broken_title">Sira ang na-download na game: may file na kulang o sira</string>
+    <string name="agvn_html_broken_message">Ang file na %1$s ng game ay kulang, walang laman o sira, kaya maaaring hindi tumakbo ang game. Nasa na-download na mga file ng game ang problema (hindi kumpleto ang download, o naputol ang pag-unpack), hindi sa app o sa phone. Para ayusin: burahin ang folder ng game at ang lumang archive, i-download ulit, i-unpack, saka idagdag ulit ang game.</string>
     <string name="agvn_html_no_webview">Naka-off o nag-a-update ang \"Android System WebView\" sa phone, kaya pinatakbo ang game sa Windows.</string>
     <string name="agvn_html_no_webview_no_exe">Naka-off o nag-a-update ang \"Android System WebView\" sa phone, kaya hindi pa mabuksan ang game na ito. I-on o i-update ang WebView at buksan ulit.</string>
     <string name="agvn_html_crashed">Huminto ang game dahil kulang ang memory o may error. Buksan ulit; kung may error pa rin, piliin ang \"Patakbuhin sa Windows\".</string>
@@ -94,6 +97,9 @@
     <string name="agvn_rgss_script_failed">Huminto ang script ng game dahil sa error sa ibaba. Kadalasang humihinto rin ito sa parehong lugar kapag pinatakbo sa Windows, kaya ipadala ang logs sa AGVN. Orihinal na error ng game:</string>
     <string name="agvn_rgss_frames_left_out">… inalis ang %1$d linya sa gitna …</string>
     <string name="agvn_rgss_try_windows">Subukang patakbuhin sa Windows</string>
+    <string name="agvn_rgss_try_old_ruby">Subukan ang lumang Ruby</string>
+    <string name="agvn_rgss_script_failed_old_ruby">Huminto ang script ng game dahil sa error sa ibaba. May mga lumang RPG Maker game na tama lang ang takbo sa lumang Ruby na ginamit sa paggawa nito. I-tap ang \"Subukan ang lumang Ruby\" para patakbuhin ulit ang game gamit iyon. Kung hindi rin gumanda, babalik ang app sa dating paraan sa susunod. Orihinal na error ng game:</string>
+    <string name="agvn_rgss_old_ruby_no_help">Hindi rin napatakbo ng lumang Ruby ang game na ito, kaya sa susunod ay tatakbo ito gaya ng dati.</string>
     <string name="agvn_rgss_missing_rtp">Kailangan ng game ang RTP package na \"%1$s\" ng RPG Maker na wala pa sa phone.\n\nPaano ayusin: kopyahin ang RTP folder na %1$s (mula sa computer na may naka-install na RTP) sa %2$s at buksan ulit ang game. O pindutin ang \"Patakbuhin sa Windows\" at i-install ang RTP sa Windows: magagamit din ng Magaang Takbo ang RTP na iyon.\n\nOrihinal na error ng game:</string>
     <string name="agvn_import_preview_japanese">Wika ng Windows: Japanese (para hindi masira ang text ng Japanese na game)</string>
     <string name="agvn_controls_pc">Computer</string>
@@ -153,6 +159,12 @@
     <string name="agvn_wine10_failed">Hindi ma-install ang bagong Wine (Proton 10): kailangan ng mga 900 MB na bakanteng espasyo sa phone.</string>
     <string name="agvn_fix_wine_old">Patakbuhin sa lumang Wine (Proton 9)</string>
     <string name="agvn_fix_wine_new">Patakbuhin sa bagong Wine (Proton 10)</string>
+    <string name="agvn_fix_wine_11">Patakbuhin sa pinakabagong Wine (Proton 11, kailangang i-download)</string>
+    <string name="agvn_fix_wine_before">Bumalik sa dating Wine</string>
+    <string name="agvn_wine11_installing">Ini-install ang pinakabagong Wine (Proton 11), sa unang beses lang: %1$d%%</string>
+    <string name="agvn_wine11_failed">Hindi na-install ang pinakabagong Wine (Proton 11): kailangan ng telepono ng humigit-kumulang 1.3 GB na bakante.</string>
+    <string name="agvn_wine11_move">Patakbuhin ulit sa Proton 11</string>
+    <string name="agvn_movie_wine11">Mas bago ang pang-play ng video ng pinakabagong Wine ng app (Proton 11) at baka ma-play nito ang video na ito. Piliin ang \"Patakbuhin ulit sa Proton 11\": ida-download ng app ang Proton 11 nang isang beses (higit 100 MB), i-install (kailangan ng mga 1.3 GB na bakante), saka bubuksan ulit ang game doon; kasama ang save. Kung hindi gumanda, puwedeng bumalik ang game sa dating Wine.</string>
     <string name="agvn_fit_on">Pinalaki ang game para kumasya sa screen</string>
     <string name="agvn_fit_off">Ibinalik sa dati ang laki ng game</string>
     <string name="agvn_fit_unsupported">Gumuguhit ang game na ito gamit ang EGL o DisplayX kaya hindi pa ito mapapalaki. Piliin ang Vulkan renderer sa settings ng game para magamit ang ⛶.</string>
@@ -171,6 +183,7 @@
     <string name="agvn_light_hud">HUD: RAM, baterya, temperatura</string>
     <string name="agvn_light_reset">Default</string>
     <string name="agvn_light_right_button">Right click</string>
+    <string name="agvn_light_fast_forward">Bilis</string>
     <string name="agvn_light_reset_desc">Ibalik sa orihinal ang key layout</string>
     <string name="agvn_light_reset_ask">Ibalik sa orihinal ang key layout ng game na ito? Mawawala ang mga key na idinagdag o pinalitan.</string>
     <string name="agvn_controls_auto">Auto (AGVN)</string>
@@ -263,6 +276,7 @@
     <string name="agvn_vsync_pacing">Sabay sa refresh ng screen (experimental)</string>
     <string name="agvn_vsync_pacing_hint">Mas pantay ang mga frame. Kapag nag-freeze ang game nang ilang segundo, i-off ito.</string>
     <string name="agvn_quality_detail">Resolution %1$s · %2$s</string>
+    <string name="agvn_quality_ram_saver">Pinakamatipid sa RAM (naubusan na ng RAM ang game na ito sa phone na ito)</string>
     <string name="agvn_quality_refused">⚠ Noong nakaraan, ayaw tumakbo ng game na ito sa resolution na ito.</string>
     <string name="agvn_quality_applied">Itinakda ang Graphics: %1$s</string>
     <string name="agvn_add_hint">I-tap ang isang game para idagdag sa library. Kusang naghahanap ang app sa AGVN, Download at SD card.</string>
@@ -313,11 +327,13 @@
     <string name="agvn_update_summary">Gamit ang bersyon %1$s</string>
     <string name="agvn_update_current">Kasalukuyang bersyon: %1$s</string>
     <string name="agvn_update_auto">Kusang tingnan ang bagong bersyon araw-araw pagbukas ng app</string>
+    <string name="agvn_update_beta">Tumanggap ng test build: mas maagang bagong feature, kulang pa sa pagsubok, maaaring may bug</string>
     <string name="agvn_update_check">Tingnan kung may update</string>
     <string name="agvn_update_close">Isara</string>
     <string name="agvn_update_checking">Tinitingnan kung may bagong bersyon…</string>
     <string name="agvn_update_latest">Ito na ang pinakabagong bersyon (%1$s).</string>
     <string name="agvn_update_not_published">Wala pang na-publish na update.</string>
+    <string name="agvn_profiles_updated">Nakuha na ang bagong listahan ng Config ng AGVN (%1$d laro). Ito na ang gagamitin ng mga larong idadagdag mula ngayon.</string>
     <string name="agvn_update_available_title">May bagong bersyon na %1$s</string>
     <string name="agvn_update_channel">Mga update ng AGVN Player</string>
     <string name="agvn_update_notify_text">I-tap para makita ang bago at mag-update sa loob ng app.</string>
@@ -339,7 +355,20 @@
     <string name="agvn_logs_working">Kinokolekta ang logs ng game…</string>
     <string name="agvn_logs_none">Wala pang logs ang game na ito. Buksan ang game nang isang beses at subukan ulit.</string>
     <string name="agvn_logs_saved">Na-save ang logs ng game sa:\n%1$s\n\nIpadala ang file na ito sa AGVN para matulungan kang ayusin ang error.</string>
+    <string name="agvn_volume_muted">Naka-off ang volume ng phone kaya walang tunog ang game. Pindutin ang volume up para marinig ito.</string>
     <string name="agvn_logs_share">Ibahagi</string>
+    <string name="agvn_logs_to_agvn">Ipadala sa AGVN</string>
+    <string name="agvn_logs_to_agvn_title">Ipadala ang logs sa AGVN</string>
+    <string name="agvn_logs_to_agvn_message">Ipapadala sa AGVN sa pamamagitan ng agvn.io ang log package na %1$s.\n\nMga log file lang ang laman nito: modelo ng phone, bersyon ng Android, GPU at RAM; pangalan at folder ng game; logs ng app at ng game. Walang larawan, contact, mensahe o personal mong file.\n\nMga file sa package:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_more">… at %1$d pang file</string>
+    <string name="agvn_logs_to_agvn_note">Tala (opsyonal): ano ang problema, paano ka makokontak</string>
+    <string name="agvn_logs_to_agvn_sending">Ipinapadala ang logs…</string>
+    <string name="agvn_logs_to_agvn_sent">Naipadala na ang logs sa AGVN. Salamat.</string>
+    <string name="agvn_logs_to_agvn_failed">Hindi naipadala: %1$s.\n\nNasa ganito pa rin ang log file:\n%2$s\n\nI-tap ang \"Ibahagi\" para ipadala sa ibang paraan.</string>
+    <string name="agvn_logs_to_agvn_big">mahigit 9 MB ang log file</string>
+    <string name="agvn_logs_to_agvn_no_network">walang network, o hindi maabot ang agvn.io</string>
+    <string name="agvn_logs_to_agvn_often">kakapadala lang ng phone na ito nang ilang beses, subukan muli pagkalipas ng isang oras</string>
+    <string name="agvn_logs_to_agvn_refused">sumagot ng error %1$d ang tumatanggap ng logs</string>
     <string name="agvn_logs_send">Ipadala ang logs</string>
     <string name="agvn_logs_error">Hindi makolekta ang logs: %1$s</string>
     <string name="agvn_ram_title">Masyadong maraming RAM ang gamit ng game, i-save ang game at lumabas</string>
@@ -405,6 +434,32 @@
     <string name="agvn_wine_mono_installing">Ini-install ang .NET para sa game, unang beses lang: %1$d%%</string>
     <string name="agvn_wine_mono_no_space">Hindi ma-install ang .NET para sa game: kailangan ng %1$d MB na bakante, %2$d MB na lang ang mayroon. Magbura ng ilang file at buksan ulit ang game.</string>
     <string name="agvn_wine_mono_failed">Hindi ma-install ang .NET para sa game. Buksan ulit ang game; kung may error pa rin, ipadala ang logs sa AGVN.</string>
+    <string name="agvn_part_ask">Kailangan ng game na ito ang %1$s. Wala ang bahaging ito sa loob ng app, para mas maliit ang app. Ida-download ito ng app (%2$s) nang isang beses mula sa release page ng AGVN Player sa GitHub.</string>
+    <string name="agvn_part_metered">Naka-mobile data ang phone.</string>
+    <string name="agvn_part_download">I-download</string>
+    <string name="agvn_part_progress">%1$s sa %2$s ang na-download</string>
+    <string name="agvn_part_checking">Sinusuri ang na-download na file…</string>
+    <string name="agvn_part_no_space">Kulang ang storage para i-download at i-install ang %1$s: %2$s ang kailangan, %3$s ang bakante.</string>
+    <string name="agvn_part_network">Hindi na-download ang %1$s: walang network, o hindi maabot ang GitHub. Nakatago ang na-download na; itutuloy ito ng app sa susunod.</string>
+    <string name="agvn_part_server">Hindi na-download ang %1$s: sumagot ng error %2$d ang GitHub.</string>
+    <string name="agvn_part_damaged">Hindi tugma sa orihinal ang na-download na %1$s, kaya binura ito ng app. Subukan muli.</string>
+    <string name="agvn_part_write">Hindi na-download ang %1$s: hindi masulatan ang storage ng app. Tingnan ang bakanteng storage.</string>
+    <!-- An official RPG Maker RTP downloaded from its maker when a game misses it (agvn/AgvnRtp) -->
+    <string name="agvn_rtp_missing">Kailangan ng game ang RTP package na \"%1$s\" ng RPG Maker na wala pa sa phone.\n\nPindutin ang \"I-download ang RTP\" para i-download ito ng app mula sa opisyal na site ng RPG Maker at i-install sa %2$s. Isang beses lang ito para sa lahat ng game na gumagamit ng RTP na ito.\n\nOrihinal na error ng game:</string>
+    <string name="agvn_rtp_download">I-download ang RTP (%1$s)</string>
+    <string name="agvn_rtp_title">RTP %1$s ng RPG Maker</string>
+    <string name="agvn_rtp_license_intro">Ang RTP ay ang pinagsasaluhang mga larawan at musika ng RPG Maker. Libre itong ibinibigay ng gumawa para malaro ang mga game na gawa sa RPG Maker, at hindi nito pinapayagang ibenta o ipamahagi ulit. Ida-download ng app ang RTP %1$s (%2$s) mula sa opisyal na site na rpgmakerweb.com at ii-install sa phone.\n\nNasa ibaba ang lisensya ng gumawa (Ingles). Kapag pinindot ang \"Sumang-ayon at i-download\", tinatanggap mo ang lisensyang ito.</string>
+    <string name="agvn_rtp_agree">Sumang-ayon at i-download</string>
+    <string name="agvn_rtp_progress">%1$s sa %2$s ang na-download</string>
+    <string name="agvn_rtp_unpacking">Ini-install: %1$s sa %2$s</string>
+    <string name="agvn_rtp_done">Naka-install na ang RTP %1$s. Buksan ulit ang game.</string>
+    <string name="agvn_rtp_no_space">Kulang ang storage para i-download at i-install ang RTP: %1$s ang kailangan, %2$s ang bakante.</string>
+    <string name="agvn_rtp_network">Hindi na-download ang RTP: walang network, o hindi maabot ang site ng RPG Maker. Nakatago ang na-download na; itutuloy ito ng app sa susunod.</string>
+    <string name="agvn_rtp_server">Hindi na-download ang RTP: sumagot ng error %1$d ang site ng RPG Maker.</string>
+    <string name="agvn_rtp_changed">Hindi ang RTP na kilala ng app ang na-download na file, kaya binura ito ng app. Subukan muli. Kung maulit, pinalitan na ng gumawa ang file: ipadala ang logs para ma-update ng AGVN.</string>
+    <string name="agvn_rtp_write">Hindi na-install ang RTP: hindi masulatan ang storage. Tingnan ang bakanteng storage at subukan muli.</string>
+    <string name="agvn_easyrpg_rtp_ask">Gumagamit ang larong ito ng RTP %1$s ng RPG Maker (mga larawan at musikang pinagsasaluhan) na wala pa sa teleponong ito. Kung wala ito, maaaring mawalan ng larawan o musika ang laro.\n\nI-tap ang \"I-download ang RTP\" para kunin ito ng app mula sa opisyal na site ng RPG Maker. Isang beses lang ito para sa lahat ng larong gumagamit ng RTP na ito.</string>
+    <string name="agvn_easyrpg_rtp_skip">Maglaro nang walang RTP</string>
     <string name="agvn_controller_gone">Kaka-disconnect lang ng device na ito. I-on o ikabit ulit, saka buksan ulit.</string>
     <string name="agvn_bar_sets">On-screen key layouts: i-load, i-save, i-edit</string>
     <string name="agvn_light_sets">Key layouts: i-load, i-save</string>
@@ -436,7 +491,7 @@
     <string name="agvn_camera_on_drag">Iikot ang camera kapag hinila</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
     <string name="agvn_profile_save_action">I-save ang profile ng game (agvn-profile.json)</string>
-    <string name="agvn_profile_saved">Na-save ang settings ng game sa %1$s. Kopyahin ang folder ng game sa ibang phone at gagamitin ng game ang settings na ito.</string>
+    <string name="agvn_profile_saved">Na-save ang settings ng game sa %1$s. Idagdag ulit ang game sa phone na ito at mananatili ang lahat ng settings na inayos mo. Kopyahin ang folder ng game sa ibang phone at makukuha ng game ang settings na bagay sa kahit anong phone (DXVK, Windows libraries, tunog, emulator, variables, launch arguments).</string>
     <string name="agvn_profile_save_failed">Hindi maisulat ang agvn-profile.json sa folder ng game.</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->
     <string name="agvn_runner_action">Paraan ng pagtakbo</string>
@@ -475,11 +530,14 @@
     <string name="agvn_unpack_err_write">Hindi makasulat sa Internal storage/AGVN (%1$s). Tingnan ang pahintulot sa storage at bakanteng espasyo, saka subukan ulit.</string>
     <string name="agvn_unpack_err_damaged_file">Sira ang archive sa file na \"%1$s\", kadalasan dahil hindi kumpleto ang download. Hindi mali ang password. I-download ulit ang archive, saka subukan ulit.</string>
     <string name="agvn_unpack_err_damaged">Sira ang archive o hindi natapos ang download. I-download ulit, saka subukan ulit.</string>
+    <string name="agvn_redownload">Burahin ang lumang archive at i-download ulit gamit ang Cốc Cốc o ADM. Habang nagda-download, huwag magpalipat-lipat ng tab o app, at panatilihing bukas ang screen para hindi maputol ang download.</string>
     <string name="agvn_unpack_done">Na-extract sa %1$s</string>
     <string name="agvn_unpack_done_many">Na-extract sa %1$s. I-tap ang game sa listahan para idagdag.</string>
     <string name="agvn_unpack_no_game_title">Walang nakitang game sa archive</string>
     <string name="agvn_unpack_no_game">Na-extract sa %1$s, pero walang nakitang game ang app doon. Kung patch o add-on ito, kopyahin ito sa folder ng game.</string>
     <string name="agvn_unpack_offer">Wala pang na-extract na game sa folder na ito, pero may mga archive: %1$s.\n\nI-extract sa Internal storage/AGVN at idagdag ang game?</string>
+    <string name="agvn_new_archive_title">Bagong archive sa Download</string>
+    <string name="agvn_new_archive_message">Kararating lang ng %1$s (%2$s) sa folder na Download.\n\nI-extract sa Internal storage/AGVN at idagdag ang game?\n\nKapag nilaktawan, mae-extract mo pa rin ito mamaya sa \"Magdagdag ng game\" → \"Magdagdag mula sa archive\".</string>
     <string name="agvn_unpack_delete_title">Burahin ang archive para makatipid ng space?</string>
     <string name="agvn_unpack_delete_message">Na-extract na ang game sa %1$s. Hindi na kailangan ang archive na \"%2$s\"; kapag binura, mababawi ang %3$s.</string>
     <string name="agvn_unpack_delete_message_set">Na-extract na ang game sa %1$s. Hindi na kailangan ang set ng archive na \"%2$s\" (%3$d bahagi); kapag binura, mababawi ang %4$s.</string>

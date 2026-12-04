@@ -33,6 +33,16 @@ final class AgvnLightPrefs {
         save();
     }
 
+    /** True once "Tua nhanh" was added to this game's keys, or offered to keys the player arranged. */
+    boolean fastOffered(String game) {
+        return "1".equals(props.getProperty("fast." + game));
+    }
+
+    void setFastOffered(String game) {
+        props.setProperty("fast." + game, "1");
+        save();
+    }
+
     float opacity() {
         try {
             return AgvnLightLayout.clamp(Float.parseFloat(props.getProperty("opacity", "")), MIN_OPACITY, 1f);

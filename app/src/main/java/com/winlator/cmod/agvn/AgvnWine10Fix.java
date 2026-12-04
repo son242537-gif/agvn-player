@@ -45,7 +45,7 @@ final class AgvnWine10Fix {
      * ended as its movie began ({@link #MOVIE_CRASH}), a movie Proton 10 may read.
      */
     static AgvnFixes.Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding) {
-        if (AgvnWine10.runs(s.container) || "1".equals(s.getExtra(AgvnGameMove.EXTRA_NOT_TEN))) return null;
+        if (AgvnWine10.newer(s.container) || "1".equals(s.getExtra(AgvnGameMove.EXTRA_NOT_TEN))) return null;
         boolean any = finding != null && (WINE_GONE.equals(finding.id()) || MOVIE_CRASH.equals(finding.id()));
         if (!any && !GameExeResolver.chromiumShell(AgvnEngineLogs.gameDir(s))) return null;
         return new AgvnFixes.Fix(ID, a.getString(R.string.agvn_fix_wine_new), null);
@@ -71,15 +71,24 @@ final class AgvnWine10Fix {
                 .show();
         Context app = a.getApplicationContext();
         new Thread(() -> {
-            Container ten = AgvnWine10.container(app, percent -> a.runOnUiThread(() -> {
+            // a build without Proton 10 asks to download it; "Để sau", or a download that did not come, leaves
+            // the game on Proton 9, and the question is not put again at every start: the fix never ran, so
+            // "Tự sửa lỗi" may offer it again (AgvnRepairCheck.notFetched)
+            boolean fetched = AgvnWine10.fetched(a);
+            Container ten = !fetched ? null : AgvnWine10.container(app, percent -> a.runOnUiThread(() -> {
                 if (dialog.isShowing()) dialog.setMessage(a.getString(R.string.agvn_wine10_installing, percent));
             }));
             a.runOnUiThread(() -> {
-                if (dialog.isShowing()) dialog.dismiss();
+                try {
+                    if (dialog.isShowing()) dialog.dismiss();
+                } catch (RuntimeException e) {
+                    // its screen is gone already
+                }
                 s.putExtra(EXTRA_WANTED, null);
                 if (ten != null) s.putExtra(AgvnGameMove.EXTRA_TO, String.valueOf(ten.id));
-                else Toast.makeText(a, R.string.agvn_wine10_failed, Toast.LENGTH_LONG).show();
+                else if (fetched) Toast.makeText(a, R.string.agvn_wine10_failed, Toast.LENGTH_LONG).show();
                 s.saveData();
+                if (ten == null) AgvnRepairCheck.notFetched(a, s, ID);
                 if (!a.isFinishing() && !a.isDestroyed()) next.run(); // on Proton 9 as before when it could not
             });
         }, "AgvnWine10").start();

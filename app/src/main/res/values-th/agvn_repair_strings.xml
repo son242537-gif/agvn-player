@@ -37,6 +37,7 @@
     <string name="agvn_fix_locale_zh">รันเกมด้วยภาษาจีน (แก้ตัวอักษรเพี้ยนของเกมจีน)</string>
     <string name="agvn_fix_godot_light">โหมดเบา: รันเกม Godot บน Android โดยตรง ไม่ผ่าน Wine (ลื่นกว่ามาก)</string>
     <string name="agvn_fix_media_old">อ่านวิดีโอแบบเก่าของ Wine (สำหรับวิดีโอที่ Wine ยังเปิดไม่ได้ เช่น MP4 ที่มีเสียง MP3)</string>
+    <string name="agvn_fix_large_address">ให้เกม 32 บิตนี้ใช้หน่วยความจำได้ถึง 4 GB (แทน 2 GB)</string>
     <string name="agvn_fix_page_light">โหมดเบา: รันหน้าเว็บของเกม (Electron, NW.js) บน Android โดยตรง ไม่ผ่าน Wine (ลื่นกว่ามาก)</string>
     <string name="agvn_fix_rgss_light">โหมดเบา: รันเกม RPG Maker บน Android โดยตรง ไม่ผ่าน Wine (ลื่นกว่ามาก)</string>
     <string name="agvn_fix_godot_light_gl">ให้เกม Godot (โหมดเบา) เรนเดอร์ด้วย OpenGL</string>

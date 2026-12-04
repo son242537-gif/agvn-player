@@ -19,6 +19,7 @@ import com.winlator.cmod.core.FileUtils;
  * then the full GPL text (assets/agvn/gpl-3.0.txt), which GPL requires to be given along,
  * then Ren'Py's LICENSE.txt with the libraries in librenpython.so (assets/agvn/renpy-license.txt, app/agvn-renpy.gradle),
  * then mkxp-z and the libraries in libmkxp-z.so (assets/agvn/mkxp-z-license.txt, scripts/agvn/mkxp-z/licenses.sh),
+ * with the Rubies of libmkxp-z-19.so and libmkxp-z-18.so (assets/agvn/mkxp-z-ruby-*-license.txt),
  * then Godot and the libraries in libgodot_android.so (assets/agvn/godot-license.txt, scripts/agvn/godot/build-godot.sh),
  * then 7-Zip's license with the unRAR restriction and the GNU LGPL 2.1 (assets/agvn/7zip-license.txt,
  * scripts/agvn/7zip/build-7zz.sh).
@@ -40,7 +41,21 @@ public class LicensesActivity extends AppCompatActivity {
         String html = page();
         String gpl = FileUtils.readString(this, "agvn/gpl-3.0.txt");
         String renpy = FileUtils.readString(this, "agvn/renpy-license.txt");
+        // Ren'Py 7.8.7 (librenpython7.so, for Ren'Py 6 and 7 games): its own LICENSE.txt, under its name
+        String renpy7 = FileUtils.readString(this, "agvn/renpy7-license.txt");
+        if (renpy != null && renpy7 != null && !renpy7.isEmpty()) renpy += "\n\nRen'Py 7.8.7 (Python 2.7)\n\n" + renpy7;
         String mkxpz = FileUtils.readString(this, "agvn/mkxp-z-license.txt");
+        // the Rubies of libmkxp-z-19.so and libmkxp-z-18.so (scripts/agvn/mkxp-z/old-ruby/licenses-old-ruby.sh)
+        for (String ruby : new String[]{"1.9", "1.8"}) {
+            String old = FileUtils.readString(this, "agvn/mkxp-z-ruby-" + ruby + "-license.txt");
+            if (mkxpz != null && old != null && !old.isEmpty()) mkxpz += "\n\n" + old;
+        }
+        // EasyRPG Player and the libraries in libeasyrpg.so (scripts/agvn/easyrpg/licenses.sh), after mkxp-z's
+        String easyRpg = FileUtils.readString(this, "agvn/easyrpg-license.txt");
+        if (mkxpz != null && easyRpg != null && !easyRpg.isEmpty()) mkxpz += "\n\n" + easyRpg;
+        // the KiriKiri engine and the libraries in libkrkr2yuri.so (scripts/agvn/kirikiri/licenses.sh), after EasyRPG's
+        String krkr2 = FileUtils.readString(this, "agvn/krkr2-license.txt");
+        if (mkxpz != null && krkr2 != null && !krkr2.isEmpty()) mkxpz += "\n\n" + krkr2;
         String godot = FileUtils.readString(this, "agvn/godot-license.txt");
         String sevenZip = FileUtils.readString(this, "agvn/7zip-license.txt");
         text.setText(TextUtils.concat(Html.fromHtml(html != null ? html : "", Html.FROM_HTML_MODE_LEGACY), "\n",

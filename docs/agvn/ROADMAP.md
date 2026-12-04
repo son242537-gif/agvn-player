@@ -51,6 +51,20 @@ Still open from `handoff-pc.md`:
 
 ---
 
+## Beyond the phases: what other players do better (01/12/2026)
+
+A read of MTool, GVNVH18 Player and GameHub (their APK files only, nothing run) lists what AGVN Player can learn from
+them: small fixes that need no rule change, larger open-source runtimes (Ren'Py 7, Ruby 1.9 for mkxp-z, EasyRPG
+Player, a native KiriKiri), and ideas that wait on the maintainer's decision about the rules. See
+[`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md). No closed code is taken from them ([`LICENSES.md`](./LICENSES.md)).
+
+## Beyond the phases: iOS (saved, not started)
+
+An iOS app for the "Chạy nhẹ" engines (HTML first, then Ren'Py, Godot, mkxp-z, KiriKiri) was planned and set aside on
+2026-11-25, to be started when the maintainer asks. Windows games need JIT, so not through TestFlight or the App Store;
+sideloaded with JIT they run, as Madeira (FEX + Wine + DXMT, GPL-3) shows. Plan, build and TestFlight steps, decisions
+still open, minimum iPhone: [`ios/ke-hoach-ios.md`](./ios/ke-hoach-ios.md).
+
 ## Implementation notes (deviations decided during the build)
 
 - P2: a missing `keystore.properties` does not fail the default release build (cloud/test builds are debug-signed with a warning); `-PagvnRequireReleaseSigning=true` makes it fatal for real releases.

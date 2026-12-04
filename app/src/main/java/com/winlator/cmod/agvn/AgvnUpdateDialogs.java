@@ -9,6 +9,7 @@ import android.util.TypedValue;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.preference.PreferenceManager;
@@ -23,11 +24,14 @@ import java.net.UnknownHostException;
  * "Cập nhật ứng dụng" in Settings, and the once-a-day check when the app opens. When a newer version is out the
  * player sees its notes and size and taps "Cập nhật"; {@link AgvnUpdateInstall} downloads, checks and installs it.
  * Every check also sets the red dot ({@link AgvnUpdateBadge}); a check in the background tells the player with a
- * notification ({@link AgvnUpdateJob}), whose tap brings the offer here at once.
+ * notification ({@link AgvnUpdateJob}), whose tap brings the offer here at once. "Kiểm tra cập nhật" also brings
+ * the newer list of game profiles ({@link AgvnProfileList}).
  */
 public final class AgvnUpdateDialogs {
     private static final String TAG = "AGVN";
     static final String PREF_AUTO = "agvn_update_auto";
+    /** "Nhận bản thử": this phone also reads the test build (AgvnUpdateInfo.BETA_URL). Off unless the player asks. */
+    static final String PREF_BETA = "agvn_update_beta";
     static final String PREF_LAST_CHECK = "agvn_update_last_check";
 
     private AgvnUpdateDialogs() {}
@@ -44,6 +48,7 @@ public final class AgvnUpdateDialogs {
         current.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         box.addView(current);
         box.addView(checkBox(activity, R.string.agvn_update_auto, prefs, PREF_AUTO, true));
+        box.addView(checkBox(activity, R.string.agvn_update_beta, prefs, PREF_BETA, false));
         new AlertDialog.Builder(activity)
                 .setTitle(R.string.agvn_update_title)
                 .setView(box)
@@ -55,7 +60,10 @@ public final class AgvnUpdateDialogs {
     /** At start: frees space of installed downloads, then checks at most once a day when "Tự kiểm tra" is on. */
     public static void checkDaily(Activity activity) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
-        new Thread(() -> AgvnUpdater.cleanupInstalled(activity), "AgvnUpdateCleanup").start();
+        new Thread(() -> {
+            AgvnUpdater.cleanupInstalled(activity);
+            AgvnParts.cleanup(activity); // and a part's download nobody went on with
+        }, "AgvnUpdateCleanup").start();
         if (!prefs.getBoolean(PREF_AUTO, true)) return;
         AgvnUpdateJob.schedule(activity);
         boolean tapped = activity.getIntent() != null && activity.getIntent().getBooleanExtra(AgvnUpdateJob.EXTRA_OFFER, false);
@@ -80,17 +88,37 @@ public final class AgvnUpdateDialogs {
             }
             AgvnUpdateInfo found = info;
             Exception failed = error;
+            // the player's own tap also asks for the newer list of game profiles; the daily check never does
+            int games = manual && error == null ? profiles(activity) : 0;
+            String list = games > 0 ? activity.getString(R.string.agvn_profiles_updated, games) : null;
+            String also = list != null ? "\n\n" + list : "";
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 if (working != null && working.isShowing()) working.dismiss();
                 AgvnUpdateBadge.refresh(activity);
-                if (found != null && found.isNewerThan(AgvnUpdater.installedCode(activity))) offer(activity, found);
-                else if (!manual) return;
-                else if (failed != null) message(activity, activity.getString(R.string.agvn_update_failed, reason(activity, failed)));
-                else if (found == null) message(activity, activity.getString(R.string.agvn_update_not_published));
-                else message(activity, activity.getString(R.string.agvn_update_latest, AgvnUpdater.installedName(activity)));
+                if (found != null && found.isNewerThan(AgvnUpdater.installedCode(activity))) {
+                    offer(activity, found);
+                    if (list != null) Toast.makeText(activity, list, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                if (!manual) return;
+                String text;
+                if (failed != null) text = activity.getString(R.string.agvn_update_failed, reason(activity, failed));
+                else if (found == null) text = activity.getString(R.string.agvn_update_not_published) + also;
+                else text = activity.getString(R.string.agvn_update_latest, AgvnUpdater.installedName(activity)) + also;
+                message(activity, text);
             });
         }, "AgvnUpdateCheck").start();
+    }
+
+    /** The newer list of game profiles, when Releases has one: how many games it has, else 0 (AgvnProfileList). */
+    private static int profiles(Activity activity) {
+        try {
+            return AgvnProfileList.refresh(activity);
+        } catch (Exception e) {
+            Log.w(TAG, "the list of game profiles was not read", e);
+            return 0;
+        }
     }
 
     private static void offer(Activity activity, AgvnUpdateInfo info) {

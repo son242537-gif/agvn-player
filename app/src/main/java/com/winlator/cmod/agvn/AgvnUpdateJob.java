@@ -67,7 +67,7 @@ public final class AgvnUpdateJob extends JobService {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ctx);
         if (!prefs.getBoolean(AgvnUpdateDialogs.PREF_AUTO, true)) return;
         try {
-            AgvnUpdateInfo info = AgvnUpdater.fetch();
+            AgvnUpdateInfo info = AgvnUpdater.fetch(ctx); // the test build too, for a player who asked for it
             AgvnUpdateBadge.found(ctx, info);
             if (info == null || !info.isNewerThan(AgvnUpdater.installedCode(ctx))) return;
             if (prefs.getInt(PREF_NOTIFIED, 0) >= info.versionCode) return; // told once per version

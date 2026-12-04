@@ -37,6 +37,7 @@
     <string name="agvn_fix_locale_zh">用中文运行游戏（修复中文游戏乱码）</string>
     <string name="agvn_fix_godot_light">轻量运行：直接在 Android 上运行 Godot 游戏，不经过 Wine（流畅得多）</string>
     <string name="agvn_fix_media_old">用 Wine 的旧视频解码方式（适用于 Wine 还打不开的视频，如带 MP3 音频的 MP4 视频）</string>
+    <string name="agvn_fix_large_address">让这个 32 位游戏最多使用 4 GB 内存（而不是 2 GB）</string>
     <string name="agvn_fix_page_light">轻量运行：直接在 Android 上运行游戏页面（Electron、NW.js），不经过 Wine（流畅得多）</string>
     <string name="agvn_fix_rgss_light">轻量运行：直接在 Android 上运行 RPG Maker 游戏，不经过 Wine（流畅得多）</string>
     <string name="agvn_fix_godot_light_gl">让 Godot 游戏（轻量运行）用 OpenGL 绘制</string>

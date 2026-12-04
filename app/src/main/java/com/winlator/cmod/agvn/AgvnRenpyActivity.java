@@ -6,12 +6,14 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Looper;
 import android.os.Process;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.InputDevice;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.ViewGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -52,9 +54,12 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
     /** True once Ren'Py shows its first screen; before that Back just leaves (a dialog then would stop Ren'Py). */
     private volatile boolean started;
     private volatile boolean failed;
+    /** When this run began: a traceback.txt older than this is a run before's. */
+    private long startMs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        startMs = System.currentTimeMillis();
         String dir = getIntent().getStringExtra(EXTRA_GAME_DIR);
         gameDir = dir != null ? new File(dir) : null;
         publicDir = AgvnRenpyGame.publicDir(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), gameDir);
@@ -67,14 +72,25 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         }
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_RENPY, gameDir); // "Tự sửa lỗi" reads how it ends
         AgvnRefreshCap.apply(this); // 60 Hz: Ren'Py draws every refresh
-        AgvnKeepAlive.startRenpy(this, getIntent().getStringExtra("shortcut_name")); // the game keeps running in the background
+        keepAlive(getIntent().getStringExtra("shortcut_name")); // the game keeps running in the background
         showSplash();
+    }
+
+    /** The Ren'Py this screen runs: 8 here, 7 in {@link AgvnRenpy7Activity}. */
+    protected int engine() {
+        return 8;
+    }
+
+    /** The foreground service of this screen's process. */
+    protected void keepAlive(String game) {
+        AgvnKeepAlive.startRenpy(this, game);
     }
 
     private void showSplash() {
         String name = getIntent().getStringExtra("shortcut_name");
         String text = name != null ? name + "\n\n" : "";
-        text += getString(AgvnRenpyFiles.needsUnpack(this) ? R.string.agvn_renpy_first_start : R.string.agvn_renpy_starting);
+        boolean first = AgvnRenpyFiles.needsUnpack(this, engine());
+        text += getString(first ? R.string.agvn_renpy_first_start : R.string.agvn_renpy_starting);
         splash = new TextView(this);
         splash.setText(text);
         splash.setTextColor(Color.parseColor("#E6E6EA"));
@@ -89,7 +105,7 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
     protected void prepare() {
         File engine;
         try {
-            engine = AgvnRenpyFiles.prepare(this);
+            engine = AgvnRenpyFiles.prepare(this, engine());
         } catch (IOException e) {
             Log.e(TAG, "Ren'Py engine could not be unpacked", e);
             runOnUiThread(() -> Toast.makeText(this, R.string.agvn_renpy_unpack_failed, Toast.LENGTH_LONG).show());
@@ -103,12 +119,14 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         }
         File game = new File(gameDir, "game");
         File saves = new File(game, "saves");
-        boolean py2 = AgvnRenpyPy2.canTry(gameDir); // Ren'Py 7 on trial: its own saves (AgvnRenpyPy2)
+        // Ren'Py 7 on trial on Ren'Py 8: its own saves (AgvnRenpyPy2). On Ren'Py 7 itself the game's saves are its own
+        boolean py2 = engine() == 8 && AgvnRenpyPy2.canTry(gameDir);
         if (!py2 && game.isDirectory() && !saves.isDirectory() && !saves.mkdirs()) Log.w(TAG, "cannot create " + saves);
         if (!publicDir.isDirectory() && !publicDir.mkdirs()) Log.w(TAG, "cannot create " + publicDir);
         int copied = py2 ? AgvnRenpyPy2.prepareSaves(gameDir, publicDir) : 0;
         quitFile.delete();
-        Map<String, String> env = AgvnRenpyGame.environment(engine, gameDir, publicDir, getApplicationInfo().sourceDir, quitFile);
+        Map<String, String> env = AgvnRenpyGame.environment(engine, gameDir, publicDir, getApplicationInfo().sourceDir,
+                quitFile, py2);
         if (py2) env.put("AGVN_RENPY_PY2_SAVES", String.valueOf(copied));
         for (Map.Entry<String, String> e : env.entrySet()) nativeSetEnv(e.getKey(), e.getValue());
         // "Toàn màn hình cho mọi game" (AgvnFullscreen): main.py stretches the game over the whole screen
@@ -156,6 +174,12 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         Toast.makeText(this, R.string.agvn_renpy_no_web, Toast.LENGTH_SHORT).show();
     }
 
+    /** Each finger to the on-screen keys or to the game, as it landed ({@link AgvnTouchSplit}). */
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        return tools != null ? tools.dispatchTouch(event, super::dispatchTouchEvent) : super.dispatchTouchEvent(event);
+    }
+
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         boolean mouse = (event.getSource() & InputDevice.SOURCE_MOUSE) == InputDevice.SOURCE_MOUSE;
@@ -195,17 +219,41 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
             return;
         }
         failed = true;
-        AgvnLightSession.shown(this, "Ren'Py stopped before its first screen"); // this dialog offers the fixes
+        String error = AgvnRenpyGame.errorSince(publicDir, startMs); // "ModuleNotFoundError: No module named 'saga'"
+        // the dialog offers the fixes: nothing for the doctor to ask again
+        AgvnLightSession.shown(this, error != null ? error : "Ren'Py stopped before its first screen");
         boolean windows = AgvnHtmlGame.hasWindowsExe(this);
+        String message = getString(R.string.agvn_renpy_failed_message, new File(publicDir, "traceback.txt").getPath())
+                + (error != null ? "\n\n" + error : "");
         runOnUiThread(() -> {
             AlertDialog.Builder b = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                     .setTitle(R.string.agvn_renpy_failed_title)
-                    .setMessage(getString(R.string.agvn_renpy_failed_message, new File(publicDir, "traceback.txt").getPath()))
+                    .setMessage(message)
                     .setNegativeButton(R.string.agvn_close, (d, w) -> end())
                     .setCancelable(false);
             if (windows) b.setPositiveButton(R.string.agvn_html_use_windows, (d, w) -> switchToWindows());
             b.show();
         });
+    }
+
+    /**
+     * Ren'Py's last call, on its own thread, with System.exit(0) right after it (renpy/bootstrap.py). Before the first
+     * screen, finish() has just put up its dialog, which the exit took away unseen: Summer Time Saga stopped on an
+     * error in its scripts and went back to the library three times without a word, the doctor silent too as the
+     * session said the dialog was shown (Xiaomi 23078PND5G, 0.1.109, 26/11/2026). That thread now waits here, and the
+     * dialog's buttons end the process.
+     */
+    @Override
+    public void finishAndRemoveTask() {
+        super.finishAndRemoveTask();
+        if (!failed || Looper.myLooper() == Looper.getMainLooper()) return;
+        while (true) {
+            try {
+                Thread.sleep(60_000);
+            } catch (InterruptedException e) {
+                return;
+            }
+        }
     }
 
     /** Ends this process: SDL and Python cannot start twice in one process, and the app's screens live elsewhere. */

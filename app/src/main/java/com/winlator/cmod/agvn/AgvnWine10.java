@@ -52,6 +52,11 @@ public final class AgvnWine10 {
         return c != null && IDENTIFIER.equals(c.getWineVersion());
     }
 
+    /** True when {@code c} runs a Wine newer than the first one: Proton 10, or Proton 11 ({@link AgvnWine11}). */
+    public static boolean newer(Container c) {
+        return runs(c) || AgvnWine11.runs(c);
+    }
+
     static boolean installed(Context ctx) {
         ContentsManager contents = new ContentsManager(ctx);
         contents.syncContents();
@@ -73,7 +78,8 @@ public final class AgvnWine10 {
         String root = tmp.getPath() + File.separator;
         AtomicLong done = new AtomicLong();
         AtomicInteger said = new AtomicInteger(-1);
-        boolean unpacked = TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, ctx, ASSET, tmp, (file, size) -> {
+        TarCompressorUtils.Type zstd = TarCompressorUtils.Type.ZSTD;
+        boolean unpacked = AgvnParts.extract(ctx, AgvnParts.PROTON10, zstd, tmp, (file, size) -> {
             String path = file.getPath();
             if (skip(path.startsWith(root) ? path.substring(root.length()) : path)) return null;
             int now = (int) Math.min(99, done.addAndGet(Math.max(0, size)) * 100 / UNPACKED_BYTES);
@@ -99,7 +105,19 @@ public final class AgvnWine10 {
             }
         });
         if (percent != null) percent.accept(100);
-        return installed(ctx);
+        boolean there = installed(ctx);
+        if (there) AgvnParts.unpacked(ctx, AgvnParts.PROTON10);
+        return there;
+    }
+
+    /**
+     * Off the main thread, before {@link #container}: Proton 10 is unpacked already, or its package is there to
+     * unpack: in the APK, downloaded before, or downloaded now with the player's yes ({@link AgvnPartDialog}). False
+     * when the player said later or the download failed, which the box has told them.
+     */
+    static boolean fetched(android.app.Activity asker) {
+        return find(new ContainerManager(asker).getContainers(), true) != null || installed(asker)
+                || AgvnPartDialog.await(asker, AgvnParts.PROTON10, NEEDED_BYTES);
     }
 
     /** Proton 10's container: the one made before, else a new one like the first container; null when it cannot be. */
@@ -122,9 +140,9 @@ public final class AgvnWine10 {
         }
     }
 
-    /** The first container that runs Proton 10 ({@code ten}) or another Wine, or null. */
+    /** The first container that runs Proton 10 ({@code ten}) or the first Wine (not Proton 11's either), or null. */
     static Container find(List<Container> containers, boolean ten) {
-        for (Container c : containers) if (runs(c) == ten) return c;
+        for (Container c : containers) if (ten ? runs(c) : !newer(c)) return c;
         return null;
     }
 

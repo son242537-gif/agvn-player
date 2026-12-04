@@ -144,6 +144,11 @@ public final class AgvnGameImporter {
         c.profile.name = name;
         // by the entry's name, one per entry: by the folder's name, two games unpacked into folders both called
         // "Windows" shared one copy, and one ran with the other's env and args (AgvnProfileEnv)
+        File desktopFile = new File(desktopDir, name + ".desktop");
+        // what the player set, before the entry and its profile copy are written anew: kept below (AgvnReimport)
+        Map<String, String> old = AgvnReimport.extras(desktopFile);
+        Map<String, String> gave = AgvnReimport.profileSettings(old.get(EXTRA_PROFILE_PATH));
+        if (old.isEmpty()) old = AgvnSavedConfig.load(AgvnSavedConfig.root(), c.gameDir, c.exe); // "Lưu hồ sơ game"
         File profileDir = new File(getProfilesRoot(), name);
         profileDir.mkdirs();
         File profileCopy = new File(profileDir, AgvnProfile.FILE_NAME);
@@ -151,7 +156,6 @@ public final class AgvnGameImporter {
             throw new IOException("cannot write profile to " + profileCopy);
 
         File exeFile = new File(c.gameDir, c.exe);
-        File desktopFile = new File(desktopDir, name + ".desktop");
         Map<String, String> kept = keptExtras(container, desktopFile);
         try (PrintWriter writer = new PrintWriter(desktopFile, "UTF-8")) {
             writer.println("[Desktop Entry]");
@@ -166,7 +170,9 @@ public final class AgvnGameImporter {
         LaunchPresetResolver.Effective eff = LaunchPresetResolver.resolve(c.profile, tier, DeviceTierManager.getRules(ctx).preset(tier));
         for (Map.Entry<String, String> e : kept.entrySet()) shortcut.putExtra(e.getKey(), e.getValue());
         applyProfile(shortcut, c, profileCopy, eff);
+        AgvnProfileControls.apply(ctx, shortcut, c.gameDir, c.profile); // the game's own .icp, when it names one
         shortcut.putExtra(EXTRA_TIER, tier.name());
+        AgvnReimport.keep(shortcut, old, gave); // the player's settings, over the profile's and the tier's
         shortcut.saveData();
         shortcut.genUUID();
         PreLaunchCheck.applyUeConfig(ctx, shortcut);
@@ -195,9 +201,12 @@ public final class AgvnGameImporter {
         return entryDir == null || entryDir.isEmpty() || new File(entryDir).equals(gameDir.getAbsoluteFile());
     }
 
-    /** Extras a re-import must not lose: the launcher-shortcut id, favourite flag, last run and a picked cover. */
+    /**
+     * Extras a re-import must not lose: the launcher-shortcut id, favourite flag, last run, a picked cover, and the
+     * player's no to the RTP offer (an offer turned down twice is not made again).
+     */
     static final String[] KEPT_EXTRAS = {"uuid", "favorite", "lastRunAt", "customCoverArtPath",
-            AgvnHtmlGame.EXTRA_RUNNER};
+            AgvnHtmlGame.EXTRA_RUNNER, AgvnEasyRpgRtp.EXTRA_DECLINED};
 
     private static Map<String, String> keptExtras(Container container, File desktopFile) {
         Map<String, String> kept = new java.util.HashMap<>();
@@ -233,6 +242,7 @@ public final class AgvnGameImporter {
         shortcut.putExtra(EXTRA_TEXTURE_POOL, String.valueOf(unreal ? eff.texturePool : 0));
         shortcut.putExtra(EXTRA_ENGINE, c.engine.name());
         shortcut.putExtra("lc_all", AgvnLocale.forGame(p, c.engine, c.gameDir.getName(), c.exe));
+        shortcut.putExtra(AgvnProfileLocale.EXTRA, AgvnProfileLocale.record(p.locale)); // followed when edited later
         File index = AgvnHtmlGame.indexFor(c.gameDir, c.engine);
         // a player who picked "Chạy bằng Windows" keeps it on re-import unless the profile decides
         // (a game without an .exe cannot have picked Windows)
@@ -242,8 +252,12 @@ public final class AgvnGameImporter {
         boolean renpy = !html && !pickedWine && AgvnRenpyGame.useRenpy(p, c.engine, c.gameDir);
         boolean rgss = !html && !renpy && !pickedWine && AgvnRgssGame.useRgss(p, c.engine, c.gameDir);
         boolean godot = !html && !renpy && !rgss && !pickedWine && AgvnGodotLight.useGodot(p, c.engine, new File(c.gameDir, c.exe));
+        // RPG Maker 2000/2003 on EasyRPG Player; a game added before it had "Chạy nhẹ" stays on Wine (AgvnLightRecheck)
+        boolean easyRpg = !html && !renpy && !rgss && !godot && !pickedWine
+                && AgvnEasyRpgGame.useEasyRpg(p, c.engine, c.gameDir);
         shortcut.putExtra(AgvnHtmlGame.EXTRA_RUNNER, html ? AgvnHtmlGame.RUNNER_HTML : renpy ? AgvnHtmlGame.RUNNER_RENPY
-                : rgss ? AgvnHtmlGame.RUNNER_RGSS : godot ? AgvnHtmlGame.RUNNER_GODOT : pickedWine ? AgvnHtmlGame.RUNNER_WINE : null);
+                : rgss ? AgvnHtmlGame.RUNNER_RGSS : godot ? AgvnHtmlGame.RUNNER_GODOT
+                : easyRpg ? AgvnHtmlGame.RUNNER_EASYRPG : pickedWine ? AgvnHtmlGame.RUNNER_WINE : null);
         shortcut.putExtra(AgvnHtmlGame.EXTRA_INDEX, html ? index.getAbsolutePath() : null);
     }
 

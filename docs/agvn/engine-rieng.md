@@ -23,6 +23,7 @@ Anh Sơn quyết định ngày 02/10/2026:
 | 2 | Ren'Py 7: game Python 2 (Ren'Py 6.x và 7.x) | `agvn/p51-renpy7` |
 | 3 | RPG Maker XP/VX/VX Ace bằng mkxp-z | `claude/great-goodall-qjemo1` |
 | 4 | Godot 4 bằng Godot cho Android | `agvn/p54-godot-native` |
+| 5 | RPG Maker 2000/2003 bằng EasyRPG Player | `agvn/p99-easyrpg` |
 
 - **Ren'Py làm trước** vì Ren'Py có bản Android chính thức (RAPT), kèm thư viện dựng sẵn. Đợt này nhanh và ít rủi ro.
 - **mkxp-z làm sau** vì chưa có bản Android chính thức: phải tự dựng Ruby, SDL2 và mkxp-z cho Android. Đây là việc lớn
@@ -164,6 +165,44 @@ Anh Sơn quyết định ngày 02/10/2026:
 - **Thử máy:** 3 game Ren'Py 6 hoặc 7.
 - **Trong lúc chờ (bản 0.1.87):** game Ren'Py 6/7 chạy thử được trên chính Ren'Py 8.5.3 của app, không thêm gì vào
   APK. Xem "Ren'Py 7 chạy thử trên Ren'Py 8" ở cuối tệp. Đợt 2 vẫn cần cho game mà cách thử này không chạy được.
+- **Đã làm ngày 02/12/2026** (nhánh `agvn/p97-renpy7`, chưa thử máy): chọn hướng thứ hai, giữ Ren'Py 8.5.3.
+  - **Đã so hai bản:** mã Java của RAPT 7.8.7 và 8.5.3 giống nhau, trừ một hàm mở trình soạn thảo có thêm ở 8.5.3 và
+    một dòng ghi nhật ký. Các lớp SDL giống từng byte. `librenpython.so` của 7.8.7 (Python 2.7.18) có đúng 43 hàm JNI
+    như của 8.5.3, và cần cùng các thư viện hệ thống. Nên không phải sao chép RAPT dưới tên gói khác như GVNVH.
+  - **Bản dựng** (`app/agvn-renpy7.gradle`): tải RAPT và SDK 7.8.7 từ renpy.org, kiểm theo `pins.txt`
+    (`renpy7_rapt_sha256`, `renpy7_sdk_sha256`), rồi làm ra:
+    - `librenpython7.so`: tệp `librenpython.so` của RAPT 7.8.7, chỉ đổi tên tệp (25 MB);
+    - `renpy7.zip`: `main.py` và `agvn7.py` của app, `agvn_mobile.py` (dùng chung với Ren'Py 8), `renpy.py`, `renpy/`
+      (bản `.pyo` và `common/`) và `lib/python2.7/`: 1044 tệp, 13 MB;
+    - `renpy7-license.txt`, hiện ở màn giấy phép.
+    APK lớn thêm khoảng 16 MB.
+  - **Trong app:** `AgvnRenpy7Activity` (lớp con của `AgvnRenpyActivity`) chạy trong tiến trình riêng `:renpy7`, nạp
+    `librenpython7.so` và engine ở `files/renpy7`. Bộ phím, menu, HUD, nhật ký, "Thoát game", "Toàn màn hình" dùng
+    chung mã với Ren'Py 8.
+  - **Game nào chạy bằng Ren'Py 7** (`AgvnRenpy7.wanted`): game Python 2 mà runner là "Chạy nhẹ" (người chơi chọn
+    trong "Tự sửa lỗi", hoặc hồ sơ ghi `"runner": "renpy"`), như điều kiện của cách chạy thử trước đây. Game Ren'Py 6/7
+    mặc định vẫn chạy bằng Windows.
+    - Game **đã chơi bằng cách chạy thử trên Ren'Py 8 và có save ở đó** thì giữ nguyên cách chạy thử: save đó do
+      Ren'Py 8 ghi, Ren'Py 7 không đọc được.
+    - Trên Ren'Py 7 thật, save nằm trong `game/saves` của game, bản Windows đọc được và ngược lại.
+  - **Tệp khởi động** (`app/src/main/renpy7/`): viết bằng phần chung của Python 2.7 và Python 3, để test chạy được trên
+    máy dựng (`tools/agvn/tests/test_renpy7_start.py`, kèm phép soát không có cú pháp chỉ Python 3 mới có). Chờ app trở
+    lại trước màn hình và xả đệm ảnh khi RAM thấp: dùng lại `agvn_mobile.py`, vì Ren'Py 7.8.7 có đúng hai chỗ đó.
+    `.rpyc` của game Ren'Py 6.99–7.x được dùng luôn, vì 7.8.7 tính mã băm theo cách cũ.
+  - **Điều chưa biết, phải thử máy:**
+    - Thư viện 7.8.7 dựng bằng NDK r25c, căn trang 4 KB. Máy Android chạy trang 16 KB có thể không nạp được.
+    - Hai thư viện Ren'Py nằm trong hai tiến trình riêng; em chưa chạy được trên máy nào.
+  - **Thử máy:**
+    1. Một game Ren'Py 6 hoặc 7 (thư mục `lib` có `py2-…`, `windows-i686`…), đặt chạy bằng "Chạy nhẹ" như cách chạy
+       thử trước đây (lựa chọn trong "Tự sửa lỗi", hoặc hồ sơ ghi `"runner": "renpy"`). Game vào màn tiêu đề. `AGVN-Player/renpy/<tên game>/log.txt` ghi `Ren'Py 7.8.7` và `Python 2.7.18`.
+    2. Lưu game, thoát bằng menu ☰ → "Thoát game". Tệp save nằm trong `game/saves` của game. Mở lại: nạp được save.
+    3. Chép thư mục game sang PC (hoặc "Chạy bằng Windows"): bản Windows nạp được save đó.
+    4. Một game Ren'Py 7 trước đây đã chạy thử trên Ren'Py 8 và có save: vẫn mở như cũ, save còn, `log.txt` ghi
+       `Ren'Py 8.5.3`.
+    5. Trong lúc game nạp, chuyển sang app khác 20 giây rồi quay lại: game vẫn vào.
+    6. Bật "Toàn màn hình cho mọi game": hình phủ kín màn. Bộ phím ảo và phím Back mở menu như game Ren'Py 8.
+    7. Một game Ren'Py 8: mở như cũ.
+    8. Màn "Giấy phép mã nguồn mở": cuối trang có thêm "Ren'Py 7.8.7 (Python 2.7)".
 
 ## Đợt 3: RPG Maker XP/VX/VX Ace (mkxp-z)
 
@@ -196,6 +235,8 @@ Anh Sơn chốt ngày 02/10/2026:
     đó để game giữ đúng tốc độ thay vì chạy chậm lại; máy kịp thì không có tác dụng.
   - **Save:** nằm trong thư mục game như trên PC và khi "Chạy bằng Windows", nên đổi cách chạy vẫn còn save.
   - **RTP:** tìm theo thứ tự `AGVN-Player/RTP/<tên>` rồi RTP đã cài trong Wine của game. Không đóng RTP vào app.
+    Từ 02/12/2026 app tải được ba gói RTP mặc định từ trang của hãng khi người chơi đồng ý
+    ([`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md)).
   - **Phím ảo:** D-pad và các nút OK, Hủy, Chạy, Menu, đặt đúng chỗ như bố cục RPG khi chạy Windows. OK gửi Enter, vì
     trong XP phím Z là nút chạy nhanh. Ẩn/hiện được trong menu nút Quay lại. Tay cầm và bàn phím thật cũng dùng được.
   - **Nút Quay lại:** cùng menu với Ren'Py: mở menu game (nút B), ẩn/hiện phím ảo, thoát game, "Chạy bằng Windows".
@@ -227,6 +268,7 @@ Anh Sơn chốt ngày 02/10/2026:
   3. Nút Quay lại: thử cả bốn mục.
   4. Lưu khi "Chạy nhẹ", rồi "Chạy bằng Windows": vẫn thấy save đó.
   5. Game cần RTP mà máy chưa có: app báo cách chép RTP. Chép RTP vào `AGVN-Player/RTP/<tên>`, mở lại: game chạy.
+     Với RTP mặc định của XP, VX, VX Ace thì có nút "Tải RTP" (các bước thử ở `tai-rtp-rpg-maker.md`).
   6. Bấm Home rồi quay lại game: game chạy tiếp, có tiếng.
   7. So RAM và nhiệt với khi chạy bằng Windows: `adb shell dumpsys meminfo com.agvn.player:rgss`.
   8. Hồi quy: game RPG Maker 2000/2003, MV/MZ "Chạy nhẹ", Ren'Py 8 và game Windows vẫn chạy như cũ.
@@ -320,6 +362,105 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
   10. Màn "Giấy phép mã nguồn mở" có phần Godot.
   11. Các màn của app vẫn như cũ: thư viện, "Thêm game", menu ⋮ của game, cấu hình lối tắt, tạo container, Cài đặt.
       Thư viện Godot cần AndroidX Fragment 1.8.6 (trước là 1.4.0) và Kotlin stdlib 2.1.21, nên cả app dùng bản mới này.
+
+## Đợt 5: RPG Maker 2000/2003 (EasyRPG Player)
+
+Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B4), trên nhánh `agvn/p99-easyrpg`. **Chưa chạy
+trên máy thật nào.**
+
+- **Vì sao:** game RPG Maker 2000/2003 chạy bằng Windows phải qua Wine và giả lập x86, dù bản thân game rất nhẹ
+  (320×240, 60 khung hình). EasyRPG Player là engine mã mở viết lại `RPG_RT.exe`, có sẵn bản Android. MTool cũng dùng
+  nó (bản 0.8.1) cho loại game này.
+- **Nguồn và giấy phép:** EasyRPG Player 0.8.1.1 (GPL 3 hoặc mới hơn, hợp với app) cùng liblcf, ICU, SDL 2.28.1 và
+  các thư viện âm thanh. Danh sách, cách ghim nguồn và bản vá: [`scripts/agvn/easyrpg/README.md`](../../scripts/agvn/easyrpg/README.md).
+  Giấy phép đầy đủ nằm cuối màn "Giấy phép mã nguồn mở".
+- **Dựng:** `scripts/agvn/easyrpg/build-easyrpg.sh` ra `app/src/main/jniLibs/arm64-v8a/libeasyrpg.so` (9 MB, căn trang
+  16 KB). SHA-256 ghi ở `easyrpg_so_sha256` trong `scripts/agvn/pins.txt`; bản dựng của app kiểm lại
+  (`app/agvn-easyrpg.gradle`). APK nặng thêm khoảng 9 MB.
+- **Trong app:**
+  - **Nhận diện** (`AgvnEasyRpgGame`): thư mục có `RPG_RT.ldb` và `RPG_RT.lmt` (hoa thường thế nào cũng được). Game
+    không kèm `RPG_RT.exe` (bản chép cho điện thoại) vẫn thêm được; khi đó không có "Chạy bằng Windows".
+  - **Game mới thêm** chạy bằng "Chạy nhẹ" (runner `easyrpg`), trừ khi hồ sơ ghi `"runner": "wine"`.
+  - **Game đã có trong thư viện, đang chạy bằng Windows, giữ nguyên.** App không tự chuyển. Người chơi chuyển trong
+    "Cách chạy" của thư viện, hoặc "Tự sửa lỗi" mời khi game tắt ngay hoặc bị crash trên Windows (`easyrpg-light`).
+  - **Màn chạy game** (`AgvnEasyRpgActivity`, tiến trình riêng `:easyrpg`): dùng chung lớp Java của SDL với mkxp-z,
+    và chung bộ công cụ "Chạy nhẹ" (`AgvnLightTools`): bộ phím RPG, thanh ⌨ ✎ 👁 ☰, menu nút Quay lại, HUD.
+  - **Phím:** OK gửi Z, Hủy gửi X (mở menu khi ở bản đồ), Shift, phím số. "Tua nhanh" giữ phím F, là phím tăng tốc có
+    sẵn của EasyRPG. Engine không nhận chuột.
+  - **Save:** nằm trong thư mục game (`Save01.lsd`…), cùng chỗ và cùng định dạng với `RPG_RT.exe`. Đổi cách chạy vẫn
+    còn save.
+  - **Hình:** giữ tỉ lệ 4:3, điểm ảnh đều (`--scaling bilinear`). Bật "Toàn màn hình cho mọi game" thì kéo kín màn.
+  - **Nhạc MIDI:** FluidLite với bộ tiếng `wt_210k_G.sf2` của app; MP3, Ogg, WAV đọc được.
+  - **Bảng mã:** engine tự đoán (Nhật, Hàn, Trung, Việt, Thái, Nga, Tây Âu…), hoặc theo `RPG_RT.ini`.
+  - **RTP:** engine tìm ở `AGVN-Player/RTP/2000` và `AGVN-Player/RTP/2003`. Thiếu RTP thì game vẫn chạy nhưng thiếu
+    hình hoặc nhạc của RTP; engine hiện dòng cảnh báo. Từ 03/12/2026 (bản 0.1.119) app mời tải RTP 2000/2003 từ
+    trang của hãng trước khi mở game cần nó: [`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md). Tự chép vẫn được.
+  - **Game dừng vì lỗi:** engine ghi lỗi ra tệp, app hiện hộp "Game bị dừng vì lỗi" với lỗi gốc, mời "Chạy bằng
+    Windows" và "Gửi nhật ký" (cùng hộp với mkxp-z).
+  - **Nhật ký:** engine ghi `AGVN-Player/easyrpg/<thư mục game>/easyrpg-player.log`; "Gửi nhật ký" kèm tệp này trong
+    thư mục `easyrpg/`.
+- **Điều chưa biết, phải thử máy:**
+  - Thư viện chưa chạy lần nào: máy cloud không chạy được thư viện Android. Trên máy dựng em chỉ kiểm được phần liên
+    kết, các hàm JNI, và dữ liệu bảng mã của ICU.
+  - Cách engine trả lỗi về app dùng ngoại lệ C++ đi từ chỗ lỗi về `main()`. Nếu một lỗi xảy ra ở chỗ ngoại lệ không
+    đi qua được, tiến trình game tắt mà không có hộp thoại (app coi như game tự tắt).
+- **Thử máy:** cần một game RPG Maker 2000, một game 2003 (tốt nhất một game tiếng Nhật, một game có nhạc MIDI, một
+  game có nhạc MP3).
+  1. "Thêm game" với thư mục game: game được thêm, mở lên chạy bằng "Chạy nhẹ" (không thấy màn khởi động của Wine),
+     vào màn tiêu đề trong vài giây, có hình và nhạc.
+  2. Bộ phím ảo: đi lại, OK, Hủy mở menu, vào trận đánh. Giữ "Tua nhanh": game chạy nhanh hơn, thả ra thì về bình
+     thường.
+  3. Lưu game, thoát bằng ☰ → "Thoát game", mở lại, nạp save. Trong thư mục game có `Save01.lsd`.
+  4. Nút Quay lại: thử từng mục của menu. "Chạy bằng Windows": game mở bằng Wine và thấy save vừa lưu.
+  5. Game tiếng Nhật: chữ hiện đúng, không thành ô vuông hay ký tự lạ.
+  6. Bấm Home rồi quay lại game: game chạy tiếp, có tiếng.
+  7. Một game đã có trong thư viện từ trước (đang chạy bằng Windows): mở vẫn bằng Windows. Vào "Cách chạy" đổi sang
+     "Chạy nhẹ": mở bằng EasyRPG.
+  8. Game cần RTP mà máy chưa có: từ bản 0.1.119 app hỏi tải RTP trước khi mở (các bước thử ở
+     `tai-rtp-rpg-maker.md`). Chọn "Chơi không cần RTP": game vẫn vào, thiếu vài hình hoặc nhạc. Tự chép RTP vào
+     `AGVN-Player/RTP/2000` (hoặc `2003`) rồi mở lại: đủ hình và nhạc, app không hỏi nữa.
+  9. "Gửi nhật ký" sau một lần chơi: gói có `easyrpg/easyrpg-player.log`.
+  10. Hồi quy: một game RPG Maker XP/VX/VX Ace, một game Ren'Py 8 và một game Windows vẫn chạy như cũ. Màn "Giấy phép
+      mã nguồn mở" có thêm phần "RPG Maker 2000/2003".
+  11. So RAM và nhiệt với khi chạy bằng Windows: `adb shell dumpsys meminfo com.agvn.player:easyrpg`.
+
+## Đợt 6: Ruby đời cũ cho RPG Maker XP/VX/VX Ace
+
+Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B3), trên nhánh `agvn/p100-mkxpz-ruby-cu`.
+**Chưa chạy trên máy thật nào.** Phần dựng thư viện và các kiểm tra trên máy dựng ghi ở
+[`scripts/agvn/mkxp-z/old-ruby/README.md`](../../scripts/agvn/mkxp-z/old-ruby/README.md).
+
+- **Vì sao:** "Chạy nhẹ" chạy script của game bằng Ruby 3.1. RPG Maker XP và VX viết cho Ruby 1.8, VX Ace cho Ruby
+  1.9. Phần lớn script chạy được nhờ các script nạp trước, nhưng có thứ không bù được, như cú pháp chỉ Ruby 1.8 có
+  (`when 1: lệnh`): game dừng ở hộp "Script của game dừng vì lỗi" ngay khi nạp. MTool mang ba bản mkxp-z vì lý do này.
+- **Cách làm:** mkxp-z được dựng thêm hai lần, với Ruby 1.9.3 (`libmkxp-z-19.so`) và Ruby 1.8.7
+  (`libmkxp-z-18.so`), từ bản phát hành chính thức của Ruby. APK nặng thêm khoảng 13 MB (30 MB trên máy sau khi
+  cài).
+- **Trong app (`AgvnRgssRuby`):**
+  - **Mọi game vẫn mở bằng Ruby 3.1.** Game đang chạy tốt không đổi gì, không thêm câu hỏi nào.
+  - Khi game dừng vì **lỗi script** (không phải thiếu RTP, không phải DLL của Windows), hộp báo lỗi có nút **"Thử
+    Ruby đời cũ"** ở vị trí chính, "Gửi nhật ký" bên cạnh. Bấm thì game mở lại ngay bằng Ruby của đời máy nó: 1.8 cho
+    XP và VX, 1.9 cho VX Ace.
+  - Ruby cũ **được giữ** cho game đó khi nó chạy game xa hơn Ruby 3.1 ít nhất 15 giây (cộng dồn qua các lần chơi).
+  - Ruby cũ **bị bỏ** khi nó dừng vì lỗi mà chưa đi xa hơn, hoặc khi hai lần mở liền đều tắt đột ngột. Game quay về
+    Ruby 3.1, hộp báo lỗi nói rõ điều đó, và **không mời lại**. Lúc này nút "Thử chạy bằng Windows" trở lại như cũ.
+  - Nhật ký ghi `ruby=1.8.7` hoặc `ruby=1.9.3` trong `tom-tat.txt` khi game chạy bằng Ruby cũ.
+- **Khác với Ruby 3.1 khi chạy bằng Ruby cũ:** bộ script nạp trước là bản viết riêng (`assets/agvn/mkxp-z/old/`), đủ
+  Win32API giả, màn hình, `.ini`, phím, chuột, DL, tua nhanh và HUD. Chưa có: tìm tệp khi tên bị sai bảng mã, và DLL
+  riêng của game báo lỗi trong `rescue`. Game cần hai thứ đó có thể chạy kém hơn trên Ruby cũ.
+- **Điều chưa biết, phải thử máy:** hai thư viện chưa chạy lần nào trên điện thoại. Trên máy dựng em chạy được
+  chính bản Ruby Android (qua giả lập) với script thử, nhưng không chạy được mkxp-z (cần màn hình và GPU của Android).
+- **Thử máy:** cần một game XP hoặc VX và một game VX Ace đang dừng vì lỗi script khi "Chạy nhẹ". Dễ kiếm nhất là
+  game XP báo `SyntaxError` ngay lúc mở.
+  1. Mở game đó: hộp "Game bị dừng vì lỗi" có nút "Thử Ruby đời cũ". Bấm: game tự mở lại.
+  2. Game vào được màn tiêu đề, có hình, có tiếng, phím ảo đi lại được, lưu và tải save được.
+  3. Chơi quá nửa phút, thoát bằng menu của app, mở lại: game vẫn chạy bằng Ruby cũ, không hỏi gì.
+  4. "Tua nhanh" và số khung hình trên HUD hoạt động như với game khác.
+  5. Gửi nhật ký của game này: `tom-tat.txt` có dòng `ruby=1.8.7` (XP, VX) hoặc `ruby=1.9.3` (VX Ace).
+  6. Một game dừng vì lỗi script mà Ruby cũ cũng không cứu được: sau khi bấm "Thử Ruby đời cũ", hộp lỗi hiện lại với
+     câu "Ruby đời cũ cũng không chạy được game này…"; mở lần nữa thì hộp lỗi như cũ, không còn nút "Thử Ruby đời cũ".
+  7. Một game XP/VX/VX Ace đang chạy tốt: không thấy gì khác trước.
+  8. Game thiếu RTP: hộp vẫn mời "Tải RTP" như bản 0.1.118, không mời Ruby cũ.
 
 ## Save của game Chạy nhẹ (bản 0.1.24)
 
@@ -696,8 +837,9 @@ hình.
     Windows của game có sẵn `Live2DCubismCore.dll`: launcher của Ren'Py chép nó vào `lib/py3-windows-x86_64/` của mọi
     bản dựng (`launcher/game/install.rpy`).
   - Khi có thư viện thì không đổi gì.
-- **Vì sao không kèm Cubism Core:** Cubism Core là phần mềm đóng của Live2D Inc. Muốn tải phải đồng ý giấy phép của
-  hãng, và phát hành kèm thì theo điều khoản riêng của Live2D. Kèm nó vào app hay không là quyết định của anh Sơn.
+- **Vì sao không kèm Cubism Core:** Cubism Core là phần mềm đóng của Live2D Inc. Giấy phép đã đọc ngày 03/12/2026
+  (`LICENSES.md`, mục "Live2D Cubism Core"): app mở mô hình của game bất kỳ là "Expandable Application", phải được
+  Live2D duyệt trước khi phát hành, không lợi nhuận cũng không được miễn. Nên app không kèm, và cũng không tải nó về.
 - **`faulthandler.txt`:** `main.py` bật `faulthandler` của Python, ghi vào `AGVN-Player/renpy/<thư mục game>/`, cạnh
   `log.txt`. Tệp trống, trừ khi game văng vì lỗi mã máy: khi đó tệp có các dòng Python dẫn tới chỗ văng. "Gửi nhật ký"
   gửi kèm tệp khi nó có nội dung (`AgvnLiveLogs`).

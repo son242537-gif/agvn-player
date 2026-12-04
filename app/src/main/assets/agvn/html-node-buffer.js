@@ -2,7 +2,7 @@
  * NW.js gives every script Node's Buffer; a phone browser has none, and a plugin that read its settings with
  * Buffer.from(hex, 'hex') stopped an RPG Maker MZ game with "Buffer is not defined" (POCO, 26/10/2026). A Uint8Array as
  * Node's is, with the encodings games use: utf8, hex, base64 (and base64url), latin1 (binary), ascii, utf16le (ucs2).
- * Loaded before html-node-hash.js, html-node-crypto.js and html-compat.js.
+ * Loaded before html-node-hash.js, html-node-scrypt.js, html-node-crypto.js and html-compat.js.
  */
 (function (g) {
     'use strict';

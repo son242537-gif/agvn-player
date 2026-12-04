@@ -37,6 +37,7 @@
     <string name="agvn_fix_locale_zh">Patakbuhin ang game sa Chinese (ayos sa sirang text ng Chinese na game)</string>
     <string name="agvn_fix_godot_light">Magaang Takbo: patakbuhin ang Godot game nang direkta sa Android, hindi dadaan sa Wine (mas smooth)</string>
     <string name="agvn_fix_media_old">Basahin ang video sa lumang paraan ng Wine (para sa video na hindi pa mabuksan ng Wine, gaya ng MP4 na may MP3 na audio)</string>
+    <string name="agvn_fix_large_address">Payagan ang 32-bit na game na ito na gumamit ng hanggang 4 GB na memory (sa halip na 2 GB)</string>
     <string name="agvn_fix_page_light">Magaang Takbo: patakbuhin ang page ng game (Electron, NW.js) nang direkta sa Android, hindi dadaan sa Wine (mas smooth)</string>
     <string name="agvn_fix_rgss_light">Magaang Takbo: patakbuhin ang RPG Maker game nang direkta sa Android, hindi dadaan sa Wine (mas smooth)</string>
     <string name="agvn_fix_godot_light_gl">Ipaguhit ang Godot game (Magaang Takbo) gamit ang OpenGL</string>

@@ -18,8 +18,15 @@ import java.util.Locale;
 public final class AgvnUpdateInfo {
     public static final String REPO = "son242537-gif/agvn-player";
     static final String RELEASES = "https://github.com/" + REPO + "/releases/";
-    /** The newest release. One channel: every phone gets the same version. */
+    /** The newest release every phone gets. */
     public static final String LATEST_URL = RELEASES + "latest/download/agvn-update.txt";
+    /**
+     * The test build ("bản thử", maintainer's decision 01/12/2026): one GitHub pre-release with the fixed tag
+     * {@link #BETA_TAG}, made anew for each test build, which "latest" never names. Only a phone whose player turned
+     * "Nhận bản thử" on reads it; a larger change runs there for some days before every phone gets it.
+     */
+    static final String BETA_TAG = "ban-thu";
+    public static final String BETA_URL = RELEASES + "download/" + BETA_TAG + "/agvn-update.txt";
     /** Only APKs attached to this repository's releases are downloaded. */
     static final String APK_PREFIX = RELEASES + "download/";
     static final long DAY_MS = 24L * 60 * 60 * 1000;
@@ -70,6 +77,21 @@ public final class AgvnUpdateInfo {
                 && apk != null && apk.startsWith(APK_PREFIX) && apk.endsWith(".apk") && !apk.contains("..")
                 && sha != null && sha.matches("[0-9a-f]{64}");
         return ok ? new AgvnUpdateInfo(code, name, apk, size, sha, notes.toString()) : null;
+    }
+
+    /**
+     * The update a phone is offered: {@code beta} when it is newer than {@code stable}, else {@code stable}. Either may
+     * be null (none published, or the test build could not be read). A release for every phone gets a higher code
+     * than the test builds before it, so a phone on a test build moves on to it.
+     */
+    static AgvnUpdateInfo newest(AgvnUpdateInfo stable, AgvnUpdateInfo beta) {
+        if (beta == null) return stable;
+        return stable == null || beta.versionCode > stable.versionCode ? beta : stable;
+    }
+
+    /** True for a test build: its APK is the one attached to the {@link #BETA_TAG} pre-release. */
+    public boolean isBeta() {
+        return apkUrl.startsWith(APK_PREFIX + BETA_TAG + "/");
     }
 
     public boolean isNewerThan(long installedVersionCode) {

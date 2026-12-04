@@ -31,6 +31,23 @@ public class AgvnLanguageTest {
         assertEquals(Locale.GERMAN, AgvnLanguage.locale(AgvnLanguage.SYSTEM, Locale.GERMAN)); // shows Vietnamese
     }
 
+    /** Phones sold in China showed the app in Chinese whatever was picked (02/12/2026): told apart from the pick. */
+    @Test
+    public void aScreenInAnotherLanguageThanThePickIsFound() {
+        Locale vi = AgvnLanguage.locale("vi", Locale.SIMPLIFIED_CHINESE);
+        assertEquals(false, AgvnLanguage.sameLanguage(Locale.SIMPLIFIED_CHINESE, vi));
+        assertEquals(false, AgvnLanguage.sameLanguage(Locale.forLanguageTag("zh-Hans-CN"), vi));
+        assertTrue("Vietnamese by any name", AgvnLanguage.sameLanguage(new Locale("vi", "VN"), vi));
+        assertTrue(AgvnLanguage.sameLanguage(Locale.forLanguageTag("zh-Hans-CN"), AgvnLanguage.locale("zh-CN", vi)));
+        assertTrue("Android's old and new codes are one language",
+                AgvnLanguage.sameLanguage(Locale.forLanguageTag("id-ID"), AgvnLanguage.locale("in", vi)));
+        assertTrue(AgvnLanguage.sameLanguage(Locale.forLanguageTag("fil-PH"), AgvnLanguage.locale("tl", vi)));
+        assertEquals(false, AgvnLanguage.sameLanguage(null, vi));
+        // "the phone's own": whatever the phone speaks is what was picked
+        Locale phone = Locale.JAPAN;
+        assertTrue(AgvnLanguage.sameLanguage(phone, AgvnLanguage.locale(AgvnLanguage.SYSTEM, phone)));
+    }
+
     @Test
     public void everyLanguageHasEveryAutoFixText() throws Exception {
         java.util.regex.Pattern placeholder = java.util.regex.Pattern.compile("\\{[A-Za-z0-9_]+\\}");

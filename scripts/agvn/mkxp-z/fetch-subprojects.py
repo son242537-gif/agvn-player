@@ -31,7 +31,9 @@ def sha256(path):
 
 
 def download(url, dest):
-    with urllib.request.urlopen(url, timeout=300) as r, open(dest, "wb") as out:
+    # archive.ubuntu.com answers 403 to Python's own client name (seen 02/12/2026); any plain name is served
+    request = urllib.request.Request(url, headers={"User-Agent": "agvn-build"})
+    with urllib.request.urlopen(request, timeout=300) as r, open(dest, "wb") as out:
         shutil.copyfileobj(r, out)
 
 

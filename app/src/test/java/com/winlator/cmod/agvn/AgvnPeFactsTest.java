@@ -81,4 +81,31 @@ public class AgvnPeFactsTest {
         assertNull(AgvnPeFacts.describe(text));
         assertNull(AgvnPeFacts.describe(new File(tmp.getRoot(), "missing.exe")));
     }
+
+    /** A 32-bit game out of memory is offered 4 GB of addresses only when its exe has 2 GB (AgvnLargeAddress). */
+    @Test
+    public void a32BitExeWithoutTheLargeAddressMarkHasTwoGigabytes() throws Exception {
+        File plain = tmp.newFile("Game.exe");
+        Files.write(plain.toPath(), exe(".rdata", new byte[0]));
+        assertEquals(true, AgvnPeFacts.smallAddressSpace(plain));
+        byte[] marked = exe(".rdata", new byte[0]);
+        ByteBuffer.wrap(marked).order(ByteOrder.LITTLE_ENDIAN).putShort(0x80 + 22, (short) 0x0122); // LARGE_ADDRESS_AWARE
+        File laa = tmp.newFile("GameLaa.exe");
+        Files.write(laa.toPath(), marked);
+        assertEquals("already 4 GB", false, AgvnPeFacts.smallAddressSpace(laa));
+        byte[] wide = exe(".rdata", new byte[0]);
+        ByteBuffer.wrap(wide).order(ByteOrder.LITTLE_ENDIAN).putShort(0x80 + 4, (short) 0x8664);
+        File x64 = tmp.newFile("Game64.exe");
+        Files.write(x64.toPath(), wide);
+        assertEquals("a 64-bit game has all the addresses it needs", false, AgvnPeFacts.smallAddressSpace(x64));
+        File none = tmp.newFile("notes.txt");
+        Files.write(none.toPath(), "not a program".getBytes(StandardCharsets.US_ASCII));
+        assertEquals(false, AgvnPeFacts.smallAddressSpace(none));
+        // the switch goes among the game's own variables, beside what is there
+        assertEquals(false, AgvnLargeAddress.on("WINEDEBUG=-all"));
+        String with = AgvnLargeAddress.with("WINEDEBUG=-all");
+        assertEquals("WINEDEBUG=-all WINE_LARGE_ADDRESS_AWARE=1", with);
+        assertEquals(true, AgvnLargeAddress.on(with));
+        assertEquals("WINE_LARGE_ADDRESS_AWARE=1", AgvnLargeAddress.with(""));
+    }
 }

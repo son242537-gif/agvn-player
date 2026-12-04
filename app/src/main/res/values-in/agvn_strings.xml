@@ -64,6 +64,7 @@
     <string name="agvn_power_save_on">Penghemat Baterai sedang aktif sehingga game akan lebih lambat dan tersendat. Matikan Penghemat Baterai agar main lebih lancar.</string>
     <string name="agvn_power_save_quiet">Pilih \"Langsung main\" agar aplikasi tidak bertanya lagi selama 24 jam ke depan.</string>
     <string name="agvn_startup_progress">Memulai %1$s</string>
+    <string name="agvn_loading_hint">Game sedang memuat… %1$s</string>
     <string name="agvn_startup_stalled">Mungkin macet (%1$s)</string>
     <string name="agvn_startup_last">sebelumnya %1$s</string>
     <string name="agvn_import_empty">Belum ada game yang ditemukan.\n\nSalin folder game ke Penyimpanan internal (misalnya Penyimpanan internal/AGVN/Nama game), folder Download, atau kartu SD, lalu buka lagi bagian ini. Aplikasi juga mencari di subfolder.</string>
@@ -77,6 +78,8 @@
     <string name="agvn_html_exit">Keluar game</string>
     <string name="agvn_html_use_windows">Game error? Jalankan dengan Windows</string>
     <string name="agvn_html_keep_playing">Lanjut main</string>
+    <string name="agvn_html_broken_title">Game yang diunduh rusak: ada file yang hilang atau rusak</string>
+    <string name="agvn_html_broken_message">File %1$s milik game hilang, kosong, atau rusak, sehingga game mungkin tidak berjalan. Masalahnya ada pada file game yang diunduh (unduhan tidak lengkap, atau ekstraksi terputus), bukan pada aplikasi atau ponsel. Cara memperbaiki: hapus folder game dan arsip lama, unduh lagi, ekstrak, lalu tambahkan game lagi.</string>
     <string name="agvn_html_no_webview">\"Android System WebView\" di ponsel sedang nonaktif atau sedang diperbarui, jadi game dijalankan dengan Windows.</string>
     <string name="agvn_html_no_webview_no_exe">\"Android System WebView\" di ponsel sedang nonaktif atau sedang diperbarui, jadi game ini belum bisa dibuka. Aktifkan atau perbarui WebView lalu buka lagi.</string>
     <string name="agvn_html_crashed">Game berhenti karena kurang memori atau error. Buka lagi, jika masih error pilih \"Jalankan dengan Windows\".</string>
@@ -95,6 +98,9 @@
     <string name="agvn_rgss_script_failed">Script game berhenti karena error di bawah. Dengan Windows biasanya juga berhenti di tempat yang sama, jadi kirim log ke AGVN. Error asli dari game:</string>
     <string name="agvn_rgss_frames_left_out">… %1$d baris di tengah dilewati …</string>
     <string name="agvn_rgss_try_windows">Coba jalankan dengan Windows</string>
+    <string name="agvn_rgss_try_old_ruby">Coba Ruby lama</string>
+    <string name="agvn_rgss_script_failed_old_ruby">Script game berhenti karena error di bawah. Game RPG Maker lama kadang hanya berjalan benar dengan Ruby lama yang dipakainya dulu. Ketuk \"Coba Ruby lama\" untuk menjalankan game lagi dengan Ruby itu. Kalau tidak lebih baik, lain kali aplikasi kembali ke cara sebelumnya. Error asli dari game:</string>
+    <string name="agvn_rgss_old_ruby_no_help">Ruby lama juga tidak bisa menjalankan game ini, jadi mulai lain kali game berjalan seperti sebelumnya.</string>
     <string name="agvn_rgss_missing_rtp">Game butuh paket RTP \"%1$s\" dari RPG Maker yang belum ada di ponsel.\n\nCara memperbaiki: salin folder RTP %1$s (dari komputer yang sudah memasang RTP) ke %2$s lalu buka lagi game. Atau ketuk \"Jalankan dengan Windows\" dan pasang RTP di Windows: Mode Ringan juga bisa memakai RTP itu.\n\nError asli dari game:</string>
     <string name="agvn_import_preview_japanese">Bahasa Windows: Jepang (agar teks di game Jepang tidak rusak)</string>
     <string name="agvn_controls_pc">Komputer</string>
@@ -154,6 +160,12 @@
     <string name="agvn_wine10_failed">Gagal memasang Wine baru (Proton 10): ponsel perlu ruang kosong sekitar 900 MB.</string>
     <string name="agvn_fix_wine_old">Jalankan dengan Wine lama (Proton 9)</string>
     <string name="agvn_fix_wine_new">Jalankan dengan Wine baru (Proton 10)</string>
+    <string name="agvn_fix_wine_11">Jalankan dengan Wine terbaru (Proton 11, perlu diunduh)</string>
+    <string name="agvn_fix_wine_before">Kembali ke Wine sebelumnya</string>
+    <string name="agvn_wine11_installing">Memasang Wine terbaru (Proton 11), hanya pertama kali: %1$d%%</string>
+    <string name="agvn_wine11_failed">Wine terbaru (Proton 11) tidak bisa dipasang: ponsel perlu ruang kosong sekitar 1,3 GB.</string>
+    <string name="agvn_wine11_move">Jalankan lagi dengan Proton 11</string>
+    <string name="agvn_movie_wine11">Wine terbaru aplikasi (Proton 11) punya pemutar film yang lebih baru dan mungkin bisa memutar film ini. Pilih \"Jalankan lagi dengan Proton 11\": aplikasi mengunduh Proton 11 sekali (lebih dari 100 MB), memasangnya (perlu sekitar 1,3 GB kosong), lalu membuka game lagi di sana; save ikut pindah. Kalau tidak lebih baik, game bisa kembali ke Wine sebelumnya.</string>
     <string name="agvn_fit_on">Bingkai game diperbesar agar pas layar</string>
     <string name="agvn_fit_off">Bingkai game dikembalikan seperti semula</string>
     <string name="agvn_fit_unsupported">Game ini menggambar dengan EGL atau DisplayX sehingga bingkainya belum bisa diperbesar. Pilih renderer Vulkan di pengaturan game untuk memakai ⛶.</string>
@@ -173,6 +185,7 @@
     <string name="agvn_light_hud">HUD: RAM, baterai, suhu</string>
     <string name="agvn_light_reset">Bawaan</string>
     <string name="agvn_light_right_button">Klik kanan</string>
+    <string name="agvn_light_fast_forward">Cepat</string>
     <string name="agvn_light_reset_desc">Kembalikan set tombol seperti awal</string>
     <string name="agvn_light_reset_ask">Kembalikan set tombol game ini seperti awal? Tombol yang ditambah atau diubah akan hilang.</string>
     <string name="agvn_controls_auto">Otomatis (AGVN)</string>
@@ -266,6 +279,7 @@
     <string name="agvn_vsync_pacing">Ikuti ritme layar (eksperimental)</string>
     <string name="agvn_vsync_pacing_hint">Frame lebih merata. Jika game membeku beberapa detik, matikan opsi ini.</string>
     <string name="agvn_quality_detail">Resolusi %1$s · %2$s</string>
+    <string name="agvn_quality_ram_saver">Hemat RAM maksimal (game ini pernah kehabisan RAM di ponsel ini)</string>
     <string name="agvn_quality_refused">⚠ Sebelumnya game ini tidak mau berjalan di resolusi ini.</string>
     <string name="agvn_quality_applied">Grafis diatur ke: %1$s</string>
     <!-- "Thêm game" (Tambah game) screen -->
@@ -319,11 +333,13 @@
     <string name="agvn_update_summary">Memakai versi %1$s</string>
     <string name="agvn_update_current">Versi saat ini: %1$s</string>
     <string name="agvn_update_auto">Periksa versi baru tiap hari saat aplikasi dibuka</string>
+    <string name="agvn_update_beta">Terima versi uji: fitur baru lebih awal, belum banyak diuji, mungkin ada bug</string>
     <string name="agvn_update_check">Periksa pembaruan</string>
     <string name="agvn_update_close">Tutup</string>
     <string name="agvn_update_checking">Memeriksa versi baru…</string>
     <string name="agvn_update_latest">Ini sudah versi terbaru (%1$s).</string>
     <string name="agvn_update_not_published">Belum ada pembaruan yang dirilis.</string>
+    <string name="agvn_profiles_updated">Daftar Konfigurasi AGVN yang baru sudah diterima (%1$d game). Game yang ditambahkan mulai sekarang memakai daftar ini.</string>
     <string name="agvn_update_available_title">Ada versi baru %1$s</string>
     <string name="agvn_update_channel">Pembaruan AGVN Player</string>
     <string name="agvn_update_notify_text">Ketuk untuk melihat yang baru dan memperbarui langsung di aplikasi.</string>
@@ -346,7 +362,20 @@
     <string name="agvn_logs_working">Mengumpulkan log game…</string>
     <string name="agvn_logs_none">Belum ada log untuk game ini. Buka game sekali lalu coba lagi.</string>
     <string name="agvn_logs_saved">Log game disimpan di:\n%1$s\n\nKirim file ini ke AGVN agar dibantu memperbaiki error.</string>
+    <string name="agvn_volume_muted">Volume ponsel sedang mati, jadi game tidak akan bersuara. Tekan tombol volume naik untuk mendengarnya.</string>
     <string name="agvn_logs_share">Bagikan</string>
+    <string name="agvn_logs_to_agvn">Kirim ke AGVN</string>
+    <string name="agvn_logs_to_agvn_title">Kirim log ke AGVN</string>
+    <string name="agvn_logs_to_agvn_message">Paket log %1$s akan dikirim ke AGVN melalui agvn.io.\n\nIsinya hanya file log: model ponsel, versi Android, GPU dan RAM; nama dan folder game; log aplikasi dan log game. Tidak ada foto, kontak, pesan, atau file pribadi Anda.\n\nFile dalam paket:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_more">… dan %1$d file lainnya</string>
+    <string name="agvn_logs_to_agvn_note">Catatan (opsional): apa masalahnya, cara menghubungi Anda</string>
+    <string name="agvn_logs_to_agvn_sending">Mengirim log…</string>
+    <string name="agvn_logs_to_agvn_sent">Log sudah dikirim ke AGVN. Terima kasih.</string>
+    <string name="agvn_logs_to_agvn_failed">Belum terkirim: %1$s.\n\nFile log masih ada di:\n%2$s\n\nKetuk \"Bagikan\" untuk mengirim dengan cara lain.</string>
+    <string name="agvn_logs_to_agvn_big">file log lebih besar dari 9 MB</string>
+    <string name="agvn_logs_to_agvn_no_network">tidak ada jaringan, atau agvn.io tidak dapat dijangkau</string>
+    <string name="agvn_logs_to_agvn_often">ponsel ini baru saja mengirim beberapa kali, coba lagi satu jam lagi</string>
+    <string name="agvn_logs_to_agvn_refused">penerima log menjawab dengan kesalahan %1$d</string>
     <string name="agvn_logs_send">Kirim log</string>
     <string name="agvn_logs_error">Gagal mengumpulkan log: %1$s</string>
     <!-- In-game memory warning (AgvnMemoryWatch) -->
@@ -415,6 +444,32 @@
     <string name="agvn_wine_mono_installing">Memasang .NET untuk game, hanya pertama kali: %1$d%%</string>
     <string name="agvn_wine_mono_no_space">.NET untuk game belum bisa dipasang: perlu %1$d MB kosong, ponsel hanya punya %2$d MB. Hapus sebagian file lalu buka lagi game.</string>
     <string name="agvn_wine_mono_failed">.NET untuk game belum bisa dipasang. Buka lagi game, jika masih error kirim log ke AGVN.</string>
+    <string name="agvn_part_ask">Game ini membutuhkan %1$s. Bagian ini tidak ada di dalam aplikasi, agar aplikasi lebih kecil. Aplikasi akan mengunduhnya (%2$s) satu kali dari halaman rilis AGVN Player di GitHub.</string>
+    <string name="agvn_part_metered">Ponsel memakai data seluler.</string>
+    <string name="agvn_part_download">Unduh</string>
+    <string name="agvn_part_progress">%1$s dari %2$s terunduh</string>
+    <string name="agvn_part_checking">Memeriksa file yang diunduh…</string>
+    <string name="agvn_part_no_space">Penyimpanan tidak cukup untuk mengunduh dan memasang %1$s: butuh %2$s, kosong %3$s.</string>
+    <string name="agvn_part_network">%1$s belum terunduh: tidak ada jaringan, atau GitHub tidak dapat dijangkau. Yang sudah terunduh disimpan; lain kali aplikasi melanjutkannya.</string>
+    <string name="agvn_part_server">%1$s belum terunduh: GitHub menjawab dengan kesalahan %2$d.</string>
+    <string name="agvn_part_damaged">%1$s yang diunduh tidak cocok dengan aslinya, jadi aplikasi menghapusnya. Coba lagi.</string>
+    <string name="agvn_part_write">%1$s belum terunduh: penyimpanan aplikasi tidak bisa ditulis. Periksa penyimpanan kosong.</string>
+    <!-- An official RPG Maker RTP downloaded from its maker when a game misses it (agvn/AgvnRtp) -->
+    <string name="agvn_rtp_missing">Game butuh paket RTP \"%1$s\" dari RPG Maker yang belum ada di ponsel.\n\nKetuk \"Unduh RTP\" agar aplikasi mengunduhnya dari situs resmi RPG Maker dan memasangnya ke %2$s. Cukup satu kali untuk semua game yang memakai RTP ini.\n\nError asli dari game:</string>
+    <string name="agvn_rtp_download">Unduh RTP (%1$s)</string>
+    <string name="agvn_rtp_title">RTP %1$s dari RPG Maker</string>
+    <string name="agvn_rtp_license_intro">RTP adalah kumpulan gambar dan musik bersama milik RPG Maker. Pembuatnya membagikannya gratis untuk memainkan game buatan RPG Maker, dan tidak mengizinkan menjual atau membagikannya lagi. Aplikasi akan mengunduh RTP %1$s (%2$s) dari situs resmi rpgmakerweb.com lalu memasangnya di ponsel.\n\nDi bawah ini lisensi dari pembuatnya (bahasa Inggris). Mengetuk \"Setuju dan unduh\" berarti Anda menyetujui lisensi ini.</string>
+    <string name="agvn_rtp_agree">Setuju dan unduh</string>
+    <string name="agvn_rtp_progress">%1$s dari %2$s terunduh</string>
+    <string name="agvn_rtp_unpacking">Memasang %1$s dari %2$s</string>
+    <string name="agvn_rtp_done">RTP %1$s sudah terpasang. Buka lagi game.</string>
+    <string name="agvn_rtp_no_space">Penyimpanan tidak cukup untuk mengunduh dan memasang RTP: butuh %1$s, kosong %2$s.</string>
+    <string name="agvn_rtp_network">RTP belum terunduh: tidak ada jaringan, atau situs RPG Maker tidak dapat dijangkau. Yang sudah terunduh disimpan; lain kali aplikasi melanjutkannya.</string>
+    <string name="agvn_rtp_server">RTP belum terunduh: situs RPG Maker menjawab dengan kesalahan %1$d.</string>
+    <string name="agvn_rtp_changed">File yang diunduh bukan RTP yang dikenal aplikasi, jadi aplikasi menghapusnya. Coba lagi. Jika terulang, pembuatnya sudah mengganti file: kirim log agar AGVN memperbarui.</string>
+    <string name="agvn_rtp_write">RTP belum terpasang: penyimpanan tidak bisa ditulis. Periksa penyimpanan kosong lalu coba lagi.</string>
+    <string name="agvn_easyrpg_rtp_ask">Game ini memakai RTP %1$s dari RPG Maker (gambar dan musik bersama) yang belum ada di ponsel ini. Tanpa RTP, game bisa kehilangan gambar atau musik.\n\nKetuk \"Unduh RTP\" agar aplikasi mengunduhnya dari situs resmi RPG Maker. Cukup sekali untuk semua game yang memakai RTP ini.</string>
+    <string name="agvn_easyrpg_rtp_skip">Main tanpa RTP</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">Perangkat ini baru saja terputus. Nyalakan atau colok lagi lalu buka lagi.</string>
     <!-- "Bộ phím ảo" (set tombol layar) of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->
@@ -449,7 +504,7 @@
     <string name="agvn_camera_on_drag">Putar kamera saat diseret</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
     <string name="agvn_profile_save_action">Simpan profil game (agvn-profile.json)</string>
-    <string name="agvn_profile_saved">Pengaturan game disimpan ke %1$s. Salin folder game ke ponsel lain dan game memakai pengaturan ini.</string>
+    <string name="agvn_profile_saved">Pengaturan game disimpan ke %1$s. Tambahkan lagi game di ponsel ini dan semua pengaturan yang Anda buat tetap sama. Salin folder game ke ponsel lain dan game memakai pengaturan yang cocok untuk ponsel mana pun (DXVK, pustaka Windows, suara, emulator, variabel, argumen peluncuran).</string>
     <string name="agvn_profile_save_failed">Tidak bisa menulis agvn-profile.json ke folder game.</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->
     <string name="agvn_runner_action">Cara menjalankan</string>
@@ -488,11 +543,14 @@
     <string name="agvn_unpack_err_write">Tidak bisa menulis ke Penyimpanan internal/AGVN (%1$s). Periksa izin penyimpanan dan ruang kosong, lalu coba lagi.</string>
     <string name="agvn_unpack_err_damaged_file">File arsip rusak pada file \"%1$s\", biasanya karena unduhan belum lengkap. Kata sandinya tidak salah. Unduh ulang file arsip, lalu coba lagi.</string>
     <string name="agvn_unpack_err_damaged">File arsip rusak atau unduhan belum selesai. Unduh ulang, lalu coba lagi.</string>
+    <string name="agvn_redownload">Hapus file arsip lama, lalu unduh ulang dengan Cốc Cốc atau ADM. Selama mengunduh, jangan berpindah-pindah tab atau aplikasi lain, dan biarkan layar tetap menyala agar unduhan tidak terputus.</string>
     <string name="agvn_unpack_done">Sudah diekstrak ke %1$s</string>
     <string name="agvn_unpack_done_many">Sudah diekstrak ke %1$s. Ketuk game di daftar untuk menambahkannya.</string>
     <string name="agvn_unpack_no_game_title">Tidak ada game di file arsip</string>
     <string name="agvn_unpack_no_game">Sudah diekstrak ke %1$s, tetapi aplikasi tidak menemukan game di dalamnya. Jika ini patch atau tambahan, salin ke folder game.</string>
     <string name="agvn_unpack_offer">Folder ini belum berisi game yang sudah diekstrak, tetapi ada file arsip: %1$s.\n\nEkstrak ke Penyimpanan internal/AGVN lalu tambahkan game?</string>
+    <string name="agvn_new_archive_title">Arsip baru di Download</string>
+    <string name="agvn_new_archive_message">%1$s (%2$s) baru saja ada di folder Download.\n\nEkstrak ke Penyimpanan internal/AGVN lalu tambahkan game?\n\nJika dilewati, Anda tetap bisa mengekstraknya nanti dari \"Tambah game\" → \"Tambah dari file arsip\".</string>
     <string name="agvn_unpack_delete_title">Hapus file arsip untuk menghemat ruang?</string>
     <string name="agvn_unpack_delete_message">Game sudah diekstrak ke %1$s. File arsip \"%2$s\" tidak diperlukan lagi; menghapusnya membebaskan %3$s.</string>
     <string name="agvn_unpack_delete_message_set">Game sudah diekstrak ke %1$s. Kumpulan file arsip \"%2$s\" (%3$d bagian) tidak diperlukan lagi; menghapusnya membebaskan %4$s.</string>

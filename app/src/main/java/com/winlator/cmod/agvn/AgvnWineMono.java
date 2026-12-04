@@ -69,6 +69,10 @@ public final class AgvnWineMono {
             String other = wanted.isEmpty() ? "khác" : wanted;
             return "Game cần .NET: bản Wine này cần Wine Mono " + other + ", app chỉ có " + VERSION;
         }
+        // a build without Wine Mono asks to download it; the game starts either way
+        if (!AgvnPartDialog.await(a, AgvnParts.MONO, UNPACKED_BYTES)) {
+            return "Game cần .NET: chưa tải Wine Mono " + VERSION;
+        }
         long freeMb = wine.getUsableSpace() >> 20, neededMb = (UNPACKED_BYTES + MARGIN_BYTES) >> 20;
         if (freeMb < neededMb) {
             toast(a, a.getString(R.string.agvn_wine_mono_no_space, neededMb, freeMb));
@@ -172,7 +176,7 @@ public final class AgvnWineMono {
         if (!part.mkdirs()) return false;
         long[] done = {0};
         int[] shown = {-1};
-        boolean ok = TarCompressorUtils.extract(TarCompressorUtils.Type.XZ, ctx, ASSET, part, (file, size) -> {
+        boolean ok = AgvnParts.extract(ctx, AgvnParts.MONO, TarCompressorUtils.Type.XZ, part, (file, size) -> {
             done[0] += Math.max(size, 0);
             int p = (int) Math.min(99, done[0] * 100 / UNPACKED_BYTES);
             if (p != shown[0]) percent.accept(shown[0] = p);
@@ -182,6 +186,7 @@ public final class AgvnWineMono {
         if (ok && isInstalled(top)) FileUtils.delete(dir); // what a half copy may have left
         ok = ok && isInstalled(top) && top.renameTo(dir);
         FileUtils.delete(part);
+        if (ok) AgvnParts.unpacked(ctx, AgvnParts.MONO);
         return ok;
     }
 

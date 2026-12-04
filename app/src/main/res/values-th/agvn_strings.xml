@@ -64,6 +64,7 @@
     <string name="agvn_power_save_on">เครื่องเปิดประหยัดแบตเตอรี่อยู่ เกมจะช้าและกระตุกกว่าเดิม ปิดประหยัดแบตเตอรี่เพื่อเล่นได้ลื่นขึ้น</string>
     <string name="agvn_power_save_quiet">เลือก \"เล่นเลย\" แล้วแอปจะไม่ถามอีกใน 24 ชั่วโมง</string>
     <string name="agvn_startup_progress">กำลังเริ่ม %1$s</string>
+    <string name="agvn_loading_hint">เกมกำลังโหลด… %1$s</string>
     <string name="agvn_startup_stalled">อาจค้างอยู่ (%1$s)</string>
     <string name="agvn_startup_last">ครั้งก่อน %1$s</string>
     <string name="agvn_import_empty">ยังไม่พบเกมเลย\n\nโปรดคัดลอกโฟลเดอร์เกมไปไว้ในที่เก็บข้อมูลภายใน (เช่น ที่เก็บข้อมูลภายใน/AGVN/ชื่อเกม) โฟลเดอร์ Download หรือการ์ด SD แล้วเปิดหน้านี้ใหม่ แอปจะค้นหาในโฟลเดอร์ย่อยด้วย</string>
@@ -77,6 +78,8 @@
     <string name="agvn_html_exit">ออกจากเกม</string>
     <string name="agvn_html_use_windows">เกมมีปัญหา? รันด้วย Windows</string>
     <string name="agvn_html_keep_playing">เล่นต่อ</string>
+    <string name="agvn_html_broken_title">เกมที่ดาวน์โหลดมาเสีย: ไฟล์หายหรือเสียหาย</string>
+    <string name="agvn_html_broken_message">ไฟล์ %1$s ของเกมหายไป ว่างเปล่า หรือเสียหาย เกมจึงอาจรันไม่ได้ ปัญหาอยู่ที่ไฟล์เกมที่ดาวน์โหลดมา (ดาวน์โหลดไม่ครบ หรือแตกไฟล์ค้างกลางคัน) ไม่ใช่ที่แอปหรือเครื่อง วิธีแก้: ลบโฟลเดอร์เกมและไฟล์บีบอัดเดิม ดาวน์โหลดใหม่ แตกไฟล์ แล้วเพิ่มเกมอีกครั้ง</string>
     <string name="agvn_html_no_webview">เครื่องปิดหรือกำลังอัปเดต \"Android System WebView\" อยู่ เกมจึงรันด้วย Windows</string>
     <string name="agvn_html_no_webview_no_exe">เครื่องปิดหรือกำลังอัปเดต \"Android System WebView\" อยู่ จึงยังเปิดเกมนี้ไม่ได้ โปรดเปิดหรืออัปเดต WebView แล้วเปิดเกมใหม่</string>
     <string name="agvn_html_crashed">เกมหยุดทำงานเพราะหน่วยความจำไม่พอหรือเกิดข้อผิดพลาด โปรดเปิดใหม่ ถ้ายังมีปัญหาให้เลือก \"รันด้วย Windows\"</string>
@@ -95,6 +98,9 @@
     <string name="agvn_rgss_script_failed">สคริปต์ของเกมหยุดเพราะข้อผิดพลาดด้านล่าง ถ้ารันด้วย Windows ก็มักหยุดที่จุดเดียวกัน โปรดส่งล็อกให้ AGVN ข้อผิดพลาดต้นฉบับของเกม:</string>
     <string name="agvn_rgss_frames_left_out">… ตัดออก %1$d บรรทัดตรงกลาง …</string>
     <string name="agvn_rgss_try_windows">ลองรันด้วย Windows</string>
+    <string name="agvn_rgss_try_old_ruby">ลองใช้ Ruby รุ่นเก่า</string>
+    <string name="agvn_rgss_script_failed_old_ruby">สคริปต์ของเกมหยุดเพราะข้อผิดพลาดด้านล่าง เกม RPG Maker รุ่นเก่าบางเกมทำงานถูกต้องได้เฉพาะกับ Ruby รุ่นเก่าที่เกมถูกสร้างมา แตะ \"ลองใช้ Ruby รุ่นเก่า\" เพื่อรันเกมอีกครั้งด้วยรุ่นนั้น ถ้าไม่ดีขึ้น ครั้งต่อไปแอปจะกลับไปรันแบบเดิม ข้อผิดพลาดต้นฉบับของเกม:</string>
+    <string name="agvn_rgss_old_ruby_no_help">Ruby รุ่นเก่าก็รันเกมนี้ไม่ได้เช่นกัน ครั้งต่อไปเกมจึงรันแบบเดิม</string>
     <string name="agvn_rgss_missing_rtp">เกมต้องใช้แพ็ก RTP \"%1$s\" ของ RPG Maker ที่เครื่องยังไม่มี\n\nวิธีแก้: คัดลอกโฟลเดอร์ RTP %1$s (จากคอมพิวเตอร์ที่ติดตั้ง RTP แล้ว) ไปที่ %2$s แล้วเปิดเกมใหม่ หรือกด \"รันด้วย Windows\" แล้วติดตั้ง RTP ใน Windows: โหมดเบาก็ใช้ RTP นั้นได้\n\nข้อผิดพลาดต้นฉบับของเกม:</string>
     <string name="agvn_import_preview_japanese">ภาษา Windows: ญี่ปุ่น (ให้ตัวอักษรในเกมญี่ปุ่นไม่เพี้ยน)</string>
     <string name="agvn_controls_pc">คอมพิวเตอร์</string>
@@ -154,6 +160,12 @@
     <string name="agvn_wine10_failed">ติดตั้ง Wine ใหม่ (Proton 10) ไม่สำเร็จ: เครื่องต้องมีพื้นที่ว่างประมาณ 900 MB</string>
     <string name="agvn_fix_wine_old">รันด้วย Wine เก่า (Proton 9)</string>
     <string name="agvn_fix_wine_new">รันด้วย Wine ใหม่ (Proton 10)</string>
+    <string name="agvn_fix_wine_11">รันด้วย Wine รุ่นใหม่สุด (Proton 11 ต้องดาวน์โหลดเพิ่ม)</string>
+    <string name="agvn_fix_wine_before">กลับไปใช้ Wine ตัวก่อนหน้า</string>
+    <string name="agvn_wine11_installing">กำลังติดตั้ง Wine รุ่นใหม่สุด (Proton 11) เฉพาะครั้งแรก: %1$d%%</string>
+    <string name="agvn_wine11_failed">ติดตั้ง Wine รุ่นใหม่สุด (Proton 11) ไม่ได้: เครื่องต้องมีพื้นที่ว่างประมาณ 1.3 GB</string>
+    <string name="agvn_wine11_move">รันใหม่ด้วย Proton 11</string>
+    <string name="agvn_movie_wine11">Wine รุ่นใหม่สุดของแอป (Proton 11) มีส่วนเล่นวิดีโอที่ใหม่กว่า และอาจเล่นวิดีโอนี้ได้ เลือก \"รันใหม่ด้วย Proton 11\": แอปจะดาวน์โหลด Proton 11 หนึ่งครั้ง (มากกว่า 100 MB) ติดตั้ง (ต้องมีที่ว่างประมาณ 1.3 GB) แล้วเปิดเกมใหม่บนนั้น เซฟจะตามไปด้วย ถ้าไม่ดีขึ้น เกมกลับไปใช้ Wine ตัวก่อนหน้าได้</string>
     <string name="agvn_fit_on">ขยายกรอบเกมให้พอดีจอแล้ว</string>
     <string name="agvn_fit_off">คืนกรอบเกมเป็นแบบเดิมแล้ว</string>
     <string name="agvn_fit_unsupported">เกมนี้เรนเดอร์ด้วย EGL หรือ DisplayX จึงยังขยายกรอบไม่ได้ เลือกตัวเรนเดอร์ Vulkan ในตั้งค่าเกมเพื่อใช้ ⛶</string>
@@ -173,6 +185,7 @@
     <string name="agvn_light_hud">HUD: RAM แบตเตอรี่ อุณหภูมิ</string>
     <string name="agvn_light_reset">ค่าเริ่มต้น</string>
     <string name="agvn_light_right_button">คลิกขวา</string>
+    <string name="agvn_light_fast_forward">เร่ง</string>
     <string name="agvn_light_reset_desc">คืนชุดปุ่มเป็นแบบเริ่มต้น</string>
     <string name="agvn_light_reset_ask">คืนชุดปุ่มของเกมนี้เป็นแบบเริ่มต้น? ปุ่มที่เพิ่มหรือเปลี่ยนไว้จะหายไป</string>
     <string name="agvn_controls_auto">อัตโนมัติ (AGVN)</string>
@@ -266,6 +279,7 @@
     <string name="agvn_vsync_pacing">ตรงจังหวะหน้าจอ (ทดลอง)</string>
     <string name="agvn_vsync_pacing_hint">เฟรมสม่ำเสมอขึ้น ถ้าเกมภาพค้างไปหลายวินาทีให้ปิดตัวเลือกนี้</string>
     <string name="agvn_quality_detail">ความละเอียด %1$s · %2$s</string>
+    <string name="agvn_quality_ram_saver">ประหยัด RAM สูงสุด (เกมนี้เคย RAM ไม่พอบนเครื่องนี้)</string>
     <string name="agvn_quality_refused">⚠ ครั้งก่อนเกมนี้ไม่ยอมรันที่ความละเอียดนี้</string>
     <string name="agvn_quality_applied">ตั้งกราฟิกแล้ว: %1$s</string>
     <!-- "Thêm game" screen -->
@@ -319,11 +333,13 @@
     <string name="agvn_update_summary">กำลังใช้เวอร์ชัน %1$s</string>
     <string name="agvn_update_current">เวอร์ชันที่ใช้อยู่: %1$s</string>
     <string name="agvn_update_auto">ตรวจหาเวอร์ชันใหม่ทุกวันเมื่อเปิดแอป</string>
+    <string name="agvn_update_beta">รับเวอร์ชันทดสอบ: ได้ฟีเจอร์ใหม่ก่อน ยังทดสอบไม่มาก อาจมีบั๊ก</string>
     <string name="agvn_update_check">ตรวจหาอัปเดต</string>
     <string name="agvn_update_close">ปิด</string>
     <string name="agvn_update_checking">กำลังตรวจหาเวอร์ชันใหม่…</string>
     <string name="agvn_update_latest">นี่คือเวอร์ชันล่าสุดแล้ว (%1$s)</string>
     <string name="agvn_update_not_published">ยังไม่มีอัปเดตที่เผยแพร่</string>
+    <string name="agvn_profiles_updated">ได้รับรายการโปรไฟล์ AGVN ชุดใหม่แล้ว (%1$d เกม) เกมที่เพิ่มจากนี้ไปจะใช้รายการนี้</string>
     <string name="agvn_update_available_title">มีเวอร์ชันใหม่ %1$s</string>
     <string name="agvn_update_channel">อัปเดต AGVN Player</string>
     <string name="agvn_update_notify_text">แตะเพื่อดูสิ่งใหม่และอัปเดตในแอปได้เลย</string>
@@ -346,7 +362,20 @@
     <string name="agvn_logs_working">กำลังรวบรวมล็อกของเกม…</string>
     <string name="agvn_logs_none">ยังไม่มีล็อกของเกมนี้ โปรดเปิดเกมหนึ่งครั้งแล้วลองใหม่</string>
     <string name="agvn_logs_saved">บันทึกล็อกของเกมไว้ที่:\n%1$s\n\nส่งไฟล์นี้ให้ AGVN เพื่อขอความช่วยเหลือในการแก้ปัญหา</string>
+    <string name="agvn_volume_muted">เสียงของเครื่องปิดอยู่ เกมจึงจะไม่มีเสียง กดปุ่มเพิ่มเสียงเพื่อฟัง</string>
     <string name="agvn_logs_share">แชร์</string>
+    <string name="agvn_logs_to_agvn">ส่งให้ AGVN</string>
+    <string name="agvn_logs_to_agvn_title">ส่งล็อกให้ AGVN</string>
+    <string name="agvn_logs_to_agvn_message">ไฟล์ล็อก %1$s จะถูกส่งไปที่ AGVN ผ่าน agvn.io\n\nในนั้นมีแต่ไฟล์ล็อก: รุ่นเครื่อง เวอร์ชัน Android GPU และ RAM; ชื่อและโฟลเดอร์ของเกม; ล็อกของแอปและของเกม ไม่มีรูปภาพ รายชื่อติดต่อ ข้อความ หรือไฟล์ส่วนตัวของคุณ\n\nไฟล์ที่จะส่ง:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_more">… และอีก %1$d ไฟล์</string>
+    <string name="agvn_logs_to_agvn_note">หมายเหตุ (ไม่บังคับ): เกิดปัญหาอะไร ติดต่อคุณได้ทางไหน</string>
+    <string name="agvn_logs_to_agvn_sending">กำลังส่งล็อก…</string>
+    <string name="agvn_logs_to_agvn_sent">ส่งล็อกให้ AGVN แล้ว ขอบคุณ</string>
+    <string name="agvn_logs_to_agvn_failed">ยังส่งไม่ได้: %1$s\n\nไฟล์ล็อกยังอยู่ที่:\n%2$s\n\nแตะ \"แชร์\" เพื่อส่งด้วยวิธีอื่น</string>
+    <string name="agvn_logs_to_agvn_big">ไฟล์ล็อกใหญ่กว่า 9 MB</string>
+    <string name="agvn_logs_to_agvn_no_network">ไม่มีเครือข่าย หรือเชื่อมต่อ agvn.io ไม่ได้</string>
+    <string name="agvn_logs_to_agvn_often">เครื่องนี้เพิ่งส่งไปหลายครั้ง ลองใหม่ในอีกหนึ่งชั่วโมง</string>
+    <string name="agvn_logs_to_agvn_refused">ตัวรับล็อกตอบกลับด้วยข้อผิดพลาด %1$d</string>
     <string name="agvn_logs_send">ส่งล็อก</string>
     <string name="agvn_logs_error">รวบรวมล็อกไม่สำเร็จ: %1$s</string>
     <!-- In-game memory warning (AgvnMemoryWatch) -->
@@ -415,6 +444,32 @@
     <string name="agvn_wine_mono_installing">กำลังติดตั้ง .NET ให้เกม เฉพาะครั้งแรก: %1$d%%</string>
     <string name="agvn_wine_mono_no_space">ยังติดตั้ง .NET ให้เกมไม่ได้: ต้องมีพื้นที่ว่าง %1$d MB แต่เครื่องเหลือแค่ %2$d MB โปรดลบไฟล์บางส่วนแล้วเปิดเกมใหม่</string>
     <string name="agvn_wine_mono_failed">ยังติดตั้ง .NET ให้เกมไม่ได้ โปรดเปิดเกมใหม่ ถ้ายังมีปัญหาให้ส่งล็อกให้ AGVN</string>
+    <string name="agvn_part_ask">เกมนี้ต้องใช้ %1$s ส่วนนี้ไม่ได้อยู่ในแอป เพื่อให้แอปมีขนาดเล็กลง แอปจะดาวน์โหลด (%2$s) หนึ่งครั้งจากหน้ารีลีสของ AGVN Player บน GitHub</string>
+    <string name="agvn_part_metered">เครื่องกำลังใช้เน็ตมือถือ</string>
+    <string name="agvn_part_download">ดาวน์โหลด</string>
+    <string name="agvn_part_progress">ดาวน์โหลดแล้ว %1$s จาก %2$s</string>
+    <string name="agvn_part_checking">กำลังตรวจสอบไฟล์ที่ดาวน์โหลด…</string>
+    <string name="agvn_part_no_space">พื้นที่ไม่พอสำหรับดาวน์โหลดและติดตั้ง %1$s: ต้องใช้ %2$s เหลือว่าง %3$s</string>
+    <string name="agvn_part_network">ยังดาวน์โหลด %1$s ไม่ได้: ไม่มีเครือข่าย หรือเชื่อมต่อ GitHub ไม่ได้ ส่วนที่ดาวน์โหลดแล้วถูกเก็บไว้ ครั้งหน้าแอปจะดาวน์โหลดต่อ</string>
+    <string name="agvn_part_server">ยังดาวน์โหลด %1$s ไม่ได้: GitHub ตอบกลับด้วยข้อผิดพลาด %2$d</string>
+    <string name="agvn_part_damaged">ไฟล์ %1$s ที่ดาวน์โหลดไม่ตรงกับต้นฉบับ แอปจึงลบทิ้ง ลองอีกครั้ง</string>
+    <string name="agvn_part_write">ยังดาวน์โหลด %1$s ไม่ได้: เขียนลงพื้นที่ของแอปไม่ได้ ตรวจสอบพื้นที่ว่าง</string>
+    <!-- An official RPG Maker RTP downloaded from its maker when a game misses it (agvn/AgvnRtp) -->
+    <string name="agvn_rtp_missing">เกมต้องใช้แพ็ก RTP \"%1$s\" ของ RPG Maker ที่เครื่องยังไม่มี\n\nกด \"ดาวน์โหลด RTP\" เพื่อให้แอปดาวน์โหลดจากเว็บไซต์ทางการของ RPG Maker แล้วติดตั้งไว้ที่ %2$s ทำครั้งเดียวใช้ได้กับทุกเกมที่ใช้ RTP นี้\n\nข้อผิดพลาดต้นฉบับของเกม:</string>
+    <string name="agvn_rtp_download">ดาวน์โหลด RTP (%1$s)</string>
+    <string name="agvn_rtp_title">RTP %1$s ของ RPG Maker</string>
+    <string name="agvn_rtp_license_intro">RTP คือชุดภาพและเพลงที่เกม RPG Maker ใช้ร่วมกัน ผู้ผลิตแจกฟรีเพื่อใช้เล่นเกมที่สร้างด้วย RPG Maker และไม่อนุญาตให้ขายหรือแจกจ่ายต่อ แอปจะดาวน์โหลด RTP %1$s (%2$s) จากเว็บไซต์ทางการ rpgmakerweb.com แล้วติดตั้งลงในเครื่อง\n\nด้านล่างคือสัญญาอนุญาตของผู้ผลิต (ภาษาอังกฤษ) การกด \"ยอมรับและดาวน์โหลด\" หมายความว่าคุณยอมรับสัญญาอนุญาตนี้</string>
+    <string name="agvn_rtp_agree">ยอมรับและดาวน์โหลด</string>
+    <string name="agvn_rtp_progress">ดาวน์โหลดแล้ว %1$s จาก %2$s</string>
+    <string name="agvn_rtp_unpacking">กำลังติดตั้ง %1$s จาก %2$s</string>
+    <string name="agvn_rtp_done">ติดตั้ง RTP %1$s แล้ว เปิดเกมใหม่อีกครั้ง</string>
+    <string name="agvn_rtp_no_space">พื้นที่ไม่พอสำหรับดาวน์โหลดและติดตั้ง RTP: ต้องใช้ %1$s เหลือว่าง %2$s</string>
+    <string name="agvn_rtp_network">ยังดาวน์โหลด RTP ไม่ได้: ไม่มีเครือข่าย หรือเชื่อมต่อเว็บไซต์ของ RPG Maker ไม่ได้ ส่วนที่ดาวน์โหลดแล้วถูกเก็บไว้ ครั้งหน้าแอปจะดาวน์โหลดต่อ</string>
+    <string name="agvn_rtp_server">ยังดาวน์โหลด RTP ไม่ได้: เว็บไซต์ของ RPG Maker ตอบกลับด้วยข้อผิดพลาด %1$d</string>
+    <string name="agvn_rtp_changed">ไฟล์ที่ดาวน์โหลดไม่ใช่ RTP ที่แอปรู้จัก แอปจึงลบทิ้ง ลองอีกครั้ง หากยังเป็นเหมือนเดิม แสดงว่าผู้ผลิตเปลี่ยนไฟล์แล้ว: ส่งล็อกเพื่อให้ AGVN อัปเดต</string>
+    <string name="agvn_rtp_write">ยังติดตั้ง RTP ไม่ได้: เขียนลงพื้นที่จัดเก็บไม่ได้ ตรวจสอบพื้นที่ว่างแล้วลองอีกครั้ง</string>
+    <string name="agvn_easyrpg_rtp_ask">เกมนี้ใช้ RTP %1$s ของ RPG Maker (ชุดภาพและเพลงที่ใช้ร่วมกัน) ซึ่งเครื่องนี้ยังไม่มี หากไม่มี RTP เกมอาจไม่มีภาพหรือไม่มีเพลง\n\nแตะ \"ดาวน์โหลด RTP\" เพื่อให้แอปดาวน์โหลดจากเว็บไซต์ทางการของ RPG Maker ทำครั้งเดียวใช้ได้กับทุกเกมที่ใช้ RTP นี้</string>
+    <string name="agvn_easyrpg_rtp_skip">เล่นโดยไม่ใช้ RTP</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">อุปกรณ์นี้เพิ่งตัดการเชื่อมต่อ โปรดเปิดหรือเสียบใหม่แล้วเปิดหน้านี้อีกครั้ง</string>
     <!-- "Bộ phím ảo" of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->
@@ -449,7 +504,7 @@
     <string name="agvn_camera_on_drag">หมุนกล้องเมื่อลาก</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
     <string name="agvn_profile_save_action">บันทึกโปรไฟล์เกม (agvn-profile.json)</string>
-    <string name="agvn_profile_saved">บันทึกการตั้งค่าของเกมไว้ที่ %1$s แล้ว คัดลอกโฟลเดอร์เกมไปเครื่องอื่น เกมจะใช้การตั้งค่านี้</string>
+    <string name="agvn_profile_saved">บันทึกการตั้งค่าของเกมไว้ที่ %1$s แล้ว เพิ่มเกมอีกครั้งบนโทรศัพท์เครื่องนี้ การตั้งค่าทั้งหมดที่คุณปรับไว้จะยังคงเดิม คัดลอกโฟลเดอร์เกมไปยังโทรศัพท์เครื่องอื่น เกมจะได้รับการตั้งค่าที่ใช้ได้กับทุกเครื่อง (DXVK, ไลบรารี Windows, เสียง, ตัวจำลอง, ตัวแปร, อาร์กิวเมนต์ตอนเปิด)</string>
     <string name="agvn_profile_save_failed">เขียน agvn-profile.json ลงโฟลเดอร์เกมไม่ได้</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->
     <string name="agvn_runner_action">วิธีรัน</string>
@@ -488,11 +543,14 @@
     <string name="agvn_unpack_err_write">เขียนลง ที่เก็บข้อมูลภายใน/AGVN ไม่ได้ (%1$s) ตรวจสิทธิ์เข้าถึงที่เก็บข้อมูลและพื้นที่ว่างแล้วลองใหม่</string>
     <string name="agvn_unpack_err_damaged_file">ไฟล์บีบอัดเสียที่ไฟล์ \"%1$s\" มักเพราะดาวน์โหลดไม่ครบ รหัสผ่านไม่ได้ผิด โปรดดาวน์โหลดไฟล์บีบอัดใหม่แล้วลองอีกครั้ง</string>
     <string name="agvn_unpack_err_damaged">ไฟล์บีบอัดเสียหรือดาวน์โหลดไม่เสร็จ โปรดดาวน์โหลดใหม่แล้วลองอีกครั้ง</string>
+    <string name="agvn_redownload">ลบไฟล์บีบอัดเดิม แล้วดาวน์โหลดใหม่ด้วย Cốc Cốc หรือ ADM ระหว่างดาวน์โหลด อย่าสลับไปมาระหว่างแท็บหรือแอปอื่น และเปิดหน้าจอค้างไว้เพื่อไม่ให้การดาวน์โหลดถูกตัด</string>
     <string name="agvn_unpack_done">แตกไฟล์ไปที่ %1$s แล้ว</string>
     <string name="agvn_unpack_done_many">แตกไฟล์ไปที่ %1$s แล้ว แตะเกมในรายการเพื่อเพิ่ม</string>
     <string name="agvn_unpack_no_game_title">ไม่พบเกมในไฟล์บีบอัด</string>
     <string name="agvn_unpack_no_game">แตกไฟล์ไปที่ %1$s แล้ว แต่แอปไม่พบเกมในนั้น ถ้าเป็นแพตช์หรือส่วนเสริม ให้คัดลอกไปไว้ในโฟลเดอร์ของเกม</string>
     <string name="agvn_unpack_offer">โฟลเดอร์นี้ยังไม่มีเกมที่แตกไฟล์แล้ว แต่มีไฟล์บีบอัด: %1$s\n\nแตกไฟล์ไปที่ ที่เก็บข้อมูลภายใน/AGVN แล้วเพิ่มเกมไหม</string>
+    <string name="agvn_new_archive_title">ไฟล์บีบอัดใหม่ใน Download</string>
+    <string name="agvn_new_archive_message">%1$s (%2$s) เพิ่งมาอยู่ในโฟลเดอร์ Download\n\nแตกไฟล์ไปที่ ที่เก็บข้อมูลภายใน/AGVN แล้วเพิ่มเกมไหม\n\nถ้าข้าม คุณยังแตกไฟล์ภายหลังได้ที่ \"เพิ่มเกม\" → \"เพิ่มจากไฟล์บีบอัด\"</string>
     <string name="agvn_unpack_delete_title">ลบไฟล์บีบอัดเพื่อประหยัดพื้นที่ไหม</string>
     <string name="agvn_unpack_delete_message">แตกไฟล์เกมไปที่ %1$s เรียบร้อยแล้ว ไฟล์บีบอัด \"%2$s\" ไม่จำเป็นแล้ว ลบแล้วจะได้พื้นที่คืน %3$s</string>
     <string name="agvn_unpack_delete_message_set">แตกไฟล์เกมไปที่ %1$s เรียบร้อยแล้ว ชุดไฟล์บีบอัด \"%2$s\" (%3$d ส่วน) ไม่จำเป็นแล้ว ลบแล้วจะได้พื้นที่คืน %4$s</string>

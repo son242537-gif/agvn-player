@@ -97,5 +97,28 @@ public class AgvnMemoryWatchTest {
         assertArrayEquals(new long[]{4096, -1}, AgvnMemoryProbe.dmabuf("size:\t4096\nexp_name:\tsystem\n"));
         assertNull(AgvnMemoryProbe.dmabuf("pos:\t0\nflags:\t02\n"));
         assertEquals("1,2 GB", AgvnMemoryWatch.gb(1229));
+        String status = "Name:\tGame.exe\nVmRSS:\t 1672000 kB\nVmSwap:\t  412345 kB\n";
+        assertEquals(1_672_000, AgvnMemoryProbe.kb(status, "VmRSS:"));
+        assertEquals(412_345, AgvnMemoryProbe.kb(status, "VmSwap:"));
+    }
+
+    @Test
+    public void theGpuDriversMemoryIsReadFromAProcessesMaps() {
+        // Wizard School Exchange Student, 01/12/2026: the phone lost 5.2 GB of free RAM to a game whose RSS was
+        // 1.7 GB and DMA-BUF 0.2 GB; its textures (2.3 GB) are the GPU driver's, in no process's resident memory
+        assertEquals(64 * 1024,
+                AgvnMemoryProbe.gpuKb("7c00000000-7c04000000 rw-s 00012000 00:13 1234            /dev/kgsl-3d0"));
+        assertEquals(16, AgvnMemoryProbe.gpuKb("7f12a000-7f12e000 rw-s 00000000 00:05 77 /dev/mali0"));
+        assertEquals("the game's own memory", 0,
+                AgvnMemoryProbe.gpuKb("7f12a000-7f12e000 rw-p 00000000 00:00 0 [heap]"));
+        assertEquals(0, AgvnMemoryProbe.gpuKb("7f12a000-7f12e000 r--p 00000000 fd:01 99 /system/lib64/libc.so"));
+        assertEquals(0, AgvnMemoryProbe.gpuKb("not a line /dev/kgsl-3d0"));
+        assertEquals(0, AgvnMemoryProbe.gpuKb(""));
+        // counted, but never above what the phone is short of beyond RSS and DMA-BUF
+        assertEquals(2300, AgvnMemoryRules.gpuMb(2300, 11_121, 1091, 1672, 167));
+        assertEquals("mapped, not filled", 8191, AgvnMemoryRules.gpuMb(40_000, 11_121, 1091, 1672, 167));
+        assertEquals(0, AgvnMemoryRules.gpuMb(500, 11_121, 10_900, 300, 100));
+        assertEquals("none mapped", 0, AgvnMemoryRules.gpuMb(0, 11_121, 1091, 1672, 167));
+        assertEquals("the phone's RAM not known: as read", 500, AgvnMemoryRules.gpuMb(500, 0, 1091, 1672, 167));
     }
 }

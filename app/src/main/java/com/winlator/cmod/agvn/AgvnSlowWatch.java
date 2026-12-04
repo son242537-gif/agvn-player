@@ -82,6 +82,7 @@ public final class AgvnSlowWatch {
         boolean polling = poller != null;
         stop();
         if (!polling || SystemClock.uptimeMillis() - lastMs > 3 * POLL_S * 1000) return;
+        AgvnFrozenRest.ended(new ArrayList<>(samples)); // for "Tự sửa lỗi": did a game that froze wait or work?
         String last = lastMinute(new ArrayList<>(samples));
         if (last != null) AgvnSessionLog.event(last);
         int tilerOoms = AgvnWineTail.get().tilerOoms();
@@ -102,7 +103,8 @@ public final class AgvnSlowWatch {
             if (!asked && AgvnWineTail.get().tilerOoms() >= AgvnEvidence.TILER_OOM_MANY) {
                 asked = true; // a GPU short of tiler memory stalls the game: asked at once, RAM saved from next start
                 AgvnSessionLog.event(TILER_EVENT + AgvnWineTail.get().tilerOoms() + " lần");
-                AgvnMemorySaver.markRamShort(shortcut);
+                AgvnMemorySaver.markRamShort(shortcut, TILER_PROBLEM + ": GPU hết bộ nhớ dựng hình "
+                        + AgvnWineTail.get().tilerOoms() + " lần");
                 AgvnSlowBar.ask(activity, shortcut, TILER_PROBLEM, params(window), exitGame);
                 return;
             }

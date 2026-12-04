@@ -64,6 +64,7 @@
     <string name="agvn_power_save_on">Battery saver is on, so the game will be slower and choppier. Turn off Battery saver for smoother play.</string>
     <string name="agvn_power_save_quiet">Pick \"Just play\" and the app won\'t ask again for the next 24 hours.</string>
     <string name="agvn_startup_progress">Starting %1$s</string>
+    <string name="agvn_loading_hint">The game is loading… %1$s</string>
     <string name="agvn_startup_stalled">May be stuck (%1$s)</string>
     <string name="agvn_startup_last">last time %1$s</string>
     <string name="agvn_import_empty">No games found yet.\n\nCopy the game folder to Internal storage (for example Internal storage/AGVN/Game name), the Download folder or the SD card, then open this again. The app looks in subfolders too.</string>
@@ -77,6 +78,8 @@
     <string name="agvn_html_exit">Exit game</string>
     <string name="agvn_html_use_windows">Game broken? Run with Windows</string>
     <string name="agvn_html_keep_playing">Keep playing</string>
+    <string name="agvn_html_broken_title">The downloaded game is broken: a file is missing or damaged</string>
+    <string name="agvn_html_broken_message">The game\'s file %1$s is missing, empty or damaged, so the game may not run. The fault is in the downloaded game files (an incomplete download, or unpacking that was cut short), not in the app or the phone. To fix it: delete the game folder and the old archive, download again, unpack, then add the game again.</string>
     <string name="agvn_html_no_webview">\"Android System WebView\" is off or updating on this phone, so the game runs with Windows.</string>
     <string name="agvn_html_no_webview_no_exe">\"Android System WebView\" is off or updating on this phone, so this game can\'t open yet. Turn on or update WebView, then open it again.</string>
     <string name="agvn_html_crashed">The game stopped because of low memory or an error. Open it again; if it still fails, pick \"Run with Windows\".</string>
@@ -95,6 +98,9 @@
     <string name="agvn_rgss_script_failed">The game\'s script stopped with the error below. Run with Windows usually stops at the same spot, so please send the logs to AGVN. The game\'s original error:</string>
     <string name="agvn_rgss_frames_left_out">… %1$d lines left out in the middle …</string>
     <string name="agvn_rgss_try_windows">Try Run with Windows</string>
+    <string name="agvn_rgss_try_old_ruby">Try the old Ruby</string>
+    <string name="agvn_rgss_script_failed_old_ruby">The game\'s script stopped with the error below. An old RPG Maker game sometimes only runs right on the old Ruby it was made for. Tap \"Try the old Ruby\" to run the game again on it. If that is no better, the app goes back to the way it ran before. The game\'s original error:</string>
+    <string name="agvn_rgss_old_ruby_no_help">The old Ruby could not run this game either, so from next time it runs the way it did before.</string>
     <string name="agvn_rgss_missing_rtp">The game needs RPG Maker\'s RTP \"%1$s\", which this phone doesn\'t have.\n\nTo fix it: copy the RTP folder %1$s (from a computer with the RTP installed) to %2$s, then open the game again. Or tap \"Run with Windows\" and install the RTP in Windows: Lite Run can use that RTP too.\n\nThe game\'s original error:</string>
     <string name="agvn_import_preview_japanese">Windows language: Japanese (so text in Japanese games shows correctly)</string>
     <string name="agvn_controls_pc">PC</string>
@@ -154,6 +160,12 @@
     <string name="agvn_wine10_failed">Could not install the new Wine (Proton 10): the phone needs about 900 MB free.</string>
     <string name="agvn_fix_wine_old">Run with the old Wine (Proton 9)</string>
     <string name="agvn_fix_wine_new">Run with the new Wine (Proton 10)</string>
+    <string name="agvn_fix_wine_11">Run with the newest Wine (Proton 11, a download)</string>
+    <string name="agvn_fix_wine_before">Go back to the Wine it had</string>
+    <string name="agvn_wine11_installing">Installing the newest Wine (Proton 11), first time only: %1$d%%</string>
+    <string name="agvn_wine11_failed">The newest Wine (Proton 11) could not be installed: the phone needs about 1.3 GB free.</string>
+    <string name="agvn_wine11_move">Run again with Proton 11</string>
+    <string name="agvn_movie_wine11">The app\'s newest Wine (Proton 11) has newer movie code and may play this movie. Choose \"Run again with Proton 11\": the app downloads Proton 11 once (over 100 MB), installs it (about 1.3 GB free needed) and opens the game again on it; saves come along. If it is no better, the game can go back to the Wine it had.</string>
     <string name="agvn_fit_on">Scaled the game to fit the screen</string>
     <string name="agvn_fit_off">Put the game back as it was</string>
     <string name="agvn_fit_unsupported">This game draws with EGL or DisplayX, so it can\'t be scaled yet. Pick the Vulkan renderer in Game settings to use ⛶.</string>
@@ -173,6 +185,7 @@
     <string name="agvn_light_hud">HUD: RAM, battery, temperature</string>
     <string name="agvn_light_reset">Default</string>
     <string name="agvn_light_right_button">Right click</string>
+    <string name="agvn_light_fast_forward">Fast</string>
     <string name="agvn_light_reset_desc">Put the keys back as they were</string>
     <string name="agvn_light_reset_ask">Put this game\'s keys back as they were? Keys you added or changed will be lost.</string>
     <string name="agvn_controls_auto">Auto (AGVN)</string>
@@ -266,6 +279,7 @@
     <string name="agvn_vsync_pacing">Match screen refresh (experimental)</string>
     <string name="agvn_vsync_pacing_hint">Smoother frames. Turn this off if the game freezes for a few seconds.</string>
     <string name="agvn_quality_detail">Resolution %1$s · %2$s</string>
+    <string name="agvn_quality_ram_saver">Save the most RAM (this game ran out of RAM on this phone before)</string>
     <string name="agvn_quality_refused">⚠ Last time this game refused to run at this resolution.</string>
     <string name="agvn_quality_applied">Graphics set to: %1$s</string>
     <!-- "Add game" screen -->
@@ -319,11 +333,13 @@
     <string name="agvn_update_summary">Using version %1$s</string>
     <string name="agvn_update_current">Current version: %1$s</string>
     <string name="agvn_update_auto">Check for a new version daily when the app opens</string>
+    <string name="agvn_update_beta">Get test builds: new features earlier, less tested, may have bugs</string>
     <string name="agvn_update_check">Check for updates</string>
     <string name="agvn_update_close">Close</string>
     <string name="agvn_update_checking">Checking for a new version…</string>
     <string name="agvn_update_latest">You have the latest version (%1$s).</string>
     <string name="agvn_update_not_published">No update has been published yet.</string>
+    <string name="agvn_profiles_updated">Got the new list of AGVN profiles (%1$d games). Games added from now on use it.</string>
     <string name="agvn_update_available_title">New version %1$s</string>
     <string name="agvn_update_channel">AGVN Player updates</string>
     <string name="agvn_update_notify_text">Tap to see what\'s new and update right in the app.</string>
@@ -346,7 +362,20 @@
     <string name="agvn_logs_working">Collecting the game\'s logs…</string>
     <string name="agvn_logs_none">This game has no logs yet. Open the game once, then try again.</string>
     <string name="agvn_logs_saved">Saved the game\'s logs to:\n%1$s\n\nSend this file to AGVN to get help fixing the problem.</string>
+    <string name="agvn_volume_muted">The phone\'s volume is off, so the game will be silent. Press the volume up button to hear it.</string>
     <string name="agvn_logs_share">Share</string>
+    <string name="agvn_logs_to_agvn">Send to AGVN</string>
+    <string name="agvn_logs_to_agvn_title">Send the logs to AGVN</string>
+    <string name="agvn_logs_to_agvn_message">The log package %1$s will be sent to AGVN through agvn.io.\n\nIt holds log files only: the phone\'s model, Android version, GPU and RAM; the game\'s name and folder; the app\'s and the game\'s logs. No photos, contacts, messages or personal files of yours.\n\nFiles in the package:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_more">… and %1$d more files</string>
+    <string name="agvn_logs_to_agvn_note">Note (optional): what went wrong, how to reach you</string>
+    <string name="agvn_logs_to_agvn_sending">Sending the logs…</string>
+    <string name="agvn_logs_to_agvn_sent">The logs were sent to AGVN. Thank you.</string>
+    <string name="agvn_logs_to_agvn_failed">Not sent: %1$s.\n\nThe log file is still at:\n%2$s\n\nTap \"Share\" to send it another way.</string>
+    <string name="agvn_logs_to_agvn_big">the log file is larger than 9 MB</string>
+    <string name="agvn_logs_to_agvn_no_network">no network, or agvn.io cannot be reached</string>
+    <string name="agvn_logs_to_agvn_often">this phone has just sent several times, try again in an hour</string>
+    <string name="agvn_logs_to_agvn_refused">the log relay answered error %1$d</string>
     <string name="agvn_logs_send">Send logs</string>
     <string name="agvn_logs_error">Could not collect logs: %1$s</string>
     <!-- In-game memory warning (AgvnMemoryWatch) -->
@@ -415,6 +444,32 @@
     <string name="agvn_wine_mono_installing">Installing .NET for the game, first time only: %1$d%%</string>
     <string name="agvn_wine_mono_no_space">Could not install .NET for the game: it needs %1$d MB free, the phone only has %2$d MB. Delete some files, then open the game again.</string>
     <string name="agvn_wine_mono_failed">Could not install .NET for the game. Open the game again; if it still fails, send logs to AGVN.</string>
+    <string name="agvn_part_ask">This game needs %1$s. That part is not inside the app, to keep the app smaller. The app will download it (%2$s) once from AGVN Player\'s release page on GitHub.</string>
+    <string name="agvn_part_metered">The phone is on mobile data.</string>
+    <string name="agvn_part_download">Download</string>
+    <string name="agvn_part_progress">%1$s of %2$s downloaded</string>
+    <string name="agvn_part_checking">Checking the downloaded file…</string>
+    <string name="agvn_part_no_space">Not enough storage to download and install %1$s: %2$s needed, %3$s free.</string>
+    <string name="agvn_part_network">%1$s was not downloaded: no network, or GitHub cannot be reached. What was downloaded is kept; the app goes on from it next time.</string>
+    <string name="agvn_part_server">%1$s was not downloaded: GitHub answered error %2$d.</string>
+    <string name="agvn_part_damaged">The downloaded %1$s does not match the original, so the app deleted it. Try again.</string>
+    <string name="agvn_part_write">%1$s was not downloaded: the app\'s storage could not be written. Check the free storage.</string>
+    <!-- An official RPG Maker RTP downloaded from its maker when a game misses it (agvn/AgvnRtp) -->
+    <string name="agvn_rtp_missing">The game needs RPG Maker\'s RTP \"%1$s\", which this phone doesn\'t have.\n\nTap \"Download RTP\" and the app downloads it from RPG Maker\'s official site and installs it into %2$s. Once is enough for every game that uses this RTP.\n\nThe game\'s original error:</string>
+    <string name="agvn_rtp_download">Download RTP (%1$s)</string>
+    <string name="agvn_rtp_title">RPG Maker\'s RTP %1$s</string>
+    <string name="agvn_rtp_license_intro">The RTP is RPG Maker\'s shared set of pictures and music. Its maker gives it away for playing games made with RPG Maker, and does not allow selling or sharing it. The app will download RTP %1$s (%2$s) from the official site rpgmakerweb.com and install it on the phone.\n\nBelow is the maker\'s license. By tapping \"Agree and download\" you accept it.</string>
+    <string name="agvn_rtp_agree">Agree and download</string>
+    <string name="agvn_rtp_progress">%1$s of %2$s downloaded</string>
+    <string name="agvn_rtp_unpacking">Installing %1$s of %2$s</string>
+    <string name="agvn_rtp_done">RTP %1$s is installed. Open the game again.</string>
+    <string name="agvn_rtp_no_space">Not enough storage to download and install the RTP: %1$s needed, %2$s free.</string>
+    <string name="agvn_rtp_network">The RTP was not downloaded: no network, or RPG Maker\'s site cannot be reached. What was downloaded is kept; the app goes on from it next time.</string>
+    <string name="agvn_rtp_server">The RTP was not downloaded: RPG Maker\'s site answered error %1$d.</string>
+    <string name="agvn_rtp_changed">The downloaded file is not the RTP the app knows, so the app deleted it. Try again. If it happens again, the maker has changed the file: send the logs so AGVN can update.</string>
+    <string name="agvn_rtp_write">The RTP was not installed: the storage could not be written. Check the free storage and try again.</string>
+    <string name="agvn_easyrpg_rtp_ask">This game uses RPG Maker\'s RTP %1$s (its shared pictures and music), which this phone does not have. Without it the game may miss pictures or music.\n\nTap \"Download RTP\" to have the app get it from RPG Maker\'s official site. Once is enough for every game that uses this RTP.</string>
+    <string name="agvn_easyrpg_rtp_skip">Play without the RTP</string>
     <!-- Key settings of a device that left before its screen opened (ExternalControllerBindingsActivity) -->
     <string name="agvn_controller_gone">This device just disconnected. Turn it on or plug it back in, then open this again.</string>
     <!-- On-screen key sets of every game: load, save and edit key sets (agvn/AgvnKeySetDialog) -->
@@ -449,7 +504,7 @@
     <string name="agvn_camera_on_drag">Turn the camera when dragged</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
     <string name="agvn_profile_save_action">Save game profile (agvn-profile.json)</string>
-    <string name="agvn_profile_saved">Saved the game\'s settings to %1$s. Copy the game folder to another phone and the game takes these settings.</string>
+    <string name="agvn_profile_saved">Saved the game\'s settings to %1$s. Add the game again on this phone and it keeps all the settings you made. Copy the game folder to another phone and the game takes the settings that suit any phone (DXVK, Windows libraries, sound, emulator, variables, launch arguments).</string>
     <string name="agvn_profile_save_failed">Could not write agvn-profile.json into the game folder.</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->
     <string name="agvn_runner_action">Run mode</string>
@@ -488,11 +543,14 @@
     <string name="agvn_unpack_err_write">Could not write to Internal storage/AGVN (%1$s). Check storage access and free space, then try again.</string>
     <string name="agvn_unpack_err_damaged_file">The archive is damaged at file \"%1$s\", usually because the download was incomplete. The password is not wrong. Download the archive again, then try again.</string>
     <string name="agvn_unpack_err_damaged">The archive is damaged or the download did not finish. Download it again, then try again.</string>
+    <string name="agvn_redownload">Delete the old archive and download it again with Cốc Cốc or ADM. While downloading, don\'t switch between tabs or other apps, and keep the screen on so the download isn\'t cut off.</string>
     <string name="agvn_unpack_done">Extracted to %1$s</string>
     <string name="agvn_unpack_done_many">Extracted to %1$s. Tap the game in the list to add it.</string>
     <string name="agvn_unpack_no_game_title">No game found in the archive</string>
     <string name="agvn_unpack_no_game">Extracted to %1$s, but the app found no game in it. If this is a patch or an add-on, copy it into the game\'s folder.</string>
     <string name="agvn_unpack_offer">This folder has no extracted game yet, but it has archives: %1$s.\n\nExtract to Internal storage/AGVN and add the game?</string>
+    <string name="agvn_new_archive_title">New archive in Download</string>
+    <string name="agvn_new_archive_message">%1$s (%2$s) has just arrived in the Download folder.\n\nExtract to Internal storage/AGVN and add the game?\n\nIf you skip, you can still extract it later from \"Add game\" → \"Add from an archive\".</string>
     <string name="agvn_unpack_delete_title">Delete the archive to free space?</string>
     <string name="agvn_unpack_delete_message">The game is extracted to %1$s. The archive \"%2$s\" is no longer needed; deleting it frees %3$s.</string>
     <string name="agvn_unpack_delete_message_set">The game is extracted to %1$s. The archive set \"%2$s\" (%3$d parts) is no longer needed; deleting it frees %4$s.</string>

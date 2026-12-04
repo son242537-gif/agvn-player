@@ -212,6 +212,17 @@ class EngineDetectionTest(unittest.TestCase):
             f.write(b"MZ... the engine ..." + pck + struct.pack("<Q", 1 << 40) + b"GDPC")
         self.assertEqual("UNKNOWN", detect_engine(root))
 
+    def test_magine_by_its_packs(self):
+        # Idol Ikusei Simulator (22/11/2026): content/catalog.json and content/*.pak that start with GEPK0001
+        root = self.game("magine", "HuntingWoman3Gamma.exe", "content/catalog.json")
+        with open(os.path.join(root, "content", "base.pak"), "wb") as f:
+            f.write(b"GEPK0001 rest")
+        self.assertEqual("MAGINE", detect_engine(root))
+        self.assertEqual("HuntingWoman3Gamma.exe", resolve_exe(root, "MAGINE"))
+        with open(os.path.join(root, "content", "base.pak"), "wb") as f:
+            f.write(b"PK\x03\x04 zip")
+        self.assertEqual("UNKNOWN", detect_engine(root))
+
     def test_rpgmaker_families(self):
         mv = self.check("RPGMAKER_MV", "mv", "Game.exe", "notification_helper.exe", "nw.dll", "www/js/rpg_core.js")
         self.assertEqual("Game.exe", resolve_exe(mv, "RPGMAKER_MV"))
@@ -387,6 +398,11 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(["MyGame/Binaries/Win64/MyGame-Win64-Shipping.exe"], entry["match"])
         self.assertEqual(1, kho.add(self.catalog, entry))
         self.assertEqual(1, kho.add(self.catalog, entry))
+        # each change raises the list's version: a phone takes the list on Releases only when it is the newer one
+        with open(self.catalog, encoding="utf-8") as f:
+            catalog = json.load(f)
+        self.assertEqual(2, catalog["catalogVersion"])
+        self.assertEqual(["schemaVersion", "catalogVersion", "entries"], list(catalog))
 
     def test_generic_exe_needs_a_second_file(self):
         kho = load_script("them-vao-kho-cau-hinh.py")
@@ -399,6 +415,7 @@ class CatalogTest(unittest.TestCase):
         with open(kho.CATALOG, encoding="utf-8") as f:
             catalog = json.load(f)
         self.assertEqual(1, catalog["schemaVersion"])
+        self.assertGreaterEqual(catalog["catalogVersion"], 1)
         for e in catalog["entries"]:
             self.assertTrue(kho.is_specific(e["match"]), e["id"])
             self.assertEqual(1, e["profile"]["schemaVersion"], e["id"])
