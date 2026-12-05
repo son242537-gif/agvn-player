@@ -69,6 +69,8 @@
  *     file in save/. fs takes any of them as a path of the game folder, as before.
  * 22. An error the engine prints after the game has started (SceneManager.onError: an error outside a scene's
  *     update, a failed promise in MZ) is kept for "Tự sửa lỗi" (5), as the ones it catches in a scene are.
+ * 23. A video that WebGL refuses as another site's (WebView's reading of a video the app serves) is read again by
+ *     XHR and played from a blob: URL, so a game that draws a video as a texture shows it instead of stopping.
  */
 (function () {
     'use strict';
@@ -1013,13 +1015,72 @@
         proto.texImage2D = function () {
             var a = Array.prototype.slice.call(arguments);
             if (a.length === 6) a[5] = fitted(this, a[5]);
-            return image.apply(this, a);
+            return upload(this, image, a, 5);
         };
         if (typeof sub === 'function') proto.texSubImage2D = function () {
             var a = Array.prototype.slice.call(arguments);
             if (a.length === 7 && a[2] === 0 && a[3] === 0) a[6] = fitted(this, a[6]);
-            return sub.apply(this, a);
+            return upload(this, sub, a, 6);
         };
+    }
+
+    // --- 23: a video drawn into WebGL (PIXI.Texture.fromVideo, MZ's VideoTexture, three.js) stopped the game with
+    // "SecurityError: ... texImage2D ... The video element contains cross-origin data": WebView takes a video the app
+    // serves (shouldInterceptRequest) for another origin's, though it is the page's own, also with crossorigin set
+    // (RPG Maker MV 1.6.1 with PKD_VPlayer, WebView 158, 05/12/2026: sound and a black screen, then the error). A
+    // file read by XHR is the page's own, so when an upload is refused the video is read again that way and played
+    // from a blob: URL, at the same place; nothing of it is drawn meanwhile. A video of another site stays refused.
+    var clearPixel = null;
+    function upload(gl, fn, a, at) {
+        var v = a.length === at + 1 ? a[at] : null;
+        if (!v || typeof v !== 'object' || v.videoWidth === undefined || typeof v.play !== 'function') return fn.apply(gl, a);
+        if (v.__agvnBlob === 1) return blank(gl, fn, a, at); // being read again
+        try {
+            return fn.apply(gl, a);
+        } catch (e) {
+            if (!e || e.name !== 'SecurityError' || v.__agvnBlob || !ownVideo(v)) throw e;
+            viaBlob(v);
+            return blank(gl, fn, a, at);
+        }
+    }
+    function blank(gl, fn, a, at) { // a new texture gets one clear pixel, so nothing black is drawn; a part is left
+        if (at !== 5 || typeof document.createElement !== 'function') return;
+        if (!clearPixel) { clearPixel = document.createElement('canvas'); clearPixel.width = clearPixel.height = 1; }
+        a[5] = clearPixel;
+        try { fn.apply(gl, a); } catch (e) { /* the video's own upload follows */ }
+    }
+    function ownVideo(v) {
+        var url = String(v.currentSrc || v.src || '');
+        return url.indexOf(location.origin + '/') === 0;
+    }
+    function viaBlob(v) {
+        var url = String(v.currentSrc || v.src), name = url.split('/').pop();
+        var at = v.currentTime || 0, playing = !v.paused && !v.ended, xhr = new XMLHttpRequest();
+        v.__agvnBlob = 1;
+        console.warn('AGVN: video ' + name + ' refused by WebGL as another site\'s, read again as the page\'s own');
+        function failed() { v.__agvnBlob = 2; console.error('AGVN: video ' + name + ' could not be read again'); }
+        xhr.open('GET', url);
+        xhr.responseType = 'blob';
+        xhr.onerror = failed;
+        xhr.onload = function () {
+            if (xhr.status >= 400 || !xhr.response) return failed();
+            var blobUrl = URL.createObjectURL(xhr.response);
+            function ready() {
+                v.removeEventListener('loadeddata', ready);
+                v.__agvnBlob = 3;
+                try { if (at > 0) v.currentTime = at; } catch (e) { /* from its start */ }
+                if (playing) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+                v.addEventListener('emptied', function gone() { // another file, or let go: the copy is freed
+                    v.removeEventListener('emptied', gone);
+                    v.__agvnBlob = 0;
+                    URL.revokeObjectURL(blobUrl);
+                });
+            }
+            v.addEventListener('loadeddata', ready);
+            v.src = blobUrl;
+            if (typeof v.load === 'function') v.load();
+        };
+        xhr.send();
     }
     fitTextures(window.WebGLRenderingContext && window.WebGLRenderingContext.prototype);
     fitTextures(window.WebGL2RenderingContext && window.WebGL2RenderingContext.prototype);

@@ -483,6 +483,12 @@ class HtmlCompatTest(unittest.TestCase):
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
 
     @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_video_webgl_refuses_is_read_again_as_the_pages_own(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_video_blob_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
     def test_a_page_field_that_takes_the_focus_brings_the_keyboard_up(self):
         sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_keyboard_sim.js")
         out = subprocess.run(["node", sim], capture_output=True, text=True)

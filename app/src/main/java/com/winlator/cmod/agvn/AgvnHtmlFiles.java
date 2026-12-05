@@ -88,6 +88,8 @@ public final class AgvnHtmlFiles {
             if (missing != null) missing.accept(decode(urlPath) + " (" + why + ")");
             return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", CORS, empty());
         }
+        byte[] clear = file == null ? AgvnHtmlStandIn.decryptedFor(root, urlPath) : null; // its encrypted file, made plain
+        if (clear != null) return new WebResourceResponse(mimeType(urlPath), null, 200, "OK", CORS, new ByteArrayInputStream(clear));
         if (file == null) {
             String why = AgvnHtmlStandIn.why(root, urlPath, null);
             Log.w("AGVN", "HTML game file missing: " + urlPath + " (" + why + ")");

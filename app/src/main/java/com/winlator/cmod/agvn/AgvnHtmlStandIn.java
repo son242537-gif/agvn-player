@@ -89,6 +89,33 @@ final class AgvnHtmlStandIn {
     }
 
     /**
+     * The plain bytes of the game's encrypted file for plain {@code urlPath} that the game does not have: X.png asked
+     * for where only X.rpgmvp (MZ: X.png_) is; null without such a file or a key. A plugin that loads a picture as its
+     * own file runs, before System.json is read, asks for the plain name; on a PC the load fails and MV asks again,
+     * by then for the encrypted one. Here it got an empty picture with 200, never asked again, and the player was told
+     * the game lacks img/system/IconSet.png (RPG Maker MV 1.6.1, POCO, 05/12/2026). Sounds the same way.
+     */
+    static byte[] decryptedFor(File root, String urlPath) {
+        if (urlPath == null) return null;
+        String lower = urlPath.toLowerCase(Locale.ROOT);
+        for (String[] pair : PLAIN) {
+            if (!lower.endsWith(pair[1])) continue;
+            File packed = AgvnHtmlFiles.fileFor(root, urlPath.substring(0, urlPath.length() - pair[1].length()) + pair[0]);
+            byte[] key = packed != null && packed.length() >= SHORTEST ? key(root) : null;
+            if (key == null) continue;
+            try {
+                byte[] all = Files.readAllBytes(packed.toPath());
+                byte[] out = java.util.Arrays.copyOfRange(all, HEADER.length, all.length);
+                for (int i = 0; i < key.length && i < out.length; i++) out[i] ^= key[i];
+                return out;
+            } catch (IOException e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    /**
      * Why {@code urlPath} was not served as a picture, for "Gửi nhật ký": "short: 0 bytes" for a {@code file} too short,
      * else where the search under {@code root} stopped, upper/lower case ignored: "not-found in img/system", or
      * "no-access to img/system" when that folder cannot be listed (no storage permission). A tester's ButtonSet was

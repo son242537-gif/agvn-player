@@ -5285,3 +5285,29 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   3. Vùng xoay camera: kéo xoay được, nhấc ra đặt lại xoay tiếp.
   4. Game có giữ chuột (FPS Unity): bật lựa chọn không làm đổi cách xoay.
   5. `su-kien.txt` có dòng "Kéo để xoay: giữ BUTTON_… và gửi độ dịch chuyển của ngón tay".
+
+## "Chạy nhẹ": video trong WebGL bị coi là khác nguồn (màn đen, SecurityError); ảnh mã hoá bị xin bằng tên thường (bản 0.1.120)
+
+- **Báo cáo (POCO, WebView 158, 05/12/2026, app 0.1.102; RPG Maker MV 1.6.1 với PKD_VPlayer):** bấm Chơi mới có tiếng,
+  màn đen; ~30 giây sau app hiện `SecurityError: Failed to execute 'texImage2D' … The video element contains
+  cross-origin data`. Người báo đã đo: gắn `crossorigin` không đỡ; đọc tệp bằng XHR rồi phát từ `blob:` thì hết.
+  Lỗi phụ: hộp "Game thiếu ảnh giao diện — img/system/IconSet.png" dù game có `IconSet.rpgmvp`.
+- **Video:** `html-compat.js` mục 23. Lớp bọc `texImage2D`/`texSubImage2D` (đã có từ mục 12) bắt `SecurityError` khi
+  nguồn là thẻ video **của chính game** (cùng origin với trang): đọc lại tệp bằng XHR (`responseType = blob`), gán
+  `blob:` URL cho thẻ đó, giữ `currentTime` và trạng thái đang phát, thu hồi URL khi thẻ nhận tệp khác (`emptied`).
+  Trong lúc chờ, texture mới nhận một điểm ảnh trong suốt và không lỗi nào tới game. Đọc lại hỏng, hoặc video của
+  trang khác: lỗi của WebGL đi tiếp như cũ. Chỉ chạy **sau khi** WebGL đã từ chối, nên game đang phát video bình
+  thường không đổi gì.
+  - **Chưa rõ:** báo cáo đo trên 0.1.102, bản còn tự trả lời Range bằng 206 (lỗi đã gỡ ở 0.1.104). Có thể chính các
+    câu trả lời 206 đó làm WebView coi video là khác nguồn, và từ 0.1.104 lỗi này không còn; chưa ai đo. Cách sửa này
+    đúng trong cả hai trường hợp. Cả video được giữ trong bộ nhớ của trang khi đi đường blob.
+- **Ảnh mã hoá:** plugin gọi `ImageManager.loadSystem('IconSet')` ngay khi tệp plugin chạy, lúc `System.json` chưa
+  nạp, nên MV xin `IconSet.png`. Trên PC lần tải đó hỏng và MV xin lại (lúc này đã biết game mã hoá). App trả ảnh
+  rỗng với mã 200 nên MV không xin lại, và app báo thiếu ảnh. Sửa: `AgvnHtmlStandIn.decryptedFor`: xin `X.png`
+  (`.ogg`, `.m4a`) không có mà game có `X.rpgmvp` / `X.png_` (và các đuôi âm thanh tương ứng) cùng khoá trong
+  `System.json` thì app giải mã và trả tệp đó; không báo thiếu.
+- **Test:** `tools/agvn/tests/html_video_blob_sim.js` (trong `test_toolkit.py`),
+  `AgvnHtmlStandInTest.aPlainNameAskedForFindsTheEncryptedFile`. Không có test nào chạy WebView thật.
+- **Thử máy:** gỡ `AGVN_DienThoaiVideo.js` và `img/system/IconSet.png` khỏi bản điện thoại của game trong báo cáo →
+  Chơi mới → có hình, không bảng Error, không hộp thiếu ảnh; chơi tới đoạn `boso_2.webm` phủ màn vẫn có hình. Nhật ký
+  có dòng "AGVN: video … refused by WebGL …" nếu WebView còn từ chối (không có dòng này nghĩa là 0.1.104 đã hết lỗi).

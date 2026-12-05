@@ -138,4 +138,24 @@ public class AgvnHtmlStandInTest {
         file(root, "audio/se/Cursor1.ogg", 100);
         assertNotNull(AgvnHtmlStandIn.plainFor(root, "/audio/se/Cursor1.rpgmvo", broken));
     }
+
+    @Test
+    public void aPlainNameAskedForFindsTheEncryptedFile() throws IOException {
+        File root = game("{\"hasEncryptedImages\":true,\"encryptionKey\":\"" + KEY + "\"}");
+        assertTrue(new File(root, "img/system").mkdirs());
+        byte[] png = new byte[100];
+        for (int i = 0; i < png.length; i++) png[i] = (byte) (i * 7);
+        byte[] key = AgvnHtmlStandIn.key(root);
+        Files.write(new File(root, "img/system/IconSet.rpgmvp").toPath(), AgvnHtmlStandIn.encrypt(png, key));
+        assertArrayEquals("as MV decrypts it", png, AgvnHtmlStandIn.decryptedFor(root, "/img/system/IconSet.png"));
+        Files.write(new File(root, "img/system/Window.png_").toPath(), AgvnHtmlStandIn.encrypt(png, key)); // MZ
+        assertArrayEquals(png, AgvnHtmlStandIn.decryptedFor(root, "/img/system/Window.png"));
+        assertNull("no encrypted file either", AgvnHtmlStandIn.decryptedFor(root, "/img/system/Gone.png"));
+        assertNull(AgvnHtmlStandIn.decryptedFor(root, "/data/Map001.json"));
+        assertNull(AgvnHtmlStandIn.decryptedFor(root, null));
+        File plainGame = game("{}"); // no key: nothing to decrypt with
+        assertTrue(new File(plainGame, "img/system").mkdirs());
+        Files.write(new File(plainGame, "img/system/IconSet.rpgmvp").toPath(), new byte[64]);
+        assertNull(AgvnHtmlStandIn.decryptedFor(plainGame, "/img/system/IconSet.png"));
+    }
 }

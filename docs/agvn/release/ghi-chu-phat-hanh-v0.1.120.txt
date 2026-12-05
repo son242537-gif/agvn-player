@@ -2,4 +2,8 @@ AGVN Player v0.1.120 - agvn.io
 
 Mới:
 - Game 3D xoay camera bằng cách giữ chuột rồi kéo (camera quay quanh nhân vật): trong game mở thanh bên → "Camera 3D" → "Kéo ngón tay để xoay", chọn nút chuột mà game dùng (trái, phải hoặc giữa). Sau đó kéo ngón tay là xoay, nhấc lên rồi kéo tiếp thì camera xoay tiếp từ chỗ đang đứng, xoay đủ một vòng được. Chạm nhẹ vẫn là bấm. Vùng xoay camera cũng theo lựa chọn này. Mặc định tắt: game khác không đổi gì.
+
+Sửa lỗi:
+- "Chạy nhẹ" game dạng trang web (RPG Maker MV/MZ…): game dùng video làm hình động (plugin phát video trên màn chơi) bị đen màn rồi báo "SecurityError … texImage2D … cross-origin". App giờ tự đọc lại video theo cách khác và game hiện hình.
+- "Chạy nhẹ" RPG Maker MV/MZ có ảnh mã hoá: không còn báo nhầm "Game thiếu ảnh giao diện" khi plugin xin ảnh bằng tên thường (ví dụ img/system/IconSet.png); app tự lấy ảnh đã mã hoá của game.
 Góp ý và báo lỗi: gửi nhật ký qua agvn.io.
