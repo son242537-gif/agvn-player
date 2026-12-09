@@ -135,6 +135,8 @@ final class AgvnFixes {
                 return !light && !dir.isEmpty() && AgvnEasyRpgGame.canRun(new File(dir))
                         ? new Fix(id, a.getString(R.string.agvn_fix_rgss_light), AgvnHtmlGame.RUNNER_EASYRPG) : null;
             }
+            case AgvnRenpyVolume.FIX: // a Ren'Py 8 game in "Chạy nhẹ" silent from the sound levels it keeps
+                return AgvnRenpyVolume.fix(a, s);
             case AgvnRenpyWine.LIGHT: // a Ren'Py 6 or 7 game tried on "Chạy nhẹ" (AgvnRenpyPy2)
             case AgvnRenpyWine.ANGLE: // Ren'Py through ANGLE for a black game
                 return AgvnRenpyWine.fix(a, s, id);

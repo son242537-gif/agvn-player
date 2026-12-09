@@ -5344,3 +5344,29 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   3. `su-kien.txt` có dòng Electra; `Engine.ini` trong
      `drive_c/users/xuser/AppData/Local/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/` có hai cvar.
   4. Một game Unreal khác không dùng Electra (phim WMF hoặc không phim): không có dòng Electra, không đổi gì.
+
+## Ren'Py "Chạy nhẹ": mất hết tiếng sau khi kéo thanh âm lượng, "Tự sửa lỗi" không có cách nào (bản 0.1.122)
+
+- **Báo cáo (khách, nubia NX769J / Adreno 750, Android 16, app 0.1.121; Champion Of Realms, Ren'Py 8.5.3 "Chạy nhẹ",
+  09/12/2026):** tiếng bình thường; thấy nhạc nhỏ, kéo thanh âm lượng nhạc trong game thì mất hết tiếng, ở mọi lần mở
+  sau. "Tự sửa lỗi" → "Không có tiếng…" chỉ có cách của Wine; nó thử "Chạy bằng Windows", mà bản Windows của game đứng
+  hình (froze-waiting), rồi báo "đã thử hết cách".
+- **Nhật ký không đủ để biết chắc nguyên nhân:** `log.txt` của Ren'Py không có dòng nào về âm thanh, Wine không liên
+  quan (game chạy Chạy nhẹ). Ren'Py giữ mức âm lượng của từng kênh (`_preferences.volumes`, `.mute`) trong dữ liệu
+  persistent của game, nên một kênh về 0 hay bị tắt tiếng thì mọi lần mở sau đều im; nếu kênh "main" (tổng) bị chạm
+  tới thì mất cả nhạc lẫn tiếng. Đây là giả thuyết hợp với triệu chứng nhất, **chưa xác nhận** vì chưa có game.
+- **Sửa:**
+  - `app/src/main/renpy/agvn_volume.py` (gắn vào `renpy.persistent` lúc Ren'Py nạp, qua `main.py`): mỗi lần mở ghi
+    "AGVN: sound levels kept by the game: main=… music=… (muted: …)" vào `log.txt`, để lần sau nhật ký nói rõ.
+  - Với `AGVN_RENPY_RESET_VOLUME=1`: mọi kênh về 1.0, bỏ mọi tắt tiếng; Ren'Py lưu lại như thường.
+  - `AgvnRenpyVolume`: cách sửa "Đặt lại âm lượng của game" (`renpy-volume`), đứng đầu "Không có tiếng…", chỉ cho game
+    Ren'Py 8 đặt "Chạy nhẹ". Chạy một lần ở lần mở sau rồi tự tắt (`agvnRenpyVolumeReset` trên mục game → intent →
+    biến môi trường). Save, gallery và các dữ liệu persistent khác giữ nguyên.
+  - Game Ren'Py 6/7 trên runner Ren'Py 7.8.7 chưa có (runner Python 2.7 riêng).
+- **Test:** `tools/agvn/tests/test_renpy_volume.py`; thử với Ren'Py 8.5.3 SDK trên PC: game có `main=0` và `sfx` tắt
+  tiếng → lần mở có biến → mọi kênh 1.0, không tắt tiếng; lần mở sau vẫn giữ. `AgvnDoctorTest`, `AgvnWine11Test`.
+- **Thử máy:**
+  1. Game Ren'Py Chạy nhẹ, kéo thanh nhạc về 0, thoát. "Tự sửa lỗi" → "Không có tiếng…": dòng đầu là "Đặt lại âm
+     lượng của game". Chọn, mở lại: có nhạc; thanh trong game ở mức cao nhất.
+  2. `log.txt` của game (AGVN-Player/renpy/…) có dòng "AGVN: sound levels kept by the game".
+  3. Game của khách: nếu đặt lại mà vẫn im, gửi `log.txt`: dòng mức âm lượng cho biết có phải do mức đã lưu không.

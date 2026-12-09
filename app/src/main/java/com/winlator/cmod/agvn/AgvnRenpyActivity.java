@@ -130,6 +130,8 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         if (py2) env.put("AGVN_RENPY_PY2_SAVES", String.valueOf(copied));
         for (Map.Entry<String, String> e : env.entrySet()) nativeSetEnv(e.getKey(), e.getValue());
         // "Toàn màn hình cho mọi game" (AgvnFullscreen): main.py stretches the game over the whole screen
+        // "Đặt lại âm lượng của game" (AgvnRenpyVolume): main.py puts every sound level back to full, this start
+        nativeSetEnv(AgvnRenpyVolume.ENV, getIntent().getBooleanExtra(AgvnRenpyVolume.INTENT, false) ? "1" : "0");
         nativeSetEnv("AGVN_RENPY_STRETCH", getIntent().getBooleanExtra(AgvnFullscreen.INTENT, false) ? "1" : "0");
         nativeSetEnv("AGVN_RENPY_LIVE2D_MISSING", screenText(R.string.agvn_ui_agvn2_renpy_live2d_missing)); // main.py
         Log.i(TAG, "Ren'Py game " + gameDir + ", logs in " + publicDir);

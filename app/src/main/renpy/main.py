@@ -217,6 +217,12 @@ if os.environ.get("AGVN_RENPY_PY2") == "1":
     except Exception as e:
         print("AGVN: Python 2 support:", e)
 
+try:  # the game's sound levels in log.txt, and put back to full when "Tự sửa lỗi" asks (agvn_volume.py)
+    import agvn_volume
+    ModuleHooks.HOOKS["renpy.persistent"] = agvn_volume.install
+except Exception as e:
+    print("AGVN: sound levels:", e)
+
 try:  # scripts compiled by an older Ren'Py are used as they are, not compiled again (agvn_rpyc.py)
     import agvn_rpyc
     agvn_rpyc.hook(ModuleHooks.HOOKS)

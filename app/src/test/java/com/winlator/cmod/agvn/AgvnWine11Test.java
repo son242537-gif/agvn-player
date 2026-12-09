@@ -81,7 +81,8 @@ public class AgvnWine11Test {
         }
         assertEquals(5, withNew);
         assertEquals(6, withEleven);
-        assertEquals(Arrays.asList("audio-other", "wine-11"), catalog.byId(AgvnWine11Fix.SOUND).fixes.subList(0, 2));
+        // Ren'Py's own sound levels first: for a "Chạy nhẹ" game, which Wine's ways do not reach (AgvnRenpyVolume)
+        assertEquals(Arrays.asList("renpy-volume", "audio-other", "wine-11"), catalog.byId(AgvnWine11Fix.SOUND).fixes.subList(0, 3));
     }
 
     /** The code that asked "is this game on Proton 9?" by "not on Proton 10" now asks for neither newer Wine. */

@@ -589,4 +589,5 @@
     <string name="agvn_camera_drag_left">拖动时按住左键</string>
     <string name="agvn_camera_drag_right">拖动时按住右键</string>
     <string name="agvn_camera_drag_middle">拖动时按住中键</string>
+    <string name="agvn_fix_renpy_volume">重置游戏音量（所有滑块调到最大，取消静音）</string>
 </resources>

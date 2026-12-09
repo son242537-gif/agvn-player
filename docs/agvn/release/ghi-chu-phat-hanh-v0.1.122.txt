@@ -1,0 +1,5 @@
+AGVN Player v0.1.122 - agvn.io
+
+Sửa lỗi:
+- Game Ren'Py chạy bằng "Chạy nhẹ" mất hết tiếng sau khi chỉnh thanh âm lượng trong game: vào Thư viện → giữ vào game → "Tự sửa lỗi" → "Không có tiếng, tiếng rè hoặc lắp" → "Đặt lại âm lượng của game". Lần mở sau mọi thanh âm lượng về mức cao nhất và không còn bị tắt tiếng; save và tiến độ trong game giữ nguyên.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

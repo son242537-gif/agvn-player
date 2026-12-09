@@ -137,6 +137,9 @@ final class AgvnFixApply {
             case AgvnDllProxy.FIX:
                 s.putExtra("envVars", AgvnDllProxy.apply(s.getExtra("envVars"), fix.to));
                 break;
+            case AgvnRenpyVolume.FIX:
+                AgvnRenpyVolume.apply(s);
+                break;
             default: // one "Tự sửa lỗi" tries for what the player reports, or a Godot game's "Chạy nhẹ"
                 if (!AgvnRepairFixes.apply(s, fix) && !AgvnGodotGame.applyLight(s, fix) && !AgvnRenpyWine.apply(s, fix))
                     return false;

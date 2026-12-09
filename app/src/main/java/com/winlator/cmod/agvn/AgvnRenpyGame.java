@@ -155,6 +155,7 @@ public final class AgvnRenpyGame {
         Intent intent = new Intent(activity, seven ? AgvnRenpy7Activity.class : AgvnRenpyActivity.class);
         if (from.getExtras() != null) intent.putExtras(from.getExtras());
         intent.putExtra(AgvnRenpyActivity.EXTRA_GAME_DIR, gameDir.getPath());
+        if (!seven) AgvnRenpyVolume.take(activity, from, extras, intent); // "Đặt lại âm lượng của game", once
         activity.startActivity(intent);
         return true;
     }

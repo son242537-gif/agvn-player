@@ -589,4 +589,5 @@
     <string name="agvn_camera_drag_left">Tahan tombol kiri saat menyeret</string>
     <string name="agvn_camera_drag_right">Tahan tombol kanan saat menyeret</string>
     <string name="agvn_camera_drag_middle">Tahan tombol tengah saat menyeret</string>
+    <string name="agvn_fix_renpy_volume">Atur ulang volume game (semua slider penuh, tidak ada yang dibisukan)</string>
 </resources>

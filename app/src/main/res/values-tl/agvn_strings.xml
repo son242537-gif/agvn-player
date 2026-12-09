@@ -576,4 +576,5 @@
     <string name="agvn_camera_drag_left">Pindutin ang kaliwang button habang nagda-drag</string>
     <string name="agvn_camera_drag_right">Pindutin ang kanang button habang nagda-drag</string>
     <string name="agvn_camera_drag_middle">Pindutin ang gitnang button habang nagda-drag</string>
+    <string name="agvn_fix_renpy_volume">I-reset ang lakas ng tunog ng game (lahat ng slider sa pinakamataas, walang naka-mute)</string>
 </resources>
