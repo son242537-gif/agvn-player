@@ -55,6 +55,7 @@ public final class AgvnFastDir {
      */
     public static void apply(EnvVars env, String wineprefix, Iterable<String[]> drives, File tmpDir) {
         note = null;
+        AgvnFileLoad.start(null);
         if (env.has(ENV)) return; // the player's own choice
         String prefixes = prefixes(wineprefix, drives);
         if (prefixes.isEmpty()) return;
@@ -62,13 +63,14 @@ public final class AgvnFastDir {
         try {
             tmpDir.mkdirs();
             try (FileOutputStream out = new FileOutputStream(gen)) {
-                out.write(new byte[8]);
+                out.write(new byte[16]); // what changed in the folders, and the files opened there (AgvnFileLoad)
             }
         } catch (IOException | RuntimeException e) {
             return; // without the shared counter the library stays off
         }
         env.put(ENV, prefixes);
         env.put(GEN, gen.getPath());
+        AgvnFileLoad.start(gen);
         note = "Tra tệp nhanh trên bộ nhớ máy (libagvnfastdir.so): tìm tệp không có trong thư mục game được trả lời từ"
                 + " danh sách thư mục đọc mỗi giây, thay cho mỗi lần một lượt đọc đĩa";
     }

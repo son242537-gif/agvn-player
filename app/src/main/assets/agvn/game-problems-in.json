@@ -100,6 +100,10 @@
       "title": "Game membeku tepat setelah mengganti mode gambar",
       "cause": "Game baru saja mengganti resolusi atau mengaktifkan vsync (DXVK membangun ulang swapchain, biasanya saat masuk menu), lalu tidak menggambar frame lagi dan diam: game menunggu layar memberi tahu bahwa frame sebelumnya sudah tampil, tetapi pemberitahuan itu tidak pernah datang. Dengan Present Wait dimatikan, game tidak menunggu pemberitahuan ini lagi. Jika belum berhasil, \"Sinkron frame\" membuat game menunggu tiap frame dengan cara lain."
     },
+    "froze-loading": {
+      "title": "Game tidak macet: sedang memuat data dengan sangat lambat",
+      "cause": "Game belum menampilkan apa pun tetapi masih membuka file datanya satu per satu (game Wolf RPG dan RPG Maker dengan ribuan file lepas). Setiap file yang dibuka di penyimpanan bersama Android jauh lebih lambat daripada di PC, jadi game bisa butuh 1-3 menit sebelum tampil. Buka lagi dan tunggu lebih lama; jika setelah 5 menit masih hitam, kirim log ke AGVN."
+    },
     "froze-probing": {
       "title": "Game mencari file yang tidak ada puluhan ribu kali",
       "cause": "Game macet karena berulang kali mencari file yang tidak ada di foldernya, puluhan ribu kali (umum di game Unity: Mono mencari DLL yang hanya ada di Unity Editor). Di PC setiap pencarian hampir tidak memakan waktu; di penyimpanan Android setiap pencarian jauh lebih lambat, sehingga game bisa diam beberapa menit sebelum berjalan lagi. Aplikasi sudah menjawab pencarian ini secepat mungkin. Coba tunggu beberapa menit lagi; jika game masih diam, kirim log agar AGVN bisa memeriksa lebih lanjut. Ini bukan kesalahan game atau ponsel, dan perbaikan emulator CPU tidak membantu."

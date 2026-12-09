@@ -68,6 +68,9 @@ final class AgvnEvidence {
     boolean ramSaved;
     /** Seconds from the game's last frame to its end (-1: none), and the player's presses in them. */
     long frozenS = -1;
+    /** Files the game opened in its last {@link #LOADING_FILES_MS} ({@link AgvnFileLoad}); -1 when not known. */
+    long filesOpened = -1;
+    static final long LOADING_FILES_MS = 15_000;
     /** Seconds from the game's first frame to its last (-1: none). */
     long shownS = -1;
     /** Seconds from the start of its last stretch of frames after a long gap to its end (-1: none), presses in it. */
@@ -114,6 +117,7 @@ final class AgvnEvidence {
             case "frozen": return frozen;
             case "froze": return frozeAtEnd() || loadingOnly();
             case "at-rest": return frozenCpu >= 0 && frozenCpu < AgvnFrozenRest.REST; // frozen, its threads waiting
+            case "loading-files": return AgvnFileLoad.loading(filesOpened, LOADING_FILES_MS); // black, still opening files
             case "chromium": return chromium;
             case "helper-exe": return helperExe;
             case "media-new": return newMediaSource;

@@ -48,4 +48,14 @@ make_game; after=$(calls env LD_PRELOAD="$work/libagvnfastdir.so" AGVN_FASTDIR_A
 echo "Mono's 8 paths x 2000: $before calls to the folder without the library, $after with it"
 [ "$after" -lt $((before / 10)) ] || { echo "FAIL: not ten times fewer calls to the folder"; exit 1; }
 LD_PRELOAD="$work/libagvnfastdir.so" ls / > /dev/null || { echo "FAIL: a program without the settings broke"; exit 1; }
+
+# Files opened under the game's folders, counted in the shared file's second slot (AgvnFastDir.opens), and none in
+# an 8-byte file made by an older app
+make_game; head -c 16 /dev/zero > "$work/t/gen"
+with sh -c 'for i in 1 2 3; do cat "$0/t/storage/Download/G/Managed/Assembly$i.dll" /etc/hostname > /dev/null; done' "$work"
+opened=$(od -An -t u8 -j 8 -N 8 "$work/t/gen" | tr -d ' ')
+[ "$opened" = 3 ] || { echo "FAIL: $opened files counted as opened, 3 wanted"; exit 1; }
+make_game; with cat "$work/t/storage/Download/G/Managed/Assembly1.dll" > /dev/null
+[ "$(stat -c %s "$work/t/gen")" = 8 ] || { echo "FAIL: the 8-byte counter file grew"; exit 1; }
+echo "files opened: counted"
 echo "all passed"

@@ -40,7 +40,7 @@ public class AgvnFastDirTest {
         AgvnFastDir.apply(env, PREFIX, DRIVES, tmp.getRoot());
         assertTrue(env.get(AgvnFastDir.ENV).startsWith(PREFIX + "/dosdevices/f:/|"));
         File gen = new File(env.get(AgvnFastDir.GEN));
-        assertEquals("eight zero bytes every process maps", 8, Files.readAllBytes(gen.toPath()).length);
+        assertEquals("zero bytes every process maps: changes, then files opened (AgvnFileLoad)", 16, Files.readAllBytes(gen.toPath()).length);
         assertTrue(AgvnFastDir.takeNote().startsWith("Tra tệp nhanh"));
         assertNull("once", AgvnFastDir.takeNote());
     }

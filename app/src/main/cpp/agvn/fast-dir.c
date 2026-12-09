@@ -73,6 +73,7 @@ static int known(int flags, const char *path) {
 
 static int opened(int fd, int flags, const char *path, int was) {
   if (fd >= 0 && (flags & O_CREAT) && !was) fd_changed(path);
+  if (fd >= 0 && !(flags & O_DIRECTORY)) fd_opened(path);
   return fd;
 }
 
@@ -93,7 +94,7 @@ EXPORT int open64(const char *path, int flags, ...) {
 EXPORT int __open_2(const char *path, int flags) {
   ready();
   int fd = fd_dup_dir(path, flags);
-  return fd != -2 ? fd : r___open_2(path, flags);
+  return fd != -2 ? fd : opened(r___open_2(path, flags), flags, path, 1);
 }
 
 static int at(const char *path, int flags, int was, int fd) {
@@ -117,7 +118,7 @@ EXPORT int openat64(int dirfd, const char *path, int flags, ...) {
 EXPORT int __openat_2(int dirfd, const char *path, int flags) {
   ready();
   int fd = !path || path[0] != '/' ? -2 : fd_dup_dir(path, flags);
-  return fd != -2 ? fd : r___openat_2(dirfd, path, flags);
+  return fd != -2 ? fd : at(path, flags, 1, r___openat_2(dirfd, path, flags));
 }
 
 EXPORT int creat(const char *path, mode_t mode) {

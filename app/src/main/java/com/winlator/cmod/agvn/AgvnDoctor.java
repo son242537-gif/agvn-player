@@ -96,7 +96,11 @@ public final class AgvnDoctor {
             AgvnGodotGame.version(ev, AgvnEngineLogs.exe(s), AgvnEngineLogs.gameDir(s));
             ev.godotSwitched = AgvnFixEdits.godotSwitched(ranWith.get("execArgs"));
             ev.frozenCpu = AgvnFrozenRest.cpu();
-            if (ev.frozeAtEnd()) AgvnSessionLog.event("Game đứng hình " + ev.frozenS + " giây trước khi tắt (người chơi "
+            ev.filesOpened = AgvnFileLoad.openedWithin(android.os.SystemClock.uptimeMillis(), AgvnEvidence.LOADING_FILES_MS);
+            if (ev.frozeAtEnd() && ev.holds("loading-files")) AgvnSessionLog.event("Game không vẽ khung nào " + ev.frozenS
+                    + " giây trước khi tắt nhưng vẫn đang mở tệp (" + ev.filesOpened + " tệp trong "
+                    + AgvnEvidence.LOADING_FILES_MS / 1000 + " giây cuối): đang nạp, chưa phải đứng hình");
+            else if (ev.frozeAtEnd()) AgvnSessionLog.event("Game đứng hình " + ev.frozenS + " giây trước khi tắt (người chơi "
                     + "bấm " + ev.frozenPresses + " lần mà hình không đổi): không tính là lần chạy tốt");
             if (ev.movieEnd()) AgvnSessionLog.event("Game tắt " + ev.movieEndMs / 1000.0
                     + " giây sau khi Wine bắt đầu mở phim: không tính là lần chạy tốt");

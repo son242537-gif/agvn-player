@@ -97,6 +97,7 @@ public final class AgvnSlowWatch {
             List<Sample> window;
             synchronized (this) {
                 samples.addLast(new Sample(fps, probe.gpuPercent(now), probe.busiestThread(now)));
+                AgvnFileLoad.sample(now); // files opened, for a game black at its end (AgvnDoctor)
                 while (samples.size() > WINDOW) samples.removeFirst();
                 window = new ArrayList<>(samples);
             }

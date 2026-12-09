@@ -5394,3 +5394,34 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   1. Cài đặt của game → Driver đồ họa: Turnip (bản trong app). Mở game.
   2. Có hộp "Driver đồ hoạ không cấp bộ nhớ…": Turnip cũng từ chối → gửi nhật ký.
   3. Không có hộp: xem phim OP có hình không; `wine-cuoi.txt` còn dòng "Failed to create shared resource" không.
+
+## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
+
+- **Báo cáo (POCO 2510DPC44G, Adreno 830, app 0.1.102; Huyết Long, Wolf RPG 3.585, 32-bit, 72.874 tệp rời,
+  09/12/2026):** mở game màn đen, FPS 0; ở giây 20 hiện hộp "Màn hình game vẫn đen"; chờ đủ lâu thì lên hình (bản gốc
+  120-180 s, bản đã bỏ dòng lặp ~95 s). Trên PC game đọc 1.145 tệp lúc khởi động, 1.118 là icon; danh sách icon có
+  2.073 dòng. Trên máy ước 60-80 ms mỗi lần mở tệp trong thư mục 1.133 tệp, ~35 ms trong thư mục 48 tệp; đọc thô bằng
+  adb 0,5-2 ms. Luồng `media.module` (dịch vụ lưu trữ của Android) bận; `GamePro.exe` 11-25% một nhân.
+  "Tự sửa lỗi" báo `froze-waiting` / `swapchain-frozen`.
+- **Phần chậm:** thời gian tăng theo số tệp trong thư mục nghĩa là mỗi lần mở có một lần đọc cả thư mục: Wine tìm tên
+  không phân biệt hoa thường, tên đúng không khớp thì đọc hết thư mục qua FUSE. **Báo cáo đo trên 0.1.102**, trước khi
+  có "Tra tệp nhanh" (`libagvnfastdir.so`, 0.1.114), thư viện trả lời đúng các lần tra tên này từ danh sách thư mục
+  giữ 1 giây. Có thể game đã nhanh hơn nhiều từ 0.1.114; chưa đo lại.
+- **Sửa (chẩn đoán nhầm):**
+  - `libagvnfastdir.so` đếm mỗi tệp game mở trong thư mục game (ô thứ hai của tệp đếm dùng chung; app tạo tệp 16
+    byte, bản thư viện mới gặp tệp 8 byte của app cũ thì không đếm). `scripts/agvn/fastdir/run-test.sh` kiểm việc đếm.
+  - `AgvnFileLoad` lấy mẫu số đó (vòng kiểm màn đen 2 s, vòng kiểm game chậm 5 s).
+  - Hộp "Màn hình game vẫn đen": game mở từ 5 tệp/giây trở lên trong 7 giây gần nhất là đang nạp, như khi RAM tăng
+    nhanh; hộp chờ tới khi game thôi nạp.
+  - Khi game kết thúc: không vẽ khung nào mà 15 giây cuối vẫn mở từ 5 tệp/giây → vấn đề mới `froze-loading` ("Game chưa
+    đứng hình: đang nạp dữ liệu rất chậm", chỉ có "Gửi nhật ký"), đứng trước `swapchain-frozen` và `froze-waiting`;
+    `su-kien.txt` ghi "… vẫn đang mở tệp (n tệp trong 15 giây cuối): đang nạp, chưa phải đứng hình". Lần chạy đó vẫn
+    không tính là lần chạy tốt.
+- **Chưa làm:** làm chính việc mở tệp nhanh hơn (bộ đệm cho cả tên có thật, hoặc chép dữ liệu game ra bộ nhớ riêng của
+  app không qua FUSE). Cần số đo trên bản mới trước.
+- **Test:** `AgvnFileLoadTest`, `AgvnFastDirTest`, `AgvnDoctorTest`, `AgvnLanguageTest`, `run-test.sh`.
+- **Thử máy:**
+  1. Huyết Long (bản gốc, không bỏ dòng lặp) trên 0.1.124: bấm giờ tới khi lên hình. So với 120-180 s của 0.1.102.
+  2. Trong lúc đen: không có hộp "Màn hình game vẫn đen" khi game còn nạp.
+  3. Thoát khi còn đen: "Tự sửa lỗi" báo "Game chưa đứng hình: đang nạp dữ liệu rất chậm"; `su-kien.txt` có dòng số tệp.
+  4. Một game Unity đứng thật (không mở tệp): vẫn báo như cũ.

@@ -38,7 +38,7 @@ public class AgvnDoctorTest {
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",
             "closed-on-start", "froze", "chromium", "helper-exe", "media-new", "gpu-room",
-            "swapchain-last", "dotnet-crash", "movie-end", "windows", "at-rest"));
+            "swapchain-last", "dotnet-crash", "movie-end", "windows", "at-rest", "loading-files"));
     static AgvnProblemCatalog catalog;
 
     @BeforeClass

@@ -100,6 +100,10 @@
       "title": "The game froze right after changing display mode",
       "cause": "The game just changed resolution or turned on vsync (DXVK rebuilds the swapchain, often when entering a menu), then drew no more frames and froze: it is waiting for the screen to report that the last frame was shown, and that report never comes. With Present Wait off, the game stops waiting for it. If that doesn't work, \"Frame sync\" makes the game wait for each frame another way."
     },
+    "froze-loading": {
+      "title": "The game isn't frozen: it is loading its data very slowly",
+      "cause": "The game hasn't drawn anything yet but is still opening its data files, one after another (Wolf RPG and RPG Maker games with thousands of loose files). Each file opened on Android's shared storage is much slower than on a PC, so the game can take 1-3 minutes before it shows. Open it again and wait longer; if it is still black after 5 minutes, send the logs to AGVN."
+    },
     "froze-probing": {
       "title": "The game searched tens of thousands of times for a file that isn't there",
       "cause": "The game froze because it looks for a file that isn't in its folder over and over, tens of thousands of times (common in Unity games: Mono looks for a DLL only the Unity Editor has). On a PC each search costs almost nothing; on Android's storage each one is much slower, so the game can stand still for a few minutes before it goes on. The app already answers these searches as fast as it can. Try waiting a few more minutes; if the game still doesn't move, send the logs so AGVN can look further. This isn't a fault of the game or the phone, and the CPU emulator fixes don't help."

@@ -1,0 +1,5 @@
+AGVN Player v0.1.124 - agvn.io
+
+Sửa lỗi:
+- Game có hàng nghìn tệp rời (Wolf RPG, RPG Maker) màn đen 1-3 phút khi mở vì đang nạp dữ liệu: app không còn hiện hộp "Màn hình game vẫn đen" trong lúc game còn mở tệp, và "Tự sửa lỗi" không còn báo nhầm là "đứng hình". Nếu thoát giữa lúc đó, app nói rõ game đang nạp dữ liệu và nên chờ thêm.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

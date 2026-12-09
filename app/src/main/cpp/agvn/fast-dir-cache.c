@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/mman.h>
+#include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -20,7 +21,7 @@ int fd_anyfs;
 static char *prefix[PREFIXES];
 static size_t prefix_len[PREFIXES];
 static int prefixes, active;
-static volatile uint64_t *gen;
+static volatile uint64_t *gen, *opens;
 static pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
 static pthread_once_t once = PTHREAD_ONCE_INIT;
 static pthread_t owner;
@@ -48,10 +49,14 @@ static void init(void) {
   }
   int fd = fd_real.open(at, O_RDWR | O_CLOEXEC);
   if (fd < 0) return;
-  void *map = mmap(NULL, sizeof(uint64_t), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+  struct stat st;
+  /* the second counter, files opened, only in a file the app made long enough for it (AgvnFastDir.java) */
+  int two = fstat(fd, &st) == 0 && st.st_size >= (off_t)(2 * sizeof(uint64_t));
+  void *map = mmap(NULL, (two ? 2 : 1) * sizeof(uint64_t), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
   fd_real.close(fd);
   if (map == MAP_FAILED) return;
   gen = map;
+  if (two) opens = (uint64_t *)map + 1;
   if (pthread_atfork(fd_lock, fd_unlock, forked_child)) return;
   fd_anyfs = getenv("AGVN_FASTDIR_ANYFS") && !strcmp(getenv("AGVN_FASTDIR_ANYFS"), "1"); /* tests on a PC's disk */
   active = prefixes > 0;
@@ -81,6 +86,11 @@ int64_t fd_now_ns(void) {
   struct timespec t;
   clock_gettime(CLOCK_MONOTONIC, &t);
   return (int64_t)t.tv_sec * 1000000000LL + t.tv_nsec;
+}
+
+void fd_opened(const char *path) {
+  if (fd_active() && opens && path && path[0] == '/' && fd_in_scope(path, strlen(path)))
+    __atomic_add_fetch(opens, 1, __ATOMIC_RELAXED);
 }
 
 uint64_t fd_gen_now(void) {

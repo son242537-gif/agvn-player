@@ -17,6 +17,8 @@
  *     rules, statfs and names are answered from the list; Wine's VFAT ioctl on it fails at once, as on any non-VFAT
  *     disk (ENOTTY);
  *   - opendir of a listed folder reads the list.
+ * Every file opened there adds to a second counter in the same shared file, when the app made it long enough: the
+ * app reads it to tell a game that loads (Huyết Long, Wolf RPG, opening 2,000 icons for 90 s) from one that froze.
  * A list is kept 1 s. Creating, renaming or removing anything there, in any process (wineserver renames and deletes
  * for the game), adds to a counter all processes share (AGVN_FASTDIR_GEN), and the lists made before are read anew.
  * Names with non-ASCII letters, and names a folder may fold into ASCII (ß, ſ, K, ligatures), go to the disk as before.
@@ -72,6 +74,7 @@ int64_t fd_now_ns(void);
 uint64_t fd_gen_now(void);
 int fd_in_scope(const char *path, size_t len);
 void fd_changed(const char *path);                   /* something under path was created, renamed or removed */
+void fd_opened(const char *path);                    /* a file under path was opened: the count the app reads */
 int fd_ascii(const char *s, size_t n);
 int fd_dots(const char *s, size_t n);
 int fd_has(const fd_names *n, const char *name, size_t len); /* in any ASCII letter case */
