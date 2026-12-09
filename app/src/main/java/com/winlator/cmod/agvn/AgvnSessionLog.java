@@ -69,7 +69,7 @@ public final class AgvnSessionLog {
             String[] notes = {AgvnMemorySaver.takeNote(), AgvnWineMono.takeNote(), AgvnRawMouse.takeNote(),
                     AgvnStarter.takeNote(), AgvnInputDevices.sessionStart(), AgvnDwriteFonts.takeNote(),
                     AgvnExe64.takeNote(), AgvnPathLink.takeNote(), AgvnFrameLock.takeNote(),
-                    AgvnExeMain.takeNote(), AgvnEngineRecheck.takeNote(), AgvnDxvkSet.takeNote(),
+                    AgvnExeMain.takeNote(), AgvnElectra.takeNote(), AgvnEngineRecheck.takeNote(), AgvnDxvkSet.takeNote(),
                     AgvnProfileEnv.takeNote(), AgvnHeapPad.takeNote(), AgvnMlangFix.takeNote(),
                     AgvnMedia32.takeNote(), AgvnVkd3d.takeNote(), AgvnRenpyWine.why(shortcut), AgvnGameTwin.takeNote(),
                     AgvnFastDir.takeNote(), AgvnMidiBank.takeNote()};

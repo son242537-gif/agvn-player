@@ -31,13 +31,19 @@ public final class AgvnAvPro {
     /** Call on the final environment, after the container's and the game's own variables. */
     public static void apply(EnvVars env, Shortcut shortcut) {
         String path = shortcut != null ? AgvnExeRedirect.toUnixPath(shortcut.path, shortcut.container) : null;
-        apply(env, path != null ? dlls(new File(path)) : Collections.emptySet());
+        // an Unreal game with Electra Player has no way without the manager either (AgvnElectra)
+        apply(env, path != null ? dlls(new File(path)) : Collections.emptySet(), AgvnElectra.found(shortcut));
         AgvnMedia32.apply(env, AgvnMedia32.applies(shortcut)); // a 32-bit game's movies open Wine's old way only
     }
 
     /** {@code dlls}: the AVPro plugins of the game, as {@link #dlls(File)} lists them. */
     static void apply(EnvVars env, Set<String> dlls) {
-        AgvnMediaFoundation.apply(env, dlls.contains(DLL));
+        apply(env, dlls, false);
+    }
+
+    /** As above; {@code electra}: an Unreal game that plays movies with Electra Player, which needs the manager too. */
+    static void apply(EnvVars env, Set<String> dlls, boolean electra) {
+        AgvnMediaFoundation.apply(env, dlls.contains(DLL) || electra);
         if (!dlls.contains(WINRT_DLL)) return;
         String existing = env.has("WINEDLLOVERRIDES") ? env.get("WINEDLLOVERRIDES") : "";
         String merged = GameDllOverrides.merge(existing, Collections.singletonMap(NO_WINRT, "d"));

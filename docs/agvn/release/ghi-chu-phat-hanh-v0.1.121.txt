@@ -1,0 +1,5 @@
+AGVN Player v0.1.121 - agvn.io
+
+Sửa lỗi:
+- Game Unreal Engine 5 phát phim bằng Electra Player (phim đen, chỉ còn nút "Bỏ qua"): app tự nhận ra loại game này và đổi cách phát phim cho riêng nó. Chữ bị vỡ nét ở cuối dòng trong các game đó cũng hết. Đây là bản thử đầu tiên cho lỗi này: nếu phim vẫn chưa có hình, hãy gửi nhật ký qua agvn.io.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

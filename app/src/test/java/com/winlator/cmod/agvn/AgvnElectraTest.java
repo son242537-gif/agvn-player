@@ -1,0 +1,63 @@
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+package com.winlator.cmod.agvn;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import com.winlator.cmod.core.EnvVars;
+
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
+
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.Collections;
+
+/** PUKEY GODDESS SHOT TRICK (UE 5.8, Electra Player): black movies, then green (09/12/2026). */
+public class AgvnElectraTest {
+    @Rule public TemporaryFolder tmp = new TemporaryFolder();
+
+    private File exe(byte[] middle, int at) throws Exception {
+        byte[] all = new byte[3 * (1 << 20)];
+        System.arraycopy(middle, 0, all, at, middle.length);
+        File f = tmp.newFile();
+        Files.write(f.toPath(), all);
+        return f;
+    }
+
+    @Test
+    public void electraIsFoundByItsNameInTheExeAsAsciiOrUtf16() throws Exception {
+        assertTrue(AgvnElectra.names(exe("ElectraPlayerRuntime".getBytes(StandardCharsets.US_ASCII), 5000)));
+        assertTrue("TEXT(\"...\") of a Windows build", AgvnElectra.names(exe("ElectraPlayer".getBytes(StandardCharsets.UTF_16LE), 7)));
+        // across the edge of a read block
+        assertTrue(AgvnElectra.names(exe("ElectraPlayer".getBytes(StandardCharsets.UTF_16LE), (1 << 20) - 9)));
+        assertTrue(AgvnElectra.names(exe("ElectraPlayer".getBytes(StandardCharsets.US_ASCII), (1 << 20) - 4)));
+        assertFalse(AgvnElectra.names(exe("WmfMediaPlayer".getBytes(StandardCharsets.US_ASCII), 100)));
+        assertFalse(AgvnElectra.names(new File(tmp.getRoot(), "gone.exe")));
+    }
+
+    @Test
+    public void anElectraGameGetsTheDxgiManagerOthersKeepTheSwitch() {
+        EnvVars env = new EnvVars();
+        AgvnAvPro.apply(env, Collections.emptySet(), true);
+        assertFalse(env.has(AgvnMediaFoundation.NO_DXGI_MANAGER));
+        EnvVars other = new EnvVars();
+        AgvnAvPro.apply(other, Collections.emptySet(), false);
+        assertEquals("1", other.get(AgvnMediaFoundation.NO_DXGI_MANAGER));
+        EnvVars chosen = new EnvVars("WINE_DO_NOT_CREATE_DXGI_DEVICE_MANAGER=1"); // the player's own choice stays
+        AgvnAvPro.apply(chosen, Collections.emptySet(), true);
+        assertEquals("1", chosen.get(AgvnMediaFoundation.NO_DXGI_MANAGER));
+    }
+
+    @Test
+    public void electrasOlderOutputGoesIntoEngineIni() {
+        String ini = UeIniWriter.merge("[SystemSettings]\nr.Streaming.PoolSize=768\n",
+                Collections.singletonMap(UeIniWriter.POOL_SECTION, AgvnElectra.CVARS));
+        assertTrue(ini, ini.contains("r.Streaming.PoolSize=768"));
+        assertTrue(ini, ini.contains("Electra.Win.H264UseOldOutputPath=1"));
+        assertTrue(ini, ini.contains("Electra.Win.H265UseOldOutputPath=1"));
+    }
+}

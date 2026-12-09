@@ -1,0 +1,143 @@
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+package com.winlator.cmod.agvn;
+
+import android.util.Log;
+
+import com.winlator.cmod.container.Shortcut;
+import com.winlator.cmod.xenvironment.ImageFs;
+
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * An Unreal Engine 5 game that plays its movies with Electra Player (UE 5.4 and later; a movie source may name it and
+ * no other player). PUKEY GODDESS SHOT TRICK (UE 5.8, DX11, Adreno 830, 09/12/2026) showed black where every movie
+ * plays, and broken letters at the end of some lines:
+ * <ul>
+ *   <li>Electra decodes through Media Foundation with a DXGI device manager and has no way without one. Every game runs
+ *   with WINE_DO_NOT_CREATE_DXGI_DEVICE_MANAGER ({@link AgvnMediaFoundation}), so its movies gave no frame at all. It
+ *   gets the manager, as an AVPro Video game does ({@link AgvnAvPro}).</li>
+ *   <li>With the manager the game stopped: Electra's textures are shared (D3D11_RESOURCE_MISC_SHARED), and the driver
+ *   refused all memory it could export ({@link AgvnGpuAlloc}). That export is hidden for the game from its first start
+ *   ("Tắt bộ nhớ đồ họa chia sẻ"), which also mended the letters.</li>
+ *   <li>Then the movies were solid green: frames of zeros, Electra's texture created but nothing decoded reaching it.
+ *   The game is told to take Electra's older way out of the decoder ({@link #CVARS}), in its Engine.ini. Whether that
+ *   way brings the picture was not yet seen on a phone.</li>
+ * </ul>
+ * Electra is recognised by its name in the game's exe, read once while the exe stays the same. Pure Java but the log.
+ */
+public final class AgvnElectra {
+    /** "&lt;size&gt;@&lt;time&gt;=1" or "=0": what the exe of that size and time said. */
+    static final String EXTRA_SEEN = "agvnElectraSeen";
+    static final String NAME = "ElectraPlayer";
+    /** Electra's decoder: frames out the way before UE 5.4's (Electra.Win.*UseOldOutputPath). */
+    static final Map<String, String> CVARS;
+    private static final int BLOCK = 1 << 20;
+    private static volatile String note;
+
+    static {
+        Map<String, String> c = new LinkedHashMap<>();
+        c.put("Electra.Win.H264UseOldOutputPath", "1");
+        c.put("Electra.Win.H265UseOldOutputPath", "1");
+        CVARS = Collections.unmodifiableMap(c);
+    }
+
+    private AgvnElectra() {}
+
+    /**
+     * Before Wine starts (off the UI thread): for a game with Electra, the export of graphics memory is hidden in
+     * {@code driverConfig} (the session's, the game's settings are not changed) and Electra's older output is written
+     * to its Engine.ini. True for such a game.
+     */
+    public static boolean prepare(Shortcut s, Map<String, String> driverConfig) {
+        note = null;
+        try {
+            if (s == null || !seen(s)) return false;
+            StringBuilder said = new StringBuilder("Game Unreal phát phim bằng Electra Player: có DXGI device manager");
+            if (driverConfig != null && !AgvnGpuAlloc.hidden(value(driverConfig.get(AgvnGpuAlloc.KEY)))) {
+                String now = value(driverConfig.get(AgvnGpuAlloc.KEY));
+                driverConfig.put(AgvnGpuAlloc.KEY, now.isEmpty() ? AgvnGpuAlloc.EXTENSION : now + "," + AgvnGpuAlloc.EXTENSION);
+                said.append(", ẩn ").append(AgvnGpuAlloc.EXTENSION);
+            }
+            File gameDir = new File(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR));
+            File exe = AgvnEngineLogs.exe(s);
+            String relative = AgvnProfileSettings.relative(gameDir, exe);
+            if (relative != null) {
+                File user = new File(s.container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
+                UeIniWriter.apply(user, UeIniWriter.projectName(gameDir, relative),
+                        Collections.singletonMap(UeIniWriter.POOL_SECTION, CVARS));
+                said.append(", Engine.ini: Electra.Win.H264/H265UseOldOutputPath=1");
+            }
+            note = said.toString();
+            return true;
+        } catch (IOException | RuntimeException e) {
+            Log.w("AGVN", "Electra settings not applied", e);
+            return false;
+        }
+    }
+
+    /** True when the game was seen to have Electra ({@link #prepare} reads it first); reads nothing. */
+    static boolean found(Shortcut s) {
+        return s != null && s.getExtra(EXTRA_SEEN).endsWith("=1");
+    }
+
+    /** Whether the game's exe names Electra, read again only when the exe changed. */
+    static boolean seen(Shortcut s) {
+        if (!GameExeResolver.Engine.UNREAL.name().equals(s.getExtra(AgvnGameImporter.EXTRA_ENGINE))) return false;
+        File exe = AgvnEngineLogs.exe(s);
+        if (!exe.isFile()) return false;
+        String stamp = exe.length() + "@" + exe.lastModified() + "=", was = s.getExtra(EXTRA_SEEN);
+        if (was.startsWith(stamp)) return was.equals(stamp + "1");
+        boolean found = names(exe);
+        s.putExtra(EXTRA_SEEN, stamp + (found ? "1" : "0"));
+        s.saveData();
+        return found;
+    }
+
+    /** True when {@code file} holds {@link #NAME}, as ASCII or as UTF-16 (TEXT("...") of a Windows build). */
+    static boolean names(File file) {
+        byte[] ascii = NAME.getBytes(StandardCharsets.US_ASCII), wide = NAME.getBytes(StandardCharsets.UTF_16LE);
+        byte[] buf = new byte[BLOCK + wide.length];
+        try (InputStream in = new BufferedInputStream(new FileInputStream(file), BLOCK)) {
+            int kept = 0;
+            for (int n; (n = in.read(buf, kept, buf.length - kept)) > 0; ) {
+                int end = kept + n;
+                if (indexOf(buf, end, ascii) || indexOf(buf, end, wide)) return true;
+                kept = Math.min(wide.length - 1, end);
+                System.arraycopy(buf, end - kept, buf, 0, kept);
+            }
+        } catch (IOException e) {
+            return false;
+        }
+        return false;
+    }
+
+    private static boolean indexOf(byte[] buf, int end, byte[] needle) {
+        byte first = needle[0];
+        outer:
+        for (int i = 0; i + needle.length <= end; i++) {
+            if (buf[i] != first) continue;
+            for (int j = 1; j < needle.length; j++) if (buf[i + j] != needle[j]) continue outer;
+            return true;
+        }
+        return false;
+    }
+
+    private static String value(String v) {
+        return v == null ? "" : v.trim();
+    }
+
+    /** The line for the session's events, once; null when the game has no Electra. */
+    static String takeNote() {
+        String n = note;
+        note = null;
+        return n;
+    }
+}

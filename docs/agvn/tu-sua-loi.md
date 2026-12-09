@@ -5311,3 +5311,36 @@ với `TypeError: mCrypto.scryptSync is not a function`.
 - **Thử máy:** gỡ `AGVN_DienThoaiVideo.js` và `img/system/IconSet.png` khỏi bản điện thoại của game trong báo cáo →
   Chơi mới → có hình, không bảng Error, không hộp thiếu ảnh; chơi tới đoạn `boso_2.webm` phủ màn vẫn có hình. Nhật ký
   có dòng "AGVN: video … refused by WebGL …" nếu WebView còn từ chối (không có dòng này nghĩa là 0.1.104 đã hết lỗi).
+
+## Unreal 5 với Electra Player: phim đen (mặc định), đứng (có DXGI manager), xanh lá (tắt bộ nhớ chia sẻ) (bản 0.1.121)
+
+- **Báo cáo (POCO 2510DPC44G, Adreno 830, Wrapper 26.1.99, DXVK, app 0.1.102; PUKEY GODDESS SHOT TRICK, UE 5.8,
+  09/12/2026):** mọi phim .mp4 đen, chỉ còn nút "Bỏ qua"; vài chữ cuối dòng vỡ nét. Người báo đã thử:
+  - bật DXGI manager (`WINE_DO_NOT_CREATE_DXGI_DEVICE_MANAGER=0`) → hộp "Driver đồ hoạ không cấp bộ nhớ…", game đứng;
+  - thêm "tắt bộ nhớ chia sẻ" → game chạy, chữ hết vỡ, phim thành khung **xanh lá đặc** (NV12 toàn 0);
+  - cvar `Electra.Win.H264UseOldOutputPath=1` trong pak, khi DXGI manager vẫn tắt → vẫn đen.
+- **Nguyên nhân đã rõ:** (1) app tắt DXGI manager cho mọi game (`AgvnMediaFoundation`), mà Electra không có đường nào
+  không cần nó → không ra khung nào; (2) texture của Electra có cờ shared, driver từ chối mọi bộ nhớ xuất được
+  (`AgvnGpuAlloc`) → đứng, và chữ vỡ cùng gốc.
+- **Nguyên nhân chưa rõ:** khung xanh lá. Em đoán Electra giải mã trên một D3D11 device riêng rồi chuyển khung sang
+  device vẽ bằng texture shared; khi tắt bộ nhớ chia sẻ, DXVK làm texture thường nên hai device không còn nhìn chung
+  một texture và device vẽ chỉ thấy texture rỗng. Chưa đo được.
+- **Sửa (`AgvnElectra`), cho game Unreal mà exe có chữ `ElectraPlayer` (ASCII hoặc UTF-16; đọc một lần, nhớ theo cỡ và
+  ngày của exe):**
+  1. có DXGI manager như game AVPro (`AgvnAvPro.apply(..., electra)`); người chơi tự đặt biến thì giữ lựa chọn đó;
+  2. ẩn `VK_KHR_external_memory_fd` ngay từ lần mở đầu, chỉ cho phiên đó (không ghi vào cài đặt của game);
+  3. ghi `Electra.Win.H264UseOldOutputPath=1` và `H265UseOldOutputPath=1` vào `Engine.ini` (`[SystemSettings]`) của
+     người dùng trong Wine. Đây là tổ hợp **chưa ai thử**: lần thử cvar trước là khi chưa có DXGI manager.
+  `su-kien.txt` ghi "Game Unreal phát phim bằng Electra Player: …".
+- **Nếu phim vẫn xanh lá:** việc tiếp theo nằm trong Wine/DXVK (chép khung NV12 sang texture, hoặc chia sẻ texture giữa
+  hai device không cần bộ nhớ xuất), cần máy để đo. Thử thêm driver Turnip thay Wrapper: Turnip có thể cấp bộ nhớ xuất
+  được, khi đó không cần ẩn phần mở rộng (cần tự bỏ `VK_KHR_external_memory_fd` khỏi danh sách ẩn).
+- **Test:** `AgvnElectraTest`.
+- **Thử máy:**
+  1. Xoá game khỏi thư viện, thêm lại, không chỉnh gì. Mở: không có hộp "Driver đồ hoạ không cấp bộ nhớ", chữ màn cảnh
+     báo không vỡ.
+  2. Phim OP: có hình đỏ và phụ đề "Hì hì. Đây là quán bar…" ở giây ~3 (`adb exec-out screencap`). Ghi lại: đen, xanh
+     lá hay có hình.
+  3. `su-kien.txt` có dòng Electra; `Engine.ini` trong
+     `drive_c/users/xuser/AppData/Local/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/` có hai cvar.
+  4. Một game Unreal khác không dùng Electra (phim WMF hoặc không phim): không có dòng Electra, không đổi gì.
