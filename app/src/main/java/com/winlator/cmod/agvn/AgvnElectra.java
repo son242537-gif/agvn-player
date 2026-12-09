@@ -24,12 +24,15 @@ import java.util.Map;
  *   <li>Electra decodes through Media Foundation with a DXGI device manager and has no way without one. Every game runs
  *   with WINE_DO_NOT_CREATE_DXGI_DEVICE_MANAGER ({@link AgvnMediaFoundation}), so its movies gave no frame at all. It
  *   gets the manager, as an AVPro Video game does ({@link AgvnAvPro}).</li>
- *   <li>With the manager the game stopped: Electra's textures are shared (D3D11_RESOURCE_MISC_SHARED), and the driver
- *   refused all memory it could export ({@link AgvnGpuAlloc}). That export is hidden for the game from its first start
- *   ("Tắt bộ nhớ đồ họa chia sẻ"), which also mended the letters.</li>
- *   <li>Then the movies were solid green: frames of zeros, Electra's texture created but nothing decoded reaching it.
- *   The game is told to take Electra's older way out of the decoder ({@link #CVARS}), in its Engine.ini. Whether that
- *   way brings the picture was not yet seen on a phone.</li>
+ *   <li>With the manager the game stopped: Electra's textures are shared (D3D11_RESOURCE_MISC_SHARED), and the
+ *   system driver (Wrapper) refused all memory it could export ({@link AgvnGpuAlloc}). On that driver the export is
+ *   hidden for the game from its first start ("Tắt bộ nhớ đồ họa chia sẻ"), which also mended the letters.</li>
+ *   <li>Then the movies were solid green, or black: Wine decodes every frame ("Copied 5529600 bytes", 2560x1440 NV12),
+ *   but Electra hands it to the device that draws through a shared texture with a keyed mutex
+ *   (D3D11_RESOURCE_MISC_SHARED_KEYEDMUTEX), which DXVK can make only with that export ("Failed to create shared
+ *   resource: VK_KHR_EXTERNAL_MEMORY_WIN32 not supported", Xiaomi 25053RT47C, 0.1.122, 09/12/2026). So on Turnip,
+ *   which may give such memory, the export is left on; if Turnip refuses it too, the game is told so as any game is
+ *   ({@link AgvnGpuAllocWatch}). The older way out of the decoder ({@link #CVARS}) is still written: harmless.</li>
  * </ul>
  * Electra is recognised by its name in the game's exe, read once while the exe stays the same. Pure Java but the log.
  */
@@ -56,12 +59,16 @@ public final class AgvnElectra {
      * {@code driverConfig} (the session's, the game's settings are not changed) and Electra's older output is written
      * to its Engine.ini. True for such a game.
      */
-    public static boolean prepare(Shortcut s, Map<String, String> driverConfig) {
+    public static boolean prepare(android.content.Context ctx, Shortcut s, Map<String, String> driverConfig) {
         note = null;
         try {
             if (s == null || !seen(s)) return false;
             StringBuilder said = new StringBuilder("Game Unreal phát phim bằng Electra Player: có DXGI device manager");
-            if (driverConfig != null && !AgvnGpuAlloc.hidden(value(driverConfig.get(AgvnGpuAlloc.KEY)))) {
+            boolean turnip = driverConfig != null && com.winlator.cmod.core.OpenGLDriverDefaults.isTurnipDriver(
+                    DriverSafety.resolveUsable(ctx, value(driverConfig.get("version")).isEmpty() ? AgvnFixes.SYSTEM
+                            : value(driverConfig.get("version"))));
+            if (turnip) said.append(", Turnip: để bộ nhớ chia sẻ cho phim");
+            else if (driverConfig != null && !AgvnGpuAlloc.hidden(value(driverConfig.get(AgvnGpuAlloc.KEY)))) {
                 String now = value(driverConfig.get(AgvnGpuAlloc.KEY));
                 driverConfig.put(AgvnGpuAlloc.KEY, now.isEmpty() ? AgvnGpuAlloc.EXTENSION : now + "," + AgvnGpuAlloc.EXTENSION);
                 said.append(", ẩn ").append(AgvnGpuAlloc.EXTENSION);

@@ -1,0 +1,5 @@
+AGVN Player v0.1.123 - agvn.io
+
+Sửa lỗi:
+- Game Unreal Engine 5 phát phim bằng Electra Player: khi game chạy bằng driver Turnip, app để lại bộ nhớ chia sẻ mà phim của game cần. Với driver hệ thống, game vẫn chạy như bản trước (không đứng) nhưng phim chưa có hình.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

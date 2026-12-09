@@ -5370,3 +5370,27 @@ với `TypeError: mCrypto.scryptSync is not a function`.
      lượng của game". Chọn, mở lại: có nhạc; thanh trong game ở mức cao nhất.
   2. `log.txt` của game (AGVN-Player/renpy/…) có dòng "AGVN: sound levels kept by the game".
   3. Game của khách: nếu đặt lại mà vẫn im, gửi `log.txt`: dòng mức âm lượng cho biết có phải do mức đã lưu không.
+
+## Electra: phim vẫn không có hình ở 0.1.122; nguyên nhân là texture chia sẻ có khoá (bản 0.1.123)
+
+- **Nhật ký (Xiaomi 25053RT47C, Adreno 825, Android 17, app 0.1.122, 09/12/2026):** dòng Electra của 0.1.121 có
+  (DXGI manager, ẩn `VK_KHR_external_memory_fd`, hai cvar). Phim vẫn lỗi. Trong `wine-cuoi.txt`:
+  - `wg_transform.c … read_transform_output_video: Copied 5529600 bytes` lặp lại: Wine **giải mã được** mọi khung
+    (2560×1440 NV12);
+  - `D3D11_RESOURCE_MISC_SHARED_KEYEDMUTEX: not supported` / `Failed to create shared resource:
+    VK_KHR_EXTERNAL_MEMORY_WIN32 not supported` / `D3D11DXGIKeyedMutex::AcquireSync: Not supported`.
+- **Nguyên nhân (đã thấy trong log):** Electra chuyển khung đã giải mã sang device vẽ bằng texture chia sẻ có keyed
+  mutex. DXVK chỉ làm được texture chia sẻ khi có `VK_KHR_external_memory_win32`, mà winevulkan chỉ đưa ra khi driver
+  có `VK_KHR_external_memory_fd`. 0.1.121 ẩn phần mở rộng đó (vì driver hệ thống từ chối cấp bộ nhớ xuất được, game
+  đứng), nên texture chia sẻ không tạo được và khung không bao giờ tới màn hình. Hai cvar "old output path" không đổi
+  được việc này.
+- **Sửa:** `AgvnElectra` chỉ ẩn phần mở rộng khi driver **không phải Turnip**. Trên Turnip, bộ nhớ chia sẻ được để lại;
+  nếu Turnip cũng từ chối, `AgvnGpuAllocWatch` báo và đề nghị "Tắt bộ nhớ đồ họa chia sẻ" như mọi game.
+  `su-kien.txt` ghi ", Turnip: để bộ nhớ chia sẻ cho phim".
+- **Chưa biết:** Turnip trên KGSL có cấp được bộ nhớ xuất (dma-buf) cho DXVK không, và keyed mutex (DXVK báo không hỗ
+  trợ, có thể chỉ bỏ qua) có cản gì không. Nếu Turnip cũng không được, phim Electra cần sửa DXVK (chia sẻ texture giữa
+  hai device trong cùng tiến trình không qua bộ nhớ xuất), việc lớn.
+- **Thử máy:**
+  1. Cài đặt của game → Driver đồ họa: Turnip (bản trong app). Mở game.
+  2. Có hộp "Driver đồ hoạ không cấp bộ nhớ…": Turnip cũng từ chối → gửi nhật ký.
+  3. Không có hộp: xem phim OP có hình không; `wine-cuoi.txt` còn dòng "Failed to create shared resource" không.
