@@ -5438,6 +5438,17 @@ với `TypeError: mCrypto.scryptSync is not a function`.
     supported" có còn cản không. Chỉ áp cho game Electra; game khác chưa đổi gì, dù cùng thiếu tệp.
   - **Thử máy:** mở game tới phim. Có hình: xong. Chưa có: mở lần nữa (lần hai ghi nhật ký driver) rồi "Gửi nhật ký";
     xem còn dòng `sharedgpures.sys ... c0000135` không.
+- **Nhật ký 0.1.125 (POCO F8 Pro, Adreno 830, Turnip 26.2.0, 10/12/2026): driver đã nạp, bộ nhớ chia sẻ đã cấp
+  được.** `su-kien.txt` có ", có sharedgpures.sys"; không còn dòng `c0000135`, không còn `create_gpu_resource
+  Failed`, không còn `Memory allocation failed` (0 lần, trước là 32).
+  - Còn lại một lỗi, ở phần khoá của texture chia sẻ: `err:vulkan:create_keyed_mutex Failed to create semaphore, vr
+    -1000072003` (VK_ERROR_INVALID_EXTERNAL_HANDLE, 7 lần, mỗi lần mở một phim) rồi ở mỗi khung
+    `err:vulkan:import_keyed_mutex No smeaphore handle` (3658 lần). Wine tạo khoá bằng một semaphore xuất được;
+    Turnip trên KGSL không tạo được loại đó.
+  - **Chưa biết:** phim lúc này có hình không (người gửi chưa nói), và thiếu khoá thì Electra có bỏ khung không.
+  - **Hướng thử tiếp nếu vẫn chưa có hình:** ẩn `VK_KHR_external_semaphore_fd` của driver cho game Electra, để Wine
+    không quảng cáo keyed mutex và DXVK bỏ qua việc khoá (`AcquireSync` trả S_OK) trong khi texture vẫn chia sẻ
+    được. Đây là suy đoán từ cách winevulkan của Proton ghép phần mở rộng, chưa kiểm được ở đây.
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
