@@ -86,4 +86,19 @@ public class AgvnElectraTest {
         assertTrue(cut.startsWith("\u2026") && cut.endsWith(" | last"));
         assertEquals(AgvnGpuAllocWatch.SAID_CHARS + 1, cut.length());
     }
+
+    /** A game whose own setting hides the export never has the driver refuse again (POCO F8 Pro, 0.1.124). */
+    @Test
+    public void aGameThatHidesTheExportAsksTheDriverOnceMoreWithItsLogOn() throws Exception {
+        assertEquals("", AgvnElectra.without("VK_KHR_external_memory_fd", AgvnGpuAlloc.EXTENSION));
+        String three = "VK_a, VK_KHR_external_memory_fd ,VK_b";
+        assertEquals("VK_a,VK_b", AgvnElectra.without(three, AgvnGpuAlloc.EXTENSION));
+        assertEquals("VK_a", AgvnElectra.without("VK_a", AgvnGpuAlloc.EXTENSION));
+        String electra = new String(Files.readAllBytes(
+                new File("src/main/java/com/winlator/cmod/agvn/AgvnElectra.java").toPath()), StandardCharsets.UTF_8);
+        // once: the mark is set as the start is made, and the game's own setting is not written
+        assertTrue(electra.contains("!\"1\".equals(s.getExtra(EXTRA_ASKED_ONCE))"));
+        assertTrue(electra.contains("s.putExtra(EXTRA_ASKED_ONCE, \"1\");"));
+        assertFalse(electra.contains("putExtra(\"graphicsDriverConfig\""));
+    }
 }

@@ -50,6 +50,8 @@ public final class AgvnElectra {
      * its errors alone said nothing.
      */
     static final String EXTRA_DRIVER_LOG = "agvnElectraDriverLog";
+    /** "1": the one start that asks a driver again for memory the game's setting hides has been made. */
+    static final String EXTRA_ASKED_ONCE = "agvnElectraAskedOnce";
     private static volatile String note;
     private static volatile boolean driverLog;
 
@@ -76,7 +78,18 @@ public final class AgvnElectra {
             boolean turnip = driverConfig != null && com.winlator.cmod.core.OpenGLDriverDefaults.isTurnipDriver(
                     DriverSafety.resolveUsable(ctx, value(driverConfig.get("version")).isEmpty() ? AgvnFixes.SYSTEM
                             : value(driverConfig.get("version"))));
-            if (turnip) said.append(", Turnip: để bộ nhớ chia sẻ cho phim");
+            String hid = driverConfig == null ? "" : value(driverConfig.get(AgvnGpuAlloc.KEY));
+            if (turnip && AgvnGpuAlloc.hidden(hid) && !"1".equals(s.getExtra(EXTRA_ASKED_ONCE))) {
+                // the game's own setting hides the export (the player took "Tắt bộ nhớ đồ họa chia sẻ" after a
+                // refusal: POCO F8 Pro, Adreno 830, 0.1.124, 10/12/2026), so the driver is never asked again and
+                // never tells why it refused. One start asks it again with its log on; the setting stays.
+                driverConfig.put(AgvnGpuAlloc.KEY, without(hid, AgvnGpuAlloc.EXTENSION));
+                s.putExtra(EXTRA_ASKED_ONCE, "1");
+                s.putExtra(EXTRA_DRIVER_LOG, "1");
+                said.append(", Turnip: lần mở này xin lại bộ nhớ chia sẻ một lần để ghi vì sao driver từ chối");
+            } else if (turnip && AgvnGpuAlloc.hidden(hid)) {
+                said.append(", Turnip: bộ nhớ chia sẻ đang tắt theo cài đặt của game");
+            } else if (turnip) said.append(", Turnip: để bộ nhớ chia sẻ cho phim");
             else if (driverConfig != null && !AgvnGpuAlloc.hidden(value(driverConfig.get(AgvnGpuAlloc.KEY)))) {
                 String now = value(driverConfig.get(AgvnGpuAlloc.KEY));
                 driverConfig.put(AgvnGpuAlloc.KEY, now.isEmpty() ? AgvnGpuAlloc.EXTENSION : now + "," + AgvnGpuAlloc.EXTENSION);
@@ -162,6 +175,16 @@ public final class AgvnElectra {
             return true;
         }
         return false;
+    }
+
+    /** Pure: the comma list {@code list} without {@code entry}. */
+    static String without(String list, String entry) {
+        StringBuilder out = new StringBuilder();
+        for (String e : list.split(",")) {
+            if (e.trim().isEmpty() || e.trim().equals(entry)) continue;
+            out.append(out.length() > 0 ? "," : "").append(e.trim());
+        }
+        return out.toString();
     }
 
     private static String value(String v) {
