@@ -2711,7 +2711,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         envVars.put("VK_ICD_FILENAMES", imageFs.getShareDir() + "/vulkan/icd.d/wrapper_icd.aarch64.json");
         if (!envVars.has("WRAPPER_LOG_LEVEL")) { // AGVN: the wrapper's errors (memory it could not allocate or map) into
-            envVars.put("WRAPPER_LOG_LEVEL", "error"); // Wine's output, which the session keeps (wine-cuoi.txt); it
+            // AGVN: "debug" for one start of an Electra game the driver refused memory to (AgvnElectra.driverLog)
+            boolean all = com.winlator.cmod.agvn.AgvnElectra.driverLog();
+            envVars.put("WRAPPER_LOG_LEVEL", all ? "debug" : "error"); // Wine's output, which the session keeps (wine-cuoi.txt); it
             envVars.put("WRAPPER_LOG_FILE", "stdout"); // writes nothing while all goes well
         }
 
