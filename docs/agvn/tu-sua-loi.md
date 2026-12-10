@@ -5455,6 +5455,15 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - **Đọc nhật ký 0.1.126 thế nào:** hết `create_keyed_mutex`/`import_keyed_mutex` và có `AcquireSync: Not
     supported` một lần: suy đoán đúng, khoá đã bỏ; nếu vẫn xanh thì lỗi nằm chỗ khác (định dạng NV12 của texture chia
     sẻ, hoặc Electra cần khoá thật). Vẫn còn hai dòng lỗi đó: Wine không dựa vào phần mở rộng này, phải vá DXVK.
+- **0.1.126 làm game văng lúc mở (POCO F8 Pro, 10/12/2026); gỡ ở 0.1.127.** Suy đoán về Wine thì đúng
+  (`VK_KHR_external_semaphore_win32` và `VK_KHR_win32_keyed_mutex` thành "supported: 0"), nhưng ẩn
+  `VK_KHR_external_semaphore_fd` của driver làm hỏng việc lấy ảnh màn hình: `_wassert (!status &&
+  "vkAcquireNextImageKHR", ../dlls/winevulkan/loader_thunks.c, 39)`, không vẽ khung nào trong 45 giây, mã thoát
+  777003, app xếp vào `vulkan-crash`. **Không bao giờ ẩn phần mở rộng này nữa** (`theDriversSemaphoresAreNeverHidden`).
+  - Trạng thái sau 0.1.127 như 0.1.125: bộ nhớ chia sẻ được cấp, khoá không tạo được, phim có tiếng, hình xanh lá.
+  - **Còn một hướng:** để DXVK tự coi keyed mutex là không có (nó không tìm thấy `VK_KHR_win32_keyed_mutex`) mà
+    không đụng tới driver: vá DXVK (dựng lại, hoặc sửa bản `d3d11.dll` đã giải nén cho game Electra). Chưa làm; chưa
+    ai thấy trạng thái "chia sẻ được, không khoá" chạy tới đoạn phim, nên chưa biết nó có ra hình không.
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 

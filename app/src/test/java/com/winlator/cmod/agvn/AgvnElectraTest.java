@@ -102,15 +102,13 @@ public class AgvnElectraTest {
         assertFalse(electra.contains("putExtra(\"graphicsDriverConfig\""));
     }
 
-    /** The memory is shared, the lock is not: movies green on 0.1.125 (POCO F8 Pro, 10/12/2026). */
+    /** 0.1.126 hid the driver's exportable semaphores: the game stopped at vkAcquireNextImageKHR as it started. */
     @Test
-    public void onTurnipTheSharedTextureGoesWithoutItsLock() throws Exception {
+    public void theDriversSemaphoresAreNeverHidden() throws Exception {
         String electra = new String(Files.readAllBytes(
                 new File("src/main/java/com/winlator/cmod/agvn/AgvnElectra.java").toPath()), StandardCharsets.UTF_8);
         assertEquals("VK_KHR_external_semaphore_fd", AgvnElectra.SEMAPHORE);
-        // only where the memory itself is shared: Turnip, Wine's driver there, the export not hidden
-        assertTrue(electra.contains("if (turnip && shared && !AgvnGpuAlloc.hidden(left) && !left.contains(SEMAPHORE))"));
-        // after the hiding of the export is lifted for the session, so that game gets it too
-        assertTrue(electra.indexOf("without(hid, AgvnGpuAlloc.EXTENSION)") < electra.indexOf("left + \",\" + SEMAPHORE"));
+        assertFalse(electra.contains("+ SEMAPHORE") || electra.contains("? SEMAPHORE"));
+        assertFalse(electra.contains("driverConfig.put(AgvnGpuAlloc.KEY, left"));
     }
 }

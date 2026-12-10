@@ -1,0 +1,5 @@
+AGVN Player v0.1.127 - agvn.io
+
+Sửa lỗi:
+- Game Unreal có phim (ví dụ Pukey Goddess Shot Trick) bị văng ngay khi mở ở bản 0.1.126 trên máy dùng driver Turnip: lần thử sửa phim ở bản đó làm hỏng việc vẽ hình. Bản này gỡ lần thử đó ra, game mở lại bình thường. Phim vẫn chưa có hình (có tiếng, hình xanh lá); việc này còn đang làm.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.
