@@ -6,6 +6,10 @@ phải tệp này.
 
 ## Cách làm việc với anh Sơn
 
+- **Từ 10/12/2026 (lời anh Sơn: "up bản mới bên nhánh Thử, đừng up nhánh chính"):** bản mới chuẩn bị xong thì đưa anh
+  lệnh có `-BanThu`. Chỉ đưa lệnh cho mọi máy khi anh bảo. Nhánh đang phát hành là `claude/cool-dijkstra-ejrgjn`;
+  bản cho mọi máy lúc đó là 0.1.126 (mã 140), bản thử trên GitHub còn là mã 131.
+
 - Anh Sơn là người bảo trì, không phải lập trình viên. Xưng "em", gọi "anh", viết tiếng Việt thường, ngắn, không
   thuật ngữ khi không cần.
 - Anh phát hành trên PC Windows (`C:\AGVN\ap`) bằng `tools\agvn\dang-ban-cap-nhat.ps1`. Phiên cloud không ký và không
