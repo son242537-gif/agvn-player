@@ -1,0 +1,5 @@
+AGVN Player v0.1.128 - agvn.io
+
+Sửa lỗi:
+- Game Unreal có phim chỉ có tiếng, hình xanh lá (ví dụ Pukey Goddess Shot Trick), trên máy dùng driver Turnip: lần thử mới. App cho lớp dịch DirectX của game loại này bỏ qua cái "khoá" của khung phim mà driver không tạo được, lần này không đụng tới driver nên game không văng như bản 0.1.126. Chưa chắc đã đủ: nếu phim vẫn xanh, bạn mở game tới đoạn có phim rồi bấm "Gửi nhật ký" giúp nhé. Game khác không đổi gì.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

@@ -770,6 +770,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 agvnStarter = com.winlator.cmod.agvn.AgvnStarter.prepare(this, xServer, shortcut, // AGVN: raw input,
                         shortcut != null ? agvnExePath() : null); // a folder named in any language
                 setupWineSystemFiles();
+                com.winlator.cmod.agvn.AgvnDxvkKeyedMutex.apply(container, // AGVN: Electra's shared texture, no lock
+                        com.winlator.cmod.agvn.AgvnElectra.noLock());
                 extractGraphicsDriverFiles();
                 changeWineAudioDriver();
                 applyGameRefreshRateUnlock();
