@@ -112,21 +112,23 @@ public class AgvnElectraTest {
         assertFalse(electra.contains("driverConfig.put(AgvnGpuAlloc.KEY, left"));
     }
 
-    /** A picture at last, crossed by thin white lines that flicker (0.1.128): Turnip's compression is left out. */
+    /** Lines across the picture, a fixed 15% further along each row (0.1.128, 0.1.129): UE's own way out. */
     @Test
-    public void theSharedPictureIsKeptUncompressedOnTurnip() throws Exception {
-        assertEquals("noubwc", AgvnElectra.withNoUbwc(null));
-        assertEquals("noubwc", AgvnElectra.withNoUbwc(""));
-        assertEquals("gmem,noubwc", AgvnElectra.withNoUbwc("gmem"));
-        assertEquals("the player's own options stay, once", "noconform,noubwc",
-                AgvnElectra.withNoUbwc("noconform,noubwc"));
+    public void theLockFreeStartLeavesTheOldOutputPath() throws Exception {
+        assertEquals("1", AgvnElectra.cvars(true).get("Electra.Win.H264UseOldOutputPath"));
+        assertEquals("0", AgvnElectra.cvars(false).get("Electra.Win.H264UseOldOutputPath"));
+        assertEquals("0", AgvnElectra.cvars(false).get("Electra.Win.H265UseOldOutputPath"));
+        // "0" takes the place of the "1" an earlier start wrote
+        String was = UeIniWriter.merge("", Collections.singletonMap(UeIniWriter.POOL_SECTION, AgvnElectra.CVARS));
+        String now = UeIniWriter.merge(was,
+                Collections.singletonMap(UeIniWriter.POOL_SECTION, AgvnElectra.cvars(false)));
+        assertTrue(now, now.contains("Electra.Win.H264UseOldOutputPath=0"));
+        assertFalse(now, now.contains("UseOldOutputPath=1"));
+        File source = new File("src/main/java/com/winlator/cmod/agvn/AgvnElectra.java");
+        String code = new String(Files.readAllBytes(source.toPath()), StandardCharsets.UTF_8);
+        assertTrue(code.contains("cvars(!noLock)"));
+        // Turnip without its compression changed nothing (0.1.129): not set again
         File activity = new File("src/main/java/com/winlator/cmod/XServerDisplayActivity.java");
-        String start = new String(Files.readAllBytes(activity.toPath()), StandardCharsets.UTF_8);
-        // only for the start that shares the texture without a lock
-        int gate = start.indexOf("if (com.winlator.cmod.agvn.AgvnElectra.noLock()) { // AGVN: Electra's shared movie");
-        assertTrue(gate > 0 && start.indexOf("AgvnElectra.withNoUbwc(", gate) - gate < 300);
-        // after the game's own settings are put in, or a game with its own TU_DEBUG would lose it
-        assertTrue(gate > start.indexOf("envVars.putAll(overrideEnvVars);"));
-        assertTrue(gate > start.indexOf("envVars.putAll(shortcut.getExtra(\"envVars\"));"));
+        assertFalse(new String(Files.readAllBytes(activity.toPath()), StandardCharsets.UTF_8).contains("noubwc"));
     }
 }

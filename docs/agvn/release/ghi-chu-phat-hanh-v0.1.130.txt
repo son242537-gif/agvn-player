@@ -1,0 +1,5 @@
+AGVN Player v0.1.130 - agvn.io
+
+Sửa lỗi:
+- Game Unreal có phim (ví dụ Pukey Goddess Shot Trick) trên máy dùng driver Turnip: phim còn sọc ngang nhấp nháy. Bản trước thử tắt kiểu nén ảnh của driver nhưng không có tác dụng, nên bản này bỏ cách đó và đổi cách game chuyển khung hình của phim. Đây vẫn là lần thử: nếu còn sọc, hoặc phim mất hình, bạn mở game tới đoạn có phim rồi bấm "Gửi nhật ký" giúp nhé. Game khác không đổi gì.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

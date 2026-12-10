@@ -47,9 +47,8 @@ public final class AgvnElectra {
      * ("!status && vkAcquireNextImageKHR", POCO F8 Pro, 10/12/2026). Never hidden again; kept as the name to refuse.
      */
     static final String SEMAPHORE = "VK_KHR_external_semaphore_fd";
-    static final String NO_UBWC = "noubwc";
     /** Electra's decoder: frames out the way before UE 5.4's (Electra.Win.*UseOldOutputPath). */
-    static final Map<String, String> CVARS;
+    static final Map<String, String> CVARS = cvars(true);
     private static final int BLOCK = 1 << 20;
     /**
      * "1": at the game's last start the driver refused memory with room left ({@link AgvnGpuAllocWatch}). Its next
@@ -64,11 +63,17 @@ public final class AgvnElectra {
     private static volatile boolean driverLog;
     private static volatile boolean noLock;
 
-    static {
+    /**
+     * Pure: the Engine.ini lines. {@code old} false: UE's own way since 5.4, written as "0" over what an earlier
+     * start wrote. The old way put the picture on the screen with thin lines across it, each row's a fixed 15% of
+     * the width further along than the row before (POCO F8 Pro, 0.1.128 and 0.1.129, 10/12/2026): frames copied
+     * with a wrong row length. Turnip without its compression (noubwc, 0.1.129) changed nothing and is gone.
+     */
+    static Map<String, String> cvars(boolean old) {
         Map<String, String> c = new LinkedHashMap<>();
-        c.put("Electra.Win.H264UseOldOutputPath", "1");
-        c.put("Electra.Win.H265UseOldOutputPath", "1");
-        CVARS = Collections.unmodifiableMap(c);
+        c.put("Electra.Win.H264UseOldOutputPath", old ? "1" : "0");
+        c.put("Electra.Win.H265UseOldOutputPath", old ? "1" : "0");
+        return Collections.unmodifiableMap(c);
     }
 
     private AgvnElectra() {}
@@ -109,7 +114,7 @@ public final class AgvnElectra {
             String left = driverConfig == null ? "" : value(driverConfig.get(AgvnGpuAlloc.KEY));
             if (turnip && shared && !AgvnGpuAlloc.hidden(left)) { // the memory is shared; the lock cannot be made
                 noLock = true;
-                said.append(", DXVK không dùng khoá của texture chia sẻ, Turnip không nén ảnh (noubwc)");
+                said.append(", DXVK không dùng khoá của texture chia sẻ");
             }
             File gameDir = new File(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR));
             File exe = AgvnEngineLogs.exe(s);
@@ -117,8 +122,8 @@ public final class AgvnElectra {
             if (relative != null) {
                 File user = new File(s.container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
                 UeIniWriter.apply(user, UeIniWriter.projectName(gameDir, relative),
-                        Collections.singletonMap(UeIniWriter.POOL_SECTION, CVARS));
-                said.append(", Engine.ini: Electra.Win.H264/H265UseOldOutputPath=1");
+                        Collections.singletonMap(UeIniWriter.POOL_SECTION, cvars(!noLock)));
+                said.append(", Engine.ini: Electra.Win.H264/H265UseOldOutputPath=").append(noLock ? "0" : "1");
             }
             if ("1".equals(s.getExtra(EXTRA_DRIVER_LOG))) { // one start: the log is slow to write
                 s.putExtra(EXTRA_DRIVER_LOG, null);
@@ -137,18 +142,6 @@ public final class AgvnElectra {
     /** After {@link #prepare}: true when this start's DXVK goes without the keyed mutex (AgvnDxvkKeyedMutex). */
     public static boolean noLock() {
         return noLock;
-    }
-
-    /**
-     * Pure: Turnip's options ({@code TU_DEBUG}, null or "" for none) with "noubwc" added. With the texture shared
-     * and no lock the movies had a picture, crossed by thin white lines that flicker (POCO F8 Pro, 0.1.128,
-     * 10/12/2026): Turnip keeps pictures compressed in the GPU's own way (UBWC), and a picture two devices share
-     * may be read with the other device's stale compression flags. Without UBWC there are none.
-     */
-    public static String withNoUbwc(String tuDebug) {
-        String now = value(tuDebug);
-        for (String flag : now.split(",")) if (flag.trim().equals(NO_UBWC)) return now;
-        return now.isEmpty() ? NO_UBWC : now + "," + NO_UBWC;
     }
 
     /** After {@link #prepare}: true when this start has the driver's layer write all it does (WRAPPER_LOG_LEVEL). */

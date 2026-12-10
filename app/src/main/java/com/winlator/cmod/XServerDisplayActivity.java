@@ -1317,11 +1317,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
             envVars.putAll(overrideEnvVars);
             overrideEnvVars.clear();
         }
-        if (com.winlator.cmod.agvn.AgvnElectra.noLock()) { // AGVN: Electra's shared movie texture, read uncompressed;
-            // after the game's and the container's own TU_DEBUG, which stay
-            envVars.put("TU_DEBUG", com.winlator.cmod.agvn.AgvnElectra.withNoUbwc(
-                    envVars.has("TU_DEBUG") ? envVars.get("TU_DEBUG") : ""));
-        }
 
         environment = new XEnvironment(this, imageFs);
         environment.addComponent(
