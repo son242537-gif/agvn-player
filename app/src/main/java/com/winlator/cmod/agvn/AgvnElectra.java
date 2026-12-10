@@ -61,6 +61,7 @@ public final class AgvnElectra {
     static final String EXTRA_REFUSED = "agvnElectraRefused";
     private static volatile String note;
     private static volatile boolean driverLog;
+    private static volatile boolean noLock;
 
     static {
         Map<String, String> c = new LinkedHashMap<>();
@@ -79,6 +80,7 @@ public final class AgvnElectra {
     public static boolean prepare(android.content.Context ctx, Shortcut s, Map<String, String> driverConfig) {
         note = null;
         driverLog = false;
+        noLock = false;
         try {
             if (s == null || !seen(s)) return false;
             StringBuilder said = new StringBuilder("Game Unreal phát phim bằng Electra Player: có DXGI device manager");
@@ -103,6 +105,11 @@ public final class AgvnElectra {
                 driverConfig.put(AgvnGpuAlloc.KEY, now.isEmpty() ? AgvnGpuAlloc.EXTENSION : now + "," + AgvnGpuAlloc.EXTENSION);
                 said.append(", ẩn ").append(AgvnGpuAlloc.EXTENSION);
             }
+            String left = driverConfig == null ? "" : value(driverConfig.get(AgvnGpuAlloc.KEY));
+            if (turnip && shared && !AgvnGpuAlloc.hidden(left)) { // the memory is shared; the lock cannot be made
+                noLock = true;
+                said.append(", DXVK không dùng khoá của texture chia sẻ");
+            }
             File gameDir = new File(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR));
             File exe = AgvnEngineLogs.exe(s);
             String relative = AgvnProfileSettings.relative(gameDir, exe);
@@ -124,6 +131,11 @@ public final class AgvnElectra {
             Log.w("AGVN", "Electra settings not applied", e);
             return false;
         }
+    }
+
+    /** After {@link #prepare}: true when this start's DXVK goes without the keyed mutex (AgvnDxvkKeyedMutex). */
+    public static boolean noLock() {
+        return noLock;
     }
 
     /** After {@link #prepare}: true when this start has the driver's layer write all it does (WRAPPER_LOG_LEVEL). */

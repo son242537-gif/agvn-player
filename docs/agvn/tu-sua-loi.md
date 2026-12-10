@@ -5464,6 +5464,16 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - **Còn một hướng:** để DXVK tự coi keyed mutex là không có (nó không tìm thấy `VK_KHR_win32_keyed_mutex`) mà
     không đụng tới driver: vá DXVK (dựng lại, hoặc sửa bản `d3d11.dll` đã giải nén cho game Electra). Chưa làm; chưa
     ai thấy trạng thái "chia sẻ được, không khoá" chạy tới đoạn phim, nên chưa biết nó có ra hình không.
+- **0.1.128 (bản thử; anh Sơn: "sửa đi"): `AgvnDxvkKeyedMutex`.** `d3d11.dll` của DXVK 2.3.1 nêu tên
+  `VK_KHR_win32_keyed_mutex` đúng một chỗ (đã kiểm trên tệp trong app). Với game Electra trên Turnip, đã có
+  `sharedgpures.sys` và không ẩn phần xuất, app đổi chữ cuối của tên đó trong bản `d3d11.dll` của container (một
+  byte), nên DXVK không tìm thấy phần mở rộng và tự đi đường không khoá (`AcquireSync: Not supported`, trả S_OK).
+  - Container dùng chung: tệp đánh dấu `d3d11.dll.agvn-no-keyed-mutex` nằm cạnh; lần mở kế tiếp của bất kỳ game
+    nào khác trả byte đó về như cũ. `d3d11.dll` không phải của DXVK này (WineD3D, bản cũ) thì không đụng.
+  - `su-kien.txt` ghi ", DXVK không dùng khoá của texture chia sẻ".
+  - **Đọc nhật ký 0.1.128:** phải hết `create_keyed_mutex`/`import_keyed_mutex`, có một dòng `AcquireSync: Not
+    supported`, không có `vkAcquireNextImageKHR`. Phim có hình: xong. Vẫn xanh: lỗi không nằm ở khoá (nghi định dạng
+    NV12 của texture chia sẻ, hoặc việc chép giữa hai device); khi đó chỉ còn dựng lại DXVK có sửa.
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
