@@ -22,11 +22,15 @@ import java.util.List;
  */
 public final class AgvnGpuAllocWatch implements Callback<String> {
     private static final String TAG = "AGVN", FAILED = "DxvkMemoryAllocator: Memory allocation failed";
+    static final int BEFORE = 40, SAID_CHARS = 3000;
 
     private final XServerDisplayActivity activity;
     private final Handler handler = new Handler(Looper.getMainLooper());
     /** Wine's lines from the last failed allocation on, while DXVK prints its heaps (Wine's output thread). */
     private final List<String> since = new ArrayList<>();
+    /** Wine's last lines before the failed allocation, when the driver writes all it does ({@link AgvnElectra}). */
+    private final java.util.ArrayDeque<String> before = new java.util.ArrayDeque<>();
+    private volatile String driverSaid;
     private volatile boolean told;
 
     private AgvnGpuAllocWatch(XServerDisplayActivity activity) {
@@ -41,8 +45,16 @@ public final class AgvnGpuAllocWatch implements Callback<String> {
     @Override
     public void call(String line) {
         if (line == null || told) return;
-        if (line.contains(FAILED)) since.clear();
-        else if (since.isEmpty()) return;
+        if (line.contains(FAILED)) {
+            since.clear();
+            driverSaid = said(before);
+        } else if (since.isEmpty()) {
+            if (AgvnElectra.driverLog() && !line.startsWith("info:")) {
+                if (before.size() >= BEFORE) before.removeFirst();
+                before.addLast(line);
+            }
+            return;
+        }
         since.add(line);
         if (since.size() > AgvnGpuAlloc.SCAN_LINES) {
             since.clear();
@@ -58,6 +70,8 @@ public final class AgvnGpuAllocWatch implements Callback<String> {
         AgvnSessionLog.event("Driver đồ họa không cấp bộ nhớ cho game dù bộ nhớ đồ họa còn trống (DxvkMemoryAllocator)");
         Log.i(TAG, "GPU memory refused with room left");
         Shortcut s = activity.agvnShortcut();
+        if (driverSaid != null) AgvnSessionLog.event("Driver ghi ngay trước khi từ chối: " + driverSaid);
+        else if (s != null) AgvnElectra.refused(s); // an Electra game: its next start has the driver tell why
         boolean fix = s != null && AgvnFixes.dxvk(s)
                 && !AgvnGpuAlloc.hidden(AgvnFixEdits.configValue(AgvnFixes.driverConfig(s), AgvnGpuAlloc.KEY, ';'));
         String detail = activity.getString(R.string.agvn_gpu_refused_detail)
@@ -67,6 +81,13 @@ public final class AgvnGpuAllocWatch implements Callback<String> {
         choices.add(new AgvnWarningBar.Choice(fix ? R.string.agvn_black_wait : R.string.agvn_movie_ok, null));
         AgvnWarningBar.show(activity, activity.getString(R.string.agvn_gpu_refused_title), detail,
                 choices.toArray(new AgvnWarningBar.Choice[0]));
+    }
+
+    /** Pure: the lines kept, oldest first, as one line of the session's events; null when there is none. */
+    static String said(java.util.Collection<String> lines) {
+        if (lines.isEmpty()) return null;
+        String all = String.join(" | ", lines);
+        return all.length() > SAID_CHARS ? "…" + all.substring(all.length() - SAID_CHARS) : all;
     }
 
     /** The driver's shared memory hidden for the game, which starts again at once. */

@@ -60,4 +60,30 @@ public class AgvnElectraTest {
         assertTrue(ini, ini.contains("Electra.Win.H264UseOldOutputPath=1"));
         assertTrue(ini, ini.contains("Electra.Win.H265UseOldOutputPath=1"));
     }
+
+    /** Turnip refused the exportable memory too (Xiaomi 25053RT47C, 0.1.123, 10/12/2026): the next start tells why. */
+    @Test
+    public void afterARefusalTheNextStartHasTheDriverWriteAllItDoes() throws Exception {
+        String dir = "src/main/java/com/winlator/cmod/";
+        String watch = new String(Files.readAllBytes(new File(dir + "agvn/AgvnGpuAllocWatch.java").toPath()),
+                StandardCharsets.UTF_8);
+        String electra = new String(Files.readAllBytes(new File(dir + "agvn/AgvnElectra.java").toPath()),
+                StandardCharsets.UTF_8);
+        String start = new String(Files.readAllBytes(new File(dir + "XServerDisplayActivity.java").toPath()),
+                StandardCharsets.UTF_8);
+        assertTrue(watch.contains("else if (s != null) AgvnElectra.refused(s);"));
+        // one start only: the mark goes as it is read
+        assertTrue(electra.indexOf("s.putExtra(EXTRA_DRIVER_LOG, null);") < electra.indexOf("driverLog = true;"));
+        assertTrue(start.contains("envVars.put(\"WRAPPER_LOG_LEVEL\", all ? \"debug\" : \"error\");"));
+        assertTrue("a player's own level still wins", start.contains("if (!envVars.has(\"WRAPPER_LOG_LEVEL\"))"));
+        assertTrue(start.indexOf("AgvnElectra.prepare(") < start.indexOf("extractGraphicsDriverFiles();"));
+        // what the driver wrote before it refused goes into the session's events, the newest kept
+        assertEquals(null, AgvnGpuAllocWatch.said(Collections.<String>emptyList()));
+        assertEquals("a | b", AgvnGpuAllocWatch.said(java.util.Arrays.asList("a", "b")));
+        char[] many = new char[AgvnGpuAllocWatch.SAID_CHARS + 50];
+        java.util.Arrays.fill(many, 'x');
+        String cut = AgvnGpuAllocWatch.said(java.util.Arrays.asList(new String(many), "last"));
+        assertTrue(cut.startsWith("\u2026") && cut.endsWith(" | last"));
+        assertEquals(AgvnGpuAllocWatch.SAID_CHARS + 1, cut.length());
+    }
 }

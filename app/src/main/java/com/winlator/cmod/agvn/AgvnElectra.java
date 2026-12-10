@@ -43,7 +43,15 @@ public final class AgvnElectra {
     /** Electra's decoder: frames out the way before UE 5.4's (Electra.Win.*UseOldOutputPath). */
     static final Map<String, String> CVARS;
     private static final int BLOCK = 1 << 20;
+    /**
+     * "1": at the game's last start the driver refused memory with room left ({@link AgvnGpuAllocWatch}). Its next
+     * start, once, has the driver's layer (Wrapper) write all it does, so that the log tells why: Turnip refused the
+     * exportable memory of Electra's shared texture too (Xiaomi 25053RT47C, Adreno 825, 0.1.123, 10/12/2026), and
+     * its errors alone said nothing.
+     */
+    static final String EXTRA_DRIVER_LOG = "agvnElectraDriverLog";
     private static volatile String note;
+    private static volatile boolean driverLog;
 
     static {
         Map<String, String> c = new LinkedHashMap<>();
@@ -61,6 +69,7 @@ public final class AgvnElectra {
      */
     public static boolean prepare(android.content.Context ctx, Shortcut s, Map<String, String> driverConfig) {
         note = null;
+        driverLog = false;
         try {
             if (s == null || !seen(s)) return false;
             StringBuilder said = new StringBuilder("Game Unreal phát phim bằng Electra Player: có DXGI device manager");
@@ -82,12 +91,30 @@ public final class AgvnElectra {
                         Collections.singletonMap(UeIniWriter.POOL_SECTION, CVARS));
                 said.append(", Engine.ini: Electra.Win.H264/H265UseOldOutputPath=1");
             }
+            if ("1".equals(s.getExtra(EXTRA_DRIVER_LOG))) { // one start: the log is slow to write
+                s.putExtra(EXTRA_DRIVER_LOG, null);
+                s.saveData();
+                driverLog = true;
+                said.append("; lần mở này driver ghi nhật ký đầy đủ (lần trước nó từ chối cấp bộ nhớ)");
+            }
             note = said.toString();
             return true;
         } catch (IOException | RuntimeException e) {
             Log.w("AGVN", "Electra settings not applied", e);
             return false;
         }
+    }
+
+    /** After {@link #prepare}: true when this start has the driver's layer write all it does (WRAPPER_LOG_LEVEL). */
+    public static boolean driverLog() {
+        return driverLog;
+    }
+
+    /** The driver refused memory with room left: an Electra game's next start tells why. Saves the shortcut. */
+    static void refused(Shortcut s) {
+        if (!found(s) || driverLog || "1".equals(s.getExtra(EXTRA_DRIVER_LOG))) return;
+        s.putExtra(EXTRA_DRIVER_LOG, "1");
+        s.saveData();
     }
 
     /** True when the game was seen to have Electra ({@link #prepare} reads it first); reads nothing. */

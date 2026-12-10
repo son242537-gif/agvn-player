@@ -5406,6 +5406,17 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - **Còn hai hướng, đều chưa làm và đều là việc lớn:** (1) tìm vì sao lớp Wrapper cùng Turnip trên KGSL từ chối bộ
     nhớ xuất được: cần một nhật ký với `WRAPPER_LOG_LEVEL=debug` trong `env` của `agvn-profile.json`; (2) vá DXVK để
     hai device D3D11 trong cùng một tiến trình chia nhau texture mà không cần bộ nhớ xuất, rồi dựng lại DXVK.
+- **Hướng (1), làm ở 0.1.124 (anh Sơn chọn, 10/12/2026):** app tự lấy nhật ký đó, người chơi không phải sửa tệp.
+  - Game Electra bị driver từ chối bộ nhớ (`AgvnGpuAllocWatch`) thì được đánh dấu (`AgvnElectra.EXTRA_DRIVER_LOG`).
+    **Lần mở kế tiếp, một lần duy nhất,** lớp Wrapper chạy với `WRAPPER_LOG_LEVEL=debug`; `su-kien.txt` ghi "lần mở
+    này driver ghi nhật ký đầy đủ".
+  - Khi lại bị từ chối, app chép 40 dòng Wrapper ghi ngay trước đó vào `su-kien.txt` ("Driver ghi ngay trước khi từ
+    chối: …"), vì `wine-cuoi.txt` chỉ giữ phần đuôi.
+  - Lớp Wrapper trong app có bốn cách cấp bộ nhớ (`WRAPPER_RESOURCE_TYPE`: auto, opaque, ahb, dmabuf; đọc từ chuỗi
+    trong `libvulkan_wrapper.so`) và các câu báo lỗi riêng ("Failed to get opaque fd", "Failed to import dmaheap
+    memory", "Failed to allocate ahb memory"). Nhật ký sẽ cho biết nó dùng cách nào và hỏng ở đâu; khi đó có thể thử
+    cách khác cho game Electra.
+  - **Cần từ máy:** mở game tới phim hai lần (lần đầu để bị từ chối, lần hai để ghi), rồi "Gửi nhật ký".
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
