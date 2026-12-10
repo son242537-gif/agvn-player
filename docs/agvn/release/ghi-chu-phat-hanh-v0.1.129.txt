@@ -1,0 +1,5 @@
+AGVN Player v0.1.129 - agvn.io
+
+Sửa lỗi:
+- Game Unreal có phim (ví dụ Pukey Goddess Shot Trick) trên máy dùng driver Turnip: phim đã có hình từ bản trước nhưng bị sọc ngang trắng nhấp nháy. Bản này tắt kiểu nén ảnh của driver cho game loại này, là chỗ nghi gây sọc. Đây là lần thử, chưa chắc đã hết: nếu còn sọc, bạn mở game tới đoạn có phim rồi bấm "Gửi nhật ký" giúp nhé. Game khác không đổi gì.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

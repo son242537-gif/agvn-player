@@ -47,6 +47,7 @@ public final class AgvnElectra {
      * ("!status && vkAcquireNextImageKHR", POCO F8 Pro, 10/12/2026). Never hidden again; kept as the name to refuse.
      */
     static final String SEMAPHORE = "VK_KHR_external_semaphore_fd";
+    static final String NO_UBWC = "noubwc";
     /** Electra's decoder: frames out the way before UE 5.4's (Electra.Win.*UseOldOutputPath). */
     static final Map<String, String> CVARS;
     private static final int BLOCK = 1 << 20;
@@ -108,7 +109,7 @@ public final class AgvnElectra {
             String left = driverConfig == null ? "" : value(driverConfig.get(AgvnGpuAlloc.KEY));
             if (turnip && shared && !AgvnGpuAlloc.hidden(left)) { // the memory is shared; the lock cannot be made
                 noLock = true;
-                said.append(", DXVK không dùng khoá của texture chia sẻ");
+                said.append(", DXVK không dùng khoá của texture chia sẻ, Turnip không nén ảnh (noubwc)");
             }
             File gameDir = new File(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR));
             File exe = AgvnEngineLogs.exe(s);
@@ -136,6 +137,18 @@ public final class AgvnElectra {
     /** After {@link #prepare}: true when this start's DXVK goes without the keyed mutex (AgvnDxvkKeyedMutex). */
     public static boolean noLock() {
         return noLock;
+    }
+
+    /**
+     * Pure: Turnip's options ({@code TU_DEBUG}, null or "" for none) with "noubwc" added. With the texture shared
+     * and no lock the movies had a picture, crossed by thin white lines that flicker (POCO F8 Pro, 0.1.128,
+     * 10/12/2026): Turnip keeps pictures compressed in the GPU's own way (UBWC), and a picture two devices share
+     * may be read with the other device's stale compression flags. Without UBWC there are none.
+     */
+    public static String withNoUbwc(String tuDebug) {
+        String now = value(tuDebug);
+        for (String flag : now.split(",")) if (flag.trim().equals(NO_UBWC)) return now;
+        return now.isEmpty() ? NO_UBWC : now + "," + NO_UBWC;
     }
 
     /** After {@link #prepare}: true when this start has the driver's layer write all it does (WRAPPER_LOG_LEVEL). */
