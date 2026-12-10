@@ -111,4 +111,22 @@ public class AgvnElectraTest {
         assertFalse(electra.contains("+ SEMAPHORE") || electra.contains("? SEMAPHORE"));
         assertFalse(electra.contains("driverConfig.put(AgvnGpuAlloc.KEY, left"));
     }
+
+    /** A picture at last, crossed by thin white lines that flicker (0.1.128): Turnip's compression is left out. */
+    @Test
+    public void theSharedPictureIsKeptUncompressedOnTurnip() throws Exception {
+        assertEquals("noubwc", AgvnElectra.withNoUbwc(null));
+        assertEquals("noubwc", AgvnElectra.withNoUbwc(""));
+        assertEquals("gmem,noubwc", AgvnElectra.withNoUbwc("gmem"));
+        assertEquals("the player's own options stay, once", "noconform,noubwc",
+                AgvnElectra.withNoUbwc("noconform,noubwc"));
+        File activity = new File("src/main/java/com/winlator/cmod/XServerDisplayActivity.java");
+        String start = new String(Files.readAllBytes(activity.toPath()), StandardCharsets.UTF_8);
+        // only for the start that shares the texture without a lock
+        int gate = start.indexOf("if (com.winlator.cmod.agvn.AgvnElectra.noLock()) { // AGVN: Electra's shared movie");
+        assertTrue(gate > 0 && start.indexOf("AgvnElectra.withNoUbwc(", gate) - gate < 300);
+        // after the game's own settings are put in, or a game with its own TU_DEBUG would lose it
+        assertTrue(gate > start.indexOf("envVars.putAll(overrideEnvVars);"));
+        assertTrue(gate > start.indexOf("envVars.putAll(shortcut.getExtra(\"envVars\"));"));
+    }
 }

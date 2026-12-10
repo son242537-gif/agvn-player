@@ -5481,6 +5481,12 @@ với `TypeError: mCrypto.scryptSync is not a function`.
     còn không khi tắt ghi log.
   - Sọc ngang: chưa biết là hiệu ứng của chính game (kiểu màn hình CRT) hay lỗi (hai device dùng chung texture không
     khoá, hoặc bước chép khung NV12). Cần ảnh cùng màn đó trên PC, và một nhật ký khi không ghi log chi tiết.
+  - Anh Sơn xác nhận cùng ngày: sọc trắng **là lỗi**, có trong mọi phim, và **chạy nhấp nháy**.
+- **0.1.129 (bản thử): `TU_DEBUG=noubwc` cho lượt chơi chia sẻ texture không khoá** (`AgvnElectra.withNoUbwc`).
+  Suy đoán: Turnip nén ảnh theo UBWC, và ảnh hai device dùng chung bị đọc bằng thông tin nén cũ của device kia; ô nén
+  của UBWC thấp 8 dòng, khớp với các vệt ngang mảnh, đều. Bản Turnip 26.2.0 trong app có tuỳ chọn này (đọc từ chuỗi
+  trong `vulkan.ad07xx.so`). Chỉ game Electra trên Turnip; tuỳ chọn `TU_DEBUG` người chơi tự đặt vẫn giữ.
+  - **Nếu còn sọc:** không phải do UBWC; còn lại là đọc khung khi đang ghi dở (thiếu khoá), cần cách đồng bộ khác.
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
