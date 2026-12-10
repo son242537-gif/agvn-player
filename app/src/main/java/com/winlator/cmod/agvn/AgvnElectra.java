@@ -40,6 +40,8 @@ public final class AgvnElectra {
     /** "&lt;size&gt;@&lt;time&gt;=1" or "=0": what the exe of that size and time said. */
     static final String EXTRA_SEEN = "agvnElectraSeen";
     static final String NAME = "ElectraPlayer";
+    /** The driver's exportable semaphores, which Wine builds a shared texture's keyed mutex on. */
+    static final String SEMAPHORE = "VK_KHR_external_semaphore_fd";
     /** Electra's decoder: frames out the way before UE 5.4's (Electra.Win.*UseOldOutputPath). */
     static final Map<String, String> CVARS;
     private static final int BLOCK = 1 << 20;
@@ -95,6 +97,16 @@ public final class AgvnElectra {
                 String now = value(driverConfig.get(AgvnGpuAlloc.KEY));
                 driverConfig.put(AgvnGpuAlloc.KEY, now.isEmpty() ? AgvnGpuAlloc.EXTENSION : now + "," + AgvnGpuAlloc.EXTENSION);
                 said.append(", ẩn ").append(AgvnGpuAlloc.EXTENSION);
+            }
+            String left = driverConfig == null ? "" : value(driverConfig.get(AgvnGpuAlloc.KEY));
+            if (turnip && shared && !AgvnGpuAlloc.hidden(left) && !left.contains(SEMAPHORE)) {
+                // With the memory shared, the texture's lock still failed: Wine makes a keyed mutex of a semaphore
+                // it can export, which Turnip on KGSL cannot make ("create_keyed_mutex Failed to create semaphore,
+                // vr -1000072003", then "import_keyed_mutex No smeaphore handle" at every frame; the movies stayed
+                // green, POCO F8 Pro, 0.1.125, 10/12/2026). Without the driver's exportable semaphores Wine should
+                // offer no keyed mutex, and DXVK then shares the texture without a lock.
+                driverConfig.put(AgvnGpuAlloc.KEY, left.isEmpty() ? SEMAPHORE : left + "," + SEMAPHORE);
+                said.append(", ẩn ").append(SEMAPHORE).append(" (bỏ khoá của texture chia sẻ)");
             }
             File gameDir = new File(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR));
             File exe = AgvnEngineLogs.exe(s);

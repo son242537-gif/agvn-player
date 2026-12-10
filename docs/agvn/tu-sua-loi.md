@@ -5449,6 +5449,12 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - **Hướng thử tiếp nếu vẫn chưa có hình:** ẩn `VK_KHR_external_semaphore_fd` của driver cho game Electra, để Wine
     không quảng cáo keyed mutex và DXVK bỏ qua việc khoá (`AcquireSync` trả S_OK) trong khi texture vẫn chia sẻ
     được. Đây là suy đoán từ cách winevulkan của Proton ghép phần mở rộng, chưa kiểm được ở đây.
+  - **Người gửi xác nhận (10/12/2026): phim có tiếng, hình vẫn xanh lá.** Hướng trên làm ở 0.1.126
+    (`AgvnElectra.SEMAPHORE`): chỉ game Electra, chỉ trên Turnip, chỉ khi đã có `sharedgpures.sys` và phần xuất bộ nhớ
+    không bị ẩn. `su-kien.txt` ghi ", ẩn VK_KHR_external_semaphore_fd (bỏ khoá của texture chia sẻ)".
+  - **Đọc nhật ký 0.1.126 thế nào:** hết `create_keyed_mutex`/`import_keyed_mutex` và có `AcquireSync: Not
+    supported` một lần: suy đoán đúng, khoá đã bỏ; nếu vẫn xanh thì lỗi nằm chỗ khác (định dạng NV12 của texture chia
+    sẻ, hoặc Electra cần khoá thật). Vẫn còn hai dòng lỗi đó: Wine không dựa vào phần mở rộng này, phải vá DXVK.
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
