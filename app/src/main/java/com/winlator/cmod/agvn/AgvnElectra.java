@@ -50,8 +50,8 @@ public final class AgvnElectra {
      * its errors alone said nothing.
      */
     static final String EXTRA_DRIVER_LOG = "agvnElectraDriverLog";
-    /** "1": the one start that asks a driver again for memory the game's setting hides has been made. */
-    static final String EXTRA_ASKED_ONCE = "agvnElectraAskedOnce";
+    /** "1": memory was refused with Wine's shared-memory driver in place: a setting that hides the export holds. */
+    static final String EXTRA_REFUSED = "agvnElectraRefused";
     private static volatile String note;
     private static volatile boolean driverLog;
 
@@ -79,14 +79,15 @@ public final class AgvnElectra {
                     DriverSafety.resolveUsable(ctx, value(driverConfig.get("version")).isEmpty() ? AgvnFixes.SYSTEM
                             : value(driverConfig.get("version"))));
             String hid = driverConfig == null ? "" : value(driverConfig.get(AgvnGpuAlloc.KEY));
-            if (turnip && AgvnGpuAlloc.hidden(hid) && !"1".equals(s.getExtra(EXTRA_ASKED_ONCE))) {
-                // the game's own setting hides the export (the player took "Tắt bộ nhớ đồ họa chia sẻ" after a
-                // refusal: POCO F8 Pro, Adreno 830, 0.1.124, 10/12/2026), so the driver is never asked again and
-                // never tells why it refused. One start asks it again with its log on; the setting stays.
+            // shared textures need Wine's own driver for them, which the Proton 9 container lacked (AgvnSharedGpu)
+            boolean shared = AgvnSharedGpu.ensure(AgvnWineMono.wineDir(ctx, s), s.container.getRootDir());
+            said.append(shared ? ", có " : ", thiếu ").append(AgvnSharedGpu.NAME);
+            if (turnip && AgvnGpuAlloc.hidden(hid) && shared && !"1".equals(s.getExtra(EXTRA_REFUSED))) {
+                // the game's own setting hides the export: the player took "Tắt bộ nhớ đồ họa chia sẻ" after a
+                // refusal that came of the missing driver (POCO F8 Pro, Adreno 830, 10/12/2026). With the driver
+                // there the hiding is lifted for the session, until memory is refused again; the setting stays.
                 driverConfig.put(AgvnGpuAlloc.KEY, without(hid, AgvnGpuAlloc.EXTENSION));
-                s.putExtra(EXTRA_ASKED_ONCE, "1");
-                s.putExtra(EXTRA_DRIVER_LOG, "1");
-                said.append(", Turnip: lần mở này xin lại bộ nhớ chia sẻ một lần để ghi vì sao driver từ chối");
+                said.append(", Turnip: dùng lại bộ nhớ chia sẻ cho phim (cài đặt của game vẫn giữ)");
             } else if (turnip && AgvnGpuAlloc.hidden(hid)) {
                 said.append(", Turnip: bộ nhớ chia sẻ đang tắt theo cài đặt của game");
             } else if (turnip) said.append(", Turnip: để bộ nhớ chia sẻ cho phim");
@@ -127,6 +128,8 @@ public final class AgvnElectra {
     static void refused(Shortcut s) {
         if (!found(s) || driverLog || "1".equals(s.getExtra(EXTRA_DRIVER_LOG))) return;
         s.putExtra(EXTRA_DRIVER_LOG, "1");
+        File driver = new File(s.container.getRootDir(), AgvnSharedGpu.IN_CONTAINER);
+        if (driver.isFile()) s.putExtra(EXTRA_REFUSED, "1");
         s.saveData();
     }
 

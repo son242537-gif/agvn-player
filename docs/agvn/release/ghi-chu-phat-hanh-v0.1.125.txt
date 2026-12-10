@@ -1,5 +1,5 @@
 AGVN Player v0.1.125 - agvn.io
 
 Sửa lỗi:
-- Game Unreal có phim vẫn đen (ví dụ Pukey Goddess Shot Trick): bản này vẫn chưa sửa được phim, chỉ giúp tìm nguyên nhân. Với game đã từng chọn "Tắt bộ nhớ đồ họa chia sẻ", app chạy một lần chẩn đoán ở lần mở kế tiếp: xin lại bộ nhớ đó và ghi nhật ký driver đầy đủ (lần đó game có thể chậm hoặc đứng ở đoạn phim). Cài đặt của game không đổi; các lần mở sau như cũ. Bạn mở game tới đoạn có phim rồi bấm "Gửi nhật ký" giúp nhé.
+- Game Unreal có phim đen hoặc xanh lá (ví dụ Pukey Goddess Shot Trick): đã tìm ra nguyên nhân. Trong môi trường Windows của app thiếu một tệp driver nhỏ lo việc chia sẻ bộ nhớ đồ họa, nên khung phim không lên được màn hình. Bản này đặt tệp đó vào đúng chỗ khi mở game loại này. Game từng được chọn "Tắt bộ nhớ đồ họa chia sẻ" không cần đổi lại gì. Nếu phim vẫn chưa có hình, bạn mở game tới đoạn có phim hai lần rồi bấm "Gửi nhật ký" giúp nhé.
 Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

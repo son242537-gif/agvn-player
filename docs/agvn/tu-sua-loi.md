@@ -5421,10 +5421,23 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   của game ở máy này đã ẩn `VK_KHR_external_memory_fd` (người chơi chọn "Tắt bộ nhớ đồ họa chia sẻ" sau lần bị từ
   chối ở 0.1.102), nên driver không bị xin nữa, DXVK chỉ báo `Failed to create shared resource`, và không có lần từ
   chối nào để kích hoạt việc ghi. Tức là Turnip từ chối trên cả Adreno 830 lẫn 825.
-  - **0.1.125:** game Electra trên Turnip mà cài đặt đang ẩn phần xuất thì **một lần mở duy nhất**
-    (`AgvnElectra.EXTRA_ASKED_ONCE`) app bỏ ẩn cho lượt đó và bật nhật ký driver; cài đặt của game không bị ghi đè.
-  - **Cần từ máy:** cập nhật, mở game tới phim **một lần**, rồi "Gửi nhật ký". `su-kien.txt` phải có "xin lại bộ nhớ
-    chia sẻ một lần" và, nếu bị từ chối, "Driver ghi ngay trước khi từ chối: …".
+- **Nguyên nhân thật, đọc từ nhật ký driver đầy đủ của 0.1.124 (POCO F8 Pro, 10/12/2026): không phải Turnip.**
+  - `load_dll Failed to load module L"C:\\windows\\system32\\drivers\\sharedgpures.sys"; status=c0000135`, rồi
+    `ZwLoadDriver failed to create driver ...\\Services\\SharedGpuResources`, rồi mỗi khung phim:
+    `err:vulkan:create_gpu_resource Failed to load open a shared resource handle, status 0xc0000034` và
+    `DxvkMemoryAllocator: Memory allocation failed`.
+  - `sharedgpures.sys` là driver của Wine (Proton) lo bộ nhớ đồ hoạ chia sẻ giữa hai device. Gói Proton 9 arm64ec
+    có tệp này (`lib/wine/aarch64-windows/`), registry của container có dịch vụ `SharedGpuResources`, nhưng **mẫu
+    container arm64ec thiếu tệp trong `system32/drivers`** (mẫu x86_64 thì có). Dịch vụ không chạy, mọi texture
+    chia sẻ đều hỏng. Những lần "driver từ chối cấp bộ nhớ" trước đây ở game này là do vậy.
+  - **Sửa ở 0.1.125 (`AgvnSharedGpu`):** game Electra, trước khi Wine chạy, được chép tệp đó từ chính bản Wine của nó
+    vào container nếu thiếu. `su-kien.txt` ghi ", có sharedgpures.sys". Game đang ẩn phần xuất (đã chọn "Tắt bộ nhớ
+    đồ họa chia sẻ") thì trên Turnip được bỏ ẩn cho từng lượt chơi, tới khi bị từ chối lần nữa khi đã có driver
+    (`AgvnElectra.EXTRA_REFUSED`); cài đặt của game không bị ghi đè.
+  - **Chưa biết:** có driver rồi thì Turnip có cấp bộ nhớ xuất được không, và DXVK 2.3.1 báo keyed mutex "not
+    supported" có còn cản không. Chỉ áp cho game Electra; game khác chưa đổi gì, dù cùng thiếu tệp.
+  - **Thử máy:** mở game tới phim. Có hình: xong. Chưa có: mở lần nữa (lần hai ghi nhật ký driver) rồi "Gửi nhật ký";
+    xem còn dòng `sharedgpures.sys ... c0000135` không.
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
