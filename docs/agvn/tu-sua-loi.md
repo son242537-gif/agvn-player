@@ -5417,6 +5417,14 @@ với `TypeError: mCrypto.scryptSync is not a function`.
     memory", "Failed to allocate ahb memory"). Nhật ký sẽ cho biết nó dùng cách nào và hỏng ở đâu; khi đó có thể thử
     cách khác cho game Electra.
   - **Cần từ máy:** mở game tới phim hai lần (lần đầu để bị từ chối, lần hai để ghi), rồi "Gửi nhật ký".
+- **Nhật ký 0.1.124 đầu tiên (POCO F8 Pro 2510DPC44G, Adreno 830, 10/12/2026) không có nhật ký driver:** cài đặt riêng
+  của game ở máy này đã ẩn `VK_KHR_external_memory_fd` (người chơi chọn "Tắt bộ nhớ đồ họa chia sẻ" sau lần bị từ
+  chối ở 0.1.102), nên driver không bị xin nữa, DXVK chỉ báo `Failed to create shared resource`, và không có lần từ
+  chối nào để kích hoạt việc ghi. Tức là Turnip từ chối trên cả Adreno 830 lẫn 825.
+  - **0.1.125:** game Electra trên Turnip mà cài đặt đang ẩn phần xuất thì **một lần mở duy nhất**
+    (`AgvnElectra.EXTRA_ASKED_ONCE`) app bỏ ẩn cho lượt đó và bật nhật ký driver; cài đặt của game không bị ghi đè.
+  - **Cần từ máy:** cập nhật, mở game tới phim **một lần**, rồi "Gửi nhật ký". `su-kien.txt` phải có "xin lại bộ nhớ
+    chia sẻ một lần" và, nếu bị từ chối, "Driver ghi ngay trước khi từ chối: …".
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
