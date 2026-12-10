@@ -5474,6 +5474,13 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - **Đọc nhật ký 0.1.128:** phải hết `create_keyed_mutex`/`import_keyed_mutex`, có một dòng `AcquireSync: Not
     supported`, không có `vkAcquireNextImageKHR`. Phim có hình: xong. Vẫn xanh: lỗi không nằm ở khoá (nghi định dạng
     NV12 của texture chia sẻ, hoặc việc chép giữa hai device); khi đó chỉ còn dựng lại DXVK có sửa.
+- **Kết quả 0.1.128 trên máy (anh Sơn, POCO F8 Pro, 10/12/2026): phim đã có hình.** Ảnh chụp màn tiêu đề
+  ("DRUNKEN GODDESS REFLUX") có phim nền chạy. Còn hai điều anh báo: hình **giật**, và có **sọc ngang** mảnh, đều
+  khắp phim nền.
+  - Lúc chụp, app đang "ghi log Wine chi tiết" (dòng báo ở góc phải): riêng việc đó đã làm game chậm. Chưa biết giật
+    còn không khi tắt ghi log.
+  - Sọc ngang: chưa biết là hiệu ứng của chính game (kiểu màn hình CRT) hay lỗi (hai device dùng chung texture không
+    khoá, hoặc bước chép khung NV12). Cần ảnh cùng màn đó trên PC, và một nhật ký khi không ghi log chi tiết.
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
