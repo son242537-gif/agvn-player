@@ -96,9 +96,9 @@ public class AgvnElectraTest {
         assertEquals("VK_a", AgvnElectra.without("VK_a", AgvnGpuAlloc.EXTENSION));
         String electra = new String(Files.readAllBytes(
                 new File("src/main/java/com/winlator/cmod/agvn/AgvnElectra.java").toPath()), StandardCharsets.UTF_8);
-        // once: the mark is set as the start is made, and the game's own setting is not written
-        assertTrue(electra.contains("!\"1\".equals(s.getExtra(EXTRA_ASKED_ONCE))"));
-        assertTrue(electra.contains("s.putExtra(EXTRA_ASKED_ONCE, \"1\");"));
+        // lifted for the session while Wine's driver is there and nothing was refused since; never written
+        assertTrue(electra.contains("AgvnGpuAlloc.hidden(hid) && shared && !\"1\".equals(s.getExtra(EXTRA_REFUSED))"));
+        assertTrue(electra.contains("if (driver.isFile()) s.putExtra(EXTRA_REFUSED, \"1\");"));
         assertFalse(electra.contains("putExtra(\"graphicsDriverConfig\""));
     }
 }

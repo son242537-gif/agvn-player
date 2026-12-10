@@ -191,7 +191,7 @@ public final class AgvnWineMono {
     }
 
     /** The folder of the Wine the game's container runs, or null when it is not known. */
-    private static File wineDir(Context ctx, Shortcut s) {
+    static File wineDir(Context ctx, Shortcut s) {
         String version = s.container.getWineVersion();
         ContentsManager contents = new ContentsManager(ctx);
         if (!WineInfo.isMainWineVersion(version)) contents.syncContents();
