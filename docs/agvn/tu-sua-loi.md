@@ -5395,6 +5395,18 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   2. Có hộp "Driver đồ hoạ không cấp bộ nhớ…": Turnip cũng từ chối → gửi nhật ký.
   3. Không có hộp: xem phim OP có hình không; `wine-cuoi.txt` còn dòng "Failed to create shared resource" không.
 
+- **Kết quả trên máy (Xiaomi 25053RT47C, Adreno 825, Android 17, app 0.1.123, Turnip 26.2.0, 10/12/2026): Turnip
+  cũng từ chối.** `su-kien.txt` có dòng ", Turnip: để bộ nhớ chia sẻ cho phim", và phim vẫn không có hình:
+  - Wine vẫn giải mã được từng khung (`Copied 5529600 bytes`).
+  - DXVK xin bộ nhớ xuất được cho texture chia sẻ của Electra đúng cỡ một khung (`Size: 5529600`, `Mem types:
+    0,1,2`) và bị từ chối 32 lần trong hai phút: `DxvkMemoryAllocator: Memory allocation failed`, trong khi bộ nhớ
+    đồ hoạ còn trống gần 4 GB. App ghi "Driver đồ họa không cấp bộ nhớ cho game dù bộ nhớ đồ họa còn trống".
+  - Vậy cả hai đường đều tắc trên máy này: ẩn phần xuất thì DXVK không tạo được texture chia sẻ (0.1.122); để lại thì
+    driver không cấp bộ nhớ cho nó (0.1.123). Đổi cài đặt của app không sửa được nữa.
+  - **Còn hai hướng, đều chưa làm và đều là việc lớn:** (1) tìm vì sao lớp Wrapper cùng Turnip trên KGSL từ chối bộ
+    nhớ xuất được: cần một nhật ký với `WRAPPER_LOG_LEVEL=debug` trong `env` của `agvn-profile.json`; (2) vá DXVK để
+    hai device D3D11 trong cùng một tiến trình chia nhau texture mà không cần bộ nhớ xuất, rồi dựng lại DXVK.
+
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
 - **Báo cáo (POCO 2510DPC44G, Adreno 830, app 0.1.102; Huyết Long, Wolf RPG 3.585, 32-bit, 72.874 tệp rời,
