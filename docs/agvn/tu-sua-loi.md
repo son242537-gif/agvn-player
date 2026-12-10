@@ -5487,6 +5487,20 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   của UBWC thấp 8 dòng, khớp với các vệt ngang mảnh, đều. Bản Turnip 26.2.0 trong app có tuỳ chọn này (đọc từ chuỗi
   trong `vulkan.ad07xx.so`). Chỉ game Electra trên Turnip; tuỳ chọn `TU_DEBUG` người chơi tự đặt vẫn giữ.
   - **Nếu còn sọc:** không phải do UBWC; còn lại là đọc khung khi đang ghi dở (thiếu khoá), cần cách đồng bộ khác.
+- **Kết quả 0.1.129 (nhật ký 22:02, bốn ảnh chụp):** `TU_DEBUG=noubwc` có trong `moi-truong.txt`, sọc **vẫn còn**;
+  cảnh tĩnh không sọc, cảnh đổi nhiều thì đầy màn. Không phải UBWC. Bỏ `noubwc` (không giúp thì không bật lại).
+  - **Đo trên ảnh chụp:** mặt nạ các điểm sọc của dòng y+1 trùng với dòng y khi dịch ngang đúng **0,150 bề ngang**
+    (192/1280 điểm ảnh), ở cả ba ảnh (tương quan 0,70-0,74; dịch 2, 3, 5 dòng ra 0,300; 0,450; 0,750). Mỗi vệt dài cỡ
+    64 hoặc 192 điểm. Phim 1280x720 (Wine chép 1382400 byte mỗi khung, bộ đệm thường: `memory_buffer_QueryInterface
+    Unsupported {33ae5ea6…}` = IMF2DBuffer2). Vậy sọc theo vị trí trong bộ nhớ, lệch 192 byte mỗi dòng (bước dòng
+    1472 hoặc 1088 thay cho 1280): một bước chép khung dùng sai bước dòng và để lại các đoạn của khung cũ. Chưa biết
+    bước đó ở Unreal (đường "old output path" app tự bật từ 0.1.121, chưa từng được chứng minh là cần), DXVK hay Turnip.
+- **0.1.130 (bản thử):** lượt chơi chia sẻ texture không khoá ghi `Electra.Win.H264/H265UseOldOutputPath=0`
+  (`AgvnElectra.cvars(false)`), tức đường xuất khung của chính UE 5.4+.
+  - **Hết sọc:** lỗi ở đường cũ của Unreal trên Wine; giữ 0.
+  - **Còn sọc y như cũ:** lỗi dưới Unreal (DXVK chép bộ đệm sang ảnh NV12, hoặc Turnip trên Adreno 830); việc tiếp là
+    thử `TU_DEBUG` khác hoặc vá DXVK.
+  - **Mất hình / xanh lá:** đường mới cần thứ Wine chưa có; quay về 1 và tìm ở DXVK/Turnip.
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
