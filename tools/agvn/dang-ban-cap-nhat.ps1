@@ -162,7 +162,12 @@ if ($LASTEXITCODE -ne 0) {
     Stop-With "Không tạo được release $tag (mạng chập chờn khi tải APK lên?). Chạy lại script."
 }
 # A pre-release is never "latest": phones without "Nhận bản thử" go on reading the release before it
-if ($BanThu) { gh release edit $tag --repo $Repo --draft=false --prerelease } else { gh release edit $tag --repo $Repo --draft=false --latest }
+# GitHub may not find a draft it has just made ("release not found", 0.1.127, 10/12/2026): asked again, a few times
+foreach ($try in 1..5) {
+    if ($BanThu) { gh release edit $tag --repo $Repo --draft=false --prerelease } else { gh release edit $tag --repo $Repo --draft=false --latest }
+    if ($LASTEXITCODE -eq 0) { break }
+    Start-Sleep -Seconds 6
+}
 if ($LASTEXITCODE -ne 0) { Stop-With "Đã tải lên nhưng chưa công bố được release ${tag}: mở trang Releases trên GitHub và bấm Publish." }
 if ($BanThu) {
     Write-Host "Xong: bản thử $buildName đã đăng. Chỉ máy đã bật 'Nhận bản thử' (Cài đặt > Cập nhật ứng dụng) mới thấy." -ForegroundColor Green
