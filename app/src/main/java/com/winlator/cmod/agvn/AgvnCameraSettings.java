@@ -24,6 +24,9 @@ public final class AgvnCameraSettings {
      * at the finger, as before), 1 left, 2 right, 3 middle.
      */
     public int drag;
+    /** "Trái đi, phải xoay" ({@link AgvnWalkPad}): on unless the player turned it off; the walking stick's size. */
+    public boolean walk = true;
+    public float walkSize = 1f;
 
     /** The settings {@code extra} holds; the defaults for anything missing or unreadable. */
     public static AgvnCameraSettings parse(String extra) {
@@ -39,6 +42,10 @@ public final class AgvnCameraSettings {
                 case "gyroSpeed": s.gyroSpeed = clamp(number(value, 1f), MIN_SPEED, MAX_SPEED); break;
                 case "gyro": s.gyro = value.equals("1"); break;
                 case "drag": s.drag = (int) clamp(number(value, 0f), 0, 3); break;
+                case "walk": s.walk = !value.equals("0"); break;
+                case "walkSize":
+                    s.walkSize = clamp(number(value, 1f), AgvnWalkPad.MIN_SIZE, AgvnWalkPad.MAX_SIZE);
+                    break;
                 default: break;
             }
         }
@@ -53,15 +60,20 @@ public final class AgvnCameraSettings {
         if (gyro) part(sb, "gyro", "1");
         if (gyroSpeed != 1f) part(sb, "gyroSpeed", decimal(gyroSpeed));
         if (drag != 0) part(sb, "drag", String.valueOf(drag));
+        if (!walk) part(sb, "walk", "0");
+        if (walkSize != 1f) part(sb, "walkSize", decimal(walkSize));
         return sb.toString();
     }
 
     /** For the session's events: what the player changed, or null for the defaults. */
     String describe() {
         if (format().isEmpty()) return null;
-        return String.format(Locale.ROOT, "Camera 3D do người chơi chỉnh: độ nhạy ×%.2f, lên xuống ×%.2f, con quay %s%s",
-                speed, vertical, gyro ? String.format(Locale.ROOT, "bật ×%.2f", gyroSpeed) : "tắt",
-                drag == 0 ? "" : ", kéo để xoay giữ chuột " + (drag == 1 ? "trái" : drag == 2 ? "phải" : "giữa"));
+        String form = "Camera 3D do người chơi chỉnh: độ nhạy ×%.2f, lên xuống ×%.2f, con quay %s%s%s";
+        return String.format(Locale.ROOT, form, speed, vertical,
+                gyro ? String.format(Locale.ROOT, "bật ×%.2f", gyroSpeed) : "tắt",
+                drag == 0 ? "" : ", kéo để xoay giữ chuột " + (drag == 1 ? "trái" : drag == 2 ? "phải" : "giữa"),
+                !walk ? ", tắt trái đi phải xoay"
+                        : String.format(Locale.ROOT, ", trái đi phải xoay (cần ×%.2f)", walkSize));
     }
 
     /** The speed at a slider's {@code step} (0..{@link #STEPS}). */

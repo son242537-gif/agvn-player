@@ -589,5 +589,7 @@
     <string name="agvn_camera_drag_left">Hold the left button while dragging</string>
     <string name="agvn_camera_drag_right">Hold the right button while dragging</string>
     <string name="agvn_camera_drag_middle">Hold the middle button while dragging</string>
+    <string name="agvn_camera_walk">Left walks, right looks: while the game holds the mouse, put a finger on the left half to walk, drag elsewhere to look</string>
+    <string name="agvn_camera_walk_size">Walking stick size</string>
     <string name="agvn_fix_renpy_volume">Reset the game\'s sound levels (every slider to full, nothing muted)</string>
 </resources>

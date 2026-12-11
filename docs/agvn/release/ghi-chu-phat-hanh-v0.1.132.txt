@@ -1,0 +1,11 @@
+AGVN Player v0.1.132 - agvn.io
+
+Mới:
+- Game 3D: "Trái đi, phải xoay". Khi game giữ chuột (đang điều khiển nhân vật), bạn đặt ngón tay ở bất kỳ đâu trên nửa trái màn hình để đi: cần đi mọc ngay dưới ngón, kéo về hướng muốn đi. Các ngón khác kéo để xoay góc nhìn như trước. Vừa đi vừa xoay được bằng hai ngón cái. Chạm nhanh vẫn là bấm chuột, các nút trên màn hình vẫn dùng như cũ.
+- Khi game hiện con trỏ (menu, hội thoại, túi đồ) thì không có cần đi, bạn chạm như bình thường.
+- Tắt hoặc chỉnh cỡ cần đi: trong game mở thanh bên, chọn "Camera 3D". Lưu riêng cho từng game.
+- Game không phải 3D không đổi gì.
+
+Đang tìm lỗi:
+- Game Unreal có phim (ví dụ Pukey Goddess Shot Trick) trên máy dùng driver Turnip vẫn còn sọc ngang trong phim. Nếu bạn gặp, bật "Ghi log Wine chi tiết" trong Cài đặt, xem phim chừng 10 giây rồi bấm "Gửi nhật ký" giúp nhé; xong thì tắt mục đó đi.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.
