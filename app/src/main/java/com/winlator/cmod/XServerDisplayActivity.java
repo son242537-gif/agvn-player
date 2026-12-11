@@ -1317,6 +1317,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
             envVars.putAll(overrideEnvVars);
             overrideEnvVars.clear();
         }
+        if (enableWineDebug && com.winlator.cmod.agvn.AgvnElectra.noLock()) { // AGVN: each movie frame's layout
+            envVars.put("GST_DEBUG", com.winlator.cmod.agvn.AgvnElectra.DECODER_LOG);
+        }
 
         environment = new XEnvironment(this, imageFs);
         environment.addComponent(

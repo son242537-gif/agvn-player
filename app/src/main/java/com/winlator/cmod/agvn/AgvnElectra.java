@@ -144,6 +144,14 @@ public final class AgvnElectra {
         return noLock;
     }
 
+    /**
+     * GST_DEBUG for a start that shares the movie's texture without a lock, with "ghi log Wine chi tiết" on: how the
+     * decoder lays each frame out (row length, padding) and whether Wine copies it or hands its own memory over.
+     * The lines across the picture are left with Unreal's own output too (0.1.130, 11/12/2026), and their place
+     * (192 bytes further each row) says a copy below Unreal uses another row length; no log so far names it.
+     */
+    public static final String DECODER_LOG = "2,WINE:7,libav:6,videodecoder:6,videopool:6,video-info:6";
+
     /** After {@link #prepare}: true when this start has the driver's layer write all it does (WRAPPER_LOG_LEVEL). */
     public static boolean driverLog() {
         return driverLog;

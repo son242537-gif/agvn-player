@@ -5501,6 +5501,17 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - **Còn sọc y như cũ:** lỗi dưới Unreal (DXVK chép bộ đệm sang ảnh NV12, hoặc Turnip trên Adreno 830); việc tiếp là
     thử `TU_DEBUG` khác hoặc vá DXVK.
   - **Mất hình / xanh lá:** đường mới cần thứ Wine chưa có; quay về 1 và tìm ở DXVK/Turnip.
+- **Kết quả 0.1.130 (nhật ký 11/12 15:58):** `UseOldOutputPath=0` đã ghi, phim có hình, sọc **vẫn còn**. Lỗi ở dưới
+  Unreal. Wine vẫn chép 1382400 byte (bộ đệm thường), DXVK vẫn báo keyed mutex không có. Để 0 (mặc định của UE).
+  - Đọc lại ảnh 0.1.129: vệt ở dòng 303 tại x≈110 sang dòng 304 ở x≈1200, tức vệt **lùi trái 192 và quay vòng theo
+    bề ngang 1280**: điểm hỏng ⇔ (x/64 + 3·y) mod 20 thuộc một tập cố định (khối 0 và 4-6). Nghĩa là một vùng nhớ bước
+    dòng 1472 (23 khối 64 byte) bị xử lý theo từng đoạn 1280 byte. 1472 chưa thấy ở đâu trong nhật ký; nghi là bước
+    dòng có đệm của bộ giải mã (libav) hoặc của bước chép khung trong winegstreamer. Chưa chứng minh.
+  - Không tải được mã nguồn Wine từ phiên cloud (mạng chặn gitlab.winehq.org), nên chưa đọc được `wg_transform.c`.
+- **0.1.131 (bản thử, chỉ để đo):** lượt chơi chia sẻ texture không khoá, khi bật "Ghi log Wine chi tiết", đặt
+  `GST_DEBUG=2,WINE:7,libav:6,videodecoder:6,videopool:6,video-info:6` (`AgvnElectra.DECODER_LOG`). Tìm trong nhật
+  ký: stride/padding của pool (`videopool`, `video-info`), winegstreamer chép hay dùng thẳng bộ nhớ (`wg_transform`,
+  `wg_allocator`), và linesize của libav. Nếu thấy 1472 thì đã rõ khâu; nếu không, lỗi ở DXVK/Turnip.
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
