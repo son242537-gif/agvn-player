@@ -589,5 +589,7 @@
     <string name="agvn_camera_drag_left">Giữ chuột trái khi kéo</string>
     <string name="agvn_camera_drag_right">Giữ chuột phải khi kéo</string>
     <string name="agvn_camera_drag_middle">Giữ chuột giữa khi kéo</string>
+    <string name="agvn_camera_walk">Trái đi, phải xoay: khi game giữ chuột, đặt ngón ở nửa trái màn hình để đi, kéo chỗ khác để xoay</string>
+    <string name="agvn_camera_walk_size">Cỡ cần đi</string>
     <string name="agvn_fix_renpy_volume">Đặt lại âm lượng của game (mọi thanh về mức cao nhất, bỏ tắt tiếng)</string>
 </resources>

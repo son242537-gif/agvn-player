@@ -576,5 +576,7 @@
     <string name="agvn_camera_drag_left">Pindutin ang kaliwang button habang nagda-drag</string>
     <string name="agvn_camera_drag_right">Pindutin ang kanang button habang nagda-drag</string>
     <string name="agvn_camera_drag_middle">Pindutin ang gitnang button habang nagda-drag</string>
+    <string name="agvn_camera_walk">Kaliwa lakad, kanan ikot: habang hawak ng laro ang mouse, ilagay ang daliri sa kaliwang kalahati para lumakad, i-drag sa iba para umikot</string>
+    <string name="agvn_camera_walk_size">Laki ng stick sa paglakad</string>
     <string name="agvn_fix_renpy_volume">I-reset ang lakas ng tunog ng game (lahat ng slider sa pinakamataas, walang naka-mute)</string>
 </resources>

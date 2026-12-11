@@ -5543,3 +5543,38 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   2. Trong lúc đen: không có hộp "Màn hình game vẫn đen" khi game còn nạp.
   3. Thoát khi còn đen: "Tự sửa lỗi" báo "Game chưa đứng hình: đang nạp dữ liệu rất chậm"; `su-kien.txt` có dòng số tệp.
   4. Một game Unity đứng thật (không mở tệp): vẫn báo như cũ.
+
+## Game 3D: "Trái đi, phải xoay" như các bản port APK (bản 0.1.132)
+
+- **Yêu cầu (anh Sơn, 11/12/2026, tệp giao việc `2026-12-11-game-3d-trai-di-phai-xoay.md` từ phiên port APK):** game 3D
+  trong app điều khiển như bản port: nửa trái đặt ngón đâu cũng thành cần đi, nửa phải kéo để xoay, chạm nhanh vẫn bấm.
+- **App đã có:** khi game giữ chuột (`AgvnMouseLook.locked()`), mọi ngón ngoài nút đều xoay camera (`AgvnLook.finger`).
+  Thiếu đúng một thứ: cần đi nổi ở nửa trái (cần của bố cục "Hành động 3D" nằm cố định một chỗ).
+- **Làm (`AgvnWalkPad` thuần Java, `AgvnWalkTouch` nối vào `InputControlsView.onTouchEvent`):**
+  - ngón chạm xuống ngoài mọi nút, ở `x < nửa bề ngang`, khi game giữ chuột và chưa ngón nào giữ cần → ngón đó là cần
+    đi tới lúc nhấc, kéo sang đâu cũng vậy. `InputControlsView` nhận nó trước `TouchpadView`, nên ngón đi không bao giờ
+    xoay camera. Ngón khác vẫn sang `TouchpadView` và xoay như cũ;
+  - tâm cần = điểm chạm đầu; bán kính 120/1080 chiều cao màn × cỡ cần (0,5-2); vùng chết 0,12; 8 hướng (phím xuống khi
+    phần của trục vượt tan 22,5°);
+  - phím: 4 phím của cần đầu tiên trong bố cục không phải chuột (người chơi đổi phím thì theo), cần tay cầm thì gửi cần
+    trái analog; bố cục không có cần thì W A S D. Vậy bố cục "pc" của game Unity/Unreal cũng dùng được;
+  - chạm nhanh (dưới 200 ms, không quá 1/40 cạnh ngắn) = bấm chuột trái tại chỗ (`TouchpadView.agvnTapAt`);
+  - game hiện con trỏ (menu, thoại) → không có cần, chạm như cũ;
+  - thả phím khi nhấc, khi Android lấy chạm (CANCEL), khi mở thanh bên / sửa nút / ẩn nút (`releaseElements`).
+- **Cài đặt, theo game ("Camera 3D"):** công tắc "Trái đi, phải xoay" (mặc định **bật**, `walk=0` khi tắt) và cỡ cần
+  (`walkSize`).
+- **Đổi so với trước, cần biết:** khi game giữ chuột, ngón giữ yên hoặc kéo ở nửa trái trước đây xoay camera (giữ yên
+  thì giữ chuột trái); nay là cần đi. Người quen xoay bằng nửa trái tắt được trong "Camera 3D". Game không giữ chuột
+  (2D, visual novel, RPG Maker) không đi qua đường này.
+- **Chưa làm:** đường "Chạy nhẹ" (Godot, HTML: `AgvnTouchSplit`, `AgvnGodotInput`); chụm hai ngón đổi khoảng cách
+  camera; game 3D **không** giữ chuột (xoay bằng "Kéo để xoay" hoặc vùng xoay) chưa có cần nổi.
+- **Test:** `AgvnWalkPadTest`. Chưa máy nào chạy.
+- **Thử máy:**
+  1. Game Unity/Unreal góc nhìn thứ nhất hoặc thứ ba giữ chuột: đặt ngón trái bất kỳ đâu ở nửa trái → vòng cần hiện
+     dưới ngón, nhân vật đi theo hướng kéo, đi chéo được; ngón phải xoay; vừa đi vừa xoay; nhấc ngón là đứng lại.
+  2. Chạm nhanh ở nửa trái: game nhận một cú bấm chuột. Các nút Nhảy, E, Bắn ở bố cục vẫn bấm được.
+  3. Mở menu của game (con trỏ hiện): bấm được nút nằm nửa trái, không có cần.
+  4. Đang giữ cần thì mở thanh bên: nhân vật không tự đi tiếp.
+  5. "Camera 3D" → tắt "Trái đi, phải xoay": nửa trái xoay camera như trước 0.1.132. Chỉnh cỡ cần thấy vòng đổi cỡ.
+  6. Game không phải 3D: cách chạm không đổi.
+  `su-kien.txt` có dòng "Trái đi, phải xoay: ngón ở nửa trái thành cần đi (…)" ở lần đầu cần mọc.

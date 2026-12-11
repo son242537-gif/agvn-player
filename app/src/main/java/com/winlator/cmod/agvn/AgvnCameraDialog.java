@@ -109,6 +109,22 @@ public final class AgvnCameraDialog {
             gyroSpeed.setEnabled(on);
             save.run();
         });
+        // "Trái đi, phải xoay": the left half grows a walking stick while the game holds the cursor (AgvnWalkPad)
+        Switch walk = new Switch(a);
+        walk.setText(R.string.agvn_camera_walk);
+        walk.setChecked(s.walk);
+        walk.setPadding(0, dp(a, 14), 0, 4);
+        box.addView(walk);
+        SeekBar walkSize = slider(a, box, R.string.agvn_camera_walk_size, AgvnWalkPad.stepOf(s.walkSize), step -> {
+            s.walkSize = AgvnWalkPad.sizeAt(step);
+            return s.walkSize;
+        }, save);
+        walkSize.setEnabled(s.walk);
+        walk.setOnCheckedChangeListener((b, on) -> {
+            s.walk = on;
+            walkSize.setEnabled(on);
+            save.run();
+        });
         // "Kéo để xoay": a drag holds a mouse button and turns by the finger's movement (AgvnOrbitDrag)
         TextView dragTitle = new TextView(a);
         dragTitle.setText(R.string.agvn_camera_drag);
@@ -140,6 +156,9 @@ public final class AgvnCameraDialog {
             gyroSpeed.setProgress(AgvnCameraSettings.MIDDLE);
             s.speed = s.vertical = s.gyroSpeed = 1f;
             tilt.setChecked(false);
+            walkSize.setProgress(AgvnCameraSettings.MIDDLE);
+            s.walkSize = 1f;
+            walk.setChecked(true);
             drag.check(1000);
             save.run();
         });

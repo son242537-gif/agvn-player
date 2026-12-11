@@ -589,5 +589,7 @@
     <string name="agvn_camera_drag_left">กดปุ่มซ้ายค้างขณะลาก</string>
     <string name="agvn_camera_drag_right">กดปุ่มขวาค้างขณะลาก</string>
     <string name="agvn_camera_drag_middle">กดปุ่มกลางค้างขณะลาก</string>
+    <string name="agvn_camera_walk">ซ้ายเดิน ขวาหมุน: เมื่อเกมล็อกเมาส์ วางนิ้วที่ครึ่งซ้ายของจอเพื่อเดิน ลากที่อื่นเพื่อหมุนมุมมอง</string>
+    <string name="agvn_camera_walk_size">ขนาดคันโยกเดิน</string>
     <string name="agvn_fix_renpy_volume">รีเซ็ตระดับเสียงของเกม (ทุกแถบเต็ม ไม่ปิดเสียง)</string>
 </resources>

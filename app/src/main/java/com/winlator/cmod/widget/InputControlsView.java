@@ -68,6 +68,8 @@ public class InputControlsView extends View {
     private ControlsProfile profile;
     private float overlayOpacity = DEFAULT_OVERLAY_OPACITY;
     private TouchpadView touchpadView;
+    // AGVN: "Trái đi, phải xoay": the walking stick that grows under a finger on the left half (agvn/AgvnWalkPad)
+    private final com.winlator.cmod.agvn.AgvnWalkTouch agvnWalk = new com.winlator.cmod.agvn.AgvnWalkTouch(this);
     private XServer xServer;
     private final android.util.SparseArray<Bitmap> icons = new android.util.SparseArray<>();
     private Timer mouseMoveTimer;
@@ -226,6 +228,7 @@ public class InputControlsView extends View {
             }
         }
 
+        if (!editMode) agvnWalk.draw(canvas); // AGVN
         super.onDraw(canvas);
     }
 
@@ -408,6 +411,7 @@ public class InputControlsView extends View {
 
     // AGVN: releases the current profile's held keys and latched toggles (not in edit mode: there "selected" means picked)
     private synchronized void releaseElements() {
+        agvnWalk.release(); // AGVN: the walking stick's keys too
         if (profile == null || editMode) return;
         for (ControlElement element : profile.getElements()) element.releaseTouch();
     }
@@ -736,6 +740,7 @@ public class InputControlsView extends View {
                             touchpadView.setPointerButtonLeftEnabled(false);
                         }
                     }
+                    if (!handled && agvnWalk.down(pointerId, x, y)) handled = true; // AGVN: the left half walks
                     if (!handled) touchpadView.onTouchEvent(event);
                     break;
                 }
@@ -745,7 +750,7 @@ public class InputControlsView extends View {
                         float y = event.getY(i);
                         int pid = event.getPointerId(i);
 
-                        handled = false;
+                        handled = agvnWalk.move(pid, x, y); // AGVN
                         for (ControlElement element : profile.getElements()) {
                             if (element.handleTouchMove(pid, x, y)) handled = true;
                         }
@@ -756,6 +761,8 @@ public class InputControlsView extends View {
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_POINTER_UP:
                 case MotionEvent.ACTION_CANCEL:
+                    if (actionMasked == MotionEvent.ACTION_CANCEL) agvnWalk.release(); // AGVN: no key stays held
+                    else if (agvnWalk.up(pointerId)) handled = true;
                     for (ControlElement element : profile.getElements()) if (element.handleTouchUp(pointerId)) handled = true;
                     if (!handled) touchpadView.onTouchEvent(event);
                     break;
