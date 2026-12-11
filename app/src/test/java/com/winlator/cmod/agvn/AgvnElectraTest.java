@@ -131,4 +131,15 @@ public class AgvnElectraTest {
         File activity = new File("src/main/java/com/winlator/cmod/XServerDisplayActivity.java");
         assertFalse(new String(Files.readAllBytes(activity.toPath()), StandardCharsets.UTF_8).contains("noubwc"));
     }
+
+    /** Lines still there with Unreal's own output (0.1.130): the decoder tells its frames' layout, log on only. */
+    @Test
+    public void theDecoderTellsItsFramesOnlyWithTheDetailedLogOn() throws Exception {
+        assertTrue(AgvnElectra.DECODER_LOG.contains("WINE:7") && AgvnElectra.DECODER_LOG.contains("videopool:6"));
+        File activity = new File("src/main/java/com/winlator/cmod/XServerDisplayActivity.java");
+        String start = new String(Files.readAllBytes(activity.toPath()), StandardCharsets.UTF_8);
+        int gate = start.indexOf("if (enableWineDebug && com.winlator.cmod.agvn.AgvnElectra.noLock())");
+        assertTrue(gate > start.indexOf("envVars.putAll(overrideEnvVars);"));
+        assertTrue(start.indexOf("AgvnElectra.DECODER_LOG", gate) - gate < 200);
+    }
 }
