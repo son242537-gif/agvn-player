@@ -6,6 +6,9 @@ Mới:
 - Tắt hoặc chỉnh cỡ cần đi: trong game mở thanh bên, chọn "Camera 3D". Lưu riêng cho từng game.
 - Game không phải 3D không đổi gì.
 
+Sửa lỗi:
+- Game Unreal có phim (ví dụ Pukey Goddess Shot Trick) trên máy dùng driver Turnip: phim đã có hình, trước đây chỉ có tiếng và hình xanh lá. Game khác không đổi gì.
+
 Đang tìm lỗi:
 - Game Unreal có phim (ví dụ Pukey Goddess Shot Trick) trên máy dùng driver Turnip vẫn còn sọc ngang trong phim. Nếu bạn gặp, bật "Ghi log Wine chi tiết" trong Cài đặt, xem phim chừng 10 giây rồi bấm "Gửi nhật ký" giúp nhé; xong thì tắt mục đó đi.
 Góp ý và báo lỗi: gửi nhật ký qua agvn.io.
