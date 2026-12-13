@@ -592,4 +592,5 @@
     <string name="agvn_camera_walk">左侧移动，右侧转视角：游戏锁定鼠标时，手指放在屏幕左半边移动，在其他位置拖动转视角</string>
     <string name="agvn_camera_walk_size">移动摇杆大小</string>
     <string name="agvn_fix_renpy_volume">重置游戏音量（所有滑块调到最大，取消静音）</string>
+    <string name="agvn_light_missing_note">上次游戏在其文件夹中找不到 %1$d 个文件（例如：%2$s）。那些地方黑屏或缺图是因为手机上的游戏副本不完整：请重新复制整个游戏文件夹。下面的修复方法无法补上缺失的文件。</string>
 </resources>

@@ -73,6 +73,8 @@ public final class AgvnRepairDialog {
         if (undone != null) box.addView(text(a, a.getString(R.string.agvn_repair_undone, undone,
                 f.params.get(AgvnRepairEnd.AFTER)), 15, true));
         box.addView(text(a, f.cause(), 15, false));
+        String missing = AgvnLightMissing.note(a, s); // files the copy lacks: no fix brings them back
+        if (missing != null) box.addView(text(a, missing, 15, true));
         int intro = left.isEmpty() ? R.string.agvn_repair_no_fix : R.string.agvn_repair_plan;
         StringBuilder steps = new StringBuilder(a.getString(intro));
         for (int i = 0; i < left.size(); i++) steps.append('\n').append(i + 1).append(". ").append(left.get(i).label);

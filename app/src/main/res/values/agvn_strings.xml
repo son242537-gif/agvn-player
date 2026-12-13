@@ -592,4 +592,5 @@
     <string name="agvn_camera_walk">Trái đi, phải xoay: khi game giữ chuột, đặt ngón ở nửa trái màn hình để đi, kéo chỗ khác để xoay</string>
     <string name="agvn_camera_walk_size">Cỡ cần đi</string>
     <string name="agvn_fix_renpy_volume">Đặt lại âm lượng của game (mọi thanh về mức cao nhất, bỏ tắt tiếng)</string>
+    <string name="agvn_light_missing_note">Lần chơi trước, game không tìm thấy %1$d tệp trong thư mục game (ví dụ: %2$s). Hình đen hoặc thiếu ở những chỗ đó là do bản game trên máy bị chép thiếu: hãy chép lại đủ thư mục game. Các cách sửa dưới đây không thêm được tệp bị thiếu.</string>
 </resources>

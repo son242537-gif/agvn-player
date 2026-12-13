@@ -5592,3 +5592,19 @@ với `TypeError: mCrypto.scryptSync is not a function`.
 - **Về game này (chưa sửa):** game .NET 32-bit trên Mali có nhiều chỗ có thể vướng (bộ nhớ đồ họa 32-bit trên Mali,
   Zink trên driver Vulkan 1.1, Wine Mono qua FEX). Cần nhật ký có phần Wine, và biết game làm bằng engine gì.
 - **Thử máy:** mở một game, chờ 30 giây, vuốt tắt AGVN; mở lại app, gửi nhật ký: phiên đó có `wine-cuoi.txt`.
+
+## "Tự sửa lỗi" nói rõ game HTML thiếu tệp (bản 0.1.134)
+
+- **Báo cáo (khách, Meizu Lucky 08, Adreno 710, app 0.1.133; Mô Phỏng Xuất Trong Tha Ga, NW.js chạy "Chạy nhẹ",
+  13/12/2026):** "Màn hình đen dù game vẫn chạy". "Tự sửa lỗi" chỉ có "Chạy bằng Windows"; lần thử đó game (Chromium
+  trong Wine) tắt sau 22 giây với mã `0x80000003`.
+- **Nhật ký phiên Chạy nhẹ (`chay-nhe-lan-truoc.txt`):** game chạy (`started=1`), nhưng không tìm thấy trong thư mục
+  game: `assets/title/key.webp`, ảnh nền `assets/p1/bg/seal_base_day.*`, ảnh mặt `assets/p1/faces/*`, ảnh đứng
+  `assets/p1/stand/*`, ảnh `assets/ev/welcome/*.jpg` (`not-found in …`: thư mục có, tệp không có, kể cả không phân
+  biệt hoa thường). Bản game trên máy bị chép thiếu; app không làm ra được tệp đó.
+- **Sửa:** `AgvnLightMissing`: hộp "Tự sửa lỗi" của game HTML ("Chạy nhẹ") thêm một dòng nếu phiên Chạy nhẹ gần nhất
+  của game đó có tệp `not-found`: số tệp, ba tên đầu, và nhắc chép lại đủ thư mục game. Tệp "ngắn" (`short:`) và thư
+  mục không có quyền đọc (`no-access`) không tính.
+- **Test:** `AgvnLightMissingTest`.
+- **Thử máy:** xoá một ảnh nền của một game HTML, chơi tới chỗ dùng ảnh đó, thoát, "Tự sửa lỗi" → "Màn hình đen…":
+  có dòng "Lần chơi trước, game không tìm thấy 1 tệp…".

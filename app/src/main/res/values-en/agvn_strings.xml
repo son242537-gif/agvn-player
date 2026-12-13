@@ -592,4 +592,5 @@
     <string name="agvn_camera_walk">Left walks, right looks: while the game holds the mouse, put a finger on the left half to walk, drag elsewhere to look</string>
     <string name="agvn_camera_walk_size">Walking stick size</string>
     <string name="agvn_fix_renpy_volume">Reset the game\'s sound levels (every slider to full, nothing muted)</string>
+    <string name="agvn_light_missing_note">Last time, the game could not find %1$d files in its folder (for example: %2$s). Black or missing pictures there come from a copy of the game that lacks files: copy the whole game folder again. The fixes below cannot add missing files.</string>
 </resources>
