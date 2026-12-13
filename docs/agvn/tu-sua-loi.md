@@ -5621,3 +5621,23 @@ với `TypeError: mCrypto.scryptSync is not a function`.
 - **Test:** `AgvnLightMissingTest`.
 - **Thử máy:** xoá một ảnh nền của một game HTML, chơi tới chỗ dùng ảnh đó, thoát, "Tự sửa lỗi" → "Màn hình đen…":
   có dòng "Lần chơi trước, game không tìm thấy 1 tệp…".
+
+## Game Unity từng chạy nay xoay vòng mãi trên vài máy; app tự thử mở không có "Tra tệp nhanh" (bản 0.1.134)
+
+- **Báo cáo (11-13/12/2026):** khách báo game đang chơi được, cập nhật app xong không vào được; Winlator trên cùng
+  máy vẫn vào. Hai nhật ký: OnePlus PKG110 (SM8650, Android 17, app 0.1.127; Mad Island, Tenants of the Dead) và OPPO
+  PLE110 (SM8735, Android 16, 0.1.133; Quỷ Cốc Bát Hoang, cùng bản đó lần đầu chạy được). Game không vẽ khung nào;
+  các phiên kết thúc bằng "o-stop(40)" của máy. **Không nhật ký nào có dòng của Wine** (sửa ở mục trên), nên nguyên
+  nhân **chưa biết**. Maintainer: "đa số máy Elite", và "đừng bắt khách làm gì, mở app là chạy được".
+- **Đã soát:** 0.1.126 → 0.1.127 chỉ khác một đoạn của `AgvnElectra` (game Unreal có Electra). Thứ AGVN có mà
+  Winlator không có, chạy trong mọi tiến trình Wine và đổi gần đây (0.1.124: đếm tệp mở), là `libagvnfastdir.so`.
+  Đọc lại mã và chạy `run-test.sh` không thấy lỗi; đây là nghi vấn, không phải kết luận.
+- **Sửa (`AgvnSafeStart`), không hỏi người chơi:** mỗi lần mở game Windows app đánh dấu `agvnStartPending`, xoá khi
+  game lên hình (`AgvnStartupProgress`). Hai lần mở liên tiếp không lên hình → lần kế tiếp tự mở với
+  `AGVN_FASTDIR=0`. Lên hình: giữ cho game đó (`agvnSafeStart=keep`) và `su-kien.txt` ghi rõ, tức là đã tìm ra thủ
+  phạm. Không lên: bật lại, không thử nữa (`no`). Game lên hình bình thường không bao giờ bị đụng; biến
+  `AGVN_FASTDIR` người chơi tự đặt được giữ.
+- **Cái giá:** game Unity dò tệp nhiều (Kameko) mà người chơi thoát sớm hai lần sẽ có một lần mở chậm hơn.
+- **Test:** `AgvnSafeStartTest`.
+- **Đọc nhật ký sau bản này:** tìm "Tra tệp nhanh" trong `su-kien.txt`: "lần này app tự mở không có…", rồi "Game lên
+  hình khi mở không có…" (thủ phạm là thư viện) hoặc "…cũng không lên hình" (không phải nó; đọc `wine-cuoi.txt`).

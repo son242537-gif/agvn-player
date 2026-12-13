@@ -1,6 +1,7 @@
 AGVN Player v0.1.134 - agvn.io
 
 Sửa lỗi:
+- Game Windows mở hai lần liên tiếp mà không lên hình (vòng xoay mãi): lần mở thứ ba app tự thử một cách mở khác, không hỏi gì. Lên hình thì app giữ cách đó cho game; không thì app trả về như cũ.
 - Nhật ký gửi cho AGVN giờ luôn có phần ghi của Wine, kể cả khi bạn vuốt tắt app lúc game đang chạy hoặc đang nạp. Trước đây phần này bị mất, nên AGVN không biết game gặp lỗi gì.
 - "Tự sửa lỗi" của game HTML chạy bằng "Chạy nhẹ": nếu lần chơi trước game thiếu tệp ảnh trong thư mục game, app nói rõ tên tệp và nhắc chép lại đủ thư mục game, vì không cách sửa nào thêm được tệp bị thiếu.
 Góp ý và báo lỗi: gửi nhật ký qua agvn.io.
