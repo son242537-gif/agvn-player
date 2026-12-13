@@ -120,9 +120,10 @@ public final class AgvnGameImporter {
     public static Candidate load(File gameDir, AgvnProfileCatalog catalog, String variant) throws AgvnProfileException {
         File profileFile = new File(gameDir, AgvnProfile.FILE_NAME);
         AgvnProfile profile;
-        if (profileFile.isFile()) {
-            String json = FileUtils.readString(profileFile);
-            if (json == null || json.isEmpty()) throw new AgvnProfileException("Không đọc được file agvn-profile.json.");
+        // an empty file says nothing (a download or an unpacking cut short left one, a player's report of 13/12/2026:
+        // "Không đọc được file agvn-profile.json", and the game could not be added): the game is added as one without
+        String json = profileFile.isFile() ? FileUtils.readString(profileFile) : null;
+        if (json != null && !json.trim().isEmpty()) {
             profile = AgvnProfile.parse(json);
         } else {
             profile = catalog.find(gameDir);

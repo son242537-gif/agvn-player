@@ -70,6 +70,15 @@ public class AgvnCollectionImportTest {
     }
 
     @Test
+    public void anEmptyProfileFileDoesNotStopTheGameFromBeingAdded() throws Exception {
+        File dir = folder("Cut Short", "Game.exe", "x.dll");
+        assertTrue(new File(dir, AgvnProfile.FILE_NAME).createNewFile());
+        AgvnGameImporter.Candidate c = AgvnGameImporter.load(dir);
+        assertEquals("Game.exe", c.exe);
+        assertEquals("Cut Short", c.profile.name);
+    }
+
+    @Test
     public void eachGameGetsItsOwnExeAndName() throws Exception {
         File dir = collection();
         AgvnGameImporter.Candidate first = AgvnGameImporter.load(dir);
