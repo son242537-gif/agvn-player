@@ -5512,6 +5512,19 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   `GST_DEBUG=2,WINE:7,libav:6,videodecoder:6,videopool:6,video-info:6` (`AgvnElectra.DECODER_LOG`). Tìm trong nhật
   ký: stride/padding của pool (`videopool`, `video-info`), winegstreamer chép hay dùng thẳng bộ nhớ (`wg_transform`,
   `wg_allocator`), và linesize của libav. Nếu thấy 1472 thì đã rõ khâu; nếu không, lỗi ở DXVK/Turnip.
+- **Kết quả đo của 0.1.131/0.1.133 (nhật ký POCO 2510DPC44G, 13/12/2026 10:09, có "Ghi log Wine chi tiết"; sọc vẫn
+  còn):** khâu giải mã **sạch**, không có 1472 ở đâu:
+  - libav: `get_buffer2 linesize 1280` (Y), `640` (U), `640`/0; khung I420 1280x740 (1420800 byte, đệm chiều cao);
+  - pool của winegstreamer: `padded dimension 1280-720`, `plane 0/1 stride 1280`, NV12, 1382400 byte;
+  - Wine trả cho game **bộ đệm thường** 1382400 byte (`Read 1382400 bytes`; `memory_buffer_QueryInterface Unsupported
+    {33ae5ea6…}` 111 lần, mỗi khung một lần): game không nhận texture từ Wine mà tự chép bộ đệm này lên texture của nó;
+  - trước khung đầu, game xin 3110400 byte (1920x1080 NV12) 113 lần (`Cannot read 3110400 bytes`), rồi mới đọc khung
+    1280x720: kiểu khai báo ban đầu là 1920x1080, đổi sang 1280x720 khi có khung.
+  Vậy sọc sinh ra **sau** Wine: ở bước Unreal chép bộ đệm lên texture chia sẻ, ở DXVK, hoặc ở Turnip. Giả thuyết còn
+  lại: (a) đọc khi đang ghi dở vì texture chia sẻ không có khoá (hợp với "cảnh tĩnh không sọc"); (b) bước dòng 1472 là
+  của ảnh trên Turnip (ảnh map trực tiếp). Phép thử không cần dựng lại gì: đặt `TU_DEBUG=sysmem`, rồi `TU_DEBUG=flushall`
+  trong biến môi trường của game; và thử driver hệ thống (từ 0.1.125 đã có `sharedgpures.sys`, lần từ chối bộ nhớ trước
+  đó là do thiếu tệp này). Chưa thử.
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
