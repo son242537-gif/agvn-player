@@ -1,0 +1,5 @@
+AGVN Player v0.1.135 - agvn.io
+
+Sửa lỗi:
+- Game Windows mở hai lần liên tiếp mà không lên hình (vòng xoay mãi): lần mở thứ ba app tự thử một cách mở khác, không hỏi gì. Lên hình thì app giữ cách đó cho game; không thì app trả về như cũ.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

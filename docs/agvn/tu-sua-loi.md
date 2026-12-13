@@ -5622,7 +5622,7 @@ với `TypeError: mCrypto.scryptSync is not a function`.
 - **Thử máy:** xoá một ảnh nền của một game HTML, chơi tới chỗ dùng ảnh đó, thoát, "Tự sửa lỗi" → "Màn hình đen…":
   có dòng "Lần chơi trước, game không tìm thấy 1 tệp…".
 
-## Game Unity từng chạy nay xoay vòng mãi trên vài máy; app tự thử mở không có "Tra tệp nhanh" (bản 0.1.134)
+## Game Unity từng chạy nay xoay vòng mãi trên vài máy; app tự thử mở không có "Tra tệp nhanh" (bản 0.1.135)
 
 - **Báo cáo (11-13/12/2026):** khách báo game đang chơi được, cập nhật app xong không vào được; Winlator trên cùng
   máy vẫn vào. Hai nhật ký: OnePlus PKG110 (SM8650, Android 17, app 0.1.127; Mad Island, Tenants of the Dead) và OPPO
