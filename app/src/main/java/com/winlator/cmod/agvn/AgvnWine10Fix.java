@@ -47,7 +47,9 @@ final class AgvnWine10Fix {
     static AgvnFixes.Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding) {
         if (AgvnWine10.newer(s.container) || "1".equals(s.getExtra(AgvnGameMove.EXTRA_NOT_TEN))) return null;
         boolean any = finding != null && (WINE_GONE.equals(finding.id()) || MOVIE_CRASH.equals(finding.id()));
-        if (!any && !GameExeResolver.chromiumShell(AgvnEngineLogs.gameDir(s))) return null;
+        // an Unreal game with Electra's movies too: on Proton 9 they show with lines across them, and no way led it
+        // to Proton 10 to see whether its newer sharing of textures plays them (POCO F8 Pro, 13/12/2026)
+        if (!any && !AgvnElectra.found(s) && !GameExeResolver.chromiumShell(AgvnEngineLogs.gameDir(s))) return null;
         return new AgvnFixes.Fix(ID, a.getString(R.string.agvn_fix_wine_new), null);
     }
 

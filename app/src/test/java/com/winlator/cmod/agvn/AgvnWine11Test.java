@@ -79,8 +79,8 @@ public class AgvnWine11Test {
                 assertTrue(p.id + ": " + later + " costs less than Proton 11, after it", after.contains(later));
             }
         }
-        assertEquals(5, withNew);
-        assertEquals(6, withEleven);
+        assertEquals(6, withNew);
+        assertEquals(7, withEleven);
         // Ren'Py's own sound levels first: for a "Chạy nhẹ" game, which Wine's ways do not reach (AgvnRenpyVolume)
         assertEquals(Arrays.asList("renpy-volume", "audio-other", "wine-11"), catalog.byId(AgvnWine11Fix.SOUND).fixes.subList(0, 3));
     }

@@ -1,0 +1,6 @@
+AGVN Player v0.1.136 - agvn.io
+
+Sửa lỗi:
+- Thêm game báo "Không đọc được file agvn-profile.json": tệp hồ sơ rỗng (tải hoặc giải nén bị đứt) không còn chặn việc thêm game; app tự nhận game như game không có hồ sơ riêng.
+- Game Unreal có phim bị sọc ngang: trong "Tự sửa lỗi", mục "Hình có đốm đen, mảng đen, sọc hoặc sai màu" nay có cách "Chạy bằng Wine mới (Proton 10)" để thử.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

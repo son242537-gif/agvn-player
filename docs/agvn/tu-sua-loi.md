@@ -5546,6 +5546,13 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   3. đổi DXVK của game sang bản mới hơn trong Cài đặt game (đường tải texture đã viết lại từ 2.5).
   Hết sọc ở lượt nào thì app tự đặt thứ đó cho game Electra trên Turnip. Cả ba không đổi: còn lại là hai device dùng
   chung texture không khoá, phải dựng lại DXVK.
+- **Đợt B trên POCO (13/12/2026, 0.1.133):** `WRAPPER_RESOURCE_TYPE=opaque` cùng `WRAPPER_DISABLE_PLACED=1`: không
+  đổi; `FEX_TSOENABLED=1` cùng `FEX_MEMCPYSETTSOENABLED=1`: không đổi; "Dùng giả lập CPU ổn định hơn": không đổi; DXVK
+  3.2.1-arm64ec: game văng lúc phim mở khung đầu (`unimplemented function GDI32.dll.D3DKMTOpenResource2`, Proton 9
+  thiếu hàm này). Anh Sơn: **Ludashi trên cùng máy phát phim này đúng** (chưa biết cấu hình của nó).
+- **0.1.136 (bản thử):** game có Electra được mời "Chạy bằng Wine mới (Proton 10)" (`AgvnWine10Fix.make`), đứng đầu
+  mục "Hình có đốm đen, mảng đen, sọc hoặc sai màu"; trước đó game Unreal không có đường nào sang Proton 10. Chưa ai
+  thấy nó hết sọc: khoá không tạo được là do Turnip, nên có thể vẫn như cũ. Không giúp thì gỡ lời mời này.
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
