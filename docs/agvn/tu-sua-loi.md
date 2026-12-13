@@ -5578,3 +5578,17 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   5. "Camera 3D" → tắt "Trái đi, phải xoay": nửa trái xoay camera như trước 0.1.132. Chỉnh cỡ cần thấy vòng đổi cỡ.
   6. Game không phải 3D: cách chạm không đổi.
   `su-kien.txt` có dòng "Trái đi, phải xoay: ngón ở nửa trái thành cần đi (…)" ở lần đầu cần mọc.
+
+## Vuốt tắt app thì nhật ký mất phần của Wine (bản 0.1.134)
+
+- **Báo cáo (khách, Xiaomi 22041216G, Mali-G610 MC6, Android 14, app 0.1.127; Ma Pháp Chiến Binh Pure Stella,
+  `ピュアステラ無料体験版.exe`, .NET 32-bit, engine chưa nhận ra, 12/12/2026):** "game treo xoay vòng không vào được".
+  Năm phiên, phiên dài nhất 6 phút; phiên nào cũng "Rời app khi game còn đang khởi động" rồi người chơi vuốt tắt AGVN.
+  App chưa thấy game vẽ khung nào (`AgvnSessionTrack.started()` sai), nên vòng xoay là màn chờ của app.
+- **Không đủ dữ liệu để biết vì sao game không lên:** không phiên nào có `wine-cuoi.txt`. `removedByPlayer` chép đuôi
+  log Wine khi người chơi vuốt app đi, nhưng Android kết thúc tiến trình trước khi tệp được ghi.
+- **Sửa:** `AgvnSessionLog.keepWineTail`: trong lúc game chạy, đuôi log Wine được ghi vào thư mục phiên mỗi 15 giây
+  (vòng kiểm game chậm, `AgvnSlowWatch`), và ngay khi người chơi rời app (`AgvnSlowWatch.stop`).
+- **Về game này (chưa sửa):** game .NET 32-bit trên Mali có nhiều chỗ có thể vướng (bộ nhớ đồ họa 32-bit trên Mali,
+  Zink trên driver Vulkan 1.1, Wine Mono qua FEX). Cần nhật ký có phần Wine, và biết game làm bằng engine gì.
+- **Thử máy:** mở một game, chờ 30 giây, vuốt tắt AGVN; mở lại app, gửi nhật ký: phiên đó có `wine-cuoi.txt`.

@@ -73,7 +73,10 @@ public final class AgvnSlowWatch {
     }
 
     public synchronized void stop() {
-        if (poller != null) poller.shutdownNow();
+        if (poller != null) {
+            poller.shutdownNow();
+            AgvnSessionLog.keepWineTailNow(); // the player leaves the app (and may swipe it away): Wine's lines kept
+        }
         poller = null;
     }
 
@@ -98,6 +101,7 @@ public final class AgvnSlowWatch {
             synchronized (this) {
                 samples.addLast(new Sample(fps, probe.gpuPercent(now), probe.busiestThread(now)));
                 AgvnFileLoad.sample(now); // files opened, for a game black at its end (AgvnDoctor)
+                AgvnSessionLog.keepWineTail(now); // Wine's last lines, also for a game the player swipes away
                 while (samples.size() > WINDOW) samples.removeFirst();
                 window = new ArrayList<>(samples);
             }

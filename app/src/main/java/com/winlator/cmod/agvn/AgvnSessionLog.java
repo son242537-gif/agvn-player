@@ -40,6 +40,9 @@ public final class AgvnSessionLog {
     static final String[] ENV_PREFIXES = {"WRAPPER_", "DXVK_", "VKD3D_", "MESA_", "TU_", "ZINK_", "GALLIUM_", "WINE",
             "PROTON_", "GST_", "BOX64_", "FEX_", "LC_ALL", "VK_", "__GL_", "vblank_mode"};
     private static volatile File current;
+    private static volatile long tailSavedMs;
+    /** How often Wine's last lines are kept while a game runs ({@link #keepWineTail}). */
+    static final long TAIL_EVERY_MS = 15_000;
 
     private AgvnSessionLog() {}
 
@@ -136,6 +139,23 @@ public final class AgvnSessionLog {
         String error = AgvnCrashScan.sessionError(AgvnWineTail.get().crash(), files(notes, "log="), value(notes, "start", 0), dir);
         AgvnWineTail.get().save(dir);
         close(context, dir, error != null ? error : how);
+    }
+
+    /**
+     * Wine's last lines kept in the running session's folder every {@link #TAIL_EVERY_MS}: a game the player swiped
+     * away left none, Android ending the process before they were written (Ma Pháp Chiến Binh Pure Stella, .NET, Mali,
+     * 12/12/2026: five starts, each swiped away while it loaded, no line of Wine's in the log sent). Never throws.
+     */
+    static void keepWineTail(long nowMs) {
+        File dir = current;
+        if (dir == null || nowMs >= 0 && nowMs - tailSavedMs < TAIL_EVERY_MS) return;
+        tailSavedMs = nowMs;
+        AgvnWineTail.get().save(dir);
+    }
+
+    /** As {@link #keepWineTail}, now: the player leaves the app, and may swipe it away next. */
+    static void keepWineTailNow() {
+        keepWineTail(-1);
     }
 
     /** The player swiped AGVN away (NotificationService.onTaskRemoved then ends the process): asked about only for an error. */
