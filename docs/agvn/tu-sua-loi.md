@@ -5525,6 +5525,27 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   của ảnh trên Turnip (ảnh map trực tiếp). Phép thử không cần dựng lại gì: đặt `TU_DEBUG=sysmem`, rồi `TU_DEBUG=flushall`
   trong biến môi trường của game; và thử driver hệ thống (từ 0.1.125 đã có `sharedgpures.sys`, lần từ chối bộ nhớ trước
   đó là do thiếu tệp này). Chưa thử.
+- **Thử trên POCO 13/12/2026 (app 0.1.133, phiên `claude-pukey`):** `TU_DEBUG=sysmem` và `TU_DEBUG=flushall` đều
+  **không đổi gì**; driver System không chọn được trên Adreno 8xx (`driver-denylist.json` và `DriverSafety.resolveUsable`).
+  Vậy không phải cách Turnip vẽ (GMEM, cache trong một device).
+- **Đọc mã nguồn (phiên cloud 13/12/2026), các khâu đã loại:**
+  - DXVK 2.3.1 (`DxvkContext::copyImageHostData`, `copyImageBufferData`): chép khung NV12 đúng từng plane, bước dòng
+    lấy từ game, qua staging buffer căn 64 byte. Texture chia sẻ giữ layout GENERAL ở cả hai device.
+  - Wrapper của app (nguồn: Pipetto-crypto/mesa, `src/vulkan/wrapper`): cấp phát có
+    `VkExportMemoryAllocateInfo` (texture chia sẻ) đi thẳng xuống driver, wrapper không đụng. Wrapper chỉ tự cấp bộ nhớ
+    (dma-heap `system-uncached`, rồi AHardwareBuffer, rồi opaque fd; chọn bằng `WRAPPER_RESOURCE_TYPE`) khi Wine bật
+    `VK_EXT_map_memory_placed`, mà winevulkan chỉ bật cho game 32-bit (wow64). Game này 64-bit.
+  - GStreamer trong imagefs không có ORC: đổi I420 sang NV12 bằng mã C. Wine ghi thẳng khung vào bộ đệm của game
+    ("Read 1382400 bytes", không chép).
+  - **Chưa ai kiểm nội dung** khung Wine trả về (mới kiểm bước dòng), và chưa đọc được mã Unreal ở bước chép.
+- **Dạng sọc (dài 64 điểm, cao 1 dòng) hợp với "dòng cache của CPU chưa xuống RAM khi GPU đọc"**; chữ cuối dòng vỡ nét ở
+  báo cáo 09/12 (hết khi ẩn bộ nhớ chia sẻ) cũng hợp. Chưa chứng minh; theo mã nguồn thì đường này không chạy cho game
+  64-bit. Phép thử không cần dựng lại (biến môi trường trong `agvn-profile.json`, mỗi lượt một thứ):
+  1. `WRAPPER_RESOURCE_TYPE=opaque` cùng `WRAPPER_DISABLE_PLACED=1`;
+  2. `FEX_TSOENABLED=1` cùng `FEX_MEMCPYSETTSOENABLED=1` (bước game tự chép khung chạy dưới FEX);
+  3. đổi DXVK của game sang bản mới hơn trong Cài đặt game (đường tải texture đã viết lại từ 2.5).
+  Hết sọc ở lượt nào thì app tự đặt thứ đó cho game Electra trên Turnip. Cả ba không đổi: còn lại là hai device dùng
+  chung texture không khoá, phải dựng lại DXVK.
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 
