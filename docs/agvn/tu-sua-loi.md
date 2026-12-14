@@ -5683,3 +5683,29 @@ với `TypeError: mCrypto.scryptSync is not a function`.
 - **Test:** `tools/agvn/tests/html_zlib_sim.js` so với zlib của Node: 6 mẫu × 4 mức nén × 3 chiến lược × 5 cách giải
   nén, dữ liệu hỏng bị từ chối đúng thông báo, và lời gọi như trong báo cáo qua `require`. Chưa chạy trên game thật.
 - **Chưa biết:** sau bước giải nén game còn cần gì nữa. Nếu dừng ở dòng khác, cần nhật ký ("Gửi nhật ký" ngay lúc lỗi).
+
+## Không vào được game nào, Wine không ghi một dòng (OPPO CPH2699; bản 0.1.138 chỉ thêm phần đo)
+
+- **Báo cáo (qua anh Sơn, nhật ký 14/12/2026 22:12; OPPO CPH2699, SM6450, Adreno 710, Android 16, RAM 11 GB, app
+  0.1.133 rồi 0.1.135; MAID IN CAVE, Unity, Proton 9 arm64ec, FEXCore 2601, driver System):** "không vào được bất kỳ game
+  nào". Ba phiên, không phiên nào lên hình; hai phiên 0.1.135 dài 1,5 và 3,5 phút rồi bị vuốt tắt.
+- **Điều nhật ký cho thấy:**
+  - `enable_wine_debug=true`, `WINEDEBUG=warn+all,…`, mà tệp log Wine **0 byte** và không có `wine-cuoi.txt` dù 0.1.135
+    lưu đuôi log mỗi 15 giây. Phiên chạy được trên máy khác ghi dòng đầu "esync: up and running." (của wineserver)
+    ngay giây đầu. Vậy ở đây Wine kẹt **trước khi wineserver chạy xong bước đầu**, hoặc không chạy tới wineserver.
+  - `moi-truong.txt` có đủ lệnh chạy Wine và sự kiện "Giả lập 32-bit: FEXCore" (ghi ngay trước `ProcessHelper.exec`),
+    nên phần Java đã đi hết tới lúc gọi Wine.
+  - Không có sự kiện "Tiến trình Wine còn chạy từ trước khi mở game" (`AgvnSessionLog.staleWine`): không phải do Wine
+    cũ còn sót. Em đã nghi chỗ này và nhật ký bác bỏ.
+  - RSS của app và game cao nhất 317-390 MB: game chưa nạp gì. RAM trống hơn 4 GB, máy không nóng.
+- **Chưa biết nguyên nhân.** Cùng dạng với ba nhật ký 11-13/12 (OnePlus PKG110, OPPO PLE110): cả bốn máy đều là
+  OPPO/OnePlus chạy Android 16-17. Nghi vấn còn lại như mục 0.1.135: thư viện nạp trước Wine (`libagvnfastdir.so` và
+  các thư viện `LD_PRELOAD` khác), hoặc bước Wine khởi động wineserver trên ColorOS/OxygenOS 16. Máy này mới mở hỏng
+  hai lần trên 0.1.135, nên lần mở thứ ba (`AgvnSafeStart`, không "Tra tệp nhanh") chưa chạy.
+- **Thêm ở 0.1.138 (`AgvnSilentStart`, chỉ đọc):** Wine chưa ghi dòng nào sau ~30 giây và ~75 giây thì `su-kien.txt`
+  ghi "Wine chưa ghi dòng nào… Tiến trình Wine: tên (pid) trạng thái, số luồng, chờ ở <wchan>, syscall <số>" cho tối
+  đa 8 tiến trình (`/proc/<pid>/stat`, `wchan`, `syscall`, `task`). Không có tiến trình nào cũng ghi.
+- **Đọc nhật ký sau bản này:** không có tiến trình → Wine thoát ngay (xem mã thoát); chỉ có `wine`, không có
+  `wineserver` → kẹt ở bộ nạp / thư viện nạp trước; có `wineserver` trạng thái T → bị hệ thống dừng; `chờ ở` cho biết
+  hàm của kernel (futex, đọc ống, FUSE…).
+- **Test:** `AgvnSilentStartTest`.

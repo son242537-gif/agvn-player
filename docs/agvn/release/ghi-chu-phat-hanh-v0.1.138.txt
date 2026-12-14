@@ -1,0 +1,8 @@
+AGVN Player v0.1.138 - agvn.io
+
+Đang tìm lỗi:
+- Một số máy mở game nào cũng chỉ thấy vòng xoay chờ, không vào được. Bản này chưa sửa được, nhưng nhật ký nay ghi rõ phần Windows của app đang kẹt ở đâu. Nếu máy bạn bị vậy: mở game, chờ khoảng 2 phút, thoát ra rồi bấm "Gửi nhật ký" giúp nhé. Mở lại game đó lần thứ ba thì app sẽ tự thử một cách mở khác.
+
+Sửa lỗi (từ bản thử 0.1.137):
+- Game web dừng lúc mở với dòng "require(...).inflateSync is not a function".
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

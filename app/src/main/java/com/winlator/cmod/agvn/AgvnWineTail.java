@@ -40,9 +40,15 @@ public final class AgvnWineTail implements Callback<String> {
     private final AgvnLockWatch locks = new AgvnLockWatch();
     private boolean inCrash;
     private int again, tilerOoms;
+    private long seen;
 
     public static AgvnWineTail get() {
         return INSTANCE;
+    }
+
+    /** Wine's lines in this session: none at all is a Wine that never started ({@link AgvnSilentStart}). */
+    public synchronized long seen() {
+        return seen;
     }
 
     /** A new game: forget the last one's lines. */
@@ -53,12 +59,14 @@ public final class AgvnWineTail implements Callback<String> {
         repeats.clear();
         inCrash = false;
         again = tilerOoms = 0;
+        seen = 0;
         locks.reset();
     }
 
     @Override
     public synchronized void call(String line) {
         if (line == null) return;
+        seen++;
         if (line.length() > LINE_CHARS) line = line.substring(0, LINE_CHARS);
         if (line.contains(TILER_OOM)) tilerOoms++;
         String stuck = locks.line(line);

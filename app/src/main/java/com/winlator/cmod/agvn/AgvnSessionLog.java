@@ -53,6 +53,7 @@ public final class AgvnSessionLog {
     /** Opens the game's session folder once Wine's environment is set; the engine's log paths are noted now. */
     public static synchronized void start(Shortcut shortcut, EnvVars env) {
         AgvnWineTail.get().reset();
+        AgvnSilentStart.reset();
         AgvnSessionTrack.start(System.currentTimeMillis(), AgvnGoodConfig.snapshot(shortcut));
         try {
             File gameLogs = new File(root(), AgvnLogFolders.safeName(shortcut.name));
@@ -150,6 +151,7 @@ public final class AgvnSessionLog {
         File dir = current;
         if (dir == null || nowMs >= 0 && nowMs - tailSavedMs < TAIL_EVERY_MS) return;
         tailSavedMs = nowMs;
+        AgvnSilentStart.check(nowMs, AgvnWineTail.get().seen()); // a Wine that wrote nothing: where its processes stand
         AgvnWineTail.get().save(dir);
     }
 
