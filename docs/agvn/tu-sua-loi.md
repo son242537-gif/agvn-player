@@ -5578,3 +5578,17 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   5. "Camera 3D" → tắt "Trái đi, phải xoay": nửa trái xoay camera như trước 0.1.132. Chỉnh cỡ cần thấy vòng đổi cỡ.
   6. Game không phải 3D: cách chạm không đổi.
   `su-kien.txt` có dòng "Trái đi, phải xoay: ngón ở nửa trái thành cần đi (…)" ở lần đầu cần mọc.
+
+## Game web: "require(...).inflateSync is not a function" lúc mở (bản 0.1.133)
+
+- **Báo cáo (anh Sơn, ảnh chụp 14/12/2026, đường "Chạy nhẹ"):** màn đen với "启动失败 / 起動エラー — TypeError:
+  require(...).inflateSync is not a function at …/js/main.js:47:45". Chưa có nhật ký, chưa biết tên game.
+- **Nguyên nhân:** `main.js` của game gọi `require('zlib').inflateSync` để giải nén dữ liệu lúc khởi động. `require` của
+  app (`html-compat.js`) không có `zlib`, trả về đối tượng rỗng (và ghi "[AGVN] app chưa hỗ trợ mô-đun Node: zlib").
+- **Sửa:** `assets/agvn/html-node-zlib.js` (nạp sau `html-node-modules.js`, `AgvnHtmlNode.SCRIPTS`): `inflate`,
+  `inflateRaw`, `gunzip`, `unzip` (bản Sync và bản callback), tự viết bằng JS, trả về Buffer; kiểm adler32/crc32 như
+  Node. `deflate`, `deflateRaw`, `gzip` ghi khối không nén (zlib nào cũng đọc được). Chưa có stream
+  (`createInflate`…) và brotli: ném lỗi có tên hàm.
+- **Test:** `tools/agvn/tests/html_zlib_sim.js` so với zlib của Node: 6 mẫu × 4 mức nén × 3 chiến lược × 5 cách giải
+  nén, dữ liệu hỏng bị từ chối đúng thông báo, và lời gọi như trong báo cáo qua `require`. Chưa chạy trên game thật.
+- **Chưa biết:** sau bước giải nén game còn cần gì nữa. Nếu dừng ở dòng khác, cần nhật ký ("Gửi nhật ký" ngay lúc lỗi).

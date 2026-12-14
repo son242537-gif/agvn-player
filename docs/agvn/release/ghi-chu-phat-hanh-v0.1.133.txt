@@ -1,0 +1,8 @@
+AGVN Player v0.1.133 - agvn.io
+
+Sửa lỗi:
+- Game web (NW.js, chạy bằng "Chạy nhẹ") dừng ngay lúc mở với dòng "TypeError: require(...).inflateSync is not a function": app thiếu phần giải nén (zlib) mà game dùng để đọc dữ liệu của nó. Bản này đã có. Game của bạn còn dừng ở dòng khác thì bấm "Gửi nhật ký" giúp nhé.
+
+Mới (từ bản thử 0.1.132):
+- Game 3D: "Trái đi, phải xoay". Khi game giữ chuột, đặt ngón tay ở bất kỳ đâu trên nửa trái màn hình để đi, các ngón khác kéo để xoay góc nhìn. Tắt hoặc chỉnh cỡ cần đi trong thanh bên, mục "Camera 3D".
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.
