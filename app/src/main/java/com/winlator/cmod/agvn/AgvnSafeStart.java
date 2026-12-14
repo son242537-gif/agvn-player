@@ -16,6 +16,11 @@ import com.winlator.cmod.core.EnvVars;
  *   <li>it does not: the library is back from the next start on, and the trial is not made again for that game.</li>
  * </ul>
  * A game that comes up is never touched. A player's own AGVN_FASTDIR stays. Pure Java but the shortcut.
+ *
+ * <p>The maintainer's word, 14/12/2026: on those phones the third start came up. So the library is what stops Wine
+ * there, and a phone where one game's trial came up starts every game without it from then on
+ * ({@link #PREF_PHONE}): its other games need not fail twice each. A game whose own trial did not help keeps the
+ * library. What in the library stops Wine on those phones is not known yet ({@link AgvnSilentStart} will say where).
  */
 public final class AgvnSafeStart {
     /** "1" from a launch until the game shows frames: still there at the next launch, that start did not come up. */
@@ -25,6 +30,8 @@ public final class AgvnSafeStart {
     /** "" (never tried), "try" (this start is the trial), "keep" (it helped), "no" (it did not). */
     static final String EXTRA_STATE = "agvnSafeStart";
     static final int MISSES = 2;
+    /** App preference, true once a trial came up on this phone: every game starts without the library. */
+    public static final String PREF_PHONE = "agvn_fastdir_off_phone";
     private static volatile String note;
 
     private AgvnSafeStart() {}
@@ -47,21 +54,30 @@ public final class AgvnSafeStart {
         }
     }
 
+    /** True when this start runs without the library: by the game's own state, or by the phone's. */
+    static boolean without(String[] next, boolean phoneOff) {
+        return "1".equals(next[2]) || phoneOff && !"no".equals(next[0]);
+    }
+
     /** Before the game's environment is made (XServerDisplayActivity), ahead of {@link AgvnFastDir#apply}. Never throws. */
-    public static void atLaunch(Shortcut s, EnvVars env) {
+    public static void atLaunch(android.content.Context context, Shortcut s, EnvVars env) {
         note = null;
         if (s == null) return;
         try {
+            boolean phoneOff = context != null && androidx.preference.PreferenceManager
+                    .getDefaultSharedPreferences(context).getBoolean(PREF_PHONE, false);
             String was = s.getExtra(EXTRA_STATE);
             String[] next = next(was, number(s.getExtra(EXTRA_MISSES)), "1".equals(s.getExtra(EXTRA_PENDING)));
             s.putExtra(EXTRA_STATE, next[0].isEmpty() ? null : next[0]);
             s.putExtra(EXTRA_MISSES, "0".equals(next[1]) ? null : next[1]);
             s.putExtra(EXTRA_PENDING, "1");
             s.saveData();
-            boolean safe = "1".equals(next[2]) && !env.has(AgvnFastDir.ENV);
+            boolean safe = without(next, phoneOff) && !env.has(AgvnFastDir.ENV);
             if (safe) env.put(AgvnFastDir.ENV, "0");
             if (safe && "try".equals(next[0])) note = "Game không lên hình " + next[1] + " lần mở liên tiếp: lần này app tự"
                     + " mở không có \"Tra tệp nhanh\" (libagvnfastdir.so) để thử; không lên hình thì lần sau bật lại";
+            else if (safe && !"1".equals(next[2])) note = "Trên máy này một game từng chỉ lên hình khi không có \"Tra tệp"
+                    + " nhanh\" (libagvnfastdir.so): mọi game mở như vậy";
             else if (safe) note = "Game này từng chỉ lên hình khi không có \"Tra tệp nhanh\" (libagvnfastdir.so): app mở như vậy";
             else if ("no".equals(next[0]) && "try".equals(was)) note = "Lần mở thử không có \"Tra tệp nhanh\" cũng không"
                     + " lên hình: bật lại, không thử nữa";
@@ -71,16 +87,18 @@ public final class AgvnSafeStart {
     }
 
     /** The game shows frames (AgvnStartupProgress): this start came up; a trial that came up is kept. */
-    static void up(Shortcut s) {
+    static void up(android.content.Context context, Shortcut s) {
         if (s == null) return;
         try {
             boolean trial = "try".equals(s.getExtra(EXTRA_STATE));
+            if (trial && context != null) androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
+                    .edit().putBoolean(PREF_PHONE, true).apply();
             if (trial) s.putExtra(EXTRA_STATE, "keep");
             s.putExtra(EXTRA_PENDING, null);
             s.putExtra(EXTRA_MISSES, null);
             s.saveData();
             if (trial) AgvnSessionLog.event("Game lên hình khi mở không có \"Tra tệp nhanh\" (libagvnfastdir.so), sau các lần"
-                    + " không lên: từ nay game này mở như vậy. Hãy gửi nhật ký cho AGVN");
+                    + " không lên: từ nay mọi game trên máy này mở như vậy. Hãy gửi nhật ký cho AGVN");
         } catch (RuntimeException e) {
             android.util.Log.w("AGVN", "safe start not noted", e);
         }
