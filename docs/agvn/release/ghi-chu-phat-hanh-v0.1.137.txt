@@ -1,0 +1,5 @@
+AGVN Player v0.1.137 - agvn.io
+
+Sửa lỗi:
+- Game web (NW.js, chạy bằng "Chạy nhẹ") dừng ngay lúc mở với dòng "TypeError: require(...).inflateSync is not a function": app thiếu phần giải nén (zlib) mà game dùng để đọc dữ liệu của nó. Bản này đã có. Game của bạn còn dừng ở dòng khác thì bấm "Gửi nhật ký" giúp nhé.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

@@ -2125,7 +2125,7 @@ trên điện thoại thì không.
   - Lỗi khi nạp script được ghi ra console kèm ngăn xếp, nên có trong logcat và nhật ký phiên. Trước đây main.js của MZ
     chỉ hiện lỗi đó trên màn hình game.
 - `AgvnHtmlNode.before` đặt các tệp này trước `html-compat.js`, chỉ cho game RPG Maker MV/MZ và game trang NW.js.
-- **Chưa có:** `zlib` (nén, giải nén), `sha512`, aes-gcm.
+- **Chưa có:** `sha512`, aes-gcm. (`zlib` có từ 0.1.137, xem mục cuối tệp.)
 - **Test:** `tools/agvn/tests/html_node_sim.js`. Test so từng kết quả với Buffer và crypto thật của Node: mọi mã hoá
   chữ, mọi hash, HMAC, PBKDF2, mọi chế độ AES theo cả hai chiều và theo từng mẩu, đoạn mã của plugin trong báo cáo, và
   mô-đun còn thiếu. `test_toolkit.HtmlCompatTest.test_node_buffer_and_crypto_match_node` chạy test này.
@@ -5669,3 +5669,17 @@ với `TypeError: mCrypto.scryptSync is not a function`.
 - **Test:** `AgvnSafeStartTest`.
 - **Đọc nhật ký sau bản này:** tìm "Tra tệp nhanh" trong `su-kien.txt`: "lần này app tự mở không có…", rồi "Game lên
   hình khi mở không có…" (thủ phạm là thư viện) hoặc "…cũng không lên hình" (không phải nó; đọc `wine-cuoi.txt`).
+
+## Game web: "require(...).inflateSync is not a function" lúc mở (bản 0.1.137)
+
+- **Báo cáo (anh Sơn, ảnh chụp 14/12/2026, đường "Chạy nhẹ"):** màn đen với "启动失败 / 起動エラー — TypeError:
+  require(...).inflateSync is not a function at …/js/main.js:47:45". Chưa có nhật ký, chưa biết tên game.
+- **Nguyên nhân:** `main.js` của game gọi `require('zlib').inflateSync` để giải nén dữ liệu lúc khởi động. `require` của
+  app (`html-compat.js`) không có `zlib`, trả về đối tượng rỗng (và ghi "[AGVN] app chưa hỗ trợ mô-đun Node: zlib").
+- **Sửa:** `assets/agvn/html-node-zlib.js` (nạp sau `html-node-modules.js`, `AgvnHtmlNode.SCRIPTS`): `inflate`,
+  `inflateRaw`, `gunzip`, `unzip` (bản Sync và bản callback), tự viết bằng JS, trả về Buffer; kiểm adler32/crc32 như
+  Node. `deflate`, `deflateRaw`, `gzip` ghi khối không nén (zlib nào cũng đọc được). Chưa có stream
+  (`createInflate`…) và brotli: ném lỗi có tên hàm.
+- **Test:** `tools/agvn/tests/html_zlib_sim.js` so với zlib của Node: 6 mẫu × 4 mức nén × 3 chiến lược × 5 cách giải
+  nén, dữ liệu hỏng bị từ chối đúng thông báo, và lời gọi như trong báo cáo qua `require`. Chưa chạy trên game thật.
+- **Chưa biết:** sau bước giải nén game còn cần gì nữa. Nếu dừng ở dòng khác, cần nhật ký ("Gửi nhật ký" ngay lúc lỗi).
