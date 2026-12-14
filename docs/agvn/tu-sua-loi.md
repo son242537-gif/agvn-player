@@ -5709,3 +5709,17 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   `wineserver` → kẹt ở bộ nạp / thư viện nạp trước; có `wineserver` trạng thái T → bị hệ thống dừng; `chờ ở` cho biết
   hàm của kernel (futex, đọc ống, FUSE…).
 - **Test:** `AgvnSilentStartTest`.
+
+## "Tra tệp nhanh" là thứ chặn Wine trên máy OPPO/OnePlus Android 16+; tắt cho cả máy (bản 0.1.139)
+
+- **Tin từ anh Sơn (14/12/2026):** trên các máy đã báo, lần mở thứ ba (không `libagvnfastdir.so`, `AgvnSafeStart`) vào
+  được. Vậy thủ phạm là thư viện đó trên các máy này. Em chưa xem nhật ký của các lần mở đó (dòng "Game lên hình khi mở
+  không có "Tra tệp nhanh"…"); kết luận dựa trên lời báo.
+- **Chưa biết:** thư viện làm Wine kẹt ở chỗ nào. Nhật ký CPH2699 cho thấy kẹt trước dòng đầu của wineserver. Nghi
+  vấn chưa kiểm: `pthread_atfork(fd_lock, fd_unlock, forked_child)` trong `fast-dir-cache.c` (Wine fork ra wineserver
+  ngay lúc đầu). `AgvnSilentStart` (0.1.138) sẽ ghi tiến trình nào chờ ở đâu.
+- **Sửa:** `AgvnSafeStart.PREF_PHONE` (`agvn_fastdir_off_phone`): lần thử của một game lên hình → cả máy mở mọi game
+  không có thư viện ngay từ lần đầu. Game mà lần thử riêng của nó không giúp (`no`) vẫn dùng thư viện. Biến
+  `AGVN_FASTDIR` người chơi tự đặt được giữ.
+- **Cái giá:** trên máy đó game Unity dò tệp nhiều (Kameko) mở chậm hơn, như trước khi có thư viện. Máy khác không đổi.
+- **Test:** `AgvnSafeStartTest.aPhoneWhereATrialCameUpStartsEveryGameWithoutTheLibrary`.

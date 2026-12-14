@@ -1,0 +1,6 @@
+AGVN Player v0.1.139 - agvn.io
+
+Sửa lỗi:
+- Một số máy (OPPO, OnePlus chạy Android 16 trở lên) mở game chỉ thấy vòng xoay chờ: từ bản trước, sau hai lần mở không lên hình thì lần thứ ba app tự mở theo cách khác và vào được. Bản này nhớ điều đó cho cả máy: một game đã vào được theo cách đó thì các game khác vào ngay từ lần mở đầu, không phải hỏng hai lần nữa.
+- Nếu máy bạn vẫn không vào được game sau ba lần mở: mở game, chờ khoảng 2 phút, thoát ra rồi bấm "Gửi nhật ký" giúp nhé.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

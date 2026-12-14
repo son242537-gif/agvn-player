@@ -31,4 +31,16 @@ public class AgvnSafeStartTest {
         assertArrayEquals(new String[]{"keep", "0", "1"}, AgvnSafeStart.next("keep", 0, false));
         assertArrayEquals("also after a start that did not come up", new String[]{"keep", "1", "1"}, AgvnSafeStart.next("keep", 0, true));
     }
+
+    /** The third start came up on those phones (14/12/2026): one game's trial that came up serves the whole phone. */
+    @org.junit.Test
+    public void aPhoneWhereATrialCameUpStartsEveryGameWithoutTheLibrary() {
+        String[] first = AgvnSafeStart.next("", 0, false); // another game's first start on that phone
+        org.junit.Assert.assertFalse(AgvnSafeStart.without(first, false));
+        org.junit.Assert.assertTrue(AgvnSafeStart.without(first, true));
+        org.junit.Assert.assertTrue(AgvnSafeStart.without(AgvnSafeStart.next("keep", 0, false), false));
+        // a game whose own trial did not help keeps the library, whatever the phone says
+        org.junit.Assert.assertFalse(AgvnSafeStart.without(AgvnSafeStart.next("no", 0, false), true));
+        org.junit.Assert.assertFalse(AgvnSafeStart.without(AgvnSafeStart.next("try", 2, true), true));
+    }
 }
