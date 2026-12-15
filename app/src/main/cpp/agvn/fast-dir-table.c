@@ -137,8 +137,7 @@ int fd_absent(const char *path) {
   const char *slash = strrchr(path, '/');
   size_t at = slash - path, n = len - at - 1;
   if (len >= PATH_MAX || !at || !n || fd_dots(slash + 1, n) || !fd_ascii(slash + 1, n) || !fd_in_scope(path, at)
-      || fd_locked_here()) return 0;
-  fd_lock();
+      || !fd_trylock()) return 0;
   fd_dir *d = fd_get(path, at, 0);
   int e = d ? fd_sure(d, slash + 1, n) : 0;
   if (e) count(path);
@@ -151,8 +150,7 @@ int fd_listed(const char *path) {
   size_t len = strnlen(path, PATH_MAX);
   const char *slash = strrchr(path, '/');
   size_t at = slash - path;
-  if (len >= PATH_MAX || !at || !fd_in_scope(path, at) || fd_locked_here()) return 0;
-  fd_lock();
+  if (len >= PATH_MAX || !at || !fd_in_scope(path, at) || !fd_trylock()) return 0;
   fd_dir *d = fd_slot(path, at, 0);
   int r = 0;
   for (int i = 0; d && fd_fresh(d) && !d->err && !r && i < d->names->count; i++) r = !strcmp(d->names->names[i], slash + 1);
@@ -164,8 +162,7 @@ fd_names *fd_names_of(const char *path, int *err) {
   *err = 0;
   if (!path || path[0] != '/' || !fd_active()) return NULL;
   size_t len = strnlen(path, PATH_MAX);
-  if (len >= PATH_MAX || !fd_in_scope(path, len) || fd_locked_here()) return NULL;
-  fd_lock();
+  if (len >= PATH_MAX || !fd_in_scope(path, len) || !fd_trylock()) return NULL;
   fd_dir *d = fd_get(path, len, 0);
   fd_names *n = d && !d->err ? d->names : NULL;
   if (d && d->err) *err = d->err;

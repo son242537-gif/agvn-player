@@ -25,7 +25,7 @@ static int (*r___openat_2)(int, const char *, int), (*r_creat)(const char *, mod
 static int (*r_stat)(const char *, struct stat *), (*r_lstat)(const char *, struct stat *);
 static int (*r_fstatat)(int, const char *, struct stat *, int), (*r_fstatfs)(int, struct statfs *);
 static int (*r_ioctl)(int, request_t, ...), (*r_close)(int), (*r_dup2)(int, int), (*r_dup3)(int, int, int);
-static pthread_once_t once = PTHREAD_ONCE_INIT;
+static int resolved;
 
 static int getflags(int fd, int *flags) {
   return r_ioctl(fd, (request_t)FD_EXT2_GETFLAGS, flags);
@@ -44,10 +44,19 @@ static void resolve(void) {
   *(void **)&fd_real.fdopendir = dlsym(RTLD_NEXT, "fdopendir");
   *(void **)&fd_real.readdir = dlsym(RTLD_NEXT, "readdir");
   *(void **)&fd_real.closedir = dlsym(RTLD_NEXT, "closedir");
+  __atomic_store_n(&resolved, 1, __ATOMIC_RELEASE);
 }
 
+/* No lock: whoever comes first, in whatever thread or signal handler, finds the same functions */
 void fd_ready(void) {
-  pthread_once(&once, resolve);
+  if (!__atomic_load_n(&resolved, __ATOMIC_ACQUIRE)) resolve();
+}
+
+/* As the library is loaded, before the program's own code and its threads */
+__attribute__((constructor)) static void loaded(void) {
+  fd_ready();
+  fd_calls_ready();
+  fd_init();
 }
 #define ready fd_ready
 

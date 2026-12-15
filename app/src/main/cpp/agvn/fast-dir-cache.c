@@ -23,17 +23,26 @@ static size_t prefix_len[PREFIXES];
 static int prefixes, active;
 static volatile uint64_t *gen, *opens;
 static pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
-static pthread_once_t once = PTHREAD_ONCE_INIT;
-static pthread_t owner;
-static volatile int owned;
+static int inited, fork_got;
 
-/* A child forked while another thread held the lock would wait for it for good */
-static void forked_child(void) {
-  pthread_mutex_init(&mutex, NULL);
-  owned = 0;
+/* fork: the lock is tried, never waited for. With it, the child's lists are whole and it goes on as its parent.
+ * Without it another thread was changing them: the child, where that thread is not, has the library off. */
+static void fork_before(void) {
+  fork_got = pthread_mutex_trylock(&mutex) == 0;
 }
 
-static void init(void) {
+static void fork_parent(void) {
+  if (fork_got) pthread_mutex_unlock(&mutex);
+}
+
+static void fork_child(void) {
+  if (!fork_got) __atomic_store_n(&active, 0, __ATOMIC_RELEASE);
+  pthread_mutex_init(&mutex, NULL);
+}
+
+void fd_init(void) {
+  if (inited) return; /* from the constructor only: one thread */
+  inited = 1;
   const char *list = getenv("AGVN_FASTDIR"), *at = getenv("AGVN_FASTDIR_GEN");
   if (!list || !*list || !strcmp(list, "0") || !at || !*at) return;
   for (const char *p = list; *p && prefixes < PREFIXES;) {
@@ -57,29 +66,21 @@ static void init(void) {
   if (map == MAP_FAILED) return;
   gen = map;
   if (two) opens = (uint64_t *)map + 1;
-  if (pthread_atfork(fd_lock, fd_unlock, forked_child)) return;
+  if (pthread_atfork(fork_before, fork_parent, fork_child)) return;
   fd_anyfs = getenv("AGVN_FASTDIR_ANYFS") && !strcmp(getenv("AGVN_FASTDIR_ANYFS"), "1"); /* tests on a PC's disk */
-  active = prefixes > 0;
+  __atomic_store_n(&active, prefixes > 0, __ATOMIC_RELEASE);
 }
 
 int fd_active(void) {
-  pthread_once(&once, init);
-  return active;
+  return __atomic_load_n(&active, __ATOMIC_ACQUIRE);
 }
 
-void fd_lock(void) {
-  pthread_mutex_lock(&mutex);
-  owner = pthread_self();
-  owned = 1;
+int fd_trylock(void) {
+  return pthread_mutex_trylock(&mutex) == 0;
 }
 
 void fd_unlock(void) {
-  owned = 0;
   pthread_mutex_unlock(&mutex);
-}
-
-int fd_locked_here(void) {
-  return owned && pthread_equal(owner, pthread_self());
 }
 
 int64_t fd_now_ns(void) {

@@ -43,4 +43,31 @@ public class AgvnSafeStartTest {
         org.junit.Assert.assertFalse(AgvnSafeStart.without(AgvnSafeStart.next("no", 0, false), true));
         org.junit.Assert.assertFalse(AgvnSafeStart.without(AgvnSafeStart.next("try", 2, true), true));
     }
+
+    /** 0.1.140: the library made anew gets one start where the old one was turned off, and only one. */
+    @org.junit.Test
+    public void theNewLibraryGetsOneStartOnAPhoneTheOldOneWasTurnedOffFor() {
+        assertArrayEquals("a phone that never had the trouble is not touched",
+                new String[]{"", "0", ""}, AgvnSafeStart.retest("", false));
+        assertArrayEquals(new String[]{"", "0", ""}, AgvnSafeStart.retest(null, false));
+        assertArrayEquals("its one start, with the library", new String[]{"try:2", "1", "try"}, AgvnSafeStart.retest("", true));
+        assertArrayEquals("that start did not come up: off again, for good",
+                new String[]{"bad:2", "0", "bad"}, AgvnSafeStart.retest("try:2", true));
+        assertArrayEquals("not offered again", new String[]{"bad:2", "0", ""}, AgvnSafeStart.retest("bad:2", true));
+        assertArrayEquals("it came up: the library is back", new String[]{"ok:2", "1", "ok"}, AgvnSafeStart.retest("ok:2", true));
+        assertArrayEquals("an older library's verdict does not count for this one",
+                new String[]{"try:2", "1", "try"}, AgvnSafeStart.retest("bad:1", true));
+    }
+
+    /** The library itself: no pthread_once, no waiting lock, checked on a PC by scripts/agvn/fastdir/run-test.sh. */
+    @org.junit.Test
+    public void theLibraryHasNoPlaceToWait() throws Exception {
+        java.io.File dir = new java.io.File("src/main/cpp/agvn");
+        for (java.io.File f : dir.listFiles((d, n) -> n.startsWith("fast-dir") && n.endsWith(".c"))) {
+            String c = new String(java.nio.file.Files.readAllBytes(f.toPath()), java.nio.charset.StandardCharsets.UTF_8);
+            org.junit.Assert.assertFalse(f.getName(), c.contains("pthread_once"));
+            org.junit.Assert.assertFalse(f.getName(), c.contains("pthread_mutex_lock"));
+            org.junit.Assert.assertFalse(f.getName(), c.contains("pthread_cond"));
+        }
+    }
 }

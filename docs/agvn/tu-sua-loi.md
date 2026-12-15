@@ -5723,3 +5723,36 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   `AGVN_FASTDIR` người chơi tự đặt được giữ.
 - **Cái giá:** trên máy đó game Unity dò tệp nhiều (Kameko) mở chậm hơn, như trước khi có thư viện. Máy khác không đổi.
 - **Test:** `AgvnSafeStartTest.aPhoneWhereATrialCameUpStartsEveryGameWithoutTheLibrary`.
+
+## `libagvnfastdir.so` không còn chỗ nào đứng chờ (bản 0.1.140)
+
+- **Yêu cầu (anh Sơn, 15/12/2026):** "sửa tận gốc đi đừng chừa nghi vấn".
+- **Điều đã biết:** trên các máy OPPO/OnePlus Android 16-17, có thư viện thì không game nào lên, không có thì lên
+  (`AgvnSafeStart`, lời anh Sơn 14/12). Lỗi bắt đầu sau 0.1.124. Nhật ký CPH2699: Wine không ghi dòng nào.
+- **0.1.124 đổi gì trong thư viện (`git show 757645a`):** đếm tệp mở. Từ đó **mọi** lệnh mở tệp thành công đều gọi
+  `fd_active()`, tức `pthread_once(init)` chạy ngay ở lệnh mở tệp đầu tiên của mỗi tiến trình Wine (trước đó chỉ chạy
+  khi Wine dò thư mục trên bộ nhớ máy).
+- **Lỗi tìm ra và chứng minh được trên PC:** nếu trong lúc `init` đang chạy mà có một lệnh mở tệp quay lại thư viện
+  (từ bất cứ hàm nào `init` gọi: `getenv`, `malloc`, `mmap`, `pthread_atfork`…), nó gọi lại `pthread_once` trên chính
+  luồng đó và **chờ mãi**, không ghi được dòng nào. `scripts/agvn/fastdir/reenter.c` dựng đúng tình huống này: thư
+  viện 0.1.139 đứng tới hết giờ (20 giây), bản mới chạy qua.
+- **Điều CHƯA chứng minh được:** rằng trên máy OPPO/OnePlus chính tình huống này xảy ra (thư viện C của hãng có mở tệp
+  trong các hàm đó hay không). Không có máy và chưa có nhật ký `AgvnSilentStart` từ máy bị. Vì vậy bản mới không chỉ
+  sửa một chỗ mà bỏ **mọi** chỗ thư viện có thể chờ:
+  - không còn `pthread_once`: hàm thật của thư viện C và cài đặt được đọc trong constructor lúc nạp thư viện (một
+    luồng); lệnh gọi tới trước đó tìm hàm không cần khoá và coi thư viện là tắt;
+  - khoá chỉ `trylock` (`fd_trylock`): không lấy được thì đi thẳng xuống đĩa như khi không có thư viện (luồng khác,
+    signal handler). Không còn `pthread_mutex_lock`, không còn `fd_locked_here`;
+  - `fork` không chờ khoá: `fork_before` chỉ thử khoá; tiến trình con được tách lúc luồng khác đang giữ khoá thì tắt
+    thư viện trong tiến trình đó (tới khi nó chạy chương trình khác).
+- **Thử trên PC (`scripts/agvn/fastdir/run-test.sh`):** Wine tìm tệp y như không có thư viện; Mono dò 2.000 lần: 168.004
+  lượt xuống đĩa không có thư viện, 4.124 có; đếm tệp mở đúng; gọi ngược lúc khởi tạo không chờ; 6 luồng + signal mỗi
+  0,3 ms + 400 lần fork: không chờ, không con nào trả lời sai. Biên dịch cho arm64 bằng NDK không cảnh báo.
+  `AgvnSafeStartTest.theLibraryHasNoPlaceToWait` cấm `pthread_once`, `pthread_mutex_lock`, `pthread_cond` quay lại.
+- **Thử lại trên máy từng bị, tự động (`AgvnSafeStart.retest`, `agvn_fastdir_retest`):** máy (hoặc game) từng bị tắt
+  thư viện được mở **một lần** với thư viện mới. Lên hình → `ok:2`, bật lại cho mọi game, sự kiện "Game lên hình với
+  "Tra tệp nhanh" bản mới…". Không lên → lần mở sau `bad:2`, tắt như cũ, không thử nữa; phiên hỏng đó có dòng của
+  `AgvnSilentStart` cho biết tiến trình nào chờ ở đâu. Máy chưa từng bị không qua bước này.
+- **Cái giá:** nếu bản mới vẫn kẹt trên một máy, người chơi máy đó gặp đúng một lần mở hỏng.
+- **Đọc nhật ký sau bản này:** `agvn_fastdir_retest=ok:2` trong `thiet-bi.txt` (Cài đặt rút gọn) = đã sửa đúng trên máy
+  đó; `bad:2` = chưa, xem `su-kien.txt` của phiên thử.
