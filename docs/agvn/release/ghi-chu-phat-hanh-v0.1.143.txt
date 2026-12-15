@@ -1,0 +1,13 @@
+AGVN Player v0.1.143 - agvn.io
+
+Mới:
+- Quay video khi chơi. Trong game, mở thanh bên (game Windows) hoặc menu của app (game "Chạy nhẹ"), chọn "Quay video (bật / dừng)". Game KiriKiri: kéo thanh thông báo xuống, bấm "Quay video" ở thông báo của app. Android sẽ hỏi bạn có cho quay màn hình không; đồng ý là bắt đầu. Chọn lại mục đó hoặc bấm thông báo "Đang quay video" để dừng.
+- Có ô "Thu tiếng của game" để bật hoặc tắt tiếng trước khi quay. Bật thì lần đầu app xin quyền "ghi âm" để thu tiếng của chính game; app không thu micro. Máy Android 9 trở xuống quay không có tiếng.
+- Video lưu trong máy, thư mục Movies/AGVN-Player. App không gửi video đi đâu. Lúc đang quay game có thể chậm hơn một chút trên máy yếu.
+
+Sửa lỗi:
+- Máy OPPO, OnePlus chạy Android 16 trở lên mở game chỉ thấy vòng xoay chờ: thủ phạm là phần "Tra tệp nhanh" của app, đã được làm lại để không còn đứng chờ. Trên máy từng bị, app tự thử phần mới một lần; nếu lần đó không lên hình, bạn thoát ra và mở lại là vào được như trước, rồi bấm "Gửi nhật ký" giúp nhé.
+- Game web (NW.js, chạy bằng "Chạy nhẹ") dừng lúc mở với dòng "require(...).inflateSync is not a function".
+- Thêm game báo "Không đọc được file agvn-profile.json": tệp hồ sơ rỗng không còn chặn việc thêm game.
+- Game Unreal có phim bị sọc ngang: trong "Tự sửa lỗi", mục "Hình có đốm đen, mảng đen, sọc hoặc sai màu" có cách "Chạy bằng Wine mới (Proton 10)" để thử.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

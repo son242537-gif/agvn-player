@@ -200,3 +200,12 @@ node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js m
 - **`archive.ubuntu.com` trả 403** cho tên client mặc định của Python: script tải nguồn phải gửi `User-Agent` thường.
 - **Meson dựng chéo** thêm sysroot của NDK vào đường dẫn pkg-config, và nhớ đệm kết quả cũ: xem cách xử lý trong
   `scripts/agvn/mkxp-z/old-ruby/README.md`.
+
+## 15/12/2026: 0.1.143 (mã 157) cho mọi máy
+
+- Anh Sơn: "em cập nhật luôn bản thật tất cả nhánh bản thử đi". 0.1.143 gom mọi thứ của các bản thử 0.1.136-0.1.142
+  (kênh chính đang ở 0.1.135): quay video, `libagvnfastdir.so` làm lại, zlib cho game web, `AgvnSilentStart`, hồ sơ
+  rỗng, Proton 10 cho phim Electra.
+- **Chưa máy nào chạy:** quay video (0.1.141-0.1.142 chưa từng được đăng cả ở kênh thử), thư viện tra tệp mới trên
+  máy OPPO/OnePlus từng kẹt, zlib trên game thật. Quay về: nhánh `agvn/backup-0.1.115` (xem CLAUDE.md).
+- Luật 10/12 vẫn giữ: bản mới lên kênh thử trước, lên mọi máy khi anh Sơn nói.
