@@ -70,4 +70,19 @@ public class AgvnHtmlFilesTest {
         for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
         return out.toByteArray();
     }
+
+    /** A "%" in a file's own name (OMORI's "RUN%(8).png") no longer leaves the whole path undecoded. */
+    @org.junit.Test
+    public void aPercentThatIsNoEscapeStaysWhileTheRestIsDecoded() {
+        org.junit.Assert.assertEquals("/img/a b.png", AgvnHtmlFiles.decode("/img/a%20b.png"));
+        org.junit.Assert.assertEquals("/img/a+b.png", AgvnHtmlFiles.decode("/img/a+b.png"));
+        org.junit.Assert.assertEquals("/img/RUN%(8).png", AgvnHtmlFiles.decode("/img/RUN%(8).png"));
+        org.junit.Assert.assertEquals("/hình ảnh/RUN%(8) a.png",
+                AgvnHtmlFiles.decode("/h%C3%ACnh%20%E1%BA%A3nh/RUN%(8)%20a.png"));
+        org.junit.Assert.assertEquals("/a/100%.png", AgvnHtmlFiles.decode("/a/100%.png"));
+        org.junit.Assert.assertEquals("/a/50%2.png", AgvnHtmlFiles.decode("/a/50%2.png"));
+        org.junit.Assert.assertEquals("/a/%zz", AgvnHtmlFiles.decode("/a/%zz"));
+        org.junit.Assert.assertEquals("", AgvnHtmlFiles.decode(""));
+        org.junit.Assert.assertEquals("/絵/立ち絵.png", AgvnHtmlFiles.decode("/%E7%B5%B5/%E7%AB%8B%E3%81%A1%E7%B5%B5.png"));
+    }
 }

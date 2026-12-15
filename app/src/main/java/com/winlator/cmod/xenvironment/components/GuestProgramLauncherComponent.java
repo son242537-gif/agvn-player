@@ -381,10 +381,9 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
 
         String primaryDNS = "8.8.4.4";
         ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService(Service.CONNECTIVITY_SERVICE);
-        if (connectivityManager.getActiveNetwork() != null) {
-            ArrayList<InetAddress> dnsServers = new ArrayList<>(connectivityManager.getLinkProperties(connectivityManager.getActiveNetwork()).getDnsServers());
-            primaryDNS = dnsServers.get(0).toString().substring(1);
-        }
+        // AGVN: a network with no DNS server, or gone between the two calls, closed the app as a game started
+        // (IndexOutOfBounds / NullPointer here); upstream Ludashi fixed the same on 26/11/2026 (3b05b1e)
+        primaryDNS = com.winlator.cmod.agvn.AgvnDns.first(connectivityManager, primaryDNS);
         execEnvVars.put("ANDROID_RESOLV_DNS", primaryDNS);
         execEnvVars.put("WINE_NEW_NDIS", "1");
 

@@ -272,3 +272,56 @@ Ba mục nhóm C chưa làm được ngay dù luật đã cho:
 - Runtime RGSS, Godot, Unity của GVNVH; mọi phiên bản thành phần của GameHub.
 - Tốc độ và độ tương thích thật của cả ba app: không có số đo nào.
 - Các biến heap của Proton mà GameHub đặt (`WINE_HEAP_DELAY_FREE`...): Wine của AGVN chưa chắc đọc.
+
+## F. Winlator-Ludashi (bản gốc) và GameNative, đọc mã nguồn 15/12/2026
+
+Anh Sơn đưa báo cáo của một phiên khác (dựa trên ghi chú phát hành) và bảo "kiểm tra và nâng cấp". Phần dưới là từ
+**mã nguồn** hai kho công khai, đọc ngày 15/12/2026: `StevenMXZ/winlator-ludashi` (229 commit gần nhất, tới 13/12) và
+`utkarshdalal/gamenative` (commit 4129f19, 14/12, GPL-3.0).
+
+### F1. Winlator-Ludashi sau điểm mình tách (b8048ac): 181 commit
+
+- **Đã lấy (0.1.144):** app văng lúc mở game khi mạng không có máy chủ DNS (`3b05b1e`). Mã của AGVN có đúng dòng đó
+  (`dnsServers.get(0)`); sửa bằng `AgvnDns` (viết lại, không chép).
+- **Không bê sang được:** các bản sửa hiển thị mà báo cáo nhắc (lớp phủ đen, vị trí cửa sổ, con trỏ nhân đôi:
+  `fc14bae`, `f9318d9`, `a4c4123`, `9ed9079`…) nằm trong "X++" và "DisplayX", lõi hiển thị viết lại bằng mã gốc mà họ
+  thêm ngày 10/11 trong các commit gộp rất lớn. AGVN vẫn dùng X server Java cũ, không có các tệp đó.
+- **Đã có cách riêng ở AGVN:** thiết bị nhập ảo của Xiaomi bị nhận là tay cầm (`e104c8d`; AGVN: `AgvnGamepadCheck`).
+- **Chưa lấy, cần máy để thử vì đụng tới nhập liệu của mọi game:** chuột ngoài không chạy trên vài máy (`4f9d0f8`,
+  `451fa23`, `88d28ea`: `requestFocus` cho vùng chạm khi khoá con trỏ), D-pad của tay cầm nguồn hỗn hợp (`8fd8ec0`),
+  phím từ thiết bị lai (`6479646`). AGVN chưa có báo cáo nào về các lỗi này.
+- **Không cần:** kho GOG/itch/Steam, LSFG/WFG (sinh khung hình), cập nhật gia tăng, PulseAudio 17.
+- Ludashi đổi sang GPLv3 từ 11/11/2026 (`7fbbe7c`); commit trước đó vẫn MIT. Lấy mã sau mốc đó phải ghi trong
+  `LICENSES.md`.
+
+### F2. GameNative: phần chạy game HTML5 (`app/gamenative/html5`, khoảng 26.700 dòng Kotlin + 9.600 dòng JS)
+
+Lối của họ giống "Chạy nhẹ": WebView + các shim JS nạp trước game. Khác: họ có WebView riêng (Chromium 109/124) nên
+vài bản sửa là cho đúng bản đó; AGVN dùng WebView của máy.
+
+| Thứ họ sửa (tệp) | AGVN |
+|---|---|
+| Hàm Web Audio đã bị bỏ (`web-audio-compat.js`): Construct 2 gọi `setVelocity` mỗi lần cập nhật âm thanh, đứng vòng lặp | **Đã thêm 0.1.144** (`html-audio-compat.js`, viết lại) |
+| Tên tệp có `%` (`url-sanitize.js`, OMORI) | AGVN giải mã bằng `URLDecoder`, gặp `%` lẻ thì bỏ giải mã cả đường dẫn. **Đã sửa 0.1.144** (`AgvnHtmlFiles.decode`) |
+| MV dùng `.m4a` trên điện thoại, game chỉ có `.ogg` | Đã có (`desktopMv`) |
+| Canvas không co theo màn hình | Đã có (`html_stretch_sim`) |
+| Texture lớn hơn 4096 đen | Đã có (`html_texture_sim`) |
+| `makeSavefileInfo` mất `this` | Đã có |
+| **Đường nối ô bản đồ trên Mali** (`packs/rmmv.js` dòng 437-533): shader tilemap của MV/MZ không khai precision, Mali tính bằng fp16, mép ô lấy nhầm điểm ảnh ô bên cạnh | **Chưa có.** Đáng lấy nhất cho máy Mali. Mã đụng sâu vào PIXI 4/5 (dựng lại shader, bỏ VAO); phải thử trên máy Mali trước khi cho mọi game |
+| **Nhạc MZ lên chậm** (dòng 254-326): MZ giải mã cả tệp rồi mới phát; họ cho BGM/BGS đi qua `vorbisdecoder.js` của chính engine, phát sau đoạn 5 giây đầu (máy yếu: 23 giây xuống vài giây) | **Chưa có.** Cần đo trên máy yếu |
+| `decodeAudioData` song song treo hoặc lỗi (`audio-decode-serial.js`): xếp hàng giải mã, hai làn | Chưa có; chưa có báo cáo ở AGVN; đổi cách nạp âm thanh của mọi game |
+| `latencyHint: 'playback'` (`audio-latency.js`) | Không lấy cho mọi game: thêm độ trễ tiếng |
+| BlurFilter cường độ 0 gây sọc ngang (OMORI) | Chưa có, hẹp |
+| Bộ đệm TextPicture của MZ, nền đen và poster video, service worker | Chưa xét kỹ |
+| Lưu game: LevelDB, OPFS, đồng bộ đám mây Steam | Không cần (AGVN lưu thành tệp) |
+
+### F3. Chưa đọc
+
+- Bộ đệm shader và bộ đệm FEX dùng chung, GNAudio, lớp đồ hoạ Mali/PowerVR của GameNative: **chưa mở mã**.
+- Winlator chính gốc (Vortek, Gladio): chưa đọc; nền Box64 khác FEX của AGVN.
+
+### F4. Đề nghị làm tiếp, theo thứ tự
+
+1. Đường nối ô bản đồ trên Mali: cần một máy Mali và một game MV/MZ có lỗi để thử trước và sau.
+2. Nhạc MZ phát sớm: đo thời gian từ lúc vào bản đồ tới lúc có nhạc trên máy yếu, trước và sau.
+3. Đọc phần bộ đệm shader/FEX của GameNative.

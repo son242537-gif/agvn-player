@@ -11,8 +11,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.UnsupportedEncodingException;
-import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Collections;
@@ -229,12 +227,25 @@ public final class AgvnHtmlFiles {
         return null;
     }
 
-    /** URL path {@code path} as the file name it stands for ("/img/a%20b.png" -> "/img/a b.png"; "+" stays "+"). */
+    /**
+     * URL path {@code path} as the file name it stands for ("/img/a%20b.png" -> "/img/a b.png"; "+" stays "+").
+     * A "%" that is no escape stays a "%": a file named "RUN%(8).png" beside a folder with a space or a Vietnamese
+     * name came out with nothing decoded at all (URLDecoder refuses the whole path), and was not found. GameNative
+     * met such names in OMORI (url-sanitize.js, read 15/12/2026).
+     */
     static String decode(String path) {
-        try {
-            return URLDecoder.decode(path.replace("+", "%2B"), "UTF-8");
-        } catch (UnsupportedEncodingException | IllegalArgumentException e) {
-            return path;
+        byte[] in = path.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream(in.length);
+        for (int i = 0; i < in.length; i++) {
+            int hi = i + 2 < in.length && in[i] == '%' ? Character.digit(in[i + 1], 16) : -1;
+            int lo = hi >= 0 ? Character.digit(in[i + 2], 16) : -1;
+            if (lo >= 0) {
+                out.write(hi << 4 | lo);
+                i += 2;
+            } else {
+                out.write(in[i]);
+            }
         }
+        return new String(out.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
     }
 }
