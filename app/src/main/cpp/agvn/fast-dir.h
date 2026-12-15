@@ -23,6 +23,18 @@
  * for the game), adds to a counter all processes share (AGVN_FASTDIR_GEN), and the lists made before are read anew.
  * Names with non-ASCII letters, and names a folder may fold into ASCII (ß, ſ, K, ligatures), go to the disk as before.
  * Without both variables, or anything it cannot set up, every call goes straight through.
+ *
+ * The library never waits (0.1.140). On OPPO and OnePlus phones with Android 16 and 17 no game came up with it and
+ * every game did without it (11-14/12/2026, AgvnSafeStart); on an OPPO CPH2699 Wine wrote not one line, not even its
+ * server's first. Which wait it was is not known: no phone at hand has it. So every place the library could wait for
+ * good is gone, whichever it was:
+ *   - no pthread_once: the C library's functions are found and the settings read when the library is loaded
+ *     (a constructor, one thread). A call that comes before that finds them without a lock (the same answers,
+ *     whoever asks first) and takes the library as off;
+ *   - the lock is only ever tried (fd_trylock). A thread that does not get it goes to the disk, as without the
+ *     library: a signal handler, a second thread, a child of fork;
+ *   - fork never waits for the lock. A child forked while another thread had it has the library off until it
+ *     runs another program.
  */
 #ifndef AGVN_FAST_DIR_H
 #define AGVN_FAST_DIR_H
@@ -66,10 +78,11 @@ int fd_fail(int e);                                  /* -1 with errno e; 1 when 
 
 /* fast-dir-cache.c: settings, lock, shared counter, names */
 extern int fd_anyfs;                                 /* AGVN_FASTDIR_ANYFS=1: any disk (tests on a PC) */
+void fd_init(void);                                  /* the settings, read once when the library is loaded */
+void fd_calls_ready(void);                           /* fast-dir-calls.c: its own functions found */
 int fd_active(void);                                 /* configured and working */
-void fd_lock(void);
+int fd_trylock(void);                                /* 1 with the lock; 0 at once when it is taken: go to the disk */
 void fd_unlock(void);
-int fd_locked_here(void);                            /* this thread holds the lock (a signal handler came in) */
 int64_t fd_now_ns(void);
 uint64_t fd_gen_now(void);
 int fd_in_scope(const char *path, size_t len);

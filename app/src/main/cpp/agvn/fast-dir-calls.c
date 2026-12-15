@@ -21,7 +21,7 @@ static int (*r_renameat)(int, const char *, int, const char *);
 static int (*r_renameat2)(int, const char *, int, const char *, unsigned);
 static int (*r_link)(const char *, const char *), (*r_linkat)(int, const char *, int, const char *, int);
 static int (*r_symlink)(const char *, const char *), (*r_symlinkat)(const char *, int, const char *);
-static pthread_once_t once = PTHREAD_ONCE_INIT;
+static int resolved;
 
 #define REAL(name) (*(void **)&r_##name = dlsym(RTLD_NEXT, #name))
 static void resolve(void) {
@@ -29,11 +29,13 @@ static void resolve(void) {
   REAL(rewinddir), REAL(mkdir), REAL(mkdirat), REAL(rmdir), REAL(unlink), REAL(unlinkat), REAL(rename);
   REAL(renameat), REAL(renameat2), REAL(link), REAL(linkat), REAL(symlink), REAL(symlinkat);
   fd_ready();
+  __atomic_store_n(&resolved, 1, __ATOMIC_RELEASE);
 }
 
-static void ready(void) {
-  pthread_once(&once, resolve);
+void fd_calls_ready(void) { /* no lock, as fd_ready */
+  if (!__atomic_load_n(&resolved, __ATOMIC_ACQUIRE)) resolve();
 }
+#define ready fd_calls_ready
 
 EXPORT DIR *opendir(const char *path) {
   int handled;

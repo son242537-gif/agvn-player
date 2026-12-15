@@ -58,4 +58,19 @@ opened=$(od -An -t u8 -j 8 -N 8 "$work/t/gen" | tr -d ' ')
 make_game; with cat "$work/t/storage/Download/G/Managed/Assembly1.dll" > /dev/null
 [ "$(stat -c %s "$work/t/gen")" = 8 ] || { echo "FAIL: the 8-byte counter file grew"; exit 1; }
 echo "files opened: counted"
+
+# The library never waits for itself (fast-dir.h, 0.1.140). A library before it that opens a file as
+# libagvnfastdir.so reads its settings comes back into it while it sets itself up; threads, a signal handler and
+# forked children look files up at once.
+gcc -O2 -Wall -fPIC -shared -o "$work/libreenter.so" "$here/reenter.c" -ldl
+gcc -O2 -Wall -o "$work/never-waits" "$here/never-waits.c" -lpthread
+make_game; head -c 16 /dev/zero > "$work/t/gen"
+env LD_PRELOAD="$work/libreenter.so:$work/libagvnfastdir.so" AGVN_FASTDIR_ANYFS=1 AGVN_FASTDIR_GEN="$work/t/gen" \
+  AGVN_FASTDIR="$work/t/prefix/dosdevices/d:/|$work/t/storage/Download/" \
+  timeout 20 cat "$work/t/storage/Download/G/Managed/mscorlib.dll" "$work/t/storage/Download/G/Managed/Assembly1.dll" \
+  || { echo "FAIL: the library waited for itself while it set up (or broke the program)"; exit 1; }
+[ "$(od -An -t u8 -j 8 -N 8 "$work/t/gen" | tr -d ' ')" = 2 ] || { echo "FAIL: files opened not counted beside the other library"; exit 1; }
+echo "a call back into the library while it sets up: no wait"
+make_game
+with timeout 60 "$work/never-waits" "$work/t" || { echo "FAIL: threads, signals and forks: a wait or a wrong answer"; exit 1; }
 echo "all passed"

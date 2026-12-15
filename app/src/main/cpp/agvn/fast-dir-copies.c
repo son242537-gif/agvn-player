@@ -18,8 +18,7 @@ static uint32_t tracked[TRACK]; /* FD_SERIAL(serial) << 9 | slot */
 int fd_dup_dir(const char *path, int flags) {
   if (!path || path[0] != '/' || (flags != O_DIRECTORY && flags != O_NONBLOCK) || !fd_active()) return -2;
   size_t len = strnlen(path, PATH_MAX);
-  if (len >= PATH_MAX || !fd_in_scope(path, len) || fd_locked_here()) return -2;
-  fd_lock();
+  if (len >= PATH_MAX || !fd_in_scope(path, len) || !fd_trylock()) return -2;
   fd_dir *d = fd_slot(path, len, 0);
   int fd = d && fd_fresh(d) && !d->err && d->fd >= 0 ? fcntl(d->fd, F_DUPFD, 0) : -1;
   if (fd >= 0 && fd < TRACK) __atomic_store_n(&tracked[fd], FD_SERIAL(d->serial) << 9 | (uint32_t)(d - fd_dirs), __ATOMIC_RELEASE);
@@ -50,8 +49,7 @@ static fd_dir *of(int fd) {
 int fd_tracked_absent(int fd, const char *name) {
   size_t n = name ? strnlen(name, NAME_MAX + 1) : 0;
   if (!fd_tracked(fd) || !n || n > NAME_MAX || strchr(name, '/') || fd_dots(name, n) || !fd_ascii(name, n)
-      || fd_locked_here()) return 0;
-  fd_lock();
+      || !fd_active() || !fd_trylock()) return 0;
   fd_dir *d = of(fd);
   int e = d ? fd_sure(d, name, n) : 0;
   fd_unlock();
@@ -59,8 +57,7 @@ int fd_tracked_absent(int fd, const char *name) {
 }
 
 int fd_tracked_statfs(int fd, struct statfs *out) {
-  if (!fd_tracked(fd) || fd_locked_here()) return -2;
-  fd_lock();
+  if (!fd_tracked(fd) || !fd_active() || !fd_trylock()) return -2;
   fd_dir *d = of(fd);
   int r = d && d->sfs_ok ? (*out = d->sfs, 0) : -2;
   fd_unlock();
@@ -68,8 +65,7 @@ int fd_tracked_statfs(int fd, struct statfs *out) {
 }
 
 int fd_tracked_getflags(int fd, int *flags, int *err) {
-  if (!fd_tracked(fd) || fd_locked_here()) return -2;
-  fd_lock();
+  if (!fd_tracked(fd) || !fd_active() || !fd_trylock()) return -2;
   fd_dir *d = of(fd);
   if (d && !d->flags_done) {
     errno = 0;

@@ -20,7 +20,13 @@ import com.winlator.cmod.core.EnvVars;
  * <p>The maintainer's word, 14/12/2026: on those phones the third start came up. So the library is what stops Wine
  * there, and a phone where one game's trial came up starts every game without it from then on
  * ({@link #PREF_PHONE}): its other games need not fail twice each. A game whose own trial did not help keeps the
- * library. What in the library stops Wine on those phones is not known yet ({@link AgvnSilentStart} will say where).
+ * library.
+ *
+ * <p>0.1.140: the library was made anew so that it never waits (fast-dir.h); the one before waited for itself for
+ * good when a file was opened while it set itself up, which a PC shows (scripts/agvn/fastdir/run-test.sh) and no
+ * phone has confirmed. So a phone, or a game, that the old library was turned off for gives the new one a single
+ * start ({@link #PREF_RETEST}): it comes up, and the library is back for every game; it does not, and the next
+ * start is without it again, for good, with what {@link AgvnSilentStart} wrote in that session's events.
  */
 public final class AgvnSafeStart {
     /** "1" from a launch until the game shows frames: still there at the next launch, that start did not come up. */
@@ -32,6 +38,10 @@ public final class AgvnSafeStart {
     static final int MISSES = 2;
     /** App preference, true once a trial came up on this phone: every game starts without the library. */
     public static final String PREF_PHONE = "agvn_fastdir_off_phone";
+    /** The library as it is built now; raised when it changes in a way that earns another start on those phones. */
+    static final int LIB = 2;
+    /** App preference: "" (not tried), "try:2" (this start is the new library's), "ok:2", "bad:2". */
+    public static final String PREF_RETEST = "agvn_fastdir_retest";
     private static volatile String note;
 
     private AgvnSafeStart() {}
@@ -59,22 +69,51 @@ public final class AgvnSafeStart {
         return "1".equals(next[2]) || phoneOff && !"no".equals(next[0]);
     }
 
+    /**
+     * The new library's one start on a phone or game the old one was turned off for ({@code affected}), from the
+     * preference kept: {preference after, "1" when this start has the library all the same, what the note says
+     * ("try", "bad", "ok" or "")}.
+     */
+    static String[] retest(String pref, boolean affected) {
+        String tried = "try:" + LIB, ok = "ok:" + LIB, bad = "bad:" + LIB;
+        if (!affected) return new String[]{pref == null ? "" : pref, "0", ""};
+        if (ok.equals(pref)) return new String[]{ok, "1", "ok"};
+        if (bad.equals(pref)) return new String[]{bad, "0", ""};
+        if (tried.equals(pref)) return new String[]{bad, "0", "bad"}; // its start did not come up: up() never ran
+        return new String[]{tried, "1", "try"};
+    }
+
     /** Before the game's environment is made (XServerDisplayActivity), ahead of {@link AgvnFastDir#apply}. Never throws. */
     public static void atLaunch(android.content.Context context, Shortcut s, EnvVars env) {
         note = null;
         if (s == null) return;
         try {
-            boolean phoneOff = context != null && androidx.preference.PreferenceManager
-                    .getDefaultSharedPreferences(context).getBoolean(PREF_PHONE, false);
+            android.content.SharedPreferences prefs = context == null ? null
+                    : androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
+            boolean phoneOff = prefs != null && prefs.getBoolean(PREF_PHONE, false);
             String was = s.getExtra(EXTRA_STATE);
             String[] next = next(was, number(s.getExtra(EXTRA_MISSES)), "1".equals(s.getExtra(EXTRA_PENDING)));
             s.putExtra(EXTRA_STATE, next[0].isEmpty() ? null : next[0]);
             s.putExtra(EXTRA_MISSES, "0".equals(next[1]) ? null : next[1]);
             s.putExtra(EXTRA_PENDING, "1");
+            // not on a game's own trial start, which is there to run without the library
+            boolean affected = phoneOff && !"no".equals(next[0]) && !"try".equals(next[0]) || "keep".equals(next[0]);
+            String had = prefs == null ? "" : prefs.getString(PREF_RETEST, "");
+            String[] again = retest(had, affected && prefs != null && !env.has(AgvnFastDir.ENV));
+            if (prefs != null && !again[0].equals(had)) prefs.edit().putString(PREF_RETEST, again[0]).apply();
+            if ("ok".equals(again[2])) { // the new library ran here: nothing is kept against it
+                prefs.edit().remove(PREF_PHONE).apply();
+                if ("keep".equals(next[0])) s.putExtra(EXTRA_STATE, null);
+            }
             s.saveData();
-            boolean safe = without(next, phoneOff) && !env.has(AgvnFastDir.ENV);
+            boolean safe = without(next, phoneOff) && !"1".equals(again[1]) && !env.has(AgvnFastDir.ENV);
             if (safe) env.put(AgvnFastDir.ENV, "0");
-            if (safe && "try".equals(next[0])) note = "Game không lên hình " + next[1] + " lần mở liên tiếp: lần này app tự"
+            if ("try".equals(again[2])) note = "\"Tra tệp nhanh\" (libagvnfastdir.so) đã được làm lại để không bao giờ"
+                    + " đứng chờ. Máy này từng chỉ vào game khi tắt nó: lần mở này thử lại bản mới một lần; không lên"
+                    + " hình thì từ lần sau app tự tắt lại";
+            else if ("bad".equals(again[2])) note = "Lần mở thử \"Tra tệp nhanh\" bản mới không lên hình: máy này"
+                    + " mở game không có nó, không thử nữa. Hãy gửi nhật ký cho AGVN";
+            else if (safe && "try".equals(next[0])) note = "Game không lên hình " + next[1] + " lần mở liên tiếp: lần này app tự"
                     + " mở không có \"Tra tệp nhanh\" (libagvnfastdir.so) để thử; không lên hình thì lần sau bật lại";
             else if (safe && !"1".equals(next[2])) note = "Trên máy này một game từng chỉ lên hình khi không có \"Tra tệp"
                     + " nhanh\" (libagvnfastdir.so): mọi game mở như vậy";
@@ -90,9 +129,20 @@ public final class AgvnSafeStart {
     static void up(android.content.Context context, Shortcut s) {
         if (s == null) return;
         try {
-            boolean trial = "try".equals(s.getExtra(EXTRA_STATE));
-            if (trial && context != null) androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
-                    .edit().putBoolean(PREF_PHONE, true).apply();
+            android.content.SharedPreferences prefs = context == null ? null
+                    : androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
+            boolean retested = prefs != null && ("try:" + LIB).equals(prefs.getString(PREF_RETEST, ""));
+            boolean trial = !retested && "try".equals(s.getExtra(EXTRA_STATE));
+            // a trial that came up was against the library as it is now: it gets no second start here
+            if (trial && prefs != null) {
+                prefs.edit().putBoolean(PREF_PHONE, true).putString(PREF_RETEST, "bad:" + LIB).apply();
+            }
+            if (retested) {
+                prefs.edit().putString(PREF_RETEST, "ok:" + LIB).remove(PREF_PHONE).apply();
+                if ("keep".equals(s.getExtra(EXTRA_STATE))) s.putExtra(EXTRA_STATE, null);
+                AgvnSessionLog.event("Game lên hình với \"Tra tệp nhanh\" bản mới trên máy từng kẹt với bản cũ: bật"
+                        + " lại cho mọi game. Hãy gửi nhật ký cho AGVN");
+            }
             if (trial) s.putExtra(EXTRA_STATE, "keep");
             s.putExtra(EXTRA_PENDING, null);
             s.putExtra(EXTRA_MISSES, null);

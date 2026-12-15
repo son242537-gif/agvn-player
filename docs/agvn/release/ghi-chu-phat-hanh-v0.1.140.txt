@@ -1,0 +1,7 @@
+AGVN Player v0.1.140 - agvn.io
+
+Sửa lỗi:
+- Một số máy (OPPO, OnePlus chạy Android 16 trở lên) mở game chỉ thấy vòng xoay chờ. Thủ phạm là phần "Tra tệp nhanh" của app: trong vài trường hợp nó tự đứng chờ chính nó ngay lúc game vừa khởi động. Phần này đã được làm lại để không còn chỗ nào đứng chờ.
+- Trên máy từng bị, app tự thử phần mới một lần. Vào được game thì từ đó dùng bình thường. Nếu lần đó không lên hình, bạn thoát ra và mở lại: app tự tắt phần này như trước và không thử nữa; khi đó bấm "Gửi nhật ký" giúp nhé.
+- Máy chưa từng bị không thấy gì khác.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.
