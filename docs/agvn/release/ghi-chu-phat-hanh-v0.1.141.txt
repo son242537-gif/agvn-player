@@ -1,0 +1,11 @@
+AGVN Player v0.1.141 - agvn.io
+
+Mới:
+- Quay video khi chơi. Trong game, mở thanh bên (game Windows) hoặc menu của app (game "Chạy nhẹ"), chọn "Quay video (bật / dừng)". Android sẽ hỏi bạn có cho quay màn hình không; đồng ý là bắt đầu quay. Chọn lại mục đó hoặc bấm thông báo "Đang quay video" để dừng.
+- Video lưu trong máy, thư mục Movies/AGVN-Player, xem bằng ứng dụng Thư viện ảnh. App không gửi video đi đâu.
+- Tiếng: lần đầu app xin quyền "ghi âm" để thu tiếng của chính game. App không thu micro. Không cho quyền thì video không có tiếng. Máy Android 9 trở xuống quay không có tiếng.
+- Lúc đang quay game có thể chậm hơn một chút, nhất là trên máy yếu. Không quay thì không ảnh hưởng gì.
+
+Sửa lỗi (từ bản thử 0.1.140):
+- Máy OPPO, OnePlus Android 16 trở lên mở game chỉ thấy vòng xoay chờ: phần "Tra tệp nhanh" đã được làm lại.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

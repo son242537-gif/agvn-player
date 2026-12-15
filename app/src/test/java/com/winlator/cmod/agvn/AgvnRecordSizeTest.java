@@ -1,0 +1,60 @@
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+package com.winlator.cmod.agvn;
+
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import org.junit.Test;
+
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+
+/** "Quay video" (15/12/2026): the picture's size, and what the app is and is not allowed to record. */
+public class AgvnRecordSizeTest {
+    @Test
+    public void theShortSideIsAtMost720AndBothSidesEven() {
+        assertArrayEquals(new int[]{1600, 720}, AgvnRecordSize.of(2400, 1080));
+        assertArrayEquals(new int[]{720, 1600}, AgvnRecordSize.of(1080, 2400));
+        assertArrayEquals(new int[]{1280, 720}, AgvnRecordSize.of(1280, 720));
+        assertArrayEquals("a small screen is not made bigger", new int[]{960, 540}, AgvnRecordSize.of(960, 540));
+        int[] odd = AgvnRecordSize.of(2772, 1240); // POCO F8 Pro
+        assertEquals(720, odd[1]);
+        assertEquals(0, odd[0] % 2);
+        assertArrayEquals(new int[]{2, 2}, AgvnRecordSize.of(0, 0));
+    }
+
+    @Test
+    public void theBitrateFollowsThePictureWithinBounds() {
+        assertEquals(4_423_680, AgvnRecordSize.bitrate(1280, 720));
+        assertEquals(AgvnRecordSize.MIN_BITRATE, AgvnRecordSize.bitrate(320, 240));
+        assertEquals(AgvnRecordSize.MAX_BITRATE, AgvnRecordSize.bitrate(3840, 2160));
+        assertEquals("AGVN-20261215-213045.mp4", AgvnRecordSize.fileName("20261215-213045"));
+    }
+
+    /** Only the app's own sound, never the microphone; the video stays on the phone. */
+    @Test
+    public void onlyTheAppsOwnSoundAndNothingLeavesThePhone() throws Exception {
+        String recorder = read("src/main/java/com/winlator/cmod/agvn/AgvnRecorder.java");
+        assertTrue(recorder.contains(".addMatchingUid(Process.myUid())"));
+        assertFalse("no microphone", recorder.contains("MediaRecorder.AudioSource"));
+        assertFalse("no microphone", recorder.contains("AudioSource.MIC"));
+        for (String name : new String[]{"AgvnRecorder", "AgvnRecordService", "AgvnRecordActivity", "AgvnRecordMux"}) {
+            String code = read("src/main/java/com/winlator/cmod/agvn/" + name + ".java");
+            assertFalse(name, code.contains("http") || code.contains("java.net") || code.contains("Socket"));
+        }
+        String manifest = read("src/main/AndroidManifest.xml");
+        assertTrue(manifest.contains("android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"));
+        assertTrue(manifest.contains("android:foregroundServiceType=\"mediaProjection\""));
+        // Android's own question for the screen every time: the service starts only with its answer
+        String activity = read("src/main/java/com/winlator/cmod/agvn/AgvnRecordActivity.java");
+        assertTrue(activity.contains("createScreenCaptureIntent()"));
+        assertTrue(activity.contains("request == ASK_SCREEN && result == RESULT_OK && data != null"));
+    }
+
+    private static String read(String path) throws Exception {
+        return new String(Files.readAllBytes(new File(path).toPath()), StandardCharsets.UTF_8);
+    }
+}
