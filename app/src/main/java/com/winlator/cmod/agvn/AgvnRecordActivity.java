@@ -17,12 +17,15 @@ import com.winlator.cmod.R;
 
 /**
  * "Quay video" as the player taps it, from any game ({@link #toggle}): a see-through screen that ends a recording
- * that runs, or asks Android for the screen capture (Android's own question, every time) and, once on Android 10
- * and later, for the leave to record sound, which the app uses for the game's own sound only. Without that leave
- * the video has no sound. Then {@link AgvnRecordService} records.
+ * that runs, or shows "Thu tiếng của game" on or off as the player left it (maintainer's word, 15/12/2026) with
+ * "Bắt đầu quay", then asks Android for the screen capture (Android's own question, every time) and, with the sound
+ * on and once only, for the leave to record sound, which the app uses for the game's own sound, never the
+ * microphone. Without that leave, or with the sound off, the video has no sound. Then {@link AgvnRecordService}
+ * records.
  */
 public final class AgvnRecordActivity extends Activity {
     private static final int ASK_SOUND = 71, ASK_SCREEN = 72;
+    static final String PREFS = "agvn_record", PREF_SOUND = "sound";
 
     /** From a game's sidebar or menu. */
     public static void toggle(Activity from) {
@@ -43,7 +46,32 @@ public final class AgvnRecordActivity extends Activity {
             return;
         }
         boolean canHear = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
-        if (canHear && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+        android.widget.CheckBox sound = new android.widget.CheckBox(this);
+        sound.setText(canHear ? R.string.agvn_record_sound : R.string.agvn_record_sound_old);
+        sound.setEnabled(canHear);
+        sound.setChecked(canHear && wantsSound());
+        int pad = Math.round(20 * getResources().getDisplayMetrics().density);
+        android.widget.FrameLayout box = new android.widget.FrameLayout(this);
+        box.setPadding(pad, pad / 2, pad, 0);
+        box.addView(sound);
+        new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(R.string.agvn_record_title)
+                .setView(box)
+                .setPositiveButton(R.string.agvn_record_begin, (d, w) -> begin(canHear && sound.isChecked()))
+                .setNegativeButton(android.R.string.cancel, (d, w) -> finish())
+                .setOnCancelListener(d -> finish())
+                .show();
+    }
+
+    private boolean wantsSound() {
+        return getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean(PREF_SOUND, true);
+    }
+
+    private void begin(boolean withSound) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean(PREF_SOUND, withSound).apply();
+        }
+        if (withSound && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, ASK_SOUND);
         } else {
             askScreen();
@@ -70,11 +98,12 @@ public final class AgvnRecordActivity extends Activity {
     protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request == ASK_SCREEN && result == RESULT_OK && data != null) {
-            boolean sound = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+            boolean wanted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && wantsSound();
+            boolean sound = wanted
                     && checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
             Intent start = new Intent(this, AgvnRecordService.class).setAction(AgvnRecordService.START)
                     .putExtra(AgvnRecordService.EXTRA_CODE, result).putExtra(AgvnRecordService.EXTRA_DATA, data)
-                    .putExtra(AgvnRecordService.EXTRA_SOUND, sound);
+                    .putExtra(AgvnRecordService.EXTRA_SOUND, sound).putExtra(AgvnRecordService.EXTRA_MUTED, !wanted);
             try {
                 ContextCompat.startForegroundService(this, start);
             } catch (RuntimeException e) {

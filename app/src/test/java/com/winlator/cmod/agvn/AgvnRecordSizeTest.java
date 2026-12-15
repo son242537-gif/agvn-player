@@ -54,6 +54,20 @@ public class AgvnRecordSizeTest {
         assertTrue(activity.contains("request == ASK_SCREEN && result == RESULT_OK && data != null"));
     }
 
+    /** 0.1.142: the sound is the player's choice, kept; a KiriKiri game records from its notification. */
+    @Test
+    public void theSoundIsThePlayersChoiceAndKirikiriHasItsButton() throws Exception {
+        String activity = read("src/main/java/com/winlator/cmod/agvn/AgvnRecordActivity.java");
+        assertTrue(activity.contains("getBoolean(PREF_SOUND, true)"));
+        assertTrue("no leave to record sound is asked for with the sound off",
+                activity.contains("if (withSound && checkSelfPermission(Manifest.permission.RECORD_AUDIO)"));
+        assertTrue(activity.contains("boolean sound = wanted"));
+        String keep = read("src/main/java/com/winlator/cmod/agvn/AgvnKeepAlive.java");
+        int krkr = keep.indexOf("class Krkr2"), godot = keep.indexOf("class Godot");
+        int button = keep.indexOf("AgvnRecordActivity.class");
+        assertTrue(krkr > 0 && button > krkr && button < godot);
+    }
+
     private static String read(String path) throws Exception {
         return new String(Files.readAllBytes(new File(path).toPath()), StandardCharsets.UTF_8);
     }

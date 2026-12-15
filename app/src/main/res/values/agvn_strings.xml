@@ -598,6 +598,11 @@
     <string name="agvn_record_failed">Không quay được video trên máy này</string>
     <string name="agvn_record_notif">Đang quay video</string>
     <string name="agvn_record_stop">Dừng quay</string>
+    <string name="agvn_record_title">Quay video</string>
+    <string name="agvn_record_sound">Thu tiếng của game (không thu micro)</string>
+    <string name="agvn_record_sound_old">Máy này (Android 9 trở xuống) không thu được tiếng game</string>
+    <string name="agvn_record_begin">Bắt đầu quay</string>
+    <string name="agvn_record_started_muted">Đang quay video, không thu tiếng. Mở lại mục “Quay video” hoặc bấm thông báo để dừng.</string>
     <string name="agvn_fix_renpy_volume">Đặt lại âm lượng của game (mọi thanh về mức cao nhất, bỏ tắt tiếng)</string>
     <string name="agvn_light_missing_note">Lần chơi trước, game không tìm thấy %1$d tệp trong thư mục game (ví dụ: %2$s). Hình đen hoặc thiếu ở những chỗ đó là do bản game trên máy bị chép thiếu: hãy chép lại đủ thư mục game. Các cách sửa dưới đây không thêm được tệp bị thiếu.</string>
 </resources>
