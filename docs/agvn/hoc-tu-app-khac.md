@@ -315,13 +315,39 @@ vài bản sửa là cho đúng bản đó; AGVN dùng WebView của máy.
 | Bộ đệm TextPicture của MZ, nền đen và poster video, service worker | Chưa xét kỹ |
 | Lưu game: LevelDB, OPFS, đồng bộ đám mây Steam | Không cần (AGVN lưu thành tệp) |
 
-### F3. Chưa đọc
+### F3. Đọc tiếp cùng ngày (anh Sơn: "cứ đọc hết rồi nâng cấp một lượt")
 
-- Bộ đệm shader và bộ đệm FEX dùng chung, GNAudio, lớp đồ hoạ Mali/PowerVR của GameNative: **chưa mở mã**.
-- Winlator chính gốc (Vortek, Gladio): chưa đọc; nền Box64 khác FEX của AGVN.
+- **Bộ đệm shader "dùng chung" của GameNative** (`shadercache/`, `api/ShaderCacheApi.kt`): ghi pipeline bằng Fossilize,
+  **tải lên máy chủ của họ** rồi máy khác tải về. **Không lấy:** trái luật "không gửi gì khỏi máy" của AGVN, và cần máy
+  chủ. Phần dùng tại chỗ thì AGVN đã có: `DXVK_STATE_CACHE_PATH` và bộ đệm shader của Mesa.
+- **Bộ đệm mã FEX** (`utils/FexCodeMaps.kt`, `FexCodeCaches.kt`, `api/CodeMapApi.kt`): FEX ghi "code map", app **tải lên
+  máy chủ** (kèm Play Integrity, tài khoản), và biên dịch thành bộ đệm trên máy. Chỉ bật khi người dùng đồng ý tải lên;
+  cần bản FEX có hỗ trợ (họ dùng 2611, AGVN đang 2601). **Không lấy** phần tải lên. Phần biên dịch tại chỗ cần đổi bản
+  FEX gói trong app: phải thử máy, để riêng một đợt.
+- **GNAudio, bỏ libredirect:** nằm trong nền glibc và tệp nhị phân của imagefs của họ; AGVN chạy bionic, không có
+  libredirect. Không áp dụng.
+- **Winlator chính gốc** (`brunodev85/winlator`, LGPL 2.1): kho chính chỉ có 150 tệp; app, **Vortek** và **Gladio** là
+  ba kho con công khai (`winlator-app`, `vortek`, `gladio`). Vortek là ICD Vulkan chuyển lệnh sang tiến trình Android,
+  cho nền glibc + Box64. AGVN (bionic) dùng Wrapper cho việc đó. Muốn dùng phải dựng lại cho bionic và thay lớp đồ hoạ:
+  **không phải việc của một đợt nâng cấp, và chưa đọc mã hai kho con.**
 
-### F4. Đề nghị làm tiếp, theo thứ tự
+### F4. Đã lấy ở 0.1.145 (sửa từ mã GameNative, GPL 3, ghi trong `LICENSES.md`)
 
-1. Đường nối ô bản đồ trên Mali: cần một máy Mali và một game MV/MZ có lỗi để thử trước và sau.
-2. Nhạc MZ phát sớm: đo thời gian từ lúc vào bản đồ tới lúc có nhạc trên máy yếu, trước và sau.
-3. Đọc phần bộ đệm shader/FEX của GameNative.
+`assets/agvn/html-rmmv-gfx.js`, nạp cho mọi game "Chạy nhẹ" HTML, chỉ có tác dụng khi trang có đúng phần engine:
+
+- shader bản đồ của MV (`PIXI.tilemap.TileRenderer.onContextChange`) và MZ (`Tilemap.Renderer._createShader`) dựng
+  với `highp`: hết đường nối ô trên Mali (theo GameNative: RG557, Mali-G615). Adreno vốn đã tính 32-bit nên không đổi;
+- `BlurFilter` cường độ 0 vẽ một lượt (sọc ngang ở OMORI);
+- `#ErrorPrinter` không nhận chạm.
+
+**Chưa máy AGVN nào chạy.** Thử: `tools/agvn/tests/html_rmmv_gfx_sim.js` (PIXI 4 và 5 giả lập). Thử máy: một game MV
+và một game MZ trên máy Mali: bản đồ không còn đường kẻ, không ô nào vẽ sai; cùng hai game trên máy Adreno: y như cũ.
+Console có dòng "[AGVN] RPG Maker: shader bản đồ (MV|MZ) dựng với highp…".
+
+### F5. Chưa lấy, có lý do
+
+- **Nhạc MZ phát sớm** (BGM/BGS qua `vorbisdecoder.js`): đổi đường âm thanh của mọi game MZ, giải mã bằng JS thay cho
+  bộ giải mã của máy. Lợi trên máy rất yếu, có thể tốn CPU hơn trên máy khác; phải đo trước.
+- **Xếp hàng `decodeAudioData`:** trên máy nhiều nhân, giải mã song song nhanh hơn xếp hàng; AGVN chưa có báo cáo treo.
+- **`latencyHint: playback`:** thêm độ trễ tiếng cho mọi game.
+- **Bộ đệm TextPicture, nền đen/poster video:** sửa cho Chromium 109/124 của họ; AGVN dùng WebView của máy.
