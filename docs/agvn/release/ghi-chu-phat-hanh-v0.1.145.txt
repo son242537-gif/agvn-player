@@ -1,0 +1,10 @@
+AGVN Player v0.1.145 - agvn.io
+
+Sửa lỗi cho game RPG Maker MV/MZ chạy bằng "Chạy nhẹ":
+- Máy dùng GPU Mali: bản đồ có đường kẻ mảnh giữa các ô. App dựng lại phần vẽ bản đồ với độ chính xác cao hơn để hết đường kẻ. Đây là lần thử: nếu bản đồ còn đường kẻ, hoặc bản đồ vẽ sai sau bản này, bạn chụp màn hình và bấm "Gửi nhật ký" giúp nhé.
+- Hình bị sọc ngang ở vài game dùng hiệu ứng làm mờ với cường độ 0 (ví dụ OMORI).
+- Chạm vào dải giữa màn hình đôi khi không ăn vì băng báo lỗi (đang trống) của game nằm đè lên.
+
+Sửa lỗi (từ bản thử 0.1.144):
+- App tự đóng lúc mở game Windows khi mạng không có máy chủ DNS; game web có tệp mang dấu % trong tên; game web cũ đứng hình vì hàm âm thanh đã bị trình duyệt bỏ.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

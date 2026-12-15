@@ -33,6 +33,11 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     sửa phông khi tên mới không chứa "Bitstream" hay "Vera"; dòng bản quyền và nguyên văn giấy phép trong phông được
     giữ. Mã nguồn: https://github.com/dejavu-fonts/dejavu-fonts.
   - Termux:X11, termux-packages, patchelf: GPL 3.
+  - GameNative (https://github.com/utkarshdalal/GameNative, GPL 3, từ 15/12/2026): **một tệp** của app,
+    `app/src/main/assets/agvn/html-rmmv-gfx.js`, được sửa từ `app/src/main/assets/html5/shims/packs/rmmv.js` của họ
+    (commit 4129f19, 14/12/2026): shader bản đồ MV/MZ dựng highp, blur cường độ 0 một lượt, băng lỗi không nhận chạm.
+    Tệp đó mang giấy phép GPL 3 (không phải MIT như các tệp AGVN khác), ghi công ở đầu tệp và ở màn giấy phép trong
+    app. Các thứ khác học từ GameNative (`html-audio-compat.js`, `AgvnHtmlFiles.decode`) là viết lại, vẫn MIT.
   - proot: GPL 2.
   - DXVK, D8VK, dxwrapper: zlib.
   - Box64, FEX, Mesa, cnc-ddraw: MIT.
