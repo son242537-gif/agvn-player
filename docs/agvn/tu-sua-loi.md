@@ -5756,3 +5756,34 @@ với `TypeError: mCrypto.scryptSync is not a function`.
 - **Cái giá:** nếu bản mới vẫn kẹt trên một máy, người chơi máy đó gặp đúng một lần mở hỏng.
 - **Đọc nhật ký sau bản này:** `agvn_fastdir_retest=ok:2` trong `thiet-bi.txt` (Cài đặt rút gọn) = đã sửa đúng trên máy
   đó; `bad:2` = chưa, xem `su-kien.txt` của phiên thử.
+
+## Quay video trong app (bản 0.1.141)
+
+- **Yêu cầu (anh Sơn, 15/12/2026):** "thêm tính năng quay video trong app".
+- **Cách làm:** dùng chức năng quay màn hình của Android (MediaProjection), vì nó chạy được cho mọi cách chạy game
+  (Wine, Ren'Py, RPG Maker, Godot, KiriKiri, HTML) mà không phải đụng vào từng engine.
+  - `AgvnRecordActivity` (màn trong suốt, tiến trình `:rec`): đang quay thì dừng; chưa quay thì xin quyền ghi âm (một
+    lần, Android 10+), rồi mở câu hỏi quay màn hình của Android (lần nào cũng hỏi), có trả lời mới khởi động dịch vụ.
+  - `AgvnRecordService` (foreground, loại `mediaProjection`): thông báo "Đang quay video" có nút "Dừng quay"; người
+    chơi dừng từ nút của Android hay tắt màn hình thì tệp được đóng đúng.
+  - `AgvnRecorder`: màn hình → H.264 (cạnh ngắn tối đa 720, 30 khung/giây, khoảng 4,4 Mbit ở 1280×720,
+    `AgvnRecordSize`); tiếng của **chính app** (`addMatchingUid(myUid)`, không micro, không app khác) → AAC; ghép MP4
+    (`AgvnRecordMux`, giữ các gói tới trước khi đủ track để video không mất khung đầu).
+  - Lưu `Movies/AGVN-Player/AGVN-<ngày>-<giờ>.mp4`, báo cho Thư viện ảnh quét. Không có mạng trong các lớp này.
+- **Chỗ bấm:** thanh bên của game Windows (`AgvnRecordRow`, cạnh "Camera 3D") và menu "Chạy nhẹ" (`AgvnLightMenu`).
+  `AgvnLightMenu` là menu chung của HTML, Ren'Py, RPG Maker (RGSS, EasyRPG) và Godot, nên cả năm đều có mục này.
+  Máy KiriKiri (`:krkr2`) không dùng menu đó: **chưa có** mục "Quay video".
+- **Quyền mới trong APK:** `RECORD_AUDIO` (chỉ để thu tiếng game; người chơi từ chối thì video không tiếng) và
+  `FOREGROUND_SERVICE_MEDIA_PROJECTION`.
+- **Cái giá:** khi đang quay, bộ mã hoá video chạy cùng game, máy yếu sẽ tụt khung. Không quay thì không tốn gì.
+- **Chưa làm:** chọn chất lượng; quay kèm micro; xoay màn hình giữa lúc quay (video giữ hướng lúc bắt đầu).
+- **Test:** `AgvnRecordSizeTest` (cỡ hình, bitrate, chỉ tiếng của app, không mạng, có câu hỏi của Android). **Chưa
+  máy nào chạy**: phần quay thật (MediaProjection, bộ mã hoá, ghép tệp) không thử được trên JVM.
+- **Thử máy:**
+  1. Game Windows → thanh bên → "Quay video": Android hỏi quyền ghi âm (lần đầu) rồi hỏi quay màn hình; đồng ý →
+     thông báo "Đang quay video". Chơi 30 giây, chọn lại mục đó → "Đã lưu video: Movies/AGVN-Player/…".
+  2. Mở tệp bằng Thư viện ảnh: có hình, có tiếng game, hình và tiếng khớp nhau, không méo tỉ lệ.
+  3. Từ chối quyền ghi âm → vẫn quay được, video không tiếng, app báo rõ.
+  4. Dừng bằng nút "Dừng quay" trên thông báo, và bằng nút dừng của Android: tệp vẫn mở được.
+  5. Game "Chạy nhẹ" (HTML): menu có mục "Quay video", quay và dừng được.
+  6. Đang quay thì vuốt tắt app: tệp có thể hỏng; ghi lại kết quả.

@@ -591,6 +591,13 @@
     <string name="agvn_camera_drag_middle">กดปุ่มกลางค้างขณะลาก</string>
     <string name="agvn_camera_walk">ซ้ายเดิน ขวาหมุน: เมื่อเกมล็อกเมาส์ วางนิ้วที่ครึ่งซ้ายของจอเพื่อเดิน ลากที่อื่นเพื่อหมุนมุมมอง</string>
     <string name="agvn_camera_walk_size">ขนาดคันโยกเดิน</string>
+    <string name="agvn_record_toggle">บันทึกวิดีโอ (เริ่ม / หยุด)</string>
+    <string name="agvn_record_started">กำลังบันทึก พร้อมเสียงของเกม เปิด “บันทึกวิดีโอ” อีกครั้งหรือแตะการแจ้งเตือนเพื่อหยุด</string>
+    <string name="agvn_record_started_silent">กำลังบันทึกแบบไม่มีเสียง (เครื่องหรือสิทธิ์บันทึกเสียงไม่อนุญาต) เปิด “บันทึกวิดีโอ” อีกครั้งหรือแตะการแจ้งเตือนเพื่อหยุด</string>
+    <string name="agvn_record_saved">บันทึกวิดีโอแล้ว: %1$s</string>
+    <string name="agvn_record_failed">เครื่องนี้บันทึกวิดีโอไม่ได้</string>
+    <string name="agvn_record_notif">กำลังบันทึกวิดีโอ</string>
+    <string name="agvn_record_stop">หยุดบันทึก</string>
     <string name="agvn_fix_renpy_volume">รีเซ็ตระดับเสียงของเกม (ทุกแถบเต็ม ไม่ปิดเสียง)</string>
     <string name="agvn_light_missing_note">ครั้งที่แล้ว เกมหาไฟล์ %1$d ไฟล์ในโฟลเดอร์เกมไม่เจอ (เช่น %2$s) ภาพดำหรือภาพหายตรงนั้นเกิดจากเกมในเครื่องคัดลอกมาไม่ครบ: ให้คัดลอกโฟลเดอร์เกมใหม่ทั้งหมด วิธีแก้ด้านล่างเพิ่มไฟล์ที่หายไม่ได้</string>
 </resources>

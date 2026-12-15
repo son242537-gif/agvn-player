@@ -591,6 +591,13 @@
     <string name="agvn_camera_drag_middle">Giữ chuột giữa khi kéo</string>
     <string name="agvn_camera_walk">Trái đi, phải xoay: khi game giữ chuột, đặt ngón ở nửa trái màn hình để đi, kéo chỗ khác để xoay</string>
     <string name="agvn_camera_walk_size">Cỡ cần đi</string>
+    <string name="agvn_record_toggle">Quay video (bật / dừng)</string>
+    <string name="agvn_record_started">Đang quay video, có tiếng của game. Mở lại mục “Quay video” hoặc bấm thông báo để dừng.</string>
+    <string name="agvn_record_started_silent">Đang quay video, không có tiếng (máy hoặc quyền ghi âm chưa cho phép). Mở lại mục “Quay video” hoặc bấm thông báo để dừng.</string>
+    <string name="agvn_record_saved">Đã lưu video: %1$s</string>
+    <string name="agvn_record_failed">Không quay được video trên máy này</string>
+    <string name="agvn_record_notif">Đang quay video</string>
+    <string name="agvn_record_stop">Dừng quay</string>
     <string name="agvn_fix_renpy_volume">Đặt lại âm lượng của game (mọi thanh về mức cao nhất, bỏ tắt tiếng)</string>
     <string name="agvn_light_missing_note">Lần chơi trước, game không tìm thấy %1$d tệp trong thư mục game (ví dụ: %2$s). Hình đen hoặc thiếu ở những chỗ đó là do bản game trên máy bị chép thiếu: hãy chép lại đủ thư mục game. Các cách sửa dưới đây không thêm được tệp bị thiếu.</string>
 </resources>

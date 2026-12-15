@@ -591,6 +591,13 @@
     <string name="agvn_camera_drag_middle">Tahan tombol tengah saat menyeret</string>
     <string name="agvn_camera_walk">Kiri jalan, kanan putar: saat game menahan mouse, letakkan jari di separuh kiri untuk berjalan, seret di tempat lain untuk memutar</string>
     <string name="agvn_camera_walk_size">Ukuran stik jalan</string>
+    <string name="agvn_record_toggle">Rekam video (mulai / berhenti)</string>
+    <string name="agvn_record_started">Sedang merekam, dengan suara game. Buka lagi “Rekam video” atau ketuk notifikasi untuk berhenti.</string>
+    <string name="agvn_record_started_silent">Sedang merekam tanpa suara (ponsel atau izin rekam suara tidak mengizinkan). Buka lagi “Rekam video” atau ketuk notifikasi untuk berhenti.</string>
+    <string name="agvn_record_saved">Video disimpan: %1$s</string>
+    <string name="agvn_record_failed">Ponsel ini tidak bisa merekam video</string>
+    <string name="agvn_record_notif">Sedang merekam video</string>
+    <string name="agvn_record_stop">Berhenti merekam</string>
     <string name="agvn_fix_renpy_volume">Atur ulang volume game (semua slider penuh, tidak ada yang dibisukan)</string>
     <string name="agvn_light_missing_note">Terakhir kali, game tidak menemukan %1$d file di foldernya (misalnya: %2$s). Gambar hitam atau hilang di sana karena salinan game di ponsel tidak lengkap: salin ulang seluruh folder game. Perbaikan di bawah tidak bisa menambahkan file yang hilang.</string>
 </resources>
