@@ -1,0 +1,7 @@
+AGVN Player v0.1.142 - agvn.io
+
+Mới:
+- Quay video: khi chọn "Quay video" có thêm ô "Thu tiếng của game" để bật hoặc tắt tiếng trước khi quay. App nhớ lựa chọn của bạn. Tắt tiếng thì app không xin quyền ghi âm.
+- Game KiriKiri (chạy bằng "Chạy nhẹ") cũng quay được: kéo thanh thông báo xuống, ở thông báo "AGVN Player đang chạy game" bấm "Quay video (bật / dừng)".
+- Video lưu trong máy, thư mục Movies/AGVN-Player. App không thu micro và không gửi video đi đâu.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

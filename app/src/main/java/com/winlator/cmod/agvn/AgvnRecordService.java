@@ -39,7 +39,7 @@ import java.util.Locale;
  */
 public final class AgvnRecordService extends Service {
     static final String START = "com.agvn.player.RECORD_START", STOP = "com.agvn.player.RECORD_STOP";
-    static final String EXTRA_CODE = "code", EXTRA_DATA = "data", EXTRA_SOUND = "sound";
+    static final String EXTRA_CODE = "code", EXTRA_DATA = "data", EXTRA_SOUND = "sound", EXTRA_MUTED = "muted";
     static final String FOLDER = "AGVN-Player";
     private static final String CHANNEL = "agvn_record";
     private static final int ID = 7310;
@@ -84,7 +84,9 @@ public final class AgvnRecordService extends Service {
             boolean sound = intent.getBooleanExtra(EXTRA_SOUND, false);
             recorder = new AgvnRecorder(projection, file.getPath(), m.widthPixels, m.heightPixels, m.densityDpi, sound);
             recording = true;
-            toast(getString(recorder.hasSound() ? R.string.agvn_record_started : R.string.agvn_record_started_silent));
+            boolean muted = intent.getBooleanExtra(EXTRA_MUTED, false); // the player's own choice, or an old Android
+            toast(getString(recorder.hasSound() ? R.string.agvn_record_started
+                    : muted ? R.string.agvn_record_started_muted : R.string.agvn_record_started_silent));
         } catch (Exception e) {
             Log.w("AGVN", "recording did not start", e);
             toast(getString(R.string.agvn_record_failed));

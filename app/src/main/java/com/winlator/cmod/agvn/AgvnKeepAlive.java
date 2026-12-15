@@ -58,6 +58,19 @@ public final class AgvnKeepAlive {
         protected int notificationId() {
             return MainActivity.NOTIFICATION_ID + 6;
         }
+
+        /**
+         * "Quay video" on the notification: the engine draws its own menu, which the app cannot add a row to, and
+         * has no "Chạy nhẹ" menu yet (maintainer's word, 15/12/2026: KiriKiri games record too).
+         */
+        @Override
+        protected void agvnActions(androidx.core.app.NotificationCompat.Builder builder) {
+            android.content.Intent record = new android.content.Intent(this, AgvnRecordActivity.class)
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            builder.addAction(0, getString(com.winlator.cmod.R.string.agvn_record_toggle),
+                    android.app.PendingIntent.getActivity(this, 7311, record,
+                            android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE));
+        }
     }
 
     /** The same service in the Godot process (":godot"). */

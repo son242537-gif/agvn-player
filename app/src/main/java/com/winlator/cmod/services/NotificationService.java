@@ -49,6 +49,7 @@ public class NotificationService extends Service {
                 .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
                 .setOngoing(true);
 
+        agvnActions(builder); // AGVN: a runner's own buttons (agvn/AgvnKeepAlive)
         Notification notification = builder.build();
         startForeground(notificationId(), notification);
         isRunning = true;
@@ -59,6 +60,10 @@ public class NotificationService extends Service {
     }
 
     /** AGVN: the notification's id; the Ren'Py process's copy of this service has its own. */
+    /** AGVN: buttons a runner adds to its notification; none here. */
+    protected void agvnActions(NotificationCompat.Builder builder) {
+    }
+
     protected int notificationId() {
         return MainActivity.NOTIFICATION_ID;
     }

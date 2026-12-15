@@ -585,6 +585,11 @@
     <string name="agvn_record_failed">Hindi makapag-record ng video ang phone na ito</string>
     <string name="agvn_record_notif">Nagre-record ng video</string>
     <string name="agvn_record_stop">Itigil ang pag-record</string>
+    <string name="agvn_record_title">I-record ang video</string>
+    <string name="agvn_record_sound">I-record ang tunog ng laro (hindi ang mikropono)</string>
+    <string name="agvn_record_sound_old">Hindi kayang i-record ng phone na ito (Android 9 pababa) ang tunog ng laro</string>
+    <string name="agvn_record_begin">Simulan ang pag-record</string>
+    <string name="agvn_record_started_muted">Nagre-record nang walang tunog. Buksan ulit ang “I-record ang video” o i-tap ang notification para itigil.</string>
     <string name="agvn_fix_renpy_volume">I-reset ang lakas ng tunog ng game (lahat ng slider sa pinakamataas, walang naka-mute)</string>
     <string name="agvn_light_missing_note">Noong huli, hindi nahanap ng game ang %1$d file sa folder nito (halimbawa: %2$s). Ang itim o nawawalang larawan doon ay dahil kulang ang kopya ng game sa phone: kopyahin ulit ang buong folder ng game. Hindi kayang idagdag ng mga ayos sa ibaba ang nawawalang file.</string>
 </resources>

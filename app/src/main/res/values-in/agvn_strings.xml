@@ -598,6 +598,11 @@
     <string name="agvn_record_failed">Ponsel ini tidak bisa merekam video</string>
     <string name="agvn_record_notif">Sedang merekam video</string>
     <string name="agvn_record_stop">Berhenti merekam</string>
+    <string name="agvn_record_title">Rekam video</string>
+    <string name="agvn_record_sound">Rekam suara game (bukan mikrofon)</string>
+    <string name="agvn_record_sound_old">Ponsel ini (Android 9 ke bawah) tidak bisa merekam suara game</string>
+    <string name="agvn_record_begin">Mulai merekam</string>
+    <string name="agvn_record_started_muted">Sedang merekam tanpa suara. Buka lagi “Rekam video” atau ketuk notifikasi untuk berhenti.</string>
     <string name="agvn_fix_renpy_volume">Atur ulang volume game (semua slider penuh, tidak ada yang dibisukan)</string>
     <string name="agvn_light_missing_note">Terakhir kali, game tidak menemukan %1$d file di foldernya (misalnya: %2$s). Gambar hitam atau hilang di sana karena salinan game di ponsel tidak lengkap: salin ulang seluruh folder game. Perbaikan di bawah tidak bisa menambahkan file yang hilang.</string>
 </resources>

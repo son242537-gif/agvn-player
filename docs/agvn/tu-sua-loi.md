@@ -5787,3 +5787,12 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   4. Dừng bằng nút "Dừng quay" trên thông báo, và bằng nút dừng của Android: tệp vẫn mở được.
   5. Game "Chạy nhẹ" (HTML): menu có mục "Quay video", quay và dừng được.
   6. Đang quay thì vuốt tắt app: tệp có thể hỏng; ghi lại kết quả.
+- **0.1.142 (anh Sơn, 15/12/2026: "thêm cho kiri với mục ghi âm bật tắt"):**
+  - **Bật tắt tiếng:** `AgvnRecordActivity` hiện hộp "Quay video" với ô "Thu tiếng của game" (nhớ trong
+    `agvn_record/sound`, mặc định bật) và nút "Bắt đầu quay". Tắt thì không xin quyền ghi âm, video không tiếng, app báo
+    "không thu tiếng". Android 9 trở xuống: ô bị khoá, có chữ giải thích.
+  - **KiriKiri:** máy `:krkr2` tự vẽ menu của nó (cocos2d-x), app không thêm dòng vào được và chưa gắn menu "Chạy nhẹ".
+    Mục "Quay video" nằm ở **thông báo** "đang chạy game" của máy đó (`AgvnKeepAlive.Krkr2.agvnActions`,
+    `NotificationService.agvnActions`). Dừng bằng chính nút đó hoặc thông báo "Đang quay video".
+  - **Thử máy:** (1) bỏ dấu ô tiếng → không hỏi quyền ghi âm, video không tiếng; mở lại thấy ô vẫn bỏ dấu; (2) game
+    KiriKiri: kéo thông báo, bấm "Quay video", hộp hiện đè lên game, quay và dừng được, game chạy tiếp.
