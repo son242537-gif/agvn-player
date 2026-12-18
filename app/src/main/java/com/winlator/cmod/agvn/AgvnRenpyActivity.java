@@ -101,6 +101,11 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
     }
 
     /** On the SDL thread, before Python: the engine files, the saves folder and the environment. */
+    /** True for a Ren'Py 6 or 7 game: what it saves on "Chạy nhẹ" its Windows version cannot read. */
+    boolean keepsOwnSaves() {
+        return AgvnRenpyPy2.canTry(gameDir);
+    }
+
     @Override
     protected void prepare() {
         File engine;
@@ -119,14 +124,19 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         }
         File game = new File(gameDir, "game");
         File saves = new File(game, "saves");
-        // Ren'Py 7 on trial on Ren'Py 8: its own saves (AgvnRenpyPy2). On Ren'Py 7 itself the game's saves are its own
+        // Ren'Py 7 on trial on Ren'Py 8: its own saves (AgvnRenpyPy2). On Ren'Py 7 itself too, in a folder of its own
+        // (AgvnRenpy7.home): the game's Windows version cannot read what Ren'Py 7.8.7 saves
         boolean py2 = engine() == 8 && AgvnRenpyPy2.canTry(gameDir);
-        if (!py2 && game.isDirectory() && !saves.isDirectory() && !saves.mkdirs()) Log.w(TAG, "cannot create " + saves);
+        File home7 = engine() == 7 ? AgvnRenpy7.home(publicDir) : null;
+        boolean own = py2 || home7 != null;
+        if (!own && game.isDirectory() && !saves.isDirectory() && !saves.mkdirs()) Log.w(TAG, "cannot create " + saves);
         if (!publicDir.isDirectory() && !publicDir.mkdirs()) Log.w(TAG, "cannot create " + publicDir);
-        int copied = py2 ? AgvnRenpyPy2.prepareSaves(gameDir, publicDir) : 0;
+        int copied = own ? AgvnRenpyPy2.prepareSaves(gameDir, home7 != null ? home7 : publicDir) : 0;
+        if (home7 != null && copied < 0) home7 = null; // its folder could not be made: the game's own, as before
         quitFile.delete();
         Map<String, String> env = AgvnRenpyGame.environment(engine, gameDir, publicDir, getApplicationInfo().sourceDir,
-                quitFile, py2);
+                quitFile, py2, home7);
+        if (home7 != null) Log.i(TAG, "Ren'Py 7 saves in " + home7 + " (" + copied + " copied from the game's)");
         if (py2) env.put("AGVN_RENPY_PY2_SAVES", String.valueOf(copied));
         for (Map.Entry<String, String> e : env.entrySet()) nativeSetEnv(e.getKey(), e.getValue());
         // "Toàn màn hình cho mọi game" (AgvnFullscreen): main.py stretches the game over the whole screen

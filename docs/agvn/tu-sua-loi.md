@@ -5796,3 +5796,39 @@ với `TypeError: mCrypto.scryptSync is not a function`.
     `NotificationService.agvnActions`). Dừng bằng chính nút đó hoặc thông báo "Đang quay video".
   - **Thử máy:** (1) bỏ dấu ô tiếng → không hỏi quyền ghi âm, video không tiếng; mở lại thấy ô vẫn bỏ dấu; (2) game
     KiriKiri: kéo thông báo, bấm "Quay video", hộp hiện đè lên game, quay và dừng được, game chạy tiếp.
+
+## Ren'Py 7: "Tự sửa lỗi" mời Chạy nhẹ dù hồ sơ ghi `runner: wine`; không có đường về; save 7.8.7 làm bản Windows văng (bản 0.1.146)
+
+- **Báo cáo (tệp `2026-12-18-renpy7-chay-nhe-bo-qua-runner-wine-va-ket-khong-ve-windows.md`, phiên port; làm lại trên
+  POCO 2510DPC44G, app 0.1.133; game Bí mật trong căn nhà, Ren'Py 7.4.11):** khách gặp "AttributeError: 'module'
+  object has no attribute 'Formatter'" (Ren'Py 7.8.7, Android). Máy và bản app của khách chưa rõ; đường làm lại được:
+  "Tự sửa lỗi" → "Game chậm" → cách 1 "Thử Chạy nhẹ", dù `agvn-profile.json` ghi `"runner": "wine"`.
+- **A. Hai nơi trả lời ngược nhau.** `AgvnRunMode.lightFor` tôn trọng hồ sơ, `AgvnRenpyWine.fix` thì không. **Sửa:** một
+  luật chung `AgvnRunMode.saysWindows(profile)`; `AgvnRenpyWine.offersLight` dùng nó. Game không ghi `runner` vẫn được mời.
+- **B. Đang Chạy nhẹ mà "Cách chạy" chỉ nói "chỉ chạy được bằng Windows".** **Sửa:** `AgvnRunMode.ways`: thẻ đang
+  Chạy nhẹ và có exe thì luôn hiện lựa chọn, kể cả khi không còn gì mời Chạy nhẹ. Áp dụng cho máy đã lỡ bật từ trước.
+- **C. Save.** Ren'Py 7 "Chạy nhẹ" ghi thẳng vào `game/saves`; save 7.8.7 → bản Windows 7.4.11 văng khi nạp (đo trên
+  PC, phiên port). Em đọc mã 7.8.7: `renpy.py` chọn `ANDROID_OLD_PUBLIC/game/saves` nếu là thư mục ghi được, và trên
+  điện thoại `savelocation.py` không thêm `game/saves` của game. **Sửa:** `ANDROID_OLD_PUBLIC` =
+  `AGVN-Player/renpy/<game>/renpy7` (`AgvnRenpy7.home`), lần đầu chép mọi tệp của `game/saves` sang
+  (`AgvnRenpyPy2.prepareSaves`), nên người đang chơi không mất save. Không dùng chung thư mục với lần thử Ren'Py 8, vì
+  có tệp ở đó thì game bị giữ ở Ren'Py 8. Chuyển về Windows (ở "Cách chạy" và ở menu trong game) có lời nhắc
+  `agvn_runner_renpy7_saves`.
+  - **Không cứu được:** save 7.8.7 đã lỡ ghi vào `game/saves` trước bản này vẫn nằm đó; bản Windows nạp đúng tệp đó sẽ
+    văng. App không xoá tệp của người chơi.
+- **D. Chữ.** Nút sửa lỗi và dòng `su-kien.txt` nói "Ren'Py 8": sai. Nay ghi Ren'Py 7 của app (và trường hợp vẫn là
+  Ren'Py 8), "file lưu riêng" nay đúng. Hồ sơ ghi `wine` thì `su-kien.txt` nói rõ vì sao không mời.
+- **E. `Formatter`.** Ren'Py 7.8.7 chỉ còn đối tượng `formatter`, không còn lớp `renpy.substitutions.Formatter`.
+  `agvn7.old_formatter` thêm lại tên đó (lớp con của `string.Formatter`, ghi vào `name_blacklist` để Ren'Py không sao
+  lưu). **Chỉ hết văng lúc mở:** không gì của 7.8.7 gọi lớp này, nên thứ bản vá của game đổi trong cách điền chữ sẽ
+  không có tác dụng. Chưa chạy trên game thật.
+- **F. Vạch kéo:** vùng chạm 80×18 dp → 56×14 dp (`AgvnBarAutoHide`). Chạm vào vạch vẫn mở thanh như cũ; em không đổi
+  sang "chỉ vuốt" vì người chơi đã quen chạm.
+- **Còn hở sau bản này:** "Nhập save" / "Xuất save" ở thư viện (`AgvnSaveLocations`) vẫn chỉ biết `game/saves` của
+  game Ren'Py, tức save của bản Windows. Save của Ren'Py 7 "Chạy nhẹ" (và của lần thử Ren'Py 8, vốn đã vậy từ trước)
+  chưa xuất/nhập được qua hai nút đó.
+- **Test:** `AgvnRunModeTest` (hai bài mới), `AgvnRenpyPy2Test` (hai bài mới), `test_renpy7_start.py` (Formatter).
+- **Thử máy:** (1) game Ren'Py 7 ghi `runner: wine`: "Tự sửa lỗi" không còn dòng "Thử Chạy nhẹ"; game không ghi thì
+  còn. (2) Thẻ đang Chạy nhẹ: "Cách chạy" có hai lựa chọn, chọn Windows thấy lời nhắc về file lưu, game mở bằng Wine.
+  (3) Lưu ở Windows → Chạy nhẹ thấy save; lưu ở Chạy nhẹ → về Windows: không văng, save Windows cũ còn, save mới của
+  Chạy nhẹ không có ở Windows. (4) Bản game cũ (chưa sửa Formatter) mở được bằng Chạy nhẹ.

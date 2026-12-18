@@ -502,6 +502,7 @@
     <string name="agvn_runner_now_light">Sa susunod, tatakbo ang game sa Magaang Takbo.</string>
     <string name="agvn_runner_now_windows">Sa susunod, tatakbo ang game sa Windows.</string>
     <string name="agvn_runner_confirm_windows">Ilipat ang game na ito sa Windows? Mas mabigat at mas mainit ang Windows kaysa Magaang Takbo.\n\nPara bumalik: Library → pindutin nang matagal ang game → \"Paraan ng pagtakbo\".</string>
+    <string name="agvn_runner_renpy7_saves">Ang saves na ginawa sa Magaang Takbo ay hindi magagamit ng Windows na bersyon ng game na ito (Ren\'Py 6/7 game). Buo pa rin ang dati mong Windows saves, at nandoon pa rin ang saves ng Magaang Takbo pagbalik mo roon.</string>
     <string name="agvn_runner_confirm_yes">Patakbuhin sa Windows</string>
 
     <!-- "Thêm từ tệp nén": unpacks a downloaded ZIP, RAR, 7z or TAR into internal storage/AGVN and adds the game -->

@@ -515,6 +515,7 @@
     <string name="agvn_runner_now_light">The game starts with Lite Run next time.</string>
     <string name="agvn_runner_now_windows">The game starts with Windows next time.</string>
     <string name="agvn_runner_confirm_windows">Move this game to Windows? Windows is heavier and hotter than Lite Run.\n\nTo go back: Library → hold the game → \"Run mode\".</string>
+    <string name="agvn_runner_renpy7_saves">Saves made in Lite Run cannot be used by this game\'s Windows version (a Ren\'Py 6/7 game). Your old Windows saves are untouched, and your Lite Run saves are still there when you come back to Lite Run.</string>
     <string name="agvn_runner_confirm_yes">Run with Windows</string>
 
     <!-- "Thêm từ tệp nén": unpacks a downloaded ZIP, RAR, 7z or TAR into internal storage/AGVN and adds the game -->

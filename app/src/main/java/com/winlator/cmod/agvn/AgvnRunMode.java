@@ -31,7 +31,7 @@ public final class AgvnRunMode {
      */
     static Light lightFor(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe) {
         if (gameDir == null || !gameDir.isDirectory()) return null;
-        if (profile != null && AgvnHtmlGame.RUNNER_WINE.equals(profile.runner)) return null;
+        if (saysWindows(profile)) return null;
         File index = AgvnHtmlGame.indexFor(gameDir, engine);
         if (AgvnHtmlGame.useHtml(profile, index)) return new Light(AgvnHtmlGame.RUNNER_HTML, index.getAbsolutePath());
         if (AgvnRenpyGame.useRenpy(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_RENPY, null);
@@ -45,6 +45,22 @@ public final class AgvnRunMode {
         // a KiriKiri game none of whose archives is locked: the player's choice in "Cách chạy", never the importer's
         boolean krkr2 = engine == GameExeResolver.Engine.KIRIKIRI && AgvnKrkr2Game.canRun(gameDir);
         return krkr2 ? new Light(AgvnHtmlGame.RUNNER_KRKR2, null) : null;
+    }
+
+    /** True when the game's profile says "runner": "wine": no "Chạy nhẹ" is offered, in "Cách chạy" or "Tự sửa lỗi". */
+    static boolean saysWindows(AgvnProfile profile) {
+        return profile != null && AgvnHtmlGame.RUNNER_WINE.equals(profile.runner);
+    }
+
+    /**
+     * What "Cách chạy" shows: 0 "only Windows", 1 "no Windows exe here", 2 the choice. A game that is on "Chạy nhẹ"
+     * now and has its exe always gets the choice, also when nothing offers it "Chạy nhẹ" any more ({@code hasLight}
+     * false): a player who had taken "Tự sửa lỗi"'s offer for a game whose profile says Windows found only "this game
+     * only runs with Windows" and an OK there, with the game still on "Chạy nhẹ" (18/12/2026).
+     */
+    static int ways(boolean hasLight, boolean windows, boolean nowLight) {
+        if (!windows) return hasLight || nowLight ? 1 : 0;
+        return hasLight || nowLight ? 2 : 0;
     }
 
     public static Light lightFor(Shortcut s) {

@@ -38,10 +38,29 @@ final class AgvnRenpyWine {
                 || AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER))) return null;
         File dir = AgvnEngineLogs.gameDir(s);
         if (LIGHT.equals(id)) {
-            return AgvnRenpyPy2.canTry(dir) ? new AgvnFixes.Fix(id, a.getString(R.string.agvn_fix_renpy_light), AgvnHtmlGame.RUNNER_RENPY) : null;
+            if (!offersLight(profile(s), dir)) return null;
+            return new AgvnFixes.Fix(id, a.getString(R.string.agvn_fix_renpy_light), AgvnHtmlGame.RUNNER_RENPY);
         }
         if (!ANGLE.equals(id) || new EnvVars(s.getExtra("envVars")).has(RENDERER)) return null;
         return new AgvnFixes.Fix(id, a.getString(R.string.agvn_fix_renpy_angle), renderer(dir));
+    }
+
+    /**
+     * True when a Ren'Py 6 or 7 game may be tried on "Chạy nhẹ": it is one "Chạy nhẹ" can try, and its profile does
+     * not say Windows ({@link AgvnRunMode#saysWindows}, the rule "Cách chạy" goes by). "Tự sửa lỗi" offered
+     * "Chạy nhẹ" to a game whose agvn-profile.json says "runner": "wine" (The Secret of the House, Ren'Py 7.4.11,
+     * 18/12/2026): its makers know it stops there, and it did ("'module' object has no attribute 'Formatter'").
+     */
+    static boolean offersLight(AgvnProfile profile, File gameDir) {
+        return !AgvnRunMode.saysWindows(profile) && AgvnRenpyPy2.canTry(gameDir);
+    }
+
+    private static AgvnProfile profile(Shortcut s) {
+        try {
+            return AgvnQuality.profileOf(s);
+        } catch (RuntimeException e) {
+            return null; // a profile that cannot be read says nothing
+        }
     }
 
     /** Black on Wine: ANGLE for a Ren'Py game that has not tried it; else null (AgvnBlackScreen). */
@@ -52,7 +71,7 @@ final class AgvnRenpyWine {
     /** Does {@code fix} on the game's settings; false when it is none of these. The caller saves. */
     static boolean apply(Shortcut s, AgvnFixes.Fix fix) {
         if (LIGHT.equals(fix.id)) {
-            s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, fix.to); // the next start is Ren'Py 8's, on trial
+            s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, fix.to); // the next start is "Chạy nhẹ": Ren'Py 7, or 8 on trial
             return true;
         }
         if (!ANGLE.equals(fix.id)) return false;
@@ -98,7 +117,15 @@ final class AgvnRenpyWine {
         if (!GameExeResolver.Engine.RENPY.name().equals(s.getExtra(AgvnGameImporter.EXTRA_ENGINE))) return null;
         File dir = AgvnEngineLogs.gameDir(s);
         if (!AgvnRenpyPy2.canTry(dir)) return null;
-        return "Game Ren'Py 6/7 (Python 2): \"Chạy nhẹ\" có Ren'Py 8, nên game chạy bằng Windows. Có thể chạy thử bằng "
-                + "\"Chạy nhẹ\" trong \"Tự sửa lỗi\" (khi game chậm hoặc lỗi), file lưu được chép sang bản riêng";
+        return whyText(AgvnRunMode.saysWindows(profile(s)));
+    }
+
+    /** Pure: the line, for a game whose profile says Windows ({@code profileWindows}) or says nothing. */
+    static String whyText(boolean profileWindows) {
+        if (profileWindows) return "Game Ren'Py 6/7 (Python 2): hồ sơ game ghi \"runner\": \"wine\", nên game chỉ chạy bằng"
+                + " Windows; \"Tự sửa lỗi\" không mời \"Chạy nhẹ\"";
+        return "Game Ren'Py 6/7 (Python 2) đang chạy bằng Windows. Có thể chạy thử bằng \"Chạy nhẹ\" trong \"Tự sửa"
+                + " lỗi\" (khi game chậm hoặc lỗi): app chạy nó bằng Ren'Py 7.8.7 của app (bằng Ren'Py 8 nếu bản app không"
+                + " kèm Ren'Py 7, hoặc game đã có file lưu của lần thử trên Ren'Py 8); file lưu riêng, chép từ bản Windows";
     }
 }

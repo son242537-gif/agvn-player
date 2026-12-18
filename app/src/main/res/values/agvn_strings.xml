@@ -515,6 +515,7 @@
     <string name="agvn_runner_now_light">Lần mở sau game chạy bằng Chạy nhẹ.</string>
     <string name="agvn_runner_now_windows">Lần mở sau game chạy bằng Windows.</string>
     <string name="agvn_runner_confirm_windows">Chuyển game này sang chạy bằng Windows? Windows nặng và nóng máy hơn Chạy nhẹ.\n\nMuốn quay lại: Thư viện → giữ vào game → \"Cách chạy\".</string>
+    <string name="agvn_runner_renpy7_saves">File lưu tạo ở Chạy nhẹ không dùng được ở bản Windows của game này (game Ren\'Py 6/7). File lưu Windows cũ của bạn vẫn còn nguyên, và file lưu Chạy nhẹ vẫn còn khi bạn quay lại Chạy nhẹ.</string>
     <string name="agvn_runner_confirm_yes">Chạy bằng Windows</string>
 
     <!-- "Thêm từ tệp nén": unpacks a downloaded ZIP, RAR, 7z or TAR into internal storage/AGVN and adds the game -->

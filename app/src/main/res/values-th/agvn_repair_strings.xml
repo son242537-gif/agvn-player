@@ -48,7 +48,7 @@
     <string name="agvn_fix_raw_mouse_off">ส่งการแตะแบบเดิม (เหมือนเกมอื่นๆ)</string>
     <string name="agvn_fix_exe64">รันเกมเวอร์ชัน 64-bit (%1$s) แทนเวอร์ชัน 32-bit</string>
     <string name="agvn_fix_exe_main">รันไฟล์เกมหลัก (%1$s) แทนโปรแกรมเปิดเกม (.NET)</string>
-    <string name="agvn_fix_renpy_light">ลอง \"โหมดเบา\" (Ren\'Py 8) กับเกม Ren\'Py 7 ไฟล์เซฟแยกกัน คัดลอกมาจากเวอร์ชัน Windows</string>
+    <string name="agvn_fix_renpy_light">ลอง \"โหมดเบา\" กับเกม Ren\'Py 6/7 (ด้วย Ren\'Py 7 ของแอป) ไฟล์เซฟแยกกัน คัดลอกมาจากเวอร์ชัน Windows</string>
     <string name="agvn_fix_renpy_angle">ให้ Ren\'Py เรนเดอร์ด้วย ANGLE (Direct3D) แทน OpenGL</string>
     <string name="agvn_fix_gdiplus_text">แก้การแสดงตัวอักษรเวียดนามของ .NET (วาง mlang.dll ที่แพตช์แล้วไว้ข้างไฟล์รันของเกม)</string>
 </resources>

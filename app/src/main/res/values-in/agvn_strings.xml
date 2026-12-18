@@ -515,6 +515,7 @@
     <string name="agvn_runner_now_light">Berikutnya game dijalankan dengan Mode Ringan.</string>
     <string name="agvn_runner_now_windows">Berikutnya game dijalankan dengan Windows.</string>
     <string name="agvn_runner_confirm_windows">Pindahkan game ini ke Windows? Windows lebih berat dan lebih panas daripada Mode Ringan.\n\nUntuk kembali: Pustaka → tahan game → \"Cara menjalankan\".</string>
+    <string name="agvn_runner_renpy7_saves">Save yang dibuat di Mode Ringan tidak bisa dipakai oleh versi Windows game ini (game Ren\'Py 6/7). Save Windows lama Anda tetap utuh, dan save Mode Ringan tetap ada saat Anda kembali ke Mode Ringan.</string>
     <string name="agvn_runner_confirm_yes">Jalankan dengan Windows</string>
 
     <!-- "Thêm từ tệp nén": unpacks a downloaded ZIP, RAR, 7z or TAR into internal storage/AGVN and adds the game -->
