@@ -515,6 +515,7 @@
     <string name="agvn_runner_now_light">下次启动将使用轻量运行。</string>
     <string name="agvn_runner_now_windows">下次启动将使用 Windows。</string>
     <string name="agvn_runner_confirm_windows">把此游戏改为用 Windows 运行？Windows 比轻量运行更吃性能、更热。\n\n想改回来：游戏库 → 长按游戏 → “运行方式”。</string>
+    <string name="agvn_runner_renpy7_saves">在轻量运行中创建的存档无法在此游戏的 Windows 版中使用（Ren\'Py 6/7 游戏）。原有的 Windows 存档保持不变；回到轻量运行时，轻量运行的存档仍在。</string>
     <string name="agvn_runner_confirm_yes">用 Windows 运行</string>
 
     <!-- "Thêm từ tệp nén": unpacks a downloaded ZIP, RAR, 7z or TAR into internal storage/AGVN and adds the game -->

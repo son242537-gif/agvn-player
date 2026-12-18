@@ -184,7 +184,10 @@ Anh Sơn quyết định ngày 02/10/2026:
     mặc định vẫn chạy bằng Windows.
     - Game **đã chơi bằng cách chạy thử trên Ren'Py 8 và có save ở đó** thì giữ nguyên cách chạy thử: save đó do
       Ren'Py 8 ghi, Ren'Py 7 không đọc được.
-    - Trên Ren'Py 7 thật, save nằm trong `game/saves` của game, bản Windows đọc được và ngược lại.
+    - Trên Ren'Py 7 thật, từ 0.1.146 save nằm riêng trong `AGVN-Player/renpy/<thư mục game>/renpy7/game/saves`
+      (`AgvnRenpy7.home`), lần đầu chép từ `game/saves` của game. Câu cũ ở đây ("bản Windows đọc được và ngược lại")
+      **sai một chiều**: save của bản Windows (ví dụ 7.4.11) thì 7.8.7 nạp được, nhưng save do 7.8.7 ghi làm bản
+      Windows văng khi nạp (`ImportError: No module named revertable`, đo trên PC 18/12/2026).
   - **Tệp khởi động** (`app/src/main/renpy7/`): viết bằng phần chung của Python 2.7 và Python 3, để test chạy được trên
     máy dựng (`tools/agvn/tests/test_renpy7_start.py`, kèm phép soát không có cú pháp chỉ Python 3 mới có). Chờ app trở
     lại trước màn hình và xả đệm ảnh khi RAM thấp: dùng lại `agvn_mobile.py`, vì Ren'Py 7.8.7 có đúng hai chỗ đó.

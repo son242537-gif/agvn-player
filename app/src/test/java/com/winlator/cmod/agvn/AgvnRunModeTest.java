@@ -53,4 +53,31 @@ public class AgvnRunModeTest {
         assertEquals(GameExeResolver.Engine.UNKNOWN, AgvnRunMode.engine(""));
         assertEquals(GameExeResolver.Engine.RENPY, AgvnRunMode.engine("RENPY"));
     }
+
+    /** A game that is on "Chạy nhẹ" and has its exe can always be sent back to Windows (18/12/2026). */
+    @Test
+    public void aGameOnLightRunAlwaysHasTheWayBackToWindows() {
+        assertEquals("nothing offers Chạy nhẹ, and it is not on it: only Windows", 0, AgvnRunMode.ways(false, true, false));
+        assertEquals("on Chạy nhẹ by an old offer, its profile says Windows: the choice, so it can go back",
+                2, AgvnRunMode.ways(false, true, true));
+        assertEquals(2, AgvnRunMode.ways(true, true, false));
+        assertEquals(2, AgvnRunMode.ways(true, true, true));
+        assertEquals("no exe to run in Windows", 1, AgvnRunMode.ways(true, false, true));
+        assertEquals(1, AgvnRunMode.ways(false, false, true));
+        assertEquals(0, AgvnRunMode.ways(false, false, false));
+    }
+
+    @Test
+    public void theProfilesWindowsIsOneRuleForCachChayAndTuSuaLoi() throws Exception {
+        AgvnProfile wine = AgvnProfile.defaultFor("G");
+        wine.runner = AgvnHtmlGame.RUNNER_WINE;
+        org.junit.Assert.assertTrue(AgvnRunMode.saysWindows(wine));
+        org.junit.Assert.assertFalse(AgvnRunMode.saysWindows(AgvnProfile.defaultFor("G")));
+        org.junit.Assert.assertFalse(AgvnRunMode.saysWindows(null));
+        String fixes = new String(java.nio.file.Files.readAllBytes(
+                new File("src/main/java/com/winlator/cmod/agvn/AgvnRenpyWine.java").toPath()),
+                java.nio.charset.StandardCharsets.UTF_8);
+        org.junit.Assert.assertTrue(fixes.contains("!AgvnRunMode.saysWindows(profile) && AgvnRenpyPy2.canTry(gameDir)"));
+        org.junit.Assert.assertTrue(fixes.contains("if (!offersLight(profile(s), dir)) return null;"));
+    }
 }

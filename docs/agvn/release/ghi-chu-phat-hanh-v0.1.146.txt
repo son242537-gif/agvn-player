@@ -1,0 +1,9 @@
+AGVN Player v0.1.146 - agvn.io
+
+Sửa lỗi cho game Ren'Py 6/7:
+- "Tự sửa lỗi" không còn mời "Chạy nhẹ" cho game mà nhà làm đã ghi là chỉ chạy bằng Windows. Trước đây bấm vào thì game báo lỗi "An exception has occurred" ngay lúc mở.
+- Lỡ bật "Chạy nhẹ" rồi: Thư viện → giữ vào game → "Cách chạy" nay luôn có lựa chọn "Chạy bằng Windows" để quay về.
+- File lưu của "Chạy nhẹ" nay để riêng, không ghi vào thư mục lưu của bản Windows nữa. Lần đầu app chép các file lưu bạn đang có sang. Trước đây file lưu tạo ở "Chạy nhẹ" làm bản Windows báo lỗi khi nạp. Lưu ý: file lưu tạo ở "Chạy nhẹ" không mang về bản Windows được; app sẽ nhắc trước khi bạn chuyển.
+- Game hoặc bản dịch đời cũ báo "'module' object has no attribute 'Formatter'" khi mở bằng "Chạy nhẹ": app thêm lại phần bị thiếu để game mở được.
+- Vạch kéo thanh công cụ ở mép trên màn hình nhỏ lại, bớt che nút của game nằm ở đó.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

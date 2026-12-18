@@ -125,10 +125,17 @@ public final class AgvnRenpyGame {
      */
     static Map<String, String> environment(File engine, File gameDir, File publicDir, String apk, File quitFile,
             boolean py2) { // py2: a Ren'Py 6/7 game on trial on Ren'Py 8, its saves in the app's folder (AgvnRenpyPy2)
+        return environment(engine, gameDir, publicDir, apk, quitFile, py2, null);
+    }
+
+    /** As above; {@code savesHome}: the folder whose game/saves Ren'Py saves in (Ren'Py 7, AgvnRenpy7.home), or null. */
+    static Map<String, String> environment(File engine, File gameDir, File publicDir, String apk, File quitFile,
+            boolean py2, File savesHome) {
         Map<String, String> env = new LinkedHashMap<>();
         env.put("ANDROID_PRIVATE", engine.getPath());
         env.put("ANDROID_PUBLIC", publicDir.getPath());
-        env.put("ANDROID_OLD_PUBLIC", py2 ? publicDir.getPath() : gameDir.getPath());
+        env.put("ANDROID_OLD_PUBLIC", savesHome != null ? savesHome.getPath()
+                : py2 ? publicDir.getPath() : gameDir.getPath());
         if (py2) env.put("AGVN_RENPY_PY2", "1");
         env.put("ANDROID_APK", apk);
         env.put("AGVN_RENPY_BASEDIR", gameDir.getPath());

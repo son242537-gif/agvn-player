@@ -515,6 +515,7 @@
     <string name="agvn_runner_now_light">ครั้งถัดไปเกมจะรันด้วยโหมดเบา</string>
     <string name="agvn_runner_now_windows">ครั้งถัดไปเกมจะรันด้วย Windows</string>
     <string name="agvn_runner_confirm_windows">ย้ายเกมนี้ไปรันด้วย Windows ไหม Windows หนักและร้อนกว่าโหมดเบา\n\nถ้าจะกลับ: คลัง → กดค้างที่เกม → \"วิธีรัน\"</string>
+    <string name="agvn_runner_renpy7_saves">เซฟที่สร้างในโหมดเบาใช้กับเวอร์ชัน Windows ของเกมนี้ไม่ได้ (เกม Ren\'Py 6/7) เซฟ Windows เดิมของคุณยังอยู่ครบ และเซฟของโหมดเบายังอยู่เมื่อคุณกลับมาโหมดเบา</string>
     <string name="agvn_runner_confirm_yes">รันด้วย Windows</string>
 
     <!-- "Thêm từ tệp nén": unpacks a downloaded ZIP, RAR, 7z or TAR into internal storage/AGVN and adds the game -->

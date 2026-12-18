@@ -86,6 +86,44 @@ def stretch(modules):
     return True
 
 
+def old_formatter(modules, string_module):
+    """
+    Gives renpy.substitutions its Formatter class back: Ren'Py up to 7.4 had it, 7.8.7 has only the formatter
+    object, and a game or its translation that patches the class (get_field, convert_field) stopped as it started
+    with "'module' object has no attribute 'Formatter'" (The Secret of the House, Ren'Py 7.4.11, 18/12/2026).
+    The class is string.Formatter's own child and nothing of Ren'Py 7.8.7 calls it: the game starts, and what its
+    patch changed in how text is filled in is not there. True once the name is in place (or was there already).
+    """
+
+    subs = modules.get("renpy.substitutions")
+    renpy = modules.get("renpy")
+
+    if subs is None or not hasattr(subs, "substitute"):
+        return False
+
+    if hasattr(subs, "Formatter"):
+        return True
+
+    class Formatter(string_module.Formatter):
+        pass
+
+    blacklist = getattr(renpy, "name_blacklist", None)
+
+    if isinstance(blacklist, set):
+        blacklist.add("renpy.substitutions.Formatter")
+
+    subs.Formatter = Formatter
+    print("AGVN: renpy.substitutions.Formatter put back for an older game's patch")
+    return True
+
+
+def keep_old_names():
+    import string
+
+    while not old_formatter(sys.modules, string):
+        time.sleep(0.02)
+
+
 def stretch_to_screen():
     while True:
         time.sleep(1.0 if stretch(sys.modules) else 0.05)
@@ -139,6 +177,8 @@ def begin(environ=os.environ):
         background(patch_when_imported, "agvn-mobile", (agvn_mobile.install,))
     except Exception as e:
         print("AGVN: mobile: %s" % (e,))
+
+    background(keep_old_names, "agvn-old-names")
 
     if environ.get("AGVN_RENPY_STRETCH") == "1":
         background(stretch_to_screen, "agvn-stretch")

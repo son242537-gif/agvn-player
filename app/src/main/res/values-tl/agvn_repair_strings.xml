@@ -48,7 +48,7 @@
     <string name="agvn_fix_raw_mouse_off">Ipadala ang tap gaya ng dati (gaya ng ibang game)</string>
     <string name="agvn_fix_exe64">Patakbuhin ang 64-bit na bersyon ng game (%1$s) sa halip na 32-bit</string>
     <string name="agvn_fix_exe_main">Patakbuhin ang pangunahing file ng game (%1$s) sa halip na launcher (.NET)</string>
-    <string name="agvn_fix_renpy_light">Subukan ang \"Magaang Takbo\" (Ren\'Py 8) sa Ren\'Py 7 game; hiwalay ang saves, kinopya mula sa Windows na bersyon</string>
+    <string name="agvn_fix_renpy_light">Subukan ang \"Magaang Takbo\" sa Ren\'Py 6/7 game (gamit ang Ren\'Py 7 ng app); hiwalay ang saves, kinopya mula sa Windows na bersyon</string>
     <string name="agvn_fix_renpy_angle">Gumuhit ang Ren\'Py gamit ang ANGLE (Direct3D) sa halip na OpenGL</string>
     <string name="agvn_fix_gdiplus_text">Ayusin ang pagguhit ng Vietnamese na text sa .NET (ilagay ang na-patch na mlang.dll katabi ng executable ng game)</string>
 </resources>

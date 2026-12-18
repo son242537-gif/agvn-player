@@ -75,7 +75,7 @@ public class AgvnRenpyPy2Test {
         Map<String, String> r8 = AgvnRenpyGame.environment(new File("/data/renpy8"), game("r85", "lib/py3-windows-x86_64/"),
                 logs, "/base.apk", q, false);
         assertFalse(r8.containsKey("AGVN_RENPY_PY2"));
-        // on Ren'Py 7 itself the game's saves are its own: in the game's folder, where its Windows version reads them
+        // a Ren'Py 8 game's saves are in the game's folder (Ren'Py 7's own: aRenpy7GameKeepsItsSavesApart)
         File engine7 = new File("/data/renpy7");
         Map<String, String> seven = AgvnRenpyGame.environment(engine7, r7, logs, "/base.apk", q, false);
         assertEquals(r7.getPath(), seven.get("ANDROID_OLD_PUBLIC"));
@@ -144,5 +144,52 @@ public class AgvnRenpyPy2Test {
             if (path.startsWith(root)) out.add(path.substring(root.length()).replace(File.separatorChar, '/'));
         }
         return out;
+    }
+
+
+    /** "Tự sửa lỗi" offers "Chạy nhẹ" to a Ren'Py 7 game unless its profile says Windows (18/12/2026). */
+    @Test
+    public void noLightRunIsOfferedToAGameWhoseProfileSaysWindows() throws Exception {
+        File r7 = game("house", "lib/py2-windows-x86_64/");
+        AgvnProfile wine = AgvnProfile.defaultFor("house");
+        wine.runner = AgvnHtmlGame.RUNNER_WINE;
+        assertFalse(AgvnRenpyWine.offersLight(wine, r7));
+        assertTrue("a game whose profile says nothing is still offered it", AgvnRenpyWine.offersLight(null, r7));
+        assertTrue(AgvnRenpyWine.offersLight(AgvnProfile.defaultFor("house"), r7));
+        assertFalse("a Ren'Py 8 game is no trial", AgvnRenpyWine.offersLight(null, game("r8", "lib/py3-windows-x86_64/")));
+        // the session's line says which engine and where the saves are, and says so when the profile decides
+        assertTrue(AgvnRenpyWine.whyText(false).contains("Ren'Py 7.8.7"));
+        assertTrue(AgvnRenpyWine.whyText(false).contains("file lưu riêng"));
+        assertTrue(AgvnRenpyWine.whyText(true).contains("\"runner\": \"wine\""));
+        assertFalse(AgvnRenpyWine.whyText(true).contains("chạy thử"));
+    }
+
+    /** Ren'Py 7.8.7's saves stop the game's own older Ren'Py: they go to a folder of their own (18/12/2026). */
+    @Test
+    public void aRenpy7GameKeepsItsSavesApart() throws Exception {
+        File r7 = game("apart", "lib/py2-windows-x86_64/", "game/saves/1-1-LT1.save", "game/saves/persistent");
+        File logs = tmp.newFolder("AGVN-Player-renpy-apart");
+        File home = AgvnRenpy7.home(logs);
+        assertEquals(new File(logs, "renpy7"), home);
+        assertFalse("not the trial's folder, whose saves keep a game on Ren'Py 8",
+                AgvnRenpyPy2.savesDir(home).equals(AgvnRenpyPy2.savesDir(logs)));
+        // first start: what the player saved so far (in Windows, or in Chạy nhẹ before this) comes along
+        assertEquals(2, AgvnRenpyPy2.prepareSaves(r7, home));
+        assertTrue(new File(home, "game/saves/1-1-LT1.save").isFile());
+        assertTrue(new File(home, "game/saves/persistent").isFile());
+        // what Chạy nhẹ saves from now on is not in the game's folder
+        write(home, "game/saves/2-1-LT1.save", "new");
+        assertEquals("never copied again over its own", 0, AgvnRenpyPy2.prepareSaves(r7, home));
+        assertFalse(new File(r7, "game/saves/2-1-LT1.save").exists());
+        assertTrue("the Windows saves stay as they were", new File(r7, "game/saves/1-1-LT1.save").isFile());
+        assertFalse("and the game does not turn into a Ren'Py 8 trial", AgvnRenpy7.hasFiles(AgvnRenpyPy2.savesDir(logs)));
+        Map<String, String> env = AgvnRenpyGame.environment(new File("/data/renpy7"), r7, logs, "/base.apk",
+                new File("/q"), false, home);
+        assertEquals("Ren'Py saves in ANDROID_OLD_PUBLIC/game/saves", home.getPath(), env.get("ANDROID_OLD_PUBLIC"));
+        assertEquals(logs.getPath(), env.get("ANDROID_PUBLIC"));
+        assertFalse(env.containsKey("AGVN_RENPY_PY2"));
+        String activity = new String(Files.readAllBytes(
+                new File("src/main/java/com/winlator/cmod/agvn/AgvnRenpyActivity.java").toPath()), StandardCharsets.UTF_8);
+        assertTrue(activity.contains("File home7 = engine() == 7 ? AgvnRenpy7.home(publicDir) : null;"));
     }
 }

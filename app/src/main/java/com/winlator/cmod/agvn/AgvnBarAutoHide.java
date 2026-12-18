@@ -17,10 +17,13 @@ import com.winlator.cmod.R;
 /**
  * Tucks the ⌨ ✎ 👁 bar away after {@link #IDLE_MS} without a tap, leaving a thin faint line at the top edge; tapping
  * the line brings the bar back for another {@link #IDLE_MS}. A tucked bar is View.GONE, so touches where it was reach
- * the game; only the small line (about 80×18 dp at the very top) still takes touches.
+ * the game; only the small line ({@link #HANDLE_W_DP}×{@link #HANDLE_H_DP} dp at the very top) still takes touches.
+ * It was 80×18 dp (240×54 pixels on a POCO F8 Pro) and took the taps meant for a game's own buttons at the top
+ * (Save / Load of The Secret of the House, 18/12/2026); it is under half of that now, the line itself as it was.
  */
 final class AgvnBarAutoHide {
     static final long IDLE_MS = 3000;
+    static final int HANDLE_W_DP = 56, HANDLE_H_DP = 14;
     private static final long ANIM_MS = 180;
 
     private final View bar;
@@ -35,7 +38,7 @@ final class AgvnBarAutoHide {
         this.bar = bar;
         float dp = activity.getResources().getDisplayMetrics().density;
         handle = makeHandle(activity, dp);
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (80 * dp), (int) (18 * dp),
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (HANDLE_W_DP * dp), (int) (HANDLE_H_DP * dp),
                 Gravity.TOP | Gravity.CENTER_HORIZONTAL);
         activity.addContentView(handle, lp);
         handle.setVisibility(View.GONE);
@@ -96,7 +99,7 @@ final class AgvnBarAutoHide {
         }).start();
     }
 
-    /** A transparent 80×18 dp touch area with a faint 40×4 dp pill near the top edge. */
+    /** A transparent touch area with a faint 40×4 dp pill near the top edge. */
     private static View makeHandle(Activity activity, float dp) {
         GradientDrawable pill = new GradientDrawable();
         pill.setShape(GradientDrawable.RECTANGLE);

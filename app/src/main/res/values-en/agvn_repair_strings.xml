@@ -48,7 +48,7 @@
     <string name="agvn_fix_raw_mouse_off">Send touches as before (like other games)</string>
     <string name="agvn_fix_exe64">Run the game\'s 64-bit version (%1$s) instead of the 32-bit one</string>
     <string name="agvn_fix_exe_main">Run the main game file (%1$s) instead of the launcher (.NET)</string>
-    <string name="agvn_fix_renpy_light">Try \"Lite Run\" (Ren\'Py 8) for the Ren\'Py 7 game; separate saves, copied from the Windows version</string>
+    <string name="agvn_fix_renpy_light">Try \"Lite Run\" for the Ren\'Py 6/7 game (on the app\'s Ren\'Py 7); separate saves, copied from the Windows version</string>
     <string name="agvn_fix_renpy_angle">Ren\'Py draws with ANGLE (Direct3D) instead of OpenGL</string>
     <string name="agvn_fix_gdiplus_text">Fix .NET\'s Vietnamese text drawing (puts a patched mlang.dll next to the game\'s exe)</string>
 </resources>

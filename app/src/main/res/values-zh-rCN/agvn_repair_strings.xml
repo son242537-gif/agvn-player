@@ -48,7 +48,7 @@
     <string name="agvn_fix_raw_mouse_off">按之前的方式发送触摸（与其他游戏相同）</string>
     <string name="agvn_fix_exe64">运行游戏的 64 位版本（%1$s），代替 32 位版本</string>
     <string name="agvn_fix_exe_main">运行游戏主程序（%1$s），代替游戏启动器（.NET）</string>
-    <string name="agvn_fix_renpy_light">为 Ren\'Py 7 游戏试试“轻量运行”（Ren\'Py 8）；存档单独保存，从 Windows 版复制</string>
+    <string name="agvn_fix_renpy_light">为 Ren\'Py 6/7 游戏试试“轻量运行”（用应用自带的 Ren\'Py 7）；存档单独保存，从 Windows 版复制</string>
     <string name="agvn_fix_renpy_angle">Ren\'Py 用 ANGLE（Direct3D）代替 OpenGL 绘制</string>
     <string name="agvn_fix_gdiplus_text">修复 .NET 的越南文绘制错误（在游戏启动文件旁放置已修补的 mlang.dll）</string>
 </resources>

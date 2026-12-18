@@ -85,6 +85,25 @@ class Start(unittest.TestCase):
         self.assertTrue(agvn7.stretch({"renpy": types.SimpleNamespace(), "renpy.config": config}))
         self.assertIsNone(config.adjust_view_size, "a Ren'Py whose backup this does not know is left alone")
 
+    def test_the_formatter_class_older_games_patch_is_back(self):
+        import string
+        self.assertFalse(agvn7.old_formatter({}, string), "Ren'Py's substitutions are not imported yet")
+        half = types.SimpleNamespace()
+        self.assertFalse(agvn7.old_formatter({"renpy.substitutions": half}, string), "imported, not whole yet")
+        renpy = types.SimpleNamespace(name_blacklist=set())
+        subs = types.SimpleNamespace(substitute=lambda s: s, formatter=string.Formatter())
+        self.assertTrue(agvn7.old_formatter({"renpy": renpy, "renpy.substitutions": subs}, string))
+        self.assertTrue(issubclass(subs.Formatter, string.Formatter))
+        self.assertIn("renpy.substitutions.Formatter", renpy.name_blacklist, "Ren'Py's backup leaves it out")
+        # what the game's translation patch did at its start: no AttributeError now
+        subs.Formatter.get_field = lambda self, name, args, kwargs: ("x", name)
+        mine = subs.Formatter
+        self.assertTrue(agvn7.old_formatter({"renpy": renpy, "renpy.substitutions": subs}, string))
+        self.assertIs(subs.Formatter, mine, "put back once")
+        own = types.SimpleNamespace(substitute=lambda s: s, Formatter=dict)
+        self.assertTrue(agvn7.old_formatter({"renpy.substitutions": own}, string))
+        self.assertIs(own.Formatter, dict, "an engine that has the class keeps its own")
+
     def test_the_interface_is_patched_once_it_is_imported(self):
         installed = []
         self.assertFalse(agvn7.patch_once({}, False, installed.append))

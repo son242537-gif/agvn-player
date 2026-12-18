@@ -48,7 +48,7 @@
     <string name="agvn_fix_raw_mouse_off">Kirim sentuhan seperti sebelumnya (seperti game lain)</string>
     <string name="agvn_fix_exe64">Jalankan versi 64-bit game (%1$s), bukan versi 32-bit</string>
     <string name="agvn_fix_exe_main">Jalankan file utama game (%1$s), bukan peluncur game (.NET)</string>
-    <string name="agvn_fix_renpy_light">Coba \"Mode Ringan\" (Ren\'Py 8) untuk game Ren\'Py 7; save terpisah, disalin dari versi Windows</string>
+    <string name="agvn_fix_renpy_light">Coba \"Mode Ringan\" untuk game Ren\'Py 6/7 (dengan Ren\'Py 7 milik aplikasi); save terpisah, disalin dari versi Windows</string>
     <string name="agvn_fix_renpy_angle">Ren\'Py menggambar dengan ANGLE (Direct3D), bukan OpenGL</string>
     <string name="agvn_fix_gdiplus_text">Perbaiki tampilan huruf Vietnam di .NET (taruh mlang.dll yang sudah ditambal di samping file exe game)</string>
 </resources>
