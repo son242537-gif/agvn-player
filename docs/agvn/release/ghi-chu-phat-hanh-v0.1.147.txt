@@ -1,0 +1,5 @@
+AGVN Player v0.1.147 - agvn.io
+
+Sửa lỗi:
+- Chia sẻ màn hình (Discord, Messenger, Zalo...) khi chơi game bằng "Chạy nhẹ" (RPG Maker MV/MZ, Tyrano): người xem chỉ thấy màn hình đen, điện thoại báo nội dung bị ẩn vì lý do bảo mật. Nay người xem thấy game. Lỗi này có trên máy Android 15 trở lên. Nếu bạn chia sẻ game khác mà người xem vẫn thấy màn đen, bấm "Gửi nhật ký" và ghi tên game giúp nhé.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

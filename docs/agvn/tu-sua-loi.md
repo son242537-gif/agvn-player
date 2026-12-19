@@ -5832,3 +5832,25 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   còn. (2) Thẻ đang Chạy nhẹ: "Cách chạy" có hai lựa chọn, chọn Windows thấy lời nhắc về file lưu, game mở bằng Wine.
   (3) Lưu ở Windows → Chạy nhẹ thấy save; lưu ở Chạy nhẹ → về Windows: không văng, save Windows cũ còn, save mới của
   Chạy nhẹ không có ở Windows. (4) Bản game cũ (chưa sửa Formatter) mở được bằng Chạy nhẹ.
+
+## Chia sẻ màn hình lên Discord: game "Chạy nhẹ" (HTML) đen, Android báo "vì lý do bảo mật" (bản 0.1.147)
+
+- **Báo lỗi (19/12/2026):** người xem stream Discord của người chơi chỉ thấy màn đen; điện thoại báo nội dung bị ẩn vì
+  lý do bảo mật. App khác chia sẻ bình thường.
+- **Nguyên nhân (đọc mã Android 15, `android15-release`):** `TextView.getAutofillHints()` tự thêm gợi ý
+  `passwordAuto` cho **mọi** kiểu mật khẩu, kể cả `TYPE_TEXT_VARIATION_VISIBLE_PASSWORD`. Với
+  `CONTENT_SENSITIVITY_AUTO`, `View.isContentSensitive()` coi gợi ý đó là nhạy cảm. Khi đang chia sẻ màn hình,
+  Android 15+ che cả cửa sổ app nếu có một view như vậy đang hiện, dù view trong suốt.
+  - Ô ẩn 1×1 của `AgvnHtmlTyping` (bàn phím ⌨ của game HTML) dùng `VISIBLE_PASSWORD` để bàn phím không tự sửa chữ.
+    Ô này gắn vào cửa sổ suốt lúc game chạy, nên game "Chạy nhẹ" (RPG Maker MV/MZ, Tyrano) luôn đen khi chia sẻ.
+  - App không đặt `FLAG_SECURE` ở đâu, và `allowAudioPlaybackCapture="true"`.
+- **Sửa:** từ Android 15, ô đó đặt `setContentSensitivity(CONTENT_SENSITIVITY_NOT_SENSITIVE)`. Kiểu nhập giữ nguyên,
+  nên bàn phím vẫn không tự sửa chữ. Ô này không bao giờ giữ mật khẩu.
+- **Giữ nguyên, vì đó là mật khẩu thật:**
+  - ô mật khẩu khi giải nén (`AgvnUnpackPassword`);
+  - ô của KiriKiri (`Cocos2dxEditBox`) và Godot (`GodotEditText`), chỉ khi game hỏi mật khẩu.
+- **Không có ở đây:** ô gõ phím của game Windows (`AgvnWinTyping`) không phải kiểu mật khẩu. Ô ẩn của SDL (Ren'Py,
+  mkxp-z, EasyRPG) là `View`, không phải `TextView`. Game Windows mà vẫn đen khi chia sẻ thì do nguyên nhân khác, cần
+  nhật ký.
+- **Thử máy (Android 15+):** mở một game RPG Maker MV/MZ bằng "Chạy nhẹ" và chia sẻ màn hình lên Discord: người xem
+  thấy game, không còn báo "bảo mật". Bấm ⌨: bàn phím vẫn hiện, gõ chữ vào game được, không có gợi ý sửa chữ.

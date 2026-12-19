@@ -3,10 +3,12 @@ package com.winlator.cmod.agvn;
 
 import android.app.Activity;
 import android.content.Context;
+import android.os.Build;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
 import android.view.KeyEvent;
+import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.webkit.WebView;
@@ -40,6 +42,12 @@ final class AgvnHtmlTyping {
         setFocusable(false);
         field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
                 | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        // Android 15+ takes any password type for a password: while one is on screen it hides the whole window from
+        // a screen share (Discord's stream of an HTML game went black, "for security", 19/12/2026). This field holds
+        // no password; the type only keeps the keyboard from correcting what the player types.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            field.setContentSensitivity(View.CONTENT_SENSITIVITY_NOT_SENSITIVE);
+        }
         field.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_FLAG_NO_FULLSCREEN);
         field.addTextChangedListener(new TextWatcher() {
             @Override
