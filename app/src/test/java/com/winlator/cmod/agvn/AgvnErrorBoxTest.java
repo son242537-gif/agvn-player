@@ -200,9 +200,11 @@ public class AgvnErrorBoxTest {
         assertTrue(AgvnOpenGlCheck.freedrenoFailed(kimDung));
         assertFalse("not Zink's failure: WineD3D stays offered", AgvnOpenGlCheck.zinkFailed(kimDung));
         assertFalse(AgvnOpenGlCheck.freedrenoFailed(Collections.singletonList("failed to load driver: zink")));
-        // that phone's GPU, and no other, starts on Zink without failing once first
+        // that phone's GPU starts on Zink without failing once first
         assertTrue(AgvnOpenGlCheck.notKnown("Adreno (TM) 825"));
         assertTrue(AgvnOpenGlCheck.notKnown(" adreno (tm) 825 "));
+        assertTrue(AgvnOpenGlCheck.notKnown("Adreno (TM) 845")); // not in that build's list of GPUs either
+        assertTrue(AgvnOpenGlCheck.notKnown("Adreno (TM) 850"));
         String[] others = {"Adreno (TM) 830", "Adreno (TM) 8250", "Adreno (TM) 82", "Mali-G57", "", null};
         for (String known : others) {
             assertFalse(String.valueOf(known), AgvnOpenGlCheck.notKnown(known));

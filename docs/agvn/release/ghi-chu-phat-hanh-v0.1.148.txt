@@ -1,0 +1,6 @@
+AGVN Player v0.1.148 - agvn.io
+
+Bản thử cho máy Snapdragon 8 Elite Gen 6:
+- Trước đây game DirectX không vào được trên máy này, vì driver Turnip trong app chưa biết GPU mới (Adreno 845, 850). Nay app tự dùng driver của máy. Chưa thử trên máy thật: nếu game vẫn không vào, đen hình hoặc vẽ sai, bạn bấm "Gửi nhật ký" giúp nhé.
+- Máy khác không đổi gì.
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.

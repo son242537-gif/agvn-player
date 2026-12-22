@@ -51,4 +51,14 @@ public class DriverSafetyTest {
         assertFalse(DriverDenylist.parse("not json").isDenylisted("Adreno (TM) 830", "System"));
         assertFalse(DriverDenylist.parse("[{\"gpu\": \"(\", \"hide\": [\"System\"]}]").isDenylisted("Adreno (TM) 830", "System"));
     }
+
+    @Test
+    public void systemIsHiddenOnlyWhileTurnipOpensTheGpu() {
+        assertTrue(DriverSafety.hides(true, "System", () -> true)); // Adreno 830
+        assertFalse(DriverSafety.hides(true, "System", () -> false)); // Adreno 845 and 850
+        assertFalse(DriverSafety.hides(false, "System", () -> true));
+        assertTrue(DriverSafety.hides(true, "v863", () -> false));
+        int[] asked = {0};
+        assertTrue(DriverSafety.hides(true, "system", () -> asked[0]++ == 1)); // one failed probe is not an answer
+    }
 }

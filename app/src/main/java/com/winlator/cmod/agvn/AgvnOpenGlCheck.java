@@ -44,9 +44,10 @@ public final class AgvnOpenGlCheck {
     /**
      * GPUs build {@link #FREEDRENO_BUILD} does not know, each from a phone's report: Adreno 825 (Xiaomi 25053RT47C,
      * 0.1.110, 27/11/2026, "failed to load driver: kgsl"; the build's own list of GPUs has 810, 829, 830 and 840, and
-     * no 825). A phone's own failure ({@link #freedrenoFailed(Context)}) finds any other.
+     * no 825). Adreno 845 and 850 (Snapdragon 8 Elite Gen 6, asked for on 22/12/2026) are not in that list either; it
+     * matters there with a Turnip the player installed. A phone's own failure ({@link #freedrenoFailed(Context)}) finds any other.
      */
-    private static final String[] NOT_KNOWN = {"Adreno (TM) 825"};
+    private static final String[] NOT_KNOWN = {"Adreno (TM) 825", "Adreno (TM) 845", "Adreno (TM) 850"};
     private static final String TAG = "AGVN";
 
     private AgvnOpenGlCheck() {}

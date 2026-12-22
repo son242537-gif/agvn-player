@@ -11,6 +11,7 @@ import com.winlator.cmod.core.FileUtils;
 import com.winlator.cmod.core.GPUInformation;
 
 import java.util.Arrays;
+import java.util.function.BooleanSupplier;
 
 /**
  * Keeps unusable graphics drivers away from the launch path and the driver pickers.
@@ -60,8 +61,20 @@ public final class DriverSafety {
         return denylist;
     }
 
+    /**
+     * True when the denylist hides {@code id} on this phone's GPU. System is hidden on Adreno 8xx because Turnip draws
+     * there and System did not (Adreno 830). A GPU the bundled Turnip does not open has nothing else: an Adreno 845 or
+     * 850 (Snapdragon 8 Elite Gen 6, 22/12/2026) went back to that Turnip at every start, and no DirectX game ran.
+     */
     public static boolean isDenylisted(Context ctx, String id) {
-        return getDenylist(ctx).isDenylisted(getGpuRenderer(ctx), id);
+        boolean listed = getDenylist(ctx).isDenylisted(getGpuRenderer(ctx), id);
+        return hides(listed, id, () -> isUsable(ctx, DefaultVersion.WRAPPER_ADRENO));
+    }
+
+    /** Pure: a listed System stays hidden only while Turnip opens the GPU, asked twice as one probe may fail by chance. */
+    static boolean hides(boolean listed, String id, BooleanSupplier turnipOpens) {
+        if (!listed || !SYSTEM.equalsIgnoreCase(id)) return listed;
+        return turnipOpens.getAsBoolean() || turnipOpens.getAsBoolean();
     }
 
     public static boolean isBundled(Context ctx, String id) {
@@ -126,7 +139,7 @@ public final class DriverSafety {
 
     /**
      * Returns {@code id} when usable, else Turnip (bundled wrapper), else System. When nothing probes as usable,
-     * System is the last resort unless it is denylisted for this GPU (no 3D on Adreno 8xx); then Turnip.
+     * System is the last resort unless it is hidden for this GPU ({@link #isDenylisted}); then Turnip.
      */
     public static String resolveUsable(Context ctx, String id) {
         if (isUsable(ctx, id)) return SYSTEM.equalsIgnoreCase(id) ? SYSTEM : id;

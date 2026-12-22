@@ -5854,3 +5854,21 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   nhật ký.
 - **Thử máy (Android 15+):** mở một game RPG Maker MV/MZ bằng "Chạy nhẹ" và chia sẻ màn hình lên Discord: người xem
   thấy game, không còn báo "bảo mật". Bấm ⌨: bàn phím vẫn hiện, gõ chữ vào game được, không có gợi ý sửa chữ.
+
+## Snapdragon 8 Elite Gen 6 (Adreno 845, 850): không driver nào chạy, game DirectX không vào (bản 0.1.148)
+
+- **Yêu cầu (22/12/2026):** app chưa hỗ trợ driver và DirectX trên chip này. Chưa có nhật ký từ máy thật.
+- **Nguyên nhân (đọc tệp driver và mã):** `turnip26.2.0` chỉ có Adreno 810, 825, 829, 830, 840. Mesa bản chính
+  (`f5b314d7`, 21/12/2026) cũng chưa có 845 và 850. `driver-denylist.json` lại ẩn System trên mọi Adreno 8xx, nên
+  `DriverSafety.resolveUsable` quay về Turnip, thứ không mở được GPU. DXVK không có Vulkan thì game DirectX không chạy.
+- **Sửa:** System chỉ còn bị ẩn khi Turnip của app mở được GPU (`DriverSafety.hides`, hỏi phép thử hai lần vì một lần có
+  thể trượt). Luật dựa vào phép thử trên máy, không theo tên chip. Adreno 830, 825, 840 không đổi gì. DXVK là 2.3.1
+  khi driver của máy có Vulkan 1.3 trở lên, như mọi máy dùng System.
+- **OpenGL:** freedreno đang gói không có 845 và 850 trong danh sách, nên hai GPU này đi qua Zink khi người chơi tự cài
+  Turnip (`AgvnOpenGlCheck.NOT_KNOWN`).
+- **Chưa chắc:** trên Adreno 830, System không vẽ được 3D. Trên 845 và 850 chưa ai đo.
+- **Cách tốt hơn, chưa làm:** Turnip riêng cho hai GPU này. Bản vá có ở The412Banner/Banners-Turnip (GPL-3.0, công thức
+  "Banners-AIO", từ Mesa MR 45384 và Droid-Deck/Drivers); 850 đã được họ thử trên Red Magic 12 Pro.
+- **Thử máy:** (1) máy Gen 6: mở một game DX11; `thiet-bi.txt` ghi "System ok · turnip26.2.0 lỗi". (2) Vẫn máy đó: cài
+  zip Banners-AIO ở màn "Driver GPU Adrenotools", chọn cho game, mở lại. (3) POCO F8 Pro: danh sách driver vẫn không có
+  System, game vẫn chạy bằng Turnip.
