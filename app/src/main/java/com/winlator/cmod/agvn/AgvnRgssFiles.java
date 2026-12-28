@@ -55,8 +55,8 @@ final class AgvnRgssFiles {
      * agvn_screen.rb and agvn_env.rb are shared; what makes Ruby 3 behave like an old Ruby is left out.
      * scripts/agvn/mkxp-z/old-ruby/test-old-preload.rb has the same list.
      */
-    static final String[] PRELOAD_OLD = {"old/agvn_old.rb", "agvn_fast.rb", "agvn_screen.rb", "agvn_env.rb",
-            "mkxp_wrap.rb", "win32_wrap.rb",
+    static final String[] PRELOAD_OLD = {"old/agvn_old.rb", "old/agvn_regexp.rb", "agvn_fast.rb", "agvn_screen.rb",
+            "agvn_env.rb", "mkxp_wrap.rb", "win32_wrap.rb",
             "old/agvn_win32.rb", "old/agvn_win32_screen.rb", "old/agvn_win32_ini.rb", "old/agvn_win32_text.rb",
             "old/agvn_win32_input.rb", "old/agvn_win32_mouse.rb", "old/agvn_dl.rb", "old/agvn_dl_cfunc.rb",
             "old/agvn_text_files.rb", "old/agvn_fps.rb"};

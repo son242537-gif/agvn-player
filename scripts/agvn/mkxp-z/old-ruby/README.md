@@ -24,7 +24,7 @@ Game như vậy hôm nay dừng ở hộp "Script của game dừng vì lỗi" v
 | Ruby 1.8.7-p374 cho Android arm64, có Zlib | `libruby-static.a` | chạy bản Android dưới qemu |
 | mkxp-z (cùng commit, cùng 6 bản vá của app) với Ruby 1.9.3 | `libmkxp-z-19.so` 16,6 MB | kiểm liên kết, hàm xuất, Ruby bên trong |
 | mkxp-z với Ruby 1.8.7 | `libmkxp-z-18.so` 13,2 MB | như trên |
-| Script nạp trước cho Ruby cũ (`assets/agvn/mkxp-z/old/`, 11 tệp) | 33 phép kiểm | chạy bằng hai bản Ruby Android dưới qemu |
+| Script nạp trước cho Ruby cũ (`assets/agvn/mkxp-z/old/`, 11 tệp lúc đó) | 33 phép kiểm | chạy bằng hai bản Ruby Android dưới qemu |
 
 - **Nguồn Ruby:** tệp phát hành chính thức ở `cache.ruby-lang.org`, ghim SHA-256 trong `../sources.lock` (`ruby-1.9`,
   `ruby-1.8`).
@@ -63,6 +63,7 @@ lẫn 1.9.3 đều đọc được, cho nhóm việc mà Ruby nào cũng cần:
 | Tệp trong `old/` | Việc |
 |---|---|
 | `agvn_old.rb` | phần chung: chuỗi là byte (1.8) hay có bảng mã (1.9); `RUBY_VERSION` là số của RGSS thật: `1.8.1` (XP, VX), `1.9.2` (VX Ace) |
+| `agvn_regexp.rb` | chỉ Ruby 1.8: dấu `{` đứng đầu hay cuối một biểu thức (`/{(\d+)}/`) là chính ký tự đó, như trên RPG Maker XP; Ruby 1.8.7 từ chối cả script |
 | `agvn_win32.rb` | tên DLL viết kiểu nào cũng ra; hàm không có bản thay trả 0 (chuỗi rỗng nếu kiểu trả về là `P`) và ghi vào `tim-tep.txt` |
 | `agvn_win32_screen.rb`, `_ini.rb`, `_text.rb`, `_input.rb`, `_mouse.rb` | màn hình, tệp `.ini`, đổi bảng mã, phím, chuột |
 | `agvn_dl.rb`, `agvn_dl_cfunc.rb` | thư viện DL mà script VX Ace dùng |

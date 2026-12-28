@@ -9,9 +9,10 @@
 # 2400x1080 phone with a 544x416 game. Written for Ruby 1.8: no syntax newer than that.
 HERE = File.dirname(File.expand_path(__FILE__))
 ASSETS = File.expand_path('../../../../app/src/main/assets/agvn/mkxp-z', HERE)
-ORDER = %w[old/agvn_old.rb agvn_fast.rb agvn_screen.rb agvn_env.rb mkxp_wrap.rb win32_wrap.rb old/agvn_win32.rb
-           old/agvn_win32_screen.rb old/agvn_win32_ini.rb old/agvn_win32_text.rb old/agvn_win32_input.rb
-           old/agvn_win32_mouse.rb old/agvn_dl.rb old/agvn_dl_cfunc.rb old/agvn_text_files.rb old/agvn_fps.rb]
+ORDER = %w[old/agvn_old.rb old/agvn_regexp.rb agvn_fast.rb agvn_screen.rb agvn_env.rb mkxp_wrap.rb win32_wrap.rb
+           old/agvn_win32.rb old/agvn_win32_screen.rb old/agvn_win32_ini.rb old/agvn_win32_text.rb
+           old/agvn_win32_input.rb old/agvn_win32_mouse.rb old/agvn_dl.rb old/agvn_dl_cfunc.rb old/agvn_text_files.rb
+           old/agvn_fps.rb]
 THIS_RUBY = RUBY_VERSION # agvn_old.rb gives RGSS's number
 TMP = File.join(ENV['TMPDIR'] || '/tmp', "agvn-old-preload-#{$$}")
 Dir.mkdir(TMP)
@@ -81,6 +82,15 @@ class Win32API # mkxp-z's MiniFFI on a phone
   alias_method :Call, :call
 end
 
+# Line 115 of the script in the report of 16/12/2026, and one with a "{" at the end of the pattern
+BRACES = <<'RUBY'
+$agvn_ran = ($agvn_ran || 0) + 1
+$agvn_brace = 'fade {1,20,3,4}' =~ /{(\d+),(\d+),(\d+),(\d+)}/ ? [$1, $4] : nil
+$agvn_open = 'Item {' =~ /(\w+) {/ ? [$1, __LINE__] : nil
+RUBY
+PLAIN = "$agvn_plain = 'a11 {b}'[/a1{2} \\{b/]\n"
+$RGSS_SCRIPTS = [[1, 'Drago Fade Effect Room', '', BRACES.dup], [2, 'Plain', '', PLAIN.dup]] # as mkxp-z decodes them
+
 ORDER.each do |name| # as mkxp-z does: the file's text, evaluated under its name
   src = File.open(File.join(ASSETS, name), 'rb') { |f| f.read }
   src.force_encoding('UTF-8') if src.respond_to?(:force_encoding)
@@ -90,6 +100,20 @@ check 'every script loaded', defined?(AgvnText) && defined?(DL::CFunc) && Graphi
 check 'RUBY_VERSION is that of the engine\'s own Ruby', RUBY_VERSION, defined?(Encoding) ? '1.9.2' : '1.8.1'
 check 'the app gave no Windows drive: no folder is made up', ENV['APPDATA'], nil # test-agvn-env.rb has the rest
 check 'the names need no drive', [ENV['USERNAME'], ENV['COMPUTERNAME']], %w[xuser LOCALHOST]
+
+# --- a "{" that repeats nothing in a regular expression --------------------------------------------------------------
+check 'no script ran while Ruby looked at it', $agvn_ran, nil
+$RGSS_SCRIPTS.each { |script| eval(script[3], TOPLEVEL_BINDING, script[1]) } # 1.8.7 alone stops here, SyntaxError
+check 'a "{" that begins a pattern is the character', $agvn_brace, %w[1 4]
+check 'and one that ends it, on the same line', $agvn_open, ['Item', 3]
+check 'a script without one is as it was', [$RGSS_SCRIPTS[1][3], $agvn_plain], [PLAIN, 'a11 {b']
+check 'a pattern made in the game too', 'x{12,3}'[Regexp.new('{(\d+),(\d+)}|{y'), 2], '3'
+check 'and with Regexp.compile\'s options', Regexp.compile('^{A', Regexp::IGNORECASE) =~ '{a', 0
+check 'a wrong pattern is still an error', (Regexp.new('(a') rescue $!.class), RegexpError
+unless defined?(Encoding)
+  log = File.open(ENV['AGVN_RGSS_FILES_LOG'], 'rb') { |f| f.read }
+  check 'tim-tep.txt names the script and its lines', log.include?("script 0 'Drago Fade Effect Room', dòng 2, 3)")
+end
 
 # --- Win32API under any spelling, and none stopping the game ---------------------------------------------------------
 find = Win32API.new('user32', 'FindWindow', 'pp', 'i')

@@ -556,9 +556,11 @@ Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B3), 
   và VX, `1.9.2` cho VX Ace. Có script đoán đời game bằng số này; thấy `1.8.7`, một script ánh sáng tưởng game XP là
   VX Ace rồi gọi hàm không có. Ruby 3.1 vẫn báo số của nó: báo số cũ thì script chọn lối viết mà Ruby 3.1 không chạy.
   Dòng `ruby=` trong nhật ký vẫn là số thật của thư viện (`1.8.7`, `1.9.3`).
-- **Ruby 1.8.7 khó tính hơn 1.8.1 của RPG Maker ở một chỗ đã gặp:** biểu thức chính quy bắt đầu bằng `{`, như
+- **Ruby 1.8.7 khó tính hơn Ruby của RPG Maker XP ở một chỗ đã gặp:** biểu thức chính quy bắt đầu bằng `{`, như
   `/{(\d+)}/`, làm game dừng với lỗi "there's no previous pattern, to which '{' would define cardinality" (cùng game XP
-  đó, script số 293). Chưa sửa: phải vá `regex.c` rồi dựng lại `libmkxp-z-18.so`. Tạm thời viết `\{` trong script.
+  đó, script số 293; bản PC với `RGSS104E.dll` chạy qua). Từ 29/12/2026 `old/agvn_regexp.rb` đổi đúng dấu `{` mà Ruby
+  1.8.7 từ chối thành `[{]` trước khi script chạy, cả khi script tạo biểu thức bằng `Regexp.new`, nên không phải dựng lại
+  thư viện. `tim-tep.txt` ghi script và dòng đã đổi. Còn phải viết `\{` trong script: biểu thức có `#{…}` bên trong.
 - **Điều chưa biết, phải thử máy:** hai thư viện chưa chạy lần nào trên điện thoại. Trên máy dựng em chạy được
   chính bản Ruby Android (qua giả lập) với script thử, nhưng không chạy được mkxp-z (cần màn hình và GPU của Android).
 - **Thử máy:** cần một game XP hoặc VX và một game VX Ace đang dừng vì lỗi script khi "Chạy nhẹ". Dễ kiếm nhất là
@@ -573,8 +575,8 @@ Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B3), 
   7. Một game XP/VX/VX Ace đang chạy tốt: không thấy gì khác trước.
   8. Game thiếu RTP: hộp vẫn mời "Tải RTP" như bản 0.1.118, không mời Ruby cũ.
   9. Game XP có script ánh sáng "Zeus Lights & Shadows", chạy bằng Ruby cũ: qua được script đó, không còn lỗi
-     `undefined method 'create_weather'`. Game thử ngày 16/12/2026 phải viết `\{` ở script 293, dòng 115 và 118, trước
-     đã (mục "Ruby 1.8.7 khó tính hơn" ở trên).
+     `undefined method 'create_weather'`. Với bản gốc của game thử ngày 16/12/2026 (script 293 chưa sửa), `tim-tep.txt`
+     có dòng `Ruby 1.8: dấu "{" trong biểu thức (script 293 …, dòng 115) đọc như trên PC`.
 
 ## Save của game Chạy nhẹ (bản 0.1.24)
 
