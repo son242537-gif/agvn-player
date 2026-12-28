@@ -76,28 +76,36 @@ final class AgvnGameVersions {
 
     /** As below, off the main thread; saves that could not be copied are told to the player, who can move them. */
     static void copyFolderSaves(Activity a, Shortcut from, Shortcut to) {
+        String text = null;
         try {
-            copyFolderSaves(AgvnSaveLocations.find(from), AgvnSaveLocations.find(to));
+            List<AgvnSaveLocations.Location> targets = AgvnSaveLocations.find(to);
+            copyFolderSaves(AgvnSaveLocations.find(from), targets);
+            if (!AgvnRunMode.isLight(to) && AgvnRenpySaves.any(targets))
+                text = a.getString(R.string.agvn_nc_luu_light_only, to.name);
         } catch (IOException e) {
             Log.w(TAG, "saves of " + from.name + " not copied", e);
-            String text = a.getString(R.string.agvn_nc_luu_version_failed, from.name);
-            a.runOnUiThread(() -> {
-                if (!a.isFinishing() && !a.isDestroyed()) AgvnSaveDialogs.message(a, text);
-            });
+            text = a.getString(R.string.agvn_nc_luu_version_failed, from.name);
         }
+        if (text == null) return;
+        String told = text;
+        a.runOnUiThread(() -> {
+            if (!a.isFinishing() && !a.isDestroyed()) AgvnSaveDialogs.message(a, told);
+        });
     }
 
     /**
      * Saves of {@code from}'s game folder copied into {@code to}'s, place by place, where {@code to} has none (a save
      * of the new version is never overwritten): the number of places copied. All the saves of a place or none, and
-     * then an error: a part of them would pass for the new version's own, and the rest would never be copied.
+     * then an error: a part of them would pass for the new version's own, and the rest would never be copied. Those a
+     * Ren'Py 7 version made on "Chạy nhẹ" go to game/saves of one made with Ren'Py 8, the one place it has.
      */
     static int copyFolderSaves(List<AgvnSaveLocations.Location> from, List<AgvnSaveLocations.Location> targets)
             throws IOException {
         int copied = 0;
         for (AgvnSaveLocations.Location src : from) {
-            if (!src.zipPath.equals("game") && !src.zipPath.startsWith("game/")) continue;
+            if (src.zipPath.startsWith("profile/")) continue;
             AgvnSaveLocations.Location dst = byZipPath(targets, src.zipPath);
+            if (dst == null && AgvnRenpySaves.light(src.zipPath)) dst = byZipPath(targets, AgvnRenpySaves.GAME);
             if (dst == null || AgvnSaveCopy.files(src).isEmpty() || !AgvnSaveCopy.files(dst).isEmpty()
                     || same(src.dir, dst.dir)) continue;
             try (AgvnSaveCopy copy = new AgvnSaveCopy()) {

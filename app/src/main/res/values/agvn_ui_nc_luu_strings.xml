@@ -15,4 +15,5 @@
     <string name="agvn_nc_luu_undo_yes">Lấy lại</string>
     <string name="agvn_nc_luu_unchanged">\n\nSave đang có vẫn giữ nguyên. Nếu máy hết chỗ trống, hãy xóa bớt dữ liệu rồi thử lại.</string>
     <string name="agvn_nc_luu_import_zip">\n\nNếu bạn có file .zip do \"Sao lưu ngay\" hoặc \"Xuất save\" tạo ra thì chọn được ngay.</string>
+    <string name="agvn_nc_luu_light_only">Save chơi ở Chạy nhẹ chỉ mở được ở Chạy nhẹ, mà \"%1$s\" đang chạy bằng Windows. Muốn chơi tiếp save đó: Thư viện → giữ vào game → \"Cách chạy\", rồi chọn Chạy nhẹ.</string>
 </resources>

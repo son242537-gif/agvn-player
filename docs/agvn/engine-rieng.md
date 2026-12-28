@@ -70,8 +70,14 @@ Anh Sơn quyết định ngày 02/10/2026:
   game HTML) và log của Ren'Py Chạy nhẹ. Không cần thoát game trước.
 - **Save, "Nhập save" và "Xuất save"** (menu ⋮ của game; anh Sơn yêu cầu 06/10/2026, bản 0.1.24): save của game
   Chạy nhẹ nằm đúng chỗ bản PC để, nên hai nút này dùng được như ở game Windows (`AgvnSaveLocations`), và đổi qua lại
-  "Chạy bằng Windows" vẫn còn save.
-  - Ren'Py: `game/saves`. RPG Maker XP/VX/VX Ace: file `Save*.rxdata/.rvdata/.rvdata2` trong thư mục game.
+  "Chạy bằng Windows" vẫn còn save. Riêng Ren'Py 6/7 thì save Chạy nhẹ nằm ở thư mục của app, xem bên dưới.
+  - Ren'Py: `game/saves`. RPG Maker XP/VX/VX Ace: file `Save*.rxdata/.rvdata/.rvdata2` trong thư mục game. RPG Maker
+    2000/2003: `Save*.lsd` trong thư mục game, kèm `Save*.dyn` và `Save.lgs` nếu bản vá của game có ghi.
+  - Ren'Py 6/7 Chạy nhẹ (`AgvnRenpySaves`): `AGVN-Player/renpy/<thư mục game>/renpy7/game/saves`, hoặc `.../game/saves`
+    khi game còn chạy thử trên Ren'Py 8. Bản Windows không đọc được các save này, nên trong file .zip chúng nằm riêng
+    (`renpy7/`, `renpy8/`). "Nhập save" chép vào chỗ game đang đọc; file .zip xuất từ bản Windows được chép thêm vào đó.
+    Nhập save Chạy nhẹ cho game đang chạy bằng Windows thì app nhắc chọn lại Chạy nhẹ. Thêm bản mới của game cũng mang
+    save này theo; bản mới làm bằng Ren'Py 8 nhận nó vào `game/saves`.
   - Godot: `AppData/Roaming/Godot/app_userdata/<tên dự án>` (hoặc thư mục riêng dự án chọn) trong container Wine. Tên dự
     án đọc trong `project.binary` của gói game (`AgvnGodotUserDir`), như Godot cho Windows tự đặt.
   - RPG Maker MV/MZ: thư mục `save` cạnh `index.html` (MV bản PC: `www/save`), file `file1.rpgsave`, `global.rpgsave`
@@ -208,8 +214,9 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Thử máy:**
     1. Một game Ren'Py 6 hoặc 7 (thư mục `lib` có `py2-…`, `windows-i686`…), đặt chạy bằng "Chạy nhẹ" như cách chạy
        thử trước đây (lựa chọn trong "Tự sửa lỗi", hoặc hồ sơ ghi `"runner": "renpy"`). Game vào màn tiêu đề. `AGVN-Player/renpy/<tên game>/log.txt` ghi `Ren'Py 7.8.7` và `Python 2.7.18`.
-    2. Lưu game, thoát bằng menu ☰ → "Thoát game". Tệp save nằm trong `game/saves` của game. Mở lại: nạp được save.
-    3. Chép thư mục game sang PC (hoặc "Chạy bằng Windows"): bản Windows nạp được save đó.
+    2. Lưu game, thoát bằng menu ☰ → "Thoát game". Tệp save nằm trong `AGVN-Player/renpy/<thư mục game>/renpy7/game/saves`.
+       Mở lại: nạp được save.
+    3. "Xuất save", xóa thư mục `renpy7` đó, "Nhập save" file .zip vừa xuất, mở lại game: ô save còn đủ.
     4. Một game Ren'Py 7 trước đây đã chạy thử trên Ren'Py 8 và có save: vẫn mở như cũ, save còn, `log.txt` ghi
        `Ren'Py 8.5.3`.
     5. Trong lúc game nạp, chuyển sang app khác 20 giây rồi quay lại: game vẫn vào.

@@ -216,4 +216,4 @@ node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js m
   cũ), 0.1.145 (shader bản đồ MV/MZ, sửa từ mã GameNative) và các sửa Ren'Py 7 của 0.1.146.
 - **Chưa máy nào chạy:** phần shader bản đồ MV/MZ (đụng tới cách vẽ bản đồ của mọi game MV/MZ "Chạy nhẹ"), save riêng
   của Ren'Py 7, lớp `Formatter`. Em đã nói rõ điều này với anh Sơn trước khi anh chọn.
-- Còn hở: "Nhập save" / "Xuất save" chưa biết thư mục lưu của Ren'Py 7 "Chạy nhẹ" (`AgvnSaveLocations`).
+- "Nhập save" / "Xuất save" lúc đó chưa biết thư mục lưu của Ren'Py 7 "Chạy nhẹ"; đã sửa 29/12/2026 (`AgvnRenpySaves`).

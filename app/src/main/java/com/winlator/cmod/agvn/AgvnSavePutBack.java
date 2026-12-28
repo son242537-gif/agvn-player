@@ -22,8 +22,12 @@ final class AgvnSavePutBack {
     private static final String PROFILE = "profile/", GAME = "game/";
 
     final List<AgvnSaveLocations.Location> places;
+    /** True when the game runs on "Chạy nhẹ" ({@link AgvnRenpySaves}). */
+    boolean light;
     /** Set by {@link #run}: files that are no zip of the app went to the first place. */
     boolean plain;
+    /** Set by {@link #run}: saves came that the game opens only on "Chạy nhẹ", and it runs with Windows. */
+    boolean lightOnly;
     /** Files a zip replaces in none of {@link #places} (a backup of the whole Windows user folder), and their zip paths. */
     private final Map<File, String> outside = new LinkedHashMap<>();
     private final String name, prefsKey;
@@ -57,6 +61,7 @@ final class AgvnSavePutBack {
     private int run(List<AgvnSaveTransfer.Source> from, boolean own, File keep) throws IOException {
         List<AgvnSaveTransfer.Source> others = new ArrayList<>();
         List<String> prefs = new ArrayList<>();
+        int twice = 0;
         try (AgvnSaveCopy copy = new AgvnSaveCopy()) {
             for (AgvnSaveTransfer.Source source : from) {
                 boolean zip = AgvnSaveTransfer.isZip(source);
@@ -64,7 +69,9 @@ final class AgvnSavePutBack {
                 if (exported != null || zip && AgvnSaveBackups.is(source.name(), AgvnSaveTransfer.names(source))) {
                     // another game's export, picked by mistake, has nothing for this one but what its places take
                     boolean all = own || exported == null || AgvnGameVersions.key(exported).equals(AgvnGameVersions.key(name));
-                    AgvnSaveTransfer.unzip(source, entry -> target(entry, all), prefs, copy);
+                    AgvnSaveTransfer.Target to = entry -> target(entry, all);
+                    AgvnSaveTransfer.unzip(source, to, prefs, copy);
+                    twice += AgvnRenpySaves.toFirst(source, places, to, light, copy);
                 } else if (!own) {
                     others.add(source);
                 }
@@ -78,7 +85,7 @@ final class AgvnSavePutBack {
             if (before == 0) keep.delete(); // nothing is replaced
             int values = AgvnSavePrefs.write(userReg, prefsKey, prefs);
             if (values == 0 && !prefs.isEmpty()) throw new IOException("PlayerPrefs not written");
-            return copy.finish(before > 0) + values;
+            return copy.finish(before > 0) - twice + values;
         }
     }
 
@@ -102,13 +109,23 @@ final class AgvnSavePutBack {
      * Windows user folder. Null to leave it out: a backup of that whole folder has the saves other games had then.
      */
     private File target(String entry, boolean all) throws IOException {
-        if (entry.startsWith(GAME)) return AgvnSaveTransfer.targetFor(places, entry);
-        String rel = entry.startsWith(PROFILE) ? entry.substring(PROFILE.length()) : AgvnSaveBackups.path(entry);
+        boolean onlyLight = AgvnRenpySaves.light(entry);
+        if (onlyLight || entry.startsWith(GAME)) {
+            File to = AgvnSaveTransfer.targetFor(places, entry);
+            lightOnly |= onlyLight && !light && to != null;
+            return to;
+        }
+        String rel = inProfile(entry);
         if (rel == null) return null;
         File to = AgvnSaveTransfer.targetFor(places, PROFILE + rel);
         if (to != null || !all || owners.anothers(rel)) return to;
         to = AgvnSaveBackups.target(profile, rel);
         if (to != null && to.isFile()) outside.put(to, PROFILE + rel);
         return to;
+    }
+
+    /** The path in the Windows user folder that an entry of a zip of the app names, or null. */
+    static String inProfile(String entry) {
+        return entry.startsWith(PROFILE) ? entry.substring(PROFILE.length()) : AgvnSaveBackups.path(entry);
     }
 }

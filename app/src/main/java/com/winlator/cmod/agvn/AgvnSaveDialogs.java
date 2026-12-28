@@ -29,7 +29,7 @@ import java.util.function.Consumer;
 /**
  * "Nhập save" / "Xuất save" in the library's ⋮ menu. Zips go to AGVN-Player/Saves/&lt;game&gt;/, the folder of the
  * existing "Bản lưu game" backups. Import first saves the current saves there, so a wrong file can be undone. "Chạy
- * nhẹ" games keep their saves where the PC game does (AgvnSaveLocations), RPG Maker MV/MZ ones too
+ * nhẹ" games keep their saves in files too (AgvnSaveLocations), RPG Maker MV/MZ ones where the PC game does
  * ({@link AgvnHtmlSaves}); other HTML games keep theirs in the app's browser, which this does not reach.
  */
 public final class AgvnSaveDialogs {
@@ -80,15 +80,22 @@ public final class AgvnSaveDialogs {
             if (count == 0) return activity.getString(game.places.isEmpty() ? R.string.agvn_save_import_unknown : R.string.agvn_save_import_none);
             String text = game.plain ? activity.getString(R.string.agvn_save_imported, count, readable(game.places.get(0).dir))
                     : activity.getString(R.string.agvn_ui_library_restored, count);
-            return backup.isFile() ? text + before(activity, backup) : text;
+            return text + (backup.isFile() ? before(activity, backup) : "") + lightOnly(activity, shortcut, game);
         }, () -> {});
     }
 
     /** {@code shortcut}'s game, to put saves in. Worker threads. */
     static AgvnSavePutBack game(Shortcut shortcut) {
         File profile = new File(shortcut.container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
-        return new AgvnSavePutBack(shortcut.name, AgvnSaveLocations.find(shortcut), AgvnSaveOwners.of(shortcut), profile,
-                userReg(shortcut), prefsKey(shortcut));
+        AgvnSavePutBack game = new AgvnSavePutBack(shortcut.name, AgvnSaveLocations.find(shortcut),
+                AgvnSaveOwners.of(shortcut), profile, userReg(shortcut), prefsKey(shortcut));
+        game.light = AgvnRunMode.isLight(shortcut);
+        return game;
+    }
+
+    /** How to open saves that the game, as it runs now, does not show; "" when there are none ({@link AgvnRenpySaves}). */
+    static String lightOnly(Activity activity, Shortcut shortcut, AgvnSavePutBack game) {
+        return game.lightOnly ? "\n\n" + activity.getString(R.string.agvn_nc_luu_light_only, shortcut.name) : "";
     }
 
     /** Where the saves from before are: zipped in {@code backup}, or still in their place when it was not made. */

@@ -68,17 +68,19 @@ public final class AgvnSaveRestore {
     private static void restore(Activity activity, Shortcut shortcut, File zip, Runnable done) {
         AgvnSaveDialogs.run(activity, () -> {
             File kept = AgvnSaveDialogs.newZip(shortcut, "truoc-khi-khoi-phuc");
+            AgvnSavePutBack game = AgvnSaveDialogs.game(shortcut);
             int count;
             try {
-                count = AgvnSaveDialogs.game(shortcut).restore(zip, kept);
+                count = game.restore(zip, kept);
             } catch (IOException e) { // a broken zip, a full phone
                 Log.w("AGVN", "saves not restored", e);
                 return activity.getString(R.string.agvn_ui_library_restore_failed, e.getMessage())
                         + AgvnSaveDialogs.before(activity, kept);
             }
             if (count == 0) return activity.getString(R.string.agvn_nc_luu_restore_none);
-            String text = activity.getString(R.string.agvn_ui_library_restored, count);
-            return kept.isFile() ? text + activity.getString(R.string.agvn_nc_luu_restore_kept) : text;
+            return activity.getString(R.string.agvn_ui_library_restored, count)
+                    + (kept.isFile() ? activity.getString(R.string.agvn_nc_luu_restore_kept) : "")
+                    + AgvnSaveDialogs.lightOnly(activity, shortcut, game);
         }, done);
     }
 

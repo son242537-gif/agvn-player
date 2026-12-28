@@ -769,11 +769,12 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
     còn bản cũ ở container Proton 9. Save trong thư mục Windows của container cũ (Unity `LocalLow` và PlayerPrefs, Unreal
     `SaveGames`, Ren'Py `AppData`) không có ở container mới. Container đó cũng chưa có cache shader của game.
   - Cách sửa: khi thêm game, nếu thư viện có bản khác của cùng game thì bản mới vào đúng container của bản cũ. Save
-    ở đó dùng chung luôn, như cài bản mới trên PC. Save nằm trong thư mục game cũ (RPG Maker, Ren'Py, KiriKiri...)
-    được chép sang thư mục mới, nhưng chỉ khi chỗ đó ở bản mới chưa có save nào; save của bản mới không bao giờ bị
-    ghi đè. Thông báo sau khi thêm: "Đây là bản mới của …: game dùng chung save với bản cũ." Save được chép bằng
-    `AgvnSaveCopy`: so đủ dung lượng từng file, giữ ngày giờ của nó (nhiều game mở "Chơi tiếp" theo file mới nhất), và
-    chép không đủ thì không để lại file nào ở bản mới, app báo để người chơi chuyển lại bằng "Xuất save".
+    ở đó dùng chung luôn, như cài bản mới trên PC. Save nằm trong thư mục game cũ (RPG Maker, Ren'Py, KiriKiri...) và
+    save Ren'Py 6/7 Chạy nhẹ trong thư mục của app được chép sang chỗ của bản mới, nhưng chỉ khi chỗ đó ở bản mới
+    chưa có save nào; save của bản mới không bao giờ bị ghi đè. Thông báo sau khi thêm: "Đây là bản mới của …: game
+    dùng chung save với bản cũ." Save được chép bằng `AgvnSaveCopy`: so đủ dung lượng từng file, giữ ngày giờ của nó
+    (nhiều game mở "Chơi tiếp" theo file mới nhất), và chép không đủ thì không để lại file nào ở bản mới, app báo để
+    người chơi chuyển lại bằng "Xuất save".
   - Cùng game: trùng tên file exe, và với Unity thì trùng hãng và tên game trong `app.info` (Unity lưu save theo hai tên
     này). Game khác thì so tên game đã bỏ số phiên bản (`v0.7.5`, `1.044`). Số của phần tiếp theo ("Game 2") được giữ
     lại, nên không bị nhầm với phần trước.
@@ -5829,9 +5830,9 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   không có tác dụng. Chưa chạy trên game thật.
 - **F. Vạch kéo:** vùng chạm 80×18 dp → 56×14 dp (`AgvnBarAutoHide`). Chạm vào vạch vẫn mở thanh như cũ; em không đổi
   sang "chỉ vuốt" vì người chơi đã quen chạm.
-- **Còn hở sau bản này:** "Nhập save" / "Xuất save" ở thư viện (`AgvnSaveLocations`) vẫn chỉ biết `game/saves` của
-  game Ren'Py, tức save của bản Windows. Save của Ren'Py 7 "Chạy nhẹ" (và của lần thử Ren'Py 8, vốn đã vậy từ trước)
-  chưa xuất/nhập được qua hai nút đó.
+- **Còn hở sau bản này, đã sửa 29/12/2026 (`AgvnRenpySaves`):** "Nhập save" / "Xuất save" ở thư viện và việc thêm bản
+  mới của game chỉ biết `game/saves` của game Ren'Py, tức save của bản Windows. Nay có cả save của Ren'Py 7 "Chạy nhẹ"
+  và của lần thử Ren'Py 8.
 - **Test:** `AgvnRunModeTest` (hai bài mới), `AgvnRenpyPy2Test` (hai bài mới), `test_renpy7_start.py` (Formatter).
 - **Thử máy:** (1) game Ren'Py 7 ghi `runner: wine`: "Tự sửa lỗi" không còn dòng "Thử Chạy nhẹ"; game không ghi thì
   còn. (2) Thẻ đang Chạy nhẹ: "Cách chạy" có hai lựa chọn, chọn Windows thấy lời nhắc về file lưu, game mở bằng Wine.
