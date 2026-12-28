@@ -35,7 +35,10 @@ const broken = start('MZ', 'khongCo.x = 1;');
 const mv = start('MV', 'khongCo.x = 1;');
 const fine = start('MZ', 'var a = 1;');
 const nwjs = start('MZ', "var base = require('path').dirname(process.mainModule.filename);"); // stopped before 0.1.26
+// code compiled by NW.js for itself: the error names the file and the way on (the Windows version)
+const nwBin = start('MZ', "require('nw.gui').Window.get().evalNWBin(null, 'js/plugins/Thu.bin');");
 setTimeout(() => {
+  assert.ok(/Hãy thử "Chạy bằng Windows"\. \(evalNWBin: js\/plugins\/Thu\.bin\)$/.test(nwBin.__agvnFatal), nwBin.__agvnFatal);
   assert.strictEqual(broken.__agvnFatal, 'ReferenceError: khongCo is not defined (Thu.js:1)');
   assert.strictEqual(mv.__agvnFatal, undefined, 'MV goes on after it: no stop to tell');
   assert.strictEqual(fine.__agvnFatal, undefined);

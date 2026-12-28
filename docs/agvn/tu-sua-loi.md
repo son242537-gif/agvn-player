@@ -4104,9 +4104,10 @@ Node: path/posix".
   - Từ bản sửa "màn lỗi chỉ khi có lỗi script" (cũng 0.1.94), lỗi trong Promise không phát sự kiện `error`, nên nếu không
     sửa thêm, game này sẽ đen màn im lặng.
 - **Sửa (`html-compat.js` mục 18; chuỗi `agvn_ui_agvn1_html_nw_bin`, 6 ngôn ngữ):**
-  - `nw.Window.get().evalNWBin` (và `evalNWBinModule`) ném lỗi có tên tệp: "Game dùng mã đã biên dịch riêng cho NW.js
-    (evalNWBin: js/plugins/ChimakiSpine.bin), không chạy được trên điện thoại". Đó là lỗi màn hình hiện sau 15 giây và lỗi
-    giữ cho "Tự sửa lỗi".
+  - `nw.Window.get().evalNWBin` (và `evalNWBinModule`) ném lỗi có tên tệp. Đó là lỗi màn hình hiện sau 15 giây và lỗi
+    giữ cho "Tự sửa lỗi". Sau bản 0.1.148 câu đó chỉ lối đi tiếp: "Game có phần chỉ chạy được trên Windows, Chạy nhẹ
+    không mở được. Hãy thử "Chạy bằng Windows". (evalNWBin: js/plugins/ChimakiSpine.bin)". App không tự chuyển sang
+    Windows, và chưa ai chạy game này bằng Windows trên điện thoại.
   - Promise bị từ chối mà không ai bắt lúc game nạp (`unhandledrejection`) cũng được tính là lỗi nạp cho màn đó, cho mọi
     game có trình nạp kiểu này.
   - `require('path/posix')` là `path` (đã sửa trước trong 0.1.94).
@@ -4117,8 +4118,9 @@ Node: path/posix".
   Sơn yêu cầu.
 - **Test:** chạy thử bằng Node đúng trình nạp của `main.js` (Promise, `evalNWBin`, `require('path/posix')`): màn lỗi ghi
   đúng tên tệp `.bin`, không còn "path/posix", lỗi được giữ cho "Tự sửa lỗi".
-- **Thử máy:** Lovey-Dovey Lockdown bằng "Chạy nhẹ": sau khoảng 15 giây màn hình ghi "Game dùng mã đã biên dịch riêng cho
-  NW.js (evalNWBin: js/plugins/ChimakiSpine.bin)…". Hồi quy: một game MV không dùng `evalNWBin` vẫn vào màn tiêu đề như cũ.
+- **Thử máy:** Lovey-Dovey Lockdown bằng "Chạy nhẹ": sau khoảng 15 giây màn hình ghi "Game có phần chỉ chạy được trên
+  Windows… (evalNWBin: js/plugins/ChimakiSpine.bin)". Rồi "Chạy bằng Windows": xem game có vào được không. Hồi quy: một
+  game MV không dùng `evalNWBin` vẫn vào màn tiêu đề như cũ.
 
 ## Game RPG Maker VX Ace văng lúc nạp script: biến `@@` trong `class << X` (bản 0.1.95)
 
@@ -5682,7 +5684,17 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   (`createInflate`…) và brotli: ném lỗi có tên hàm.
 - **Test:** `tools/agvn/tests/html_zlib_sim.js` so với zlib của Node: 6 mẫu × 4 mức nén × 3 chiến lược × 5 cách giải
   nén, dữ liệu hỏng bị từ chối đúng thông báo, và lời gọi như trong báo cáo qua `require`. Chưa chạy trên game thật.
-- **Chưa biết:** sau bước giải nén game còn cần gì nữa. Nếu dừng ở dòng khác, cần nhật ký ("Gửi nhật ký" ngay lúc lỗi).
+- **"incorrect header check" sau đó (3 khách báo; sửa sau bản 0.1.148):** không phải khách tải hỏng. Game đọc tệp nén
+  bằng `fs.readFileSync(tệp)` không ghi bảng mã, là Buffer trên PC, còn `html-compat.js` trả chữ UTF-8: byte nào không
+  thành chữ thì mất.
+  - Tệp không phải chữ UTF-8 giờ trả đúng Buffer (`readFileSync`, `readFile`, `fs.promises`, cả tệp nhị phân game tự ghi).
+    Tệp chữ vẫn trả chữ như trước, vì có plugin gọi thẳng `.split`, `.length` trên đó.
+  - Đọc byte còn sai ở một chỗ khác: tệp mở đầu bằng dấu BOM (`FF FE`, `FE FF`, `EF BB BF`) thì trình duyệt luôn đọc thành
+    chữ Unicode, dù app xin từng byte (đã đo bằng Chrome). App xin lại tệp đó từ byte thứ hai (`Range`, WebView tự cắt).
+    Trước đó `fs.copyFileSync` một tệp JSON có BOM ra tệp hỏng.
+  - Game của ba khách sau bước này dừng ở `evalNWBin` (mã biên dịch của NW.js, xem mục "evalNWBin" bên trên): câu báo mời
+    "Chạy bằng Windows".
+  - Test: `tools/agvn/tests/html_fs_bytes_sim.js`.
 
 ## Không vào được game nào, Wine không ghi một dòng (OPPO CPH2699; bản 0.1.138 chỉ thêm phần đo)
 

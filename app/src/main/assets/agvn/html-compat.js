@@ -52,8 +52,9 @@
  *     log, as the app does not see why a script of the game gave up on it (the same game, a JSON in a data/ folder).
  * 17. A plugin's preload of a whole picture folder that only works on NW.js (SRD_PreloaderCore) is skipped when it
  *     fails, instead of stopping the game at its boot: the pictures then load as the game shows them.
- * 18. nw.Window.get().evalNWBin (NW.js-compiled code, which only NW.js's own V8 runs) fails with the file named, and
- *     that, or any promise the boot waited on that failed, is the error 15 shows: not a module the game never used.
+ * 18. nw.Window.get().evalNWBin (NW.js-compiled code, which only NW.js's own V8 runs) fails with the file named and
+ *     "Chạy bằng Windows" as the way on, and that, or any promise the boot waited on that failed, is the error 15 shows:
+ *     not a module the game never used.
  * 19. RPG Maker MV 1.6 keeps the slot's last save through a save that fails (a plugin's error as it saves), as on a PC:
  *     its backup is the save's file, held while the game saves and written back, not a copy in the browser's storage,
  *     which the engine put back where the file saves no longer read (the old save was gone), and which a large save
@@ -61,7 +62,8 @@
  * 20. fs tells what it could not do, and keeps bytes: a write the browser's storage refuses (full, about 5 MB) throws
  *     ENOSPC instead of saying nothing; a Buffer or typed array is written and read back byte for byte, and
  *     readFileSync takes 'base64', 'hex', 'latin1'/'binary', and 'buffer' or {encoding: null} for a Buffer (with no
- *     encoding it still gives the UTF-8 text, where Node gives a Buffer: plugins here do JSON.parse and .split on it);
+ *     encoding it still gives the UTF-8 text, where Node gives a Buffer: plugins here do JSON.parse and .split on it;
+ *     a file that is no UTF-8 text is a Buffer here too: as a text it had lost bytes, and nothing could unpack it);
  *     a missing .png is ENOENT, not the app's empty picture; a file with "#" or "?" in its name is found; fs.readFile
  *     and the like call back once (also when the callback throws) and keep a last argument that is no function;
  *     fs.promises and require('fs/promises') are there.
@@ -86,14 +88,15 @@
         return '/' + out.join('/');
     }
 
-    // binary: the file's bytes, one per character (its low byte), instead of its UTF-8 text
-    function httpGet(p, method, binary) {
+    // binary: the file's bytes, one per character (its low byte), instead of its UTF-8 text; from: without its first ones
+    function httpGet(p, method, binary, from) {
         try {
             var xhr = new XMLHttpRequest();
             xhr.__agvnQuiet = true; // fs's own look, which may well find nothing (16)
             // 20: each part encoded on its own: encodeURI left "#" and "?", and "img/a#1.png" asked for "img/a"
             xhr.open(method || 'GET', norm(p).split('/').map(encodeURIComponent).join('/'), false);
             xhr.overrideMimeType('text/plain; charset=' + (binary ? 'x-user-defined' : 'utf-8'));
+            if (from) xhr.setRequestHeader('Range', 'bytes=' + from + '-'); // WebView skips them itself, still with 200
             xhr.send();
             return xhr.status === 200 ? xhr : null;
         } catch (e) {
@@ -200,6 +203,17 @@
         return d instanceof ArrayBuffer ? window.Buffer.from(d) : window.Buffer.from(d.buffer, d.byteOffset, d.byteLength);
     }
 
+    // The file's bytes as httpGet gives them, or null when there is no file. The browser reads a file that starts with a
+    // byte-order mark (FF FE, FE FF, EF BB BF) as Unicode whatever charset it is told (seen in Chrome, 29/12/2026), so
+    // some characters stand for no byte: the file is asked for again without its first byte, which the second one tells
+    var NO_BYTE = /[^\u0000-\u007f\uf780-\uf7ff]/;
+
+    function httpBytes(p) {
+        var xhr = httpGet(p, 'GET', true), text = xhr ? xhr.responseText : null;
+        if (!text || !NO_BYTE.test(text) || !(xhr = httpGet(p, 'GET', true, 1)) || NO_BYTE.test(xhr.responseText)) return text;
+        return { 0xfe: '\uf7ff', 0xff: '\uf7fe', 0xbb: '\uf7ef' }[xhr.responseText.charCodeAt(0) & 0xff] + xhr.responseText;
+    }
+
     // the encoding fs was asked for ('utf8', or {encoding: 'hex'}): undefined for none, 'buffer' for {encoding: null}
     function encodingOf(opts) {
         var e = typeof opts === 'string' ? opts : opts && typeof opts === 'object' ? opts.encoding : undefined;
@@ -248,7 +262,9 @@
                 || Object.keys(storedIn(p)).length > 0;
         },
         // 20: with no encoding, the UTF-8 text as before, not Node's Buffer: plugins written for NW.js that do
-        // JSON.parse(fs.readFileSync(p)) run on both, and here so do those that go on with .split or .length
+        // JSON.parse(fs.readFileSync(p)) run on both, and here so do those that go on with .split or .length. A file that
+        // is no UTF-8 is its Buffer, as on a PC: a game's packed data had U+FFFD for the bytes that make no letter, and
+        // require('zlib').inflateSync said "incorrect header check", as if the player had a damaged copy (12/2026)
         readFileSync: function (p, opts) {
             var enc = encodingOf(opts), bytes = otherThanText(enc), s = stored(p), data;
             if (s !== null && s.indexOf(B64) !== 0) {
@@ -259,12 +275,18 @@
             } else {
                 // a missing picture: the app answers a GET with its empty one, and a HEAD with 404 (15)
                 if (/\.png$/i.test(String(p)) && !httpGet(p, 'HEAD')) throw noEntry(p);
-                var xhr = httpGet(p, 'GET', bytes);
-                if (!xhr) throw noEntry(p);
-                if (!bytes) return xhr.responseText;
-                var text = xhr.responseText;
+                var xhr = bytes ? null : httpGet(p), text = bytes ? httpBytes(p) : xhr && xhr.responseText;
+                if (text === null) throw noEntry(p);
+                if (!bytes) { // U+FFFD: a byte that makes no letter, or one the file itself holds
+                    var raw = enc === undefined && window.Buffer && text.indexOf('\ufffd') >= 0 ? httpBytes(p) : null;
+                    if (raw === null || NO_BYTE.test(raw)) return text;
+                    text = raw;
+                }
                 data = new window.Buffer(text.length);
                 for (var i = 0; i < text.length; i++) data[i] = text.charCodeAt(i) & 0xff;
+            }
+            if (enc === undefined) {
+                try { return new TextDecoder('utf-8', { fatal: true }).decode(data); } catch (e) { return data; }
             }
             return enc === 'buffer' ? data : data.toString(bytes ? enc : 'utf8');
         },
@@ -334,6 +356,7 @@
                 return fs.writeFileSync(p, B.concat([now, isBytes(data) ? buffer(data) : B.from(String(data))]));
             }
             try { now = fs.readFileSync(p); } catch (e) { /* a new file */ }
+            if (isBytes(now)) return fs.writeFileSync(p, B.concat([now, B.from(String(data))]));
             fs.writeFileSync(p, now + String(data));
         },
         rmSync: function (p) { fs.unlinkSync(p); },
@@ -373,11 +396,12 @@
     // 18: code compiled by NW.js's nwjc for its own V8 (a .bin a game runs with nw.Window.get().evalNWBin), which no
     // other engine can run: Lovey-Dovey Lockdown's main.js waited on it (its Spine system, js/plugins/ChimakiSpine.bin)
     // before SceneManager.run, so the game stayed black and the screen named only a module it never used (14/11/2026).
-    // The call fails with the file named, and that is the error the screen shows (15)
+    // The call fails with the file named, and that is the error the screen shows (15). The game's Windows version brings
+    // NW.js itself: the text says to try it, the app does not switch by itself
     function nwBin(file) {
         var name = 'evalNWBin: ' + String(file || '').replace(/\\/g, '/').replace(/^\/+/, '');
-        var text = said('nwBin', 'Game dùng mã đã biên dịch riêng cho NW.js (%1$s), không chạy được trên điện thoại')
-            .replace('%1$s', function () { return name; });
+        var text = said('nwBin', 'Game có phần chỉ chạy được trên Windows, Chạy nhẹ không mở được. Hãy thử "Chạy bằng'
+            + ' Windows". (%1$s)').replace('%1$s', function () { return name; });
         if (!loadError) loadError = text;
         console.error('[AGVN] ' + text);
         throw new Error(text);
