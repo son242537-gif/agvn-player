@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import java.io.File;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -19,6 +20,10 @@ public final class AgvnGameTitle {
     static final Set<String> NOISE = new HashSet<>(Arrays.asList("gamehub", "agvn", "joiplay", "cheat", "pc", "viethoa"));
     /** Acronyms that stay upper case. */
     static final Set<String> ACRONYMS = new HashSet<>(Arrays.asList("rpg", "vn", "ntr", "hd", "dlc", "ai", "ui"));
+
+    /** Folders inside a game's own whose names say nothing of it ("My Game/bin/Game.exe"). */
+    private static final Set<String> PARTS = new HashSet<>(Arrays.asList("bin", "bin32", "bin64", "win32", "win64", "x86",
+            "x64", "system", "release", "retail"));
 
     private static final Pattern SEPARATORS = Pattern.compile("[-_\\s\\[\\]]+");
     private static final Pattern CAMEL = Pattern.compile("(?<=\\p{Ll})(?=\\p{Lu})|(?<=\\p{Lu})(?=\\p{Lu}\\p{Ll})");
@@ -47,6 +52,24 @@ public final class AgvnGameTitle {
         if (words.isEmpty()) return folderName.trim();
         String title = String.join(" ", words);
         return light ? title + " (siêu nhẹ)" : title;
+    }
+
+    /** The name the game in {@code dir} is titled from: the folder's, or the one's above for "My Game/bin". */
+    static String folderName(File dir) {
+        File above = dir.getParentFile();
+        boolean part = PARTS.contains(dir.getName().toLowerCase(Locale.ROOT)) && above != null && !AgvnNoMedia.shared(above);
+        return part ? folderName(above) : dir.getName();
+    }
+
+    /**
+     * The name of the game {@code exe} starts in {@code dir}, titled {@code name}, when it is not the folder's own game:
+     * "Collection - game2", but the exe's alone in a folder like Download, which is no game's.
+     */
+    static String ofExe(File dir, String name, String exe) {
+        if (!AgvnNoMedia.shared(dir)) return AgvnProfile.variantName(name, exe);
+        String file = exe.substring(exe.lastIndexOf('/') + 1);
+        int dot = file.lastIndexOf('.');
+        return pretty(dot > 0 ? file.substring(0, dot) : file);
     }
 
     private static String caseWord(String w) {

@@ -182,8 +182,8 @@ public class AgvnGameScannerTest {
     @Test
     public void anotherFoldersGameOfTheSameNameIsNotTheSameEntry() throws Exception {
         File first = tmp.newFolder("A", "Windows"), second = tmp.newFolder("B", "Windows");
-        assertTrue("its own entry: replaced on re-import", AgvnGameImporter.sameFolder(first.getAbsolutePath(), first));
-        assertTrue("an entry from before entries knew their folder", AgvnGameImporter.sameFolder("", first));
-        org.junit.Assert.assertFalse("two downloads unpacked to \"Windows\"", AgvnGameImporter.sameFolder(first.getAbsolutePath(), second));
+        File exe = new File(first, "Game.exe");
+        assertTrue("its own entry: replaced on re-import", AgvnGameImporter.sameFolder(first.getAbsolutePath(), exe, first));
+        org.junit.Assert.assertFalse("two downloads unpacked to \"Windows\"", AgvnGameImporter.sameFolder(first.getAbsolutePath(), exe, second));
     }
 }

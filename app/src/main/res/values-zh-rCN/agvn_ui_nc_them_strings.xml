@@ -16,4 +16,5 @@
     <string name="agvn_nc_passwords_summary">遇到有密码的压缩包时，应用会自动尝试。只保存在本机。点击可删除。</string>
     <string name="agvn_nc_passwords_forget">删除已记住的密码？</string>
     <string name="agvn_nc_passwords_forget_message">下次遇到有密码的压缩包时，需要重新输入。</string>
+    <string name="agvn_nc_fix_update_entry">用应用选好的配置更新这个游戏</string>
 </resources>

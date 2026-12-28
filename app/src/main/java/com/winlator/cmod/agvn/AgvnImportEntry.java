@@ -80,8 +80,35 @@ public final class AgvnImportEntry {
     public static AgvnImportEntry forFile(Context ctx, File file) {
         AgvnLibraryIndex library = new AgvnLibraryIndex(new ContainerManager(ctx).loadShortcuts());
         boolean exe = file.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".exe");
-        File dir = exe ? file.getParentFile() : AgvnLightGame.folderOf(file);
-        return build(ctx, dir, library, AgvnProfileCatalog.get(ctx), exe ? file.getName() : null).get(0);
+        File dir = exe ? folderOf(file) : AgvnLightGame.folderOf(file);
+        String picked = exe ? AgvnProfileSettings.relative(dir, file) : null;
+        return build(ctx, dir, library, AgvnProfileCatalog.get(ctx), picked).get(0);
+    }
+
+    /**
+     * The folder of the game {@code exe} belongs to, the one "Thêm game" lists it by: the exe's own, but for an Unreal
+     * game's exe in Game/Binaries/Win64 the folder above Game. By the exe's folder that was a game called "Win64", of no
+     * known engine.
+     */
+    static File folderOf(File exe) {
+        File dir = exe.getAbsoluteFile().getParentFile(), binaries = dir != null ? dir.getParentFile() : null;
+        File project = binaries != null ? binaries.getParentFile() : null;
+        if (project == null || !dir.getName().equalsIgnoreCase("Win64") || !binaries.getName().equalsIgnoreCase("Binaries")
+                || GameExeResolver.findShipping(project) == null) return dir;
+        File root = project.getParentFile();
+        boolean packaged = root != null && !AgvnNoMedia.shared(root) && (new File(root, "Engine").isDirectory()
+                || new File(root, project.getName() + ".exe").isFile());
+        return packaged ? root : project;
+    }
+
+    /**
+     * {@code picked}, an exe picked by hand in {@code dir}, as {@link #variant} has it: null when it starts the folder's
+     * own game ({@code exe}; an Unreal folder always starts Shipping: its root exe is a bootstrap), else the exe. A folder
+     * like Download has no game of its own: its only exe was added as a game called "Download".
+     */
+    static String variantOf(File dir, String picked, String exe, GameExeResolver.Engine engine, boolean hasProfile, int games) {
+        boolean folderGame = games <= 1 && (picked.equalsIgnoreCase(exe) || engine == GameExeResolver.Engine.UNREAL);
+        return folderGame && (hasProfile || !AgvnNoMedia.shared(dir)) ? null : picked;
     }
 
     /** The folder's game, one row per game when it holds several, or only the row of {@code picked} (an exe name). */
@@ -108,7 +135,7 @@ public final class AgvnImportEntry {
                 if (p.exe != null && !p.exe.trim().isEmpty()) exe = p.exe.trim();
             }
         }
-        if (title == null) title = AgvnGameTitle.pretty(dir.getName());
+        if (title == null) title = AgvnGameTitle.pretty(AgvnGameTitle.folderName(dir));
         if (exe == null) exe = GameExeResolver.resolveExe(dir, engine);
         String detail = engineLabel(ctx, engine, dir) + " · " + place(ctx, dir);
         List<String> games = hasProfile ? Collections.<String>emptyList() : GameExeResolver.gameExes(dir, engine);
@@ -117,9 +144,8 @@ public final class AgvnImportEntry {
         // UnityCrashHandler64.exe, picked by hand, closed at once at each start)
         if (picked != null && GameExeResolver.neverAGame(picked) && exe != null && games.size() <= 1) picked = exe;
         if (picked != null) {
-            // the folder's game when it starts this exe (an Unreal folder always starts Shipping: its root exe is a bootstrap)
-            boolean folderGame = games.size() <= 1 && (picked.equalsIgnoreCase(exe) || engine == GameExeResolver.Engine.UNREAL);
-            rows.add(row(dir, title, detail, hasProfile, picked, engine, folderGame ? null : picked, library));
+            String variant = variantOf(dir, picked, exe, engine, hasProfile, games.size());
+            rows.add(row(dir, title, detail, hasProfile, picked, engine, variant, library));
         } else if (games.size() > 1) {
             for (String game : games) rows.add(row(dir, title, detail, false, game, engine, game, library));
         } else {
@@ -130,7 +156,7 @@ public final class AgvnImportEntry {
 
     private static AgvnImportEntry row(File dir, String title, String detail, boolean hasProfile, String exe,
                                        GameExeResolver.Engine engine, String variant, AgvnLibraryIndex library) {
-        String shown = variant != null ? AgvnProfile.variantName(title, variant) : title;
+        String shown = variant != null ? AgvnGameTitle.ofExe(dir, title, variant) : title;
         return new AgvnImportEntry(dir, shown, detail, hasProfile, exe != null ? new File(dir, exe) : null, engine,
                 library.find(dir, variant), variant);
     }

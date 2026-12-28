@@ -40,10 +40,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.winlator.cmod.agvn.AgvnDriveZ;
 import com.winlator.cmod.agvn.AgvnFilePaste;
+import com.winlator.cmod.agvn.AgvnImportDialog;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.core.ExeIconExtractor;
-import com.winlator.cmod.core.FileUtils;
 import com.winlator.cmod.core.StringUtils;
 import com.winlator.cmod.core.WineUtils;
 import com.winlator.cmod.ui.FileManagerLandscapeNavHost;
@@ -250,7 +250,7 @@ public class FileManagerFragment extends Fragment {
         return drawable;
     }
 
-    private String normalizeFilePath(String path) {
+    private static String normalizeFilePath(String path) {
         if (path == null) return "";
         try {
             return new File(path).getCanonicalPath();
@@ -622,7 +622,7 @@ public class FileManagerFragment extends Fragment {
         }
     }
 
-    private File getRemovableStorageRoot(File file) {
+    private static File getRemovableStorageRoot(File file) {
         if (file == null) return null;
         String path = normalizeFilePath(file.getAbsolutePath());
         if (!path.startsWith("/storage/")) return null;
@@ -636,7 +636,7 @@ public class FileManagerFragment extends Fragment {
         return root.exists() && root.isDirectory() ? root : null;
     }
 
-    private void setDriveMapping(Container container, String letter, String path) {
+    private static void setDriveMapping(Container container, String letter, String path) {
         StringBuilder rebuilt = new StringBuilder();
         for (String[] drive : container.drivesIterator()) {
             if (drive == null || drive.length < 2 || drive[0] == null || drive[1] == null) continue;
@@ -649,7 +649,8 @@ public class FileManagerFragment extends Fragment {
         container.saveData();
     }
 
-    private boolean ensureExternalStorageMapped(Container container, File file) {
+    /** A drive letter for the memory card or USB drive {@code file} is on; also for a game added from there (AGVN). */
+    public static boolean ensureExternalStorageMapped(Container container, File file) {
         File volumeRoot = getRemovableStorageRoot(file);
         if (volumeRoot == null) return true;
 
@@ -822,59 +823,6 @@ public class FileManagerFragment extends Fragment {
             startActivity(intent);
         } catch (Exception e) {
             Toast.makeText(getContext(), getString(R.string.agvn_ui_app_fm_run_error, e.getMessage()), Toast.LENGTH_LONG).show();
-            e.printStackTrace();
-        }
-    }
-
-    private void createShortcutDirectly(File file, Container container) {
-        try {
-            if (!ensureExternalStorageMapped(container, file)) {
-                Toast.makeText(getContext(), R.string.agvn_ui_app_fm_no_free_drive_letter, Toast.LENGTH_LONG).show();
-                return;
-            }
-
-            String displayName = getSmartDisplayName(file);
-            String unixPath = file.getAbsolutePath();
-            String winePrefix = getContainerWineHome(container) + "/.wine";
-            File shortcutsDir = container.getDesktopDir();
-            if (!shortcutsDir.exists()) shortcutsDir.mkdirs();
-            File desktopFile = new File(shortcutsDir, displayName + ".desktop");
-
-            try (PrintWriter writer = new PrintWriter(new FileWriter(desktopFile))) {
-                writer.println("[Desktop Entry]");
-                writer.println("Name=" + displayName);
-                writer.println("Exec=env WINEPREFIX=\"" + winePrefix + "\" wine \"" + unixPath + "\"");
-                writer.println("Type=Application");
-                writer.println("Icon=" + displayName);
-                writer.println("container_id:" + container.id);
-                // AGVN: touch = mouse click at the touched spot by default (see docs/agvn/device-findings.md)
-                writer.println();
-                writer.println("[Extra Data]");
-                writer.println("simTouchScreen=1");
-            }
-            Toast.makeText(getContext(), R.string.agvn_ui_app_fm_game_added, Toast.LENGTH_SHORT).show();
-
-            File iconDir64 = container.getIconsDir(64);
-            if (!iconDir64.exists()) iconDir64.mkdirs();
-            File iconDest = new File(iconDir64, displayName + ".png");
-            boolean iconExtracted = ExeIconExtractor.extractIcon(file, iconDest);
-
-            File iconsDir = new File(SettingsFragment.DEFAULT_WINLATOR_PATH, "icons");
-            if (!iconsDir.exists()) iconsDir.mkdirs();
-            if (iconExtracted) {
-                File userIcon = new File(iconsDir, displayName + ".png");
-                if (!userIcon.exists()) {
-                    try {
-                        FileUtils.copy(iconDest, userIcon);
-                    } catch (Exception ignored) {}
-                }
-            }
-
-            File coversDir = new File(SettingsFragment.DEFAULT_WINLATOR_PATH, "covers");
-            if (!coversDir.exists()) coversDir.mkdirs();
-            File autoCover = new File(coversDir, displayName + ".png");
-            if (autoCover.exists()) autoCover.delete();
-        } catch (Exception e) {
             e.printStackTrace();
         }
     }
@@ -1105,7 +1053,8 @@ public class FileManagerFragment extends Fragment {
                 return true;
             });
             popup.getMenu().add(R.string.agvn_ui_app_fm_add_this_game).setOnMenuItemClickListener(item -> {
-                performContainerAction(file, container -> createShortcutDirectly(file, container));
+                // AGVN: the preview and settings of "Thêm game"; a bare entry was written here, over one of the same name
+                AgvnImportDialog.previewFile((MainActivity) requireActivity(), file, null);
                 return true;
             });
         }
@@ -1132,53 +1081,6 @@ public class FileManagerFragment extends Fragment {
             return true;
         });
         popup.show();
-    }
-
-    private String getSmartDisplayName(File file) {
-        String filename = cleanGameName(file.getName());
-        String lowerName = filename.toLowerCase(Locale.ENGLISH);
-        List<String> genericNames = Arrays.asList(
-                "game", "launcher", "setup", "installer", "start", "run",
-                "speed", "update", "patch", "loader", "client", "app", "main", "boot", "play",
-                "application", "shipping", "x64", "x86", "win64", "win32", "binaries"
-        );
-        boolean isModOrGeneric = false;
-        if (lowerName.contains("mod") || lowerName.contains("fix") || lowerName.contains("crack") || lowerName.contains("patch")) {
-            isModOrGeneric = true;
-        }
-        if (!isModOrGeneric && filename.length() < 4) isModOrGeneric = true;
-        if (!isModOrGeneric) {
-            for (String gen : genericNames) {
-                if (lowerName.equals(gen) || lowerName.startsWith(gen + " ")) {
-                    isModOrGeneric = true;
-                    break;
-                }
-            }
-        }
-        if (isModOrGeneric) {
-            File parent = file.getParentFile();
-            if (parent != null) {
-                String parentName = cleanGameName(parent.getName());
-                List<String> genericFolders = Arrays.asList("bin", "bin32", "bin64", "system", "release", "retail", "win64");
-                if (genericFolders.contains(parentName.toLowerCase(Locale.ENGLISH))) {
-                    File grandParent = parent.getParentFile();
-                    if (grandParent != null) return cleanGameName(grandParent.getName());
-                }
-                return parentName;
-            }
-        }
-        return filename;
-    }
-
-    private String cleanGameName(String filename) {
-        String name = filename;
-        int pos = name.lastIndexOf('.');
-        if (pos > 0) name = name.substring(0, pos);
-        name = name.replace("_", " ").replace(".", " ").replace("-", " ");
-        name = name.replaceAll("(?i)\\b(v\\d+|repack|setup|installer|portable|goty|edition)\\b", "");
-        name = name.replaceAll("[^a-zA-Z0-9 ]", "");
-        name = name.replaceAll("\\s+", " ").trim();
-        return name;
     }
 
     private File getFileIconCacheFile(File file) {

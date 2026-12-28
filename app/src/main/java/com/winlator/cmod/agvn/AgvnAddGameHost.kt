@@ -11,7 +11,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
@@ -19,7 +18,6 @@ import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
 import com.winlator.cmod.ui.theme.WinZTheme
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -57,7 +55,6 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
     var archiveStart by remember {
         mutableStateOf(if (startArchive) File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS) else null)
     }
-    val scope = rememberCoroutineScope()
 
     /** Unpacks into internal storage/AGVN, then the game inside goes to the usual settings preview. */
     fun unpack(archive: File) {
@@ -112,12 +109,7 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
                 if (archives) {
                     browsing = false
                     unpack(file)
-                } else scope.launch {
-                    val entry = withContext(Dispatchers.IO) { runCatching { AgvnImportEntry.forFile(activity, file) }.getOrNull() }
-                    if (entry != null && !activity.isFinishing) {
-                        AgvnImportDialog.preview(activity, entry.dir, entry.variant, DeviceTierManager.current(activity), entry.existing) { onClose() }
-                    }
-                }
+                } else AgvnImportDialog.previewFile(activity, file) { onClose() }
             }
         )
     } else {

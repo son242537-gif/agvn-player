@@ -127,11 +127,11 @@ public final class AgvnGameImporter {
             profile = AgvnProfile.parse(json);
         } else {
             profile = catalog.find(gameDir);
-            if (profile == null) profile = AgvnProfile.defaultFor(gameDir.getName());
+            if (profile == null) profile = AgvnProfile.defaultFor(AgvnGameTitle.folderName(gameDir));
         }
         if (variant != null) {
             profile.exe = variant;
-            profile.name = AgvnProfile.variantName(profile.name, variant);
+            profile.name = AgvnGameTitle.ofExe(gameDir, profile.name, variant);
         }
         String exe = AgvnProfileValidator.validate(profile, gameDir);
         return new Candidate(gameDir, profile, exe, GameExeResolver.detectEngine(gameDir), variant);
@@ -192,15 +192,24 @@ public final class AgvnGameImporter {
         String candidate = name;
         for (int n = 2; n < 100; n++) {
             File file = new File(desktopDir, candidate + ".desktop");
-            if (!file.isFile() || sameFolder(new Shortcut(container, file).getExtra(EXTRA_GAME_DIR), gameDir)) return candidate;
+            if (!file.isFile() || sameFolder(new Shortcut(container, file), gameDir)) return candidate;
             candidate = name + " (" + n + ")";
         }
         return candidate;
     }
 
-    /** True for the entry of {@code gameDir} itself, or one made before entries knew their folder. */
-    static boolean sameFolder(String entryDir, File gameDir) {
-        return entryDir == null || entryDir.isEmpty() || new File(entryDir).equals(gameDir.getAbsoluteFile());
+    private static boolean sameFolder(Shortcut entry, File gameDir) {
+        return sameFolder(entry.getExtra(EXTRA_GAME_DIR), AgvnGameVersions.exeOf(entry), gameDir);
+    }
+
+    /**
+     * True for the entry of {@code gameDir} itself. One without its folder (made by the file manager before it added
+     * games as "Thêm game" does, or by an installer) is this game's when its exe is in the folder: any such entry was
+     * taken for it, and another game of the same name was written over it.
+     */
+    static boolean sameFolder(String entryDir, File entryExe, File gameDir) {
+        if (entryDir == null || entryDir.isEmpty()) return AgvnProfileValidator.isInside(entryExe, gameDir);
+        return new File(entryDir).equals(gameDir.getAbsoluteFile());
     }
 
     /**

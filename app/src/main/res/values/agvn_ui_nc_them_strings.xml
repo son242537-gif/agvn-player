@@ -16,4 +16,5 @@
     <string name="agvn_nc_passwords_summary">App tự thử khi gặp tệp nén có mật khẩu. Chỉ lưu trong máy này. Chạm để xóa.</string>
     <string name="agvn_nc_passwords_forget">Xóa mật khẩu đã nhớ?</string>
     <string name="agvn_nc_passwords_forget_message">Lần sau gặp tệp nén có mật khẩu, bạn sẽ phải nhập lại.</string>
+    <string name="agvn_nc_fix_update_entry">Cập nhật game này theo cấu hình app chọn sẵn</string>
 </resources>
