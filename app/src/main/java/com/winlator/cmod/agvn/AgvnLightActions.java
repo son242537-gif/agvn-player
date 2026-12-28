@@ -87,8 +87,8 @@ final class AgvnLightActions {
     }
 
     /**
-     * True when {@code runner}'s game gets {@code binding}: mkxp-z and EasyRPG Player take no mouse, an HTML page the
-     * keys {@link #dom} knows.
+     * True when {@code runner}'s game gets {@code binding}: the mouse of an RPG Maker XP/VX/VX Ace game is the finger
+     * on its picture ({@link AgvnTouchMouse}), EasyRPG Player takes none, an HTML page the keys {@link #dom} knows.
      */
     static boolean sendable(String runner, String binding) {
         int action = of(binding);

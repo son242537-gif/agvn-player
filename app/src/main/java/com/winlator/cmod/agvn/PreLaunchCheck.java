@@ -28,17 +28,22 @@ public final class PreLaunchCheck {
     private PreLaunchCheck() {}
 
     public static void run(Activity activity, Shortcut shortcut, Runnable launch) {
-        // a game on EasyRPG Player that asks for an RTP the phone lacks is offered the download first (AgvnEasyRpgRtp)
-        Runnable checks = () -> AgvnEasyRpgRtp.prepare(activity, shortcut, () -> checks(activity, shortcut,
-                () -> AgvnGameMove.prepare(activity, shortcut, launch))); // last: a start given up leaves the game where it is
+        Runnable checks = () -> {
+            // what this very start runs it on; the game's file may hold no runner until then (AgvnLightRecheck)
+            String runner = AgvnLightRecheck.runner(shortcut);
+            Runnable start = () -> AgvnGameMove.prepare(activity, shortcut, launch); // last: a start given up leaves the game where it is
+            // a game on EasyRPG Player that asks for an RTP the phone lacks is offered the download first
+            AgvnEasyRpgRtp.prepare(activity, shortcut, runner, () -> checks(activity, shortcut, runner, start));
+        };
         AgvnWine10Fix.prepare(activity, shortcut, () -> AgvnWine11Fix.prepare(activity, shortcut, checks));
     }
 
-    private static void checks(Activity activity, Shortcut shortcut, Runnable launch) {
+    private static void checks(Activity activity, Shortcut shortcut, String runner, Runnable launch) {
         applyUeConfig(activity, shortcut);
         int pool = parseInt(shortcut.getExtra(AgvnGameImporter.EXTRA_TEXTURE_POOL, "0"));
-        long requiredMb = RamGuard.getRequiredRamMb(pool);
-        AgvnPowerSave.ask(activity, () -> AgvnGameFilesCheck.run(activity, shortcut, () -> check(activity, requiredMb, launch)));
+        long requiredMb = RamGuard.getRequiredRamMb(runner, pool);
+        AgvnPowerSave.ask(activity, () ->
+                AgvnGameFilesCheck.run(activity, shortcut, runner, () -> check(activity, requiredMb, launch)));
     }
 
     private static void check(Activity activity, long requiredMb, Runnable launch) {

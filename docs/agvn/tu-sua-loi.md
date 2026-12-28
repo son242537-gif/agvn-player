@@ -15,7 +15,7 @@ là một nút. Bấm nút là app đổi cấu hình của riêng game đó r�
 | Android đã tắt game | Hộp hỏi khi về thư viện (trong 24 giờ) | Máy hết RAM; HyperOS tắt game khi chuyển sang app khác. |
 | Game Windows vừa hiện khung | Thanh trên game | Khung game nhỏ hơn màn hình: app phóng cho vừa luôn. Khung game lớn hơn màn hình: app đề nghị đổi màn hình game. Xem "Vừa màn hình" bên dưới. |
 | Bất cứ lúc nào, người chơi thấy lỗi | Nút "Tự sửa lỗi" trong menu ⋮ của game ở thư viện, nút "🩺 Tự sửa" trên thanh trong game | Hình chập chờn, đốm đen, chữ lỗi, không có tiếng: những lỗi app không tự thấy được. Người chơi chọn lỗi, app thử lần lượt từng cách. Xem "Người chơi báo lỗi" bên dưới. |
-| Game Windows vẫn đen màn hình | Thanh trên game | Khoảng 20 giây sau khi mở (lâu hơn nếu game thường mở chậm), game vẫn chưa hiện hình, và có dấu hiệu màn hình chưa đủ lớn cho game (khổ game KiriKiri, game KiriKiri chưa đọc được khổ, khung game bị cắt, Wine từ chối độ phân giải game xin): app đề nghị màn hình lớn hơn. Game DirectX đen mà không có dấu hiệu đó: app đề nghị "Bật Đồng bộ khung hình". Xem "Màn hình đen" bên dưới. |
+| Game Windows vẫn đen màn hình | Thanh trên game | Khoảng 20 giây sau khi mở (lâu hơn nếu game thường mở chậm), game vẫn chưa hiện hình, và có dấu hiệu màn hình chưa đủ lớn cho game (khổ game KiriKiri, game KiriKiri chưa đọc được khổ, khung game bị cắt, Wine từ chối độ phân giải game xin): app đề nghị màn hình lớn hơn. Không có dấu hiệu đó: app mời "Chạy nhẹ" nếu game có, không thì game DirectX được đề nghị "Bật Đồng bộ khung hình". Xem "Màn hình đen" bên dưới. |
 
 Mỗi lỗi chỉ hỏi một lần. Cách sửa đã thử mà vẫn lỗi thì lần sau không hiện lại, cho đến khi game chạy tốt một
 lần. Lần chơi mà game đứng hình ít nhất 10 giây trước khi tắt, dù người chơi bấm ít nhất 5 lần, không tính là chạy tốt
@@ -220,7 +220,7 @@ nút vẫn được hỏi (`AgvnWrapperPasses.creatingShader`).
 | Game bị treo | Android ghi tiến trình không phản hồi (`ANR`) | Chạy bằng Windows, gửi nhật ký |
 
 Lỗi mà bộ chạy game đã tự giải thích kèm cách sửa thì không hỏi lại ở thư viện: lỗi của mkxp-z (kể cả hướng dẫn chép
-RTP), Ren'Py dừng trước màn hình đầu.
+RTP), Ren'Py hay Godot dừng trước màn hình đầu. Hộp báo lỗi đó có sẵn nút "Gửi nhật ký cho AGVN".
 
 ### Cả hai loại game
 
@@ -711,13 +711,19 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
   10: chỉ vẽ 2 khung rồi đen; bật đồng bộ khung hình, đổi Đồ họa, đổi DXVK 1.10.3 đều không giúp, và từ lần mở thứ hai
   thanh không hỏi gì nữa. Không đưa vào "Tự sửa lỗi" cho lỗi người chơi báo: vòng thử ở đó trả cấu hình về nếu không giúp,
   mà chuyển Wine thì không trả về được (`AgvnRepairTest`).
+- Game có "Chạy nhẹ" mà đang chạy bằng Windows (RPG Maker, game trang web, Godot, Ren'Py 6/7): khi không có màn hình nào
+  để đề nghị, thanh mời "Chạy nhẹ" trước hai cách trên (`AgvnFixes.light`, từ 29/12/2026), vì nó không qua Wine. Điều
+  kiện như trong "Tự sửa lỗi". Game Ren'Py được hỏi vẽ bằng ANGLE trước, vì cách đó giữ nguyên file lưu. Bấm là bắt đầu
+  một lần thử của "Tự sửa lỗi"; không đỡ thì app trả lại và thanh không hỏi cách đó nữa. App đọc thư mục game ở luồng
+  riêng, xong mới hiện thanh.
 - Khung game lớn theo màn hình (xem trên) thì không được đề nghị màn hình cỡ khung nữa.
 - Lúc app dừng game (người chơi rời app hoặc tắt màn hình, hay bấm nút tạm dừng ⏸ ở thanh bên), app không đọc hình,
   và khoảng đó không tính vào thời gian chờ và thời gian canh (`AgvnGamePause`). Trước đây, game đang đen lúc tải mà
   người chơi sang app khác thì quay lại có thể gặp ngay thanh "Màn hình game vẫn đen".
 
-Thanh "Màn hình game vẫn đen" có ba nút: "Đổi màn hình game thành <cỡ>" hoặc "Bật Đồng bộ khung hình" (rồi "Mở lại game
-ngay"), "Chờ thêm" (không hỏi lại trong lần chơi này), và "Để vậy, không hỏi lại" (`agvnBlackScreen`: 0 trong lối tắt).
+Thanh "Màn hình game vẫn đen" có ba nút: cách sửa, như "Đổi màn hình game thành <cỡ>", "Chạy nhẹ" hoặc "Bật Đồng bộ
+khung hình" (rồi "Mở lại game ngay"), "Chờ thêm" (không hỏi lại trong lần chơi này), và "Để vậy, không hỏi lại"
+(`agvnBlackScreen`: 0 trong lối tắt).
 Game đã chọn "Để vậy, không hỏi lại" vẫn được canh: `su-kien.txt` vẫn ghi "Màn hình đen sau … giây …", chỉ không hiện
 thanh. Hết thời gian canh mà khung vẫn đen và app không hỏi (game đã hiện hình trước đó, hoặc đã hiện hộp thông báo),
 `su-kien.txt` ghi "Màn hình đen tới giây …, khung game …: không hỏi, <lý do>". `tom-tat.txt` của phiên chơi ghi "Màn hình
@@ -2011,6 +2017,8 @@ hình đen mãi (FPS 0, luồng bận nhất 3% một nhân), 2/2 lần, cùng m
   3. Giả lập CPU ổn định hơn, chạy bằng Wine cũ (Proton 9, cho game đang chạy Proton 10), chạy không có mod, gửi
      nhật ký.
   - Hai cách mới cũng có trong "Game đứng hình, treo", sau giả lập CPU ổn định hơn và chạy không có mod.
+  - Từ 29/12/2026 game có "Chạy nhẹ" (RPG Maker, Ren'Py 6/7, game trang web) được mời cách đó trước tiên: nó không qua
+    giả lập CPU hay Wine.
   - Không bật cho mọi game: cả hai chậm hơn, nên chỉ đề nghị khi game đã khoá chết hoặc người chơi báo đứng hình.
 - **Chưa làm:** chuyển game Proton 9 sang Proton 10 từ "Tự sửa lỗi" (cách 3 của phiếu). Đường đó cần cài Proton 10 lần
   đầu (khoảng 1 phút, 900 MB) như thanh phim (`AgvnMovieWatch`). Proton 11 chưa có trong app.
@@ -2354,9 +2362,11 @@ WebView của Android, như đã làm với game NW.js (`AgvnNwjsGame`, Love My 
     4. tắt Esync;
     5. gửi nhật ký.
   - "Game đứng hình, treo" (người chơi báo) có `page-light` đầu tiên. "Màn hình đen" và "Game tắt ngay sau khi mở"
-    cũng có `page-light`.
-  - `page-light` chỉ hiện với game có trang tìm được (Electron, hoặc NW.js đã chọn chạy bằng Windows). Game khác không
-    thấy gì mới.
+    cũng có `page-light`; từ 29/12/2026 cả các lỗi game chậm (`slow*`, `report-slow`) và các lỗi đứng hình khác
+    (`deadlock`, `froze-loading`, `froze-waiting`, `swapchain-frozen`).
+  - `page-light` chỉ hiện với game có trang tìm được: Electron, hoặc NW.js, RPG Maker MV/MZ, Tyrano đã chọn chạy bằng
+    Windows (MV/MZ và Tyrano từ 29/12/2026, `AgvnElectronGame.pageOf`). Game khác không thấy gì mới. Game MV/MZ dùng
+    chung file lưu với bản Windows; các game kia có file lưu riêng, và nút nói rõ điều đó.
   - Chạy nhẹ mà game lỗi: như mọi game Chạy nhẹ, Tự sửa lỗi đề nghị "Chạy bằng Windows". Cách đã thử mà không giúp
     thì không đề nghị lại.
 - **Giới hạn:**
@@ -2897,8 +2907,8 @@ gốc của bản phát hành cũng y như vậy. Game không văng, chạm khô
     Wine và ghi chú của app thì không.
   - **"Game đứng hình ngay sau khi đổi chế độ hình" (`swapchain-frozen`):** khi game đứng hình (`froze`) và có dấu hiệu
     trên. Mục này đứng sau "Game bị khoá chết" (`deadlock`), vì một khoá app đã thấy là nguyên nhân rõ hơn.
-    - Thứ tự cách sửa: "Tắt Present Wait", rồi "Đồng bộ khung hình" (bật cả hai), rồi giả lập ổn định, DXVK khác,
-      driver khác, gửi nhật ký.
+    - Thứ tự cách sửa: "Tắt Present Wait", rồi "Đồng bộ khung hình" (bật cả hai), rồi "Chạy nhẹ" nếu game có (từ
+      29/12/2026), giả lập ổn định, DXVK khác, driver khác, gửi nhật ký.
   - **"Tắt Present Wait" (`present-wait-off`, `AgvnPresentSync.noWaitOfferable`):**
     - Chỉ bật `disablePresentWait` cho riêng game đó. Khác "Đồng bộ khung hình", nó không bắt mỗi lần trình chiếu phải
       chờ.
@@ -2931,8 +2941,12 @@ bản PC.
   màn hình chính), game không có cách chạy riêng (`agvnRunner` trống) nhận cách chạy mà lúc thêm game nay sẽ cho.
   - Ren'Py 8 đủ điều kiện (`useRenpy`) → Chạy nhẹ; RPG Maker XP/VX/VX Ace đủ điều kiện (`useRgss`) → mkxp-z. Lối tắt
     được lưu lại.
+  - RPG Maker 2000/2003 thêm trước bản 0.1.118 thì cố ý không chuyển: game đang chạy tốt không bị đổi gì. Khi nó chậm,
+    đen màn, treo, văng hay không mở được thì "Tự sửa lỗi" mời Chạy nhẹ (`easyrpg-light`).
   - Godot vốn đã tự quyết lúc mở (`AgvnGodotLight`), NW.js cũng vậy (`AgvnNwjsLight`).
   - Giữ nguyên: game người chơi đã chọn "Chạy bằng Windows" (`agvnRunner=wine`), và game có hồ sơ ghi `runner: wine`.
+    Bấm dòng Windows trong "Cách chạy" của game chưa có cách chạy riêng cũng là chọn (từ 29/12/2026). Trước đó app coi
+    như không đổi gì, không lưu, và lần mở sau vẫn chuyển game đi.
   - **Thay đổi so với bản 0.1.6:** game Ren'Py 8 thêm trước bản 0.1.6 (lúc chưa có Chạy nhẹ) cũng tự chuyển ở lần mở
     sau. Trước đây chúng giữ Windows cho tới khi người chơi bấm "Cập nhật". Muốn quay lại thì dùng "Chạy bằng Windows"
     trong menu của game.
@@ -3102,6 +3116,8 @@ Báo cáo ngày 04/11/2026 (bản 0.1.76, "Chạy nhẹ" RGSS). Game VX Ace nạ
     - Tra không bao giờ ném lỗi. Hàm không có bản giả trả 0 như trước. Lần đầu mỗi hàm được gọi, `tim-tep.txt` (có
       trong "Gửi nhật ký") thêm một dòng `Win32API giả: <dll>!<hàm>`, tối đa 40 dòng. Script ánh sáng khi đó không vẽ
       được bóng sáng, game vẫn chơi được.
+    - Từ 29/12/2026, hàm mà script khai là trả về chuỗi (kiểu `P`) thì trả chuỗi rỗng thay cho 0. Script âm thanh ghép
+      số 0 của `RGSSGetPathWithRTP` với tên tệp thì game dừng (`String can't be coerced`).
     - Bản giả nào lỗi (ví dụ bộ đệm game đưa quá ngắn) cũng trả 0, và ghi lỗi trên cùng dòng đó.
     - `Call` (tên khác của `call`) cũng đi qua bản giả. Trước đây nó gọi thẳng hàm gốc của mkxp-z, vốn không có hàm nào
       trên điện thoại.
@@ -3773,15 +3789,24 @@ mục "Ren'Py 7 chạy thử trên Ren'Py 8".
 
 - **`renpy-light`, "Thử Chạy nhẹ (Ren'Py 8) cho game Ren'Py 7":**
   - Có ở các lỗi game chậm (`slow*`, `report-slow`), màn đen (`report-black`), văng (`crash`) và tắt ngay khi mở
-    (`no-start`).
+    (`no-start`); từ 29/12/2026 cả ở `report-crash` và các lỗi đứng hình (`report-freeze`, `deadlock`, `froze-loading`,
+    `froze-waiting`, `swapchain-frozen`).
+  - Game RPG Maker có `rgss-light` (XP/VX/VX Ace) và `easyrpg-light` (2000/2003) ở cùng những lỗi đó từ 29/12/2026,
+    trước nhóm đổi DXVK và driver (`AgvnLightFixesTest`). Trước đây chỉ có khi game văng hoặc không mở được. Hồ sơ ghi
+    `"runner": "wine"` thì không nút nào loại này hiện (`AgvnFixes.TO_LIGHT`).
+  - Game đã hỏng ở Chạy nhẹ thì bản app đó không mời Chạy nhẹ lại. Dấu là `agvnLightFailed`, ghi mã phiên bản app
+    (`AgvnRunMode.markLightFailed`), đặt ở hai chỗ: bấm "Chạy bằng Windows" trong hộp báo lỗi của Chạy nhẹ, và cách
+    sửa `run-windows`. Bản app mới mời lại một lần. Đổi sang Windows trong menu của game lúc game không báo lỗi thì
+    không có dấu. "Cách chạy" vẫn đổi được. Không có dấu này, thanh "Game đang chạy chậm" đưa game về đúng lỗi cũ sau
+    mỗi lần chơi tốt, vì lần chơi tốt xoá danh sách cách đã thử.
   - Chỉ dành cho game Ren'Py 6/7 có thư mục `game/` (`AgvnRenpyPy2.canTry`).
   - Nút đặt cách chạy là `renpy`. "Vẫn còn lỗi" trả lại như cũ.
 - **`renpy-angle`, "Ren'Py vẽ bằng ANGLE (Direct3D) thay cho OpenGL":**
   - Game Ren'Py 7.3.5 của báo cáo đen màn với `gl`, hiện với `angle`.
   - Nút đặt `RENPY_RENDERER`: `angle` cho Ren'Py tới 7.3, `angle2` từ 7.4 (đọc `game/script_version.txt`, không có thì
     xem `lib/`).
-  - Có ở `report-black`, và thanh "Màn hình đen" hỏi nó trước "Đồng bộ khung hình" cho game Ren'Py. Bấm là bắt đầu một
-    lần thử của "Tự sửa lỗi"; không đỡ thì app trả lại và không hỏi nữa.
+  - Có ở `report-black`, và thanh "Màn hình đen" hỏi nó trước "Chạy nhẹ" và "Đồng bộ khung hình" cho game Ren'Py. Bấm là
+    bắt đầu một lần thử của "Tự sửa lỗi"; không đỡ thì app trả lại và không hỏi nữa.
   - Không bật sẵn: game Ren'Py khác vẫn hiện tốt với OpenGL.
 - **Lý do không có Chạy nhẹ:**
   - "Thêm game" ghi "Ren'Py 7 (chạy bằng Windows; Chạy nhẹ chỉ chạy thử)".
@@ -4998,16 +5023,23 @@ bản 0.1.109. Bấm Chơi ba lần, lần nào cũng văng ngay.
     ("Đóng", "Chạy bằng Windows") kết thúc tiến trình như trước.
   - Hộp thoại ghi thêm dòng lỗi của `traceback.txt` lần chạy này (`AgvnRenpyGame.errorSince`). Phiên cũng ghi dòng lỗi
     đó thay cho câu chung.
+  - Sau bản 0.1.148, hộp này dùng chung cho Ren'Py và Godot (`AgvnLightFailure`). Dòng lỗi tiếng Anh được đổi thành một
+    câu nói lý do: thiếu phần chỉ bản Windows có, làm bằng bản mới hơn, tệp thiếu hay hỏng, hết RAM, đầy bộ nhớ,
+    không bật được cách vẽ hình, lỗi khác. Dưới đó là cách làm tiếp, rồi dòng gốc chữ nhỏ. Có thêm nút "Gửi nhật ký
+    cho AGVN"; gửi xong hộp hiện lại.
   - "Xuất nhật ký lỗi" (gói chung ở Cài đặt) nay có lần chạy "Chạy nhẹ" gần nhất (`chay-nhe.txt`) và nhật ký
     Ren'Py của nó (`renpy/log.txt`, `traceback.txt`...). Trước đây dòng lỗi chỉ nằm trong logcat.
 - **Thử máy:**
   1. Một game Ren'Py 8 có lỗi khi nạp script (ví dụ thêm `init python early: import khong_co_module_nay` vào một
      `.rpy` của game thử): bấm Chơi. Hộp thoại "Game chưa mở được" hiện, có dòng
-     `ModuleNotFoundError: No module named 'khong_co_module_nay'`. Bấm "Chạy bằng Windows": game mở bằng Wine. Lần
-     sau bấm Chơi thì game vẫn chạy bằng Windows.
+     `ModuleNotFoundError: No module named 'khong_co_module_nay'` chữ nhỏ dưới câu "Game cần một phần chỉ có trong bản
+     Windows của nó". Bấm "Gửi nhật ký cho AGVN": gom xong, đóng lại thì hộp hiện lại. Bấm "Chạy bằng Windows": game
+     mở bằng Wine. Lần sau bấm Chơi thì game vẫn chạy bằng Windows.
   2. Bấm "Đóng": về thư viện, "Tự sửa lỗi" không hỏi lại.
   3. Một game Ren'Py 8 bình thường: mở, chơi, thoát game như cũ. Không có hộp thoại, không bị treo khi thoát.
   4. "Xuất nhật ký lỗi" ở Cài đặt sau bước 1: gói có `chay-nhe.txt` và `renpy/traceback.txt`.
+  5. Một game Godot 4 hỏng (dự án trống có `run/main_scene` trỏ tới một cảnh không có, xuất bản Windows): cùng hộp,
+     câu gốc là lỗi trong `godot.log`, đủ ba nút như bước 1.
 
 ## KiriKiri: chọn độ phân giải bằng khổ game thì bị đổi sang 4:3, game không phủ màn (sau bản 0.1.110)
 
@@ -5176,8 +5208,9 @@ Snapdragon 8 Elite (SM8735), Adreno 825, Android 16, Proton 9 arm64ec, FEX 2601,
     một nhân (lần 23:31 còn nạp Mono: 67%).
   - **Mục mới `froze-waiting`** ("Game đứng hình: các luồng của game chờ nhau mãi"): khi `froze`, `windows` và
     `at-rest`. Đứng sau `deadlock` và `swapchain-frozen`.
-    - Thứ tự cách sửa: giả lập CPU giữ đúng thứ tự bộ nhớ (`emulator-order`), tắt Esync (`esync-off`), giả lập ổn định,
-      "Tắt Present Wait", Wine cũ, tắt mod, gửi nhật ký.
+    - Thứ tự cách sửa: "Chạy nhẹ" nếu game có (từ 29/12/2026: nó không qua giả lập CPU hay Wine), giả lập CPU giữ đúng
+      thứ tự bộ nhớ (`emulator-order`), tắt Esync (`esync-off`), giả lập ổn định, "Tắt Present Wait", Wine cũ, tắt mod,
+      gửi nhật ký.
     - Mỗi cách chỉ hiện khi đổi được gì cho game, và không hiện lại khi đã thử từ lần chạy tốt gần nhất.
   - Có đủ 6 ngôn ngữ.
 - **Không đổi:** game đứng ngay sau khi dựng lại swapchain, không nạp gì thêm (báo cáo 03/11), vẫn là `swapchain-frozen`,
@@ -5724,7 +5757,8 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - Hộp "Màn hình game vẫn đen": game mở từ 5 tệp/giây trở lên trong 7 giây gần nhất là đang nạp, như khi RAM tăng
     nhanh; hộp chờ tới khi game thôi nạp.
   - Khi game kết thúc: không vẽ khung nào mà 15 giây cuối vẫn mở từ 5 tệp/giây → vấn đề mới `froze-loading` ("Game chưa
-    đứng hình: đang nạp dữ liệu rất chậm", chỉ có "Gửi nhật ký"), đứng trước `swapchain-frozen` và `froze-waiting`;
+    đứng hình: đang nạp dữ liệu rất chậm", chỉ có "Gửi nhật ký"; từ 29/12/2026 thêm "Chạy nhẹ" cho game RPG Maker,
+    Ren'Py 6/7 và game trang web), đứng trước `swapchain-frozen` và `froze-waiting`;
     `su-kien.txt` ghi "… vẫn đang mở tệp (n tệp trong 15 giây cuối): đang nạp, chưa phải đứng hình". Lần chạy đó vẫn
     không tính là lần chạy tốt.
 - **Chưa làm:** làm chính việc mở tệp nhanh hơn (bộ đệm cho cả tên có thật, hoặc chép dữ liệu game ra bộ nhớ riêng của
@@ -5965,6 +5999,7 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   "Tự sửa lỗi" → "Game chậm" → cách 1 "Thử Chạy nhẹ", dù `agvn-profile.json` ghi `"runner": "wine"`.
 - **A. Hai nơi trả lời ngược nhau.** `AgvnRunMode.lightFor` tôn trọng hồ sơ, `AgvnRenpyWine.fix` thì không. **Sửa:** một
   luật chung `AgvnRunMode.saysWindows(profile)`; `AgvnRenpyWine.offersLight` dùng nó. Game không ghi `runner` vẫn được mời.
+  Từ 29/12/2026 mọi nút "Chạy nhẹ" của "Tự sửa lỗi" theo luật này (`AgvnFixes.TO_LIGHT`), không riêng Ren'Py.
 - **B. Đang Chạy nhẹ mà "Cách chạy" chỉ nói "chỉ chạy được bằng Windows".** **Sửa:** `AgvnRunMode.ways`: thẻ đang
   Chạy nhẹ và có exe thì luôn hiện lựa chọn, kể cả khi không còn gì mời Chạy nhẹ. Áp dụng cho máy đã lỡ bật từ trước.
 - **C. Save.** Ren'Py 7 "Chạy nhẹ" ghi thẳng vào `game/saves`; save 7.8.7 → bản Windows 7.4.11 văng khi nạp (đo trên

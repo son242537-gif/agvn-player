@@ -61,8 +61,9 @@ public class AgvnLockWatchTest {
                 AgvnLockWatch.NOTE + " luồng 00e0 chờ khoá 0000004FFAB10280 hơn 1 phút, khoá do luồng 0224 giữ"));
         AgvnProblemCatalog.Finding f = AgvnDoctorTest.catalog.find(ev);
         assertEquals("deadlock", f.id());
-        assertEquals(Arrays.asList("emulator-order", "esync-off", "emulator-stable", "wine-old", "mods-off",
-                "send-logs"), f.fixes());
+        // first "Chạy nhẹ", for the games that have one: it has neither the CPU emulator nor Wine (29/12/2026)
+        assertEquals(Arrays.asList("rgss-light", "easyrpg-light", "renpy-light", "page-light", "emulator-order",
+                "esync-off", "emulator-stable", "wine-old", "mods-off", "send-logs"), f.fixes());
         AgvnEvidence slow = new AgvnEvidence();
         slow.started = slow.playerQuit = true;
         slow.seconds = 240;

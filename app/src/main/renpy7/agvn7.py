@@ -11,6 +11,8 @@
 #   - AGVN_RENPY_STRETCH: "1" for "Toan man hinh cho moi game": config.adjust_view_size, unless the game sets it.
 #   - Ren'Py waits for the app to be in front instead of closing, and empties its image cache when Android says
 #     memory is short (agvn_mobile.py, the file Ren'Py 8 gets too): Ren'Py 7.8.7 has the same two spots.
+#   - AGVN_RENPY_READING, AGVN_RENPY_LANGUAGE: text size, font, reading aloud from the app's menu, and a new game's
+#     language (agvn_reading.py, the file Ren'Py 8 gets too).
 # Ren'Py 7 compares a script with its compiled file by the plain MD5 every Ren'Py 6.99 to 7.8 used, so a game's
 # .rpyc files are used as they are without help.
 # Written in what Python 2.7 and Python 3 both read: the test (tools/agvn/tests/test_renpy7_start.py) runs it on the
@@ -177,6 +179,12 @@ def begin(environ=os.environ):
         background(patch_when_imported, "agvn-mobile", (agvn_mobile.install,))
     except Exception as e:
         print("AGVN: mobile: %s" % (e,))
+
+    try:
+        import agvn_reading
+        agvn_reading.begin(environ)
+    except Exception as e:
+        print("AGVN: text and voice: %s" % (e,))
 
     background(keep_old_names, "agvn-old-names")
 

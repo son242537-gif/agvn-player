@@ -94,7 +94,7 @@
     },
     "deadlock": {
       "title": "The game is deadlocked and frozen",
-      "cause": "The game's threads wait for each other forever: one thread holds a lock and never releases it, and the main thread waits for that lock for over 1 minute, so the game freezes (often while loading a scene, on a black screen). This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. Each fix below makes the game a bit slower, so the app only offers them when the game is deadlocked."
+      "cause": "The game's threads wait for each other forever: one thread holds a lock and never releases it, and the main thread waits for that lock for over 1 minute, so the game freezes (often while loading a scene, on a black screen). This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. The fixes to the CPU emulator or Wine make the game a bit slower, so the app only offers them when the game is deadlocked."
     },
     "swapchain-frozen": {
       "title": "The game froze right after changing display mode",
@@ -110,7 +110,7 @@
     },
     "froze-waiting": {
       "title": "The game froze: its threads wait for each other forever",
-      "cause": "The game stopped drawing and stands still while the CPU barely runs: the game is no longer loading anything, its threads are waiting for each other and none of them goes on (often while loading a scene or right after the game starts up). This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. Lowering Graphics doesn't help. Each fix below makes the game a bit slower, so the app only offers them when the game freezes like this."
+      "cause": "The game stopped drawing and stands still while the CPU barely runs: the game is no longer loading anything, its threads are waiting for each other and none of them goes on (often while loading a scene or right after the game starts up). This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. Lowering Graphics doesn't help. The fixes to the CPU emulator or Wine make the game a bit slower, so the app only offers them when the game freezes like this."
     },
     "dxvk-map-32": {
       "title": "The game's 32-bit version can't use graphics memory",

@@ -20,6 +20,15 @@ public class AgvnRgssFailureTest {
     }
 
     @Test
+    public void aScriptOnlyTheOldRubyCanReadIsAScriptError() {
+        // seen on a phone, 29/12/2026: "Thử Ruby đời cũ" was not offered for the very scripts it is there for
+        assertTrue(AgvnRgssFailure.scriptError("Script '' line e: SyntaxError occurred.\n\n001:Cu:4: syntax error, "
+                + "unexpected ':', expecting `then' or ',' or ';' or '\\n'\n  when 1: \"mot\"\n        ^\n\n-e:in `eval': "
+                + "001:Cu:4: syntax error, unexpected ':', expecting `then' or ',' or ';' or '\\n'\n  when 1: \"mot\"\n"
+                + "        ^ (SyntaxError)", null));
+    }
+
+    @Test
     public void whatOnlyWindowsHasIsNoScriptError() {
         assertFalse("a DLL through Win32API", AgvnRgssFailure.scriptError("Script 'Mouse' line 5: RuntimeError "
                 + "occurred.\n\nWin32API: cannot load user32_ex.dll", null));

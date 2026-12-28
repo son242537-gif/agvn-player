@@ -11,6 +11,7 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 
 import com.winlator.cmod.agvn.sdl.SDLActivity;
+import com.winlator.cmod.agvn.sdl.SDLSurface;
 import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
@@ -52,6 +53,12 @@ public class AgvnRgssActivity extends SDLActivity {
         return new String[]{oldRuby && config != null ? AgvnRgssRuby.library(config.rgss) : "mkxp-z"};
     }
 
+    /** The game's picture, where a finger is the mouse. */
+    @Override
+    protected SDLSurface createSDLSurface(android.content.Context context) {
+        return new AgvnRgssSurface(context);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         String dir = getIntent().getStringExtra(EXTRA_GAME_DIR);
@@ -79,6 +86,7 @@ public class AgvnRgssActivity extends SDLActivity {
         nativeSetenv("AGVN_RGSS_FPS_FILE", fpsFile.getPath());
         nativeSetenv("AGVN_RGSS_FAST_FILE", fastFile.getPath()); // agvn_fast.rb
         nativeSetenv("AGVN_RGSS_FILES_LOG", config.filesLog.getPath()); // agvn_files.rb
+        if (driveC != null) nativeSetenv("AGVN_RGSS_DRIVE_C", driveC); // agvn_env.rb
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_RGSS, config.gameDir); // "Tự sửa lỗi" reads how it ends
         tools = AgvnLightTools.attach(this, AgvnLayouts.RPG, getIntent().getStringExtra("shortcut_name"), config.gameDir, new Host());
         AgvnLightSession.started(this);
@@ -119,6 +127,14 @@ public class AgvnRgssActivity extends SDLActivity {
         if (event.getKeyCode() != KeyEvent.KEYCODE_BACK || mouse) return super.dispatchKeyEvent(event);
         if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled() && tools != null) tools.onBack();
         return true;
+    }
+
+    /** mkxp-z's own box, in English and with only an OK: an error it has written down is told by {@link #finish}. */
+    @Override
+    public int messageboxShowMessageBox(int flags, String title, String message, int[] buttonFlags, int[] buttonIds,
+            String[] buttonTexts, int[] colors) {
+        if (errorFile != null && errorFile.isFile()) return -1;
+        return super.messageboxShowMessageBox(flags, title, message, buttonFlags, buttonIds, buttonTexts, colors);
     }
 
     /** What the toolkit asks of mkxp-z: keys through SDL, RGSS's B button for the menu, SDL's keyboard. */

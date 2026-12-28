@@ -5,7 +5,9 @@
 #   Windows. win32_wrap.rb took the name for a Ruby constant: "System/KGL2.klib", a DLL a light script ships, stopped
 #   the game with "wrong constant name System/KGL2.klib" (report of 04/11/2026);
 # - a function nothing stands in for returns 0, as before, and goes once to tim-tep.txt (AGVN_RGSS_FILES_LOG) as
-#   "Win32API giả: <dll>!<function>". A light script then draws no light: the game plays, without its lights;
+#   "Win32API giả: <dll>!<function>". A light script then draws no light: the game plays, without its lights. One the
+#   script says returns a string ("P") returns an empty one: a sound script joined the 0 of RGSSGetPathWithRTP with a
+#   file's name (report of 16/12/2026);
 # - a stand-in that fails returns 0 as well, and says so on the same line;
 # - a DLL of the game itself raises instead, as on Windows when it cannot load, where the script rescues that
 #   (agvn_win32_rescue.rb): the script then does without it, its own way;
@@ -120,6 +122,7 @@ class Win32API
     @dll = dll
     @func = func
     @called = false
+    @string = args[1].to_s.match?(/\Ap/i) # what the script says it returns
     unless System.is_windows? && NATIVE_ON_WINDOWS
       impl = AgvnWin32.impl(dll, func)
       begin
@@ -157,7 +160,7 @@ class Win32API
     # 0, as win32_wrap.rb's call, without its note on the object: a script may freeze it (Win32API.new(...).freeze),
     # and "can't modify frozen MiniFFI" hid the game's own error (Rei and the Floating City, 08/11/2026)
     AgvnWin32.stood_in(@dll, @func)
-    0
+    @string ? '' : 0
   end
 
   alias_method :Call, :call

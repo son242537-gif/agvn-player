@@ -5,6 +5,8 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 
+import com.winlator.cmod.R;
+
 import org.libsdl.app.SDLActivity;
 
 /**
@@ -47,6 +49,16 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
     public void openGameMenu() {
         SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_ESCAPE); // Ren'Py's game menu key
         SDLActivity.onNativeKeyUp(KeyEvent.KEYCODE_ESCAPE);
+    }
+
+    @Override
+    public int settingsLabel() {
+        return R.string.agvn_nc_reading_title;
+    }
+
+    @Override
+    public void openSettings() {
+        activity.openReading();
     }
 
     @Override

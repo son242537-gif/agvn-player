@@ -3,7 +3,8 @@
 # the game's scripts. The same as ../agvn_win32.rb, in the Ruby the old ones read (agvn_old.rb):
 # - "user32", "User32", "user32.dll" and "USER32.DLL" are one DLL, and "FindWindow" also finds "FindWindowA";
 # - a function nothing stands in for returns 0 and goes once to tim-tep.txt (AGVN_RGSS_FILES_LOG) as
-#   "Win32API giả: <dll>!<function>"; a stand-in that fails returns 0 as well, and says so on the same line;
+#   "Win32API giả: <dll>!<function>"; a stand-in that fails returns 0 as well, and says so on the same line. One the
+#   script says returns a string ("P") returns an empty one;
 # - a buffer a script made with DL (agvn_dl.rb) reaches the stand-ins as the string it is;
 # - Call, call's other name, takes the stand-in too, and a Win32API the script froze calls as any other.
 # Not here: a DLL of the game raising inside a rescue (../agvn_win32_rescue.rb reads Ruby 3's compiled code).
@@ -97,6 +98,7 @@ class Win32API
     @dll = dll
     @func = func
     @called = false
+    @string = args[1].to_s =~ /\Ap/i # what the script says it returns
     unless System.is_windows? && NATIVE_ON_WINDOWS
       impl = AgvnWin32.impl(dll, func)
       begin
@@ -130,7 +132,7 @@ class Win32API
     return agvn_win32_wrap_call(*args) if @mkxp_native_available
     # 0, as win32_wrap.rb's call, without its note on the object: a script may freeze it
     AgvnWin32.stood_in(@dll, @func)
-    0
+    @string ? '' : 0
   end
 
   alias_method :Call, :call

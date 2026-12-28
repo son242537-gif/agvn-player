@@ -116,6 +116,24 @@ app ghi được từ bên ngoài game cho phần này.
 - **Zink:** bản vá `scripts/agvn/zink/patches/0007-agvn-cap-buffer-cache.patch`. Trên POCO F8 Pro, bộ nhớ GPU của một
   game OpenGL giảm từ 2,78 GB xuống 2,52 GB.
 
+## RAM trống cần có trước khi chơi
+
+Trước khi mở game, app so RAM trống của máy với mức game cần. Thiếu thì hiện hộp "RAM trống chưa đủ", có nút "Vẫn chơi"
+(`PreLaunchCheck`, mức nằm trong `RamGuard`). Mức lấy theo cách chạy của chính lần mở đó, kể cả khi game vừa được
+chuyển sang "Chạy nhẹ" (`AgvnLightRecheck`). Trước đây mọi game dùng chung mức của Windows.
+
+| Cách chạy | Mức | Căn cứ |
+|---|---|---|
+| Windows | 1536 MB; game Unreal: texture pool cộng 1024 MB | đo trên POCO F8 Pro |
+| Chạy nhẹ: Ren'Py | 1024 MB | POCO F8 Pro, bản 0.1.148, 29/12/2026, PSS: một game Ren'Py 8 ở màn tiêu đề 906 MB (game 868, app 38) |
+| Chạy nhẹ: game HTML | 1024 MB | cùng lần đo: bốn game 159–312 MB, chưa tính tiến trình riêng của trang web |
+| Chạy nhẹ: RPG Maker (2000 đến VX Ace), Godot, KiriKiri | 1024 MB | **chưa đo**, tạm lấy như Ren'Py |
+
+Đo một engine: chơi game nặng nhất của engine đó 10 phút, chạy `adb shell dumpsys meminfo`, rồi ở mục "Total PSS by
+process" cộng các dòng `com.agvn.player` (gồm `:renpy`, `:renpy7`, `:rgss`, `:easyrpg`, `:krkr2`, `:godot`); game HTML
+cộng thêm dòng `sandboxed_process` của trang. Lớn hơn mức trên thì nâng mức đó trong `RamGuard`. Chỉ hạ mức của một
+engine sau khi đã đo như vậy: số 906 MB của Ren'Py mới là ở màn tiêu đề, chưa phải sau 10 phút chơi.
+
 ## Khi game vẫn bị tắt vì hết RAM
 
 Thanh "Đồ họa" chỉ bớt được những phần trong bảng trên. Nếu game cần nhiều RAM hơn máy còn trống, hệ thống tắt tiến

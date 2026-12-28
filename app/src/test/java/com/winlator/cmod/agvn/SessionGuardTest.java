@@ -66,4 +66,18 @@ public class SessionGuardTest {
         assertEquals(1536, RamGuard.getRequiredRamMb(0));
         assertEquals(2048, RamGuard.getRequiredRamMb(1024));
     }
+
+    /** With Wine's 1.5 GB for every game, a phone with 1.1 GB free was asked to close apps before a "Chạy nhẹ" one. */
+    @Test
+    public void aLightGameIsNotAskedForWinesRam() {
+        // no engine is held under the one figure taken on a phone (Ren'Py, 906 MB) before it has one of its own
+        for (String runner : new String[]{"html", "renpy", "godot", "krkr2", "rgss", "easyrpg"}) {
+            assertEquals(runner, 1024, RamGuard.getRequiredRamMb(runner, 0));
+            assertEquals(runner, false, RamGuard.needsCleanup(1100, RamGuard.getRequiredRamMb(runner, 0)));
+        }
+        for (String runner : new String[]{null, "", "wine"}) { // a game on Wine: as before
+            assertEquals(1536, RamGuard.getRequiredRamMb(runner, 0));
+            assertEquals(2048, RamGuard.getRequiredRamMb(runner, 1024));
+        }
+    }
 }

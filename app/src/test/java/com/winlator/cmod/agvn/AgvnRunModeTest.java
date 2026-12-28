@@ -112,6 +112,29 @@ public class AgvnRunModeTest {
         assertEquals(0, AgvnRunMode.ways(false, false, false));
     }
 
+    /**
+     * A game added long ago has no runner in its file: "Cách chạy" marks Windows as its way, and its next start moves
+     * it to "Chạy nhẹ". Windows picked there before that start was taken for no change and not kept.
+     */
+    @Test
+    public void windowsPickedForAGameWithNoRunnerIsRemembered() throws Exception {
+        File old = tmp.newFolder("Old");
+        for (String name : new String[] {"Game.exe", "Game.rgss3a"})
+            assertEquals(true, new File(old, name).createNewFile());
+        java.nio.file.Files.write(new File(old, "Game.ini").toPath(), "[Game]\nLibrary=System\\RGSS301.dll\n".getBytes());
+        String maker = GameExeResolver.Engine.RPGMAKER.name();
+        assertEquals("rgss", AgvnLightRecheck.runner("", maker, null, old));
+        assertEquals("what toWindows writes keeps it there", "wine",
+                AgvnLightRecheck.runner(AgvnHtmlGame.RUNNER_WINE, maker, null, old));
+        String dialog = new String(java.nio.file.Files.readAllBytes(
+                new File("src/main/java/com/winlator/cmod/agvn/AgvnRunModeDialog.java").toPath()),
+                java.nio.charset.StandardCharsets.UTF_8);
+        int same = dialog.indexOf("if ((which == 0) == nowLight) {");
+        int kept = dialog.indexOf(
+                "if (shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER).isEmpty()) AgvnRunMode.toWindows(shortcut);", same);
+        org.junit.Assert.assertTrue(same > 0 && kept > same && kept < dialog.indexOf("return;", same));
+    }
+
     @Test
     public void theProfilesWindowsIsOneRuleForCachChayAndTuSuaLoi() throws Exception {
         AgvnProfile wine = AgvnProfile.defaultFor("G");
@@ -124,5 +147,11 @@ public class AgvnRunModeTest {
                 java.nio.charset.StandardCharsets.UTF_8);
         org.junit.Assert.assertTrue(fixes.contains("!AgvnRunMode.saysWindows(profile) && AgvnRenpyPy2.canTry(gameDir)"));
         org.junit.Assert.assertTrue(fixes.contains("if (!offersLight(profile(s), dir)) return null;"));
+        // and for every other "Chạy nhẹ" of "Tự sửa lỗi", which had offered it whatever the profile said (29/12/2026)
+        String make = new String(java.nio.file.Files.readAllBytes(
+                new File("src/main/java/com/winlator/cmod/agvn/AgvnFixes.java").toPath()),
+                java.nio.charset.StandardCharsets.UTF_8);
+        org.junit.Assert.assertTrue(make.contains(
+                "TO_LIGHT.contains(id) && (light || AgvnRunMode.saysWindows(AgvnRenpyWine.profile(s)))) return null;"));
     }
 }

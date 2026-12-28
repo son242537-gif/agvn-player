@@ -83,7 +83,7 @@ public final class AgvnHtmlGame {
         String path = from != null ? from.getStringExtra("shortcut_path") : null;
         if (path == null || path.isEmpty()) return false;
         Map<String, String> extras = readExtras(new File(path));
-        AgvnLightRecheck.atStart(activity, from, extras); // a Ren'Py 8 or RGSS game whose folder suits Chạy nhẹ only now
+        AgvnLightRecheck.atStart(activity, from, extras); // a Ren'Py 8 or RPG Maker game that suits Chạy nhẹ only now
         AgvnFullscreen.forLight(activity, from, extras); // each runner's intent copies it from "from"
         if (RUNNER_RENPY.equals(extras.get(EXTRA_RUNNER))) return AgvnRenpyGame.start(activity, from, extras);
         if (RUNNER_RGSS.equals(extras.get(EXTRA_RUNNER))) return AgvnRgssFiles.start(activity, from, extras);
@@ -116,6 +116,9 @@ public final class AgvnHtmlGame {
         if (path == null || container == null) return null;
         Shortcut shortcut = new Shortcut(container, new File(path));
         shortcut.putExtra(EXTRA_RUNNER, RUNNER_WINE);
+        // from the box of a game that stopped on an error (AgvnLightSession.shown), not a choice in its menu
+        boolean failed = AgvnLightSession.read(activity).containsKey(AgvnLightSession.ERROR);
+        if (failed) AgvnRunMode.markLightFailed(activity, shortcut);
         shortcut.saveData();
         Intent intent = new Intent(activity, XServerDisplayActivity.class);
         if (from.getExtras() != null) intent.putExtras(from.getExtras());

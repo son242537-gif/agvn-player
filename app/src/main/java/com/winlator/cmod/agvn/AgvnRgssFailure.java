@@ -17,8 +17,13 @@ import java.util.regex.Pattern;
 
 /** What an RPG Maker game on "Chạy nhẹ" that stopped on an error says (AgvnRgssActivity), and where the error stays. */
 final class AgvnRgssFailure {
-    /** mkxp-z names the script's line ("Script 'Scene_Map' line 27: …"), Ruby's backtrace its frames (":27:in `…'"). */
-    private static final Pattern SCRIPT = Pattern.compile("Script '[^']*' line \\d+|:\\d+:in [`']");
+    /**
+     * mkxp-z names the script's line ("Script 'Scene_Map' line 27: …"), Ruby's backtrace its frames (":27:in `…'"). A
+     * script Ruby 3.1 cannot read at all, as one with Ruby 1.8's "when 1: …", has neither: "Script '' line e:
+     * SyntaxError occurred."
+     */
+    private static final Pattern SCRIPT =
+            Pattern.compile("Script '[^']*' line (\\d+|\\w: SyntaxError)|:\\d+:in [`']");
     /** What only Windows has: a DLL of the game called through Win32API, which Wine runs and mkxp-z cannot. */
     private static final Pattern WINDOWS_ONLY = Pattern.compile("(?i)win32api|\\.dll\\b|miniffi|dlopen|loadlibrary");
     /** The frames of a backtrace shown at each end. */

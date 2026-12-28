@@ -107,6 +107,11 @@ Dir.mktmpdir('agvn-win32') do |dir|
   check('one log line for it, after the game line', lines == ["game=#{dir}", 'Win32API giả: System/KGL2.klib!KGL2_Init']
     .map(&:b))
   check('a DLL with no name does not stop the game', raised('no name') { Win32API.new('', 'X').call } .nil?)
+  %w[P p].each do |export|
+    path = Win32API.new('RGSS102E.dll', 'RGSSGetPathWithRTP', 'L', export)
+    check("a function said to return a string (#{export}) returns an empty one",
+      path.call(1) == '' && path.Call(1) == '')
+  end
 
   %w[user32 User32 user32.dll USER32.DLL].each do |dll|
     m = Win32API.new(dll, 'GetSystemMetrics', 'i', 'i')
