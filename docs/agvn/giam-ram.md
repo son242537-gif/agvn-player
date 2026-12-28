@@ -38,6 +38,7 @@ hy sinh game khác để sửa lỗi riêng của một máy.
 | Unity | Mức chất lượng thấp nhất của game |
 | Unreal | Texture pool của Siêu nhẹ (384 MB), trên driver của máy là một phần tư: 96 MB |
 | Ren'Py (Wine và "Chạy nhẹ") | Bộ đệm ảnh 128 MB, chỉ khi game từng hết RAM (ảnh Ren'Py không phải BCn) |
+| FEX (mọi game Windows trên Proton arm64ec) | Bảng tra mã đã dịch nhỏ hơn (sau bản 0.1.148). Không mức nào của thanh bật phần này, vì có thể làm game khựng nhẹ |
 | Zink (OpenGL) | Như mọi mức |
 
 Game chưa từng hết RAM thì giữ phần tiết kiệm của mức đã chọn. Trên driver của máy, texture pool của Unreal vẫn là một
@@ -95,6 +96,20 @@ app ghi được từ bên ngoài game cho phần này.
     Turnip đọc BCn trực tiếp nên giữ nguyên mức.
   - Ví dụ ngày 05/10: Legend Cleaner (Unreal) trên máy Mali-G610 7,2 GB lên 4,1 GB khi đang tải rồi bị tắt vì hết RAM.
   - Đổi lại, texture của game Unreal trên các máy này mờ hơn. Mức mới chưa được đo trên máy thật.
+- **FEX (bộ dịch lệnh CPU), chỉ cho game từng hết RAM:**
+  - Mỗi luồng của game có hai bảng tra mã đã dịch: bảng thứ nhất tới 16 MB, bảng thứ hai tới 128 MB. App bỏ bảng thứ
+    hai (`FEX_DISABLEL2CACHE=1`) và cho bảng thứ nhất lớn dần từ 128 KB (`FEX_DYNAMICL1CACHE=1`).
+  - Nhóm làm FEX ghi là bớt được hàng trăm MB, đổi lại game có thể khựng nhẹ. Từ FEX 2604, hai mục này bật sẵn cho mọi
+    game. App đang kèm FEX 2601 và chỉ bật khi game đã hết RAM thật (`AgvnMemorySaver.applyFex`).
+  - Bảng thứ nhất chỉ lớn lên, không nhỏ lại (`FEX_DYNAMICL1CACHEDECREASECOUNTHEURISTIC=0`). Ở FEX 2601, bảng nhỏ lại
+    rồi thì game có thể chạy nhầm mã cũ mà nó đã sửa (Unity Mono, .NET). FEX sửa lỗi này ngày 26/08/2026.
+  - Biến mà người chơi hoặc hồ sơ của game đã đặt thì giữ nguyên. Bỏ chọn "Tiết kiệm RAM tối đa" trong "Đồ họa" cũng
+    tắt phần này. Game bị đánh dấu vì GPU hết bộ nhớ dựng hình (`gpu-tiler`) không dùng phần này: máy không thiếu RAM.
+  - Nguồn: `FEXCore/Source/Interface/Core/LookupCache.h` và `Config.json.in` của bản FEX-2601.
+  - **Test:** `AgvnMemorySaverTest.aGameThatRanOutOfRamGetsFexsSmallerTables`, `aGpuShortOfTilerMemoryIsNotAPhoneShortOfRam`.
+  - **Thử máy (chưa đo):** mở một game có ô "Tiết kiệm RAM tối đa" trong "Đồ họa": `moi-truong.txt` có ba biến trên.
+    Game khác thì không có. Rồi đặt `FEX_DISABLEL2CACHE=0` và `FEX_DYNAMICL1CACHE=0` trong biến môi trường của game đó,
+    chơi lại cùng cảnh, so `ram.txt` và FPS. Làm với một game Unity và một game 32-bit.
 - **Zink:** bản vá `scripts/agvn/zink/patches/0007-agvn-cap-buffer-cache.patch`. Trên POCO F8 Pro, bộ nhớ GPU của một
   game OpenGL giảm từ 2,78 GB xuống 2,52 GB.
 

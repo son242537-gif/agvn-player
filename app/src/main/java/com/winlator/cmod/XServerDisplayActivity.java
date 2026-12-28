@@ -1291,6 +1291,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 com.winlator.cmod.agvn.GameDllOverrides.applyAtLaunch(envVars, agvnExePath(), container); // AGVN
             }
             if (dxwrapper.contains("dxvk")) com.winlator.cmod.agvn.AgvnMemorySaver.applyDxvk(this, shortcut, envVars); // AGVN
+            com.winlator.cmod.agvn.AgvnMemorySaver.applyFex(shortcut, envVars); // AGVN: a game that ran out of RAM
 
             applyOpenGLDriverEnvVars();
 

@@ -26,14 +26,22 @@ import java.util.List;
  * Cao and Rất cao leave every game at its own defaults and undo what a lower step wrote.
  * <p>
  * A game that ran out of RAM on this phone ({@link #ranOut}, found by "Tự sửa lỗi") gets Siêu nhẹ's savings at any
- * step, with its step's screen and FPS. Every other game keeps its step's savings, on any phone: the phone's RAM or GPU
- * alone never makes a game that runs well save more and look worse. 0.1.17 also gave Siêu nhẹ's savings to every
- * DirectX game on a phone under 9 GB that unpacks BCn textures, whatever step the player chose.
+ * step, with its step's screen and FPS, and the CPU emulator's smaller tables ({@link #applyFex}), which no step gives.
+ * Every other game keeps its step's savings, on any phone: the phone's RAM or GPU alone never makes a game that runs
+ * well save more and look worse. 0.1.17 also gave Siêu nhẹ's savings to every DirectX game on a phone under 9 GB that
+ * unpacks BCn textures, whatever step the player chose.
  */
 public final class AgvnMemorySaver {
     private static final String TAG = "AGVN";
     static final String DXVK_SMALL_CHUNKS = "dxvk.maxChunkSize=16";
     static final String DXVK_FREE_PIPELINES = "dxvk.trackPipelineLifetime=True";
+    /**
+     * FEX's tables of translated code: no second one per thread (up to 128 MB each), and a first one that starts small
+     * and grows. It must not shrink again ("0"): the bundled 2601 would then run code that the game has changed since
+     * (fixed in FEX on 26/08/2026, 7e3e4f81ac).
+     */
+    private static final String[][] FEX_SMALL_TABLES = {{"FEX_DISABLEL2CACHE", "1"}, {"FEX_DYNAMICL1CACHE", "1"},
+            {"FEX_DYNAMICL1CACHEDECREASECOUNTHEURISTIC", "0"}};
     /** "1" once "Tự sửa lỗi" found that the game ran out of RAM on this phone ({@link #markRamShort}). */
     static final String EXTRA_RAM_SHORT = "agvnRamShort";
     /** What that was found from, with its day ("low-ram-end, 01/12/2026: RAM trống ... MB; mã thoát ..."). */
@@ -68,6 +76,11 @@ public final class AgvnMemorySaver {
         return AgvnBcn.texturePool(tight ? (poolMb > 0 ? Math.min(poolMb, lowest) : lowest) : poolMb, bcnUnpacked);
     }
 
+    /** True when {@code why} ({@link #EXTRA_RAM_SHORT_WHY}) is the GPU's tiler memory: the phone had RAM left. */
+    static boolean gpuTilerOnly(String why) {
+        return why != null && why.startsWith(AgvnSlowWatch.TILER_PROBLEM);
+    }
+
     /** True when a game that ended with {@code problem} ran out of RAM. */
     static boolean ranOutOfRam(String problem) {
         return OUT_OF_RAM.contains(problem);
@@ -79,7 +92,8 @@ public final class AgvnMemorySaver {
      * say it (the session that set this is long gone from the phone's logs by the time someone asks).
      */
     static void markRamShort(Shortcut s, String why) {
-        if (ranOut(s)) return;
+        // the first reason stays, but for the GPU's tiler memory: running out of RAM later replaces it (applyFex)
+        if (ranOut(s) && (gpuTilerOnly(why) || !gpuTilerOnly(s.getExtra(EXTRA_RAM_SHORT_WHY)))) return;
         s.putExtra(EXTRA_RAM_SHORT, "1");
         String day = new java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.ROOT).format(new java.util.Date());
         s.putExtra(EXTRA_RAM_SHORT_WHY, (why == null ? "" : why.replace('\n', ' ') + ", ") + day);
@@ -163,6 +177,21 @@ public final class AgvnMemorySaver {
         String options = dxvkOptions(memoryStep(stepOf(ctx, shortcut), tight));
         if (options.isEmpty()) return;
         envVars.put("DXVK_CONFIG", mergeDxvkConfig(envVars.get("DXVK_CONFIG"), options));
+    }
+
+    /**
+     * At launch, after the container's and the game's own variables, which stay as they are: FEX's smaller tables for a
+     * game that ran out of RAM here. FEX's makers count hundreds of MB saved and warn of more stutter (their default
+     * since FEX 2604), so no other game gets them.
+     */
+    public static void applyFex(Shortcut shortcut, EnvVars envVars) {
+        if (!ranOut(shortcut) || gpuTilerOnly(shortcut.getExtra(EXTRA_RAM_SHORT_WHY))) return;
+        noteTight(shortcut);
+        smallFexTables(envVars);
+    }
+
+    static void smallFexTables(EnvVars envVars) {
+        for (String[] v : FEX_SMALL_TABLES) if (!envVars.has(v[0])) envVars.put(v[0], v[1]);
     }
 
     /**
