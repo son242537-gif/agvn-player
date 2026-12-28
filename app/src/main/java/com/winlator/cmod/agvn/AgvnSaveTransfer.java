@@ -1,14 +1,19 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import java.io.BufferedInputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
@@ -16,9 +21,9 @@ import java.util.zip.ZipOutputStream;
 /**
  * Moves saves in and out of a game, for "Xuất save" / "Nhập save". An exported zip holds game-folder saves under
  * game/, Windows user folder saves under profile/, Unity PlayerPrefs in registry/playerprefs.txt, and the marker file
- * agvn-save.txt. Such a zip is restored to the same places. Any other file is a save copied into the game's main save
- * place, and any other zip is unpacked there (dropping one top folder they all share). Nothing is written outside a
- * save place: entries that would are skipped.
+ * agvn-save.txt. Such a zip is restored to the same places, and so is a backup of "Sao lưu" (AgvnSavePutBack). Any other
+ * file is a save copied into the game's main save place, and any other zip is unpacked there (dropping one top folder
+ * they all share). Nothing is written outside a save place: entries that would are skipped.
  */
 final class AgvnSaveTransfer {
     static final String MARKER = "agvn-save.txt";
@@ -30,16 +35,40 @@ final class AgvnSaveTransfer {
         InputStream open() throws IOException;
     }
 
+    /** Where a zip's entry goes, or null to leave it out. */
+    interface Target {
+        File of(String entry) throws IOException;
+    }
+
     private AgvnSaveTransfer() {}
+
+    static Source file(File file) {
+        return new Source() {
+            @Override public String name() { return file.getName(); }
+            @Override public InputStream open() throws IOException { return new FileInputStream(file); }
+        };
+    }
+
+    static boolean isZip(Source source) {
+        return source.name().toLowerCase(Locale.ROOT).endsWith(".zip");
+    }
 
     /** Zips every save file of {@code places} plus {@code prefs}; returns the number of save files and values. */
     static int export(List<AgvnSaveLocations.Location> places, List<String> prefs, String game, File zip) throws IOException {
+        return export(places, Collections.emptyMap(), prefs, game, zip);
+    }
+
+    /** As above, with {@code more}: files outside {@code places}, and their paths in the zip. */
+    static int export(List<AgvnSaveLocations.Location> places, Map<File, String> more, List<String> prefs, String game,
+                      File zip) throws IOException {
         int count = 0;
         File part = new File(zip.getPath() + AgvnSaveCopy.PART); // a zip a full phone cut short is not taken for one
         try {
             try (ZipOutputStream out = new ZipOutputStream(new FileOutputStream(part))) {
                 put(out, MARKER, ("AGVN Player save\ngame=" + game + "\n").getBytes(StandardCharsets.UTF_8));
                 for (AgvnSaveLocations.Location place : places) count += zipPlace(out, place);
+                for (Map.Entry<File, String> file : more.entrySet()) zipFile(out, file.getValue(), file.getKey());
+                count += more.size();
                 if (!prefs.isEmpty()) {
                     put(out, PREFS, (String.join("\n", prefs) + "\n").getBytes(StandardCharsets.UTF_8));
                     count += prefs.size();
@@ -55,13 +84,14 @@ final class AgvnSaveTransfer {
     private static int zipPlace(ZipOutputStream out, AgvnSaveLocations.Location place) throws IOException {
         List<File> files = AgvnSaveCopy.files(place);
         int base = place.dir.getPath().length();
-        for (File f : files) {
-            String name = place.zipPath + f.getPath().substring(base).replace(File.separatorChar, '/');
-            out.putNextEntry(AgvnSaveCopy.zipEntry(name, f));
-            Files.copy(f.toPath(), out);
-            out.closeEntry();
-        }
+        for (File f : files) zipFile(out, place.zipPath + f.getPath().substring(base).replace(File.separatorChar, '/'), f);
         return files.size();
+    }
+
+    private static void zipFile(ZipOutputStream out, String name, File file) throws IOException {
+        out.putNextEntry(AgvnSaveCopy.zipEntry(name, file));
+        Files.copy(file.toPath(), out);
+        out.closeEntry();
     }
 
     private static void put(ZipOutputStream out, String name, byte[] data) throws IOException {
@@ -70,27 +100,38 @@ final class AgvnSaveTransfer {
         out.closeEntry();
     }
 
-    /** True when the stream is a zip written by {@link #export}. */
-    static boolean isAgvnZip(InputStream in) throws IOException {
-        try (ZipInputStream zip = new ZipInputStream(in)) {
-            for (ZipEntry e; (e = zip.getNextEntry()) != null; ) if (MARKER.equals(e.getName())) return true;
+    /** The game that the marker of a zip written by {@link #export} names, or null for any other zip. */
+    static String exportedGame(Source zip) throws IOException {
+        try (ZipInputStream in = new ZipInputStream(new BufferedInputStream(zip.open()))) {
+            for (ZipEntry e; (e = in.getNextEntry()) != null; ) {
+                if (!MARKER.equals(e.getName())) continue;
+                return new String(readAll(in), StandardCharsets.UTF_8).replaceFirst("(?s).*?game=", "").trim();
+            }
         }
-        return false;
+        return null;
     }
 
-    /** Restores an exported zip into {@code places}; PlayerPrefs lines go to {@code prefsOut}. */
-    static void restore(InputStream in, List<AgvnSaveLocations.Location> places, List<String> prefsOut, AgvnSaveCopy copy)
-            throws IOException {
-        try (ZipInputStream zip = new ZipInputStream(in)) {
-            for (ZipEntry e; (e = zip.getNextEntry()) != null; ) {
+    /** The names of the files in {@code zip}. */
+    static List<String> names(Source zip) throws IOException {
+        List<String> names = new ArrayList<>();
+        try (ZipInputStream in = new ZipInputStream(new BufferedInputStream(zip.open()))) {
+            for (ZipEntry e; (e = in.getNextEntry()) != null; ) if (!e.isDirectory()) names.add(e.getName());
+        }
+        return names;
+    }
+
+    /** Every file of {@code zip} to its {@code target}; the PlayerPrefs lines of an exported one to {@code prefsOut}. */
+    static void unzip(Source zip, Target target, List<String> prefsOut, AgvnSaveCopy copy) throws IOException {
+        try (ZipInputStream in = new ZipInputStream(new BufferedInputStream(zip.open()))) {
+            for (ZipEntry e; (e = in.getNextEntry()) != null; ) {
                 if (e.isDirectory()) continue;
                 if (PREFS.equals(e.getName())) {
-                    for (String line : new String(readAll(zip), StandardCharsets.UTF_8).split("\n"))
+                    for (String line : new String(readAll(in), StandardCharsets.UTF_8).split("\n"))
                         if (!line.trim().isEmpty()) prefsOut.add(line);
                     continue;
                 }
-                File target = targetFor(places, e.getName());
-                if (target != null) copy.add(zip, target, e.getTime());
+                File to = target.of(e.getName());
+                if (to != null) copy.add(in, to, e.getTime());
             }
         }
     }
@@ -111,30 +152,17 @@ final class AgvnSaveTransfer {
     /** Copies plain save files, or unpacks other zips, into {@code place}. */
     static void copyInto(List<Source> sources, AgvnSaveLocations.Location place, AgvnSaveCopy copy) throws IOException {
         for (Source source : sources) {
-            if (source.name().toLowerCase(java.util.Locale.ROOT).endsWith(".zip")) {
-                unzipInto(source, place, copy);
+            if (isZip(source)) {
+                String top = sharedTopFolder(names(source));
+                unzip(source, entry -> {
+                    String rel = entry.substring(top.length());
+                    return place.files != null && (rel.contains("/") || !place.takes(rel)) ? null : inside(place.dir, rel);
+                }, new ArrayList<>(), copy);
             } else if (place.takes(source.name())) {
                 File target = inside(place.dir, source.name());
                 try (InputStream in = source.open()) {
                     if (target != null) copy.add(in, target, System.currentTimeMillis());
                 }
-            }
-        }
-    }
-
-    private static void unzipInto(Source source, AgvnSaveLocations.Location place, AgvnSaveCopy copy) throws IOException {
-        List<String> names = new ArrayList<>();
-        try (ZipInputStream zip = new ZipInputStream(source.open())) {
-            for (ZipEntry e; (e = zip.getNextEntry()) != null; ) if (!e.isDirectory()) names.add(e.getName());
-        }
-        String top = sharedTopFolder(names);
-        try (ZipInputStream zip = new ZipInputStream(source.open())) {
-            for (ZipEntry e; (e = zip.getNextEntry()) != null; ) {
-                if (e.isDirectory()) continue;
-                String rel = e.getName().substring(top.length());
-                if (place.files != null && (rel.contains("/") || !place.takes(rel))) continue;
-                File target = inside(place.dir, rel);
-                if (target != null) copy.add(zip, target, e.getTime());
             }
         }
     }

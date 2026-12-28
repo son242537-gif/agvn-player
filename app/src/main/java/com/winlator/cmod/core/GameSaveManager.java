@@ -6,6 +6,7 @@ import android.util.Log;
 
 import androidx.preference.PreferenceManager;
 
+import com.winlator.cmod.agvn.AgvnSaveBackups;
 import com.winlator.cmod.agvn.AgvnSaveCopy;
 import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.xenvironment.ImageFs;
@@ -29,8 +30,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 /**
@@ -42,6 +41,7 @@ import java.util.zip.ZipOutputStream;
  * Save locations are discovered under the Wine user's common save roots, then persisted in
  * save.json so discovery only has to succeed once. Automatic backups are intentionally scoped:
  * if no per-game root is known they do nothing instead of archiving the whole Wine profile.
+ * AGVN: a backup is put back by agvn/AgvnSaveRestore, which asks first and keeps the saves it replaces.
  */
 public final class GameSaveManager {
     private static final String TAG = "GameSaveManager";
@@ -80,18 +80,6 @@ public final class GameSaveManager {
             this.path = path;
             this.fileCount = fileCount;
             this.wholeProfile = wholeProfile;
-            this.error = error;
-        }
-    }
-
-    public static final class RestoreResult {
-        public final boolean ok;
-        public final int fileCount;
-        public final String error;
-
-        RestoreResult(boolean ok, int fileCount, String error) {
-            this.ok = ok;
-            this.fileCount = fileCount;
             this.error = error;
         }
     }
@@ -142,15 +130,7 @@ public final class GameSaveManager {
     }
 
     public static File getLatestBackup(Shortcut shortcut) {
-        File dir = getGameDir(shortcut);
-        File[] files = dir.listFiles((d, name) -> name.toLowerCase(Locale.ROOT).endsWith(".zip")
-                && !name.endsWith(".tmp"));
-        if (files == null || files.length == 0) return null;
-        File latest = files[0];
-        for (int i = 1; i < files.length; i++) {
-            if (files[i].lastModified() > latest.lastModified()) latest = files[i];
-        }
-        return latest;
+        return AgvnSaveBackups.latest(getGameDir(shortcut)); // AGVN: not whichever zip is the newest there
     }
 
     public static List<String> getSaveRoots(Shortcut shortcut) {
@@ -217,67 +197,14 @@ public final class GameSaveManager {
         }
     }
 
-    public static RestoreResult restoreLatest(Shortcut shortcut) {
-        File archive = getLatestBackup(shortcut);
-        if (archive == null) return new RestoreResult(false, 0, "Không tìm thấy bản sao lưu");
-
-        try {
-            File profile = profileDir(shortcut);
-            if (!profile.exists() && !profile.mkdirs()) {
-                return new RestoreResult(false, 0, "Không tạo được hồ sơ Wine");
-            }
-            File canonicalProfile = profile.getCanonicalFile();
-            String base = canonicalProfile.getPath() + File.separator;
-            int written = 0;
-
-            try (ZipInputStream zis = new ZipInputStream(
-                    new BufferedInputStream(new FileInputStream(archive)))) {
-                ZipEntry entry;
-                while ((entry = zis.getNextEntry()) != null) {
-                    String rel = remapArchiveEntry(entry.getName());
-                    if (rel == null || rel.isEmpty()) {
-                        zis.closeEntry();
-                        continue;
-                    }
-
-                    File out = new File(canonicalProfile, rel).getCanonicalFile();
-                    if (!out.getPath().startsWith(base)) {
-                        zis.closeEntry();
-                        continue;
-                    }
-
-                    if (entry.isDirectory()) {
-                        out.mkdirs();
-                    } else {
-                        if (isIdentityPath(rel) && out.isFile()) {
-                            zis.closeEntry();
-                            continue;
-                        }
-                        File parent = out.getParentFile();
-                        if (parent != null) parent.mkdirs();
-                        try (BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(out))) {
-                            byte[] buffer = new byte[64 * 1024];
-                            int read;
-                            while ((read = zis.read(buffer)) != -1) bos.write(buffer, 0, read);
-                        }
-                        written++;
-                    }
-                    zis.closeEntry();
-                }
-            }
-            return new RestoreResult(true, written, null);
-        } catch (Exception e) {
-            Log.e(TAG, "Restore failed", e);
-            return new RestoreResult(false, 0,
-                    e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
-        }
-    }
-
     private static File profileDir(Shortcut shortcut) {
         return new File(shortcut.container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
     }
 
-    private static int writeZip(File profile, List<String> roots, File out) throws IOException {
+    public static int writeZip(File profile, List<String> roots, File out) throws IOException { // AGVN: public for a test
+        // AGVN: the roots below are canonical too, and relative() compares lengths: on Android 9 and 10 /data/user/0 is
+        // a link to /data/data, so every name in the zip had lost its first letter ("ppData/Roaming/...")
+        profile = profile.getCanonicalFile();
         List<File> starts = new ArrayList<>();
         if (roots == null) {
             starts.add(profile);
@@ -488,7 +415,7 @@ public final class GameSaveManager {
         return p.endsWith(".lnk") || p.endsWith(".desktop") || p.endsWith(".url");
     }
 
-    private static boolean isIdentityPath(String rel) {
+    public static boolean isIdentityPath(String rel) {
         String p = rel.replace('\\', '/');
         for (String root : IDENTITY_ROOTS) {
             if (p.equalsIgnoreCase(root) || p.toLowerCase(Locale.ROOT)
@@ -497,7 +424,7 @@ public final class GameSaveManager {
         return false;
     }
 
-    private static String remapArchiveEntry(String raw) {
+    public static String remapArchiveEntry(String raw) {
         if (raw == null) return null;
         String p = raw.replace('\\', '/');
         while (p.startsWith("/")) p = p.substring(1);

@@ -1,0 +1,89 @@
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+package com.winlator.cmod.agvn;
+
+import android.app.Activity;
+import android.util.Log;
+
+import androidx.appcompat.app.AlertDialog;
+
+import com.winlator.cmod.R;
+import com.winlator.cmod.container.Shortcut;
+import com.winlator.cmod.core.GameSaveManager;
+
+import java.io.File;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
+/**
+ * "Khôi phục" in the two screens that show a game's backups. One tap used to write the newest zip over the saves being
+ * played, for good. Now it says first which save takes the place of which, by their dates; the saves that go are kept
+ * (AgvnSavePutBack), and the same question offers them back ("Lấy lại save đã thay"), which can be undone the same way.
+ */
+public final class AgvnSaveRestore {
+    /** What is asked about: the zip to put back, and when the saves there are were last written. */
+    private static final class Question {
+        File zip, kept;
+        long last;
+    }
+
+    private AgvnSaveRestore() {}
+
+    /** Asks, then restores; {@code done} once it is over, on the main thread. */
+    public static void ask(Activity activity, Shortcut shortcut, Runnable done) {
+        if (!AgvnSaveDialogs.htmlRunner(activity, shortcut)) ask(activity, shortcut, false, done);
+    }
+
+    /** {@code undo}: the zip is the saves kept when others took their place, not the backup. */
+    private static void ask(Activity activity, Shortcut shortcut, boolean undo, Runnable done) {
+        AgvnSaveDialogs.read(activity, () -> {
+            File dir = GameSaveManager.getGameDir(shortcut);
+            Question q = new Question();
+            q.kept = AgvnSaveBackups.latestKept(dir);
+            q.zip = undo ? q.kept : AgvnSaveBackups.latest(dir);
+            if (q.zip != null) q.last = AgvnSaveDialogs.game(shortcut).lastPlayed(q.zip);
+            return q;
+        }, q -> {
+            if (q.zip == null) { // deleted since the screen was opened
+                done.run();
+                return;
+            }
+            String now = q.last > 0 ? date(q.last) : activity.getString(R.string.agvn_nc_luu_no_save);
+            String text = activity.getString(undo ? R.string.agvn_nc_luu_undo_ask : R.string.agvn_nc_luu_restore_ask,
+                    date(q.zip.lastModified()), now);
+            if (!undo && q.last > q.zip.lastModified()) text += activity.getString(R.string.agvn_nc_luu_restore_older);
+            AlertDialog.Builder dialog = new AlertDialog.Builder(activity)
+                    .setTitle(undo ? R.string.agvn_nc_luu_undo_title : R.string.agvn_nc_luu_restore_title)
+                    .setMessage(text)
+                    .setPositiveButton(undo ? R.string.agvn_nc_luu_undo_yes : R.string.agvn_ui_library_restore,
+                            (d, w) -> restore(activity, shortcut, q.zip, done))
+                    .setNegativeButton(R.string.agvn_cancel, null);
+            if (!undo && q.kept != null)
+                dialog.setNeutralButton(R.string.agvn_nc_luu_undo, (d, w) -> ask(activity, shortcut, true, done));
+            dialog.show();
+        });
+    }
+
+    private static void restore(Activity activity, Shortcut shortcut, File zip, Runnable done) {
+        AgvnSaveDialogs.run(activity, () -> {
+            File kept = AgvnSaveDialogs.newZip(shortcut, "truoc-khi-khoi-phuc");
+            int count;
+            try {
+                count = AgvnSaveDialogs.game(shortcut).restore(zip, kept);
+            } catch (IOException e) { // a broken zip, a full phone
+                Log.w("AGVN", "saves not restored", e);
+                return activity.getString(R.string.agvn_ui_library_restore_failed, e.getMessage())
+                        + AgvnSaveDialogs.before(activity, kept);
+            }
+            if (count == 0) return activity.getString(R.string.agvn_nc_luu_restore_none);
+            String text = activity.getString(R.string.agvn_ui_library_restored, count);
+            return kept.isFile() ? text + activity.getString(R.string.agvn_nc_luu_restore_kept) : text;
+        }, done);
+    }
+
+    /** As the backup's own date is shown beside the button. */
+    private static String date(long time) {
+        return new SimpleDateFormat("dd MMM yyyy • HH:mm", Locale.getDefault()).format(new Date(time));
+    }
+}

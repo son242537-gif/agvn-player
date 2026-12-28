@@ -14,7 +14,6 @@ import org.junit.rules.TemporaryFolder;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -43,8 +42,8 @@ public class AgvnSaveTransferTest {
     }
 
     private static int restore(File zip, List<AgvnSaveLocations.Location> places, List<String> prefs) throws Exception {
-        try (InputStream in = new FileInputStream(zip); AgvnSaveCopy copy = new AgvnSaveCopy()) {
-            AgvnSaveTransfer.restore(in, places, prefs, copy);
+        try (AgvnSaveCopy copy = new AgvnSaveCopy()) {
+            AgvnSaveTransfer.unzip(AgvnSaveTransfer.file(zip), entry -> AgvnSaveTransfer.targetFor(places, entry), prefs, copy);
             return copy.finish(false);
         }
     }
@@ -96,7 +95,7 @@ public class AgvnSaveTransferTest {
 
         File zip = tmp.newFile("out.zip");
         assertEquals(4, AgvnSaveTransfer.export(places, Collections.singletonList("\"k_h1\"=dword:00000001"), "VN", zip));
-        try (InputStream in = new FileInputStream(zip)) { assertTrue(AgvnSaveTransfer.isAgvnZip(in)); }
+        assertEquals("VN", AgvnSaveTransfer.exportedGame(AgvnSaveTransfer.file(zip)));
 
         write(new File(game, "game/saves/1-1-LT1.save"), "changed");
         new File(profile, "AppData/Roaming/RenPy/vn/sub/x.save").delete();

@@ -105,7 +105,6 @@
     <string name="agvn_ui_library_backup_failed">Hindi na-back up: %1$s</string>
     <string name="agvn_ui_library_unknown_error">hindi kilalang error</string>
     <string name="agvn_ui_library_backup_now">I-back up ngayon</string>
-    <string name="agvn_ui_library_restoring">Ibinabalik ang pinakabagong back up…</string>
     <string name="agvn_ui_library_restored">Naibalik ang %1$d file.</string>
     <string name="agvn_ui_library_restore_failed">Hindi naibalik: %1$s</string>
     <string name="agvn_ui_library_restore">Ibalik</string>

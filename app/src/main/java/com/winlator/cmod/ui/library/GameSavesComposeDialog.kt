@@ -1,5 +1,6 @@
 package com.winlator.cmod.ui.library
 
+import android.app.Activity
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.ViewGroup
@@ -40,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
+import com.winlator.cmod.agvn.AgvnSaveRestore
 import com.winlator.cmod.container.Shortcut
 import com.winlator.cmod.core.GameSaveManager
 import com.winlator.cmod.ui.theme.WinZTheme
@@ -243,23 +245,8 @@ private fun GameSavesPanel(shortcut: Shortcut, onClose: () -> Unit) {
                     }
 
                     OutlinedButton(
-                        onClick = {
-                            if (!busy) {
-                                busy = true
-                                message = context.getString(R.string.agvn_ui_library_restoring)
-                                scope.launch {
-                                    val result = withContext(Dispatchers.IO) {
-                                        GameSaveManager.restoreLatest(shortcut)
-                                    }
-                                    message = if (result.ok) {
-                                        context.getString(R.string.agvn_ui_library_restored, result.fileCount)
-                                    } else {
-                                        context.getString(R.string.agvn_ui_library_restore_failed, result.error ?: context.getString(R.string.agvn_ui_library_unknown_error))
-                                    }
-                                    busy = false
-                                }
-                            }
-                        },
+                        // AGVN: asks first, and keeps the saves the backup replaces
+                        onClick = { AgvnSaveRestore.ask(context as Activity, shortcut) { refreshLatest() } },
                         modifier = Modifier.weight(1f),
                         enabled = !busy && latest != null
                     ) {

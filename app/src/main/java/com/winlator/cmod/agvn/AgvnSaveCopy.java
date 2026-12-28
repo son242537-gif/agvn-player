@@ -100,6 +100,11 @@ public class AgvnSaveCopy implements AutoCloseable {
         return size;
     }
 
+    /** How many saves are written, and wait for {@link #finish}. */
+    int count() {
+        return entries.size();
+    }
+
     /** The file a save is written to first; a test makes the disk full here. */
     FileOutputStream open(File part) throws IOException {
         return new FileOutputStream(part);

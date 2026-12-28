@@ -2,4 +2,16 @@
 <resources>
     <string name="agvn_nc_luu_version_failed">Save dari \"%1$s\" tidak bisa disalin ke versi baru, mungkin karena penyimpanan ponsel penuh. Semua save masih utuh di versi lama.\n\nKosongkan ruang, ketuk ⋮ pada versi lama lalu pilih \"Ekspor save\", kemudian pakai \"Impor save\" di versi baru.</string>
     <string name="agvn_nc_luu_not_moved">Save tidak bisa disalin, jadi game belum dipindahkan ke Wine lain. Game berjalan seperti biasa dan save tidak hilang. Kosongkan ruang di ponsel lalu coba lagi.</string>
+    <string name="agvn_nc_luu_restore_title">Pulihkan save?</string>
+    <string name="agvn_nc_luu_restore_ask">Cadangan: %1$s\nSave sekarang: %2$s\n\nSave game akan kembali seperti di cadangan. Aplikasi menyimpan dulu save yang sekarang sebelum menggantinya, jadi masih bisa diambil lagi.</string>
+    <string name="agvn_nc_luu_no_save">belum ada</string>
+    <string name="agvn_nc_luu_restore_older">\n\nPerhatian: save yang sekarang lebih baru daripada cadangan.</string>
+    <string name="agvn_nc_luu_restore_kept">\n\nSave yang diganti sudah disimpan. Untuk mengambilnya lagi, ketuk \"Pulihkan\" lalu pilih \"Ambil save yang diganti\".</string>
+    <string name="agvn_nc_luu_restore_none">Cadangan ini tidak berisi save game ini, jadi tidak ada yang diubah.</string>
+    <string name="agvn_nc_luu_undo">Ambil save yang diganti</string>
+    <string name="agvn_nc_luu_undo_title">Ambil save yang diganti?</string>
+    <string name="agvn_nc_luu_undo_ask">Save yang diganti, disimpan pada: %1$s\nSave sekarang: %2$s\n\nSave game akan kembali seperti saat itu. Aplikasi menyimpan dulu save yang sekarang sebelum menggantinya, jadi masih bisa ditukar lagi.</string>
+    <string name="agvn_nc_luu_undo_yes">Ambil</string>
+    <string name="agvn_nc_luu_unchanged">\n\nSave yang ada tidak berubah. Jika penyimpanan ponsel penuh, kosongkan ruang lalu coba lagi.</string>
+    <string name="agvn_nc_luu_import_zip">\n\nJika ada file .zip dari \"Cadangkan sekarang\" atau \"Ekspor save\", file itu bisa langsung dipilih.</string>
 </resources>

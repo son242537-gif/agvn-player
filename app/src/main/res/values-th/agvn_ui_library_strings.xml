@@ -105,7 +105,6 @@
     <string name="agvn_ui_library_backup_failed">สำรองไม่สำเร็จ: %1$s</string>
     <string name="agvn_ui_library_unknown_error">ข้อผิดพลาดที่ไม่ทราบสาเหตุ</string>
     <string name="agvn_ui_library_backup_now">สำรองตอนนี้</string>
-    <string name="agvn_ui_library_restoring">กำลังกู้คืนข้อมูลสำรองล่าสุด…</string>
     <string name="agvn_ui_library_restored">กู้คืน %1$d ไฟล์แล้ว</string>
     <string name="agvn_ui_library_restore_failed">กู้คืนไม่สำเร็จ: %1$s</string>
     <string name="agvn_ui_library_restore">กู้คืน</string>

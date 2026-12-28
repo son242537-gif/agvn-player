@@ -2,4 +2,16 @@
 <resources>
     <string name="agvn_nc_luu_version_failed">Hindi nakopya ang mga save ng \"%1$s\" sa bagong bersyon, baka puno na ang storage ng phone. Nasa lumang bersyon pa rin ang lahat ng save.\n\nMagbakante ng espasyo, pindutin ang ⋮ sa lumang bersyon at piliin ang \"I-export ang save\", saka gamitin ang \"I-import ang save\" sa bagong bersyon.</string>
     <string name="agvn_nc_luu_not_moved">Hindi nakopya ang save kaya hindi nailipat ang game sa ibang Wine. Tatakbo pa rin ang game tulad ng dati at walang nawalang save. Magbakante ng espasyo sa phone at subukan ulit.</string>
+    <string name="agvn_nc_luu_restore_title">Ibalik ang save?</string>
+    <string name="agvn_nc_luu_restore_ask">Back up: %1$s\nKasalukuyang save: %2$s\n\nBabalik ang save ng game sa nasa back up. Itatabi muna ng app ang kasalukuyang save bago ito palitan, kaya mababawi mo pa rin ito.</string>
+    <string name="agvn_nc_luu_no_save">wala pa</string>
+    <string name="agvn_nc_luu_restore_older">\n\nPaalala: mas bago ang kasalukuyang save kaysa sa back up.</string>
+    <string name="agvn_nc_luu_restore_kept">\n\nItinabi ang napalitang save. Para mabawi ito, pindutin ang \"Ibalik\" at piliin ang \"Bawiin ang napalitang save\".</string>
+    <string name="agvn_nc_luu_restore_none">Walang save ng game na ito sa back up, kaya walang binago.</string>
+    <string name="agvn_nc_luu_undo">Bawiin ang napalitang save</string>
+    <string name="agvn_nc_luu_undo_title">Bawiin ang napalitang save?</string>
+    <string name="agvn_nc_luu_undo_ask">Napalitang save, itinabi noong: %1$s\nKasalukuyang save: %2$s\n\nBabalik ang save ng game sa dati nito noon. Itatabi muna ng app ang kasalukuyang save bago ito palitan, kaya maibabalik mo pa rin ito.</string>
+    <string name="agvn_nc_luu_undo_yes">Bawiin</string>
+    <string name="agvn_nc_luu_unchanged">\n\nWalang nagbago sa kasalukuyang save. Kung puno na ang storage ng phone, magbakante ng espasyo at subukan ulit.</string>
+    <string name="agvn_nc_luu_import_zip">\n\nKung may .zip file ka mula sa \"I-back up ngayon\" o \"I-export ang save\", puwede mo na itong piliin.</string>
 </resources>

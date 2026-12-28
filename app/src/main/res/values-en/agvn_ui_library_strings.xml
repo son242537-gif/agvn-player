@@ -105,7 +105,6 @@
     <string name="agvn_ui_library_backup_failed">Backup failed: %1$s</string>
     <string name="agvn_ui_library_unknown_error">unknown error</string>
     <string name="agvn_ui_library_backup_now">Back up now</string>
-    <string name="agvn_ui_library_restoring">Restoring the latest backup…</string>
     <string name="agvn_ui_library_restored">Restored %1$d file(s).</string>
     <string name="agvn_ui_library_restore_failed">Restore failed: %1$s</string>
     <string name="agvn_ui_library_restore">Restore</string>
