@@ -5022,7 +5022,7 @@ Anh Sơn yêu cầu ngày 30/11/2026: một game Ren'Py chạy bằng Windows d�
     - RPG Maker trên Windows `Unable to find file …`, mkxp-z `No such file or directory - Graphics/…` (cả `Audio`,
       `Data`, `Fonts`, `Movies`);
     - KiriKiri `Cannot find storage`;
-    - RPG Maker MV/MZ `Failed to load: data/…` (cả `img`, `audio`, `movies`, `fonts`).
+    - RPG Maker MV/MZ `Failed to load: data/…` (cả `img`, `audio`, `movies`, `fonts`, `effects`).
   - `corrupt-files-wine` (điều kiện mới `windows`): Ren'Py `Couldn't find file '…'`, chỉ khi game chạy bằng Wine.
     - Wine tìm file không phân biệt hoa thường như Windows, nên không thấy là thiếu thật.
     - "Chạy nhẹ" chạy trên ổ của Android, có phân biệt hoa thường, nên câu đó có thể chỉ do tên viết khác. Ở đó app

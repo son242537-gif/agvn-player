@@ -51,6 +51,7 @@ public class AgvnHtmlStopTest {
         AgvnProblemCatalog.Finding file = found("Failed to load: data/Map001.json");
         assertEquals(AgvnHtmlStop.FILES, file.id());
         assertEquals("[send-logs]", AgvnHtmlStop.offers(file.fixes(), false, false).toString());
+        assertEquals(AgvnHtmlStop.FILES, found("Failed to load: effects/Fire1.efkefc").id()); // MZ's animations
         assertEquals("light-script-error", found("Failed to load: js/main.js").id()); // a page game's own script
     }
 }
