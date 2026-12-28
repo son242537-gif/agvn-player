@@ -946,15 +946,16 @@ public class XServerDisplayActivity extends AppCompatActivity {
         super.onPause();
 
         if (!isInPictureInPictureMode()) {
+            // AGVN: a game asked to close goes on until it has (agvn/AgvnGracefulExit): stopped, it could not save
+            boolean ending = isFinishing() || exiting.get(), closing = agvnClosing && !ending;
             if (environment != null) {
-                environment.onPause();
+                if (!closing) environment.onPause();
                 xServerView.onPause();
             }
 
             agvnAway = true; // AGVN: a game still starting loads on, and stops once it is up (agvn/AgvnLoadAway)
-            boolean ending = isFinishing() || exiting.get();
-            if (ending || !com.winlator.cmod.agvn.AgvnLoadAway.keepLoading(agvnStartup != null && agvnStartup.starting(),
-                    () -> runOnUiThread(this::agvnPauseAway))) {
+            if (ending || !closing && !com.winlator.cmod.agvn.AgvnLoadAway.keepLoading(
+                    agvnStartup != null && agvnStartup.starting(), () -> runOnUiThread(this::agvnPauseAway))) {
                 if (!ending) com.winlator.cmod.agvn.AgvnGamePause.paused(true); // AGVN
                 ProcessHelper.pauseAllWineProcesses();
                 if (!ending) agvnRest(true);

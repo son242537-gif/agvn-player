@@ -78,6 +78,16 @@ public class AgvnGracefulExitTest {
         assertTrue(resumed > 0 && resumed < menuExit.indexOf("AgvnGracefulExit.ask("));
     }
 
+    /** The player who left the app while the game was closing stopped it there: it was ended before it could save. */
+    @Test
+    public void aClosingGameIsNotStoppedWithTheApp() throws IOException {
+        String screen = read(new File("src/main/java/com/winlator/cmod/XServerDisplayActivity.java"));
+        String away = screen.substring(screen.indexOf("public void onPause() {"), screen.indexOf("private void enterPipMode() {"));
+        assertTrue(away.contains("closing = agvnClosing && !ending;"));
+        assertTrue(away.contains("if (!closing) environment.onPause();"));
+        assertTrue(away.contains("if (ending || !closing && !"));
+    }
+
     /** Yellow words on the light grey button of Android's oldest theme, which "Chạy nhẹ" has: nobody could read them. */
     @Test
     public void theQuestionsButtonsDoNotTakeTheGamesTheme() throws IOException {

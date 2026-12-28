@@ -450,7 +450,7 @@ Từ bản 0.1.39 (`AgvnGracefulExit`). Phiếu ngày 08/10/2026: khách cập n
 - **Cách sửa:** "Thoát" gửi cho cửa sổ game `WM_DELETE_WINDOW` (như nút X của trình quản lý cửa sổ; Wine đổi thành
   `WM_CLOSE`). App chờ tối đa 5 giây, rồi tắt Wine như trước. Hết chờ sớm khi cửa sổ và tiến trình của game đều không còn,
   hoặc khi game mở thêm một cửa sổ (hộp "thoát không?" của KiriKiri...): khi đó app tắt game ngay như trước. Game đang
-  tạm dừng (⏸) được chạy lại để trả lời.
+  tạm dừng (⏸) được chạy lại để trả lời. Người chơi rời app trong lúc chờ thì app không dừng game, để game lưu xong.
 - **Mọi nút đều đi đường này** (trước đó chỉ có nút trong menu bên trái): "✕ Thoát" trên thanh, "Thoát game an toàn" khi
   sắp hết RAM, và mọi "Mở lại game ngay" (màn hình đen, phim, khung hình, chuyển Wine, "Tự sửa lỗi"). Chỉ game mà Unity
   báo đã crash là tắt ngay (`agvnExitNow`).
@@ -998,6 +998,8 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
       đưa về thư viện và không có hộp hỏi.
 - [ ] Game Windows đang tạm dừng (⏸ trong menu bên trái): "Thoát" trong menu đó cho game chạy lại và hiện thanh "Thoát
       game?"; cả hai nút bấm được. "Chơi tiếp" thì chơi được ngay, và mục ⏸ trong menu trở về hình tạm dừng.
+- [ ] Game Windows lưu lúc thoát (như game Unity lưu bằng PlayerPrefs): bấm "Thoát game" rồi bấm Home ngay. Mở lại app:
+      save còn, `su-kien.txt` có `Thoát: game tự đóng sau … ms`, không phải `game không tự đóng sau 5 giây`.
 - [ ] "Chạy nhẹ" game RPG Maker XP/VX/VX Ace, RPG Maker 2000/2003 và Godot: "Thoát" trong menu bên trái hiện thanh "Thoát
       game?", hai nút là chữ vàng trên nền nâu của thanh, đọc rõ, không có ô xám.
 - [ ] Game mở chậm (hơn 10 giây không vẽ, ví dụ game Unity trên máy yếu): lần mở sau, dòng trên góc phải ghi "Đang khởi
