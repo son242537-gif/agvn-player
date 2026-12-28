@@ -111,6 +111,7 @@ final class AgvnFixes {
         boolean light = AgvnHtmlGame.isLight(runner);
         if (light && (WINE_ONLY.contains(id) || id.startsWith("quality-") && !AgvnHtmlGame.RUNNER_RENPY.equals(runner))) return null;
         if (TO_LIGHT.contains(id) && (light || AgvnRunMode.saysWindows(AgvnRenpyWine.profile(s)))) return null;
+        if (TO_LIGHT.contains(id) && AgvnRunMode.lightFailed(a, s)) return null; // it left there over an error
         switch (id) {
             case AgvnDllProxy.FIX: // the game's own copy of the DLL Wine named, a cheat's or a mod's
                 return AgvnDllProxy.fix(a, s, finding);

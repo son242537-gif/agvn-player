@@ -65,6 +65,38 @@ public class AgvnLightFixesTest {
         assertTrue(AgvnFixes.changesSettings(catalog.byId("froze-waiting").fixes));
     }
 
+    /**
+     * A game that stopped on an error on "Chạy nhẹ" and is slow on Windows was sent back to the same error by the slow
+     * bar, again after each session that went well: those forget the fixes tried.
+     */
+    @Test
+    public void aGameThatFailedThereIsNotSentBackByTheSameVersion() throws IOException {
+        assertTrue(AgvnRunMode.failedOn("148", 148));
+        assertFalse("a later version may run it: offered once more", AgvnRunMode.failedOn("148", 149));
+        assertFalse("it never failed there", AgvnRunMode.failedOn("", 148));
+        // the gate each "Chạy nhẹ" of the fixes goes through
+        String fixes = source("AgvnFixes.java");
+        int gate = fixes.indexOf("if (TO_LIGHT.contains(id) && AgvnRunMode.lightFailed(a, s)) return null;");
+        assertTrue(gate > 0 && gate < fixes.indexOf("switch (id) {", gate));
+        // marked from the box of a game that stopped on an error, not for a choice in its menu; and by the library's
+        // "Chạy bằng Windows", which is a fix for a problem the game has on "Chạy nhẹ"
+        String box = source("AgvnHtmlGame.java");
+        int failed = box.indexOf("failed = AgvnLightSession.read(activity).containsKey(AgvnLightSession.ERROR);");
+        assertTrue(failed > 0 && box.indexOf("if (failed) AgvnRunMode.markLightFailed(activity, shortcut);") > failed);
+        String apply = source("AgvnFixApply.java");
+        int windows = apply.indexOf("case \"run-windows\":");
+        int marked = apply.indexOf("AgvnRunMode.markLightFailed(a, s);", windows);
+        assertTrue(windows > 0 && marked > windows && marked < apply.indexOf("break;", windows));
+        // no setting of the game: "Vẫn còn lỗi", which puts those back, leaves the mark
+        assertFalse(AgvnRepair.keys().contains(AgvnRunMode.EXTRA_LIGHT_FAILED));
+        assertFalse("\"Cách chạy\" still has the choice", source("AgvnRunModeDialog.java").contains("lightFailed"));
+    }
+
+    private static String source(String file) throws IOException {
+        return new String(Files.readAllBytes(
+                new File("src/main/java/com/winlator/cmod/agvn/" + file).toPath()), StandardCharsets.UTF_8);
+    }
+
     /** The bar over a slow game asks them where it is called, off the UI thread: they read the game's folder. */
     @Test
     public void theSlowBarReadsNoFolderOnTheUiThread() throws IOException {

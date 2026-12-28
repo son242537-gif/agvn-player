@@ -1,6 +1,8 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.content.Context;
+
 import com.winlator.cmod.container.Shortcut;
 
 import java.io.File;
@@ -11,6 +13,13 @@ import java.io.File;
  * Windows fails). This finds the "Chạy nhẹ" a game has, as the importer does, for the library's "Cách chạy".
  */
 public final class AgvnRunMode {
+    /**
+     * Shortcut extra: the app version on which the game left "Chạy nhẹ" over an error there. The slow bar and "Tự sửa
+     * lỗi" have "Chạy nhẹ" first, and the fixes tried are forgotten after each session that went well: they sent such
+     * a game back to the same error time and again. A later version may run it and offers it once more.
+     */
+    static final String EXTRA_LIGHT_FAILED = "agvnLightFailed";
+
     /** A game's "Chạy nhẹ": its runner and, for a page game, the page it opens. */
     public static final class Light {
         public final String runner;
@@ -100,5 +109,21 @@ public final class AgvnRunMode {
     public static void toWindows(Shortcut s) {
         s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_WINE);
         s.saveData();
+    }
+
+    /** {@code s} leaves "Chạy nhẹ" over an error there ({@link #EXTRA_LIGHT_FAILED}). The caller saves. */
+    static void markLightFailed(Context ctx, Shortcut s) {
+        s.putExtra(EXTRA_LIGHT_FAILED, String.valueOf(AgvnUpdater.installedCode(ctx)));
+    }
+
+    /** True when it did so on the app version that runs now: no fix offers "Chạy nhẹ"; "Cách chạy" still does. */
+    static boolean lightFailed(Context ctx, Shortcut s) {
+        String mark = s.getExtra(EXTRA_LIGHT_FAILED);
+        return !mark.isEmpty() && failedOn(mark, AgvnUpdater.installedCode(ctx));
+    }
+
+    /** Pure: {@code mark} ({@link #EXTRA_LIGHT_FAILED}) was left by the app version {@code installed}. */
+    static boolean failedOn(String mark, long installed) {
+        return mark.equals(String.valueOf(installed));
     }
 }

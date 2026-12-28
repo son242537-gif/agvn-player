@@ -3653,6 +3653,11 @@ mục "Ren'Py 7 chạy thử trên Ren'Py 8".
   - Game RPG Maker có `rgss-light` (XP/VX/VX Ace) và `easyrpg-light` (2000/2003) ở cùng những lỗi đó từ 29/12/2026,
     trước nhóm đổi DXVK và driver (`AgvnLightFixesTest`). Trước đây chỉ có khi game văng hoặc không mở được. Hồ sơ ghi
     `"runner": "wine"` thì không nút nào loại này hiện (`AgvnFixes.TO_LIGHT`).
+  - Game đã hỏng ở Chạy nhẹ thì bản app đó không mời Chạy nhẹ lại. Dấu là `agvnLightFailed`, ghi mã phiên bản app
+    (`AgvnRunMode.markLightFailed`), đặt ở hai chỗ: bấm "Chạy bằng Windows" trong hộp báo lỗi của Chạy nhẹ, và cách
+    sửa `run-windows`. Bản app mới mời lại một lần. Đổi sang Windows trong menu của game lúc game không báo lỗi thì
+    không có dấu. "Cách chạy" vẫn đổi được. Không có dấu này, thanh "Game đang chạy chậm" đưa game về đúng lỗi cũ sau
+    mỗi lần chơi tốt, vì lần chơi tốt xoá danh sách cách đã thử.
   - Chỉ dành cho game Ren'Py 6/7 có thư mục `game/` (`AgvnRenpyPy2.canTry`).
   - Nút đặt cách chạy là `renpy`. "Vẫn còn lỗi" trả lại như cũ.
 - **`renpy-angle`, "Ren'Py vẽ bằng ANGLE (Direct3D) thay cho OpenGL":**
