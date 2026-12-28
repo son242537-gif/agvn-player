@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of a Windows game's start, run and close. -->
+<resources>
+    <string name="agvn_nc_exit_slow_title">Game belum tertutup</string>
+    <string name="agvn_nc_exit_slow_detail">App menunggu beberapa detik lagi supaya game sempat menyimpan. Kalau game macet, ketuk \"Tutup sekarang\".</string>
+    <string name="agvn_nc_exit_now">Tutup sekarang</string>
+</resources>

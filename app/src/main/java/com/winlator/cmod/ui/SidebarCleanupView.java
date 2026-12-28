@@ -432,6 +432,8 @@ public class SidebarCleanupView extends View implements SharedPreferences.OnShar
 
     private Shortcut openShortcutStore(Container container) {
         XServerDisplayActivity activity = findActivity();
+        // AGVN: the game screen's own copy: a second one of the same file saved over what the first had changed, and back
+        if (activity != null && activity.agvnShortcut() != null) return activity.agvnShortcut();
         if (activity != null) resolveShortcutFile(activity);
         if (shortcutFile == null || !shortcutFile.isFile()) return null;
         return new Shortcut(container, shortcutFile);

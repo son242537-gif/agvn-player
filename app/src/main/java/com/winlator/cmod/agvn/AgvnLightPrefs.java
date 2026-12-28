@@ -6,8 +6,8 @@ import java.util.Properties;
 
 /**
  * The "Chạy nhẹ" toolkit's settings, in files/agvn-light.properties: keys hidden per game, the keys' opacity, the
- * HUD, each game's own key set and the key profile it was made from, and the profile picked for each game when it
- * last ran ({@link AgvnLightPick}). A file rather than SharedPreferences, because the Ren'Py and RPG Maker games run
+ * HUD, each game's own key set and the key profile it was made from, its speed of "Tua nhanh", and the profile picked
+ * for each game when it last ran ({@link AgvnLightPick}). A file rather than SharedPreferences, because the Ren'Py and RPG Maker games run
  * in processes of their own and SharedPreferences keeps each process's first read. Pure Java.
  */
 final class AgvnLightPrefs {
@@ -33,6 +33,17 @@ final class AgvnLightPrefs {
         save();
     }
 
+    /** True when the player keeps this game's keys on the screen with a gamepad ({@link AgvnPadPlay}). */
+    boolean padKeys(String game) {
+        return "1".equals(props.getProperty("padKeys." + game));
+    }
+
+    void setPadKeys(String game, boolean keep) {
+        if (keep) props.setProperty("padKeys." + game, "1");
+        else props.remove("padKeys." + game);
+        save();
+    }
+
     /** True once "Tua nhanh" was added to this game's keys, or offered to keys the player arranged. */
     boolean fastOffered(String game) {
         return "1".equals(props.getProperty("fast." + game));
@@ -40,6 +51,16 @@ final class AgvnLightPrefs {
 
     void setFastOffered(String game) {
         props.setProperty("fast." + game, "1");
+        save();
+    }
+
+    /** How many times as fast "Tua nhanh" runs this game ({@link AgvnFastForward#speed}); 0: not picked yet. */
+    int fastSpeed(String game) {
+        return number(props.getProperty("fastSpeed." + game));
+    }
+
+    void setFastSpeed(String game, int speed) {
+        props.setProperty("fastSpeed." + game, String.valueOf(speed));
         save();
     }
 

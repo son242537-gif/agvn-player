@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): the texts of values/agvn_ui_nc_phim_strings.xml. -->
+<resources>
+    <string name="agvn_nc_paused">Paused\nTap to keep playing</string>
+    <string name="agvn_nc_bar_menu">App menu</string>
+    <string name="agvn_nc_fast_on">Fast forward x%1$d</string>
+    <string name="agvn_nc_fast_locked">Fast forward x%1$d\nTap to stop</string>
+    <string name="agvn_nc_fast_speed">Fast forward speed</string>
+    <string name="agvn_nc_fast_hint">Hold the \"%1$s\" key to fast forward. Tap it twice to keep it on, tap again to turn it off.</string>
+    <string name="agvn_nc_card_title">What to press in this game</string>
+    <string name="agvn_nc_card_touch">Tap the game: left mouse button</string>
+    <string name="agvn_nc_card_two">Tap with two fingers at once: right mouse button</string>
+    <string name="agvn_nc_card_walk">Left half of the screen: drag to walk</string>
+    <string name="agvn_nc_card_turn">Right half: drag to look around</string>
+    <string name="agvn_nc_card_turn_all">Drag on the screen: look around</string>
+    <string name="agvn_nc_card_tap">Quick tap: left mouse button (shoot, hit, pick)</string>
+    <string name="agvn_nc_card_note">Each game can be a little different. See this again in the app menu (☰).</string>
+    <string name="agvn_nc_card_3d">3D game: use the \"%1$s\" keys</string>
+    <string name="agvn_nc_cheat_open">Open cheats (%1$s)</string>
+    <string name="agvn_nc_use_move">move, pick an item</string>
+    <string name="agvn_nc_use_walk">walk</string>
+    <string name="agvn_nc_use_back">open the menu, go back</string>
+    <string name="agvn_nc_use_ok">confirm, talk</string>
+    <string name="agvn_nc_use_next">next line</string>
+    <string name="agvn_nc_use_run">hold to run</string>
+    <string name="agvn_nc_use_skip">hold to fast forward</string>
+    <string name="agvn_nc_use_crouch">crouch</string>
+    <string name="agvn_nc_use_jump">jump</string>
+    <string name="agvn_nc_use_take">pick up, open doors, talk</string>
+    <string name="agvn_nc_use_cheat">open the cheat table</string>
+    <string name="agvn_nc_pad_keys_away">You are playing with a controller, so the on-screen keys are hidden for now. Tap 👁 to show them again.</string>
+</resources>

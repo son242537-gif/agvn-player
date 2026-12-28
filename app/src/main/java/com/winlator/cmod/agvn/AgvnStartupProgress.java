@@ -132,6 +132,7 @@ public final class AgvnStartupProgress {
             boolean up = drawingTicks >= 2 || answered || ready(tail);
             if (up || elapsed >= MAX_MS) {
                 if (up) AgvnStartTimes.remember(activity, game, elapsed);
+                if (up) AgvnLaunchSteps.up();
                 if (up && activity instanceof com.winlator.cmod.XServerDisplayActivity) AgvnSafeStart.up(activity, ((com.winlator.cmod.XServerDisplayActivity) activity).agvnShortcut());
                 stop();
                 AgvnLoadAway.up(up); // it loaded on while the player was away: it stops now

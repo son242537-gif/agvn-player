@@ -70,6 +70,7 @@ public final class AgvnSessionTrack {
         AgvnMovieEnd.reset();
         AgvnUnrealBox.reset();
         AgvnFrozenRest.reset();
+        AgvnClosing.reset();
         AgvnGamePause.reset(System.nanoTime());
         stoppedAtStartNs = AgvnGamePause.pausedNs(System.nanoTime());
     }
@@ -77,6 +78,11 @@ public final class AgvnSessionTrack {
     /** True when the app stopped this game's processes for a while (the player left the app, or ⏸). */
     static boolean stopped(long nowNs) {
         return AgvnGamePause.pausedNs(nowNs) > stoppedAtStartNs;
+    }
+
+    /** When this game first showed a frame (wall clock), 0 before that. */
+    static long firstFrameMs() {
+        return firstFrameMs;
     }
 
     /** A window's content changed: X server thread, every frame, so kept cheap. */

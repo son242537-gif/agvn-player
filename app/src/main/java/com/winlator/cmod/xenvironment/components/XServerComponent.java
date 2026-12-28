@@ -1,5 +1,6 @@
 package com.winlator.cmod.xenvironment.components;
 
+import com.winlator.cmod.agvn.AgvnClientQueue;
 import com.winlator.cmod.xenvironment.EnvironmentComponent;
 import com.winlator.cmod.xconnector.XConnectorEpoll;
 import com.winlator.cmod.xconnector.UnixSocketConfig;
@@ -23,6 +24,8 @@ public class XServerComponent extends EnvironmentComponent {
         connector = new XConnectorEpoll(socketConfig, new XClientConnectionHandler(xServer), new XClientRequestHandler());
         connector.setInitialInputBufferCapacity(262144);
         connector.setCanReceiveAncillaryMessages(true);
+        GuestProgramLauncherComponent launcher = environment.getComponent(GuestProgramLauncherComponent.class);
+        connector.agvnQueues = AgvnClientQueue.wanted(launcher != null ? launcher.getEnvVars() : null); // AGVN
         connector.start();
     }
 

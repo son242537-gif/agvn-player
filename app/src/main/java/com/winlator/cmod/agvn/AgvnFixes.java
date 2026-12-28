@@ -28,7 +28,8 @@ import java.util.Set;
  */
 final class AgvnFixes {
     /** Fixes that change no game setting: offered every time. */
-    private static final List<String> ALWAYS = Arrays.asList("send-logs", "power-save-settings", "app-settings");
+    private static final List<String> ALWAYS = Arrays.asList("send-logs", "power-save-settings", "app-settings",
+            AgvnOldEntry.FIX, AgvnProfileUpdate.FIX);
     /** Fixes of Wine's settings: none of them changes a "Chạy nhẹ" game. */
     private static final List<String> WINE_ONLY = Arrays.asList("restore-good", "reset", "dxvk-other", "dxvk-old", "dxvk-arm64ec",
             "driver-other", "wined3d", "godot-renderer", "godot-angle", "godot-undo", "render-gmem", "render-auto",
@@ -78,12 +79,21 @@ final class AgvnFixes {
         boolean windows = !AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER));
         Fix twin = windows && !fixes.isEmpty() && !tried.contains(AgvnGameTwin.FIX) && changesSettings(finding.fixes())
                 ? AgvnGameTwin.fix(a, s) : null;
-        if (twin != null) {
-            int last = fixes.size() - 1;
-            boolean logsLast = fixes.get(last).id.equals("send-logs");
-            fixes.add(AgvnGameTwin.ranWell(a, twin.twin) ? 0 : logsLast ? last : last + 1, twin);
-        }
+        if (twin != null) fixes.add(AgvnGameTwin.ranWell(a, twin.twin) ? 0 : end(fixes), twin);
+        // an entry without the settings the app gives a game of its kind: these first (AgvnOldEntry)
+        Fix update = windows && changesSettings(finding.fixes()) ? AgvnOldEntry.fix(a, s) : null;
+        if (update != null) fixes.add(0, update);
+        // the list's newer profile was taken: the settings from before it (AgvnProfileUpdate), first only until the game
+        // has run well with the new ones: a problem that comes later is not theirs
+        Fix undo = changesSettings(finding.fixes()) ? AgvnProfileUpdate.fix(a, state) : null;
+        if (undo != null) fixes.add(AgvnProfileSwitch.ranWell(state) ? end(fixes) : 0, undo);
         return fixes;
+    }
+
+    /** Where a fix goes to come after the others: before "send-logs", when that is the last. */
+    static int end(List<Fix> fixes) {
+        int last = fixes.size() - 1;
+        return last >= 0 && fixes.get(last).id.equals("send-logs") ? last : last + 1;
     }
 
     /**

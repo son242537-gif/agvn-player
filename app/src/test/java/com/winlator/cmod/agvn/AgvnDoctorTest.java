@@ -617,7 +617,9 @@ public class AgvnDoctorTest {
         AgvnEvidence drew = new AgvnEvidence();
         drew.lines.add(box);
         assertEquals("dll-no-access", found(drew));
-        assertEquals(Arrays.asList("rgss-light", "wine-old", "send-logs"), catalog.byId("dll-no-access").fixes);
+        // Proton 9 failed the same way, inside FEX (21/10/2026): the other 32-bit emulator before it
+        assertEquals(Arrays.asList("rgss-light", AgvnEmulatorNoExec.FIX, "wine-old", "send-logs"),
+                catalog.byId("dll-no-access").fixes);
         assertEquals("no box, no finding", "no-start", found(noStart("0124:warn:module:process_attach Initialization of "
                 + "L\"RGSS301.dll\" failed")));
     }

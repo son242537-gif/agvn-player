@@ -103,6 +103,15 @@ final class AgvnUnpackFiles {
         }
     }
 
+    /** No file in it but the app's own .nomedia, at any depth; false when it cannot be read. */
+    static boolean isEmpty(File dir) {
+        File[] children = dir.listFiles();
+        if (children == null) return false;
+        for (File child : children)
+            if (child.isDirectory() ? !isEmpty(child) : !child.getName().equals(AgvnUnpack.NOMEDIA)) return false;
+        return true;
+    }
+
     /** Removes a folder and all in it; links are removed, not followed. */
     static void delete(File file) {
         if (file == null) return;

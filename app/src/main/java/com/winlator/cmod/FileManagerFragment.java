@@ -1,5 +1,6 @@
 package com.winlator.cmod;
 
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
@@ -37,10 +38,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.winlator.cmod.agvn.AgvnDriveZ;
+import com.winlator.cmod.agvn.AgvnFilePaste;
+import com.winlator.cmod.agvn.AgvnImportDialog;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.core.ExeIconExtractor;
-import com.winlator.cmod.core.FileUtils;
 import com.winlator.cmod.core.StringUtils;
 import com.winlator.cmod.core.WineUtils;
 import com.winlator.cmod.ui.FileManagerLandscapeNavHost;
@@ -48,8 +51,6 @@ import com.winlator.cmod.ui.theme.WinlatorLegacyTheme;
 import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -60,7 +61,6 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.atomic.AtomicLong;
 
 public class FileManagerFragment extends Fragment {
     private static final String ARG_START_PATH = "start_path";
@@ -86,7 +86,7 @@ public class FileManagerFragment extends Fragment {
     private ProgressBar progressBar;
     private TextView progressText;
     private TextView progressPercent;
-    private boolean isOperationCancelled = false;
+    private volatile boolean isOperationCancelled = false;
 
     private interface ContainerAction {
         void onContainerSelected(Container container);
@@ -250,7 +250,7 @@ public class FileManagerFragment extends Fragment {
         return drawable;
     }
 
-    private String normalizeFilePath(String path) {
+    private static String normalizeFilePath(String path) {
         if (path == null) return "";
         try {
             return new File(path).getCanonicalPath();
@@ -418,7 +418,7 @@ public class FileManagerFragment extends Fragment {
 
         File rootFs = new File(requireContext().getFilesDir(), "imagefs");
         driveOptionsPanel.addView(createDriveOptionRow(
-                getString(R.string.agvn_ui_app_fm_drive_z), "RootFS", samePath(currentDriveRoot, rootFs), () -> {
+                getString(R.string.agvn_ui_app_fm_drive_z), getString(R.string.agvn_nc_fm_drive_z_view), samePath(currentDriveRoot, rootFs), () -> {
                     if (rootFs.exists()) openDrive(rootFs, rootFs);
                     else Toast.makeText(getContext(), R.string.agvn_ui_app_fm_rootfs_missing, Toast.LENGTH_SHORT).show();
                 }));
@@ -622,7 +622,7 @@ public class FileManagerFragment extends Fragment {
         }
     }
 
-    private File getRemovableStorageRoot(File file) {
+    private static File getRemovableStorageRoot(File file) {
         if (file == null) return null;
         String path = normalizeFilePath(file.getAbsolutePath());
         if (!path.startsWith("/storage/")) return null;
@@ -636,7 +636,7 @@ public class FileManagerFragment extends Fragment {
         return root.exists() && root.isDirectory() ? root : null;
     }
 
-    private void setDriveMapping(Container container, String letter, String path) {
+    private static void setDriveMapping(Container container, String letter, String path) {
         StringBuilder rebuilt = new StringBuilder();
         for (String[] drive : container.drivesIterator()) {
             if (drive == null || drive.length < 2 || drive[0] == null || drive[1] == null) continue;
@@ -649,7 +649,8 @@ public class FileManagerFragment extends Fragment {
         container.saveData();
     }
 
-    private boolean ensureExternalStorageMapped(Container container, File file) {
+    /** A drive letter for the memory card or USB drive {@code file} is on; also for a game added from there (AGVN). */
+    public static boolean ensureExternalStorageMapped(Container container, File file) {
         File volumeRoot = getRemovableStorageRoot(file);
         if (volumeRoot == null) return true;
 
@@ -826,59 +827,12 @@ public class FileManagerFragment extends Fragment {
         }
     }
 
-    private void createShortcutDirectly(File file, Container container) {
-        try {
-            if (!ensureExternalStorageMapped(container, file)) {
-                Toast.makeText(getContext(), R.string.agvn_ui_app_fm_no_free_drive_letter, Toast.LENGTH_LONG).show();
-                return;
-            }
-
-            String displayName = getSmartDisplayName(file);
-            String unixPath = file.getAbsolutePath();
-            String winePrefix = getContainerWineHome(container) + "/.wine";
-            File shortcutsDir = container.getDesktopDir();
-            if (!shortcutsDir.exists()) shortcutsDir.mkdirs();
-            File desktopFile = new File(shortcutsDir, displayName + ".desktop");
-
-            String entry = "[Desktop Entry]\n"
-                    + "Name=" + displayName + "\n"
-                    + "Exec=env WINEPREFIX=\"" + winePrefix + "\" wine \"" + unixPath + "\"\n"
-                    + "Type=Application\n"
-                    + "Icon=" + displayName + "\n"
-                    + "container_id:" + container.id + "\n"
-                    // AGVN: touch = mouse click at the touched spot by default (see docs/agvn/device-findings.md)
-                    + "\n[Extra Data]\n"
-                    + "simTouchScreen=1\n";
-            if (!com.winlator.cmod.agvn.AgvnLibraryFile.write(desktopFile, entry)) // AGVN: whole or not at all
-                throw new IOException("not written: " + desktopFile);
-            Toast.makeText(getContext(), R.string.agvn_ui_app_fm_game_added, Toast.LENGTH_SHORT).show();
-
-            File iconDir64 = container.getIconsDir(64);
-            if (!iconDir64.exists()) iconDir64.mkdirs();
-            File iconDest = new File(iconDir64, displayName + ".png");
-            boolean iconExtracted = ExeIconExtractor.extractIcon(file, iconDest);
-
-            File iconsDir = new File(SettingsFragment.DEFAULT_WINLATOR_PATH, "icons");
-            if (!iconsDir.exists()) iconsDir.mkdirs();
-            if (iconExtracted) {
-                File userIcon = new File(iconsDir, displayName + ".png");
-                if (!userIcon.exists()) {
-                    try {
-                        FileUtils.copy(iconDest, userIcon);
-                    } catch (Exception ignored) {}
-                }
-            }
-
-            File coversDir = new File(SettingsFragment.DEFAULT_WINLATOR_PATH, "covers");
-            if (!coversDir.exists()) coversDir.mkdirs();
-            File autoCover = new File(coversDir, displayName + ".png");
-            if (autoCover.exists()) autoCover.delete();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
     private void copyToClipboard(File file, boolean isCut) {
+        if (isCut && refusedInDriveZ(file)) return;
+        if (AgvnFilePaste.isLink(file)) {
+            say(requireContext(), getString(R.string.agvn_nc_fm_link, file.getName()));
+            return;
+        }
         this.clipboardFile = file;
         this.isCutOperation = isCut;
         if (fabPaste != null) fabPaste.setVisibility(View.VISIBLE);
@@ -893,14 +847,21 @@ public class FileManagerFragment extends Fragment {
 
         final File source = clipboardFile;
         File dest = new File(currentDir, source.getName());
-        if (dest.exists()) {
+        if (refusedInDriveZ(dest)) return;
+        AgvnFilePaste.Spot spot = AgvnFilePaste.spot(source, currentDir);
+        if (spot == AgvnFilePaste.Spot.INSIDE) {
+            say(requireContext(), getString(R.string.agvn_nc_fm_paste_inside, source.getName()));
+        } else if (spot == AgvnFilePaste.Spot.SAME && isCutOperation) {
+            say(requireContext(), getString(R.string.agvn_nc_fm_paste_here_already, source.getName()));
+        } else if (spot != AgvnFilePaste.Spot.FREE) {
+            // AGVN: a folder is put together with the one there, never replaced by it (see AgvnFilePaste)
+            boolean fits = spot == AgvnFilePaste.Spot.TAKEN && AgvnFilePaste.fits(source, dest);
+            boolean merge = fits && source.isDirectory();
             AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
             builder.setTitle(R.string.agvn_ui_app_fm_file_exists_title);
-            builder.setMessage(getString(R.string.agvn_ui_app_fm_file_exists_message, dest.getName()));
-            builder.setPositiveButton(R.string.agvn_ui_app_fm_replace, (dialog, which) -> {
-                deleteRecursive(dest);
-                executePaste(source, dest);
-            });
+            builder.setMessage(getString(merge ? R.string.agvn_nc_fm_merge_message : R.string.agvn_ui_app_fm_file_exists_message, dest.getName()));
+            if (fits) builder.setPositiveButton(merge ? R.string.agvn_nc_fm_merge : R.string.agvn_ui_app_fm_replace,
+                    (dialog, which) -> executePaste(source, dest));
             builder.setNeutralButton(R.string.agvn_ui_app_rename, (dialog, which) ->
                     executePaste(source, getUniqueDestination(currentDir, source.getName())));
             builder.setNegativeButton(R.string.cancel, null);
@@ -929,6 +890,7 @@ public class FileManagerFragment extends Fragment {
     }
 
     private void executePaste(File source, File dest) {
+        if (!isAdded()) return; // asked before the phone was turned: another file manager is on screen now
         if (isCutOperation && source.renameTo(dest)) {
             Toast.makeText(getContext(), R.string.agvn_ui_app_fm_move_done, Toast.LENGTH_SHORT).show();
             finishPaste(true);
@@ -937,38 +899,75 @@ public class FileManagerFragment extends Fragment {
 
         showProgressDialog(getString(isCutOperation ? R.string.agvn_ui_app_fm_moving : R.string.agvn_ui_app_fm_copying));
         isOperationCancelled = false;
+        final Activity activity = requireActivity();
         new Thread(() -> {
+            boolean pasted = false;
+            Exception failure = null;
             try {
-                long totalBytes = getFolderSize(source);
-                AtomicLong copiedBytes = new AtomicLong(0);
-                copyRecursiveWithProgress(source, dest, totalBytes, copiedBytes);
-                if (isCutOperation && !isOperationCancelled) {
-                    long srcSize = getFolderSize(source);
-                    long dstSize = getFolderSize(dest);
-                    if (srcSize > 0 && srcSize == dstSize && source.canRead()) deleteRecursive(source);
-                    else throw new IOException("Safety Stop: Sizes mismatch (" + srcSize + " vs " + dstSize + ") or source unreadable.");
-                }
-                new Handler(Looper.getMainLooper()).post(() -> {
-                    dismissProgressDialog();
-                    if (!isOperationCancelled) {
-                        Toast.makeText(getContext(), R.string.agvn_ui_app_fm_success, Toast.LENGTH_SHORT).show();
-                        finishPaste(isCutOperation);
-                    } else {
-                        Toast.makeText(getContext(), R.string.agvn_ui_app_fm_cancelled, Toast.LENGTH_SHORT).show();
-                        deleteRecursive(dest);
-                        loadDirectory(currentDir);
+                pasted = AgvnFilePaste.run(source, dest, isCutOperation, new AgvnFilePaste.Listener() {
+                    private long shownMb;
+
+                    @Override
+                    public void onProgress(long doneBytes, long totalBytes) {
+                        if (doneBytes >> 20 == shownMb) return;
+                        shownMb = doneBytes >> 20;
+                        updateProgress(doneBytes, totalBytes);
+                    }
+
+                    @Override
+                    public boolean cancelled() {
+                        return isOperationCancelled;
                     }
                 });
             } catch (Exception e) {
-                final String errorMsg = e.getMessage();
-                new Handler(Looper.getMainLooper()).post(() -> {
-                    dismissProgressDialog();
-                    Toast.makeText(getContext(), getString(R.string.agvn_ui_app_fm_paste_error, errorMsg), Toast.LENGTH_LONG).show();
-                    deleteRecursive(dest);
-                    loadDirectory(currentDir);
-                });
+                failure = e;
             }
+            final boolean done = pasted;
+            final Exception error = failure;
+            new Handler(Looper.getMainLooper()).post(() -> {
+                if (activity.isDestroyed()) return;
+                dismissProgressDialog();
+                if (error instanceof AgvnFilePaste.NoRoom) {
+                    say(activity, activity.getString(R.string.agvn_unpack_err_no_space,
+                            Formatter.formatShortFileSize(activity, ((AgvnFilePaste.NoRoom) error).missing)));
+                } else if (error != null) {
+                    Toast.makeText(activity, activity.getString(R.string.agvn_ui_app_fm_paste_error, error.getMessage()), Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(activity, done ? R.string.agvn_ui_app_fm_success : R.string.agvn_ui_app_fm_cancelled, Toast.LENGTH_SHORT).show();
+                }
+                if (isAdded()) finishPaste(done && isCutOperation);
+            });
         }).start();
+    }
+
+    /** AGVN: off the main thread, a game has thousands of files; a link goes alone, what it leads to stays. */
+    private void executeDelete(File file) {
+        if (!isAdded()) return; // asked before the phone was turned
+        showProgressDialog(getString(R.string.agvn_nc_fm_deleting));
+        progressPercent.setVisibility(View.GONE);
+        progressBar.setIndeterminate(true);
+        progressText.setText(file.getName());
+        isOperationCancelled = false;
+        final Activity activity = requireActivity();
+        new Thread(() -> {
+            AgvnFilePaste.delete(file, () -> isOperationCancelled);
+            new Handler(Looper.getMainLooper()).post(() -> {
+                if (activity.isDestroyed()) return;
+                dismissProgressDialog();
+                if (isAdded()) loadDirectory(currentDir);
+            });
+        }).start();
+    }
+
+    /** AGVN: the app's own system files are shown, not changed; the player is told so. */
+    private boolean refusedInDriveZ(File file) {
+        if (!AgvnDriveZ.holds(file, new File(requireContext().getFilesDir(), "imagefs"))) return false;
+        say(requireContext(), getString(R.string.agvn_nc_fm_drive_z_refused));
+        return true;
+    }
+
+    private void say(Context context, String message) {
+        new AlertDialog.Builder(context).setMessage(message).setPositiveButton("OK", null).show();
     }
 
     private void finishPaste(boolean clearClipboard) {
@@ -1024,66 +1023,8 @@ public class FileManagerFragment extends Fragment {
         });
     }
 
-    private long getFolderSize(File file) {
-        long size = 0;
-        if (file.isDirectory()) {
-            File[] files = file.listFiles();
-            if (files != null) for (File child : files) size += getFolderSize(child);
-        } else {
-            size = file.length();
-        }
-        return size;
-    }
-
-    private void copyRecursiveWithProgress(File src, File dst, long totalBytes, AtomicLong copiedBytes) throws IOException {
-        if (isOperationCancelled) return;
-        if (src.isDirectory()) {
-            if (!dst.exists() && !dst.mkdirs()) throw new IOException("Failed to create dir: " + dst.getName());
-            String[] children = src.list();
-            if (children != null) {
-                for (String child : children) {
-                    copyRecursiveWithProgress(new File(src, child), new File(dst, child), totalBytes, copiedBytes);
-                }
-            }
-        } else {
-            copyFileSafe(src, dst, totalBytes, copiedBytes);
-        }
-    }
-
-    private void copyFileSafe(File source, File dest, long totalBytes, AtomicLong totalCopied) throws IOException {
-        FileInputStream in = null;
-        FileOutputStream out = null;
-        try {
-            in = new FileInputStream(source);
-            out = new FileOutputStream(dest);
-            byte[] buffer = new byte[8192];
-            int len;
-            long oneMb = 1024 * 1024;
-
-            while ((len = in.read(buffer)) > 0) {
-                if (isOperationCancelled) break;
-                out.write(buffer, 0, len);
-                long oldTotal = totalCopied.get();
-                long newTotal = totalCopied.addAndGet(len);
-                if ((newTotal / oneMb) > (oldTotal / oneMb)) updateProgress(newTotal, totalBytes);
-            }
-            out.flush();
-            out.getFD().sync();
-        } finally {
-            if (in != null) in.close();
-            if (out != null) out.close();
-        }
-    }
-
-    private void deleteRecursive(File fileOrDirectory) {
-        if (fileOrDirectory.isDirectory()) {
-            File[] children = fileOrDirectory.listFiles();
-            if (children != null) for (File child : children) deleteRecursive(child);
-        }
-        fileOrDirectory.delete();
-    }
-
     private void renameFile(File file) {
+        if (refusedInDriveZ(file)) return;
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
         builder.setTitle(R.string.agvn_ui_app_rename);
         final EditText input = new EditText(getContext());
@@ -1112,7 +1053,8 @@ public class FileManagerFragment extends Fragment {
                 return true;
             });
             popup.getMenu().add(R.string.agvn_ui_app_fm_add_this_game).setOnMenuItemClickListener(item -> {
-                performContainerAction(file, container -> createShortcutDirectly(file, container));
+                // AGVN: the preview and settings of "Thêm game"; a bare entry was written here, over one of the same name
+                AgvnImportDialog.previewFile((MainActivity) requireActivity(), file, null);
                 return true;
             });
         }
@@ -1129,65 +1071,16 @@ public class FileManagerFragment extends Fragment {
             return true;
         });
         popup.getMenu().add(R.string.agvn_ui_app_delete).setOnMenuItemClickListener(item -> {
+            if (refusedInDriveZ(file)) return true;
             new AlertDialog.Builder(getContext())
                     .setTitle(R.string.agvn_ui_app_delete)
                     .setMessage(getString(R.string.agvn_ui_app_fm_delete_confirm, file.getName()))
-                    .setPositiveButton(R.string.yes, (d, w) -> {
-                        deleteRecursive(file);
-                        loadDirectory(currentDir);
-                    })
+                    .setPositiveButton(R.string.yes, (d, w) -> executeDelete(file))
                     .setNegativeButton(R.string.no, null)
                     .show();
             return true;
         });
         popup.show();
-    }
-
-    private String getSmartDisplayName(File file) {
-        String filename = cleanGameName(file.getName());
-        String lowerName = filename.toLowerCase(Locale.ENGLISH);
-        List<String> genericNames = Arrays.asList(
-                "game", "launcher", "setup", "installer", "start", "run",
-                "speed", "update", "patch", "loader", "client", "app", "main", "boot", "play",
-                "application", "shipping", "x64", "x86", "win64", "win32", "binaries"
-        );
-        boolean isModOrGeneric = false;
-        if (lowerName.contains("mod") || lowerName.contains("fix") || lowerName.contains("crack") || lowerName.contains("patch")) {
-            isModOrGeneric = true;
-        }
-        if (!isModOrGeneric && filename.length() < 4) isModOrGeneric = true;
-        if (!isModOrGeneric) {
-            for (String gen : genericNames) {
-                if (lowerName.equals(gen) || lowerName.startsWith(gen + " ")) {
-                    isModOrGeneric = true;
-                    break;
-                }
-            }
-        }
-        if (isModOrGeneric) {
-            File parent = file.getParentFile();
-            if (parent != null) {
-                String parentName = cleanGameName(parent.getName());
-                List<String> genericFolders = Arrays.asList("bin", "bin32", "bin64", "system", "release", "retail", "win64");
-                if (genericFolders.contains(parentName.toLowerCase(Locale.ENGLISH))) {
-                    File grandParent = parent.getParentFile();
-                    if (grandParent != null) return cleanGameName(grandParent.getName());
-                }
-                return parentName;
-            }
-        }
-        return filename;
-    }
-
-    private String cleanGameName(String filename) {
-        String name = filename;
-        int pos = name.lastIndexOf('.');
-        if (pos > 0) name = name.substring(0, pos);
-        name = name.replace("_", " ").replace(".", " ").replace("-", " ");
-        name = name.replaceAll("(?i)\\b(v\\d+|repack|setup|installer|portable|goty|edition)\\b", "");
-        name = name.replaceAll("[^a-zA-Z0-9 ]", "");
-        name = name.replaceAll("\\s+", " ").trim();
-        return name;
     }
 
     private File getFileIconCacheFile(File file) {

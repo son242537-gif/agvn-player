@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): adding a game and the file manager: pasting and deleting, archives with more in them, locked archives. -->
+<resources>
+    <string name="agvn_nc_fm_merge_message">May folder na \"%1$s\" na rito. Kapag pinagsama, papalitan ng bago ang mga file na magkapareho ang pangalan at mananatili ang iba.</string>
+    <string name="agvn_nc_fm_merge">Pagsamahin</string>
+    <string name="agvn_nc_fm_paste_inside">Hindi mai-paste ang folder na \"%1$s\" sa loob ng sarili nito. Magbukas ng ibang folder, saka i-paste.</string>
+    <string name="agvn_nc_fm_paste_here_already">Nandito na ang \"%1$s\". Magbukas ng ibang folder, saka i-paste.</string>
+    <string name="agvn_nc_fm_link">Shortcut lang papunta sa ibang lugar ang \"%1$s\", kaya hindi ito makokopya o maililipat.</string>
+    <string name="agvn_nc_fm_deleting">Binubura...</string>
+    <string name="agvn_nc_fm_drive_z_view">System ng app, para tingnan lang</string>
+    <string name="agvn_nc_fm_drive_z_refused">Bahagi ito ng system ng app; hindi tatakbo ang mga game kung wala ito. Dito, pagtingin at pagkopya palabas lang ang puwede, hindi pagbura o pagbabago.</string>
+    <string name="agvn_nc_inner_pick">May ilang archive sa loob. Alin dito ang game?</string>
+    <string name="agvn_nc_unpack_maybe_damaged">Kung sigurado kang tama ang password, baka sira ang archive dahil hindi kumpleto ang download.</string>
+    <string name="agvn_nc_unpack_trying_copied">Sinusubukan ang password na kinopya mo…</string>
+    <string name="agvn_nc_unpack_trying_saved">Sinusubukan ang mga natandaang password…</string>
+    <string name="agvn_nc_passwords_title">Mga natandaang password ng archive</string>
+    <string name="agvn_nc_passwords_summary">Sinusubukan ito ng app sa archive na may password. Nasa teleponong ito lang naka-save. I-tap para burahin.</string>
+    <string name="agvn_nc_passwords_forget">Burahin ang mga natandaang password?</string>
+    <string name="agvn_nc_passwords_forget_message">Sa susunod na archive na may password, kailangan mo itong ilagay ulit.</string>
+    <string name="agvn_nc_fix_update_entry">I-update ang game na ito gamit ang config na pinili ng app</string>
+    <string name="agvn_nc_profile_wrong">May mali sa config file na kasama ng game na ito (%1$s). Lalaktawan ito ng app at gagamitin pa rin ang iba.</string>
+    <string name="agvn_nc_profile_new_title">May bagong config para sa game</string>
+    <string name="agvn_nc_profile_new">I-update ang config ng %1$s? Mananatili ang mga binago mo mismo.</string>
+    <string name="agvn_nc_profile_keep">Hayaan na lang</string>
+    <string name="agvn_nc_profile_done">Na-update na ang config ng %1$s. Kung mas pumangit ang takbo ng game, puwede mo itong ibalik dito, o sa \"%2$s\" mamaya.</string>
+    <string name="agvn_nc_profile_undo">Ibalik sa dati</string>
+    <string name="agvn_nc_profile_undone">Naibalik na ang config ng %1$s sa dati bago ang update.</string>
+    <string name="agvn_nc_fix_undo_profile">Gamitin ulit ang config bago ang update</string>
+    <string name="agvn_nc_setup_no_space">Kulang ang bakanteng espasyo: kailangan ng app ng %1$s na bakante para ma-install, pero %2$s na lang ang natitira sa phone. Magbura ng larawan, video o app na hindi ginagamit, saka pindutin ang \"Subukan ulit\".</string>
+    <string name="agvn_nc_setup_damaged">Sira o kulang ang install package ng app. I-download ulit ang AGVN Player at i-install ito sa ibabaw ng app na ito, huwag i-uninstall. Kung ayaw pa rin, pindutin ang \"Ipadala ang logs\".</string>
+    <string name="agvn_nc_setup_other">Hindi natapos ang pag-install dahil nag-report ng error ang phone sa gitna. I-restart ang phone, saka pindutin ang \"Subukan ulit\". Kung ayaw pa rin, pindutin ang \"Ipadala ang logs\".</string>
+    <string name="agvn_nc_setup_resumed">Nagsara ang app noong huling beses bago matapos ang pag-install, kaya itinutuloy na ito ngayon. Panatilihing bukas ang screen na ito hanggang matapos.</string>
+    <string name="agvn_nc_setup_failed_title">Hindi pa tapos ang pag-install ng game runner</string>
+    <string name="agvn_nc_setup_half">Hindi pa mabubuksan ang mga Windows game hangga\'t hindi ito tapos. Kung pipiliin mo ang \"Mamaya na\", itutuloy ito ng app sa susunod na buksan mo.</string>
+</resources>

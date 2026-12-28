@@ -8,8 +8,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * What 7-Zip's error text means for the player. The wordings are 7-Zip 25.01's (UI/Console/ExtractCallbackConsole.cpp,
- * List.cpp), as captured in app/src/test/resources/agvn/7zz. Pure Java (JVM-testable).
+ * What 7-Zip's error text means for the player. The wordings are 7-Zip 26.06's (UI/Console/ExtractCallbackConsole.cpp,
+ * List.cpp), the same as 25.01's captured in app/src/test/resources/agvn/7zz. Pure Java (JVM-testable).
  */
 final class AgvnUnpack7zzErrors {
     /** 7-Zip's exit code when it had not enough memory. */
@@ -52,8 +52,7 @@ final class AgvnUnpack7zzErrors {
             return new AgvnUnpackException(password);
         if ((m = LOCKED_FILE.matcher(text)).find()) {
             String name = m.group(1);
-            // 7-Zip reads in the list's order: a locked file before this one was read and checked with this password
-            return lockedBefore(entries, name) ? new AgvnUnpackException(Reason.DAMAGED, name) : new AgvnUnpackException(password, name);
+            return proven(entries, name) ? new AgvnUnpackException(Reason.DAMAGED, name) : new AgvnUnpackException(password, name);
         }
         if ((m = METHOD.matcher(text)).find()) return new AgvnUnpackException(Reason.UNSUPPORTED_METHOD, m.group(1));
         if (text.contains("Unsupported method") || text.contains("Unsupported feature") || text.contains("Can't allocate required memory")
@@ -81,10 +80,14 @@ final class AgvnUnpack7zzErrors {
         return (exit == 0 || exit == 1 || (exit == 2 && real.length() < text.length())) && !real.contains("ERROR");
     }
 
-    private static boolean lockedBefore(List<AgvnUnpack7zzList.Entry> entries, String name) {
+    /**
+     * The password was right when {@code name} failed: the file checks it on its own, or (7-Zip reads in the list's
+     * order) a locked file before this one was read and checked with it.
+     */
+    private static boolean proven(List<AgvnUnpack7zzList.Entry> entries, String name) {
         if (entries == null) return false;
         for (AgvnUnpack7zzList.Entry e : entries) {
-            if (e.path.equals(name)) return false;
+            if (e.path.equals(name)) return e.checksPassword;
             if (e.encrypted && !e.dir && e.size > 0) return true;
         }
         return false;

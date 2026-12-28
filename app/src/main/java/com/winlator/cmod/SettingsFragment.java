@@ -997,7 +997,7 @@ public class SettingsFragment extends Fragment {
         }
     }
 
-    public static void resetEmulatorsVersion(AppCompatActivity activity) {
+    public static void resetEmulatorsVersion(Context activity) {
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(activity);
         SharedPreferences.Editor editor = preferences.edit();
         editor.remove("current_box64_version");

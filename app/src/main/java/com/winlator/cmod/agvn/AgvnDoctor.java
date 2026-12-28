@@ -87,11 +87,13 @@ public final class AgvnDoctor {
             Map<String, String> ranWith = AgvnSessionTrack.settings();
             if (ranWith.isEmpty()) ranWith = AgvnGoodConfig.snapshot(s);
             String screen = ranWith.containsKey("screenSize") ? ranWith.get("screenSize") : s.container.getScreenSize();
-            AgvnEvidence ev = evidence(s, screen, AgvnWineTail.get().lines(), AgvnWineTail.get().crash(), System.currentTimeMillis());
+            AgvnEvidence ev = evidence(s, screen, AgvnClosing.lines(), AgvnClosing.crash(), System.currentTimeMillis());
+            if (!ev.crashed && !AgvnWineTail.get().crash().isEmpty()) AgvnSessionLog.event("Game văng ("
+                    + AgvnCrashScan.describe(AgvnWineTail.get().crash()) + ") lúc app đang đóng game: không tính là lỗi");
             if (AgvnGodotGame.learn(s, ev.lines)) ev.engine = s.getExtra(AgvnGameImporter.EXTRA_ENGINE); // its error box said so
             ev.lines.addAll(engineLogTails(s, AgvnSessionTrack.startMs()));
             String unity = AgvnSessionTrack.engineCrash(); // seen while the game played, else in its log now
-            if (unity == null) unity = AgvnUnityCrashFiles.inLogs(AgvnEngineLogs.of(s), AgvnSessionTrack.startMs());
+            if (unity == null) unity = AgvnUnityCrashFiles.inLogs(AgvnEngineLogs.of(s), AgvnSessionTrack.startMs(), AgvnClosing.logs());
             AgvnUnityCrash.into(ev, unity);
             AgvnGodotGame.version(ev, AgvnEngineLogs.exe(s), AgvnEngineLogs.gameDir(s));
             ev.godotSwitched = AgvnFixEdits.godotSwitched(ranWith.get("execArgs"));

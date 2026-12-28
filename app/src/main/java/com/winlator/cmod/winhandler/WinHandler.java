@@ -29,7 +29,6 @@ import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
-import java.net.UnknownHostException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.ArrayDeque;
@@ -51,7 +50,9 @@ public class WinHandler {
     public static final byte FLAG_INPUT_TYPE_DINPUT = 0x08;
     public static final byte DEFAULT_INPUT_TYPE = FLAG_INPUT_TYPE_XINPUT;
     private DatagramSocket socket;
-    private final ByteBuffer sendData = ByteBuffer.allocate(64).order(ByteOrder.LITTLE_ENDIAN);
+    /** AGVN: agvn-winhandler.exe takes requests only with it: another app's command to 7946 is dropped. */
+    public final com.winlator.cmod.agvn.AgvnHelperKey agvnKey = new com.winlator.cmod.agvn.AgvnHelperKey();
+    private final ByteBuffer sendData = agvnKey.requests(); // AGVN: 64 bytes, as before, and the key after them
     private final ByteBuffer receiveData = ByteBuffer.allocate(64).order(ByteOrder.LITTLE_ENDIAN);
     private final DatagramPacket sendPacket = new DatagramPacket(sendData.array(), 64);
     private final DatagramPacket receivePacket = new DatagramPacket(receiveData.array(), 64);
@@ -98,6 +99,8 @@ public class WinHandler {
             @Override
             public void onInputDeviceRemoved(int deviceId) {
                 releaseSlot(deviceId);
+                com.winlator.cmod.widget.InputControlsView keys = activity.getInputControlsView();
+                if (keys != null && keys.agvnPad != null) keys.agvnPad.onInputDeviceRemoved(deviceId); // AGVN
             }
 
             @Override
@@ -120,6 +123,7 @@ public class WinHandler {
                 return false;
             sendPacket.setAddress(localhost);
             sendPacket.setPort(port);
+            sendPacket.setLength(com.winlator.cmod.agvn.AgvnHelperKey.length(agvnVersion)); // AGVN
             socket.send(sendPacket);
             return true;
         } catch (IOException e) {
@@ -526,7 +530,8 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
         switch (requestCode) {
             case RequestCodes.INIT: {
                 initReceived = true;
-                agvnVersion = receivePacket.getLength() > 1 ? receiveData.get() : 0; // AGVN: Winlator's exe sends the code alone
+                // AGVN: ours sends the code and its version; Winlator's 64 bytes, of which only the code means anything
+                agvnVersion = receivePacket.getLength() == 2 ? receiveData.get() : 0;
 
                 preferences = PreferenceManager.getDefaultSharedPreferences(activity.getBaseContext());
 
@@ -595,14 +600,7 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
     }
 
     public void start() {
-        try {
-            localhost = InetAddress.getLocalHost();
-        } catch (UnknownHostException e) {
-            try {
-                localhost = InetAddress.getByName("127.0.0.1");
-            } catch (UnknownHostException ex) {
-            }
-        }
+        localhost = com.winlator.cmod.agvn.AgvnLoopback.address(); // AGVN: 127.0.0.1, where winhandler.exe is
 
         running = true;
         startSendThread();
@@ -610,15 +608,21 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
             try {
                 socket = new DatagramSocket(null);
                 socket.setReuseAddress(true);
-                socket.bind(new InetSocketAddress((InetAddress) null, SERVER_PORT));
+                socket.bind(new InetSocketAddress(localhost, SERVER_PORT)); // AGVN: was every address of the phone
 
                 while (running) {
                     socket.receive(receivePacket);
+                    // AGVN: not from winhandler.exe, which holds that port
+                    if (!com.winlator.cmod.agvn.AgvnLoopback.sentFrom(CLIENT_PORT, receivePacket)) continue;
 
                     synchronized (actions) {
                         receiveData.rewind();
                         byte requestCode = receiveData.get();
-                        handleRequest(requestCode, receivePacket.getPort());
+                        try {
+                            handleRequest(requestCode, receivePacket.getPort());
+                        } catch (RuntimeException e) { // AGVN: told before the game's screen is there, or as it goes
+                            Log.w("AGVN", "winhandler.exe's packet " + requestCode + " not taken", e);
+                        }
                     }
                 }
             } catch (IOException e) {
@@ -635,7 +639,8 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
 
         final GamepadState gamepadState = profile.getGamepadState();
         final boolean useVirtualGamepad = profile.isVirtualGamepad()
-                && activity.getInputControlsView().isShowTouchscreenControls();
+                && activity.getInputControlsView().isShowTouchscreenControls()
+                && !activity.getInputControlsView().agvnPadPlays(); // AGVN: a real one has its place
 
         if (useVirtualGamepad) {
             int slot = assignSlot(OSC_DEVICE_ID);
@@ -668,6 +673,16 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
         if (slot >= 0 && writers[slot] != null) {
             writers[slot].writeGamepadState(controller.state);
         }
+    }
+
+    /** AGVN: a gamepad takes over from the on-screen one: the game keeps its first gamepad, and this one is it. */
+    public void agvnTakeSlot(int deviceId) {
+        Integer slot = deviceToSlot.get(OSC_DEVICE_ID);
+        if (slot == null) return; // the on-screen keys are no gamepad
+        releaseSlot(deviceId); // the second one, had since a stick moved before the first button
+        deviceToSlot.remove(OSC_DEVICE_ID);
+        deviceToSlot.put(deviceId, slot);
+        if (writers[slot] != null) writers[slot].reset(); // no on-screen button stays held
     }
 
     private int assignSlot(int deviceId) {

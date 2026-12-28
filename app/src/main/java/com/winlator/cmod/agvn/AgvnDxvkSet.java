@@ -17,18 +17,25 @@ import java.util.List;
  * Vulkan 1.3), 2.3.1 kept them, and they ask d3d10core.dll for "D3D10CoreCreateDevice@20", a name only 1.10.3's
  * d3d10core has: an SRPG Studio game (Direct3D 10, 32-bit) closed with "unimplemented function
  * D3D10CORE.DLL.D3D10CoreCreateDevice@20" and "ゲームの起動に失敗しました。 B-Phese 2" (POCO, 05/11/2026). Wine's own
- * copies now go back before a DXVK set is unpacked, which puts its own over them when it has them. Pure Java.
+ * copies now go back before a DXVK set is unpacked, which puts its own over them when it has them. The set's "DDraw
+ * Wrapper" (cnc-ddraw, dd7to9, D7VK) left its ddraw.dll the same way: an old 2D game without one, opened after a game
+ * with one, drew through the other's, as the launch looked for "None" where the setting says "none". Pure Java.
  */
 public final class AgvnDxvkSet {
     /** Wine's own, put back before any DXVK set. */
-    static final String[] WINE_OWN = {"d3d10.dll", "d3d10_1.dll"};
-    /** Container extra: its DXVK set was unpacked by an app that puts {@link #WINE_OWN} back first. */
-    static final String EXTRA = "agvnDxvkSet", DONE = "1";
+    static final String[] WINE_OWN = {"d3d10.dll", "d3d10_1.dll", "ddraw.dll"};
+    /** Container extra: its set was unpacked by an app that puts {@link #WINE_OWN} back first ("1": not ddraw.dll). */
+    static final String EXTRA = "agvnDxvkSet", DONE = "2";
     /** Wine's file and the one it replaced in the prefix, until the set is unpacked; then the line for the log. */
     private static final List<File[]> replaced = new ArrayList<>();
     private static volatile String note;
 
     private AgvnDxvkSet() {}
+
+    /** The "DDraw Wrapper" choices that mean Wine's own ddraw.dll: they have no archive to unpack. */
+    public static boolean wineDdraw(String wrapper) {
+        return wrapper.equalsIgnoreCase("none") || wrapper.equalsIgnoreCase("wined3d");
+    }
 
     /** True once for a container whose set an older app unpacked: the set is unpacked again, as for a new one. */
     public static boolean stale(Container container) {
@@ -45,8 +52,8 @@ public final class AgvnDxvkSet {
         List<String> kept = kept(replaced);
         replaced.clear();
         if (!kept.isEmpty()) {
-            note = "Bộ DXVK: " + String.join(", ", kept) + " của bản DXVK trước còn lại, đã thay bằng bản của Wine"
-                    + " (bộ DXVK đang dùng không có các file này)";
+            note = "Bộ DXVK: " + String.join(", ", kept) + " của bộ trước còn lại, đã thay bằng bản của Wine"
+                    + " (bộ đang dùng không có các file này)";
         }
     }
 

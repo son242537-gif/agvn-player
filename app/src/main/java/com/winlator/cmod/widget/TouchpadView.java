@@ -18,6 +18,7 @@ import android.widget.FrameLayout;
 import androidx.preference.PreferenceManager;
 
 import com.winlator.cmod.R;
+import com.winlator.cmod.agvn.AgvnTouchDrag;
 import com.winlator.cmod.core.AppUtils;
 import com.winlator.cmod.math.Mathf;
 import com.winlator.cmod.math.XForm;
@@ -43,6 +44,7 @@ public class TouchpadView extends View {
     private Finger fingerPointerButtonRight;
     private float scrollAccumY = 0;
     private boolean scrolling = false;
+    private final AgvnTouchDrag agvnDrag = new AgvnTouchDrag(); // AGVN
     private final XServer xServer;
     private Runnable fourFingersTapCallback;
     private final float[] xform = XForm.getInstance();
@@ -139,6 +141,7 @@ public class TouchpadView extends View {
         private int lastX;
         private int lastY;
         private final long touchTime;
+        private boolean dragging; // AGVN: it drags something in the game (agvn/AgvnTouchDrag)
 
         public Finger(float x, float y) {
             float[] transformedPoint = XForm.transformPoint(xform, x, y);
@@ -247,6 +250,12 @@ public class TouchpadView extends View {
         return count;
     }
 
+    /** AGVN: a finger down here drags something in the game, the button still held (agvn/AgvnTouchDrag). */
+    private boolean agvnDragging() {
+        for (Finger finger : fingers) if (finger != null && finger.dragging) return xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT);
+        return false;
+    }
+
     private void resetTouchscreenTimeout() {
         //Log.d("TouchpadView", "Touch detected, resetting timeout.");
         if (timeoutHandler != null && hideControlsRunnable != null) {
@@ -342,8 +351,10 @@ public class TouchpadView extends View {
                 for (int i = 0; i < MAX_FINGERS; i++) {
                     if (i == pointerId || event.findPointerIndex(i) < 0) dropFinger(i);
                 }
+                if (agvnDragging()) return true; // AGVN: one landing beside a finger that drags waits until it lifts
                 fingers[pointerId] = new Finger(event.getX(actionIndex), event.getY(actionIndex));
                 numFingers = countFingers();
+                agvnDrag.landed(findSecondFinger(fingers[pointerId])); // AGVN
                 xServer.agvnLook.fingerDown(); // AGVN
                 if (simTouchScreen) {
                     final Finger agvnFinger = fingers[pointerId]; // AGVN
@@ -592,6 +603,7 @@ public class TouchpadView extends View {
             if (currDistance < MAX_TWO_FINGERS_SCROLL_DISTANCE) {
                 scrollAccumY += ((finger1.y + finger2.y) * 0.5f) - (finger1.lastY + finger2.lastY) * 0.5f;
 
+                if (Math.abs(scrollAccumY) > 100) agvnDrag.scrolled(); // AGVN
                 if (scrollAccumY < -100) {
                     xServer.injectPointerButtonPress(Pointer.Button.BUTTON_SCROLL_DOWN);
                     xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_SCROLL_DOWN);
@@ -611,7 +623,24 @@ public class TouchpadView extends View {
             }
         }
 
+        // AGVN: a finger that begins to drag (agvn/AgvnTouchDrag) ends a "scroll" that was only another one's touch near it
+        boolean agvnDrags = !finger1.dragging && AgvnTouchDrag.begins(
+                xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT), finger1.travelDistance(), agvnTapSlop(),
+                System.currentTimeMillis() - finger1.touchTime);
+        if (agvnDrags && agvnDrag.goesOn(finger1, numFingers)) scrolling = false;
+
         if (!scrolling && numFingers <= 2 && !skipPointerMove) {
+            // AGVN: from here on the finger drags, alone (agvn/AgvnTouchDrag). With the simulated touchscreen the other one
+            // would pull the pointer to itself: it is forgotten, and this one lets the button go. On a touchpad that other
+            // finger, lying there, is what makes the drag
+            if (agvnDrags) {
+                finger1.dragging = true;
+                if (simTouchScreen && finger2 != null) {
+                    if (fingerPointerButtonLeft != null) fingerPointerButtonLeft = finger1;
+                    for (byte i = 0; i < MAX_FINGERS; i++) if (fingers[i] == finger2) fingers[i] = null;
+                    numFingers = countFingers();
+                }
+            }
             int dx = finger1.deltaX();
             int dy = finger1.deltaY();
 

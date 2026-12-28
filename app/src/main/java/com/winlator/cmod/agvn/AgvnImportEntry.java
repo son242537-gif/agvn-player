@@ -6,11 +6,11 @@ import android.os.Environment;
 
 import com.winlator.cmod.R;
 import com.winlator.cmod.container.ContainerManager;
-import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -74,41 +74,54 @@ public final class AgvnImportEntry {
 
     /**
      * The row for a file picked in "Chọn thư mục khác" (slow: off the main thread). An exe: the folder's game or one of
-     * its games when it is one of them, else a game of its own named after the exe. index.html, Game.ini or an RPG Maker
-     * archive: the game of that folder (MV's www/ counts as the folder above it), also a phone copy without an exe.
+     * its games when it is one of them, else a game of its own named after the exe; so is a .bat or .msi, which the file
+     * manager offers too. index.html, Game.ini or an RPG Maker archive: the game of that folder (MV's www/ counts as the
+     * folder above it), also a phone copy without an exe.
      */
     public static AgvnImportEntry forFile(Context ctx, File file) {
         AgvnLibraryIndex library = new AgvnLibraryIndex(new ContainerManager(ctx).loadShortcuts());
-        boolean exe = file.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".exe");
-        File dir = exe ? file.getParentFile() : AgvnLightGame.folderOf(file);
-        return build(ctx, dir, library, AgvnProfileCatalog.get(ctx), exe ? file.getName() : null).get(0);
+        boolean program = !AgvnLightGame.isGameFile(file.getName());
+        File dir = program ? folderOf(file) : AgvnLightGame.folderOf(file);
+        String picked = program ? AgvnProfileSettings.relative(dir, file) : null;
+        return build(ctx, dir, library, AgvnProfileCatalog.get(ctx), picked).get(0);
+    }
+
+    /**
+     * The folder of the game {@code exe} belongs to, the one "Thêm game" lists it by: the exe's own, but for an Unreal
+     * game's exe in Game/Binaries/Win64 the folder above Game. By the exe's folder that was a game called "Win64", of no
+     * known engine.
+     */
+    static File folderOf(File exe) {
+        File dir = exe.getAbsoluteFile().getParentFile(), binaries = dir != null ? dir.getParentFile() : null;
+        File project = binaries != null ? binaries.getParentFile() : null;
+        if (project == null || !dir.getName().equalsIgnoreCase("Win64") || !binaries.getName().equalsIgnoreCase("Binaries")
+                || GameExeResolver.findShipping(project) == null) return dir;
+        File root = project.getParentFile();
+        boolean packaged = root != null && !AgvnNoMedia.shared(root) && (new File(root, "Engine").isDirectory()
+                || new File(root, project.getName() + ".exe").isFile());
+        return packaged ? root : project;
+    }
+
+    /**
+     * {@code picked}, an exe picked by hand in {@code dir}, as {@link #variant} has it: null when it starts the folder's
+     * own game ({@code exe}; an Unreal folder always starts Shipping: its root exe is a bootstrap), else the exe. A folder
+     * like Download has no game of its own: its only exe was added as a game called "Download". A .bat or .msi is what the
+     * player wants started.
+     */
+    static String variantOf(File dir, String picked, String exe, GameExeResolver.Engine engine, boolean hasProfile, int games) {
+        boolean bootstrap = engine == GameExeResolver.Engine.UNREAL && GameExeResolver.isExe(picked);
+        boolean folderGame = games <= 1 && (picked.equalsIgnoreCase(exe) || bootstrap);
+        return folderGame && (hasProfile || !AgvnNoMedia.shared(dir)) ? null : picked;
     }
 
     /** The folder's game, one row per game when it holds several, or only the row of {@code picked} (an exe name). */
     static List<AgvnImportEntry> build(Context ctx, File dir, AgvnLibraryIndex library, AgvnProfileCatalog catalog,
                                                String picked) {
-        File profileFile = new File(dir, AgvnProfile.FILE_NAME);
-        boolean hasProfile = profileFile.isFile();
+        AgvnProfile p = AgvnGameImporter.profileFor(dir, catalog, new HashMap<>()); // what is wrong in it: the preview says
+        boolean hasProfile = p != null;
         GameExeResolver.Engine engine = GameExeResolver.detectEngine(dir);
-        String title = null;
-        String exe = null;
-        if (hasProfile) {
-            try {
-                AgvnProfile p = AgvnProfile.parse(FileUtils.readString(profileFile));
-                if (p.name != null && !p.name.trim().isEmpty()) title = p.name.trim();
-                if (p.exe != null && !p.exe.trim().isEmpty()) exe = p.exe.trim();
-            } catch (Exception ignored) {
-                // a broken profile is reported when the player taps the game
-            }
-        } else {
-            AgvnProfile p = catalog.find(dir);
-            if (p != null) {
-                hasProfile = true;
-                title = p.name.trim();
-                if (p.exe != null && !p.exe.trim().isEmpty()) exe = p.exe.trim();
-            }
-        }
-        if (title == null) title = AgvnGameTitle.pretty(dir.getName());
+        String title = hasProfile ? p.name.trim() : AgvnGameTitle.pretty(AgvnGameTitle.folderName(dir));
+        String exe = hasProfile && p.exe != null && !p.exe.trim().isEmpty() ? p.exe.trim() : null;
         if (exe == null) exe = GameExeResolver.resolveExe(dir, engine);
         String detail = engineLabel(ctx, engine, dir) + " · " + place(ctx, dir);
         List<String> games = hasProfile ? Collections.<String>emptyList() : GameExeResolver.gameExes(dir, engine);
@@ -117,9 +130,8 @@ public final class AgvnImportEntry {
         // UnityCrashHandler64.exe, picked by hand, closed at once at each start)
         if (picked != null && GameExeResolver.neverAGame(picked) && exe != null && games.size() <= 1) picked = exe;
         if (picked != null) {
-            // the folder's game when it starts this exe (an Unreal folder always starts Shipping: its root exe is a bootstrap)
-            boolean folderGame = games.size() <= 1 && (picked.equalsIgnoreCase(exe) || engine == GameExeResolver.Engine.UNREAL);
-            rows.add(row(dir, title, detail, hasProfile, picked, engine, folderGame ? null : picked, library));
+            String variant = variantOf(dir, picked, exe, engine, hasProfile, games.size());
+            rows.add(row(dir, title, detail, hasProfile, picked, engine, variant, library));
         } else if (games.size() > 1) {
             for (String game : games) rows.add(row(dir, title, detail, false, game, engine, game, library));
         } else {
@@ -130,7 +142,7 @@ public final class AgvnImportEntry {
 
     private static AgvnImportEntry row(File dir, String title, String detail, boolean hasProfile, String exe,
                                        GameExeResolver.Engine engine, String variant, AgvnLibraryIndex library) {
-        String shown = variant != null ? AgvnProfile.variantName(title, variant) : title;
+        String shown = variant != null ? AgvnGameTitle.ofExe(dir, title, variant) : title;
         return new AgvnImportEntry(dir, shown, detail, hasProfile, exe != null ? new File(dir, exe) : null, engine,
                 library.find(dir, variant), variant);
     }

@@ -30,10 +30,11 @@ import java.util.List;
  */
 public final class AgvnBlackScreen {
     private static final String TAG = "AGVN", EXTRA_ASK = "agvnBlackScreen";
-    private static final int ROWS = 5;
+    private static final int ROWS = 5, FINE_ROWS = 40;
     private static final List<Integer> FOUR_BYTES = Arrays.asList(1, 2, 5, 0x2b);
     private static volatile Window directWindow;
     private static volatile Drawable directFrame;
+    private static AgvnBlackScreen current;
 
     private final XServerDisplayActivity activity;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -55,12 +56,28 @@ public final class AgvnBlackScreen {
 
     AgvnBlackScreen(XServerDisplayActivity activity) {
         this.activity = activity;
+        current = this;
         directWindow = null;
         directFrame = null;
         Shortcut s = activity.agvnShortcut();
         rules = new AgvnBlackScreenRules(s != null ? AgvnStartTimes.last(activity, s.file.getPath()) : 0);
         ask = s != null && !"0".equals(s.getExtra(EXTRA_ASK));
         if (s != null) handler.postDelayed(poll, AgvnBlackScreenRules.POLL_MS);
+    }
+
+    /**
+     * Whether the running game has shown no picture yet: its window is one colour all over, black for one. Looked at on
+     * {@link #FINE_ROWS} rows, so a line of text on black is a picture; so is a frame the CPU cannot read.
+     */
+    static boolean blank() {
+        if (current == null || current.rules.shown()) return false;
+        try {
+            AgvnBlackScreenRules.Look look = current.look(FINE_ROWS);
+            return look == AgvnBlackScreenRules.Look.BLACK || look == AgvnBlackScreenRules.Look.PLAIN;
+        } catch (RuntimeException e) {
+            Log.w(TAG, "black screen look failed", e);
+            return false;
+        }
     }
 
     private void poll() {
@@ -80,7 +97,7 @@ public final class AgvnBlackScreen {
             // memory that grows fast, or files opened one after another (a Wolf RPG game's 2,000 icons): loading
             boolean loading = grewMb >= AgvnBlackScreenRules.LOADING_MB
                     || AgvnFileLoad.loadingNow(SystemClock.uptimeMillis(), AgvnBlackScreenRules.LOADING_SAMPLE_MS);
-            AgvnBlackScreenRules.Step step = rules.next(look(), elapsed, refused, box, loading);
+            AgvnBlackScreenRules.Step step = rules.next(look(ROWS), elapsed, refused, box, loading);
             if (step == AgvnBlackScreenRules.Step.OFFER) offer(elapsed, refused);
             else if (step == AgvnBlackScreenRules.Step.WAIT) handler.postDelayed(poll, AgvnBlackScreenRules.POLL_MS);
             else if (rules.blackNow()) notAsked(elapsed);
@@ -89,7 +106,7 @@ public final class AgvnBlackScreen {
         }
     }
 
-    private AgvnBlackScreenRules.Look look() {
+    private AgvnBlackScreenRules.Look look(int count) {
         XServer xServer = activity.getXServer();
         if (xServer == null) return AgvnBlackScreenRules.Look.UNKNOWN;
         try (XLock lock = xServer.lock(XServer.Lockable.WINDOW_MANAGER, XServer.Lockable.DRAWABLE_MANAGER)) {
@@ -98,12 +115,12 @@ public final class AgvnBlackScreen {
             Window game = into != null && frame != null ? AgvnGameWindow.topLevel(into) : null;
             if (game != null) { // it draws with Vulkan or OpenGL: its window holds nothing, its last frame shows
                 window = rect(game);
-                return xServer.drawableManager.getDrawable(frame.id) == frame ? look(frame) : AgvnBlackScreenRules.Look.UNKNOWN;
+                return xServer.drawableManager.getDrawable(frame.id) == frame ? look(frame, count) : AgvnBlackScreenRules.Look.UNKNOWN;
             }
             game = AgvnGameWindow.find(xServer.windowManager.rootWindow);
             if (game == null) return AgvnBlackScreenRules.Look.NO_WINDOW;
             window = rect(game);
-            return look(game.getContent()); // GDI: what the window holds
+            return look(game.getContent(), count); // GDI: what the window holds
         }
     }
 
@@ -112,14 +129,14 @@ public final class AgvnBlackScreen {
     }
 
     /**
-     * {@link #ROWS} rows across the image ({@link AgvnBlackScreenRules#look}): unknown when one cannot be read or its
+     * {@code count} rows across the image ({@link AgvnBlackScreenRules#look}): unknown when one cannot be read or its
      * pixels are not 4 bytes (RGBA, RGBX, BGRA, RGBA 10:10:10:2).
      */
-    private static AgvnBlackScreenRules.Look look(Drawable image) {
+    private static AgvnBlackScreenRules.Look look(Drawable image, int count) {
         if (image == null || !FOUR_BYTES.contains(image.format)) return AgvnBlackScreenRules.Look.UNKNOWN;
-        ByteBuffer[] rows = new ByteBuffer[ROWS];
-        for (int i = 1; i <= ROWS; i++) {
-            rows[i - 1] = image.agvnReadRow(image.height * i / (ROWS + 1));
+        ByteBuffer[] rows = new ByteBuffer[count];
+        for (int i = 1; i <= count; i++) {
+            rows[i - 1] = image.agvnReadRow(image.height * i / (count + 1));
             if (rows[i - 1] == null) return AgvnBlackScreenRules.Look.UNKNOWN;
         }
         return AgvnBlackScreenRules.look(rows, image.width);

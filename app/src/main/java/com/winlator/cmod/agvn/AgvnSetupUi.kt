@@ -42,8 +42,12 @@ class AgvnSetupState {
     var coreProgress by mutableIntStateOf(0)
     var coreDone by mutableStateOf(false)
     var coreFailed by mutableStateOf(false)
+    var coreCutOff by mutableStateOf(false)
     var containerDone by mutableStateOf(false)
     var containerFailed by mutableStateOf(false)
+
+    /** Why it failed, and what to do. */
+    var problem by mutableStateOf("")
     var accessDone by mutableStateOf(false)
     var accessAsked by mutableStateOf(false)
     var accessSkipped by mutableStateOf(false)
@@ -54,6 +58,7 @@ class AgvnSetupState {
 
 interface AgvnSetupActions {
     fun onRetry()
+    fun onSendLogs()
     fun onAllowAccess()
     fun onAccessLater()
     fun onStartPlaying()

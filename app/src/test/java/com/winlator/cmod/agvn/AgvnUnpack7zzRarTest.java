@@ -98,6 +98,13 @@ public class AgvnUnpack7zzRarTest {
         bytes[bytes.length - 2000] ^= 0x10;
         AgvnUnpackFixtures.delete(r.dir);
         assertEquals(Reason.DAMAGED, failure(AgvnUnpackFixtures.write(new File(downloads, "Hong.rar"), bytes), "agvn.io", "b.bin"));
+        // in the very first locked file too
+        File first = AgvnRar5Fixture.write(new File(downloads, "Dau.rar"), "agvn.io", "b.bin", big);
+        bytes = AgvnUnpackFixtures.readBytes(first);
+        bytes[bytes.length - 2000] ^= 0x10;
+        AgvnUnpackFixtures.write(first, bytes);
+        assertEquals(Reason.DAMAGED, failure(first, "agvn.io", "b.bin"));
+        assertEquals(Reason.WRONG_PASSWORD, failure(first, "AGVN.io", null));
     }
 
     @Test
