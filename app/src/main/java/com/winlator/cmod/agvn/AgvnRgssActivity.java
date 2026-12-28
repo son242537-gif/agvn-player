@@ -129,6 +129,14 @@ public class AgvnRgssActivity extends SDLActivity {
         return true;
     }
 
+    /** mkxp-z's own box, in English and with only an OK: an error it has written down is told by {@link #finish}. */
+    @Override
+    public int messageboxShowMessageBox(int flags, String title, String message, int[] buttonFlags, int[] buttonIds,
+            String[] buttonTexts, int[] colors) {
+        if (errorFile != null && errorFile.isFile()) return -1;
+        return super.messageboxShowMessageBox(flags, title, message, buttonFlags, buttonIds, buttonTexts, colors);
+    }
+
     /** What the toolkit asks of mkxp-z: keys through SDL, RGSS's B button for the menu, SDL's keyboard. */
     private final class Host implements AgvnLightTools.Host {
         @Override
