@@ -90,6 +90,23 @@ public class AgvnUnpackedKindTest {
                 AgvnUnpackedKind.classify(dir("installer", "setup.exe", "data1.zip", "data2.zip")).kind);
     }
 
+    /** game.rar and viet-hoa.rar, the second picked first and an archive in it too: game.rar was not offered again. */
+    @Test
+    public void theArchivesLeftAreOfferedUntilOneHoldsTheGame() throws Exception {
+        File outer = dir("pack", "game.rar", "viet-hoa.rar"), vh = dir("vh", "fonts.zip"), fonts = dir("fonts", "a.ttf");
+        AgvnUnpackedKind packed = AgvnUnpackedKind.classify(vh), nothing = AgvnUnpackedKind.classify(fonts);
+        AgvnUnpackCheck.Offer first = AgvnUnpackCheck.next(outer, AgvnUnpackedKind.classify(outer), 0, null);
+        assertEquals(2, first.archives.size());
+        AgvnUnpackCheck.Offer inner = AgvnUnpackCheck.next(vh, packed, first.depth, first.without(new File(outer, "viet-hoa.rar")));
+        assertEquals(Collections.singleton(new File(vh, "fonts.zip")), inner.archives.keySet());
+        AgvnUnpackCheck.Offer left = AgvnUnpackCheck.next(fonts, nothing, inner.depth, inner.without(new File(vh, "fonts.zip")));
+        assertEquals(Collections.singleton(new File(outer, "game.rar")), left.archives.keySet());
+        assertEquals("closed without unpacking it: the same", left.archives, inner.rest.archives);
+        assertEquals(outer, left.outer);
+        assertNull("all were opened", AgvnUnpackCheck.next(fonts, nothing, left.depth, left.without(new File(outer, "game.rar"))));
+        assertNull("too deep", AgvnUnpackCheck.next(vh, packed, inner.depth, null));
+    }
+
     @Test
     public void anotherSystemsVersionIsNamed() throws Exception {
         AgvnUnpackedKind k = AgvnUnpackedKind.classify(dir("mac", "Hoa.app/Contents/MacOS/Hoa", "Hoa.app/Contents/Info.plist"));

@@ -23,8 +23,8 @@ import java.util.function.IntConsumer;
  * ({@link AgvnUnpackFlow#unpacked}), and only then may the archive be deleted ({@link AgvnUnpackFlow#askDelete}). When
  * {@link AgvnGameScanner} finds none, the player is told what the archive held instead ({@link AgvnUnpackedKind}): the
  * Android version (an .apk, installed like any app, not added here), archives inside the archive (the one the player
- * agrees to or picks is unpacked too, with the same password tried first, and what lies beside it stays), the macOS or
- * Linux version, or nothing the app knows.
+ * agrees to or picks is unpacked too, with the same password tried first, and what lies beside it stays; the others are
+ * offered again while no game is found, {@link Offer}), the macOS or Linux version, or nothing the app knows.
  */
 final class AgvnUnpackCheck {
     private static final String TAG = "AGVN";
@@ -45,14 +45,46 @@ final class AgvnUnpackCheck {
     }
 
     static void start(MainActivity a, File archive, Runnable onImported, AgvnUnpackFlow.After after) {
-        new AgvnUnpackCheck(a, onImported, after).step(archive, null, null, Collections.emptyMap(), 0);
+        new AgvnUnpackCheck(a, onImported, after).step(archive, null, null);
     }
 
-    /** {@code outer}: the folder {@code archive} was found in after that was unpacked itself, with {@code others} in it. */
-    private void step(File archive, String password, File outer, Map<File, Long> others, int depth) {
+    /** Archives found in {@code outer}, a folder without a game, {@code depth} archives deep; then those of {@code rest}. */
+    static final class Offer {
+        final File outer;
+        final Map<File, Long> archives;
+        final int depth;
+        /** What is left of the folder {@code outer} came out of; null for nothing. */
+        final Offer rest;
+
+        Offer(File outer, Map<File, Long> archives, int depth, Offer rest) {
+            this.outer = outer;
+            this.archives = archives;
+            this.depth = depth;
+            this.rest = rest;
+        }
+
+        /** What is left to offer once {@code archive} is unpacked; null for nothing. */
+        Offer without(File archive) {
+            Map<File, Long> others = new LinkedHashMap<>(archives);
+            others.remove(archive);
+            return others.isEmpty() ? rest : new Offer(outer, others, depth, rest);
+        }
+    }
+
+    /**
+     * What is offered after {@code dir}, {@code depth} archives deep, turned out to hold no game: the archives in it, and
+     * after them (too deep: at once) {@code left}, where the game may be: the player picked one without it.
+     */
+    static Offer next(File dir, AgvnUnpackedKind what, int depth, Offer left) {
+        boolean inner = what != null && what.kind == AgvnUnpackedKind.Kind.INNER_ARCHIVE && depth < MAX_INNER;
+        return inner ? new Offer(dir, what.archives, depth + 1, left) : left;
+    }
+
+    /** {@code from}: what {@code archive} was picked from; null for the one the player chose. */
+    private void step(File archive, String password, Offer from) {
         AgvnUnpackDialog.start(a, archive, password, (result, used) -> IO.execute(() -> {
-            if (outer == null) original = result.archiveFiles;
-            File dir = outer != null ? settle(outer, result.archiveFiles, result.dir, AgvnGameImporter.getGamesRoot()) : result.dir;
+            if (from == null) original = result.archiveFiles;
+            File dir = from != null ? settle(from.outer, result.archiveFiles, result.dir, AgvnGameImporter.getGamesRoot()) : result.dir;
             List<AgvnImportEntry> games = Collections.emptyList();
             AgvnUnpackedKind kind = null;
             try {
@@ -63,11 +95,12 @@ final class AgvnUnpackCheck {
             }
             List<AgvnImportEntry> found = games;
             AgvnUnpackedKind what = kind;
+            Offer next = next(dir, kind, from != null ? from.depth : 0, from != null ? from.without(archive) : null);
             a.runOnUiThread(() -> {
                 Runnable then = () -> {
                     if (a.isFinishing() || a.isDestroyed()) return;
                     if (after != null) after.unpacked(found.size());
-                    if (!found.isEmpty() || !tell(dir, what, used, outer, others, depth))
+                    if (!found.isEmpty() || !tell(dir, what, used, next))
                         AgvnUnpackFlow.unpacked(a, dir, found, onImported);
                 };
                 if (found.isEmpty()) then.run();
@@ -76,8 +109,8 @@ final class AgvnUnpackCheck {
         }));
     }
 
-    /** Says what a folder without a game holds; false when there is nothing to say beyond "no game found". */
-    private boolean tell(File dir, AgvnUnpackedKind what, String password, File outer, Map<File, Long> others, int depth) {
+    /** Says what a folder without a game holds, then {@code next}; false when there is nothing beyond "no game found". */
+    private boolean tell(File dir, AgvnUnpackedKind what, String password, Offer next) {
         String place = AgvnUnpackFlow.place(dir);
         AlertDialog.Builder dialog = new AlertDialog.Builder(a).setNegativeButton(R.string.agvn_close, null);
         switch (what != null ? what.kind : AgvnUnpackedKind.Kind.NOTHING) {
@@ -95,30 +128,25 @@ final class AgvnUnpackCheck {
             case OTHER_OS:
                 dialog.setTitle(R.string.agvn_unpacked_other_os_title).setMessage(a.getString(R.string.agvn_unpacked_other_os, what.system, place));
                 break;
-            case INNER_ARCHIVE:
-                if (depth < MAX_INNER) {
-                    offer(dir, what.archives, password, depth + 1);
-                    return true;
-                } // too deep: as if nothing was there
             default:
-                if (others.isEmpty()) return false;
-                offer(outer, others, password, depth); // the player picked one without the game: it is in another
+                if (next == null) return false;
+                offer(next, password);
                 return true;
         }
-        if (!others.isEmpty()) dialog.setOnDismissListener(d -> offer(outer, others, password, depth));
+        if (next != null) dialog.setOnDismissListener(d -> offer(next, password));
         dialog.show();
         return true;
     }
 
-    /** {@code archives} lie in {@code outer}, which has no game: the player agrees to unpack the one, or picks which. */
-    private void offer(File outer, Map<File, Long> archives, String password, int depth) {
-        File[] files = archives.keySet().toArray(new File[0]);
-        IntConsumer unpack = which -> {
-            Map<File, Long> others = new LinkedHashMap<>(archives);
-            others.remove(files[which]);
-            step(files[which], password, outer, others, depth);
+    /** The player agrees to unpack the one archive of {@code o}, or picks which; closed, those around it are offered. */
+    private void offer(Offer o, String password) {
+        File[] files = o.archives.keySet().toArray(new File[0]);
+        IntConsumer unpack = which -> step(files[which], password, o);
+        Runnable close = () -> {
+            if (o.rest != null) offer(o.rest, password);
         };
-        AlertDialog.Builder dialog = new AlertDialog.Builder(a).setNegativeButton(R.string.agvn_close, null);
+        AlertDialog.Builder dialog = new AlertDialog.Builder(a).setNegativeButton(R.string.agvn_close, (d, w) -> close.run())
+                .setOnCancelListener(d -> close.run());
         if (files.length == 1) {
             dialog.setTitle(R.string.agvn_unpacked_inner_title)
                     .setMessage(a.getString(R.string.agvn_unpacked_inner, files[0].getName()))
@@ -126,8 +154,8 @@ final class AgvnUnpackCheck {
         } else {
             String[] labels = new String[files.length];
             for (int i = 0; i < files.length; i++) // with its folder: "2. Việt hóa/VH.rar (12 MB)"
-                labels[i] = files[i].getPath().substring(outer.getPath().length() + 1)
-                        + " (" + Formatter.formatShortFileSize(a, archives.get(files[i])) + ")";
+                labels[i] = files[i].getPath().substring(o.outer.getPath().length() + 1)
+                        + " (" + Formatter.formatShortFileSize(a, o.archives.get(files[i])) + ")";
             dialog.setTitle(R.string.agvn_nc_inner_pick).setItems(labels, (d, which) -> unpack.accept(which));
         }
         dialog.show();
