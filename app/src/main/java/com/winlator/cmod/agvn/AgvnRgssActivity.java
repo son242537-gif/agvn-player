@@ -86,6 +86,7 @@ public class AgvnRgssActivity extends SDLActivity {
         nativeSetenv("AGVN_RGSS_FPS_FILE", fpsFile.getPath());
         nativeSetenv("AGVN_RGSS_FAST_FILE", fastFile.getPath()); // agvn_fast.rb
         nativeSetenv("AGVN_RGSS_FILES_LOG", config.filesLog.getPath()); // agvn_files.rb
+        if (driveC != null) nativeSetenv("AGVN_RGSS_DRIVE_C", driveC); // agvn_env.rb
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_RGSS, config.gameDir); // "Tự sửa lỗi" reads how it ends
         tools = AgvnLightTools.attach(this, AgvnLayouts.RPG, getIntent().getStringExtra("shortcut_name"), config.gameDir, new Host());
         AgvnLightSession.started(this);

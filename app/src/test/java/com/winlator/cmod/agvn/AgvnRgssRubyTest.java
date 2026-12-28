@@ -6,6 +6,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import com.winlator.cmod.agvn.AgvnRgssRuby.OnError;
+import com.winlator.cmod.xenvironment.ImageFs;
 
 import org.junit.Test;
 
@@ -76,7 +77,10 @@ public class AgvnRgssRubyTest {
     public void thePreloadScriptsAreThere() {
         File assets = new File("src/main/assets/agvn/mkxp-z");
         for (String name : AgvnRgssFiles.PRELOAD) assertTrue(name, new File(assets, name).isFile());
-        List<String> shared = Arrays.asList("agvn_fast.rb", "agvn_screen.rb", "mkxp_wrap.rb", "win32_wrap.rb");
+        List<String> shared = Arrays.asList("agvn_fast.rb", "agvn_screen.rb", "agvn_env.rb", "mkxp_wrap.rb",
+                "win32_wrap.rb");
+        assertTrue("left out of a list", Arrays.asList(AgvnRgssFiles.PRELOAD).containsAll(shared)
+                && Arrays.asList(AgvnRgssFiles.PRELOAD_OLD).containsAll(shared));
         for (String name : AgvnRgssFiles.PRELOAD_OLD) {
             assertTrue(name, new File(assets, name).isFile());
             assertTrue(name + " is Ruby 3's", name.startsWith("old/") || shared.contains(name));
@@ -85,6 +89,25 @@ public class AgvnRgssRubyTest {
         String[] inFolder = new File(assets, "old").list();
         assertEquals("a script of old/ that is never loaded", inFolder.length,
                 Arrays.stream(AgvnRgssFiles.PRELOAD_OLD).filter(n -> n.startsWith("old/")).count());
+    }
+
+    /** What a script asks to tell the engines apart: an old Ruby gives the engine's own number, Ruby 3.1 its own. */
+    @Test
+    public void onlyTheOldRubiesGiveTheEnginesNumber() throws Exception {
+        assertTrue(script("old/agvn_old.rb").contains("RUBY_VERSION = (AgvnOld::ENCODINGS ? '1.9.2' : '1.8.1')"));
+        for (String name : AgvnRgssFiles.PRELOAD)
+            assertFalse(name, Pattern.compile("RUBY_VERSION\\s*=[^=]|:RUBY_VERSION").matcher(script(name)).find());
+    }
+
+    /** Windows' folders are looked for in the user's folder of the app's Windows drives. */
+    @Test
+    public void windowsFoldersAreTheContainersUsers() throws Exception {
+        assertTrue(script("agvn_env.rb").contains("USER = '/users/" + ImageFs.USER + "'"));
+    }
+
+    private static String script(String name) throws Exception {
+        return new String(Files.readAllBytes(new File("src/main/assets/agvn/mkxp-z", name).toPath()),
+                StandardCharsets.UTF_8);
     }
 
     /** scripts/agvn/mkxp-z/old-ruby/test-old-preload.rb, run with both old Rubies, loads the list the app loads. */

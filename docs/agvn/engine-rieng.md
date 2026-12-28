@@ -264,6 +264,12 @@ Anh Sơn chốt ngày 02/10/2026:
   - **Game tự đặt cỡ hình** (`Graphics.resize_screen`, `agvn_screen.rb`, 29/12/2026): mkxp-z tính lại khung hình và
     tỉ lệ chuột theo cỡ mới. Cửa sổ trên điện thoại không đổi cỡ theo game, nên trước đó khung hình vẫn theo 544x416:
     hình hẹp và chạm lệch chỗ, trừ khi mở app lúc máy đang đứng rồi mới xoay ngang.
+  - **Script hỏi thư mục của Windows** (`ENV['APPDATA']`, `ENV['CommonProgramFiles']`…, `agvn_env.rb`, 29/12/2026):
+    app cho sẵn các biến đó, trỏ vào ổ C Wine của game, đúng chỗ khi "Chạy bằng Windows". Trước đó các biến này
+    trống, và một game XP dừng ngay lúc mở vì script âm thanh ghép chúng với tên thư mục (POCO, 16/12/2026).
+    - Dữ liệu script để trong `AppData` dùng chung cho hai cách chạy, trừ script viết đường dẫn bằng `\`: trên Android
+      đó là một phần của tên tệp, nên game vẫn đọc lại được nhưng bản Windows không thấy.
+    - Script tự xoay xở khi thiếu biến (để dữ liệu trong thư mục game) thì từ bản này để ở `AppData` như trên PC.
   - **Nút Quay lại:** cùng menu với Ren'Py: mở menu game (nút B), ẩn/hiện phím ảo, thoát game, "Chạy bằng Windows".
   - **Game dừng vì lỗi:** app hiện lỗi gốc của game, gợi ý "Chạy bằng Windows". Nếu lỗi là thiếu file và máy chưa có RTP
     game cần, app chỉ chỗ chép RTP.
@@ -317,6 +323,8 @@ Anh Sơn chốt ngày 02/10/2026:
       - chạm vào bản đồ thì nhân vật đi tới đó; chạm vào nút của game thì nút ăn đúng chỗ chạm; chạm vào hình lúc đang
         có hộp thoại không xác nhận thay phím OK (trừ khi script của game làm vậy với chuột);
       - giữ ▲ bằng một ngón, chạm vào hình bằng ngón khác: cả hai đều ăn; ✎ sửa phím: kéo phím không động tới game.
+  14. Game XP có script âm thanh "Audio Extra", bản chưa vá: không còn dừng ở `Audio Extra (fixed) line 919` lúc mở.
+      `tim-tep.txt` trong nhật ký có `Win32API giả: …!RGSSGetPathWithRTP`.
 
 ## Đợt 4: Godot 4
 
@@ -478,6 +486,13 @@ Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B3), 
 - **Khác với Ruby 3.1 khi chạy bằng Ruby cũ:** bộ script nạp trước là bản viết riêng (`assets/agvn/mkxp-z/old/`), đủ
   Win32API giả, màn hình, `.ini`, phím, chuột, DL, tua nhanh và HUD. Chưa có: tìm tệp khi tên bị sai bảng mã, và DLL
   riêng của game báo lỗi trong `rescue`. Game cần hai thứ đó có thể chạy kém hơn trên Ruby cũ.
+- **Số bản Ruby script đọc được** (`RUBY_VERSION`, 29/12/2026): Ruby cũ báo đúng số của RPG Maker thật, `1.8.1` cho XP
+  và VX, `1.9.2` cho VX Ace. Có script đoán đời game bằng số này; thấy `1.8.7`, một script ánh sáng tưởng game XP là
+  VX Ace rồi gọi hàm không có. Ruby 3.1 vẫn báo số của nó: báo số cũ thì script chọn lối viết mà Ruby 3.1 không chạy.
+  Dòng `ruby=` trong nhật ký vẫn là số thật của thư viện (`1.8.7`, `1.9.3`).
+- **Ruby 1.8.7 khó tính hơn 1.8.1 của RPG Maker ở một chỗ đã gặp:** biểu thức chính quy bắt đầu bằng `{`, như
+  `/{(\d+)}/`, làm game dừng với lỗi "there's no previous pattern, to which '{' would define cardinality" (cùng game XP
+  đó, script số 293). Chưa sửa: phải vá `regex.c` rồi dựng lại `libmkxp-z-18.so`. Tạm thời viết `\{` trong script.
 - **Điều chưa biết, phải thử máy:** hai thư viện chưa chạy lần nào trên điện thoại. Trên máy dựng em chạy được
   chính bản Ruby Android (qua giả lập) với script thử, nhưng không chạy được mkxp-z (cần màn hình và GPU của Android).
 - **Thử máy:** cần một game XP hoặc VX và một game VX Ace đang dừng vì lỗi script khi "Chạy nhẹ". Dễ kiếm nhất là
@@ -491,6 +506,9 @@ Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B3), 
      câu "Ruby đời cũ cũng không chạy được game này…"; mở lần nữa thì hộp lỗi như cũ, không còn nút "Thử Ruby đời cũ".
   7. Một game XP/VX/VX Ace đang chạy tốt: không thấy gì khác trước.
   8. Game thiếu RTP: hộp vẫn mời "Tải RTP" như bản 0.1.118, không mời Ruby cũ.
+  9. Game XP có script ánh sáng "Zeus Lights & Shadows", chạy bằng Ruby cũ: qua được script đó, không còn lỗi
+     `undefined method 'create_weather'`. Game thử ngày 16/12/2026 phải viết `\{` ở script 293, dòng 115 và 118, trước
+     đã (mục "Ruby 1.8.7 khó tính hơn" ở trên).
 
 ## Save của game Chạy nhẹ (bản 0.1.24)
 

@@ -2972,6 +2972,8 @@ Báo cáo ngày 04/11/2026 (bản 0.1.76, "Chạy nhẹ" RGSS). Game VX Ace nạ
     - Tra không bao giờ ném lỗi. Hàm không có bản giả trả 0 như trước. Lần đầu mỗi hàm được gọi, `tim-tep.txt` (có
       trong "Gửi nhật ký") thêm một dòng `Win32API giả: <dll>!<hàm>`, tối đa 40 dòng. Script ánh sáng khi đó không vẽ
       được bóng sáng, game vẫn chơi được.
+    - Từ 29/12/2026, hàm mà script khai là trả về chuỗi (kiểu `P`) thì trả chuỗi rỗng thay cho 0. Script âm thanh ghép
+      số 0 của `RGSSGetPathWithRTP` với tên tệp thì game dừng (`String can't be coerced`).
     - Bản giả nào lỗi (ví dụ bộ đệm game đưa quá ngắn) cũng trả 0, và ghi lỗi trên cùng dòng đó.
     - `Call` (tên khác của `call`) cũng đi qua bản giả. Trước đây nó gọi thẳng hàm gốc của mkxp-z, vốn không có hàm nào
       trên điện thoại.
