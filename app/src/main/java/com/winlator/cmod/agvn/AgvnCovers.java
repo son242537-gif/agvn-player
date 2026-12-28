@@ -43,8 +43,11 @@ public final class AgvnCovers {
         });
     }
 
-    /** Deletes artwork drawn by an older AGVN version (so it is drawn again); true when it was removed. */
-    public static boolean dropIfOutdated(File target) {
+    /**
+     * Deletes artwork drawn by an older AGVN version (so it is drawn again); true when it was removed. It stays while
+     * the game's files are not there to draw it from, on a memory card taken out.
+     */
+    public static boolean dropIfOutdated(File target, String agvnGameDir, File exe) {
         File note = noteFor(target);
         boolean outdated;
         if (note.isFile()) {
@@ -56,7 +59,7 @@ public final class AgvnCovers {
             BitmapFactory.decodeFile(target.getPath(), o);
             outdated = o.outWidth == COVER_W && o.outHeight == COVER_H;
         }
-        if (!outdated) return false;
+        if (!outdated || gameDirFor(agvnGameDir, exe) == null) return false;
         note.delete();
         return target.delete();
     }

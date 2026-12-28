@@ -512,10 +512,11 @@ public class ShortcutsFragment extends Fragment {
             File cover = new File(getImagesDir(true), baseName + ".png");
             File banner = new File(getBannerDir(), baseName + ".png");
             if (artworkChecked.add(baseName)) { // AGVN: redraw artwork made by an older AGVN version
-                com.winlator.cmod.agvn.AgvnCovers.dropIfOutdated(cover);
-                com.winlator.cmod.agvn.AgvnCovers.dropIfOutdated(banner);
+                File exe = resolveExeFile(shortcut);
+                com.winlator.cmod.agvn.AgvnCovers.dropIfOutdated(cover, shortcut.getExtra("agvnGameDir"), exe);
+                com.winlator.cmod.agvn.AgvnCovers.dropIfOutdated(banner, shortcut.getExtra("agvnGameDir"), exe);
                 // AGVN: a Ren'Py/RPG Maker game imported earlier gets its icon from its own art instead of the engine's
-                com.winlator.cmod.agvn.AgvnGameIcons.refreshAsync(shortcut, resolveExeFile(shortcut), autoIcon, () -> {
+                com.winlator.cmod.agvn.AgvnGameIcons.refreshAsync(shortcut, exe, autoIcon, () -> {
                     if (getActivity() != null) getActivity().runOnUiThread(() -> refreshArtworkAndLauncherShortcuts(shortcut));
                 });
             }

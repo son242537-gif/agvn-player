@@ -110,12 +110,15 @@ public class AgvnQualityCoversTest {
     @Test
     public void aCoverOfAnOlderAppIsDrawnAgain() throws Exception {
         File cover = tmp.newFile("Game.png");
+        String game = tmp.newFolder("Game").getPath();
         AgvnCovers.writeNote(cover, "3");
-        assertTrue(AgvnCovers.dropIfOutdated(cover));
+        assertFalse("on a memory card taken out", AgvnCovers.dropIfOutdated(cover, game + " away", null));
+        assertTrue(cover.exists());
+        assertTrue(AgvnCovers.dropIfOutdated(cover, game, null));
         assertFalse(cover.exists());
         assertTrue(cover.createNewFile());
         AgvnCovers.writeNote(cover, AgvnCovers.VERSION);
-        assertFalse(AgvnCovers.dropIfOutdated(cover));
+        assertFalse(AgvnCovers.dropIfOutdated(cover, game, null));
         assertTrue(cover.exists());
     }
 }
