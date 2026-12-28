@@ -3,6 +3,7 @@ package com.winlator.cmod.contents;
 import android.content.Context;
 import android.net.Uri;
 
+import com.winlator.cmod.agvn.AgvnGithubFile;
 import com.winlator.cmod.contentdialog.DriverRepo;
 import com.winlator.cmod.contentdialog.RepositoryManagerDialog;
 
@@ -27,11 +28,13 @@ public final class RemoteDriverCatalog {
         public final String repository;
         public final String name;
         public final String url;
+        public final AgvnGithubFile file;
 
-        Entry(String repository, String name, String url) {
+        Entry(String repository, String name, String url, AgvnGithubFile file) {
             this.repository = repository;
             this.name = name;
             this.url = url;
+            this.file = file;
         }
     }
 
@@ -76,7 +79,8 @@ public final class RemoteDriverCatalog {
                         }
                         if (name.isEmpty()) continue;
 
-                        result.add(new Entry(repo.name, name, url));
+                        result.add(new Entry(repo.name, name, url,
+                                AgvnGithubFile.ofRelease(asset.optLong("size", -1), asset.optString("digest"))));
                         accepted++;
                     }
                 }
@@ -86,7 +90,8 @@ public final class RemoteDriverCatalog {
         return result;
     }
 
-    public static String install(Context context, String url) {
+    /** AGVN: {@code file}: what GitHub says of the package at {@code url}; anything else is not installed. */
+    public static String install(Context context, String url, AgvnGithubFile file) {
         File archive = new File(context.getCacheDir(), "winz-driver-" + System.nanoTime() + ".zip");
         try (Response response = new OkHttpClient().newCall(new Request.Builder().url(url).build()).execute()) {
             if (!response.isSuccessful() || response.body() == null) return "";
@@ -95,6 +100,7 @@ public final class RemoteDriverCatalog {
                 int read;
                 while ((read = input.read(buffer)) != -1) output.write(buffer, 0, read);
             }
+            if (!file.matches(archive)) return "";
             return new AdrenotoolsManager(context).installDriver(Uri.fromFile(archive));
         } catch (Exception ignored) {
             return "";

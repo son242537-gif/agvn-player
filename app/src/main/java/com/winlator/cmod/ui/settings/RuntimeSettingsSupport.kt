@@ -49,6 +49,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.preference.PreferenceManager
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnGithubFile
 import com.winlator.cmod.contents.AdrenotoolsManager
 import com.winlator.cmod.contents.ContentProfile
 import com.winlator.cmod.contents.ContentsManager
@@ -74,7 +75,8 @@ internal data class DriverOption(
     val id: String,
     val label: String,
     val installed: Boolean,
-    val remoteUrl: String? = null
+    val remoteUrl: String? = null,
+    val remoteFile: AgvnGithubFile? = null
 )
 internal data class WineRuntimeOption(
     val id: String,
@@ -247,7 +249,7 @@ internal suspend fun loadSettingsCatalog(
         }
         if (!alreadyInstalled) {
             driverOptions["remote:${remote.name}:${remote.url}"] =
-                DriverOption(remote.name, remote.name, false, remote.url)
+                DriverOption(remote.name, remote.name, false, remote.url, remote.file)
         }
     }
     if (selectedDriver.isNotBlank() && driverOptions.values.none { it.id.equals(selectedDriver, ignoreCase = true) }) {
@@ -300,7 +302,21 @@ internal suspend fun installRuntimeComponent(
         }
     } ?: return null
 
+    // AGVN: the download goes too when it failed or the player left meanwhile
     val archive = File(context.cacheDir, "winz-${System.nanoTime()}")
+    try {
+        return installRuntimeArchive(context, manager, profile, archive)
+    } finally {
+        archive.delete()
+    }
+}
+
+private suspend fun installRuntimeArchive(
+    context: Context,
+    manager: ContentsManager,
+    profile: ContentProfile,
+    archive: File
+): String? {
     val downloaded = withContext(Dispatchers.IO) {
         try {
             OkHttpClient().newCall(Request.Builder().url(profile.remoteUrl).build()).execute().use { response ->
@@ -310,7 +326,7 @@ internal suspend fun installRuntimeComponent(
                     response.body!!.byteStream().use { input ->
                         FileOutputStream(archive).use { output -> input.copyTo(output, 64 * 1024) }
                     }
-                    true
+                    AgvnGithubFile.ask(profile.remoteUrl).matches(archive)
                 }
             }
         } catch (_: Exception) {
@@ -340,7 +356,6 @@ internal suspend fun installRuntimeComponent(
             }
         })
     }
-    archive.delete()
     ContentsManager.cleanTmpDir(context)
     manager.syncContents()
     return result
@@ -349,7 +364,7 @@ internal suspend fun installRuntimeComponent(
 internal suspend fun installAdrenoDriver(context: Context, option: DriverOption): String? =
     withContext(Dispatchers.IO) {
         if (option.remoteUrl != null) {
-            RemoteDriverCatalog.install(context, option.remoteUrl).takeIf { it.isNotBlank() }
+            RemoteDriverCatalog.install(context, option.remoteUrl, option.remoteFile).takeIf { it.isNotBlank() }
         } else {
             option.id.takeIf { option.installed }
         }

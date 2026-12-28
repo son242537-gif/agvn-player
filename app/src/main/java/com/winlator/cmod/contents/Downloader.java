@@ -7,6 +7,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 
+import com.winlator.cmod.agvn.AgvnGithubFile;
 import com.winlator.cmod.core.Callback;
 import java.net.URL;
 import java.net.URLConnection;
@@ -45,7 +46,7 @@ public class Downloader {
                 output.flush();
             }
             if (progressCallback != null) progressCallback.call(100);
-            return true;
+            return AgvnGithubFile.ask(address).matches(file); // AGVN
         } catch (Exception e) {
             e.printStackTrace();
             return false;
