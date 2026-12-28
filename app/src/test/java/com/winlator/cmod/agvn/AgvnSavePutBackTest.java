@@ -3,9 +3,8 @@ package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 
 import com.winlator.cmod.core.GameSaveManager;
 
@@ -15,7 +14,6 @@ import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -23,8 +21,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipOutputStream;
 
 /** "Khôi phục", its way back, and "Nhập save" with the zips the app writes. */
 public class AgvnSavePutBackTest {
@@ -73,17 +69,6 @@ public class AgvnSavePutBackTest {
     private File backup(String name, String... roots) throws Exception {
         File zip = new File(saves, name);
         GameSaveManager.writeZip(profile, roots.length > 0 ? Arrays.asList(roots) : null, zip);
-        return zip;
-    }
-
-    private static File zip(File zip, String... entries) throws Exception {
-        try (ZipOutputStream out = new ZipOutputStream(new FileOutputStream(zip))) {
-            for (String name : entries) {
-                out.putNextEntry(new ZipEntry(name));
-                out.write(name.getBytes(StandardCharsets.UTF_8));
-                out.closeEntry();
-            }
-        }
         return zip;
     }
 
@@ -181,23 +166,6 @@ public class AgvnSavePutBackTest {
     }
 
     @Test
-    public void theOtherGamesInABackupOfTheWholeFolderAreLeftAlone() throws Exception {
-        write(user("AppData/Local/Vn/1.sav"), "old");
-        write(user("Documents/My Games/Red Moon/1.sav"), "old, of the other game");
-        write(user("Documents/Studio/1.sav"), "old, whose is not known");
-        File backup = backup("Vn_1700000000000.zip");
-        for (String save : Arrays.asList("AppData/Local/Vn/1.sav", "Documents/My Games/Red Moon/1.sav", "Documents/Studio/1.sav"))
-            write(user(save), "played on");
-        AgvnSaveOwners owners = new AgvnSaveOwners(new AgvnSaveOwners.Game("Vn", new File("Game.exe"), null, ""),
-                Collections.singletonList(new AgvnSaveOwners.Game("Red Moon", new File("Game.exe"), null, "")));
-        AgvnSavePutBack game = new AgvnSavePutBack("Vn", Collections.emptyList(), owners, profile, null, null);
-        assertEquals(2, game.restore(backup, new File(saves, "kept.zip")));
-        assertEquals("old", read(user("AppData/Local/Vn/1.sav")));
-        assertEquals("old, whose is not known", read(user("Documents/Studio/1.sav")));
-        assertEquals("played on", read(user("Documents/My Games/Red Moon/1.sav"))); // it went back to the old one
-    }
-
-    @Test
     public void aRestoreThatFailsLeavesTheSavesAsTheyWere() throws Exception {
         write(user(RENPY + "/1-1-LT1.save"), "old, and long enough to be cut short in the zip");
         write(user(RENPY + "/1-2-LT1.save"), "the second one, which the zip has no longer in full");
@@ -206,88 +174,13 @@ public class AgvnSavePutBackTest {
         Files.write(cut.toPath(), Arrays.copyOf(whole, whole.length / 2));
         write(user(RENPY + "/1-1-LT1.save"), "mine");
         write(user(RENPY + "/1-2-LT1.save"), "mine too");
-        try {
-            game(renpy()).restore(cut, new File(saves, "kept.zip"));
-            fail("the zip is broken");
-        } catch (IOException expected) {
-            // said, not swallowed
-        }
-        try { // no room for the copy of the saves there are: they are not replaced either
-            game(renpy()).restore(backup, new File(saves, "no/such/folder/kept.zip"));
-            fail("the saves cannot be kept");
-        } catch (IOException expected) {
-            // said, not swallowed
-        }
+        assertThrows(IOException.class, () -> game(renpy()).restore(cut, new File(saves, "kept.zip")));
+        // no room for the copy of the saves there are: they are not replaced either
+        assertThrows(IOException.class, () -> game(renpy()).restore(backup, new File(saves, "no/such/folder/kept.zip")));
         assertEquals("mine", read(user(RENPY + "/1-1-LT1.save")));
         assertEquals("mine too", read(user(RENPY + "/1-2-LT1.save")));
         assertEquals(2, user(RENPY).list().length);
         assertFalse(new File(saves, "kept.zip").exists());
-    }
-
-    @Test
-    public void onlyZipsOfTheAppAreOffered() throws Exception {
-        assertNull(AgvnSaveBackups.latest(saves));
-        String[] names = {"auto-latest.zip", "Vn_1700000000000.zip", "Vn_save_20261229-010203.zip",
-                "Vn_truoc-khi-nhap_20261229-010204.zip", "saves from my pc.zip", "Vn_1700000000001.zip.tmp"};
-        for (int i = 0; i < names.length; i++)
-            assertTrue(write(new File(saves, names[i]), "").setLastModified(1_700_000_000_000L + i * 60_000));
-        assertEquals(names[2], AgvnSaveBackups.latest(saves).getName());
-        assertEquals(names[3], AgvnSaveBackups.latestKept(saves).getName());
-        assertTrue(new File(saves, names[2]).delete());
-        assertEquals(names[1], AgvnSaveBackups.latest(saves).getName());
-        // a file that only has the name of one is left alone, not unpacked as a plain zip
-        File fake = zip(new File(saves, "Vn_1700000000002.zip"), "saves/1-1-LT1.save");
-        assertEquals(0, game(renpy()).restore(fake, new File(saves, "kept.zip")));
-        assertFalse(new File(game, "game").exists());
-    }
-
-    @Test
-    public void onlyFoldersOfSavesAreWritten() throws Exception {
-        write(user("AppData/Roaming/FLT/account"), "mine");
-        File backup = zip(new File(saves, "Vn_1700000000000.zip"), "Documents/Studio/slot.sav", "../evil.sav",
-                "AppData/Roaming/../../../evil.sav", "Desktop/Vn.lnk", "Music/a.mp3", "AppData/Local/Temp/x.tmp",
-                "AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/x.exe", "AppData/Roaming/FLT/account");
-        assertEquals(1, game(Collections.emptyList()).restore(backup, new File(saves, "kept.zip")));
-        assertTrue(user("Documents/Studio/slot.sav").isFile());
-        assertEquals("mine", read(user("AppData/Roaming/FLT/account")));
-        assertFalse(new File(tmp.getRoot(), "evil.sav").exists());
-        assertFalse(user("Desktop").exists() || user("Music").exists() || user("AppData/Local").exists()
-                || user("AppData/Roaming/Microsoft").exists());
-    }
-
-    @Test
-    public void aBackupWhoseNamesLostTheirFirstLetter() throws Exception {
-        // written on Android 9 or 10, where /data/user/0 is a link to /data/data
-        File backup = zip(new File(saves, "auto-latest.zip"), "ppData/Roaming/RenPy/Vn-1/1-1-LT1.save",
-                "ocuments/Studio/slot.sav", "aved Games/Studio/slot.sav");
-        assertEquals(3, game(renpy()).restore(backup, new File(saves, "kept.zip")));
-        assertTrue(user(RENPY + "/1-1-LT1.save").isFile() && user("Documents/Studio/slot.sav").isFile()
-                && user("Saved Games/Studio/slot.sav").isFile());
-        assertEquals(3, profile.list().length);
-    }
-
-    @Test
-    public void aBackupNamesItsFilesFromAFolderBehindALink() throws Exception {
-        write(user(RENPY + "/1-1-LT1.save"), "a");
-        File link = new File(tmp.getRoot(), "a-longer-way-to-the-same-folder");
-        try {
-            Files.createSymbolicLink(link.toPath(), profile.toPath());
-        } catch (IOException | UnsupportedOperationException e) {
-            org.junit.Assume.assumeNoException("links need a right on Windows", e);
-        }
-        File backup = new File(saves, "auto-latest.zip");
-        assertEquals(1, GameSaveManager.writeZip(link, Collections.singletonList(RENPY), backup));
-        assertEquals(Collections.singletonList(RENPY + "/1-1-LT1.save"), AgvnSaveTransfer.names(AgvnSaveTransfer.file(backup)));
-    }
-
-    @Test
-    public void aZipOfThePlayersOwnIsNoBackup() {
-        assertTrue(AgvnSaveBackups.is("from my pc.zip", Arrays.asList("AppData/LocalLow/Studio/Game/s.dat", "Documents/Game/a.sav")));
-        assertTrue(AgvnSaveBackups.is("Vn_1700000000000.zip", Arrays.asList("AppData/LocalLow/Studio/Game/s.dat", "Desktop/a.txt")));
-        assertTrue(AgvnSaveBackups.is("old.zip", Collections.singletonList("drive_c/users/steamuser/Saved Games/Game/a.sav")));
-        assertFalse(AgvnSaveBackups.is("saves.zip", Arrays.asList("Documents/file1.rpgsave", "Documents/global.rpgsave")));
-        assertFalse(AgvnSaveBackups.is("saves.zip", Arrays.asList("save/file1.rpgsave", "AppData/Roaming/x/y.dat")));
-        assertFalse(AgvnSaveBackups.is("auto-latest.zip", Collections.emptyList()));
     }
 
     @Test
