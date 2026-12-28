@@ -69,7 +69,8 @@ lẫn 1.9.3 đều đọc được, cho nhóm việc mà Ruby nào cũng cần:
 | `agvn_text_files.rb` | đọc tệp chữ như Windows (chỉ Ruby 1.9; Ruby 1.8 không có chế độ đó) |
 | `agvn_fps.rb` | số khung hình cho HUD |
 
-Dùng chung với Ruby 3.1, không sửa: `agvn_fast.rb` (tua nhanh), `mkxp_wrap.rb`, `win32_wrap.rb` (của mkxp-z).
+Dùng chung với Ruby 3.1, không sửa: `agvn_fast.rb` (tua nhanh), `agvn_screen.rb` (cỡ hình game tự đặt),
+`mkxp_wrap.rb`, `win32_wrap.rb` (của mkxp-z).
 
 **Chưa có cho Ruby cũ:** tìm tệp khi tên bị sai bảng mã hay khác dạng Unicode (`agvn_files.rb`, `agvn_names.rb`), DLL
 của game báo lỗi trong `rescue` (`agvn_win32_rescue.rb`, đọc mã đã biên dịch của Ruby 3), và đổi bảng mã Nhật trên

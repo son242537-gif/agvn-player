@@ -26,6 +26,9 @@ Cùng thư mục `assets/agvn/mkxp-z` còn có phần của AGVN, script này kh
   `Graphics.update` chỉ vẽ một, nên vòng lặp của game chạy nhanh gấp 3; `Graphics.frame_count` vẫn đếm đủ và
   `Graphics.wait` chờ ngắn bằng một phần ba. Nạp trước mọi script khác có bọc `Graphics.update`. Thử:
   `ruby scripts/agvn/mkxp-z/test-agvn-fast.rb`.
+- `agvn_screen.rb` (29/12/2026): game tự đặt cỡ hình bằng `Graphics.resize_screen` thì khung hình và tỉ lệ chuột theo
+  cỡ mới. mkxp-z chỉ tính lại hai thứ đó khi cửa sổ đổi cỡ, mà cửa sổ trên điện thoại luôn là cả màn hình. Thử:
+  `ruby scripts/agvn/mkxp-z/test-agvn-screen.rb` (Ruby đời nào cũng được).
 - `agvn_win32.rb`, `agvn_win32_screen.rb`, `agvn_win32_ini.rb` (từ bản 0.1.77): nạp ngay sau `win32_wrap.rb`, không
   sửa file đó. Tên DLL viết kiểu nào (`USER32.DLL`, `System/KGL2.klib`) cũng tra được, không bao giờ làm văng game; hàm
   không có bản giả trả 0 và ghi một dòng `Win32API giả: <dll>!<hàm>` vào `tim-tep.txt`. Các hàm đo màn hình, cửa sổ và

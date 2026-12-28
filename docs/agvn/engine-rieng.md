@@ -57,9 +57,9 @@ Anh Sơn quyết định ngày 02/10/2026:
     - "Phím…": đổi phím đang chọn sang phím khác, hoặc "Đổi tên" chữ trên phím. Cụm mũi tên đổi được sang W A S D;
     - － ＋ đổi cỡ, "Xóa" xoá phím đang chọn, "Mặc định" (hỏi trước) trả về bộ phím của AGVN, ⇅ dời thanh xuống dưới;
     - "Xong" hoặc nút Quay lại: lưu thành bộ phím riêng của game này, như game Windows có bộ phím riêng.
-  - Bàn phím vẽ sẵn chỉ hiện phím game nhận được: RPG Maker XP/VX/VX Ace (mkxp-z) không nhận chuột; game HTML chưa
-    nhận các phím dấu câu và bàn phím số. Phím OK của AGVN là Enter ở RPG Maker XP/VX/VX Ace; phím Z người chơi tự chọn
-    vẫn là Z.
+  - Bàn phím vẽ sẵn chỉ hiện phím game nhận được: RPG Maker XP/VX/VX Ace (mkxp-z) không có cột chuột, vì chuột của
+    game là ngón tay chạm vào hình (đợt 3); game HTML chưa nhận các phím dấu câu và bàn phím số. Phím OK của AGVN là
+    Enter ở RPG Maker XP/VX/VX Ace; phím Z người chơi tự chọn vẫn là Z.
   - Bộ phím riêng nằm trong `files/agvn-light.properties` (`layout.<thư mục game>`, dạng `.icp`), vì Ren'Py và RPG
     Maker chạy ở tiến trình riêng. Game chưa có bộ phím riêng dùng bộ phím của loại game, với vị trí phím bản 0.1.6–0.1.8
     đã lưu cho cả loại game (`keys.<loại>`).
@@ -242,6 +242,13 @@ Anh Sơn chốt ngày 02/10/2026:
     ([`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md)).
   - **Phím ảo:** D-pad và các nút OK, Hủy, Chạy, Menu, đặt đúng chỗ như bố cục RPG khi chạy Windows. OK gửi Enter, vì
     trong XP phím Z là nút chạy nhanh. Ẩn/hiện được trong menu nút Quay lại. Tay cầm và bàn phím thật cũng dùng được.
+  - **Chạm vào hình** (29/12/2026): ngón tay đầu tiên trên hình là chuột trái của game, cho game có script chuột
+    (`AgvnTouchMouse`, `AgvnRgssSurface`). mkxp-z bỏ qua chuột mà SDL dựng từ cú chạm, nên trước đó chạm vào hình
+    không có tác dụng (báo cáo 05/12/2026). Cú chạm nhanh vẫn giữ nút 0,1 giây để game kịp thấy, ngón thứ hai không
+    làm chuột nhảy chỗ, không phím nào được bấm kèm. Game không có script chuột thì không đổi gì.
+  - **Game tự đặt cỡ hình** (`Graphics.resize_screen`, `agvn_screen.rb`, 29/12/2026): mkxp-z tính lại khung hình và
+    tỉ lệ chuột theo cỡ mới. Cửa sổ trên điện thoại không đổi cỡ theo game, nên trước đó khung hình vẫn theo 544x416:
+    hình hẹp và chạm lệch chỗ, trừ khi mở app lúc máy đang đứng rồi mới xoay ngang.
   - **Nút Quay lại:** cùng menu với Ren'Py: mở menu game (nút B), ẩn/hiện phím ảo, thoát game, "Chạy bằng Windows".
   - **Game dừng vì lỗi:** app hiện lỗi gốc của game, gợi ý "Chạy bằng Windows". Nếu lỗi là thiếu file và máy chưa có RTP
     game cần, app chỉ chỗ chép RTP.
@@ -290,6 +297,11 @@ Anh Sơn chốt ngày 02/10/2026:
       - nút Quay lại mở menu bên trái; thử từng mục; HUD hiện RAM, pin, nhiệt độ (FPS ở game MV).
   12. Đang chơi, bấm "Gửi nhật ký" (menu bên của game, hoặc menu ⋮ ngoài thư viện): file zip có `app/logcat.txt` và
       log của phiên đang chạy.
+  13. Game VX Ace có script chuột và tự đặt cỡ hình (1280x704), mở app lúc máy đang nằm ngang:
+      - hình đủ rộng, đúng tỉ lệ, giống khi mở lúc máy đang đứng rồi xoay ngang;
+      - chạm vào bản đồ thì nhân vật đi tới đó; chạm vào nút của game thì nút ăn đúng chỗ chạm; chạm vào hình lúc đang
+        có hộp thoại không xác nhận thay phím OK (trừ khi script của game làm vậy với chuột);
+      - giữ ▲ bằng một ngón, chạm vào hình bằng ngón khác: cả hai đều ăn; ✎ sửa phím: kéo phím không động tới game.
 
 ## Đợt 4: Godot 4
 

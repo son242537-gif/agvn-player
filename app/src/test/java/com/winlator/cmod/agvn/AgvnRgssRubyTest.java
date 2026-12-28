@@ -76,7 +76,7 @@ public class AgvnRgssRubyTest {
     public void thePreloadScriptsAreThere() {
         File assets = new File("src/main/assets/agvn/mkxp-z");
         for (String name : AgvnRgssFiles.PRELOAD) assertTrue(name, new File(assets, name).isFile());
-        List<String> shared = Arrays.asList("agvn_fast.rb", "mkxp_wrap.rb", "win32_wrap.rb");
+        List<String> shared = Arrays.asList("agvn_fast.rb", "agvn_screen.rb", "mkxp_wrap.rb", "win32_wrap.rb");
         for (String name : AgvnRgssFiles.PRELOAD_OLD) {
             assertTrue(name, new File(assets, name).isFile());
             assertTrue(name + " is Ruby 3's", name.startsWith("old/") || shared.contains(name));

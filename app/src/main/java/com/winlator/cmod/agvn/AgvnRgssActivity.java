@@ -11,6 +11,7 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 
 import com.winlator.cmod.agvn.sdl.SDLActivity;
+import com.winlator.cmod.agvn.sdl.SDLSurface;
 import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
@@ -50,6 +51,12 @@ public class AgvnRgssActivity extends SDLActivity {
     @Override
     protected String[] getLibraries() {
         return new String[]{oldRuby && config != null ? AgvnRgssRuby.library(config.rgss) : "mkxp-z"};
+    }
+
+    /** The game's picture, where a finger is the mouse. */
+    @Override
+    protected SDLSurface createSDLSurface(android.content.Context context) {
+        return new AgvnRgssSurface(context);
     }
 
     @Override
