@@ -2,7 +2,10 @@
 
 ## Requirements
 - JDK 17+ (21 works), Android SDK with platform 35, build-tools 35.0.0, NDK 29.0.14206865, CMake 3.22.1
-- `glslang-tools`, `ninja`, `zstd`
+- `ninja`, `zstd`
+- `glslangValidator`, which compiles the shaders of the C++ part. CMake takes the one on PATH (`glslang-tools` on
+  Linux), else the one in the SDK's emulator (`emulator/lib64/vulkan`), which a Windows PC gets with
+  `sdkmanager "emulator"`. With neither, the build stops while it configures the C++ part and says what to install.
 - Linux cloud machine: `bash scripts/agvn/cloud-setup.sh` installs all of the above.
 
 ## Steps
