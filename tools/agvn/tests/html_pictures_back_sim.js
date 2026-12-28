@@ -63,6 +63,24 @@ const OTHER = "SceneManager.onError(new TypeError('x is undefined'))"; // anothe
     assert.strictEqual(await shown('pose-1', [1, 1, 1, 0]), 'pose pose empty pose', 'no help, so out again: ' + what);
   }
 
+  // ---- a plugin that keeps null for a picture and reads it in every frame: the app skips 60 such errors, so the game
+  // stops two seconds after the answer. The errors before the last one have the same cause
+  const row = {}, NULLS = OWN + "var asked; find(['gone'], function (p) { shown = p; asked = true; });";
+  const draws = async (wait = 0) => {
+    const g = game('MV', {}, { store: row });
+    g.run(NULLS + 'var clock = Date.now(); Date.now = function () { return clock; };');
+    for (let i = 0; i < 90 && !g.fatal(); i++) {
+      await new Promise(done => setTimeout(done, 0));
+      g.run(`clock += ${i === 9 ? wait : 0} + 33`);
+      try { if (i > 9) g.run('if (asked) shown.w;'); } catch (e) { g.ctx.SceneManager.catchException(e); }
+    }
+    return g.fatal() ? 'stopped' : 'goes on';
+  };
+  const starts = async (n, wait) => { const out = []; while (out.length < n) out.push(await draws(wait)); return out.join(', '); };
+  assert.strictEqual(await starts(4), 'stopped, stopped, goes on, goes on', 'as before from the third start on');
+  delete row.__agvnPictures;
+  assert.strictEqual(await starts(3, 60000), 'stopped, stopped, stopped', 'a minute later: another cause');
+
   // ---- a plugin that throws in the answer to its own request
   const store = {}, play = async () => {
     const g = game('MZ', {}, { store });

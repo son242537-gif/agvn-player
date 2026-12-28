@@ -12,7 +12,8 @@
  * The way back: when an error that stops the game names a picture a plugin was told is not there, that picture is given
  * as before from the next start on (localStorage), and with a second one every picture is, however many the copy lacks.
  * An error that names none may have another cause: it counts when two starts in a row stop just after a plugin first
- * heard of the same picture. Such a picture is taken out again if the next start stops there all the same. */
+ * heard of the same picture (or a row of small errors begins, too many to skip). Such a picture is taken out again if
+ * the next start stops there all the same. */
 (function () {
     'use strict';
     var HEADER = 'X-Agvn-Tried', KEPT = '__agvnPictures', SOON = 1000, WAITING = 1e15;
@@ -137,9 +138,9 @@
         return last.length > 3 && (text.indexOf(last) >= 0 || text.indexOf(plain) >= 0);
     }
 
-    // html-compat.js, as an error stops the game
-    function stopped(text) {
-        var now = Date.now(), just = function (name) { return now - told[name] < SOON; };
+    // html-compat.js, as an error stops the game; {since}: when the errors that led to it began
+    function stopped(text, since) {
+        var just = function (name) { return since - told[name] < SOON; };
         var fresh = Object.keys(told).filter(function (name) { return told[name] && !given(name); });
         var sure = fresh.filter(function (name) { return says(text, name); });
         var next = sure.length ? [] : fresh.filter(just), twice = suspects.filter(just);

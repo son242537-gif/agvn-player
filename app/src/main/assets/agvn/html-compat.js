@@ -521,6 +521,9 @@
         return MINOR.test(String(e.message)) && recent.length <= 60;
     }
 
+    // when what stops the game with {e} began: with the first of a row of small errors too many, else now
+    function began(e) { return recent.length > 60 && MINOR.test(String(e && e.message)) ? recent[0] : Date.now(); }
+
     // --- 4: RPG Maker MV as on a PC (.ogg sound, .webm video, WebGL), still filling the screen and going quiet when
     // the player leaves the app as it did on the phone: MV does both only on NW.js or a phone, and this is neither.
     // Engine functions only: one a plugin has already replaced does not name isMobileDevice and is kept.
@@ -783,7 +786,7 @@
             }
             // MZ throws ["LoadError", url, retry] for a file it lacks, which read "LoadError,img/...,() => ...": as MV
             if (Array.isArray(e) && e[0] === 'LoadError') keepFatal('Failed to load: ' + e[1]);
-            else keepFatal((e && e.name ? e.name + ': ' : '') + (e && e.message ? e.message : String(e)));
+            else keepFatal((e && e.name ? e.name + ': ' : '') + (e && e.message ? e.message : String(e)), began(e));
             return original.apply(this, arguments);
         };
         var G = window.Graphics;
@@ -969,9 +972,9 @@
         return ' · ' + said('missingModules', 'app chưa hỗ trợ mô-đun Node: %1$s').replace('%1$s', function () { return list; });
     }
 
-    function keepFatal(text) {
+    function keepFatal(text, since) {
         var missing = window.__agvnMissingModules || [];
-        if (!window.__agvnFatal && window.__agvnPictures) __agvnPictures.stopped(String(text)); // its way back
+        if (!window.__agvnFatal && window.__agvnPictures) __agvnPictures.stopped(String(text), since || Date.now()); // its way back
         if (!window.__agvnFatal) window.__agvnFatal = String(text).slice(0, 300) + missingSaid(missing);
     }
 

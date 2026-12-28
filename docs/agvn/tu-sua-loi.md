@@ -905,6 +905,8 @@ trống là ảnh thật, nên cả nhân vật không hiện (báo cáo 26/12/2
   và được nhớ trong trang (localStorage `__agvnPictures`).
   - Lỗi tính là do ảnh khi câu lỗi có tên hoặc địa chỉ của ảnh (tên quá ngắn không tính), hoặc khi game dừng hai lần mở
     liền trong vòng 1 giây sau lần đầu plugin biết thiếu cùng ảnh đó. Một lỗi khác xảy ra một lần thì không tính.
+    Plugin giữ `null` rồi đọc nó ở mỗi khung hình thì app bỏ qua 60 lỗi đầu, game dừng sau đó vài giây: 1 giây này tính
+    từ lỗi đầu của chuỗi.
   - Có ảnh thứ hai như vậy thì mọi ảnh được đưa như trước (`*`), nên bản chép thiếu nhiều ảnh vẫn chỉ hỏng 1–2 lần mở
     (câu lỗi không có tên ảnh: 2–4 lần).
   - Ảnh nhớ vì hai lần dừng liền mà lần mở sau game vẫn dừng ở đó thì lỗi do chuyện khác, và ảnh được bỏ ra.
