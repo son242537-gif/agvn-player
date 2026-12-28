@@ -8,8 +8,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * What 7-Zip's error text means for the player. The wordings are 7-Zip 25.01's (UI/Console/ExtractCallbackConsole.cpp,
- * List.cpp), as captured in app/src/test/resources/agvn/7zz. Pure Java (JVM-testable).
+ * What 7-Zip's error text means for the player. The wordings are 7-Zip 26.06's (UI/Console/ExtractCallbackConsole.cpp,
+ * List.cpp), the same as 25.01's captured in app/src/test/resources/agvn/7zz. Pure Java (JVM-testable).
  */
 final class AgvnUnpack7zzErrors {
     /** 7-Zip's exit code when it had not enough memory. */

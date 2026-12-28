@@ -130,7 +130,7 @@ game Proton 10 does not cure; maintainer's decision 2026-12-02) is always such a
 until that release holds the package, so no build offers players a download that is not there.
 
 "Thêm từ tệp nén" unpacks game archives in the app: ZIP through zip4j, 7z through commons-compress, and RAR, tar and the
-rarer methods through 7-Zip 25.01, a separate program committed as `app/src/main/jniLibs/arm64-v8a/libagvn7zz.so`
+rarer methods through 7-Zip 26.06, a separate program committed as `app/src/main/jniLibs/arm64-v8a/libagvn7zz.so`
 (LGPL with the unRAR restriction, maintainer's decision 2026-11-20). Rebuild it only to change its version:
 `scripts/agvn/7zip/build-7zz.sh` (`--host` builds a PC copy the unit tests use when it is there).
 
