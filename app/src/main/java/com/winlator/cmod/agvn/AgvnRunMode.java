@@ -41,12 +41,8 @@ public final class AgvnRunMode {
     static Light lightFor(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe) {
         if (gameDir == null || !gameDir.isDirectory()) return null;
         if (saysWindows(profile)) return null;
-        File index = AgvnHtmlGame.indexFor(gameDir, engine);
-        if (AgvnHtmlGame.useHtml(profile, index)) return new Light(AgvnHtmlGame.RUNNER_HTML, index.getAbsolutePath());
-        if (AgvnRenpyGame.useRenpy(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_RENPY, null);
-        if (AgvnRgssGame.useRgss(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_RGSS, null);
-        if (AgvnEasyRpgGame.useEasyRpg(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_EASYRPG, null);
-        if (exe != null && AgvnGodotLight.useGodot(profile, engine, exe)) return new Light(AgvnHtmlGame.RUNNER_GODOT, null);
+        Light own = own(profile, engine, gameDir, exe);
+        if (own != null) return own;
         if (engine == GameExeResolver.Engine.RENPY && AgvnRenpyPy2.canTry(gameDir))
             return new Light(AgvnHtmlGame.RUNNER_RENPY, null);
         File page = AgvnElectronGame.pageOf(gameDir);
@@ -54,6 +50,37 @@ public final class AgvnRunMode {
         // a KiriKiri game none of whose archives is locked: the player's choice in "Cách chạy", never the importer's
         boolean krkr2 = engine == GameExeResolver.Engine.KIRIKIRI && AgvnKrkr2Game.canRun(gameDir);
         return krkr2 ? new Light(AgvnHtmlGame.RUNNER_KRKR2, null) : null;
+    }
+
+    /** The "Chạy nhẹ" a game of its kind gets by itself, whichever kind it is; null when it runs on Windows. */
+    private static Light own(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe) {
+        File index = AgvnHtmlGame.indexFor(gameDir, engine);
+        if (AgvnHtmlGame.useHtml(profile, index)) return new Light(AgvnHtmlGame.RUNNER_HTML, index.getAbsolutePath());
+        if (AgvnRenpyGame.useRenpy(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_RENPY, null);
+        if (AgvnRgssGame.useRgss(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_RGSS, null);
+        // RPG Maker 2000/2003 on EasyRPG Player; a game added before it had "Chạy nhẹ" stays on Wine (AgvnLightRecheck)
+        if (AgvnEasyRpgGame.useEasyRpg(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_EASYRPG, null);
+        boolean godot = exe != null && AgvnGodotLight.useGodot(profile, engine, exe);
+        return godot ? new Light(AgvnHtmlGame.RUNNER_GODOT, null) : null;
+    }
+
+    /**
+     * How a game runs once it is added, null for Windows: what "Thêm game" writes and what its preview says, asked here
+     * by both (the preview had a list of its own, without RPG Maker 2000/2003). {@code now}: the runner the game's entry
+     * has already, null or "" for a new game.
+     */
+    static Light atImport(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe, String now) {
+        return keepsWindows(profile, exe, now) ? null : own(profile, engine, gameDir, exe);
+    }
+
+    /**
+     * True for a game the player set to "Chạy bằng Windows": added again it stays so, unless the profile decides (a
+     * game without an .exe cannot have picked Windows). Also for a .bat or .msi the player picked: only Windows runs it,
+     * "Chạy nhẹ" would run the folder's game in its place.
+     */
+    static boolean keepsWindows(AgvnProfile profile, File exe, String now) {
+        if (!GameExeResolver.isExe(exe.getName())) return true;
+        return profile.runner == null && AgvnHtmlGame.RUNNER_WINE.equals(now) && exe.isFile();
     }
 
     /** True when the game's profile says "runner": "wine": no "Chạy nhẹ" is offered, in "Cách chạy" or "Tự sửa lỗi". */

@@ -13,6 +13,10 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - File AGVN mới ghi `Copyright (c) 2026 agvn.io — MIT License`.
 - **Thành phần bên thứ ba** giữ giấy phép riêng, danh sách ở `app/src/main/assets/agvn/licenses.html`. Ví dụ:
   - Wine, Proton, VKD3D, PulseAudio: LGPL 2.1.
+  - Proton 9.0 arm64ec (Wine chính): LGPL 2.1. Sau bản 0.1.148 app sửa một chỗ trong `win32u.so` của nó, trên máy, lúc
+    mở game (`AgvnWinePointer`): 25 lệnh trong `process_mouse_message`, làm như commit "win32u: Better handle flags for
+    mouse in pointer messages." của Paul Gofman (Wine `b94237cd3486`, https://github.com/ValveSoftware/wine
+    `a08e3a242e6c`).
   - Proton 10.0-4 arm64ec (Wine thứ hai, cho game có phim WMV3 mà Proton 9 không phát được): LGPL 2.1.
     App giữ nguyên gói `proton-10.0-4-arm64ec.wcp` của bản phát hành `build-bionic-layers-20260930-v9` tại
     https://github.com/The412Banner/proton-wine (SHA-256 ghim trong `scripts/agvn/pins.txt`); mã nguồn đúng bản này là
@@ -38,6 +42,10 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     (commit 4129f19, 14/12/2026): shader bản đồ MV/MZ dựng highp, blur cường độ 0 một lượt, băng lỗi không nhận chạm.
     Tệp đó mang giấy phép GPL 3 (không phải MIT như các tệp AGVN khác), ghi công ở đầu tệp và ở màn giấy phép trong
     app. Các thứ khác học từ GameNative (`html-audio-compat.js`, `AgvnHtmlFiles.decode`) là viết lại, vẫn MIT.
+  - Winlator-Ludashi (https://github.com/StevenMXZ/Winlator-Ludashi, GPL 3 từ 11/11/2026; phần app dùng làm gốc là bản
+    trước ngày đó, MIT): các đoạn lấy **sau** ngày đó giữ GPL 3, tên commit ghi ở chú thích cạnh mã:
+    - `387e33c4` (24/12/2026): cò L2/R2 của tay cầm gửi bằng phím (`ExternalController`), bộ đệm của `FakeInputWriter`.
+    - `88d28ea` (13/12/2026): xin giữ chuột ngoài lại khi máy từ chối lần đầu (`AgvnMouseHold`, cả tệp theo GPL 3).
   - proot: GPL 2.
   - DXVK, D8VK, dxwrapper: zlib.
   - Box64, FEX, Mesa, cnc-ddraw: MIT.
@@ -84,8 +92,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - Zip4j 2.11.5 (`net.lingala.zip4j:zip4j`, cho "Thêm từ tệp nén": đọc ZIP có mật khẩu và ZIP chia nhiều phần):
     Apache 2.0. Tệp 7z do Apache Commons Compress 1.20 (Apache 2.0) và XZ for Java đọc, hai thư viện app đã có sẵn.
     Mã nguồn: https://github.com/srikanth-lingala/zip4j.
-  - 7-Zip 25.01 (chương trình dòng lệnh `7zz`, cho "Thêm từ tệp nén": RAR/RAR5, TAR và `.tar.gz/.xz/.zst`, ZIP nén
-    Deflate64/LZMA/zstd, 7z nén PPMd/BCJ2): Copyright (C) 1999-2025 Igor Pavlov, **GNU LGPL 2.1 hoặc mới hơn**; riêng
+  - 7-Zip 26.06 (chương trình dòng lệnh `7zz`, cho "Thêm từ tệp nén": RAR/RAR5, TAR và `.tar.gz/.xz/.zst`, ZIP nén
+    Deflate64/LZMA/zstd, 7z nén PPMd/BCJ2): Copyright (C) 1999-2026 Igor Pavlov, **GNU LGPL 2.1 hoặc mới hơn**; riêng
     `CPP/7zip/Compress/Rar*` theo "GNU LGPL" kèm **"unRAR license restriction"**; `LzfseDecoder.cpp` và `C/ZstdDec.c`
     theo BSD 3-clause, `C/Xxh64.c` theo BSD 2-clause. **Anh Sơn đã đồng ý đưa vào app ngày 20/11/2026.**
     - Điều kiện unRAR, nguyên văn `DOC/License.txt` của mã nguồn: "The decompression engine for RAR archives was
@@ -103,8 +111,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
       app**: nó đi kèm như một **chương trình chạy riêng, nguyên bản không sửa** (`libagvn7zz.so` trong
       `jniLibs/arm64-v8a`, app chạy nó thành tiến trình riêng và chỉ đọc kết quả in ra), giống proot ở mục "Chương
       trình chạy riêng" bên dưới. App không tạo tệp RAR.
-    - Dựng bằng `scripts/agvn/7zip/build-7zz.sh` từ `7z2501-src.tar.xz` (SHA-256 ghi ở `sevenzip_src_sha256` trong
-      `scripts/agvn/pins.txt`), không có bản vá. Mã nguồn: https://github.com/ip7z/7zip/releases/tag/25.01 (bản gốc:
+    - Dựng bằng `scripts/agvn/7zip/build-7zz.sh` từ `7z2606-src.tar.xz` (SHA-256 ghi ở `sevenzip_src_sha256` trong
+      `scripts/agvn/pins.txt`), không có bản vá. Mã nguồn: https://github.com/ip7z/7zip/releases/tag/26.06 (bản gốc:
       https://www.7-zip.org). Nguyên văn `DOC/License.txt`, `DOC/unRarLicense.txt` và GNU LGPL 2.1 (`DOC/copying.txt`):
       `app/src/main/assets/agvn/7zip-license.txt`, app hiện ở cuối màn giấy phép.
 

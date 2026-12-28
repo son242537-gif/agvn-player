@@ -4,7 +4,13 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import android.content.SharedPreferences;
+
 import org.junit.Test;
+
+import java.lang.reflect.Proxy;
+import java.util.HashMap;
+import java.util.Map;
 
 public class DriverSafetyTest {
     private static final String DENYLIST =
@@ -60,5 +66,27 @@ public class DriverSafetyTest {
         assertTrue(DriverSafety.hides(true, "v863", () -> false));
         int[] asked = {0};
         assertTrue(DriverSafety.hides(true, "system", () -> asked[0]++ == 1)); // one failed probe is not an answer
+    }
+
+    /** Preferences that keep strings in {@code kept}. */
+    private static SharedPreferences prefs(Map<String, Object> kept) {
+        ClassLoader loader = DriverSafetyTest.class.getClassLoader();
+        Object editor = Proxy.newProxyInstance(loader, new Class<?>[]{SharedPreferences.Editor.class}, (self, m, a) -> {
+            if (m.getName().equals("putString")) kept.put((String) a[0], a[1]);
+            return m.getReturnType() == SharedPreferences.Editor.class ? self : null;
+        });
+        return (SharedPreferences) Proxy.newProxyInstance(loader, new Class<?>[]{SharedPreferences.class}, (self, m, a) ->
+                m.getName().equals("edit") ? editor : kept.getOrDefault((String) a[0], a[1]));
+    }
+
+    @Test
+    public void aReplacedDriverIsToldOnceForAGameItsDriverAndTheAppVersion() {
+        SharedPreferences told = prefs(new HashMap<>());
+        assertTrue(DriverSafety.tell(told, "game.desktop", "v863 > turnip26.2.0 @ 162"));
+        assertFalse("the next start", DriverSafety.tell(told, "game.desktop", "v863 > turnip26.2.0 @ 162"));
+        assertTrue("another game", DriverSafety.tell(told, "other.desktop", "v863 > turnip26.2.0 @ 162"));
+        assertTrue("another driver", DriverSafety.tell(told, "game.desktop", "System > turnip26.2.0 @ 162"));
+        assertTrue("a new app version", DriverSafety.tell(told, "game.desktop", "System > turnip26.2.0 @ 163"));
+        assertFalse(DriverSafety.tell(told, "game.desktop", "System > turnip26.2.0 @ 163"));
     }
 }

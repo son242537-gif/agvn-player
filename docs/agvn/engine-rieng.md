@@ -40,18 +40,21 @@ Anh Sơn quyết định ngày 02/10/2026:
   XP/VX/VX Ace và game HTML (MV/MZ, Tyrano):
   - **Phím ảo:** đúng bộ phím game Windows cùng loại (`controls-*.icp`), cùng chỗ, cùng cỡ.
     - Ren'Py, Tyrano: Tiếp, Tua, Lịch sử, Menu, Esc, Space.
-    - RPG Maker và MV/MZ: D-pad, OK, Hủy, Chạy, Menu, Enter, Space.
+    - RPG Maker và MV/MZ: D-pad, OK, Hủy, Chạy, Menu (Esc), Enter, Space.
     - Ren'Py nhận "Menu" là chuột phải và "Lịch sử" là lăn chuột lên, như trên PC. RPG Maker XP/VX/VX Ace nhận OK là
       Enter.
   - **Thanh trên cùng:** ⌨ bàn phím Android, ✎ sửa phím, 👁 ẩn/hiện phím (nhớ theo từng game), ☰ menu. Thanh tự ẩn
     sau 3 giây như ở game Windows.
+  - **Chơi bằng tay cầm** (sau bản 0.1.148, cả game Windows; `AgvnPadPlay`): bấm nút đầu tiên trên tay cầm thật thì
+    phím ảo tạm ẩn và app báo một dòng, rút tay cầm thì phím hiện lại. Phím đã ẩn bằng 👁 thì vẫn ẩn. Bấm 👁 Hiện
+    lúc tay cầm đang nối thì từ đó phím ở lại trên màn hình trong game này, tới khi bấm 👁 Ẩn.
   - **Không còn cây viết ✎ ở góc trên bên trái** (có từ 03/10/2026; anh Sơn bỏ ngày 31/10/2026 vì khi chơi game hành
     động, ngón cái hay chạm nhầm vào nó). Sửa phím ngay trên game bằng nút ✎ của thanh trên cùng, hoặc trong menu bên
     trái. HUD về lại góc trên bên trái.
-  - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, hiện phím ảo, độ mờ phím, sửa phím,
-    HUD, "Gửi nhật ký", "Chạy bằng Windows" (nếu có `.exe`), thoát game. Game vẫn chạy phía sau. Từ 29/12/2026, dưới
-    "Bàn phím" có thêm cài đặt sẵn có của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Cài đặt của game (tiếng Anh)"
-    (RPG Maker 2000/2003, đợt 5).
+  - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, "Bấm gì ở game này", "Mở cheat" (game
+    có cheat của nhóm), hiện phím ảo, độ mờ phím, sửa phím, tốc độ tua (game RPG Maker), HUD, "Gửi nhật ký", "Chạy bằng
+    Windows" (nếu có `.exe`), thoát game. Game vẫn chạy phía sau. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có
+    của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Cài đặt của game (tiếng Anh)" (RPG Maker 2000/2003, đợt 5).
   - **Sửa phím** (anh Sơn yêu cầu 03/10/2026: đổi, thêm, xoá phím như JoiPlay; `AgvnLightEditor`). Thanh công cụ giống
     hệt khi sửa phím game Windows:
     - kéo phím để dời; chạm một phím để chọn;
@@ -141,7 +144,7 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Nhật ký:** `log.txt`, `traceback.txt` ở `AGVN-Player/renpy/<tên thư mục game>/`; logcat thẻ `python`.
   - **Nút Quay lại:** cùng menu với MV/MZ:
     - "Mở menu trong game": phím Esc.
-    - "Thoát game": game tự hỏi và lưu dữ liệu như khi đóng cửa sổ trên PC.
+    - "Thoát game": game tự hỏi (app không hỏi thêm) và lưu dữ liệu như khi đóng cửa sổ trên PC.
     - "Chạy bằng Windows": lối tắt nhớ lựa chọn này.
   - **"Chữ và giọng đọc"** trong menu, cho cả Ren'Py 8 và Ren'Py 7 (`AgvnReadingPanel`, `agvn_reading.py`, 29/12/2026).
     Đều là cài đặt có sẵn của Ren'Py, trước đó nằm trong màn tiếng Anh chỉ mở được bằng Shift+A:
@@ -278,7 +281,7 @@ Anh Sơn chốt ngày 02/10/2026:
   - **RTP:** tìm theo thứ tự `AGVN-Player/RTP/<tên>` rồi RTP đã cài trong Wine của game. Không đóng RTP vào app.
     Từ 02/12/2026 app tải được ba gói RTP mặc định từ trang của hãng khi người chơi đồng ý
     ([`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md)).
-  - **Phím ảo:** D-pad và các nút OK, Hủy, Chạy, Menu, đặt đúng chỗ như bố cục RPG khi chạy Windows. OK gửi Enter, vì
+  - **Phím ảo:** D-pad và các nút OK, Hủy, Chạy, Menu (Esc), đặt đúng chỗ như bố cục RPG khi chạy Windows. OK gửi Enter, vì
     trong XP phím Z là nút chạy nhanh. Ẩn/hiện được trong menu nút Quay lại. Tay cầm và bàn phím thật cũng dùng được.
   - **Chạm vào hình** (29/12/2026): ngón tay đầu tiên trên hình là chuột trái của game, cho game có script chuột
     (`AgvnTouchMouse`, `AgvnRgssSurface`). mkxp-z bỏ qua chuột mà SDL dựng từ cú chạm, nên trước đó chạm vào hình
@@ -317,7 +320,7 @@ Anh Sơn chốt ngày 02/10/2026:
   1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước ghi "Cách chạy: Chạy nhẹ".
   2. Mỗi game:
      - mở game, nghe nhạc nền và tiếng động;
-     - đi bằng D-pad, giữ "Chạy", mở menu bằng "Hủy"/"Menu", xác nhận bằng "OK";
+     - đi bằng D-pad, giữ "Chạy", mở menu bằng "Hủy"/"Menu (Esc)", xác nhận bằng "OK";
      - chơi 10 phút, lưu, thoát, mở lại, tải save.
   3. Nút Quay lại: thử cả bốn mục.
   4. Lưu khi "Chạy nhẹ", rồi "Chạy bằng Windows": vẫn thấy save đó.
@@ -456,8 +459,8 @@ trên máy thật nào.**
     mời lại, tới khi có bản app mới (`agvnLightFailed`, xem `tu-sua-loi.md`).
   - **Màn chạy game** (`AgvnEasyRpgActivity`, tiến trình riêng `:easyrpg`): dùng chung lớp Java của SDL với mkxp-z,
     và chung bộ công cụ "Chạy nhẹ" (`AgvnLightTools`): bộ phím RPG, thanh ⌨ ✎ 👁 ☰, menu nút Quay lại, HUD.
-  - **Phím:** OK gửi Z, Hủy gửi X (mở menu khi ở bản đồ), Shift, phím số. "Tua nhanh" giữ phím F, là phím tăng tốc có
-    sẵn của EasyRPG. Engine không nhận chuột.
+  - **Phím:** OK gửi Z, Hủy gửi X (mở menu khi ở bản đồ), Shift, phím số. "Tua nhanh" giữ phím F (x3) hoặc G (x10), hai
+    phím tăng tốc có sẵn của EasyRPG. Engine không nhận chuột.
   - **"Cài đặt của game (tiếng Anh)"** trong menu (29/12/2026) mở màn cài đặt của EasyRPG, phím F1 trên PC: âm lượng,
     hình, phím, và phông cùng cỡ chữ ở mục "Engine". Phông để chọn là phông của Android (`--font-path /system/fonts`).
     Engine chỉ nhớ thay đổi khi chọn "<Save Settings>"; app nhắc câu này lúc mở.
@@ -483,7 +486,7 @@ trên máy thật nào.**
   1. "Thêm game" với thư mục game: game được thêm, mở lên chạy bằng "Chạy nhẹ" (không thấy màn khởi động của Wine),
      vào màn tiêu đề trong vài giây, có hình và nhạc.
   2. Bộ phím ảo: đi lại, OK, Hủy mở menu, vào trận đánh. Giữ "Tua nhanh": game chạy nhanh hơn, thả ra thì về bình
-     thường.
+     thường. Chạm hai lần: tua tới khi chạm lại.
   3. Lưu game, thoát bằng ☰ → "Thoát game", mở lại, nạp save. Trong thư mục game có `Save01.lsd`.
   4. Nút Quay lại: thử từng mục của menu. "Chạy bằng Windows": game mở bằng Wine và thấy save vừa lưu.
   5. Game tiếng Nhật: chữ hiện đúng, không thành ô vuông hay ký tự lạ.

@@ -21,7 +21,7 @@ import java.io.File;
  * bar's ✎. [🗂] loads and saves key sets ({@link AgvnLightSets}).
  * The runner (Ren'Py, RPG Maker XP/VX/VX Ace, Godot, HTML) is the {@link Host}. All calls on the UI thread.
  */
-public final class AgvnLightTools {
+public final class AgvnLightTools implements AgvnPadPlay.Keys {
     /** What the toolkit asks of the game's runner. */
     interface Host {
         /** An on-screen key's binding (KEY_..., MOUSE_..., as in the .icp) pressed or released. */
@@ -39,6 +39,11 @@ public final class AgvnLightTools {
         void showKeyboard();
 
         void quit();
+
+        /** True when the engine itself asks the player before it quits, so the menu does not. */
+        default boolean asksToQuit() {
+            return false;
+        }
 
         /** "Chạy bằng Windows", or null for a game without a Windows version. */
         Runnable windows();
@@ -58,13 +63,18 @@ public final class AgvnLightTools {
         /** Keys the game needs beyond its key set, added while it has no key set of its own. */
         default void addKeys(AgvnLightLayout layout) {}
 
-        /** True for a runner that can run its game faster while a key is held ({@link AgvnFastForward}). */
+        /** True for a runner that can run its game faster ({@link AgvnFastForward}). */
         default boolean canFastForward() {
             return false;
         }
 
-        /** The "Tua nhanh" key went down ({@code on}) or came up. */
-        default void fastForward(boolean on) {}
+        /** The speeds of "Tua nhanh" the runner has, {@link AgvnFastForward#SPEED} among them. */
+        default int[] fastSpeeds() {
+            return AgvnFastForward.SPEEDS;
+        }
+
+        /** "Tua nhanh": the game runs {@code speed} times as fast from now on; 1 is its own speed. */
+        default void fastForward(int speed) {}
     }
 
     final Activity activity;
@@ -78,10 +88,14 @@ public final class AgvnLightTools {
     AgvnLightPick pick;
     final AgvnLightLayout layout;
     final AgvnLightKeys keys;
+    /** "Tua nhanh"; null for a runner without it. */
+    final AgvnFastKey fast;
+    /** Takes the keys off the screen while a gamepad plays. */
+    final AgvnPadPlay pad;
     private final AgvnLightHud hud;
     private final AgvnLightBar bar;
     private final AgvnLightMenu menu;
-    private final AgvnLightSlow slow;
+    final AgvnLightSlow slow;
     private final AgvnTouchSplit split;
     private final AgvnLightEditor editor = new AgvnLightEditor(this);
     private final AgvnLightSets sets = new AgvnLightSets(this);
@@ -101,7 +115,8 @@ public final class AgvnLightTools {
         if (!made && pick.id != AgvnLightPick.OFF) AgvnLightSets.keep(activity, prefs, game, this.gameName); // not lost
         if (!own && pick.json == null) layout.apply(prefs.positions(kind)); // else the places of AGVN 0.1.6-0.1.8
         if (!own) host.addKeys(layout); // an HTML game's right mouse button
-        if (host.canFastForward() && pick.id != AgvnLightPick.OFF) { // "Tua nhanh" (AgvnFastForward)
+        fast = host.canFastForward() ? new AgvnFastKey(this) : null;
+        if (fast != null && pick.id != AgvnLightPick.OFF) { // "Tua nhanh" (AgvnFastForward)
             boolean offered = prefs.fastOffered(game);
             if (AgvnFastForward.adds(own, offered)
                     && AgvnFastForward.add(layout, activity.getString(R.string.agvn_light_fast_forward)) && own) {
@@ -111,8 +126,8 @@ public final class AgvnLightTools {
         }
         if (pick.id != prefs.lastPick(game)) prefs.picked(game, pick.id);
         keys = new AgvnLightKeys(activity, layout, (binding, down) -> {
-            if (AgvnFastForward.BINDING.equals(binding)) host.fastForward(down);
-            else host.binding(binding, down);
+            if (!AgvnFastForward.BINDING.equals(binding)) host.binding(binding, down);
+            else if (fast != null) fast.key(down);
         });
         keys.setAlpha(prefs.opacity());
         keys.setVisibility(pick.id == AgvnLightPick.OFF || prefs.keysHidden(game) ? View.GONE : View.VISIBLE);
@@ -123,6 +138,8 @@ public final class AgvnLightTools {
         menu = new AgvnLightMenu(this, this.gameName);
         if (prefs.hud()) hud.start();
         bar.update(keysShown());
+        pad = new AgvnPadPlay(this, prefs.padKeys(game));
+        pad.watch(activity, true);
         slow = new AgvnLightSlow(activity, host); // "Tự sửa lỗi": a game slow for a minute says why
         slow.start();
     }
@@ -146,17 +163,20 @@ public final class AgvnLightTools {
         return true;
     }
 
-    /** The game goes to the background: no key stays held, the HUD stops. */
+    /** The game goes to the background: no key stays held or locked, the HUD stops. */
     void onPause() {
         keys.releaseAll();
+        if (fast != null) fast.stop();
         hud.stop();
         slow.stop();
+        pad.watch(activity, false);
         if (activity.isFinishing()) AgvnLightSession.ended(activity); // before the library comes back and reads it
     }
 
     void onResume() {
         if (prefs.hud()) hud.start();
         slow.start();
+        pad.watch(activity, true);
     }
 
     void openMenu() {
@@ -178,7 +198,26 @@ public final class AgvnLightTools {
         if (!shown) keys.releaseAll();
         keys.setVisibility(shown ? View.VISIBLE : View.GONE);
         prefs.setKeysHidden(game, !shown);
+        pad.picked(shown);
         bar.update(shown);
+    }
+
+    @Override
+    public boolean shown() {
+        return keysShown() && !editor.active();
+    }
+
+    @Override
+    public void away(boolean away, int device) {
+        if (away) keys.releaseAll();
+        keys.setVisibility(away ? View.GONE : View.VISIBLE);
+        bar.update(!away);
+        if (away && !menu.isOpen()) bar.reveal(); // the player is told of [👁]
+    }
+
+    @Override
+    public void keep(boolean keep) {
+        prefs.setPadKeys(game, keep);
     }
 
     void toggleKeys() {
@@ -206,6 +245,8 @@ public final class AgvnLightTools {
         if (editor.active()) return;
         if (menu.isOpen()) menu.close();
         bar.suspend();
+        if (fast != null) fast.stop(); // its sign is where the editor's [Xong] is on a narrow screen
+        pad.over();
         editor.start();
     }
 

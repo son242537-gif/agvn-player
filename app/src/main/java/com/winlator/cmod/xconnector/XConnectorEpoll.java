@@ -19,6 +19,8 @@ public class XConnectorEpoll implements Runnable {
     private boolean canReceiveAncillaryMessages = false;
     private int initialInputBufferCapacity = 4096;
     private int initialOutputBufferCapacity = 4096;
+    /** AGVN: what a client does not read waits for it (agvn/AgvnClientQueue); false: the thread that sends it does. */
+    public boolean agvnQueues = false;
     private final SparseArray<Client> connectedClients = new SparseArray<>();
 
     static {
@@ -121,6 +123,29 @@ public class XConnectorEpoll implements Runnable {
         }
     }
 
+    /** AGVN: the queue of a new client, null when this connector's writes wait. */
+    com.winlator.cmod.agvn.AgvnClientQueue agvnQueueFor(ClientSocket clientSocket) {
+        if (!agvnQueues) return null;
+        return new com.winlator.cmod.agvn.AgvnClientQueue(new com.winlator.cmod.agvn.AgvnClientQueue.Socket() {
+            @Override
+            public int send(ByteBuffer data, int offset, int length) {
+                return clientSocket.agvnSend(data, offset, length);
+            }
+
+            @Override
+            public void watch(boolean on) {
+                agvnWatchWritable(epollFd, clientSocket.fd, on);
+            }
+        });
+    }
+
+    /** AGVN: called by doEpollIndefinitely: a client that was behind reads again. */
+    @Keep
+    private void agvnHandleWritable(int fd) {
+        Client client = connectedClients.get(fd);
+        if (client != null && client.getOutputStream().agvnQueue != null) client.getOutputStream().agvnQueue.drain();
+    }
+
     public Client getClient(int fd) {
         return connectedClients.get(fd);
     }
@@ -144,6 +169,8 @@ public class XConnectorEpoll implements Runnable {
             closeFd(client.shutdownFd);
         }
         else removeFdFromEpoll(epollFd, client.clientSocket.fd);
+        XOutputStream output = client.getOutputStream();
+        if (output != null && output.agvnQueue != null) output.agvnQueue.close(); // AGVN
         closeFd(client.clientSocket.fd);
         connectedClients.remove(client.clientSocket.fd);
     }
@@ -213,6 +240,8 @@ public class XConnectorEpoll implements Runnable {
     private native boolean addFdToEpoll(int epollFd, int fd);
 
     private native void removeFdFromEpoll(int epollFd, int fd);
+
+    private native void agvnWatchWritable(int epollFd, int fd, boolean on); // AGVN
 
     private native boolean waitForSocketRead(int clientFd, int shutdownFd);
 

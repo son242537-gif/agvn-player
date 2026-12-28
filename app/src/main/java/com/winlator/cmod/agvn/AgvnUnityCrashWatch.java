@@ -101,6 +101,7 @@ public final class AgvnUnityCrashWatch {
 
     private void found(String crash, String where) {
         if (activity.isFinishing() || activity.isDestroyed()) return;
+        if (AgvnSessionTrack.playerQuit()) return; // the app closes it already; the doctor reads its log (AgvnClosing)
         AgvnSessionTrack.engineCrashed(crash);
         AgvnSessionLog.event(crash + " (Unity tự bắt lỗi: Wine vẫn chạy nhưng game đã dừng); app đóng game sau "
                 + CLOSE_MS / 1000 + " giây, tính lúc người chơi ở trong app");
@@ -124,6 +125,6 @@ public final class AgvnUnityCrashWatch {
         leftMs = -1;
         handler.removeCallbacksAndMessages(null);
         AgvnSessionLog.event("App đóng game đã crash");
-        activity.agvnExit();
+        activity.agvnExitNow();
     }
 }

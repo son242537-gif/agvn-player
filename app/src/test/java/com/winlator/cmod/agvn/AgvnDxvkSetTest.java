@@ -2,6 +2,8 @@
 package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -82,9 +84,45 @@ public class AgvnDxvkSetTest {
         AgvnDxvkSet.putWineOwnBack(windows, wine.getPath(), true);
         AgvnDxvkSet.noteKept(); // DXVK 2.3.1 unpacked: no d3d10.dll of its own
         String note = AgvnDxvkSet.takeNote();
-        assertTrue(note, note.startsWith("Bộ DXVK: syswow64/d3d10.dll của bản DXVK trước còn lại"));
+        assertTrue(note, note.startsWith("Bộ DXVK: syswow64/d3d10.dll của bộ trước còn lại"));
         assertNull("once", AgvnDxvkSet.takeNote());
         AgvnDxvkSet.noteKept();
         assertNull("a set unpacked again has nothing to note", AgvnDxvkSet.takeNote());
+    }
+
+    @Test
+    public void twoDirectDrawGamesOpenedInTurnEachGetTheirOwnDdraw() throws Exception {
+        File wine = tmp.newFolder("w2");
+        write(new File(wine, "lib/wine/i386-windows"), "ddraw.dll", "wine ddraw");
+        File windows = tmp.newFolder("prefix2");
+        File ddraw = write(windows, "syswow64/ddraw.dll", "wine ddraw");
+
+        for (int turn = 0; turn < 2; turn++) {
+            // the first game has a DDraw wrapper: its archive holds a ddraw.dll
+            AgvnDxvkSet.putWineOwnBack(windows, wine.getPath(), true);
+            assertFalse(AgvnDxvkSet.wineDdraw("cnc-ddraw"));
+            write(windows, "syswow64/ddraw.dll", "cnc-ddraw's");
+            AgvnDxvkSet.noteKept();
+            assertNull(AgvnDxvkSet.takeNote());
+
+            // the second has none: Wine's, not what the first one left
+            AgvnDxvkSet.putWineOwnBack(windows, wine.getPath(), true);
+            AgvnDxvkSet.noteKept();
+            assertEquals("wine ddraw", read(ddraw));
+            assertTrue(AgvnDxvkSet.takeNote().startsWith("Bộ DXVK: syswow64/ddraw.dll của bộ trước còn lại"));
+        }
+        assertNotEquals("a prefix an older app left a wrapper in is put right once", "1", AgvnDxvkSet.DONE);
+    }
+
+    @Test
+    public void theChoicesWithoutAnArchiveMeanWinesDdraw() {
+        assertTrue(AgvnDxvkSet.wineDdraw("none")); // as Container and the settings write it
+        assertTrue(AgvnDxvkSet.wineDdraw("wined3d"));
+        assertTrue(AgvnDxvkSet.wineDdraw("None")); // Winlator's older word
+        for (String wrapper : new String[]{"cnc-ddraw", "dd7to9", "d7vk"}) {
+            assertFalse(wrapper, AgvnDxvkSet.wineDdraw(wrapper));
+            assertTrue(wrapper, new File("src/main/assets/ddrawrapper/" + wrapper + ".tzst").isFile());
+        }
+        assertFalse("an installed D7VK", AgvnDxvkSet.wineDdraw("D7VK-2.3-0"));
     }
 }

@@ -1,12 +1,14 @@
-/* Checks assets/agvn/html-fast.js: "Tua nhanh" steps an RPG Maker scene three times a frame while it is on, reading
- * the input and changing scene between steps as the engine's own loop does, and once a frame when it is off.
+/* Checks assets/agvn/html-fast.js: "Tua nhanh" steps an RPG Maker scene two to four times a frame while it is on,
+ * reading the input and changing scene between steps as the engine's own loop does, fewer times on a phone that is too
+ * slow for them, and once a frame when it is off.
  * Run: node tools/agvn/tests/html_fast_sim.js. Copyright (c) 2026 agvn.io - MIT License. */
 const fs = require('fs'), vm = require('vm'), assert = require('assert'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', '..', '..', 'app', 'src', 'main', 'assets', 'agvn',
   'html-fast.js'), 'utf8');
 
+let clock = 0; // ms, as the page's performance.now()
 function page(engine) {
-  const ctx = { Math, Number };
+  const ctx = { Math, Number, performance: { now: () => clock } };
   ctx.window = ctx;
   if (engine) ctx.SceneManager = engine;
   vm.createContext(ctx);
@@ -40,6 +42,10 @@ assert.strictEqual(page(null).__agvnFast(3), false);
   p.__agvnFast(3);
   p.__agvnFast(3); // held again: wrapped once
   assert.strictEqual(frame().split('scene').length - 1, 3);
+  for (const speed of [2, 3, 4]) { // another speed picked while it is on
+    p.__agvnFast(speed);
+    assert.strictEqual(frame().split('scene').length - 1, speed);
+  }
   p.__agvnFast(99);
   assert.strictEqual(frame().split('scene').length - 1, 4, 'four steps a frame at most');
   p.__agvnFast('x');
@@ -54,5 +60,17 @@ assert.strictEqual(page(null).__agvnFast(3), false);
   p.__agvnFast(3);
   SM.updateScene();
   assert.strictEqual(steps, 1);
+}
+
+// a phone whose step of the game takes long: the steps it has no time for are left out, never the first one more
+{
+  let steps = 0, takes = 0;
+  const SM = { _stopped: false, updateScene() { steps++; clock += takes; } };
+  const p = page(SM);
+  const at = (speed, ms) => { p.__agvnFast(speed); takes = ms; steps = 0; SM.updateScene(); return steps; };
+  assert.deepStrictEqual([1, 3, 4, 5, 6, 9, 20].map(ms => at(4, ms)), [4, 4, 3, 3, 2, 2, 2]);
+  assert.deepStrictEqual([1, 5, 6, 20].map(ms => at(3, ms)), [3, 3, 2, 2]);
+  assert.strictEqual(at(2, 20), 2);
+  assert.strictEqual(at(1, 20), 1);
 }
 console.log('html_fast_sim: ok');

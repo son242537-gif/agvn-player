@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of a Windows game's start, run and close. -->
+<resources>
+    <string name="agvn_nc_exit_slow_title">The game has not closed yet</string>
+    <string name="agvn_nc_exit_slow_detail">The app waits a few more seconds so the game can save. If the game is frozen, tap \"Close now\".</string>
+    <string name="agvn_nc_exit_now">Close now</string>
+</resources>

@@ -5,12 +5,14 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * What an archive turned out to hold when no game was found in it, so the player is told what to do instead of "không
- * thấy game": the Android version of the game (an .apk), another archive (the download was an archive in an archive),
+ * thấy game": the Android version of the game (an .apk), more archives (the download was an archive in an archive),
  * the macOS or Linux version, or nothing the app knows. Whether there is a game is {@link AgvnGameScanner}'s word
  * alone; this only names what is there in its place. Pure Java (JVM-testable).
  */
@@ -20,7 +22,7 @@ final class AgvnUnpackedKind {
         GAME,
         /** Only .apk/.xapk (and .obb): the Android version. */
         ANDROID,
-        /** One archive (or one split archive) and nothing else of a game: {@link #file} is the part to open. */
+        /** Archives, and no program beside them: {@link #archives}. */
         INNER_ARCHIVE,
         /** A .app bundle, a .dmg or Linux programs, and no .exe. */
         OTHER_OS,
@@ -32,21 +34,24 @@ final class AgvnUnpackedKind {
     private static final List<String> LINUX = Arrays.asList(".x86_64", ".x86", ".appimage", ".sh");
 
     final Kind kind;
-    /** ANDROID: the .apk when there is exactly one (else null); INNER_ARCHIVE: the archive. */
+    /** ANDROID: the .apk when there is exactly one (else null). */
     final File file;
+    /** INNER_ARCHIVE: the archives, a split one by the part to open, each with the size of all its parts. */
+    final Map<File, Long> archives;
     /** OTHER_OS: "macOS" or "Linux". */
     final String system;
 
-    private AgvnUnpackedKind(Kind kind, File file, String system) {
+    private AgvnUnpackedKind(Kind kind, File file, Map<File, Long> archives, String system) {
         this.kind = kind;
         this.file = file;
+        this.archives = archives;
         this.system = system;
     }
 
     /** What the folder of an unpacked archive is. */
     static AgvnUnpackedKind classify(File dir) {
         AgvnGameScanner.Found found = AgvnGameScanner.find(Collections.singletonList(new AgvnGameScanner.Root(dir, DEPTH, true)));
-        return found.games.isEmpty() && found.unsure.isEmpty() ? withoutGame(dir) : new AgvnUnpackedKind(Kind.GAME, null, null);
+        return found.games.isEmpty() && found.unsure.isEmpty() ? withoutGame(dir) : new AgvnUnpackedKind(Kind.GAME, null, null, null);
     }
 
     /** What a folder in which the scanner found no game holds instead. */
@@ -55,15 +60,16 @@ final class AgvnUnpackedKind {
         walk(dir, DEPTH, seen);
         if (!seen.exe && (!seen.apks.isEmpty() || seen.obb))
             return new AgvnUnpackedKind(Kind.ANDROID, seen.apks.size() == 1 && seen.apks.get(0).getName().toLowerCase(Locale.ROOT).endsWith(".apk")
-                    ? seen.apks.get(0) : null, null);
-        if (!seen.exe && !seen.mac && !seen.linux && seen.archives.size() == 1)
-            return new AgvnUnpackedKind(Kind.INNER_ARCHIVE, seen.archives.get(0), null);
-        if (!seen.exe && (seen.mac || seen.linux)) return new AgvnUnpackedKind(Kind.OTHER_OS, null, seen.mac ? "macOS" : "Linux");
-        return new AgvnUnpackedKind(Kind.NOTHING, null, null);
+                    ? seen.apks.get(0) : null, null, null);
+        if (!seen.exe && !seen.mac && !seen.linux && !seen.archives.isEmpty())
+            return new AgvnUnpackedKind(Kind.INNER_ARCHIVE, null, seen.archives, null);
+        if (!seen.exe && (seen.mac || seen.linux)) return new AgvnUnpackedKind(Kind.OTHER_OS, null, null, seen.mac ? "macOS" : "Linux");
+        return new AgvnUnpackedKind(Kind.NOTHING, null, null, null);
     }
 
     private static final class Seen {
-        final List<File> apks = new ArrayList<>(), archives = new ArrayList<>();
+        final List<File> apks = new ArrayList<>();
+        final Map<File, Long> archives = new LinkedHashMap<>();
         boolean obb, exe, mac, linux;
         int visited;
     }
@@ -72,7 +78,7 @@ final class AgvnUnpackedKind {
         File[] children = dir.listFiles();
         if (children == null || seen.visited++ > MAX_VISITED) return;
         Arrays.sort(children);
-        List<String> files = new ArrayList<>();
+        List<AgvnNewArchives.Entry> packed = new ArrayList<>();
         for (File child : children) {
             String name = child.getName(), lower = name.toLowerCase(Locale.ROOT);
             if (child.isDirectory()) {
@@ -81,7 +87,7 @@ final class AgvnUnpackedKind {
                 else if (depthLeft > 0) walk(child, depthLeft - 1, seen);
                 continue;
             }
-            files.add(name);
+            if (AgvnArchiveKind.isArchiveName(name)) packed.add(new AgvnNewArchives.Entry(name, child.length(), 0));
             if (lower.endsWith(".exe")) seen.exe = true;
             else if (lower.endsWith(".obb")) seen.obb = true;
             else if (lower.endsWith(".dmg")) seen.mac = true;
@@ -89,7 +95,7 @@ final class AgvnUnpackedKind {
             else if (ends(lower, LINUX)) seen.linux = true;
         }
         // one name per split archive, as "Thêm từ tệp nén" lists them
-        for (String archive : AgvnArchiveKind.pickable(files.toArray(new String[0]))) seen.archives.add(new File(dir, archive));
+        for (AgvnNewArchives.Entry archive : AgvnNewArchives.archives(packed)) seen.archives.put(new File(dir, archive.name), archive.total);
     }
 
     private static boolean ends(String lower, List<String> endings) {

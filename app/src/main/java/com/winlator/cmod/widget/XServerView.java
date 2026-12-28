@@ -107,6 +107,7 @@ public class XServerView extends XServerRendererView implements SurfaceHolder.Ca
     }
     
     public void toggleFullscreen() {
+        fullscreen = !fullscreen; // AGVN: isFullscreen() said no for ever: touches were read for the picture with black bars
         toggleFullscreen = true;
         nativeToggleFullscreen();
     }

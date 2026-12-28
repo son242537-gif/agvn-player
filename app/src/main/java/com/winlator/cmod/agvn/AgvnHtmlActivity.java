@@ -7,6 +7,7 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
@@ -226,6 +227,11 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         }
 
         @Override
+        public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+            if (tools != null && tools.fast != null) tools.fast.stop(); // a page loaded anew runs at its own speed
+        }
+
+        @Override
         public void onPageFinished(WebView view, String url) {
             AgvnLightSession.started(AgvnHtmlActivity.this);
             if (!keyboardJs.isEmpty()) view.evaluateJavascript(keyboardJs, null); // the keyboard for a field a script focuses
@@ -252,6 +258,12 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     @Override
     public boolean dispatchTouchEvent(MotionEvent event) {
         return tools != null ? tools.dispatchTouch(event, super::dispatchTouchEvent) : super.dispatchTouchEvent(event);
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        if (tools != null) tools.pad.on(event, this); // a gamepad's first button takes the on-screen keys away
+        return super.dispatchKeyEvent(event);
     }
 
     @SuppressWarnings("deprecation")

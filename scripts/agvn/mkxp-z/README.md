@@ -22,9 +22,10 @@ Cùng thư mục `assets/agvn/mkxp-z` còn có phần của AGVN, script này kh
   - `normalize.rb`: `089c87f05934646902828f97385aa7843a4a79e6863d90a66033fdac3b1bc4a1`
   - `tables.rb`: `a19a5ccdc58df5ac5c21cb2068513c7c6772fd2dfcc6c2dcc06d8cb415a802eb`
 - `agvn_fps.rb`: báo số khung hình mỗi giây của game cho HUD và "Tự sửa lỗi".
-- `agvn_fast.rb` (01/12/2026): phím "Tua nhanh". Lúc tệp cờ của app còn đó (`AGVN_RGSS_FAST_FILE`), ba lần
-  `Graphics.update` chỉ vẽ một, nên vòng lặp của game chạy nhanh gấp 3; `Graphics.frame_count` vẫn đếm đủ và
-  `Graphics.wait` chờ ngắn bằng một phần ba. Nạp trước mọi script khác có bọc `Graphics.update`. Thử:
+- `agvn_fast.rb` (01/12/2026): phím "Tua nhanh". Lúc tệp cờ của app còn đó (`AGVN_RGSS_FAST_FILE`), tệp dài bao nhiêu
+  byte (2 đến 4) thì bấy nhiêu lần `Graphics.update` chỉ vẽ một, nên vòng lặp của game chạy nhanh gấp ngần ấy;
+  `Graphics.frame_count` vẫn đếm đủ và `Graphics.wait` chờ ngắn lại đúng tỉ lệ. Nạp trước mọi script khác có bọc
+  `Graphics.update`. Thử:
   `ruby scripts/agvn/mkxp-z/test-agvn-fast.rb`.
 - `agvn_screen.rb` (29/12/2026): game tự đặt cỡ hình bằng `Graphics.resize_screen` thì khung hình và tỉ lệ chuột theo
   cỡ mới. mkxp-z chỉ tính lại hai thứ đó khi cửa sổ đổi cỡ, mà cửa sổ trên điện thoại luôn là cả màn hình. Thử:

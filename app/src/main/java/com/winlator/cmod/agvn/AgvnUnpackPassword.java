@@ -2,6 +2,7 @@
 package com.winlator.cmod.agvn;
 
 import android.content.ClipData;
+import android.content.ClipDescription;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.text.InputType;
@@ -9,6 +10,7 @@ import android.text.format.Formatter;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
@@ -26,15 +28,17 @@ final class AgvnUnpackPassword {
 
     /**
      * Asks for the password, with "Hiện mật khẩu" and "Dán" (players copy it from the game's page). {@code wrong}: the
-     * password that just failed, shown again to be corrected; null at the first ask.
+     * password that just failed, shown again to be corrected; null at the first ask. {@code times}: how many failed.
      */
-    static void ask(MainActivity a, String archiveName, String wrong, Typed typed) {
+    static void ask(MainActivity a, String archiveName, String wrong, int times, Typed typed) {
         int pad = (int) (20 * a.getResources().getDisplayMetrics().density);
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(pad, pad / 2, pad, 0);
         TextView text = new TextView(a);
         text.setText(wrong != null ? R.string.agvn_unpack_password_wrong : R.string.agvn_unpack_password_message);
+        // some archives cannot tell a wrong password from their own damage
+        if (wrong != null && times > 1) text.append("\n\n" + a.getString(R.string.agvn_nc_unpack_maybe_damaged) + redownload(a));
         EditText input = new EditText(a);
         input.setSingleLine(true);
         input.setHint(R.string.agvn_unpack_password_hint);
@@ -53,9 +57,11 @@ final class AgvnUnpackPassword {
         box.addView(text);
         box.addView(input);
         box.addView(show);
+        ScrollView scroll = new ScrollView(a);
+        scroll.addView(box);
         AlertDialog dialog = new AlertDialog.Builder(a)
                 .setTitle(a.getString(R.string.agvn_unpack_password_title, archiveName))
-                .setView(box)
+                .setView(scroll)
                 .setPositiveButton(R.string.agvn_unpack_start, (d, w) -> typed.onPassword(input.getText().toString()))
                 .setNeutralButton(R.string.agvn_unpack_password_paste, null)
                 .setNegativeButton(R.string.agvn_cancel, null)
@@ -69,6 +75,17 @@ final class AgvnUnpackPassword {
             input.setSelection(input.length());
         });
         input.requestFocus();
+    }
+
+    /** What the player copied last, when it is text; a picture or a file is not read at all. */
+    static String copied(Context ctx) {
+        try {
+            ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipDescription about = cm != null ? cm.getPrimaryClipDescription() : null;
+            return about != null && about.hasMimeType("text/*") ? clipboard(ctx) : null;
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     private static String clipboard(Context ctx) {

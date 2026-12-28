@@ -42,7 +42,7 @@ public class AgvnRgssActivity extends SDLActivity {
     private File errorFile;
     /** "<frames per second> <the game's frame rate>", written by agvn_fps.rb every 2 s. */
     private File fpsFile;
-    /** There while "Tua nhanh" is held: agvn_fast.rb looks for it. */
+    /** There while "Tua nhanh" is on, as many bytes long as the speed: agvn_fast.rb looks at it. */
     private File fastFile;
     private AgvnLightTools tools;
     private boolean failed;
@@ -122,6 +122,7 @@ public class AgvnRgssActivity extends SDLActivity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        if (tools != null) tools.pad.on(event, this); // a gamepad's first button takes the on-screen keys away
         boolean mouse = (event.getSource() & InputDevice.SOURCE_MOUSE) == InputDevice.SOURCE_MOUSE;
         if (event.getKeyCode() != KeyEvent.KEYCODE_BACK || mouse) return super.dispatchKeyEvent(event);
         if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled() && tools != null) tools.onBack();
@@ -160,13 +161,9 @@ public class AgvnRgssActivity extends SDLActivity {
         }
 
         @Override
-        public void fastForward(boolean on) {
-            try {
-                if (!on) fastFile.delete();
-                else if (!fastFile.createNewFile() && !fastFile.isFile()) Log.w("AGVN", "no flag file for Tua nhanh");
-            } catch (java.io.IOException | RuntimeException e) {
-                Log.w("AGVN", "Tua nhanh not switched", e);
-            }
+        public void fastForward(int speed) {
+            if (speed <= 1) fastFile.delete();
+            else if (!FileUtils.write(fastFile, new byte[speed])) Log.w("AGVN", "no flag file for Tua nhanh");
         }
 
         @Override

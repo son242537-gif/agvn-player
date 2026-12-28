@@ -42,11 +42,11 @@
     },
     "dotnet": {
       "title": "Kailangan ng .NET ang game",
-      "cause": "Gawa sa .NET (C#) ang executable ng game, o ang program na binubuksan nito. Kailangan ng Wine ng .NET runtime (Wine Mono) para buksan ito, at wala pa nito ang bersyon ng Wine na gamit ng game. Kung launcher lang ang file na iyon at may pangunahing executable pa ng game sa folder, direktang bubuksan ng button na \"Patakbuhin ang pangunahing file ng game\" ang file na iyon, hindi na kailangan ng .NET. Kung walang ganoong button, puwede mo ring idagdag ulit ang game gamit ang pangunahing executable: \"Magdagdag ng game\" → \"Pumili ng .exe file (advanced)\"."
+      "cause": "Gawa sa .NET (C#) ang executable ng game, o ang program na binubuksan nito. Kailangan ng Wine ng .NET runtime (Wine Mono) para buksan ito, at wala pa nito ang bersyon ng Wine na gamit ng game. Kung launcher lang ang file na iyon at may pangunahing executable pa ng game sa folder, direktang bubuksan ng button na \"Patakbuhin ang pangunahing file ng game\" ang file na iyon, hindi na kailangan ng .NET. Kung walang ganoong button, puwede mo ring idagdag ulit ang game gamit ang pangunahing executable: \"Magdagdag ng game\" → \"Pumili ng ibang folder\", buksan ang folder ng game at i-tap ang file na iyon."
     },
     "dotnet-load": {
       "title": "Hindi pa mapatakbo ng Wine ang .NET na bahagi ng game",
-      "cause": "Gawa sa .NET (C#) ang executable ng game, o ang program na binubuksan nito, pero hindi ma-load ng Wine ang .NET runtime (Wine Mono) para sa program na ito: hindi pa tumatakbo sa phone ang 64-bit na .NET program, kaya agad itong nagsasara nang walang ipinapakita. Kung launcher lang iyon at may pangunahing executable pa ng game sa folder, direktang bubuksan ng button na \"Patakbuhin ang pangunahing file ng game\" ang file na iyon. Kung walang ganoong button, idagdag ulit ang game gamit ang pangunahing executable: \"Magdagdag ng game\" → \"Pumili ng .exe file (advanced)\"."
+      "cause": "Gawa sa .NET (C#) ang executable ng game, o ang program na binubuksan nito, pero hindi ma-load ng Wine ang .NET runtime (Wine Mono) para sa program na ito: hindi pa tumatakbo sa phone ang 64-bit na .NET program, kaya agad itong nagsasara nang walang ipinapakita. Kung launcher lang iyon at may pangunahing executable pa ng game sa folder, direktang bubuksan ng button na \"Patakbuhin ang pangunahing file ng game\" ang file na iyon. Kung walang ganoong button, idagdag ulit ang game gamit ang pangunahing executable: \"Magdagdag ng game\" → \"Pumili ng ibang folder\", buksan ang folder ng game at i-tap ang file na iyon."
     },
     "godot-renderer-bad": {
       "title": "Hindi tumatakbo ang Godot game sa binagong paraan ng pagguhit",
@@ -174,11 +174,11 @@
     },
     "dll-no-access": {
       "title": "Hindi mabuksan ng game ang sarili nitong DLL library",
-      "cause": "Sinabi ng game ang \"No access to memory location.\" nang buksan ang isa sa mga library (DLL) nito, gaya ng RGSS301.dll ng RPG Maker VX Ace, saka huminto. Wala sa game ang problema: kadalasan, nasa shared storage ng phone (Download) ang folder ng game, kung saan hindi pinapayagan ng Android na direktang magpatakbo ng code mula sa file, at binubuksan ng bagong Wine (Proton 10) ang library na iyon sa paraang kailangan ng permisong ito. Tumatakbo ang RPG Maker XP/VX/VX Ace game sa \"Magaang Takbo\", hindi na kailangan ng Wine; para sa ibang game, subukan ang lumang Wine (Proton 9), na kinokopya muna ang library sa memory bago patakbuhin."
+      "cause": "Sinabi ng game ang \"No access to memory location.\" nang buksan ang isa sa mga library (DLL) nito, gaya ng RGSS301.dll ng RPG Maker VX Ace, saka huminto. Wala sa game ang problema: kadalasan, hindi mapatakbo ng 32-bit CPU emulator (FEXCore) sa phone ang code ng library na iyon, kahit normal itong tumatakbo sa Windows. Tumatakbo ang RPG Maker XP/VX/VX Ace game sa \"Magaang Takbo\", hindi na kailangan ng Wine; para sa ibang game, o kapag hindi gumana ang \"Magaang Takbo\", subukan ang WOWBox64, isa pang 32-bit emulator na kasama sa app, saka ang lumang Wine (Proton 9)."
     },
     "bad-exe": {
       "title": "Mali ang format ng executable ng game",
-      "cause": "Sabi ng Wine, \"Bad EXE format\": hindi Windows program na kayang patakbuhin ng Wine ang binuksang file. Maaaring sira ito o hindi natapos makopya, napakalumang program (16-bit o DOS), o hindi ito executable ng game. Kopyahin ulit ang folder ng game mula sa orihinal, o idagdag ulit ang game gamit ang tamang executable nito: \"Magdagdag ng game\" → \"Pumili ng .exe file (advanced)\"."
+      "cause": "Sabi ng Wine, \"Bad EXE format\": hindi Windows program na kayang patakbuhin ng Wine ang binuksang file. Maaaring sira ito o hindi natapos makopya, napakalumang program (16-bit o DOS), o hindi ito executable ng game. Kopyahin ulit ang folder ng game mula sa orihinal, o idagdag ulit ang game gamit ang tamang executable nito: \"Magdagdag ng game\" → \"Pumili ng ibang folder\", buksan ang folder ng game at i-tap ang file na iyon."
     },
     "killed-low-memory-saved": {
       "title": "Naubusan ng RAM ang phone kaya isinara ang game",

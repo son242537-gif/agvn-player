@@ -11,13 +11,15 @@ import com.winlator.cmod.agvn.sdl.SDLActivity;
 
 /**
  * What the "Chạy nhẹ" toolkit ({@link AgvnLightTools}) asks of EasyRPG Player: keys through SDL, its cancel key for
- * the game's menu, its own "fast forward" key for "Tua nhanh", SDL's quit event to close.
+ * the game's menu, its own "fast forward" keys for "Tua nhanh", SDL's quit event to close.
  */
 final class AgvnEasyRpgHost implements AgvnLightTools.Host {
     /** RPG Maker 2000 and 2003 draw 60 frames a second. */
     static final int FPS = 60;
     private final AgvnEasyRpgActivity activity;
     private final Handler main = new Handler(Looper.getMainLooper());
+    /** The "fast forward" key EasyRPG Player has held now; 0: none. */
+    private int fastKey;
 
     AgvnEasyRpgHost(AgvnEasyRpgActivity activity) {
         this.activity = activity;
@@ -65,10 +67,17 @@ final class AgvnEasyRpgHost implements AgvnLightTools.Host {
         return true;
     }
 
+    /** EasyRPG Player's own two keys, which work while held: F for 3 times as fast, G for 10. It has no others. */
     @Override
-    public void fastForward(boolean on) {
-        if (on) SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_F); // EasyRPG Player's own speed-up key, while held
-        else SDLActivity.onNativeKeyUp(KeyEvent.KEYCODE_F);
+    public int[] fastSpeeds() {
+        return new int[]{3, 10};
+    }
+
+    @Override
+    public void fastForward(int speed) {
+        if (fastKey != 0) SDLActivity.onNativeKeyUp(fastKey);
+        fastKey = speed <= 1 ? 0 : speed == 10 ? KeyEvent.KEYCODE_G : KeyEvent.KEYCODE_F;
+        if (fastKey != 0) SDLActivity.onNativeKeyDown(fastKey);
     }
 
     @Override

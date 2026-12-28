@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of a Windows game's start, run and close. -->
+<resources>
+    <string name="agvn_nc_exit_slow_title">游戏还没有关闭</string>
+    <string name="agvn_nc_exit_slow_detail">应用会再等几秒，让游戏来得及存档。如果游戏卡住了，请点“立即关闭”。</string>
+    <string name="agvn_nc_exit_now">立即关闭</string>
+</resources>
