@@ -55,7 +55,7 @@ final class AgvnSavePutBack {
         return run(from, false, keep);
     }
 
-    /** As {@link #run}, for a zip in the game's own folder of backups; 0 also when it only has the name of one. */
+    /** As {@link #run}, for a zip in the game's own folder of backups, whose name tells what it is. */
     int restore(File zip, File keep) throws IOException {
         return run(Collections.singletonList(AgvnSaveTransfer.file(zip)), true, keep);
     }

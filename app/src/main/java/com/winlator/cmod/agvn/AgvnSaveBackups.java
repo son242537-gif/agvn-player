@@ -23,10 +23,11 @@ public final class AgvnSaveBackups {
     /** A backup's name, also as a file manager renames a second copy ("... (1).zip"); not that of an exported save. */
     private static final Pattern BACKUP = Pattern.compile(
             "(?i)(?!.*_(?:save|truoc-khi-[a-z-]+)_\\d{8}-\\d{6})(?:auto-latest|.*_\\d{13}(?!\\d)).*\\.zip");
-    /** The parts of the Windows user folder where games save. */
+    /** The parts of the Windows user folder where most games save: they tell a backup from a zip of the player's own. */
     private static final Pattern SAVES = Pattern.compile("(?i)(?:AppData/(?:Roaming|Local|LocalLow)|Documents|Saved Games)/.+");
-    /** Windows' own files and rubbish there: a backup of the whole folder holds them, and they are no save. */
-    private static final Pattern NOT_SAVES = Pattern.compile("(?i)AppData/(?:[^/]+/Microsoft|Local/(?:Temp|CrashDumps))/.*");
+    /** Windows' own files, rubbish and the library's entries in that folder: a backup of all of it holds them too. */
+    private static final Pattern NOT_SAVES = Pattern.compile(
+            "(?i)(?:AppData/(?:[^/]+/Microsoft|Local/(?:Temp|CrashDumps))|Desktop|Temp)/.*");
     /**
      * What "Khôi phục" of 0.1.147 and before left in that folder: an exported zip, unpacked as if it were a backup. All
      * games of the container share the folder, and a backup of it then held old saves of any of them, under names that
@@ -34,8 +35,9 @@ public final class AgvnSaveBackups {
      */
     private static final Pattern STRAYS = Pattern.compile("agvn-save\\.txt|(?:game|profile|registry|renpy[78])/.*");
 
-    /** The folders of {@link #SAVES}, for names that a backup made on Android 9 or 10 cut short ({@link #path}). */
-    private static final String[] TOPS = {"AppData/", "Documents/", "Saved Games/"};
+    /** What is known to lie in that folder, for names that a backup made on Android 9 or 10 cut short ({@link #path}). */
+    private static final String[] TOPS = {"AppData/", "Documents/", "Saved Games/", "Desktop/", "Temp/", "game/", "profile/",
+            "registry/", AgvnSaveTransfer.MARKER};
 
     private AgvnSaveBackups() {}
 
@@ -107,9 +109,13 @@ public final class AgvnSaveBackups {
         return rel;
     }
 
-    /** Where {@code rel}, a path in the Windows user folder {@code profile}, is put back, or null: it is no save. */
+    /**
+     * Where {@code rel}, a path in the Windows user folder {@code profile}, is put back, or null: it is surely no save. Any
+     * other file may be one: all of the folder is backed up when the game's part of it is not known, and some games save
+     * right under it, in a folder of their own or Java's ".prefs". Theirs was in the zip, and left out without a word.
+     */
     static File target(File profile, String rel) throws IOException {
-        if (!SAVES.matcher(rel).matches() || NOT_SAVES.matcher(rel).matches()) return null;
+        if (NOT_SAVES.matcher(rel).matches()) return null;
         File to = AgvnSaveTransfer.inside(profile, rel);
         // the player's name and id of a game made for Steam stay the ones of this phone, as before
         return to != null && to.isFile() && GameSaveManager.isIdentityPath(rel) ? null : to;

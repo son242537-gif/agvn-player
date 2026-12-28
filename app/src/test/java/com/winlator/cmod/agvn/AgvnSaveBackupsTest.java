@@ -85,10 +85,10 @@ public class AgvnSaveBackupsTest {
         assertEquals(names[3], AgvnSaveBackups.latestKept(saves).getName());
         assertTrue(new File(saves, names[2]).delete());
         assertEquals(names[1], AgvnSaveBackups.latest(saves).getName());
-        // a file that only has the name of one is left alone, not unpacked as a plain zip
-        File fake = zip(new File(saves, "Vn_1700000000002.zip"), "saves/1-1-LT1.save");
+        // a file that only has the name of one is not unpacked in the game's folder, as a plain zip is
         File game = new File(tmp.getRoot(), "vn");
-        assertEquals(0, restore(fake, game));
+        assertEquals(0, restore(zip(new File(saves, names[2]), "saves/1-1-LT1.save"), game));
+        assertEquals(1, restore(zip(new File(saves, names[1]), "saves/1-1-LT1.save"), game));
         assertFalse(game.exists());
     }
 
@@ -142,17 +142,17 @@ public class AgvnSaveBackupsTest {
     }
 
     @Test
-    public void onlyFoldersOfSavesAreWritten() throws Exception {
+    public void whatIsSurelyNoSaveIsNotWritten() throws Exception {
         write(user("AppData/Roaming/FLT/account"), "mine");
-        File backup = zip(new File(saves, "Vn_1700000000000.zip"), "Documents/Studio/slot.sav", "../evil.sav",
-                "AppData/Roaming/../../../evil.sav", "Desktop/Vn.lnk", "Music/a.mp3", "AppData/Local/Temp/x.tmp",
+        File backup = zip(new File(saves, "Vn_1700000000000.zip"), "Documents/Studio/slot.sav", "../evil.sav", "Temp/x.tmp",
+                "AppData/Roaming/../../../evil.sav", "Desktop/Vn.lnk", "AppData/Local/Temp/x.tmp", "AppData/Local/CrashDumps/x.dmp",
                 "AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/x.exe", "AppData/Roaming/FLT/account");
         assertEquals(1, restore(backup, new File(tmp.getRoot(), "vn")));
         assertTrue(user("Documents/Studio/slot.sav").isFile());
         assertEquals("mine", read(user("AppData/Roaming/FLT/account")));
         assertFalse(new File(tmp.getRoot(), "evil.sav").exists());
-        assertFalse(user("Desktop").exists() || user("Music").exists() || user("AppData/Local").exists()
-                || user("AppData/Roaming/Microsoft").exists());
+        assertEquals(2, profile.list().length); // AppData and Documents
+        assertFalse(user("AppData/Local").exists() || user("AppData/Roaming/Microsoft").exists());
     }
 
     @Test
@@ -176,8 +176,8 @@ public class AgvnSaveBackupsTest {
     @Test
     public void aBackupWhoseNamesLostTheirFirstLetter() throws Exception {
         // written on Android 9 or 10, where /data/user/0 is a link to /data/data
-        File backup = zip(new File(saves, "auto-latest.zip"), "ppData/Roaming/RenPy/Vn-1/1-1-LT1.save",
-                "ocuments/Studio/slot.sav", "aved Games/Studio/slot.sav");
+        File backup = zip(new File(saves, "auto-latest.zip"), "ppData/Roaming/RenPy/Vn-1/1-1-LT1.save", "esktop/Vn.desktop",
+                "ocuments/Studio/slot.sav", "aved Games/Studio/slot.sav", "gvn-save.txt", "ame/www/save/file1.rpgsave");
         assertEquals(3, restore(backup, new File(tmp.getRoot(), "vn")));
         assertTrue(user(SAVE).isFile() && user("Documents/Studio/slot.sav").isFile()
                 && user("Saved Games/Studio/slot.sav").isFile());
