@@ -162,6 +162,7 @@ public class Shortcut {
     }
 
     public void saveData() {
+        if (!file.isFile()) return; // AGVN: deleted or renamed in the library while the game ran: no second entry of it
         String content = "[Desktop Entry]\n";
         for (String line : FileUtils.readLines(file)) {
             if (line.contains("[Extra Data]")) break;

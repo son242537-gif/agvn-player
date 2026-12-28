@@ -57,6 +57,12 @@ public class AgvnStartCardTest {
     }
 
     @Test
+    public void aCardThatIsGoneIsNotWrittenBack() throws Exception {
+        String save = read("container/Shortcut.java").split("public void saveData\\(\\) \\{\\s+")[1];
+        assertTrue("a list read before the game was removed saved an empty card of it", save.startsWith("if (!file.isFile()) return;"));
+    }
+
+    @Test
     public void theGamePageRemovesAsTheLibraryDoes() throws Exception {
         String page = read("GameDetailFragment.java");
         assertFalse("its .lnk and its icon stayed", page.contains("file.delete()"));
