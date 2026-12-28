@@ -106,10 +106,7 @@ public final class AgvnGameMove {
             return null;
         }
         copySaves(s, target);
-        if (!s.cloneToContainer(target) || !new Shortcut(target, to).path.equals(s.path)) { // cut short by a full phone
-            to.delete();
-            throw new IOException("game file not written");
-        }
+        if (!s.cloneToContainer(target)) throw new IOException("game file not written");
         String base = s.file.getPath().replaceFirst("\\.desktop$", "");
         if (!s.file.delete()) Log.w(TAG, "old game file left: " + s.file);
         new File(base + ".lnk").delete();

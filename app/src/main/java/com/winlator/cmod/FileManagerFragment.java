@@ -840,18 +840,17 @@ public class FileManagerFragment extends Fragment {
             if (!shortcutsDir.exists()) shortcutsDir.mkdirs();
             File desktopFile = new File(shortcutsDir, displayName + ".desktop");
 
-            try (PrintWriter writer = new PrintWriter(new FileWriter(desktopFile))) {
-                writer.println("[Desktop Entry]");
-                writer.println("Name=" + displayName);
-                writer.println("Exec=env WINEPREFIX=\"" + winePrefix + "\" wine \"" + unixPath + "\"");
-                writer.println("Type=Application");
-                writer.println("Icon=" + displayName);
-                writer.println("container_id:" + container.id);
-                // AGVN: touch = mouse click at the touched spot by default (see docs/agvn/device-findings.md)
-                writer.println();
-                writer.println("[Extra Data]");
-                writer.println("simTouchScreen=1");
-            }
+            String entry = "[Desktop Entry]\n"
+                    + "Name=" + displayName + "\n"
+                    + "Exec=env WINEPREFIX=\"" + winePrefix + "\" wine \"" + unixPath + "\"\n"
+                    + "Type=Application\n"
+                    + "Icon=" + displayName + "\n"
+                    + "container_id:" + container.id + "\n"
+                    // AGVN: touch = mouse click at the touched spot by default (see docs/agvn/device-findings.md)
+                    + "\n[Extra Data]\n"
+                    + "simTouchScreen=1\n";
+            if (!com.winlator.cmod.agvn.AgvnLibraryFile.write(desktopFile, entry)) // AGVN: whole or not at all
+                throw new IOException("not written: " + desktopFile);
             Toast.makeText(getContext(), R.string.agvn_ui_app_fm_game_added, Toast.LENGTH_SHORT).show();
 
             File iconDir64 = container.getIconsDir(64);

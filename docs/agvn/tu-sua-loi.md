@@ -532,6 +532,11 @@ có `create_local_cached_stream Failed to open … C:\windows\fonts\tahoma.ttf` 
 - **Độ phân giải game từ chối:** từ đó hộp Đồ họa ghi "⚠ Lần trước game này không chịu chạy ở độ phân giải này",
   và hộp game chậm không gợi ý hạ xuống mức đó.
 
+Mục của game trong thư viện (tệp `.desktop`) và cài đặt của môi trường (tệp `.container`) nằm trong thư mục của môi
+trường. App ghi chúng ra một tệp phụ rồi mới thay tệp cũ, và để thêm một bản sao trong thư mục `.agvn-copy` bên cạnh
+(`AgvnLibraryFile`). Tệp vẫn bị rỗng hay cụt thì app đọc bản sao, nên game không biến mất khỏi thư viện. Môi trường hỏng
+mà chưa có bản sao thì app bỏ qua, các môi trường khác vẫn đọc bình thường.
+
 "Game đã hiện hình" nghĩa là app thấy cửa sổ game (từ 1/4 màn hình trở lên) được vẽ 20 lần. Hộp lỗi nhỏ của game
 không tính. Game tắt khi chưa hiện hình nghĩa là game không mở được, kể cả khi người chơi bấm thoát sau 10 giây mà
 chỉ thấy một hộp lỗi.
