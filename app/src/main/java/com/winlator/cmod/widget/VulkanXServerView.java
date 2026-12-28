@@ -654,6 +654,12 @@ public class VulkanXServerView extends XServerRendererView implements SurfaceHol
         synchronized (lock) { if (nativeHandle != 0) nativeSetStretchMode(nativeHandle, mode); }
     }
 
+    /** AGVN: a sharpness filter or a picture effect goes first, and draws a plain full screen (VulkanRendererFilters). */
+    @Override
+    public boolean agvnSoftStretched() {
+        return pendingStretchMode == 1 && pendingFilterMode < 2 && pendingPostFXMode <= 0;
+    }
+
     public void setPostFXMode(int mode) {
         pendingPostFXMode = mode;
         synchronized (lock) { if (nativeHandle != 0) nativeSetPostFXMode(nativeHandle, mode); }

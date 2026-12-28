@@ -1754,11 +1754,11 @@ public class XServerDisplayActivity extends AppCompatActivity {
             });
         }
 
-        View btItemSoftStretch = findViewById(R.id.BTItemSoftStretch);
+        android.widget.CompoundButton btItemSoftStretch = findViewById(R.id.BTItemSoftStretch); // AGVN: a switch, it shows whether it is on
         if (btItemSoftStretch != null) {
-            btItemSoftStretch.setOnClickListener(v -> {
+            btItemSoftStretch.setOnCheckedChangeListener((v, on) -> {
                 if (xServerView != null) {
-                    softStretchEnabled = !softStretchEnabled;
+                    softStretchEnabled = on;
                     XServerRendererView rendererRef = xServerView;
 
                     if (softStretchEnabled && !rendererRef.isFullscreen()) {
@@ -1769,7 +1769,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     if (rendererRef instanceof VulkanXServerView) {
                         ((VulkanXServerView) rendererRef).setStretchMode(softStretchEnabled ? 1 : 0);
                     }
-                    btItemSoftStretch.setSelected(softStretchEnabled);
                     com.winlator.cmod.agvn.AgvnMenuChoices.keep(shortcut, com.winlator.cmod.agvn.AgvnMenuChoices.SOFT_STRETCH, softStretchEnabled); // AGVN
                 }
                 drawerLayout.closeDrawers();

@@ -1,5 +1,6 @@
 #include "VulkanRendererContext.h"
 #include "VulkanRendererPipelineOpt.h"
+#include "SoftStretch.h"
 
 #include <algorithm>
 #include <cmath>
@@ -247,11 +248,8 @@ void VulkanRendererContext::recordCmdBuf(VkCommandBuffer cb, uint32_t imgIdx,
 
         if (useSgsr) {
             WindowPushConstantsSGSR pc{};
-            if (useStretch) { pc.ndcX0 = -1.0f; pc.ndcX1 = 1.0f; }
-            else {
-                pc.ndcX0 = (ox + (float)d.x * sx) / cw * 2.0f - 1.0f;
-                pc.ndcX1 = (ox + (float)(d.x + d.w) * sx) / cw * 2.0f - 1.0f;
-            }
+            pc.ndcX0 = (ox + (float)d.x * sx) / cw * 2.0f - 1.0f;
+            pc.ndcX1 = (ox + (float)(d.x + d.w) * sx) / cw * 2.0f - 1.0f;
             pc.ndcY0 = (oy + (float)d.y * sy) / ch * 2.0f - 1.0f;
             pc.ndcY1 = (oy + (float)(d.y + d.h) * sy) / ch * 2.0f - 1.0f;
             pc.useTexAlpha = 0;
@@ -271,11 +269,8 @@ void VulkanRendererContext::recordCmdBuf(VkCommandBuffer cb, uint32_t imgIdx,
                 0, sizeof(pc), &pc);
         } else if (useFsr || useLanczos) {
             WindowPushConstantsFSR1 pc{};
-            if (useStretch) { pc.ndcX0 = -1.0f; pc.ndcX1 = 1.0f; }
-            else {
-                pc.ndcX0 = (ox + (float)d.x * sx) / cw * 2.0f - 1.0f;
-                pc.ndcX1 = (ox + (float)(d.x + d.w) * sx) / cw * 2.0f - 1.0f;
-            }
+            pc.ndcX0 = (ox + (float)d.x * sx) / cw * 2.0f - 1.0f;
+            pc.ndcX1 = (ox + (float)(d.x + d.w) * sx) / cw * 2.0f - 1.0f;
             pc.ndcY0 = (oy + (float)d.y * sy) / ch * 2.0f - 1.0f;
             pc.ndcY1 = (oy + (float)(d.y + d.h) * sy) / ch * 2.0f - 1.0f;
             pc.useTexAlpha = 0;
@@ -309,8 +304,12 @@ void VulkanRendererContext::recordCmdBuf(VkCommandBuffer cb, uint32_t imgIdx,
                 0, sizeof(pc), &pc);
         } else if (useStretch) {
             WindowPushConstantsStretch pc{};
-            pc.ndcX0 = -1.0f;
-            pc.ndcX1 = 1.0f;
+            // AGVN: a window smaller than the screen is stretched with it, at its own place: drawn over the whole width it
+            // was not where the touches and the cursor found it
+            pc.flatX0 = (ox + (float)d.x * sx) / cw * 2.0f - 1.0f;
+            pc.flatX1 = (ox + (float)(d.x + d.w) * sx) / cw * 2.0f - 1.0f;
+            pc.ndcX0 = softStretchPlace(std::max(pc.flatX0, -1.0f), stretchStrength, stretchProfile);
+            pc.ndcX1 = softStretchPlace(std::min(pc.flatX1, 1.0f), stretchStrength, stretchProfile);
             pc.ndcY0 = (oy + (float)d.y * sy) / ch * 2.0f - 1.0f;
             pc.ndcY1 = (oy + (float)(d.y + d.h) * sy) / ch * 2.0f - 1.0f;
             pc.useTexAlpha = 0;
@@ -348,6 +347,12 @@ void VulkanRendererContext::recordCmdBuf(VkCommandBuffer cb, uint32_t imgIdx,
         pc.ndcY0 = (oy + cy * sy) / ch * 2.0f - 1.0f;
         pc.ndcX1 = (ox + (cx + curW) * sx) / cw * 2.0f - 1.0f;
         pc.ndcY1 = (oy + (cy + curH) * sy) / ch * 2.0f - 1.0f;
+        if (activePipeline == stretchPipeline) { // AGVN: the cursor points at what the stretched picture has there
+            const float at = (ox + (float)ptrX * sx) / cw * 2.0f - 1.0f;
+            const float moved = softStretchPlace(at, stretchStrength, stretchProfile) - at;
+            pc.ndcX0 += moved;
+            pc.ndcX1 += moved;
+        }
         pc.useTexAlpha = 1;
         pc.cosR = rotCosR;
         pc.sinR = rotSinR;

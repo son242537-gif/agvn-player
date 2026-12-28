@@ -62,4 +62,7 @@ public abstract class XServerRendererView extends SurfaceView {
 
     /** AGVN: draw the newest content now, to be shown no earlier than {@code desiredPresentNs} (0 = as soon as it can). */
     public void requestPacedFrame(long desiredPresentNs) {}
+
+    /** AGVN: true while "Kéo giãn mềm" is what the picture is drawn with: touches follow it (agvn/AgvnSoftStretch). */
+    public boolean agvnSoftStretched() { return false; }
 }

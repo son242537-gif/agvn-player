@@ -131,6 +131,12 @@ public class TouchpadView extends View {
             XForm.makeScale(xform, (float) innerWidth / outerWidth, (float) innerHeight / outerHeight);
     }
 
+    /** AGVN: the X screen's point that shows at (x, y) of this view, with "Kéo giãn mềm" too (agvn/AgvnSoftStretch). */
+    private float[] agvnPoint(float x, float y) {
+        if (xServer.getXServerView().agvnSoftStretched()) x = com.winlator.cmod.agvn.AgvnSoftStretch.flat(x, getWidth());
+        return XForm.transformPoint(xform, x, y);
+    }
+
     private class Finger {
         private int x;
         private int y;
@@ -144,7 +150,7 @@ public class TouchpadView extends View {
         private boolean dragging; // AGVN: it drags something in the game (agvn/AgvnTouchDrag)
 
         public Finger(float x, float y) {
-            float[] transformedPoint = XForm.transformPoint(xform, x, y);
+            float[] transformedPoint = simTouchScreen ? agvnPoint(x, y) : XForm.transformPoint(xform, x, y); // AGVN
             this.x = this.startX = this.lastX = (int)transformedPoint[0];
             this.y = this.startY = this.lastY = (int)transformedPoint[1];
             touchTime = System.currentTimeMillis();
@@ -159,7 +165,7 @@ public class TouchpadView extends View {
             screenLastY = screenY;
             screenX = x;
             screenY = y;
-            float[] transformedPoint = XForm.transformPoint(xform, x, y);
+            float[] transformedPoint = simTouchScreen ? agvnPoint(x, y) : XForm.transformPoint(xform, x, y); // AGVN
             this.x = (int)transformedPoint[0];
             this.y = (int)transformedPoint[1];
         }
@@ -274,7 +280,7 @@ public class TouchpadView extends View {
                 break;
             case MotionEvent.ACTION_HOVER_MOVE:
                 Log.d("StylusEvent", "Hover Move: (" + event.getX() + ", " + event.getY() + ")");
-                float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+                float[] transformedPoint = agvnPoint(event.getX(), event.getY());
                 xServer.injectPointerMove((int) transformedPoint[0], (int) transformedPoint[1]);
                 break;
             case MotionEvent.ACTION_HOVER_EXIT:
@@ -310,19 +316,19 @@ public class TouchpadView extends View {
     }
 
     private void handleStylusLeftClick(MotionEvent event) {
-        float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+        float[] transformedPoint = agvnPoint(event.getX(), event.getY());
         xServer.injectPointerMove((int) transformedPoint[0], (int) transformedPoint[1]);
         xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
     }
 
     private void handleStylusRightClick(MotionEvent event) {
-        float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+        float[] transformedPoint = agvnPoint(event.getX(), event.getY());
         xServer.injectPointerMove((int) transformedPoint[0], (int) transformedPoint[1]);
         xServer.injectPointerButtonPress(Pointer.Button.BUTTON_RIGHT);
     }
 
     private void handleStylusMove(MotionEvent event) {
-        float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+        float[] transformedPoint = agvnPoint(event.getX(), event.getY());
         xServer.injectPointerMove((int) transformedPoint[0], (int) transformedPoint[1]);
     }
 
@@ -394,7 +400,7 @@ public class TouchpadView extends View {
                 break;
             case MotionEvent.ACTION_MOVE:
                 if (event.isFromSource(InputDevice.SOURCE_MOUSE)) {
-                    float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+                    float[] transformedPoint = agvnPoint(event.getX(), event.getY());
                     if (xServer.isRelativeMouseMovement())
                         xServer.getWinHandler().mouseEvent(MouseEventFlags.MOVE, (int)transformedPoint[0], (int)transformedPoint[1], 0);
                     else
@@ -473,7 +479,7 @@ public class TouchpadView extends View {
     }
 
     private void handleTouchDown(MotionEvent event) {
-        float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+        float[] transformedPoint = agvnPoint(event.getX(), event.getY());
         if (xServer.isRelativeMouseMovement())
             xServer.getWinHandler().mouseEvent(MouseEventFlags.MOVE, (int)transformedPoint[0], (int)transformedPoint[1], 0);
         else
@@ -489,7 +495,7 @@ public class TouchpadView extends View {
     }
 
     private void handleTouchMove(MotionEvent event) {
-        float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+        float[] transformedPoint = agvnPoint(event.getX(), event.getY());
         if (xServer.isRelativeMouseMovement())
             xServer.getWinHandler().mouseEvent(MouseEventFlags.MOVE, (int)transformedPoint[0], (int)transformedPoint[1], 0);
         else
@@ -661,7 +667,7 @@ public class TouchpadView extends View {
      * controls makes.
      */
     public void agvnTapAt(float x, float y) {
-        float[] point = XForm.transformPoint(xform, x, y);
+        float[] point = agvnPoint(x, y);
         if (!xServer.agvnMouseLook.locked()) xServer.injectPointerMove((int)point[0], (int)point[1]);
         xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
         postDelayed(() -> xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT), 30);
@@ -815,7 +821,7 @@ public class TouchpadView extends View {
                     break;
                 case MotionEvent.ACTION_MOVE:
                 case MotionEvent.ACTION_HOVER_MOVE:
-                    float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+                    float[] transformedPoint = agvnPoint(event.getX(), event.getY());
                     if (xServer.isRelativeMouseMovement())
                         xServer.getWinHandler().mouseEvent(MouseEventFlags.MOVE, (int)transformedPoint[0], (int)transformedPoint[1], 0);
                     else
