@@ -14,9 +14,11 @@ Luật xét theo thứ tự: tên GPU (Vulkan của máy), rồi chip nếu tên
 |---|---|---|
 | Adreno 725, 730, 732, 735, 740, 750, 825 trở lên | 8 Gen 1–3, 8s Gen 3, 7+ Gen 2–3, 8 Elite | Mạnh |
 | Adreno 710, 720, 722, 810 | 6 Gen 1, 7s Gen 2, 7 Gen 3, 7s Gen 3, 6 Gen 4 | Trung bình |
-| Adreno 70x, Adreno 1xx–6xx (cả 642L) | 680, 695, 778G, 7 Gen 1, 865, 888 | Yếu |
+| Adreno 650, 660 | 865, 870, 888 | Trung bình |
+| Adreno 70x, Adreno 1xx–6xx còn lại (cả 642L) | 680, 695, 778G, 7 Gen 1, 855 | Yếu |
 | Mali-G610/G615 từ 6 nhân (MC6) | Dimensity 8100–8350 | Trung bình |
 | Mali-G7xx, Immortalis, Mali-G9xx | Dimensity 9000–9400, 8400, Tensor G2–G4 | Trung bình |
+| Mali-G1 Ultra, Premium (từ 6 nhân) | Dimensity 9500 | Trung bình |
 | Xclipse, Maleoon, PowerVR DXT-48/72 | Exynos 2200–2500/1480/1580, Kirin 9000S, Tensor G5 | Trung bình |
 | Mali khác, PowerVR khác | Helio G85/G99, Dimensity 6xxx–7300, Exynos 1280/1380, Unisoc | Yếu |
 
@@ -25,6 +27,25 @@ RAM (tổng hệ thống báo, máy 8 GB báo khoảng 7,3 GB): dưới 5000 MB 
 Số Adreno không phải đời máy: 725–750 là GPU flagship các năm 2022–2024, còn 810 là GPU tầm trung. Bảng cũ (Adreno
 7xx là Trung bình, 8xx là Mạnh) đưa 8 Gen 1–3 xuống Trung bình và 7s Gen 3 lên Mạnh; luật cũ còn bỏ sót tên có chữ
 sau số (642L của 778G). Mali và Immortalis chưa lên Mạnh vì driver Mali chạy DXVK kém hơn Turnip; nâng khi có số đo.
+
+Tới bản 0.1.148, Adreno 650, 660 và Mali-G1 bị tính là Yếu. Theo 3DMark Wild Life Extreme (nanoreview.net, nguồn phụ,
+chưa đo máy thật), 870 được 1224 điểm, 888 được 1508, còn 7s Gen 2 (Adreno 710, Trung bình) được 792. Mali-G1 là đời
+sau của Immortalis-G925, vốn đã là Trung bình. 888 không lên Mạnh vì chip này dễ nóng.
+
+#### Nâng mức một dòng máy: chỉ cho game thêm từ lúc đó
+
+Game để "Tự động" tính lại phần tiết kiệm RAM ở mỗi lần mở (`AgvnMemorySaver`). Nếu chỉ sửa luật, game đang chạy tốt sẽ
+ăn thêm RAM ngay sau khi cập nhật app. Vì vậy:
+
+- Luật nâng mức có `"since"`, là số bản của bảng luật (lần nâng này là 2). Luật cũ để nguyên bên dưới.
+- Game mới thêm được ghi số bản lúc đó vào `agvnTierRules` của lối tắt. Game không có số này là game có từ trước. "Cập
+  nhật" một game đã có thì giữ như cũ.
+- Tiết kiệm RAM, thanh "Đồ họa", "Về cấu hình gốc" và hai cách hạ, nâng Đồ họa của "Tự sửa lỗi" xét máy theo luật của số
+  đó (`DeviceTierManager.forGame`). Người chơi muốn game cũ đẹp hơn thì kéo thanh "Đồ họa" lên Trung bình.
+- Nâng dòng máy khác: thêm luật mới phía trên luật cũ, với `since` lớn hơn số lớn nhất đang có. Nâng lên Mạnh thì xem
+  thêm `AgvnSharpScreen` và `AgvnRgssFiles`: hai chỗ đó chưa phân biệt game cũ, game mới.
+- **Test:** `DeviceTierTest.onlyThesePhonesWereRaised`, `aGameThereBeforeKeepsItsStep`,
+  `AgvnReimportTest.aGameThereBeforeStaysOneWhenAddedAgain`.
 
 ### DXVK theo Vulkan của máy (`AgvnDxvkPick`)
 
@@ -104,7 +125,7 @@ Game chậm đều dưới 20 FPS thì app tự hỏi người chơi ngay trên 
 1. Xin họ "Gửi nhật ký" ngay lúc game đang chậm, rồi mở `app/thiet-bi.txt`.
 2. Nếu "Tiết kiệm pin BẬT", nhờ họ tắt rồi thử lại.
 3. Nếu mức máy sai (dòng "Mức máy" nói vì sao):
-   - sửa luật trong `device-tiers.json`;
+   - sửa luật trong `device-tiers.json` (nâng mức thì làm theo mục "Nâng mức một dòng máy" ở trên);
    - thêm đúng tên GPU hoặc chip đó vào `DeviceTierTest`;
    - nâng `AGVN_VERSION_CODE`, rồi phát hành.
 4. Nếu "Driver đã thử" có lỗi, hoặc game đen màn hình trên Mali/PowerVR: xem `logcat.txt` và mục "Còn lại" bên dưới.
@@ -125,7 +146,7 @@ Game chậm đều dưới 20 FPS thì app tự hỏi người chơi ngay trên 
    Mọi việc ở đây cần một máy Mali để thử.
 5. **Chế độ game của Android:** khai báo `game_mode_config` để màn hình chế độ game của máy (Game Turbo, Game
    Booster…) chỉnh được mức FPS và độ phân giải cho AGVN.
-6. **Mức Mạnh cho Mali/Immortalis đời mới** (Dimensity 9300/9400): chỉ nâng khi đã đo được 30 FPS ổn định.
+6. **Mức Mạnh cho Mali/Immortalis đời mới** (Dimensity 9300–9500): chỉ nâng khi đã đo được 30 FPS ổn định.
 
 ## Thử trên máy
 
@@ -137,4 +158,7 @@ Game chậm đều dưới 20 FPS thì app tự hỏi người chơi ngay trên 
 - [ ] Ren'Py "Chạy nhẹ", "Đồ họa" ở Thấp: có `game/zz_agvn_mem.rpy` (192 MB). Kéo lên Cao rồi mở lại game: file mất.
 - [ ] Bật Tiết kiệm pin rồi mở một game Windows và một game "Chạy nhẹ": mỗi game báo một lần.
 - [ ] "Gửi nhật ký" từ menu bên của game Ren'Py/RPG Maker "Chạy nhẹ" có `app/thiet-bi.txt` với tên GPU.
+- [ ] Máy Snapdragon 865, 870, 888 hoặc Dimensity 9500 đã có game, cập nhật app: `thiet-bi.txt` ghi `Mức máy: TRUNG_BINH`.
+      Game cũ để "Tự động" thì thanh "Đồ họa" vẫn gợi ý Thấp, và `moi-truong.txt` của game DirectX vẫn có
+      `dxvk.trackPipelineLifetime=True`. Thêm một game mới: bảng xem trước ghi "Trung bình".
 - [ ] Máy khác (nếu có người thử): gửi `thiet-bi.txt` để chỉnh `device-tiers.json`.

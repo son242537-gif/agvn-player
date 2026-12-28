@@ -154,7 +154,7 @@ public final class AgvnRenpyGame {
         File gameDir = dir != null && !dir.isEmpty() ? new File(dir) : null;
         if (!canRun(gameDir) && !AgvnRenpyPy2.canTry(gameDir)) return false;
         AgvnMemorySaver.applyRenpyLight(activity, gameDir, extras.get(AgvnQuality.EXTRA_QUALITY),
-                "1".equals(extras.get(AgvnMemorySaver.EXTRA_RAM_SHORT)));
+                extras.get(AgvnGameImporter.EXTRA_TIER_RULES), "1".equals(extras.get(AgvnMemorySaver.EXTRA_RAM_SHORT)));
         // a Ren'Py 6/7 game runs on Ren'Py 7 itself, unless its trial on Ren'Py 8 has saves Ren'Py 7 cannot read
         File trialSaves = AgvnRenpyPy2.savesDir(publicDir(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), gameDir));
         boolean seven = AgvnRenpy7.wanted(AgvnRenpyFiles.bundled(activity, 7), pythonOf(gameDir),

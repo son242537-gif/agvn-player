@@ -255,7 +255,7 @@ final class AgvnFixes {
     private static Fix quality(Activity a, Shortcut s, Properties state, String id) {
         AgvnQuality.Level now = AgvnQuality.current(s);
         boolean auto = now == AgvnQuality.Level.AUTO;
-        int step = (auto ? AgvnQuality.recommended(a) : now).step();
+        int step = (auto ? AgvnQuality.recommended(a, s) : now).step();
         int to = id.equals("quality-down") ? step - 1 : auto ? step : step + 1;
         if (to < 0 || to > 4) return null;
         AgvnQuality.Level level = AgvnQuality.Level.atStep(to);
