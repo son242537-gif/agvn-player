@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts about drivers and downloads, and about another app that opens a game. -->
+<resources>
+    <string name="agvn_nc_more_versions">Tải thêm</string>
+    <string name="agvn_nc_more_versions_failed">Chưa tải được danh sách. Bạn kiểm tra mạng rồi bấm \"Tải thêm\" lần nữa.</string>
+</resources>

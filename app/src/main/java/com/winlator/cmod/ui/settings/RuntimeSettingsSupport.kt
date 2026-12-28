@@ -47,9 +47,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.preference.PreferenceManager
 import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnGithubFile
+import com.winlator.cmod.agvn.AgvnMoreItem
+import com.winlator.cmod.agvn.AgvnMoreList
 import com.winlator.cmod.contents.AdrenotoolsManager
 import com.winlator.cmod.contents.ContentProfile
 import com.winlator.cmod.contents.ContentsManager
@@ -95,24 +96,19 @@ internal data class SettingsCatalog(
     val rendererDrivers: Map<String, String>
 )
 
-private suspend fun syncRemoteContents(context: Context, manager: ContentsManager) {
+/** AGVN: what is on the phone, and what the player asked for with "Tải thêm"; nobody is asked here. */
+private suspend fun syncRemoteContents(manager: ContentsManager) {
     withContext(Dispatchers.IO) {
         runCatching {
             manager.syncContents()
-            val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-            val url = prefs.getString("downloadable_contents_url", ContentsManager.REMOTE_PROFILES)
-                ?: ContentsManager.REMOTE_PROFILES
-            OkHttpClient().newCall(Request.Builder().url(url).build()).execute().use { response ->
-                if (response.isSuccessful) response.body?.string()?.let(manager::setRemoteProfiles)
-            }
-            manager.syncContents()
+            AgvnMoreList.VERSIONS.found?.let(manager::setRemoteProfiles)
         }
     }
 }
 
 internal suspend fun loadWineRuntimeOptions(context: Context): List<WineRuntimeOption> = withContext(Dispatchers.IO) {
     val manager = ContentsManager(context)
-    syncRemoteContents(context, manager)
+    syncRemoteContents(manager)
     val out = LinkedHashMap<String, WineRuntimeOption>()
 
     listOf(
@@ -202,7 +198,7 @@ internal suspend fun loadSettingsCatalog(
     selectedDriver: String = ""
 ): SettingsCatalog = withContext(Dispatchers.IO) {
     val manager = ContentsManager(context)
-    syncRemoteContents(context, manager)
+    syncRemoteContents(manager)
 
     fun versions(
         type: ContentProfile.ContentType,
@@ -243,7 +239,7 @@ internal suspend fun loadSettingsCatalog(
         rendererDrivers[id] = label
         driverOptions[id.lowercase()] = DriverOption(id, label, true)
     }
-    runCatching { RemoteDriverCatalog.load(context) }.getOrNull().orEmpty().forEach { remote ->
+    AgvnMoreList.DRIVERS.found.orEmpty().forEach { remote ->
         val alreadyInstalled = driverOptions.values.any {
             it.id.equals(remote.name, ignoreCase = true) || it.label.equals(remote.name, ignoreCase = true)
         }
@@ -292,7 +288,7 @@ internal suspend fun installRuntimeComponent(
     val manager = ContentsManager(context)
     val profile = withContext(Dispatchers.IO) {
         try {
-            syncRemoteContents(context, manager)
+            syncRemoteContents(manager)
             val type = ContentProfile.ContentType.getTypeByName(typeName) ?: return@withContext null
             manager.getProfiles(type).orEmpty().firstOrNull {
                 it.verName == version && it.remoteUrl != null
@@ -607,6 +603,7 @@ internal fun SettingWineRuntimeChoice(
                     }
                 )
             }
+            AgvnMoreItem(AgvnMoreList.VERSIONS)
         }
     }
 }
@@ -666,6 +663,7 @@ internal fun SettingInstallChoice(
                     }
                 )
             }
+            AgvnMoreItem(AgvnMoreList.VERSIONS)
         }
     }
 }
@@ -729,6 +727,7 @@ internal fun SettingDriverChoice(
                     }
                 )
             }
+            AgvnMoreItem(AgvnMoreList.DRIVERS)
         }
     }
 }

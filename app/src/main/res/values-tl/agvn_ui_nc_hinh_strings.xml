@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts about drivers and downloads, and about another app that opens a game. -->
+<resources>
+    <string name="agvn_nc_more_versions">Mag-download pa</string>
+    <string name="agvn_nc_more_versions_failed">Hindi na-load ang listahan. Tingnan ang internet, saka i-tap ulit ang \"Mag-download pa\".</string>
+</resources>

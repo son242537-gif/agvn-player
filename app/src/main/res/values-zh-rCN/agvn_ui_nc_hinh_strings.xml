@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts about drivers and downloads, and about another app that opens a game. -->
+<resources>
+    <string name="agvn_nc_more_versions">下载更多</string>
+    <string name="agvn_nc_more_versions_failed">未能加载列表。请检查网络，然后再点一次“下载更多”。</string>
+</resources>

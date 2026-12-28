@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnMoreList
 import com.winlator.cmod.agvn.AgvnScreenSize
 import com.winlator.cmod.box64.Box64PresetManager
 import com.winlator.cmod.container.ContainerManager
@@ -112,7 +113,7 @@ internal fun ContainerRuntimePane(
     var revision by remember { mutableStateOf(0) }
     var installing by remember { mutableStateOf<Set<String>>(emptySet()) }
     val scope = rememberCoroutineScope()
-    val catalog by produceState<SettingsCatalog?>(null, arm64, revision) {
+    val catalog by produceState<SettingsCatalog?>(null, arm64, revision, AgvnMoreList.VERSIONS.found, AgvnMoreList.DRIVERS.found) {
         value = loadSettingsCatalog(context, arm64, dxvkVersion, vkd3dVersion, fexVersion, boxVersion, driverVersion)
     }
 
