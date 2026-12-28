@@ -6,6 +6,7 @@ import android.util.Log;
 
 import androidx.preference.PreferenceManager;
 
+import com.winlator.cmod.agvn.AgvnSaveCopy;
 import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.xenvironment.ImageFs;
 
@@ -197,22 +198,15 @@ public final class GameSaveManager {
                 }
             }
 
-            int count = writeZip(profile, effectiveRoots, tmp);
-            if (count == 0) {
+            int count;
+            try {
+                count = writeZip(profile, effectiveRoots, tmp);
+                if (count == 0) {
+                    return new BackupResult(false, null, 0, wholeProfile, "Không có file lưu nào để sao lưu");
+                }
+                AgvnSaveCopy.replace(tmp, out); // AGVN: the backup from before stays until this one is in its place
+            } finally {
                 tmp.delete();
-                return new BackupResult(false, null, 0, wholeProfile, "Không có file lưu nào để sao lưu");
-            }
-
-            if (out.exists() && !out.delete()) {
-                tmp.delete();
-                return new BackupResult(false, null, count, wholeProfile, "Không thay được bản sao lưu cũ");
-            }
-            if (!tmp.renameTo(out)) {
-                FileUtils.copy(tmp, out);
-                tmp.delete();
-            }
-            if (!out.isFile()) {
-                return new BackupResult(false, null, count, wholeProfile, "Không hoàn tất được sao lưu");
             }
 
             return new BackupResult(true, out.getAbsolutePath(), count, wholeProfile, null);
@@ -317,7 +311,7 @@ public final class GameSaveManager {
                 if (isFrontendShortcut(rel)) continue;
                 if (!seen.add(rel)) continue;
 
-                zos.putNextEntry(new ZipEntry(rel));
+                zos.putNextEntry(AgvnSaveCopy.zipEntry(rel, f));
                 try (BufferedInputStream in = new BufferedInputStream(new FileInputStream(f))) {
                     byte[] buffer = new byte[64 * 1024];
                     int read;

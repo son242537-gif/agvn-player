@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agvn_nc_luu_version_failed">Save dari \"%1$s\" tidak bisa disalin ke versi baru, mungkin karena penyimpanan ponsel penuh. Semua save masih utuh di versi lama.\n\nKosongkan ruang, ketuk ⋮ pada versi lama lalu pilih \"Ekspor save\", kemudian pakai \"Impor save\" di versi baru.</string>
+    <string name="agvn_nc_luu_not_moved">Save tidak bisa disalin, jadi game belum dipindahkan ke Wine lain. Game berjalan seperti biasa dan save tidak hilang. Kosongkan ruang di ponsel lalu coba lagi.</string>
+</resources>

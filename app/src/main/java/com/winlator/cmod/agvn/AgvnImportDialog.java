@@ -122,7 +122,7 @@ public final class AgvnImportDialog {
                 if (container == null) throw new IllegalStateException(activity.getString(R.string.agvn_import_no_container));
                 File made = AgvnGameImporter.importGame(activity, container, candidate, tier);
                 if (older != null) {
-                    AgvnGameVersions.copyFolderSaves(older, new com.winlator.cmod.container.Shortcut(container, made));
+                    AgvnGameVersions.copyFolderSaves(activity, older, new com.winlator.cmod.container.Shortcut(container, made));
                     olderName = older.name;
                 }
             } catch (Exception e) {

@@ -3,23 +3,27 @@ package com.winlator.cmod.agvn;
 
 import android.content.Context;
 import android.util.Log;
+import android.widget.Toast;
 
+import com.winlator.cmod.R;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.container.Shortcut;
-import com.winlator.cmod.core.FileUtils;
 import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.Properties;
+import java.util.Set;
 
 /**
  * Moving a game to another container, so it runs on that container's Wine ({@link AgvnWine10}). The move is asked for
  * while the game runs, or from "Tự sửa lỗi" ({@link #request}: extra agvnMoveTo), and done at the game's next start,
  * before anything reads it ({@link #pending}, from XServerDisplayActivity): a running game writes its settings back to
  * its file when it ends. Its file, its icon, its saves in the Windows user folder (AgvnSaveLocations) and Unity's
- * PlayerPrefs (AgvnSavePrefs) go over; the game's own folder stays where it is, saves in it included.
+ * PlayerPrefs (AgvnSavePrefs) go over; the game's own folder stays where it is, saves in it included. A game whose saves
+ * cannot all be copied (a full phone) does not move, and the player is told.
  */
 public final class AgvnGameMove {
     private static final String TAG = "AGVN", PROFILE = "profile/";
@@ -35,6 +39,8 @@ public final class AgvnGameMove {
         s.saveData();
     }
 
+    private static volatile String note;
+
     /** At the start of {@code s}: the moved game when a move was asked for and is done, else null. Never throws. */
     public static Shortcut pending(Context ctx, Shortcut s) {
         String to = s != null ? s.getExtra(EXTRA_TO) : "";
@@ -43,7 +49,13 @@ public final class AgvnGameMove {
             s.putExtra(EXTRA_TO, null);
             s.saveData();
             Container target = new ContainerManager(ctx).getContainerById(Integer.parseInt(to.trim()));
-            Shortcut moved = target != null && target.id != s.container.id ? move(s, target) : null;
+            if (target == null || target.id == s.container.id) return null;
+            Shortcut moved = null;
+            try {
+                moved = move(s, target);
+            } catch (IOException e) {
+                stays(ctx, s, target, e);
+            }
             if (moved != null) AgvnGoodConfig.moved(ctx, s, moved); // "Tự sửa lỗi"'s state of it, a fix on trial too
             return moved;
         } catch (RuntimeException e) {
@@ -52,15 +64,45 @@ public final class AgvnGameMove {
         }
     }
 
-    /** Moves {@code s} to {@code target}: the moved game, or null when a different game has its file name there. */
-    static Shortcut move(Shortcut s, Container target) {
+    /** For su-kien.txt, once the session has one: why the game did not move, or null. */
+    static String takeNote() {
+        String n = note;
+        note = null;
+        return n;
+    }
+
+    /**
+     * {@code s} runs where it was, with all its saves, for they could not be copied to {@code target}. The player is
+     * told, and the fix that asked for the move never ran: "Tự sửa lỗi" may offer it again.
+     */
+    private static void stays(Context ctx, Shortcut s, Container target, IOException why) {
+        Log.w(TAG, "game not moved: its saves cannot be copied", why);
+        note = "Chưa chuyển game sang Wine khác: không chép được save (" + why.getMessage() + ")";
+        String fix = AgvnWine11.runs(target) ? AgvnWine11Fix.ID : AgvnWine10.newer(s.container) ? "wine-old" : AgvnWine10Fix.ID;
+        Properties state = AgvnGoodConfig.load(ctx, s);
+        if (fix.equals(AgvnRepair.trying(state))) AgvnRepairCheck.letGo(state);
+        Set<String> tried = AgvnGoodConfig.tried(state);
+        tried.remove(fix);
+        state.setProperty(AgvnGoodConfig.TRIED, String.join(",", tried));
+        AgvnGoodConfig.save(ctx, s, state);
+        Toast.makeText(ctx, R.string.agvn_nc_luu_not_moved, Toast.LENGTH_LONG).show();
+    }
+
+    /**
+     * Moves {@code s} to {@code target}: the moved game, or null when a different game has its file name there. An error
+     * when its saves or its file cannot be copied; it then stays where it is.
+     */
+    static Shortcut move(Shortcut s, Container target) throws IOException {
         File to = new File(target.getDesktopDir(), s.file.getName());
         if (to.exists() && !new Shortcut(target, to).path.equals(s.path)) {
             Log.w(TAG, "game not moved: " + to + " is another game");
             return null;
         }
         copySaves(s, target);
-        if (!s.cloneToContainer(target)) return null;
+        if (!s.cloneToContainer(target) || !new Shortcut(target, to).path.equals(s.path)) { // cut short by a full phone
+            to.delete();
+            throw new IOException("game file not written");
+        }
         String base = s.file.getPath().replaceFirst("\\.desktop$", "");
         if (!s.file.delete()) Log.w(TAG, "old game file left: " + s.file);
         new File(base + ".lnk").delete();
@@ -69,19 +111,19 @@ public final class AgvnGameMove {
         return new Shortcut(target, to);
     }
 
-    private static void copySaves(Shortcut s, Container target) {
+    private static void copySaves(Shortcut s, Container target) throws IOException {
         File profile = new File(target.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
-        for (AgvnSaveLocations.Location place : AgvnSaveLocations.find(s)) {
-            if (!place.zipPath.startsWith(PROFILE) || !place.dir.isDirectory()) continue;
-            FileUtils.copy(place.dir, new File(profile, place.zipPath.substring(PROFILE.length())));
+        try (AgvnSaveCopy copy = new AgvnSaveCopy()) {
+            for (AgvnSaveLocations.Location place : AgvnSaveLocations.find(s)) {
+                if (!place.zipPath.startsWith(PROFILE)) continue;
+                copy.addAll(place, new File(profile, place.zipPath.substring(PROFILE.length())));
+            }
+            copy.finish(false);
         }
         String key = AgvnSaveDialogs.prefsKey(s);
         if (key == null) return;
-        try {
-            List<String> prefs = AgvnSavePrefs.read(new File(s.container.getRootDir(), ".wine/user.reg"), key);
-            if (!prefs.isEmpty()) AgvnSavePrefs.write(new File(target.getRootDir(), ".wine/user.reg"), key, prefs);
-        } catch (IOException e) {
-            Log.w(TAG, "PlayerPrefs not moved", e);
-        }
+        List<String> prefs = AgvnSavePrefs.read(new File(s.container.getRootDir(), ".wine/user.reg"), key);
+        if (!prefs.isEmpty() && AgvnSavePrefs.write(new File(target.getRootDir(), ".wine/user.reg"), key, prefs) == 0)
+            throw new IOException("PlayerPrefs not written");
     }
 }

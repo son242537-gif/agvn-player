@@ -42,6 +42,20 @@ public class AgvnSaveTransferTest {
         };
     }
 
+    private static int restore(File zip, List<AgvnSaveLocations.Location> places, List<String> prefs) throws Exception {
+        try (InputStream in = new FileInputStream(zip); AgvnSaveCopy copy = new AgvnSaveCopy()) {
+            AgvnSaveTransfer.restore(in, places, prefs, copy);
+            return copy.finish(false);
+        }
+    }
+
+    private static int copyInto(List<AgvnSaveTransfer.Source> sources, AgvnSaveLocations.Location place) throws Exception {
+        try (AgvnSaveCopy copy = new AgvnSaveCopy()) {
+            AgvnSaveTransfer.copyInto(sources, place, copy);
+            return copy.finish(false);
+        }
+    }
+
     @Test
     public void enginesSaveInTheirOwnFolders() throws Exception {
         File game = tmp.newFolder("game");
@@ -78,6 +92,7 @@ public class AgvnSaveTransferTest {
         List<AgvnSaveLocations.Location> places = new ArrayList<>(AgvnSaveLocations.inGameFolder(game, "RENPY"));
         places.add(new AgvnSaveLocations.Location(new File(profile, "AppData/Roaming/RenPy/vn"), "profile/AppData/Roaming/RenPy/vn", null));
         write(new File(profile, "AppData/Roaming/RenPy/vn/sub/x.save"), "deep");
+        assertTrue(new File(game, "game/saves/1-1-LT1.save").setLastModified(1_700_000_000_000L));
 
         File zip = tmp.newFile("out.zip");
         assertEquals(4, AgvnSaveTransfer.export(places, Collections.singletonList("\"k_h1\"=dword:00000001"), "VN", zip));
@@ -86,11 +101,24 @@ public class AgvnSaveTransferTest {
         write(new File(game, "game/saves/1-1-LT1.save"), "changed");
         new File(profile, "AppData/Roaming/RenPy/vn/sub/x.save").delete();
         List<String> prefs = new ArrayList<>();
-        try (InputStream in = new FileInputStream(zip)) { assertEquals(3, AgvnSaveTransfer.restore(in, places, prefs)); }
+        assertEquals(3, restore(zip, places, prefs));
         assertEquals("slot1", read(new File(game, "game/saves/1-1-LT1.save")));
+        assertEquals(1_700_000_000_000L, new File(game, "game/saves/1-1-LT1.save").lastModified()); // when it was played
         assertEquals("deep", read(new File(profile, "AppData/Roaming/RenPy/vn/sub/x.save")));
         assertEquals(Collections.singletonList("\"k_h1\"=dword:00000001"), prefs);
         assertEquals("not a save", read(new File(game, "game/script.rpy")));
+    }
+
+    @Test
+    public void anExportThatFailsLeavesNoZip() throws Exception {
+        File dir = tmp.newFolder("Saves"), notAFolder = tmp.newFile("save");
+        AgvnSaveLocations.Location place = new AgvnSaveLocations.Location(notAFolder, "game/save", null);
+        try {
+            AgvnSaveTransfer.export(Collections.singletonList(place), Collections.emptyList(), "VN", new File(dir, "a.zip"));
+            org.junit.Assert.fail("the saves cannot be read");
+        } catch (java.io.IOException expected) {
+            assertEquals(0, dir.list().length);
+        }
     }
 
     @Test
@@ -109,7 +137,7 @@ public class AgvnSaveTransferTest {
     public void plainFilesAndZipsGoToTheMainPlace() throws Exception {
         File game = tmp.newFolder("rpg");
         AgvnSaveLocations.Location rpg = AgvnSaveLocations.inGameFolder(game, "RPGMAKER").get(0);
-        assertEquals(1, AgvnSaveTransfer.copyInto(Arrays.asList(
+        assertEquals(1, copyInto(Arrays.asList(
                 source("Save02.rvdata2", "two".getBytes(StandardCharsets.UTF_8)),
                 source("Game.exe", "no".getBytes(StandardCharsets.UTF_8))), rpg));
         assertEquals("two", read(new File(game, "Save02.rvdata2")));
@@ -125,7 +153,7 @@ public class AgvnSaveTransferTest {
                 out.closeEntry();
             }
         }
-        assertEquals(2, AgvnSaveTransfer.copyInto(Collections.singletonList(source("pc-saves.zip", Files.readAllBytes(zip.toPath()))), saves));
+        assertEquals(2, copyInto(Collections.singletonList(source("pc-saves.zip", Files.readAllBytes(zip.toPath()))), saves));
         assertTrue(new File(vn, "game/saves/1-1-LT1.save").isFile()); // the shared "saves/" top folder is dropped
         assertEquals("", AgvnSaveTransfer.sharedTopFolder(Arrays.asList("a/x", "b/y")));
     }

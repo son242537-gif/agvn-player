@@ -71,10 +71,11 @@ public final class AgvnSaveDialogs {
             List<AgvnSaveLocations.Location> places = AgvnSaveLocations.find(shortcut);
             if (places.isEmpty()) return activity.getString(R.string.agvn_save_import_unknown);
             File backup = newZip(shortcut, "truoc-khi-nhap");
-            if (AgvnSaveTransfer.export(places, prefs(shortcut), shortcut.name, backup) == 0) backup.delete();
+            int before = AgvnSaveTransfer.export(places, prefs(shortcut), shortcut.name, backup);
+            if (before == 0) backup.delete();
 
-            int count = 0;
-            try {
+            int count;
+            try (AgvnSaveCopy copy = new AgvnSaveCopy()) { // every file, or none and the saves of before
                 // each AGVN save zip is put back where its files belong, whatever else was picked with it: picked with
                 // another file, it was unpacked as plain files into the first save folder and nothing was restored
                 List<AgvnSaveTransfer.Source> plain = new ArrayList<>();
@@ -86,13 +87,14 @@ public final class AgvnSaveDialogs {
                         continue;
                     }
                     try (InputStream in = source.open()) {
-                        count += AgvnSaveTransfer.restore(in, places, prefs);
+                        AgvnSaveTransfer.restore(in, places, prefs, copy);
                     }
                     restored = true;
                 }
+                if (!plain.isEmpty()) AgvnSaveTransfer.copyInto(plain, places.get(0), copy);
+                count = copy.finish(before > 0);
                 String key = prefsKey(shortcut);
                 if (restored && key != null) count += AgvnSavePrefs.write(userReg(shortcut), key, prefs);
-                if (!plain.isEmpty()) count += AgvnSaveTransfer.copyInto(plain, places.get(0));
             } catch (IOException e) { // a broken zip: say where the saves from before are
                 if (!backup.isFile()) throw e;
                 throw new IOException(e.getMessage() + activity.getString(R.string.agvn_save_imported_backup, readable(backup)), e);
@@ -125,7 +127,7 @@ public final class AgvnSaveDialogs {
         }, "AgvnSaves").start();
     }
 
-    private static void message(Activity activity, String text) {
+    static void message(Activity activity, String text) {
         new AlertDialog.Builder(activity).setMessage(text).setPositiveButton(android.R.string.ok, null).show();
     }
 

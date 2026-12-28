@@ -759,7 +759,8 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
 - **Chuyển game giữa hai bản** (`AgvnGameMove`): app ghi `agvnMoveTo` vào lối tắt, và lần mở sau, trước khi đọc game,
   app chuyển lối tắt sang container kia: file lối tắt, biểu tượng, save trong thư mục Windows (`AgvnSaveLocations`,
   phần `profile/`) và PlayerPrefs của Unity (`AgvnSavePrefs`). Thư mục game không đổi, save nằm trong đó giữ nguyên. Chuyển
-  lúc mở chứ không lúc đang chơi, vì game đang chạy ghi lại cài đặt vào file của nó khi tắt.
+  lúc mở chứ không lúc đang chơi, vì game đang chạy ghi lại cài đặt vào file của nó khi tắt. Save không chép được đủ (máy
+  hết chỗ trống) thì không chuyển: game chạy tiếp ở chỗ cũ, app báo, và cách sửa đó không tính là đã thử.
 - **Bản mới của một game đã có** (`AgvnGameVersions`, từ bản 0.1.33). Phiếu ngày 08/10/2026: khách nhập bản mới AGVN
   phát hành của một game (thư mục mới, như `…-v0.7.6-VIET-…`) thì mất save, và lần mở đầu tải rất lâu.
   - Vì sao: thư viện chỉ nhận ra một game qua thư mục của nó. Bản mới bị coi là game mới nên vào container Proton 10,
@@ -768,7 +769,9 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
   - Cách sửa: khi thêm game, nếu thư viện có bản khác của cùng game thì bản mới vào đúng container của bản cũ. Save
     ở đó dùng chung luôn, như cài bản mới trên PC. Save nằm trong thư mục game cũ (RPG Maker, Ren'Py, KiriKiri...)
     được chép sang thư mục mới, nhưng chỉ khi chỗ đó ở bản mới chưa có save nào; save của bản mới không bao giờ bị
-    ghi đè. Thông báo sau khi thêm: "Đây là bản mới của …: game dùng chung save với bản cũ."
+    ghi đè. Thông báo sau khi thêm: "Đây là bản mới của …: game dùng chung save với bản cũ." Save được chép bằng
+    `AgvnSaveCopy`: so đủ dung lượng từng file, giữ ngày giờ của nó (nhiều game mở "Chơi tiếp" theo file mới nhất), và
+    chép không đủ thì không để lại file nào ở bản mới, app báo để người chơi chuyển lại bằng "Xuất save".
   - Cùng game: trùng tên file exe, và với Unity thì trùng hãng và tên game trong `app.info` (Unity lưu save theo hai tên
     này). Game khác thì so tên game đã bỏ số phiên bản (`v0.7.5`, `1.044`). Số của phần tiếp theo ("Game 2") được giữ
     lại, nên không bị nhầm với phần trước.

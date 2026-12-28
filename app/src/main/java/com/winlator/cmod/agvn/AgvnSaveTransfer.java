@@ -5,8 +5,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.zip.ZipEntry;
@@ -35,32 +35,33 @@ final class AgvnSaveTransfer {
     /** Zips every save file of {@code places} plus {@code prefs}; returns the number of save files and values. */
     static int export(List<AgvnSaveLocations.Location> places, List<String> prefs, String game, File zip) throws IOException {
         int count = 0;
-        try (ZipOutputStream out = new ZipOutputStream(new FileOutputStream(zip))) {
-            put(out, MARKER, ("AGVN Player save\ngame=" + game + "\n").getBytes(StandardCharsets.UTF_8));
-            for (AgvnSaveLocations.Location place : places) count += zipPlace(out, place, place.dir, place.zipPath);
-            if (!prefs.isEmpty()) {
-                put(out, PREFS, (String.join("\n", prefs) + "\n").getBytes(StandardCharsets.UTF_8));
-                count += prefs.size();
+        File part = new File(zip.getPath() + AgvnSaveCopy.PART); // a zip a full phone cut short is not taken for one
+        try {
+            try (ZipOutputStream out = new ZipOutputStream(new FileOutputStream(part))) {
+                put(out, MARKER, ("AGVN Player save\ngame=" + game + "\n").getBytes(StandardCharsets.UTF_8));
+                for (AgvnSaveLocations.Location place : places) count += zipPlace(out, place);
+                if (!prefs.isEmpty()) {
+                    put(out, PREFS, (String.join("\n", prefs) + "\n").getBytes(StandardCharsets.UTF_8));
+                    count += prefs.size();
+                }
             }
+            AgvnSaveCopy.replace(part, zip);
+        } finally {
+            part.delete();
         }
         return count;
     }
 
-    private static int zipPlace(ZipOutputStream out, AgvnSaveLocations.Location place, File dir, String path) throws IOException {
-        File[] files = dir.listFiles();
-        if (files == null) return 0;
-        int count = 0;
+    private static int zipPlace(ZipOutputStream out, AgvnSaveLocations.Location place) throws IOException {
+        List<File> files = AgvnSaveCopy.files(place);
+        int base = place.dir.getPath().length();
         for (File f : files) {
-            if (f.isDirectory()) {
-                if (place.files == null) count += zipPlace(out, place, f, path + "/" + f.getName());
-            } else if (place.takes(f.getName())) {
-                out.putNextEntry(new ZipEntry(path + "/" + f.getName()));
-                java.nio.file.Files.copy(f.toPath(), out);
-                out.closeEntry();
-                count++;
-            }
+            String name = place.zipPath + f.getPath().substring(base).replace(File.separatorChar, '/');
+            out.putNextEntry(AgvnSaveCopy.zipEntry(name, f));
+            Files.copy(f.toPath(), out);
+            out.closeEntry();
         }
-        return count;
+        return files.size();
     }
 
     private static void put(ZipOutputStream out, String name, byte[] data) throws IOException {
@@ -77,9 +78,9 @@ final class AgvnSaveTransfer {
         return false;
     }
 
-    /** Restores an exported zip into {@code places}; PlayerPrefs lines go to {@code prefsOut}. Returns files written. */
-    static int restore(InputStream in, List<AgvnSaveLocations.Location> places, List<String> prefsOut) throws IOException {
-        int count = 0;
+    /** Restores an exported zip into {@code places}; PlayerPrefs lines go to {@code prefsOut}. */
+    static void restore(InputStream in, List<AgvnSaveLocations.Location> places, List<String> prefsOut, AgvnSaveCopy copy)
+            throws IOException {
         try (ZipInputStream zip = new ZipInputStream(in)) {
             for (ZipEntry e; (e = zip.getNextEntry()) != null; ) {
                 if (e.isDirectory()) continue;
@@ -89,10 +90,9 @@ final class AgvnSaveTransfer {
                     continue;
                 }
                 File target = targetFor(places, e.getName());
-                if (target != null && write(zip, target)) count++;
+                if (target != null) copy.add(zip, target, e.getTime());
             }
         }
-        return count;
     }
 
     /** Where a zip entry of an exported save goes, or null when it is outside every save place. */
@@ -108,39 +108,35 @@ final class AgvnSaveTransfer {
         return null;
     }
 
-    /** Copies plain save files, or unpacks other zips, into {@code place}; returns files written. */
-    static int copyInto(List<Source> sources, AgvnSaveLocations.Location place) throws IOException {
-        int count = 0;
+    /** Copies plain save files, or unpacks other zips, into {@code place}. */
+    static void copyInto(List<Source> sources, AgvnSaveLocations.Location place, AgvnSaveCopy copy) throws IOException {
         for (Source source : sources) {
             if (source.name().toLowerCase(java.util.Locale.ROOT).endsWith(".zip")) {
-                count += unzipInto(source, place);
+                unzipInto(source, place, copy);
             } else if (place.takes(source.name())) {
                 File target = inside(place.dir, source.name());
                 try (InputStream in = source.open()) {
-                    if (target != null && write(in, target)) count++;
+                    if (target != null) copy.add(in, target, System.currentTimeMillis());
                 }
             }
         }
-        return count;
     }
 
-    private static int unzipInto(Source source, AgvnSaveLocations.Location place) throws IOException {
+    private static void unzipInto(Source source, AgvnSaveLocations.Location place, AgvnSaveCopy copy) throws IOException {
         List<String> names = new ArrayList<>();
         try (ZipInputStream zip = new ZipInputStream(source.open())) {
             for (ZipEntry e; (e = zip.getNextEntry()) != null; ) if (!e.isDirectory()) names.add(e.getName());
         }
         String top = sharedTopFolder(names);
-        int count = 0;
         try (ZipInputStream zip = new ZipInputStream(source.open())) {
             for (ZipEntry e; (e = zip.getNextEntry()) != null; ) {
                 if (e.isDirectory()) continue;
                 String rel = e.getName().substring(top.length());
                 if (place.files != null && (rel.contains("/") || !place.takes(rel))) continue;
                 File target = inside(place.dir, rel);
-                if (target != null && write(zip, target)) count++;
+                if (target != null) copy.add(zip, target, e.getTime());
             }
         }
-        return count;
     }
 
     /** "folder/" when every name starts with the same top folder, else "". */
@@ -156,25 +152,6 @@ final class AgvnSaveTransfer {
         if (rel.isEmpty()) return null;
         File base = dir.getCanonicalFile(), target = new File(base, rel).getCanonicalFile();
         return target.getPath().startsWith(base.getPath() + File.separator) ? target : null;
-    }
-
-    private static boolean write(InputStream in, File target) throws IOException {
-        File parent = target.getParentFile();
-        if (parent != null && !parent.isDirectory() && !parent.mkdirs()) return false;
-        // beside the save, then in its place: a zip cut off half-way left the save it was replacing cut off too
-        File part = new File(target.getPath() + ".agvn-part");
-        try {
-            try (OutputStream out = new FileOutputStream(part)) {
-                byte[] buffer = new byte[64 * 1024];
-                for (int n; (n = in.read(buffer)) != -1; ) out.write(buffer, 0, n);
-            }
-            if (!part.renameTo(target)) { // a file system that does not rename over a file
-                if (!target.delete() || !part.renameTo(target)) throw new IOException("cannot replace " + target.getName());
-            }
-        } finally {
-            part.delete(); // gone already when it took the save's place
-        }
-        return true;
     }
 
     private static byte[] readAll(InputStream in) throws IOException {

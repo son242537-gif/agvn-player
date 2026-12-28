@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): saves that are copied, backed up and put back (agvn/AgvnSave*). -->
+<resources>
+    <string name="agvn_nc_luu_version_failed">Chưa chép được save của \"%1$s\" sang bản mới, có thể vì máy hết chỗ trống. Save vẫn còn nguyên ở bản cũ.\n\nHãy xóa bớt dữ liệu, bấm ⋮ trên bản cũ rồi chọn \"Xuất save\", sau đó dùng \"Nhập save\" ở bản mới.</string>
+    <string name="agvn_nc_luu_not_moved">Không chép được save nên game chưa chuyển sang Wine khác. Game vẫn chạy như cũ, save không mất. Hãy xóa bớt dữ liệu cho máy trống thêm rồi thử lại.</string>
+</resources>

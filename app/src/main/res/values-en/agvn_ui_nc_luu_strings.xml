@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agvn_nc_luu_version_failed">The saves of \"%1$s\" could not be copied to the new version, maybe because the phone is full. They are all still in the old version.\n\nFree up some space, tap ⋮ on the old version and pick \"Export saves\", then use \"Import saves\" on the new one.</string>
+    <string name="agvn_nc_luu_not_moved">The saves could not be copied, so the game was not moved to the other Wine. It runs as before and no save is lost. Free up some space on the phone and try again.</string>
+</resources>
