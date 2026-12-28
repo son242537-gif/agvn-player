@@ -314,6 +314,7 @@ public class AgvnSystemInstallTest {
             fail();
         } catch (Closed expected) {
         }
+        assertTrue("the next start sees it", AgvnSystemInstall.stateFile(image).isFile());
         App next = new App(700, "2"); // half of it is there: not taken for a whole one
         assertNull(next.run(false, SPARE));
         assertEquals("[wine, ntdll.so]", next.written.toString());

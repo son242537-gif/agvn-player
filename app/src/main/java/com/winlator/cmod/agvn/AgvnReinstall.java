@@ -11,6 +11,7 @@ import com.winlator.cmod.R;
 import com.winlator.cmod.core.DownloadProgressDialog;
 import com.winlator.cmod.core.WineInfo;
 import com.winlator.cmod.core.WineRuntimeGuard;
+import com.winlator.cmod.xenvironment.ImageFs;
 
 /**
  * The first start's install ({@link AgvnFirstRun}) in a box over the app: for "Cài lại Imagefs", and when an update
@@ -31,11 +32,12 @@ public final class AgvnReinstall implements AgvnFirstRun.Listener {
     }
 
     /**
-     * True when the app's system is not whole: without the mark of this version, or marked by the old way though the
-     * Proton of an environment is missing (it cannot be removed while one uses it).
+     * True when the app's system is not whole: without the mark of this version, with an install that did not end, or
+     * marked by the old way though the Proton of an environment is missing (it cannot be removed while one uses it).
      */
     public static boolean needed(Context ctx) {
-        return !AgvnFirstRun.isCoreReady(ctx) || !WineRuntimeGuard.isBundledMainInstalled(ctx)
+        return !AgvnFirstRun.isCoreReady(ctx) || AgvnSystemInstall.stateFile(ImageFs.find(ctx)).isFile()
+                || !WineRuntimeGuard.isBundledMainInstalled(ctx)
                 && WineRuntimeGuard.isInUse(ctx, WineInfo.MAIN_WINE_VERSION.identifier());
     }
 

@@ -62,7 +62,12 @@ abstract class AgvnSystemInstall {
         this.boot = boot;
         this.parts = parts;
         image = ImageFs.find(parts.get(0).folder);
-        stateFile = new File(image.getConfigDir(), ".install"); // goes when the system goes
+        stateFile = stateFile(image);
+    }
+
+    /** There from the start of an install until all of it is in place. */
+    static File stateFile(ImageFs image) {
+        return new File(image.getConfigDir(), ".install"); // goes when the system goes
     }
 
     abstract long free();
