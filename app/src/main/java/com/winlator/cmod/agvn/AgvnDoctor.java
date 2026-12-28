@@ -82,7 +82,7 @@ public final class AgvnDoctor {
 
     /** The game ends (XServerDisplayActivity.exit), before its session log closes. Never throws. */
     public static void afterGame(Context ctx, Shortcut s) {
-        if (s == null) return;
+        if (s == null || AgvnSilentStart.again()) return; // Wine hung, and starts again: nothing to say of the game
         try {
             Map<String, String> ranWith = AgvnSessionTrack.settings();
             if (ranWith.isEmpty()) ranWith = AgvnGoodConfig.snapshot(s);

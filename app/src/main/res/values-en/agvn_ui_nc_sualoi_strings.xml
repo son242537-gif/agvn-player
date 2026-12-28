@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): what "Tự sửa lỗi" and the watch over a game's start say. -->
+<resources>
+    <string name="agvn_nc_silent_start_again">The game got stuck while starting. The app is opening it again in another way, just a moment.</string>
+</resources>

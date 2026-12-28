@@ -5791,7 +5791,8 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   game lên hình (`AgvnStartupProgress`). Hai lần mở liên tiếp không lên hình → lần kế tiếp tự mở với
   `AGVN_FASTDIR=0`. Lên hình: giữ cho game đó (`agvnSafeStart=keep`) và `su-kien.txt` ghi rõ, tức là đã tìm ra thủ
   phạm. Không lên: bật lại, không thử nữa (`no`). Game lên hình bình thường không bao giờ bị đụng; biến
-  `AGVN_FASTDIR` người chơi tự đặt được giữ.
+  `AGVN_FASTDIR` người chơi tự đặt được giữ. Từ 29/12/2026, lần mở mà Wine không ghi dòng nào không phải chờ đủ hai lần
+  (`AgvnSilentStart`, mục "Không vào được game nào, Wine không ghi một dòng" bên dưới).
 - **Cái giá:** game Unity dò tệp nhiều (Kameko) mà người chơi thoát sớm hai lần sẽ có một lần mở chậm hơn.
 - **Test:** `AgvnSafeStartTest`.
 - **Đọc nhật ký sau bản này:** tìm "Tra tệp nhanh" trong `su-kien.txt`: "lần này app tự mở không có…", rồi "Game lên
@@ -5835,7 +5836,21 @@ với `TypeError: mCrypto.scryptSync is not a function`.
 - **Đọc nhật ký sau bản này:** không có tiến trình → Wine thoát ngay (xem mã thoát); chỉ có `wine`, không có
   `wineserver` → kẹt ở bộ nạp / thư viện nạp trước; có `wineserver` trạng thái T → bị hệ thống dừng; `chờ ở` cho biết
   hàm của kernel (futex, đọc ống, FUSE…).
-- **Test:** `AgvnSilentStartTest`.
+- **Tự mở lại (từ 29/12/2026, `AgvnSilentStart.startsAgain`):** Wine chạy đủ 30 giây mà chưa ghi dòng nào thì app tự tắt
+  lần mở đó, báo "Game bị treo lúc mở. App đang tự mở lại theo cách khác…" và mở lại game không có "Tra tệp nhanh", ngay
+  ở lần đầu. Trước đó người chơi phải tự tắt hai lần, lần thứ ba mới vào được.
+  - Chỉ khi chắc là treo: lần mở đó có `libagvnfastdir.so`, esync đang bật (`WINEESYNC=1`), wineserver của bản Wine đó có
+    dòng "esync: up and running" để ghi (Proton 9 và Proton 10 của app đều có), và Wine chưa mở cửa sổ nào. Lúc game bị
+    tạm dừng hoặc người chơi đang ở app khác không tính vào 30 giây.
+  - Lần mở lại lên hình: cả máy mở game không có thư viện từ đó (`agvn_fastdir_off_phone`, mục 0.1.139 bên dưới). Chưa
+    lên hình thì chưa nhớ gì cho máy; lần mở kế vẫn không có thư viện, phòng khi người chơi thoát sớm
+    (`agvnSafeStart=silent`).
+  - Hai lần không có thư viện đều không lên: thư viện không phải thủ phạm. Bật lại, và app không tự mở lại game đó nữa.
+  - Phiên bị tắt như vậy không tính cho game hay cho cách sửa đang thử: "Tự sửa lỗi" bỏ qua, `tom-tat.txt` ghi "Wine bị
+    treo lúc mở: app tự tắt để mở lại game".
+  - `su-kien.txt`: "Wine bị treo lúc mở: 30 giây không ghi dòng nào…" kèm các tiến trình Wine; phiên sau có "Ở lần mở trước
+    Wine bị treo khi có "Tra tệp nhanh"…", rồi "Game lên hình khi mở không có…" nếu đúng là do thư viện.
+- **Test:** `AgvnSilentStartTest`, `AgvnSafeStartTest` (giả lập máy treo khi có thư viện, và máy treo cả khi không có).
 
 ## "Tra tệp nhanh" là thứ chặn Wine trên máy OPPO/OnePlus Android 16+; tắt cho cả máy (bản 0.1.139)
 
@@ -5847,7 +5862,7 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   ngay lúc đầu). `AgvnSilentStart` (0.1.138) sẽ ghi tiến trình nào chờ ở đâu.
 - **Sửa:** `AgvnSafeStart.PREF_PHONE` (`agvn_fastdir_off_phone`): lần thử của một game lên hình → cả máy mở mọi game
   không có thư viện ngay từ lần đầu. Game mà lần thử riêng của nó không giúp (`no`) vẫn dùng thư viện. Biến
-  `AGVN_FASTDIR` người chơi tự đặt được giữ.
+  `AGVN_FASTDIR` người chơi tự đặt được giữ. Màn hình Wine mở không qua game nào cũng vậy (từ 29/12/2026).
 - **Cái giá:** trên máy đó game Unity dò tệp nhiều (Kameko) mở chậm hơn, như trước khi có thư viện. Máy khác không đổi.
 - **Test:** `AgvnSafeStartTest.aPhoneWhereATrialCameUpStartsEveryGameWithoutTheLibrary`.
 
@@ -5880,7 +5895,8 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   thư viện được mở **một lần** với thư viện mới. Lên hình → `ok:2`, bật lại cho mọi game, sự kiện "Game lên hình với
   "Tra tệp nhanh" bản mới…". Không lên → lần mở sau `bad:2`, tắt như cũ, không thử nữa; phiên hỏng đó có dòng của
   `AgvnSilentStart` cho biết tiến trình nào chờ ở đâu. Máy chưa từng bị không qua bước này.
-- **Cái giá:** nếu bản mới vẫn kẹt trên một máy, người chơi máy đó gặp đúng một lần mở hỏng.
+- **Cái giá:** nếu bản mới vẫn kẹt trên một máy, người chơi máy đó gặp đúng một lần mở hỏng; từ 29/12/2026 app tự mở lại
+  lần đó sau 30 giây.
 - **Đọc nhật ký sau bản này:** `agvn_fastdir_retest=ok:2` trong `thiet-bi.txt` (Cài đặt rút gọn) = đã sửa đúng trên máy
   đó; `bad:2` = chưa, xem `su-kien.txt` của phiên thử.
 

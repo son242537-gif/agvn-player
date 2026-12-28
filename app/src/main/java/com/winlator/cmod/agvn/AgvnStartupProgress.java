@@ -138,6 +138,11 @@ public final class AgvnStartupProgress {
                 AgvnLoadAway.up(up); // it loaded on while the player was away: it stops now
                 return;
             }
+            if (activity instanceof com.winlator.cmod.XServerDisplayActivity
+                    && AgvnSilentStart.startsAgain((com.winlator.cmod.XServerDisplayActivity) activity, TICK_MS)) {
+                stop(); // Wine hangs: the app ends this start, which cannot come up any more
+                return;
+            }
             String last = lastLine(tail);
             if (!last.equals(lastLine)) {
                 lastLine = last;

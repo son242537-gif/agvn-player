@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): what "Tự sửa lỗi" and the watch over a game's start say. -->
+<resources>
+    <string name="agvn_nc_silent_start_again">Game bị treo lúc mở. App đang tự mở lại theo cách khác, bạn chờ một chút.</string>
+</resources>

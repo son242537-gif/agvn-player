@@ -2,6 +2,9 @@
 package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 
 import org.junit.Test;
 
@@ -30,6 +33,77 @@ public class AgvnSafeStartTest {
     public void aTrialThatHelpedIsKept() {
         assertArrayEquals(new String[]{"keep", "0", "1"}, AgvnSafeStart.next("keep", 0, false));
         assertArrayEquals("also after a start that did not come up", new String[]{"keep", "1", "1"}, AgvnSafeStart.next("keep", 0, true));
+    }
+
+    /** A phone whose Wine writes nothing while the library is in, or in any start; games are opened as the app does it. */
+    private static final class Phone {
+        private final boolean withLibrary, always;
+        private boolean off; // PREF_PHONE
+
+        Phone(boolean withLibrary, boolean always) {
+            this.withLibrary = withLibrary;
+            this.always = always;
+        }
+
+        /** The player opens the game once: its starts, those the app makes again by itself included. */
+        String open(Game g) {
+            String[] next = AgvnSafeStart.next(g.state, g.misses, g.pending);
+            g.state = next[0];
+            g.misses = Integer.parseInt(next[1]);
+            g.pending = true;
+            boolean library = !AgvnSafeStart.without(next, off);
+            String start = library ? "with" : "without";
+            if (!always && !(library && withLibrary)) { // it comes up
+                if (AgvnSafeStart.trial(g.state)) {
+                    off = true;
+                    g.state = "keep";
+                }
+                g.pending = false;
+                g.misses = 0;
+                return start + " up";
+            }
+            String after = library ? AgvnSafeStart.afterHang(g.state) : null; // AgvnSilentStart: only with the library in
+            if (after == null) return start + " hangs";
+            g.state = after;
+            g.pending = false;
+            g.misses = 0;
+            return start + " hangs, again " + open(g);
+        }
+    }
+
+    private static final class Game {
+        private String state = "";
+        private int misses;
+        private boolean pending;
+    }
+
+    /** OPPO CPH2699, OnePlus PKG110: no line of Wine's with the library in. The player opened a game three times. */
+    @Test
+    public void aWineThatHangsWithTheLibraryIsStartedAgainWithoutItAtTheFirstStart() {
+        Phone phone = new Phone(true, false);
+        Game first = new Game(), second = new Game();
+        assertEquals("with hangs, again without up", phone.open(first));
+        assertEquals("the phone is known now", "without up", phone.open(second));
+        assertEquals("without up", phone.open(first));
+        assertEquals("a phone without the trouble keeps the library", "with up", new Phone(false, false).open(new Game()));
+    }
+
+    @Test
+    public void aWineThatHangsWithoutItTooIsNotStartedAgainOverAndOver() {
+        Phone phone = new Phone(true, true);
+        Game game = new Game();
+        assertEquals("with hangs, again without hangs", phone.open(game));
+        assertEquals("without hangs", phone.open(game));
+        for (int i = 0; i < 5; i++) assertEquals("the library is not the cause", "with hangs", phone.open(game));
+        assertFalse("nothing is kept for the phone: no start without it came up", phone.off);
+    }
+
+    @Test
+    public void aTrialAfterAHangMayBeLeftEarlyOnce() {
+        assertArrayEquals(new String[]{"silent", "0", "1"}, AgvnSafeStart.next("silent", 0, false));
+        assertArrayEquals(new String[]{"silent", "1", "1"}, AgvnSafeStart.next("silent", 0, true));
+        assertArrayEquals(new String[]{"no", "2", "0"}, AgvnSafeStart.next("silent", 1, true));
+        assertNull("without the library it did not come up either", AgvnSafeStart.afterHang("no"));
     }
 
     /** The third start came up on those phones (14/12/2026): one game's trial that came up serves the whole phone. */
