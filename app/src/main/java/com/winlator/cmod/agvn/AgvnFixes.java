@@ -69,7 +69,7 @@ final class AgvnFixes {
     static List<Fix> applicable(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Set<String> tried,
             Properties state) {
         List<Fix> fixes = new ArrayList<>();
-        for (String id : finding.fixes()) {
+        for (String id : AgvnTurnipTiles.order(a, s, finding)) {
             if (tried.contains(id) && !ALWAYS.contains(id)) continue;
             Fix fix = make(a, s, finding, state, id);
             if (fix != null) fixes.add(fix);

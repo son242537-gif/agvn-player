@@ -348,6 +348,14 @@ Các cách sửa mới (`AgvnRepairFixes`), mỗi cách đổi một cấu hình
 
 - **Turnip: sysmem, tắt LRZ, tắt UBWC** (`TU_DEBUG`, cờ cũ của game giữ nguyên). Đây là các nguyên nhân hay gặp của
   hình chập chờn, đốm đen, sai màu trên Adreno. Chỉ có khi game chạy driver Turnip.
+  - **Adreno 710, 720, 722** (Snapdragon 6 Gen 1, 7s Gen 2, 7 Gen 3, 7 Gen 4; sau bản 0.1.148, chưa thử máy): báo đốm đen,
+    sọc thì sysmem được thử **đầu tiên** (`AgvnTurnipTiles`). Trên đúng các chip này Turnip có lỗi để lại ô hình cũ khi
+    vẽ từng ô trong bộ nhớ GPU; Mesa sửa trong tháng 12/2026 (commit `65dba12a`), Turnip 26.2.0 của app cũ hơn. Không
+    bật sẵn, vì cách này có thể làm game chậm hơn và chưa ca nào của khách được chứng minh là do lỗi đó. Game mà người
+    chơi tự chọn Gmem hay Autotuner ở "Chế độ dựng hình" thì giữ thứ tự thường. Khi Turnip của app đã có bản sửa thì bỏ
+    lớp này.
+  - Thử máy (Adreno 710 thật): game có sọc hay ô vỡ, "Tự sửa lỗi" → "Hình có đốm đen, mảng đen, sọc hoặc sai màu": cách 1
+    là "Cho Turnip vẽ cả khung hình trong bộ nhớ (sysmem)". So hình và FPS trước và sau; "Vẫn còn lỗi" trả lại như cũ.
 - **Tắt DXVK async** (`async=0`): DXVK dựng xong pipeline rồi mới vẽ, nên không có vật thể nhấp nháy hay hiện thiếu.
   Lúc đầu game có thể giật hơn. Chỉ có khi async đang bật.
 - **Giải nén mọi texture BCn** (`bcnEmulation=full`): cho driver không đọc được texture nén (không phải Turnip).
