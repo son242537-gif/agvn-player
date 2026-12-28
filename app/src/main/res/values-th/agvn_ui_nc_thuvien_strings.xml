@@ -24,4 +24,14 @@
     <string name="agvn_nc_lib_env_removing">กำลังลบสภาพแวดล้อม…</string>
     <string name="agvn_nc_lib_env_failed">ลบสภาพแวดล้อมนี้ได้ไม่หมด โปรดออกจากเกมที่กำลังเล่นอยู่ แล้วลองใหม่</string>
     <string name="agvn_nc_lib_move_saves_unknown">ย้ายเกมไปที่ “%1$s” แล้ว แอปไม่ทราบว่าเกมนี้เก็บเซฟไว้ที่ไหน เซฟจึงอาจยังอยู่ใน “%2$s” หากเปิดเกมแล้วไม่พบเซฟ ให้ย้ายเกมกลับไปที่นั่น</string>
+    <string name="agvn_nc_lib_mode_light">โหมดเบา</string>
+    <string name="agvn_nc_lib_mode_windows">รันด้วย Windows</string>
+    <string name="agvn_nc_lib_played_never">ยังไม่เคยเล่น</string>
+    <string name="agvn_nc_lib_played_today">เล่นวันนี้</string>
+    <string name="agvn_nc_lib_played_yesterday">เล่นเมื่อวาน</string>
+    <string name="agvn_nc_lib_played_days">เล่นเมื่อ %1$d วันก่อน</string>
+    <string name="agvn_nc_lib_played_on">เล่นเมื่อ %1$s</string>
+    <string name="agvn_nc_lib_total_minutes">รวม %1$d นาที</string>
+    <string name="agvn_nc_lib_total_hours">รวม %1$d ชั่วโมง</string>
+    <string name="agvn_nc_lib_total_hours_minutes">รวม %1$d ชั่วโมง %2$d นาที</string>
 </resources>

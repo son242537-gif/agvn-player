@@ -541,13 +541,15 @@ public class ShortcutsFragment extends Fragment {
                     shortcut.file.getPath(),
                     shortcut.file.getPath(),
                     shortcut.name,
-                    shortcut.container != null ? shortcut.container.getName() : "",
+                    com.winlator.cmod.agvn.AgvnHtmlGame.isLight(shortcut.getExtra("agvnRunner")),
                     cover.exists() ? cover.getPath() : null,
                     banner.exists() ? banner.getPath() : null,
                     iconPath,
                     shortcut.icon,
                     "1".equals(shortcut.getExtra("favorite", "0")),
-                    parseLastRunAt(shortcut)
+                    parseLastRunAt(shortcut),
+                    shortcut.getExtra("uuid"),
+                    0
             ));
         }
         libraryController.setItems(items);
@@ -722,13 +724,7 @@ public class ShortcutsFragment extends Fragment {
     private void runFromShortcut(Shortcut shortcut) {
         Activity activity = getActivity();
         if (activity == null) return;
-        shortcut.putExtra("lastRunAt", String.valueOf(System.currentTimeMillis()));
-        shortcut.saveData();
-        syncDynamicAppShortcuts();
-        if (libraryController != null) {
-            libraryController.setSelectedShortcutPath(shortcut.file.getPath());
-            publishLibraryItems();
-        }
+        if (libraryController != null) libraryController.setSelectedShortcutPath(shortcut.file.getPath());
         if (!XrActivity.isEnabled(getContext())) {
             Intent intent = new Intent(activity, XServerDisplayActivity.class);
             intent.putExtra("container_id", shortcut.container.id);

@@ -24,4 +24,14 @@
     <string name="agvn_nc_lib_env_removing">Đang xóa môi trường chạy…</string>
     <string name="agvn_nc_lib_env_failed">Chưa xóa hết được môi trường chạy này. Hãy thoát game đang chạy rồi thử lại.</string>
     <string name="agvn_nc_lib_move_saves_unknown">Đã chuyển game sang “%1$s”. App chưa rõ game này lưu save ở đâu, nên save có thể còn ở “%2$s”. Mở game mà không thấy save thì hãy chuyển game về đó.</string>
+    <string name="agvn_nc_lib_mode_light">Chạy nhẹ</string>
+    <string name="agvn_nc_lib_mode_windows">Chạy bằng Windows</string>
+    <string name="agvn_nc_lib_played_never">Chưa chơi</string>
+    <string name="agvn_nc_lib_played_today">Chơi hôm nay</string>
+    <string name="agvn_nc_lib_played_yesterday">Chơi hôm qua</string>
+    <string name="agvn_nc_lib_played_days">Chơi %1$d ngày trước</string>
+    <string name="agvn_nc_lib_played_on">Chơi ngày %1$s</string>
+    <string name="agvn_nc_lib_total_minutes">tổng %1$d phút</string>
+    <string name="agvn_nc_lib_total_hours">tổng %1$d giờ</string>
+    <string name="agvn_nc_lib_total_hours_minutes">tổng %1$d giờ %2$d phút</string>
 </resources>

@@ -4,7 +4,6 @@ package com.winlator.cmod.agvn;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
 import android.util.Log;
@@ -24,9 +23,9 @@ import java.util.Set;
 
 /**
  * "Đổi tên", from a game's menu and its settings. A game is called what its card's file is, and much of it is kept under
- * that name: how long it was played, the picture the player picked, its profile, the state of "Tự sửa lỗi", its save
- * copies, its logs; and its icon on the home screen starts that file. Only the file was renamed: all that was lost, and
- * a name another game had was refused without a word.
+ * that name: the picture the player picked, its profile, the state of "Tự sửa lỗi", its save copies, its logs; and its
+ * icon on the home screen starts that file. Only the file was renamed: all that was lost, and a name another game had
+ * was refused without a word.
  */
 public final class AgvnRename {
     private static final String TAG = "AGVN";
@@ -92,8 +91,9 @@ public final class AgvnRename {
                 new File(AgvnSessionLog.root(), AgvnLogFolders.safeName(name)), both);
         AgvnGoodConfig.renamed(ctx, s.container, s.file.getName(), card.getName());
         AgvnStartTimes.remember(ctx, card.getPath(), AgvnStartTimes.last(ctx, s.file.getPath()));
-        played(ctx, s.name, name, both);
         Shortcut now = new Shortcut(s.container, card);
+        now.genUUID();
+        AgvnPlayTime.takeOver(ctx, now.getExtra("uuid"), s.name, both); // counted under the old name up to 0.1.148
         AgvnNamedFiles.folder(GameSaveManager.getGameDir(s), GameSaveManager.getGameDir(now), both);
         File profile = AgvnNamedFiles.profile(root, name);
         if (!now.getExtra(AgvnGameImporter.EXTRA_PROFILE_PATH).isEmpty() && profile.isFile()) {
@@ -102,15 +102,6 @@ public final class AgvnRename {
         }
         icon(ctx, now);
         return now;
-    }
-
-    /** How long and how often it was played, as XServerDisplayActivity counts it and Big Picture shows it. */
-    private static void played(Context ctx, String from, String to, boolean both) {
-        SharedPreferences played = ctx.getSharedPreferences("playtime_stats", Context.MODE_PRIVATE);
-        SharedPreferences.Editor edit = played.edit().putLong(to + "_playtime", played.getLong(from + "_playtime", 0))
-                .putInt(to + "_play_count", played.getInt(from + "_play_count", 0));
-        if (!both) edit.remove(from + "_playtime").remove(from + "_play_count");
-        edit.apply();
     }
 
     /** The game's icon on the home screen, if it has one, keeps its picture, shows the new name and starts the new file. */

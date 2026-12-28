@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnPlayTime
 import com.winlator.cmod.ui.LibraryToolbarActions
 import com.winlator.cmod.ui.applyAppFullscreen
 import com.winlator.cmod.ui.theme.WinZTheme
@@ -23,13 +24,17 @@ data class LibraryItem(
     val id: String,
     val shortcutPath: String,
     val name: String,
-    val containerName: String,
+    /** AGVN: it runs with "Chạy nhẹ", not in Windows. */
+    val light: Boolean,
     val coverPath: String?,
     val bannerPath: String?,
     val iconPath: String?,
     val fallbackIcon: Bitmap?,
     val favorite: Boolean,
-    val lastRunAt: Long
+    val lastRunAt: Long,
+    /** AGVN: the game's id, "" for a card that has none yet, and how long it was played, in ms. */
+    val uuid: String,
+    val playTime: Long
 )
 
 @Stable
@@ -55,11 +60,12 @@ class LibraryComposeController internal constructor(
     private val mainHandler = Handler(Looper.getMainLooper())
 
     fun setItems(value: List<LibraryItem>) {
-        val snapshot = value.toList()
+        val known = items.value.associate { it.id to it.playTime }
+        val snapshot = value.map { it.copy(playTime = known[it.id] ?: 0) }
         items.value = snapshot
         val generation = metadataGeneration.incrementAndGet()
         Thread {
-            val resolved = resolveLibraryEnvironmentLabels(context, snapshot)
+            val resolved = snapshot.map { it.copy(playTime = AgvnPlayTime.of(context, it.uuid, it.name).time) }
             mainHandler.post {
                 if (metadataGeneration.get() == generation) items.value = resolved
             }

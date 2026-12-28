@@ -59,8 +59,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnCardText
+import com.winlator.cmod.container.Shortcut
 import com.winlator.cmod.ui.KeepLandscapeChromeHidden
 import com.winlator.cmod.ui.applyAppFullscreen
 import com.winlator.cmod.ui.theme.WinZTheme
@@ -69,6 +74,8 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 interface GameDetailCallbacks {
+    /** AGVN: the game of the page, whose card and name may have changed since it opened. */
+    fun shortcut(): Shortcut
     fun onPlay()
     fun onConfigure()
     fun onArguments()
@@ -79,17 +86,17 @@ interface GameDetailCallbacks {
 
 object GameDetailComposeHost {
     @JvmStatic
-    fun create(context: Context, title: String, subtitle: String, artworkPath: String?, fallback: Bitmap?, favorite: Boolean, callbacks: GameDetailCallbacks): ComposeView {
+    fun create(context: Context, title: String, artworkPath: String?, fallback: Bitmap?, favorite: Boolean, callbacks: GameDetailCallbacks): ComposeView {
         applyAppFullscreen(context as? MainActivity)
         return ComposeView(context).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
-            setContent { WinZTheme { GameDetailScreen(title, subtitle, artworkPath, fallback, favorite, callbacks) } }
+            setContent { WinZTheme { GameDetailScreen(title, artworkPath, fallback, favorite, callbacks) } }
         }
     }
 }
 
 @Composable
-private fun GameDetailScreen(title: String, subtitle: String, artworkPath: String?, fallback: Bitmap?, initialFavorite: Boolean, callbacks: GameDetailCallbacks) {
+private fun GameDetailScreen(title: String, artworkPath: String?, fallback: Bitmap?, initialFavorite: Boolean, callbacks: GameDetailCallbacks) {
     val landscape = LocalConfiguration.current.screenWidthDp > LocalConfiguration.current.screenHeightDp
     val activity = LocalContext.current as? MainActivity
 
@@ -108,6 +115,18 @@ private fun GameDetailScreen(title: String, subtitle: String, artworkPath: Strin
     val artwork by produceState<Bitmap?>(fallback, artworkPath, fallback) {
         value = withContext(Dispatchers.IO) { artworkPath?.takeIf { File(it).isFile }?.let(BitmapFactory::decodeFile) ?: fallback }
     }
+    // AGVN: the same words as on the card, read again when the player is back from the game
+    val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val lines by produceState("", lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            value = withContext(Dispatchers.IO) { AgvnCardText.of(context, callbacks.shortcut()) }
+        }
+    }
+    val environment by produceState("") {
+        value = withContext(Dispatchers.IO) { libraryEnvironmentLabel(context, callbacks.shortcut()) }
+    }
+    val subtitle = lines + "\n" + environment
     var favorite by remember(initialFavorite) { mutableStateOf(initialFavorite) }
     val toggle = {
         favorite = !favorite

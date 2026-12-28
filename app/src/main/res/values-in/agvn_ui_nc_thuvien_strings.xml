@@ -24,4 +24,14 @@
     <string name="agvn_nc_lib_env_removing">Menghapus lingkungan…</string>
     <string name="agvn_nc_lib_env_failed">Lingkungan ini tidak terhapus sepenuhnya. Keluar dari game yang sedang berjalan, lalu coba lagi.</string>
     <string name="agvn_nc_lib_move_saves_unknown">Game sudah dipindahkan ke “%1$s”. Aplikasi tidak tahu tempat game ini menyimpan save, jadi save mungkin masih ada di “%2$s”. Jika save tidak muncul saat game dibuka, pindahkan game kembali ke sana.</string>
+    <string name="agvn_nc_lib_mode_light">Mode Ringan</string>
+    <string name="agvn_nc_lib_mode_windows">Dijalankan dengan Windows</string>
+    <string name="agvn_nc_lib_played_never">Belum dimainkan</string>
+    <string name="agvn_nc_lib_played_today">Dimainkan hari ini</string>
+    <string name="agvn_nc_lib_played_yesterday">Dimainkan kemarin</string>
+    <string name="agvn_nc_lib_played_days">Dimainkan %1$d hari lalu</string>
+    <string name="agvn_nc_lib_played_on">Dimainkan pada %1$s</string>
+    <string name="agvn_nc_lib_total_minutes">total %1$d menit</string>
+    <string name="agvn_nc_lib_total_hours">total %1$d jam</string>
+    <string name="agvn_nc_lib_total_hours_minutes">total %1$d jam %2$d menit</string>
 </resources>

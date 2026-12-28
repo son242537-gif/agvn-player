@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -94,6 +95,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnCardText
 import com.winlator.cmod.agvn.AgvnRedDot
 import com.winlator.cmod.agvn.rememberAgvnUpdateDot
 import kotlinx.coroutines.Dispatchers
@@ -365,7 +367,7 @@ internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
     val selection = LocalLibrarySelection.current
     val picking = selection?.active == true
     Surface(
-        modifier = Modifier.fillMaxWidth().height(92.dp).combinedClickable(
+        modifier = Modifier.fillMaxWidth().combinedClickable(
             onClick = { if (picking) selection?.toggle(item.shortcutPath) else cb.onOpen(item.shortcutPath) },
             onLongClick = { if (picking) selection?.toggle(item.shortcutPath) else longPressMenu = true }
         ),
@@ -377,10 +379,10 @@ internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
             ArtworkCompat(
                 userArtworkPath(item) ?: item.bannerPath ?: item.coverPath ?: item.iconPath,
                 item.fallbackIcon,
-                Modifier.fillMaxSize().alpha(.52f)
+                Modifier.matchParentSize().alpha(.52f)
             )
             Box(
-                Modifier.fillMaxSize().background(
+                Modifier.matchParentSize().background(
                     Brush.horizontalGradient(
                         listOf(
                             MaterialTheme.colorScheme.surface.copy(.38f),
@@ -390,7 +392,8 @@ internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
                     )
                 )
             )
-            Row(Modifier.fillMaxSize().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            // AGVN: higher where the letters are large or a line needs two
+            Row(Modifier.fillMaxWidth().heightIn(min = 92.dp).padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 ArtworkCompat(
                     userArtworkPath(item) ?: item.coverPath ?: item.bannerPath ?: item.iconPath,
                     item.fallbackIcon,
@@ -399,7 +402,11 @@ internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
                 Spacer(Modifier.width(13.dp))
                 Column(Modifier.weight(1f)) {
                     Text(item.name, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(item.containerName, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                    Text(
+                        AgvnCardText.lines(LocalContext.current, item.light, item.lastRunAt, item.playTime, false),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall
+                    )
                 }
                 if (picking) LibrarySelectionMark(selection?.isPicked(item.shortcutPath) == true)
                 else {
@@ -433,7 +440,11 @@ internal fun CoverArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent, Color.Black.copy(.92f)))))
             Column(Modifier.align(Alignment.BottomStart).padding(start = 14.dp, end = 50.dp, bottom = 13.dp)) {
                 Text(item.name, color = Color.White, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(item.containerName, color = Color.White.copy(.72f), style = MaterialTheme.typography.bodySmall)
+                Text(
+                    AgvnCardText.lines(LocalContext.current, item.light, item.lastRunAt, item.playTime, true),
+                    color = Color.White.copy(.72f),
+                    style = MaterialTheme.typography.bodySmall
+                )
             }
             if (picking) LibrarySelectionMark(selection?.isPicked(item.shortcutPath) == true, Modifier.align(Alignment.TopEnd).padding(9.dp))
             else {

@@ -19,9 +19,7 @@ import androidx.fragment.app.Fragment;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.contentdialog.ContentDialog;
-import com.winlator.cmod.contents.ContentsManager;
 import com.winlator.cmod.core.FileUtils;
-import com.winlator.cmod.core.WineInfo;
 import com.winlator.cmod.ui.library.GameDetailCallbacks;
 import com.winlator.cmod.ui.library.GameDetailComposeHost;
 import com.winlator.cmod.ui.library.GameSavesComposeDialog;
@@ -75,11 +73,16 @@ public class GameDetailFragment extends Fragment {
         View content = GameDetailComposeHost.create(
                 requireContext(),
                 shortcut.name,
-                buildEnvironmentSubtitle(),
                 artworkPath,
                 fallback,
                 "1".equals(shortcut.getExtra("favorite", "0")),
                 new GameDetailCallbacks() {
+                    @NonNull
+                    @Override
+                    public Shortcut shortcut() {
+                        return shortcut;
+                    }
+
                     @Override
                     public void onPlay() {
                         reloadShortcut();
@@ -118,20 +121,6 @@ public class GameDetailFragment extends Fragment {
         );
         content.post(this::applyDetailChrome);
         return content;
-    }
-
-    private String buildEnvironmentSubtitle() {
-        String runtime = shortcut.container.getWineVersion();
-        try {
-            ContentsManager contents = new ContentsManager(requireContext());
-            contents.syncContents();
-            WineInfo info = WineInfo.fromIdentifier(requireContext(), contents, runtime);
-            String version = info.fullVersion();
-            if (version.endsWith(".0")) version = version.substring(0, version.length() - 2);
-            runtime = ("proton".equalsIgnoreCase(info.type) ? "Proton " : "Wine ") + version + " " + info.getArch();
-        } catch (Exception ignored) {}
-        String renderer = shortcut.getUseDisplayX() ? "DisplayX" : shortcut.getRendererNative() ? "EGL" : "Vulkan";
-        return runtime + "  •  " + renderer;
     }
 
     /** AGVN: the game as its file holds it now (AgvnShortcutReload): a fix put on it since this page showed is kept. */
