@@ -36,7 +36,8 @@ Danh sách hiện có 2 game, nên lợi ích hôm nay còn nhỏ. Nó lớn d�
   - "Cập nhật" chỉ đổi những gì cấu hình cũ đã đặt mà người chơi chưa đụng tới (phím, độ phân giải, FPS, bộ nhớ, cài đặt,
     cách chạy); biến, tham số và ngôn ngữ theo cấu hình mới ở lần mở game kế tiếp. Người chơi đã chọn một nấc "Đồ họa"
     thì độ phân giải, FPS và bộ nhớ đứng yên. File chạy (`exe`) của game không đổi.
-  - Trả về được: ngay trong hộp báo xong, hoặc sau này trong "Tự sửa lỗi" ("Dùng lại cấu hình trước lần cập nhật").
+  - Trả về được: ngay trong hộp báo xong, hoặc sau này trong "Tự sửa lỗi" ("Dùng lại cấu hình trước lần cập nhật"). Nút
+    này đứng đầu cho tới khi game đã chạy tốt với cấu hình mới, rồi đứng sau các cách sửa khác.
   - "Giữ như cũ" được nhớ cho đúng cấu hình đó, không hỏi lại. Game có `agvn-profile.json` riêng thì không hỏi.
 - App cập nhật lên bản có danh sách mới bằng hoặc hơn: tệp đã tải bị xoá, app dùng danh sách trong APK.
 - Một cấu hình trong danh sách chỉ làm được những gì tệp `agvn-profile.json` nằm trong thư mục game làm được.

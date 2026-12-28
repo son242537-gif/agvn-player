@@ -22,6 +22,8 @@ import java.util.Properties;
 final class AgvnProfileSwitch {
     /** In the game's state: the profile it was asked about; what changed, from and to; the former profile's file. */
     static final String ASKED = "profile.asked", WAS = "profile.was.", IS = "profile.is.", COPY = "profile.copy";
+    /** In the game's state: it has run well with the other profile ({@link AgvnGoodConfig#setGood}). */
+    static final String WELL = "profile.well";
 
     private AgvnProfileSwitch() {}
 
@@ -75,11 +77,15 @@ final class AgvnProfileSwitch {
 
     private static void forget(Properties state) {
         for (String key : state.stringPropertyNames())
-            if (key.startsWith(WAS) || key.startsWith(IS) || key.equals(COPY)) state.remove(key);
+            if (key.startsWith(WAS) || key.startsWith(IS) || key.equals(COPY) || key.equals(WELL)) state.remove(key);
     }
 
     static boolean canGoBack(Properties state) {
         return state.containsKey(COPY);
+    }
+
+    static boolean ranWell(Properties state) {
+        return state.containsKey(WELL);
     }
 
     /** The settings that go back: each one the other profile changed and nobody has since ({@code extras}: now). */

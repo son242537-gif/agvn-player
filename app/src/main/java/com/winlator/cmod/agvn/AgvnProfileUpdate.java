@@ -85,6 +85,7 @@ public final class AgvnProfileUpdate {
                 .setMessage(a.getString(R.string.agvn_nc_profile_new, names(games.keySet())))
                 .setPositiveButton(R.string.agvn_import_update, (d, w) -> answer(a, games, version, true))
                 .setNegativeButton(R.string.agvn_nc_profile_keep, (d, w) -> answer(a, games, version, false))
+                .setCancelable(false) // Back or a touch beside it is no answer: the question came again at every return
                 .setOnDismissListener(d -> asking = false)
                 .show();
     }

@@ -14,6 +14,8 @@ import org.junit.rules.TemporaryFolder;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
@@ -80,5 +82,25 @@ public class AgvnProfileUpdateTest {
         AgvnProfileSwitch.remember(state, entry, new HashMap<>(), null);
         assertTrue(AgvnProfileSwitch.back(state, entry).isEmpty());
         assertEquals("1", state.getProperty(AgvnGoodConfig.HAS_GOOD));
+    }
+
+    /** The button to go back stood first for good, over the fix of a problem that came long after the update. */
+    @Test
+    public void onceTheGameRanWellTheWayBackComesAfterTheOtherFixes() {
+        Properties state = new Properties();
+        Map<String, String> none = Collections.emptyMap();
+        AgvnGoodConfig.setGood(state, none);
+        assertFalse("no other profile was taken", AgvnProfileSwitch.ranWell(state));
+        AgvnProfileSwitch.remember(state, none, none, "{}");
+        assertFalse("not played since: first", AgvnProfileSwitch.ranWell(state));
+        AgvnGoodConfig.setGood(state, none);
+        assertTrue(AgvnProfileSwitch.ranWell(state) && AgvnProfileSwitch.canGoBack(state));
+        AgvnProfileSwitch.remember(state, none, none, "{}");
+        assertFalse("another profile since", AgvnProfileSwitch.ranWell(state));
+
+        AgvnFixes.Fix other = new AgvnFixes.Fix("dxvk-other", "", null), logs = new AgvnFixes.Fix("send-logs", "", null);
+        assertEquals("before Gửi nhật ký", 1, AgvnFixes.end(Arrays.asList(other, logs)));
+        assertEquals(2, AgvnFixes.end(Arrays.asList(logs, other)));
+        assertEquals(0, AgvnFixes.end(Collections.emptyList()));
     }
 }
