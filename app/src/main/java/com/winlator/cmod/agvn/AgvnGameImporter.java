@@ -13,7 +13,6 @@ import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -180,13 +179,9 @@ public final class AgvnGameImporter {
             throw new IOException("cannot write profile to " + profileCopy);
 
         Map<String, String> kept = keptExtras(container, desktopFile);
-        try (PrintWriter writer = new PrintWriter(desktopFile, "UTF-8")) {
-            writer.println("[Desktop Entry]");
-            writer.println("Name=" + name);
-            writer.println("Exec=env WINEPREFIX=\"" + wineHome(ctx, container) + "/.wine\" wine \"" + exeFile.getAbsolutePath() + "\"");
-            writer.println("Type=Application");
-            writer.println("Icon=" + name);
-        }
+        String entry = "[Desktop Entry]\nName=" + name + "\nExec=env WINEPREFIX=\"" + wineHome(ctx, container) + "/.wine\" wine \""
+                + exeFile.getAbsolutePath() + "\"\nType=Application\nIcon=" + name + "\n";
+        if (!AgvnLibraryFile.write(desktopFile, entry)) throw new IOException("cannot write " + desktopFile);
 
         AgvnControls.ensureProfiles(ctx);
         Shortcut shortcut = new Shortcut(container, desktopFile);

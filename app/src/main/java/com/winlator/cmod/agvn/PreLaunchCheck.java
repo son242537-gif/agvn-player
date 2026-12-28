@@ -29,7 +29,8 @@ public final class PreLaunchCheck {
 
     public static void run(Activity activity, Shortcut shortcut, Runnable launch) {
         // a game on EasyRPG Player that asks for an RTP the phone lacks is offered the download first (AgvnEasyRpgRtp)
-        Runnable checks = () -> AgvnEasyRpgRtp.prepare(activity, shortcut, () -> checks(activity, shortcut, launch));
+        Runnable checks = () -> AgvnEasyRpgRtp.prepare(activity, shortcut, () -> checks(activity, shortcut,
+                () -> AgvnGameMove.prepare(activity, shortcut, launch))); // last: a start given up leaves the game where it is
         AgvnWine10Fix.prepare(activity, shortcut, () -> AgvnWine11Fix.prepare(activity, shortcut, checks));
     }
 

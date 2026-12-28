@@ -74,8 +74,14 @@ Anh Sơn quyết định ngày 02/10/2026:
   game HTML) và log của Ren'Py Chạy nhẹ. Không cần thoát game trước.
 - **Save, "Nhập save" và "Xuất save"** (menu ⋮ của game; anh Sơn yêu cầu 06/10/2026, bản 0.1.24): save của game
   Chạy nhẹ nằm đúng chỗ bản PC để, nên hai nút này dùng được như ở game Windows (`AgvnSaveLocations`), và đổi qua lại
-  "Chạy bằng Windows" vẫn còn save.
-  - Ren'Py: `game/saves`. RPG Maker XP/VX/VX Ace: file `Save*.rxdata/.rvdata/.rvdata2` trong thư mục game.
+  "Chạy bằng Windows" vẫn còn save. Riêng Ren'Py 6/7 thì save Chạy nhẹ nằm ở thư mục của app, xem bên dưới.
+  - Ren'Py: `game/saves`. RPG Maker XP/VX/VX Ace: file `Save*.rxdata/.rvdata/.rvdata2` trong thư mục game. RPG Maker
+    2000/2003: `Save*.lsd` trong thư mục game, kèm `Save*.dyn` và `Save.lgs` nếu bản vá của game có ghi.
+  - Ren'Py 6/7 Chạy nhẹ (`AgvnRenpySaves`): `AGVN-Player/renpy/<thư mục game>/renpy7/game/saves`, hoặc `.../game/saves`
+    khi game còn chạy thử trên Ren'Py 8. Bản Windows không đọc được các save này, nên trong file .zip chúng nằm riêng
+    (`renpy7/`, `renpy8/`). "Nhập save" chép vào chỗ game đang đọc; file .zip xuất từ bản Windows được chép thêm vào đó.
+    Nhập save Chạy nhẹ cho game đang chạy bằng Windows thì app nhắc chọn lại Chạy nhẹ. Thêm bản mới của game cũng mang
+    save này theo; bản mới làm bằng Ren'Py 8 nhận nó vào `game/saves`.
   - Godot: `AppData/Roaming/Godot/app_userdata/<tên dự án>` (hoặc thư mục riêng dự án chọn) trong container Wine. Tên dự
     án đọc trong `project.binary` của gói game (`AgvnGodotUserDir`), như Godot cho Windows tự đặt.
   - RPG Maker MV/MZ: thư mục `save` cạnh `index.html` (MV bản PC: `www/save`), file `file1.rpgsave`, `global.rpgsave`
@@ -87,6 +93,24 @@ Anh Sơn quyết định ngày 02/10/2026:
   - RPG Maker MV/MZ, dữ liệu riêng của plugin (thành tựu, thư viện CG, mở khoá chung mọi ván): nằm ở file bản PC ghi,
     cạnh save, như `mydata.rpgsave` hay `fileMy Plugin Data.rpgsave`. Xem "Dữ liệu riêng của plugin MV/MZ" bên dưới.
   - Game HTML khác (Tyrano) vẫn để save trong trình duyệt: hai nút báo chưa làm được.
+  - "Khôi phục" (Bản lưu game, và thẻ "Lưu game" trong "Cấu hình") lấy bản mới nhất của "Sao lưu ngay" hay "Xuất save", bỏ qua
+    file .zip khác trong thư mục. Nút hỏi lại kèm ngày giờ hai bản, giữ save đang có trước khi thay
+    (`<game>_truoc-khi-khoi-phuc_<giờ>.zip`), và "Lấy lại save đã thay" trả nó về (`AgvnSaveRestore`). Save trong file giống
+    hệt save đang có thì app không thay và không giữ thêm bản nào, để nút đó vẫn đưa đúng save đã thay. "Sao lưu ngay" chưa
+    lấy save nằm trong thư mục game (RPG Maker, Wolf, KiriKiri, Ren'Py...): bản sao lưu không có gì ở chỗ game đọc save thì
+    hộp hỏi và kết quả đều nói ra, và chỉ sang "Xuất save".
+  - "Sao lưu ngay" và "Xuất save" ghi file .zip theo hai kiểu khác nhau. "Khôi phục" và "Nhập save" đọc được cả hai, và
+    trả file về đúng chỗ của nó (`AgvnSavePutBack`).
+  - Thư mục Windows (`AppData`, `Documents`, `Saved Games`) là của chung mọi game cùng container. Một thư mục trong đó
+    là của game khi engine nói rõ chỗ (Unity, Unreal, Godot), hoặc khi tên nó đúng là tên game, tên thư mục game hay tên
+    file chạy, sau khi bỏ dấu, số phiên bản và chữ nhóm phát hành thêm vào (`AgvnSaveNames`). Tên file chạy mà nhiều
+    game có (`Game.exe`, `nw.exe`...) không được tính. Không có thư mục nào chắc chắn thì lấy tạm thư mục tên gần giống
+    ("GTA San Andreas User Files"), trừ "Sao lưu ngay": nút đó lấy cả thư mục Windows cho khỏi sót. Thư mục của game khác
+    trong thư viện thì không lấy, cả lúc khôi phục bản sao lưu cả thư mục Windows: khi engine, tên game, tên file chạy của
+    game kia nói vậy, hoặc tên thư mục giống game kia hơn (`AgvnSaveOwners`).
+  - Khôi phục bản sao lưu cả thư mục Windows thì trả lại mọi file, trừ file của Windows, file tạm, lối tắt của thư viện, và
+    những gì "Khôi phục" của bản 0.1.147 trở về trước từng bung nhầm vào đó (`agvn-save.txt`, `game/`, `profile/`,
+    `registry/`; `AgvnSaveBackups`).
 - **Nhận diện:** `GameExeResolver` đã nhận ra engine (`RENPY`, `RPGMAKER`). Cần thêm phần đọc phiên bản:
   - Ren'Py: `renpy/__init__.py` hoặc thư mục `lib/py3-*` / `lib/py2-*`.
   - RPG Maker: RGSS1, 2 hay 3, theo `Game.ini` và `RGSS*.dll`.
@@ -202,8 +226,9 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Thử máy:**
     1. Một game Ren'Py 6 hoặc 7 (thư mục `lib` có `py2-…`, `windows-i686`…), đặt chạy bằng "Chạy nhẹ" như cách chạy
        thử trước đây (lựa chọn trong "Tự sửa lỗi", hoặc hồ sơ ghi `"runner": "renpy"`). Game vào màn tiêu đề. `AGVN-Player/renpy/<tên game>/log.txt` ghi `Ren'Py 7.8.7` và `Python 2.7.18`.
-    2. Lưu game, thoát bằng menu ☰ → "Thoát game". Tệp save nằm trong `game/saves` của game. Mở lại: nạp được save.
-    3. Chép thư mục game sang PC (hoặc "Chạy bằng Windows"): bản Windows nạp được save đó.
+    2. Lưu game, thoát bằng menu ☰ → "Thoát game". Tệp save nằm trong `AGVN-Player/renpy/<thư mục game>/renpy7/game/saves`.
+       Mở lại: nạp được save.
+    3. "Xuất save", xóa thư mục `renpy7` đó, "Nhập save" file .zip vừa xuất, mở lại game: ô save còn đủ.
     4. Một game Ren'Py 7 trước đây đã chạy thử trên Ren'Py 8 và có save: vẫn mở như cũ, save còn, `log.txt` ghi
        `Ren'Py 8.5.3`.
     5. Trong lúc game nạp, chuyển sang app khác 20 giây rồi quay lại: game vẫn vào.
