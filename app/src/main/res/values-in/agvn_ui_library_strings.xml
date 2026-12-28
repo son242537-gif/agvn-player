@@ -53,10 +53,6 @@
     <string name="agvn_ui_library_cloned">Selesai digandakan.</string>
     <string name="agvn_ui_library_icon_updated">Ikon diperbarui!</string>
     <string name="agvn_ui_library_icon_save_error">Gagal menyimpan ikon</string>
-    <string name="agvn_ui_library_device_unsupported">Maaf, perangkat Anda mungkin tidak didukung</string>
-    <string name="agvn_ui_library_shortcut_add_failed">Gagal menambahkan pintasan.</string>
-    <string name="agvn_ui_library_shortcut_added_pin">Pintasan ditambahkan!</string>
-    <string name="agvn_ui_library_shortcut_added">Pintasan ditambahkan.</string>
     <string name="agvn_ui_library_back">Kembali</string>
     <string name="agvn_ui_library_open_environment">Buka lingkungan</string>
     <string name="agvn_ui_library_saves">Save</string>

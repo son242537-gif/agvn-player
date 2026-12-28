@@ -3,4 +3,9 @@
 <resources>
     <string name="agvn_nc_more_versions">下载更多</string>
     <string name="agvn_nc_more_versions_failed">未能加载列表。请检查网络，然后再点一次“下载更多”。</string>
+    <string name="agvn_nc_outside_title">允许其他应用打开游戏吗？</string>
+    <string name="agvn_nc_outside_question">%1$s想打开你的游戏库中的“%2$s”。\n\n允许后，该应用下次打开游戏时不再询问。</string>
+    <string name="agvn_nc_outside_allow">允许</string>
+    <string name="agvn_nc_outside_unknown">另一个应用</string>
+    <string name="agvn_nc_outside_no_game">游戏库中没有这个游戏，其他应用无法打开。请先把游戏添加到游戏库，然后再试。</string>
 </resources>

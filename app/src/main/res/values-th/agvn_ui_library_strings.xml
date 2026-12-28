@@ -53,10 +53,6 @@
     <string name="agvn_ui_library_cloned">ทำสำเนาเสร็จแล้ว</string>
     <string name="agvn_ui_library_icon_updated">อัปเดตไอคอนแล้ว!</string>
     <string name="agvn_ui_library_icon_save_error">บันทึกไอคอนไม่สำเร็จ</string>
-    <string name="agvn_ui_library_device_unsupported">ขออภัย อุปกรณ์ของคุณอาจไม่รองรับ</string>
-    <string name="agvn_ui_library_shortcut_add_failed">เพิ่มทางลัดไม่สำเร็จ</string>
-    <string name="agvn_ui_library_shortcut_added_pin">เพิ่มทางลัดแล้ว!</string>
-    <string name="agvn_ui_library_shortcut_added">เพิ่มทางลัดแล้ว</string>
     <string name="agvn_ui_library_back">ย้อนกลับ</string>
     <string name="agvn_ui_library_open_environment">เปิดสภาพแวดล้อม</string>
     <string name="agvn_ui_library_saves">ไฟล์เซฟ</string>

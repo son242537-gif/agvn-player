@@ -56,10 +56,6 @@
     <string name="agvn_ui_library_cloned">Đã nhân bản xong.</string>
     <string name="agvn_ui_library_icon_updated">Đã cập nhật biểu tượng!</string>
     <string name="agvn_ui_library_icon_save_error">Lỗi khi lưu biểu tượng</string>
-    <string name="agvn_ui_library_device_unsupported">Rất tiếc, thiết bị của bạn có thể không được hỗ trợ</string>
-    <string name="agvn_ui_library_shortcut_add_failed">Không thêm được lối tắt.</string>
-    <string name="agvn_ui_library_shortcut_added_pin">Đã thêm lối tắt!</string>
-    <string name="agvn_ui_library_shortcut_added">Đã thêm lối tắt.</string>
 
     <!-- A game's page -->
     <string name="agvn_ui_library_back">Quay lại</string>

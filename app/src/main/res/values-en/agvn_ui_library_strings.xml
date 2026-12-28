@@ -53,10 +53,6 @@
     <string name="agvn_ui_library_cloned">Duplicated.</string>
     <string name="agvn_ui_library_icon_updated">Icon updated!</string>
     <string name="agvn_ui_library_icon_save_error">Could not save the icon</string>
-    <string name="agvn_ui_library_device_unsupported">Sorry, your device may not be supported</string>
-    <string name="agvn_ui_library_shortcut_add_failed">Could not add the shortcut.</string>
-    <string name="agvn_ui_library_shortcut_added_pin">Shortcut added!</string>
-    <string name="agvn_ui_library_shortcut_added">Shortcut added.</string>
     <string name="agvn_ui_library_back">Back</string>
     <string name="agvn_ui_library_open_environment">Open environment</string>
     <string name="agvn_ui_library_saves">Saves</string>

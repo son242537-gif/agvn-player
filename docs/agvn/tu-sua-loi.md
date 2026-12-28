@@ -2624,6 +2624,15 @@ Báo cáo ngày 27/10/2026 (Xiaomi 2510DPC44G và POCO F8 Pro, Snapdragon 8 Elit
     `agvn-winhandler.exe` chuyển từng tham số cho game, mỗi tham số trong ngoặc kép.
   - `moi-truong.txt` ghi đủ biến môi trường, tham số và lệnh chạy (từ bản 0.1.68).
   - Cần một lần chạy có đặt tham số để chốt.
+- **App khác mở game (`AgvnOutsideStart`, 29/12/2026):**
+  - Màn chạy game phải mở cho app khác gọi (phần mềm dàn game), nhưng trước đó nó chạy bất kỳ file `.desktop` nào được
+    đưa: app lạ ghi một file vào Download là chạy được chương trình của nó bằng quyền đọc mọi file của app.
+  - Giờ app khác chỉ mở được game có trong thư viện, bằng chính file của thư viện. Bản "Xuất" cho phần mềm dàn game được
+    đổi về file đó: tìm theo tên, rồi theo chương trình nó chạy. Mỗi app hỏi người chơi một lần; bấm "Không" thì lần
+    sau hỏi lại.
+  - Không hỏi: chính app, lối tắt ngoài màn hình chính (Android mở nó bằng tên app) và adb (`com.android.shell`).
+    Android 9 và 10 không kiểm tên app gọi, nên ở đó adb cũng chỉ mở được file nằm trong thư mục riêng của app.
+  - Test: `AgvnOutsideStartTest`, `AgvnManifestTest` (danh sách quyền, và những màn app khác mở được).
 - **Chưa sửa:**
   - **Hình lệch khi Chromium ghép hình bằng GPU** (cấu hình C/D: bỏ `--disable-gpu-compositing`). Hình lệch lên trên,
     sang trái khoảng 100×63 điểm ảnh máy, còn chỗ chạm vẫn đúng. Bộ vẽ Vulkan đặt mỗi cửa sổ theo vị trí trong cửa sổ

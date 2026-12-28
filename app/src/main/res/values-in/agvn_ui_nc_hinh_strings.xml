@@ -3,4 +3,9 @@
 <resources>
     <string name="agvn_nc_more_versions">Unduh lainnya</string>
     <string name="agvn_nc_more_versions_failed">Daftar belum bisa dimuat. Periksa koneksi internet, lalu ketuk \"Unduh lainnya\" lagi.</string>
+    <string name="agvn_nc_outside_title">Izinkan aplikasi lain membuka game?</string>
+    <string name="agvn_nc_outside_question">%1$s ingin membuka game \"%2$s\" di pustaka Anda.\n\nJika Anda mengizinkan, lain kali aplikasi itu membuka game tanpa bertanya lagi.</string>
+    <string name="agvn_nc_outside_allow">Izinkan</string>
+    <string name="agvn_nc_outside_unknown">Aplikasi lain</string>
+    <string name="agvn_nc_outside_no_game">Game ini tidak ada di pustaka, jadi aplikasi lain tidak bisa membukanya. Tambahkan game ke pustaka, lalu coba lagi.</string>
 </resources>

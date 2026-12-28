@@ -323,6 +323,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         com.winlator.cmod.agvn.AgvnLaunchSteps.begin(); // AGVN: each step of the start, in su-kien.txt
         com.winlator.cmod.agvn.AgvnStartContainer.fix(this); // AGVN: the container that holds the game's file now
+        if (com.winlator.cmod.agvn.AgvnOutsideStart.stop(this)) { // AGVN: another app opens only a game of the library
+            finish();
+            return;
+        }
         // AGVN: RPG Maker MV/MZ and Tyrano games set to "Chạy nhẹ" open in a WebView instead of Wine
         if (com.winlator.cmod.agvn.AgvnHtmlGame.redirect(this)) {
             finish();

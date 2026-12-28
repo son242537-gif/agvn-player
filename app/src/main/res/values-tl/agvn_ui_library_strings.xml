@@ -53,10 +53,6 @@
     <string name="agvn_ui_library_cloned">Na-duplicate na.</string>
     <string name="agvn_ui_library_icon_updated">Na-update ang icon!</string>
     <string name="agvn_ui_library_icon_save_error">Hindi ma-save ang icon</string>
-    <string name="agvn_ui_library_device_unsupported">Paumanhin, maaaring hindi suportado ang device mo</string>
-    <string name="agvn_ui_library_shortcut_add_failed">Hindi naidagdag ang shortcut.</string>
-    <string name="agvn_ui_library_shortcut_added_pin">Naidagdag ang shortcut!</string>
-    <string name="agvn_ui_library_shortcut_added">Naidagdag ang shortcut.</string>
     <string name="agvn_ui_library_back">Bumalik</string>
     <string name="agvn_ui_library_open_environment">Buksan ang environment</string>
     <string name="agvn_ui_library_saves">Saves</string>
