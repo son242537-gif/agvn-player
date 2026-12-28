@@ -70,6 +70,7 @@ public final class AgvnSessionTrack {
         AgvnMovieEnd.reset();
         AgvnUnrealBox.reset();
         AgvnFrozenRest.reset();
+        AgvnClosing.reset();
         AgvnGamePause.reset(System.nanoTime());
         stoppedAtStartNs = AgvnGamePause.pausedNs(System.nanoTime());
     }

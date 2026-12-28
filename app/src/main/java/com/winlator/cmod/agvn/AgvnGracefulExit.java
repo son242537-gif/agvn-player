@@ -7,6 +7,7 @@ import android.os.SystemClock;
 import android.util.Log;
 
 import com.winlator.cmod.R;
+import com.winlator.cmod.XServerDisplayActivity;
 import com.winlator.cmod.core.ProcessHelper;
 import com.winlator.cmod.xconnector.XOutputStream;
 import com.winlator.cmod.xconnector.XStreamLock;
@@ -51,7 +52,7 @@ public final class AgvnGracefulExit {
      * the game away: one that is slow to close is seen again, under "Tắt ngay". {@code ending}: the app ends the game
      * already, as Wine has gone. UI thread, {@code handler}'s too.
      */
-    public static void close(Activity activity, Runnable uncover, BooleanSupplier ending, XServer xServer,
+    public static void close(XServerDisplayActivity activity, Runnable uncover, BooleanSupplier ending, XServer xServer,
                              Handler handler, String exePath, Runnable done) {
         Window game = null;
         int windows = 0;
@@ -59,7 +60,10 @@ public final class AgvnGracefulExit {
             try (XLock lock = xServer.lock(XServer.Lockable.WINDOW_MANAGER)) {
                 game = AgvnGameWindow.find(xServer.windowManager.rootWindow);
                 windows = AgvnGameWindow.count(xServer.windowManager.rootWindow);
-                if (game != null) game.originClient.sendEvent(new DeleteWindow(game));
+                if (game != null) {
+                    AgvnClosing.begin(activity.agvnShortcut());
+                    game.originClient.sendEvent(new DeleteWindow(game));
+                }
             } catch (RuntimeException e) {
                 Log.w(TAG, "close request not sent", e);
                 game = null;
