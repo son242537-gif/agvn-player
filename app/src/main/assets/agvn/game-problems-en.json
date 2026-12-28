@@ -174,7 +174,7 @@
     },
     "dll-no-access": {
       "title": "The game can't open its own DLL",
-      "cause": "The game reports \"No access to memory location.\" when opening one of its libraries (DLL), like RPG Maker VX Ace's RGSS301.dll, then stops. The problem isn't in the game: usually the game folder is in the phone's shared storage (Download), where Android doesn't allow running code straight from files, and the new Wine (Proton 10) opens that library in a way that needs this. RPG Maker XP/VX/VX Ace games run with \"Lite Run\", no Wine needed; other games can try the old Wine (Proton 9), which copies the library into memory before running it."
+      "cause": "The game reports \"No access to memory location.\" when opening one of its libraries (DLL), like RPG Maker VX Ace's RGSS301.dll, then stops. The problem isn't in the game: usually the 32-bit CPU emulator (FEXCore) on the phone can't run that library's code, though it runs fine on Windows. RPG Maker XP/VX/VX Ace games run with \"Lite Run\", no Wine needed; for other games, or when \"Lite Run\" doesn't work, try WOWBox64, another 32-bit emulator built into the app, then the old Wine (Proton 9)."
     },
     "bad-exe": {
       "title": "The game's exe has the wrong format",

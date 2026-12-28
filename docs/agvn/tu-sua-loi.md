@@ -57,7 +57,7 @@ Thư viện và Big Picture đều hỏi, tùy màn hình nào đang mở: hộp
 | GPU hết bộ nhớ dựng hình (bản 0.1.30) | Driver Mali báo `GROUP_ERROR_TILER_HEAP_OOM` từ 20 lần trong một phiên, khi game đang chạy (xem ví dụ Thanh Âm Mùa Hạ bên dưới) | Hỏi ngay trên thanh trong game: hạ Đồ họa. Từ lần mở sau, game tự tiết kiệm RAM như Siêu nhẹ. Phiên đó không được tính là chạy tốt |
 | File game hỏng | Unity: `is corrupted` | Gửi nhật ký (cần chép lại game) |
 | Không tìm thấy file của game | Hộp "File not found." của Wine: file chạy của game, hoặc file game cần, không còn ở chỗ cũ (thư mục game bị đổi tên, chuyển hay xoá) | Gửi nhật ký (cần chép lại thư mục game, thêm lại game) |
-| Game không mở được thư viện DLL của nó (bản 0.1.42) | Hộp "No access to memory location." của Wine (dòng `MSGBOX_OnInit`, có cả khi tắt nhật ký Wine). Ca đầu, 14/10/2026: game RPG Maker VX Ace ở `Download`, Proton 10 + FEX. `DllMain` của `RGSS301.dll` gặp lỗi truy cập bộ nhớ, ngay sau dòng `noexec filesystem, mapped … without PROT_EXEC`. Xem "DLL ở bộ nhớ chung" bên dưới | Chạy nhẹ (game RPG Maker XP/VX/VX Ace), chạy bằng Wine cũ (Proton 9), gửi nhật ký |
+| Game không mở được thư viện DLL của nó (bản 0.1.42) | Hộp "No access to memory location." của Wine (dòng `MSGBOX_OnInit`, có cả khi tắt nhật ký Wine). Ca đầu, 14/10/2026: game RPG Maker VX Ace ở `Download`, Proton 10 + FEX. `DllMain` của `RGSS301.dll` gặp lỗi truy cập bộ nhớ, ngay sau dòng `noexec filesystem, mapped … without PROT_EXEC`. Xem "DLL ở bộ nhớ chung" bên dưới | Chạy nhẹ (game RPG Maker XP/VX/VX Ace), chạy phần 32-bit bằng WOWBox64, chạy bằng Wine cũ (Proton 9), gửi nhật ký |
 | File chạy của game không đúng định dạng | Hộp "Bad EXE format" của Wine: file được mở không phải chương trình Windows mà Wine chạy được (file hỏng hoặc chép chưa xong, chương trình 16-bit hay DOS, không phải file chạy của game). Trước đây app chỉ báo "Game tắt ngay sau khi mở" | Gửi nhật ký (cần chép lại game, hoặc thêm lại game bằng đúng file chạy) |
 | Game Unity crash rồi đứng hình | Unity tự bắt crash nên Wine không thấy gì: nhật ký Unity (`Player.log`) có `Crash!!!` và "A crash has been intercepted by the crash handler". App đọc nhật ký này cả lúc game đang chạy (xem ví dụ Become A Vtuber bên dưới) | Giả lập CPU ổn định hơn, Wine cũ (Proton 9), đổi DXVK, đổi driver, về cấu hình gốc, gửi nhật ký |
 | Game crash | Wine in báo cáo crash | Chạy nhẹ (game RPG Maker XP/VX/VX Ace đang chạy Windows), đổi DXVK, giả lập CPU ổn định hơn, đổi driver, về cấu hình gốc |
@@ -1242,24 +1242,30 @@ trace:msgbox:MSGBOX_OnInit L"No access to memory location.\r\n"
      Android, không qua Wine. Fix này cũng đứng đầu "Game crash" và "Game tắt ngay, không rõ lỗi" của game RPG Maker
      XP/VX/VX Ace đang chạy Windows (bản 0.1.41 trở về trước, Chạy nhẹ văng ngay ở mọi game loại này, nên có người
      chơi đã chuyển game sang Windows).
-  2. "Chạy bằng Wine cũ (Proton 9)", cho game đang chạy Proton 10.
-  3. Gửi nhật ký.
+  2. "Chạy phần 32-bit của game bằng WOWBox64 thay FEXCore" (`emulator-wowbox64`, thêm sau bản 0.1.148), cho game đang
+     chạy FEXCore với Wine arm64ec.
+  3. "Chạy bằng Wine cũ (Proton 9)", cho game đang chạy Proton 10.
+  4. Gửi nhật ký.
   Như mọi cách sửa, cách nào đã thử mà không hết lỗi thì không đề nghị lại.
 - **Proton 9 cũng không nạp được (báo cáo ngày 21/10/2026, POCO F8 Pro):** SELinux cấm chạy mã từ file ở
   `/storage/emulated` (`avc: denied { execute } … RGSS301.dll … fuse`). Wine báo `disabling no-exec because of
   L"RGSS301.dll"`, rồi `DllMain` của `RGSS301.dll` gặp lỗi bên trong `libwow64fex.dll` (giả lập 32-bit FEXCore) và
   `Initialization of L"RGSS301.dll" failed`. Vì vậy với game RPG Maker XP/VX/VX Ace, Chạy nhẹ là đường chính.
+- **Lỗi nằm ở FEX, không chỉ ở bộ nhớ chung:** FEX-Emu/FEX #5652 (mở ngày 04/07/2026, tới 29/12/2026 còn mở) là đúng
+  hộp này ở game VX Ace, cả trên máy không phải điện thoại. Người làm FEX giải thích: thư viện trộn dữ liệu với mã làm
+  hỏng phần dò mã tự sửa của FEX; `FEX_MAXINST=1` tránh được nhưng rất chậm. Người báo đổi sang Box64 thì game chạy.
+  Vì vậy app đề nghị WOWBox64 trước Wine cũ. Chưa thử trên máy của mình, nên Chạy nhẹ vẫn đứng đầu.
 - **Chưa làm:** sửa trong Wine của Proton 10 (cho ánh xạ đó chép file vào bộ nhớ như Proton 9) cần dựng lại gói Proton.
   Chép `Game.exe` và `System/*.dll` vào bộ nhớ riêng của app rồi chạy từ đó (đề xuất của báo cáo 21/10/2026) cần giữ
-  thư mục làm việc và chỗ lưu save ở thư mục game; chưa làm vì chưa thử được trên máy. Thử WOWBox64 thay FEXCore (cài
-  đặt game → "Giả lập 32-bit") cho trường hợp `DllMain` lỗi trong FEX.
+  thư mục làm việc và chỗ lưu save ở thư mục game; chưa làm vì chưa thử được trên máy.
 - **Test:** `AgvnDoctorTest.aDllThatCannotRunFromSharedStorage`.
 - **Thử máy:**
   1. Game VX Ace của báo cáo, đang chạy bằng Windows (Proton 10): hộp "No access to memory location." hiện, tắt game,
      về thư viện. "Tự sửa lỗi" hỏi "Game không mở được thư viện DLL của nó", nút đầu là "Chạy nhẹ: chạy game RPG
      Maker…". Bấm: game mở bằng Chạy nhẹ, vào màn tiêu đề.
-  2. Để biết Proton 9 có chạy được game không: trong Chạy nhẹ, menu ☰ → "Chạy bằng Windows". Hộp hiện lại, tắt game;
-     ở "Tự sửa lỗi" bấm "Chạy bằng Wine cũ (Proton 9)". Ghi lại kết quả, gửi nhật ký Wine.
+  2. Để biết WOWBox64 có chạy được game không: trong Chạy nhẹ, menu ☰ → "Chạy bằng Windows". Hộp hiện lại, tắt game;
+     ở "Tự sửa lỗi" bấm "Chạy phần 32-bit của game bằng WOWBox64 thay FEXCore". Vào được màn tiêu đề là được. Còn hộp đó
+     thì bấm tiếp "Chạy bằng Wine cũ (Proton 9)". Ghi lại kết quả, gửi nhật ký Wine.
   3. Hồi quy: game Windows 32-bit đã chạy được (KiriKiri, Unity x86, game DirectX) vẫn chạy, không có hộp hỏi.
 
 ## Thư mục có dấu cách hoặc dấu chấm ở cuối tên ("Game ")
