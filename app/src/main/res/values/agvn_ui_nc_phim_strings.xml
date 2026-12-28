@@ -7,4 +7,25 @@
     <string name="agvn_nc_fast_locked">Đang tua x%1$d\nChạm để tắt</string>
     <string name="agvn_nc_fast_speed">Tốc độ tua</string>
     <string name="agvn_nc_fast_hint">Giữ phím \"%1$s\" để tua. Chạm hai lần để tua liên tục, chạm lại để tắt.</string>
+    <string name="agvn_nc_card_title">Bấm gì ở game này</string>
+    <string name="agvn_nc_card_touch">Chạm vào game: chuột trái</string>
+    <string name="agvn_nc_card_two">Chạm hai ngón cùng lúc: chuột phải</string>
+    <string name="agvn_nc_card_walk">Nửa trái màn hình: kéo để đi</string>
+    <string name="agvn_nc_card_turn">Nửa phải: kéo để xoay góc nhìn</string>
+    <string name="agvn_nc_card_turn_all">Kéo trên màn hình: xoay góc nhìn</string>
+    <string name="agvn_nc_card_tap">Chạm nhanh: chuột trái (bắn, đánh, chọn)</string>
+    <string name="agvn_nc_card_note">Mỗi game có thể khác một chút. Xem lại trong menu của app (☰).</string>
+    <string name="agvn_nc_card_3d">Game 3D: dùng bộ phím \"%1$s\"</string>
+    <string name="agvn_nc_cheat_open">Mở cheat (%1$s)</string>
+    <string name="agvn_nc_use_move">đi, chọn mục</string>
+    <string name="agvn_nc_use_walk">đi</string>
+    <string name="agvn_nc_use_back">mở menu, quay lại</string>
+    <string name="agvn_nc_use_ok">chọn, nói chuyện</string>
+    <string name="agvn_nc_use_next">sang câu</string>
+    <string name="agvn_nc_use_run">giữ để chạy</string>
+    <string name="agvn_nc_use_skip">giữ để tua</string>
+    <string name="agvn_nc_use_crouch">ngồi</string>
+    <string name="agvn_nc_use_jump">nhảy</string>
+    <string name="agvn_nc_use_take">nhặt, mở cửa, nói chuyện</string>
+    <string name="agvn_nc_use_cheat">mở bảng cheat</string>
 </resources>

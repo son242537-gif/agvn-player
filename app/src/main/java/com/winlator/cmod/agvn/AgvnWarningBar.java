@@ -42,8 +42,9 @@ final class AgvnWarningBar {
 
     private AgvnWarningBar() {}
 
-    static void show(Activity activity, String title, String detail, Choice... choices) {
-        if (activity.isFinishing() || activity.isDestroyed()) return;
+    /** Shows the bar and returns it; null when the screen is closing. */
+    static View show(Activity activity, String title, String detail, Choice... choices) {
+        if (activity.isFinishing() || activity.isDestroyed()) return null;
         hide(activity);
         int pad = dp(activity, 12);
         LinearLayout box = new LinearLayout(activity);
@@ -76,6 +77,11 @@ final class AgvnWarningBar {
                 ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
         lp.topMargin = dp(activity, 16);
         activity.addContentView(box, lp);
+        return box;
+    }
+
+    static boolean isUp(Activity activity) {
+        return activity.getWindow().getDecorView().findViewWithTag(TAG) != null;
     }
 
     static void hide(Activity activity) {

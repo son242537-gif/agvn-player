@@ -5634,6 +5634,13 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   5. "Camera 3D" → tắt "Trái đi, phải xoay": nửa trái xoay camera như trước 0.1.132. Chỉnh cỡ cần thấy vòng đổi cỡ.
   6. Game không phải 3D: cách chạm không đổi.
   `su-kien.txt` có dòng "Trái đi, phải xoay: ngón ở nửa trái thành cần đi (…)" ở lần đầu cần mọc.
+- **Người chơi biết bằng cách nào (sau bản 0.1.148):** bảng "Bấm gì ở game này" (`AgvnKeyCard`) nói chạm vào đâu thì đi,
+  xoay, bắn và từng phím ảo làm gì, đọc từ bộ phím đang dùng (phím có chữ riêng, như "Nhảy", thì kèm phím PC nó gửi).
+  - Tự hiện một lần ở lần chơi đầu của game thêm từ bản này (extra `agvnKeyCard`), và thêm một lần khi game bắt đầu giữ
+    chuột; game đã có trong thư viện thì chỉ xem trong menu: game Windows ở "Điều khiển", "Chạy nhẹ" ở menu bên trái.
+  - Game Unity, Unreal hoặc đang giữ chuột mà bộ phím không có W A S D: bảng có nút dùng bộ "Hành động 3D"; bộ cũ vẫn ở 🗂.
+  - Game có cheat của nhóm: nút và dòng menu "Mở cheat (F1)". Phím lấy từ dòng nói về CHEAT trong
+    `HUONG DAN CHEAT - AGVN.txt` cạnh game (`AgvnCheatKey`); không có tệp đó mà có tệp cheat thì là F1.
 
 ## Vuốt tắt app thì nhật ký mất phần của Wine (bản 0.1.134)
 

@@ -7,4 +7,25 @@
     <string name="agvn_nc_fast_locked">กำลังเร่ง x%1$d\nแตะเพื่อปิด</string>
     <string name="agvn_nc_fast_speed">ความเร็วในการเร่ง</string>
     <string name="agvn_nc_fast_hint">กดปุ่ม \"%1$s\" ค้างไว้เพื่อเร่งเกม แตะสองครั้งเพื่อเร่งต่อเนื่อง แตะอีกครั้งเพื่อปิด</string>
+    <string name="agvn_nc_card_title">เกมนี้กดอะไรบ้าง</string>
+    <string name="agvn_nc_card_touch">แตะที่เกม: เมาส์ซ้าย</string>
+    <string name="agvn_nc_card_two">แตะสองนิ้วพร้อมกัน: เมาส์ขวา</string>
+    <string name="agvn_nc_card_walk">ครึ่งซ้ายของจอ: ลากเพื่อเดิน</string>
+    <string name="agvn_nc_card_turn">ครึ่งขวา: ลากเพื่อหันมุมมอง</string>
+    <string name="agvn_nc_card_turn_all">ลากบนจอ: หันมุมมอง</string>
+    <string name="agvn_nc_card_tap">แตะเร็ว ๆ: เมาส์ซ้าย (ยิง ตี เลือก)</string>
+    <string name="agvn_nc_card_note">แต่ละเกมอาจต่างกันเล็กน้อย ดูอีกครั้งได้ในเมนูของแอป (☰)</string>
+    <string name="agvn_nc_card_3d">เกม 3D: ใช้ชุดปุ่ม \"%1$s\"</string>
+    <string name="agvn_nc_cheat_open">เปิดเมนูโกง (%1$s)</string>
+    <string name="agvn_nc_use_move">เดิน เลือกรายการ</string>
+    <string name="agvn_nc_use_walk">เดิน</string>
+    <string name="agvn_nc_use_back">เปิดเมนู ย้อนกลับ</string>
+    <string name="agvn_nc_use_ok">เลือก พูดคุย</string>
+    <string name="agvn_nc_use_next">ประโยคถัดไป</string>
+    <string name="agvn_nc_use_run">กดค้างเพื่อวิ่ง</string>
+    <string name="agvn_nc_use_skip">กดค้างเพื่อเร่ง</string>
+    <string name="agvn_nc_use_crouch">ย่อตัว</string>
+    <string name="agvn_nc_use_jump">กระโดด</string>
+    <string name="agvn_nc_use_take">หยิบของ เปิดประตู พูดคุย</string>
+    <string name="agvn_nc_use_cheat">เปิดเมนูโกง</string>
 </resources>

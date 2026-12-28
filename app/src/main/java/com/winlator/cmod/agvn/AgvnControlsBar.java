@@ -77,6 +77,7 @@ public final class AgvnControlsBar {
     /** Called once after the game screen and its sidebar are set up; applies the game's saved hidden state. */
     public static void attach(XServerDisplayActivity activity) {
         AgvnControlsBar controlsBar = new AgvnControlsBar(activity);
+        AgvnWinKeyCard.attach(activity, controlsBar.sets);
         controlsBar.applySavedState();
         // The sidebar's profile spinner re-applies (re-shows) its profile once, from a message posted before this one;
         // the later check covers a slower first layout. Both are no-ops once the player shows or edits the controls.

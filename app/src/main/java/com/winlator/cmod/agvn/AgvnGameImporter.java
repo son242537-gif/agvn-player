@@ -174,6 +174,7 @@ public final class AgvnGameImporter {
         AgvnProfileControls.apply(ctx, shortcut, c.gameDir, c.profile); // the game's own .icp, when it names one
         shortcut.putExtra(EXTRA_TIER, tier.name());
         AgvnReimport.keep(shortcut, old, gave); // the player's settings, over the profile's and the tier's
+        if (old.isEmpty()) shortcut.putExtra(AgvnKeyCard.EXTRA, AgvnKeyCard.NEW); // its first play says what to press
         shortcut.saveData();
         shortcut.genUUID();
         PreLaunchCheck.applyUeConfig(ctx, shortcut);
@@ -203,11 +204,11 @@ public final class AgvnGameImporter {
     }
 
     /**
-     * Extras a re-import must not lose: the launcher-shortcut id, favourite flag, last run, a picked cover, and the
-     * player's no to the RTP offer (an offer turned down twice is not made again).
+     * Extras a re-import must not lose: the launcher-shortcut id, favourite flag, last run, a picked cover, the
+     * player's no to the RTP offer (an offer turned down twice is not made again), and that the game was not played yet.
      */
     static final String[] KEPT_EXTRAS = {"uuid", "favorite", "lastRunAt", "customCoverArtPath",
-            AgvnHtmlGame.EXTRA_RUNNER, AgvnEasyRpgRtp.EXTRA_DECLINED};
+            AgvnHtmlGame.EXTRA_RUNNER, AgvnEasyRpgRtp.EXTRA_DECLINED, AgvnKeyCard.EXTRA};
 
     private static Map<String, String> keptExtras(Container container, File desktopFile) {
         Map<String, String> kept = new java.util.HashMap<>();

@@ -7,4 +7,25 @@
     <string name="agvn_nc_fast_locked">快进中 x%1$d\n轻点关闭</string>
     <string name="agvn_nc_fast_speed">快进速度</string>
     <string name="agvn_nc_fast_hint">按住“%1$s”键可快进。轻点两下可持续快进，再点一下关闭。</string>
+    <string name="agvn_nc_card_title">这个游戏按什么</string>
+    <string name="agvn_nc_card_touch">点按游戏画面：鼠标左键</string>
+    <string name="agvn_nc_card_two">两指同时点按：鼠标右键</string>
+    <string name="agvn_nc_card_walk">屏幕左半边：拖动行走</string>
+    <string name="agvn_nc_card_turn">右半边：拖动转视角</string>
+    <string name="agvn_nc_card_turn_all">在屏幕上拖动：转视角</string>
+    <string name="agvn_nc_card_tap">快速点按：鼠标左键（射击、攻击、选择）</string>
+    <string name="agvn_nc_card_note">每个游戏可能略有不同。可在应用菜单（☰）里再看。</string>
+    <string name="agvn_nc_card_3d">3D 游戏：使用“%1$s”按键</string>
+    <string name="agvn_nc_cheat_open">打开作弊（%1$s）</string>
+    <string name="agvn_nc_use_move">移动、选择</string>
+    <string name="agvn_nc_use_walk">行走</string>
+    <string name="agvn_nc_use_back">打开菜单、返回</string>
+    <string name="agvn_nc_use_ok">确认、对话</string>
+    <string name="agvn_nc_use_next">下一句</string>
+    <string name="agvn_nc_use_run">按住奔跑</string>
+    <string name="agvn_nc_use_skip">按住快进</string>
+    <string name="agvn_nc_use_crouch">蹲下</string>
+    <string name="agvn_nc_use_jump">跳跃</string>
+    <string name="agvn_nc_use_take">拾取、开门、对话</string>
+    <string name="agvn_nc_use_cheat">打开作弊菜单</string>
 </resources>

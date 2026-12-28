@@ -7,4 +7,25 @@
     <string name="agvn_nc_fast_locked">Fast forward x%1$d\nI-tap para ihinto</string>
     <string name="agvn_nc_fast_speed">Bilis ng fast forward</string>
     <string name="agvn_nc_fast_hint">Pindutin nang matagal ang \"%1$s\" para mag-fast forward. I-tap nang dalawang beses para tuloy-tuloy, i-tap ulit para ihinto.</string>
+    <string name="agvn_nc_card_title">Ano ang pipindutin sa game na ito</string>
+    <string name="agvn_nc_card_touch">I-tap ang game: kaliwang pindutan ng mouse</string>
+    <string name="agvn_nc_card_two">I-tap nang sabay ng dalawang daliri: kanang pindutan ng mouse</string>
+    <string name="agvn_nc_card_walk">Kaliwang kalahati ng screen: i-drag para maglakad</string>
+    <string name="agvn_nc_card_turn">Kanang kalahati: i-drag para lumingon</string>
+    <string name="agvn_nc_card_turn_all">I-drag sa screen: lumingon</string>
+    <string name="agvn_nc_card_tap">Mabilis na tap: kaliwang pindutan ng mouse (bumaril, umatake, pumili)</string>
+    <string name="agvn_nc_card_note">Maaaring may kaunting pagkakaiba ang bawat game. Makikita ulit ito sa menu ng app (☰).</string>
+    <string name="agvn_nc_card_3d">3D game: gamitin ang mga key na \"%1$s\"</string>
+    <string name="agvn_nc_cheat_open">Buksan ang cheat (%1$s)</string>
+    <string name="agvn_nc_use_move">gumalaw, pumili</string>
+    <string name="agvn_nc_use_walk">maglakad</string>
+    <string name="agvn_nc_use_back">buksan ang menu, bumalik</string>
+    <string name="agvn_nc_use_ok">pumili, makipag-usap</string>
+    <string name="agvn_nc_use_next">susunod na linya</string>
+    <string name="agvn_nc_use_run">pindutin nang matagal para tumakbo</string>
+    <string name="agvn_nc_use_skip">pindutin nang matagal para mag-fast forward</string>
+    <string name="agvn_nc_use_crouch">yumuko</string>
+    <string name="agvn_nc_use_jump">tumalon</string>
+    <string name="agvn_nc_use_take">pumulot, magbukas ng pinto, makipag-usap</string>
+    <string name="agvn_nc_use_cheat">buksan ang cheat menu</string>
 </resources>
