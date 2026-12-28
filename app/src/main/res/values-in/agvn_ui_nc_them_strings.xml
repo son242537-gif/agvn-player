@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): adding a game and the file manager: pasting and deleting, archives with more in them, locked archives. -->
+<resources>
+    <string name="agvn_nc_fm_merge_message">Di sini sudah ada folder \"%1$s\". Jika digabung, file yang namanya sama diganti dengan yang baru dan file lainnya tetap ada.</string>
+    <string name="agvn_nc_fm_merge">Gabungkan</string>
+    <string name="agvn_nc_fm_paste_inside">Folder \"%1$s\" tidak bisa ditempel di dalam dirinya sendiri. Buka folder lain, lalu tempel.</string>
+    <string name="agvn_nc_fm_paste_here_already">\"%1$s\" sudah ada di sini. Buka folder lain, lalu tempel.</string>
+    <string name="agvn_nc_fm_link">\"%1$s\" hanya pintasan ke tempat lain, jadi tidak bisa disalin atau dipindahkan.</string>
+    <string name="agvn_nc_fm_deleting">Menghapus...</string>
+    <string name="agvn_nc_fm_drive_z_view">Sistem milik aplikasi, hanya untuk dilihat</string>
+    <string name="agvn_nc_fm_drive_z_refused">Ini bagian sistem aplikasi; tanpa ini game tidak bisa berjalan. Di sini hanya bisa melihat dan menyalin keluar, tidak bisa menghapus atau mengubah.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): adding a game and the file manager: pasting and deleting, archives with more in them, locked archives. -->
+<resources>
+    <string name="agvn_nc_fm_merge_message">May folder na \"%1$s\" na rito. Kapag pinagsama, papalitan ng bago ang mga file na magkapareho ang pangalan at mananatili ang iba.</string>
+    <string name="agvn_nc_fm_merge">Pagsamahin</string>
+    <string name="agvn_nc_fm_paste_inside">Hindi mai-paste ang folder na \"%1$s\" sa loob ng sarili nito. Magbukas ng ibang folder, saka i-paste.</string>
+    <string name="agvn_nc_fm_paste_here_already">Nandito na ang \"%1$s\". Magbukas ng ibang folder, saka i-paste.</string>
+    <string name="agvn_nc_fm_link">Shortcut lang papunta sa ibang lugar ang \"%1$s\", kaya hindi ito makokopya o maililipat.</string>
+    <string name="agvn_nc_fm_deleting">Binubura...</string>
+    <string name="agvn_nc_fm_drive_z_view">System ng app, para tingnan lang</string>
+    <string name="agvn_nc_fm_drive_z_refused">Bahagi ito ng system ng app; hindi tatakbo ang mga game kung wala ito. Dito, pagtingin at pagkopya palabas lang ang puwede, hindi pagbura o pagbabago.</string>
+</resources>
