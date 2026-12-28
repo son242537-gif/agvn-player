@@ -35,6 +35,7 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.MoreVert
@@ -169,6 +170,7 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
     val configuration = LocalConfiguration.current
     val landscape = configuration.screenWidthDp > configuration.screenHeightDp
     val activity = context as? MainActivity
+    val passwords = com.winlator.cmod.agvn.rememberAgvnPasswords()
 
     DisposableEffect(activity, landscape) {
         if (landscape) {
@@ -220,6 +222,11 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
             item("agvn-import") {
                 NavigationRow(Icons.Outlined.Add, stringResource(R.string.agvn_import_title), stringResource(R.string.agvn_import_summary)) {
                     activity?.let { com.winlator.cmod.agvn.AgvnImportDialog.show(it) }
+                }
+            }
+            if (passwords.value) item("agvn-passwords") {
+                NavigationRow(Icons.Outlined.Key, stringResource(R.string.agvn_nc_passwords_title), stringResource(R.string.agvn_nc_passwords_summary)) {
+                    com.winlator.cmod.agvn.askToForgetAgvnPasswords(context, passwords)
                 }
             }
             item("agvn-export-logs") {

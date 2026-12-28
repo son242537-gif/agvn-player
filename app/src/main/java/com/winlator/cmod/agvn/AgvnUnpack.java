@@ -176,7 +176,7 @@ public final class AgvnUnpack {
                 if (!parent.isDirectory() && !parent.mkdirs()) throw new AgvnUnpackException(Reason.CANNOT_WRITE, path);
                 listener.onProgress(done, total, path);
                 done = AgvnUnpackFiles.copy(reader, i, item, out, buffer, listener, done, total, path, verified, gamesRoot);
-                verified |= item.encrypted;
+                verified |= item.encrypted && item.size > 0; // an empty file fits any password that passes a ZIP's one byte
                 files++;
             }
             listener.onProgress(total, total, "");

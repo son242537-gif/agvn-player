@@ -63,7 +63,8 @@ public final class AgvnControlsBar implements AgvnPadPlay.Keys {
         bar.addView(barButton("⛶", 16, R.string.agvn_bar_fit, v -> fit.toggle()));
         bar.addView(barButton(activity.getString(R.string.agvn_bar_repair_label), 14, R.string.agvn_bar_repair,
                 v -> AgvnRepairDialog.pick(activity, activity.agvnShortcut(), activity::agvnExit)));
-        bar.addView(barButton(activity.getString(R.string.agvn_bar_exit_label), 14, R.string.agvn_bar_exit, v -> askExit()));
+        bar.addView(barButton(activity.getString(R.string.agvn_bar_exit_label), 14, R.string.agvn_bar_exit,
+                v -> AgvnGracefulExit.ask(activity, activity::agvnExit)));
         bar.addView(barButton("☰", 18, R.string.agvn_nc_bar_menu, v -> openMenu()));
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
@@ -174,13 +175,6 @@ public final class AgvnControlsBar implements AgvnPadPlay.Keys {
         pad.over();
         AgvnControlsFork.setHidden(activity.agvnShortcut(), false);
         autoHide.suspend(); // the editor has its own toolbar
-    }
-
-    /** [✕ Thoát]: asked on a bar over the running game, so a stray tap costs nothing. */
-    private void askExit() {
-        AgvnWarningBar.show(activity, activity.getString(R.string.agvn_exit_title), activity.getString(R.string.agvn_exit_detail),
-                new AgvnWarningBar.Choice(R.string.agvn_exit_cancel, null),
-                new AgvnWarningBar.Choice(R.string.agvn_exit_ok, activity::agvnExit));
     }
 
     /** [☰]: only the phone's Back button and a tap with four fingers opened the menu. */

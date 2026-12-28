@@ -10,7 +10,6 @@ import java.io.FilenameFilter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -102,12 +101,8 @@ public abstract class ProcessHelper {
             }
             java.lang.Process process = pb.start();
 
-            // Accessing hidden field
-            Log.d("ProcessHelper", "Accessing hidden field to get PID");
-            Field pidField = process.getClass().getDeclaredField("pid");
-            pidField.setAccessible(true);
-            pid = pidField.getInt(process);
-            pidField.setAccessible(false);
+            // AGVN: -1 where Android gives none (18 blocks the hidden field); it runs, so what follows is not skipped
+            pid = com.winlator.cmod.agvn.AgvnProcessPid.of(process);
             Log.d("ProcessHelper", "Process started with pid: " + pid);
 
             if (!debugCallbacks.isEmpty()) {
@@ -120,6 +115,7 @@ public abstract class ProcessHelper {
         }
         catch (Exception e) {
             Log.e("ProcessHelper", "Error executing command: " + command, e);
+            com.winlator.cmod.agvn.AgvnSessionLog.event("Không chạy được lệnh: " + e); // AGVN: was in logcat only
         }
         return pid;
     }

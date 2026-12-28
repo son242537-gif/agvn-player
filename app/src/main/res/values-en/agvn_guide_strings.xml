@@ -88,7 +88,7 @@
     <string name="agvn_setup_access_denied">Not allowed yet. On the screen that just opened, turn on \"Allow access to manage all files\". You can also tap \"Later\": the app will ask again when you add a game.</string>
     <string name="agvn_setup_access_denied_legacy">Not allowed yet. Tap \"Allow\" again and pick Allow in the dialog. If no dialog shows, go to phone Settings → Apps → AGVN Player → Permissions → Storage → Allow. You can also tap \"Later\".</string>
     <string name="agvn_setup_done">Done</string>
-    <string name="agvn_setup_failed">Setup didn\'t finish. Check that the phone has at least 2 GB free, then tap \"Try again\".</string>
+    <string name="agvn_setup_failed">The game environment could not be created. Tap \"Try again\". If it still fails, tap \"Send logs\".</string>
     <string name="agvn_setup_retry">Try again</string>
     <string name="agvn_setup_start">Start</string>
     <string name="agvn_setup_guide_header">While you wait, a quick look at how to use it</string>

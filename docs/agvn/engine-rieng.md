@@ -133,7 +133,7 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Nhật ký:** `log.txt`, `traceback.txt` ở `AGVN-Player/renpy/<tên thư mục game>/`; logcat thẻ `python`.
   - **Nút Quay lại:** cùng menu với MV/MZ:
     - "Mở menu trong game": phím Esc.
-    - "Thoát game": game tự hỏi và lưu dữ liệu như khi đóng cửa sổ trên PC.
+    - "Thoát game": game tự hỏi (app không hỏi thêm) và lưu dữ liệu như khi đóng cửa sổ trên PC.
     - "Chạy bằng Windows": lối tắt nhớ lựa chọn này.
   - **Game không mở được:** app báo lỗi, chỉ chỗ nhật ký và gợi ý "Chạy bằng Windows".
   - **Liên kết web trong game** (Patreon, Discord...): không mở, theo luật 3.

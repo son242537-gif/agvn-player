@@ -18,6 +18,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /** What 7-Zip 25.01 printed (src/test/resources/agvn/7zz), read as the app reads it. Runs on every machine. */
@@ -109,6 +110,20 @@ public class AgvnUnpack7zzParseTest {
         AgvnUnpackException damaged = AgvnUnpack7zzErrors.classify(later, 2, true, entries, false);
         assertEquals(Reason.DAMAGED, damaged.reason);
         assertEquals("Game/data.bin", damaged.detail);
+    }
+
+    @Test
+    public void damageInTheFirstLockedFile() throws IOException {
+        // RAR5 checks the password before it reads a file, so what fails after that is damage
+        List<Entry> rar = list("list-rar5-locked.out");
+        String failed = "ERROR: CRC Failed in encrypted file. Wrong password? : " + rar.get(0).path + "\n";
+        assertEquals(Reason.DAMAGED, AgvnUnpack7zzErrors.classify(failed, 2, true, rar, false).reason);
+        for (String[] method : new String[][]{{"v6:m3:32M AES:15:3", "yes"}, {"AES-256 Deflate64", "yes"}, {"v6:m3:32M AES:15:2", "no"},
+                {"ZipCrypto Deflate64", "no"}, {"LZMA2:26 7zAES:19", "no"}, {"m3:22", "no"}}) {
+            List<Entry> one = AgvnUnpack7zzList.parse(Arrays.asList("Path = a", "Size = 9", "Encrypted = +", "Method = " + method[0]));
+            assertEquals(method[0], method[1].equals("yes") ? Reason.DAMAGED : Reason.WRONG_PASSWORD, AgvnUnpack7zzErrors.classify(
+                    "ERROR: Data Error in encrypted file. Wrong password? : a\n", 2, true, one, false).reason);
+        }
     }
 
     @Test

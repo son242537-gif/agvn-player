@@ -6,7 +6,10 @@ import android.util.Log;
 
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.Shortcut;
+import com.winlator.cmod.xenvironment.ImageFs;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 
@@ -36,6 +39,8 @@ public final class AgvnOpenGlCheck {
     /** freedreno's OpenGL (the "freedreno" driver's kgsl) could not open the GPU. */
     static final String KGSL_FAILED = "failed to load driver: kgsl";
     private static final String FREEDRENO = "freedreno-gl";
+    /** Set once {@link #forgetMixedUp} looked: the mark of the installed driver is beside its files from here on. */
+    private static final String MARK_SHARED = "markBesideFiles";
     /**
      * The bundled freedreno OpenGL (assets/graphics_driver/opengl_freedreno.tzst). Bump when that file changes, and
      * look through {@link #NOT_KNOWN} again. 1 = Mesa 26.3.0-devel (git-3ba8711559).
@@ -96,10 +101,27 @@ public final class AgvnOpenGlCheck {
     /** freedreno's OpenGL did not open this phone's GPU: from now on Zink. True when it was not known before. */
     static boolean freedrenoFailed(Context ctx) {
         if (freedrenoUnusable(ctx)) return false;
+        // with another driver's files there, or none, "kgsl" fails whatever the GPU is (AgvnGlDriver)
+        if (!"freedreno".equals(AgvnGlDriver.installed(ImageFs.find(ctx).getRootDir()))) return false;
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                 .putBoolean(freedrenoKey(FREEDRENO_BUILD), true).apply();
         Log.i(TAG, "freedreno's OpenGL does not open this GPU: OpenGL goes through Zink from now on");
         return true;
+    }
+
+    /**
+     * Once on a phone, before a game's OpenGL driver is chosen: a failure an older app kept is forgotten where freedreno
+     * may have started on Zink's files ({@link AgvnGlDriver#mayHaveMixed}), so it is tried again there.
+     */
+    public static void forgetMixedUp(Context ctx, List<Container> containers) {
+        android.content.SharedPreferences prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        if (prefs.getBoolean(MARK_SHARED, false)) return;
+        android.content.SharedPreferences.Editor edit = prefs.edit().putBoolean(MARK_SHARED, true);
+        List<String> marks = new ArrayList<>();
+        for (Container c : containers) marks.add(c.getExtra(AgvnGlDriver.OLD_MARK));
+        if (AgvnGlDriver.mayHaveMixed(marks))
+            for (String key : prefs.getAll().keySet()) if (key.startsWith(FREEDRENO)) edit.remove(key);
+        edit.apply();
     }
 
     /** True when the bundled freedreno's OpenGL did not open this phone's GPU: OpenGL goes through Zink. */

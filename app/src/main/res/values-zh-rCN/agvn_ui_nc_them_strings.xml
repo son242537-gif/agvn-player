@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): adding a game and the file manager: pasting and deleting, archives with more in them, locked archives. -->
+<resources>
+    <string name="agvn_nc_fm_merge_message">这里已有文件夹“%1$s”。合并后，同名文件会换成新文件，其他文件保持不变。</string>
+    <string name="agvn_nc_fm_merge">合并</string>
+    <string name="agvn_nc_fm_paste_inside">不能把文件夹“%1$s”粘贴到它自己里面。请打开其他文件夹再粘贴。</string>
+    <string name="agvn_nc_fm_paste_here_already">“%1$s”已经在这里了。请打开其他文件夹再粘贴。</string>
+    <string name="agvn_nc_fm_link">“%1$s”只是指向别处的快捷方式，无法复制或移动。</string>
+    <string name="agvn_nc_fm_deleting">正在删除...</string>
+    <string name="agvn_nc_fm_drive_z_view">应用自身的系统，仅供查看</string>
+    <string name="agvn_nc_fm_drive_z_refused">这是应用自身的系统，没有它游戏无法运行。这里只能查看和复制出去，不能删除或修改。</string>
+    <string name="agvn_nc_inner_pick">里面有多个压缩包，哪个是游戏？</string>
+    <string name="agvn_nc_unpack_maybe_damaged">如果确定密码没有输错，可能是压缩包下载不完整而损坏了。</string>
+    <string name="agvn_nc_unpack_trying_copied">正在尝试你刚复制的密码…</string>
+    <string name="agvn_nc_unpack_trying_saved">正在尝试已记住的密码…</string>
+    <string name="agvn_nc_passwords_title">已记住的压缩包密码</string>
+    <string name="agvn_nc_passwords_summary">遇到有密码的压缩包时，应用会自动尝试。只保存在本机。点击可删除。</string>
+    <string name="agvn_nc_passwords_forget">删除已记住的密码？</string>
+    <string name="agvn_nc_passwords_forget_message">下次遇到有密码的压缩包时，需要重新输入。</string>
+    <string name="agvn_nc_fix_update_entry">用应用选好的配置更新这个游戏</string>
+    <string name="agvn_nc_profile_wrong">游戏自带的配置文件有写错的地方（%1$s）。应用会跳过它，其余部分照常使用。</string>
+    <string name="agvn_nc_profile_new_title">游戏有新的配置</string>
+    <string name="agvn_nc_profile_new">要更新 %1$s 的配置吗？你自己改过的设置保持不变。</string>
+    <string name="agvn_nc_profile_keep">保持原样</string>
+    <string name="agvn_nc_profile_done">已更新 %1$s 的配置。如果游戏运行得更差，可以在这里恢复，也可以以后在“%2$s”里恢复。</string>
+    <string name="agvn_nc_profile_undo">恢复原样</string>
+    <string name="agvn_nc_profile_undone">%1$s 的配置已恢复到更新之前。</string>
+    <string name="agvn_nc_fix_undo_profile">改回更新之前的配置</string>
+    <string name="agvn_nc_setup_no_space">可用空间不足：安装需要 %1$s 可用空间，但手机只剩 %2$s。请删除不用的照片、视频或应用，然后点“重试”。</string>
+    <string name="agvn_nc_setup_damaged">应用的安装包已损坏或不完整。请重新下载 AGVN Player 并覆盖安装，不要卸载。如果仍然失败，请点“发送日志”。</string>
+    <string name="agvn_nc_setup_other">安装没有完成，因为手机中途报错。请重启手机，然后点“重试”。如果仍然失败，请点“发送日志”。</string>
+    <string name="agvn_nc_setup_resumed">上次应用在安装完成前被关闭，现在正在继续安装。请保持此页面打开，直到完成。</string>
+    <string name="agvn_nc_setup_failed_title">游戏运行组件还没安装完</string>
+    <string name="agvn_nc_setup_half">安装完成之前无法打开 Windows 游戏。如果选择“以后再说”，下次打开应用时会继续安装。</string>
+</resources>

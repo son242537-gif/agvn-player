@@ -531,7 +531,7 @@
     <string name="agvn_unpack_start">Ekstrak</string>
     <string name="agvn_unpack_password_title">Kata sandi %1$s</string>
     <string name="agvn_unpack_password_message">File arsip ini memakai kata sandi. Masukkan kata sandi yang tertulis di halaman unduhan game.</string>
-    <string name="agvn_unpack_password_wrong">Kata sandi salah. Periksa huruf besar, huruf kecil, dan angka, lalu masukkan lagi. File arsip tidak rusak.</string>
+    <string name="agvn_unpack_password_wrong">Kata sandi salah. Periksa huruf besar, huruf kecil, dan angka, lalu masukkan lagi.</string>
     <string name="agvn_unpack_password_hint">Kata sandi</string>
     <string name="agvn_unpack_password_show">Tampilkan kata sandi</string>
     <string name="agvn_unpack_password_paste">Tempel</string>
@@ -571,7 +571,7 @@
     <string name="agvn_unpacked_apk">File arsip ini berisi versi Android dari game (file APK), bukan versi Windows. Pasang langsung seperti aplikasi biasa; tidak ditambahkan ke AGVN Player.\n\nFile yang diekstrak ada di %1$s.</string>
     <string name="agvn_unpacked_apk_install">Pasang APK</string>
     <string name="agvn_unpacked_inner_title">Di dalam arsip ada arsip lain</string>
-    <string name="agvn_unpacked_inner">Arsip yang baru diekstrak hanya berisi satu arsip lagi: \"%1$s\". Game ada di dalamnya.\n\nEkstrak juga arsip itu?</string>
+    <string name="agvn_unpacked_inner">Aplikasi belum menemukan game, tetapi di dalamnya masih ada satu arsip: \"%1$s\". Biasanya game ada di arsip itu.\n\nEkstrak juga arsip itu?</string>
     <string name="agvn_unpacked_other_os_title">Bukan versi Windows</string>
     <string name="agvn_unpacked_other_os">File arsip ini adalah versi %1$s dari game dan tidak punya file .exe. AGVN Player menjalankan versi Windows (PC). Unduh versi Windows lalu tambahkan lagi.\n\nFile yang diekstrak ada di %2$s; folder itu boleh dihapus.</string>
     <string name="agvn_dup_title">Sepertinya game ini sudah ada di pustaka</string>

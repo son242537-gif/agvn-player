@@ -3,7 +3,6 @@ package com.winlator.cmod.midi;
 import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
-import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -45,12 +44,15 @@ public class MidiHandler {
             try {
                 socket = new DatagramSocket(null);
                 socket.setReuseAddress(true);
-                socket.bind(new InetSocketAddress((InetAddress) null, SERVER_PORT));
+                socket.bind(new InetSocketAddress(com.winlator.cmod.agvn.AgvnLoopback.address(), SERVER_PORT)); // AGVN
 
                 while (running) {
                     socket.receive(receivePacket);
                     receiveData.rewind();
-                    handleRequest(receiveData);
+                    try {
+                        handleRequest(receiveData);
+                    } catch (RuntimeException e) { // AGVN: the synthesizer refused it: the next one is played
+                    }
 
                 }
             } catch (IOException e) {

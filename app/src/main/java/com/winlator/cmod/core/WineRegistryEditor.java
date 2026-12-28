@@ -212,6 +212,7 @@ public class WineRegistryEditor implements Closeable {
         }
 
         Location valueLocation = getValueLocation(keyLocation, name);
+        if (valueLocation != null && value.equals(agvnText(valueLocation))) return; // AGVN: it is there; each such value wrote the whole file again, up to ten at every start
         char[] buffer = new char[StreamUtils.BUFFER_SIZE];
         boolean success = false;
 
@@ -243,6 +244,17 @@ public class WineRegistryEditor implements Closeable {
             modified = true;
             tempFile.renameTo(cloneFile);
         } else tempFile.delete();
+    }
+
+    /** AGVN: what the file has at {@code location}, null when it cannot be read. */
+    private String agvnText(Location location) {
+        char[] text = new char[location.length()];
+        try (BufferedReader reader = new BufferedReader(new FileReader(cloneFile), StreamUtils.BUFFER_SIZE)) {
+            reader.skip(location.start);
+            return reader.read(text) == text.length ? new String(text) : null;
+        } catch (IOException e) {
+            return null;
+        }
     }
 
     public void removeValue(String key, String name) {

@@ -88,7 +88,7 @@
     <string name="agvn_setup_access_denied">Hindi pa pinapayagan. Sa screen na kabubukas lang, i-on ang \"Payagan ang pamamahala sa lahat ng file\". Puwede mo ring pindutin ang \"Mamaya na\"; magtatanong ulit ang app kapag nagdagdag ka ng game.</string>
     <string name="agvn_setup_access_denied_legacy">Hindi pa pinapayagan. Pindutin ulit ang \"Payagan\" at piliin ang Payagan sa dialog. Kung hindi lumabas ang dialog, pumunta sa Settings ng phone → Apps → AGVN Player → Mga Pahintulot → Storage → Payagan. Puwede mo ring pindutin ang \"Mamaya na\".</string>
     <string name="agvn_setup_done">Tapos</string>
-    <string name="agvn_setup_failed">Hindi natapos ang pag-install. Siguraduhing may hindi bababa sa 2 GB na bakante ang phone at pindutin ang \"Subukan ulit\".</string>
+    <string name="agvn_setup_failed">Hindi nagawa ang environment para sa game. Pindutin ang \"Subukan ulit\". Kung ayaw pa rin, pindutin ang \"Ipadala ang logs\".</string>
     <string name="agvn_setup_retry">Subukan ulit</string>
     <string name="agvn_setup_start">Magsimula</string>
     <string name="agvn_setup_guide_header">Habang naghihintay, tingnan kung paano gamitin</string>

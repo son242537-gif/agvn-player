@@ -4,22 +4,21 @@ package com.winlator.cmod.agvn;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.Process;
 import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.winlator.cmod.R;
 import com.winlator.cmod.container.ContainerManager;
-import com.winlator.cmod.contents.AdrenotoolsManager;
 import com.winlator.cmod.contents.ContentsManager;
-import com.winlator.cmod.core.FileUtils;
+import com.winlator.cmod.core.AppUtils;
 import com.winlator.cmod.core.WineRuntimeGuard;
 import com.winlator.cmod.xenvironment.ImageFs;
 import com.winlator.cmod.xenvironment.ImageFsInstaller;
 
 import org.json.JSONObject;
 
-import java.io.File;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -47,12 +46,20 @@ public final class AgvnFirstRun {
     private static int coreProgress;
     private static boolean containerRunning;
     private static Listener listener;
+    private static volatile AgvnSystemSetup setup;
+    /** Why the last step stopped; null when it did not, or for a reason nobody told. */
+    private static AgvnSystemInstall.Failure failure;
 
     private AgvnFirstRun() {}
 
-    /** The current screen; callbacks always arrive on the main thread. Pass null when the screen goes away. */
+    /** The current screen; callbacks always arrive on the main thread. */
     public static void setListener(Listener l) {
         listener = l;
+    }
+
+    /** {@code l}'s screen goes away; the one that came meanwhile stays. */
+    public static void dropListener(Listener l) {
+        if (listener == l) listener = null;
     }
 
     public static boolean isCoreReady(Context context) {
@@ -76,66 +83,46 @@ public final class AgvnFirstRun {
         return !new ContainerManager(context).getContainers().isEmpty();
     }
 
+    /** True while the install goes on where the app was closed the last time. */
+    public static boolean wasCutOff() {
+        return setup != null && setup.cutOff;
+    }
+
+    /** Why the last step stopped, for the player. */
+    public static String problem(Context context) {
+        return failure != null ? AgvnSystemSetup.sentence(context, failure) : context.getString(R.string.agvn_setup_failed);
+    }
+
     /**
-     * Starts the bundled install unless one is already running (main thread). When the system files are already in
-     * place only the bundled Proton is checked, so calling this again is cheap.
+     * Installs what is missing of the app's system, or goes on with an install that stopped, unless one is already
+     * running (main thread). When all of it is in place that is only checked, so calling this again is cheap.
      */
     public static void startCore(AppCompatActivity activity) {
+        startCore(activity, false, Process.THREAD_PRIORITY_BACKGROUND);
+    }
+
+    /** As above; {@code again}: all of it is installed anew, also what is in place. {@code priority}: the thread's. */
+    static void startCore(AppCompatActivity activity, boolean again, int priority) {
         if (coreRunning) return;
         coreRunning = true;
-        if (isCoreReady(activity)) {
-            coreProgress = 90;
-            verifyRuntime(activity);
-            return;
-        }
-        coreProgress = 0;
-        dropBundledDrivers(activity);
-        ImageFsInstaller.installFromAssetsSilently(activity, new ImageFsInstaller.InstallationProgressListener() {
-            @Override
-            public void onProgress(int progress) {
-                coreProgress = Math.max(coreProgress, progress);
-                if (listener != null) listener.onCoreProgress(coreProgress);
-            }
-
-            @Override
-            public void onFinished(boolean success) {
-                if (success) verifyRuntime(activity);
-                else finishCore(false);
-            }
-        });
-    }
-
-    /** The installer ignores Proton errors: check it and extract it once more if needed. */
-    private static void verifyRuntime(AppCompatActivity activity) {
+        coreProgress = !again && isCoreReady(activity) && WineRuntimeGuard.isBundledMainInstalled(activity) ? 90 : 0;
+        AppUtils.keepScreenOn(activity);
         Context app = activity.getApplicationContext();
         IO.execute(() -> {
-            boolean ok = WineRuntimeGuard.isBundledMainInstalled(app);
-            if (!ok) {
-                try {
-                    ImageFsInstaller.installWineFromAssets(null, activity);
-                } catch (Exception e) {
-                    Log.w(TAG, "bundled Proton install failed", e);
-                }
-                ok = WineRuntimeGuard.isBundledMainInstalled(app);
-            }
-            boolean result = ok;
-            MAIN.post(() -> finishCore(result));
+            Process.setThreadPriority(priority);
+            setup = new AgvnSystemSetup(app, progress -> MAIN.post(() -> {
+                coreProgress = Math.max(coreProgress, progress);
+                if (listener != null) listener.onCoreProgress(coreProgress);
+            }));
+            AgvnSystemInstall.Failure stopped = setup.install(again);
+            Process.setThreadPriority(Process.THREAD_PRIORITY_DEFAULT);
+            MAIN.post(() -> finishCore(stopped));
         });
     }
 
-    /**
-     * A driver folder that exists is never extracted again, so one cut off by an earlier interrupted first start
-     * would stay broken: remove the bundled ones before a fresh install puts them back.
-     */
-    private static void dropBundledDrivers(Context context) {
-        AdrenotoolsManager drivers = new AdrenotoolsManager(context);
-        for (String id : context.getResources().getStringArray(R.array.wrapper_graphics_driver_version_entries)) {
-            if (id.equalsIgnoreCase("System") || !drivers.isFromResources(id)) continue;
-            FileUtils.delete(new File(context.getFilesDir(), "contents/adrenotools/" + id));
-        }
-    }
-
-    private static void finishCore(boolean ok) {
+    private static void finishCore(AgvnSystemInstall.Failure stopped) {
+        boolean ok = stopped == null;
+        failure = stopped;
         coreRunning = false;
         if (ok) coreProgress = 100;
         if (listener != null) listener.onCoreFinished(ok);
@@ -155,19 +142,30 @@ public final class AgvnFirstRun {
         IO.execute(() -> {
             JSONObject data = null;
             ContentsManager contents = new ContentsManager(app);
+            AgvnFirstContainer.dropCutOff(app);
+            AgvnSystemInstall.Failure room = AgvnSystemSetup.environmentRoom(app);
             try {
-                contents.syncContents();
-                data = AgvnFirstContainer.data(app, contents, new ContainerManager(app).getNextContainerId());
+                if (room == null) {
+                    contents.syncContents();
+                    int id = new ContainerManager(app).getNextContainerId();
+                    data = AgvnFirstContainer.data(app, contents, id);
+                    AgvnFirstContainer.making(app, id);
+                }
             } catch (Exception e) {
                 Log.w(TAG, "first environment data failed", e);
+                AgvnSystemSetup.log(app, "tạo môi trường: " + e);
             }
             JSONObject ready = data;
             MAIN.post(() -> {
+                failure = room;
                 if (ready == null) {
                     finishContainer(false);
                     return;
                 }
-                new ContainerManager(app).createContainerAsync(ready, contents, created -> finishContainer(created != null));
+                new ContainerManager(app).createContainerAsync(ready, contents, created -> {
+                    IO.execute(() -> AgvnFirstContainer.made(app, created != null));
+                    finishContainer(created != null);
+                });
             });
         });
     }
