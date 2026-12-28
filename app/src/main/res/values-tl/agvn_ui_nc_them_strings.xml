@@ -29,4 +29,6 @@
     <string name="agvn_nc_setup_damaged">Sira o kulang ang install package ng app. I-download ulit ang AGVN Player at i-install ito sa ibabaw ng app na ito, huwag i-uninstall. Kung ayaw pa rin, pindutin ang \"Ipadala ang logs\".</string>
     <string name="agvn_nc_setup_other">Hindi natapos ang pag-install dahil nag-report ng error ang phone sa gitna. I-restart ang phone, saka pindutin ang \"Subukan ulit\". Kung ayaw pa rin, pindutin ang \"Ipadala ang logs\".</string>
     <string name="agvn_nc_setup_resumed">Nagsara ang app noong huling beses bago matapos ang pag-install, kaya itinutuloy na ito ngayon. Panatilihing bukas ang screen na ito hanggang matapos.</string>
+    <string name="agvn_nc_setup_failed_title">Hindi pa tapos ang pag-install ng game runner</string>
+    <string name="agvn_nc_setup_half">Hindi pa mabubuksan ang mga Windows game hangga\'t hindi ito tapos. Kung pipiliin mo ang \"Mamaya na\", itutuloy ito ng app sa susunod na buksan mo.</string>
 </resources>

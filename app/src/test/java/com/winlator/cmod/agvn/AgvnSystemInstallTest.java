@@ -29,7 +29,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/** The app's own system on a full phone, from a damaged package, and closed midway. */
+/** The app's own system on a full phone, from a damaged package, closed midway, installed again and upgraded. */
 public class AgvnSystemInstallTest {
     private static final long MB = 1 << 20, SPARE = 20 * MB;
     private static final String SYSTEM = "imagefs.tar.zst", PROTON = "proton-9.0-arm64ec.tar.zst", DRIVER = "graphics_driver/v863.tzst";
@@ -140,6 +140,12 @@ public class AgvnSystemInstallTest {
         image.createImgVersionFile(version);
     }
 
+    private void assertOldStays(int version) {
+        assertEquals(version, image.getVersion());
+        assertEquals(10 * MB, new File(root, "usr/lib/old.so").length());
+        assertEquals(5 * MB, new File(root, "opt/proton-9.0-arm64ec/bin/wine").length());
+    }
+
     private void assertPlayersOwnStays() {
         assertEquals(6 * MB, new File(root, "opt/proton-10.0-5-arm64ec/bin/wine").length());
         assertEquals(MB, new File(root, "home/xuser-1/.wine/drive_c/save.dat").length());
@@ -232,6 +238,69 @@ public class AgvnSystemInstallTest {
                     : "[wine, ntdll.so, meta.json, vulkan.so]", next.written.toString());
             assertWhole();
         }
+    }
+
+    @Test
+    public void anUpgradeKeepsWhatIsThePlayers() throws Exception {
+        old(21);
+        App app = new App(700, "1");
+        assertNull(app.run(false, SPARE));
+        assertWhole();
+        assertPlayersOwnStays();
+        assertFalse(new File(root, "usr/lib/old.so").exists());
+        assertEquals("the app's own Proton is the new one", 4 * MB, new File(root, "opt/proton-9.0-arm64ec/bin/wine").length());
+        assertEquals(1, app.replaced);
+    }
+
+    @Test
+    public void anUpgradeOnAFullPhoneLeavesTheSystemThatWorks() throws Exception {
+        old(21);
+        Failure f = new App(50, "1").run(false, SPARE);
+        assertEquals(Problem.NO_SPACE, f.problem);
+        assertEquals("the old one's 15 MB are free then", (30 - 10) * MB + (12 - 5) * MB + 4 * MB + SPARE, f.need, 1000);
+        assertOldStays(21);
+        assertPlayersOwnStays();
+        // the same for a package that is not in the APK
+        assertEquals(Problem.DAMAGED, new App(700, "1", 0).run(false, SPARE).problem);
+        assertOldStays(21);
+    }
+
+    @Test
+    public void anUpgradeFromADamagedPackageIsNotMarkedInstalled() throws Exception {
+        for (String at : new String[]{"lib/wine/ntdll.so", "vulkan.so"}) { // Proton, a driver: both were passed over
+            old(21);
+            Failure f = new App(700, "1").stop(at, new IOException("Corrupted TAR archive.")).run(false, SPARE);
+            assertEquals(Problem.DAMAGED, f.problem);
+            assertFalse("the next start goes on", image.isValid());
+            assertPlayersOwnStays();
+            assertNull(new App(700, "1").run(false, SPARE));
+            assertWhole();
+            assertPlayersOwnStays();
+            image.getImgVersionFile().delete();
+        }
+    }
+
+    @Test
+    public void installedAgainItIsAllNew() throws Exception {
+        old(22);
+        assertEquals(Problem.NO_SPACE, new App(50, "1").run(true, SPARE).problem);
+        assertOldStays(22);
+        try {
+            new App(700, "1").stop("bin/wine", new Closed()).run(true, SPARE);
+            fail();
+        } catch (Closed expected) {
+        }
+        assertFalse("closed midway: not whole", image.isValid());
+        App next = new App(700, "1");
+        assertNull(next.run(false, SPARE));
+        assertTrue(next.cutOff);
+        assertFalse(next.written.contains("libc.so"));
+        assertWhole();
+        assertPlayersOwnStays();
+        App again = new App(700, "1");
+        assertNull(again.run(true, SPARE));
+        assertEquals(7, again.written.size());
+        assertWhole();
     }
 
     @Test

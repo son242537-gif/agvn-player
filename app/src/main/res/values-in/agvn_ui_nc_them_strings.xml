@@ -29,4 +29,6 @@
     <string name="agvn_nc_setup_damaged">Paket pemasangan aplikasi rusak atau tidak lengkap. Unduh lagi AGVN Player dan pasang menimpa aplikasi ini, jangan dihapus dulu. Kalau masih gagal, ketuk \"Kirim log\".</string>
     <string name="agvn_nc_setup_other">Pemasangan belum selesai karena ponsel melaporkan kesalahan di tengah jalan. Mulai ulang ponsel, lalu ketuk \"Coba lagi\". Kalau masih gagal, ketuk \"Kirim log\".</string>
     <string name="agvn_nc_setup_resumed">Terakhir kali aplikasi tertutup sebelum pemasangan selesai, jadi sekarang dilanjutkan. Biarkan layar ini terbuka sampai selesai.</string>
+    <string name="agvn_nc_setup_failed_title">Komponen inti belum selesai dipasang</string>
+    <string name="agvn_nc_setup_half">Game Windows belum bisa dibuka sebelum ini selesai. Kalau Anda memilih \"Nanti saja\", aplikasi akan melanjutkannya saat dibuka lagi.</string>
 </resources>

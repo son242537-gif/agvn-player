@@ -29,4 +29,6 @@
     <string name="agvn_nc_setup_damaged">应用的安装包已损坏或不完整。请重新下载 AGVN Player 并覆盖安装，不要卸载。如果仍然失败，请点“发送日志”。</string>
     <string name="agvn_nc_setup_other">安装没有完成，因为手机中途报错。请重启手机，然后点“重试”。如果仍然失败，请点“发送日志”。</string>
     <string name="agvn_nc_setup_resumed">上次应用在安装完成前被关闭，现在正在继续安装。请保持此页面打开，直到完成。</string>
+    <string name="agvn_nc_setup_failed_title">游戏运行组件还没安装完</string>
+    <string name="agvn_nc_setup_half">安装完成之前无法打开 Windows 游戏。如果选择“以后再说”，下次打开应用时会继续安装。</string>
 </resources>

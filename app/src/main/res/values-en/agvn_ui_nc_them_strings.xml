@@ -29,4 +29,6 @@
     <string name="agvn_nc_setup_damaged">The app\'s install package is damaged or incomplete. Download AGVN Player again and install it over this app, without uninstalling it. If it still fails, tap \"Send logs\".</string>
     <string name="agvn_nc_setup_other">Setup didn\'t finish because the phone reported an error partway through. Restart the phone, then tap \"Try again\". If it still fails, tap \"Send logs\".</string>
     <string name="agvn_nc_setup_resumed">The app was closed before setup finished last time, so it is carrying on from there. Keep this screen open until it\'s done.</string>
+    <string name="agvn_nc_setup_failed_title">The game runtime isn\'t installed yet</string>
+    <string name="agvn_nc_setup_half">Windows games can\'t open until this is done. If you choose \"Later\", the app carries on the next time you open it.</string>
 </resources>

@@ -29,4 +29,6 @@
     <string name="agvn_nc_setup_damaged">Gói cài của app bị hỏng hoặc thiếu tệp. Hãy tải lại AGVN Player rồi cài đè lên app này, đừng gỡ app. Nếu vẫn bị, hãy bấm \"Gửi nhật ký\".</string>
     <string name="agvn_nc_setup_other">Chưa cài xong vì điện thoại báo lỗi giữa chừng. Hãy khởi động lại điện thoại rồi bấm \"Thử lại\". Nếu vẫn bị, hãy bấm \"Gửi nhật ký\".</string>
     <string name="agvn_nc_setup_resumed">Lần trước app bị tắt khi chưa cài xong, nên app đang cài tiếp. Bạn hãy để màn hình này mở đến khi xong.</string>
+    <string name="agvn_nc_setup_failed_title">Chưa cài xong bộ chạy game</string>
+    <string name="agvn_nc_setup_half">Chưa cài xong thì game Windows chưa mở được. Nếu bạn chọn \"Để sau\", lần mở app tới sẽ cài tiếp.</string>
 </resources>

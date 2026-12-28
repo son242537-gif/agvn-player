@@ -13,9 +13,10 @@ rồi họ phải tự tìm tệp và tự chọn app để gửi. Nhiều ngư�
 4. Bấm "Gửi cho AGVN" lần nữa: app gửi, rồi báo "Đã gửi nhật ký cho AGVN".
 5. Gửi không được: app nói lý do, nhắc tệp vẫn nằm ở Download, và có nút "Chia sẻ" để gửi cách khác.
 
-Lần cài đầu bị dừng thì dưới lý do cũng có nút "Gửi nhật ký". Nút này mở thẳng hộp ở bước 3. Gói có thêm `cai-dat.txt`:
-mỗi lần cài ghi chỗ trống của máy, từng phần đã bung và lý do dừng. Khi người chơi chưa cho app quyền đọc tệp, gói nằm
-trong `Android/data/com.agvn.player/files` thay vì Download.
+Lần cài đầu bị dừng thì dưới lý do cũng có nút "Gửi nhật ký", hộp "Chưa cài xong bộ chạy game" (sau "Cài lại Imagefs",
+hoặc khi bản mới nâng bộ hệ thống) cũng vậy. Nút này mở thẳng hộp ở bước 3. Gói có thêm `cai-dat.txt`: mỗi lần cài ghi
+chỗ trống của máy, từng phần đã bung và lý do dừng. Khi người chơi chưa cho app quyền đọc tệp, gói nằm trong
+`Android/data/com.agvn.player/files` thay vì Download.
 
 ## Thứ được gửi, và gửi đi đâu
 

@@ -97,18 +97,23 @@ public final class AgvnFirstRun {
      * running (main thread). When all of it is in place that is only checked, so calling this again is cheap.
      */
     public static void startCore(AppCompatActivity activity) {
+        startCore(activity, false, Process.THREAD_PRIORITY_BACKGROUND);
+    }
+
+    /** As above; {@code again}: all of it is installed anew, also what is in place. {@code priority}: the thread's. */
+    static void startCore(AppCompatActivity activity, boolean again, int priority) {
         if (coreRunning) return;
         coreRunning = true;
-        coreProgress = isCoreReady(activity) ? 90 : 0;
+        coreProgress = !again && isCoreReady(activity) ? 90 : 0;
         AppUtils.keepScreenOn(activity);
         Context app = activity.getApplicationContext();
         IO.execute(() -> {
-            Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
+            Process.setThreadPriority(priority);
             setup = new AgvnSystemSetup(app, progress -> MAIN.post(() -> {
                 coreProgress = Math.max(coreProgress, progress);
                 if (listener != null) listener.onCoreProgress(coreProgress);
             }));
-            AgvnSystemInstall.Failure stopped = setup.install(false);
+            AgvnSystemInstall.Failure stopped = setup.install(again);
             Process.setThreadPriority(Process.THREAD_PRIORITY_DEFAULT);
             MAIN.post(() -> finishCore(stopped));
         });
