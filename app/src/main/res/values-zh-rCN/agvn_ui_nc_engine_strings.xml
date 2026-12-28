@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): the texts of values/agvn_ui_nc_engine_strings.xml. -->
+<resources>
+    <string name="agvn_nc_light_fail_storage">手机存储空间已满，游戏无法写入文件。请删除一些文件，然后重新打开游戏。</string>
+    <string name="agvn_nc_light_fail_memory">打开游戏时手机内存不足。请关闭其他应用，然后重新打开游戏。</string>
+    <string name="agvn_nc_light_fail_newer">制作这个游戏的版本比应用的轻量运行所带的版本更新。</string>
+    <string name="agvn_nc_light_fail_part">游戏需要一个只有它的 Windows 版才有的部分。</string>
+    <string name="agvn_nc_light_fail_files">游戏的某个文件缺失或损坏，通常是因为没有下载完或没有解压完。</string>
+    <string name="agvn_nc_light_fail_graphics">手机无法启用游戏所需的绘图方式。</string>
+    <string name="agvn_nc_light_fail_script">游戏在打开时出错，还没显示画面就停止了。</string>
+    <string name="agvn_nc_light_fail_unknown">游戏还没显示画面就停止了，也没有说明原因。</string>
+    <string name="agvn_nc_light_fail_windows">游戏的 Windows 版通常仍能运行：请点“用 Windows 运行”。</string>
+    <string name="agvn_nc_light_fail_no_exe">这个游戏文件夹里没有 Windows 版（.exe 文件）。如果你有游戏的 Windows 版，请添加那个版本。</string>
+    <string name="agvn_nc_light_fail_logs">如果还是不行，请点“发送日志给 AGVN”获取帮助。</string>
+    <string name="agvn_nc_light_fail_raw">游戏自己的错误：%1$s</string>
+</resources>

@@ -1,7 +1,6 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Color;
@@ -234,18 +233,9 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         String error = AgvnRenpyGame.errorSince(publicDir, startMs); // "ModuleNotFoundError: No module named 'saga'"
         // the dialog offers the fixes: nothing for the doctor to ask again
         AgvnLightSession.shown(this, error != null ? error : "Ren'Py stopped before its first screen");
-        boolean windows = AgvnHtmlGame.hasWindowsExe(this);
-        String message = getString(R.string.agvn_renpy_failed_message, new File(publicDir, "traceback.txt").getPath())
-                + (error != null ? "\n\n" + error : "");
-        runOnUiThread(() -> {
-            AlertDialog.Builder b = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle(R.string.agvn_renpy_failed_title)
-                    .setMessage(message)
-                    .setNegativeButton(R.string.agvn_close, (d, w) -> end())
-                    .setCancelable(false);
-            if (windows) b.setPositiveButton(R.string.agvn_html_use_windows, (d, w) -> switchToWindows());
-            b.show();
-        });
+        Runnable windows = AgvnHtmlGame.hasWindowsExe(this) ? this::switchToWindows : null;
+        runOnUiThread(() -> AgvnLightFailure.ask(this, AgvnLightFailure.reason(error), error != null ? error : "",
+                gameDir, windows, this::end));
     }
 
     /**

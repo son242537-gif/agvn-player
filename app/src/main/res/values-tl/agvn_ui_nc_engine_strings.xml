@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): the texts of values/agvn_ui_nc_engine_strings.xml. -->
+<resources>
+    <string name="agvn_nc_light_fail_storage">Puno na ang storage ng phone kaya hindi makapagsulat ng file ang game. Magbura ng ilang file, saka buksan ulit ang game.</string>
+    <string name="agvn_nc_light_fail_memory">Naubusan ng RAM ang phone habang binubuksan ang game. Isara ang ibang app, saka buksan ulit ang game.</string>
+    <string name="agvn_nc_light_fail_newer">Ginawa ang game sa mas bagong bersyon kaysa sa mayroon ang Magaang Takbo ng app.</string>
+    <string name="agvn_nc_light_fail_part">Kailangan ng game ang isang bahagi na nasa Windows na bersyon lang nito.</string>
+    <string name="agvn_nc_light_fail_files">May file ng game na kulang o sira, kadalasan dahil hindi natapos ang pag-download o pag-extract.</string>
+    <string name="agvn_nc_light_fail_graphics">Hindi mabuksan ng phone ang paraan ng pagguhit na kailangan ng game.</string>
+    <string name="agvn_nc_light_fail_script">Nagka-error ang game habang binubuksan at huminto bago ito lumabas sa screen.</string>
+    <string name="agvn_nc_light_fail_unknown">Huminto ang game bago ito lumabas sa screen at hindi sinabi ang dahilan.</string>
+    <string name="agvn_nc_light_fail_windows">Kadalasang gumagana pa rin ang Windows na bersyon ng game: pindutin ang \"Patakbuhin sa Windows\".</string>
+    <string name="agvn_nc_light_fail_no_exe">Walang Windows na bersyon (.exe file) ang folder ng game na ito. Kung mayroon ka ng Windows na bersyon ng game, iyon ang idagdag.</string>
+    <string name="agvn_nc_light_fail_logs">Kung hindi pa rin gumana, pindutin ang \"Ipadala ang logs sa AGVN\" para matulungan ka.</string>
+    <string name="agvn_nc_light_fail_raw">Ang mismong error ng game: %1$s</string>
+</resources>

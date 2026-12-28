@@ -219,7 +219,7 @@ nút vẫn được hỏi (`AgvnWrapperPasses.creatingShader`).
 | Game bị treo | Android ghi tiến trình không phản hồi (`ANR`) | Chạy bằng Windows, gửi nhật ký |
 
 Lỗi mà bộ chạy game đã tự giải thích kèm cách sửa thì không hỏi lại ở thư viện: lỗi của mkxp-z (kể cả hướng dẫn chép
-RTP), Ren'Py dừng trước màn hình đầu.
+RTP), Ren'Py hay Godot dừng trước màn hình đầu. Hộp báo lỗi đó có sẵn nút "Gửi nhật ký cho AGVN".
 
 ### Cả hai loại game
 
@@ -4859,16 +4859,23 @@ bản 0.1.109. Bấm Chơi ba lần, lần nào cũng văng ngay.
     ("Đóng", "Chạy bằng Windows") kết thúc tiến trình như trước.
   - Hộp thoại ghi thêm dòng lỗi của `traceback.txt` lần chạy này (`AgvnRenpyGame.errorSince`). Phiên cũng ghi dòng lỗi
     đó thay cho câu chung.
+  - Sau bản 0.1.148, hộp này dùng chung cho Ren'Py và Godot (`AgvnLightFailure`). Dòng lỗi tiếng Anh được đổi thành một
+    câu nói lý do: thiếu phần chỉ bản Windows có, làm bằng bản mới hơn, tệp thiếu hay hỏng, hết RAM, đầy bộ nhớ,
+    không bật được cách vẽ hình, lỗi khác. Dưới đó là cách làm tiếp, rồi dòng gốc chữ nhỏ. Có thêm nút "Gửi nhật ký
+    cho AGVN"; gửi xong hộp hiện lại.
   - "Xuất nhật ký lỗi" (gói chung ở Cài đặt) nay có lần chạy "Chạy nhẹ" gần nhất (`chay-nhe.txt`) và nhật ký
     Ren'Py của nó (`renpy/log.txt`, `traceback.txt`...). Trước đây dòng lỗi chỉ nằm trong logcat.
 - **Thử máy:**
   1. Một game Ren'Py 8 có lỗi khi nạp script (ví dụ thêm `init python early: import khong_co_module_nay` vào một
      `.rpy` của game thử): bấm Chơi. Hộp thoại "Game chưa mở được" hiện, có dòng
-     `ModuleNotFoundError: No module named 'khong_co_module_nay'`. Bấm "Chạy bằng Windows": game mở bằng Wine. Lần
-     sau bấm Chơi thì game vẫn chạy bằng Windows.
+     `ModuleNotFoundError: No module named 'khong_co_module_nay'` chữ nhỏ dưới câu "Game cần một phần chỉ có trong bản
+     Windows của nó". Bấm "Gửi nhật ký cho AGVN": gom xong, đóng lại thì hộp hiện lại. Bấm "Chạy bằng Windows": game
+     mở bằng Wine. Lần sau bấm Chơi thì game vẫn chạy bằng Windows.
   2. Bấm "Đóng": về thư viện, "Tự sửa lỗi" không hỏi lại.
   3. Một game Ren'Py 8 bình thường: mở, chơi, thoát game như cũ. Không có hộp thoại, không bị treo khi thoát.
   4. "Xuất nhật ký lỗi" ở Cài đặt sau bước 1: gói có `chay-nhe.txt` và `renpy/traceback.txt`.
+  5. Một game Godot 4 hỏng (dự án trống có `run/main_scene` trỏ tới một cảnh không có, xuất bản Windows): cùng hộp,
+     câu gốc là lỗi trong `godot.log`, đủ ba nút như bước 1.
 
 ## KiriKiri: chọn độ phân giải bằng khổ game thì bị đổi sang 4:3, game không phủ màn (sau bản 0.1.110)
 

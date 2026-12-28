@@ -131,7 +131,8 @@ Anh Sơn quyết định ngày 02/10/2026:
     - "Mở menu trong game": phím Esc.
     - "Thoát game": game tự hỏi và lưu dữ liệu như khi đóng cửa sổ trên PC.
     - "Chạy bằng Windows": lối tắt nhớ lựa chọn này.
-  - **Game không mở được:** app báo lỗi, chỉ chỗ nhật ký và gợi ý "Chạy bằng Windows".
+  - **Game không mở được:** hộp "Game chưa mở được" nói lý do và cách làm tiếp bằng ngôn ngữ của app, câu gốc của
+    Ren'Py để nhỏ bên dưới; có nút "Chạy bằng Windows" và "Gửi nhật ký cho AGVN" (`AgvnLightFailure`).
   - **Liên kết web trong game** (Patreon, Discord...): không mở, theo luật 3.
   - **compileSdk:** AGVN giữ 35; mã SDL của Ren'Py 8.5.3 biên dịch được với SDK 35.
   - **APK:** nặng thêm 22,6 MB (556,8 MB so với 534,2 MB của 0.1.5).
@@ -360,7 +361,7 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
     chuột phải và cuộn chuột bấm ở chỗ vừa chạm.
   - **Nút Quay lại:** cùng menu với Ren'Py và RPG Maker: mở menu game (Esc), ẩn/hiện phím, bàn phím, thoát, "Chạy bằng
     Windows". Godot không tự thoát khi bấm Quay lại.
-  - **Game dừng trước khi hiện hình:** app hiện lỗi đầu tiên trong `godot.log` và gợi ý "Chạy bằng Windows".
+  - **Game dừng trước khi hiện hình:** cùng hộp "Game chưa mở được" với Ren'Py; câu gốc lấy trong `godot.log`.
   - **Không mở trang web:** link game mở (`OS.shell_open`, ví dụ trang Steam) bị chặn.
   - **Nhật ký:** `adb logcat -s godot AGVN`; `AGVN-Player/godot/<thư mục game>/godot.log`. "Gửi nhật ký" kèm file này.
 - **Thử máy:** Party Me trên máy Mali-G615, thêm một game Godot 4.5–4.7 khác nếu có.
@@ -624,7 +625,7 @@ nhất. Game Godot 4.3 và 4.4 trước đây luôn chạy bằng Windows, chậ
   - Phiên bản script lạ (không phải 100, 101) vẫn chạy bằng Windows (`UNKNOWN_SCRIPTS`).
 - **Không chắc chắn:** game Godot 4.0–4.4 chạy trên engine 4.7, không phải engine của chính game. Godot giữ tương thích
   giữa các bản 4.x nên phần lớn game chạy được, nhưng game dựa vào hành vi đã đổi có thể lỗi riêng.
-  - Game dừng trước khi hiện hình: app hiện lỗi đầu tiên trong `godot.log`, kèm nút "Chạy bằng Windows".
+  - Game dừng trước khi hiện hình: hộp "Game chưa mở được" nói lý do, kèm nút "Chạy bằng Windows".
   - Game vẫn chạy nhưng lỗi: "Tự sửa lỗi" có cách "Chạy bằng Windows".
 - **Thử máy:** một game Godot 4.3 hoặc 4.4 (game xuất mặc định có file `.gdc`), thêm một game 4.0–4.2 dùng
   `class_name` nếu có.
