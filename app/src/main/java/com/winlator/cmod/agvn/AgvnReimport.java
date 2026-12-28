@@ -65,6 +65,15 @@ final class AgvnReimport {
     }
 
     /**
+     * The strength a game's preview starts from: the phone's, but for one in the library the one it was set up for. The
+     * player may have picked that for this game alone ("Mức cấu hình cho game này"): "Cập nhật" at the phone's put its
+     * own screen, FPS and texture pool over the game's, which are those of the strength, not the player's ({@link #given}).
+     */
+    static DeviceTier tier(AgvnLibraryIndex.Existing existing, DeviceTier phone) {
+        return existing != null ? DeviceTier.fromName(existing.tier, phone) : phone;
+    }
+
+    /**
      * What an entry with these {@code extras} gets from profile {@code p} on a phone of its strength, as
      * {@link AgvnGameImporter#applyProfile} writes it: a setting with the very value its former profile gives is not the
      * player's. Without the keys once the player picked them, without the screen, FPS and texture pool once they chose a

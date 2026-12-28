@@ -55,7 +55,7 @@ public final class AgvnUnpackFlow {
         if (found.size() == 1) {
             AgvnImportEntry entry = found.get(0);
             Toast.makeText(a, a.getString(R.string.agvn_unpack_done, place), Toast.LENGTH_SHORT).show();
-            AgvnImportDialog.preview(a, entry.dir, entry.variant, DeviceTierManager.current(a), entry.existing, onImported);
+            AgvnImportDialog.preview(a, entry, onImported);
         } else if (found.isEmpty()) {
             new AlertDialog.Builder(a)
                     .setTitle(R.string.agvn_unpack_no_game_title)

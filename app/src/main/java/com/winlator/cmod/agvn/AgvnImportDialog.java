@@ -67,17 +67,23 @@ public final class AgvnImportDialog {
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 if (entry == null) showError(activity, activity.getString(R.string.agvn_import_failed, failure));
-                else preview(activity, entry.dir, entry.variant, DeviceTierManager.current(activity), entry.existing, onImported);
+                else preview(activity, entry, onImported);
             });
         });
+    }
+
+    /** The preview of {@code entry}, at its own strength when the library has it ({@link AgvnReimport#tier}). */
+    static void preview(MainActivity activity, AgvnImportEntry entry, Runnable onImported) {
+        DeviceTier tier = AgvnReimport.tier(entry.existing, DeviceTierManager.current(activity));
+        preview(activity, entry.dir, entry.variant, tier, entry.existing, onImported);
     }
 
     /**
      * Settings preview for one game ({@code variant}: its exe when the folder holds several games or it was picked by
      * hand, else null); {@code onImported} runs after a successful import.
      */
-    static void preview(MainActivity activity, File gameDir, String variant, DeviceTier tier, AgvnLibraryIndex.Existing existing,
-                        Runnable onImported) {
+    private static void preview(MainActivity activity, File gameDir, String variant, DeviceTier tier,
+                                AgvnLibraryIndex.Existing existing, Runnable onImported) {
         AgvnGameImporter.Candidate candidate;
         try {
             candidate = AgvnGameImporter.load(gameDir, AgvnProfileCatalog.get(activity), variant);

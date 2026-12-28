@@ -100,6 +100,15 @@ public class AgvnReimportTest {
         assertEquals("nothing else", 6, to.size());
     }
 
+    /** A heavy game set up as for a weak phone, on one of the middle: "Cập nhật" gave it 960x544 at 30 FPS again. */
+    @Test
+    public void theStrengthPickedForOneGameStays() {
+        DeviceTier phone = DeviceTier.TRUNG_BINH;
+        assertEquals("a new game", phone, AgvnReimport.tier(null, phone));
+        assertEquals(DeviceTier.YEU, AgvnReimport.tier(new AgvnLibraryIndex.Existing(null, "G", "", "YEU"), phone));
+        assertEquals("an entry the file manager made has none", phone, AgvnReimport.tier(new AgvnLibraryIndex.Existing(null, "G", "", ""), phone));
+    }
+
     @Test
     public void whatThePlayerChangedStaysWithANewProfile() throws Exception {
         AgvnProfile old = profile(",\"resolution\":\"1280x720\",\"settings\":{\"audioDriver\":\"alsa\"}");

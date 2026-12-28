@@ -118,7 +118,7 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
             onClose = onClose,
             onRescan = { scanRevision++ },
             onPick = { entry ->
-                AgvnImportDialog.preview(activity, entry.dir, entry.variant, DeviceTierManager.current(activity), entry.existing) { onClose() }
+                AgvnImportDialog.preview(activity, entry) { onClose() }
             },
             onPickFolder = {
                 archives = false
