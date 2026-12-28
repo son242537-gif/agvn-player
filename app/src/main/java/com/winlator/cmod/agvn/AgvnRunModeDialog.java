@@ -33,7 +33,11 @@ public final class AgvnRunModeDialog {
         CharSequence[] ways = {activity.getString(R.string.agvn_runner_light), activity.getString(R.string.agvn_runner_windows)};
         b.setSingleChoiceItems(ways, nowLight ? 0 : 1, (d, which) -> {
             d.dismiss();
-            if ((which == 0) == nowLight) return;
+            if ((which == 0) == nowLight) {
+                // Windows, for a game whose file names no runner: kept, or its next start moves it (AgvnLightRecheck)
+                if (shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER).isEmpty()) AgvnRunMode.toWindows(shortcut);
+                return;
+            }
             if (which == 0 && light == null) return; // on "Chạy nhẹ" already; nothing offers it anew
             Runnable change = () -> {
                 if (which == 0) AgvnRunMode.toLight(shortcut, light);

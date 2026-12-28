@@ -2810,6 +2810,8 @@ bản PC.
     `Movie/` (EasyRPG không phát được phim).
   - Godot vốn đã tự quyết lúc mở (`AgvnGodotLight`), NW.js cũng vậy (`AgvnNwjsLight`).
   - Giữ nguyên: game người chơi đã chọn "Chạy bằng Windows" (`agvnRunner=wine`), và game có hồ sơ ghi `runner: wine`.
+    Bấm dòng Windows trong "Cách chạy" của game chưa có cách chạy riêng cũng là chọn (từ 29/12/2026). Trước đó app coi
+    như không đổi gì, không lưu, và lần mở sau vẫn chuyển game đi.
   - **Thay đổi so với bản 0.1.6:** game Ren'Py 8 thêm trước bản 0.1.6 (lúc chưa có Chạy nhẹ) cũng tự chuyển ở lần mở
     sau. Trước đây chúng giữ Windows cho tới khi người chơi bấm "Cập nhật". Muốn quay lại thì dùng "Chạy bằng Windows"
     trong menu của game.
