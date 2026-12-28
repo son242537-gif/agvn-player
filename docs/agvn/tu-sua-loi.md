@@ -2935,16 +2935,25 @@ Báo cáo ngày 03/11/2026 (POCO F8 Pro, 2510×1156). Game HTML thuần: `index.
   - App không ép cỡ cửa sổ theo `package.json` như người báo nghi.
   - **Sửa (`AgvnHtmlViewport`):** trang đầu có `initial-scale` nhỏ hơn 1 thì WebView bật `useWideViewPort`, cách Chrome
     hiển thị trang: bố cục rộng 1,25 lần và thu nhỏ còn 0,8, vừa màn hình.
-  - Trang không đặt tỉ lệ, hoặc đặt bằng 1 (RPG Maker MV/MZ, Tyrano), không đổi gì.
+  - Trang không đặt tỉ lệ, hoặc đặt bằng 1 (Tyrano), không đổi gì.
+  - **Trang RPG Maker MV/MZ (29/12/2026):**
+    - Trang gốc của engine chỉ ghi `content="user-scalable=no"`, không nói bề rộng. WebView giữ khung trang rộng 980
+      trong khi màn POCO F8 Pro chỉ hiện 837 (đo 11/12/2026). Hình game vẫn đúng chỗ, nhưng thứ plugin neo vào mép
+      phải (nút CHEAT, thanh Tua) nằm ngoài màn. Trên PC trang rộng đúng bằng cửa sổ.
+    - App thêm `width=device-width` vào trang lúc gửi cho WebView (`AgvnHtmlViewport.screenWide`), đúng dòng vẫn vá
+      vào từng game. Tệp game trên máy không đổi.
+    - Trang tự ghi `width` hoặc `initial-scale` thì giữ nguyên.
   - Cột nút của bộ phím `vn` vẫn nằm đè lên trang như mọi game. Chọn bộ phím khác hoặc ẩn phím bằng 👁.
 - **Soi trang trên máy:** WebView của Chạy nhẹ đã cho gỡ lỗi qua USB (chrome://inspect) khi bật "Bật debug Wine" hoặc
   nhật ký Winlator trong Cài đặt. Không cần công tắc mới.
 - **Test:** `AgvnHtmlOutsideTest`: đường dẫn ngoài thành file trong game; đọc `initial-scale` của trang React,
-  RPG Maker MV và Tyrano.
+  RPG Maker MV và Tyrano; bề rộng thêm vào trang RPG Maker.
 - **Thử máy:**
   1. Game của báo cáo, tắt mạng: ảnh hiện. logcat có `served from the game folder`.
   2. Cùng game: tiêu đề nằm giữa màn hình, chữ không tràn mép phải.
   3. Hồi quy: một game RPG Maker MZ và một game Tyrano "Chạy nhẹ" vẫn hiện đúng khung như cũ.
+  4. Một game MV và một game MZ có nút CHEAT mà `index.html` còn nguyên dòng gốc của engine, tắt rồi bật "Toàn màn
+     hình cho mọi game": nút CHEAT hiện đủ ở mép phải và bấm được, hình game đúng chỗ như cũ.
 
 ## Game RPG Maker VX Ace văng lúc nạp script vì Win32API (bản 0.1.77)
 

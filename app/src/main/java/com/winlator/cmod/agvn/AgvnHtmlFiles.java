@@ -104,7 +104,7 @@ public final class AgvnHtmlFiles {
         boolean page = compatJs != null && (file.getName().equalsIgnoreCase("index.html") || file.getName().equalsIgnoreCase(entry));
         if (page || AgvnHtmlResponse.checked(mime, file.length())) { // read whole: UTF-8 or not, and the page's script
             byte[] bytes = FileUtils.read(file);
-            if (bytes != null) return AgvnHtmlResponse.text(mime, bytes, page);
+            if (bytes != null) return AgvnHtmlResponse.text(mime, page ? AgvnHtmlViewport.screenWide(root, bytes) : bytes, page);
         }
         try {
             return AgvnHtmlResponse.file(mime, isText(mime) ? "UTF-8" : null, new FileInputStream(file));
