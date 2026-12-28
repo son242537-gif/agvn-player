@@ -41,6 +41,7 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - Winlator-Ludashi (https://github.com/StevenMXZ/Winlator-Ludashi, GPL 3 từ 11/11/2026; phần app dùng làm gốc là bản
     trước ngày đó, MIT): các đoạn lấy **sau** ngày đó giữ GPL 3, tên commit ghi ở chú thích cạnh mã:
     - `387e33c4` (24/12/2026): cò L2/R2 của tay cầm gửi bằng phím (`ExternalController`), bộ đệm của `FakeInputWriter`.
+    - `88d28ea` (13/12/2026): xin giữ chuột ngoài lại khi máy từ chối lần đầu (`AgvnMouseHold`, cả tệp theo GPL 3).
   - proot: GPL 2.
   - DXVK, D8VK, dxwrapper: zlib.
   - Box64, FEX, Mesa, cnc-ddraw: MIT.

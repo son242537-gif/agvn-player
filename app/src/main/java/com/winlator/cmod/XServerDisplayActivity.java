@@ -158,6 +158,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     public static int NOTIFICATION_ID = -1;
     private XServerRendererView xServerView;
     private com.winlator.cmod.agvn.AgvnMouseCursor agvnMouseCursor; // AGVN: a mouse's pointer in touch play
+    private com.winlator.cmod.agvn.AgvnMouseHold agvnMouseHold; // AGVN: a real mouse held for the game ("cursor_lock")
     private InputControlsView inputControlsView;
     private TouchpadView touchpadView;
     private XEnvironment environment;
@@ -1144,11 +1145,16 @@ public class XServerDisplayActivity extends AppCompatActivity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
+        if (agvnMouseHold != null) agvnMouseHold.windowFocus(hasFocus); // AGVN: asks for the mouse again when turned down
+    }
 
-        if (hasFocus && cursorLock)
-            touchpadView.requestPointerCapture();
-        else if (!hasFocus)
-            touchpadView.releasePointerCapture();
+    /** AGVN: a held mouse comes here when the focused view did not take it, or no view has the focus (keys hidden, typing). */
+    @Override
+    public boolean onTrackballEvent(MotionEvent event) {
+        if (!com.winlator.cmod.agvn.AgvnMouseHold.isHeld(event)) return super.onTrackballEvent(event);
+        agvnMouseCursor.mouse();
+        handleCapturedPointer(event);
+        return true;
     }
 
     private void setupWineSystemFiles() {
@@ -1484,6 +1490,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         touchpadView.setFocusable(true);
         touchpadView.setFocusableInTouchMode(true);
         rootView.addView(touchpadView);
+        agvnMouseHold = new com.winlator.cmod.agvn.AgvnMouseHold(cursorLock, touchpadView); // AGVN
 
         inputControlsView = new InputControlsView(this, timeoutHandler, hideControlsRunnable);
         inputControlsView
@@ -2845,6 +2852,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         com.winlator.cmod.agvn.AgvnMemoryWatch.touched();
         if (xServer != null) com.winlator.cmod.agvn.AgvnInputDevices.click(event, false, xServer.isMouseDisabled());
         if (agvnMouseCursor != null) agvnMouseCursor.on(event); // AGVN: a mouse moving shows the pointer in touch play
+        if (agvnMouseHold != null) agvnMouseHold.on(event); // AGVN: a mouse the game should hold comes in as a pointer
         boolean handledByWinHandler = false;
         boolean handledByTouchpadView = false;
 

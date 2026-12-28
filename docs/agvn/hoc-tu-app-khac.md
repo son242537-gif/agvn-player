@@ -298,9 +298,13 @@ Anh Sơn đưa báo cáo của một phiên khác (dựa trên ghi chú phát h�
   `fc14bae`, `f9318d9`, `a4c4123`, `9ed9079`…) nằm trong "X++" và "DisplayX", lõi hiển thị viết lại bằng mã gốc mà họ
   thêm ngày 10/11 trong các commit gộp rất lớn. AGVN vẫn dùng X server Java cũ, không có các tệp đó.
 - **Đã có cách riêng ở AGVN:** thiết bị nhập ảo của Xiaomi bị nhận là tay cầm (`e104c8d`; AGVN: `AgvnGamepadCheck`).
-- **Chưa lấy, cần máy để thử vì đụng tới nhập liệu của mọi game:** chuột ngoài không chạy trên vài máy (`4f9d0f8`,
-  `451fa23`, `88d28ea`: `requestFocus` cho vùng chạm khi khoá con trỏ), D-pad của tay cầm nguồn hỗn hợp (`8fd8ec0`),
-  phím từ thiết bị lai (`6479646`). AGVN chưa có báo cáo nào về các lỗi này.
+- **Đã lấy sau bản 0.1.148, chưa thử máy:** chuột ngoài không chạy trên vài máy. `88d28ea` (máy từ chối cho game giữ
+  chuột thì xin lại) nằm trong `AgvnMouseHold`. `4f9d0f8` và `451fa23` gọi `requestFocus` cho vùng chạm, vì Android đưa
+  chuột bị giữ tới ô đang được chọn; ở AGVN làm vậy thì bộ phím ảo mất cần analog của tay cầm và ô gõ chữ mất bàn phím,
+  nên thay bằng cách không đổi ô được chọn: không ô nào nhận chuột thì chính màn game nhận (`onTrackballEvent`).
+- **Đã lấy sau bản 0.1.148:** cò L2/R2 của tay cầm gửi bằng phím, như Switch Pro (`387e33c4`).
+- **Chưa lấy:** D-pad của tay cầm nguồn hỗn hợp (`8fd8ec0`), phím từ thiết bị lai (`6479646`). AGVN đã có cách riêng
+  (`AgvnInputDevices.gamepadKey`, `AgvnGamepadCheck`) và chưa có báo cáo nào về các lỗi này.
 - **Không cần:** kho GOG/itch/Steam, LSFG/WFG (sinh khung hình), cập nhật gia tăng, PulseAudio 17.
 - Ludashi đổi sang GPLv3 từ 11/11/2026 (`7fbbe7c`); commit trước đó vẫn MIT. Lấy mã sau mốc đó phải ghi trong
   `LICENSES.md`.

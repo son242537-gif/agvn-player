@@ -483,6 +483,13 @@ Người chơi nối bàn phím và chuột không dây nhưng game không nhậ
   hình cảm ứng" bật (hồ sơ game): chạm ở đâu thì bấm ở đó, và màn hình game không bao giờ vẽ con trỏ. Giờ con trỏ hiện
   khi chuột thật hay bàn di chuột (touchpad) di, bấm hay lăn, và ẩn lại khi ngón tay chạm màn hình, nên chơi bằng tay
   vẫn như cũ (`AgvnMouseCursor`). Game không giả lập cảm ứng thì vẫn hiện con trỏ như trước.
+- **Chuột ngoài hết ăn khi không có ô nào được chọn, và trên máy không cho giữ chuột ngay (sau bản 0.1.148, chưa thử
+  máy):** ẩn phím ảo (👁), game không hiện phím ảo lúc mở, hay đang gõ chữ thì không ô nào của game được chọn, nên chuột
+  bị giữ không tới đâu, và Android còn đổi nó thành phím mũi tên. Giờ chính màn game nhận chuột đó (`onTrackballEvent`).
+  Vài máy từ chối cho giữ chuột lúc màn game vừa hiện, nên chuột chỉ là con trỏ và góc nhìn đứng ở mép màn hình: app xin
+  lại sau 0,1 giây, và mỗi khi chuột còn tới như một con trỏ (`AgvnMouseHold`).
+  - Thử máy: cắm chuột thật, mở game góc nhìn thứ nhất có khoá con trỏ: xoay được mãi một chiều. Mở menu của app rồi
+    đóng: vẫn xoay được. Bấm 👁 ẩn phím ảo: vẫn xoay và bấm được. Hiện phím ảo lại: phím ảo và cần tay cầm vẫn ăn.
 
 ## Chữ vẽ bằng DirectWrite không hiện (game Windows)
 
