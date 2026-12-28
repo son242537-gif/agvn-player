@@ -249,6 +249,9 @@ android {
 
     testOptions {
         unitTests.returnDefaultValues = true
+        // The tests also read assets, strings, scripts and docs, and Gradle does not know which: after a change in one of
+        // those alone it would hand out the result of the run before
+        unitTests.all { test -> test.outputs.upToDateWhen { false } }
     }
 
     buildFeatures {
