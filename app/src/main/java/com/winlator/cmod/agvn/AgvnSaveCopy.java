@@ -117,9 +117,9 @@ public class AgvnSaveCopy implements AutoCloseable {
         return entries.size();
     }
 
-    /** True when {@link #finish} will put one of them over another. */
+    /** True when {@link #finish} will put one of them over another, logs aside. */
     boolean replaces() {
-        for (File to : entries.keySet()) if (to.exists()) return true;
+        for (File to : entries.keySet()) if (to.exists() && !LOG.matcher(to.getName()).matches()) return true;
         return false;
     }
 

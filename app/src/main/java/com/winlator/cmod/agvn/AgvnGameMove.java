@@ -1,9 +1,12 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.app.Activity;
 import android.content.Context;
 import android.util.Log;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
 
 import com.winlator.cmod.R;
 import com.winlator.cmod.container.Container;
@@ -23,10 +26,10 @@ import java.util.function.Supplier;
 /**
  * Moving a game to another container, so it runs on that container's Wine ({@link AgvnWine10}). The move is asked for
  * while the game runs, or from "Tự sửa lỗi" ({@link #request}: extra agvnMoveTo), and done at the game's next start,
- * before anything reads it ({@link #pending}, from XServerDisplayActivity): a running game writes its settings back to
- * its file when it ends. Its file, its icon, its saves in the Windows user folder (AgvnSaveLocations) and Unity's
- * PlayerPrefs (AgvnSavePrefs) go over; the game's own folder stays where it is, saves in it included. A game whose saves
- * cannot all be copied (a full phone) does not move, and the player is told.
+ * before anything reads it ({@link #prepare}, {@link #pending}): a running game writes its settings back to its file when
+ * it ends. Its file, its icon, its saves in the Windows user folder (AgvnSaveLocations) and Unity's PlayerPrefs
+ * (AgvnSavePrefs) go over; the game's own folder stays where it is, saves in it included. A game whose saves cannot all
+ * be copied (a full phone) does not move, and the player is told.
  */
 public final class AgvnGameMove {
     private static final String TAG = "AGVN", PROFILE = "profile/";
@@ -44,31 +47,65 @@ public final class AgvnGameMove {
 
     private static volatile String note;
 
-    /** At the start of {@code s}: the moved game when a move was asked for and is done, else null. Never throws. */
+    /**
+     * The last step before a library start (PreLaunchCheck): the move asked for, off the main thread, then {@code next}.
+     * The saves may be hundreds of MB, and those they replace are zipped too: done as the game's screen opened, that left
+     * it black for so long that Android offered to close the app.
+     */
+    static void prepare(Activity a, Shortcut s, Runnable next) {
+        if (s.getExtra(EXTRA_TO).isEmpty() || AgvnRunMode.isLight(s)) {
+            next.run();
+            return;
+        }
+        AlertDialog working = new AlertDialog.Builder(a).setMessage(R.string.agvn_save_working).setCancelable(false).show();
+        List<String> told = new ArrayList<>();
+        AgvnSaveDialogs.read(a, () -> pending(a, s, told), moved -> {
+            working.dismiss();
+            if (told.isEmpty()) next.run();
+            else new AlertDialog.Builder(a).setMessage(String.join("\n\n", told)).setPositiveButton(android.R.string.ok, null)
+                    .setOnDismissListener(d -> next.run()).show();
+        }, next);
+    }
+
+    /**
+     * For a start that did not come by the library (a home-screen icon, Big Picture), from XServerDisplayActivity: the
+     * moved game when a move was asked for and is done, else null. Never throws.
+     */
     public static Shortcut pending(Context ctx, Shortcut s) {
+        List<String> told = new ArrayList<>();
+        Shortcut moved = pending(ctx, s, told);
+        if (!told.isEmpty()) Toast.makeText(ctx, String.join("\n\n", told), Toast.LENGTH_LONG).show();
+        return moved;
+    }
+
+    /** As above; {@code told} gets what the player is to know. */
+    private static Shortcut pending(Context ctx, Shortcut s, List<String> told) {
         String to = s != null ? s.getExtra(EXTRA_TO) : "";
         if (to.isEmpty()) return null;
+        Shortcut moved = null;
         try {
-            s.putExtra(EXTRA_TO, null);
-            s.saveData();
             Container target = new ContainerManager(ctx).getContainerById(Integer.parseInt(to.trim()));
             if (target == null || target.id == s.container.id) return null;
-            Shortcut moved = null;
             try {
                 moved = move(s, target);
             } catch (IOException e) {
                 stays(ctx, s, target, e);
+                told.add(ctx.getString(R.string.agvn_nc_luu_not_moved));
             }
             if (moved != null) AgvnGoodConfig.moved(ctx, s, moved); // "Tự sửa lỗi"'s state of it, a fix on trial too
             if (moved != null && AgvnSaveDialogs.prefsUnknown(s)) { // the other Wine has its registry still
                 note = "Đã chuyển game sang Wine khác, trừ PlayerPrefs: không đọc được tên hãng và tên game (app.info)";
-                Toast.makeText(ctx, R.string.agvn_nc_luu_prefs_left, Toast.LENGTH_LONG).show();
+                told.add(ctx.getString(R.string.agvn_nc_luu_prefs_left));
             }
-            return moved;
         } catch (RuntimeException e) {
             Log.w(TAG, "game not moved", e);
-            return null;
+        } finally {
+            // not before: a move cut short, for the app was closed meanwhile, is made at the next start then
+            Shortcut now = moved != null ? moved : s;
+            now.putExtra(EXTRA_TO, null);
+            now.saveData();
         }
+        return moved;
     }
 
     /** For su-kien.txt, once the session has one: why the game did not move, or null. */
@@ -92,7 +129,6 @@ public final class AgvnGameMove {
         tried.remove(fix);
         state.setProperty(AgvnGoodConfig.TRIED, String.join(",", tried));
         AgvnGoodConfig.save(ctx, s, state);
-        Toast.makeText(ctx, R.string.agvn_nc_luu_not_moved, Toast.LENGTH_LONG).show();
     }
 
     /**

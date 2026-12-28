@@ -89,6 +89,17 @@ public class AgvnGameMoveTest {
         assertEquals("played on there", unzipped("1.sav"));
     }
 
+    @Test
+    public void aLogThatDiffersIsNoSaveToKeep() throws Exception {
+        save(from, "1.sav", "one", THEN);
+        save(from, "Player.log", "the last run", THEN + 5000); // Unity writes it at every start
+        save(to, "1.sav", "one", THEN);
+        save(to, "Player.log", "an older run", THEN);
+        move(null);
+        assertEquals("the last run", read(to, "Player.log"));
+        assertFalse(keep.exists()); // all the saves were zipped for it
+    }
+
     private String unzipped(String name) throws Exception {
         File dir = tmp.newFolder();
         try (AgvnSaveCopy copy = new AgvnSaveCopy()) {
