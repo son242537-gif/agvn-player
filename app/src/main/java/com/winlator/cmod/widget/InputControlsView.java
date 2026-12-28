@@ -829,6 +829,7 @@ public class InputControlsView extends View {
                 ExternalControllerBinding controllerBinding = controller.getControllerBinding(event.getKeyCode());
                 
                 if (controllerBinding != null) {
+                    controller.updateStateFromKeyEvent(event); // AGVN: or the next move of a stick lets go an L2 or R2 sent as a key
                     int action = event.getAction();
 
                     if (action == KeyEvent.ACTION_DOWN) {
