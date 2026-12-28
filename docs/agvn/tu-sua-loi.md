@@ -1615,11 +1615,13 @@ E AndroidRuntime:   at com.winlator.cmod.widget.InputControlsView.onTouchEvent(I
   - lúc đặt ngón, ngón nào còn trong mảng mà không còn trên màn hình (không có trong sự kiện) thì bị bỏ, và nút chuột nó
     đang giữ được nhả (`dropFinger`);
   - số ngón được đếm lại từ mảng sau mỗi thay đổi (`countFingers`), nên không lệch được nữa;
-  - ngón số 1 so thời điểm với một ngón khác đang có trên touchpad, không đọc thẳng ngón 0;
+  - ngón số 1 so thời điểm với một ngón khác đang có trên touchpad, không đọc thẳng ngón 0 (nay là `AgvnTouchPress`, xem
+    dưới);
   - khi Android lấy lại cử chỉ (`ACTION_CANCEL`, như vuốt từ mép màn hình), nút chuột các ngón đang giữ được nhả;
   - lỗi khác lúc xử lý chạm thì ghi `touch not handled` vào `logcat -s AGVN` và một dòng `Lỗi xử lý chạm, đã bỏ qua: …`
     vào `su-kien.txt`, rồi bỏ các ngón: một lần chạm không bao giờ tắt app nữa.
-- **Test:** không có unit test (cần View và X server). Thử trên máy.
+- **Test:** `TouchpadView` không có unit test (cần View và X server); cú nhấn của chế độ màn cảm ứng có
+  `AgvnTouchPressTest`. Còn lại thử trên máy.
 - **Thử máy** (chế độ touchpad, có nút điều khiển ảo):
   1. chạm dồn dập 20 lần trong 2 giây rồi vuốt hai ngón;
   2. giữ một ngón trên nút ảo, ngón kia chạm và vuốt vùng game;
@@ -1634,6 +1636,13 @@ E AndroidRuntime:   at com.winlator.cmod.widget.InputControlsView.onTouchEvent(I
   gần rồi nhấc, chưa cuộn nấc nào, thì ngón đang giữ đồ vẫn kéo tiếp được. Hai ngón xa nhau (chế độ màn cảm ứng) thì
   ngón di chuyển là ngón kéo: lòng bàn tay đặt sẵn không chặn ngón chơi; đổi lại, ngón đang giữ yên món đồ mất món đó
   nếu ngón kia trượt quá 200 ms.
+- **Sau bản 0.1.148 (`AgvnTouchPress`, chế độ màn cảm ứng):** mỗi cú nhấn trái có chỗ nhấn và lúc nhả của riêng nó, và
+  luôn nhả trước cú nhấn sau. Trước đó mọi ngón dùng chung một cờ và một chỗ:
+  - chạm một cái rồi chạm hai ngón trong khoảng 70 ms là kẹt nút trái (1.408 trong 3.200 kiểu đã thử), Android lấy mất
+    cú chạm thì nút trái giữ tới lần chạm sau;
+  - ngón số 2, 3 không nhấn được gì (hai ngón đầu đang ở phím ảo): giờ ngón nào ở một mình trên hình cũng nhấn;
+  - lần kéo đầu bên cạnh bàn tay đặt sẵn bắt đầu ở chỗ bàn tay: giờ nút nhả ở đó, và cú kéo bắt đầu ở chỗ ngón tay đặt
+    xuống. Cú vuốt chưa quá 200 ms bên cạnh bàn tay thì vẫn không thành kéo.
 
 ## Game chỉ vẽ bằng OpenGL, và nhật ký riêng cạnh file chạy (bản 0.1.50)
 
