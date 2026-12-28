@@ -135,7 +135,7 @@ def aapt2(root, args):
     print("package: name='%(package)s' versionCode='%(code)s' versionName='%(name)s' x='35'" % facts(args[-1]))
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and len(sys.argv) > 1:  # started without a program, as if it were a test, it does nothing
     ROOT = os.environ["AGVN_BAN_GIA"]
     with open(os.path.join(ROOT, sys.argv[1] + ".log"), "a", encoding="utf-8") as log:
         log.write(" ".join(sys.argv[2:]) + "\n")
