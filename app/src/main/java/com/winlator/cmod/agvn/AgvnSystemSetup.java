@@ -41,7 +41,7 @@ final class AgvnSystemSetup extends AgvnSystemInstall {
     private static final long MB = 1_000_000L, LOG_BYTES = 64 << 10;
     /**
      * The two big packages, packed and as they lie on the phone (4 KB blocks), measured with 7-Zip on those of
-     * scripts/agvn/pins.txt. AgvnSystemInstallTest fails when a package is changed and its numbers here are not.
+     * scripts/agvn/pins.txt. AgvnSystemPackageTest fails when a package is changed and its numbers here are not.
      */
     static final long SYSTEM_PACKED = 193_425_249L, PROTON_PACKED = 73_570_637L;
     private static final long SYSTEM = 893 * MB, PROTON = 516 * MB;
