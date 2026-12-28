@@ -467,6 +467,8 @@ Từ bản 0.1.39 (`AgvnGracefulExit`). Phiếu ngày 08/10/2026: khách cập n
   "Tự sửa lỗi" chỉ đọc những gì Wine và nhật ký Unity đã ghi tới lúc app bảo game đóng (`AgvnClosing`). Crash đến sau đó
   không tính: thư viện không hỏi, cấu hình vẫn được giữ là chạy tốt, cách sửa đang thử không bị gỡ. Crash đã bắt đầu
   trước đó thì vẫn tính.
+- **Thời gian chơi tính tới lúc bấm Thoát** (`AgvnSessionTrack.seconds`, từ 29/12/2026): trước đó 5 giây chờ game đóng
+  cũng bị tính, nên ai thoát ở giây 5-9, lúc game chưa kịp hiện, có thể bị hỏi "Game tắt ngay sau khi mở".
 - **Nhật ký:** `su-kien.txt` có `Thoát: game tự đóng sau … ms`, `Thoát: game mở hộp hỏi khi đóng, app tắt game`,
   `Thoát: người chơi bấm "Tắt ngay" sau … ms` hoặc `Thoát: game không tự đóng sau 5 giây, app tắt game`. Game văng lúc
   đóng thì có thêm dòng `… lúc app đang đóng game: không tính là lỗi`; `crash.txt`, `unity-crash.txt` vẫn được chép.

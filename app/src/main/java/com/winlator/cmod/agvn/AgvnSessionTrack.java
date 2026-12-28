@@ -328,8 +328,10 @@ public final class AgvnSessionTrack {
         return startMs;
     }
 
+    /** Seconds from the game's start to {@code nowMs}, or to its end ({@link #noteEnd}): not the app's wait after it. */
     static long seconds(long nowMs) {
-        return startMs > 0 ? Math.max(0, nowMs - startMs) / 1000 : 0;
+        long end = endMs != 0 ? Math.min(endMs, nowMs) : nowMs;
+        return startMs > 0 ? Math.max(0, end - startMs) / 1000 : 0;
     }
 
     /** Frames the game drew into its window or presented since the last call. */
