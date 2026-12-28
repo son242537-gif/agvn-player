@@ -23,14 +23,17 @@ import com.winlator.cmod.agvn.AgvnUnpackException.Reason;
 import java.io.File;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Supplier;
 
 /**
  * "Thêm từ tệp nén": unpacks the archive the player picked into internal storage/AGVN ({@link AgvnUnpack}) behind a
  * dialog with the percent done, the file being written and "Hủy". The screen stays on while the dialog shows; when the
  * player goes to another app the work goes on ({@link AgvnUnpackService}) and its end is told by a notification. The
- * password is asked only when the archive turns out to be locked ({@link AgvnUnpackPassword}), again after a wrong
- * one.
+ * password is asked only when the archive turns out to be locked and none the app can think of opens it
+ * ({@link AgvnUnpackKeys}, {@link AgvnUnpackPassword}), again after a wrong one.
  */
 public final class AgvnUnpackDialog {
     /** One archive at a time. */
@@ -60,10 +63,10 @@ public final class AgvnUnpackDialog {
 
     /** {@code password}: tried first (the outer archive's, for one found inside it), or null. */
     static void start(MainActivity activity, File archive, String password, Done done) {
-        new AgvnUnpackDialog(activity, archive, done).run(password, password != null);
+        new AgvnUnpackDialog(activity, archive, done).run(password, true);
     }
 
-    /** {@code guessed}: the password was not typed for this archive, so a wrong one is asked for as if none was given. */
+    /** {@code guessed}: not typed by the player: others are tried too, then it is asked for as if none was given. */
     private void run(String password, boolean guessed) {
         if (a.isFinishing() || a.isDestroyed()) return;
         int pad = (int) (20 * a.getResources().getDisplayMetrics().density);
@@ -126,11 +129,28 @@ public final class AgvnUnpackDialog {
                 return cancel.get();
             }
         };
+        // what the player copied last: read only while the app is on the screen, and said, as Android 12 says it too
+        Supplier<String> copied = () -> {
+            FutureTask<String> read = new FutureTask<>(() -> {
+                String text = a.getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED) ? AgvnUnpackPassword.copied(a) : null;
+                if (text != null) percent.setText(R.string.agvn_nc_unpack_trying_copied);
+                return text;
+            });
+            main.post(read);
+            try {
+                return read.get(3, TimeUnit.SECONDS);
+            } catch (Exception e) {
+                read.cancel(false);
+                return null;
+            }
+        };
         WORK.execute(() -> {
+            AgvnUnpackKeys keys = new AgvnUnpackKeys(key -> AgvnUnpack.extract(archive, key, AgvnGameImporter.getGamesRoot(), sevenZip, listener),
+                    AgvnPasswords.of(app));
             AgvnUnpack.Result result = null;
             AgvnUnpackException error = null;
             try {
-                result = AgvnUnpack.extract(archive, password, AgvnGameImporter.getGamesRoot(), sevenZip, listener);
+                result = guessed ? keys.guess(password, copied) : keys.typed(password);
             } catch (AgvnUnpackException e) {
                 error = e;
             } catch (Throwable t) { // never leaves the dialog up
@@ -146,7 +166,7 @@ public final class AgvnUnpackDialog {
                 if (gone) return; // the folder is in AGVN: "Thêm game" finds it
                 dialog.dismiss();
                 if (unpacked == null) failed(guessed ? null : password, failure);
-                else done.onUnpacked(unpacked, password);
+                else done.onUnpacked(unpacked, keys.opened);
             });
         });
     }

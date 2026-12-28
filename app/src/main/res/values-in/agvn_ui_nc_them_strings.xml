@@ -11,4 +11,9 @@
     <string name="agvn_nc_fm_drive_z_refused">Ini bagian sistem aplikasi; tanpa ini game tidak bisa berjalan. Di sini hanya bisa melihat dan menyalin keluar, tidak bisa menghapus atau mengubah.</string>
     <string name="agvn_nc_inner_pick">Ada beberapa arsip di dalamnya. Yang mana game-nya?</string>
     <string name="agvn_nc_unpack_maybe_damaged">Kalau kata sandinya sudah pasti benar, mungkin file arsip rusak karena unduhannya belum lengkap.</string>
+    <string name="agvn_nc_unpack_trying_copied">Mencoba kata sandi yang baru Anda salin…</string>
+    <string name="agvn_nc_passwords_title">Kata sandi arsip yang diingat</string>
+    <string name="agvn_nc_passwords_summary">Dicoba otomatis saat ada file arsip yang berkata sandi. Hanya disimpan di ponsel ini. Ketuk untuk menghapus.</string>
+    <string name="agvn_nc_passwords_forget">Hapus kata sandi yang diingat?</string>
+    <string name="agvn_nc_passwords_forget_message">Lain kali ada file arsip yang berkata sandi, Anda harus memasukkannya lagi.</string>
 </resources>

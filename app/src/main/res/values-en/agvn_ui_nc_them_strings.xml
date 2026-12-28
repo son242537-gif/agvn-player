@@ -11,4 +11,9 @@
     <string name="agvn_nc_fm_drive_z_refused">This is the app\'s own system; games cannot run without it. Here you can look and copy things out, not delete or change them.</string>
     <string name="agvn_nc_inner_pick">There are several archives inside. Which one is the game?</string>
     <string name="agvn_nc_unpack_maybe_damaged">If you are sure the password is right, the archive may be damaged because the download was incomplete.</string>
+    <string name="agvn_nc_unpack_trying_copied">Trying the password you just copied…</string>
+    <string name="agvn_nc_passwords_title">Remembered archive passwords</string>
+    <string name="agvn_nc_passwords_summary">The app tries them on the next locked archive. Kept on this phone only. Tap to delete them.</string>
+    <string name="agvn_nc_passwords_forget">Delete the remembered passwords?</string>
+    <string name="agvn_nc_passwords_forget_message">Next time an archive has a password, you will have to enter it again.</string>
 </resources>

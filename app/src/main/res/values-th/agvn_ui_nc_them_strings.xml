@@ -11,4 +11,9 @@
     <string name="agvn_nc_fm_drive_z_refused">นี่คือส่วนระบบของแอป ถ้าไม่มีส่วนนี้เกมจะเล่นไม่ได้ ที่นี่ดูและคัดลอกออกไปได้เท่านั้น ลบหรือแก้ไขไม่ได้</string>
     <string name="agvn_nc_inner_pick">ข้างในมีไฟล์บีบอัดหลายไฟล์ ไฟล์ไหนคือเกม?</string>
     <string name="agvn_nc_unpack_maybe_damaged">หากแน่ใจว่าใส่รหัสผ่านถูกแล้ว ไฟล์บีบอัดอาจเสียเพราะดาวน์โหลดไม่ครบ</string>
+    <string name="agvn_nc_unpack_trying_copied">กำลังลองรหัสผ่านที่คุณเพิ่งคัดลอก…</string>
+    <string name="agvn_nc_passwords_title">รหัสผ่านไฟล์บีบอัดที่จำไว้</string>
+    <string name="agvn_nc_passwords_summary">แอปจะลองใช้เองเมื่อเจอไฟล์บีบอัดที่มีรหัสผ่าน เก็บไว้ในเครื่องนี้เท่านั้น แตะเพื่อลบ</string>
+    <string name="agvn_nc_passwords_forget">ลบรหัสผ่านที่จำไว้ไหม</string>
+    <string name="agvn_nc_passwords_forget_message">ครั้งต่อไปที่เจอไฟล์บีบอัดที่มีรหัสผ่าน คุณต้องใส่รหัสผ่านใหม่</string>
 </resources>

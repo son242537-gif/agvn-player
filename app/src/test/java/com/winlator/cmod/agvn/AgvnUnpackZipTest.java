@@ -188,6 +188,22 @@ public class AgvnUnpackZipTest {
     }
 
     @Test
+    public void anEmptyLockedFileProvesNoPassword() throws Exception {
+        File z = zip("Rong.zip", "pw", EncryptionMethod.ZIP_STANDARD, "empty.txt", "", "b.txt", "0123456789");
+        // ZipCrypto checks one byte of a password: one that passes it at the empty file, and is wrong
+        String lucky = null;
+        for (int i = 0; lucky == null; i++) {
+            try (ZipFile probe = new ZipFile(z, ("sai" + i).toCharArray())) {
+                probe.getInputStream(probe.getFileHeader("empty.txt")).close();
+                lucky = "sai" + i;
+            } catch (net.lingala.zip4j.exception.ZipException e) {
+                assertTrue("empty.txt is not locked", i < 100_000);
+            }
+        }
+        assertEquals(Reason.WRONG_PASSWORD, failure(z, lucky).reason);
+    }
+
+    @Test
     public void cancelAndNoRoomLeaveNothingBehind() throws Exception {
         File z = zip("Game.zip", null, null, "Game.exe", "MZ", "data/a.dat", "0123456789");
         AgvnUnpack.Listener stop = new AgvnUnpack.Listener() {

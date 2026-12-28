@@ -11,4 +11,9 @@
     <string name="agvn_nc_fm_drive_z_refused">这是应用自身的系统，没有它游戏无法运行。这里只能查看和复制出去，不能删除或修改。</string>
     <string name="agvn_nc_inner_pick">里面有多个压缩包，哪个是游戏？</string>
     <string name="agvn_nc_unpack_maybe_damaged">如果确定密码没有输错，可能是压缩包下载不完整而损坏了。</string>
+    <string name="agvn_nc_unpack_trying_copied">正在尝试你刚复制的密码…</string>
+    <string name="agvn_nc_passwords_title">已记住的压缩包密码</string>
+    <string name="agvn_nc_passwords_summary">遇到有密码的压缩包时，应用会自动尝试。只保存在本机。点击可删除。</string>
+    <string name="agvn_nc_passwords_forget">删除已记住的密码？</string>
+    <string name="agvn_nc_passwords_forget_message">下次遇到有密码的压缩包时，需要重新输入。</string>
 </resources>

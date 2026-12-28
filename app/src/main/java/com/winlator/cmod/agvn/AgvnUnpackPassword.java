@@ -2,6 +2,7 @@
 package com.winlator.cmod.agvn;
 
 import android.content.ClipData;
+import android.content.ClipDescription;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.text.InputType;
@@ -74,6 +75,17 @@ final class AgvnUnpackPassword {
             input.setSelection(input.length());
         });
         input.requestFocus();
+    }
+
+    /** What the player copied last, when it is text; a picture or a file is not read at all. */
+    static String copied(Context ctx) {
+        try {
+            ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipDescription about = cm != null ? cm.getPrimaryClipDescription() : null;
+            return about != null && about.hasMimeType("text/*") ? clipboard(ctx) : null;
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     private static String clipboard(Context ctx) {

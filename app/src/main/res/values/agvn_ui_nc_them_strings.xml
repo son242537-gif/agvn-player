@@ -11,4 +11,9 @@
     <string name="agvn_nc_fm_drive_z_refused">Đây là phần hệ thống của app, thiếu nó thì game không chạy được. Ở đây chỉ xem và chép ra, không xóa hay sửa được.</string>
     <string name="agvn_nc_inner_pick">Bên trong có nhiều tệp nén. Tệp nào là game?</string>
     <string name="agvn_nc_unpack_maybe_damaged">Nếu bạn chắc là đã nhập đúng thì có thể tệp nén bị hỏng do tải về chưa trọn vẹn.</string>
+    <string name="agvn_nc_unpack_trying_copied">Đang thử mật khẩu bạn vừa chép…</string>
+    <string name="agvn_nc_passwords_title">Mật khẩu tệp nén đã nhớ</string>
+    <string name="agvn_nc_passwords_summary">App tự thử khi gặp tệp nén có mật khẩu. Chỉ lưu trong máy này. Chạm để xóa.</string>
+    <string name="agvn_nc_passwords_forget">Xóa mật khẩu đã nhớ?</string>
+    <string name="agvn_nc_passwords_forget_message">Lần sau gặp tệp nén có mật khẩu, bạn sẽ phải nhập lại.</string>
 </resources>
