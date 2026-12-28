@@ -38,7 +38,7 @@ phải tệp này.
 | Bản cho mọi máy đã chuẩn bị, **anh chưa đăng** | 0.1.119 (code 133) trên nhánh phát hành: RTP 2000/2003, C2, menu KiriKiri tiếng Việt, C1 bật. Chuẩn bị làm bản thử; ngày 03/12/2026 anh Sơn bảo đưa thẳng cho mọi máy ("cập nhật bản thật lên cùng ver bản thử"). Bản thử 133 chưa từng được đăng |
 | Bản phát hành `thanh-phan-1` | đã có đủ ba tệp: Proton 11.0-3, Proton 10.0-4, Wine Mono 9.3.1 |
 | Bản phát hành `ho-so-game` (danh sách cấu hình game, C2) | chưa có; anh tạo khi muốn đưa danh sách mới tới người chơi |
-| Bản dự phòng để quay về | `agvn/backup-0.1.115` |
+| Bản dự phòng để quay về | `agvn/backup-0.1.147` |
 | `agvn/main` | cũ (`425772ef`); chỉ anh gộp qua PR, phiên cloud không đẩy thẳng |
 
 - **Làm tiếp trên nhánh phát hành ở trên**, kể cả khi phiên mới được tạo với một nhánh `claude/...` khác: lấy nhánh

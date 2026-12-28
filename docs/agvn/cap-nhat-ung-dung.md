@@ -71,22 +71,31 @@ powershell -ExecutionPolicy Bypass -File .\tools\agvn\rut-ban.ps1 -Ban 0.1.149-t
 
 Android không cài đè bản có mã thấp hơn, nên "quay về" nghĩa là **phát hành lại mã nguồn cũ với mã phiên bản cao hơn**.
 
-- **Bản dự phòng hiện tại:** 0.1.115 (mã 117), commit `952b1794`.
-  - Nhánh giữ mã nguồn: `agvn/backup-0.1.115` (cũng là thẻ `v0.1.115`).
+- **Bản dự phòng hiện tại:** 0.1.147 (mã 161), commit `c3e5e3df`, chọn ngày 29/12/2026. Mọi máy nhận nó từ 19/12, hơn
+  4.400 lượt tải trong chín ngày, và tới 25/12 chưa ca hỗ trợ nào cho thấy app hỏng với mọi game.
+  - Nhánh giữ mã nguồn: `agvn/backup-0.1.147` (cũng là thẻ `v0.1.147`).
   - APK đã ký, đường dẫn cố định, không đổi khi có bản mới:
-    `https://github.com/son242537-gif/agvn-player/releases/download/v0.1.115/AGVN-Player.apk`
+    `https://github.com/son242537-gif/agvn-player/releases/download/v0.1.147/AGVN-Player.apk`
+    (SHA-256 `71fb55ddea6724ca99a088f6a3d3b11d1a5a50f82db76d5b616ea2426005b8b4`).
+  - Bản dự phòng trước đó vẫn còn: 0.1.115 (mã 117), nhánh `agvn/backup-0.1.115`, APK ở trang của thẻ `v0.1.115`
     (SHA-256 `5094fa791f335b0b9cb029538e41d722fe364384b9e0e66b4e09bd3dcf92bd1c`).
 - **Một máy muốn quay về ngay:** gỡ app rồi cài APK ở đường dẫn trên. Gỡ app thì mất cài đặt và thư viện trong app;
   thư mục game trên bộ nhớ máy vẫn còn, thêm lại là được. Không gỡ thì Android từ chối cài bản mã thấp hơn.
 - **Mọi máy quay về, không ai phải gỡ app:**
-  1. Phiên cloud tạo commit trên nhánh `agvn/backup-0.1.115`: chỉ tăng `AGVN_VERSION_CODE` lên cao hơn mọi bản đã
-     đăng (cả bản thử) và đặt `AGVN_VERSION_NAME` mới, kèm ghi chú phát hành.
-  2. Trên PC: `git fetch origin`, `git checkout agvn/backup-0.1.115`, `git pull`, rồi chạy script như thường.
+  1. Phiên cloud tạo commit trên nhánh `agvn/backup-0.1.147`: chỉ tăng `AGVN_VERSION_CODE` lên cao hơn mọi bản đã
+     đăng (cả bản thử, cả bản đã rút) và đặt `AGVN_VERSION_NAME` mới, kèm ghi chú phát hành. Nhánh này mang script đăng
+     bản của lúc đó. Muốn có đủ các bước kiểm hiện nay thì lấy bộ mới vào cùng commit (đã thử: mọi bài thử nhẹ đạt):
+     `git checkout origin/<nhánh phát hành> -- "tools/agvn/*.ps1" tools/agvn/chay-thu-nhe.py tools/agvn/tests/test_renpy7_start.py`
+  2. Trên PC: `git fetch origin`, `git checkout agvn/backup-0.1.147`, `git pull`, rồi chạy script như thường.
   3. Máy nào cũng nhận nó như một bản cập nhật bình thường. Cài đặt và game của người chơi giữ nguyên.
 - **Bản vá gấp trong lúc nhánh chính đang có việc lớn chưa thử:** cũng làm trên nhánh dự phòng, chỉ lấy đúng commit
   cần vá, rồi phát hành từ đó.
-- Khi một bản mới đã chạy ổn trên mọi máy, bản đó thành bản dự phòng mới: tạo nhánh `agvn/backup-<phiên bản>` tại
-  commit của nó và sửa ba dòng ở mục "Bản dự phòng hiện tại".
+- **Xem lại mỗi tháng:** bản nào đã chạy ổn vài ngày trên mọi máy, không ai báo lỗi nặng, thì thành bản dự phòng mới.
+  Đừng chọn bản vừa ra, vì có lỗi vài ngày sau mới lộ. Tạo nhánh tại đúng commit của nó bằng
+  `git push origin v<phiên bản>:refs/heads/agvn/backup-<phiên bản>`, rồi sửa mục "Bản dự phòng hiện tại" ở trên và dòng
+  "Going back" trong `CLAUDE.md`. Script đăng bản nhắc việc này khi bản dự phòng đã cũ hơn một tháng.
+- **Chọn xong thì thử một lần:** làm bước 1 và 2 ở trên nhưng đăng bằng `-BanThu`. Trên một máy đã bật "Nhận bản thử", có
+  game và save, cập nhật ngay trong app, rồi mở lại game và nạp save cũ. Như vậy lúc cần mới chắc là quay về được.
 
 ## Đăng bản mới (trên PC của anh Sơn)
 

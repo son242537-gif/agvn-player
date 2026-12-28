@@ -229,3 +229,13 @@ if ($BanThu) {
     Write-Host "Xong: AGVN Player $name đã đăng. Trên điện thoại: Cài đặt > Cập nhật ứng dụng > Kiểm tra cập nhật." -ForegroundColor Green
 }
 Write-Host "Muốn cài bằng cáp thì dùng đúng APK này: adb install -r $apk"
+# The version to go back to gets old unnoticed: said here once the last one chosen is more than a month old
+$kept = "$(git for-each-ref --sort=-creatordate --count=1 --format='%(creatordate:unix) %(refname:lstrip=3)' 'refs/remotes/origin/agvn/backup-*')"
+if ($kept -match '^(\d+) (.+)$') {
+    $days = [math]::Floor(([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() - [long]$Matches[1]) / 86400)
+    if ($days -gt 31) {
+        Write-Host ("Nhắc: bản dự phòng $($Matches[2]) đã cũ $days ngày. Bản nào chạy ổn vài ngày, không ai báo lỗi nặng, " +
+            "thì lấy làm bản dự phòng mới: mục 'Quay về bản cũ khi bản mới lỗi' trong " +
+            "docs\agvn\cap-nhat-ung-dung.md.") -ForegroundColor Yellow
+    }
+}

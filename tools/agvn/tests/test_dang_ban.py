@@ -4,6 +4,7 @@ The script itself runs, in Windows PowerShell, in the made-up world of ban_gia.p
 """
 import os
 import sys
+import time
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -112,6 +113,18 @@ class Publishing(unittest.TestCase):
         self.assertEqual(1, code, said)
         self.assertIn("HỎNG  APK tải về khác dung lượng", said)
         self.assertIn("rut-ban.ps1 -Ban 0.1.149", said)
+
+    def test_a_version_to_go_back_to_older_than_a_month_is_said(self):
+        words = "bản dự phòng agvn/backup-0.1.%d đã cũ"
+        for code, name, backup, days in (165, "0.1.150", 100, 40), (166, "0.1.151", 148, 3):
+            self.world.version(code, name)
+            self.world.env["GIT_COMMITTER_DATE"] = "@%d +0000" % (time.time() - days * 86400)
+            self.world.commit()
+            self.world.git("push", "-q", "origin", "main", "main:refs/heads/agvn/backup-0.1.%d" % backup)
+            code, said = self.world.run("dang-ban-cap-nhat.ps1")
+            self.assertEqual(0, code, said)
+            self.assertEqual(days == 40, words % 100 + " 40 ngày" in said, said)
+            self.assertNotIn(words % 148, said)
 
     def test_a_code_below_the_test_build_stops_it(self):
         self.world.publish(170, "0.1.149-thu170", "ban-thu")
