@@ -294,7 +294,7 @@
     },
     "report-artifacts": {
       "title": "Gambar ada bintik hitam, area hitam, garis, atau warna salah",
-      "cause": "Bintik hitam dan area hitam biasanya karena driver grafis salah menggambar satu langkah (buffer kedalaman LRZ, kompresi gambar UBWC, atau memori tile Turnip), karena texture terkompresi yang tidak bisa dibaca GPU, atau karena versi DXVK belum cocok dengan driver."
+      "cause": "Bintik hitam dan area hitam biasanya karena driver grafis salah menggambar satu langkah (buffer kedalaman LRZ, kompresi gambar UBWC, atau memori tile Turnip), karena texture terkompresi yang tidak bisa dibaca GPU, atau karena versi DXVK belum cocok dengan driver. Garis dan gambar yang robek juga bisa karena frame ditampilkan sebelum GPU selesai menggambarnya; \"Sinkron frame\" membuat game menunggu tiap frame, jadi bisa sedikit lebih lambat."
     },
     "report-black": {
       "title": "Layar hitam padahal game masih berjalan",

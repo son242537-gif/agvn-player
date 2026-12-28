@@ -60,4 +60,16 @@ public class AgvnArtifactFixesTest {
         assertEquals("render-sysmem", AgvnTurnipTiles.order(fixes, A710, "TU_DEBUG=nolrz", "").get(0));
         assertEquals("TU_DEBUG=nolrz,sysmem", AgvnFixEdits.withRenderMode("TU_DEBUG=nolrz", "", "sysmem"));
     }
+
+    /** Stripes and torn pictures can be frames shown before the GPU drew them, as flicker and a black screen can. */
+    @Test
+    public void framesShownTooSoonHaveTheirFix() {
+        for (String id : Arrays.asList("report-flicker", "report-black", "report-artifacts"))
+            assertTrue(id, catalog.byId(id).fixes.contains("present-sync"));
+        // the game waits for each frame with it: after the driver's known faults, before another DXVK or driver
+        int at = fixes.indexOf("present-sync");
+        for (String before : Arrays.asList("turnip-nolrz", "turnip-noubwc", "render-sysmem", "bcn-full"))
+            assertTrue(before, fixes.indexOf(before) < at);
+        for (String after : Arrays.asList("dxvk-other", "driver-other")) assertTrue(after, fixes.indexOf(after) > at);
+    }
 }
