@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 import java.util.function.IntConsumer;
 
 /**
@@ -115,7 +116,19 @@ final class AgvnSystemSetup extends AgvnSystemInstall {
     void unpack(AgvnSystemPart part, OnExtractFileListener each) throws IOException {
         long start = System.currentTimeMillis();
         TarCompressorUtils.unpack(TarCompressorUtils.Type.ZSTD, ctx.getAssets().open(part.asset), part.folder, each);
+        sync();
         log(ctx, "đã bung " + part.asset + (cutOff ? " (cài tiếp)" : "") + ", " + (System.currentTimeMillis() - start) / 1000 + " giây");
+    }
+
+    /** Waits until the storage has all that was written: a phone that went off just now would keep empty files of it. */
+    private static void sync() {
+        try {
+            new ProcessBuilder("sync").start().waitFor(30, TimeUnit.SECONDS);
+        } catch (IOException e) {
+            Log.w("AGVN", "no sync", e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     @Override
