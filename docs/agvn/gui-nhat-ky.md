@@ -7,9 +7,9 @@ rồi họ phải tự tìm tệp và tự chọn app để gửi. Nhiều ngư�
 ## Người chơi thấy gì
 
 1. Bấm "Gửi nhật ký" (menu ⋮ của game, menu bên khi đang chơi, menu "Chạy nhẹ", hoặc hộp "Tự sửa lỗi").
-2. Hộp "Đã lưu nhật ký của game vào…" có ba nút: OK, "Gửi cho AGVN", "Chia sẻ". Tên tệp chỉ có ngày giờ
-   (`AGVN-nhat-ky-20261229-101500.zip`): người khác mượn máy không thấy tên game. Tên game nằm ở dòng đầu của
-   `app/thiet-bi.txt` trong gói.
+2. Hộp "Đã lưu nhật ký của game vào…" có ba nút: OK, "Gửi cho AGVN", "Chia sẻ".
+   Tên tệp chỉ có ngày giờ (`AGVN-nhat-ky-20261229-101500.zip`): người khác mượn máy không thấy tên game. Tên game nằm
+   ở dòng đầu của `app/thiet-bi.txt` trong gói.
 3. Bấm "Gửi cho AGVN": app hỏi "Game đang bị gì?", người chơi chọn một dòng trong danh sách của "Tự sửa lỗi" (từ
    29/12/2026). Rồi một hộp nói rõ gói có gì, liệt kê 8 tệp đầu trong gói, và có ô ghi chú không bắt buộc (game
    lỗi gì, liên lạc qua đâu, tối đa 500 ký tự). Bấm huỷ thì không có gì được gửi. Gói lớn hơn 9 MB thì app gửi một
