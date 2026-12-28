@@ -99,10 +99,11 @@ public class AgvnRgssRubyTest {
             assertFalse(name, Pattern.compile("RUBY_VERSION\\s*=[^=]|:RUBY_VERSION").matcher(script(name)).find());
     }
 
-    /** Windows' folders are looked for in the user's folder of the app's Windows drives. */
+    /** Windows' folders are looked for in the user's folder of the app's Windows drives, and the user is that one. */
     @Test
     public void windowsFoldersAreTheContainersUsers() throws Exception {
         assertTrue(script("agvn_env.rb").contains("USER = '/users/" + ImageFs.USER + "'"));
+        assertTrue(script("agvn_env.rb").contains("'USERNAME' => '" + ImageFs.USER + "'"));
     }
 
     private static String script(String name) throws Exception {

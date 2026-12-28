@@ -321,6 +321,7 @@ Anh Sơn chốt ngày 02/10/2026:
     - Dữ liệu script để trong `AppData` dùng chung cho hai cách chạy, trừ script viết đường dẫn bằng `\`: trên Android
       đó là một phần của tên tệp, nên game vẫn đọc lại được nhưng bản Windows không thấy.
     - Script tự xoay xở khi thiếu biến (để dữ liệu trong thư mục game) thì từ bản này để ở `AppData` như trên PC.
+    - `ENV['USERNAME']` là `xuser`, `ENV['COMPUTERNAME']` là `LOCALHOST`, như Wine đặt.
   - **Nút Quay lại:** cùng menu với Ren'Py: mở menu game (nút B), ẩn/hiện phím ảo, thoát game, "Chạy bằng Windows".
   - **Game dừng vì lỗi:** app hiện lỗi gốc của game, gợi ý "Chạy bằng Windows". Nếu lỗi là thiếu file và máy chưa có RTP
     game cần, app chỉ chỗ chép RTP.

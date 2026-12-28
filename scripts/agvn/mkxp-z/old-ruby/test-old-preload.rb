@@ -19,7 +19,7 @@ at_exit { (Dir.entries(TMP) - %w[. ..]).each { |f| File.delete(File.join(TMP, f)
 ENV['AGVN_RGSS_FILES_LOG'] = File.join(TMP, 'tim-tep.txt')
 ENV['AGVN_RGSS_FPS_FILE'] = File.join(TMP, 'fps.txt')
 ENV['AGVN_RGSS_FAST_FILE'] = File.join(TMP, 'fast')
-ENV.delete('APPDATA') # a phone has none of Windows' folders
+%w[APPDATA USERNAME COMPUTERNAME].each { |name| ENV.delete(name) } # a phone has none of Windows' variables
 $failures = 0
 $stdout.sync = true
 $KCODE = 'U' if RUBY_VERSION < '1.9' # as mkxp-z sets it
@@ -89,6 +89,7 @@ end
 check 'every script loaded', defined?(AgvnText) && defined?(DL::CFunc) && Graphics.respond_to?(:agvn_fps_update)
 check 'RUBY_VERSION is that of the engine\'s own Ruby', RUBY_VERSION, defined?(Encoding) ? '1.9.2' : '1.8.1'
 check 'the app gave no Windows drive: no folder is made up', ENV['APPDATA'], nil # test-agvn-env.rb has the rest
+check 'the names need no drive', [ENV['USERNAME'], ENV['COMPUTERNAME']], %w[xuser LOCALHOST]
 
 # --- Win32API under any spelling, and none stopping the game ---------------------------------------------------------
 find = Win32API.new('user32', 'FindWindow', 'pp', 'i')

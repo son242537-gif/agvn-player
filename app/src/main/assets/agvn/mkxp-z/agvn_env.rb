@@ -5,6 +5,7 @@
 # They name the folders of the Windows drive the app has for the game (AGVN_RGSS_DRIVE_C), the ones the game sees when
 # it runs in Windows: a file a script keeps in %APPDATA%/Game is the same one on both ways of running.
 # ProgramFiles is the (x86) one, as every 32-bit program, so every RPG Maker game, sees it. RGSS's Ruby sets HOME.
+# USERNAME and COMPUTERNAME are what Wine calls the player and the phone; RGSS's Ruby sets USER to the first.
 # A variable the phone has stays as it is. A name is found in any letter case, as on Windows: scripts write APPDATA,
 # AppData and appdata.
 # Loaded by every Ruby mkxp-z is built with: no syntax newer than Ruby 1.8.
@@ -21,6 +22,7 @@ module AgvnEnv
     'USERPROFILE' => USER, 'HOME' => USER, 'APPDATA' => USER + '/AppData/Roaming',
     'LOCALAPPDATA' => USER + '/AppData/Local', 'TEMP' => TEMP, 'TMP' => TEMP
   }
+  NAMES = {'USERNAME' => 'xuser', 'USER' => 'xuser', 'COMPUTERNAME' => 'LOCALHOST'}
 
   def self.set(drive)
     FOLDERS.each do |name, path|
@@ -47,4 +49,5 @@ class << ENV
   end
 end
 
+AgvnEnv::NAMES.each { |name, value| ENV[name] ||= value }
 AgvnEnv.set(ENV['AGVN_RGSS_DRIVE_C']) if ENV['AGVN_RGSS_DRIVE_C']

@@ -31,7 +31,8 @@ Cùng thư mục `assets/agvn/mkxp-z` còn có phần của AGVN, script này kh
   cỡ mới. mkxp-z chỉ tính lại hai thứ đó khi cửa sổ đổi cỡ, mà cửa sổ trên điện thoại luôn là cả màn hình. Thử:
   `ruby scripts/agvn/mkxp-z/test-agvn-screen.rb` (Ruby đời nào cũng được).
 - `agvn_env.rb` (29/12/2026): các biến thư mục của Windows (`APPDATA`, `CommonProgramFiles`, `USERPROFILE`, `TEMP`,
-  `SystemRoot`…), chỉ đặt khi máy chưa có, trỏ vào ổ C Wine của game (`AGVN_RGSS_DRIVE_C`). Tên viết hoa hay thường
+  `SystemRoot`…), chỉ đặt khi máy chưa có, trỏ vào ổ C Wine của game (`AGVN_RGSS_DRIVE_C`), và tên người dùng, tên máy
+  như Wine đặt (`USERNAME` = `xuser`, `COMPUTERNAME` = `LOCALHOST`). Tên viết hoa hay thường
   đều tra được, như Ruby trên Windows. Trên điện thoại chúng trống, nên script ghép chúng với tên tệp làm game dừng.
   Thử: `ruby scripts/agvn/mkxp-z/test-agvn-env.rb` (Ruby đời nào cũng được).
 - `agvn_win32.rb`, `agvn_win32_screen.rb`, `agvn_win32_ini.rb` (từ bản 0.1.77): nạp ngay sau `win32_wrap.rb`, không
