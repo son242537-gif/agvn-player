@@ -2,7 +2,7 @@
  * what it refuses, and what reaches the channel. Run: node tools/agvn/tests/nhat_ky_worker_sim.mjs
  * Copyright (c) 2026 agvn.io - MIT License. */
 import assert from 'node:assert';
-import { handle, clean, allow, fileName, MAX_BYTES, PER_HOUR } from '../nhat-ky-worker/worker.mjs';
+import { handle, clean, allow, fileName, MAX_BYTES, PER_HOUR, ALL_PER_HOUR } from '../nhat-ky-worker/worker.mjs';
 
 const WEBHOOK = 'https://discord.invalid/api/webhooks/1/secret';
 const NOW = Date.UTC(2026, 11, 1, 16, 30, 5);
@@ -92,8 +92,29 @@ function discord(status = 204) {
   assert.equal((await handle(post(zip(4096)), env, { fetch: d.fetch, cache: c, now: NOW + 3600000 })).status, 200);
   const broken = { match: async () => { throw new Error('no cache'); }, put: async () => {} };
   const site = 'https://nhat-ky.agvn.io';
-  assert.equal(await allow(broken, site, '203.0.113.7', NOW), true, 'a failing cache loses no log');
+  assert.equal(await allow(broken, site, '203.0.113.7', PER_HOUR, NOW), true, 'a failing cache loses no log');
   assert.ok([...c.kept.keys()].every(k => k.startsWith(site + '/__rate/')), 'counted under this site');
+}
+
+// a few players behind one mobile network's address: the seventh log in a row was refused
+{
+  const d = discord(), io = { fetch: d.fetch, cache: cache(), now: NOW }, env = { DISCORD_WEBHOOK: WEBHOOK };
+  for (let i = 1; i <= 7; i++) assert.equal((await handle(post(zip(4096)), env, io)).status, 200, 'log ' + i);
+  assert.equal(d.calls.length, 7);
+}
+
+// everyone together: ALL_PER_HOUR logs an hour, from however many addresses; what is no log does not count
+{
+  const d = discord(), io = { fetch: d.fetch, cache: cache(), now: NOW }, env = { DISCORD_WEBHOOK: WEBHOOK };
+  const from = i => ({ 'cf-connecting-ip': '198.51.100.' + i % 250 });
+  for (let i = 0; i < ALL_PER_HOUR; i++) {
+    assert.equal((await handle(post(new Uint8Array(4096), from(i)), env, io)).status, 400);
+    assert.equal((await handle(post(zip(4096), from(i)), env, io)).status, 200);
+  }
+  assert.equal((await handle(post(zip(4096), { 'cf-connecting-ip': '203.0.113.99' }), env, io)).status, 429);
+  assert.equal(d.calls.length, ALL_PER_HOUR);
+  const later = { ...io, now: NOW + 3600000 };
+  assert.equal((await handle(post(zip(4096), { 'cf-connecting-ip': '203.0.113.99' }), env, later)).status, 200);
 }
 
 assert.equal(clean('a%20b', 80), 'a b');

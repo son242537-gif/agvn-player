@@ -367,7 +367,7 @@
     <string name="agvn_logs_to_agvn_failed">Hindi naipadala: %1$s.\n\nNasa ganito pa rin ang log file:\n%2$s\n\nI-tap ang \"Ibahagi\" para ipadala sa ibang paraan.</string>
     <string name="agvn_logs_to_agvn_big">mahigit 9 MB ang log file</string>
     <string name="agvn_logs_to_agvn_no_network">walang network, o hindi maabot ang agvn.io</string>
-    <string name="agvn_logs_to_agvn_often">kakapadala lang ng phone na ito nang ilang beses, subukan muli pagkalipas ng isang oras</string>
+    <string name="agvn_logs_to_agvn_often">masyadong maraming logs ang kakapadala lang, subukan muli pagkalipas ng isang oras</string>
     <string name="agvn_logs_to_agvn_refused">sumagot ng error %1$d ang tumatanggap ng logs</string>
     <string name="agvn_logs_send">Ipadala ang logs</string>
     <string name="agvn_logs_error">Hindi makolekta ang logs: %1$s</string>

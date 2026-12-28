@@ -5,7 +5,9 @@ anh Sơn. Quyết định ngày 01/12/2026.
 
 - **Vì sao không gửi thẳng tới Discord:** địa chỉ webhook mà nằm trong APK thì ai cũng lấy ra được, rồi spam kênh hoặc
   xoá luôn webhook. Ở đây webhook là một bí mật của trạm, không nằm trong app và không nằm trong repo.
-- **Trạm không lưu gì.** Nó chỉ kiểm rồi chuyển tiếp: tệp phải là .zip, tối đa 9 MB, mỗi địa chỉ mạng 6 lần một giờ.
+- **Trạm không lưu gì.** Nó chỉ kiểm rồi chuyển tiếp: tệp phải là .zip, tối đa 9 MB, mỗi giờ 30 lần từ một địa chỉ mạng
+  và 200 lần từ mọi nơi cộng lại. Hai số này là `PER_HOUR` và `ALL_PER_HOUR` ở đầu `worker.mjs`. Trạm đếm trong bộ đệm
+  của Cloudflare, mà mỗi trung tâm dữ liệu có bộ đệm riêng, nên trần chung là con số gần đúng.
 - **Máy người chơi chỉ nói chuyện với `agvn.io`.** Discord có bị nhà mạng chặn thì người chơi vẫn gửi được.
 
 ## Dựng trạm (làm một lần, khoảng 10 phút)

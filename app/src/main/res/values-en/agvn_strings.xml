@@ -374,7 +374,7 @@
     <string name="agvn_logs_to_agvn_failed">Not sent: %1$s.\n\nThe log file is still at:\n%2$s\n\nTap \"Share\" to send it another way.</string>
     <string name="agvn_logs_to_agvn_big">the log file is larger than 9 MB</string>
     <string name="agvn_logs_to_agvn_no_network">no network, or agvn.io cannot be reached</string>
-    <string name="agvn_logs_to_agvn_often">this phone has just sent several times, try again in an hour</string>
+    <string name="agvn_logs_to_agvn_often">too many logs were sent just now, try again in an hour</string>
     <string name="agvn_logs_to_agvn_refused">the log relay answered error %1$d</string>
     <string name="agvn_logs_send">Send logs</string>
     <string name="agvn_logs_error">Could not collect logs: %1$s</string>

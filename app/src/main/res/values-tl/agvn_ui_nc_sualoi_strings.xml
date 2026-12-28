@@ -2,4 +2,5 @@
 <!-- AGVN Player (agvn.io): what "Tự sửa lỗi" and the watch over a game's start say. -->
 <resources>
     <string name="agvn_nc_silent_start_again">Na-stuck ang game habang nagbubukas. Binubuksan ulit ito ng app sa ibang paraan, sandali lang.</string>
+    <string name="agvn_nc_logs_left_out">Masyadong malaki ang package para ipadala, kaya hindi isinama ng app ang mga pinakaluma at pinakamalaking file sa ibaba. Nasa phone mo pa rin ang buong package.\n%1$s</string>
 </resources>

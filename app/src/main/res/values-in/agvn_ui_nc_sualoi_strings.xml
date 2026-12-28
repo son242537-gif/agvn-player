@@ -2,4 +2,5 @@
 <!-- AGVN Player (agvn.io): what "Tự sửa lỗi" and the watch over a game's start say. -->
 <resources>
     <string name="agvn_nc_silent_start_again">Game macet saat dibuka. Aplikasi sedang membukanya lagi dengan cara lain, tunggu sebentar.</string>
+    <string name="agvn_nc_logs_left_out">Paket terlalu besar untuk dikirim, jadi aplikasi tidak menyertakan file terlama dan terbesar di bawah ini. Paket lengkap tetap ada di ponsel Anda.\n%1$s</string>
 </resources>

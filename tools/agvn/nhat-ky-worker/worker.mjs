@@ -8,7 +8,9 @@
  * percent-encoded). Answers 200 "ok", or 4xx/5xx with a short reason the app shows the player.
  */
 export const MAX_BYTES = 9 * 1024 * 1024; // Discord takes files up to 10 MB
-export const PER_HOUR = 6; // sends from one address
+// Logs an hour. From one address: the phones of one mobile network or one home can share it, so a few players' logs must
+// fit in. From everyone together: a flood from many addresses must not fill the channel.
+export const PER_HOUR = 30, ALL_PER_HOUR = 200;
 
 export default {
   async fetch(request, env) {
@@ -34,16 +36,17 @@ export function clean(value, max) {
 }
 
 /**
- * True while this address has sent fewer than PER_HOUR logs this hour; a cache that fails lets the log through. The
- * count is kept in Cloudflare's cache under an address of this site (origin), which no browser can read: every
- * request to the site comes here first.
+ * True while fewer than max logs came this hour from who (an address, or 'all'); a cache that fails lets the log
+ * through. The count is kept in Cloudflare's cache under an address of this site (origin), which no browser can read:
+ * every request to the site comes here first. Each data centre has a cache of its own, so players far apart are counted
+ * apart.
  */
-export async function allow(cache, origin, ip, now) {
+export async function allow(cache, origin, who, max, now) {
   try {
-    const key = origin + '/__rate/' + encodeURIComponent(ip) + '/' + Math.floor(now / 3600000);
+    const key = origin + '/__rate/' + encodeURIComponent(who) + '/' + Math.floor(now / 3600000);
     const hit = await cache.match(key);
     const count = hit ? Number(await hit.text()) || 0 : 0;
-    if (count >= PER_HOUR) return false;
+    if (count >= max) return false;
     await cache.put(key, new Response(String(count + 1), { headers: { 'cache-control': 'max-age=3600' } }));
   } catch (e) {
     // no cache here (a preview, workers.dev): not a reason to lose a player's log
@@ -67,10 +70,16 @@ export async function handle(request, env, io) {
   if (length > MAX_BYTES) return text(413, 'tệp nhật ký lớn hơn 9 MB');
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
   const origin = new URL(request.url).origin;
-  if (!(await allow(io.cache, origin, ip, io.now))) return text(429, 'máy này đã gửi nhiều lần, thử lại sau một giờ');
+  if (!(await allow(io.cache, origin, ip, PER_HOUR, io.now))) {
+    return text(429, 'mạng này đã gửi nhiều lần, thử lại sau một giờ');
+  }
   const body = new Uint8Array(await request.arrayBuffer());
   if (body.length > MAX_BYTES) return text(413, 'tệp nhật ký lớn hơn 9 MB');
   if (body.length < 22 || body[0] !== 0x50 || body[1] !== 0x4b) return text(400, 'không phải tệp nhật ký (.zip)');
+  // last, so what was refused above uses up nothing of what everyone shares
+  if (!(await allow(io.cache, origin, 'all', ALL_PER_HOUR, io.now))) {
+    return text(429, 'trạm vừa nhận quá nhiều nhật ký, thử lại sau một giờ');
+  }
 
   const game = clean(request.headers.get('x-agvn-game'), 80);
   const app = clean(request.headers.get('x-agvn-app'), 40);

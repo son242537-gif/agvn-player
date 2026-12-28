@@ -374,7 +374,7 @@
     <string name="agvn_logs_to_agvn_failed">Belum terkirim: %1$s.\n\nFile log masih ada di:\n%2$s\n\nKetuk \"Bagikan\" untuk mengirim dengan cara lain.</string>
     <string name="agvn_logs_to_agvn_big">file log lebih besar dari 9 MB</string>
     <string name="agvn_logs_to_agvn_no_network">tidak ada jaringan, atau agvn.io tidak dapat dijangkau</string>
-    <string name="agvn_logs_to_agvn_often">ponsel ini baru saja mengirim beberapa kali, coba lagi satu jam lagi</string>
+    <string name="agvn_logs_to_agvn_often">baru saja ada terlalu banyak log yang dikirim, coba lagi satu jam lagi</string>
     <string name="agvn_logs_to_agvn_refused">penerima log menjawab dengan kesalahan %1$d</string>
     <string name="agvn_logs_send">Kirim log</string>
     <string name="agvn_logs_error">Gagal mengumpulkan log: %1$s</string>

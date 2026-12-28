@@ -374,7 +374,7 @@
     <string name="agvn_logs_to_agvn_failed">未能发送：%1$s。\n\n日志文件仍在：\n%2$s\n\n点“分享”用其他方式发送。</string>
     <string name="agvn_logs_to_agvn_big">日志文件超过 9 MB</string>
     <string name="agvn_logs_to_agvn_no_network">没有网络，或无法连接 agvn.io</string>
-    <string name="agvn_logs_to_agvn_often">这台手机刚刚已发送多次，请一小时后再试</string>
+    <string name="agvn_logs_to_agvn_often">刚才发送的日志太多，请一小时后再试</string>
     <string name="agvn_logs_to_agvn_refused">日志接收站返回错误 %1$d</string>
     <string name="agvn_logs_send">发送日志</string>
     <string name="agvn_logs_error">无法收集日志：%1$s</string>

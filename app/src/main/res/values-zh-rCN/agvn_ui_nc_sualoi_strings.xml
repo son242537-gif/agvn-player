@@ -2,4 +2,5 @@
 <!-- AGVN Player (agvn.io): what "Tự sửa lỗi" and the watch over a game's start say. -->
 <resources>
     <string name="agvn_nc_silent_start_again">游戏启动时卡住了。应用正在换一种方式重新打开，请稍候。</string>
+    <string name="agvn_nc_logs_left_out">日志包太大，无法发送，所以应用去掉了下面这些最旧、最大的文件。完整的日志包仍在你的手机上。\n%1$s</string>
 </resources>

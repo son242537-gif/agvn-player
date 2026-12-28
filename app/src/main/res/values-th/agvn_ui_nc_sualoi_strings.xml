@@ -2,4 +2,5 @@
 <!-- AGVN Player (agvn.io): what "Tự sửa lỗi" and the watch over a game's start say. -->
 <resources>
     <string name="agvn_nc_silent_start_again">เกมค้างตอนเปิด แอปกำลังเปิดเกมใหม่ด้วยวิธีอื่น รอสักครู่</string>
+    <string name="agvn_nc_logs_left_out">ไฟล์ล็อกใหญ่เกินกว่าจะส่งได้ แอปจึงตัดไฟล์ที่เก่าที่สุดและใหญ่ที่สุดด้านล่างนี้ออก ไฟล์ฉบับเต็มยังอยู่ในเครื่องของคุณ\n%1$s</string>
 </resources>

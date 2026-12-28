@@ -374,7 +374,7 @@
     <string name="agvn_logs_to_agvn_failed">ยังส่งไม่ได้: %1$s\n\nไฟล์ล็อกยังอยู่ที่:\n%2$s\n\nแตะ \"แชร์\" เพื่อส่งด้วยวิธีอื่น</string>
     <string name="agvn_logs_to_agvn_big">ไฟล์ล็อกใหญ่กว่า 9 MB</string>
     <string name="agvn_logs_to_agvn_no_network">ไม่มีเครือข่าย หรือเชื่อมต่อ agvn.io ไม่ได้</string>
-    <string name="agvn_logs_to_agvn_often">เครื่องนี้เพิ่งส่งไปหลายครั้ง ลองใหม่ในอีกหนึ่งชั่วโมง</string>
+    <string name="agvn_logs_to_agvn_often">เมื่อสักครู่มีล็อกส่งเข้ามามากเกินไป ลองใหม่ในอีกหนึ่งชั่วโมง</string>
     <string name="agvn_logs_to_agvn_refused">ตัวรับล็อกตอบกลับด้วยข้อผิดพลาด %1$d</string>
     <string name="agvn_logs_send">ส่งล็อก</string>
     <string name="agvn_logs_error">รวบรวมล็อกไม่สำเร็จ: %1$s</string>

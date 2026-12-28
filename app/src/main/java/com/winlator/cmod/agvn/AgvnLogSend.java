@@ -43,6 +43,8 @@ final class AgvnLogSend {
     static final String ENDPOINT = "https://nhat-ky.agvn.io/";
     /** The relay takes zips up to this size (Discord's limit for a file is 10 MB). */
     static final long MAX_BYTES = 9L << 20;
+    /** In the cache folder: what goes of a zip larger than that ({@link AgvnLogFit}). */
+    private static final String SMALL = "agvn-log-send.zip";
     static final int NOTE_CHARS = 500, LISTED = 8, TIMEOUT_MS = 30_000;
     /** What {@link #post} answers: the relay's HTTP status, or that there was none. */
     static final int NO_ANSWER = 0, SENT = 200, TOO_BIG = 413, TOO_OFTEN = 429;
@@ -95,10 +97,31 @@ final class AgvnLogSend {
     /** Asks before sending {@code zip}; {@code after} runs once the player is done here (null: nothing). */
     static void ask(Activity a, File zip, String gameName, Runnable after) {
         Runnable done = after != null ? after : () -> { };
-        if (zip.length() > MAX_BYTES) {
-            failed(a, zip, TOO_BIG, done);
+        if (zip.length() <= MAX_BYTES) {
+            confirm(a, zip, zip, Collections.emptyList(), gameName, done);
             return;
         }
+        // too big for the relay: a copy without its oldest and biggest files goes, the whole zip stays in Download
+        AlertDialog working = new AlertDialog.Builder(a, THEME).setMessage(R.string.agvn_logs_working)
+                .setCancelable(false).show();
+        new Thread(() -> {
+            File small = new File(a.getCacheDir(), SMALL);
+            List<String> left = AgvnLogFit.fit(zip, small, MAX_BYTES);
+            Runnable end = () -> {
+                new Thread(small::delete, "AgvnLogFit").start();
+                done.run();
+            };
+            a.runOnUiThread(() -> {
+                if (a.isFinishing() || a.isDestroyed()) return;
+                working.dismiss();
+                if (left == null) failed(a, zip, TOO_BIG, end);
+                else confirm(a, zip, small, left, gameName, end);
+            });
+        }, "AgvnLogFit").start();
+    }
+
+    /** The box that says what goes: {@code send}, which is {@code zip} itself or its copy without the files {@code left}. */
+    private static void confirm(Activity a, File zip, File send, List<String> left, String gameName, Runnable done) {
         AlertDialog.Builder b = new AlertDialog.Builder(a, THEME).setTitle(R.string.agvn_logs_to_agvn_title);
         Context themed = b.getContext();
         int pad = (int) (20 * a.getResources().getDisplayMetrics().density);
@@ -106,8 +129,10 @@ final class AgvnLogSend {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(pad, pad / 2, pad, 0);
         TextView text = new TextView(themed);
-        text.setText(a.getString(R.string.agvn_logs_to_agvn_message, zip.getName(),
-                listing(names(zip), a.getString(R.string.agvn_logs_to_agvn_more))));
+        String more = a.getString(R.string.agvn_logs_to_agvn_more);
+        String what = a.getString(R.string.agvn_logs_to_agvn_message, zip.getName(), listing(names(send), more));
+        if (!left.isEmpty()) what += "\n\n" + a.getString(R.string.agvn_nc_logs_left_out, listing(left, more));
+        text.setText(what);
         EditText note = new EditText(themed);
         note.setHint(R.string.agvn_logs_to_agvn_note);
         note.setFilters(new InputFilter[]{new InputFilter.LengthFilter(NOTE_CHARS)});
@@ -119,7 +144,7 @@ final class AgvnLogSend {
         b.setView(scroll).setNegativeButton(R.string.agvn_cancel, null)
                 .setPositiveButton(R.string.agvn_logs_to_agvn, (d, w) -> {
                     sending[0] = true;
-                    send(a, zip, gameName, note.getText().toString(), done);
+                    send(a, zip, send, gameName, note.getText().toString(), done);
                 })
                 .setOnDismissListener(d -> {
                     if (!sending[0]) done.run();
@@ -127,12 +152,12 @@ final class AgvnLogSend {
                 .show();
     }
 
-    private static void send(Activity a, File zip, String gameName, String note, Runnable done) {
+    private static void send(Activity a, File zip, File send, String gameName, String note, Runnable done) {
         AlertDialog working = new AlertDialog.Builder(a, THEME).setMessage(R.string.agvn_logs_to_agvn_sending)
                 .setCancelable(false).show();
         String app = AgvnUpdater.installedName(a) + " (" + AgvnUpdater.installedCode(a) + ")";
         new Thread(() -> {
-            int status = post(zip, gameName, app, note);
+            int status = post(send, gameName, app, note);
             a.runOnUiThread(() -> {
                 if (a.isFinishing() || a.isDestroyed()) return;
                 if (working.isShowing()) working.dismiss();

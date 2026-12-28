@@ -64,7 +64,7 @@ public class AgvnLogSendTest {
         assertEquals("no network, or the relay is not there", R.string.agvn_logs_to_agvn_no_network,
                 AgvnLogSend.reason(AgvnLogSend.NO_ANSWER));
         assertEquals(R.string.agvn_logs_to_agvn_big, AgvnLogSend.reason(413));
-        assertEquals("six logs an hour from one address", R.string.agvn_logs_to_agvn_often, AgvnLogSend.reason(429));
+        assertEquals("too many logs this hour", R.string.agvn_logs_to_agvn_often, AgvnLogSend.reason(429));
         assertEquals("Discord refused, or the relay has no webhook", R.string.agvn_logs_to_agvn_refused,
                 AgvnLogSend.reason(502));
         assertEquals(R.string.agvn_logs_to_agvn_refused, AgvnLogSend.reason(503));
