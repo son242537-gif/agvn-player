@@ -10,4 +10,5 @@
     <string name="agvn_nc_log_delete_question">File yang baru saja Anda kirim masih ada di ponsel Anda:\n%1$s\nApakah Anda ingin menghapusnya?</string>
     <string name="agvn_nc_log_delete">Hapus file</string>
     <string name="agvn_nc_log_deleted">File log sudah dihapus.</string>
+    <string name="agvn_nc_log_help">Butuh bantuan lagi? Buka agvn.io: ada panduan dan cara menghubungi tim dukungan.</string>
 </resources>

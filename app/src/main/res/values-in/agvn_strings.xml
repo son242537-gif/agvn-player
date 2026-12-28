@@ -55,7 +55,7 @@
     <string name="agvn_prelaunch_message">Game butuh sekitar %1$d MB RAM kosong, ponsel sedang punya %2$d MB.\n\nBuka daftar aplikasi terbaru dan tutup beberapa aplikasi lain, lalu ketuk \"Periksa lagi\". Jika tetap main, game bisa lambat dimuat (sekitar 30–60 detik) atau tertutup di tengah jalan.</string>
     <string name="agvn_prelaunch_recheck">Periksa lagi</string>
     <string name="agvn_prelaunch_play_anyway">Tetap main</string>
-    <string name="agvn_about_message">Versi %1$s\n\nMain game PC di ponsel, edisi Vietnam.\nagvn.io\n\nPerangkat lunak bebas dengan lisensi GNU GPL 3, berbasis Winlator.</string>
+    <string name="agvn_about_message">Versi %1$s\n\nMain game PC di ponsel, edisi Vietnam.\nagvn.io\n\nPerangkat lunak bebas dengan lisensi GNU GPL 3, berbasis Winlator.\nKode sumber lengkap setiap rilis: https://github.com/son242537-gif/agvn-player</string>
     <string name="agvn_licenses">Lisensi open source</string>
     <string name="agvn_notification_running">Game sedang berjalan, jangan tutup notifikasi ini</string>
     <string name="agvn_notification_game">Menjalankan %1$s, jangan tutup notifikasi ini</string>

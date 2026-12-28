@@ -21,8 +21,9 @@ import java.io.File;
 /**
  * "Gửi cho AGVN" worked: the log's code, which the player gives to support so that they find this very log (the relay
  * writes it into its message too, tools/agvn/nhat-ky-worker). A relay from before the codes gives none: the thanks alone
- * then. The zip has done its work, and one more stayed in Download with each send: it asks whether to delete it. The
- * platform's dialog, for the "Chạy nhẹ" engines' plain activities ({@link AgvnLogShare}).
+ * then. Where to ask for more help ({@link AgvnSiteLink}). The zip has done its work, and one more stayed in Download
+ * with each send: it asks whether to delete it. The platform's dialog, for the "Chạy nhẹ" engines' plain activities
+ * ({@link AgvnLogShare}).
  */
 final class AgvnLogSent {
     private AgvnLogSent() {}
@@ -49,6 +50,10 @@ final class AgvnLogSent {
             box.addView(copy);
             box.addView(text(themed, a.getString(R.string.agvn_nc_log_code_use), 14));
         }
+        TextView help = text(themed, "", 14);
+        help.setPadding(0, pad / 2, 0, 0);
+        AgvnSiteLink.set(help, a.getString(R.string.agvn_nc_log_help));
+        box.addView(help);
         TextView file = text(themed, a.getString(R.string.agvn_nc_log_delete_question, AgvnSaveDialogs.readable(zip)), 14);
         file.setPadding(0, pad / 2, 0, 0);
         box.addView(file);

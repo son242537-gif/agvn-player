@@ -55,7 +55,7 @@
     <string name="agvn_prelaunch_message">游戏需要约 %1$d MB 可用内存，手机目前只有 %2$d MB。\n\n请打开最近任务列表，关闭一些其他应用，然后点“重新检查”。如果仍要玩，游戏可能加载很慢（约 30–60 秒）或中途被关闭。</string>
     <string name="agvn_prelaunch_recheck">重新检查</string>
     <string name="agvn_prelaunch_play_anyway">仍然开始</string>
-    <string name="agvn_about_message">版本 %1$s\n\n在手机上玩电脑游戏。\nagvn.io\n\n基于 Winlator 的自由软件，采用 GNU GPL 3 许可证。</string>
+    <string name="agvn_about_message">版本 %1$s\n\n在手机上玩电脑游戏。\nagvn.io\n\n基于 Winlator 的自由软件，采用 GNU GPL 3 许可证。\n每个发布版本的完整源代码：https://github.com/son242537-gif/agvn-player</string>
     <string name="agvn_licenses">开源许可证</string>
     <string name="agvn_notification_running">游戏正在运行，请勿关闭此通知</string>
     <string name="agvn_notification_game">正在运行 %1$s，请勿关闭此通知</string>

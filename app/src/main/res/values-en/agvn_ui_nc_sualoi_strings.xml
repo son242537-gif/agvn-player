@@ -10,4 +10,5 @@
     <string name="agvn_nc_log_delete_question">The file you just sent is still on your phone:\n%1$s\nDo you want to delete it?</string>
     <string name="agvn_nc_log_delete">Delete the file</string>
     <string name="agvn_nc_log_deleted">The log file was deleted.</string>
+    <string name="agvn_nc_log_help">Need more help? Go to agvn.io: it has guides and a way to message support.</string>
 </resources>

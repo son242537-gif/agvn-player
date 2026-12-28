@@ -6,7 +6,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
 
 - **Cả app (file APK) và kho mã này:** GNU GPL 3 hoặc mới hơn.
   - Toàn văn ở [`COPYING`](../../COPYING).
-  - Trong app: Giới thiệu → Giấy phép mã nguồn mở, cuối trang (`app/src/main/assets/agvn/gpl-3.0.txt`).
+  - Trong app: Giới thiệu → Giấy phép mã nguồn mở, cuối trang (`app/src/main/assets/agvn/gpl-3.0.txt`). Màn Giới thiệu
+    ghi luôn địa chỉ mã nguồn.
 - **Mã gốc của Winlator/Ludashi và mã AGVN viết thêm:** giấy phép MIT ([`LICENSE`](../../LICENSE)). MIT cho phép đưa vào
   app GPL.
   - Giữ nguyên dòng bản quyền của BrunoSX và StevenMXZ.

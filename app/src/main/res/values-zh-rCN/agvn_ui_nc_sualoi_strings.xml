@@ -10,4 +10,5 @@
     <string name="agvn_nc_log_delete_question">刚发送的文件仍在你的手机上：\n%1$s\n要删除这个文件吗？</string>
     <string name="agvn_nc_log_delete">删除文件</string>
     <string name="agvn_nc_log_deleted">日志文件已删除。</string>
+    <string name="agvn_nc_log_help">还需要帮助？请访问 agvn.io，那里有教程和联系支持的方式。</string>
 </resources>

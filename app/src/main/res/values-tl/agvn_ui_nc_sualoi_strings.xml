@@ -10,4 +10,5 @@
     <string name="agvn_nc_log_delete_question">Nasa phone mo pa rin ang file na kakapadala mo lang:\n%1$s\nGusto mo ba itong burahin?</string>
     <string name="agvn_nc_log_delete">Burahin ang file</string>
     <string name="agvn_nc_log_deleted">Nabura na ang log file.</string>
+    <string name="agvn_nc_log_help">Kailangan pa ng tulong? Pumunta sa agvn.io: may mga gabay at paraan para ma-message ang support.</string>
 </resources>

@@ -9,7 +9,7 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.winlator.cmod.R;
 
-/** About dialog: AGVN Player, version, agvn.io, and a button to the open-source licenses. */
+/** About dialog: AGVN Player, version, agvn.io (a link), where the source code is, a button to the open-source licenses. */
 public final class AgvnAbout {
     private AgvnAbout() {}
 
@@ -19,12 +19,14 @@ public final class AgvnAbout {
             PackageInfo info = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0);
             version = info.versionName;
         } catch (Exception ignored) {}
-        new AlertDialog.Builder(activity)
+        String message = activity.getString(R.string.agvn_about_message, version);
+        AlertDialog dialog = new AlertDialog.Builder(activity)
                 .setIcon(R.mipmap.ic_launcher)
                 .setTitle(R.string.app_name)
-                .setMessage(activity.getString(R.string.agvn_about_message, version))
+                .setMessage(message)
                 .setPositiveButton(R.string.agvn_close, null)
                 .setNeutralButton(R.string.agvn_licenses, (d, w) -> activity.startActivity(new Intent(activity, LicensesActivity.class)))
                 .show();
+        AgvnSiteLink.set(dialog.findViewById(android.R.id.message), message);
     }
 }

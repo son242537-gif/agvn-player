@@ -10,4 +10,5 @@
     <string name="agvn_nc_log_delete_question">ไฟล์ที่เพิ่งส่งยังอยู่ในเครื่องของคุณ:\n%1$s\nต้องการลบไฟล์นี้ไหม</string>
     <string name="agvn_nc_log_delete">ลบไฟล์</string>
     <string name="agvn_nc_log_deleted">ลบไฟล์ล็อกแล้ว</string>
+    <string name="agvn_nc_log_help">หากต้องการความช่วยเหลือเพิ่ม เข้าไปที่ agvn.io มีคู่มือและช่องทางติดต่อทีมช่วยเหลือ</string>
 </resources>

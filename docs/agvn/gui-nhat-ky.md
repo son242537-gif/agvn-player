@@ -19,7 +19,9 @@ rồi họ phải tự tìm tệp và tự chọn app để gửi. Nhiều ngư�
 4. Bấm "Gửi cho AGVN" lần nữa: app gửi, rồi báo "Đã gửi nhật ký cho AGVN" và hiện **mã nhật ký** (6 chữ và số, ví dụ
    `K7M2QX`) với nút "Chép mã". Khi nhờ hỗ trợ, người chơi đưa mã này. Hộp đó cũng hỏi có xóa tệp vừa gửi khỏi máy
    không: "Giữ lại" (hay nút Back) thì tệp còn nguyên, "Xóa tệp" chỉ xóa đúng tệp đó. Nhật ký của game trong
-   `AGVN-Player/logs/` vẫn còn, cần thì gom lại được.
+   `AGVN-Player/logs/` vẫn còn, cần thì gom lại được. Chữ "agvn.io" trong hộp bấm được: mở trang "Hướng dẫn & Hỗ trợ"
+   (`https://agvn.io/huong-dan`) bằng trình duyệt của máy. Luật dự án chỉ cho đường dẫn này ở hai chỗ, hộp này và màn
+   "Giới thiệu" (`AgvnSiteLink`); màn "Giới thiệu" còn ghi địa chỉ mã nguồn, dạng chữ, không bấm được.
 5. Gửi không được: app nói lý do, nhắc tệp vẫn nằm ở Download, và có nút "Chia sẻ" để gửi cách khác. Không hỏi xóa.
 
 Lần cài đầu bị dừng thì dưới lý do cũng có nút "Gửi nhật ký", hộp "Chưa cài xong bộ chạy game" (sau "Cài lại Imagefs",
@@ -65,9 +67,11 @@ app quyền đọc tệp, gói nằm trong `Android/data/com.agvn.player/files` 
 - `agvn/AgvnLogSend.java`: hộp hỏi, việc gửi, lý do lỗi. `agvn/AgvnLogShare.java`: thêm nút vào hộp "Đã lưu nhật ký".
   `agvn/AgvnSetupLogs.java`: nút khi app chưa cài xong. `agvn/AgvnLogFit.java`: bớt gói quá cỡ.
   `agvn/AgvnLogSummary.java`: bản tóm tắt chữ. `agvn/AgvnLogSent.java`: hộp có mã sau khi gửi.
+  `agvn/AgvnSiteLink.java`: chữ "agvn.io" bấm được.
   `agvn/AgvnLightLog.java`: nhật ký riêng của từng game "Chạy nhẹ" (xem `tu-sua-loi.md`, mục "Game HTML không có chữ").
 - `tools/agvn/nhat-ky-worker/worker.mjs`: trạm. Thử bằng `node tools/agvn/tests/nhat_ky_worker_sim.mjs`.
-- Test: `AgvnLogSendTest`, `AgvnLogFitTest`, `AgvnLogSummaryTest`, `AgvnLightLogTest`.
+- Test: `AgvnLogSendTest`, `AgvnLogShareTest`, `AgvnLogFitTest`, `AgvnLogSummaryTest`, `AgvnLightLogTest`,
+  `AgvnSiteLinkTest`.
 
 ## Thứ tự phát hành
 
@@ -87,6 +91,8 @@ trạm mới vẫn chạy như trước (không hiện mã). App mới gửi t�
    trong tin vẫn là tiếng Việt.
    Cũng hộp đó: bấm "Xóa tệp", mở Quản lý tệp xem Download: tệp vừa gửi đã mất, tệp khác còn nguyên. Gửi lần nữa rồi
    bấm "Giữ lại": tệp vẫn còn, tên tệp chỉ có ngày giờ.
+   Bấm chữ "agvn.io" trong hộp đó, rồi trong menu ☰ → "Giới thiệu": trình duyệt mở trang "Hướng dẫn & Hỗ trợ", quay lại app
+   thì hộp vẫn còn. Tắt mạng rồi bấm lại: trình duyệt báo mất mạng, app không văng.
 5. Tắt mạng rồi gửi: app báo "không có mạng…", không hỏi xóa, tệp vẫn ở Download, nút "Chia sẻ" mở bảng chia sẻ.
 6. Gửi 7 lần liền từ một mạng: lần nào cũng tới kênh.
 7. Đang chơi game "Chạy nhẹ" (Ren'Py hoặc RPG Maker): menu → "Gửi nhật ký" → hỏi "Game đang bị gì?", gửi được, hiện mã,

@@ -54,7 +54,7 @@
     <string name="agvn_prelaunch_message">Kailangan ng game ng mga %1$d MB na bakanteng RAM, %2$d MB lang ang mayroon ngayon.\n\nBuksan ang listahan ng mga recent app at isara ang ibang app, saka pindutin ang \"Suriin ulit\". Kung itutuloy, puwedeng mabagal mag-load ang game (mga 30–60 segundo) o magsara habang naglalaro.</string>
     <string name="agvn_prelaunch_recheck">Suriin ulit</string>
     <string name="agvn_prelaunch_play_anyway">Laruin pa rin</string>
-    <string name="agvn_about_message">Bersyon %1$s\n\nMaglaro ng PC game sa phone, bersyong Vietnamese.\nagvn.io\n\nLibreng software sa ilalim ng GNU GPL 3, batay sa Winlator.</string>
+    <string name="agvn_about_message">Bersyon %1$s\n\nMaglaro ng PC game sa phone, bersyong Vietnamese.\nagvn.io\n\nLibreng software sa ilalim ng GNU GPL 3, batay sa Winlator.\nBuong source code ng bawat release: https://github.com/son242537-gif/agvn-player</string>
     <string name="agvn_licenses">Mga open source na lisensya</string>
     <string name="agvn_notification_running">Tumatakbo ang game, huwag i-off ang abisong ito</string>
     <string name="agvn_notification_game">Tumatakbo ang %1$s, huwag i-off ang abisong ito</string>

@@ -55,7 +55,7 @@
     <string name="agvn_prelaunch_message">เกมต้องใช้ RAM ว่างประมาณ %1$d MB แต่เครื่องมีอยู่ %2$d MB\n\nโปรดเปิดรายการแอปล่าสุดแล้วปิดแอปอื่นบางส่วน จากนั้นกด \"ตรวจอีกครั้ง\" ถ้ายังเล่นต่อ เกมอาจโหลดช้า (ประมาณ 30–60 วินาที) หรือถูกปิดกลางคัน</string>
     <string name="agvn_prelaunch_recheck">ตรวจอีกครั้ง</string>
     <string name="agvn_prelaunch_play_anyway">เล่นเลย</string>
-    <string name="agvn_about_message">เวอร์ชัน %1$s\n\nเล่นเกม PC บนโทรศัพท์\nagvn.io\n\nซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต GNU GPL 3 พัฒนาต่อจาก Winlator</string>
+    <string name="agvn_about_message">เวอร์ชัน %1$s\n\nเล่นเกม PC บนโทรศัพท์\nagvn.io\n\nซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต GNU GPL 3 พัฒนาต่อจาก Winlator\nซอร์สโค้ดฉบับเต็มของแต่ละรุ่นที่เผยแพร่: https://github.com/son242537-gif/agvn-player</string>
     <string name="agvn_licenses">สัญญาอนุญาตโอเพนซอร์ส</string>
     <string name="agvn_notification_running">เกมกำลังทำงาน อย่าปิดการแจ้งเตือนนี้</string>
     <string name="agvn_notification_game">กำลังรัน %1$s อย่าปิดการแจ้งเตือนนี้</string>

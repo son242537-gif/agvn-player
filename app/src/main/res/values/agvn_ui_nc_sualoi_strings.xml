@@ -10,4 +10,5 @@
     <string name="agvn_nc_log_delete_question">Tệp vừa gửi vẫn còn trong máy bạn:\n%1$s\nBạn có muốn xóa tệp này không?</string>
     <string name="agvn_nc_log_delete">Xóa tệp</string>
     <string name="agvn_nc_log_deleted">Đã xóa tệp nhật ký.</string>
+    <string name="agvn_nc_log_help">Cần giúp thêm, bạn vào agvn.io: có hướng dẫn và chỗ nhắn hỗ trợ.</string>
 </resources>

@@ -55,7 +55,7 @@
     <string name="agvn_prelaunch_message">The game needs about %1$d MB of free RAM, the phone has %2$d MB.\n\nOpen your recent apps and close some, then tap \"Check again\". If you play anyway, the game may load slowly (about 30–60 seconds) or close midway.</string>
     <string name="agvn_prelaunch_recheck">Check again</string>
     <string name="agvn_prelaunch_play_anyway">Play anyway</string>
-    <string name="agvn_about_message">Version %1$s\n\nPlay PC games on your phone, Vietnamese edition.\nagvn.io\n\nFree software under the GNU GPL 3 license, based on Winlator.</string>
+    <string name="agvn_about_message">Version %1$s\n\nPlay PC games on your phone, Vietnamese edition.\nagvn.io\n\nFree software under the GNU GPL 3 license, based on Winlator.\nFull source code of each release: https://github.com/son242537-gif/agvn-player</string>
     <string name="agvn_licenses">Open source licenses</string>
     <string name="agvn_notification_running">A game is running, don\'t dismiss this notification</string>
     <string name="agvn_notification_game">Running %1$s, don\'t dismiss this notification</string>
