@@ -34,4 +34,7 @@
     <string name="agvn_nc_lib_total_minutes">kabuuang %1$d minuto</string>
     <string name="agvn_nc_lib_total_hours">kabuuang %1$d oras</string>
     <string name="agvn_nc_lib_total_hours_minutes">kabuuang %1$d oras %2$d minuto</string>
+    <string name="agvn_nc_lib_menu_trouble">Kapag may problema o mabagal ang game</string>
+    <string name="agvn_nc_lib_menu_settings">Settings at save</string>
+    <string name="agvn_nc_lib_menu_library">Sa library</string>
 </resources>

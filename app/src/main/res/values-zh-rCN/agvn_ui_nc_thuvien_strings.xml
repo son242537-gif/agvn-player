@@ -34,4 +34,7 @@
     <string name="agvn_nc_lib_total_minutes">共 %1$d 分钟</string>
     <string name="agvn_nc_lib_total_hours">共 %1$d 小时</string>
     <string name="agvn_nc_lib_total_hours_minutes">共 %1$d 小时 %2$d 分钟</string>
+    <string name="agvn_nc_lib_menu_trouble">游戏出错或卡顿时</string>
+    <string name="agvn_nc_lib_menu_settings">设置与存档</string>
+    <string name="agvn_nc_lib_menu_library">在游戏库中</string>
 </resources>

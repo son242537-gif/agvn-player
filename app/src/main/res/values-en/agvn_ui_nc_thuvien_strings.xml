@@ -34,4 +34,7 @@
     <string name="agvn_nc_lib_total_minutes">%1$d min in all</string>
     <string name="agvn_nc_lib_total_hours">%1$d h in all</string>
     <string name="agvn_nc_lib_total_hours_minutes">%1$d h %2$d min in all</string>
+    <string name="agvn_nc_lib_menu_trouble">When the game fails or runs slowly</string>
+    <string name="agvn_nc_lib_menu_settings">Settings and saves</string>
+    <string name="agvn_nc_lib_menu_library">In the library</string>
 </resources>

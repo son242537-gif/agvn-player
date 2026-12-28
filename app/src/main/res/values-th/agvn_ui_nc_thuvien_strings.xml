@@ -34,4 +34,7 @@
     <string name="agvn_nc_lib_total_minutes">รวม %1$d นาที</string>
     <string name="agvn_nc_lib_total_hours">รวม %1$d ชั่วโมง</string>
     <string name="agvn_nc_lib_total_hours_minutes">รวม %1$d ชั่วโมง %2$d นาที</string>
+    <string name="agvn_nc_lib_menu_trouble">เมื่อเกมมีปัญหาหรือช้า</string>
+    <string name="agvn_nc_lib_menu_settings">การตั้งค่าและเซฟ</string>
+    <string name="agvn_nc_lib_menu_library">ในคลังเกม</string>
 </resources>

@@ -11,10 +11,12 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,8 +28,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.FolderZip
@@ -525,6 +529,7 @@ internal fun LibraryItemMenuCompat(item: LibraryItem, cb: LibraryCallbacks, clos
             Modifier
                 .fillMaxWidth()
                 .widthIn(max = if (landscape) 920.dp else 760.dp)
+                .verticalScroll(rememberScrollState()) // AGVN: higher than a small screen, or one held sideways
                 .padding(horizontal = if (landscape) 22.dp else 16.dp)
                 .padding(bottom = if (landscape) 10.dp else 24.dp)
                 .align(Alignment.CenterHorizontally)
@@ -535,10 +540,9 @@ internal fun LibraryItemMenuCompat(item: LibraryItem, cb: LibraryCallbacks, clos
                     modifier = Modifier.weight(1f).padding(horizontal = 8.dp, vertical = 10.dp),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
-                // AGVN: beside the name, for the menu is as tall as a small screen already
                 LibraryActionTileCompat(Icons.Outlined.Edit, stringResource(R.string.agvn_ui_app_rename), Modifier, horizontal = true) {
                     close()
                     cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_RENAME)
@@ -547,112 +551,69 @@ internal fun LibraryItemMenuCompat(item: LibraryItem, cb: LibraryCallbacks, clos
             androidx.compose.material3.HorizontalDivider(
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .65f)
             )
-            val favoriteLabel = stringResource(if (item.favorite) R.string.agvn_ui_library_unfavorite else R.string.agvn_ui_library_favorite)
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                LibraryActionTileCompat(
-                    if (item.favorite) Icons.Outlined.Favorite else Icons.Outlined.FavoriteBorder,
-                    favoriteLabel,
-                    Modifier.weight(1f),
-                    horizontal = landscape
-                ) {
-                    close()
-                    cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_FAVORITE)
+            libraryMenuGroups(item, cb, LocalLibrarySelection.current).forEach { (title, tiles) ->
+                Text(
+                    stringResource(title),
+                    modifier = Modifier.padding(start = 8.dp, top = 14.dp),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                tiles.chunked(if (landscape) 4 else 2).forEach { row ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(top = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        row.forEach { tile ->
+                            LibraryActionTileCompat(
+                                tile.icon,
+                                stringResource(tile.label),
+                                Modifier.weight(1f).fillMaxHeight(),
+                                destructive = tile.label == R.string.agvn_ui_library_remove_from_library,
+                                horizontal = landscape
+                            ) {
+                                close()
+                                tile.click()
+                            }
+                        }
+                    }
                 }
-                LibraryActionTileCompat(Icons.Outlined.Settings, stringResource(R.string.agvn_ui_library_configure), Modifier.weight(1f), horizontal = landscape) {
-                    close()
-                    cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_SETTINGS)
-                }
-                LibraryActionTileCompat(Icons.Outlined.Photo, stringResource(R.string.agvn_ui_library_cover_art), Modifier.weight(1f), horizontal = landscape) {
-                    close()
-                    cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_ICON)
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                LibraryActionTileCompat(Icons.Outlined.Speed, stringResource(R.string.agvn_ui_library_quality), Modifier.weight(1f), horizontal = true) {
-                    close()
-                    cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_QUALITY)
-                }
-                LibraryActionTileCompat(Icons.Outlined.SwapHoriz, stringResource(R.string.agvn_runner_action), Modifier.weight(1f), horizontal = true) {
-                    close()
-                    cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_RUNNER)
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                LibraryActionTileCompat(Icons.Outlined.FileDownload, stringResource(R.string.agvn_ui_library_save_import), Modifier.weight(1f), horizontal = true) {
-                    close()
-                    cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_SAVE_IMPORT)
-                }
-                LibraryActionTileCompat(Icons.Outlined.Save, stringResource(R.string.agvn_ui_library_save_export), Modifier.weight(1f), horizontal = true) {
-                    close()
-                    cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_SAVE_EXPORT)
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                LibraryActionTileCompat(Icons.Outlined.Home, stringResource(R.string.agvn_ui_library_home_screen), Modifier.weight(1f), horizontal = landscape) {
-                    close()
-                    cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_HOME)
-                }
-                LibraryActionTileCompat(Icons.Outlined.ContentCopy, stringResource(R.string.agvn_ui_library_clone), Modifier.weight(1f), horizontal = landscape) {
-                    close()
-                    cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_CLONE)
-                }
-                LibraryActionTileCompat(Icons.Outlined.FileUpload, stringResource(R.string.agvn_ui_library_export), Modifier.weight(1f), horizontal = landscape) {
-                    close()
-                    cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_EXPORT)
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                LibraryActionTileCompat(Icons.Outlined.Build, stringResource(R.string.agvn_ui_library_repair), Modifier.weight(1f), horizontal = true) {
-                    close()
-                    cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_REPAIR)
-                }
-                LibraryActionTileCompat(Icons.Outlined.BugReport, stringResource(R.string.agvn_ui_library_send_logs), Modifier.weight(1f), horizontal = true) {
-                    close()
-                    cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_SEND_LOGS)
-                }
-            }
-            LibraryActionTileCompat(Icons.Outlined.Save, stringResource(R.string.agvn_profile_save_action), Modifier.fillMaxWidth().padding(top = 8.dp), horizontal = true) {
-                close()
-                cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_SAVE_PROFILE)
-            }
-            LibraryActionTileCompat(Icons.Outlined.Share, stringResource(R.string.agvn_ui_library_share_config), Modifier.fillMaxWidth().padding(top = 8.dp), horizontal = true) {
-                close()
-                cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_SHARE_CONFIG)
-            }
-            val selection = LocalLibrarySelection.current
-            if (selection != null) {
-                LibraryActionTileCompat(Icons.Outlined.Checklist, stringResource(R.string.agvn_ui_library_pick_many), Modifier.fillMaxWidth().padding(top = 8.dp), horizontal = true) {
-                    close()
-                    selection.start(item.shortcutPath)
-                }
-            }
-            LibraryActionTileCompat(
-                Icons.Outlined.DeleteOutline,
-                stringResource(R.string.agvn_ui_library_remove_from_library),
-                Modifier.fillMaxWidth().padding(top = 8.dp),
-                destructive = true,
-                horizontal = landscape
-            ) {
-                close()
-                cb.onAction(item.shortcutPath, LibraryComposeHost.ACTION_REMOVE)
             }
         }
     }
+}
+
+private class LibraryMenuTile(val icon: ImageVector, val label: Int, val click: () -> Unit)
+
+/** AGVN: the menu of a game in groups with a title, by what a player wants from it: help for a game that runs badly first. */
+private fun libraryMenuGroups(item: LibraryItem, cb: LibraryCallbacks, selection: LibrarySelection?): List<Pair<Int, List<LibraryMenuTile>>> {
+    fun tile(icon: ImageVector, label: Int, action: String) = LibraryMenuTile(icon, label) { cb.onAction(item.shortcutPath, action) }
+    return listOf(
+        R.string.agvn_nc_lib_menu_trouble to listOf(
+            tile(Icons.Outlined.Build, R.string.agvn_ui_library_repair, LibraryComposeHost.ACTION_REPAIR),
+            tile(Icons.Outlined.Speed, R.string.agvn_ui_library_quality, LibraryComposeHost.ACTION_QUALITY),
+            tile(Icons.Outlined.SwapHoriz, R.string.agvn_runner_action, LibraryComposeHost.ACTION_RUNNER),
+            tile(Icons.Outlined.BugReport, R.string.agvn_ui_library_send_logs, LibraryComposeHost.ACTION_SEND_LOGS)
+        ),
+        R.string.agvn_nc_lib_menu_settings to listOf(
+            tile(Icons.Outlined.Settings, R.string.agvn_ui_library_configure, LibraryComposeHost.ACTION_SETTINGS),
+            tile(Icons.Outlined.Share, R.string.agvn_ui_library_share_config, LibraryComposeHost.ACTION_SHARE_CONFIG),
+            tile(Icons.Outlined.FileDownload, R.string.agvn_ui_library_save_import, LibraryComposeHost.ACTION_SAVE_IMPORT),
+            tile(Icons.Outlined.Save, R.string.agvn_ui_library_save_export, LibraryComposeHost.ACTION_SAVE_EXPORT)
+        ),
+        R.string.agvn_nc_lib_menu_library to listOf(
+            if (item.favorite) tile(Icons.Outlined.Favorite, R.string.agvn_ui_library_unfavorite, LibraryComposeHost.ACTION_FAVORITE)
+            else tile(Icons.Outlined.FavoriteBorder, R.string.agvn_ui_library_favorite, LibraryComposeHost.ACTION_FAVORITE),
+            tile(Icons.Outlined.Photo, R.string.agvn_ui_library_cover_art, LibraryComposeHost.ACTION_ICON),
+            tile(Icons.Outlined.Home, R.string.agvn_ui_library_home_screen, LibraryComposeHost.ACTION_HOME),
+            tile(Icons.Outlined.ContentCopy, R.string.agvn_ui_library_clone, LibraryComposeHost.ACTION_CLONE)
+        ),
+        R.string.agvn_light_other_section to listOfNotNull(
+            tile(Icons.Outlined.FileUpload, R.string.agvn_ui_library_export, LibraryComposeHost.ACTION_EXPORT),
+            tile(Icons.Outlined.Save, R.string.agvn_profile_save_action, LibraryComposeHost.ACTION_SAVE_PROFILE),
+            selection?.let { LibraryMenuTile(Icons.Outlined.Checklist, R.string.agvn_ui_library_pick_many) { it.start(item.shortcutPath) } },
+            tile(Icons.Outlined.DeleteOutline, R.string.agvn_ui_library_remove_from_library, LibraryComposeHost.ACTION_REMOVE)
+        )
+    )
 }
 
 @Composable
@@ -690,9 +651,7 @@ private fun LibraryActionTileCompat(
             Text(
                 label,
                 style = if (horizontal) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
-                color = tint,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                color = tint
             )
         }
     }
