@@ -38,6 +38,20 @@ public class AgvnHtmlCompatTest {
     }
 
     @Test
+    public void compatScriptGoesIntoAPageWrittenByHand() {
+        // every page of an NW.js or Electron game gets it, not only the one its engine wrote
+        assertEquals("a script before the head", "<html>" + TAG + "<script>a()</script><head></head>",
+                AgvnHtmlFiles.inject("<html><script>a()</script><head></head>"));
+        assertEquals("not into a page a script writes", "<p>" + TAG + "<script>w.write('<html><head></head>')</script>",
+                AgvnHtmlFiles.inject("<p><script>w.write('<html><head></head>')</script>"));
+        assertEquals("not into a comment", "<!-- <head>\n<script> --><head>" + TAG + "</head>",
+                AgvnHtmlFiles.inject("<!-- <head>\n<script> --><head></head>"));
+        assertEquals("the doctype stays first, or the page is laid out in quirks mode",
+                "<!-- saved -->\n<!DOCTYPE html>" + TAG + "<title>x</title><p>x",
+                AgvnHtmlFiles.inject("<!-- saved -->\n<!DOCTYPE html><title>x</title><p>x"));
+    }
+
+    @Test
     public void placeholderPictureIsAValidPng() {
         byte[] png = AgvnHtmlFiles.TRANSPARENT_PNG;
         assertEquals((byte) 0x89, png[0]);

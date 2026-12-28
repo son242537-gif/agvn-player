@@ -2211,7 +2211,8 @@ WebView của Android, như đã làm với game NW.js (`AgvnNwjsGame`, Love My 
 - **Đọc `app.asar` tại chỗ (`AgvnAsar`):** không giải nén ra đĩa, vì như vậy game chiếm gấp đôi chỗ. App đọc phần đầu
   của file (JSON liệt kê các file và vị trí của chúng), rồi đọc từng file từ đúng vị trí. Tên file được tìm không phân
   biệt chữ hoa, chữ thường, như trên Windows. File "unpacked" được đọc từ `app.asar.unpacked/`. `AgvnHtmlAsar` phục vụ
-  trang cho WebView như `AgvnHtmlFiles` phục vụ một thư mục game.
+  trang cho WebView như `AgvnHtmlFiles` phục vụ một thư mục game. Game có nhiều trang: xem "Game nhiều trang" ở
+  `engine-rieng.md`, mục "Game NW.js dạng trang chạy nhẹ".
 - **Phần Electron mà trang hay gọi (`html-electron.js`, nạp trước `html-compat.js`):** script chính của game không chạy
   trên điện thoại, nên:
   - `require('electron')` và `@electron/remote`: `ipcRenderer` không gửi đi đâu (`invoke()` trả về `undefined`).

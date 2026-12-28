@@ -31,7 +31,9 @@ public final class AgvnHtmlFiles {
     private static final Map<String, String> MIME = new HashMap<>();
     /** Served from the app, not the game folder. */
     public static final String COMPAT_PATH = "/__agvn/compat.js";
-    private static final Pattern HEAD = Pattern.compile("<head(\\s[^>]*)?>", Pattern.CASE_INSENSITIVE);
+    /** What {@link #inject} looks for: a comment, which it passes over, the doctype (1), the head (2), a script (3). */
+    private static final Pattern PLACE = Pattern.compile("<!--.*?-->|(<!doctype[^>]*>)|(<head(?:\\s[^>]*)?>)|(<script)",
+            Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
     /** 1x1 fully transparent PNG. */
     static final byte[] TRANSPARENT_PNG = Base64.getDecoder().decode(
             "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=");
@@ -60,11 +62,11 @@ public final class AgvnHtmlFiles {
     private AgvnHtmlFiles() {}
 
     /**
-     * The response for URL path {@code urlPath}: the game file (its {@code entry} page, index.html or an NW.js game's
-     * own, with {@code compatJs} loaded first, see assets/agvn/html-compat.js), a transparent picture for a missing .png
-     * so the game does not stop (also for a missing or broken encrypted one, {@link AgvnHtmlStandIn}, whose plain file
-     * goes instead when the game has it), told to {@code standIn}, or 404, told to {@code missing} (a font, a data
-     * file, a sound...). Either may be null.
+     * The response for URL path {@code urlPath}: the game file (index.html and page {@code entry}, the game's first or
+     * the one {@link AgvnHtmlPages} names, with {@code compatJs} loaded first, see assets/agvn/html-compat.js), a
+     * transparent picture for a missing .png so the game does not stop (also for a missing or broken encrypted one,
+     * {@link AgvnHtmlStandIn}, whose plain file goes instead when the game has it), told to {@code standIn}, or 404,
+     * told to {@code missing} (a font, a data file, a sound...). Either may be null.
      */
     public static WebResourceResponse serve(File root, String entry, String urlPath, String compatJs, Consumer<String> standIn,
                                             Consumer<String> missing) {
@@ -150,13 +152,22 @@ public final class AgvnHtmlFiles {
         return null;
     }
 
-    /** {@code html} with the compatibility script as the very first script, before the engine's. */
+    /**
+     * {@code html} with the compatibility script as the very first script, before the engine's: at the start of its
+     * &lt;head&gt;, or before a script that comes sooner. A page with neither keeps its &lt;!doctype&gt; first: with
+     * anything but a comment before it, the browser lays the page out in its quirks mode.
+     */
     static String inject(String html) {
-        String tag = "<script src=\"" + COMPAT_PATH + "\"></script>";
-        Matcher head = HEAD.matcher(html);
-        if (head.find()) return html.substring(0, head.end()) + tag + html.substring(head.end());
-        int script = html.toLowerCase(Locale.ROOT).indexOf("<script");
-        return script >= 0 ? html.substring(0, script) + tag + html.substring(script) : tag + html;
+        int at = html.startsWith("\uFEFF") ? 1 : 0; // after a byte order mark, which counts only as the first bytes
+        Matcher m = PLACE.matcher(html);
+        while (m.find()) {
+            if (m.group(1) != null) at = m.end();
+            else if (m.group(2) != null || m.group(3) != null) {
+                at = m.group(2) != null ? m.end() : m.start();
+                break;
+            }
+        }
+        return html.substring(0, at) + "<script src=\"" + COMPAT_PATH + "\"></script>" + html.substring(at);
     }
 
     private static WebResourceResponse text(String mime, String body) {
@@ -201,10 +212,18 @@ public final class AgvnHtmlFiles {
                 there ? 200 : 404, there ? "OK" : "Not Found", CORS, empty());
     }
 
-    /** The file for URL path {@code urlPath} ("/img/a%20b.png") under {@code root}, or null. */
+    /**
+     * The file for URL path {@code urlPath} ("/img/a%20b.png") under {@code root}, or null. A path that ends with "/"
+     * is a folder's: its index.html, as a web server gives it (a game of several pages, each in its folder, got 404 for
+     * all but the first, 10/12/2026).
+     */
     public static File resolve(File root, String urlPath) {
         String path = decode(urlPath == null ? "" : urlPath);
-        if (path.isEmpty() || path.equals("/")) path = "/index.html";
+        File page = path.isEmpty() || path.endsWith("/") ? under(root, path + "/index.html") : null;
+        return page != null ? page : under(root, path);
+    }
+
+    private static File under(File root, String path) {
         File current = root;
         for (String part : path.split("/")) {
             if (part.isEmpty() || part.equals(".")) continue;

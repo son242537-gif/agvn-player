@@ -64,8 +64,8 @@ final class AgvnHtmlResponse {
     }
 
     /**
-     * The answer for a page, script or style sheet read whole; {@code page}: the game's first page, which gets
-     * html-compat.js ({@link AgvnHtmlFiles#inject}), put in without changing any other byte.
+     * The answer for a page, script or style sheet read whole; {@code page}: a page that gets html-compat.js
+     * ({@link AgvnHtmlFiles#inject}), put in without changing any other byte.
      */
     static WebResourceResponse text(String mime, byte[] bytes, boolean page) {
         String charset = charset(mime, bytes);
@@ -73,9 +73,14 @@ final class AgvnHtmlResponse {
         return file(mime, charset, new ByteArrayInputStream(bytes));
     }
 
-    /** The page {@code html} with html-compat.js's tag; one that is not UTF-8 ({@code charset} null) byte for byte. */
+    /**
+     * The page {@code html} with html-compat.js's tag; one that is not UTF-8 ({@code charset} null) byte for byte, and
+     * one saved as UTF-16 (Notepad's "Unicode"), which the browser knows by its first two bytes, in UTF-16.
+     */
     static byte[] withCompat(byte[] html, String charset) {
-        Charset as = charset == null ? StandardCharsets.ISO_8859_1 : StandardCharsets.UTF_8;
+        int mark = html.length > 1 ? (html[0] & 0xff) << 8 | html[1] & 0xff : 0;
+        Charset as = mark == 0xfffe ? StandardCharsets.UTF_16LE : mark == 0xfeff ? StandardCharsets.UTF_16BE
+                : charset == null ? StandardCharsets.ISO_8859_1 : StandardCharsets.UTF_8;
         return AgvnHtmlFiles.inject(new String(html, as)).getBytes(as);
     }
 
