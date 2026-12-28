@@ -14,8 +14,8 @@ lại AGVN Player, app thấy tệp nén mới trong thư mục Download và m�
 
 - Tải game bằng trình duyệt, rồi mở lại AGVN Player.
 - Thư viện hiện hộp "Tệp nén mới trong Download": tên tệp, dung lượng, nút "Giải nén" và "Bỏ qua".
-- "Giải nén" chạy đúng như "Thêm từ tệp nén" (hỏi mật khẩu, hỏi có xóa tệp nén không). "Bỏ qua" thì app không hỏi
-  lại về tệp đó; lúc khác vẫn giải nén được ở "Thêm game" → "Thêm từ tệp nén".
+- "Giải nén" chạy đúng như "Thêm từ tệp nén" (hỏi mật khẩu; thấy game rồi mới hỏi có xóa tệp nén không). "Bỏ qua" thì app
+  không hỏi lại về tệp đó; lúc khác vẫn giải nén được ở "Thêm game" → "Thêm từ tệp nén".
 - Cách cũ vẫn còn: bấm vào tệp đã tải (hoặc thông báo của trình duyệt) rồi chọn AGVN Player.
 
 ## Luật của phần này

@@ -571,7 +571,7 @@
     <string name="agvn_unpacked_apk">ไฟล์บีบอัดนี้มีเกมเวอร์ชัน Android (ไฟล์ APK) ไม่ใช่เวอร์ชัน Windows ให้ติดตั้งโดยตรงเหมือนแอปทั่วไป ไม่ต้องเพิ่มใน AGVN Player\n\nไฟล์ที่แตกแล้วอยู่ที่ %1$s</string>
     <string name="agvn_unpacked_apk_install">ติดตั้ง APK</string>
     <string name="agvn_unpacked_inner_title">ในไฟล์บีบอัดมีไฟล์บีบอัดอีกไฟล์</string>
-    <string name="agvn_unpacked_inner">ไฟล์ที่เพิ่งแตกมีแค่ไฟล์บีบอัดอีกหนึ่งไฟล์: \"%1$s\" เกมอยู่ในไฟล์นั้น\n\nแตกไฟล์นั้นต่อเลยไหม?</string>
+    <string name="agvn_unpacked_inner">แอปยังไม่พบเกม แต่ข้างในยังมีไฟล์บีบอัดอีกหนึ่งไฟล์: \"%1$s\" ปกติเกมจะอยู่ในไฟล์นั้น\n\nแตกไฟล์นั้นต่อเลยไหม?</string>
     <string name="agvn_unpacked_other_os_title">ไม่ใช่เวอร์ชัน Windows</string>
     <string name="agvn_unpacked_other_os">ไฟล์บีบอัดนี้เป็นเกมเวอร์ชัน %1$s และไม่มีไฟล์ .exe AGVN Player เล่นเวอร์ชัน Windows (PC) ให้ดาวน์โหลดเวอร์ชัน Windows แล้วเพิ่มใหม่\n\nไฟล์ที่แตกแล้วอยู่ที่ %2$s ลบโฟลเดอร์นั้นได้</string>
     <string name="agvn_dup_title">ดูเหมือนเกมนี้มีอยู่ในคลังแล้ว</string>

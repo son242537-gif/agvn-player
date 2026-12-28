@@ -31,7 +31,7 @@ public final class AgvnUnpackFlow {
      */
     public static void run(MainActivity a, File archive, Runnable onImported, After after) {
         AgvnNewArchive.seen(a, archive); // unpacked by the player's own choice: not offered as "new in Download"
-        AgvnUnpackCheck.step(a, archive, null, null, 0, onImported, after);
+        AgvnUnpackCheck.start(a, archive, onImported, after);
     }
 
     /**
@@ -51,7 +51,7 @@ public final class AgvnUnpackFlow {
     /** One game: its settings preview. Several: they are in the list, the player taps one. None: said, with the folder. */
     public static void unpacked(MainActivity a, File dir, List<AgvnImportEntry> found, Runnable onImported) {
         if (a.isFinishing() || a.isDestroyed()) return;
-        String place = AgvnGameImporter.getGamesRoot().getName() + "/" + dir.getName();
+        String place = place(dir);
         if (found.size() == 1) {
             AgvnImportEntry entry = found.get(0);
             Toast.makeText(a, a.getString(R.string.agvn_unpack_done, place), Toast.LENGTH_SHORT).show();
@@ -67,20 +67,25 @@ public final class AgvnUnpackFlow {
         }
     }
 
+    /** "AGVN/Hoa": a folder in the games folder, as the player finds it. */
+    static String place(File dir) {
+        File root = AgvnGameImporter.getGamesRoot();
+        return root.getName() + dir.getPath().substring(root.getPath().length());
+    }
+
     /**
-     * The archive is unpacked: may its file (every part of a set) be deleted? Asked once, "Giữ lại" unless the player
-     * chooses otherwise, with the room it frees. {@code then}: runs after the answer.
+     * A game came out of the archive, into {@code dir}: may its file ({@code files}: every part of a set) be deleted?
+     * Asked once, "Giữ lại" unless the player chooses otherwise, with the room it frees. {@code then}: runs after the
+     * answer.
      */
-    static void askDelete(MainActivity a, AgvnUnpack.Result result, Runnable then) {
-        List<File> files = result.archiveFiles;
+    static void askDelete(MainActivity a, File dir, List<File> files, Runnable then) {
         long bytes = 0;
         for (File f : files) bytes += f.length();
         if (bytes <= 0 || a.isFinishing() || a.isDestroyed()) {
             then.run();
             return;
         }
-        String place = AgvnGameImporter.getGamesRoot().getName() + "/" + result.dir.getName();
-        String size = Formatter.formatShortFileSize(a, bytes), name = files.get(0).getName();
+        String place = place(dir), size = Formatter.formatShortFileSize(a, bytes), name = files.get(0).getName();
         new AlertDialog.Builder(a)
                 .setTitle(R.string.agvn_unpack_delete_title)
                 .setMessage(files.size() == 1 ? a.getString(R.string.agvn_unpack_delete_message, place, name, size)

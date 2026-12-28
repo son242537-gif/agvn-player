@@ -571,7 +571,7 @@
     <string name="agvn_unpacked_apk">File arsip ini berisi versi Android dari game (file APK), bukan versi Windows. Pasang langsung seperti aplikasi biasa; tidak ditambahkan ke AGVN Player.\n\nFile yang diekstrak ada di %1$s.</string>
     <string name="agvn_unpacked_apk_install">Pasang APK</string>
     <string name="agvn_unpacked_inner_title">Di dalam arsip ada arsip lain</string>
-    <string name="agvn_unpacked_inner">Arsip yang baru diekstrak hanya berisi satu arsip lagi: \"%1$s\". Game ada di dalamnya.\n\nEkstrak juga arsip itu?</string>
+    <string name="agvn_unpacked_inner">Aplikasi belum menemukan game, tetapi di dalamnya masih ada satu arsip: \"%1$s\". Biasanya game ada di arsip itu.\n\nEkstrak juga arsip itu?</string>
     <string name="agvn_unpacked_other_os_title">Bukan versi Windows</string>
     <string name="agvn_unpacked_other_os">File arsip ini adalah versi %1$s dari game dan tidak punya file .exe. AGVN Player menjalankan versi Windows (PC). Unduh versi Windows lalu tambahkan lagi.\n\nFile yang diekstrak ada di %2$s; folder itu boleh dihapus.</string>
     <string name="agvn_dup_title">Sepertinya game ini sudah ada di pustaka</string>
