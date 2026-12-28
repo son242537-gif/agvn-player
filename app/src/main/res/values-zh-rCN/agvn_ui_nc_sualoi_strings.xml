@@ -7,4 +7,7 @@
     <string name="agvn_nc_log_code_use">寻求帮助时，请提供这个编号，帮你的人就能找到你刚发送的日志。</string>
     <string name="agvn_nc_log_code_copy">复制编号</string>
     <string name="agvn_nc_log_code_copied">已复制编号</string>
+    <string name="agvn_nc_log_delete_question">刚发送的文件仍在你的手机上：\n%1$s\n要删除这个文件吗？</string>
+    <string name="agvn_nc_log_delete">删除文件</string>
+    <string name="agvn_nc_log_deleted">日志文件已删除。</string>
 </resources>

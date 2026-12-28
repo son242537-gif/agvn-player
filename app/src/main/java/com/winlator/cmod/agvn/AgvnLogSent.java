@@ -12,19 +12,23 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.winlator.cmod.R;
+
+import java.io.File;
 
 /**
  * "Gửi cho AGVN" worked: the log's code, which the player gives to support so that they find this very log (the relay
  * writes it into its message too, tools/agvn/nhat-ky-worker). A relay from before the codes gives none: the thanks alone
- * then. The platform's dialog, for the "Chạy nhẹ" engines' plain activities ({@link AgvnLogShare}).
+ * then. The zip has done its work, and one more stayed in Download with each send: it asks whether to delete it. The
+ * platform's dialog, for the "Chạy nhẹ" engines' plain activities ({@link AgvnLogShare}).
  */
 final class AgvnLogSent {
     private AgvnLogSent() {}
 
-    /** {@code code}: "" for none; {@code done} runs once the player closes the box. */
-    static void show(Activity a, String code, Runnable done) {
+    /** {@code zip}: the file made for this send; {@code code}: "" for none; {@code done} runs once the box is closed. */
+    static void show(Activity a, File zip, String code, Runnable done) {
         AlertDialog.Builder b = new AlertDialog.Builder(a, AgvnLogSend.THEME);
         Context themed = b.getContext();
         int pad = (int) (20 * a.getResources().getDisplayMetrics().density);
@@ -45,12 +49,26 @@ final class AgvnLogSent {
             box.addView(copy);
             box.addView(text(themed, a.getString(R.string.agvn_nc_log_code_use), 14));
         }
+        TextView file = text(themed, a.getString(R.string.agvn_nc_log_delete_question, AgvnSaveDialogs.readable(zip)), 14);
+        file.setPadding(0, pad / 2, 0, 0);
+        box.addView(file);
         ScrollView scroll = new ScrollView(themed); // a phone held sideways
         scroll.addView(box);
-        AlertDialog dialog = b.setView(scroll).setPositiveButton(android.R.string.ok, null)
+        AlertDialog dialog = b.setView(scroll)
+                .setPositiveButton(R.string.agvn_unpack_delete_keep, null)
+                .setNegativeButton(R.string.agvn_nc_log_delete, (d, w) -> new Thread(() -> {
+                    String said = delete(zip) ? a.getString(R.string.agvn_nc_log_deleted)
+                            : a.getString(R.string.agvn_unpack_delete_failed, zip.getName());
+                    a.runOnUiThread(() -> Toast.makeText(a, said, Toast.LENGTH_LONG).show());
+                }, "AgvnLogSent").start())
                 .setOnDismissListener(d -> done.run()).create();
         dialog.setCanceledOnTouchOutside(false); // the code is shown this once
         dialog.show();
+    }
+
+    /** Deletes {@code zip} alone: the games' own logs stay, to be sent again. True when it is gone. */
+    static boolean delete(File zip) {
+        return zip.delete() || !zip.exists();
     }
 
     private static boolean copied(Activity a, String code) {

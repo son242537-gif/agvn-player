@@ -55,7 +55,7 @@ public class AgvnLogSendTest {
 
     @Test
     public void thePlayerSeesTheFilesThatGo() throws Exception {
-        File zip = tmp.newFile("AGVN-nhat-ky-Game-20261201-163005.zip");
+        File zip = tmp.newFile("AGVN-nhat-ky-20261201-163005.zip");
         List<String> files = new ArrayList<>();
         for (int i = 1; i <= 11; i++) files.add("20261201-1630" + String.format("%02d", i) + "/su-kien.txt");
         try (ZipOutputStream out = new ZipOutputStream(new FileOutputStream(zip))) {

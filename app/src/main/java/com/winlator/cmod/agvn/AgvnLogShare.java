@@ -57,8 +57,7 @@ public final class AgvnLogShare {
         working.show();
         new Thread(() -> {
             File zip = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-                    "AGVN-nhat-ky-" + AgvnLogFolders.safeName(gameName).replace(' ', '-') + "-"
-                            + new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new Date()) + ".zip");
+                    name(new Date()));
             File live = new File(activity.getCacheDir(), "agvn-log-share");
             String error = null;
             int entries = 0;
@@ -96,6 +95,14 @@ public final class AgvnLogShare {
                 shown.show();
             });
         }, "AgvnLogShare").start();
+    }
+
+    /**
+     * The zip's name in Download, which anyone who borrows the phone sees: when it was made, not which game it is of
+     * (that is in it, {@link AgvnLiveLogs#collect}).
+     */
+    static String name(Date now) {
+        return "AGVN-nhat-ky-" + new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(now) + ".zip";
     }
 
     /**

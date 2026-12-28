@@ -7,4 +7,7 @@
     <string name="agvn_nc_log_code_use">Khi nhờ hỗ trợ, bạn đưa mã này để người giúp tìm ra đúng nhật ký vừa gửi.</string>
     <string name="agvn_nc_log_code_copy">Chép mã</string>
     <string name="agvn_nc_log_code_copied">Đã chép mã</string>
+    <string name="agvn_nc_log_delete_question">Tệp vừa gửi vẫn còn trong máy bạn:\n%1$s\nBạn có muốn xóa tệp này không?</string>
+    <string name="agvn_nc_log_delete">Xóa tệp</string>
+    <string name="agvn_nc_log_deleted">Đã xóa tệp nhật ký.</string>
 </resources>

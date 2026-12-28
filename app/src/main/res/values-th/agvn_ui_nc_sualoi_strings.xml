@@ -7,4 +7,7 @@
     <string name="agvn_nc_log_code_use">เมื่อขอความช่วยเหลือ ให้บอกรหัสนี้ ผู้ช่วยจะได้หาล็อกที่คุณเพิ่งส่งเจอ</string>
     <string name="agvn_nc_log_code_copy">คัดลอกรหัส</string>
     <string name="agvn_nc_log_code_copied">คัดลอกรหัสแล้ว</string>
+    <string name="agvn_nc_log_delete_question">ไฟล์ที่เพิ่งส่งยังอยู่ในเครื่องของคุณ:\n%1$s\nต้องการลบไฟล์นี้ไหม</string>
+    <string name="agvn_nc_log_delete">ลบไฟล์</string>
+    <string name="agvn_nc_log_deleted">ลบไฟล์ล็อกแล้ว</string>
 </resources>

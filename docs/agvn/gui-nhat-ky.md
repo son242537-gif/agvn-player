@@ -7,7 +7,9 @@ rồi họ phải tự tìm tệp và tự chọn app để gửi. Nhiều ngư�
 ## Người chơi thấy gì
 
 1. Bấm "Gửi nhật ký" (menu ⋮ của game, menu bên khi đang chơi, menu "Chạy nhẹ", hoặc hộp "Tự sửa lỗi").
-2. Hộp "Đã lưu nhật ký của game vào…" có ba nút: OK, "Gửi cho AGVN", "Chia sẻ".
+2. Hộp "Đã lưu nhật ký của game vào…" có ba nút: OK, "Gửi cho AGVN", "Chia sẻ". Tên tệp chỉ có ngày giờ
+   (`AGVN-nhat-ky-20261229-101500.zip`): người khác mượn máy không thấy tên game. Tên game nằm ở dòng đầu của
+   `app/thiet-bi.txt` trong gói.
 3. Bấm "Gửi cho AGVN": app hỏi "Game đang bị gì?", người chơi chọn một dòng trong danh sách của "Tự sửa lỗi" (từ
    29/12/2026). Rồi một hộp nói rõ gói có gì, liệt kê 8 tệp đầu trong gói, và có ô ghi chú không bắt buộc (game
    lỗi gì, liên lạc qua đâu, tối đa 500 ký tự). Bấm huỷ thì không có gì được gửi. Gói lớn hơn 9 MB thì app gửi một
@@ -15,8 +17,10 @@ rồi họ phải tự tìm tệp và tự chọn app để gửi. Nhiều ngư�
    (`tom-tat.txt`, `su-kien.txt`…) của mọi lần chơi vẫn còn. Hộp ghi tên các tệp bị bỏ, trong gói gửi đi có
    `app/bo-bot.txt` ghi lại, và gói đầy đủ vẫn ở Download (`AgvnLogFit`).
 4. Bấm "Gửi cho AGVN" lần nữa: app gửi, rồi báo "Đã gửi nhật ký cho AGVN" và hiện **mã nhật ký** (6 chữ và số, ví dụ
-   `K7M2QX`) với nút "Chép mã". Khi nhờ hỗ trợ, người chơi đưa mã này.
-5. Gửi không được: app nói lý do, nhắc tệp vẫn nằm ở Download, và có nút "Chia sẻ" để gửi cách khác.
+   `K7M2QX`) với nút "Chép mã". Khi nhờ hỗ trợ, người chơi đưa mã này. Hộp đó cũng hỏi có xóa tệp vừa gửi khỏi máy
+   không: "Giữ lại" (hay nút Back) thì tệp còn nguyên, "Xóa tệp" chỉ xóa đúng tệp đó. Nhật ký của game trong
+   `AGVN-Player/logs/` vẫn còn, cần thì gom lại được.
+5. Gửi không được: app nói lý do, nhắc tệp vẫn nằm ở Download, và có nút "Chia sẻ" để gửi cách khác. Không hỏi xóa.
 
 Lần cài đầu bị dừng thì dưới lý do cũng có nút "Gửi nhật ký", hộp "Chưa cài xong bộ chạy game" (sau "Cài lại Imagefs",
 hoặc khi bản mới nâng bộ hệ thống) cũng vậy. Nút này mở thẳng hộp ghi chú ở bước 3, không hỏi "Game đang bị gì?".
@@ -76,7 +80,9 @@ trạm mới vẫn chạy như trước (không hiện mã). App mới gửi t�
    kiếm của kênh Discord: ra đúng một tin gồm tên game, mã, bản app, tên máy, ghi chú (mở đầu bằng dòng vừa chọn), bản
    tóm tắt trong khung chữ, không nhắc tên ai, kèm tệp .zip mở ra được. Đổi app sang tiếng Anh, gửi lại: dòng vừa chọn
    trong tin vẫn là tiếng Việt.
-5. Tắt mạng rồi gửi: app báo "không có mạng…", tệp vẫn ở Download, nút "Chia sẻ" mở bảng chia sẻ.
+   Cũng hộp đó: bấm "Xóa tệp", mở Quản lý tệp xem Download: tệp vừa gửi đã mất, tệp khác còn nguyên. Gửi lần nữa rồi
+   bấm "Giữ lại": tệp vẫn còn, tên tệp chỉ có ngày giờ.
+5. Tắt mạng rồi gửi: app báo "không có mạng…", không hỏi xóa, tệp vẫn ở Download, nút "Chia sẻ" mở bảng chia sẻ.
 6. Gửi 7 lần liền từ một mạng: lần nào cũng tới kênh.
 7. Đang chơi game "Chạy nhẹ" (Ren'Py hoặc RPG Maker): menu → "Gửi nhật ký" → hỏi "Game đang bị gì?", gửi được, hiện mã,
    đóng hộp thì game chạy tiếp.

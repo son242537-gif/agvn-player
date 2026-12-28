@@ -7,4 +7,7 @@
     <string name="agvn_nc_log_code_use">Saat meminta bantuan, berikan kode ini agar tim dukungan menemukan log yang baru saja Anda kirim.</string>
     <string name="agvn_nc_log_code_copy">Salin kode</string>
     <string name="agvn_nc_log_code_copied">Kode disalin</string>
+    <string name="agvn_nc_log_delete_question">File yang baru saja Anda kirim masih ada di ponsel Anda:\n%1$s\nApakah Anda ingin menghapusnya?</string>
+    <string name="agvn_nc_log_delete">Hapus file</string>
+    <string name="agvn_nc_log_deleted">File log sudah dihapus.</string>
 </resources>

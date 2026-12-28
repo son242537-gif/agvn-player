@@ -210,7 +210,7 @@ final class AgvnLogSend {
                 if (a.isFinishing() || a.isDestroyed()) return;
                 if (working.isShowing()) working.dismiss();
                 if (status != SENT) failed(a, zip, status, done);
-                else AgvnLogSent.show(a, code[0], done);
+                else AgvnLogSent.show(a, zip, code[0], done);
             });
         }, "AgvnLogSend").start();
     }
