@@ -559,8 +559,17 @@ có `create_local_cached_stream Failed to open … C:\windows\fonts\tahoma.ttf` 
 ## App biết gì về từng game (`files/agvn/doctor/`)
 
 - **Cấu hình đã chạy được:** cấu hình của lần chơi gần nhất mà game hiện hình và không crash, kéo dài ít nhất 1
-  phút hoặc người chơi tự thoát. Nút "Dùng lại cấu hình đã chạy được" đặt lại đúng cấu hình này. Từ 29/12/2026 có cả
-  phiên bản FEXCore và Box64. Cấu hình nhớ từ trước đó chưa có hai mục này: app để nguyên, không coi là đã đổi.
+  phút hoặc người chơi tự thoát. Nút "Dùng lại cấu hình đã chạy được" đặt lại đúng cấu hình này. Từ 29/12/2026 có đủ
+  mọi mục của màn Cấu hình game: thêm phiên bản FEXCore và Box64, chế độ khởi động, đồng bộ cấu trúc CPU, MIDI
+  SoundFont, tay cầm (XInput, DInput), chuột và giả lập màn hình cảm ứng.
+  - Cấu hình nhớ từ trước đó chưa có các mục này: app để nguyên trên game, không coi là đã đổi.
+  - Phím ảo và HUD: người chơi đổi cả trong lúc chơi, nên app nhớ như lúc lần chơi đó kết thúc và trả lại cùng các mục
+    khác, nhưng chỉ đổi phím hay HUD thì không tính là đổi cấu hình. Bộ phím người chơi đã sửa thì ở lại trên game.
+    Phím và HUD đổi trong lúc đang thử một cách sửa cũng ở lại khi app trả cấu hình về như trước.
+  - Không trả lại: hai công tắc sao lưu save. Trả về "tắt" thì mất bản sao lưu người chơi mới bật.
+  - "Về cấu hình gốc của AGVN" cũng đưa các mục này về như lúc thêm game. Phím ảo, HUD, ảnh bìa và save giữ nguyên.
+  - Thêm mục mới vào màn Cấu hình thì thêm vào cuối `AgvnGoodConfig.KEYS` và vào `AgvnReimport.PLAYER`:
+    `AgvnSettingsKeptTest` đọc mã của màn đó và báo hỏng khi thiếu.
 - **Cách sửa đã thử** từ lần chạy tốt gần nhất.
 - **Cách sửa làm game hỏng** (`AgvnFailedFix`, từ 29/12/2026): lần trước game không tự tắt sớm, đặt cách đó xong thì game
   văng hoặc tự tắt trong chưa tới một phút. Thanh và hộp hỏi (game chậm, đứng hình, văng…) không mời lại cách đó, kể cả
@@ -4426,7 +4435,7 @@ lưu cho `Toeha`; người chơi mở `Toeha Player`, vẫn Turnip + DXVK 2.3.1,
     tắc sẵn có của "bản mới của game").
   - Khi "Tự sửa lỗi" hỏi về một mục mà thư viện có mục khác của cùng game với cấu hình khác, có thêm nút **"Dùng cấu hình
     của mục «…» (cùng game này)"**: đứng đầu nếu mục kia đã chạy tốt với cấu hình đó, không thì đứng trước "Gửi nhật ký".
-    Bấm thì mục này nhận toàn bộ cấu hình chạy của mục kia (các khoá của `AgvnGoodConfig`).
+    Bấm thì mục này nhận toàn bộ cấu hình chạy của mục kia (các khoá của `AgvnGoodConfig`), trừ phím ảo và HUD.
   - `su-kien.txt` của mỗi phiên ghi "Thư viện có mục khác của cùng game: «…», cấu hình khác mục này…".
   - Không tự chép cấu hình khi không có lỗi, theo luật "không đánh đổi game đang chạy tốt".
 - **Chưa làm:** gắn sửa theo "vân tay" game cho mọi mục; cảnh báo trùng game lúc thêm mục; kiểm lại driver/DXVK thật sự

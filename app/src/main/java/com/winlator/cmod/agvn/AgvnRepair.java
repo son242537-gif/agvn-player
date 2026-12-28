@@ -44,6 +44,7 @@ final class AgvnRepair {
 
     static List<String> keys() {
         List<String> keys = new ArrayList<>(AgvnGoodConfig.KEYS);
+        keys.addAll(AgvnGoodConfig.IN_GAME);
         keys.addAll(MORE_KEYS);
         return keys;
     }

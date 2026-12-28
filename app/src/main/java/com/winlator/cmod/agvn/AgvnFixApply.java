@@ -165,7 +165,7 @@ final class AgvnFixApply {
 
     /**
      * Back to what the import gave the game: no setting of its own besides the profile's arguments, environment and
-     * locale, and "Tự động" for Đồ họa. Its controls, cover and saves stay, and the way it reads movies
+     * locale, and "Tự động" for Đồ họa. Its on-screen keys, HUD, cover and saves stay, and the way it reads movies
      * ({@link AgvnMediaFoundation#keepOldSource}).
      */
     static void reset(Context ctx, Shortcut s) {
@@ -173,6 +173,7 @@ final class AgvnFixApply {
         for (String key : AgvnGoodConfig.KEYS) s.putExtra(key, null);
         AgvnMemorySaver.clearRamShort(s); // found again should the game run out of RAM again
         AgvnProfile p = AgvnQuality.profileOf(s);
+        s.putExtra("simTouchScreen", p.isSimulatedTouchscreen() ? "1" : "0");
         File gameDir = new File(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR));
         File exe = new File(s.path.replace("\"", ""));
         String dlls = GameDllOverrides.build(GameDllOverrides.detect(exe.getParentFile()), p.dllOverrides);

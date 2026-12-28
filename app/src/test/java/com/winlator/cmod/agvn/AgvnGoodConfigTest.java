@@ -23,7 +23,7 @@ import java.util.Properties;
 public class AgvnGoodConfigTest {
     @Rule public TemporaryFolder tmp = new TemporaryFolder();
 
-    private static Map<String, String> settings(String... pairs) {
+    static Map<String, String> settings(String... pairs) {
         Map<String, String> map = new LinkedHashMap<>();
         for (int i = 0; i < pairs.length; i += 2) map.put(pairs[i], pairs[i + 1]);
         return map;
@@ -97,12 +97,12 @@ public class AgvnGoodConfigTest {
     }
 
     /** The settings of a game whose entry holds {@code entry}, read as Shortcut.getExtra does. */
-    private static Map<String, String> snapshot(Map<String, String> entry) {
+    static Map<String, String> snapshot(Map<String, String> entry) {
         return AgvnGoodConfig.snapshot(key -> entry.getOrDefault(key, ""));
     }
 
     /** "Dùng lại cấu hình đã chạy được" on that game; true when the app offers it (AgvnFixes). */
-    private static boolean goBack(Properties state, Map<String, String> entry) {
+    static boolean goBack(Properties state, Map<String, String> entry) {
         Map<String, String> now = snapshot(entry), good = AgvnGoodConfig.restored(AgvnGoodConfig.good(state), now);
         boolean offered = AgvnGoodConfig.hasGood(state) && !AgvnGoodConfig.changed(good, now).isEmpty();
         AgvnGoodConfig.restore((key, value) -> {

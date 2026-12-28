@@ -160,7 +160,7 @@ public final class AgvnDoctor {
             AgvnGoodConfig.save(ctx, s, state);
         if (f == null) {
             if (keepsGood(ev, state, timed && AgvnDoctorStore.relaunchAsked(ctx, s, AgvnSessionTrack.startMs()))) {
-                AgvnGoodConfig.setGood(state, now);
+                AgvnGoodConfig.setGood(state, AgvnGoodConfig.asLeft(now, AgvnGoodConfig.snapshot(s)));
                 AgvnGoodConfig.save(ctx, s, state);
             }
             return;

@@ -38,7 +38,10 @@ public final class AgvnGoodConfig {
             "rendererDriverId", "rendererFilterMode", "rendererNative", "rendererPresentMode", "rendererSwapRB", "surfaceFormat",
             "trueDisplayX", "useDisplayX", "displayXBackPressure", "displayXPerformanceMode", "displayXPrecisePresentation",
             "displayXPresentAtRefreshRate", "sharpnessEffect", "sharpnessLevel", "sharpnessDenoise", "fullscreenStretched",
-            "fexcoreVersion", "box64Version"); // these two since 29/12/2026
+            // since 29/12/2026: the rest of what the game's settings screen writes (ui/shortcut/ShortcutEditorV2.kt)
+            "fexcoreVersion", "box64Version", "startupSelection", "syncCpuTopology", "midiSoundFont",
+            "autoMesaGlVersionOverride", "inputType", "exclusiveXInput", "disableXinput", "enableRelativeMouse",
+            "disableMouse", "simTouchScreen");
     private static final int LATER = KEYS.indexOf("fexcoreVersion");
     /**
      * What follows the Đồ họa step without deciding anything by itself: an Unreal game's texture pool (AgvnQuality).
@@ -47,12 +50,20 @@ public final class AgvnGoodConfig {
      * have no pool, and those games must neither read as changed nor lose the pool they have.
      */
     static final List<String> FOLLOW = Collections.singletonList(AgvnGameImporter.EXTRA_TEXTURE_POOL);
-    private static final List<String> KEPT = kept();
+    /** The game's on-screen keys: the set shown, AGVN's own pick or not, the game's edited copy, hidden or not. */
+    private static final List<String> KEY_SET = Arrays.asList(AgvnLayouts.EXTRA_PROFILE, AgvnLayouts.EXTRA_AUTO,
+            AgvnControlsFork.EXTRA_OWN, AgvnControlsFork.EXTRA_HIDDEN);
+    /**
+     * What the player changes while playing as well, and no game fails for: its keys and the HUD. Kept as the session
+     * left them ({@link #asLeft}) and put back with the good settings, but never compared: by themselves no change.
+     */
+    static final List<String> IN_GAME = join(KEY_SET, Collections.singletonList("hudMode"));
+    private static final List<String> KEPT = join(KEYS, FOLLOW, IN_GAME);
     static final String GOOD = "good.", HAS_GOOD = "hasGood", TRIED = "tried", TOO_SMALL = "tooSmall", FIXED = "fixed.";
 
     private AgvnGoodConfig() {}
 
-    /** The game's settings now; a setting it does not have is left out, or "" from {@link #LATER} on. */
+    /** The game's settings now; one it does not have is left out, or "" from {@link #LATER} on and {@link #IN_GAME}. */
     static Map<String, String> snapshot(Shortcut shortcut) {
         return snapshot(shortcut::getExtra);
     }
@@ -61,7 +72,7 @@ public final class AgvnGoodConfig {
         Map<String, String> now = new LinkedHashMap<>();
         for (String key : KEPT) {
             String value = extra.apply(key);
-            if (!value.isEmpty() || KEYS.indexOf(key) >= LATER) now.put(key, value);
+            if (!value.isEmpty() || KEYS.indexOf(key) >= LATER || IN_GAME.contains(key)) now.put(key, value);
         }
         return now;
     }
@@ -81,10 +92,18 @@ public final class AgvnGoodConfig {
         return value == null || value.isEmpty() ? null : value;
     }
 
-    private static List<String> kept() {
-        List<String> keys = new ArrayList<>(KEYS);
-        keys.addAll(FOLLOW);
+    @SafeVarargs
+    private static List<String> join(List<String>... lists) {
+        List<String> keys = new ArrayList<>();
+        for (List<String> list : lists) keys.addAll(list);
         return keys;
+    }
+
+    /** The settings a session {@code ran} with, but {@link #IN_GAME} as they are at its end ({@code left}). */
+    static Map<String, String> asLeft(Map<String, String> ran, Map<String, String> left) {
+        Map<String, String> good = new LinkedHashMap<>(ran);
+        for (String key : IN_GAME) if (left.containsKey(key)) good.put(key, left.get(key));
+        return good;
     }
 
     static boolean hasGood(Properties state) {
@@ -134,13 +153,16 @@ public final class AgvnGoodConfig {
 
     /**
      * {@code good} as "Trả cấu hình chạy tốt" puts it back on a game whose settings are {@code now}: the way it reads
-     * movies is kept ({@link AgvnMediaFoundation#keepOldSource}).
+     * movies is kept ({@link AgvnMediaFoundation#keepOldSource}), and so are keys the player has edited since: they are
+     * the game's own copy ({@link AgvnControlsFork}), and players lost keys they had set up once.
      */
     static Map<String, String> restored(Map<String, String> good, Map<String, String> now) {
         Map<String, String> out = new LinkedHashMap<>(good);
         String env = AgvnMediaFoundation.keepOldSource(now.get("envVars"), good.get("envVars"));
         if (env == null || env.isEmpty()) out.remove("envVars");
         else out.put("envVars", env);
+        String keys = own(now, AgvnLayouts.EXTRA_PROFILE);
+        if (keys != null && keys.equals(now.get(AgvnControlsFork.EXTRA_OWN))) out.keySet().removeAll(KEY_SET);
         return out;
     }
 

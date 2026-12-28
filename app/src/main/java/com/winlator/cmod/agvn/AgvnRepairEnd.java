@@ -106,8 +106,18 @@ final class AgvnRepairEnd {
      * player had gone on to another fix (audit of 20/11/2026). The caller saves.
      */
     static void goBack(Shortcut s, Properties state) {
-        AgvnRepair.restore(s, AgvnRepair.before(state));
+        AgvnRepair.restore(s, goingBack(state));
         for (String extra : moveExtras(AgvnRepair.trying(state))) s.putExtra(extra, null);
+    }
+
+    /**
+     * The settings from before the first try. Keys and HUD the player changed while a fix was on trial are no part of
+     * it, and stay; "Dùng lại cấu hình đã chạy được" alone sets them itself, so with it they go back too.
+     */
+    static Map<String, String> goingBack(Properties state) {
+        Map<String, String> before = AgvnRepair.before(state);
+        if (!"restore-good".equals(AgvnRepair.trying(state))) before.keySet().removeAll(AgvnGoodConfig.IN_GAME);
+        return before;
     }
 
     /** The extras fix {@code trying} left on the game besides its settings: the move to Proton 10 not done yet. */
