@@ -2,6 +2,7 @@
 <resources>
     <string name="agvn_nc_luu_version_failed">Hindi nakopya ang mga save ng \"%1$s\" sa bagong bersyon, baka puno na ang storage ng phone. Nasa lumang bersyon pa rin ang lahat ng save.\n\nMagbakante ng espasyo, pindutin ang ⋮ sa lumang bersyon at piliin ang \"I-export ang save\", saka gamitin ang \"I-import ang save\" sa bagong bersyon.</string>
     <string name="agvn_nc_luu_not_moved">Hindi nakopya ang save kaya hindi nailipat ang game sa ibang Wine. Tatakbo pa rin ang game tulad ng dati at walang nawalang save. Magbakante ng espasyo sa phone at subukan ulit.</string>
+    <string name="agvn_nc_luu_moved_kept">Nailipat na ang game sa ibang Wine. May dati itong save doon: pinalitan iyon ng app ng mas bagong save at itinabi ang luma.\n\nPara mabawi ang lumang save: Library → i-tap ang cover ng game → \"Saves\" → \"Ibalik\" → \"Bawiin ang napalitang save\".</string>
     <string name="agvn_nc_luu_restore_title">Ibalik ang save?</string>
     <string name="agvn_nc_luu_restore_ask">Back up: %1$s\nKasalukuyang save: %2$s\n\n%3$s\n\nItatabi muna ng app ang kasalukuyang save bago ito palitan, kaya mababawi mo pa rin ito.</string>
     <string name="agvn_nc_luu_restore_back">Babalik ang save ng game sa nasa back up.</string>
@@ -15,7 +16,8 @@
     <string name="agvn_nc_luu_same">Kaparehong-kapareho ng kasalukuyang save ang nasa loob nito, kaya walang binago.</string>
     <string name="agvn_nc_luu_undo">Bawiin ang napalitang save</string>
     <string name="agvn_nc_luu_undo_title">Bawiin ang napalitang save?</string>
-    <string name="agvn_nc_luu_undo_ask">Napalitang save, itinabi noong: %1$s\nKasalukuyang save: %2$s\n\nBabalik ang save ng game sa dati nito noon. Itatabi muna ng app ang kasalukuyang save bago ito palitan, kaya maibabalik mo pa rin ito.</string>
+    <string name="agvn_nc_luu_undo_ask">Napalitang save, huling na-save: %1$s\nKasalukuyang save: %2$s\n\nBabalik ang save ng game sa dati nito noon. Itatabi muna ng app ang kasalukuyang save bago ito palitan, kaya maibabalik mo pa rin ito.</string>
+    <string name="agvn_nc_luu_undo_older">\n\nPaalala: mas bago ang kasalukuyang save kaysa sa napalitang save.</string>
     <string name="agvn_nc_luu_undo_yes">Bawiin</string>
     <string name="agvn_nc_luu_unchanged">\n\nWalang nagbago sa kasalukuyang save. Kung puno na ang storage ng phone, magbakante ng espasyo at subukan ulit.</string>
     <string name="agvn_nc_luu_import_zip">\n\nKung may .zip file ka mula sa \"I-back up ngayon\" o \"I-export ang save\", puwede mo na itong piliin.</string>

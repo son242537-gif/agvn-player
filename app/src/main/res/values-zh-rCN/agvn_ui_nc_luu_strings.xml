@@ -2,6 +2,7 @@
 <resources>
     <string name="agvn_nc_luu_version_failed">无法把“%1$s”的存档复制到新版本，可能是手机空间不足。存档仍完整保留在旧版本中。\n\n请先清理空间，点旧版本上的 ⋮，选择“导出存档”，然后在新版本中使用“导入存档”。</string>
     <string name="agvn_nc_luu_not_moved">无法复制存档，所以没有把游戏换到另一个 Wine。游戏照旧运行，存档没有丢失。请清理手机空间后重试。</string>
+    <string name="agvn_nc_luu_moved_kept">游戏已换到另一个 Wine。那里有这个游戏以前的存档，应用已用较新的存档替换，并保留了旧存档。\n\n要取回旧存档：游戏库 → 点游戏封面 → “存档” → “恢复” → “取回被替换的存档”。</string>
     <string name="agvn_nc_luu_restore_title">恢复存档？</string>
     <string name="agvn_nc_luu_restore_ask">备份：%1$s\n当前存档：%2$s\n\n%3$s\n\n应用会先保留当前存档再替换，之后仍可以取回。</string>
     <string name="agvn_nc_luu_restore_back">游戏存档将恢复为备份中的内容。</string>
@@ -15,7 +16,8 @@
     <string name="agvn_nc_luu_same">里面的存档与当前存档完全相同，所以没有做任何更改。</string>
     <string name="agvn_nc_luu_undo">取回被替换的存档</string>
     <string name="agvn_nc_luu_undo_title">取回被替换的存档？</string>
-    <string name="agvn_nc_luu_undo_ask">被替换的存档，保留于：%1$s\n当前存档：%2$s\n\n游戏存档将回到当时的状态。应用会先保留当前存档再替换，之后仍可以换回来。</string>
+    <string name="agvn_nc_luu_undo_ask">被替换的存档，最后保存于：%1$s\n当前存档：%2$s\n\n游戏存档将回到当时的状态。应用会先保留当前存档再替换，之后仍可以换回来。</string>
+    <string name="agvn_nc_luu_undo_older">\n\n注意：当前存档比被替换的存档更新。</string>
     <string name="agvn_nc_luu_undo_yes">取回</string>
     <string name="agvn_nc_luu_unchanged">\n\n当前存档没有变化。如果手机空间不足，请清理后重试。</string>
     <string name="agvn_nc_luu_import_zip">\n\n如果有“立即备份”或“导出存档”生成的 .zip 文件，可以直接选择。</string>

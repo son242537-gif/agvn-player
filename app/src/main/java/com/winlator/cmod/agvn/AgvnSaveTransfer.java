@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.attribute.FileTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -57,22 +58,25 @@ final class AgvnSaveTransfer {
 
     /** Zips every save file of {@code places} plus {@code prefs}; returns the number of save files and values. */
     static int export(List<AgvnSaveLocations.Location> places, List<String> prefs, String game, File zip) throws IOException {
-        return export(places, Collections.emptyMap(), prefs, game, zip);
+        return export(places, Collections.emptyMap(), prefs, 0, game, zip);
     }
 
-    /** As above, with {@code more}: files outside {@code places}, and their paths in the zip. */
-    static int export(List<AgvnSaveLocations.Location> places, Map<File, String> more, List<String> prefs, String game,
-                      File zip) throws IOException {
+    /**
+     * As above, with {@code more}: files outside {@code places}, and their paths in the zip. {@code prefsTime}: when
+     * {@code prefs} were written, 0 unknown.
+     */
+    static int export(List<AgvnSaveLocations.Location> places, Map<File, String> more, List<String> prefs, long prefsTime,
+                      String game, File zip) throws IOException {
         int count = 0;
         File part = new File(zip.getPath() + AgvnSaveCopy.PART); // a zip a full phone cut short is not taken for one
         try {
             try (ZipOutputStream out = new ZipOutputStream(new FileOutputStream(part))) {
-                put(out, MARKER, ("AGVN Player save\ngame=" + game + "\n").getBytes(StandardCharsets.UTF_8));
+                put(out, MARKER, 0, "AGVN Player save\ngame=" + game + "\n");
                 for (AgvnSaveLocations.Location place : places) count += zipPlace(out, place);
                 for (Map.Entry<File, String> file : more.entrySet()) zipFile(out, file.getValue(), file.getKey());
                 count += more.size();
                 if (!prefs.isEmpty()) {
-                    put(out, PREFS, (String.join("\n", prefs) + "\n").getBytes(StandardCharsets.UTF_8));
+                    put(out, PREFS, prefsTime, String.join("\n", prefs) + "\n");
                     count += prefs.size();
                 }
             }
@@ -96,9 +100,11 @@ final class AgvnSaveTransfer {
         out.closeEntry();
     }
 
-    private static void put(ZipOutputStream out, String name, byte[] data) throws IOException {
-        out.putNextEntry(new ZipEntry(name));
-        out.write(data);
+    private static void put(ZipOutputStream out, String name, long time, String text) throws IOException {
+        ZipEntry entry = new ZipEntry(name);
+        if (time > 0) entry.setLastModifiedTime(FileTime.fromMillis(time));
+        out.putNextEntry(entry);
+        out.write(text.getBytes(StandardCharsets.UTF_8));
         out.closeEntry();
     }
 

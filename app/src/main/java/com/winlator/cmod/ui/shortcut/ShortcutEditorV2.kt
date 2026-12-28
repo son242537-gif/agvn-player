@@ -624,6 +624,9 @@ private fun ShortcutGameSavesCard(s: ShortcutEditorStateV2, context: Context) {
     var latestBackup by remember(s.shortcut.file.path) {
         mutableStateOf(GameSaveManager.getLatestBackup(s.shortcut))
     }
+    val undoable by produceState(false, s.shortcut.file.path) { // AGVN: saves a change of Wine replaced
+        value = withContext(Dispatchers.IO) { AgvnSaveRestore.undoable(s.shortcut) }
+    }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var refreshKey by remember { mutableIntStateOf(0) }
@@ -769,7 +772,7 @@ private fun ShortcutGameSavesCard(s: ShortcutEditorStateV2, context: Context) {
                         }
                     },
                     modifier = Modifier.weight(1f),
-                    enabled = !busy && latestBackup != null
+                    enabled = !busy && (latestBackup != null || undoable)
                 ) {
                     Text(stringResource(R.string.agvn_ui_library_restore))
                 }

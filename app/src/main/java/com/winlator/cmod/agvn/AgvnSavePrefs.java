@@ -58,6 +58,12 @@ final class AgvnSavePrefs {
         return time;
     }
 
+    /** As {@link #time}, but as a file's time. */
+    static long written(File userReg, String key) throws IOException {
+        long time = time(userReg, key);
+        return time > 0 ? time / 10_000 - TO_1970_MS : 0;
+    }
+
     /** Writes {@code lines} (as {@link #read} returns them) under {@code key}; returns how many values were written. */
     static int write(File userReg, String key, List<String> lines) throws IOException {
         Map<String, String> values = new LinkedHashMap<>();

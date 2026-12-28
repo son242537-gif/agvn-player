@@ -34,6 +34,8 @@ final class AgvnSavePutBack {
     boolean found;
     /** Set by {@link #run}: the saves are in the game already, so nothing was changed. */
     boolean same;
+    /** Set by {@link #lastPlayed}: when the newest save in the zip was written. */
+    long saved;
     /** Set by {@link #lastPlayed}: older files would take the place of newer ones, and it is not known whose they are. */
     boolean strangers;
     /** Files a zip replaces in none of {@link #places} (a backup of the whole Windows user folder), and their zip paths. */
@@ -102,7 +104,7 @@ final class AgvnSavePutBack {
             same = now.containsAll(prefs) && copy.same(places);
             if (same) return 0;
 
-            int before = AgvnSaveTransfer.export(places, outside, now, name, keep);
+            int before = AgvnSaveTransfer.export(places, outside, now, AgvnSavePrefs.written(userReg, prefsKey), name, keep);
             if (before == 0) keep.delete(); // nothing is replaced
             int values = AgvnSavePrefs.write(userReg, prefsKey, prefs);
             if (values == 0 && !prefs.isEmpty()) throw new IOException("PlayerPrefs not written");
@@ -124,6 +126,7 @@ final class AgvnSavePutBack {
         try (ZipFile in = new ZipFile(zip)) {
             for (Enumeration<? extends ZipEntry> all = in.entries(); all.hasMoreElements(); ) {
                 ZipEntry e = all.nextElement();
+                if (!AgvnSaveTransfer.MARKER.equals(e.getName())) saved = Math.max(saved, e.getTime());
                 String entry = source.exported(e.getName());
                 found |= prefsKey != null && AgvnSaveTransfer.PREFS.equals(entry);
                 File f = entry != null ? target(entry, true) : null;
@@ -133,8 +136,9 @@ final class AgvnSavePutBack {
                 strangers |= unknown && !owners.alone() && f.lastModified() > e.getTime() + 2_000; // a zip's times are coarse
             }
         }
-        // a game with nothing but PlayerPrefs: they were written no later than the registry's file
-        return last == 0 && !AgvnSavePrefs.read(userReg, prefsKey).isEmpty() ? userReg.lastModified() : last;
+        if (last > 0 || AgvnSavePrefs.read(userReg, prefsKey).isEmpty()) return last; // else it has nothing but PlayerPrefs,
+        long written = AgvnSavePrefs.written(userReg, prefsKey);
+        return written > 0 ? written : userReg.lastModified(); // written no later than the registry's file
     }
 
     /**

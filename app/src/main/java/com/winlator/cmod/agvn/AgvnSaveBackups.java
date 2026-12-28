@@ -51,6 +51,15 @@ public final class AgvnSaveBackups {
         return newest(dir, KEPT);
     }
 
+    /**
+     * True when the saves in the game, last written at {@code last}, are newer than those of {@code kept}, the newest of
+     * which is of {@code saved}. A change of Wine keeps the time of each save. What a restore or an import put back has the
+     * time of just then ({@link AgvnSaveCopy#finish}), so only what was written later is newer.
+     */
+    static boolean newer(File kept, long saved, long last) {
+        return last > (kept.getName().contains("_truoc-khi-chuyen_") ? saved + 2_000 : kept.lastModified() + 60_000);
+    }
+
     private static File newest(File dir, Pattern names) {
         File newest = null;
         File[] files = dir.listFiles((d, name) -> names.matcher(name).matches());

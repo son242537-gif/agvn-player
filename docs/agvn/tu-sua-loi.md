@@ -766,11 +766,13 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
   phần `profile/`) và PlayerPrefs của Unity (`AgvnSavePrefs`). Thư mục game không đổi, save nằm trong đó giữ nguyên. Chuyển
   lúc mở chứ không lúc đang chơi, vì game đang chạy ghi lại cài đặt vào file của nó khi tắt. Mở từ thư viện thì app chuyển
   ở luồng nền, có hộp "Đang xử lý save…", xong mới mở màn chơi (`AgvnGameMove.prepare`, bước cuối của `PreLaunchCheck`); mở
-  từ biểu tượng ngoài màn hình chính thì chuyển ngay trong màn chơi (`pending`). `agvnMoveTo` chỉ được xóa khi chuyển xong,
-  nên app bị tắt giữa chừng thì lần mở sau làm lại. Save không chép được đủ (máy
-  hết chỗ trống) thì không chuyển: game chạy tiếp ở chỗ cũ, app báo, và cách sửa đó không tính là đã thử. Bên kia đã có
-  save của game thì save nào mới hơn được giữ, và trước khi thay save cũ hơn app cất tất cả vào file
-  `<game>_truoc-khi-chuyen_<giờ>.zip` ("Khôi phục" → "Lấy lại save đã thay").
+  từ biểu tượng ngoài màn hình chính hay Big Picture thì chuyển ngay trong màn chơi (`pending`). `agvnMoveTo` chỉ được xóa
+  khi chuyển xong, nên app bị tắt giữa chừng thì lần mở sau làm lại. Save không chép được đủ (máy hết chỗ trống) thì không
+  chuyển: game chạy tiếp ở chỗ cũ, app báo, và cách sửa đó không tính là đã thử. Bên kia đã có save của game thì save nào
+  mới hơn được giữ, và trước khi thay save cũ hơn app cất tất cả vào file `<game>_truoc-khi-chuyen_<giờ>.zip`. Mới hơn
+  chưa chắc là đi xa hơn (khách có thể đã chơi lại từ đầu), nên có thay thì app báo và chỉ đường lấy lại: "Bản lưu" →
+  "Khôi phục" → "Lấy lại save đã thay". Nút đó bật cả khi game chưa có bản sao lưu; hộp hỏi ghi giờ của save mới nhất
+  trong bản giữ và nhắc khi save đang có mới hơn.
 - **PlayerPrefs của game có tên chữ Nhật, Trung** (`AgvnSavePrefs`, dùng cho chuyển Wine, xuất, nhập và khôi phục save):
   Wine ghi chữ ngoài ASCII trong `user.reg` thành `\x30bb`. App đọc và ghi đúng dạng đó, chỉ đụng các dòng của game, và
   giữ file cũ ở `user.reg.agvn-before`. Khoá của game lấy từ hai tên trong `app.info`; game Unity không có file này thì

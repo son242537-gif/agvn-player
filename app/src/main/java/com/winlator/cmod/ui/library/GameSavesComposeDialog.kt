@@ -30,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -87,6 +88,9 @@ private fun GameSavesPanel(shortcut: Shortcut, onClose: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var autoBackup by remember { mutableStateOf(GameSaveManager.isAutoBackupEnabled(shortcut)) }
     var latest by remember { mutableStateOf(GameSaveManager.getLatestBackup(shortcut)) }
+    val undoable by produceState(false, shortcut.file.path) { // AGVN: saves a change of Wine replaced
+        value = withContext(Dispatchers.IO) { AgvnSaveRestore.undoable(shortcut) }
+    }
     var message by remember { mutableStateOf<String?>(null) }
 
     fun refreshLatest() {
@@ -256,7 +260,7 @@ private fun GameSavesPanel(shortcut: Shortcut, onClose: () -> Unit) {
                             }
                         },
                         modifier = Modifier.weight(1f),
-                        enabled = !busy && latest != null
+                        enabled = !busy && (latest != null || undoable)
                     ) {
                         Text(stringResource(R.string.agvn_ui_library_restore))
                     }
