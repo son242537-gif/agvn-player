@@ -139,6 +139,20 @@ Script làm những việc sau:
 
 Bước nào từ 1 tới 6 hỏng thì script dừng ngay, chưa có gì lên GitHub. `-DryRun` cũng qua đủ các bước đó.
 
+**Chạy thử trên điện thoại trước khi đăng.** Chạy script trên với `-DryRun`, cắm điện thoại có sẵn game, rồi:
+
+```powershell
+python .\tools\agvn\thu-tren-may.py --cai build\agvn-update\AGVN-Player.apk "@C:\AGVN\game-thu.txt"
+```
+
+- Nó cài đè bản mới, mở thư viện, rồi mở lần lượt từng game trong danh sách, chờ từ nửa phút tới hai phút rưỡi, chụp
+  hình và in ĐẠT hoặc HỎNG kèm lý do (văng, app báo lỗi, màn hình một màu, chạy nhầm cách). Có game HỎNG thì chưa đăng.
+- Danh sách mỗi dòng một `cách=tên thẻ` (`windows=...`, `html=...`, `renpy=...`; `-h` in ra đủ tám cách), mỗi cách chạy
+  ít nhất một game. Tệp này để ngoài kho mã vì có tên game.
+- ĐẠT chỉ có nghĩa là game lên và có hình, nên vẫn phải xem lại hình trong `build\thu-tren-may`.
+- Điện thoại đang có người dùng (khoá của phiên khác, game đang mở) thì nó không đụng vào, chỉ báo BẬN.
+- Một máy không nói thay cho chip khác, nhất là Mali: bản đổi phần đồ hoạ vẫn đi bản thử trước.
+
 Muốn cài bằng cáp thì dùng đúng APK trong `build\agvn-update`. Bản dựng tay bằng `gradlew` cũng dùng mã trong
 `gradle.properties`, nhưng chỉ ký khoá phát hành khi tìm thấy `keystore.properties`. Không có thì nó ký khoá debug,
 và Android báo `INSTALL_FAILED_UPDATE_INCOMPATIBLE` khi cài đè. Chạy một lần

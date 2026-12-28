@@ -6,6 +6,7 @@ import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Process;
+import android.util.Log;
 
 import java.io.File;
 import java.util.Arrays;
@@ -78,12 +79,14 @@ public final class AgvnLightSession {
         p.setProperty(SHOWN, "1");
         p.setProperty(ERROR, cut(error));
         store(ctx, p);
+        tell(error);
     }
 
     /** An error the game reported while playing (the first one counts). */
     static synchronized void error(Context ctx, String error) {
         Properties p = read(ctx);
         if (p.isEmpty() || p.containsKey(ERROR)) return;
+        tell(error);
         p.setProperty(ERROR, cut(error));
         store(ctx, p);
     }
@@ -162,6 +165,11 @@ public final class AgvnLightSession {
 
     private static File file(Context ctx) {
         return new File(ctx.getFilesDir(), FILE);
+    }
+
+    /** In logcat too, where the PC that tries a new version on a phone reads it (tools/agvn/thu-tren-may.py). */
+    private static void tell(String error) {
+        Log.w("AGVN", "Chạy nhẹ game stopped: " + cut(error));
     }
 
     private static String cut(String s) {
