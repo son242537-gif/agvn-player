@@ -132,6 +132,7 @@ public final class AgvnGameImporter {
         if (!wrong.isEmpty()) Log.w("AGVN", gameDir + ": left out of its profile: " + wrong);
         if (variant != null) {
             profile.exe = variant;
+            profile.picked = true;
             profile.name = AgvnGameTitle.ofExe(gameDir, profile.name, variant);
         }
         try {
@@ -161,7 +162,8 @@ public final class AgvnGameImporter {
     public static File importGame(Context ctx, Container container, Candidate c, DeviceTier tier) throws IOException {
         File desktopDir = container.getDesktopDir();
         desktopDir.mkdirs();
-        String name = freeName(container, desktopDir, c.profile.name.trim(), c.gameDir);
+        File exeFile = new File(c.gameDir, c.exe);
+        String name = freeName(container, desktopDir, c.profile.name.trim(), c.gameDir, exeFile);
         c.profile.name = name;
         // by the entry's name, one per entry: by the folder's name, two games unpacked into folders both called
         // "Windows" shared one copy, and one ran with the other's env and args (AgvnProfileEnv)
@@ -177,7 +179,6 @@ public final class AgvnGameImporter {
         if (!FileUtils.writeString(profileCopy, c.profile.toJson()))
             throw new IOException("cannot write profile to " + profileCopy);
 
-        File exeFile = new File(c.gameDir, c.exe);
         Map<String, String> kept = keptExtras(container, desktopFile);
         try (PrintWriter writer = new PrintWriter(desktopFile, "UTF-8")) {
             writer.println("[Desktop Entry]");
@@ -209,26 +210,30 @@ public final class AgvnGameImporter {
      * "Game", two profiles with one name) replaced the first: it left the library, and the new one took its home-screen
      * shortcut, favourite mark and cover. The same folder added again still replaces its own entry.
      */
-    static String freeName(Container container, File desktopDir, String name, File gameDir) {
+    static String freeName(Container container, File desktopDir, String name, File gameDir, File exe) {
         String candidate = name;
         for (int n = 2; n < 100; n++) {
             File file = new File(desktopDir, candidate + ".desktop");
-            if (!file.isFile() || sameFolder(new Shortcut(container, file), gameDir)) return candidate;
+            if (!file.isFile() || sameGame(new Shortcut(container, file), gameDir, exe)) return candidate;
             candidate = name + " (" + n + ")";
         }
         return candidate;
     }
 
-    private static boolean sameFolder(Shortcut entry, File gameDir) {
-        return sameFolder(entry.getExtra(EXTRA_GAME_DIR), AgvnGameVersions.exeOf(entry), gameDir);
+    private static boolean sameGame(Shortcut entry, File gameDir, File exe) {
+        return sameGame(entry.getExtra(EXTRA_GAME_DIR), AgvnGameVersions.exeOf(entry), gameDir, exe);
     }
 
     /**
-     * True for the entry of {@code gameDir} itself. One without its folder (made by the file manager before it added
-     * games as "Thêm game" does, or by an installer) is this game's when its exe is in the folder: any such entry was
-     * taken for it, and another game of the same name was written over it.
+     * True for the entry of {@code gameDir} itself, and for one that starts the very {@code exe} added now: an Unreal game
+     * once added by its exe's folder ("Win64") is found by the folder above, and stood there twice. One without its
+     * folder (made by the file manager before it added games as "Thêm game" does, or by an installer) is this game's when
+     * its exe is in the folder: any such entry was taken for it, and another game of the same name was written over it.
+     * A .bat or .msi picked by hand has an entry of its own beside that of the folder's game.
      */
-    static boolean sameFolder(String entryDir, File entryExe, File gameDir) {
+    static boolean sameGame(String entryDir, File entryExe, File gameDir, File exe) {
+        if (entryExe.equals(exe.getAbsoluteFile())) return true;
+        if (!GameExeResolver.isExe(entryExe.getName()) || !GameExeResolver.isExe(exe.getName())) return false;
         if (entryDir == null || entryDir.isEmpty()) return AgvnProfileValidator.isInside(entryExe, gameDir);
         return new File(entryDir).equals(gameDir.getAbsoluteFile());
     }

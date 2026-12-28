@@ -74,14 +74,15 @@ public final class AgvnImportEntry {
 
     /**
      * The row for a file picked in "Chọn thư mục khác" (slow: off the main thread). An exe: the folder's game or one of
-     * its games when it is one of them, else a game of its own named after the exe. index.html, Game.ini or an RPG Maker
-     * archive: the game of that folder (MV's www/ counts as the folder above it), also a phone copy without an exe.
+     * its games when it is one of them, else a game of its own named after the exe; so is a .bat or .msi, which the file
+     * manager offers too. index.html, Game.ini or an RPG Maker archive: the game of that folder (MV's www/ counts as the
+     * folder above it), also a phone copy without an exe.
      */
     public static AgvnImportEntry forFile(Context ctx, File file) {
         AgvnLibraryIndex library = new AgvnLibraryIndex(new ContainerManager(ctx).loadShortcuts());
-        boolean exe = file.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".exe");
-        File dir = exe ? folderOf(file) : AgvnLightGame.folderOf(file);
-        String picked = exe ? AgvnProfileSettings.relative(dir, file) : null;
+        boolean program = !AgvnLightGame.isGameFile(file.getName());
+        File dir = program ? folderOf(file) : AgvnLightGame.folderOf(file);
+        String picked = program ? AgvnProfileSettings.relative(dir, file) : null;
         return build(ctx, dir, library, AgvnProfileCatalog.get(ctx), picked).get(0);
     }
 
@@ -104,10 +105,12 @@ public final class AgvnImportEntry {
     /**
      * {@code picked}, an exe picked by hand in {@code dir}, as {@link #variant} has it: null when it starts the folder's
      * own game ({@code exe}; an Unreal folder always starts Shipping: its root exe is a bootstrap), else the exe. A folder
-     * like Download has no game of its own: its only exe was added as a game called "Download".
+     * like Download has no game of its own: its only exe was added as a game called "Download". A .bat or .msi is what the
+     * player wants started.
      */
     static String variantOf(File dir, String picked, String exe, GameExeResolver.Engine engine, boolean hasProfile, int games) {
-        boolean folderGame = games <= 1 && (picked.equalsIgnoreCase(exe) || engine == GameExeResolver.Engine.UNREAL);
+        boolean bootstrap = engine == GameExeResolver.Engine.UNREAL && GameExeResolver.isExe(picked);
+        boolean folderGame = games <= 1 && (picked.equalsIgnoreCase(exe) || bootstrap);
         return folderGame && (hasProfile || !AgvnNoMedia.shared(dir)) ? null : picked;
     }
 

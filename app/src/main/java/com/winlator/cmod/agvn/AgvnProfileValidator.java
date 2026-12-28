@@ -79,17 +79,17 @@ public final class AgvnProfileValidator {
             }
         }
         String exe = exeOf(p);
-        if (gameDir != null && !exe.isEmpty()) checkExe(exe, gameDir);
+        if (gameDir != null && !exe.isEmpty()) checkExe(exe, gameDir, p.picked);
     }
 
     private static String exeOf(AgvnProfile p) {
         return p.exe != null ? p.exe.trim().replace('\\', '/') : "";
     }
 
-    private static void checkExe(String exe, File gameDir) throws AgvnProfileException {
+    private static void checkExe(String exe, File gameDir, boolean picked) throws AgvnProfileException {
         if (exe.startsWith("/") || exe.matches("^[A-Za-z]:.*") || exe.contains(".."))
             throw new AgvnProfileException("Đường dẫn exe phải nằm trong thư mục game: " + exe);
-        if (!exe.toLowerCase().endsWith(".exe"))
+        if (!picked && !GameExeResolver.isExe(exe))
             throw new AgvnProfileException("File chạy phải là .exe: " + exe);
         File file = new File(gameDir, exe);
         if (!isInside(file, gameDir)) throw new AgvnProfileException("Đường dẫn exe phải nằm trong thư mục game: " + exe);
@@ -107,8 +107,8 @@ public final class AgvnProfileValidator {
             if (AgvnLightGame.canRun(gameDir, engine)) return AgvnLightGame.placeholderExe(gameDir, engine);
             throw new AgvnProfileException("Không tìm thấy file .exe để chạy. Hãy ghi rõ \"exe\" trong profile.");
         }
-        if (engine == GameExeResolver.Engine.UNREAL && !exe.toLowerCase().endsWith("-shipping.exe") && suggested != null)
-            return suggested;
+        if (engine == GameExeResolver.Engine.UNREAL && GameExeResolver.isExe(exe) && !exe.toLowerCase().endsWith("-shipping.exe")
+                && suggested != null) return suggested;
         return exe;
     }
 

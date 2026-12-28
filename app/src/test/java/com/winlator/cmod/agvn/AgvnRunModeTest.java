@@ -4,6 +4,7 @@ package com.winlator.cmod.agvn;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Rule;
 import org.junit.Test;
@@ -84,6 +85,12 @@ public class AgvnRunModeTest {
         assertEquals(AgvnHtmlGame.RUNNER_EASYRPG, added(easyRpg, ""));
         File phone = game("RM2k phone", "RPG_RT.ldb", "", "RPG_RT.lmt", "");
         assertEquals("no exe to run on Windows", AgvnHtmlGame.RUNNER_EASYRPG, added(phone, AgvnHtmlGame.RUNNER_WINE));
+
+        File bat = new File(easyRpg, "start.bat");
+        assertTrue(bat.createNewFile());
+        AgvnGameImporter.Candidate picked = AgvnGameImporter.load(easyRpg, AgvnProfileCatalog.EMPTY, "start.bat");
+        assertNull("a .bat the player picked, not the folder's game", AgvnRunMode.atImport(picked.profile, picked.engine, easyRpg, bat, null));
+        assertTrue("and the next start does not look at the folder again", AgvnRunMode.keepsWindows(picked.profile, bat, null));
     }
 
     @Test

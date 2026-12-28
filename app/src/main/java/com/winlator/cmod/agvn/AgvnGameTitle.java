@@ -22,8 +22,8 @@ public final class AgvnGameTitle {
     static final Set<String> ACRONYMS = new HashSet<>(Arrays.asList("rpg", "vn", "ntr", "hd", "dlc", "ai", "ui"));
 
     /** Folders inside a game's own whose names say nothing of it ("My Game/bin/Game.exe"). */
-    private static final Set<String> PARTS = new HashSet<>(Arrays.asList("bin", "bin32", "bin64", "win32", "win64", "x86",
-            "x64", "system", "release", "retail"));
+    private static final Set<String> PARTS = new HashSet<>(Arrays.asList("bin", "bin32", "bin64", "binaries", "win32",
+            "win64", "x86", "x64", "system", "release", "retail"));
 
     private static final Pattern SEPARATORS = Pattern.compile("[-_\\s\\[\\]]+");
     private static final Pattern CAMEL = Pattern.compile("(?<=\\p{Ll})(?=\\p{Lu})|(?<=\\p{Lu})(?=\\p{Lu}\\p{Ll})");

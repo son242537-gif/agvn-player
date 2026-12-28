@@ -5,6 +5,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 import org.junit.Rule;
 import org.junit.Test;
@@ -83,15 +84,64 @@ public class AgvnImportFileTest {
         assertEquals("My Game", picked(new File(tmp.getRoot(), "My Game/bin/Game.exe")).profile.name);
         assertEquals("My Game", AgvnGameImporter.load(new File(tmp.getRoot(), "My Game/bin")).profile.name);
         assertEquals("release", AgvnGameTitle.folderName(new File(tmp.getRoot(), "Games/release")));
+        game("Old Unreal/Binaries/Win32", "OldGame.exe", "x.dll"); // Unreal 3, or a build without its -Shipping.exe
+        assertEquals("Old Unreal", picked(new File(tmp.getRoot(), "Old Unreal/Binaries/Win32/OldGame.exe")).profile.name);
+    }
+
+    /** The file manager's "Thêm game này" is on a .bat and an .msi too: the folder's own game was added in its place. */
+    @Test
+    public void aBatOrMsiPickedByHandIsWhatStarts() throws Exception {
+        File download = game("Download", "Setup_Kaguya.msi", "Another Game.exe", "third.exe", "x.dll");
+        AgvnGameImporter.Candidate msi = picked(new File(download, "Setup_Kaguya.msi"));
+        assertEquals("Setup_Kaguya.msi", msi.exe);
+        assertEquals("Setup Kaguya", msi.profile.name);
+
+        AgvnGameImporter.Candidate bat = picked(new File(game("Deep", "start.bat", "bin/Game.exe"), "start.bat"));
+        assertEquals("no exe beside it: it could not be added at all", "start.bat", bat.exe);
+        assertEquals("Deep - start", bat.profile.name);
+        assertEquals("its copy names it, so the next start does not go back to the folder's exe", "start.bat",
+                AgvnProfile.parse(bat.profile.toJson()).exe);
+
+        File unreal = game("UE", "UE.exe", "start.bat", "Engine/x", "UE/Binaries/Win64/UE-Win64-Shipping.exe");
+        assertEquals("start.bat", picked(new File(unreal, "start.bat")).exe);
+        assertFalse("not index.html and the like", AgvnLightGame.isGameFile("Setup_Kaguya.msi") || AgvnLightGame.isGameFile("start.bat"));
+
+        AgvnProfile asks = AgvnProfile.defaultFor("Deep");
+        asks.exe = "start.bat";
+        try {
+            AgvnProfileValidator.validate(asks, bat.gameDir);
+            fail("a profile, which others wrote, starts an .exe only");
+        } catch (AgvnProfileException e) {
+            assertTrue(e.getMessage(), e.getMessage().contains("start.bat"));
+        }
     }
 
     /** Entries the file manager made know their exe alone. */
     @Test
     public void anEntryWithoutItsFolderIsTheGamesOwnOnlyWhenItsExeIsThere() throws Exception {
         File first = game("A/Windows", "Game.exe"), second = game("B/Windows", "Game.exe");
-        assertTrue(AgvnGameImporter.sameFolder("", new File(first, "Game.exe"), first));
-        assertFalse("another game of the same name was replaced", AgvnGameImporter.sameFolder("", new File(first, "Game.exe"), second));
-        assertFalse("an entry an installer made", AgvnGameImporter.sameFolder(null, new File("C:\\Game\\Game.lnk"), second));
+        File exe = new File(second, "Game.exe");
+        assertTrue(AgvnGameImporter.sameGame("", new File(first, "Game.exe"), first, new File(first, "Game.exe")));
+        assertFalse("another game of the same name was replaced", AgvnGameImporter.sameGame("", new File(first, "Game.exe"), second, exe));
+        assertFalse("an entry an installer made", AgvnGameImporter.sameGame(null, new File("C:\\Game\\Game.lnk"), second, exe));
+    }
+
+    /** 0.1.147 added an Unreal game picked by hand by its exe's folder, as "Win64"; "Cập nhật" then made a "Win64 (2)". */
+    @Test
+    public void anEntryThatStartsTheVeryExeIsTheSameGame() throws Exception {
+        File root = game("Clean", "Clean.exe", "Engine/x", "Clean/Binaries/Win64/Clean-Win64-Shipping.exe");
+        File exe = new File(root, "Clean/Binaries/Win64/Clean-Win64-Shipping.exe");
+        AgvnGameImporter.Candidate now = picked(exe);
+        assertEquals(root, now.gameDir);
+        assertTrue(AgvnGameImporter.sameGame(exe.getParent(), exe, now.gameDir, new File(now.gameDir, now.exe)));
+        File other = game("B/Win64", "Game.exe");
+        assertFalse("another game called \"Win64\"", AgvnGameImporter.sameGame(exe.getParent(), exe, other, new File(other, "Game.exe")));
+
+        File setup = game("Setups", "Setup.msi", "Setup.exe");
+        File msi = new File(setup, "Setup.msi"), program = new File(setup, "Setup.exe");
+        assertFalse("each its own entry", AgvnGameImporter.sameGame(setup.getPath(), msi, setup, program));
+        assertFalse(AgvnGameImporter.sameGame(setup.getPath(), program, setup, msi));
+        assertTrue("picked again", AgvnGameImporter.sameGame(setup.getPath(), msi, setup, msi));
     }
 
     @Test
