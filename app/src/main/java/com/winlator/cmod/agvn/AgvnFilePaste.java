@@ -91,7 +91,7 @@ public final class AgvnFilePaste {
         else delete(work, () -> false); // left by a run the phone killed: copies of something, no more
         try {
             long total = size(source), free = dir.getUsableSpace();
-            if (free > 0 && total > free) throw new NoRoom(total - free);
+            if (total > free && dir.getTotalSpace() > 0) throw new NoRoom(total - free); // 0 of 0: it cannot be told
             List<File> copied = new ArrayList<>();
             long[] bytes = {0};
             if (!copy(source, work, total, bytes, copied, listener)) return false;
