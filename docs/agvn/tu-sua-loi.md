@@ -556,7 +556,8 @@ hình. Anh chọn kiểu "kéo giãn đầy màn" (hình bè ngang một chút, 
   chạy tốt không đổi gì nếu người chơi không bật.
 - **Thứ tự:** lựa chọn riêng của game ("Kéo giãn toàn màn hình" trong cài đặt game, `fullscreenStretched` = "1" hay
   "0") thắng; game chưa chọn thì theo môi trường chạy (container), rồi tới công tắc chung. Ô của game hiện đúng trạng
-  thái đang áp; người chơi đổi ô đó thì game có lựa chọn riêng từ đó.
+  thái đang áp; người chơi đổi ô đó thì game có lựa chọn riêng từ đó. "Bật/tắt toàn màn hình" trong menu lúc chơi cũng
+  là lựa chọn riêng của game sau bản 0.1.148 (`AgvnMenuChoices`); trước đó nó chỉ có tác dụng tới lúc thoát game.
 - **Từng cách chạy:**
   - Game Windows: kéo giãn màn hình X như ô "Kéo giãn toàn màn hình" sẵn có (hình và cú chạm).
   - RPG Maker XP/VX/VX Ace (mkxp-z): `fixedAspectRatio` = `false` trong `mkxp.json`.

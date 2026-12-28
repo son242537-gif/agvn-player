@@ -228,6 +228,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     private com.winlator.cmod.agvn.AgvnSlowWatch agvnSlowWatch;
     private com.winlator.cmod.agvn.AgvnLoadingHint agvnLoadingHint; // AGVN: "Game đang nạp…" while it shows no frame
     private com.winlator.cmod.agvn.AgvnPausedCover agvnPausedCover; // AGVN: over a game stopped with ⏸
+    private com.winlator.cmod.agvn.AgvnKeysFade agvnKeysFade; // AGVN: "Tự ẩn phím ảo khi không chạm"
     private com.winlator.cmod.agvn.AgvnStatusLine agvnStatus; // AGVN: "Bật debug Wine" is on; how a slow start goes
     private volatile com.winlator.cmod.agvn.AgvnStartupProgress agvnStartup;
     /** AGVN: between onPause and onResume (not in picture-in-picture); UI thread. */
@@ -746,6 +747,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         Runnable runnable = () -> {
             setupUI();
             setupSidebarInputControls();
+            com.winlator.cmod.agvn.AgvnMenuChoices.restore(this); // AGVN: mouse and soft stretch as the player left them
             com.winlator.cmod.agvn.AgvnControlsBar.attach(this); // AGVN: ⌨ ✎ 👁 bar, after the sidebar (its first apply re-shows the controls)
             com.winlator.cmod.agvn.AgvnCaretKeyboard.attach(this); // AGVN: the keyboard for a text field of the game
             com.winlator.cmod.agvn.AgvnSidebarLogs.attach(this); // AGVN: "Gửi nhật ký" while the game runs
@@ -1493,6 +1495,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // a gamepad's sticks), so a USB or Bluetooth mouse moved and clicked nothing while they showed (09/10/2026)
         inputControlsView.setOnCapturedPointerListener(cursorLock ? capturedPointerListener : null);
         rootView.addView(inputControlsView);
+        agvnKeysFade = new com.winlator.cmod.agvn.AgvnKeysFade(inputControlsView, // AGVN
+                preferences.getBoolean(com.winlator.cmod.agvn.AgvnKeysFade.PREF, false));
 
         boolean isTimeoutEnabled = preferences.getBoolean("touchscreen_timeout_enabled", false);
         if (isTimeoutEnabled) {
@@ -1662,6 +1666,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 isRelativeMouseMovement = checked;
                 if (xServer != null)
                     xServer.setRelativeMouseMovement(isRelativeMouseMovement);
+                com.winlator.cmod.agvn.AgvnMenuChoices.keep(shortcut, com.winlator.cmod.agvn.AgvnMenuChoices.RELATIVE_MOUSE, checked); // AGVN
             });
         }
 
@@ -1672,6 +1677,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 isMouseDisabled = checked;
                 if (touchpadView != null)
                     touchpadView.setMouseEnabled(!isMouseDisabled);
+                com.winlator.cmod.agvn.AgvnMenuChoices.keep(shortcut, com.winlator.cmod.agvn.AgvnMenuChoices.MOUSE_OFF, checked); // AGVN
             });
         }
 
@@ -1690,6 +1696,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     xServerView.toggleFullscreen();
                     if (touchpadView != null)
                         touchpadView.toggleFullscreen();
+                    com.winlator.cmod.agvn.AgvnMenuChoices.fullscreen(this, softStretchEnabled); // AGVN: kept for the game
                 }
                 drawerLayout.closeDrawers();
             });
@@ -1734,11 +1741,13 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     if (softStretchEnabled && !rendererRef.isFullscreen()) {
                         rendererRef.toggleFullscreen();
                         if (touchpadView != null) touchpadView.toggleFullscreen();
+                        com.winlator.cmod.agvn.AgvnMenuChoices.fullscreen(this, true); // AGVN
                     }
                     if (rendererRef instanceof VulkanXServerView) {
                         ((VulkanXServerView) rendererRef).setStretchMode(softStretchEnabled ? 1 : 0);
                     }
                     btItemSoftStretch.setSelected(softStretchEnabled);
+                    com.winlator.cmod.agvn.AgvnMenuChoices.keep(shortcut, com.winlator.cmod.agvn.AgvnMenuChoices.SOFT_STRETCH, softStretchEnabled); // AGVN
                 }
                 drawerLayout.closeDrawers();
             });
@@ -2283,7 +2292,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (swShowTouchscreenControls != null)
             swShowTouchscreenControls.setChecked(inputControlsView.isShowTouchscreenControls());
         if (swEnableTimeout != null)
-            swEnableTimeout.setChecked(preferences.getBoolean("touchscreen_timeout_enabled", false));
+            swEnableTimeout.setChecked(preferences.getBoolean(com.winlator.cmod.agvn.AgvnKeysFade.PREF, false)); // AGVN
         if (swEnableHaptics != null)
             swEnableHaptics.setChecked(preferences.getBoolean("touchscreen_haptics_enabled", false));
 
@@ -2307,7 +2316,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             boolean isTimeoutEnabled = swEnableTimeout != null && swEnableTimeout.isChecked();
             boolean isHapticsEnabled = swEnableHaptics != null && swEnableHaptics.isChecked();
             SharedPreferences.Editor editor = preferences.edit();
-            editor.putBoolean("touchscreen_timeout_enabled", isTimeoutEnabled);
+            editor.putBoolean(com.winlator.cmod.agvn.AgvnKeysFade.PREF, isTimeoutEnabled); // AGVN
+            agvnKeysFade.set(isTimeoutEnabled);
             editor.putBoolean("touchscreen_haptics_enabled", isHapticsEnabled);
             editor.putInt("selected_profile_index", spInputControlsProfile.getSelectedItemPosition() - 1);
             editor.apply();
@@ -2595,6 +2605,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         inputControlsView.setProfile(profile);
         inputControlsView.setVisibility(View.VISIBLE);
+        agvnKeysFade.show(); // AGVN
         inputControlsView.requestFocus();
 
         touchpadView.setSensitivity(profile.getCursorSpeed() * globalCursorSpeed);
@@ -2823,6 +2834,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     public boolean dispatchTouchEvent(MotionEvent event) {
         com.winlator.cmod.agvn.AgvnMemoryWatch.touched(); // AGVN: memory growth only counts while nobody plays
         if (agvnMouseCursor != null) agvnMouseCursor.on(event); // AGVN: a mouse click shows the pointer, a finger hides it
+        if (agvnKeysFade != null) agvnKeysFade.on(event); // AGVN: a finger brings the on-screen keys back
         // AGVN: over a stopped game the cover takes the touches, a tap goes on with the game (agvn/AgvnPausedCover)
         if (isPaused && !agvnPausedCover.isUp() && (drawerLayout == null || !drawerLayout.isDrawerOpen(GravityCompat.START))) return true;
         return super.dispatchTouchEvent(event);
