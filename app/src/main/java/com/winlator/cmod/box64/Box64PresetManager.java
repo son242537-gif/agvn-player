@@ -35,13 +35,16 @@ public abstract class Box64PresetManager {
         EnvVars envVars = new EnvVars();
 
         if (id.equals(Box64Preset.STABILITY)) {
+            // AGVN: no DYNAREC_FORWARD (128 is Box64's own default). WOWBox64 0.4.2 reads each value over the last one
+            // without ending it: after "128", SAFEFLAGS "2" read as 228, out of range, so SAFEFLAGS, STRONGMEM,
+            // X87DOUBLE and AVX kept their defaults (box64 issue 4585). The other presets still send it: games run fast
+            // on those defaults today, and their strict values would start to count (AgvnBox64PresetTest).
             envVars.put(ucPrefix+"_DYNAREC_SAFEFLAGS", "2");
             envVars.put(ucPrefix+"_DYNAREC_FASTNAN", "0");
             envVars.put(ucPrefix+"_DYNAREC_FASTROUND", "0");
             envVars.put(ucPrefix+"_DYNAREC_X87DOUBLE", "1");
             envVars.put(ucPrefix+"_DYNAREC_BIGBLOCK", "0");
             envVars.put(ucPrefix+"_DYNAREC_STRONGMEM", "2");
-            envVars.put(ucPrefix+"_DYNAREC_FORWARD", "128");
             envVars.put(ucPrefix+"_DYNAREC_CALLRET", "0");
             envVars.put(ucPrefix+"_DYNAREC_WAIT", "0");
             if (ucPrefix.equals("BOX64")) {

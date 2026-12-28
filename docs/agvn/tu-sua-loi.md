@@ -2082,11 +2082,23 @@ kết thúc với mã 0. Không có báo cáo crash nào; các lần 08:12 và 0
   - Người chơi bấm "Thoát" trong menu vừa hiện thì có bấm, nên không bị tính. Game vẽ liên tục, không có quãng 10 giây
     không vẽ, thì không xét.
   - Người chơi tự báo "Game tự tắt" (Tự sửa lỗi trong ⋮) giờ cũng được đề nghị WOWBox64, sau "giả lập ổn định".
+- **"Giả lập ổn định" gần như không đổi gì ở game đã chạy bằng WOWBox64 (sửa sau bản 0.1.148):**
+  - **Vì sao:** WOWBox64 0.4.2 đọc mọi biến vào cùng một chỗ và không ghi ký tự kết thúc (ptitSeb/box64 #4585, sửa ngày
+    22/10/2026, chưa có trong bản phát hành nào; mã máy của `wowbox64.dll` trong app cũng vậy). Đọc
+    `BOX64_DYNAREC_FORWARD=128` xong thì `SAFEFLAGS=2` thành 228, ngoài khoảng cho phép, nên SAFEFLAGS, STRONGMEM,
+    X87DOUBLE và AVX đều về mặc định của Box64.
+  - **Sửa:** preset "Ổn định" không gửi FORWARD nữa (128 vốn là mặc định của Box64), nên các giá trị chặt của nó có tác
+    dụng. Ba preset kia giữ nguyên: game đang chạy nhanh bằng chính các mặc định đó. Khi đổi sang WOWBox64 đọc đúng,
+    `AgvnBox64PresetTest` nhắc xem lại ba preset này.
+  - Preset người chơi tự tạo vẫn có FORWARD, nên trên WOWBox64 0.4.2 bốn giá trị đó của họ vẫn chưa có tác dụng.
 - **Test:** `AgvnEmulatorNoExecTest.aGameThatClosedAsItCameUpFailedThoughWineSaidNothing`.
 - **Thử máy:**
   1. The Agnietta, debug Wine tắt: sau lần game tự tắt, Tự sửa lỗi hiện "Game tự tắt ngay khi vừa lên hình" với nút
      WOWBox64. Bấm thử, mở lại game, `su-kien.txt` ghi "Giả lập 32-bit: WOWBox64 …".
   2. Hồi quy: game chơi một lúc rồi thoát bằng menu của game không bị hỏi gì.
+  3. Game 32-bit chạy WOWBox64, Box64 Preset "Ổn định", bật nhật ký Wine: ngay sau "BOX64ENV: Variables overridden:" có
+     `BOX64_DYNAREC_SAFEFLAGS=2`, `BOX64_DYNAREC_STRONGMEM=2`, `BOX64_DYNAREC_X87DOUBLE=1`. Với preset "Tương thích"
+     thì không có ba dòng đó, và game nhanh như trước.
 
 ## Launcher .NET cạnh game GameMaker, và giới hạn FPS làm game chậm (bản 0.1.66)
 
