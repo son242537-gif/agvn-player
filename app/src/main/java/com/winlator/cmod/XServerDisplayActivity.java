@@ -227,6 +227,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     private com.winlator.cmod.agvn.AgvnHeatWatch agvnHeatWatch;
     private com.winlator.cmod.agvn.AgvnSlowWatch agvnSlowWatch;
     private com.winlator.cmod.agvn.AgvnLoadingHint agvnLoadingHint; // AGVN: "Game đang nạp…" while it shows no frame
+    private com.winlator.cmod.agvn.AgvnPausedCover agvnPausedCover; // AGVN: over a game stopped with ⏸
     private com.winlator.cmod.agvn.AgvnStatusLine agvnStatus; // AGVN: "Bật debug Wine" is on; how a slow start goes
     private volatile com.winlator.cmod.agvn.AgvnStartupProgress agvnStartup;
     /** AGVN: between onPause and onResume (not in picture-in-picture); UI thread. */
@@ -1619,6 +1620,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         ViewGroup btItemPause = (ViewGroup) findViewById(R.id.BTItemPause);
         if (btItemPause != null) {
             ImageView pauseIcon = (ImageView) btItemPause.getChildAt(0);
+            agvnPausedCover = new com.winlator.cmod.agvn.AgvnPausedCover(this, drawerLayout, btItemPause::performClick); // AGVN
             btItemPause.setOnClickListener(v -> {
                 if (isPaused) {
                     com.winlator.cmod.agvn.AgvnGamePause.resumed(); // AGVN
@@ -1630,6 +1632,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     if (pauseIcon != null) pauseIcon.setImageResource(R.drawable.icon_play);
                 }
                 isPaused = !isPaused;
+                agvnPausedCover.setPaused(isPaused); // AGVN
                 drawerLayout.closeDrawers();
             });
         }
@@ -2820,7 +2823,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
     public boolean dispatchTouchEvent(MotionEvent event) {
         com.winlator.cmod.agvn.AgvnMemoryWatch.touched(); // AGVN: memory growth only counts while nobody plays
         if (agvnMouseCursor != null) agvnMouseCursor.on(event); // AGVN: a mouse click shows the pointer, a finger hides it
-        if (isPaused && (drawerLayout == null || !drawerLayout.isDrawerOpen(GravityCompat.START))) return true;
+        // AGVN: over a stopped game the cover takes the touches, a tap goes on with the game (agvn/AgvnPausedCover)
+        if (isPaused && !agvnPausedCover.isUp() && (drawerLayout == null || !drawerLayout.isDrawerOpen(GravityCompat.START))) return true;
         return super.dispatchTouchEvent(event);
     }
 
@@ -2922,6 +2926,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             com.winlator.cmod.agvn.AgvnGamePause.resumed();
             ProcessHelper.resumeAllWineProcesses();
             isPaused = false;
+            agvnPausedCover.setPaused(false);
         }
         preloaderDialog.showOnUiThread(R.string.shutdown);
         com.winlator.cmod.agvn.AgvnGracefulExit.close(xServer, handler, shortcut != null ? agvnExePath() : null,

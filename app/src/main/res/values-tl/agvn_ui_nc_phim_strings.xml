@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): the texts of values/agvn_ui_nc_phim_strings.xml. -->
+<resources>
+    <string name="agvn_nc_paused">Naka-pause\nI-tap para ituloy ang laro</string>
+</resources>

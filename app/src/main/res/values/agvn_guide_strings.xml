@@ -24,7 +24,7 @@
         <item>Ở thư viện, bấm nút ▶ trên bìa game (hoặc chạm vào bìa rồi bấm \"Chơi\"). Lần đầu mở game sẽ lâu hơn một chút.</item>
         <item>Trong game, bấm nút Quay lại của điện thoại (hoặc chạm 4 ngón cùng lúc) để mở menu bên trái.</item>
         <item>Để thoát game: lưu game trước, mở menu rồi bấm nút nguồn màu đỏ ở dưới cùng. Game tắt ngay, không hỏi lại.</item>
-        <item>Nút tạm dừng trong menu sẽ đóng băng game. Muốn chơi tiếp: bấm nút Quay lại của điện thoại để mở lại menu (khi đang tạm dừng, chạm 4 ngón không mở được menu), rồi bấm nút chơi.</item>
+        <item>Nút tạm dừng trong menu sẽ dừng game lại, màn hình tối đi và ghi \"Đang tạm dừng\". Muốn chơi tiếp: chạm vào màn hình.</item>
     </string-array>
 
     <string name="agvn_guide_graphics_title">Chỉnh đồ họa (máy nóng, game giật)</string>

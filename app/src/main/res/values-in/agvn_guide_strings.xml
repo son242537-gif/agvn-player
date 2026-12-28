@@ -24,7 +24,7 @@
         <item>Di pustaka, ketuk tombol ▶ di sampul game (atau ketuk sampul lalu ketuk \"Main\"). Pertama kali membuka game akan sedikit lebih lama.</item>
         <item>Di dalam game, tekan tombol Kembali ponsel (atau ketuk dengan 4 jari sekaligus) untuk membuka menu di kiri.</item>
         <item>Untuk keluar game: simpan game dulu, buka menu lalu ketuk tombol daya merah di paling bawah. Game langsung tertutup, tanpa bertanya lagi.</item>
-        <item>Tombol jeda di menu akan membekukan game. Untuk lanjut main: tekan tombol Kembali ponsel untuk membuka menu lagi (saat dijeda, ketuk 4 jari tidak membuka menu), lalu ketuk tombol main.</item>
+        <item>Tombol jeda di menu menghentikan game sementara: layar meredup dan bertuliskan \"Game dijeda\". Untuk lanjut main, ketuk layar.</item>
     </string-array>
 
     <string name="agvn_guide_graphics_title">Atur grafis (ponsel panas, game tersendat)</string>
