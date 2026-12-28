@@ -14,4 +14,24 @@
     <string name="agvn_nc_light_fail_logs">ถ้ายังไม่ได้ กด \"ส่งล็อกให้ AGVN\" เพื่อขอความช่วยเหลือ</string>
     <string name="agvn_nc_light_fail_raw">ข้อผิดพลาดเดิมของเกม: %1$s</string>
     <string name="agvn_nc_renpy_newer">เกมนี้สร้างด้วยเครื่องมือเวอร์ชันใหม่ที่โหมดเบายังไม่รองรับ แอปจึงรันเกมด้วย Windows</string>
+    <string name="agvn_nc_reading_title">ตัวอักษรและเสียงอ่าน</string>
+    <string name="agvn_nc_reading_hint">เปลี่ยนแล้วเห็นผลในเกมทันที</string>
+    <string name="agvn_nc_reading_size">ขนาดตัวอักษร</string>
+    <string name="agvn_nc_reading_spacing">ระยะห่างบรรทัด</string>
+    <string name="agvn_nc_reading_less">%1$s: ลด</string>
+    <string name="agvn_nc_reading_more">%1$s: เพิ่ม</string>
+    <string name="agvn_nc_reading_font">ฟอนต์</string>
+    <string name="agvn_nc_reading_font_game">ของเกม</string>
+    <string name="agvn_nc_reading_font_clear">ชัด อ่านง่าย</string>
+    <string name="agvn_nc_reading_font_dyslexic">สำหรับผู้ที่อ่านหนังสือยาก</string>
+    <string name="agvn_nc_reading_voice">อ่านข้อความด้วยเสียงของเครื่อง</string>
+    <string name="agvn_nc_reading_voice_pick">เลือกเสียงอ่านของเครื่อง</string>
+    <string name="agvn_nc_reading_voice_missing">เครื่องนี้ยังไม่มีเสียงอ่านสำหรับ %1$s เปิด \"เลือกเสียงอ่านของเครื่อง\" เพื่อดาวน์โหลด ระหว่างนี้เกมจะใช้เสียงที่มีอยู่</string>
+    <string name="agvn_nc_reading_language">ภาษาของเกม</string>
+    <string name="agvn_nc_reading_language_own">ต้นฉบับของเกม</string>
+    <string name="agvn_nc_reading_reset">คืนตัวอักษรเป็นแบบเดิม</string>
+    <string name="agvn_nc_reading_own_screen">การตั้งค่าอื่น (ภาษาอังกฤษ)</string>
+    <string name="agvn_nc_reading_busy">เกมกำลังทำงานอยู่ รอสักครู่แล้วลองใหม่</string>
+    <string name="agvn_nc_easyrpg_settings">การตั้งค่าของเกม (ภาษาอังกฤษ)</string>
+    <string name="agvn_nc_easyrpg_settings_hint">ถ้าต้องการเก็บการเปลี่ยนแปลง ให้เลือก &lt;Save Settings&gt; ก่อนปิด</string>
 </resources>

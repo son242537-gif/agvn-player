@@ -14,4 +14,24 @@
     <string name="agvn_nc_light_fail_logs">如果还是不行，请点“发送日志给 AGVN”获取帮助。</string>
     <string name="agvn_nc_light_fail_raw">游戏自己的错误：%1$s</string>
     <string name="agvn_nc_renpy_newer">这个游戏是用轻量运行还不支持的新版工具制作的，所以应用用 Windows 运行它。</string>
+    <string name="agvn_nc_reading_title">文字与朗读</string>
+    <string name="agvn_nc_reading_hint">改动会立刻在游戏里显示。</string>
+    <string name="agvn_nc_reading_size">文字大小</string>
+    <string name="agvn_nc_reading_spacing">行距</string>
+    <string name="agvn_nc_reading_less">%1$s：减小</string>
+    <string name="agvn_nc_reading_more">%1$s：增大</string>
+    <string name="agvn_nc_reading_font">字体</string>
+    <string name="agvn_nc_reading_font_game">游戏自带</string>
+    <string name="agvn_nc_reading_font_clear">清晰易读</string>
+    <string name="agvn_nc_reading_font_dyslexic">适合阅读障碍者</string>
+    <string name="agvn_nc_reading_voice">用手机语音朗读台词</string>
+    <string name="agvn_nc_reading_voice_pick">选择手机的朗读语音</string>
+    <string name="agvn_nc_reading_voice_missing">这部手机还没有%1$s的朗读语音。打开“选择手机的朗读语音”即可下载，在此之前先用现有的语音朗读。</string>
+    <string name="agvn_nc_reading_language">游戏语言</string>
+    <string name="agvn_nc_reading_language_own">游戏原文</string>
+    <string name="agvn_nc_reading_reset">文字恢复原样</string>
+    <string name="agvn_nc_reading_own_screen">其他设置（英文）</string>
+    <string name="agvn_nc_reading_busy">游戏正忙，请稍等再试。</string>
+    <string name="agvn_nc_easyrpg_settings">游戏设置（英文）</string>
+    <string name="agvn_nc_easyrpg_settings_hint">想保留改动，请在关闭前选择 &lt;Save Settings&gt;。</string>
 </resources>

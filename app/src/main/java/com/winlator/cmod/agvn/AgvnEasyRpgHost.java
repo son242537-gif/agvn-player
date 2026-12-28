@@ -4,7 +4,9 @@ package com.winlator.cmod.agvn;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.KeyEvent;
+import android.widget.Toast;
 
+import com.winlator.cmod.R;
 import com.winlator.cmod.agvn.sdl.SDLActivity;
 
 /**
@@ -33,6 +35,19 @@ final class AgvnEasyRpgHost implements AgvnLightTools.Host {
     public void openGameMenu() {
         SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_X); // the cancel key: opens the menu on the map, or goes back
         main.postDelayed(() -> SDLActivity.onNativeKeyUp(KeyEvent.KEYCODE_X), 100); // held for a few frames
+    }
+
+    @Override
+    public int settingsLabel() {
+        return R.string.agvn_nc_easyrpg_settings;
+    }
+
+    /** EasyRPG Player's own screen (sound, picture, font, text size...), in English; it forgets what is not saved there. */
+    @Override
+    public void openSettings() {
+        SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_F1);
+        main.postDelayed(() -> SDLActivity.onNativeKeyUp(KeyEvent.KEYCODE_F1), 100);
+        Toast.makeText(activity, R.string.agvn_nc_easyrpg_settings_hint, Toast.LENGTH_LONG).show();
     }
 
     @Override

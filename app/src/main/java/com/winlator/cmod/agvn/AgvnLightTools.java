@@ -29,6 +29,13 @@ public final class AgvnLightTools {
 
         void openGameMenu();
 
+        /** A row of the menu for the settings the game's engine has ({@link #openSettings}); 0 for none. */
+        default int settingsLabel() {
+            return 0;
+        }
+
+        default void openSettings() {}
+
         void showKeyboard();
 
         void quit();

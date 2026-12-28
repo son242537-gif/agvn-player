@@ -14,4 +14,24 @@
     <string name="agvn_nc_light_fail_logs">If it still doesn\'t work, tap \"Send logs to AGVN\" to get help.</string>
     <string name="agvn_nc_light_fail_raw">The game\'s own error: %1$s</string>
     <string name="agvn_nc_renpy_newer">The game was made with a newer tool version that Lite Run doesn\'t support yet, so the app runs it with Windows.</string>
+    <string name="agvn_nc_reading_title">Text and voice</string>
+    <string name="agvn_nc_reading_hint">Changes show in the game right away.</string>
+    <string name="agvn_nc_reading_size">Text size</string>
+    <string name="agvn_nc_reading_spacing">Line spacing</string>
+    <string name="agvn_nc_reading_less">%1$s: less</string>
+    <string name="agvn_nc_reading_more">%1$s: more</string>
+    <string name="agvn_nc_reading_font">Font</string>
+    <string name="agvn_nc_reading_font_game">the game\'s own</string>
+    <string name="agvn_nc_reading_font_clear">clear, easy to read</string>
+    <string name="agvn_nc_reading_font_dyslexic">for dyslexia</string>
+    <string name="agvn_nc_reading_voice">Read the text aloud</string>
+    <string name="agvn_nc_reading_voice_pick">Choose the phone\'s voice</string>
+    <string name="agvn_nc_reading_voice_missing">This phone has no voice for %1$s yet. Open \"Choose the phone\'s voice\" to get one. Until then the game is read in the voice it has.</string>
+    <string name="agvn_nc_reading_language">Game language</string>
+    <string name="agvn_nc_reading_language_own">the original</string>
+    <string name="agvn_nc_reading_reset">Put the text back as it was</string>
+    <string name="agvn_nc_reading_own_screen">Other settings (in English)</string>
+    <string name="agvn_nc_reading_busy">The game is busy. Wait a moment, then try again.</string>
+    <string name="agvn_nc_easyrpg_settings">Game settings (in English)</string>
+    <string name="agvn_nc_easyrpg_settings_hint">To keep your changes, choose &lt;Save Settings&gt; before closing.</string>
 </resources>

@@ -64,6 +64,7 @@ final class AgvnLightMenu {
         row("▶", R.string.agvn_html_keep_playing, TEXT, this::close);
         row("☰", R.string.agvn_html_menu, TEXT, () -> after(tools.host::openGameMenu));
         row("⌨", R.string.agvn_bar_keyboard, TEXT, () -> after(tools.host::showKeyboard));
+        if (tools.host.settingsLabel() != 0) row("⚙", tools.host.settingsLabel(), TEXT, () -> after(tools.host::openSettings));
         text(a.getString(R.string.agvn_light_keys_section), 12, MUTED, true, px(12), 0);
         keys = switchRow("👁", R.string.agvn_rgss_show_keys, (b, on) -> { if (!filling) tools.setKeysShown(on); });
         opacity = seekRow();

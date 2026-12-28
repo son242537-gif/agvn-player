@@ -14,4 +14,24 @@
     <string name="agvn_nc_light_fail_logs">Kung hindi pa rin gumana, pindutin ang \"Ipadala ang logs sa AGVN\" para matulungan ka.</string>
     <string name="agvn_nc_light_fail_raw">Ang mismong error ng game: %1$s</string>
     <string name="agvn_nc_renpy_newer">Ginawa ang game gamit ang bagong bersyon ng tool na hindi pa suportado ng Magaang Takbo, kaya sa Windows ito pinapatakbo ng app.</string>
+    <string name="agvn_nc_reading_title">Teksto at boses</string>
+    <string name="agvn_nc_reading_hint">Makikita agad sa game ang binago mo.</string>
+    <string name="agvn_nc_reading_size">Laki ng teksto</string>
+    <string name="agvn_nc_reading_spacing">Pagitan ng mga linya</string>
+    <string name="agvn_nc_reading_less">%1$s: bawasan</string>
+    <string name="agvn_nc_reading_more">%1$s: dagdagan</string>
+    <string name="agvn_nc_reading_font">Font</string>
+    <string name="agvn_nc_reading_font_game">sa game mismo</string>
+    <string name="agvn_nc_reading_font_clear">malinaw, madaling basahin</string>
+    <string name="agvn_nc_reading_font_dyslexic">para sa may dyslexia</string>
+    <string name="agvn_nc_reading_voice">Basahin nang malakas ang teksto</string>
+    <string name="agvn_nc_reading_voice_pick">Piliin ang boses ng phone</string>
+    <string name="agvn_nc_reading_voice_missing">Wala pang boses para sa %1$s ang phone na ito. Buksan ang \"Piliin ang boses ng phone\" para kumuha. Habang wala pa, ang kasalukuyang boses ang magbabasa ng game.</string>
+    <string name="agvn_nc_reading_language">Wika ng game</string>
+    <string name="agvn_nc_reading_language_own">orihinal ng game</string>
+    <string name="agvn_nc_reading_reset">Ibalik ang teksto sa dati</string>
+    <string name="agvn_nc_reading_own_screen">Iba pang settings (Ingles)</string>
+    <string name="agvn_nc_reading_busy">Abala ang game. Maghintay sandali, saka subukan ulit.</string>
+    <string name="agvn_nc_easyrpg_settings">Settings ng game (Ingles)</string>
+    <string name="agvn_nc_easyrpg_settings_hint">Para manatili ang mga binago, piliin ang &lt;Save Settings&gt; bago isara.</string>
 </resources>

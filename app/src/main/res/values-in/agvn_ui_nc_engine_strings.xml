@@ -14,4 +14,24 @@
     <string name="agvn_nc_light_fail_logs">Jika masih belum bisa, ketuk \"Kirim log ke AGVN\" untuk mendapat bantuan.</string>
     <string name="agvn_nc_light_fail_raw">Error asli dari game: %1$s</string>
     <string name="agvn_nc_renpy_newer">Game ini dibuat dengan versi alat baru yang belum didukung Mode Ringan, jadi aplikasi menjalankannya dengan Windows.</string>
+    <string name="agvn_nc_reading_title">Teks dan suara</string>
+    <string name="agvn_nc_reading_hint">Perubahan langsung terlihat di game.</string>
+    <string name="agvn_nc_reading_size">Ukuran teks</string>
+    <string name="agvn_nc_reading_spacing">Jarak baris</string>
+    <string name="agvn_nc_reading_less">%1$s: kurangi</string>
+    <string name="agvn_nc_reading_more">%1$s: tambah</string>
+    <string name="agvn_nc_reading_font">Font</string>
+    <string name="agvn_nc_reading_font_game">bawaan game</string>
+    <string name="agvn_nc_reading_font_clear">jelas, mudah dibaca</string>
+    <string name="agvn_nc_reading_font_dyslexic">untuk disleksia</string>
+    <string name="agvn_nc_reading_voice">Bacakan teks game</string>
+    <string name="agvn_nc_reading_voice_pick">Pilih suara ponsel</string>
+    <string name="agvn_nc_reading_voice_missing">Ponsel ini belum punya suara untuk %1$s. Buka \"Pilih suara ponsel\" untuk mengunduhnya. Sementara itu game dibacakan dengan suara yang ada.</string>
+    <string name="agvn_nc_reading_language">Bahasa game</string>
+    <string name="agvn_nc_reading_language_own">asli dari game</string>
+    <string name="agvn_nc_reading_reset">Kembalikan teks seperti semula</string>
+    <string name="agvn_nc_reading_own_screen">Pengaturan lain (bahasa Inggris)</string>
+    <string name="agvn_nc_reading_busy">Game sedang sibuk. Tunggu sebentar, lalu coba lagi.</string>
+    <string name="agvn_nc_easyrpg_settings">Pengaturan game (bahasa Inggris)</string>
+    <string name="agvn_nc_easyrpg_settings_hint">Agar perubahan tersimpan, pilih &lt;Save Settings&gt; sebelum menutup.</string>
 </resources>

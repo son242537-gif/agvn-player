@@ -49,7 +49,9 @@ Anh Sơn quyết định ngày 02/10/2026:
     động, ngón cái hay chạm nhầm vào nó). Sửa phím ngay trên game bằng nút ✎ của thanh trên cùng, hoặc trong menu bên
     trái. HUD về lại góc trên bên trái.
   - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, hiện phím ảo, độ mờ phím, sửa phím,
-    HUD, "Gửi nhật ký", "Chạy bằng Windows" (nếu có `.exe`), thoát game. Game vẫn chạy phía sau.
+    HUD, "Gửi nhật ký", "Chạy bằng Windows" (nếu có `.exe`), thoát game. Game vẫn chạy phía sau. Từ 29/12/2026, dưới
+    "Bàn phím" có thêm cài đặt sẵn có của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Cài đặt của game (tiếng Anh)"
+    (RPG Maker 2000/2003, đợt 5).
   - **Sửa phím** (anh Sơn yêu cầu 03/10/2026: đổi, thêm, xoá phím như JoiPlay; `AgvnLightEditor`). Thanh công cụ giống
     hệt khi sửa phím game Windows:
     - kéo phím để dời; chạm một phím để chọn;
@@ -141,6 +143,17 @@ Anh Sơn quyết định ngày 02/10/2026:
     - "Mở menu trong game": phím Esc.
     - "Thoát game": game tự hỏi và lưu dữ liệu như khi đóng cửa sổ trên PC.
     - "Chạy bằng Windows": lối tắt nhớ lựa chọn này.
+  - **"Chữ và giọng đọc"** trong menu, cho cả Ren'Py 8 và Ren'Py 7 (`AgvnReadingPanel`, `agvn_reading.py`, 29/12/2026).
+    Đều là cài đặt có sẵn của Ren'Py, trước đó nằm trong màn tiếng Anh chỉ mở được bằng Shift+A:
+    - Cỡ chữ và giãn dòng (50–150%), phông chữ (của game, DejaVu Sans, OpenDyslexic), ngôn ngữ của game, "Trả chữ về
+      như cũ". Game đổi ngay bên cạnh bảng. Ren'Py tự nhớ theo từng game.
+    - "Đọc thoại bằng giọng máy": app đọc bằng giọng của máy đúng ngôn ngữ của chữ (`AgvnRenpyVoice`,
+      `AgvnTextLanguage`). Ren'Py vốn đọc mọi thứ bằng giọng mặc định của máy, nên máy để tiếng Anh đọc chữ Việt bằng
+      giọng Anh. Máy chưa có giọng đó thì app báo một lần, chỉ chỗ tải.
+    - Giới hạn trên màn cảm ứng: máy đọc câu thoại mỗi lần chạm qua câu mới; nút và lựa chọn trong game không được đọc.
+    - "Cài đặt khác (tiếng Anh)" mở màn của chính Ren'Py.
+  - **Game mở lần đầu** tự vào bản dịch đúng ngôn ngữ của app, nếu game có (`agvn_language.py`, 29/12/2026). Game đã
+    chơi thì giữ ngôn ngữ đang dùng; đổi lại trong "Chữ và giọng đọc".
   - **Game không mở được:** hộp "Game chưa mở được" nói lý do và cách làm tiếp bằng ngôn ngữ của app, câu gốc của
     Ren'Py để nhỏ bên dưới; có nút "Chạy bằng Windows" và "Gửi nhật ký cho AGVN" (`AgvnLightFailure`).
   - **Liên kết web trong game** (Patreon, Discord...): không mở, theo luật 3.
@@ -162,6 +175,15 @@ Anh Sơn quyết định ngày 02/10/2026:
      - bảng xem trước có câu "Game được làm bằng bản công cụ mới mà Chạy nhẹ chưa hỗ trợ, nên app chạy game bằng
        Windows"; bấm Chơi thì vào Windows và lên được menu; "Cách chạy" ghi cùng câu đó;
      - cũng game đó nhưng kèm đủ tệp `.rpy`: "Cách chạy: Chạy nhẹ", lên được menu.
+  10. Một game có bản dịch tiếng Việt (`game/tl/vietnamese`) mà máy chưa mở lần nào, app để tiếng Việt: game hiện tiếng
+      Việt ngay. Đang ở một câu thoại, nút Quay lại → "Chữ và giọng đọc":
+     - bấm + ở "Cỡ chữ" ba lần: chữ trong game to lên ngay, bảng vẫn mở; "Phông chữ" đổi phông, dấu tiếng Việt đủ;
+     - bật "Đọc thoại bằng giọng máy", đóng bảng, chạm qua vài câu: máy đọc từng câu bằng giọng Việt. Máy chưa có giọng
+       Việt: có dòng báo, "Chọn giọng đọc của máy" mở màn giọng nói của Android;
+     - "Ngôn ngữ của game" → "gốc của game": chữ đổi về bản gốc, giọng đọc đổi theo;
+     - "Cài đặt khác (tiếng Anh)": màn của Ren'Py mở ra, đóng được bằng nút "Return" của nó;
+     - thoát game rồi mở lại: cỡ chữ, phông, ngôn ngữ, giọng đọc còn nguyên. "Trả chữ về như cũ": chữ như bản gốc.
+  11. Một game đã chơi từ trước bằng tiếng Anh, có bản dịch tiếng Việt: mở lên vẫn là tiếng Anh.
 
   Nhật ký khi lỗi: `adb logcat -s python AGVN SDL`.
 
@@ -187,8 +209,8 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Bản dựng** (`app/agvn-renpy7.gradle`): tải RAPT và SDK 7.8.7 từ renpy.org, kiểm theo `pins.txt`
     (`renpy7_rapt_sha256`, `renpy7_sdk_sha256`), rồi làm ra:
     - `librenpython7.so`: tệp `librenpython.so` của RAPT 7.8.7, chỉ đổi tên tệp (25 MB);
-    - `renpy7.zip`: `main.py` và `agvn7.py` của app, `agvn_mobile.py` (dùng chung với Ren'Py 8), `renpy.py`, `renpy/`
-      (bản `.pyo` và `common/`) và `lib/python2.7/`: 1044 tệp, 13 MB;
+    - `renpy7.zip`: `main.py` và `agvn7.py` của app, `agvn_mobile.py`, `agvn_reading.py` và `agvn_language.py` (dùng
+      chung với Ren'Py 8), `renpy.py`, `renpy/` (bản `.pyo` và `common/`) và `lib/python2.7/`: 1046 tệp, 13 MB;
     - `renpy7-license.txt`, hiện ở màn giấy phép.
     APK lớn thêm khoảng 16 MB.
   - **Trong app:** `AgvnRenpy7Activity` (lớp con của `AgvnRenpyActivity`) chạy trong tiến trình riêng `:renpy7`, nạp
@@ -221,6 +243,7 @@ Anh Sơn quyết định ngày 02/10/2026:
     6. Bật "Toàn màn hình cho mọi game": hình phủ kín màn. Bộ phím ảo và phím Back mở menu như game Ren'Py 8.
     7. Một game Ren'Py 8: mở như cũ.
     8. Màn "Giấy phép mã nguồn mở": cuối trang có thêm "Ren'Py 7.8.7 (Python 2.7)".
+    9. "Chữ và giọng đọc" như bước 10 của đợt 1.
 
 ## Đợt 3: RPG Maker XP/VX/VX Ace (mkxp-z)
 
@@ -425,6 +448,9 @@ trên máy thật nào.**
     và chung bộ công cụ "Chạy nhẹ" (`AgvnLightTools`): bộ phím RPG, thanh ⌨ ✎ 👁 ☰, menu nút Quay lại, HUD.
   - **Phím:** OK gửi Z, Hủy gửi X (mở menu khi ở bản đồ), Shift, phím số. "Tua nhanh" giữ phím F, là phím tăng tốc có
     sẵn của EasyRPG. Engine không nhận chuột.
+  - **"Cài đặt của game (tiếng Anh)"** trong menu (29/12/2026) mở màn cài đặt của EasyRPG, phím F1 trên PC: âm lượng,
+    hình, phím, và phông cùng cỡ chữ ở mục "Engine". Phông để chọn là phông của Android (`--font-path /system/fonts`).
+    Engine chỉ nhớ thay đổi khi chọn "<Save Settings>"; app nhắc câu này lúc mở.
   - **Save:** nằm trong thư mục game (`Save01.lsd`…), cùng chỗ và cùng định dạng với `RPG_RT.exe`. Đổi cách chạy vẫn
     còn save.
   - **Hình:** giữ tỉ lệ 4:3, điểm ảnh đều (`--scaling bilinear`). Bật "Toàn màn hình cho mọi game" thì kéo kín màn.
@@ -461,6 +487,9 @@ trên máy thật nào.**
   10. Hồi quy: một game RPG Maker XP/VX/VX Ace, một game Ren'Py 8 và một game Windows vẫn chạy như cũ. Màn "Giấy phép
       mã nguồn mở" có thêm phần "RPG Maker 2000/2003".
   11. So RAM và nhiệt với khi chạy bằng Windows: `adb shell dumpsys meminfo com.agvn.player:easyrpg`.
+  12. Nút Quay lại → "Cài đặt của game (tiếng Anh)", lúc đang ở bản đồ và cả lúc ở màn tiêu đề: màn cài đặt mở ra.
+      "Engine" → "Font 1": có danh sách phông của máy; mũi tên trái, phải đổi cỡ, OK để chọn. "<Save Settings>", thoát
+      game rồi mở lại: phông vẫn giữ. Chọn "<Built-in Font>" để về như cũ.
 
 ## Đợt 6: Ruby đời cũ cho RPG Maker XP/VX/VX Ace
 

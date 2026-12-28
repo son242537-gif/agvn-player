@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): the "Chạy nhẹ" engines' new texts: why a game stopped before its first screen, why one goes to Windows. -->
+<!-- AGVN Player (agvn.io): the "Chạy nhẹ" engines' new texts: why a game stopped before its first screen, why one goes to Windows, text and voice. -->
 <resources>
     <string name="agvn_nc_light_fail_storage">Bộ nhớ máy đã đầy nên game không ghi được tệp. Hãy xóa bớt tệp rồi mở lại game.</string>
     <string name="agvn_nc_light_fail_memory">Máy hết RAM khi đang mở game. Hãy đóng bớt app khác rồi mở lại game.</string>
@@ -14,4 +14,24 @@
     <string name="agvn_nc_light_fail_logs">Nếu vẫn chưa được, hãy bấm \"Gửi nhật ký cho AGVN\" để được giúp.</string>
     <string name="agvn_nc_light_fail_raw">Lỗi gốc của game: %1$s</string>
     <string name="agvn_nc_renpy_newer">Game được làm bằng bản công cụ mới mà Chạy nhẹ chưa hỗ trợ, nên app chạy game bằng Windows.</string>
+    <string name="agvn_nc_reading_title">Chữ và giọng đọc</string>
+    <string name="agvn_nc_reading_hint">Đổi ở đây là game đổi theo ngay.</string>
+    <string name="agvn_nc_reading_size">Cỡ chữ</string>
+    <string name="agvn_nc_reading_spacing">Giãn dòng</string>
+    <string name="agvn_nc_reading_less">%1$s: giảm</string>
+    <string name="agvn_nc_reading_more">%1$s: tăng</string>
+    <string name="agvn_nc_reading_font">Phông chữ</string>
+    <string name="agvn_nc_reading_font_game">của game</string>
+    <string name="agvn_nc_reading_font_clear">rõ, dễ đọc</string>
+    <string name="agvn_nc_reading_font_dyslexic">cho người khó đọc</string>
+    <string name="agvn_nc_reading_voice">Đọc thoại bằng giọng máy</string>
+    <string name="agvn_nc_reading_voice_pick">Chọn giọng đọc của máy</string>
+    <string name="agvn_nc_reading_voice_missing">Máy chưa có giọng đọc cho ngôn ngữ này (%1$s). Hãy mở \"Chọn giọng đọc của máy\" để tải về. Trong lúc đó game đọc bằng giọng có sẵn.</string>
+    <string name="agvn_nc_reading_language">Ngôn ngữ của game</string>
+    <string name="agvn_nc_reading_language_own">gốc của game</string>
+    <string name="agvn_nc_reading_reset">Trả chữ về như cũ</string>
+    <string name="agvn_nc_reading_own_screen">Cài đặt khác (tiếng Anh)</string>
+    <string name="agvn_nc_reading_busy">Game đang bận. Hãy đợi một lát rồi thử lại.</string>
+    <string name="agvn_nc_easyrpg_settings">Cài đặt của game (tiếng Anh)</string>
+    <string name="agvn_nc_easyrpg_settings_hint">Muốn giữ thay đổi, hãy chọn &lt;Save Settings&gt; trước khi đóng.</string>
 </resources>

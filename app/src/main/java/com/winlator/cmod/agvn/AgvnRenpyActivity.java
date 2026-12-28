@@ -50,6 +50,8 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
     private File quitFile;
     private TextView splash;
     private AgvnLightTools tools;
+    /** "Chữ và giọng đọc", once opened from the menu. */
+    private AgvnReadingPanel reading;
     /** True once Ren'Py shows its first screen; before that Back just leaves (a dialog then would stop Ren'Py). */
     private volatile boolean started;
     private volatile boolean failed;
@@ -143,6 +145,10 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         nativeSetEnv(AgvnRenpyVolume.ENV, getIntent().getBooleanExtra(AgvnRenpyVolume.INTENT, false) ? "1" : "0");
         nativeSetEnv("AGVN_RENPY_STRETCH", getIntent().getBooleanExtra(AgvnFullscreen.INTENT, false) ? "1" : "0");
         nativeSetEnv("AGVN_RENPY_LIVE2D_MISSING", screenText(R.string.agvn_ui_agvn2_renpy_live2d_missing)); // main.py
+        // "Chữ và giọng đọc", and the language of a game that runs for the first time (agvn_reading.py)
+        readingFile().delete(); // asked for the game before, which closed first
+        nativeSetEnv("AGVN_RENPY_READING", readingFile().getPath());
+        nativeSetEnv("AGVN_RENPY_LANGUAGE", AgvnLanguage.textLanguage(this));
         Log.i(TAG, "Ren'Py game " + gameDir + ", logs in " + publicDir);
     }
 
@@ -153,6 +159,15 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         Configuration english = new Configuration(getResources().getConfiguration());
         english.setLocale(Locale.ENGLISH);
         return createConfigurationContext(english).getString(res);
+    }
+
+    private File readingFile() {
+        return new File(getCacheDir(), "agvn-renpy-reading" + engine());
+    }
+
+    /** "Chữ và giọng đọc", from the menu ({@link AgvnRenpyHost}). */
+    void openReading() {
+        if (reading == null || reading.isClosed()) reading = new AgvnReadingPanel(this, readingFile());
     }
 
     @Override
@@ -196,7 +211,8 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         boolean mouse = (event.getSource() & InputDevice.SOURCE_MOUSE) == InputDevice.SOURCE_MOUSE;
         if (event.getKeyCode() != KeyEvent.KEYCODE_BACK || mouse) return super.dispatchKeyEvent(event);
         if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
-            if (tools != null) tools.onBack();
+            if (reading != null && !reading.isClosed()) reading.close();
+            else if (tools != null) tools.onBack();
             else end(); // before the first screen a menu would stop Ren'Py
         }
         return true;
