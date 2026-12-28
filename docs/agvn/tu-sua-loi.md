@@ -995,6 +995,8 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
 - [ ] Game cũ vẽ chữ bằng GDI (hộp thoại Wine, game RPG Maker 2003…): chữ vẫn đủ, không đổi sang dáng DejaVu Sans.
 - [ ] Game Windows: "✕ Thoát" trên thanh ⌨ ✎ 👁 ⛶ hiện thanh "Thoát game?"; "Chơi tiếp" để game chạy tiếp, "Thoát game"
       đưa về thư viện và không có hộp hỏi.
+- [ ] "Chạy nhẹ" game RPG Maker XP/VX/VX Ace, RPG Maker 2000/2003 và Godot: "Thoát" trong menu bên trái hiện thanh "Thoát
+      game?", hai nút là chữ vàng trên nền nâu của thanh, đọc rõ, không có ô xám.
 - [ ] Game mở chậm (hơn 10 giây không vẽ, ví dụ game Unity trên máy yếu): lần mở sau, dòng trên góc phải ghi "Đang khởi
       động 0:25 · lần trước 1:40".
 - [ ] Bản 0.1.41, game DXVK mở chậm (như Legend Cleaner lần đầu): dòng "Đang khởi động" mất trong vài giây sau khi

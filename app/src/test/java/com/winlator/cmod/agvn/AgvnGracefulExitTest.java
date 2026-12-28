@@ -69,6 +69,14 @@ public class AgvnGracefulExitTest {
         assertFalse("the menu asks", new AgvnGodotHost(null).asksToQuit());
     }
 
+    /** Yellow words on the light grey button of Android's oldest theme, which "Chạy nhẹ" has: nobody could read them. */
+    @Test
+    public void theQuestionsButtonsDoNotTakeTheGamesTheme() throws IOException {
+        String bar = read(new File("src/main/java/com/winlator/cmod/agvn/AgvnWarningBar.java"));
+        assertTrue(bar.contains("themed = new ContextThemeWrapper(activity, android.R.style.Theme_Material);"));
+        assertTrue(bar.contains("new Button(themed, null, android.R.attr.borderlessButtonStyle)"));
+    }
+
     private static String read(File file) throws IOException {
         return new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
     }
