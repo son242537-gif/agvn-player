@@ -104,11 +104,18 @@ Script làm những việc sau:
 
 1. Đọc phiên bản trong `gradle.properties`. Mã phải lớn hơn bản đang đăng, vì Android chỉ cài đè bản có mã lớn hơn.
    Nếu chưa tăng, script dừng và báo.
-2. Chạy bài kiểm tra và dựng APK ký bằng khoá phát hành (`-PagvnRequireReleaseSigning=true`).
-3. Tạo `build\agvn-update\AGVN-Player.apk` và `agvn-update.txt` (mã, tên, đường tải, dung lượng,
+2. Dừng nếu còn tệp chưa commit, vì APK phải đúng là mã của commit mà release trỏ tới. Tệp mới nằm ngoài `app/` (ghi
+   chú, nhật ký) thì không sao.
+3. Chạy mọi bài thử: game web, Ren'Py, bộ công cụ, bản dịch (`tools/agvn/chay-thu-nhe.py`, khoảng một phút, cần
+   Python và node), rồi bài thử Java cùng lượt dựng APK ký bằng khoá phát hành (`-PagvnRequireReleaseSigning=true`).
+4. Kiểm APK vừa dựng: ký đúng khoá ghi ở `release_cert_sha256` trong `scripts/agvn/pins.txt`, đúng tên gói và mã phiên
+   bản, không nặng hơn bản đang đăng quá 15 MB. Bản nào cần nặng hơn thật thì thêm `-TangToiDa <số MB>`.
+5. Tạo `build\agvn-update\AGVN-Player.apk` và `agvn-update.txt` (mã, tên, đường tải, dung lượng,
    SHA-256, ghi chú).
-4. Đăng release `v<phiên bản>`. Release được tạo ở dạng nháp, tải đủ hai file lên rồi mới công bố. Nhờ vậy điện
+6. Đăng release `v<phiên bản>`. Release được tạo ở dạng nháp, tải đủ hai file lên rồi mới công bố. Nhờ vậy điện
    thoại không bao giờ thấy thông tin trỏ tới một APK chưa có.
+
+Bước nào từ 1 tới 5 hỏng thì script dừng ngay, chưa có gì lên GitHub. `-DryRun` cũng qua đủ các bước đó.
 
 Muốn cài bằng cáp thì dùng đúng APK trong `build\agvn-update`. Bản dựng tay bằng `gradlew` cũng dùng mã trong
 `gradle.properties`, nhưng chỉ ký khoá phát hành khi tìm thấy `keystore.properties`. Không có thì nó ký khoá debug,

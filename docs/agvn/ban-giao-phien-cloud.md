@@ -21,7 +21,8 @@ phải tệp này.
   3. chạy đủ kiểm thử Java, Python, Ruby;
   4. commit "chore(release): prepare AGVN Player X (code N)", đẩy lên, rồi đưa anh khối lệnh PowerShell.
 - Script phát hành từ chối khi PC còn thiếu commit so với GitHub, khi mã phiên bản không lớn hơn bản đã đăng (tính cả
-  bản thử), và khi tag đã có. Nó chạy kiểm thử Java **trên Windows**.
+  bản thử), khi tag đã có, khi còn tệp chưa commit, và khi APK sai khoá hoặc phình quá 15 MB. Nó chạy mọi bài thử (Java,
+  game web, Python) **trên Windows**: một bài hỏng là dừng.
 - Anh đã dặn: "làm chậm mà chắc", và "đừng đợi anh nữa lâu quá". Việc nào không cần anh quyết thì cứ làm tiếp.
 - Luật anh nhắc nhiều lần: lỗi của app thì sửa app, không sửa game cho vừa app.
 
@@ -164,9 +165,8 @@ Môi trường "AGVN" của tài khoản cũ không đi theo. Tài khoản mới
 ```bash
 export ANDROID_HOME=/opt/android-sdk
 ./gradlew testReleaseUnitTest --no-daemon          # 919 bài, 14 bài tự bỏ qua; lần đầu của phiên mất khoảng 10 phút
-(cd tools/agvn/tests && for t in test_*.py; do python3 $t; done)
+python3 tools/agvn/chay-thu-nhe.py                  # mọi bài của game web, Ren'Py, bộ công cụ, bản dịch; hơn một phút
 for t in scripts/agvn/mkxp-z/test-agvn-*.rb; do ruby $t; done
-node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js mất khoảng 60 giây
 ```
 
 - `mergeReleaseNativeLibs` không chạy được trên máy cloud (thiếu phần CMake). Để kiểm đóng gói, dùng

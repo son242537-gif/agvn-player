@@ -16,6 +16,9 @@
     vì Android chỉ cài đè bản có mã lớn hơn.
   - Ghi chú lấy từ docs\agvn\release\ghi-chu-phat-hanh-v<phiên bản>.txt, hoặc từ -Notes / -NotesFile.
 
+  Script dừng, không đăng gì, khi còn tệp chưa commit, có bài thử hỏng (Java, game web, Python), APK không ký bằng khoá
+  ghi trong scripts\agvn\pins.txt, hoặc nặng hơn bản đang đăng quá -TangToiDa MB. -DryRun cũng qua đủ các bước này.
+
   Windows mặc định không cho chạy file .ps1, nên gọi qua "powershell -ExecutionPolicy Bypass -File" (chỉ cho lần chạy đó).
 
 .EXAMPLE
@@ -30,24 +33,13 @@ param(
     [string]$NotesFile,
     [string]$Keystore = "C:\AGVN\Keys\keystore.properties",
     [switch]$BanThu,
-    [switch]$DryRun
+    [switch]$DryRun,
+    [int]$TangToiDa = 15,
+    [string]$MayChu   # thư mục đóng vai trang phát hành khi diễn tập (tools\agvn\tests\test_dang_ban.py)
 )
 # Errors are checked one by one: with "Stop", Windows PowerShell 5.1 turns any stderr line of git/gh into a failure
 $ErrorActionPreference = "Continue"
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$Repo = "son242537-gif/agvn-player"
-$Releases = "https://github.com/$Repo/releases"
-
-function Stop-With($message) { Write-Host "LỖI: $message" -ForegroundColor Red; exit 1 }
-
-function Get-PublishedCode($url) {
-    try {
-        $content = (Invoke-WebRequest -UseBasicParsing -Uri $url -ErrorAction Stop).Content
-        if ($content -is [byte[]]) { $content = [Text.Encoding]::UTF8.GetString($content) }
-        foreach ($line in ($content -split "`r?`n")) { if ($line -match '^versionCode=(\d+)$') { return [int]$Matches[1] } }
-    } catch { }
-    return 0
-}
+. "$PSScriptRoot\ham-chung.ps1"
 
 if (-not (Test-Path gradlew.bat)) { Stop-With "Hãy chạy script trong thư mục mã nguồn (C:\AGVN\ap)." }
 # Without git the checks below would fail silently and the release would have no commit to point at
@@ -61,7 +53,10 @@ if (-not $DryRun) {
 $commit = "$(git rev-parse HEAD)".Trim()
 if ($LASTEXITCODE -ne 0 -or $commit -notmatch '^[0-9a-f]{40}$') { Stop-With "Không đọc được commit đang dựng (git rev-parse HEAD)." }
 if (-not $DryRun -and -not (git branch -r --contains $commit)) { Stop-With "Commit $commit chưa được push lên GitHub." }
-if (git status --porcelain --untracked-files=no) { Write-Host "Chú ý: có thay đổi chưa commit, bản dựng sẽ gồm cả chúng." -ForegroundColor Yellow }
+# The APK must be what the release's commit holds: a changed file anywhere stops here, and so does a new one under app/,
+# which is built in too. New files elsewhere (notes, logs) never get into the APK
+$dirty = @(git status --porcelain | Where-Object { $_ -notmatch '^\?\? (?!"?app/)' })
+if ($dirty) { Stop-With "Còn tệp chưa commit, bản dựng sẽ khác mã trên GitHub:`n$(($dirty | Select-Object -First 15) -join "`n")`nCommit chúng, hoặc cất đi (git stash -u) nếu không phiên nào đang làm dở, rồi chạy lại." }
 # A new version is prepared on GitHub by a cloud session: a checkout that has not pulled it would build the old one
 if (-not $DryRun) {
     cmd /c "git fetch --quiet origin >nul 2>&1"
@@ -82,13 +77,14 @@ $buildName = $name
 $title = "AGVN Player $name"
 # -BanThu: one pre-release with the fixed tag "ban-thu" (AgvnUpdateInfo.BETA_TAG), which "latest" never names
 if ($BanThu) { $tag = "ban-thu"; $buildName = "$name-thu$code"; $title = "AGVN Player $name (bản thử, mã $code)" }
+$last = Read-Version "latest/download/agvn-update.txt"
+if (-not $last -and -not $DryRun) { Stop-With "Không đọc được bản đang đăng trên GitHub, nên không biết mã và dung lượng của nó. Kiểm tra mạng rồi chạy lại." }
+# newer than the test build too: a phone on the test build moves on only to a higher code
+$test = Read-Version "download/ban-thu/agvn-update.txt"
+if ($test -and $last -and $test.Code -gt $last.Code) { $last = $test }
 if (-not $DryRun) {
-    $published = Get-PublishedCode "$Releases/latest/download/agvn-update.txt"
-    # newer than the test build too: a phone on the test build moves on only to a higher code
-    $test = Get-PublishedCode "$Releases/download/ban-thu/agvn-update.txt"
-    if ($test -gt $published) { $published = $test }
-    if ($code -le $published) {
-        Stop-With "Bản $name (mã $code) không mới hơn bản đang đăng (mã $published). Bản mới đã chuẩn bị trên GitHub thì: git fetch origin, git checkout <nhánh của bản đó>, git pull. Nếu chưa có: tăng AGVN_VERSION_CODE và AGVN_VERSION_NAME trong gradle.properties."
+    if ($code -le $last.Code) {
+        Stop-With "Bản $name (mã $code) không mới hơn bản đang đăng (mã $($last.Code)). Bản mới đã chuẩn bị trên GitHub thì: git fetch origin, git checkout <nhánh của bản đó>, git pull. Nếu chưa có: tăng AGVN_VERSION_CODE và AGVN_VERSION_NAME trong gradle.properties."
     }
     cmd /c "gh release view $tag --repo $Repo >nul 2>&1"
     if ($LASTEXITCODE -eq 0 -and -not $BanThu) {
@@ -119,6 +115,12 @@ $defaultNotes = "docs\agvn\release\ghi-chu-phat-hanh-v$name.txt"
 if ($NotesFile) { $Notes = (Get-Content -Encoding UTF8 -Raw -ErrorAction Stop $NotesFile).Trim() }
 elseif (-not $Notes -and (Test-Path $defaultNotes)) { $Notes = (Get-Content -Encoding UTF8 -Raw $defaultNotes).Trim() }
 if (-not $Notes) { $Notes = "AGVN Player $name" }
+# Gradle runs the Java tests with the build; those of the web games, Ren'Py and the toolkit come first, they are quick
+cmd /c "python --version >nul 2>&1"
+if ($LASTEXITCODE -ne 0) { Stop-With "Chưa có Python, các bài thử nhẹ cần nó: winget install Python.Python.3.13, rồi mở PowerShell mới." }
+Write-Host "Chạy các bài thử nhẹ (khoảng một phút)..." -ForegroundColor Cyan
+python "$PSScriptRoot\chay-thu-nhe.py"
+if ($LASTEXITCODE -ne 0) { Stop-With "Có bài thử hỏng (xem ở trên): sửa xong mới ra bản được." }
 Write-Host "Dựng AGVN Player $buildName (mã $code) cho release $tag..." -ForegroundColor Cyan
 
 $env:AGVN_VERSION_CODE = "$code"
@@ -136,6 +138,11 @@ $apk = Join-Path $out $apkName
 Copy-Item app\build\outputs\apk\release\app-release.apk $apk -Force -ErrorAction Stop
 $hash = (Get-FileHash $apk -Algorithm SHA256).Hash.ToLower()
 $size = (Get-Item $apk).Length
+$wrong = Test-Apk $apk $code $buildName
+if ($wrong) { Stop-With "Không đăng được APK này: $wrong." }
+# An APK that grew this much was most likely given something by mistake: a package twice, a library with its debug data
+$more = $(if ($last) { [math]::Ceiling(($size - $last.Size) / 1MB) } else { 0 })
+if ($more -gt $TangToiDa) { Stop-With "APK nặng hơn bản $($last.Name) đang đăng $more MB, quá mức $TangToiDa MB. Xem trong APK có gì mới. Nếu đúng là cần thì chạy lại, thêm: -TangToiDa $more" }
 $lines = @("# AGVN Player: thông tin bản cập nhật cho mục Cập nhật ứng dụng", "versionCode=$code", "versionName=$buildName",
     "apk=$Releases/download/$tag/$apkName", "size=$size", "sha256=$hash")
 foreach ($line in ($Notes -split "`r?`n")) { if ($line.Trim()) { $lines += "notes=$($line.Trim())" } }
@@ -144,7 +151,8 @@ $notesFile = Join-Path $out "ghi-chu.txt"
 $utf8 = New-Object Text.UTF8Encoding($false)
 [IO.File]::WriteAllLines((Resolve-Path $out).Path + "\agvn-update.txt", [string[]]$lines, $utf8)
 [IO.File]::WriteAllText((Resolve-Path $out).Path + "\ghi-chu.txt", $Notes, $utf8)
-Write-Host "APK: $apk ($([math]::Round($size / 1MB)) MB)"
+$compared = $(if ($last) { "$($more.ToString('+0;-0;0')) MB so với bản $($last.Name) đang đăng" } else { "không đọc được bản đang đăng để so" })
+Write-Host "APK: $apk ($([math]::Round($size / 1MB)) MB, $compared)"
 if ($DryRun) { Write-Host "Chạy thử (-DryRun): không đăng lên GitHub."; exit 0 }
 
 # A draft first, published once both files are in: phones never see agvn-update.txt pointing to a missing APK
