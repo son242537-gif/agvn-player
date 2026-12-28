@@ -81,6 +81,18 @@
         <item>Kailangan pa ng tulong? Pumunta sa agvn.io: may mga gabay at paraan para ma-message ang support.</item>
     </string-array>
 
+    <string name="agvn_guide_install_title">Hinaharang ng phone ang pag-install</string>
+    <string name="agvn_guide_install_summary">Bakit, paano magpatuloy, at kung ligtas ang app</string>
+    <string-array name="agvn_guide_install_steps">
+        <item>Ligtas ba ang app? Walang ads ang AGVN Player, hindi kailangan ng account, at hindi nito binabasa ang mga larawan o mensahe mo. Nagbababala ang phone dahil wala ang app sa Google Play.</item>
+        <item>Sa agvn.io lang i-download ang app, huwag sa ibang site. Ang update na dina-download sa loob ng app ay sinusuri muna kung sa AGVN talaga ito bago ka tanungin kung i-install.</item>
+        <item>Binabanggit ng Samsung phone ang Auto Blocker, o hindi mo ma-on ang pahintulot na mag-install: pumunta sa Settings ng phone → Security and privacy → Auto Blocker at i-off ito. Kapag na-install na ang app, i-on ulit ito para protektado pa rin ang phone. Ganito rin ang gawin sa susunod na update.</item>
+        <item>Sinasabi ng Play Protect na ginawa ang app para sa lumang bersyon ng Android: tama iyon, dahil kung hindi, hindi nito mapapatakbo ang mga Windows game. I-tap para makita ang higit pang detalye, saka piliin ang I-install pa rin. Kung nag-aalok ang Play Protect na i-scan ang app, hayaan ito, saka ituloy ang pag-install.</item>
+        <item>Sinasabi ng phone na hindi na-verify ang developer (sinusuri ito ng Google simula 2027): buksan ang impormasyon ng phone sa Settings ng phone at i-tap ang Numero ng build nang 7 beses. Pagkatapos, pumunta sa System → Mga opsyon ng developer at i-on ang Payagan ang mga app mula sa mga hindi na-verify na developer.</item>
+        <item>Pagkatapos nito, 24 na oras kang paghihintayin ng phone, sa unang beses lang. Saka i-install ulit ang app at piliin ang I-install pa rin. Gawin lang ito sa mga app na pinagkakatiwalaan mo.</item>
+        <item>Para ituloy ang update: buksan ang Settings sa AGVN Player, pindutin ang \"I-update ang app\", saka ang \"Tingnan kung may update\". Hindi na ida-download ulit ang na-download na, at nandiyan pa rin ang mga game at save mo.</item>
+    </string-array>
+
     <string name="agvn_guide_expert_title">Para sa may alam</string>
     <string name="agvn_guide_expert_summary">Mag-download ng iba pang Wine, driver, detalyadong settings</string>
     <string-array name="agvn_guide_expert_steps">

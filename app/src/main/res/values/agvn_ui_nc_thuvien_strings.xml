@@ -41,4 +41,8 @@
     <string name="agvn_nc_lib_sort_name">Theo tên</string>
     <string name="agvn_nc_lib_sort_played">Mới chơi trước</string>
     <string name="agvn_nc_lib_sort_added">Mới thêm trước</string>
+    <string name="agvn_nc_install_hint">Máy chặn, không cho cài (như Tự động chặn của Samsung, Play Protect)? Bấm \"Xem hướng dẫn\" để biết cách cài tiếp.</string>
+    <string name="agvn_nc_install_not_checked">máy chưa kiểm tra được ai làm ra app, hãy bật mạng rồi cài lại</string>
+    <string name="agvn_nc_install_developer">Google chưa xác minh người làm app nên máy không cho cài</string>
+    <string name="agvn_nc_install_scanner">phần quét an toàn của máy (Play Protect) không cho cài</string>
 </resources>

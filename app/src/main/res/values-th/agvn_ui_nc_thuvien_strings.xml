@@ -41,4 +41,8 @@
     <string name="agvn_nc_lib_sort_name">ตามชื่อ</string>
     <string name="agvn_nc_lib_sort_played">เล่นล่าสุดก่อน</string>
     <string name="agvn_nc_lib_sort_added">เพิ่มล่าสุดก่อน</string>
+    <string name="agvn_nc_install_hint">เครื่องบล็อกไม่ให้ติดตั้ง (เช่น ตัวบล็อกอัตโนมัติของ Samsung หรือ Play Protect)? กด \"ดูวิธีใช้\" เพื่อดูวิธีติดตั้งต่อ</string>
+    <string name="agvn_nc_install_not_checked">เครื่องตรวจไม่ได้ว่าใครเป็นผู้สร้างแอป โปรดเปิดอินเทอร์เน็ตแล้วติดตั้งใหม่</string>
+    <string name="agvn_nc_install_developer">Google ยังไม่ได้ยืนยันผู้สร้างแอป เครื่องจึงไม่ให้ติดตั้ง</string>
+    <string name="agvn_nc_install_scanner">ระบบสแกนความปลอดภัยของเครื่อง (Play Protect) ไม่ให้ติดตั้ง</string>
 </resources>

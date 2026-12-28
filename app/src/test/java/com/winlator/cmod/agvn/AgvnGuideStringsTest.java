@@ -23,7 +23,7 @@ import javax.xml.parsers.DocumentBuilderFactory;
 
 /** The customer guide must stay complete in every language and only quote button labels the app really shows. */
 public class AgvnGuideStringsTest {
-    private static final String[] TOPICS = {"add", "pc", "play", "graphics", "controls", "mouse", "trouble", "expert"};
+    private static final String[] TOPICS = {"add", "pc", "play", "graphics", "controls", "mouse", "trouble", "install", "expert"};
     private static final String[] LANGUAGES = {"values", "values-en", "values-in", "values-th", "values-tl", "values-zh-rCN"};
     private static final String GUIDE = "agvn_guide_strings.xml";
     private static final File JAVA = new File("src/main/java");

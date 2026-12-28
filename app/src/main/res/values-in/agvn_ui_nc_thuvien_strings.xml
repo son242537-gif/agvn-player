@@ -41,4 +41,8 @@
     <string name="agvn_nc_lib_sort_name">Menurut nama</string>
     <string name="agvn_nc_lib_sort_played">Terakhir dimainkan dulu</string>
     <string name="agvn_nc_lib_sort_added">Terakhir ditambahkan dulu</string>
+    <string name="agvn_nc_install_hint">Ponsel memblokir pemasangan (seperti Pemblokir Otomatis Samsung, Play Protect)? Ketuk \"Lihat panduan\" untuk cara melanjutkannya.</string>
+    <string name="agvn_nc_install_not_checked">ponsel tidak bisa memeriksa siapa pembuat aplikasi, aktifkan jaringan lalu pasang lagi</string>
+    <string name="agvn_nc_install_developer">Google belum memverifikasi pembuat aplikasi, jadi ponsel tidak memasangnya</string>
+    <string name="agvn_nc_install_scanner">pemindaian keamanan ponsel (Play Protect) tidak mengizinkannya</string>
 </resources>

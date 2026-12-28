@@ -41,4 +41,8 @@
     <string name="agvn_nc_lib_sort_name">按名称</string>
     <string name="agvn_nc_lib_sort_played">最近玩过的在前</string>
     <string name="agvn_nc_lib_sort_added">最近添加的在前</string>
+    <string name="agvn_nc_install_hint">手机阻止安装（如三星的 Auto Blocker、Play 保护机制）？点“查看指南”了解怎样继续安装。</string>
+    <string name="agvn_nc_install_not_checked">手机无法确认应用的开发者，请打开网络后重新安装</string>
+    <string name="agvn_nc_install_developer">Google 尚未验证应用的开发者，因此手机不允许安装</string>
+    <string name="agvn_nc_install_scanner">手机的安全扫描（Play 保护机制）不允许安装</string>
 </resources>

@@ -9,6 +9,7 @@ import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.Mouse
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.ReportProblem
+import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.winlator.cmod.MainActivity
@@ -35,10 +36,12 @@ object AgvnGuideContent {
     const val CONTROLS = "controls"
     const val MOUSE = "mouse"
     const val TROUBLE = "trouble"
+    const val INSTALL = "install"
     const val EXPERT = "expert"
 
     private val fromArchive = AgvnGuideAction(R.string.agvn_unpack_action) { AgvnImportDialog.showArchive(it) }
     private val fromPhone = AgvnGuideAction(R.string.agvn_add_from_phone) { AgvnImportDialog.show(it) }
+    private val update = AgvnGuideAction(R.string.agvn_update_title) { AgvnUpdateDialogs.show(it) }
     private val settings = AgvnGuideAction(R.string.settings) { it.navigateToMainDestination(R.id.main_menu_settings) }
 
     /** Every topic, in the order a new player needs them. */
@@ -50,6 +53,7 @@ object AgvnGuideContent {
         AgvnGuideTopic(CONTROLS, Icons.Outlined.Keyboard, R.string.agvn_guide_controls_title, R.string.agvn_guide_controls_summary, R.array.agvn_guide_controls_steps),
         AgvnGuideTopic(MOUSE, Icons.Outlined.Mouse, R.string.agvn_guide_mouse_title, R.string.agvn_guide_mouse_summary, R.array.agvn_guide_mouse_steps),
         AgvnGuideTopic(TROUBLE, Icons.Outlined.ReportProblem, R.string.agvn_guide_trouble_title, R.string.agvn_guide_trouble_summary, R.array.agvn_guide_trouble_steps),
+        AgvnGuideTopic(INSTALL, Icons.Outlined.Security, R.string.agvn_guide_install_title, R.string.agvn_guide_install_summary, R.array.agvn_guide_install_steps, listOf(update)),
         AgvnGuideTopic(EXPERT, Icons.Outlined.BuildCircle, R.string.agvn_guide_expert_title, R.string.agvn_guide_expert_summary, R.array.agvn_guide_expert_steps, listOf(settings))
     )
 

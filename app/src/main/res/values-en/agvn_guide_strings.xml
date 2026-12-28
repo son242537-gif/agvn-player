@@ -81,6 +81,18 @@
         <item>Need more help? Go to agvn.io: it has guides and a way to message support.</item>
     </string-array>
 
+    <string name="agvn_guide_install_title">The phone blocks the install</string>
+    <string name="agvn_guide_install_summary">Why it does, how to go on, and whether the app is safe</string>
+    <string-array name="agvn_guide_install_steps">
+        <item>Is the app safe? AGVN Player has no ads, needs no account and doesn\'t read your photos or messages. The phone warns you because the app isn\'t on Google Play.</item>
+        <item>Get the app only from agvn.io, not from other sites. An update downloaded inside the app is checked to be AGVN\'s own before you are asked to install it.</item>
+        <item>Your Samsung phone mentions Auto Blocker, or won\'t let you allow installs: go to the phone\'s Settings → Security and privacy → Auto Blocker and turn it off. Once the app is installed, turn it on again so the phone stays protected. Do the same for the next update.</item>
+        <item>Play Protect says the app was built for an older version of Android: that\'s right, it has to be, or it couldn\'t run Windows games. Tap More details, then Install anyway. If Play Protect offers to scan the app, let it, then go on installing.</item>
+        <item>The phone says the developer isn\'t verified (Google checks this from 2027): open the phone information in the phone\'s Settings and tap Build number 7 times. Then go to System → Developer options and turn on Allow apps from unverified developers.</item>
+        <item>The phone then makes you wait 24 hours, the first time only. After that, install the app again and tap Install anyway. Only do this for apps you trust.</item>
+        <item>To go on with an update: open Settings in AGVN Player, tap \"App update\", then \"Check for updates\". What is already downloaded isn\'t downloaded again, and your games and saves stay.</item>
+    </string-array>
+
     <string name="agvn_guide_expert_title">For experts</string>
     <string name="agvn_guide_expert_summary">Get more Wine versions and drivers, fine-tune settings</string>
     <string-array name="agvn_guide_expert_steps">

@@ -41,4 +41,8 @@
     <string name="agvn_nc_lib_sort_name">Ayon sa pangalan</string>
     <string name="agvn_nc_lib_sort_played">Huling nilaro muna</string>
     <string name="agvn_nc_lib_sort_added">Huling idinagdag muna</string>
+    <string name="agvn_nc_install_hint">Hinaharang ba ng phone ang pag-install (gaya ng Auto Blocker ng Samsung o Play Protect)? Pindutin ang \"Tingnan ang gabay\" para malaman kung paano magpatuloy.</string>
+    <string name="agvn_nc_install_not_checked">hindi masuri ng phone kung sino ang gumawa ng app, i-on ang internet at i-install ulit</string>
+    <string name="agvn_nc_install_developer">hindi pa na-verify ng Google ang gumawa ng app kaya hindi ito in-install ng phone</string>
+    <string name="agvn_nc_install_scanner">hindi ito pinayagan ng safety scan ng phone (Play Protect)</string>
 </resources>

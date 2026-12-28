@@ -41,4 +41,8 @@
     <string name="agvn_nc_lib_sort_name">By name</string>
     <string name="agvn_nc_lib_sort_played">Last played first</string>
     <string name="agvn_nc_lib_sort_added">Last added first</string>
+    <string name="agvn_nc_install_hint">Is the phone blocking the install (Samsung\'s Auto Blocker, Play Protect)? Tap \"View guide\" to see how to go on.</string>
+    <string name="agvn_nc_install_not_checked">the phone couldn\'t check who made the app, turn on the network and install again</string>
+    <string name="agvn_nc_install_developer">Google hasn\'t verified who makes the app, so the phone didn\'t install it</string>
+    <string name="agvn_nc_install_scanner">the phone\'s safety scan (Play Protect) didn\'t allow it</string>
 </resources>

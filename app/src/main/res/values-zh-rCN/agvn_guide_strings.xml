@@ -81,6 +81,18 @@
         <item>还需要帮助？请访问 agvn.io，那里有教程和联系支持的方式。</item>
     </string-array>
 
+    <string name="agvn_guide_install_title">手机阻止安装应用</string>
+    <string name="agvn_guide_install_summary">为什么被阻止、怎样继续安装、应用是否安全</string>
+    <string-array name="agvn_guide_install_steps">
+        <item>应用安全吗？AGVN Player 没有广告，不需要注册账号，也不会读取你的照片或短信。手机发出警告，是因为应用不在 Google Play 上。</item>
+        <item>请只从 agvn.io 下载应用，不要从其他网站下载。在应用内下载的新版本，应用会先确认来自 AGVN，再询问你是否安装。</item>
+        <item>三星手机提示 Auto Blocker，或无法开启安装应用的权限：打开手机的 设置 → 安全和隐私 → Auto Blocker，把它关闭。装好应用后记得重新开启，让手机继续受到保护。下次更新时也这样做。</item>
+        <item>Play 保护机制提示应用是针对旧版 Android 开发的：确实如此，否则应用无法运行 Windows 游戏。点开更多详情，再选择‘仍然安装’。如果 Play 保护机制建议扫描应用，就让它扫描，然后继续安装。</item>
+        <item>手机提示开发者未经验证（Google 从 2027 年开始检查）：在手机设置中打开手机信息，连续点 7 次‘版本号’（Build 号）。然后进入 系统 → 开发者选项，开启‘允许安装未经验证的开发者提供的应用’。</item>
+        <item>之后手机会要求等待 24 小时，只有第一次需要。时间到后重新安装应用，并选择‘仍然安装’。请只对你信任的应用这样做。</item>
+        <item>要继续安装新版本：在 AGVN Player 中打开设置，点“应用更新”，再点“检查更新”。已下载的部分不用重新下载，游戏和存档都还在。</item>
+    </string-array>
+
     <string name="agvn_guide_expert_title">进阶用户</string>
     <string name="agvn_guide_expert_summary">下载更多 Wine、驱动，详细调整</string>
     <string-array name="agvn_guide_expert_steps">
