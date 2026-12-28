@@ -97,6 +97,21 @@ public class AgvnEasyRpgGameTest {
         assertFalse(AgvnEasyRpgGame.dynRpg(null));
     }
 
+    /** EasyRPG Player plays no movie, so a game that may show its own on Windows is moved by the player only. */
+    @Test
+    public void aGameWithMoviesIsNotMovedByItself() throws Exception {
+        File avi = game("avi", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "Movie/op.avi");
+        assertEquals("", AgvnLightRecheck.runner("", RPGMAKER.name(), null, avi));
+        File mpg = game("mpg", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "movie/ED.MPG");
+        assertEquals("", AgvnLightRecheck.runner("", RPGMAKER.name(), null, mpg));
+        assertTrue("\"Cách chạy\" and \"Tự sửa lỗi\" still offer it", AgvnEasyRpgGame.canRun(avi));
+        // a folder "Movie" with no movie in it is no reason to stay on Windows
+        File none = game("none", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "Movie/Thumbs.db", "Movie/op.avi/x");
+        assertEquals(AgvnHtmlGame.RUNNER_EASYRPG, AgvnLightRecheck.runner("", RPGMAKER.name(), null, none));
+        assertFalse(AgvnEasyRpgGame.hasMovies(game("plain", "RPG_RT.ldb", "op.avi")));
+        assertFalse(AgvnEasyRpgGame.hasMovies(null));
+    }
+
     @Test
     public void theNewRunnerIsOneOfChayNhe() {
         assertTrue(AgvnHtmlGame.isValidRunner(AgvnHtmlGame.RUNNER_EASYRPG));

@@ -192,7 +192,7 @@ node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js m
 - **Bản chưa chạy trên máy thật** đi bản thử trước, không đi thẳng bản cho mọi máy.
 - **Game đang chạy tốt không bị đổi gì:** runner hay cách sửa mới chỉ áp cho game mới thêm, hoặc được mời khi lỗi của
   nó hiện ra. Ngoại lệ: từ 29/12/2026 `AgvnLightRecheck` chuyển cả game 2000/2003 cũ chưa ai chọn cách chạy sang
-  EasyRPG, như đã làm với game XP/VX/VX Ace.
+  EasyRPG (trừ game có DynRPG hay có phim), như đã làm với game XP/VX/VX Ace.
 - **Tệp tải về** không bao giờ được chạy trên máy dựng. Đặt mỗi tệp trong thư mục riêng, đọc bằng `python3 -I`.
 - **Đã bị từ chối, đừng thử lại:** dò MediaFire và Buzzheavier bằng mã tệp bịa và tiêu đề giả trình duyệt; tải
   PowerShell.

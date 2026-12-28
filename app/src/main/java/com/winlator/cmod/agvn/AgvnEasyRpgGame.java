@@ -4,6 +4,7 @@ package com.winlator.cmod.agvn;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * "Chạy nhẹ" for RPG Maker 2000 and 2003: the game runs on EasyRPG Player built for Android
@@ -16,6 +17,8 @@ public final class AgvnEasyRpgGame {
     static final String DATABASE = "RPG_RT.ldb", MAP_TREE = "RPG_RT.lmt";
     /** The log EasyRPG Player writes of a run, in {@link #publicDir}. */
     static final String PLAYER_LOG = "easyrpg-player.log";
+    /** What RPG_RT.exe plays as a movie, from the game's folder "Movie". */
+    private static final Pattern MOVIE = Pattern.compile("(?i).+\\.(avi|mpe?g)");
 
     private AgvnEasyRpgGame() {}
 
@@ -41,6 +44,17 @@ public final class AgvnEasyRpgGame {
      */
     static boolean dynRpg(File gameDir) {
         return AgvnRgssGame.child(gameDir, "dynloader.dll") != null;
+    }
+
+    /**
+     * True for a game with a movie of its own (many have an empty "Movie" folder): EasyRPG Player plays none ("Movie
+     * playback is not implemented (yet)") and skips the scene, so such a game on Windows is not moved by itself either.
+     */
+    static boolean hasMovies(File gameDir) {
+        for (File f : AgvnRgssGame.list(AgvnRgssGame.child(gameDir, "Movie"))) {
+            if (f.isFile() && MOVIE.matcher(f.getName()).matches()) return true;
+        }
+        return false;
     }
 
     /** AGVN-Player/easyrpg/&lt;game folder&gt;: EasyRPG Player's log of the last run, as Ren'Py's under renpy/. */

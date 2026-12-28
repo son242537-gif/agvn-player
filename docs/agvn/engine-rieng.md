@@ -444,8 +444,12 @@ trên máy thật nào.**
   - **Game mới thêm** chạy bằng "Chạy nhẹ" (runner `easyrpg`), trừ khi hồ sơ ghi `"runner": "wine"`.
   - **Game đã có trong thư viện từ trước bản 0.1.118** mà chưa ai chọn cách chạy: từ 29/12/2026 tự chuyển về "Chạy nhẹ"
     ở lần mở sau, như game XP/VX/VX Ace (`AgvnLightRecheck`). Trước đó app cố ý để nó ở Windows. Vẫn ở Windows: game
-    người chơi đã chọn "Chạy bằng Windows", game có hồ sơ ghi `"runner": "wine"`, và game có DynRPG (`dynloader.dll`).
-    Plugin của DynRPG là DLL của Windows; chính EasyRPG báo game có thể chạy không đúng.
+    người chơi đã chọn "Chạy bằng Windows", game có hồ sơ ghi `"runner": "wine"`, game có DynRPG (`dynloader.dll`), và
+    game có phim.
+    - Plugin của DynRPG là DLL của Windows; chính EasyRPG báo game có thể chạy không đúng.
+    - EasyRPG không phát được phim: nó bỏ qua đoạn đó và ghi "Movie playback is not implemented (yet)". Game có ít nhất
+      một tệp `.avi` hay `.mpg` trong `Movie/` vì vậy chỉ chuyển khi người chơi tự chọn, trong "Cách chạy" hay "Tự sửa
+      lỗi". Game mới thêm thì vẫn vào "Chạy nhẹ" dù có phim, như từ bản 0.1.118.
   - **"Tự sửa lỗi"** mời "Chạy nhẹ" (`easyrpg-light`; XP/VX/VX Ace: `rgss-light`) cho game đang ở Windows khi nó tắt
     ngay hoặc văng; từ 29/12/2026 cả khi nó chậm, đen màn hay treo, trước các cách đổi DXVK và driver. Hồ sơ ghi
     `"runner": "wine"` thì không mời.
@@ -485,7 +489,8 @@ trên máy thật nào.**
   6. Bấm Home rồi quay lại game: game chạy tiếp, có tiếng.
   7. Một game 2000 và một game 2003 thêm bằng bản trước 0.1.118, rồi cập nhật app: mở game thì vào "Chạy nhẹ", không
      thấy màn khởi động của Wine, và nạp được save của bản Windows. Menu → "Chạy bằng Windows": game về Windows, mở lại
-     vẫn ở Windows. Vào "Cách chạy" đổi sang "Chạy nhẹ": mở bằng EasyRPG.
+     vẫn ở Windows. Vào "Cách chạy" đổi sang "Chạy nhẹ": mở bằng EasyRPG. Game cũ có phim (`Movie/*.avi`, `*.mpg`) thì
+     vẫn mở bằng Windows như trước; xem phim có hiện ở đó không.
   8. Game cần RTP mà máy chưa có: từ bản 0.1.119 app hỏi tải RTP trước khi mở (các bước thử ở
      `tai-rtp-rpg-maker.md`). Chọn "Chơi không cần RTP": game vẫn vào, thiếu vài hình hoặc nhạc. Tự chép RTP vào
      `AGVN-Player/RTP/2000` (hoặc `2003`) rồi mở lại: đủ hình và nhạc, app không hỏi nữa.
