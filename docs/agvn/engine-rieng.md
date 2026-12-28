@@ -506,6 +506,14 @@ Cannot write save/fileMy Plugin Data.rpgsave". Lỗi có từ bản 0.1.24 (mã 
   - Dữ liệu riêng của plugin không ghi được ra file thì vào bộ nhớ trình duyệt, theo khoá của plugin, và game chạy tiếp.
     Lần đọc sau lấy lại từ đó, rồi ghi ra file khi được. Ô save số không ghi được vẫn báo lỗi như trước (MV báo lưu
     thất bại).
+  - **MV, mã là số nhỏ hơn -1 (sau bản 0.1.148):** cũng là dữ liệu riêng của plugin, chỉ -1 là cài đặt của game. Tới
+    0.1.148 mọi số âm đều vào `config.rpgsave`: plugin giữ cờ chung mọi ván (`-15`, trên PC là `kns_global.rpgsave`) lưu
+    cùng mỗi lần lưu game, nên âm lượng và "luôn chạy" về mặc định ở lần mở sau, còn đổi cài đặt thì mất cờ của plugin
+    (báo cáo 11/12/2026).
+    - Tên file là tên bản PC (`localFilePath`). Plugin không đặt tên thì engine trả `config.rpgsave` cho mọi số âm, nên
+      app cho nó file riêng `file<mã>.rpgsave` (`file-15.rpgsave`), và khoá riêng khi phải vào bộ nhớ trình duyệt.
+    - Dữ liệu plugin bản cũ đã ghi vào `config.rpgsave` vẫn đọc được, và được chép ra file riêng ngay lần đọc đầu. Chỉ
+      nhận khi file đó không phải cài đặt: cài đặt của MV luôn có `alwaysDash` và `bgmVolume`.
   - Không đổi `path.join` cho giữ dấu `/` cuối như Node. Plugin tự ghi file bằng `fs` đang để dữ liệu trong trình duyệt
     theo đường cũ (`/savemydata.json`); đổi thì dữ liệu đó không đọc lại được.
 - **Thử máy:**
@@ -517,6 +525,8 @@ Cannot write save/fileMy Plugin Data.rpgsave". Lỗi có từ bản 0.1.24 (mã 
   5. Game MZ có plugin gọi `StorageManager.saveObject('My Data', {...})`: có `save/My Data.rmmzsave`, không "Cannot
      write".
   6. Thư mục game không ghi được: mọi thứ ở bộ nhớ trình duyệt như trước, không màn lỗi.
+  7. Game MV có plugin lưu bằng số âm (`KNS_GlobalInfo`, `AnotherNewGame`...): đổi âm lượng BGM, lưu game, thoát, mở
+     lại: âm lượng như đã đặt, cờ của plugin còn. `www/save` có cả `config.rpgsave` lẫn file riêng của plugin.
 
 ## Game RPG Maker MZ đứng ở cảnh đầu (bản 0.1.25)
 

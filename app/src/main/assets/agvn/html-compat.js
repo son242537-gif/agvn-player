@@ -16,7 +16,8 @@
  *  6. Saves are files in the game's save folder, as on a PC (MV save/file1.rpgsave, MZ save/file1.rmmzsave), through
  *     the app (window.AgvnSaves): "Nhập save" / "Xuất save" and the Windows version reach them. Saves the browser kept
  *     before are carried over while the folder holds none. A plugin's own data (achievements, a gallery) is the file
- *     its PC version writes; when the folder will not take it, it stays in the browser and the game goes on.
+ *     its PC version writes, never the game's settings; when the folder will not take it, it stays in the browser and
+ *     the game goes on.
  *  7. The page counts as the picked window while it shows (document.hasFocus): RPG Maker MZ moves its scenes only
  *     then, and WebView can leave the page without the focus, so every MZ game stood still on its first scene.
  *  8. Other NW.js games made of pages (the app sets __agvnNwjs first, AgvnNwjsGame) also get `nw` as NW.js has it,
@@ -564,12 +565,38 @@
     // a number: StorageManager.save('My Plugin Data', json). It gets the file its PC version writes (localFilePath,
     // "mydata.rpgsave" or "fileMy Plugin Data.rpgsave"), and the browser keeps it when the folder will not: 0.1.24 to
     // 0.1.32 made "fileMy Plugin Data.rpgsave", which the app refused, and the game stopped on "Cannot write".
+    // A number below -1 is a plugin's as well: the settings are -1 alone. Until 0.1.148 each was config.rpgsave, so a
+    // plugin that saves its flags with every game save (-15, "kns_global.rpgsave" on a PC) wiped the player's settings,
+    // and the settings its flags (11/12/2026). The engine's own path says config.rpgsave for every number below 0: a
+    // plugin that names no file gets one of its own, "file-15.rpgsave".
     function mvSaves(SM, saves, fromBrowser) {
-        var own = function (id) { return typeof id !== 'number'; };
+        var CONFIG = 'config.rpgsave';
+        var own = function (id) { return typeof id !== 'number' || id < -1; };
         var name = function (id) {
-            if (!own(id)) return id < 0 ? 'config.rpgsave' : id === 0 ? 'global.rpgsave' : 'file' + id + '.rpgsave';
-            return pcFile(SM, 'localFileDirectoryPath', 'localFilePath', id)
-                || 'file' + String(id).replace(/[^A-Za-z0-9_-]+/g, '_').slice(0, 40) + '.rpgsave';
+            if (!own(id)) return id < 0 ? CONFIG : id === 0 ? 'global.rpgsave' : 'file' + id + '.rpgsave';
+            var file = pcFile(SM, 'localFileDirectoryPath', 'localFilePath', id);
+            return file && !(id < -1 && file === CONFIG) ? file
+                : 'file' + String(id).replace(/[^A-Za-z0-9_-]+/g, '_').slice(0, 40) + '.rpgsave';
+        };
+        // the id to ask the browser's functions with: a number below -1 with no key of its own has the settings' key
+        var inBrowser = function (id) {
+            return id < -1 && SM.webStorageKey(id) === SM.webStorageKey(-1) ? 'plugin' + id : id;
+        };
+        // what such a plugin saved until 0.1.148, while config.rpgsave still holds it and not the settings (which always
+        // have these two); null once it has a file of its own
+        var earlier = function (id) {
+            var text = id < -1 && !saves.exists(name(id)) ? saves.read(CONFIG) : null;
+            if (text === null) return null;
+            try {
+                var data = JSON.parse(LZString.decompressFromBase64(text));
+                return data && typeof data === 'object' && ('alwaysDash' in data || 'bgmVolume' in data) ? null : text;
+            } catch (e) {
+                return null;
+            }
+        };
+        var forget = function (id) {
+            saves.remove(name(id));
+            if (earlier(id) !== null) saves.remove(CONFIG);
         };
         var save = SM.saveToWebStorage, load = SM.loadFromWebStorage, exists = SM.webStorageExists, remove = SM.removeWebStorage;
         var failed = null;
@@ -580,24 +607,28 @@
             failed = null;
             console.warn('[AGVN] save/' + name(id) + ' not written: kept in the browser');
             try {
-                save.call(this, id, json);
-                saves.remove(name(id)); // an older file would be read first
+                save.call(this, inBrowser(id), json);
+                forget(id); // an older file would be read first
             } catch (e) {
                 console.warn('[AGVN] ' + e.message);
             }
         };
         SM.loadFromWebStorage = function (id) {
             var data = saves.read(name(id));
+            if (data === null && (data = earlier(id)) !== null) saves.write(name(id), data); // before the settings go there
             if (data !== null || !fromBrowser && !own(id)) return LZString.decompressFromBase64(data);
-            var json = load.call(this, id);
+            var json = load.call(this, inBrowser(id));
             if (json) saves.write(name(id), LZString.compressToBase64(json));
             return json;
         };
-        SM.webStorageExists = function (id) { return saves.exists(name(id)) || (fromBrowser || own(id)) && exists.call(this, id); };
+        SM.webStorageExists = function (id) {
+            return saves.exists(name(id)) || earlier(id) !== null
+                || (fromBrowser || own(id)) && exists.call(this, inBrowser(id));
+        };
         SM.removeWebStorage = function (id) {
             if (id === failed) { failed = null; return; } // MV removes a save it failed to write: the last one stays
-            saves.remove(name(id));
-            if (fromBrowser || own(id)) remove.call(this, id);
+            forget(id);
+            if (fromBrowser || own(id)) remove.call(this, inBrowser(id));
         };
         // 19: MV 1.6 saves with a rescue: StorageManager.backup(id), the save, and when that throws (a plugin's error in
         // makeSaveContents, the global file) StorageManager.remove(id) and restoreBackup(id). Off NW.js its backup is a
