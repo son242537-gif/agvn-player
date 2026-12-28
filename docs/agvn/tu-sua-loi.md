@@ -3795,10 +3795,13 @@ Anh Sơn báo ngày 08/11/2026: app vẫn không tự mở bàn phím ở chỗ 
     khi focus sang cửa sổ khác (một hộp thoại có sẵn input context), hoặc khi bộ gõ chỉ bật chớp nhoáng (0,1 giây).
   - App (`AgvnMouseLook.TYPING`, `AgvnCaretKeyboard`) mở bàn phím khi có bit này, như với con trỏ nhập chữ, và đóng khi
     ô mất focus, nếu chính app đã mở.
-  - Bàn phím mở 2 lần cho ô game tự vẽ mà người chơi không gõ gì (cả Enter): game bật bộ gõ vì việc khác. Lần chơi đó
-    app thôi tự mở cho các ô ấy; [⌨] vẫn mở được. Con trỏ nhập chữ của Windows thì vẫn mở như cũ.
-  - `su-kien.txt`: "Game bật nhập chữ cho ô nó tự vẽ (Ren'Py, SDL, Unity, Godot): mở bàn phím". Khi thôi tự mở: "Bàn
-    phím mở 2 lần cho ô game tự vẽ mà không gõ gì…".
+  - Bàn phím mở 2 lần liền cho ô game tự vẽ mà người chơi không gõ gì (cả Enter): game bật bộ gõ vì việc khác. App thôi
+    tự mở cho các ô ấy, và sau bản 0.1.148 nhớ theo game (`agvnKeyboardUnused`), các lần chơi sau cũng không mở. [⌨] vẫn
+    mở được; gõ vào ô đó thì app lại tự mở. Con trỏ nhập chữ của Windows thì vẫn mở như cũ.
+  - Game bật bộ gõ khi chưa có hình (cửa sổ còn một màu, từ lúc mở chưa hiện hình nào): bàn phím chờ có hình mới lên, nếu
+    ô vẫn còn (sau bản 0.1.148, `AgvnBlackScreen.blank`). Khung hình mà app không đọc được thì coi là đã có hình.
+  - `su-kien.txt`: "Game bật nhập chữ cho ô nó tự vẽ (Ren'Py, SDL, Unity, Godot): mở bàn phím". Khi chờ hình: "Game bật
+    nhập chữ khi chưa có hình…". Khi thôi tự mở: "Game bật nhập chữ cho ô nó tự vẽ: không tự mở bàn phím…".
 - **Kiểm trên PC:**
   - `scripts/agvn/winhandler/test/run-typing-test.sh` (Wine 9.0): `typer.c` tắt rồi bật bộ gõ như SDL, nháy 0,1 giây,
     rồi đưa focus sang cửa sổ khác. Kết quả: `STATE 4` từ 4,6 tới 7,2 giây, đúng lúc bộ gõ bật, và không lúc nào khác.
@@ -4766,7 +4769,7 @@ Pro.
     Wine 9.0 của máy cloud lần này hỏng ngay khi tạo prefix ("free(): invalid pointer", cả với `cmd /c echo`), nên chưa
     chạy được ở đây.
 - **Chưa làm:** tuỳ chọn theo game "Tự mở bàn phím" (báo cáo đề nghị). Khi caret không còn làm bàn phím tự bật, tuỳ
-  chọn này không còn cần.
+  chọn này không còn cần. Ô game tự vẽ mà không ai gõ thì app tự nhớ theo game (sau bản 0.1.148).
 
 ### Lỗi 2: phim WMV3 chỉ có tiếng, màn đen hay trắng suốt độ dài phim, app không báo gì
 
