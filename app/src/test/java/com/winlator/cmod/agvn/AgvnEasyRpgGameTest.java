@@ -81,6 +81,36 @@ public class AgvnEasyRpgGameTest {
         assertEquals(wine, AgvnLightRecheck.runner(wine, RPGMAKER.name(), null, old));
     }
 
+    /** EasyRPG Player plays no movie: "Thêm game" says so and lets the player pick the way the game runs. */
+    @Test
+    public void aGameWithMoviesAsksHowItRunsAsItIsAdded() throws Exception {
+        assertTrue("asked", asked(game("avi", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "Movie/op.avi"), null, null));
+        File mpg = game("mpg", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "movie/ED.MPG");
+        assertTrue("in the library, on Windows until now", asked(mpg, null, ""));
+        assertFalse("on \"Chạy nhẹ\" already", asked(mpg, null, AgvnHtmlGame.RUNNER_EASYRPG));
+        assertFalse("its profile has picked", asked(mpg, AgvnHtmlGame.RUNNER_EASYRPG, null));
+        assertFalse("no exe for Windows", asked(game("copy", "RPG_RT.ldb", "RPG_RT.lmt", "Movie/op.avi"), null, null));
+
+        // these games' previews say that the movies are skipped, others' do not
+        assertTrue(skipped(mpg, AgvnHtmlGame.RUNNER_EASYRPG));
+        assertFalse("on Windows by the player's choice", skipped(mpg, AgvnHtmlGame.RUNNER_WINE));
+        assertFalse(skipped(game("none", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "Movie/Thumbs.db", "Movie/op.avi/x"), null));
+        assertFalse(skipped(game("plain", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "op.avi"), null));
+        assertFalse(AgvnEasyRpgGame.hasMovies(null));
+    }
+
+    private static boolean skipped(File dir, String runnerNow) throws Exception {
+        AgvnGameImporter.Candidate c = AgvnGameImporter.load(dir);
+        return AgvnImportFilms.skipped(AgvnRunMode.atImport(c.profile, c.engine, dir, new File(dir, c.exe), runnerNow), dir);
+    }
+
+    private static boolean asked(File dir, String profileRunner, String runnerNow) throws Exception {
+        AgvnGameImporter.Candidate c = AgvnGameImporter.load(dir);
+        c.profile.runner = profileRunner;
+        assertTrue(skipped(dir, runnerNow));
+        return AgvnImportFilms.asks(c, runnerNow);
+    }
+
     @Test
     public void theNewRunnerIsOneOfChayNhe() {
         assertTrue(AgvnHtmlGame.isValidRunner(AgvnHtmlGame.RUNNER_EASYRPG));

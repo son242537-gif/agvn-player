@@ -43,6 +43,8 @@ public final class AgvnGameImporter {
         public final String gameSize;
         /** What was wrong in the folder's own profile and is not used ("env.A B"), empty when all of it was right. */
         final Collection<String> wrong;
+        /** The player chose "Chạy bằng Windows" as the game was added ({@link AgvnImportFilms}). */
+        boolean onWindows;
 
         Candidate(File gameDir, AgvnProfile profile, String exe, GameExeResolver.Engine engine, String variant,
                   Collection<String> wrong) {
@@ -179,6 +181,7 @@ public final class AgvnGameImporter {
             throw new IOException("cannot write profile to " + profileCopy);
 
         Map<String, String> kept = keptExtras(container, desktopFile);
+        if (c.onWindows) kept.put(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_WINE);
         String entry = "[Desktop Entry]\nName=" + name + "\nExec=env WINEPREFIX=\"" + wineHome(ctx, container) + "/.wine\" wine \""
                 + exeFile.getAbsolutePath() + "\"\nType=Application\nIcon=" + name + "\n";
         if (!AgvnLibraryFile.write(desktopFile, entry)) throw new IOException("cannot write " + desktopFile);

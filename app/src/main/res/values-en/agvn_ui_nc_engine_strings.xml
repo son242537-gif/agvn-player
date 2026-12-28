@@ -14,6 +14,9 @@
     <string name="agvn_nc_light_fail_logs">If it still doesn\'t work, tap \"Send logs to AGVN\" to get help.</string>
     <string name="agvn_nc_light_fail_raw">The game\'s own error: %1$s</string>
     <string name="agvn_nc_renpy_newer">The game was made with a newer tool version that Lite Run doesn\'t support yet, so the app runs it with Windows.</string>
+    <string name="agvn_nc_films_skipped">This game has movies in it. Lite Run can\'t play movies yet, so it skips them. The rest of the game still plays.</string>
+    <string name="agvn_nc_films_windows">With Windows the movies may play, but it is heavier and makes the phone hotter.\n\nTo change it later: Library → hold the game → \"Run mode\".</string>
+    <string name="agvn_nc_films_light">Lite Run</string>
     <string name="agvn_nc_black_light_detail">The game has run for %1$d seconds without showing anything. This game can use Lite Run, which doesn\'t need Windows. You can undo this in \"Auto Fix\" if it doesn\'t help.</string>
     <string name="agvn_nc_reading_title">Text and voice</string>
     <string name="agvn_nc_reading_hint">Changes show in the game right away.</string>

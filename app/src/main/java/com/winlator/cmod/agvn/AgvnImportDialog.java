@@ -104,10 +104,14 @@ public final class AgvnImportDialog {
         msg.append(screen != null && !screen.equals(eff.resolution) ? activity.getString(R.string.agvn_import_preview_game_size, screen)
                 : activity.getString(R.string.agvn_import_preview_resolution, screen != null ? screen : activity.getString(R.string.agvn_default_value))).append('\n');
         msg.append(activity.getString(R.string.agvn_import_preview_controls, activity.getString(AgvnLayouts.labelRes(AgvnLayouts.kindFor(p, candidate.engine))))).append('\n');
-        if (AgvnRunMode.atImport(p, candidate.engine, gameDir, new File(gameDir, candidate.exe), existing != null ? existing.runner : null) != null)
+        String runner = existing != null ? existing.runner : null;
+        AgvnRunMode.Light light = AgvnRunMode.atImport(p, candidate.engine, gameDir, new File(gameDir, candidate.exe), runner);
+        if (light != null)
             msg.append(activity.getString(R.string.agvn_import_preview_html)).append('\n');
         else if (AgvnRenpyNewer.needsWindows(gameDir))
             msg.append(activity.getString(R.string.agvn_nc_renpy_newer)).append('\n');
+        boolean films = AgvnImportFilms.skipped(light, gameDir), choose = films && AgvnImportFilms.asks(candidate, runner);
+        if (films && !choose) msg.append(activity.getString(R.string.agvn_nc_films_skipped)).append('\n');
         if (AgvnLocale.JAPANESE.equals(AgvnLocale.forGame(p, candidate.engine, gameDir.getName(), candidate.exe)))
             msg.append(activity.getString(R.string.agvn_import_preview_japanese)).append('\n');
         if (eff.texturePool > 0 && candidate.engine == GameExeResolver.Engine.UNREAL) {
@@ -122,7 +126,8 @@ public final class AgvnImportDialog {
                 .setMessage(msg.toString().trim())
                 .setPositiveButton(existing != null ? R.string.agvn_import_update : R.string.agvn_import_confirm,
                         // AGVN: a second copy of a game the library has is asked about first (AgvnImportTwin)
-                        (d, w) -> AgvnImportTwin.ask(activity, candidate, existing, () -> doImport(activity, candidate, tier, existing, onImported)))
+                        (d, w) -> AgvnImportTwin.ask(activity, candidate, existing, () -> AgvnImportFilms.ask(activity, candidate, choose,
+                                () -> doImport(activity, candidate, tier, existing, onImported))))
                 .setNeutralButton(activity.getString(R.string.agvn_import_change_tier, DeviceTierManager.label(activity, tier)), (d, w) ->
                         AgvnTierDialog.choose(activity, activity.getString(R.string.agvn_tier_for_game), tier.ordinal() + 1,
                                 chosen -> preview(activity, gameDir, variant, chosen != null ? chosen : DeviceTierManager.detect(activity), existing, onImported)))

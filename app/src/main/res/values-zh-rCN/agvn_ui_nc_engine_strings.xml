@@ -14,6 +14,9 @@
     <string name="agvn_nc_light_fail_logs">如果还是不行，请点“发送日志给 AGVN”获取帮助。</string>
     <string name="agvn_nc_light_fail_raw">游戏自己的错误：%1$s</string>
     <string name="agvn_nc_renpy_newer">这个游戏是用轻量运行还不支持的新版工具制作的，所以应用用 Windows 运行它。</string>
+    <string name="agvn_nc_films_skipped">这个游戏里有视频。轻量运行还不能播放视频，会跳过这些片段，其余部分照常可玩。</string>
+    <string name="agvn_nc_films_windows">用 Windows 运行也许能看到视频，但更吃性能，手机也更热。\n\n以后想改：游戏库 → 长按游戏 → “运行方式”。</string>
+    <string name="agvn_nc_films_light">轻量运行</string>
     <string name="agvn_nc_black_light_detail">游戏已运行 %1$d 秒，但还没有显示画面。这个游戏可以使用轻量运行，不需要 Windows。如果没有帮助，可以在“自动修复”中撤销。</string>
     <string name="agvn_nc_reading_title">文字与朗读</string>
     <string name="agvn_nc_reading_hint">改动会立刻在游戏里显示。</string>

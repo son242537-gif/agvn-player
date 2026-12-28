@@ -474,7 +474,9 @@ trên máy thật nào.**
   - **Game đã có trong thư viện, đang chạy bằng Windows, giữ nguyên.** App không tự chuyển. Người chơi chuyển trong
     "Cách chạy" của thư viện, hoặc khi "Tự sửa lỗi" mời.
   - **EasyRPG chưa làm được:** phim trong `Movie/` (nó bỏ qua đoạn đó và ghi "Movie playback is not implemented (yet)"),
-    và plugin của DynRPG (`dynloader.dll`; plugin là DLL của Windows, chính EasyRPG báo game có thể chạy không đúng).
+    nên lúc "Thêm game" một game có phim (`.avi`, `.mpg`, `.mpeg`) app nói trước và hỏi chạy bằng cách nào
+    (`AgvnImportFilms`, 29/12/2026; game không kèm `RPG_RT.exe` thì khung xem trước chỉ có dòng báo). Nó cũng chưa
+    chạy plugin của DynRPG (`dynloader.dll`; plugin là DLL của Windows, chính EasyRPG báo game có thể chạy không đúng).
   - **"Tự sửa lỗi"** mời "Chạy nhẹ" (`easyrpg-light`; XP/VX/VX Ace: `rgss-light`) cho game đang ở Windows khi nó tắt
     ngay hoặc văng; từ 29/12/2026 cả khi nó chậm, đen màn hay treo, trước các cách đổi DXVK và driver. Hồ sơ ghi
     `"runner": "wine"` thì không mời. Game đã dừng vì lỗi ở "Chạy nhẹ" rồi sang Windows từ hộp báo lỗi cũng không được
@@ -527,6 +529,9 @@ trên máy thật nào.**
   12. Nút Quay lại → "Cài đặt của game (tiếng Anh)", lúc đang ở bản đồ và cả lúc ở màn tiêu đề: màn cài đặt mở ra.
       "Engine" → "Font 1": có danh sách phông của máy; mũi tên trái, phải đổi cỡ, OK để chọn. "<Save Settings>", thoát
       game rồi mở lại: phông vẫn giữ. Chọn "<Built-in Font>" để về như cũ.
+  13. "Thêm game" với một game chưa có trong thư viện, có tệp phim trong `Movie/`: bấm "Nhập" thì có hộp nói Chạy nhẹ
+      bỏ qua phim. Chọn "Chạy bằng Windows": game mở bằng Wine, "Cách chạy" đánh dấu Windows; xem phim có hiện không.
+      Xóa game, thêm lại và chọn "Chạy nhẹ": game mở bằng EasyRPG. Bấm "Cập nhật" cho game đó: không hỏi nữa.
 
 ## Đợt 6: Ruby đời cũ cho RPG Maker XP/VX/VX Ace
 
