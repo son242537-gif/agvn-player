@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the library: a game's card, its name, removing it, its environment. -->
+<resources>
+    <string name="agvn_nc_lib_gone">Game ini sudah tidak ada di pustaka. Mungkin sudah dihapus atau namanya diganti.</string>
+    <string name="agvn_nc_lib_no_program_start">Game ini belum punya file untuk dijalankan. Ketuk game di pustaka untuk memilihnya lagi.</string>
+    <string name="agvn_nc_lib_no_program">Aplikasi tidak tahu lagi file mana yang menjalankan game ini. Cari folder game, lalu ketuk file yang menjalankannya (biasanya file .exe). Save game tetap ada.</string>
+    <string name="agvn_nc_lib_pick_program">Pilih lagi file game</string>
+</resources>

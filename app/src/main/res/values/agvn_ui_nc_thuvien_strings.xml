@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the library: a game's card, its name, removing it, its environment. -->
+<resources>
+    <string name="agvn_nc_lib_gone">Không thấy game này trong thư viện nữa. Có thể game đã bị xóa hoặc đổi tên.</string>
+    <string name="agvn_nc_lib_no_program_start">Game này chưa có tệp chạy. Hãy chạm vào game trong thư viện để chọn lại.</string>
+    <string name="agvn_nc_lib_no_program">App không còn biết phải mở tệp nào để chạy game này. Hãy tìm thư mục của game rồi chạm vào tệp chạy (thường là tệp .exe). Save của game vẫn còn nguyên.</string>
+    <string name="agvn_nc_lib_pick_program">Chọn lại tệp chạy</string>
+</resources>

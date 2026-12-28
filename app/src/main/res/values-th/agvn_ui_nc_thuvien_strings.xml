@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the library: a game's card, its name, removing it, its environment. -->
+<resources>
+    <string name="agvn_nc_lib_gone">ไม่พบเกมนี้ในคลังเกมแล้ว อาจถูกลบหรือเปลี่ยนชื่อไปแล้ว</string>
+    <string name="agvn_nc_lib_no_program_start">เกมนี้ยังไม่มีไฟล์สำหรับเปิดเกม แตะเกมในคลังเกมเพื่อเลือกไฟล์ใหม่</string>
+    <string name="agvn_nc_lib_no_program">แอปไม่รู้แล้วว่าต้องเปิดไฟล์ไหนเพื่อเล่นเกมนี้ หาโฟลเดอร์ของเกม แล้วแตะไฟล์ที่ใช้เปิดเกม (มักเป็นไฟล์ .exe) เซฟของเกมยังอยู่ครบ</string>
+    <string name="agvn_nc_lib_pick_program">เลือกไฟล์เปิดเกมใหม่</string>
+</resources>

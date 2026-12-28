@@ -110,7 +110,8 @@ public class GameDetailFragment extends Fragment {
                     @Override
                     public void onRemove() {
                         ContentDialog.confirm(requireContext(), R.string.do_you_want_to_remove_this_shortcut, () -> {
-                            if (shortcut.file.delete()) getParentFragmentManager().popBackStack();
+                            // AGVN: as the library removes it: its .lnk and home-screen icon left here started a game that is gone
+                            if (ShortcutsFragment.removeShortcut(requireContext(), shortcut)) getParentFragmentManager().popBackStack();
                         });
                     }
                 }

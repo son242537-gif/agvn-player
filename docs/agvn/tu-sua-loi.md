@@ -2578,6 +2578,11 @@ Báo cáo ngày 27/10/2026 (Xiaomi 2510DPC44G và POCO F8 Pro, Snapdragon 8 Elit
   - Giờ, lúc mở, container nào có file của game trên màn hình Windows (Desktop) thì game chạy ở container đó. File đã
     mất thì app tìm file cùng tên ở Desktop của container khác. File không nằm trên Desktop nào (lệnh chạy của trình
     quản lý file) thì giữ container đã ghi.
+  - File không còn ở Desktop nào (game đã xoá hoặc đổi tên mà biểu tượng ngoài màn hình chính còn đó) thì app báo một câu
+    rồi về thư viện (`AgvnStartCard`). Trước đó Wine chạy với lệnh rỗng và cả app văng (`StringIndexOutOfBoundsException`
+    ở `FileUtils.getDirname`, máy thử, 29/12/2026).
+  - File còn nhưng mất dòng chạy (`Exec`) thì thư viện mời "Chọn lại tệp chạy" bằng màn chọn thư mục của "Thêm game", rồi
+    ghi lại đúng mục đó, trong đúng container đó (`AgvnPickProgram`).
 - **Tham số chạy và biến môi trường (lỗi 3 của báo cáo):**
   - Đường đi đã kiểm: "Tham số chạy" trong cài đặt game (`execArgs`) → lệnh Wine (`getWineStartCommand`) →
     `agvn-winhandler.exe` chuyển từng tham số cho game, mỗi tham số trong ngoặc kép.
@@ -2590,7 +2595,7 @@ Báo cáo ngày 27/10/2026 (Xiaomi 2510DPC44G và POCO F8 Pro, Snapdragon 8 Elit
     lúc hình lệch, để có danh sách cửa sổ với vị trí và cỡ.
   - **SELinux chặn chạy `D3DCompiler_47.dll` nằm trên bộ nhớ chung** (`avc: denied { execute } … dev="fuse"`). Chưa
     đổi, vì với Proton 10 game đã chạy được.
-- **Test:** `AgvnStartContainerTest`; `AgvnDoctorTest` và `AgvnRepairTest` (thứ tự nút).
+- **Test:** `AgvnStartContainerTest`; `AgvnStartCardTest`; `AgvnDoctorTest` và `AgvnRepairTest` (thứ tự nút).
 - **Thử máy:**
   1. Game Electron của báo cáo trên Proton 9, đứng ở trang đầu rồi thoát: "Tự sửa lỗi" có "Chạy bằng Wine mới (Proton
      10)" đứng đầu. Bấm vào thì hộp cài Wine mới hiện ra (lần đầu), rồi game mở bằng Proton 10.

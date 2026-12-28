@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the library: a game's card, its name, removing it, its environment. -->
+<resources>
+    <string name="agvn_nc_lib_gone">游戏库里已经没有这个游戏了，可能已被移除或改名。</string>
+    <string name="agvn_nc_lib_no_program_start">这个游戏还没有启动文件。请在游戏库中点这个游戏，重新选择。</string>
+    <string name="agvn_nc_lib_no_program">应用已不知道该用哪个文件启动这个游戏。请找到游戏所在的文件夹，然后点启动游戏的文件（通常是 .exe 文件）。游戏存档仍然都在。</string>
+    <string name="agvn_nc_lib_pick_program">重新选择启动文件</string>
+</resources>

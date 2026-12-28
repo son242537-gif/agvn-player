@@ -788,7 +788,7 @@ public class ShortcutsFragment extends Fragment {
         }
         else if (LibraryComposeHost.ACTION_REMOVE.equals(action)) {
             ContentDialog.confirm(context, R.string.do_you_want_to_remove_this_shortcut, () -> {
-                if (removeShortcut(shortcut)) {
+                if (removeShortcut(context, shortcut)) {
                     loadShortcutsList();
                     Toast.makeText(context, R.string.agvn_ui_library_shortcut_removed, Toast.LENGTH_SHORT).show();
                 }
@@ -1110,7 +1110,7 @@ public class ShortcutsFragment extends Fragment {
     }
 
     /** Deletes the game's entry (.desktop, with its .lnk and .bat) and its home-screen shortcut; its files stay. */
-    private boolean removeShortcut(Shortcut shortcut) {
+    static boolean removeShortcut(Context context, Shortcut shortcut) {
         boolean fileDeleted = shortcut.file.delete();
         try {
             String basePath = shortcut.file.getPath().substring(0, shortcut.file.getPath().lastIndexOf("."));
@@ -1118,8 +1118,8 @@ public class ShortcutsFragment extends Fragment {
             new File(basePath + ".bat").delete();
         } catch (Exception ignored) {}
 
-        if (fileDeleted) disableShortcutOnScreen(requireContext(), shortcut);
-        if (fileDeleted) com.winlator.cmod.agvn.AgvnGoodConfig.forget(requireContext(), shortcut); // AGVN: no "Tự sửa lỗi" state left for a game added under this name later
+        if (fileDeleted) disableShortcutOnScreen(context, shortcut);
+        if (fileDeleted) com.winlator.cmod.agvn.AgvnGoodConfig.forget(context, shortcut); // AGVN: no "Tự sửa lỗi" state left for a game added under this name later
         return fileDeleted;
     }
 
@@ -1131,7 +1131,7 @@ public class ShortcutsFragment extends Fragment {
             int removed = 0;
             for (String path : shortcutPaths) {
                 Shortcut shortcut = findShortcut(path);
-                if (shortcut != null && removeShortcut(shortcut)) removed++;
+                if (shortcut != null && removeShortcut(context, shortcut)) removed++;
             }
             loadShortcutsList();
             Toast.makeText(context, context.getString(R.string.agvn_ui_library_removed_many, removed), Toast.LENGTH_SHORT).show();

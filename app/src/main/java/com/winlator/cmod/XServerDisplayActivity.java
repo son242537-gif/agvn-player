@@ -325,6 +325,11 @@ public class XServerDisplayActivity extends AppCompatActivity {
             finish();
             return;
         }
+        // AGVN: a card that is gone or names no program: the player is told, instead of a crash in getWineStartCommand
+        if (com.winlator.cmod.agvn.AgvnStartCard.stop(this)) {
+            finish();
+            return;
+        }
         AppUtils.hideSystemUI(this);
         AppUtils.keepScreenOn(this);
 

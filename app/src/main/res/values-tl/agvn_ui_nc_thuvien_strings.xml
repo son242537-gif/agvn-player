@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the library: a game's card, its name, removing it, its environment. -->
+<resources>
+    <string name="agvn_nc_lib_gone">Wala na sa library ang game na ito. Baka naalis na ito o napalitan ang pangalan.</string>
+    <string name="agvn_nc_lib_no_program_start">Walang file na bubuksan ang game na ito. I-tap ang game sa library para piliin ulit ang file.</string>
+    <string name="agvn_nc_lib_no_program">Hindi na alam ng app kung aling file ang magpapatakbo sa game na ito. Hanapin ang folder ng game, saka i-tap ang file na nagpapatakbo rito (kadalasan ay .exe file). Nandoon pa rin ang mga save mo.</string>
+    <string name="agvn_nc_lib_pick_program">Piliin ulit ang file</string>
+</resources>

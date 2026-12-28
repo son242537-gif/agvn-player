@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the library: a game's card, its name, removing it, its environment. -->
+<resources>
+    <string name="agvn_nc_lib_gone">This game is no longer in the library. It may have been removed or renamed.</string>
+    <string name="agvn_nc_lib_no_program_start">This game has no file to start. Tap the game in the library to pick the file again.</string>
+    <string name="agvn_nc_lib_no_program">The app no longer knows which file starts this game. Find the game\'s folder, then tap the file that starts it (usually an .exe file). Your saves are still there.</string>
+    <string name="agvn_nc_lib_pick_program">Pick the file again</string>
+</resources>
