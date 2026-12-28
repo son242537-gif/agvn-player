@@ -29,6 +29,67 @@ def save(root, state):
                 shutil.copytree(os.path.join(root, "tep", tag), os.path.join(page, "latest", "download"))
 
 
+def options(args):
+    """The plain arguments and the --options of a gh command."""
+    plain, given, args = [], {}, list(args)
+    while args:
+        arg = args.pop(0)
+        if arg in ("--repo", "--target", "--title", "--notes-file", "--json", "--jq", "--limit"):
+            given[arg] = args.pop(0)
+        elif arg.startswith("--"):
+            given[arg.split("=")[0]] = not arg.endswith("=false")
+        else:
+            plain.append(arg)
+    return plain, given
+
+
+def gh(root, args):
+    """The commands the release scripts give, carried out on a folder. It refuses any repository but the rehearsal's."""
+    if args == ["auth", "status"]:
+        return 0
+    plain, given = options(args[1:])
+    if args[0] != "release" or given.get("--repo") != REHEARSAL:
+        print("NOT A REHEARSAL: gh " + " ".join(args))
+        return 99
+    state, action = load(root), plain.pop(0)
+    releases = state["releases"]
+    if action == "list":  # the newest first
+        only_pre = "isPrerelease" in given["--jq"]
+        for tag in reversed(releases):
+            if releases[tag]["pre"] if only_pre else not (releases[tag]["pre"] and given.get("--exclude-pre-releases")):
+                print(tag)
+        return 0
+    tag = plain.pop(0)
+    folder = os.path.join(root, "tep", tag)
+    if action != "create" and tag not in releases:
+        print("release not found")
+        return 1
+    if action == "view":
+        names = [{"name": name} for name in releases[tag]["files"]]
+        print(str(releases[tag]["draft"]).lower() if "--jq" in given else json.dumps({"assets": names}))
+        return 0
+    if action == "delete":
+        del releases[tag]
+        shutil.rmtree(folder)
+    else:
+        release = releases.setdefault(tag, {"draft": False, "pre": False, "title": "", "files": []})
+        for option, key in (("--draft", "draft"), ("--prerelease", "pre"), ("--title", "title")):
+            release[key] = given.get(option, release[key])
+        os.makedirs(folder, exist_ok=True)
+        for path in plain:
+            shutil.copy(path, folder)
+            if path.endswith(".apk") and os.environ.get("AGVN_GIA_HONG"):  # an upload that lost its end
+                os.truncate(os.path.join(folder, os.path.basename(path)), 100)
+        release["files"] = sorted(os.listdir(folder))
+        if given.get("--latest"):
+            state["latest"] = tag
+    # GitHub never calls a draft or a pre-release the latest: then the newest of the others is, whatever it holds
+    normal = [t for t in releases if not releases[t]["draft"] and not releases[t]["pre"]]
+    if state["latest"] not in normal:
+        state["latest"] = normal[-1] if normal else ""
+    save(root, state)
+
+
 def gradlew(root, args):
     target = os.path.join(root, "nguon", "app", "build", "outputs", "apk", "release")
     os.makedirs(target, exist_ok=True)

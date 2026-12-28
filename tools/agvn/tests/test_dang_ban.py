@@ -67,5 +67,36 @@ class Gates(unittest.TestCase):
         self.assertIn("+17 MB", said)
 
 
+@unittest.skipUnless(ban_gia.READY, "needs Windows PowerShell and git")
+class Publishing(unittest.TestCase):
+    """Without -DryRun, on the made-up gh: the script goes all the way, and looks at the result as a phone does."""
+
+    def setUp(self):
+        self.world = ban_gia.World()
+        self.addCleanup(self.world.folder.cleanup)
+        self.world.publish(162, "0.1.148")
+
+    def test_a_release_is_checked_as_a_phone_gets_it(self):
+        code, said = self.world.run("dang-ban-cap-nhat.ps1")
+        self.assertEqual(0, code, said)
+        self.assertEqual("v0.1.149", self.world.latest())
+        self.assertIn("ĐẠT   link tải chung cho người chơi ra đúng bản này", said)
+        self.assertNotIn("HỎNG", said)
+
+    def test_a_release_that_came_out_broken_is_named_with_the_way_back(self):
+        self.world.env["AGVN_GIA_HONG"] = "1"
+        code, said = self.world.run("dang-ban-cap-nhat.ps1")
+        self.assertEqual(1, code, said)
+        self.assertIn("HỎNG  APK tải về khác dung lượng", said)
+        self.assertIn("rut-ban.ps1 -Ban 0.1.149", said)
+
+    def test_a_test_build_leaves_the_release_for_every_phone_alone(self):
+        ban_gia.make_apk(self.world.apk, 164, "0.1.149-thu164")
+        code, said = self.world.run("dang-ban-cap-nhat.ps1", "-BanThu")
+        self.assertEqual(0, code, said)
+        self.assertEqual("v0.1.148", self.world.latest())
+        self.assertIn("điện thoại đọc được: bản 0.1.149-thu164, mã 164", said)
+
+
 if __name__ == "__main__":
     unittest.main()

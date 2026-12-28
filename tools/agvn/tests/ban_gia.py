@@ -70,6 +70,7 @@ class World:
         self.git("remote", "add", "origin", os.path.join(root, "xa.git"))
         self.git("push", "-q", "-u", "origin", "main")
         cong_cu_gia.save(root, {"latest": "", "releases": {}})
+        self.attach("thanh-phan-1", PARTS)
 
     def program(self, folder, name):
         write(os.path.join(folder, name), '@"%s" "%s" %s %%*\r\n' % (
@@ -92,6 +93,14 @@ class World:
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "x")
 
+    def attach(self, tag, files):
+        """A release that is no version of the app: the parts, the game profiles."""
+        for name in files:
+            write(os.path.join(self.root, "tep", tag, name), "x")
+        state = cong_cu_gia.load(self.root)
+        state["releases"][tag] = {"draft": False, "pre": False, "title": tag, "files": files}
+        cong_cu_gia.save(self.root, state)
+
     def publish(self, code, name, tag=None):
         """A version that is out already, as the release script leaves one."""
         tag = tag or "v" + name
@@ -107,6 +116,10 @@ class World:
         state["releases"][tag] = {"draft": False, "pre": test, "title": name, "files": os.listdir(folder)}
         state["latest"] = state["latest"] if test else tag
         cong_cu_gia.save(self.root, state)
+
+    def latest(self):
+        """The release GitHub's "latest" names now."""
+        return cong_cu_gia.load(self.root)["latest"]
 
     def run(self, script, *args):
         """Runs a release script; its exit code and what it said."""

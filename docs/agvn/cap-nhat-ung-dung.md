@@ -54,6 +54,21 @@ powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -Ban
 
 ## Quay về bản cũ khi bản mới lỗi
 
+**Việc đầu tiên: rút bản lỗi**, để không máy nào nhận thêm nó. Khoảng một phút, không phải dựng gì (thêm `-DryRun` để
+xem trước sẽ làm gì):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\agvn\rut-ban.ps1 -Ban 0.1.149          # bản cho mọi máy
+powershell -ExecutionPolicy Bypass -File .\tools\agvn\rut-ban.ps1 -Ban 0.1.149-thu163   # bản thử
+```
+
+- **Bản cho mọi máy:** bản liền trước trở lại làm "Latest". Máy chưa cập nhật thôi được mời bản lỗi, link tải chung ra
+  lại bản trước. Chấm đỏ mất ở lần kiểm tra kế tiếp của máy, trong vòng một ngày.
+- **Bản thử:** `agvn-update.txt` của nó không còn dòng `apk=`, nên máy bật "Nhận bản thử" chỉ thấy bản cho mọi máy.
+- **Không cứu được máy đã lên bản lỗi**, và máy đang tải dở nó ngay lúc đó: Android không cho lùi. Những máy này chỉ
+  hết lỗi khi có bản mới mang mã cao hơn bản bị rút. Script đăng bản tự đòi mã như vậy.
+- Không xoá APK nào: bản bị rút vẫn ở trang Releases, tên có thêm "(đã rút)".
+
 Android không cài đè bản có mã thấp hơn, nên "quay về" nghĩa là **phát hành lại mã nguồn cũ với mã phiên bản cao hơn**.
 
 - **Bản dự phòng hiện tại:** 0.1.115 (mã 117), commit `952b1794`.
@@ -114,6 +129,8 @@ Script làm những việc sau:
    SHA-256, ghi chú).
 6. Đăng release `v<phiên bản>`. Release được tạo ở dạng nháp, tải đủ hai file lên rồi mới công bố. Nhờ vậy điện
    thoại không bao giờ thấy thông tin trỏ tới một APK chưa có.
+7. Kiểm lại như một điện thoại (`kiem-ban-dang.ps1`): đọc `agvn-update.txt` ở địa chỉ công khai, tải APK nó chỉ, so
+   dung lượng, SHA-256, khoá ký, mã phiên bản, và link tải chung. Hỏng thì script nói hỏng gì và lệnh rút bản đó.
 
 Bước nào từ 1 tới 5 hỏng thì script dừng ngay, chưa có gì lên GitHub. `-DryRun` cũng qua đủ các bước đó.
 
@@ -160,7 +177,9 @@ App không gửi gì về máy điện thoại, chỉ tải hai file công khai.
   - `AgvnUpdateBadge` và `AgvnUpdateDot.kt`: chấm đỏ;
   - `AgvnUpdateJob`: kiểm tra ngầm mỗi ngày (JobScheduler) và thông báo.
 - Quyền `REQUEST_INSTALL_PACKAGES` và `cache-path` `updates/` trong `res/xml/file_paths.xml` (FileProvider có sẵn).
-- `tools/agvn/dang-ban-cap-nhat.ps1`: script đăng bản.
+- `tools/agvn/dang-ban-cap-nhat.ps1`: script đăng bản. `kiem-ban-dang.ps1` kiểm bản đang đăng (chỉ đọc, chạy lúc nào
+  cũng được), `rut-ban.ps1` rút bản lỗi, `ham-chung.ps1` là phần dùng chung. Bài thử `test_dang_ban.py` và
+  `test_rut_ban.py` chạy cả ba với một thư mục đóng vai trang Releases, không đụng tới GitHub.
 
 ## Khi có lỗi
 

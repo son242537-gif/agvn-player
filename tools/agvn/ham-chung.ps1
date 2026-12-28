@@ -20,6 +20,15 @@ function Get-Public($path, $to) {
     finally { $web.Dispose() }
 }
 
+# How large a file of the releases page is, without bringing it whole; 0 when it is not there
+function Get-PublicSize($path) {
+    $web = New-Object Net.WebClient
+    $web.Headers["User-Agent"] = "AGVN-Player"
+    try { $web.OpenRead("$Page/$path").Close(); return [long]$web.ResponseHeaders["Content-Length"] }
+    catch { return [long]0 }
+    finally { $web.Dispose() }
+}
+
 # agvn-update.txt read by the phone's rules (AgvnUpdateInfo.parse): Ok is false where a phone finds no version in it
 function ConvertTo-Version([string]$text) {
     $v = @{ Code = 0; Name = ""; Apk = ""; Size = [long]0; Sha256 = ""; Ok = $true }
