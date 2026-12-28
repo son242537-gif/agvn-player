@@ -366,7 +366,7 @@
     <string name="agvn_logs_share">แชร์</string>
     <string name="agvn_logs_to_agvn">ส่งให้ AGVN</string>
     <string name="agvn_logs_to_agvn_title">ส่งล็อกให้ AGVN</string>
-    <string name="agvn_logs_to_agvn_message">ไฟล์ล็อก %1$s จะถูกส่งไปที่ AGVN ผ่าน agvn.io\n\nในนั้นมีแต่ไฟล์ล็อก: รุ่นเครื่อง เวอร์ชัน Android GPU และ RAM; ชื่อและโฟลเดอร์ของเกม; ล็อกของแอปและของเกม ไม่มีรูปภาพ รายชื่อติดต่อ ข้อความ หรือไฟล์ส่วนตัวของคุณ\n\nไฟล์ที่จะส่ง:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_message">ไฟล์ล็อก %1$s จะถูกส่งไปที่ AGVN ผ่าน agvn.io\n\nในนั้นมีแต่ไฟล์ล็อก: รุ่นเครื่อง เวอร์ชัน Android GPU และ RAM; ชื่อและโฟลเดอร์ของเกม; ล็อกของแอปและของเกม ไม่มีรูปภาพ รายชื่อติดต่อ ข้อความ หรือไฟล์ส่วนตัวของคุณ\n\nไฟล์นี้ สรุปสั้น ๆ จากในไฟล์ และหมายเหตุของคุณจะเข้าไปอยู่ในช่อง Discord ที่ทีมช่วยเหลือของ AGVN ใช้รับและอ่านล็อกเพื่อหาปัญหา หากต้องการให้ลบไฟล์ที่ส่งแล้ว ให้แจ้งรหัสล็อกที่แอปแสดงหลังส่งให้ AGVN ทราบ\n\nไฟล์ที่จะส่ง:\n%2$s</string>
     <string name="agvn_logs_to_agvn_more">… และอีก %1$d ไฟล์</string>
     <string name="agvn_logs_to_agvn_note">หมายเหตุ (ไม่บังคับ): เกิดปัญหาอะไร ติดต่อคุณได้ทางไหน</string>
     <string name="agvn_logs_to_agvn_sending">กำลังส่งล็อก…</string>

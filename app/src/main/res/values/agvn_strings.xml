@@ -366,7 +366,7 @@
     <string name="agvn_logs_share">Chia sẻ</string>
     <string name="agvn_logs_to_agvn">Gửi cho AGVN</string>
     <string name="agvn_logs_to_agvn_title">Gửi nhật ký cho AGVN</string>
-    <string name="agvn_logs_to_agvn_message">Gói nhật ký %1$s sẽ được gửi tới AGVN qua agvn.io.\n\nTrong gói chỉ có tệp nhật ký: tên máy, bản Android, GPU, RAM; tên và thư mục game; nhật ký của app và của game. Không có ảnh, danh bạ, tin nhắn hay tệp riêng nào của bạn.\n\nCác tệp trong gói:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_message">Gói nhật ký %1$s sẽ được gửi tới AGVN qua agvn.io.\n\nTrong gói chỉ có tệp nhật ký: tên máy, bản Android, GPU, RAM; tên và thư mục game; nhật ký của app và của game. Không có ảnh, danh bạ, tin nhắn hay tệp riêng nào của bạn.\n\nGói này, vài dòng tóm tắt lấy từ gói và ghi chú của bạn vào kênh nhận nhật ký của nhóm hỗ trợ AGVN trên Discord, nhóm đọc ở đó để tìm lỗi. Muốn xóa gói đã gửi, bạn nhắn cho AGVN mã nhật ký mà app hiện sau khi gửi.\n\nCác tệp trong gói:\n%2$s</string>
     <string name="agvn_logs_to_agvn_more">… và %1$d tệp khác</string>
     <string name="agvn_logs_to_agvn_note">Ghi chú (không bắt buộc): game lỗi gì, liên lạc với bạn qua đâu</string>
     <string name="agvn_logs_to_agvn_sending">Đang gửi nhật ký…</string>

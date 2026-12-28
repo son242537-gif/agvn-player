@@ -366,7 +366,7 @@
     <string name="agvn_logs_share">分享</string>
     <string name="agvn_logs_to_agvn">发送给 AGVN</string>
     <string name="agvn_logs_to_agvn_title">把日志发送给 AGVN</string>
-    <string name="agvn_logs_to_agvn_message">日志包 %1$s 将通过 agvn.io 发送给 AGVN。\n\n其中只有日志文件：手机型号、Android 版本、GPU 和内存；游戏的名称和文件夹；应用和游戏的日志。不包含你的照片、联系人、短信或个人文件。\n\n包内文件：\n%2$s</string>
+    <string name="agvn_logs_to_agvn_message">日志包 %1$s 将通过 agvn.io 发送给 AGVN。\n\n其中只有日志文件：手机型号、Android 版本、GPU 和内存；游戏的名称和文件夹；应用和游戏的日志。不包含你的照片、联系人、短信或个人文件。\n\n日志包、从中提取的几行摘要和你的备注会进入 AGVN 支持团队在 Discord 上接收日志的频道，由他们阅读以查找问题。如果想删除已发送的日志包，请把发送后应用显示的日志编号告诉 AGVN。\n\n包内文件：\n%2$s</string>
     <string name="agvn_logs_to_agvn_more">… 以及另外 %1$d 个文件</string>
     <string name="agvn_logs_to_agvn_note">备注（可选）：出了什么问题，如何联系你</string>
     <string name="agvn_logs_to_agvn_sending">正在发送日志…</string>

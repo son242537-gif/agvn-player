@@ -14,8 +14,9 @@ anh Sơn. Quyết định ngày 01/12/2026.
 
 Tên các mục trong trang Cloudflare và Discord có thể hơi khác theo thời gian.
 
-1. **Discord:** tạo một kênh riêng cho nhật ký. Vào Cài đặt kênh → Tích hợp (Integrations) → Webhook → Tạo webhook →
-   "Sao chép URL webhook". Giữ kín URL này.
+1. **Discord:** tạo một kênh riêng cho nhật ký, chỉ người hỗ trợ xem được (trong tin có tên máy, tên game và cách liên lạc
+   khách tự ghi). Vào Cài đặt kênh → Tích hợp (Integrations) → Webhook → Tạo webhook → "Sao chép URL webhook". Giữ kín
+   URL này.
 2. **Cloudflare:** Workers & Pages → Create → Worker. Đặt tên `agvn-nhat-ky`, bấm Deploy.
 3. Bấm "Edit code", xoá hết mã mẫu, dán toàn bộ nội dung tệp `worker.mjs` cạnh tệp này, bấm Deploy.
 4. Trong Worker đó: Settings → Variables and Secrets → Add. Chọn kiểu **Secret**, tên `DISCORD_WEBHOOK`, giá trị là URL
@@ -43,6 +44,8 @@ curl.exe -X POST --data-binary "@C:\Users\<tên>\Downloads\AGVN-nhat-ky-thu.zip"
 
 - **Đổi kênh nhận, hoặc webhook bị lộ:** tạo webhook mới trong Discord, xoá webhook cũ, rồi sửa giá trị
   `DISCORD_WEBHOOK` ở bước 4. Không phải ra bản app mới.
+- **Khách xin xóa nhật ký đã gửi** (hộp gửi của app chỉ khách nhắn mã nhật ký cho AGVN): tìm mã đó trong kênh rồi xóa tin.
+  Tệp và bản tóm tắt nằm trong tin; trạm không giữ bản nào. Người hỗ trợ đã tải tệp về máy thì xóa cả bản đó.
 - **Tạm ngừng nhận:** xoá tên miền ở bước 5. App báo "chưa gửi được" và người chơi vẫn còn tệp để bấm "Chia sẻ".
 - **Sửa mã trạm:** sửa `worker.mjs` trong repo, chạy `node tools/agvn/tests/nhat_ky_worker_sim.mjs`, rồi dán lại như
   bước 3.

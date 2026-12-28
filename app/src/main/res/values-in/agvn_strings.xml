@@ -366,7 +366,7 @@
     <string name="agvn_logs_share">Bagikan</string>
     <string name="agvn_logs_to_agvn">Kirim ke AGVN</string>
     <string name="agvn_logs_to_agvn_title">Kirim log ke AGVN</string>
-    <string name="agvn_logs_to_agvn_message">Paket log %1$s akan dikirim ke AGVN melalui agvn.io.\n\nIsinya hanya file log: model ponsel, versi Android, GPU dan RAM; nama dan folder game; log aplikasi dan log game. Tidak ada foto, kontak, pesan, atau file pribadi Anda.\n\nFile dalam paket:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_message">Paket log %1$s akan dikirim ke AGVN melalui agvn.io.\n\nIsinya hanya file log: model ponsel, versi Android, GPU dan RAM; nama dan folder game; log aplikasi dan log game. Tidak ada foto, kontak, pesan, atau file pribadi Anda.\n\nPaket ini, beberapa baris ringkasan dari isinya, dan catatan Anda masuk ke saluran Discord tempat tim dukungan AGVN menerima dan membaca log untuk mencari masalahnya. Jika ingin paket yang sudah dikirim dihapus, berikan kepada AGVN kode log yang ditampilkan aplikasi setelah terkirim.\n\nFile dalam paket:\n%2$s</string>
     <string name="agvn_logs_to_agvn_more">… dan %1$d file lainnya</string>
     <string name="agvn_logs_to_agvn_note">Catatan (opsional): apa masalahnya, cara menghubungi Anda</string>
     <string name="agvn_logs_to_agvn_sending">Mengirim log…</string>

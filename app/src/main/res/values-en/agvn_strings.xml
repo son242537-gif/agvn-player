@@ -366,7 +366,7 @@
     <string name="agvn_logs_share">Share</string>
     <string name="agvn_logs_to_agvn">Send to AGVN</string>
     <string name="agvn_logs_to_agvn_title">Send the logs to AGVN</string>
-    <string name="agvn_logs_to_agvn_message">The log package %1$s will be sent to AGVN through agvn.io.\n\nIt holds log files only: the phone\'s model, Android version, GPU and RAM; the game\'s name and folder; the app\'s and the game\'s logs. No photos, contacts, messages or personal files of yours.\n\nFiles in the package:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_message">The log package %1$s will be sent to AGVN through agvn.io.\n\nIt holds log files only: the phone\'s model, Android version, GPU and RAM; the game\'s name and folder; the app\'s and the game\'s logs. No photos, contacts, messages or personal files of yours.\n\nThe package, a few lines of summary taken from it and your note go to the Discord channel where AGVN\'s support team receives logs and reads them to find the problem. To have a sent package deleted, give AGVN the log code the app shows after sending.\n\nFiles in the package:\n%2$s</string>
     <string name="agvn_logs_to_agvn_more">… and %1$d more files</string>
     <string name="agvn_logs_to_agvn_note">Note (optional): what went wrong, how to reach you</string>
     <string name="agvn_logs_to_agvn_sending">Sending the logs…</string>

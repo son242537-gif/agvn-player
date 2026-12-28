@@ -42,6 +42,11 @@ app quyền đọc tệp, gói nằm trong `Android/data/com.agvn.player/files` 
 - **Nơi nhận:** `https://nhat-ky.agvn.io/`, một trạm trung chuyển trên Cloudflare của anh Sơn. Trạm chuyển gói vào một
   kênh Discord. Trạm không lưu gì. Cách dựng trạm:
   [`tools/agvn/nhat-ky-worker/README.md`](../../tools/agvn/nhat-ky-worker/README.md).
+- **Hộp gửi nói rõ điều đó** (từ 29/12/2026, `agvn_logs_to_agvn_message`, sáu thứ tiếng): gói, bản tóm tắt và ghi chú vào
+  kênh nhận nhật ký của nhóm hỗ trợ AGVN trên Discord, nhóm đọc ở đó để tìm lỗi; muốn xóa gói đã gửi thì nhắn cho AGVN mã
+  nhật ký.
+- **Giữ bao lâu: anh Sơn chưa chốt.** Discord không tự xóa tin cũ, nên hộp gửi không hứa số ngày nào. Chốt được hạn và có
+  cách xóa đúng hạn thì thêm một câu vào chuỗi trên, ở cả sáu thứ tiếng.
 - **Không có khoá hay token nào trong APK.** Địa chỉ webhook của Discord là bí mật của trạm. Ai mở APK ra cũng chỉ thấy
   địa chỉ trạm, mà trạm chỉ nhận tệp .zip tối đa 9 MB, mỗi giờ 30 lần từ một địa chỉ mạng và 200 lần từ mọi nơi.
 
@@ -74,8 +79,8 @@ trạm mới vẫn chạy như trước (không hiện mã). App mới gửi t�
 
 1. Dựng trạm theo README. Mở `https://nhat-ky.agvn.io/` bằng trình duyệt: hiện dòng "AGVN Player: trạm nhận nhật ký".
 2. Menu ⋮ của một game đã chơi → "Gửi nhật ký": hộp có ba nút OK, "Gửi cho AGVN", "Chia sẻ".
-3. "Gửi cho AGVN": app hỏi "Game đang bị gì?". Chọn một dòng: hộp ghi tên gói, danh sách tệp, ô ghi chú. Bấm huỷ ở
-   một trong hai hộp: kênh Discord không có tin mới.
+3. "Gửi cho AGVN": app hỏi "Game đang bị gì?". Chọn một dòng: hộp ghi tên gói, gói đi đâu, xin xóa thế nào, danh sách
+   tệp, ô ghi chú. Bấm huỷ ở một trong hai hộp: kênh Discord không có tin mới.
 4. Gõ ghi chú tiếng Việt có dấu kèm `@everyone`, bấm gửi: app báo đã gửi và hiện mã 6 chữ. "Chép mã" rồi dán vào ô tìm
    kiếm của kênh Discord: ra đúng một tin gồm tên game, mã, bản app, tên máy, ghi chú (mở đầu bằng dòng vừa chọn), bản
    tóm tắt trong khung chữ, không nhắc tên ai, kèm tệp .zip mở ra được. Đổi app sang tiếng Anh, gửi lại: dòng vừa chọn
