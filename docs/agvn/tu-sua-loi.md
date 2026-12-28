@@ -1245,6 +1245,11 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
       AGVN: ở dòng `cau chuot cham N: …` của nhật ký cheat, `sua nut` còn 0–2 (trước đây gần bằng số sự kiện). `sua vi tri`
       ở phần lớn sự kiện với `lech max` lớn là vị trí sai: gửi nhật ký. Đối chứng: đặt cho game `AGVN_WINE_POINTER=0` và
       `AGVN_TAT_SUA_VI_TRI=1` (cheat thôi tự sửa) rồi mở lại: `su-kien.txt` có `trả chỗ báo nút chuột…`, kéo lại bị rơi.
+- [ ] Sau bản 0.1.148, một game 3D giữ chuột (Unity góc nhìn thứ nhất hoặc thứ ba) chạy Proton 9, rồi một game như vậy
+      chạy Proton 10: lần mở đầu tiên `su-kien.txt` có `Wine Proton …: game giữ chuột ở một điểm thì Wine giữ thật
+      (winex11.so)…`. Kéo ngón: camera quay theo quãng ngón đi, không giật về một phía, và `su-kien.txt` có "Game giữ
+      chuột (camera xoay theo chuột)…". Chạm một cái: game nhận một cú bấm, camera không nhảy. Mở menu của game: chạm bấm
+      đúng chỗ ngón. Một game 2D: chạm, kéo thả như trước. Đối chứng: `AGVN_WINE_CLIP=0` cho game đó rồi mở lại.
 - [ ] Bản 0.1.31, game RPG Maker, Ren'Py (qua Windows), KiriKiri và Unity kiểu cũ: `su-kien.txt` không có dòng "Chạm
       gửi như chuột thật"; bấm, kéo thả, giữ chuột như trước, không bị bấm đôi.
 - [ ] Bản 0.1.31, "Tự sửa lỗi" → "Chạm, bấm không ăn" ở một game Windows bất kỳ: có "Gửi cú chạm như chuột thật";
@@ -2588,7 +2593,7 @@ Input System nên cú chạm đã đi qua `agvn-winhandler.exe`, Adreno 830). S�
   quãng chuột đi được (raw input), không đọc chỗ con trỏ đứng.
 - **Vì sao camera không xoay:**
   - Cú chạm gửi chỗ ngón tay đứng: chuột được dời tới đúng điểm ảnh đó. X11 của Wine từ chối kẹp con trỏ (không có
-    XInput2), nhưng wineserver vẫn giữ vùng kẹp, nên sau mỗi lần dời con trỏ lại về (640,360).
+    XInput2) và bỏ luôn vùng kẹp của game; mỗi lần game đặt lại vùng kẹp thì con trỏ lại về (640,360).
   - Mỗi lần dời, game nhận quãng đi bằng chỗ ngón tay trừ điểm giữa màn hình, không phải quãng ngón vừa kéo. Camera
     quay mãi về một phía hoặc không theo ngón.
   - Game nhận chuột qua X server thì bị y như vậy: game liên tục đưa con trỏ X về một điểm (warp).
@@ -2601,6 +2606,19 @@ Input System nên cú chạm đã đi qua `agvn-winhandler.exe`, Adreno 830). S�
       Unity). Cú chạm ở game đó vẫn bấm đúng chỗ ngón.
     - Bit 1: có con trỏ nhập chữ (caret) của Windows trong cửa sổ đang ở trước (`GetGUIThreadInfo`), tức đang ở trong
       một ô chữ.
+  - **Vùng kẹp mất ngay sau khi game đặt (sửa sau bản 0.1.148, chưa thử máy; `AgvnWineClip`):** game chỉ kẹp con trỏ vào
+    một điểm rồi ẩn nó thì bit 0 không lên. Không có XInput2 thì `X11DRV_ClipCursor` của Wine gọi
+    `NtUserClipCursor(NULL)`: vùng kẹp mất sau vài phần nghìn giây, còn exe đọc 50 ms một lần. Cú chạm vẫn đi như chuột
+    thường, camera không theo ngón.
+    - Lúc mở game, app thay 13 lệnh trong `winex11.so` của Proton 9 và Proton 10, chỉ khi đúng là tệp app mang theo (so
+      SHA-256). Vùng kẹp nhỏ hơn 16 điểm ảnh mỗi chiều thì wineserver giữ thật, và Wine dời cửa sổ kẹp của nó tới đó:
+      X server của app nhận được yêu cầu này thì biết ngay game giữ chuột ở đâu (`AgvnMouseLook.clipped`). Game thả ra
+      thì Wine gỡ cửa sổ đó (`unclipped`). Vùng lớn hơn (cửa sổ, cả màn hình) vẫn bị bỏ như trước.
+    - Proton 11 và Wine khác vẫn như trước.
+    - `su-kien.txt` ghi một lần `Wine Proton 9: game giữ chuột ở một điểm thì Wine giữ thật (winex11.so)…`. Muốn một game
+      chạy như cũ thì đặt biến môi trường `AGVN_WINE_CLIP=0` cho game.
+    - Test: `AgvnWineClipTest`, `AgvnMouseLookTest`. Trên PC, cả hàm `X11DRV_ClipCursor` lấy từ hai tệp thật đã chạy
+      bằng trình giả lập ARM64: vùng kẹp nhỏ thì cửa sổ kẹp được dời, mọi trường hợp khác giống hệt trước khi sửa.
   - **Dời tương đối:** `RC_AGVN_POINTER` có cờ `0x40000000` thì (x, y) là quãng dời, gửi bằng một `SendInput` tương
     đối. Game nhận raw input, DirectInput và `WM_MOUSEMOVE`, còn con trỏ vẫn ở chỗ game giữ.
   - **Tắt gia tốc chuột** (`SPI_SETMOUSE {0, 0, 0}`): Wine cũng như Windows nhân đôi một bước dời lớn hơn 6.
@@ -2620,8 +2638,9 @@ Input System nên cú chạm đã đi qua `agvn-winhandler.exe`, Adreno 830). S�
       `e9cd0888d8bbbb0e49bf7e64daf920e7cfd64921239ab31066f4c906d8000860`.
     - Test: `AgvnHelperKeyTest`; `scripts/agvn/winhandler/test/app-key-test.c` và `key-test.py` (chạy exe thật).
 - **Sửa: app (`AgvnMouseLook`):**
-  - App coi là game giữ chuột khi `agvn-winhandler.exe` báo bit 0. App cũng coi vậy khi game đưa con trỏ X về cùng một
-    điểm từ 3 lần trở lên, mỗi lần cách lần trước không quá 0,5 giây; trạng thái này còn 1 giây sau lần cuối.
+  - App coi là game giữ chuột khi `agvn-winhandler.exe` báo bit 0, hoặc khi Wine dời cửa sổ kẹp tới một điểm (sau bản
+    0.1.148, `AgvnWineClip`). App cũng coi vậy khi game đưa con trỏ X về cùng một điểm từ 3 lần trở lên, mỗi lần cách
+    lần trước không quá 0,5 giây; trạng thái này còn 1 giây sau lần cuối.
   - Khi game giữ chuột, cú kéo ngón gửi quãng ngón vừa đi, ở cả chế độ màn hình cảm ứng lẫn touchpad (cần analog đặt
     làm chuột cũng vậy).
     - Game mở bằng `agvn-winhandler.exe` 2: gửi bằng `SendInput` tương đối.
@@ -4036,7 +4055,8 @@ Anh Sơn báo ngày 08/11/2026: ở game 3D, lần bấm đầu app tính là m�
 tay. Anh cần nhấn và kéo để đổi hướng.
 
 - **Vì sao quay ngoắt:**
-  - App biết game giữ chuột (camera xoay theo chuột) theo một trong hai cách:
+  - App biết game giữ chuột (camera xoay theo chuột) theo một trong hai cách (sau bản 0.1.148 có thêm cách thứ ba: Wine
+    dời cửa sổ kẹp của nó tới điểm giữ chuột, `AgvnWineClip`):
     - `agvn-winhandler.exe` báo con trỏ bị ẩn và bị kẹp lại (Unity `CursorLockMode.Locked`).
     - Game đặt con trỏ về một điểm nhiều lần liền (`AgvnMouseLook.warped`).
   - Với cách thứ hai, game chỉ đặt lại con trỏ sau một lần chuột di chuyển. Ngón tay dừng quá 1 giây là app thôi coi

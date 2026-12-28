@@ -87,29 +87,36 @@ public final class AgvnWinePointer {
         }
     }
 
-    /**
-     * Pure: gives {@code lib} the new instructions, or Proton 9's own back, when it is the file with {@code sha256}
-     * but for them; says what was done, null when nothing was to do (already so, or another Wine's library).
-     */
+    /** Pure: {@link #patch} with {@link #WORDS}; says what was done, null when nothing was to do. */
     static String set(File lib, boolean on, String sha256) throws IOException {
-        if (lib.length() != SIZE || has(lib, on ? 2 : 1)) return null; // the common start
+        Boolean done = patch(lib, on, SIZE, sha256, WORDS);
+        return done == null ? null : !done ? OTHER : on ? ON : OFF;
+    }
+
+    /**
+     * Pure: gives {@code lib} the new instructions of {@code words}, or Proton's own back, when it is the file of
+     * {@code size} bytes with {@code sha256} but for them. True when it was changed, false when it is another file of
+     * that size, null when nothing was to do (already so, or another Wine's library). Also {@link AgvnWineClip}'s.
+     */
+    static Boolean patch(File lib, boolean on, int size, String sha256, int[][] words) throws IOException {
+        if (lib.length() != size || has(lib, on ? 2 : 1, words)) return null; // the common start
         File made = new File(lib.getPath() + ".agvn");
         try {
             Files.copy(lib.toPath(), made.toPath(), StandardCopyOption.REPLACE_EXISTING);
-            put(made, 1);
-            if (!sha256.equals(AgvnUpdater.sha256(made))) return OTHER;
-            if (on) put(made, 2);
+            put(made, 1, words);
+            if (!sha256.equals(AgvnUpdater.sha256(made))) return false;
+            if (on) put(made, 2, words);
             // in one step, so that every game's Wine is whole at any time; one still running keeps the file it has open
             Files.move(made.toPath(), lib.toPath(), StandardCopyOption.ATOMIC_MOVE);
         } finally {
             made.delete();
         }
-        return on ? ON : OFF;
+        return true;
     }
 
-    private static boolean has(File file, int column) throws IOException {
+    private static boolean has(File file, int column, int[][] words) throws IOException {
         try (RandomAccessFile in = new RandomAccessFile(file, "r")) {
-            for (int[] word : WORDS) {
+            for (int[] word : words) {
                 in.seek(word[0]);
                 if (Integer.reverseBytes(in.readInt()) != word[column]) return false;
             }
@@ -117,9 +124,9 @@ public final class AgvnWinePointer {
         return true;
     }
 
-    private static void put(File file, int column) throws IOException {
+    private static void put(File file, int column, int[][] words) throws IOException {
         try (RandomAccessFile out = new RandomAccessFile(file, "rw")) {
-            for (int[] word : WORDS) {
+            for (int[] word : words) {
                 out.seek(word[0]);
                 out.writeInt(Integer.reverseBytes(word[column])); // instructions are little-endian
             }
