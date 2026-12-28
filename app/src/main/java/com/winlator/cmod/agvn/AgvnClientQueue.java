@@ -54,6 +54,7 @@ public final class AgvnClientQueue {
             if (taken < 0 || taken == message.remaining()) return; // gone: its connection is closed when it is read
             message.position(message.position() + taken);
             waiting = room(message.remaining(), message);
+            lastMove = -1; // it was a place in the buffer before this one
             socket.watch(true);
         }
         boolean move = taken == 0 && message.remaining() == EVENT && message.get(message.position()) == MOVE;

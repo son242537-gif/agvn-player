@@ -126,6 +126,10 @@ public class AgvnClientQueueTest {
         assertFalse("all of it is sent", socket.watched);
         move(game, 501, 0);
         assertTrue("at once again", got().endsWith("M500 M501"));
+        socket.room = 0;
+        for (int x = 502; x <= 509; x++) move(game, x, 0);
+        read(100000);
+        assertTrue("it stopped reading again", got().endsWith("M500 M501 M509"));
     }
 
     @Test

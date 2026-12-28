@@ -19,7 +19,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
-/** {@link AgvnClientQueue} with any mix of events and replies, read in pieces of any size. */
+/** {@link AgvnClientQueue} with any mix of events and replies, read in pieces of any size, by a client that stops often. */
 public class AgvnClientQueueMixTest {
     private final FakeSocket socket = new FakeSocket(), all = new FakeSocket();
     private final XOutputStream stream = stream(socket), whole = stream(all);
@@ -59,6 +59,10 @@ public class AgvnClientQueueMixTest {
                 }
             }
             if (random.nextInt(4) == 0) read(random.nextInt(2000));
+            if (random.nextInt(50) == 0) {
+                read(Integer.MAX_VALUE); // it catches up, then stops again: the next message is refused whole
+                socket.room = 0;
+            }
         }
         read(Integer.MAX_VALUE);
         assertTrue(replies > 1000);

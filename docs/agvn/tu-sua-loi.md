@@ -474,7 +474,8 @@ app đứng theo.
   chuột bị thay, và chỉ khi sự kiện ngay sau nó là một lần dời mới hơn trong cùng cửa sổ, cùng nút đang giữ: game mất
   đoạn đường ở giữa, không mất vị trí con trỏ hay vị trí lúc bấm.
 - **Quay lại cách cũ:** đặt `AGVN_XQUEUE=0` trong biến môi trường của game.
-- **Thử:** `scripts/agvn/winhandler/test/sleeper.c`, một game cố tình đứng 20 giây sau cú chạm đầu.
+- **Thử:** `scripts/agvn/winhandler/test/sleeper.c`, một game cố tình đứng 20 giây sau mỗi cú chạm. Cho nó đứng ba lần:
+  lúc nó đứng thì vừa kéo vừa chạm, và vẫn đang kéo khi nó chạy lại. App không được đứng theo, cũng không được văng.
 
 ## Bàn phím, chuột ngoài (game Windows)
 
