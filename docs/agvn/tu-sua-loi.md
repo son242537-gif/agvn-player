@@ -238,7 +238,7 @@ Lần mở sau, `tom-tat.txt` ghi "Người chơi vuốt tắt AGVN khỏi danh 
 nói lên một lỗi (hộp "Assertion failed!" của driver Vulkan, hộp DirectX 11 của game Unreal). Ngày 09/10/2026, Support
 Pregnancy School (Unreal, Mali-G615, Proton 10) hiện hộp `vkCreateShaderModule`, người chơi vuốt tắt AGVN, và trước
 bản sửa không có cách sửa nào được đưa ra (`AgvnDoctor.afterKill`). Muốn thoát game thì bấm "✕ Thoát" trên
-thanh ⌨ ✎ 👁 ⛶ của game PC (app hỏi lại "Thoát game?"), hoặc "Thoát" trong menu bên trái của game "Chạy nhẹ".
+thanh ⌨ ✎ 👁 ⛶ của game PC, hoặc "Thoát" trong menu bên trái (game PC và "Chạy nhẹ"); app hỏi lại "Thoát game?".
 
 "Game chậm" là game chạy đều dưới mức của nó suốt 1 phút. Màn hình đứng yên (visual novel chờ bấm) và mức "Giới hạn
 FPS" người chơi tự đặt không tính.
@@ -451,10 +451,16 @@ Từ bản 0.1.39 (`AgvnGracefulExit`). Phiếu ngày 08/10/2026: khách cập n
   `WM_CLOSE`). App chờ tối đa 5 giây, rồi tắt Wine như trước. Hết chờ sớm khi cửa sổ và tiến trình của game đều không còn,
   hoặc khi game mở thêm một cửa sổ (hộp "thoát không?" của KiriKiri...): khi đó app tắt game ngay như trước. Game đang
   tạm dừng (⏸) được chạy lại để trả lời.
-- **Cái giá:** game hỏi xác nhận ngay trong màn chơi (Ren'Py chạy bằng Windows) phải chờ đủ 5 giây mới tắt. Các cách
-  tắt khác (hết RAM, game treo, chuyển sang Proton 10) vẫn tắt ngay.
-- **Nhật ký:** `su-kien.txt` có `Thoát: game tự đóng sau … ms`, `Thoát: game mở hộp hỏi khi đóng, app tắt game` hoặc
-  `Thoát: game không tự đóng sau 5 giây, app tắt game`.
+- **Mọi nút đều đi đường này** (trước đó chỉ có nút trong menu bên trái): "✕ Thoát" trên thanh, "Thoát game an toàn" khi
+  sắp hết RAM, và mọi "Mở lại game ngay" (màn hình đen, phim, khung hình, chuyển Wine, "Tự sửa lỗi"). Chỉ game mà Unity
+  báo đã crash là tắt ngay (`agvnExitNow`).
+- **Hỏi trước khi thoát:** menu bên trái và menu "Chạy nhẹ" cũng hỏi "Thoát game?" như thanh trên game. Game Ren'Py
+  "Chạy nhẹ" tự hỏi, nên app không hỏi thêm; KiriKiri "Chạy nhẹ" dùng menu của engine.
+- **Game đứng hình:** quá 1,5 giây game chưa đóng thì app bỏ lớp che, hiện "Game chưa tự đóng" với nút "Tắt ngay". Game
+  hỏi xác nhận ngay trong màn chơi (Ren'Py chạy bằng Windows) cũng trả lời được lúc đó; không trả lời thì hết 5 giây app
+  tắt.
+- **Nhật ký:** `su-kien.txt` có `Thoát: game tự đóng sau … ms`, `Thoát: game mở hộp hỏi khi đóng, app tắt game`,
+  `Thoát: người chơi bấm "Tắt ngay" sau … ms` hoặc `Thoát: game không tự đóng sau 5 giây, app tắt game`.
 
 ## Bàn phím, chuột ngoài (game Windows)
 

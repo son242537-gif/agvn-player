@@ -124,6 +124,6 @@ public final class AgvnUnityCrashWatch {
         leftMs = -1;
         handler.removeCallbacksAndMessages(null);
         AgvnSessionLog.event("App đóng game đã crash");
-        activity.agvnExit();
+        activity.agvnExitNow();
     }
 }

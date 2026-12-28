@@ -75,7 +75,8 @@ final class AgvnLightMenu {
         row("📋", R.string.agvn_logs_send, TEXT, () -> after(tools::sendLogs));
         Runnable windows = tools.host.windows();
         if (windows != null) row("🖥", R.string.agvn_html_use_windows, TEXT, () -> after(() -> AgvnRunModeDialog.confirmWindows(a, windows)));
-        row("✕", R.string.agvn_html_exit, DANGER, () -> after(tools.host::quit));
+        row("✕", R.string.agvn_html_exit, DANGER, () -> after(tools.host.asksToQuit() ? tools.host::quit
+                : () -> AgvnGracefulExit.ask(a, tools.host::quit)));
         scroll = new ScrollView(a);
         scroll.addView(panel);
         width = Math.min(px(330), (int) (a.getResources().getDisplayMetrics().widthPixels * 0.48f));

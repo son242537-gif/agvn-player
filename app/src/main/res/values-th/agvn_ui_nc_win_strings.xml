@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of a Windows game's start, run and close. -->
+<resources>
+    <string name="agvn_nc_exit_slow_title">เกมยังไม่ปิด</string>
+    <string name="agvn_nc_exit_slow_detail">แอปจะรออีกไม่กี่วินาทีเพื่อให้เกมเซฟทัน ถ้าเกมค้าง ให้แตะ \"ปิดเลย\"</string>
+    <string name="agvn_nc_exit_now">ปิดเลย</string>
+</resources>

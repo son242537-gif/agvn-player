@@ -905,11 +905,11 @@ public class XServerDisplayActivity extends AppCompatActivity {
         handler.postDelayed(savePlaytimeRunnable, SAVE_INTERVAL_MS);
         if (agvnSessionGuard == null) agvnSessionGuard = new com.winlator.cmod.agvn.GameSessionGuard(this);
         agvnSessionGuard.start();
-        if (agvnMemoryWatch == null) agvnMemoryWatch = new com.winlator.cmod.agvn.AgvnMemoryWatch(this, this::exit);
+        if (agvnMemoryWatch == null) agvnMemoryWatch = new com.winlator.cmod.agvn.AgvnMemoryWatch(this, this::agvnExit);
         agvnMemoryWatch.start();
         if (agvnHeatWatch == null) agvnHeatWatch = new com.winlator.cmod.agvn.AgvnHeatWatch(this);
         agvnHeatWatch.start();
-        if (agvnSlowWatch == null) agvnSlowWatch = new com.winlator.cmod.agvn.AgvnSlowWatch(this, shortcut, this::exit); // AGVN
+        if (agvnSlowWatch == null) agvnSlowWatch = new com.winlator.cmod.agvn.AgvnSlowWatch(this, shortcut, this::agvnExit); // AGVN
         agvnSlowWatch.start();
         if (agvnLoadingHint == null) agvnLoadingHint = new com.winlator.cmod.agvn.AgvnLoadingHint(this, agvnStatus,
                 () -> agvnStartup != null && agvnStartup.starting()); // AGVN
@@ -1766,7 +1766,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (btItemExit != null) {
             btItemExit.setOnClickListener(v -> {
                 drawerLayout.closeDrawers();
-                agvnCloseGame(); // AGVN: the game closes as on a PC first, so it saves (AgvnGracefulExit)
+                com.winlator.cmod.agvn.AgvnGracefulExit.ask(this, this::agvnExit); // AGVN: asked first, then as on a PC
             });
         }
     }
@@ -2910,12 +2910,16 @@ public class XServerDisplayActivity extends AppCompatActivity {
         return touchpadView;
     }
 
-    public void agvnExit() {
+    /** AGVN: a game that crashed has nothing left to save: ended at once. Every other way out is {@link #agvnExit}. */
+    public void agvnExitNow() {
         exit();
     }
 
-    /** AGVN: "Thoát": the game is asked to close and may save (a paused one is resumed to answer), then {@link #exit}. */
-    private void agvnCloseGame() {
+    /**
+     * AGVN: "Thoát", "Mở lại game ngay": the game is asked to close and may save (a paused one is resumed to answer),
+     * then {@link #exit}.
+     */
+    public void agvnExit() {
         if (agvnClosing || exiting.get()) return;
         agvnClosing = true;
         if (isPaused) {
@@ -2924,8 +2928,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             isPaused = false;
         }
         preloaderDialog.showOnUiThread(R.string.shutdown);
-        com.winlator.cmod.agvn.AgvnGracefulExit.close(xServer, handler, shortcut != null ? agvnExePath() : null,
-                this::exit);
+        com.winlator.cmod.agvn.AgvnGracefulExit.close(this, preloaderDialog::close, exiting::get, xServer, handler,
+                shortcut != null ? agvnExePath() : null, this::exit);
     }
 
     // AGVN: rebuilds the sidebar profile list around the shown profile (its listener then re-applies that same profile)
