@@ -4,15 +4,14 @@ package com.winlator.cmod.agvn;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.os.SystemClock;
 import android.util.SparseArray;
 import android.view.MotionEvent;
 import android.view.View;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * The on-screen keys of a "Chạy nhẹ" game ({@link AgvnLightLayout}), placed and sized as the Windows controls of the
@@ -29,11 +28,10 @@ final class AgvnLightKeys extends View {
     private static final String[] NOTHING = new String[0];
 
     private final AgvnLightLayout layout;
-    private final Sink sink;
+    private final AgvnLightHold presses;
     private final AgvnLightPainter painter = new AgvnLightPainter();
     /** Pointer id -> {element index, bindings it presses}. */
     private final SparseArray<Object[]> held = new SparseArray<>();
-    private final Map<String, Integer> count = new HashMap<>();
     /** A binding whose key looks held with no finger on it: a locked "Tua nhanh" ({@link AgvnFastKey}); null: none. */
     String lit;
     private boolean editing, changed;
@@ -43,7 +41,7 @@ final class AgvnLightKeys extends View {
     AgvnLightKeys(Context context, AgvnLightLayout layout, Sink sink) {
         super(context);
         this.layout = layout;
-        this.sink = sink;
+        presses = new AgvnLightHold(sink, this::postDelayed, SystemClock::uptimeMillis);
     }
 
     /**
@@ -110,18 +108,8 @@ final class AgvnLightKeys extends View {
     /** Pointer {@code id} now holds {@code bindings} of key {@code element} (-1: nothing): releases the old, presses the new. */
     private void hold(int id, int element, String[] bindings) {
         Object[] old = held.get(id);
-        String[] before = old != null ? (String[]) old[1] : NOTHING;
-        for (String b : before) {
-            int n = count.getOrDefault(b, 0) - 1;
-            count.put(b, Math.max(0, n));
-            if (n == 0) sink.press(b, false);
-        }
         if (element >= 0) held.put(id, new Object[]{element, bindings});
-        for (String b : bindings) {
-            int n = count.getOrDefault(b, 0) + 1;
-            count.put(b, n);
-            if (n == 1) sink.press(b, true);
-        }
+        presses.change(old != null ? (String[]) old[1] : NOTHING, bindings, element < 0);
         invalidate();
     }
 
@@ -129,6 +117,7 @@ final class AgvnLightKeys extends View {
     void releaseAll() {
         for (int i = held.size() - 1; i >= 0; i--) hold(held.keyAt(i), -1, NOTHING);
         held.clear();
+        presses.flush();
     }
 
     private String[] pressedBy(int element) {

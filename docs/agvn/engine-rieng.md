@@ -60,11 +60,14 @@ Anh Sơn quyết định ngày 02/10/2026:
     - kéo phím để dời; chạm một phím để chọn;
     - "+ Nút": chọn phím trên bàn phím vẽ sẵn, nút mới hiện giữa màn hình; "+ Mũi tên": thêm cụm mũi tên;
     - "Phím…": đổi phím đang chọn sang phím khác, hoặc "Đổi tên" chữ trên phím. Cụm mũi tên đổi được sang W A S D;
-    - － ＋ đổi cỡ, "Xóa" xoá phím đang chọn, "Mặc định" (hỏi trước) trả về bộ phím của AGVN, ⇅ dời thanh xuống dưới;
+    - － ＋ đổi cỡ, "Xóa" xoá phím đang chọn, "Mặc định" (hỏi trước) trả về bộ phím của AGVN, kể cả phím app thêm cho
+      game đó ("Tua nhanh", "Chuột phải"), ⇅ dời thanh xuống dưới;
     - "Xong" hoặc nút Quay lại: lưu thành bộ phím riêng của game này, như game Windows có bộ phím riêng.
   - Bàn phím vẽ sẵn chỉ hiện phím game nhận được: RPG Maker XP/VX/VX Ace (mkxp-z) không có cột chuột, vì chuột của
     game là ngón tay chạm vào hình (đợt 3); game HTML chưa nhận các phím dấu câu và bàn phím số. Phím OK của AGVN là
     Enter ở RPG Maker XP/VX/VX Ace; phím Z người chơi tự chọn vẫn là Z.
+  - Phím bấm nhanh tới mấy cũng được giữ 0,1 giây (`AgvnLightHold`, 29/12/2026): EasyRPG và mkxp-z đọc phím mỗi khung
+    hình một lần, nên cú bấm lọt giữa hai lần đọc trước đó không tới game. Trượt ngón trên cụm mũi tên thì đổi hướng ngay.
   - Bộ phím riêng nằm trong `files/agvn-light.properties` (`layout.<thư mục game>`, dạng `.icp`), vì Ren'Py và RPG
     Maker chạy ở tiến trình riêng. Game chưa có bộ phím riêng dùng bộ phím của loại game, với vị trí phím bản 0.1.6–0.1.8
     đã lưu cho cả loại game (`keys.<loại>`).
