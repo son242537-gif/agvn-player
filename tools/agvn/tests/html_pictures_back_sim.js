@@ -7,7 +7,8 @@ const assert = require('assert'), { game, OWN, EMPTY, POSE, HAS } = require('./h
 const strict = (n, text) => `var pictures = ['tư-thế', 'gone-b', 'gone-c'].slice(0, ${n});
   function pump() { pictures.forEach(function (name) {
     if (ImageManager.loadPicture('UI/' + name).isError()) throw new Error(${text}); }); }`;
-const NAMES_IT = "'cannot load UI/' + name", NAMES_NONE = "'preload failed'";
+const NAMES_IT = "'cannot load UI/' + name", ITS_ADDRESS = "'Failed to load: ' + ImageManager._cache['UI/' + name]._url";
+const NAMES_NONE = "'preload failed'";
 const OTHER = "SceneManager.onError(new TypeError('x is undefined'))"; // another plugin's timer
 
 (async () => {
@@ -20,12 +21,14 @@ const OTHER = "SceneManager.onError(new TypeError('x is undefined'))"; // anothe
     };
 
     // ---- the starts that fail before a copy that lacks one, two or three of them runs as it did
-    for (const [text, most] of [[NAMES_IT, [1, 2, 2]], [NAMES_NONE, [2, 4, 4]]]) {
-      const failed = [0, 0, 0];
-      for (const n of [1, 2, 3])
-        for (const store = {}; failed[n - 1] < 9 && (await start(store, n, text))[0] === 'stopped';) failed[n - 1]++;
+    for (const [text, most] of [[NAMES_IT, [1, 2, 2]], [ITS_ADDRESS, [1]], [NAMES_NONE, [2, 4, 4]]]) {
+      const failed = most.map(() => 0);
+      for (let i = 0; i < most.length; i++)
+        for (const store = {}; failed[i] < 9 && (await start(store, i + 1, text))[0] === 'stopped';) failed[i]++;
       assert.deepStrictEqual(failed, most, what + ': ' + text);
     }
+
+    if (!encrypted) continue; // below only the file's ending differs
 
     // ---- once it runs it keeps running, whatever else stops the game later
     const store = {};
@@ -39,12 +42,16 @@ const OTHER = "SceneManager.onError(new TypeError('x is undefined'))"; // anothe
     }
 
     // ---- a plugin that shows "pose" when its first name is not there, and the starts in which something else fails
-    const shown = async (first, errors) => {
-      const kept = {}, out = [];
+    const shown = async (first, errors, minutes = 0) => {
+      const kept = {}, out = [], message = `find(['${first}', 'pose'], function (p) { shown = p; });`;
       for (const error of errors) {
         const g = game(engine, HAS, { encrypted, store: kept });
-        g.run(OWN + `find(['${first}', 'pose'], function (p) { shown = p; });`);
+        g.run(OWN + message);
         await g.frames();
+        if (minutes) { // of play, and the figure comes again
+          g.run(`Date.now = (was => () => was() + ${minutes} * 60000)(Date.now); ${message}`);
+          await g.frames();
+        }
         out.push(g.ctx.shown === POSE ? 'pose' : g.ctx.shown === EMPTY ? 'empty' : 'none');
         if (error) g.run(OTHER);
       }
@@ -52,6 +59,7 @@ const OTHER = "SceneManager.onError(new TypeError('x is undefined'))"; // anothe
     };
     assert.strictEqual(await shown('pose-1', [1, 0, 1, 0]), 'pose pose pose pose', what);
     assert.strictEqual(await shown('is', [1, 0]), 'pose pose', 'a short name is in many a text: ' + what);
+    assert.strictEqual(await shown('pose-1', [1, 1, 0], 5), 'pose pose pose', 'the game had gone on without it: ' + what);
     assert.strictEqual(await shown('pose-1', [1, 1, 1, 0]), 'pose pose empty pose', 'no help, so out again: ' + what);
   }
 
@@ -66,6 +74,9 @@ const OTHER = "SceneManager.onError(new TypeError('x is undefined'))"; // anothe
   const g = await play();
   assert.strictEqual(g.fatal(), '', 'the next start gives the empty picture as before');
   assert.strictEqual(g.ctx.shown, EMPTY);
+  const other = game('MZ', HAS);
+  other.run(OTHER);
+  assert.deepStrictEqual(other.store, {}, 'nothing is kept where no picture was missed');
   console.log('way back simulation OK');
   process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -9,17 +9,17 @@
  *  - bitmap.isError() is true for the empty picture when a plugin asks, not when the engine does, which would stop.
  *  - A picture the game lacks that still fails in the engine (a plugin loads it in the engine's place) is asked for
  *    once more, and is then the empty one.
- * The way back: when an error stops the game just after a plugin was told that a picture is not there, that picture is
- * given as before from the next start on (localStorage), and with a second one every picture is, however many the copy
- * lacks. One error may have another cause: it counts when it names the picture, or when the start before stopped after
- * the same one. A picture kept for the second reason is taken out again if the next start stops there all the same. */
+ * The way back: when an error that stops the game names a picture a plugin was told is not there, that picture is given
+ * as before from the next start on (localStorage), and with a second one every picture is, however many the copy lacks.
+ * An error that names none may have another cause: it counts when two starts in a row stop just after a plugin first
+ * heard of the same picture. Such a picture is taken out again if the next start stops there all the same. */
 (function () {
     'use strict';
     var HEADER = 'X-Agvn-Tried', KEPT = '__agvnPictures', SOON = 1000, WAITING = 1e15;
     var started = false, engine = 0; // engine > 0: inside the engine's own loaders, or its check of them
     var lacking = {}, again = {}, asBefore = {}; // asBefore['*']: every picture
-    var told = {}; // when a plugin was last told that a picture is not there; WAITING while its answer is on the way
-    var suspects = []; // the pictures the start before stopped after, with an error that named none of them
+    var told = {}; // when a plugin was first told that a picture is not there; WAITING while that answer is on the way
+    var suspects = []; // the pictures the start before stopped just after, with an error that named none
 
     // the picture of the game an address names, without its ending: X.png is also X.png_ (MZ) and X.rpgmvp (MV)
     function named(url) {
@@ -35,7 +35,9 @@
 
     function marked(name) { return !again[name] && !given(name); }
 
-    function answered(name, status) { told[name] = status === 404 || given(name) ? Date.now() : 0; }
+    function answered(name, status) {
+        if (told[name] === WAITING) told[name] = status === 404 || given(name) ? Date.now() : 0;
+    }
 
     function ofEngine(holder, name) {
         var run = holder && holder[name];
@@ -72,7 +74,7 @@
         X.send = function () {
             var xhr = this, name = xhr.__agvnTried;
             if (name) {
-                told[name] = WAITING;
+                told[name] = told[name] || WAITING;
                 xhr.addEventListener('loadend', function () { answered(name, xhr.status); }, { once: true });
                 if (marked(name)) xhr.setRequestHeader(HEADER, '1');
             }
@@ -86,7 +88,7 @@
             var how = Object.assign({}, init);
             how.headers = new Headers(how.headers || input.headers);
             if (marked(name)) how.headers.set(HEADER, '1');
-            told[name] = WAITING;
+            told[name] = told[name] || WAITING;
             var answer = fetch.call(this, input, how);
             answer.then(function (r) { answered(name, r.status); }, function () { answered(name, 0); });
             return answer;
@@ -109,7 +111,7 @@
             var pic = !engine && this._image; // not its width: that asks isReady, where a plugin may ask isError
             var name = pic && pic.naturalWidth === 1 && pic.naturalHeight === 1 ? named(this._url) : '';
             if (!name || !lacks(name, this._url)) return false;
-            told[name] = Date.now();
+            told[name] = told[name] || Date.now();
             return !given(name);
         };
 
@@ -129,24 +131,23 @@
         try { localStorage.setItem(KEPT, all); } catch (e) { /* no storage */ }
     }
 
-    function says(text, name) { // in any folder; a name of one to three letters is in many a text
-        try { name = decodeURIComponent(name); } catch (e) { /* as it is */ }
-        name = name.split('/').pop();
-        return name.length > 3 && text.indexOf(name) >= 0;
+    function says(text, name) { // the last part of its name, as the address has it or plain; a short one is in any text
+        var last = name.replace(/^.*(\/|%2f)/i, ''), plain = last;
+        try { plain = decodeURIComponent(last); } catch (e) { /* as it is */ }
+        return last.length > 3 && (text.indexOf(last) >= 0 || text.indexOf(plain) >= 0);
     }
 
     // html-compat.js, as an error stops the game
     function stopped(text) {
-        var now = Date.now(), recent = Object.keys(told).filter(function (name) { return now - told[name] < SOON; });
-        if (!recent.length) return;
-        var fresh = recent.filter(function (name) { return !given(name); });
-        var twice = recent.filter(function (name) { return suspects.indexOf(name) >= 0; });
-        var sure = fresh.filter(function (name) { return says(text, name); }), next = sure.length ? [] : fresh;
-        if (!fresh.length) twice.forEach(function (name) { delete asBefore[name]; }); // it was no help
-        else if (!sure.length) sure = twice.filter(function (name) { return !given(name); });
+        var now = Date.now(), just = function (name) { return now - told[name] < SOON; };
+        var fresh = Object.keys(told).filter(function (name) { return told[name] && !given(name); });
+        var sure = fresh.filter(function (name) { return says(text, name); });
+        var next = sure.length ? [] : fresh.filter(just), twice = suspects.filter(just);
+        if (!sure.length) sure = next.filter(function (name) { return twice.indexOf(name) >= 0; });
+        if (!sure.length && !next.length) twice.forEach(function (name) { delete asBefore[name]; }); // it was no help
         if (sure.length && Object.keys(asBefore).length) sure = ['*'];
         sure.forEach(function (name) { asBefore[name] = true; });
-        keep(next);
+        if (sure.length || next.length || twice.length) keep(next);
     }
 
     window.__agvnPictures = { start: start, stopped: stopped };
