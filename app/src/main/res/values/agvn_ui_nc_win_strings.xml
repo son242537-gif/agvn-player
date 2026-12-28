@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of a Windows game's start, run and close. -->
+<resources>
+    <string name="agvn_nc_exit_slow_title">Game chưa tự đóng</string>
+    <string name="agvn_nc_exit_slow_detail">App đợi thêm vài giây để game kịp lưu. Nếu game đang đứng hình, bấm \"Tắt ngay\".</string>
+    <string name="agvn_nc_exit_now">Tắt ngay</string>
+</resources>

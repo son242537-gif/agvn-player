@@ -513,7 +513,9 @@ public class AgvnDoctorTest {
         ev.frozenCpu = 0.01;
         ev.lines.addAll(AgvnSwapchainStuckTest.FUCK_EVERYTHING);
         assertEquals("froze-waiting", found(ev));
-        assertEquals(Arrays.asList("emulator-order", "esync-off"), catalog.byId("froze-waiting").fixes.subList(0, 2));
+        // "Chạy nhẹ" before them, for the games that have one: it has neither the CPU emulator nor Wine
+        assertEquals(Arrays.asList("rgss-light", "easyrpg-light", "renpy-light", "page-light", "emulator-order",
+                "esync-off"), catalog.byId("froze-waiting").fixes.subList(0, 6));
         ev.frozenCpu = 0.67;
         assertNull("frozen while a thread works: loading or a loop, not threads waiting", found(ev));
         ev.frozenCpu = -1;
@@ -617,7 +619,9 @@ public class AgvnDoctorTest {
         AgvnEvidence drew = new AgvnEvidence();
         drew.lines.add(box);
         assertEquals("dll-no-access", found(drew));
-        assertEquals(Arrays.asList("rgss-light", "wine-old", "send-logs"), catalog.byId("dll-no-access").fixes);
+        // Proton 9 failed the same way, inside FEX (21/10/2026): the other 32-bit emulator before it
+        assertEquals(Arrays.asList("rgss-light", AgvnEmulatorNoExec.FIX, "wine-old", "send-logs"),
+                catalog.byId("dll-no-access").fixes);
         assertEquals("no box, no finding", "no-start", found(noStart("0124:warn:module:process_attach Initialization of "
                 + "L\"RGSS301.dll\" failed")));
     }

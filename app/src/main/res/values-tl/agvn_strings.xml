@@ -87,11 +87,7 @@
     <string name="agvn_renpy_unpack_failed">Hindi maihanda ang Ren\'Py. Maaaring puno na ang storage: magbakante ng hindi bababa sa 100 MB at buksan ulit.</string>
     <string name="agvn_renpy_no_web">Hindi nagbubukas ang AGVN Player ng website mula sa loob ng game.</string>
     <string name="agvn_renpy_failed_title">Hindi pa mabuksan ang game</string>
-    <string name="agvn_renpy_failed_message">Hindi pa tumatakbo ang game na ito sa Magaang Takbo. Puwede mo itong patakbuhin sa Windows.\n\nError logs (ipadala sa AGVN kung kailangan): %1$s</string>
     <string name="agvn_rgss_show_keys">Ipakita ang on-screen keys</string>
-    <string name="agvn_godot_failed_title">Hindi pa mabuksan ang game</string>
-    <string name="agvn_godot_failed_message">Huminto ang Godot bago lumabas ang larawan ng game: %1$s\n\nKadalasang gumagana pa rin ang Windows na bersyon ng game: pindutin ang \"Patakbuhin sa Windows\". Nasa AGVN-Player/godot ang logs.</string>
-    <string name="agvn_godot_failed_unknown">hindi alam ang dahilan</string>
     <string name="agvn_rgss_failed_title">Huminto ang game dahil sa error</string>
     <string name="agvn_rgss_failed_message">Nagka-error ang game na ito sa Magaang Takbo. Puwede mo itong patakbuhin sa Windows. Orihinal na error ng game:</string>
     <string name="agvn_rgss_script_failed">Huminto ang script ng game dahil sa error sa ibaba. Kadalasang humihinto rin ito sa parehong lugar kapag pinatakbo sa Windows, kaya ipadala ang logs sa AGVN. Orihinal na error ng game:</string>
@@ -518,7 +514,7 @@
     <string name="agvn_unpack_start">I-extract</string>
     <string name="agvn_unpack_password_title">Password ng %1$s</string>
     <string name="agvn_unpack_password_message">May password ang archive na ito. Ilagay ang password na nakasulat sa download page ng game.</string>
-    <string name="agvn_unpack_password_wrong">Mali ang password. Tingnan ang malalaki at maliliit na titik at mga numero, saka ilagay ulit. Hindi sira ang archive.</string>
+    <string name="agvn_unpack_password_wrong">Mali ang password. Tingnan ang malalaki at maliliit na titik at mga numero, saka ilagay ulit.</string>
     <string name="agvn_unpack_password_hint">Password</string>
     <string name="agvn_unpack_password_show">Ipakita ang password</string>
     <string name="agvn_unpack_password_paste">I-paste</string>
@@ -558,7 +554,7 @@
     <string name="agvn_unpacked_apk">Ang archive na ito ay may bersyong Android ng laro (APK file), hindi ang bersyong Windows. I-install ito nang direkta gaya ng karaniwang app; hindi ito idinadagdag sa AGVN Player.\n\nNasa %1$s ang mga na-unpack na file.</string>
     <string name="agvn_unpacked_apk_install">I-install ang APK</string>
     <string name="agvn_unpacked_inner_title">May isa pang archive sa loob ng archive</string>
-    <string name="agvn_unpacked_inner">Isa pang archive lang ang laman ng na-unpack: \"%1$s\". Nasa loob nito ang laro.\n\nI-unpack din iyon?</string>
+    <string name="agvn_unpacked_inner">Wala pang nakitang game ang app, pero may isa pang archive sa loob: \"%1$s\". Kadalasan ay nandoon ang game.\n\nI-unpack din iyon?</string>
     <string name="agvn_unpacked_other_os_title">Hindi ito ang bersyong Windows</string>
     <string name="agvn_unpacked_other_os">Ang archive na ito ay ang bersyong %1$s ng laro at walang .exe file. Bersyong Windows (PC) ang pinapatakbo ng AGVN Player. I-download ang bersyong Windows at idagdag ulit.\n\nNasa %2$s ang mga na-unpack na file; puwede mong burahin ang folder na iyon.</string>
     <string name="agvn_dup_title">Mukhang nasa library na ang larong ito</string>

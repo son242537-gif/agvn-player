@@ -82,6 +82,7 @@ public class AgvnGodotActivity extends GodotActivity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        if (tools != null) tools.pad.on(event, this); // a gamepad's first button takes the on-screen keys away
         boolean mouse = (event.getSource() & InputDevice.SOURCE_MOUSE) == InputDevice.SOURCE_MOUSE;
         if (event.getKeyCode() != KeyEvent.KEYCODE_BACK || mouse) return super.dispatchKeyEvent(event);
         if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled() && tools != null) tools.onBack();
@@ -116,7 +117,7 @@ public class AgvnGodotActivity extends GodotActivity {
                 return;
             }
             ending = true;
-            AgvnGodotFailure.ask(this, getIntent().getStringExtra(EXTRA_LOG),
+            AgvnGodotFailure.ask(this, gameDir, getIntent().getStringExtra(EXTRA_LOG),
                     AgvnHtmlGame.hasWindowsExe(this) ? this::switchToWindows : null, this::end);
         });
     }

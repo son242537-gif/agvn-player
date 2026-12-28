@@ -52,6 +52,8 @@ public final class AgvnEasyRpgGame {
         args.add(gameDir.getAbsolutePath());
         args.add("--config-path");
         args.add(configDir.getAbsolutePath());
+        args.add("--font-path"); // what its settings screen (AgvnEasyRpgHost) offers: Android's fonts, the app has none
+        args.add("/system/fonts");
         if (log != null) {
             args.add("--log-file");
             args.add(log.getAbsolutePath());

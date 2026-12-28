@@ -5,6 +5,8 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 
+import com.winlator.cmod.R;
+
 import org.libsdl.app.SDLActivity;
 
 /**
@@ -50,6 +52,16 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
     }
 
     @Override
+    public int settingsLabel() {
+        return R.string.agvn_nc_reading_title;
+    }
+
+    @Override
+    public void openSettings() {
+        activity.openReading();
+    }
+
+    @Override
     public void showKeyboard() {
         SDLActivity.showTextInput(0, 0, 1, 1);
     }
@@ -57,6 +69,11 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
     @Override
     public void quit() {
         activity.askRenpyToQuit();
+    }
+
+    @Override
+    public boolean asksToQuit() {
+        return true;
     }
 
     @Override

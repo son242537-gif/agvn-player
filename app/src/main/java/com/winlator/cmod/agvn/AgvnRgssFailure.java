@@ -17,8 +17,13 @@ import java.util.regex.Pattern;
 
 /** What an RPG Maker game on "Chạy nhẹ" that stopped on an error says (AgvnRgssActivity), and where the error stays. */
 final class AgvnRgssFailure {
-    /** mkxp-z names the script's line ("Script 'Scene_Map' line 27: …"), Ruby's backtrace its frames (":27:in `…'"). */
-    private static final Pattern SCRIPT = Pattern.compile("Script '[^']*' line \\d+|:\\d+:in [`']");
+    /**
+     * mkxp-z names the script's line ("Script 'Scene_Map' line 27: …"), Ruby's backtrace its frames (":27:in `…'"). A
+     * script Ruby 3.1 cannot read at all, as one with Ruby 1.8's "when 1: …", has neither: "Script '' line e:
+     * SyntaxError occurred."
+     */
+    private static final Pattern SCRIPT =
+            Pattern.compile("Script '[^']*' line (\\d+|\\w: SyntaxError)|:\\d+:in [`']");
     /** What only Windows has: a DLL of the game called through Win32API, which Wine runs and mkxp-z cannot. */
     private static final Pattern WINDOWS_ONLY = Pattern.compile("(?i)win32api|\\.dll\\b|miniffi|dlopen|loadlibrary");
     /** The frames of a backtrace shown at each end. */
@@ -134,7 +139,7 @@ final class AgvnRgssFailure {
             File root = new File(SettingsFragment.DEFAULT_WINLATOR_PATH, AgvnRgssConfig.RTP_FOLDER);
             b.setPositiveButton(AgvnRtpDialog.button(a, rtp), (d, w) -> AgvnRtpDialog.offer(a, rtp,
                     new File(root, rtp.name), close, again));
-            if (windows) b.setNeutralButton(R.string.agvn_html_use_windows, (d, w) -> toWindows.run());
+            if (windows) b.setNeutralButton(R.string.agvn_runner_confirm_yes, (d, w) -> toWindows.run());
             else b.setNeutralButton(R.string.agvn_fix_send_logs, (d, w) -> logs.run());
         } else if (script && tryOldRuby != null) {
             b.setPositiveButton(R.string.agvn_rgss_try_old_ruby, (d, w) -> tryOldRuby.run());
@@ -143,7 +148,7 @@ final class AgvnRgssFailure {
             b.setPositiveButton(R.string.agvn_fix_send_logs, (d, w) -> logs.run());
             if (windows) b.setNeutralButton(R.string.agvn_rgss_try_windows, (d, w) -> toWindows.run());
         } else {
-            if (windows) b.setPositiveButton(R.string.agvn_html_use_windows, (d, w) -> toWindows.run());
+            if (windows) b.setPositiveButton(R.string.agvn_runner_confirm_yes, (d, w) -> toWindows.run());
             b.setNeutralButton(R.string.agvn_fix_send_logs, (d, w) -> logs.run());
         }
         b.show();

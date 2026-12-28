@@ -1,6 +1,8 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.content.Context;
+
 import com.winlator.cmod.container.Shortcut;
 
 import java.io.File;
@@ -11,6 +13,13 @@ import java.io.File;
  * Windows fails). This finds the "Chạy nhẹ" a game has, as the importer does, for the library's "Cách chạy".
  */
 public final class AgvnRunMode {
+    /**
+     * Shortcut extra: the app version on which the game left "Chạy nhẹ" over an error there. The slow bar and "Tự sửa
+     * lỗi" have "Chạy nhẹ" first, and the fixes tried are forgotten after each session that went well: they sent such
+     * a game back to the same error time and again. A later version may run it and offers it once more.
+     */
+    static final String EXTRA_LIGHT_FAILED = "agvnLightFailed";
+
     /** A game's "Chạy nhẹ": its runner and, for a page game, the page it opens. */
     public static final class Light {
         public final String runner;
@@ -32,12 +41,8 @@ public final class AgvnRunMode {
     static Light lightFor(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe) {
         if (gameDir == null || !gameDir.isDirectory()) return null;
         if (saysWindows(profile)) return null;
-        File index = AgvnHtmlGame.indexFor(gameDir, engine);
-        if (AgvnHtmlGame.useHtml(profile, index)) return new Light(AgvnHtmlGame.RUNNER_HTML, index.getAbsolutePath());
-        if (AgvnRenpyGame.useRenpy(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_RENPY, null);
-        if (AgvnRgssGame.useRgss(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_RGSS, null);
-        if (AgvnEasyRpgGame.useEasyRpg(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_EASYRPG, null);
-        if (exe != null && AgvnGodotLight.useGodot(profile, engine, exe)) return new Light(AgvnHtmlGame.RUNNER_GODOT, null);
+        Light own = own(profile, engine, gameDir, exe);
+        if (own != null) return own;
         if (engine == GameExeResolver.Engine.RENPY && AgvnRenpyPy2.canTry(gameDir))
             return new Light(AgvnHtmlGame.RUNNER_RENPY, null);
         File page = AgvnElectronGame.pageOf(gameDir);
@@ -45,6 +50,37 @@ public final class AgvnRunMode {
         // a KiriKiri game none of whose archives is locked: the player's choice in "Cách chạy", never the importer's
         boolean krkr2 = engine == GameExeResolver.Engine.KIRIKIRI && AgvnKrkr2Game.canRun(gameDir);
         return krkr2 ? new Light(AgvnHtmlGame.RUNNER_KRKR2, null) : null;
+    }
+
+    /** The "Chạy nhẹ" a game of its kind gets by itself, whichever kind it is; null when it runs on Windows. */
+    private static Light own(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe) {
+        File index = AgvnHtmlGame.indexFor(gameDir, engine);
+        if (AgvnHtmlGame.useHtml(profile, index)) return new Light(AgvnHtmlGame.RUNNER_HTML, index.getAbsolutePath());
+        if (AgvnRenpyGame.useRenpy(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_RENPY, null);
+        if (AgvnRgssGame.useRgss(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_RGSS, null);
+        // RPG Maker 2000/2003 on EasyRPG Player; a game added before it had "Chạy nhẹ" stays on Wine (AgvnLightRecheck)
+        if (AgvnEasyRpgGame.useEasyRpg(profile, engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_EASYRPG, null);
+        boolean godot = exe != null && AgvnGodotLight.useGodot(profile, engine, exe);
+        return godot ? new Light(AgvnHtmlGame.RUNNER_GODOT, null) : null;
+    }
+
+    /**
+     * How a game runs once it is added, null for Windows: what "Thêm game" writes and what its preview says, asked here
+     * by both (the preview had a list of its own, without RPG Maker 2000/2003). {@code now}: the runner the game's entry
+     * has already, null or "" for a new game.
+     */
+    static Light atImport(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe, String now) {
+        return keepsWindows(profile, exe, now) ? null : own(profile, engine, gameDir, exe);
+    }
+
+    /**
+     * True for a game the player set to "Chạy bằng Windows": added again it stays so, unless the profile decides (a
+     * game without an .exe cannot have picked Windows). Also for a .bat or .msi the player picked: only Windows runs it,
+     * "Chạy nhẹ" would run the folder's game in its place.
+     */
+    static boolean keepsWindows(AgvnProfile profile, File exe, String now) {
+        if (!GameExeResolver.isExe(exe.getName())) return true;
+        return profile.runner == null && AgvnHtmlGame.RUNNER_WINE.equals(now) && exe.isFile();
     }
 
     /** True when the game's profile says "runner": "wine": no "Chạy nhẹ" is offered, in "Cách chạy" or "Tự sửa lỗi". */
@@ -100,5 +136,21 @@ public final class AgvnRunMode {
     public static void toWindows(Shortcut s) {
         s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_WINE);
         s.saveData();
+    }
+
+    /** {@code s} leaves "Chạy nhẹ" over an error there ({@link #EXTRA_LIGHT_FAILED}). The caller saves. */
+    static void markLightFailed(Context ctx, Shortcut s) {
+        s.putExtra(EXTRA_LIGHT_FAILED, String.valueOf(AgvnUpdater.installedCode(ctx)));
+    }
+
+    /** True when it did so on the app version that runs now: no fix offers "Chạy nhẹ"; "Cách chạy" still does. */
+    static boolean lightFailed(Context ctx, Shortcut s) {
+        String mark = s.getExtra(EXTRA_LIGHT_FAILED);
+        return !mark.isEmpty() && failedOn(mark, AgvnUpdater.installedCode(ctx));
+    }
+
+    /** Pure: {@code mark} ({@link #EXTRA_LIGHT_FAILED}) was left by the app version {@code installed}. */
+    static boolean failedOn(String mark, long installed) {
+        return mark.equals(String.valueOf(installed));
     }
 }

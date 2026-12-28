@@ -40,16 +40,21 @@ Anh Sơn quyết định ngày 02/10/2026:
   XP/VX/VX Ace và game HTML (MV/MZ, Tyrano):
   - **Phím ảo:** đúng bộ phím game Windows cùng loại (`controls-*.icp`), cùng chỗ, cùng cỡ.
     - Ren'Py, Tyrano: Tiếp, Tua, Lịch sử, Menu, Esc, Space.
-    - RPG Maker và MV/MZ: D-pad, OK, Hủy, Chạy, Menu, Enter, Space.
+    - RPG Maker và MV/MZ: D-pad, OK, Hủy, Chạy, Menu (Esc), Enter, Space.
     - Ren'Py nhận "Menu" là chuột phải và "Lịch sử" là lăn chuột lên, như trên PC. RPG Maker XP/VX/VX Ace nhận OK là
       Enter.
   - **Thanh trên cùng:** ⌨ bàn phím Android, ✎ sửa phím, 👁 ẩn/hiện phím (nhớ theo từng game), ☰ menu. Thanh tự ẩn
     sau 3 giây như ở game Windows.
+  - **Chơi bằng tay cầm** (sau bản 0.1.148, cả game Windows; `AgvnPadPlay`): bấm nút đầu tiên trên tay cầm thật thì
+    phím ảo tạm ẩn và app báo một dòng, rút tay cầm thì phím hiện lại. Phím đã ẩn bằng 👁 thì vẫn ẩn. Bấm 👁 Hiện
+    lúc tay cầm đang nối thì từ đó phím ở lại trên màn hình trong game này, tới khi bấm 👁 Ẩn.
   - **Không còn cây viết ✎ ở góc trên bên trái** (có từ 03/10/2026; anh Sơn bỏ ngày 31/10/2026 vì khi chơi game hành
     động, ngón cái hay chạm nhầm vào nó). Sửa phím ngay trên game bằng nút ✎ của thanh trên cùng, hoặc trong menu bên
     trái. HUD về lại góc trên bên trái.
-  - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, hiện phím ảo, độ mờ phím, sửa phím,
-    HUD, "Gửi nhật ký", "Chạy bằng Windows" (nếu có `.exe`), thoát game. Game vẫn chạy phía sau.
+  - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, "Bấm gì ở game này", "Mở cheat" (game
+    có cheat của nhóm), hiện phím ảo, độ mờ phím, sửa phím, tốc độ tua (game RPG Maker), HUD, "Gửi nhật ký", "Chạy bằng
+    Windows" (nếu có `.exe`), thoát game. Game vẫn chạy phía sau. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có
+    của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Cài đặt của game (tiếng Anh)" (RPG Maker 2000/2003, đợt 5).
   - **Sửa phím** (anh Sơn yêu cầu 03/10/2026: đổi, thêm, xoá phím như JoiPlay; `AgvnLightEditor`). Thanh công cụ giống
     hệt khi sửa phím game Windows:
     - kéo phím để dời; chạm một phím để chọn;
@@ -57,9 +62,9 @@ Anh Sơn quyết định ngày 02/10/2026:
     - "Phím…": đổi phím đang chọn sang phím khác, hoặc "Đổi tên" chữ trên phím. Cụm mũi tên đổi được sang W A S D;
     - － ＋ đổi cỡ, "Xóa" xoá phím đang chọn, "Mặc định" (hỏi trước) trả về bộ phím của AGVN, ⇅ dời thanh xuống dưới;
     - "Xong" hoặc nút Quay lại: lưu thành bộ phím riêng của game này, như game Windows có bộ phím riêng.
-  - Bàn phím vẽ sẵn chỉ hiện phím game nhận được: RPG Maker XP/VX/VX Ace (mkxp-z) không nhận chuột; game HTML chưa
-    nhận các phím dấu câu và bàn phím số. Phím OK của AGVN là Enter ở RPG Maker XP/VX/VX Ace; phím Z người chơi tự chọn
-    vẫn là Z.
+  - Bàn phím vẽ sẵn chỉ hiện phím game nhận được: RPG Maker XP/VX/VX Ace (mkxp-z) không có cột chuột, vì chuột của
+    game là ngón tay chạm vào hình (đợt 3); game HTML chưa nhận các phím dấu câu và bàn phím số. Phím OK của AGVN là
+    Enter ở RPG Maker XP/VX/VX Ace; phím Z người chơi tự chọn vẫn là Z.
   - Bộ phím riêng nằm trong `files/agvn-light.properties` (`layout.<thư mục game>`, dạng `.icp`), vì Ren'Py và RPG
     Maker chạy ở tiến trình riêng. Game chưa có bộ phím riêng dùng bộ phím của loại game, với vị trí phím bản 0.1.6–0.1.8
     đã lưu cho cả loại game (`keys.<loại>`).
@@ -70,8 +75,14 @@ Anh Sơn quyết định ngày 02/10/2026:
   game HTML) và log của Ren'Py Chạy nhẹ. Không cần thoát game trước.
 - **Save, "Nhập save" và "Xuất save"** (menu ⋮ của game; anh Sơn yêu cầu 06/10/2026, bản 0.1.24): save của game
   Chạy nhẹ nằm đúng chỗ bản PC để, nên hai nút này dùng được như ở game Windows (`AgvnSaveLocations`), và đổi qua lại
-  "Chạy bằng Windows" vẫn còn save.
-  - Ren'Py: `game/saves`. RPG Maker XP/VX/VX Ace: file `Save*.rxdata/.rvdata/.rvdata2` trong thư mục game.
+  "Chạy bằng Windows" vẫn còn save. Riêng Ren'Py 6/7 thì save Chạy nhẹ nằm ở thư mục của app, xem bên dưới.
+  - Ren'Py: `game/saves`. RPG Maker XP/VX/VX Ace: file `Save*.rxdata/.rvdata/.rvdata2` trong thư mục game. RPG Maker
+    2000/2003: `Save*.lsd` trong thư mục game, kèm `Save*.dyn` và `Save.lgs` nếu bản vá của game có ghi.
+  - Ren'Py 6/7 Chạy nhẹ (`AgvnRenpySaves`): `AGVN-Player/renpy/<thư mục game>/renpy7/game/saves`, hoặc `.../game/saves`
+    khi game còn chạy thử trên Ren'Py 8. Bản Windows không đọc được các save này, nên trong file .zip chúng nằm riêng
+    (`renpy7/`, `renpy8/`). "Nhập save" chép vào chỗ game đang đọc; file .zip xuất từ bản Windows được chép thêm vào đó.
+    Nhập save Chạy nhẹ cho game đang chạy bằng Windows thì app nhắc chọn lại Chạy nhẹ. Thêm bản mới của game cũng mang
+    save này theo; bản mới làm bằng Ren'Py 8 nhận nó vào `game/saves`.
   - Godot: `AppData/Roaming/Godot/app_userdata/<tên dự án>` (hoặc thư mục riêng dự án chọn) trong container Wine. Tên dự
     án đọc trong `project.binary` của gói game (`AgvnGodotUserDir`), như Godot cho Windows tự đặt.
   - RPG Maker MV/MZ: thư mục `save` cạnh `index.html` (MV bản PC: `www/save`), file `file1.rpgsave`, `global.rpgsave`
@@ -83,6 +94,24 @@ Anh Sơn quyết định ngày 02/10/2026:
   - RPG Maker MV/MZ, dữ liệu riêng của plugin (thành tựu, thư viện CG, mở khoá chung mọi ván): nằm ở file bản PC ghi,
     cạnh save, như `mydata.rpgsave` hay `fileMy Plugin Data.rpgsave`. Xem "Dữ liệu riêng của plugin MV/MZ" bên dưới.
   - Game HTML khác (Tyrano) vẫn để save trong trình duyệt: hai nút báo chưa làm được.
+  - "Khôi phục" (Bản lưu game, và thẻ "Lưu game" trong "Cấu hình") lấy bản mới nhất của "Sao lưu ngay" hay "Xuất save", bỏ qua
+    file .zip khác trong thư mục. Nút hỏi lại kèm ngày giờ hai bản, giữ save đang có trước khi thay
+    (`<game>_truoc-khi-khoi-phuc_<giờ>.zip`), và "Lấy lại save đã thay" trả nó về (`AgvnSaveRestore`). Save trong file giống
+    hệt save đang có thì app không thay và không giữ thêm bản nào, để nút đó vẫn đưa đúng save đã thay. "Sao lưu ngay" chưa
+    lấy save nằm trong thư mục game (RPG Maker, Wolf, KiriKiri, Ren'Py...): bản sao lưu không có gì ở chỗ game đọc save thì
+    hộp hỏi và kết quả đều nói ra, và chỉ sang "Xuất save".
+  - "Sao lưu ngay" và "Xuất save" ghi file .zip theo hai kiểu khác nhau. "Khôi phục" và "Nhập save" đọc được cả hai, và
+    trả file về đúng chỗ của nó (`AgvnSavePutBack`).
+  - Thư mục Windows (`AppData`, `Documents`, `Saved Games`) là của chung mọi game cùng container. Một thư mục trong đó
+    là của game khi engine nói rõ chỗ (Unity, Unreal, Godot), hoặc khi tên nó đúng là tên game, tên thư mục game hay tên
+    file chạy, sau khi bỏ dấu, số phiên bản và chữ nhóm phát hành thêm vào (`AgvnSaveNames`). Tên file chạy mà nhiều
+    game có (`Game.exe`, `nw.exe`...) không được tính. Không có thư mục nào chắc chắn thì lấy tạm thư mục tên gần giống
+    ("GTA San Andreas User Files"), trừ "Sao lưu ngay": nút đó lấy cả thư mục Windows cho khỏi sót. Thư mục của game khác
+    trong thư viện thì không lấy, cả lúc khôi phục bản sao lưu cả thư mục Windows: khi engine, tên game, tên file chạy của
+    game kia nói vậy, hoặc tên thư mục giống game kia hơn (`AgvnSaveOwners`).
+  - Khôi phục bản sao lưu cả thư mục Windows thì trả lại mọi file, trừ file của Windows, file tạm, lối tắt của thư viện, và
+    những gì "Khôi phục" của bản 0.1.147 trở về trước từng bung nhầm vào đó (`agvn-save.txt`, `game/`, `profile/`,
+    `registry/`; `AgvnSaveBackups`).
 - **Nhận diện:** `GameExeResolver` đã nhận ra engine (`RENPY`, `RPGMAKER`). Cần thêm phần đọc phiên bản:
   - Ren'Py: `renpy/__init__.py` hoặc thư mục `lib/py3-*` / `lib/py2-*`.
   - RPG Maker: RGSS1, 2 hay 3, theo `Game.ini` và `RGSS*.dll`.
@@ -124,14 +153,36 @@ Anh Sơn quyết định ngày 02/10/2026:
     nén engine (khoảng 23 MB) vào bộ nhớ trong của app. Các lần sau chỉ giải nén lại khi bản cập nhật app đổi engine.
   - **Nhận diện:** game Ren'Py 8 (có `lib/py3-*` hoặc `lib/python3.*`) được đặt "Chạy nhẹ" khi nhập game. Ren'Py 6, 7
     vẫn chạy bằng Windows. Game đã nhập trước bản này vẫn chạy Windows; nhập lại (Cập nhật) để chuyển.
+  - **Game làm bằng Ren'Py 8.6 trở lên** (`AgvnRenpyNewer`, 29/12/2026): Ren'Py 8.5 không đọc được `.rpyc` mà 8.6
+    ghi, nên game dừng ngay ở script đầu tiên ("Could not load file …/options.rpyc").
+    - App đọc cả số phụ trong `game/script_version.txt`, rồi tìm script đã biên dịch mà thiếu tệp gốc `.rpy`, kể cả
+      trong `.rpa`. Có thì game chạy bằng Windows, kèm một câu giải thích lúc thêm game và trong "Cách chạy".
+    - Game kèm đủ tệp `.rpy` vẫn Chạy nhẹ: Ren'Py biên dịch lại chúng ở lần mở đầu.
+    - Game đã đặt Chạy nhẹ từ trước tự sang Windows ở lần mở tiếp theo, câu giải thích hiện một lần.
+    - Bản không có `.exe` vẫn thêm được; hộp "Game chưa mở được" nói lý do.
+    - Đã thử trên PC với gói do chính Ren'Py 8.6.2 dựng (có `.rpy`, bỏ `.rpy`, script trong `.rpa`), mở bằng 8.5.3.
+    - Khi app có Ren'Py 8.6: đổi `AgvnRenpyNewer.NEWEST` cùng `renpyVersion` (`AgvnRenpyNewerTest` nhắc). Các game đó
+      tự về Chạy nhẹ ở lần mở sau.
   - **Save:** nằm trong `game/saves` của thư mục game, đúng chỗ bản PC và "Chạy bằng Windows" dùng. Đổi cách chạy vẫn
     còn save, và xuất/nhập save ở menu ⋮ dùng được như cũ.
   - **Nhật ký:** `log.txt`, `traceback.txt` ở `AGVN-Player/renpy/<tên thư mục game>/`; logcat thẻ `python`.
   - **Nút Quay lại:** cùng menu với MV/MZ:
     - "Mở menu trong game": phím Esc.
-    - "Thoát game": game tự hỏi và lưu dữ liệu như khi đóng cửa sổ trên PC.
+    - "Thoát game": game tự hỏi (app không hỏi thêm) và lưu dữ liệu như khi đóng cửa sổ trên PC.
     - "Chạy bằng Windows": lối tắt nhớ lựa chọn này.
-  - **Game không mở được:** app báo lỗi, chỉ chỗ nhật ký và gợi ý "Chạy bằng Windows".
+  - **"Chữ và giọng đọc"** trong menu, cho cả Ren'Py 8 và Ren'Py 7 (`AgvnReadingPanel`, `agvn_reading.py`, 29/12/2026).
+    Đều là cài đặt có sẵn của Ren'Py, trước đó nằm trong màn tiếng Anh chỉ mở được bằng Shift+A:
+    - Cỡ chữ và giãn dòng (50–150%), phông chữ (của game, DejaVu Sans, OpenDyslexic), ngôn ngữ của game, "Trả chữ về
+      như cũ". Game đổi ngay bên cạnh bảng. Ren'Py tự nhớ theo từng game.
+    - "Đọc thoại bằng giọng máy": app đọc bằng giọng của máy đúng ngôn ngữ của chữ (`AgvnRenpyVoice`,
+      `AgvnTextLanguage`). Ren'Py vốn đọc mọi thứ bằng giọng mặc định của máy, nên máy để tiếng Anh đọc chữ Việt bằng
+      giọng Anh. Máy chưa có giọng đó thì app báo một lần, chỉ chỗ tải.
+    - Giới hạn trên màn cảm ứng: máy đọc câu thoại mỗi lần chạm qua câu mới; nút và lựa chọn trong game không được đọc.
+    - "Cài đặt khác (tiếng Anh)" mở màn của chính Ren'Py.
+  - **Game mở lần đầu** tự vào bản dịch đúng ngôn ngữ của app, nếu game có (`agvn_language.py`, 29/12/2026). Game đã
+    chơi thì giữ ngôn ngữ đang dùng; đổi lại trong "Chữ và giọng đọc".
+  - **Game không mở được:** hộp "Game chưa mở được" nói lý do và cách làm tiếp bằng ngôn ngữ của app, câu gốc của
+    Ren'Py để nhỏ bên dưới; có nút "Chạy bằng Windows" và "Gửi nhật ký cho AGVN" (`AgvnLightFailure`).
   - **Liên kết web trong game** (Patreon, Discord...): không mở, theo luật 3.
   - **compileSdk:** AGVN giữ 35; mã SDL của Ren'Py 8.5.3 biên dịch được với SDK 35.
   - **APK:** nặng thêm 22,6 MB (556,8 MB so với 534,2 MB của 0.1.5).
@@ -147,6 +198,19 @@ Anh Sơn quyết định ngày 02/10/2026:
   6. Game Ren'Py 7 vẫn chạy bằng Windows.
   7. Hồi quy: game MV/MZ "Chạy nhẹ" và game Windows vẫn chạy như cũ.
   8. Màn "Giấy phép mã nguồn mở" có phần Ren'Py.
+  9. Một game dựng bằng Ren'Py 8.6.2, bỏ tệp `.rpy` (`build.classify('game/**.rpy', None)`):
+     - bảng xem trước có câu "Game được làm bằng bản công cụ mới mà Chạy nhẹ chưa hỗ trợ, nên app chạy game bằng
+       Windows"; bấm Chơi thì vào Windows và lên được menu; "Cách chạy" ghi cùng câu đó;
+     - cũng game đó nhưng kèm đủ tệp `.rpy`: "Cách chạy: Chạy nhẹ", lên được menu.
+  10. Một game có bản dịch tiếng Việt (`game/tl/vietnamese`) mà máy chưa mở lần nào, app để tiếng Việt: game hiện tiếng
+      Việt ngay. Đang ở một câu thoại, nút Quay lại → "Chữ và giọng đọc":
+     - bấm + ở "Cỡ chữ" ba lần: chữ trong game to lên ngay, bảng vẫn mở; "Phông chữ" đổi phông, dấu tiếng Việt đủ;
+     - bật "Đọc thoại bằng giọng máy", đóng bảng, chạm qua vài câu: máy đọc từng câu bằng giọng Việt. Máy chưa có giọng
+       Việt: có dòng báo, "Chọn giọng đọc của máy" mở màn giọng nói của Android;
+     - "Ngôn ngữ của game" → "gốc của game": chữ đổi về bản gốc, giọng đọc đổi theo;
+     - "Cài đặt khác (tiếng Anh)": màn của Ren'Py mở ra, đóng được bằng nút "Return" của nó;
+     - thoát game rồi mở lại: cỡ chữ, phông, ngôn ngữ, giọng đọc còn nguyên. "Trả chữ về như cũ": chữ như bản gốc.
+  11. Một game đã chơi từ trước bằng tiếng Anh, có bản dịch tiếng Việt: mở lên vẫn là tiếng Anh.
 
   Nhật ký khi lỗi: `adb logcat -s python AGVN SDL`.
 
@@ -172,8 +236,8 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Bản dựng** (`app/agvn-renpy7.gradle`): tải RAPT và SDK 7.8.7 từ renpy.org, kiểm theo `pins.txt`
     (`renpy7_rapt_sha256`, `renpy7_sdk_sha256`), rồi làm ra:
     - `librenpython7.so`: tệp `librenpython.so` của RAPT 7.8.7, chỉ đổi tên tệp (25 MB);
-    - `renpy7.zip`: `main.py` và `agvn7.py` của app, `agvn_mobile.py` (dùng chung với Ren'Py 8), `renpy.py`, `renpy/`
-      (bản `.pyo` và `common/`) và `lib/python2.7/`: 1044 tệp, 13 MB;
+    - `renpy7.zip`: `main.py` và `agvn7.py` của app, `agvn_mobile.py`, `agvn_reading.py` và `agvn_language.py` (dùng
+      chung với Ren'Py 8), `renpy.py`, `renpy/` (bản `.pyo` và `common/`) và `lib/python2.7/`: 1046 tệp, 13 MB;
     - `renpy7-license.txt`, hiện ở màn giấy phép.
     APK lớn thêm khoảng 16 MB.
   - **Trong app:** `AgvnRenpy7Activity` (lớp con của `AgvnRenpyActivity`) chạy trong tiến trình riêng `:renpy7`, nạp
@@ -198,14 +262,16 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Thử máy:**
     1. Một game Ren'Py 6 hoặc 7 (thư mục `lib` có `py2-…`, `windows-i686`…), đặt chạy bằng "Chạy nhẹ" như cách chạy
        thử trước đây (lựa chọn trong "Tự sửa lỗi", hoặc hồ sơ ghi `"runner": "renpy"`). Game vào màn tiêu đề. `AGVN-Player/renpy/<tên game>/log.txt` ghi `Ren'Py 7.8.7` và `Python 2.7.18`.
-    2. Lưu game, thoát bằng menu ☰ → "Thoát game". Tệp save nằm trong `game/saves` của game. Mở lại: nạp được save.
-    3. Chép thư mục game sang PC (hoặc "Chạy bằng Windows"): bản Windows nạp được save đó.
+    2. Lưu game, thoát bằng menu ☰ → "Thoát game". Tệp save nằm trong `AGVN-Player/renpy/<thư mục game>/renpy7/game/saves`.
+       Mở lại: nạp được save.
+    3. "Xuất save", xóa thư mục `renpy7` đó, "Nhập save" file .zip vừa xuất, mở lại game: ô save còn đủ.
     4. Một game Ren'Py 7 trước đây đã chạy thử trên Ren'Py 8 và có save: vẫn mở như cũ, save còn, `log.txt` ghi
        `Ren'Py 8.5.3`.
     5. Trong lúc game nạp, chuyển sang app khác 20 giây rồi quay lại: game vẫn vào.
     6. Bật "Toàn màn hình cho mọi game": hình phủ kín màn. Bộ phím ảo và phím Back mở menu như game Ren'Py 8.
     7. Một game Ren'Py 8: mở như cũ.
     8. Màn "Giấy phép mã nguồn mở": cuối trang có thêm "Ren'Py 7.8.7 (Python 2.7)".
+    9. "Chữ và giọng đọc" như bước 10 của đợt 1.
 
 ## Đợt 3: RPG Maker XP/VX/VX Ace (mkxp-z)
 
@@ -240,8 +306,21 @@ Anh Sơn chốt ngày 02/10/2026:
   - **RTP:** tìm theo thứ tự `AGVN-Player/RTP/<tên>` rồi RTP đã cài trong Wine của game. Không đóng RTP vào app.
     Từ 02/12/2026 app tải được ba gói RTP mặc định từ trang của hãng khi người chơi đồng ý
     ([`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md)).
-  - **Phím ảo:** D-pad và các nút OK, Hủy, Chạy, Menu, đặt đúng chỗ như bố cục RPG khi chạy Windows. OK gửi Enter, vì
+  - **Phím ảo:** D-pad và các nút OK, Hủy, Chạy, Menu (Esc), đặt đúng chỗ như bố cục RPG khi chạy Windows. OK gửi Enter, vì
     trong XP phím Z là nút chạy nhanh. Ẩn/hiện được trong menu nút Quay lại. Tay cầm và bàn phím thật cũng dùng được.
+  - **Chạm vào hình** (29/12/2026): ngón tay đầu tiên trên hình là chuột trái của game, cho game có script chuột
+    (`AgvnTouchMouse`, `AgvnRgssSurface`). mkxp-z bỏ qua chuột mà SDL dựng từ cú chạm, nên trước đó chạm vào hình
+    không có tác dụng (báo cáo 05/12/2026). Cú chạm nhanh vẫn giữ nút 0,1 giây để game kịp thấy, ngón thứ hai không
+    làm chuột nhảy chỗ, không phím nào được bấm kèm. Game không có script chuột thì không đổi gì.
+  - **Game tự đặt cỡ hình** (`Graphics.resize_screen`, `agvn_screen.rb`, 29/12/2026): mkxp-z tính lại khung hình và
+    tỉ lệ chuột theo cỡ mới. Cửa sổ trên điện thoại không đổi cỡ theo game, nên trước đó khung hình vẫn theo 544x416:
+    hình hẹp và chạm lệch chỗ, trừ khi mở app lúc máy đang đứng rồi mới xoay ngang.
+  - **Script hỏi thư mục của Windows** (`ENV['APPDATA']`, `ENV['CommonProgramFiles']`…, `agvn_env.rb`, 29/12/2026):
+    app cho sẵn các biến đó, trỏ vào ổ C Wine của game, đúng chỗ khi "Chạy bằng Windows". Trước đó các biến này
+    trống, và một game XP dừng ngay lúc mở vì script âm thanh ghép chúng với tên thư mục (POCO, 16/12/2026).
+    - Dữ liệu script để trong `AppData` dùng chung cho hai cách chạy, trừ script viết đường dẫn bằng `\`: trên Android
+      đó là một phần của tên tệp, nên game vẫn đọc lại được nhưng bản Windows không thấy.
+    - Script tự xoay xở khi thiếu biến (để dữ liệu trong thư mục game) thì từ bản này để ở `AppData` như trên PC.
   - **Nút Quay lại:** cùng menu với Ren'Py: mở menu game (nút B), ẩn/hiện phím ảo, thoát game, "Chạy bằng Windows".
   - **Game dừng vì lỗi:** app hiện lỗi gốc của game, gợi ý "Chạy bằng Windows". Nếu lỗi là thiếu file và máy chưa có RTP
     game cần, app chỉ chỗ chép RTP.
@@ -266,7 +345,7 @@ Anh Sơn chốt ngày 02/10/2026:
   1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước ghi "Cách chạy: Chạy nhẹ".
   2. Mỗi game:
      - mở game, nghe nhạc nền và tiếng động;
-     - đi bằng D-pad, giữ "Chạy", mở menu bằng "Hủy"/"Menu", xác nhận bằng "OK";
+     - đi bằng D-pad, giữ "Chạy", mở menu bằng "Hủy"/"Menu (Esc)", xác nhận bằng "OK";
      - chơi 10 phút, lưu, thoát, mở lại, tải save.
   3. Nút Quay lại: thử cả bốn mục.
   4. Lưu khi "Chạy nhẹ", rồi "Chạy bằng Windows": vẫn thấy save đó.
@@ -290,6 +369,13 @@ Anh Sơn chốt ngày 02/10/2026:
       - nút Quay lại mở menu bên trái; thử từng mục; HUD hiện RAM, pin, nhiệt độ (FPS ở game MV).
   12. Đang chơi, bấm "Gửi nhật ký" (menu bên của game, hoặc menu ⋮ ngoài thư viện): file zip có `app/logcat.txt` và
       log của phiên đang chạy.
+  13. Game VX Ace có script chuột và tự đặt cỡ hình (1280x704), mở app lúc máy đang nằm ngang:
+      - hình đủ rộng, đúng tỉ lệ, giống khi mở lúc máy đang đứng rồi xoay ngang;
+      - chạm vào bản đồ thì nhân vật đi tới đó; chạm vào nút của game thì nút ăn đúng chỗ chạm; chạm vào hình lúc đang
+        có hộp thoại không xác nhận thay phím OK (trừ khi script của game làm vậy với chuột);
+      - giữ ▲ bằng một ngón, chạm vào hình bằng ngón khác: cả hai đều ăn; ✎ sửa phím: kéo phím không động tới game.
+  14. Game XP có script âm thanh "Audio Extra", bản chưa vá: không còn dừng ở `Audio Extra (fixed) line 919` lúc mở.
+      `tim-tep.txt` trong nhật ký có `Win32API giả: …!RGSSGetPathWithRTP`.
 
 ## Đợt 4: Godot 4
 
@@ -348,7 +434,7 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
     chuột phải và cuộn chuột bấm ở chỗ vừa chạm.
   - **Nút Quay lại:** cùng menu với Ren'Py và RPG Maker: mở menu game (Esc), ẩn/hiện phím, bàn phím, thoát, "Chạy bằng
     Windows". Godot không tự thoát khi bấm Quay lại.
-  - **Game dừng trước khi hiện hình:** app hiện lỗi đầu tiên trong `godot.log` và gợi ý "Chạy bằng Windows".
+  - **Game dừng trước khi hiện hình:** cùng hộp "Game chưa mở được" với Ren'Py; câu gốc lấy trong `godot.log`.
   - **Không mở trang web:** link game mở (`OS.shell_open`, ví dụ trang Steam) bị chặn.
   - **Nhật ký:** `adb logcat -s godot AGVN`; `AGVN-Player/godot/<thư mục game>/godot.log`. "Gửi nhật ký" kèm file này.
 - **Thử máy:** Party Me trên máy Mali-G615, thêm một game Godot 4.5–4.7 khác nếu có.
@@ -385,11 +471,20 @@ trên máy thật nào.**
     không kèm `RPG_RT.exe` (bản chép cho điện thoại) vẫn thêm được; khi đó không có "Chạy bằng Windows".
   - **Game mới thêm** chạy bằng "Chạy nhẹ" (runner `easyrpg`), trừ khi hồ sơ ghi `"runner": "wine"`.
   - **Game đã có trong thư viện, đang chạy bằng Windows, giữ nguyên.** App không tự chuyển. Người chơi chuyển trong
-    "Cách chạy" của thư viện, hoặc "Tự sửa lỗi" mời khi game tắt ngay hoặc bị crash trên Windows (`easyrpg-light`).
+    "Cách chạy" của thư viện, hoặc khi "Tự sửa lỗi" mời.
+  - **EasyRPG chưa làm được:** phim trong `Movie/` (nó bỏ qua đoạn đó và ghi "Movie playback is not implemented (yet)"),
+    và plugin của DynRPG (`dynloader.dll`; plugin là DLL của Windows, chính EasyRPG báo game có thể chạy không đúng).
+  - **"Tự sửa lỗi"** mời "Chạy nhẹ" (`easyrpg-light`; XP/VX/VX Ace: `rgss-light`) cho game đang ở Windows khi nó tắt
+    ngay hoặc văng; từ 29/12/2026 cả khi nó chậm, đen màn hay treo, trước các cách đổi DXVK và driver. Hồ sơ ghi
+    `"runner": "wine"` thì không mời. Game đã dừng vì lỗi ở "Chạy nhẹ" rồi sang Windows từ hộp báo lỗi cũng không được
+    mời lại, tới khi có bản app mới (`agvnLightFailed`, xem `tu-sua-loi.md`).
   - **Màn chạy game** (`AgvnEasyRpgActivity`, tiến trình riêng `:easyrpg`): dùng chung lớp Java của SDL với mkxp-z,
     và chung bộ công cụ "Chạy nhẹ" (`AgvnLightTools`): bộ phím RPG, thanh ⌨ ✎ 👁 ☰, menu nút Quay lại, HUD.
-  - **Phím:** OK gửi Z, Hủy gửi X (mở menu khi ở bản đồ), Shift, phím số. "Tua nhanh" giữ phím F, là phím tăng tốc có
-    sẵn của EasyRPG. Engine không nhận chuột.
+  - **Phím:** OK gửi Z, Hủy gửi X (mở menu khi ở bản đồ), Shift, phím số. "Tua nhanh" giữ phím F (x3) hoặc G (x10), hai
+    phím tăng tốc có sẵn của EasyRPG. Engine không nhận chuột.
+  - **"Cài đặt của game (tiếng Anh)"** trong menu (29/12/2026) mở màn cài đặt của EasyRPG, phím F1 trên PC: âm lượng,
+    hình, phím, và phông cùng cỡ chữ ở mục "Engine". Phông để chọn là phông của Android (`--font-path /system/fonts`).
+    Engine chỉ nhớ thay đổi khi chọn "<Save Settings>"; app nhắc câu này lúc mở.
   - **Save:** nằm trong thư mục game (`Save01.lsd`…), cùng chỗ và cùng định dạng với `RPG_RT.exe`. Đổi cách chạy vẫn
     còn save.
   - **Hình:** giữ tỉ lệ 4:3, điểm ảnh đều (`--scaling bilinear`). Bật "Toàn màn hình cho mọi game" thì kéo kín màn.
@@ -412,20 +507,25 @@ trên máy thật nào.**
   1. "Thêm game" với thư mục game: game được thêm, mở lên chạy bằng "Chạy nhẹ" (không thấy màn khởi động của Wine),
      vào màn tiêu đề trong vài giây, có hình và nhạc.
   2. Bộ phím ảo: đi lại, OK, Hủy mở menu, vào trận đánh. Giữ "Tua nhanh": game chạy nhanh hơn, thả ra thì về bình
-     thường.
+     thường. Chạm hai lần: tua tới khi chạm lại.
   3. Lưu game, thoát bằng ☰ → "Thoát game", mở lại, nạp save. Trong thư mục game có `Save01.lsd`.
   4. Nút Quay lại: thử từng mục của menu. "Chạy bằng Windows": game mở bằng Wine và thấy save vừa lưu.
   5. Game tiếng Nhật: chữ hiện đúng, không thành ô vuông hay ký tự lạ.
   6. Bấm Home rồi quay lại game: game chạy tiếp, có tiếng.
-  7. Một game đã có trong thư viện từ trước (đang chạy bằng Windows): mở vẫn bằng Windows. Vào "Cách chạy" đổi sang
-     "Chạy nhẹ": mở bằng EasyRPG.
+  7. Một game 2000 và một game 2003 thêm bằng bản trước 0.1.118, rồi cập nhật app: mở game thì vào "Chạy nhẹ", không
+     thấy màn khởi động của Wine, và nạp được save của bản Windows. Menu → "Chạy bằng Windows": game về Windows, mở lại
+     vẫn ở Windows. Vào "Cách chạy" đổi sang "Chạy nhẹ": mở bằng EasyRPG. Game cũ có phim (`Movie/*.avi`, `*.mpg`) thì
+     vẫn mở bằng Windows như trước; xem phim có hiện ở đó không.
   8. Game cần RTP mà máy chưa có: từ bản 0.1.119 app hỏi tải RTP trước khi mở (các bước thử ở
-     `tai-rtp-rpg-maker.md`). Chọn "Chơi không cần RTP": game vẫn vào, thiếu vài hình hoặc nhạc. Tự chép RTP vào
-     `AGVN-Player/RTP/2000` (hoặc `2003`) rồi mở lại: đủ hình và nhạc, app không hỏi nữa.
+     `tai-rtp-rpg-maker.md`), cả với game cũ ở bước 7. Chọn "Chơi không cần RTP": game vẫn vào, thiếu vài hình hoặc
+     nhạc. Tự chép RTP vào `AGVN-Player/RTP/2000` (hoặc `2003`) rồi mở lại: đủ hình và nhạc, app không hỏi nữa.
   9. "Gửi nhật ký" sau một lần chơi: gói có `easyrpg/easyrpg-player.log`.
   10. Hồi quy: một game RPG Maker XP/VX/VX Ace, một game Ren'Py 8 và một game Windows vẫn chạy như cũ. Màn "Giấy phép
       mã nguồn mở" có thêm phần "RPG Maker 2000/2003".
   11. So RAM và nhiệt với khi chạy bằng Windows: `adb shell dumpsys meminfo com.agvn.player:easyrpg`.
+  12. Nút Quay lại → "Cài đặt của game (tiếng Anh)", lúc đang ở bản đồ và cả lúc ở màn tiêu đề: màn cài đặt mở ra.
+      "Engine" → "Font 1": có danh sách phông của máy; mũi tên trái, phải đổi cỡ, OK để chọn. "<Save Settings>", thoát
+      game rồi mở lại: phông vẫn giữ. Chọn "<Built-in Font>" để về như cũ.
 
 ## Đợt 6: Ruby đời cũ cho RPG Maker XP/VX/VX Ace
 
@@ -451,6 +551,13 @@ Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B3), 
 - **Khác với Ruby 3.1 khi chạy bằng Ruby cũ:** bộ script nạp trước là bản viết riêng (`assets/agvn/mkxp-z/old/`), đủ
   Win32API giả, màn hình, `.ini`, phím, chuột, DL, tua nhanh và HUD. Chưa có: tìm tệp khi tên bị sai bảng mã, và DLL
   riêng của game báo lỗi trong `rescue`. Game cần hai thứ đó có thể chạy kém hơn trên Ruby cũ.
+- **Số bản Ruby script đọc được** (`RUBY_VERSION`, 29/12/2026): Ruby cũ báo đúng số của RPG Maker thật, `1.8.1` cho XP
+  và VX, `1.9.2` cho VX Ace. Có script đoán đời game bằng số này; thấy `1.8.7`, một script ánh sáng tưởng game XP là
+  VX Ace rồi gọi hàm không có. Ruby 3.1 vẫn báo số của nó: báo số cũ thì script chọn lối viết mà Ruby 3.1 không chạy.
+  Dòng `ruby=` trong nhật ký vẫn là số thật của thư viện (`1.8.7`, `1.9.3`).
+- **Ruby 1.8.7 khó tính hơn 1.8.1 của RPG Maker ở một chỗ đã gặp:** biểu thức chính quy bắt đầu bằng `{`, như
+  `/{(\d+)}/`, làm game dừng với lỗi "there's no previous pattern, to which '{' would define cardinality" (cùng game XP
+  đó, script số 293). Chưa sửa: phải vá `regex.c` rồi dựng lại `libmkxp-z-18.so`. Tạm thời viết `\{` trong script.
 - **Điều chưa biết, phải thử máy:** hai thư viện chưa chạy lần nào trên điện thoại. Trên máy dựng em chạy được
   chính bản Ruby Android (qua giả lập) với script thử, nhưng không chạy được mkxp-z (cần màn hình và GPU của Android).
 - **Thử máy:** cần một game XP hoặc VX và một game VX Ace đang dừng vì lỗi script khi "Chạy nhẹ". Dễ kiếm nhất là
@@ -464,6 +571,9 @@ Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B3), 
      câu "Ruby đời cũ cũng không chạy được game này…"; mở lần nữa thì hộp lỗi như cũ, không còn nút "Thử Ruby đời cũ".
   7. Một game XP/VX/VX Ace đang chạy tốt: không thấy gì khác trước.
   8. Game thiếu RTP: hộp vẫn mời "Tải RTP" như bản 0.1.118, không mời Ruby cũ.
+  9. Game XP có script ánh sáng "Zeus Lights & Shadows", chạy bằng Ruby cũ: qua được script đó, không còn lỗi
+     `undefined method 'create_weather'`. Game thử ngày 16/12/2026 phải viết `\{` ở script 293, dòng 115 và 118, trước
+     đã (mục "Ruby 1.8.7 khó tính hơn" ở trên).
 
 ## Save của game Chạy nhẹ (bản 0.1.24)
 
@@ -623,7 +733,7 @@ nhất. Game Godot 4.3 và 4.4 trước đây luôn chạy bằng Windows, chậ
   - Phiên bản script lạ (không phải 100, 101) vẫn chạy bằng Windows (`UNKNOWN_SCRIPTS`).
 - **Không chắc chắn:** game Godot 4.0–4.4 chạy trên engine 4.7, không phải engine của chính game. Godot giữ tương thích
   giữa các bản 4.x nên phần lớn game chạy được, nhưng game dựa vào hành vi đã đổi có thể lỗi riêng.
-  - Game dừng trước khi hiện hình: app hiện lỗi đầu tiên trong `godot.log`, kèm nút "Chạy bằng Windows".
+  - Game dừng trước khi hiện hình: hộp "Game chưa mở được" nói lý do, kèm nút "Chạy bằng Windows".
   - Game vẫn chạy nhưng lỗi: "Tự sửa lỗi" có cách "Chạy bằng Windows".
 - **Thử máy:** một game Godot 4.3 hoặc 4.4 (game xuất mặc định có file `.gdc`), thêm một game 4.0–4.2 dùng
   `class_name` nếu có.

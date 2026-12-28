@@ -63,16 +63,45 @@ public class AgvnProfileCatalogTest {
     }
 
     @Test
-    public void genericOrEscapingMatchesAreRejected() {
+    public void genericOrEscapingMatchesAreRejected() throws Exception {
         assertFalse(AgvnProfileCatalog.isSpecific(Collections.singletonList("Game.exe")));
         assertFalse(AgvnProfileCatalog.isSpecific(Collections.singletonList("../evil.exe")));
         assertFalse(AgvnProfileCatalog.isSpecific(Collections.emptyList()));
         assertTrue(AgvnProfileCatalog.isSpecific(Arrays.asList("Game.exe", "www/data/Special.json")));
-        try {
-            AgvnProfileCatalog.parse("{\"schemaVersion\":1,\"entries\":[{\"id\":\"x\",\"profile\":{\"exe\":\"Game.exe\"}}]}");
-            fail();
-        } catch (AgvnProfileException expected) {
+        // such an entry is passed by, the other games of the list are not
+        String generic = "{\"id\":\"x\",\"profile\":{\"exe\":\"Game.exe\"}},";
+        AgvnProfileCatalog c = AgvnProfileCatalog.parse(JSON.replace("\"entries\":[", "\"entries\":[" + generic));
+        assertEquals(2, c.size());
+        assertNull(c.find(game("any-game", "Game.exe")));
+    }
+
+    @Test
+    public void oneGamesSlipLeavesTheOthersOfTheList() throws Exception {
+        String[] wrong = {"7", "{\"id\":\"n\",\"match\":[\"a/b.exe\"],\"profiles\":{\"fpsLimit\":30}}",
+                "{\"id\":\"m\",\"match\":\"a/b.exe\",\"profile\":{\"fpsLimit\":30}}",
+                "{\"id\":\"p\",\"match\":[\"a/b.exe\"],\"profile\":[1]}",
+                "{\"id\":\"v\",\"match\":[\"a/b.exe\"],\"minApp\":\"new\",\"profile\":{\"fpsLimit\":30}}"};
+        String json = JSON;
+        for (String entry : wrong) json = json.replace("\"entries\":[", "\"entries\":[" + entry + ",");
+        AgvnProfileCatalog c = AgvnProfileCatalog.parse(json);
+        assertEquals(2, c.size());
+        assertEquals("UE Game", c.find(game("ue3", "UE/Binaries/Win64/UE-Win64-Shipping.exe")).name);
+        for (String list : new String[]{"{\"schemaVersion\":2,\"entries\":[]}", "{\"schemaVersion\":1}", "[]", ""}) {
+            try {
+                AgvnProfileCatalog.parse(list);
+                fail("no list of this format: " + list);
+            } catch (AgvnProfileException expected) {
+            }
         }
+    }
+
+    @Test
+    public void aWrongValueInTheListLeavesTheRestOfTheGamesProfile() throws Exception {
+        File dir = game("ue4", "UE/Binaries/Win64/UE-Win64-Shipping.exe");
+        AgvnProfile p = AgvnProfileCatalog.parse(JSON.replace("\"fpsLimit\":30", "\"fpsLimit\":300,\"texturePool\":512")).find(dir);
+        assertNull("out of range", p.fpsLimit);
+        assertEquals(512, p.getTexturePool());
+        assertEquals("UE/Binaries/Win64/UE-Win64-Shipping.exe", AgvnProfileValidator.validate(p, dir));
     }
 
     @Test

@@ -2,9 +2,11 @@
 package com.winlator.cmod.agvn;
 
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.view.ContextThemeWrapper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -42,13 +44,14 @@ final class AgvnWarningBar {
 
     private AgvnWarningBar() {}
 
-    static void show(Activity activity, String title, String detail, Choice... choices) {
-        show(activity, title, detail, choices.length > 2, choices); // long fix names: one per line
+    /** Shows the bar and returns it; null when the screen is closing. */
+    static View show(Activity activity, String title, String detail, Choice... choices) {
+        return show(activity, title, detail, choices.length > 2, choices); // long fix names: one per line
     }
 
     /** {@code stacked}: the buttons one per line; else in a row, for a bar that must stay low over the game. */
-    static void show(Activity activity, String title, String detail, boolean stacked, Choice... choices) {
-        if (activity.isFinishing() || activity.isDestroyed()) return;
+    static View show(Activity activity, String title, String detail, boolean stacked, Choice... choices) {
+        if (activity.isFinishing() || activity.isDestroyed()) return null;
         hide(activity);
         int pad = dp(activity, 12);
         LinearLayout box = new LinearLayout(activity);
@@ -64,8 +67,10 @@ final class AgvnWarningBar {
         LinearLayout buttons = new LinearLayout(activity);
         buttons.setGravity(Gravity.END);
         if (stacked) buttons.setOrientation(LinearLayout.VERTICAL);
+        // "Chạy nhẹ" keeps Android's oldest theme on most games' screens: its buttons are light grey, and hid the words
+        Context themed = new ContextThemeWrapper(activity, android.R.style.Theme_Material);
         for (Choice c : choices) {
-            Button b = new Button(activity, null, android.R.attr.borderlessButtonStyle);
+            Button b = new Button(themed, null, android.R.attr.borderlessButtonStyle);
             b.setAllCaps(false);
             if (c.text != null) b.setText(c.text);
             else b.setText(c.label);
@@ -81,6 +86,11 @@ final class AgvnWarningBar {
                 ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
         lp.topMargin = dp(activity, 16);
         activity.addContentView(box, lp);
+        return box;
+    }
+
+    static boolean isUp(Activity activity) {
+        return activity.getWindow().getDecorView().findViewWithTag(TAG) != null;
     }
 
     static void hide(Activity activity) {

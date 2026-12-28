@@ -9,6 +9,7 @@ import android.view.MotionEvent;
 import android.view.View;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,6 +34,8 @@ final class AgvnLightKeys extends View {
     /** Pointer id -> {element index, bindings it presses}. */
     private final SparseArray<Object[]> held = new SparseArray<>();
     private final Map<String, Integer> count = new HashMap<>();
+    /** A binding whose key looks held with no finger on it: a locked "Tua nhanh" ({@link AgvnFastKey}); null: none. */
+    String lit;
     private boolean editing, changed;
     private int selected = -1, dragId = -1;
     private float grabDx, grabDy;
@@ -133,7 +136,7 @@ final class AgvnLightKeys extends View {
             Object[] h = held.valueAt(i);
             if ((int) h[0] == element && ((String[]) h[1]).length > 0) return (String[]) h[1];
         }
-        return NOTHING;
+        return lit != null && Arrays.asList(layout.elements.get(element).bindings).contains(lit) ? new String[]{lit} : NOTHING;
     }
 
     /** Edit mode: keys only change (the game gets nothing); returns to play with {@code false}. */

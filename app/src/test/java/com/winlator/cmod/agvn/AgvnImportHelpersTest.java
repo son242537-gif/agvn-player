@@ -35,6 +35,8 @@ public class AgvnImportHelpersTest {
         assertEquals("/storage/emulated/0/AGVN/My Game/Game.exe",
                 AgvnLibraryIndex.unixExe("\"/storage/emulated/0/AGVN/My Game/Game.exe\""));
         assertEquals("/sdcard/G/g.EXE", AgvnLibraryIndex.unixExe("\"/sdcard/G/g.EXE\" -dx11"));
+        assertEquals("picked by hand in the file manager", "/sdcard/My Game/start.bat", AgvnLibraryIndex.unixExe("\"/sdcard/My Game/start.bat\""));
+        assertEquals("/sdcard/Download/Setup.msi", AgvnLibraryIndex.unixExe("\"/sdcard/Download/Setup.msi\" /quiet"));
         assertNull(AgvnLibraryIndex.unixExe("\"D:\\\\Games\\\\g.exe\""));
         assertNull(AgvnLibraryIndex.unixExe(null));
     }

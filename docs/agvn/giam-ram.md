@@ -38,6 +38,7 @@ hy sinh game khác để sửa lỗi riêng của một máy.
 | Unity | Mức chất lượng thấp nhất của game |
 | Unreal | Texture pool của Siêu nhẹ (384 MB), trên driver của máy là một phần tư: 96 MB |
 | Ren'Py (Wine và "Chạy nhẹ") | Bộ đệm ảnh 128 MB, chỉ khi game từng hết RAM (ảnh Ren'Py không phải BCn) |
+| FEX (mọi game Windows trên Proton arm64ec) | Bảng tra mã đã dịch nhỏ hơn (sau bản 0.1.148). Không mức nào của thanh bật phần này, vì có thể làm game khựng nhẹ |
 | Zink (OpenGL) | Như mọi mức |
 
 Game chưa từng hết RAM thì giữ phần tiết kiệm của mức đã chọn. Trên driver của máy, texture pool của Unreal vẫn là một
@@ -95,8 +96,43 @@ app ghi được từ bên ngoài game cho phần này.
     Turnip đọc BCn trực tiếp nên giữ nguyên mức.
   - Ví dụ ngày 05/10: Legend Cleaner (Unreal) trên máy Mali-G610 7,2 GB lên 4,1 GB khi đang tải rồi bị tắt vì hết RAM.
   - Đổi lại, texture của game Unreal trên các máy này mờ hơn. Mức mới chưa được đo trên máy thật.
+- **FEX (bộ dịch lệnh CPU), chỉ cho game từng hết RAM:**
+  - Mỗi luồng của game có hai bảng tra mã đã dịch: bảng thứ nhất tới 16 MB, bảng thứ hai tới 128 MB. App bỏ bảng thứ
+    hai (`FEX_DISABLEL2CACHE=1`) và cho bảng thứ nhất lớn dần từ 128 KB (`FEX_DYNAMICL1CACHE=1`).
+  - Nhóm làm FEX ghi là bớt được hàng trăm MB, đổi lại game có thể khựng nhẹ. Từ FEX 2604, hai mục này bật sẵn cho mọi
+    game. App đang kèm FEX 2601 và chỉ bật khi game đã hết RAM thật (`AgvnMemorySaver.applyFex`).
+  - Bảng thứ nhất chỉ lớn lên, không nhỏ lại (`FEX_DYNAMICL1CACHEDECREASECOUNTHEURISTIC=0`). Ở FEX 2601, bảng nhỏ lại
+    rồi thì game có thể chạy nhầm mã cũ mà nó đã sửa (Unity Mono, .NET). FEX sửa lỗi này ngày 26/08/2026.
+  - Biến đã đặt trong biến môi trường của container, của game hoặc trong hồ sơ của game thì giữ nguyên. Giá trị trong
+    "Preset FEXCore" thì không, kể cả preset người chơi tự tạo: preset tự tạo luôn ghi cả hai mục này, bằng 0 khi người
+    chơi không chạm tới, nên app không biết đó có phải là ý của người chơi. Bỏ chọn "Tiết kiệm RAM tối đa" trong "Đồ
+    họa" cũng tắt phần này. Game bị đánh dấu vì GPU hết bộ nhớ dựng hình (`gpu-tiler`) không dùng phần này: máy không
+    thiếu RAM.
+  - Nguồn: `FEXCore/Source/Interface/Core/LookupCache.h` và `Config.json.in` của bản FEX-2601.
+  - **Test:** `AgvnMemorySaverTest.aGameThatRanOutOfRamGetsFexsSmallerTables`, `aGpuShortOfTilerMemoryIsNotAPhoneShortOfRam`.
+  - **Thử máy (chưa đo):** mở một game có ô "Tiết kiệm RAM tối đa" trong "Đồ họa": `moi-truong.txt` có ba biến trên.
+    Game khác thì không có. Rồi đặt `FEX_DISABLEL2CACHE=0` và `FEX_DYNAMICL1CACHE=0` trong biến môi trường của game đó,
+    chơi lại cùng cảnh, so `ram.txt` và FPS. Làm với một game Unity và một game 32-bit.
 - **Zink:** bản vá `scripts/agvn/zink/patches/0007-agvn-cap-buffer-cache.patch`. Trên POCO F8 Pro, bộ nhớ GPU của một
   game OpenGL giảm từ 2,78 GB xuống 2,52 GB.
+
+## RAM trống cần có trước khi chơi
+
+Trước khi mở game, app so RAM trống của máy với mức game cần. Thiếu thì hiện hộp "RAM trống chưa đủ", có nút "Vẫn chơi"
+(`PreLaunchCheck`, mức nằm trong `RamGuard`). Mức lấy theo cách chạy của chính lần mở đó, kể cả khi game vừa được
+chuyển sang "Chạy nhẹ" (`AgvnLightRecheck`). Trước đây mọi game dùng chung mức của Windows.
+
+| Cách chạy | Mức | Căn cứ |
+|---|---|---|
+| Windows | 1536 MB; game Unreal: texture pool cộng 1024 MB | đo trên POCO F8 Pro |
+| Chạy nhẹ: Ren'Py | 1024 MB | POCO F8 Pro, bản 0.1.148, 29/12/2026, PSS: một game Ren'Py 8 ở màn tiêu đề 906 MB (game 868, app 38) |
+| Chạy nhẹ: game HTML | 1024 MB | cùng lần đo: bốn game 159–312 MB, chưa tính tiến trình riêng của trang web |
+| Chạy nhẹ: RPG Maker (2000 đến VX Ace), Godot, KiriKiri | 1024 MB | **chưa đo**, tạm lấy như Ren'Py |
+
+Đo một engine: chơi game nặng nhất của engine đó 10 phút, chạy `adb shell dumpsys meminfo`, rồi ở mục "Total PSS by
+process" cộng các dòng `com.agvn.player` (gồm `:renpy`, `:renpy7`, `:rgss`, `:easyrpg`, `:krkr2`, `:godot`); game HTML
+cộng thêm dòng `sandboxed_process` của trang. Lớn hơn mức trên thì nâng mức đó trong `RamGuard`. Chỉ hạ mức của một
+engine sau khi đã đo như vậy: số 906 MB của Ren'Py mới là ở màn tiêu đề, chưa phải sau 10 phút chơi.
 
 ## Khi game vẫn bị tắt vì hết RAM
 

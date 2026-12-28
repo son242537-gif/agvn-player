@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import com.winlator.cmod.SettingsFragment;
 import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.core.GameSaveManager;
 import com.winlator.cmod.xenvironment.ImageFs;
@@ -15,23 +16,25 @@ import java.util.regex.Pattern;
  * because most visual novel and RPG engines save next to the game:
  * <ul>
  *   <li>Ren'Py game/saves; RPG Maker MV www/save and MZ save; Wolf RPG Save; KiriKiri and Siglus savedata;</li>
- *   <li>RPG Maker XP/VX/Ace (Save*.rxdata/rvdata/rvdata2) and NScripter (save*.dat, gloval.sav, kidoku.dat, envdata):
- *       only those files, directly in the game folder.</li>
+ *   <li>RPG Maker XP/VX/Ace (Save*.rxdata/rvdata/rvdata2) and 2000/2003 (Save*.lsd, on Windows and on EasyRPG), and
+ *       NScripter (save*.dat, gloval.sav, kidoku.dat, envdata): only those files, directly in the game folder.</li>
  * </ul>
  * Then folders in the container's Windows user folder (users/xuser): Unity AppData/LocalLow/&lt;company&gt;/&lt;product&gt;,
  * Unreal AppData/Local/&lt;project&gt;/Saved/SaveGames, Godot's user:// ({@link AgvnGodotUserDir}, the same on "Chạy
- * nhẹ"), and those {@link GameSaveManager} finds by the game's name. Ren'Py and RPG Maker games on "Chạy nhẹ" save in
- * the game folder as on a PC, RPG Maker MV/MZ ones through {@link AgvnHtmlSaves}.
+ * nhẹ"), and those {@link GameSaveManager} finds by the game's name. Ren'Py 8 and RPG Maker games on "Chạy nhẹ" save in
+ * the game folder as on a PC, RPG Maker MV/MZ ones through {@link AgvnHtmlSaves}; Ren'Py 6 and 7 ones in folders of the
+ * app ({@link AgvnRenpySaves}).
  * Unity PlayerPrefs, which live in the registry, are handled by {@link AgvnSavePrefs}.
  */
 final class AgvnSaveLocations {
-    static final Pattern RPGMAKER_SAVES = Pattern.compile("(?i)save\\d*\\.(rxdata|rvdata2?)");
+    /** Also what EasyRPG and the DynRPG and Maniacs patches write beside a Save01.lsd: Save01.dyn, Save.lgs. */
+    static final Pattern RPGMAKER_SAVES = Pattern.compile("(?i)save\\d*\\.(rxdata|rvdata2?|lsd|dyn|lgs)");
     static final Pattern NSCRIPTER_SAVES = Pattern.compile("(?i)save\\d+\\.dat|glo[bv]al\\.sav|kidoku\\.dat|envdata");
 
     /** A folder whose files are saves: all of them (recursively), or only those directly in it matching {@link #files}. */
     static final class Location {
         final File dir;
-        /** Where the files go in an exported zip: "game/..." or "profile/...". */
+        /** Where the files go in an exported zip: "game/...", "profile/..." or a folder of {@link AgvnRenpySaves}. */
         final String zipPath;
         final Pattern files;
 
@@ -57,6 +60,8 @@ final class AgvnSaveLocations {
         File gameDir = !gameDirPath.isEmpty() ? new File(gameDirPath) : exe.isAbsolute() ? exe.getParentFile() : null;
         List<Location> out = new ArrayList<>();
         if (gameDir != null) out.addAll(inGameFolder(gameDir, engine));
+        if (gameDir != null && "RENPY".equals(engine)) AgvnRenpySaves.add(out, gameDir,
+                AgvnRenpyGame.publicDir(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), gameDir), AgvnRunMode.isLight(shortcut));
         File profile = new File(shortcut.container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
         for (String rel : inProfile(exe, gameDir, engine, GameSaveManager.getSaveRoots(shortcut)))
             out.add(new Location(new File(profile, rel), "profile/" + rel, null));

@@ -153,6 +153,23 @@ public class AgvnEasyRpgRtpTest {
         assertFalse(AgvnEasyRpgRtp.offers(own, r, "", never));
     }
 
+    /**
+     * A game may have another runner in its file than the one its next start gives it (AgvnLightRecheck): the runner of
+     * this start is worked out once, before the checks, and each of them goes by it.
+     */
+    @Test
+    public void theChecksBeforeAStartGoByWhatItWillRun() throws Exception {
+        String dir = "src/main/java/com/winlator/cmod/agvn/", check = source(dir + "PreLaunchCheck.java");
+        assertTrue(check.contains("String runner = AgvnLightRecheck.runner(shortcut);"));
+        assertTrue(check.contains("AgvnEasyRpgRtp.prepare(activity, shortcut, runner, () -> checks("));
+        assertTrue(check.contains("RamGuard.getRequiredRamMb(runner, pool)"));
+        assertTrue(check.contains("AgvnGameFilesCheck.run(activity, shortcut, runner, () -> check("));
+        assertTrue(source(dir + "AgvnEasyRpgRtp.java").contains("AgvnHtmlGame.RUNNER_EASYRPG.equals(runner)"));
+        for (String file : new String[] {"PreLaunchCheck", "AgvnEasyRpgRtp", "AgvnGameFilesCheck"}) {
+            assertFalse(file, source(dir + file + ".java").contains("getExtra(AgvnHtmlGame.EXTRA_RUNNER)"));
+        }
+    }
+
     @Test
     public void theOfferIsMadeBeforeAStartAndSaysWhatItIs() throws Exception {
         String dir = "src/main/java/com/winlator/cmod/agvn/";

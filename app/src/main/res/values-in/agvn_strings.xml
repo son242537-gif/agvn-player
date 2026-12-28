@@ -88,11 +88,7 @@
     <string name="agvn_renpy_unpack_failed">Gagal menyiapkan Ren\'Py. Penyimpanan ponsel mungkin penuh: kosongkan minimal 100 MB lalu buka lagi.</string>
     <string name="agvn_renpy_no_web">AGVN Player tidak membuka halaman web dari dalam game.</string>
     <string name="agvn_renpy_failed_title">Game belum bisa dibuka</string>
-    <string name="agvn_renpy_failed_message">Game ini belum bisa berjalan dengan Mode Ringan. Anda bisa menjalankannya dengan Windows.\n\nLog error (kirim ke AGVN jika perlu): %1$s</string>
     <string name="agvn_rgss_show_keys">Tampilkan tombol layar</string>
-    <string name="agvn_godot_failed_title">Game belum bisa dibuka</string>
-    <string name="agvn_godot_failed_message">Godot berhenti sebelum game tampil: %1$s\n\nVersi Windows game biasanya tetap bisa berjalan: ketuk \"Jalankan dengan Windows\". Log ada di AGVN-Player/godot.</string>
-    <string name="agvn_godot_failed_unknown">alasan tidak diketahui</string>
     <string name="agvn_rgss_failed_title">Game berhenti karena error</string>
     <string name="agvn_rgss_failed_message">Game ini error saat berjalan dengan Mode Ringan. Anda bisa menjalankannya dengan Windows. Error asli dari game:</string>
     <string name="agvn_rgss_script_failed">Script game berhenti karena error di bawah. Dengan Windows biasanya juga berhenti di tempat yang sama, jadi kirim log ke AGVN. Error asli dari game:</string>
@@ -531,7 +527,7 @@
     <string name="agvn_unpack_start">Ekstrak</string>
     <string name="agvn_unpack_password_title">Kata sandi %1$s</string>
     <string name="agvn_unpack_password_message">File arsip ini memakai kata sandi. Masukkan kata sandi yang tertulis di halaman unduhan game.</string>
-    <string name="agvn_unpack_password_wrong">Kata sandi salah. Periksa huruf besar, huruf kecil, dan angka, lalu masukkan lagi. File arsip tidak rusak.</string>
+    <string name="agvn_unpack_password_wrong">Kata sandi salah. Periksa huruf besar, huruf kecil, dan angka, lalu masukkan lagi.</string>
     <string name="agvn_unpack_password_hint">Kata sandi</string>
     <string name="agvn_unpack_password_show">Tampilkan kata sandi</string>
     <string name="agvn_unpack_password_paste">Tempel</string>
@@ -571,7 +567,7 @@
     <string name="agvn_unpacked_apk">File arsip ini berisi versi Android dari game (file APK), bukan versi Windows. Pasang langsung seperti aplikasi biasa; tidak ditambahkan ke AGVN Player.\n\nFile yang diekstrak ada di %1$s.</string>
     <string name="agvn_unpacked_apk_install">Pasang APK</string>
     <string name="agvn_unpacked_inner_title">Di dalam arsip ada arsip lain</string>
-    <string name="agvn_unpacked_inner">Arsip yang baru diekstrak hanya berisi satu arsip lagi: \"%1$s\". Game ada di dalamnya.\n\nEkstrak juga arsip itu?</string>
+    <string name="agvn_unpacked_inner">Aplikasi belum menemukan game, tetapi di dalamnya masih ada satu arsip: \"%1$s\". Biasanya game ada di arsip itu.\n\nEkstrak juga arsip itu?</string>
     <string name="agvn_unpacked_other_os_title">Bukan versi Windows</string>
     <string name="agvn_unpacked_other_os">File arsip ini adalah versi %1$s dari game dan tidak punya file .exe. AGVN Player menjalankan versi Windows (PC). Unduh versi Windows lalu tambahkan lagi.\n\nFile yang diekstrak ada di %2$s; folder itu boleh dihapus.</string>
     <string name="agvn_dup_title">Sepertinya game ini sudah ada di pustaka</string>

@@ -28,7 +28,7 @@ public final class AgvnProfileEnv {
     static final String EXTRA = "agvnProfileEnv";
     static final String OVERRIDES = "WINEDLLOVERRIDES";
     private static volatile String note;
-    /** For moi-truong.txt: the profile file the last start read, and why its env was not taken; null for none. */
+    /** For moi-truong.txt: the profile file the last start read, and what in it was not taken, why; null for none. */
     private static volatile String read, problem;
 
     private AgvnProfileEnv() {}
@@ -51,9 +51,14 @@ public final class AgvnProfileEnv {
             file = edited(inGame, own);
             if (file == null) return;
             read = file.getPath();
-            AgvnProfile p = AgvnProfile.parse(FileUtils.readString(file));
-            AgvnProfileValidator.checkEnv(p);
-            AgvnProfileValidator.checkArgs(p);
+            Map<String, String> wrong = new LinkedHashMap<>();
+            AgvnProfile p = AgvnProfileMend.read(FileUtils.readString(file), null, wrong);
+            if (!wrong.isEmpty()) {
+                // in moi-truong.txt too: "(không có)" there sent a game maker looking elsewhere
+                problem = String.join(" · ", wrong.values());
+                note = "agvn-profile.json (" + file.getPath() + ") có mục sai, không áp: " + problem;
+            }
+            if (p == null) return; // nothing in it can be read: the game keeps what it has
             read = file.getPath() + " (env: " + p.env.size() + " biến, dllOverrides: " + p.dllOverrides.size() + ")";
             String said = null, now = given(p), before = s.getExtra(EXTRA);
             boolean save = !now.equals(before);
@@ -70,17 +75,16 @@ public final class AgvnProfileEnv {
             String exe = dir.isEmpty() ? null : AgvnProfileExe.atLaunch(s, p, new File(dir)); // the profile's exe, heard
             if (exe != null && !exe.isEmpty()) said = (said == null ? "" : said + " · ") + exe;
             File other = file == inGame ? own : inGame;
-            String locale = AgvnProfileLocale.atLaunch(s, p, other, dir.isEmpty() ? null : new File(dir));
+            String locale = wrong.containsKey("locale") ? null // the game keeps its own
+                    : AgvnProfileLocale.atLaunch(s, p, other, dir.isEmpty() ? null : new File(dir));
             if (locale != null && !locale.isEmpty()) said = (said == null ? "" : said + " · ") + locale;
             if (!save && args == null && exe == null && locale == null) return;
             s.saveData();
             if (said != null) {
+                if (problem != null) said += " · có mục sai, không áp: " + problem;
                 note = "agvn-profile.json (" + file.getPath() + ") " + said;
                 Log.i(TAG, s.name + ": " + note);
             }
-        } catch (AgvnProfileException e) {
-            problem = e.getMessage(); // in moi-truong.txt too: "(không có)" there sent a game maker looking elsewhere
-            note = "agvn-profile.json (" + file.getPath() + ") không áp được env/dllOverrides/args: " + e.getMessage();
         } catch (RuntimeException e) {
             Log.w(TAG, "profile variables not rechecked", e);
         }
@@ -152,7 +156,7 @@ public final class AgvnProfileEnv {
         return read;
     }
 
-    /** Why the last start did not take the profile's env, dllOverrides and args; null when it took them. */
+    /** Why the last start did not take an entry of the profile ({@link AgvnProfileMend}); null when it took them all. */
     static String lastProblem() {
         return problem;
     }

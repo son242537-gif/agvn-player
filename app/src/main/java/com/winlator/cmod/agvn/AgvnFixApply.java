@@ -46,6 +46,12 @@ final class AgvnFixApply {
             case "app-settings":
                 open(a, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", a.getPackageName(), null)));
                 return false;
+            case AgvnOldEntry.FIX: // the preview of "Thêm game": the player updates the entry there
+                AgvnOldEntry.open(a, fix);
+                return false;
+            case AgvnProfileUpdate.FIX: // the settings from before the list's newer profile
+                AgvnProfileUpdate.applyFix(a, s, state);
+                return false;
             case "restore-good":
                 AgvnGoodConfig.restore(s, AgvnGoodConfig.restored(AgvnGoodConfig.good(state), was));
                 break;
@@ -116,10 +122,13 @@ final class AgvnFixApply {
                 s.putExtra(eleven ? AgvnWine11.EXTRA_NOT : AgvnGameMove.EXTRA_NOT_TEN, "1");
                 break;
             }
-            case "run-windows":
+            case "run-windows": // for a problem the game has on "Chạy nhẹ", which is then not offered back to it
+                s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, fix.to);
+                AgvnRunMode.markLightFailed(a, s);
+                break;
             case "rgss-light":
             case "easyrpg-light":
-                s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, fix.to); // the next start is Wine's, mkxp-z's or EasyRPG's
+                s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, fix.to); // the next start is mkxp-z's or EasyRPG's
                 break;
             case AgvnLargeAddress.FIX: // WINE_LARGE_ADDRESS_AWARE=1 among the game's own variables
                 AgvnLargeAddress.apply(s);

@@ -66,6 +66,12 @@ public final class AgvnElectronGame {
         return page != null ? page : AgvnNwjsGame.index(gameDir);
     }
 
+    /** {@link #pageOf(File)}, else the page of an RPG Maker MV or MZ or Tyrano game set to Windows; null for none. */
+    static File pageOf(File gameDir, GameExeResolver.Engine engine) {
+        File page = pageOf(gameDir);
+        return page != null || gameDir == null ? page : AgvnHtmlGame.indexFor(gameDir, engine);
+    }
+
     /** True when {@code page} is there: a file, or a file in an app.asar. */
     static boolean exists(File page) {
         if (page.isFile()) return true;

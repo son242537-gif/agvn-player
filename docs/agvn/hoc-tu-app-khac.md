@@ -117,12 +117,23 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   hẳn (CPU nghỉ), game đang tạm dừng, và lúc dòng "Đang khởi động" của app còn hiện.
   - Thử máy: Wizard School Exchange Student, lúc nạp cảnh màn đen 46 giây: dòng "Game đang nạp…" hiện và đếm giây,
     vào cảnh thì mất. Chơi bình thường 10 phút: dòng này không hiện lần nào.
-- **A10 (giữ để tua nhanh)** (`AgvnFastForward`, `html-fast.js`, `agvn_fast.rb`): game RPG Maker chạy bằng "Chạy nhẹ"
-  (MV/MZ và XP/VX/VX Ace) có thêm phím ảo "Tua nhanh" ở mép trái, trên phím mũi tên. Giữ phím thì game chạy nhanh gấp
-  3, thả ra là về bình thường. Tiếng giữ nguyên tốc độ. Game mà người chơi đã tự xếp phím thì được thêm phím này một
-  lần; xoá đi thì không thêm lại. Ren'Py không có vì đã có chức năng bỏ qua thoại của riêng nó.
-  - Thử máy: một game MV hoặc MZ và một game VX Ace: giữ "Tua nhanh" lúc nhân vật đi bộ và lúc đánh nhau: nhanh rõ
-    rệt, thả ra thì bình thường. Bấm ✎ xoá phím, mở lại game: phím không quay lại.
+- **A10 (tua nhanh)** (`AgvnFastForward`, `AgvnFastKey`, `html-fast.js`, `agvn_fast.rb`): game RPG Maker chạy bằng
+  "Chạy nhẹ" (2000/2003, XP/VX/VX Ace và MV/MZ) có thêm phím ảo "Tua nhanh" ở mép trái, trên phím mũi tên. Giữ phím thì
+  game chạy nhanh gấp 3, thả ra là về bình thường. Tiếng giữ nguyên tốc độ. Game mà người chơi đã tự xếp phím thì được
+  thêm phím này một lần; xoá đi thì không thêm lại. Ren'Py không có vì đã có chức năng bỏ qua thoại của riêng nó.
+  - **Khoá và chọn tốc độ (sau bản 0.1.148):** chạm hai lần vào phím là khoá tua, chạm lại là tắt. Đang tua thì góc trên
+    phải luôn có chữ "Đang tua x3"; lúc đang khoá, chạm vào chữ đó cũng tắt, kể cả khi đã ẩn phím. Rời game hoặc sửa phím là hết khoá.
+    Menu bên trái có "Tốc độ tua": x2, x3, x4; game 2000/2003 chỉ có x3 và x10, là hai phím tăng tốc có sẵn của EasyRPG.
+    Tốc độ nhớ theo từng game. Trong lúc khoá, app không coi game là chậm ("Tự sửa lỗi").
+  - **Máy yếu, game MV/MZ:** bước nào của game đã tốn quá 12 ms thì không chạy thêm bước nữa (luôn còn ít nhất x2). MV bù
+    giờ bằng cách chạy thêm bước, nên game có mỗi bước 6 ms mà tua x3 chỉ còn 4 hình mỗi giây; có giới hạn này thì còn
+    37 hình, nhanh gấp 2. Số đo từ vòng lặp thật của MV với đồng hồ giả lập, chưa đo trên máy.
+  - Thử máy: một game MV hoặc MZ, một game XP/VX/VX Ace và một game 2000/2003:
+    - giữ "Tua nhanh" lúc đi bộ và lúc đánh nhau: nhanh rõ rệt, có chữ "Đang tua", thả ra thì bình thường và hết chữ;
+    - chạm hai lần: vẫn nhanh khi đã thả tay, chữ có thêm "Chạm để tắt"; chạm phím một lần, hoặc chạm vào chữ: hết tua;
+    - đang khoá thì kéo thanh thông báo xuống rồi đóng lại: vẫn đang tua. Bấm Home rồi quay lại: hết tua, hết chữ;
+    - đổi "Tốc độ tua" trong menu, thoát, mở lại game: tốc độ còn nguyên;
+    - bấm ✎ xoá phím, mở lại game: phím không quay lại.
 - **A11 (chia sẻ cấu hình)** (`AgvnConfigShare`): menu ⋮ của game có "Chia sẻ cấu hình". App gom cài đặt riêng của
   game, cài đặt của container và thông tin máy (tên máy, GPU, RAM, bản app) thành văn bản rồi mở bảng chia sẻ của
   Android. Không có đường dẫn thư mục nào của máy trong văn bản, và app không tự gửi đi đâu.
@@ -155,7 +166,7 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   máy: `engine-rieng.md`, "Đợt 6".
 - **B4:** mã xong 02/12/2026 trên nhánh `agvn/p99-easyrpg`, chưa thử máy: EasyRPG Player 0.8.1.1 dựng từ mã nguồn
   thành `libeasyrpg.so` (9 MB), chạy trong tiến trình riêng `:easyrpg`. Game 2000/2003 mới thêm chạy bằng "Chạy nhẹ";
-  game đang chạy bằng Windows giữ nguyên. Chi tiết và các bước thử máy ở `engine-rieng.md`, "Đợt 5". Tải RTP
+  từ 29/12/2026 cả game cũ chưa ai chọn cách chạy. Chi tiết và các bước thử máy ở `engine-rieng.md`, "Đợt 5". Tải RTP
   2000/2003 từ trang của hãng: có mã ngày 03/12/2026 (nhánh `agvn/p103-rtp-2000`, `tai-rtp-rpg-maker.md`), chưa thử máy.
 - **B2:** có thể chữa lỗi Summer Time Saga (`No module named 'saga'`) nếu gói đó là `.pyc` của Python 3.9. Mới là
   suy đoán; phải xem thư mục `game` của game trước.
@@ -287,9 +298,13 @@ Anh Sơn đưa báo cáo của một phiên khác (dựa trên ghi chú phát h�
   `fc14bae`, `f9318d9`, `a4c4123`, `9ed9079`…) nằm trong "X++" và "DisplayX", lõi hiển thị viết lại bằng mã gốc mà họ
   thêm ngày 10/11 trong các commit gộp rất lớn. AGVN vẫn dùng X server Java cũ, không có các tệp đó.
 - **Đã có cách riêng ở AGVN:** thiết bị nhập ảo của Xiaomi bị nhận là tay cầm (`e104c8d`; AGVN: `AgvnGamepadCheck`).
-- **Chưa lấy, cần máy để thử vì đụng tới nhập liệu của mọi game:** chuột ngoài không chạy trên vài máy (`4f9d0f8`,
-  `451fa23`, `88d28ea`: `requestFocus` cho vùng chạm khi khoá con trỏ), D-pad của tay cầm nguồn hỗn hợp (`8fd8ec0`),
-  phím từ thiết bị lai (`6479646`). AGVN chưa có báo cáo nào về các lỗi này.
+- **Đã lấy sau bản 0.1.148, chưa thử máy:** chuột ngoài không chạy trên vài máy. `88d28ea` (máy từ chối cho game giữ
+  chuột thì xin lại) nằm trong `AgvnMouseHold`. `4f9d0f8` và `451fa23` gọi `requestFocus` cho vùng chạm, vì Android đưa
+  chuột bị giữ tới ô đang được chọn; ở AGVN làm vậy thì bộ phím ảo mất cần analog của tay cầm và ô gõ chữ mất bàn phím,
+  nên thay bằng cách không đổi ô được chọn: không ô nào nhận chuột thì chính màn game nhận (`onTrackballEvent`).
+- **Đã lấy sau bản 0.1.148:** cò L2/R2 của tay cầm gửi bằng phím, như Switch Pro (`387e33c4`).
+- **Chưa lấy:** D-pad của tay cầm nguồn hỗn hợp (`8fd8ec0`), phím từ thiết bị lai (`6479646`). AGVN đã có cách riêng
+  (`AgvnInputDevices.gamepadKey`, `AgvnGamepadCheck`) và chưa có báo cáo nào về các lỗi này.
 - **Không cần:** kho GOG/itch/Steam, LSFG/WFG (sinh khung hình), cập nhật gia tăng, PulseAudio 17.
 - Ludashi đổi sang GPLv3 từ 11/11/2026 (`7fbbe7c`); commit trước đó vẫn MIT. Lấy mã sau mốc đó phải ghi trong
   `LICENSES.md`.

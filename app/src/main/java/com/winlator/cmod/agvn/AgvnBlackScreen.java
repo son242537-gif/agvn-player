@@ -24,16 +24,18 @@ import java.util.List;
  * looks at {@link #ROWS} rows of the game's window ({@link AgvnGameWindow}): the last Vulkan or OpenGL frame presented
  * into a game window, else what the largest game window holds (GDI). A frame the CPU cannot read tells nothing, and
  * black while the game's memory still grows fast is its loading. When the rules say so ({@link AgvnBlackScreenRules}),
- * a bar offers a larger screen, then a new start. The game keeps "Để vậy, không hỏi lại" (extra agvnBlackScreen: 0):
+ * a bar offers a larger screen, or without a sign that one helps, "Chạy nhẹ" for a game that has it and then what
+ * changes how Wine draws; then a new start. The game keeps "Để vậy, không hỏi lại" (extra agvnBlackScreen: 0):
  * then it is still watched, and su-kien.txt says what was seen, but not asked. A black window not asked about is
  * written there too when the watch ends. UI thread.
  */
 public final class AgvnBlackScreen {
     private static final String TAG = "AGVN", EXTRA_ASK = "agvnBlackScreen";
-    private static final int ROWS = 5;
+    private static final int ROWS = 5, FINE_ROWS = 40;
     private static final List<Integer> FOUR_BYTES = Arrays.asList(1, 2, 5, 0x2b);
     private static volatile Window directWindow;
     private static volatile Drawable directFrame;
+    private static AgvnBlackScreen current;
 
     private final XServerDisplayActivity activity;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -55,12 +57,28 @@ public final class AgvnBlackScreen {
 
     AgvnBlackScreen(XServerDisplayActivity activity) {
         this.activity = activity;
+        current = this;
         directWindow = null;
         directFrame = null;
         Shortcut s = activity.agvnShortcut();
         rules = new AgvnBlackScreenRules(s != null ? AgvnStartTimes.last(activity, s.file.getPath()) : 0);
         ask = s != null && !"0".equals(s.getExtra(EXTRA_ASK));
         if (s != null) handler.postDelayed(poll, AgvnBlackScreenRules.POLL_MS);
+    }
+
+    /**
+     * Whether the running game has shown no picture yet: its window is one colour all over, black for one. Looked at on
+     * {@link #FINE_ROWS} rows, so a line of text on black is a picture; so is a frame the CPU cannot read.
+     */
+    static boolean blank() {
+        if (current == null || current.rules.shown()) return false;
+        try {
+            AgvnBlackScreenRules.Look look = current.look(FINE_ROWS);
+            return look == AgvnBlackScreenRules.Look.BLACK || look == AgvnBlackScreenRules.Look.PLAIN;
+        } catch (RuntimeException e) {
+            Log.w(TAG, "black screen look failed", e);
+            return false;
+        }
     }
 
     private void poll() {
@@ -80,8 +98,8 @@ public final class AgvnBlackScreen {
             // memory that grows fast, or files opened one after another (a Wolf RPG game's 2,000 icons): loading
             boolean loading = grewMb >= AgvnBlackScreenRules.LOADING_MB
                     || AgvnFileLoad.loadingNow(SystemClock.uptimeMillis(), AgvnBlackScreenRules.LOADING_SAMPLE_MS);
-            AgvnBlackScreenRules.Step step = rules.next(look(), elapsed, refused, box, loading);
-            if (step == AgvnBlackScreenRules.Step.OFFER) offer(elapsed, refused);
+            AgvnBlackScreenRules.Step step = rules.next(look(ROWS), elapsed, refused, box, loading);
+            if (step == AgvnBlackScreenRules.Step.OFFER) findLight(elapsed, refused);
             else if (step == AgvnBlackScreenRules.Step.WAIT) handler.postDelayed(poll, AgvnBlackScreenRules.POLL_MS);
             else if (rules.blackNow()) notAsked(elapsed);
         } catch (RuntimeException e) {
@@ -89,7 +107,7 @@ public final class AgvnBlackScreen {
         }
     }
 
-    private AgvnBlackScreenRules.Look look() {
+    private AgvnBlackScreenRules.Look look(int count) {
         XServer xServer = activity.getXServer();
         if (xServer == null) return AgvnBlackScreenRules.Look.UNKNOWN;
         try (XLock lock = xServer.lock(XServer.Lockable.WINDOW_MANAGER, XServer.Lockable.DRAWABLE_MANAGER)) {
@@ -98,12 +116,12 @@ public final class AgvnBlackScreen {
             Window game = into != null && frame != null ? AgvnGameWindow.topLevel(into) : null;
             if (game != null) { // it draws with Vulkan or OpenGL: its window holds nothing, its last frame shows
                 window = rect(game);
-                return xServer.drawableManager.getDrawable(frame.id) == frame ? look(frame) : AgvnBlackScreenRules.Look.UNKNOWN;
+                return xServer.drawableManager.getDrawable(frame.id) == frame ? look(frame, count) : AgvnBlackScreenRules.Look.UNKNOWN;
             }
             game = AgvnGameWindow.find(xServer.windowManager.rootWindow);
             if (game == null) return AgvnBlackScreenRules.Look.NO_WINDOW;
             window = rect(game);
-            return look(game.getContent()); // GDI: what the window holds
+            return look(game.getContent(), count); // GDI: what the window holds
         }
     }
 
@@ -112,20 +130,43 @@ public final class AgvnBlackScreen {
     }
 
     /**
-     * {@link #ROWS} rows across the image ({@link AgvnBlackScreenRules#look}): unknown when one cannot be read or its
+     * {@code count} rows across the image ({@link AgvnBlackScreenRules#look}): unknown when one cannot be read or its
      * pixels are not 4 bytes (RGBA, RGBX, BGRA, RGBA 10:10:10:2).
      */
-    private static AgvnBlackScreenRules.Look look(Drawable image) {
+    private static AgvnBlackScreenRules.Look look(Drawable image, int count) {
         if (image == null || !FOUR_BYTES.contains(image.format)) return AgvnBlackScreenRules.Look.UNKNOWN;
-        ByteBuffer[] rows = new ByteBuffer[ROWS];
-        for (int i = 1; i <= ROWS; i++) {
-            rows[i - 1] = image.agvnReadRow(image.height * i / (ROWS + 1));
+        ByteBuffer[] rows = new ByteBuffer[count];
+        for (int i = 1; i <= count; i++) {
+            rows[i - 1] = image.agvnReadRow(image.height * i / (count + 1));
             if (rows[i - 1] == null) return AgvnBlackScreenRules.Look.UNKNOWN;
         }
         return AgvnBlackScreenRules.look(rows, image.width);
     }
 
-    private void offer(long elapsedMs, boolean refused) {
+    /** {@link #offer}, once the game's "Chạy nhẹ" was looked up in its folder: that is off the UI thread. */
+    private void findLight(long elapsedMs, boolean refused) {
+        Shortcut s = activity.agvnShortcut();
+        if (s == null) return;
+        new Thread(() -> {
+            AgvnFixes.Fix light = null;
+            try {
+                light = AgvnFixes.light(activity, s, AgvnGoodConfig.load(activity, s));
+            } catch (RuntimeException e) {
+                Log.w(TAG, "Chạy nhẹ not looked up", e); // the other offers still come
+            }
+            AgvnFixes.Fix found = light;
+            activity.runOnUiThread(() -> {
+                if (activity.isFinishing() || activity.isDestroyed()) return;
+                try {
+                    offer(elapsedMs, refused, found);
+                } catch (RuntimeException e) {
+                    Log.w(TAG, "black screen offer failed", e);
+                }
+            });
+        }, "AgvnBlackScreen").start();
+    }
+
+    private void offer(long elapsedMs, boolean refused, AgvnFixes.Fix itsLight) {
         Shortcut s = activity.agvnShortcut();
         XServer xServer = activity.getXServer();
         if (s == null || xServer == null) return;
@@ -138,25 +179,30 @@ public final class AgvnBlackScreen {
         java.util.Properties state = AgvnGoodConfig.load(activity, s);
         // a Ren'Py game black with OpenGL: ANGLE first (AgvnRenpyWine)
         AgvnFixes.Fix renpy = bigger == null ? AgvnRenpyWine.blackFix(activity, s, state) : null;
-        boolean sync = bigger == null && renpy == null && AgvnPresentSync.offerable(s);
+        AgvnFixes.Fix light = bigger == null && renpy == null ? itsLight : null;
+        boolean sync = bigger == null && renpy == null && light == null && AgvnPresentSync.offerable(s);
         // still black with frame sync on (or nothing else to offer): a game on Proton 10 may want Proton 9 back
-        AgvnFixes.Fix wineOld = bigger == null && renpy == null && !sync ? AgvnFixes.wineOld(activity, s, state) : null;
+        boolean old = bigger == null && renpy == null && light == null && !sync;
+        AgvnFixes.Fix wineOld = old ? AgvnFixes.wineOld(activity, s, state) : null;
         long seconds = elapsedMs / 1000;
         String frame = window != null ? window[2] + "x" + window[3] : "?";
         AgvnSessionLog.event("Màn hình đen sau " + seconds + " giây, màn hình " + screen + ", khung game " + frame
                 + (refused ? ", Wine từ chối độ phân giải game xin" : "")
                 + (bigger != null ? ": hỏi đổi sang " + bigger
                 : renpy != null ? ": hỏi cho Ren'Py vẽ bằng " + renpy.to
+                : light != null ? ": hỏi chạy bằng \"Chạy nhẹ\" (" + light.id + ")"
                 : sync ? ": hỏi bật đồng bộ khung hình"
                 : wineOld != null ? ": hỏi chạy bằng Wine cũ (Proton 9)" : ": không hỏi")
-                + (ask || bigger == null && renpy == null && !sync && wineOld == null ? ""
+                + (ask || old && wineOld == null ? ""
                 : " (không hiện thanh: game đã chọn \"Để vậy, không hỏi lại\")"));
         Log.i(TAG, "black screen after " + seconds + " s on " + screen + ", window " + frame
                 + (refused ? ", mode refused" : "") + ", offer " + (sync ? "frame sync" : bigger != null ? bigger
-                : renpy != null ? renpy.to : wineOld != null ? "Proton 9" : null) + (ask ? "" : ", not asked"));
+                : renpy != null ? renpy.to : light != null ? light.id : wineOld != null ? "Proton 9" : null)
+                + (ask ? "" : ", not asked"));
         if (!ask) return; // "Để vậy, không hỏi lại"
         if (bigger != null) offerScreen(s, bigger, screen, seconds, refused);
-        else if (renpy != null) offerRenpy(s, renpy, seconds);
+        else if (renpy != null) offerTrial(s, renpy, R.string.agvn_black_renpy_detail, seconds);
+        else if (light != null) offerTrial(s, light, R.string.agvn_nc_black_light_detail, seconds);
         else if (sync) offerSync(s, seconds);
         else if (wineOld != null) offerWineOld(s, wineOld, seconds);
     }
@@ -194,10 +240,9 @@ public final class AgvnBlackScreen {
         show(s, detail, new AgvnWarningBar.Choice(label, () -> AgvnScreenFit.resize(activity, bigger, label, seen)));
     }
 
-    /** A Ren'Py game black in Wine: ANGLE, as "Tự sửa lỗi" tries it (kept as tried, so it is not asked again). */
-    private void offerRenpy(Shortcut s, AgvnFixes.Fix fix, long seconds) {
-        String detail = activity.getString(R.string.agvn_black_renpy_detail, seconds)
-                + "\n" + activity.getString(R.string.agvn_doctor_lead);
+    /** ANGLE or "Chạy nhẹ", as "Tự sửa lỗi" tries it (kept as tried, so it is not asked again). */
+    private void offerTrial(Shortcut s, AgvnFixes.Fix fix, int why, long seconds) {
+        String detail = activity.getString(why, seconds) + "\n" + activity.getString(R.string.agvn_doctor_lead);
         show(s, detail, new AgvnWarningBar.Choice(fix.label, () -> {
             AgvnProblemCatalog.Finding black =
                     AgvnDoctor.catalog(activity).finding("report-black", java.util.Collections.emptyMap());

@@ -2,9 +2,6 @@
 package com.winlator.cmod.agvn;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -18,18 +15,7 @@ final class AgvnDesktopExtras {
 
     /** Sets each of {@code changes} (a null value removes the extra); false when the file cannot be read or written. */
     static boolean put(File desktop, Map<String, String> changes) {
-        try {
-            String content = new String(Files.readAllBytes(desktop.toPath()), StandardCharsets.UTF_8);
-            File tmp = new File(desktop.getPath() + ".tmp");
-            Files.write(tmp.toPath(), apply(content, changes).getBytes(StandardCharsets.UTF_8));
-            if (!tmp.renameTo(desktop)) { // Windows (the unit tests of a PC build) does not rename over a file
-                Files.deleteIfExists(desktop.toPath());
-                if (!tmp.renameTo(desktop)) return false;
-            }
-            return true;
-        } catch (IOException | RuntimeException e) {
-            return false;
-        }
+        return desktop.isFile() && AgvnLibraryFile.write(desktop, apply(AgvnLibraryFile.read(desktop), changes));
     }
 
     /** {@code content} with {@code changes} made to its extras. */

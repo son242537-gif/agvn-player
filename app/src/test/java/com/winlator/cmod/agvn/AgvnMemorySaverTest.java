@@ -7,6 +7,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import com.winlator.cmod.agvn.AgvnQuality.Level;
+import com.winlator.cmod.core.EnvVars;
 import com.winlator.cmod.core.WineRegistryEditor;
 
 import org.junit.Assume;
@@ -60,6 +61,26 @@ public class AgvnMemorySaverTest {
             assertTrue(id, AgvnMemorySaver.ranOutOfRam(id));
         assertFalse(AgvnMemorySaver.ranOutOfRam("crash"));
         assertFalse(AgvnMemorySaver.ranOut(null));
+    }
+
+    @Test
+    public void aGameThatRanOutOfRamGetsFexsSmallerTables() {
+        EnvVars env = new EnvVars("WINEESYNC=1");
+        AgvnMemorySaver.smallFexTables(env);
+        assertEquals("WINEESYNC=1 FEX_DISABLEL2CACHE=1 FEX_DYNAMICL1CACHE=1 FEX_DYNAMICL1CACHEDECREASECOUNTHEURISTIC=0",
+                env.toString());
+        env = new EnvVars("FEX_DISABLEL2CACHE=0"); // the player's own, or the game's agvn-profile.json
+        AgvnMemorySaver.smallFexTables(env);
+        assertEquals("0", env.get("FEX_DISABLEL2CACHE"));
+        assertEquals("1", env.get("FEX_DYNAMICL1CACHE"));
+    }
+
+    @Test
+    public void aGpuShortOfTilerMemoryIsNotAPhoneShortOfRam() {
+        assertTrue(AgvnMemorySaver.gpuTilerOnly("gpu-tiler: GPU hết bộ nhớ dựng hình 23 lần, 28/12/2026"));
+        assertFalse(AgvnMemorySaver.gpuTilerOnly("low-ram-end: RAM trống 412 MB, 01/12/2026"));
+        assertFalse("marked by an old version, which kept no reason", AgvnMemorySaver.gpuTilerOnly(""));
+        assertFalse(AgvnMemorySaver.gpuTilerOnly(null));
     }
 
     @Test

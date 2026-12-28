@@ -111,12 +111,12 @@ public class AgvnEasyRpgGameTest {
         File font = new File(run, "wt_210k_G.sf2"), log = new File(tmp.getRoot(), "log/easyrpg-player.log");
         List<String> args = AgvnEasyRpgGame.args(dir, run, font, log, false);
         assertEquals(Arrays.asList("--project-path", dir.getAbsolutePath(), "--config-path", run.getAbsolutePath(),
-                "--log-file", log.getAbsolutePath(), "--soundfont", font.getAbsolutePath(), "--fullscreen",
-                "--scaling", "bilinear", "--no-stretch"), args);
+                "--font-path", "/system/fonts", "--log-file", log.getAbsolutePath(), "--soundfont", font.getAbsolutePath(),
+                "--fullscreen", "--scaling", "bilinear", "--no-stretch"), args);
         assertFalse("the game saves beside its files, where RPG_RT.exe saves too", args.contains("--save-path"));
         List<String> bare = AgvnEasyRpgGame.args(dir, run, null, null, true);
         assertEquals(Arrays.asList("--project-path", dir.getAbsolutePath(), "--config-path", run.getAbsolutePath(),
-                "--fullscreen", "--scaling", "bilinear", "--stretch"), bare);
+                "--font-path", "/system/fonts", "--fullscreen", "--scaling", "bilinear", "--stretch"), bare);
         assertEquals(new File("/sdcard/AGVN-Player/easyrpg/g"),
                 AgvnEasyRpgGame.publicDir(new File("/sdcard/AGVN-Player"), new File("/sdcard/Download/g")));
     }

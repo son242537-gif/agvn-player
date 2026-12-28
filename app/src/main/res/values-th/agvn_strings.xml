@@ -88,11 +88,7 @@
     <string name="agvn_renpy_unpack_failed">เตรียม Ren\'Py ไม่สำเร็จ ที่เก็บข้อมูลอาจเต็ม: โปรดเว้นพื้นที่ว่างอย่างน้อย 100 MB แล้วเปิดใหม่</string>
     <string name="agvn_renpy_no_web">AGVN Player ไม่เปิดหน้าเว็บจากในเกม</string>
     <string name="agvn_renpy_failed_title">ยังเปิดเกมไม่ได้</string>
-    <string name="agvn_renpy_failed_message">เกมนี้ยังเล่นในโหมดเบาไม่ได้ คุณรันด้วย Windows ได้\n\nล็อกข้อผิดพลาด (ส่งให้ AGVN ถ้าต้องการ): %1$s</string>
     <string name="agvn_rgss_show_keys">แสดงปุ่มบนจอ</string>
-    <string name="agvn_godot_failed_title">ยังเปิดเกมไม่ได้</string>
-    <string name="agvn_godot_failed_message">Godot หยุดก่อนเกมจะขึ้นภาพ: %1$s\n\nเกมเวอร์ชัน Windows มักยังเล่นได้: กด \"รันด้วย Windows\" ล็อกอยู่ที่ AGVN-Player/godot</string>
-    <string name="agvn_godot_failed_unknown">ไม่ทราบสาเหตุ</string>
     <string name="agvn_rgss_failed_title">เกมหยุดเพราะข้อผิดพลาด</string>
     <string name="agvn_rgss_failed_message">เกมนี้เกิดข้อผิดพลาดตอนเล่นในโหมดเบา คุณรันด้วย Windows ได้ ข้อผิดพลาดต้นฉบับของเกม:</string>
     <string name="agvn_rgss_script_failed">สคริปต์ของเกมหยุดเพราะข้อผิดพลาดด้านล่าง ถ้ารันด้วย Windows ก็มักหยุดที่จุดเดียวกัน โปรดส่งล็อกให้ AGVN ข้อผิดพลาดต้นฉบับของเกม:</string>
@@ -531,7 +527,7 @@
     <string name="agvn_unpack_start">แตกไฟล์</string>
     <string name="agvn_unpack_password_title">รหัสผ่านของ %1$s</string>
     <string name="agvn_unpack_password_message">ไฟล์บีบอัดนี้มีรหัสผ่าน ใส่รหัสผ่านที่เขียนไว้ในหน้าดาวน์โหลดเกม</string>
-    <string name="agvn_unpack_password_wrong">รหัสผ่านไม่ถูกต้อง ตรวจตัวพิมพ์ใหญ่ ตัวพิมพ์เล็ก และตัวเลข แล้วใส่ใหม่ ไฟล์บีบอัดไม่ได้เสีย</string>
+    <string name="agvn_unpack_password_wrong">รหัสผ่านไม่ถูกต้อง ตรวจตัวพิมพ์ใหญ่ ตัวพิมพ์เล็ก และตัวเลข แล้วใส่ใหม่</string>
     <string name="agvn_unpack_password_hint">รหัสผ่าน</string>
     <string name="agvn_unpack_password_show">แสดงรหัสผ่าน</string>
     <string name="agvn_unpack_password_paste">วาง</string>
@@ -571,7 +567,7 @@
     <string name="agvn_unpacked_apk">ไฟล์บีบอัดนี้มีเกมเวอร์ชัน Android (ไฟล์ APK) ไม่ใช่เวอร์ชัน Windows ให้ติดตั้งโดยตรงเหมือนแอปทั่วไป ไม่ต้องเพิ่มใน AGVN Player\n\nไฟล์ที่แตกแล้วอยู่ที่ %1$s</string>
     <string name="agvn_unpacked_apk_install">ติดตั้ง APK</string>
     <string name="agvn_unpacked_inner_title">ในไฟล์บีบอัดมีไฟล์บีบอัดอีกไฟล์</string>
-    <string name="agvn_unpacked_inner">ไฟล์ที่เพิ่งแตกมีแค่ไฟล์บีบอัดอีกหนึ่งไฟล์: \"%1$s\" เกมอยู่ในไฟล์นั้น\n\nแตกไฟล์นั้นต่อเลยไหม?</string>
+    <string name="agvn_unpacked_inner">แอปยังไม่พบเกม แต่ข้างในยังมีไฟล์บีบอัดอีกหนึ่งไฟล์: \"%1$s\" ปกติเกมจะอยู่ในไฟล์นั้น\n\nแตกไฟล์นั้นต่อเลยไหม?</string>
     <string name="agvn_unpacked_other_os_title">ไม่ใช่เวอร์ชัน Windows</string>
     <string name="agvn_unpacked_other_os">ไฟล์บีบอัดนี้เป็นเกมเวอร์ชัน %1$s และไม่มีไฟล์ .exe AGVN Player เล่นเวอร์ชัน Windows (PC) ให้ดาวน์โหลดเวอร์ชัน Windows แล้วเพิ่มใหม่\n\nไฟล์ที่แตกแล้วอยู่ที่ %2$s ลบโฟลเดอร์นั้นได้</string>
     <string name="agvn_dup_title">ดูเหมือนเกมนี้มีอยู่ในคลังแล้ว</string>

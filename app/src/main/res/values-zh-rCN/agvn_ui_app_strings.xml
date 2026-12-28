@@ -43,7 +43,6 @@
     <string name="agvn_ui_app_fm_pick_environment">选择运行环境</string>
     <string name="agvn_ui_app_fm_no_free_drive_letter">没有空闲的盘符可用于外部存储</string>
     <string name="agvn_ui_app_fm_run_error">运行出错：%1$s</string>
-    <string name="agvn_ui_app_fm_game_added">已将游戏添加到游戏库！</string>
     <string name="agvn_ui_app_fm_cut_name">已剪切：%1$s</string>
     <string name="agvn_ui_app_fm_copied_name">已复制：%1$s</string>
     <string name="agvn_ui_app_fm_nothing_to_paste">没有可粘贴的内容</string>

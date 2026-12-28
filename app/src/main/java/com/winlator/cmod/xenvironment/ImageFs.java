@@ -51,7 +51,11 @@ public class ImageFs {
 
     public int getVersion() {
         File imgVersionFile = getImgVersionFile();
-        return imgVersionFile.exists() ? Integer.parseInt(FileUtils.readLines(imgVersionFile).get(0)) : 0;
+        try {
+            return imgVersionFile.exists() ? Integer.parseInt(FileUtils.readLines(imgVersionFile).get(0)) : 0;
+        } catch (RuntimeException e) { // AGVN: left empty by a phone that went off as it was written: every start crashed
+            return 0;
+        }
     }
 
     public String getFormattedVersion() {

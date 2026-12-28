@@ -71,11 +71,17 @@ final class AgvnLightPainter {
         }
     }
 
-    /** The label, shrunk to fit {@code maxWidth}. */
+    /** The label, shrunk to fit {@code maxWidth}; a second line ("Menu", "(Esc)") under the first, both a little smaller. */
     private void label(Canvas canvas, String label, float cx, float cy, float maxWidth, float size) {
+        String[] lines = label.split("\n");
+        if (lines.length > 1) maxWidth *= 0.85f; // a round key is narrower above and below its middle
+        for (String line : lines) {
+            text.setTextSize(size);
+            float width = text.measureText(line);
+            if (width > maxWidth && width > 0) size *= maxWidth / width;
+        }
         text.setTextSize(size);
-        float width = text.measureText(label);
-        if (width > maxWidth && width > 0) text.setTextSize(size * maxWidth / width);
-        canvas.drawText(label, cx, cy - (text.descent() + text.ascent()) / 2, text);
+        float y = cy - (text.descent() + text.ascent()) / 2;
+        for (int i = 0; i < lines.length; i++) canvas.drawText(lines[i], cx, y + (i - (lines.length - 1) / 2f) * size * 1.2f, text);
     }
 }
