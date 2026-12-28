@@ -4971,6 +4971,18 @@ Báo cáo ngày 27/11/2026: Kim Dung Quần Hiệp Truyện 5 (RPG Maker chạy 
   - `su-kien.txt` ghi "driver OpenGL freedreno của bản này chưa biết GPU Adreno (TM) 825" khi bật theo tên GPU.
   - **Thử máy:** máy Adreno 825 mới cài app (hoặc xóa dữ liệu app): mở một game OpenGL (RPG Maker chạy bằng Wine). Game
     vào ngay, không tắt lần nào. Cập nhật app lên bản sau: game vẫn vào ngay.
+- **Nhớ nhầm máy hỏng driver khi hai container dùng hai driver OpenGL (sau bản 0.1.148), chưa thử máy:**
+  - **Vì sao:** tệp driver OpenGL nằm ở `usr/lib`, mọi container dùng chung, còn dấu "đang cài driver nào" lại ghi riêng
+    trong từng container (`installedOpenGLDriver`). Game ở container kia đổi tệp sang Zink thì game ở container này vẫn
+    tưởng là freedreno. Bộ Zink không có `kgsl` nên cũng ra `failed to load driver: kgsl`, và app nhớ luôn là GPU của máy
+    không chạy được freedreno.
+  - **Sửa:** dấu nằm cạnh tệp (`usr/lib/.agvn-opengl-driver`, `AgvnGlDriver`). App chỉ nhớ "freedreno không mở được" khi
+    tệp đang cài đúng là của freedreno. Lần mở game Windows đầu tiên sau khi cập nhật, app cài lại driver một lần.
+  - Máy có từ hai container đã ghi dấu trở lên có thể đã nhớ nhầm, nên app quên điều đã nhớ đúng một lần để thử lại
+    freedreno (`AgvnOpenGlCheck.forgetMixedUp`). Máy chỉ có một container giữ nguyên điều đã nhớ.
+  - **Test:** `AgvnGlDriverTest` (game của hai container mở xen kẽ, giải nén lỗi, máy nào có thể đã nhớ nhầm).
+  - **Thử máy:** máy Adreno dùng Turnip, một game OpenGL ở Proton 9 (driver Turnip) và một game ở Proton 10 (driver
+    "System"), mở xen kẽ vài lần: cả hai đều lên hình, `moi-truong.txt` của game đầu luôn có `GALLIUM_DRIVER=freedreno`.
 
 ## `"locale"` sửa trong agvn-profile.json sau khi thêm game không có tác dụng (sau bản 0.1.110)
 

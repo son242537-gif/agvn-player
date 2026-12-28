@@ -2636,10 +2636,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
     }
 
     private void extractOpenGLDriver(File rootDir) {
+        com.winlator.cmod.agvn.AgvnOpenGlCheck.forgetMixedUp(this, containerManager.getContainers()); // AGVN
         String selectedDriver = getSelectedOpenGLDriver();
-        // AGVN: the marker carries the bundled build's revision, so a new opengl_zink.tzst reaches existing containers
+        // AGVN: the marker carries the bundled build's revision, so a new opengl_zink.tzst reaches existing containers;
+        // it is beside the files, which all containers share (AgvnGlDriver)
         String marker = com.winlator.cmod.agvn.AgvnGlDriver.marker(selectedDriver);
-        String installedDriver = container.getExtra("installedOpenGLDriver", "");
+        String installedDriver = com.winlator.cmod.agvn.AgvnGlDriver.installed(rootDir);
 
         if (!firstTimeBoot && marker.equals(installedDriver))
             return;
@@ -2655,8 +2657,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             return;
         }
 
-        container.putExtra("installedOpenGLDriver", marker);
-        container.saveData();
+        com.winlator.cmod.agvn.AgvnGlDriver.setInstalled(rootDir, marker); // AGVN
     }
 
     private boolean isMesaGlVersionOverrideManual() {
