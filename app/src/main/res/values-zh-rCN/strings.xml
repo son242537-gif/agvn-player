@@ -49,7 +49,7 @@
     <string name="do_you_want_to_duplicate_this_preset">复制这个预设？</string>
     <string name="do_you_want_to_remove_this_container">删除这个运行环境？</string>
     <string name="do_you_want_to_duplicate_this_container">复制这个运行环境？</string>
-    <string name="do_you_want_to_remove_this_shortcut">从游戏库中移除这个游戏？</string>
+    <string name="do_you_want_to_remove_this_shortcut">从游戏库中移除这个游戏？\n游戏文件和存档仍保留在手机里，只会丢失你为这个游戏调整过的设置。</string>
     <string name="do_you_want_to_remove_this_controller">删除这个手柄？</string>
     <string name="do_you_want_to_remove_this_wine_version">要删除这个 Wine 版本吗？</string>
     <string name="do_you_want_to_remove_this_preset">删除这个预设？</string>

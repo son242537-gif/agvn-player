@@ -5,4 +5,9 @@
     <string name="agvn_nc_lib_no_program_start">这个游戏还没有启动文件。请在游戏库中点这个游戏，重新选择。</string>
     <string name="agvn_nc_lib_no_program">应用已不知道该用哪个文件启动这个游戏。请找到游戏所在的文件夹，然后点启动游戏的文件（通常是 .exe 文件）。游戏存档仍然都在。</string>
     <string name="agvn_nc_lib_pick_program">重新选择启动文件</string>
+    <string name="agvn_nc_lib_copy_failed">没能复制这个游戏。手机存储可能已满，请清理一些空间后再试。</string>
+    <string name="agvn_nc_lib_installed_there">这个游戏安装在运行环境“%1$s”的 C: 盘里，只能在那里运行。</string>
+    <string name="agvn_nc_lib_move_taken">运行环境“%1$s”里已有名为“%2$s”的游戏。请先给其中一个游戏改名，再移动。</string>
+    <string name="agvn_nc_lib_moving">正在移动游戏和存档…</string>
+    <string name="agvn_nc_lib_move_failed">没能移动这个游戏。手机存储可能已满，请清理一些空间后再试。游戏和存档仍在原处。</string>
 </resources>

@@ -5,4 +5,9 @@
     <string name="agvn_nc_lib_no_program_start">This game has no file to start. Tap the game in the library to pick the file again.</string>
     <string name="agvn_nc_lib_no_program">The app no longer knows which file starts this game. Find the game\'s folder, then tap the file that starts it (usually an .exe file). Your saves are still there.</string>
     <string name="agvn_nc_lib_pick_program">Pick the file again</string>
+    <string name="agvn_nc_lib_copy_failed">The game could not be duplicated. Your phone\'s storage may be full: free some space and try again.</string>
+    <string name="agvn_nc_lib_installed_there">This game is installed on drive C: of the environment “%1$s”, so it only runs there.</string>
+    <string name="agvn_nc_lib_move_taken">The environment “%1$s” already has a game called “%2$s”. Rename one of the two games, then move it again.</string>
+    <string name="agvn_nc_lib_moving">Moving the game and its saves…</string>
+    <string name="agvn_nc_lib_move_failed">The game could not be moved. Your phone\'s storage may be full: free some space and try again. The game and your saves are still where they were.</string>
 </resources>

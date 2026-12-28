@@ -216,6 +216,7 @@ public class ContainerManager {
         dstContainer.setDesktopTheme(srcContainer.getDesktopTheme());
         dstContainer.setWineVersion(srcContainer.getWineVersion());
         dstContainer.saveData();
+        com.winlator.cmod.agvn.AgvnDuplicate.split(dstContainer, containers); // AGVN: its games are games of their own
 
         maxContainerId = Math.max(maxContainerId, id);
         containers.add(dstContainer);

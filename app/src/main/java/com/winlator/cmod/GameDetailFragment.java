@@ -30,7 +30,7 @@ import com.winlator.cmod.ui.shortcut.ShortcutSettingsComposeDialog;
 import java.io.File;
 
 public class GameDetailFragment extends Fragment {
-    private final String shortcutPath;
+    private String shortcutPath;
     private Shortcut shortcut;
 
     public GameDetailFragment() {
@@ -138,6 +138,15 @@ public class GameDetailFragment extends Fragment {
     private Shortcut reloadShortcut() {
         shortcut = com.winlator.cmod.agvn.AgvnShortcutReload.of(shortcut);
         return shortcut;
+    }
+
+    /** AGVN: the card of this game has another environment or name now ({@code now}): the page goes on with it. */
+    public void follow(Shortcut now) {
+        shortcut = now;
+        shortcutPath = now.file.getPath();
+        if (!isAdded() || isStateSaved()) return;
+        getParentFragmentManager().beginTransaction().detach(this).commitNow();
+        getParentFragmentManager().beginTransaction().attach(this).commitNow();
     }
 
     private void runShortcut() {

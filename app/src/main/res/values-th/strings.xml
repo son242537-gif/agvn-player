@@ -48,7 +48,7 @@
     <string name="do_you_want_to_duplicate_this_preset">ทำสำเนาพรีเซ็ตนี้?</string>
     <string name="do_you_want_to_remove_this_container">ลบสภาพแวดล้อมนี้?</string>
     <string name="do_you_want_to_duplicate_this_container">ทำสำเนาสภาพแวดล้อมนี้?</string>
-    <string name="do_you_want_to_remove_this_shortcut">ลบเกมนี้ออกจากคลังเกม?</string>
+    <string name="do_you_want_to_remove_this_shortcut">ลบเกมนี้ออกจากคลังเกม?\nไฟล์เกมและเซฟยังอยู่ในเครื่อง จะหายไปเฉพาะการตั้งค่าที่คุณปรับไว้สำหรับเกมนี้</string>
     <string name="do_you_want_to_remove_this_controller">ลบจอยนี้?</string>
     <string name="do_you_want_to_remove_this_wine_version">ต้องการลบ Wine เวอร์ชันนี้ไหม?</string>
     <string name="do_you_want_to_remove_this_preset">ลบพรีเซ็ตนี้?</string>

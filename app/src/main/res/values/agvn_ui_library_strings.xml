@@ -49,11 +49,11 @@
     <string name="agvn_ui_library_remove">Xóa</string>
     <string name="agvn_ui_library_picked">Đã chọn</string>
     <string name="agvn_ui_library_not_picked">Chưa chọn</string>
-    <string name="agvn_ui_library_remove_many_question">Xóa %1$d game đã chọn khỏi thư viện?\nFile game vẫn còn trong máy.</string>
+    <string name="agvn_ui_library_remove_many_question">Xóa %1$d game đã chọn khỏi thư viện?\nTệp game và save vẫn còn trong máy. Chỉ mất cài đặt bạn đã chỉnh cho các game này.</string>
     <string name="agvn_ui_library_removed_many">Đã xóa %1$d game khỏi thư viện.</string>
-    <string name="agvn_ui_library_shortcut_removed">Đã xóa lối tắt.</string>
+    <string name="agvn_ui_library_shortcut_removed">Đã xóa game khỏi thư viện.</string>
     <string name="agvn_ui_library_pick_environment">Chọn môi trường chạy</string>
-    <string name="agvn_ui_library_cloned">Đã nhân bản xong.</string>
+    <string name="agvn_ui_library_cloned">Đã nhân bản thành “%1$s”.</string>
     <string name="agvn_ui_library_icon_updated">Đã cập nhật biểu tượng!</string>
     <string name="agvn_ui_library_icon_save_error">Lỗi khi lưu biểu tượng</string>
     <string name="agvn_ui_library_device_unsupported">Rất tiếc, thiết bị của bạn có thể không được hỗ trợ</string>
@@ -128,7 +128,7 @@
     <string name="agvn_ui_library_environment">Môi trường chạy</string>
     <string name="agvn_ui_library_cat_advanced">Nâng cao</string>
     <string name="agvn_ui_library_install_failed">Không cài được %1$s</string>
-    <string name="agvn_ui_library_copied_to">Đã chép lối tắt sang %1$s</string>
+    <string name="agvn_ui_library_moved_to">Đã chuyển game sang %1$s</string>
     <string name="agvn_ui_library_name">Tên</string>
     <string name="agvn_ui_library_create_environment">Tạo môi trường chạy</string>
     <string name="agvn_ui_library_enter_environment">Vào môi trường chạy</string>

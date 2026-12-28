@@ -75,6 +75,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
+import com.winlator.cmod.GameDetailFragment
 import com.winlator.cmod.R
 import com.winlator.cmod.ShortcutsFragment
 import com.winlator.cmod.XrActivity
@@ -512,9 +513,10 @@ internal fun ShortcutEditorV2(fragment: Fragment, shortcut: Shortcut, close: () 
     fun changeContainer(targetId: Int) {
         val target = containers.firstOrNull { it.id == targetId } ?: return
         if (target.id == state.container.id) return
-        if (shortcut.cloneToContainer(target)) {
-            Toast.makeText(context, context.getString(R.string.agvn_ui_library_copied_to, target.name), Toast.LENGTH_SHORT).show()
-            if (fragment is ShortcutsFragment && fragment.isAdded) fragment.loadShortcutsList()
+        // AGVN: the game goes there, with its saves; it was copied, and stayed here as well
+        com.winlator.cmod.agvn.AgvnChangeEnvironment.start(fragment.activity ?: return, shortcut, target) { moved ->
+            Toast.makeText(context, context.getString(R.string.agvn_ui_library_moved_to, target.name), Toast.LENGTH_SHORT).show()
+            showCardV2(fragment, moved)
             close()
         }
     }
@@ -1335,6 +1337,14 @@ private fun parseShortcutComponentsV2(raw: String): Map<String, Int> {
     }
     shortcutComponentRowsV2.forEach { (key, _) -> result.putIfAbsent(key, 0) }
     return result
+}
+
+/** AGVN: the screen the settings were opened from goes on with the game's card as it is [now]. */
+private fun showCardV2(fragment: Fragment, now: Shortcut) {
+    when (fragment) {
+        is ShortcutsFragment -> fragment.follow(now)
+        is GameDetailFragment -> fragment.follow(now)
+    }
 }
 
 private fun renameShortcutV2(shortcut: Shortcut, requested: String) {

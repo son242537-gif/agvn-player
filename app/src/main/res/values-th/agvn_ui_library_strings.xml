@@ -46,11 +46,11 @@
     <string name="agvn_ui_library_remove">ลบ</string>
     <string name="agvn_ui_library_picked">เลือกแล้ว</string>
     <string name="agvn_ui_library_not_picked">ยังไม่ได้เลือก</string>
-    <string name="agvn_ui_library_remove_many_question">ลบ %1$d เกมที่เลือกออกจากคลังเกม?\nไฟล์เกมยังอยู่ในเครื่อง</string>
+    <string name="agvn_ui_library_remove_many_question">ลบ %1$d เกมที่เลือกออกจากคลังเกม?\nไฟล์เกมและเซฟยังอยู่ในเครื่อง จะหายไปเฉพาะการตั้งค่าที่คุณปรับไว้สำหรับเกมเหล่านี้</string>
     <string name="agvn_ui_library_removed_many">ลบ %1$d เกมออกจากคลังเกมแล้ว</string>
     <string name="agvn_ui_library_shortcut_removed">ลบเกมแล้ว</string>
     <string name="agvn_ui_library_pick_environment">เลือกสภาพแวดล้อม</string>
-    <string name="agvn_ui_library_cloned">ทำสำเนาเสร็จแล้ว</string>
+    <string name="agvn_ui_library_cloned">ทำสำเนาเป็น “%1$s” แล้ว</string>
     <string name="agvn_ui_library_icon_updated">อัปเดตไอคอนแล้ว!</string>
     <string name="agvn_ui_library_icon_save_error">บันทึกไอคอนไม่สำเร็จ</string>
     <string name="agvn_ui_library_device_unsupported">ขออภัย อุปกรณ์ของคุณอาจไม่รองรับ</string>
@@ -117,7 +117,7 @@
     <string name="agvn_ui_library_environment">สภาพแวดล้อม</string>
     <string name="agvn_ui_library_cat_advanced">ขั้นสูง</string>
     <string name="agvn_ui_library_install_failed">ติดตั้ง %1$s ไม่สำเร็จ</string>
-    <string name="agvn_ui_library_copied_to">คัดลอกเกมไปยัง %1$s แล้ว</string>
+    <string name="agvn_ui_library_moved_to">ย้ายเกมไปยัง %1$s แล้ว</string>
     <string name="agvn_ui_library_name">ชื่อ</string>
     <string name="agvn_ui_library_create_environment">สร้างสภาพแวดล้อม</string>
     <string name="agvn_ui_library_enter_environment">เข้าสู่สภาพแวดล้อม</string>

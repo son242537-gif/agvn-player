@@ -195,7 +195,9 @@ public class ShortcutsFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        if (manager != null && libraryController != null) loadShortcutsList();
+        if (manager == null || libraryController == null) return;
+        manager = new ContainerManager(getContext()); // AGVN: with an environment made meanwhile, whose games were not shown
+        loadShortcutsList();
     }
 
     @Nullable
@@ -803,12 +805,10 @@ public class ShortcutsFragment extends Fragment {
             for (int i = 0; i < containers.size(); i++) {
                 containerNames[i] = containers.get(i).getName();
             }
-            builder.setItems(containerNames, (dialog, which) -> {
-                if (shortcut.cloneToContainer(containers.get(which))) {
-                    Toast.makeText(context, R.string.agvn_ui_library_cloned, Toast.LENGTH_SHORT).show();
-                    loadShortcutsList();
-                }
-            });
+            builder.setItems(containerNames, (dialog, which) -> // AGVN: a game of its own, "name (2)"
+                    com.winlator.cmod.agvn.AgvnDuplicate.start(requireActivity(), shortcut, containers.get(which), () -> {
+                        if (isAdded()) loadShortcutsList();
+                    }));
             builder.show();
         }
         else if (LibraryComposeHost.ACTION_HOME.equals(action)) {
@@ -1118,9 +1118,17 @@ public class ShortcutsFragment extends Fragment {
             new File(basePath + ".bat").delete();
         } catch (Exception ignored) {}
 
-        if (fileDeleted) disableShortcutOnScreen(context, shortcut);
+        if (fileDeleted) DYNAMIC_SHORTCUT_EXECUTOR.execute(() -> { // AGVN: not the icon of a copy that shares its id
+            if (!com.winlator.cmod.agvn.AgvnDuplicate.hasTwin(context, shortcut)) disableShortcutOnScreen(context, shortcut);
+        });
         if (fileDeleted) com.winlator.cmod.agvn.AgvnGoodConfig.forget(context, shortcut); // AGVN: no "Tự sửa lỗi" state left for a game added under this name later
         return fileDeleted;
+    }
+
+    /** AGVN: the card of {@code game} has another environment or name now: the library shows it, picked as before. */
+    public void follow(Shortcut game) {
+        if (libraryController != null) libraryController.setSelectedShortcutPath(game.file.getPath());
+        if (isAdded()) loadShortcutsList();
     }
 
     /** AGVN: the games picked in the library ("Chọn nhiều game"), removed after one question. */

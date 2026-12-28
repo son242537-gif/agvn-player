@@ -46,11 +46,11 @@
     <string name="agvn_ui_library_remove">Alisin</string>
     <string name="agvn_ui_library_picked">Napili</string>
     <string name="agvn_ui_library_not_picked">Hindi napili</string>
-    <string name="agvn_ui_library_remove_many_question">Alisin sa library ang %1$d napiling game?\nMananatili sa phone ang mga file ng game.</string>
+    <string name="agvn_ui_library_remove_many_question">Alisin sa library ang %1$d napiling game?\nMananatili sa phone ang mga file ng game at ang mga save. Ang mawawala lang ay ang mga setting na binago mo para sa mga game na ito.</string>
     <string name="agvn_ui_library_removed_many">Naalis sa library ang %1$d game.</string>
     <string name="agvn_ui_library_shortcut_removed">Naalis ang game.</string>
     <string name="agvn_ui_library_pick_environment">Pumili ng environment</string>
-    <string name="agvn_ui_library_cloned">Na-duplicate na.</string>
+    <string name="agvn_ui_library_cloned">Na-duplicate bilang “%1$s”.</string>
     <string name="agvn_ui_library_icon_updated">Na-update ang icon!</string>
     <string name="agvn_ui_library_icon_save_error">Hindi ma-save ang icon</string>
     <string name="agvn_ui_library_device_unsupported">Paumanhin, maaaring hindi suportado ang device mo</string>
@@ -117,7 +117,7 @@
     <string name="agvn_ui_library_environment">Environment</string>
     <string name="agvn_ui_library_cat_advanced">Advanced</string>
     <string name="agvn_ui_library_install_failed">Hindi ma-install ang %1$s</string>
-    <string name="agvn_ui_library_copied_to">Nakopya ang game sa %1$s</string>
+    <string name="agvn_ui_library_moved_to">Nailipat ang game sa %1$s</string>
     <string name="agvn_ui_library_name">Pangalan</string>
     <string name="agvn_ui_library_create_environment">Gumawa ng environment</string>
     <string name="agvn_ui_library_enter_environment">Pumasok sa environment</string>

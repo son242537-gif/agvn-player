@@ -5,4 +5,9 @@
     <string name="agvn_nc_lib_no_program_start">เกมนี้ยังไม่มีไฟล์สำหรับเปิดเกม แตะเกมในคลังเกมเพื่อเลือกไฟล์ใหม่</string>
     <string name="agvn_nc_lib_no_program">แอปไม่รู้แล้วว่าต้องเปิดไฟล์ไหนเพื่อเล่นเกมนี้ หาโฟลเดอร์ของเกม แล้วแตะไฟล์ที่ใช้เปิดเกม (มักเป็นไฟล์ .exe) เซฟของเกมยังอยู่ครบ</string>
     <string name="agvn_nc_lib_pick_program">เลือกไฟล์เปิดเกมใหม่</string>
+    <string name="agvn_nc_lib_copy_failed">ทำสำเนาเกมไม่สำเร็จ ที่เก็บข้อมูลของเครื่องอาจเต็ม ลองลบบางอย่างออกแล้วลองใหม่</string>
+    <string name="agvn_nc_lib_installed_there">เกมนี้ติดตั้งอยู่ในไดรฟ์ C: ของสภาพแวดล้อม “%1$s” จึงเล่นได้เฉพาะที่นั่น</string>
+    <string name="agvn_nc_lib_move_taken">สภาพแวดล้อม “%1$s” มีเกมชื่อ “%2$s” อยู่แล้ว เปลี่ยนชื่อเกมใดเกมหนึ่ง แล้วค่อยย้ายอีกครั้ง</string>
+    <string name="agvn_nc_lib_moving">กำลังย้ายเกมและเซฟ…</string>
+    <string name="agvn_nc_lib_move_failed">ย้ายเกมไม่สำเร็จ ที่เก็บข้อมูลของเครื่องอาจเต็ม ลองลบบางอย่างออกแล้วลองใหม่ เกมและเซฟยังอยู่ที่เดิม</string>
 </resources>

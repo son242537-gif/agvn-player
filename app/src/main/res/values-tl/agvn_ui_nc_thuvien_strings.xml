@@ -5,4 +5,9 @@
     <string name="agvn_nc_lib_no_program_start">Walang file na bubuksan ang game na ito. I-tap ang game sa library para piliin ulit ang file.</string>
     <string name="agvn_nc_lib_no_program">Hindi na alam ng app kung aling file ang magpapatakbo sa game na ito. Hanapin ang folder ng game, saka i-tap ang file na nagpapatakbo rito (kadalasan ay .exe file). Nandoon pa rin ang mga save mo.</string>
     <string name="agvn_nc_lib_pick_program">Piliin ulit ang file</string>
+    <string name="agvn_nc_lib_copy_failed">Hindi na-duplicate ang game. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit.</string>
+    <string name="agvn_nc_lib_installed_there">Naka-install ang game na ito sa drive C: ng environment na “%1$s”, kaya doon lang ito tumatakbo.</string>
+    <string name="agvn_nc_lib_move_taken">May game nang tinatawag na “%2$s” sa environment na “%1$s”. Palitan ang pangalan ng isa sa dalawang game, saka ilipat ulit.</string>
+    <string name="agvn_nc_lib_moving">Inililipat ang game at ang mga save…</string>
+    <string name="agvn_nc_lib_move_failed">Hindi nailipat ang game. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit. Nasa dati pa ring lugar ang game at ang mga save.</string>
 </resources>

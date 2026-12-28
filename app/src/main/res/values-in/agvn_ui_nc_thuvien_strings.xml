@@ -5,4 +5,9 @@
     <string name="agvn_nc_lib_no_program_start">Game ini belum punya file untuk dijalankan. Ketuk game di pustaka untuk memilihnya lagi.</string>
     <string name="agvn_nc_lib_no_program">Aplikasi tidak tahu lagi file mana yang menjalankan game ini. Cari folder game, lalu ketuk file yang menjalankannya (biasanya file .exe). Save game tetap ada.</string>
     <string name="agvn_nc_lib_pick_program">Pilih lagi file game</string>
+    <string name="agvn_nc_lib_copy_failed">Game gagal digandakan. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.</string>
+    <string name="agvn_nc_lib_installed_there">Game ini terpasang di drive C: lingkungan “%1$s”, jadi hanya bisa berjalan di sana.</string>
+    <string name="agvn_nc_lib_move_taken">Lingkungan “%1$s” sudah punya game bernama “%2$s”. Ganti nama salah satu game, lalu pindahkan lagi.</string>
+    <string name="agvn_nc_lib_moving">Memindahkan game dan save…</string>
+    <string name="agvn_nc_lib_move_failed">Game gagal dipindahkan. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi. Game dan save tetap di tempat semula.</string>
 </resources>
