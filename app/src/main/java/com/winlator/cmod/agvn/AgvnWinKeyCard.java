@@ -93,7 +93,8 @@ final class AgvnWinKeyCard {
 
     private void show(boolean byItself) {
         InputControlsView view = activity.getInputControlsView();
-        ControlsProfile set = view != null && view.getVisibility() == View.VISIBLE ? view.getProfile() : null;
+        boolean on = view != null && view.getVisibility() == View.VISIBLE && !view.agvnPadPlays();
+        ControlsProfile set = on ? view.getProfile() : null;
         List<AgvnKeyCard.Key> keys = set != null && view.isShowTouchscreenControls() ? keys(set) : new ArrayList<>();
         Shortcut shortcut = activity.agvnShortcut();
         String engine = shortcut != null ? shortcut.getExtra(AgvnGameImporter.EXTRA_ENGINE) : "";

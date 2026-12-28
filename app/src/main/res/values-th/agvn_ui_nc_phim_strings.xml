@@ -28,4 +28,5 @@
     <string name="agvn_nc_use_jump">กระโดด</string>
     <string name="agvn_nc_use_take">หยิบของ เปิดประตู พูดคุย</string>
     <string name="agvn_nc_use_cheat">เปิดเมนูโกง</string>
+    <string name="agvn_nc_pad_keys_away">กำลังเล่นด้วยจอย จึงซ่อนปุ่มบนจอไว้ก่อน กด 👁 เพื่อแสดงอีกครั้ง</string>
 </resources>

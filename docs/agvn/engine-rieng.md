@@ -45,6 +45,9 @@ Anh Sơn quyết định ngày 02/10/2026:
       Enter.
   - **Thanh trên cùng:** ⌨ bàn phím Android, ✎ sửa phím, 👁 ẩn/hiện phím (nhớ theo từng game), ☰ menu. Thanh tự ẩn
     sau 3 giây như ở game Windows.
+  - **Chơi bằng tay cầm** (sau bản 0.1.148, cả game Windows; `AgvnPadPlay`): bấm nút đầu tiên trên tay cầm thật thì
+    phím ảo tạm ẩn và app báo một dòng, rút tay cầm thì phím hiện lại. Phím đã ẩn bằng 👁 thì vẫn ẩn. Bấm 👁 Hiện
+    lúc tay cầm đang nối thì từ đó phím ở lại trên màn hình trong game này, tới khi bấm 👁 Ẩn.
   - **Không còn cây viết ✎ ở góc trên bên trái** (có từ 03/10/2026; anh Sơn bỏ ngày 31/10/2026 vì khi chơi game hành
     động, ngón cái hay chạm nhầm vào nó). Sửa phím ngay trên game bằng nút ✎ của thanh trên cùng, hoặc trong menu bên
     trái. HUD về lại góc trên bên trái.

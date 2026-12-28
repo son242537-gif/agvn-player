@@ -33,6 +33,17 @@ final class AgvnLightPrefs {
         save();
     }
 
+    /** True when the player keeps this game's keys on the screen with a gamepad ({@link AgvnPadPlay}). */
+    boolean padKeys(String game) {
+        return "1".equals(props.getProperty("padKeys." + game));
+    }
+
+    void setPadKeys(String game, boolean keep) {
+        if (keep) props.setProperty("padKeys." + game, "1");
+        else props.remove("padKeys." + game);
+        save();
+    }
+
     /** True once "Tua nhanh" was added to this game's keys, or offered to keys the player arranged. */
     boolean fastOffered(String game) {
         return "1".equals(props.getProperty("fast." + game));

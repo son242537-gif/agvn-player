@@ -21,7 +21,7 @@ import java.io.File;
  * bar's ✎. [🗂] loads and saves key sets ({@link AgvnLightSets}).
  * The runner (Ren'Py, RPG Maker XP/VX/VX Ace, Godot, HTML) is the {@link Host}. All calls on the UI thread.
  */
-public final class AgvnLightTools {
+public final class AgvnLightTools implements AgvnPadPlay.Keys {
     /** What the toolkit asks of the game's runner. */
     interface Host {
         /** An on-screen key's binding (KEY_..., MOUSE_..., as in the .icp) pressed or released. */
@@ -78,6 +78,8 @@ public final class AgvnLightTools {
     final AgvnLightKeys keys;
     /** "Tua nhanh"; null for a runner without it. */
     final AgvnFastKey fast;
+    /** Takes the keys off the screen while a gamepad plays. */
+    final AgvnPadPlay pad;
     private final AgvnLightHud hud;
     private final AgvnLightBar bar;
     private final AgvnLightMenu menu;
@@ -124,6 +126,8 @@ public final class AgvnLightTools {
         menu = new AgvnLightMenu(this, this.gameName);
         if (prefs.hud()) hud.start();
         bar.update(keysShown());
+        pad = new AgvnPadPlay(this, prefs.padKeys(game));
+        pad.watch(activity, true);
         slow = new AgvnLightSlow(activity, host); // "Tự sửa lỗi": a game slow for a minute says why
         slow.start();
     }
@@ -153,12 +157,14 @@ public final class AgvnLightTools {
         if (fast != null) fast.stop();
         hud.stop();
         slow.stop();
+        pad.watch(activity, false);
         if (activity.isFinishing()) AgvnLightSession.ended(activity); // before the library comes back and reads it
     }
 
     void onResume() {
         if (prefs.hud()) hud.start();
         slow.start();
+        pad.watch(activity, true);
     }
 
     void openMenu() {
@@ -180,7 +186,26 @@ public final class AgvnLightTools {
         if (!shown) keys.releaseAll();
         keys.setVisibility(shown ? View.VISIBLE : View.GONE);
         prefs.setKeysHidden(game, !shown);
+        pad.picked(shown);
         bar.update(shown);
+    }
+
+    @Override
+    public boolean shown() {
+        return keysShown() && !editor.active();
+    }
+
+    @Override
+    public void away(boolean away, int device) {
+        if (away) keys.releaseAll();
+        keys.setVisibility(away ? View.GONE : View.VISIBLE);
+        bar.update(!away);
+        if (away && !menu.isOpen()) bar.reveal(); // the player is told of [👁]
+    }
+
+    @Override
+    public void keep(boolean keep) {
+        prefs.setPadKeys(game, keep);
     }
 
     void toggleKeys() {
@@ -209,6 +234,7 @@ public final class AgvnLightTools {
         if (menu.isOpen()) menu.close();
         bar.suspend();
         if (fast != null) fast.stop(); // its sign is where the editor's [Xong] is on a narrow screen
+        pad.over();
         editor.start();
     }
 

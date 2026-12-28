@@ -28,4 +28,5 @@
     <string name="agvn_nc_use_jump">跳跃</string>
     <string name="agvn_nc_use_take">拾取、开门、对话</string>
     <string name="agvn_nc_use_cheat">打开作弊菜单</string>
+    <string name="agvn_nc_pad_keys_away">你正在使用手柄，虚拟按键已暂时隐藏。点 👁 可重新显示。</string>
 </resources>

@@ -28,4 +28,5 @@
     <string name="agvn_nc_use_jump">lompat</string>
     <string name="agvn_nc_use_take">ambil, buka pintu, bicara</string>
     <string name="agvn_nc_use_cheat">buka menu cheat</string>
+    <string name="agvn_nc_pad_keys_away">Sedang bermain dengan kontroler, jadi tombol layar disembunyikan dulu. Ketuk 👁 untuk menampilkannya lagi.</string>
 </resources>

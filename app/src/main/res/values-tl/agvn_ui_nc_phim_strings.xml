@@ -28,4 +28,5 @@
     <string name="agvn_nc_use_jump">tumalon</string>
     <string name="agvn_nc_use_take">pumulot, magbukas ng pinto, makipag-usap</string>
     <string name="agvn_nc_use_cheat">buksan ang cheat menu</string>
+    <string name="agvn_nc_pad_keys_away">Controller ang gamit mo, kaya nakatago muna ang on-screen keys. Pindutin ang 👁 para ipakita ulit.</string>
 </resources>

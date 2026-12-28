@@ -28,4 +28,5 @@
     <string name="agvn_nc_use_jump">jump</string>
     <string name="agvn_nc_use_take">pick up, open doors, talk</string>
     <string name="agvn_nc_use_cheat">open the cheat table</string>
+    <string name="agvn_nc_pad_keys_away">You are playing with a controller, so the on-screen keys are hidden for now. Tap 👁 to show them again.</string>
 </resources>

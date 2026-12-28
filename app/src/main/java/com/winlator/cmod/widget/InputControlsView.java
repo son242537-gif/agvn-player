@@ -74,6 +74,8 @@ public class InputControlsView extends View {
     private Timer mouseMoveTimer;
     private final PointF mouseMoveOffset = new PointF();
     private boolean showTouchscreenControls = true;
+    // AGVN: takes the keys off the screen while a gamepad plays (agvn/AgvnPadPlay); null where no game runs
+    public com.winlator.cmod.agvn.AgvnPadPlay agvnPad;
     private int activeTouchPointerCount = 0;
 
     private Handler timeoutHandler; // Reference to the activity's timeout handler
@@ -208,7 +210,7 @@ public class InputControlsView extends View {
             stickElement.draw(canvas);
         }
 
-        if (profile != null && showTouchscreenControls && !isFocusedOnStick()) {
+        if (profile != null && showTouchscreenControls && !agvnPadPlays() && !isFocusedOnStick()) {
             if (!profile.isElementsLoaded()) profile.loadElements(this);
             canvas.getClipBounds(drawClip);
             for (ControlElement element : profile.getElements()) {
@@ -437,11 +439,18 @@ public class InputControlsView extends View {
 
     public synchronized void setProfile(ControlsProfile profile) {
         releaseElements(); // AGVN: a latched toggle ("Tua" = Ctrl) or held key must not stay pressed when the profile changes or hides
+        if (agvnPad != null) agvnPad.over(); // AGVN
         if (profile != null) {
             this.profile = profile;
             deselectAllElements();
         }
         else this.profile = null;
+    }
+
+    // AGVN: away for a gamepad: the keys are not drawn and a finger goes to the game. The view stays, with its focus,
+    // because the sticks of a gamepad bound to keys come in through it
+    public boolean agvnPadPlays() {
+        return agvnPad != null && agvnPad.away();
     }
 
     public boolean isShowTouchscreenControls() {
@@ -645,6 +654,7 @@ public class InputControlsView extends View {
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
+        if (agvnPadPlays()) return false; // AGVN
 
         boolean hapticsEnabled = preferences.getBoolean("touchscreen_haptics_enabled", true);
 
@@ -804,6 +814,7 @@ public class InputControlsView extends View {
     }
 
     public boolean onKeyEvent(KeyEvent event) {
+        if (agvnPad != null) agvnPad.on(event, getContext()); // AGVN
         if (profile != null && event.getRepeatCount() == 0) {
             ExternalController controller = profile.getController(event.getDeviceId());
             

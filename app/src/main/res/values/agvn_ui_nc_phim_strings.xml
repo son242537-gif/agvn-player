@@ -28,4 +28,5 @@
     <string name="agvn_nc_use_jump">nhảy</string>
     <string name="agvn_nc_use_take">nhặt, mở cửa, nói chuyện</string>
     <string name="agvn_nc_use_cheat">mở bảng cheat</string>
+    <string name="agvn_nc_pad_keys_away">Đang chơi bằng tay cầm nên phím ảo tạm ẩn. Bấm 👁 để hiện lại.</string>
 </resources>
