@@ -462,6 +462,20 @@ Từ bản 0.1.39 (`AgvnGracefulExit`). Phiếu ngày 08/10/2026: khách cập n
 - **Nhật ký:** `su-kien.txt` có `Thoát: game tự đóng sau … ms`, `Thoát: game mở hộp hỏi khi đóng, app tắt game`,
   `Thoát: người chơi bấm "Tắt ngay" sau … ms` hoặc `Thoát: game không tự đóng sau 5 giây, app tắt game`.
 
+## Game đứng, app không đứng theo (game Windows)
+
+Wine đọc sự kiện (chạm, phím, đổi cửa sổ) ở luồng của chính cửa sổ game. Game đang nạp ở luồng đó, hoặc đang tạm dừng
+(⏸), thì không đọc gì. Trước đây X server của app gửi từng sự kiện bằng lệnh ghi phải chờ chỗ trống: sau vài trăm sự
+kiện (vài giây kéo ngón tay), luồng giao diện đứng chờ game và giữ luôn khoá cửa sổ mà mọi tiến trình khác cần, nên cả
+app đứng theo.
+
+- **Cách sửa** (`AgvnClientQueue`): không luồng nào chờ nữa. Phần game chưa nhận được giữ lại theo đúng thứ tự, gửi tiếp
+  khi game đọc trở lại. Phím, cú bấm, sự kiện cửa sổ và câu trả lời của X server không bao giờ bị bỏ. Chỉ một lần dời
+  chuột bị thay, và chỉ khi sự kiện ngay sau nó là một lần dời mới hơn trong cùng cửa sổ, cùng nút đang giữ: game mất
+  đoạn đường ở giữa, không mất vị trí con trỏ hay vị trí lúc bấm.
+- **Quay lại cách cũ:** đặt `AGVN_XQUEUE=0` trong biến môi trường của game.
+- **Thử:** `scripts/agvn/winhandler/test/sleeper.c`, một game cố tình đứng 20 giây sau cú chạm đầu.
+
 ## Bàn phím, chuột ngoài (game Windows)
 
 Từ bản 0.1.32 (`AgvnInputDevices`). Phiếu ngày 08/10/2026: Av Director Life (Unreal) trên Lenovo TB321FU, bản 0.1.30.

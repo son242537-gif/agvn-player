@@ -13,6 +13,8 @@ public class XOutputStream {
     public final ClientSocket clientSocket;
     private final ReentrantLock lock = new ReentrantLock();
     private int ancillaryFd = -1;
+    /** AGVN: set for the X server's clients: one that does not read keeps no thread waiting. */
+    public com.winlator.cmod.agvn.AgvnClientQueue agvnQueue;
 
     public XOutputStream(int initialCapacity) {
         this(null, initialCapacity);
@@ -95,6 +97,8 @@ public class XOutputStream {
             if (ancillaryFd != -1) {
                 clientSocket.sendAncillaryMsg(buffer, ancillaryFd);
                 ancillaryFd = -1;
+            } else if (agvnQueue != null) { // AGVN
+                agvnQueue.send(buffer);
             } else {
                 clientSocket.write(buffer);
             }

@@ -1,0 +1,52 @@
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+/* Test game for agvn/AgvnClientQueue: after the first click it reads no event for 20 seconds (or as many as its
+   argument says), as a game that loads in its window's thread does. Then it shows what reached it, and writes that to
+   sleeper.log when it closes. Drag over it and tap it while it sleeps. Pass: the app's own bar and menu work all the
+   while, "presses" and "releases" are the taps made, and "last" is where the finger was last.
+   Build: x86_64-w64-mingw32-gcc -O2 -mwindows -o sleeper.exe sleeper.c -lgdi32 */
+#include <windows.h>
+#include <stdio.h>
+#include <stdlib.h>
+static int seconds = 20, awake, moves, presses, releases, x, y;
+static void result(char *text) {
+  sprintf(text, "moves %d\npresses %d\nreleases %d\nlast %d,%d\n", moves, presses, releases, x, y);
+}
+static LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
+  char text[200];
+  if (m == WM_MOUSEMOVE || m == WM_LBUTTONDOWN || m == WM_LBUTTONUP) {
+    x = (short)LOWORD(l); y = (short)HIWORD(l);
+    if (m == WM_MOUSEMOVE) moves++; else if (m == WM_LBUTTONDOWN) presses++; else releases++;
+    if (m == WM_LBUTTONUP && !awake) { /* the first click is over */
+      HDC dc = GetDC(h);
+      sprintf(text, "Asleep for %d seconds: drag here, tap here, use the app's menu.", seconds);
+      TextOutA(dc, 20, 60, text, lstrlenA(text));
+      ReleaseDC(h, dc); GdiFlush();
+      Sleep(seconds * 1000);
+      awake = 1; moves = presses = releases = 0;
+    }
+    InvalidateRect(h, NULL, TRUE);
+  } else if (m == WM_PAINT) {
+    PAINTSTRUCT ps; RECT r = {20, 20, 620, 460}; HDC dc = BeginPaint(h, &ps);
+    if (awake) result(text); else lstrcpyA(text, "Tap here: the window then sleeps.");
+    DrawTextA(dc, text, -1, &r, DT_LEFT);
+    EndPaint(h, &ps);
+    return 0;
+  } else if (m == WM_DESTROY) {
+    FILE *out = fopen("sleeper.log", "w");
+    result(text);
+    if (out) { fputs(text, out); fclose(out); }
+    PostQuitMessage(0);
+  }
+  return DefWindowProcW(h, m, w, l);
+}
+int WINAPI WinMain(HINSTANCE inst, HINSTANCE p, LPSTR c, int n) {
+  if (atoi(c) > 0) seconds = atoi(c);
+  WNDCLASSW wc = {0}; wc.lpfnWndProc = proc; wc.hInstance = inst; wc.lpszClassName = L"sleeper";
+  wc.hCursor = LoadCursor(NULL, IDC_ARROW); wc.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+  RegisterClassW(&wc);
+  HWND hwnd = CreateWindowW(L"sleeper", L"sleeper", WS_OVERLAPPEDWINDOW, 0, 0, 640, 480, NULL, NULL, inst, NULL);
+  ShowWindow(hwnd, n);
+  MSG msg;
+  while (GetMessageW(&msg, NULL, 0, 0) > 0) { TranslateMessage(&msg); DispatchMessageW(&msg); }
+  return 0;
+}

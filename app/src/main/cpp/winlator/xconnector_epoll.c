@@ -69,6 +69,11 @@ Java_com_winlator_cmod_xconnector_XConnectorEpoll_doEpollIndefinitely(JNIEnv *en
     // broken", Rj01608199 on a vivo V2403A, 16/10/2026).
     if (numFds < 0) return errno == EINTR ? JNI_TRUE : JNI_FALSE;
     for (int i = 0; i < numFds; i++) {
+        if (events[i].events & EPOLLOUT) { // AGVN: a client that was behind takes data again (agvnWatchWritable)
+            jmethodID handleWritable = (*env)->GetMethodID(env, cls, "agvnHandleWritable", "(I)V");
+            (*env)->CallVoidMethod(env, obj, handleWritable, events[i].data.fd);
+            if (!(events[i].events & EPOLLIN)) continue;
+        }
         if (events[i].data.fd == serverFd) {
             int clientFd = accept(serverFd, NULL, NULL);
             if (clientFd >= 0) {
@@ -109,6 +114,16 @@ Java_com_winlator_cmod_xconnector_XConnectorEpoll_removeFdFromEpoll(JNIEnv *env,
     epoll_ctl(epollFd, EPOLL_CTL_DEL, fd, NULL);
 }
 
+// AGVN: also wake while the client's socket takes data: something waits for it (agvn/AgvnClientQueue)
+JNIEXPORT void JNICALL
+Java_com_winlator_cmod_xconnector_XConnectorEpoll_agvnWatchWritable(JNIEnv *env, jobject obj,
+                                                               jint epollFd, jint fd, jboolean on) {
+    struct epoll_event event;
+    event.data.fd = fd;
+    event.events = on ? EPOLLIN | EPOLLOUT : EPOLLIN;
+    epoll_ctl(epollFd, EPOLL_CTL_MOD, fd, &event);
+}
+
 JNIEXPORT jint JNICALL
 Java_com_winlator_cmod_xconnector_ClientSocket_read(JNIEnv *env, jobject obj, jint fd, jobject data,
                                                jint offset, jint length) {
@@ -121,6 +136,16 @@ Java_com_winlator_cmod_xconnector_ClientSocket_write(JNIEnv *env, jobject obj, j
                                                 jint length) {
     char *dataAddr = (*env)->GetDirectBufferAddress(env, data);
     return write(fd, dataAddr, length);
+}
+
+// AGVN: sends what the client takes now, never waits for it: 0 when its socket is full, -1 when it is gone
+JNIEXPORT jint JNICALL
+Java_com_winlator_cmod_xconnector_ClientSocket_agvnSend(JNIEnv *env, jobject obj, jint fd, jobject data,
+                                                   jint offset, jint length) {
+    char *dataAddr = (*env)->GetDirectBufferAddress(env, data);
+    int sent = send(fd, dataAddr + offset, length, MSG_DONTWAIT | MSG_NOSIGNAL);
+    if (sent >= 0) return sent;
+    return errno == EAGAIN || errno == EINTR || errno == ENOBUFS ? 0 : -1;
 }
 
 JNIEXPORT jint JNICALL
