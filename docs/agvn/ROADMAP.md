@@ -4,6 +4,8 @@
 
 ## Phase Overview
 
+This table is the state of 2026-09-28, kept as a record; what came after is in the next section.
+
 | Phase | Name | Dependencies | Effort | Status |
 |-------|------|--------------|--------|--------|
 | 1 | Baseline build (unmodified Ludashi) | — | 4h | ⏸ Local-only setup |
@@ -21,28 +23,30 @@
 **Sequential path:** P1→P2→P3→P4→P5→P6→P7 (shared code files)  
 **Parallel opportunity:** P8 after P2; P9 after P4 (touches no app code)
 
-## Progress after the 10 phases (as of 2026-10-02)
+## Progress after the 10 phases (as of 2026-12-29)
 
-`agvn/main` is at **0.1.5 (code 7)**, the same code as the published tag `v0.1.5`. #53 brought in the release branch
-`agvn/p43-release-0.1.3`. Phones update themselves from GitHub Releases (see `cap-nhat-ung-dung.md`).
+Every phone is offered **0.1.147 (code 161)**; **0.1.148 (code 162)** is the test build. 125 versions came out for every
+phone between 2026-10-01 and 2026-12-19. Phones get them from GitHub Releases, inside the app (`cap-nhat-ung-dung.md`).
+The release branch, what waits on the maintainer and what comes next: [`ban-giao-phien-cloud.md`](./ban-giao-phien-cloud.md).
 
-| Version | Code | Published | What changed (player notes in `docs/agvn/release/`) |
-|---------|------|-----------|------------------------------------------------------|
-| 0.1.0–0.1.2 | 2–4 | Not on GitHub Releases | Phases 2–10, game import, controls, HTML runner, profile catalog, Zink Mesa 25.1.9 (#34) |
-| 0.1.4 | 6 | ✅ 2026-10-01 | In-app update, MF video, saves, `?` help, settings fixes, frame pacing, RAM/heat warnings, multi-game folders |
-| 0.1.5 | 7 | ✅ 2026-10-02 | Partial-copy check for game files, sound in the RPG Maker MV HTML runner |
-
-The stacked PRs for 0.1.4 (#37, #38, #40–#51) are in `agvn/main` through #53 and closed.
+| Versions | Published | What changed (player notes of each version in `docs/agvn/release/`) |
+|----------|-----------|---------------------------------------------------------------------|
+| 0.1.0–0.1.2 | Not on GitHub Releases | Phases 2–10, game import, controls, HTML runner, profile catalog, Zink Mesa 25.1.9 (#34) |
+| 0.1.4–0.1.5 | 1–2 Oct | In-app update, MF video, saves, `?` help, frame pacing, RAM/heat warnings, partial-copy check for game files |
+| 0.1.6–0.1.32 | 2–8 Oct | App under GPL-3. Ren'Py 8, RPG Maker XP/VX/VX Ace and Godot 4 run natively; "Tự sửa lỗi"; .NET games; Proton 10 |
+| 0.1.33–0.1.74 | 9–31 Oct | A new version of a game shares the old one's saves; a second way to install an update; NW.js and Electron games as web games |
+| 0.1.75–0.1.117 | 3 Nov–2 Dec | Six languages (0.1.88); "Thêm từ tệp nén" and "Cách chạy" (0.1.101); SRPG Studio; MIDI |
+| 0.1.118–0.1.120 | 3–5 Dec | EasyRPG (RPG Maker 2000/2003), Ren'Py 7, KiriKiri, old Ruby, Proton 11, RTP from its maker's site; Proton 10 and Wine Mono out of the APK |
+| 0.1.121–0.1.135 | 9–13 Dec | Unreal movies; "Trái đi, phải xoay" in 3D games; a game that twice did not come up is started another way |
+| 0.1.143–0.1.147 | 15–19 Dec | Video recording; the fast file lookup made again (OPPO, OnePlus); map lines on Mali; screen sharing |
+| 0.1.148 | Test build, 22 Dec | The phone's own graphics driver where Turnip does not know the GPU yet |
 
 | Open work | PR / branch | Status |
 |-----------|-------------|--------|
 | DDraw wrapper: restore Wine's ddraw | #39 `agvn/fix-ddraw-restore` | ✅ Done after 0.1.148 in `AgvnDxvkSet`; #39 itself is not needed |
-| CLAUDE.md rule: fix for every game, never for one game | #52 `agvn/p42-every-game-rule` | ⏳ Open, based on 0.1.2 |
-| Game main thread on fast cores + perf hints | `agvn/p44-game-cpu` (no PR) | 🚧 In progress, on 0.1.5 |
-| App under GPL-3.0-or-later (maintainer's decision 2026-10-02); plan for native Ren'Py / RPG Maker XP–VX Ace | `agvn/p49-gpl-license` (no PR) | 🚧 Waiting for the release with the first native engine |
-| Ren'Py 8 games run natively (Ren'Py 8.5.3 Android) | `agvn/p50-renpy8` (on p49, no PR) | 🚧 In progress |
-| Keep games alive; tell a crash from a normal exit | `agvn/p53-game-session` (on p50, no PR) | 🚧 In progress |
-| RPG Maker XP/VX/VX Ace games run natively with mkxp-z (`libmkxp-z.so` built from pinned sources) | `claude/great-goodall-qjemo1` (on p53, no PR) | 🚧 Built and wired in; waiting for device test |
+| CLAUDE.md rule: fix for every game, never for one game | #52 `agvn/p42-every-game-rule` | ✅ In CLAUDE.md since 2026-10-05; #52 itself is not needed |
+| Game main thread on fast cores + perf hints | `agvn/p44-game-cpu` (no PR) | ⏸ Not merged: measured well on the POCO, waits for a MediaTek phone (`hieu-nang-moi-may.md`) |
+| GPL-3, Ren'Py 8, game session, RPG Maker XP/VX/VX Ace | `agvn/p49-gpl-license`, `agvn/p50-renpy8`, `agvn/p53-game-session`, `claude/great-goodall-qjemo1` | ✅ Released in 0.1.6 |
 
 Still open from `handoff-pc.md`:
 - OpenGL games flicker black once a second at low settings. The Zink abort is fixed by #34; the flicker cause is unknown.
@@ -108,9 +112,9 @@ P1 (local)
 
 1. **Claim a phase:** Pick the next unblocked phase from the roadmap.
 2. **Read the phase file:** Open `docs/agvn/phases/phase-NN-<slug>.md` for detailed requirements, code files, and success criteria.
-3. **Implement on a branch:** Create `agvn/pNN-<slug>` based on `agvn/main`; one phase per branch.
+3. **Implement on a branch:** Create `agvn/pNN-<slug>` based on the release branch ([`ban-giao-phien-cloud.md`](./ban-giao-phien-cloud.md)); one phase per branch.
 4. **Include device test checklist:** PR description lists all manual tests + expected results.
-5. **Merge to `agvn/main`:** Maintainer reviews, runs device tests, merges.
+5. **Merge to the release branch:** Maintainer reviews, runs device tests, merges.
 
 ## Key Measurements & Targets
 

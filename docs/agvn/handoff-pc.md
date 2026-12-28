@@ -1,5 +1,8 @@
 # Bàn giao sang PC (30/09/2026)
 
+**Bản cũ, giữ lại để tra.** Nhánh phát hành, số bản và việc đang làm nay ở
+[`ban-giao-phien-cloud.md`](./ban-giao-phien-cloud.md); đừng tách nhánh từ `agvn/main` theo trang này.
+
 Tài liệu này dành cho phiên Claude Code chạy **trên PC của anh Sơn** (`C:\AGVN\ap`, Windows, có Android Studio + NDK 29,
 khoá ký `C:\AGVN\Keys\keystore.properties`, điện thoại POCO F8 Pro cắm cáp USB). Phiên cloud đã dừng, mọi thứ đã
 nằm trên GitHub. `CLAUDE.md` vẫn áp dụng: nhánh `agvn/pNN-<tên>`, PR vào `agvn/main` có "Device Test Checklist",
