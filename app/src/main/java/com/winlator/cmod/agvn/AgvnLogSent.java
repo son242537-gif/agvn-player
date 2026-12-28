@@ -1,0 +1,72 @@
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+package com.winlator.cmod.agvn;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.util.Log;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import com.winlator.cmod.R;
+
+/**
+ * "Gửi cho AGVN" worked: the log's code, which the player gives to support so that they find this very log (the relay
+ * writes it into its message too, tools/agvn/nhat-ky-worker). A relay from before the codes gives none: the thanks alone
+ * then. The platform's dialog, for the "Chạy nhẹ" engines' plain activities ({@link AgvnLogShare}).
+ */
+final class AgvnLogSent {
+    private AgvnLogSent() {}
+
+    /** {@code code}: "" for none; {@code done} runs once the player closes the box. */
+    static void show(Activity a, String code, Runnable done) {
+        AlertDialog.Builder b = new AlertDialog.Builder(a, AgvnLogSend.THEME);
+        Context themed = b.getContext();
+        int pad = (int) (20 * a.getResources().getDisplayMetrics().density);
+        LinearLayout box = new LinearLayout(themed);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(pad, pad, pad, 0);
+        box.addView(text(themed, a.getString(R.string.agvn_logs_to_agvn_sent), 16));
+        if (!code.isEmpty()) {
+            TextView shown = text(themed, a.getString(R.string.agvn_nc_log_code, code), 22);
+            shown.setTypeface(Typeface.DEFAULT_BOLD);
+            shown.setPadding(0, pad / 2, 0, 0);
+            box.addView(shown);
+            Button copy = new Button(themed);
+            copy.setText(R.string.agvn_nc_log_code_copy);
+            copy.setOnClickListener(v -> {
+                if (copied(a, code)) copy.setText(R.string.agvn_nc_log_code_copied);
+            });
+            box.addView(copy);
+            box.addView(text(themed, a.getString(R.string.agvn_nc_log_code_use), 14));
+        }
+        ScrollView scroll = new ScrollView(themed); // a phone held sideways
+        scroll.addView(box);
+        AlertDialog dialog = b.setView(scroll).setPositiveButton(android.R.string.ok, null)
+                .setOnDismissListener(d -> done.run()).create();
+        dialog.setCanceledOnTouchOutside(false); // the code is shown this once
+        dialog.show();
+    }
+
+    private static boolean copied(Activity a, String code) {
+        try {
+            a.getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("AGVN", code));
+            return true;
+        } catch (RuntimeException e) { // some phones let only the app in front copy
+            Log.w("AGVN", "the log's code not copied", e);
+            return false;
+        }
+    }
+
+    private static TextView text(Context themed, String s, int sp) {
+        TextView t = new TextView(themed);
+        t.setText(s);
+        t.setTextSize(sp);
+        return t;
+    }
+}

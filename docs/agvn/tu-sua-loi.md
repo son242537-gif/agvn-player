@@ -1461,6 +1461,15 @@ và `app/logcat.txt`. Logcat là một dòng `--------- beginning of (HKS)…`: 
 - **Lần chơi trước:** thư viện đọc xong lần chơi đã kết thúc thì giữ file thành `files/agvn/light-session-last.properties`
   (thay cho lần trước nữa). "Gửi nhật ký" của đúng game đó có thêm `app/chay-nhe-lan-truoc.txt`, nên gửi từ thư viện sau
   khi thoát game vẫn có.
+- **Mỗi game Chạy nhẹ có nhật ký riêng (từ 29/12/2026, `AgvnLightLog`):** hai file trên chỉ có một lần chơi, chung cho mọi
+  game Chạy nhẹ. Mở game khác, hay mở lại chính game đó, là mất lần bị lỗi. Nay khi thư viện đọc xong một lần chơi đã kết
+  thúc, app ghi nó vào `AGVN-Player/logs/<tên game>/<giờ mở>/`, giữ 5 lần gần nhất như game Windows:
+  - `tom-tat.txt`: runner, thư mục game, đã lên màn đầu chưa, lỗi, `missing`, `page`, `standIn`, lý do kết thúc (`end=`: của
+    app khi game thoát bình thường, của Android khi tiến trình bị tắt);
+  - `logcat-lan-choi.txt`: tối đa 128 KB cuối mà tiến trình của game ghi vào logcat từ lúc mở;
+  - lần nào mkxp-z hay EasyRPG đã tự ghi một phiên có `loi-game.txt` thì dùng luôn phiên đó.
+  Game mở bằng biểu tượng ngoài màn hình chính cũng vậy: trước đây lần chơi đó không có tên game, nên "Gửi nhật ký" của
+  game không tìm ra. Test: `AgvnLightLogTest`.
 - **`thiet-bi.txt`** có thêm dòng `WebView (game HTML): <phiên bản> · <gói>`: game HTML chạy trong WebView của máy, và máy
   bán ở Trung Quốc (như HONOR AAK-AN00) thường có WebView riêng của hãng, không phải bản của Google.
 - **Chưa rõ:** vì sao Vệ Tinh Đức không có chữ. Cần gói nhật ký từ bản 0.1.47 (gửi lúc game đang mở, hay ngay sau khi
@@ -1472,7 +1481,8 @@ và `app/logcat.txt`. Logcat là một dòng `--------- beginning of (HKS)…`: 
      trong menu Chạy nhẹ: `app/chay-nhe.txt` có `missing=` tên file tiếng đó một lần (dù tiếng phát nhiều lần) và
      `page=` có `AGVN thu (/js/plugins/<file>.js:1)`. `app/thiet-bi.txt` có dòng `WebView (game HTML): …`.
   2. Thoát game, về thư viện, bấm "Gửi nhật ký" của game đó trong menu ⋮: có `app/chay-nhe-lan-truoc.txt` với các dòng
-     trên. "Gửi nhật ký" của một game khác thì không có file này.
+     trên. "Gửi nhật ký" của một game khác thì không có file này. Mở và thoát thêm một game Chạy nhẹ khác, rồi gửi nhật ký
+     của game đầu: vẫn có `<giờ mở>/tom-tat.txt` với các dòng trên và `logcat-lan-choi.txt`.
   3. Game chạy như trước: tiếng thiếu vẫn bị bỏ qua, ảnh thiếu vẫn để trống, không có hộp lỗi mới.
 
 ## App tự tắt khi mở game: tên quá dài cho WinHandler (bản 0.1.48)

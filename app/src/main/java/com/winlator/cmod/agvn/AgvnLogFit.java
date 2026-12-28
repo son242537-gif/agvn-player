@@ -63,18 +63,18 @@ final class AgvnLogFit {
         String newest = "";
         List<ZipEntry> big = new ArrayList<>();
         for (ZipEntry e : entries) {
-            if (session(e).compareTo(newest) > 0) newest = session(e);
+            if (session(e.getName()).compareTo(newest) > 0) newest = session(e.getName());
             if (e.getCompressedSize() > SMALL) big.add(e);
         }
         String last = newest; // the app's logcat and the game's own logs are about the newest session: they go with it
-        big.sort(Comparator.comparing((ZipEntry e) -> session(e).isEmpty() ? last : session(e))
+        big.sort(Comparator.comparing((ZipEntry e) -> session(e.getName()).isEmpty() ? last : session(e.getName()))
                 .thenComparing(ZipEntry::getCompressedSize, Comparator.reverseOrder()));
         return big;
     }
 
-    /** The session a file is of, by its folder's name (they sort by time), or "". */
-    private static String session(ZipEntry e) {
-        Matcher m = SESSION.matcher(e.getName());
+    /** The session {@code file} of a package is of, by its folder's name (they sort by time), or "". */
+    static String session(String file) {
+        Matcher m = SESSION.matcher(file);
         return m.find() ? m.group(1) : "";
     }
 

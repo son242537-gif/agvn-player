@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): what "Tự sửa lỗi" and the watch over a game's start say. -->
+<!-- AGVN Player (agvn.io): what "Tự sửa lỗi", the watch over a game's start and the sending of a log say. -->
 <resources>
     <string name="agvn_nc_silent_start_again">เกมค้างตอนเปิด แอปกำลังเปิดเกมใหม่ด้วยวิธีอื่น รอสักครู่</string>
     <string name="agvn_nc_logs_left_out">ไฟล์ล็อกใหญ่เกินกว่าจะส่งได้ แอปจึงตัดไฟล์ที่เก่าที่สุดและใหญ่ที่สุดด้านล่างนี้ออก ไฟล์ฉบับเต็มยังอยู่ในเครื่องของคุณ\n%1$s</string>
+    <string name="agvn_nc_log_code">รหัสล็อก: %1$s</string>
+    <string name="agvn_nc_log_code_use">เมื่อขอความช่วยเหลือ ให้บอกรหัสนี้ ผู้ช่วยจะได้หาล็อกที่คุณเพิ่งส่งเจอ</string>
+    <string name="agvn_nc_log_code_copy">คัดลอกรหัส</string>
+    <string name="agvn_nc_log_code_copied">คัดลอกรหัสแล้ว</string>
 </resources>

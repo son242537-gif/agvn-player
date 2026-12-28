@@ -776,8 +776,8 @@ mở bằng "Chạy nhẹ" đều văng khoảng 70 ms sau khi SDL gọi `SDL_ma
   `rgss-light`, xem "DLL ở bộ nhớ chung" trong `tu-sua-loi.md`).
 - **Runner văng vì lỗi mã máy thì có nhật ký (`AgvnTombstone`):** trước đây tiến trình `:rgss` chết vì tín hiệu thì
   không để lại gì trong `AGVN-Player/logs/`, vì mkxp-z chưa kịp ghi lỗi. Nay khi thư viện mở lại, "Tự sửa lỗi" đọc lý do
-  Android ghi lại. Runner Chạy nhẹ (mkxp-z, Ren'Py, Godot) bị crash thì app ghi một phiên vào
-  `AGVN-Player/logs/<tên game>/<giờ mở>/`:
+  Android ghi lại. Runner Chạy nhẹ (mkxp-z, Ren'Py, Godot) bị crash thì phiên của nó trong
+  `AGVN-Player/logs/<tên game>/<giờ mở>/` (từ 29/12/2026 lần chơi nào cũng có, `AgvnLightLog`) có:
   - `tom-tat.txt`: runner, thư mục game, đã lên màn đầu chưa, lý do kết thúc;
   - `loi-ma-may.txt` (Android 12 trở lên, crash mã máy): tín hiệu, địa chỉ lỗi, thông báo abort, rồi tối đa 16 dòng
     `#00 pc …` của luồng bị crash, đọc từ tombstone Android giữ lại.

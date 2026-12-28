@@ -31,7 +31,8 @@ Tên các mục trong trang Cloudflare và Discord có thể hơi khác theo th�
 curl.exe -X POST --data-binary "@C:\Users\<tên>\Downloads\AGVN-nhat-ky-thu.zip" -H "Content-Type: application/zip" -H "X-AGVN-Game: Thu%20tram" https://nhat-ky.agvn.io/
 ```
 
-   Phải trả về `ok`, và kênh Discord có một tin kèm tệp. Trả về lỗi thì dòng chữ nói lý do.
+   Phải trả về `ok` và mã nhật ký (ví dụ `ok K7M2QX`), và kênh Discord có một tin kèm tệp, trong tin có đúng mã đó. Trả
+   về lỗi thì dòng chữ nói lý do.
 3. Thử thêm một tệp .zip lớn (5 đến 9 MB), vì gói miễn phí của Cloudflare giới hạn thời gian xử lý mỗi lần gửi. Tệp lớn
    mà không tới kênh thì báo lại để sửa mã trạm.
 4. Thử trong app theo mục "Thử máy" của [`docs/agvn/gui-nhat-ky.md`](../../../docs/agvn/gui-nhat-ky.md).
@@ -48,6 +49,10 @@ curl.exe -X POST --data-binary "@C:\Users\<tên>\Downloads\AGVN-nhat-ky-thu.zip"
 
 ## App gửi gì
 
-`POST /`, thân là tệp .zip. Bốn đầu mục, mã hoá kiểu phần trăm (UTF-8): `X-AGVN-Game` (tên game), `X-AGVN-App` (phiên
-bản app), `X-AGVN-Device` (tên máy, Android, GPU), `X-AGVN-Note` (ghi chú người chơi tự gõ, có thể trống). Trả 200 `ok`,
-hoặc mã lỗi kèm một dòng lý do để app hiện cho người chơi.
+`POST /`, thân là tệp .zip. Năm đầu mục, mã hoá kiểu phần trăm (UTF-8): `X-AGVN-Game` (tên game), `X-AGVN-App` (phiên
+bản app), `X-AGVN-Device` (tên máy, Android), `X-AGVN-Note` (game bị gì theo người chơi chọn, rồi ghi chú họ tự gõ, có
+thể trống), `X-AGVN-Summary` (vài dòng tóm tắt lấy từ gói, xuống dòng là `%0A`; app cũ, từ trước khi có mã, không gửi). Tin
+trong Discord tối đa 2000 ký tự: bản tóm tắt dài quá thì bớt dòng cuối.
+
+Trả 200 `ok <mã nhật ký>`, hoặc mã lỗi kèm một dòng lý do. Mã gồm 6 chữ và số, bỏ những chữ dễ đọc nhầm (0 O, 1 I L) và
+nguyên âm. Trạm ghi mã vào tin rồi quên, không lưu ở đâu: tra mã bằng ô tìm kiếm của kênh Discord.

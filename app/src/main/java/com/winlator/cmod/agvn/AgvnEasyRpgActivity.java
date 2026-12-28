@@ -84,8 +84,8 @@ public class AgvnEasyRpgActivity extends SDLActivity {
             return;
         }
         nativeSetenv("AGVN_EASYRPG_ERROR_FILE", errorFile.getPath()); // a fatal error comes back through finish()
-        String name = getIntent().getStringExtra("shortcut_name");
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_EASYRPG, gameDir); // "Tự sửa lỗi" reads how it ends
+        String name = getIntent().getStringExtra("shortcut_name");
         tools = AgvnLightTools.attach(this, AgvnLayouts.RPG, name, gameDir, new AgvnEasyRpgHost(this));
         AgvnLightSession.started(this);
         AgvnKeepAlive.startEasyRpg(this, name); // keeps running in the background

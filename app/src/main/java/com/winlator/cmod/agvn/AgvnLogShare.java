@@ -23,6 +23,7 @@ import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.zip.ZipEntry;
@@ -75,6 +76,7 @@ public final class AgvnLogShare {
             }
             String failed = error;
             boolean none = entries == 0;
+            List<AgvnProblemCatalog.Problem> problems = AgvnRepairDialog.reported(activity); // "Game đang bị gì?"
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 if (working.isShowing()) working.dismiss();
@@ -85,7 +87,7 @@ public final class AgvnLogShare {
                 boolean[] sending = {false};
                 Runnable toAgvn = () -> {
                     sending[0] = true;
-                    AgvnLogSend.ask(activity, zip, gameName, after);
+                    AgvnLogSend.ask(activity, zip, gameName, problems, after);
                 };
                 Dialog shown = dialog(activity, text, failed == null && !none ? zip : null, true, toAgvn);
                 shown.setOnDismissListener(d -> {
