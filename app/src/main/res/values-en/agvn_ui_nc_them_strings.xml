@@ -25,4 +25,8 @@
     <string name="agvn_nc_profile_undo">Go back</string>
     <string name="agvn_nc_profile_undone">The settings of %1$s are back to what they were before the update.</string>
     <string name="agvn_nc_fix_undo_profile">Go back to the settings from before the update</string>
+    <string name="agvn_nc_setup_no_space">Not enough free space: the app needs %1$s free to install, but the phone only has %2$s. Delete photos, videos or apps you don\'t use, then tap \"Try again\".</string>
+    <string name="agvn_nc_setup_damaged">The app\'s install package is damaged or incomplete. Download AGVN Player again and install it over this app, without uninstalling it. If it still fails, tap \"Send logs\".</string>
+    <string name="agvn_nc_setup_other">Setup didn\'t finish because the phone reported an error partway through. Restart the phone, then tap \"Try again\". If it still fails, tap \"Send logs\".</string>
+    <string name="agvn_nc_setup_resumed">The app was closed before setup finished last time, so it is carrying on from there. Keep this screen open until it\'s done.</string>
 </resources>

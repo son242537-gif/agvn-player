@@ -25,4 +25,8 @@
     <string name="agvn_nc_profile_undo">Ibalik sa dati</string>
     <string name="agvn_nc_profile_undone">Naibalik na ang config ng %1$s sa dati bago ang update.</string>
     <string name="agvn_nc_fix_undo_profile">Gamitin ulit ang config bago ang update</string>
+    <string name="agvn_nc_setup_no_space">Kulang ang bakanteng espasyo: kailangan ng app ng %1$s na bakante para ma-install, pero %2$s na lang ang natitira sa phone. Magbura ng larawan, video o app na hindi ginagamit, saka pindutin ang \"Subukan ulit\".</string>
+    <string name="agvn_nc_setup_damaged">Sira o kulang ang install package ng app. I-download ulit ang AGVN Player at i-install ito sa ibabaw ng app na ito, huwag i-uninstall. Kung ayaw pa rin, pindutin ang \"Ipadala ang logs\".</string>
+    <string name="agvn_nc_setup_other">Hindi natapos ang pag-install dahil nag-report ng error ang phone sa gitna. I-restart ang phone, saka pindutin ang \"Subukan ulit\". Kung ayaw pa rin, pindutin ang \"Ipadala ang logs\".</string>
+    <string name="agvn_nc_setup_resumed">Nagsara ang app noong huling beses bago matapos ang pag-install, kaya itinutuloy na ito ngayon. Panatilihing bukas ang screen na ito hanggang matapos.</string>
 </resources>

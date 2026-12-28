@@ -25,4 +25,8 @@
     <string name="agvn_nc_profile_undo">Kembalikan</string>
     <string name="agvn_nc_profile_undone">Konfigurasi %1$s sudah dikembalikan seperti sebelum pembaruan.</string>
     <string name="agvn_nc_fix_undo_profile">Pakai lagi konfigurasi sebelum pembaruan</string>
+    <string name="agvn_nc_setup_no_space">Ruang kosong tidak cukup: aplikasi butuh %1$s ruang kosong untuk dipasang, tetapi ponsel hanya punya %2$s. Hapus foto, video, atau aplikasi yang tidak dipakai, lalu ketuk \"Coba lagi\".</string>
+    <string name="agvn_nc_setup_damaged">Paket pemasangan aplikasi rusak atau tidak lengkap. Unduh lagi AGVN Player dan pasang menimpa aplikasi ini, jangan dihapus dulu. Kalau masih gagal, ketuk \"Kirim log\".</string>
+    <string name="agvn_nc_setup_other">Pemasangan belum selesai karena ponsel melaporkan kesalahan di tengah jalan. Mulai ulang ponsel, lalu ketuk \"Coba lagi\". Kalau masih gagal, ketuk \"Kirim log\".</string>
+    <string name="agvn_nc_setup_resumed">Terakhir kali aplikasi tertutup sebelum pemasangan selesai, jadi sekarang dilanjutkan. Biarkan layar ini terbuka sampai selesai.</string>
 </resources>

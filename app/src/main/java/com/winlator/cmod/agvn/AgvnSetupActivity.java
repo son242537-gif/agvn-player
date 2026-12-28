@@ -72,7 +72,7 @@ public class AgvnSetupActivity extends AppCompatActivity implements AgvnFirstRun
 
     @Override
     protected void onDestroy() {
-        AgvnFirstRun.setListener(null);
+        AgvnFirstRun.dropListener(this);
         super.onDestroy();
     }
 
@@ -90,12 +90,14 @@ public class AgvnSetupActivity extends AppCompatActivity implements AgvnFirstRun
     @Override
     public void onCoreProgress(int progress) {
         state.setCoreProgress(progress);
+        state.setCoreCutOff(AgvnFirstRun.wasCutOff());
     }
 
     @Override
     public void onCoreFinished(boolean ok) {
         state.setCoreDone(ok);
         state.setCoreFailed(!ok);
+        if (!ok) state.setProblem(AgvnFirstRun.problem(this));
         advance();
     }
 
@@ -103,6 +105,7 @@ public class AgvnSetupActivity extends AppCompatActivity implements AgvnFirstRun
     public void onContainerFinished(boolean ok) {
         state.setContainerDone(ok);
         state.setContainerFailed(!ok);
+        if (!ok) state.setProblem(AgvnFirstRun.problem(this));
     }
 
     @Override
@@ -112,6 +115,11 @@ public class AgvnSetupActivity extends AppCompatActivity implements AgvnFirstRun
         state.setCoreFailed(false);
         state.setContainerFailed(false);
         advance();
+    }
+
+    @Override
+    public void onSendLogs() {
+        AgvnSetupLogs.send(this, null);
     }
 
     @Override

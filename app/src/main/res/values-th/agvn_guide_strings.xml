@@ -88,7 +88,7 @@
     <string name="agvn_setup_access_denied">ยังไม่ได้รับอนุญาต ในหน้าจอที่เพิ่งเปิด โปรดเปิด \"อนุญาตให้เข้าถึงเพื่อจัดการไฟล์ทั้งหมด\" หรือจะกด \"ไว้ทีหลัง\" ก็ได้ แอปจะถามอีกครั้งตอนเพิ่มเกม</string>
     <string name="agvn_setup_access_denied_legacy">ยังไม่ได้รับอนุญาต กด \"อนุญาต\" อีกครั้งแล้วเลือก อนุญาต ในหน้าต่าง ถ้าหน้าต่างไม่ขึ้น ให้ไปที่ การตั้งค่าโทรศัพท์ → แอป → AGVN Player → สิทธิ์ → ที่เก็บข้อมูล → อนุญาต หรือจะกด \"ไว้ทีหลัง\" ก็ได้</string>
     <string name="agvn_setup_done">เสร็จ</string>
-    <string name="agvn_setup_failed">ติดตั้งไม่สำเร็จ โปรดตรวจสอบว่าเครื่องมีพื้นที่ว่างอย่างน้อย 2 GB แล้วกด \"ลองอีกครั้ง\"</string>
+    <string name="agvn_setup_failed">สร้างสภาพแวดล้อมสำหรับเล่นเกมไม่สำเร็จ กด \"ลองอีกครั้ง\" ถ้ายังไม่ได้ ให้กด \"ส่งล็อก\"</string>
     <string name="agvn_setup_retry">ลองอีกครั้ง</string>
     <string name="agvn_setup_start">เริ่มเลย</string>
     <string name="agvn_setup_guide_header">ระหว่างรอ ดูวิธีใช้คร่าวๆ</string>

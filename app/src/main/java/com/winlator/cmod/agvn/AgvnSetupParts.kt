@@ -41,7 +41,7 @@ import com.winlator.cmod.R
 
 private enum class StepStatus { WAITING, RUNNING, DONE, FAILED }
 
-/** The three first-start steps with their status, the storage-access request and "Thử lại" on failure. */
+/** The three first-start steps with their status, the storage-access request; the reason, "Thử lại" and the log on failure. */
 @Composable
 internal fun AgvnSetupSteps(state: AgvnSetupState, actions: AgvnSetupActions) {
     val coreStatus = when {
@@ -75,6 +75,13 @@ internal fun AgvnSetupSteps(state: AgvnSetupState, actions: AgvnSetupActions) {
                     progress = { state.coreProgress / 100f },
                     modifier = Modifier.fillMaxWidth().padding(start = 52.dp, end = 16.dp, bottom = 8.dp)
                 )
+                if (state.coreCutOff) {
+                    Text(
+                        stringResource(R.string.agvn_nc_setup_resumed),
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(start = 52.dp, end = 16.dp, bottom = 8.dp)
+                    )
+                }
             }
             Divider()
             StepRow(containerStatus, stringResource(R.string.agvn_setup_step_container),
@@ -103,9 +110,11 @@ internal fun AgvnSetupSteps(state: AgvnSetupState, actions: AgvnSetupActions) {
     }
     if (state.failed) {
         Spacer(Modifier.height(10.dp))
-        Text(stringResource(R.string.agvn_setup_failed), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+        Text(state.problem, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(6.dp))
         Button(onClick = actions::onRetry, modifier = Modifier.fillMaxWidth().height(50.dp)) { Text(stringResource(R.string.agvn_setup_retry)) }
+        Spacer(Modifier.height(6.dp))
+        OutlinedButton(onClick = actions::onSendLogs, modifier = Modifier.fillMaxWidth().height(50.dp)) { Text(stringResource(R.string.agvn_logs_send)) }
     }
 }
 

@@ -1,13 +1,13 @@
 package com.winlator.cmod.xenvironment;
 
 import android.content.Context;
-import android.os.SystemClock;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.winlator.cmod.MainActivity;
 import com.winlator.cmod.R;
 import com.winlator.cmod.SettingsFragment;
+import com.winlator.cmod.agvn.AgvnFirstRun;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.contents.AdrenotoolsManager;
@@ -25,7 +25,6 @@ import org.json.JSONObject;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 public abstract class ImageFsInstaller {
@@ -155,64 +154,25 @@ public abstract class ImageFsInstaller {
         });
     }
 
+    /** AGVN: the first start's install (agvn/AgvnFirstRun), for the component manager while the system is not in place. */
     public static void installFromAssetsSilently(final AppCompatActivity activity,
                                                    final InstallationProgressListener listener) {
-        AppUtils.keepScreenOn(activity);
-        ImageFs imageFs = ImageFs.find(activity);
-        File rootDir = imageFs.getRootDir();
-        SettingsFragment.resetEmulatorsVersion(activity);
-
-        Executors.newSingleThreadExecutor().execute(() -> {
-            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);
-            clearRootDir(rootDir);
-            final byte compressionRatio = 22;
-            final long contentLength = (long)(FileUtils.getSize(activity, "imagefs.tar.zst") * (100.0f / compressionRatio));
-            AtomicLong totalSizeRef = new AtomicLong();
-            AtomicLong lastProgressDispatch = new AtomicLong(0L);
-            AtomicInteger lastPublishedProgress = new AtomicInteger(-1);
-
-            boolean success = TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, activity,
-                    "imagefs.tar.zst", rootDir, (file, size) -> {
-                        if (size > 0 && contentLength > 0) {
-                            long totalSize = totalSizeRef.addAndGet(size);
-                            int progress = Math.min(75, (int)(((float)totalSize / contentLength) * 75));
-                            long now = SystemClock.uptimeMillis();
-                            int previous = lastPublishedProgress.get();
-                            if (progress > previous
-                                    && (progress >= 75 || progress - previous >= 2)
-                                    && now - lastProgressDispatch.get() >= 120L) {
-                                lastProgressDispatch.set(now);
-                                lastPublishedProgress.set(progress);
-                                if (listener != null) {
-                                    activity.runOnUiThread(() -> listener.onProgress(progress));
-                                }
-                            }
-                        }
-                        return file;
-                    });
-
-            if (success) {
-                boolean wineOk = installWineFromAssets(null, activity);
-                if (listener != null) activity.runOnUiThread(() -> listener.onProgress(88));
-                boolean driversOk = installDriversFromAssets(null, activity);
-                if (listener != null) activity.runOnUiThread(() -> listener.onProgress(96));
-                success = wineOk && driversOk; // AGVN: a cut-off runtime or driver is retried, not marked installed
-            }
-            if (success) {
-                imageFs.createImgVersionFile(LATEST_VERSION);
-                FileUtils.symlink("libSDL2-2.0.so",
-                        new File(imageFs.getLibDir(), "libSDL2-2.0.so.0").getAbsolutePath());
-                resetContainerImgVersions(activity);
-            } else {
-                AppUtils.showToast(activity, R.string.unable_to_install_system_files);
+        AgvnFirstRun.setListener(new AgvnFirstRun.Listener() {
+            @Override
+            public void onCoreProgress(int progress) {
+                listener.onProgress(progress);
             }
 
-            final boolean completed = success;
-            activity.runOnUiThread(() -> {
-                if (listener != null && completed) listener.onProgress(100);
-                if (listener != null) listener.onFinished(completed);
-            });
+            @Override
+            public void onCoreFinished(boolean ok) {
+                AgvnFirstRun.dropListener(this);
+                listener.onFinished(ok);
+            }
+
+            @Override
+            public void onContainerFinished(boolean ok) {}
         });
+        AgvnFirstRun.startCore(activity);
     }
 
     public static boolean installIfNeeded(final MainActivity activity, onInstallationFinish callback) {

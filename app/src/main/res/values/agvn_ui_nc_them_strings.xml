@@ -25,4 +25,8 @@
     <string name="agvn_nc_profile_undo">Trả về như cũ</string>
     <string name="agvn_nc_profile_undone">Đã trả cấu hình của %1$s về như trước khi cập nhật.</string>
     <string name="agvn_nc_fix_undo_profile">Dùng lại cấu hình trước lần cập nhật</string>
+    <string name="agvn_nc_setup_no_space">Máy không đủ chỗ trống: app cần %1$s trống để cài, nhưng máy chỉ còn %2$s. Hãy xoá bớt ảnh, video hoặc ứng dụng không dùng, rồi bấm \"Thử lại\".</string>
+    <string name="agvn_nc_setup_damaged">Gói cài của app bị hỏng hoặc thiếu tệp. Hãy tải lại AGVN Player rồi cài đè lên app này, đừng gỡ app. Nếu vẫn bị, hãy bấm \"Gửi nhật ký\".</string>
+    <string name="agvn_nc_setup_other">Chưa cài xong vì điện thoại báo lỗi giữa chừng. Hãy khởi động lại điện thoại rồi bấm \"Thử lại\". Nếu vẫn bị, hãy bấm \"Gửi nhật ký\".</string>
+    <string name="agvn_nc_setup_resumed">Lần trước app bị tắt khi chưa cài xong, nên app đang cài tiếp. Bạn hãy để màn hình này mở đến khi xong.</string>
 </resources>

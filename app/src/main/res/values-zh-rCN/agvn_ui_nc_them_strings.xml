@@ -25,4 +25,8 @@
     <string name="agvn_nc_profile_undo">恢复原样</string>
     <string name="agvn_nc_profile_undone">%1$s 的配置已恢复到更新之前。</string>
     <string name="agvn_nc_fix_undo_profile">改回更新之前的配置</string>
+    <string name="agvn_nc_setup_no_space">可用空间不足：安装需要 %1$s 可用空间，但手机只剩 %2$s。请删除不用的照片、视频或应用，然后点“重试”。</string>
+    <string name="agvn_nc_setup_damaged">应用的安装包已损坏或不完整。请重新下载 AGVN Player 并覆盖安装，不要卸载。如果仍然失败，请点“发送日志”。</string>
+    <string name="agvn_nc_setup_other">安装没有完成，因为手机中途报错。请重启手机，然后点“重试”。如果仍然失败，请点“发送日志”。</string>
+    <string name="agvn_nc_setup_resumed">上次应用在安装完成前被关闭，现在正在继续安装。请保持此页面打开，直到完成。</string>
 </resources>

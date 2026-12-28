@@ -13,6 +13,10 @@ rồi họ phải tự tìm tệp và tự chọn app để gửi. Nhiều ngư�
 4. Bấm "Gửi cho AGVN" lần nữa: app gửi, rồi báo "Đã gửi nhật ký cho AGVN".
 5. Gửi không được: app nói lý do, nhắc tệp vẫn nằm ở Download, và có nút "Chia sẻ" để gửi cách khác.
 
+Lần cài đầu bị dừng thì dưới lý do cũng có nút "Gửi nhật ký". Nút này mở thẳng hộp ở bước 3. Gói có thêm `cai-dat.txt`:
+mỗi lần cài ghi chỗ trống của máy, từng phần đã bung và lý do dừng. Khi người chơi chưa cho app quyền đọc tệp, gói nằm
+trong `Android/data/com.agvn.player/files` thay vì Download.
+
 ## Thứ được gửi, và gửi đi đâu
 
 - **Chỉ khi người chơi bấm.** App không tự gửi gì, kể cả khi game văng.
@@ -38,6 +42,7 @@ rồi họ phải tự tìm tệp và tự chọn app để gửi. Nhiều ngư�
 ## Mã
 
 - `agvn/AgvnLogSend.java`: hộp hỏi, việc gửi, lý do lỗi. `agvn/AgvnLogShare.java`: thêm nút vào hộp "Đã lưu nhật ký".
+  `agvn/AgvnSetupLogs.java`: nút khi app chưa cài xong.
 - `tools/agvn/nhat-ky-worker/worker.mjs`: trạm. Thử bằng `node tools/agvn/tests/nhat_ky_worker_sim.mjs`.
 - Test: `AgvnLogSendTest`.
 
@@ -58,3 +63,5 @@ agvn.io" (họ vẫn còn nút "Chia sẻ").
 7. Đang chơi game "Chạy nhẹ" (Ren'Py hoặc RPG Maker): menu → "Gửi nhật ký" → gửi được, đóng hộp thì game chạy tiếp.
 8. Xoay ngang máy, mở hộp ghi chú, bật bàn phím: vẫn cuộn được để thấy nút gửi.
 9. "Chia sẻ" vẫn chạy như trước.
+10. Cài mới app trên máy còn trống dưới 2 GB: màn hình đầu nói app cần bao nhiêu và máy còn bao nhiêu. Chưa bấm "Cho
+    phép", bấm "Gửi nhật ký": hộp liệt kê `cai-dat.txt`, gửi được. Tắt mạng gửi lại: nút "Chia sẻ" mở được gói.
