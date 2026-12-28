@@ -233,7 +233,7 @@
             <EditText
                 style="@style/EditText"
                 android:id="@+id/ETCustomText"
-                android:maxLength="8"
+                android:maxLength="12"
                 android:layout_width="match_parent"
                 android:hint="@string/none"
                 android:inputType="textCapCharacters" />

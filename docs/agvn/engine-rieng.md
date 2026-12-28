@@ -40,16 +40,20 @@ Anh Sơn quyết định ngày 02/10/2026:
   XP/VX/VX Ace và game HTML (MV/MZ, Tyrano):
   - **Phím ảo:** đúng bộ phím game Windows cùng loại (`controls-*.icp`), cùng chỗ, cùng cỡ.
     - Ren'Py, Tyrano: Tiếp, Tua, Lịch sử, Menu, Esc, Space.
-    - RPG Maker và MV/MZ: D-pad, OK, Hủy, Chạy, Menu, Enter, Space.
+    - RPG Maker và MV/MZ: D-pad, OK, Hủy, Chạy, Menu (Esc), Enter, Space.
     - Ren'Py nhận "Menu" là chuột phải và "Lịch sử" là lăn chuột lên, như trên PC. RPG Maker XP/VX/VX Ace nhận OK là
       Enter.
   - **Thanh trên cùng:** ⌨ bàn phím Android, ✎ sửa phím, 👁 ẩn/hiện phím (nhớ theo từng game), ☰ menu. Thanh tự ẩn
     sau 3 giây như ở game Windows.
+  - **Chơi bằng tay cầm** (sau bản 0.1.148, cả game Windows; `AgvnPadPlay`): bấm nút đầu tiên trên tay cầm thật thì
+    phím ảo tạm ẩn và app báo một dòng, rút tay cầm thì phím hiện lại. Phím đã ẩn bằng 👁 thì vẫn ẩn. Bấm 👁 Hiện
+    lúc tay cầm đang nối thì từ đó phím ở lại trên màn hình trong game này, tới khi bấm 👁 Ẩn.
   - **Không còn cây viết ✎ ở góc trên bên trái** (có từ 03/10/2026; anh Sơn bỏ ngày 31/10/2026 vì khi chơi game hành
     động, ngón cái hay chạm nhầm vào nó). Sửa phím ngay trên game bằng nút ✎ của thanh trên cùng, hoặc trong menu bên
     trái. HUD về lại góc trên bên trái.
-  - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, hiện phím ảo, độ mờ phím, sửa phím,
-    HUD, "Gửi nhật ký", "Chạy bằng Windows" (nếu có `.exe`), thoát game. Game vẫn chạy phía sau.
+  - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, "Bấm gì ở game này", "Mở cheat" (game
+    có cheat của nhóm), hiện phím ảo, độ mờ phím, sửa phím, tốc độ tua (game RPG Maker), HUD, "Gửi nhật ký", "Chạy bằng
+    Windows" (nếu có `.exe`), thoát game. Game vẫn chạy phía sau.
   - **Sửa phím** (anh Sơn yêu cầu 03/10/2026: đổi, thêm, xoá phím như JoiPlay; `AgvnLightEditor`). Thanh công cụ giống
     hệt khi sửa phím game Windows:
     - kéo phím để dời; chạm một phím để chọn;
@@ -240,7 +244,7 @@ Anh Sơn chốt ngày 02/10/2026:
   - **RTP:** tìm theo thứ tự `AGVN-Player/RTP/<tên>` rồi RTP đã cài trong Wine của game. Không đóng RTP vào app.
     Từ 02/12/2026 app tải được ba gói RTP mặc định từ trang của hãng khi người chơi đồng ý
     ([`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md)).
-  - **Phím ảo:** D-pad và các nút OK, Hủy, Chạy, Menu, đặt đúng chỗ như bố cục RPG khi chạy Windows. OK gửi Enter, vì
+  - **Phím ảo:** D-pad và các nút OK, Hủy, Chạy, Menu (Esc), đặt đúng chỗ như bố cục RPG khi chạy Windows. OK gửi Enter, vì
     trong XP phím Z là nút chạy nhanh. Ẩn/hiện được trong menu nút Quay lại. Tay cầm và bàn phím thật cũng dùng được.
   - **Nút Quay lại:** cùng menu với Ren'Py: mở menu game (nút B), ẩn/hiện phím ảo, thoát game, "Chạy bằng Windows".
   - **Game dừng vì lỗi:** app hiện lỗi gốc của game, gợi ý "Chạy bằng Windows". Nếu lỗi là thiếu file và máy chưa có RTP
@@ -266,7 +270,7 @@ Anh Sơn chốt ngày 02/10/2026:
   1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước ghi "Cách chạy: Chạy nhẹ".
   2. Mỗi game:
      - mở game, nghe nhạc nền và tiếng động;
-     - đi bằng D-pad, giữ "Chạy", mở menu bằng "Hủy"/"Menu", xác nhận bằng "OK";
+     - đi bằng D-pad, giữ "Chạy", mở menu bằng "Hủy"/"Menu (Esc)", xác nhận bằng "OK";
      - chơi 10 phút, lưu, thoát, mở lại, tải save.
   3. Nút Quay lại: thử cả bốn mục.
   4. Lưu khi "Chạy nhẹ", rồi "Chạy bằng Windows": vẫn thấy save đó.
@@ -388,8 +392,8 @@ trên máy thật nào.**
     "Cách chạy" của thư viện, hoặc "Tự sửa lỗi" mời khi game tắt ngay hoặc bị crash trên Windows (`easyrpg-light`).
   - **Màn chạy game** (`AgvnEasyRpgActivity`, tiến trình riêng `:easyrpg`): dùng chung lớp Java của SDL với mkxp-z,
     và chung bộ công cụ "Chạy nhẹ" (`AgvnLightTools`): bộ phím RPG, thanh ⌨ ✎ 👁 ☰, menu nút Quay lại, HUD.
-  - **Phím:** OK gửi Z, Hủy gửi X (mở menu khi ở bản đồ), Shift, phím số. "Tua nhanh" giữ phím F, là phím tăng tốc có
-    sẵn của EasyRPG. Engine không nhận chuột.
+  - **Phím:** OK gửi Z, Hủy gửi X (mở menu khi ở bản đồ), Shift, phím số. "Tua nhanh" giữ phím F (x3) hoặc G (x10), hai
+    phím tăng tốc có sẵn của EasyRPG. Engine không nhận chuột.
   - **Save:** nằm trong thư mục game (`Save01.lsd`…), cùng chỗ và cùng định dạng với `RPG_RT.exe`. Đổi cách chạy vẫn
     còn save.
   - **Hình:** giữ tỉ lệ 4:3, điểm ảnh đều (`--scaling bilinear`). Bật "Toàn màn hình cho mọi game" thì kéo kín màn.
@@ -412,7 +416,7 @@ trên máy thật nào.**
   1. "Thêm game" với thư mục game: game được thêm, mở lên chạy bằng "Chạy nhẹ" (không thấy màn khởi động của Wine),
      vào màn tiêu đề trong vài giây, có hình và nhạc.
   2. Bộ phím ảo: đi lại, OK, Hủy mở menu, vào trận đánh. Giữ "Tua nhanh": game chạy nhanh hơn, thả ra thì về bình
-     thường.
+     thường. Chạm hai lần: tua tới khi chạm lại.
   3. Lưu game, thoát bằng ☰ → "Thoát game", mở lại, nạp save. Trong thư mục game có `Save01.lsd`.
   4. Nút Quay lại: thử từng mục của menu. "Chạy bằng Windows": game mở bằng Wine và thấy save vừa lưu.
   5. Game tiếng Nhật: chữ hiện đúng, không thành ô vuông hay ký tự lạ.

@@ -406,8 +406,20 @@ cú chạm.
   như trước. Chế độ chuột tương đối của Winlator vẫn như cũ. (Từ bản 0.1.71 mọi game mở bằng `agvn-winhandler.exe`, xem
   "Kéo ngón tay xoay camera, và bàn phím cho ô nhập chữ".)
 - **Nhật ký:** `su-kien.txt` có dòng `Chạm gửi như chuột thật, có raw input (qua agvn-winhandler.exe): …` và lý do.
-- **Chưa đo trên máy:** Wine của app (Proton 9, Proton 10) tạo `WM_INPUT` từ `SendInput` theo cách của Windows. Chế độ
-  chuột tương đối của Winlator cũng dựa vào điều này. Cần thử Open At Nine để chốt.
+- **Đã đo với Proton 9:** Wine tạo `WM_INPUT` từ `SendInput` theo cách của Windows. Nhật ký ngày 07/11/2026 (POCO F8 Pro,
+  bản 0.1.85, Unity 2021.3.14f1): Input System nhận được cú chạm qua raw input. Proton 10 chưa đo.
+- **Kéo ngón tay mà game tưởng đã nhả (Unity từ 6000.0.58f2 chạy Proton 9; sửa sau bản 0.1.148, chưa thử máy):** Unity
+  từ bản đó lấy chuột qua tin nhắn con trỏ của Windows (`EnableMouseInPointer`) và đọc nút đang giữ trong từng tin.
+  Proton 9 gửi tin dời chuột (`WM_POINTERUPDATE`) không kèm nút nào, nên thanh trượt dừng và lá bài rơi về chỗ cũ ngay
+  lần dời đầu tiên, dù cú chạm đi bằng raw input hay sự kiện X. Nhật ký ngày 26/11/2026 (POCO F8 Pro, bản 0.1.102,
+  Unity 6000.3.11f1): 155 trong 158 lần dời của chín cú kéo bị báo là đã nhả. Vị trí vẫn theo ngón: 23 lần dời tới trễ
+  hơn con trỏ, nhiều nhất 72 điểm ảnh. Unity cũ hơn không dùng tin nhắn này.
+  - Wine đã sửa ở commit `b94237cd3486`; Proton 10 và 11 có sẵn. `AgvnWinePointer` làm đúng như vậy với `win32u.so` của
+    Proton 9 lúc mở game: thay 25 lệnh trong hàm gửi tin con trỏ, và chỉ khi tệp đúng là bản app mang theo (so
+    SHA-256). Chạy bằng trình giả lập ARM64, tin gửi ra giống hệt Proton 10 với mọi kiểu nhấn, dời, nhả và mọi nút.
+    Game không xin tin nhắn con trỏ thì không chạy tới các lệnh đó.
+  - `su-kien.txt` ghi một lần `Wine Proton 9: đã sửa chỗ báo nút chuột (win32u.so)…`. Muốn một game chạy với Proton 9 như
+    cũ thì đặt biến môi trường `AGVN_WINE_POINTER=0` cho game.
 
 ## Thư mục game có dấu (game Windows)
 
@@ -511,6 +523,13 @@ Người chơi nối bàn phím và chuột không dây nhưng game không nhậ
   hình cảm ứng" bật (hồ sơ game): chạm ở đâu thì bấm ở đó, và màn hình game không bao giờ vẽ con trỏ. Giờ con trỏ hiện
   khi chuột thật hay bàn di chuột (touchpad) di, bấm hay lăn, và ẩn lại khi ngón tay chạm màn hình, nên chơi bằng tay
   vẫn như cũ (`AgvnMouseCursor`). Game không giả lập cảm ứng thì vẫn hiện con trỏ như trước.
+- **Chuột ngoài hết ăn khi không có ô nào được chọn, và trên máy không cho giữ chuột ngay (sau bản 0.1.148, chưa thử
+  máy):** ẩn phím ảo (👁), game không hiện phím ảo lúc mở, hay đang gõ chữ thì không ô nào của game được chọn, nên chuột
+  bị giữ không tới đâu, và Android còn đổi nó thành phím mũi tên. Giờ chính màn game nhận chuột đó (`onTrackballEvent`).
+  Vài máy từ chối cho giữ chuột lúc màn game vừa hiện, nên chuột chỉ là con trỏ và góc nhìn đứng ở mép màn hình: app xin
+  lại sau 0,1 giây, và mỗi khi chuột còn tới như một con trỏ (`AgvnMouseHold`).
+  - Thử máy: cắm chuột thật, mở game góc nhìn thứ nhất có khoá con trỏ: xoay được mãi một chiều. Mở menu của app rồi
+    đóng: vẫn xoay được. Bấm 👁 ẩn phím ảo: vẫn xoay và bấm được. Hiện phím ảo lại: phím ảo và cần tay cầm vẫn ăn.
 
 ## Chữ vẽ bằng DirectWrite không hiện (game Windows)
 
@@ -584,7 +603,8 @@ hình. Anh chọn kiểu "kéo giãn đầy màn" (hình bè ngang một chút, 
   chạy tốt không đổi gì nếu người chơi không bật.
 - **Thứ tự:** lựa chọn riêng của game ("Kéo giãn toàn màn hình" trong cài đặt game, `fullscreenStretched` = "1" hay
   "0") thắng; game chưa chọn thì theo môi trường chạy (container), rồi tới công tắc chung. Ô của game hiện đúng trạng
-  thái đang áp; người chơi đổi ô đó thì game có lựa chọn riêng từ đó.
+  thái đang áp; người chơi đổi ô đó thì game có lựa chọn riêng từ đó. "Bật/tắt toàn màn hình" trong menu lúc chơi cũng
+  là lựa chọn riêng của game sau bản 0.1.148 (`AgvnMenuChoices`); trước đó nó chỉ có tác dụng tới lúc thoát game.
 - **Từng cách chạy:**
   - Game Windows: kéo giãn màn hình X như ô "Kéo giãn toàn màn hình" sẵn có (hình và cú chạm).
   - RPG Maker XP/VX/VX Ace (mkxp-z): `fixedAspectRatio` = `false` trong `mkxp.json`.
@@ -1152,6 +1172,12 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
       `AGVN-cheat.log` cạnh exe: có `-> Input moi THAY` từ cú chạm đầu, không có dòng
       `doi giao dien game sang chuot kieu cu`. Kéo thả (thanh trượt âm lượng) và giữ chạm vẫn đúng chỗ ngón tay.
 - [ ] Bản 0.1.31, một game Unity khác có Input System (như bản GameHub Unity 6): bấm được nút menu bằng chạm.
+- [ ] Sau bản 0.1.148, một game Unity từ 6000.0.58f2 trở lên chạy Proton 9, trên POCO và trên một máy hãng khác: lần mở
+      đầu tiên `su-kien.txt` có `Wine Proton 9: đã sửa chỗ báo nút chuột (win32u.so)…`, lần sau không có nữa. Nhấn giữ
+      một thanh trượt hay một vật kéo được, dời ngón khoảng 20 lần rồi nhả: nó đi theo ngón tới lúc nhả. Bản có cheat
+      AGVN: ở dòng `cau chuot cham N: …` của nhật ký cheat, `sua nut` còn 0–2 (trước đây gần bằng số sự kiện). `sua vi tri`
+      ở phần lớn sự kiện với `lech max` lớn là vị trí sai: gửi nhật ký. Đối chứng: đặt cho game `AGVN_WINE_POINTER=0` và
+      `AGVN_TAT_SUA_VI_TRI=1` (cheat thôi tự sửa) rồi mở lại: `su-kien.txt` có `trả chỗ báo nút chuột…`, kéo lại bị rơi.
 - [ ] Bản 0.1.31, game RPG Maker, Ren'Py (qua Windows), KiriKiri và Unity kiểu cũ: `su-kien.txt` không có dòng "Chạm
       gửi như chuột thật"; bấm, kéo thả, giữ chuột như trước, không bị bấm đôi.
 - [ ] Bản 0.1.31, "Tự sửa lỗi" → "Chạm, bấm không ăn" ở một game Windows bất kỳ: có "Gửi cú chạm như chuột thật";
@@ -1533,6 +1559,13 @@ E AndroidRuntime:   at com.winlator.cmod.widget.InputControlsView.onTouchEvent(I
 
   Cả ba: app không tắt, con trỏ trong game ở đúng chỗ, không kẹt nút trái. Chạm một ngón vẫn là nhấn trái, chạm hai ngón
   vẫn là nhấn phải như trước.
+- **Sau bản 0.1.148 (`AgvnTouchDrag`):** ngón đang kéo giữ chuột một mình. Đang kéo là: nút trái đang nhấn, ngón đã đi
+  xa hơn một cú chạm (1/40 cạnh ngắn màn hình game) và đã đặt quá 200 ms. Ngón chạm thêm lúc đó (cạnh bàn tay, ngón cái
+  kia) bị bỏ qua tới khi nó nhấc; trước đây nó biến cú kéo thành cuộn, thành chuột phải, hay thả đồ ở chỗ của nó. Ngón
+  giữ yên thì chưa phải kéo: chạm nhanh ngón thứ hai vẫn là nhấn phải, vuốt hai ngón vẫn là cuộn. Ngón thứ hai chỉ chạm
+  gần rồi nhấc, chưa cuộn nấc nào, thì ngón đang giữ đồ vẫn kéo tiếp được. Hai ngón xa nhau (chế độ màn cảm ứng) thì
+  ngón di chuyển là ngón kéo: lòng bàn tay đặt sẵn không chặn ngón chơi; đổi lại, ngón đang giữ yên món đồ mất món đó
+  nếu ngón kia trượt quá 200 ms.
 
 ## Game chỉ vẽ bằng OpenGL, và nhật ký riêng cạnh file chạy (bản 0.1.50)
 
@@ -3866,10 +3899,13 @@ Anh Sơn báo ngày 08/11/2026: app vẫn không tự mở bàn phím ở chỗ 
     khi focus sang cửa sổ khác (một hộp thoại có sẵn input context), hoặc khi bộ gõ chỉ bật chớp nhoáng (0,1 giây).
   - App (`AgvnMouseLook.TYPING`, `AgvnCaretKeyboard`) mở bàn phím khi có bit này, như với con trỏ nhập chữ, và đóng khi
     ô mất focus, nếu chính app đã mở.
-  - Bàn phím mở 2 lần cho ô game tự vẽ mà người chơi không gõ gì (cả Enter): game bật bộ gõ vì việc khác. Lần chơi đó
-    app thôi tự mở cho các ô ấy; [⌨] vẫn mở được. Con trỏ nhập chữ của Windows thì vẫn mở như cũ.
-  - `su-kien.txt`: "Game bật nhập chữ cho ô nó tự vẽ (Ren'Py, SDL, Unity, Godot): mở bàn phím". Khi thôi tự mở: "Bàn
-    phím mở 2 lần cho ô game tự vẽ mà không gõ gì…".
+  - Bàn phím mở 2 lần liền cho ô game tự vẽ mà người chơi không gõ gì (cả Enter): game bật bộ gõ vì việc khác. App thôi
+    tự mở cho các ô ấy, và sau bản 0.1.148 nhớ theo game (`agvnKeyboardUnused`), các lần chơi sau cũng không mở. [⌨] vẫn
+    mở được; gõ vào ô đó thì app lại tự mở. Con trỏ nhập chữ của Windows thì vẫn mở như cũ.
+  - Game bật bộ gõ khi chưa có hình (cửa sổ còn một màu, từ lúc mở chưa hiện hình nào): bàn phím chờ có hình mới lên, nếu
+    ô vẫn còn (sau bản 0.1.148, `AgvnBlackScreen.blank`). Khung hình mà app không đọc được thì coi là đã có hình.
+  - `su-kien.txt`: "Game bật nhập chữ cho ô nó tự vẽ (Ren'Py, SDL, Unity, Godot): mở bàn phím". Khi chờ hình: "Game bật
+    nhập chữ khi chưa có hình…". Khi thôi tự mở: "Game bật nhập chữ cho ô nó tự vẽ: không tự mở bàn phím…".
 - **Kiểm trên PC:**
   - `scripts/agvn/winhandler/test/run-typing-test.sh` (Wine 9.0): `typer.c` tắt rồi bật bộ gõ như SDL, nháy 0,1 giây,
     rồi đưa focus sang cửa sổ khác. Kết quả: `STATE 4` từ 4,6 tới 7,2 giây, đúng lúc bộ gõ bật, và không lúc nào khác.
@@ -4837,7 +4873,7 @@ Pro.
     Wine 9.0 của máy cloud lần này hỏng ngay khi tạo prefix ("free(): invalid pointer", cả với `cmd /c echo`), nên chưa
     chạy được ở đây.
 - **Chưa làm:** tuỳ chọn theo game "Tự mở bàn phím" (báo cáo đề nghị). Khi caret không còn làm bàn phím tự bật, tuỳ
-  chọn này không còn cần.
+  chọn này không còn cần. Ô game tự vẽ mà không ai gõ thì app tự nhớ theo game (sau bản 0.1.148).
 
 ### Lỗi 2: phim WMV3 chỉ có tiếng, màn đen hay trắng suốt độ dài phim, app không báo gì
 
@@ -5714,6 +5750,15 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   5. "Camera 3D" → tắt "Trái đi, phải xoay": nửa trái xoay camera như trước 0.1.132. Chỉnh cỡ cần thấy vòng đổi cỡ.
   6. Game không phải 3D: cách chạm không đổi.
   `su-kien.txt` có dòng "Trái đi, phải xoay: ngón ở nửa trái thành cần đi (…)" ở lần đầu cần mọc.
+- **Người chơi biết bằng cách nào (sau bản 0.1.148):** bảng "Bấm gì ở game này" (`AgvnKeyCard`) nói chạm vào đâu thì đi,
+  xoay, bắn và từng phím ảo làm gì, đọc từ bộ phím đang dùng (phím có chữ riêng, như "Nhảy", thì kèm phím PC nó gửi).
+  - Tự hiện một lần ở lần chơi đầu của game thêm từ bản này (extra `agvnKeyCard`), và thêm một lần khi game bắt đầu giữ
+    chuột; game đã có trong thư viện thì chỉ xem trong menu: game Windows ở "Điều khiển", "Chạy nhẹ" ở menu bên trái.
+  - Game Unity, Unreal hoặc đang giữ chuột mà bộ phím không có W A S D: bảng có nút dùng bộ "Hành động 3D"; bộ cũ vẫn ở 🗂.
+  - Game có cheat của nhóm: nút và dòng menu "Mở cheat (F1)". Phím lấy từ chỗ nói về cheat trong tờ hướng dẫn cạnh
+    game (`AgvnCheatKey`): `HUONG DAN CHEAT - AGVN.txt` hoặc tệp `.txt` khác có chữ `HUONG` trong tên. Không tờ nào nêu
+    phím mà có tệp cheat thì là F1; riêng game Unity lấy phím ghi trên bảng cheat ("F2 bật/tắt") trong
+    `Managed/AGVN.dll`.
 
 ## Vuốt tắt app thì nhật ký mất phần của Wine (bản 0.1.134)
 

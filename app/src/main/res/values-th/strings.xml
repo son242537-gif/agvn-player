@@ -452,7 +452,7 @@
     <string name="pip_mode">หน้าต่างลอย (PiP)</string>
     <string name="configure">ตั้งค่า</string>
     <string name="enable_sendinput_mode">ใช้โหมด SendInput ของ Windows</string>
-    <string name="enable_touchscreen_timeout">ซ่อนการสัมผัสอัตโนมัติ (ต้องรีสตาร์ท)</string>
+    <string name="enable_touchscreen_timeout">ซ่อนปุ่มบนจอเมื่อไม่ได้แตะ</string>
     <string name="enable_touchscreen_haptics">สั่นเมื่อแตะหน้าจอ</string>
     <string name="help_steamgrid">คีย์ API SteamGrid</string>
     <string name="disable_xinput_for_shortcut">ปิด XInput (ใช้เฉพาะเมาส์/คีย์บอร์ด)</string>

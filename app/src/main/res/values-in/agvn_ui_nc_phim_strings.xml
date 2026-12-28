@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): the texts of values/agvn_ui_nc_phim_strings.xml. -->
+<resources>
+    <string name="agvn_nc_paused">Game dijeda\nKetuk untuk lanjut main</string>
+    <string name="agvn_nc_bar_menu">Menu aplikasi</string>
+    <string name="agvn_nc_fast_on">Dipercepat x%1$d</string>
+    <string name="agvn_nc_fast_locked">Dipercepat x%1$d\nKetuk untuk berhenti</string>
+    <string name="agvn_nc_fast_speed">Kecepatan maju cepat</string>
+    <string name="agvn_nc_fast_hint">Tahan tombol \"%1$s\" untuk maju cepat. Ketuk dua kali agar tetap cepat, ketuk lagi untuk mematikan.</string>
+    <string name="agvn_nc_card_title">Tombol apa di game ini</string>
+    <string name="agvn_nc_card_touch">Ketuk game: klik kiri mouse</string>
+    <string name="agvn_nc_card_two">Ketuk dua jari bersamaan: klik kanan mouse</string>
+    <string name="agvn_nc_card_walk">Separuh kiri layar: geser untuk berjalan</string>
+    <string name="agvn_nc_card_turn">Separuh kanan: geser untuk memutar pandangan</string>
+    <string name="agvn_nc_card_turn_all">Geser di layar: memutar pandangan</string>
+    <string name="agvn_nc_card_tap">Ketuk cepat: klik kiri mouse (tembak, pukul, pilih)</string>
+    <string name="agvn_nc_card_note">Tiap game bisa sedikit berbeda. Lihat lagi di menu aplikasi (☰).</string>
+    <string name="agvn_nc_card_3d">Game 3D: pakai set tombol \"%1$s\"</string>
+    <string name="agvn_nc_cheat_open">Buka cheat (%1$s)</string>
+    <string name="agvn_nc_use_move">bergerak, pilih menu</string>
+    <string name="agvn_nc_use_walk">berjalan</string>
+    <string name="agvn_nc_use_back">buka menu, kembali</string>
+    <string name="agvn_nc_use_ok">pilih, bicara</string>
+    <string name="agvn_nc_use_next">kalimat berikutnya</string>
+    <string name="agvn_nc_use_run">tahan untuk lari</string>
+    <string name="agvn_nc_use_skip">tahan untuk maju cepat</string>
+    <string name="agvn_nc_use_crouch">jongkok</string>
+    <string name="agvn_nc_use_jump">lompat</string>
+    <string name="agvn_nc_use_take">ambil, buka pintu, bicara</string>
+    <string name="agvn_nc_use_cheat">buka menu cheat</string>
+    <string name="agvn_nc_pad_keys_away">Sedang bermain dengan kontroler, jadi tombol layar disembunyikan dulu. Ketuk 👁 untuk menampilkannya lagi.</string>
+</resources>

@@ -453,7 +453,7 @@
     <string name="pip_mode">画中画（PiP）</string>
     <string name="configure">配置</string>
     <string name="enable_sendinput_mode">使用 Windows 的 SendInput 模式</string>
-    <string name="enable_touchscreen_timeout">自动隐藏触控按钮（需重启）</string>
+    <string name="enable_touchscreen_timeout">不触摸时隐藏虚拟按键</string>
     <string name="enable_touchscreen_haptics">触摸屏幕时振动</string>
     <string name="help_steamgrid">SteamGrid API 密钥</string>
     <string name="disable_xinput_for_shortcut">关闭 XInput（只用鼠标/键盘）</string>
