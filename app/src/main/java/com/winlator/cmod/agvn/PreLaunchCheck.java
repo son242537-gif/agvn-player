@@ -36,7 +36,7 @@ public final class PreLaunchCheck {
     private static void checks(Activity activity, Shortcut shortcut, Runnable launch) {
         applyUeConfig(activity, shortcut);
         int pool = parseInt(shortcut.getExtra(AgvnGameImporter.EXTRA_TEXTURE_POOL, "0"));
-        long requiredMb = RamGuard.getRequiredRamMb(pool);
+        long requiredMb = RamGuard.getRequiredRamMb(shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER), pool);
         AgvnPowerSave.ask(activity, () -> AgvnGameFilesCheck.run(activity, shortcut, () -> check(activity, requiredMb, launch)));
     }
 
