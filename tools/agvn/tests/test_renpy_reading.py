@@ -1,5 +1,5 @@
-"""Tests for app/src/main/renpy/agvn_reading.py and agvn_language.py: a Ren'Py game's text size, font, reading aloud and
-language set from the app's menu, and a new game started in the app's language.
+"""Tests for app/src/main/renpy/agvn_reading.py: a Ren'Py game's text size, font, reading aloud and language set from the
+app's menu.
 
 Run: python -m unittest discover -s tools/agvn/tests
 """
@@ -11,114 +11,7 @@ import tempfile
 import types
 import unittest
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "app", "src", "main", "renpy"))
-import agvn_language  # noqa: E402
-import agvn_reading  # noqa: E402
-
-
-class Group(object):
-    """renpy.text.font.FontGroup, as far as it goes here."""
-
-    def __init__(self):
-        self.parts = []
-
-    def add(self, font, start, end):
-        self.parts.append((font, start, end))
-
-
-def engine(version=8, languages=("russian", "vietnamese"), autodetect=False):
-    """A stand-in for the parts of Ren'Py the two files use; done: what Ren'Py was told to do."""
-
-    space = types.SimpleNamespace
-    renpy = types.ModuleType("renpy")
-    renpy.done, renpy.logged = [], []
-    renpy.version_tuple = (version, 0, 0)
-    prefs = space(font_size=1.0, font_line_spacing=1.0, font_transform=None, self_voicing=False, language=None)
-    renpy.game = space(preferences=prefs)
-
-    def preference(name, value=None):
-        def act():
-            renpy.done.append((name, value))
-            field = {"font size": "font_size", "font line spacing": "font_line_spacing",
-                     "font transform": "font_transform"}.get(name)
-            if field:
-                setattr(prefs, field, value)
-            elif name == "self voicing":
-                prefs.self_voicing = value == "enable"
-            return "a value that would end the interaction"
-        return act
-
-    def change_language(name):
-        renpy.done.append(("language", name))
-        prefs.language = name
-
-    renpy.store = space(Preference=preference)
-    renpy.exports = space(run=lambda action: action(), change_language=change_language,
-                          invoke_in_main_thread=lambda f, *args: renpy.done.append(("later", f, args)))
-    renpy.translation = space(known_languages=lambda: set(languages), detect_user_locale=lambda: ("en", "US"),
-                              locales={"vi": "vietnamese", "vie": "vietnamese", "ru": "russian"})
-    renpy.config = space(enable_language_autodetect=autodetect, default_language=None, interact_callbacks=[],
-                         font_transforms={})
-    renpy.display = space(log=space(write=lambda f, *args: renpy.logged.append(f % args)))
-    renpy.text = space(font=space(FontGroup=Group))
-    return renpy
-
-
-class WithEngine(unittest.TestCase):
-    def setUp(self):
-        self.saved = sys.modules.get("renpy")
-        self.use(engine())
-        self.addCleanup(self.restore)
-
-    def use(self, renpy):
-        self.renpy = sys.modules["renpy"] = renpy
-        return renpy
-
-    def restore(self):
-        if self.saved is None:
-            sys.modules.pop("renpy", None)
-        else:
-            sys.modules["renpy"] = self.saved
-        os.environ.pop("AGVN_RENPY_LANGUAGE", None)
-        agvn_reading.original[:] = []
-        agvn_language.original[:] = []
-        agvn_reading.fonts.clear()
-
-
-class FirstLanguage(WithEngine):
-    def test_the_games_translation_into_the_apps_language(self):
-        self.assertEqual("vietnamese", agvn_language.translation("vi", ["english", "vietnamese"]))
-        self.assertEqual("Tieng_Viet", agvn_language.translation("vi", ["Tieng_Viet"]))
-        self.assertEqual("vi", agvn_language.translation("vi", {"vi": 1}))
-        self.assertEqual("Chinese_Simplified", agvn_language.translation("zh", ["chinese_traditional", "Chinese_Simplified"]))
-        self.assertIsNone(agvn_language.translation("zh", ["tchinese"]))
-        self.assertIsNone(agvn_language.translation("vi", ["english", "video"]))
-        self.assertIsNone(agvn_language.translation("vi", []))
-        self.assertIsNone(agvn_language.translation(None, ["vietnamese"]))
-
-    def start(self, renpy, code):
-        """A game's first run: Ren'Py asks only when enable_language_autodetect is set (00start.rpy)."""
-
-        self.use(renpy)
-        os.environ["AGVN_RENPY_LANGUAGE"] = code
-        agvn_language.install(renpy.config, renpy.translation)
-        agvn_language.install(renpy.config, renpy.translation)  # twice: still one
-        self.assertTrue(renpy.config.enable_language_autodetect)
-        return renpy.translation.detect_user_locale(), renpy.config.default_language
-
-    def test_a_new_game_starts_in_the_apps_language(self):
-        renpy = engine()
-        self.assertEqual(((None, None), "vietnamese"), self.start(renpy, "vi"))
-        self.assertIn("'vietnamese'", renpy.logged[0])
-
-    def test_without_that_translation_nothing_changes(self):
-        self.assertEqual(((None, None), None), self.start(engine(), "th"))
-
-    def test_a_game_that_wants_the_phones_language_gets_it(self):
-        self.assertEqual((("en", "US"), None), self.start(engine(autodetect=True), "th"))
-        agvn_language.original[:] = []
-        self.assertEqual(((None, None), "vietnamese"), self.start(engine(autodetect=True), "vi"))
+from renpy_stand_in import WithEngine, agvn_language, agvn_reading, engine
 
 
 class Asked(WithEngine):
