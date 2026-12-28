@@ -237,6 +237,7 @@ public final class GameSaveManager {
                     continue;
                 }
                 if (isFrontendShortcut(rel)) continue;
+                if (roots == null && AgvnSaveBackups.stray(rel)) continue; // AGVN: an old restore left it there
                 if (!seen.add(rel)) continue;
 
                 zos.putNextEntry(AgvnSaveCopy.zipEntry(rel, f));

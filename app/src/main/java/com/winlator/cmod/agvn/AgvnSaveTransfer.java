@@ -33,6 +33,8 @@ final class AgvnSaveTransfer {
     interface Source {
         String name();
         InputStream open() throws IOException;
+        /** What {@code entry} of this zip is called in one of {@link #export}, or null: no save ({@link AgvnSaveBackups#asExport}). */
+        default String exported(String entry) { return entry; }
     }
 
     /** Where a zip's entry goes, or null to leave it out. */
@@ -115,7 +117,10 @@ final class AgvnSaveTransfer {
     static List<String> names(Source zip) throws IOException {
         List<String> names = new ArrayList<>();
         try (ZipInputStream in = new ZipInputStream(new BufferedInputStream(zip.open()))) {
-            for (ZipEntry e; (e = in.getNextEntry()) != null; ) if (!e.isDirectory()) names.add(e.getName());
+            for (ZipEntry e; (e = in.getNextEntry()) != null; ) {
+                String name = e.isDirectory() ? null : zip.exported(e.getName());
+                if (name != null) names.add(name);
+            }
         }
         return names;
     }
@@ -124,13 +129,14 @@ final class AgvnSaveTransfer {
     static void unzip(Source zip, Target target, List<String> prefsOut, AgvnSaveCopy copy) throws IOException {
         try (ZipInputStream in = new ZipInputStream(new BufferedInputStream(zip.open()))) {
             for (ZipEntry e; (e = in.getNextEntry()) != null; ) {
-                if (e.isDirectory()) continue;
-                if (PREFS.equals(e.getName())) {
+                String name = e.isDirectory() ? null : zip.exported(e.getName());
+                if (name == null) continue;
+                if (PREFS.equals(name)) {
                     for (String line : new String(readAll(in), StandardCharsets.UTF_8).split("\n"))
                         if (!line.trim().isEmpty()) prefsOut.add(line);
                     continue;
                 }
-                File to = target.of(e.getName());
+                File to = target.of(name);
                 if (to != null) copy.add(in, to, e.getTime());
             }
         }

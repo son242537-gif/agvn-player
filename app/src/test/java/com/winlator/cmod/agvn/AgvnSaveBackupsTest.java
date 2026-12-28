@@ -65,9 +65,13 @@ public class AgvnSaveBackupsTest {
 
     /** Restores {@code backup} to a game that saves in {@code game}. */
     private int restore(File backup, File game) throws Exception {
-        List<AgvnSaveLocations.Location> places = Collections.singletonList(new AgvnSaveLocations.Location(game, "game/saves", null));
+        return game(Collections.singletonList(new AgvnSaveLocations.Location(game, "game/saves", null)))
+                .restore(backup, new File(saves, "kept.zip"));
+    }
+
+    private AgvnSavePutBack game(List<AgvnSaveLocations.Location> places) {
         AgvnSaveOwners owners = new AgvnSaveOwners(new AgvnSaveOwners.Game("Vn", new File("Game.exe"), null, ""), Collections.emptyList());
-        return new AgvnSavePutBack("Vn", places, owners, profile, new File("none"), null).restore(backup, new File(saves, "kept.zip"));
+        return new AgvnSavePutBack("Vn", places, owners, profile, new File("none"), null);
     }
 
     @Test
@@ -96,6 +100,45 @@ public class AgvnSaveBackupsTest {
         assertFalse(AgvnSaveBackups.is("saves.zip", Arrays.asList("Documents/file1.rpgsave", "Documents/global.rpgsave")));
         assertFalse(AgvnSaveBackups.is("saves.zip", Arrays.asList("save/file1.rpgsave", "AppData/Roaming/x/y.dat")));
         assertFalse(AgvnSaveBackups.is("auto-latest.zip", Collections.emptyList()));
+        // an exported save is none, not even of a game that has such a number in its name
+        assertFalse(AgvnSaveBackups.named("Vn_1700000000000_save_20261229-010203.zip"));
+        assertTrue(AgvnSaveBackups.named("Vn_1700000000000 (1).zip") && AgvnSaveBackups.named("auto-latest.zip"));
+    }
+
+    @Test
+    public void whatAnOldRestoreLeftThereIsNoSave() throws Exception {
+        // 0.1.147 unpacked an exported zip of game A in the folder that all games of the container share
+        write(user("agvn-save.txt"), "AGVN Player save\ngame=A\n");
+        String[] left = {"game/www/save/file1.rpgsave", "profile/AppData/Roaming/Vn/a.dat", "registry/playerprefs.txt", "renpy7/a.save"};
+        for (String rel : left) write(user(rel), "\"a\"=dword:1");
+        File own = write(user("AppData/Roaming/Vn/a.dat"), "old");
+        File old = new File(saves, "Vn_1700000000000.zip"), now = new File(saves, "auto-latest.zip");
+        assertEquals(6, GameSaveManager.writeZip(profile, Arrays.asList("AppData", "agvn-save.txt", "game", "profile", "registry", "renpy7"), old));
+        assertEquals(1, GameSaveManager.writeZip(profile, null, now)); // a backup made now does not take them
+        File dir = tmp.newFolder("vn"), save = write(new File(dir, "www/save/file1.rpgsave"), "mine");
+        List<AgvnSaveLocations.Location> places = AgvnSaveLocations.inGameFolder(dir, "RPGMAKER_MV");
+
+        write(own, "played on");
+        assertTrue(own.setLastModified(1_700_000_000_000L) && save.setLastModified(1_700_000_500_000L));
+        assertTrue(user(left[0]).setLastModified(1_700_000_900_000L));
+        assertEquals(1_700_000_500_000L, game(places).lastPlayed(old));
+        assertEquals(1, game(places).restore(old, new File(saves, "kept.zip")));
+        assertEquals("old", read(own));
+        assertEquals("mine", read(save)); // game A's took its place
+
+        // and the same zip picked in "Nhập save", under its name or another
+        for (String name : Arrays.asList("Vn_1700000000000 (1).zip", "from my phone.zip")) {
+            File picked = new File(saves, name);
+            Files.copy(old.toPath(), picked.toPath());
+            write(own, "played on");
+            assertEquals(name, 1, game(places).run(Collections.singletonList(AgvnSaveTransfer.file(picked)), new File(saves, "kept.zip")));
+            assertEquals("mine", read(save));
+        }
+        // nothing but what was left: the backup of a game that saves in its own folder
+        File only = zip(new File(saves, "Vn_1700000000001.zip"), "agvn-save.txt", "game/www/save/file1.rpgsave");
+        assertEquals(0, game(places).restore(only, new File(saves, "kept.zip")));
+        assertEquals(0, game(places).run(Collections.singletonList(AgvnSaveTransfer.file(only)), new File(saves, "kept.zip")));
+        assertEquals("mine", read(save));
     }
 
     @Test
