@@ -37,4 +37,8 @@
     <string name="agvn_nc_lib_menu_trouble">Saat game bermasalah atau lambat</string>
     <string name="agvn_nc_lib_menu_settings">Pengaturan dan save</string>
     <string name="agvn_nc_lib_menu_library">Di pustaka</string>
+    <string name="agvn_nc_lib_sort">Urutkan game</string>
+    <string name="agvn_nc_lib_sort_name">Menurut nama</string>
+    <string name="agvn_nc_lib_sort_played">Terakhir dimainkan dulu</string>
+    <string name="agvn_nc_lib_sort_added">Terakhir ditambahkan dulu</string>
 </resources>

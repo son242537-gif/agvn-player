@@ -32,7 +32,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.SearchView;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
@@ -267,24 +266,7 @@ public class ShortcutsFragment extends Fragment {
 
         MenuItem searchItem = menu.add(0, MENU_SEARCH, 1, R.string.agvn_ui_library_search);
         searchItem.setIcon(R.drawable.ui_ic_search);
-        searchItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS |
-                MenuItem.SHOW_AS_ACTION_COLLAPSE_ACTION_VIEW);
-        SearchView searchView = new SearchView(requireContext());
-        searchView.setQueryHint(getString(R.string.agvn_ui_library_search_hint));
-        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-            @Override
-            public boolean onQueryTextSubmit(String query) {
-                if (libraryController != null) libraryController.setSearchQuery(query);
-                return true;
-            }
-
-            @Override
-            public boolean onQueryTextChange(String query) {
-                if (libraryController != null) libraryController.setSearchQuery(query);
-                return true;
-            }
-        });
-        searchItem.setActionView(searchView);
+        searchItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS); // AGVN: the field itself: AgvnLibraryList
 
         MenuItem addItem = menu.add(0, MENU_FILE_MANAGER, 2, R.string.agvn_ui_library_add_game);
         addItem.setIcon(R.drawable.ui_ic_add);
@@ -317,6 +299,10 @@ public class ShortcutsFragment extends Fragment {
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == MENU_VIEW_MODE) {
             setGridView(!isGridView);
+            return true;
+        }
+        if (item.getItemId() == MENU_SEARCH) {
+            if (libraryController != null) libraryController.toggleSearch();
             return true;
         }
         if (item.getItemId() == MENU_FILE_MANAGER) {
@@ -549,7 +535,8 @@ public class ShortcutsFragment extends Fragment {
                     "1".equals(shortcut.getExtra("favorite", "0")),
                     parseLastRunAt(shortcut),
                     shortcut.getExtra("uuid"),
-                    0
+                    0,
+                    com.winlator.cmod.agvn.AgvnLibrarySort.addedAt(shortcut)
             ));
         }
         libraryController.setItems(items);

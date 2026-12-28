@@ -16,6 +16,7 @@ import com.winlator.cmod.core.FileUtils;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -90,8 +91,7 @@ public final class AgvnDuplicate {
             File copy = new File(container.getRootDir(), "app_data/cover_arts/" + name + ".png");
             if (FileUtils.copy(cover, copy)) card.putExtra("customCoverArtPath", copy.getPath());
         }
-        card.genUUID(); // saves it
-        return card;
+        return AgvnLibrarySort.added(card, Collections.emptyMap()); // saves it
     }
 
     /**

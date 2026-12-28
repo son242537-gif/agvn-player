@@ -37,4 +37,8 @@
     <string name="agvn_nc_lib_menu_trouble">Kapag may problema o mabagal ang game</string>
     <string name="agvn_nc_lib_menu_settings">Settings at save</string>
     <string name="agvn_nc_lib_menu_library">Sa library</string>
+    <string name="agvn_nc_lib_sort">Ayos ng mga game</string>
+    <string name="agvn_nc_lib_sort_name">Ayon sa pangalan</string>
+    <string name="agvn_nc_lib_sort_played">Huling nilaro muna</string>
+    <string name="agvn_nc_lib_sort_added">Huling idinagdag muna</string>
 </resources>

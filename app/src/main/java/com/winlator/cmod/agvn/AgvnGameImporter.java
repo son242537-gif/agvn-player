@@ -175,7 +175,7 @@ public final class AgvnGameImporter {
         shortcut.putExtra(EXTRA_TIER, tier.name());
         AgvnReimport.keep(shortcut, old, gave); // the player's settings, over the profile's and the tier's
         shortcut.saveData();
-        shortcut.genUUID();
+        AgvnLibrarySort.added(shortcut, old); // its id, and the day it came to the library
         PreLaunchCheck.applyUeConfig(ctx, shortcut);
         AgvnGameIcons.write(container, c.gameDir, c.engine, exeFile, name);
         return desktopFile;

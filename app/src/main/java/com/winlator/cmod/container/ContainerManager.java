@@ -23,7 +23,7 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Collections;
 import java.util.concurrent.Executors;
 
 public class ContainerManager {
@@ -235,7 +235,8 @@ public class ContainerManager {
                         File desktopFile = new File(filePath.substring(0, filePath.lastIndexOf(".")) + ".desktop");
                         if (!desktopFile.exists()) {
                             MSLink.createDesktopFile(file, context);
-                            shortcuts.add(new Shortcut(container, desktopFile));
+                            shortcuts.add(com.winlator.cmod.agvn.AgvnLibrarySort.added( // AGVN: new in the library today
+                                    new Shortcut(container, desktopFile), Collections.emptyMap()));
                         }
                     }
                     else if (fileName.endsWith(".desktop")) shortcuts.add(new Shortcut(container, file));
@@ -243,7 +244,7 @@ public class ContainerManager {
             }
         }
 
-        shortcuts.sort(Comparator.comparing(a -> a.name));
+        shortcuts.sort(com.winlator.cmod.agvn.AgvnLibrarySort.byName(a -> a.name)); // AGVN: small letters and accents in their place
         return shortcuts;
     }
 

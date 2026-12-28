@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnLibraryList
 import com.winlator.cmod.agvn.AgvnPlayTime
 import com.winlator.cmod.ui.LibraryToolbarActions
 import com.winlator.cmod.ui.applyAppFullscreen
@@ -34,7 +35,9 @@ data class LibraryItem(
     val lastRunAt: Long,
     /** AGVN: the game's id, "" for a card that has none yet, and how long it was played, in ms. */
     val uuid: String,
-    val playTime: Long
+    val playTime: Long,
+    /** AGVN: when it came to the library, 0 for a game from before days were kept. */
+    val addedAt: Long
 )
 
 @Stable
@@ -52,7 +55,7 @@ class LibraryComposeController internal constructor(
     private val context: Context,
     private val items: MutableState<List<LibraryItem>>,
     private val grid: MutableState<Boolean>,
-    private val query: MutableState<String>,
+    private val list: AgvnLibraryList,
     private val selectedShortcutPath: MutableState<String?>
 ) {
     private val statePreferences = context.getSharedPreferences("library_compose_state", Context.MODE_PRIVATE)
@@ -73,7 +76,8 @@ class LibraryComposeController internal constructor(
     }
 
     fun setGridView(value: Boolean) { grid.value = value }
-    fun setSearchQuery(value: String?) { query.value = value?.trim().orEmpty() }
+    /** AGVN: the magnifier on the bar opens the search field and closes it. */
+    fun toggleSearch() = list.search(!list.searching)
 
     fun setSelectedShortcutPath(value: String?) {
         selectedShortcutPath.value = value
@@ -119,7 +123,7 @@ object LibraryComposeHost {
 
         val items = mutableStateOf<List<LibraryItem>>(emptyList())
         val grid = mutableStateOf(initialGridView)
-        val query = mutableStateOf("")
+        val list = AgvnLibraryList(context)
         val selectedShortcutPath = mutableStateOf(
             context.getSharedPreferences("library_compose_state", Context.MODE_PRIVATE)
                 .getString("selected_shortcut_path", null)
@@ -128,7 +132,7 @@ object LibraryComposeHost {
             context.applicationContext,
             items,
             grid,
-            query,
+            list,
             selectedShortcutPath
         )
         val view = ComposeView(context).apply {
@@ -138,7 +142,7 @@ object LibraryComposeHost {
                     LibraryRootWithoutEmptyDescription(
                         items.value,
                         grid.value,
-                        query.value,
+                        list,
                         selectedShortcutPath,
                         callbacks
                     )

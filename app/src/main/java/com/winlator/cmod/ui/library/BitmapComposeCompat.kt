@@ -8,6 +8,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -48,6 +49,7 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Photo
 import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material.icons.outlined.Speed
@@ -75,6 +77,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -100,6 +103,11 @@ import androidx.compose.ui.unit.dp
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnCardText
+import com.winlator.cmod.agvn.AgvnGameTitle
+import com.winlator.cmod.agvn.AgvnLibraryList
+import com.winlator.cmod.agvn.AgvnLibrarySearchField
+import com.winlator.cmod.agvn.AgvnLibrarySort
+import com.winlator.cmod.agvn.AgvnLibrarySortMenu
 import com.winlator.cmod.agvn.AgvnRedDot
 import com.winlator.cmod.agvn.rememberAgvnUpdateDot
 import kotlinx.coroutines.Dispatchers
@@ -112,15 +120,16 @@ internal fun Bitmap.asImageBitmap(): ImageBitmap = this.composeAsImageBitmap()
 internal fun LibraryRoot(
     items: List<LibraryItem>,
     grid: Boolean,
-    query: String,
+    list: AgvnLibraryList,
     selectedShortcutPath: MutableState<String?>,
     cb: LibraryCallbacks
 ) {
     val selection = remember { LibrarySelection() } // AGVN: "Chọn nhiều game"
     LaunchedEffect(items) { selection.keepOnly(items.mapTo(HashSet()) { it.shortcutPath }) }
+    BackHandler(enabled = list.searching) { list.search(false) }
     BackHandler(enabled = selection.active) { selection.end() }
     CompositionLocalProvider(LocalLibrarySelection provides selection) {
-        LibraryRootBody(items, grid, query, selectedShortcutPath, cb, selection)
+        LibraryRootBody(items, grid, list, selectedShortcutPath, cb, selection)
     }
 }
 
@@ -128,20 +137,17 @@ internal fun LibraryRoot(
 private fun LibraryRootBody(
     items: List<LibraryItem>,
     grid: Boolean,
-    query: String,
+    list: AgvnLibraryList,
     selectedShortcutPath: MutableState<String?>,
     cb: LibraryCallbacks,
     selection: LibrarySelection
 ) {
     var filterName by rememberSaveable { mutableStateOf(LibraryFilter.All.name) }
     val filter = LibraryFilter.valueOf(filterName)
-    val visible = remember(items, filter, query) {
-        val source = when (filter) {
-            LibraryFilter.All -> items
-            LibraryFilter.Favorites -> items.filter { it.favorite }
-            LibraryFilter.Recent -> items.sortedByDescending { it.lastRunAt }
+    val visible = remember(items, filter, list.query, list.order) {
+        AgvnLibrarySort.sort(items, orderOf(filter, list), { it.lastRunAt }, { it.addedAt }).filter {
+            (filter != LibraryFilter.Favorites || it.favorite) && AgvnGameTitle.matches(it.name, list.query)
         }
-        if (query.isBlank()) source else source.filter { it.name.contains(query, true) }
     }
     val configuration = LocalConfiguration.current
     val landscape = configuration.screenWidthDp > configuration.screenHeightDp
@@ -155,30 +161,31 @@ private fun LibraryRootBody(
         }
     }
 
-    if (landscape && visible.isNotEmpty() && !grid && !selection.active) {
+    if (landscape && visible.isNotEmpty() && !grid && !selection.active && !list.searching) {
         var menu by remember { mutableStateOf<LibraryItem?>(null) }
-        LandscapePagerCore(
-            items = visible,
-            selectedShortcutPath = selectedShortcutPath,
-            callbacks = cb,
-            header = {
-                LibraryLandscapeHeader(
-                    activity = activity,
-                    grid = grid,
-                    onArtwork = true,
-                    onGridViewChanged = cb::onGridViewChanged
-                )
-                Spacer(Modifier.height(7.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                    LibraryFilter.values().forEach { option ->
-                        LibraryFilterChip(stringResource(option.label), option == filter) { filterName = option.name }
-                    }
+        // AGVN: another filter or order starts at its first game, not where the one before was left
+        val fromTheFirst = { selectedShortcutPath.value = null }
+        key(filter, list.order) {
+            LandscapePagerCore(
+                items = visible,
+                selectedShortcutPath = selectedShortcutPath,
+                callbacks = cb,
+                header = {
+                    LibraryLandscapeHeader(
+                        activity = activity,
+                        grid = grid,
+                        list = list,
+                        onArtwork = true,
+                        onGridViewChanged = cb::onGridViewChanged
+                    )
+                    Spacer(Modifier.height(7.dp))
+                    LibraryFilterRow(filter, list, Color.White, Modifier, fromTheFirst) { filterName = it.name }
+                },
+                footerActions = { item ->
+                    IconButton(onClick = { menu = item }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.agvn_ui_library_more_options), tint = Color.White) }
                 }
-            },
-            footerActions = { item ->
-                IconButton(onClick = { menu = item }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.agvn_ui_library_more_options), tint = Color.White) }
-            }
-        )
+            )
+        }
         menu?.let { LibraryItemMenuCompat(it, cb) { menu = null } }
         return
     }
@@ -188,22 +195,19 @@ private fun LibraryRootBody(
             LibraryLandscapeHeader(
                 activity = activity,
                 grid = grid,
+                list = list,
                 onArtwork = false,
                 onGridViewChanged = cb::onGridViewChanged
             )
             Spacer(Modifier.height(7.dp))
-        }
+        } else if (list.searching) AgvnLibrarySearchField(list, Modifier.fillMaxWidth().padding(top = 10.dp))
         if (selection.active) LibrarySelectionBar(selection, visible, cb::onRemoveMany)
-        Row(Modifier.padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            LibraryFilter.values().forEach { option ->
-                LibraryFilterChip(stringResource(option.label), option == filter) { filterName = option.name }
-            }
-        }
+        LibraryFilterRow(filter, list, MaterialTheme.colorScheme.onSurfaceVariant, Modifier.padding(vertical = 6.dp)) { filterName = it.name }
         if (visible.isEmpty()) {
-            if (query.isNotBlank() || (filter != LibraryFilter.All && items.isNotEmpty())) {
+            if (list.query.isNotBlank() || (filter != LibraryFilter.All && items.isNotEmpty())) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
-                        stringResource(if (query.isNotBlank()) R.string.agvn_ui_library_no_match else R.string.agvn_ui_library_none_here),
+                        stringResource(if (list.query.isNotBlank()) R.string.agvn_ui_library_no_match else R.string.agvn_ui_library_none_here),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -233,7 +237,7 @@ private fun LibraryRootBody(
                     }
                 }
             }
-        } else {
+        } else key(filter, list.order) { // AGVN: from the top again: the list went along with the game that stood there
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(if (grid) 172.dp else 360.dp),
                 modifier = Modifier.fillMaxSize(),
@@ -249,21 +253,59 @@ private fun LibraryRootBody(
     }
 }
 
+/** "Gần đây" is an order of its own: the games played last first. */
+private fun orderOf(filter: LibraryFilter, list: AgvnLibraryList): AgvnLibrarySort.Order =
+    if (filter == LibraryFilter.Recent) AgvnLibrarySort.Order.PLAYED else list.order
+
+/** The filters, and at the end (AGVN) the order of the games; [changed] runs before either changes. */
+@Composable
+private fun LibraryFilterRow(
+    filter: LibraryFilter,
+    list: AgvnLibraryList,
+    sortTint: Color,
+    modifier: Modifier,
+    changed: () -> Unit = {},
+    onFilter: (LibraryFilter) -> Unit
+) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            LibraryFilter.values().forEach { option ->
+                LibraryFilterChip(stringResource(option.label), option == filter) {
+                    if (option != filter) {
+                        changed()
+                        onFilter(option)
+                    }
+                }
+            }
+        }
+        AgvnLibrarySortMenu(orderOf(filter, list), sortTint) { order ->
+            changed()
+            if (filter == LibraryFilter.Recent) onFilter(LibraryFilter.All)
+            list.sort(order)
+        }
+    }
+}
+
 @Composable
 private fun LibraryLandscapeHeader(
     activity: MainActivity?,
     grid: Boolean,
+    list: AgvnLibraryList,
     onArtwork: Boolean,
     onGridViewChanged: (Boolean) -> Unit
 ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            stringResource(R.string.agvn_ui_library_library),
-            color = if (onArtwork) Color.White else MaterialTheme.colorScheme.onBackground,
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Medium
-        )
-        Spacer(Modifier.weight(1f))
+        if (list.searching) AgvnLibrarySearchField(list, Modifier.weight(1f))
+        else {
+            Text(
+                stringResource(R.string.agvn_ui_library_library),
+                color = if (onArtwork) Color.White else MaterialTheme.colorScheme.onBackground,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Medium
+            )
+            Spacer(Modifier.weight(1f))
+            LibraryTopIcon(Icons.Outlined.Search, false, label = stringResource(R.string.agvn_ui_library_search)) { list.search(true) }
+        }
         LibraryTopIcon(if (grid) Icons.Outlined.ViewList else Icons.Outlined.GridView, false) {
             onGridViewChanged(!grid)
         }
@@ -333,7 +375,7 @@ private fun OrientationToggleMenuItem(label: String, checked: Boolean, onClick: 
 }
 
 @Composable
-private fun LibraryTopIcon(icon: ImageVector, selected: Boolean, dot: Boolean = false, click: () -> Unit) {
+private fun LibraryTopIcon(icon: ImageVector, selected: Boolean, dot: Boolean = false, label: String? = null, click: () -> Unit) {
     val whiteTheme = MaterialTheme.colorScheme.background.luminance() > .65f
     val background = if (whiteTheme) Color.Black.copy(if (selected) .90f else .78f)
     else if (selected) Color.White.copy(.16f) else Color.Transparent
@@ -346,7 +388,7 @@ private fun LibraryTopIcon(icon: ImageVector, selected: Boolean, dot: Boolean = 
         contentColor = content
     ) {
         Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-            Icon(icon, null, modifier = Modifier.size(23.dp))
+            Icon(icon, label, modifier = Modifier.size(23.dp))
             if (dot) AgvnRedDot(Modifier.align(Alignment.TopEnd).padding(6.dp)) // AGVN: a newer AGVN Player is out
         }
     }

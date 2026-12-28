@@ -37,4 +37,8 @@
     <string name="agvn_nc_lib_menu_trouble">Khi game lỗi hoặc chạy chậm</string>
     <string name="agvn_nc_lib_menu_settings">Cài đặt và save</string>
     <string name="agvn_nc_lib_menu_library">Trong thư viện</string>
+    <string name="agvn_nc_lib_sort">Cách xếp game</string>
+    <string name="agvn_nc_lib_sort_name">Theo tên</string>
+    <string name="agvn_nc_lib_sort_played">Mới chơi trước</string>
+    <string name="agvn_nc_lib_sort_added">Mới thêm trước</string>
 </resources>
