@@ -87,7 +87,8 @@ public final class AgvnSaveDialogs {
     /** {@code shortcut}'s game, to put saves in. Worker threads. */
     static AgvnSavePutBack game(Shortcut shortcut) {
         File profile = new File(shortcut.container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
-        return new AgvnSavePutBack(shortcut.name, AgvnSaveLocations.find(shortcut), profile, userReg(shortcut), prefsKey(shortcut));
+        return new AgvnSavePutBack(shortcut.name, AgvnSaveLocations.find(shortcut), AgvnSaveOwners.of(shortcut), profile,
+                userReg(shortcut), prefsKey(shortcut));
     }
 
     /** Where the saves from before are: zipped in {@code backup}, or still in their place when it was not made. */

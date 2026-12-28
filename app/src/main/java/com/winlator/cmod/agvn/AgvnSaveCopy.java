@@ -63,12 +63,19 @@ public class AgvnSaveCopy implements AutoCloseable {
         }
     }
 
-    /** Every save of {@code place} into the folder {@code to}, the newest last: a storage may refuse to set times. */
+    /**
+     * Every save of {@code place} into the folder {@code to}, but for one that is newer there, or the same. The newest
+     * last: a storage may refuse to set times.
+     */
     void addAll(AgvnSaveLocations.Location place, File to) throws IOException {
         List<File> files = files(place);
         files.sort(Comparator.comparingLong(File::lastModified));
         int base = place.dir.getPath().length() + 1;
-        for (File f : files) add(f, new File(to, f.getPath().substring(base)));
+        for (File f : files) {
+            File there = new File(to, f.getPath().substring(base));
+            long newer = there.isFile() ? there.lastModified() - f.lastModified() : -1;
+            if (newer < 0 || newer == 0 && there.length() != f.length()) add(f, there);
+        }
     }
 
     /** {@code from} to {@code to}, with its time. */
@@ -103,6 +110,12 @@ public class AgvnSaveCopy implements AutoCloseable {
     /** How many saves are written, and wait for {@link #finish}. */
     int count() {
         return entries.size();
+    }
+
+    /** True when {@link #finish} will put one of them over another. */
+    boolean replaces() {
+        for (File to : entries.keySet()) if (to.exists()) return true;
+        return false;
     }
 
     /** The file a save is written to first; a test makes the disk full here. */

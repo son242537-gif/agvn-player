@@ -57,6 +57,19 @@ final class AgvnSavePrefs {
         return out;
     }
 
+    /** When {@code key} was last written, for telling which of two is newer (Wine's "#time=", hexadecimal); 0 unknown. */
+    static long time(File userReg, String key) throws IOException {
+        if (!supported(key) || !userReg.isFile()) return 0;
+        String header = "[" + key.replace("\\", "\\\\") + "]";
+        boolean inKey = false;
+        for (String line : Files.readAllLines(userReg.toPath(), StandardCharsets.UTF_8)) {
+            if (!inKey) inKey = line.regionMatches(true, 0, header, 0, header.length());
+            else if (line.matches("#time=[0-9a-f]{1,15}")) return Long.parseLong(line.substring(6), 16);
+            else if (line.isEmpty()) break;
+        }
+        return 0;
+    }
+
     /** Drops a trailing continuation backslash; true when the value goes on in the next line. */
     private static boolean endContinuation(StringBuilder value) {
         int last = value.length() - 1;

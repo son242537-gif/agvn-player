@@ -62,7 +62,12 @@ public class AgvnSavePutBackTest {
     }
 
     private AgvnSavePutBack game(List<AgvnSaveLocations.Location> places) {
-        return new AgvnSavePutBack("Vn", places, profile, new File(tmp.getRoot(), "user.reg"), null);
+        return new AgvnSavePutBack("Vn", places, alone("Vn"), profile, new File(tmp.getRoot(), "user.reg"), null);
+    }
+
+    /** A library with that game only. */
+    private static AgvnSaveOwners alone(String title) {
+        return new AgvnSaveOwners(new AgvnSaveOwners.Game(title, new File("Game.exe"), null, ""), Collections.emptyList());
     }
 
     private File backup(String name, String... roots) throws Exception {
@@ -152,7 +157,7 @@ public class AgvnSavePutBackTest {
         assertEquals(0, game(renpy()).run(picked, new File(saves, "kept.zip")));
         assertEquals("played on", read(user("AppData/LocalLow/Studio/Other/save.dat")));
         // the same game on a new phone, where its place is not known before it saves
-        AgvnSavePutBack other = new AgvnSavePutBack("Other v1.2", Collections.emptyList(), profile, null, null);
+        AgvnSavePutBack other = new AgvnSavePutBack("Other v1.2", Collections.emptyList(), alone("Other v1.2"), profile, null, null);
         assertEquals(1, other.run(picked, new File(saves, "kept.zip")));
         assertEquals("the other game's", read(user("AppData/LocalLow/Studio/Other/save.dat")));
     }
@@ -173,6 +178,23 @@ public class AgvnSavePutBackTest {
                 AgvnSaveTransfer.names(AgvnSaveTransfer.file(kept)));
         assertEquals(1, game(Collections.emptyList()).restore(kept, new File(saves, "again.zip")));
         assertEquals("played on", read(user("Documents/Studio/slot.sav")));
+    }
+
+    @Test
+    public void theOtherGamesInABackupOfTheWholeFolderAreLeftAlone() throws Exception {
+        write(user("AppData/Local/Vn/1.sav"), "old");
+        write(user("Documents/My Games/Red Moon/1.sav"), "old, of the other game");
+        write(user("Documents/Studio/1.sav"), "old, whose is not known");
+        File backup = backup("Vn_1700000000000.zip");
+        for (String save : Arrays.asList("AppData/Local/Vn/1.sav", "Documents/My Games/Red Moon/1.sav", "Documents/Studio/1.sav"))
+            write(user(save), "played on");
+        AgvnSaveOwners owners = new AgvnSaveOwners(new AgvnSaveOwners.Game("Vn", new File("Game.exe"), null, ""),
+                Collections.singletonList(new AgvnSaveOwners.Game("Red Moon", new File("Game.exe"), null, "")));
+        AgvnSavePutBack game = new AgvnSavePutBack("Vn", Collections.emptyList(), owners, profile, null, null);
+        assertEquals(2, game.restore(backup, new File(saves, "kept.zip")));
+        assertEquals("old", read(user("AppData/Local/Vn/1.sav")));
+        assertEquals("old, whose is not known", read(user("Documents/Studio/1.sav")));
+        assertEquals("played on", read(user("Documents/My Games/Red Moon/1.sav"))); // it went back to the old one
     }
 
     @Test

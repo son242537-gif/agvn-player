@@ -8,6 +8,7 @@ import androidx.preference.PreferenceManager;
 
 import com.winlator.cmod.agvn.AgvnSaveBackups;
 import com.winlator.cmod.agvn.AgvnSaveCopy;
+import com.winlator.cmod.agvn.AgvnSaveOwners;
 import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.xenvironment.ImageFs;
 
@@ -50,7 +51,6 @@ public final class GameSaveManager {
     public static final String PREF_ALL_SHORTCUTS = "game_saves_all_shortcuts";
     private static final String AUTO_FILE = "auto-latest.zip";
     private static final String MAP_FILE = "save.json";
-    private static final int KEEP_THRESHOLD = 50;
 
     private static final String[] SAVE_ROOTS = {
             "Documents/My Games",
@@ -134,7 +134,8 @@ public final class GameSaveManager {
     }
 
     public static List<String> getSaveRoots(Shortcut shortcut) {
-        List<String> remembered = loadMap(shortcut);
+        // AGVN: folders remembered from before that are another game's, or were taken for "Game.exe", are left out
+        List<String> remembered = AgvnSaveOwners.of(shortcut).keep(loadMap(shortcut));
         if (!remembered.isEmpty()) return remembered;
         return rediscoverSaveRoots(shortcut);
     }
@@ -285,19 +286,12 @@ public final class GameSaveManager {
     }
 
     private static List<String> discover(Shortcut shortcut) {
-        File profile = profileDir(shortcut);
-        if (!profile.isDirectory()) return Collections.emptyList();
+        return discover(profileDir(shortcut), AgvnSaveOwners.of(shortcut));
+    }
 
-        List<String> identifiers = new ArrayList<>();
-        addIdentifier(identifiers, shortcut.name);
-        String exe = shortcut.path != null ? shortcut.path.replace('\\', '/') : "";
-        int slash = exe.lastIndexOf('/');
-        if (slash >= 0) exe = exe.substring(slash + 1);
-        int dot = exe.lastIndexOf('.');
-        if (dot > 0) exe = exe.substring(0, dot);
-        addIdentifier(identifiers, exe);
-        addIdentifier(identifiers, shortcut.wmClass);
-        if (identifiers.isEmpty()) return Collections.emptyList();
+    /** AGVN: {@code game} says which folders are the game's, by its engine or by whole names, no longer by likeness. */
+    public static List<String> discover(File profile, AgvnSaveOwners game) {
+        if (!profile.isDirectory()) return Collections.emptyList();
 
         Map<String, Candidate> hits = new LinkedHashMap<>();
         for (String root : SAVE_ROOTS) {
@@ -306,11 +300,11 @@ public final class GameSaveManager {
             if (first == null) continue;
             for (File d1 : first) {
                 if (!d1.isDirectory()) continue;
-                scoreCandidate(profile, d1, identifiers, hits);
+                scoreCandidate(profile, d1, game, hits);
                 File[] second = d1.listFiles();
                 if (second != null) {
                     for (File d2 : second) {
-                        if (d2.isDirectory()) scoreCandidate(profile, d2, identifiers, hits);
+                        if (d2.isDirectory()) scoreCandidate(profile, d2, game, hits);
                     }
                 }
             }
@@ -329,67 +323,17 @@ public final class GameSaveManager {
             }
             if (!nested) kept.add(candidate.relPath);
         }
-        return kept;
+        return game.withEngine(profile, kept);
     }
 
-    private static void scoreCandidate(File profile, File dir, List<String> ids,
+    private static void scoreCandidate(File profile, File dir, AgvnSaveOwners game,
                                        Map<String, Candidate> out) {
-        String candidateName = normalize(dir.getName());
-        if (candidateName.isEmpty()) return;
-        int best = 0;
-        for (String id : ids) best = Math.max(best, score(id, candidateName));
-        if (best < KEEP_THRESHOLD) return;
-
         String rel = relative(profile, dir);
+        int best = game.claim(rel);
+        if (best == 0) return;
+
         Candidate old = out.get(rel);
         if (old == null || best > old.score) out.put(rel, new Candidate(rel, best));
-    }
-
-    private static void addIdentifier(List<String> out, String raw) {
-        String n = normalize(raw);
-        if (!n.isEmpty() && !out.contains(n)) out.add(n);
-    }
-
-    private static String normalize(String value) {
-        if (value == null) return "";
-        String lower = value.toLowerCase(Locale.ROOT)
-                .replace("®", "").replace("™", "").replace("©", "");
-        StringBuilder out = new StringBuilder();
-        for (int i = 0; i < lower.length(); i++) {
-            char c = lower.charAt(i);
-            if (Character.isLetterOrDigit(c)) out.append(c);
-        }
-        return out.toString();
-    }
-
-    private static int score(String a, String b) {
-        if (a.isEmpty() || b.isEmpty()) return 0;
-        if (a.equals(b)) return 100;
-        if (a.contains(b) || b.contains(a)) return 70;
-
-        int max = Math.max(a.length(), b.length());
-        if (max > 0) {
-            double ratio = 1.0 - (double) levenshtein(a, b) / max;
-            if (ratio >= 0.85) return 50;
-        }
-        return 0;
-    }
-
-    private static int levenshtein(String a, String b) {
-        int[] prev = new int[b.length() + 1];
-        int[] cur = new int[b.length() + 1];
-        for (int j = 0; j <= b.length(); j++) prev[j] = j;
-        for (int i = 1; i <= a.length(); i++) {
-            cur[0] = i;
-            for (int j = 1; j <= b.length(); j++) {
-                int cost = a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1;
-                cur[j] = Math.min(Math.min(cur[j - 1] + 1, prev[j] + 1), prev[j - 1] + cost);
-            }
-            int[] tmp = prev;
-            prev = cur;
-            cur = tmp;
-        }
-        return prev[b.length()];
     }
 
     private static String relative(File profile, File f) {

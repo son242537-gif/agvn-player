@@ -88,6 +88,11 @@ Anh Sơn quyết định ngày 02/10/2026:
     (`<game>_truoc-khi-khoi-phuc_<giờ>.zip`), và "Lấy lại save đã thay" trả nó về (`AgvnSaveRestore`).
   - "Sao lưu ngay" và "Xuất save" ghi file .zip theo hai kiểu khác nhau. "Khôi phục" và "Nhập save" đọc được cả hai, và
     trả file về đúng chỗ của nó (`AgvnSavePutBack`).
+  - Thư mục Windows (`AppData`, `Documents`, `Saved Games`) là của chung mọi game cùng container. Một thư mục trong đó
+    là của game khi engine nói rõ chỗ (Unity, Unreal, Godot), hoặc khi tên nó đúng là tên game, tên thư mục game hay tên
+    file chạy, sau khi bỏ dấu, số phiên bản và chữ nhóm phát hành thêm vào (`AgvnSaveNames`). Tên file chạy mà nhiều
+    game có (`Game.exe`, `nw.exe`...) không được tính, và thư mục của game khác trong thư viện thì không lấy, cả lúc
+    khôi phục bản sao lưu cả thư mục Windows (`AgvnSaveOwners`).
 - **Nhận diện:** `GameExeResolver` đã nhận ra engine (`RENPY`, `RPGMAKER`). Cần thêm phần đọc phiên bản:
   - Ren'Py: `renpy/__init__.py` hoặc thư mục `lib/py3-*` / `lib/py2-*`.
   - RPG Maker: RGSS1, 2 hay 3, theo `Game.ini` và `RGSS*.dll`.

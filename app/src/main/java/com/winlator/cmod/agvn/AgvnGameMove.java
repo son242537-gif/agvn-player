@@ -13,9 +13,12 @@ import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Properties;
 import java.util.Set;
+import java.util.function.Supplier;
 
 /**
  * Moving a game to another container, so it runs on that container's Wine ({@link AgvnWine10}). The move is asked for
@@ -112,18 +115,35 @@ public final class AgvnGameMove {
     }
 
     private static void copySaves(Shortcut s, Container target) throws IOException {
-        File profile = new File(target.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
+        copySaves(AgvnSaveLocations.find(s), new File(s.container.getRootDir(), ".wine"), new File(target.getRootDir(), ".wine"),
+                AgvnSaveDialogs.prefsKey(s), s.name, () -> AgvnSaveDialogs.newZip(s, "truoc-khi-chuyen"));
+    }
+
+    /**
+     * The saves of {@code places} in the Windows user folder, and the PlayerPrefs of {@code key}, from the Wine folder
+     * {@code from} to {@code to}. The game may have some there, of another entry of it or from before it moved away: the
+     * newer ones stay, and before any is replaced they are all zipped to {@code keep}.
+     */
+    static void copySaves(List<AgvnSaveLocations.Location> places, File from, File to, String key, String name,
+                          Supplier<File> keep) throws IOException {
+        File profile = new File(to, "drive_c/users/" + ImageFs.USER);
+        File fromReg = new File(from, "user.reg"), toReg = new File(to, "user.reg");
+        List<String> prefs = AgvnSavePrefs.read(fromReg, key), old = AgvnSavePrefs.read(toReg, key);
+        if (old.containsAll(prefs) || AgvnSavePrefs.time(toReg, key) > AgvnSavePrefs.time(fromReg, key))
+            prefs = Collections.emptyList();
+        List<AgvnSaveLocations.Location> there = new ArrayList<>();
         try (AgvnSaveCopy copy = new AgvnSaveCopy()) {
-            for (AgvnSaveLocations.Location place : AgvnSaveLocations.find(s)) {
+            for (AgvnSaveLocations.Location place : places) {
                 if (!place.zipPath.startsWith(PROFILE)) continue;
-                copy.addAll(place, new File(profile, place.zipPath.substring(PROFILE.length())));
+                File dir = new File(profile, place.zipPath.substring(PROFILE.length()));
+                copy.addAll(place, dir);
+                there.add(new AgvnSaveLocations.Location(dir, place.zipPath, place.files));
             }
+            if (copy.replaces() || !prefs.isEmpty() && !old.isEmpty())
+                AgvnSaveTransfer.export(there, old, name, keep.get());
+            if (!prefs.isEmpty() && AgvnSavePrefs.write(toReg, key, prefs) == 0)
+                throw new IOException("PlayerPrefs not written");
             copy.finish(false);
         }
-        String key = AgvnSaveDialogs.prefsKey(s);
-        if (key == null) return;
-        List<String> prefs = AgvnSavePrefs.read(new File(s.container.getRootDir(), ".wine/user.reg"), key);
-        if (!prefs.isEmpty() && AgvnSavePrefs.write(new File(target.getRootDir(), ".wine/user.reg"), key, prefs) == 0)
-            throw new IOException("PlayerPrefs not written");
     }
 }

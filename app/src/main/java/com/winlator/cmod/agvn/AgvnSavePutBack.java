@@ -27,12 +27,15 @@ final class AgvnSavePutBack {
     /** Files a zip replaces in none of {@link #places} (a backup of the whole Windows user folder), and their zip paths. */
     private final Map<File, String> outside = new LinkedHashMap<>();
     private final String name, prefsKey;
+    private final AgvnSaveOwners owners;
     private final File profile, userReg;
 
     /** {@code prefsKey}: the registry key of a Unity game's PlayerPrefs in {@code userReg}, or null. */
-    AgvnSavePutBack(String name, List<AgvnSaveLocations.Location> places, File profile, File userReg, String prefsKey) {
+    AgvnSavePutBack(String name, List<AgvnSaveLocations.Location> places, AgvnSaveOwners owners, File profile, File userReg,
+                    String prefsKey) {
         this.name = name;
         this.places = places;
+        this.owners = owners;
         this.profile = profile;
         this.userReg = userReg;
         this.prefsKey = prefsKey;
@@ -96,14 +99,14 @@ final class AgvnSavePutBack {
 
     /**
      * Where an entry of a zip of the app goes: the game's places first, else, when {@code all}, its own path in the
-     * Windows user folder. Null to leave it out.
+     * Windows user folder. Null to leave it out: a backup of that whole folder has the saves other games had then.
      */
     private File target(String entry, boolean all) throws IOException {
         if (entry.startsWith(GAME)) return AgvnSaveTransfer.targetFor(places, entry);
         String rel = entry.startsWith(PROFILE) ? entry.substring(PROFILE.length()) : AgvnSaveBackups.path(entry);
         if (rel == null) return null;
         File to = AgvnSaveTransfer.targetFor(places, PROFILE + rel);
-        if (to != null || !all) return to;
+        if (to != null || !all || owners.anothers(rel)) return to;
         to = AgvnSaveBackups.target(profile, rel);
         if (to != null && to.isFile()) outside.put(to, PROFILE + rel);
         return to;

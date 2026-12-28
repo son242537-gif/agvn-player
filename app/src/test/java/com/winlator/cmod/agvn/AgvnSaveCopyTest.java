@@ -87,7 +87,7 @@ public class AgvnSaveCopyTest {
     public void aFullPhoneIsSaidAndLeavesTheSavesAsTheyWere() throws Exception {
         write(new File(from, "file1.rpgsave"), "new one", 1_000_000L);
         write(new File(from, "file2.rpgsave"), "the one there is no room for", 2_000_000L);
-        write(new File(to, "file1.rpgsave"), "mine", 3_000_000L);
+        write(new File(to, "file1.rpgsave"), "mine", 500_000L);
         leavesTheSave(new AgvnSaveCopy() {
             @Override FileOutputStream open(File part) throws IOException {
                 return new FileOutputStream(part) {
@@ -114,7 +114,7 @@ public class AgvnSaveCopyTest {
         Assume.assumeTrue("a lock stops other readers on Windows only", File.separatorChar == '\\');
         write(new File(from, "file0.rpgsave"), "can be read", 1_000_000L);
         File locked = write(new File(from, "file1.rpgsave"), "in use", 2_000_000L);
-        write(new File(to, "file1.rpgsave"), "mine", 3_000_000L);
+        write(new File(to, "file1.rpgsave"), "mine", 500_000L);
         try (RandomAccessFile open = new RandomAccessFile(locked, "rw"); FileLock lock = open.getChannel().lock()) {
             leavesTheSave(new AgvnSaveCopy(), "mine");
         }
@@ -124,7 +124,7 @@ public class AgvnSaveCopyTest {
     public void aPlaceThatCannotBeWrittenIsSaid() throws Exception {
         write(new File(from, "file1.rpgsave"), "new one", 1_000_000L);
         write(new File(from, "sub/file2.rpgsave"), "2", 2_000_000L);
-        write(new File(to, "file1.rpgsave"), "mine", 3_000_000L);
+        write(new File(to, "file1.rpgsave"), "mine", 500_000L);
         File sub = write(new File(to, "sub"), "a file where the folder goes", 1);
         try (AgvnSaveCopy copy = new AgvnSaveCopy()) {
             copy.addAll(old(), to);
