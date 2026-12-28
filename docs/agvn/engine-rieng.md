@@ -616,6 +616,14 @@ Cannot write save/fileMy Plugin Data.rpgsave". Lỗi có từ bản 0.1.24 (mã 
   - Dữ liệu riêng của plugin không ghi được ra file thì vào bộ nhớ trình duyệt, theo khoá của plugin, và game chạy tiếp.
     Lần đọc sau lấy lại từ đó, rồi ghi ra file khi được. Ô save số không ghi được vẫn báo lỗi như trước (MV báo lưu
     thất bại).
+  - **MV, mã là số nhỏ hơn -1 (sau bản 0.1.148):** cũng là dữ liệu riêng của plugin, chỉ -1 là cài đặt của game. Tới
+    0.1.148 mọi số âm đều vào `config.rpgsave`: plugin giữ cờ chung mọi ván (`-15`, trên PC là `kns_global.rpgsave`) lưu
+    cùng mỗi lần lưu game, nên âm lượng và "luôn chạy" về mặc định ở lần mở sau, còn đổi cài đặt thì mất cờ của plugin
+    (báo cáo 11/12/2026).
+    - Tên file là tên bản PC (`localFilePath`). Plugin không đặt tên thì engine trả `config.rpgsave` cho mọi số âm, nên
+      app cho nó file riêng `file<mã>.rpgsave` (`file-15.rpgsave`), và khoá riêng khi phải vào bộ nhớ trình duyệt.
+    - Dữ liệu plugin bản cũ đã ghi vào `config.rpgsave` vẫn đọc được, và được chép ra file riêng ngay lần đọc đầu. Chỉ
+      nhận khi file đó không phải cài đặt: cài đặt của MV luôn có `alwaysDash` và `bgmVolume`.
   - Không đổi `path.join` cho giữ dấu `/` cuối như Node. Plugin tự ghi file bằng `fs` đang để dữ liệu trong trình duyệt
     theo đường cũ (`/savemydata.json`); đổi thì dữ liệu đó không đọc lại được.
 - **Thử máy:**
@@ -627,6 +635,8 @@ Cannot write save/fileMy Plugin Data.rpgsave". Lỗi có từ bản 0.1.24 (mã 
   5. Game MZ có plugin gọi `StorageManager.saveObject('My Data', {...})`: có `save/My Data.rmmzsave`, không "Cannot
      write".
   6. Thư mục game không ghi được: mọi thứ ở bộ nhớ trình duyệt như trước, không màn lỗi.
+  7. Game MV có plugin lưu bằng số âm (`KNS_GlobalInfo`, `AnotherNewGame`...): đổi âm lượng BGM, lưu game, thoát, mở
+     lại: âm lượng như đã đặt, cờ của plugin còn. `www/save` có cả `config.rpgsave` lẫn file riêng của plugin.
 
 ## Game RPG Maker MZ đứng ở cảnh đầu (bản 0.1.25)
 
@@ -679,7 +689,8 @@ process is not defined", và "Tự sửa lỗi" không biết game dừng vì đ
     sao lưu cả thư mục không chép gì.
   - Lỗi đầu tiên lúc nạp script được giữ kèm tên file và dòng. Khi MZ hiện màn lỗi mà chưa có cảnh nào chạy, lỗi đó vào
     `__agvnFatal` để "Tự sửa lỗi" nói được game dừng vì plugin nào. Game MV chạy tiếp sau lỗi đó nên không bị coi là
-    dừng. App đọc `__agvnFatal` mỗi 2 giây (trước là 5), để người chơi thoát ngay khi thấy màn lỗi vẫn được hỏi.
+    dừng. App đọc `__agvnFatal` mỗi 2 giây (trước là 5), để người chơi thoát ngay khi thấy màn lỗi vẫn được hỏi, và để
+    hiện thanh "Chạy bằng Windows" / "Gửi nhật ký" ngay trên game (`AgvnHtmlStop`).
   - Cần để ý: plugin chỉ thử `typeof process !== "undefined"` để biết có phải NW.js không giờ sẽ đi đường PC, dùng
     `fs`/`path` của app. Cách thử phổ biến (`Utils.isNwjs()`, `typeof process === "object"`, `process.versions.nw`)
     vẫn đi đường trình duyệt.
@@ -856,12 +867,22 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   chọn cách chạy, được chuyển ở lần mở sau, như game Godot (`AgvnNwjsLight`); logcat có `NW.js page game … moves to
   Chạy nhẹ`. Game đã chọn "Chạy bằng Windows" giữ Windows. Game lỗi khi chạy nhẹ: "Tự sửa lỗi" và hộp hỏi khi game tắt
   có "Chạy bằng Windows" như các game HTML khác.
-- **Trong WebView:** trang của game nạp `html-compat.js` trước mọi script (cả khi trang không tên `index.html`), với
+- **Trong WebView:** mọi trang của game nạp `html-compat.js` trước mọi script (cả khi trang không tên `index.html`), với
   `window.__agvnNwjs`: có `require('fs'/'path'/'os'/'nw.gui')`, `process` như game MV, và thêm `nw` (`nw.Window.get()`
   với `on`, `enterFullscreen`, `setAlwaysOnTop`, `reload`..., `nw.App.manifest` đọc `package.json`, `nw.Screen`), cho
   script gọi thẳng `nw` mà không hỏi. Game MV và Tyrano không có `nw` như trước. Save: localStorage của trang, hay file
   ghi qua `fs` (cũng vào localStorage). Save của bản Windows hay JoiPlay (`save/`, `savedata/`) chưa được chuyển sang.
-- **Test:** `AgvnNwjsGameTest`, `tools/agvn/tests/html_nwjs_sim.js`.
+- **Game nhiều trang (`AgvnHtmlPages`, 29/12/2026):**
+  - Trước đây chỉ trang mở đầu và các trang tên `index.html` có `html-compat.js`: game chuyển sang `game.html` thì từ đó
+    `require`, `process`, `nw` không còn, trong khi trên PC trang nào cũng có. Nay mọi trang `.html` của game NW.js và
+    Electron đều có, kể cả trang trong `<iframe>`. Game RPG Maker và Tyrano (cả bản đóng bằng Electron) giữ như cũ.
+  - Chỉ tính lúc trang được mở. Script đọc một trang như văn bản (`fs`, `fetch`, `XMLHttpRequest`) vẫn nhận đúng nội
+    dung của game. Trang trên 16 MB được đưa nguyên như trước, không có lớp vá.
+  - Địa chỉ thư mục, cho mọi game chạy trong WebView: `/x/` là `x/index.html`, như máy chủ web. `/x` (không có `/` ở
+    cuối) mở như một trang thì tự chuyển sang `/x/`, giữ phần `?…` và `#…`. Android không cho app trả lời bằng chuyển
+    hướng (mã 3xx), nên câu trả lời là một trang nhỏ tự chuyển. `fs` hỏi một thư mục thì vẫn như trước: đó không phải
+    tệp.
+- **Test:** `AgvnNwjsGameTest`, `AgvnHtmlPagesTest`, `tools/agvn/tests/html_nwjs_sim.js`, `html_pages_sim.js`.
 - **Thử máy:**
   1. Love My Back đã có trong thư viện (bản 0.1.41 trở về trước): mở game, game chạy trong "Chạy nhẹ" (thanh ⌨ ✎ 👁 ☰,
      không có Wine), vào được màn tiêu đề, có tiếng, chạm được. Thư viện ghi cách chạy "Chạy nhẹ".
@@ -869,6 +890,8 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   3. "Tự sửa lỗi" → "Lỗi khác" có "Chạy bằng Windows"; chọn thì lần sau game chạy bằng Wine và giữ như vậy.
   4. Hồi quy: một game RPG Maker MV (Chạy nhẹ) và một game Tyrano vẫn chạy, save như cũ; game Windows khác (Unity,
      Unreal) không đổi cách chạy.
+  5. Một game NW.js hay Electron có nhiều trang (mỗi màn một thư mục, hay `index.html` rồi `game.html`), bản gốc chưa vá:
+     chuyển qua từng trang và quay lại, trang nào cũng hiện, không trắng, không báo `require is not defined`.
 
 ## RPG Maker XP/VX/VX Ace "Chạy nhẹ" văng ngay khi mở (bản 0.1.42)
 

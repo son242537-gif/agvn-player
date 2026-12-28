@@ -11,12 +11,14 @@
  *  4. RPG Maker MV is told it runs on a PC, as JoiPlay does: on a phone it asks for .m4a sound and .mp4 video, which
  *     PC games do not ship (every sound was missing, silently because of 3), and draws with the slow canvas renderer.
  *  5. An error that stops the game (its error screen, or a missing picture or data file) is kept in
- *     window.__agvnFatal, so the app can say what happened when the player leaves ("Tự sửa lỗi"). So is an error
- *     in a script as it loads (a plugin's first lines) that keeps RPG Maker MZ from starting, with its file and line.
+ *     window.__agvnFatal, so the app can offer a way on at once (AgvnHtmlStop) and say what happened when the player
+ *     leaves ("Tự sửa lỗi"). So is an error in a script as it loads (a plugin's first lines) that keeps RPG Maker MZ
+ *     from starting, with its file and line. The engine's own Retry button takes the error back: the game goes on.
  *  6. Saves are files in the game's save folder, as on a PC (MV save/file1.rpgsave, MZ save/file1.rmmzsave), through
  *     the app (window.AgvnSaves): "Nhập save" / "Xuất save" and the Windows version reach them. Saves the browser kept
  *     before are carried over while the folder holds none. A plugin's own data (achievements, a gallery) is the file
- *     its PC version writes; when the folder will not take it, it stays in the browser and the game goes on.
+ *     its PC version writes, never the game's settings; when the folder will not take it, it stays in the browser and
+ *     the game goes on.
  *  7. The page counts as the picked window while it shows (document.hasFocus): RPG Maker MZ moves its scenes only
  *     then, and WebView can leave the page without the focus, so every MZ game stood still on its first scene.
  *  8. Other NW.js games made of pages (the app sets __agvnNwjs first, AgvnNwjsGame) also get `nw` as NW.js has it,
@@ -51,8 +53,9 @@
  *     log, as the app does not see why a script of the game gave up on it (the same game, a JSON in a data/ folder).
  * 17. A plugin's preload of a whole picture folder that only works on NW.js (SRD_PreloaderCore) is skipped when it
  *     fails, instead of stopping the game at its boot: the pictures then load as the game shows them.
- * 18. nw.Window.get().evalNWBin (NW.js-compiled code, which only NW.js's own V8 runs) fails with the file named, and
- *     that, or any promise the boot waited on that failed, is the error 15 shows: not a module the game never used.
+ * 18. nw.Window.get().evalNWBin (NW.js-compiled code, which only NW.js's own V8 runs) fails with the file named and
+ *     "Chạy bằng Windows" as the way on, and that, or any promise the boot waited on that failed, is the error 15 shows:
+ *     not a module the game never used.
  * 19. RPG Maker MV 1.6 keeps the slot's last save through a save that fails (a plugin's error as it saves), as on a PC:
  *     its backup is the save's file, held while the game saves and written back, not a copy in the browser's storage,
  *     which the engine put back where the file saves no longer read (the old save was gone), and which a large save
@@ -60,8 +63,9 @@
  * 20. fs tells what it could not do, and keeps bytes: a write the browser's storage refuses (full, about 5 MB) throws
  *     ENOSPC instead of saying nothing; a Buffer or typed array is written and read back byte for byte, and
  *     readFileSync takes 'base64', 'hex', 'latin1'/'binary', and 'buffer' or {encoding: null} for a Buffer (with no
- *     encoding it still gives the UTF-8 text, where Node gives a Buffer: plugins here do JSON.parse and .split on it);
- *     a missing .png is ENOENT, not the app's empty picture; a file with "#" or "?" in its name is found; fs.readFile
+ *     encoding it still gives the UTF-8 text, where Node gives a Buffer: plugins here do JSON.parse and .split on it;
+ *     a file that is no UTF-8 text is a Buffer here too: as a text it had lost bytes, and nothing could unpack it);
+ *     a missing picture is ENOENT, not the app's empty one; a file with "#" or "?" in its name is found; fs.readFile
  *     and the like call back once (also when the callback throws) and keep a last argument that is no function;
  *     fs.promises and require('fs/promises') are there.
  * 21. path.join, normalize, resolve, relative, dirname, basename and extname answer as Node's (posix) do: a relative
@@ -85,14 +89,15 @@
         return '/' + out.join('/');
     }
 
-    // binary: the file's bytes, one per character (its low byte), instead of its UTF-8 text
-    function httpGet(p, method, binary) {
+    // binary: the file's bytes, one per character (its low byte), instead of its UTF-8 text; from: without its first ones
+    function httpGet(p, method, binary, from) {
         try {
             var xhr = new XMLHttpRequest();
             xhr.__agvnQuiet = true; // fs's own look, which may well find nothing (16)
             // 20: each part encoded on its own: encodeURI left "#" and "?", and "img/a#1.png" asked for "img/a"
             xhr.open(method || 'GET', norm(p).split('/').map(encodeURIComponent).join('/'), false);
             xhr.overrideMimeType('text/plain; charset=' + (binary ? 'x-user-defined' : 'utf-8'));
+            if (from) xhr.setRequestHeader('Range', 'bytes=' + from + '-'); // WebView skips them itself, still with 200
             xhr.send();
             return xhr.status === 200 ? xhr : null;
         } catch (e) {
@@ -199,6 +204,21 @@
         return d instanceof ArrayBuffer ? window.Buffer.from(d) : window.Buffer.from(d.buffer, d.byteOffset, d.byteLength);
     }
 
+    // The file's bytes as httpGet gives them, or null when there is no file. The browser reads a file that starts with a
+    // byte-order mark (FF FE, FE FF, EF BB BF) as Unicode whatever charset it is told (seen in Chrome, 29/12/2026), so
+    // some characters stand for no byte, or, where all are ASCII, the file is larger than its text: it is asked for
+    // again without its first byte, which the second one tells
+    var NO_BYTE = /[^\u0000-\u007f\uf780-\uf7ff]/;
+
+    function httpBytes(p) {
+        var xhr = httpGet(p, 'GET', true), text = xhr ? xhr.responseText : null, info, first;
+        var marked = text !== null && (NO_BYTE.test(text)
+            || !/[^\u0000-\u007f]/.test(text) && (info = fsInfo('stat', p)) && info.size > text.length);
+        if (!marked || !(xhr = httpGet(p, 'GET', true, 1)) || NO_BYTE.test(xhr.responseText)) return text;
+        first = { 0xfe: '\uf7ff', 0xff: '\uf7fe', 0xbb: '\uf7ef' }[xhr.responseText.charCodeAt(0) & 0xff];
+        return first ? first + xhr.responseText : text;
+    }
+
     // the encoding fs was asked for ('utf8', or {encoding: 'hex'}): undefined for none, 'buffer' for {encoding: null}
     function encodingOf(opts) {
         var e = typeof opts === 'string' ? opts : opts && typeof opts === 'object' ? opts.encoding : undefined;
@@ -247,7 +267,9 @@
                 || Object.keys(storedIn(p)).length > 0;
         },
         // 20: with no encoding, the UTF-8 text as before, not Node's Buffer: plugins written for NW.js that do
-        // JSON.parse(fs.readFileSync(p)) run on both, and here so do those that go on with .split or .length
+        // JSON.parse(fs.readFileSync(p)) run on both, and here so do those that go on with .split or .length. A file that
+        // is no UTF-8 is its Buffer, as on a PC: a game's packed data had U+FFFD for the bytes that make no letter, and
+        // require('zlib').inflateSync said "incorrect header check", as if the player had a damaged copy (12/2026)
         readFileSync: function (p, opts) {
             var enc = encodingOf(opts), bytes = otherThanText(enc), s = stored(p), data;
             if (s !== null && s.indexOf(B64) !== 0) {
@@ -257,13 +279,19 @@
                 data = window.Buffer.from(s.slice(B64.length), 'base64');
             } else {
                 // a missing picture: the app answers a GET with its empty one, and a HEAD with 404 (15)
-                if (/\.png$/i.test(String(p)) && !httpGet(p, 'HEAD')) throw noEntry(p);
-                var xhr = httpGet(p, 'GET', bytes);
-                if (!xhr) throw noEntry(p);
-                if (!bytes) return xhr.responseText;
-                var text = xhr.responseText;
+                if (/\.(png_?|rpgmvp)$/i.test(String(p)) && !httpGet(p, 'HEAD')) throw noEntry(p);
+                var xhr = bytes ? null : httpGet(p), text = bytes ? httpBytes(p) : xhr && xhr.responseText;
+                if (text === null) throw noEntry(p);
+                if (!bytes) { // U+FFFD: a byte that makes no letter, or one the file itself holds
+                    var raw = enc === undefined && window.Buffer && text.indexOf('\ufffd') >= 0 ? httpBytes(p) : null;
+                    if (raw === null || NO_BYTE.test(raw)) return text;
+                    text = raw;
+                }
                 data = new window.Buffer(text.length);
                 for (var i = 0; i < text.length; i++) data[i] = text.charCodeAt(i) & 0xff;
+            }
+            if (enc === undefined) {
+                try { return new TextDecoder('utf-8', { fatal: true }).decode(data); } catch (e) { return data; }
             }
             return enc === 'buffer' ? data : data.toString(bytes ? enc : 'utf8');
         },
@@ -333,6 +361,7 @@
                 return fs.writeFileSync(p, B.concat([now, isBytes(data) ? buffer(data) : B.from(String(data))]));
             }
             try { now = fs.readFileSync(p); } catch (e) { /* a new file */ }
+            if (isBytes(now)) return fs.writeFileSync(p, B.concat([now, B.from(String(data))]));
             fs.writeFileSync(p, now + String(data));
         },
         rmSync: function (p) { fs.unlinkSync(p); },
@@ -372,11 +401,12 @@
     // 18: code compiled by NW.js's nwjc for its own V8 (a .bin a game runs with nw.Window.get().evalNWBin), which no
     // other engine can run: Lovey-Dovey Lockdown's main.js waited on it (its Spine system, js/plugins/ChimakiSpine.bin)
     // before SceneManager.run, so the game stayed black and the screen named only a module it never used (14/11/2026).
-    // The call fails with the file named, and that is the error the screen shows (15)
+    // The call fails with the file named, and that is the error the screen shows (15). The game's Windows version brings
+    // NW.js itself: the text says to try it, the app does not switch by itself
     function nwBin(file) {
         var name = 'evalNWBin: ' + String(file || '').replace(/\\/g, '/').replace(/^\/+/, '');
-        var text = said('nwBin', 'Game dùng mã đã biên dịch riêng cho NW.js (%1$s), không chạy được trên điện thoại')
-            .replace('%1$s', function () { return name; });
+        var text = said('nwBin', 'Game có phần chỉ chạy được trên Windows, Chạy nhẹ không mở được. Hãy thử "Chạy bằng'
+            + ' Windows". (%1$s)').replace('%1$s', function () { return name; });
         if (!loadError) loadError = text;
         console.error('[AGVN] ' + text);
         throw new Error(text);
@@ -491,6 +521,9 @@
         return MINOR.test(String(e.message)) && recent.length <= 60;
     }
 
+    // when what stops the game with {e} began: with the first of a row of small errors too many, else now
+    function began(e) { return recent.length > 60 && MINOR.test(String(e && e.message)) ? recent[0] : Date.now(); }
+
     // --- 4: RPG Maker MV as on a PC (.ogg sound, .webm video, WebGL), still filling the screen and going quiet when
     // the player leaves the app as it did on the phone: MV does both only on NW.js or a phone, and this is neither.
     // Engine functions only: one a plugin has already replaced does not name isMobileDevice and is kept.
@@ -564,12 +597,38 @@
     // a number: StorageManager.save('My Plugin Data', json). It gets the file its PC version writes (localFilePath,
     // "mydata.rpgsave" or "fileMy Plugin Data.rpgsave"), and the browser keeps it when the folder will not: 0.1.24 to
     // 0.1.32 made "fileMy Plugin Data.rpgsave", which the app refused, and the game stopped on "Cannot write".
+    // A number below -1 is a plugin's as well: the settings are -1 alone. Until 0.1.148 each was config.rpgsave, so a
+    // plugin that saves its flags with every game save (-15, "kns_global.rpgsave" on a PC) wiped the player's settings,
+    // and the settings its flags (11/12/2026). The engine's own path says config.rpgsave for every number below 0: a
+    // plugin that names no file gets one of its own, "file-15.rpgsave".
     function mvSaves(SM, saves, fromBrowser) {
-        var own = function (id) { return typeof id !== 'number'; };
+        var CONFIG = 'config.rpgsave';
+        var own = function (id) { return typeof id !== 'number' || id < -1; };
         var name = function (id) {
-            if (!own(id)) return id < 0 ? 'config.rpgsave' : id === 0 ? 'global.rpgsave' : 'file' + id + '.rpgsave';
-            return pcFile(SM, 'localFileDirectoryPath', 'localFilePath', id)
-                || 'file' + String(id).replace(/[^A-Za-z0-9_-]+/g, '_').slice(0, 40) + '.rpgsave';
+            if (!own(id)) return id < 0 ? CONFIG : id === 0 ? 'global.rpgsave' : 'file' + id + '.rpgsave';
+            var file = pcFile(SM, 'localFileDirectoryPath', 'localFilePath', id);
+            return file && !(id < -1 && file === CONFIG) ? file
+                : 'file' + String(id).replace(/[^A-Za-z0-9_-]+/g, '_').slice(0, 40) + '.rpgsave';
+        };
+        // the id to ask the browser's functions with: a number below -1 with no key of its own has the settings' key
+        var inBrowser = function (id) {
+            return id < -1 && SM.webStorageKey(id) === SM.webStorageKey(-1) ? 'plugin' + id : id;
+        };
+        // what such a plugin saved until 0.1.148, while config.rpgsave still holds it and not the settings (which always
+        // have these two); null once it has a file of its own
+        var earlier = function (id) {
+            var text = id < -1 && !saves.exists(name(id)) ? saves.read(CONFIG) : null;
+            if (text === null) return null;
+            try {
+                var data = JSON.parse(LZString.decompressFromBase64(text));
+                return data && typeof data === 'object' && ('alwaysDash' in data || 'bgmVolume' in data) ? null : text;
+            } catch (e) {
+                return null;
+            }
+        };
+        var forget = function (id) {
+            saves.remove(name(id));
+            if (earlier(id) !== null) saves.remove(CONFIG);
         };
         var save = SM.saveToWebStorage, load = SM.loadFromWebStorage, exists = SM.webStorageExists, remove = SM.removeWebStorage;
         var failed = null;
@@ -580,24 +639,28 @@
             failed = null;
             console.warn('[AGVN] save/' + name(id) + ' not written: kept in the browser');
             try {
-                save.call(this, id, json);
-                saves.remove(name(id)); // an older file would be read first
+                save.call(this, inBrowser(id), json);
+                forget(id); // an older file would be read first
             } catch (e) {
                 console.warn('[AGVN] ' + e.message);
             }
         };
         SM.loadFromWebStorage = function (id) {
             var data = saves.read(name(id));
+            if (data === null && (data = earlier(id)) !== null) saves.write(name(id), data); // before the settings go there
             if (data !== null || !fromBrowser && !own(id)) return LZString.decompressFromBase64(data);
-            var json = load.call(this, id);
+            var json = load.call(this, inBrowser(id));
             if (json) saves.write(name(id), LZString.compressToBase64(json));
             return json;
         };
-        SM.webStorageExists = function (id) { return saves.exists(name(id)) || (fromBrowser || own(id)) && exists.call(this, id); };
+        SM.webStorageExists = function (id) {
+            return saves.exists(name(id)) || earlier(id) !== null
+                || (fromBrowser || own(id)) && exists.call(this, inBrowser(id));
+        };
         SM.removeWebStorage = function (id) {
             if (id === failed) { failed = null; return; } // MV removes a save it failed to write: the last one stays
-            saves.remove(name(id));
-            if (fromBrowser || own(id)) remove.call(this, id);
+            forget(id);
+            if (fromBrowser || own(id)) remove.call(this, inBrowser(id));
         };
         // 19: MV 1.6 saves with a rescue: StorageManager.backup(id), the save, and when that throws (a plugin's error in
         // makeSaveContents, the global file) StorageManager.remove(id) and restoreBackup(id). Off NW.js its backup is a
@@ -707,6 +770,7 @@
             wideButtons();
             formTaps();
             pcSlots(window.DataManager); // a plugin may have replaced it since
+            if (window.__agvnPictures) __agvnPictures.start(); // a plugin that tries names of pictures (html-pictures.js)
             return run.apply(this, arguments);
         };
         var original = SM.catchException;
@@ -720,7 +784,9 @@
                 if (!isMz && typeof this.requestUpdate === 'function') this.requestUpdate();
                 return;
             }
-            keepFatal((e && e.name ? e.name + ': ' : '') + (e && e.message ? e.message : String(e)));
+            // MZ throws ["LoadError", url, retry] for a file it lacks, which read "LoadError,img/...,() => ...": as MV
+            if (Array.isArray(e) && e[0] === 'LoadError') keepFatal('Failed to load: ' + e[1]);
+            else keepFatal((e && e.name ? e.name + ': ' : '') + (e && e.message ? e.message : String(e)), began(e));
             return original.apply(this, arguments);
         };
         var G = window.Graphics;
@@ -742,6 +808,14 @@
                 return printError.apply(this, arguments);
             };
         }
+        // 5: Retry erases the engine's message (MV: eraseLoadingError, which leaves a script's error; MZ: eraseError)
+        ['eraseLoadingError', 'eraseError'].forEach(function (name) {
+            var erase = G && G[name];
+            if (typeof erase === 'function') G[name] = function () {
+                if (!this._errorShowed) window.__agvnFatal = '';
+                return erase.apply(this, arguments);
+            };
+        });
         if (AM) {
             if (typeof AM.checkErrors === 'function') AM.checkErrors = function () {};
             if (typeof AM.checkWebAudioError === 'function') AM.checkWebAudioError = function () {};
@@ -898,8 +972,9 @@
         return ' · ' + said('missingModules', 'app chưa hỗ trợ mô-đun Node: %1$s').replace('%1$s', function () { return list; });
     }
 
-    function keepFatal(text) {
+    function keepFatal(text, since) {
         var missing = window.__agvnMissingModules || [];
+        if (!window.__agvnFatal && window.__agvnPictures) __agvnPictures.stopped(String(text), since || Date.now()); // its way back
         if (!window.__agvnFatal) window.__agvnFatal = String(text).slice(0, 300) + missingSaid(missing);
     }
 

@@ -7,6 +7,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.Locale;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -25,6 +26,8 @@ final class AgvnHtmlStandIn {
     /** Encrypted extensions and the plain ones they stand for: MV's own, then MZ's (the plain one and "_"). */
     private static final String[][] PLAIN = {{".rpgmvp", ".png"}, {".rpgmvo", ".ogg"}, {".rpgmvm", ".m4a"},
             {".png_", ".png"}, {".ogg_", ".ogg"}, {".m4a_", ".m4a"}};
+    /** On a request that a plugin of the game makes itself for a picture, not the engine (html-pictures.js). */
+    static final String TRIED = "X-Agvn-Tried";
     private static final Pattern KEY = Pattern.compile("\"encryptionKey\"\\s*:\\s*\"([0-9a-fA-F]{32})\"");
     /** The last game folder asked about and its key (a missing picture is asked for again and again). */
     private static String keyRoot;
@@ -139,6 +142,12 @@ final class AgvnHtmlStandIn {
             at = at.isEmpty() ? next.getName() : at + "/" + next.getName();
         }
         return "not-found (a folder)";
+    }
+
+    /** True for a request whose {@code headers} say that a plugin may only be trying the picture's name ({@link #TRIED}). */
+    static boolean tried(Map<String, String> headers) {
+        if (headers != null) for (String name : headers.keySet()) if (TRIED.equalsIgnoreCase(name)) return true;
+        return false;
     }
 
     /** True for a told item ({@link #why}) of a system picture: windows, buttons, icons; one missing breaks the screens. */

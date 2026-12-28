@@ -222,6 +222,24 @@ nút vẫn được hỏi (`AgvnWrapperPasses.creatingShader`).
 Lỗi mà bộ chạy game đã tự giải thích kèm cách sửa thì không hỏi lại ở thư viện: lỗi của mkxp-z (kể cả hướng dẫn chép
 RTP), Ren'Py hay Godot dừng trước màn hình đầu. Hộp báo lỗi đó có sẵn nút "Gửi nhật ký cho AGVN".
 
+Game web dừng vì lỗi thì có ngay một thanh ở mép trên màn hình game (`AgvnHtmlStop`), chậm nhất 2 giây sau khi trang
+giữ lỗi trong `__agvnFatal`:
+
+- Các nút: "Chạy bằng Windows" (khi thư viện cũng sẽ mời: game có exe, và chưa thử Windows mà vẫn lỗi), "Gửi nhật ký",
+  "Đóng". Game Electron hay bị treo khi chạy bằng Windows, nên "Gửi nhật ký" đứng trước. Game thiếu tệp thì không mời
+  Windows, vì ở đó cũng thiếu đúng tệp ấy.
+- Các nút nằm trên một hàng để thanh thấp, không che dòng lỗi và nút Retry của engine ở giữa màn hình. Bấm Retry mà
+  game chạy tiếp thì thanh tự tắt và lỗi đó được quên đi.
+- Người chơi đã bấm một nút trên thanh thì thư viện không hỏi lại lỗi đó; riêng lỗi thiếu tệp thư viện vẫn chỉ cách tải
+  lại game.
+- WebView của máy cũ hơn bản 94 (9/2021) và có script của game nó không đọc được (`SyntaxError`, kể cả của một plugin
+  lúc nạp): thanh nói rõ phần nào đã cũ, bản mấy (`AgvnOldWebView`). Máy có cửa hàng Google thì có thêm nút "Cập nhật"
+  mở đúng trang của nó. Máy không có, hoặc WebView là của hãng máy, thì mời như trên. Android 8 và 9 được cập nhật tới
+  bản 138, vẫn mới hơn mức này.
+- Game NW.js và Electron không có màn lỗi như RPG Maker. `html-stop.js` coi trang là đã dừng khi có lỗi không ai bắt, và
+  suốt khoảng 15 giây trang không nhúc nhích, lại không có gì để xem hoặc vòng vẽ đã chết vì lỗi. Game vẫn chạy sau lỗi
+  thì không hiện gì.
+
 ### Cả hai loại game
 
 | Lỗi | App nhận ra nhờ | Cách sửa |
@@ -961,6 +979,29 @@ Game HTML RPG Maker MV/MZ có ảnh mã hoá (`.rpgmvp`, `.png_`) bị thiếu, 
 "Failed to load". Tên các ảnh đó (5 ảnh đầu) nằm trong `app/chay-nhe.txt` của "Gửi nhật ký", cùng câu lỗi đầu tiên
 của game, vì logcat của máy bận có khi chỉ giữ được vài chục giây.
 
+Từ 29/12/2026 ảnh trống đó chỉ dành cho engine. Plugin tự dò tên ảnh (xin `pose-1`, không có thì vẽ `pose`) đã tưởng ảnh
+trống là ảnh thật, nên cả nhân vật không hiện (báo cáo 26/12/2026, RPG Maker MZ). `html-pictures.js` xem ai xin:
+
+- Bộ tải của engine: vẫn nhận ảnh trống, nên game thiếu ảnh thật vẫn không dừng.
+- Plugin tự xin (`XMLHttpRequest`, `fetch`): trang ghi thêm header `X-Agvn-Tried`, app trả ảnh trống kèm mã 404. Plugin
+  có xem mã thì dò tên tiếp theo như trên PC; plugin không xem mã thì vẫn có ảnh trống như trước.
+- `bitmap.isError()` là `true` với ảnh trống khi plugin hỏi, còn khi chính engine kiểm thì không. `fs.readFileSync` một
+  ảnh thiếu là ENOENT, giờ cả với tên mã hoá.
+- **Đường lùi:** plugin làm game dừng vì được trả lời "không có" thì từ lần mở sau ảnh đó được đưa ảnh trống như trước,
+  và được nhớ trong trang (localStorage `__agvnPictures`).
+  - Lỗi tính là do ảnh khi câu lỗi có tên hoặc địa chỉ của ảnh (tên quá ngắn không tính), hoặc khi game dừng hai lần mở
+    liền trong vòng 1 giây sau lần đầu plugin biết thiếu cùng ảnh đó. Một lỗi khác xảy ra một lần thì không tính.
+    Plugin giữ `null` rồi đọc nó ở mỗi khung hình thì app bỏ qua 60 lỗi đầu, game dừng sau đó vài giây: 1 giây này tính
+    từ lỗi đầu của chuỗi.
+  - Có ảnh thứ hai như vậy thì mọi ảnh được đưa như trước (`*`), nên bản chép thiếu nhiều ảnh vẫn chỉ hỏng 1–2 lần mở
+    (câu lỗi không có tên ảnh: 2–4 lần).
+  - Ảnh nhớ vì hai lần dừng liền mà lần mở sau game vẫn dừng ở đó thì lỗi do chuyện khác, và ảnh được bỏ ra.
+  - Dòng `page=` của `chay-nhe.txt` ghi "[AGVN] vẫn đưa ảnh trống như trước cho: …".
+- **Không đổi:** plugin tải bằng `new Image()` hay thẻ `<img>`, hoặc xin ảnh ngay lúc tệp plugin đang nạp, vẫn nhận ảnh
+  trống.
+- **Test:** `tools/agvn/tests/html_pictures_sim.js`, `html_pictures_back_sim.js` (trong `test_toolkit.py`),
+  `AgvnHtmlStandInTest`.
+
 Game HTML (RPG Maker MV/MZ, Tyrano): một thông báo của trang lặp lại chỉ được ghi vào logcat lần đầu, rồi lần thứ 10,
 100, 1000… kèm số lần (`AgvnHtmlConsole.repeat`, bản 0.1.28). Lý do: nhật ký Train45 gửi ngày 07/10/2026 có `logcat.txt`
 toàn một dòng của một game RPG Maker khác chạy trước đó ("The provided value 'undefined' is not a valid enum value of
@@ -1488,7 +1529,8 @@ và `app/logcat.txt`. Logcat là một dòng `--------- beginning of (HKS)…`: 
     (`AgvnHtmlConsole.brief`: `… (/js/plugins/Tên plugin.js:12)`);
   - `missing`: 8 file đầu tiên trang xin mà thư mục game không có (phông, file data, tiếng, phim). Câu hỏi `HEAD` của
     `fs.existsSync` (`html-compat.js`) chỉ hỏi file có hay không, nên không tính;
-  - `standIn`: ảnh `.png` thiếu (app đưa ảnh trong suốt) giờ cũng được ghi, như ảnh mã hoá (`… (missing)`).
+  - `standIn`: ảnh `.png` thiếu (app đưa ảnh trong suốt) giờ cũng được ghi, như ảnh mã hoá (`… (missing)`). Tên ảnh mà
+    một plugin tự xin để dò (`html-pictures.js`) không tính, trừ ảnh trong `img/system`.
   Mỗi danh sách cũng được nhớ trong bộ nhớ, nên một tiếng game xin lại mỗi lần phát, hay một tràng thông báo, không đọc
   và ghi file mỗi lần.
 - **Lần chơi trước:** thư viện đọc xong lần chơi đã kết thúc thì giữ file thành `files/agvn/light-session-last.properties`
@@ -2339,7 +2381,8 @@ WebView của Android, như đã làm với game NW.js (`AgvnNwjsGame`, Love My 
 - **Đọc `app.asar` tại chỗ (`AgvnAsar`):** không giải nén ra đĩa, vì như vậy game chiếm gấp đôi chỗ. App đọc phần đầu
   của file (JSON liệt kê các file và vị trí của chúng), rồi đọc từng file từ đúng vị trí. Tên file được tìm không phân
   biệt chữ hoa, chữ thường, như trên Windows. File "unpacked" được đọc từ `app.asar.unpacked/`. `AgvnHtmlAsar` phục vụ
-  trang cho WebView như `AgvnHtmlFiles` phục vụ một thư mục game.
+  trang cho WebView như `AgvnHtmlFiles` phục vụ một thư mục game. Game có nhiều trang: xem "Game nhiều trang" ở
+  `engine-rieng.md`, mục "Game NW.js dạng trang chạy nhẹ".
 - **Phần Electron mà trang hay gọi (`html-electron.js`, nạp trước `html-compat.js`):** script chính của game không chạy
   trên điện thoại, nên:
   - `require('electron')` và `@electron/remote`: `ipcRenderer` không gửi đi đâu (`invoke()` trả về `undefined`).
@@ -3064,16 +3107,25 @@ Báo cáo ngày 03/11/2026 (POCO F8 Pro, 2510×1156). Game HTML thuần: `index.
   - App không ép cỡ cửa sổ theo `package.json` như người báo nghi.
   - **Sửa (`AgvnHtmlViewport`):** trang đầu có `initial-scale` nhỏ hơn 1 thì WebView bật `useWideViewPort`, cách Chrome
     hiển thị trang: bố cục rộng 1,25 lần và thu nhỏ còn 0,8, vừa màn hình.
-  - Trang không đặt tỉ lệ, hoặc đặt bằng 1 (RPG Maker MV/MZ, Tyrano), không đổi gì.
+  - Trang không đặt tỉ lệ, hoặc đặt bằng 1 (Tyrano), không đổi gì.
+  - **Trang RPG Maker MV/MZ (29/12/2026):**
+    - Trang gốc của engine chỉ ghi `content="user-scalable=no"`, không nói bề rộng. WebView giữ khung trang rộng 980
+      trong khi màn POCO F8 Pro chỉ hiện 837 (đo 11/12/2026). Hình game vẫn đúng chỗ, nhưng thứ plugin neo vào mép
+      phải (nút CHEAT, thanh Tua) nằm ngoài màn. Trên PC trang rộng đúng bằng cửa sổ.
+    - App thêm `width=device-width` vào trang lúc gửi cho WebView (`AgvnHtmlViewport.screenWide`), đúng dòng vẫn vá
+      vào từng game. Tệp game trên máy không đổi.
+    - Trang tự ghi `width` hoặc `initial-scale` thì giữ nguyên.
   - Cột nút của bộ phím `vn` vẫn nằm đè lên trang như mọi game. Chọn bộ phím khác hoặc ẩn phím bằng 👁.
 - **Soi trang trên máy:** WebView của Chạy nhẹ đã cho gỡ lỗi qua USB (chrome://inspect) khi bật "Bật debug Wine" hoặc
   nhật ký Winlator trong Cài đặt. Không cần công tắc mới.
 - **Test:** `AgvnHtmlOutsideTest`: đường dẫn ngoài thành file trong game; đọc `initial-scale` của trang React,
-  RPG Maker MV và Tyrano.
+  RPG Maker MV và Tyrano; bề rộng thêm vào trang RPG Maker.
 - **Thử máy:**
   1. Game của báo cáo, tắt mạng: ảnh hiện. logcat có `served from the game folder`.
   2. Cùng game: tiêu đề nằm giữa màn hình, chữ không tràn mép phải.
   3. Hồi quy: một game RPG Maker MZ và một game Tyrano "Chạy nhẹ" vẫn hiện đúng khung như cũ.
+  4. Một game MV và một game MZ có nút CHEAT mà `index.html` còn nguyên dòng gốc của engine, tắt rồi bật "Toàn màn
+     hình cho mọi game": nút CHEAT hiện đủ ở mép phải và bấm được, hình game đúng chỗ như cũ.
 
 ## Game RPG Maker VX Ace văng lúc nạp script vì Win32API (bản 0.1.77)
 
@@ -4268,9 +4320,10 @@ Node: path/posix".
   - Từ bản sửa "màn lỗi chỉ khi có lỗi script" (cũng 0.1.94), lỗi trong Promise không phát sự kiện `error`, nên nếu không
     sửa thêm, game này sẽ đen màn im lặng.
 - **Sửa (`html-compat.js` mục 18; chuỗi `agvn_ui_agvn1_html_nw_bin`, 6 ngôn ngữ):**
-  - `nw.Window.get().evalNWBin` (và `evalNWBinModule`) ném lỗi có tên tệp: "Game dùng mã đã biên dịch riêng cho NW.js
-    (evalNWBin: js/plugins/ChimakiSpine.bin), không chạy được trên điện thoại". Đó là lỗi màn hình hiện sau 15 giây và lỗi
-    giữ cho "Tự sửa lỗi".
+  - `nw.Window.get().evalNWBin` (và `evalNWBinModule`) ném lỗi có tên tệp. Đó là lỗi màn hình hiện sau 15 giây và lỗi
+    giữ cho "Tự sửa lỗi". Sau bản 0.1.148 câu đó chỉ lối đi tiếp: "Game có phần chỉ chạy được trên Windows, Chạy nhẹ
+    không mở được. Hãy thử "Chạy bằng Windows". (evalNWBin: js/plugins/ChimakiSpine.bin)". App không tự chuyển sang
+    Windows, và chưa ai chạy game này bằng Windows trên điện thoại.
   - Promise bị từ chối mà không ai bắt lúc game nạp (`unhandledrejection`) cũng được tính là lỗi nạp cho màn đó, cho mọi
     game có trình nạp kiểu này.
   - `require('path/posix')` là `path` (đã sửa trước trong 0.1.94).
@@ -4281,8 +4334,9 @@ Node: path/posix".
   Sơn yêu cầu.
 - **Test:** chạy thử bằng Node đúng trình nạp của `main.js` (Promise, `evalNWBin`, `require('path/posix')`): màn lỗi ghi
   đúng tên tệp `.bin`, không còn "path/posix", lỗi được giữ cho "Tự sửa lỗi".
-- **Thử máy:** Lovey-Dovey Lockdown bằng "Chạy nhẹ": sau khoảng 15 giây màn hình ghi "Game dùng mã đã biên dịch riêng cho
-  NW.js (evalNWBin: js/plugins/ChimakiSpine.bin)…". Hồi quy: một game MV không dùng `evalNWBin` vẫn vào màn tiêu đề như cũ.
+- **Thử máy:** Lovey-Dovey Lockdown bằng "Chạy nhẹ": sau khoảng 15 giây màn hình ghi "Game có phần chỉ chạy được trên
+  Windows… (evalNWBin: js/plugins/ChimakiSpine.bin)". Rồi "Chạy bằng Windows": xem game có vào được không. Hồi quy: một
+  game MV không dùng `evalNWBin` vẫn vào màn tiêu đề như cũ.
 
 ## Game RPG Maker VX Ace văng lúc nạp script: biến `@@` trong `class << X` (bản 0.1.95)
 
@@ -5155,7 +5209,7 @@ Anh Sơn yêu cầu ngày 30/11/2026: một game Ren'Py chạy bằng Windows d�
     - RPG Maker trên Windows `Unable to find file …`, mkxp-z `No such file or directory - Graphics/…` (cả `Audio`,
       `Data`, `Fonts`, `Movies`);
     - KiriKiri `Cannot find storage`;
-    - RPG Maker MV/MZ `Failed to load: data/…` (cả `img`, `audio`, `movies`, `fonts`).
+    - RPG Maker MV/MZ `Failed to load: data/…` (cả `img`, `audio`, `movies`, `fonts`, `effects`).
   - `corrupt-files-wine` (điều kiện mới `windows`): Ren'Py `Couldn't find file '…'`, chỉ khi game chạy bằng Wine.
     - Wine tìm file không phân biệt hoa thường như Windows, nên không thấy là thiếu thật.
     - "Chạy nhẹ" chạy trên ổ của Android, có phân biệt hoa thường, nên câu đó có thể chỉ do tên viết khác. Ở đó app
@@ -5876,7 +5930,18 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   (`createInflate`…) và brotli: ném lỗi có tên hàm.
 - **Test:** `tools/agvn/tests/html_zlib_sim.js` so với zlib của Node: 6 mẫu × 4 mức nén × 3 chiến lược × 5 cách giải
   nén, dữ liệu hỏng bị từ chối đúng thông báo, và lời gọi như trong báo cáo qua `require`. Chưa chạy trên game thật.
-- **Chưa biết:** sau bước giải nén game còn cần gì nữa. Nếu dừng ở dòng khác, cần nhật ký ("Gửi nhật ký" ngay lúc lỗi).
+- **"incorrect header check" sau đó (3 khách báo; sửa sau bản 0.1.148):** không phải khách tải hỏng. Game đọc tệp nén
+  bằng `fs.readFileSync(tệp)` không ghi bảng mã, là Buffer trên PC, còn `html-compat.js` trả chữ UTF-8: byte nào không
+  thành chữ thì mất.
+  - Tệp không phải chữ UTF-8 giờ trả đúng Buffer (`readFileSync`, `readFile`, `fs.promises`, cả tệp nhị phân game tự ghi).
+    Tệp chữ vẫn trả chữ như trước, vì có plugin gọi thẳng `.split`, `.length` trên đó.
+  - Đọc byte còn sai ở một chỗ khác: tệp mở đầu bằng dấu BOM (`FF FE`, `FE FF`, `EF BB BF`) thì trình duyệt luôn đọc thành
+    chữ Unicode, dù app xin từng byte (đã đo bằng Chrome). App xin lại tệp đó từ byte thứ hai (`Range`, WebView tự cắt).
+    Tệp như vậy mà chỉ có chữ ASCII thì app nhận ra nhờ kích thước tệp lớn hơn số chữ nhận về.
+    Trước đó `fs.copyFileSync` một tệp JSON có BOM ra tệp hỏng.
+  - Game của ba khách sau bước này dừng ở `evalNWBin` (mã biên dịch của NW.js, xem mục "evalNWBin" bên trên): câu báo mời
+    "Chạy bằng Windows".
+  - Test: `tools/agvn/tests/html_fs_bytes_sim.js`.
 
 ## Không vào được game nào, Wine không ghi một dòng (OPPO CPH2699; bản 0.1.138 chỉ thêm phần đo)
 

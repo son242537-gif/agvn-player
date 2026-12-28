@@ -46,6 +46,11 @@ final class AgvnWarningBar {
 
     /** Shows the bar and returns it; null when the screen is closing. */
     static View show(Activity activity, String title, String detail, Choice... choices) {
+        return show(activity, title, detail, choices.length > 2, choices); // long fix names: one per line
+    }
+
+    /** {@code stacked}: the buttons one per line; else in a row, for a bar that must stay low over the game. */
+    static View show(Activity activity, String title, String detail, boolean stacked, Choice... choices) {
         if (activity.isFinishing() || activity.isDestroyed()) return null;
         hide(activity);
         int pad = dp(activity, 12);
@@ -61,7 +66,7 @@ final class AgvnWarningBar {
         box.addView(text(activity, detail, false));
         LinearLayout buttons = new LinearLayout(activity);
         buttons.setGravity(Gravity.END);
-        if (choices.length > 2) buttons.setOrientation(LinearLayout.VERTICAL); // long fix names: one per line
+        if (stacked) buttons.setOrientation(LinearLayout.VERTICAL);
         // "Chạy nhẹ" keeps Android's oldest theme on most games' screens: its buttons are light grey, and hid the words
         Context themed = new ContextThemeWrapper(activity, android.R.style.Theme_Material);
         for (Choice c : choices) {

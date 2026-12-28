@@ -47,8 +47,9 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     private String host;
     /** An Electron game's page packed in app.asar is served from it ({@link AgvnElectronGame}); null for others. */
     private AgvnHtmlAsar asar;
-    /** The page the game starts on, which gets html-compat.js. */
+    /** The page the game starts on, which gets html-compat.js; its other pages: {@link #pages}. */
     private String entry;
+    private AgvnHtmlPages pages;
     /** assets/agvn/html-compat.js; null when unreadable (the game then runs without it). */
     private String compatJs;
     /** "Chạy bằng Windows" was picked: the Wine game now owns the keep-alive notification. */
@@ -87,6 +88,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         boolean electron = AgvnElectronGame.gameDirOf(index) != null; // and an Electron one, for require('electron') too
         boolean nwjs = !rpgMaker && !electron && !new File(root, "tyrano").isDirectory() && AgvnNwjsGame.index(root) != null;
         entry = index.getName();
+        pages = new AgvnHtmlPages(root, asar, nwjs || electron);
         if (rpgMaker || nwjs || electron) compatJs = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-compat.js");
         compatJs = AgvnHtmlNode.before(this, compatJs); // Node's Buffer and crypto for require
         if (compatJs != null && nwjs) compatJs = "window.__agvnNwjs = true;\n" + compatJs;
@@ -145,7 +147,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         webView.loadUrl("https://" + host + "/" + Uri.encode(index.getName()));
         tools = AgvnLightTools.attach(this, rpgMaker ? AgvnLayouts.RPG : AgvnLayouts.VN, getIntent().getStringExtra("shortcut_name"),
                 AgvnLightGame.folderOf(index), new AgvnHtmlHost(this, webView, root));
-        webView.postDelayed(fatalPoll, AgvnHtmlConsole.FATAL_POLL_MS);
+        AgvnHtmlStop.watch(this, webView, AgvnLightGame.folderOf(index), rpgMaker, electron); // an error that stops it
         if (rpgMaker && asar == null) tellBroken(AgvnHtmlBroken.find(root, index));
     }
 
@@ -171,19 +173,6 @@ public class AgvnHtmlActivity extends AppCompatActivity {
                 + ", glLostAgain: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_gl_lost_again)) + "};\n";
     }
 
-    /** "Tự sửa lỗi": an error that stopped the game (html-compat.js keeps it in __agvnFatal), asked about at the end. */
-    private final Runnable fatalPoll = new Runnable() {
-        @Override
-        public void run() {
-            if (webView == null || isFinishing()) return;
-            webView.evaluateJavascript(AgvnHtmlConsole.FATAL, v -> {
-                String error = AgvnHtmlConsole.unquote(v);
-                if (!error.isEmpty()) AgvnLightSession.error(AgvnHtmlActivity.this, error);
-                else if (webView != null) webView.postDelayed(fatalPoll, AgvnHtmlConsole.FATAL_POLL_MS);
-            });
-        }
-    };
-
     /** The answer to a request of the page, or of a service worker of it: a file of the game, or nothing. */
     private WebResourceResponse intercept(WebResourceRequest request) {
         Uri url = request.getUrl();
@@ -199,8 +188,11 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         // stand-in, and its absence is no problem to report
         if ("HEAD".equalsIgnoreCase(request.getMethod()))
             return asar != null ? asar.head(path) : AgvnHtmlFiles.head(root, path);
-        if (asar != null) return asar.serve(path, entry, compatJs, missing);
-        return AgvnHtmlFiles.serve(root, entry, path, compatJs, standIns, missing);
+        boolean opens = AgvnHtmlPages.opens(request.isForMainFrame(), request.getRequestHeaders());
+        if (opens && pages.folder(path)) return AgvnHtmlPages.toFolder(); // "/x" goes to "/x/"
+        String page = opens ? pages.compatPage(path, entry) : entry;
+        if (asar != null) return asar.serve(path, page, compatJs, missing);
+        return AgvnHtmlFiles.serve(root, page, path, compatJs, standIns, missing, AgvnHtmlStandIn.tried(request.getRequestHeaders()));
     }
 
     /**
