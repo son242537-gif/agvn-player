@@ -17,6 +17,13 @@
     <string name="agvn_nc_films_skipped">May mga video ang game na ito. Hindi pa kayang i-play ng Magaang Takbo ang video, kaya nilalaktawan ang mga iyon. Malalaro pa rin ang natitirang bahagi.</string>
     <string name="agvn_nc_films_windows">Sa Windows, posibleng ma-play ang mga video, pero mas mabigat ito at mas umiinit ang phone.\n\nPara palitan ito mamaya: Library → pindutin nang matagal ang game → \"Paraan ng pagtakbo\".</string>
     <string name="agvn_nc_films_light">Magaang Takbo</string>
+    <string name="agvn_nc_godot_no_data">Hindi mabasa ng app ang data file ng game.</string>
+    <string name="agvn_nc_godot_older">Ginawa ang game gamit ang lumang bersyon ng tool na hindi suportado ng Magaang Takbo.</string>
+    <string name="agvn_nc_godot_locked">Naka-lock ang data ng game at ang Windows na bersyon lang nito ang makakapagbukas.</string>
+    <string name="agvn_nc_godot_scripts">Naka-save ang code ng game sa anyong hindi pa mabasa ng Magaang Takbo.</string>
+    <string name="agvn_nc_godot_animations">Ginawa ang mga animation ng game gamit ang bersyon ng tool na hindi pa mabasa ng Magaang Takbo.</string>
+    <string name="agvn_nc_godot_language">Isinulat ang game sa programming language na hindi pa suportado ng Magaang Takbo.</string>
+    <string name="agvn_nc_godot_on_windows">Sa Windows pinapatakbo ng app ang game na ito. %1$s</string>
     <string name="agvn_nc_black_light_detail">%1$d segundo nang tumatakbo ang game pero wala pang lumalabas. Puwede sa game na ito ang Magaang Takbo, na hindi kailangan ng Windows. Puwede mo itong alisin sa \"Kusang Ayos\" kung hindi nakatulong.</string>
     <string name="agvn_nc_reading_title">Teksto at boses</string>
     <string name="agvn_nc_reading_hint">Makikita agad sa game ang binago mo.</string>

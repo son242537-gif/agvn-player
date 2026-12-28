@@ -17,6 +17,13 @@
     <string name="agvn_nc_films_skipped">เกมนี้มีวิดีโอ โหมดเบายังเล่นวิดีโอไม่ได้ จึงข้ามช่วงนั้นไป ส่วนที่เหลือยังเล่นได้</string>
     <string name="agvn_nc_films_windows">ถ้ารันด้วย Windows อาจดูวิดีโอได้ แต่หนักกว่าและเครื่องร้อนกว่า\n\nถ้าจะเปลี่ยนภายหลัง: คลัง → กดค้างที่เกม → \"วิธีรัน\"</string>
     <string name="agvn_nc_films_light">โหมดเบา</string>
+    <string name="agvn_nc_godot_no_data">แอปอ่านไฟล์ข้อมูลของเกมนี้ไม่ได้</string>
+    <string name="agvn_nc_godot_older">เกมนี้สร้างด้วยเครื่องมือเวอร์ชันเก่าที่โหมดเบาไม่รองรับ</string>
+    <string name="agvn_nc_godot_locked">ข้อมูลของเกมถูกล็อกไว้ เปิดได้เฉพาะเวอร์ชัน Windows ของเกม</string>
+    <string name="agvn_nc_godot_scripts">โค้ดของเกมบันทึกในรูปแบบที่โหมดเบายังอ่านไม่ได้</string>
+    <string name="agvn_nc_godot_animations">ภาพเคลื่อนไหวของเกมสร้างด้วยเครื่องมือเวอร์ชันที่โหมดเบายังอ่านไม่ได้</string>
+    <string name="agvn_nc_godot_language">เกมนี้เขียนด้วยภาษาโปรแกรมที่โหมดเบายังไม่รองรับ</string>
+    <string name="agvn_nc_godot_on_windows">แอปรันเกมนี้ด้วย Windows %1$s</string>
     <string name="agvn_nc_black_light_detail">เกมรันมา %1$d วินาทีแล้วแต่ยังไม่ขึ้นภาพ เกมนี้ใช้โหมดเบาได้ ไม่ต้องใช้ Windows ถ้าไม่ช่วย คุณยกเลิกได้ใน \"แก้ปัญหาอัตโนมัติ\"</string>
     <string name="agvn_nc_reading_title">ตัวอักษรและเสียงอ่าน</string>
     <string name="agvn_nc_reading_hint">เปลี่ยนแล้วเห็นผลในเกมทันที</string>

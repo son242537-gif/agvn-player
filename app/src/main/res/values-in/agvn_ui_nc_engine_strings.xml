@@ -17,6 +17,13 @@
     <string name="agvn_nc_films_skipped">Game ini punya video. Mode Ringan belum bisa memutar video, jadi bagian itu dilewati. Sisanya tetap bisa dimainkan.</string>
     <string name="agvn_nc_films_windows">Dengan Windows, videonya mungkin bisa diputar, tetapi lebih berat dan ponsel lebih panas.\n\nUntuk mengubahnya nanti: Pustaka → tahan game → \"Cara menjalankan\".</string>
     <string name="agvn_nc_films_light">Mode Ringan</string>
+    <string name="agvn_nc_godot_no_data">Aplikasi tidak bisa membaca file data game ini.</string>
+    <string name="agvn_nc_godot_older">Game ini dibuat dengan versi alat lama yang tidak didukung Mode Ringan.</string>
+    <string name="agvn_nc_godot_locked">Data game ini terkunci dan hanya bisa dibuka oleh versi Windows-nya.</string>
+    <string name="agvn_nc_godot_scripts">Kode game ini disimpan dalam bentuk yang belum bisa dibaca Mode Ringan.</string>
+    <string name="agvn_nc_godot_animations">Animasi game ini dibuat dengan versi alat yang belum bisa dibaca Mode Ringan.</string>
+    <string name="agvn_nc_godot_language">Game ini ditulis dengan bahasa pemrograman yang belum didukung Mode Ringan.</string>
+    <string name="agvn_nc_godot_on_windows">Aplikasi menjalankan game ini dengan Windows. %1$s</string>
     <string name="agvn_nc_black_light_detail">Game sudah berjalan %1$d detik tetapi belum tampil. Game ini bisa memakai Mode Ringan, tanpa Windows. Anda bisa membatalkannya di \"Perbaikan Otomatis\" jika tidak membantu.</string>
     <string name="agvn_nc_reading_title">Teks dan suara</string>
     <string name="agvn_nc_reading_hint">Perubahan langsung terlihat di game.</string>

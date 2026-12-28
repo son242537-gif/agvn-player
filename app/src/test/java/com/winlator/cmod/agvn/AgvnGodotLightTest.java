@@ -10,6 +10,8 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
+import com.winlator.cmod.R;
+
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
@@ -18,6 +20,8 @@ import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 /** "Chạy nhẹ" for Godot 4: which games Godot 4.7 for Android runs, read from their packs as Godot reads them. */
 public class AgvnGodotLightTest {
@@ -116,6 +120,22 @@ public class AgvnGodotLightTest {
         File godot3 = write("g.pck", Arrays.copyOf(le(24).putInt(AgvnGodotFiles.MAGIC).putInt(1).putInt(3).putInt(5).array(), 120));
         assertEquals(AgvnGodotLight.Fit.NOT_GODOT_4, AgvnGodotLight.fit(AgvnGodotPack.open(godot3)));
         assertEquals(AgvnGodotLight.Fit.NO_PACK, AgvnGodotLight.fit(AgvnGodotPack.open(write("h.pck", "Siglus' own pack".getBytes()))));
+    }
+
+    /** "Cách chạy" says which of the reasons keeps a game on Windows; only the log did. */
+    @Test
+    public void everyReasonIsToldInItsOwnWords() throws IOException {
+        Set<Integer> told = new HashSet<>();
+        for (AgvnGodotLight.Fit fit : AgvnGodotLight.Fit.values()) {
+            int text = AgvnGodotReason.text(fit);
+            assertEquals(fit + ": words for every game that stays on Windows", fit == AgvnGodotLight.Fit.OK, text == 0);
+            assertTrue(fit + ": the words of another reason", told.add(text));
+        }
+        File steam = write("n.pck", pack(3, 6, new String[]{".godot/extension_list.cfg", "main.gdc"},
+                new byte[][]{"res://addons/godotsteam/godotsteam.gdextension".getBytes(), tokens(101)}, new int[]{0, 0}));
+        assertEquals(R.string.agvn_nc_light_fail_part, AgvnGodotReason.text(AgvnGodotLight.fit(AgvnGodotPack.open(steam))));
+        File godot3 = write("o.pck", Arrays.copyOf(le(24).putInt(AgvnGodotFiles.MAGIC).putInt(1).putInt(3).putInt(5).array(), 120));
+        assertEquals(R.string.agvn_nc_godot_older, AgvnGodotReason.text(AgvnGodotLight.fit(AgvnGodotPack.open(godot3))));
     }
 
     /** A pack with spine-godot's atlas and a skeleton exported from Spine {@code version}, binary or JSON. */

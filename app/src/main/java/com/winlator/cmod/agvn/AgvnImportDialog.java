@@ -121,9 +121,10 @@ public final class AgvnImportDialog {
         }
         if (!candidate.wrong.isEmpty())
             msg.append('\n').append(activity.getString(R.string.agvn_nc_profile_wrong, String.join(", ", candidate.wrong))).append('\n');
-        new AlertDialog.Builder(activity)
+        String text = msg.toString().trim();
+        AlertDialog box = new AlertDialog.Builder(activity)
                 .setTitle(p.name)
-                .setMessage(msg.toString().trim())
+                .setMessage(text)
                 .setPositiveButton(existing != null ? R.string.agvn_import_update : R.string.agvn_import_confirm,
                         // AGVN: a second copy of a game the library has is asked about first (AgvnImportTwin)
                         (d, w) -> AgvnImportTwin.ask(activity, candidate, existing, () -> AgvnImportFilms.ask(activity, candidate, choose,
@@ -133,6 +134,7 @@ public final class AgvnImportDialog {
                                 chosen -> preview(activity, gameDir, variant, chosen != null ? chosen : DeviceTierManager.detect(activity), existing, onImported)))
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();
+        if (light == null) AgvnGodotReason.explain(activity, candidate.engine, new File(gameDir, candidate.exe), box, text, true);
     }
 
     /**

@@ -17,6 +17,13 @@
     <string name="agvn_nc_films_skipped">Game này có phim. Chạy nhẹ chưa chiếu được phim nên sẽ bỏ qua các đoạn đó, phần còn lại vẫn chơi được.</string>
     <string name="agvn_nc_films_windows">Chạy bằng Windows có thể xem được phim, nhưng nặng và nóng máy hơn.\n\nMuốn đổi sau này: Thư viện → giữ vào game → \"Cách chạy\".</string>
     <string name="agvn_nc_films_light">Chạy nhẹ</string>
+    <string name="agvn_nc_godot_no_data">App không đọc được tệp dữ liệu của game.</string>
+    <string name="agvn_nc_godot_older">Game được làm bằng bản công cụ cũ mà Chạy nhẹ không hỗ trợ.</string>
+    <string name="agvn_nc_godot_locked">Dữ liệu của game bị khóa, chỉ bản Windows của game mở được.</string>
+    <string name="agvn_nc_godot_scripts">Mã lệnh của game được lưu theo kiểu mà Chạy nhẹ chưa đọc được.</string>
+    <string name="agvn_nc_godot_animations">Hình động của game được làm bằng bản công cụ mà Chạy nhẹ chưa đọc được.</string>
+    <string name="agvn_nc_godot_language">Game được viết bằng ngôn ngữ lập trình mà Chạy nhẹ chưa hỗ trợ.</string>
+    <string name="agvn_nc_godot_on_windows">App chạy game này bằng Windows. %1$s</string>
     <string name="agvn_nc_black_light_detail">Game đã chạy %1$d giây mà chưa hiện hình. Game này dùng được Chạy nhẹ, không cần Windows. Bạn bỏ được trong \"Tự sửa lỗi\" nếu không đỡ.</string>
     <string name="agvn_nc_reading_title">Chữ và giọng đọc</string>
     <string name="agvn_nc_reading_hint">Đổi ở đây là game đổi theo ngay.</string>

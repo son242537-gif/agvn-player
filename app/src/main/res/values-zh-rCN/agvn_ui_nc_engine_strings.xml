@@ -17,6 +17,13 @@
     <string name="agvn_nc_films_skipped">这个游戏里有视频。轻量运行还不能播放视频，会跳过这些片段，其余部分照常可玩。</string>
     <string name="agvn_nc_films_windows">用 Windows 运行也许能看到视频，但更吃性能，手机也更热。\n\n以后想改：游戏库 → 长按游戏 → “运行方式”。</string>
     <string name="agvn_nc_films_light">轻量运行</string>
+    <string name="agvn_nc_godot_no_data">应用读不了这个游戏的数据文件。</string>
+    <string name="agvn_nc_godot_older">这个游戏是用轻量运行不支持的旧版工具制作的。</string>
+    <string name="agvn_nc_godot_locked">游戏的数据已加锁，只有它的 Windows 版才能打开。</string>
+    <string name="agvn_nc_godot_scripts">游戏代码的保存格式是轻量运行还读不了的。</string>
+    <string name="agvn_nc_godot_animations">游戏的动画是用轻量运行还读不了的工具版本制作的。</string>
+    <string name="agvn_nc_godot_language">这个游戏使用了轻量运行还不支持的编程语言。</string>
+    <string name="agvn_nc_godot_on_windows">应用用 Windows 运行这个游戏。%1$s</string>
     <string name="agvn_nc_black_light_detail">游戏已运行 %1$d 秒，但还没有显示画面。这个游戏可以使用轻量运行，不需要 Windows。如果没有帮助，可以在“自动修复”中撤销。</string>
     <string name="agvn_nc_reading_title">文字与朗读</string>
     <string name="agvn_nc_reading_hint">改动会立刻在游戏里显示。</string>

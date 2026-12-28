@@ -407,6 +407,17 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
     skeleton xuất từ đúng bản của nó. App nhận ra game Spine qua file `.spatlas`, `.spskel` hay `.spjson` trong
     `.godot/imported/` của gói, và đọc bản Spine từ skeleton đầu tiên;
   - Godot bản mới hơn 4.7.
+- **Người chơi thấy lý do** (29/12/2026, `AgvnGodotReason`): khung xem trước lúc thêm game và "Cách chạy" nói game vướng
+  điều nào ở trên. Game đang Chạy nhẹ mà bản cập nhật của nó cần thứ app không có thì lần mở sau chạy bằng Windows, kèm
+  một câu báo. Trước đây chỉ logcat ghi lý do.
+- **Bỏ qua thư viện Steam được không** (xem ngày 29/12/2026, chưa làm): được, với game không gọi thẳng tên nó.
+  - Godot 4.7.2 tự bỏ qua thư viện không nạp được rồi chạy tiếp (`GDExtensionManager::load_extensions`).
+  - Script viết `Steam.…` thì khi đó không nạp được ("Identifier "Steam" not declared in the current scope"). Script hỏi
+    `Engine.has_singleton("Steam")` trước thì chạy tiếp như khi máy không mở Steam.
+  - Hai game có GodotSteam đang ở máy của nhóm đều viết theo cách thứ hai. Một game còn mang Spine 4.2.43 dạng thư viện
+    rời, mà engine của app có sẵn Spine 4.2.
+  - Muốn app tự biết: đọc tên trong mọi `.gdc` của gói (nén zstd) và mọi cảnh, trừ phần chỉ editor dùng. Không chỗ nào
+    gọi tên lớp của thư viện thì coi như không có thư viện đó. Phải thử trên máy thật trước khi bật.
 - **Spine trong engine** (bản 0.1.31; anh Sơn quyết thêm ngày 08/10/2026):
   - **Vì sao:** Mii Chan (Godot 4.5.1 có spine-godot) Chạy nhẹ thì vào được menu, nhưng mọi cảnh Spine lỗi ("Cannot get
     class 'SpineSkeletonDataResource'") và phần quản lý game không nạp được.
@@ -452,6 +463,8 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
   10. Màn "Giấy phép mã nguồn mở" có phần Godot.
   11. Các màn của app vẫn như cũ: thư viện, "Thêm game", menu ⋮ của game, cấu hình lối tắt, tạo container, Cài đặt.
       Thư viện Godot cần AndroidX Fragment 1.8.6 (trước là 1.4.0) và Kotlin stdlib 2.1.21, nên cả app dùng bản mới này.
+  12. Thêm một game Godot 3, C# hay có GodotSteam: khung xem trước có câu "App chạy game này bằng Windows." kèm lý do;
+      thêm xong, giữ vào game → "Cách chạy" nói cùng lý do đó.
 
 ## Đợt 5: RPG Maker 2000/2003 (EasyRPG Player)
 

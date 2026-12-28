@@ -17,6 +17,13 @@
     <string name="agvn_nc_films_skipped">This game has movies in it. Lite Run can\'t play movies yet, so it skips them. The rest of the game still plays.</string>
     <string name="agvn_nc_films_windows">With Windows the movies may play, but it is heavier and makes the phone hotter.\n\nTo change it later: Library → hold the game → \"Run mode\".</string>
     <string name="agvn_nc_films_light">Lite Run</string>
+    <string name="agvn_nc_godot_no_data">The app can\'t read the game\'s data file.</string>
+    <string name="agvn_nc_godot_older">The game was made with an old tool version that Lite Run doesn\'t support.</string>
+    <string name="agvn_nc_godot_locked">The game\'s data is locked, and only its Windows version can open it.</string>
+    <string name="agvn_nc_godot_scripts">The game\'s code is saved in a form that Lite Run can\'t read yet.</string>
+    <string name="agvn_nc_godot_animations">The game\'s animations were made with a tool version that Lite Run can\'t read yet.</string>
+    <string name="agvn_nc_godot_language">The game is written in a programming language that Lite Run doesn\'t support yet.</string>
+    <string name="agvn_nc_godot_on_windows">The app runs this game with Windows. %1$s</string>
     <string name="agvn_nc_black_light_detail">The game has run for %1$d seconds without showing anything. This game can use Lite Run, which doesn\'t need Windows. You can undo this in \"Auto Fix\" if it doesn\'t help.</string>
     <string name="agvn_nc_reading_title">Text and voice</string>
     <string name="agvn_nc_reading_hint">Changes show in the game right away.</string>
