@@ -17,7 +17,7 @@
     <string name="agvn_ui_library_no_match">Walang tugmang game</string>
     <string name="agvn_ui_library_none_here">Wala pang game dito</string>
     <string name="agvn_ui_library_empty_title">Wala pang game</string>
-    <string name="agvn_ui_library_empty_body">Kopyahin ang folder ng game sa phone (halimbawa Internal storage/AGVN/Pangalan ng game), saka i-tap ang \"Magdagdag ng game\". Kusang hahanapin ng app ang game at aayusin ang mga key at Graphics para sa iyo.</string>
+    <string name="agvn_ui_library_empty_body">Kaka-download lang ng game (ZIP, RAR, 7z)? I-tap ang \"Magdagdag mula sa archive\". Kung na-extract na ang game sa phone, i-tap ang \"Magdagdag ng game\". Kusang hahanapin ng app ang game at aayusin ang mga key at Graphics para sa iyo.</string>
     <string name="agvn_ui_library_empty_add_subtitle">Kusang hanapin ang mga game sa phone</string>
     <string name="agvn_ui_library_view_guide">Tingnan ang gabay</string>
     <string name="agvn_ui_library_empty_guide_subtitle">Magdagdag ng game, maglaro, i-adjust ang Graphics at on-screen keys</string>

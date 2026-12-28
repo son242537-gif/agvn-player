@@ -20,7 +20,7 @@
     <string name="agvn_ui_library_no_match">Không có game nào khớp</string>
     <string name="agvn_ui_library_none_here">Chưa có game nào ở mục này</string>
     <string name="agvn_ui_library_empty_title">Chưa có game nào</string>
-    <string name="agvn_ui_library_empty_body">Chép thư mục game vào máy (ví dụ Bộ nhớ trong/AGVN/Tên game), rồi bấm \"Thêm game\". App tự tìm game và tự chỉnh phím, đồ họa cho bạn.</string>
+    <string name="agvn_ui_library_empty_body">Vừa tải game về (ZIP, RAR, 7z)? Bấm \"Thêm từ tệp nén\". Game đã giải nén sẵn trong máy thì bấm \"Thêm game\". App tự tìm game và tự chỉnh phím, đồ họa cho bạn.</string>
     <string name="agvn_ui_library_empty_add_subtitle">Tự tìm game trong máy</string>
     <string name="agvn_ui_library_view_guide">Xem hướng dẫn</string>
     <string name="agvn_ui_library_empty_guide_subtitle">Thêm game, chơi game, chỉnh đồ họa và phím ảo</string>

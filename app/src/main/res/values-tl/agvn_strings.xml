@@ -295,7 +295,7 @@
     <string name="agvn_add_engine_unsure">Windows game (hindi alam ang engine)</string>
     <string name="agvn_add_sd_card">SD card</string>
     <string name="agvn_add_empty_title">Wala pang nakitang game</string>
-    <string name="agvn_add_empty_body">Kopyahin ang buong folder ng game (na-extract na, may .exe file) mula sa computer papunta sa Internal storage/AGVN o Download, saka pindutin ang \"Hanapin ulit\". Kung nasa ibang lugar ang game, pindutin ang \"Pumili ng ibang folder\".</string>
+    <string name="agvn_add_empty_body">Kung archive pa ang game (ZIP, RAR, 7z), pindutin ang \"Magdagdag mula sa archive\". Kung na-extract na (folder na may .exe file), ilagay ang buong folder sa Internal storage/AGVN o Download, saka pindutin ang \"Hanapin ulit\". Kung nasa ibang lugar ang game, pindutin ang \"Pumili ng ibang folder\".</string>
     <string name="agvn_add_no_match">Walang game na tugma sa \"%1$s\"</string>
     <string name="agvn_add_pick_folder">Pumili ng ibang folder</string>
     <string name="agvn_add_pick_exe">Pumili ng .exe file (advanced)</string>

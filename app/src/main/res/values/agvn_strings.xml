@@ -299,7 +299,7 @@
     <string name="agvn_add_engine_unsure">Game Windows (chưa rõ engine)</string>
     <string name="agvn_add_sd_card">Thẻ nhớ</string>
     <string name="agvn_add_empty_title">Chưa tìm thấy game nào</string>
-    <string name="agvn_add_empty_body">Chép nguyên thư mục game (đã giải nén, có file .exe) từ máy tính vào Bộ nhớ trong/AGVN hoặc Download, rồi bấm \"Tìm lại\". Nếu game nằm chỗ khác, bấm \"Chọn thư mục khác\".</string>
+    <string name="agvn_add_empty_body">Game còn là tệp nén (ZIP, RAR, 7z) thì bấm \"Thêm từ tệp nén\". Game đã giải nén (thư mục có file .exe) thì để cả thư mục vào Bộ nhớ trong/AGVN hoặc Download, rồi bấm \"Tìm lại\". Nếu game nằm chỗ khác, bấm \"Chọn thư mục khác\".</string>
     <string name="agvn_add_no_match">Không có game nào khớp \"%1$s\"</string>
     <string name="agvn_add_pick_folder">Chọn thư mục khác</string>
     <string name="agvn_add_pick_exe">Tự chọn file .exe (nâng cao)</string>

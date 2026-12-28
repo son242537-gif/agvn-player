@@ -299,7 +299,7 @@
     <string name="agvn_add_engine_unsure">Game Windows (engine belum jelas)</string>
     <string name="agvn_add_sd_card">Kartu SD</string>
     <string name="agvn_add_empty_title">Belum ada game yang ditemukan</string>
-    <string name="agvn_add_empty_body">Salin seluruh folder game (sudah diekstrak, ada file .exe) dari komputer ke Penyimpanan internal/AGVN atau Download, lalu ketuk \"Cari lagi\". Jika game ada di tempat lain, ketuk \"Pilih folder lain\".</string>
+    <string name="agvn_add_empty_body">Jika game masih berupa file arsip (ZIP, RAR, 7z), ketuk \"Tambah dari file arsip\". Jika sudah diekstrak (folder berisi file .exe), taruh seluruh folder di Penyimpanan internal/AGVN atau Download, lalu ketuk \"Cari lagi\". Jika game ada di tempat lain, ketuk \"Pilih folder lain\".</string>
     <string name="agvn_add_no_match">Tidak ada game yang cocok dengan \"%1$s\"</string>
     <string name="agvn_add_pick_folder">Pilih folder lain</string>
     <string name="agvn_add_pick_exe">Pilih file .exe sendiri (lanjutan)</string>

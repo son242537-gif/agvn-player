@@ -8,23 +8,36 @@
     <string name="agvn_guide_close">Close</string>
 
     <string name="agvn_guide_add_title">Add game</string>
-    <string name="agvn_guide_add_summary">Copy the game folder to your phone, tap + and the app finds it</string>
+    <string name="agvn_guide_add_summary">Pick the archive you downloaded: the app extracts it and adds the game</string>
     <string-array name="agvn_guide_add_steps">
-        <item>Copy the whole game folder (unzipped, with its .exe) from your computer to your phone, for example: Internal storage/AGVN/Game name. Don\'t copy .zip files or installers (setup).</item>
-        <item>Keep games in the AGVN or Download folder (in internal storage or on the SD card). Don\'t put them in Documents: the app doesn\'t look there.</item>
-        <item>Tap the + button in the library (or \"Add game\" in Settings). The app finds games and lists them: \"Not added\" games on top, games already in the library below (with a check mark). Type a few letters in \"Search games\" to filter quickly, no accents needed.</item>
-        <item>Tap the game\'s name, then tap \"Import\" (for a game already added, the button says \"Update\"). The app picks on-screen keys and Graphics that suit the game and your phone.</item>
+        <item>Downloaded the game as a ZIP, RAR or 7z file? No need to extract it yourself. Tap + in the library, pick \"Add from an archive\", then tap the file (usually in Download). If you open the app right after a download, it asks whether to extract the file.</item>
+        <item>If the app asks for a password, enter the one shown on the game\'s download page. For an archive split into parts, first download every part into the same folder.</item>
+        <item>Once it is extracted, the app shows the game\'s settings. Tap \"Import\": the game goes into the library, with on-screen keys and Graphics that suit your phone.</item>
+        <item>Game already extracted (a folder with the game\'s .exe, not a setup installer)? Put the whole folder in AGVN or Download, in internal storage or on the SD card. Don\'t put it in Documents: the app doesn\'t look there.</item>
+        <item>Then tap +: the app finds the game (if you see two choices, pick \"Add a game already on the phone\"). Tap the game under \"Not added\", then tap \"Import\".</item>
         <item>Game somewhere else? Tap \"Pick another folder\", open the folder with the game, then tap \"Scan this folder\". The app remembers that folder for next time.</item>
         <item>If the app says it can\'t read storage: tap \"Grant access\", then turn on Allow access to manage all files (Android 11 and up) or go to Permissions → Storage → Allow (Android 9, 10).</item>
+    </string-array>
+
+    <string name="agvn_guide_pc_title">Copy a game from a computer</string>
+    <string name="agvn_guide_pc_summary">Over Wi-Fi with Quick Share, or with a cable</string>
+    <string-array name="agvn_guide_pc_steps">
+        <item>Send the archive (ZIP, RAR, 7z) as it is: no need to extract it on the computer. One file copies faster than thousands of small ones, and the app extracts it.</item>
+        <item>Without a cable: on a Windows 10 or 11 (64-bit) computer, install Google\'s Quick Share and open it. Turn on Bluetooth on the computer and the phone, and connect both to the same Wi-Fi.</item>
+        <item>On the phone, swipe down from the top edge, open Quick Share and let everyone nearby send to you.</item>
+        <item>On the computer, drag the file into the Quick Share window and pick your phone, then accept on the phone.</item>
+        <item>The file lands in Download, in the Quick Share folder. In the app, tap +, pick \"Add from an archive\", open the Quick Share folder, then tap the file.</item>
+        <item>With a cable: plug the phone into the computer, pick File transfer on the phone, then copy the file into the phone\'s Download folder.</item>
     </string-array>
 
     <string name="agvn_guide_play_title">Play and exit a game</string>
     <string name="agvn_guide_play_summary">Tap ▶ to play, the Back button opens the menu</string>
     <string-array name="agvn_guide_play_steps">
         <item>In the library, tap ▶ on the game\'s cover (or tap the cover, then \"Play\"). The first start takes a little longer.</item>
-        <item>In game, press the phone\'s Back button (or tap with 4 fingers at once) to open the menu on the left.</item>
-        <item>To exit a game: save first, open the menu, then tap the red power button at the bottom. The game closes right away, without asking.</item>
-        <item>The pause button in the menu freezes the game. To keep playing: press the phone\'s Back button to open the menu again (while paused, a 4-finger tap doesn\'t open it), then tap the play button.</item>
+        <item>In game, press the phone\'s Back button to open the menu on the left. The ☰ button on the small bar at the top opens it too, and so does a tap with 4 fingers at once.</item>
+        <item>To exit a game: save first, open the menu, tap the red exit button at the bottom, then pick \"Exit game\".</item>
+        <item>The pause button in the menu stops the game: the screen dims and says \"Paused\". To keep playing, tap the screen.</item>
+        <item>Forgot how to do something while playing? Open the menu and tap \"Guide\" to see this page again.</item>
     </string-array>
 
     <string name="agvn_guide_graphics_title">Adjust Graphics (hot phone, laggy game)</string>
@@ -40,7 +53,7 @@
     <string name="agvn_guide_controls_title">On-screen keys</string>
     <string name="agvn_guide_controls_summary">Add, move and change keys right in game</string>
     <string-array name="agvn_guide_controls_steps">
-        <item>In game there is a small bar at the top center: \"✎ Edit\" to change keys, \"👁 Hide\" to hide or show the keys, \"⌨\" to open the keyboard. The bar hides after 3 seconds so it doesn\'t cover the game, leaving a faint line at the top edge: tap that line to show it again.</item>
+        <item>In game there is a small bar at the top center: \"✎ Edit\" to change keys, \"👁 Hide\" to hide or show the keys, \"⌨\" to open the keyboard, \"☰\" to open the menu. The bar hides after 3 seconds so it doesn\'t cover the game, leaving a faint line at the top edge: tap that line to show it again.</item>
         <item>Tap \"✎ Edit\": drag a button to move it. Tap a button to select it, then use \"Keys…\" to change its key, \"－\" / \"＋\" to shrink or enlarge it, \"Style…\" to change its shape (circle, square, rectangle, rounded) and opacity, \"Delete\" to remove it.</item>
         <item>\"+ Button\" shows the full keyboard and mouse: tap the key you want. \"+ Look area\" adds a swipe area to turn the camera in 3D games.</item>
         <item>Tick \"Hold\" when picking a key if you want the button to hold on one tap and release on the next (for example, holding the mouse to drag and drop).</item>
@@ -54,21 +67,24 @@
         <item>Right click: first tap 1 finger where you want to click, then tap 2 fingers at once = right click at that spot.</item>
         <item>Touch, hold and drag = hold the left mouse button and drag (drag items, draw a selection box…).</item>
         <item>Swipe up or down with 2 fingers to scroll.</item>
+        <item>In 3D games that turn the view with the mouse: drag 1 finger to turn, tap quickly for a left click.</item>
     </string-array>
 
     <string name="agvn_guide_trouble_title">Game errors or won\'t open</string>
-    <string name="agvn_guide_trouble_summary">Lower Graphics, close other apps, send error logs</string>
+    <string name="agvn_guide_trouble_summary">Let the app fix it, lower Graphics, change the run mode, send logs</string>
     <string-array name="agvn_guide_trouble_steps">
-        <item>Lower Graphics to \"Ultra light\" (⋮ on the game, \"Adjust Graphics\"), then open the game again.</item>
-        <item>Close other running apps so the game has enough RAM.</item>
-        <item>Check that the game folder was fully copied, with no missing files.</item>
-        <item>Still broken: go to Settings, tap \"Export error logs\". The log file is in the Download folder; send it to AGVN for help.</item>
+        <item>In the library, tap ⋮ on the game, pick \"Auto Fix\", then pick what is wrong with the game. The app tries one fix at a time: the game opens again, you play a bit, then say whether the problem is still there. A fix that doesn\'t help is undone.</item>
+        <item>Hot phone, laggy game, or the game closes by itself: tap ⋮ on the game, pick \"Adjust Graphics\", then drag to \"Ultra light\". Close other apps so the game has enough RAM.</item>
+        <item>A game in \"Lite Run\" has a problem: tap ⋮ on the game, pick \"Run mode\", then pick Windows. While playing, open the menu and tap \"Game broken? Run with Windows\".</item>
+        <item>Missing pictures, missing sound, or a message about a missing file: the download or the copy may be incomplete. Download the archive again, or copy the whole game folder again.</item>
+        <item>Still broken: tap ⋮ on the game, pick \"Send logs\", tap \"Send to AGVN\" and add what is wrong with the game.</item>
+        <item>Need more help? Go to agvn.io: it has guides and a way to message support.</item>
     </string-array>
 
     <string name="agvn_guide_expert_title">For experts</string>
     <string name="agvn_guide_expert_summary">Get more Wine versions and drivers, fine-tune settings</string>
     <string-array name="agvn_guide_expert_steps">
-        <item>The app comes with everything needed to play: you don\'t need to download anything else.</item>
+        <item>The app comes with everything needed to play. A few games need an extra part: the app asks you before it downloads one.</item>
         <item>If you know Wine/drivers: go to Settings, open \"Advanced (for experts)\" to get more Wine, Proton, DXVK and graphics drivers, and to manage environments.</item>
         <item>To fine-tune one game: tap ⋮ on the game, then pick \"Configure\".</item>
     </string-array>

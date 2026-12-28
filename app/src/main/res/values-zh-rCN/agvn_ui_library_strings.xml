@@ -17,7 +17,7 @@
     <string name="agvn_ui_library_no_match">没有匹配的游戏</string>
     <string name="agvn_ui_library_none_here">这里还没有游戏</string>
     <string name="agvn_ui_library_empty_title">还没有游戏</string>
-    <string name="agvn_ui_library_empty_body">把游戏文件夹复制到手机里（例如 内部存储/AGVN/游戏名），然后点“添加游戏”。应用会自动找到游戏，并为你设置好按键和画质。</string>
+    <string name="agvn_ui_library_empty_body">刚下载了游戏（ZIP、RAR、7z）？点“从压缩包添加”。如果游戏已经解压在手机里，点“添加游戏”。应用会自动找到游戏，并为你设置好按键和画质。</string>
     <string name="agvn_ui_library_empty_add_subtitle">自动查找手机里的游戏</string>
     <string name="agvn_ui_library_view_guide">查看指南</string>
     <string name="agvn_ui_library_empty_guide_subtitle">添加游戏、玩游戏、调整画质和虚拟按键</string>

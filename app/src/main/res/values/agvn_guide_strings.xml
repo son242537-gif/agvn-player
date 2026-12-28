@@ -8,23 +8,36 @@
     <string name="agvn_guide_close">Đóng</string>
 
     <string name="agvn_guide_add_title">Thêm game</string>
-    <string name="agvn_guide_add_summary">Chép thư mục game vào máy, bấm + là app tự tìm</string>
+    <string name="agvn_guide_add_summary">Chọn tệp nén vừa tải về, app tự giải nén và thêm game</string>
     <string-array name="agvn_guide_add_steps">
-        <item>Chép nguyên thư mục game (đã giải nén, có file .exe) từ máy tính vào điện thoại, ví dụ: Bộ nhớ trong/AGVN/Tên game. Không chép file .zip hay file cài đặt (setup).</item>
-        <item>Nên để game trong thư mục AGVN hoặc Download (ở bộ nhớ trong hay thẻ nhớ). Đừng để trong thư mục Documents vì app không tìm ở đó.</item>
-        <item>Bấm nút + ở thư viện (hoặc \"Thêm game\" trong Cài đặt). App tự tìm game và hiện danh sách: game \"Chưa thêm\" ở trên, game đã có trong thư viện ở dưới (có dấu tích). Gõ vài chữ vào ô \"Tìm game\" để lọc nhanh, không cần gõ dấu.</item>
-        <item>Chạm vào tên game rồi bấm \"Nhập\" (game đã có thì nút là \"Cập nhật\"). App tự chọn phím ảo và đồ họa hợp với game và máy của bạn.</item>
+        <item>Game tải về là tệp ZIP, RAR, 7z thì không cần tự giải nén. Bấm + ở thư viện, chọn \"Thêm từ tệp nén\" rồi chạm vào tệp (thường nằm trong Download). Vừa tải xong mà mở lại app, app sẽ hỏi bạn có giải nén luôn không.</item>
+        <item>App hỏi mật khẩu thì nhập mật khẩu ghi ở trang tải game. Tệp chia nhiều phần thì phải tải đủ mọi phần về cùng một thư mục trước.</item>
+        <item>Giải nén xong, app cho xem cài đặt của game. Bấm \"Nhập\" là game vào thư viện, phím ảo và đồ họa đã chọn sẵn cho hợp với máy của bạn.</item>
+        <item>Game đã giải nén sẵn (thư mục có file .exe của game, không phải bộ cài setup): để cả thư mục trong AGVN hoặc Download, ở bộ nhớ trong hay thẻ nhớ. Đừng để trong Documents vì app không tìm ở đó.</item>
+        <item>Rồi bấm +, app tự tìm game (nếu hiện hai lựa chọn thì chọn \"Thêm game có sẵn trong máy\"). Chạm vào game ở mục \"Chưa thêm\" rồi bấm \"Nhập\".</item>
         <item>Game nằm ở chỗ khác? Bấm \"Chọn thư mục khác\", mở tới thư mục có game rồi bấm \"Quét thư mục này\". App nhớ thư mục đó cho những lần sau.</item>
         <item>Nếu app báo chưa được phép đọc bộ nhớ: bấm \"Cấp quyền\", rồi bật Cho phép quản lý tất cả tệp (Android 11 trở lên) hoặc vào Quyền → Bộ nhớ → Cho phép (Android 9, 10).</item>
+    </string-array>
+
+    <string name="agvn_guide_pc_title">Chép game từ máy tính</string>
+    <string name="agvn_guide_pc_summary">Qua Wi-Fi bằng Quick Share, hoặc bằng dây cáp</string>
+    <string-array name="agvn_guide_pc_steps">
+        <item>Cứ gửi nguyên tệp nén (ZIP, RAR, 7z), không cần giải nén trên máy tính. Một tệp chép nhanh hơn hàng nghìn tệp nhỏ, và app tự giải nén được.</item>
+        <item>Không cần dây: trên máy tính Windows 10 hoặc 11 (64-bit), cài Quick Share của Google rồi mở lên. Máy tính và điện thoại bật Bluetooth và dùng chung một mạng Wi-Fi.</item>
+        <item>Trên điện thoại, vuốt từ mép trên xuống, mở Chia sẻ nhanh (Quick Share) và cho mọi người ở gần gửi tới máy.</item>
+        <item>Trên máy tính, kéo tệp vào cửa sổ Quick Share, chọn điện thoại của bạn, rồi bấm nhận trên điện thoại.</item>
+        <item>Tệp nhận được nằm trong Download, thư mục Quick Share. Trong app, bấm +, chọn \"Thêm từ tệp nén\", mở thư mục Quick Share rồi chạm vào tệp.</item>
+        <item>Dùng dây cáp: cắm điện thoại vào máy tính, trên điện thoại chọn Truyền tệp, rồi chép tệp vào thư mục Download của điện thoại.</item>
     </string-array>
 
     <string name="agvn_guide_play_title">Chơi game và thoát game</string>
     <string name="agvn_guide_play_summary">Bấm ▶ để chơi, nút Quay lại để mở menu</string>
     <string-array name="agvn_guide_play_steps">
         <item>Ở thư viện, bấm nút ▶ trên bìa game (hoặc chạm vào bìa rồi bấm \"Chơi\"). Lần đầu mở game sẽ lâu hơn một chút.</item>
-        <item>Trong game, bấm nút Quay lại của điện thoại (hoặc chạm 4 ngón cùng lúc) để mở menu bên trái.</item>
-        <item>Để thoát game: lưu game trước, mở menu rồi bấm nút nguồn màu đỏ ở dưới cùng. Game tắt ngay, không hỏi lại.</item>
-        <item>Nút tạm dừng trong menu sẽ đóng băng game. Muốn chơi tiếp: bấm nút Quay lại của điện thoại để mở lại menu (khi đang tạm dừng, chạm 4 ngón không mở được menu), rồi bấm nút chơi.</item>
+        <item>Trong game, bấm nút Quay lại của điện thoại để mở menu bên trái. Nút ☰ trên thanh nhỏ ở mép trên cũng mở menu này, chạm 4 ngón cùng lúc cũng được.</item>
+        <item>Để thoát game: lưu game trước, mở menu, bấm nút thoát màu đỏ ở dưới cùng rồi chọn \"Thoát game\".</item>
+        <item>Nút tạm dừng trong menu sẽ dừng game lại, màn hình tối đi và ghi \"Đang tạm dừng\". Muốn chơi tiếp: chạm vào màn hình.</item>
+        <item>Quên cách làm khi đang chơi? Mở menu rồi bấm \"Hướng dẫn\" để xem lại trang này.</item>
     </string-array>
 
     <string name="agvn_guide_graphics_title">Chỉnh đồ họa (máy nóng, game giật)</string>
@@ -40,7 +53,7 @@
     <string name="agvn_guide_controls_title">Phím ảo trên màn hình</string>
     <string name="agvn_guide_controls_summary">Thêm, di chuyển, đổi phím ngay trong game</string>
     <string-array name="agvn_guide_controls_steps">
-        <item>Trong game có thanh nhỏ ở giữa phía trên: \"✎ Sửa\" để chỉnh phím, \"👁 Ẩn\" để ẩn hoặc hiện bộ phím, \"⌨\" để mở bàn phím. Thanh tự ẩn sau 3 giây để không che game, chỉ còn một vạch mờ ở mép trên: chạm vào vạch đó để hiện lại.</item>
+        <item>Trong game có thanh nhỏ ở giữa phía trên: \"✎ Sửa\" để chỉnh phím, \"👁 Ẩn\" để ẩn hoặc hiện bộ phím, \"⌨\" để mở bàn phím, \"☰\" để mở menu. Thanh tự ẩn sau 3 giây để không che game, chỉ còn một vạch mờ ở mép trên: chạm vào vạch đó để hiện lại.</item>
         <item>Bấm \"✎ Sửa\": kéo nút để di chuyển. Chạm một nút để chọn, rồi dùng \"Phím…\" để đổi phím, \"－\" / \"＋\" để thu nhỏ hoặc phóng to, \"Kiểu…\" để đổi hình dạng (tròn, vuông, chữ nhật, bo tròn) và độ mờ, \"Xóa\" để bỏ nút.</item>
         <item>\"+ Nút\" hiện đủ bàn phím và chuột, chạm vào phím bạn muốn. \"+ Vùng xoay\" thêm vùng vuốt để xoay camera trong game 3D.</item>
         <item>Tick ô \"Giữ\" khi chọn phím nếu muốn nút đó bấm một lần là giữ, bấm lần nữa là thả (ví dụ giữ chuột để kéo thả).</item>
@@ -54,21 +67,24 @@
         <item>Bấm chuột phải: chạm 1 ngón vào chỗ cần bấm trước, rồi chạm 2 ngón cùng lúc = bấm chuột phải tại chỗ đó.</item>
         <item>Chạm giữ rồi kéo = giữ chuột trái và kéo (kéo thả đồ vật, kéo khung chọn…).</item>
         <item>Vuốt lên hoặc xuống bằng 2 ngón để lăn chuột (cuộn trang).</item>
+        <item>Trong game 3D xoay góc nhìn bằng chuột: kéo 1 ngón để xoay, chạm nhanh để bấm chuột trái.</item>
     </string-array>
 
     <string name="agvn_guide_trouble_title">Game lỗi hoặc không mở được</string>
-    <string name="agvn_guide_trouble_summary">Hạ đồ họa, đóng app khác, gửi nhật ký lỗi</string>
+    <string name="agvn_guide_trouble_summary">Để app tự sửa, hạ đồ họa, đổi cách chạy, gửi nhật ký</string>
     <string-array name="agvn_guide_trouble_steps">
-        <item>Hạ đồ họa xuống \"Siêu nhẹ\" (⋮ trên game, \"Chỉnh đồ họa\") rồi mở lại game.</item>
-        <item>Đóng bớt các app khác đang chạy để game có đủ RAM.</item>
-        <item>Kiểm tra thư mục game đã chép đủ, không thiếu file.</item>
-        <item>Vẫn lỗi: vào Cài đặt, bấm \"Xuất nhật ký lỗi\". File nhật ký nằm trong thư mục Download, hãy gửi file đó cho AGVN để được hỗ trợ.</item>
+        <item>Ở thư viện, bấm ⋮ trên game, chọn \"Tự sửa lỗi\" rồi chọn lỗi game đang gặp. App thử lần lượt từng cách: game mở lại, bạn chơi thử rồi trả lời còn lỗi không. Cách nào không giúp được thì app trả lại như cũ.</item>
+        <item>Máy nóng, game giật hoặc tự tắt: bấm ⋮ trên game, chọn \"Chỉnh đồ họa\" rồi kéo về \"Siêu nhẹ\". Đóng bớt app khác để game có đủ RAM.</item>
+        <item>Game đang \"Chạy nhẹ\" mà lỗi: bấm ⋮ trên game, chọn \"Cách chạy\" rồi chọn Windows. Đang chơi thì mở menu, bấm \"Game bị lỗi? Chạy bằng Windows\".</item>
+        <item>Game thiếu hình, thiếu tiếng hoặc báo thiếu file: có thể tải về hoặc chép sang chưa đủ. Hãy tải lại tệp nén, hoặc chép lại cả thư mục game.</item>
+        <item>Vẫn lỗi: bấm ⋮ trên game, chọn \"Gửi nhật ký\", bấm \"Gửi cho AGVN\" và ghi thêm game bị gì.</item>
+        <item>Cần giúp thêm, bạn vào agvn.io: có hướng dẫn và chỗ nhắn hỗ trợ.</item>
     </string-array>
 
     <string name="agvn_guide_expert_title">Cho người rành</string>
     <string name="agvn_guide_expert_summary">Tải thêm Wine, driver, chỉnh chi tiết</string>
     <string-array name="agvn_guide_expert_steps">
-        <item>App đã cài sẵn mọi thứ để chơi, bạn không cần tải thêm gì.</item>
+        <item>App có sẵn mọi thứ để chơi. Vài game cần thêm một phần phụ, app sẽ hỏi bạn trước khi tải.</item>
         <item>Nếu bạn rành về Wine/driver: vào Cài đặt, mở \"Nâng cao (cho người rành)\" để tải thêm Wine, Proton, DXVK, driver đồ họa và quản lý môi trường chạy.</item>
         <item>Muốn chỉnh chi tiết một game: bấm ⋮ trên game rồi chọn \"Cấu hình\".</item>
     </string-array>

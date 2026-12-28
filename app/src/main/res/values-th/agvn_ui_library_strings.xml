@@ -17,7 +17,7 @@
     <string name="agvn_ui_library_no_match">ไม่มีเกมที่ตรงกัน</string>
     <string name="agvn_ui_library_none_here">ยังไม่มีเกมในหมวดนี้</string>
     <string name="agvn_ui_library_empty_title">ยังไม่มีเกม</string>
-    <string name="agvn_ui_library_empty_body">คัดลอกโฟลเดอร์เกมลงเครื่อง (เช่น ที่เก็บข้อมูลภายใน/AGVN/ชื่อเกม) แล้วแตะ \"เพิ่มเกม\" แอปจะหาเกมและตั้งค่าปุ่มกับกราฟิกให้คุณเอง</string>
+    <string name="agvn_ui_library_empty_body">เพิ่งดาวน์โหลดเกมมา (ZIP, RAR, 7z)? แตะ \"เพิ่มจากไฟล์บีบอัด\" ถ้ามีเกมที่แตกไฟล์แล้วในเครื่อง แตะ \"เพิ่มเกม\" แอปจะหาเกมและตั้งค่าปุ่มกับกราฟิกให้คุณเอง</string>
     <string name="agvn_ui_library_empty_add_subtitle">ค้นหาเกมในเครื่องให้อัตโนมัติ</string>
     <string name="agvn_ui_library_view_guide">ดูวิธีใช้</string>
     <string name="agvn_ui_library_empty_guide_subtitle">เพิ่มเกม เล่นเกม ปรับกราฟิก และปุ่มบนจอ</string>

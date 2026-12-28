@@ -1,6 +1,7 @@
 package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -13,48 +14,87 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import javax.xml.parsers.DocumentBuilderFactory;
 
-/** The customer guide must stay complete and only quote button labels the app really shows. */
+/** The customer guide must stay complete in every language and only quote button labels the app really shows. */
 public class AgvnGuideStringsTest {
-    private static final String[] TOPICS = {"add", "play", "graphics", "controls", "mouse", "trouble", "expert"};
-    private static final File RES = new File("src/main/res/values");
+    private static final String[] TOPICS = {"add", "pc", "play", "graphics", "controls", "mouse", "trouble", "expert"};
+    private static final String[] LANGUAGES = {"values", "values-en", "values-in", "values-th", "values-tl", "values-zh-rCN"};
+    private static final String GUIDE = "agvn_guide_strings.xml";
     private static final File JAVA = new File("src/main/java");
+    private static final File AGVN = new File(JAVA, "com/winlator/cmod/agvn");
 
     @Test
     public void everyTopicHasTitleSummaryAndSteps() throws Exception {
-        Document doc = parse(new File(RES, "agvn_guide_strings.xml"));
-        for (String topic : TOPICS) {
-            assertTrue(topic + " title", hasString(doc, "agvn_guide_" + topic + "_title"));
-            assertTrue(topic + " summary", hasString(doc, "agvn_guide_" + topic + "_summary"));
-            assertTrue(topic + " steps", steps(doc, topic).size() >= 3);
+        for (String language : LANGUAGES) {
+            Document doc = parse(new File("src/main/res/" + language, GUIDE));
+            for (String topic : TOPICS) {
+                assertTrue(language + " " + topic + " title", hasString(doc, "agvn_guide_" + topic + "_title"));
+                assertTrue(language + " " + topic + " summary", hasString(doc, "agvn_guide_" + topic + "_summary"));
+                assertTrue(language + " " + topic + " steps", steps(doc, topic).size() >= 3);
+            }
         }
     }
 
     @Test
+    public void theTopicsAreTheOnesOfTheScreen() throws IOException {
+        String screen = read(new File(AGVN, "AgvnGuideContent.kt"));
+        List<String> ids = new ArrayList<>();
+        Matcher m = Pattern.compile("const val (\\w+) = \"(\\w+)\"").matcher(screen);
+        while (m.find()) {
+            ids.add(m.group(2));
+            assertTrue(m.group(1) + " is shown", screen.contains("AgvnGuideTopic(" + m.group(1) + ", "));
+        }
+        assertEquals(Arrays.asList(TOPICS), ids);
+    }
+
+    @Test
     public void quotedLabelsExistInTheApp() throws Exception {
-        Document doc = parse(new File(RES, "agvn_guide_strings.xml"));
-        StringBuilder ui = new StringBuilder();
-        File[] values = RES.listFiles((dir, name) -> name.endsWith(".xml")); // the app's labels, wherever they are kept
-        if (values != null) for (File f : values) ui.append(read(f));
-        appendSources(JAVA, ui);
-        String haystack = ui.toString().replace("\\\"", "\"");
+        StringBuilder code = new StringBuilder();
+        appendSources(JAVA, code);
         List<String> missing = new ArrayList<>();
-        Pattern quoted = Pattern.compile("\"([^\"]+)\"");
-        for (String topic : TOPICS) {
-            for (String step : steps(doc, topic)) {
-                Matcher m = quoted.matcher(step);
-                while (m.find()) {
-                    String label = m.group(1);
-                    if (!haystack.contains(label)) missing.add(topic + ": " + label);
+        Pattern quoted = Pattern.compile("[\"“]([^\"”]+)[\"”]");
+        for (String language : LANGUAGES) {
+            File res = new File("src/main/res/" + language);
+            StringBuilder texts = new StringBuilder(); // the app's labels in this language, but not the guide's own words
+            File[] files = res.listFiles((dir, name) -> name.endsWith(".xml") && !name.equals(GUIDE));
+            if (files != null) for (File f : files) texts.append(plain(read(f)));
+            boolean cover = new File(res, "agvn_ui_nc_phim_strings.xml").exists(); // the words over a paused game
+            Document doc = parse(new File(res, GUIDE));
+            for (String topic : TOPICS) {
+                List<String> steps = steps(doc, topic);
+                for (int i = 0; i < steps.size(); i++) {
+                    if (topic.equals("play") && i == 3 && !cover) continue; // they come with another branch
+                    Matcher m = quoted.matcher(steps.get(i));
+                    while (m.find()) {
+                        String label = m.group(1);
+                        boolean word = label.codePoints().anyMatch(Character::isLetter); // "⌨", "＋" are in the code
+                        if (texts.indexOf(label) < 0 && (word || code.indexOf("\"" + label + "\"") < 0))
+                            missing.add(language + " " + topic + ": " + label);
+                    }
                 }
             }
         }
         assertEquals("guide quotes labels the app does not show", new ArrayList<String>(), missing);
+    }
+
+    @Test
+    public void itOpensFromARunningGameAndLeadsBackToTheLibrary() throws IOException {
+        for (String menu : new String[]{"AgvnSidebarLogs.java", "AgvnLightMenu.java"}) { // Windows games, "Chạy nhẹ" games
+            String code = read(new File(AGVN, menu));
+            assertTrue(menu, code.contains("R.string.agvn_guide_title") && code.contains("AgvnGuideActivity.open("));
+        }
+        assertTrue(read(new File(JAVA, "com/winlator/cmod/MainActivity.java")).contains("AgvnGuideActivity.onResume(this)"));
+    }
+
+    @Test
+    public void itHasNoLinks() throws IOException { // the site's name is plain text here: CLAUDE.md, hard rule 3
+        for (String language : LANGUAGES) assertFalse(language, read(new File("src/main/res/" + language, GUIDE)).contains("://"));
     }
 
     private static List<String> steps(Document doc, String topic) {
@@ -64,9 +104,14 @@ public class AgvnGuideStringsTest {
             Element array = (Element) arrays.item(i);
             if (!("agvn_guide_" + topic + "_steps").equals(array.getAttribute("name"))) continue;
             NodeList items = array.getElementsByTagName("item");
-            for (int j = 0; j < items.getLength(); j++) out.add(items.item(j).getTextContent().replace("\\\"", "\""));
+            for (int j = 0; j < items.getLength(); j++) out.add(plain(items.item(j).getTextContent()));
         }
         return out;
+    }
+
+    /** A resource's text as it is shown: without the backslashes before quotes. */
+    private static String plain(String text) {
+        return text.replace("\\\"", "\"").replace("\\'", "'");
     }
 
     private static boolean hasString(Document doc, String name) {

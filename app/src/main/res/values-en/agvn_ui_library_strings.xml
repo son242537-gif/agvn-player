@@ -17,7 +17,7 @@
     <string name="agvn_ui_library_no_match">No games match</string>
     <string name="agvn_ui_library_none_here">No games here yet</string>
     <string name="agvn_ui_library_empty_title">No games yet</string>
-    <string name="agvn_ui_library_empty_body">Copy the game folder to your phone (for example Internal storage/AGVN/Game name), then tap \"Add game\". The app finds the game and sets up the keys and Graphics for you.</string>
+    <string name="agvn_ui_library_empty_body">Just downloaded a game (ZIP, RAR, 7z)? Tap \"Add from an archive\". If the game is already extracted on your phone, tap \"Add game\". The app finds the game and sets up the keys and Graphics for you.</string>
     <string name="agvn_ui_library_empty_add_subtitle">Find the games on your phone</string>
     <string name="agvn_ui_library_view_guide">View guide</string>
     <string name="agvn_ui_library_empty_guide_subtitle">Add games, play, adjust Graphics and on-screen keys</string>
