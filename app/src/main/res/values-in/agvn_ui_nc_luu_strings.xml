@@ -3,9 +3,13 @@
     <string name="agvn_nc_luu_version_failed">Save dari \"%1$s\" tidak bisa disalin ke versi baru, mungkin karena penyimpanan ponsel penuh. Semua save masih utuh di versi lama.\n\nKosongkan ruang, ketuk ⋮ pada versi lama lalu pilih \"Ekspor save\", kemudian pakai \"Impor save\" di versi baru.</string>
     <string name="agvn_nc_luu_not_moved">Save tidak bisa disalin, jadi game belum dipindahkan ke Wine lain. Game berjalan seperti biasa dan save tidak hilang. Kosongkan ruang di ponsel lalu coba lagi.</string>
     <string name="agvn_nc_luu_restore_title">Pulihkan save?</string>
-    <string name="agvn_nc_luu_restore_ask">Cadangan: %1$s\nSave sekarang: %2$s\n\nSave game akan kembali seperti di cadangan. Aplikasi menyimpan dulu save yang sekarang sebelum menggantinya, jadi masih bisa diambil lagi.</string>
+    <string name="agvn_nc_luu_restore_ask">Cadangan: %1$s\nSave sekarang: %2$s\n\n%3$s\n\nAplikasi menyimpan dulu save yang sekarang sebelum menggantinya, jadi masih bisa diambil lagi.</string>
+    <string name="agvn_nc_luu_restore_back">Save game akan kembali seperti di cadangan.</string>
     <string name="agvn_nc_luu_no_save">belum ada</string>
     <string name="agvn_nc_luu_restore_older">\n\nPerhatian: save yang sekarang lebih baru daripada cadangan.</string>
+    <string name="agvn_nc_luu_restore_strangers">\n\nSave game lain di lingkungan yang sama mungkin ikut kembali seperti saat itu.</string>
+    <string name="agvn_nc_luu_unsure">Aplikasi tidak yakin cadangan ini berisi save game ini, jadi save di game mungkin tetap seperti sekarang.</string>
+    <string name="agvn_nc_luu_unsure_folder">\n\nGame ini menyimpan save di foldernya sendiri, dan \"Cadangkan sekarang\" tidak mengambil folder itu. Untuk mencadangkan save game ini, ketuk ⋮ pada game lalu pilih \"Ekspor save\".</string>
     <string name="agvn_nc_luu_restore_kept">\n\nSave yang diganti sudah disimpan. Untuk mengambilnya lagi, ketuk \"Pulihkan\" lalu pilih \"Ambil save yang diganti\".</string>
     <string name="agvn_nc_luu_restore_none">Cadangan ini tidak berisi save game ini, jadi tidak ada yang diubah.</string>
     <string name="agvn_nc_luu_undo">Ambil save yang diganti</string>

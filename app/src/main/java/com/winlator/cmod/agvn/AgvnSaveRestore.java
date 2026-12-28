@@ -25,6 +25,7 @@ public final class AgvnSaveRestore {
     /** What is asked about: the zip to put back, and when the saves there are were last written. */
     private static final class Question {
         File zip, kept;
+        AgvnSavePutBack game;
         long last;
     }
 
@@ -42,17 +43,21 @@ public final class AgvnSaveRestore {
             Question q = new Question();
             q.kept = AgvnSaveBackups.latestKept(dir);
             q.zip = undo ? q.kept : AgvnSaveBackups.latest(dir);
-            if (q.zip != null) q.last = AgvnSaveDialogs.game(shortcut).lastPlayed(q.zip);
+            q.game = AgvnSaveDialogs.game(shortcut);
+            if (q.zip != null) q.last = q.game.lastPlayed(q.zip);
             return q;
         }, q -> {
             if (q.zip == null) { // deleted since the screen was opened
                 done.run();
                 return;
             }
+            String then = date(q.zip.lastModified());
             String now = q.last > 0 ? date(q.last) : activity.getString(R.string.agvn_nc_luu_no_save);
-            String text = activity.getString(undo ? R.string.agvn_nc_luu_undo_ask : R.string.agvn_nc_luu_restore_ask,
-                    date(q.zip.lastModified()), now);
+            String back = q.game.found ? activity.getString(R.string.agvn_nc_luu_restore_back) : AgvnSaveDialogs.unsure(activity, q.game);
+            String text = undo ? activity.getString(R.string.agvn_nc_luu_undo_ask, then, now)
+                    : activity.getString(R.string.agvn_nc_luu_restore_ask, then, now, back);
             if (!undo && q.last > q.zip.lastModified()) text += activity.getString(R.string.agvn_nc_luu_restore_older);
+            if (q.game.strangers) text += activity.getString(R.string.agvn_nc_luu_restore_strangers);
             AlertDialog.Builder dialog = new AlertDialog.Builder(activity)
                     .setTitle(undo ? R.string.agvn_nc_luu_undo_title : R.string.agvn_nc_luu_restore_title)
                     .setMessage(text)
@@ -78,7 +83,7 @@ public final class AgvnSaveRestore {
                         + AgvnSaveDialogs.before(activity, kept);
             }
             if (count == 0) return activity.getString(R.string.agvn_nc_luu_restore_none) + AgvnSaveDialogs.notes(activity, shortcut, game);
-            return activity.getString(R.string.agvn_ui_library_restored, count)
+            return AgvnSaveDialogs.restored(activity, game, count)
                     + (kept.isFile() ? activity.getString(R.string.agvn_nc_luu_restore_kept) : "")
                     + AgvnSaveDialogs.notes(activity, shortcut, game);
         }, done);

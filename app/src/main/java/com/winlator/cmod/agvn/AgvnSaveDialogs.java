@@ -81,7 +81,7 @@ public final class AgvnSaveDialogs {
             if (count == 0) return activity.getString(game.places.isEmpty() ? R.string.agvn_save_import_unknown
                     : R.string.agvn_save_import_none) + notes(activity, shortcut, game);
             String text = game.plain ? activity.getString(R.string.agvn_save_imported, count, readable(game.places.get(0).dir))
-                    : activity.getString(R.string.agvn_ui_library_restored, count);
+                    : restored(activity, game, count);
             return text + (backup.isFile() ? before(activity, backup) : "") + notes(activity, shortcut, game);
         }, () -> {});
     }
@@ -93,6 +93,19 @@ public final class AgvnSaveDialogs {
                 AgvnSaveOwners.of(shortcut), profile, userReg(shortcut), prefsKey(shortcut));
         game.light = AgvnRunMode.isLight(shortcut);
         return game;
+    }
+
+    /** How many files were restored, and that they may be none of the saves the game reads. */
+    static String restored(Activity activity, AgvnSavePutBack game, int count) {
+        String text = activity.getString(R.string.agvn_ui_library_restored, count);
+        return game.found ? text : text + "\n\n" + unsure(activity, game);
+    }
+
+    /** For a zip with nothing where {@code game} reads its saves: "Sao lưu ngay" does not take those in the game's folder. */
+    static String unsure(Activity activity, AgvnSavePutBack game) {
+        boolean ownFolder = !game.places.isEmpty() && !game.places.get(0).zipPath.startsWith(AgvnSavePutBack.PROFILE);
+        return activity.getString(R.string.agvn_nc_luu_unsure)
+                + (ownFolder ? activity.getString(R.string.agvn_nc_luu_unsure_folder) : "");
     }
 
     /** What is to be said of the saves put in {@code game}: some it does not show as it runs now, some left out. */

@@ -30,6 +30,10 @@ final class AgvnSavePutBack {
     boolean lightOnly;
     /** Set by {@link #run}: the PlayerPrefs of this game came, and its key in the registry is not known. */
     boolean prefsLeft;
+    /** Set by {@link #run} and {@link #lastPlayed}: some saves go where the game reads them, as far as that is known. */
+    boolean found;
+    /** Set by {@link #lastPlayed}: older files would take the place of newer ones, and it is not known whose they are. */
+    boolean strangers;
     /** Files a zip replaces in none of {@link #places} (a backup of the whole Windows user folder), and their zip paths. */
     private final Map<File, String> outside = new LinkedHashMap<>();
     private final String name, prefsKey;
@@ -79,13 +83,16 @@ final class AgvnSavePutBack {
                     int had = prefs.size();
                     AgvnSaveTransfer.unzip(saves, to, prefs, copy);
                     prefsLeft |= all && prefsKey == null && prefs.size() > had;
-                    twice += AgvnRenpySaves.toFirst(saves, places, to, light, copy);
+                    String set = AgvnRenpySaves.forFirst(saves, places, to, light);
+                    if (set != null) twice += AgvnRenpySaves.toFirst(saves, set, places, copy);
+                    found |= set != null || prefsKey != null && prefs.size() > had;
                 } else if (!own) {
                     others.add(source);
                 }
             }
             plain = !others.isEmpty() && !places.isEmpty();
             if (plain) AgvnSaveTransfer.copyInto(others, places.get(0), copy);
+            found |= plain;
             if (prefsKey == null) prefs.clear();
             if (copy.count() == 0 && prefs.isEmpty()) return 0;
 
@@ -97,18 +104,27 @@ final class AgvnSavePutBack {
         }
     }
 
-    /** When the game's saves, and those {@code zip} would replace, were last written; 0 when there are none. */
+    /**
+     * When the game's saves, and those {@code zip} would replace, were last written; 0 when there are none. Those of which
+     * it is not known whose they are count for a game whose place is not known either.
+     */
     long lastPlayed(File zip) throws IOException {
         long last = 0;
         for (AgvnSaveLocations.Location place : places)
             for (File f : AgvnSaveCopy.files(place)) last = Math.max(last, f.lastModified());
         AgvnSaveTransfer.Source source = AgvnSaveTransfer.file(zip);
         if (AgvnSaveBackups.named(zip.getName())) source = AgvnSaveBackups.asExport(source);
+        found |= AgvnRenpySaves.forFirst(source, places, entry -> target(entry, true), light) != null;
         try (ZipFile in = new ZipFile(zip)) {
             for (Enumeration<? extends ZipEntry> all = in.entries(); all.hasMoreElements(); ) {
-                String entry = source.exported(all.nextElement().getName());
+                ZipEntry e = all.nextElement();
+                String entry = source.exported(e.getName());
+                found |= prefsKey != null && AgvnSaveTransfer.PREFS.equals(entry);
                 File f = entry != null ? target(entry, true) : null;
-                if (f != null && f.isFile()) last = Math.max(last, f.lastModified());
+                if (f == null || !f.isFile()) continue;
+                boolean unknown = outside.containsKey(f) && owners.whose(inProfile(entry)) == 0;
+                if (!unknown || places.isEmpty()) last = Math.max(last, f.lastModified());
+                strangers |= unknown && !owners.alone() && f.lastModified() > e.getTime() + 2_000; // a zip's times are coarse
             }
         }
         // a game with nothing but PlayerPrefs: they were written no later than the registry's file
@@ -122,10 +138,15 @@ final class AgvnSavePutBack {
     private File target(String entry, boolean all) throws IOException {
         File to = AgvnSaveTransfer.targetFor(places, entry);
         lightOnly |= AgvnRenpySaves.light(entry) && !light && to != null;
-        String rel = inProfile(entry);
-        if (to != null || rel == null || !all || owners.whose(rel) < 0) return to;
-        to = AgvnSaveBackups.target(profile, rel);
-        if (to != null && to.isFile()) outside.put(to, entry);
+        String rel = inProfile(entry), first = places.isEmpty() ? PROFILE : places.get(0).zipPath;
+        int whose = to != null ? 1 : rel == null || !all ? -1 : owners.whose(rel);
+        if (to == null && whose >= 0) {
+            to = AgvnSaveBackups.target(profile, rel);
+            if (to != null && to.isFile()) outside.put(to, entry);
+        }
+        // a game that saves in its own folder reads no other, but for a Ren'Py one on Windows
+        found |= to != null && whose > 0 && (first.startsWith(PROFILE) || entry.startsWith(first + "/")
+                || AgvnRenpySaves.GAME.equals(first) && !light);
         return to;
     }
 

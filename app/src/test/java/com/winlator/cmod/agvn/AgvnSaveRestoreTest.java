@@ -2,6 +2,7 @@
 package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import com.winlator.cmod.core.GameSaveManager;
@@ -90,5 +91,75 @@ public class AgvnSaveRestoreTest {
             assertEquals("broken", read(user(save)));
             assertTrue(backup.delete() && user(save).delete());
         }
+    }
+
+    @Test
+    public void aBackupWithNothingWhereTheGameReadsItsSaves() throws Exception {
+        // "Khôi phục" said "restored 1 file", and the save in the game's folder was as broken as before
+        write(user("AppData/Roaming/Studio/save.dat"), "of a game not known");
+        File backup = backup();
+        for (String engine : Arrays.asList("RPGMAKER", "RPGMAKER_MV", "WOLFRPG", "SRPG_STUDIO", "KIRIKIRI", "SIGLUS", "NSCRIPTER", "RENPY")) {
+            List<AgvnSaveLocations.Location> places = AgvnSaveLocations.inGameFolder(tmp.newFolder(engine), engine);
+            assertFalse(engine, asked(game(engine, places), backup).found);
+            AgvnSavePutBack game = game(engine, places);
+            assertEquals(engine, 1, game.restore(backup, kept(1)));
+            assertFalse(engine, game.found);
+        }
+        assertFalse(asked(game("", Collections.emptyList()), backup).found); // the game's place is not known at all
+
+        // the folder is gone with the saves in it, and called like the game
+        write(user("Documents/GameOne/1.sav"), "10%");
+        File whole = backup();
+        assertTrue(user("Documents/GameOne/1.sav").delete() && user("Documents/GameOne").delete());
+        assertTrue(asked(game("", Collections.emptyList()), whole).found);
+        // which says nothing for a game that saves in its own folder; what "Xuất save" took there does
+        File dir = tmp.newFolder("mv");
+        List<AgvnSaveLocations.Location> mv = AgvnSaveLocations.inGameFolder(dir, "RPGMAKER_MV");
+        assertFalse(asked(game("RPGMAKER_MV", mv), whole).found);
+        write(new File(dir, "save/file1.rmmzsave"), "10%");
+        File export = new File(saves, "Game_save_20261229-010203.zip");
+        AgvnSaveTransfer.export(mv, Collections.emptyList(), "Game One", export);
+        assertTrue(asked(game("RPGMAKER_MV", mv), export).found);
+        AgvnSaveTransfer.export(Collections.emptyList(), Collections.singletonList("\"gold\"=dword:1"), "Game One", export);
+        assertFalse(asked(game("UNITY", Collections.emptyList()), export).found);
+        assertTrue(asked(new AgvnSavePutBack("Game One", Collections.emptyList(), new AgvnSaveOwners(new AgvnSaveOwners.Game("Game One",
+                new File("Game.exe"), null, ""), Collections.emptyList()), profile, new File("none"), "Software\\Studio\\One"), export).found);
+    }
+
+    @Test
+    public void aRenpyGameReadsTheWindowsUserFolderOnWindowsOnly() throws Exception {
+        write(user("AppData/Roaming/RenPy/GameOne-1623456789/1-1-LT1.save"), "10%");
+        File one = backup();
+        List<AgvnSaveLocations.Location> places = AgvnSaveLocations.inGameFolder(tmp.newFolder("vn"), "RENPY");
+        assertTrue(asked(game("RENPY", places), one).found);
+        write(user("AppData/Roaming/RenPy/Other-2/1-1-LT1.save"), "20%");
+        File two = new File(saves, "Game_1700000000001.zip");
+        GameSaveManager.writeZip(profile, null, two);
+        for (File zip : Arrays.asList(one, two)) {
+            AgvnSavePutBack light = game("RENPY", places);
+            light.light = true;
+            assertEquals(zip == one, asked(light, zip).found); // of two games' saves, neither is copied to where it reads
+        }
+    }
+
+    @Test
+    public void savesThatMayBeOfAnotherGameAreToldOf() throws Exception {
+        String unknown = "Documents/Studio/slot.sav";
+        write(user(unknown), "10%");
+        File backup = backup(), dir = tmp.newFolder("mv"), own = write(new File(dir, "save/file1.rmmzsave"), "mine");
+        AgvnSaveOwners.Game other = new AgvnSaveOwners.Game("Red Moon", new File("Game.exe"), null, "");
+        List<AgvnSaveLocations.Location> places = AgvnSaveLocations.inGameFolder(dir, "RPGMAKER_MV");
+        assertFalse(asked(game("RPGMAKER_MV", places, other), backup).strangers); // as it was then
+        assertTrue(own.setLastModified(1_700_000_000_000L) && user(unknown).setLastModified(System.currentTimeMillis() + 60_000));
+        assertTrue(asked(game("RPGMAKER_MV", places, other), backup).strangers);
+        assertFalse(asked(game("RPGMAKER_MV", places), backup).strangers); // the only game there
+        // and its date is not that of this game's saves, unless it may well be one
+        assertEquals(1_700_000_000_000L, game("RPGMAKER_MV", places, other).lastPlayed(backup));
+        assertEquals(user(unknown).lastModified(), game("", Collections.emptyList(), other).lastPlayed(backup));
+    }
+
+    private static AgvnSavePutBack asked(AgvnSavePutBack game, File zip) throws Exception {
+        game.lastPlayed(zip);
+        return game;
     }
 }

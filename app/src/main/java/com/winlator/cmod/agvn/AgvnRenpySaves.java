@@ -51,22 +51,27 @@ final class AgvnRenpySaves {
     }
 
     /**
-     * Copies saves of {@code zip} to the first of {@code places} too, the one the game reads, when the zip has none for it:
-     * it was made where the game ran another way. {@code own}: where the zip's files go by themselves; {@code onLight}: the
-     * game runs on "Chạy nhẹ". Returns how many of the copies have a place of their own as well.
+     * The saves of {@code zip} that go to the first of {@code places} too, the one the game reads, or null. The zip has none
+     * for it when it was made where the game ran another way. {@code own}: where the zip's files go by themselves;
+     * {@code onLight}: the game runs on "Chạy nhẹ".
      */
-    static int toFirst(AgvnSaveTransfer.Source zip, List<AgvnSaveLocations.Location> places, AgvnSaveTransfer.Target own,
-                       boolean onLight, AgvnSaveCopy copy) throws IOException {
+    static String forFirst(AgvnSaveTransfer.Source zip, List<AgvnSaveLocations.Location> places, AgvnSaveTransfer.Target own,
+                           boolean onLight) throws IOException {
         AgvnSaveLocations.Location first = places.isEmpty() ? null : places.get(0);
-        if (first == null || !light(first.zipPath) && !GAME.equals(first.zipPath)) return 0; // no Ren'Py game
+        if (first == null || !light(first.zipPath) && !GAME.equals(first.zipPath)) return null; // no Ren'Py game
         List<String> sets = new ArrayList<>(); // in the zip's order: first the one the game read where it was made
         for (String entry : AgvnSaveTransfer.names(zip)) {
             String set = setOf(entry);
             // a backup of the whole Windows user folder has other games' saves too
             if (set != null && !sets.contains(set) && (light(set) || own.of(entry) != null)) sets.add(set);
         }
-        String set = forFirst(first, sets, onLight);
-        if (set == null) return 0;
+        return forFirst(first, sets, onLight);
+    }
+
+    /** Copies the saves {@code set} there ({@link #forFirst}); returns how many have a place of their own as well. */
+    static int toFirst(AgvnSaveTransfer.Source zip, String set, List<AgvnSaveLocations.Location> places, AgvnSaveCopy copy)
+            throws IOException {
+        AgvnSaveLocations.Location first = places.get(0);
         int before = copy.count();
         AgvnSaveTransfer.unzip(zip, entry -> set.equals(setOf(entry))
                 ? AgvnSaveTransfer.inside(first.dir, path(entry).substring(set.length() + 1)) : null, new ArrayList<>(), copy);

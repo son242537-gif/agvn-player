@@ -91,7 +91,9 @@ Anh Sơn quyết định ngày 02/10/2026:
   - Game HTML khác (Tyrano) vẫn để save trong trình duyệt: hai nút báo chưa làm được.
   - "Khôi phục" (Bản lưu game, và thẻ "Lưu game" trong "Cấu hình") lấy bản mới nhất của "Sao lưu ngay" hay "Xuất save", bỏ qua
     file .zip khác trong thư mục. Nút hỏi lại kèm ngày giờ hai bản, giữ save đang có trước khi thay
-    (`<game>_truoc-khi-khoi-phuc_<giờ>.zip`), và "Lấy lại save đã thay" trả nó về (`AgvnSaveRestore`).
+    (`<game>_truoc-khi-khoi-phuc_<giờ>.zip`), và "Lấy lại save đã thay" trả nó về (`AgvnSaveRestore`). "Sao lưu ngay" chưa
+    lấy save nằm trong thư mục game (RPG Maker, Wolf, KiriKiri, Ren'Py...): bản sao lưu không có gì ở chỗ game đọc save thì
+    hộp hỏi và kết quả đều nói ra, và chỉ sang "Xuất save".
   - "Sao lưu ngay" và "Xuất save" ghi file .zip theo hai kiểu khác nhau. "Khôi phục" và "Nhập save" đọc được cả hai, và
     trả file về đúng chỗ của nó (`AgvnSavePutBack`).
   - Thư mục Windows (`AppData`, `Documents`, `Saved Games`) là của chung mọi game cùng container. Một thư mục trong đó

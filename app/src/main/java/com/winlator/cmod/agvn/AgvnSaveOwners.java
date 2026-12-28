@@ -112,6 +112,11 @@ public final class AgvnSaveOwners {
         return claim > 0 && othersPlace(rel) ? 0 : claim;
     }
 
+    /** True when the library has no other game for that Windows user folder. */
+    boolean alone() {
+        return others.isEmpty();
+    }
+
     /** True when another game is called so. */
     private boolean othersTitle(Set<String> names) {
         for (Game other : others) if (!Collections.disjoint(names, other.titles)) return true;
