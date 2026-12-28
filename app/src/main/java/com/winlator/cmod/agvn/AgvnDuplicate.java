@@ -80,7 +80,7 @@ public final class AgvnDuplicate {
     private static Shortcut ownCard(Container container, File file, String from) {
         File root = new File(SettingsFragment.DEFAULT_WINLATOR_PATH);
         String name = FileUtils.getBasename(file.getPath());
-        AgvnNamedFiles.copy(root, from, name);
+        AgvnNamedFiles.carry(root, from, name, true);
         Shortcut card = new Shortcut(container, file);
         File profile = AgvnNamedFiles.profile(root, name);
         if (!card.getExtra(AgvnGameImporter.EXTRA_PROFILE_PATH).isEmpty() && profile.isFile())

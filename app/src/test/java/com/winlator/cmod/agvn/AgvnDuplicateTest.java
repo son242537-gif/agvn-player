@@ -32,7 +32,7 @@ public class AgvnDuplicateTest {
         put("icons/Toeha.png.agvn", "1", 2000000);
         put("profiles/Toeha/agvn-profile.json", "{}", 3000000);
         put("icons/Toeha (2).user.png", "of a copy removed before", 4000000);
-        AgvnNamedFiles.copy(tmp.getRoot(), "Toeha", "Toeha (2)");
+        AgvnNamedFiles.carry(tmp.getRoot(), "Toeha", "Toeha (2)", true);
         assertEquals("picked", read("icons/Toeha (2).user.png"));
         assertEquals("the icon is not made again over the picked one", "1", read("icons/Toeha (2).png.agvn"));
         assertEquals("{}", read("profiles/Toeha (2)/agvn-profile.json"));

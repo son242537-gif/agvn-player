@@ -10,4 +10,6 @@
     <string name="agvn_nc_lib_move_taken">Môi trường chạy “%1$s” đã có một game tên “%2$s”. Hãy đổi tên một trong hai game rồi chuyển lại.</string>
     <string name="agvn_nc_lib_moving">Đang chuyển game và save…</string>
     <string name="agvn_nc_lib_move_failed">Chưa chuyển được game. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại. Game và save vẫn ở chỗ cũ.</string>
+    <string name="agvn_nc_lib_rename_taken">Thư viện đã có game tên “%1$s”, nên game này vẫn tên “%2$s”. Hãy chọn tên khác.</string>
+    <string name="agvn_nc_lib_rename_failed">Chưa đổi được tên game. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại.</string>
 </resources>

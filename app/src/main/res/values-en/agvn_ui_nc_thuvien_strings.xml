@@ -10,4 +10,6 @@
     <string name="agvn_nc_lib_move_taken">The environment “%1$s” already has a game called “%2$s”. Rename one of the two games, then move it again.</string>
     <string name="agvn_nc_lib_moving">Moving the game and its saves…</string>
     <string name="agvn_nc_lib_move_failed">The game could not be moved. Your phone\'s storage may be full: free some space and try again. The game and your saves are still where they were.</string>
+    <string name="agvn_nc_lib_rename_taken">The library already has a game called “%1$s”, so this one is still called “%2$s”. Choose another name.</string>
+    <string name="agvn_nc_lib_rename_failed">The game could not be renamed. Your phone\'s storage may be full: free some space and try again.</string>
 </resources>

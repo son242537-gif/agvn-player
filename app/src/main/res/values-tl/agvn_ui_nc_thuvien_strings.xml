@@ -10,4 +10,6 @@
     <string name="agvn_nc_lib_move_taken">May game nang tinatawag na “%2$s” sa environment na “%1$s”. Palitan ang pangalan ng isa sa dalawang game, saka ilipat ulit.</string>
     <string name="agvn_nc_lib_moving">Inililipat ang game at ang mga save…</string>
     <string name="agvn_nc_lib_move_failed">Hindi nailipat ang game. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit. Nasa dati pa ring lugar ang game at ang mga save.</string>
+    <string name="agvn_nc_lib_rename_taken">May game nang tinatawag na “%1$s” sa library, kaya “%2$s” pa rin ang pangalan ng game na ito. Pumili ng ibang pangalan.</string>
+    <string name="agvn_nc_lib_rename_failed">Hindi napalitan ang pangalan ng game. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit.</string>
 </resources>

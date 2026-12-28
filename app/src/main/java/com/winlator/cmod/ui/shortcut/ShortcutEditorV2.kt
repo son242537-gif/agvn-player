@@ -54,6 +54,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -491,10 +492,12 @@ internal fun ShortcutEditorV2(fragment: Fragment, shortcut: Shortcut, close: () 
         }
     }
 
-    fun closeEditor() {
-        renameShortcutV2(shortcut, state.name)
-        if (fragment is ShortcutsFragment && fragment.isAdded) fragment.loadShortcutsList()
-        close()
+    var card by remember { mutableStateOf(shortcut) } // AGVN: another one once the game went to another environment
+    DisposableEffect(Unit) { // AGVN: the name typed counts however this closes; with Back it was lost
+        onDispose {
+            if (fragment is ShortcutsFragment && fragment.isAdded) fragment.loadShortcutsList()
+            com.winlator.cmod.agvn.AgvnRename.start(context as Activity, card, state.name) { showCardV2(fragment, it) }
+        }
     }
 
     fun enterContainer() {
@@ -517,6 +520,7 @@ internal fun ShortcutEditorV2(fragment: Fragment, shortcut: Shortcut, close: () 
         com.winlator.cmod.agvn.AgvnChangeEnvironment.start(fragment.activity ?: return, shortcut, target) { moved ->
             Toast.makeText(context, context.getString(R.string.agvn_ui_library_moved_to, target.name), Toast.LENGTH_SHORT).show()
             showCardV2(fragment, moved)
+            card = moved
             close()
         }
     }
@@ -538,7 +542,7 @@ internal fun ShortcutEditorV2(fragment: Fragment, shortcut: Shortcut, close: () 
         topBar = {
             TopAppBar(
                 title = { Text(state.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = { IconButton(onClick = ::closeEditor) { Icon(Icons.Outlined.ArrowBack, null) } }
+                navigationIcon = { IconButton(onClick = close) { Icon(Icons.Outlined.ArrowBack, null) } }
             )
         }
     ) { padding ->
@@ -1344,23 +1348,6 @@ private fun showCardV2(fragment: Fragment, now: Shortcut) {
     when (fragment) {
         is ShortcutsFragment -> fragment.follow(now)
         is GameDetailFragment -> fragment.follow(now)
-    }
-}
-
-private fun renameShortcutV2(shortcut: Shortcut, requested: String) {
-    val clean = requested.trim().replace(Regex("[\\\\/:*?\"<>|]"), "_")
-    if (clean.isBlank() || clean == shortcut.name) return
-
-    val parent = shortcut.file.parentFile
-    val oldName = shortcut.name
-    val ext = shortcut.file.extension.takeIf { it.isNotBlank() } ?: "desktop"
-    val target = File(parent, "$clean.$ext")
-    if (target.exists() || !shortcut.file.renameTo(target)) return
-
-    val oldLink = File(parent, "$oldName.lnk")
-    if (oldLink.isFile) {
-        val newLink = File(parent, "$clean.lnk")
-        if (!newLink.exists()) oldLink.renameTo(newLink)
     }
 }
 

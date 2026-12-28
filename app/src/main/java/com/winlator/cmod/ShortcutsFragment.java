@@ -761,6 +761,9 @@ public class ShortcutsFragment extends Fragment {
         else if (LibraryComposeHost.ACTION_RUNNER.equals(action)) { // AGVN: "Cách chạy"
             com.winlator.cmod.agvn.AgvnRunModeDialog.show(requireActivity(), shortcut, this::loadShortcutsList);
         }
+        else if (LibraryComposeHost.ACTION_RENAME.equals(action)) { // AGVN: "Đổi tên"
+            com.winlator.cmod.agvn.AgvnRename.ask(requireActivity(), shortcut, this::follow);
+        }
         else if (LibraryComposeHost.ACTION_SAVE_PROFILE.equals(action)) { // AGVN: "Lưu hồ sơ game"
             java.io.File saved = com.winlator.cmod.agvn.AgvnProfileSettings.save(shortcut);
             Toast.makeText(context, saved != null ? getString(R.string.agvn_profile_saved, saved.getPath())

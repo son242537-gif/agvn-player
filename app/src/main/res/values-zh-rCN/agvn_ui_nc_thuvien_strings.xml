@@ -10,4 +10,6 @@
     <string name="agvn_nc_lib_move_taken">运行环境“%1$s”里已有名为“%2$s”的游戏。请先给其中一个游戏改名，再移动。</string>
     <string name="agvn_nc_lib_moving">正在移动游戏和存档…</string>
     <string name="agvn_nc_lib_move_failed">没能移动这个游戏。手机存储可能已满，请清理一些空间后再试。游戏和存档仍在原处。</string>
+    <string name="agvn_nc_lib_rename_taken">游戏库里已有名为“%1$s”的游戏，所以这个游戏仍叫“%2$s”。请换一个名称。</string>
+    <string name="agvn_nc_lib_rename_failed">没能给游戏改名。手机存储可能已满，请清理一些空间后再试。</string>
 </resources>

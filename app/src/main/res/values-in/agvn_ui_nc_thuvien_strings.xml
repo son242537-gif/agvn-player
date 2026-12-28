@@ -10,4 +10,6 @@
     <string name="agvn_nc_lib_move_taken">Lingkungan “%1$s” sudah punya game bernama “%2$s”. Ganti nama salah satu game, lalu pindahkan lagi.</string>
     <string name="agvn_nc_lib_moving">Memindahkan game dan save…</string>
     <string name="agvn_nc_lib_move_failed">Game gagal dipindahkan. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi. Game dan save tetap di tempat semula.</string>
+    <string name="agvn_nc_lib_rename_taken">Pustaka sudah punya game bernama “%1$s”, jadi game ini tetap bernama “%2$s”. Pilih nama lain.</string>
+    <string name="agvn_nc_lib_rename_failed">Nama game gagal diganti. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.</string>
 </resources>
