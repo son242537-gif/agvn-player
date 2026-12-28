@@ -16,12 +16,13 @@ import java.io.File;
 import java.util.Map;
 
 /**
- * "Chạy nhẹ" for a Ren'Py 8 or RPG Maker XP/VX/VX Ace game whose folder suits it only now. The runner was chosen once,
+ * "Chạy nhẹ" for a Ren'Py 8 or RPG Maker 2000-VX Ace game whose folder suits it only now. The runner was chosen once,
  * when the game was added: a Ren'Py 8 game copied without lib/ went to Wine, and once lib/ and renpy/ were copied in,
  * it still started in Wine, its script loading in 92 s instead of 1.5 s; only removing and adding it again changed
  * that (POCO F8 Pro, 03/11/2026). At each start a game with no runner of its own (Wine because nothing else could run
- * it when it was added, or added before "Chạy nhẹ" took such games) gets the one adding it now would give, as
- * AgvnGameImporter.applyProfile decides. A player's "Chạy bằng Windows" and a profile's runner stay. The other way
+ * it when it was added, or added before "Chạy nhẹ" took such games: RPG Maker 2000/2003 since 0.1.118) gets the one
+ * adding it now would give, as AgvnGameImporter.applyProfile decides, but for a game with DynRPG's plugins
+ * ({@link AgvnEasyRpgGame#dynRpg}). A player's "Chạy bằng Windows" and a profile's runner stay. The other way
  * round, a Ren'Py game added on "Chạy nhẹ" that is too new for it ({@link AgvnRenpyNewer}) loses that runner and is
  * told why; it gets it back the same way once "Chạy nhẹ" can run it. Pure Java but {@link #atStart}.
  */
@@ -41,6 +42,9 @@ final class AgvnLightRecheck {
                 && AgvnRenpyGame.useRenpy(profile, GameExeResolver.Engine.RENPY, gameDir)) return AgvnHtmlGame.RUNNER_RENPY;
         if (GameExeResolver.Engine.RPGMAKER.name().equals(engine)
                 && AgvnRgssGame.useRgss(profile, GameExeResolver.Engine.RPGMAKER, gameDir)) return AgvnHtmlGame.RUNNER_RGSS;
+        if (GameExeResolver.Engine.RPGMAKER.name().equals(engine) && !AgvnEasyRpgGame.dynRpg(gameDir)
+                && AgvnEasyRpgGame.useEasyRpg(profile, GameExeResolver.Engine.RPGMAKER, gameDir))
+            return AgvnHtmlGame.RUNNER_EASYRPG;
         return runner;
     }
 

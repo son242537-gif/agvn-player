@@ -442,8 +442,13 @@ trên máy thật nào.**
   - **Nhận diện** (`AgvnEasyRpgGame`): thư mục có `RPG_RT.ldb` và `RPG_RT.lmt` (hoa thường thế nào cũng được). Game
     không kèm `RPG_RT.exe` (bản chép cho điện thoại) vẫn thêm được; khi đó không có "Chạy bằng Windows".
   - **Game mới thêm** chạy bằng "Chạy nhẹ" (runner `easyrpg`), trừ khi hồ sơ ghi `"runner": "wine"`.
-  - **Game đã có trong thư viện, đang chạy bằng Windows, giữ nguyên.** App không tự chuyển. Người chơi chuyển trong
-    "Cách chạy" của thư viện, hoặc "Tự sửa lỗi" mời khi game tắt ngay hoặc bị crash trên Windows (`easyrpg-light`).
+  - **Game đã có trong thư viện từ trước bản 0.1.118** mà chưa ai chọn cách chạy: từ 29/12/2026 tự chuyển về "Chạy nhẹ"
+    ở lần mở sau, như game XP/VX/VX Ace (`AgvnLightRecheck`). Trước đó app cố ý để nó ở Windows. Vẫn ở Windows: game
+    người chơi đã chọn "Chạy bằng Windows", game có hồ sơ ghi `"runner": "wine"`, và game có DynRPG (`dynloader.dll`).
+    Plugin của DynRPG là DLL của Windows; chính EasyRPG báo game có thể chạy không đúng.
+  - **"Tự sửa lỗi"** mời "Chạy nhẹ" (`easyrpg-light`; XP/VX/VX Ace: `rgss-light`) cho game đang ở Windows khi nó tắt
+    ngay hoặc văng; từ 29/12/2026 cả khi nó chậm, đen màn hay treo, trước các cách đổi DXVK và driver. Hồ sơ ghi
+    `"runner": "wine"` thì không mời.
   - **Màn chạy game** (`AgvnEasyRpgActivity`, tiến trình riêng `:easyrpg`): dùng chung lớp Java của SDL với mkxp-z,
     và chung bộ công cụ "Chạy nhẹ" (`AgvnLightTools`): bộ phím RPG, thanh ⌨ ✎ 👁 ☰, menu nút Quay lại, HUD.
   - **Phím:** OK gửi Z, Hủy gửi X (mở menu khi ở bản đồ), Shift, phím số. "Tua nhanh" giữ phím F, là phím tăng tốc có
@@ -478,8 +483,9 @@ trên máy thật nào.**
   4. Nút Quay lại: thử từng mục của menu. "Chạy bằng Windows": game mở bằng Wine và thấy save vừa lưu.
   5. Game tiếng Nhật: chữ hiện đúng, không thành ô vuông hay ký tự lạ.
   6. Bấm Home rồi quay lại game: game chạy tiếp, có tiếng.
-  7. Một game đã có trong thư viện từ trước (đang chạy bằng Windows): mở vẫn bằng Windows. Vào "Cách chạy" đổi sang
-     "Chạy nhẹ": mở bằng EasyRPG.
+  7. Một game 2000 và một game 2003 thêm bằng bản trước 0.1.118, rồi cập nhật app: mở game thì vào "Chạy nhẹ", không
+     thấy màn khởi động của Wine, và nạp được save của bản Windows. Menu → "Chạy bằng Windows": game về Windows, mở lại
+     vẫn ở Windows. Vào "Cách chạy" đổi sang "Chạy nhẹ": mở bằng EasyRPG.
   8. Game cần RTP mà máy chưa có: từ bản 0.1.119 app hỏi tải RTP trước khi mở (các bước thử ở
      `tai-rtp-rpg-maker.md`). Chọn "Chơi không cần RTP": game vẫn vào, thiếu vài hình hoặc nhạc. Tự chép RTP vào
      `AGVN-Player/RTP/2000` (hoặc `2003`) rồi mở lại: đủ hình và nhạc, app không hỏi nữa.

@@ -55,7 +55,7 @@ final class AgvnRenpyWine {
         return !AgvnRunMode.saysWindows(profile) && AgvnRenpyPy2.canTry(gameDir);
     }
 
-    private static AgvnProfile profile(Shortcut s) {
+    static AgvnProfile profile(Shortcut s) {
         try {
             return AgvnQuality.profileOf(s);
         } catch (RuntimeException e) {

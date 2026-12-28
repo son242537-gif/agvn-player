@@ -1903,6 +1903,8 @@ hình đen mãi (FPS 0, luồng bận nhất 3% một nhân), 2/2 lần, cùng m
   3. Giả lập CPU ổn định hơn, chạy bằng Wine cũ (Proton 9, cho game đang chạy Proton 10), chạy không có mod, gửi
      nhật ký.
   - Hai cách mới cũng có trong "Game đứng hình, treo", sau giả lập CPU ổn định hơn và chạy không có mod.
+  - Từ 29/12/2026 game có "Chạy nhẹ" (RPG Maker, Ren'Py 6/7, game trang web) được mời cách đó trước tiên: nó không qua
+    giả lập CPU hay Wine.
   - Không bật cho mọi game: cả hai chậm hơn, nên chỉ đề nghị khi game đã khoá chết hoặc người chơi báo đứng hình.
 - **Chưa làm:** chuyển game Proton 9 sang Proton 10 từ "Tự sửa lỗi" (cách 3 của phiếu). Đường đó cần cài Proton 10 lần
   đầu (khoảng 1 phút, 900 MB) như thanh phim (`AgvnMovieWatch`). Proton 11 chưa có trong app.
@@ -2234,9 +2236,11 @@ WebView của Android, như đã làm với game NW.js (`AgvnNwjsGame`, Love My 
     4. tắt Esync;
     5. gửi nhật ký.
   - "Game đứng hình, treo" (người chơi báo) có `page-light` đầu tiên. "Màn hình đen" và "Game tắt ngay sau khi mở"
-    cũng có `page-light`.
-  - `page-light` chỉ hiện với game có trang tìm được (Electron, hoặc NW.js đã chọn chạy bằng Windows). Game khác không
-    thấy gì mới.
+    cũng có `page-light`; từ 29/12/2026 cả các lỗi game chậm (`slow*`, `report-slow`) và các lỗi đứng hình khác
+    (`deadlock`, `froze-loading`, `froze-waiting`, `swapchain-frozen`).
+  - `page-light` chỉ hiện với game có trang tìm được: Electron, hoặc NW.js, RPG Maker MV/MZ, Tyrano đã chọn chạy bằng
+    Windows (MV/MZ và Tyrano từ 29/12/2026, `AgvnElectronGame.pageOf`). Game khác không thấy gì mới. Game MV/MZ dùng
+    chung file lưu với bản Windows; các game kia có file lưu riêng, và nút nói rõ điều đó.
   - Chạy nhẹ mà game lỗi: như mọi game Chạy nhẹ, Tự sửa lỗi đề nghị "Chạy bằng Windows". Cách đã thử mà không giúp
     thì không đề nghị lại.
 - **Giới hạn:**
@@ -2767,8 +2771,8 @@ gốc của bản phát hành cũng y như vậy. Game không văng, chạm khô
     Wine và ghi chú của app thì không.
   - **"Game đứng hình ngay sau khi đổi chế độ hình" (`swapchain-frozen`):** khi game đứng hình (`froze`) và có dấu hiệu
     trên. Mục này đứng sau "Game bị khoá chết" (`deadlock`), vì một khoá app đã thấy là nguyên nhân rõ hơn.
-    - Thứ tự cách sửa: "Tắt Present Wait", rồi "Đồng bộ khung hình" (bật cả hai), rồi giả lập ổn định, DXVK khác,
-      driver khác, gửi nhật ký.
+    - Thứ tự cách sửa: "Tắt Present Wait", rồi "Đồng bộ khung hình" (bật cả hai), rồi "Chạy nhẹ" nếu game có (từ
+      29/12/2026), giả lập ổn định, DXVK khác, driver khác, gửi nhật ký.
   - **"Tắt Present Wait" (`present-wait-off`, `AgvnPresentSync.noWaitOfferable`):**
     - Chỉ bật `disablePresentWait` cho riêng game đó. Khác "Đồng bộ khung hình", nó không bắt mỗi lần trình chiếu phải
       chờ.
@@ -2801,6 +2805,8 @@ bản PC.
   màn hình chính), game không có cách chạy riêng (`agvnRunner` trống) nhận cách chạy mà lúc thêm game nay sẽ cho.
   - Ren'Py 8 đủ điều kiện (`useRenpy`) → Chạy nhẹ; RPG Maker XP/VX/VX Ace đủ điều kiện (`useRgss`) → mkxp-z. Lối tắt
     được lưu lại.
+  - Từ 29/12/2026 cả RPG Maker 2000/2003 (`useEasyRpg`) → EasyRPG: game thêm trước bản 0.1.118 kẹt ở Windows, dù chậm,
+    đen màn hay treo. Trừ game có DynRPG (`dynloader.dll`): plugin của nó là DLL của Windows.
   - Godot vốn đã tự quyết lúc mở (`AgvnGodotLight`), NW.js cũng vậy (`AgvnNwjsLight`).
   - Giữ nguyên: game người chơi đã chọn "Chạy bằng Windows" (`agvnRunner=wine`), và game có hồ sơ ghi `runner: wine`.
   - **Thay đổi so với bản 0.1.6:** game Ren'Py 8 thêm trước bản 0.1.6 (lúc chưa có Chạy nhẹ) cũng tự chuyển ở lần mở
@@ -3639,7 +3645,11 @@ mục "Ren'Py 7 chạy thử trên Ren'Py 8".
 
 - **`renpy-light`, "Thử Chạy nhẹ (Ren'Py 8) cho game Ren'Py 7":**
   - Có ở các lỗi game chậm (`slow*`, `report-slow`), màn đen (`report-black`), văng (`crash`) và tắt ngay khi mở
-    (`no-start`).
+    (`no-start`); từ 29/12/2026 cả ở `report-crash` và các lỗi đứng hình (`report-freeze`, `deadlock`, `froze-loading`,
+    `froze-waiting`, `swapchain-frozen`).
+  - Game RPG Maker có `rgss-light` (XP/VX/VX Ace) và `easyrpg-light` (2000/2003) ở cùng những lỗi đó từ 29/12/2026,
+    trước nhóm đổi DXVK và driver (`AgvnLightFixesTest`). Trước đây chỉ có khi game văng hoặc không mở được. Hồ sơ ghi
+    `"runner": "wine"` thì không nút nào loại này hiện (`AgvnFixes.TO_LIGHT`).
   - Chỉ dành cho game Ren'Py 6/7 có thư mục `game/` (`AgvnRenpyPy2.canTry`).
   - Nút đặt cách chạy là `renpy`. "Vẫn còn lỗi" trả lại như cũ.
 - **`renpy-angle`, "Ren'Py vẽ bằng ANGLE (Direct3D) thay cho OpenGL":**
@@ -5034,8 +5044,9 @@ Snapdragon 8 Elite (SM8735), Adreno 825, Android 16, Proton 9 arm64ec, FEX 2601,
     một nhân (lần 23:31 còn nạp Mono: 67%).
   - **Mục mới `froze-waiting`** ("Game đứng hình: các luồng của game chờ nhau mãi"): khi `froze`, `windows` và
     `at-rest`. Đứng sau `deadlock` và `swapchain-frozen`.
-    - Thứ tự cách sửa: giả lập CPU giữ đúng thứ tự bộ nhớ (`emulator-order`), tắt Esync (`esync-off`), giả lập ổn định,
-      "Tắt Present Wait", Wine cũ, tắt mod, gửi nhật ký.
+    - Thứ tự cách sửa: "Chạy nhẹ" nếu game có (từ 29/12/2026: nó không qua giả lập CPU hay Wine), giả lập CPU giữ đúng
+      thứ tự bộ nhớ (`emulator-order`), tắt Esync (`esync-off`), giả lập ổn định, "Tắt Present Wait", Wine cũ, tắt mod,
+      gửi nhật ký.
     - Mỗi cách chỉ hiện khi đổi được gì cho game, và không hiện lại khi đã thử từ lần chạy tốt gần nhất.
   - Có đủ 6 ngôn ngữ.
 - **Không đổi:** game đứng ngay sau khi dựng lại swapchain, không nạp gì thêm (báo cáo 03/11), vẫn là `swapchain-frozen`,
@@ -5582,7 +5593,8 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - Hộp "Màn hình game vẫn đen": game mở từ 5 tệp/giây trở lên trong 7 giây gần nhất là đang nạp, như khi RAM tăng
     nhanh; hộp chờ tới khi game thôi nạp.
   - Khi game kết thúc: không vẽ khung nào mà 15 giây cuối vẫn mở từ 5 tệp/giây → vấn đề mới `froze-loading` ("Game chưa
-    đứng hình: đang nạp dữ liệu rất chậm", chỉ có "Gửi nhật ký"), đứng trước `swapchain-frozen` và `froze-waiting`;
+    đứng hình: đang nạp dữ liệu rất chậm", chỉ có "Gửi nhật ký"; từ 29/12/2026 thêm "Chạy nhẹ" cho game RPG Maker,
+    Ren'Py 6/7 và game trang web), đứng trước `swapchain-frozen` và `froze-waiting`;
     `su-kien.txt` ghi "… vẫn đang mở tệp (n tệp trong 15 giây cuối): đang nạp, chưa phải đứng hình". Lần chạy đó vẫn
     không tính là lần chạy tốt.
 - **Chưa làm:** làm chính việc mở tệp nhanh hơn (bộ đệm cho cả tên có thật, hoặc chép dữ liệu game ra bộ nhớ riêng của
@@ -5814,6 +5826,7 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   "Tự sửa lỗi" → "Game chậm" → cách 1 "Thử Chạy nhẹ", dù `agvn-profile.json` ghi `"runner": "wine"`.
 - **A. Hai nơi trả lời ngược nhau.** `AgvnRunMode.lightFor` tôn trọng hồ sơ, `AgvnRenpyWine.fix` thì không. **Sửa:** một
   luật chung `AgvnRunMode.saysWindows(profile)`; `AgvnRenpyWine.offersLight` dùng nó. Game không ghi `runner` vẫn được mời.
+  Từ 29/12/2026 mọi nút "Chạy nhẹ" của "Tự sửa lỗi" theo luật này (`AgvnFixes.TO_LIGHT`), không riêng Ren'Py.
 - **B. Đang Chạy nhẹ mà "Cách chạy" chỉ nói "chỉ chạy được bằng Windows".** **Sửa:** `AgvnRunMode.ways`: thẻ đang
   Chạy nhẹ và có exe thì luôn hiện lựa chọn, kể cả khi không còn gì mời Chạy nhẹ. Áp dụng cho máy đã lỡ bật từ trước.
 - **C. Save.** Ren'Py 7 "Chạy nhẹ" ghi thẳng vào `game/saves`; save 7.8.7 → bản Windows 7.4.11 văng khi nạp (đo trên

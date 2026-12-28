@@ -94,7 +94,9 @@ Hộp mời có hai nút: "Tải RTP (…)" và "Chơi không cần RTP". Bấm 
   giữ điều này.
 - Bấm "Hủy" lúc đang tải: hộp tiến độ ở lại (nút mờ đi) tới khi việc tải dừng hẳn, rồi game mới mở. Mạng treo thì có
   thể mất tới 30 giây.
-- Game 2000/2003 đang chạy bằng Windows: không mời (RTP tải về nằm ở nơi Wine không tìm).
+- Game 2000/2003 đang chạy bằng Windows: không mời (RTP tải về nằm ở nơi Wine không tìm). Game cũ tự chuyển sang
+  EasyRPG (`AgvnLightRecheck`, 29/12/2026) cũng không bị hỏi ở lần mở đó; từ lần sau, nhật ký của lần chơi trước quyết
+  định.
 - `AGVN-Player/RTP` có tệp `.nomedia`, để hình và nhạc của RTP không hiện trong ứng dụng ảnh và nhạc của máy.
 
 Bản đầu (nhánh `agvn/p103-rtp-2000`) hỏi cả game đang chạy tốt, và lời mời đã từ chối luôn hiện lại vì EasyRPG ghi

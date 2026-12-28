@@ -71,14 +71,30 @@ public class AgvnEasyRpgGameTest {
         assertNull(AgvnRunMode.lightFor(wine, RPGMAKER, old, new File(old, "RPG_RT.exe")));
     }
 
-    /** A game added before EasyRPG Player was in the app runs well on Windows: no start moves it by itself. */
+    /** A game added before EasyRPG Player was in the app (0.1.118) stayed on Windows, however slow it was there. */
     @Test
-    public void aGameAlreadyInTheLibraryStaysOnWindows() throws Exception {
+    public void aGameAddedBeforeEasyRpgPlayerGetsItAtItsNextStart() throws Exception {
         File old = game("old", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt");
-        assertNull(AgvnLightRecheck.runner(null, RPGMAKER.name(), null, old));
-        assertEquals("", AgvnLightRecheck.runner("", RPGMAKER.name(), null, old));
-        String wine = AgvnHtmlGame.RUNNER_WINE;
-        assertEquals(wine, AgvnLightRecheck.runner(wine, RPGMAKER.name(), null, old));
+        String easyRpg = AgvnHtmlGame.RUNNER_EASYRPG, wine = AgvnHtmlGame.RUNNER_WINE;
+        assertEquals(easyRpg, AgvnLightRecheck.runner(null, RPGMAKER.name(), null, old));
+        assertEquals(easyRpg, AgvnLightRecheck.runner("", RPGMAKER.name(), null, old));
+        assertEquals("the player's \"Chạy bằng Windows\" stays", wine,
+                AgvnLightRecheck.runner(wine, RPGMAKER.name(), null, old));
+        AgvnProfile profile = new AgvnProfile();
+        profile.runner = wine;
+        assertEquals("the profile says Windows", "", AgvnLightRecheck.runner("", RPGMAKER.name(), profile, old));
+        assertEquals("half copied", "", AgvnLightRecheck.runner("", RPGMAKER.name(), null, game("half", "RPG_RT.ldb")));
+    }
+
+    /** DynRPG's plugins are Windows DLLs, which EasyRPG Player warns about: only the player moves such a game. */
+    @Test
+    public void aGameWithDynRpgsPluginsIsNotMovedByItself() throws Exception {
+        File patched = game("patched", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "DynLoader.dll", "DynPlugins/a.dll");
+        assertTrue(AgvnEasyRpgGame.dynRpg(patched));
+        assertEquals("", AgvnLightRecheck.runner("", RPGMAKER.name(), null, patched));
+        assertTrue("\"Cách chạy\" and \"Tự sửa lỗi\" still offer it", AgvnEasyRpgGame.canRun(patched));
+        assertFalse(AgvnEasyRpgGame.dynRpg(game("plain", "RPG_RT.exe", "RPG_RT.ldb", "ultimate_rt_eb.dll")));
+        assertFalse(AgvnEasyRpgGame.dynRpg(null));
     }
 
     @Test

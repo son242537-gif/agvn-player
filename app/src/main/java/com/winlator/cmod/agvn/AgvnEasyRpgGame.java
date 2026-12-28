@@ -35,6 +35,14 @@ public final class AgvnEasyRpgGame {
         return profile == null || profile.runner == null || !AgvnHtmlGame.RUNNER_WINE.equals(profile.runner);
     }
 
+    /**
+     * True for a game patched with DynRPG, whose plugins are DLLs that RPG_RT.exe loads: EasyRPG Player warns that
+     * "depending on the plugins used it will not run properly", so one that runs on Windows is not moved by itself.
+     */
+    static boolean dynRpg(File gameDir) {
+        return AgvnRgssGame.child(gameDir, "dynloader.dll") != null;
+    }
+
     /** AGVN-Player/easyrpg/&lt;game folder&gt;: EasyRPG Player's log of the last run, as Ren'Py's under renpy/. */
     static File publicDir(File agvnPlayerDir, File gameDir) {
         return new File(agvnPlayerDir, "easyrpg/" + (gameDir != null ? gameDir.getName() : "_"));

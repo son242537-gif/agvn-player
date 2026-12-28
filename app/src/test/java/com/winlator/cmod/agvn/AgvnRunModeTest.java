@@ -79,5 +79,11 @@ public class AgvnRunModeTest {
                 java.nio.charset.StandardCharsets.UTF_8);
         org.junit.Assert.assertTrue(fixes.contains("!AgvnRunMode.saysWindows(profile) && AgvnRenpyPy2.canTry(gameDir)"));
         org.junit.Assert.assertTrue(fixes.contains("if (!offersLight(profile(s), dir)) return null;"));
+        // and for every other "Chạy nhẹ" of "Tự sửa lỗi", which had offered it whatever the profile said (29/12/2026)
+        String make = new String(java.nio.file.Files.readAllBytes(
+                new File("src/main/java/com/winlator/cmod/agvn/AgvnFixes.java").toPath()),
+                java.nio.charset.StandardCharsets.UTF_8);
+        org.junit.Assert.assertTrue(make.contains(
+                "TO_LIGHT.contains(id) && (light || AgvnRunMode.saysWindows(AgvnRenpyWine.profile(s)))) return null;"));
     }
 }
