@@ -60,6 +60,49 @@ public class AgvnLightKeySetTest {
         assertArrayEquals(new String[]{"KEY_SPACE", "NONE", "NONE", "NONE"}, again.elements.get(6).bindings);
     }
 
+    /** "Mặc định" went back to the .icp's keys alone, and "Xong" kept those: the game had no "Tua nhanh" any more. */
+    @Test
+    public void theDefaultKeysHaveTheAppsOwnToo() throws Exception {
+        AgvnLightLayout rpg = layout(AgvnLayouts.RPG);
+        rpg.extra = set -> {
+            AgvnHtmlRightButton.add(set, "Chuột phải");
+            AgvnFastForward.add(set, "Tua nhanh");
+        };
+        rpg.elements.clear();
+        rpg.reset();
+        rpg.reset();
+        AgvnLightLayout kept = layout(AgvnLayouts.RPG);
+        assertTrue(kept.load(rpg.toJson()));
+        assertEquals("the .icp's seven, and each of the app's once", 9, kept.elements.size());
+        assertEquals("Chuột phải", kept.elements.get(7).text);
+        assertArrayEquals(new String[]{AgvnFastForward.BINDING}, kept.elements.get(8).bindings);
+        rpg.use(icp(AgvnLayouts.VN)); // [🗂]: another set, whose next start has them as well
+        assertArrayEquals(new String[]{AgvnFastForward.BINDING}, rpg.elements.get(rpg.elements.size() - 1).bindings);
+        String tools = new String(Files.readAllBytes(
+                new File("src/main/java/com/winlator/cmod/agvn/AgvnLightTools.java").toPath()), StandardCharsets.UTF_8);
+        String extra = tools.substring(tools.indexOf("layout.extra = "), tools.indexOf("keys = new AgvnLightKeys("));
+        assertTrue(extra.contains("host.addKeys(set);") && extra.contains("AgvnFastForward.add(set,"));
+    }
+
+    /** A set of a Windows game whose "Chạy" stays down with a tap, saved from a "Chạy nhẹ" one: it lost that. */
+    @Test
+    public void aKeyThatStaysDownIsKeptSo() throws Exception {
+        AgvnLightLayout action = layout(AgvnLayouts.ACTION);
+        AgvnLightLayout again = layout(AgvnLayouts.RPG);
+        assertTrue(again.load(action.toJson()));
+        int down = 0;
+        for (int i = 0; i < again.elements.size(); i++) {
+            assertEquals(action.elements.get(i).toggle, again.elements.get(i).toggle);
+            if (!again.elements.get(i).toggle) continue;
+            down++;
+            assertArrayEquals(new String[]{"KEY_SHIFT_L", "NONE", "NONE", "NONE"}, again.elements.get(i).bindings);
+        }
+        assertEquals(1, down);
+        String saved = AgvnKeySets.profileJson(again.toJson(), 12, "Của tôi");
+        assertEquals("for the Windows controls, on every key", again.elements.size(), saved.split("\"toggleSwitch\":").length - 1);
+        assertEquals(1, saved.split("\"toggleSwitch\":true").length - 1);
+    }
+
     @Test
     public void placesOfEarlierVersionsStillApply() throws Exception {
         AgvnLightLayout vn = layout(AgvnLayouts.VN); // 0.1.6-0.1.8 kept places per game type, "x,y,scale;…"

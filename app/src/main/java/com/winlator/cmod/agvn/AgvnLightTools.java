@@ -124,6 +124,10 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
             }
             if (!offered) prefs.setFastOffered(game);
         }
+        layout.extra = set -> { // "Mặc định", and a set loaded with [🗂]: as the game's next start has them
+            host.addKeys(set);
+            if (fast != null) AgvnFastForward.add(set, activity.getString(R.string.agvn_light_fast_forward));
+        };
         if (pick.id != prefs.lastPick(game)) prefs.picked(game, pick.id);
         keys = new AgvnLightKeys(activity, layout, (binding, down) -> {
             if (!AgvnFastForward.BINDING.equals(binding)) host.binding(binding, down);

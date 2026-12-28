@@ -8,6 +8,7 @@ import com.google.gson.JsonParser;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 /**
  * The on-screen keys of a "Chạy nhẹ" game. They start as the layout AGVN gives the same game type on Windows
@@ -29,6 +30,8 @@ final class AgvnLightLayout {
         String text;
         String[] bindings;
         float x, y, scale;
+        /** The .icp's toggleSwitch ("Giữ"): kept, so that a set saved in this game still has it in a Windows game. */
+        boolean toggle;
 
         Element(boolean pad, boolean round, String text, String[] bindings, float x, float y, float scale) {
             this.pad = pad;
@@ -53,6 +56,8 @@ final class AgvnLightLayout {
 
     final String kind;
     final List<Element> elements = new ArrayList<>();
+    /** Adds the app's own keys of this game ("Tua nhanh", an HTML game's right mouse button) to those of an .icp. */
+    Consumer<AgvnLightLayout> extra = layout -> {};
     /** The .icp, and the runner its keys go to, for {@link #reset}. */
     private String defaults;
     private final String runner;
@@ -74,11 +79,12 @@ final class AgvnLightLayout {
         return new AgvnLightLayout(kind, json, runner);
     }
 
-    /** Back to the .icp's keys, places and sizes ("Mặc định"). */
+    /** Back to the .icp's keys, places and sizes, and the app's own of this game ("Mặc định"). */
     void reset() {
         List<Element> read = read(defaults, runner);
         elements.clear();
         if (read != null) elements.addAll(read);
+        extra.accept(this);
     }
 
     /** The keys of another .icp from now on, "Mặc định" included: a set loaded in the game ({@link AgvnLightSets}). */
@@ -110,6 +116,7 @@ final class AgvnLightLayout {
             o.addProperty("x", e.x);
             o.addProperty("y", e.y);
             o.addProperty("scale", e.scale);
+            if (e.toggle) o.addProperty("toggleSwitch", true);
             all.add(o);
         }
         JsonObject root = new JsonObject();
@@ -157,9 +164,11 @@ final class AgvnLightLayout {
                 JsonArray b = e.getAsJsonArray("bindings");
                 String[] bindings = new String[b != null ? b.size() : 0];
                 for (int i = 0; i < bindings.length; i++) bindings[i] = AgvnLightActions.defaultBinding(runner, b.get(i).getAsString());
-                out.add(new Element(type.equals("D_PAD"), text(e, "shape").equals("CIRCLE"), text(e, "text"), bindings,
+                Element key = new Element(type.equals("D_PAD"), text(e, "shape").equals("CIRCLE"), text(e, "text"), bindings,
                         clamp(number(e, "x", 0.5f), 0, 1), clamp(number(e, "y", 0.5f), 0, 1),
-                        clamp(number(e, "scale", 1f), MIN_SCALE, MAX_SCALE)));
+                        clamp(number(e, "scale", 1f), MIN_SCALE, MAX_SCALE));
+                key.toggle = text(e, "toggleSwitch").equals("true");
+                out.add(key);
             }
         } catch (RuntimeException e) {
             return null; // not a key set: no keys rather than a crash
