@@ -52,6 +52,8 @@ public class AgvnStartCardTest {
         assertTrue("once Chạy nhẹ has not taken the game", light > 0 && look > light);
         assertTrue("before the play is counted and the card is written", look < start.indexOf("        incrementPlayCount();"));
         assertTrue(read("agvn/PreLaunchCheck.java").contains("AgvnStartCard.ready(activity, shortcut)"));
+        assertTrue("a folder that suits Chạy nhẹ only now has no .exe to pick",
+                read("agvn/AgvnStartCard.java").contains("of(s.file.isFile(), AgvnLightRecheck.runner(s), s.path)"));
     }
 
     @Test

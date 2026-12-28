@@ -40,7 +40,7 @@ public final class AgvnStartCard {
 
     /** A game chosen in the library: true when it can start; else the player is told, or asked for the program. */
     static boolean ready(Activity a, Shortcut s) {
-        State state = of(s.file.isFile(), s.getExtra(AgvnHtmlGame.EXTRA_RUNNER), s.path);
+        State state = of(s.file.isFile(), AgvnLightRecheck.runner(s), s.path);
         if (state == State.NO_PROGRAM && a instanceof MainActivity) AgvnPickProgram.ask((MainActivity) a, s);
         else if (state != State.READY) say(a, state);
         return state == State.READY;
