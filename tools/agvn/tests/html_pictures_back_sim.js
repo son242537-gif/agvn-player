@@ -1,0 +1,71 @@
+/* The way back of assets/agvn/html-pictures.js: a plugin that stops the game when it hears that a picture is missing gets
+ * the empty one from then on, and a copy that lacks many does not cost a failed start for each. An error that had
+ * another cause leaves a plugin that tries names with the truth. Copyright (c) 2026 agvn.io - MIT License. */
+const assert = require('assert'), { game, OWN, EMPTY, POSE, HAS } = require('./html_pictures_sim.js');
+
+// a strict preloader: asks for its pictures in every frame, and throws for the first one that is not there
+const strict = (n, text) => `var pictures = ['tư-thế', 'gone-b', 'gone-c'].slice(0, ${n});
+  function pump() { pictures.forEach(function (name) {
+    if (ImageManager.loadPicture('UI/' + name).isError()) throw new Error(${text}); }); }`;
+const NAMES_IT = "'cannot load UI/' + name", NAMES_NONE = "'preload failed'";
+const OTHER = "SceneManager.onError(new TypeError('x is undefined'))"; // another plugin's timer
+
+(async () => {
+  for (const [engine, encrypted] of [['MZ', true], ['MZ', false], ['MV', true], ['MV', false]]) {
+    const what = engine + (encrypted ? ', encrypted' : ', plain');
+    const start = async (store, n, text) => {
+      const g = game(engine, {}, { encrypted, store });
+      g.run(strict(n, text));
+      return [await g.frames(6, () => g.run('pump()')), g];
+    };
+
+    // ---- the starts that fail before a copy that lacks one, two or three of them runs as it did
+    for (const [text, most] of [[NAMES_IT, [1, 2, 2]], [NAMES_NONE, [2, 4, 4]]]) {
+      const failed = [0, 0, 0];
+      for (const n of [1, 2, 3])
+        for (const store = {}; failed[n - 1] < 9 && (await start(store, n, text))[0] === 'stopped';) failed[n - 1]++;
+      assert.deepStrictEqual(failed, most, what + ': ' + text);
+    }
+
+    // ---- once it runs it keeps running, whatever else stops the game later
+    const store = {};
+    await start(store, 1, NAMES_IT);
+    for (let i = 0; i < 2; i++) {
+      const [end, g] = await start(store, 1, NAMES_IT);
+      assert.strictEqual(end, 'goes on', what);
+      assert.ok(g.warned.some(m => /UI%2Ft%C6%B0-th%E1%BA%BF$/.test(m)), 'the log names the picture: ' + g.warned);
+      g.run(OTHER);
+      assert.strictEqual(g.fatal(), 'TypeError: x is undefined');
+    }
+
+    // ---- a plugin that shows "pose" when its first name is not there, and the starts in which something else fails
+    const shown = async (first, errors) => {
+      const kept = {}, out = [];
+      for (const error of errors) {
+        const g = game(engine, HAS, { encrypted, store: kept });
+        g.run(OWN + `find(['${first}', 'pose'], function (p) { shown = p; });`);
+        await g.frames();
+        out.push(g.ctx.shown === POSE ? 'pose' : g.ctx.shown === EMPTY ? 'empty' : 'none');
+        if (error) g.run(OTHER);
+      }
+      return out.join(' ');
+    };
+    assert.strictEqual(await shown('pose-1', [1, 0, 1, 0]), 'pose pose pose pose', what);
+    assert.strictEqual(await shown('is', [1, 0]), 'pose pose', 'a short name is in many a text: ' + what);
+    assert.strictEqual(await shown('pose-1', [1, 1, 1, 0]), 'pose pose empty pose', 'no help, so out again: ' + what);
+  }
+
+  // ---- a plugin that throws in the answer to its own request
+  const store = {}, play = async () => {
+    const g = game('MZ', {}, { store });
+    g.run(OWN + "find(['gone'], function (p) { if (!p) throw new Error('no gone'); shown = p; });");
+    await g.frames();
+    return g;
+  };
+  assert.strictEqual((await play()).fatal(), 'Error: no gone');
+  const g = await play();
+  assert.strictEqual(g.fatal(), '', 'the next start gives the empty picture as before');
+  assert.strictEqual(g.ctx.shown, EMPTY);
+  console.log('way back simulation OK');
+  process.exit(0);
+})().catch(e => { console.error(e); process.exit(1); });

@@ -507,6 +507,12 @@ class HtmlCompatTest(unittest.TestCase):
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
 
     @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_game_that_stops_at_a_missing_picture_runs_as_before_after_a_start_or_two(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_pictures_back_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
     def test_a_tap_on_a_page_field_is_the_browsers(self):
         sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_form_taps_sim.js")
         out = subprocess.run(["node", sim], capture_output=True, text=True)

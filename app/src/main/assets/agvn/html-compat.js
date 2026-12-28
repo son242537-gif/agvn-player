@@ -967,7 +967,7 @@
 
     function keepFatal(text) {
         var missing = window.__agvnMissingModules || [];
-        if (!window.__agvnFatal && window.__agvnPictures) __agvnPictures.stopped(); // its way back
+        if (!window.__agvnFatal && window.__agvnPictures) __agvnPictures.stopped(String(text)); // its way back
         if (!window.__agvnFatal) window.__agvnFatal = String(text).slice(0, 300) + missingSaid(missing);
     }
 

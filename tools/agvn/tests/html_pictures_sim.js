@@ -121,7 +121,8 @@ const OWN = `var shown = null; function find(names, done) {
 const BY_FETCH = `var shown = null; fetch('img/pictures/pose-1' + ending).then(r => r.ok ? r : fetch('img/pictures/pose' + ending))
   .then(r => { shown = r.body; });`;
 
-(async () => {
+module.exports = { game, OWN, EMPTY, POSE, HAS }; // html_pictures_back_sim.js
+if (require.main === module) (async () => {
   for (const [engine, encrypted, before] of ['MZ', 'MV'].flatMap(e => [0, 1, 2, 3].map(i => [e, i % 2 === 0, i < 2]))) {
     const what = [engine, encrypted ? 'encrypted' : 'plain', before ? 'before' : 'now'].join(', ');
     // ---- a plugin that tries "pose-1", then "pose" (before: it took the empty picture for "pose-1")
@@ -182,19 +183,6 @@ const BY_FETCH = `var shown = null; fetch('img/pictures/pose-1' + ending).then(r
   assert.deepStrictEqual(g.asked, ['GET /img/pictures/gone.png_']);
   g = game('MZ', HAS, { plugin: "var code; try { require('fs').readFileSync('img/pictures/pose-1.png_'); } catch (e) { code = e.code; }" });
   assert.strictEqual(g.ctx.code, 'ENOENT', 'also as the plugins load');
-
-  // ---- the way back: a plugin that stops the game when it hears that a picture is missing
-  const store = {}, strict = OWN + "find(['gone'], function (p) { if (!p) throw new Error('no gone'); shown = p; });";
-  const play = async code => { const p = game('MZ', {}, { store }); p.run(code); await p.frames(); return p; };
-  g = await play(strict);
-  assert.strictEqual(g.fatal(), 'Error: no gone');
-  g = await play(strict);
-  assert.strictEqual(g.fatal(), '', 'the next start gives the empty picture as before');
-  assert.strictEqual(g.ctx.shown, EMPTY);
-  assert.ok(g.warned.some(m => /\/img\/pictures\/gone$/.test(m)), 'and the log names it');
-  await play(OWN + "find(['gone'], function () { throw new Error('something else'); });");
-  g = await play(OWN + "find(['gone'], p => { shown = p; });");
-  assert.strictEqual(g.ctx.shown, null, 'stopped all the same: it was not that, and the plugin hears the truth again');
   console.log('pictures simulation OK');
   process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });

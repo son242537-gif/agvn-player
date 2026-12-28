@@ -9,15 +9,17 @@
  *  - bitmap.isError() is true for the empty picture when a plugin asks, not when the engine does, which would stop.
  *  - A picture the game lacks that still fails in the engine (a plugin loads it in the engine's place) is asked for
  *    once more, and is then the empty one.
- * The way back: when an error stops the game just after a plugin was told that a picture is not there, its name is kept
- * (localStorage) and the picture is given as before from then on. If the game stops there all the same, that was not
- * the cause, and the name is taken out again. */
+ * The way back: when an error stops the game just after a plugin was told that a picture is not there, that picture is
+ * given as before from the next start on (localStorage), and with a second one every picture is, however many the copy
+ * lacks. One error may have another cause: it counts when it names the picture, or when the start before stopped after
+ * the same one. A picture kept for the second reason is taken out again if the next start stops there all the same. */
 (function () {
     'use strict';
     var HEADER = 'X-Agvn-Tried', KEPT = '__agvnPictures', SOON = 1000, WAITING = 1e15;
     var started = false, engine = 0; // engine > 0: inside the engine's own loaders, or its check of them
-    var lacking = {}, again = {}, asBefore = {};
+    var lacking = {}, again = {}, asBefore = {}; // asBefore['*']: every picture
     var told = {}; // when a plugin was last told that a picture is not there; WAITING while its answer is on the way
+    var suspects = []; // the pictures the start before stopped after, with an error that named none of them
 
     // the picture of the game an address names, without its ending: X.png is also X.png_ (MZ) and X.rpgmvp (MV)
     function named(url) {
@@ -29,9 +31,11 @@
 
     function triedBy(method, url) { return !engine && /^get$/i.test(method) ? named(url) : ''; }
 
-    function marked(name) { return !again[name] && !asBefore[name]; }
+    function given(name) { return asBefore[name] || asBefore['*']; }
 
-    function answered(name, status) { told[name] = status === 404 || asBefore[name] ? Date.now() : 0; }
+    function marked(name) { return !again[name] && !given(name); }
+
+    function answered(name, status) { told[name] = status === 404 || given(name) ? Date.now() : 0; }
 
     function ofEngine(holder, name) {
         var run = holder && holder[name];
@@ -46,7 +50,10 @@
         if (started || !B) return;
         started = true;
         try {
-            JSON.parse(localStorage.getItem(KEPT) || '[]').forEach(function (name) { asBefore[name] = true; });
+            var last = JSON.parse(localStorage.getItem(KEPT)) || {};
+            asBefore = last.asBefore || {};
+            suspects = last.suspects || [];
+            if (suspects.length) keep([]); // for this start only
         } catch (e) { /* no storage */ }
         var kept = Object.keys(asBefore).join(', ');
         if (kept) console.warn('[AGVN] vẫn đưa ảnh trống như trước cho: ' + kept);
@@ -103,7 +110,7 @@
             var name = pic && pic.naturalWidth === 1 && pic.naturalHeight === 1 ? named(this._url) : '';
             if (!name || !lacks(name, this._url)) return false;
             told[name] = Date.now();
-            return !asBefore[name];
+            return !given(name);
         };
 
         var onError = B._onError;
@@ -117,15 +124,29 @@
         };
     }
 
+    function keep(names) {
+        var all = JSON.stringify({ asBefore: asBefore, suspects: names });
+        try { localStorage.setItem(KEPT, all); } catch (e) { /* no storage */ }
+    }
+
+    function says(text, name) { // in any folder; a name of one to three letters is in many a text
+        try { name = decodeURIComponent(name); } catch (e) { /* as it is */ }
+        name = name.split('/').pop();
+        return name.length > 3 && text.indexOf(name) >= 0;
+    }
+
     // html-compat.js, as an error stops the game
-    function stopped() {
+    function stopped(text) {
         var now = Date.now(), recent = Object.keys(told).filter(function (name) { return now - told[name] < SOON; });
         if (!recent.length) return;
-        recent.forEach(function (name) {
-            if (asBefore[name]) delete asBefore[name];
-            else asBefore[name] = true;
-        });
-        try { localStorage.setItem(KEPT, JSON.stringify(Object.keys(asBefore))); } catch (e) { /* no storage */ }
+        var fresh = recent.filter(function (name) { return !given(name); });
+        var twice = recent.filter(function (name) { return suspects.indexOf(name) >= 0; });
+        var sure = fresh.filter(function (name) { return says(text, name); }), next = sure.length ? [] : fresh;
+        if (!fresh.length) twice.forEach(function (name) { delete asBefore[name]; }); // it was no help
+        else if (!sure.length) sure = twice.filter(function (name) { return !given(name); });
+        if (sure.length && Object.keys(asBefore).length) sure = ['*'];
+        sure.forEach(function (name) { asBefore[name] = true; });
+        keep(next);
     }
 
     window.__agvnPictures = { start: start, stopped: stopped };

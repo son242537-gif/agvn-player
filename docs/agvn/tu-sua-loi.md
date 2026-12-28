@@ -901,12 +901,16 @@ trống là ảnh thật, nên cả nhân vật không hiện (báo cáo 26/12/2
   có xem mã thì dò tên tiếp theo như trên PC; plugin không xem mã thì vẫn có ảnh trống như trước.
 - `bitmap.isError()` là `true` với ảnh trống khi plugin hỏi, còn khi chính engine kiểm thì không. `fs.readFileSync` một
   ảnh thiếu là ENOENT, giờ cả với tên mã hoá.
-- **Đường lùi:** game dừng vì lỗi trong vòng 1 giây sau khi plugin được trả lời "không có" thì tên ảnh đó được nhớ
-  trong trang (localStorage `__agvnPictures`), và từ đó được đưa ảnh trống như trước. Dòng `page=` của `chay-nhe.txt`
-  ghi "[AGVN] vẫn đưa ảnh trống như trước cho: …". Game vẫn dừng ở đó thì lỗi do chuyện khác, và tên được bỏ ra.
+- **Đường lùi:** game dừng vì lỗi trong vòng 1 giây sau khi plugin được trả lời "không có" thì từ lần mở sau ảnh đó
+  được đưa ảnh trống như trước, và được nhớ trong trang (localStorage `__agvnPictures`). Một lỗi có thể do chuyện khác,
+  nên chỉ tính khi câu lỗi có tên ảnh (tên từ 4 chữ), hoặc khi game dừng hai lần mở liền ngay sau cùng ảnh đó. Có ảnh
+  thứ hai như vậy thì mọi ảnh được đưa như trước (`*`), nên bản chép thiếu nhiều ảnh vẫn chỉ hỏng 1–2 lần mở (câu lỗi
+  không có tên ảnh: 2–4 lần). Dòng `page=` của `chay-nhe.txt` ghi "[AGVN] vẫn đưa ảnh trống như trước cho: …". Ảnh nhớ
+  vì hai lần dừng liền mà lần mở sau game vẫn dừng ở đó thì lỗi do chuyện khác, và ảnh được bỏ ra.
 - **Không đổi:** plugin tải bằng `new Image()` hay thẻ `<img>`, hoặc xin ảnh ngay lúc tệp plugin đang nạp, vẫn nhận ảnh
   trống.
-- **Test:** `tools/agvn/tests/html_pictures_sim.js` (trong `test_toolkit.py`), `AgvnHtmlStandInTest`.
+- **Test:** `tools/agvn/tests/html_pictures_sim.js`, `html_pictures_back_sim.js` (trong `test_toolkit.py`),
+  `AgvnHtmlStandInTest`.
 
 Game HTML (RPG Maker MV/MZ, Tyrano): một thông báo của trang lặp lại chỉ được ghi vào logcat lần đầu, rồi lần thứ 10,
 100, 1000… kèm số lần (`AgvnHtmlConsole.repeat`, bản 0.1.28). Lý do: nhật ký Train45 gửi ngày 07/10/2026 có `logcat.txt`
