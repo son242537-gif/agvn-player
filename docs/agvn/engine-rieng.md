@@ -260,8 +260,8 @@ Anh Sơn chốt ngày 02/10/2026:
       được mà không cần khoá.
     - RPG Maker XP/VX/VX Ace: ảnh tiêu đề (`Graphics/Titles`, `Graphics/System/Title`, `Graphics/Titles1`), cả khi nằm
       trong gói `.rgssad/.rgss2a/.rgss3a`. Ảnh `Data/System` chỉ định được ưu tiên.
-    - Icon của những game này là ô vuông giữa ảnh đó. Không có ảnh nào thì ảnh bìa vẽ tên game, không vẽ icon mặc định
-      của RPG Maker. Game đã nhập từ trước tự đổi ảnh bìa và icon một lần sau khi cập nhật app.
+    - Icon của những game này là ô vuông giữa ảnh đó. Không có ảnh nào thì ảnh bìa vẽ chữ cái đầu của tên game, không vẽ
+      icon mặc định của RPG Maker. Game đã nhập từ trước tự đổi ảnh bìa và icon một lần sau khi cập nhật app.
 - **Thử máy:** cần một game XP, một game VX, một game VX Ace (tốt nhất một game dùng nhạc MIDI và một game cần RTP).
   1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước ghi "Cách chạy: Chạy nhẹ".
   2. Mỗi game:

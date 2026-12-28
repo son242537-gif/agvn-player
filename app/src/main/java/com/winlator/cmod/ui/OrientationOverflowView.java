@@ -21,18 +21,21 @@ import androidx.preference.PreferenceManager;
 
 import com.winlator.cmod.MainActivity;
 import com.winlator.cmod.R;
+import com.winlator.cmod.ShortcutsFragment;
 
 public final class OrientationOverflowView extends AppCompatImageButton {
     private final MainActivity activity;
+    private final ShortcutsFragment library;
     private int surface;
     private int onSurface;
     private int onSurfaceVariant;
     private int primary;
     private int outline;
 
-    public OrientationOverflowView(MainActivity activity) {
+    public OrientationOverflowView(MainActivity activity, ShortcutsFragment library) {
         super(activity);
         this.activity = activity;
+        this.library = library;
         setImageResource(R.drawable.ui_ic_more);
         setContentDescription(activity.getString(R.string.agvn_ui_app_more));
         setScaleType(ScaleType.CENTER_INSIDE);
@@ -78,6 +81,11 @@ public final class OrientationOverflowView extends AppCompatImageButton {
             popup.dismiss();
             com.winlator.cmod.agvn.AgvnGuideActivity.open(activity);
         }));
+        content.addView(createPlainRow(activity.getString(library.isGridView() // AGVN: was a button on the bar
+                ? R.string.agvn_ui_library_view_list : R.string.agvn_ui_library_view_grid), v -> {
+            popup.dismiss();
+            if (library.isAdded()) library.setGridView(!library.isGridView());
+        }));
         content.addView(createRow(
                 activity.getString(R.string.agvn_ui_app_lock_orientation),
                 activity.isOrientationLocked(),
@@ -109,7 +117,7 @@ public final class OrientationOverflowView extends AppCompatImageButton {
         popup.showAsDropDown(this, -(dp(310) - getWidth()), 0);
     }
 
-    /** A row without a checkbox (AGVN: "Hướng dẫn"). */
+    /** A row without a checkbox (AGVN: "Hướng dẫn", "Dạng lưới"). */
     private View createPlainRow(String label, OnClickListener click) {
         View row = createRow(label, false, false, click);
         ((LinearLayout) row).removeViewAt(1);

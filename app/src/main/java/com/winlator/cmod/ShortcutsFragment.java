@@ -260,10 +260,6 @@ public class ShortcutsFragment extends Fragment {
     public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
         super.onCreateOptionsMenu(menu, inflater);
 
-        MenuItem viewItem = menu.add(0, MENU_VIEW_MODE, 0, isGridView ? R.string.agvn_ui_library_view_list : R.string.agvn_ui_library_view_grid);
-        viewItem.setIcon(R.drawable.ui_ic_view);
-        viewItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-
         MenuItem searchItem = menu.add(0, MENU_SEARCH, 1, R.string.agvn_ui_library_search);
         searchItem.setIcon(R.drawable.ui_ic_search);
         searchItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS); // AGVN: the field itself: AgvnLibraryList
@@ -272,16 +268,15 @@ public class ShortcutsFragment extends Fragment {
         addItem.setIcon(R.drawable.ui_ic_add);
         addItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
 
-        MenuItem helpItem = menu.add(0, MENU_HELP, 2, R.string.agvn_ui_library_guide); // AGVN
-        helpItem.setIcon(R.drawable.ui_ic_help);
-        helpItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-
         MainActivity activity = (MainActivity) requireActivity();
         SubMenu moreMenu = menu.addSubMenu(0, MENU_MORE, 3, R.string.agvn_ui_library_more);
         MenuItem moreItem = moreMenu.getItem();
         moreItem.setIcon(R.drawable.ui_ic_more);
         moreItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
 
+        // AGVN: in ⋮ (OrientationOverflowView): with five buttons beside it the title was cut to "Th…"
+        moreMenu.add(0, MENU_HELP, 0, R.string.agvn_ui_library_guide);
+        moreMenu.add(0, MENU_VIEW_MODE, 0, isGridView ? R.string.agvn_ui_library_view_list : R.string.agvn_ui_library_view_grid);
         moreMenu.add(MENU_GROUP_LOCK, MENU_LOCK_ORIENTATION, 0, R.string.agvn_ui_library_lock_orientation)
                 .setCheckable(true)
                 .setChecked(activity.isOrientationLocked());
@@ -330,7 +325,11 @@ public class ShortcutsFragment extends Fragment {
         return super.onOptionsItemSelected(item);
     }
 
-    private void setGridView(boolean gridView) {
+    public boolean isGridView() { // AGVN: for ⋮ on the bar
+        return isGridView;
+    }
+
+    public void setGridView(boolean gridView) {
         isGridView = gridView;
         preferences.edit().putBoolean("shortcuts_grid_view", isGridView).apply();
         if (libraryController != null) libraryController.setGridView(isGridView);

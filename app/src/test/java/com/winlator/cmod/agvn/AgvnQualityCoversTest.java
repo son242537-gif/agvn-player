@@ -1,6 +1,7 @@
 package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -9,7 +10,6 @@ import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 import java.io.File;
-import java.util.Arrays;
 
 public class AgvnQualityCoversTest {
     @Rule public TemporaryFolder tmp = new TemporaryFolder();
@@ -96,8 +96,26 @@ public class AgvnQualityCoversTest {
     }
 
     @Test
-    public void wrapsLongNames() {
-        assertEquals(Arrays.asList("Legend Cleaner", "Gamehub Lite"), AgvnCovers.wrap("Legend Cleaner Gamehub Lite", 16, 3));
-        assertEquals(Arrays.asList("a b", "c d"), AgvnCovers.wrap("a b c d e f", 3, 2));
+    public void aCoverWithoutAnIconHasTheFirstLetter() {
+        assertEquals("L", AgvnCovers.letter("Legend Cleaner"));
+        assertEquals("Đ", AgvnCovers.letter("đường về"));
+        assertEquals("R", AgvnCovers.letter("[RJ01] Name"));
+        assertEquals("7", AgvnCovers.letter(" 7 Days"));
+        assertEquals("游", AgvnCovers.letter("游戏"));
+        assertEquals("", AgvnCovers.letter("!?"));
+        assertEquals("", AgvnCovers.letter(null));
+    }
+
+    /** A cover drawn before had the game's name on it, and the card prints the name too. */
+    @Test
+    public void aCoverOfAnOlderAppIsDrawnAgain() throws Exception {
+        File cover = tmp.newFile("Game.png");
+        AgvnCovers.writeNote(cover, "3");
+        assertTrue(AgvnCovers.dropIfOutdated(cover));
+        assertFalse(cover.exists());
+        assertTrue(cover.createNewFile());
+        AgvnCovers.writeNote(cover, AgvnCovers.VERSION);
+        assertFalse(AgvnCovers.dropIfOutdated(cover));
+        assertTrue(cover.exists());
     }
 }

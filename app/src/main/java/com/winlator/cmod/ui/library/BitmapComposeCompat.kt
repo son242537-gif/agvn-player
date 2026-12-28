@@ -447,7 +447,7 @@ internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
                 )
                 Spacer(Modifier.width(13.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(item.name, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(item.name, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis) // AGVN: the cover has no name on it
                     Text(
                         AgvnCardText.lines(LocalContext.current, item.light, item.lastRunAt, item.playTime, false),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
