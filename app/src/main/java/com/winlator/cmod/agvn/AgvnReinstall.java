@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.content.Context;
 import android.os.Process;
 
 import androidx.appcompat.app.AlertDialog;
@@ -8,6 +9,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.winlator.cmod.R;
 import com.winlator.cmod.core.DownloadProgressDialog;
+import com.winlator.cmod.core.WineInfo;
+import com.winlator.cmod.core.WineRuntimeGuard;
 
 /**
  * The first start's install ({@link AgvnFirstRun}) in a box over the app: for "Cài lại Imagefs", and when an update
@@ -25,6 +28,15 @@ public final class AgvnReinstall implements AgvnFirstRun.Listener {
         this.activity = activity;
         this.after = after;
         box = new DownloadProgressDialog(activity);
+    }
+
+    /**
+     * True when the app's system is not whole: without the mark of this version, or marked by the old way though the
+     * Proton of an environment is missing (it cannot be removed while one uses it).
+     */
+    public static boolean needed(Context ctx) {
+        return !AgvnFirstRun.isCoreReady(ctx) || !WineRuntimeGuard.isBundledMainInstalled(ctx)
+                && WineRuntimeGuard.isInUse(ctx, WineInfo.MAIN_WINE_VERSION.identifier());
     }
 
     /** {@code again}: all of it, also what is in place; {@code after} runs once it is done or left (null: nothing). */
@@ -59,7 +71,7 @@ public final class AgvnReinstall implements AgvnFirstRun.Listener {
 
     private void ask() {
         if (activity.isFinishing() || activity.isDestroyed()) return;
-        boolean whole = AgvnFirstRun.isCoreReady(activity); // it stopped before anything was touched
+        boolean whole = !needed(activity); // it stopped before anything was touched
         String why = AgvnFirstRun.problem(activity);
         new AlertDialog.Builder(activity)
                 .setTitle(R.string.agvn_nc_setup_failed_title)

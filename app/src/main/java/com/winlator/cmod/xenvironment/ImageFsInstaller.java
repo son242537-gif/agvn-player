@@ -103,14 +103,9 @@ public abstract class ImageFsInstaller {
     }
 
     public static boolean installIfNeeded(final MainActivity activity, onInstallationFinish callback) {
-        ImageFs imageFs = ImageFs.find(activity);
-        
-        if (!imageFs.isValid() || imageFs.getVersion() < LATEST_VERSION) {
-            AgvnReinstall.start(activity, false, callback != null ? callback::call : null); // AGVN: or goes on with it
-            return true;
-        }    
-        
-        return false;
+        if (!AgvnReinstall.needed(activity)) return false;
+        AgvnReinstall.start(activity, false, callback != null ? callback::call : null); // AGVN: or goes on with it
+        return true;
     }
 
     private static void clearOptDir(File optDir) {

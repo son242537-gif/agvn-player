@@ -13,6 +13,7 @@ import com.winlator.cmod.R;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.contents.ContentsManager;
 import com.winlator.cmod.core.AppUtils;
+import com.winlator.cmod.core.WineRuntimeGuard;
 import com.winlator.cmod.xenvironment.ImageFs;
 import com.winlator.cmod.xenvironment.ImageFsInstaller;
 
@@ -104,7 +105,7 @@ public final class AgvnFirstRun {
     static void startCore(AppCompatActivity activity, boolean again, int priority) {
         if (coreRunning) return;
         coreRunning = true;
-        coreProgress = !again && isCoreReady(activity) ? 90 : 0;
+        coreProgress = !again && isCoreReady(activity) && WineRuntimeGuard.isBundledMainInstalled(activity) ? 90 : 0;
         AppUtils.keepScreenOn(activity);
         Context app = activity.getApplicationContext();
         IO.execute(() -> {
