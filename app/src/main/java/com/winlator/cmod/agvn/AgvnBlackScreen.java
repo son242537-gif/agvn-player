@@ -76,9 +76,8 @@ public final class AgvnBlackScreen {
             List<String> lines = AgvnWineTail.get().lines();
             refused |= AgvnBlackScreenRules.refused(lines);
             box |= AgvnBlackScreenRules.boxShown(lines);
-            long grewMb = AgvnSessionTrack.grewMb(System.currentTimeMillis(), AgvnBlackScreenRules.LOADING_SAMPLE_MS);
-            // memory that grows fast, or files opened one after another (a Wolf RPG game's 2,000 icons): loading
-            boolean loading = grewMb >= AgvnBlackScreenRules.LOADING_MB
+            // memory that grows, data read, or files opened one after another (a Wolf RPG game's 2,000 icons): loading
+            boolean loading = AgvnStillLoading.now(System.currentTimeMillis())
                     || AgvnFileLoad.loadingNow(SystemClock.uptimeMillis(), AgvnBlackScreenRules.LOADING_SAMPLE_MS);
             AgvnBlackScreenRules.Step step = rules.next(look(), elapsed, refused, box, loading);
             if (step == AgvnBlackScreenRules.Step.OFFER) offer(elapsed, refused);

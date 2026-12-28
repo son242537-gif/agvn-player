@@ -102,7 +102,7 @@
     },
     "froze-loading": {
       "title": "Hindi naka-freeze ang game: napakabagal lang nitong mag-load ng data",
-      "cause": "Wala pang ipinapakita ang game pero binubuksan pa nito ang mga data file nito, isa-isa (mga Wolf RPG at RPG Maker game na may libu-libong hiwalay na file). Mas mabagal nang husto ang bawat pagbukas ng file sa shared storage ng Android kaysa sa PC, kaya maaaring umabot ng 1-3 minuto bago lumabas ang game. Buksan ulit at maghintay nang mas matagal; kung itim pa rin pagkalipas ng 5 minuto, ipadala ang mga log sa AGVN."
+      "cause": "Wala pang ipinapakita ang game pero naglo-load pa ito ng data: patuloy itong nagbubukas ng mga file, nagbabasa sa storage ng phone, o gumagamit ng dagdag na RAM (madalas sa mga Wolf RPG at RPG Maker game na maraming data). Mas mabagal ito nang husto sa phone kaysa sa PC, kaya maaaring umabot ng 1-5 minuto bago lumabas ang game. Buksan ulit at maghintay nang mas matagal; kung itim pa rin pagkalipas ng 10 minuto, ipadala ang mga log sa AGVN."
     },
     "froze-probing": {
       "title": "Libu-libong beses hinanap ng laro ang isang file na wala",

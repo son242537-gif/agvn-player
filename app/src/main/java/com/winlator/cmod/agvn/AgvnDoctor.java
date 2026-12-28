@@ -99,9 +99,8 @@ public final class AgvnDoctor {
             ev.godotSwitched = AgvnFixEdits.godotSwitched(ranWith.get("execArgs"));
             ev.frozenCpu = AgvnFrozenRest.cpu();
             ev.filesOpened = AgvnFileLoad.openedWithin(android.os.SystemClock.uptimeMillis(), AgvnEvidence.LOADING_FILES_MS);
-            if (ev.frozeAtEnd() && ev.holds("loading-files")) AgvnSessionLog.event("Game không vẽ khung nào " + ev.frozenS
-                    + " giây trước khi tắt nhưng vẫn đang mở tệp (" + ev.filesOpened + " tệp trong "
-                    + AgvnEvidence.LOADING_FILES_MS / 1000 + " giây cuối): đang nạp, chưa phải đứng hình");
+            if (ev.stillLoading()) AgvnSessionLog.event("Game không vẽ khung nào " + ev.frozenS + " giây trước khi tắt"
+                    + " nhưng vẫn đang nạp (" + AgvnStillLoading.basis(ev) + "): chưa phải đứng hình");
             else if (ev.frozeAtEnd()) AgvnSessionLog.event("Game đứng hình " + ev.frozenS + " giây trước khi tắt (người chơi "
                     + "bấm " + ev.frozenPresses + " lần mà hình không đổi): không tính là lần chạy tốt");
             if (ev.movieEnd()) AgvnSessionLog.event("Game tắt " + ev.movieEndMs / 1000.0
@@ -231,6 +230,7 @@ public final class AgvnDoctor {
         ev.stretchS = AgvnSessionTrack.lastStretchSecondsAtEnd();
         ev.stretchPresses = AgvnSessionTrack.pressesInLastStretch();
         ev.frozenPresses = AgvnSessionTrack.pressesWithoutFrame();
+        AgvnStillLoading.into(ev, AgvnSessionTrack.endMs()); // what it still took in then
         ev.tilerOoms = AgvnWineTail.get().tilerOoms();
         ev.chromium = GameExeResolver.chromiumShell(AgvnEngineLogs.gameDir(s)); // Electron, NW.js: "Chạy nhẹ" may take its page
         String helper = AgvnExeMain.helperName(s); // UnityCrashHandler64.exe started, no game beside it

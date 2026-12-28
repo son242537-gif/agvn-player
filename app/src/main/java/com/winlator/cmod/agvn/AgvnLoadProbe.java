@@ -20,14 +20,21 @@ import java.util.Map;
  * How busy the GPU ({@link AgvnGpuLoad}) and the game's busiest thread are, for the slow-game checks. The threads are
  * Wine's processes (the game's main thread, DXVK's, the emulator's) for a Windows game, or this process for a "Chạy
  * nhẹ" runner (Ren'Py, mkxp-z). An HTML game runs in WebView's own process, which the app cannot read: no threads.
- * {@link #busiest} is pure Java (JVM-testable).
+ * Also how much those processes have read ({@link AgvnStillLoading}). {@link #busiest} and {@link #fileBytes} are pure
+ * Java (JVM-testable).
  */
 final class AgvnLoadProbe {
     enum Threads { WINE, SELF, NONE }
 
+    /** {@link #readMb} on a phone that does not tell. */
+    static final long UNKNOWN = Long.MIN_VALUE;
+    /** What Wine's server answers a call with, bytes: a game that spins on such calls reads no data. */
+    private static final int REPLY = 64;
+
     private final AgvnGpuLoad gpu = new AgvnGpuLoad();
     private final Threads threads;
     private final Map<String, Long> lastTicks = new HashMap<>();
+    private List<String> pids = Collections.emptyList();
     private long lastMs;
 
     AgvnLoadProbe(Threads threads) {
@@ -42,13 +49,30 @@ final class AgvnLoadProbe {
     /** The share of one core the busiest thread used since the last call (1.0 = a whole core); -1 when unknown. */
     double busiestThread(long nowMs) {
         if (threads == Threads.NONE) return -1;
-        Map<String, Long> ticks = threadTicks(threads == Threads.WINE
-                ? ProcessHelper.listRunningWineProcesses() : Collections.singletonList(String.valueOf(Process.myPid())));
+        pids = threads == Threads.WINE
+                ? ProcessHelper.listRunningWineProcesses() : Collections.singletonList(String.valueOf(Process.myPid()));
+        Map<String, Long> ticks = threadTicks(pids);
         double busiest = busiest(lastTicks, ticks, nowMs - lastMs, Os.sysconf(OsConstants._SC_CLK_TCK));
         lastTicks.clear();
         lastTicks.putAll(ticks);
         lastMs = nowMs;
         return busiest;
+    }
+
+    /** MB the processes {@link #busiestThread} last looked at have read from files so far, or {@link #UNKNOWN}. */
+    long readMb() {
+        long sum = UNKNOWN;
+        for (String pid : pids) {
+            long bytes = fileBytes(AgvnMemoryProbe.read(new File("/proc/" + pid + "/io")));
+            if (bytes != UNKNOWN) sum = sum == UNKNOWN ? bytes : sum + bytes;
+        }
+        return sum == UNKNOWN ? UNKNOWN : sum >> 20;
+    }
+
+    /** The bytes read() gave a process, from its /proc/PID/io, less a {@link #REPLY} for each call; else UNKNOWN. */
+    static long fileBytes(String io) {
+        long bytes = AgvnMemoryProbe.kb(io, "rchar:"), calls = AgvnMemoryProbe.kb(io, "syscr:");
+        return bytes < 0 || calls < 0 ? UNKNOWN : bytes - REPLY * calls;
     }
 
     static double busiest(Map<String, Long> before, Map<String, Long> after, long ms, long ticksPerSecond) {

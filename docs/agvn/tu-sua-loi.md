@@ -266,7 +266,9 @@ App đọc mọi file mà kernel các dòng GPU ghi mức bận, giống HUD c�
 - mọi nút `devfreq` có tên giống GPU.
 
 Máy nào giấu hết các file này thì app dựa vào CPU: CPU không bận mà game vẫn chậm thì nhiều khả năng do GPU, và app
-nói đúng như vậy.
+nói đúng như vậy. Trừ game tự giữ nhịp (`AgvnSlowWatch.ownPace`): ít nhất 9 trong 12 lần đo ở cùng một mức 10, 12, 15
+hoặc 20 FPS (lệch không quá 0,5) và luồng bận nhất dưới 50% một nhân. Máy làm không kịp thì FPS lên xuống, không đứng
+yên một mức. Ngày 17/12/2026, một game tự giữ 19,97 FPS, luồng bận nhất 17% một nhân, bị báo "Game đang chạy chậm".
 
 ## Người chơi báo lỗi (thử lần lượt, giữ cách hết lỗi)
 
@@ -649,10 +651,11 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
   game treo đen lúc vào toàn màn hình, 5 phút liền app không hỏi.
 - App hỏi khi màn hình đen 3 lần đọc liền nhau (6 giây), sau 20 giây kể từ lúc mở game. Game thường mở chậm thì thời
   gian chờ là lần mở trước cộng 10 giây (`AgvnStartTimes`). App chỉ canh trong 1 phút sau thời gian chờ.
-- RAM của app và game còn tăng nhanh (từ 64 MB trở lên giữa hai lần đo RAM, 5 giây một lần) thì game đang tải: lần đọc
-  đen lúc đó không tính, và 1 phút canh tính từ lúc game tải xong (`AgvnSessionTrack.grewMb`). Ví dụ ngày 05/10: Lg Light
-  (Unity) trên máy Mali-G925 đen trong lúc RAM tăng 150–300 MB mỗi 10 giây, rồi bị tắt vì hết RAM. Bản 0.1.17 đề nghị
-  nó màn hình 1920×1080 lúc 22 giây, mà màn hình lớn hơn chỉ tốn RAM hơn.
+- Game còn đang nạp dữ liệu thì lần đọc đen không tính, và 1 phút canh tính từ lúc game nạp xong: RAM của app và game
+  tăng, hoặc game đọc bộ nhớ máy, từ 20 MB trở lên trong 15 giây gần nhất (`AgvnStillLoading`), hay game mở từ 5 tệp mỗi
+  giây (`AgvnFileLoad`). Quá 10 phút thì app hỏi, dù game còn nạp. Ví dụ ngày 05/10: Lg Light (Unity) trên máy
+  Mali-G925 đen trong lúc RAM tăng 150–300 MB mỗi 10 giây, rồi bị tắt vì hết RAM. Bản 0.1.17 đề nghị nó màn hình
+  1920×1080 lúc 22 giây, mà màn hình lớn hơn chỉ tốn RAM hơn.
 - Game đã hiện hình rồi mới đen (cảnh mờ dần, cảnh tối) thì app không hỏi. Game đã hiện một hộp thông báo
   (`trace:msgbox`) cũng vậy: game đang chờ người chơi bấm, hoặc đã lỗi ("Assertion failed!", "Tự sửa lỗi" đọc hộp này
   khi game tắt). Trừ khi Wine đã từ chối độ phân giải game xin: nhật ký Wine có dòng `display settings returned -2`. Khi
@@ -5671,9 +5674,20 @@ với `TypeError: mCrypto.scryptSync is not a function`.
     đứng hình: đang nạp dữ liệu rất chậm", chỉ có "Gửi nhật ký"), đứng trước `swapchain-frozen` và `froze-waiting`;
     `su-kien.txt` ghi "… vẫn đang mở tệp (n tệp trong 15 giây cuối): đang nạp, chưa phải đứng hình". Lần chạy đó vẫn
     không tính là lần chạy tốt.
+  - Từ 29/12/2026, game nạp mà không mở nhiều tệp cũng được nhận ra (`AgvnStillLoading`). Một game Wolf RPG Pro khác
+    (POCO, 13/12/2026) đọc 1,4 GB gói dữ liệu vào RAM rồi giải mã ngay ở đó: màn đen 4 phút, một luồng kín một nhân, RAM
+    tăng khoảng 35 MB mỗi 5 giây, dưới mức 64 MB của luật cũ. Hộp "Màn hình game vẫn đen" hiện ở giây 20, và người chơi
+    thoát ở giây 45, 95, 183 thì "Tự sửa lỗi" báo `swapchain-frozen`.
+    - Đang nạp là: 15 giây cuối (tính từ khung hình cuối) RAM tăng hoặc game đọc từ 20 MB, hoặc mở từ 5 tệp mỗi giây, và
+      chưa quá 10 phút không có khung hình nào. Số đọc lấy từ `/proc/<pid>/io` của các tiến trình Wine, trừ phần trả lời
+      của wineserver; máy không cho đọc thì chỉ dựa vào RAM và số tệp.
+    - Người chơi thoát lúc đó: `froze-loading`. Game tự tắt lúc đó (Lg Light hết RAM khi đang nạp): không còn bị gọi là
+      đứng hình, nên các vấn đề sau như `low-ram-end` được xét.
+    - `su-kien.txt` ghi "… vẫn đang nạp (mở n tệp, RAM tăng x MB, đọc y MB trong 15 giây cuối): chưa phải đứng hình".
 - **Chưa làm:** làm chính việc mở tệp nhanh hơn (bộ đệm cho cả tên có thật, hoặc chép dữ liệu game ra bộ nhớ riêng của
   app không qua FUSE). Cần số đo trên bản mới trước.
-- **Test:** `AgvnFileLoadTest`, `AgvnFastDirTest`, `AgvnDoctorTest`, `AgvnLanguageTest`, `run-test.sh`.
+- **Test:** `AgvnFileLoadTest`, `AgvnStillLoadingTest`, `AgvnFastDirTest`, `AgvnDoctorTest`, `AgvnLanguageTest`,
+  `run-test.sh`.
 - **Thử máy:**
   1. Huyết Long (bản gốc, không bỏ dòng lặp) trên 0.1.124: bấm giờ tới khi lên hình. So với 120-180 s của 0.1.102.
   2. Trong lúc đen: không có hộp "Màn hình game vẫn đen" khi game còn nạp.
