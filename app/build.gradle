@@ -51,6 +51,7 @@ def pinnedAsset = { File target, String pinKey, Closure download ->
     target.delete()
     if (cached != null && isValid(cached)) {
         println("Using cached ${target.name} from ${cached.parent}")
+        target.parentFile.mkdirs() // a fresh checkout has no agvn-downloads/ yet
         target.bytes = cached.bytes
         return
     }

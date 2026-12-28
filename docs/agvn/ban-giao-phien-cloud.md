@@ -171,6 +171,8 @@ python3 tools/agvn/chay-thu-nhe.py                  # mọi bài của game web,
 for t in scripts/agvn/mkxp-z/test-agvn-*.rb; do ruby $t; done
 ```
 
+- GitHub tự chạy hai lệnh đầu mỗi lần đẩy mã lên nhánh `agvn/**` hoặc `claude/**` (`.github/workflows/tests.yml`).
+  Xem ở tab Actions của kho: dấu đỏ là có bài hỏng. Nó không dựng APK và không giữ khoá nào.
 - `mergeReleaseNativeLibs` không chạy được trên máy cloud (thiếu phần CMake). Để kiểm đóng gói, dùng
   `:app:mergeReleaseAssets` và `:app:mergeReleaseJniLibFolders`.
 - Kiểm thử với bộ cài RTP thật chỉ chạy khi đặt `AGVN_RTP_DOWNLOADS` (xem `tai-rtp-rpg-maker.md`).

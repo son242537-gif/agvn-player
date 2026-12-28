@@ -171,6 +171,8 @@ See [`docs/agvn/cap-nhat-ung-dung.md`](./docs/agvn/cap-nhat-ung-dung.md).
 python3 tools/agvn/chay-thu-nhe.py
 # The web games' code (node), Ren'Py's start files, the toolkit and the translations; about a minute
 ```
+GitHub runs both on every push to `agvn/**` and `claude/**` (`.github/workflows/tests.yml`): see the Actions tab. It
+builds no APK and has no secrets.
 
 ### Compile Check (No Build Artifacts)
 ```bash
