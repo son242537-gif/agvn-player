@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import java.net.DatagramPacket;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 
@@ -20,5 +21,10 @@ public final class AgvnLoopback {
         } catch (UnknownHostException e) { // thrown only for an address that is not 4 or 16 bytes
             throw new IllegalStateException(e);
         }
+    }
+
+    /** True for a packet from {@code port} of 127.0.0.1 itself: another app may hold that port on 127.0.0.2. */
+    public static boolean sentFrom(int port, DatagramPacket packet) {
+        return packet.getPort() == port && address().equals(packet.getAddress());
     }
 }

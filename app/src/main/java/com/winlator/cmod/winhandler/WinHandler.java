@@ -610,7 +610,8 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
 
                 while (running) {
                     socket.receive(receivePacket);
-                    if (receivePacket.getPort() != CLIENT_PORT) continue; // AGVN: not from winhandler.exe, which holds it
+                    // AGVN: not from winhandler.exe, which holds that port
+                    if (!com.winlator.cmod.agvn.AgvnLoopback.sentFrom(CLIENT_PORT, receivePacket)) continue;
 
                     synchronized (actions) {
                         receiveData.rewind();

@@ -3,6 +3,7 @@ package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -11,6 +12,7 @@ import org.junit.Test;
 
 import java.io.File;
 import java.net.ConnectException;
+import java.net.DatagramPacket;
 import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
@@ -52,6 +54,18 @@ public class AgvnLoopbackTest {
                 // as it should be
             }
         }
+    }
+
+    /** Any app on the phone may hold a port of 127.0.0.2, also one Wine's helper holds on 127.0.0.1. */
+    @Test
+    public void onlyTheHelpersOwnPacketsAreRead() throws Exception {
+        InetAddress other = InetAddress.getByAddress(new byte[]{127, 0, 0, 2});
+        assertTrue(AgvnLoopback.sentFrom(7946, new DatagramPacket(new byte[2], 2, AgvnLoopback.address(), 7946)));
+        assertFalse(AgvnLoopback.sentFrom(7946, new DatagramPacket(new byte[2], 2, AgvnLoopback.address(), 7945)));
+        assertFalse(AgvnLoopback.sentFrom(7946, new DatagramPacket(new byte[2], 2, other, 7946)));
+        String receiver = new String(Files.readAllBytes(new File("src/main/java/com/winlator/cmod/winhandler/WinHandler.java")
+                .toPath()), StandardCharsets.UTF_8);
+        assertTrue(receiver.contains("AgvnLoopback.sentFrom(CLIENT_PORT, receivePacket)) continue;"));
     }
 
     /** A socket of the app's made without an address listens on all of them: none is. */
