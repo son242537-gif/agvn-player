@@ -2,7 +2,6 @@
 package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import com.winlator.cmod.core.GameSaveManager;
@@ -133,34 +132,47 @@ public class AgvnSaveOwnersTest {
 
     @Test
     public void foldersRememberedFromTheOldSearch() {
-        AgvnSaveOwners.Game sin = game("Thorn Sin", "/g/Game.exe"), moon = game("Red Moon", "/m/Game.exe");
-        AgvnSaveOwners owners = new AgvnSaveOwners(sin, Collections.singletonList(moon));
+        AgvnSaveOwners owners = new AgvnSaveOwners(game("Thorn Sin", "/g/Game.exe"), Collections.singletonList(game("Red Moon", "/m/Game.exe")));
         // taken for "Game"
         assertEquals(list(), owners.keep(list("Documents/My Games", "AppData/Local/rmmz-game", "Saved Games/Red Moon")));
         assertEquals(list("Documents/ThornSin"), owners.keep(list("Documents/My Games", "Documents/ThornSin", "Documents/Thorn Sin Fan Disc")));
-        // not its whole name, but nothing better is known: its backups go on
-        assertEquals(list("Documents/ThornSinCh1"), owners.keep(list("Documents/ThornSinCh1", "Documents/My Games")));
-        assertEquals(list(), owners.keep(list("Documents/Thorn Sin 2"))); // the next game of the series
-        assertEquals(list(), new AgvnSaveOwners(sin, Collections.singletonList(game("Thorn Sin Fan Disc", "/f/Game.exe")))
-                .keep(list("Documents/Thorn Sin Fan Disc")));
+        assertEquals(list(), owners.keep(list("Documents/ThornSinCh1"))); // for lack of a better one: looked for again
         assertEquals(list(), owners.keep(list()));
+    }
+
+    @Test
+    public void aFolderOnlyCalledMuchLikeTheGameWillDoWhileThereIsNoBetter() {
+        AgvnSaveOwners.Game gta = game("GTA San Andreas", "/g/gta_sa.exe"), sky = game("The Elder Scrolls V Skyrim", "/s/TESV.exe"),
+                payne = game("Max Payne 2", "/m/MaxPayne2.exe"), first = game("Max Payne", "/o/MaxPayne.exe");
+        folders("Documents/GTA San Andreas User Files", "Documents/My Games/Skyrim", "Documents/Max Payne 2 Savegames", "Documents/My Games/Oblivion");
+        assertEquals(list("Documents/GTA San Andreas User Files"), found(gta, sky, payne));
+        assertEquals(list("Documents/My Games/Skyrim"), found(sky, gta, payne));
+        assertEquals(list("Documents/Max Payne 2 Savegames"), found(payne, first));
+        assertEquals(list(), found(first)); // the next game of a series, in the library or not
+        // the game it is more like has it, two that are as much like it share it
+        assertEquals(list(), found(game("GTA San", "/h/Game.exe"), gta));
+        assertEquals(list(), found(sky, game("Tội Lỗi", "/l/Skyrim.exe")));
+        assertEquals(list("Documents/GTA San Andreas User Files"), found(gta, game("GTA San Andreas v2", "/n/gta_sa.exe")));
+        // and once the game has one of its name, that is it
+        folders("Saved Games/GTA San Andreas");
+        assertEquals(list("Saved Games/GTA San Andreas"), found(gta));
     }
 
     @Test
     public void filesOfOtherGames() throws Exception {
         File unreal = tmp.newFolder("Project9");
-        AgvnSaveOwners owners = new AgvnSaveOwners(game("Thorn Sin", "/g/Game.exe"),
-                Arrays.asList(game("Red Moon", "/m/Moon.exe"), game("Saved", "/s/Game.exe"), unity("Trăng", "Studio", "Blue Moon"),
-                        new AgvnSaveOwners.Game("Nine", new File(unreal, "Run.exe"), unreal, "UNREAL")));
-        assertTrue(owners.anothers("Documents/My Games/Red Moon/save/1.sav"));
-        assertTrue(owners.anothers("AppData/LocalLow/Studio/Blue Moon/s.dat"));
-        assertTrue(owners.anothers("AppData/LocalLow/studio/blue moon/deep/er/s.dat"));
-        assertTrue(owners.anothers("AppData/Local/Project9/Saved/SaveGames/1.sav"));
-        assertFalse(owners.anothers("AppData/LocalLow/Studio/Green Moon/s.dat")); // of that maker, but whose is not known
-        assertFalse(owners.anothers("AppData/Local/ThornSin/Saved/1.sav")); // in the game's own folder
-        assertFalse(owners.anothers("AppData/Roaming/Studio X/1.sav")); // nobody's
-        assertFalse(owners.anothers("AppData/Local/Moon/1.sav")); // only a program's name: not for sure
-        assertFalse(owners.anothers("Documents/Red Moon")); // a file
+        AgvnSaveOwners owners = new AgvnSaveOwners(game("Thorn Sin", "/g/Game.exe"), Arrays.asList(game("Red Moon", "/m/Moon.exe"),
+                game("Saved", "/s/Game.exe"), unity("Trăng", "Studio", "Blue Moon"), game("GTA San Andreas", "/a/gta_sa.exe"),
+                game("Thorn", "/t/Game.exe"), new AgvnSaveOwners.Game("Nine", new File(unreal, "Run.exe"), unreal, "UNREAL")));
+        for (String anothers : list("Documents/My Games/Red Moon/save/1.sav", "AppData/LocalLow/Studio/Blue Moon/s.dat",
+                "AppData/LocalLow/studio/blue moon/deep/er/s.dat", "AppData/Local/Project9/Saved/SaveGames/1.sav",
+                "AppData/Local/Moon/1.sav", "Documents/GTA San Andreas User Files/GTASAsf1.b", "Red Moon/1.sav", "Thorn/1.sav"))
+            assertEquals(anothers, -1, owners.whose(anothers));
+        for (String own : list("AppData/Local/ThornSin/Saved/1.sav", "Documents/Thorn Sins/1.sav", "ThornSin/deep/er/Red Moon/1.sav"))
+            assertEquals(own, 1, owners.whose(own));
+        for (String unknown : list("AppData/LocalLow/Studio/Green Moon/s.dat", // of that maker, but whose is not known
+                "AppData/Roaming/Studio X/1.sav", "Saved Games/Studio X/1.sav", "Documents/Red Moon", "1.sav")) // two files
+            assertEquals(unknown, 0, owners.whose(unknown));
     }
 
     @Test

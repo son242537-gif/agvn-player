@@ -100,8 +100,8 @@
     <string name="agvn_ui_library_rescan_game">Pindai ulang lokasi save game</string>
     <string name="agvn_ui_library_backing_up">Mencadangkan…</string>
     <string name="agvn_ui_library_backup_done">Cadangan selesai: %1$d file.</string>
-    <string name="agvn_ui_library_backup_done_whole">Cadangan selesai: %1$d file. Folder save tersendiri tidak ditemukan, jadi seluruh profil Wine dicadangkan.</string>
-    <string name="agvn_ui_library_backup_done_whole_game">Cadangan selesai: %1$d file. Seluruh profil Wine dicadangkan karena folder save milik game ini tidak ditemukan.</string>
+    <string name="agvn_ui_library_backup_done_whole">Cadangan selesai: %1$d file. Aplikasi tidak yakin folder mana yang berisi save, jadi seluruh profil Wine dicadangkan.</string>
+    <string name="agvn_ui_library_backup_done_whole_game">Cadangan selesai: %1$d file. Seluruh profil Wine dicadangkan karena aplikasi tidak yakin folder mana yang berisi save game ini.</string>
     <string name="agvn_ui_library_backup_failed">Pencadangan gagal: %1$s</string>
     <string name="agvn_ui_library_unknown_error">kesalahan tidak diketahui</string>
     <string name="agvn_ui_library_backup_now">Cadangkan sekarang</string>

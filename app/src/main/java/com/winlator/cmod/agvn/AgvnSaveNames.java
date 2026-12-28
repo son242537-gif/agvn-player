@@ -24,7 +24,7 @@ final class AgvnSaveNames {
             + "pythonw java javaw renpy rpgrt rpgmaker rmmzgame wolf wolfrpg unity unreal unrealgame ue4game ue5game godot "
             + "gamemaker krkr krkr2 krkrz kirikiri tvpwin32 tvpwin64 siglusengine reallive bgi cmvs32 cmvs64 nscripter "
             + "advplayer tyrano tyranoscript flashplayer save saves savedata savegame savegames data user users userdata "
-            + "local roaming locallow documents microsoft temp");
+            + "local roaming locallow documents microsoft temp appdata savedgames");
     /** What a pack ("…-VIET-HOA-AGVN-PLAYER") or a build ("…-Win64-Shipping") adds at the end, besides AgvnGameTitle's. */
     private static final Set<String> ADDED = words("viet vi vh player sieu nhe full final crack cracked patched fixed steam "
             + "win windows win32 win64 x64 x86 shipping");
@@ -53,13 +53,22 @@ final class AgvnSaveNames {
         if (!key.isEmpty() && !COMMON.contains(key)) out.add(key);
     }
 
-    /** True when one name is the other and more ("Summer" and "Summer Days"), but not the next game of a series. */
-    static boolean related(Set<String> some, Set<String> others) {
-        for (String a : some) for (String b : others) if (longer(a, b) || longer(b, a)) return true;
-        return false;
+    /**
+     * How much two games', programs' or folders' names have in common: more when it is longer, and the most when they are
+     * the same. 0 when neither is the other and more ("Summer" and "Summer Days"), or one is the next game of a series.
+     */
+    static int related(Set<String> some, Set<String> others) {
+        int most = 0;
+        for (String a : some) for (String b : others) {
+            if (a.equals(b)) most = Math.max(most, 2 * a.length() + 1);
+            else if (longer(a, b) || longer(b, a)) most = Math.max(most, 2 * Math.min(a.length(), b.length()));
+        }
+        return most;
     }
 
     private static boolean longer(String name, String part) {
-        return part.length() >= 5 && name.contains(part) && !name.replace(part, "").matches("\\d+");
+        if (part.length() < 5 || !name.contains(part) || name.replace(part, "").matches("\\d+")) return false;
+        int end = name.indexOf(part) + part.length();
+        return end == name.length() || !Character.isDigit(name.charAt(end)); // "maxpayne2savegames" is not of "Max Payne"
     }
 }

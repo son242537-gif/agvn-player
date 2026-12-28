@@ -123,7 +123,7 @@ final class AgvnSavePutBack {
         File to = AgvnSaveTransfer.targetFor(places, entry);
         lightOnly |= AgvnRenpySaves.light(entry) && !light && to != null;
         String rel = inProfile(entry);
-        if (to != null || rel == null || !all || owners.anothers(rel)) return to;
+        if (to != null || rel == null || !all || owners.whose(rel) < 0) return to;
         to = AgvnSaveBackups.target(profile, rel);
         if (to != null && to.isFile()) outside.put(to, entry);
         return to;

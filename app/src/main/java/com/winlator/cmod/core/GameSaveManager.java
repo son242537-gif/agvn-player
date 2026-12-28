@@ -154,6 +154,8 @@ public final class GameSaveManager {
             }
 
             List<String> roots = getSaveRoots(shortcut);
+            // AGVN: a folder only called much like the game may be a wrong guess, and the player's own backup misses nothing
+            if (!automatic) roots = AgvnSaveOwners.of(shortcut).keep(roots);
             boolean wholeProfile = roots.isEmpty();
             if (automatic && wholeProfile) {
                 return new BackupResult(false, null, 0, false, "Không tìm thấy vị trí lưu riêng của game");
@@ -290,7 +292,7 @@ public final class GameSaveManager {
         return discover(profileDir(shortcut), AgvnSaveOwners.of(shortcut));
     }
 
-    /** AGVN: {@code game} says which folders are the game's, by its engine or by whole names, no longer by likeness. */
+    /** AGVN: {@code game} says which are the game's, by its engine or by whole names, and by likeness when none surely is. */
     public static List<String> discover(File profile, AgvnSaveOwners game) {
         if (!profile.isDirectory()) return Collections.emptyList();
 
@@ -324,7 +326,8 @@ public final class GameSaveManager {
             }
             if (!nested) kept.add(candidate.relPath);
         }
-        return game.withEngine(profile, kept);
+        List<String> sure = game.withEngine(profile, game.keep(kept));
+        return sure.isEmpty() ? kept : sure;
     }
 
     private static void scoreCandidate(File profile, File dir, AgvnSaveOwners game,

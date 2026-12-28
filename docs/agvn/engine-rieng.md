@@ -97,8 +97,13 @@ Anh Sơn quyết định ngày 02/10/2026:
   - Thư mục Windows (`AppData`, `Documents`, `Saved Games`) là của chung mọi game cùng container. Một thư mục trong đó
     là của game khi engine nói rõ chỗ (Unity, Unreal, Godot), hoặc khi tên nó đúng là tên game, tên thư mục game hay tên
     file chạy, sau khi bỏ dấu, số phiên bản và chữ nhóm phát hành thêm vào (`AgvnSaveNames`). Tên file chạy mà nhiều
-    game có (`Game.exe`, `nw.exe`...) không được tính, và thư mục của game khác trong thư viện thì không lấy, cả lúc
-    khôi phục bản sao lưu cả thư mục Windows (`AgvnSaveOwners`).
+    game có (`Game.exe`, `nw.exe`...) không được tính. Không có thư mục nào chắc chắn thì lấy tạm thư mục tên gần giống
+    ("GTA San Andreas User Files"), trừ "Sao lưu ngay": nút đó lấy cả thư mục Windows cho khỏi sót. Thư mục của game khác
+    trong thư viện thì không lấy, cả lúc khôi phục bản sao lưu cả thư mục Windows: khi engine, tên game, tên file chạy của
+    game kia nói vậy, hoặc tên thư mục giống game kia hơn (`AgvnSaveOwners`).
+  - Khôi phục bản sao lưu cả thư mục Windows thì trả lại mọi file, trừ file của Windows, file tạm, lối tắt của thư viện, và
+    những gì "Khôi phục" của bản 0.1.147 trở về trước từng bung nhầm vào đó (`agvn-save.txt`, `game/`, `profile/`,
+    `registry/`; `AgvnSaveBackups`).
 - **Nhận diện:** `GameExeResolver` đã nhận ra engine (`RENPY`, `RPGMAKER`). Cần thêm phần đọc phiên bản:
   - Ren'Py: `renpy/__init__.py` hoặc thư mục `lib/py3-*` / `lib/py2-*`.
   - RPG Maker: RGSS1, 2 hay 3, theo `Game.ini` và `RGSS*.dll`.

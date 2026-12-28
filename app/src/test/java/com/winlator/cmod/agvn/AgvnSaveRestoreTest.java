@@ -60,6 +60,24 @@ public class AgvnSaveRestoreTest {
     }
 
     @Test
+    public void savesOfOtherGamesStayAsTheyAre() throws Exception {
+        // by its title, by what its folder is called like, by its program
+        String[] theirs = {"Documents/Red Moon/1.sav", "Documents/GTA San Andreas User Files/GTASAsf1.b", "AppData/Local/ThornSin/1.sav"};
+        String own = "AppData/Roaming/Studio/save.dat";
+        for (String save : theirs) write(user(save), "10%");
+        write(user(own), "10%");
+        File backup = backup();
+        for (String save : theirs) write(user(save), "60%");
+        write(user(own), "60%");
+        AgvnSavePutBack game = game("", Collections.emptyList(), new AgvnSaveOwners.Game("Red Moon", new File("Game.exe"), null, ""),
+                new AgvnSaveOwners.Game("GTA San Andreas", new File("gta_sa.exe"), null, ""),
+                new AgvnSaveOwners.Game("Thorn Sin Remastered", new File("ThornSin.exe"), null, ""));
+        assertEquals(1, game.restore(backup, kept(1)));
+        for (String save : theirs) assertEquals(save, "60%", read(user(save)));
+        assertEquals("10%", read(user(own)));
+    }
+
+    @Test
     public void savesRightUnderTheUserFolderComeBack() throws Exception {
         for (String save : Arrays.asList("Zomboid/Saves/map.bin", ".prefs/studio/progress")) {
             write(user(save), "old");

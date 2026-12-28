@@ -109,8 +109,8 @@
     <string name="agvn_ui_library_rescan_game">Quét lại vị trí lưu game</string>
     <string name="agvn_ui_library_backing_up">Đang sao lưu…</string>
     <string name="agvn_ui_library_backup_done">Sao lưu xong: %1$d file.</string>
-    <string name="agvn_ui_library_backup_done_whole">Sao lưu xong: %1$d file. Không tìm thấy thư mục lưu riêng nên đã sao lưu cả hồ sơ Wine.</string>
-    <string name="agvn_ui_library_backup_done_whole_game">Sao lưu xong: %1$d file. Đã sao lưu cả hồ sơ Wine vì không tìm thấy thư mục lưu riêng của game.</string>
+    <string name="agvn_ui_library_backup_done_whole">Sao lưu xong: %1$d file. App không chắc save nằm ở thư mục nào nên đã sao lưu cả hồ sơ Wine.</string>
+    <string name="agvn_ui_library_backup_done_whole_game">Sao lưu xong: %1$d file. Đã sao lưu cả hồ sơ Wine vì app không chắc save của game nằm ở thư mục nào.</string>
     <string name="agvn_ui_library_backup_failed">Sao lưu thất bại: %1$s</string>
     <string name="agvn_ui_library_unknown_error">lỗi không rõ</string>
     <string name="agvn_ui_library_backup_now">Sao lưu ngay</string>

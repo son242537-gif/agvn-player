@@ -100,8 +100,8 @@
     <string name="agvn_ui_library_rescan_game">Rescan game save locations</string>
     <string name="agvn_ui_library_backing_up">Backing up…</string>
     <string name="agvn_ui_library_backup_done">Backup done: %1$d file(s).</string>
-    <string name="agvn_ui_library_backup_done_whole">Backup done: %1$d file(s). No separate save folder was found, so the whole Wine profile was backed up.</string>
-    <string name="agvn_ui_library_backup_done_whole_game">Backup done: %1$d file(s). The whole Wine profile was backed up because the game\'s own save folder was not found.</string>
+    <string name="agvn_ui_library_backup_done_whole">Backup done: %1$d file(s). The app is not sure which folder has the saves, so the whole Wine profile was backed up.</string>
+    <string name="agvn_ui_library_backup_done_whole_game">Backup done: %1$d file(s). The whole Wine profile was backed up because the app is not sure which folder has the game\'s saves.</string>
     <string name="agvn_ui_library_backup_failed">Backup failed: %1$s</string>
     <string name="agvn_ui_library_unknown_error">unknown error</string>
     <string name="agvn_ui_library_backup_now">Back up now</string>
