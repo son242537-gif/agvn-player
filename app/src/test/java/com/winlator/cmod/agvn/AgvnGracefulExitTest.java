@@ -69,6 +69,15 @@ public class AgvnGracefulExitTest {
         assertFalse("the menu asks", new AgvnGodotHost(null).asksToQuit());
     }
 
+    /** While ⏸ is on, the screen takes no touch outside the menu: neither button of the question did anything. */
+    @Test
+    public void aPausedGameRunsAgainBeforeTheQuestion() throws IOException {
+        String screen = read(new File("src/main/java/com/winlator/cmod/XServerDisplayActivity.java"));
+        String menuExit = screen.substring(screen.indexOf("btItemExit.setOnClickListener("));
+        int resumed = menuExit.indexOf("if (isPaused) btItemPause.callOnClick();");
+        assertTrue(resumed > 0 && resumed < menuExit.indexOf("AgvnGracefulExit.ask("));
+    }
+
     /** Yellow words on the light grey button of Android's oldest theme, which "Chạy nhẹ" has: nobody could read them. */
     @Test
     public void theQuestionsButtonsDoNotTakeTheGamesTheme() throws IOException {

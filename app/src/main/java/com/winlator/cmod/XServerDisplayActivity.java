@@ -1779,6 +1779,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         View btItemExit = findViewById(R.id.BTItemExit);
         if (btItemExit != null) {
             btItemExit.setOnClickListener(v -> {
+                if (isPaused) btItemPause.callOnClick(); // AGVN: under ⏸ the question's buttons would take no touch
                 drawerLayout.closeDrawers();
                 com.winlator.cmod.agvn.AgvnGracefulExit.ask(this, this::agvnExit); // AGVN: asked first, then as on a PC
             });

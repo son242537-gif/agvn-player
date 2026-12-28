@@ -455,7 +455,8 @@ Từ bản 0.1.39 (`AgvnGracefulExit`). Phiếu ngày 08/10/2026: khách cập n
   sắp hết RAM, và mọi "Mở lại game ngay" (màn hình đen, phim, khung hình, chuyển Wine, "Tự sửa lỗi"). Chỉ game mà Unity
   báo đã crash là tắt ngay (`agvnExitNow`).
 - **Hỏi trước khi thoát:** menu bên trái và menu "Chạy nhẹ" cũng hỏi "Thoát game?" như thanh trên game. Game Ren'Py
-  "Chạy nhẹ" tự hỏi, nên app không hỏi thêm; KiriKiri "Chạy nhẹ" dùng menu của engine.
+  "Chạy nhẹ" tự hỏi, nên app không hỏi thêm; KiriKiri "Chạy nhẹ" dùng menu của engine. Game PC đang tạm dừng (⏸) chạy
+  lại trước khi app hỏi: lúc tạm dừng, màn hình không nhận chạm, nên hai nút của câu hỏi cũng không bấm được.
 - **Game đứng hình:** quá 1,5 giây game chưa đóng thì app bỏ lớp che, hiện "Game chưa tự đóng" với nút "Tắt ngay". Game
   hỏi xác nhận ngay trong màn chơi (Ren'Py chạy bằng Windows) cũng trả lời được lúc đó; không trả lời thì hết 5 giây app
   tắt.
@@ -995,6 +996,8 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
 - [ ] Game cũ vẽ chữ bằng GDI (hộp thoại Wine, game RPG Maker 2003…): chữ vẫn đủ, không đổi sang dáng DejaVu Sans.
 - [ ] Game Windows: "✕ Thoát" trên thanh ⌨ ✎ 👁 ⛶ hiện thanh "Thoát game?"; "Chơi tiếp" để game chạy tiếp, "Thoát game"
       đưa về thư viện và không có hộp hỏi.
+- [ ] Game Windows đang tạm dừng (⏸ trong menu bên trái): "Thoát" trong menu đó cho game chạy lại và hiện thanh "Thoát
+      game?"; cả hai nút bấm được. "Chơi tiếp" thì chơi được ngay, và mục ⏸ trong menu trở về hình tạm dừng.
 - [ ] "Chạy nhẹ" game RPG Maker XP/VX/VX Ace, RPG Maker 2000/2003 và Godot: "Thoát" trong menu bên trái hiện thanh "Thoát
       game?", hai nút là chữ vàng trên nền nâu của thanh, đọc rõ, không có ô xám.
 - [ ] Game mở chậm (hơn 10 giây không vẽ, ví dụ game Unity trên máy yếu): lần mở sau, dòng trên góc phải ghi "Đang khởi
