@@ -69,6 +69,14 @@ class Gates(unittest.TestCase):
         self.assertEqual(0, code, said)
         self.assertIn("+17 MB", said)
 
+    def test_a_size_the_install_guide_does_not_name_is_said(self):
+        for size, right in ("khoảng 640 MB (có máy ghi 613 MB", False), ("khoảng 1 MB (có máy ghi 1 MB", True):
+            self.world.file("docs/agvn/release/HUONG-DAN-CAI-AGVN-PLAYER.txt", "- File nặng %s, vẫn là đủ)\n" % size)
+            self.world.commit()
+            code, said = self.rehearse()
+            self.assertEqual(0, code, said)
+            self.assertEqual(right, "Nhắc: hướng dẫn cài và trang tải ghi khoảng" not in said, said)
+
     def test_a_virus_in_the_apk_stops_it_until_that_alarm_is_known_to_be_false(self):
         ban_gia.make_apk(self.world.apk, 164, "0.1.149", holds=cong_cu_gia.SUSPECT)
         self.stops("- Trojan:Thu/Nghiem!x: AGVN-Player.apk->assets/data.bin", True)

@@ -3,18 +3,27 @@ agvn.io
 ==================================================
 
 AGVN Player giúp chơi game PC (Windows) trên điện thoại Android.
-Cần: Android 9 trở lên, chip Snapdragon (Adreno) là tốt nhất, RAM từ 6 GB,
+Cần: Android 9 trở lên, bản 64-bit; chip Snapdragon (Adreno) là tốt nhất, RAM từ 6 GB,
 bộ nhớ trống ít nhất 4 GB cộng dung lượng game.
+Không cài được: máy Android 8 trở xuống, và máy chạy Android 32-bit (thường là máy giá
+rẻ ít RAM, có khi vẫn còn mới).
 
 1. CÀI ỨNG DỤNG
 --------------------------------------------------
 - Tải file AGVN-Player.apk từ agvn.io, hoặc từ link chính thức (luôn là bản mới nhất):
   https://github.com/son242537-gif/agvn-player/releases/latest/download/AGVN-Player.apk
+- File nặng khoảng 640 MB (có máy ghi 613 MB, vẫn là đủ): nên dùng Wi-Fi, để màn hình
+  sáng, chờ trình duyệt báo tải xong rồi mới mở.
 - Mở file. Nếu điện thoại hỏi "Cho phép cài ứng dụng từ nguồn này?",
   bấm Cài đặt → bật "Cho phép từ nguồn này" → quay lại → Cài đặt.
 - Nếu Play Protect cảnh báo, chọn "Chi tiết" → "Vẫn cài đặt".
   (Ứng dụng không có quảng cáo, không thu thập dữ liệu.)
 - AGVN Player cài riêng, không ảnh hưởng Winlator hay ứng dụng khác bạn đang có.
+- Điện thoại báo "gói có vẻ không hợp lệ", hoặc "sự cố khi phân tích cú pháp gói":
+  thường là file tải dở. Xem dung lượng của nó, nhẹ hơn hẳn số ghi ở trên là tải dở.
+  Xoá file đó, rồi tải lại từ đầu bằng Chrome.
+- Điện thoại báo "không tương thích với điện thoại": máy chạy Android 32-bit, tải lại
+  cũng không cài được.
 
 2. MỞ LẦN ĐẦU
 --------------------------------------------------

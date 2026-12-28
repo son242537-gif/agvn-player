@@ -182,6 +182,14 @@ $utf8 = New-Object Text.UTF8Encoding($false)
 [IO.File]::WriteAllText((Resolve-Path $out).Path + "\ghi-chu.txt", $Notes, $utf8)
 $compared = $(if ($before) { "$($more.ToString('+0;-0;0')) MB so với bản $($before.Name) đang đăng" } else { "không đọc được bản đang đăng để so" })
 Write-Host "APK: $apk ($([math]::Round($size / 1MB)) MB, $compared)"
+# Players tell a download that broke off by the size the guide and the download page name: a wrong one misleads them
+$guide = "docs\agvn\release\HUONG-DAN-CAI-AGVN-PLAYER.txt"
+if ((Test-Path $guide) -and (Get-Content -Encoding UTF8 -Raw $guide) -match 'khoảng (\d+) MB \(có máy ghi' -and
+    [math]::Abs($size / 1e6 - [int]$Matches[1]) -gt 20) {
+    Write-Host ("Nhắc: hướng dẫn cài và trang tải ghi khoảng $($Matches[1]) MB, còn APK này nặng khoảng " +
+        "$([math]::Round($size / 1e6)) MB (có máy ghi $([math]::Round($size / 1MB)) MB). Sửa ở $guide, ở mục " +
+        "'Link tải cho người chơi' trong docs\agvn\cap-nhat-ung-dung.md, và trên agvn.io.") -ForegroundColor Yellow
+}
 if ($DryRun) {
     # The check that follows a release, rehearsed on a folder laid out like the releases page
     $stand = Join-Path (Resolve-Path $out).Path "trang-thu"

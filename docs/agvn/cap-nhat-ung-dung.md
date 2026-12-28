@@ -177,8 +177,23 @@ Link chạy được vì mọi release đều có file tên đúng `AGVN-Player.
 
 - Dùng làm nút "Tải AGVN Player" trên agvn.io, hoặc cho một địa chỉ ngắn như `agvn.io/tai` chuyển hướng về đây.
   Ra bản mới không phải đổi link.
-- Chrome hỏi "Tệp này có thể gây hại": chọn "Vẫn tải xuống". Mọi file APK tải từ web đều bị hỏi như vậy.
-- Mở link trong Facebook, Messenger hay Zalo mà không tải: bấm ⋮ → "Mở bằng trình duyệt", rồi bấm lại link.
+- Dung lượng ghi bằng tay ở hai chỗ, đoạn dưới đây và `release/HUONG-DAN-CAI-AGVN-PLAYER.txt`, rồi ở trang web. APK
+  lệch quá 20 MB so với số đó thì script đăng bản nhắc sửa.
+
+Chữ đặt cạnh nút tải trên agvn.io, chép nguyên sang trang đó. Phần lớn ca cài hỏng là do tệp tải dở từ trình duyệt:
+
+> - **Nặng khoảng 640 MB** (có máy ghi 613 MB, vẫn là đủ). Nên dùng Wi-Fi, để màn hình sáng, chờ trình duyệt báo tải
+>   xong rồi mới mở.
+> - **Máy cài được:** Android 9 trở lên, bản 64-bit, còn trống ít nhất 4 GB cộng dung lượng game. RAM từ 6 GB và chip
+>   Snapdragon là tốt nhất.
+> - **Máy không cài được:** Android 8 trở xuống, và máy chạy Android 32-bit (thường là máy giá rẻ ít RAM, có khi vẫn
+>   còn mới). Máy 32-bit thì lúc cài báo "không tương thích với điện thoại", tải lại cũng không cài được.
+> - **Chrome hỏi "Tệp này có thể gây hại":** chọn "Vẫn tải xuống". Mọi file APK tải từ web đều bị hỏi như vậy.
+> - **Bấm mà không tải** (đang mở trong Facebook, Messenger hay Zalo): bấm ⋮ → "Mở bằng trình duyệt", rồi bấm lại.
+> - **Cài mà báo "gói có vẻ không hợp lệ" hoặc "sự cố khi phân tích cú pháp gói":** thường là file tải dở. Xem dung
+>   lượng của nó, nhẹ hơn hẳn số ở trên là tải dở. Xoá file đó, rồi tải lại từ đầu bằng Chrome.
+> - **Đã có app rồi** thì không cần tải ở đây: trong app, vào Cài đặt → "Cập nhật ứng dụng". Đứt mạng thì app tải tiếp
+>   phần còn lại, và tự kiểm file trước khi cài.
 
 ## An toàn
 

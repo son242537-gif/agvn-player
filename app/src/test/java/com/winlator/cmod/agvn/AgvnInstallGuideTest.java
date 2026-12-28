@@ -3,6 +3,7 @@ package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -19,9 +20,12 @@ import java.util.regex.Pattern;
 /** The guide for installing the app, read before the app is there: it says what the app and the phone show today. */
 public class AgvnInstallGuideTest {
     private static final File GUIDE = new File("../docs/agvn/release/HUONG-DAN-CAI-AGVN-PLAYER.txt");
+    /** Holds the text for the download page. */
+    private static final File PAGE = new File("../docs/agvn/cap-nhat-ung-dung.md");
     /** What Android and Play Protect say, not the app. */
     private static final List<String> ANDROID = Arrays.asList("Cho phép cài ứng dụng từ nguồn này?", "Chi tiết",
-            "Vẫn cài đặt", "+");
+            "Vẫn cài đặt", "gói có vẻ không hợp lệ", "sự cố khi phân tích cú pháp gói",
+            "không tương thích với điện thoại", "+");
 
     @Test
     public void quotedLabelsAreTheAppsOwn() throws IOException {
@@ -44,6 +48,28 @@ public class AgvnInstallGuideTest {
     @Test
     public void namesNoVersion() throws IOException {
         assertFalse(Pattern.compile("0\\.1\\.\\d").matcher(read(GUIDE)).find());
+    }
+
+    /** Android 9 (28) and 64-bit ARM only: what the APK is built for. */
+    @Test
+    public void namesThePhonesThatCannotInstall() throws IOException {
+        String gradle = read(new File("build.gradle"));
+        assertTrue(gradle.matches("(?s).*minSdkVersion 28\\s.*abiFilters 'arm64-v8a'\\s.*"));
+        for (File file : Arrays.asList(GUIDE, PAGE)) {
+            String text = read(file);
+            assertTrue(file.getName(), text.contains("Android 9 trở lên, bản 64-bit"));
+            assertTrue(file.getName(), text.contains("Android 8 trở xuống, và máy chạy Android 32-bit"));
+        }
+    }
+
+    /** Some phones count 1024 KB to a MB: who reads the smaller number must not take the file for a cut-off one. */
+    @Test
+    public void bothNameTheSameSize() throws IOException {
+        Pattern size = Pattern.compile("khoảng (\\d+) MB\\W+có máy ghi (\\d+) MB");
+        Matcher guide = size.matcher(read(GUIDE)), page = size.matcher(read(PAGE));
+        assertTrue(guide.find() && page.find());
+        assertEquals(guide.group(), page.group().replace("**", ""));
+        assertEquals(Integer.parseInt(guide.group(1)) * 1e6 / (1 << 20), Integer.parseInt(guide.group(2)), 5);
     }
 
     private static String read(File file) throws IOException {
