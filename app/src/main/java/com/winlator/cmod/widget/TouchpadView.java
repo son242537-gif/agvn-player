@@ -18,6 +18,7 @@ import android.widget.FrameLayout;
 import androidx.preference.PreferenceManager;
 
 import com.winlator.cmod.R;
+import com.winlator.cmod.agvn.AgvnTouchDrag;
 import com.winlator.cmod.core.AppUtils;
 import com.winlator.cmod.math.Mathf;
 import com.winlator.cmod.math.XForm;
@@ -139,6 +140,7 @@ public class TouchpadView extends View {
         private int lastX;
         private int lastY;
         private final long touchTime;
+        private boolean dragging; // AGVN: it drags something in the game (agvn/AgvnTouchDrag)
 
         public Finger(float x, float y) {
             float[] transformedPoint = XForm.transformPoint(xform, x, y);
@@ -247,6 +249,12 @@ public class TouchpadView extends View {
         return count;
     }
 
+    /** AGVN: a finger down here drags something in the game, the button still held (agvn/AgvnTouchDrag). */
+    private boolean agvnDragging() {
+        for (Finger finger : fingers) if (finger != null && finger.dragging) return xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT);
+        return false;
+    }
+
     private void resetTouchscreenTimeout() {
         //Log.d("TouchpadView", "Touch detected, resetting timeout.");
         if (timeoutHandler != null && hideControlsRunnable != null) {
@@ -342,6 +350,7 @@ public class TouchpadView extends View {
                 for (int i = 0; i < MAX_FINGERS; i++) {
                     if (i == pointerId || event.findPointerIndex(i) < 0) dropFinger(i);
                 }
+                if (agvnDragging()) return true; // AGVN: one landing beside a finger that drags waits until it lifts
                 fingers[pointerId] = new Finger(event.getX(actionIndex), event.getY(actionIndex));
                 numFingers = countFingers();
                 xServer.agvnLook.fingerDown(); // AGVN
@@ -612,6 +621,18 @@ public class TouchpadView extends View {
         }
 
         if (!scrolling && numFingers <= 2 && !skipPointerMove) {
+            // AGVN: from here on the finger drags, alone (agvn/AgvnTouchDrag). With the simulated touchscreen the other one
+            // would pull the pointer to itself: it is forgotten, and this one lets the button go. On a touchpad that other
+            // finger, lying there, is what makes the drag
+            if (!finger1.dragging && AgvnTouchDrag.begins(xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT),
+                    finger1.travelDistance(), agvnTapSlop(), System.currentTimeMillis() - finger1.touchTime)) {
+                finger1.dragging = true;
+                if (simTouchScreen && finger2 != null) {
+                    if (fingerPointerButtonLeft != null) fingerPointerButtonLeft = finger1;
+                    for (byte i = 0; i < MAX_FINGERS; i++) if (fingers[i] == finger2) fingers[i] = null;
+                    numFingers = countFingers();
+                }
+            }
             int dx = finger1.deltaX();
             int dy = finger1.deltaY();
 
