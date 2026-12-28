@@ -125,14 +125,19 @@ Script làm những việc sau:
    Python và node), rồi bài thử Java cùng lượt dựng APK ký bằng khoá phát hành (`-PagvnRequireReleaseSigning=true`).
 4. Kiểm APK vừa dựng: ký đúng khoá ghi ở `release_cert_sha256` trong `scripts/agvn/pins.txt`, đúng tên gói và mã phiên
    bản, không nặng hơn bản đang đăng quá 15 MB. Bản nào cần nặng hơn thật thì thêm `-TangToiDa <số MB>`.
-5. Tạo `build\agvn-update\AGVN-Player.apk` và `agvn-update.txt` (mã, tên, đường tải, dung lượng,
+5. Quét virus bằng Windows Defender: APK và ba gói app tải thêm khi cần (Proton 10, Proton 11, Wine Mono), khoảng năm
+   phút. Có cảnh báo thì dừng, nói tên cảnh báo và tệp nào bị báo. Quét không được cũng dừng, không coi là sạch: trước
+   mỗi lần quét, script thử máy quét bằng một tệp mẫu vô hại. Các tệp được chép tạm sang `C:\Users\Public` để quét, vì
+   tệp nằm trong `C:\_gamesafe_work` (Dev Drive) thì Defender báo sạch mà không xem. Kiểm kỹ rồi và chắc là báo nhầm thì
+   chạy lại, thêm `-ChoQuaQuet "<tên cảnh báo>"`; cảnh báo tên khác vẫn làm script dừng.
+6. Tạo `build\agvn-update\AGVN-Player.apk` và `agvn-update.txt` (mã, tên, đường tải, dung lượng,
    SHA-256, ghi chú).
-6. Đăng release `v<phiên bản>`. Release được tạo ở dạng nháp, tải đủ hai file lên rồi mới công bố. Nhờ vậy điện
+7. Đăng release `v<phiên bản>`. Release được tạo ở dạng nháp, tải đủ hai file lên rồi mới công bố. Nhờ vậy điện
    thoại không bao giờ thấy thông tin trỏ tới một APK chưa có.
-7. Kiểm lại như một điện thoại (`kiem-ban-dang.ps1`): đọc `agvn-update.txt` ở địa chỉ công khai, tải APK nó chỉ, so
+8. Kiểm lại như một điện thoại (`kiem-ban-dang.ps1`): đọc `agvn-update.txt` ở địa chỉ công khai, tải APK nó chỉ, so
    dung lượng, SHA-256, khoá ký, mã phiên bản, và link tải chung. Hỏng thì script nói hỏng gì và lệnh rút bản đó.
 
-Bước nào từ 1 tới 5 hỏng thì script dừng ngay, chưa có gì lên GitHub. `-DryRun` cũng qua đủ các bước đó.
+Bước nào từ 1 tới 6 hỏng thì script dừng ngay, chưa có gì lên GitHub. `-DryRun` cũng qua đủ các bước đó.
 
 Muốn cài bằng cáp thì dùng đúng APK trong `build\agvn-update`. Bản dựng tay bằng `gradlew` cũng dùng mã trong
 `gradle.properties`, nhưng chỉ ký khoá phát hành khi tìm thấy `keystore.properties`. Không có thì nó ký khoá debug,

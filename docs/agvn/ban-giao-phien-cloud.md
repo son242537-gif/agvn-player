@@ -21,9 +21,10 @@ phải tệp này.
   3. chạy đủ kiểm thử Java, Python, Ruby;
   4. commit "chore(release): prepare AGVN Player X (code N)", đẩy lên, rồi đưa anh khối lệnh PowerShell.
 - Script phát hành từ chối khi PC còn thiếu commit so với GitHub, khi mã phiên bản không lớn hơn bản đã đăng (tính cả
-  bản thử), khi tag đã có, khi còn tệp chưa commit, và khi APK sai khoá hoặc phình quá 15 MB. Nó chạy mọi bài thử (Java,
-  game web, Python) **trên Windows**: một bài hỏng là dừng. Đăng xong nó tải lại bản đó để kiểm. Bản lỗi thì rút bằng
-  `tools\agvn\rut-ban.ps1 -Ban <bản>`: chỉ cứu máy chưa cập nhật (xem `cap-nhat-ung-dung.md`).
+  bản thử), khi tag đã có, khi còn tệp chưa commit, và khi APK sai khoá, phình quá 15 MB hoặc bị Windows Defender báo.
+  Nó chạy mọi bài thử (Java, game web, Python) **trên Windows**: một bài hỏng là dừng. Đăng xong nó tải lại bản đó để
+  kiểm. Bản lỗi thì rút bằng `tools\agvn\rut-ban.ps1 -Ban <bản>`: chỉ cứu máy chưa cập nhật (xem
+  `cap-nhat-ung-dung.md`).
 - Anh đã dặn: "làm chậm mà chắc", và "đừng đợi anh nữa lâu quá". Việc nào không cần anh quyết thì cứ làm tiếp.
 - Luật anh nhắc nhiều lần: lỗi của app thì sửa app, không sửa game cho vừa app.
 

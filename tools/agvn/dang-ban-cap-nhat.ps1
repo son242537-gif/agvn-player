@@ -17,7 +17,8 @@
   - Ghi chú lấy từ docs\agvn\release\ghi-chu-phat-hanh-v<phiên bản>.txt, hoặc từ -Notes / -NotesFile.
 
   Script dừng, không đăng gì, khi còn tệp chưa commit, có bài thử hỏng (Java, game web, Python), APK không ký bằng khoá
-  ghi trong scripts\agvn\pins.txt, hoặc nặng hơn bản đang đăng quá -TangToiDa MB. -DryRun cũng qua đủ các bước này.
+  ghi trong scripts\agvn\pins.txt, nặng hơn bản đang đăng quá -TangToiDa MB, hoặc Windows Defender báo gì trong APK và
+  các gói tải thêm. -DryRun cũng qua đủ các bước này.
 
   Đăng xong, script tải lại bản đó như một điện thoại để kiểm (kiem-ban-dang.ps1). Bản lỗi thì rút: rut-ban.ps1.
 
@@ -37,6 +38,7 @@ param(
     [switch]$BanThu,
     [switch]$DryRun,
     [int]$TangToiDa = 15,
+    [string]$ChoQuaQuet,   # tên cảnh báo virus đã kiểm và chắc là báo nhầm, nhiều tên thì cách nhau bằng dấu ;
     [string]$MayChu   # thư mục đóng vai trang phát hành khi diễn tập (tools\agvn\tests\test_dang_ban.py)
 )
 # Errors are checked one by one: with "Stop", Windows PowerShell 5.1 turns any stderr line of git/gh into a failure
@@ -153,6 +155,22 @@ if ($wrong) { Stop-With "Không đăng được APK này: $wrong." }
 # An APK that grew this much was most likely given something by mistake: a package twice, a library with its debug data
 $more = $(if ($before) { [math]::Ceiling(($size - $before.Size) / 1MB) } else { 0 })
 if ($more -gt $TangToiDa) { Stop-With "APK nặng hơn bản $($before.Name) đang đăng $more MB, quá mức $TangToiDa MB. Xem trong APK có gì mới. Nếu đúng là cần thì chạy lại, thêm: -TangToiDa $more" }
+# What players download is scanned before it goes out: the APK, and the packages the app fetches later (thanh-phan-1)
+$goods = @($apk)
+foreach ($part in "app\src\main\assets\agvn\proton-10.0-4-arm64ec.wcp", "app\src\main\assets\wine-mono-9.3.1-x86.tar.xz",
+    "app\agvn-downloads\proton-11.0-3-arm64ec.wcp") {
+    if (Test-Path $part) { $goods += $part }
+    else { Write-Host "Không quét được gói $(Split-Path $part -Leaf): máy này không có tệp $part" -ForegroundColor Yellow }
+}
+Write-Host "Quét virus $($goods.Count) tệp bằng Windows Defender (khoảng năm phút)..." -ForegroundColor Cyan
+$found = @(Find-Virus $goods | Where-Object { $_.Name -notin ($ChoQuaQuet -split ';') })
+if ($found) {
+    # one line for each threat in each file
+    $list = $found | Group-Object { "$($_.Name) $(($_.Place -split '->')[0])" } | ForEach-Object {
+        "- $($_.Group[0].Name): $($_.Group[0].Place)$(if ($_.Count -gt 1) { " và $($_.Count - 1) chỗ nữa trong tệp đó" })" }
+    $names = @($found.Name | Select-Object -Unique) -join ';'
+    Stop-With "Quét virus không qua, chưa đăng gì:`n$($list -join "`n")`nPhải biết rõ vì sao trước đã. Đã kiểm cách khác và chắc là không sao thì mới chạy lại, thêm: -ChoQuaQuet `"$names`""
+}
 $lines = @("# AGVN Player: thông tin bản cập nhật cho mục Cập nhật ứng dụng", "versionCode=$code", "versionName=$buildName",
     "apk=$Releases/download/$tag/$apkName", "size=$size", "sha256=$hash")
 foreach ($line in ($Notes -split "`r?`n")) { if ($line.Trim()) { $lines += "notes=$($line.Trim())" } }

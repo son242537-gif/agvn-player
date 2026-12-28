@@ -92,3 +92,39 @@ function Test-Apk($apk, $code, $name) {
         return "APK là $($Matches[1]) $($Matches[3]) (mã $($Matches[2])), không phải com.agvn.player $name (mã $code)"
     }
 }
+
+# What Windows Defender says of files that players will download: a Name and a Place for each find, nothing when all are
+# clean. A scan that could not be made is a find too ("khong-quet-duoc"), never "clean".
+function Find-Virus([string[]]$files) {
+    $unseen = { param($why) [pscustomobject]@{ Name = "khong-quet-duoc"; Place = $why } }
+    $scanner = @(Get-ChildItem "$env:ProgramFiles\Windows Defender\MpCmdRun.*" -ErrorAction SilentlyContinue)[0]
+    if (-not $scanner) { return & $unseen "máy này không có Windows Defender" }
+    # A file on a Dev Drive (C:\_gamesafe_work is one) Defender calls clean without a look. So the files are copied to a
+    # folder outside it, and there the harmless sample made for trying scanners (EICAR) must be found first.
+    $box = "$env:PUBLIC\agvn-quet-$([guid]::NewGuid().ToString('N'))"
+    New-Item -ItemType Directory $box -ErrorAction Stop | Out-Null
+    try {
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        $zip = [IO.Compression.ZipFile]::Open("$box\mau.apk", "Create")
+        $sample = New-Object IO.StreamWriter ($zip.CreateEntry("mau.com").Open())
+        $sample.Write('X5O!P%@AP[4\PZX54(P^)7CC)7}$' + 'EICAR-STANDARD-' + 'ANTIVIRUS-TEST-FILE!' + '$H+H*')
+        $sample.Dispose()
+        $zip.Dispose()
+        $said = @(& $scanner.FullName -Scan -ScanType 3 -File $box -DisableRemediation)
+        if ($LASTEXITCODE -eq 0 -or -not ($said -match 'EICAR')) {
+            return & $unseen "Windows Defender không nhận ra tệp mẫu ($($said -join ' '))"
+        }
+        Remove-Item "$box\mau.apk" -ErrorAction Stop
+        Copy-Item $files $box -ErrorAction Stop
+        $said = @(& $scanner.FullName -Scan -ScanType 3 -File $box -DisableRemediation)
+        if ($LASTEXITCODE -eq 0) { return }
+        $found = foreach ($line in $said) {
+            if ($line -match '^Threat\s+: (.+)') { $name = $Matches[1].Trim() }
+            elseif ($line -match '^\s+file\s+: (.+)') {
+                [pscustomobject]@{ Name = $name; Place = $Matches[1].Replace("$box\", "") }
+            }
+        }
+        if ($found) { return $found }
+        return & $unseen "Windows Defender quét không xong ($($said -join ' '))"
+    } finally { Remove-Item $box -Recurse -Force }
+}

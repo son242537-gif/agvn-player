@@ -8,6 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ban_gia  # noqa: E402
+import cong_cu_gia  # noqa: E402
 
 
 @unittest.skipUnless(ban_gia.READY, "needs Windows PowerShell and git")
@@ -27,6 +28,7 @@ class Gates(unittest.TestCase):
         self.assertEqual(built, "assembleRelease" in self.world.said("gradlew"), said)
         version_file = os.path.join(self.world.source, "build", "agvn-update", "agvn-update.txt")
         self.assertFalse(os.path.exists(version_file), "nothing to publish is left behind")
+        self.assertEqual([], os.listdir(self.world.env["PUBLIC"]), "the copies made for the scanner are gone")
 
     def test_a_clean_release_goes_through(self):
         self.world.file("ghi-chu-rieng.txt", "a note beside the sources, not in the APK\n")
@@ -65,6 +67,27 @@ class Gates(unittest.TestCase):
         code, said = self.rehearse("-TangToiDa", "17")
         self.assertEqual(0, code, said)
         self.assertIn("+17 MB", said)
+
+    def test_a_virus_in_the_apk_stops_it_until_that_alarm_is_known_to_be_false(self):
+        ban_gia.make_apk(self.world.apk, 164, "0.1.149", holds=cong_cu_gia.SUSPECT)
+        self.stops("- Trojan:Thu/Nghiem!x: AGVN-Player.apk->assets/data.bin", True)
+        self.stops("- Trojan:Thu/Nghiem!x: AGVN-Player.apk", True, "-ChoQuaQuet", "Trojan:Thu/Khac")
+        code, said = self.rehearse("-ChoQuaQuet", "'Trojan:Thu/Khac;Trojan:Thu/Nghiem!x'")
+        self.assertEqual(0, code, said)
+
+    def test_a_virus_in_a_package_the_app_downloads_later_stops_it(self):
+        self.world.file("app/agvn-downloads/proton-11.0-3-arm64ec.wcp", cong_cu_gia.SUSPECT)
+        self.world.file("app/src/main/assets/wine-mono-9.3.1-x86.tar.xz", cong_cu_gia.SUSPECT)
+        self.world.commit()
+        self.stops("- Trojan:Thu/Nghiem!x: proton-11.0-3-arm64ec.wcp\n"
+                   "- Trojan:Thu/Nghiem!x: wine-mono-9.3.1-x86.tar.xz\n", True)
+
+    def test_a_scanner_that_does_not_scan_never_means_clean(self):
+        for how in ("mu", "hong"):
+            self.world.env["AGVN_GIA_QUET"] = how
+            self.stops("- khong-quet-duoc: Windows Defender không nhận ra tệp mẫu", True)
+        os.remove(os.path.join(self.world.env["ProgramW6432"], "Windows Defender", "MpCmdRun.cmd"))
+        self.stops("- khong-quet-duoc: máy này không có Windows Defender", True)
 
 
 @unittest.skipUnless(ban_gia.READY, "needs Windows PowerShell and git")

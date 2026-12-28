@@ -1,5 +1,6 @@
-"""The programs the release scripts call, made up for their tests (ban_gia.py): the GitHub CLI, the Gradle wrapper and
-the Android SDK's apksigner and aapt2. python cong_cu_gia.py <program> <arguments>, in the world AGVN_BAN_GIA names.
+"""The programs the release scripts call, made up for their tests (ban_gia.py): the GitHub CLI, the Gradle wrapper, the
+Android SDK's apksigner and aapt2, Windows Defender. python cong_cu_gia.py <program> <arguments>, in the world
+AGVN_BAN_GIA names.
 """
 import json
 import os
@@ -8,6 +9,7 @@ import sys
 import zipfile
 
 REHEARSAL = "dien-tap/khong-co-that"  # the repository every command to GitHub must name in a rehearsal
+SUSPECT = "tep nay coi nhu co virus"  # what the made-up scanner takes for a virus, beside the sample of real ones
 
 
 def load(root):
@@ -88,6 +90,30 @@ def gh(root, args):
     if state["latest"] not in normal:
         state["latest"] = normal[-1] if normal else ""
     save(root, state)
+
+
+def MpCmdRun(root, args):
+    """Windows Defender scanning a folder. AGVN_GIA_QUET: "mu" calls everything clean, "hong" cannot scan."""
+    folder, how = args[args.index("-File") + 1], os.environ.get("AGVN_GIA_QUET")
+    if how == "hong":
+        print("CmdTool: Failed with hr = 0x80508023. Check C:\\MpCmdRun.log for more information")
+        return 2
+    found = []
+    for name in [] if how == "mu" else sorted(os.listdir(folder)):
+        path = os.path.join(folder, name)
+        with open(path, "rb") as f:
+            inside = {"": f.read()}
+        if zipfile.is_zipfile(path):
+            with zipfile.ZipFile(path) as z:
+                inside = {"->" + part: z.read(part) for part in z.namelist()}
+        for part, data in inside.items():
+            for word, threat in ("EICAR-STANDARD", "Virus:DOS/EICAR_Test_File"), (SUSPECT, "Trojan:Thu/Nghiem!x"):
+                if word.encode() in data:
+                    found.append("Threat                  : %s\nResources               : 1 total\n"
+                                 "    file                : %s%s" % (threat, path, part))
+    print("Scanning %s found %s threats." % (folder, len(found) or "no"))
+    print("\n".join(found))
+    return 2 if found else 0
 
 
 def gradlew(root, args):

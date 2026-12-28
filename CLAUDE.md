@@ -153,8 +153,9 @@ powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -Ban
   Android only installs a higher code over the installed one.
 - It also writes the player-facing notes to `docs/agvn/release/ghi-chu-phat-hanh-v<version>.txt`.
 - The script stops before anything is uploaded when a file is not committed, a test fails (Java, web games, Python: they
-  all run on Windows there), the APK is not signed with the key pinned as `release_cert_sha256`, or it is over 15 MB
-  larger than the published one. Afterwards it reads the release back as a phone does (`kiem-ban-dang.ps1`).
+  all run on Windows there), the APK is not signed with the key pinned as `release_cert_sha256`, it is over 15 MB
+  larger than the published one, or Windows Defender finds something in it or in the packages the app downloads later.
+  Afterwards it reads the release back as a phone does (`kiem-ban-dang.ps1`).
 - Taking a bad version back: `tools\agvn\rut-ban.ps1 -Ban <version>` makes the one before it the latest again (a test
   build is offered to nobody any more). It helps only phones that have not updated yet; the others need a higher code.
 - The public download link is fixed (maintainer's decision, 2026-10-01):

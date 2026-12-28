@@ -34,10 +34,10 @@ def sha256(path):
         return hashlib.sha256(f.read()).hexdigest()
 
 
-def make_apk(path, code, name, key=KEY, megabytes=0):
+def make_apk(path, code, name, key=KEY, megabytes=0, holds=""):
     """A zip whose comment holds what the made-up apksigner and aapt2 say of it."""
     with zipfile.ZipFile(path, "w") as z:
-        z.writestr("assets/data.bin", os.urandom(1024) + bytes(megabytes << 20))
+        z.writestr("assets/data.bin", os.urandom(1024) + bytes(megabytes << 20) + holds.encode())
         z.comment = json.dumps({"code": code, "name": name, "key": key, "package": "com.agvn.player"}).encode()
 
 
@@ -59,10 +59,14 @@ class World:
         self.program(os.path.join(root, "bin"), "gh.cmd")
         for tool in ("apksigner.bat", "aapt2.bat"):
             self.program(os.path.join(root, "sdk", "build-tools", "35.0.0"), tool)
+        self.program(os.path.join(root, "programs", "Windows Defender"), "MpCmdRun.cmd")
+        os.makedirs(os.path.join(root, "public"))
         without_gh = [f for f in os.environ["PATH"].split(os.pathsep) if not shutil.which("gh", path=f)]
         path = [os.path.join(root, "bin"), os.path.dirname(sys.executable)] + without_gh
         self.env = dict(os.environ, PATH=os.pathsep.join(path), ANDROID_HOME=os.path.join(root, "sdk"),
                         AGVN_BAN_GIA=root, AGVN_KEYSTORE_PROPS=os.path.join(root, "none"),
+                        # Windows gives a 64-bit program its ProgramFiles from this one
+                        ProgramW6432=os.path.join(root, "programs"), PUBLIC=os.path.join(root, "public"),
                         GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
         self.git("init", "-q", "-b", "main")
         self.commit()
