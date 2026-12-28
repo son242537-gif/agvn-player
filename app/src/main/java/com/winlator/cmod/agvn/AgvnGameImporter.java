@@ -178,6 +178,7 @@ public final class AgvnGameImporter {
         shortcut.genUUID();
         PreLaunchCheck.applyUeConfig(ctx, shortcut);
         AgvnGameIcons.write(container, c.gameDir, c.engine, exeFile, name);
+        AgvnNoMedia.mark(ctx, c.gameDir); // its pictures stay out of the phone's Gallery
         return desktopFile;
     }
 
