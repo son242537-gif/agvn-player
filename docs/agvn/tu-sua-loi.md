@@ -405,8 +405,20 @@ cú chạm.
   như trước. Chế độ chuột tương đối của Winlator vẫn như cũ. (Từ bản 0.1.71 mọi game mở bằng `agvn-winhandler.exe`, xem
   "Kéo ngón tay xoay camera, và bàn phím cho ô nhập chữ".)
 - **Nhật ký:** `su-kien.txt` có dòng `Chạm gửi như chuột thật, có raw input (qua agvn-winhandler.exe): …` và lý do.
-- **Chưa đo trên máy:** Wine của app (Proton 9, Proton 10) tạo `WM_INPUT` từ `SendInput` theo cách của Windows. Chế độ
-  chuột tương đối của Winlator cũng dựa vào điều này. Cần thử Open At Nine để chốt.
+- **Đã đo với Proton 9:** Wine tạo `WM_INPUT` từ `SendInput` theo cách của Windows. Nhật ký ngày 07/11/2026 (POCO F8 Pro,
+  bản 0.1.85, Unity 2021.3.14f1): Input System nhận được cú chạm qua raw input. Proton 10 chưa đo.
+- **Kéo ngón tay mà game tưởng đã nhả (Unity từ 6000.0.58f2 chạy Proton 9; sửa sau bản 0.1.148, chưa thử máy):** Unity
+  từ bản đó lấy chuột qua tin nhắn con trỏ của Windows (`EnableMouseInPointer`) và đọc nút đang giữ trong từng tin.
+  Proton 9 gửi tin dời chuột (`WM_POINTERUPDATE`) không kèm nút nào, nên thanh trượt dừng và lá bài rơi về chỗ cũ ngay
+  lần dời đầu tiên, dù cú chạm đi bằng raw input hay sự kiện X. Nhật ký ngày 26/11/2026 (POCO F8 Pro, bản 0.1.102,
+  Unity 6000.3.11f1): 155 trong 158 lần dời của chín cú kéo bị báo là đã nhả. Vị trí vẫn theo ngón: 23 lần dời tới trễ
+  hơn con trỏ, nhiều nhất 72 điểm ảnh. Unity cũ hơn không dùng tin nhắn này.
+  - Wine đã sửa ở commit `b94237cd3486`; Proton 10 và 11 có sẵn. `AgvnWinePointer` làm đúng như vậy với `win32u.so` của
+    Proton 9 lúc mở game: thay 25 lệnh trong hàm gửi tin con trỏ, và chỉ khi tệp đúng là bản app mang theo (so
+    SHA-256). Chạy bằng trình giả lập ARM64, tin gửi ra giống hệt Proton 10 với mọi kiểu nhấn, dời, nhả và mọi nút.
+    Game không xin tin nhắn con trỏ thì không chạy tới các lệnh đó.
+  - `su-kien.txt` ghi một lần `Wine Proton 9: đã sửa chỗ báo nút chuột (win32u.so)…`. Muốn một game chạy với Proton 9 như
+    cũ thì đặt biến môi trường `AGVN_WINE_POINTER=0` cho game.
 
 ## Thư mục game có dấu (game Windows)
 
@@ -1114,6 +1126,12 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
       `AGVN-cheat.log` cạnh exe: có `-> Input moi THAY` từ cú chạm đầu, không có dòng
       `doi giao dien game sang chuot kieu cu`. Kéo thả (thanh trượt âm lượng) và giữ chạm vẫn đúng chỗ ngón tay.
 - [ ] Bản 0.1.31, một game Unity khác có Input System (như bản GameHub Unity 6): bấm được nút menu bằng chạm.
+- [ ] Sau bản 0.1.148, một game Unity từ 6000.0.58f2 trở lên chạy Proton 9, trên POCO và trên một máy hãng khác: lần mở
+      đầu tiên `su-kien.txt` có `Wine Proton 9: đã sửa chỗ báo nút chuột (win32u.so)…`, lần sau không có nữa. Nhấn giữ
+      một thanh trượt hay một vật kéo được, dời ngón khoảng 20 lần rồi nhả: nó đi theo ngón tới lúc nhả. Bản có cheat
+      AGVN: ở dòng `cau chuot cham N: …` của nhật ký cheat, `sua nut` còn 0–2 (trước đây gần bằng số sự kiện). `sua vi tri`
+      ở phần lớn sự kiện với `lech max` lớn là vị trí sai: gửi nhật ký. Đối chứng: đặt cho game `AGVN_WINE_POINTER=0` và
+      `AGVN_TAT_SUA_VI_TRI=1` (cheat thôi tự sửa) rồi mở lại: `su-kien.txt` có `trả chỗ báo nút chuột…`, kéo lại bị rơi.
 - [ ] Bản 0.1.31, game RPG Maker, Ren'Py (qua Windows), KiriKiri và Unity kiểu cũ: `su-kien.txt` không có dòng "Chạm
       gửi như chuột thật"; bấm, kéo thả, giữ chuột như trước, không bị bấm đôi.
 - [ ] Bản 0.1.31, "Tự sửa lỗi" → "Chạm, bấm không ăn" ở một game Windows bất kỳ: có "Gửi cú chạm như chuột thật";
