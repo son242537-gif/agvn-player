@@ -153,6 +153,32 @@ public class AgvnEasyRpgRtpTest {
         assertFalse(AgvnEasyRpgRtp.offers(own, r, "", never));
     }
 
+    /**
+     * A game added before EasyRPG Player was in the app has no runner in its file until the start that moves it there.
+     * The checks before that start read the file, so the game opened without its RTP and was asked one start late.
+     */
+    @Test
+    public void anOlderGameIsAskedBeforeTheVeryStartThatMovesIt() throws Exception {
+        File game = tmp.newFolder("Older");
+        Files.write(new File(game, "RPG_RT.ldb").toPath(), database(0));
+        Files.write(new File(game, "RPG_RT.lmt").toPath(), new byte[1]);
+        Files.write(new File(game, "RPG_RT.ini").toPath(), "[RPG_RT]\r\n".getBytes(StandardCharsets.UTF_8));
+        String saved = "", maker = GameExeResolver.Engine.RPGMAKER.name();
+        assertEquals(AgvnHtmlGame.RUNNER_EASYRPG, AgvnLightRecheck.runner(saved, maker, null, game));
+        assertEquals("2000", AgvnEasyRpgRtp.wanted(game, tmp.newFolder("NoRtp")));
+        assertTrue(AgvnEasyRpgRtp.offers(game, AgvnRtpRecipe.parse(RECIPE), "", null));
+        // so the runner of this start is worked out once, before the checks, and each of them goes by it
+        String dir = "src/main/java/com/winlator/cmod/agvn/", check = source(dir + "PreLaunchCheck.java");
+        assertTrue(check.contains("String runner = AgvnLightRecheck.runner(shortcut);"));
+        assertTrue(check.contains("AgvnEasyRpgRtp.prepare(activity, shortcut, runner, () -> checks("));
+        assertTrue(check.contains("RamGuard.getRequiredRamMb(runner, pool)"));
+        assertTrue(check.contains("AgvnGameFilesCheck.run(activity, shortcut, runner, () -> check("));
+        assertTrue(source(dir + "AgvnEasyRpgRtp.java").contains("AgvnHtmlGame.RUNNER_EASYRPG.equals(runner)"));
+        for (String file : new String[] {"PreLaunchCheck", "AgvnEasyRpgRtp", "AgvnGameFilesCheck"}) {
+            assertFalse(file, source(dir + file + ".java").contains("getExtra(AgvnHtmlGame.EXTRA_RUNNER)"));
+        }
+    }
+
     @Test
     public void theOfferIsMadeBeforeAStartAndSaysWhatItIs() throws Exception {
         String dir = "src/main/java/com/winlator/cmod/agvn/";

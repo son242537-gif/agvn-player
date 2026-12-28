@@ -74,7 +74,7 @@ Player, và trước đây RTP của chúng phải chép tay vào `AGVN-Player/R
 **Khi nào app mời.** EasyRPG Player vẫn chạy game thiếu RTP, chỉ là mất hình hoặc mất nhạc, nên không có hộp lỗi để
 gắn nút. App mời ngay trước khi mở game từ thư viện, khi cả bốn điều sau đúng (`AgvnEasyRpgRtp`):
 
-1. game đang chạy bằng EasyRPG Player;
+1. game sắp chạy bằng EasyRPG Player, kể cả game cũ mà chính lần mở này chuyển sang (`AgvnLightRecheck`, 29/12/2026);
 2. game **tự nói nó cần RTP**: `RPG_RT.ini` không có `FullPackageFlag=1`. Đây cũng là cách `RPG_RT.exe` trên Windows
    quyết định có đòi RTP hay không. Game không có `RPG_RT.ini` thì không mời;
 3. máy chưa có RTP đó. RTP nào (2000 hay 2003) thì đọc từ cơ sở dữ liệu của game (`RPG_RT.ldb`: RPG Maker 2003 ghi
@@ -94,9 +94,8 @@ Hộp mời có hai nút: "Tải RTP (…)" và "Chơi không cần RTP". Bấm 
   giữ điều này.
 - Bấm "Hủy" lúc đang tải: hộp tiến độ ở lại (nút mờ đi) tới khi việc tải dừng hẳn, rồi game mới mở. Mạng treo thì có
   thể mất tới 30 giây.
-- Game 2000/2003 đang chạy bằng Windows: không mời (RTP tải về nằm ở nơi Wine không tìm). Game cũ tự chuyển sang
-  EasyRPG (`AgvnLightRecheck`, 29/12/2026) cũng không bị hỏi ở lần mở đó; từ lần sau, nhật ký của lần chơi trước quyết
-  định.
+- Game 2000/2003 đang chạy bằng Windows: không mời (RTP tải về nằm ở nơi Wine không tìm). Ngược lại, EasyRPG không tìm
+  RTP đã cài trong ổ C của Wine. Vì vậy game cũ tự chuyển sang EasyRPG được hỏi ngay trước lần mở đó, như game mới thêm.
 - `AGVN-Player/RTP` có tệp `.nomedia`, để hình và nhạc của RTP không hiện trong ứng dụng ảnh và nhạc của máy.
 
 Bản đầu (nhánh `agvn/p103-rtp-2000`) hỏi cả game đang chạy tốt, và lời mời đã từ chối luôn hiện lại vì EasyRPG ghi

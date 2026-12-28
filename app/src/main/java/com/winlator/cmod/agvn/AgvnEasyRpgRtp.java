@@ -131,11 +131,14 @@ final class AgvnEasyRpgRtp {
         return own(gameDir, r) < OWN_PERCENT;
     }
 
-    /** Before a library start (PreLaunchCheck): the offer, for a game on EasyRPG Player that wants an RTP. */
-    static void prepare(Activity a, Shortcut s, Runnable next) {
+    /**
+     * Before a library start (PreLaunchCheck): the offer, for a game on EasyRPG Player that wants an RTP. What this
+     * start runs it on is {@code runner} ({@link AgvnLightRecheck#runner(Shortcut)}): an older game that moves to
+     * EasyRPG Player now is asked now, as a new one is. It does not find an RTP installed in Wine's C: there.
+     */
+    static void prepare(Activity a, Shortcut s, String runner, Runnable next) {
         String declined = s.getExtra(EXTRA_DECLINED);
-        boolean ours = AgvnHtmlGame.RUNNER_EASYRPG.equals(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER))
-                && !"2".equals(declined);
+        boolean ours = AgvnHtmlGame.RUNNER_EASYRPG.equals(runner) && !"2".equals(declined);
         String dir = ours ? s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR) : null;
         File gameDir = dir == null || dir.isEmpty() ? null : new File(dir);
         File root = new File(SettingsFragment.DEFAULT_WINLATOR_PATH, AgvnRgssConfig.RTP_FOLDER);

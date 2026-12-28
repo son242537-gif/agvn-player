@@ -492,8 +492,8 @@ trên máy thật nào.**
      vẫn ở Windows. Vào "Cách chạy" đổi sang "Chạy nhẹ": mở bằng EasyRPG. Game cũ có phim (`Movie/*.avi`, `*.mpg`) thì
      vẫn mở bằng Windows như trước; xem phim có hiện ở đó không.
   8. Game cần RTP mà máy chưa có: từ bản 0.1.119 app hỏi tải RTP trước khi mở (các bước thử ở
-     `tai-rtp-rpg-maker.md`). Chọn "Chơi không cần RTP": game vẫn vào, thiếu vài hình hoặc nhạc. Tự chép RTP vào
-     `AGVN-Player/RTP/2000` (hoặc `2003`) rồi mở lại: đủ hình và nhạc, app không hỏi nữa.
+     `tai-rtp-rpg-maker.md`), cả với game cũ ở bước 7. Chọn "Chơi không cần RTP": game vẫn vào, thiếu vài hình hoặc
+     nhạc. Tự chép RTP vào `AGVN-Player/RTP/2000` (hoặc `2003`) rồi mở lại: đủ hình và nhạc, app không hỏi nữa.
   9. "Gửi nhật ký" sau một lần chơi: gói có `easyrpg/easyrpg-player.log`.
   10. Hồi quy: một game RPG Maker XP/VX/VX Ace, một game Ren'Py 8 và một game Windows vẫn chạy như cũ. Màn "Giấy phép
       mã nguồn mở" có thêm phần "RPG Maker 2000/2003".
