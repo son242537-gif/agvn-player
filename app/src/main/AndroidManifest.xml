@@ -41,6 +41,7 @@
         android:appCategory="game"
         android:isGame="true"
         android:allowBackup="false"
+        android:hasFragileUserData="@bool/agvn_ask_keep_data"
         android:allowAudioPlaybackCapture="true"
         android:hardwareAccelerated="true"
         android:supportsRtl="true"

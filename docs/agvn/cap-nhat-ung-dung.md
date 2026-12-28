@@ -25,6 +25,17 @@ cần bấm "Cập nhật", rồi bấm "Cập nhật" thêm một lần trên h
   mới thì lần sau app dùng cách đó trước. App không xét hãng máy; máy cài được bằng trình cài của máy thì không thấy gì
   khác.
 - **Sau khi cập nhật:** game, save và cài đặt vẫn giữ nguyên, vì đây là cài đè cùng chữ ký, không phải gỡ ra cài lại.
+- **Gỡ app** (Android 11 trở lên): máy hỏi có "Giữ lại … dữ liệu ứng dụng" không, ô này không đánh dấu sẵn. Đánh dấu
+  thì cài lại app là còn thư viện, cài đặt và save nằm trong app. Không đánh dấu thì mất hết như trước. Thư mục game và
+  `AGVN-Player/Saves` trên bộ nhớ máy còn trong cả hai trường hợp. Giữ lại có cái giá của nó:
+  - Dữ liệu giữ lại chiếm vài GB bộ nhớ dù app không còn trên máy.
+  - Cài đặt đang hỏng cũng được giữ. App lỗi, gỡ ra để cài lại cho sạch thì đừng giữ.
+  - Máy từ chối bản có mã thấp hơn, hoặc ký bằng khoá khác, cho tới khi xoá dữ liệu đã giữ: cài lại app, gỡ lần nữa và
+    không đánh dấu.
+  - Có máy Xiaomi không hiện câu hỏi (có người ghi nhận trên Android 10). Gỡ bằng adb hay chợ ứng dụng cũng không hỏi.
+    Không hỏi là mất hết.
+  - Android 10 đã có câu hỏi này nhưng app không bật: máy có thẻ nhớ thì trình gỡ của Android 10 tự đóng ngay lúc tính
+    dung lượng, và không gỡ được app nữa (`hasFragileUserData` trong `AndroidManifest.xml`, `values-v30/agvn_bools.xml`).
 - **Không cài được không cần hỏi:** app giữ mức Android 9 (targetSdk 28) như Winlator, nên Android luôn bắt bấm
   xác nhận.
 - **Không ép cập nhật** (luật của anh Sơn, 09/10/2026): người chơi tự chọn "Cập nhật" hay "Để sau", tắt được "Tự
@@ -61,8 +72,9 @@ Android không cài đè bản có mã thấp hơn, nên "quay về" nghĩa là 
   - APK đã ký, đường dẫn cố định, không đổi khi có bản mới:
     `https://github.com/son242537-gif/agvn-player/releases/download/v0.1.115/AGVN-Player.apk`
     (SHA-256 `5094fa791f335b0b9cb029538e41d722fe364384b9e0e66b4e09bd3dcf92bd1c`).
-- **Một máy muốn quay về ngay:** gỡ app rồi cài APK ở đường dẫn trên. Gỡ app thì mất cài đặt và thư viện trong app;
-  thư mục game trên bộ nhớ máy vẫn còn, thêm lại là được. Không gỡ thì Android từ chối cài bản mã thấp hơn.
+- **Một máy muốn quay về ngay:** gỡ app rồi cài APK ở đường dẫn trên. Máy hỏi "Giữ lại … dữ liệu ứng dụng" thì đừng
+  đánh dấu: còn dữ liệu của bản mới, cũng như khi không gỡ, Android từ chối cài bản mã thấp hơn. Vì vậy cài đặt, thư viện
+  và save nằm trong app sẽ mất, nên sao lưu save trước; thư mục game trên bộ nhớ máy vẫn còn, thêm lại là được.
 - **Mọi máy quay về, không ai phải gỡ app:**
   1. Phiên cloud tạo commit trên nhánh `agvn/backup-0.1.115`: chỉ tăng `AGVN_VERSION_CODE` lên cao hơn mọi bản đã
      đăng (cả bản thử) và đặt `AGVN_VERSION_NAME` mới, kèm ghi chú phát hành.

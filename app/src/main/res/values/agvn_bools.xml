@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN. Copyright (c) 2026 agvn.io — MIT License. -->
+<resources>
+    <!-- Uninstalling the app asks whether to keep its data (AndroidManifest.xml, hasFragileUserData): from Android 11,
+         values-v30. Android 10 adds up the data on every storage volume, takes a memory card's id for a UUID and stops
+         there: on a phone with a card the app could not be uninstalled any more. -->
+    <bool name="agvn_ask_keep_data">false</bool>
+</resources>
