@@ -5,4 +5,6 @@
     <string name="agvn_nc_stop_logs">Kirim log agar AGVN bisa memeriksanya.</string>
     <string name="agvn_nc_stop_logs_windows">Kirim log agar AGVN bisa memeriksanya. Anda juga bisa mencoba menjalankannya dengan Windows, tetapi game jenis ini sering macet dengan cara itu.</string>
     <string name="agvn_nc_stop_files">Salah satu file game hilang atau rusak, biasanya karena unduhan tidak lengkap. Saat Anda keluar dari game, aplikasi akan menunjukkan cara memperbaikinya.</string>
+    <string name="agvn_nc_stop_webview_old">%1$s di ponsel ini sudah lama (versi %2$d), jadi mungkin tidak bisa menjalankan game ini.</string>
+    <string name="agvn_nc_stop_webview_update">Perbarui dulu, lalu buka game lagi.</string>
 </resources>

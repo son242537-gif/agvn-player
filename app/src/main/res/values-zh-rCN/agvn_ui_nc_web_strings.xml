@@ -5,4 +5,6 @@
     <string name="agvn_nc_stop_logs">请发送日志，让 AGVN 帮你看看。</string>
     <string name="agvn_nc_stop_logs_windows">请发送日志，让 AGVN 帮你看看。你也可以试试用 Windows 运行，不过这类游戏那样运行时经常卡死。</string>
     <string name="agvn_nc_stop_files">游戏有一个文件缺失或损坏，通常是因为下载不完整。退出游戏后，应用会告诉你怎么修复。</string>
+    <string name="agvn_nc_stop_webview_old">手机的 %1$s 太旧了（版本 %2$d），可能运行不了这个游戏。</string>
+    <string name="agvn_nc_stop_webview_update">请更新后重新打开游戏。</string>
 </resources>

@@ -5,4 +5,6 @@
     <string name="agvn_nc_stop_logs">Hãy gửi nhật ký để AGVN xem giúp.</string>
     <string name="agvn_nc_stop_logs_windows">Hãy gửi nhật ký để AGVN xem giúp. Bạn cũng có thể chạy thử bằng Windows, nhưng game loại này hay bị treo khi chạy cách đó.</string>
     <string name="agvn_nc_stop_files">Một tệp của game bị thiếu hoặc hỏng, thường do tải về chưa trọn vẹn. Khi bạn thoát game, app sẽ chỉ cách sửa.</string>
+    <string name="agvn_nc_stop_webview_old">%1$s của máy đã cũ (bản %2$d) nên có thể không chạy được game này.</string>
+    <string name="agvn_nc_stop_webview_update">Hãy cập nhật rồi mở lại game.</string>
 </resources>

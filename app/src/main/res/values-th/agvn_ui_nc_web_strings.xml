@@ -5,4 +5,6 @@
     <string name="agvn_nc_stop_logs">โปรดส่งล็อกให้ AGVN ช่วยดู</string>
     <string name="agvn_nc_stop_logs_windows">โปรดส่งล็อกให้ AGVN ช่วยดู จะลองรันด้วย Windows ก็ได้ แต่เกมประเภทนี้มักค้างเมื่อรันแบบนั้น</string>
     <string name="agvn_nc_stop_files">ไฟล์หนึ่งของเกมหายไปหรือเสียหาย มักเป็นเพราะดาวน์โหลดไม่ครบ เมื่อคุณออกจากเกม แอปจะบอกวิธีแก้</string>
+    <string name="agvn_nc_stop_webview_old">%1$s ในเครื่องเก่าแล้ว (เวอร์ชัน %2$d) จึงอาจรันเกมนี้ไม่ได้</string>
+    <string name="agvn_nc_stop_webview_update">โปรดอัปเดตแล้วเปิดเกมอีกครั้ง</string>
 </resources>

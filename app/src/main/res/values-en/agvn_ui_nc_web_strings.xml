@@ -5,4 +5,6 @@
     <string name="agvn_nc_stop_logs">Send the logs so AGVN can take a look.</string>
     <string name="agvn_nc_stop_logs_windows">Send the logs so AGVN can take a look. You can also try running it with Windows, but games of this kind often freeze that way.</string>
     <string name="agvn_nc_stop_files">One of the game\'s files is missing or damaged, usually because the download didn\'t finish. When you leave the game, the app shows how to fix it.</string>
+    <string name="agvn_nc_stop_webview_old">%1$s on this phone is old (version %2$d), so it may not be able to run this game.</string>
+    <string name="agvn_nc_stop_webview_update">Update it, then open the game again.</string>
 </resources>

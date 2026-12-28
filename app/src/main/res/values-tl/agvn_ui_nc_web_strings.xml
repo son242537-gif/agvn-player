@@ -5,4 +5,6 @@
     <string name="agvn_nc_stop_logs">Ipadala ang logs para matingnan ng AGVN.</string>
     <string name="agvn_nc_stop_logs_windows">Ipadala ang logs para matingnan ng AGVN. Puwede mo ring subukang patakbuhin ito sa Windows, pero madalas mag-freeze doon ang ganitong uri ng game.</string>
     <string name="agvn_nc_stop_files">May isang file ng game na kulang o sira, kadalasan dahil hindi natapos ang download. Paglabas mo sa game, ipapakita ng app kung paano ito ayusin.</string>
+    <string name="agvn_nc_stop_webview_old">Luma na ang %1$s ng phone (version %2$d), kaya baka hindi nito mapatakbo ang game na ito.</string>
+    <string name="agvn_nc_stop_webview_update">I-update ito, saka buksan ulit ang game.</string>
 </resources>

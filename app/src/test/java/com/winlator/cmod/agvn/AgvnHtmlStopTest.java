@@ -29,21 +29,28 @@ public class AgvnHtmlStopTest {
     @Test
     public void windowsFirstButTheLogsForAnElectronGame() {
         AgvnProblemCatalog.Finding script = found("TypeError: x is not a function (main.js:3)");
-        assertEquals("[run-windows, send-logs]", AgvnHtmlStop.offers(script.fixes(), false).toString());
-        assertEquals("[send-logs, run-windows]", AgvnHtmlStop.offers(script.fixes(), true).toString());
+        assertEquals("[run-windows, send-logs]", AgvnHtmlStop.offers(script.fixes(), false, false).toString());
+        assertEquals("[send-logs, run-windows]", AgvnHtmlStop.offers(script.fixes(), true, false).toString());
     }
 
     @Test
     public void noWindowsWithoutAnExeOrOnceTriedInVain() { // AgvnFixes.applicable leaves it out then
-        assertEquals("[send-logs]", AgvnHtmlStop.offers(Collections.singletonList("send-logs"), false).toString());
-        assertEquals("[send-logs]", AgvnHtmlStop.offers(Collections.emptyList(), true).toString());
+        assertEquals("[send-logs]", AgvnHtmlStop.offers(Collections.singletonList("send-logs"), false, false).toString());
+        assertEquals("[send-logs]", AgvnHtmlStop.offers(Collections.emptyList(), true, false).toString());
+    }
+
+    @Test
+    public void anOldWebViewIsUpdatedFirst() {
+        AgvnProblemCatalog.Finding script = found("SyntaxError: Unexpected token '?' (main.js:3)");
+        assertEquals("[update-webview, run-windows, send-logs]", AgvnHtmlStop.offers(script.fixes(), false, true).toString());
+        assertEquals("[update-webview, send-logs]", AgvnHtmlStop.offers(Collections.emptyList(), false, true).toString());
     }
 
     @Test
     public void aFileTheGameLacksIsMissingOnWindowsToo() { // as html-compat.js names it, for MV and MZ
         AgvnProblemCatalog.Finding file = found("Failed to load: data/Map001.json");
         assertEquals(AgvnHtmlStop.FILES, file.id());
-        assertEquals("[send-logs]", AgvnHtmlStop.offers(file.fixes(), false).toString());
+        assertEquals("[send-logs]", AgvnHtmlStop.offers(file.fixes(), false, false).toString());
         assertEquals("light-script-error", found("Failed to load: js/main.js").id()); // a page game's own script
     }
 }
