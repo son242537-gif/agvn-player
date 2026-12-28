@@ -579,7 +579,8 @@ process is not defined", và "Tự sửa lỗi" không biết game dừng vì đ
     sao lưu cả thư mục không chép gì.
   - Lỗi đầu tiên lúc nạp script được giữ kèm tên file và dòng. Khi MZ hiện màn lỗi mà chưa có cảnh nào chạy, lỗi đó vào
     `__agvnFatal` để "Tự sửa lỗi" nói được game dừng vì plugin nào. Game MV chạy tiếp sau lỗi đó nên không bị coi là
-    dừng. App đọc `__agvnFatal` mỗi 2 giây (trước là 5), để người chơi thoát ngay khi thấy màn lỗi vẫn được hỏi.
+    dừng. App đọc `__agvnFatal` mỗi 2 giây (trước là 5), để người chơi thoát ngay khi thấy màn lỗi vẫn được hỏi, và để
+    hiện thanh "Chạy bằng Windows" / "Gửi nhật ký" ngay trên game (`AgvnHtmlStop`).
   - Cần để ý: plugin chỉ thử `typeof process !== "undefined"` để biết có phải NW.js không giờ sẽ đi đường PC, dùng
     `fs`/`path` của app. Cách thử phổ biến (`Utils.isNwjs()`, `typeof process === "object"`, `process.versions.nw`)
     vẫn đi đường trình duyệt.

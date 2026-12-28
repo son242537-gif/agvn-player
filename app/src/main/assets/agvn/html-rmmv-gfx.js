@@ -13,7 +13,7 @@
  * 2. Horizontal banding from a blur of strength 0 (OMORI's map): PIXI still runs its eight passes, and on some
  *    phone GPUs each pass rounds a little differently per row. A strength-0 blur draws the picture once instead.
  * 3. The engine's empty error banner (#ErrorPrinter) lies over the middle of the picture and takes the taps on
- *    that band; it no longer takes any. An error still shows.
+ *    that band; it no longer takes any. An error still shows, and MV's Retry button in it takes its own taps.
  * Loaded before the game's scripts; each fix waits for the engine's part it needs and leaves a game without that
  * part alone. None of this has run on a device of AGVN's yet (15/12/2026).
  */
@@ -36,7 +36,8 @@
     // --- 3: the error banner takes no taps ---
     try {
         var style = document.createElement('style');
-        style.textContent = '#ErrorPrinter { pointer-events: none !important; }';
+        style.textContent = '#ErrorPrinter { pointer-events: none !important; }'
+            + ' #ErrorPrinter button { pointer-events: auto !important; }';
         (document.head || document.documentElement).appendChild(style);
     } catch (e) { /* a page with no head yet: the banner stays as it was */ }
 

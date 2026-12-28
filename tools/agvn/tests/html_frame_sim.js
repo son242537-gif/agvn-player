@@ -65,6 +65,7 @@ r = screen(120, 60, 1, ctx => {
 });
 assert.deepStrictEqual(r.ctx.called, ['after']);
 assert.strictEqual(r.errors.length, 1);
+assert.strictEqual(r.ctx.__agvnFrame.threw, 1, 'the frame it was, for html-stop.js');
 
 console.log('html-frame.js: all cases passed');
 

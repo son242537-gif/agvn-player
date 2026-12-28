@@ -16,14 +16,16 @@ import com.winlator.cmod.core.FileUtils;
  * ("require(...).inflateSync is not a function", 12/2026). html-steam.js: greenworks and steamworks.js, as JoiPlay ships its own greenworks.js, for a
  * game that asks Steam for its achievements or player name. Also html-shader-precision.js: WebGL 2 shaders get the sampler precisions Android's WebView requires (mv3d's
  * babylon.js drew every map black, 27/10/2026). And html-recover.js: an interrupted play() no longer stops an MZ game,
- * and a WebGL context the browser took away for good loads the page again (01/12/2026). And html-fast.js: "Tua nhanh".
+ * and a WebGL context the browser took away for good loads the page again (01/12/2026). html-stop.js: an error that
+ * stopped a page game with no error screen of its own is told as RPG Maker's is. And html-fast.js: "Tua nhanh".
  */
 final class AgvnHtmlNode {
     /** In the order they need each other. */
     static final String[] SCRIPTS = {"agvn/html-audio-compat.js", "agvn/html-node-buffer.js",
             "agvn/html-node-hash.js", "agvn/html-node-aes.js", "agvn/html-node-scrypt.js",
             "agvn/html-node-crypto.js", "agvn/html-node-modules.js", "agvn/html-node-zlib.js", "agvn/html-steam.js",
-            "agvn/html-shader-precision.js", "agvn/html-rmmv-gfx.js", "agvn/html-recover.js", "agvn/html-fast.js"};
+            "agvn/html-shader-precision.js", "agvn/html-rmmv-gfx.js", "agvn/html-recover.js", "agvn/html-stop.js",
+            "agvn/html-fast.js"};
 
     private AgvnHtmlNode() {}
 

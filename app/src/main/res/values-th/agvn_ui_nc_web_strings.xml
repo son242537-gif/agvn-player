@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): the bar over a web game that an error stopped (AgvnHtmlStop). -->
+<resources>
+    <string name="agvn_nc_stop_windows">คุณลองรันด้วย Windows ได้ (เครื่องทำงานหนักและร้อนกว่า) หรือส่งล็อกให้ AGVN ช่วยดู</string>
+    <string name="agvn_nc_stop_logs">โปรดส่งล็อกให้ AGVN ช่วยดู</string>
+    <string name="agvn_nc_stop_logs_windows">โปรดส่งล็อกให้ AGVN ช่วยดู จะลองรันด้วย Windows ก็ได้ แต่เกมประเภทนี้มักค้างเมื่อรันแบบนั้น</string>
+    <string name="agvn_nc_stop_files">ไฟล์หนึ่งของเกมหายไปหรือเสียหาย มักเป็นเพราะดาวน์โหลดไม่ครบ เมื่อคุณออกจากเกม แอปจะบอกวิธีแก้</string>
+</resources>

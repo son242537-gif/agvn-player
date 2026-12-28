@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): the bar over a web game that an error stopped (AgvnHtmlStop). -->
+<resources>
+    <string name="agvn_nc_stop_windows">Bạn có thể chạy thử bằng Windows (nặng và nóng máy hơn), hoặc gửi nhật ký để AGVN xem giúp.</string>
+    <string name="agvn_nc_stop_logs">Hãy gửi nhật ký để AGVN xem giúp.</string>
+    <string name="agvn_nc_stop_logs_windows">Hãy gửi nhật ký để AGVN xem giúp. Bạn cũng có thể chạy thử bằng Windows, nhưng game loại này hay bị treo khi chạy cách đó.</string>
+    <string name="agvn_nc_stop_files">Một tệp của game bị thiếu hoặc hỏng, thường do tải về chưa trọn vẹn. Khi bạn thoát game, app sẽ chỉ cách sửa.</string>
+</resources>

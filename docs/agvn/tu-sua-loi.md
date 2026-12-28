@@ -221,6 +221,20 @@ nút vẫn được hỏi (`AgvnWrapperPasses.creatingShader`).
 Lỗi mà bộ chạy game đã tự giải thích kèm cách sửa thì không hỏi lại ở thư viện: lỗi của mkxp-z (kể cả hướng dẫn chép
 RTP), Ren'Py dừng trước màn hình đầu.
 
+Game web dừng vì lỗi thì có ngay một thanh ở mép trên màn hình game (`AgvnHtmlStop`), chậm nhất 2 giây sau khi trang
+giữ lỗi trong `__agvnFatal`:
+
+- Các nút: "Chạy bằng Windows" (khi thư viện cũng sẽ mời: game có exe, và chưa thử Windows mà vẫn lỗi), "Gửi nhật ký",
+  "Đóng". Game Electron hay bị treo khi chạy bằng Windows, nên "Gửi nhật ký" đứng trước. Game thiếu tệp thì không mời
+  Windows, vì ở đó cũng thiếu đúng tệp ấy.
+- Các nút nằm trên một hàng để thanh thấp, không che dòng lỗi và nút Retry của engine ở giữa màn hình. Bấm Retry mà
+  game chạy tiếp thì thanh tự tắt và lỗi đó được quên đi.
+- Người chơi đã bấm một nút trên thanh thì thư viện không hỏi lại lỗi đó; riêng lỗi thiếu tệp thư viện vẫn chỉ cách tải
+  lại game.
+- Game NW.js và Electron không có màn lỗi như RPG Maker. `html-stop.js` coi trang là đã dừng khi có lỗi không ai bắt, và
+  suốt khoảng 15 giây trang không nhúc nhích, lại không có gì để xem hoặc vòng vẽ đã chết vì lỗi. Game vẫn chạy sau lỗi
+  thì không hiện gì.
+
 ### Cả hai loại game
 
 | Lỗi | App nhận ra nhờ | Cách sửa |

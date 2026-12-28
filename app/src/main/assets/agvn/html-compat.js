@@ -11,8 +11,9 @@
  *  4. RPG Maker MV is told it runs on a PC, as JoiPlay does: on a phone it asks for .m4a sound and .mp4 video, which
  *     PC games do not ship (every sound was missing, silently because of 3), and draws with the slow canvas renderer.
  *  5. An error that stops the game (its error screen, or a missing picture or data file) is kept in
- *     window.__agvnFatal, so the app can say what happened when the player leaves ("Tự sửa lỗi"). So is an error
- *     in a script as it loads (a plugin's first lines) that keeps RPG Maker MZ from starting, with its file and line.
+ *     window.__agvnFatal, so the app can offer a way on at once (AgvnHtmlStop) and say what happened when the player
+ *     leaves ("Tự sửa lỗi"). So is an error in a script as it loads (a plugin's first lines) that keeps RPG Maker MZ
+ *     from starting, with its file and line. The engine's own Retry button takes the error back: the game goes on.
  *  6. Saves are files in the game's save folder, as on a PC (MV save/file1.rpgsave, MZ save/file1.rmmzsave), through
  *     the app (window.AgvnSaves): "Nhập save" / "Xuất save" and the Windows version reach them. Saves the browser kept
  *     before are carried over while the folder holds none. A plugin's own data (achievements, a gallery) is the file
@@ -775,7 +776,9 @@
                 if (!isMz && typeof this.requestUpdate === 'function') this.requestUpdate();
                 return;
             }
-            keepFatal((e && e.name ? e.name + ': ' : '') + (e && e.message ? e.message : String(e)));
+            // MZ throws ["LoadError", url, retry] for a file it lacks, which read "LoadError,img/...,() => ...": as MV
+            if (Array.isArray(e) && e[0] === 'LoadError') keepFatal('Failed to load: ' + e[1]);
+            else keepFatal((e && e.name ? e.name + ': ' : '') + (e && e.message ? e.message : String(e)));
             return original.apply(this, arguments);
         };
         var G = window.Graphics;
@@ -797,6 +800,14 @@
                 return printError.apply(this, arguments);
             };
         }
+        // 5: Retry erases the engine's message (MV: eraseLoadingError, which leaves a script's error; MZ: eraseError)
+        ['eraseLoadingError', 'eraseError'].forEach(function (name) {
+            var erase = G && G[name];
+            if (typeof erase === 'function') G[name] = function () {
+                if (!this._errorShowed) window.__agvnFatal = '';
+                return erase.apply(this, arguments);
+            };
+        });
         if (AM) {
             if (typeof AM.checkErrors === 'function') AM.checkErrors = function () {};
             if (typeof AM.checkWebAudioError === 'function') AM.checkWebAudioError = function () {};

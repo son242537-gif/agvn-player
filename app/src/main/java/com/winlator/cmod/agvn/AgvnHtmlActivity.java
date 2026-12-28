@@ -146,7 +146,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         webView.loadUrl("https://" + host + "/" + Uri.encode(index.getName()));
         tools = AgvnLightTools.attach(this, rpgMaker ? AgvnLayouts.RPG : AgvnLayouts.VN, getIntent().getStringExtra("shortcut_name"),
                 AgvnLightGame.folderOf(index), new AgvnHtmlHost(this, webView, root));
-        webView.postDelayed(fatalPoll, AgvnHtmlConsole.FATAL_POLL_MS);
+        AgvnHtmlStop.watch(this, webView, AgvnLightGame.folderOf(index), rpgMaker, electron); // an error that stops it
         if (rpgMaker && asar == null) tellBroken(AgvnHtmlBroken.find(root, index));
     }
 
@@ -171,19 +171,6 @@ public class AgvnHtmlActivity extends AppCompatActivity {
                 + ", glReloaded: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_gl_reloaded))
                 + ", glLostAgain: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_gl_lost_again)) + "};\n";
     }
-
-    /** "Tự sửa lỗi": an error that stopped the game (html-compat.js keeps it in __agvnFatal), asked about at the end. */
-    private final Runnable fatalPoll = new Runnable() {
-        @Override
-        public void run() {
-            if (webView == null || isFinishing()) return;
-            webView.evaluateJavascript(AgvnHtmlConsole.FATAL, v -> {
-                String error = AgvnHtmlConsole.unquote(v);
-                if (!error.isEmpty()) AgvnLightSession.error(AgvnHtmlActivity.this, error);
-                else if (webView != null) webView.postDelayed(fatalPoll, AgvnHtmlConsole.FATAL_POLL_MS);
-            });
-        }
-    };
 
     /** The answer to a request of the page, or of a service worker of it: a file of the game, or nothing. */
     private WebResourceResponse intercept(WebResourceRequest request) {

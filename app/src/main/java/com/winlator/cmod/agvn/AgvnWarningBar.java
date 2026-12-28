@@ -43,6 +43,11 @@ final class AgvnWarningBar {
     private AgvnWarningBar() {}
 
     static void show(Activity activity, String title, String detail, Choice... choices) {
+        show(activity, title, detail, choices.length > 2, choices); // long fix names: one per line
+    }
+
+    /** {@code stacked}: the buttons one per line; else in a row, for a bar that must stay low over the game. */
+    static void show(Activity activity, String title, String detail, boolean stacked, Choice... choices) {
         if (activity.isFinishing() || activity.isDestroyed()) return;
         hide(activity);
         int pad = dp(activity, 12);
@@ -58,7 +63,7 @@ final class AgvnWarningBar {
         box.addView(text(activity, detail, false));
         LinearLayout buttons = new LinearLayout(activity);
         buttons.setGravity(Gravity.END);
-        if (choices.length > 2) buttons.setOrientation(LinearLayout.VERTICAL); // long fix names: one per line
+        if (stacked) buttons.setOrientation(LinearLayout.VERTICAL);
         for (Choice c : choices) {
             Button b = new Button(activity, null, android.R.attr.borderlessButtonStyle);
             b.setAllCaps(false);
