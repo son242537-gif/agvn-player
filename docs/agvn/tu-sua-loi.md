@@ -5657,8 +5657,10 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - Tự hiện một lần ở lần chơi đầu của game thêm từ bản này (extra `agvnKeyCard`), và thêm một lần khi game bắt đầu giữ
     chuột; game đã có trong thư viện thì chỉ xem trong menu: game Windows ở "Điều khiển", "Chạy nhẹ" ở menu bên trái.
   - Game Unity, Unreal hoặc đang giữ chuột mà bộ phím không có W A S D: bảng có nút dùng bộ "Hành động 3D"; bộ cũ vẫn ở 🗂.
-  - Game có cheat của nhóm: nút và dòng menu "Mở cheat (F1)". Phím lấy từ dòng nói về CHEAT trong
-    `HUONG DAN CHEAT - AGVN.txt` cạnh game (`AgvnCheatKey`); không có tệp đó mà có tệp cheat thì là F1.
+  - Game có cheat của nhóm: nút và dòng menu "Mở cheat (F1)". Phím lấy từ chỗ nói về cheat trong tờ hướng dẫn cạnh
+    game (`AgvnCheatKey`): `HUONG DAN CHEAT - AGVN.txt` hoặc tệp `.txt` khác có chữ `HUONG` trong tên. Không tờ nào nêu
+    phím mà có tệp cheat thì là F1; riêng game Unity lấy phím ghi trên bảng cheat ("F2 bật/tắt") trong
+    `Managed/AGVN.dll`.
 
 ## Vuốt tắt app thì nhật ký mất phần của Wine (bản 0.1.134)
 
