@@ -12,13 +12,10 @@ public final class RamGuard {
     /**
      * "Chạy nhẹ" has no Wine and no emulator. On a POCO F8 Pro (app 0.1.148, 29/12/2026, PSS) a Ren'Py 8 game took
      * 906 MB at its title screen, and four HTML games 159–312 MB, without their page's own process, which that run did
-     * not count. Godot and KiriKiri have no figure yet and are held at the same.
+     * not count. RPG Maker, Godot and KiriKiri have no figure yet and are held at the same: too low a level, and
+     * Android closes a heavy game midway with nothing said before. docs/agvn/giam-ram.md says how to measure one.
      */
     static final long LIGHT_MB = 1024;
-    /** No figure yet: mkxp-z keeps 20 MB of spare textures at most, the rest is what the game's scripts hold. */
-    static final long RGSS_MB = 768;
-    /** No figure yet: EasyRPG Player keeps 10 MB of pictures it does not show at most, for a 320×240 screen. */
-    static final long EASYRPG_MB = 512;
 
     private RamGuard() {}
 
@@ -34,10 +31,8 @@ public final class RamGuard {
         return texturePoolMb > 0 ? texturePoolMb + BASELINE_MB : DEFAULT_REQUIRED_MB;
     }
 
-    /** The same for the way the game runs ({@link AgvnHtmlGame#EXTRA_RUNNER}): its engine's own for "Chạy nhẹ". */
+    /** The same for the way the game runs ({@link AgvnHtmlGame#EXTRA_RUNNER}): "Chạy nhẹ" has a level of its own. */
     static long getRequiredRamMb(String runner, int texturePoolMb) {
-        if (AgvnHtmlGame.RUNNER_EASYRPG.equals(runner)) return EASYRPG_MB;
-        if (AgvnHtmlGame.RUNNER_RGSS.equals(runner)) return RGSS_MB;
         return AgvnHtmlGame.isLight(runner) ? LIGHT_MB : getRequiredRamMb(texturePoolMb);
     }
 
