@@ -3256,9 +3256,12 @@ Báo cáo thứ hai của game SRPG Studio, ngày 05–06/11/2026 (POCO, app 0.1
   - **Sửa (`AgvnDxvkSet`):**
     - Trước khi giải nén một bộ DXVK, app chép lại `d3d10.dll` và `d3d10_1.dll` của Wine vào `system32` và `syswow64`.
       Bộ nào có hai file này (1.10.3) sẽ đặt file của nó đè lên.
+    - `ddraw.dll` cũng vậy (sau bản 0.1.148): mục "DDraw Wrapper" (cnc-ddraw, dd7to9, D7VK) là một phần của bộ. Cài đặt
+      ghi "none" hay "wined3d", còn lúc mở game app tìm chữ "None", nên game DirectDraw không dùng wrapper mở sau một
+      game có wrapper vẫn chạy `ddraw.dll` của game kia.
     - Container đã có bộ DXVK từ bản cũ được giải nén lại một lần ở lần mở game đầu tiên trên bản này.
-    - Khi có file cũ bị thay, `su-kien.txt` ghi "Bộ DXVK: syswow64/d3d10.dll … của bản DXVK trước còn lại, đã thay bằng
-      bản của Wine".
+    - Khi có file cũ bị thay, `su-kien.txt` ghi "Bộ DXVK: syswow64/d3d10.dll … của bộ trước còn lại, đã thay bằng bản
+      của Wine".
 - **`env` và `dllOverrides` của `agvn-profile.json` sửa sau khi thêm game không có tác dụng:** "Thêm game" chỉ chép
   chúng vào biến môi trường của game một lần. Sửa profile sau đó, ở thư mục game hay ở `profiles/<thư mục>`, thì
   `moi-truong.txt` không đổi.
@@ -3296,7 +3299,8 @@ Báo cáo thứ hai của game SRPG Studio, ngày 05–06/11/2026 (POCO, app 0.1
     - Cấp thêm một byte 0: 0/40 tệp lỗi. Không dùng lại vùng nhớ đã giải phóng: 0/40 tệp lỗi.
   - Không đổi tệp .js của game sang `\uXXXX`: đó là sửa game cho vừa app. `jscript.dll` gốc là của Microsoft, app
     không kèm được.
-- **Test:** `AgvnDxvkSetTest` (thay file cũ, file thiếu, Wine x86_64, không có file của Wine), `AgvnProfileEnvTest`
+- **Test:** `AgvnDxvkSetTest` (thay file cũ, file thiếu, Wine x86_64, không có file của Wine, hai game DirectDraw mở
+  xen kẽ), `AgvnProfileEnvTest`
   (thứ profile cho, thay biến, giữ biến người chơi đổi, `WINEDLLOVERRIDES` theo tên DLL, profile sửa sau cùng).
 - **Thử máy:**
   1. Game SRPG Studio của báo cáo, ở container từng chạy DXVK 1.10.3: hết "B-Phese 2". `su-kien.txt` có dòng "Bộ DXVK".
@@ -3304,6 +3308,8 @@ Báo cáo thứ hai của game SRPG Studio, ngày 05–06/11/2026 (POCO, app 0.1
      `WINEDEBUG` trong `moi-truong.txt` là `+msgbox`. Bỏ dòng đó rồi mở lại: `WINEDEBUG` về như cài đặt.
   3. Hồi quy: một game Direct3D 11 và một game Direct3D 9 vẫn chạy. Đổi DXVK sang 1.10.3 bằng Tự sửa lỗi rồi đổi lại:
      cả hai lần đều chạy.
+  4. Hai game DirectDraw cũ, một game đặt DDraw Wrapper "cnc-ddraw", một game để "none", mở xen kẽ: cả hai vẽ như lúc
+     mở một mình. Lần mở game "none", `su-kien.txt` có "Bộ DXVK: syswow64/ddraw.dll của bộ trước còn lại".
 
 ## Game SRPG Studio dừng ở "スクリプトエラー … Syntax error" lúc mở (bản 0.1.81)
 

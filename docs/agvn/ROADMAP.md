@@ -36,7 +36,7 @@ The stacked PRs for 0.1.4 (#37, #38, #40–#51) are in `agvn/main` through #53 a
 
 | Open work | PR / branch | Status |
 |-----------|-------------|--------|
-| DDraw wrapper: restore Wine's ddraw | #39 `agvn/fix-ddraw-restore` | ⏳ Open, based on 0.1.2, not released |
+| DDraw wrapper: restore Wine's ddraw | #39 `agvn/fix-ddraw-restore` | ✅ Done after 0.1.148 in `AgvnDxvkSet`; #39 itself is not needed |
 | CLAUDE.md rule: fix for every game, never for one game | #52 `agvn/p42-every-game-rule` | ⏳ Open, based on 0.1.2 |
 | Game main thread on fast cores + perf hints | `agvn/p44-game-cpu` (no PR) | 🚧 In progress, on 0.1.5 |
 | App under GPL-3.0-or-later (maintainer's decision 2026-10-02); plan for native Ren'Py / RPG Maker XP–VX Ace | `agvn/p49-gpl-license` (no PR) | 🚧 Waiting for the release with the first native engine |

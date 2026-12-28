@@ -1179,7 +1179,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             dxwrapper = dxvkWrapper + ";" + vkd3dWrapper + ";" + ddrawrapper;
         }
 
-        // AGVN: once more for a set an older app unpacked, which could leave DXVK 1.10.3's d3d10.dll (AgvnDxvkSet)
+        // AGVN: once more for a set an older app unpacked, which could leave an earlier set's DLLs (AgvnDxvkSet)
         if (!dxwrapper.equals(container.getExtra("dxwrapper")) || com.winlator.cmod.agvn.AgvnDxvkSet.stale(container)) {
             extractDXWrapperFiles(dxwrapper);
             container.putExtra("dxwrapper", dxwrapper);
@@ -3006,7 +3006,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "ddrawrapper/nglide.tzst", windowsDir,
                     onExtractFileListener);
 
-            if (ddrawrapper.contains("None")) {
+            if (com.winlator.cmod.agvn.AgvnDxvkSet.wineDdraw(ddrawrapper)) { // AGVN: "none", "wined3d", not "None"
                 Log.d(TAG, "No DDRaw wrapper has been selected, restoring original ddraw files");
                 restoreOriginalDllFiles(new String[] { "ddraw.dll", "d3dimm.dll" });
             } else {
