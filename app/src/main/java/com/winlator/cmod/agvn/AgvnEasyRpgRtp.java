@@ -133,8 +133,7 @@ final class AgvnEasyRpgRtp {
 
     /**
      * Before a library start (PreLaunchCheck): the offer, for a game on EasyRPG Player that wants an RTP. What this
-     * start runs it on is {@code runner} ({@link AgvnLightRecheck#runner(Shortcut)}): an older game that moves to
-     * EasyRPG Player now is asked now, as a new one is. It does not find an RTP installed in Wine's C: there.
+     * start runs it on is {@code runner} ({@link AgvnLightRecheck#runner(Shortcut)}).
      */
     static void prepare(Activity a, Shortcut s, String runner, Runnable next) {
         String declined = s.getExtra(EXTRA_DECLINED);

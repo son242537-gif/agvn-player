@@ -119,10 +119,11 @@ public class AgvnRunModeTest {
     @Test
     public void windowsPickedForAGameWithNoRunnerIsRemembered() throws Exception {
         File old = tmp.newFolder("Old");
-        for (String name : new String[] {"RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt"})
+        for (String name : new String[] {"Game.exe", "Game.rgss3a"})
             assertEquals(true, new File(old, name).createNewFile());
+        java.nio.file.Files.write(new File(old, "Game.ini").toPath(), "[Game]\nLibrary=System\\RGSS301.dll\n".getBytes());
         String maker = GameExeResolver.Engine.RPGMAKER.name();
-        assertEquals("easyrpg", AgvnLightRecheck.runner("", maker, null, old));
+        assertEquals("rgss", AgvnLightRecheck.runner("", maker, null, old));
         assertEquals("what toWindows writes keeps it there", "wine",
                 AgvnLightRecheck.runner(AgvnHtmlGame.RUNNER_WINE, maker, null, old));
         String dialog = new String(java.nio.file.Files.readAllBytes(

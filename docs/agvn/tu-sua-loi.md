@@ -2921,9 +2921,8 @@ bản PC.
   màn hình chính), game không có cách chạy riêng (`agvnRunner` trống) nhận cách chạy mà lúc thêm game nay sẽ cho.
   - Ren'Py 8 đủ điều kiện (`useRenpy`) → Chạy nhẹ; RPG Maker XP/VX/VX Ace đủ điều kiện (`useRgss`) → mkxp-z. Lối tắt
     được lưu lại.
-  - Từ 29/12/2026 cả RPG Maker 2000/2003 (`useEasyRpg`) → EasyRPG: game thêm trước bản 0.1.118 kẹt ở Windows, dù chậm,
-    đen màn hay treo. Trừ game có DynRPG (`dynloader.dll`; plugin của nó là DLL của Windows) và game có phim trong
-    `Movie/` (EasyRPG không phát được phim).
+  - RPG Maker 2000/2003 thêm trước bản 0.1.118 thì cố ý không chuyển: game đang chạy tốt không bị đổi gì. Khi nó chậm,
+    đen màn, treo, văng hay không mở được thì "Tự sửa lỗi" mời Chạy nhẹ (`easyrpg-light`).
   - Godot vốn đã tự quyết lúc mở (`AgvnGodotLight`), NW.js cũng vậy (`AgvnNwjsLight`).
   - Giữ nguyên: game người chơi đã chọn "Chạy bằng Windows" (`agvnRunner=wine`), và game có hồ sơ ghi `runner: wine`.
     Bấm dòng Windows trong "Cách chạy" của game chưa có cách chạy riêng cũng là chọn (từ 29/12/2026). Trước đó app coi

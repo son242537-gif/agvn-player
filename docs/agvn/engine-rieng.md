@@ -445,14 +445,10 @@ trên máy thật nào.**
   - **Nhận diện** (`AgvnEasyRpgGame`): thư mục có `RPG_RT.ldb` và `RPG_RT.lmt` (hoa thường thế nào cũng được). Game
     không kèm `RPG_RT.exe` (bản chép cho điện thoại) vẫn thêm được; khi đó không có "Chạy bằng Windows".
   - **Game mới thêm** chạy bằng "Chạy nhẹ" (runner `easyrpg`), trừ khi hồ sơ ghi `"runner": "wine"`.
-  - **Game đã có trong thư viện từ trước bản 0.1.118** mà chưa ai chọn cách chạy: từ 29/12/2026 tự chuyển về "Chạy nhẹ"
-    ở lần mở sau, như game XP/VX/VX Ace (`AgvnLightRecheck`). Trước đó app cố ý để nó ở Windows. Vẫn ở Windows: game
-    người chơi đã chọn "Chạy bằng Windows", game có hồ sơ ghi `"runner": "wine"`, game có DynRPG (`dynloader.dll`), và
-    game có phim.
-    - Plugin của DynRPG là DLL của Windows; chính EasyRPG báo game có thể chạy không đúng.
-    - EasyRPG không phát được phim: nó bỏ qua đoạn đó và ghi "Movie playback is not implemented (yet)". Game có ít nhất
-      một tệp `.avi` hay `.mpg` trong `Movie/` vì vậy chỉ chuyển khi người chơi tự chọn, trong "Cách chạy" hay "Tự sửa
-      lỗi". Game mới thêm thì vẫn vào "Chạy nhẹ" dù có phim, như từ bản 0.1.118.
+  - **Game đã có trong thư viện, đang chạy bằng Windows, giữ nguyên.** App không tự chuyển. Người chơi chuyển trong
+    "Cách chạy" của thư viện, hoặc khi "Tự sửa lỗi" mời.
+  - **EasyRPG chưa làm được:** phim trong `Movie/` (nó bỏ qua đoạn đó và ghi "Movie playback is not implemented (yet)"),
+    và plugin của DynRPG (`dynloader.dll`; plugin là DLL của Windows, chính EasyRPG báo game có thể chạy không đúng).
   - **"Tự sửa lỗi"** mời "Chạy nhẹ" (`easyrpg-light`; XP/VX/VX Ace: `rgss-light`) cho game đang ở Windows khi nó tắt
     ngay hoặc văng; từ 29/12/2026 cả khi nó chậm, đen màn hay treo, trước các cách đổi DXVK và driver. Hồ sơ ghi
     `"runner": "wine"` thì không mời. Game đã dừng vì lỗi ở "Chạy nhẹ" rồi sang Windows từ hộp báo lỗi cũng không được

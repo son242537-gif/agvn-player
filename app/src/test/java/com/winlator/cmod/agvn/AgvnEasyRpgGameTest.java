@@ -71,45 +71,14 @@ public class AgvnEasyRpgGameTest {
         assertNull(AgvnRunMode.lightFor(wine, RPGMAKER, old, new File(old, "RPG_RT.exe")));
     }
 
-    /** A game added before EasyRPG Player was in the app (0.1.118) stayed on Windows, however slow it was there. */
+    /** A game added before EasyRPG Player was in the app runs well on Windows: no start moves it by itself. */
     @Test
-    public void aGameAddedBeforeEasyRpgPlayerGetsItAtItsNextStart() throws Exception {
+    public void aGameAlreadyInTheLibraryStaysOnWindows() throws Exception {
         File old = game("old", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt");
-        String easyRpg = AgvnHtmlGame.RUNNER_EASYRPG, wine = AgvnHtmlGame.RUNNER_WINE;
-        assertEquals(easyRpg, AgvnLightRecheck.runner(null, RPGMAKER.name(), null, old));
-        assertEquals(easyRpg, AgvnLightRecheck.runner("", RPGMAKER.name(), null, old));
-        assertEquals("the player's \"Chạy bằng Windows\" stays", wine,
-                AgvnLightRecheck.runner(wine, RPGMAKER.name(), null, old));
-        AgvnProfile profile = new AgvnProfile();
-        profile.runner = wine;
-        assertEquals("the profile says Windows", "", AgvnLightRecheck.runner("", RPGMAKER.name(), profile, old));
-        assertEquals("half copied", "", AgvnLightRecheck.runner("", RPGMAKER.name(), null, game("half", "RPG_RT.ldb")));
-    }
-
-    /** DynRPG's plugins are Windows DLLs, which EasyRPG Player warns about: only the player moves such a game. */
-    @Test
-    public void aGameWithDynRpgsPluginsIsNotMovedByItself() throws Exception {
-        File patched = game("patched", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "DynLoader.dll", "DynPlugins/a.dll");
-        assertTrue(AgvnEasyRpgGame.dynRpg(patched));
-        assertEquals("", AgvnLightRecheck.runner("", RPGMAKER.name(), null, patched));
-        assertTrue("\"Cách chạy\" and \"Tự sửa lỗi\" still offer it", AgvnEasyRpgGame.canRun(patched));
-        assertFalse(AgvnEasyRpgGame.dynRpg(game("plain", "RPG_RT.exe", "RPG_RT.ldb", "ultimate_rt_eb.dll")));
-        assertFalse(AgvnEasyRpgGame.dynRpg(null));
-    }
-
-    /** EasyRPG Player plays no movie, so a game that may show its own on Windows is moved by the player only. */
-    @Test
-    public void aGameWithMoviesIsNotMovedByItself() throws Exception {
-        File avi = game("avi", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "Movie/op.avi");
-        assertEquals("", AgvnLightRecheck.runner("", RPGMAKER.name(), null, avi));
-        File mpg = game("mpg", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "movie/ED.MPG");
-        assertEquals("", AgvnLightRecheck.runner("", RPGMAKER.name(), null, mpg));
-        assertTrue("\"Cách chạy\" and \"Tự sửa lỗi\" still offer it", AgvnEasyRpgGame.canRun(avi));
-        // a folder "Movie" with no movie in it is no reason to stay on Windows
-        File none = game("none", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "Movie/Thumbs.db", "Movie/op.avi/x");
-        assertEquals(AgvnHtmlGame.RUNNER_EASYRPG, AgvnLightRecheck.runner("", RPGMAKER.name(), null, none));
-        assertFalse(AgvnEasyRpgGame.hasMovies(game("plain", "RPG_RT.ldb", "op.avi")));
-        assertFalse(AgvnEasyRpgGame.hasMovies(null));
+        assertNull(AgvnLightRecheck.runner(null, RPGMAKER.name(), null, old));
+        assertEquals("", AgvnLightRecheck.runner("", RPGMAKER.name(), null, old));
+        String wine = AgvnHtmlGame.RUNNER_WINE;
+        assertEquals(wine, AgvnLightRecheck.runner(wine, RPGMAKER.name(), null, old));
     }
 
     @Test
