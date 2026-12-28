@@ -95,11 +95,11 @@ public final class AgvnGameMove {
             }
             if (moved != null) AgvnGoodConfig.moved(ctx, s, moved); // "Tự sửa lỗi"'s state of it, a fix on trial too
             if (moved != null && kept[0] != null) { // newer is not always further: they may be the player's real progress
-                note = "Đã chuyển game sang Wine khác và thay save cũ hơn ở đó, bản cũ cất trong " + kept[0].getName();
+                note("Đã chuyển game sang Wine khác và thay save cũ hơn ở đó, bản cũ cất trong " + kept[0].getName());
                 told.add(ctx.getString(R.string.agvn_nc_luu_moved_kept));
             }
             if (moved != null && AgvnSaveDialogs.prefsUnknown(s)) { // the other Wine has its registry still
-                note = "Đã chuyển game sang Wine khác, trừ PlayerPrefs: không đọc được tên hãng và tên game (app.info)";
+                note("Đã chuyển game sang Wine khác, trừ PlayerPrefs: không đọc được tên hãng và tên game (app.info)");
                 told.add(ctx.getString(R.string.agvn_nc_luu_prefs_left));
             }
         } catch (RuntimeException e) {
@@ -113,11 +113,15 @@ public final class AgvnGameMove {
         return moved;
     }
 
-    /** For su-kien.txt, once the session has one: why the game did not move, or null. */
+    /** For su-kien.txt, once the session has one: why a game did not move, or what did not go with it; or null. */
     static String takeNote() {
         String n = note;
         note = null;
         return n;
+    }
+
+    private static void note(String text) {
+        note = note == null ? text : note + "; " + text;
     }
 
     /**
@@ -126,7 +130,7 @@ public final class AgvnGameMove {
      */
     private static void stays(Context ctx, Shortcut s, Container target, IOException why) {
         Log.w(TAG, "game not moved: its saves cannot be copied", why);
-        note = "Chưa chuyển game sang Wine khác: không chép được save (" + why.getMessage() + ")";
+        note("Chưa chuyển game sang Wine khác: không chép được save (" + why.getMessage() + ")");
         String fix = AgvnWine11.runs(target) ? AgvnWine11Fix.ID : AgvnWine10.newer(s.container) ? "wine-old" : AgvnWine10Fix.ID;
         Properties state = AgvnGoodConfig.load(ctx, s);
         if (fix.equals(AgvnRepair.trying(state))) AgvnRepairCheck.letGo(state);
@@ -153,7 +157,6 @@ public final class AgvnGameMove {
         }
         List<AgvnSaveLocations.Location> places = AgvnSaveLocations.find(s);
         String key = AgvnSaveDialogs.prefsKey(s);
-        if (places.isEmpty() && key == null) note = "Chuyển game sang Wine khác mà không biết game lưu ở đâu: chưa chép save nào";
         copySaves(places, new File(s.container.getRootDir(), ".wine"), new File(target.getRootDir(), ".wine"), key, s.name, keep);
         if (!s.cloneToContainer(target)) throw new IOException("game file not written");
         String base = s.file.getPath().replaceFirst("\\.desktop$", "");
@@ -161,6 +164,7 @@ public final class AgvnGameMove {
         new File(base + ".lnk").delete();
         new File(base + ".bat").delete();
         Log.i(TAG, "game " + s.name + " moved to container " + target.id + " (" + target.getWineVersion() + ")");
+        if (places.isEmpty() && key == null) note("Đã chuyển " + s.name + " sang Wine khác mà không biết game lưu save ở đâu");
         return new Shortcut(target, to);
     }
 
