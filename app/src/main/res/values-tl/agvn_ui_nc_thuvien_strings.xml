@@ -12,4 +12,15 @@
     <string name="agvn_nc_lib_move_failed">Hindi nailipat ang game. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit. Nasa dati pa ring lugar ang game at ang mga save.</string>
     <string name="agvn_nc_lib_rename_taken">May game nang tinatawag na “%1$s” sa library, kaya “%2$s” pa rin ang pangalan ng game na ito. Pumili ng ibang pangalan.</string>
     <string name="agvn_nc_lib_rename_failed">Hindi napalitan ang pangalan ng game. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit.</string>
+    <string name="agvn_nc_lib_env_games">May %2$d game ang environment na “%1$s”. Kapag binura, mawawala ang mga ito sa library, pati ang mga setting na binago mo at ang mga save sa drive C: nito.</string>
+    <string name="agvn_nc_lib_env_saves">%3$d game ang may save doon, o hindi alam ng app kung nasaan ang save. I-back up muna ang mga save.</string>
+    <string name="agvn_nc_lib_env_files_stay">Mananatili sa phone ang mga file ng game, kaya maidadagdag mo ulit ang mga ito.</string>
+    <string name="agvn_nc_lib_env_installed">%4$d game ang naka-install sa drive C: ng environment na ito, kaya mawawala rin ang mga file ng mga ito. Mananatili sa phone ang mga file ng ibang game.</string>
+    <string name="agvn_nc_lib_env_move">Para manatili ang game kasama ang mga save at setting nito, ilipat muna ito sa ibang environment: buksan ang Config ng game, saka piliin ang Environment.</string>
+    <string name="agvn_nc_lib_env_keep">I-back up ang mga save</string>
+    <string name="agvn_nc_lib_env_kept">Na-back up na ang mga save ng %5$d game. Kapag idinagdag mo ulit ang game, gamitin ang dating pangalan, saka buksan ang Saves para ibalik ang mga ito.</string>
+    <string name="agvn_nc_lib_env_not_kept">Hindi na-back up ang mga save ng mga game na ito: %6$s. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit.</string>
+    <string name="agvn_nc_lib_env_last">Ang “%1$s” na lang ang environment na may mga game, kaya hindi ito binubura ng app. Ilipat muna ang mga game sa ibang environment, o alisin ang mga ito sa library.</string>
+    <string name="agvn_nc_lib_env_removing">Binubura ang environment…</string>
+    <string name="agvn_nc_lib_env_failed">Hindi nabura nang buo ang environment na ito. Lumabas sa tumatakbong game, saka subukan ulit.</string>
 </resources>

@@ -12,4 +12,15 @@
     <string name="agvn_nc_lib_move_failed">Chưa chuyển được game. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại. Game và save vẫn ở chỗ cũ.</string>
     <string name="agvn_nc_lib_rename_taken">Thư viện đã có game tên “%1$s”, nên game này vẫn tên “%2$s”. Hãy chọn tên khác.</string>
     <string name="agvn_nc_lib_rename_failed">Chưa đổi được tên game. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại.</string>
+    <string name="agvn_nc_lib_env_games">Môi trường chạy “%1$s” có %2$d game. Nếu xóa, các game này không còn trong thư viện, mất cài đặt bạn đã chỉnh và mất save nằm trong ổ C: của nó.</string>
+    <string name="agvn_nc_lib_env_saves">Có %3$d game lưu save ở đó, hoặc app chưa rõ lưu ở đâu. Hãy sao lưu save trước.</string>
+    <string name="agvn_nc_lib_env_files_stay">Tệp game vẫn còn trong máy, bạn thêm lại được.</string>
+    <string name="agvn_nc_lib_env_installed">%4$d game được cài ngay trong ổ C: của môi trường chạy này nên mất cả tệp game. Tệp của các game khác vẫn còn trong máy.</string>
+    <string name="agvn_nc_lib_env_move">Muốn giữ game nào cùng save và cài đặt, hãy chuyển game đó sang môi trường chạy khác trước: mở Cấu hình của game rồi chọn Môi trường chạy.</string>
+    <string name="agvn_nc_lib_env_keep">Sao lưu save</string>
+    <string name="agvn_nc_lib_env_kept">Đã sao lưu save của %5$d game. Sau này thêm lại game, hãy đặt đúng tên cũ rồi vào Bản lưu để khôi phục.</string>
+    <string name="agvn_nc_lib_env_not_kept">Chưa sao lưu được save của: %6$s. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại.</string>
+    <string name="agvn_nc_lib_env_last">“%1$s” là môi trường chạy duy nhất còn game nên app không xóa. Hãy chuyển game sang môi trường chạy khác, hoặc xóa game khỏi thư viện trước.</string>
+    <string name="agvn_nc_lib_env_removing">Đang xóa môi trường chạy…</string>
+    <string name="agvn_nc_lib_env_failed">Chưa xóa hết được môi trường chạy này. Hãy thoát game đang chạy rồi thử lại.</string>
 </resources>

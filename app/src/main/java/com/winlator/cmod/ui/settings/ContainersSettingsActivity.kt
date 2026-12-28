@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog as AppCompatAlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -166,17 +165,8 @@ class ContainersSettingsActivity : AppCompatActivity() {
     private fun removeContainer(id: Int) {
         val manager = ContainerManager(this)
         val container = manager.getContainerById(id) ?: return
-        AppCompatAlertDialog.Builder(this)
-            .setTitle(R.string.agvn_ui_app_env_remove_title)
-            .setMessage(getString(R.string.agvn_ui_app_env_remove_message, container.name))
-            .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(R.string.agvn_ui_app_delete) { _, _ ->
-                manager.removeContainerAsync(container) {
-                    refresh()
-                    Toast.makeText(this, R.string.agvn_ui_app_env_removed, Toast.LENGTH_SHORT).show()
-                }
-            }
-            .show()
+        // AGVN: says which games, settings and saves are lost with it, and offers to copy the saves first
+        com.winlator.cmod.agvn.AgvnRemoveEnvironment.ask(this, manager, container) { refresh() }
     }
 
     private fun runContainer(id: Int) {

@@ -191,7 +191,7 @@
     <string name="agvn_ui_app_duplicate">Nhân bản</string>
     <string name="agvn_ui_app_env_duplicated">Đã nhân bản môi trường chạy</string>
     <string name="agvn_ui_app_env_remove_title">Xóa môi trường chạy?</string>
-    <string name="agvn_ui_app_env_remove_message">%1$s và các file của nó sẽ bị xóa.</string>
+    <string name="agvn_ui_app_env_remove_message">Môi trường chạy “%1$s” không có game nào. Những gì bạn đã cài trong ổ C: của nó cũng bị xóa.</string>
     <string name="agvn_ui_app_env_removed">Đã xóa môi trường chạy</string>
     <string name="agvn_ui_app_env_title">Môi trường chạy</string>
     <string name="agvn_ui_app_env_new">Môi trường chạy mới</string>

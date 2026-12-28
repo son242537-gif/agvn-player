@@ -12,4 +12,15 @@
     <string name="agvn_nc_lib_move_failed">Game gagal dipindahkan. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi. Game dan save tetap di tempat semula.</string>
     <string name="agvn_nc_lib_rename_taken">Pustaka sudah punya game bernama “%1$s”, jadi game ini tetap bernama “%2$s”. Pilih nama lain.</string>
     <string name="agvn_nc_lib_rename_failed">Nama game gagal diganti. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.</string>
+    <string name="agvn_nc_lib_env_games">Lingkungan “%1$s” berisi %2$d game. Jika dihapus, game-game ini hilang dari pustaka, beserta pengaturan yang Anda ubah dan save di drive C:-nya.</string>
+    <string name="agvn_nc_lib_env_saves">%3$d game menyimpan save di sana, atau aplikasi tidak tahu tempatnya. Cadangkan save dulu.</string>
+    <string name="agvn_nc_lib_env_files_stay">File game tetap ada di ponsel, jadi Anda bisa menambahkannya lagi.</string>
+    <string name="agvn_nc_lib_env_installed">%4$d game terpasang di drive C: lingkungan ini, jadi file gamenya ikut hilang. File game lainnya tetap ada di ponsel.</string>
+    <string name="agvn_nc_lib_env_move">Untuk mempertahankan game beserta save dan pengaturannya, pindahkan dulu ke lingkungan lain: buka Konfigurasi pada game, lalu pilih Lingkungan.</string>
+    <string name="agvn_nc_lib_env_keep">Cadangkan save</string>
+    <string name="agvn_nc_lib_env_kept">Save dari %5$d game sudah dicadangkan. Saat menambahkan game lagi, beri nama yang sama, lalu buka Save untuk memulihkannya.</string>
+    <string name="agvn_nc_lib_env_not_kept">Save game ini gagal dicadangkan: %6$s. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.</string>
+    <string name="agvn_nc_lib_env_last">“%1$s” adalah satu-satunya lingkungan yang masih berisi game, jadi aplikasi tidak menghapusnya. Pindahkan game ke lingkungan lain, atau hapus dulu dari pustaka.</string>
+    <string name="agvn_nc_lib_env_removing">Menghapus lingkungan…</string>
+    <string name="agvn_nc_lib_env_failed">Lingkungan ini tidak terhapus sepenuhnya. Keluar dari game yang sedang berjalan, lalu coba lagi.</string>
 </resources>

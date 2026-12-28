@@ -12,4 +12,15 @@
     <string name="agvn_nc_lib_move_failed">没能移动这个游戏。手机存储可能已满，请清理一些空间后再试。游戏和存档仍在原处。</string>
     <string name="agvn_nc_lib_rename_taken">游戏库里已有名为“%1$s”的游戏，所以这个游戏仍叫“%2$s”。请换一个名称。</string>
     <string name="agvn_nc_lib_rename_failed">没能给游戏改名。手机存储可能已满，请清理一些空间后再试。</string>
+    <string name="agvn_nc_lib_env_games">运行环境“%1$s”里有 %2$d 个游戏。删除后，这些游戏会从游戏库消失，你调整过的设置和它 C: 盘里的存档也会丢失。</string>
+    <string name="agvn_nc_lib_env_saves">有 %3$d 个游戏的存档在那里，或者应用不知道它们存在哪里。请先备份存档。</string>
+    <string name="agvn_nc_lib_env_files_stay">游戏文件仍保留在手机里，你可以重新添加这些游戏。</string>
+    <string name="agvn_nc_lib_env_installed">有 %4$d 个游戏就安装在这个运行环境的 C: 盘里，游戏文件也会一起丢失。其他游戏的文件仍保留在手机里。</string>
+    <string name="agvn_nc_lib_env_move">想保留某个游戏及其存档和设置，请先把它移到其他运行环境：打开该游戏的“配置”，再选择“运行环境”。</string>
+    <string name="agvn_nc_lib_env_keep">备份存档</string>
+    <string name="agvn_nc_lib_env_kept">已备份 %5$d 个游戏的存档。以后重新添加游戏时，请使用原来的名称，然后打开“存档”进行恢复。</string>
+    <string name="agvn_nc_lib_env_not_kept">这些游戏的存档没能备份：%6$s。手机存储可能已满，请清理一些空间后再试。</string>
+    <string name="agvn_nc_lib_env_last">“%1$s”是唯一还有游戏的运行环境，所以应用不会删除它。请先把游戏移到其他运行环境，或从游戏库移除这些游戏。</string>
+    <string name="agvn_nc_lib_env_removing">正在删除运行环境…</string>
+    <string name="agvn_nc_lib_env_failed">这个运行环境没能完全删除。请先退出正在运行的游戏，再试一次。</string>
 </resources>

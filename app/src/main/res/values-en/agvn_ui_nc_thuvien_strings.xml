@@ -12,4 +12,15 @@
     <string name="agvn_nc_lib_move_failed">The game could not be moved. Your phone\'s storage may be full: free some space and try again. The game and your saves are still where they were.</string>
     <string name="agvn_nc_lib_rename_taken">The library already has a game called “%1$s”, so this one is still called “%2$s”. Choose another name.</string>
     <string name="agvn_nc_lib_rename_failed">The game could not be renamed. Your phone\'s storage may be full: free some space and try again.</string>
+    <string name="agvn_nc_lib_env_games">The environment “%1$s” has %2$d game(s). If you delete it, they leave the library, and the settings you changed and the saves on its drive C: are lost.</string>
+    <string name="agvn_nc_lib_env_saves">%3$d game(s) keep their saves there, or the app does not know where they are. Back up the saves first.</string>
+    <string name="agvn_nc_lib_env_files_stay">The game files stay on your phone, so you can add the games again.</string>
+    <string name="agvn_nc_lib_env_installed">%4$d game(s) are installed on drive C: of this environment, so their game files are lost as well. The files of the other games stay on your phone.</string>
+    <string name="agvn_nc_lib_env_move">To keep a game with its saves and settings, move it to another environment first: open Configure on the game, then choose Environment.</string>
+    <string name="agvn_nc_lib_env_keep">Back up saves</string>
+    <string name="agvn_nc_lib_env_kept">The saves of %5$d game(s) are backed up. When you add a game again, give it the same name, then open Saves to restore them.</string>
+    <string name="agvn_nc_lib_env_not_kept">The saves of these games could not be backed up: %6$s. Your phone\'s storage may be full: free some space and try again.</string>
+    <string name="agvn_nc_lib_env_last">“%1$s” is the only environment that still has games, so the app does not delete it. Move the games to another environment, or remove them from the library first.</string>
+    <string name="agvn_nc_lib_env_removing">Deleting the environment…</string>
+    <string name="agvn_nc_lib_env_failed">The environment could not be deleted completely. Exit the running game, then try again.</string>
 </resources>

@@ -131,14 +131,6 @@ public class ContainerManager {
         });
     }
 
-    public void removeContainerAsync(Container container, Runnable callback) {
-        final Handler handler = new Handler();
-        Executors.newSingleThreadExecutor().execute(() -> {
-            removeContainer(container);
-            handler.post(callback);
-        });
-    }
-
     private int findNextContainerId() {
         int id = Math.max(1, maxContainerId + 1);
         while (new File(homeDir, ImageFs.USER + "-" + id).exists()) id++;
@@ -223,7 +215,8 @@ public class ContainerManager {
     }
 
 
-    private void removeContainer(Container container) {
+    /** AGVN: on the calling (worker) thread; the environment stays in the list when its folder could not be deleted. */
+    public void removeContainer(Container container) {
         if (FileUtils.delete(container.getRootDir())) containers.remove(container);
     }
 

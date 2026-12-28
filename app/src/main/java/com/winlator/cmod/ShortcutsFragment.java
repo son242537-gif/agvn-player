@@ -1113,7 +1113,7 @@ public class ShortcutsFragment extends Fragment {
     }
 
     /** Deletes the game's entry (.desktop, with its .lnk and .bat) and its home-screen shortcut; its files stay. */
-    static boolean removeShortcut(Context context, Shortcut shortcut) {
+    public static boolean removeShortcut(Context context, Shortcut shortcut) {
         boolean fileDeleted = shortcut.file.delete();
         try {
             String basePath = shortcut.file.getPath().substring(0, shortcut.file.getPath().lastIndexOf("."));
