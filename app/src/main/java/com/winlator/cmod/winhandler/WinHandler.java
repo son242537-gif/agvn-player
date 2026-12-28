@@ -50,7 +50,9 @@ public class WinHandler {
     public static final byte FLAG_INPUT_TYPE_DINPUT = 0x08;
     public static final byte DEFAULT_INPUT_TYPE = FLAG_INPUT_TYPE_XINPUT;
     private DatagramSocket socket;
-    private final ByteBuffer sendData = ByteBuffer.allocate(64).order(ByteOrder.LITTLE_ENDIAN);
+    /** AGVN: agvn-winhandler.exe takes requests only with it: another app's command to 7946 is dropped. */
+    public final com.winlator.cmod.agvn.AgvnHelperKey agvnKey = new com.winlator.cmod.agvn.AgvnHelperKey();
+    private final ByteBuffer sendData = agvnKey.requests(); // AGVN: 64 bytes, as before, and the key after them
     private final ByteBuffer receiveData = ByteBuffer.allocate(64).order(ByteOrder.LITTLE_ENDIAN);
     private final DatagramPacket sendPacket = new DatagramPacket(sendData.array(), 64);
     private final DatagramPacket receivePacket = new DatagramPacket(receiveData.array(), 64);
@@ -119,6 +121,7 @@ public class WinHandler {
                 return false;
             sendPacket.setAddress(localhost);
             sendPacket.setPort(port);
+            sendPacket.setLength(com.winlator.cmod.agvn.AgvnHelperKey.length(agvnVersion)); // AGVN
             socket.send(sendPacket);
             return true;
         } catch (IOException e) {
@@ -525,7 +528,8 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
         switch (requestCode) {
             case RequestCodes.INIT: {
                 initReceived = true;
-                agvnVersion = receivePacket.getLength() > 1 ? receiveData.get() : 0; // AGVN: Winlator's exe sends the code alone
+                // AGVN: ours sends the code and its version; Winlator's 64 bytes, of which only the code means anything
+                agvnVersion = receivePacket.getLength() == 2 ? receiveData.get() : 0;
 
                 preferences = PreferenceManager.getDefaultSharedPreferences(activity.getBaseContext());
 

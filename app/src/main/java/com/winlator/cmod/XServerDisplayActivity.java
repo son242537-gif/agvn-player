@@ -746,7 +746,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             setupUI();
             setupSidebarInputControls();
             com.winlator.cmod.agvn.AgvnControlsBar.attach(this); // AGVN: ⌨ ✎ 👁 bar, after the sidebar (its first apply re-shows the controls)
-            com.winlator.cmod.agvn.AgvnCaretKeyboard.attach(this); // AGVN: the keyboard for a text field of the game
+            if (shortcut != null) com.winlator.cmod.agvn.AgvnCaretKeyboard.attach(this); // AGVN: the keyboard for a text field of the game
             com.winlator.cmod.agvn.AgvnSidebarLogs.attach(this); // AGVN: "Gửi nhật ký" while the game runs
             com.winlator.cmod.agvn.AgvnRecordRow.attach(this); // AGVN: "Quay video"
             com.winlator.cmod.agvn.AgvnCameraDialog.attach(this); // AGVN: the game's camera speed, gyroscope, "Camera 3D"
@@ -768,7 +768,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     preloaderDialog.setStatusOnUiThread(text); // AGVN: .NET for a .NET game, unpacked once
                     runOnUiThread(() -> agvnStatus.setProgress(text));
                 });
-                agvnStarter = com.winlator.cmod.agvn.AgvnStarter.prepare(this, xServer, shortcut, // AGVN: raw input,
+                agvnStarter = com.winlator.cmod.agvn.AgvnStarter.prepare(this, xServer, container, shortcut, // AGVN: raw input,
                         shortcut != null ? agvnExePath() : null); // a folder named in any language
                 setupWineSystemFiles();
                 com.winlator.cmod.agvn.AgvnDxvkKeyedMutex.apply(container, // AGVN: Electra's shared texture, no lock

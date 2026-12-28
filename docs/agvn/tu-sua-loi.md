@@ -1417,7 +1417,8 @@ E AndroidRuntime:   at com.winlator.cmod.winhandler.WinHandler.lambda$setProcess
 
 - **Vì sao:** khi một cửa sổ game hiện ra, app gán nhân CPU cho tiến trình của nó (`assignTaskAffinity`). Cửa sổ không có
   `_NET_WM_PID` thì app gửi tên lớp cửa sổ (`WM_CLASS`, tức tên file exe) cho `agvn-winhandler.exe`. Gói tin chỉ có 64
-  byte (`winhandler.c` cũng chỉ đọc 64), tên chiếm 14 byte sau phần đầu, nên tên dài hơn 50 byte làm `ByteBuffer.put`
+  byte (`winhandler.c` cũng chỉ đọc 64; từ AGVN 7 có thêm 8 byte mã ở sau, xem "Chỉ nhận lệnh của app"), tên chiếm 14
+  byte sau phần đầu, nên tên dài hơn 50 byte làm `ByteBuffer.put`
   ném lỗi trong luồng gửi, và lỗi đó tắt cả app. `WM_CLASS` được đọc như Latin-1 rồi ghi lại bằng UTF-8, nên mỗi byte
   của chữ Trung, Nhật thành 2 byte: tên exe 8 chữ Hán cộng `.exe` đã là 52 byte. `exec` và `killProcess` của Trình quản
   lý tác vụ cũng có lỗi này với lệnh hay tên dài. Lỗi có từ bản Winlator gốc.
@@ -2427,6 +2428,16 @@ Input System nên cú chạm đã đi qua `agvn-winhandler.exe`, Adreno 830). S�
   - **Mọi game có lối tắt mở bằng `agvn-winhandler.exe`** (`AgvnStarter`), để app biết được hai điều trên ở mọi game.
     Cú chạm của game không cần raw input vẫn đi qua X server như trước. `winhandler.exe` của Winlator chỉ dùng khi app
     không chép được file vào `C:\windows` của container.
+  - **Chỉ nhận lệnh của app (AGVN 7):** exe nhận lệnh ở cổng UDP 7946 của máy, app nào trong máy cũng gửi tới được, và
+    lệnh `RC_EXEC` chạy một chương trình với quyền của AGVN Player. Mỗi lần mở, app tạo một mã ngẫu nhiên 8 byte, đưa
+    cho exe bằng tham số `/key` và gắn vào cuối mỗi gói (`AgvnHelperKey`). Gói không có mã thì exe bỏ
+    (`app/src/main/cpp/agvn/app-key.h`). `moi-truong.txt` ghi lệnh chạy Wine không kèm mã.
+    - Màn desktop của container (mở không kèm game) từ đó cũng mở bằng `agvn-winhandler.exe`; bàn phím ở đó vẫn chỉ mở
+      bằng nút [⌨].
+    - Bản AGVN 7 dựng bằng zig 0.13.0 (`scripts/agvn/winhandler/build-winhandler-zig.py`), cùng kiến trúc và cùng danh
+      sách hàm nhập với bản dựng bằng mingw-w64, SHA-256
+      `e9cd0888d8bbbb0e49bf7e64daf920e7cfd64921239ab31066f4c906d8000860`.
+    - Test: `AgvnHelperKeyTest`; `scripts/agvn/winhandler/test/app-key-test.c` và `key-test.py` (chạy exe thật).
 - **Sửa: app (`AgvnMouseLook`):**
   - App coi là game giữ chuột khi `agvn-winhandler.exe` báo bit 0. App cũng coi vậy khi game đưa con trỏ X về cùng một
     điểm từ 3 lần trở lên, mỗi lần cách lần trước không quá 0,5 giây; trạng thái này còn 1 giây sau lần cuối.

@@ -11,6 +11,7 @@
 #include <windows.h>
 #include <winsock2.h>
 #include "../agvn/field-caret.h" /* AGVN 6 */
+#include "../agvn/app-key.h"     /* AGVN 7 */
 
 
 #define SERVER_PORT 7946
@@ -57,7 +58,8 @@
 /* AGVN 5: RC_AGVN_STATE's AGVN_STATE_TEXT_INPUT */
 /* AGVN 6: AGVN_STATE_TEXT_CARET only for a caret in a text field of Windows
    (agvnFieldCaret) */
-#define AGVN_VERSION 6
+/* AGVN 7: /key: only packets that end with the app's key are taken (agvnRequest) */
+#define AGVN_VERSION 7
 BOOL agvnStartPadded(LPCWSTR exe, LPCWSTR args, LPCWSTR dir,
                      PROCESS_INFORMATION *pi);
 
@@ -626,12 +628,13 @@ DWORD WINAPI ServerThread(LPVOID lpParam) {
   sendto(sock, initBuffer, 2, 0, (struct sockaddr *)&clientAddr, clientAddrLen);
   CreateThread(NULL, 0, AgvnWatchThread, NULL, 0, NULL); /* AGVN 2 */
 
-  char buffer[BUFFER_SIZE];
+  char buffer[BUFFER_SIZE + AGVN_KEY_SIZE];
   while (running) {
     struct sockaddr_in sender;
     int senderLen = sizeof(sender);
-    int len = recvfrom(sock, buffer, BUFFER_SIZE, 0, (struct sockaddr *)&sender,
-                       &senderLen);
+    int len = recvfrom(sock, buffer, sizeof(buffer), 0,
+                       (struct sockaddr *)&sender, &senderLen);
+    len = agvnRequest(buffer, len); /* AGVN 7 */
 
     if (len > 0) {
       BYTE command = buffer[0];
@@ -731,6 +734,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
     } else if (wcscmp(argv[argIdx], L"/heappad") == 0) {
       heapPad = TRUE;
       argIdx++;
+    } else if (wcscmp(argv[argIdx], L"/key") == 0 && argIdx + 1 < argc) {
+      agvnTakeKey((const unsigned short *)argv[argIdx + 1]); /* AGVN 7 */
+      argIdx += 2;
     } else if (wcscmp(argv[argIdx], L"/dir") == 0) {
       if (argIdx + 1 < argc) {
         directory = argv[argIdx + 1];
