@@ -559,7 +559,8 @@ có `create_local_cached_stream Failed to open … C:\windows\fonts\tahoma.ttf` 
 ## App biết gì về từng game (`files/agvn/doctor/`)
 
 - **Cấu hình đã chạy được:** cấu hình của lần chơi gần nhất mà game hiện hình và không crash, kéo dài ít nhất 1
-  phút hoặc người chơi tự thoát. Nút "Dùng lại cấu hình đã chạy được" đặt lại đúng cấu hình này.
+  phút hoặc người chơi tự thoát. Nút "Dùng lại cấu hình đã chạy được" đặt lại đúng cấu hình này. Từ 29/12/2026 có cả
+  phiên bản FEXCore và Box64. Cấu hình nhớ từ trước đó chưa có hai mục này: app để nguyên, không coi là đã đổi.
 - **Cách sửa đã thử** từ lần chạy tốt gần nhất.
 - **Cách sửa làm game hỏng** (`AgvnFailedFix`, từ 29/12/2026): lần trước game không tự tắt sớm, đặt cách đó xong thì game
   văng hoặc tự tắt trong chưa tới một phút. Thanh và hộp hỏi (game chậm, đứng hình, văng…) không mời lại cách đó, kể cả
@@ -2053,8 +2054,10 @@ Unhandled exception: page fault on execute access to 0x79811e80 in wow64 32-bit 
     2. "Chạy phần 32-bit của game bằng WOWBox64 thay FEXCore" (`emulator-wowbox64`, đặt "Giả lập 32-bit" của game là
        `Box64`, tức `wowbox64.dll`);
     3. giả lập ổn định;
-    4. gửi nhật ký.
-  - Module khác (`emulator-noexec`): WOWBox64, giả lập ổn định, gửi nhật ký.
+    4. dùng lại cấu hình đã chạy được (từ 29/12/2026), khi cài đặt đã đổi từ lần chạy tốt gần nhất: có thể chính phiên
+       bản bộ giả lập là thứ đã đổi;
+    5. gửi nhật ký.
+  - Module khác (`emulator-noexec`): WOWBox64, giả lập ổn định, dùng lại cấu hình đã chạy được, gửi nhật ký.
   - Chỉ đề nghị khi lỗi này hiện, cho game đang chạy FEXCore với Wine arm64ec. Game khác không đổi gì.
   - Giới hạn: các lần chạy tắt debug Wine (12:06 cùng ngày, và 19/10 trên Snapdragon 8+ Gen 1) cũng dừng 1–2 giây sau
     `ScriptingCore Start`, nhưng không in báo cáo crash nào. Có thể `Game.exe` (nạp `dbghelp`) tự bắt lỗi. Khi đó app

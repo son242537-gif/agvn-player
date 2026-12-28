@@ -298,6 +298,24 @@ public class AgvnRepairTest {
     }
 
     @Test
+    public void aTrialBegunBeforeAnUpdateLeavesWhatItDoesNotKnow() {
+        Map<String, String> before = new LinkedHashMap<>(); // of an app that did not keep the FEX version
+        before.put("dxwrapperConfig", "version=2.3.1");
+        Properties state = new Properties();
+        AgvnRepair.begin(state, "report-black", before);
+        Map<String, String> game = new LinkedHashMap<>();
+        game.put("dxwrapperConfig", "version=1.10.3");
+        game.put("fexcoreVersion", "2512");
+        game.put(AgvnRawMouse.EXTRA, "1");
+        AgvnRepair.restore((key, value) -> {
+            if (value == null) game.remove(key);
+            else game.put(key, value);
+        }, AgvnRepair.before(state));
+        before.put("fexcoreVersion", "2512");
+        assertEquals("a fix's own switch goes, the version stays", before, game);
+    }
+
+    @Test
     public void aFixOnTrialGoesBackBeforeAnotherReportStarts() {
         Properties state = new Properties();
         assertFalse(AgvnRepair.otherOnTrial(state, "report-black"));

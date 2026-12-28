@@ -14,8 +14,11 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Properties;
 import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
 
 /**
  * What {@link AgvnDoctor} remembers per game, in files/agvn/doctor/: the settings of the last session that ran well
@@ -25,13 +28,18 @@ import java.util.Set;
  * took the old one's good settings and fixes tried (audit of 20/11/2026). Pure Java except what takes a Context.
  */
 public final class AgvnGoodConfig {
-    /** Shortcut extras that decide how a game runs ("nativeFpsLimit...": FpsLimiterControl's keys). */
+    /**
+     * Shortcut extras that decide how a game runs ("nativeFpsLimit...": FpsLimiterControl's keys). A new one goes last:
+     * from {@link #LATER} on, settings kept before the app knew the setting say nothing of it ({@link #knows}).
+     */
     static final List<String> KEYS = Arrays.asList("screenSize", AgvnQuality.EXTRA_QUALITY, "nativeFpsLimit",
             "nativeFpsLimiterEnabled", "graphicsDriver", "graphicsDriverConfig", "dxwrapper", "dxwrapperConfig", "emulator",
             "box64Preset", "fexcorePreset", "envVars", "execArgs", "wincomponents", "audioDriver", "lc_all", "cpuList",
             "rendererDriverId", "rendererFilterMode", "rendererNative", "rendererPresentMode", "rendererSwapRB", "surfaceFormat",
             "trueDisplayX", "useDisplayX", "displayXBackPressure", "displayXPerformanceMode", "displayXPrecisePresentation",
-            "displayXPresentAtRefreshRate", "sharpnessEffect", "sharpnessLevel", "sharpnessDenoise", "fullscreenStretched");
+            "displayXPresentAtRefreshRate", "sharpnessEffect", "sharpnessLevel", "sharpnessDenoise", "fullscreenStretched",
+            "fexcoreVersion", "box64Version"); // these two since 29/12/2026
+    private static final int LATER = KEYS.indexOf("fexcoreVersion");
     /**
      * What follows the Đồ họa step without deciding anything by itself: an Unreal game's texture pool (AgvnQuality).
      * Kept and put back with the good settings, where "Trả cấu hình chạy tốt" left the pool of the step the player had
@@ -44,14 +52,33 @@ public final class AgvnGoodConfig {
 
     private AgvnGoodConfig() {}
 
-    /** The game's settings now; a setting it does not have is left out. */
+    /** The game's settings now; a setting it does not have is left out, or "" from {@link #LATER} on. */
     static Map<String, String> snapshot(Shortcut shortcut) {
+        return snapshot(shortcut::getExtra);
+    }
+
+    static Map<String, String> snapshot(Function<String, String> extra) {
         Map<String, String> now = new LinkedHashMap<>();
         for (String key : KEPT) {
-            String value = shortcut.getExtra(key);
-            if (!value.isEmpty()) now.put(key, value);
+            String value = extra.apply(key);
+            if (!value.isEmpty() || KEYS.indexOf(key) >= LATER) now.put(key, value);
         }
         return now;
+    }
+
+    /**
+     * False when {@code kept} is from before the app kept {@code key}: the game may have had it or not, so it is
+     * neither changed nor put back. Of the settings before {@link #LATER} one left out means the game had none.
+     */
+    static boolean knows(Map<String, String> kept, String key) {
+        int at = KEYS.indexOf(key);
+        return kept.containsKey(key) || at >= 0 && at < LATER;
+    }
+
+    /** What {@code kept} puts on a game for {@code key}: null, none of its own, for "" too. */
+    static String own(Map<String, String> kept, String key) {
+        String value = kept.get(key);
+        return value == null || value.isEmpty() ? null : value;
     }
 
     private static List<String> kept() {
@@ -83,13 +110,10 @@ public final class AgvnGoodConfig {
         if (AgvnProfileSwitch.canGoBack(state)) state.setProperty(AgvnProfileSwitch.WELL, "1");
     }
 
-    /** The settings whose value differs between the two snapshots (one may lack a setting the other has). */
+    /** The settings whose value differs between the two snapshots; not one {@code good} does not know ({@link #knows}). */
     static List<String> changed(Map<String, String> good, Map<String, String> now) {
         List<String> keys = new ArrayList<>();
-        for (String key : KEYS) {
-            String a = good.get(key), b = now.get(key);
-            if (a == null ? b != null : !a.equals(b)) keys.add(key);
-        }
+        for (String key : KEYS) if (knows(good, key) && !Objects.equals(own(good, key), own(now, key))) keys.add(key);
         return keys;
     }
 
@@ -120,10 +144,13 @@ public final class AgvnGoodConfig {
         return out;
     }
 
-    /** Puts the good settings back on the game: each one it had, and none it did not; {@link #FOLLOW} when kept. */
+    /** Puts the good settings back on the game: each one it had, and none it did not; one not known stays as it is. */
     static void restore(Shortcut shortcut, Map<String, String> good) {
-        for (String key : KEYS) shortcut.putExtra(key, good.get(key));
-        for (String key : FOLLOW) if (good.containsKey(key)) shortcut.putExtra(key, good.get(key));
+        restore(shortcut::putExtra, good);
+    }
+
+    static void restore(BiConsumer<String, String> put, Map<String, String> good) {
+        for (String key : KEPT) if (knows(good, key)) put.accept(key, own(good, key));
     }
 
     static Set<String> tried(Properties state) {

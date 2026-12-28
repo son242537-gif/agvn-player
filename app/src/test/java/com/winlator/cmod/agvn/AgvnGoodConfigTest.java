@@ -96,6 +96,54 @@ public class AgvnGoodConfigTest {
         assertNull("the pool of the settings before is not kept on", AgvnGoodConfig.good(state).get(pool));
     }
 
+    /** The settings of a game whose entry holds {@code entry}, read as Shortcut.getExtra does. */
+    private static Map<String, String> snapshot(Map<String, String> entry) {
+        return AgvnGoodConfig.snapshot(key -> entry.getOrDefault(key, ""));
+    }
+
+    /** "Dùng lại cấu hình đã chạy được" on that game; true when the app offers it (AgvnFixes). */
+    private static boolean goBack(Properties state, Map<String, String> entry) {
+        Map<String, String> now = snapshot(entry), good = AgvnGoodConfig.restored(AgvnGoodConfig.good(state), now);
+        boolean offered = AgvnGoodConfig.hasGood(state) && !AgvnGoodConfig.changed(good, now).isEmpty();
+        AgvnGoodConfig.restore((key, value) -> {
+            if (value == null) entry.remove(key);
+            else entry.put(key, value);
+        }, good);
+        return offered;
+    }
+
+    @Test
+    public void anotherCpuTranslatorGoesBackToTheOneTheGameRanWith() {
+        Map<String, String> game = settings("screenSize", "854x480", "fexcoreVersion", "2510");
+        Properties state = new Properties();
+        AgvnGoodConfig.setGood(state, snapshot(game));
+        assertFalse("as it ran", goBack(state, game));
+        game.put("fexcoreVersion", "2512"); // picked in the game's settings, and the game fails
+        game.put("box64Version", "0.3.8");
+        assertEquals(Arrays.asList("fexcoreVersion", "box64Version"), AgvnGoodConfig.changedByPlayer(state, snapshot(game)));
+        assertTrue(goBack(state, game));
+        assertEquals("the environment's Box64, as then", settings("screenSize", "854x480", "fexcoreVersion", "2510"), game);
+    }
+
+    @Test
+    public void whatOldSettingsDoNotKnowStays() {
+        Properties old = new Properties(); // as an app wrote it that did not keep the versions
+        old.setProperty(AgvnGoodConfig.HAS_GOOD, "1");
+        old.setProperty(AgvnGoodConfig.GOOD + "screenSize", "854x480");
+        Map<String, String> game = settings("screenSize", "854x480", "fexcoreVersion", "2512", "box64Version", "0.3.8");
+        assertTrue(AgvnGoodConfig.changedByPlayer(old, snapshot(game)).isEmpty());
+        assertFalse(goBack(old, game));
+        game.put("screenSize", "640x360");
+        game.put("envVars", "A=1"); // kept from the start: the game had none
+        assertTrue(goBack(old, game));
+        assertEquals(settings("screenSize", "854x480", "fexcoreVersion", "2512", "box64Version", "0.3.8"), game);
+        // the next session that goes well knows them
+        AgvnGoodConfig.setGood(old, snapshot(game));
+        game.remove("fexcoreVersion");
+        assertTrue(goBack(old, game));
+        assertEquals("2512", game.get("fexcoreVersion"));
+    }
+
     @Test
     public void theStateFileGoesWithTheGame() throws Exception {
         File dir = tmp.getRoot();
