@@ -32,4 +32,36 @@ public class AgvnTouchDragTest {
     public void movingThePointerWithNoButtonDownIsNoDrag() {
         assertFalse(AgvnTouchDrag.begins(false, 400, TAP, 5000));
     }
+
+    /**
+     * Two fingers far apart, the button down since the first one landed. A palm that lies there and a finger that holds
+     * an item look the same; were it the first one that drags, no drag would work beside a palm.
+     */
+    @Test
+    public void ofTwoFingersTheOneThatMovesDrags() {
+        assertFalse("the first one rests", AgvnTouchDrag.begins(true, 1, TAP, 3000));
+        assertTrue("the second one slides, though it pressed nothing", AgvnTouchDrag.begins(true, 40, TAP, 300));
+    }
+
+    @Test
+    public void aTouchNearAFingerThatHoldsSomethingIsNoScroll() {
+        AgvnTouchDrag drag = new AgvnTouchDrag();
+        Object first = new Object(), second = new Object();
+        drag.landed(null);
+        drag.landed(first);
+        assertFalse("both are down: they may scroll yet", drag.goesOn(first, 2));
+        assertTrue("the second one lifted", drag.goesOn(first, 1));
+        assertFalse("the first one lifted: its item does not jump to the second", drag.goesOn(second, 1));
+    }
+
+    @Test
+    public void afterAScrollThePointerStaysWhereItIs() {
+        AgvnTouchDrag drag = new AgvnTouchDrag();
+        Object first = new Object();
+        drag.landed(first);
+        drag.scrolled();
+        assertFalse(drag.goesOn(first, 1));
+        drag.landed(first);
+        assertTrue("another touch near it, no scroll this time", drag.goesOn(first, 1));
+    }
 }

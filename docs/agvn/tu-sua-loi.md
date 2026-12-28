@@ -1507,7 +1507,10 @@ E AndroidRuntime:   at com.winlator.cmod.widget.InputControlsView.onTouchEvent(I
 - **Sau bản 0.1.148 (`AgvnTouchDrag`):** ngón đang kéo giữ chuột một mình. Đang kéo là: nút trái đang nhấn, ngón đã đi
   xa hơn một cú chạm (1/40 cạnh ngắn màn hình game) và đã đặt quá 200 ms. Ngón chạm thêm lúc đó (cạnh bàn tay, ngón cái
   kia) bị bỏ qua tới khi nó nhấc; trước đây nó biến cú kéo thành cuộn, thành chuột phải, hay thả đồ ở chỗ của nó. Ngón
-  giữ yên thì chưa phải kéo: chạm nhanh ngón thứ hai vẫn là nhấn phải, vuốt hai ngón vẫn là cuộn.
+  giữ yên thì chưa phải kéo: chạm nhanh ngón thứ hai vẫn là nhấn phải, vuốt hai ngón vẫn là cuộn. Ngón thứ hai chỉ chạm
+  gần rồi nhấc, chưa cuộn nấc nào, thì ngón đang giữ đồ vẫn kéo tiếp được. Hai ngón xa nhau (chế độ màn cảm ứng) thì
+  ngón di chuyển là ngón kéo: lòng bàn tay đặt sẵn không chặn ngón chơi; đổi lại, ngón đang giữ yên món đồ mất món đó
+  nếu ngón kia trượt quá 200 ms.
 
 ## Game chỉ vẽ bằng OpenGL, và nhật ký riêng cạnh file chạy (bản 0.1.50)
 
