@@ -55,6 +55,9 @@ def gh(root, args):
         return 99
     state, action = load(root), plain.pop(0)
     releases = state["releases"]
+    if action == os.environ.get("AGVN_GIA_HONG"):  # the network is gone just then
+        print("error connecting to api.github.com")
+        return 1
     if action == "list":  # the newest first
         only_pre = "isPrerelease" in given["--jq"]
         for tag in reversed(releases):
@@ -80,7 +83,7 @@ def gh(root, args):
         os.makedirs(folder, exist_ok=True)
         for path in plain:
             shutil.copy(path, folder)
-            if path.endswith(".apk") and os.environ.get("AGVN_GIA_HONG"):  # an upload that lost its end
+            if path.endswith(".apk") and os.environ.get("AGVN_GIA_HONG") == "apk":  # an upload that lost its end
                 os.truncate(os.path.join(folder, os.path.basename(path)), 100)
         release["files"] = sorted(os.listdir(folder))
         if given.get("--latest"):

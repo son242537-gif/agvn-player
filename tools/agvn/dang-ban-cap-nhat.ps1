@@ -88,6 +88,7 @@ if (-not $last -and -not $DryRun) { Stop-With "Không đọc được bản đan
 $others = "ban-thu"
 if (-not $DryRun) {
     $others = gh release list --repo $Repo --json tagName,isPrerelease --jq '.[] | select(.isPrerelease) | .tagName'
+    if ($LASTEXITCODE -ne 0) { Stop-With "Không đọc được danh sách bản trên GitHub, nên không biết mã của bản thử. Kiểm tra mạng rồi chạy lại." }
 }
 $before = $last   # the APK the new one's size is compared with: a test build taken back names none
 foreach ($other in @($others | ForEach-Object { Read-Version "download/$_/agvn-update.txt" })) {

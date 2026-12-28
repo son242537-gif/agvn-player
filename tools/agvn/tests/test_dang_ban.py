@@ -107,11 +107,19 @@ class Publishing(unittest.TestCase):
         self.assertNotIn("HỎNG", said)
 
     def test_a_release_that_came_out_broken_is_named_with_the_way_back(self):
-        self.world.env["AGVN_GIA_HONG"] = "1"
+        self.world.env["AGVN_GIA_HONG"] = "apk"
         code, said = self.world.run("dang-ban-cap-nhat.ps1")
         self.assertEqual(1, code, said)
         self.assertIn("HỎNG  APK tải về khác dung lượng", said)
         self.assertIn("rut-ban.ps1 -Ban 0.1.149", said)
+
+    def test_a_code_below_the_test_build_stops_it(self):
+        self.world.publish(170, "0.1.149-thu170", "ban-thu")
+        for gone, words in ("", "không mới hơn bản đang đăng (mã 170)"), ("list", "không biết mã của bản thử"):
+            self.world.env["AGVN_GIA_HONG"] = gone
+            code, said = self.world.run("dang-ban-cap-nhat.ps1")
+            self.assertEqual((1, False), (code, "assembleRelease" in self.world.said("gradlew")), said)
+            self.assertIn(words, said)
 
     def test_a_test_build_leaves_the_release_for_every_phone_alone(self):
         ban_gia.make_apk(self.world.apk, 164, "0.1.149-thu164")
