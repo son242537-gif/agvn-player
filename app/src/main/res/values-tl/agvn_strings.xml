@@ -518,7 +518,7 @@
     <string name="agvn_unpack_start">I-extract</string>
     <string name="agvn_unpack_password_title">Password ng %1$s</string>
     <string name="agvn_unpack_password_message">May password ang archive na ito. Ilagay ang password na nakasulat sa download page ng game.</string>
-    <string name="agvn_unpack_password_wrong">Mali ang password. Tingnan ang malalaki at maliliit na titik at mga numero, saka ilagay ulit. Hindi sira ang archive.</string>
+    <string name="agvn_unpack_password_wrong">Mali ang password. Tingnan ang malalaki at maliliit na titik at mga numero, saka ilagay ulit.</string>
     <string name="agvn_unpack_password_hint">Password</string>
     <string name="agvn_unpack_password_show">Ipakita ang password</string>
     <string name="agvn_unpack_password_paste">I-paste</string>

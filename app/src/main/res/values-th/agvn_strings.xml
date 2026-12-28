@@ -531,7 +531,7 @@
     <string name="agvn_unpack_start">แตกไฟล์</string>
     <string name="agvn_unpack_password_title">รหัสผ่านของ %1$s</string>
     <string name="agvn_unpack_password_message">ไฟล์บีบอัดนี้มีรหัสผ่าน ใส่รหัสผ่านที่เขียนไว้ในหน้าดาวน์โหลดเกม</string>
-    <string name="agvn_unpack_password_wrong">รหัสผ่านไม่ถูกต้อง ตรวจตัวพิมพ์ใหญ่ ตัวพิมพ์เล็ก และตัวเลข แล้วใส่ใหม่ ไฟล์บีบอัดไม่ได้เสีย</string>
+    <string name="agvn_unpack_password_wrong">รหัสผ่านไม่ถูกต้อง ตรวจตัวพิมพ์ใหญ่ ตัวพิมพ์เล็ก และตัวเลข แล้วใส่ใหม่</string>
     <string name="agvn_unpack_password_hint">รหัสผ่าน</string>
     <string name="agvn_unpack_password_show">แสดงรหัสผ่าน</string>
     <string name="agvn_unpack_password_paste">วาง</string>

@@ -531,7 +531,7 @@
     <string name="agvn_unpack_start">解压</string>
     <string name="agvn_unpack_password_title">%1$s 的密码</string>
     <string name="agvn_unpack_password_message">这个压缩包有密码。请输入游戏下载页面上写的密码。</string>
-    <string name="agvn_unpack_password_wrong">密码错误。请检查大小写和数字后重新输入。压缩包没有损坏。</string>
+    <string name="agvn_unpack_password_wrong">密码错误。请检查大小写和数字后重新输入。</string>
     <string name="agvn_unpack_password_hint">密码</string>
     <string name="agvn_unpack_password_show">显示密码</string>
     <string name="agvn_unpack_password_paste">粘贴</string>

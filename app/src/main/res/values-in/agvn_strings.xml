@@ -531,7 +531,7 @@
     <string name="agvn_unpack_start">Ekstrak</string>
     <string name="agvn_unpack_password_title">Kata sandi %1$s</string>
     <string name="agvn_unpack_password_message">File arsip ini memakai kata sandi. Masukkan kata sandi yang tertulis di halaman unduhan game.</string>
-    <string name="agvn_unpack_password_wrong">Kata sandi salah. Periksa huruf besar, huruf kecil, dan angka, lalu masukkan lagi. File arsip tidak rusak.</string>
+    <string name="agvn_unpack_password_wrong">Kata sandi salah. Periksa huruf besar, huruf kecil, dan angka, lalu masukkan lagi.</string>
     <string name="agvn_unpack_password_hint">Kata sandi</string>
     <string name="agvn_unpack_password_show">Tampilkan kata sandi</string>
     <string name="agvn_unpack_password_paste">Tempel</string>

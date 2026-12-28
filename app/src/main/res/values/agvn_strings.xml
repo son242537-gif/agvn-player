@@ -531,7 +531,7 @@
     <string name="agvn_unpack_start">Giải nén</string>
     <string name="agvn_unpack_password_title">Mật khẩu của %1$s</string>
     <string name="agvn_unpack_password_message">Tệp nén này có mật khẩu. Nhập mật khẩu ghi ở trang tải game.</string>
-    <string name="agvn_unpack_password_wrong">Sai mật khẩu. Kiểm tra chữ hoa, chữ thường, số rồi nhập lại. Tệp nén không hỏng.</string>
+    <string name="agvn_unpack_password_wrong">Sai mật khẩu. Kiểm tra chữ hoa, chữ thường, số rồi nhập lại.</string>
     <string name="agvn_unpack_password_hint">Mật khẩu</string>
     <string name="agvn_unpack_password_show">Hiện mật khẩu</string>
     <string name="agvn_unpack_password_paste">Dán</string>

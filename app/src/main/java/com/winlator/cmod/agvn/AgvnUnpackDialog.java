@@ -46,15 +46,25 @@ public final class AgvnUnpackDialog {
         void onUnpacked(AgvnUnpack.Result result, String password);
     }
 
-    private AgvnUnpackDialog() {}
+    private final MainActivity a;
+    private final File archive;
+    private final Done done;
+    /** How many passwords the player typed that did not open the archive. */
+    private int wrong;
+
+    private AgvnUnpackDialog(MainActivity a, File archive, Done done) {
+        this.a = a;
+        this.archive = archive;
+        this.done = done;
+    }
 
     /** {@code password}: tried first (the outer archive's, for one found inside it), or null. */
     static void start(MainActivity activity, File archive, String password, Done done) {
-        run(activity, archive, password, password != null, done);
+        new AgvnUnpackDialog(activity, archive, done).run(password, password != null);
     }
 
     /** {@code guessed}: the password was not typed for this archive, so a wrong one is asked for as if none was given. */
-    private static void run(MainActivity a, File archive, String password, boolean guessed, Done done) {
+    private void run(String password, boolean guessed) {
         if (a.isFinishing() || a.isDestroyed()) return;
         int pad = (int) (20 * a.getResources().getDisplayMetrics().density);
         LinearLayout box = new LinearLayout(a);
@@ -135,19 +145,20 @@ public final class AgvnUnpackDialog {
                 AgvnUnpackService.end(app, watching ? null : AgvnUnpackPassword.notice(a, archive.getName(), failure));
                 if (gone) return; // the folder is in AGVN: "Thêm game" finds it
                 dialog.dismiss();
-                if (unpacked == null) failed(a, archive, guessed ? null : password, failure, done);
+                if (unpacked == null) failed(guessed ? null : password, failure);
                 else done.onUnpacked(unpacked, password);
             });
         });
     }
 
-    private static void failed(MainActivity a, File archive, String password, AgvnUnpackException e, Done done) {
+    private void failed(String password, AgvnUnpackException e) {
         android.util.Log.w("AGVN", "unpack " + archive.getName() + ": " + e.getMessage(), e.getCause());
         switch (e.reason) {
             case NEED_PASSWORD:
             case WRONG_PASSWORD:
-                AgvnUnpackPassword.ask(a, archive.getName(), e.reason == Reason.WRONG_PASSWORD ? password : null,
-                        typed -> run(a, archive, typed, false, done));
+                boolean typed = password != null && e.reason == Reason.WRONG_PASSWORD;
+                if (typed) wrong++;
+                AgvnUnpackPassword.ask(a, archive.getName(), typed ? password : null, wrong, again -> run(again, false));
                 break;
             case CANCELLED:
                 Toast.makeText(a, R.string.agvn_unpack_cancelled, Toast.LENGTH_SHORT).show();

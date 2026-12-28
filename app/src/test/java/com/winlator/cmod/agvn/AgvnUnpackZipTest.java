@@ -161,6 +161,33 @@ public class AgvnUnpackZipTest {
     }
 
     @Test
+    public void damageInTheFirstLockedFileIsToldFromAWrongPassword() throws Exception {
+        for (EncryptionMethod method : new EncryptionMethod[]{EncryptionMethod.ZIP_STANDARD, EncryptionMethod.AES}) {
+            File z = zip("Dau-" + method + ".zip", "pw", method, "a.txt", "0123456789ABCDEF0123456789ABCDEF", "b.txt", "b", "c.txt", "c", "d.txt", "d");
+            byte[] all = AgvnUnpackFixtures.readBytes(z);
+            String text = new String(all, java.nio.charset.StandardCharsets.ISO_8859_1);
+            byte[] broken = all.clone();
+            broken[text.indexOf("PK\u0003\u0004", 4) - 30] ^= 0x55; // inside a.txt's locked bytes
+            AgvnUnpackFixtures.write(z, broken);
+            AgvnUnpackException e = failure(z, "pw");
+            assertEquals(method.toString(), Reason.DAMAGED, e.reason);
+            assertEquals("a.txt", e.detail);
+            assertEquals(method.toString(), Reason.WRONG_PASSWORD, failure(z, "pw2").reason);
+            if (method == EncryptionMethod.AES) continue;
+            broken = all.clone();
+            broken[text.indexOf("a.txt") + 5 + 11] ^= 0x55; // the very byte the password is checked with
+            AgvnUnpackFixtures.write(z, broken);
+            assertEquals("the other files know the password", Reason.DAMAGED, failure(z, "pw").reason);
+        }
+        // one locked file with ZipCrypto's one byte to check: it may be either, so the password is asked again
+        File one = zip("Mot.zip", "pw", EncryptionMethod.ZIP_STANDARD, "a.txt", "0123456789ABCDEF0123456789ABCDEF");
+        byte[] all = AgvnUnpackFixtures.readBytes(one);
+        all[new String(all, java.nio.charset.StandardCharsets.ISO_8859_1).indexOf("PK\u0001\u0002") - 24] ^= 0x55;
+        AgvnUnpackFixtures.write(one, all);
+        assertEquals(Reason.WRONG_PASSWORD, failure(one, "pw").reason);
+    }
+
+    @Test
     public void cancelAndNoRoomLeaveNothingBehind() throws Exception {
         File z = zip("Game.zip", null, null, "Game.exe", "MZ", "data/a.dat", "0123456789");
         AgvnUnpack.Listener stop = new AgvnUnpack.Listener() {

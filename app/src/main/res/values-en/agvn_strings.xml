@@ -531,7 +531,7 @@
     <string name="agvn_unpack_start">Extract</string>
     <string name="agvn_unpack_password_title">Password for %1$s</string>
     <string name="agvn_unpack_password_message">This archive has a password. Enter the password shown on the game\'s download page.</string>
-    <string name="agvn_unpack_password_wrong">Wrong password. Check upper and lower case and digits, then enter it again. The archive is not damaged.</string>
+    <string name="agvn_unpack_password_wrong">Wrong password. Check upper and lower case and digits, then enter it again.</string>
     <string name="agvn_unpack_password_hint">Password</string>
     <string name="agvn_unpack_password_show">Show password</string>
     <string name="agvn_unpack_password_paste">Paste</string>

@@ -10,4 +10,5 @@
     <string name="agvn_nc_fm_drive_z_view">The app\'s own system, view only</string>
     <string name="agvn_nc_fm_drive_z_refused">This is the app\'s own system; games cannot run without it. Here you can look and copy things out, not delete or change them.</string>
     <string name="agvn_nc_inner_pick">There are several archives inside. Which one is the game?</string>
+    <string name="agvn_nc_unpack_maybe_damaged">If you are sure the password is right, the archive may be damaged because the download was incomplete.</string>
 </resources>

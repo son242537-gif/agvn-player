@@ -10,4 +10,5 @@
     <string name="agvn_nc_fm_drive_z_view">应用自身的系统，仅供查看</string>
     <string name="agvn_nc_fm_drive_z_refused">这是应用自身的系统，没有它游戏无法运行。这里只能查看和复制出去，不能删除或修改。</string>
     <string name="agvn_nc_inner_pick">里面有多个压缩包，哪个是游戏？</string>
+    <string name="agvn_nc_unpack_maybe_damaged">如果确定密码没有输错，可能是压缩包下载不完整而损坏了。</string>
 </resources>

@@ -10,4 +10,5 @@
     <string name="agvn_nc_fm_drive_z_view">System ng app, para tingnan lang</string>
     <string name="agvn_nc_fm_drive_z_refused">Bahagi ito ng system ng app; hindi tatakbo ang mga game kung wala ito. Dito, pagtingin at pagkopya palabas lang ang puwede, hindi pagbura o pagbabago.</string>
     <string name="agvn_nc_inner_pick">May ilang archive sa loob. Alin dito ang game?</string>
+    <string name="agvn_nc_unpack_maybe_damaged">Kung sigurado kang tama ang password, baka sira ang archive dahil hindi kumpleto ang download.</string>
 </resources>
