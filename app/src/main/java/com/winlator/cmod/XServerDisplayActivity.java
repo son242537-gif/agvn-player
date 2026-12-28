@@ -2707,7 +2707,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             Log.w("AGVN", "fallback " + requestedDriverId + " -> " + adrenoToolsDriverId);
             graphicsDriverConfig.put("version", adrenoToolsDriverId);
             String from = requestedDriverId, to = adrenoToolsDriverId;
-            runOnUiThread(() -> Toast.makeText(this, getString(R.string.agvn_driver_fallback, from, to), Toast.LENGTH_LONG).show());
+            if (com.winlator.cmod.agvn.DriverSafety.tellFallback(this, shortcut, from, to)) // AGVN: not at every start
+                runOnUiThread(() -> Toast.makeText(this, getString(R.string.agvn_driver_fallback, from, to), Toast.LENGTH_LONG).show());
         }
 
         Log.d("GraphicsDriverExtraction", "Adrenotools DriverID: " + adrenoToolsDriverId);
