@@ -79,6 +79,11 @@ public final class AgvnSessionTrack {
         return AgvnGamePause.pausedNs(nowNs) > stoppedAtStartNs;
     }
 
+    /** When this game first showed a frame (wall clock), 0 before that. */
+    static long firstFrameMs() {
+        return firstFrameMs;
+    }
+
     /** A window's content changed: X server thread, every frame, so kept cheap. */
     public static void onWindowUpdate(int width, int height, int screenWidth, int screenHeight, boolean application) {
         if (!application || !big(width, height, screenWidth, screenHeight)) return;

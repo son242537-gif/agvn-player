@@ -318,6 +318,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        com.winlator.cmod.agvn.AgvnLaunchSteps.begin(); // AGVN: each step of the start, in su-kien.txt
         com.winlator.cmod.agvn.AgvnStartContainer.fix(this); // AGVN: the container that holds the game's file now
         // AGVN: RPG Maker MV/MZ and Tyrano games set to "Chạy nhẹ" open in a WebView instead of Wine
         if (com.winlator.cmod.agvn.AgvnHtmlGame.redirect(this)) {
@@ -649,6 +650,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     }
                     preloaderDialog.closeOnUiThread();
                     winStarted[0] = true;
+                    com.winlator.cmod.agvn.AgvnLaunchSteps.window(); // AGVN
                 }
 
                 if (frameRatingWindowId == window.id) {
@@ -756,6 +758,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 simulateConfirmInputControlsDialog();
             }
             Executors.newSingleThreadExecutor().execute(() -> {
+                com.winlator.cmod.agvn.AgvnLaunchSteps.done("màn hình"); // AGVN
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExeRedirect.effectivePath(shortcut.path, container); // AGVN
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExe64.apply(agvnEffectiveExePath, shortcut, container); // AGVN: <Name>.exe for <Name>-32.exe
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExeMain.apply(agvnEffectiveExePath, shortcut, container); // AGVN: the game's exe for its .NET launcher
@@ -764,18 +767,23 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 com.winlator.cmod.agvn.AgvnKirikiri.recognize(shortcut); // AGVN: a KiriKiri game's size, for the black-screen bar
                 com.winlator.cmod.agvn.AgvnMemorySaver.applyGameSettings(this, shortcut); // AGVN: Ren'Py/Unity RAM per step
                 com.winlator.cmod.agvn.AgvnElectra.prepare(this, shortcut, this.graphicsDriverConfig); // AGVN: Unreal's Electra movies
+                com.winlator.cmod.agvn.AgvnLaunchSteps.done("file chạy, engine"); // AGVN
                 if (shortcut != null) com.winlator.cmod.agvn.AgvnWineMono.prepare(this, shortcut, wineInfo.path, agvnExePath(), text -> {
                     preloaderDialog.setStatusOnUiThread(text); // AGVN: .NET for a .NET game, unpacked once
                     runOnUiThread(() -> agvnStatus.setProgress(text));
                 });
                 agvnStarter = com.winlator.cmod.agvn.AgvnStarter.prepare(this, xServer, container, shortcut, // AGVN: raw input,
                         shortcut != null ? agvnExePath() : null); // a folder named in any language
+                com.winlator.cmod.agvn.AgvnLaunchSteps.done(".NET, trình mở game"); // AGVN
                 setupWineSystemFiles();
                 com.winlator.cmod.agvn.AgvnDxvkKeyedMutex.apply(container, // AGVN: Electra's shared texture, no lock
                         com.winlator.cmod.agvn.AgvnElectra.noLock());
+                com.winlator.cmod.agvn.AgvnLaunchSteps.done("registry, phông"); // AGVN
                 extractGraphicsDriverFiles();
+                com.winlator.cmod.agvn.AgvnLaunchSteps.done("driver đồ họa"); // AGVN
                 changeWineAudioDriver();
                 applyGameRefreshRateUnlock();
+                com.winlator.cmod.agvn.AgvnLaunchSteps.done("âm thanh, chế độ màn hình"); // AGVN
                 try {
                     setupXEnvironment();
                 } catch (PackageManager.NameNotFoundException e) {
@@ -784,6 +792,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             });
         };
 
+        com.winlator.cmod.agvn.AgvnLaunchSteps.done("cấu hình"); // AGVN
         if (xServer.screenInfo.height > xServer.screenInfo.width) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
             configChangedCallback = runnable;
@@ -1193,8 +1202,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
             containerDataChanged = true;
         }
 
+        com.winlator.cmod.agvn.AgvnLaunchSteps.done("DXVK, thành phần Windows"); // AGVN
         WineStartMenuCreator.create(this, container);
         WineUtils.createDosdevicesSymlinks(container);
+        com.winlator.cmod.agvn.AgvnLaunchSteps.done("menu Start, ổ đĩa"); // AGVN
 
         int inputType = container.getInputType();
         if (shortcut != null) {
@@ -1369,7 +1380,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         }
 
+        com.winlator.cmod.agvn.AgvnLaunchSteps.done("môi trường, nhật ký"); // AGVN
         environment.startEnvironmentComponents();
+        com.winlator.cmod.agvn.AgvnLaunchSteps.wineRuns(); // AGVN
 
         winHandler.start();
 

@@ -862,6 +862,18 @@ Holic, Unity) trên Xiaomi 23090RA98G hiện hộp "File not found." ngay khi m�
 hề chạy: không có nhật ký Unity, không có `AGVN-cheat.log`. Logcat lúc mở game đã mất vì người chơi vuốt tắt app, nên
 nhật ký không cho biết app tìm file ở đâu.
 
+`su-kien.txt` cũng ghi từng bước mở game mất bao lâu, tính bằng mili giây (`AgvnLaunchSteps`). Trước đó app chỉ nhớ tổng
+thời gian, nên khách báo mở chậm thì nhật ký không nói chậm ở đâu. Mỗi số tính từ lúc bước trước xong (số dưới đây chỉ là
+ví dụ):
+- khi Wine vừa được chạy, phần của app: `Các bước mở game (ms): cấu hình 210 · màn hình 95 · file chạy, engine 180 · .NET,
+  trình mở game 12 · DXVK, thành phần Windows 3 · menu Start, ổ đĩa 9 · registry, phông 140 · driver đồ họa 25 · âm thanh,
+  chế độ màn hình 14 · môi trường, nhật ký 160 · X server, âm thanh 40 · giả lập x86 2 · chạy Wine 60 · cộng 950`;
+- khi game lên hình, phần của Wine và của game: `Game đã lên, tính từ lúc chạy Wine (ms): cửa sổ đầu tiên 4000 · khung hình
+  đầu tiên 9000`.
+
+Cùng lúc đó app bỏ ba việc thừa ở mỗi lần mở: chạy `ldd` rồi chờ nó dù không ai đọc kết quả; chép lại `libfakeinput.so`
+(0,9 MB) dù không đổi (`AgvnLibCopy`); ghi lại cả `user.reg` cho từng giá trị đã có sẵn (`WineRegistryEditor`).
+
 Khi game Windows kết thúc, `su-kien.txt` có thêm dòng `Phút cuối của game (mỗi 5 giây): FPS …; luồng bận nhất (% một
 nhân) …; GPU (%) …` (`AgvnSlowWatch.lastMinute`). App vốn đo các số này mỗi 5 giây để biết game chậm; giờ app đo suốt
 cả phiên (trước đây dừng sau lần hỏi "Game chậm") và ghi phút cuối. Nếu cuối phút đó game không vẽ khung nào, dòng
