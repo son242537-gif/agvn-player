@@ -6,7 +6,8 @@ rồi họ phải tự tìm tệp và tự chọn app để gửi. Nhiều ngư�
 
 ## Người chơi thấy gì
 
-1. Bấm "Gửi nhật ký" (menu ⋮ của game, menu bên khi đang chơi, menu "Chạy nhẹ", hoặc hộp "Tự sửa lỗi").
+1. Bấm "Gửi nhật ký" (menu ⋮ của game, trang của game, menu bên khi đang chơi, menu "Chạy nhẹ", hoặc hộp "Tự sửa
+   lỗi").
 2. Hộp "Đã lưu nhật ký của game vào…" có ba nút: OK, "Gửi cho AGVN", "Chia sẻ".
 3. Bấm "Gửi cho AGVN": một hộp nói rõ gói có gì, liệt kê 8 tệp đầu trong gói, và có ô ghi chú không bắt buộc (game
    lỗi gì, liên lạc qua đâu, tối đa 500 ký tự). Bấm huỷ thì không có gì được gửi.

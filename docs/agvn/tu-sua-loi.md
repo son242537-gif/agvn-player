@@ -274,8 +274,8 @@ App tự thấy các lỗi để lại dấu vết: crash, game tắt ngay, màn
 chạy, Unity tự bắt crash. Còn hình chập chờn, đốm đen, chữ lỗi hay mất tiếng thì không để lại gì trong nhật ký, và
 app không nhìn ra chắc chắn từ hình. Với những lỗi đó, người chơi nói app biết game đang bị gì, rồi app tự chữa:
 
-1. Chọn "Tự sửa lỗi" trong menu ⋮ của game ở thư viện, hoặc bấm "🩺 Tự sửa" trên thanh trong game. App hỏi "Game
-   đang bị gì?" (các lỗi `report-*` trong `game-problems.json`).
+1. Chọn "Tự sửa lỗi" trong menu ⋮ của game ở thư viện hoặc ở trang của game, hay bấm "🩺 Tự sửa" trên thanh trong
+   game. App hỏi "Game đang bị gì?" (các lỗi `report-*` trong `game-problems.json`).
 2. App nói lỗi đó thường do đâu và liệt kê các cách nó sẽ thử, theo thứ tự (chỉ những cách đổi được gì đó cho game
    này). Bấm "Thử cách 1": app đổi cấu hình của riêng game đó rồi mở lại game.
 3. Sau khi game hiện hình và chạy được 45 giây (thời gian người chơi rời app không tính), thanh trên game hỏi "Còn lỗi

@@ -117,6 +117,22 @@ public class GameDetailFragment extends Fragment {
                             if (ShortcutsFragment.removeShortcut(requireContext(), shortcut)) getParentFragmentManager().popBackStack();
                         });
                     }
+
+                    // AGVN: as in the game's menu in the library
+                    @Override
+                    public void onRepair() {
+                        com.winlator.cmod.agvn.AgvnRepairDialog.pick(requireActivity(), reloadShortcut(), null);
+                    }
+
+                    @Override
+                    public void onQuality() {
+                        com.winlator.cmod.agvn.AgvnQualityDialog.show(requireActivity(), reloadShortcut(), null);
+                    }
+
+                    @Override
+                    public void onSendLogs() {
+                        com.winlator.cmod.agvn.AgvnLogShare.share(requireActivity(), reloadShortcut());
+                    }
                 }
         );
         content.post(this::applyDetailChrome);

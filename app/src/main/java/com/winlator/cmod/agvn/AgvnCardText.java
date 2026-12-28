@@ -40,6 +40,17 @@ public final class AgvnCardText {
                 ? Long.parseLong(last) : 0, AgvnPlayTime.of(ctx, card.get("uuid"), s.name).time, false);
     }
 
+    /**
+     * The engine of a game that runs light ("RPG Maker MV"), for who helps the player; null for one in Windows. Reads
+     * files: not on the UI thread.
+     */
+    public static String lightEngine(Context ctx, Shortcut s) {
+        if (!AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER))) return null;
+        String engine = AgvnEngineLogs.engine(s);
+        return engine.isEmpty() || engine.equals(GameExeResolver.Engine.UNKNOWN.name()) ? "HTML" // a page of its own
+                : AgvnImportEntry.engineLabel(ctx, GameExeResolver.Engine.valueOf(engine));
+    }
+
     private static String last(Context ctx, long last) {
         if (last <= 0) return ctx.getString(R.string.agvn_nc_lib_played_never);
         long days = days(last, System.currentTimeMillis(), ZoneId.systemDefault());
