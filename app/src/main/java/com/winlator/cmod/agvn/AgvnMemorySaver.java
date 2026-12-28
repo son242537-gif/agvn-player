@@ -182,7 +182,8 @@ public final class AgvnMemorySaver {
     /**
      * At launch, after the container's and the game's own variables, which stay as they are: FEX's smaller tables for a
      * game that ran out of RAM here. FEX's makers count hundreds of MB saved and warn of more stutter (their default
-     * since FEX 2604), so no other game gets them.
+     * since FEX 2604), so no other game gets them. They replace the FEX preset's values: one the player made holds "0"
+     * for both also when they never touched them (FEXCoreEditPresetDialog saves every variable of its list).
      */
     public static void applyFex(Shortcut shortcut, EnvVars envVars) {
         if (!ranOut(shortcut) || gpuTilerOnly(shortcut.getExtra(EXTRA_RAM_SHORT_WHY))) return;
