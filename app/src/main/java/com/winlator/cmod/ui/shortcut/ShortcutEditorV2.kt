@@ -79,6 +79,7 @@ import com.winlator.cmod.R
 import com.winlator.cmod.ShortcutsFragment
 import com.winlator.cmod.XrActivity
 import com.winlator.cmod.XServerDisplayActivity
+import com.winlator.cmod.agvn.AgvnSaveRestore
 import com.winlator.cmod.agvn.AgvnScreenSize
 import com.winlator.cmod.box64.Box64PresetManager
 import com.winlator.cmod.container.Container
@@ -623,6 +624,9 @@ private fun ShortcutGameSavesCard(s: ShortcutEditorStateV2, context: Context) {
     var latestBackup by remember(s.shortcut.file.path) {
         mutableStateOf(GameSaveManager.getLatestBackup(s.shortcut))
     }
+    val undoable by produceState(false, s.shortcut.file.path) { // AGVN: saves a change of Wine replaced
+        value = withContext(Dispatchers.IO) { AgvnSaveRestore.undoable(s.shortcut) }
+    }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var refreshKey by remember { mutableIntStateOf(0) }
@@ -757,26 +761,18 @@ private fun ShortcutGameSavesCard(s: ShortcutEditorStateV2, context: Context) {
                 }
 
                 OutlinedButton(
+                    // AGVN: asks first, and keeps the saves the backup replaces
                     onClick = {
                         if (!busy) {
                             busy = true
-                            message = context.getString(R.string.agvn_ui_library_restoring)
-                            scope.launch {
-                                val result = withContext(Dispatchers.IO) {
-                                    GameSaveManager.restoreLatest(s.shortcut)
-                                }
-                                message = if (result.ok) {
-                                    context.getString(R.string.agvn_ui_library_restored, result.fileCount)
-                                } else {
-                                    context.getString(R.string.agvn_ui_library_restore_failed, result.error ?: context.getString(R.string.agvn_ui_library_unknown_error))
-                                }
+                            AgvnSaveRestore.ask(context as Activity, s.shortcut) {
                                 refreshKey++
                                 busy = false
                             }
                         }
                     },
                     modifier = Modifier.weight(1f),
-                    enabled = !busy && latestBackup != null
+                    enabled = !busy && (latestBackup != null || undoable)
                 ) {
                     Text(stringResource(R.string.agvn_ui_library_restore))
                 }

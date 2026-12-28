@@ -41,7 +41,7 @@ final class AgvnRenpy7 {
     static boolean hasFiles(File dir) {
         File[] files = dir != null ? dir.listFiles() : null;
         if (files == null) return false;
-        for (File f : files) if (f.isFile() && f.length() > 0) return true;
+        for (File f : files) if (f.isFile() && f.length() > 0 && !f.getName().endsWith(AgvnSaveCopy.PART)) return true;
         return false;
     }
 }

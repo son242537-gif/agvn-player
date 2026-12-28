@@ -1,10 +1,11 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.app.Activity;
 import android.util.Log;
 
+import com.winlator.cmod.R;
 import com.winlator.cmod.container.Shortcut;
-import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
 import java.io.IOException;
@@ -73,36 +74,48 @@ final class AgvnGameVersions {
         return String.join(" ", words);
     }
 
-    /**
-     * Saves of {@code from}'s game folder copied into {@code to}'s, place by place, where {@code to} has none (a save
-     * of the new version is never overwritten): the number of places copied.
-     */
-    static int copyFolderSaves(Shortcut from, Shortcut to) {
-        return copyFolderSaves(AgvnSaveLocations.find(from), AgvnSaveLocations.find(to));
+    /** As below, off the main thread; saves that could not be copied are told to the player, who can move them. */
+    static void copyFolderSaves(Activity a, Shortcut from, Shortcut to) {
+        String text = null;
+        try {
+            List<AgvnSaveLocations.Location> targets = AgvnSaveLocations.find(to);
+            copyFolderSaves(AgvnSaveLocations.find(from), targets);
+            if (!AgvnRunMode.isLight(to) && AgvnRenpySaves.any(targets))
+                text = a.getString(R.string.agvn_nc_luu_light_only, to.name);
+        } catch (IOException e) {
+            Log.w(TAG, "saves of " + from.name + " not copied", e);
+            text = a.getString(R.string.agvn_nc_luu_version_failed, from.name);
+        }
+        if (text == null) return;
+        String told = text;
+        a.runOnUiThread(() -> {
+            if (!a.isFinishing() && !a.isDestroyed()) AgvnSaveDialogs.message(a, told);
+        });
     }
 
-    static int copyFolderSaves(List<AgvnSaveLocations.Location> from, List<AgvnSaveLocations.Location> targets) {
+    /**
+     * Saves of {@code from}'s game folder copied into {@code to}'s, place by place, where {@code to} has none (a save
+     * of the new version is never overwritten): the number of places copied. All the saves of a place or none, and
+     * then an error: a part of them would pass for the new version's own, and the rest would never be copied. Those a
+     * Ren'Py 7 version made on "Chạy nhẹ" go to game/saves of one made with Ren'Py 8, the one place it has.
+     */
+    static int copyFolderSaves(List<AgvnSaveLocations.Location> from, List<AgvnSaveLocations.Location> targets)
+            throws IOException {
         int copied = 0;
         for (AgvnSaveLocations.Location src : from) {
-            if (!src.zipPath.equals("game") && !src.zipPath.startsWith("game/")) continue;
+            if (src.zipPath.startsWith("profile/")) continue;
             AgvnSaveLocations.Location dst = byZipPath(targets, src.zipPath);
-            List<File> saves = saves(src);
-            if (dst == null || saves.isEmpty() || !saves(dst).isEmpty() || same(src.dir, dst.dir)) continue;
-            boolean ok = dst.dir.isDirectory() || dst.dir.mkdirs();
-            for (File f : saves) ok &= FileUtils.copy(f, new File(dst.dir, f.getName()));
-            Log.i(TAG, "saves " + (ok ? "copied" : "partly copied") + " from " + src.dir + " to " + dst.dir);
+            if (dst == null && AgvnRenpySaves.light(src.zipPath)) dst = byZipPath(targets, AgvnRenpySaves.GAME);
+            if (dst == null || AgvnSaveCopy.files(src).isEmpty() || !AgvnSaveCopy.files(dst).isEmpty()
+                    || same(src.dir, dst.dir)) continue;
+            try (AgvnSaveCopy copy = new AgvnSaveCopy()) {
+                copy.addAll(src, dst.dir);
+                copy.finish(false);
+            }
+            Log.i(TAG, "saves copied from " + src.dir + " to " + dst.dir);
             copied++;
         }
         return copied;
-    }
-
-    /** The save files and folders of a place: all it holds, or for a game folder only the save files. */
-    static List<File> saves(AgvnSaveLocations.Location place) {
-        List<File> out = new ArrayList<>();
-        File[] files = place.dir.listFiles();
-        if (files == null) return out;
-        for (File f : files) if (place.files == null || f.isFile() && place.takes(f.getName())) out.add(f);
-        return out;
     }
 
     private static AgvnSaveLocations.Location byZipPath(List<AgvnSaveLocations.Location> places, String zipPath) {
