@@ -21,8 +21,8 @@ import com.winlator.cmod.R;
 
 /**
  * The menu Back (or [☰]) opens on a "Chạy nhẹ" game: a panel on the left, dark as the Windows games' sidebar, with
- * the game's own menu, the keyboard, the on-screen keys (show, opacity, move, key sets), the HUD, "Gửi nhật ký", "Chạy bằng
- * Windows" and quitting. The game keeps running behind it; Back or a tap beside the panel closes it.
+ * the game's own menu, the keyboard, the on-screen keys (show, opacity, move, key sets, the speed of "Tua nhanh"), the
+ * HUD, "Gửi nhật ký", "Chạy bằng Windows" and quitting. The game keeps running behind it; Back or a tap beside the panel closes it.
  */
 final class AgvnLightMenu {
     private static final int TEXT = 0xFFDDF6FF, MUTED = 0xFF9FA5B1, ROW = 0xFF1A1A20, PANEL = 0xF2121216;
@@ -69,6 +69,8 @@ final class AgvnLightMenu {
         opacity = seekRow();
         row("✎", R.string.agvn_light_edit, TEXT, tools::edit);
         row("🗂", R.string.agvn_light_sets, TEXT, tools::openSets);
+        if (tools.fast != null) tools.fast.speedRow(rowLayout("⏩", R.string.agvn_nc_fast_speed, TEXT));
+        if (tools.fast != null) text(a.getString(R.string.agvn_nc_fast_hint, a.getString(R.string.agvn_light_fast_forward)), 12, MUTED, false, px(4), 0);
         text(a.getString(R.string.agvn_light_other_section), 12, MUTED, true, px(12), 0);
         hud = switchRow("📊", R.string.agvn_light_hud, (b, on) -> { if (!filling) tools.setHud(on); });
         row("⏺", R.string.agvn_record_toggle, TEXT, () -> after(() -> AgvnRecordActivity.toggle(tools.activity)));

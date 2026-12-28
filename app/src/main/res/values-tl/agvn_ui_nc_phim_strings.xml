@@ -3,4 +3,8 @@
 <resources>
     <string name="agvn_nc_paused">Naka-pause\nI-tap para ituloy ang laro</string>
     <string name="agvn_nc_bar_menu">Menu ng app</string>
+    <string name="agvn_nc_fast_on">Fast forward x%1$d</string>
+    <string name="agvn_nc_fast_locked">Fast forward x%1$d\nI-tap para ihinto</string>
+    <string name="agvn_nc_fast_speed">Bilis ng fast forward</string>
+    <string name="agvn_nc_fast_hint">Pindutin nang matagal ang \"%1$s\" para mag-fast forward. I-tap nang dalawang beses para tuloy-tuloy, i-tap ulit para ihinto.</string>
 </resources>

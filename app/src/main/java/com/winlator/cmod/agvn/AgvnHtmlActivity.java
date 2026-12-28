@@ -226,6 +226,11 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         }
 
         @Override
+        public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+            if (tools != null && tools.fast != null) tools.fast.stop(); // a page loaded anew runs at its own speed
+        }
+
+        @Override
         public void onPageFinished(WebView view, String url) {
             AgvnLightSession.started(AgvnHtmlActivity.this);
             if (!keyboardJs.isEmpty()) view.evaluateJavascript(keyboardJs, null); // the keyboard for a field a script focuses

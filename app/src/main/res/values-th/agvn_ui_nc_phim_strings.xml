@@ -3,4 +3,8 @@
 <resources>
     <string name="agvn_nc_paused">หยุดชั่วคราวอยู่\nแตะเพื่อเล่นต่อ</string>
     <string name="agvn_nc_bar_menu">เมนูของแอป</string>
+    <string name="agvn_nc_fast_on">กำลังเร่ง x%1$d</string>
+    <string name="agvn_nc_fast_locked">กำลังเร่ง x%1$d\nแตะเพื่อปิด</string>
+    <string name="agvn_nc_fast_speed">ความเร็วในการเร่ง</string>
+    <string name="agvn_nc_fast_hint">กดปุ่ม \"%1$s\" ค้างไว้เพื่อเร่งเกม แตะสองครั้งเพื่อเร่งต่อเนื่อง แตะอีกครั้งเพื่อปิด</string>
 </resources>

@@ -176,7 +176,7 @@ Graphics.instance_variable_set(:@agvn_fps_since, nil) # the frames above ran on 
 Graphics.instance_variable_set(:@agvn_fps_frames, 0)
 6.times { Graphics.update } # the fifth is 2 s after the first
 check 'the frame rate goes to the HUD\'s file', File.open(ENV['AGVN_RGSS_FPS_FILE'], 'rb') { |f| f.read }, '2.5 60'
-spit('fast', '')
+spit('fast', 'xxx') # as many bytes as the speed
 AgvnFast.instance_variable_set(:@looked, AgvnFast::EVERY) # the flag file is looked at on the next frame
 drawn, counted = Graphics.drawn, Graphics.frame_count
 30.times { Graphics.update }

@@ -3,4 +3,8 @@
 <resources>
     <string name="agvn_nc_paused">Paused\nTap to keep playing</string>
     <string name="agvn_nc_bar_menu">App menu</string>
+    <string name="agvn_nc_fast_on">Fast forward x%1$d</string>
+    <string name="agvn_nc_fast_locked">Fast forward x%1$d\nTap to stop</string>
+    <string name="agvn_nc_fast_speed">Fast forward speed</string>
+    <string name="agvn_nc_fast_hint">Hold the \"%1$s\" key to fast forward. Tap it twice to keep it on, tap again to turn it off.</string>
 </resources>

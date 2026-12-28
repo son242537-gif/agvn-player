@@ -3,4 +3,8 @@
 <resources>
     <string name="agvn_nc_paused">Đang tạm dừng\nChạm để chơi tiếp</string>
     <string name="agvn_nc_bar_menu">Menu của app</string>
+    <string name="agvn_nc_fast_on">Đang tua x%1$d</string>
+    <string name="agvn_nc_fast_locked">Đang tua x%1$d\nChạm để tắt</string>
+    <string name="agvn_nc_fast_speed">Tốc độ tua</string>
+    <string name="agvn_nc_fast_hint">Giữ phím \"%1$s\" để tua. Chạm hai lần để tua liên tục, chạm lại để tắt.</string>
 </resources>

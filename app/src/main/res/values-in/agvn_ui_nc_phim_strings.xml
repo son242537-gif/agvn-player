@@ -3,4 +3,8 @@
 <resources>
     <string name="agvn_nc_paused">Game dijeda\nKetuk untuk lanjut main</string>
     <string name="agvn_nc_bar_menu">Menu aplikasi</string>
+    <string name="agvn_nc_fast_on">Dipercepat x%1$d</string>
+    <string name="agvn_nc_fast_locked">Dipercepat x%1$d\nKetuk untuk berhenti</string>
+    <string name="agvn_nc_fast_speed">Kecepatan maju cepat</string>
+    <string name="agvn_nc_fast_hint">Tahan tombol \"%1$s\" untuk maju cepat. Ketuk dua kali agar tetap cepat, ketuk lagi untuk mematikan.</string>
 </resources>

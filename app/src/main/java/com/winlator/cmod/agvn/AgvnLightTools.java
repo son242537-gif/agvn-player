@@ -51,13 +51,18 @@ public final class AgvnLightTools {
         /** Keys the game needs beyond its key set, added while it has no key set of its own. */
         default void addKeys(AgvnLightLayout layout) {}
 
-        /** True for a runner that can run its game faster while a key is held ({@link AgvnFastForward}). */
+        /** True for a runner that can run its game faster ({@link AgvnFastForward}). */
         default boolean canFastForward() {
             return false;
         }
 
-        /** The "Tua nhanh" key went down ({@code on}) or came up. */
-        default void fastForward(boolean on) {}
+        /** The speeds of "Tua nhanh" the runner has, {@link AgvnFastForward#SPEED} among them. */
+        default int[] fastSpeeds() {
+            return AgvnFastForward.SPEEDS;
+        }
+
+        /** "Tua nhanh": the game runs {@code speed} times as fast from now on; 1 is its own speed. */
+        default void fastForward(int speed) {}
     }
 
     final Activity activity;
@@ -71,10 +76,12 @@ public final class AgvnLightTools {
     AgvnLightPick pick;
     final AgvnLightLayout layout;
     final AgvnLightKeys keys;
+    /** "Tua nhanh"; null for a runner without it. */
+    final AgvnFastKey fast;
     private final AgvnLightHud hud;
     private final AgvnLightBar bar;
     private final AgvnLightMenu menu;
-    private final AgvnLightSlow slow;
+    final AgvnLightSlow slow;
     private final AgvnTouchSplit split;
     private final AgvnLightEditor editor = new AgvnLightEditor(this);
     private final AgvnLightSets sets = new AgvnLightSets(this);
@@ -94,7 +101,8 @@ public final class AgvnLightTools {
         if (!made && pick.id != AgvnLightPick.OFF) AgvnLightSets.keep(activity, prefs, game, this.gameName); // not lost
         if (!own && pick.json == null) layout.apply(prefs.positions(kind)); // else the places of AGVN 0.1.6-0.1.8
         if (!own) host.addKeys(layout); // an HTML game's right mouse button
-        if (host.canFastForward() && pick.id != AgvnLightPick.OFF) { // "Tua nhanh" (AgvnFastForward)
+        fast = host.canFastForward() ? new AgvnFastKey(this) : null;
+        if (fast != null && pick.id != AgvnLightPick.OFF) { // "Tua nhanh" (AgvnFastForward)
             boolean offered = prefs.fastOffered(game);
             if (AgvnFastForward.adds(own, offered)
                     && AgvnFastForward.add(layout, activity.getString(R.string.agvn_light_fast_forward)) && own) {
@@ -104,8 +112,8 @@ public final class AgvnLightTools {
         }
         if (pick.id != prefs.lastPick(game)) prefs.picked(game, pick.id);
         keys = new AgvnLightKeys(activity, layout, (binding, down) -> {
-            if (AgvnFastForward.BINDING.equals(binding)) host.fastForward(down);
-            else host.binding(binding, down);
+            if (!AgvnFastForward.BINDING.equals(binding)) host.binding(binding, down);
+            else if (fast != null) fast.key(down);
         });
         keys.setAlpha(prefs.opacity());
         keys.setVisibility(pick.id == AgvnLightPick.OFF || prefs.keysHidden(game) ? View.GONE : View.VISIBLE);
@@ -139,9 +147,10 @@ public final class AgvnLightTools {
         return true;
     }
 
-    /** The game goes to the background: no key stays held, the HUD stops. */
+    /** The game goes to the background: no key stays held or locked, the HUD stops. */
     void onPause() {
         keys.releaseAll();
+        if (fast != null) fast.stop();
         hud.stop();
         slow.stop();
         if (activity.isFinishing()) AgvnLightSession.ended(activity); // before the library comes back and reads it
@@ -199,6 +208,7 @@ public final class AgvnLightTools {
         if (editor.active()) return;
         if (menu.isOpen()) menu.close();
         bar.suspend();
+        if (fast != null) fast.stop(); // its sign is where the editor's [Xong] is on a narrow screen
         editor.start();
     }
 

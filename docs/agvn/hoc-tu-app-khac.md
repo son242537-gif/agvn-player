@@ -117,12 +117,23 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   hẳn (CPU nghỉ), game đang tạm dừng, và lúc dòng "Đang khởi động" của app còn hiện.
   - Thử máy: Wizard School Exchange Student, lúc nạp cảnh màn đen 46 giây: dòng "Game đang nạp…" hiện và đếm giây,
     vào cảnh thì mất. Chơi bình thường 10 phút: dòng này không hiện lần nào.
-- **A10 (giữ để tua nhanh)** (`AgvnFastForward`, `html-fast.js`, `agvn_fast.rb`): game RPG Maker chạy bằng "Chạy nhẹ"
-  (MV/MZ và XP/VX/VX Ace) có thêm phím ảo "Tua nhanh" ở mép trái, trên phím mũi tên. Giữ phím thì game chạy nhanh gấp
-  3, thả ra là về bình thường. Tiếng giữ nguyên tốc độ. Game mà người chơi đã tự xếp phím thì được thêm phím này một
-  lần; xoá đi thì không thêm lại. Ren'Py không có vì đã có chức năng bỏ qua thoại của riêng nó.
-  - Thử máy: một game MV hoặc MZ và một game VX Ace: giữ "Tua nhanh" lúc nhân vật đi bộ và lúc đánh nhau: nhanh rõ
-    rệt, thả ra thì bình thường. Bấm ✎ xoá phím, mở lại game: phím không quay lại.
+- **A10 (tua nhanh)** (`AgvnFastForward`, `AgvnFastKey`, `html-fast.js`, `agvn_fast.rb`): game RPG Maker chạy bằng
+  "Chạy nhẹ" (2000/2003, XP/VX/VX Ace và MV/MZ) có thêm phím ảo "Tua nhanh" ở mép trái, trên phím mũi tên. Giữ phím thì
+  game chạy nhanh gấp 3, thả ra là về bình thường. Tiếng giữ nguyên tốc độ. Game mà người chơi đã tự xếp phím thì được
+  thêm phím này một lần; xoá đi thì không thêm lại. Ren'Py không có vì đã có chức năng bỏ qua thoại của riêng nó.
+  - **Khoá và chọn tốc độ (sau bản 0.1.148):** chạm hai lần vào phím là khoá tua, chạm lại là tắt. Đang tua thì góc trên
+    phải luôn có chữ "Đang tua x3"; lúc đang khoá, chạm vào chữ đó cũng tắt, kể cả khi đã ẩn phím. Rời game hoặc sửa phím là hết khoá.
+    Menu bên trái có "Tốc độ tua": x2, x3, x4; game 2000/2003 chỉ có x3 và x10, là hai phím tăng tốc có sẵn của EasyRPG.
+    Tốc độ nhớ theo từng game. Trong lúc khoá, app không coi game là chậm ("Tự sửa lỗi").
+  - **Máy yếu, game MV/MZ:** bước nào của game đã tốn quá 12 ms thì không chạy thêm bước nữa (luôn còn ít nhất x2). MV bù
+    giờ bằng cách chạy thêm bước, nên game có mỗi bước 6 ms mà tua x3 chỉ còn 4 hình mỗi giây; có giới hạn này thì còn
+    37 hình, nhanh gấp 2. Số đo từ vòng lặp thật của MV với đồng hồ giả lập, chưa đo trên máy.
+  - Thử máy: một game MV hoặc MZ, một game XP/VX/VX Ace và một game 2000/2003:
+    - giữ "Tua nhanh" lúc đi bộ và lúc đánh nhau: nhanh rõ rệt, có chữ "Đang tua", thả ra thì bình thường và hết chữ;
+    - chạm hai lần: vẫn nhanh khi đã thả tay, chữ có thêm "Chạm để tắt"; chạm phím một lần, hoặc chạm vào chữ: hết tua;
+    - đang khoá thì kéo thanh thông báo xuống rồi đóng lại: vẫn đang tua. Bấm Home rồi quay lại: hết tua, hết chữ;
+    - đổi "Tốc độ tua" trong menu, thoát, mở lại game: tốc độ còn nguyên;
+    - bấm ✎ xoá phím, mở lại game: phím không quay lại.
 - **A11 (chia sẻ cấu hình)** (`AgvnConfigShare`): menu ⋮ của game có "Chia sẻ cấu hình". App gom cài đặt riêng của
   game, cài đặt của container và thông tin máy (tên máy, GPU, RAM, bản app) thành văn bản rồi mở bảng chia sẻ của
   Android. Không có đường dẫn thư mục nào của máy trong văn bản, và app không tự gửi đi đâu.
