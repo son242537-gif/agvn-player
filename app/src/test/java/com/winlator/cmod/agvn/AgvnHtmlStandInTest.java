@@ -16,7 +16,13 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 /** An empty picture in place of a missing or broken RPG Maker MV/MZ encrypted one (Yarisutemesubuta, 10/10/2026). */
 public class AgvnHtmlStandInTest {
@@ -157,5 +163,32 @@ public class AgvnHtmlStandInTest {
         assertTrue(new File(plainGame, "img/system").mkdirs());
         Files.write(new File(plainGame, "img/system/IconSet.rpgmvp").toPath(), new byte[64]);
         assertNull(AgvnHtmlStandIn.decryptedFor(plainGame, "/img/system/IconSet.png"));
+    }
+
+    /** A plugin asks for "pose-1" to show "pose" when there is none (RPG Maker MZ, 26/12/2026): no file the game lacks. */
+    @Test
+    public void aNameAPluginOnlyTriesIsNotToldAsMissing() throws IOException {
+        File root = game("{\"hasEncryptedImages\":true,\"encryptionKey\":\"" + KEY + "\"}");
+        List<String> shownEmpty = new ArrayList<>(), missing = new ArrayList<>();
+        for (String path : new String[]{"/img/pictures/pose-1.png_", "/img/pictures/pose-1.png", "/img/system/Window.png_"})
+            AgvnHtmlFiles.serve(root, "index.html", path, null, shownEmpty::add, missing::add, true);
+        assertEquals("only the system picture, whose loss the player sees",
+                Collections.singletonList("/img/system/Window.png_ (not-found in img)"), shownEmpty);
+        AgvnHtmlFiles.serve(root, "index.html", "/img/pictures/gone.png_", null, shownEmpty::add, missing::add, false);
+        assertEquals("the engine's own request is told as before", 2, shownEmpty.size());
+        assertEquals(Collections.emptyList(), missing);
+    }
+
+    @Test
+    public void aPluginsRequestIsKnownByItsHeader() throws IOException {
+        Map<String, String> headers = new HashMap<>();
+        headers.put("Accept", "*/*");
+        assertFalse(AgvnHtmlStandIn.tried(headers));
+        assertFalse(AgvnHtmlStandIn.tried(null));
+        headers.put(AgvnHtmlStandIn.TRIED.toLowerCase(Locale.ROOT), "1");
+        assertTrue("in any case", AgvnHtmlStandIn.tried(headers));
+        String script = new String(Files.readAllBytes(new File("src/main/assets/agvn/html-pictures.js").toPath()), StandardCharsets.UTF_8);
+        assertTrue("the page sends the name the app looks for", script.contains("'" + AgvnHtmlStandIn.TRIED + "'"));
+        assertTrue(Arrays.asList(AgvnHtmlNode.SCRIPTS).contains("agvn/html-pictures.js"));
     }
 }

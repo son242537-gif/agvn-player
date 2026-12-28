@@ -107,6 +107,7 @@ public class AgvnHtmlCompatTest {
         String js = compatJs();
         assertTrue(js.contains("function formTaps()") && js.contains("wideButtons();\n            formTaps();\n"
                 + "            pcSlots(window.DataManager); // a plugin may have replaced it since\n"
+                + "            if (window.__agvnPictures) __agvnPictures.start(); // a plugin that tries names of pictures (html-pictures.js)\n"
                 + "            return run.apply(this, arguments);"));
         // a game's language by its exe's name: path.parse(process.execPath).name
         assertTrue(js.contains("parse: function (p)") && js.contains("window.__agvnExe"));

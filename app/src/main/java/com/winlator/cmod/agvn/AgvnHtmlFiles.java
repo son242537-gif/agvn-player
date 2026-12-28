@@ -70,6 +70,12 @@ public final class AgvnHtmlFiles {
      */
     public static WebResourceResponse serve(File root, String entry, String urlPath, String compatJs, Consumer<String> standIn,
                                             Consumer<String> missing) {
+        return serve(root, entry, urlPath, compatJs, standIn, missing, false);
+    }
+
+    /** As above; {@code tried}: a plugin asks, not the engine ({@link AgvnHtmlStandIn#tried}), see {@link #shownEmpty}. */
+    static WebResourceResponse serve(File root, String entry, String urlPath, String compatJs, Consumer<String> standIn,
+                                     Consumer<String> missing, boolean tried) {
         if (COMPAT_PATH.equals(urlPath) && compatJs != null)
             return text("application/javascript", compatJs);
         File file = fileFor(root, urlPath);
@@ -77,11 +83,10 @@ public final class AgvnHtmlFiles {
         byte[] empty = plain == null ? AgvnHtmlStandIn.bytesFor(root, urlPath, file, TRANSPARENT_PNG) : null;
         if (empty != null) {
             String why = AgvnHtmlStandIn.why(root, urlPath, file);
-            Log.w("AGVN", "HTML game picture " + why + ", shown empty: " + urlPath);
-            if (standIn != null) standIn.accept(decode(urlPath) + " (" + why + ")");
+            Log.w("AGVN", "HTML game picture " + why + (tried ? ", tried by a plugin: " : ", shown empty: ") + urlPath);
+            return shownEmpty("application/octet-stream", empty, decode(urlPath) + " (" + why + ")", standIn, tried);
         }
-        if (plain != null || empty != null) return new WebResourceResponse("application/octet-stream", null, 200, "OK",
-                CORS, new ByteArrayInputStream(plain != null ? plain : empty));
+        if (plain != null) return new WebResourceResponse("application/octet-stream", null, 200, "OK", CORS, new ByteArrayInputStream(plain));
         if (AgvnHtmlStandIn.shortSound(urlPath, file)) { // too short to decrypt: a missing sound, which the game skips
             String why = AgvnHtmlStandIn.why(root, urlPath, file);
             Log.w("AGVN", "HTML game sound " + why + ", served as missing: " + urlPath);
@@ -93,10 +98,8 @@ public final class AgvnHtmlFiles {
         if (file == null) {
             String why = AgvnHtmlStandIn.why(root, urlPath, null);
             Log.w("AGVN", "HTML game file missing: " + urlPath + " (" + why + ")");
-            if (urlPath != null && urlPath.toLowerCase(Locale.ROOT).endsWith(".png")) {
-                if (standIn != null) standIn.accept(decode(urlPath) + " (" + why + ")");
-                return new WebResourceResponse("image/png", null, 200, "OK", CORS, new ByteArrayInputStream(TRANSPARENT_PNG));
-            }
+            if (urlPath != null && urlPath.toLowerCase(Locale.ROOT).endsWith(".png"))
+                return shownEmpty("image/png", TRANSPARENT_PNG, decode(urlPath) + " (" + why + ")", standIn, tried);
             if (missing != null) missing.accept(decode(urlPath == null ? "" : urlPath) + " (" + why + ")");
             return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", CORS, empty());
         }
@@ -111,6 +114,18 @@ public final class AgvnHtmlFiles {
         } catch (IOException e) {
             return blocked();
         }
+    }
+
+    /**
+     * The empty picture {@code png} for one that the game lacks ({@code item}: its name and why). To a plugin that asks
+     * by itself ({@code tried}) it comes with 404: one that tries names, "pose-1.png" and when there is none "pose.png",
+     * took the empty one for the picture, and a figure was gone (RPG Maker MZ, 26/12/2026); one that does not look at the
+     * status goes on with the empty one, as before. A name that is only tried is no file the game lacks, so it is not
+     * told, but for a system picture, whose loss the player sees.
+     */
+    private static WebResourceResponse shownEmpty(String mime, byte[] png, String item, Consumer<String> standIn, boolean tried) {
+        if (standIn != null && (!tried || AgvnHtmlStandIn.systemPicture(item))) standIn.accept(item);
+        return new WebResourceResponse(mime, null, tried ? 404 : 200, tried ? "Not Found" : "OK", CORS, new ByteArrayInputStream(png));
     }
 
     /**

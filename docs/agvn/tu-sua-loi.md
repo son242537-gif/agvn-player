@@ -893,6 +893,21 @@ Game HTML RPG Maker MV/MZ có ảnh mã hoá (`.rpgmvp`, `.png_`) bị thiếu, 
 "Failed to load". Tên các ảnh đó (5 ảnh đầu) nằm trong `app/chay-nhe.txt` của "Gửi nhật ký", cùng câu lỗi đầu tiên
 của game, vì logcat của máy bận có khi chỉ giữ được vài chục giây.
 
+Từ 29/12/2026 ảnh trống đó chỉ dành cho engine. Plugin tự dò tên ảnh (xin `pose-1`, không có thì vẽ `pose`) đã tưởng ảnh
+trống là ảnh thật, nên cả nhân vật không hiện (báo cáo 26/12/2026, RPG Maker MZ). `html-pictures.js` xem ai xin:
+
+- Bộ tải của engine: vẫn nhận ảnh trống, nên game thiếu ảnh thật vẫn không dừng.
+- Plugin tự xin (`XMLHttpRequest`, `fetch`): trang ghi thêm header `X-Agvn-Tried`, app trả ảnh trống kèm mã 404. Plugin
+  có xem mã thì dò tên tiếp theo như trên PC; plugin không xem mã thì vẫn có ảnh trống như trước.
+- `bitmap.isError()` là `true` với ảnh trống khi plugin hỏi, còn khi chính engine kiểm thì không. `fs.readFileSync` một
+  ảnh thiếu là ENOENT, giờ cả với tên mã hoá.
+- **Đường lùi:** game dừng vì lỗi trong vòng 1 giây sau khi plugin được trả lời "không có" thì tên ảnh đó được nhớ
+  trong trang (localStorage `__agvnPictures`), và từ đó được đưa ảnh trống như trước. Dòng `page=` của `chay-nhe.txt`
+  ghi "[AGVN] vẫn đưa ảnh trống như trước cho: …". Game vẫn dừng ở đó thì lỗi do chuyện khác, và tên được bỏ ra.
+- **Không đổi:** plugin tải bằng `new Image()` hay thẻ `<img>`, hoặc xin ảnh ngay lúc tệp plugin đang nạp, vẫn nhận ảnh
+  trống.
+- **Test:** `tools/agvn/tests/html_pictures_sim.js` (trong `test_toolkit.py`), `AgvnHtmlStandInTest`.
+
 Game HTML (RPG Maker MV/MZ, Tyrano): một thông báo của trang lặp lại chỉ được ghi vào logcat lần đầu, rồi lần thứ 10,
 100, 1000… kèm số lần (`AgvnHtmlConsole.repeat`, bản 0.1.28). Lý do: nhật ký Train45 gửi ngày 07/10/2026 có `logcat.txt`
 toàn một dòng của một game RPG Maker khác chạy trước đó ("The provided value 'undefined' is not a valid enum value of
@@ -1400,7 +1415,8 @@ và `app/logcat.txt`. Logcat là một dòng `--------- beginning of (HKS)…`: 
     (`AgvnHtmlConsole.brief`: `… (/js/plugins/Tên plugin.js:12)`);
   - `missing`: 8 file đầu tiên trang xin mà thư mục game không có (phông, file data, tiếng, phim). Câu hỏi `HEAD` của
     `fs.existsSync` (`html-compat.js`) chỉ hỏi file có hay không, nên không tính;
-  - `standIn`: ảnh `.png` thiếu (app đưa ảnh trong suốt) giờ cũng được ghi, như ảnh mã hoá (`… (missing)`).
+  - `standIn`: ảnh `.png` thiếu (app đưa ảnh trong suốt) giờ cũng được ghi, như ảnh mã hoá (`… (missing)`). Tên ảnh mà
+    một plugin tự xin để dò (`html-pictures.js`) không tính, trừ ảnh trong `img/system`.
   Mỗi danh sách cũng được nhớ trong bộ nhớ, nên một tiếng game xin lại mỗi lần phát, hay một tràng thông báo, không đọc
   và ghi file mỗi lần.
 - **Lần chơi trước:** thư viện đọc xong lần chơi đã kết thúc thì giữ file thành `files/agvn/light-session-last.properties`

@@ -191,7 +191,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         if (opens && pages.folder(path)) return AgvnHtmlPages.toFolder(); // "/x" goes to "/x/"
         String page = opens ? pages.compatPage(path, entry) : entry;
         if (asar != null) return asar.serve(path, page, compatJs, missing);
-        return AgvnHtmlFiles.serve(root, page, path, compatJs, standIns, missing);
+        return AgvnHtmlFiles.serve(root, page, path, compatJs, standIns, missing, AgvnHtmlStandIn.tried(request.getRequestHeaders()));
     }
 
     /**

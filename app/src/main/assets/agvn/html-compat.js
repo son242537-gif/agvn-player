@@ -65,7 +65,7 @@
  *     readFileSync takes 'base64', 'hex', 'latin1'/'binary', and 'buffer' or {encoding: null} for a Buffer (with no
  *     encoding it still gives the UTF-8 text, where Node gives a Buffer: plugins here do JSON.parse and .split on it;
  *     a file that is no UTF-8 text is a Buffer here too: as a text it had lost bytes, and nothing could unpack it);
- *     a missing .png is ENOENT, not the app's empty picture; a file with "#" or "?" in its name is found; fs.readFile
+ *     a missing picture is ENOENT, not the app's empty one; a file with "#" or "?" in its name is found; fs.readFile
  *     and the like call back once (also when the callback throws) and keep a last argument that is no function;
  *     fs.promises and require('fs/promises') are there.
  * 21. path.join, normalize, resolve, relative, dirname, basename and extname answer as Node's (posix) do: a relative
@@ -275,7 +275,7 @@
                 data = window.Buffer.from(s.slice(B64.length), 'base64');
             } else {
                 // a missing picture: the app answers a GET with its empty one, and a HEAD with 404 (15)
-                if (/\.png$/i.test(String(p)) && !httpGet(p, 'HEAD')) throw noEntry(p);
+                if (/\.(png_?|rpgmvp)$/i.test(String(p)) && !httpGet(p, 'HEAD')) throw noEntry(p);
                 var xhr = bytes ? null : httpGet(p), text = bytes ? httpBytes(p) : xhr && xhr.responseText;
                 if (text === null) throw noEntry(p);
                 if (!bytes) { // U+FFFD: a byte that makes no letter, or one the file itself holds
@@ -763,6 +763,7 @@
             wideButtons();
             formTaps();
             pcSlots(window.DataManager); // a plugin may have replaced it since
+            if (window.__agvnPictures) __agvnPictures.start(); // a plugin that tries names of pictures (html-pictures.js)
             return run.apply(this, arguments);
         };
         var original = SM.catchException;
@@ -966,6 +967,7 @@
 
     function keepFatal(text) {
         var missing = window.__agvnMissingModules || [];
+        if (!window.__agvnFatal && window.__agvnPictures) __agvnPictures.stopped(); // its way back
         if (!window.__agvnFatal) window.__agvnFatal = String(text).slice(0, 300) + missingSaid(missing);
     }
 
