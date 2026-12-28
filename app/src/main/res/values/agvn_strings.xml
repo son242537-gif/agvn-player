@@ -531,7 +531,7 @@
     <string name="agvn_unpack_start">Giải nén</string>
     <string name="agvn_unpack_password_title">Mật khẩu của %1$s</string>
     <string name="agvn_unpack_password_message">Tệp nén này có mật khẩu. Nhập mật khẩu ghi ở trang tải game.</string>
-    <string name="agvn_unpack_password_wrong">Sai mật khẩu. Kiểm tra chữ hoa, chữ thường, số rồi nhập lại. Tệp nén không hỏng.</string>
+    <string name="agvn_unpack_password_wrong">Sai mật khẩu. Kiểm tra chữ hoa, chữ thường, số rồi nhập lại.</string>
     <string name="agvn_unpack_password_hint">Mật khẩu</string>
     <string name="agvn_unpack_password_show">Hiện mật khẩu</string>
     <string name="agvn_unpack_password_paste">Dán</string>
@@ -571,7 +571,7 @@
     <string name="agvn_unpacked_apk">Tệp nén này chứa bản Android của game (file APK), không phải bản Windows. Hãy cài trực tiếp như một ứng dụng thường, không thêm vào AGVN Player.\n\nFile đã giải nén nằm ở %1$s.</string>
     <string name="agvn_unpacked_apk_install">Cài APK</string>
     <string name="agvn_unpacked_inner_title">Trong tệp nén là một tệp nén khác</string>
-    <string name="agvn_unpacked_inner">Tệp vừa giải nén chỉ chứa một tệp nén nữa: \"%1$s\". Game nằm trong tệp đó.\n\nGiải nén tiếp để lấy game?</string>
+    <string name="agvn_unpacked_inner">App chưa thấy game, nhưng bên trong còn một tệp nén: \"%1$s\". Game thường nằm trong đó.\n\nGiải nén tiếp để lấy game?</string>
     <string name="agvn_unpacked_other_os_title">Không phải bản Windows</string>
     <string name="agvn_unpacked_other_os">Tệp nén này là bản %1$s của game, không có file .exe. AGVN Player chạy bản Windows (PC). Hãy tải bản Windows của game rồi thêm lại.\n\nFile đã giải nén nằm ở %2$s, bạn có thể xóa thư mục đó.</string>
     <string name="agvn_dup_title">Có vẻ game này đã có trong thư viện</string>

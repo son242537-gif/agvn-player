@@ -29,6 +29,8 @@ final class AgvnUnpack7z implements AgvnArchiveReader {
     private final List<Item> items = new ArrayList<>();
     /** Index of the entry {@link SevenZFile#getNextEntry} gave last. */
     private int cursor = -1;
+    /** The locked file list opened with the password: it is the right one. */
+    private boolean proven;
 
     /** {@code parts}: the files of one 7z in order (one file for a whole archive). */
     AgvnUnpack7z(List<File> parts, char[] password) throws AgvnUnpackException {
@@ -42,6 +44,7 @@ final class AgvnUnpack7z implements AgvnArchiveReader {
             if (archive == null) {
                 try {
                     archive = open(parts, password);
+                    proven = true;
                 } catch (Exception | OutOfMemoryError e) { // a wrong key turns the list into noise
                     throw new AgvnUnpackException(Reason.WRONG_PASSWORD, null, 0, e);
                 }
@@ -107,7 +110,7 @@ final class AgvnUnpack7z implements AgvnArchiveReader {
         if (text.contains("unsupported") || text.contains("not yet supported") || text.contains("not supported"))
             return new AgvnUnpackException(Reason.UNSUPPORTED_METHOD, name, 0, e);
         // a wrong password shows as noise in the first locked file: its unpacking or its CRC fails
-        if (item != null && item.encrypted && !verified) return new AgvnUnpackException(Reason.WRONG_PASSWORD, name, 0, e);
+        if (item != null && item.encrypted && !verified && !proven) return new AgvnUnpackException(Reason.WRONG_PASSWORD, name, 0, e);
         return new AgvnUnpackException(Reason.DAMAGED, name, 0, e);
     }
 

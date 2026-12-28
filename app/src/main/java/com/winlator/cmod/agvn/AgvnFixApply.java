@@ -46,6 +46,12 @@ final class AgvnFixApply {
             case "app-settings":
                 open(a, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", a.getPackageName(), null)));
                 return false;
+            case AgvnOldEntry.FIX: // the preview of "Thêm game": the player updates the entry there
+                AgvnOldEntry.open(a, fix);
+                return false;
+            case AgvnProfileUpdate.FIX: // the settings from before the list's newer profile
+                AgvnProfileUpdate.applyFix(a, s, state);
+                return false;
             case "restore-good":
                 AgvnGoodConfig.restore(s, AgvnGoodConfig.restored(AgvnGoodConfig.good(state), was));
                 break;

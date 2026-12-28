@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): adding a game and the file manager: pasting and deleting, archives with more in them, locked archives. -->
+<resources>
+    <string name="agvn_nc_fm_merge_message">Di sini sudah ada folder \"%1$s\". Jika digabung, file yang namanya sama diganti dengan yang baru dan file lainnya tetap ada.</string>
+    <string name="agvn_nc_fm_merge">Gabungkan</string>
+    <string name="agvn_nc_fm_paste_inside">Folder \"%1$s\" tidak bisa ditempel di dalam dirinya sendiri. Buka folder lain, lalu tempel.</string>
+    <string name="agvn_nc_fm_paste_here_already">\"%1$s\" sudah ada di sini. Buka folder lain, lalu tempel.</string>
+    <string name="agvn_nc_fm_link">\"%1$s\" hanya pintasan ke tempat lain, jadi tidak bisa disalin atau dipindahkan.</string>
+    <string name="agvn_nc_fm_deleting">Menghapus...</string>
+    <string name="agvn_nc_fm_drive_z_view">Sistem milik aplikasi, hanya untuk dilihat</string>
+    <string name="agvn_nc_fm_drive_z_refused">Ini bagian sistem aplikasi; tanpa ini game tidak bisa berjalan. Di sini hanya bisa melihat dan menyalin keluar, tidak bisa menghapus atau mengubah.</string>
+    <string name="agvn_nc_inner_pick">Ada beberapa arsip di dalamnya. Yang mana game-nya?</string>
+    <string name="agvn_nc_unpack_maybe_damaged">Kalau kata sandinya sudah pasti benar, mungkin file arsip rusak karena unduhannya belum lengkap.</string>
+    <string name="agvn_nc_unpack_trying_copied">Mencoba kata sandi yang baru Anda salin…</string>
+    <string name="agvn_nc_unpack_trying_saved">Mencoba kata sandi yang diingat…</string>
+    <string name="agvn_nc_passwords_title">Kata sandi arsip yang diingat</string>
+    <string name="agvn_nc_passwords_summary">Dicoba otomatis saat ada file arsip yang berkata sandi. Hanya disimpan di ponsel ini. Ketuk untuk menghapus.</string>
+    <string name="agvn_nc_passwords_forget">Hapus kata sandi yang diingat?</string>
+    <string name="agvn_nc_passwords_forget_message">Lain kali ada file arsip yang berkata sandi, Anda harus memasukkannya lagi.</string>
+    <string name="agvn_nc_fix_update_entry">Perbarui game ini dengan konfigurasi pilihan aplikasi</string>
+    <string name="agvn_nc_profile_wrong">File konfigurasi bawaan game ini ada yang salah (%1$s). Aplikasi melewatinya dan tetap memakai sisanya.</string>
+    <string name="agvn_nc_profile_new_title">Ada konfigurasi baru untuk game</string>
+    <string name="agvn_nc_profile_new">Perbarui konfigurasi untuk %1$s? Yang sudah Anda ubah sendiri tetap sama.</string>
+    <string name="agvn_nc_profile_keep">Biarkan saja</string>
+    <string name="agvn_nc_profile_done">Konfigurasi %1$s sudah diperbarui. Kalau game jadi lebih buruk, Anda bisa mengembalikannya di sini, atau nanti di \"%2$s\".</string>
+    <string name="agvn_nc_profile_undo">Kembalikan</string>
+    <string name="agvn_nc_profile_undone">Konfigurasi %1$s sudah dikembalikan seperti sebelum pembaruan.</string>
+    <string name="agvn_nc_fix_undo_profile">Pakai lagi konfigurasi sebelum pembaruan</string>
+    <string name="agvn_nc_setup_no_space">Ruang kosong tidak cukup: aplikasi butuh %1$s ruang kosong untuk dipasang, tetapi ponsel hanya punya %2$s. Hapus foto, video, atau aplikasi yang tidak dipakai, lalu ketuk \"Coba lagi\".</string>
+    <string name="agvn_nc_setup_damaged">Paket pemasangan aplikasi rusak atau tidak lengkap. Unduh lagi AGVN Player dan pasang menimpa aplikasi ini, jangan dihapus dulu. Kalau masih gagal, ketuk \"Kirim log\".</string>
+    <string name="agvn_nc_setup_other">Pemasangan belum selesai karena ponsel melaporkan kesalahan di tengah jalan. Mulai ulang ponsel, lalu ketuk \"Coba lagi\". Kalau masih gagal, ketuk \"Kirim log\".</string>
+    <string name="agvn_nc_setup_resumed">Terakhir kali aplikasi tertutup sebelum pemasangan selesai, jadi sekarang dilanjutkan. Biarkan layar ini terbuka sampai selesai.</string>
+    <string name="agvn_nc_setup_failed_title">Komponen inti belum selesai dipasang</string>
+    <string name="agvn_nc_setup_half">Game Windows belum bisa dibuka sebelum ini selesai. Kalau Anda memilih \"Nanti saja\", aplikasi akan melanjutkannya saat dibuka lagi.</string>
+</resources>

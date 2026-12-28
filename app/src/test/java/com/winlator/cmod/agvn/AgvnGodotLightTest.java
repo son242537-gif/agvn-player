@@ -70,7 +70,7 @@ public class AgvnGodotLightTest {
         out.write(b.array(), 0, b.capacity());
     }
 
-    private static byte[] game(int format, int minor, String script, byte[] code) {
+    static byte[] game(int format, int minor, String script, byte[] code) {
         return pack(format, minor, new String[]{"project.binary", script}, new byte[][]{"ECFG".getBytes(StandardCharsets.US_ASCII), code},
                 new int[]{0, 0});
     }

@@ -8,6 +8,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * The file list 7-Zip prints for "l -slt -ba": one block of "Name = value" lines per entry, an empty line between
@@ -21,9 +22,14 @@ final class AgvnUnpack7zzList {
         long size;
         boolean dir;
         boolean encrypted;
+        /** The password is checked before the file is read: a wrong one is named as such, any other error is damage. */
+        boolean checksPassword;
         /** A symbolic or hard link, or an NTFS stream: never unpacked. */
         boolean link;
     }
+
+    /** A RAR5's "v6:m3:32M AES:15:3" (the last number is odd when it carries the check), a ZIP's "AES-256 Deflate". */
+    private static final Pattern CHECKED = Pattern.compile("(?:^| )AES(?:-\\d+|:\\d+:\\d*[13579])(?: |$)");
 
     private AgvnUnpack7zzList() {}
 
@@ -66,6 +72,9 @@ final class AgvnUnpack7zzList {
                     break;
                 case "Encrypted":
                     current.encrypted = value.equals("+");
+                    break;
+                case "Method":
+                    current.checksPassword = CHECKED.matcher(value).find();
                     break;
                 case "Symbolic Link":
                 case "Hard Link":

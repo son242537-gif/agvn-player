@@ -84,8 +84,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - Zip4j 2.11.5 (`net.lingala.zip4j:zip4j`, cho "Thêm từ tệp nén": đọc ZIP có mật khẩu và ZIP chia nhiều phần):
     Apache 2.0. Tệp 7z do Apache Commons Compress 1.20 (Apache 2.0) và XZ for Java đọc, hai thư viện app đã có sẵn.
     Mã nguồn: https://github.com/srikanth-lingala/zip4j.
-  - 7-Zip 25.01 (chương trình dòng lệnh `7zz`, cho "Thêm từ tệp nén": RAR/RAR5, TAR và `.tar.gz/.xz/.zst`, ZIP nén
-    Deflate64/LZMA/zstd, 7z nén PPMd/BCJ2): Copyright (C) 1999-2025 Igor Pavlov, **GNU LGPL 2.1 hoặc mới hơn**; riêng
+  - 7-Zip 26.06 (chương trình dòng lệnh `7zz`, cho "Thêm từ tệp nén": RAR/RAR5, TAR và `.tar.gz/.xz/.zst`, ZIP nén
+    Deflate64/LZMA/zstd, 7z nén PPMd/BCJ2): Copyright (C) 1999-2026 Igor Pavlov, **GNU LGPL 2.1 hoặc mới hơn**; riêng
     `CPP/7zip/Compress/Rar*` theo "GNU LGPL" kèm **"unRAR license restriction"**; `LzfseDecoder.cpp` và `C/ZstdDec.c`
     theo BSD 3-clause, `C/Xxh64.c` theo BSD 2-clause. **Anh Sơn đã đồng ý đưa vào app ngày 20/11/2026.**
     - Điều kiện unRAR, nguyên văn `DOC/License.txt` của mã nguồn: "The decompression engine for RAR archives was
@@ -103,8 +103,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
       app**: nó đi kèm như một **chương trình chạy riêng, nguyên bản không sửa** (`libagvn7zz.so` trong
       `jniLibs/arm64-v8a`, app chạy nó thành tiến trình riêng và chỉ đọc kết quả in ra), giống proot ở mục "Chương
       trình chạy riêng" bên dưới. App không tạo tệp RAR.
-    - Dựng bằng `scripts/agvn/7zip/build-7zz.sh` từ `7z2501-src.tar.xz` (SHA-256 ghi ở `sevenzip_src_sha256` trong
-      `scripts/agvn/pins.txt`), không có bản vá. Mã nguồn: https://github.com/ip7z/7zip/releases/tag/25.01 (bản gốc:
+    - Dựng bằng `scripts/agvn/7zip/build-7zz.sh` từ `7z2606-src.tar.xz` (SHA-256 ghi ở `sevenzip_src_sha256` trong
+      `scripts/agvn/pins.txt`), không có bản vá. Mã nguồn: https://github.com/ip7z/7zip/releases/tag/26.06 (bản gốc:
       https://www.7-zip.org). Nguyên văn `DOC/License.txt`, `DOC/unRarLicense.txt` và GNU LGPL 2.1 (`DOC/copying.txt`):
       `app/src/main/assets/agvn/7zip-license.txt`, app hiện ở cuối màn giấy phép.
 

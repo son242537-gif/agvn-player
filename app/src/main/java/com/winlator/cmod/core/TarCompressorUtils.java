@@ -229,8 +229,21 @@ public abstract class TarCompressorUtils {
 
     private static boolean extract(Type type, InputStream source, File destination, OnExtractFileListener onExtractFileListener) {
         if (source == null) return false;
+        try {
+            unpack(type, source, destination, onExtractFileListener);
+            return true;
+        }
+        catch (IOException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    /** AGVN: extract that says why it stopped: a full disk, a damaged archive (agvn/AgvnSystemInstall). */
+    public static void unpack(Type type, InputStream source, File destination, OnExtractFileListener onExtractFileListener) throws IOException {
         try (InputStream inStream = getCompressorInputStream(type, source);
              ArchiveInputStream tar = new TarArchiveInputStream(inStream)) {
+            byte[] buffer = new byte[StreamUtils.BUFFER_SIZE];
             TarArchiveEntry entry;
             while ((entry = (TarArchiveEntry)tar.getNextEntry()) != null) {
                 if (!tar.canReadEntryData(entry)) continue;
@@ -249,19 +262,14 @@ public abstract class TarCompressorUtils {
                         FileUtils.symlink(entry.getLinkName(), file.getAbsolutePath());
                     }
                     else {
-                        try (BufferedOutputStream outStream = new BufferedOutputStream(new FileOutputStream(file), StreamUtils.BUFFER_SIZE)) {
-                            if (!StreamUtils.copy(tar, outStream)) return false;
+                        try (OutputStream outStream = new FileOutputStream(file)) {
+                            for (int count; (count = tar.read(buffer)) != -1; ) outStream.write(buffer, 0, count);
                         }
                     }
                 }
 
                 FileUtils.chmod(file, 0771);
             }
-            return true;
-        }
-        catch (IOException e) {
-            e.printStackTrace();
-            return false;
         }
     }
 

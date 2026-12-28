@@ -42,11 +42,11 @@
     },
     "dotnet": {
       "title": "Game butuh .NET",
-      "cause": "File exe game, atau program yang dibukanya, ditulis dengan .NET (C#). Wine butuh runtime .NET (Wine Mono) untuk membukanya, dan versi Wine yang dipakai game belum memilikinya. Jika file itu hanya peluncur game dan folder masih berisi file exe utama game, tombol \"Jalankan file utama game\" langsung membuka file itu, tanpa .NET. Jika tidak ada tombol itu, Anda juga bisa menambahkan ulang game dengan file exe utamanya: \"Tambah game\" → \"Pilih file .exe sendiri (lanjutan)\"."
+      "cause": "File exe game, atau program yang dibukanya, ditulis dengan .NET (C#). Wine butuh runtime .NET (Wine Mono) untuk membukanya, dan versi Wine yang dipakai game belum memilikinya. Jika file itu hanya peluncur game dan folder masih berisi file exe utama game, tombol \"Jalankan file utama game\" langsung membuka file itu, tanpa .NET. Jika tidak ada tombol itu, Anda juga bisa menambahkan ulang game dengan file exe utamanya: \"Tambah game\" → \"Pilih folder lain\", buka folder game lalu ketuk file itu."
     },
     "dotnet-load": {
       "title": "Wine belum bisa menjalankan bagian .NET game",
-      "cause": "File exe game, atau program yang dibukanya, ditulis dengan .NET (C#), tetapi Wine tidak bisa memuat runtime .NET (Wine Mono) untuk program ini: program .NET 64-bit belum bisa berjalan di ponsel, jadi program langsung tertutup tanpa menampilkan apa pun. Jika itu hanya peluncur game dan folder masih berisi file exe utama game, tombol \"Jalankan file utama game\" langsung membuka file itu. Jika tidak ada tombol itu, tambahkan ulang game dengan file exe utamanya: \"Tambah game\" → \"Pilih file .exe sendiri (lanjutan)\"."
+      "cause": "File exe game, atau program yang dibukanya, ditulis dengan .NET (C#), tetapi Wine tidak bisa memuat runtime .NET (Wine Mono) untuk program ini: program .NET 64-bit belum bisa berjalan di ponsel, jadi program langsung tertutup tanpa menampilkan apa pun. Jika itu hanya peluncur game dan folder masih berisi file exe utama game, tombol \"Jalankan file utama game\" langsung membuka file itu. Jika tidak ada tombol itu, tambahkan ulang game dengan file exe utamanya: \"Tambah game\" → \"Pilih folder lain\", buka folder game lalu ketuk file itu."
     },
     "godot-renderer-bad": {
       "title": "Game Godot tidak bisa berjalan dengan cara render yang diubah",
@@ -178,7 +178,7 @@
     },
     "bad-exe": {
       "title": "Format file exe game salah",
-      "cause": "Wine melaporkan \"Bad EXE format\": file yang dibuka bukan program Windows yang bisa dijalankan Wine. File mungkin rusak atau belum selesai disalin, program yang sangat lama (16-bit atau DOS), atau bukan file exe game. Salin ulang folder game dari versi aslinya, atau tambahkan ulang game dengan file exe yang benar: \"Tambah game\" → \"Pilih file .exe sendiri (lanjutan)\"."
+      "cause": "Wine melaporkan \"Bad EXE format\": file yang dibuka bukan program Windows yang bisa dijalankan Wine. File mungkin rusak atau belum selesai disalin, program yang sangat lama (16-bit atau DOS), atau bukan file exe game. Salin ulang folder game dari versi aslinya, atau tambahkan ulang game dengan file exe yang benar: \"Tambah game\" → \"Pilih folder lain\", buka folder game lalu ketuk file itu."
     },
     "killed-low-memory-saved": {
       "title": "RAM ponsel habis sehingga game ditutup",

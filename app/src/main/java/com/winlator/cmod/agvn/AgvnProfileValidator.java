@@ -34,7 +34,20 @@ public final class AgvnProfileValidator {
         if (name.length() > 80)
             throw new AgvnProfileException("Tên game (name) dài " + name.length() + " ký tự, tối đa 80: " + name);
         p.name = name;
+        check(p, gameDir);
+        String exe = resolveExe(p, gameDir);
+        // the whole path: the entry's command is cut at its last "wine ", so a parent folder ("/Download/wine games/X")
+        // added the game and then it could not start
+        if (new File(gameDir, exe).getAbsolutePath().contains("wine "))
+            throw new AgvnProfileException("Đường dẫn tới game không được chứa chữ \"wine \" (viết thường, có dấu cách) ở thư mục nào. Hãy đổi tên thư mục đó.");
+        return exe;
+    }
 
+    /**
+     * Every rule but the name's, for a whole profile or for one entry alone ({@link AgvnProfileMend}). Without
+     * {@code gameDir} the files a profile names are not looked for.
+     */
+    static void check(AgvnProfile p, File gameDir) throws AgvnProfileException {
         checkArgs(p);
         checkEnv(p);
         AgvnProfileSettings.validate(p);
@@ -47,7 +60,7 @@ public final class AgvnProfileValidator {
             checkPool(p.weakDevice.texturePool);
         }
         if (p.controls != null && AgvnProfileControls.isFile(p.controls)) { // the game's own keys (AgvnProfileControls)
-            String problem = AgvnProfileControls.problem(gameDir, p.controls);
+            String problem = gameDir != null ? AgvnProfileControls.problem(gameDir, p.controls) : null;
             if (problem != null) throw new AgvnProfileException(problem);
         } else if (p.controls != null && !AgvnLayouts.isKind(p.controls)) {
             throw new AgvnProfileException("Bộ phím (controls) phải là một trong: " + String.join(", ", AgvnLayouts.KINDS)
@@ -65,33 +78,37 @@ public final class AgvnProfileValidator {
                     throw new AgvnProfileException("Khóa Engine.ini không hợp lệ: " + kv.getKey());
             }
         }
-        String exe = resolveExe(p, gameDir);
-        // the whole path: the entry's command is cut at its last "wine ", so a parent folder ("/Download/wine games/X")
-        // added the game and then it could not start
-        if (new File(gameDir, exe).getAbsolutePath().contains("wine "))
-            throw new AgvnProfileException("Đường dẫn tới game không được chứa chữ \"wine \" (viết thường, có dấu cách) ở thư mục nào. Hãy đổi tên thư mục đó.");
-        return exe;
+        String exe = exeOf(p);
+        if (gameDir != null && !exe.isEmpty()) checkExe(exe, gameDir, p.picked);
     }
 
+    private static String exeOf(AgvnProfile p) {
+        return p.exe != null ? p.exe.trim().replace('\\', '/') : "";
+    }
+
+    private static void checkExe(String exe, File gameDir, boolean picked) throws AgvnProfileException {
+        if (exe.startsWith("/") || exe.matches("^[A-Za-z]:.*") || exe.contains(".."))
+            throw new AgvnProfileException("Đường dẫn exe phải nằm trong thư mục game: " + exe);
+        if (!picked && !GameExeResolver.isExe(exe))
+            throw new AgvnProfileException("File chạy phải là .exe: " + exe);
+        File file = new File(gameDir, exe);
+        if (!isInside(file, gameDir)) throw new AgvnProfileException("Đường dẫn exe phải nằm trong thư mục game: " + exe);
+        if (!file.isFile()) throw new AgvnProfileException("Không tìm thấy file chạy: " + exe);
+    }
+
+    /** The exe to start, for a profile that passed {@link #check}. */
     private static String resolveExe(AgvnProfile p, File gameDir) throws AgvnProfileException {
         GameExeResolver.Engine engine = GameExeResolver.detectEngine(gameDir);
         String suggested = GameExeResolver.resolveExe(gameDir, engine);
-        String exe = p.exe != null ? p.exe.trim().replace('\\', '/') : "";
+        String exe = exeOf(p);
         if (exe.isEmpty()) {
             if (suggested != null) return suggested;
             // a copy made for phones without the .exe: "Chạy nhẹ" runs it, the placeholder is never started
             if (AgvnLightGame.canRun(gameDir, engine)) return AgvnLightGame.placeholderExe(gameDir, engine);
             throw new AgvnProfileException("Không tìm thấy file .exe để chạy. Hãy ghi rõ \"exe\" trong profile.");
         }
-        if (exe.startsWith("/") || exe.matches("^[A-Za-z]:.*") || exe.contains(".."))
-            throw new AgvnProfileException("Đường dẫn exe phải nằm trong thư mục game: " + exe);
-        if (!exe.toLowerCase().endsWith(".exe"))
-            throw new AgvnProfileException("File chạy phải là .exe: " + exe);
-        File file = new File(gameDir, exe);
-        if (!isInside(file, gameDir)) throw new AgvnProfileException("Đường dẫn exe phải nằm trong thư mục game: " + exe);
-        if (!file.isFile()) throw new AgvnProfileException("Không tìm thấy file chạy: " + exe);
-        if (engine == GameExeResolver.Engine.UNREAL && !exe.toLowerCase().endsWith("-shipping.exe") && suggested != null)
-            return suggested;
+        if (engine == GameExeResolver.Engine.UNREAL && GameExeResolver.isExe(exe) && !exe.toLowerCase().endsWith("-shipping.exe")
+                && suggested != null) return suggested;
         return exe;
     }
 

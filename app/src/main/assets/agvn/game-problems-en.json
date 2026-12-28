@@ -42,11 +42,11 @@
     },
     "dotnet": {
       "title": "The game needs .NET",
-      "cause": "The game's exe, or a program it opens, is written in .NET (C#). Wine needs a .NET runtime (Wine Mono) to open it, and the Wine version this game uses doesn't have one. If that file is only a launcher and the folder still has the game's main exe, the \"Run the main game file\" button opens that file directly, without .NET. If there is no such button, you can also add the game again with its main exe: \"Add game\" → \"Pick the .exe yourself (advanced)\"."
+      "cause": "The game's exe, or a program it opens, is written in .NET (C#). Wine needs a .NET runtime (Wine Mono) to open it, and the Wine version this game uses doesn't have one. If that file is only a launcher and the folder still has the game's main exe, the \"Run the main game file\" button opens that file directly, without .NET. If there is no such button, you can also add the game again with its main exe: \"Add game\" → \"Pick another folder\", open the game's folder and tap that file."
     },
     "dotnet-load": {
       "title": "Wine can't run the game's .NET part yet",
-      "cause": "The game's exe, or a program it opens, is written in .NET (C#), but Wine can't load the .NET runtime (Wine Mono) for this program: 64-bit .NET programs don't run on phones yet, so it closes right away without showing anything. If it is only a launcher and the folder still has the game's main exe, the \"Run the main game file\" button opens that file directly. If there is no such button, add the game again with its main exe: \"Add game\" → \"Pick the .exe yourself (advanced)\"."
+      "cause": "The game's exe, or a program it opens, is written in .NET (C#), but Wine can't load the .NET runtime (Wine Mono) for this program: 64-bit .NET programs don't run on phones yet, so it closes right away without showing anything. If it is only a launcher and the folder still has the game's main exe, the \"Run the main game file\" button opens that file directly. If there is no such button, add the game again with its main exe: \"Add game\" → \"Pick another folder\", open the game's folder and tap that file."
     },
     "godot-renderer-bad": {
       "title": "The Godot game can't run with the changed renderer",
@@ -178,7 +178,7 @@
     },
     "bad-exe": {
       "title": "The game's exe has the wrong format",
-      "cause": "Wine says \"Bad EXE format\": the file being opened isn't a Windows program Wine can run. It may be broken or not fully copied, a very old program (16-bit or DOS), or not the game's exe at all. Copy the game folder again from the original, or add the game again with its correct exe: \"Add game\" → \"Pick the .exe yourself (advanced)\"."
+      "cause": "Wine says \"Bad EXE format\": the file being opened isn't a Windows program Wine can run. It may be broken or not fully copied, a very old program (16-bit or DOS), or not the game's exe at all. Copy the game folder again from the original, or add the game again with its correct exe: \"Add game\" → \"Pick another folder\", open the game's folder and tap that file."
     },
     "killed-low-memory-saved": {
       "title": "The phone ran out of RAM and closed the game",

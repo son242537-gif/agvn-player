@@ -22,13 +22,23 @@ Danh sách hiện có 2 game, nên lợi ích hôm nay còn nhỏ. Nó lớn d�
   `https://github.com/son242537-gif/agvn-player/releases/download/ho-so-game/game-profiles.json`.
   Không gửi đi thông tin gì của máy (cùng cách hỏi của phần cập nhật app).
 - App chỉ giữ tệp đó khi:
-  1. nó là một danh sách đúng định dạng của app (cùng bộ kiểm với danh sách trong APK), có ít nhất một game;
+  1. nó là một danh sách đúng định dạng của app (cùng bộ kiểm với danh sách trong APK), có ít nhất một game dùng được;
   2. số `catalogVersion` của nó **lớn hơn** số của danh sách máy đang có.
 
   Tệp hỏng, tải dở, cũ hơn hoặc bằng: bỏ, máy dùng tiếp danh sách đang có. Không có hộp báo lỗi nào.
+- Mục nào sai thì chỉ bỏ mục đó: một game ghi sai (thiếu `profile`, `match` chỉ có `Game.exe`) bị bỏ qua, các game khác
+  vẫn dùng được; một giá trị sai trong cấu hình (FPS 300, tên bộ phím viết sai) bị bỏ, phần còn lại vẫn áp. Tệp
+  `agvn-profile.json` trong thư mục game cũng vậy, và hộp xem trước lúc thêm game ghi mục nào bị bỏ.
 - Nhận được danh sách mới thì hộp kết quả có thêm một dòng: "Đã nhận danh sách Cấu hình AGVN mới (N game). Game thêm
   từ bây giờ sẽ dùng danh sách này."
-- **Game đã có trong thư viện không đổi gì.** Danh sách chỉ được đọc lúc thêm game.
+- **Game đã có trong thư viện:** khi máy có danh sách mới (vừa bấm kiểm tra, hoặc app vừa lên bản có danh sách mới) mà cấu
+  hình của game trong đó khác cấu hình game đang dùng, app hỏi **một câu cho tất cả**: "Cập nhật" hay "Giữ như cũ".
+  - "Cập nhật" chỉ đổi những gì cấu hình cũ đã đặt mà người chơi chưa đụng tới (phím, độ phân giải, FPS, bộ nhớ, cài đặt,
+    cách chạy); biến, tham số và ngôn ngữ theo cấu hình mới ở lần mở game kế tiếp. Người chơi đã chọn một nấc "Đồ họa"
+    thì độ phân giải, FPS và bộ nhớ đứng yên. File chạy (`exe`) của game không đổi.
+  - Trả về được: ngay trong hộp báo xong, hoặc sau này trong "Tự sửa lỗi" ("Dùng lại cấu hình trước lần cập nhật"). Nút
+    này đứng đầu cho tới khi game đã chạy tốt với cấu hình mới, rồi đứng sau các cách sửa khác.
+  - "Giữ như cũ" được nhớ cho đúng cấu hình đó, không hỏi lại. Game có `agvn-profile.json` riêng thì không hỏi.
 - App cập nhật lên bản có danh sách mới bằng hoặc hơn: tệp đã tải bị xoá, app dùng danh sách trong APK.
 - Một cấu hình trong danh sách chỉ làm được những gì tệp `agvn-profile.json` nằm trong thư mục game làm được.
 
@@ -90,7 +100,9 @@ Cần bản app có C2 (từ 0.1.119) và một game khớp với mục mới tr
    Cấu hình AGVN mới (N game)".
 3. Thêm game đó vào thư viện → có nhãn "Cấu hình AGVN", cài đặt đúng như trong danh sách.
 4. Bấm "Kiểm tra cập nhật" lần nữa → không còn dòng về danh sách (máy đã có bản đó).
-5. Game đã thêm từ trước: cài đặt không đổi.
+5. Game đã thêm từ trước mà danh sách mới đổi cấu hình: app hỏi một câu. Trước đó chỉnh tay FPS của game. "Cập nhật" →
+   độ phân giải, phím theo danh sách, FPS vẫn là số đã chỉnh. "Trả về như cũ" → như trước. "Giữ như cũ" → mở lại app
+   không hỏi nữa. Game không có trong danh sách: không hỏi, không đổi.
 6. Tắt mạng, bấm "Kiểm tra cập nhật" → báo không có mạng như trước; thêm game vẫn dùng danh sách đã nhận.
 7. Đóng hẳn app, mở lại, thêm game ở bước 3 lần nữa (xoá khỏi thư viện trước) → vẫn nhận cấu hình mới.
 8. Khi vừa có bản app mới vừa có danh sách mới: hộp mời cập nhật hiện như thường, dòng về danh sách hiện thoáng ở
@@ -99,7 +111,11 @@ Cần bản app có C2 (từ 0.1.119) và một game khớp với mục mới tr
 ## Mã
 
 - `AgvnProfileList`: địa chỉ, `accept` (danh sách nào được giữ), `stored`, `refresh`, `store`.
-- `AgvnProfileCatalog`: `catalogVersion`, `minApp`, `get` chọn danh sách mới hơn, `newer`, `forApp`.
+- `AgvnProfileCatalog`: `catalogVersion`, `minApp`, `get` chọn danh sách mới hơn, `newer`, `forApp`; `AgvnProfileMend`: bỏ
+  riêng mục sai.
+- `AgvnProfileUpdate`: hỏi về game đã có trong thư viện; `AgvnProfileSwitch`: đổi cấu hình và trả về;
+  `AgvnReimport.given`: cấu hình cũ đã đặt những gì.
 - `AgvnUpdateDialogs.check`: chỉ nhánh người chơi bấm (`manual`) mới gọi `AgvnProfileList.refresh`.
 - `AgvnUpdater.getBytes`: đọc một tệp nhỏ, quá cỡ thì từ chối.
-- Bài thử: `AgvnProfileListTest`; `tools/agvn/tests/test_toolkit.py` (`CatalogTest`).
+- Bài thử: `AgvnProfileListTest`, `AgvnProfileMendTest`, `AgvnProfileUpdateTest`, `AgvnReimportTest`;
+  `tools/agvn/tests/test_toolkit.py` (`CatalogTest`).

@@ -42,11 +42,11 @@
     },
     "dotnet": {
       "title": "Kailangan ng .NET ang game",
-      "cause": "Gawa sa .NET (C#) ang executable ng game, o ang program na binubuksan nito. Kailangan ng Wine ng .NET runtime (Wine Mono) para buksan ito, at wala pa nito ang bersyon ng Wine na gamit ng game. Kung launcher lang ang file na iyon at may pangunahing executable pa ng game sa folder, direktang bubuksan ng button na \"Patakbuhin ang pangunahing file ng game\" ang file na iyon, hindi na kailangan ng .NET. Kung walang ganoong button, puwede mo ring idagdag ulit ang game gamit ang pangunahing executable: \"Magdagdag ng game\" → \"Pumili ng .exe file (advanced)\"."
+      "cause": "Gawa sa .NET (C#) ang executable ng game, o ang program na binubuksan nito. Kailangan ng Wine ng .NET runtime (Wine Mono) para buksan ito, at wala pa nito ang bersyon ng Wine na gamit ng game. Kung launcher lang ang file na iyon at may pangunahing executable pa ng game sa folder, direktang bubuksan ng button na \"Patakbuhin ang pangunahing file ng game\" ang file na iyon, hindi na kailangan ng .NET. Kung walang ganoong button, puwede mo ring idagdag ulit ang game gamit ang pangunahing executable: \"Magdagdag ng game\" → \"Pumili ng ibang folder\", buksan ang folder ng game at i-tap ang file na iyon."
     },
     "dotnet-load": {
       "title": "Hindi pa mapatakbo ng Wine ang .NET na bahagi ng game",
-      "cause": "Gawa sa .NET (C#) ang executable ng game, o ang program na binubuksan nito, pero hindi ma-load ng Wine ang .NET runtime (Wine Mono) para sa program na ito: hindi pa tumatakbo sa phone ang 64-bit na .NET program, kaya agad itong nagsasara nang walang ipinapakita. Kung launcher lang iyon at may pangunahing executable pa ng game sa folder, direktang bubuksan ng button na \"Patakbuhin ang pangunahing file ng game\" ang file na iyon. Kung walang ganoong button, idagdag ulit ang game gamit ang pangunahing executable: \"Magdagdag ng game\" → \"Pumili ng .exe file (advanced)\"."
+      "cause": "Gawa sa .NET (C#) ang executable ng game, o ang program na binubuksan nito, pero hindi ma-load ng Wine ang .NET runtime (Wine Mono) para sa program na ito: hindi pa tumatakbo sa phone ang 64-bit na .NET program, kaya agad itong nagsasara nang walang ipinapakita. Kung launcher lang iyon at may pangunahing executable pa ng game sa folder, direktang bubuksan ng button na \"Patakbuhin ang pangunahing file ng game\" ang file na iyon. Kung walang ganoong button, idagdag ulit ang game gamit ang pangunahing executable: \"Magdagdag ng game\" → \"Pumili ng ibang folder\", buksan ang folder ng game at i-tap ang file na iyon."
     },
     "godot-renderer-bad": {
       "title": "Hindi tumatakbo ang Godot game sa binagong paraan ng pagguhit",
@@ -178,7 +178,7 @@
     },
     "bad-exe": {
       "title": "Mali ang format ng executable ng game",
-      "cause": "Sabi ng Wine, \"Bad EXE format\": hindi Windows program na kayang patakbuhin ng Wine ang binuksang file. Maaaring sira ito o hindi natapos makopya, napakalumang program (16-bit o DOS), o hindi ito executable ng game. Kopyahin ulit ang folder ng game mula sa orihinal, o idagdag ulit ang game gamit ang tamang executable nito: \"Magdagdag ng game\" → \"Pumili ng .exe file (advanced)\"."
+      "cause": "Sabi ng Wine, \"Bad EXE format\": hindi Windows program na kayang patakbuhin ng Wine ang binuksang file. Maaaring sira ito o hindi natapos makopya, napakalumang program (16-bit o DOS), o hindi ito executable ng game. Kopyahin ulit ang folder ng game mula sa orihinal, o idagdag ulit ang game gamit ang tamang executable nito: \"Magdagdag ng game\" → \"Pumili ng ibang folder\", buksan ang folder ng game at i-tap ang file na iyon."
     },
     "killed-low-memory-saved": {
       "title": "Naubusan ng RAM ang phone kaya isinara ang game",

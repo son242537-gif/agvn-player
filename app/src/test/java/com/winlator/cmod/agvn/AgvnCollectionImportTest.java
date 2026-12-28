@@ -106,8 +106,8 @@ public class AgvnCollectionImportTest {
         String folder = "/storage/emulated/0/Download/My Collection";
         File dir = new File(folder);
         AgvnLibraryIndex library = new AgvnLibraryIndex(Collections.emptyList());
-        AgvnLibraryIndex.Existing imported = new AgvnLibraryIndex.Existing(null, "My Collection");
-        AgvnLibraryIndex.Existing byHand = new AgvnLibraryIndex.Existing(null, "game2");
+        AgvnLibraryIndex.Existing imported = new AgvnLibraryIndex.Existing(null, "My Collection", "", "");
+        AgvnLibraryIndex.Existing byHand = new AgvnLibraryIndex.Existing(null, "game2", "", "");
         library.add(folder, "\"" + folder + "/game1.exe\"", imported);
         library.add("", "\"" + folder + "/game2.exe\"", byHand);
         assertSame(imported, library.find(dir, "game1.exe"));
@@ -115,5 +115,20 @@ public class AgvnCollectionImportTest {
         assertNull("not added yet, though its folder has shortcuts", library.find(dir, "game3.exe"));
         assertSame("one game per folder: any shortcut of the folder", imported, library.find(dir, null));
         assertNull(new AgvnLibraryIndex(Collections.emptyList()).find(dir, "game1.exe"));
+    }
+
+    @Test
+    public void aBatPickedByHandIsNotTheFoldersGame() {
+        String folder = "/storage/emulated/0/AGVN/My Game";
+        File dir = new File(folder);
+        AgvnLibraryIndex library = new AgvnLibraryIndex(Collections.emptyList());
+        AgvnLibraryIndex.Existing bat = new AgvnLibraryIndex.Existing(null, "My Game - start", "wine", "");
+        library.add(folder, "\"" + folder + "/start.bat\"", bat);
+        library.add("", "\"" + folder + "/setup.msi\"", new AgvnLibraryIndex.Existing(null, "setup", "", ""));
+        assertSame("picked again: its own entry", bat, library.find(dir, "start.bat"));
+        assertNull("the game, added now, was written over that entry", library.find(dir, null));
+        AgvnLibraryIndex.Existing game = new AgvnLibraryIndex.Existing(null, "My Game", "", "");
+        library.add(folder, "\"" + folder + "/Game.exe\"", game);
+        assertSame(game, library.find(dir, null));
     }
 }

@@ -39,6 +39,8 @@ public final class AgvnProfile {
     public String name;
     /** Relative to the game folder; empty means "let GameExeResolver pick". */
     public String exe;
+    /** {@link #exe} is what the player picked, which may be a .bat or .msi: a profile itself names an .exe only. */
+    transient boolean picked;
     public List<String> args = new ArrayList<>();
     public Map<String, String> env = new LinkedHashMap<>();
     public String resolution;
@@ -109,7 +111,8 @@ public final class AgvnProfile {
     /** "Collection - game2" for game2.exe: the name of one game of a folder that holds several, or of an exe picked by hand. */
     public static String variantName(String name, String exe) {
         String file = exe.substring(exe.lastIndexOf('/') + 1);
-        String base = file.toLowerCase(java.util.Locale.ROOT).endsWith(".exe") ? file.substring(0, file.length() - 4) : file;
+        int dot = file.lastIndexOf('.');
+        String base = dot > 0 ? file.substring(0, dot) : file;
         return name + " - " + base.replaceAll("[\\\\/:*?\"<>|]", " ").trim();
     }
 
