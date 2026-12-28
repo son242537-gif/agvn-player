@@ -2,4 +2,5 @@
 <!-- AGVN Player (agvn.io): the texts of values/agvn_ui_nc_phim_strings.xml. -->
 <resources>
     <string name="agvn_nc_paused">Paused\nTap to keep playing</string>
+    <string name="agvn_nc_bar_menu">App menu</string>
 </resources>

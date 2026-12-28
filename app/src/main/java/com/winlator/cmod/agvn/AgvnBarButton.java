@@ -13,8 +13,8 @@ import android.widget.TextView;
 import com.winlator.cmod.core.AppUtils;
 
 /**
- * A button of the bars at the top of a game (⌨ ✎ 👁 on Windows games, also ☰ on "Chạy nhẹ" games, and the editors'
- * bars): a glyph, or a glyph and a short name, on a dark see-through pill; its full name is read out and shown on a
+ * A button of the bars at the top of a game (⌨ ✎ 👁 ☰ on Windows and "Chạy nhẹ" games, and the editors' bars): a
+ * glyph, or a glyph and a short name, on a dark see-through pill; its full name is read out and shown on a
  * long press. The background is a GradientDrawable, so a bar can recolour it ({@link #BG_NORMAL}, {@link #BG_HIDDEN}).
  */
 final class AgvnBarButton {

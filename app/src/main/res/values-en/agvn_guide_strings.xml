@@ -22,7 +22,7 @@
     <string name="agvn_guide_play_summary">Tap ▶ to play, the Back button opens the menu</string>
     <string-array name="agvn_guide_play_steps">
         <item>In the library, tap ▶ on the game\'s cover (or tap the cover, then \"Play\"). The first start takes a little longer.</item>
-        <item>In game, press the phone\'s Back button (or tap with 4 fingers at once) to open the menu on the left.</item>
+        <item>In game, press the phone\'s Back button to open the menu on the left. The ☰ button on the small bar at the top opens it too, and so does a tap with 4 fingers at once.</item>
         <item>To exit a game: save first, open the menu, then tap the red power button at the bottom. The game closes right away, without asking.</item>
         <item>The pause button in the menu stops the game: the screen dims and says \"Paused\". To keep playing, tap the screen.</item>
     </string-array>
@@ -40,7 +40,7 @@
     <string name="agvn_guide_controls_title">On-screen keys</string>
     <string name="agvn_guide_controls_summary">Add, move and change keys right in game</string>
     <string-array name="agvn_guide_controls_steps">
-        <item>In game there is a small bar at the top center: \"✎ Edit\" to change keys, \"👁 Hide\" to hide or show the keys, \"⌨\" to open the keyboard. The bar hides after 3 seconds so it doesn\'t cover the game, leaving a faint line at the top edge: tap that line to show it again.</item>
+        <item>In game there is a small bar at the top center: \"✎ Edit\" to change keys, \"👁 Hide\" to hide or show the keys, \"⌨\" to open the keyboard, \"☰\" to open the menu. The bar hides after 3 seconds so it doesn\'t cover the game, leaving a faint line at the top edge: tap that line to show it again.</item>
         <item>Tap \"✎ Edit\": drag a button to move it. Tap a button to select it, then use \"Keys…\" to change its key, \"－\" / \"＋\" to shrink or enlarge it, \"Style…\" to change its shape (circle, square, rectangle, rounded) and opacity, \"Delete\" to remove it.</item>
         <item>\"+ Button\" shows the full keyboard and mouse: tap the key you want. \"+ Look area\" adds a swipe area to turn the camera in 3D games.</item>
         <item>Tick \"Hold\" when picking a key if you want the button to hold on one tap and release on the next (for example, holding the mouse to drag and drop).</item>

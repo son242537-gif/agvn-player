@@ -22,7 +22,7 @@
     <string name="agvn_guide_play_summary">Ketuk ▶ untuk main, tombol Kembali untuk membuka menu</string>
     <string-array name="agvn_guide_play_steps">
         <item>Di pustaka, ketuk tombol ▶ di sampul game (atau ketuk sampul lalu ketuk \"Main\"). Pertama kali membuka game akan sedikit lebih lama.</item>
-        <item>Di dalam game, tekan tombol Kembali ponsel (atau ketuk dengan 4 jari sekaligus) untuk membuka menu di kiri.</item>
+        <item>Di dalam game, tekan tombol Kembali ponsel untuk membuka menu di kiri. Tombol ☰ di bilah kecil di tepi atas juga membukanya, begitu juga ketukan 4 jari sekaligus.</item>
         <item>Untuk keluar game: simpan game dulu, buka menu lalu ketuk tombol daya merah di paling bawah. Game langsung tertutup, tanpa bertanya lagi.</item>
         <item>Tombol jeda di menu menghentikan game sementara: layar meredup dan bertuliskan \"Game dijeda\". Untuk lanjut main, ketuk layar.</item>
     </string-array>
@@ -40,7 +40,7 @@
     <string name="agvn_guide_controls_title">Tombol layar</string>
     <string name="agvn_guide_controls_summary">Tambah, pindahkan, ganti tombol langsung di dalam game</string>
     <string-array name="agvn_guide_controls_steps">
-        <item>Di dalam game ada bilah kecil di tengah atas: \"✎ Ubah\" untuk mengatur tombol, \"👁 Sembunyi\" untuk menyembunyikan atau menampilkan set tombol, \"⌨\" untuk membuka keyboard. Bilah ini sembunyi sendiri setelah 3 detik agar tidak menutupi game, hanya tersisa garis samar di tepi atas: ketuk garis itu untuk menampilkannya lagi.</item>
+        <item>Di dalam game ada bilah kecil di tengah atas: \"✎ Ubah\" untuk mengatur tombol, \"👁 Sembunyi\" untuk menyembunyikan atau menampilkan set tombol, \"⌨\" untuk membuka keyboard, \"☰\" untuk membuka menu. Bilah ini sembunyi sendiri setelah 3 detik agar tidak menutupi game, hanya tersisa garis samar di tepi atas: ketuk garis itu untuk menampilkannya lagi.</item>
         <item>Ketuk \"✎ Ubah\": seret tombol untuk memindahkan. Ketuk sebuah tombol untuk memilih, lalu pakai \"Fungsi…\" untuk mengganti fungsinya, \"－\" / \"＋\" untuk memperkecil atau memperbesar, \"Gaya…\" untuk mengubah bentuk (bulat, persegi, persegi panjang, sudut bulat) dan transparansi, \"Hapus\" untuk membuang tombol.</item>
         <item>\"+ Tombol\" menampilkan seluruh keyboard dan mouse, ketuk tombol yang Anda mau. \"+ Area putar\" menambah area usap untuk memutar kamera di game 3D.</item>
         <item>Centang kotak \"Tahan\" saat memilih fungsi jika ingin tombol itu ditekan sekali untuk menahan, ditekan lagi untuk melepas (misalnya menahan mouse untuk seret lepas).</item>

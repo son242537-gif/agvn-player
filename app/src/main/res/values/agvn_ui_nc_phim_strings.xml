@@ -2,4 +2,5 @@
 <!-- AGVN Player (agvn.io): the on-screen keys, the bar at the top of a game, touches, the pause cover, fast forward. -->
 <resources>
     <string name="agvn_nc_paused">Đang tạm dừng\nChạm để chơi tiếp</string>
+    <string name="agvn_nc_bar_menu">Menu của app</string>
 </resources>
