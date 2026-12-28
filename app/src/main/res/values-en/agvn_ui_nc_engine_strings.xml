@@ -3,7 +3,7 @@
 <resources>
     <string name="agvn_nc_light_fail_storage">The phone\'s storage is full, so the game couldn\'t write its files. Delete some files, then open the game again.</string>
     <string name="agvn_nc_light_fail_memory">The phone ran out of RAM while opening the game. Close other apps, then open the game again.</string>
-    <string name="agvn_nc_light_fail_newer">The game was made with a newer version than the one the app\'s Lite Run has.</string>
+    <string name="agvn_nc_light_fail_newer">The game was made with a newer tool version that Lite Run doesn\'t support yet.</string>
     <string name="agvn_nc_light_fail_part">The game needs a part that only its Windows version has.</string>
     <string name="agvn_nc_light_fail_files">A file of the game is missing or damaged, usually because it wasn\'t fully downloaded or extracted.</string>
     <string name="agvn_nc_light_fail_graphics">The phone couldn\'t start the way of drawing the game needs.</string>
@@ -13,4 +13,5 @@
     <string name="agvn_nc_light_fail_no_exe">This game folder has no Windows version (an .exe file). If you have the game\'s Windows version, add that one.</string>
     <string name="agvn_nc_light_fail_logs">If it still doesn\'t work, tap \"Send logs to AGVN\" to get help.</string>
     <string name="agvn_nc_light_fail_raw">The game\'s own error: %1$s</string>
+    <string name="agvn_nc_renpy_newer">The game was made with a newer tool version that Lite Run doesn\'t support yet, so the app runs it with Windows.</string>
 </resources>

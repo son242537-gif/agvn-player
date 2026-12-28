@@ -3,7 +3,7 @@
 <resources>
     <string name="agvn_nc_light_fail_storage">พื้นที่เก็บข้อมูลของเครื่องเต็ม เกมจึงเขียนไฟล์ไม่ได้ ลบไฟล์บางส่วนแล้วเปิดเกมใหม่</string>
     <string name="agvn_nc_light_fail_memory">RAM ของเครื่องหมดขณะเปิดเกม ปิดแอปอื่นแล้วเปิดเกมใหม่</string>
-    <string name="agvn_nc_light_fail_newer">เกมนี้สร้างด้วยเวอร์ชันที่ใหม่กว่าที่โหมดเบาของแอปมี</string>
+    <string name="agvn_nc_light_fail_newer">เกมนี้สร้างด้วยเครื่องมือเวอร์ชันใหม่ที่โหมดเบายังไม่รองรับ</string>
     <string name="agvn_nc_light_fail_part">เกมนี้ต้องใช้ส่วนที่มีเฉพาะในเวอร์ชัน Windows ของเกม</string>
     <string name="agvn_nc_light_fail_files">ไฟล์ของเกมหายหรือเสีย มักเกิดจากดาวน์โหลดหรือแตกไฟล์ไม่ครบ</string>
     <string name="agvn_nc_light_fail_graphics">เครื่องเปิดวิธีวาดภาพที่เกมต้องใช้ไม่ได้</string>
@@ -13,4 +13,5 @@
     <string name="agvn_nc_light_fail_no_exe">โฟลเดอร์เกมนี้ไม่มีเวอร์ชัน Windows (ไฟล์ .exe) ถ้าคุณมีเวอร์ชัน Windows ของเกม ให้เพิ่มเวอร์ชันนั้น</string>
     <string name="agvn_nc_light_fail_logs">ถ้ายังไม่ได้ กด \"ส่งล็อกให้ AGVN\" เพื่อขอความช่วยเหลือ</string>
     <string name="agvn_nc_light_fail_raw">ข้อผิดพลาดเดิมของเกม: %1$s</string>
+    <string name="agvn_nc_renpy_newer">เกมนี้สร้างด้วยเครื่องมือเวอร์ชันใหม่ที่โหมดเบายังไม่รองรับ แอปจึงรันเกมด้วย Windows</string>
 </resources>

@@ -24,7 +24,9 @@ public final class AgvnRunModeDialog {
         boolean nowLight = AgvnRunMode.isLight(shortcut);
         int shown = AgvnRunMode.ways(light != null, windows, nowLight);
         if (shown != 2) { // one way only: say which, and why there is nothing to choose
-            b.setMessage(shown == 0 ? R.string.agvn_runner_only_windows : R.string.agvn_no_windows_exe)
+            boolean newer = shown == 0 && AgvnRenpyNewer.needsWindows(AgvnEngineLogs.gameDir(shortcut));
+            b.setMessage(newer ? R.string.agvn_nc_renpy_newer
+                    : shown == 0 ? R.string.agvn_runner_only_windows : R.string.agvn_no_windows_exe)
                     .setPositiveButton(android.R.string.ok, null).show();
             return;
         }

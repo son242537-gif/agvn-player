@@ -23,6 +23,7 @@ public class AgvnLightFailureTest {
         is(Reason.PART, "Exception: Game cần Live2D, mà bản Chạy nhẹ của AGVN Player không có thư viện Live2D Cubism Core.");
         is(Reason.FILES, "zlib.error: Error -5 while decompressing data: incomplete or truncated stream");
         is(Reason.FILES, "Exception: Could not load file /storage/emulated/0/Games/X/game/script.rpyc.");
+        is(Reason.FILES, "Exception: Could not load from archive options.rpyc.");
         is(Reason.STORAGE, "OSError: [Errno 28] No space left on device: '/storage/emulated/0/Games/X/game/cache/bytecode'");
         is(Reason.MEMORY, "MemoryError");
         is(Reason.GRAPHICS, "Exception: Could not set video mode.");

@@ -234,8 +234,9 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         // the dialog offers the fixes: nothing for the doctor to ask again
         AgvnLightSession.shown(this, error != null ? error : "Ren'Py stopped before its first screen");
         Runnable windows = AgvnHtmlGame.hasWindowsExe(this) ? this::switchToWindows : null;
-        runOnUiThread(() -> AgvnLightFailure.ask(this, AgvnLightFailure.reason(error), error != null ? error : "",
-                gameDir, windows, this::end));
+        AgvnLightFailure.Reason why = AgvnRenpyNewer.tooNew(gameDir) ? AgvnLightFailure.Reason.NEWER // no Windows copy here
+                : AgvnLightFailure.reason(error);
+        runOnUiThread(() -> AgvnLightFailure.ask(this, why, error != null ? error : "", gameDir, windows, this::end));
     }
 
     /**

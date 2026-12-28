@@ -25,7 +25,7 @@ final class AgvnLightFailure {
         MEMORY(R.string.agvn_nc_light_fail_memory, false, "MemoryError|Out of memory|Cannot allocate memory"),
         /** A file of the game is cut, empty or not there. */
         FILES(R.string.agvn_nc_light_fail_files, false, "while decompressing data|UnpicklingError|EOFError"
-                + "|Could not load file .+\\.rpyc|Cannot open resource pack|\\.pck file missing"),
+                + "|Could not load (?:file|from archive) .+\\.rpyc|Cannot open resource pack|\\.pck file missing"),
         NEWER(R.string.agvn_nc_light_fail_newer, true, "newer version of the engine|Pack version unsupported"),
         /** A module, a DLL or a key that only the engine the game came with has. */
         PART(R.string.agvn_nc_light_fail_part, true, "No module named|ImportError|DLL load failed|'(?:windll|WinDLL)'"

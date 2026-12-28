@@ -124,6 +124,16 @@ Anh Sơn quyết định ngày 02/10/2026:
     nén engine (khoảng 23 MB) vào bộ nhớ trong của app. Các lần sau chỉ giải nén lại khi bản cập nhật app đổi engine.
   - **Nhận diện:** game Ren'Py 8 (có `lib/py3-*` hoặc `lib/python3.*`) được đặt "Chạy nhẹ" khi nhập game. Ren'Py 6, 7
     vẫn chạy bằng Windows. Game đã nhập trước bản này vẫn chạy Windows; nhập lại (Cập nhật) để chuyển.
+  - **Game làm bằng Ren'Py 8.6 trở lên** (`AgvnRenpyNewer`, 29/12/2026): Ren'Py 8.5 không đọc được `.rpyc` mà 8.6
+    ghi, nên game dừng ngay ở script đầu tiên ("Could not load file …/options.rpyc").
+    - App đọc cả số phụ trong `game/script_version.txt`, rồi tìm script đã biên dịch mà thiếu tệp gốc `.rpy`, kể cả
+      trong `.rpa`. Có thì game chạy bằng Windows, kèm một câu giải thích lúc thêm game và trong "Cách chạy".
+    - Game kèm đủ tệp `.rpy` vẫn Chạy nhẹ: Ren'Py biên dịch lại chúng ở lần mở đầu.
+    - Game đã đặt Chạy nhẹ từ trước tự sang Windows ở lần mở tiếp theo, câu giải thích hiện một lần.
+    - Bản không có `.exe` vẫn thêm được; hộp "Game chưa mở được" nói lý do.
+    - Đã thử trên PC với gói do chính Ren'Py 8.6.2 dựng (có `.rpy`, bỏ `.rpy`, script trong `.rpa`), mở bằng 8.5.3.
+    - Khi app có Ren'Py 8.6: đổi `AgvnRenpyNewer.NEWEST` cùng `renpyVersion` (`AgvnRenpyNewerTest` nhắc). Các game đó
+      tự về Chạy nhẹ ở lần mở sau.
   - **Save:** nằm trong `game/saves` của thư mục game, đúng chỗ bản PC và "Chạy bằng Windows" dùng. Đổi cách chạy vẫn
     còn save, và xuất/nhập save ở menu ⋮ dùng được như cũ.
   - **Nhật ký:** `log.txt`, `traceback.txt` ở `AGVN-Player/renpy/<tên thư mục game>/`; logcat thẻ `python`.
@@ -148,6 +158,10 @@ Anh Sơn quyết định ngày 02/10/2026:
   6. Game Ren'Py 7 vẫn chạy bằng Windows.
   7. Hồi quy: game MV/MZ "Chạy nhẹ" và game Windows vẫn chạy như cũ.
   8. Màn "Giấy phép mã nguồn mở" có phần Ren'Py.
+  9. Một game dựng bằng Ren'Py 8.6.2, bỏ tệp `.rpy` (`build.classify('game/**.rpy', None)`):
+     - bảng xem trước có câu "Game được làm bằng bản công cụ mới mà Chạy nhẹ chưa hỗ trợ, nên app chạy game bằng
+       Windows"; bấm Chơi thì vào Windows và lên được menu; "Cách chạy" ghi cùng câu đó;
+     - cũng game đó nhưng kèm đủ tệp `.rpy`: "Cách chạy: Chạy nhẹ", lên được menu.
 
   Nhật ký khi lỗi: `adb logcat -s python AGVN SDL`.
 

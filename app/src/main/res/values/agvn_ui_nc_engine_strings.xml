@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): the "Chạy nhẹ" engines' new texts: why a game stopped before its first screen. -->
+<!-- AGVN Player (agvn.io): the "Chạy nhẹ" engines' new texts: why a game stopped before its first screen, why one goes to Windows. -->
 <resources>
     <string name="agvn_nc_light_fail_storage">Bộ nhớ máy đã đầy nên game không ghi được tệp. Hãy xóa bớt tệp rồi mở lại game.</string>
     <string name="agvn_nc_light_fail_memory">Máy hết RAM khi đang mở game. Hãy đóng bớt app khác rồi mở lại game.</string>
-    <string name="agvn_nc_light_fail_newer">Game được làm bằng bản mới hơn bản mà app chạy nhẹ được.</string>
+    <string name="agvn_nc_light_fail_newer">Game được làm bằng bản công cụ mới mà Chạy nhẹ chưa hỗ trợ.</string>
     <string name="agvn_nc_light_fail_part">Game cần một phần chỉ có trong bản Windows của nó.</string>
     <string name="agvn_nc_light_fail_files">Một tệp của game bị thiếu hoặc hỏng, thường do tải hay giải nén chưa trọn.</string>
     <string name="agvn_nc_light_fail_graphics">Máy không bật được cách vẽ hình mà game cần.</string>
@@ -13,4 +13,5 @@
     <string name="agvn_nc_light_fail_no_exe">Thư mục game này không có bản Windows (tệp .exe). Nếu bạn có bản Windows của game, hãy thêm bản đó.</string>
     <string name="agvn_nc_light_fail_logs">Nếu vẫn chưa được, hãy bấm \"Gửi nhật ký cho AGVN\" để được giúp.</string>
     <string name="agvn_nc_light_fail_raw">Lỗi gốc của game: %1$s</string>
+    <string name="agvn_nc_renpy_newer">Game được làm bằng bản công cụ mới mà Chạy nhẹ chưa hỗ trợ, nên app chạy game bằng Windows.</string>
 </resources>

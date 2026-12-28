@@ -3,7 +3,7 @@
 <resources>
     <string name="agvn_nc_light_fail_storage">Penyimpanan ponsel penuh, jadi game tidak bisa menulis file. Hapus beberapa file, lalu buka lagi gamenya.</string>
     <string name="agvn_nc_light_fail_memory">Ponsel kehabisan RAM saat membuka game. Tutup aplikasi lain, lalu buka lagi gamenya.</string>
-    <string name="agvn_nc_light_fail_newer">Game ini dibuat dengan versi yang lebih baru daripada yang dimiliki Mode Ringan di aplikasi.</string>
+    <string name="agvn_nc_light_fail_newer">Game ini dibuat dengan versi alat baru yang belum didukung Mode Ringan.</string>
     <string name="agvn_nc_light_fail_part">Game ini butuh bagian yang hanya ada di versi Windows-nya.</string>
     <string name="agvn_nc_light_fail_files">Ada file game yang hilang atau rusak, biasanya karena unduhan atau ekstraknya belum selesai.</string>
     <string name="agvn_nc_light_fail_graphics">Ponsel tidak bisa menyalakan cara menggambar yang dibutuhkan game.</string>
@@ -13,4 +13,5 @@
     <string name="agvn_nc_light_fail_no_exe">Folder game ini tidak punya versi Windows (file .exe). Jika Anda punya versi Windows game ini, tambahkan versi itu.</string>
     <string name="agvn_nc_light_fail_logs">Jika masih belum bisa, ketuk \"Kirim log ke AGVN\" untuk mendapat bantuan.</string>
     <string name="agvn_nc_light_fail_raw">Error asli dari game: %1$s</string>
+    <string name="agvn_nc_renpy_newer">Game ini dibuat dengan versi alat baru yang belum didukung Mode Ringan, jadi aplikasi menjalankannya dengan Windows.</string>
 </resources>
