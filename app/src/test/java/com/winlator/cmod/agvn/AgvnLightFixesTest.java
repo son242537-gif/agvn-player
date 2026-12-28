@@ -106,4 +106,25 @@ public class AgvnLightFixesTest {
         assertTrue(fixes > 0 && fixes < ui);
         assertEquals("asked once", fixes, bar.lastIndexOf("AgvnFixes.applicable("));
     }
+
+    /**
+     * The bar over a black game has a list of its own: a larger screen, ANGLE for Ren'Py, frame sync, Proton 9. An RPG
+     * Maker game black on Windows was offered only what changes how Wine draws.
+     */
+    @Test
+    public void theBlackBarOffersItBeforeItChangesHowWineDraws() throws IOException {
+        String bar = source("AgvnBlackScreen.java");
+        assertTrue(bar.contains("AgvnFixes.Fix light = bigger == null && renpy == null ? itsLight : null;"));
+        assertTrue(bar.contains("boolean sync = bigger == null && renpy == null && light == null && AgvnPresentSync."));
+        assertTrue(bar.contains("boolean old = bigger == null && renpy == null && light == null && !sync;"));
+        List<String> black = catalog.byId("report-black").fixes;
+        assertTrue("ANGLE keeps a Ren'Py game's saves: first here as there",
+                black.indexOf("renpy-angle") < black.indexOf("renpy-light"));
+        // looked up in the game's folder: once, off the UI thread
+        int looked = bar.indexOf("AgvnFixes.light(activity, s,"), ui = bar.indexOf("activity.runOnUiThread(", looked);
+        assertTrue(looked > bar.indexOf("new Thread(() -> {") && looked < ui);
+        assertTrue(ui < bar.indexOf("offer(elapsedMs, refused, found);"));
+        assertEquals(looked, bar.lastIndexOf("AgvnFixes.light("));
+        assertFalse("poll() is the UI thread's", bar.contains("Step.OFFER) offer("));
+    }
 }

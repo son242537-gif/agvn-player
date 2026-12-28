@@ -106,6 +106,19 @@ final class AgvnFixes {
         return AgvnGoodConfig.tried(state).contains("wine-old") ? null : make(a, s, null, state, "wine-old");
     }
 
+    /**
+     * "Chạy nhẹ" for a game on Windows that has one and has not tried it yet, or null: for the black-screen bar
+     * ({@link AgvnBlackScreen}). Off the UI thread: it reads the game's folder.
+     */
+    static Fix light(Activity a, Shortcut s, Properties state) {
+        Set<String> tried = AgvnGoodConfig.tried(state);
+        for (String id : TO_LIGHT) {
+            Fix fix = tried.contains(id) ? null : make(a, s, null, state, id);
+            if (fix != null) return fix;
+        }
+        return null;
+    }
+
     private static Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Properties state, String id) {
         String runner = s.getExtra(AgvnHtmlGame.EXTRA_RUNNER);
         boolean light = AgvnHtmlGame.isLight(runner);

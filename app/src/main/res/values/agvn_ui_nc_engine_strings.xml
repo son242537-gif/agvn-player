@@ -14,6 +14,7 @@
     <string name="agvn_nc_light_fail_logs">Nếu vẫn chưa được, hãy bấm \"Gửi nhật ký cho AGVN\" để được giúp.</string>
     <string name="agvn_nc_light_fail_raw">Lỗi gốc của game: %1$s</string>
     <string name="agvn_nc_renpy_newer">Game được làm bằng bản công cụ mới mà Chạy nhẹ chưa hỗ trợ, nên app chạy game bằng Windows.</string>
+    <string name="agvn_nc_black_light_detail">Game đã chạy %1$d giây mà chưa hiện hình. Game này dùng được Chạy nhẹ, không cần Windows. Bạn bỏ được trong \"Tự sửa lỗi\" nếu không đỡ.</string>
     <string name="agvn_nc_reading_title">Chữ và giọng đọc</string>
     <string name="agvn_nc_reading_hint">Đổi ở đây là game đổi theo ngay.</string>
     <string name="agvn_nc_reading_size">Cỡ chữ</string>

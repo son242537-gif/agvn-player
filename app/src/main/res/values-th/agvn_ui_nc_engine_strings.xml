@@ -14,6 +14,7 @@
     <string name="agvn_nc_light_fail_logs">ถ้ายังไม่ได้ กด \"ส่งล็อกให้ AGVN\" เพื่อขอความช่วยเหลือ</string>
     <string name="agvn_nc_light_fail_raw">ข้อผิดพลาดเดิมของเกม: %1$s</string>
     <string name="agvn_nc_renpy_newer">เกมนี้สร้างด้วยเครื่องมือเวอร์ชันใหม่ที่โหมดเบายังไม่รองรับ แอปจึงรันเกมด้วย Windows</string>
+    <string name="agvn_nc_black_light_detail">เกมรันมา %1$d วินาทีแล้วแต่ยังไม่ขึ้นภาพ เกมนี้ใช้โหมดเบาได้ ไม่ต้องใช้ Windows ถ้าไม่ช่วย คุณยกเลิกได้ใน \"แก้ปัญหาอัตโนมัติ\"</string>
     <string name="agvn_nc_reading_title">ตัวอักษรและเสียงอ่าน</string>
     <string name="agvn_nc_reading_hint">เปลี่ยนแล้วเห็นผลในเกมทันที</string>
     <string name="agvn_nc_reading_size">ขนาดตัวอักษร</string>

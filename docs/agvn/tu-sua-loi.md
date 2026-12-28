@@ -15,7 +15,7 @@ là một nút. Bấm nút là app đổi cấu hình của riêng game đó r�
 | Android đã tắt game | Hộp hỏi khi về thư viện (trong 24 giờ) | Máy hết RAM; HyperOS tắt game khi chuyển sang app khác. |
 | Game Windows vừa hiện khung | Thanh trên game | Khung game nhỏ hơn màn hình: app phóng cho vừa luôn. Khung game lớn hơn màn hình: app đề nghị đổi màn hình game. Xem "Vừa màn hình" bên dưới. |
 | Bất cứ lúc nào, người chơi thấy lỗi | Nút "Tự sửa lỗi" trong menu ⋮ của game ở thư viện, nút "🩺 Tự sửa" trên thanh trong game | Hình chập chờn, đốm đen, chữ lỗi, không có tiếng: những lỗi app không tự thấy được. Người chơi chọn lỗi, app thử lần lượt từng cách. Xem "Người chơi báo lỗi" bên dưới. |
-| Game Windows vẫn đen màn hình | Thanh trên game | Khoảng 20 giây sau khi mở (lâu hơn nếu game thường mở chậm), game vẫn chưa hiện hình, và có dấu hiệu màn hình chưa đủ lớn cho game (khổ game KiriKiri, game KiriKiri chưa đọc được khổ, khung game bị cắt, Wine từ chối độ phân giải game xin): app đề nghị màn hình lớn hơn. Game DirectX đen mà không có dấu hiệu đó: app đề nghị "Bật Đồng bộ khung hình". Xem "Màn hình đen" bên dưới. |
+| Game Windows vẫn đen màn hình | Thanh trên game | Khoảng 20 giây sau khi mở (lâu hơn nếu game thường mở chậm), game vẫn chưa hiện hình, và có dấu hiệu màn hình chưa đủ lớn cho game (khổ game KiriKiri, game KiriKiri chưa đọc được khổ, khung game bị cắt, Wine từ chối độ phân giải game xin): app đề nghị màn hình lớn hơn. Không có dấu hiệu đó: app mời "Chạy nhẹ" nếu game có, không thì game DirectX được đề nghị "Bật Đồng bộ khung hình". Xem "Màn hình đen" bên dưới. |
 
 Mỗi lỗi chỉ hỏi một lần. Cách sửa đã thử mà vẫn lỗi thì lần sau không hiện lại, cho đến khi game chạy tốt một
 lần. Lần chơi mà game đứng hình ít nhất 10 giây trước khi tắt, dù người chơi bấm ít nhất 5 lần, không tính là chạy tốt
@@ -658,13 +658,19 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
   10: chỉ vẽ 2 khung rồi đen; bật đồng bộ khung hình, đổi Đồ họa, đổi DXVK 1.10.3 đều không giúp, và từ lần mở thứ hai
   thanh không hỏi gì nữa. Không đưa vào "Tự sửa lỗi" cho lỗi người chơi báo: vòng thử ở đó trả cấu hình về nếu không giúp,
   mà chuyển Wine thì không trả về được (`AgvnRepairTest`).
+- Game có "Chạy nhẹ" mà đang chạy bằng Windows (RPG Maker, game trang web, Godot, Ren'Py 6/7): khi không có màn hình nào
+  để đề nghị, thanh mời "Chạy nhẹ" trước hai cách trên (`AgvnFixes.light`, từ 29/12/2026), vì nó không qua Wine. Điều
+  kiện như trong "Tự sửa lỗi". Game Ren'Py được hỏi vẽ bằng ANGLE trước, vì cách đó giữ nguyên file lưu. Bấm là bắt đầu
+  một lần thử của "Tự sửa lỗi"; không đỡ thì app trả lại và thanh không hỏi cách đó nữa. App đọc thư mục game ở luồng
+  riêng, xong mới hiện thanh.
 - Khung game lớn theo màn hình (xem trên) thì không được đề nghị màn hình cỡ khung nữa.
 - Lúc app dừng game (người chơi rời app hoặc tắt màn hình, hay bấm nút tạm dừng ⏸ ở thanh bên), app không đọc hình,
   và khoảng đó không tính vào thời gian chờ và thời gian canh (`AgvnGamePause`). Trước đây, game đang đen lúc tải mà
   người chơi sang app khác thì quay lại có thể gặp ngay thanh "Màn hình game vẫn đen".
 
-Thanh "Màn hình game vẫn đen" có ba nút: "Đổi màn hình game thành <cỡ>" hoặc "Bật Đồng bộ khung hình" (rồi "Mở lại game
-ngay"), "Chờ thêm" (không hỏi lại trong lần chơi này), và "Để vậy, không hỏi lại" (`agvnBlackScreen`: 0 trong lối tắt).
+Thanh "Màn hình game vẫn đen" có ba nút: cách sửa, như "Đổi màn hình game thành <cỡ>", "Chạy nhẹ" hoặc "Bật Đồng bộ
+khung hình" (rồi "Mở lại game ngay"), "Chờ thêm" (không hỏi lại trong lần chơi này), và "Để vậy, không hỏi lại"
+(`agvnBlackScreen`: 0 trong lối tắt).
 Game đã chọn "Để vậy, không hỏi lại" vẫn được canh: `su-kien.txt` vẫn ghi "Màn hình đen sau … giây …", chỉ không hiện
 thanh. Hết thời gian canh mà khung vẫn đen và app không hỏi (game đã hiện hình trước đó, hoặc đã hiện hộp thông báo),
 `su-kien.txt` ghi "Màn hình đen tới giây …, khung game …: không hỏi, <lý do>". `tom-tat.txt` của phiên chơi ghi "Màn hình
@@ -3664,8 +3670,8 @@ mục "Ren'Py 7 chạy thử trên Ren'Py 8".
   - Game Ren'Py 7.3.5 của báo cáo đen màn với `gl`, hiện với `angle`.
   - Nút đặt `RENPY_RENDERER`: `angle` cho Ren'Py tới 7.3, `angle2` từ 7.4 (đọc `game/script_version.txt`, không có thì
     xem `lib/`).
-  - Có ở `report-black`, và thanh "Màn hình đen" hỏi nó trước "Đồng bộ khung hình" cho game Ren'Py. Bấm là bắt đầu một
-    lần thử của "Tự sửa lỗi"; không đỡ thì app trả lại và không hỏi nữa.
+  - Có ở `report-black`, và thanh "Màn hình đen" hỏi nó trước "Chạy nhẹ" và "Đồng bộ khung hình" cho game Ren'Py. Bấm là
+    bắt đầu một lần thử của "Tự sửa lỗi"; không đỡ thì app trả lại và không hỏi nữa.
   - Không bật sẵn: game Ren'Py khác vẫn hiện tốt với OpenGL.
 - **Lý do không có Chạy nhẹ:**
   - "Thêm game" ghi "Ren'Py 7 (chạy bằng Windows; Chạy nhẹ chỉ chạy thử)".

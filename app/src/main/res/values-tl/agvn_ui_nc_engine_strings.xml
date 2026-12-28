@@ -14,6 +14,7 @@
     <string name="agvn_nc_light_fail_logs">Kung hindi pa rin gumana, pindutin ang \"Ipadala ang logs sa AGVN\" para matulungan ka.</string>
     <string name="agvn_nc_light_fail_raw">Ang mismong error ng game: %1$s</string>
     <string name="agvn_nc_renpy_newer">Ginawa ang game gamit ang bagong bersyon ng tool na hindi pa suportado ng Magaang Takbo, kaya sa Windows ito pinapatakbo ng app.</string>
+    <string name="agvn_nc_black_light_detail">%1$d segundo nang tumatakbo ang game pero wala pang lumalabas. Puwede sa game na ito ang Magaang Takbo, na hindi kailangan ng Windows. Puwede mo itong alisin sa \"Kusang Ayos\" kung hindi nakatulong.</string>
     <string name="agvn_nc_reading_title">Teksto at boses</string>
     <string name="agvn_nc_reading_hint">Makikita agad sa game ang binago mo.</string>
     <string name="agvn_nc_reading_size">Laki ng teksto</string>

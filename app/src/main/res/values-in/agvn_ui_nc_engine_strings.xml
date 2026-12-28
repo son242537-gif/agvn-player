@@ -14,6 +14,7 @@
     <string name="agvn_nc_light_fail_logs">Jika masih belum bisa, ketuk \"Kirim log ke AGVN\" untuk mendapat bantuan.</string>
     <string name="agvn_nc_light_fail_raw">Error asli dari game: %1$s</string>
     <string name="agvn_nc_renpy_newer">Game ini dibuat dengan versi alat baru yang belum didukung Mode Ringan, jadi aplikasi menjalankannya dengan Windows.</string>
+    <string name="agvn_nc_black_light_detail">Game sudah berjalan %1$d detik tetapi belum tampil. Game ini bisa memakai Mode Ringan, tanpa Windows. Anda bisa membatalkannya di \"Perbaikan Otomatis\" jika tidak membantu.</string>
     <string name="agvn_nc_reading_title">Teks dan suara</string>
     <string name="agvn_nc_reading_hint">Perubahan langsung terlihat di game.</string>
     <string name="agvn_nc_reading_size">Ukuran teks</string>
