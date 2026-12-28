@@ -66,7 +66,7 @@ final class AgvnLightKeyCard {
         List<AgvnWarningBar.Choice> choices = new ArrayList<>();
         if (cheat != null) choices.add(new AgvnWarningBar.Choice(
                 tools.activity.getString(R.string.agvn_nc_cheat_open, cheat), this::pressCheat));
-        // RPG Maker XP to 2003 run without a mouse here: a touch does nothing in them
+        // most RPG Maker XP to 2003 games have no use for a mouse: a touch does nothing in them
         int[] touches = AgvnLightActions.sendable(tools.host.runner(), Binding.MOUSE_LEFT_BUTTON.name())
                 ? new int[]{R.string.agvn_nc_card_touch} : new int[0];
         AgvnKeyCard.show(tools.activity, byItself,

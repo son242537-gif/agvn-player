@@ -68,7 +68,7 @@ final class AgvnLightFailure {
                         a.getIntent().getStringExtra("shortcut_name"), gameDir,
                         () -> ask(a, reason, error, gameDir, windows, close)))
                 .setCancelable(false);
-        if (windows != null) b.setPositiveButton(R.string.agvn_html_use_windows, (d, w) -> windows.run());
+        if (windows != null) b.setPositiveButton(R.string.agvn_runner_confirm_yes, (d, w) -> windows.run());
         b.show();
     }
 

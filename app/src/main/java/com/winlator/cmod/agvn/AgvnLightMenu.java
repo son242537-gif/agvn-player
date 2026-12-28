@@ -102,6 +102,7 @@ final class AgvnLightMenu {
         filling = false;
         open = true;
         root.setVisibility(View.VISIBLE);
+        root.bringToFront(); // over a bar that came later, as the keys' card of a game's first play
         scroll.setTranslationX(-width - px(10));
         scroll.animate().translationX(0).setDuration(160).start();
     }

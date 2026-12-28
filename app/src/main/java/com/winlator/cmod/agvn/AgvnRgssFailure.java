@@ -139,7 +139,7 @@ final class AgvnRgssFailure {
             File root = new File(SettingsFragment.DEFAULT_WINLATOR_PATH, AgvnRgssConfig.RTP_FOLDER);
             b.setPositiveButton(AgvnRtpDialog.button(a, rtp), (d, w) -> AgvnRtpDialog.offer(a, rtp,
                     new File(root, rtp.name), close, again));
-            if (windows) b.setNeutralButton(R.string.agvn_html_use_windows, (d, w) -> toWindows.run());
+            if (windows) b.setNeutralButton(R.string.agvn_runner_confirm_yes, (d, w) -> toWindows.run());
             else b.setNeutralButton(R.string.agvn_fix_send_logs, (d, w) -> logs.run());
         } else if (script && tryOldRuby != null) {
             b.setPositiveButton(R.string.agvn_rgss_try_old_ruby, (d, w) -> tryOldRuby.run());
@@ -148,7 +148,7 @@ final class AgvnRgssFailure {
             b.setPositiveButton(R.string.agvn_fix_send_logs, (d, w) -> logs.run());
             if (windows) b.setNeutralButton(R.string.agvn_rgss_try_windows, (d, w) -> toWindows.run());
         } else {
-            if (windows) b.setPositiveButton(R.string.agvn_html_use_windows, (d, w) -> toWindows.run());
+            if (windows) b.setPositiveButton(R.string.agvn_runner_confirm_yes, (d, w) -> toWindows.run());
             b.setNeutralButton(R.string.agvn_fix_send_logs, (d, w) -> logs.run());
         }
         b.show();
