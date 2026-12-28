@@ -12,6 +12,7 @@
     <string name="agvn_nc_luu_unsure_folder">\n\n这个游戏把存档保存在自己的文件夹里，“立即备份”不包含那个文件夹。要备份它的存档，请点游戏上的 ⋮，再选择“导出存档”。</string>
     <string name="agvn_nc_luu_restore_kept">\n\n被替换的存档已保留。要取回，请点“恢复”，再选择“取回被替换的存档”。</string>
     <string name="agvn_nc_luu_restore_none">这个备份里没有本游戏的存档，所以没有做任何更改。</string>
+    <string name="agvn_nc_luu_same">里面的存档与当前存档完全相同，所以没有做任何更改。</string>
     <string name="agvn_nc_luu_undo">取回被替换的存档</string>
     <string name="agvn_nc_luu_undo_title">取回被替换的存档？</string>
     <string name="agvn_nc_luu_undo_ask">被替换的存档，保留于：%1$s\n当前存档：%2$s\n\n游戏存档将回到当时的状态。应用会先保留当前存档再替换，之后仍可以换回来。</string>

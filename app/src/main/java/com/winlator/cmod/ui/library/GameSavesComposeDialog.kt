@@ -246,7 +246,15 @@ private fun GameSavesPanel(shortcut: Shortcut, onClose: () -> Unit) {
 
                     OutlinedButton(
                         // AGVN: asks first, and keeps the saves the backup replaces
-                        onClick = { AgvnSaveRestore.ask(context as Activity, shortcut) { refreshLatest() } },
+                        onClick = {
+                            if (!busy) {
+                                busy = true
+                                AgvnSaveRestore.ask(context as Activity, shortcut) {
+                                    refreshLatest()
+                                    busy = false
+                                }
+                            }
+                        },
                         modifier = Modifier.weight(1f),
                         enabled = !busy && latest != null
                     ) {

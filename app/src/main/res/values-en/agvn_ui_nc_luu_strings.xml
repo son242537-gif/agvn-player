@@ -12,6 +12,7 @@
     <string name="agvn_nc_luu_unsure_folder">\n\nThis game saves in its own folder, which \"Back up now\" does not take. To back up its saves, tap ⋮ on the game and pick \"Export saves\".</string>
     <string name="agvn_nc_luu_restore_kept">\n\nThe saves it replaced were kept. To get them back, tap \"Restore\", then \"Get replaced saves back\".</string>
     <string name="agvn_nc_luu_restore_none">This backup has no saves of this game, so nothing was changed.</string>
+    <string name="agvn_nc_luu_same">The saves in it are exactly the ones you have now, so nothing was changed.</string>
     <string name="agvn_nc_luu_undo">Get replaced saves back</string>
     <string name="agvn_nc_luu_undo_title">Get the replaced saves back?</string>
     <string name="agvn_nc_luu_undo_ask">Replaced saves, kept on: %1$s\nCurrent saves: %2$s\n\nThe game\'s saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.</string>

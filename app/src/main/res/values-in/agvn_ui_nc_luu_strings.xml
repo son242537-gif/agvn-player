@@ -12,6 +12,7 @@
     <string name="agvn_nc_luu_unsure_folder">\n\nGame ini menyimpan save di foldernya sendiri, dan \"Cadangkan sekarang\" tidak mengambil folder itu. Untuk mencadangkan save game ini, ketuk ⋮ pada game lalu pilih \"Ekspor save\".</string>
     <string name="agvn_nc_luu_restore_kept">\n\nSave yang diganti sudah disimpan. Untuk mengambilnya lagi, ketuk \"Pulihkan\" lalu pilih \"Ambil save yang diganti\".</string>
     <string name="agvn_nc_luu_restore_none">Cadangan ini tidak berisi save game ini, jadi tidak ada yang diubah.</string>
+    <string name="agvn_nc_luu_same">Save di dalamnya sama persis dengan yang ada sekarang, jadi tidak ada yang diubah.</string>
     <string name="agvn_nc_luu_undo">Ambil save yang diganti</string>
     <string name="agvn_nc_luu_undo_title">Ambil save yang diganti?</string>
     <string name="agvn_nc_luu_undo_ask">Save yang diganti, disimpan pada: %1$s\nSave sekarang: %2$s\n\nSave game akan kembali seperti saat itu. Aplikasi menyimpan dulu save yang sekarang sebelum menggantinya, jadi masih bisa ditukar lagi.</string>

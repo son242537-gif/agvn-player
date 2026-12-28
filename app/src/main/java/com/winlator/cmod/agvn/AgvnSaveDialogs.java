@@ -63,7 +63,7 @@ public final class AgvnSaveDialogs {
                         : activity.getString(R.string.agvn_save_import_unknown) + activity.getString(R.string.agvn_nc_luu_import_zip))
                 .setPositiveButton(R.string.agvn_save_pick, (d, w) -> pickFiles.run())
                 .setNegativeButton(R.string.agvn_cancel, null)
-                .show());
+                .show(), () -> {});
     }
 
     public static void importPicked(Activity activity, Shortcut shortcut, List<Uri> uris) {
@@ -78,9 +78,10 @@ public final class AgvnSaveDialogs {
             } catch (IOException e) { // a broken zip, a full phone
                 throw new IOException(e.getMessage() + before(activity, backup), e);
             }
-            if (count == 0) return activity.getString(game.places.isEmpty() ? R.string.agvn_save_import_unknown
+            if (count == 0 && !game.same) return activity.getString(game.places.isEmpty() ? R.string.agvn_save_import_unknown
                     : R.string.agvn_save_import_none) + notes(activity, shortcut, game);
-            String text = game.plain ? activity.getString(R.string.agvn_save_imported, count, readable(game.places.get(0).dir))
+            String text = game.plain && !game.same
+                    ? activity.getString(R.string.agvn_save_imported, count, readable(game.places.get(0).dir))
                     : restored(activity, game, count);
             return text + (backup.isFile() ? before(activity, backup) : "") + notes(activity, shortcut, game);
         }, () -> {});
@@ -95,9 +96,10 @@ public final class AgvnSaveDialogs {
         return game;
     }
 
-    /** How many files were restored, and that they may be none of the saves the game reads. */
+    /** How many files were restored, or that all were there already, and that they may be none of the saves the game reads. */
     static String restored(Activity activity, AgvnSavePutBack game, int count) {
-        String text = activity.getString(R.string.agvn_ui_library_restored, count);
+        String text = game.same ? activity.getString(R.string.agvn_nc_luu_same)
+                : activity.getString(R.string.agvn_ui_library_restored, count);
         return game.found ? text : text + "\n\n" + unsure(activity, game);
     }
 
@@ -134,11 +136,11 @@ public final class AgvnSaveDialogs {
             working.dismiss();
             message(activity, text);
             done.run();
-        });
+        }, done);
     }
 
-    /** {@code show}s what {@code job} finds off the main thread, unless the screen is gone by then. */
-    static <T> void read(Activity activity, Callable<T> job, Consumer<T> show) {
+    /** {@code show}s what {@code job} finds off the main thread, or why it {@code failed}, unless the screen is gone by then. */
+    static <T> void read(Activity activity, Callable<T> job, Consumer<T> show, Runnable failed) {
         new Thread(() -> {
             Runnable then;
             try {
@@ -146,7 +148,10 @@ public final class AgvnSaveDialogs {
                 then = () -> show.accept(found);
             } catch (Exception e) {
                 Log.w(TAG, "saves not read", e);
-                then = () -> message(activity, activity.getString(R.string.agvn_save_error, String.valueOf(e.getMessage())));
+                then = () -> {
+                    message(activity, activity.getString(R.string.agvn_save_error, String.valueOf(e.getMessage())));
+                    failed.run();
+                };
             }
             Runnable shown = then;
             activity.runOnUiThread(() -> {

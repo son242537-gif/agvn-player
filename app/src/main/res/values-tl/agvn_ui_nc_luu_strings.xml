@@ -12,6 +12,7 @@
     <string name="agvn_nc_luu_unsure_folder">\n\nSa sariling folder nagse-save ang game na ito, at hindi iyon kinukuha ng \"I-back up ngayon\". Para i-back up ang save nito, pindutin ang ⋮ sa game at piliin ang \"I-export ang save\".</string>
     <string name="agvn_nc_luu_restore_kept">\n\nItinabi ang napalitang save. Para mabawi ito, pindutin ang \"Ibalik\" at piliin ang \"Bawiin ang napalitang save\".</string>
     <string name="agvn_nc_luu_restore_none">Walang save ng game na ito sa back up, kaya walang binago.</string>
+    <string name="agvn_nc_luu_same">Kaparehong-kapareho ng kasalukuyang save ang nasa loob nito, kaya walang binago.</string>
     <string name="agvn_nc_luu_undo">Bawiin ang napalitang save</string>
     <string name="agvn_nc_luu_undo_title">Bawiin ang napalitang save?</string>
     <string name="agvn_nc_luu_undo_ask">Napalitang save, itinabi noong: %1$s\nKasalukuyang save: %2$s\n\nBabalik ang save ng game sa dati nito noon. Itatabi muna ng app ang kasalukuyang save bago ito palitan, kaya maibabalik mo pa rin ito.</string>

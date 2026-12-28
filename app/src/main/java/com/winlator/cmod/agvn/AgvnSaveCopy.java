@@ -1,6 +1,8 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import com.winlator.cmod.core.FileUtils;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -15,6 +17,7 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 
 /**
@@ -22,11 +25,13 @@ import java.util.zip.ZipEntry;
  * whole do they take their places. FileUtils.copy, which copied saves before, says "copied" also for a file a full phone
  * cut short or one it could not read, and gives every copy the time of the copying, so a game whose "Continue" opens
  * the newest save opened another one than the last played. Here a copy that fails throws and leaves the saves that were
- * there as they were, and each file keeps its time. Pure Java.
+ * there as they were, and each file keeps its time.
  */
 public class AgvnSaveCopy implements AutoCloseable {
     /** The end of a save's name while it is written; one left behind by a phone that went off is no save. */
     static final String PART = ".agvn-part";
+    /** What an engine writes beside the saves at every start: another one there makes no other save. */
+    private static final Pattern LOG = Pattern.compile("(?i).*\\.log|output_log\\.txt");
     /** Between the times of saves put over others ({@link #finish}): the smallest step an SD card (exFAT) keeps. */
     private static final long STEP_MS = 10;
 
@@ -116,6 +121,23 @@ public class AgvnSaveCopy implements AutoCloseable {
     boolean replaces() {
         for (File to : entries.keySet()) if (to.exists()) return true;
         return false;
+    }
+
+    /**
+     * True when {@link #finish} would change nothing for the game: each save is there already, byte for byte, and no other
+     * one of {@code places} is newer, which "Continue" would open instead.
+     */
+    boolean same(List<AgvnSaveLocations.Location> places) throws IOException {
+        long oldest = Long.MAX_VALUE;
+        for (Entry e : entries.values()) {
+            if (LOG.matcher(e.to.getName()).matches()) continue;
+            if (!FileUtils.contentEquals(e.part, e.to)) return false;
+            oldest = Math.min(oldest, e.to.lastModified());
+        }
+        for (AgvnSaveLocations.Location place : places) for (File f : files(place))
+            if (f.lastModified() > oldest && !LOG.matcher(f.getName()).matches() && !entries.containsKey(f.getCanonicalFile()))
+                return false;
+        return entries.isEmpty() || oldest < Long.MAX_VALUE; // nothing but logs is no save
     }
 
     /** The file a save is written to first; a test makes the disk full here. */

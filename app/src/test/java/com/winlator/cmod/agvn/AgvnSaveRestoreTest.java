@@ -101,12 +101,12 @@ public class AgvnSaveRestoreTest {
         for (String engine : Arrays.asList("RPGMAKER", "RPGMAKER_MV", "WOLFRPG", "SRPG_STUDIO", "KIRIKIRI", "SIGLUS", "NSCRIPTER", "RENPY")) {
             List<AgvnSaveLocations.Location> places = AgvnSaveLocations.inGameFolder(tmp.newFolder(engine), engine);
             assertFalse(engine, asked(game(engine, places), backup).found);
+            write(user("AppData/Roaming/Studio/save.dat"), "played on");
             AgvnSavePutBack game = game(engine, places);
             assertEquals(engine, 1, game.restore(backup, kept(1)));
             assertFalse(engine, game.found);
         }
         assertFalse(asked(game("", Collections.emptyList()), backup).found); // the game's place is not known at all
-
         // the folder is gone with the saves in it, and called like the game
         write(user("Documents/GameOne/1.sav"), "10%");
         File whole = backup();
@@ -161,5 +161,40 @@ public class AgvnSaveRestoreTest {
     private static AgvnSavePutBack asked(AgvnSavePutBack game, File zip) throws Exception {
         game.lastPlayed(zip);
         return game;
+    }
+
+    @Test
+    public void aSecondRestoreDoesNotHideWhatTheFirstReplaced() throws Exception {
+        String dir = "AppData/LocalLow/Studio/One";
+        List<AgvnSaveLocations.Location> places = Collections.singletonList(new AgvnSaveLocations.Location(user(dir), "profile/" + dir, null));
+        write(user(dir + "/1.sav"), "backed up");
+        write(user(dir + "/Player.log"), "started");
+        File backup = backup();
+        write(user(dir + "/1.sav"), "played on");
+        assertEquals(2, game("UNITY", places).restore(backup, kept(1)));
+        write(user(dir + "/Player.log"), "started again to have a look");
+        AgvnSavePutBack again = game("UNITY", places);
+        assertEquals(0, again.restore(backup, kept(2)));
+        assertTrue(again.same);
+        assertEquals(kept(1), AgvnSaveBackups.latestKept(saves)); // the only one that is offered back
+        // but a save made since, which "Continue" opens, does not stay the newest
+        assertTrue(write(user(dir + "/2.sav"), "new").setLastModified(System.currentTimeMillis() + 60_000));
+        assertEquals(2, game("UNITY", places).restore(backup, kept(2)));
+        assertTrue(kept(2).isFile());
+    }
+
+    @Test
+    public void playerPrefsThatAreThereAlready() throws Exception {
+        File reg = write(new File(tmp.getRoot(), "user.reg"), "WINE REGISTRY Version 2\n\n[Software\\\\Studio\\\\One] 1\n\"gold\"=dword:63\n\n");
+        File export = new File(saves, "Game_save_20261229-010203.zip");
+        AgvnSaveTransfer.export(Collections.emptyList(), Collections.singletonList("\"gold\"=dword:1"), "Game One", export);
+        for (int count = 1; count >= 0; count--) { // put back, then there already
+            AgvnSavePutBack game = new AgvnSavePutBack("Game One", Collections.emptyList(), new AgvnSaveOwners(new AgvnSaveOwners.Game(
+                    "Game One", new File("Game.exe"), null, "UNITY"), Collections.emptyList()), profile, reg, "Software\\Studio\\One");
+            assertEquals(count, game.restore(export, kept(1 + count)));
+            assertEquals(count == 0, game.same);
+            assertTrue(read(reg).contains("dword:1\n"));
+        }
+        assertFalse(kept(1).exists());
     }
 }

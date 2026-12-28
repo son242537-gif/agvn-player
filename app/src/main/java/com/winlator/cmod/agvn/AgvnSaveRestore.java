@@ -31,9 +31,13 @@ public final class AgvnSaveRestore {
 
     private AgvnSaveRestore() {}
 
-    /** Asks, then restores; {@code done} once it is over, on the main thread. */
+    /**
+     * Asks, then restores; {@code done} once it is over, on the main thread, however it ends: the screen's button waits for
+     * it, as a second tap while the saves are being read asked twice, and the second restore hid the saves of the first.
+     */
     public static void ask(Activity activity, Shortcut shortcut, Runnable done) {
-        if (!AgvnSaveDialogs.htmlRunner(activity, shortcut)) ask(activity, shortcut, false, done);
+        if (AgvnSaveDialogs.htmlRunner(activity, shortcut)) done.run();
+        else ask(activity, shortcut, false, done);
     }
 
     /** {@code undo}: the zip is the saves kept when others took their place, not the backup. */
@@ -63,11 +67,12 @@ public final class AgvnSaveRestore {
                     .setMessage(text)
                     .setPositiveButton(undo ? R.string.agvn_nc_luu_undo_yes : R.string.agvn_ui_library_restore,
                             (d, w) -> restore(activity, shortcut, q.zip, done))
-                    .setNegativeButton(R.string.agvn_cancel, null);
+                    .setNegativeButton(R.string.agvn_cancel, (d, w) -> done.run())
+                    .setOnCancelListener(d -> done.run());
             if (!undo && q.kept != null)
                 dialog.setNeutralButton(R.string.agvn_nc_luu_undo, (d, w) -> ask(activity, shortcut, true, done));
             dialog.show();
-        });
+        }, done);
     }
 
     private static void restore(Activity activity, Shortcut shortcut, File zip, Runnable done) {
@@ -82,7 +87,8 @@ public final class AgvnSaveRestore {
                 return activity.getString(R.string.agvn_ui_library_restore_failed, e.getMessage())
                         + AgvnSaveDialogs.before(activity, kept);
             }
-            if (count == 0) return activity.getString(R.string.agvn_nc_luu_restore_none) + AgvnSaveDialogs.notes(activity, shortcut, game);
+            if (count == 0 && !game.same)
+                return activity.getString(R.string.agvn_nc_luu_restore_none) + AgvnSaveDialogs.notes(activity, shortcut, game);
             return AgvnSaveDialogs.restored(activity, game, count)
                     + (kept.isFile() ? activity.getString(R.string.agvn_nc_luu_restore_kept) : "")
                     + AgvnSaveDialogs.notes(activity, shortcut, game);

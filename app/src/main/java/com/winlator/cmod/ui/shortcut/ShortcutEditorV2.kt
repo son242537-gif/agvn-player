@@ -759,7 +759,15 @@ private fun ShortcutGameSavesCard(s: ShortcutEditorStateV2, context: Context) {
 
                 OutlinedButton(
                     // AGVN: asks first, and keeps the saves the backup replaces
-                    onClick = { AgvnSaveRestore.ask(context as Activity, s.shortcut) { refreshKey++ } },
+                    onClick = {
+                        if (!busy) {
+                            busy = true
+                            AgvnSaveRestore.ask(context as Activity, s.shortcut) {
+                                refreshKey++
+                                busy = false
+                            }
+                        }
+                    },
                     modifier = Modifier.weight(1f),
                     enabled = !busy && latestBackup != null
                 ) {

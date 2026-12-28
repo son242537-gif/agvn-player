@@ -13,6 +13,7 @@
     <string name="agvn_nc_luu_unsure_folder">\n\nGame này lưu save trong thư mục của nó, mà \"Sao lưu ngay\" không lấy thư mục đó. Muốn sao lưu save của game này, hãy bấm ⋮ trên game rồi chọn \"Xuất save\".</string>
     <string name="agvn_nc_luu_restore_kept">\n\nSave vừa bị thay đã được giữ lại. Muốn lấy lại, bấm \"Khôi phục\" rồi chọn \"Lấy lại save đã thay\".</string>
     <string name="agvn_nc_luu_restore_none">Bản sao lưu này không có save nào của game, nên app không thay gì.</string>
+    <string name="agvn_nc_luu_same">Save trong đó giống hệt save đang có, nên app không thay gì.</string>
     <string name="agvn_nc_luu_undo">Lấy lại save đã thay</string>
     <string name="agvn_nc_luu_undo_title">Lấy lại save đã thay?</string>
     <string name="agvn_nc_luu_undo_ask">Save đã thay, app giữ lại lúc: %1$s\nSave đang có: %2$s\n\nSave trong game sẽ trở về như lúc đó. App giữ lại save đang có trước khi thay, nên bạn vẫn đổi lại được.</string>

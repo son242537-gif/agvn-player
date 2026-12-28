@@ -201,6 +201,7 @@ public class AgvnRenpySavesTest {
         Phone r8 = new Phone("r8", "lib/py3-windows-x86_64", true);
         assertEquals(1, r8.take(backup));
         assertEquals("backed up", read(r8.own(SLOT)));
+        assertTrue(new File(profile, APPDATA + "/" + SLOT).delete());
         assertEquals(1, windows.take(backup)); // which reads that folder itself
         assertFalse(windows.own(SLOT).exists());
 

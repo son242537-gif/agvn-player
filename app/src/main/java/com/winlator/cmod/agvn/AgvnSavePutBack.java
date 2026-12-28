@@ -32,6 +32,8 @@ final class AgvnSavePutBack {
     boolean prefsLeft;
     /** Set by {@link #run} and {@link #lastPlayed}: some saves go where the game reads them, as far as that is known. */
     boolean found;
+    /** Set by {@link #run}: the saves are in the game already, so nothing was changed. */
+    boolean same;
     /** Set by {@link #lastPlayed}: older files would take the place of newer ones, and it is not known whose they are. */
     boolean strangers;
     /** Files a zip replaces in none of {@link #places} (a backup of the whole Windows user folder), and their zip paths. */
@@ -53,7 +55,7 @@ final class AgvnSavePutBack {
 
     /**
      * Puts the saves of {@code from} in their places, those there now zipped to {@code keep} first when there are any.
-     * Returns the number of files and values, 0 and nothing changed when they hold no save of this game.
+     * Returns the number of files and values, 0 and nothing changed when they hold no save of this game or {@link #same}.
      */
     int run(List<AgvnSaveTransfer.Source> from, File keep) throws IOException {
         return run(from, false, keep);
@@ -95,8 +97,12 @@ final class AgvnSavePutBack {
             found |= plain;
             if (prefsKey == null) prefs.clear();
             if (copy.count() == 0 && prefs.isEmpty()) return 0;
+            // a second time: these would be kept as "the replaced ones", and only the last kept ones are offered back
+            List<String> now = AgvnSavePrefs.read(userReg, prefsKey);
+            same = now.containsAll(prefs) && copy.same(places);
+            if (same) return 0;
 
-            int before = AgvnSaveTransfer.export(places, outside, AgvnSavePrefs.read(userReg, prefsKey), name, keep);
+            int before = AgvnSaveTransfer.export(places, outside, now, name, keep);
             if (before == 0) keep.delete(); // nothing is replaced
             int values = AgvnSavePrefs.write(userReg, prefsKey, prefs);
             if (values == 0 && !prefs.isEmpty()) throw new IOException("PlayerPrefs not written");
