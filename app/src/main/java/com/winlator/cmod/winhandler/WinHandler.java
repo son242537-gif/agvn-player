@@ -29,7 +29,6 @@ import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
-import java.net.UnknownHostException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.ArrayDeque;
@@ -595,14 +594,7 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
     }
 
     public void start() {
-        try {
-            localhost = InetAddress.getLocalHost();
-        } catch (UnknownHostException e) {
-            try {
-                localhost = InetAddress.getByName("127.0.0.1");
-            } catch (UnknownHostException ex) {
-            }
-        }
+        localhost = com.winlator.cmod.agvn.AgvnLoopback.address(); // AGVN: 127.0.0.1, where winhandler.exe is
 
         running = true;
         startSendThread();
@@ -610,15 +602,20 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
             try {
                 socket = new DatagramSocket(null);
                 socket.setReuseAddress(true);
-                socket.bind(new InetSocketAddress((InetAddress) null, SERVER_PORT));
+                socket.bind(new InetSocketAddress(localhost, SERVER_PORT)); // AGVN: was every address of the phone
 
                 while (running) {
                     socket.receive(receivePacket);
+                    if (receivePacket.getPort() != CLIENT_PORT) continue; // AGVN: not from winhandler.exe, which holds it
 
                     synchronized (actions) {
                         receiveData.rewind();
                         byte requestCode = receiveData.get();
-                        handleRequest(requestCode, receivePacket.getPort());
+                        try {
+                            handleRequest(requestCode, receivePacket.getPort());
+                        } catch (RuntimeException e) { // AGVN: told before the game's screen is there, or as it goes
+                            Log.w("AGVN", "winhandler.exe's packet " + requestCode + " not taken", e);
+                        }
                     }
                 }
             } catch (IOException e) {

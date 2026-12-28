@@ -1374,7 +1374,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         winHandler.start();
 
         if (wineRequestHandler != null)
-            wineRequestHandler.start();
+            wineRequestHandler.start(envVars); // AGVN: opens its port only when one of its switches is on
 
         dxwrapperConfig = null;
 
