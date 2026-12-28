@@ -14,6 +14,12 @@ const files = {
   '/data/le.bin': Buffer.concat([bom.le, every]), // starts as UTF-16 text does, and is none
   '/data/be.bin': Buffer.concat([bom.be, every]),
   '/data/utf16.txt': Buffer.concat([bom.le, Buffer.from('chữ', 'utf16le')]),
+  '/data/ascii-le.txt': Buffer.concat([bom.le, Buffer.from('a=1', 'utf16le')]), // no letter shows that it had a mark
+  '/data/ascii-be.txt': Buffer.concat([bom.be, Buffer.from('a=1', 'utf16le').swap16()]),
+  '/data/ascii-mark.json': Buffer.concat([bom.utf8, Buffer.from('{"a":1}')]),
+  '/data/only-mark.txt': bom.le,
+  '/data/ascii.txt': Buffer.from('a=1\r\n'),
+  '/data/patched.txt': Buffer.from('a=2'), // from an Electron game's patch folder: the size told is the archive's file's
   '/data/sjis.txt': Buffer.from([0x83, 0x51, 0x81, 0x5b, 0x83, 0x80]), // "ゲーム" in Shift_JIS
   '/data/text.json': Buffer.from('{"a":"chữ"}'),
   '/data/mark.json': Buffer.concat([bom.utf8, Buffer.from('{"a":"chữ"}')]),
@@ -37,10 +43,12 @@ class XMLHttpRequest {
   overrideMimeType(mime) { this.charset = /charset=(.*)$/.exec(mime)[1]; }
   setRequestHeader(name, value) { this.from = Number(/^bytes=(\d+)-$/.exec(name === 'Range' ? value : '')[1]); }
   send() {
-    const there = this.url in files;
+    const size = /^\/__agvn\/fs\/stat(.*)$/.exec(this.url), there = (size ? size[1] : this.url) in files;
     this.status = there || this.method === 'GET' && /\.png$/.test(this.url) ? 200 : 404; // the app's empty picture
-    if (this.method === 'GET') reads++;
-    this.responseText = this.method === 'HEAD' || !there ? '' : decode(files[this.url].subarray(this.from), this.charset);
+    if (this.method === 'GET' && !size) reads++;
+    this.responseText = this.method === 'HEAD' || !there ? ''
+      : size ? JSON.stringify({ dir: false, size: /patched/.test(size[1]) ? 99 : files[size[1]].length })
+      : decode(files[this.url].subarray(this.from), this.charset);
   }
 }
 
@@ -83,8 +91,14 @@ assert.strictEqual(typeof f.readFileSync('/data/every.bin', { encoding: 'utf8' }
 for (const name of Object.keys(files)) same(f.readFileSync(name, 'buffer'), files[name], name);
 assert.strictEqual(f.readFileSync('/data/le.bin', 'hex'), files['/data/le.bin'].toString('hex'));
 assert.strictEqual(f.readFileSync('/data/utf16.txt', 'utf16le'), '\ufeffchữ');
-f.copyFileSync('/data/mark.json', '/save/mark.json');
-same(f.readFileSync('/save/mark.json', 'buffer'), files['/data/mark.json'], 'a copy');
+assert.strictEqual(f.readFileSync('/data/ascii-le.txt', 'utf16le'), '\ufeffa=1');
+for (const name of ['mark.json', 'ascii-mark.json']) {
+  f.copyFileSync('/data/' + name, '/save/' + name);
+  same(f.readFileSync('/save/' + name, 'buffer'), files['/data/' + name], 'a copy of ' + name);
+}
+reads = 0;
+f.readFileSync('/data/ascii.txt', 'latin1');
+assert.strictEqual(reads, 1, 'a text with no mark is read once');
 
 // what the game wrote itself: packed bytes come back as they are, a text written as bytes as a text
 page("require('fs').writeFileSync('/save/a.sav', require('zlib').deflateSync('ván 1'))");

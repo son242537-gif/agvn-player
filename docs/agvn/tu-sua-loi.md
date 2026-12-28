@@ -5739,6 +5739,7 @@ với `TypeError: mCrypto.scryptSync is not a function`.
     Tệp chữ vẫn trả chữ như trước, vì có plugin gọi thẳng `.split`, `.length` trên đó.
   - Đọc byte còn sai ở một chỗ khác: tệp mở đầu bằng dấu BOM (`FF FE`, `FE FF`, `EF BB BF`) thì trình duyệt luôn đọc thành
     chữ Unicode, dù app xin từng byte (đã đo bằng Chrome). App xin lại tệp đó từ byte thứ hai (`Range`, WebView tự cắt).
+    Tệp như vậy mà chỉ có chữ ASCII thì app nhận ra nhờ kích thước tệp lớn hơn số chữ nhận về.
     Trước đó `fs.copyFileSync` một tệp JSON có BOM ra tệp hỏng.
   - Game của ba khách sau bước này dừng ở `evalNWBin` (mã biên dịch của NW.js, xem mục "evalNWBin" bên trên): câu báo mời
     "Chạy bằng Windows".

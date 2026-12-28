@@ -206,13 +206,17 @@
 
     // The file's bytes as httpGet gives them, or null when there is no file. The browser reads a file that starts with a
     // byte-order mark (FF FE, FE FF, EF BB BF) as Unicode whatever charset it is told (seen in Chrome, 29/12/2026), so
-    // some characters stand for no byte: the file is asked for again without its first byte, which the second one tells
+    // some characters stand for no byte, or, where all are ASCII, the file is larger than its text: it is asked for
+    // again without its first byte, which the second one tells
     var NO_BYTE = /[^\u0000-\u007f\uf780-\uf7ff]/;
 
     function httpBytes(p) {
-        var xhr = httpGet(p, 'GET', true), text = xhr ? xhr.responseText : null;
-        if (!text || !NO_BYTE.test(text) || !(xhr = httpGet(p, 'GET', true, 1)) || NO_BYTE.test(xhr.responseText)) return text;
-        return { 0xfe: '\uf7ff', 0xff: '\uf7fe', 0xbb: '\uf7ef' }[xhr.responseText.charCodeAt(0) & 0xff] + xhr.responseText;
+        var xhr = httpGet(p, 'GET', true), text = xhr ? xhr.responseText : null, info, first;
+        var marked = text !== null && (NO_BYTE.test(text)
+            || !/[^\u0000-\u007f]/.test(text) && (info = fsInfo('stat', p)) && info.size > text.length);
+        if (!marked || !(xhr = httpGet(p, 'GET', true, 1)) || NO_BYTE.test(xhr.responseText)) return text;
+        first = { 0xfe: '\uf7ff', 0xff: '\uf7fe', 0xbb: '\uf7ef' }[xhr.responseText.charCodeAt(0) & 0xff];
+        return first ? first + xhr.responseText : text;
     }
 
     // the encoding fs was asked for ('utf8', or {encoding: 'hex'}): undefined for none, 'buffer' for {encoding: null}
