@@ -26,6 +26,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.IntConsumer;
 import java.util.function.Supplier;
 
 /**
@@ -129,11 +130,13 @@ public final class AgvnUnpackDialog {
                 return cancel.get();
             }
         };
+        // said in the note, which stays: the first line tells the percent, of a try with a wrong password too
+        IntConsumer trying = text -> note.setText(a.getString(text) + "\n" + a.getString(R.string.agvn_unpack_keep_open));
         // what the player copied last: read only while the app is on the screen, and said, as Android 12 says it too
         Supplier<String> copied = () -> {
             FutureTask<String> read = new FutureTask<>(() -> {
                 String text = a.getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED) ? AgvnUnpackPassword.copied(a) : null;
-                if (text != null) percent.setText(R.string.agvn_nc_unpack_trying_copied);
+                if (text != null) trying.accept(R.string.agvn_nc_unpack_trying_copied);
                 return text;
             });
             main.post(read);
@@ -150,7 +153,8 @@ public final class AgvnUnpackDialog {
             AgvnUnpack.Result result = null;
             AgvnUnpackException error = null;
             try {
-                result = guessed ? keys.guess(password, copied) : keys.typed(password);
+                result = !guessed ? keys.typed(password)
+                        : keys.guess(password, () -> main.post(() -> trying.accept(R.string.agvn_nc_unpack_trying_saved)), copied);
             } catch (AgvnUnpackException e) {
                 error = e;
             } catch (Throwable t) { // never leaves the dialog up

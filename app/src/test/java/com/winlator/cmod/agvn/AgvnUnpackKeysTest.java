@@ -26,8 +26,8 @@ public class AgvnUnpackKeysTest {
     private AgvnPasswords saved;
     /** Every password the archive was tried with. */
     private final List<String> tried = new ArrayList<>();
-    /** How often the player's copied text was read. */
-    private int read;
+    /** How often the player's copied text was read, and how often a try with a remembered password was told. */
+    private int read, told;
 
     @Before
     public void folders() throws Exception {
@@ -57,7 +57,7 @@ public class AgvnUnpackKeysTest {
 
     private Reason failure(File archive, String given, String copied) {
         try {
-            keys(archive).guess(given, copied(copied));
+            keys(archive).guess(given, () -> told++, copied(copied));
         } catch (AgvnUnpackException e) {
             assertEquals("nothing left behind", 0, games.list().length);
             return e.reason;
@@ -69,26 +69,28 @@ public class AgvnUnpackKeysTest {
     @Test
     public void whatThePlayerCopiedOpensItAndIsRememberedForTheNext() throws Exception {
         AgvnUnpackKeys keys = keys(locked("Mot.7z", "mật khẩu 1"));
-        assertEquals("xin chào", AgvnUnpackFixtures.read(new File(keys.guess(null, copied(" mật khẩu 1\n")).dir, "readme.txt")));
+        assertEquals("xin chào", AgvnUnpackFixtures.read(new File(keys.guess(null, () -> told++, copied(" mật khẩu 1\n")).dir, "readme.txt")));
         assertEquals("mật khẩu 1", keys.opened);
         assertEquals(1, read);
+        assertEquals("nothing was remembered yet", 0, told);
         assertEquals(Collections.singletonList("mật khẩu 1"), saved.read());
         // the next one opens with it, and what was copied since is nobody's business
         keys = keys(locked("Hai.7z", "mật khẩu 1"));
-        assertEquals(1, keys.guess(null, copied("tin nhắn riêng")).files);
+        assertEquals(1, keys.guess(null, () -> told++, copied("tin nhắn riêng")).files);
         assertEquals("mật khẩu 1", keys.opened);
         assertEquals(Arrays.asList(null, "mật khẩu 1"), tried);
         assertEquals("not read again", 1, read);
+        assertEquals(1, told);
     }
 
     @Test
     public void anArchiveWithoutAPasswordNeedsNone() throws Exception {
         saved.remember("cũ");
         AgvnUnpackKeys keys = keys(AgvnUnpackFixtures.sevenZ(new File(downloads, "Mo.7z"), "a.txt", "a"));
-        assertEquals(1, keys.guess(null, copied("x")).files);
+        assertEquals(1, keys.guess(null, () -> told++, copied("x")).files);
         assertNull(keys.opened);
         assertEquals(Collections.singletonList(null), tried);
-        assertEquals(0, read);
+        assertEquals(0, read + told);
     }
 
     @Test
@@ -100,9 +102,11 @@ public class AgvnUnpackKeysTest {
         assertEquals("each once, the last one used first", Arrays.asList(null, "cũ 2", "cũ 1"), tried);
         assertEquals(Reason.NEED_PASSWORD, failure(archive, null, "sai"));
         assertEquals(Arrays.asList(null, "cũ 2", "cũ 1", "sai"), tried);
+        assertEquals("each time a remembered one was tried", 4, told);
         // the outer archive's password goes first; no text that cannot be a password is tried
         assertEquals(Reason.WRONG_PASSWORD, failure(archive, "cũ 1", "hai\ndòng"));
         assertEquals(Arrays.asList("cũ 1", "cũ 2"), tried);
+        assertEquals("not tried twice", 5, told);
         failure(archive, null, String.join("", Collections.nCopies(101, "a")));
         failure(archive, null, null);
         assertEquals(Arrays.asList(null, "cũ 2", "cũ 1"), tried);

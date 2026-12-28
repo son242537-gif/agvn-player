@@ -12,6 +12,7 @@
     <string name="agvn_nc_inner_pick">May ilang archive sa loob. Alin dito ang game?</string>
     <string name="agvn_nc_unpack_maybe_damaged">Kung sigurado kang tama ang password, baka sira ang archive dahil hindi kumpleto ang download.</string>
     <string name="agvn_nc_unpack_trying_copied">Sinusubukan ang password na kinopya mo…</string>
+    <string name="agvn_nc_unpack_trying_saved">Sinusubukan ang mga natandaang password…</string>
     <string name="agvn_nc_passwords_title">Mga natandaang password ng archive</string>
     <string name="agvn_nc_passwords_summary">Sinusubukan ito ng app sa archive na may password. Nasa teleponong ito lang naka-save. I-tap para burahin.</string>
     <string name="agvn_nc_passwords_forget">Burahin ang mga natandaang password?</string>

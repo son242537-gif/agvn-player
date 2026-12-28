@@ -40,10 +40,11 @@ final class AgvnUnpackKeys {
     }
 
     /**
-     * Unpacks without asking. {@code given}: tried first, null for none. {@code copied}: gives what the player copied
+     * Unpacks without asking. {@code given}: tried first, null for none. {@code trying}: told before each remembered one
+     * is tried: a wrong one can take as long as unpacking the first file. {@code copied}: gives what the player copied
      * last or null; called once, and only when nothing else opens the archive (Android tells the player of it).
      */
-    AgvnUnpack.Result guess(String given, Supplier<String> copied) throws AgvnUnpackException {
+    AgvnUnpack.Result guess(String given, Runnable trying, Supplier<String> copied) throws AgvnUnpackException {
         AgvnUnpackException locked;
         try {
             tried.add(given);
@@ -56,6 +57,7 @@ final class AgvnUnpackKeys {
         }
         for (String password : saved.read()) {
             if (late(SAVED_MS)) break;
+            if (!tried.contains(password)) trying.run();
             AgvnUnpack.Result result = tryOne(password);
             if (result != null) return result;
         }
