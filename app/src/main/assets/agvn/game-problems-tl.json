@@ -174,7 +174,7 @@
     },
     "dll-no-access": {
       "title": "Hindi mabuksan ng game ang sarili nitong DLL library",
-      "cause": "Sinabi ng game ang \"No access to memory location.\" nang buksan ang isa sa mga library (DLL) nito, gaya ng RGSS301.dll ng RPG Maker VX Ace, saka huminto. Wala sa game ang problema: kadalasan, nasa shared storage ng phone (Download) ang folder ng game, kung saan hindi pinapayagan ng Android na direktang magpatakbo ng code mula sa file, at binubuksan ng bagong Wine (Proton 10) ang library na iyon sa paraang kailangan ng permisong ito. Tumatakbo ang RPG Maker XP/VX/VX Ace game sa \"Magaang Takbo\", hindi na kailangan ng Wine; para sa ibang game, subukan ang lumang Wine (Proton 9), na kinokopya muna ang library sa memory bago patakbuhin."
+      "cause": "Sinabi ng game ang \"No access to memory location.\" nang buksan ang isa sa mga library (DLL) nito, gaya ng RGSS301.dll ng RPG Maker VX Ace, saka huminto. Wala sa game ang problema: kadalasan, hindi mapatakbo ng 32-bit CPU emulator (FEXCore) sa phone ang code ng library na iyon, kahit normal itong tumatakbo sa Windows. Tumatakbo ang RPG Maker XP/VX/VX Ace game sa \"Magaang Takbo\", hindi na kailangan ng Wine; para sa ibang game, o kapag hindi gumana ang \"Magaang Takbo\", subukan ang WOWBox64, isa pang 32-bit emulator na kasama sa app, saka ang lumang Wine (Proton 9)."
     },
     "bad-exe": {
       "title": "Mali ang format ng executable ng game",

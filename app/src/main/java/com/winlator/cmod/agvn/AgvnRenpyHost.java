@@ -60,6 +60,11 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
     }
 
     @Override
+    public boolean asksToQuit() {
+        return true;
+    }
+
+    @Override
     public Runnable windows() {
         return AgvnHtmlGame.hasWindowsExe(activity) ? activity::switchToWindows : null;
     }

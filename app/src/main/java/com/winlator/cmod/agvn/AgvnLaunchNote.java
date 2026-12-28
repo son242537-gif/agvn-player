@@ -19,7 +19,7 @@ public final class AgvnLaunchNote {
 
     /** The command the game starts with (XServerDisplayActivity, before the session log opens). */
     public static void command(String guestExecutable) {
-        command = guestExecutable;
+        command = AgvnHelperKey.hidden(guestExecutable);
     }
 
     static String takeCommand() {

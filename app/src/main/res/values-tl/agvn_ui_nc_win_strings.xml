@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of a Windows game's start, run and close. -->
+<resources>
+    <string name="agvn_nc_exit_slow_title">Hindi pa nagsasara ang game</string>
+    <string name="agvn_nc_exit_slow_detail">Maghihintay pa ang app nang ilang segundo para makapag-save ang game. Kung naka-freeze ang game, i-tap ang \"Isara na\".</string>
+    <string name="agvn_nc_exit_now">Isara na</string>
+</resources>

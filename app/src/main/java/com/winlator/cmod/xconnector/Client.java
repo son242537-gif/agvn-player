@@ -25,6 +25,7 @@ public class Client {
         outputStream = new XOutputStream(clientSocket, connector.getInitialOutputBufferCapacity());
         inputStream.setByteOrder(ByteOrder.LITTLE_ENDIAN);
         outputStream.setByteOrder(ByteOrder.LITTLE_ENDIAN);
+        outputStream.agvnQueue = connector.agvnQueueFor(clientSocket); // AGVN
     }
 
     public XInputStream getInputStream() {

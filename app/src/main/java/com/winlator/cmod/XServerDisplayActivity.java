@@ -318,6 +318,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        com.winlator.cmod.agvn.AgvnLaunchSteps.begin(); // AGVN: each step of the start, in su-kien.txt
         com.winlator.cmod.agvn.AgvnStartContainer.fix(this); // AGVN: the container that holds the game's file now
         // AGVN: RPG Maker MV/MZ and Tyrano games set to "Chạy nhẹ" open in a WebView instead of Wine
         if (com.winlator.cmod.agvn.AgvnHtmlGame.redirect(this)) {
@@ -649,6 +650,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     }
                     preloaderDialog.closeOnUiThread();
                     winStarted[0] = true;
+                    com.winlator.cmod.agvn.AgvnLaunchSteps.window(); // AGVN
                 }
 
                 if (frameRatingWindowId == window.id) {
@@ -746,7 +748,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             setupUI();
             setupSidebarInputControls();
             com.winlator.cmod.agvn.AgvnControlsBar.attach(this); // AGVN: ⌨ ✎ 👁 bar, after the sidebar (its first apply re-shows the controls)
-            com.winlator.cmod.agvn.AgvnCaretKeyboard.attach(this); // AGVN: the keyboard for a text field of the game
+            if (shortcut != null) com.winlator.cmod.agvn.AgvnCaretKeyboard.attach(this); // AGVN: the keyboard for a text field of the game
             com.winlator.cmod.agvn.AgvnSidebarLogs.attach(this); // AGVN: "Gửi nhật ký" while the game runs
             com.winlator.cmod.agvn.AgvnRecordRow.attach(this); // AGVN: "Quay video"
             com.winlator.cmod.agvn.AgvnCameraDialog.attach(this); // AGVN: the game's camera speed, gyroscope, "Camera 3D"
@@ -756,6 +758,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 simulateConfirmInputControlsDialog();
             }
             Executors.newSingleThreadExecutor().execute(() -> {
+                com.winlator.cmod.agvn.AgvnLaunchSteps.done("màn hình"); // AGVN
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExeRedirect.effectivePath(shortcut.path, container); // AGVN
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExe64.apply(agvnEffectiveExePath, shortcut, container); // AGVN: <Name>.exe for <Name>-32.exe
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExeMain.apply(agvnEffectiveExePath, shortcut, container); // AGVN: the game's exe for its .NET launcher
@@ -764,18 +767,23 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 com.winlator.cmod.agvn.AgvnKirikiri.recognize(shortcut); // AGVN: a KiriKiri game's size, for the black-screen bar
                 com.winlator.cmod.agvn.AgvnMemorySaver.applyGameSettings(this, shortcut); // AGVN: Ren'Py/Unity RAM per step
                 com.winlator.cmod.agvn.AgvnElectra.prepare(this, shortcut, this.graphicsDriverConfig); // AGVN: Unreal's Electra movies
+                com.winlator.cmod.agvn.AgvnLaunchSteps.done("file chạy, engine"); // AGVN
                 if (shortcut != null) com.winlator.cmod.agvn.AgvnWineMono.prepare(this, shortcut, wineInfo.path, agvnExePath(), text -> {
                     preloaderDialog.setStatusOnUiThread(text); // AGVN: .NET for a .NET game, unpacked once
                     runOnUiThread(() -> agvnStatus.setProgress(text));
                 });
-                agvnStarter = com.winlator.cmod.agvn.AgvnStarter.prepare(this, xServer, shortcut, // AGVN: raw input,
+                agvnStarter = com.winlator.cmod.agvn.AgvnStarter.prepare(this, xServer, container, shortcut, // AGVN: raw input,
                         shortcut != null ? agvnExePath() : null); // a folder named in any language
+                com.winlator.cmod.agvn.AgvnLaunchSteps.done(".NET, trình mở game"); // AGVN
                 setupWineSystemFiles();
                 com.winlator.cmod.agvn.AgvnDxvkKeyedMutex.apply(container, // AGVN: Electra's shared texture, no lock
                         com.winlator.cmod.agvn.AgvnElectra.noLock());
+                com.winlator.cmod.agvn.AgvnLaunchSteps.done("registry, phông"); // AGVN
                 extractGraphicsDriverFiles();
+                com.winlator.cmod.agvn.AgvnLaunchSteps.done("driver đồ họa"); // AGVN
                 changeWineAudioDriver();
                 applyGameRefreshRateUnlock();
+                com.winlator.cmod.agvn.AgvnLaunchSteps.done("âm thanh, chế độ màn hình"); // AGVN
                 try {
                     setupXEnvironment();
                 } catch (PackageManager.NameNotFoundException e) {
@@ -784,6 +792,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             });
         };
 
+        com.winlator.cmod.agvn.AgvnLaunchSteps.done("cấu hình"); // AGVN
         if (xServer.screenInfo.height > xServer.screenInfo.width) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
             configChangedCallback = runnable;
@@ -905,11 +914,11 @@ public class XServerDisplayActivity extends AppCompatActivity {
         handler.postDelayed(savePlaytimeRunnable, SAVE_INTERVAL_MS);
         if (agvnSessionGuard == null) agvnSessionGuard = new com.winlator.cmod.agvn.GameSessionGuard(this);
         agvnSessionGuard.start();
-        if (agvnMemoryWatch == null) agvnMemoryWatch = new com.winlator.cmod.agvn.AgvnMemoryWatch(this, this::exit);
+        if (agvnMemoryWatch == null) agvnMemoryWatch = new com.winlator.cmod.agvn.AgvnMemoryWatch(this, this::agvnExit);
         agvnMemoryWatch.start();
         if (agvnHeatWatch == null) agvnHeatWatch = new com.winlator.cmod.agvn.AgvnHeatWatch(this);
         agvnHeatWatch.start();
-        if (agvnSlowWatch == null) agvnSlowWatch = new com.winlator.cmod.agvn.AgvnSlowWatch(this, shortcut, this::exit); // AGVN
+        if (agvnSlowWatch == null) agvnSlowWatch = new com.winlator.cmod.agvn.AgvnSlowWatch(this, shortcut, this::agvnExit); // AGVN
         agvnSlowWatch.start();
         if (agvnLoadingHint == null) agvnLoadingHint = new com.winlator.cmod.agvn.AgvnLoadingHint(this, agvnStatus,
                 () -> agvnStartup != null && agvnStartup.starting()); // AGVN
@@ -937,15 +946,16 @@ public class XServerDisplayActivity extends AppCompatActivity {
         super.onPause();
 
         if (!isInPictureInPictureMode()) {
+            // AGVN: a game asked to close goes on until it has (agvn/AgvnGracefulExit): stopped, it could not save
+            boolean ending = isFinishing() || exiting.get(), closing = agvnClosing && !ending;
             if (environment != null) {
-                environment.onPause();
+                if (!closing) environment.onPause();
                 xServerView.onPause();
             }
 
             agvnAway = true; // AGVN: a game still starting loads on, and stops once it is up (agvn/AgvnLoadAway)
-            boolean ending = isFinishing() || exiting.get();
-            if (ending || !com.winlator.cmod.agvn.AgvnLoadAway.keepLoading(agvnStartup != null && agvnStartup.starting(),
-                    () -> runOnUiThread(this::agvnPauseAway))) {
+            if (ending || !closing && !com.winlator.cmod.agvn.AgvnLoadAway.keepLoading(
+                    agvnStartup != null && agvnStartup.starting(), () -> runOnUiThread(this::agvnPauseAway))) {
                 if (!ending) com.winlator.cmod.agvn.AgvnGamePause.paused(true); // AGVN
                 ProcessHelper.pauseAllWineProcesses();
                 if (!ending) agvnRest(true);
@@ -1170,7 +1180,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             dxwrapper = dxvkWrapper + ";" + vkd3dWrapper + ";" + ddrawrapper;
         }
 
-        // AGVN: once more for a set an older app unpacked, which could leave DXVK 1.10.3's d3d10.dll (AgvnDxvkSet)
+        // AGVN: once more for a set an older app unpacked, which could leave an earlier set's DLLs (AgvnDxvkSet)
         if (!dxwrapper.equals(container.getExtra("dxwrapper")) || com.winlator.cmod.agvn.AgvnDxvkSet.stale(container)) {
             extractDXWrapperFiles(dxwrapper);
             container.putExtra("dxwrapper", dxwrapper);
@@ -1193,8 +1203,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
             containerDataChanged = true;
         }
 
+        com.winlator.cmod.agvn.AgvnLaunchSteps.done("DXVK, thành phần Windows"); // AGVN
         WineStartMenuCreator.create(this, container);
         WineUtils.createDosdevicesSymlinks(container);
+        com.winlator.cmod.agvn.AgvnLaunchSteps.done("menu Start, ổ đĩa"); // AGVN
 
         int inputType = container.getInputType();
         if (shortcut != null) {
@@ -1280,6 +1292,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 com.winlator.cmod.agvn.GameDllOverrides.applyAtLaunch(envVars, agvnExePath(), container); // AGVN
             }
             if (dxwrapper.contains("dxvk")) com.winlator.cmod.agvn.AgvnMemorySaver.applyDxvk(this, shortcut, envVars); // AGVN
+            com.winlator.cmod.agvn.AgvnMemorySaver.applyFex(shortcut, envVars); // AGVN: a game that ran out of RAM
 
             applyOpenGLDriverEnvVars();
 
@@ -1369,12 +1382,14 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         }
 
+        com.winlator.cmod.agvn.AgvnLaunchSteps.done("môi trường, nhật ký"); // AGVN
         environment.startEnvironmentComponents();
+        com.winlator.cmod.agvn.AgvnLaunchSteps.wineRuns(); // AGVN
 
         winHandler.start();
 
         if (wineRequestHandler != null)
-            wineRequestHandler.start();
+            wineRequestHandler.start(envVars); // AGVN: opens its port only when one of its switches is on
 
         dxwrapperConfig = null;
 
@@ -1765,8 +1780,9 @@ public class XServerDisplayActivity extends AppCompatActivity {
         View btItemExit = findViewById(R.id.BTItemExit);
         if (btItemExit != null) {
             btItemExit.setOnClickListener(v -> {
+                if (isPaused) btItemPause.callOnClick(); // AGVN: under ⏸ the question's buttons would take no touch
                 drawerLayout.closeDrawers();
-                agvnCloseGame(); // AGVN: the game closes as on a PC first, so it saves (AgvnGracefulExit)
+                com.winlator.cmod.agvn.AgvnGracefulExit.ask(this, this::agvnExit); // AGVN: asked first, then as on a PC
             });
         }
     }
@@ -2623,10 +2639,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
     }
 
     private void extractOpenGLDriver(File rootDir) {
+        com.winlator.cmod.agvn.AgvnOpenGlCheck.forgetMixedUp(this, containerManager.getContainers()); // AGVN
         String selectedDriver = getSelectedOpenGLDriver();
-        // AGVN: the marker carries the bundled build's revision, so a new opengl_zink.tzst reaches existing containers
+        // AGVN: the marker carries the bundled build's revision, so a new opengl_zink.tzst reaches existing containers;
+        // it is beside the files, which all containers share (AgvnGlDriver)
         String marker = com.winlator.cmod.agvn.AgvnGlDriver.marker(selectedDriver);
-        String installedDriver = container.getExtra("installedOpenGLDriver", "");
+        String installedDriver = com.winlator.cmod.agvn.AgvnGlDriver.installed(rootDir);
 
         if (!firstTimeBoot && marker.equals(installedDriver))
             return;
@@ -2642,8 +2660,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             return;
         }
 
-        container.putExtra("installedOpenGLDriver", marker);
-        container.saveData();
+        com.winlator.cmod.agvn.AgvnGlDriver.setInstalled(rootDir, marker); // AGVN
     }
 
     private boolean isMesaGlVersionOverrideManual() {
@@ -2693,7 +2710,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             Log.w("AGVN", "fallback " + requestedDriverId + " -> " + adrenoToolsDriverId);
             graphicsDriverConfig.put("version", adrenoToolsDriverId);
             String from = requestedDriverId, to = adrenoToolsDriverId;
-            runOnUiThread(() -> Toast.makeText(this, getString(R.string.agvn_driver_fallback, from, to), Toast.LENGTH_LONG).show());
+            if (com.winlator.cmod.agvn.DriverSafety.tellFallback(this, shortcut, from, to)) // AGVN: not at every start
+                runOnUiThread(() -> Toast.makeText(this, getString(R.string.agvn_driver_fallback, from, to), Toast.LENGTH_LONG).show());
         }
 
         Log.d("GraphicsDriverExtraction", "Adrenotools DriverID: " + adrenoToolsDriverId);
@@ -2910,12 +2928,16 @@ public class XServerDisplayActivity extends AppCompatActivity {
         return touchpadView;
     }
 
-    public void agvnExit() {
+    /** AGVN: a game that crashed has nothing left to save: ended at once. Every other way out is {@link #agvnExit}. */
+    public void agvnExitNow() {
         exit();
     }
 
-    /** AGVN: "Thoát": the game is asked to close and may save (a paused one is resumed to answer), then {@link #exit}. */
-    private void agvnCloseGame() {
+    /**
+     * AGVN: "Thoát", "Mở lại game ngay": the game is asked to close and may save (a paused one is resumed to answer),
+     * then {@link #exit}.
+     */
+    public void agvnExit() {
         if (agvnClosing || exiting.get()) return;
         agvnClosing = true;
         if (isPaused) {
@@ -2924,8 +2946,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             isPaused = false;
         }
         preloaderDialog.showOnUiThread(R.string.shutdown);
-        com.winlator.cmod.agvn.AgvnGracefulExit.close(xServer, handler, shortcut != null ? agvnExePath() : null,
-                this::exit);
+        com.winlator.cmod.agvn.AgvnGracefulExit.close(this, preloaderDialog::close, exiting::get, xServer, handler,
+                shortcut != null ? agvnExePath() : null, this::exit);
     }
 
     // AGVN: rebuilds the sidebar profile list around the shown profile (its listener then re-applies that same profile)
@@ -2989,7 +3011,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "ddrawrapper/nglide.tzst", windowsDir,
                     onExtractFileListener);
 
-            if (ddrawrapper.contains("None")) {
+            if (com.winlator.cmod.agvn.AgvnDxvkSet.wineDdraw(ddrawrapper)) { // AGVN: "none", "wined3d", not "None"
                 Log.d(TAG, "No DDRaw wrapper has been selected, restoring original ddraw files");
                 restoreOriginalDllFiles(new String[] { "ddraw.dll", "d3dimm.dll" });
             } else {

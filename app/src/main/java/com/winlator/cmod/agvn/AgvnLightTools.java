@@ -33,6 +33,11 @@ public final class AgvnLightTools {
 
         void quit();
 
+        /** True when the engine itself asks the player before it quits, so the menu does not. */
+        default boolean asksToQuit() {
+            return false;
+        }
+
         /** "Chạy bằng Windows", or null for a game without a Windows version. */
         Runnable windows();
 

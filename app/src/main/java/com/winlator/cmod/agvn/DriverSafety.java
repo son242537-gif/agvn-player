@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.util.Log;
 
 import com.winlator.cmod.R;
+import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.core.DefaultVersion;
 import com.winlator.cmod.core.FileUtils;
 import com.winlator.cmod.core.GPUInformation;
@@ -21,7 +22,7 @@ import java.util.function.BooleanSupplier;
  */
 public final class DriverSafety {
     private static final String TAG = "AGVN";
-    static final String PREFS = "agvn_driver_probe";
+    static final String PREFS = "agvn_driver_probe", TOLD_PREFS = "agvn_driver_told";
     private static final String SYSTEM = "System";
     private static DriverDenylist denylist;
     private static String gpuRenderer;
@@ -147,6 +148,23 @@ public final class DriverSafety {
             if (!candidate.equalsIgnoreCase(id) && isUsable(ctx, candidate)) return candidate;
         }
         return isDenylisted(ctx, SYSTEM) ? DefaultVersion.WRAPPER_ADRENO : SYSTEM;
+    }
+
+    /**
+     * True when the player should be told that {@code game} (null: a container opened without one) starts on {@code to},
+     * as its own driver {@code from} does not work here. It was said at every start; now once for a game, its driver and
+     * the app version. Nothing is written to the game: a later app its own driver works with uses that one again.
+     */
+    public static boolean tellFallback(Context ctx, Shortcut game, String from, String to) {
+        return tell(ctx.getSharedPreferences(TOLD_PREFS, Context.MODE_PRIVATE), game == null ? "" : game.file.getPath(),
+                from + " > " + to + " @ " + appVersionCode(ctx));
+    }
+
+    /** True unless {@code what} is the last thing {@code game} was told; it is from now on. */
+    static boolean tell(SharedPreferences told, String game, String what) {
+        if (what.equals(told.getString(game, null))) return false;
+        told.edit().putString(game, what).apply();
+        return true;
     }
 
     public static void forgetProbes(Context ctx) {

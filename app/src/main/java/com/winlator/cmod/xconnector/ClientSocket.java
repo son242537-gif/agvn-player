@@ -54,6 +54,11 @@ public class ClientSocket {
         else Log.d("ClientSocket", "Failed to write data.");
     }
 
+    /** AGVN: sends what the client takes now and never waits for it: 0 when its socket is full, -1 when it is gone. */
+    public int agvnSend(ByteBuffer data, int offset, int length) {
+        return agvnSend(fd, data, offset, length);
+    }
+
     public int recvAncillaryMsg(ByteBuffer data) throws IOException {
         int position = data.position();
         int bytesRead = recvAncillaryMsg(fd, data, position, data.remaining());
@@ -78,6 +83,8 @@ public class ClientSocket {
     private native int read(int fd, ByteBuffer data, int offset, int length);
 
     private native int write(int fd, ByteBuffer data, int length);
+
+    private native int agvnSend(int fd, ByteBuffer data, int offset, int length); // AGVN
 
     private native int recvAncillaryMsg(int clientFd, ByteBuffer data, int offset, int length);
 

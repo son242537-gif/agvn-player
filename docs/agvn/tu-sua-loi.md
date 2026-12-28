@@ -57,7 +57,7 @@ Thư viện và Big Picture đều hỏi, tùy màn hình nào đang mở: hộp
 | GPU hết bộ nhớ dựng hình (bản 0.1.30) | Driver Mali báo `GROUP_ERROR_TILER_HEAP_OOM` từ 20 lần trong một phiên, khi game đang chạy (xem ví dụ Thanh Âm Mùa Hạ bên dưới) | Hỏi ngay trên thanh trong game: hạ Đồ họa. Từ lần mở sau, game tự tiết kiệm RAM như Siêu nhẹ. Phiên đó không được tính là chạy tốt |
 | File game hỏng | Unity: `is corrupted` | Gửi nhật ký (cần chép lại game) |
 | Không tìm thấy file của game | Hộp "File not found." của Wine: file chạy của game, hoặc file game cần, không còn ở chỗ cũ (thư mục game bị đổi tên, chuyển hay xoá) | Gửi nhật ký (cần chép lại thư mục game, thêm lại game) |
-| Game không mở được thư viện DLL của nó (bản 0.1.42) | Hộp "No access to memory location." của Wine (dòng `MSGBOX_OnInit`, có cả khi tắt nhật ký Wine). Ca đầu, 14/10/2026: game RPG Maker VX Ace ở `Download`, Proton 10 + FEX. `DllMain` của `RGSS301.dll` gặp lỗi truy cập bộ nhớ, ngay sau dòng `noexec filesystem, mapped … without PROT_EXEC`. Xem "DLL ở bộ nhớ chung" bên dưới | Chạy nhẹ (game RPG Maker XP/VX/VX Ace), chạy bằng Wine cũ (Proton 9), gửi nhật ký |
+| Game không mở được thư viện DLL của nó (bản 0.1.42) | Hộp "No access to memory location." của Wine (dòng `MSGBOX_OnInit`, có cả khi tắt nhật ký Wine). Ca đầu, 14/10/2026: game RPG Maker VX Ace ở `Download`, Proton 10 + FEX. `DllMain` của `RGSS301.dll` gặp lỗi truy cập bộ nhớ, ngay sau dòng `noexec filesystem, mapped … without PROT_EXEC`. Xem "DLL ở bộ nhớ chung" bên dưới | Chạy nhẹ (game RPG Maker XP/VX/VX Ace), chạy phần 32-bit bằng WOWBox64, chạy bằng Wine cũ (Proton 9), gửi nhật ký |
 | File chạy của game không đúng định dạng | Hộp "Bad EXE format" của Wine: file được mở không phải chương trình Windows mà Wine chạy được (file hỏng hoặc chép chưa xong, chương trình 16-bit hay DOS, không phải file chạy của game). Trước đây app chỉ báo "Game tắt ngay sau khi mở" | Gửi nhật ký (cần chép lại game, hoặc thêm lại game bằng đúng file chạy) |
 | Game Unity crash rồi đứng hình | Unity tự bắt crash nên Wine không thấy gì: nhật ký Unity (`Player.log`) có `Crash!!!` và "A crash has been intercepted by the crash handler". App đọc nhật ký này cả lúc game đang chạy (xem ví dụ Become A Vtuber bên dưới) | Giả lập CPU ổn định hơn, Wine cũ (Proton 9), đổi DXVK, đổi driver, về cấu hình gốc, gửi nhật ký |
 | Game crash | Wine in báo cáo crash | Chạy nhẹ (game RPG Maker XP/VX/VX Ace đang chạy Windows), đổi DXVK, giả lập CPU ổn định hơn, đổi driver, về cấu hình gốc |
@@ -134,7 +134,8 @@ phần app chạy qua giả lập CPU (FEX), còn đổi driver hay DXVK async t
 crash cũng được hỏi ở lần mở app sau, và `tom-tat.txt` ghi "Game bị lỗi (crash) – Unity báo crash trong …; sau đó: …".
 Nếu Unity kịp ghi báo cáo (`error.log` trong thư mục `Crashes` mà nhật ký nhắc), app chép nó vào phiên chơi thành
 `unity-crash.txt`, và tóm tắt ghi thêm tên lỗi, như "Access Violation 0xc0000005, đọc 0x0". Unity cũng bắt cả crash lúc
-game đang thoát, nên hộp hỏi có câu "Nếu chính bạn vừa thoát game thì bỏ qua thông báo này", như thông báo hết RAM.
+game đang thoát. Thoát bằng app thì crash đó không tính (`AgvnClosing`, xem "Thoát game"); thoát từ menu của chính game
+thì app không biết, nên hộp hỏi có câu "Nếu chính bạn vừa thoát game thì bỏ qua thông báo này", như thông báo hết RAM.
 
 Ví dụ ngày 06/10 (bản 0.1.23): Boxman (Unity 2019.4, DirectX 11) trên Galaxy SM-S947B, GPU Samsung Xclipse 960, driver
 của máy, Proton 10. Cả năm lần chơi, DXVK không gắn được bộ nhớ cho một texture (`DxvkImage::DxvkImage: Failed to bind
@@ -238,7 +239,7 @@ Lần mở sau, `tom-tat.txt` ghi "Người chơi vuốt tắt AGVN khỏi danh 
 nói lên một lỗi (hộp "Assertion failed!" của driver Vulkan, hộp DirectX 11 của game Unreal). Ngày 09/10/2026, Support
 Pregnancy School (Unreal, Mali-G615, Proton 10) hiện hộp `vkCreateShaderModule`, người chơi vuốt tắt AGVN, và trước
 bản sửa không có cách sửa nào được đưa ra (`AgvnDoctor.afterKill`). Muốn thoát game thì bấm "✕ Thoát" trên
-thanh ⌨ ✎ 👁 ⛶ của game PC (app hỏi lại "Thoát game?"), hoặc "Thoát" trong menu bên trái của game "Chạy nhẹ".
+thanh ⌨ ✎ 👁 ⛶ của game PC, hoặc "Thoát" trong menu bên trái (game PC và "Chạy nhẹ"); app hỏi lại "Thoát game?".
 
 "Game chậm" là game chạy đều dưới mức của nó suốt 1 phút. Màn hình đứng yên (visual novel chờ bấm) và mức "Giới hạn
 FPS" người chơi tự đặt không tính.
@@ -450,11 +451,38 @@ Từ bản 0.1.39 (`AgvnGracefulExit`). Phiếu ngày 08/10/2026: khách cập n
 - **Cách sửa:** "Thoát" gửi cho cửa sổ game `WM_DELETE_WINDOW` (như nút X của trình quản lý cửa sổ; Wine đổi thành
   `WM_CLOSE`). App chờ tối đa 5 giây, rồi tắt Wine như trước. Hết chờ sớm khi cửa sổ và tiến trình của game đều không còn,
   hoặc khi game mở thêm một cửa sổ (hộp "thoát không?" của KiriKiri...): khi đó app tắt game ngay như trước. Game đang
-  tạm dừng (⏸) được chạy lại để trả lời.
-- **Cái giá:** game hỏi xác nhận ngay trong màn chơi (Ren'Py chạy bằng Windows) phải chờ đủ 5 giây mới tắt. Các cách
-  tắt khác (hết RAM, game treo, chuyển sang Proton 10) vẫn tắt ngay.
-- **Nhật ký:** `su-kien.txt` có `Thoát: game tự đóng sau … ms`, `Thoát: game mở hộp hỏi khi đóng, app tắt game` hoặc
-  `Thoát: game không tự đóng sau 5 giây, app tắt game`.
+  tạm dừng (⏸) được chạy lại để trả lời. Người chơi rời app trong lúc chờ thì app không dừng game, để game lưu xong.
+- **Mọi nút đều đi đường này** (trước đó chỉ có nút trong menu bên trái): "✕ Thoát" trên thanh, "Thoát game an toàn" khi
+  sắp hết RAM, và mọi "Mở lại game ngay" (màn hình đen, phim, khung hình, chuyển Wine, "Tự sửa lỗi"). Chỉ game mà Unity
+  báo đã crash là tắt ngay (`agvnExitNow`).
+- **Hỏi trước khi thoát:** menu bên trái và menu "Chạy nhẹ" cũng hỏi "Thoát game?" như thanh trên game. Game Ren'Py
+  "Chạy nhẹ" tự hỏi, nên app không hỏi thêm; KiriKiri "Chạy nhẹ" dùng menu của engine. Game PC đang tạm dừng (⏸) chạy
+  lại trước khi app hỏi: lúc tạm dừng, màn hình không nhận chạm, nên hai nút của câu hỏi cũng không bấm được.
+- **Game đứng hình:** quá 1,5 giây game chưa đóng thì app bỏ lớp che, hiện "Game chưa tự đóng" với nút "Tắt ngay". Game
+  hỏi xác nhận ngay trong màn chơi (Ren'Py chạy bằng Windows) cũng trả lời được lúc đó; không trả lời thì hết 5 giây app
+  tắt.
+- **Game văng lúc đóng:** có game chơi tốt mà lần nào đóng cũng crash, và giờ có thời gian để crash trong lúc app chờ.
+  "Tự sửa lỗi" chỉ đọc những gì Wine và nhật ký Unity đã ghi tới lúc app bảo game đóng (`AgvnClosing`). Crash đến sau đó
+  không tính: thư viện không hỏi, cấu hình vẫn được giữ là chạy tốt, cách sửa đang thử không bị gỡ. Crash đã bắt đầu
+  trước đó thì vẫn tính.
+- **Nhật ký:** `su-kien.txt` có `Thoát: game tự đóng sau … ms`, `Thoát: game mở hộp hỏi khi đóng, app tắt game`,
+  `Thoát: người chơi bấm "Tắt ngay" sau … ms` hoặc `Thoát: game không tự đóng sau 5 giây, app tắt game`. Game văng lúc
+  đóng thì có thêm dòng `… lúc app đang đóng game: không tính là lỗi`; `crash.txt`, `unity-crash.txt` vẫn được chép.
+
+## Game đứng, app không đứng theo (game Windows)
+
+Wine đọc sự kiện (chạm, phím, đổi cửa sổ) ở luồng của chính cửa sổ game. Game đang nạp ở luồng đó, hoặc đang tạm dừng
+(⏸), thì không đọc gì. Trước đây X server của app gửi từng sự kiện bằng lệnh ghi phải chờ chỗ trống: sau vài trăm sự
+kiện (vài giây kéo ngón tay), luồng giao diện đứng chờ game và giữ luôn khoá cửa sổ mà mọi tiến trình khác cần, nên cả
+app đứng theo.
+
+- **Cách sửa** (`AgvnClientQueue`): không luồng nào chờ nữa. Phần game chưa nhận được giữ lại theo đúng thứ tự, gửi tiếp
+  khi game đọc trở lại. Phím, cú bấm, sự kiện cửa sổ và câu trả lời của X server không bao giờ bị bỏ. Chỉ một lần dời
+  chuột bị thay, và chỉ khi sự kiện ngay sau nó là một lần dời mới hơn trong cùng cửa sổ, cùng nút đang giữ: game mất
+  đoạn đường ở giữa, không mất vị trí con trỏ hay vị trí lúc bấm.
+- **Quay lại cách cũ:** đặt `AGVN_XQUEUE=0` trong biến môi trường của game.
+- **Thử:** `scripts/agvn/winhandler/test/sleeper.c`, một game cố tình đứng 20 giây sau mỗi cú chạm. Cho nó đứng ba lần:
+  lúc nó đứng thì vừa kéo vừa chạm, và vẫn đang kéo khi nó chạy lại. App không được đứng theo, cũng không được văng.
 
 ## Bàn phím, chuột ngoài (game Windows)
 
@@ -842,6 +870,18 @@ Holic, Unity) trên Xiaomi 23090RA98G hiện hộp "File not found." ngay khi m�
 hề chạy: không có nhật ký Unity, không có `AGVN-cheat.log`. Logcat lúc mở game đã mất vì người chơi vuốt tắt app, nên
 nhật ký không cho biết app tìm file ở đâu.
 
+`su-kien.txt` cũng ghi từng bước mở game mất bao lâu, tính bằng mili giây (`AgvnLaunchSteps`). Trước đó app chỉ nhớ tổng
+thời gian, nên khách báo mở chậm thì nhật ký không nói chậm ở đâu. Mỗi số tính từ lúc bước trước xong (số dưới đây chỉ là
+ví dụ):
+- khi Wine vừa được chạy, phần của app: `Các bước mở game (ms): cấu hình 210 · màn hình 95 · file chạy, engine 180 · .NET,
+  trình mở game 12 · DXVK, thành phần Windows 3 · menu Start, ổ đĩa 9 · registry, phông 140 · driver đồ họa 25 · âm thanh,
+  chế độ màn hình 14 · môi trường, nhật ký 160 · X server, âm thanh 40 · giả lập x86 2 · chạy Wine 60 · cộng 950`;
+- khi game lên hình, phần của Wine và của game: `Game đã lên, tính từ lúc chạy Wine (ms): cửa sổ đầu tiên 4000 · khung hình
+  đầu tiên 9000`.
+
+Cùng lúc đó app bỏ ba việc thừa ở mỗi lần mở: chạy `ldd` rồi chờ nó dù không ai đọc kết quả; chép lại `libfakeinput.so`
+(0,9 MB) dù không đổi (`AgvnLibCopy`); ghi lại cả `user.reg` cho từng giá trị đã có sẵn (`WineRegistryEditor`).
+
 Khi game Windows kết thúc, `su-kien.txt` có thêm dòng `Phút cuối của game (mỗi 5 giây): FPS …; luồng bận nhất (% một
 nhân) …; GPU (%) …` (`AgvnSlowWatch.lastMinute`). App vốn đo các số này mỗi 5 giây để biết game chậm; giờ app đo suốt
 cả phiên (trước đây dừng sau lần hỏi "Game chậm") và ghi phút cuối. Nếu cuối phút đó game không vẽ khung nào, dòng
@@ -962,6 +1002,12 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
 - [ ] Game cũ vẽ chữ bằng GDI (hộp thoại Wine, game RPG Maker 2003…): chữ vẫn đủ, không đổi sang dáng DejaVu Sans.
 - [ ] Game Windows: "✕ Thoát" trên thanh ⌨ ✎ 👁 ⛶ hiện thanh "Thoát game?"; "Chơi tiếp" để game chạy tiếp, "Thoát game"
       đưa về thư viện và không có hộp hỏi.
+- [ ] Game Windows đang tạm dừng (⏸ trong menu bên trái): "Thoát" trong menu đó cho game chạy lại và hiện thanh "Thoát
+      game?"; cả hai nút bấm được. "Chơi tiếp" thì chơi được ngay, và mục ⏸ trong menu trở về hình tạm dừng.
+- [ ] Game Windows lưu lúc thoát (như game Unity lưu bằng PlayerPrefs): bấm "Thoát game" rồi bấm Home ngay. Mở lại app:
+      save còn, `su-kien.txt` có `Thoát: game tự đóng sau … ms`, không phải `game không tự đóng sau 5 giây`.
+- [ ] "Chạy nhẹ" game RPG Maker XP/VX/VX Ace, RPG Maker 2000/2003 và Godot: "Thoát" trong menu bên trái hiện thanh "Thoát
+      game?", hai nút là chữ vàng trên nền nâu của thanh, đọc rõ, không có ô xám.
 - [ ] Game mở chậm (hơn 10 giây không vẽ, ví dụ game Unity trên máy yếu): lần mở sau, dòng trên góc phải ghi "Đang khởi
       động 0:25 · lần trước 1:40".
 - [ ] Bản 0.1.41, game DXVK mở chậm (như Legend Cleaner lần đầu): dòng "Đang khởi động" mất trong vài giây sau khi
@@ -1178,8 +1224,10 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
 - [ ] Game Nhật bị chữ ô vuông, chọn "Chữ lỗi, ô vuông, ký tự lạ": "Chạy game bằng tiếng Nhật" sửa được; game đã chạy
       tiếng Nhật thì không có cách đó.
 - [ ] Một game khác không bị báo lỗi: cấu hình không đổi gì.
-- [ ] Nếu gặp game Unity chỉ crash lúc thoát từ menu (hộp "Game bị lỗi và đứng hình" sau khi thoát): gửi nhật ký phiên
-      đó (`Player.log` cho biết Unity ghi gì ngay trước `Crash!!!`), để app nhận ra crash lúc thoát và thôi hỏi.
+- [ ] Nếu gặp game chơi tốt nhưng lần nào đóng cũng crash: thoát bằng "✕ Thoát" của app thì thư viện không hỏi gì,
+      `su-kien.txt` có `… lúc app đang đóng game: không tính là lỗi`. Game Unity như vậy mà thoát từ menu của chính nó
+      thì vẫn có hộp "Game bị lỗi và đứng hình": gửi nhật ký phiên đó (`Player.log` cho biết Unity ghi gì ngay trước
+      `Crash!!!`), để app nhận ra crash lúc thoát và thôi hỏi.
 
 ## DLL ở bộ nhớ chung: "No access to memory location." (bản 0.1.42)
 
@@ -1210,24 +1258,30 @@ trace:msgbox:MSGBOX_OnInit L"No access to memory location.\r\n"
      Android, không qua Wine. Fix này cũng đứng đầu "Game crash" và "Game tắt ngay, không rõ lỗi" của game RPG Maker
      XP/VX/VX Ace đang chạy Windows (bản 0.1.41 trở về trước, Chạy nhẹ văng ngay ở mọi game loại này, nên có người
      chơi đã chuyển game sang Windows).
-  2. "Chạy bằng Wine cũ (Proton 9)", cho game đang chạy Proton 10.
-  3. Gửi nhật ký.
+  2. "Chạy phần 32-bit của game bằng WOWBox64 thay FEXCore" (`emulator-wowbox64`, thêm sau bản 0.1.148), cho game đang
+     chạy FEXCore với Wine arm64ec.
+  3. "Chạy bằng Wine cũ (Proton 9)", cho game đang chạy Proton 10.
+  4. Gửi nhật ký.
   Như mọi cách sửa, cách nào đã thử mà không hết lỗi thì không đề nghị lại.
 - **Proton 9 cũng không nạp được (báo cáo ngày 21/10/2026, POCO F8 Pro):** SELinux cấm chạy mã từ file ở
   `/storage/emulated` (`avc: denied { execute } … RGSS301.dll … fuse`). Wine báo `disabling no-exec because of
   L"RGSS301.dll"`, rồi `DllMain` của `RGSS301.dll` gặp lỗi bên trong `libwow64fex.dll` (giả lập 32-bit FEXCore) và
   `Initialization of L"RGSS301.dll" failed`. Vì vậy với game RPG Maker XP/VX/VX Ace, Chạy nhẹ là đường chính.
+- **Lỗi nằm ở FEX, không chỉ ở bộ nhớ chung:** FEX-Emu/FEX #5652 (mở ngày 04/07/2026, tới 29/12/2026 còn mở) là đúng
+  hộp này ở game VX Ace, cả trên máy không phải điện thoại. Người làm FEX giải thích: thư viện trộn dữ liệu với mã làm
+  hỏng phần dò mã tự sửa của FEX; `FEX_MAXINST=1` tránh được nhưng rất chậm. Người báo đổi sang Box64 thì game chạy.
+  Vì vậy app đề nghị WOWBox64 trước Wine cũ. Chưa thử trên máy của mình, nên Chạy nhẹ vẫn đứng đầu.
 - **Chưa làm:** sửa trong Wine của Proton 10 (cho ánh xạ đó chép file vào bộ nhớ như Proton 9) cần dựng lại gói Proton.
   Chép `Game.exe` và `System/*.dll` vào bộ nhớ riêng của app rồi chạy từ đó (đề xuất của báo cáo 21/10/2026) cần giữ
-  thư mục làm việc và chỗ lưu save ở thư mục game; chưa làm vì chưa thử được trên máy. Thử WOWBox64 thay FEXCore (cài
-  đặt game → "Giả lập 32-bit") cho trường hợp `DllMain` lỗi trong FEX.
+  thư mục làm việc và chỗ lưu save ở thư mục game; chưa làm vì chưa thử được trên máy.
 - **Test:** `AgvnDoctorTest.aDllThatCannotRunFromSharedStorage`.
 - **Thử máy:**
   1. Game VX Ace của báo cáo, đang chạy bằng Windows (Proton 10): hộp "No access to memory location." hiện, tắt game,
      về thư viện. "Tự sửa lỗi" hỏi "Game không mở được thư viện DLL của nó", nút đầu là "Chạy nhẹ: chạy game RPG
      Maker…". Bấm: game mở bằng Chạy nhẹ, vào màn tiêu đề.
-  2. Để biết Proton 9 có chạy được game không: trong Chạy nhẹ, menu ☰ → "Chạy bằng Windows". Hộp hiện lại, tắt game;
-     ở "Tự sửa lỗi" bấm "Chạy bằng Wine cũ (Proton 9)". Ghi lại kết quả, gửi nhật ký Wine.
+  2. Để biết WOWBox64 có chạy được game không: trong Chạy nhẹ, menu ☰ → "Chạy bằng Windows". Hộp hiện lại, tắt game;
+     ở "Tự sửa lỗi" bấm "Chạy phần 32-bit của game bằng WOWBox64 thay FEXCore". Vào được màn tiêu đề là được. Còn hộp đó
+     thì bấm tiếp "Chạy bằng Wine cũ (Proton 9)". Ghi lại kết quả, gửi nhật ký Wine.
   3. Hồi quy: game Windows 32-bit đã chạy được (KiriKiri, Unity x86, game DirectX) vẫn chạy, không có hộp hỏi.
 
 ## Thư mục có dấu cách hoặc dấu chấm ở cuối tên ("Game ")
@@ -1417,7 +1471,8 @@ E AndroidRuntime:   at com.winlator.cmod.winhandler.WinHandler.lambda$setProcess
 
 - **Vì sao:** khi một cửa sổ game hiện ra, app gán nhân CPU cho tiến trình của nó (`assignTaskAffinity`). Cửa sổ không có
   `_NET_WM_PID` thì app gửi tên lớp cửa sổ (`WM_CLASS`, tức tên file exe) cho `agvn-winhandler.exe`. Gói tin chỉ có 64
-  byte (`winhandler.c` cũng chỉ đọc 64), tên chiếm 14 byte sau phần đầu, nên tên dài hơn 50 byte làm `ByteBuffer.put`
+  byte (`winhandler.c` cũng chỉ đọc 64; từ AGVN 7 có thêm 8 byte mã ở sau, xem "Chỉ nhận lệnh của app"), tên chiếm 14
+  byte sau phần đầu, nên tên dài hơn 50 byte làm `ByteBuffer.put`
   ném lỗi trong luồng gửi, và lỗi đó tắt cả app. `WM_CLASS` được đọc như Latin-1 rồi ghi lại bằng UTF-8, nên mỗi byte
   của chữ Trung, Nhật thành 2 byte: tên exe 8 chữ Hán cộng `.exe` đã là 52 byte. `exec` và `killProcess` của Trình quản
   lý tác vụ cũng có lỗi này với lệnh hay tên dài. Lỗi có từ bản Winlator gốc.
@@ -2049,11 +2104,23 @@ kết thúc với mã 0. Không có báo cáo crash nào; các lần 08:12 và 0
   - Người chơi bấm "Thoát" trong menu vừa hiện thì có bấm, nên không bị tính. Game vẽ liên tục, không có quãng 10 giây
     không vẽ, thì không xét.
   - Người chơi tự báo "Game tự tắt" (Tự sửa lỗi trong ⋮) giờ cũng được đề nghị WOWBox64, sau "giả lập ổn định".
+- **"Giả lập ổn định" gần như không đổi gì ở game đã chạy bằng WOWBox64 (sửa sau bản 0.1.148):**
+  - **Vì sao:** WOWBox64 0.4.2 đọc mọi biến vào cùng một chỗ và không ghi ký tự kết thúc (ptitSeb/box64 #4585, sửa ngày
+    22/10/2026, chưa có trong bản phát hành nào; mã máy của `wowbox64.dll` trong app cũng vậy). Đọc
+    `BOX64_DYNAREC_FORWARD=128` xong thì `SAFEFLAGS=2` thành 228, ngoài khoảng cho phép, nên SAFEFLAGS, STRONGMEM,
+    X87DOUBLE và AVX đều về mặc định của Box64.
+  - **Sửa:** preset "Ổn định" không gửi FORWARD nữa (128 vốn là mặc định của Box64), nên các giá trị chặt của nó có tác
+    dụng. Ba preset kia giữ nguyên: game đang chạy nhanh bằng chính các mặc định đó. Khi đổi sang WOWBox64 đọc đúng,
+    `AgvnBox64PresetTest` nhắc xem lại ba preset này.
+  - Preset người chơi tự tạo vẫn có FORWARD, nên trên WOWBox64 0.4.2 bốn giá trị đó của họ vẫn chưa có tác dụng.
 - **Test:** `AgvnEmulatorNoExecTest.aGameThatClosedAsItCameUpFailedThoughWineSaidNothing`.
 - **Thử máy:**
   1. The Agnietta, debug Wine tắt: sau lần game tự tắt, Tự sửa lỗi hiện "Game tự tắt ngay khi vừa lên hình" với nút
      WOWBox64. Bấm thử, mở lại game, `su-kien.txt` ghi "Giả lập 32-bit: WOWBox64 …".
   2. Hồi quy: game chơi một lúc rồi thoát bằng menu của game không bị hỏi gì.
+  3. Game 32-bit chạy WOWBox64, Box64 Preset "Ổn định", bật nhật ký Wine: ngay sau "BOX64ENV: Variables overridden:" có
+     `BOX64_DYNAREC_SAFEFLAGS=2`, `BOX64_DYNAREC_STRONGMEM=2`, `BOX64_DYNAREC_X87DOUBLE=1`. Với preset "Tương thích"
+     thì không có ba dòng đó, và game nhanh như trước.
 
 ## Launcher .NET cạnh game GameMaker, và giới hạn FPS làm game chậm (bản 0.1.66)
 
@@ -2427,6 +2494,16 @@ Input System nên cú chạm đã đi qua `agvn-winhandler.exe`, Adreno 830). S�
   - **Mọi game có lối tắt mở bằng `agvn-winhandler.exe`** (`AgvnStarter`), để app biết được hai điều trên ở mọi game.
     Cú chạm của game không cần raw input vẫn đi qua X server như trước. `winhandler.exe` của Winlator chỉ dùng khi app
     không chép được file vào `C:\windows` của container.
+  - **Chỉ nhận lệnh của app (AGVN 7):** exe nhận lệnh ở cổng UDP 7946 của máy, app nào trong máy cũng gửi tới được, và
+    lệnh `RC_EXEC` chạy một chương trình với quyền của AGVN Player. Mỗi lần mở, app tạo một mã ngẫu nhiên 8 byte, đưa
+    cho exe bằng tham số `/key` và gắn vào cuối mỗi gói (`AgvnHelperKey`). Gói không có mã thì exe bỏ
+    (`app/src/main/cpp/agvn/app-key.h`). `moi-truong.txt` ghi lệnh chạy Wine không kèm mã.
+    - Màn desktop của container (mở không kèm game) từ đó cũng mở bằng `agvn-winhandler.exe`; bàn phím ở đó vẫn chỉ mở
+      bằng nút [⌨].
+    - Bản AGVN 7 dựng bằng zig 0.13.0 (`scripts/agvn/winhandler/build-winhandler-zig.py`), cùng kiến trúc và cùng danh
+      sách hàm nhập với bản dựng bằng mingw-w64, SHA-256
+      `e9cd0888d8bbbb0e49bf7e64daf920e7cfd64921239ab31066f4c906d8000860`.
+    - Test: `AgvnHelperKeyTest`; `scripts/agvn/winhandler/test/app-key-test.c` và `key-test.py` (chạy exe thật).
 - **Sửa: app (`AgvnMouseLook`):**
   - App coi là game giữ chuột khi `agvn-winhandler.exe` báo bit 0. App cũng coi vậy khi game đưa con trỏ X về cùng một
     điểm từ 3 lần trở lên, mỗi lần cách lần trước không quá 0,5 giây; trạng thái này còn 1 giây sau lần cuối.
@@ -3213,9 +3290,12 @@ Báo cáo thứ hai của game SRPG Studio, ngày 05–06/11/2026 (POCO, app 0.1
   - **Sửa (`AgvnDxvkSet`):**
     - Trước khi giải nén một bộ DXVK, app chép lại `d3d10.dll` và `d3d10_1.dll` của Wine vào `system32` và `syswow64`.
       Bộ nào có hai file này (1.10.3) sẽ đặt file của nó đè lên.
+    - `ddraw.dll` cũng vậy (sau bản 0.1.148): mục "DDraw Wrapper" (cnc-ddraw, dd7to9, D7VK) là một phần của bộ. Cài đặt
+      ghi "none" hay "wined3d", còn lúc mở game app tìm chữ "None", nên game DirectDraw không dùng wrapper mở sau một
+      game có wrapper vẫn chạy `ddraw.dll` của game kia.
     - Container đã có bộ DXVK từ bản cũ được giải nén lại một lần ở lần mở game đầu tiên trên bản này.
-    - Khi có file cũ bị thay, `su-kien.txt` ghi "Bộ DXVK: syswow64/d3d10.dll … của bản DXVK trước còn lại, đã thay bằng
-      bản của Wine".
+    - Khi có file cũ bị thay, `su-kien.txt` ghi "Bộ DXVK: syswow64/d3d10.dll … của bộ trước còn lại, đã thay bằng bản
+      của Wine".
 - **`env` và `dllOverrides` của `agvn-profile.json` sửa sau khi thêm game không có tác dụng:** "Thêm game" chỉ chép
   chúng vào biến môi trường của game một lần. Sửa profile sau đó, ở thư mục game hay ở `profiles/<thư mục>`, thì
   `moi-truong.txt` không đổi.
@@ -3253,7 +3333,8 @@ Báo cáo thứ hai của game SRPG Studio, ngày 05–06/11/2026 (POCO, app 0.1
     - Cấp thêm một byte 0: 0/40 tệp lỗi. Không dùng lại vùng nhớ đã giải phóng: 0/40 tệp lỗi.
   - Không đổi tệp .js của game sang `\uXXXX`: đó là sửa game cho vừa app. `jscript.dll` gốc là của Microsoft, app
     không kèm được.
-- **Test:** `AgvnDxvkSetTest` (thay file cũ, file thiếu, Wine x86_64, không có file của Wine), `AgvnProfileEnvTest`
+- **Test:** `AgvnDxvkSetTest` (thay file cũ, file thiếu, Wine x86_64, không có file của Wine, hai game DirectDraw mở
+  xen kẽ), `AgvnProfileEnvTest`
   (thứ profile cho, thay biến, giữ biến người chơi đổi, `WINEDLLOVERRIDES` theo tên DLL, profile sửa sau cùng).
 - **Thử máy:**
   1. Game SRPG Studio của báo cáo, ở container từng chạy DXVK 1.10.3: hết "B-Phese 2". `su-kien.txt` có dòng "Bộ DXVK".
@@ -3261,6 +3342,8 @@ Báo cáo thứ hai của game SRPG Studio, ngày 05–06/11/2026 (POCO, app 0.1
      `WINEDEBUG` trong `moi-truong.txt` là `+msgbox`. Bỏ dòng đó rồi mở lại: `WINEDEBUG` về như cài đặt.
   3. Hồi quy: một game Direct3D 11 và một game Direct3D 9 vẫn chạy. Đổi DXVK sang 1.10.3 bằng Tự sửa lỗi rồi đổi lại:
      cả hai lần đều chạy.
+  4. Hai game DirectDraw cũ, một game đặt DDraw Wrapper "cnc-ddraw", một game để "none", mở xen kẽ: cả hai vẽ như lúc
+     mở một mình. Lần mở game "none", `su-kien.txt` có "Bộ DXVK: syswow64/ddraw.dll của bộ trước còn lại".
 
 ## Game SRPG Studio dừng ở "スクリプトエラー … Syntax error" lúc mở (bản 0.1.81)
 
@@ -4922,6 +5005,18 @@ Báo cáo ngày 27/11/2026: Kim Dung Quần Hiệp Truyện 5 (RPG Maker chạy 
   - `su-kien.txt` ghi "driver OpenGL freedreno của bản này chưa biết GPU Adreno (TM) 825" khi bật theo tên GPU.
   - **Thử máy:** máy Adreno 825 mới cài app (hoặc xóa dữ liệu app): mở một game OpenGL (RPG Maker chạy bằng Wine). Game
     vào ngay, không tắt lần nào. Cập nhật app lên bản sau: game vẫn vào ngay.
+- **Nhớ nhầm máy hỏng driver khi hai container dùng hai driver OpenGL (sau bản 0.1.148), chưa thử máy:**
+  - **Vì sao:** tệp driver OpenGL nằm ở `usr/lib`, mọi container dùng chung, còn dấu "đang cài driver nào" lại ghi riêng
+    trong từng container (`installedOpenGLDriver`). Game ở container kia đổi tệp sang Zink thì game ở container này vẫn
+    tưởng là freedreno. Bộ Zink không có `kgsl` nên cũng ra `failed to load driver: kgsl`, và app nhớ luôn là GPU của máy
+    không chạy được freedreno.
+  - **Sửa:** dấu nằm cạnh tệp (`usr/lib/.agvn-opengl-driver`, `AgvnGlDriver`). App chỉ nhớ "freedreno không mở được" khi
+    tệp đang cài đúng là của freedreno. Lần mở game Windows đầu tiên sau khi cập nhật, app cài lại driver một lần.
+  - Máy có từ hai container đã ghi dấu trở lên có thể đã nhớ nhầm, nên app quên điều đã nhớ đúng một lần để thử lại
+    freedreno (`AgvnOpenGlCheck.forgetMixedUp`). Máy chỉ có một container giữ nguyên điều đã nhớ.
+  - **Test:** `AgvnGlDriverTest` (game của hai container mở xen kẽ, giải nén lỗi, máy nào có thể đã nhớ nhầm).
+  - **Thử máy:** máy Adreno dùng Turnip, một game OpenGL ở Proton 9 (driver Turnip) và một game ở Proton 10 (driver
+    "System"), mở xen kẽ vài lần: cả hai đều lên hình, `moi-truong.txt` của game đầu luôn có `GALLIUM_DRIVER=freedreno`.
 
 ## `"locale"` sửa trong agvn-profile.json sau khi thêm game không có tác dụng (sau bản 0.1.110)
 

@@ -174,7 +174,7 @@
     },
     "dll-no-access": {
       "title": "Game tidak bisa membuka pustaka DLL-nya",
-      "cause": "Game melaporkan \"No access to memory location.\" saat membuka salah satu pustaka (DLL) miliknya, seperti RGSS301.dll dari RPG Maker VX Ace, lalu berhenti. Masalahnya bukan di game: biasanya karena folder game ada di penyimpanan bersama ponsel (Download), tempat Android tidak mengizinkan kode dijalankan langsung dari file, sedangkan Wine baru (Proton 10) membuka pustaka itu dengan cara yang butuh izin ini. Game RPG Maker XP/VX/VX Ace bisa berjalan dengan \"Mode Ringan\", tanpa Wine; untuk game lain coba Wine lama (Proton 9), yang menyalin pustaka ke memori sebelum dijalankan."
+      "cause": "Game melaporkan \"No access to memory location.\" saat membuka salah satu pustaka (DLL) miliknya, seperti RGSS301.dll dari RPG Maker VX Ace, lalu berhenti. Masalahnya bukan di game: biasanya emulator CPU 32-bit (FEXCore) di ponsel tidak bisa menjalankan kode pustaka itu, padahal di Windows berjalan normal. Game RPG Maker XP/VX/VX Ace bisa berjalan dengan \"Mode Ringan\", tanpa Wine; untuk game lain, atau jika \"Mode Ringan\" tidak berhasil, coba WOWBox64, emulator 32-bit lain yang tersedia di aplikasi, lalu Wine lama (Proton 9)."
     },
     "bad-exe": {
       "title": "Format file exe game salah",

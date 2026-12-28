@@ -7,8 +7,10 @@ import java.io.RandomAccessFile;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * Where a crash Unity caught is read from ({@link AgvnUnityCrash}): the end of the game's Unity log written in the
@@ -24,11 +26,19 @@ final class AgvnUnityCrashFiles {
 
     /** The crash a Unity log of the session (written since {@code sinceMs}) holds, as AgvnUnityCrash.describe says. */
     static String inLogs(List<File> logs, long sinceMs) {
+        return inLogs(logs, sinceMs, Collections.emptyMap());
+    }
+
+    /** As {@link #inLogs(List, long)}; not a crash that a log of {@code lengths} did not hold yet at that length. */
+    static String inLogs(List<File> logs, long sinceMs, Map<File, Long> lengths) {
         for (File log : logs) {
             if (!session(log, sinceMs)) continue;
             try {
                 String crash = AgvnUnityCrash.describe(tail(log));
-                if (crash != null) return crash;
+                if (crash == null) continue;
+                Long length = lengths.get(log);
+                if (length == null || AgvnUnityCrash.crashed(tail(log, length))) return crash;
+                AgvnSessionLog.event(crash + " lúc app đang đóng game: không tính là lỗi");
             } catch (IOException ignored) {
                 // a log less to read
             }
@@ -89,9 +99,15 @@ final class AgvnUnityCrashFiles {
 
     /** The end of {@code log}, up to {@link #TAIL_BYTES}, a line each (Unity ends some lines with "\r\r\n"). */
     static List<String> tail(File log) throws IOException {
+        return tail(log, Long.MAX_VALUE);
+    }
+
+    /** As {@link #tail(File)}, of the first {@code length} bytes. */
+    private static List<String> tail(File log, long length) throws IOException {
         try (RandomAccessFile in = new RandomAccessFile(log, "r")) {
-            byte[] buf = new byte[(int) Math.min(in.length(), TAIL_BYTES)];
-            in.seek(in.length() - buf.length);
+            long end = Math.min(in.length(), length);
+            byte[] buf = new byte[(int) Math.min(end, TAIL_BYTES)];
+            in.seek(end - buf.length);
             in.readFully(buf);
             return Arrays.asList(new String(buf, StandardCharsets.UTF_8).split("\r*\n"));
         }
