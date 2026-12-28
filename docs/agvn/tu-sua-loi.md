@@ -6012,3 +6012,27 @@ với `TypeError: mCrypto.scryptSync is not a function`.
 - **Thử máy:** (1) máy Gen 6: mở một game DX11; `thiet-bi.txt` ghi "System ok · turnip26.2.0 lỗi". (2) Vẫn máy đó: cài
   zip Banners-AIO ở màn "Driver GPU Adrenotools", chọn cho game, mở lại. (3) POCO F8 Pro: danh sách driver vẫn không có
   System, game vẫn chạy bằng Turnip.
+
+## Android 17 QPR3: app tắt ngay khi mở (sau bản 0.1.148)
+
+- **Yêu cầu (28/12/2026):** trên Android 17 QPR3 bản thử, các app cùng gốc văng ngay lúc mở (liblinkernsbypass issue 5,
+  GameNative PR 2520). App này mang đúng đoạn mã đó. Chưa có báo cáo nào từ người chơi AGVN Player.
+- **Nguyên nhân:** `linkernsbypass`, phần của libadrenotools để nạp Turnip, đi tìm hàm mở thư viện nội bộ của Android ngay
+  lúc thư viện được nạp, tức là ở mọi lần mở app, dùng Turnip hay không. CPU đời mới chặn cú nhảy lạ vào các trang mã
+  của Android (BTI), và đoạn mã gỡ chặn nhầm trang: trang của một biến, không phải trang của hàm. Trước giờ hàm đó nằm
+  cùng trang với `dlopen`, vốn đã được gỡ, nên không sao; Android 17 QPR3 để nó ở trang khác, và app nhận SIGILL.
+- **Sửa (`app/src/main/cpp/agvn/adrenotools.cmake`):** bản vá công khai: chỉ tìm hàm ở lần dùng đầu tiên, gỡ chặn đúng
+  trang. Máy không cho gỡ thì coi như không nạp được driver riêng, không văng. Thư mục `adrenotools` (git submodule) giữ
+  nguyên: CMake vá bản chép trong thư mục dựng, và dừng lại nếu mã gốc đã khác.
+- **Năm tệp có đoạn mã này:** `libwinlator.so`, `libvulkan_renderer.so`, `libhook_impl.so` trong APK, dựng cùng app; và
+  `libadrenotools.so`, `libhook_impl.so` trong `graphics_driver/wrapper.tzst`, thứ mọi game Windows nạp. Dựng lại hai tệp
+  sau: `scripts/agvn/adrenotools/build-wrapper-libs.py`.
+- **Máy đang dùng:** lần mở game Windows đầu tiên sau khi cập nhật, app bung lại ba gói đồ họa (khoảng 73 MB), vì tên dấu
+  trong `XServerDisplayActivity` đã đổi. Dấu giờ chỉ được ghi khi bung đủ: máy hết chỗ giữa chừng thì lần sau bung lại,
+  trước đây thì thiếu tệp mãi. Đổi một trong ba gói mà quên đổi tên dấu thì `AgvnWrapperPackageTest` báo.
+- **Đã thử trên PC:** `scripts/agvn/adrenotools/test-android17.py` chạy chính mã máy ARM64 của cả năm tệp với một
+  `libdl.so` giả. Tệp cũ nhận SIGILL ở `libdl.so+0x1058`, đúng chỗ trong báo cáo công khai; tệp mới nạp được, tìm được
+  hàm với cả hai cách xếp trang, và khi máy không cho gỡ chặn thì báo không nạp được.
+- **Thử máy:** (1) Pixel dùng Android 17 QPR3: app mở được, vào được một game. (2) POCO F8 Pro cập nhật đè lên bản cũ: ba
+  game DirectX và một game OpenGL vẫn chạy, `thiet-bi.txt` vẫn ghi Turnip nạp được. (3) Một máy Mali: game vẫn chạy bằng
+  driver của máy.
