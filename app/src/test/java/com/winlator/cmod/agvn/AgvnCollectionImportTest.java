@@ -106,8 +106,8 @@ public class AgvnCollectionImportTest {
         String folder = "/storage/emulated/0/Download/My Collection";
         File dir = new File(folder);
         AgvnLibraryIndex library = new AgvnLibraryIndex(Collections.emptyList());
-        AgvnLibraryIndex.Existing imported = new AgvnLibraryIndex.Existing(null, "My Collection");
-        AgvnLibraryIndex.Existing byHand = new AgvnLibraryIndex.Existing(null, "game2");
+        AgvnLibraryIndex.Existing imported = new AgvnLibraryIndex.Existing(null, "My Collection", "");
+        AgvnLibraryIndex.Existing byHand = new AgvnLibraryIndex.Existing(null, "game2", "");
         library.add(folder, "\"" + folder + "/game1.exe\"", imported);
         library.add("", "\"" + folder + "/game2.exe\"", byHand);
         assertSame(imported, library.find(dir, "game1.exe"));

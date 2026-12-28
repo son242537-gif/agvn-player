@@ -254,22 +254,12 @@ public final class AgvnGameImporter {
         shortcut.putExtra(EXTRA_ENGINE, c.engine.name());
         shortcut.putExtra("lc_all", AgvnLocale.forGame(p, c.engine, c.gameDir.getName(), c.exe));
         shortcut.putExtra(AgvnProfileLocale.EXTRA, AgvnProfileLocale.record(p.locale)); // followed when edited later
-        File index = AgvnHtmlGame.indexFor(c.gameDir, c.engine);
-        // a player who picked "Chạy bằng Windows" keeps it on re-import unless the profile decides
-        // (a game without an .exe cannot have picked Windows)
-        boolean pickedWine = p.runner == null && AgvnHtmlGame.RUNNER_WINE.equals(shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER))
-                && new File(c.gameDir, c.exe).isFile();
-        boolean html = AgvnHtmlGame.useHtml(p, index) && !pickedWine;
-        boolean renpy = !html && !pickedWine && AgvnRenpyGame.useRenpy(p, c.engine, c.gameDir);
-        boolean rgss = !html && !renpy && !pickedWine && AgvnRgssGame.useRgss(p, c.engine, c.gameDir);
-        boolean godot = !html && !renpy && !rgss && !pickedWine && AgvnGodotLight.useGodot(p, c.engine, new File(c.gameDir, c.exe));
-        // RPG Maker 2000/2003 on EasyRPG Player; a game added before it had "Chạy nhẹ" stays on Wine (AgvnLightRecheck)
-        boolean easyRpg = !html && !renpy && !rgss && !godot && !pickedWine
-                && AgvnEasyRpgGame.useEasyRpg(p, c.engine, c.gameDir);
-        shortcut.putExtra(AgvnHtmlGame.EXTRA_RUNNER, html ? AgvnHtmlGame.RUNNER_HTML : renpy ? AgvnHtmlGame.RUNNER_RENPY
-                : rgss ? AgvnHtmlGame.RUNNER_RGSS : godot ? AgvnHtmlGame.RUNNER_GODOT
-                : easyRpg ? AgvnHtmlGame.RUNNER_EASYRPG : pickedWine ? AgvnHtmlGame.RUNNER_WINE : null);
-        shortcut.putExtra(AgvnHtmlGame.EXTRA_INDEX, html ? index.getAbsolutePath() : null);
+        String now = shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER);
+        File exe = new File(c.gameDir, c.exe);
+        AgvnRunMode.Light light = AgvnRunMode.atImport(p, c.engine, c.gameDir, exe, now);
+        shortcut.putExtra(AgvnHtmlGame.EXTRA_RUNNER, light != null ? light.runner
+                : AgvnRunMode.keepsWindows(p, exe, now) ? AgvnHtmlGame.RUNNER_WINE : null);
+        shortcut.putExtra(AgvnHtmlGame.EXTRA_INDEX, light != null ? light.index : null);
     }
 
     /**

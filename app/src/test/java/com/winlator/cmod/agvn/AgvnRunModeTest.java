@@ -48,6 +48,44 @@ public class AgvnRunModeTest {
         assertNull(AgvnRunMode.lightFor(profile, GameExeResolver.Engine.RPGMAKER_MV, dir, new File(dir, "Game.exe")));
     }
 
+    private File game(String folder, Object... files) throws Exception {
+        File dir = tmp.newFolder(folder);
+        for (int i = 0; i < files.length; i += 2) {
+            File f = new File(dir, (String) files[i]);
+            f.getParentFile().mkdirs();
+            Object content = files[i + 1];
+            java.nio.file.Files.write(f.toPath(), content instanceof byte[] ? (byte[]) content : ((String) content).getBytes());
+        }
+        return dir;
+    }
+
+    /** The runner "Thêm game" gives the game of {@code dir}, as its preview says it; null for Windows. */
+    private static String added(File dir, String runnerNow) throws Exception {
+        AgvnGameImporter.Candidate c = AgvnGameImporter.load(dir);
+        AgvnRunMode.Light light = AgvnRunMode.atImport(c.profile, c.engine, dir, new File(dir, c.exe), runnerNow);
+        return light != null ? light.runner : null;
+    }
+
+    /** The preview named four kinds of "Chạy nhẹ" game one by one and left RPG Maker 2000/2003 out. */
+    @Test
+    public void theImporterAndItsPreviewAskTheSameForEveryKindOfGame() throws Exception {
+        File easyRpg = game("RM2k", "RPG_RT.exe", "MZ", "RPG_RT.ldb", "", "RPG_RT.lmt", "");
+        assertEquals(AgvnHtmlGame.RUNNER_EASYRPG, added(easyRpg, null));
+        assertEquals(AgvnHtmlGame.RUNNER_HTML, added(game("MV", "Game.exe", "MZ", "www/index.html", "", "www/js/rpg_core.js", ""), null));
+        assertEquals(AgvnHtmlGame.RUNNER_HTML, added(game("Tyrano", "Game.exe", "MZ", "index.html", "", "tyrano/x", ""), null));
+        assertEquals(AgvnHtmlGame.RUNNER_RGSS, added(game("Ace", "Game.exe", "MZ", "Game.ini",
+                "[Game]\nLibrary=System\\RGSS301.dll\nRTP=RPGVXAce\n", "Game.rgss3a", ""), null));
+        assertEquals(AgvnHtmlGame.RUNNER_GODOT, added(game("Godot", "Game.exe", "MZ", "Game.pck",
+                AgvnGodotLightTest.game(2, 2, "main.gd", "extends Node".getBytes())), null));
+        assertNull(added(game("Unity", "Game.exe", "MZ", "UnityPlayer.dll", ""), null));
+        assertNull(added(game("Kiri", "Game.exe", "MZ", "data.xp3", ""), null));
+
+        assertNull("the player's Windows stays", added(easyRpg, AgvnHtmlGame.RUNNER_WINE));
+        assertEquals(AgvnHtmlGame.RUNNER_EASYRPG, added(easyRpg, ""));
+        File phone = game("RM2k phone", "RPG_RT.ldb", "", "RPG_RT.lmt", "");
+        assertEquals("no exe to run on Windows", AgvnHtmlGame.RUNNER_EASYRPG, added(phone, AgvnHtmlGame.RUNNER_WINE));
+    }
+
     @Test
     public void anUnknownEngineNameIsNoEngine() {
         assertEquals(GameExeResolver.Engine.UNKNOWN, AgvnRunMode.engine(""));

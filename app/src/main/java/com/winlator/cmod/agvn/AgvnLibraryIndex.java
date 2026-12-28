@@ -19,10 +19,13 @@ public final class AgvnLibraryIndex {
     public static final class Existing {
         public final Container container;
         public final String name;
+        /** How it runs now ({@link AgvnHtmlGame#EXTRA_RUNNER}). */
+        final String runner;
 
-        Existing(Container container, String name) {
+        Existing(Container container, String name, String runner) {
             this.container = container;
             this.name = name;
+            this.runner = runner;
         }
     }
 
@@ -31,7 +34,8 @@ public final class AgvnLibraryIndex {
     private final List<Existing> exeOwners = new ArrayList<>();
 
     public AgvnLibraryIndex(List<Shortcut> shortcuts) {
-        for (Shortcut s : shortcuts) add(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR), s.path, new Existing(s.container, s.name));
+        for (Shortcut s : shortcuts) add(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR), s.path,
+                new Existing(s.container, s.name, s.getExtra(AgvnHtmlGame.EXTRA_RUNNER)));
     }
 
     /** One shortcut: its AGVN game folder ("" for one made by hand) and the path of its Exec line. */
