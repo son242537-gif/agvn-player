@@ -130,6 +130,12 @@ final class AgvnWarningBar {
         }
     }
 
+    /** Puts the bar, if one is up, over what came into the window after it ({@link AgvnPausedCover}). */
+    static void toFront(Activity activity) {
+        View bar = activity.getWindow().getDecorView().findViewWithTag(TAG);
+        if (bar != null) bar.bringToFront();
+    }
+
     static boolean isUp(Activity activity) {
         return activity.getWindow().getDecorView().findViewWithTag(TAG) != null;
     }
