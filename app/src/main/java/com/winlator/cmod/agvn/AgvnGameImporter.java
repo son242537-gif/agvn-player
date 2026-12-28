@@ -3,6 +3,7 @@ package com.winlator.cmod.agvn;
 
 import android.content.Context;
 import android.os.Environment;
+import android.util.Log;
 
 import com.winlator.cmod.SettingsFragment;
 import com.winlator.cmod.container.Container;
@@ -14,6 +15,9 @@ import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -38,13 +42,17 @@ public final class AgvnGameImporter {
         public final String variant;
         /** A KiriKiri game's own size ("1280x720"), or null when unknown. */
         public final String gameSize;
+        /** What was wrong in the folder's own profile and is not used ("env.A B"), empty when all of it was right. */
+        final Collection<String> wrong;
 
-        Candidate(File gameDir, AgvnProfile profile, String exe, GameExeResolver.Engine engine, String variant) {
+        Candidate(File gameDir, AgvnProfile profile, String exe, GameExeResolver.Engine engine, String variant,
+                  Collection<String> wrong) {
             this.gameDir = gameDir;
             this.profile = profile;
             this.exe = exe;
             this.engine = engine;
             this.variant = variant;
+            this.wrong = wrong;
             this.gameSize = engine == GameExeResolver.Engine.KIRIKIRI ? AgvnKirikiri.gameSize(gameDir) : null;
         }
     }
@@ -118,23 +126,35 @@ public final class AgvnGameImporter {
      * to start instead (one game of several, or picked by hand); its name gets the exe's ("Collection - game2").
      */
     public static Candidate load(File gameDir, AgvnProfileCatalog catalog, String variant) throws AgvnProfileException {
-        File profileFile = new File(gameDir, AgvnProfile.FILE_NAME);
-        AgvnProfile profile;
-        // an empty file says nothing (a download or an unpacking cut short left one, a player's report of 13/12/2026:
-        // "Không đọc được file agvn-profile.json", and the game could not be added): the game is added as one without
-        String json = profileFile.isFile() ? FileUtils.readString(profileFile) : null;
-        if (json != null && !json.trim().isEmpty()) {
-            profile = AgvnProfile.parse(json);
-        } else {
-            profile = catalog.find(gameDir);
-            if (profile == null) profile = AgvnProfile.defaultFor(AgvnGameTitle.folderName(gameDir));
-        }
+        Map<String, String> wrong = new LinkedHashMap<>();
+        AgvnProfile profile = profileFor(gameDir, catalog, wrong);
+        if (profile == null) profile = AgvnProfile.defaultFor(AgvnGameTitle.folderName(gameDir));
+        if (!wrong.isEmpty()) Log.w("AGVN", gameDir + ": left out of its profile: " + wrong);
         if (variant != null) {
             profile.exe = variant;
             profile.name = AgvnGameTitle.ofExe(gameDir, profile.name, variant);
         }
-        String exe = AgvnProfileValidator.validate(profile, gameDir);
-        return new Candidate(gameDir, profile, exe, GameExeResolver.detectEngine(gameDir), variant);
+        try {
+            String exe = AgvnProfileValidator.validate(profile, gameDir);
+            return new Candidate(gameDir, profile, exe, GameExeResolver.detectEngine(gameDir), variant, wrong.keySet());
+        } catch (AgvnProfileException e) {
+            // no exe to start: the one the profile names, not copied yet, was left out of it as wrong
+            if (wrong.isEmpty()) throw e;
+            throw new AgvnProfileException(e.getMessage() + "\n\n" + String.join("\n", wrong.values()));
+        }
+    }
+
+    /**
+     * The folder's own agvn-profile.json without its wrong entries, told in {@code wrong} ({@link AgvnProfileMend}),
+     * else a matching bundled profile; null for neither.
+     */
+    static AgvnProfile profileFor(File gameDir, AgvnProfileCatalog catalog, Map<String, String> wrong) {
+        File file = new File(gameDir, AgvnProfile.FILE_NAME);
+        // an empty file says nothing (a download or an unpacking cut short left one, a player's report of 13/12/2026:
+        // "Không đọc được file agvn-profile.json", and the game could not be added): the game is added as one without
+        String json = file.isFile() ? FileUtils.readString(file) : null;
+        AgvnProfile own = json != null && !json.trim().isEmpty() ? AgvnProfileMend.read(json, gameDir, wrong) : null;
+        return own != null ? own : catalog.find(gameDir);
     }
 
     /** Creates (or replaces) the shortcut in {@code container}; returns the .desktop file. */
@@ -148,7 +168,8 @@ public final class AgvnGameImporter {
         File desktopFile = new File(desktopDir, name + ".desktop");
         // what the player set, before the entry and its profile copy are written anew: kept below (AgvnReimport)
         Map<String, String> old = AgvnReimport.extras(desktopFile);
-        Map<String, String> gave = AgvnReimport.profileSettings(old.get(EXTRA_PROFILE_PATH));
+        AgvnProfile was = AgvnReimport.profile(old.get(EXTRA_PROFILE_PATH));
+        Map<String, String> gave = was != null ? AgvnReimport.given(old, was, DeviceTierManager.getRules(ctx)) : Collections.emptyMap();
         if (old.isEmpty()) old = AgvnSavedConfig.load(AgvnSavedConfig.root(), c.gameDir, c.exe); // "Lưu hồ sơ game"
         File profileDir = new File(getProfilesRoot(), name);
         profileDir.mkdirs();

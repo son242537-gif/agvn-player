@@ -17,4 +17,12 @@
     <string name="agvn_nc_passwords_forget">ลบรหัสผ่านที่จำไว้ไหม</string>
     <string name="agvn_nc_passwords_forget_message">ครั้งต่อไปที่เจอไฟล์บีบอัดที่มีรหัสผ่าน คุณต้องใส่รหัสผ่านใหม่</string>
     <string name="agvn_nc_fix_update_entry">อัปเดตเกมนี้ด้วยการตั้งค่าที่แอปเลือกให้</string>
+    <string name="agvn_nc_profile_wrong">ไฟล์การตั้งค่าที่มากับเกมนี้มีบางจุดผิด (%1$s) แอปจะข้ามจุดนั้นและใช้ส่วนที่เหลือ</string>
+    <string name="agvn_nc_profile_new_title">มีการตั้งค่าใหม่สำหรับเกม</string>
+    <string name="agvn_nc_profile_new">อัปเดตการตั้งค่าของ %1$s ไหม สิ่งที่คุณปรับเองจะยังเหมือนเดิม</string>
+    <string name="agvn_nc_profile_keep">ใช้แบบเดิม</string>
+    <string name="agvn_nc_profile_done">อัปเดตการตั้งค่าของ %1$s แล้ว ถ้าเกมเล่นได้แย่ลง คุณย้อนกลับได้ที่นี่ หรือภายหลังใน \"%2$s\"</string>
+    <string name="agvn_nc_profile_undo">ย้อนกลับ</string>
+    <string name="agvn_nc_profile_undone">การตั้งค่าของ %1$s กลับเป็นเหมือนก่อนอัปเดตแล้ว</string>
+    <string name="agvn_nc_fix_undo_profile">กลับไปใช้การตั้งค่าก่อนอัปเดต</string>
 </resources>

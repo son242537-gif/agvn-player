@@ -29,7 +29,7 @@ import java.util.Set;
 final class AgvnFixes {
     /** Fixes that change no game setting: offered every time. */
     private static final List<String> ALWAYS = Arrays.asList("send-logs", "power-save-settings", "app-settings",
-            AgvnOldEntry.FIX);
+            AgvnOldEntry.FIX, AgvnProfileUpdate.FIX);
     /** Fixes of Wine's settings: none of them changes a "Chạy nhẹ" game. */
     private static final List<String> WINE_ONLY = Arrays.asList("restore-good", "reset", "dxvk-other", "dxvk-old", "dxvk-arm64ec",
             "driver-other", "wined3d", "godot-renderer", "godot-angle", "godot-undo", "render-gmem", "render-auto",
@@ -87,6 +87,9 @@ final class AgvnFixes {
         // an entry without the settings the app gives a game of its kind: these first (AgvnOldEntry)
         Fix update = windows && changesSettings(finding.fixes()) ? AgvnOldEntry.fix(a, s) : null;
         if (update != null) fixes.add(0, update);
+        // the list's newer profile was taken: the settings from before it (AgvnProfileUpdate)
+        Fix undo = changesSettings(finding.fixes()) ? AgvnProfileUpdate.fix(a, state) : null;
+        if (undo != null) fixes.add(0, undo);
         return fixes;
     }
 

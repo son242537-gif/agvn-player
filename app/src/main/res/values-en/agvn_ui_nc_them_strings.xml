@@ -17,4 +17,12 @@
     <string name="agvn_nc_passwords_forget">Delete the remembered passwords?</string>
     <string name="agvn_nc_passwords_forget_message">Next time an archive has a password, you will have to enter it again.</string>
     <string name="agvn_nc_fix_update_entry">Update this game with the settings the app picks for it</string>
+    <string name="agvn_nc_profile_wrong">The settings file that came with this game has a mistake (%1$s). The app skips it and uses the rest.</string>
+    <string name="agvn_nc_profile_new_title">New settings for your games</string>
+    <string name="agvn_nc_profile_new">Update the settings for %1$s? What you changed yourself stays the same.</string>
+    <string name="agvn_nc_profile_keep">Keep as is</string>
+    <string name="agvn_nc_profile_done">Settings updated for %1$s. If a game runs worse, you can go back here, or later in \"%2$s\".</string>
+    <string name="agvn_nc_profile_undo">Go back</string>
+    <string name="agvn_nc_profile_undone">The settings of %1$s are back to what they were before the update.</string>
+    <string name="agvn_nc_fix_undo_profile">Go back to the settings from before the update</string>
 </resources>

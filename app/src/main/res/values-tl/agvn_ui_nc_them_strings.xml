@@ -17,4 +17,12 @@
     <string name="agvn_nc_passwords_forget">Burahin ang mga natandaang password?</string>
     <string name="agvn_nc_passwords_forget_message">Sa susunod na archive na may password, kailangan mo itong ilagay ulit.</string>
     <string name="agvn_nc_fix_update_entry">I-update ang game na ito gamit ang config na pinili ng app</string>
+    <string name="agvn_nc_profile_wrong">May mali sa config file na kasama ng game na ito (%1$s). Lalaktawan ito ng app at gagamitin pa rin ang iba.</string>
+    <string name="agvn_nc_profile_new_title">May bagong config para sa game</string>
+    <string name="agvn_nc_profile_new">I-update ang config ng %1$s? Mananatili ang mga binago mo mismo.</string>
+    <string name="agvn_nc_profile_keep">Hayaan na lang</string>
+    <string name="agvn_nc_profile_done">Na-update na ang config ng %1$s. Kung mas pumangit ang takbo ng game, puwede mo itong ibalik dito, o sa \"%2$s\" mamaya.</string>
+    <string name="agvn_nc_profile_undo">Ibalik sa dati</string>
+    <string name="agvn_nc_profile_undone">Naibalik na ang config ng %1$s sa dati bago ang update.</string>
+    <string name="agvn_nc_fix_undo_profile">Gamitin ulit ang config bago ang update</string>
 </resources>

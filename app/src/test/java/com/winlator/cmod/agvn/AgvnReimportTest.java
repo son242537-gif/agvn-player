@@ -63,6 +63,79 @@ public class AgvnReimportTest {
         assertTrue("a new game: nothing", AgvnReimport.kept(Collections.emptyMap(), gave).isEmpty());
     }
 
+    private static final DeviceTierRules RULES = DeviceTierRules.parse(null);
+
+    /** An Unreal game's entry on a phone of the middle, as the import writes it from {@code p}. */
+    private static Map<String, String> imported(AgvnProfile p) {
+        Map<String, String> entry = new HashMap<>();
+        entry.put(AgvnGameImporter.EXTRA_ENGINE, "UNREAL");
+        entry.put(AgvnGameImporter.EXTRA_TIER, "TRUNG_BINH");
+        entry.put(AgvnLayouts.EXTRA_AUTO, "1");
+        entry.putAll(AgvnReimport.given(entry, p, RULES));
+        return entry;
+    }
+
+    private static AgvnProfile profile(String entries) throws Exception {
+        return AgvnProfile.parse("{\"schemaVersion\":1,\"name\":\"G\"" + entries + "}");
+    }
+
+    @Test
+    public void whatTheFormerProfileGaveFollowsTheNewOne() throws Exception {
+        AgvnProfile old = profile(",\"resolution\":\"1280x720\",\"settings\":{\"audioDriver\":\"alsa\"}");
+        AgvnProfile now = profile(",\"resolution\":\"960x544\",\"fpsLimit\":60,\"texturePool\":512,\"controls\":\"action\"");
+        Map<String, String> entry = imported(old);
+        assertEquals("1280x720", entry.get("screenSize"));
+        assertEquals("the phone's strength says", "30", entry.get("nativeFpsLimit"));
+        assertEquals("9000", entry.get(AgvnLayouts.EXTRA_PROFILE));
+        // added again: nothing of it is the player's
+        assertTrue(AgvnReimport.kept(entry, AgvnReimport.given(entry, old, RULES)).isEmpty());
+        // the list's newer profile, on the entry as it is
+        Map<String, String> to = AgvnReimport.changes(entry, AgvnReimport.given(entry, old, RULES), AgvnReimport.given(entry, now, RULES));
+        assertEquals("960x544", to.get("screenSize"));
+        assertEquals("60", to.get("nativeFpsLimit"));
+        assertEquals("512", to.get(AgvnGameImporter.EXTRA_TEXTURE_POOL));
+        assertEquals("action", to.get(AgvnLayouts.EXTRA_KIND));
+        assertEquals("9004", to.get(AgvnLayouts.EXTRA_PROFILE));
+        assertEquals("the new one has none: gone", "", to.get("audioDriver"));
+        assertEquals("nothing else", 6, to.size());
+    }
+
+    @Test
+    public void whatThePlayerChangedStaysWithANewProfile() throws Exception {
+        AgvnProfile old = profile(",\"resolution\":\"1280x720\",\"settings\":{\"audioDriver\":\"alsa\"}");
+        AgvnProfile now = profile(",\"resolution\":\"960x544\",\"fpsLimit\":60,\"controls\":\"action\",\"settings\":{\"audioDriver\":\"pulseaudio\",\"dxwrapper\":\"wined3d\"}");
+        Map<String, String> entry = imported(old);
+        entry.put("screenSize", "1600x900");
+        entry.put("audioDriver", "alsa-reflector");
+        entry.put(AgvnLayouts.EXTRA_PROFILE, "9002"); // AGVN's keys for RPGs, picked by the player
+        entry.remove(AgvnLayouts.EXTRA_AUTO);
+        Map<String, String> gave = AgvnReimport.given(entry, old, RULES);
+        Map<String, String> to = AgvnReimport.changes(entry, gave, AgvnReimport.given(entry, now, RULES));
+        assertEquals("only what they left alone", "{nativeFpsLimit=60, dxwrapper=wined3d}", new java.util.TreeMap<>(to).descendingMap().toString());
+        // added again: the same, and their keys are not taken for AGVN's own pick at the next start
+        Map<String, String> kept = AgvnReimport.kept(entry, gave);
+        assertEquals("1600x900", kept.get("screenSize"));
+        assertEquals("alsa-reflector", kept.get("audioDriver"));
+        assertEquals("9002", kept.get(AgvnLayouts.EXTRA_PROFILE));
+        assertEquals("", kept.get(AgvnLayouts.EXTRA_AUTO));
+        assertFalse(kept.containsKey("nativeFpsLimit"));
+    }
+
+    @Test
+    public void aStepOfDoHoaThePlayerChoseStaysWhole() throws Exception {
+        AgvnProfile old = profile(""), now = profile(",\"resolution\":\"1600x900\",\"fpsLimit\":60");
+        Map<String, String> entry = imported(old);
+        entry.put(AgvnQuality.EXTRA_QUALITY, "MEDIUM"); // the very values their phone's strength gives
+        Map<String, String> gave = AgvnReimport.given(entry, old, RULES);
+        assertTrue(AgvnReimport.changes(entry, gave, AgvnReimport.given(entry, now, RULES)).isEmpty());
+        Map<String, String> kept = AgvnReimport.kept(entry, gave);
+        for (String key : new String[]{"screenSize", "nativeFpsLimit", AgvnGameImporter.EXTRA_TEXTURE_POOL, AgvnGameImporter.EXTRA_TIER})
+            assertEquals(key, entry.get(key), kept.get(key));
+        entry.put(AgvnQuality.EXTRA_QUALITY, "AUTO");
+        assertEquals("1600x900", AgvnReimport.changes(entry, AgvnReimport.given(entry, old, RULES),
+                AgvnReimport.given(entry, now, RULES)).get("screenSize"));
+    }
+
     @Test
     public void savedForWhenTheGameIsAddedAgain() throws Exception {
         File root = tmp.newFolder("game-configs"), game = tmp.newFolder("KAMEKO");

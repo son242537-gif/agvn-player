@@ -17,4 +17,12 @@
     <string name="agvn_nc_passwords_forget">Xóa mật khẩu đã nhớ?</string>
     <string name="agvn_nc_passwords_forget_message">Lần sau gặp tệp nén có mật khẩu, bạn sẽ phải nhập lại.</string>
     <string name="agvn_nc_fix_update_entry">Cập nhật game này theo cấu hình app chọn sẵn</string>
+    <string name="agvn_nc_profile_wrong">Tệp cấu hình đi kèm game có chỗ ghi sai (%1$s). App bỏ qua chỗ đó, phần còn lại vẫn dùng.</string>
+    <string name="agvn_nc_profile_new_title">Có cấu hình mới cho game</string>
+    <string name="agvn_nc_profile_new">Cập nhật cấu hình cho %1$s? Những gì bạn đã tự chỉnh vẫn giữ nguyên.</string>
+    <string name="agvn_nc_profile_keep">Giữ như cũ</string>
+    <string name="agvn_nc_profile_done">Đã cập nhật cấu hình cho %1$s. Nếu game chạy kém hơn, bạn có thể trả về như cũ ở đây, hoặc sau này trong \"%2$s\".</string>
+    <string name="agvn_nc_profile_undo">Trả về như cũ</string>
+    <string name="agvn_nc_profile_undone">Đã trả cấu hình của %1$s về như trước khi cập nhật.</string>
+    <string name="agvn_nc_fix_undo_profile">Dùng lại cấu hình trước lần cập nhật</string>
 </resources>

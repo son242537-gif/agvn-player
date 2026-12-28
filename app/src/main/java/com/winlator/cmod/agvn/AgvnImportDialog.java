@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
  */
 public final class AgvnImportDialog {
     /** One import at a time, in tap order. */
-    private static final ExecutorService IO = Executors.newSingleThreadExecutor();
+    static final ExecutorService IO = Executors.newSingleThreadExecutor();
 
     private AgvnImportDialog() {}
 
@@ -107,6 +107,8 @@ public final class AgvnImportDialog {
             if (eff.texturePool > availableRamMb(activity))
                 msg.append('\n').append(activity.getString(R.string.agvn_import_pool_warning)).append('\n');
         }
+        if (!candidate.wrong.isEmpty())
+            msg.append('\n').append(activity.getString(R.string.agvn_nc_profile_wrong, String.join(", ", candidate.wrong))).append('\n');
         new AlertDialog.Builder(activity)
                 .setTitle(p.name)
                 .setMessage(msg.toString().trim())

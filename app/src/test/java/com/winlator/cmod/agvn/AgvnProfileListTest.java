@@ -43,7 +43,8 @@ public class AgvnProfileListTest {
         String generic = "{\"id\":\"g\",\"profile\":{\"exe\":\"Game.exe\"}}";
         // a slip of the hand: "profiles"
         String noProfile = "{\"id\":\"n\",\"match\":[\"a/b.exe\"],\"profiles\":{\"fpsLimit\":30}}";
-        String[] refused = {list(0, UE), list(9), list(9, generic), list(9, UE, noProfile),
+        assertEquals("the slip's game is passed by, the others are kept", 1, AgvnProfileList.accept(list(9, UE, noProfile), 1).size());
+        String[] refused = {list(0, UE), list(9), list(9, generic), list(9, noProfile),
                 "{\"schemaVersion\":2,\"catalogVersion\":9,"
                 + "\"entries\":[" + UE + "]}", list(9, UE).substring(0, 60), "<html>Not Found</html>", ""};
         for (String json : refused) {
@@ -51,8 +52,8 @@ public class AgvnProfileListTest {
                 AgvnProfileList.accept(json, 1);
                 fail("kept: " + json);
             } catch (AgvnProfileException expected) {
-                // no version, no game, a name many games share, an entry with no profile, another format, cut off,
-                // not a list
+                // no version, no game, none but a name many games share or an entry with no profile, another format,
+                // cut off, not a list
             }
         }
     }

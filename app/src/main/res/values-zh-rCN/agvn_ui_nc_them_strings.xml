@@ -17,4 +17,12 @@
     <string name="agvn_nc_passwords_forget">删除已记住的密码？</string>
     <string name="agvn_nc_passwords_forget_message">下次遇到有密码的压缩包时，需要重新输入。</string>
     <string name="agvn_nc_fix_update_entry">用应用选好的配置更新这个游戏</string>
+    <string name="agvn_nc_profile_wrong">游戏自带的配置文件有写错的地方（%1$s）。应用会跳过它，其余部分照常使用。</string>
+    <string name="agvn_nc_profile_new_title">游戏有新的配置</string>
+    <string name="agvn_nc_profile_new">要更新 %1$s 的配置吗？你自己改过的设置保持不变。</string>
+    <string name="agvn_nc_profile_keep">保持原样</string>
+    <string name="agvn_nc_profile_done">已更新 %1$s 的配置。如果游戏运行得更差，可以在这里恢复，也可以以后在“%2$s”里恢复。</string>
+    <string name="agvn_nc_profile_undo">恢复原样</string>
+    <string name="agvn_nc_profile_undone">%1$s 的配置已恢复到更新之前。</string>
+    <string name="agvn_nc_fix_undo_profile">改回更新之前的配置</string>
 </resources>

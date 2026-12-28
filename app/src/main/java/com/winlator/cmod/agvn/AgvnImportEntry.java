@@ -6,11 +6,11 @@ import android.os.Environment;
 
 import com.winlator.cmod.R;
 import com.winlator.cmod.container.ContainerManager;
-import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -114,28 +114,11 @@ public final class AgvnImportEntry {
     /** The folder's game, one row per game when it holds several, or only the row of {@code picked} (an exe name). */
     static List<AgvnImportEntry> build(Context ctx, File dir, AgvnLibraryIndex library, AgvnProfileCatalog catalog,
                                                String picked) {
-        File profileFile = new File(dir, AgvnProfile.FILE_NAME);
-        boolean hasProfile = profileFile.isFile();
+        AgvnProfile p = AgvnGameImporter.profileFor(dir, catalog, new HashMap<>()); // what is wrong in it: the preview says
+        boolean hasProfile = p != null;
         GameExeResolver.Engine engine = GameExeResolver.detectEngine(dir);
-        String title = null;
-        String exe = null;
-        if (hasProfile) {
-            try {
-                AgvnProfile p = AgvnProfile.parse(FileUtils.readString(profileFile));
-                if (p.name != null && !p.name.trim().isEmpty()) title = p.name.trim();
-                if (p.exe != null && !p.exe.trim().isEmpty()) exe = p.exe.trim();
-            } catch (Exception ignored) {
-                // a broken profile is reported when the player taps the game
-            }
-        } else {
-            AgvnProfile p = catalog.find(dir);
-            if (p != null) {
-                hasProfile = true;
-                title = p.name.trim();
-                if (p.exe != null && !p.exe.trim().isEmpty()) exe = p.exe.trim();
-            }
-        }
-        if (title == null) title = AgvnGameTitle.pretty(AgvnGameTitle.folderName(dir));
+        String title = hasProfile ? p.name.trim() : AgvnGameTitle.pretty(AgvnGameTitle.folderName(dir));
+        String exe = hasProfile && p.exe != null && !p.exe.trim().isEmpty() ? p.exe.trim() : null;
         if (exe == null) exe = GameExeResolver.resolveExe(dir, engine);
         String detail = engineLabel(ctx, engine, dir) + " · " + place(ctx, dir);
         List<String> games = hasProfile ? Collections.<String>emptyList() : GameExeResolver.gameExes(dir, engine);

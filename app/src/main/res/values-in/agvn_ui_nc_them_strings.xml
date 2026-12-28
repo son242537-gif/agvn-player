@@ -17,4 +17,12 @@
     <string name="agvn_nc_passwords_forget">Hapus kata sandi yang diingat?</string>
     <string name="agvn_nc_passwords_forget_message">Lain kali ada file arsip yang berkata sandi, Anda harus memasukkannya lagi.</string>
     <string name="agvn_nc_fix_update_entry">Perbarui game ini dengan konfigurasi pilihan aplikasi</string>
+    <string name="agvn_nc_profile_wrong">File konfigurasi bawaan game ini ada yang salah (%1$s). Aplikasi melewatinya dan tetap memakai sisanya.</string>
+    <string name="agvn_nc_profile_new_title">Ada konfigurasi baru untuk game</string>
+    <string name="agvn_nc_profile_new">Perbarui konfigurasi untuk %1$s? Yang sudah Anda ubah sendiri tetap sama.</string>
+    <string name="agvn_nc_profile_keep">Biarkan saja</string>
+    <string name="agvn_nc_profile_done">Konfigurasi %1$s sudah diperbarui. Kalau game jadi lebih buruk, Anda bisa mengembalikannya di sini, atau nanti di \"%2$s\".</string>
+    <string name="agvn_nc_profile_undo">Kembalikan</string>
+    <string name="agvn_nc_profile_undone">Konfigurasi %1$s sudah dikembalikan seperti sebelum pembaruan.</string>
+    <string name="agvn_nc_fix_undo_profile">Pakai lagi konfigurasi sebelum pembaruan</string>
 </resources>
