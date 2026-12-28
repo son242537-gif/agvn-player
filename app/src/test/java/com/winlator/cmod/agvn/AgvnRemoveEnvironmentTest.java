@@ -95,6 +95,14 @@ public class AgvnRemoveEnvironmentTest {
                 source("agvn/AgvnRemoveEnvironment.java").contains("ShortcutsFragment.removeShortcut("));
     }
 
+    @Test
+    public void aGameMovedAwayFirstSaysWhenItsSavesMayHaveStayed() throws Exception {
+        String move = source("agvn/AgvnChangeEnvironment.java");
+        int look = move.indexOf("boolean left = leavesSaves(s);"), go = move.indexOf("Shortcut moved = move(a, s, target);");
+        assertTrue("while its card is still there", look > 0 && look < go);
+        assertTrue(move.contains("if (moved != null && left) message(a, a.getString(R.string.agvn_nc_lib_move_saves_unknown"));
+    }
+
     private static String source(String file) throws Exception {
         return new String(Files.readAllBytes(new File("src/main/java/com/winlator/cmod/" + file).toPath()), StandardCharsets.UTF_8);
     }

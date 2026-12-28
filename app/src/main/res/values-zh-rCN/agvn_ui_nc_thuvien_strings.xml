@@ -23,4 +23,5 @@
     <string name="agvn_nc_lib_env_last">“%1$s”是唯一还有游戏的运行环境，所以应用不会删除它。请先把游戏移到其他运行环境，或从游戏库移除这些游戏。</string>
     <string name="agvn_nc_lib_env_removing">正在删除运行环境…</string>
     <string name="agvn_nc_lib_env_failed">这个运行环境没能完全删除。请先退出正在运行的游戏，再试一次。</string>
+    <string name="agvn_nc_lib_move_saves_unknown">游戏已移到“%1$s”。应用不知道这个游戏的存档在哪里，存档可能还留在“%2$s”。如果打开游戏后看不到存档，请把游戏移回去。</string>
 </resources>

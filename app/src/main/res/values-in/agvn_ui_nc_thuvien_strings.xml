@@ -23,4 +23,5 @@
     <string name="agvn_nc_lib_env_last">“%1$s” adalah satu-satunya lingkungan yang masih berisi game, jadi aplikasi tidak menghapusnya. Pindahkan game ke lingkungan lain, atau hapus dulu dari pustaka.</string>
     <string name="agvn_nc_lib_env_removing">Menghapus lingkungan…</string>
     <string name="agvn_nc_lib_env_failed">Lingkungan ini tidak terhapus sepenuhnya. Keluar dari game yang sedang berjalan, lalu coba lagi.</string>
+    <string name="agvn_nc_lib_move_saves_unknown">Game sudah dipindahkan ke “%1$s”. Aplikasi tidak tahu tempat game ini menyimpan save, jadi save mungkin masih ada di “%2$s”. Jika save tidak muncul saat game dibuka, pindahkan game kembali ke sana.</string>
 </resources>

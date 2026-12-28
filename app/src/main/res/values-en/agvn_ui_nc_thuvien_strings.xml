@@ -23,4 +23,5 @@
     <string name="agvn_nc_lib_env_last">“%1$s” is the only environment that still has games, so the app does not delete it. Move the games to another environment, or remove them from the library first.</string>
     <string name="agvn_nc_lib_env_removing">Deleting the environment…</string>
     <string name="agvn_nc_lib_env_failed">The environment could not be deleted completely. Exit the running game, then try again.</string>
+    <string name="agvn_nc_lib_move_saves_unknown">The game is in “%1$s” now. The app does not know where this game keeps its saves, so they may still be in “%2$s”. If the game starts without your saves, move it back there.</string>
 </resources>

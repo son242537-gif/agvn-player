@@ -23,4 +23,5 @@
     <string name="agvn_nc_lib_env_last">“%1$s” là môi trường chạy duy nhất còn game nên app không xóa. Hãy chuyển game sang môi trường chạy khác, hoặc xóa game khỏi thư viện trước.</string>
     <string name="agvn_nc_lib_env_removing">Đang xóa môi trường chạy…</string>
     <string name="agvn_nc_lib_env_failed">Chưa xóa hết được môi trường chạy này. Hãy thoát game đang chạy rồi thử lại.</string>
+    <string name="agvn_nc_lib_move_saves_unknown">Đã chuyển game sang “%1$s”. App chưa rõ game này lưu save ở đâu, nên save có thể còn ở “%2$s”. Mở game mà không thấy save thì hãy chuyển game về đó.</string>
 </resources>

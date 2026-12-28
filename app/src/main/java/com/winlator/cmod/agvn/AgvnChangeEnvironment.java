@@ -40,14 +40,26 @@ public final class AgvnChangeEnvironment {
         }
         AlertDialog wait = new AlertDialog.Builder(a).setMessage(R.string.agvn_nc_lib_moving).setCancelable(false).show();
         new Thread(() -> {
+            boolean left = leavesSaves(s);
             Shortcut moved = move(a, s, target);
             a.runOnUiThread(() -> {
                 if (a.isFinishing() || a.isDestroyed()) return;
                 wait.dismiss();
                 if (moved != null) done.call(moved);
                 else message(a, a.getString(R.string.agvn_nc_lib_move_failed));
+                if (moved != null && left) message(a, a.getString(R.string.agvn_nc_lib_move_saves_unknown,
+                        target.getName(), s.container.getName()));
             });
         }, "AgvnChangeEnvironment").start();
+    }
+
+    /** True when {@code s} may have saves where it is that will not go with it: the app does not know its places. */
+    private static boolean leavesSaves(Shortcut s) {
+        try {
+            return AgvnSaveLocations.find(s).isEmpty() && AgvnSaveDialogs.prefsKey(s) == null && AgvnRemoveEnvironment.hasSaves(s);
+        } catch (RuntimeException e) {
+            return true;
+        }
     }
 
     private static Shortcut move(Activity a, Shortcut s, Container target) {

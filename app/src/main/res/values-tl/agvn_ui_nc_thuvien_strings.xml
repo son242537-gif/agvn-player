@@ -23,4 +23,5 @@
     <string name="agvn_nc_lib_env_last">Ang “%1$s” na lang ang environment na may mga game, kaya hindi ito binubura ng app. Ilipat muna ang mga game sa ibang environment, o alisin ang mga ito sa library.</string>
     <string name="agvn_nc_lib_env_removing">Binubura ang environment…</string>
     <string name="agvn_nc_lib_env_failed">Hindi nabura nang buo ang environment na ito. Lumabas sa tumatakbong game, saka subukan ulit.</string>
+    <string name="agvn_nc_lib_move_saves_unknown">Nailipat na ang game sa “%1$s”. Hindi alam ng app kung saan nagse-save ang game na ito, kaya maaaring nasa “%2$s” pa ang mga save. Kung wala ang save mo pagbukas ng game, ibalik ang game doon.</string>
 </resources>

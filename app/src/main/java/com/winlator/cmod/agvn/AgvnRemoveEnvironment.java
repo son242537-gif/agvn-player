@@ -121,11 +121,12 @@ public final class AgvnRemoveEnvironment {
         return lines;
     }
 
-    private boolean hasSaves(Shortcut s) {
+    /** True when {@code s} has saves in its environment, or may have some there: the app does not know its places. */
+    static boolean hasSaves(Shortcut s) {
         try {
             List<AgvnSaveLocations.Location> places = AgvnSaveLocations.find(s);
             if (places.isEmpty() && AgvnRunMode.isLight(s)) return false; // a web game: in the app's own browser
-            return within(places, c.getRootDir()) || !prefs(s).isEmpty();
+            return within(places, s.container.getRootDir()) || !prefs(s).isEmpty();
         } catch (IOException | RuntimeException e) {
             Log.w(TAG, "saves not read: " + s.name, e);
             return true; // it may
