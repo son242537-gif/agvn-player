@@ -156,6 +156,8 @@ public final class AgvnDoctor {
         // "changed" is the player's doing: not what the doctor's own fixes tried since the last good run set
         ev.changed = AgvnGoodConfig.hasGood(state) && !AgvnGoodConfig.changedByPlayer(state, now).isEmpty();
         AgvnProblemCatalog.Finding f = catalog(ctx).find(ev);
+        if (timed && AgvnFailedFix.ended(state, now, AgvnRepairEnd.endedTooSoon(ev, f != null), AgvnUpdater.installedCode(ctx)))
+            AgvnGoodConfig.save(ctx, s, state);
         if (f == null) {
             if (keepsGood(ev, state, timed && AgvnDoctorStore.relaunchAsked(ctx, s, AgvnSessionTrack.startMs()))) {
                 AgvnGoodConfig.setGood(state, now);

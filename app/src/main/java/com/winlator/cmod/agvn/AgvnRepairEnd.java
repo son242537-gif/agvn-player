@@ -68,6 +68,7 @@ final class AgvnRepairEnd {
         Properties state = AgvnGoodConfig.load(ctx, s);
         if (!ranWithTrial(s, state, ran) || !endedTooSoon(ev, AgvnDoctor.catalog(ctx).find(ev) != null)) return false;
         String label = putBack(s, state);
+        AgvnFailedFix.ended(state, ran, true, AgvnUpdater.installedCode(ctx));
         AgvnGoodConfig.save(ctx, s, state);
         AgvnSessionLog.event("Tự sửa lỗi: game tự tắt sau " + ev.seconds + " giây khi đang thử " + label
                 + ": tính là không giúp, trả cấu hình về như trước");

@@ -154,8 +154,10 @@ final class AgvnFixApply {
         s.saveData();
         // Going back keeps the fixes tried (only a good run forgets them, AgvnGoodConfig.setGood): one that did not help
         // was offered again. A fix is kept with what it set: not the player's change (AgvnGoodConfig.changedByPlayer).
-        if (!fix.id.equals("restore-good") && !fix.id.equals("reset"))
+        if (!fix.id.equals("restore-good") && !fix.id.equals("reset")) {
             AgvnGoodConfig.addTried(state, fix.id, was, AgvnGoodConfig.snapshot(s));
+            AgvnFailedFix.putOn(state, fix, was, AgvnGoodConfig.snapshot(s));
+        }
         AgvnGoodConfig.save(a, s, state);
         Log.i(TAG, "fix " + fix.id + (fix.to != null ? " -> " + fix.to : "") + " for " + s.name);
         return true;
