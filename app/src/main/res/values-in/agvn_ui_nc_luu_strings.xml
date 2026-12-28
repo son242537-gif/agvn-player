@@ -15,4 +15,5 @@
     <string name="agvn_nc_luu_unchanged">\n\nSave yang ada tidak berubah. Jika penyimpanan ponsel penuh, kosongkan ruang lalu coba lagi.</string>
     <string name="agvn_nc_luu_import_zip">\n\nJika ada file .zip dari \"Cadangkan sekarang\" atau \"Ekspor save\", file itu bisa langsung dipilih.</string>
     <string name="agvn_nc_luu_light_only">Save yang dibuat di Mode Ringan hanya bisa dibuka di Mode Ringan, sedangkan \"%1$s\" sekarang dijalankan dengan Windows. Untuk melanjutkannya: Pustaka → tahan game → \"Cara menjalankan\", lalu pilih Mode Ringan.</string>
+    <string name="agvn_nc_luu_prefs_left">Catatan: game ini mungkin menyimpan sebagian progres di pengaturan Windows. Aplikasi tidak menemukan bagian itu, jadi tidak ikut dibawa.</string>
 </resources>

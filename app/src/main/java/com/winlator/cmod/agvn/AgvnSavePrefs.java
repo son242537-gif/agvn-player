@@ -1,115 +1,160 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
-import com.winlator.cmod.core.WineRegistryEditor;
-
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 /**
  * Unity PlayerPrefs, where many Unity games keep their progress: the values under
  * {@code HKCU\Software\<company>\<product>} in the container's user.reg. They travel as one line per value, as Wine
- * writes it ({@code "name"=dword:…}, {@code "name"=hex:…} with continuation lines joined), and are written back one
- * value at a time, so other keys of user.reg are never rewritten by hand. Keys with non-ASCII names are skipped:
- * Wine escapes those characters in user.reg, and matching them is not worth the risk of a broken registry.
+ * writes it ({@code "name"=dword:…}, {@code "name"=hex:…} with continuation lines joined). Wine writes a character past
+ * ASCII as an escape ({@code \x30bb}: dump_strW in its server/unicode.c), so names are compared without escapes and
+ * written with them. Before, a game with a Japanese or Chinese name was left out, and a value with such a name came back
+ * under another. Writing changes the lines of that key only, and the file as it was stays beside it.
  */
 final class AgvnSavePrefs {
-    private AgvnSavePrefs() {}
+    /** The end of the name of user.reg as it was before the last {@link #write}. */
+    static final String BEFORE = ".agvn-before";
+    /** From 1601, where the times in the registry start, to 1970. */
+    private static final long TO_1970_MS = 11_644_473_600_000L;
 
-    static boolean supported(String key) {
-        return key != null && key.chars().allMatch(c -> c >= 0x20 && c < 0x7f);
-    }
+    private AgvnSavePrefs() {}
 
     /** Value lines of {@code key} (relative to HKCU); empty when the key or user.reg is missing. */
     static List<String> read(File userReg, String key) throws IOException {
-        if (!supported(key) || !userReg.isFile()) return Collections.emptyList();
-        String header = "[" + key.replace("\\", "\\\\") + "]";
-        List<String> out = new ArrayList<>();
-        boolean inKey = false;
-        StringBuilder pending = null;
-        for (String line : Files.readAllLines(userReg.toPath(), StandardCharsets.UTF_8)) {
-            if (!inKey) {
-                inKey = line.regionMatches(true, 0, header, 0, header.length());
-                continue;
-            }
-            if (pending != null) {
-                pending.append(line.trim());
-                if (!endContinuation(pending)) {
-                    out.add(pending.toString());
-                    pending = null;
+        List<String> reg = lines(userReg, key);
+        Map<String, String> out = new LinkedHashMap<>();
+        for (int at : find(reg, key)) {
+            for (int i = at + 1, end = end(reg, at); i < end; i++) {
+                StringBuilder value = new StringBuilder(utf8(reg.get(i)));
+                while (value.length() > 0 && value.charAt(value.length() - 1) == '\\') { // it goes on in the next line
+                    value.setLength(value.length() - 1);
+                    if (i + 1 < end) value.append(reg.get(++i).trim());
                 }
-                continue;
-            }
-            if (line.isEmpty() || line.startsWith("[")) break;
-            if (!line.startsWith("\"") && !line.startsWith("@=")) continue; // #time=, #class=
-            pending = new StringBuilder(line);
-            if (!endContinuation(pending)) {
-                out.add(line);
-                pending = null;
+                String name = name(value.toString()); // none for #time=, #class=
+                if (name != null) out.put(name, value.toString());
             }
         }
-        if (pending != null) out.add(pending.toString());
-        return out;
+        return new ArrayList<>(out.values());
     }
 
     /** When {@code key} was last written, for telling which of two is newer (Wine's "#time=", hexadecimal); 0 unknown. */
     static long time(File userReg, String key) throws IOException {
-        if (!supported(key) || !userReg.isFile()) return 0;
-        String header = "[" + key.replace("\\", "\\\\") + "]";
-        boolean inKey = false;
-        for (String line : Files.readAllLines(userReg.toPath(), StandardCharsets.UTF_8)) {
-            if (!inKey) inKey = line.regionMatches(true, 0, header, 0, header.length());
-            else if (line.matches("#time=[0-9a-f]{1,15}")) return Long.parseLong(line.substring(6), 16);
-            else if (line.isEmpty()) break;
-        }
-        return 0;
-    }
-
-    /** Drops a trailing continuation backslash; true when the value goes on in the next line. */
-    private static boolean endContinuation(StringBuilder value) {
-        int last = value.length() - 1;
-        if (last < 0 || value.charAt(last) != '\\') return false;
-        value.setLength(last);
-        return true;
+        List<String> reg = lines(userReg, key);
+        long time = 0;
+        for (int at : find(reg, key))
+            for (String line : reg.subList(at + 1, end(reg, at)))
+                if (line.matches("#time=[0-9a-f]{1,15}")) time = Math.max(time, Long.parseLong(line.substring(6), 16));
+        return time;
     }
 
     /** Writes {@code lines} (as {@link #read} returns them) under {@code key}; returns how many values were written. */
-    static int write(File userReg, String key, List<String> lines) {
-        if (!supported(key) || lines.isEmpty() || !userReg.isFile()) return 0;
-        int written = 0;
-        try (WineRegistryEditor editor = new WineRegistryEditor(userReg)) {
-            for (String line : lines) {
-                String[] value = split(line);
-                if (value == null) continue;
-                editor.setRawValue(key, value[0], value[1]);
-                written++;
-            }
+    static int write(File userReg, String key, List<String> lines) throws IOException {
+        Map<String, String> values = new LinkedHashMap<>();
+        for (String line : lines) if (name(line) != null) values.put(name(line), ascii(line));
+        int written = values.size();
+        List<String> reg = lines(userReg, key), now = new ArrayList<>();
+        if (written == 0 || !reg.get(0).startsWith("WINE REGISTRY")) return 0; // no game to write for, a broken file
+
+        List<Integer> found = find(reg, key);
+        int at = found.isEmpty() ? -1 : found.get(found.size() - 1), end = end(reg, at); // of two, the last one counts
+        String header = at < 0 ? "[" + ascii(key.replaceAll("[\\\\\\[\\]]", "\\\\$0")) + "]"
+                : reg.get(at).substring(0, AgvnRegKey.text(reg.get(at), 1, ']', new StringBuilder()));
+        long ms = System.currentTimeMillis();
+        now.add(header + " " + ms / 1000);
+        now.add("#time=" + Long.toHexString((ms + TO_1970_MS) * 10_000)); // of all Wines, this one has the newest now
+        for (int i = at + 1, next; i < end; i = next) {
+            for (next = i + 1; next < end && reg.get(next - 1).endsWith("\\"); ) next++;
+            String value = values.remove(name(utf8(reg.get(i))));
+            if (value != null) now.add(value);
+            else if (!reg.get(i).startsWith("#time=")) now.addAll(reg.subList(i, next));
         }
+        now.addAll(values.values());
+        if (at >= 0) {
+            reg.subList(at, end).clear();
+            reg.addAll(at, now);
+        } else {
+            while (reg.get(reg.size() - 1).isEmpty()) reg.remove(reg.size() - 1);
+            reg.add("");
+            reg.addAll(now);
+            reg.add("");
+        }
+        replace(userReg, String.join("\n", reg));
         return written;
     }
 
-    /** {name, raw value} of a value line, name null for the default value; null when the line is malformed. */
-    static String[] split(String line) {
-        if (line.startsWith("@=")) return new String[]{null, line.substring(2)};
-        if (!line.startsWith("\"")) return null;
-        StringBuilder name = new StringBuilder();
-        for (int i = 1; i < line.length(); i++) {
-            char c = line.charAt(i);
-            if (c == '\\' && i + 1 < line.length()) {
-                name.append(line.charAt(++i));
-            } else if (c == '"') {
-                if (i + 1 >= line.length() || line.charAt(i + 1) != '=') return null;
-                String raw = line.substring(i + 2);
-                return raw.isEmpty() ? null : new String[]{name.toString(), raw};
-            } else {
-                name.append(c);
+    private static void replace(File userReg, String text) throws IOException {
+        Files.copy(userReg.toPath(), new File(userReg.getPath() + BEFORE).toPath(), StandardCopyOption.REPLACE_EXISTING);
+        File part = new File(userReg.getPath() + AgvnSaveCopy.PART);
+        try {
+            try (FileOutputStream out = new FileOutputStream(part)) {
+                out.write(text.getBytes(StandardCharsets.ISO_8859_1));
+                out.getFD().sync();
             }
+            AgvnSaveCopy.replace(part, userReg);
+        } finally {
+            part.delete();
         }
-        return null;
+    }
+
+    /** The lines of {@code userReg}, a character for each byte, so the ones not touched are written as they were. */
+    private static List<String> lines(File userReg, String key) throws IOException {
+        String text = key != null && userReg.isFile() ? AgvnFontFiles.read(userReg) : "";
+        return new ArrayList<>(Arrays.asList(text.split("\n", -1)));
+    }
+
+    /**
+     * The lines that open {@code key}. Two when the app set the graphics quality of a game with a Japanese name
+     * (WineRegistryEditor writes the name in UTF-8, without escapes): Wine makes them one when it loads the file.
+     */
+    private static List<Integer> find(List<String> reg, String key) {
+        List<Integer> out = new ArrayList<>();
+        for (int i = 0; i < reg.size(); i++) {
+            StringBuilder name = new StringBuilder();
+            if (reg.get(i).startsWith("[") && AgvnRegKey.text(utf8(reg.get(i)), 1, ']', name) > 0
+                    && name.toString().equalsIgnoreCase(key)) out.add(i);
+        }
+        return out;
+    }
+
+    /** The line after the last one of the key that {@code at} opens; 0 when there is none. */
+    private static int end(List<String> reg, int at) {
+        int end = at + 1;
+        while (at >= 0 && end < reg.size() && !reg.get(end).isEmpty() && !reg.get(end).startsWith("[")) end++;
+        return end;
+    }
+
+    /** The name in a value line, to compare: without escapes and case, as Windows does. Null for any other line. */
+    private static String name(String line) {
+        StringBuilder name = new StringBuilder();
+        int end = line.startsWith("@") ? 1 : line.startsWith("\"") ? AgvnRegKey.text(line, 1, '"', name) : -1;
+        boolean value = end > 0 && line.startsWith("=", end) && line.length() > end + 1;
+        return value ? name.toString().toLowerCase(Locale.ROOT) : null;
+    }
+
+    private static String utf8(String line) {
+        return new String(line.getBytes(StandardCharsets.ISO_8859_1), StandardCharsets.UTF_8);
+    }
+
+    /** {@code text} with escapes as Wine writes them: of four digits where the next character would be read as one. */
+    private static String ascii(String text) {
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i), next = i + 1 < text.length() ? text.charAt(i + 1) : ' ';
+            boolean digit = next < 128 && Character.digit(next, 16) >= 0;
+            if (c < 128) out.append(c);
+            else out.append(String.format(Locale.ROOT, digit ? "\\x%04x" : "\\x%x", (int) c));
+        }
+        return out.toString();
     }
 }

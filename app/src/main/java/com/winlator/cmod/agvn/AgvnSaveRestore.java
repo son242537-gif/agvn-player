@@ -77,10 +77,10 @@ public final class AgvnSaveRestore {
                 return activity.getString(R.string.agvn_ui_library_restore_failed, e.getMessage())
                         + AgvnSaveDialogs.before(activity, kept);
             }
-            if (count == 0) return activity.getString(R.string.agvn_nc_luu_restore_none);
+            if (count == 0) return activity.getString(R.string.agvn_nc_luu_restore_none) + AgvnSaveDialogs.notes(activity, shortcut, game);
             return activity.getString(R.string.agvn_ui_library_restored, count)
                     + (kept.isFile() ? activity.getString(R.string.agvn_nc_luu_restore_kept) : "")
-                    + AgvnSaveDialogs.lightOnly(activity, shortcut, game);
+                    + AgvnSaveDialogs.notes(activity, shortcut, game);
         }, done);
     }
 

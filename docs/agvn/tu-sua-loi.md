@@ -763,6 +763,10 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
   hết chỗ trống) thì không chuyển: game chạy tiếp ở chỗ cũ, app báo, và cách sửa đó không tính là đã thử. Bên kia đã có
   save của game thì save nào mới hơn được giữ, và trước khi thay save cũ hơn app cất tất cả vào file
   `<game>_truoc-khi-chuyen_<giờ>.zip` ("Khôi phục" → "Lấy lại save đã thay").
+- **PlayerPrefs của game có tên chữ Nhật, Trung** (`AgvnSavePrefs`, dùng cho chuyển Wine, xuất, nhập và khôi phục save):
+  Wine ghi chữ ngoài ASCII trong `user.reg` thành `\x30bb`. App đọc và ghi đúng dạng đó, chỉ đụng các dòng của game, và
+  giữ file cũ ở `user.reg.agvn-before`. Khoá của game lấy từ hai tên trong `app.info`; game Unity không có file này thì
+  app không mang PlayerPrefs theo được và báo cho người chơi.
 - **Bản mới của một game đã có** (`AgvnGameVersions`, từ bản 0.1.33). Phiếu ngày 08/10/2026: khách nhập bản mới AGVN
   phát hành của một game (thư mục mới, như `…-v0.7.6-VIET-…`) thì mất save, và lần mở đầu tải rất lâu.
   - Vì sao: thư viện chỉ nhận ra một game qua thư mục của nó. Bản mới bị coi là game mới nên vào container Proton 10,

@@ -42,12 +42,13 @@ public final class AgvnSaveDialogs {
         run(activity, () -> {
             File zip = newZip(shortcut, "save");
             int count = AgvnSaveTransfer.export(AgvnSaveLocations.find(shortcut), prefs(shortcut), shortcut.name, zip);
+            String left = prefsUnknown(shortcut) ? "\n\n" + activity.getString(R.string.agvn_nc_luu_prefs_left) : "";
             if (count == 0) {
                 zip.delete();
                 return activity.getString(rpgMakerHtml(shortcut) ? R.string.agvn_save_export_empty_html
-                        : R.string.agvn_save_export_empty);
+                        : R.string.agvn_save_export_empty) + left;
             }
-            return activity.getString(R.string.agvn_save_exported, count, readable(zip));
+            return activity.getString(R.string.agvn_save_exported, count, readable(zip)) + left;
         }, () -> {});
     }
 
@@ -77,10 +78,11 @@ public final class AgvnSaveDialogs {
             } catch (IOException e) { // a broken zip, a full phone
                 throw new IOException(e.getMessage() + before(activity, backup), e);
             }
-            if (count == 0) return activity.getString(game.places.isEmpty() ? R.string.agvn_save_import_unknown : R.string.agvn_save_import_none);
+            if (count == 0) return activity.getString(game.places.isEmpty() ? R.string.agvn_save_import_unknown
+                    : R.string.agvn_save_import_none) + notes(activity, shortcut, game);
             String text = game.plain ? activity.getString(R.string.agvn_save_imported, count, readable(game.places.get(0).dir))
                     : activity.getString(R.string.agvn_ui_library_restored, count);
-            return text + (backup.isFile() ? before(activity, backup) : "") + lightOnly(activity, shortcut, game);
+            return text + (backup.isFile() ? before(activity, backup) : "") + notes(activity, shortcut, game);
         }, () -> {});
     }
 
@@ -93,9 +95,10 @@ public final class AgvnSaveDialogs {
         return game;
     }
 
-    /** How to open saves that the game, as it runs now, does not show; "" when there are none ({@link AgvnRenpySaves}). */
-    static String lightOnly(Activity activity, Shortcut shortcut, AgvnSavePutBack game) {
-        return game.lightOnly ? "\n\n" + activity.getString(R.string.agvn_nc_luu_light_only, shortcut.name) : "";
+    /** What is to be said of the saves put in {@code game}: some it does not show as it runs now, some left out. */
+    static String notes(Activity activity, Shortcut shortcut, AgvnSavePutBack game) {
+        return (game.lightOnly ? "\n\n" + activity.getString(R.string.agvn_nc_luu_light_only, shortcut.name) : "")
+                + (game.prefsLeft ? "\n\n" + activity.getString(R.string.agvn_nc_luu_prefs_left) : "");
     }
 
     /** Where the saves from before are: zipped in {@code backup}, or still in their place when it was not made. */
@@ -165,8 +168,14 @@ public final class AgvnSaveDialogs {
 
     static String prefsKey(Shortcut shortcut) {
         if (!GameExeResolver.Engine.UNITY.name().equals(shortcut.getExtra(AgvnGameImporter.EXTRA_ENGINE))) return null;
-        String[] names = AgvnSaveLocations.unityNames(new File(shortcut.path.replace("\"", "")));
+        String[] names = AgvnSaveLocations.unityNames(AgvnGameVersions.exeOf(shortcut));
         return names != null ? "Software\\" + names[0] + "\\" + names[1] : null;
+    }
+
+    /** True for a Unity game whose key in the registry is not known: its app.info is missing or lacks a name. */
+    static boolean prefsUnknown(Shortcut shortcut) {
+        return GameExeResolver.Engine.UNITY.name().equals(shortcut.getExtra(AgvnGameImporter.EXTRA_ENGINE))
+                && prefsKey(shortcut) == null;
     }
 
     private static List<String> prefs(Shortcut shortcut) throws IOException {

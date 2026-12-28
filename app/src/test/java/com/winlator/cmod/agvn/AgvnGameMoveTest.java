@@ -5,7 +5,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import org.junit.Assume;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -48,7 +47,11 @@ public class AgvnGameMoveTest {
     }
 
     private static void prefs(File wine, String value, String time) throws Exception {
-        Files.write(new File(wine, "user.reg").toPath(), ("WINE REGISTRY Version 2\n\n[Software\\\\Studio\\\\Game] 1700000000\n#time="
+        prefs(wine, "Studio\\\\Game", value, time);
+    }
+
+    private static void prefs(File wine, String names, String value, String time) throws Exception {
+        Files.write(new File(wine, "user.reg").toPath(), ("WINE REGISTRY Version 2\n\n[Software\\\\" + names + "] 1700000000\n#time="
                 + time + "\n\"level_h1\"=" + value + "\n\n").getBytes(StandardCharsets.UTF_8));
     }
 
@@ -118,7 +121,18 @@ public class AgvnGameMoveTest {
             AgvnSaveTransfer.unzip(AgvnSaveTransfer.file(keep), e -> null, kept, copy);
         }
         assertEquals(Collections.singletonList("\"level_h1\"=dword:00000001"), kept);
-        Assume.assumeTrue("the registry editor renames over a file: POSIX only", File.separatorChar == '/');
         assertEquals(Collections.singletonList("\"level_h1\"=dword:00000009"), AgvnSavePrefs.read(new File(to, "user.reg"), KEY));
+    }
+
+    @Test
+    public void playerPrefsUnderJapaneseNamesGoAlong() throws Exception {
+        String names = "\\x30b9\\x30bf\\x30b8\\x30aa\\\\\\x30b2\\x30fc\\x30e0"; // as Wine writes スタジオ\\ゲーム
+        prefs(from, names, "dword:00000009", "1da180000000000");
+        prefs(to, "dword:00000001", "1da190000000000"); // another game's
+        move("Software\\スタジオ\\ゲーム");
+        String reg = new String(Files.readAllBytes(new File(to, "user.reg").toPath()), StandardCharsets.UTF_8);
+        assertTrue(reg, reg.contains("\n[Software\\\\" + names + "] "));
+        assertTrue(reg, reg.endsWith("\n\"level_h1\"=dword:00000009\n"));
+        assertEquals(Collections.singletonList("\"level_h1\"=dword:00000001"), AgvnSavePrefs.read(new File(to, "user.reg"), KEY));
     }
 }

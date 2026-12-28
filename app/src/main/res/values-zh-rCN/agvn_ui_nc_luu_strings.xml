@@ -15,4 +15,5 @@
     <string name="agvn_nc_luu_unchanged">\n\n当前存档没有变化。如果手机空间不足，请清理后重试。</string>
     <string name="agvn_nc_luu_import_zip">\n\n如果有“立即备份”或“导出存档”生成的 .zip 文件，可以直接选择。</string>
     <string name="agvn_nc_luu_light_only">在轻量运行中创建的存档只能在轻量运行中打开，而“%1$s”现在用 Windows 运行。想接着玩这些存档：游戏库 → 长按游戏 → “运行方式”，然后选择轻量运行。</string>
+    <string name="agvn_nc_luu_prefs_left">注意：这个游戏可能把部分进度保存在 Windows 设置里。应用找不到这部分，所以没有一起带上。</string>
 </resources>

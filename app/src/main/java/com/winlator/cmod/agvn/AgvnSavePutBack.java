@@ -28,6 +28,8 @@ final class AgvnSavePutBack {
     boolean plain;
     /** Set by {@link #run}: saves came that the game opens only on "Chạy nhẹ", and it runs with Windows. */
     boolean lightOnly;
+    /** Set by {@link #run}: the PlayerPrefs of this game came, and its key in the registry is not known. */
+    boolean prefsLeft;
     /** Files a zip replaces in none of {@link #places} (a backup of the whole Windows user folder), and their zip paths. */
     private final Map<File, String> outside = new LinkedHashMap<>();
     private final String name, prefsKey;
@@ -70,7 +72,9 @@ final class AgvnSavePutBack {
                     // another game's export, picked by mistake, has nothing for this one but what its places take
                     boolean all = own || exported == null || AgvnGameVersions.key(exported).equals(AgvnGameVersions.key(name));
                     AgvnSaveTransfer.Target to = entry -> target(entry, all);
+                    int had = prefs.size();
                     AgvnSaveTransfer.unzip(source, to, prefs, copy);
+                    prefsLeft |= all && prefsKey == null && prefs.size() > had;
                     twice += AgvnRenpySaves.toFirst(source, places, to, light, copy);
                 } else if (!own) {
                     others.add(source);
@@ -78,7 +82,7 @@ final class AgvnSavePutBack {
             }
             plain = !others.isEmpty() && !places.isEmpty();
             if (plain) AgvnSaveTransfer.copyInto(others, places.get(0), copy);
-            if (!AgvnSavePrefs.supported(prefsKey)) prefs.clear();
+            if (prefsKey == null) prefs.clear();
             if (copy.count() == 0 && prefs.isEmpty()) return 0;
 
             int before = AgvnSaveTransfer.export(places, outside, AgvnSavePrefs.read(userReg, prefsKey), name, keep);

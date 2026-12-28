@@ -15,4 +15,5 @@
     <string name="agvn_nc_luu_unchanged">\n\nWalang nagbago sa kasalukuyang save. Kung puno na ang storage ng phone, magbakante ng espasyo at subukan ulit.</string>
     <string name="agvn_nc_luu_import_zip">\n\nKung may .zip file ka mula sa \"I-back up ngayon\" o \"I-export ang save\", puwede mo na itong piliin.</string>
     <string name="agvn_nc_luu_light_only">Sa Magaang Takbo lang mabubuksan ang mga save na ginawa roon, pero sa Windows ngayon tumatakbo ang \"%1$s\". Para ituloy ang mga iyon: Library → pindutin nang matagal ang game → \"Paraan ng pagtakbo\", saka piliin ang Magaang Takbo.</string>
+    <string name="agvn_nc_luu_prefs_left">Paalala: maaaring nasa settings ng Windows ang bahagi ng progress ng game na ito. Hindi iyon nahanap ng app kaya hindi naisama.</string>
 </resources>

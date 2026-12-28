@@ -1,13 +1,11 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
-import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
-import org.junit.Assume;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -158,24 +156,17 @@ public class AgvnSaveTransferTest {
     }
 
     @Test
-    public void playerPrefsLinesSplitAndSurviveARoundTrip() throws Exception {
-        assertArrayEquals(new String[]{"a\"b", "dword:00000002"}, AgvnSavePrefs.split("\"a\\\"b\"=dword:00000002"));
-        assertArrayEquals(new String[]{null, "\"x\""}, AgvnSavePrefs.split("@=\"x\""));
-        assertNull(AgvnSavePrefs.split("#time=1"));
-        assertFalse(AgvnSavePrefs.supported("Software\\スタジオ\\Game"));
-
-        // WineRegistryEditor renames over existing files, which java.io.File cannot do on Windows.
-        Assume.assumeTrue("rename-over needs a POSIX file system", File.separatorChar == '/');
+    public void playerPrefsLinesSurviveARoundTrip() throws Exception {
         File userReg = tmp.newFile("user.reg");
         write(userReg, "WINE REGISTRY Version 2\n\n[Software\\\\Studio\\\\Game] 1700000000\n#time=1\n"
-                + "\"Level_h1\"=dword:00000007\n\"Name_h2\"=hex:41,42,\\\n  43,00\n\n[Software\\\\Other] 1\n\"x\"=dword:1\n");
+                + "@=\"x\"\n\"Level \\\"1\\\"_h1\"=dword:00000007\n\"Name_h2\"=hex:41,42,\\\n  43,00\n\n[Software\\\\Other] 1\n\"x\"=dword:1\n");
         String key = "Software\\Studio\\Game";
         List<String> lines = AgvnSavePrefs.read(userReg, key);
-        assertEquals(Arrays.asList("\"Level_h1\"=dword:00000007", "\"Name_h2\"=hex:41,42,43,00"), lines);
+        assertEquals(Arrays.asList("@=\"x\"", "\"Level \\\"1\\\"_h1\"=dword:00000007", "\"Name_h2\"=hex:41,42,43,00"), lines);
 
         File fresh = tmp.newFile("fresh.reg");
         write(fresh, "WINE REGISTRY Version 2\n\n");
-        assertEquals(2, AgvnSavePrefs.write(fresh, key, lines));
+        assertEquals(3, AgvnSavePrefs.write(fresh, key, lines));
         assertEquals(lines, AgvnSavePrefs.read(fresh, key));
     }
 }

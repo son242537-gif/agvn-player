@@ -15,4 +15,5 @@
     <string name="agvn_nc_luu_unchanged">\n\nThe current saves are unchanged. If the phone is full, free up some space and try again.</string>
     <string name="agvn_nc_luu_import_zip">\n\nIf you have a .zip made by \"Back up now\" or \"Export saves\", you can pick it right away.</string>
     <string name="agvn_nc_luu_light_only">Saves made in Lite Run open only in Lite Run, and \"%1$s\" now runs with Windows. To go on with them: Library → hold the game → \"Run mode\", then pick Lite Run.</string>
+    <string name="agvn_nc_luu_prefs_left">Note: this game may keep part of its progress in the Windows settings. The app could not find that part, so it was not brought along.</string>
 </resources>

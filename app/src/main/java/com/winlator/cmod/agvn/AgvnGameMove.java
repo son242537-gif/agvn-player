@@ -60,6 +60,10 @@ public final class AgvnGameMove {
                 stays(ctx, s, target, e);
             }
             if (moved != null) AgvnGoodConfig.moved(ctx, s, moved); // "Tự sửa lỗi"'s state of it, a fix on trial too
+            if (moved != null && AgvnSaveDialogs.prefsUnknown(s)) { // the other Wine has its registry still
+                note = "Đã chuyển game sang Wine khác, trừ PlayerPrefs: không đọc được tên hãng và tên game (app.info)";
+                Toast.makeText(ctx, R.string.agvn_nc_luu_prefs_left, Toast.LENGTH_LONG).show();
+            }
             return moved;
         } catch (RuntimeException e) {
             Log.w(TAG, "game not moved", e);
