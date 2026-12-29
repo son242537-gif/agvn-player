@@ -126,6 +126,18 @@ public class AgvnImportFileTest {
         assertFalse("an entry an installer made", AgvnGameImporter.sameGame(null, new File("C:\\Game\\Game.lnk"), second, exe));
     }
 
+    /** "Chọn lại tệp chạy", then "Cập nhật", left the card without a program and made a "Thu Rpy86 (2)" beside it (29/12/2026). */
+    @Test
+    public void aCardThatLostItsProgramIsWrittenAnewInItsPlace() throws Exception {
+        File dir = game("Thu", "Thu.exe"), other = game("B/Thu", "Thu.exe"), exe = new File(dir, "Thu.exe");
+        assertTrue(AgvnGameImporter.sameGame(dir.getAbsolutePath(), null, dir, exe));
+        assertFalse("another folder's card", AgvnGameImporter.sameGame(other.getAbsolutePath(), null, dir, exe));
+        assertFalse("it says nothing at all", AgvnGameImporter.sameGame("", null, dir, exe));
+        String code = new String(java.nio.file.Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/AgvnGameImporter.java")
+                .toPath()), java.nio.charset.StandardCharsets.UTF_8);
+        assertTrue("the card in the library is asked the same", code.contains("program ? AgvnGameVersions.exeOf(entry) : null, gameDir, exe)"));
+    }
+
     /** 0.1.147 added an Unreal game picked by hand by its exe's folder, as "Win64"; "Cập nhật" then made a "Win64 (2)". */
     @Test
     public void anEntryThatStartsTheVeryExeIsTheSameGame() throws Exception {
