@@ -108,6 +108,9 @@ final class AgvnFixApply {
             case "wine-mono":
                 s.putExtra(AgvnWineMono.EXTRA, fix.to); // the next start unpacks it (AgvnWineMono.prepare)
                 break;
+            case AgvnFexNew.FIX: // the next start from the library downloads and installs it first (AgvnFexNew.prepare)
+                AgvnFexNew.apply(s, fix);
+                break;
             case AgvnWine10Fix.ID: // to Proton 10 at the next start, unpacked first if it is not yet
                 AgvnWine10Fix.apply(a, s);
                 break;

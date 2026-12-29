@@ -40,7 +40,7 @@ final class AgvnRepairCheck {
     }
 
     /**
-     * At the library, before a start: fix {@code id} needed a Wine that did not come (the player said "Để sau" to
+     * At the library, before a start: fix {@code id} needed a part that did not come (the player said "Để sau" to
      * its download, there was no network or no room). It never ran, so when it is the fix on trial it is let go
      * ({@link #letGo}): nothing is asked about it, and "Tự sửa lỗi" may offer it again.
      */
@@ -49,7 +49,7 @@ final class AgvnRepairCheck {
         if (!id.equals(AgvnRepair.trying(state))) return;
         String label = letGo(state);
         AgvnGoodConfig.save(a, s, state);
-        AgvnSessionLog.event("Tự sửa lỗi: " + label + " chưa chạy (chưa có bản Wine nó cần), chưa tính là đã thử");
+        AgvnSessionLog.event("Tự sửa lỗi: " + label + " chưa chạy (chưa có thành phần nó cần), chưa tính là đã thử");
     }
 
     /**
@@ -73,6 +73,8 @@ final class AgvnRepairCheck {
                 String driver = AgvnFixEdits.configValue(value(ran, "graphicsDriverConfig", envDriver), "version", ';');
                 return to.isEmpty() || to.equals(driver.isEmpty() ? AgvnFixes.SYSTEM : driver);
             }
+            case AgvnFexNew.FIX:
+                return to.equals(ran.get(AgvnFexNew.EXTRA));
             default:
                 return true;
         }

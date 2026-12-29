@@ -12,5 +12,6 @@
     <string name="agvn_nc_movie_over_detail">Phim trong game đã ngừng phát, nhưng bạn bấm mà hình vẫn đứng yên. Có vẻ game vẫn chờ phim đó.</string>
     <string name="agvn_nc_movie_over_wine10">Wine mới của app (Proton 10) có thể qua được chỗ này. Chọn \"Chạy lại bằng Wine mới\": game mở lại trên Wine mới, save đi theo (lần đầu app cài Wine mới, khoảng 1 phút).</string>
     <string name="agvn_nc_fix_wine_newer">Chạy bằng bản %1$s mới hơn (phải tải thêm)</string>
+    <string name="agvn_nc_fix_emulator_newer">Dùng giả lập CPU bản mới hơn (phải tải thêm)</string>
     <string name="agvn_nc_black_wine_before">Game đã chạy %1$d giây mà chưa hiện hình. Có game chỉ hiện hình với bản Wine nó chạy trước đó. Save trong thư mục Windows của game được chép sang.</string>
 </resources>

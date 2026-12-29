@@ -386,6 +386,12 @@ Các cách sửa mới (`AgvnRepairFixes`), mỗi cách đổi một cấu hình
   máy): Unity vẽ ngay trong luồng chính, không còn luồng vẽ riêng để crash hay để hai luồng chờ nhau. Game nặng chạy
   chậm hơn, nên app không đặt sẵn khi thêm game: chỉ mời khi game Unity crash, tắt ngay, khoá chết, đứng hình (hộp hỏi
   tự động), hay khi người chơi báo "Game đứng hình, treo", "Game tự tắt, văng ra". Không giúp được thì tham số được bỏ.
+- **Dùng giả lập CPU bản mới hơn** (`fex-new`, `AgvnFexNew`, sau bản 0.1.148, **chưa bật**): FEX 2611 thay FEX 2601 cho
+  riêng game đó. Có ở các lỗi crash (cả khi Unity hay Unreal tự bắt lỗi), tắt ngay, khoá chết, đứng hình, "Giả lập
+  32-bit không chạy được mã của game", và khi người chơi báo "Game đứng hình, treo", "Game tự tắt, văng ra"; luôn đứng
+  sau giả lập CPU ổn định hơn và WOWBox64, hai cách không phải tải gì. Không có ở lỗi "Game không mở được thư viện DLL
+  của nó" của RPG Maker VX Ace: lỗi đó có ở mọi bản FEX. Gói, cách bật và những gì phải đo: "FEX 2611" trong
+  [`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md).
 - **Đổi cách phát tiếng:** PulseAudio ↔ ALSA.
 - **Tiếng Nhật, tiếng Trung** (`LC_ALL` = `ja_JP.UTF-8`, `zh_CN.UTF-8`).
 - **Game Godot** (bản 0.1.28, sau nhật ký Train45 ngày 07/10/2026: game Godot 4.5 chạy qua Wine, khựng 1–10 giây,
@@ -2284,6 +2290,7 @@ Unhandled exception: page fault on execute access to 0x79811e80 in wow64 32-bit 
        bản bộ giả lập là thứ đã đổi;
     5. gửi nhật ký.
   - Module khác (`emulator-noexec`): WOWBox64, giả lập ổn định, dùng lại cấu hình đã chạy được, gửi nhật ký.
+  - Khi FEX 2611 được bật (`fex-new`): cả hai lỗi có thêm cách đó, ngay sau giả lập ổn định.
   - Chỉ đề nghị khi lỗi này hiện, cho game đang chạy FEXCore với Wine arm64ec. Game khác không đổi gì.
   - Giới hạn: các lần chạy tắt debug Wine (12:06 cùng ngày, và 19/10 trên Snapdragon 8+ Gen 1) cũng dừng 1–2 giây sau
     `ScriptingCore Start`, nhưng không in báo cáo crash nào. Có thể `Game.exe` (nạp `dbghelp`) tự bắt lỗi. Khi đó app

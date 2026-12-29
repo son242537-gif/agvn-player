@@ -63,7 +63,8 @@ public class AgvnLockWatchTest {
         assertEquals("deadlock", f.id());
         // first "Chạy nhẹ", for the games that have one: it has neither the CPU emulator nor Wine (29/12/2026)
         assertEquals(Arrays.asList("rgss-light", "easyrpg-light", "renpy-light", "page-light", "emulator-order",
-                "esync-off", "emulator-stable", "unity-gfx-direct", "wine-old", "mods-off", "send-logs"), f.fixes());
+                "esync-off", "emulator-stable", "fex-new", "unity-gfx-direct", "wine-old", "mods-off", "send-logs"),
+                f.fixes());
         AgvnEvidence slow = new AgvnEvidence();
         slow.started = slow.playerQuit = true;
         slow.seconds = 240;

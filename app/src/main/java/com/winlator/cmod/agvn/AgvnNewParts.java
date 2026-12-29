@@ -14,6 +14,7 @@ final class AgvnNewParts {
     static final boolean PROTON10 = false; // proton-10.0-4-arm64ec-21.wcp
     static final boolean PROTON11 = false; // proton-11.0-3-arm64ec-21.wcp
     static final boolean MONO = false; // wine-mono-10.4.1-x86.tar.xz
+    static final boolean FEX = false; // FEXCore-2611-gn-14.wcp
 
     /**
      * Proton 10.0-4, build 21 (22/12/2026) from the maker of build 9. By its notes, since then a game runs in the language
@@ -31,6 +32,9 @@ final class AgvnNewParts {
     /** Wine Mono as Proton 10 and 11 ask for it, whichever build; unpacked into each of them, so kept like the older one. */
     static final AgvnParts.Part MONO_10_4_1 = new AgvnParts.Part("Wine Mono 10.4.1", "agvn/wine-mono-10.4.1-x86.tar.xz",
             39_590_692L, "a16606ef0724202e6a6848ece6e0cbba64d11e2f11aefe744af1d93c6d9f99bb", true);
+    /** FEX 2611.1 with GameNative's patches, a choice beside the FEX 2601 in the APK ({@link AgvnFexNew}). */
+    static final AgvnParts.Part FEXCORE_2611 = new AgvnParts.Part("FEX 2611", "agvn/FEXCore-2611-gn-14.wcp",
+            1_829_000L, "6d33d7e10379b8a7b7d19b96e760a4a566a936b69036ca274563457bb172ac38", false);
 
     private AgvnNewParts() {}
 }

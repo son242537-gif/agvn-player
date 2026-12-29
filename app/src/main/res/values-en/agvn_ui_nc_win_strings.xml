@@ -12,5 +12,6 @@
     <string name="agvn_nc_movie_over_detail">The movie in the game has stopped, but the picture stays the same when you tap. The game seems to be still waiting for that movie.</string>
     <string name="agvn_nc_movie_over_wine10">The app\'s new Wine (Proton 10) may get past this. Pick \"Restart with the new Wine\": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).</string>
     <string name="agvn_nc_fix_wine_newer">Run with the newer build of %1$s (a download)</string>
+    <string name="agvn_nc_fix_emulator_newer">Use a newer CPU emulator (a download)</string>
     <string name="agvn_nc_black_wine_before">The game has run for %1$d seconds without showing anything. Some games only show up with the Wine they had before. Saves in the game\'s Windows folder are copied over.</string>
 </resources>

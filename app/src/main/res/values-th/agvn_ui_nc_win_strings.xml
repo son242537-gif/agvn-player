@@ -12,5 +12,6 @@
     <string name="agvn_nc_movie_over_detail">วิดีโอในเกมหยุดเล่นแล้ว แต่คุณกดแล้วภาพยังนิ่งอยู่ ดูเหมือนเกมยังรอวิดีโอนั้นอยู่</string>
     <string name="agvn_nc_movie_over_wine10">Wine ใหม่ของแอป (Proton 10) อาจผ่านจุดนี้ไปได้ เลือก \"รันอีกครั้งด้วย Wine ใหม่\": เกมจะเปิดใหม่บน Wine ใหม่ เซฟจะตามไปด้วย (ครั้งแรกแอปต้องติดตั้ง Wine ใหม่ ประมาณ 1 นาที)</string>
     <string name="agvn_nc_fix_wine_newer">รันด้วย %1$s รุ่นที่ใหม่กว่า (ต้องดาวน์โหลดเพิ่ม)</string>
+    <string name="agvn_nc_fix_emulator_newer">ใช้ตัวจำลอง CPU รุ่นที่ใหม่กว่า (ต้องดาวน์โหลดเพิ่ม)</string>
     <string name="agvn_nc_black_wine_before">เกมรันมา %1$d วินาทีแล้วแต่ยังไม่ขึ้นภาพ บางเกมขึ้นภาพได้เฉพาะกับ Wine ตัวก่อนหน้า เซฟในโฟลเดอร์ Windows ของเกมจะถูกคัดลอกไปด้วย</string>
 </resources>

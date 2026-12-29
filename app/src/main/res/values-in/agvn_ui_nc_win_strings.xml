@@ -12,5 +12,6 @@
     <string name="agvn_nc_movie_over_detail">Video dalam game sudah berhenti, tetapi gambar tidak berubah saat Anda mengetuk. Sepertinya game masih menunggu video itu.</string>
     <string name="agvn_nc_movie_over_wine10">Wine baru di aplikasi (Proton 10) mungkin bisa melewati bagian ini. Pilih \"Jalankan ulang dengan Wine baru\": game dibuka lagi di Wine baru, save ikut pindah (pertama kali aplikasi memasang Wine baru, sekitar 1 menit).</string>
     <string name="agvn_nc_fix_wine_newer">Jalankan dengan versi %1$s yang lebih baru (perlu diunduh)</string>
+    <string name="agvn_nc_fix_emulator_newer">Pakai emulator CPU yang lebih baru (perlu diunduh)</string>
     <string name="agvn_nc_black_wine_before">Game sudah berjalan %1$d detik tetapi belum tampil. Ada game yang hanya tampil dengan Wine sebelumnya. Save di folder Windows game ikut disalin.</string>
 </resources>

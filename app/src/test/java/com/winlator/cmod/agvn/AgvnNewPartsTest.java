@@ -33,6 +33,7 @@ public class AgvnNewPartsTest {
         SWITCHES.put("PROTON10", AgvnNewParts.PROTON10_21);
         SWITCHES.put("PROTON11", AgvnNewParts.PROTON11_21);
         SWITCHES.put("MONO", AgvnNewParts.MONO_10_4_1);
+        SWITCHES.put("FEX", AgvnNewParts.FEXCORE_2611);
     }
     private static final Pattern SWITCH = Pattern.compile("static final boolean (\\w+) = (?:true|false); // (\\S+)");
     @Rule public TemporaryFolder tmp = new TemporaryFolder();
@@ -103,6 +104,25 @@ public class AgvnNewPartsTest {
         assertEquals("wine-mono-" + AgvnWineMono.NEWER + "-x86.tar.xz", AgvnNewParts.MONO_10_4_1.file);
         long bytes = AgvnWineMonoTest.unpacked(here(AgvnNewParts.MONO_10_4_1), AgvnWineMono.NEWER);
         assertTrue(bytes + " bytes: the room asked for", bytes <= AgvnWineMono.UNPACKED_BYTES);
+    }
+
+    @Test
+    public void fexIsTheVersionTheAppLooksFor() throws Exception {
+        String name = "FEXCore-" + AgvnFexNew.VERSION + "-" + AgvnFexNew.CODE;
+        assertEquals(name + ".wcp", AgvnNewParts.FEXCORE_2611.file);
+        File file = here(AgvnNewParts.FEXCORE_2611);
+        String profile = tar("-xOf", file.getPath(), "profile.json");
+        assertEquals(name,
+                value(profile, "type") + "-" + value(profile, "versionName") + "-" + value(profile, "versionCode"));
+        assertTrue("ContentsManager takes no package without one", profile.contains("\"description\""));
+        for (String dll : new String[] {"libarm64ecfex.dll", "libwow64fex.dll"}) {
+            assertTrue(dll, profile.contains("\"${system32}/" + dll + "\""));
+        }
+        long bytes = 0;
+        for (String line : tar("-tvf", file.getPath()).split("\r?\n")) {
+            if (line.startsWith("-")) bytes += Long.parseLong(line.trim().split("\\s+")[4]);
+        }
+        assertTrue(bytes + " bytes: the room asked for", bytes <= AgvnFexNew.UNPACKED_BYTES);
     }
 
     /** Looks into {@code part}'s package, when it is on this PC: its name, and the room its files take. */

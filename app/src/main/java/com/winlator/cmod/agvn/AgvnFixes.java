@@ -38,7 +38,8 @@ final class AgvnFixes {
             "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", "ue-wait",
             AgvnExe64.FIX, AgvnExeMain.FIX, AgvnDllProxy.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
-            AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX, "unity-gfx-direct");
+            AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX, "unity-gfx-direct",
+            AgvnFexNew.FIX);
     /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
     private static final List<String> TO_LIGHT = Arrays.asList(
             "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);
@@ -250,6 +251,8 @@ final class AgvnFixes {
             }
             case "wine-mono":
                 return AgvnWineMono.offered(a, s) ? new Fix(id, a.getString(R.string.agvn_fix_wine_mono), "1") : null;
+            case AgvnFexNew.FIX: // a newer FEX for the game's x86 code: a part to download
+                return AgvnFexNew.fix(a, s);
             case AgvnWine10Fix.ID: // an Electron or NW.js game that froze on Proton 9, or Wine that did not start
                 return AgvnWine10Fix.make(a, s, finding);
             case AgvnWine11Fix.ID: // Proton 10 did not cure it, or the player reports the game's sound

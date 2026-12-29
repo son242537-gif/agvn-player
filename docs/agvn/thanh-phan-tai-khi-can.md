@@ -59,6 +59,7 @@ Sau bản 0.1.148 app nhận được bản cũ và bản mới của một thà
 | `PROTON10` | `proton-10.0-4-arm64ec-21.wcp` | 94 825 553 byte | `The412Banner/proton-wine`, bản phát hành `build-bionic-layers-20261222-v21`, tệp `proton-10.0-4-arm64ec.wcp` |
 | `PROTON11` | `proton-11.0-3-arm64ec-21.wcp` | 101 776 046 byte | cùng bản phát hành đó, tệp `proton-11.0-3-arm64ec.wcp` |
 | `MONO` | `wine-mono-10.4.1-x86.tar.xz` | 39 590 692 byte | `wine-mono/wine-mono`, bản phát hành `wine-mono-10.4.1`, tệp cùng tên |
+| `FEX` | `FEXCore-2611-gn-14.wcp` | 1 829 000 byte | `GameNative/FEX`, bản phát hành `gn-14`, tệp cùng tên |
 
 Địa chỉ đầy đủ nằm trong `app/agvn-wine.gradle` (`newParts`), SHA-256 trong `scripts/agvn/pins.txt` và `AgvnNewParts`. SHA-256
 lấy từ số GitHub tính cho tệp; với hai gói Proton, ghi chú phát hành ghi cùng số đó.
@@ -133,6 +134,67 @@ Thử trên POCO, với hai game .NET 32-bit (một game Bakin, một game XNA h
 - [ ] Cùng game đó ở Proton 9: chạy như cũ với bản 9.3.1, không hỏi gì.
 - [ ] Một chương trình .NET 64-bit, thứ chưa chạy được ở Proton 9 (`Could not load Mono into this process`): có chạy được ở
       Proton 10 với bản này không. Được thì hộp "Wine chưa chạy được phần .NET của game" nên mời Wine mới.
+
+### FEX 2611, giả lập CPU
+
+FEX dịch mã x86 của game sang mã của điện thoại. Mọi game đang chạy bản 2601 (07/01/2026), nằm sẵn trong APK. Gói này là
+FEX 2611.1 cùng 26 bản vá của GameNative (22/12/2026, giấy phép MIT). Nó được dựng cho mọi chip ARMv8: một app khác từng
+gói bản FEX dựng cho chip đời mới, và game văng trên Snapdragon 680 và 888. Theo ghi chú của người làm FEX và người làm
+bản vá:
+
+- Đoạn mã từng bị coi là "không được chạy" (lỗi của The Agnietta trong [`tu-sua-loi.md`](./tu-sua-loi.md)) được thử lại.
+- DLL 32-bit nén mà FEX từ bản 2508 không nạp được thì nạp được.
+- Từ bản 2604, FEX tốn ít RAM hơn, có game bớt vài trăm MB. Bản 2609 sửa mấy chỗ khoá chết.
+
+Chưa máy nào của mình chạy gói này. Cũng chưa tìm thấy ai thử FEX từ bản 2609 trở lên với Proton 9, bản Wine app đang
+dùng.
+
+Bật `FEX` rồi thì:
+
+- Cấu hình game và cấu hình môi trường, mục "Phiên bản FEXCore", có thêm `2611-gn` với chữ "Tải về". Chạm thì app tải và
+  cài.
+- "Tự sửa lỗi" và hộp hỏi sau khi game crash, tắt ngay hay đứng hình có thêm "Dùng giả lập CPU bản mới hơn (phải tải
+  thêm)" (`fex-new`, `AgvnFexNew`), sau các cách không phải tải gì. Chỉ hiện khi FEX chạy mã của game: game 32-bit đang
+  dùng WOWBox64 thì không.
+- Chỉ riêng game đó đổi. Không giúp được, hoặc bấm "Để sau" lúc app hỏi tải, thì nó về đúng phiên bản nó dùng trước đó.
+  Game khác và game mới thêm vẫn chạy 2601.
+
+Lựa chọn trong cấu hình luôn tải từ `thanh-phan-1`, không lấy tệp nằm trong APK. Vì vậy với riêng phần này, nên đưa tệp
+lên trước rồi mới dựng bản thử có `FEX = true`: các bản app đã phát hành không bao giờ hỏi tới tệp này.
+
+Thử trên POCO:
+
+- [ ] Cấu hình một game 32-bit: "Phiên bản FEXCore" → `2611-gn`, tải, lưu, mở game. Game vào được và `su-kien.txt` có
+      "Giả lập 32-bit: FEXCore 2611-gn (libwow64fex.dll)". Mở một game khác cùng môi trường: dòng đó ghi 2601, game chạy
+      như cũ.
+- [ ] Game đang ở 2601: "Tự sửa lỗi" → "Game tự tắt, văng ra", đi tới cách này. App hỏi tải "FEX 2611" (1,8 MB). Bấm "Để
+      sau": game mở bằng bản cũ, và lần mở sau không bị hỏi. Chọn lại cách này rồi bấm "Tải": game chạy bản mới. Bấm
+      "Vẫn còn lỗi": game về bản cũ.
+- [ ] Game ở báo cáo `emulator-noexec` (Pixel Game Maker MV 32-bit) qua được chỗ từng văng không.
+
+**Phải đo gì trước khi game mới được dùng bản này làm mặc định.** Lấy 10 game, mỗi game chạy cả 2601 và 2611 ở cùng một
+chỗ trong game, với cài đặt mặc định của app. Đo trên POCO và trên ít nhất một máy chip đời cũ (Snapdragon 6xx, tốt nhất
+là 680, hoặc 888). Chạy máy đời cũ trước: bản dựng sai loại chip thì game văng ngay lúc mở.
+
+| Game | Vì sao chọn |
+|---|---|
+| Unity 32-bit có phim | FEX #6216: game 32-bit có thể đứng khi phát phim. Bản sửa (#6220) chưa có trong gói này |
+| Unity IL2CPP 64-bit từng đứng lúc nạp | lỗi khoá chết của mình (`deadlock` trong [`tu-sua-loi.md`](./tu-sua-loi.md)); FEX #6228: đếm lệch số nhân CPU làm game Unity văng, tới 2612.1 mới sửa |
+| Unity Mono 64-bit nặng | RAM và FPS |
+| Game 32-bit nhiều luồng, tự tạo mã khi chạy (Pixel Game Maker MV, NW.js 32-bit) | FEX #6197: bản 2611 văng với cách dò mã mà app đang dùng. Văng thì thử thêm `FEX_SMCCHECKS=full` trong biến môi trường của game |
+| Game 32-bit đời cũ, DirectX 8 hoặc 9 | FEX #6180: có game đứng khi `FEX_X87REDUCEDPRECISION=1`, giá trị app đang đặt |
+| Game 32-bit có DLL nén (ví dụ `bassmix.dll`) | bản vá mới cho loại này |
+| KiriKiri 32-bit | loại game hay gặp |
+| Electron hoặc NW.js 64-bit | Chromium |
+| Unreal 64-bit | nhiều luồng, mã lớn |
+| Game .NET 32-bit (Bakin hoặc XNA) | .NET tự tạo mã khi chạy |
+
+Mỗi game ghi: số giây từ lúc bấm mở tới màn tiêu đề, FPS trung bình và thấp nhất trong 5 phút, RAM cao nhất (`ram.txt`),
+số lần văng hay đứng trong 30 phút. Làm trên Proton 9; ba game đầu làm thêm trên Proton 10.
+
+Chỉ đổi mặc định khi không game nào văng hay đứng mà 2601 không bị, không game nào chậm hơn hay tốn RAM hơn thấy rõ, và
+máy chip đời cũ chạy được cả 10. Khi đó mới đổi `DefaultVersion.FEXCORE`, và đưa gói vào APK. Không đạt thì để nguyên là
+lựa chọn. Hộp "No access to memory location" của RPG Maker VX Ace không tính: lỗi đó có ở mọi bản FEX (#5652).
 
 ## Việc anh Sơn cần làm trước khi bật
 
