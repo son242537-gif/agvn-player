@@ -25,4 +25,6 @@
     <string name="agvn_nc_help_ddraw">Game lama memakai DirectDraw, cara menggambar sebelum DirectX 8. Aplikasi punya dua bagian penggantinya: satu cocok untuk game 2D, satu untuk game 3D. Mencobanya bisa mengatasi layar hitam atau gambar salah; kalau tidak membantu, kembalikan seperti semula.</string>
     <string name="agvn_nc_fix_runtime">Ambil %1$s dari penginstal di folder game</string>
     <string name="agvn_nc_help_runtime">Game butuh pustaka yang tidak ada di aplikasi, tetapi penginstalnya ada di folder game. Aplikasi mengambil pustaka itu dan menaruhnya di samping file program game. Tidak ada file game yang diganti dan tidak ada yang diunduh. Start pertama lebih lama beberapa detik.</string>
+    <string name="agvn_nc_fix_fonts">Biarkan game memakai font yang ada di aplikasi (saat teks hilang)</string>
+    <string name="agvn_nc_help_fonts">Aplikasi punya font untuk huruf Tionghoa, Jepang, Korea, dan banyak lagi, tetapi Windows di dalam aplikasi belum melihatnya. Perbaikan ini menampilkannya hanya untuk game ini. Bentuk huruf bisa sedikit berubah. Start pertama lebih lama beberapa detik.</string>
 </resources>

@@ -25,4 +25,6 @@
     <string name="agvn_nc_help_ddraw">老游戏使用 DirectDraw，这是 DirectX 8 之前的绘制方式。应用里有两个部分可以代替它绘制：一个适合 2D 游戏，一个适合 3D 游戏。换一个试试可能解决黑屏或画面错误；如果没有改善，请恢复原样。</string>
     <string name="agvn_nc_fix_runtime">从游戏文件夹里的安装程序取出 %1$s</string>
     <string name="agvn_nc_help_runtime">游戏需要一个应用没有的组件，但它的安装程序就在游戏文件夹里。应用会把组件取出来，放在游戏程序旁边，不替换游戏的任何文件，也不下载任何东西。第一次启动会多花几秒。</string>
+    <string name="agvn_nc_fix_fonts">让游戏使用应用自带的字体（文字缺失时）</string>
+    <string name="agvn_nc_help_fonts">应用自带中文、日文、韩文等多种字体，但应用里的 Windows 还看不到它们。这个方法只让这个游戏看到这些字体。文字的样子可能会有一点变化。第一次启动会多花几秒。</string>
 </resources>

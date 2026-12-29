@@ -25,4 +25,6 @@
     <string name="agvn_nc_help_ddraw">Old games use DirectDraw, a way of drawing from before DirectX 8. The app has two parts that can draw in its place: one suits 2D games, the other 3D games. Trying one may cure a black screen or a wrong picture; if it does not help, put it back.</string>
     <string name="agvn_nc_fix_runtime">Take %1$s from the installer in the game folder</string>
     <string name="agvn_nc_help_runtime">The game needs a library the app does not have, but its installer is right there in the game folder. The app takes the library out and puts it next to the game\'s program file. It replaces none of the game\'s files and downloads nothing. The first start takes a few seconds longer.</string>
+    <string name="agvn_nc_fix_fonts">Let the game use the fonts in the app (when text is missing)</string>
+    <string name="agvn_nc_help_fonts">The app has fonts for Chinese, Japanese, Korean and many other scripts, but the Windows inside the app does not see them yet. This fix shows them to this game only. The letters may look slightly different. The first start takes a few seconds longer.</string>
 </resources>

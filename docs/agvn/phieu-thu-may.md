@@ -116,6 +116,9 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 2. Game tiếng Nhật ra ô vuông: "Chữ lỗi, ô vuông, ký tự lạ" → "Chạy game bằng tiếng Nhật": chữ đúng.
 3. Game 1280×720 ở Thấp: "Game bị tràn ra ngoài màn hình", bấm đổi màn hình, mở lại: thấy đủ. Đổi rồi vẫn tràn thì lần sau
    app thôi mời đổi và trả màn hình cũ.
+4. Phông của app: 5 game Windows chữ đang đúng (một game cũ vẽ chữ kiểu Windows, một game Nhật, một game Trung, một game Việt hóa,
+   một game Unity). "Chữ lỗi, ô vuông, ký tự lạ" → tới cách "Cho game dùng phông chữ có sẵn trong app". Chụp cùng một màn trước
+   và sau: ghi game nào chữ đổi nét, mất dấu hay lệch dòng, và lần mở lâu thêm mấy giây. "Vẫn còn lỗi": chữ về như cũ.
 
 ## 10. KiriKiri
 

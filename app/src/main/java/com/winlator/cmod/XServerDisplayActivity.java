@@ -1256,6 +1256,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 envVars.put("WINE_FAST_YIELD", "1");
             }
             com.winlator.cmod.agvn.AgvnSafeStart.atLaunch(this, shortcut, envVars); // AGVN: a game that did not come up twice
+            com.winlator.cmod.agvn.AgvnFontConfig.apply(envVars, shortcut, imageFs.getRootDir()); // AGVN: a game without its text
             // AGVN: lookups of missing files on shared storage, from each folder's list (libagvnfastdir.so)
             com.winlator.cmod.agvn.AgvnFastDir.apply(envVars, imageFs.wineprefix, container.drivesIterator(), imageFs.getTmpDir());
 

@@ -25,4 +25,6 @@
     <string name="agvn_nc_help_ddraw">Game đời cũ dùng DirectDraw, cách vẽ có trước DirectX 8. App có sẵn hai phần vẽ thay cho nó: một hợp với game 2D, một hợp với game 3D. Đổi thử có thể hết đen màn hay sai hình; không đỡ thì trả lại như cũ.</string>
     <string name="agvn_nc_fix_runtime">Lấy %1$s từ bộ cài có sẵn trong thư mục game</string>
     <string name="agvn_nc_help_runtime">Game cần một thư viện mà app không có, nhưng bộ cài của nó nằm ngay trong thư mục game. App lấy thư viện đó ra và đặt cạnh file chạy của game, không thay file nào của game và không tải gì. Lần mở đầu lâu hơn vài giây.</string>
+    <string name="agvn_nc_fix_fonts">Cho game dùng phông chữ có sẵn trong app (khi mất chữ)</string>
+    <string name="agvn_nc_help_fonts">App có sẵn phông chữ Trung, Nhật, Hàn và nhiều chữ khác, nhưng Windows trong app chưa thấy chúng. Cách này cho riêng game này thấy các phông đó. Chữ có thể đổi nét một chút. Lần mở đầu lâu hơn vài giây.</string>
 </resources>

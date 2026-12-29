@@ -38,6 +38,7 @@ import java.util.Map;
  *   the other way round ({@link AgvnBox64Spin});</li>
  *   <li>exe-main: the engine's own exe instead of a .NET launcher beside it ({@link AgvnExeMain});</li>
  *   <li>ddraw-cnc, ddraw-d7vk: another DirectDraw than Wine's for an old game ({@link AgvnDirectDraw});</li>
+ *   <li>font-config: the app's fonts and smoothing for a game whose text is missing ({@link AgvnFontConfig});</li>
  *   <li>gdiplus-text: AGVN's mlang.dll beside a .NET game's exe, for Vietnamese text GDI+ crashed on
  *   ({@link AgvnMlangFix}).</li>
  * </ul>
@@ -48,7 +49,8 @@ final class AgvnRepairFixes {
             "present-sync", AgvnPresentSync.FIX_NO_WAIT, "bcn-full", AgvnBcnLayer.FIX, "bcn-cpu", "unity-quality-own",
             "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", AgvnExe64.FIX, AgvnLockFixes.ORDER,
             AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
-            AgvnExeMain.FIX, AgvnMlangFix.FIX, AgvnBox64Spin.FIX, AgvnDirectDraw.CNC, AgvnDirectDraw.D7VK);
+            AgvnExeMain.FIX, AgvnMlangFix.FIX, AgvnBox64Spin.FIX, AgvnDirectDraw.CNC, AgvnDirectDraw.D7VK,
+            AgvnFontConfig.FIX);
     static final String CHINESE = "zh_CN.UTF-8", PULSE = "pulse-audio-gn", ALSA = "alsa";
 
     private AgvnRepairFixes() {}
@@ -121,6 +123,8 @@ final class AgvnRepairFixes {
             case AgvnDirectDraw.CNC:
             case AgvnDirectDraw.D7VK:
                 return AgvnDirectDraw.fix(a, s, id);
+            case AgvnFontConfig.FIX:
+                return AgvnFontConfig.fix(a, s);
             default:
                 return AgvnLockFixes.make(a, s, id); // a game stuck on a lock: FEX's order, esync
         }
@@ -192,6 +196,9 @@ final class AgvnRepairFixes {
                 return true;
             case "runtime-mfc": case "runtime-openal": case "runtime-physx": // the next start unpacks it
                 s.putExtra(AgvnRuntimeFiles.EXTRA, AgvnRuntimeFiles.with(s.getExtra(AgvnRuntimeFiles.EXTRA), fix.to));
+                return true;
+            case AgvnFontConfig.FIX:
+                s.putExtra(AgvnFontConfig.EXTRA, fix.to);
                 return true;
             case AgvnDx12.FIX:
                 s.putExtra("dxwrapperConfig", AgvnDx12.apply(AgvnFixes.dxvkConfig(s), fix.to));
