@@ -87,4 +87,10 @@
     <string name="agvn_nc_nen_apk_ready">%1$s พร้อมติดตั้งแล้ว</string>
     <string name="agvn_nc_nen_apk_done">ติดตั้ง %1$s เสร็จแล้ว เปิดเกมได้จากหน้าจอหลักของเครื่อง</string>
     <string name="agvn_nc_nen_apk_failed">ยังติดตั้ง %1$s ไม่ได้: %2$s</string>
+    <string name="agvn_nc_nen_web_ask">เกมนี้ถูกรวมไว้ในไฟล์เดียว ตอนนี้จึงรันได้ด้วย Windows เท่านั้น\n\nแอปแตกเกมออกมาครั้งเดียวเพื่อใช้โหมดเบาได้ ซึ่งมักจะลื่นกว่าและเครื่องร้อนน้อยกว่า ต้องใช้ที่ว่างเพิ่ม %1$s เครื่องเหลือ %2$s ไฟล์เดิมยังอยู่ครบ\n\nถ้าโหมดเบามีปัญหา คุณยังเปลี่ยนไปใช้ Windows ได้</string>
+    <string name="agvn_nc_nen_web_yes">แตกไฟล์เพื่อใช้โหมดเบา</string>
+    <string name="agvn_nc_nen_web_title">กำลังแตกไฟล์ %1$s</string>
+    <string name="agvn_nc_nen_web_progress">กำลังแตกไฟล์ %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_web_done">แตกไฟล์ %1$s เสร็จแล้ว แตะเพื่อเพิ่มเกมเข้าคลัง</string>
+    <string name="agvn_nc_nen_web_failed">ยังแตกไฟล์เกมนี้ไม่ได้ คุณยังเพิ่มเกมและรันด้วย Windows ได้</string>
 </resources>

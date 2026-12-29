@@ -87,4 +87,10 @@
     <string name="agvn_nc_nen_apk_ready">%1$s siap dipasang.</string>
     <string name="agvn_nc_nen_apk_done">%1$s sudah terpasang. Buka game dari layar utama HP.</string>
     <string name="agvn_nc_nen_apk_failed">%1$s belum bisa dipasang: %2$s.</string>
+    <string name="agvn_nc_nen_web_ask">Game ini dikemas dalam satu file, jadi saat ini hanya bisa jalan dengan Windows.\n\nAplikasi bisa membongkarnya sekali agar bisa memakai Mode Ringan, yang biasanya lebih lancar dan HP tidak cepat panas. Perlu ruang %1$s lagi, HP masih punya %2$s. File aslinya tetap utuh.\n\nKalau Mode Ringan bermasalah, kamu tetap bisa pindah ke Windows.</string>
+    <string name="agvn_nc_nen_web_yes">Bongkar untuk Mode Ringan</string>
+    <string name="agvn_nc_nen_web_title">Membongkar %1$s</string>
+    <string name="agvn_nc_nen_web_progress">Membongkar %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_web_done">%1$s selesai dibongkar. Ketuk untuk menambahkan game ke perpustakaan.</string>
+    <string name="agvn_nc_nen_web_failed">Game ini belum bisa dibongkar. Kamu tetap bisa menambahkannya dan menjalankannya dengan Windows.</string>
 </resources>

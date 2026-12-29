@@ -102,4 +102,11 @@
     <string name="agvn_nc_nen_apk_done">Đã cài xong %1$s. Mở game ở màn hình chính của máy.</string>
     <!-- %2$s: why, from Android -->
     <string name="agvn_nc_nen_apk_failed">Chưa cài được %1$s: %2$s.</string>
+    <!-- a web game packed into one file, before it is added; %1$s: the room it takes, %2$s: the room there is -->
+    <string name="agvn_nc_nen_web_ask">Game này được đóng gói trong một tệp nên hiện chỉ chạy được bằng Windows.\n\nApp có thể bung game ra một lần để \"Chạy nhẹ\", thường mượt hơn và đỡ nóng máy. Cần thêm %1$s chỗ trống, máy còn %2$s. Các tệp gốc vẫn giữ nguyên.\n\nNếu \"Chạy nhẹ\" bị lỗi, bạn vẫn đổi sang Windows được.</string>
+    <string name="agvn_nc_nen_web_yes">Bung ra để chạy nhẹ</string>
+    <string name="agvn_nc_nen_web_title">Đang bung %1$s</string>
+    <string name="agvn_nc_nen_web_progress">Đang bung %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_web_done">Đã bung xong %1$s. Chạm để thêm game vào thư viện.</string>
+    <string name="agvn_nc_nen_web_failed">Chưa bung được game này. Bạn vẫn thêm và chạy được bằng Windows.</string>
 </resources>

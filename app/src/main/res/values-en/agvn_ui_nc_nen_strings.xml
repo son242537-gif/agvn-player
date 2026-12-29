@@ -87,4 +87,10 @@
     <string name="agvn_nc_nen_apk_ready">%1$s is ready to install.</string>
     <string name="agvn_nc_nen_apk_done">%1$s is installed. Open it from your phone\'s home screen.</string>
     <string name="agvn_nc_nen_apk_failed">%1$s could not be installed: %2$s.</string>
+    <string name="agvn_nc_nen_web_ask">This game is packed into one file, so for now it only runs with Windows.\n\nThe app can unpack it once so it can use Lite Run, which is usually smoother and keeps the phone cooler. This needs %1$s more space; the phone has %2$s free. The original files stay as they are.\n\nIf Lite Run has a problem, you can still switch to Windows.</string>
+    <string name="agvn_nc_nen_web_yes">Unpack for Lite Run</string>
+    <string name="agvn_nc_nen_web_title">Unpacking %1$s</string>
+    <string name="agvn_nc_nen_web_progress">Unpacking %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_web_done">%1$s is unpacked. Tap to add the game to your library.</string>
+    <string name="agvn_nc_nen_web_failed">This game could not be unpacked. You can still add it and run it with Windows.</string>
 </resources>

@@ -39,9 +39,11 @@ public final class AgvnHtmlGame {
 
     /**
      * index.html of a web-engine game, or the page an NW.js game starts on ({@link AgvnNwjsGame}); null for other
-     * engines, or files packed into package.nw / the exe.
+     * engines, or files packed into package.nw / the exe that were not unpacked ({@link AgvnWebPack}).
      */
     public static File indexFor(File gameDir, GameExeResolver.Engine engine) {
+        File unpacked = AgvnWebPack.folder(gameDir);
+        if (unpacked != null) return indexFor(unpacked, GameExeResolver.detectEngine(unpacked));
         if (engine == GameExeResolver.Engine.UNKNOWN) return AgvnNwjsGame.index(gameDir);
         if (engine == GameExeResolver.Engine.RPGMAKER_MV) {
             File www = findIndex(new File(gameDir, "www"));

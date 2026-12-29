@@ -87,4 +87,10 @@
     <string name="agvn_nc_nen_apk_ready">Handa nang i-install ang %1$s.</string>
     <string name="agvn_nc_nen_apk_done">Na-install na ang %1$s. Buksan ito mula sa home screen ng phone.</string>
     <string name="agvn_nc_nen_apk_failed">Hindi na-install ang %1$s: %2$s.</string>
+    <string name="agvn_nc_nen_web_ask">Naka-pack sa iisang file ang larong ito, kaya sa Windows lang ito tumatakbo ngayon.\n\nKaya itong i-unpack ng app nang isang beses para magamit ang Magaang Takbo, na kadalasang mas smooth at mas malamig sa phone. Kailangan ng %1$s pang espasyo; %2$s pa ang libre sa phone. Hindi magbabago ang mga orihinal na file.\n\nKung magkaproblema sa Magaang Takbo, puwede ka pa ring lumipat sa Windows.</string>
+    <string name="agvn_nc_nen_web_yes">I-unpack para sa Magaang Takbo</string>
+    <string name="agvn_nc_nen_web_title">Ina-unpack ang %1$s</string>
+    <string name="agvn_nc_nen_web_progress">Ina-unpack ang %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_web_done">Na-unpack na ang %1$s. I-tap para idagdag ang laro sa library.</string>
+    <string name="agvn_nc_nen_web_failed">Hindi na-unpack ang larong ito. Puwede mo pa rin itong idagdag at patakbuhin sa Windows.</string>
 </resources>

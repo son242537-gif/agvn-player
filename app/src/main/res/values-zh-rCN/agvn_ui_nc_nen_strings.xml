@@ -87,4 +87,10 @@
     <string name="agvn_nc_nen_apk_ready">%1$s 已准备好安装。</string>
     <string name="agvn_nc_nen_apk_done">%1$s 已安装好。请在手机桌面上打开游戏。</string>
     <string name="agvn_nc_nen_apk_failed">%1$s 没能安装：%2$s。</string>
+    <string name="agvn_nc_nen_web_ask">这个游戏打包在一个文件里，所以目前只能用 Windows 运行。\n\nApp 可以把它解包一次，这样就能用轻量运行，通常更流畅，手机也没那么烫。还需要 %1$s 空间，手机剩余 %2$s。原来的文件保持不变。\n\n如果轻量运行出问题，你仍然可以换回 Windows。</string>
+    <string name="agvn_nc_nen_web_yes">解包后轻量运行</string>
+    <string name="agvn_nc_nen_web_title">正在解包 %1$s</string>
+    <string name="agvn_nc_nen_web_progress">正在解包 %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_web_done">%1$s 已解包完成。点按即可把游戏加入游戏库。</string>
+    <string name="agvn_nc_nen_web_failed">没能解包这个游戏。你仍然可以添加它，并用 Windows 运行。</string>
 </resources>
