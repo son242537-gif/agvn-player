@@ -403,6 +403,13 @@
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation|uiMode"
             android:exported="true" />
 
+        <!-- AGVN: "Khóa app" (agvn/AgvnAppLock) -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnLockActivity"
+            android:theme="@style/AppThemeFullscreen.Dark"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation|uiMode"
+            android:exported="false" />
+
         <!-- AGVN: another app opens a game through XServerDisplayActivity: the player is asked once (agvn/AgvnOutsideStart) -->
         <activity
             android:name="com.winlator.cmod.agvn.AgvnAskStartActivity"

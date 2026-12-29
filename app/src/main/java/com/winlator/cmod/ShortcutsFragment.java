@@ -999,6 +999,20 @@ public class ShortcutsFragment extends Fragment {
         return Bitmap.createScaledBitmap(bitmap, width, height, true);
     }
 
+    /** AGVN: no game in the menu of the app's icon any more; the library puts them back once it may. */
+    public static void clearIconMenu(Context context) {
+        ShortcutManager shortcutManager = context.getApplicationContext().getSystemService(ShortcutManager.class);
+        DYNAMIC_SHORTCUT_SYNC_GENERATION.incrementAndGet();
+        DYNAMIC_SHORTCUT_EXECUTOR.execute(() -> {
+            try {
+                shortcutManager.removeAllDynamicShortcuts();
+                lastDynamicShortcutSignature = "";
+            } catch (Exception e) {
+                Log.w(TAG, "Unable to clear dynamic app shortcuts", e);
+            }
+        });
+    }
+
     private void syncDynamicAppShortcuts() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N_MR1) return;
 
@@ -1006,7 +1020,8 @@ public class ShortcutsFragment extends Fragment {
         if (context == null) return;
 
         Context appContext = context.getApplicationContext();
-        ArrayList<DynamicShortcutEntry> snapshot = snapshotDynamicShortcuts();
+        ArrayList<DynamicShortcutEntry> snapshot = com.winlator.cmod.agvn.AgvnPrivacy.hidesIconGames(context)
+                ? new ArrayList<>() : snapshotDynamicShortcuts(); // AGVN: "Riêng tư"
         int generation = DYNAMIC_SHORTCUT_SYNC_GENERATION.incrementAndGet();
 
         DYNAMIC_SHORTCUT_EXECUTOR.execute(() -> {

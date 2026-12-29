@@ -69,4 +69,16 @@
     <string name="agvn_nc_cover_other">选择其他图片</string>
     <string name="agvn_nc_cover_auto">恢复自动封面</string>
     <string name="agvn_nc_lib_continue">继续玩</string>
+    <string name="agvn_nc_privacy_title">隐私</string>
+    <string name="agvn_nc_privacy_recents">在最近使用的应用列表中隐藏本应用画面</string>
+    <string name="agvn_nc_privacy_recents_note">别人打开最近使用的应用列表时，看不到你的游戏或游戏库。</string>
+    <string name="agvn_nc_privacy_recents_no_shots">别人打开最近使用的应用列表时，看不到你的游戏或游戏库。开启后，你也无法对本应用截屏或录屏，需要帮助时也不能截图发送。</string>
+    <string name="agvn_nc_privacy_icon">长按应用图标时隐藏游戏</string>
+    <string name="agvn_nc_privacy_icon_note">那里不再显示游戏名称和封面。你放到主屏幕的游戏图标仍会保留。</string>
+    <string name="agvn_nc_privacy_lock">锁定应用</string>
+    <string name="agvn_nc_privacy_lock_note">打开应用或从主屏幕打开游戏时，需要指纹或手机的锁屏密码。离开不到一分钟则不会再次询问。</string>
+    <string name="agvn_nc_privacy_lock_none">手机还没有设置锁屏。请先在手机的设置中设置指纹或锁屏密码。</string>
+    <string name="agvn_nc_lock_locked">AGVN Player 已锁定</string>
+    <string name="agvn_nc_lock_open">解锁</string>
+    <string name="agvn_nc_lock_why">解锁后进入应用</string>
 </resources>

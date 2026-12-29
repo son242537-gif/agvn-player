@@ -69,4 +69,16 @@
     <string name="agvn_nc_cover_other">เลือกรูปอื่น</string>
     <string name="agvn_nc_cover_auto">กลับไปใช้ปกอัตโนมัติ</string>
     <string name="agvn_nc_lib_continue">เล่นต่อ</string>
+    <string name="agvn_nc_privacy_title">ความเป็นส่วนตัว</string>
+    <string name="agvn_nc_privacy_recents">ซ่อนภาพหน้าจอแอปในรายการแอปล่าสุด</string>
+    <string name="agvn_nc_privacy_recents_note">คนอื่นที่เปิดรายการแอปล่าสุดจะไม่เห็นภาพเกมหรือคลังเกมของคุณ</string>
+    <string name="agvn_nc_privacy_recents_no_shots">คนอื่นที่เปิดรายการแอปล่าสุดจะไม่เห็นภาพเกมหรือคลังเกมของคุณ เมื่อเปิดไว้ คุณจะจับภาพหรืออัดหน้าจอของแอปไม่ได้ด้วย แม้จะส่งเพื่อขอความช่วยเหลือ</string>
+    <string name="agvn_nc_privacy_icon">ซ่อนเกมเมื่อกดค้างที่ไอคอนแอป</string>
+    <string name="agvn_nc_privacy_icon_note">ชื่อและปกเกมจะไม่แสดงตรงนั้นอีก ไอคอนเกมที่คุณวางไว้บนหน้าจอหลักยังอยู่</string>
+    <string name="agvn_nc_privacy_lock">ล็อกแอป</string>
+    <string name="agvn_nc_privacy_lock_note">การเปิดแอปหรือเปิดเกมจากหน้าจอหลักต้องใช้ลายนิ้วมือหรือรหัสล็อกหน้าจอของเครื่อง ถ้าออกไปไม่ถึงหนึ่งนาทีจะไม่ถามอีก</string>
+    <string name="agvn_nc_privacy_lock_none">เครื่องนี้ยังไม่มีการล็อกหน้าจอ ตั้งลายนิ้วมือหรือรหัสล็อกในการตั้งค่าของโทรศัพท์ก่อน</string>
+    <string name="agvn_nc_lock_locked">AGVN Player ถูกล็อกอยู่</string>
+    <string name="agvn_nc_lock_open">ปลดล็อก</string>
+    <string name="agvn_nc_lock_why">ปลดล็อกเพื่อเข้าแอป</string>
 </resources>

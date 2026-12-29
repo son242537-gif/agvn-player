@@ -69,4 +69,16 @@
     <string name="agvn_nc_cover_other">Pumili ng ibang larawan</string>
     <string name="agvn_nc_cover_auto">Gamitin ulit ang awtomatikong cover</string>
     <string name="agvn_nc_lib_continue">Ituloy ang laro</string>
+    <string name="agvn_nc_privacy_title">PRIVACY</string>
+    <string name="agvn_nc_privacy_recents">Itago ang larawan ng app sa listahan ng recent apps</string>
+    <string name="agvn_nc_privacy_recents_note">Hindi makikita ng ibang magbubukas ng recent apps ang laro o library mo.</string>
+    <string name="agvn_nc_privacy_recents_no_shots">Hindi makikita ng ibang magbubukas ng recent apps ang laro o library mo. Habang naka-on ito, hindi ka rin makakapag-screenshot o makakapag-record ng app, kahit para ipadala kapag kailangan mo ng tulong.</string>
+    <string name="agvn_nc_privacy_icon">Itago ang mga laro kapag pinindot nang matagal ang icon ng app</string>
+    <string name="agvn_nc_privacy_icon_note">Hindi na lalabas doon ang pangalan at cover ng mga laro. Mananatili ang mga icon ng laro na inilagay mo sa home screen.</string>
+    <string name="agvn_nc_privacy_lock">I-lock ang app</string>
+    <string name="agvn_nc_privacy_lock_note">Kailangan ang fingerprint o code ng screen lock ng phone para buksan ang app, o ang laro mula sa home screen. Kung wala pang isang minuto kang umalis, hindi na ito magtatanong ulit.</string>
+    <string name="agvn_nc_privacy_lock_none">Wala pang screen lock ang phone na ito. Maglagay muna ng fingerprint o lock code sa Settings ng phone.</string>
+    <string name="agvn_nc_lock_locked">Naka-lock ang AGVN Player</string>
+    <string name="agvn_nc_lock_open">I-unlock</string>
+    <string name="agvn_nc_lock_why">I-unlock para mabuksan ang app</string>
 </resources>

@@ -69,4 +69,16 @@
     <string name="agvn_nc_cover_other">Pick another picture</string>
     <string name="agvn_nc_cover_auto">Use the automatic cover again</string>
     <string name="agvn_nc_lib_continue">Continue playing</string>
+    <string name="agvn_nc_privacy_title">PRIVACY</string>
+    <string name="agvn_nc_privacy_recents">Hide the app\'s picture in the recent apps list</string>
+    <string name="agvn_nc_privacy_recents_note">Someone who opens the recent apps list does not see your game or your library.</string>
+    <string name="agvn_nc_privacy_recents_no_shots">Someone who opens the recent apps list does not see your game or your library. While this is on, you cannot take screenshots or record the app either, not even to send when you need help.</string>
+    <string name="agvn_nc_privacy_icon">Hide games when the app\'s icon is held</string>
+    <string name="agvn_nc_privacy_icon_note">Game names and covers no longer show there. Game icons you put on the home screen stay.</string>
+    <string name="agvn_nc_privacy_lock">Lock the app</string>
+    <string name="agvn_nc_privacy_lock_note">Opening the app, or a game from the home screen, needs your fingerprint or the phone\'s screen lock code. If you are away for less than a minute, it does not ask again.</string>
+    <string name="agvn_nc_privacy_lock_none">This phone has no screen lock yet. First set a fingerprint or a lock code in the phone\'s Settings.</string>
+    <string name="agvn_nc_lock_locked">AGVN Player is locked</string>
+    <string name="agvn_nc_lock_open">Unlock</string>
+    <string name="agvn_nc_lock_why">Unlock to open the app</string>
 </resources>

@@ -69,4 +69,16 @@
     <string name="agvn_nc_cover_other">Chọn ảnh khác</string>
     <string name="agvn_nc_cover_auto">Dùng lại bìa tự động</string>
     <string name="agvn_nc_lib_continue">Chơi tiếp</string>
+    <string name="agvn_nc_privacy_title">RIÊNG TƯ</string>
+    <string name="agvn_nc_privacy_recents">Che màn hình app trong danh sách app gần đây</string>
+    <string name="agvn_nc_privacy_recents_note">Người khác mở danh sách app gần đây sẽ không thấy hình game hay thư viện.</string>
+    <string name="agvn_nc_privacy_recents_no_shots">Người khác mở danh sách app gần đây sẽ không thấy hình game hay thư viện. Khi bật, bạn cũng không chụp hay quay màn hình của app được, kể cả để gửi khi cần giúp.</string>
+    <string name="agvn_nc_privacy_icon">Ẩn game khi nhấn giữ biểu tượng app</string>
+    <string name="agvn_nc_privacy_icon_note">Tên và bìa game không hiện ở đó nữa. Biểu tượng game bạn đã đưa ra màn hình chính vẫn còn.</string>
+    <string name="agvn_nc_privacy_lock">Khóa app</string>
+    <string name="agvn_nc_privacy_lock_note">Mở app hoặc mở game từ màn hình chính phải dùng vân tay hoặc mã khóa màn hình của máy. Rời app chưa tới một phút thì không hỏi lại.</string>
+    <string name="agvn_nc_privacy_lock_none">Máy chưa có khóa màn hình. Hãy đặt vân tay hoặc mã khóa trong Cài đặt của điện thoại trước.</string>
+    <string name="agvn_nc_lock_locked">AGVN Player đang khóa</string>
+    <string name="agvn_nc_lock_open">Mở khóa</string>
+    <string name="agvn_nc_lock_why">Mở khóa để vào app</string>
 </resources>

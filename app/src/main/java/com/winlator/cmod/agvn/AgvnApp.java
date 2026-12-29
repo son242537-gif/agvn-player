@@ -17,5 +17,6 @@ public class AgvnApp extends Application {
         AgvnNight.apply(this);
         AgvnLanguage.sync(this); // Android 13+: Android's language for the app is the one picked
         AgvnLanguageGuard.install(this); // and every screen's texts, on a phone that keeps to neither
+        AgvnScreens.install(this); // "Riêng tư": the picture among the recent apps, the lock
     }
 }

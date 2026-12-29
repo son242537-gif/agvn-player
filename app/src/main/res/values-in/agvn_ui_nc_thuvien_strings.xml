@@ -69,4 +69,16 @@
     <string name="agvn_nc_cover_other">Pilih gambar lain</string>
     <string name="agvn_nc_cover_auto">Pakai lagi sampul otomatis</string>
     <string name="agvn_nc_lib_continue">Lanjut main</string>
+    <string name="agvn_nc_privacy_title">PRIVASI</string>
+    <string name="agvn_nc_privacy_recents">Sembunyikan tampilan aplikasi di daftar aplikasi terbaru</string>
+    <string name="agvn_nc_privacy_recents_note">Orang lain yang membuka daftar aplikasi terbaru tidak melihat game atau perpustakaanmu.</string>
+    <string name="agvn_nc_privacy_recents_no_shots">Orang lain yang membuka daftar aplikasi terbaru tidak melihat game atau perpustakaanmu. Saat aktif, kamu juga tidak bisa mengambil tangkapan layar atau merekam aplikasi ini, termasuk untuk dikirim saat butuh bantuan.</string>
+    <string name="agvn_nc_privacy_icon">Sembunyikan game saat ikon aplikasi ditekan lama</string>
+    <string name="agvn_nc_privacy_icon_note">Nama dan sampul game tidak lagi muncul di sana. Ikon game yang kamu taruh di layar utama tetap ada.</string>
+    <string name="agvn_nc_privacy_lock">Kunci aplikasi</string>
+    <string name="agvn_nc_privacy_lock_note">Membuka aplikasi, atau game dari layar utama, perlu sidik jari atau kode kunci layar ponsel. Jika kamu pergi kurang dari satu menit, tidak ditanya lagi.</string>
+    <string name="agvn_nc_privacy_lock_none">Ponsel ini belum punya kunci layar. Atur dulu sidik jari atau kode kunci di Setelan ponsel.</string>
+    <string name="agvn_nc_lock_locked">AGVN Player terkunci</string>
+    <string name="agvn_nc_lock_open">Buka kunci</string>
+    <string name="agvn_nc_lock_why">Buka kunci untuk masuk ke aplikasi</string>
 </resources>
