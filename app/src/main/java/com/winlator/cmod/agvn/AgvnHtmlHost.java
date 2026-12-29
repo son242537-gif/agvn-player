@@ -34,7 +34,8 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
             String[] dom = AgvnLightActions.dom(action);
             if (dom != null) web.evaluateJavascript(AgvnHtmlKeys.press(dom, down), null);
         } else if (action == AgvnLightActions.RIGHT_CLICK) {
-            web.evaluateJavascript(AgvnHtmlKeys.rightButton(down), null); // held as long as its key is
+            boolean menu = AgvnHtmlRightButton.menu(activity.tools.layout);
+            web.evaluateJavascript(AgvnHtmlKeys.rightButton(down, menu), null); // held as long as its key is
         } else if (down && action != AgvnLightActions.NONE) {
             web.evaluateJavascript(AgvnHtmlKeys.mouse(action), null);
         }

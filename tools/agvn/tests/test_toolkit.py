@@ -459,6 +459,12 @@ class HtmlCompatTest(unittest.TestCase):
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
 
     @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_finger_moves_the_mouse_for_plugins_that_read_it(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_pointer_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
     def test_a_file_that_is_no_text_is_read_as_its_bytes(self):
         sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_fs_bytes_sim.js")
         out = subprocess.run(["node", sim], capture_output=True, text=True)

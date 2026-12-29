@@ -3648,7 +3648,8 @@ MV chạy bằng "Chạy nhẹ".
     - Trên trang RPG Maker (có `TouchInput`), cú bấm rơi vào chỗ người chơi chạm lần cuối trên trang
       (`AgvnHtmlKeys.TRACK`, chạy khi trang nạp xong). Nếu chỗ đó không thuộc game (nền trang), cú bấm rơi vào giữa màn
       hình.
-    - Trang khác vẫn bấm ở giữa như trước, nên nút "Menu" của game VN không đổi chỗ bấm.
+    - Trang khác vẫn bấm ở giữa như trước, nên nút "Menu" của game VN không đổi chỗ bấm. (Từ 29/12/2026 chỉ còn nút
+      "Menu" đó bấm ở giữa, xem dưới.)
   - **Tự thêm phím (`AgvnHtmlRightButton`):** game có `"mouse2"` trong `js/plugins.js` nhận phím "Chuột phải" trong bộ
     phím mặc định, ở cột phím bên phải, dưới Space.
     - Chỉ khi game chưa có bộ phím riêng, và bộ phím chưa có phím chuột phải.
@@ -3656,6 +3657,29 @@ MV chạy bằng "Chạy nhẹ".
       không tới game: lớp phím đã nhận lượt chạm đó (`AgvnLightKeys`). Hướng bắn là chỗ chạm cuối trước khi giữ; muốn
       đổi hướng thì nhả phím, chạm chỗ mới rồi giữ lại.
   - Chưa làm cử chỉ "chạm hai ngón = chuột phải": MV vốn coi chạm hai ngón là "huỷ" (`_onCancel`).
+- **Mọi phím chuột bấm đúng chỗ vừa chạm (29/12/2026):** phím chuột trái, chuột giữa và lăn trước đó luôn bấm ở giữa màn
+  hình. Giờ cả ba, và chuột phải ở mọi trang, rơi vào chỗ người chơi chạm lần cuối (`AgvnHtmlKeys.at`). Chưa chạm lần nào,
+  hay chỗ đó là nền trang, thì vẫn ở giữa.
+  - Riêng nút "Menu" của bộ phím đọc truyện vẫn bấm ở giữa, trừ trên trang RPG Maker (`AgvnHtmlRightButton.menu`): nút đó
+    mở menu của game, không chỉ vào chỗ nào.
+  - Cú bấm của chính các phím không tính là chỗ vừa chạm.
+- **Ngón tay thành chuột cho plugin RPG Maker đọc vị trí chuột (29/12/2026, `html-pointer.js`):**
+  - Engine RPG Maker huỷ mọi cú chạm trên khung game, nên trình duyệt không gửi sự kiện chuột kèm cú chạm như ở trang
+    khác. Plugin chỉ biết vị trí chuột qua `mousemove` thì không bao giờ biết ngón tay ở đâu: nút hình bấm không ăn, và một
+    game đếm chuột đứng yên bao lâu thì sau 83 giây chạm hết ăn (RPG Maker MV, 07/10/2026).
+  - Giờ mỗi cú chạm và mỗi lần kéo bằng một ngón gửi thêm một `mousemove` ở đúng chỗ đó, ngay trước khi engine nhận cú
+    chạm. Game không có plugin như vậy chơi như trước, vì những gì engine tự suy ra từ lần rê đó được trả lại như cũ:
+    - MZ: trạng thái "rê qua" (`isHovered`). Trong khung chọn, chạm một lần vẫn chỉ chọn, chạm lần nữa mới xác nhận.
+    - MV: chỗ chuột đứng của plugin trận đánh Yanfly. Plugin chọn kẻ địch nằm dưới chuột ở mọi khung hình, nên nếu để lại
+      thì phím mũi tên không đổi được mục tiêu.
+  - Sự kiện gửi thêm có dấu "từ ngón tay" như sự kiện trình duyệt tự gửi, và khi kéo thì ghi là đang giữ nút trái. Có plugin
+    thấy chuột thật rê là cất các nút dành cho màn hình cảm ứng.
+  - MZ: nút hình (`Sprite_Clickable`) nhận "chuột vào" ngay lúc được chạm. Game đánh bài chọn lá ở bước đó, nên trước đây
+    chạm lá nào cũng đánh lá đã chọn từ trước.
+  - MV: plugin nút hình gán cả sự kiện "bấm" và "rê qua" cho một hình chỉ chạy cái cuối cùng của khung hình. Cú chạm là
+    "bấm".
+  - Trang không phải RPG Maker không cần: trình duyệt tự gửi `mousemove`, `mousedown`, `mouseup`, `click` kèm cú chạm.
+  - Plugin MZ tự hỏi `TouchInput.isHovered()` vẫn không thấy ngón tay rê: nếu thấy thì một chạm vừa chọn vừa xác nhận.
 - **"Chạy bằng Windows" tự thử rồi game tắt:**
   - Đó là lượt thử của "Tự sửa lỗi" sau khi người chơi báo lỗi (hoặc sau "Game báo lỗi khi Chạy nhẹ"). Lượt thử
     chạy bằng Wine, game NW.js văng ở 22 giây (0x80000003), rồi app trả cấu hình cũ như thiết kế.
@@ -3676,11 +3700,19 @@ MV chạy bằng "Chạy nhẹ".
   - `tools/agvn/tests/html_compat_sim.js`: lớp giả `os`.
   - JS của phím chuột phải đã chạy với DOM giả: bấm theo chỗ chạm trên trang RPG Maker, ở giữa khi chạm ngoài game
     hoặc với trang khác.
+  - `tools/agvn/tests/html_pointer_sim.js` (`html-pointer.js` với cách nhận chạm của MV và MZ), và
+    `tools/agvn/tests/html_browser.js`: JS của mọi phím chuột trong trình duyệt thật.
+  - 29/12/2026, engine thật của sáu game trong Chrome, có và không có `html-pointer.js`: nút hình bấm được, đứng yên 90
+    giây rồi chạm vẫn ăn (plugin viết lại, vì game của báo cáo không có trên máy tính), chạm lá bài nào đánh lá đó;
+    khung chọn của MZ và trận đánh Yanfly như trước.
 - **Thử máy:**
   1. Game MV có QABS, bộ phím mặc định: có phím "Chuột phải". Giữ phím thì nhân vật bắn liên tục về phía chỗ vừa chạm;
      vừa giữ vừa đi bằng phím mũi tên được.
   2. Game của báo cáo: nhật ký trang không còn `os.cpus is not a function`.
   3. Hồi quy: game VN HTML (Tyrano), nút "Menu" vẫn mở menu.
+  4. Game RPG Maker MV đếm chuột đứng yên (bản chưa vá): đứng chờ 90 giây rồi chạm vẫn ăn.
+  5. Game đánh bài RPG Maker MZ: chạm lá nào đánh lá đó. Khung menu của game MV, MZ bất kỳ: chạm một lần chỉ chọn.
+  6. Thêm phím "Chuột trái" vào bộ phím: phím bấm đúng chỗ vừa chạm, không phải giữa màn hình.
 
 ## Lona RPG: nhật ký lỗi của game không ghi được trong mkxp-z (bản 0.1.84)
 

@@ -54,7 +54,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     private String compatJs;
     /** "Chạy bằng Windows" was picked: the Wine game now owns the keep-alive notification. */
     private boolean toWindows;
-    private AgvnLightTools tools;
+    AgvnLightTools tools;
     /** Requests to other hosts: a file of the game folder, else blocked ({@link AgvnHtmlOutside}). */
     private final AgvnHtmlOutside outside = new AgvnHtmlOutside();
     /** assets/agvn/html-keyboard.js, run on each page once loaded ({@link AgvnPageKeyboard}). */
@@ -228,7 +228,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             AgvnLightSession.started(AgvnHtmlActivity.this);
             if (!keyboardJs.isEmpty()) view.evaluateJavascript(keyboardJs, null); // the keyboard for a field a script focuses
             if (!frameJs.isEmpty()) view.evaluateJavascript(frameJs, null); // a page without html-compat.js: its frame cap
-            view.evaluateJavascript(AgvnHtmlKeys.TRACK, null); // where the right mouse button goes
+            view.evaluateJavascript(AgvnHtmlKeys.TRACK, null); // where the mouse buttons go
         }
 
         @Override
