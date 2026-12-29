@@ -453,6 +453,18 @@ class HtmlCompatTest(unittest.TestCase):
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
 
     @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_file_that_is_no_text_is_read_as_its_bytes(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_fs_bytes_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_folder_of_a_page_game_goes_to_its_own_address(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_pages_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
     def test_webgl2_shaders_get_the_sampler_precision_they_lack(self):
         sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_shader_sim.js")
         out = subprocess.run(["node", sim], capture_output=True, text=True)
@@ -479,6 +491,24 @@ class HtmlCompatTest(unittest.TestCase):
     @unittest.skipIf(shutil.which("node") is None, "node is not installed")
     def test_a_plugin_that_fails_as_it_loads_is_named(self):
         sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_load_error_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_an_error_that_stops_a_game_is_told_and_one_it_goes_on_from_is_not(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_stop_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_plugin_hears_of_a_missing_picture_and_the_engine_does_not_stop(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_pictures_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_game_that_stops_at_a_missing_picture_runs_as_before_after_a_start_or_two(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_pictures_back_sim.js")
         out = subprocess.run(["node", sim], capture_output=True, text=True)
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
 

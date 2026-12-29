@@ -23,18 +23,24 @@ final class AgvnSlowBar {
 
     private AgvnSlowBar() {}
 
-    /** Any thread. {@code restartGame}: closes the game for a restart now; null when it cannot be closed from here. */
+    /**
+     * Off the UI thread: some fixes read the game's folder. {@code restartGame}: closes the game for a restart now;
+     * null when it cannot be closed from here.
+     */
     static void ask(Activity a, Shortcut s, String problem, Map<String, String> params, Runnable restartGame) {
         Properties state = AgvnGoodConfig.load(a, s);
         if ("1".equals(state.getProperty(QUIET))) return;
         AgvnProblemCatalog.Finding f = AgvnDoctor.catalog(a).finding(problem, params);
-        if (f != null) a.runOnUiThread(() -> show(a, s, f, state, restartGame));
+        if (f == null) return;
+        List<AgvnFixes.Fix> fixes = AgvnFixes.applicable(a, s, f, state);
+        a.runOnUiThread(() -> show(a, s, f, fixes, state, restartGame));
     }
 
-    private static void show(Activity a, Shortcut s, AgvnProblemCatalog.Finding f, Properties state, Runnable restartGame) {
+    private static void show(Activity a, Shortcut s, AgvnProblemCatalog.Finding f, List<AgvnFixes.Fix> fixes,
+            Properties state, Runnable restartGame) {
         if (a.isFinishing() || a.isDestroyed()) return;
         List<AgvnWarningBar.Choice> choices = new ArrayList<>();
-        for (AgvnFixes.Fix fix : AgvnFixes.applicable(a, s, f, state)) {
+        for (AgvnFixes.Fix fix : fixes) {
             choices.add(new AgvnWarningBar.Choice(fix.label, () -> {
                 if (AgvnFixApply.apply(a, s, fix, state)) offerRestart(a, s, fix.label, restartGame);
             }));

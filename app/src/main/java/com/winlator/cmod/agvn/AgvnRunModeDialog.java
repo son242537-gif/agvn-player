@@ -24,14 +24,20 @@ public final class AgvnRunModeDialog {
         boolean nowLight = AgvnRunMode.isLight(shortcut);
         int shown = AgvnRunMode.ways(light != null, windows, nowLight);
         if (shown != 2) { // one way only: say which, and why there is nothing to choose
-            b.setMessage(shown == 0 ? R.string.agvn_runner_only_windows : R.string.agvn_no_windows_exe)
+            boolean newer = shown == 0 && AgvnRenpyNewer.needsWindows(AgvnEngineLogs.gameDir(shortcut));
+            b.setMessage(newer ? R.string.agvn_nc_renpy_newer
+                    : shown == 0 ? R.string.agvn_runner_only_windows : R.string.agvn_no_windows_exe)
                     .setPositiveButton(android.R.string.ok, null).show();
             return;
         }
         CharSequence[] ways = {activity.getString(R.string.agvn_runner_light), activity.getString(R.string.agvn_runner_windows)};
         b.setSingleChoiceItems(ways, nowLight ? 0 : 1, (d, which) -> {
             d.dismiss();
-            if ((which == 0) == nowLight) return;
+            if ((which == 0) == nowLight) {
+                // Windows, for a game whose file names no runner: kept, or its next start moves it (AgvnLightRecheck)
+                if (shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER).isEmpty()) AgvnRunMode.toWindows(shortcut);
+                return;
+            }
             if (which == 0 && light == null) return; // on "Chạy nhẹ" already; nothing offers it anew
             Runnable change = () -> {
                 if (which == 0) AgvnRunMode.toLight(shortcut, light);

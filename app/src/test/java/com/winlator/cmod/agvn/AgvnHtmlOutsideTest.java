@@ -16,7 +16,7 @@ import java.nio.file.Files;
 
 /**
  * An HTML game read its pictures from its maker's server once served from https:// (03/11/2026), and a page asking
- * for initial-scale=0.8 ran off the right edge of the screen.
+ * for initial-scale=0.8, or an RPG Maker page that names no width, ran off the right edge of the screen.
  */
 public class AgvnHtmlOutsideTest {
     @Rule public TemporaryFolder tmp = new TemporaryFolder();
@@ -59,5 +59,29 @@ public class AgvnHtmlOutsideTest {
         assertFalse("Tyrano's: scale 1", AgvnHtmlViewport.zoomsOut(write("tyrano/index.html",
                 "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=no\">")));
         assertFalse(AgvnHtmlViewport.zoomsOut(new File(tmp.getRoot(), "none.html")));
+    }
+
+    @Test
+    public void anRpgMakerPageIsAsWideAsTheScreen() throws Exception {
+        String mv = "<html><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"", end = "\"><title>ゲーム</title></head></html>";
+        write("mv/js/rpg_core.js", "");
+        write("mz/js/rmmz_core.js", "");
+        for (String game : new String[]{"mv", "mz"})
+            assertEquals("the engine's own page", mv + "width=device-width, user-scalable=no" + end, wide(game, mv + "user-scalable=no" + end));
+        assertEquals(mv + "width=device-width" + end, wide("mv", mv + end));
+        for (String own : new String[]{"width=device-width, user-scalable=no", "user-scalable=no,WIDTH = 1280", "initial-scale=0.5"})
+            assertEquals("it says how wide it is", mv + own + end, wide("mv", mv + own + end));
+        assertEquals("no line at all", "<HTML><HEAD lang=\"ja\"><meta name=\"viewport\" content=\"width=device-width, user-scalable=no\"><title>a</title>",
+                wide("mz", "<HTML><HEAD lang=\"ja\"><title>a</title>"));
+        assertEquals("not into a comment", "<head><!-- <meta name=\"viewport\" content=\"width=1\"> --><meta content='width=device-width, user-scalable=no' name=viewport>",
+                wide("mv", "<head><!-- <meta name=\"viewport\" content=\"width=1\"> --><meta content='user-scalable=no' name=viewport>"));
+        assertEquals("<header></header><p>", wide("mv", "<header></header><p>"));
+        write("tyrano/index.html", "");
+        assertEquals("no RPG Maker game", mv + "user-scalable=no" + end, wide("tyrano", mv + "user-scalable=no" + end));
+    }
+
+    private String wide(String game, String page) {
+        byte[] served = AgvnHtmlViewport.screenWide(new File(tmp.getRoot(), game), page.getBytes(StandardCharsets.UTF_8));
+        return new String(served, StandardCharsets.UTF_8);
     }
 }

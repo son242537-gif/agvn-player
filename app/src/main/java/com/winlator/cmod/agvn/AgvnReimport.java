@@ -48,7 +48,7 @@ final class AgvnReimport {
         Map<String, String> out = new LinkedHashMap<>();
         if (desktopFile == null || !desktopFile.isFile()) return out;
         boolean extra = false;
-        for (String line : FileUtils.readLines(desktopFile)) {
+        for (String line : AgvnLibraryFile.lines(desktopFile)) {
             if (line.startsWith("[")) extra = line.trim().equals("[Extra Data]");
             int eq = line.indexOf('=');
             if (extra && eq > 0) out.put(line.substring(0, eq), line.substring(eq + 1));

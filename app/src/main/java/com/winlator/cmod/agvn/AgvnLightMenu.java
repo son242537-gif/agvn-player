@@ -64,6 +64,7 @@ final class AgvnLightMenu {
         row("▶", R.string.agvn_html_keep_playing, TEXT, this::close);
         row("☰", R.string.agvn_html_menu, TEXT, () -> after(tools.host::openGameMenu));
         row("⌨", R.string.agvn_bar_keyboard, TEXT, () -> after(tools.host::showKeyboard));
+        if (tools.host.settingsLabel() != 0) row("⚙", tools.host.settingsLabel(), TEXT, () -> after(tools.host::openSettings));
         AgvnLightKeyCard.attach(tools, rowLayout("💡", R.string.agvn_nc_card_title, TEXT), rowLayout("★", R.string.agvn_nc_cheat_open, TEXT), this::after);
         text(a.getString(R.string.agvn_light_keys_section), 12, MUTED, true, px(12), 0);
         keys = switchRow("👁", R.string.agvn_rgss_show_keys, (b, on) -> { if (!filling) tools.setKeysShown(on); });
@@ -101,6 +102,7 @@ final class AgvnLightMenu {
         filling = false;
         open = true;
         root.setVisibility(View.VISIBLE);
+        root.bringToFront(); // over a bar that came later, as the keys' card of a game's first play
         scroll.setTranslationX(-width - px(10));
         scroll.animate().translationX(0).setDuration(160).start();
     }

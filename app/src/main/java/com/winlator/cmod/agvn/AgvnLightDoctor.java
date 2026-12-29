@@ -47,8 +47,7 @@ public final class AgvnLightDoctor {
             long start = number(p.getProperty(AgvnLightSession.START));
             if (System.currentTimeMillis() - start > AgvnDoctor.KILL_RECENT_MS) return;
             if ("1".equals(p.getProperty(AgvnLightSession.SHOWN))) return; // the runner said it, with its fixes
-            Shortcut s = AgvnRelaunch.find(ctx, (int) number(p.getProperty(AgvnLightSession.CONTAINER)),
-                    p.getProperty(AgvnLightSession.SHORTCUT, ""));
+            Shortcut s = game(ctx, p);
             if (s == null) return;
             AgvnExitReason.Exit exit = ended ? null : exitOf(ctx, start, pid);
             if (exit != null && (exit.reason == REASON_CRASH || exit.reason == REASON_CRASH_NATIVE)) saveCrash(s.name, p, start, exit);
@@ -59,6 +58,12 @@ public final class AgvnLightDoctor {
         } catch (RuntimeException e) {
             Log.w(TAG, "doctor: light game end not read", e);
         }
+    }
+
+    /** The game of session {@code p} in the library, or null when it is not there. */
+    static Shortcut game(Context ctx, Properties p) {
+        return AgvnRelaunch.find(ctx, (int) number(p.getProperty(AgvnLightSession.CONTAINER)),
+                p.getProperty(AgvnLightSession.SHORTCUT, ""));
     }
 
     /** What the session left: its runner, first screen, error, lost page, and how Android ended it ({@code exit}). */

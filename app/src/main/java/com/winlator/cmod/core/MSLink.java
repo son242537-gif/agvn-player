@@ -9,7 +9,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
@@ -217,18 +216,10 @@ public abstract class MSLink {
         ImageFs imageFs = ImageFs.find(context);
 
         File desktopFile = new File(lnkFilePath.substring(0, lnkFilePath.lastIndexOf(".")) + ".desktop");
-        try {
-            FileOutputStream fos = new FileOutputStream(desktopFile);
-            PrintWriter pw = new PrintWriter(fos);
-            pw.write("[Desktop Entry]\n");
-            pw.write("Name=" + lnkFile.getName().substring(0, lnkFile.getName().lastIndexOf(".")) + "\n");
-            pw.write("Exec=env WINEPREFIX=" + "\"" + imageFs.wineprefix + "\"" + " wine " + filePath + "\n");
-            pw.write("Type=Application\n");
-            pw.write("StartupNotify=True\n");
-            pw.close();
-            fos.close();
-        }
-        catch (IOException e) {
-        }
+        com.winlator.cmod.agvn.AgvnLibraryFile.write(desktopFile, "[Desktop Entry]\n" // AGVN: whole or not at all
+                + "Name=" + lnkFile.getName().substring(0, lnkFile.getName().lastIndexOf(".")) + "\n"
+                + "Exec=env WINEPREFIX=" + "\"" + imageFs.wineprefix + "\"" + " wine " + filePath + "\n"
+                + "Type=Application\n"
+                + "StartupNotify=True\n");
     }
 }

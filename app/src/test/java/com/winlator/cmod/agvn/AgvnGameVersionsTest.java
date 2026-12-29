@@ -78,6 +78,26 @@ public class AgvnGameVersionsTest {
     }
 
     @Test
+    public void savesThatCannotAllBeCopiedAreSaid() throws Exception {
+        write("old/www/save/file1.rpgsave", "a");
+        File last = write("old/www/save/file2.rpgsave", "b");
+        assertTrue(last.setLastModified(1_700_000_000_000L));
+        File blocked = new File(tmp.getRoot(), "new/www/save/file2.rpgsave"); // a folder where the last save goes
+        assertTrue(blocked.mkdirs());
+        List<AgvnSaveLocations.Location> from = places("old", "RPGMAKER_MV"), to = places("new", "RPGMAKER_MV");
+        try {
+            AgvnGameVersions.copyFolderSaves(from, to);
+            org.junit.Assert.fail("file2 was not copied");
+        } catch (java.io.IOException expected) {
+            // a part of the saves would pass for the new version's own, and the rest would never come
+            assertFalse(new File(tmp.getRoot(), "new/www/save/file1.rpgsave").exists());
+        }
+        assertTrue(blocked.delete());
+        assertEquals(1, AgvnGameVersions.copyFolderSaves(from, to));
+        assertEquals(1_700_000_000_000L, blocked.lastModified()); // the newest save is still the newest
+    }
+
+    @Test
     public void onlyTheSaveFilesOfAGameFolder() throws Exception {
         // RPG Maker XP/VX/Ace keep Save*.rvdata2 next to the game's own files
         write("old/Save01.rvdata2", "s");

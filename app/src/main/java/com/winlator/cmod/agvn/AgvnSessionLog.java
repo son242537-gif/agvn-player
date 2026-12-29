@@ -76,7 +76,7 @@ public final class AgvnSessionLog {
                     AgvnExeMain.takeNote(), AgvnSafeStart.takeNote(), AgvnElectra.takeNote(), AgvnEngineRecheck.takeNote(), AgvnDxvkSet.takeNote(),
                     AgvnProfileEnv.takeNote(), AgvnHeapPad.takeNote(), AgvnMlangFix.takeNote(),
                     AgvnMedia32.takeNote(), AgvnVkd3d.takeNote(), AgvnRenpyWine.why(shortcut), AgvnGameTwin.takeNote(),
-                    AgvnFastDir.takeNote(), AgvnMidiBank.takeNote(), AgvnWinePointer.takeNote()};
+                    AgvnFastDir.takeNote(), AgvnMidiBank.takeNote(), AgvnGameMove.takeNote(), AgvnWinePointer.takeNote()};
             for (String note : notes) if (note != null) event(note);
             String stale = staleWine();
             if (stale != null) event(stale);

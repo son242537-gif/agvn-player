@@ -5,7 +5,8 @@
  * the game stood still. With window.__agvnMaxFps set first (60, unless the player chose "Tần số quét cao"), the
  * page's callbacks come at most that many times a second, on the screen's own refreshes, without catching up after a
  * slow one; on a 60 Hz screen every refresh goes as before. window.__agvnFrame.frames counts the frames the page was
- * called for, for the app's HUD and slow-game check, which no longer keep a loop of their own going.
+ * called for, for the app's HUD and slow-game check, which no longer keep a loop of their own going;
+ * window.__agvnFrame.threw is the number of the last one whose callback threw (html-stop.js).
  */
 (function () {
   'use strict';
@@ -37,6 +38,7 @@
       try {
         callback.call(window, time);
       } catch (e) { // as the browser does: told, and the other callbacks still run
+        state.threw = state.frames;
         if (typeof window.reportError === 'function') window.reportError(e);
         else setTimeout(function () { throw e; });
       }

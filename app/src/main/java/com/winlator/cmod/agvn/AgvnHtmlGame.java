@@ -8,7 +8,6 @@ import com.winlator.cmod.XServerDisplayActivity;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.container.Shortcut;
-import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
 import java.util.HashMap;
@@ -84,7 +83,7 @@ public final class AgvnHtmlGame {
         String path = from != null ? from.getStringExtra("shortcut_path") : null;
         if (path == null || path.isEmpty()) return false;
         Map<String, String> extras = readExtras(new File(path));
-        AgvnLightRecheck.atStart(activity, from, extras); // a Ren'Py 8 or RGSS game whose folder suits Chạy nhẹ only now
+        AgvnLightRecheck.atStart(activity, from, extras); // a Ren'Py 8 or RPG Maker game that suits Chạy nhẹ only now
         AgvnFullscreen.forLight(activity, from, extras); // each runner's intent copies it from "from"
         if (RUNNER_RENPY.equals(extras.get(EXTRA_RUNNER))) return AgvnRenpyGame.start(activity, from, extras);
         if (RUNNER_RGSS.equals(extras.get(EXTRA_RUNNER))) return AgvnRgssFiles.start(activity, from, extras);
@@ -117,6 +116,9 @@ public final class AgvnHtmlGame {
         if (path == null || container == null) return null;
         Shortcut shortcut = new Shortcut(container, new File(path));
         shortcut.putExtra(EXTRA_RUNNER, RUNNER_WINE);
+        // from the box of a game that stopped on an error (AgvnLightSession.shown), not a choice in its menu
+        boolean failed = AgvnLightSession.read(activity).containsKey(AgvnLightSession.ERROR);
+        if (failed) AgvnRunMode.markLightFailed(activity, shortcut);
         shortcut.saveData();
         Intent intent = new Intent(activity, XServerDisplayActivity.class);
         if (from.getExtras() != null) intent.putExtras(from.getExtras());
@@ -138,7 +140,7 @@ public final class AgvnHtmlGame {
 
     /** The exe in the .desktop file's Exec line (its last quoted path), or null when there is none to read. */
     static File exeIn(File desktopFile) {
-        for (String line : FileUtils.readLines(desktopFile)) {
+        for (String line : AgvnLibraryFile.lines(desktopFile)) {
             if (!line.startsWith("Exec=")) continue;
             int end = line.lastIndexOf('"'), start = end > 0 ? line.lastIndexOf('"', end - 1) : -1;
             return start < 0 ? null : new File(line.substring(start + 1, end));
@@ -148,7 +150,7 @@ public final class AgvnHtmlGame {
 
     /** The "container_id:N" line launcher shortcuts rely on, or 0. */
     static int containerIdIn(File desktopFile) {
-        for (String line : FileUtils.readLines(desktopFile)) {
+        for (String line : AgvnLibraryFile.lines(desktopFile)) {
             if (!line.startsWith("container_id:")) continue;
             try {
                 return Integer.parseInt(line.substring(13).trim());
@@ -163,7 +165,7 @@ public final class AgvnHtmlGame {
     static Map<String, String> readExtras(File desktopFile) {
         Map<String, String> extras = new HashMap<>();
         boolean inExtras = false;
-        for (String raw : FileUtils.readLines(desktopFile)) {
+        for (String raw : AgvnLibraryFile.lines(desktopFile)) {
             String line = raw.trim();
             if (line.startsWith("[")) {
                 inExtras = line.equals("[Extra Data]");

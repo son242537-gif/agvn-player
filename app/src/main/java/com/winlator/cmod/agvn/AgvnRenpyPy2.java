@@ -34,6 +34,12 @@ final class AgvnRenpyPy2 {
         return new File(publicDir, "game/saves");
     }
 
+    /** True when the folder has files of its own, so no copy of the game's saves any more; not for an import cut short. */
+    static boolean inUse(File saves) {
+        String[] there = saves.list((dir, name) -> !name.endsWith(AgvnSaveCopy.PART));
+        return there != null && there.length > 0;
+    }
+
     /**
      * Before Ren'Py starts: the trial's saves folder, with a copy of the game's own saves (game/saves) when it has
      * none yet. Returns how many files were copied, -1 when the folder could not be made. Never throws.
@@ -44,8 +50,7 @@ final class AgvnRenpyPy2 {
             Log.w(TAG, "cannot create " + to);
             return -1;
         }
-        String[] there = to.list();
-        if (there != null && there.length > 0) return 0;
+        if (inUse(to)) return 0;
         File[] own = new File(gameDir, "game/saves").listFiles();
         int copied = 0;
         if (own == null) return 0;

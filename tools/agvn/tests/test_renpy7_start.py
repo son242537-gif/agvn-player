@@ -16,9 +16,10 @@ RENPY7 = os.path.join(MAIN, "renpy7")
 sys.path.insert(0, RENPY7)
 import agvn7  # noqa: E402
 
-# The files librenpython7.so's Python 2.7 reads: the two start files, and the one shared with Ren'Py 8
+# The files librenpython7.so's Python 2.7 reads: the two start files, and those shared with Ren'Py 8
 PYTHON2_FILES = [os.path.join(RENPY7, "main.py"), os.path.join(RENPY7, "agvn7.py"),
-                 os.path.join(MAIN, "renpy", "agvn_mobile.py")]
+                 os.path.join(MAIN, "renpy", "agvn_mobile.py"), os.path.join(MAIN, "renpy", "agvn_reading.py"),
+                 os.path.join(MAIN, "renpy", "agvn_language.py")]
 
 
 class Python2Reads(unittest.TestCase):

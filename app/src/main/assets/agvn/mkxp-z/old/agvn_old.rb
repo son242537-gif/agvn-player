@@ -4,6 +4,9 @@
 # This folder does for the old Rubies what the scripts one folder up do for Ruby 3.1. Those are written in Ruby 3;
 # these in the Ruby that 1.8.7 and 1.9.3 both read: no hash of the {a: 1} kind, no "&.", no method either lacks.
 # What differs between the two is asked for here: in Ruby 1.8 a string is its bytes, in 1.9 it has an encoding.
+# RUBY_VERSION is the number RPG Maker's own Ruby gives: scripts tell XP and VX ("1.8.1") from VX Ace ("1.9.2") by
+# it, and 1.8.7 made a light script take an XP game for VX Ace (report of 16/12/2026). Ruby 3.1 keeps its number: a
+# script would take the old way of writing for one that works there.
 module AgvnOld
   # Ruby 1.9: a string has an encoding
   ENCODINGS = defined?(Encoding) ? true : false
@@ -50,6 +53,9 @@ module AgvnOld
     end
   end
 end
+
+Object.send(:remove_const, :RUBY_VERSION) # no warning for the second value
+RUBY_VERSION = (AgvnOld::ENCODINGS ? '1.9.2' : '1.8.1').freeze
 
 unless ''.respond_to?(:getbyte)
   # Ruby 1.8 has no getbyte and setbyte, which win32_wrap.rb (mkxp-z) fills a script's buffer with

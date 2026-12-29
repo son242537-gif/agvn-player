@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agvn_nc_luu_version_failed">The saves of \"%1$s\" could not be copied to the new version, maybe because the phone is full. They are all still in the old version.\n\nFree up some space, tap ⋮ on the old version and pick \"Export saves\", then use \"Import saves\" on the new one.</string>
+    <string name="agvn_nc_luu_not_moved">The saves could not be copied, so the game was not moved to the other Wine. It runs as before and no save is lost. Free up some space on the phone and try again.</string>
+    <string name="agvn_nc_luu_moved_kept">The game has moved to the other Wine. It had saves there from before: the app replaced them with the newer ones and kept the old ones.\n\nTo get the old saves back: Library → tap the game\'s cover → \"Saves\" → \"Restore\" → \"Get replaced saves back\".</string>
+    <string name="agvn_nc_luu_restore_title">Restore saves?</string>
+    <string name="agvn_nc_luu_restore_ask">Backup: %1$s\nCurrent saves: %2$s\n\n%3$s\n\nThe app keeps the current saves before replacing them, so you can still get them back.</string>
+    <string name="agvn_nc_luu_restore_back">The game\'s saves will go back to the backup.</string>
+    <string name="agvn_nc_luu_no_save">none yet</string>
+    <string name="agvn_nc_luu_restore_older">\n\nNote: the current saves are newer than the backup.</string>
+    <string name="agvn_nc_luu_restore_strangers">\n\nSaves of other games in the same environment may go back to that time too.</string>
+    <string name="agvn_nc_luu_unsure">The app is not sure this backup has saves of this game, so the game\'s saves may stay as they are.</string>
+    <string name="agvn_nc_luu_unsure_folder">\n\nThis game saves in its own folder, which \"Back up now\" does not take. To back up its saves, tap ⋮ on the game and pick \"Export saves\".</string>
+    <string name="agvn_nc_luu_restore_kept">\n\nThe saves it replaced were kept. To get them back, tap \"Restore\", then \"Get replaced saves back\".</string>
+    <string name="agvn_nc_luu_restore_none">This backup has no saves of this game, so nothing was changed.</string>
+    <string name="agvn_nc_luu_same">The saves in it are exactly the ones you have now, so nothing was changed.</string>
+    <string name="agvn_nc_luu_undo">Get replaced saves back</string>
+    <string name="agvn_nc_luu_undo_title">Get the replaced saves back?</string>
+    <string name="agvn_nc_luu_undo_ask">Replaced saves, last saved: %1$s\nCurrent saves: %2$s\n\nThe game\'s saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.</string>
+    <string name="agvn_nc_luu_undo_older">\n\nNote: the current saves are newer than the replaced ones.</string>
+    <string name="agvn_nc_luu_undo_yes">Get back</string>
+    <string name="agvn_nc_luu_unchanged">\n\nThe current saves are unchanged. If the phone is full, free up some space and try again.</string>
+    <string name="agvn_nc_luu_import_zip">\n\nIf you have a .zip made by \"Back up now\" or \"Export saves\", you can pick it right away.</string>
+    <string name="agvn_nc_luu_light_only">Saves made in Lite Run open only in Lite Run, and \"%1$s\" now runs with Windows. To go on with them: Library → hold the game → \"Run mode\", then pick Lite Run.</string>
+    <string name="agvn_nc_luu_prefs_left">Note: this game may keep part of its progress in the Windows settings. The app could not find that part, so it was not brought along.</string>
+</resources>

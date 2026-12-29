@@ -117,7 +117,7 @@ public class AgvnGodotActivity extends GodotActivity {
                 return;
             }
             ending = true;
-            AgvnGodotFailure.ask(this, getIntent().getStringExtra(EXTRA_LOG),
+            AgvnGodotFailure.ask(this, gameDir, getIntent().getStringExtra(EXTRA_LOG),
                     AgvnHtmlGame.hasWindowsExe(this) ? this::switchToWindows : null, this::end);
         });
     }

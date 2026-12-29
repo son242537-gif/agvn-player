@@ -91,18 +91,18 @@ final class AgvnRegKey {
     static String[] parse(String line) {
         if (!line.startsWith("\"")) return null;
         StringBuilder name = new StringBuilder(), data = new StringBuilder();
-        int i = quoted(line, 1, name);
+        int i = text(line, 1, '"', name);
         if (i < 0 || i + 1 >= line.length() || line.charAt(i) != '=' || line.charAt(i + 1) != '"') return null;
-        int end = quoted(line, i + 2, data);
+        int end = text(line, i + 2, '"', data);
         return end == line.length() ? new String[]{name.toString(), data.toString()} : null;
     }
 
-    /** Reads a quoted string from {@code at} (after the opening quote) into {@code out}; the index past it. */
-    private static int quoted(String s, int at, StringBuilder out) {
+    /** Reads the text from {@code at} up to {@code close} into {@code out}, without escapes; the index past it, or -1. */
+    static int text(String s, int at, char close, StringBuilder out) {
         int i = at;
         while (i < s.length()) {
             char c = s.charAt(i++);
-            if (c == '"') return i;
+            if (c == close) return i;
             if (c != '\\' || i >= s.length()) {
                 out.append(c);
                 continue;

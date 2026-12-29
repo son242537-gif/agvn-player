@@ -13,6 +13,7 @@ import androidx.appcompat.app.AlertDialog;
 import com.winlator.cmod.R;
 import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.core.GameSaveManager;
+import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.File;
 import java.io.IOException;
@@ -22,11 +23,13 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.Callable;
+import java.util.function.Consumer;
 
 /**
  * "Nhập save" / "Xuất save" in the library's ⋮ menu. Zips go to AGVN-Player/Saves/&lt;game&gt;/, the folder of the
  * existing "Bản lưu game" backups. Import first saves the current saves there, so a wrong file can be undone. "Chạy
- * nhẹ" games keep their saves where the PC game does (AgvnSaveLocations), RPG Maker MV/MZ ones too
+ * nhẹ" games keep their saves in files too (AgvnSaveLocations), RPG Maker MV/MZ ones where the PC game does
  * ({@link AgvnHtmlSaves}); other HTML games keep theirs in the app's browser, which this does not reach.
  */
 public final class AgvnSaveDialogs {
@@ -39,97 +42,129 @@ public final class AgvnSaveDialogs {
         run(activity, () -> {
             File zip = newZip(shortcut, "save");
             int count = AgvnSaveTransfer.export(AgvnSaveLocations.find(shortcut), prefs(shortcut), shortcut.name, zip);
+            String left = prefsUnknown(shortcut) ? "\n\n" + activity.getString(R.string.agvn_nc_luu_prefs_left) : "";
             if (count == 0) {
                 zip.delete();
                 return activity.getString(rpgMakerHtml(shortcut) ? R.string.agvn_save_export_empty_html
-                        : R.string.agvn_save_export_empty);
+                        : R.string.agvn_save_export_empty) + left;
             }
-            return activity.getString(R.string.agvn_save_exported, count, readable(zip));
-        });
+            return activity.getString(R.string.agvn_save_exported, count, readable(zip)) + left;
+        }, () -> {});
     }
 
     /** Says where the saves will go, then lets {@code pickFiles} open the file picker. */
     public static void askImport(Activity activity, Shortcut shortcut, Runnable pickFiles) {
         if (htmlRunner(activity, shortcut)) return;
-        List<AgvnSaveLocations.Location> places = AgvnSaveLocations.find(shortcut);
-        if (places.isEmpty()) {
-            message(activity, activity.getString(R.string.agvn_save_import_unknown));
-            return;
-        }
-        new AlertDialog.Builder(activity)
+        read(activity, () -> AgvnSaveLocations.find(shortcut), places -> new AlertDialog.Builder(activity)
                 .setTitle(R.string.agvn_save_import)
-                .setMessage(activity.getString(R.string.agvn_save_import_where, readable(places.get(0).dir)))
+                .setMessage(!places.isEmpty()
+                        ? activity.getString(R.string.agvn_save_import_where, readable(places.get(0).dir))
+                        // no save yet: a zip of the app says itself where its files go
+                        : activity.getString(R.string.agvn_save_import_unknown) + activity.getString(R.string.agvn_nc_luu_import_zip))
                 .setPositiveButton(R.string.agvn_save_pick, (d, w) -> pickFiles.run())
                 .setNegativeButton(R.string.agvn_cancel, null)
-                .show();
+                .show(), () -> {});
     }
 
     public static void importPicked(Activity activity, Shortcut shortcut, List<Uri> uris) {
         List<AgvnSaveTransfer.Source> sources = new ArrayList<>();
         for (Uri uri : uris) sources.add(source(activity, uri));
         run(activity, () -> {
-            List<AgvnSaveLocations.Location> places = AgvnSaveLocations.find(shortcut);
-            if (places.isEmpty()) return activity.getString(R.string.agvn_save_import_unknown);
+            AgvnSavePutBack game = game(shortcut);
             File backup = newZip(shortcut, "truoc-khi-nhap");
-            if (AgvnSaveTransfer.export(places, prefs(shortcut), shortcut.name, backup) == 0) backup.delete();
-
-            int count = 0;
+            int count;
             try {
-                // each AGVN save zip is put back where its files belong, whatever else was picked with it: picked with
-                // another file, it was unpacked as plain files into the first save folder and nothing was restored
-                List<AgvnSaveTransfer.Source> plain = new ArrayList<>();
-                List<String> prefs = new ArrayList<>();
-                boolean restored = false;
-                for (AgvnSaveTransfer.Source source : sources) {
-                    if (!isAgvnZip(source)) {
-                        plain.add(source);
-                        continue;
-                    }
-                    try (InputStream in = source.open()) {
-                        count += AgvnSaveTransfer.restore(in, places, prefs);
-                    }
-                    restored = true;
-                }
-                String key = prefsKey(shortcut);
-                if (restored && key != null) count += AgvnSavePrefs.write(userReg(shortcut), key, prefs);
-                if (!plain.isEmpty()) count += AgvnSaveTransfer.copyInto(plain, places.get(0));
-            } catch (IOException e) { // a broken zip: say where the saves from before are
-                if (!backup.isFile()) throw e;
-                throw new IOException(e.getMessage() + activity.getString(R.string.agvn_save_imported_backup, readable(backup)), e);
+                count = game.run(sources, backup);
+            } catch (IOException e) { // a broken zip, a full phone
+                throw new IOException(e.getMessage() + before(activity, backup), e);
             }
-            if (count == 0) return activity.getString(R.string.agvn_save_import_none);
-            String text = activity.getString(R.string.agvn_save_imported, count, readable(places.get(0).dir));
-            return backup.isFile() ? text + activity.getString(R.string.agvn_save_imported_backup, readable(backup)) : text;
-        });
+            if (count == 0 && !game.same) return activity.getString(game.places.isEmpty() ? R.string.agvn_save_import_unknown
+                    : R.string.agvn_save_import_none) + notes(activity, shortcut, game);
+            String text = game.plain && !game.same
+                    ? activity.getString(R.string.agvn_save_imported, count, readable(game.places.get(0).dir))
+                    : restored(activity, game, count);
+            return text + (backup.isFile() ? before(activity, backup) : "") + notes(activity, shortcut, game);
+        }, () -> {});
     }
 
-    private interface Job {
-        String run() throws IOException;
+    /** {@code shortcut}'s game, to put saves in. Worker threads. */
+    static AgvnSavePutBack game(Shortcut shortcut) {
+        File profile = new File(shortcut.container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
+        AgvnSavePutBack game = new AgvnSavePutBack(shortcut.name, AgvnSaveLocations.find(shortcut),
+                AgvnSaveOwners.of(shortcut), profile, userReg(shortcut), prefsKey(shortcut));
+        game.light = AgvnRunMode.isLight(shortcut);
+        return game;
     }
 
-    private static void run(Activity activity, Job job) {
+    /** How many files were restored, or that all were there already, and that they may be none of the saves the game reads. */
+    static String restored(Activity activity, AgvnSavePutBack game, int count) {
+        String text = game.same ? activity.getString(R.string.agvn_nc_luu_same)
+                : activity.getString(R.string.agvn_ui_library_restored, count);
+        return game.found ? text : text + "\n\n" + unsure(activity, game);
+    }
+
+    /** For a zip with nothing where {@code game} reads its saves: "Sao lưu ngay" does not take those in the game's folder. */
+    static String unsure(Activity activity, AgvnSavePutBack game) {
+        boolean ownFolder = !game.places.isEmpty() && !game.places.get(0).zipPath.startsWith(AgvnSavePutBack.PROFILE);
+        return activity.getString(R.string.agvn_nc_luu_unsure)
+                + (ownFolder ? activity.getString(R.string.agvn_nc_luu_unsure_folder) : "");
+    }
+
+    /** What is to be said of the saves put in {@code game}: some it does not show as it runs now, some left out. */
+    static String notes(Activity activity, Shortcut shortcut, AgvnSavePutBack game) {
+        return (game.lightOnly ? "\n\n" + activity.getString(R.string.agvn_nc_luu_light_only, shortcut.name) : "")
+                + (game.prefsLeft ? "\n\n" + activity.getString(R.string.agvn_nc_luu_prefs_left) : "");
+    }
+
+    /** Where the saves from before are: zipped in {@code backup}, or still in their place when it was not made. */
+    static String before(Activity activity, File backup) {
+        return backup.isFile() ? activity.getString(R.string.agvn_save_imported_backup, readable(backup))
+                : activity.getString(R.string.agvn_nc_luu_unchanged);
+    }
+
+    /** Shows what {@code job} says, then {@code done}; the work is off the main thread. */
+    static void run(Activity activity, Callable<String> job, Runnable done) {
         AlertDialog working = new AlertDialog.Builder(activity).setMessage(R.string.agvn_save_working).setCancelable(false).show();
-        new Thread(() -> {
-            String text;
+        read(activity, () -> {
             try {
-                text = job.run();
+                return job.call();
             } catch (Exception e) {
                 Log.w(TAG, "save transfer failed", e);
-                text = activity.getString(R.string.agvn_save_error, String.valueOf(e.getMessage()));
+                return activity.getString(R.string.agvn_save_error, String.valueOf(e.getMessage()));
             }
-            String result = text;
+        }, text -> {
+            working.dismiss();
+            message(activity, text);
+            done.run();
+        }, done);
+    }
+
+    /** {@code show}s what {@code job} finds off the main thread, or why it {@code failed}, unless the screen is gone by then. */
+    static <T> void read(Activity activity, Callable<T> job, Consumer<T> show, Runnable failed) {
+        new Thread(() -> {
+            Runnable then;
+            try {
+                T found = job.call();
+                then = () -> show.accept(found);
+            } catch (Exception e) {
+                Log.w(TAG, "saves not read", e);
+                then = () -> {
+                    message(activity, activity.getString(R.string.agvn_save_error, String.valueOf(e.getMessage())));
+                    failed.run();
+                };
+            }
+            Runnable shown = then;
             activity.runOnUiThread(() -> {
-                working.dismiss();
-                message(activity, result);
+                if (!activity.isFinishing() && !activity.isDestroyed()) shown.run();
             });
         }, "AgvnSaves").start();
     }
 
-    private static void message(Activity activity, String text) {
+    static void message(Activity activity, String text) {
         new AlertDialog.Builder(activity).setMessage(text).setPositiveButton(android.R.string.ok, null).show();
     }
 
-    private static boolean htmlRunner(Activity activity, Shortcut shortcut) {
+    static boolean htmlRunner(Activity activity, Shortcut shortcut) {
         String runner = shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER);
         if (!AgvnHtmlGame.RUNNER_HTML.equals(runner) || rpgMakerHtml(shortcut)) return false;
         message(activity, activity.getString(R.string.agvn_save_html_note));
@@ -142,7 +177,7 @@ public final class AgvnSaveDialogs {
                 && GameExeResolver.Engine.RPGMAKER_MV.name().equals(shortcut.getExtra(AgvnGameImporter.EXTRA_ENGINE));
     }
 
-    private static File newZip(Shortcut shortcut, String kind) {
+    static File newZip(Shortcut shortcut, String kind) {
         File dir = GameSaveManager.getGameDir(shortcut);
         dir.mkdirs();
         String stamp = new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new Date());
@@ -151,8 +186,14 @@ public final class AgvnSaveDialogs {
 
     static String prefsKey(Shortcut shortcut) {
         if (!GameExeResolver.Engine.UNITY.name().equals(shortcut.getExtra(AgvnGameImporter.EXTRA_ENGINE))) return null;
-        String[] names = AgvnSaveLocations.unityNames(new File(shortcut.path.replace("\"", "")));
+        String[] names = AgvnSaveLocations.unityNames(AgvnGameVersions.exeOf(shortcut));
         return names != null ? "Software\\" + names[0] + "\\" + names[1] : null;
+    }
+
+    /** True for a Unity game whose key in the registry is not known: its app.info is missing or lacks a name. */
+    static boolean prefsUnknown(Shortcut shortcut) {
+        return GameExeResolver.Engine.UNITY.name().equals(shortcut.getExtra(AgvnGameImporter.EXTRA_ENGINE))
+                && prefsKey(shortcut) == null;
     }
 
     private static List<String> prefs(Shortcut shortcut) throws IOException {
@@ -162,13 +203,6 @@ public final class AgvnSaveDialogs {
 
     private static File userReg(Shortcut shortcut) {
         return new File(shortcut.container.getRootDir(), ".wine/user.reg");
-    }
-
-    private static boolean isAgvnZip(AgvnSaveTransfer.Source source) throws IOException {
-        if (!source.name().toLowerCase(Locale.ROOT).endsWith(".zip")) return false;
-        try (InputStream in = source.open()) {
-            return AgvnSaveTransfer.isAgvnZip(in);
-        }
     }
 
     private static AgvnSaveTransfer.Source source(Activity activity, Uri uri) {
