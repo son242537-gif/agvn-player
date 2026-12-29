@@ -50,6 +50,8 @@ public class AgvnRemoveEnvironmentTest {
                 R.string.agvn_nc_lib_env_move), AgvnRemoveEnvironment.lines(5, 3, 0, 0, false));
         assertEquals("but not those of a game on drive C:", Arrays.asList(R.string.agvn_nc_lib_env_games, R.string.agvn_nc_lib_env_saves,
                 R.string.agvn_nc_lib_env_installed, R.string.agvn_nc_lib_env_move), AgvnRemoveEnvironment.lines(5, 3, 1, 0, false));
+        assertEquals("all are on drive C:, and none of them can be moved", Arrays.asList(R.string.agvn_nc_lib_env_games,
+                R.string.agvn_nc_lib_env_installed_all), AgvnRemoveEnvironment.lines(2, 0, 2, 0, false));
     }
 
     @Test

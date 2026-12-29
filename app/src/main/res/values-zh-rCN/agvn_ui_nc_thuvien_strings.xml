@@ -16,6 +16,7 @@
     <string name="agvn_nc_lib_env_saves">有 %3$d 个游戏的存档在那里，或者应用不知道它们存在哪里。请先备份存档。</string>
     <string name="agvn_nc_lib_env_files_stay">游戏文件仍保留在手机里，你可以重新添加这些游戏。</string>
     <string name="agvn_nc_lib_env_installed">有 %4$d 个游戏就安装在这个运行环境的 C: 盘里，游戏文件也会一起丢失。其他游戏的文件仍保留在手机里。</string>
+    <string name="agvn_nc_lib_env_installed_all">游戏文件也会一起丢失，因为游戏就安装在这个运行环境的 C: 盘里。想再玩，需要重新安装游戏。</string>
     <string name="agvn_nc_lib_env_move">想保留某个游戏及其存档和设置，请先把它移到其他运行环境：打开该游戏的“配置”，再选择“运行环境”。</string>
     <string name="agvn_nc_lib_env_keep">备份存档</string>
     <string name="agvn_nc_lib_env_kept">已备份 %5$d 个游戏的存档。以后重新添加游戏时，请使用原来的名称，然后打开“存档”进行恢复。</string>

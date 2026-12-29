@@ -105,7 +105,7 @@ public final class AgvnRemoveEnvironment {
 
     /**
      * What the question says of an environment with this many {@code games}, {@code saves} of them not copied, {@code kept}
-     * copied, and {@code installed} on its drive C:. {@code tried}: those that are left could not be copied.
+     * copied, and {@code installed} on its drive C:, so not to be moved. {@code tried}: those left could not be copied.
      */
     static List<Integer> lines(int games, int saves, int installed, int kept, boolean tried) {
         List<Integer> lines = new ArrayList<>();
@@ -116,8 +116,8 @@ public final class AgvnRemoveEnvironment {
         lines.add(R.string.agvn_nc_lib_env_games);
         if (kept > 0) lines.add(R.string.agvn_nc_lib_env_kept);
         if (saves > 0) lines.add(tried ? R.string.agvn_nc_lib_env_not_kept : R.string.agvn_nc_lib_env_saves);
-        lines.add(installed > 0 ? R.string.agvn_nc_lib_env_installed : R.string.agvn_nc_lib_env_files_stay);
-        lines.add(R.string.agvn_nc_lib_env_move);
+        if (installed < games) lines.add(installed > 0 ? R.string.agvn_nc_lib_env_installed : R.string.agvn_nc_lib_env_files_stay);
+        lines.add(installed < games ? R.string.agvn_nc_lib_env_move : R.string.agvn_nc_lib_env_installed_all);
         return lines;
     }
 

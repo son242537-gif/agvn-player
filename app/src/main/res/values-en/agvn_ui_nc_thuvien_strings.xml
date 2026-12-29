@@ -16,6 +16,7 @@
     <string name="agvn_nc_lib_env_saves">%3$d game(s) keep their saves there, or the app does not know where they are. Back up the saves first.</string>
     <string name="agvn_nc_lib_env_files_stay">The game files stay on your phone, so you can add the games again.</string>
     <string name="agvn_nc_lib_env_installed">%4$d game(s) are installed on drive C: of this environment, so their game files are lost as well. The files of the other games stay on your phone.</string>
+    <string name="agvn_nc_lib_env_installed_all">The game files are lost as well: they are on drive C: of this environment. To play again, you have to install the game again.</string>
     <string name="agvn_nc_lib_env_move">To keep a game with its saves and settings, move it to another environment first: open Configure on the game, then choose Environment.</string>
     <string name="agvn_nc_lib_env_keep">Back up saves</string>
     <string name="agvn_nc_lib_env_kept">The saves of %5$d game(s) are backed up. When you add a game again, give it the same name, then open Saves to restore them.</string>

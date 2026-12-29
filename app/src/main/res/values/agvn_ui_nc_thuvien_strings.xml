@@ -16,6 +16,7 @@
     <string name="agvn_nc_lib_env_saves">Có %3$d game lưu save ở đó, hoặc app chưa rõ lưu ở đâu. Hãy sao lưu save trước.</string>
     <string name="agvn_nc_lib_env_files_stay">Tệp game vẫn còn trong máy, bạn thêm lại được.</string>
     <string name="agvn_nc_lib_env_installed">%4$d game được cài ngay trong ổ C: của môi trường chạy này nên mất cả tệp game. Tệp của các game khác vẫn còn trong máy.</string>
+    <string name="agvn_nc_lib_env_installed_all">Tệp game cũng mất, vì game được cài ngay trong ổ C: của môi trường chạy này. Muốn chơi lại thì bạn phải cài lại game.</string>
     <string name="agvn_nc_lib_env_move">Muốn giữ game nào cùng save và cài đặt, hãy chuyển game đó sang môi trường chạy khác trước: mở Cấu hình của game rồi chọn Môi trường chạy.</string>
     <string name="agvn_nc_lib_env_keep">Sao lưu save</string>
     <string name="agvn_nc_lib_env_kept">Đã sao lưu save của %5$d game. Sau này thêm lại game, hãy đặt đúng tên cũ rồi vào Bản lưu để khôi phục.</string>
