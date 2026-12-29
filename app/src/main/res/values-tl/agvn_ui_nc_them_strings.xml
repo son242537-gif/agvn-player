@@ -68,4 +68,7 @@
     <string name="agvn_nc_add_wine_path">Hindi mabuksan ng app ang game na nasa \"%1$s\", dahil may salitang \"wine\" na may kasunod na espasyo ang pangalang ito. Palitan ang pangalan, halimbawa alisin ang espasyong iyon, saka subukan ulit.</string>
     <string name="agvn_nc_add_bad_profile">May mali sa config file na kasama ng game (%1$s), kaya hindi pa ito maidagdag ng app. Burahin ang file na iyon sa folder ng game, saka subukan ulit: ang app na ang pipili ng settings.</string>
     <string name="agvn_nc_missing_files">Mukhang may kulang o sirang file ang game:\n%1$s\nKadalasan, hindi natapos ang pag-download, pagkopya o pag-extract. Puwede mo pa rin itong idagdag, pero kung hindi ito mabuksan, i-download o i-extract ulit.</string>
+    <string name="agvn_nc_installer_title">Installer ito, hindi pa ang game</string>
+    <string name="agvn_nc_installer_row">Installer, hindi pa ang game</string>
+    <string name="agvn_nc_installer">Installer para sa PC ang \"%1$s\". Nasa loob pa nito ang game kaya hindi pa malalaro. May dalawang paraan:\n\n1. Patakbuhin ang installer sa PC, saka kopyahin sa phone ang buong folder ng na-install na game at idagdag sa app.\n\n2. I-download ang bersyon ng game na naka-install na: pag na-extract, folder na agad ng game ang lalabas, hindi installer.</string>
 </resources>

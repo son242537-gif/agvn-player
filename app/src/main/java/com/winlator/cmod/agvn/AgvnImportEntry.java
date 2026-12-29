@@ -35,6 +35,8 @@ public final class AgvnImportEntry {
     public final String key;
     /** A folder with an exe no rule recognises, listed apart ({@link AgvnGameScanner.Found#unsure}). */
     public boolean unsure;
+    /** The installer this folder holds instead of a game, or null; {@link #unsure} too. */
+    public File installer;
     /** The one game of its folder, and the app knows it: its engine, its profile, or a page "Chạy nhẹ" runs ({@link AgvnAddAll}). */
     boolean sure;
     /** What its card starts by the player's choice ({@link AgvnExeChoice#EXTRA_CHOSEN}), for "Cập nhật" to keep; else null. */
@@ -62,11 +64,16 @@ public final class AgvnImportEntry {
         List<AgvnImportEntry> out = new ArrayList<>();
         for (File dir : found.games) out.addAll(build(ctx, dir, library, catalog, null));
         String unsure = ctx.getString(R.string.agvn_add_engine_unsure);
-        for (File dir : found.unsure) {
+        String setup = ctx.getString(R.string.agvn_nc_installer_row);
+        List<File> others = new ArrayList<>(found.unsure);
+        others.addAll(found.installers.keySet());
+        for (File dir : others) {
+            File installer = found.installers.get(dir);
             AgvnImportEntry row = build(ctx, dir, library, catalog, null).get(0);
-            AgvnImportEntry shown = new AgvnImportEntry(row.dir, row.title, unsure + " · " + place(ctx, dir),
+            AgvnImportEntry shown = new AgvnImportEntry(row.dir, row.title, (installer != null ? setup : unsure) + " · " + place(ctx, dir),
                     row.hasProfile, row.exe, row.engine, row.existing, row.variant);
             shown.unsure = true;
+            shown.installer = installer;
             shown.chosen = row.chosen;
             out.add(shown);
         }

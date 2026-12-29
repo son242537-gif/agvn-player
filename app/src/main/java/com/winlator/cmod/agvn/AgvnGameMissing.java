@@ -178,6 +178,11 @@ final class AgvnGameMissing {
     static void tell(MainActivity a, AgvnGameImporter.Candidate c, String now, AlertDialog shown) {
         new Thread(() -> {
             try {
+                File exe = new File(c.gameDir, c.exe);
+                if (c.engine == GameExeResolver.Engine.UNKNOWN && AgvnInstaller.is(exe)) { // picked by hand
+                    a.runOnUiThread(() -> AgvnImportDialog.add(shown, "\n\n" + AgvnInstaller.words(a, exe)));
+                    return;
+                }
                 List<String> files = find(c, now);
                 if (files.isEmpty()) return;
                 Log.w("AGVN", "missing or broken in " + c.gameDir + ": " + files);

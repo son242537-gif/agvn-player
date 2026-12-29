@@ -68,4 +68,7 @@
     <string name="agvn_nc_add_wine_path">Aplikasi tidak bisa membuka game di dalam \"%1$s\", karena nama itu berisi kata \"wine\" yang diikuti spasi. Ganti namanya, misalnya tanpa spasi itu, lalu coba lagi.</string>
     <string name="agvn_nc_add_bad_profile">File konfigurasi bawaan game (%1$s) ada yang salah, jadi aplikasi belum bisa menambahkan game. Hapus file itu dari folder game lalu coba lagi, aplikasi akan memilih pengaturannya sendiri.</string>
     <string name="agvn_nc_missing_files">Sepertinya ada file game yang hilang atau rusak:\n%1$s\nBiasanya karena unduhan, penyalinan atau ekstraksi belum selesai. Game tetap bisa ditambahkan, tetapi jika tidak bisa dibuka, unduh atau ekstrak lagi.</string>
+    <string name="agvn_nc_installer_title">Ini penginstal, belum game</string>
+    <string name="agvn_nc_installer_row">Penginstal, belum game</string>
+    <string name="agvn_nc_installer">\"%1$s\" adalah penginstal untuk PC. Game masih ada di dalamnya, jadi belum bisa dimainkan. Ada dua cara:\n\n1. Jalankan penginstal di PC, lalu salin seluruh folder game yang sudah terpasang ke ponsel dan tambahkan ke aplikasi.\n\n2. Unduh versi game yang sudah terpasang: setelah diekstrak langsung ada folder game, bukan penginstal.</string>
 </resources>

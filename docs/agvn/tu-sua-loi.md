@@ -4959,11 +4959,12 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
 - **Không làm:** mục game đã thêm bằng `BootStrap.exe` mà không có hồ sơ ghi `exe` vẫn chạy BootStrap (không tự đổi
   tệp chạy của game đang mở được); dùng "Đổi file chạy", hoặc ghi `exe` vào hồ sơ. Không đặt `SkipBootStrap` trong
   registry.
-- **"Đổi file chạy" (29/12/2026, `AgvnExePick`):** thư mục có nhiều `.exe` thì phần "Chi tiết" của màn xem trước có nút này,
-  và trang "Chung" trong cài đặt của game có dòng "File chạy" với nút "Đổi". Danh sách ghi rõ tệp app tự chọn, chọn lại tệp đó là về như
-  cũ (kể cả "Chạy nhẹ"). Mục game nhớ tệp đã đổi (`agvnExeChosen`): "Cập nhật" giữ nguyên, hồ sơ ghi `exe` khác cũng không
-  đổi lại; game chạy bằng Windows, vì "Chạy nhẹ" đi theo thư mục chứ không theo tệp. Tệp đã đổi mà mất thì app tự chọn lại.
-  Game Unreal và thư mục nhiều game (mỗi game một mục) không có nút này.
+- **"Đổi file chạy" (29/12/2026, `AgvnExePick`):** thư mục có nhiều `.exe` thì phần "Chi tiết" của màn xem trước có
+  nút này, và trang "Chung" trong cài đặt của game có dòng "File chạy" với nút "Đổi". Danh sách ghi rõ tệp app tự
+  chọn, chọn lại tệp đó là về như cũ (kể cả "Chạy nhẹ"). Mục game nhớ tệp đã đổi (`agvnExeChosen`): "Cập nhật" giữ
+  nguyên, hồ sơ ghi `exe` khác cũng không đổi lại; game chạy bằng Windows, vì "Chạy nhẹ" đi theo thư mục chứ không
+  theo tệp. Tệp đã đổi mà mất thì app tự chọn lại. Game Unreal và thư mục nhiều game (mỗi game một mục) không có nút
+  này.
 - **Test:** `AgvnProfileExeTest` (774 bài, 2 bỏ qua); `AgvnExeChoiceTest`.
 - **Thử máy:**
   1. Mục Oppai Spy Gakuen đang chạy BootStrap, hồ sơ có `"exe": "hspy.exe"`: mở game vào thẳng game; `su-kien.txt` có
@@ -4996,14 +4997,21 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   Unreal, tệp `Scripts=` ghi trong `Game.ini`, `RPG_RT.lmt`, `first.ks` của Tyrano, các gói `.rpa .xp3 .wolf .pck .nsa`…, kèm
   những gì app vẫn soát lúc mở game (exe và dll bị cụt, `lib/` của Ren'Py, tệp chính của RPG Maker MV/MZ). Chỉ nhắc, vẫn thêm
   được; "Thêm tất cả" để game đó lại trong danh sách. Tệp nào engine không chắc chắn cần thì không kể.
+- **Bộ cài (29/12/2026, `AgvnInstaller`):** thư mục hay tệp nén chỉ có `setup.exe`, `.msi` hoặc bộ cài Inno Setup, NSIS, WiX
+  mang tên khác (nhận bằng dấu bộ cài để lại trong exe): app nói đó là bộ cài và hai cách (cài trên PC rồi chép thư mục sang,
+  hoặc tải bản đã cài sẵn). Trong danh sách, thư mục như vậy ở nhóm "app chưa nhận ra là game", ghi "Bộ cài, chưa phải
+  game". Còn một tệp chạy khác trong đó hay trong thư mục con thì không coi là bộ cài. Tự chọn `setup.exe` vẫn thêm được
+  như trước, màn xem trước nhắc thêm đoạn này.
 - **Không thêm được (29/12/2026, `AgvnProfileException.say`):** hộp "Chưa thêm được game" nói một trong bốn việc, đủ 6 thứ
   tiếng: không có tệp chạy, tệp chạy đã mất, tên thư mục có chữ "wine" rồi dấu cách, tệp `agvn-profile.json` ghi sai. Lý do
   đúng từng chữ (khoá nào, giá trị nào) chỉ vào nhật ký. Trước đó lỗi gì cũng mang tên "Profile game không hợp lệ".
-- **Test:** `AgvnAddAllTest` (10 thư mục giả; các loại để lại); `AgvnImportWordsTest`; `AgvnGameMissingTest`.
-- **Thử máy:** màn xem trước của một game Unity, một game RPG Maker MV: có hình, chữ không bị cắt ở 6 thứ tiếng, cả khi cầm
-  ngang. "Chi tiết" → "Đổi mức": màn xem trước mở lại theo mức mới. Xoá `level0` của game
-  Unity rồi thêm: có dòng "Game có vẻ bị thiếu hoặc hỏng tệp"; vài game đang chơi tốt thì không có dòng đó. "+" → hai dòng; dòng hai mở trình chọn ở Download, chọn tệp thì giải nén; Back ở trình chọn về danh
-  sách "Thêm game". Thư viện trống: ba ô, ô giữa là tệp nén. Chưa cấp quyền tệp: hỏi quyền trước.
+- **Test:** `AgvnAddAllTest` (10 thư mục giả; các loại để lại); `AgvnImportWordsTest`; `AgvnGameMissingTest`; `AgvnInstallerTest`.
+- **Thử máy:** màn xem trước của một game Unity, một game RPG Maker MV: có hình, chữ không bị cắt ở 6 thứ tiếng, cả
+  khi cầm ngang. "Chi tiết" → "Đổi mức": màn xem trước mở lại theo mức mới. Xoá `level0` của game Unity rồi thêm: có
+  dòng "Game có vẻ bị thiếu hoặc hỏng tệp"; vài game đang chơi tốt thì không có dòng đó. Tệp nén chỉ có `setup.exe` và
+  `data1.cab`: giải nén xong hộp nói là bộ cài; "Thêm game" có dòng "Bộ cài, chưa phải game", chạm vào thấy đúng hộp
+  đó. "+" → hai dòng; dòng hai mở trình chọn ở Download, chọn tệp thì giải nén; Back ở trình chọn về danh sách "Thêm
+  game". Thư viện trống: ba ô, ô giữa là tệp nén. Chưa cấp quyền tệp: hỏi quyền trước.
   1. Thêm một game mới: "Chơi ngay" mở game; thoát game thấy nó trong thư viện. Thêm game nữa, "Thêm game khác": danh
      sách ở nguyên chỗ, không quét lại; Back về thư viện có đủ hai game.
   2. Ba thư mục game khác nhau và hai bản của một game: "Thêm tất cả" kể ba game, nói để lại hai. Bấm "Thêm", tắt màn hình

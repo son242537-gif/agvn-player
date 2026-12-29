@@ -67,6 +67,7 @@ final class AgvnAdded {
             AgvnImportEntry row = new AgvnImportEntry(r.dir, r.title, r.detail, r.hasProfile, r.exe, r.engine,
                     library.find(r.dir, r.variant), r.variant);
             row.unsure = r.unsure;
+            row.installer = r.installer;
             row.sure = r.sure;
             if (row.existing != null) row.chosen = row.existing.chosen;
             out.add(row);

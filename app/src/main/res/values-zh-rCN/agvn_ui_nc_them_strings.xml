@@ -68,4 +68,7 @@
     <string name="agvn_nc_add_wine_path">应用无法打开“%1$s”里的游戏，因为这个名字里有“wine”后面跟着一个空格。请改名（例如去掉那个空格），然后再试。</string>
     <string name="agvn_nc_add_bad_profile">游戏自带的配置文件（%1$s）有错误，所以应用没能添加游戏。请在游戏文件夹里删除这个文件后再试，应用会自动选择设置。</string>
     <string name="agvn_nc_missing_files">这个游戏似乎缺少文件或文件已损坏：\n%1$s\n通常是下载、复制或解压没有完成。你仍然可以添加，但如果游戏打不开，请重新下载或解压。</string>
+    <string name="agvn_nc_installer_title">这是安装程序，还不是游戏</string>
+    <string name="agvn_nc_installer_row">安装程序，还不是游戏</string>
+    <string name="agvn_nc_installer">“%1$s”是电脑用的安装程序。游戏还打包在里面，所以现在不能玩。有两种办法：\n\n1. 在电脑上运行安装程序，然后把安装好的整个游戏文件夹复制到手机，再添加到应用。\n\n2. 下载已经安装好的游戏版本：解压后直接就是游戏文件夹，而不是安装程序。</string>
 </resources>

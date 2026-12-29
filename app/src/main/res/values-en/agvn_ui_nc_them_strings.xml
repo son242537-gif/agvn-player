@@ -68,4 +68,7 @@
     <string name="agvn_nc_add_wine_path">The app cannot open a game inside \"%1$s\", because that name has the word \"wine\" followed by a space. Rename it, for example without that space, then try again.</string>
     <string name="agvn_nc_add_bad_profile">The settings file that came with the game (%1$s) has a mistake, so the app could not add the game. Delete that file from the game folder and try again: the app will choose the settings itself.</string>
     <string name="agvn_nc_missing_files">Some files of this game seem to be missing or damaged:\n%1$s\nUsually the download, copy or extraction did not finish. You can still add it, but if the game does not open, download or extract it again.</string>
+    <string name="agvn_nc_installer_title">This is an installer, not the game yet</string>
+    <string name="agvn_nc_installer_row">Installer, not the game yet</string>
+    <string name="agvn_nc_installer">\"%1$s\" is an installer for a PC. The game is still packed inside it, so it cannot be played yet. There are two ways:\n\n1. Run the installer on a PC, then copy the whole installed game folder to the phone and add it to the app.\n\n2. Download a version of the game that is already installed: extracting it gives you the game folder, not an installer.</string>
 </resources>

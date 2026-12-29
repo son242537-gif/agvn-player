@@ -139,7 +139,9 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
             onClose = onClose,
             onRescan = { scanRevision++ },
             onPick = { entry ->
-                AgvnImportDialog.preview(activity, entry, screen)
+                val installer = entry.installer
+                if (installer != null && entry.existing == null) AgvnInstaller.tell(activity, installer)
+                else AgvnImportDialog.preview(activity, entry, screen)
             },
             onAddAll = { rows -> AgvnAddAll.start(activity, rows, screen) },
             onPickFolder = {

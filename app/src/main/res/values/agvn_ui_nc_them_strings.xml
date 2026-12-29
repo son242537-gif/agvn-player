@@ -68,4 +68,7 @@
     <string name="agvn_nc_add_wine_path">App không mở được game nằm trong \"%1$s\", vì tên này có chữ \"wine\" rồi tới dấu cách. Hãy đổi tên, ví dụ bỏ dấu cách đó, rồi thử lại.</string>
     <string name="agvn_nc_add_bad_profile">Tệp cấu hình đi kèm game (%1$s) bị ghi sai nên app chưa thêm được game. Hãy xóa tệp đó trong thư mục game rồi thử lại, app sẽ tự chọn cài đặt cho game.</string>
     <string name="agvn_nc_missing_files">Game có vẻ bị thiếu hoặc hỏng tệp:\n%1$s\nThường là do tải, chép hoặc giải nén chưa xong. Bạn vẫn thêm được, nhưng nếu game không mở được, hãy tải hoặc giải nén lại.</string>
+    <string name="agvn_nc_installer_title">Đây là bộ cài, chưa phải game</string>
+    <string name="agvn_nc_installer_row">Bộ cài, chưa phải game</string>
+    <string name="agvn_nc_installer">\"%1$s\" là bộ cài dành cho máy tính. Game còn nằm trong đó nên chưa chơi được. Có hai cách:\n\n1. Chạy bộ cài trên máy tính, rồi chép cả thư mục game đã cài sang điện thoại và thêm vào app.\n\n2. Tải bản đã cài sẵn của game: giải nén ra là có ngay thư mục game, không phải bộ cài.</string>
 </resources>
