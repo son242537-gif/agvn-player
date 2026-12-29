@@ -19,7 +19,7 @@ final class AgvnLightGame {
         switch (engine) {
             case RPGMAKER_MV:
             case TYRANO:
-            case UNKNOWN: // an NW.js page game: its page beside package.json
+            case UNKNOWN: // an NW.js page game: its page beside package.json; or a Flash game
                 return AgvnHtmlGame.indexFor(dir, engine) != null;
             case RENPY:
                 return AgvnRenpyGame.canRun(dir);
@@ -55,11 +55,12 @@ final class AgvnLightGame {
 
     /**
      * True for the non-exe files the folder browser offers: index.html, Game.ini, RPG Maker archives and the database
-     * of an RPG Maker 2000/2003 game.
+     * of an RPG Maker 2000/2003 game; a Flash movie once Ruffle is published.
      */
     static boolean isGameFile(String name) {
         String n = name.toLowerCase(java.util.Locale.ROOT);
         return n.equals("index.html") || n.equals("game.ini") || n.endsWith(".rgssad") || n.endsWith(".rgss2a")
-                || n.endsWith(".rgss3a") || n.equalsIgnoreCase(AgvnEasyRpgGame.DATABASE);
+                || n.endsWith(".rgss3a") || n.equalsIgnoreCase(AgvnEasyRpgGame.DATABASE)
+                || AgvnRuffle.PART.published() && AgvnFlashGame.isMovie(n);
     }
 }

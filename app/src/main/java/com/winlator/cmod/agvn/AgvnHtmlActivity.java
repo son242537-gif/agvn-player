@@ -50,6 +50,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     /** The page the game starts on, which gets html-compat.js; its other pages: {@link #pages}. */
     private String entry;
     private AgvnHtmlPages pages;
+    /** The app's page a Flash game is played on ({@link AgvnFlashGame}); null for another game. */
+    private String flashPage;
     /** assets/agvn/html-compat.js; null when unreadable (the game then runs without it). */
     private String compatJs;
     /** The saves of a page that is no RPG Maker game's, also in a file; null for one that is. */
@@ -84,6 +86,11 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             return;
         }
         root = index.getParentFile();
+        boolean flash = AgvnFlashGame.isMovie(index);
+        if (flash && !AgvnRuffle.unpacked(this)) { // comes back here once it is there
+            AgvnRuffle.bring(this);
+            return;
+        }
         host = AgvnHtmlGame.hostFor(new File(com.winlator.cmod.SettingsFragment.DEFAULT_WINLATOR_PATH), index);
         AgvnKeepAlive.start(this, getIntent().getStringExtra("shortcut_name")); // the game keeps running in the background
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_HTML, AgvnLightGame.folderOf(index)); // "Tự sửa lỗi" reads its end
@@ -94,7 +101,9 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         // an NW.js page game (AgvnNwjsGame) gets the stand-ins for require, process and nw too; Tyrano runs as before
         boolean electron = AgvnElectronGame.gameDirOf(index) != null; // and an Electron one, for require('electron') too
         boolean nwjs = !rpgMaker && !electron && !new File(root, "tyrano").isDirectory() && AgvnNwjsGame.index(root) != null;
-        entry = index.getName();
+        entry = flash ? AgvnFlashGame.PAGE : index.getName();
+        if (flash) flashPage = AgvnFlashGame.page(
+                com.winlator.cmod.core.FileUtils.readString(this, "agvn/flash.html"), index.getName());
         pages = new AgvnHtmlPages(root, asar, !rpgMaker);
         if (rpgMaker || nwjs || electron) compatJs = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-compat.js");
         compatJs = AgvnHtmlNode.before(this, compatJs); // Node's Buffer and crypto for require
@@ -161,11 +170,12 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         keyboardJs = AgvnPageKeyboard.script(this);
         setContentView(webView);
         hideSystemUi();
-        String first = "https://" + host + "/" + Uri.encode(index.getName());
+        String first = "https://" + host + "/" + Uri.encode(entry);
         loading = new AgvnHtmlLoading(this, webView, first); // under the keys and the menu, which come after it
         loading.start();
         webView.loadUrl(first);
-        tools = AgvnLightTools.attach(this, rpgMaker ? AgvnLayouts.RPG : AgvnLayouts.VN, getIntent().getStringExtra("shortcut_name"),
+        String keys = rpgMaker ? AgvnLayouts.RPG : flash ? AgvnLayouts.TWO_D : AgvnLayouts.VN;
+        tools = AgvnLightTools.attach(this, keys, getIntent().getStringExtra("shortcut_name"),
                 AgvnLightGame.folderOf(index), new AgvnHtmlHost(this, webView, root));
         AgvnHtmlStop.watch(this, webView, AgvnLightGame.folderOf(index), rpgMaker, electron); // an error that stops it
         if (rpgMaker && asar == null) tellBroken(AgvnHtmlBroken.find(root, index));
@@ -215,6 +225,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             return AgvnHtmlFiles.serve(root, entry, local, compatJs, standIns, missing);
         }
         String path = url.getEncodedPath();
+        WebResourceResponse flash = flashPage != null ? AgvnFlashGame.serve(path, flashPage, AgvnRuffle.dir(this)) : null;
+        if (flash != null) return flash;
         if (AgvnHtmlFs.handles(path)) return asar != null ? asar.fs(path) : AgvnHtmlFs.serve(root, path); // readdirSync, statSync
         // a HEAD only asks whether a file is there (fs.existsSync of html-compat.js): a missing one is 404, no
         // stand-in, and its absence is no problem to report

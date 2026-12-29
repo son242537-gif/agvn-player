@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- AGVN Player - the page a Flash game is played on, by Ruffle. Copyright (c) 2026 agvn.io - MIT License.
+     AgvnFlashGame serves it in the game's folder, with the name of its movie put in and Ruffle's own files under
+     /__agvn/ruffle/. The movie's own files are read beside it, its saves go to localStorage (html-store.js), it opens
+     no web page. Letters without a font in the movie are drawn with the phone's. -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+ruffle-player { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+</style>
+<script>
+window.__agvnFlash = { shown: false }; // for html-loading.js: what Ruffle draws is in a part of the page it cannot see
+window.RufflePlayer = { config: {
+    publicPath: '/__agvn/ruffle/', polyfills: false, autoplay: 'on', unmuteOverlay: 'hidden', letterbox: 'on',
+    splashScreen: false, contextMenu: 'off', openUrlMode: 'deny', deviceFontRenderer: 'canvas', logLevel: 'warn'
+} };
+</script>
+<script src="/__agvn/ruffle/ruffle.js"></script>
+</head>
+<body>
+<script>
+(function () {
+    'use strict';
+    var movie = AGVN_MOVIE, player = window.RufflePlayer.newest().createPlayer();
+    function shown() { window.__agvnFlash.shown = true; }
+    player.addEventListener('loadeddata', shown);
+    document.body.appendChild(player);
+    // Ruffle hears keys only while it has the focus, which on a PC the first click gives it
+    window.addEventListener('keydown', function () { if (document.activeElement !== player) player.focus(); }, true);
+    player.ruffle().load({ url: new URL(encodeURIComponent(movie), location.href).href, base: new URL('.', location.href).href })
+        .then(function () { player.focus(); }, function (e) {
+            shown(); // Ruffle's own words for it are on the screen
+            console.error('Flash: ' + (e && e.message || e));
+        });
+})();
+</script>
+</body>
+</html>

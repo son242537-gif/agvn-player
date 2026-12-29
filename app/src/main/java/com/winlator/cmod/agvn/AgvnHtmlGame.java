@@ -38,11 +38,14 @@ public final class AgvnHtmlGame {
     private AgvnHtmlGame() {}
 
     /**
-     * index.html of a web-engine game, or the page an NW.js game starts on ({@link AgvnNwjsGame}); null for other
-     * engines, or files packed into package.nw / the exe.
+     * index.html of a web-engine game, the page an NW.js game starts on ({@link AgvnNwjsGame}), or the movie of a Flash
+     * game without an exe ({@link AgvnFlashGame}); null for other engines, or files packed into package.nw / the exe.
      */
     public static File indexFor(File gameDir, GameExeResolver.Engine engine) {
-        if (engine == GameExeResolver.Engine.UNKNOWN) return AgvnNwjsGame.index(gameDir);
+        if (engine == GameExeResolver.Engine.UNKNOWN) {
+            File page = AgvnNwjsGame.index(gameDir);
+            return page != null ? page : AgvnFlashGame.movieAlone(gameDir);
+        }
         if (engine == GameExeResolver.Engine.RPGMAKER_MV) {
             File www = findIndex(new File(gameDir, "www"));
             return www != null ? www : findIndex(gameDir);

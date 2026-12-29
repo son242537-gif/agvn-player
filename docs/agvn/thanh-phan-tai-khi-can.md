@@ -232,6 +232,28 @@ Thử trên POCO:
 - [ ] Bấm dòng đó lần nữa → "Bỏ đi", mở lại game: nhạc như cũ.
 - [ ] Game VX Ace chỉ có nhạc `.ogg`: menu không có dòng đó.
 
+### Ruffle 0.8.0 (game Flash)
+
+Cho game `.swf` ở "Chạy nhẹ" ([`engine-rieng.md`](./engine-rieng.md), mục "Game Flash bằng Ruffle"). Công tắc là dung lượng trong
+`AgvnRuffle.PART`: còn 0 thì app không nhận game Flash và không mời tải.
+
+1. Tải `ruffle-0.8.0-web-selfhosted.zip` (10,2 MB) ở https://github.com/ruffle-rs/ruffle/releases/tag/v0.8.0, giữ nguyên tên và
+   nội dung. `Get-FileHash ruffle-0.8.0-web-selfhosted.zip -Algorithm SHA256` phải trùng mã trên trang đó (xem ngày 29/12/2026:
+   `9c08a0220a79dbe410435499d576d7ce6d0f146b4691ceb1e4e4d46ed2cf0bc4`).
+2. Mở zip xem `ruffle.js` có nằm ngay ở gốc không (app tìm ở đó), và tổng dung lượng giải nén dưới 48 MB.
+3. Điền số byte và SHA-256 (viết thường) vào `AgvnRuffle.PART`. Thêm dòng "Ruffle 0.8.0, MIT hoặc Apache 2.0" vào sáu tệp
+   `assets/agvn/licenses*.html`.
+4. Đưa lên trước khi phát hành bản có hai số đó:
+   `gh release upload thanh-phan-1 ruffle-0.8.0-web-selfhosted.zip --repo son242537-gif/agvn-player`.
+
+Thử trên POCO:
+
+- [ ] Thư mục chỉ có một tệp `.swf`: "Thêm game" thấy, mở thì hỏi tải Ruffle, tải xong game tự chạy. "Để sau" thì về thư viện.
+- [ ] Phím mũi tên, Space và chạm đều ăn ngay từ đầu, cả sau khi mở và đóng menu. Hình giữ đúng tỉ lệ, có tiếng.
+- [ ] Lưu trong game, đóng hẳn app, mở lại: save còn. "Xuất save" có tệp.
+- [ ] Một game có chữ tiếng Việt hoặc tiếng Nhật; một game gọi thêm tệp `.swf` hay `.xml` bên cạnh.
+- [ ] Game có cả exe và `.swf`: vẫn mở bằng Windows; "Cách chạy" có "Chạy nhẹ".
+
 ## Việc anh Sơn cần làm trước khi bật
 
 **Từ 02/12/2026 có thêm Proton 11**, một thành phần không bao giờ gói trong APK ([`proton-11.md`](./proton-11.md)).

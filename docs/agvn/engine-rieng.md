@@ -970,6 +970,25 @@ game đã hiện câu thoại đầu tiên, nên game không nói được câu 
   4. "Xoay dọc" cùng khung đọc: khung nằm ngay dưới hình game. Xoay lại màn ngang: khung về phía trên.
   5. Tắt bằng "✕", đóng rồi mở lại game: khung vẫn tắt. Bật lại, đóng, mở: khung có từ câu đầu tiên.
 
+## Game Flash bằng Ruffle (29/12/2026, đang tắt)
+
+Game là tệp `.swf` chạy ở "Chạy nhẹ" bằng Ruffle 0.8.0, gói web tự đặt của dự án đó, trong cùng WebView với game HTML. Ruffle
+là thành phần tải khi cần (10,2 MB); chưa đưa lên Releases thì `AgvnRuffle.PART` có dung lượng 0 và không gì đổi: thư mục chỉ
+có `.swf` vẫn không thêm được, như trước. Các bước bật: [`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md).
+
+- **Nhận game** (`AgvnFlashGame`): thư mục không thuộc engine nào khác, có tệp `.swf` thật ở ngay trong đó. Nhiều tệp thì chọn
+  theo thứ tự: tệp mà trang HTML bên cạnh mở, tệp trùng tên exe, `main` / `index` / `game` / `start`, rồi tệp lớn nhất. Game
+  Adobe AIR không nhận. Có exe thì game vẫn mở bằng Windows như cũ, "Chạy nhẹ" nằm trong "Cách chạy".
+- **Chạy:** trang `assets/agvn/flash.html` do app phục vụ trong thư mục game, tệp của Ruffle ở `/__agvn/ruffle/`. Lần đầu app hỏi
+  tải, giải nén vào `files/ruffle` rồi mở game. Chữ không kèm phông thì vẽ bằng phông của máy.
+- **Phím:** bộ phím 2D (mũi tên, Z, X, C, Shift, Enter, Space, Esc). Chạm là chuột trái. Nút chuột trên màn hình chưa có tác dụng.
+- **Save:** Ruffle giữ trong localStorage, nên có tệp save và xuất, nhập như game HTML khác (`AgvnHtmlStore`).
+- **Nhật ký:** cảnh báo và lỗi của Ruffle vào "Gửi nhật ký" như lỗi trang.
+- **Giới hạn của Ruffle 0.8.0:** ActionScript 1/2 gần đủ (99% ngôn ngữ, 82% API); ActionScript 3 còn thiếu (90%, 82%). Mạng bị chặn
+  như mọi game web. Exe gộp sẵn Flash Player (projector) không có tệp `.swf` rời thì chưa mở được ở đây.
+- **Đã thử trên máy tính:** trang chạy trong trình duyệt thật với một Ruffle giả (`flash_cases.js`): nạp, phím, save. **Chưa thử với
+  Ruffle thật.**
+
 ## Dữ liệu riêng của plugin MV/MZ (09/10/2026)
 
 Anh Sơn báo ngày 09/10/2026: game RPG Maker MV chơi bình thường, tới lúc mở một thành tựu thì dừng ở màn lỗi "Error:
@@ -1278,7 +1297,8 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   - Trước đây chỉ trang mở đầu và các trang tên `index.html` có `html-compat.js`: game chuyển sang `game.html` thì từ đó
     `require`, `process`, `nw` không còn, trong khi trên PC trang nào cũng có. Nay mọi trang `.html` của game NW.js và
     Electron đều có, kể cả trang trong `<iframe>`. Game RPG Maker và Tyrano (cả bản đóng bằng Electron) giữ như cũ.
-    Trang của game web thường không có lớp này, chỉ có `html-store.js` (save) và `html-offline.js` (không đường ra mạng).
+    Trang của game web thường không có lớp này, chỉ có `html-store.js` (save), `html-offline.js` (không đường ra mạng) và
+    `html-lines.js` (khung đọc).
   - Chỉ tính lúc trang được mở. Script đọc một trang như văn bản (`fs`, `fetch`, `XMLHttpRequest`) vẫn nhận đúng nội
     dung của game. Trang trên 16 MB (trừ trang mở đầu) được đưa nguyên như trước, không có lớp vá.
   - Địa chỉ thư mục, cho mọi game chạy trong WebView: `/x/` là `x/index.html`, như máy chủ web. `/x` (không có `/` ở

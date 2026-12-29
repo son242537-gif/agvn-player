@@ -188,6 +188,10 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     khiếu nại. Ai thấy mẫu có bản quyền thì báo để tác giả thay.
   - Vì vậy có thể phải gỡ sau này. Gỡ: xóa tệp trên Releases và đưa `AgvnMidiSound.PART` về dung lượng 0; game dùng lại
     `wt_210k_G.sf2`.
+- **Ruffle 0.8.0**, trình phát Flash (https://ruffle.rs, https://github.com/ruffle-rs/ruffle; phần tải khi người chơi bấm,
+  **chưa phát hành**): MIT hoặc Apache 2.0, tùy chọn; đi được cùng app GPL 3. App dùng nguyên gói web của dự án, không
+  lấy dòng mã nào vào APK. `LICENSE.md` của bản 0.8.0 ghi các thư viện bên trong: phần lớn MIT, Apache 2.0, BSD; `wgpu` và
+  `symphonia` là MPL 2.0. Khi tải gói về phải xem trong zip có kèm giấy phép không; thiếu thì đưa thêm vào màn giấy phép.
 - **Xét từng món** (quyết định của anh Sơn, 01/12/2026): thư viện hoặc dữ liệu có bản quyền riêng nhưng nhà làm cho
   phát lại miễn phí, ví dụ Live2D Cubism Core và gói RTP của RPG Maker.
   - Trước khi gói vào APK hay cho app tải về, đọc giấy phép của món đó và ghi vào tệp này: tên, phiên bản, nguồn chính
