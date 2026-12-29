@@ -14,7 +14,9 @@ import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 /** Two games in folders of one name ("game"), whose saves lie by that name: a page's storage, a Ren'Py 6/7 game's. */
 public class AgvnGameIdsTest {
@@ -135,6 +137,24 @@ public class AgvnGameIdsTest {
         assertEquals(own, AgvnGameIds.of(player, next));
         assertTrue("nothing to note yet", AgvnGameIds.keep(tmp.newFolder("new"), Arrays.asList()));
         assertFalse(new File(tmp.getRoot(), "new/" + AgvnGameIds.FILE).exists());
+    }
+
+    /** As {@link AgvnSaveLocations#find} has them for a Ren'Py game on "Chạy nhẹ". */
+    private List<AgvnSaveLocations.Location> places(File dir) {
+        List<AgvnSaveLocations.Location> places = new ArrayList<>(AgvnSaveLocations.inGameFolder(dir, "RENPY"));
+        AgvnRenpySaves.add(places, dir, AgvnRenpyGame.publicDir(player, dir), true);
+        return places;
+    }
+
+    @Test
+    public void aNewVersionInAFolderOfTheSameNameGetsTheSavesOfRenpySeven() throws Exception {
+        for (File dir : new File[]{one, two})
+            assertTrue(new File(dir, "lib/py2-windows-i686").mkdirs() && new File(dir, "game").mkdirs());
+        String own = own(); // the one place both had before
+        assertTrue(saves(one).mkdirs());
+        assertTrue(FileUtils.writeString(new File(saves(one), "1-1-LT1.save"), "played on"));
+        assertEquals(1, AgvnGameVersions.copyFolderSaves(places(one), places(two)));
+        assertEquals("played on", FileUtils.readString(new File(player, "renpy/" + own + "/renpy7/game/saves/1-1-LT1.save")));
     }
 
     @Test
