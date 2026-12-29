@@ -86,6 +86,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     cùng các thư viện khác. Giấy phép đầy đủ: `app/src/main/assets/agvn/godot-license.txt` (LICENSE.txt và COPYRIGHT.txt của
     Godot, giấy phép của Swappy), tạo bởi `scripts/agvn/godot/build-godot.sh`. Mã nguồn: https://github.com/godotengine/godot;
     bản vá và script dựng: `scripts/agvn/godot`.
+    Godot 4.8 cho game chỉ bản đó đọc được (phần tải khi người chơi bấm, **chưa phát hành**) cũng dựng như vậy, có cả Spine; giấy phép
+    nằm trong zip.
   - Spine Runtimes 4.2 (spine-cpp và spine-godot, dựng vào `libgodot_android.so` từ bản 0.1.31): **không phải mã nguồn
     mở**, giấy phép Spine Runtimes License Agreement của Esoteric Software. Phát hành cho người chơi không có giấy phép
     Spine thì AGVN phải có giấy phép Spine từ lúc đưa Spine vào (Section 2 của Spine Editor License Agreement). Phần này

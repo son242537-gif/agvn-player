@@ -305,6 +305,27 @@ Thử trên POCO, một máy Android 17 (dự án có báo lỗi trắng màn tr
 - [ ] Lưu trong game, đóng hẳn app, mở lại: save còn, nằm trong `agvn-chay-nhe` của thư mục game. Save của Windows còn nguyên.
 - [ ] Tắt màn hình rồi mở lại giữa game; mở menu của app rồi "Thoát".
 
+### Godot 4.8
+
+Cho game Godot 4.8 ở "Chạy nhẹ", cạnh Godot 4.7.2 có sẵn trong APK ([`engine-rieng.md`](./engine-rieng.md), mục "Godot 4.8 cạnh 4.7.2").
+Công tắc là dung lượng trong `AgvnGodotEngine.PART`: còn 0 thì game 4.8 chạy bằng Windows như trước.
+
+1. Dựng trên Linux hoặc WSL (khoảng 10 phút trên 4 nhân; script tự tải mã nguồn Godot 57 MB và thư viện Android của Godot 101 MB, đã
+   ghim SHA-256 trong `scripts/agvn/godot/sources-4.8.lock`): `scripts/agvn/godot/build-godot.sh 4.8`.
+   Ra `app/agvn-downloads/godot-4.8-arm64.zip`. Bản vá Spine viết cho Godot 4.7, chưa thử với 4.8, nên có thể phải sửa thêm.
+2. Điền số byte và SHA-256 mà script in ra vào `AgvnGodotEngine.PART`. Thêm dòng "Godot 4.8" vào sáu tệp `assets/agvn/licenses*.html`; toàn
+   văn giấy phép (Godot, Swappy, Spine) nằm trong zip.
+3. Đưa lên trước khi phát hành bản có hai số đó:
+   `gh release upload thanh-phan-1 app/agvn-downloads/godot-4.8-arm64.zip --repo son242537-gif/agvn-player`.
+
+Thử trên POCO, một máy Mali và một máy Android 10 hoặc 11:
+
+- [ ] Game Godot 4.8: mở thì hỏi tải, tải xong tự chạy. `adb logcat -s godot AGVN` ghi `Godot Engine v4.8`.
+- [ ] Chạm, phím ảo, nút chuột phải, cuộn, bàn phím chữ, menu của nút Quay lại, "Chạy bằng Windows" đều ăn.
+- [ ] Save chung với bản Windows. Tắt màn hình rồi mở lại; bấm Home rồi quay lại: hình và nhạc còn.
+- [ ] Bộ game Godot 4.x cũ (Party Me, Mii Chan): vẫn chạy bằng 4.7.2, không hỏi tải gì, log ghi `Godot Engine v4.7.2`.
+- [ ] Nếu có game 4.8 dùng Spine 4.2: cảnh Spine hiện đúng.
+
 ## Việc anh Sơn cần làm trước khi bật
 
 **Từ 02/12/2026 có thêm Proton 11**, một thành phần không bao giờ gói trong APK ([`proton-11.md`](./proton-11.md)).

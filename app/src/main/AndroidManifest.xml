@@ -44,6 +44,8 @@
         android:allowAudioPlaybackCapture="true"
         android:hardwareAccelerated="true"
         android:supportsRtl="true"
+        android:appComponentFactory="com.winlator.cmod.agvn.AgvnGodotEngine$Loader"
+        tools:replace="android:appComponentFactory"
         tools:ignore="DataExtractionRules,GoogleAppIndexingWarning">
 
         <service
@@ -97,6 +99,11 @@
         <service
             android:name="com.winlator.cmod.agvn.AgvnKeepAlive$Godot"
             android:process=":godot"
+            android:foregroundServiceType="specialUse"
+            android:exported="false" />
+        <service
+            android:name="com.winlator.cmod.agvn.AgvnKeepAlive$Godot48"
+            android:process=":godot48"
             android:foregroundServiceType="specialUse"
             android:exported="false" />
 
@@ -263,6 +270,22 @@
         <activity
             android:name="com.winlator.cmod.agvn.AgvnGodotActivity"
             android:process=":godot"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:launchMode="singleTop"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+        <!-- AGVN: and games of Godot 4.8, an engine the app downloads (agvn/AgvnGodotEngine): the screen that asks for it, and
+             the game in a process of its own -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnGodotGate"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnGodot48Activity"
+            android:process=":godot48"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
             android:screenOrientation="sensorLandscape"
             android:launchMode="singleTop"

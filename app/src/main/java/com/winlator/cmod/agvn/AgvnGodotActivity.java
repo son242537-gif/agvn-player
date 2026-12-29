@@ -63,7 +63,7 @@ public class AgvnGodotActivity extends GodotActivity {
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_GODOT, gameDir); // "Tự sửa lỗi" reads how it ends
         String name = intent.getStringExtra("shortcut_name");
         tools = AgvnLightTools.attach(this, AgvnGodotLight.layoutKind(intent), name, gameDir, new AgvnGodotHost(this));
-        AgvnKeepAlive.startGodot(this, name); // keeps running in the background
+        AgvnKeepAlive.startGodot(this, name, this instanceof AgvnGodot48Activity); // keeps running in the background
     }
 
     @Override

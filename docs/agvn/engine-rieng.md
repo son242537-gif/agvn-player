@@ -653,7 +653,21 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
   - game làm bằng Spine bản khác 4.2 (bản 0.1.31, `AgvnGodotModules`): engine của app có Spine 4.2, mà Spine chỉ đọc
     skeleton xuất từ đúng bản của nó. App nhận ra game Spine qua file `.spatlas`, `.spskel` hay `.spjson` trong
     `.godot/imported/` của gói, và đọc bản Spine từ skeleton đầu tiên;
-  - Godot bản mới hơn 4.7.
+  - Godot bản mới hơn 4.7. Godot 4.8 đã có mã, đang tắt (xem "Godot 4.8 cạnh 4.7.2" ngay dưới).
+- **Godot 4.8 cạnh 4.7.2** (29/12/2026, đang tắt, `AgvnGodotEngine`):
+  - Chỉ game Godot 4.8 dùng engine 4.8. Mọi game 4.0–4.7 giữ engine 4.7.2 trong APK, nên không game nào đang chạy tốt bị đổi.
+  - Engine 4.8 là thành phần tải khi cần: engine (có Spine và các bản vá 0001, 0002, 0005) cùng phần Java của Godot 4.8. Phải mang theo
+    phần Java vì hàm JNI hai bản khác nhau (`dispatchTouchEvent`, `dispatchMouseEvent` của 4.8 thêm tham số).
+  - Lớp Java hai bản trùng tên, nên 4.8 chạy trong tiến trình riêng `:godot48` (`AgvnGodot48Activity`). Tiến trình đó có bộ nạp lớp tìm
+    trong phần tải về trước rồi mới tới APK (`AgvnGodotEngine.Loader`, khai ở `appComponentFactory`; cần Android 10 trở lên). Các tiến
+    trình khác vẫn dùng bộ nạp lớp của Android.
+  - Đã đối chiếu mã Godot 4.8-stable: định dạng gói vẫn là 4, token script vẫn 101; cùng Kotlin 2.1.21 và AndroidX với 4.7.2; mọi hàm
+    Java app gọi đều còn, trừ `dispatchMouseEvent` (app đã lo). Chưa dựng engine 4.8, chưa chạy trên máy nào.
+  - `AgvnGodotEngine.PART` còn dung lượng 0 thì game 4.8 vẫn chạy bằng Windows như trước. Các bước bật:
+    [`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md).
+- **Godot 3** (29/12/2026, chưa làm): 360 sổ của nhóm chỉ có một game Godot 3, nên vẫn chạy bằng Windows. Khi có nhiều game thì làm như 4.8:
+  Godot 3.6.3 (`org.godotengine:godot:3.6.3.stable`) thành một phần tải, tiến trình riêng. Khác ở chỗ phần Java của 3.6 là đời cũ nên cần
+  màn chạy game riêng, app phải đọc được gói định dạng 1, và ba bản vá 0001, 0002, 0005 phải viết lại cho 3.6.
 - **Người chơi thấy lý do** (29/12/2026, `AgvnGodotReason`): khung xem trước lúc thêm game và "Cách chạy" nói game vướng
   điều nào ở trên. Game đang Chạy nhẹ mà bản cập nhật của nó cần thứ app không có thì lần mở sau chạy bằng Windows, kèm
   một câu báo. Trước đây chỉ logcat ghi lý do.

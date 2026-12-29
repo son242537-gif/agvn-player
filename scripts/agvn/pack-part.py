@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 agvn.io - MIT License (see LICENSE).
-"""Usage: pack.py <out.zip> <file>...     the files at the top of a zip, the same zip each time; says its size and SHA-256."""
+"""Usage: pack-part.py <out.zip> <file>...     the files at the top of a zip, the same zip each time; says its size and SHA-256."""
 import hashlib
 import os
 import sys

@@ -120,5 +120,5 @@ done
 mkdir -p "$WORK/part" "$(dirname "$OUT")"
 "$TC/bin/llvm-strip" --strip-unneeded -o "$WORK/part/libonsyuri.so" "$LIB"
 bash "$HERE/licenses.sh" "$SRC" "$WORK/part/LICENSE.txt"
-"$PYTHON" "$HERE/pack.py" "$OUT" "$WORK/part/libonsyuri.so" "$WORK/part/LICENSE.txt"
+"$PYTHON" "$ROOT/scripts/agvn/pack-part.py" "$OUT" "$WORK/part/libonsyuri.so" "$WORK/part/LICENSE.txt"
 log "xong. Điền hai số trên vào AgvnOnsGame.PART (docs/agvn/thanh-phan-tai-khi-can.md)"

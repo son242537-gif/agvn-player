@@ -89,6 +89,14 @@ public final class AgvnKeepAlive {
         }
     }
 
+    /** The same service in the process of Godot 4.8 (":godot48"). */
+    public static final class Godot48 extends NotificationService {
+        @Override
+        protected int notificationId() {
+            return MainActivity.NOTIFICATION_ID + 9;
+        }
+    }
+
     private AgvnKeepAlive() {}
 
     /** A game starts in this process (Wine, HTML). */
@@ -133,9 +141,9 @@ public final class AgvnKeepAlive {
         start(context, EasyRpg.class, game);
     }
 
-    /** A Godot game starts in the Godot process. */
-    static void startGodot(Context context, String game) {
-        start(context, Godot.class, game);
+    /** A Godot game starts in the Godot process, or in the one of Godot 4.8. */
+    static void startGodot(Context context, String game, boolean godot48) {
+        start(context, godot48 ? Godot48.class : Godot.class, game);
     }
 
     static void start(Context context, Class<?> service, String game) {
