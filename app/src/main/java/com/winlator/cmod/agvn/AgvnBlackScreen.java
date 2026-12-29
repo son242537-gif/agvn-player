@@ -135,10 +135,12 @@ public final class AgvnBlackScreen {
         String bigger = AgvnBlackScreenRules.bigger(screen, s.getExtra(AgvnKirikiri.EXTRA_GAME_SIZE),
                 follows ? null : window, refused);
         java.util.Properties state = AgvnGoodConfig.load(activity, s);
+        if (bigger != null && AgvnFailedFix.failed(state, AgvnFailedFix.screen(bigger),
+                AgvnUpdater.installedCode(activity))) bigger = null; // the app saw the game end on that screen
         // a Ren'Py game black with OpenGL: ANGLE first (AgvnRenpyWine)
         AgvnFixes.Fix renpy = bigger == null ? AgvnRenpyWine.blackFix(activity, s, state) : null;
-        boolean sync = bigger == null && renpy == null && AgvnPresentSync.offerable(s);
-        // still black with frame sync on (or nothing else to offer): a game on Proton 10 may want Proton 9 back
+        boolean sync = bigger == null && renpy == null && AgvnPresentSync.blackFix(activity, s, state) != null;
+        // still black with frame sync on, or tried (or nothing to offer): a game on Proton 10 may want Proton 9 back
         AgvnFixes.Fix wineOld = bigger == null && renpy == null && !sync ? AgvnFixes.wineOld(activity, s, state) : null;
         long seconds = elapsedMs / 1000;
         String frame = window != null ? window[2] + "x" + window[3] : "?";
@@ -205,14 +207,19 @@ public final class AgvnBlackScreen {
         }));
     }
 
-    /** A DirectX game black with nothing to offer for its screen: what got Support Pregnancy School to show. */
+    /**
+     * A DirectX game black with nothing to offer for its screen: what got Support Pregnancy School to show, as "Tự sửa
+     * lỗi" tries it, so the player is asked whether it helped and it is not offered again when it did not.
+     */
     private void offerSync(Shortcut s, long seconds) {
-        String label = activity.getString(R.string.agvn_black_sync);
+        AgvnFixes.Fix fix = AgvnRepairFixes.make(activity, s, "present-sync");
         String detail = activity.getString(R.string.agvn_black_sync_detail, seconds)
                 + "\n" + activity.getString(R.string.agvn_doctor_lead);
-        show(s, detail, new AgvnWarningBar.Choice(label, () -> {
-            AgvnPresentSync.turnOn(s);
-            AgvnSlowBar.offerRestart(activity, s, label, activity::agvnExit);
+        show(s, detail, new AgvnWarningBar.Choice(fix.label, () -> {
+            AgvnProblemCatalog.Finding black =
+                    AgvnDoctor.catalog(activity).finding("report-black", java.util.Collections.emptyMap());
+            if (black != null && AgvnRepair.start(activity, s, black, fix))
+                AgvnSlowBar.offerRestart(activity, s, fix.label, activity::agvnExit);
         }));
     }
 

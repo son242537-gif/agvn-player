@@ -52,6 +52,16 @@ final class AgvnFailedFix {
         return String.valueOf(app).equals(state.getProperty(FAILED + key(fix)));
     }
 
+    /** {@code fix}, or null when a warning leaves it out: tried since the last good run, or seen ending the game. */
+    static AgvnFixes.Fix untried(Properties state, AgvnFixes.Fix fix, long app) {
+        return fix == null || AgvnGoodConfig.tried(state).contains(fix.id) || failed(state, fix, app) ? null : fix;
+    }
+
+    /** The game's screen changed to {@code size} by a bar ({@link AgvnScreenFit#resize}), watched as a fix is. */
+    static AgvnFixes.Fix screen(String size) {
+        return new AgvnFixes.Fix("screen", "", size);
+    }
+
     private static void forget(Properties state) {
         state.remove(ON);
         for (String key : AgvnGoodConfig.KEYS) state.remove(SET + key);

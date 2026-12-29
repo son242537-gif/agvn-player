@@ -572,9 +572,10 @@ có `create_local_cached_stream Failed to open … C:\windows\fonts\tahoma.ttf` 
     `AgvnSettingsKeptTest` đọc mã của màn đó và báo hỏng khi thiếu.
 - **Cách sửa đã thử** từ lần chạy tốt gần nhất.
 - **Cách sửa làm game hỏng** (`AgvnFailedFix`, từ 29/12/2026): lần trước game không tự tắt sớm, đặt cách đó xong thì game
-  văng hoặc tự tắt trong chưa tới một phút. Thanh và hộp hỏi (game chậm, đứng hình, văng…) không mời lại cách đó, kể cả
-  khi game đã chạy tốt lại, cho tới khi app lên bản mới. "Tự sửa lỗi" trong menu ⋮ của game vẫn thử được. Cách không đổi
-  cài đặt Wine của game (chuyển Wine, "Chạy nhẹ") không tính ở đây.
+  văng hoặc tự tắt trong chưa tới một phút. Thanh và hộp hỏi (game chậm, đứng hình, màn hình đen, văng…) không mời lại
+  cách đó, kể cả khi game đã chạy tốt lại, cho tới khi app lên bản mới. "Tự sửa lỗi" trong menu ⋮ của game vẫn thử được.
+  Cách không đổi cài đặt Wine của game (chuyển Wine, "Chạy nhẹ") không tính ở đây. Màn hình mà thanh trên game vừa đổi
+  cũng được xét như một cách sửa: game tự tắt sớm ở cỡ đó thì thanh "Màn hình game vẫn đen" không đề nghị lại cỡ đó.
 - **Độ phân giải game từ chối:** từ đó hộp Đồ họa ghi "⚠ Lần trước game này không chịu chạy ở độ phân giải này",
   và hộp game chậm không gợi ý hạ xuống mức đó.
 
@@ -698,7 +699,10 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
   khung hình" (`AgvnPresentSync`). Bấm thì cài đặt đồ họa của game có `syncFrame=1` và `disablePresentWait=1`, rồi "Mở
   lại game ngay". Người chơi tắt lại được trong cài đặt game. Bản 0.1.18 tự bật hai mục này cho mọi game DirectX trên
   máy dưới 9 GB RAM không dùng Turnip, nên cả game vẫn chạy tốt cũng mất khung hình. Bản sau chỉ đề nghị khi game đen.
-- Game chạy Proton 10 vẫn đen khi "Đồng bộ khung hình" đã bật (hoặc không có gì khác để đề nghị): thanh đề nghị "Chạy
+  - Từ 29/12/2026, bấm là bắt đầu một lần thử của "Tự sửa lỗi" cho lỗi "Màn hình đen dù game vẫn chạy": lần mở sau app
+    hỏi còn lỗi không, không giúp thì trả cấu hình về. Cách này đã thử từ lần chạy tốt gần nhất, hoặc đã làm game tự
+    tắt, thì thanh không đề nghị lại. Trước đó, bấm "Vẫn còn lỗi" xong thì lần mở sau thanh lại mời đúng cách vừa thử.
+- Game chạy Proton 10 vẫn đen khi "Đồng bộ khung hình" đã bật, đã thử (hay không có gì để đề nghị): thanh đề nghị "Chạy
   bằng Wine cũ (Proton 9)" (từ bản 0.1.40, `AgvnFixes.wineOld`). Bấm thì game về container Proton 9 ở lần mở sau, cùng save
   trong thư mục Windows (`AgvnGameMove`), và Proton 10 không được đề nghị lại cho game đó. Phiếu ngày 12/10: Xung Đột Bại
   Đức (HaitokunoShoudou.exe, DirectX 11, khung 854×480 kín màn) trên Galaxy S20 FE (Adreno 650), bản 0.1.38, chạy Proton
@@ -1187,6 +1191,8 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
       Một game chọn tắt "Kéo giãn toàn màn hình" trong cài đặt game thì vẫn giữ tỉ lệ. Tắt công tắc: mọi game như cũ.
 - [ ] Bản 0.1.40, game DirectX chạy Proton 10 đen màn hình: lần đầu thanh hỏi "Bật Đồng bộ khung hình"; bật mà vẫn đen
       thì lần sau thanh hỏi "Chạy bằng Wine cũ (Proton 9)". Bấm, mở lại: `moi-truong.txt` là Proton 9, save còn.
+- [ ] Bản có sửa đổi ngày 29/12/2026, game DirectX đen màn hình: bấm "Bật Đồng bộ khung hình", mở lại, vẫn đen, rồi bấm
+      "Vẫn còn lỗi": các lần mở sau thanh "Màn hình game vẫn đen" không hỏi "Bật Đồng bộ khung hình" nữa.
 - [ ] Bản 0.1.39, game Unity lưu bằng PlayerPrefs: chơi, lưu, bấm "Thoát" ngay. `su-kien.txt` có `Thoát: game tự
       đóng sau … ms`; mở lại game thì save còn. Game KiriKiri hỏi khi đóng: app tắt game ngay, không treo.
 - [ ] Bản 0.1.32, bàn phím Bluetooth hoặc bộ thu USB: `thiet-bi.txt` có dòng `Bàn phím, chuột, tay cầm ngoài: …`.

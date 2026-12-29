@@ -3,6 +3,8 @@ package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -74,6 +76,50 @@ public class AgvnFailedFixTest {
         assertTrue(state.toString(), state.isEmpty());
         assertTrue(AgvnFailedFix.ended(state, NOW, true, APP));
         assertEquals(Collections.singleton("endedSoon"), state.stringPropertyNames());
+    }
+
+    /** After "Vẫn còn lỗi" the black-screen bar asked for "Đồng bộ khung hình" again, over the next fix on trial. */
+    @Test
+    public void whatDidNotHelpIsNotOfferedAgain() {
+        AgvnFixes.Fix sync = new AgvnFixes.Fix("present-sync", "Bật Đồng bộ khung hình", "1");
+        Map<String, String> off = Collections.singletonMap("graphicsDriverConfig", "syncFrame=0;disablePresentWait=0"),
+                on = Collections.singletonMap("graphicsDriverConfig", "syncFrame=1;disablePresentWait=1");
+        Properties state = new Properties();
+        assertSame(sync, AgvnFailedFix.untried(state, sync, APP));
+        assertNull("none for this game", AgvnFailedFix.untried(state, null, APP));
+        AgvnGoodConfig.addTried(state, sync.id, off, on);
+        AgvnFailedFix.putOn(state, sync, off, on);
+        assertNull("still black with it", AgvnFailedFix.untried(state, sync, APP));
+        AgvnFailedFix.ended(state, on, true, APP);
+        AgvnGoodConfig.setGood(state, off);
+        assertNull("the game ended with it", AgvnFailedFix.untried(state, sync, APP));
+        assertSame("a later app may run it", sync, AgvnFailedFix.untried(state, sync, APP + 1));
+    }
+
+    @Test
+    public void aScreenTheGameEndedOnIsNotOfferedAgain() {
+        Map<String, String> small = Collections.singletonMap("screenSize", "854x480"),
+                large = Collections.singletonMap("screenSize", "1280x720");
+        Properties state = new Properties();
+        AgvnFailedFix.putOn(state, AgvnFailedFix.screen("1280x720"), small, large);
+        assertFalse("the session it was asked in", AgvnFailedFix.ended(state, small, false, APP));
+        assertTrue(AgvnFailedFix.ended(state, large, true, APP));
+        assertTrue(AgvnFailedFix.failed(state, AgvnFailedFix.screen("1280x720"), APP));
+        assertFalse("another size", AgvnFailedFix.failed(state, AgvnFailedFix.screen("1600x900"), APP));
+    }
+
+    /** The black-screen bar leaves out what did not help, and what it puts on the game is kept to tell that. */
+    @Test
+    public void theBlackScreenBarUsesIt() throws IOException {
+        String bar = source("AgvnBlackScreen");
+        assertTrue(bar.contains("AgvnPresentSync.blackFix(activity, s, state) != null;"));
+        assertTrue(bar.contains("AgvnFailedFix.failed(state, AgvnFailedFix.screen(bigger),"));
+        assertTrue(bar.substring(bar.indexOf("private void offerSync("), bar.indexOf("private void show("))
+                .contains("AgvnRepair.start(activity, s, black, fix)"));
+        assertTrue(source("AgvnPresentSync").contains(
+                "return AgvnFailedFix.untried(state, AgvnRepairFixes.make(a, s, \"present-sync\"),"));
+        assertTrue(source("AgvnScreenFit").contains(
+                "AgvnFailedFix.putOn(state, AgvnFailedFix.screen(screen), was, AgvnGoodConfig.snapshot(s));"));
     }
 
     /** Put on: every fix that changes the game. Read: at a game's end, a trial's too. Left out: of every warning. */
