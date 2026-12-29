@@ -85,13 +85,13 @@ public final class AgvnBcnLayer {
 
     /**
      * Pure: the type a game needs with DXVK {@code dxvk}, or null to leave its own. Only the layer knows the copies of
-     * 2.x; a game that got {@link #UNPACK} with 2.x is back on "compute" with 1.10.3.
+     * 2.x and 3; a game that got {@link #UNPACK} with one is back on "compute" with 1.10.3 or a Sarek.
      */
     static String typeFor(String config, String gpu, String dxvk) {
         String mode = AgvnFixEdits.configValue(config, "bcnEmulation", ';');
         String now = AgvnFixEdits.configValue(config, "bcnEmulationType", ';');
         if (!AgvnWrapperPasses.mali(gpu) || !unpacks(mode)) return null;
-        if (!dxvk.startsWith("2.")) return UNPACK.equals(now) ? COMPUTE : null;
+        if (dxvk.startsWith("1.") || AgvnDxvkPick.isSarek(dxvk)) return UNPACK.equals(now) ? COMPUTE : null;
         return UNPACK.equals(now) || PACK.equals(now) ? null : UNPACK;
     }
 
