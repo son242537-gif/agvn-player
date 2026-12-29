@@ -150,6 +150,10 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    báo, bằng nút của Android: tệp nào trong `Movies/AGVN-Player` cũng mở được, hình khớp tiếng. Chưa có kết quả máy nào.
 2. Từ chối quyền ghi âm: vẫn quay được, không tiếng. Đang quay mà vuốt tắt app: ghi lại tệp còn mở được không.
 3. Bật Big Picture rồi để một game lỗi: hộp hỏi hiện ngay trong đó.
+4. Quay cùng một cảnh, chọn "Hình vừa" rồi "Hình nét hơn": tệp mở được, cỡ hình và số MB mỗi phút gần đúng như hộp đã ghi, FPS
+   trên HUD lúc quay kém lúc không quay bao nhiêu. Lần sau mở hộp: vẫn chọn như trước. Từ PC,
+   `ffprobe -v error -select_streams v -show_entries stream=width,height,avg_frame_rate <tệp>` cho số khung thật mỗi giây.
+   Mọi bước 1, 2, 4 tốt rồi mới làm tiếp phần thu micro và lưu 30 giây vừa chơi.
 
 ## 13. Bàn phím, chuột, tay cầm thật
 

@@ -6505,7 +6505,11 @@ với `TypeError: mCrypto.scryptSync is not a function`.
 - **Quyền mới trong APK:** `RECORD_AUDIO` (chỉ để thu tiếng game; người chơi từ chối thì video không tiếng) và
   `FOREGROUND_SERVICE_MEDIA_PROJECTION`.
 - **Cái giá:** khi đang quay, bộ mã hoá video chạy cùng game, máy yếu sẽ tụt khung. Không quay thì không tốn gì.
-- **Chưa làm:** chọn chất lượng; quay kèm micro; xoay màn hình giữa lúc quay (video giữ hướng lúc bắt đầu).
+- **Chọn chất lượng** (29/12/2026): hộp "Quay video" có "Hình vừa (720p)", như cũ và là mặc định, và "Hình nét hơn (1080p)",
+  mỗi dòng ghi số MB cho một phút (khoảng 42 và 94 MB ở màn 20:9). App nhớ lựa chọn (`agvn_record/sharp`). Màn hình 720p trở
+  xuống, hoặc máy có bộ mã hoá không nhận cỡ đó ở 30 khung/giây (`AgvnRecorder.takes`): không có phần chọn, quay 720p.
+- **Chưa làm:** quay kèm micro; lưu 30 giây vừa chơi; xoay màn hình giữa lúc quay (video giữ hướng lúc bắt đầu). Chờ phần
+  đang có chạy tốt trên máy thật đã.
 - **Test:** `AgvnRecordSizeTest` (cỡ hình, bitrate, chỉ tiếng của app, không mạng, có câu hỏi của Android). **Chưa
   máy nào chạy**: phần quay thật (MediaProjection, bộ mã hoá, ghép tệp) không thử được trên JVM.
 - **Thử máy:**

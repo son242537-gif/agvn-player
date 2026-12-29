@@ -115,4 +115,6 @@
     <string name="agvn_nc_camera_flip">Balik atas-bawah</string>
     <string name="agvn_nc_wheel">Dua jari seperti mouse</string>
     <string name="agvn_nc_wheel_on">Geser dua jari untuk memutar roda mouse, ketuk dua jari untuk klik kanan.</string>
+    <string name="agvn_nc_record_plain">Gambar sedang (720p), sekitar %1$d MB per menit</string>
+    <string name="agvn_nc_record_sharp">Gambar lebih tajam (1080p), sekitar %1$d MB per menit. HP lemah bisa tersendat</string>
 </resources>

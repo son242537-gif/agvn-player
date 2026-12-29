@@ -115,4 +115,6 @@
     <string name="agvn_nc_camera_flip">Baligtarin ang taas at baba</string>
     <string name="agvn_nc_wheel">Dalawang daliri bilang mouse</string>
     <string name="agvn_nc_wheel_on">I-slide ang dalawang daliri para paikutin ang mouse wheel, i-tap ang dalawang daliri para mag-right-click.</string>
+    <string name="agvn_nc_record_plain">Katamtamang larawan (720p), mga %1$d MB kada minuto</string>
+    <string name="agvn_nc_record_sharp">Mas malinaw na larawan (1080p), mga %1$d MB kada minuto. Maaaring mag-lag ang mahinang phone</string>
 </resources>

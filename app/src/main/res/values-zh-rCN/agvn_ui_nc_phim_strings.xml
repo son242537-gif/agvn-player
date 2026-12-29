@@ -115,4 +115,6 @@
     <string name="agvn_nc_camera_flip">上下反转</string>
     <string name="agvn_nc_wheel">双指当鼠标</string>
     <string name="agvn_nc_wheel_on">双指滑动是滚轮，双指轻点是右键。</string>
+    <string name="agvn_nc_record_plain">普通画面（720p），每分钟约 %1$d MB</string>
+    <string name="agvn_nc_record_sharp">更清晰的画面（1080p），每分钟约 %1$d MB。性能弱的手机可能会卡顿</string>
 </resources>

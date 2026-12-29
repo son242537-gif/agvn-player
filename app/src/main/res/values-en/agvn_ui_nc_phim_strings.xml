@@ -115,4 +115,6 @@
     <string name="agvn_nc_camera_flip">Swap up and down</string>
     <string name="agvn_nc_wheel">Two fingers as a mouse</string>
     <string name="agvn_nc_wheel_on">Slide two fingers to turn the mouse wheel, tap with two fingers to right-click.</string>
+    <string name="agvn_nc_record_plain">Medium picture (720p), about %1$d MB a minute</string>
+    <string name="agvn_nc_record_sharp">Sharper picture (1080p), about %1$d MB a minute. A weak phone may stutter</string>
 </resources>
