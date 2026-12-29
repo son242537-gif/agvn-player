@@ -97,6 +97,22 @@ public final class AgvnRuntimeKept {
         if (!left.contains(gameDir)) FileUtils.delete(kept);
     }
 
+    /** The game now in {@code gameDir} came along as {@code from} became {@code to}: so do its copies and the list. */
+    static void moved(Context ctx, File gameDir, File from, File to) {
+        String before = gameDir != null ? AgvnFollowGames.path(gameDir.getPath(), to, from) : null;
+        if (before != null) moved(dir(ctx, new File(before)), dir(ctx, gameDir), from, to);
+    }
+
+    static void moved(File was, File now, File from, File to) {
+        if (now.exists() || !was.renameTo(now)) return;
+        Set<String> written = new LinkedHashSet<>();
+        for (String path : written(now)) {
+            String there = AgvnFollowGames.path(path, from, to);
+            written.add(there != null ? there : path);
+        }
+        list(now, written);
+    }
+
     private static Set<String> written(File kept) {
         File list = new File(kept, WRITTEN);
         return new LinkedHashSet<>(list.isFile() ? FileUtils.readLines(list) : new ArrayList<>());

@@ -295,12 +295,13 @@ public final class AgvnGameImporter {
 
     /**
      * Extras a re-import must not lose: the launcher-shortcut id, favourite flag, last run, a picked cover, the
-     * player's no to the RTP offer (an offer turned down twice is not made again), that the game was not played yet, and
-     * the battles an RPG Maker 2003 game was added with.
+     * player's no to the RTP offer (an offer turned down twice is not made again), that the game was not played yet, the
+     * battles an RPG Maker 2003 game was added with, and the run-time DLLs and fonts "Tự sửa lỗi" gave it (without its
+     * name there {@link AgvnRuntimeFiles} takes the DLL away at the next start).
      */
     static final String[] KEPT_EXTRAS = {"uuid", "favorite", "lastRunAt", "customCoverArtPath",
             AgvnHtmlGame.EXTRA_RUNNER, AgvnEasyRpgRtp.EXTRA_DECLINED, AgvnKeyCard.EXTRA,
-            AgvnEasyRpgGame.EXTRA_OWN_BATTLES};
+            AgvnEasyRpgGame.EXTRA_OWN_BATTLES, AgvnRuntimeFiles.EXTRA, AgvnFontConfig.EXTRA};
 
     /** {@code chosen}: the exe the entry starts now by the player's choice, or null ({@link AgvnExeChoice#EXTRA_CHOSEN}). */
     private static Map<String, String> keptExtras(Container container, File desktopFile, String chosen) {

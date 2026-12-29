@@ -34,7 +34,7 @@ final class AgvnConfigRules {
                 "disableMouse", "simTouchScreen", "syncCpuTopology", "autoMesaGlVersionOverride", "rendererNative",
                 "useDisplayX", "trueDisplayX", "displayXPerformanceMode", "displayXPresentAtRefreshRate",
                 "displayXBackPressure", "displayXPrecisePresentation", "rendererSwapRB", "nativeFpsLimiterEnabled",
-                "agvnVsyncPacing", AgvnMainFirst.EXTRA, AgvnNoNetwork.EXTRA, AgvnSharpScreen.EXTRA_CHOICE, AgvnUnityQuality.EXTRA_OWN, AgvnRgssFiles.EXTRA_FRAME_SKIP,
+                "agvnVsyncPacing", AgvnMainFirst.EXTRA, AgvnSharpScreen.EXTRA_CHOICE, AgvnUnityQuality.EXTRA_OWN, AgvnRgssFiles.EXTRA_FRAME_SKIP,
                 AgvnMenuChoices.SOFT_STRETCH, AgvnTouchMode.EXTRA_POINT, AgvnTouchMode.EXTRA_HOLD)) put(SETTINGS, key, ON);
         put(SETTINGS, "screenSize", "[1-9]\\d{2,3}x[1-9]\\d{2,3}");
         put(SETTINGS, AgvnQuality.EXTRA_QUALITY, "LOWEST|LOW|MEDIUM|HIGH|HIGHEST|FULL_HD");

@@ -44,6 +44,23 @@ public class AgvnRuntimeFilesTest {
     }
 
     @Test
+    public void aMovedGameKeepsTheListOfWhatTheAppWrote() throws IOException {
+        File old = tmp.newFolder("Old"), now = new File(tmp.getRoot(), "New"), was = tmp.newFolder("kept"), kept = new File(tmp.getRoot(), "kept2");
+        file(was, "mfc100.dll", new byte[]{1, 2, 3});
+        AgvnRuntimeKept.put(was, old);
+        assertTrue(old.renameTo(now));
+        AgvnRuntimeKept.moved(was, kept, old, now);
+        assertFalse(was.exists());
+        AgvnRuntimeKept.takeAway(kept);
+        assertFalse("the app's own goes from the new place", new File(now, "mfc100.dll").exists());
+    }
+
+    @Test
+    public void anUpdatedGameKeepsItsDllsAndFonts() {
+        assertTrue(Arrays.asList(AgvnGameImporter.KEPT_EXTRAS).containsAll(Arrays.asList(AgvnRuntimeFiles.EXTRA, AgvnFontConfig.EXTRA)));
+    }
+
+    @Test
     public void theInstallerIsFoundByItsNameAndVersion() throws IOException {
         File game = tmp.newFolder("Game");
         File x86 = file(game, "_CommonRedist/vcredist/2010/vcredist_x86.exe", exe(9));

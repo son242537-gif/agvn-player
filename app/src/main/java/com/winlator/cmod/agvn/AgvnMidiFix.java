@@ -31,6 +31,9 @@ final class AgvnMidiFix {
     /** The folder searched last, and whether it has MIDI files. */
     private static volatile Map.Entry<File, Boolean> searched;
 
+    /** What is to run after the last {@link #search} asked for: the player may have asked again meanwhile. */
+    private static Runnable next;
+
     private AgvnMidiFix() {}
 
     /**
@@ -42,9 +45,12 @@ final class AgvnMidiFix {
             then.run();
             return;
         }
+        next = then;
         new Thread(() -> {
             search(AgvnEngineLogs.gameDir(s));
             a.runOnUiThread(() -> {
+                if (next != then) return;
+                next = null;
                 if (!a.isFinishing() && !a.isDestroyed()) then.run();
             });
         }, "AgvnMidiFix").start();

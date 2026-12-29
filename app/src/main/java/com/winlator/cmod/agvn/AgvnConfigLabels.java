@@ -16,7 +16,7 @@ final class AgvnConfigLabels {
     /** In the order they are shown; the value is shown too, unless it is one of {@link #LONG}. */
     private static final Map<String, Integer> NAMES = new LinkedHashMap<>();
     private static final List<String> LONG = Arrays.asList("graphicsDriverConfig", "dxwrapperConfig", "envVars",
-            AgvnNoNetwork.EXTRA, AgvnCameraSettings.EXTRA, AgvnLayouts.EXTRA_PROFILE);
+            AgvnCameraSettings.EXTRA, AgvnLayouts.EXTRA_PROFILE);
 
     static {
         NAMES.put("screenSize", R.string.agvn_ui_library_resolution);
@@ -25,7 +25,6 @@ final class AgvnConfigLabels {
         NAMES.put("dxwrapper", R.string.agvn_nc_cfg_directx);
         NAMES.put("dxwrapperConfig", R.string.agvn_nc_cfg_directx);
         NAMES.put("audioDriver", R.string.agvn_ui_library_audio_driver);
-        NAMES.put(AgvnNoNetwork.EXTRA, R.string.agvn_nc_no_network);
         NAMES.put("lc_all", R.string.agvn_ui_library_locale);
         NAMES.put("execArgs", R.string.agvn_ui_library_exec_args);
         NAMES.put("envVars", R.string.agvn_ui_app_env_vars);
