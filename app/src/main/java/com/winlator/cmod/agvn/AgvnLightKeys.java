@@ -11,7 +11,9 @@ import android.view.View;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * The on-screen keys of a "Chạy nhẹ" game ({@link AgvnLightLayout}), placed and sized as the Windows controls of the
@@ -32,8 +34,8 @@ final class AgvnLightKeys extends View {
     private final AgvnLightPainter painter = new AgvnLightPainter();
     /** Pointer id -> {element index, bindings it presses}. */
     private final SparseArray<Object[]> held = new SparseArray<>();
-    /** A binding whose key looks held with no finger on it: a locked "Tua nhanh" ({@link AgvnFastKey}); null: none. */
-    String lit;
+    /** Bindings whose keys look held with no finger on them ({@link #light}). */
+    private final Set<String> lit = new HashSet<>();
     /** The arrow pads have eight directions ({@link AgvnLightTools.Host#eightWay}); a key vibrates as a finger lands on it. */
     boolean eightWay, vibrates;
     private boolean editing, changed;
@@ -153,7 +155,15 @@ final class AgvnLightKeys extends View {
             if ((int) h[0] == element && ((String[]) h[1]).length > 0) return (String[]) h[1];
         }
         if (presses.latched(element).length > 0) return presses.latched(element);
-        return lit != null && Arrays.asList(layout.elements.get(element).bindings).contains(lit) ? new String[]{lit} : NOTHING;
+        for (String b : layout.elements.get(element).bindings) if (lit.contains(b)) return new String[]{b};
+        return NOTHING;
+    }
+
+    /** The keys of {@code binding} look held from now on, or no more: a locked "Tua nhanh", "Tự chạy" while it is on. */
+    void light(String binding, boolean on) {
+        if (on) lit.add(binding);
+        else lit.remove(binding);
+        invalidate();
     }
 
     /** Edit mode: keys only change (the game gets nothing); returns to play with {@code false}. */

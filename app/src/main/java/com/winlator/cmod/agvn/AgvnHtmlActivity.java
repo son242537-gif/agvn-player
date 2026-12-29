@@ -54,7 +54,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     private String compatJs;
     /** "Chạy bằng Windows" was picked: the Wine game now owns the keep-alive notification. */
     private boolean toWindows;
-    private AgvnLightTools tools;
+    AgvnLightTools tools;
     /** Requests to other hosts: a file of the game folder, else blocked ({@link AgvnHtmlOutside}). */
     private final AgvnHtmlOutside outside = new AgvnHtmlOutside();
     /** assets/agvn/html-keyboard.js, run on each page once loaded ({@link AgvnPageKeyboard}). */
@@ -221,6 +221,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         @Override
         public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
             if (tools != null && tools.fast != null) tools.fast.stop(); // a page loaded anew runs at its own speed
+            if (tools != null && tools.reading != null) tools.reading.said(AgvnReadingKeys.AUTO, "off"); // and waits for OK
         }
 
         @Override

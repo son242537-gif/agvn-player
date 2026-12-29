@@ -61,6 +61,18 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
         web.evaluateJavascript("window.__agvnFast&&window.__agvnFast(" + speed + ")", null);
     }
 
+    /** An RPG Maker page: html-reading.js opens its save and load screens, and lets its messages go on. */
+    @Override
+    public boolean canRead() {
+        return rpgMaker(root);
+    }
+
+    @Override
+    public void read(String key) {
+        web.evaluateJavascript("window.__agvnRead&&window.__agvnRead('" + key + "')",
+                answer -> activity.tools.reading.said(key, String.valueOf(answer).replace("\"", "")));
+    }
+
     /** A game whose plugins give the right mouse button a key gets a key for it ({@link AgvnHtmlRightButton}). */
     @Override
     public void addKeys(AgvnLightLayout layout) {

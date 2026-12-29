@@ -47,4 +47,11 @@
     <string name="agvn_nc_menu_resume">Chơi tiếp</string>
     <string name="agvn_nc_pad_four">Chỉ đi 4 hướng, không đi chéo</string>
     <string name="agvn_nc_pad_eight">Đi được cả đường chéo (8 hướng)</string>
+    <string name="agvn_nc_key_save">Lưu</string>
+    <string name="agvn_nc_key_load">Tải</string>
+    <string name="agvn_nc_key_auto">Tự chạy</string>
+    <string name="agvn_nc_bar_flip">Đổi cột phím sang bên kia màn hình</string>
+    <string name="agvn_nc_read_no_save">Đoạn này chưa lưu được</string>
+    <string name="agvn_nc_read_no_load">Đoạn này chưa tải được</string>
+    <string name="agvn_nc_read_none">Chưa có bản lưu nhanh để tải</string>
 </resources>

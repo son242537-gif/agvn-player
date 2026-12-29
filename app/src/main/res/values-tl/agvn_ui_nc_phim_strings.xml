@@ -47,4 +47,11 @@
     <string name="agvn_nc_menu_resume">Ituloy</string>
     <string name="agvn_nc_pad_four">4 na direksyon lang, walang pahilis</string>
     <string name="agvn_nc_pad_eight">Puwede ring pahilis (8 direksyon)</string>
+    <string name="agvn_nc_key_save">I-save</string>
+    <string name="agvn_nc_key_load">I-load</string>
+    <string name="agvn_nc_key_auto">Auto</string>
+    <string name="agvn_nc_bar_flip">Ilipat ang keys sa kabilang gilid</string>
+    <string name="agvn_nc_read_no_save">Hindi pa puwedeng mag-save dito</string>
+    <string name="agvn_nc_read_no_load">Hindi pa puwedeng mag-load dito</string>
+    <string name="agvn_nc_read_none">Wala pang quick save na ilo-load</string>
 </resources>

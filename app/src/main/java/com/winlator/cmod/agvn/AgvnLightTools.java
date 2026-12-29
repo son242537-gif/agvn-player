@@ -18,7 +18,7 @@ import java.io.File;
  * ({@link AgvnLightKeys}), the ⌨ ✎ 👁 ☰ bar at the top ({@link AgvnLightBar}), the menu Back opens
  * ({@link AgvnLightMenu}), moving, changing, adding and deleting keys ({@link AgvnLightEditor}) and the HUD
  * ({@link AgvnLightHud}). Each game can have a key set of its own ({@link AgvnLightPrefs#layout}), edited from the
- * bar's ✎. [🗂] loads and saves key sets ({@link AgvnLightSets}).
+ * bar's ✎. [🗂] loads and saves key sets ({@link AgvnLightSets}), [⇄] puts keys to read with at the other side.
  * The runner (Ren'Py, RPG Maker XP/VX/VX Ace, Godot, HTML) is the {@link Host}. All calls on the UI thread.
  */
 public final class AgvnLightTools implements AgvnPadPlay.Keys {
@@ -76,6 +76,14 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         /** "Tua nhanh": the game runs {@code speed} times as fast from now on; 1 is its own speed. */
         default void fastForward(int speed) {}
 
+        /** True for an engine that saves, loads and goes on by itself at a key ({@link AgvnReadingKeys}). */
+        default boolean canRead() {
+            return false;
+        }
+
+        /** One of those keys was tapped; {@link AgvnReadingKeys#said} takes the answer. */
+        default void read(String key) {}
+
         /** True for a game that may walk aslant with two arrows down at once; RPG Maker walks in four directions. */
         default boolean eightWay() {
             return false;
@@ -95,6 +103,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     final AgvnLightKeys keys;
     /** "Tua nhanh"; null for a runner without it. */
     final AgvnFastKey fast;
+    /** "Lưu", "Tải" and "Tự chạy"; null for a runner without them. */
+    final AgvnReadingKeys reading;
     /** Takes the keys off the screen while a gamepad plays. */
     final AgvnPadPlay pad;
     private final AgvnLightHud hud;
@@ -129,14 +139,22 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
             }
             if (!offered) prefs.setFastOffered(game);
         }
+        reading = host.canRead() ? new AgvnReadingKeys(this) : null;
+        if (reading != null && pick.id != AgvnLightPick.OFF) reading.start(own);
         layout.extra = set -> { // "Mặc định", and a set loaded with [🗂]: as the game's next start has them
             host.addKeys(set);
             if (fast != null) AgvnFastForward.add(set, activity.getString(R.string.agvn_light_fast_forward));
+            if (reading != null) reading.add(set);
         };
         if (pick.id != prefs.lastPick(game)) prefs.picked(game, pick.id);
         keys = new AgvnLightKeys(activity, layout, (binding, down) -> {
-            if (!AgvnFastForward.BINDING.equals(binding)) host.binding(binding, down);
-            else if (fast != null) fast.key(down);
+            if (AgvnFastForward.BINDING.equals(binding)) {
+                if (fast != null) fast.key(down);
+            } else if (AgvnReadingKeys.is(binding)) {
+                if (down && reading != null) host.read(binding);
+            } else {
+                host.binding(binding, down);
+            }
         });
         keys.eightWay = host.eightWay();
         keys.vibrates = AgvnKeyVibration.on(activity, prefs);
@@ -235,6 +253,13 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     void toggleKeys() {
         setKeysShown(!keysShown());
         AppUtils.showToast(activity, keysShown() ? R.string.agvn_controls_shown : R.string.agvn_controls_hidden);
+    }
+
+    /** [⇄]: the reading keys at the other side of the screen, from now on in this game. */
+    void flip() {
+        keys.releaseAll();
+        AgvnReadingKeys.flip(layout);
+        prefs.setLayout(game, layout.toJson(), pick.id);
     }
 
     void setOpacity(float opacity) {

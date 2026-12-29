@@ -49,7 +49,7 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
     private File publicDir;
     private File quitFile;
     private TextView splash;
-    private AgvnLightTools tools;
+    AgvnLightTools tools;
     /** "Chữ và giọng đọc", once opened from the menu. */
     private AgvnReadingPanel reading;
     /** True once Ren'Py shows its first screen; before that Back just leaves (a dialog then would stop Ren'Py). */
@@ -147,6 +147,7 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         nativeSetEnv("AGVN_RENPY_LIVE2D_MISSING", screenText(R.string.agvn_ui_agvn2_renpy_live2d_missing)); // main.py
         // "Chữ và giọng đọc", and the language of a game that runs for the first time (agvn_reading.py)
         readingFile().delete(); // asked for the game before, which closed first
+        AgvnRenpyKeys.forget(readingFile());
         nativeSetEnv("AGVN_RENPY_READING", readingFile().getPath());
         nativeSetEnv("AGVN_RENPY_LANGUAGE", AgvnLanguage.textLanguage(this));
         Log.i(TAG, "Ren'Py game " + gameDir + ", logs in " + publicDir);
@@ -161,7 +162,7 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         return createConfigurationContext(english).getString(res);
     }
 
-    private File readingFile() {
+    File readingFile() {
         return new File(getCacheDir(), "agvn-renpy-reading" + engine());
     }
 

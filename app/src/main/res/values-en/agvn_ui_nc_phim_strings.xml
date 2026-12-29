@@ -47,4 +47,11 @@
     <string name="agvn_nc_menu_resume">Resume</string>
     <string name="agvn_nc_pad_four">4 directions only, no diagonals</string>
     <string name="agvn_nc_pad_eight">Diagonals too (8 directions)</string>
+    <string name="agvn_nc_key_save">Save</string>
+    <string name="agvn_nc_key_load">Load</string>
+    <string name="agvn_nc_key_auto">Auto</string>
+    <string name="agvn_nc_bar_flip">Move the keys to the other side</string>
+    <string name="agvn_nc_read_no_save">You can\'t save here</string>
+    <string name="agvn_nc_read_no_load">You can\'t load here</string>
+    <string name="agvn_nc_read_none">There is no quick save to load yet</string>
 </resources>

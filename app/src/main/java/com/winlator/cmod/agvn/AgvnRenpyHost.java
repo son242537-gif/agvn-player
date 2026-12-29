@@ -46,6 +46,16 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
     }
 
     @Override
+    public boolean canRead() {
+        return true;
+    }
+
+    @Override
+    public void read(String key) {
+        AgvnRenpyKeys.press(activity.readingFile(), key);
+    }
+
+    @Override
     public void openGameMenu() {
         SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_ESCAPE); // Ren'Py's game menu key
         SDLActivity.onNativeKeyUp(KeyEvent.KEYCODE_ESCAPE);

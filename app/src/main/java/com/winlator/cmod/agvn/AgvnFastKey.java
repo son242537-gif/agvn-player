@@ -52,8 +52,7 @@ final class AgvnFastKey {
             // minutes of it may draw fewer pictures a second: no slow game for "Tự sửa lỗi"
             if (lock.locked()) tools.slow.stop();
             else tools.slow.start();
-            tools.keys.lit = lock.locked() ? AgvnFastForward.BINDING : null;
-            tools.keys.invalidate();
+            tools.keys.light(AgvnFastForward.BINDING, lock.locked());
         }
         on = lock.on();
         locked = lock.locked();

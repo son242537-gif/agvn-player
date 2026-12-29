@@ -47,4 +47,11 @@
     <string name="agvn_nc_menu_resume">เล่นต่อ</string>
     <string name="agvn_nc_pad_four">เดินได้แค่ 4 ทิศ ไม่เดินเฉียง</string>
     <string name="agvn_nc_pad_eight">เดินเฉียงได้ด้วย (8 ทิศ)</string>
+    <string name="agvn_nc_key_save">บันทึก</string>
+    <string name="agvn_nc_key_load">โหลด</string>
+    <string name="agvn_nc_key_auto">อัตโนมัติ</string>
+    <string name="agvn_nc_bar_flip">ย้ายปุ่มไปอีกฝั่งของจอ</string>
+    <string name="agvn_nc_read_no_save">ช่วงนี้ยังบันทึกไม่ได้</string>
+    <string name="agvn_nc_read_no_load">ช่วงนี้ยังโหลดไม่ได้</string>
+    <string name="agvn_nc_read_none">ยังไม่มีเซฟด่วนให้โหลด</string>
 </resources>

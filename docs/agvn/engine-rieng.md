@@ -40,6 +40,11 @@ Anh Sơn quyết định ngày 02/10/2026:
   XP/VX/VX Ace và game HTML (MV/MZ, Tyrano):
   - **Phím ảo:** đúng bộ phím game Windows cùng loại (`controls-*.icp`), cùng chỗ, cùng cỡ.
     - Ren'Py, Tyrano: Tiếp, Tua, Lịch sử, Menu, Esc, Space.
+    - Ren'Py có thêm Lưu, Tải và Tự chạy trong cùng cột đó để đọc bằng một ngón tay (sau bản 0.1.148, `AgvnReadingKeys`):
+      là lưu nhanh, tải nhanh và tự chuyển câu có sẵn của Ren'Py. "Tự chạy" sáng khi đang bật, kể cả khi bật bằng nút của
+      game. MV/MZ có ba phím này khi người chơi tải bộ "AGVN · Visual novel" bằng 🗂 (`html-reading.js`): Lưu, Tải mở màn
+      lưu và tải của game, Tự chạy bấm OK thay người chơi khi đã đủ thời gian đọc câu. KiriKiri chưa có, vì màn chơi đó
+      chưa gắn bộ công cụ này.
     - RPG Maker và MV/MZ: D-pad, OK, Hủy, Chạy, Menu (Esc), Enter, Space.
     - Ren'Py nhận "Menu" là chuột phải và "Lịch sử" là lăn chuột lên, như trên PC. RPG Maker XP/VX/VX Ace nhận OK là
       Enter.
@@ -48,8 +53,9 @@ Anh Sơn quyết định ngày 02/10/2026:
       thì phím đang nằm tự nhả.
     - Game Godot và game web không phải RPG Maker: đặt ngón giữa hai mũi tên thì đi chéo (8 hướng). RPG Maker chỉ đi 4
       hướng nên giữ nguyên.
-  - **Thanh trên cùng:** ⌨ bàn phím Android, ✎ sửa phím, 👁 ẩn/hiện phím (nhớ theo từng game), ☰ menu. Thanh tự ẩn
-    sau 3 giây như ở game Windows.
+  - **Thanh trên cùng:** ⌨ bàn phím Android, ✎ sửa phím, 👁 ẩn/hiện phím (nhớ theo từng game), ⇄ đổi cột phím đọc
+    truyện sang bên kia màn hình (nhớ theo từng game; bộ có cụm mũi tên thì không có nút này), ☰ menu. Thanh tự ẩn sau
+    3 giây như ở game Windows.
   - **Chơi bằng tay cầm** (sau bản 0.1.148, cả game Windows; `AgvnPadPlay`): bấm nút đầu tiên trên tay cầm thật thì
     phím ảo tạm ẩn và app báo một dòng, rút tay cầm thì phím hiện lại. Phím đã ẩn bằng 👁 thì vẫn ẩn. Bấm 👁 Hiện
     lúc tay cầm đang nối thì từ đó phím ở lại trên màn hình trong game này, tới khi bấm 👁 Ẩn.
@@ -68,7 +74,7 @@ Anh Sơn quyết định ngày 02/10/2026:
     - "Phím…": đổi phím đang chọn sang phím khác, đánh dấu "Giữ", hoặc "Đổi tên" chữ trên phím. Cụm mũi tên đổi được
       sang W A S D; ở game đi được 8 hướng thì cho nó đi 4 hướng cũng được;
     - － ＋ đổi cỡ, "Xóa" xoá phím đang chọn, "Mặc định" (hỏi trước) trả về bộ phím của AGVN, kể cả phím app thêm cho
-      game đó ("Tua nhanh", "Chuột phải"), ⇅ dời thanh xuống dưới;
+      game đó ("Tua nhanh", "Chuột phải", "Lưu", "Tải", "Tự chạy"), ⇅ dời thanh xuống dưới;
     - "Xong" hoặc nút Quay lại: lưu thành bộ phím riêng của game này, như game Windows có bộ phím riêng.
   - Bàn phím vẽ sẵn chỉ hiện phím game nhận được: RPG Maker XP/VX/VX Ace (mkxp-z) không có cột chuột, vì chuột của
     game là ngón tay chạm vào hình (đợt 3); game HTML chưa nhận các phím dấu câu và bàn phím số. Phím OK của AGVN là
@@ -371,6 +377,9 @@ Anh Sơn chốt ngày 02/10/2026:
   11. Bộ công cụ, ở một game Ren'Py, một game RPG Maker XP/VX/VX Ace và một game MV:
       - phím ảo hiện đúng chỗ như khi chạy Windows và bấm được; Tua (giữ, hoặc chạm một lần rồi chạm lại để dừng) tua
         chữ, Lịch sử lùi lại ở Ren'Py;
+      - Ren'Py: "Lưu" rồi đọc tiếp vài câu, "Tải" hỏi rồi về đúng chỗ đã lưu; "Tự chạy" sáng và game tự sang câu, chạm vào
+        game thì tắt; ⇄ đưa cả cột sang trái, mở lại game vẫn ở bên trái. Game MV: 🗂 → "AGVN · Visual novel" rồi thử ba
+        phím đó;
       - ⌨ mở bàn phím, gõ tên được; 👁 ẩn phím, mở lại game vẫn ẩn;
       - ✎: kéo phím, － ＋, "Xong"; mở lại game thấy đúng vị trí mới;
       - góc trên bên trái không còn cây viết ✎ (sửa phím bằng ✎ của thanh trên cùng); HUD nằm ở góc đó;

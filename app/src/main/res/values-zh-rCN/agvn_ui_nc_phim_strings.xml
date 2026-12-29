@@ -47,4 +47,11 @@
     <string name="agvn_nc_menu_resume">继续</string>
     <string name="agvn_nc_pad_four">只走 4 个方向，不走斜线</string>
     <string name="agvn_nc_pad_eight">也可以走斜线（8 个方向）</string>
+    <string name="agvn_nc_key_save">保存</string>
+    <string name="agvn_nc_key_load">读取</string>
+    <string name="agvn_nc_key_auto">自动</string>
+    <string name="agvn_nc_bar_flip">把按键移到屏幕另一侧</string>
+    <string name="agvn_nc_read_no_save">这里还不能保存</string>
+    <string name="agvn_nc_read_no_load">这里还不能读取</string>
+    <string name="agvn_nc_read_none">还没有可读取的快速存档</string>
 </resources>

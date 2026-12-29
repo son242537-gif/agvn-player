@@ -55,6 +55,16 @@ final class AgvnLightPrefs {
         save();
     }
 
+    /** As {@link #fastOffered}, for "Lưu", "Tải" and "Tự chạy" ({@link AgvnReadingKeys}). */
+    boolean readingOffered(String game) {
+        return "1".equals(props.getProperty("reading." + game));
+    }
+
+    void setReadingOffered(String game) {
+        props.setProperty("reading." + game, "1");
+        save();
+    }
+
     /** How many times as fast "Tua nhanh" runs this game ({@link AgvnFastForward#speed}); 0: not picked yet. */
     int fastSpeed(String game) {
         return number(props.getProperty("fastSpeed." + game));
