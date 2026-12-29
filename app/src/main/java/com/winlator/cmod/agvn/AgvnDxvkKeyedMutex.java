@@ -25,9 +25,9 @@ import java.util.TreeMap;
  * the next start of any other game: a container is shared.
  * <p>
  * That left out more than the lock. DXVK's ReleaseSync also waits until the GPU has written the texture, and without
- * the extension it returns before that (d3d11_resource.cpp, v2.3.1), so the drawing device read frames half written:
- * the movies had stripes wherever the picture moved (since 0.1.128). Two devices on a PC with this DXVK read such
- * frames too (scripts/agvn/dxvk/shared-texture-test.py). {@link #WAIT} gives ReleaseSync its wait back, no lock.
+ * the extension it returns before that (d3d11_resource.cpp, v2.3.1), so the drawing device may read a frame half
+ * written, as two devices on a PC with this DXVK did (scripts/agvn/dxvk/shared-texture-test.py). {@link #WAIT} gives
+ * ReleaseSync its wait back, no lock. The movies' stripes had another reason ({@link AgvnMovieRows}).
  * DXVK is zlib-licensed; the changes are these few bytes.
  */
 public final class AgvnDxvkKeyedMutex {
