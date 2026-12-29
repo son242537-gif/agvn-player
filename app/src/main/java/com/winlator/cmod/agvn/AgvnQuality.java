@@ -83,12 +83,15 @@ public final class AgvnQuality {
         }
     }
 
-    public static Level recommended(Context ctx) {
-        return recommended(DeviceTierManager.current(ctx));
+    /** The step suggested for {@code shortcut} (null: no game of the library) on this phone. */
+    public static Level recommended(Context ctx, Shortcut shortcut) {
+        return recommended(tierFor(ctx, shortcut, Level.AUTO));
     }
 
-    public static DeviceTier tierFor(Context ctx, Level level) {
-        return level.tier != null ? level.tier : DeviceTierManager.current(ctx);
+    /** The tier of {@code level}; for AUTO the phone's, as when the game was added ({@link DeviceTierManager#forGame}). */
+    public static DeviceTier tierFor(Context ctx, Shortcut shortcut, Level level) {
+        if (level.tier != null) return level.tier;
+        return DeviceTierManager.forGame(ctx, shortcut == null ? null : shortcut.getExtra(AgvnGameImporter.EXTRA_TIER_RULES));
     }
 
     /**
@@ -99,7 +102,7 @@ public final class AgvnQuality {
         LaunchPresetResolver.Effective eff;
         if (level != Level.AUTO) eff = new LaunchPresetResolver.Effective(level.resolution, level.fps, level.texturePool);
         else {
-            DeviceTier tier = DeviceTierManager.current(ctx);
+            DeviceTier tier = tierFor(ctx, shortcut, level);
             eff = LaunchPresetResolver.resolve(profileOf(shortcut), tier, DeviceTierManager.getRules(ctx).preset(tier));
         }
         int fps = AgvnFrameLock.fps(shortcut.getExtra(AgvnGameImporter.EXTRA_ENGINE), eff.fps); // not to slow its time
@@ -113,7 +116,7 @@ public final class AgvnQuality {
         setStartFps(shortcut, eff.fps);
         if (GameExeResolver.Engine.UNREAL.name().equals(shortcut.getExtra(AgvnGameImporter.EXTRA_ENGINE)))
             shortcut.putExtra(AgvnGameImporter.EXTRA_TEXTURE_POOL, String.valueOf(eff.texturePool));
-        shortcut.putExtra(AgvnGameImporter.EXTRA_TIER, tierFor(ctx, level).name());
+        shortcut.putExtra(AgvnGameImporter.EXTRA_TIER, tierFor(ctx, shortcut, level).name());
         shortcut.putExtra(EXTRA_QUALITY, level.name());
         shortcut.saveData();
     }

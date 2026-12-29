@@ -3,7 +3,11 @@ package com.winlator.cmod.agvn;
 
 import android.os.SystemClock;
 
+import com.winlator.cmod.xserver.Keyboard;
+
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
@@ -18,8 +22,9 @@ import java.util.concurrent.atomic.AtomicLong;
  * <p>A release waits until the input has been down {@link #MIN_HOLD_MS} and the game has shown {@link #MIN_FRAMES}
  * frames since the press, never longer than {@link #MAX_HOLD_MS} after it (a longer hold could read as a long press).
  * When the game shows no frames (loading, or it does not draw through the Present extension) only the time counts.
- * A new press of the same input first sends the release still waiting. Every source goes through the X server, so
- * taps on the game, on-screen buttons and keyboards are all covered.
+ * A new press of the same input first sends the release still waiting, and any press sends those of Shift, Ctrl and
+ * Alt: a modifier still down would change what the new press means. Every source goes through the X server, so taps on
+ * the game, on-screen buttons and keyboards are all covered.
  */
 public final class AgvnInputHold {
     static final long MIN_HOLD_MS = 60, MAX_HOLD_MS = 250, FRAMES_RECENT_MS = 500;
@@ -62,15 +67,19 @@ public final class AgvnInputHold {
         return held < MIN_HOLD_MS ? MIN_HOLD_MS - held : 8;
     }
 
-    /** Before a press of {@code input}: sends its waiting release first, then notes the press. */
+    /** Before a press of {@code input}: sends its waiting release and the modifiers' first, then notes the press. */
     public void pressing(int input) {
         AgvnSessionTrack.onPress();
-        Runnable release;
+        List<Runnable> first = new ArrayList<>();
         synchronized (this) {
-            release = waiting.remove(input);
+            for (int up : waiting.keySet().toArray(new Integer[0])) {
+                if (up != input && !Keyboard.isModifier((byte) up)) continue;
+                first.add(waiting.remove(up));
+                pressed.remove(up);
+            }
             pressed.put(input, new long[]{SystemClock.uptimeMillis(), FRAMES.get()});
         }
-        if (release != null) release.run();
+        for (Runnable release : first) release.run();
     }
 
     /** True while a release of {@code input} is put off: the input still reads as down. */

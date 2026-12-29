@@ -1,0 +1,22 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+// BC4 and BC5: one and two channels, 8 bits a texel each
+#include "block.glsl"
+
+// KIND: 0 BC4, 1 BC4 with a sign, 2 BC5, 3 BC5 with a sign
+void main() {
+    if (any(greaterThanEqual(at, strip.size))) return;
+    uint channels = KIND < 2u ? 1u : 2u; // the words of a block's row, too
+    bool negative = (KIND & 1u) != 0u;
+    readBlock(channels * 2u);
+    for (uint row = 0u; row < 4u; row++) {
+        uvec2 pair = uvec2(0u);
+        for (uint x = 0u; x < 4u * channels; x++) {
+            int value = int(roundEven(ramp((x % channels) * 64u, row * 4u + x / channels, negative)));
+            pair[x >> 2u] |= uint(value & 0xff) << (8u * (x & 3u));
+        }
+        writeWord(row, channels, 0u, pair.x);
+        if (channels == 2u) writeWord(row, channels, 1u, pair.y);
+    }
+}

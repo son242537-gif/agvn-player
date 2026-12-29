@@ -125,6 +125,16 @@ public class AgvnReimportTest {
         assertEquals("an entry the file manager made has none", phone, AgvnReimport.tier(new AgvnLibraryIndex.Existing(null, "G", "", ""), phone));
     }
 
+    /** The mark of the rules it was added by (DeviceTierManager.forGame): a game there before them gets none that way. */
+    @Test
+    public void aGameThereBeforeStaysOneWhenAddedAgain() {
+        Map<String, String> old = new HashMap<>();
+        old.put(AgvnGameImporter.EXTRA_TIER, "YEU");
+        assertFalse(AgvnReimport.kept(old, Collections.emptyMap()).containsKey(AgvnGameImporter.EXTRA_TIER_RULES));
+        old.put(AgvnGameImporter.EXTRA_TIER_RULES, "2");
+        assertEquals("2", AgvnReimport.kept(old, Collections.emptyMap()).get(AgvnGameImporter.EXTRA_TIER_RULES));
+    }
+
     @Test
     public void whatThePlayerChangedStaysWithANewProfile() throws Exception {
         AgvnProfile old = profile(",\"resolution\":\"1280x720\",\"settings\":{\"audioDriver\":\"alsa\"}");

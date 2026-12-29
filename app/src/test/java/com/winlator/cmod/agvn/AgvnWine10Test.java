@@ -7,6 +7,13 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+
 /** Proton 10, the second Wine: what of its package is unpacked, and the name the app knows it by. */
 public class AgvnWine10Test {
     @Test
@@ -33,9 +40,32 @@ public class AgvnWine10Test {
     @Test
     public void theNameTheAppKnowsItBy() {
         // ContentsManager.getEntryName: type, versionName and versionCode of the package's profile.json
-        assertEquals("Proton-10.0-4-arm64ec-9", AgvnWine10.IDENTIFIER);
-        // WineInfo.fromIdentifier drops "-<versionCode>" (one digit) and reads proton-<version>-<arch>
-        String wine = AgvnWine10.IDENTIFIER.substring(0, AgvnWine10.IDENTIFIER.length() - 2).toLowerCase(java.util.Locale.ROOT);
+        assertEquals(AgvnNewParts.PROTON10 ? "Proton-10.0-4-arm64ec-21" : "Proton-10.0-4-arm64ec-9", AgvnWine10.IDENTIFIER);
+        // WineInfo.fromIdentifier drops "-<versionCode>" and reads proton-<version>-<arch>
+        String wine = AgvnWine10.IDENTIFIER.replaceFirst("-\\d+$", "").toLowerCase(java.util.Locale.ROOT);
         assertTrue(wine.matches("^(wine|proton)-([0-9.]+)-?([0-9.]+)?-(x86|x86_64|arm64ec)$"));
+    }
+
+    @Test
+    public void ffmpegDecodesTheSoundOfAMovieNotSteamsConverter() throws Exception {
+        // GStreamer 1.26 (gstpluginfeature.c): "name:rank" between commas, a rank it cannot read is left out in silence
+        Map<String, Integer> named = new HashMap<>();
+        named.put("MARGINAL", 64);
+        named.put("SECONDARY", 128);
+        named.put("PRIMARY", 256);
+        Map<String, Integer> ranks = new HashMap<>();
+        for (String one : AgvnWine10.WMA_RANKS.split(",")) ranks.put(one.split(":")[0], named.get(one.split(":")[1]));
+        // FFmpeg's names for WMA 1, 2, Pro, Lossless and Voice; Steam's protonaudioconverterbin has rank 65, they 64
+        for (String codec : Arrays.asList("wmav1", "wmav2", "wmapro", "wmalossless", "wmavoice")) {
+            assertTrue(codec, ranks.get("avdec_" + codec) > 65);
+        }
+        assertEquals(5, ranks.size());
+        String launcher = new String(Files.readAllBytes(Paths.get("src/main/java/com/winlator/cmod/xenvironment/components/"
+                + "GuestProgramLauncherComponent.java")), StandardCharsets.UTF_8);
+        int put = launcher.indexOf("execEnvVars.put(\"GST_PLUGIN_FEATURE_RANK\", \"ximagesink:3000,\" + ");
+        assertTrue("the launcher hands them to every Wine", put > 0
+                && launcher.startsWith("com.winlator.cmod.agvn.AgvnWine10.WMA_RANKS)", launcher.indexOf(" + ", put) + 3));
+        assertTrue("the game's own variables, put later, still win",
+                launcher.indexOf("execEnvVars.putAll(this.envVars)") > put);
     }
 }

@@ -11,13 +11,16 @@ import com.winlator.cmod.R;
 import com.winlator.cmod.core.FileUtils;
 
 import java.lang.reflect.Method;
+import java.util.HashMap;
+import java.util.Map;
 
 /** Detects the device tier once per process and keeps the player's manual override ("agvn_device_tier"). */
 public final class DeviceTierManager {
     public static final String PREF_TIER = "agvn_device_tier";
     public static final String AUTO = "AUTO";
     private static DeviceTierRules rules;
-    private static DeviceTier detected;
+    /** By the version of the rules. */
+    private static final Map<Integer, DeviceTier> detected = new HashMap<>();
 
     private DeviceTierManager() {}
 
@@ -26,16 +29,30 @@ public final class DeviceTierManager {
         return rules;
     }
 
-    public static synchronized DeviceTier detect(Context ctx) {
+    public static DeviceTier detect(Context ctx) {
+        return detect(ctx, getRules(ctx).newest());
+    }
+
+    private static synchronized DeviceTier detect(Context ctx, int version) {
         // the GPU name the app remembered: the "Chạy nhẹ" games' processes then load no Vulkan driver to tell it
-        if (detected == null) detected = getRules(ctx).classify(AgvnDeviceFacts.gpu(ctx), socModel(), totalRamMb(ctx));
-        return detected;
+        if (!detected.containsKey(version)) detected.put(version,
+                getRules(ctx).classify(AgvnDeviceFacts.gpu(ctx), socModel(), totalRamMb(ctx), version));
+        return detected.get(version);
     }
 
     /** Manual override when set, otherwise the detected tier. */
     public static DeviceTier current(Context ctx) {
         String saved = PreferenceManager.getDefaultSharedPreferences(ctx).getString(PREF_TIER, AUTO);
         return DeviceTier.fromName(saved, detect(ctx));
+    }
+
+    /**
+     * {@link #current} for a game of the library: by the rules there were when it was added ({@code mark}: its
+     * {@link AgvnGameImporter#EXTRA_TIER_RULES}). By later ones, a game that runs well would save less RAM from the day
+     * the app counts its phone as stronger. AgvnSharpScreen and AgvnRgssFiles, which ask for FLAGSHIP, take {@link #current}.
+     */
+    static DeviceTier forGame(Context ctx, String mark) {
+        return isAuto(ctx) ? detect(ctx, DeviceTierRules.versionOf(mark)) : current(ctx);
     }
 
     public static boolean isAuto(Context ctx) {

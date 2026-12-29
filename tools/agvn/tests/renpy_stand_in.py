@@ -10,6 +10,10 @@ import agvn_language  # noqa: E402
 import agvn_reading  # noqa: E402
 
 
+class Restart(Exception):
+    """One of the exceptions Ren'Py goes elsewhere in the game by."""
+
+
 class Group(object):
     """renpy.text.font.FontGroup, as far as it goes here."""
 
@@ -27,8 +31,9 @@ def engine(version=8, languages=("russian", "vietnamese"), autodetect=False):
     renpy = types.ModuleType("renpy")
     renpy.done, renpy.logged = [], []
     renpy.version_tuple = (version, 0, 0)
-    prefs = space(font_size=1.0, font_line_spacing=1.0, font_transform=None, self_voicing=False, language=None)
-    renpy.game = space(preferences=prefs)
+    prefs = space(font_size=1.0, font_line_spacing=1.0, font_transform=None, self_voicing=False, language=None,
+                  afm_enable=False, afm_time=0)
+    renpy.game = space(preferences=prefs, contexts=[space(init_phase=False)], CONTROL_EXCEPTIONS=(Restart,))
 
     def preference(name, value=None):
         def act():
@@ -48,11 +53,12 @@ def engine(version=8, languages=("russian", "vietnamese"), autodetect=False):
 
     renpy.store = space(Preference=preference)
     renpy.exports = space(run=lambda action: action(), change_language=change_language,
+                          restart_interaction=lambda: renpy.done.append("restart"),
                           invoke_in_main_thread=lambda f, *args: renpy.done.append(("later", f, args)))
     renpy.translation = space(known_languages=lambda: set(languages), detect_user_locale=lambda: ("en", "US"),
                               locales={"vi": "vietnamese", "vie": "vietnamese", "ru": "russian"})
     renpy.config = space(enable_language_autodetect=autodetect, default_language=None, interact_callbacks=[],
-                         font_transforms={})
+                         font_transforms={}, default_afm_enable=False)
     renpy.display = space(log=space(write=lambda f, *args: renpy.logged.append(f % args)))
     renpy.text = space(font=space(FontGroup=Group))
     return renpy
@@ -77,3 +83,4 @@ class WithEngine(unittest.TestCase):
         agvn_reading.original[:] = []
         agvn_language.original[:] = []
         agvn_reading.fonts.clear()
+        agvn_reading.lit[0] = False

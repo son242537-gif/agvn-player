@@ -7,7 +7,9 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.function.Consumer;
 
 /**
  * The on-screen keys of a "Chạy nhẹ" game. They start as the layout AGVN gives the same game type on Windows
@@ -20,6 +22,8 @@ final class AgvnLightLayout {
     static final float MIN_SCALE = 0.5f, MAX_SCALE = 2.5f;
     /** A key the player adds: a pill as the Windows editor's new button, an arrow pad as the RPG layout's. */
     static final float NEW_BUTTON_SCALE = 0.7f, NEW_PAD_SCALE = 0.9f;
+    /** AGVN's own in the .icp, which the Windows controls pass over. */
+    private static final String FOUR_WAY = "agvnFourWay";
 
     static final class Element {
         /** A four-way pad (bindings up, right, down, left), else a button. */
@@ -29,6 +33,10 @@ final class AgvnLightLayout {
         String text;
         String[] bindings;
         float x, y, scale;
+        /** The .icp's toggleSwitch ("Giữ"): a tap leaves the button down until the next one ({@link AgvnLightHold#latch}). */
+        boolean toggle;
+        /** A pad that keeps to four directions in a game that walks aslant too ({@link AgvnLightTools.Host#eightWay}). */
+        boolean fourWay;
 
         Element(boolean pad, boolean round, String text, String[] bindings, float x, float y, float scale) {
             this.pad = pad;
@@ -53,6 +61,8 @@ final class AgvnLightLayout {
 
     final String kind;
     final List<Element> elements = new ArrayList<>();
+    /** Adds the app's own keys of this game ("Tua nhanh", an HTML game's right mouse button) to those of an .icp. */
+    Consumer<AgvnLightLayout> extra = layout -> {};
     /** The .icp, and the runner its keys go to, for {@link #reset}. */
     private String defaults;
     private final String runner;
@@ -74,11 +84,12 @@ final class AgvnLightLayout {
         return new AgvnLightLayout(kind, json, runner);
     }
 
-    /** Back to the .icp's keys, places and sizes ("Mặc định"). */
+    /** Back to the .icp's keys, places and sizes, and the app's own of this game ("Mặc định"). */
     void reset() {
         List<Element> read = read(defaults, runner);
         elements.clear();
         if (read != null) elements.addAll(read);
+        extra.accept(this);
     }
 
     /** The keys of another .icp from now on, "Mặc định" included: a set loaded in the game ({@link AgvnLightSets}). */
@@ -87,10 +98,17 @@ final class AgvnLightLayout {
         reset();
     }
 
-    /** The game's own key set ({@link #toJson}) instead; false, the keys unchanged, when it cannot be read. */
+    /**
+     * The game's own key set ({@link #toJson}) instead; false, the keys unchanged, when it cannot be read. One kept by
+     * 0.1.148 or older does not say which keys stay down ("Giữ"): those that do in the .icp it was made from.
+     */
     boolean load(String json) {
         List<Element> read = json == null || json.isEmpty() ? null : read(json, null);
         if (read == null) return false;
+        if (!json.contains("\"toggleSwitch\"")) {
+            for (Element from : new AgvnLightLayout(kind, defaults, runner).elements)
+                for (Element e : read) if (from.toggle && Arrays.equals(from.bindings, e.bindings)) e.toggle = true;
+        }
         elements.clear();
         elements.addAll(read);
         return true;
@@ -110,6 +128,8 @@ final class AgvnLightLayout {
             o.addProperty("x", e.x);
             o.addProperty("y", e.y);
             o.addProperty("scale", e.scale);
+            o.addProperty("toggleSwitch", e.toggle);
+            if (e.fourWay) o.addProperty(FOUR_WAY, true);
             all.add(o);
         }
         JsonObject root = new JsonObject();
@@ -157,9 +177,12 @@ final class AgvnLightLayout {
                 JsonArray b = e.getAsJsonArray("bindings");
                 String[] bindings = new String[b != null ? b.size() : 0];
                 for (int i = 0; i < bindings.length; i++) bindings[i] = AgvnLightActions.defaultBinding(runner, b.get(i).getAsString());
-                out.add(new Element(type.equals("D_PAD"), text(e, "shape").equals("CIRCLE"), text(e, "text"), bindings,
+                Element key = new Element(type.equals("D_PAD"), text(e, "shape").equals("CIRCLE"), text(e, "text"), bindings,
                         clamp(number(e, "x", 0.5f), 0, 1), clamp(number(e, "y", 0.5f), 0, 1),
-                        clamp(number(e, "scale", 1f), MIN_SCALE, MAX_SCALE)));
+                        clamp(number(e, "scale", 1f), MIN_SCALE, MAX_SCALE));
+                key.toggle = text(e, "toggleSwitch").equals("true");
+                key.fourWay = text(e, FOUR_WAY).equals("true");
+                out.add(key);
             }
         } catch (RuntimeException e) {
             return null; // not a key set: no keys rather than a crash

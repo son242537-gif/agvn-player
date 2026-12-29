@@ -6,7 +6,7 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wno-unused-function -Wimplicit-function
 
 add_subdirectory(OpenXR-SDK)
 add_subdirectory(patchelf)
-add_subdirectory(adrenotools)
+include(agvn/adrenotools.cmake) # AGVN: add_subdirectory(adrenotools), with the fix for Android 17
 
 # Add Winlator shared library
 add_library(winlator SHARED
@@ -79,10 +79,26 @@ target_link_libraries(agvnfastdir
         dl
 )
 
+include(agvn/bcn/bcn.cmake) # AGVN: libagvnbcn.so, BCn textures for GPUs that cannot read them
+
 # Keep the Pypetto DisplayX/EGL target above untouched.  The optional Vulkan
 # renderer is a separate JNI library so selecting it cannot change the native
 # presentation path used by DisplayX or EGL.
 set(VULKAN_RENDERER_DIR ${CMAKE_CURRENT_SOURCE_DIR}/winlator/renderer/vulkan)
+
+# AGVN: glslangValidator, which the commands below run, is the one on PATH (glslang-tools on Linux), else the one that
+# comes with the emulator of the Android SDK this NDK is in. Looked for while configuring, so that a PC without it is
+# told what to install. The imported target gives the commands its full path by the name they already use.
+get_filename_component(AGVN_SDK_DIR "${ANDROID_NDK}/../.." ABSOLUTE)
+find_program(GLSLANG_VALIDATOR glslangValidator PATHS "${AGVN_SDK_DIR}/emulator/lib64/vulkan")
+if(NOT GLSLANG_VALIDATOR)
+    message(FATAL_ERROR "glslangValidator (it compiles the shaders) is neither on PATH nor in "
+            "${AGVN_SDK_DIR}/emulator/lib64/vulkan. Install it, then build again:\n"
+            "  Linux: sudo apt-get install glslang-tools\n"
+            "  Windows: \"${AGVN_SDK_DIR}/cmdline-tools/latest/bin/sdkmanager\" emulator")
+endif()
+add_executable(glslangValidator IMPORTED)
+set_target_properties(glslangValidator PROPERTIES IMPORTED_LOCATION "${GLSLANG_VALIDATOR}")
 
 add_custom_command(
     OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/window_vert.h

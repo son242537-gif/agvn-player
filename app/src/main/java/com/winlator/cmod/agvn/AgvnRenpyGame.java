@@ -160,7 +160,7 @@ public final class AgvnRenpyGame {
         File gameDir = dir != null && !dir.isEmpty() ? new File(dir) : null;
         if (!canRun(gameDir) && !AgvnRenpyPy2.canTry(gameDir)) return false;
         AgvnMemorySaver.applyRenpyLight(activity, gameDir, extras.get(AgvnQuality.EXTRA_QUALITY),
-                "1".equals(extras.get(AgvnMemorySaver.EXTRA_RAM_SHORT)));
+                extras.get(AgvnGameImporter.EXTRA_TIER_RULES), "1".equals(extras.get(AgvnMemorySaver.EXTRA_RAM_SHORT)));
         Intent intent = new Intent(activity, onRenpy7(activity, gameDir) ? AgvnRenpy7Activity.class
                 : AgvnRenpy86.asks(gameDir) ? AgvnRenpy86Gate.class : AgvnRenpyActivity.class);
         if (from.getExtras() != null) intent.putExtras(from.getExtras());

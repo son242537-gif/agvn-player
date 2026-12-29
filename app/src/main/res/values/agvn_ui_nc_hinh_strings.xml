@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts about drivers and downloads, about another app that opens a game, and about RAM. -->
+<resources>
+    <string name="agvn_nc_more_versions">Tải thêm</string>
+    <string name="agvn_nc_more_versions_failed">Chưa tải được danh sách. Bạn kiểm tra mạng rồi bấm \"Tải thêm\" lần nữa.</string>
+    <string name="agvn_nc_outside_title">Cho app khác mở game?</string>
+    <string name="agvn_nc_outside_question">%1$s muốn mở game \"%2$s\" trong thư viện của bạn.\n\nNếu bạn cho phép, lần sau app đó mở game sẽ không hỏi lại.</string>
+    <string name="agvn_nc_outside_allow">Cho phép</string>
+    <string name="agvn_nc_outside_unknown">Một app khác</string>
+    <string name="agvn_nc_outside_no_game">Game này không có trong thư viện nên app khác không mở được. Bạn thêm game vào thư viện rồi mở lại.</string>
+    <string name="agvn_nc_ram_limit_title">Máy giới hạn RAM của mỗi app</string>
+    <string name="agvn_nc_ram_limit_message">Game cần khoảng %1$d MB RAM, nhưng máy này chỉ cho app dùng thêm khoảng %2$d MB, dù máy vẫn còn RAM trống. App không nâng được mức này, và đóng bớt app khác cũng không giúp được.\n\nNếu vẫn chơi, game có thể chậm hoặc bị tắt giữa chừng. Bạn hãy lưu game thường xuyên, hoặc hạ \"Đồ họa\" của game để game cần ít RAM hơn.</string>
+    <string name="agvn_nc_memory_type">Đổi loại bộ nhớ đồ họa (kiểu %1$d)</string>
+    <string name="agvn_nc_bcn_cpu">Đổi cách giải nén ảnh (có thể bớt RAM, game nạp lâu hơn)</string>
+    <string name="agvn_nc_bcn_astc">Nén lại ảnh của game (có thể bớt RAM)</string>
+    <string name="agvn_nc_dxvk_sarek">Đổi sang %1$s (tải thêm một lần, %2$s)</string>
+    <string name="agvn_nc_dxvk_sarek_failed">Chưa cài được phần vừa tải. Game vẫn chạy như trước.</string>
+</resources>

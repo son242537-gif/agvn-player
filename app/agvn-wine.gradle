@@ -9,12 +9,13 @@
 // machine. Applied from build.gradle, which provides agvnPinnedAsset.
 
 def wine10Pinned = project.ext.agvnPinnedAsset
+def wine10OwnCopy = project.ext.agvnOwnCopy
 def wine10Wcp = new File(projectDir, "src/main/assets/agvn/proton-10.0-4-arm64ec.wcp")
 def wine10Url = "https://github.com/The412Banner/proton-wine/releases/download/build-bionic-layers-20260930-v9/proton-10.0-4-arm64ec.wcp"
 
 tasks.register("downloadWine10") {
     doLast {
-        wine10Pinned(wine10Wcp, "proton10_wcp_sha256") { File target ->
+        wine10Pinned(wine10Wcp, "proton10_wcp_sha256", wine10OwnCopy("thanh-phan-1")) { File target ->
             target.parentFile.mkdirs()
             new URL(wine10Url).withInputStream { input ->
                 target.withOutputStream { output -> output << input }
@@ -34,12 +35,46 @@ def wine11Url = "https://github.com/The412Banner/proton-wine/releases/download/b
 
 tasks.register("downloadWine11") {
     doLast {
-        wine10Pinned(wine11Wcp, "proton11_wcp_sha256") { File target ->
+        wine10Pinned(wine11Wcp, "proton11_wcp_sha256", wine10OwnCopy("thanh-phan-1")) { File target ->
             target.parentFile.mkdirs()
             new URL(wine11Url).withInputStream { input ->
                 target.withOutputStream { output -> output << input }
             }
         }
         println("Proton 11: ${wine11Wcp} (${wine11Wcp.length()} bytes), checked against proton11_wcp_sha256")
+    }
+}
+
+// AGVN: newer files of the parts the app downloads, for the maintainer to try and to put on the release "thanh-phan-1"
+// beside the older ones: agvn/AgvnNewParts.java, which offers them, and docs/agvn/thanh-phan-tai-khi-can.md. Each is saved
+// under the name the app asks for and checked against its pin. No build depends on this.
+def newParts = [
+        // Proton 10.0-4 for Android from the same builder, branch proton_10.0 at 472879871
+        "proton-10.0-4-arm64ec-21.wcp": ["proton10_21_wcp_sha256",
+                "https://github.com/The412Banner/proton-wine/releases/download/build-bionic-layers-20261222-v21/proton-10.0-4-arm64ec.wcp"],
+        // Proton 11.0-3, branch proton_11.0-3 at b89448be0
+        "proton-11.0-3-arm64ec-21.wcp": ["proton11_21_wcp_sha256",
+                "https://github.com/The412Banner/proton-wine/releases/download/build-bionic-layers-20261222-v21/proton-11.0-3-arm64ec.wcp"],
+        // the Wine Mono both of them ask for, whichever build
+        "wine-mono-10.4.1-x86.tar.xz": ["wine_mono_10_4_1_sha256",
+                "https://github.com/wine-mono/wine-mono/releases/download/wine-mono-10.4.1/wine-mono-10.4.1-x86.tar.xz"],
+        // FEX 2611.1 with GameNative's patches, compiled for any ARMv8 CPU (agvn/AgvnFexNew.java)
+        "FEXCore-2611-gn-14.wcp": ["fexcore_2611_gn14_sha256",
+                "https://github.com/GameNative/FEX/releases/download/gn-14/FEXCore-2611-gn-14.wcp"],
+]
+def newPartsDir = new File(projectDir, "agvn-downloads")
+
+tasks.register("downloadNewParts") {
+    doLast {
+        newParts.each { name, from ->
+            File part = new File(newPartsDir, name)
+            wine10Pinned(part, from[0]) { File target ->
+                target.parentFile.mkdirs()
+                new URL(from[1]).withInputStream { input ->
+                    target.withOutputStream { output -> output << input }
+                }
+            }
+            println("${part} (${part.length()} bytes), checked against ${from[0]}")
+        }
     }
 }

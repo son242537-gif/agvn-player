@@ -1,0 +1,48 @@
+# The tests of every push to a working branch. Nothing is built, signed or published here, and no secret is needed.
+name: Tests
+
+on:
+  push:
+    branches: ['agvn/**', 'claude/**']
+
+permissions:
+  contents: read
+
+jobs:
+  java:
+    runs-on: ubuntu-24.04 # brings the Android SDK app/build.gradle asks for
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Keep the packages of scripts/agvn/pins.txt between runs
+        uses: actions/cache@v6
+        with:
+          path: ~/agvn-packages
+          key: packages-${{ hashFiles('scripts/agvn/pins.txt') }}
+          restore-keys: packages-
+
+      # The app is compiled against the Java classes of Ren'Py 8, Godot and SDL (330 MB of downloads). The -x tasks
+      # bring only what goes into an APK (640 MB); the two tests that measure those files skip themselves without them.
+      - name: Java tests
+        run: >
+          ./gradlew testReleaseUnitTest "-PagvnAssetCache=$HOME/agvn-packages"
+          -x downloadImageFS -x downloadProton -x downloadWineMono -x downloadWine10 -x downloadRenpy7 -x prepareRenpy7
+
+  light:
+    runs-on: windows-latest # the release scripts are for Windows PowerShell; their tests skip themselves elsewhere
+    timeout-minutes: 20
+    steps:
+      - name: Files as they are in the repository, not with Windows line endings
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v7
+
+      - name: Tests of the web games, Ren'Py, the toolkit, the release scripts and the translations
+        run: python tools/agvn/chay-thu-nhe.py

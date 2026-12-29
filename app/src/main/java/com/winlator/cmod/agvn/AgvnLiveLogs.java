@@ -34,7 +34,8 @@ final class AgvnLiveLogs {
     private AgvnLiveLogs() {}
 
     /**
-     * Fills {@code into}: "&lt;session&gt;/" for each running session, "app/logcat.txt", "app/thiet-bi.txt", the last
+     * Fills {@code into}: "&lt;session&gt;/" for each running session, "app/logcat.txt", "app/thiet-bi.txt" (the game's
+     * name first: the zip's own name has none, {@link AgvnLogShare#name}), the last
      * "Chạy nhẹ" game as {@link AgvnLightSession} keeps it ("app/chay-nhe.txt": its error, the pictures shown empty,
      * an HTML page's first messages and the files it did not find, which a busy logcat loses and a HONOR phone sends
      * encrypted), the last run of {@code gameName} that has ended ("app/chay-nhe-lan-truoc.txt"), the RPG Maker files
@@ -55,7 +56,7 @@ final class AgvnLiveLogs {
         boolean lastIsThis = gameName != null && gameName.equals(AgvnLightSession.nameIn(last));
         if (app.mkdirs()) {
             logcat(new File(app, LOGCAT));
-            write(new File(app, DEVICE), AgvnDeviceReport.text(context));
+            write(new File(app, DEVICE), (gameName != null ? "Game: " + gameName + "\n" : "") + AgvnDeviceReport.text(context));
             File light = new File(context.getFilesDir(), AgvnLightSession.FILE);
             // the last "Chạy nhẹ" session's notes only when it was this game's: a log sent for one game held another's
             if (light.isFile() && (gameName == null || gameName.equals(AgvnLightSession.nameIn(light))))

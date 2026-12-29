@@ -78,7 +78,7 @@ final class AgvnKeySets {
         try {
             Set<Integer> ids = AgvnControlsFork.idsOf(dir.list());
             boolean in = over > 0 && !AgvnControlsFork.isReservedId(over) && ids.contains(over);
-            int id = in ? over : AgvnControlsFork.nextForkId(ids);
+            int id = in ? over : AgvnKeySetFiles.nextId(dir);
             Set<String> taken = new HashSet<>();
             for (Entry set : list(dir)) if (set.id != id) taken.add(set.name);
             String profile = profileJson(json, id, in ? name : AgvnControlsFork.uniqueName(name, taken));
@@ -98,7 +98,8 @@ final class AgvnKeySets {
 
     /**
      * {@code json} as an .icp every game reads: id, name, cursor speed, no AGVN layout version or template flag, and
-     * each control with what the Windows controls need to load it (a "Chạy nhẹ" key set has no toggleSwitch, iconId).
+     * each control with what the Windows controls need to load it (a "Chạy nhẹ" key set has no iconId, and one kept by
+     * 0.1.148 or older no toggleSwitch).
      * Null when it has no controls list.
      */
     static String profileJson(String json, int id, String name) {
@@ -164,6 +165,15 @@ final class AgvnKeySets {
     static String json(File dir, int id) {
         JsonObject profile = read(dir, id);
         return profile != null ? profile.toString() : null;
+    }
+
+    /** The name of the set {@code json}; empty when it has none or is no set. */
+    static String name(String json) {
+        try {
+            return text(JsonParser.parseString(json).getAsJsonObject(), "name");
+        } catch (RuntimeException e) {
+            return "";
+        }
     }
 
     private static String text(JsonObject o, String key) {

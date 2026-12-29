@@ -40,11 +40,23 @@ Anh Sơn quyết định ngày 02/10/2026:
   XP/VX/VX Ace và game HTML (MV/MZ, Tyrano):
   - **Phím ảo:** đúng bộ phím game Windows cùng loại (`controls-*.icp`), cùng chỗ, cùng cỡ.
     - Ren'Py, Tyrano: Tiếp, Tua, Lịch sử, Menu, Esc, Space.
+    - Ren'Py có thêm Lưu, Tải và Tự chạy trong cùng cột đó để đọc bằng một ngón tay (sau bản 0.1.148, `AgvnReadingKeys`):
+      là lưu nhanh, tải nhanh và tự chuyển câu có sẵn của Ren'Py. "Tự chạy" sáng khi đang bật, kể cả khi bật bằng nút của
+      game. MV/MZ có ba phím này khi người chơi tải bộ "AGVN · Visual novel" bằng 🗂 (`html-reading.js`): Lưu, Tải mở màn
+      lưu và tải của game, Tự chạy bấm OK thay người chơi khi đã đủ thời gian đọc câu. KiriKiri chưa có, vì màn chơi đó
+      chưa gắn bộ công cụ này.
     - RPG Maker và MV/MZ: D-pad, OK, Hủy, Chạy, Menu (Esc), Enter, Space.
     - Ren'Py nhận "Menu" là chuột phải và "Lịch sử" là lăn chuột lên, như trên PC. RPG Maker XP/VX/VX Ace nhận OK là
       Enter.
-  - **Thanh trên cùng:** ⌨ bàn phím Android, ✎ sửa phím, 👁 ẩn/hiện phím (nhớ theo từng game), ☰ menu. Thanh tự ẩn
-    sau 3 giây như ở game Windows.
+    - Phím có đánh dấu "Giữ" ("Tua", hoặc phím người chơi tự đánh dấu) chạm một lần là nằm xuống, chạm lần nữa là nhả,
+      như ở game Windows. Giữ tay lâu hơn nửa giây thì thả tay là nhả, như trước. Rời app, mở menu, ẩn phím hay sửa phím
+      thì phím đang nằm tự nhả. Phím riêng của game lưu từ bản 0.1.148 trở về trước chưa ghi "Giữ": app lấy theo bộ phím
+      mà nó được sửa ra (`AgvnLightLayout.load`).
+    - Game Godot và game web không phải RPG Maker: đặt ngón giữa hai mũi tên thì đi chéo (8 hướng). RPG Maker chỉ đi 4
+      hướng nên giữ nguyên.
+  - **Thanh trên cùng:** ⌨ bàn phím Android, ✎ sửa phím, 👁 ẩn/hiện phím (nhớ theo từng game), ⇄ đổi cột phím đọc
+    truyện sang bên kia màn hình (nhớ theo từng game; bộ có cụm mũi tên thì không có nút này), ☰ menu. Thanh tự ẩn sau
+    3 giây như ở game Windows.
   - **Chơi bằng tay cầm** (sau bản 0.1.148, cả game Windows; `AgvnPadPlay`): bấm nút đầu tiên trên tay cầm thật thì
     phím ảo tạm ẩn và app báo một dòng, rút tay cầm thì phím hiện lại. Phím đã ẩn bằng 👁 thì vẫn ẩn. Bấm 👁 Hiện
     lúc tay cầm đang nối thì từ đó phím ở lại trên màn hình trong game này, tới khi bấm 👁 Ẩn.
@@ -52,23 +64,64 @@ Anh Sơn quyết định ngày 02/10/2026:
     động, ngón cái hay chạm nhầm vào nó). Sửa phím ngay trên game bằng nút ✎ của thanh trên cùng, hoặc trong menu bên
     trái. HUD về lại góc trên bên trái.
   - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, "Bấm gì ở game này", "Mở cheat" (game
-    có cheat của nhóm), hiện phím ảo, độ mờ phím, sửa phím, tốc độ tua (game RPG Maker), HUD, "Gửi nhật ký", "Chạy bằng
-    Windows" (nếu có `.exe`), thoát game. Game vẫn chạy phía sau. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có
-    của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Kiểu phóng to hình" (RPG Maker XP/VX/VX Ace, đợt 3), "Cài đặt
-    của game (tiếng Anh)" (RPG Maker 2000/2003, đợt 5).
+    có cheat của nhóm), hiện phím ảo, độ mờ phím, "Rung khi chạm màn hình" (chung một công tắc với game Windows,
+    `AgvnKeyVibration`), sửa phím, tốc độ tua (game RPG Maker), "Phóng to bằng hai ngón", "Xoay dọc", HUD, "Chụp ảnh
+    game", "Quay video", "Gửi nhật ký", "Chạy bằng Windows" (nếu có `.exe`), thoát game. Từ 29/12/2026, dưới "Bàn
+    phím" có thêm cài đặt sẵn có của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Kiểu phóng to hình" (RPG Maker
+    XP/VX/VX Ace, đợt 3), "Cài đặt của game (tiếng Anh)" (RPG Maker 2000/2003, đợt 5).
+  - **"Phóng to bằng hai ngón"** (sau bản 0.1.148, cả ở menu bên của game Windows, dưới "Kính lúp"; `AgvnZoomView`,
+    `AgvnZoom`): để đọc chữ nhỏ của game PC. Mỗi lần mở game là tắt.
+    - Chụm hai ngón để phóng tới 4 lần, hai ngón hoặc một ngón trượt thì dời hình. Chạm trúng đúng chỗ đang thấy. Ngón nằm
+      yên 0,3 giây rồi mới trượt thì là kéo trong game.
+    - Hình là khung nhìn mà game vẽ lên, phóng to bằng cách của Android, nên engine nào và bộ vẽ nào (cả DisplayX) cũng dùng
+      được mà không phải sửa. Phím ảo, thanh trên cùng, HUD giữ nguyên cỡ.
+    - Lúc bật, ngón đầu tiên phải đợi xem có ngón thứ hai không (0,1 giây khi hình chưa phóng), nên game không nhận nhầm một
+      cú bấm mỗi khi chụm. Chạm nhanh hai ngón vẫn là chuột phải; lăn chuột bằng hai ngón thì tắt mục này mới có.
+    - Game Windows để "Bàn di chuột": lúc bật thì chạm đâu bấm đó, vì con trỏ có thể nằm ngoài phần đang thấy.
+    - Chưa có ở KiriKiri (màn chơi đó không có menu của app).
+  - **"Xoay dọc"** (sau bản 0.1.148, mọi game "Chạy nhẹ" trừ KiriKiri; `AgvnUpright`): cầm máy đứng, hình ở trên, phím ở
+    dưới, để đọc truyện bằng một tay. Nhớ theo từng game; chưa bật thì game vẫn nằm ngang.
+    - Hình rộng bằng màn hình, nằm dưới lỗ camera, giữa phần mà phím chừa ra. Trang chỉ nhận một khung có đúng tỉ lệ hình
+      của game: gặp khung đứng của điện thoại, một trang làm cho PC tự bày lại hoặc thu nhỏ hình. Tỉ lệ thì hỏi trang
+      (`AgvnHtmlKeys.PICTURE`: RPG Maker, Tyrano, rồi tới khung vẽ lớn nhất), trang không cho biết thì là 16:9. Ren'Py và
+      RPG Maker XP–VX Ace, 2000/2003 nhận khung 4:3 (hình rộng hơn vẫn đủ bề ngang), Godot nhận khung 16:9.
+    - Engine tự xin hướng màn hình khi mở cửa sổ game. SDL của RPG Maker XP–VX Ace, 2000/2003 xin mọi hướng, nên trước đây
+      cầm máy đứng thì game tự xoay đứng, phím màn ngang nhỏ xíu đè lên hình (POCO, 29/12/2026): màn chơi nay không theo,
+      như Ren'Py. Godot xin hướng ghi trong game: chỉ lúc đang bật mới không theo.
+    - App xin `USER_PORTRAIT` chứ không xin `PORTRAIT`: gặp `PORTRAIT`, SDL coi khung rộng hơn cao là chưa sẵn sàng.
+    - Bật rồi thì game phải chạy tiếp 10 giây, hoặc được rời đi bình thường, app mới nhớ. Game nào văng lúc xoay thì lần mở
+      sau nằm ngang, không bị kẹt.
+    - Màn dọc có bộ phím riêng. Lúc đầu là bộ của màn ngang dồn xuống đáy, phím to và cách mép như cũ; ✎ và ⇄ khi đang đứng
+      chỉ đổi bộ này, "Mặc định" trả về như lúc đầu. 🗂 chỉ có khi nằm ngang, vì các bộ đã lưu là của màn ngang.
+    - App xét theo hình dạng thật của màn: máy tính bảng không chịu xoay thì vẫn là phím màn ngang.
+    - Chưa có ở KiriKiri (màn chơi đó không có menu của app) và game Windows (phím ảo của Wine là bộ khác). Engine nào thử
+      trên máy thấy hỏng thì cho `canTurn()` trong Host của engine đó trả về `false`.
+  - **"Chụp ảnh game"** (sau bản 0.1.148, cả ở menu bên của game Windows; `AgvnShot`): lưu riêng hình của game, không có
+    phím ảo, thanh trên cùng, HUD và viền đen. Lần đầu app hỏi lưu vào Thư viện ảnh (`Pictures/AGVN-Player`) hay thư mục
+    của app (`AGVN-Player/screenshots`, Thư viện ảnh không thấy); nhấn giữ mục này để chọn lại. Chưa có ở KiriKiri (màn
+    chơi đó không có menu của app) và ở game Windows chạy bằng DisplayX (app không đọc được hình, nên chỉ cách dùng 👁 rồi
+    chụp bằng phím của máy).
+  - **Mở menu hoặc sửa phím thì game tạm dừng** (sau bản 0.1.148, `AgvnLightTools.Host.pause`) ở game web (MV/MZ, Tyrano:
+    trang đứng yên như lúc rời app) và RPG Maker 2000/2003 (cách dừng riêng của EasyRPG Player, như khi có hộp thoại che
+    game). Đóng menu là chơi tiếp. Ren'Py, RPG Maker XP/VX/VX Ace và Godot vẫn chạy phía sau: các engine này không có
+    cách dừng riêng, còn dừng hẳn như lúc rời app thì có máy mất hình hoặc mất tiếng.
   - **Sửa phím** (anh Sơn yêu cầu 03/10/2026: đổi, thêm, xoá phím như JoiPlay; `AgvnLightEditor`). Thanh công cụ giống
     hệt khi sửa phím game Windows:
     - kéo phím để dời; chạm một phím để chọn;
     - "+ Nút": chọn phím trên bàn phím vẽ sẵn, nút mới hiện giữa màn hình; "+ Mũi tên": thêm cụm mũi tên;
-    - "Phím…": đổi phím đang chọn sang phím khác, hoặc "Đổi tên" chữ trên phím. Cụm mũi tên đổi được sang W A S D;
-    - － ＋ đổi cỡ, "Xóa" xoá phím đang chọn, "Mặc định" (hỏi trước) trả về bộ phím của AGVN, ⇅ dời thanh xuống dưới;
+    - "Phím…": đổi phím đang chọn sang phím khác, đánh dấu "Giữ", hoặc "Đổi tên" chữ trên phím. Cụm mũi tên đổi được
+      sang W A S D; ở game đi được 8 hướng thì cho nó đi 4 hướng cũng được;
+    - － ＋ đổi cỡ, "Xóa" xoá phím đang chọn, "Mặc định" (hỏi trước) trả về bộ phím của AGVN, kể cả phím app thêm cho
+      game đó ("Tua nhanh", "Chuột phải", "Lưu", "Tải", "Tự chạy"), ⇅ dời thanh xuống dưới;
     - "Xong" hoặc nút Quay lại: lưu thành bộ phím riêng của game này, như game Windows có bộ phím riêng.
   - Bàn phím vẽ sẵn chỉ hiện phím game nhận được: RPG Maker XP/VX/VX Ace (mkxp-z) không có cột chuột, vì chuột của
     game là ngón tay chạm vào hình (đợt 3); game HTML chưa nhận các phím dấu câu và bàn phím số. Phím OK của AGVN là
     Enter ở RPG Maker XP/VX/VX Ace; phím Z người chơi tự chọn vẫn là Z.
-  - Bộ phím riêng nằm trong `files/agvn-light.properties` (`layout.<thư mục game>`, dạng `.icp`), vì Ren'Py và RPG
-    Maker chạy ở tiến trình riêng. Game chưa có bộ phím riêng dùng bộ phím của loại game, với vị trí phím bản 0.1.6–0.1.8
-    đã lưu cho cả loại game (`keys.<loại>`).
+  - Phím bấm nhanh tới mấy cũng được giữ 0,1 giây (`AgvnLightHold`, 29/12/2026): EasyRPG và mkxp-z đọc phím mỗi khung
+    hình một lần, nên cú bấm lọt giữa hai lần đọc trước đó không tới game. Trượt ngón trên cụm mũi tên thì đổi hướng ngay.
+  - Bộ phím riêng nằm trong `files/agvn-light.properties` (`layout.<thư mục game>`, màn dọc là
+    `layout.upright.<thư mục game>`, dạng `.icp`), vì Ren'Py và RPG Maker chạy ở tiến trình riêng. Game chưa có bộ phím
+    riêng dùng bộ phím của loại game, với vị trí phím bản 0.1.6–0.1.8 đã lưu cho cả loại game (`keys.<loại>`).
   - **HUD** (góc trên bên trái): RAM của game (Ren'Py, RPG Maker), RAM trống, pin, nhiệt độ; FPS chỉ đo được ở game HTML.
   - **Bàn phím ở game HTML:** chữ gõ được gửi vào trang thành phím bấm, cho game đọc phím (plugin nhập tên của MV).
 - **Gửi nhật ký khi đang chơi:** "Gửi nhật ký" (menu ⋮ của game, menu Chạy nhẹ, hay mục dưới "Xem log" ở menu bên của
@@ -424,8 +477,8 @@ Anh Sơn chốt ngày 02/10/2026:
       được mà không cần khoá.
     - RPG Maker XP/VX/VX Ace: ảnh tiêu đề (`Graphics/Titles`, `Graphics/System/Title`, `Graphics/Titles1`), cả khi nằm
       trong gói `.rgssad/.rgss2a/.rgss3a`. Ảnh `Data/System` chỉ định được ưu tiên.
-    - Icon của những game này là ô vuông giữa ảnh đó. Không có ảnh nào thì ảnh bìa vẽ tên game, không vẽ icon mặc định
-      của RPG Maker. Game đã nhập từ trước tự đổi ảnh bìa và icon một lần sau khi cập nhật app.
+    - Icon của những game này là ô vuông giữa ảnh đó. Không có ảnh nào thì ảnh bìa vẽ chữ cái đầu của tên game, không vẽ
+      icon mặc định của RPG Maker. Game đã nhập từ trước tự đổi ảnh bìa và icon một lần sau khi cập nhật app.
 - **Thử máy:** cần một game XP, một game VX, một game VX Ace (tốt nhất một game dùng nhạc MIDI và một game cần RTP).
   1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước ghi "Cách chạy: Chạy nhẹ".
   2. Mỗi game:
@@ -444,14 +497,35 @@ Anh Sơn chốt ngày 02/10/2026:
       tiêu đề hoặc menu của game, không phải icon Ren'Py hay RPG Maker. Thử thêm một game Ren'Py đóng gói `.rpa` và một
       game MV có ảnh mã hoá.
   11. Bộ công cụ, ở một game Ren'Py, một game RPG Maker XP/VX/VX Ace và một game MV:
-      - phím ảo hiện đúng chỗ như khi chạy Windows và bấm được; Tua (giữ) tua chữ, Lịch sử lùi lại ở Ren'Py;
+      - phím ảo hiện đúng chỗ như khi chạy Windows và bấm được; Tua (giữ, hoặc chạm một lần rồi chạm lại để dừng) tua
+        chữ, Lịch sử lùi lại ở Ren'Py;
+      - Ren'Py: "Lưu" rồi đọc tiếp vài câu, "Tải" hỏi rồi về đúng chỗ đã lưu; "Tự chạy" sáng và game tự sang câu, chạm vào
+        game thì tắt; ⇄ đưa cả cột sang trái, mở lại game vẫn ở bên trái. Game MV: 🗂 → "AGVN · Visual novel" rồi thử ba
+        phím đó;
       - ⌨ mở bàn phím, gõ tên được; 👁 ẩn phím, mở lại game vẫn ẩn;
       - ✎: kéo phím, － ＋, "Xong"; mở lại game thấy đúng vị trí mới;
       - góc trên bên trái không còn cây viết ✎ (sửa phím bằng ✎ của thanh trên cùng); HUD nằm ở góc đó;
       - ✎ "+ Nút" chọn phím A, "Phím…" đổi "Chạy" sang phím khác, "Xóa" một phím, "Xong": các phím mới bấm được
         trong game, mở lại game vẫn còn; game khác cùng loại vẫn giữ bộ phím của nó; "Mặc định" trả về như cũ;
       - game RPG Maker XP: phím OK vẫn xác nhận; thêm phím Z thì Z không phải Enter; bàn phím vẽ sẵn không có cột chuột;
-      - nút Quay lại mở menu bên trái; thử từng mục; HUD hiện RAM, pin, nhiệt độ (FPS ở game MV).
+      - nút Quay lại mở menu bên trái; thử từng mục; HUD hiện RAM, pin, nhiệt độ (FPS ở game MV);
+      - "Chụp ảnh game", cả ở một game Windows: lần đầu hỏi nơi lưu; ảnh chỉ có hình game, không có phím, thanh trên cùng,
+        HUD; chọn "Thư mục của app" thì Thư viện ảnh không thấy ảnh đó;
+      - "Phóng to bằng hai ngón", cả ở một game Windows (thử cả bộ vẽ DisplayX): chụm phóng to được và game không nhận cú
+        bấm nào, chạm nút nhỏ trúng nút đó, một ngón trượt dời hình tới mép là dừng, giữ yên rồi trượt thì kéo trong game;
+        tắt đi thì hình về như cũ;
+      - "Xoay dọc", ở một game MV, một game MZ, một game Tyrano và một game dạng trang: máy đứng, hình rộng bằng màn hình và
+        nằm dưới lỗ camera, phím ở dưới to như lúc nằm ngang và không đè lên hình; chạm vào hình trúng chỗ; menu, thanh trên
+        cùng và HUD đủ chỗ. ✎ dời một phím rồi "Xong", mở lại game: vẫn đứng, phím ở chỗ mới. Tắt đi: nằm ngang với phím
+        cũ. Game khác vẫn nằm ngang;
+      - chưa bật "Xoay dọc", mở một game RPG Maker XP hoặc VX Ace và một game 2000/2003 lúc cầm máy đứng: game nằm ngang, và
+        xoay máy kiểu nào cũng vẫn nằm ngang;
+      - "Xoay dọc", ở một game Ren'Py 8, một game Ren'Py 6/7, một game RPG Maker XP hoặc VX Ace, một game 2000/2003 và một
+        game Godot: như trên; hình không đen, không méo, nhạc không ngừng, cả khi bấm Home rồi quay lại và khi mở lại game.
+        Ren'Py: "Chữ và giọng đọc" mở bảng ở dưới hình. Godot: chạm vào hình rồi bấm phím "Chuột phải" thì trúng chỗ vừa chạm;
+      - game MV và game RPG Maker 2000/2003: lúc nhân vật hay quái đang đi thì mở menu, hình đứng yên (không đen), nhạc
+        ngừng; bấm Home rồi quay lại lúc menu còn mở, game vẫn đứng; đóng menu thì chạy tiếp, nhạc trở lại. ✎ sửa phím
+        cũng vậy, tới lúc bấm "Xong".
   12. Đang chơi, bấm "Gửi nhật ký" (menu bên của game, hoặc menu ⋮ ngoài thư viện): file zip có `app/logcat.txt` và
       log của phiên đang chạy.
   13. Game VX Ace có script chuột và tự đặt cỡ hình (1280x704), mở app lúc máy đang nằm ngang:
@@ -950,6 +1024,18 @@ mỗi game có chỗ đặt phím ảo và chỗ tải: "set - lưu - tải".
       lưu thành "… (1)".
     - Phím của game "Chạy nhẹ" được lưu đủ các trường mà game Windows cần để mở bộ (`toggleSwitch`, `iconId`).
   - **✎ Sửa:** sửa phím ngay trên màn game, như nút ✎.
+  - **⋮ cạnh mỗi bộ của người chơi** (sau bản 0.1.148, `AgvnKeySetMenu`): gửi, đổi tên, xóa. Bộ của AGVN không có nút này.
+    - **Gửi cho bạn bè** mở bảng chia sẻ của Android với file `<tên bộ>.icp` (chép tạm trong cache của app, qua
+      FileProvider). Màn "Điều khiển" cũng có nút này; "Xuất" ở đó vẫn chỉ chép file vào thư mục của app.
+    - Bạn bè mở file bằng "Điều khiển" → "Nhập". Trùng tên một bộ đang có thì bộ mới thành "… (1)": hai người chơi cùng
+      một game hay đặt cùng tên, trước đây bộ nhập vào chiếm chỗ bộ cũ trong danh sách. File không có phím thì app báo
+      không nhập được (`AgvnKeySetFiles.received`).
+    - **Đổi tên:** trùng thì thêm số. File giữ nguyên ngày giờ, nếu không thì game "Chạy nhẹ" có phím riêng làm từ bộ đó
+      sẽ tưởng bộ vừa được sửa và cất phím riêng đi (`AgvnLightPick.ownIsNewest`).
+    - **Xóa:** hỏi trước, không xóa bộ mà game đang mở dùng. Game khác đang dùng bộ đã xóa thì lần mở sau dùng bộ AGVN
+      theo loại game (`AgvnKeySetFiles.gone`); trước đây game Windows như vậy mở lên không có phím nào. Game nhớ bộ phím
+      bằng số, nên số của bộ đã xóa (ở đây hay ở "Điều khiển") không cấp lại cho bộ mới nào: app ghi số cao nhất đã xóa
+      vào `files/agvn-key-sets.properties` (`AgvnKeySetFiles.nextId`). Trước đây game khác mở lên bằng phím của bộ mới.
 - **Game Windows:**
   - Chọn bộ ở menu bên trái giờ được nhớ cho game (`AgvnControlsSets.sidebarPicked`). Chọn "Tắt" ở đó thì như 👁 Ẩn: bộ
     của game vẫn giữ.
@@ -965,7 +1051,8 @@ mỗi game có chỗ đặt phím ảo và chỗ tải: "set - lưu - tải".
     khác trong cài đặt, hoặc lưu lại bộ đang chọn ở chỗ khác. Lúc đó app lưu phím riêng thành bộ mang tên game trước
     (`AgvnLightSets.keep`) và báo "Phím đã sửa trước đây của game được giữ thành bộ phím …". Đã có bộ đúng các phím đó
     thì app không lưu thêm.
-- **Test:** `AgvnKeySetsTest`, `AgvnDesktopExtrasTest`, `AgvnLightToolsTest.settingsLiveInAFileEveryProcessReads`.
+- **Test:** `AgvnKeySetsTest`, `AgvnKeySetFilesTest`, `AgvnDesktopExtrasTest`,
+  `AgvnLightToolsTest.settingsLiveInAFileEveryProcessReads`.
 - **Thử máy:**
   1. Game Windows: ✎ sửa phím (thêm một nút) → Xong. 🗂 → 💾 Lưu… đặt tên "Thử A" → Lưu. 🗂 → chạm "AGVN · Máy tính":
      phím đổi ngay. Thoát, mở lại: vẫn "AGVN · Máy tính". 🗂 → chạm "Thử A": có lại nút vừa thêm.
@@ -978,7 +1065,13 @@ mỗi game có chỗ đặt phím ảo và chỗ tải: "set - lưu - tải".
      khác → mở game. App báo phím cũ được giữ thành bộ tên game, game dùng bộ vừa chọn, 🗂 có bộ tên game và tải lại
      được.
   6. Game "Chạy nhẹ": 🗂 → tải một bộ: phím đổi ngay. Thoát, mở lại: vẫn bộ đó.
-  7. Hồi quy: game chưa chọn gì vẫn dùng bộ AGVN theo loại game. 👁 Ẩn vẫn giữ ẩn ở lần mở sau. ✎ rồi Xong mà không đổi
+  7. 🗂 → ⋮ cạnh một bộ, ở một game Windows và một game "Chạy nhẹ":
+     - "Gửi cho bạn bè" mở bảng chia sẻ, gửi được qua ứng dụng nhắn tin; ở máy kia, "Điều khiển" → "Nhập" file đó thì có
+       đủ phím. Nút này ở màn "Điều khiển" gửi bộ đang chọn;
+     - "Đổi tên": danh sách và menu bên đổi theo; ✎ sửa một nút của bộ đó rồi mở lại 🗂 vẫn là tên mới;
+     - "Xóa" bộ đang dùng: app bảo tải bộ khác trước. Xóa một bộ khác: mất khỏi danh sách; game Windows từng chọn bộ đó mở
+       lên có phím của AGVN, kể cả khi vừa lưu thêm một bộ mới sau lúc xóa.
+  8. Hồi quy: game chưa chọn gì vẫn dùng bộ AGVN theo loại game. 👁 Ẩn vẫn giữ ẩn ở lần mở sau. ✎ rồi Xong mà không đổi
      gì thì không có bộ mới.
 
 ## Game NW.js dạng trang chạy nhẹ (bản 0.1.42)
@@ -1040,8 +1133,8 @@ mở bằng "Chạy nhẹ" đều văng khoảng 70 ms sau khi SDL gọi `SDL_ma
   `rgss-light`, xem "DLL ở bộ nhớ chung" trong `tu-sua-loi.md`).
 - **Runner văng vì lỗi mã máy thì có nhật ký (`AgvnTombstone`):** trước đây tiến trình `:rgss` chết vì tín hiệu thì
   không để lại gì trong `AGVN-Player/logs/`, vì mkxp-z chưa kịp ghi lỗi. Nay khi thư viện mở lại, "Tự sửa lỗi" đọc lý do
-  Android ghi lại. Runner Chạy nhẹ (mkxp-z, Ren'Py, Godot) bị crash thì app ghi một phiên vào
-  `AGVN-Player/logs/<tên game>/<giờ mở>/`:
+  Android ghi lại. Runner Chạy nhẹ (mkxp-z, Ren'Py, Godot) bị crash thì phiên của nó trong
+  `AGVN-Player/logs/<tên game>/<giờ mở>/` (từ 29/12/2026 lần chơi nào cũng có, `AgvnLightLog`) có:
   - `tom-tat.txt`: runner, thư mục game, đã lên màn đầu chưa, lý do kết thúc;
   - `loi-ma-may.txt` (Android 12 trở lên, crash mã máy): tín hiệu, địa chỉ lỗi, thông báo abort, rồi tối đa 16 dòng
     `#00 pc …` của luồng bị crash, đọc từ tombstone Android giữ lại.

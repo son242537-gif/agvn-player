@@ -21,8 +21,10 @@ import java.util.regex.Pattern;
  * <p>Wine offers games VK_KHR_external_memory_win32 only when the driver has {@link #EXTENSION} (winevulkan,
  * Proton 9). Without it DXVK 1.10.3 and 2.3.1 make a shared texture as a plain one ("Failed to create shared
  * resource: VK_KHR_EXTERNAL_MEMORY_WIN32 not supported"), which a game that never hands the texture to another process
- * does not notice. The fix ({@link #FIX}) hides it for the one game, through the wrapper's extension list. Pure Java
- * but for {@link #fix} (JVM-testable).
+ * does not notice. The fix ({@link #FIX}) hides it for the one game, through the wrapper's extension list. A 32-bit
+ * game's memory comes from the wrapper ({@link AgvnMemoryType}), which gets it through that same extension, without
+ * asking whether it is there, in every way but the AHardwareBuffer: with it hidden, the game is given that way. Pure
+ * Java but for {@link #fix} (JVM-testable).
  */
 final class AgvnGpuAlloc {
     static final String FIX = "vk-no-shared", EXTENSION = "VK_KHR_external_memory_fd", KEY = "blacklistedExtensions";
@@ -72,11 +74,12 @@ final class AgvnGpuAlloc {
         return Long.parseLong(m.group(4)) - Long.parseLong(m.group(1));
     }
 
-    /** The wrapper's graphics driver config with {@link #EXTENSION} among its hidden extensions. */
+    /** The wrapper's graphics driver config with {@link #EXTENSION} hidden, and the memory type that does without it. */
     static String withHidden(String config) {
         String now = AgvnFixEdits.configValue(config, KEY, ';');
         if (hidden(now)) return config;
-        return AgvnFixEdits.withConfigValue(config, KEY, now.isEmpty() ? EXTENSION : now + "," + EXTENSION, ';');
+        String hiding = AgvnFixEdits.withConfigValue(config, KEY, now.isEmpty() ? EXTENSION : now + "," + EXTENSION, ';');
+        return AgvnFixEdits.withConfigValue(hiding, AgvnMemoryType.KEY, AgvnMemoryType.AHB, ';');
     }
 
     /** True when the comma list {@code blacklisted} has {@link #EXTENSION}. */

@@ -30,6 +30,8 @@ public final class AgvnGameImporter {
     public static final String EXTRA_TEXTURE_POOL = "agvnTexturePool";
     public static final String EXTRA_ENGINE = "agvnEngine";
     public static final String EXTRA_TIER = "agvnTier";
+    /** The version of device-tiers.json's rules the game was added by; none: before they had versions. */
+    static final String EXTRA_TIER_RULES = "agvnTierRules";
 
     /** A validated profile ready to import. */
     public static final class Candidate {
@@ -199,8 +201,9 @@ public final class AgvnGameImporter {
         shortcut.putExtra(EXTRA_TIER, tier.name());
         AgvnReimport.keep(shortcut, old, gave); // the player's settings, over the profile's and the tier's
         if (old.isEmpty()) shortcut.putExtra(AgvnKeyCard.EXTRA, AgvnKeyCard.NEW); // its first play says what to press
+        if (old.isEmpty()) shortcut.putExtra(EXTRA_TIER_RULES, String.valueOf(DeviceTierManager.getRules(ctx).newest()));
         shortcut.saveData();
-        shortcut.genUUID();
+        AgvnLibrarySort.added(shortcut, old); // its id, and the day it came to the library
         PreLaunchCheck.applyUeConfig(ctx, shortcut);
         AgvnGameIcons.write(container, c.gameDir, c.engine, exeFile, name);
         AgvnNoMedia.mark(ctx, c.gameDir); // its pictures stay out of the phone's Gallery
@@ -224,7 +227,8 @@ public final class AgvnGameImporter {
     }
 
     private static boolean sameGame(Shortcut entry, File gameDir, File exe) {
-        return sameGame(entry.getExtra(EXTRA_GAME_DIR), AgvnGameVersions.exeOf(entry), gameDir, exe);
+        boolean program = AgvnStartCard.of(true, null, entry.path) == AgvnStartCard.State.READY;
+        return sameGame(entry.getExtra(EXTRA_GAME_DIR), program ? AgvnGameVersions.exeOf(entry) : null, gameDir, exe);
     }
 
     /**
@@ -232,9 +236,11 @@ public final class AgvnGameImporter {
      * once added by its exe's folder ("Win64") is found by the folder above, and stood there twice. One without its
      * folder (made by the file manager before it added games as "Thêm game" does, or by an installer) is this game's when
      * its exe is in the folder: any such entry was taken for it, and another game of the same name was written over it.
-     * A .bat or .msi picked by hand has an entry of its own beside that of the folder's game.
+     * A .bat or .msi picked by hand has an entry of its own beside that of the folder's game. {@code entryExe} null: a card
+     * that lost its program has only its folder, which {@link AgvnPickProgram} gives it before it is written anew.
      */
     static boolean sameGame(String entryDir, File entryExe, File gameDir, File exe) {
+        if (entryExe == null) return entryDir != null && !entryDir.isEmpty() && new File(entryDir).equals(gameDir.getAbsoluteFile());
         if (entryExe.equals(exe.getAbsoluteFile())) return true;
         if (!GameExeResolver.isExe(entryExe.getName()) || !GameExeResolver.isExe(exe.getName())) return false;
         if (entryDir == null || entryDir.isEmpty()) return AgvnProfileValidator.isInside(entryExe, gameDir);
@@ -268,7 +274,8 @@ public final class AgvnGameImporter {
         shortcut.putExtra(AgvnProfileArgs.EXTRA, AgvnProfileArgs.record(args)); // a later edit replaces these
         File exeDir = new File(c.gameDir, c.exe).getParentFile();
         String dlls = GameDllOverrides.build(GameDllOverrides.detect(exeDir), p.dllOverrides);
-        shortcut.putExtra("envVars", buildEnvVars(p.env, dlls));
+        // the app's own for a game of .NET 5 or newer, so not in the profile's record below
+        shortcut.putExtra("envVars", AgvnDotNetCore.env(buildEnvVars(p.env, dlls), new File(c.gameDir, c.exe)));
         String given = AgvnProfileEnv.given(p); // what a later edit of the profile replaces (AgvnProfileEnv)
         shortcut.putExtra(AgvnProfileEnv.EXTRA, given.isEmpty() ? null : given);
         AgvnQuality.setStartFps(shortcut, AgvnFrameLock.fps(c.engine.name(), eff.fps));

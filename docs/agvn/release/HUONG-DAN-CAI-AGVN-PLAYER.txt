@@ -3,50 +3,66 @@ agvn.io
 ==================================================
 
 AGVN Player giúp chơi game PC (Windows) trên điện thoại Android.
-Cần: Android 9 trở lên, chip Snapdragon (Adreno) là tốt nhất, RAM từ 6 GB,
+Cần: Android 9 trở lên, bản 64-bit; chip Snapdragon (Adreno) là tốt nhất, RAM từ 6 GB,
 bộ nhớ trống ít nhất 4 GB cộng dung lượng game.
+Không cài được: máy Android 8 trở xuống, và máy chạy Android 32-bit (thường là máy giá
+rẻ ít RAM, có khi vẫn còn mới).
 
 1. CÀI ỨNG DỤNG
 --------------------------------------------------
-- Tải file AGVN-Player-v0.1.0.apk về điện thoại.
+- Tải file AGVN-Player.apk từ agvn.io, hoặc từ link chính thức (luôn là bản mới nhất):
+  https://github.com/son242537-gif/agvn-player/releases/latest/download/AGVN-Player.apk
+- File nặng khoảng 640 MB (có máy ghi 613 MB, vẫn là đủ): nên dùng Wi-Fi, để màn hình
+  sáng, chờ trình duyệt báo tải xong rồi mới mở.
 - Mở file. Nếu điện thoại hỏi "Cho phép cài ứng dụng từ nguồn này?",
   bấm Cài đặt → bật "Cho phép từ nguồn này" → quay lại → Cài đặt.
 - Nếu Play Protect cảnh báo, chọn "Chi tiết" → "Vẫn cài đặt".
   (Ứng dụng không có quảng cáo, không thu thập dữ liệu.)
 - AGVN Player cài riêng, không ảnh hưởng Winlator hay ứng dụng khác bạn đang có.
+- Điện thoại báo "gói có vẻ không hợp lệ", hoặc "sự cố khi phân tích cú pháp gói":
+  thường là file tải dở. Xem dung lượng của nó, nhẹ hơn hẳn số ghi ở trên là tải dở.
+  Xoá file đó, rồi tải lại từ đầu bằng Chrome.
+- Điện thoại báo "không tương thích với điện thoại": máy chạy Android 32-bit, tải lại
+  cũng không cài được.
 
 2. MỞ LẦN ĐẦU
 --------------------------------------------------
-- Mở AGVN Player. Màn hình logo hiện khoảng 1 giây.
-- Cho phép quyền truy cập bộ nhớ (chọn "Cho phép quản lý tất cả tệp")
-  và quyền thông báo khi được hỏi.
-- Bấm "Bắt đầu". Lần đầu ứng dụng giải nén dữ liệu, mất khoảng 1–2 phút.
-  Đừng tắt ứng dụng trong lúc này.
+- Mở AGVN Player. Ứng dụng tự cài mọi thứ cần để chơi game, mất khoảng 1–2 phút.
+  Đừng tắt ứng dụng trong lúc này. Lỡ tắt thì mở lại, ứng dụng làm tiếp phần còn lại.
+- Ở mục "Cho phép đọc thư mục game", bấm "Cho phép". Android 11 trở lên: bật
+  "Cho phép quản lý tất cả tệp" rồi quay lại. Android 9, 10: chọn Cho phép.
+- Android 13 trở lên hỏi thêm quyền thông báo: nên cho phép, để biết khi có bản mới.
+- Cài xong thì nút "Bắt đầu" hiện ra. Bấm vào là tới Thư viện.
 
 3. CHÉP GAME VÀO ĐIỆN THOẠI
 --------------------------------------------------
-- Chép nguyên thư mục game vào Bộ nhớ trong / AGVN (nên dùng), hoặc thư mục Download,
-  hoặc thẻ nhớ / AGVN. Để trong thư mục con cũng được (ví dụ AGVN/Games/Tên game).
-- Có thể chép bằng cáp USB từ máy tính, hoặc giải nén file game ngay trên điện thoại.
+- Game tải về là file nén (ZIP, RAR, 7z): cứ để trong thư mục Download, không cần tự
+  giải nén. Mở lại ứng dụng, thấy hỏi "Tệp nén mới trong Download" thì bấm "Giải nén".
+- Chép từ máy tính bằng cáp USB: chép file nén vào Download, hoặc chép nguyên thư mục game
+  đã giải nén vào Bộ nhớ trong / AGVN (nên dùng), Download, hoặc thẻ nhớ / AGVN.
+  Để trong thư mục con cũng được (ví dụ AGVN/Games/Tên game). Đừng để trong thư mục
+  Documents, ứng dụng không tìm ở đó.
 
 4. THÊM GAME VÀO THƯ VIỆN
 --------------------------------------------------
-- Trong AGVN Player, mở Thư viện → bấm nút "+" (hoặc "Thêm game").
-- Ứng dụng tự tìm game trong máy và hiện danh sách. Game có dấu ✦ là game chưa có file
-  cấu hình, ứng dụng sẽ tự cấu hình.
+- Trong AGVN Player, mở Thư viện → bấm nút "+" rồi chọn:
+  + "Thêm game có sẵn trong máy": game đã giải nén. Ứng dụng tự tìm và hiện danh sách.
+  + "Thêm từ tệp nén (ZIP, RAR, 7z)": game còn là file nén. Chọn file, ứng dụng tự giải nén.
 - Nếu ứng dụng báo chưa được phép đọc bộ nhớ: bấm "Cấp quyền" → bật "Cho phép quản lý tất
   cả tệp" → quay lại.
 - Chọn game → xem thông tin → bấm "Nhập". Game hiện trong Thư viện. Bấm "Chơi".
 - Ứng dụng tự chọn cấu hình theo sức máy (Mạnh / Trung bình / Yếu).
-  Muốn đổi: bấm "Đổi mức" trước khi Nhập, hoặc Cài đặt → AGVN → Chế độ thiết bị.
+  Muốn đổi: bấm "Đổi mức" trước khi Nhập, hoặc Cài đặt → "Chế độ thiết bị".
+  Game đã thêm rồi: bấm ⋮ trên game → "Chỉnh đồ họa".
 - Lần chạy đầu một game có thể mất 30–60 giây trước khi hiện hình.
 
 5. KHI ĐANG CHƠI
 --------------------------------------------------
 - Chạm màn hình = bấm chuột tại chỗ chạm.
-- Chạm bằng 4 ngón để mở menu (bàn phím, thoát game...).
-- Nếu hiện "Máy đang nóng" hoặc "Sắp hết RAM": hãy lưu game, nghỉ một lúc
-  hoặc đóng bớt ứng dụng khác. Thông báo tự tắt sau 30 giây.
+- Bấm nút Quay lại của điện thoại để mở menu (bàn phím, phím ảo, thoát game...).
+  Chạm bằng 4 ngón cùng lúc cũng được.
+- Nếu ứng dụng báo "Máy đang nóng" hoặc "Game đang dùng quá nhiều RAM": hãy lưu game,
+  nghỉ một lúc hoặc đóng bớt ứng dụng khác.
 - Nếu khi bấm Chơi hiện "RAM trống chưa đủ": đóng bớt ứng dụng trong danh sách
   ứng dụng gần đây rồi bấm "Kiểm tra lại".
 - Bàn phím, chuột không dây: nối với máy trước khi mở game.
@@ -60,12 +76,20 @@ bộ nhớ trống ít nhất 4 GB cộng dung lượng game.
 
 6. KHI GẶP LỖI
 --------------------------------------------------
-- Vào Cài đặt → AGVN → "Xuất nhật ký lỗi".
-- File AGVN-nhat-ky-<ngày-giờ>.zip sẽ nằm trong thư mục Download.
-- Gửi file này kèm một dòng mô tả lỗi cho AGVN qua agvn.io.
-  File chỉ chứa thông tin máy và nhật ký, không chứa mật khẩu hay dữ liệu cá nhân.
+- Trong Thư viện, bấm ⋮ trên game → "Tự sửa lỗi" → chọn lỗi đang gặp.
+- Vẫn lỗi: bấm ⋮ trên game → "Gửi nhật ký" → "Gửi cho AGVN", ghi thêm game bị gì.
+- Lỗi của ứng dụng, không riêng game nào: Cài đặt → "Xuất nhật ký lỗi".
+  File AGVN-nhat-ky-<ngày-giờ>.zip sẽ nằm trong thư mục Download.
+  Gửi file này kèm một dòng mô tả lỗi cho AGVN qua agvn.io.
+- Nhật ký chỉ chứa thông tin máy, ứng dụng và game, không chứa mật khẩu hay dữ liệu
+  cá nhân. Ứng dụng không tự gửi gì.
 
 7. CẬP NHẬT
 --------------------------------------------------
-- Cài bản mới đè lên bản cũ; game và bản lưu được giữ nguyên.
-- Chỉ tải bản cập nhật từ agvn.io.
+- Có bản mới thì ứng dụng báo. Muốn tự xem: Cài đặt → "Cập nhật ứng dụng" →
+  "Kiểm tra cập nhật".
+- Bấm "Cập nhật", tải xong thì bấm "Cập nhật" lần nữa trên hộp thoại của điện thoại.
+  Mạng đứt giữa chừng thì lần sau tải tiếp, không phải tải lại từ đầu.
+- Bản mới cài đè lên bản cũ; game và bản lưu được giữ nguyên. Đừng gỡ ứng dụng ra để
+  cập nhật: gỡ ra có thể mất thư viện và bản lưu.
+- Chỉ tải từ agvn.io hoặc link chính thức ở mục 1.

@@ -18,8 +18,6 @@ final class AgvnRelaunch {
     private AgvnRelaunch() {}
 
     static void start(Activity a, Shortcut s) {
-        s.putExtra("lastRunAt", String.valueOf(System.currentTimeMillis()));
-        s.saveData();
         if (XrActivity.isEnabled(a)) {
             XrActivity.openIntent(a, s.container.id, s.file.getPath());
             return;

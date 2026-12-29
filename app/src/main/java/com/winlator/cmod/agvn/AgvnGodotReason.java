@@ -36,10 +36,10 @@ final class AgvnGodotReason {
     }
 
     /**
-     * Adds the reason to {@code box}, which says {@code text}: "Cách chạy" of a game that has only Windows, or the
+     * Adds the reason to {@code box}: "Cách chạy" of a game that has only Windows, or the
      * {@code preview} of one that will run there. The game's pack is read off the main thread.
      */
-    static void explain(Activity a, GameExeResolver.Engine engine, File exe, AlertDialog box, String text, boolean preview) {
+    static void explain(Activity a, GameExeResolver.Engine engine, File exe, AlertDialog box, boolean preview) {
         if (engine != GameExeResolver.Engine.GODOT) return;
         AgvnImportDialog.IO.execute(() -> {
             try {
@@ -47,9 +47,7 @@ final class AgvnGodotReason {
                 if (why == 0) return; // it could run on "Chạy nhẹ": its profile or the player says Windows
                 String reason = preview ? "\n" + a.getString(R.string.agvn_nc_godot_on_windows, a.getString(why))
                         : "\n\n" + a.getString(why);
-                a.runOnUiThread(() -> {
-                    if (box.isShowing()) box.setMessage(text + reason);
-                });
+                a.runOnUiThread(() -> AgvnImportDialog.add(box, reason));
             } catch (RuntimeException e) {
                 Log.w("AGVN", "Godot game not read", e);
             }

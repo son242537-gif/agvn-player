@@ -4,11 +4,16 @@
  * passes it on to one Discord channel through a webhook kept here as the secret DISCORD_WEBHOOK. The webhook is never
  * in the APK: anyone holding it can flood the channel or delete the webhook. Nothing is stored here.
  *
- * Request: POST /, body = the zip, headers X-AGVN-Game, X-AGVN-App, X-AGVN-Device, X-AGVN-Note (each UTF-8,
- * percent-encoded). Answers 200 "ok", or 4xx/5xx with a short reason the app shows the player.
+ * Request: POST /, body = the zip, headers X-AGVN-Game, X-AGVN-App, X-AGVN-Device, X-AGVN-Note and X-AGVN-Summary
+ * (each UTF-8, percent-encoded; apps before the code of a log send no summary). Answers 200 "ok <code>": the code is in
+ * the channel's message too, the player gives it to support and support searches the channel for it. Those older apps
+ * read the status alone. Or 4xx/5xx with a short reason.
  */
 export const MAX_BYTES = 9 * 1024 * 1024; // Discord takes files up to 10 MB
-export const PER_HOUR = 6; // sends from one address
+const MESSAGE_CHARS = 2000; // and a message of up to this many characters
+// Logs an hour. From one address: the phones of one mobile network or one home can share it, so a few players' logs must
+// fit in. From everyone together: a flood from many addresses must not fill the channel.
+export const PER_HOUR = 30, ALL_PER_HOUR = 200;
 
 export default {
   async fetch(request, env) {
@@ -20,30 +25,56 @@ function text(status, body) {
   return new Response(body, { status, headers: { 'content-type': 'text/plain; charset=utf-8' } });
 }
 
-/** A header's text for the Discord message: decoded, one line, no mentions or code marks, at most max characters. */
-export function clean(value, max) {
-  if (!value) return '';
-  let s = value;
+function decoded(value) {
   try {
-    s = decodeURIComponent(value);
+    return decodeURIComponent(value || '');
   } catch (e) {
-    // not percent-encoded: taken as it is
+    return value; // not percent-encoded: taken as it is
   }
+}
+
+function tidy(s, max) {
   s = s.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/[`@]/g, "'").trim();
   return s.length > max ? s.slice(0, max) + '…' : s;
 }
 
+/** A header's text for the Discord message: decoded, one line, no mentions or code marks, at most max characters. */
+export function clean(value, max) {
+  return tidy(decoded(value), max);
+}
+
+/** As clean, for the summary: its lines stay lines, as many as fit whole into max characters. */
+export function cleanLines(value, max) {
+  let all = '';
+  for (const line of decoded(value).split('\n')) {
+    const s = tidy(line, 300);
+    if (!s) continue;
+    if (all.length + s.length + 1 > max) break;
+    all += (all ? '\n' : '') + s;
+  }
+  return all;
+}
+
+// no letter or digit that reads as another (0 O, 1 I L), and no vowel, so that it spells no word
+const CODE = '23456789BCDFGHJKMNPQRSTVWXYZ';
+
+/** The code of a log: six characters, one of 480 million. */
+export function newCode() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(6)), b => CODE[b % CODE.length]).join('');
+}
+
 /**
- * True while this address has sent fewer than PER_HOUR logs this hour; a cache that fails lets the log through. The
- * count is kept in Cloudflare's cache under an address of this site (origin), which no browser can read: every
- * request to the site comes here first.
+ * True while fewer than max logs came this hour from who (an address, or 'all'); a cache that fails lets the log
+ * through. The count is kept in Cloudflare's cache under an address of this site (origin), which no browser can read:
+ * every request to the site comes here first. Each data centre has a cache of its own, so players far apart are counted
+ * apart.
  */
-export async function allow(cache, origin, ip, now) {
+export async function allow(cache, origin, who, max, now) {
   try {
-    const key = origin + '/__rate/' + encodeURIComponent(ip) + '/' + Math.floor(now / 3600000);
+    const key = origin + '/__rate/' + encodeURIComponent(who) + '/' + Math.floor(now / 3600000);
     const hit = await cache.match(key);
     const count = hit ? Number(await hit.text()) || 0 : 0;
-    if (count >= PER_HOUR) return false;
+    if (count >= max) return false;
     await cache.put(key, new Response(String(count + 1), { headers: { 'cache-control': 'max-age=3600' } }));
   } catch (e) {
     // no cache here (a preview, workers.dev): not a reason to lose a player's log
@@ -67,20 +98,31 @@ export async function handle(request, env, io) {
   if (length > MAX_BYTES) return text(413, 'tệp nhật ký lớn hơn 9 MB');
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
   const origin = new URL(request.url).origin;
-  if (!(await allow(io.cache, origin, ip, io.now))) return text(429, 'máy này đã gửi nhiều lần, thử lại sau một giờ');
+  if (!(await allow(io.cache, origin, ip, PER_HOUR, io.now))) {
+    return text(429, 'mạng này đã gửi nhiều lần, thử lại sau một giờ');
+  }
   const body = new Uint8Array(await request.arrayBuffer());
   if (body.length > MAX_BYTES) return text(413, 'tệp nhật ký lớn hơn 9 MB');
   if (body.length < 22 || body[0] !== 0x50 || body[1] !== 0x4b) return text(400, 'không phải tệp nhật ký (.zip)');
+  // last, so what was refused above uses up nothing of what everyone shares
+  if (!(await allow(io.cache, origin, 'all', ALL_PER_HOUR, io.now))) {
+    return text(429, 'trạm vừa nhận quá nhiều nhật ký, thử lại sau một giờ');
+  }
 
   const game = clean(request.headers.get('x-agvn-game'), 80);
   const app = clean(request.headers.get('x-agvn-app'), 40);
   const device = clean(request.headers.get('x-agvn-device'), 120);
-  const note = clean(request.headers.get('x-agvn-note'), 500);
-  const lines = ['**' + (game || 'Không rõ game') + '**', 'App: ' + (app || '?') + ' · Máy: ' + (device || '?')];
+  const note = clean(request.headers.get('x-agvn-note'), 600);
+  const code = newCode();
+  const lines = ['**' + (game || 'Không rõ game') + '**', 'Mã nhật ký: ' + code,
+    'App: ' + (app || '?') + ' · Máy: ' + (device || '?')];
   if (note) lines.push('Ghi chú: ' + note);
+  let content = lines.join('\n');
+  const summary = cleanLines(request.headers.get('x-agvn-summary'), MESSAGE_CHARS - content.length - 10);
+  if (summary) content += '\n```\n' + summary + '\n```';
 
   const form = new FormData();
-  form.append('payload_json', JSON.stringify({ content: lines.join('\n'), allowed_mentions: { parse: [] } }));
+  form.append('payload_json', JSON.stringify({ content, allowed_mentions: { parse: [] } }));
   form.append('files[0]', new Blob([body], { type: 'application/zip' }), fileName(game, io.now));
   let sent;
   try {
@@ -89,5 +131,5 @@ export async function handle(request, env, io) {
     return text(502, 'không tới được Discord');
   }
   if (!sent.ok) return text(502, 'Discord trả lỗi ' + sent.status);
-  return text(200, 'ok');
+  return text(200, 'ok ' + code);
 }

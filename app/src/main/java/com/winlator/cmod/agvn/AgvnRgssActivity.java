@@ -16,6 +16,7 @@ import com.winlator.cmod.agvn.sdl.SDLSurface;
 import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
+import java.util.function.Consumer;
 
 /**
  * Plays an RPG Maker XP/VX/VX Ace game on "Chạy nhẹ" ({@link AgvnRgssGame}) with mkxp-z (libmkxp-z.so, built by
@@ -135,6 +136,14 @@ public class AgvnRgssActivity extends SDLActivity {
         return true;
     }
 
+    /**
+     * Keeps the orientation the manifest sets, or "Xoay dọc" ({@link AgvnUpright}), as Ren'Py's screen does. SDL asks for
+     * any as the game's window opens: held upright the phone turned the game, with the wide screen's keys tiny over it.
+     */
+    @Override
+    public void setOrientationBis(int w, int h, boolean resizable, String hint) {
+    }
+
     /** mkxp-z's own box, in English and with only an OK: an error it has written down is told by {@link #finish}. */
     @Override
     public int messageboxShowMessageBox(int flags, String title, String message, int[] buttonFlags, int[] buttonIds,
@@ -177,6 +186,17 @@ public class AgvnRgssActivity extends SDLActivity {
         @Override
         public void quit() {
             nativeSendQuit(); // as when a PC window is closed
+        }
+
+        @Override
+        public boolean canTurn() {
+            return true;
+        }
+
+        /** RPG Maker's 4:3; a game's own wider picture has all of the width in it too. */
+        @Override
+        public void askPicture(Consumer<Float> told) {
+            told.accept(4 / 3f);
         }
 
         @Override

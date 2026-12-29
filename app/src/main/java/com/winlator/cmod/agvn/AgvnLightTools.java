@@ -12,13 +12,14 @@ import com.winlator.cmod.core.AppUtils;
 import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
+import java.util.function.Consumer;
 
 /**
  * The toolkit of a "Chạy nhẹ" game, as Windows games have it: the on-screen keys of the game type
  * ({@link AgvnLightKeys}), the ⌨ ✎ 👁 ☰ bar at the top ({@link AgvnLightBar}), the menu Back opens
  * ({@link AgvnLightMenu}), moving, changing, adding and deleting keys ({@link AgvnLightEditor}) and the HUD
  * ({@link AgvnLightHud}). Each game can have a key set of its own ({@link AgvnLightPrefs#layout}), edited from the
- * bar's ✎. [🗂] loads and saves key sets ({@link AgvnLightSets}).
+ * bar's ✎. [🗂] loads and saves key sets ({@link AgvnLightSets}), [⇄] puts keys to read with at the other side.
  * The runner (Ren'Py, RPG Maker XP/VX/VX Ace, Godot, HTML) is the {@link Host}. All calls on the UI thread.
  */
 public final class AgvnLightTools implements AgvnPadPlay.Keys {
@@ -75,6 +76,39 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
         /** "Tua nhanh": the game runs {@code speed} times as fast from now on; 1 is its own speed. */
         default void fastForward(int speed) {}
+
+        /** True for an engine that saves, loads and goes on by itself at a key ({@link AgvnReadingKeys}). */
+        default boolean canRead() {
+            return false;
+        }
+
+        /** One of those keys was tapped; {@link AgvnReadingKeys#said} takes the answer. */
+        default void read(String key) {}
+
+        /**
+         * True for an engine that can wait without stopping, and does while the player is in the menu or changes the
+         * keys ({@link AgvnLightTools#waiting}). The others would have to stop as when the app is left, which costs
+         * some phones the picture or the sound.
+         */
+        default boolean canPause() {
+            return false;
+        }
+
+        /** The game stands still from now on, or goes on. Also told what already is. */
+        default void pause(boolean on) {}
+
+        /** True for a game that may walk aslant with two arrows down at once; RPG Maker walks in four directions. */
+        default boolean eightWay() {
+            return false;
+        }
+
+        /** True for a runner whose game can be played on an upright phone ({@link AgvnUpright}). */
+        default boolean canTurn() {
+            return false;
+        }
+
+        /** Tells how wide the game's picture is for its height; 0 while it has none, or none with a shape of its own. */
+        default void askPicture(Consumer<Float> told) {}
     }
 
     final Activity activity;
@@ -90,13 +124,19 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     final AgvnLightKeys keys;
     /** "Tua nhanh"; null for a runner without it. */
     final AgvnFastKey fast;
+    /** "Lưu", "Tải" and "Tự chạy"; null for a runner without them. */
+    final AgvnReadingKeys reading;
     /** Takes the keys off the screen while a gamepad plays. */
     final AgvnPadPlay pad;
     private final AgvnLightHud hud;
-    private final AgvnLightBar bar;
+    final AgvnLightBar bar;
     private final AgvnLightMenu menu;
     final AgvnLightSlow slow;
     private final AgvnTouchSplit split;
+    /** "Phóng to bằng hai ngón". */
+    final AgvnZoomView zoom;
+    /** "Xoay dọc"; null for a runner without it. */
+    final AgvnUpright upright;
     private final AgvnLightEditor editor = new AgvnLightEditor(this);
     private final AgvnLightSets sets = new AgvnLightSets(this);
 
@@ -112,6 +152,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         layout = AgvnLightLayout.parse(kind, json != null ? json : "{}", host.runner());
         boolean made = prefs.layoutBase(game) == pick.id && AgvnLightPick.ownIsNewest(prefs.layoutAt(game), pick.editedMs);
         boolean own = made && layout.load(prefs.layout(game)); // made from this pick, which was not saved again since
+        if (own && !layout.toJson().equals(prefs.layout(game))) prefs.setLayout(game, layout.toJson(), pick.id); // of 0.1.148: "Giữ" too
         if (!made && pick.id != AgvnLightPick.OFF) AgvnLightSets.keep(activity, prefs, game, this.gameName); // not lost
         if (!own && pick.json == null) layout.apply(prefs.positions(kind)); // else the places of AGVN 0.1.6-0.1.8
         if (!own) host.addKeys(layout); // an HTML game's right mouse button
@@ -124,24 +165,44 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
             }
             if (!offered) prefs.setFastOffered(game);
         }
+        reading = host.canRead() ? new AgvnReadingKeys(this) : null;
+        if (reading != null && pick.id != AgvnLightPick.OFF) reading.start(own);
+        layout.extra = set -> { // "Mặc định", and a set loaded with [🗂]: as the game's next start has them
+            host.addKeys(set);
+            if (fast != null) AgvnFastForward.add(set, activity.getString(R.string.agvn_light_fast_forward));
+            if (reading != null) reading.add(set);
+        };
         if (pick.id != prefs.lastPick(game)) prefs.picked(game, pick.id);
         keys = new AgvnLightKeys(activity, layout, (binding, down) -> {
-            if (!AgvnFastForward.BINDING.equals(binding)) host.binding(binding, down);
-            else if (fast != null) fast.key(down);
+            if (AgvnFastForward.BINDING.equals(binding)) {
+                if (fast != null) fast.key(down);
+            } else if (AgvnReadingKeys.is(binding)) {
+                if (down && reading != null) host.read(binding);
+            } else {
+                host.binding(binding, down);
+            }
         });
+        keys.eightWay = host.eightWay();
+        keys.vibrates = AgvnKeyVibration.on(activity, prefs);
         keys.setAlpha(prefs.opacity());
         keys.setVisibility(pick.id == AgvnLightPick.OFF || prefs.keysHidden(game) ? View.GONE : View.VISIBLE);
         activity.addContentView(keys, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         split = new AgvnTouchSplit(keys, layout);
+        zoom = new AgvnZoomView(activity, true, this::waiting);
         hud = new AgvnLightHud(activity, host);
         bar = new AgvnLightBar(this);
         menu = new AgvnLightMenu(this, this.gameName);
         if (prefs.hud()) hud.start();
         bar.update(keysShown());
+        upright = host.canTurn() ? new AgvnUpright(this) : null;
         pad = new AgvnPadPlay(this, prefs.padKeys(game));
         pad.watch(activity, true);
         slow = new AgvnLightSlow(activity, host); // "Tự sửa lỗi": a game slow for a minute says why
         slow.start();
+        // an engine that waits goes on by itself once a dialog or another app's window gives the focus back
+        keys.getViewTreeObserver().addOnWindowFocusChangeListener(focused -> {
+            if (focused) host.pause(waiting());
+        });
     }
 
     /** Puts the toolkit on the game screen: {@code kind} is the game type of {@link AgvnLayouts} (VN or RPG). */
@@ -152,7 +213,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
     /** A touch of the game's screen: each finger to the keys or to the game, as it landed ({@link AgvnTouchSplit}). */
     boolean dispatchTouch(MotionEvent event, AgvnTouchSplit.Rest rest) {
-        return split.dispatch(event, rest, keysShown() && !editor.active());
+        return split.dispatch(event, e -> zoom.dispatch(e, rest::dispatch), keysShown() && !editor.active());
     }
 
     /** Back: ends editing, else closes the menu, else opens it. Always handled. */
@@ -170,6 +231,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         hud.stop();
         slow.stop();
         pad.watch(activity, false);
+        if (upright != null) upright.keep();
         if (activity.isFinishing()) AgvnLightSession.ended(activity); // before the library comes back and reads it
     }
 
@@ -181,13 +243,21 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
     void openMenu() {
         if (editor.active()) editor.finish();
+        keys.releaseAll(); // also the ones a tap left down ("Giữ")
         bar.suspend();
         menu.open(keysShown(), prefs.opacity(), prefs.hud());
+        host.pause(true);
     }
 
     /** The menu closed (by a choice, Back or a tap beside it). */
     void menuClosed() {
+        host.pause(false);
         bar.reveal();
+    }
+
+    /** The player is in the menu or changes the keys, and cannot play. */
+    boolean waiting() {
+        return menu.isOpen() || editor.active();
     }
 
     boolean keysShown() {
@@ -225,9 +295,31 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         AppUtils.showToast(activity, keysShown() ? R.string.agvn_controls_shown : R.string.agvn_controls_hidden);
     }
 
+    /** [⇄]: the reading keys at the other side of the screen, from now on in this game. */
+    void flip() {
+        keys.releaseAll();
+        AgvnReadingKeys.flip(layout);
+        keepKeys();
+    }
+
+    /** The keys on the screen, as the player arranged them, are the game's own from now on. */
+    void keepKeys() {
+        prefs.setLayout(isUpright() ? AgvnUpright.KEYS + game : game, layout.toJson(), pick.id);
+    }
+
+    /** The screen is upright, and the keys are the ones for it. */
+    boolean isUpright() {
+        return upright != null && upright.now();
+    }
+
     void setOpacity(float opacity) {
         prefs.setOpacity(opacity);
         keys.setAlpha(prefs.opacity());
+    }
+
+    void setVibrates(boolean on) {
+        prefs.setVibrates(on);
+        keys.vibrates = on;
     }
 
     void setHud(boolean on) {
@@ -248,6 +340,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         if (fast != null) fast.stop(); // its sign is where the editor's [Xong] is on a narrow screen
         pad.over();
         editor.start();
+        host.pause(true);
     }
 
     /** [🗂]: the game's key sets, to load one or save the keys on screen ({@link AgvnLightSets}). */
@@ -259,6 +352,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
     /** The editor is done: the keys show again at the player's opacity, with the bar. */
     void editEnded() {
+        host.pause(false);
         keys.setAlpha(prefs.opacity());
         prefs.setKeysHidden(game, false);
         bar.update(true);

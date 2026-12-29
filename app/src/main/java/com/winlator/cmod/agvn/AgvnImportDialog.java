@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.provider.Settings;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -29,6 +30,12 @@ public final class AgvnImportDialog {
     static final ExecutorService IO = Executors.newSingleThreadExecutor();
 
     private AgvnImportDialog() {}
+
+    /** Adds {@code more} to what {@code box} says, if it still shows: several looks at the game's files end after it opened. */
+    static void add(AlertDialog box, String more) {
+        TextView said = box.findViewById(android.R.id.message);
+        if (box.isShowing() && said != null) said.append(more);
+    }
 
     public static void show(MainActivity activity) {
         if (AgvnGameImporter.storageBlocked()) {
@@ -82,8 +89,8 @@ public final class AgvnImportDialog {
      * Settings preview for one game ({@code variant}: its exe when the folder holds several games or it was picked by
      * hand, else null); {@code onImported} runs after a successful import.
      */
-    private static void preview(MainActivity activity, File gameDir, String variant, DeviceTier tier,
-                                AgvnLibraryIndex.Existing existing, Runnable onImported) {
+    static void preview(MainActivity activity, File gameDir, String variant, DeviceTier tier,
+                        AgvnLibraryIndex.Existing existing, Runnable onImported) {
         AgvnGameImporter.Candidate candidate;
         try {
             candidate = AgvnGameImporter.load(gameDir, AgvnProfileCatalog.get(activity), variant);
@@ -122,10 +129,9 @@ public final class AgvnImportDialog {
         }
         if (!candidate.wrong.isEmpty())
             msg.append('\n').append(activity.getString(R.string.agvn_nc_profile_wrong, String.join(", ", candidate.wrong))).append('\n');
-        String text = msg.toString().trim();
         AlertDialog box = new AlertDialog.Builder(activity)
                 .setTitle(p.name)
-                .setMessage(text)
+                .setMessage(msg.toString().trim())
                 .setPositiveButton(existing != null ? R.string.agvn_import_update : R.string.agvn_import_confirm,
                         // AGVN: a second copy of a game the library has is asked about first (AgvnImportTwin)
                         (d, w) -> AgvnImportTwin.ask(activity, candidate, existing, () -> AgvnImportFilms.ask(activity, candidate, choose,
@@ -135,8 +141,10 @@ public final class AgvnImportDialog {
                                 chosen -> preview(activity, gameDir, variant, chosen != null ? chosen : DeviceTierManager.detect(activity), existing, onImported)))
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();
-        if (light == null) AgvnGodotReason.explain(activity, candidate.engine, new File(gameDir, candidate.exe), box, text, true);
-        AgvnRenpy7Default.look(activity, candidate, existing != null, box, text);
+        if (light == null) AgvnGodotReason.explain(activity, candidate.engine, new File(gameDir, candidate.exe), box, true);
+        AgvnRenpy7Default.look(activity, candidate, existing != null, box);
+        // a guess whether the phone can run it; a player who has the game already knows better
+        if (existing == null) AgvnGameFit.tell(activity, candidate, box);
     }
 
     /**
@@ -165,10 +173,9 @@ public final class AgvnImportDialog {
                 if (container == null) throw new IllegalStateException(activity.getString(R.string.agvn_import_no_container));
                 FileManagerFragment.ensureExternalStorageMapped(container, exe); // a memory card's game: its drive letter
                 File made = AgvnGameImporter.importGame(activity, container, candidate, tier);
-                if (older != null) {
-                    AgvnGameVersions.copyFolderSaves(activity, older, new com.winlator.cmod.container.Shortcut(container, made));
-                    olderName = older.name;
-                }
+                // "both use the same saves" is said only when it is so
+                if (older != null && AgvnGameVersions.copyFolderSaves(activity, older,
+                        new com.winlator.cmod.container.Shortcut(container, made))) olderName = older.name;
             } catch (Exception e) {
                 error = e;
             }

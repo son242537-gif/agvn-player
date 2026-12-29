@@ -13,6 +13,8 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnLibraryList
+import com.winlator.cmod.agvn.AgvnPlayTime
 import com.winlator.cmod.ui.LibraryToolbarActions
 import com.winlator.cmod.ui.applyAppFullscreen
 import com.winlator.cmod.ui.theme.WinZTheme
@@ -23,13 +25,19 @@ data class LibraryItem(
     val id: String,
     val shortcutPath: String,
     val name: String,
-    val containerName: String,
+    /** AGVN: it runs with "Chạy nhẹ", not in Windows. */
+    val light: Boolean,
     val coverPath: String?,
     val bannerPath: String?,
     val iconPath: String?,
     val fallbackIcon: Bitmap?,
     val favorite: Boolean,
-    val lastRunAt: Long
+    val lastRunAt: Long,
+    /** AGVN: the game's id, "" for a card that has none yet, and how long it was played, in ms. */
+    val uuid: String,
+    val playTime: Long,
+    /** AGVN: when it came to the library, 0 for a game from before days were kept. */
+    val addedAt: Long
 )
 
 @Stable
@@ -47,7 +55,7 @@ class LibraryComposeController internal constructor(
     private val context: Context,
     private val items: MutableState<List<LibraryItem>>,
     private val grid: MutableState<Boolean>,
-    private val query: MutableState<String>,
+    private val list: AgvnLibraryList,
     private val selectedShortcutPath: MutableState<String?>
 ) {
     private val statePreferences = context.getSharedPreferences("library_compose_state", Context.MODE_PRIVATE)
@@ -55,11 +63,12 @@ class LibraryComposeController internal constructor(
     private val mainHandler = Handler(Looper.getMainLooper())
 
     fun setItems(value: List<LibraryItem>) {
-        val snapshot = value.toList()
+        val known = items.value.associate { it.id to it.playTime }
+        val snapshot = value.map { it.copy(playTime = known[it.id] ?: 0) }
         items.value = snapshot
         val generation = metadataGeneration.incrementAndGet()
         Thread {
-            val resolved = resolveLibraryEnvironmentLabels(context, snapshot)
+            val resolved = snapshot.map { it.copy(playTime = AgvnPlayTime.of(context, it.uuid, it.name).time) }
             mainHandler.post {
                 if (metadataGeneration.get() == generation) items.value = resolved
             }
@@ -67,7 +76,8 @@ class LibraryComposeController internal constructor(
     }
 
     fun setGridView(value: Boolean) { grid.value = value }
-    fun setSearchQuery(value: String?) { query.value = value?.trim().orEmpty() }
+    /** AGVN: the magnifier on the bar opens the search field and closes it. */
+    fun toggleSearch() = list.search(!list.searching)
 
     fun setSelectedShortcutPath(value: String?) {
         selectedShortcutPath.value = value
@@ -93,6 +103,7 @@ object LibraryComposeHost {
     const val ACTION_FAVORITE = "favorite"
     const val ACTION_QUALITY = "quality"
     const val ACTION_RUNNER = "runner" // AGVN: "Cách chạy"
+    const val ACTION_RENAME = "rename" // AGVN: "Đổi tên"
     const val ACTION_SAVE_PROFILE = "save_profile" // AGVN: "Lưu hồ sơ game"
     const val ACTION_SAVE_IMPORT = "save_import"
     const val ACTION_SAVE_EXPORT = "save_export"
@@ -112,7 +123,7 @@ object LibraryComposeHost {
 
         val items = mutableStateOf<List<LibraryItem>>(emptyList())
         val grid = mutableStateOf(initialGridView)
-        val query = mutableStateOf("")
+        val list = AgvnLibraryList(context)
         val selectedShortcutPath = mutableStateOf(
             context.getSharedPreferences("library_compose_state", Context.MODE_PRIVATE)
                 .getString("selected_shortcut_path", null)
@@ -121,7 +132,7 @@ object LibraryComposeHost {
             context.applicationContext,
             items,
             grid,
-            query,
+            list,
             selectedShortcutPath
         )
         val view = ComposeView(context).apply {
@@ -131,7 +142,7 @@ object LibraryComposeHost {
                     LibraryRootWithoutEmptyDescription(
                         items.value,
                         grid.value,
-                        query.value,
+                        list,
                         selectedShortcutPath,
                         callbacks
                     )

@@ -64,8 +64,9 @@ class Start(unittest.TestCase):
     def test_the_games_folder_becomes_argv(self):
         self.assertIsNone(agvn7.game_argv({}))
         self.assertEqual(agvn7.game_argv({"AGVN_RENPY_BASEDIR": "/sd/Game", "AGVN_RENPY_NAME": "MyGame"}),
-                         ["/sd/Game/MyGame.py", "/sd/Game"])
-        self.assertEqual(agvn7.game_argv({"AGVN_RENPY_BASEDIR": "/sd/Game"}), ["/sd/Game/main.py", "/sd/Game"])
+                         [os.path.join("/sd/Game", "MyGame.py"), "/sd/Game"])
+        self.assertEqual(agvn7.game_argv({"AGVN_RENPY_BASEDIR": "/sd/Game"}),
+                         [os.path.join("/sd/Game", "main.py"), "/sd/Game"])
 
     def test_the_quit_file_asks_the_game_once(self):
         posted = []

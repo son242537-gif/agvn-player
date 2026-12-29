@@ -15,12 +15,13 @@ import com.winlator.cmod.xenvironment.ImageFs;
 import java.io.File;
 
 /**
- * Runs right before a library game starts: unpacks Proton 10 for a game "Tự sửa lỗi" moves there
- * ({@link AgvnWine10Fix}), refreshes the Unreal Engine.ini overrides, asks about battery saver
+ * Runs right before a library game starts: looks at its card ({@link AgvnStartCard}), unpacks Proton 10 for a game "Tự
+ * sửa lỗi" moves there ({@link AgvnWine10Fix}), refreshes the Unreal Engine.ini overrides, asks about battery saver
  * ({@link AgvnPowerSave}), warns about game files that were copied only partly ({@link AgvnGameFilesCheck}) and
  * checks that enough RAM is free. When RAM is short the
  * player is asked to close other apps and re-check, or to play anyway.
  * AGVN never kills other apps itself (Android 14+ only lets an app kill its own processes anyway).
+ * Free RAM the app may not use ({@link AgvnRamLimit}) is said once for a game.
  */
 public final class PreLaunchCheck {
     private static final String TAG = "AGVN";
@@ -28,6 +29,7 @@ public final class PreLaunchCheck {
     private PreLaunchCheck() {}
 
     public static void run(Activity activity, Shortcut shortcut, Runnable launch) {
+        if (!AgvnStartCard.ready(activity, shortcut)) return; // its card is gone, or names no program to start
         Runnable checks = () -> {
             // what this very start runs it on; the game's file may hold no runner until then (AgvnLightRecheck)
             String runner = AgvnLightRecheck.runner(shortcut);
@@ -35,7 +37,8 @@ public final class PreLaunchCheck {
             // a game on EasyRPG Player that asks for an RTP the phone lacks is offered the download first
             AgvnEasyRpgRtp.prepare(activity, shortcut, runner, () -> checks(activity, shortcut, runner, start));
         };
-        AgvnWine10Fix.prepare(activity, shortcut, () -> AgvnWine11Fix.prepare(activity, shortcut, checks));
+        AgvnWine10Fix.prepare(activity, shortcut, () -> AgvnWine11Fix.prepare(activity, shortcut,
+                () -> AgvnFexNew.prepare(activity, shortcut, () -> AgvnSarek.prepare(activity, shortcut, checks))));
     }
 
     private static void checks(Activity activity, Shortcut shortcut, String runner, Runnable launch) {
@@ -43,21 +46,43 @@ public final class PreLaunchCheck {
         int pool = parseInt(shortcut.getExtra(AgvnGameImporter.EXTRA_TEXTURE_POOL, "0"));
         long requiredMb = RamGuard.getRequiredRamMb(runner, pool);
         AgvnPowerSave.ask(activity, () ->
-                AgvnGameFilesCheck.run(activity, shortcut, runner, () -> check(activity, requiredMb, launch)));
+                AgvnGameFilesCheck.run(activity, shortcut, runner, () -> check(activity, shortcut, requiredMb, launch)));
     }
 
-    private static void check(Activity activity, long requiredMb, Runnable launch) {
+    private static void check(Activity activity, Shortcut shortcut, long requiredMb, Runnable launch) {
         long available = RamGuard.getAvailableRamMb(activity);
         if (!RamGuard.needsCleanup(available, requiredMb)) {
-            launch.run();
+            checkLimit(activity, shortcut, requiredMb, launch);
             return;
         }
         Log.w(TAG, "pre-launch: " + available + " MB free, " + requiredMb + " MB wanted");
         new AlertDialog.Builder(activity)
                 .setTitle(R.string.agvn_prelaunch_title)
                 .setMessage(activity.getString(R.string.agvn_prelaunch_message, requiredMb, available))
-                .setPositiveButton(R.string.agvn_prelaunch_recheck, (d, w) -> check(activity, requiredMb, launch))
+                .setPositiveButton(R.string.agvn_prelaunch_recheck, (d, w) -> check(activity, shortcut, requiredMb, launch))
                 .setNeutralButton(R.string.agvn_prelaunch_play_anyway, (d, w) -> launch.run())
+                .setNegativeButton(R.string.agvn_cancel, null)
+                .show();
+    }
+
+    /**
+     * Enough RAM is free, but Android 17 may let the app use less than the game needs. Closing other apps does not change
+     * that and it is the same at every start, so it is said once, and not for a game that has run well here.
+     */
+    private static void checkLimit(Activity activity, Shortcut shortcut, long requiredMb, Runnable launch) {
+        long limit = AgvnRamLimit.limitMb(activity);
+        long left = limit < 0 ? requiredMb : AgvnRamLimit.leftMb(limit, AgvnMemoryProbe.read(new File("/proc/self/status")));
+        if (left >= requiredMb || AgvnGoodConfig.hasGood(AgvnGoodConfig.load(activity, shortcut))
+                || !DriverSafety.tell(activity.getSharedPreferences("agvn_ram_limit_told", Context.MODE_PRIVATE),
+                        shortcut.file.getPath(), requiredMb + " / " + limit)) {
+            launch.run();
+            return;
+        }
+        Log.w(TAG, "pre-launch: the app may use " + left + " MB more of " + limit + ", " + requiredMb + " MB wanted");
+        new AlertDialog.Builder(activity)
+                .setTitle(R.string.agvn_nc_ram_limit_title)
+                .setMessage(activity.getString(R.string.agvn_nc_ram_limit_message, requiredMb, left))
+                .setPositiveButton(R.string.agvn_prelaunch_play_anyway, (d, w) -> launch.run())
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();
     }
@@ -79,9 +104,9 @@ public final class PreLaunchCheck {
             File gameDir = new File(gameDirPath);
             String exe = shortcut.path.replace("\"", "");
             String relative = exe.startsWith(gameDir.getPath() + "/") ? exe.substring(gameDir.getPath().length() + 1) : exe;
-            boolean unpacked = unpacksBcn(ctx, shortcut);
+            int grows = bcnGrows(ctx, shortcut);
             int stepPool = parseInt(shortcut.getExtra(AgvnGameImporter.EXTRA_TEXTURE_POOL, "0"));
-            int pool = AgvnMemorySaver.ueTexturePool(stepPool, AgvnMemorySaver.ranOut(shortcut), unpacked);
+            int pool = AgvnMemorySaver.ueTexturePool(stepPool, AgvnMemorySaver.ranOut(shortcut), grows);
             File wineUser = new File(shortcut.container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
             for (File ini : UeIniWriter.apply(wineUser, UeIniWriter.projectName(gameDir, relative), UeIniWriter.overrides(profile, pool)))
                 Log.i(TAG, "Engine.ini updated (texture pool " + pool + " MB): " + ini);
@@ -90,12 +115,13 @@ public final class PreLaunchCheck {
         }
     }
 
-    /** True when the game's Vulkan driver, as it will really start, unpacks BCn textures ({@link AgvnBcn#unpacked}). */
-    static boolean unpacksBcn(Context ctx, Shortcut s) {
+    /** How much larger BCn textures get with the game's Vulkan driver, as it will really start ({@link AgvnBcn#grows}). */
+    static int bcnGrows(Context ctx, Shortcut s) {
         String config = AgvnFixes.driverConfig(s);
         String chosen = AgvnFixEdits.configValue(config, "version", ';');
         String driver = DriverSafety.resolveUsable(ctx, chosen.isEmpty() ? AgvnFixes.SYSTEM : chosen);
-        return AgvnBcn.unpacked(AgvnFixEdits.configValue(config, "bcnEmulation", ';'), driver);
+        return AgvnBcn.grows(AgvnFixEdits.configValue(config, "bcnEmulation", ';'),
+                AgvnFixEdits.configValue(config, "bcnEmulationType", ';'), driver);
     }
 
     private static int parseInt(String value) {

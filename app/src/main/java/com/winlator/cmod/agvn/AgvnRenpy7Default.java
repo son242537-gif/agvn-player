@@ -33,19 +33,17 @@ final class AgvnRenpy7Default {
     private AgvnRenpy7Default() {}
 
     /**
-     * As "Thêm game" shows {@code box}, which says {@code text}: looks through a new game's folder off the main thread,
+     * As "Thêm game" shows {@code box}: looks through a new game's folder off the main thread,
      * and says so when the game goes to "Chạy nhẹ". The import comes after it, as {@link AgvnImportDialog#IO} does one
      * thing at a time.
      */
-    static void look(Activity a, AgvnGameImporter.Candidate c, boolean inLibrary, AlertDialog box, String text) {
+    static void look(Activity a, AgvnGameImporter.Candidate c, boolean inLibrary, AlertDialog box) {
         if (!asks(ON, c, inLibrary)) return;
         AgvnImportDialog.IO.execute(() -> {
             try {
                 if (!AgvnRenpyGame.onRenpy7(a, c.gameDir) || !fits(c.gameDir)) return;
                 c.onRenpy7 = true;
-                a.runOnUiThread(() -> {
-                    if (box.isShowing()) box.setMessage(text + "\n" + a.getString(R.string.agvn_import_preview_html));
-                });
+                a.runOnUiThread(() -> AgvnImportDialog.add(box, "\n" + a.getString(R.string.agvn_import_preview_html)));
             } catch (RuntimeException e) {
                 Log.w("AGVN", "Ren'Py game not looked through", e);
             }

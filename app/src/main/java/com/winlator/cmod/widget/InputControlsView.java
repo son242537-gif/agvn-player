@@ -17,8 +17,6 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.os.Handler;
 import android.os.SystemClock;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.PointerIcon;
@@ -710,23 +708,14 @@ public class InputControlsView extends View {
                     float y = event.getY(actionIndex);
 
                     touchpadView.setPointerButtonLeftEnabled(true);
+                    // AGVN: the controls under the finger, or the nearest one it lands just beside
+                    java.util.List<ControlElement> under = com.winlator.cmod.agvn.AgvnKeyTouch.under(profile.getElements(), x, y);
                     for (ControlElement element : profile.getElements()) {
-                        if (element.handleTouchDown(pointerId, x, y)) {
+                        if (under.contains(element) && element.handleTouchDown(pointerId, x, y)) {
                             handled = true;
 
                             // Trigger haptic feedback for input controls
-                            if (hapticsEnabled) {
-                                Vibrator vibrator = (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
-                                if (vibrator != null && vibrator.hasVibrator()) {
-                                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                                        vibrator.vibrate(VibrationEffect.createOneShot(50, VibrationEffect.DEFAULT_AMPLITUDE));
-                                    } else {
-                                        vibrator.vibrate(50); // Legacy method for older Android versions
-                                    }
-
-                                }
-
-                            }
+                            if (hapticsEnabled) com.winlator.cmod.agvn.AgvnKeyTouch.tick(getContext()); // AGVN
                         }
                         if (element.getBindingAt(0) == Binding.MOUSE_LEFT_BUTTON) {
                             touchpadView.setPointerButtonLeftEnabled(false);
@@ -745,6 +734,10 @@ public class InputControlsView extends View {
                         handled = agvnWalk.move(pid, x, y); // AGVN
                         for (ControlElement element : profile.getElements()) {
                             if (element.handleTouchMove(pid, x, y)) handled = true;
+                        }
+                        if (com.winlator.cmod.agvn.AgvnKeyTouch.slide(profile.getElements(), pid, x, y)) { // AGVN: on to the next key
+                            handled = true;
+                            if (hapticsEnabled) com.winlator.cmod.agvn.AgvnKeyTouch.tick(getContext());
                         }
                         if (!handled) touchpadView.onTouchEvent(event);
                     }

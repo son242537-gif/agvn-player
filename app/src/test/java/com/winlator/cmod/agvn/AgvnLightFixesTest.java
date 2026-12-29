@@ -115,8 +115,8 @@ public class AgvnLightFixesTest {
     public void theBlackBarOffersItBeforeItChangesHowWineDraws() throws IOException {
         String bar = source("AgvnBlackScreen.java");
         assertTrue(bar.contains("AgvnFixes.Fix light = bigger == null && renpy == null ? itsLight : null;"));
-        assertTrue(bar.contains("boolean sync = bigger == null && renpy == null && light == null && AgvnPresentSync."));
-        assertTrue(bar.contains("boolean old = bigger == null && renpy == null && light == null && !sync;"));
+        assertTrue(bar.contains("AgvnFixes.Fix sync = bigger == null && renpy == null && light == null"));
+        assertTrue(bar.contains("boolean old = bigger == null && renpy == null && light == null && sync == null;"));
         List<String> black = catalog.byId("report-black").fixes;
         assertTrue("ANGLE keeps a Ren'Py game's saves: first here as there",
                 black.indexOf("renpy-angle") < black.indexOf("renpy-light"));

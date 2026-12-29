@@ -54,7 +54,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     private String compatJs;
     /** "Chạy bằng Windows" was picked: the Wine game now owns the keep-alive notification. */
     private boolean toWindows;
-    private AgvnLightTools tools;
+    AgvnLightTools tools;
     /** Requests to other hosts: a file of the game folder, else blocked ({@link AgvnHtmlOutside}). */
     private final AgvnHtmlOutside outside = new AgvnHtmlOutside();
     /** assets/agvn/html-keyboard.js, run on each page once loaded ({@link AgvnPageKeyboard}). */
@@ -221,6 +221,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         @Override
         public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
             if (tools != null && tools.fast != null) tools.fast.stop(); // a page loaded anew runs at its own speed
+            if (tools != null && tools.reading != null) tools.reading.said(AgvnReadingKeys.AUTO, "off"); // and waits for OK
         }
 
         @Override
@@ -290,20 +291,26 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         if (tools != null) tools.onPause();
-        if (webView != null) {
-            webView.onPause();
-            webView.pauseTimers();
-        }
+        pause(true);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (webView != null) {
+        if (tools == null || !tools.waiting()) pause(false); // else the page waits on behind the menu
+        if (tools != null) tools.onResume();
+    }
+
+    /** While the app is left and behind the menu the page waits: no frames, no timers, its last picture stays. */
+    void pause(boolean on) {
+        if (webView == null) return;
+        if (on) {
+            webView.onPause();
+            webView.pauseTimers();
+        } else {
             webView.onResume();
             webView.resumeTimers();
         }
-        if (tools != null) tools.onResume();
     }
 
     @Override

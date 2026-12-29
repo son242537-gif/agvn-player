@@ -25,6 +25,15 @@ public final class AgvnFitMath {
     private AgvnFitMath() {}
 
     /**
+     * True when no window is fitted by itself: the player has chosen (the game's extra agvnFit, {@code saved}), or there
+     * is no game ({@code null}). A container's desktop shows Wine's file manager, a small window next to the taskbar:
+     * drawn over the whole view it hid the taskbar and Start.
+     */
+    static boolean settled(String saved) {
+        return saved == null || !saved.isEmpty();
+    }
+
+    /**
      * True when a w x h window is another window than the one of size {@code refused} ("1280x720"): over a tenth off
      * either way. A fit refused for a maker's start menu says nothing about the game's window that follows it.
      */

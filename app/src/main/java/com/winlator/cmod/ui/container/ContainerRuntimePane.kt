@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnMoreList
 import com.winlator.cmod.agvn.AgvnScreenSize
 import com.winlator.cmod.box64.Box64PresetManager
 import com.winlator.cmod.container.ContainerManager
@@ -112,7 +113,7 @@ internal fun ContainerRuntimePane(
     var revision by remember { mutableStateOf(0) }
     var installing by remember { mutableStateOf<Set<String>>(emptySet()) }
     val scope = rememberCoroutineScope()
-    val catalog by produceState<SettingsCatalog?>(null, arm64, revision) {
+    val catalog by produceState<SettingsCatalog?>(null, arm64, revision, AgvnMoreList.VERSIONS.found, AgvnMoreList.DRIVERS.found) {
         value = loadSettingsCatalog(context, arm64, dxvkVersion, vkd3dVersion, fexVersion, boxVersion, driverVersion)
     }
 
@@ -214,7 +215,7 @@ internal fun ContainerRuntimePane(
                 SettingsDivider(); SettingToggle(stringResource(R.string.agvn_ui_container_disable_present_wait), disablePresentWait) { disablePresentWait = it; saveGraphics("disablePresentWait", if (it) "1" else "0") }
                 SettingsDivider(); SettingChoice(stringResource(R.string.agvn_ui_container_resource_type), resourceType, listOf("auto", "dmabuf", "ahb", "opaque")) { resourceType = it; saveGraphics("resourceType", it) }
                 SettingsDivider(); SettingChoice(stringResource(R.string.agvn_ui_container_bcn_emulation), bcnEmulation, listOf("none", "partial", "full", "auto")) { bcnEmulation = it; saveGraphics("bcnEmulation", it) }
-                SettingsDivider(); SettingChoice(stringResource(R.string.agvn_ui_container_bcn_type), bcnType, listOf("software", "compute")) { bcnType = it; saveGraphics("bcnEmulationType", it) }
+                SettingsDivider(); SettingChoice(stringResource(R.string.agvn_ui_container_bcn_type), bcnType, com.winlator.cmod.agvn.AgvnBcnLayer.TYPES) { bcnType = it; saveGraphics("bcnEmulationType", it) }
                 SettingsDivider(); SettingToggle(stringResource(R.string.agvn_ui_container_bcn_cache), bcnCache) { bcnCache = it; saveGraphics("bcnEmulationCache", if (it) "1" else "0") }
                 SettingsDivider(); SettingText(stringResource(R.string.agvn_ui_container_gpu_name), gpuName) { gpuName = it; saveGraphics("gpuName", it) }
                 SettingsDivider(); SettingText(stringResource(R.string.agvn_ui_container_vulkan_ext_disabled), blacklistedExtensions, 2) { blacklistedExtensions = it; saveGraphics("blacklistedExtensions", it.replace(" ", "")) }

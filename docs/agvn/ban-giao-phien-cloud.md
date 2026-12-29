@@ -1,4 +1,4 @@
-# Bàn giao cho phiên cloud kế tiếp (03/12/2026)
+# Bàn giao cho phiên cloud kế tiếp (03/12/2026, sửa lại nhánh và số bản ngày 29/12/2026)
 
 Anh Sơn đổi tài khoản Claude. Phiên mới không có ký ức của phiên này: mọi thứ cần biết nằm ở đây và trong các tài
 liệu được dẫn. `CLAUDE.md` vẫn là luật. Tệp `handoff-pc.md` là bàn giao cũ (30/09/2026) cho phiên chạy trên PC, không
@@ -7,8 +7,8 @@ phải tệp này.
 ## Cách làm việc với anh Sơn
 
 - **Từ 10/12/2026 (lời anh Sơn: "up bản mới bên nhánh Thử, đừng up nhánh chính"):** bản mới chuẩn bị xong thì đưa anh
-  lệnh có `-BanThu`. Chỉ đưa lệnh cho mọi máy khi anh bảo. Nhánh đang phát hành là `claude/cool-dijkstra-ejrgjn`;
-  bản cho mọi máy lúc đó là 0.1.126 (mã 140), bản thử trên GitHub còn là mã 131.
+  lệnh có `-BanThu`. Chỉ đưa lệnh cho mọi máy khi anh bảo. Tên nhánh phát hành và số bản đang đăng chỉ ghi ở một chỗ:
+  bảng trong mục "Nhánh và phiên bản".
 
 - Anh Sơn là người bảo trì, không phải lập trình viên. Xưng "em", gọi "anh", viết tiếng Việt thường, ngắn, không
   thuật ngữ khi không cần.
@@ -17,11 +17,14 @@ phải tệp này.
 - Anh nói **"up"** nghĩa là chuẩn bị phát hành:
   1. tăng `AGVN_VERSION_CODE` và `AGVN_VERSION_NAME` trong `gradle.properties`;
   2. viết `docs/agvn/release/ghi-chu-phat-hanh-v<bản>.txt` cho người chơi (UTF-8, LF, dòng cuối là
-     "Góp ý và báo lỗi: gửi nhật ký qua agvn.io.");
+     "Góp ý và báo lỗi: gửi nhật ký qua agvn.io."), và sửa số bản trong bảng ở mục "Nhánh và phiên bản";
   3. chạy đủ kiểm thử Java, Python, Ruby;
   4. commit "chore(release): prepare AGVN Player X (code N)", đẩy lên, rồi đưa anh khối lệnh PowerShell.
 - Script phát hành từ chối khi PC còn thiếu commit so với GitHub, khi mã phiên bản không lớn hơn bản đã đăng (tính cả
-  bản thử), và khi tag đã có. Nó chạy kiểm thử Java **trên Windows**.
+  bản thử), khi tag đã có, khi còn tệp chưa commit, và khi APK sai khoá, phình quá 15 MB hoặc bị Windows Defender báo.
+  Nó chạy mọi bài thử (Java, game web, Python) **trên Windows**: một bài hỏng là dừng. Đăng xong nó tải lại bản đó để
+  kiểm. Bản lỗi thì rút bằng `tools\agvn\rut-ban.ps1 -Ban <bản>`: chỉ cứu máy chưa cập nhật (xem
+  `cap-nhat-ung-dung.md`).
 - Anh đã dặn: "làm chậm mà chắc", và "đừng đợi anh nữa lâu quá". Việc nào không cần anh quyết thì cứ làm tiếp.
 - Luật anh nhắc nhiều lần: lỗi của app thì sửa app, không sửa game cho vừa app.
 
@@ -29,22 +32,28 @@ phải tệp này.
 
 | Thứ | Ở đâu |
 |---|---|
-| Nhánh phát hành (PC của anh đang theo nhánh này) | `claude/determined-heisenberg-b3f8co` |
-| Bản đã phát hành cho mọi máy | 0.1.118 (code 132), tag `v0.1.118`, anh đăng ngày 03/12/2026 |
-| Bản thử đang trên GitHub | 0.1.118 mã 131 (tag `ban-thu`), cùng nội dung với bản 132 |
-| Bản cho mọi máy đã chuẩn bị, **anh chưa đăng** | 0.1.119 (code 133) trên nhánh phát hành: RTP 2000/2003, C2, menu KiriKiri tiếng Việt, C1 bật. Chuẩn bị làm bản thử; ngày 03/12/2026 anh Sơn bảo đưa thẳng cho mọi máy ("cập nhật bản thật lên cùng ver bản thử"). Bản thử 133 chưa từng được đăng |
-| Bản phát hành `thanh-phan-1` | đã có đủ ba tệp: Proton 11.0-3, Proton 10.0-4, Wine Mono 9.3.1 |
+| Nhánh phát hành, chỉ một (PC của anh đang theo nhánh này) | `claude/determined-heisenberg-b3f8co` |
+| Bản đã phát hành cho mọi máy | 0.1.147 (mã 161), tag `v0.1.147`, anh đăng ngày 19/12/2026 |
+| Bản thử đang trên GitHub | 0.1.148 (mã 162), tag `ban-thu`, anh đăng ngày 22/12/2026 |
+| Bản đã chuẩn bị mà anh chưa đăng | không có; bản kế tiếp mang mã từ 163 trở lên, và nhẹ hơn khoảng 50 MB: đăng nó làm bản chính thì cùng lúc phải đổi dung lượng ghi ở hướng dẫn cài và trang tải, xem `cap-nhat-ung-dung.md`, mục "Link tải cho người chơi" |
+| Bản phát hành `thanh-phan-1` | có ba tệp: Proton 11.0-3, Proton 10.0-4, Wine Mono 9.3.1. Bản kế tiếp cần thêm hai tệp nhỏ, lệnh ở `thanh-phan-tai-khi-can.md` |
+| Bản phát hành `goi-nen-1` (hai gói nền để dựng app) | chưa có; cách làm ở `cap-nhat-ung-dung.md`, mục "Gói nền" |
 | Bản phát hành `ho-so-game` (danh sách cấu hình game, C2) | chưa có; anh tạo khi muốn đưa danh sách mới tới người chơi |
-| Bản dự phòng để quay về | `agvn/backup-0.1.115` |
-| `agvn/main` | cũ (`425772ef`); chỉ anh gộp qua PR, phiên cloud không đẩy thẳng |
+| Bản dự phòng để quay về | `agvn/backup-0.1.147` |
+| `agvn/main` | nhánh mặc định trên GitHub, dừng ở 11/12/2026 (`1c44db07`); chỉ anh đưa lên, phiên cloud không đẩy thẳng |
 
+- Bản nào đang đăng thì xem thẳng trên GitHub, đừng tin số chép tay:
+  `https://github.com/son242537-gif/agvn-player/releases/latest/download/agvn-update.txt` là bản cho mọi máy, thay
+  `latest/download` bằng `download/ban-thu` là bản thử.
+- Nhánh `claude/cool-dijkstra-ejrgjn`, dùng từ 10/12 tới 18/12, đã nằm trọn trong nhánh phát hành: đừng làm tiếp ở đó.
 - **Làm tiếp trên nhánh phát hành ở trên**, kể cả khi phiên mới được tạo với một nhánh `claude/...` khác: lấy nhánh
   đó về bằng tên (`git fetch origin claude/determined-heisenberg-b3f8co`). Nếu buộc phải dùng nhánh khác thì báo anh,
   vì PC của anh phải đổi nhánh theo.
-- Mỗi việc lớn làm trên nhánh riêng `agvn/pNN-<tên>` rồi gộp vào nhánh phát hành bằng `--no-ff`. Nhánh kế tiếp là
-  `agvn/p108-…`.
-- Lệnh anh chạy để đăng bản cho mọi máy (thêm `-BanThu` ở cuối là đăng bản thử). Script dừng và nhắc nếu
-  `thanh-phan-1` chưa có tệp Proton 11:
+- Mỗi việc lớn làm trên nhánh riêng `agvn/pNN-<tên>` rồi gộp vào nhánh phát hành bằng `--no-ff`. NN là số lớn nhất đã
+  dùng cộng một: `git fetch origin`, rồi `git branch -a --list "*agvn/p*"` (29/12/2026: PC của anh đã dùng tới `p145`,
+  nhiều nhánh chưa đẩy lên GitHub).
+- Lệnh anh chạy để đăng bản cho mọi máy (thêm `-BanThu` ở cuối là đăng bản thử, thêm `-TiLe 20` là báo cho 20% số máy
+  trước: mục "Ra bản từng đợt" trong `cap-nhat-ung-dung.md`). Script dừng và nhắc nếu `thanh-phan-1` còn thiếu tệp:
 
   ```powershell
   cd C:\AGVN\ap
@@ -52,9 +61,25 @@ phải tệp này.
   powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1
   ```
 
+### Nhánh mặc định trên GitHub (việc của anh Sơn)
+
+Ai mở kho, hay một phiên cloud mới, đều nhận nhánh mặc định. Nó đang là `agvn/main`, cũ hơn bản đang phát hành, nên
+phiên mới đọc phải tài liệu cũ. Đổi sang nhánh phát hành, chọn một trong hai cách:
+
+- Trên web: trang kho → Settings → General → mục "Default branch" → nút hai mũi tên → chọn
+  `claude/determined-heisenberg-b3f8co` → Update → "I understand, update the default branch".
+- Trên PC: `gh repo edit son242537-gif/agvn-player --default-branch claude/determined-heisenberg-b3f8co`.
+
+Muốn giữ `agvn/main` làm nhánh mặc định thì sau mỗi bản đưa nó lên bằng nhánh phát hành. Nó chưa có commit riêng nào,
+nên lệnh này chỉ đi tới, không mất gì; GitHub từ chối thì dừng lại, đừng thêm `--force`:
+`git push origin origin/claude/determined-heisenberg-b3f8co:agvn/main`.
+
 ## Trong bản 0.1.119 (mã 133, cho mọi máy theo lời anh Sơn ngày 03/12/2026) có gì
 
-Bốn mục, chưa mục nào chạy trên máy thật:
+Mục này và mục 0.1.118 bên dưới viết lúc ra hai bản đó, giữ lại để biết tính năng nào ở nhánh nào, tài liệu nào. Các bản
+sau: `docs/agvn/release/ghi-chu-phat-hanh-v<bản>.txt`, tóm tắt theo đợt ở `ROADMAP.md`.
+
+Bốn mục, lúc ra bản chưa mục nào chạy trên máy thật:
 
 | Mục | Nhánh | Tài liệu và các bước thử máy |
 |---|---|---|
@@ -83,10 +108,11 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 
 ## Đang chờ anh Sơn
 
-1. Cho em biết sáu mục C4, B4, B1, B3, B7, B5 của bản 0.1.118 (anh đã đăng cho mọi máy ngày 03/12/2026) chạy thế
-   nào trên máy. APK nặng hơn bản 0.1.117 khoảng 28 MB: 13 MB vì hai thư viện của B3, 15 MB vì engine KiriKiri của
-   B5; nếu anh muốn nhẹ lại, các thư viện đó chuyển được sang "tải khi cần" (C1). Proton 11 không làm APK nặng thêm.
-   Rồi đăng bản 0.1.119 (mã 133) cho mọi máy và thử bốn mục của nó.
+1. Cho em biết sáu mục C4, B4, B1, B3, B7, B5 của bản 0.1.118 và bốn mục của bản 0.1.119 (mọi máy đã có từ
+   03/12/2026) chạy thế nào trên máy. Mới thử trên POCO: B1 với một game (18/12), B4 và Ruby 1.8.7 của B3 với game tự
+   dựng (29/12), đều chạy. APK nặng hơn bản 0.1.117 khoảng 28 MB: 13 MB vì hai thư viện của B3, 15 MB vì engine
+   KiriKiri của B5; nếu anh muốn nhẹ lại, các thư viện đó chuyển được sang "tải khi cần" (C1). Proton 11 không làm
+   APK nặng thêm.
 2. Giấy phép RTP (`LICENSES.md`, mục "Gói RTP"): app lấy tệp ra khỏi bộ cài của hãng mà không chạy bộ cài. Em đọc đó
    là giải nén, không phải dịch ngược; anh chưa nói đồng ý hay không.
 3. Bộ dọn rác của Ruby và thanh ghi trên Android (`scripts/agvn/mkxp-z/old-ruby/README.md`, mục "Bộ dọn rác"). Đã đo
@@ -114,8 +140,8 @@ Kế hoạch chung và trạng thái từng mục A, B, C: [`hoc-tu-app-khac.md`
 
 ## Việc kế tiếp của phiên cloud (theo thứ tự)
 
-1. **Nghe phản hồi của bản 0.1.118** (mã 132, cho mọi máy), sửa trước. Cần quay về thì bản trước là tag `v0.1.117`
-   (cách làm: "Quay về bản cũ" trong `cap-nhat-ung-dung.md`).
+1. **Nghe phản hồi của bản đang phát hành** (bảng ở trên), sửa trước. Bản lỗi nặng thì rút rồi quay về bản dự phòng:
+   "Quay về bản cũ khi bản mới lỗi" trong `cap-nhat-ung-dung.md`.
 2. **B3 đã xong phần mã** (02/12/2026). Còn lại sau khi thử máy: các script nạp trước chưa có cho Ruby cũ (tìm tệp
    sai bảng mã, DLL của game trong `rescue`), và đo chỗ hở của bộ dọn rác trên Ruby 3.1.3 nếu anh muốn
    (`scripts/agvn/mkxp-z/old-ruby/README.md`).
@@ -163,12 +189,13 @@ Môi trường "AGVN" của tài khoản cũ không đi theo. Tài khoản mới
 
 ```bash
 export ANDROID_HOME=/opt/android-sdk
-./gradlew testReleaseUnitTest --no-daemon          # 919 bài, 14 bài tự bỏ qua; lần đầu của phiên mất khoảng 10 phút
-(cd tools/agvn/tests && for t in test_*.py; do python3 $t; done)
+./gradlew testReleaseUnitTest --no-daemon          # hơn 1.100 bài, khoảng 20 bài tự bỏ qua; lần đầu mất khoảng 10 phút
+python3 tools/agvn/chay-thu-nhe.py                  # mọi bài của game web, Ren'Py, bộ công cụ, bản dịch; hơn một phút
 for t in scripts/agvn/mkxp-z/test-agvn-*.rb; do ruby $t; done
-node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js mất khoảng 60 giây
 ```
 
+- GitHub tự chạy hai lệnh đầu mỗi lần đẩy mã lên nhánh `agvn/**` hoặc `claude/**` (`.github/workflows/tests.yml`).
+  Xem ở tab Actions của kho: dấu đỏ là có bài hỏng. Nó không dựng APK và không giữ khoá nào.
 - `mergeReleaseNativeLibs` không chạy được trên máy cloud (thiếu phần CMake). Để kiểm đóng gói, dùng
   `:app:mergeReleaseAssets` và `:app:mergeReleaseJniLibFolders`.
 - Kiểm thử với bộ cài RTP thật chỉ chạy khi đặt `AGVN_RTP_DOWNLOADS` (xem `tai-rtp-rpg-maker.md`).
@@ -207,7 +234,7 @@ node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js m
   (kênh chính đang ở 0.1.135): quay video, `libagvnfastdir.so` làm lại, zlib cho game web, `AgvnSilentStart`, hồ sơ
   rỗng, Proton 10 cho phim Electra.
 - **Chưa máy nào chạy:** quay video (0.1.141-0.1.142 chưa từng được đăng cả ở kênh thử), thư viện tra tệp mới trên
-  máy OPPO/OnePlus từng kẹt, zlib trên game thật. Quay về: nhánh `agvn/backup-0.1.115` (xem CLAUDE.md).
+  máy OPPO/OnePlus từng kẹt, zlib trên game thật.
 - Luật 10/12 vẫn giữ: bản mới lên kênh thử trước, lên mọi máy khi anh Sơn nói.
 
 ## 18/12/2026: 0.1.146 (mã 160) cho mọi máy

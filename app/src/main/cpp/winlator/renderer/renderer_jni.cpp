@@ -529,6 +529,15 @@ Java_com_winlator_cmod_widget_XServerView_nativeSetMagnifierZoom(JNIEnv *env, jo
         renderer.requestRenderer();
 }
 
+// AGVN: how far the magnifier and the keyboard move the picture (agvn/AgvnPictureShift)
+extern "C" JNIEXPORT void JNICALL
+Java_com_winlator_cmod_widget_XServerView_nativeSetPictureShift(JNIEnv *env, jobject thiz, jfloat x, jfloat y) {
+    renderer.pictureShiftX = x;
+    renderer.pictureShiftY = y;
+    if (!xserver.isDisplayX())
+        renderer.requestRenderer();
+}
+
 extern "C" JNIEXPORT void JNICALL
 Java_com_winlator_cmod_widget_XServerView_nativeSetUnviewableWMClass(JNIEnv *env, jobject thiz, jstring unviewableWMName) {
     const char *chars = env->GetStringUTFChars(unviewableWMName, nullptr);

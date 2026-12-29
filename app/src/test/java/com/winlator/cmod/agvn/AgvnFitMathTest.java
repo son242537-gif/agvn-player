@@ -17,6 +17,14 @@ public class AgvnFitMathTest {
     private static final int W = 2400, H = 1080; // a phone in landscape
 
     @Test
+    public void aContainersDesktopIsLeftAsItIs() {
+        assertTrue("no game: the file manager keeps its size, the taskbar and Start stay", AgvnFitMath.settled(null));
+        assertFalse("a game without a choice", AgvnFitMath.settled(""));
+        assertTrue("kept", AgvnFitMath.settled("1"));
+        assertTrue("undone", AgvnFitMath.settled("0"));
+    }
+
+    @Test
     public void smallFramesAndCutOffWindows() {
         assertEquals(AgvnFitMath.SMALL, AgvnFitMath.verdict(0, 0, 640, 480, 1280, 720)); // an old game on "Cao"
         assertEquals(AgvnFitMath.OVERFLOW, AgvnFitMath.verdict(0, 0, 1280, 720, 854, 480)); // a fixed 720p window on "Thấp"

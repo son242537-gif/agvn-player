@@ -51,7 +51,7 @@ final class AgvnPartDialog {
         long need = need(part.size, AgvnParts.partFile(a, part).length(), unpacked);
         long free = a.getFilesDir().getUsableSpace();
         if (free < need) {
-            tell(a, a.getString(R.string.agvn_part_no_space, part.name, size(a, need), size(a, free)));
+            tell(a, a.getString(R.string.agvn_part_no_space, part.name(a), size(a, need), size(a, free)));
             return false;
         }
         if (!ask(a, part)) {
@@ -64,7 +64,7 @@ final class AgvnPartDialog {
         TextView[] text = {null};
         a.runOnUiThread(() -> {
             if (a.isFinishing() || a.isDestroyed()) return;
-            AlertDialog.Builder b = new AlertDialog.Builder(a, THEME).setTitle(part.name);
+            AlertDialog.Builder b = new AlertDialog.Builder(a, THEME).setTitle(part.name(a));
             int pad = (int) (20 * a.getResources().getDisplayMetrics().density);
             LinearLayout layout = new LinearLayout(b.getContext());
             layout.setOrientation(LinearLayout.VERTICAL);
@@ -98,7 +98,7 @@ final class AgvnPartDialog {
             return false;
         } catch (IOException e) {
             Log.w(TAG, part.file + " not downloaded", e);
-            tell(a, a.getString(why(e), part.name, e instanceof AgvnPartFetch.Refused
+            tell(a, a.getString(why(e), part.name(a), e instanceof AgvnPartFetch.Refused
                     ? ((AgvnPartFetch.Refused) e).status : 0));
             return false;
         } finally {
@@ -147,9 +147,10 @@ final class AgvnPartDialog {
                 answered.countDown();
                 return;
             }
-            String message = a.getString(R.string.agvn_part_ask, part.name, size(a, part.size));
+            String message = a.getString(part.label == 0 ? R.string.agvn_part_ask : R.string.agvn_nc_part_ask,
+                    part.name(a), size(a, part.size));
             if (metered(a)) message += "\n\n" + a.getString(R.string.agvn_part_metered);
-            new AlertDialog.Builder(a, THEME).setTitle(part.name).setMessage(message)
+            new AlertDialog.Builder(a, THEME).setTitle(part.name(a)).setMessage(message)
                     .setPositiveButton(R.string.agvn_part_download, (d, w) -> yes[0] = true)
                     .setNegativeButton(R.string.agvn_update_later, null)
                     .setOnDismissListener(d -> answered.countDown())

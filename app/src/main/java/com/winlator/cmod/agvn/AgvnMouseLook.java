@@ -21,7 +21,8 @@ import java.util.function.LongSupplier;
  * Escape (Unity 2022.3, Adreno 830, 27/10/2026) clipped the cursor to (640,360) and its camera did not follow the
  * finger. While the game holds the cursor, a finger's move goes to the game as that movement instead: as SendInput
  * by agvn-winhandler.exe (raw input, DirectInput and the cursor's messages alike), else from where the game put the X
- * pointer. A game holds the cursor when agvn-winhandler.exe says so (the cursor hidden and clipped,
+ * pointer. A game holds the cursor when Wine's driver says that it clipped it to a point ({@link #clipped}), when
+ * agvn-winhandler.exe says so (the cursor hidden and clipped,
  * {@link #reported}), or when it puts the pointer back on one point again and again ({@link #warped}), as games that
  * read the mouse through the cursor do; such a game holds it until it shows its cursor again, not only while it warps:
  * it puts the pointer back only after a move, so the first touch after a pause jumped to the finger and the camera
@@ -44,6 +45,7 @@ public final class AgvnMouseLook {
     private final BooleanSupplier cursorHidden;
     private final LongSupplier clock;
     private volatile int reported;
+    private volatile boolean clipped;
     private volatile IntConsumer onText;
     private int lastX, lastY, warpX, warpY, warpCount;
     private boolean dragging;
@@ -87,6 +89,24 @@ public final class AgvnMouseLook {
     }
 
     /**
+     * Wine holds the cursor at (x, y) for the game: its driver moved its clip window there ({@link AgvnWineClip},
+     * WindowRequests.configureWindow). The X pointer goes there too, so that a click sent from where the pointer is does
+     * not move the mouse. Called with the X server's locks held, as {@link #warped}, and takes no other.
+     */
+    public void clipped(int x, int y) {
+        if (xServer != null) { // none in the tests
+            xServer.pointer.setX(x);
+            xServer.pointer.setY(y);
+        }
+        clipped = true;
+    }
+
+    /** Wine let the cursor go: its driver unmapped its clip window (WindowRequests.unmapWindow). */
+    public void unclipped() {
+        clipped = false;
+    }
+
+    /**
      * The game put the X pointer at (x, y) (its warp, WindowRequests.warpPointer). Called with the X server's locks
      * held, so it takes {@link #warpLock} and never this object's own lock: {@link #by} holds that one while it waits
      * for the X locks, and the two threads waited for each other for good when a game without agvn-winhandler's
@@ -112,7 +132,7 @@ public final class AgvnMouseLook {
         boolean shown = held && !cursorHidden.getAsBoolean(); // its cursor shows: a menu, the mouse is let go
         synchronized (warpLock) {
             if (shown) warpHeld = false;
-            return warpHeld || locked(reported, warpCount, clock.getAsLong() - warpLastMs);
+            return clipped || warpHeld || locked(reported, warpCount, clock.getAsLong() - warpLastMs);
         }
     }
 

@@ -25,7 +25,7 @@ static void *vulkan_handle = NULL;
 
 
 static char *get_native_library_dir(JNIEnv *env, jobject context) {
-    char *native_libdir;
+    char *native_libdir = NULL;
 
     if (context != NULL) {
         jclass class_ = (*env)->FindClass(env,"com/winlator/cmod/core/AppUtils");
@@ -42,7 +42,7 @@ static char *get_native_library_dir(JNIEnv *env, jobject context) {
 }
 
 static char *get_driver_path(JNIEnv *env, jobject context, const char *driver_name) {
-    char *driver_path;
+    char *driver_path = NULL;
     char *absolute_path;
 
     jclass contextWrapperClass = (*env)->FindClass(env, "android/content/ContextWrapper");
@@ -63,7 +63,7 @@ static char *get_driver_path(JNIEnv *env, jobject context, const char *driver_na
 }
 
 static char *get_library_name(JNIEnv *env, jobject context, const char *driver_name) {
-    char *library_name;
+    char *library_name = NULL;
 
     jclass adrenotoolsManager = (*env)->FindClass(env, "com/winlator/cmod/contents/AdrenotoolsManager");
     jmethodID constructor = (*env)->GetMethodID(env, adrenotoolsManager, "<init>", "(Landroid/content/Context;)V");
@@ -106,9 +106,10 @@ static void init_original_vulkan() {
 }
 
 static void init_vulkan(JNIEnv  *env, jobject context, const char *driver_name) {
-    char *tmpdir;
-    char *library_name;
-    char *native_library_dir;
+    char *tmpdir = NULL;
+    char *library_name = NULL;
+    char *native_library_dir = NULL;
+    vulkan_handle = NULL; // AGVN: the last probe closed its own
     preload_vendor_icd_deps();
 
     const char *driver_path = get_driver_path(env, context, driver_name);
@@ -119,6 +120,12 @@ static void init_vulkan(JNIEnv  *env, jobject context, const char *driver_name) 
         asprintf(&tmpdir, "%s%s", driver_path, "temp");
         mkdir(tmpdir, S_IRWXU | S_IRWXG);
     }
+
+    // AGVN: a driver that is not on this phone (removed, or named by settings from another one) has no renderer, and the
+    // app takes Turnip or System for it (DriverSafety.resolveUsable). Left unset, these made the compiler drop the check
+    // above. System does not answer in its place here: the missing driver would pass for one that works.
+    if (!tmpdir || !native_library_dir || !library_name || !library_name[0])
+        return;
 
     vulkan_handle = adrenotools_open_libvulkan(RTLD_LOCAL | RTLD_NOW, ADRENOTOOLS_DRIVER_CUSTOM, tmpdir, native_library_dir, driver_path, library_name, NULL, NULL);
 }

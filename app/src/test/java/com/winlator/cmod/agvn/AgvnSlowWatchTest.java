@@ -40,6 +40,23 @@ public class AgvnSlowWatchTest {
     }
 
     @Test
+    public void aGameThatKeepsItsOwnFrameRateIsNotSlow() {
+        // 19.97 frames a second all along, its busiest thread at 17%, no word on the GPU (17/12/2026)
+        assertNull(AgvnSlowWatch.verdict(steady(19.97f, -1, 0.17), 0, AgvnSlowWatch.SLOW_FPS));
+        List<AgvnSlowWatch.Sample> window = steady(15.1f, -1, 0.3);
+        for (int i = 4; i < 7; i++) window.set(i, new AgvnSlowWatch.Sample(9, -1, 0.9)); // it loaded a scene
+        assertNull(AgvnSlowWatch.verdict(window, 0, AgvnSlowWatch.SLOW_FPS));
+        window.set(8, new AgvnSlowWatch.Sample(17.2f, -1, 0.3));
+        assertEquals("one that wavers", "slow", AgvnSlowWatch.verdict(window, 0, AgvnSlowWatch.SLOW_FPS));
+        assertEquals("a thread at work most of the time", "slow",
+                AgvnSlowWatch.verdict(steady(19.97f, -1, 0.7), 0, AgvnSlowWatch.SLOW_FPS));
+        assertEquals("a GPU at its limit", "slow-gpu",
+                AgvnSlowWatch.verdict(steady(19.97f, 99, 0.17), 0, AgvnSlowWatch.SLOW_FPS));
+        assertEquals("a \"Chạy nhẹ\" game made for 60", "slow",
+                AgvnSlowWatch.verdict(steady(19.97f, -1, 0.17), 0, 60 * AgvnLightSlow.SLOW_SHARE));
+    }
+
+    @Test
     public void gpuLoadFiles() {
         assertEquals(45, AgvnGpuLoad.parse("/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage", "45 %\n"));
         assertEquals(26, AgvnGpuLoad.parse("/sys/class/kgsl/kgsl-3d0/gpubusy", "  123   456\n"));

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts about drivers and downloads, about another app that opens a game, and about RAM. -->
+<resources>
+    <string name="agvn_nc_more_versions">Mag-download pa</string>
+    <string name="agvn_nc_more_versions_failed">Hindi na-load ang listahan. Tingnan ang internet, saka i-tap ulit ang \"Mag-download pa\".</string>
+    <string name="agvn_nc_outside_title">Payagan ang ibang app na magbukas ng game?</string>
+    <string name="agvn_nc_outside_question">Gustong buksan ng %1$s ang game na \"%2$s\" sa library mo.\n\nKung papayagan mo, hindi na magtatanong sa susunod na magbukas ng game ang app na iyon.</string>
+    <string name="agvn_nc_outside_allow">Payagan</string>
+    <string name="agvn_nc_outside_unknown">Isa pang app</string>
+    <string name="agvn_nc_outside_no_game">Wala sa library ang game na ito, kaya hindi ito mabuksan ng ibang app. Idagdag ang game sa library, saka subukan ulit.</string>
+    <string name="agvn_nc_ram_limit_title">May limit ang RAM ng bawat app sa phone na ito</string>
+    <string name="agvn_nc_ram_limit_message">Kailangan ng game ng mga %1$d MB na RAM, pero mga %2$d MB na lang ang puwedeng idagdag ng app sa phone na ito, kahit may bakante pang RAM. Hindi ito maitataas ng app, at hindi makakatulong ang pagsara ng ibang app.\n\nKung itutuloy, puwedeng bumagal ang game o magsara habang naglalaro. Mag-save nang madalas, o ibaba ang \"Graphics\" ng game para mas kaunting RAM ang kailangan.</string>
+    <string name="agvn_nc_memory_type">Palitan ang uri ng graphics memory (opsyon %1$d)</string>
+    <string name="agvn_nc_bcn_cpu">Palitan ang paraan ng pag-decompress ng mga larawan (posibleng mas kaunting RAM, mas matagal mag-load)</string>
+    <string name="agvn_nc_bcn_astc">I-compress ulit ang mga larawan ng game (posibleng mas kaunting RAM)</string>
+    <string name="agvn_nc_dxvk_sarek">Lumipat sa %1$s (isang beses lang ida-download, %2$s)</string>
+    <string name="agvn_nc_dxvk_sarek_failed">Hindi na-install ang na-download na bahagi. Tatakbo pa rin ang game gaya ng dati.</string>
+</resources>

@@ -63,9 +63,10 @@ final class AgvnRenpyWine {
         }
     }
 
-    /** Black on Wine: ANGLE for a Ren'Py game that has not tried it; else null (AgvnBlackScreen). */
+    /** Black on Wine: ANGLE for a Ren'Py game that has not tried it, nor failed with it; else null (AgvnBlackScreen). */
     static AgvnFixes.Fix blackFix(Context a, Shortcut s, Properties state) {
-        return AgvnGoodConfig.tried(state).contains(ANGLE) ? null : fix(a, s, ANGLE);
+        AgvnFixes.Fix fix = AgvnGoodConfig.tried(state).contains(ANGLE) ? null : fix(a, s, ANGLE);
+        return fix != null && AgvnFailedFix.failed(state, fix, AgvnUpdater.installedCode(a)) ? null : fix;
     }
 
     /** Does {@code fix} on the game's settings; false when it is none of these. The caller saves. */

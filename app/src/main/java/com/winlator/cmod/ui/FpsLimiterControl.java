@@ -138,6 +138,7 @@ public class FpsLimiterControl extends LinearLayout {
         pacingHint.setTextColor(onSurfaceVariant);
         pacingHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         sliderGroup.addView(pacingHint, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+        addView(new com.winlator.cmod.agvn.AgvnHeatFps.Row(context, primary, onSurface, onSurfaceVariant)); // AGVN
         pacing.setOnCheckedChangeListener((button, checked) -> {
             updateLimitUi();
             if (!initializing) saveAndApply();
@@ -314,6 +315,7 @@ public class FpsLimiterControl extends LinearLayout {
 
         XServerRendererView renderer = activity.getXServerView();
         if (renderer != null) applyEffectiveLimit(renderer);
+        com.winlator.cmod.agvn.AgvnHeatFps.chosen(renderer, chosen); // AGVN: the limit may be lower while the phone is hot
     }
 
     private void applyCurrentLimit() {

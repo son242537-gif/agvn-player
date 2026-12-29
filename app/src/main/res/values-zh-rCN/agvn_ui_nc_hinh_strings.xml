@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts about drivers and downloads, about another app that opens a game, and about RAM. -->
+<resources>
+    <string name="agvn_nc_more_versions">下载更多</string>
+    <string name="agvn_nc_more_versions_failed">未能加载列表。请检查网络，然后再点一次“下载更多”。</string>
+    <string name="agvn_nc_outside_title">允许其他应用打开游戏吗？</string>
+    <string name="agvn_nc_outside_question">%1$s想打开你的游戏库中的“%2$s”。\n\n允许后，该应用下次打开游戏时不再询问。</string>
+    <string name="agvn_nc_outside_allow">允许</string>
+    <string name="agvn_nc_outside_unknown">另一个应用</string>
+    <string name="agvn_nc_outside_no_game">游戏库中没有这个游戏，其他应用无法打开。请先把游戏添加到游戏库，然后再试。</string>
+    <string name="agvn_nc_ram_limit_title">这部手机限制每个应用的内存</string>
+    <string name="agvn_nc_ram_limit_message">游戏需要约 %1$d MB 内存，但这部手机只允许应用再使用约 %2$d MB，即使手机还有可用内存。应用无法提高这个上限，关闭其他应用也没有帮助。\n\n如果仍要玩，游戏可能变慢或中途被关闭。请经常存档，或降低游戏的“画质”，让它少用一些内存。</string>
+    <string name="agvn_nc_memory_type">更换显存类型（方式 %1$d）</string>
+    <string name="agvn_nc_bcn_cpu">更换图片解压方式（可能减少内存占用，但游戏加载更久）</string>
+    <string name="agvn_nc_bcn_astc">重新压缩游戏图片（可能减少内存占用）</string>
+    <string name="agvn_nc_dxvk_sarek">改用 %1$s（只需下载一次，%2$s）</string>
+    <string name="agvn_nc_dxvk_sarek_failed">下载的组件未能安装。游戏仍按原来的方式运行。</string>
+</resources>

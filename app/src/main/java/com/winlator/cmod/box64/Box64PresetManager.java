@@ -46,7 +46,9 @@ public abstract class Box64PresetManager {
             envVars.put(ucPrefix+"_DYNAREC_BIGBLOCK", "0");
             envVars.put(ucPrefix+"_DYNAREC_STRONGMEM", "2");
             envVars.put(ucPrefix+"_DYNAREC_CALLRET", "0");
-            envVars.put(ucPrefix+"_DYNAREC_WAIT", "0");
+            // AGVN: 1 as in Box64 itself (it was 0): with 0 a 32-bit game on WOWBox64 0.4.2 died with 0xC0000005 as it
+            // started, or never drew
+            envVars.put(ucPrefix+"_DYNAREC_WAIT", "1");
             if (ucPrefix.equals("BOX64")) {
                 envVars.put("BOX64_AVX", "0");
                 envVars.put("BOX64_UNITYPLAYER", "1");

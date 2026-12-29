@@ -28,8 +28,9 @@ public class AgvnFastDirTest {
 
     @Test
     public void bothNamesOfEachSharedStorageDrive() {
-        assertEquals(PREFIX + "/dosdevices/f:/|/storage/emulated/0/|" + PREFIX + "/dosdevices/d:/|/storage/emulated/0/Download/",
-                AgvnFastDir.prefixes(PREFIX, DRIVES));
+        String links = PREFIX + "/dosdevices/c:/agvn-links/"; // the files of a game started through one are on such a drive
+        assertEquals(PREFIX + "/dosdevices/f:/|/storage/emulated/0/|" + PREFIX + "/dosdevices/d:/|/storage/emulated/0/Download/|"
+                + links, AgvnFastDir.prefixes(PREFIX, DRIVES));
         assertEquals("a drive in the app's own storage is fast already", "",
                 AgvnFastDir.prefixes(PREFIX, Arrays.<String[]>asList(new String[]{"E", "/data/user/0/com.agvn.player/files/games"})));
     }

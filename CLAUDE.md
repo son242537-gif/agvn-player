@@ -152,6 +152,15 @@ powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -Ban
 - Before each release, a cloud session raises `AGVN_VERSION_CODE` and `AGVN_VERSION_NAME` in `gradle.properties`.
   Android only installs a higher code over the installed one.
 - It also writes the player-facing notes to `docs/agvn/release/ghi-chu-phat-hanh-v<version>.txt`.
+- The script stops before anything is uploaded when a file is not committed, a test fails (Java, web games, Python: they
+  all run on Windows there), the APK is not signed with the key pinned as `release_cert_sha256`, it is over 15 MB
+  larger than the published one, or Windows Defender finds something in it or in the packages the app downloads later.
+  Afterwards it reads the release back as a phone does (`kiem-ban-dang.ps1`).
+- Before publishing, the APK of a `-DryRun` is tried on a phone: `python tools\agvn\thu-tren-may.py --cai
+  build\agvn-update\AGVN-Player.apk "windows=<card>" "html=<card>" ...` starts one game per runner, takes screenshots
+  and prints ĐẠT or HỎNG. It does not touch a phone that somebody uses.
+- Taking a bad version back: `tools\agvn\rut-ban.ps1 -Ban <version>` makes the one before it the latest again (a test
+  build is offered to nobody any more). It helps only phones that have not updated yet; the others need a higher code.
 - The public download link is fixed (maintainer's decision, 2026-10-01):
   `https://github.com/son242537-gif/agvn-player/releases/latest/download/AGVN-Player.apk`.
   Every release attaches the APK as `AGVN-Player.apk` (the script does this); never rename that asset.
@@ -162,7 +171,11 @@ See [`docs/agvn/cap-nhat-ung-dung.md`](./docs/agvn/cap-nhat-ung-dung.md).
 ```bash
 ./gradlew testReleaseUnitTest --no-daemon
 # Tests profile schema, exe resolver, device tiers, FPS step-down, INI merge, driver-version parsing
+python3 tools/agvn/chay-thu-nhe.py
+# The web games' code (node), Ren'Py's start files, the toolkit and the translations; about a minute
 ```
+GitHub runs both on every push to `agvn/**` and `claude/**` (`.github/workflows/tests.yml`): see the Actions tab. It
+builds no APK and has no secrets.
 
 ### Compile Check (No Build Artifacts)
 ```bash

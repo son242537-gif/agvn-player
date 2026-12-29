@@ -48,7 +48,7 @@
     <string name="do_you_want_to_duplicate_this_preset">Gandakan preset ini?</string>
     <string name="do_you_want_to_remove_this_container">Hapus lingkungan ini?</string>
     <string name="do_you_want_to_duplicate_this_container">Gandakan lingkungan ini?</string>
-    <string name="do_you_want_to_remove_this_shortcut">Hapus game ini dari pustaka?</string>
+    <string name="do_you_want_to_remove_this_shortcut">Hapus game ini dari pustaka?\nFile game dan save tetap ada di ponsel. Yang hilang hanya pengaturan yang Anda ubah untuk game ini.</string>
     <string name="do_you_want_to_remove_this_controller">Hapus kontroler ini?</string>
     <string name="do_you_want_to_remove_this_wine_version">Hapus versi Wine ini?</string>
     <string name="do_you_want_to_remove_this_preset">Hapus preset ini?</string>

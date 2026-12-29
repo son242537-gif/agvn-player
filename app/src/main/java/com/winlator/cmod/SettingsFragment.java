@@ -593,6 +593,7 @@ public class SettingsFragment extends Fragment {
                 String normalized = value.trim();
                 if (normalized.isEmpty()) normalized = ContentsManager.REMOTE_PROFILES;
                 preferences.edit().putString("downloadable_contents_url", normalized).apply();
+                com.winlator.cmod.agvn.AgvnMoreList.VERSIONS.forget(); // AGVN
                 refreshCompose();
             }
 

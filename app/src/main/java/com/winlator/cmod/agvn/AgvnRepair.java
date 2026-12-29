@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
+import java.util.function.BiConsumer;
 
 /**
  * "Tự sửa lỗi" for what the player sees and the app cannot tell from a log (hình chập chờn, đốm đen, chữ lỗi...): the
@@ -43,23 +44,32 @@ final class AgvnRepair {
 
     static List<String> keys() {
         List<String> keys = new ArrayList<>(AgvnGoodConfig.KEYS);
+        keys.addAll(AgvnGoodConfig.IN_GAME);
         keys.addAll(MORE_KEYS);
         return keys;
     }
 
-    /** The game's settings the fixes may change, as they are now; one it does not have is left out. */
+    /** The game's settings the fixes may change, as they are now; left out as {@link AgvnGoodConfig#snapshot} does. */
     static Map<String, String> snapshot(Shortcut s) {
-        Map<String, String> now = new LinkedHashMap<>();
-        for (String key : keys()) {
+        Map<String, String> now = AgvnGoodConfig.snapshot(s);
+        for (String key : MORE_KEYS) {
             String value = s.getExtra(key);
             if (!value.isEmpty()) now.put(key, value);
         }
         return now;
     }
 
-    /** Puts {@code before} back on the game: each setting it had, and none it did not. The caller saves. */
+    /**
+     * Puts {@code before} back on the game: each setting it had, and none it did not. One that a trial begun before an
+     * update does not know stays ({@link AgvnGoodConfig#knows}). The caller saves.
+     */
     static void restore(Shortcut s, Map<String, String> before) {
-        for (String key : keys()) s.putExtra(key, before.get(key));
+        restore(s::putExtra, before);
+    }
+
+    static void restore(BiConsumer<String, String> put, Map<String, String> before) {
+        for (String key : keys())
+            if (MORE_KEYS.contains(key) || AgvnGoodConfig.knows(before, key)) put.accept(key, AgvnGoodConfig.own(before, key));
     }
 
     static String symptom(Properties state) {

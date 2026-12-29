@@ -30,15 +30,16 @@ public class AgvnDoctorTest {
             "render-gmem", "render-auto", "emulator-stable", "emulator-fast", "wincomponent", "power-save-settings",
             "app-settings", "send-logs", "run-windows", "rgss-frameskip", "rgss-light", "renpy-volume", "easyrpg-light", "wrapper-constants", "wrapper-clip", "wine-mono",
             "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
-            "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "godot-light",
+            "bcn-full", "bcn-astc", "bcn-cpu", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "godot-light",
             "godot-light-renderer", "mods-off", "raw-mouse", "ue-wait", "exe-64", "exe-main", "dll-wine", "emulator-order",
             "esync-off", "emulator-wowbox64", "page-light", "media-old", "wine-new", "wine-11", "vk-no-shared",
-            "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address"));
+            "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address", "unity-gfx-direct", "fex-new",
+            "memory-opaque", "memory-ahb", "dxvk-sarek"));
     private static final Set<String> CONDITIONS = new HashSet<>(Arrays.asList("failed", "no-start", "crash", "ended",
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",
-            "closed-on-start", "froze", "chromium", "helper-exe", "media-new", "gpu-room",
-            "swapchain-last", "dotnet-crash", "movie-end", "windows", "at-rest", "loading-files"));
+            "closed-on-start", "froze", "chromium", "helper-exe", "media-new", "gpu-room", "killed-ram-limit",
+            "swapchain-last", "dotnet-crash", "movie-end", "windows", "at-rest", "loading"));
     static AgvnProblemCatalog catalog;
 
     @BeforeClass
@@ -125,7 +126,8 @@ public class AgvnDoctorTest {
                 "err:   D3D11CoreCreateDevice: Failed to create D3D11 device"));
         AgvnProblemCatalog.Finding f = catalog.find(ev);
         assertEquals("dxvk-map-32", f.id());
-        assertEquals("its 64-bit exe first", Arrays.asList(AgvnExe64.FIX, "driver-other", "wined3d", "send-logs"), f.fixes());
+        assertEquals("its 64-bit exe first; a Mali phone has no other driver", Arrays.asList(AgvnExe64.FIX, "driver-other",
+                "memory-opaque", "memory-ahb", "wined3d", "send-logs"), f.fixes());
         assertEquals("then a game that cannot start DirectX", AgvnExe64.FIX, catalog.finding("directx",
                 Collections.<String, String>emptyMap()).fixes().get(0));
     }
@@ -147,7 +149,8 @@ public class AgvnDoctorTest {
         froze.lines.addAll(Arrays.asList(refused));
         AgvnProblemCatalog.Finding f = catalog.find(froze);
         assertEquals("gpu-refused", f.id());
-        assertEquals(Arrays.asList("vk-no-shared", "driver-other", "dxvk-other", "send-logs"), f.fixes());
+        assertEquals("the memory types: only for a 32-bit game that has one (AgvnMemoryType)", Arrays.asList("memory-opaque",
+                "memory-ahb", "vk-no-shared", "driver-other", "dxvk-other", "dxvk-sarek", "send-logs"), f.fixes());
         assertFalse("not running out of RAM", AgvnMemorySaver.ranOutOfRam(f.id()));
 
         AgvnEvidence full = noStart(refused);
@@ -166,10 +169,10 @@ public class AgvnDoctorTest {
                         + "3355 MB budget (driver), 8341 MB total")));
         assertFalse("no heap listed", AgvnGpuAlloc.roomLeft(Collections.singletonList("err:   DxvkMemoryAllocator: Memory allocation failed")));
 
-        assertEquals("version=turnip26.2.0;blacklistedExtensions=VK_KHR_external_memory_fd",
+        assertEquals("version=turnip26.2.0;blacklistedExtensions=VK_KHR_external_memory_fd;resourceType=ahb",
                 AgvnGpuAlloc.withHidden("version=turnip26.2.0;blacklistedExtensions="));
-        assertEquals("version=System;blacklistedExtensions=VK_EXT_a,VK_KHR_external_memory_fd;gpuName=Device",
-                AgvnGpuAlloc.withHidden("version=System;blacklistedExtensions=VK_EXT_a;gpuName=Device"));
+        assertEquals("version=System;blacklistedExtensions=VK_EXT_a,VK_KHR_external_memory_fd;resourceType=ahb;gpuName=Device",
+                AgvnGpuAlloc.withHidden("version=System;blacklistedExtensions=VK_EXT_a;resourceType=auto;gpuName=Device"));
         String once = "blacklistedExtensions=VK_KHR_external_memory_fd";
         assertEquals(once, AgvnGpuAlloc.withHidden(once));
     }
@@ -236,7 +239,7 @@ public class AgvnDoctorTest {
                 "err:     View plane:      0"));
         AgvnProblemCatalog.Finding f = catalog.find(ev);
         assertEquals("dxvk-view", f.id());
-        assertEquals(Arrays.asList("dxvk-old", "driver-other", "send-logs"), f.fixes());
+        assertEquals(Arrays.asList("dxvk-old", "bcn-astc", "driver-other", "send-logs"), f.fixes());
         ev.endedByGame = false; // the player quit a game that was still running: nothing to ask
         ev.playerQuit = true;
         assertNull(found(ev));
@@ -633,7 +636,8 @@ public class AgvnDoctorTest {
         assertEquals("bad-exe", found(noStart("00d0:trace:msgbox:MSGBOX_OnInit L\"Bad EXE format for \"")));
         assertEquals("dotnet", found(noStart("00e4:err:mscoree:CLRRuntimeInfo_GetRuntimeHost Wine Mono is not installed")));
         // the engine's own exe first, for a .NET launcher beside it (GameMaker, 24/10/2026); else Wine Mono
-        assertEquals(Arrays.asList("exe-main", "wine-mono", "send-logs"), catalog.byId("dotnet").fixes);
+        // "wine-old": a .NET game on Proton 10 or 11, whose own Wine Mono the app may not have
+        assertEquals(Arrays.asList("exe-main", "wine-mono", "wine-old", "send-logs"), catalog.byId("dotnet").fixes);
         // Wine Mono there, but Wine could not load it or mscoree.dll: installing it again would not help
         assertEquals("dotnet-load", found(noStart("0110:err:mscoree:load_mono Could not load Mono into this process")));
         assertEquals("dotnet-load", found(noStart("0024:err:module:fixup_imports_ilonly mscoree.dll not found, "
@@ -666,6 +670,39 @@ public class AgvnDoctorTest {
     }
 
     @Test
+    public void theAppWentOverTheRamAndroid17LetsItHold() {
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.killedReason = new AgvnExitReason.Exit(13, 100, "MemoryLimiter:AnonSwap").cause();
+        ev.killedImportance = 100;
+        AgvnProblemCatalog.Finding f = catalog.find(ev);
+        assertEquals("killed-ram-limit", f.id());
+        assertTrue("other apps are not to blame", f.cause().contains("đóng bớt app khác cũng không giúp được"));
+        assertTrue("its next starts save the most RAM", AgvnMemorySaver.ranOutOfRam(f.id()));
+        assertTrue(ev.ramBasis(null), ev.ramBasis(null).startsWith("Android báo đã tắt app vì app dùng quá mức RAM"));
+        ev.killedImportance = 400; // behind another app, where the limit is lower: not a clean-up of the phone's
+        assertEquals("killed-ram-limit", found(ev));
+        ev.ramSaved = true;
+        assertEquals("killed-ram-limit-saved", found(ev));
+        assertFalse(catalog.find(ev).fixes().contains("quality-down"));
+        assertTrue(AgvnMemorySaver.ranOutOfRam(found(ev)));
+    }
+
+    @Test
+    public void onlyTheGamesProcessWentOverThatRam() {
+        // the app lives, and Wine gives code 0 for a process the kernel ended: it read as a game that left by itself
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.started = ev.endedByGame = ev.exitKnown = ev.exitClean = true;
+        ev.seconds = 600;
+        assertNull(found(ev));
+        ev.processEnded = true;
+        assertEquals("killed-ram-limit", found(ev));
+        assertTrue(ev.ramBasis("0"), ev.ramBasis("0").contains("tắt một tiến trình của game"));
+        ev.endedByGame = false;
+        ev.playerQuit = true; // the game went on without that process, and the player left it
+        assertNull(found(ev));
+    }
+
+    @Test
     public void aGameThatClosedAsRamRanOut() {
         // With The Devilish Her (Unity) on a Mali-G610 with 7.2 GB: Wine ended (code 0) at the same scene in every run,
         // without a crash or an out-of-memory line, 7-17 s after the RAM bar (641 and 525 MB free)
@@ -687,7 +724,7 @@ public class AgvnDoctorTest {
         AgvnProblemCatalog.Finding f = catalog.find(ev);
         assertEquals("low-ram-end", f.id());
         assertTrue(f.cause(), f.cause().contains("chỉ còn trống 641 MB RAM"));
-        assertEquals(Arrays.asList("restore-good", "quality-down", "send-logs"), f.fixes());
+        assertEquals(Arrays.asList("restore-good", "quality-down", "bcn-astc", "bcn-cpu", "dxvk-sarek", "send-logs"), f.fixes());
         ev.endedByGame = false;
         ev.playerQuit = true;
         assertNull("the player quit with AGVN's own button", found(ev));
@@ -770,7 +807,7 @@ public class AgvnDoctorTest {
         assertEquals("low-ram-saved", f.id());
         assertTrue(f.cause(), f.cause().contains("chỉ còn trống 242 MB RAM"));
         assertTrue(f.cause(), f.cause().contains("đã chạy với mức tiết kiệm RAM cao nhất"));
-        assertEquals(Arrays.asList("restore-good", "send-logs"), f.fixes());
+        assertEquals(Arrays.asList("restore-good", "bcn-astc", "bcn-cpu", "dxvk-sarek", "send-logs"), f.fixes());
         assertTrue(AgvnMemorySaver.ranOutOfRam(f.id()));
         ev.lowRamFreeMb = -1;
         assertEquals("RAM to spare", "low-resolution", found(ev));

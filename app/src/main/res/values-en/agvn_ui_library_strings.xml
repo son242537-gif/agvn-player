@@ -17,7 +17,7 @@
     <string name="agvn_ui_library_no_match">No games match</string>
     <string name="agvn_ui_library_none_here">No games here yet</string>
     <string name="agvn_ui_library_empty_title">No games yet</string>
-    <string name="agvn_ui_library_empty_body">Copy the game folder to your phone (for example Internal storage/AGVN/Game name), then tap \"Add game\". The app finds the game and sets up the keys and Graphics for you.</string>
+    <string name="agvn_ui_library_empty_body">Just downloaded a game (ZIP, RAR, 7z)? Tap \"Add from an archive\". If the game is already extracted on your phone, tap \"Add game\". The app finds the game and sets up the keys and Graphics for you.</string>
     <string name="agvn_ui_library_empty_add_subtitle">Find the games on your phone</string>
     <string name="agvn_ui_library_view_guide">View guide</string>
     <string name="agvn_ui_library_empty_guide_subtitle">Add games, play, adjust Graphics and on-screen keys</string>
@@ -46,17 +46,13 @@
     <string name="agvn_ui_library_remove">Remove</string>
     <string name="agvn_ui_library_picked">Selected</string>
     <string name="agvn_ui_library_not_picked">Not selected</string>
-    <string name="agvn_ui_library_remove_many_question">Remove %1$d selected game(s) from the library?\nThe game files stay on your phone.</string>
+    <string name="agvn_ui_library_remove_many_question">Remove %1$d selected game(s) from the library?\nThe game files and your saves stay on your phone. Only the settings you changed for these games are lost.</string>
     <string name="agvn_ui_library_removed_many">Removed %1$d game(s) from the library.</string>
     <string name="agvn_ui_library_shortcut_removed">Game removed.</string>
     <string name="agvn_ui_library_pick_environment">Choose an environment</string>
-    <string name="agvn_ui_library_cloned">Duplicated.</string>
+    <string name="agvn_ui_library_cloned">Duplicated as “%1$s”.</string>
     <string name="agvn_ui_library_icon_updated">Icon updated!</string>
     <string name="agvn_ui_library_icon_save_error">Could not save the icon</string>
-    <string name="agvn_ui_library_device_unsupported">Sorry, your device may not be supported</string>
-    <string name="agvn_ui_library_shortcut_add_failed">Could not add the shortcut.</string>
-    <string name="agvn_ui_library_shortcut_added_pin">Shortcut added!</string>
-    <string name="agvn_ui_library_shortcut_added">Shortcut added.</string>
     <string name="agvn_ui_library_back">Back</string>
     <string name="agvn_ui_library_open_environment">Open environment</string>
     <string name="agvn_ui_library_saves">Saves</string>
@@ -116,7 +112,7 @@
     <string name="agvn_ui_library_environment">Environment</string>
     <string name="agvn_ui_library_cat_advanced">Advanced</string>
     <string name="agvn_ui_library_install_failed">Could not install %1$s</string>
-    <string name="agvn_ui_library_copied_to">Copied the game to %1$s</string>
+    <string name="agvn_ui_library_moved_to">Moved the game to %1$s</string>
     <string name="agvn_ui_library_name">Name</string>
     <string name="agvn_ui_library_create_environment">Create environment</string>
     <string name="agvn_ui_library_enter_environment">Enter environment</string>
