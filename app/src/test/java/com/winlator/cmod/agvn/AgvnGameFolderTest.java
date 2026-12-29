@@ -48,7 +48,8 @@ public class AgvnGameFolderTest {
 
     @Test
     public void foldersForEverythingStay() throws IOException {
-        for (String folder : new String[]{"Download", "Games", "AGVN", "DCIM", "Android/data/x", "AGVN-Player"})
+        for (String folder : new String[]{"Download", "Games", "AGVN", "DCIM", "Android/data/x", "AGVN-Player",
+                "Download/Telegram", "Download/Zalo", "Download/Quick Share", "Telegram/Telegram Files", "Download/Games"})
             assertEquals(folder, SHARED, check(game("A", new File(storage, folder))).state);
         for (String folder : new String[]{"Program Files", "windows/system32", "users/xuser/AppData/Local", "users/xuser/Desktop"})
             assertEquals(folder, SHARED, check(game("A", new File(drive, folder))).state);
@@ -87,6 +88,36 @@ public class AgvnGameFolderTest {
         assertEquals("its exe is one level down", OWN, check(first).state);
         file(dir, "Two/Two.exe", 10);
         file(dir, "Two/UnityPlayer.dll", 10);
+        AgvnGameFolder.Answer answer = check(first);
+        assertEquals(OTHER_GAME, answer.state);
+        assertEquals("Two", answer.other);
+    }
+
+    /** The names of such folders are not all known: what lies loose in one tells it too. */
+    @Test
+    public void aGameUnpackedAmongOtherThingsStays() throws IOException {
+        for (String other : new String[]{"Another game.zip", "B.part1.RAR", "C.7z.001", "IMG_20260102_120000.jpg"}) {
+            File dir = new File(storage, "Stuff " + other.charAt(0));
+            assertEquals("the game's own files", OWN, check(gameWithParts(dir)).state);
+            file(dir, other, 10);
+            assertEquals(other, SHARED, check(gameWithParts(dir)).state);
+        }
+    }
+
+    private static AgvnGameFolder.Game gameWithParts(File dir) throws IOException {
+        for (String part : new String[]{"UnityPlayer.dll", "data.001", "manual.pdf", "cover.jpg", "opening.mp4", "A_Data/patch.zip",
+                "Config/config.exe", "Config/config.ini", "Config/skin.dat"}) file(dir, part, 10);
+        return game("A", dir);
+    }
+
+    @Test
+    public void aFolderThatMayBeAnotherGameCountsToo() throws IOException {
+        File dir = new File(storage, "Series");
+        AgvnGameFolder.Game first = new AgvnGameFolder.Game("One", dir, file(dir, "One/One.exe", 10));
+        file(dir, "One/data.bin", 10);
+        assertEquals(OWN, check(first).state);
+        file(dir, "Two/Two.exe", 10);
+        file(dir, "Two/data.bin", 10);
         AgvnGameFolder.Answer answer = check(first);
         assertEquals(OTHER_GAME, answer.state);
         assertEquals("Two", answer.other);

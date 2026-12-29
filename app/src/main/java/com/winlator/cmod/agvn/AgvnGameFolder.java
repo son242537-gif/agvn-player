@@ -15,11 +15,13 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
+import java.util.regex.Pattern;
 
 /**
  * The folder of a game on "Dung lượng": how large it is, and whether it may be removed with the game. It may only when it
- * is the game's alone: not a folder that phones and Windows have for everything (Download, Program Files), none that
- * holds something of the app, and none that another game is in. When in doubt the files stay. Pure Java.
+ * is the game's alone: not a folder that phones and Windows have for everything (Download, a chat app's, Program Files),
+ * none that holds something of the app, none that another game is in, and none with archives or the player's own pictures
+ * beside the game. When in doubt the files stay. Pure Java.
  */
 final class AgvnGameFolder {
     /** {@link #GONE}: there is no such folder any more. {@link #SHARED}: not a game's own, or not known. */
@@ -56,6 +58,9 @@ final class AgvnGameFolder {
             "program files (x86)", "common files", "users", "public", "xuser", "desktop", "documents", "my documents",
             "downloads", "appdata", "local", "locallow", "roaming", "programs", "temp", "steam", "steamapps", "common"));
 
+    /** A download, which may be another game's; not "data.001", which games have too. */
+    private static final Pattern ARCHIVE = Pattern.compile("(?i).+\\.(zip|rar|7z)(\\.\\d{3})?");
+
     private AgvnGameFolder() {}
 
     /** The folder of a game: the one it was added with, else that of its exe; null when neither is known. */
@@ -84,13 +89,22 @@ final class AgvnGameFolder {
         String exe = game.exe != null && game.exe.isAbsolute() ? path(game.exe) : "";
         AgvnGameScanner.Root below = new AgvnGameScanner.Root(game.dir, 2);
         boolean known = AgvnGameScanner.isGameDir(game.dir);
-        for (File found : AgvnGameScanner.scan(Collections.singletonList(below))) { // not in the library, so not named there
+        AgvnGameScanner.Found search = AgvnGameScanner.find(Collections.singletonList(below));
+        if (!known) search.games.addAll(search.unsure); // of a game known as one, such a folder is a part
+        for (File found : search.games) { // not in the library, so not named there
             GameExeResolver.Engine engine = GameExeResolver.detectEngine(found);
             if (within(exe, path(found)) || known && engine == GameExeResolver.Engine.UNKNOWN
                     || GameExeResolver.resolveExe(found, engine) == null) continue; // a part of the game
             return new Answer(State.OTHER_GAME, found.getName());
         }
-        return new Answer(State.OWN, null);
+        return new Answer(othersThings(game.dir) ? State.SHARED : State.OWN, null);
+    }
+
+    /** Something lies loose in {@code dir} that a game does not bring: the exe was unpacked among the player's files. */
+    private static boolean othersThings(File dir) {
+        String[] names = dir.list();
+        if (names != null) for (String name : names) if (ARCHIVE.matcher(name).matches()) return true;
+        return AgvnNoMedia.personal(dir, 0);
     }
 
     /** {@code dir} is not one game's: a folder for everything, or one that holds the app's own ({@code kept}). */
@@ -108,7 +122,8 @@ final class AgvnGameFolder {
         for (File storage : storages) {
             String root = path(storage);
             if (dir.startsWith(root + "/"))
-                return STORAGE.contains(dir.substring(root.length() + 1)) || within(dir, root + "/android");
+                return STORAGE.contains(dir.substring(root.length() + 1)) || within(dir, root + "/android")
+                        || AgvnNoMedia.SHARED.contains(dir.substring(dir.lastIndexOf('/') + 1)); // "Download/Telegram"
         }
         return true;
     }
