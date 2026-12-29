@@ -53,4 +53,140 @@
     <string name="agvn_nc_fit_heavy">Malamang na mabigat ang game na ito para sa phone na ito: puwedeng mag-lag, o kusang magsara dahil kulang ang RAM. Panatilihing mababa ang \"Graphics\".</string>
     <string name="agvn_nc_fit_no_driver">Malamang na hindi tatakbo ang game na ito sa phone na ito: kulang ang graphics chip nito ng feature na kailangan ng game. Puwede mo pa rin itong idagdag at subukan.</string>
     <string name="agvn_nc_fit_no_32bit">Malamang na hindi tatakbo sa phone na ito ang 32-bit na bersyong ito ng game. Kung may 64-bit na bersyon ang game, iyon ang gamitin. Puwede mo pa rin itong idagdag at subukan.</string>
+    <string name="agvn_nc_set_simple">Simple</string>
+    <string name="agvn_nc_set_all">Advanced</string>
+    <string name="agvn_nc_set_tab_other">Iba pa</string>
+    <string name="agvn_nc_set_light">Naka-Magaang Takbo ang game na ito, kaya ang mga setting lang na may epekto ang narito. Lalabas ang iba kapag pinatakbo ito sa Windows.</string>
+    <string name="agvn_nc_set_differs">Iba sa rekomendado</string>
+    <string name="agvn_nc_set_same">Ginagamit ng game ang mga setting na inirerekomenda ng AGVN.</string>
+    <string name="agvn_nc_set_count">Mga setting na iba sa inirerekomenda ng AGVN: %1$d. Ikaw o ang \"Kusang Ayos\" ang nagbago.</string>
+    <string name="agvn_nc_set_back">Ibalik sa rekomendasyon ng AGVN</string>
+    <string name="agvn_nc_set_back_ask">Babalik ang mga setting sa dati noong idinagdag ang game, pati ang binago ng \"Kusang Ayos\". Mananatili ang mga save, on-screen keys, HUD, pangalan at cover.</string>
+    <string name="agvn_nc_set_back_yes">Ibalik</string>
+    <string name="agvn_nc_set_back_done">Naibalik na sa rekomendasyon ng AGVN.</string>
+    <string name="agvn_nc_theme_phone">Sundan ang phone</string>
+    <string name="agvn_nc_theme_phone_desc">Puti kapag naka-light mode ang phone, Itim kapag dark mode</string>
+    <string name="agvn_nc_cover_other">Pumili ng ibang larawan</string>
+    <string name="agvn_nc_cover_auto">Gamitin ulit ang awtomatikong cover</string>
+    <string name="agvn_nc_lib_continue">Ituloy ang laro</string>
+    <string name="agvn_nc_privacy_title">PRIVACY</string>
+    <string name="agvn_nc_privacy_recents">Itago ang larawan ng app sa listahan ng recent apps</string>
+    <string name="agvn_nc_privacy_recents_note">Hindi makikita ng ibang magbubukas ng recent apps ang laro o library mo.</string>
+    <string name="agvn_nc_privacy_recents_no_shots">Hindi makikita ng ibang magbubukas ng recent apps ang laro o library mo. Habang naka-on ito, hindi ka rin makakapag-screenshot o makakapag-record ng app, kahit para ipadala kapag kailangan mo ng tulong.</string>
+    <string name="agvn_nc_privacy_icon">Itago ang mga laro kapag pinindot nang matagal ang icon ng app</string>
+    <string name="agvn_nc_privacy_icon_note">Hindi na lalabas doon ang pangalan at cover ng mga laro. Mananatili ang mga icon ng laro na inilagay mo sa home screen.</string>
+    <string name="agvn_nc_privacy_lock">I-lock ang app</string>
+    <string name="agvn_nc_privacy_lock_note">Kailangan ang fingerprint o code ng screen lock ng phone para buksan ang app, o ang laro mula sa home screen. Kung wala pang isang minuto kang umalis, hindi na ito magtatanong ulit.</string>
+    <string name="agvn_nc_privacy_lock_none">Wala pang screen lock ang phone na ito. Maglagay muna ng fingerprint o lock code sa Settings ng phone.</string>
+    <string name="agvn_nc_lock_locked">Naka-lock ang AGVN Player</string>
+    <string name="agvn_nc_lock_open">I-unlock</string>
+    <string name="agvn_nc_lock_why">I-unlock para mabuksan ang app</string>
+    <!-- For the search in the guide, never shown: how players say a problem or a topic (its id first); after "-", words to pass over. -->
+    <string-array name="agvn_nc_search_words">
+        <item>-|bakit, paano, ano, ang, ng, sa, ko, po, ba, yung, tulong</item>
+        <item>report-sound|nawala ang tunog, walang audio, walang music, tahimik</item>
+        <item>report-slow|lag, lagging, mababang fps, hindi smooth, bumabagal</item>
+        <item>report-freeze|frozen, na-stuck, ayaw gumalaw, laging loading</item>
+        <item>report-crash|crash, lumalabas mag-isa, nagko-close, napapalabas</item>
+        <item>report-black|black screen, walang larawan, madilim ang screen</item>
+        <item>report-text|sirang font, nawawalang text, tandang pananong, puro kahon</item>
+        <item>report-blurry|blurred, hindi malinaw, maliit ang screen</item>
+        <item>report-touch|ayaw ng touch, hindi mapindot, hindi ma-click</item>
+        <item>report-flicker|kumukurap ang screen, flicker</item>
+        <item>report-artifacts|punit ang larawan, glitch, nawawalang character</item>
+        <item>report-animation|ayaw mag-play ng video, walang movie</item>
+        <item>memory|kulang sa ram, puno ang ram, ubos ang ram</item>
+        <item>no-start|hindi mabuksan ang game, hindi makapasok sa game, sara agad</item>
+        <item>graphics|umiinit ang phone, malakas sa battery, taasan ang fps, mas magandang graphics</item>
+        <item>add|mag-install ng game, i-import, hanapin ang game, zip, rar, 7z, extract, password</item>
+        <item>pc|kopya mula sa pc, laptop, usb</item>
+        <item>play|lumabas sa game, buksan ang menu, pause</item>
+        <item>controls|virtual buttons, baguhin ang button, keyboard, itago ang button</item>
+        <item>mouse|right click, scroll</item>
+        <item>install|hindi ma-install ang app, hindi ma-update, ligtas ba, virus</item>
+        <item>trouble|ipadala ang log, contact, support, mag-report</item>
+    </string-array>
+    <string name="agvn_nc_search_hint">Hanapin ang problema, setting o paraan, hal.: walang tunog</string>
+    <string name="agvn_nc_search_open">Maghanap sa gabay</string>
+    <string name="agvn_nc_search_clear">Burahin ang hinahanap</string>
+    <string name="agvn_nc_search_none">Walang nahanap. Subukan ang mas kaunting salita, halimbawa: itim na screen, lag, on-screen keys.</string>
+    <string name="agvn_nc_search_problem">Problema ng game</string>
+    <string name="agvn_nc_search_setting">Setting</string>
+    <string name="agvn_nc_search_fix">Paano ayusin: sa library, i-tap ang ⋮ sa game, piliin ang \"Kusang Ayos\", saka \"%1$s\". Isa-isang susubukan ng app ang mga paraan at tatanungin ka kung may problema pa.</string>
+    <string name="agvn_nc_search_told">Kusang napapansin ito ng app kapag huminto o bumagal ang game, at magpapakita ito ng mga button para ayusin.</string>
+    <string name="agvn_nc_dung_title">Storage</string>
+    <string name="agvn_nc_dung_summary">Tingnan kung aling game ang malaki, burahin ang game kasama ang mga file, linisin ang cache</string>
+    <string name="agvn_nc_dung_free">%1$s ang bakante sa phone</string>
+    <string name="agvn_nc_dung_hint">I-tap ang isang game para burahin ito kasama ang mga file nito. Laging nagtatanong ang app bago magbura.</string>
+    <string name="agvn_nc_dung_none">Wala pang game sa library.</string>
+    <string name="agvn_nc_dung_no_folder">Walang sariling folder, o hindi makita ang folder</string>
+    <string name="agvn_nc_dung_looking">Tinitingnan ang folder at mga save ng game…</string>
+    <string name="agvn_nc_dung_gone">Hindi makita sa phone ang folder ng game na ito. Kung nasa memory card ang game, ikabit ang card at tingnan ulit. Kung nabura na ang mga file nito, puwede mong alisin ang game sa library.</string>
+    <string name="agvn_nc_dung_shared">Nasa folder na may iba pang laman ang mga file ng game na ito, o hindi sigurado ang app kung nasaan ang mga ito, kaya wala itong buburahin. Ikaw na ang magbura sa file manager, saka alisin ang game sa library.</string>
+    <string name="agvn_nc_dung_other">May iba pang game sa folder ng game na ito (%1$s), kaya hindi binubura ng app ang mga file. Para burahin ang buong folder, alisin muna sa library ang isa pang game o ilipat ito sa iba.</string>
+    <string name="agvn_nc_dung_ask_title">Burahin ang \"%1$s\" kasama ang mga file nito?</string>
+    <string name="agvn_nc_dung_ask">Tuluyang buburahin sa phone ang folder na ito at ang lahat ng nasa loob nito:\n%1$s\n(%2$s)\n\nMawawala rin ang game sa library.</string>
+    <string name="agvn_nc_dung_ask_saves">Magtatabi muna ang app ng kopya ng mga save sa phone bago magbura.</string>
+    <string name="agvn_nc_dung_ask_no_saves">Walang nakitang save ng game na ito ang app. Kung nasa folder sa itaas ang mga save, mawawala rin ang mga iyon.</string>
+    <string name="agvn_nc_dung_ask_unsure">Hindi tiyak ng app kung saan nagse-save ang game na ito. Mawawala ang mga save na nasa folder sa itaas at wala ang mga iyon sa kopya.</string>
+    <string name="agvn_nc_dung_remove">Burahin ang game at mga file</string>
+    <string name="agvn_nc_dung_removing">Binubura ang game…</string>
+    <string name="agvn_nc_dung_no_copy_title">Hindi nakopya ang mga save</string>
+    <string name="agvn_nc_dung_no_copy">Wala pang nabura. Baka puno na ang phone: magbura muna ng iba, saka subukan ulit. Kung hindi mo na kailangan ang mga save ng game na ito, puwede mo pa rin itong burahin.</string>
+    <string name="agvn_nc_dung_no_copy_yes">Burahin, mawawala ang save</string>
+    <string name="agvn_nc_dung_left">Hindi nabura ang lahat ng file ng game sa:\n%1$s\n\nNasa library pa rin ang game. Kung tumatakbo ito, isara muna, saka subukan ulit.</string>
+    <string name="agvn_nc_dung_removed">Nabura ang %1$s, %2$s ang nabakante.</string>
+    <string name="agvn_nc_dung_removed_saves">Nabura ang %1$s, %2$s ang nabakante.\n\nNakatabi ang mga save sa:\n%3$s\n\nKapag idinagdag mo ulit ang game, i-tap ang ⋮ nito, piliin ang \"I-import ang save\", saka piliin ang file na iyon.</string>
+    <string name="agvn_nc_dung_cache">Cache ng larawan</string>
+    <string name="agvn_nc_dung_cache_note">Pinagsasaluhan ng lahat ng game na tumatakbo sa Windows para mas smooth. I-tap para linisin.</string>
+    <string name="agvn_nc_dung_cache_ask">Linisin ang cache ng larawan ng lahat ng game? Sa susunod na laro, puwedeng matagal mag-load at mag-stutter sa simula, tapos babalik sa dati. Hindi mawawala ang mga game at save.</string>
+    <string name="agvn_nc_dung_cache_clear">Linisin ang cache</string>
+    <string name="agvn_nc_say_key_add">Magdagdag ng button</string>
+    <string name="agvn_nc_say_key_remove">Alisin ang napiling button</string>
+    <string name="agvn_nc_say_key_change">Baguhin ang napiling button</string>
+    <string name="agvn_nc_say_key_color">Kulay ng mga button</string>
+    <string name="agvn_nc_say_lens_move">Pindutin nang matagal at i-drag para ilipat ang panel na ito</string>
+    <string name="agvn_nc_say_lens_hide">Isara ang magnifier</string>
+    <string name="agvn_nc_say_larger">Palakihin</string>
+    <string name="agvn_nc_say_smaller">Paliitin</string>
+    <string name="agvn_nc_say_less">Bawasan</string>
+    <string name="agvn_nc_say_more">Dagdagan</string>
+    <string name="agvn_nc_point_play">Pindutin ang ▶ para laruin ang game na ito.</string>
+    <string name="agvn_nc_point_menu">May problema ang game, mabagal, o gusto mong ayusin ang settings at save? Pindutin ang ⋮ dito.</string>
+    <string name="agvn_nc_point_add">Para magdagdag ng ibang game, pindutin ang + na ito.</string>
+    <string name="agvn_nc_point_next">Pindutin para sa susunod (%1$d/%2$d)</string>
+    <string name="agvn_nc_point_end">Pindutin para isara (%1$d/%2$d)</string>
+    <string name="agvn_nc_cfg_take">Gamitin ang settings ng kaibigan</string>
+    <string name="agvn_nc_cfg_paste">I-paste ang kinopyang text</string>
+    <string name="agvn_nc_cfg_file">Buksan ang file na ipinadala ng kaibigan</string>
+    <string name="agvn_nc_cfg_back">Ibalik ang dating settings</string>
+    <string name="agvn_nc_cfg_empty">Wala pang nakopyang text. Buksan ang message ng kaibigan, kopyahin ang buong text na ipinadala gamit ang \"%1$s\", saka bumalik dito.</string>
+    <string name="agvn_nc_cfg_not_one">Hindi ito settings ng game mula sa AGVN Player, o kulang ang simula nito. Ipapadala ulit sa kaibigan gamit ang \"%1$s\" sa ⋮ menu ng game.</string>
+    <string name="agvn_nc_cfg_use">Gamitin ang settings na ito</string>
+    <string name="agvn_nc_cfg_of">Settings ng game: %1$s</string>
+    <string name="agvn_nc_cfg_other_game">Iba ang uri ng game na ito sa pinili mo, kaya baka hindi bagay ang settings.</string>
+    <string name="agvn_nc_cfg_will">Ang magbabago:</string>
+    <string name="agvn_nc_cfg_more">at %1$d pang setting</string>
+    <string name="agvn_nc_cfg_keys">Key layout: %1$s</string>
+    <string name="agvn_nc_cfg_keys_missing">Wala rito ang sariling key layout ng kaibigan, kaya mananatili ang mga key mo.</string>
+    <string name="agvn_nc_cfg_other_phone">Iba ang graphics chip ng phone ng kaibigan (%1$s), kaya nilalaktawan ng app ang settings na para lang sa phone na iyon.</string>
+    <string name="agvn_nc_cfg_versions">Wala sa phone mo: %1$s. Pananatilihin ng app ang version na gamit mo ngayon.</string>
+    <string name="agvn_nc_cfg_runner">Iba ang paraan ng pagpapatakbo ng kaibigan sa game. Para maging pareho, palitan ang \"%1$s\" sa menu ng game.</string>
+    <string name="agvn_nc_cfg_wine">Ibang Windows runtime ang gamit ng kaibigan (%1$s). Hindi ito babaguhin ng app.</string>
+    <string name="agvn_nc_cfg_left">Nilaktawan ng app ang %1$d item na hindi nito kilala o baka hindi ligtas.</string>
+    <string name="agvn_nc_cfg_same">Ganito na ang settings ng game mo. Walang kailangang baguhin.</string>
+    <string name="agvn_nc_cfg_failed">Hindi na-save ang settings. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit.</string>
+    <string name="agvn_nc_cfg_unread">Hindi mabuksan ang settings na ito. Ipadala ulit sa kaibigan mo, saka subukan ulit.</string>
+    <string name="agvn_nc_cfg_working">Pinoproseso ang settings…</string>
+    <string name="agvn_nc_cfg_done">Gamit na ang settings ng kaibigan. Kung lumala ang takbo ng game, buksan ulit ang \"%1$s\" at piliin ang \"%2$s\".</string>
+    <string name="agvn_nc_cfg_undone">Naibalik na ang dating settings. Mananatili ang mga binago mo pagkatapos noon.</string>
+    <string name="agvn_nc_cfg_driver">Graphics driver</string>
+    <string name="agvn_nc_cfg_directx">Paraan ng pag-drawing ng Windows game</string>
+    <string name="agvn_nc_sys_title">Kulang ang mga file para sa Windows games</string>
+    <string name="agvn_nc_sys_missing">Dalawang beses binuksan ang \"%1$s\" pero walang lumabas, dahil kulang sa phone na ito ang ilang file na kailangan ng app para sa Windows games.\n\nI-install lang ulit ang mga ito, ilang minuto lang. Mananatili ang mga game, save at settings mo.</string>
+    <string name="agvn_nc_sys_again">I-install ulit ngayon</string>
+    <string name="agvn_nc_lib_card_small">Maliit na cover</string>
+    <string name="agvn_nc_lib_card_medium">Katamtamang cover</string>
+    <string name="agvn_nc_lib_card_large">Malaking cover</string>
+    <string name="agvn_nc_setup_access_both">Hindi pa pinapayagan. Pindutin ulit ang \"Payagan\" at i-on ang \"Payagan ang pamamahala sa lahat ng file\". Kung wala nito ang phone mo, piliin ang Payagan kapag nagtanong ang phone tungkol sa storage, o pumunta sa Settings ng phone → Apps → AGVN Player → Mga Pahintulot → Storage → Payagan. Puwede mo ring pindutin ang \"Mamaya na\".</string>
 </resources>

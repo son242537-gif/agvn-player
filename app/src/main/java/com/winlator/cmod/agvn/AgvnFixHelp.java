@@ -25,16 +25,20 @@ final class AgvnFixHelp {
     /** Pure: the text for fix {@code id}, 0 for one whose own words say it all ("Gửi nhật ký"). */
     static int text(String id) {
         switch (id) {
-            case "dxvk-other": case "dxvk-old": case "dxvk-arm64ec": case "dxvk-back": case "dxvk-sarek":
+            case "dxvk-other": case "dxvk-old": case "dxvk-arm64ec": case "dxvk-back": case "dxvk-sarek": case AgvnDxvk3.ID:
                 return R.string.agvn_nc_help_dxvk;
             case "wined3d":
                 return R.string.agvn_nc_help_wined3d;
             case "driver-other":
                 return R.string.agvn_nc_help_driver;
+            case AgvnDriverFix.ID:
+                return R.string.agvn_nc_help_driver_part;
             case "render-sysmem": case "render-gmem": case "render-auto":
                 return R.string.agvn_nc_help_drawing;
             case "turnip-nolrz": case "turnip-noubwc": case AgvnTurnipChips.EARLY:
                 return R.string.agvn_nc_help_shortcut;
+            case AgvnTurnipChips.HINT:
+                return R.string.agvn_nc_help_hint;
             case AgvnTurnipChips.FLUSH:
                 return R.string.agvn_nc_help_flush;
             case "async-off":

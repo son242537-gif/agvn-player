@@ -4,6 +4,7 @@ package com.winlator.cmod.agvn;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.text.format.Formatter;
 import android.util.Log;
 import android.util.TypedValue;
 import android.widget.CheckBox;
@@ -54,6 +55,7 @@ public final class AgvnUpdateDialogs {
                 .setView(box)
                 .setPositiveButton(R.string.agvn_update_check, (d, w) -> check(activity, true))
                 .setNegativeButton(R.string.agvn_update_close, null)
+                .setNeutralButton(R.string.agvn_nc_update_notes, (d, w) -> AgvnReleaseNotes.show(activity))
                 .show();
     }
 
@@ -68,6 +70,11 @@ public final class AgvnUpdateDialogs {
         AgvnUpdateJob.schedule(activity);
         boolean tapped = activity.getIntent() != null && activity.getIntent().getBooleanExtra(AgvnUpdateJob.EXTRA_OFFER, false);
         if (!tapped && !AgvnUpdateInfo.dueForCheck(prefs.getLong(PREF_LAST_CHECK, 0), System.currentTimeMillis())) return;
+        check(activity, false);
+    }
+
+    /** A download was cut off with the app: the version is read again, and the download goes on ({@link AgvnUpdateEnd}). */
+    static void goOn(Activity activity) {
         check(activity, false);
     }
 
@@ -97,7 +104,9 @@ public final class AgvnUpdateDialogs {
                 if (working != null && working.isShowing()) working.dismiss();
                 AgvnUpdateBadge.refresh(activity);
                 if (games > 0) AgvnProfileUpdate.look(activity); // the library's games the new list knows better
+                if (failed == null && AgvnUpdateEnd.goesOn(activity, found, manual)) return;
                 if (found != null && found.isNewerThan(AgvnUpdater.installedCode(activity))) {
+                    if (!manual && (AgvnUpdateDownload.running() != null || AgvnUpdateEnd.told(found))) return;
                     offer(activity, found);
                     if (list != null) Toast.makeText(activity, list, Toast.LENGTH_LONG).show();
                     return;
@@ -123,12 +132,16 @@ public final class AgvnUpdateDialogs {
     }
 
     private static void offer(Activity activity, AgvnUpdateInfo info) {
-        String notes = info.notes.isEmpty() ? "" : info.notes + "\n\n";
+        String said = info.notesFor(AgvnLanguage.textLanguage(activity));
+        String notes = said.isEmpty() ? "" : said + "\n\n";
         if (info.isBad(AgvnUpdater.installedName(activity)))
             notes = activity.getString(R.string.agvn_nc_update_bad) + "\n\n" + notes;
+        AgvnUpdateInfo.Patch patch = AgvnUpdateInstall.patchFor(activity, info);
         new AlertDialog.Builder(activity)
                 .setTitle(activity.getString(R.string.agvn_update_available_title, info.versionName))
-                .setMessage(activity.getString(R.string.agvn_update_available, info.versionName, info.sizeText(),
+                .setMessage(patch != null ? activity.getString(R.string.agvn_nc_update_available_small, info.versionName,
+                        AgvnUpdater.installedName(activity), notes, Formatter.formatShortFileSize(activity, patch.size))
+                        : activity.getString(R.string.agvn_update_available, info.versionName, info.sizeText(),
                         AgvnUpdater.installedName(activity), notes))
                 .setPositiveButton(R.string.agvn_update_now, (d, w) -> AgvnUpdateInstall.start(activity, info))
                 .setNegativeButton(R.string.agvn_update_later, null)

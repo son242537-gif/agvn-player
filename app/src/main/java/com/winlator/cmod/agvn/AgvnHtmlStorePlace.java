@@ -21,11 +21,12 @@ final class AgvnHtmlStorePlace {
 
     private AgvnHtmlStorePlace() {}
 
-    /** The first page of {@code s}'s game, or null: no page game, or an RPG Maker one, which has a save folder. */
+    /** The first page of {@code s}'s game, or null: no page game, or one with a save folder, RPG Maker's or WOLF RPG's. */
     static File pageOf(Shortcut s) {
         String page = s.getExtra(AgvnHtmlGame.EXTRA_INDEX);
         boolean rpgMaker = GameExeResolver.Engine.RPGMAKER_MV.name().equals(s.getExtra(AgvnGameImporter.EXTRA_ENGINE));
-        return page.isEmpty() || rpgMaker ? null : new File(page);
+        File index = new File(page);
+        return page.isEmpty() || rpgMaker || AgvnWolfGame.isExe(index) ? null : index; // WOLF RPG: AgvnWolfSaves
     }
 
     /** True for a page AgvnHtmlActivity runs as RPG Maker's, in an Electron game too: its saves are files already. */
@@ -53,18 +54,17 @@ final class AgvnHtmlStorePlace {
 
     /** Where the game whose first page is {@code index} has its saves in files. */
     private static AgvnSaveLocations.Location of(File index, File agvnPlayer, boolean light) {
-        File gameDir = AgvnLightGame.folderOf(index), root = index.getParentFile();
+        File gameDir = AgvnLightGame.folderOf(index);
         if (!rpgMaker(index)) return new AgvnSaveLocations.Location(folder(gameDir, agvnPlayer), ZIP, FILE,
                 light); // on Windows the game reads others, which the app may not know
-        String inGame = root.getPath().substring(gameDir.getPath().length()).replace(File.separatorChar, '/'); // /resources/app
-        return new AgvnSaveLocations.Location(new File(root, AgvnHtmlSaves.FOLDER), "game" + inGame + "/" + AgvnHtmlSaves.FOLDER, null);
+        return AgvnHtmlSaves.place(gameDir, index.getParentFile());
     }
 
     /** Where the files go that the page of {@code index} hands to the player ({@link AgvnHtmlDownloads}). */
     static File exports(File index) {
         File gameDir = AgvnLightGame.folderOf(index), at = folder(gameDir, new File(SettingsFragment.DEFAULT_WINLATOR_PATH));
         boolean beside = at.equals(gameDir) && index.isFile() && rpgMaker(index); // where RPG Maker's saves are
-        return new File(beside ? index.getParentFile() : at, AgvnHtmlDownloads.FOLDER);
+        return new File(beside ? AgvnWebPackPlace.savesIn(index.getParentFile()) : at, AgvnHtmlDownloads.FOLDER);
     }
 
     /** The game's folder, or the app's for the game while nothing can be written there (a memory card on Android 9 and 10). */

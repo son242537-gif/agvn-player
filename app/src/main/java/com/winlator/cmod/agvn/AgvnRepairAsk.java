@@ -55,7 +55,7 @@ public final class AgvnRepairAsk {
         open = false;
         Shortcut s = activity.agvnShortcut();
         Properties state = s == null ? new Properties() : AgvnGoodConfig.load(activity, s);
-        if (AgvnRepair.trying(state).isEmpty() || AgvnAutoRules.on(state)) return; // none, or one the app judges itself
+        if (AgvnRepair.trying(state).isEmpty() || AgvnTuneRules.on(state) || AgvnAutoRules.on(state)) return; // none, or one the app judges itself
         AgvnRepairAsk ask = new AgvnRepairAsk(activity, s);
         ask.handler.postDelayed(ask::poll, POLL_MS);
     }

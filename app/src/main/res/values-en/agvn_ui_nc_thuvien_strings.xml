@@ -53,4 +53,140 @@
     <string name="agvn_nc_fit_heavy">This game is probably heavy for this phone: it may stutter, or close by itself because RAM runs out. Keep \"Graphics\" at a low level.</string>
     <string name="agvn_nc_fit_no_driver">This phone probably can\'t run this game: its graphics chip lacks a feature the game needs. You can still add it and try.</string>
     <string name="agvn_nc_fit_no_32bit">This phone probably can\'t run this 32-bit version of the game. If the game has a 64-bit version, use that one. You can still add it and try.</string>
+    <string name="agvn_nc_set_simple">Simple</string>
+    <string name="agvn_nc_set_all">Advanced</string>
+    <string name="agvn_nc_set_tab_other">Other</string>
+    <string name="agvn_nc_set_light">This game uses Lite Run, so only the settings that affect it are here. The others appear when it runs with Windows.</string>
+    <string name="agvn_nc_set_differs">Not as recommended</string>
+    <string name="agvn_nc_set_same">The game uses the settings AGVN recommends.</string>
+    <string name="agvn_nc_set_count">Settings that differ from what AGVN recommends: %1$d. You or \"Auto Fix\" changed them.</string>
+    <string name="agvn_nc_set_back">Back to AGVN\'s recommendation</string>
+    <string name="agvn_nc_set_back_ask">The settings go back to what they were when the game was added, including those \"Auto Fix\" changed. Saves, on-screen keys, HUD, name and cover stay as they are.</string>
+    <string name="agvn_nc_set_back_yes">Go back</string>
+    <string name="agvn_nc_set_back_done">Back to AGVN\'s recommendation.</string>
+    <string name="agvn_nc_theme_phone">Same as phone</string>
+    <string name="agvn_nc_theme_phone_desc">White while the phone is in light mode, Black in dark mode</string>
+    <string name="agvn_nc_cover_other">Pick another picture</string>
+    <string name="agvn_nc_cover_auto">Use the automatic cover again</string>
+    <string name="agvn_nc_lib_continue">Continue playing</string>
+    <string name="agvn_nc_privacy_title">PRIVACY</string>
+    <string name="agvn_nc_privacy_recents">Hide the app\'s picture in the recent apps list</string>
+    <string name="agvn_nc_privacy_recents_note">Someone who opens the recent apps list does not see your game or your library.</string>
+    <string name="agvn_nc_privacy_recents_no_shots">Someone who opens the recent apps list does not see your game or your library. While this is on, you cannot take screenshots or record the app either, not even to send when you need help.</string>
+    <string name="agvn_nc_privacy_icon">Hide games when the app\'s icon is held</string>
+    <string name="agvn_nc_privacy_icon_note">Game names and covers no longer show there. Game icons you put on the home screen stay.</string>
+    <string name="agvn_nc_privacy_lock">Lock the app</string>
+    <string name="agvn_nc_privacy_lock_note">Opening the app, or a game from the home screen, needs your fingerprint or the phone\'s screen lock code. If you are away for less than a minute, it does not ask again.</string>
+    <string name="agvn_nc_privacy_lock_none">This phone has no screen lock yet. First set a fingerprint or a lock code in the phone\'s Settings.</string>
+    <string name="agvn_nc_lock_locked">AGVN Player is locked</string>
+    <string name="agvn_nc_lock_open">Unlock</string>
+    <string name="agvn_nc_lock_why">Unlock to open the app</string>
+    <!-- For the search in the guide, never shown: how players say a problem or a topic (its id first); after "-", words to pass over. -->
+    <string-array name="agvn_nc_search_words">
+        <item>-|why, how, do, does, i, to, a, the, my, is, are, it, what, when, please, help, keeps, can</item>
+        <item>report-sound|audio gone, muted, silent, no music, sound cuts out</item>
+        <item>report-slow|lagging, stutter, low fps, fps drop, runs slowly, not smooth</item>
+        <item>report-freeze|frozen, stuck, hung, endless loading, not responding</item>
+        <item>report-crash|crashed, crashing, closes by itself, kicked out, quits</item>
+        <item>report-black|screen is black, no picture, nothing shows</item>
+        <item>report-text|broken font, missing text, question marks, squares, garbled text</item>
+        <item>report-blurry|blur, not sharp, small screen</item>
+        <item>report-touch|touch not working, cannot tap, cannot click</item>
+        <item>report-flicker|blinking, flashing screen</item>
+        <item>report-artifacts|torn picture, glitches, missing characters</item>
+        <item>report-animation|video not playing, cutscene not playing, movie</item>
+        <item>memory|out of memory, not enough ram, ram full</item>
+        <item>no-start|game will not open, cannot open game, closes right after opening</item>
+        <item>graphics|phone gets hot, overheating, battery drain, more fps, better graphics</item>
+        <item>add|install a game, import game, find game, zip, rar, 7z, extract, password</item>
+        <item>pc|copy from pc, laptop, usb</item>
+        <item>play|quit game, open menu, pause</item>
+        <item>controls|virtual buttons, edit buttons, keyboard, hide buttons</item>
+        <item>mouse|right click, scroll wheel</item>
+        <item>install|cannot install the app, cannot update, is it safe, virus</item>
+        <item>trouble|send log, contact, support, report a problem</item>
+    </string-array>
+    <string name="agvn_nc_search_hint">Find a problem, setting or how-to, e.g. no sound</string>
+    <string name="agvn_nc_search_open">Search the guide</string>
+    <string name="agvn_nc_search_clear">Clear the search</string>
+    <string name="agvn_nc_search_none">Nothing found. Try fewer words, for example: black screen, lag, on-screen keys.</string>
+    <string name="agvn_nc_search_problem">Game problem</string>
+    <string name="agvn_nc_search_setting">Setting</string>
+    <string name="agvn_nc_search_fix">To fix it: in the library, tap ⋮ on the game, choose \"Auto Fix\", then \"%1$s\". The app tries one fix at a time and asks you if the problem is gone.</string>
+    <string name="agvn_nc_search_told">The app notices this by itself when the game stops or runs slowly, and shows you buttons to fix it.</string>
+    <string name="agvn_nc_dung_title">Storage</string>
+    <string name="agvn_nc_dung_summary">See which games are large, delete a game with its files, clear the cache</string>
+    <string name="agvn_nc_dung_free">%1$s free on this phone</string>
+    <string name="agvn_nc_dung_hint">Tap a game to delete it with its files. The app always asks before it deletes.</string>
+    <string name="agvn_nc_dung_none">There are no games in the library yet.</string>
+    <string name="agvn_nc_dung_no_folder">No folder of its own, or its folder was not found</string>
+    <string name="agvn_nc_dung_looking">Looking at the game\'s folder and saves…</string>
+    <string name="agvn_nc_dung_gone">This game\'s folder was not found on the phone. If the game is on a memory card, put the card in and look again. If its files were already deleted, you can remove the game from the library.</string>
+    <string name="agvn_nc_dung_shared">This game\'s files are in a folder shared with other things, or the app is not sure where they are, so it deletes nothing. Delete them yourself in the file manager, then remove the game from the library.</string>
+    <string name="agvn_nc_dung_other">This game\'s folder also holds another game (%1$s), so the app does not delete the files. To delete the whole folder, first remove the other game from the library or move it elsewhere.</string>
+    <string name="agvn_nc_dung_ask_title">Delete \"%1$s\" and its files?</string>
+    <string name="agvn_nc_dung_ask">This folder and everything in it is deleted from the phone for good:\n%1$s\n(%2$s)\n\nThe game leaves the library too.</string>
+    <string name="agvn_nc_dung_ask_saves">The app keeps a copy of your saves on the phone before it deletes.</string>
+    <string name="agvn_nc_dung_ask_no_saves">The app found no saves of this game. If the game keeps them in the folder above, they are lost too.</string>
+    <string name="agvn_nc_dung_ask_unsure">The app is not sure where this game keeps its saves. Any it keeps in the folder above are lost and not in the copy.</string>
+    <string name="agvn_nc_dung_remove">Delete game and files</string>
+    <string name="agvn_nc_dung_removing">Deleting the game…</string>
+    <string name="agvn_nc_dung_no_copy_title">The saves could not be copied</string>
+    <string name="agvn_nc_dung_no_copy">Nothing was deleted. The phone may be full: delete something else, then try again. If you no longer need this game\'s saves, you can delete it anyway.</string>
+    <string name="agvn_nc_dung_no_copy_yes">Delete, lose the saves</string>
+    <string name="agvn_nc_dung_left">Not all of the game\'s files could be deleted in:\n%1$s\n\nThe game is still in the library. If it is running, close it, then try again.</string>
+    <string name="agvn_nc_dung_removed">Deleted %1$s, %2$s freed.</string>
+    <string name="agvn_nc_dung_removed_saves">Deleted %1$s, %2$s freed.\n\nThe saves are kept in:\n%3$s\n\nWhen you add the game again, tap ⋮ on it, choose \"Import saves\" and pick that file.</string>
+    <string name="agvn_nc_dung_cache">Picture cache</string>
+    <string name="agvn_nc_dung_cache_note">Shared by all games that run on Windows; it makes them smoother. Tap to clear.</string>
+    <string name="agvn_nc_dung_cache_ask">Clear the picture cache of all games? The next time you play, a game may load slowly and stutter at first, then it is as before. Games and saves are not lost.</string>
+    <string name="agvn_nc_dung_cache_clear">Clear cache</string>
+    <string name="agvn_nc_say_key_add">Add a button</string>
+    <string name="agvn_nc_say_key_remove">Remove the selected button</string>
+    <string name="agvn_nc_say_key_change">Change the selected button</string>
+    <string name="agvn_nc_say_key_color">Color of the keys</string>
+    <string name="agvn_nc_say_lens_move">Hold and drag to move this panel</string>
+    <string name="agvn_nc_say_lens_hide">Close the magnifier</string>
+    <string name="agvn_nc_say_larger">Zoom in</string>
+    <string name="agvn_nc_say_smaller">Zoom out</string>
+    <string name="agvn_nc_say_less">Less</string>
+    <string name="agvn_nc_say_more">More</string>
+    <string name="agvn_nc_point_play">Tap ▶ to play this game.</string>
+    <string name="agvn_nc_point_menu">The game fails, runs slowly, or you want its settings and saves? Tap ⋮ here.</string>
+    <string name="agvn_nc_point_add">To add another game, tap this + sign.</string>
+    <string name="agvn_nc_point_next">Tap for the next one (%1$d/%2$d)</string>
+    <string name="agvn_nc_point_end">Tap to close (%1$d/%2$d)</string>
+    <string name="agvn_nc_cfg_take">Use a friend\'s settings</string>
+    <string name="agvn_nc_cfg_paste">Paste the copied text</string>
+    <string name="agvn_nc_cfg_file">Open the file a friend sent</string>
+    <string name="agvn_nc_cfg_back">Go back to the settings from before</string>
+    <string name="agvn_nc_cfg_empty">No text has been copied. Open your friend\'s message, copy all of the text they sent with \"%1$s\", then come back here.</string>
+    <string name="agvn_nc_cfg_not_one">This is not a game\'s settings from AGVN Player, or its beginning is missing. Ask your friend to send it again with \"%1$s\" in the game\'s ⋮ menu.</string>
+    <string name="agvn_nc_cfg_use">Use these settings</string>
+    <string name="agvn_nc_cfg_of">Settings of the game: %1$s</string>
+    <string name="agvn_nc_cfg_other_game">This is a different kind of game from the one you picked, so the settings may not suit it.</string>
+    <string name="agvn_nc_cfg_will">What will change:</string>
+    <string name="agvn_nc_cfg_more">and %1$d more</string>
+    <string name="agvn_nc_cfg_keys">Key set: %1$s</string>
+    <string name="agvn_nc_cfg_keys_missing">Your friend\'s own key set is not in this text, so your keys stay as they are.</string>
+    <string name="agvn_nc_cfg_other_phone">Your friend\'s phone has another graphics chip (%1$s), so the app leaves out the settings that only suit that phone.</string>
+    <string name="agvn_nc_cfg_versions">Your phone does not have: %1$s. The app keeps the versions you use now.</string>
+    <string name="agvn_nc_cfg_runner">Your friend runs the game in another way. To match it fully, change \"%1$s\" in the game\'s menu.</string>
+    <string name="agvn_nc_cfg_wine">Your friend uses another Windows runtime (%1$s). The app does not change that.</string>
+    <string name="agvn_nc_cfg_left">The app left out %1$d items it does not know or that may not be safe.</string>
+    <string name="agvn_nc_cfg_same">Your game already has these settings. There is nothing to change.</string>
+    <string name="agvn_nc_cfg_failed">The settings could not be saved. Your phone\'s storage may be full: free some space and try again.</string>
+    <string name="agvn_nc_cfg_unread">These settings could not be opened. Ask your friend to send them again, then retry.</string>
+    <string name="agvn_nc_cfg_working">Working on the settings…</string>
+    <string name="agvn_nc_cfg_done">Your friend\'s settings are in use. If the game runs worse, open \"%1$s\" again and pick \"%2$s\".</string>
+    <string name="agvn_nc_cfg_undone">The settings from before are back. What you changed yourself since then stays.</string>
+    <string name="agvn_nc_cfg_driver">Graphics driver</string>
+    <string name="agvn_nc_cfg_directx">How Windows games are drawn</string>
+    <string name="agvn_nc_sys_title">Files for running Windows games are missing</string>
+    <string name="agvn_nc_sys_missing">\"%1$s\" was opened twice and showed no picture, because some files the app needs for Windows games are missing on this phone.\n\nInstalling them again fixes it and takes a few minutes. Your games, saves and settings stay as they are.</string>
+    <string name="agvn_nc_sys_again">Install again now</string>
+    <string name="agvn_nc_lib_card_small">Small covers</string>
+    <string name="agvn_nc_lib_card_medium">Medium covers</string>
+    <string name="agvn_nc_lib_card_large">Large covers</string>
+    <string name="agvn_nc_setup_access_both">Not allowed yet. Tap \"Allow\" again and turn on \"Allow access to manage all files\". If your phone doesn\'t have it, pick Allow when it asks about storage, or go to phone Settings → Apps → AGVN Player → Permissions → Storage → Allow. You can also tap \"Later\".</string>
 </resources>

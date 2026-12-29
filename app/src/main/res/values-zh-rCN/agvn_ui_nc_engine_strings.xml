@@ -54,4 +54,27 @@
     <string name="agvn_nc_scaling_squares">方块\n清楚显示原画面的每个像素，不吃性能。</string>
     <string name="agvn_nc_easyrpg_settings">游戏设置（英文）</string>
     <string name="agvn_nc_easyrpg_settings_hint">想保留改动，请在关闭前选择 &lt;Save Settings&gt;。</string>
+    <string name="agvn_nc_midi_title">更好听的 MIDI 音乐</string>
+    <string name="agvn_nc_midi_part">大型 MIDI 音色库</string>
+    <string name="agvn_nc_midi_next">已完成。下次打开游戏时，MIDI 音乐会使用新的音色。</string>
+    <string name="agvn_nc_midi_remove">应用正在使用大型 MIDI 音色库。移除后可释放 %1$s 空间，下次打开游戏时音乐会恢复使用自带的音色。</string>
+    <string name="agvn_nc_midi_remove_yes">移除</string>
+    <string name="agvn_nc_quick_save">快速保存</string>
+    <string name="agvn_nc_quick_load">快速读取</string>
+    <string name="agvn_nc_quick_saved">已快速保存</string>
+    <string name="agvn_nc_quick_load_ask">要回到 %1$s 的快速存档吗？之后玩过但没有保存的内容会丢失。</string>
+    <string name="agvn_nc_lines_title">阅读框</string>
+    <string name="agvn_nc_lines_smaller">缩小文字</string>
+    <string name="agvn_nc_lines_larger">放大文字</string>
+    <string name="agvn_nc_lines_aloud">朗读每一句</string>
+    <string name="agvn_nc_lines_aloud_stop">停止朗读</string>
+    <string name="agvn_nc_lines_copy">复制这一句</string>
+    <string name="agvn_nc_lines_copied">已复制</string>
+    <string name="agvn_nc_lines_all">查看之前的句子</string>
+    <string name="agvn_nc_lines_less">收起列表</string>
+    <string name="agvn_nc_lines_off">关闭阅读框</string>
+    <string name="agvn_nc_lines_off_note">想再次打开：返回键 → \"阅读框\"。</string>
+    <string name="agvn_nc_lines_hint">点一下句子可以听，按住可以复制。</string>
+    <string name="agvn_nc_saves_apart">此游戏在轻量运行和 Windows 版中的存档是分开的，不能共用。来回切换时，两边的存档都保持不变。</string>
+    <string name="agvn_nc_krkr2_menu_bar">游戏的菜单栏</string>
 </resources>

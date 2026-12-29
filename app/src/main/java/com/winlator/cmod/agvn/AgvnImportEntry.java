@@ -35,6 +35,14 @@ public final class AgvnImportEntry {
     public final String key;
     /** A folder with an exe no rule recognises, listed apart ({@link AgvnGameScanner.Found#unsure}). */
     public boolean unsure;
+    /** The installer this folder holds instead of a game, or null; {@link #unsure} too. */
+    public File installer;
+    /** {@link #installer} may be the game itself, in one file ({@link AgvnInstaller#mayRun}). */
+    boolean installerMayRun;
+    /** The one game of its folder, and the app knows it: its engine, its profile, or a page "Chạy nhẹ" runs ({@link AgvnAddAll}). */
+    boolean sure;
+    /** What its card starts by the player's choice ({@link AgvnExeChoice#EXTRA_CHOSEN}), for "Cập nhật" to keep; else null. */
+    String chosen;
 
     AgvnImportEntry(File dir, String title, String detail, boolean hasProfile, File exe, GameExeResolver.Engine engine,
                     AgvnLibraryIndex.Existing existing, String variant) {
@@ -58,31 +66,43 @@ public final class AgvnImportEntry {
         List<AgvnImportEntry> out = new ArrayList<>();
         for (File dir : found.games) out.addAll(build(ctx, dir, library, catalog, null));
         String unsure = ctx.getString(R.string.agvn_add_engine_unsure);
-        for (File dir : found.unsure) {
+        String setup = ctx.getString(R.string.agvn_nc_installer_row);
+        List<File> others = new ArrayList<>(found.unsure);
+        others.addAll(found.installers.keySet());
+        for (File dir : others) {
+            File installer = found.installers.get(dir);
             AgvnImportEntry row = build(ctx, dir, library, catalog, null).get(0);
-            AgvnImportEntry shown = new AgvnImportEntry(row.dir, row.title, unsure + " · " + place(ctx, dir),
+            AgvnImportEntry shown = new AgvnImportEntry(row.dir, row.title, (installer != null ? setup : unsure) + " · " + place(ctx, dir),
                     row.hasProfile, row.exe, row.engine, row.existing, row.variant);
             shown.unsure = true;
+            shown.installer = installer;
+            shown.installerMayRun = installer != null && AgvnInstaller.mayRun(installer);
+            shown.chosen = row.chosen;
             out.add(shown);
         }
-        Collections.sort(out, (a, b) -> {
+        sort(out);
+        return out;
+    }
+
+    /** "Chưa thêm" first, each group A→Z. */
+    static void sort(List<AgvnImportEntry> rows) {
+        Collections.sort(rows, (a, b) -> {
             if ((a.existing == null) != (b.existing == null)) return a.existing == null ? -1 : 1;
             return a.sortKey.compareTo(b.sortKey);
         });
-        return out;
     }
 
     /**
      * The row for a file picked in "Chọn thư mục khác" (slow: off the main thread). An exe: the folder's game or one of
      * its games when it is one of them, else a game of its own named after the exe; so is a .bat or .msi, which the file
      * manager offers too. index.html, Game.ini or an RPG Maker archive: the game of that folder (MV's www/ counts as the
-     * folder above it), also a phone copy without an exe.
+     * folder above it), also a phone copy without an exe; in a folder that holds none, the file itself ({@link AgvnFileGame}).
      */
     public static AgvnImportEntry forFile(Context ctx, File file) {
         AgvnLibraryIndex library = new AgvnLibraryIndex(new ContainerManager(ctx).loadShortcuts());
         boolean program = !AgvnLightGame.isGameFile(file.getName());
         File dir = program ? folderOf(file) : AgvnLightGame.folderOf(file);
-        String picked = program ? AgvnProfileSettings.relative(dir, file) : null;
+        String picked = program ? AgvnProfileSettings.relative(dir, file) : AgvnFileGame.of(dir, file);
         return build(ctx, dir, library, AgvnProfileCatalog.get(ctx), picked).get(0);
     }
 
@@ -119,7 +139,8 @@ public final class AgvnImportEntry {
                                                String picked) {
         AgvnProfile p = AgvnGameImporter.profileFor(dir, catalog, new HashMap<>()); // what is wrong in it: the preview says
         boolean hasProfile = p != null;
-        GameExeResolver.Engine engine = GameExeResolver.detectEngine(dir);
+        GameExeResolver.Engine engine = AgvnNovelEngine.of(dir);
+        if (picked != null) engine = AgvnFileGame.engine(picked, engine);
         String title = hasProfile ? p.name.trim() : AgvnGameTitle.pretty(AgvnGameTitle.folderName(dir));
         String exe = hasProfile && p.exe != null && !p.exe.trim().isEmpty() ? p.exe.trim() : null;
         if (exe == null) exe = GameExeResolver.resolveExe(dir, engine);
@@ -131,20 +152,34 @@ public final class AgvnImportEntry {
         if (picked != null && GameExeResolver.neverAGame(picked) && exe != null && games.size() <= 1) picked = exe;
         if (picked != null) {
             String variant = variantOf(dir, picked, exe, engine, hasProfile, games.size());
-            rows.add(row(dir, title, detail, hasProfile, picked, engine, variant, library));
+            AgvnImportEntry row = row(dir, title, detail, hasProfile, picked, engine, variant, library);
+            if (!picked.equalsIgnoreCase(row.chosen)) row.chosen = null; // the exe picked now counts, not the one chosen before
+            rows.add(row);
         } else if (games.size() > 1) {
             for (String game : games) rows.add(row(dir, title, detail, false, game, engine, game, library));
         } else {
-            rows.add(row(dir, title, detail, hasProfile, exe, engine, null, library));
+            AgvnImportEntry row = row(dir, title, detail, hasProfile, exe, engine, null, library);
+            row.sure = sure(dir, engine, hasProfile);
+            rows.add(row);
         }
         return rows;
     }
 
+    /** False for a game of an engine the app does not know, listed for the DLLs beside its exe: a tool has them too. */
+    static boolean sure(File dir, GameExeResolver.Engine engine, boolean hasProfile) {
+        return hasProfile || engine != GameExeResolver.Engine.UNKNOWN || AgvnLightGame.canRun(dir, engine);
+    }
+
     private static AgvnImportEntry row(File dir, String title, String detail, boolean hasProfile, String exe,
                                        GameExeResolver.Engine engine, String variant, AgvnLibraryIndex library) {
+        AgvnLibraryIndex.Existing existing = library.find(dir, variant);
+        // the folder's own card starts this exe by the player's choice: it is no game of its own
+        if (existing != null && existing.chosen != null) variant = null;
         String shown = variant != null ? AgvnGameTitle.ofExe(dir, title, variant) : title;
-        return new AgvnImportEntry(dir, shown, detail, hasProfile, exe != null ? new File(dir, exe) : null, engine,
-                library.find(dir, variant), variant);
+        AgvnImportEntry row = new AgvnImportEntry(dir, shown, detail, hasProfile, exe != null ? new File(dir, exe) : null, engine,
+                existing, variant);
+        if (existing != null) row.chosen = existing.chosen;
+        return row;
     }
 
     /**
@@ -175,6 +210,14 @@ public final class AgvnImportEntry {
             case WOLFRPG: return "Wolf RPG";
             case SRPG_STUDIO: return "SRPG Studio";
             case MAGINE: return "Magine";
+            case BGI: return "BGI";
+            case CATSYSTEM2: return "CatSystem2";
+            case YURIS: return "YU-RIS";
+            case MAJIRO: return "Majiro";
+            case ARTEMIS: return "Artemis";
+            case REALLIVE: return "RealLive";
+            case ALICESOFT: return "AliceSoft";
+            case LIVEMAKER: return "LiveMaker";
             default: return ctx.getString(R.string.agvn_add_engine_unknown);
         }
     }

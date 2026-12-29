@@ -255,6 +255,7 @@
 
                 <ImageButton
                     android:id="@+id/playButton"
+                    android:contentDescription="@string/play"
                     android:layout_width="96dp"
                     android:layout_height="96dp"
                     android:src="@drawable/icon_play"
@@ -443,6 +444,7 @@
                             android:inputType="text"
                             android:hint="Nhập link YouTube"
                             android:background="@android:drawable/edit_text"
+                            android:textColorHint="#616161"
                             android:textColor="@android:color/black" />
 
                         <Button

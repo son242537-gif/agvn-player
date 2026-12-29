@@ -1,0 +1,15 @@
+# AGVN Player - pinned inputs of build-onsyuri.sh (NScripter runner). One input per line.
+ndk 29.0.14206865
+api 28
+# git <name> <repo> <commit>: fetched by commit (the commit of the release tag named after it)
+git onsyuri https://github.com/YuriSizuku/OnscripterYuri 08f744b31cc1907b66a15f0402e62321a131ed81 v0.7.7beta
+git sdl2_image https://github.com/libsdl-org/SDL_image d3c6d5963dbe438bcae0e2b6f3d7cfea23d02829 release-2.6.3
+git sdl2_ttf https://github.com/libsdl-org/SDL_ttf 89d1692fd8fe91a679bb943d377bfbd709b52c23 release-2.20.2
+git sdl2_mixer https://github.com/libsdl-org/SDL_mixer 6103316427a8479e5027e41ab9948bebfc1c3c19 release-2.6.3
+git freetype https://github.com/freetype/freetype 0a0221a1347e2f1e07c395263540026e9a0aa7c7 VER-2-14-3
+git jpeg https://github.com/libjpeg-turbo/libjpeg-turbo 4e151a4ad91001b3aa8c2ece2205c15f487ce320 3.1.2
+git lua https://github.com/lua/lua 6e22fedb74cf0c9b6656e9fce8b7331db847c605 v5.4.8
+# url <name> <address> <sha256>: a release file, checked against this SHA-256
+url bzip2 https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269
+# SDL2 2.28.1 is the tarball the app's build already pins (app/agvn-downloads, mkxpz_sdl2_sha256 in pins.txt), as for
+# EasyRPG Player: its Java classes are the ones in the APK (package com.winlator.cmod.agvn.sdl, app/agvn-rgss.gradle).

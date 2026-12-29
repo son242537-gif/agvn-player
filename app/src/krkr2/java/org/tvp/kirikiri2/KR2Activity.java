@@ -402,6 +402,7 @@ public class KR2Activity extends Cocos2dxActivity implements ActivityCompat.OnRe
 	}
 	
 	static public void ShowMessageBox(final String title, final String text, final String[] Buttons) {
+		if (sInstance != null && sInstance.onEngineMessage(title, text, Buttons)) return; // AGVN: the app shows it
 		mDialogMessage.Init(title, text, Buttons);
 		msgHandler.post(new Runnable() {
 			@Override
@@ -1200,6 +1201,15 @@ public class KR2Activity extends Cocos2dxActivity implements ActivityCompat.OnRe
 
     /** AGVN: called as the engine quits, before its process ends. */
     protected void onEngineExit() {}
+
+    /** AGVN: a box of the engine's, on its own thread, which waits for {@link #answerMessage}; true: the app shows it. */
+    protected boolean onEngineMessage(String title, String text, String[] buttons) { return false; }
+
+    /** AGVN: the button of such a box the player took. */
+    protected static void answerMessage(int button) { onMessageBoxOK(button); }
+
+    /** AGVN: the mouse wheel; more than 0 is down. */
+    protected static void scrollWheel(float down) { nativeMouseScrolled(down); }
     
     static final int ORIENT_VERTICAL = 1;
     static final int ORIENT_HORIZONTAL = 2;

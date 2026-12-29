@@ -24,7 +24,8 @@ import java.util.regex.Pattern;
  * Serves a web game's files to the WebView. Games made on Windows often name files with the wrong upper/lower case
  * ("Actor1.png" vs "actor1.png"), which Windows ignores but Android does not, so a missing file is looked up again
  * ignoring case. A sound or video asked for in a format the game does not ship is served in the one it does
- * ({@link #sibling}). Nothing outside the game folder (an MV game's www/ and the one above it) is ever served.
+ * ({@link #sibling}). A game whose pages the app unpacked has more files beside its exe ({@link AgvnWebPackPlace#beside}).
+ * Nothing outside the game folder (an MV game's www/ and the one above it) is ever served.
  */
 public final class AgvnHtmlFiles {
     private static final Map<String, String> MIME = new HashMap<>();
@@ -240,7 +241,8 @@ public final class AgvnHtmlFiles {
     public static File resolve(File root, String urlPath) {
         String path = decode(urlPath == null ? "" : urlPath);
         File page = path.isEmpty() || path.endsWith("/") ? under(root, path + "/index.html") : null;
-        return page != null ? page : under(root, path);
+        File file = page != null ? page : under(root, path), loose = file == null ? AgvnWebPackPlace.beside(root) : null;
+        return loose != null ? under(loose, path) : file;
     }
 
     private static File under(File root, String path) {

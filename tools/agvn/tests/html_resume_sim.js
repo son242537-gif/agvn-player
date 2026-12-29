@@ -41,12 +41,13 @@ function open(kept = '', without = false) {
     setInterval: (f, ms) => { timers.set(++n, { f, ms, at: ctx.clock + ms, again: true }); return n; },
     setTimeout: (f, ms) => { timers.set(++n, { f, ms, at: ctx.clock + ms }); return n; }, clearInterval: id => timers.delete(id) };
   if (!without) ctx.AgvnResume = app;
+  const quick = ctx.AgvnQuick = { text: '', read: () => quick.text, write: text => { quick.text = text; return true; }, failed: () => app.said.push('quick failed') };
   ctx.window = ctx;
   vm.createContext(ctx);
   vm.runInContext(src, ctx); // before the engine, as in the app
   vm.runInContext(ENGINE, ctx);
   const js = code => vm.runInContext(code, ctx);
-  return { app, js, kept: () => kept,
+  return { app, js, quick, kept: () => kept,
     wait(ms) { for (const end = ctx.clock + ms; ctx.clock < end;) { ctx.clock += 100; js('SceneManager.turn()');
       for (const [id, t] of [...timers]) if (timers.has(id) && t.at <= ctx.clock) { if (t.again) t.at += t.ms; else timers.delete(id); t.f(); } } },
     go(scene) { js('SceneManager.goto(' + scene + ')'); this.wait(100); },
@@ -155,6 +156,43 @@ for (const bad of ['{"slot":1}\nhalf a te', '', '{"slot":1}\n{"saves":1}']) { //
   g.wait(2000);
   assert.strictEqual(g.app.said.join(), 'offer,failed', bad);
   assert.strictEqual(g.js('SceneManager._scene.constructor.name'), 'Scene_Title');
+}
+{ // "Lưu nhanh" where the game could be saved, its place its own; "Tải nhanh" brings it back on the map and at the title
+  const g = open(), at = () => g.js('SceneManager._scene.constructor.name + " " + $gameMap.id + " " + $gameSystem._saveCount');
+  assert.strictEqual(g.js('__agvnQuick.save() + __agvnQuick.load()'), 'nono', 'while the game boots');
+  g.go('Scene_Map');
+  for (const why of ['message', 'event', 'battle', 'transfer', 'still', 'noSave']) {
+    g.js('busy = { ' + why + ': true }');
+    assert.strictEqual(g.js('__agvnQuick.save()'), 'no', why);
+  }
+  g.js('busy = { autosave: true }; $gameMap.id = 5');
+  assert.strictEqual(g.js('__agvnQuick.save()'), 'ok', 'the player asks: a game that saves by itself too');
+  assert.strictEqual(g.quick.text, '{"slot":1}\n{"map":5,"saves":4}');
+  assert.strictEqual(g.kept(), '', 'not the place kept at leaving');
+  g.js('busy = {}; $gameMap.id = 8; $gameSystem._saveCount = 6');
+  assert.strictEqual(g.js('__agvnQuick.load() + __agvnQuick.load()'), 'okno', 'once');
+  g.wait(1000);
+  assert.strictEqual(at(), 'Scene_Map 5 4');
+  g.go('Scene_Menu');
+  assert.strictEqual(g.js('__agvnQuick.save() + __agvnQuick.load()'), 'nono', 'in the menu');
+  g.go('Scene_Title');
+  assert.strictEqual(g.js('__agvnQuick.save() + __agvnQuick.load()'), 'nook');
+  g.wait(1000);
+  assert.strictEqual(at(), 'Scene_Map 5 4');
+  g.quick.text = 'half';
+  g.js('$gameMap.id = 9; __agvnQuick.load()');
+  g.wait(1000);
+  assert.strictEqual(at() + ' ' + g.app.said.join(), 'Scene_Map 9 4 quick failed', 'the game goes on');
+}
+{ // a quick load in place of an answer to the offer
+  const g = open(KEPT);
+  g.quick.text = '{"slot":1}\n{"map":5,"saves":4}';
+  g.go('Scene_Title');
+  g.wait(1000);
+  assert.strictEqual(g.js('__agvnQuick.load()'), 'ok');
+  g.wait(3000);
+  assert.strictEqual(g.app.said.join(), 'offer,over');
+  assert.strictEqual(g.js('$gameMap.id'), 5);
 }
 assert.strictEqual(open('', true).js('typeof __agvnResume'), 'undefined', 'a page that is no RPG Maker game');
 console.log('html-resume.js: all cases passed');

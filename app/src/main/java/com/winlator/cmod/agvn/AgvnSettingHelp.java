@@ -69,6 +69,19 @@ public final class AgvnSettingHelp {
         return vi != null ? map.get(vi) : null;
     }
 
+    /** Every setting's help, by its label in the language shown. */
+    static Map<String, Entry> all(Context context) {
+        get(context, ""); // reads them
+        Map<String, Entry> out = new HashMap<>(entries);
+        for (Map.Entry<String, String> label : vietnamese.entrySet()) {
+            Entry e = entries.get(label.getValue());
+            if (e == null || label.getKey().equals(label.getValue())) continue;
+            out.put(label.getKey(), e);
+            out.remove(label.getValue());
+        }
+        return out;
+    }
+
     private static Map<String, Entry> load(Context context, String asset) {
         List<String> lines = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(

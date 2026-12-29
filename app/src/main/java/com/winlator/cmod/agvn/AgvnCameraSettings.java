@@ -19,6 +19,8 @@ public final class AgvnCameraSettings {
 
     public float speed = 1f, vertical = 1f, gyroSpeed = 1f;
     public boolean gyro;
+    /** A drag or a stick pushed up looks down. */
+    public boolean flip;
     /**
      * "Kéo để xoay" ({@link AgvnOrbitDrag}): the mouse button a finger's drag holds, 0 for none (a touch is the cursor
      * at the finger, as before), 1 left, 2 right, 3 middle.
@@ -43,6 +45,7 @@ public final class AgvnCameraSettings {
                 case "vertical": s.vertical = clamp(number(value, 1f), MIN_VERTICAL, MAX_VERTICAL); break;
                 case "gyroSpeed": s.gyroSpeed = clamp(number(value, 1f), MIN_SPEED, MAX_SPEED); break;
                 case "gyro": s.gyro = value.equals("1"); break;
+                case "flip": s.flip = value.equals("1"); break;
                 case "drag": s.drag = (int) clamp(number(value, 0f), 0, 3); break;
                 case "edge": s.edge = value.equals("1"); break;
                 case "walk": s.walk = !value.equals("0"); break;
@@ -62,6 +65,7 @@ public final class AgvnCameraSettings {
         if (vertical != 1f) part(sb, "vertical", decimal(vertical));
         if (gyro) part(sb, "gyro", "1");
         if (gyroSpeed != 1f) part(sb, "gyroSpeed", decimal(gyroSpeed));
+        if (flip) part(sb, "flip", "1");
         if (drag != 0) part(sb, "drag", String.valueOf(drag));
         if (edge) part(sb, "edge", "1");
         if (!walk) part(sb, "walk", "0");
@@ -69,11 +73,16 @@ public final class AgvnCameraSettings {
         return sb.toString();
     }
 
+    /** {@link #vertical} for a finger and a stick. The phone's own turn is as through a window, which has no other way. */
+    float upDown() {
+        return flip ? -vertical : vertical;
+    }
+
     /** For the session's events: what the player changed, or null for the defaults. */
     String describe() {
         if (format().isEmpty()) return null;
-        String form = "Camera 3D do người chơi chỉnh: độ nhạy ×%.2f, lên xuống ×%.2f, con quay %s%s%s";
-        return String.format(Locale.ROOT, form, speed, vertical,
+        String form = "Camera 3D do người chơi chỉnh: độ nhạy ×%.2f, lên xuống ×%.2f%s, con quay %s%s%s";
+        return String.format(Locale.ROOT, form, speed, vertical, flip ? " đảo chiều" : "",
                 gyro ? String.format(Locale.ROOT, "bật ×%.2f", gyroSpeed) : "tắt",
                 drag == 0 ? "" : ", kéo để xoay giữ chuột " + (drag == 1 ? "trái" : drag == 2 ? "phải" : "giữa")
                         + (edge ? ", xoay tiếp ở mép" : ""),

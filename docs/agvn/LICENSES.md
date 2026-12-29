@@ -66,6 +66,13 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     - FEX 2611 đã chuẩn bị, chưa bật ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)): gói `gn-14` của
       https://github.com/GameNative/FEX, giữ nguyên tệp. Mã nguồn: FEX-2611.1 của https://github.com/FEX-Emu/FEX cùng
       các bản vá ở nhánh `gamenative` của kho đó (commit `a893e7fe`).
+    - Turnip 26.3.4 đã chuẩn bị, chưa đăng ([`hieu-nang-moi-may.md`](./hieu-nang-moi-may.md), "Driver đồ họa tải thêm"): Mesa của
+      https://gitlab.freedesktop.org/mesa/mesa cùng năm commit của nhánh chính ghi trong `scripts/agvn/turnip/sources.lock`,
+      MIT; gói có tệp `NOTICE.txt`. OpenGL freedreno đi kèm (nếu dựng) thêm phần KGSL của Lucas Fryzek, lấy từ
+      https://github.com/lfdevs/mesa-for-android-container (commit `6fb40f7c`), MIT như Mesa.
+    - PanVK cho Mali đã chuẩn bị, chưa đăng: https://github.com/JimVulkan/mali-panvk bản 1.7.0, MIT; gói giữ `NOTICE.txt` của
+      dự án. Số 1.34 của driver trong nhân lấy từ ghi chú của https://github.com/zenithblue-oss/panvk-kbase-android (không lấy mã).
+    - RADV cho Xclipse đã chuẩn bị, chưa đăng: https://github.com/JimVulkan/radv-xclipse bản 1.9.5, MIT; gói giữ `NOTICE.txt`.
   - libadrenotools và liblinkernsbypass: BSD-2-Clause. Bản vá cho Android 17 (trong `app/src/main/cpp/agvn/adrenotools.cmake`)
     là của Henrik Rydgård: https://github.com/bylaws/liblinkernsbypass/pull/6 (commit `6b345182`) và
     https://github.com/hrydgard/libadrenotools (commit `8e71ddf1`), cùng giấy phép.
@@ -86,6 +93,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     cùng các thư viện khác. Giấy phép đầy đủ: `app/src/main/assets/agvn/godot-license.txt` (LICENSE.txt và COPYRIGHT.txt của
     Godot, giấy phép của Swappy), tạo bởi `scripts/agvn/godot/build-godot.sh`. Mã nguồn: https://github.com/godotengine/godot;
     bản vá và script dựng: `scripts/agvn/godot`.
+    Godot 4.8 cho game chỉ bản đó đọc được (phần tải khi người chơi bấm, **chưa phát hành**) cũng dựng như vậy, có cả Spine; giấy phép
+    nằm trong zip.
   - Spine Runtimes 4.2 (spine-cpp và spine-godot, dựng vào `libgodot_android.so` từ bản 0.1.31): **không phải mã nguồn
     mở**, giấy phép Spine Runtimes License Agreement của Esoteric Software. Phát hành cho người chơi không có giấy phép
     Spine thì AGVN phải có giấy phép Spine từ lúc đưa Spine vào (Section 2 của Spine Editor License Agreement). Phần này
@@ -98,6 +107,10 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     các thư viện khác. Danh sách và giấy phép đầy đủ: `app/src/main/assets/agvn/mkxp-z-license.txt`, tạo bởi
     `scripts/agvn/mkxp-z/licenses.sh`. Mã nguồn: https://github.com/mkxp-z/mkxp-z; bản vá và script dựng cho Android:
     `scripts/agvn/mkxp-z`.
+  - Bản thay cho các DLL xử lý ảnh của script RPG Maker (`assets/agvn/mkxp-z/agvn_images.rb`, `agvn_images_tktk.rb`,
+    `agvn_images_trgssx.rb`, từ 29/12/2026): **GPL 2 hoặc mới hơn**, không phải MIT. Viết lại bằng Ruby theo cách tính của
+    mkxp-z cho PS Vita (https://github.com/Asukate/mkxp-z-vita, `binding/bitmap-dll.cpp` và
+    `src/util/bitmap-dll-ops.h`, bản ngày 16/12/2026; của Asukate và các tác giả mkxp-z). Ghi công ở đầu tệp.
   - Ruby 1.9.3-p551 và Ruby 1.8.7-p374 (trong `libmkxp-z-19.so` và `libmkxp-z-18.so`, từ 02/12/2026: cùng mkxp-z và
     cùng các thư viện của `libmkxp-z.so`, với Ruby của đời RPG Maker cũ, cho game có script không chạy được trên Ruby
     3.1). Ruby 1.9.3: Ruby License hoặc BSD-2-Clause. Ruby 1.8.7: Ruby License hoặc GPL 2; app dùng theo Ruby License,
@@ -174,6 +187,27 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   Attribution 3.0, nguyên văn ở `app/src/main/assets/soundfonts/wt_210k_G_LICENSE.txt`. Winlator đã gói sẵn tệp này.
   CC BY cho phép chuyển thể, miễn ghi công: AGVN chuyển nó sang DLS trên máy (`docs/agvn/nhac-midi.md`), và ghi công ở
   màn giấy phép cùng trong chính tệp DLS (mục `ICOP`).
+- **Bộ nhạc cụ MIDI GeneralUser GS 2.0.3** (S. Christian Collins, https://schristiancollins.com/generaluser; phần tải khi
+  người chơi bấm, **chưa phát hành**): giấy phép riêng của tác giả, `documentation/LICENSE.txt` trong
+  https://github.com/mrbumpy409/GeneralUser-GS. Xem ngày 29/12/2026:
+  - Dùng tự do để làm nhạc, kể cả bán; được đưa vào phần mềm và được sửa. Trang web khác thì dẫn tới trang của tác giả hoặc
+    tự giữ một bản, không trỏ thẳng vào tệp tải của tác giả. App tải từ Releases của kho này nên đúng điều này.
+  - Tác giả nói rõ mình **không chắc chắn 100% nguồn của mọi mẫu âm**. Một phần tự thu, phần còn lại lấy từ các bộ SoundFont
+    cho tải miễn phí trên mạng; theo tác giả thì không có mẫu nào từ SoundFont hay đĩa mẫu bán ra, và từ năm 2000 chưa ai
+    khiếu nại. Ai thấy mẫu có bản quyền thì báo để tác giả thay.
+  - Vì vậy có thể phải gỡ sau này. Gỡ: xóa tệp trên Releases và đưa `AgvnMidiSound.PART` về dung lượng 0; game dùng lại
+    `wt_210k_G.sf2`.
+- **Ruffle 0.8.0**, trình phát Flash (https://ruffle.rs, https://github.com/ruffle-rs/ruffle; phần tải khi người chơi bấm,
+  **chưa phát hành**): MIT hoặc Apache 2.0, tùy chọn; đi được cùng app GPL 3. App dùng nguyên gói web của dự án, không
+  lấy dòng mã nào vào APK. `LICENSE.md` của bản 0.8.0 ghi các thư viện bên trong: phần lớn MIT, Apache 2.0, BSD; `wgpu` và
+  `symphonia` là MPL 2.0. Khi tải gói về phải xem trong zip có kèm giấy phép không; thiếu thì đưa thêm vào màn giấy phép.
+- **wolf-web 0.9.5**, engine WOLF RPG (https://github.com/retrom-project/wolf-web; phần tải khi người chơi bấm, **chưa phát hành**):
+  MPL 2.0, đi được cùng app GPL 3. Zip của app giữ nguyên các tệp dựng sẵn, `LICENSE`, `THIRD-PARTY-NOTICES.md` và mã nguồn
+  (`wolf-source.tar.gz`) của dự án. Trong đó có phông Noto Sans CJK SC (OFL 1.1, kèm `FONT-OFL.txt`). Bộ tiếng TimGM6mb (GPL 2.0) của gói
+  gốc bị bỏ ra: app dùng bộ tiếng của mình.
+- **OnscripterYuri 0.7.7beta**, engine NScripter (https://github.com/YuriSizuku/OnscripterYuri; phần tải khi người chơi bấm, **chưa phát
+  hành**): đầu các tệp mã ghi "GPL 2 hoặc mới hơn", đi được cùng app GPL 3. Thư viện còn có SDL, SDL_image, SDL_ttf, SDL_mixer (zlib),
+  FreeType (FTL), libjpeg-turbo (IJG, BSD), bzip2, Lua (MIT). `scripts/agvn/onscripter` giữ nguồn ghim và ghi `LICENSE.txt` vào zip.
 - **Xét từng món** (quyết định của anh Sơn, 01/12/2026): thư viện hoặc dữ liệu có bản quyền riêng nhưng nhà làm cho
   phát lại miễn phí, ví dụ Live2D Cubism Core và gói RTP của RPG Maker.
   - Trước khi gói vào APK hay cho app tải về, đọc giấy phép của món đó và ghi vào tệp này: tên, phiên bản, nguồn chính

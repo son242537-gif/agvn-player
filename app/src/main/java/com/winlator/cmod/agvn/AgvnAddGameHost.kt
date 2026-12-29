@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.container.ContainerManager
 import com.winlator.cmod.ui.theme.WinZTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -56,9 +57,19 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
         mutableStateOf(if (startArchive) File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS) else null)
     }
 
+    var added by remember { mutableIntStateOf(0) } // how many times "Thêm game khác" kept this screen open
+    val screen = remember {
+        object : AgvnAdded.Screen {
+            override fun run() = onClose()
+            override fun stay() {
+                added++
+            }
+        }
+    }
+
     /** Unpacks into internal storage/AGVN, then the game inside goes to the usual settings preview. */
     fun unpack(archive: File) {
-        AgvnUnpackFlow.run(activity, archive, { onClose() }) { scanRevision++ } // the list behind shows the new folder
+        AgvnUnpackFlow.run(activity, archive, screen) { scanRevision++ } // the list behind shows the new folder
     }
 
     LaunchedEffect(scanRevision) {
@@ -77,7 +88,11 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
                 // downloads still packed: offered to be unpacked here rather than with another app
                 val packed = withContext(Dispatchers.IO) { AgvnArchiveKind.pickable(folder.list()) }
                 if (packed.isEmpty()) {
-                    Toast.makeText(activity, R.string.agvn_add_folder_nothing, Toast.LENGTH_LONG).show()
+                    // a page or a pack without its .exe is no game to the scan: the player can say it is one
+                    val file = withContext(Dispatchers.IO) { folder.list()?.sorted()?.firstOrNull { AgvnFileGame.offered(it) } }
+                    val text = if (file == null) activity.getString(R.string.agvn_add_folder_nothing)
+                    else activity.getString(R.string.agvn_nc_add_tap_file, file)
+                    Toast.makeText(activity, text, Toast.LENGTH_LONG).show()
                 } else {
                     AgvnUnpackFlow.offer(activity, packed) {
                         if (packed.size == 1) {
@@ -91,6 +106,16 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
                 }
             }
             pickedFolder = null
+        }
+    }
+    LaunchedEffect(added, entries == null) { // or once the scan that runs now is done: it may have read the library before
+        val rows = entries
+        if (added > 0 && rows != null) entries = withContext(Dispatchers.IO) {
+            try {
+                AgvnAdded.marked(rows, AgvnLibraryIndex(ContainerManager(activity).loadShortcuts()))
+            } catch (e: RuntimeException) {
+                rows
+            }
         }
     }
 
@@ -109,17 +134,22 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
                 if (archives) {
                     browsing = false
                     unpack(file)
-                } else AgvnImportDialog.previewFile(activity, file) { onClose() }
+                } else AgvnImportDialog.previewFile(activity, file, screen)
             }
         )
     } else {
         AgvnAddGameScreen(
             entries = entries,
             onClose = onClose,
+            onAdded = screen,
             onRescan = { scanRevision++ },
             onPick = { entry ->
-                AgvnImportDialog.preview(activity, entry) { onClose() }
+                val installer = entry.installer
+                val add = Runnable { AgvnImportDialog.preview(activity, entry, screen) }
+                if (installer != null && entry.existing == null) AgvnInstaller.tell(activity, installer, if (entry.installerMayRun) add else null)
+                else add.run()
             },
+            onAddAll = { rows -> AgvnAddAll.start(activity, rows, screen) },
             onPickFolder = {
                 archives = false
                 browsing = true

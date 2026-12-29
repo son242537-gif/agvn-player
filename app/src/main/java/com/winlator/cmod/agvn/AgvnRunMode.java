@@ -34,9 +34,17 @@ public final class AgvnRunMode {
     private AgvnRunMode() {}
 
     /**
+     * True when the saves of {@code runner} on {@code index} (null for none) and of Windows stay apart: an NScripter
+     * game's ({@link AgvnOnsGame#SAVES}), a WOLF RPG game's ({@link AgvnWolfSaves}).
+     */
+    static boolean savesApart(String runner, String index) {
+        return AgvnHtmlGame.RUNNER_ONS.equals(runner) || index != null && AgvnWolfGame.isExe(new File(index));
+    }
+
+    /**
      * The "Chạy nhẹ" of the game in {@code gameDir}, in the importer's order, then the ones "Tự sửa lỗi" or "Cách chạy"
-     * also know (a Ren'Py 6 or 7 game on trial, an Electron game's page, a KiriKiri game the app's engine can read); null
-     * when it has none or its profile says Windows.
+     * also know (a Ren'Py 6 or 7 game on trial, an Electron game's page, a WOLF RPG or NScripter game, a KiriKiri game the
+     * app's engine can read); null when it has none or its profile says Windows.
      */
     static Light lightFor(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe) {
         if (gameDir == null || !gameDir.isDirectory()) return null;
@@ -46,9 +54,11 @@ public final class AgvnRunMode {
         if (engine == GameExeResolver.Engine.RENPY && AgvnRenpyPy2.canTry(gameDir))
             return new Light(AgvnHtmlGame.RUNNER_RENPY, null);
         File page = AgvnElectronGame.pageOf(gameDir);
+        if (page == null) page = AgvnWolfGame.exe(engine, gameDir, exe); // the player's choice too
         if (page != null) return new Light(AgvnHtmlGame.RUNNER_HTML, page.getPath());
         // a KiriKiri game none of whose archives is locked: the player's choice in "Cách chạy", never the importer's
         boolean krkr2 = engine == GameExeResolver.Engine.KIRIKIRI && AgvnKrkr2Game.canRun(gameDir);
+        if (AgvnOnsGame.offered(engine, gameDir)) return new Light(AgvnHtmlGame.RUNNER_ONS, null); // this one too
         return krkr2 ? new Light(AgvnHtmlGame.RUNNER_KRKR2, null) : null;
     }
 
@@ -68,9 +78,10 @@ public final class AgvnRunMode {
      * How a game runs once it is added, null for Windows: what "Thêm game" writes and what its preview says, asked here
      * by both (the preview had a list of its own, without RPG Maker 2000/2003). {@code now}: the runner the game's entry
      * has already, null or "" for a new game. A "Chạy nhẹ" picked in "Cách chạy" for a game that gets none by itself
-     * (Ren'Py 6/7, KiriKiri, Electron) stays: "Cập nhật" sent it to Windows, where a Ren'Py game's new saves are not read.
+     * (Ren'Py 6/7, KiriKiri, NScripter, Electron) stays: "Cập nhật" sent it to Windows, where a Ren'Py game's new saves are not read.
      */
     static Light atImport(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe, String now) {
+        if (AgvnFileGame.is(exe.getName())) return AgvnFileGame.light(gameDir, exe); // a page or a pack, no program
         if (keepsWindows(profile, exe, now)) return null;
         Light own = own(profile, engine, gameDir, exe);
         return own == null && AgvnHtmlGame.isLight(now) ? lightFor(profile, engine, gameDir, exe) : own;
@@ -78,11 +89,11 @@ public final class AgvnRunMode {
 
     /**
      * True for a game the player set to "Chạy bằng Windows": added again it stays so, unless the profile decides (a
-     * game without an .exe cannot have picked Windows). Also for a .bat or .msi the player picked: only Windows runs it,
-     * "Chạy nhẹ" would run the folder's game in its place.
+     * game without an .exe cannot have picked Windows). Also for a .bat or .msi the player picked, or another exe than the
+     * folder's game: only Windows runs it, "Chạy nhẹ" would run that game in its place. An entry already on it stays.
      */
     static boolean keepsWindows(AgvnProfile profile, File exe, String now) {
-        if (!GameExeResolver.isExe(exe.getName())) return true;
+        if (!GameExeResolver.isExe(exe.getName()) || profile.beside && !AgvnHtmlGame.isLight(now)) return true;
         return profile.runner == null && AgvnHtmlGame.RUNNER_WINE.equals(now) && exe.isFile();
     }
 

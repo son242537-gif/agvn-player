@@ -147,6 +147,7 @@ final class AgvnRepair {
         state.setProperty(AT, String.valueOf(System.currentTimeMillis()));
         state.remove(ASKED);
         state.remove(AUTO);
+        AgvnTuneRules.forget(state);
         Set<String> tried = tried(state);
         tried.add(fix.id);
         state.setProperty(TRIED, String.join(",", tried));
@@ -155,6 +156,7 @@ final class AgvnRepair {
     /** No fix on trial any more; the report goes on (its settings before, the fixes tried, that one too). */
     static void stopTrying(Properties state) {
         for (String key : new String[]{TRYING, LABEL, AT, TO, ASKED, AUTO}) state.remove(key);
+        AgvnTuneRules.forget(state);
     }
 
     /** Forgets the report: what was tried and the settings before it. */

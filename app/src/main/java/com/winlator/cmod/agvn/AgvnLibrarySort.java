@@ -37,6 +37,16 @@ public final class AgvnLibrarySort {
         return out;
     }
 
+    /** The game "Chơi tiếp" starts: the one played last; null when none was, or there is no other game to look past. */
+    public static <T> T toContinue(List<T> games, ToLongFunction<T> played) {
+        T last = null;
+        for (T game : games) {
+            long at = played.applyAsLong(game);
+            if (at > 0 && (last == null || at > played.applyAsLong(last))) last = game;
+        }
+        return games.size() > 1 ? last : null;
+    }
+
     /** The order the player chose last ({@code saved}); by name, as it always was, when there is none. */
     public static Order order(String saved) {
         for (Order order : Order.values()) if (order.name().equals(saved)) return order;

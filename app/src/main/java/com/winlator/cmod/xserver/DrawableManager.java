@@ -3,6 +3,7 @@ package com.winlator.cmod.xserver;
 import android.util.SparseArray;
 
 import com.winlator.cmod.core.Callback;
+import com.winlator.cmod.widget.XServerRendererView;
 
 public class DrawableManager extends XResourceManager implements XResourceManager.OnResourceLifecycleListener {
     private final XServer xServer;
@@ -57,6 +58,8 @@ public class DrawableManager extends XResourceManager implements XResourceManage
 
         drawable.setOnDrawListener(null);
         drawables.remove(id);
+        XServerRendererView view = xServer.getXServerView();
+        if (view != null) drawable.setRendererKeepsOwn(view.agvnForget(drawable)); // AGVN: before its buffer goes back
     }
 
 

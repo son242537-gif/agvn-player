@@ -7,6 +7,7 @@ import com.winlator.cmod.FileManagerFragment;
 import com.winlator.cmod.SettingsFragment;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
+import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.core.StringUtils;
 
 import java.io.File;
@@ -35,6 +36,7 @@ final class AgvnFollowGames {
                 List<String> lines = AgvnLibraryFile.lines(card), now = card(lines, from, to, exe -> AgvnExeRedirect.toUnixPath(exe, c));
                 if (now == null || !AgvnLibraryFile.write(card, String.join("\n", now) + "\n")) continue;
                 games++;
+                AgvnGameMark.note(ctx, new Shortcut(c, card));
                 String page = extra(now, AgvnHtmlGame.EXTRA_INDEX), dir = extra(now, AgvnGameImporter.EXTRA_GAME_DIR);
                 if (!page.isEmpty()) pages.add(new File(page));
                 else if (!dir.isEmpty() && AgvnGameIds.ENGINES.contains(extra(now, AgvnGameImporter.EXTRA_ENGINE)))
@@ -45,13 +47,19 @@ final class AgvnFollowGames {
         File root = new File(SettingsFragment.DEFAULT_WINLATOR_PATH);
         AgvnSavedConfig.moved(AgvnSavedConfig.root(), from, to);
         AgvnGameRoots.moved(ctx, from, to);
+        new AgvnLightPrefs(ctx.getFilesDir()).carry(from.getPath(), to.getPath()); // the "Chạy nhẹ" keys go by the folder
+        names(root, pages, from, to);
+        return games;
+    }
+
+    /** The games of {@code pages} (each one's first page, where it is now) keep the names their saves are under. */
+    static void names(File agvnPlayer, Set<File> pages, File from, File to) {
         Set<File> folders = new HashSet<>();
         for (File page : pages) {
             AgvnPageName.follow(page, from, to);
             folders.add(AgvnLightGame.folderOf(page));
         }
-        AgvnGameIds.moved(root, from, to, folders);
-        return games;
+        AgvnGameIds.moved(agvnPlayer, from, to, folders);
     }
 
     /** The lines of a card whose game was in {@code from}, now for {@code to}; null when nothing in it was there. */

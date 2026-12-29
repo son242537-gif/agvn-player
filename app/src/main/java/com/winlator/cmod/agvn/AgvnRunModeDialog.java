@@ -50,15 +50,19 @@ public final class AgvnRunModeDialog {
                 AgvnPageSaveMove.offer(activity, shortcut, which == 0, () -> {});
             };
             // a Ren'Py 6 or 7 game back to Windows: its "Chạy nhẹ" saves do not go with it (AgvnRenpy7)
-            if (which == 1 && AgvnRenpyPy2.canTry(AgvnEngineLogs.gameDir(shortcut))) savesStay(activity, change);
+            int apart = which == 1 && AgvnRenpyPy2.canTry(AgvnEngineLogs.gameDir(shortcut)) ? R.string.agvn_runner_renpy7_saves
+                    : AgvnRunMode.savesApart(which == 1 ? shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER) : light.runner,
+                            which == 1 ? shortcut.getExtra(AgvnHtmlGame.EXTRA_INDEX) : light.index)
+                    ? R.string.agvn_nc_saves_apart : 0;
+            if (apart != 0) savesStay(activity, apart, which == 1, change);
             else change.run();
         }).setNegativeButton(R.string.agvn_cancel, null).show();
     }
 
-    private static void savesStay(Activity activity, Runnable windows) {
+    private static void savesStay(Activity activity, int text, boolean windows, Runnable change) {
         new AlertDialog.Builder(activity)
-                .setMessage(R.string.agvn_runner_renpy7_saves)
-                .setPositiveButton(R.string.agvn_runner_confirm_yes, (d, w) -> windows.run())
+                .setMessage(text)
+                .setPositiveButton(windows ? R.string.agvn_runner_confirm_yes : R.string.agvn_runner_light, (d, w) -> change.run())
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();
     }
@@ -69,6 +73,9 @@ public final class AgvnRunModeDialog {
         boolean renpy7 = activity instanceof AgvnRenpyActivity && ((AgvnRenpyActivity) activity).keepsOwnSaves();
         String text = activity.getString(R.string.agvn_runner_confirm_windows);
         if (renpy7) text = activity.getString(R.string.agvn_runner_renpy7_saves) + "\n\n" + text;
+        if (AgvnRunMode.savesApart(activity instanceof AgvnOnsActivity ? AgvnHtmlGame.RUNNER_ONS : null,
+                activity.getIntent().getStringExtra(AgvnHtmlActivity.EXTRA_INDEX_PATH)))
+            text = activity.getString(R.string.agvn_nc_saves_apart) + "\n\n" + text;
         new AlertDialog.Builder(activity)
                 .setMessage(text)
                 .setPositiveButton(R.string.agvn_runner_confirm_yes, (d, w) -> windows.run())

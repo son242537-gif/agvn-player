@@ -14,6 +14,7 @@ import com.winlator.cmod.MainActivity;
 import com.winlator.cmod.R;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -78,7 +79,8 @@ final class AgvnUnpackStopped {
         looked = true;
         SharedPreferences prefs = prefs(ctx);
         Set<String> known = prefs.getStringSet(PREF_LEFT, new HashSet<>());
-        List<AgvnUnpackLeftover> found = AgvnUnpackLeftover.find(AgvnGameImporter.getGamesRoot());
+        List<AgvnUnpackLeftover> found = new ArrayList<>();
+        for (File root : AgvnGameImporter.gamesRoots()) found.addAll(AgvnUnpackLeftover.find(root));
         synchronized (COPYING) {
             for (String note : prefs.getStringSet(PREF_COPIES, new HashSet<>())) {
                 AgvnUnpackLeftover left = AgvnUnpackLeftover.ofCopy(note);
@@ -101,14 +103,14 @@ final class AgvnUnpackStopped {
         }
         String size = Formatter.formatShortFileSize(a, bytes);
         int ask = left.copy ? R.string.agvn_nc_nen_left_copy_ask
-                : archive != null ? R.string.agvn_nc_nen_left_ask : R.string.agvn_nc_nen_left_ask_gone;
+                : archive != null ? left.spent != null ? R.string.agvn_nc_nen_left_spent : R.string.agvn_nc_nen_left_ask : R.string.agvn_nc_nen_left_ask_gone;
         AlertDialog.Builder dialog = new AlertDialog.Builder(a)
                 .setTitle(left.copy ? R.string.agvn_nc_nen_left_copy_title : R.string.agvn_nc_nen_left_title)
                 .setMessage(a.getString(ask, left.name(), size))
                 .setOnCancelListener(d -> keep(a))
                 .setOnDismissListener(d -> closed.run());
         if (archive != null) {
-            dialog.setPositiveButton(R.string.agvn_nc_nen_left_again, (d, w) -> again(a))
+            dialog.setPositiveButton(left.spent != null ? R.string.agvn_nc_nen_left_go_on : R.string.agvn_nc_nen_left_again, (d, w) -> again(a))
                     .setNegativeButton(R.string.agvn_nc_nen_left_delete, (d, w) -> delete(a, size));
         } else {
             dialog.setPositiveButton(R.string.agvn_nc_nen_left_delete, (d, w) -> delete(a, size))
@@ -126,7 +128,7 @@ final class AgvnUnpackStopped {
     }
 
     private void again(MainActivity a) {
-        AgvnUnpackDialog.WORK.execute(left::delete); // before the archive, which then has this room too
+        if (left.spent == null) AgvnUnpackDialog.WORK.execute(left::delete); // before the archive, which then has this room too
         AgvnUnpackFlow.run(a, archive, null, games -> {
             if (games > 1) AgvnAddGameHost.show(a); // several games: the list to pick from
         });

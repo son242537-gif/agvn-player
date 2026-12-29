@@ -174,7 +174,7 @@
     },
     "file-not-found": {
       "title": "The game's files can't be found",
-      "cause": "Wine says \"File not found.\": the game's exe, or a file the game needs, is no longer where it was. If you just renamed, moved or deleted the game folder, copy that folder again, then add the game to the library again."
+      "cause": "Wine says \"File not found.\": the game's exe, or a file the game needs, is no longer where it was. If you just renamed or moved the game folder, open the game's details page, choose \"Advanced\", then \"Find the folder again\". If the folder was deleted or a file is missing, copy the game to the same place again."
     },
     "dll-no-access": {
       "title": "The game can't open its own DLL",
@@ -311,6 +311,10 @@
     "report-flicker": {
       "title": "Flickering picture",
       "cause": "Flickering usually comes from DXVK showing a frame before it is fully built (async), from frames not synced with the screen, or from the way Turnip draws the screen in parts."
+    },
+    "report-bars": {
+      "title": "The phone's status bar or navigation bar flickers while playing",
+      "cause": "The Turnip driver and the phone's own driver set the GPU differently, so the parts of the screen the phone draws flicker while the game runs. The picture of the game itself is usually fine."
     },
     "report-artifacts": {
       "title": "Black spots, black patches, stripes or wrong colors",

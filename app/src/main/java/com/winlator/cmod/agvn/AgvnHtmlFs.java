@@ -8,7 +8,10 @@ import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * fs.readdirSync and fs.statSync of html-compat.js, which a page game written for NW.js calls to scan a folder (a mod
@@ -49,24 +52,42 @@ final class AgvnHtmlFs {
         File f = find(root, path(urlPath));
         if (op.isEmpty() || f == null) return missing();
         if (op.equals("stat")) return json(stat(f.isDirectory(), f.isDirectory() ? 0 : f.length(), f.lastModified()));
-        File[] children = f.listFiles();
-        if (children == null) return missing();
+        String list = list(root, path(urlPath));
+        return list != null ? json(list) : missing();
+    }
+
+    /** What is in the folder {@code urlPath} of the game in {@code root}; null for no folder. */
+    static String list(File root, String urlPath) {
+        File f = find(root, urlPath);
+        File[] children = f != null ? f.listFiles() : null;
+        if (children == null) return null;
         StringBuilder sb = new StringBuilder("[");
-        for (File c : children) entry(sb, c.getName(), c.isDirectory());
-        return json(sb.append(']').toString());
+        Set<String> names = new HashSet<>();
+        for (File c : children) {
+            entry(sb, c.getName(), c.isDirectory());
+            names.add(c.getName().toLowerCase(Locale.ROOT));
+        }
+        File loose = AgvnWebPackPlace.beside(root), same = loose != null ? find(loose, urlPath) : null;
+        File[] more = same != null ? same.listFiles() : null; // the exe reads both as one folder
+        names.add(AgvnWebPack.FOLDER); // these pages themselves
+        if (more != null) for (File c : more) if (names.add(c.getName().toLowerCase(Locale.ROOT))) entry(sb, c.getName(), c.isDirectory());
+        return sb.append(']').toString();
     }
 
     /**
      * The file or folder of game path {@code urlPath} under {@code root} (the root itself for "/"), or null; also with
-     * a first folder named as the root left out ({@link AgvnHtmlFiles#withoutRootName}), and in the folder the game runs
-     * in when that is above the page's ({@link AgvnNwjsGame#appDir}), as {@link AgvnHtmlFiles#fileFor} finds its files.
+     * a first folder named as the root left out ({@link AgvnHtmlFiles#withoutRootName}), in the folder the game runs in
+     * when that is above the page's ({@link AgvnNwjsGame#appDir}), as {@link AgvnHtmlFiles#fileFor} finds its files, and
+     * beside the exe of a game whose pages were unpacked ({@link AgvnWebPackPlace#beside}).
      */
     static File find(File root, String urlPath) {
         File found = walk(root, urlPath);
         String inRoot = found == null ? AgvnHtmlFiles.withoutRootName(root, urlPath) : null;
         if (inRoot != null) found = walk(root, inRoot);
         File app = found == null ? AgvnNwjsGame.appDir(root) : null;
-        return app != null ? walk(app, urlPath) : found;
+        if (app != null) found = walk(app, urlPath);
+        File loose = found == null ? AgvnWebPackPlace.beside(root) : null;
+        return loose != null ? find(loose, urlPath) : found;
     }
 
     /** As {@link #find}, with the root's own name taken as any other. */

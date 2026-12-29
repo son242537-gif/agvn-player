@@ -37,6 +37,17 @@ final class AgvnNamedFiles {
         }
     }
 
+    /**
+     * The pictures the player gave the card {@code from} are the new version's, {@code to}, too. Not those the app made, which
+     * have the game's name and version on them, nor the profile, which is of its own files.
+     */
+    static void pictures(File root, String from, String to) {
+        for (String file : new String[]{"icons/%s.user.png", MADE[0], MADE[1]}) {
+            File picture = new File(root, String.format(file, from));
+            if (picture.isFile() && !AgvnCovers.noteFor(picture).isFile()) carry(picture, new File(root, String.format(file, to)), true);
+        }
+    }
+
     private static void carry(File from, File to, boolean both) {
         if (oneFile(from, to)) return;
         to.delete();

@@ -28,6 +28,7 @@ import com.winlator.cmod.R;
 
 import java.io.File;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 /**
  * Plays an HTML game ({@link AgvnHtmlGame}) full screen in a WebView. Offline: only the game's own files load. The
@@ -56,6 +57,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     AgvnHtmlChoices choices;
     /** The header of a game made for several threads. */
     private AgvnHtmlThreads threads;
+    /** The app's own answers for a game played on a page of the app's: Flash, WOLF RPG; null for a web game. */
+    private Function<String, WebResourceResponse> ownPage;
     /** assets/agvn/html-compat.js; null when unreadable (the game then runs without it). */
     private String compatJs;
     /** The saves of a page that is no RPG Maker game's, also in a file; null for one that is. */
@@ -68,6 +71,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     AgvnHtmlLoading loading;
     /** Where the player was as they left an RPG Maker MV/MZ game; null for another. */
     private AgvnHtmlResume resume;
+    AgvnHtmlQuick quick; // null but for an RPG Maker game
     /** Requests to other hosts: a file of the game folder, else blocked ({@link AgvnHtmlOutside}). */
     private final AgvnHtmlOutside outside = new AgvnHtmlOutside();
     /** assets/agvn/html-keyboard.js, run on each page once loaded ({@link AgvnPageKeyboard}). */
@@ -93,6 +97,12 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             return;
         }
         root = index.getParentFile();
+        boolean flash = AgvnFlashGame.isMovie(index), wolf = AgvnWolfGame.isExe(index);
+        AgvnEnginePart engine = flash ? AgvnRuffle.WEB : wolf ? AgvnWolfWeb.WEB : null;
+        if (engine != null && !engine.unpacked(this)) { // comes back here once it is there
+            engine.bring(this);
+            return;
+        }
         host = AgvnHtmlGame.hostFor(new File(com.winlator.cmod.SettingsFragment.DEFAULT_WINLATOR_PATH), index);
         AgvnKeepAlive.start(this, getIntent().getStringExtra("shortcut_name")); // the game keeps running in the background
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_HTML, AgvnLightGame.folderOf(index)); // "Tự sửa lỗi" reads its end
@@ -103,7 +113,14 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         // an NW.js page game (AgvnNwjsGame) gets the stand-ins for require, process and nw too; Tyrano never does
         boolean electron = AgvnElectronGame.gameDirOf(index) != null; // and an Electron one, for require('electron') too
         boolean nwjs = !rpgMaker && !electron && !new File(root, "tyrano").isDirectory() && AgvnNwjsGame.index(root) != null;
-        entry = index.getName();
+        entry = flash ? AgvnFlashGame.PAGE : wolf ? AgvnWolfGame.PAGE : index.getName();
+        if (engine != null) {
+            String page = com.winlator.cmod.core.FileUtils.readString(this, flash ? "agvn/flash.html" : "agvn/wolf.html");
+            String own = flash ? AgvnFlashGame.page(page, index.getName()) : page;
+            File dir = engine.dir(this);
+            ownPage = path -> flash ? AgvnFlashGame.serve(path, own, dir)
+                    : AgvnWolfGame.serve(path, root, own, dir, () -> AgvnWolfWeb.soundFont(this));
+        }
         pages = new AgvnHtmlPages(root, asar, !rpgMaker);
         threads = new AgvnHtmlThreads(index, asar);
         if (rpgMaker || nwjs || electron) compatJs = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-compat.js");
@@ -129,7 +146,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         String frame = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-frame.js");
         if (frame != null) frameJs = "window.__agvnMaxFps = " + AgvnRefreshCap.pageFps(this) + ";\n" + frame;
         if (compatJs != null && !frameJs.isEmpty()) compatJs = frameJs + "\n" + compatJs; // before the engine's scripts
-        compatJs = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-offline.js") + (compatJs != null ? compatJs : "");
+        compatJs = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-offline.js")
+                + com.winlator.cmod.core.FileUtils.readString(this, AgvnHtmlLines.SCRIPT) + (compatJs != null ? compatJs : "");
         if (!rpgMaker) { // first of all; a Tyrano page gets it too, as it changes nothing there
             store = AgvnHtmlStore.of(this, index, () -> AgvnPageSaveMove.first(this, index));
             compatJs = com.winlator.cmod.core.FileUtils.readString(this, AgvnHtmlStore.SCRIPT) + compatJs;
@@ -178,20 +196,24 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         webView.addJavascriptInterface(new AgvnHtmlDownloads(this, saves), AgvnHtmlDownloads.NAME);
         compatJs = (rpgMaker ? "" : "window.__agvnFilms = true;\n") // the page's files and films
                 + com.winlator.cmod.core.FileUtils.readString(this, AgvnHtmlDownloads.SCRIPT) + compatJs;
-        if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host, new File(root, AgvnHtmlSaves.FOLDER));
+        if (rpgMaker) quick = new AgvnHtmlQuick(this, webView, host);
+        if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host, AgvnHtmlSaves.folder(root));
         if (rpgMaker) webView.addJavascriptInterface(new AgvnHtmlSaves(root), AgvnHtmlSaves.NAME); // saves as on a PC
         else webView.addJavascriptInterface(store, AgvnHtmlStore.NAME);
         webView.addJavascriptInterface(disk, AgvnHtmlDisk.NAME);
         if (choices.part != null) webView.addJavascriptInterface(choices.part, AgvnHtmlMainPart.NAME);
+        if (wolf) webView.addJavascriptInterface(new AgvnWolfSaves(root), AgvnWolfSaves.NAME);
+        webView.addJavascriptInterface(new AgvnHtmlLines(this), AgvnHtmlLines.NAME); // "Khung đọc"
         webView.addJavascriptInterface(new AgvnPageKeyboard(this, webView), AgvnPageKeyboard.NAME); // a field's keyboard
         keyboardJs = AgvnPageKeyboard.script(this);
         setContentView(webView);
         hideSystemUi();
-        String first = "https://" + host + "/" + Uri.encode(index.getName());
+        String first = "https://" + host + "/" + Uri.encode(entry);
         loading = new AgvnHtmlLoading(this, webView, first); // under the keys and the menu, which come after it
         loading.start();
         webView.loadUrl(first);
-        tools = AgvnLightTools.attach(this, rpgMaker ? AgvnLayouts.RPG : AgvnLayouts.VN, getIntent().getStringExtra("shortcut_name"),
+        String keys = rpgMaker || wolf ? AgvnLayouts.RPG : flash ? AgvnLayouts.TWO_D : AgvnLayouts.VN;
+        tools = AgvnLightTools.attach(this, keys, getIntent().getStringExtra("shortcut_name"),
                 AgvnLightGame.folderOf(index), new AgvnHtmlHost(this, webView, root));
         AgvnHtmlStop.watch(this, webView, AgvnLightGame.folderOf(index), rpgMaker, electron); // an error that stops it
         if (rpgMaker && asar == null) tellBroken(AgvnHtmlBroken.find(root, index));
@@ -257,6 +279,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             return AgvnHtmlFiles.serve(root, entry, local, compatJs, standIns, missing);
         }
         String path = url.getEncodedPath();
+        WebResourceResponse own = ownPage != null ? ownPage.apply(path) : null;
+        if (own != null) return own;
         if (choices.part != null && AgvnElectronFiles.handles(path)) return choices.part.files.serve(request.getMethod(), path);
         if (AgvnHtmlFs.handles(path)) return asar != null ? asar.fs(path) : AgvnHtmlFs.serve(root, path); // readdirSync, statSync
         // a HEAD only asks whether a file is there (fs.existsSync of html-compat.js): a missing one is 404, no
@@ -338,8 +362,13 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     }
 
     @Override
+    public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        return tools != null ? tools.padInput.motion(event, super::dispatchGenericMotionEvent) : super.dispatchGenericMotionEvent(event);
+    }
+
+    @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
-        if (tools != null) tools.pad.on(event, this); // a gamepad's first button takes the on-screen keys away
+        if (tools != null && tools.dispatchKey(event)) return true; // a gamepad's
         return super.dispatchKeyEvent(event);
     }
 
@@ -360,7 +389,10 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     }
 
     private void leaveFor(Intent windows) {
-        if (windows != null) startActivity(windows);
+        if (windows != null) {
+            AgvnLightSession.ended(this); // before it starts there: AgvnSmallWindow.busy
+            startActivity(windows);
+        }
         finish();
     }
 
@@ -382,7 +414,29 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         super.onPause();
         if (tools != null) tools.onPause();
         if (resume != null) resume.watch(false);
-        pause(true);
+        if (!isInPictureInPictureMode()) pause(true); // "Cửa sổ nổi" plays on
+    }
+
+    /** The small window was closed, or the screen went off with it: onPause was long before. */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (tools != null) tools.tv.shown(false);
+        if (!waits) pause(true); // the timers are those of every page here, of a game just started too
+    }
+
+    /** The screen is on again and the game still in the small window: no onResume comes. */
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (tools != null) tools.tv.shown(true);
+        if (isInPictureInPictureMode()) pause(false);
+    }
+
+    @Override
+    public void onPictureInPictureModeChanged(boolean in, android.content.res.Configuration now) {
+        super.onPictureInPictureModeChanged(in, now);
+        AgvnSmallWindow.changed(this, in);
     }
 
     @Override
@@ -400,7 +454,10 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         return game != null && game.waits;
     }
 
-    /** While the app is left and behind the menu the page waits: no frames, no timers, its last picture stays. */
+    /**
+     * While the app is left, but for the small window, and behind the menu the page waits: no frames, no timers, its
+     * last picture stays.
+     */
     void pause(boolean on) {
         if (webView == null) return;
         waits = on;
@@ -416,6 +473,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         if (resume != null) resume.close();
+        if (tools != null) tools.tv.close();
         if (webView != null) {
             webView.resumeTimers(); // left from the menu they stayed stopped, for every WebView of the app (AgvnHtmlStoreVisit)
             webView.destroy();

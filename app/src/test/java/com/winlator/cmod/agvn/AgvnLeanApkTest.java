@@ -78,7 +78,7 @@ public class AgvnLeanApkTest {
 
     @Test
     public void theCopiedIconsAreDrawings() throws Exception {
-        assertEquals(53, drawn("outlined/AgvnOutlinedIcons", "", Icons.Outlined.INSTANCE));
+        assertEquals(54, drawn("outlined/AgvnOutlinedIcons", "", Icons.Outlined.INSTANCE));
         assertEquals(1, drawn("automirrored/outlined/AgvnMirroredIcons", "AutoMirrored.",
                 Icons.AutoMirrored.Outlined.INSTANCE));
     }

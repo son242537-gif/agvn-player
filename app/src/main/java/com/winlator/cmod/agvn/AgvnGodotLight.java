@@ -7,7 +7,6 @@ import android.system.ErrnoException;
 import android.system.Os;
 import android.util.Log;
 
-import com.winlator.cmod.SettingsFragment;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.container.Shortcut;
@@ -16,6 +15,7 @@ import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -24,13 +24,12 @@ import java.util.Map;
  * "Chạy nhẹ" for Godot 4 games: the game's own pack runs on Godot for Android ({@link AgvnGodotActivity}), AGVN's build
  * of Godot 4.7.2 (scripts/agvn/godot), instead of Godot for Windows in Wine, drawing through ANGLE, DXVK and the Vulkan
  * wrapper. That way Party Me (Godot 4.6) froze 10 to 17 s at a time on a Mali-G615. A game runs here when Godot 4.7
- * reads all of it ({@link #fit}). It keeps user:// where its Windows version does (patches/0001), so both share saves.
+ * reads all of it ({@link #fit}); a game of Godot 4.8 has an engine of its own ({@link AgvnGodotEngine}). It keeps
+ * user:// where its Windows version does (patches/0001), so both share saves.
  * Pure Java (JVM-testable) except {@link #start}, {@link #layoutKind} and {@link #setenv}.
  */
 public final class AgvnGodotLight {
     private static final String TAG = "AGVN";
-    /** Godot 4.7: it refuses packs of a later Godot. */
-    static final int ENGINE_MINOR = 7;
     /** GDScript binary tokens it reads: Godot 4.5's on (101), and 4.3's and 4.4's (100) with patches/0003. */
     static final int ENGINE_TOKENS = 101, OLD_TOKENS = 100;
     /** "gl" or "vulkan": a renderer "Tự sửa lỗi" picked for the game; none means the game's own. */
@@ -42,9 +41,14 @@ public final class AgvnGodotLight {
     private AgvnGodotLight() {}
 
     static Fit fit(AgvnGodotPack pack) {
+        return fit(pack, AgvnGodotEngine.newest());
+    }
+
+    /** {@code newest}: the minor version of the newest Godot there is ({@link AgvnGodotEngine}); it refuses packs of a later one. */
+    static Fit fit(AgvnGodotPack pack, int newest) {
         if (pack == null) return Fit.NO_PACK;
         if (pack.major != 4 || pack.format < 2) return Fit.NOT_GODOT_4;
-        if (pack.minor > ENGINE_MINOR || pack.format > 4) return Fit.NEWER;
+        if (pack.minor > newest || pack.format > 4) return Fit.NEWER;
         if (pack.encrypted()) return Fit.ENCRYPTED; // only the game's own engine has the key
         int tokens = pack.scriptTokens();
         if (tokens > 0 && tokens != ENGINE_TOKENS && tokens != OLD_TOKENS) return Fit.UNKNOWN_SCRIPTS;
@@ -124,6 +128,17 @@ public final class AgvnGodotLight {
         return args;
     }
 
+    /**
+     * What the slow-game check measures the game against: a cap of {@link #commandLine} so low that the game under it
+     * looked slow, else -1. Godot tells no frame rate of the game's own, and one that draws 30 under a cap of 60 is
+     * not slow.
+     */
+    static int targetFps(String[] commandLine) {
+        int at = commandLine != null ? Arrays.asList(commandLine).indexOf("--max-fps") : -1;
+        int cap = at >= 0 && at + 1 < commandLine.length ? parse(commandLine[at + 1]) : 0;
+        return cap > 0 && cap * AgvnLightSlow.SLOW_SHARE < AgvnSlowWatch.SLOW_FPS ? cap : -1;
+    }
+
     /** The game's key set: the controls kind chosen at import (AgvnLayouts.EXTRA_KIND), else Godot games' 2D pad. */
     static String layoutKind(Intent intent) {
         String path = intent.getStringExtra("shortcut_path");
@@ -163,16 +178,16 @@ public final class AgvnGodotLight {
         }
         String dir = extras.get(AgvnGameImporter.EXTRA_GAME_DIR);
         File gameDir = dir != null && !dir.isEmpty() ? new File(dir) : exe.getParentFile();
-        File logs = publicDir(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), gameDir);
+        File log = AgvnGodotLog.engine(activity, gameDir);
         File roaming = new File(container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER + "/AppData/Roaming");
         int fps = parse(extras.get(FpsLimiterControl.EXTRA_LIMIT));
-        Intent intent = new Intent(activity, AgvnGodotActivity.class);
+        Intent intent = new Intent(activity, AgvnGodotEngine.inPart(pack) ? AgvnGodotGate.class : AgvnGodotActivity.class);
         if (from.getExtras() != null) intent.putExtras(from.getExtras());
         intent.putExtra(AgvnGodotActivity.EXTRA_GAME_DIR, gameDir.getPath());
         intent.putExtra(AgvnGodotActivity.EXTRA_EXE, exe.getPath());
         intent.putExtra(AgvnGodotActivity.EXTRA_APPDATA, roaming.getPath());
-        intent.putExtra(AgvnGodotActivity.EXTRA_LOG, new File(logs, "godot.log").getPath());
-        List<String> args = commandLine(pack.file, new File(logs, "godot.log"), fps, extras.get(EXTRA_RENDERER));
+        intent.putExtra(AgvnGodotActivity.EXTRA_LOG, log.getPath());
+        List<String> args = commandLine(pack.file, log, fps, extras.get(EXTRA_RENDERER));
         intent.putExtra(AgvnGodotActivity.EXTRA_COMMAND_LINE, args.toArray(new String[0]));
         Log.i(TAG, "Godot " + pack.major + "." + pack.minor + "." + pack.patch + " game " + exe + " on Chạy nhẹ: " + args);
         activity.startActivity(intent);

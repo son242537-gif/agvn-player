@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Before a library game starts: tells the player when its exe, or an exe or DLL next to it or in the game folder, was
+ * Before a game starts: tells the player when its exe, or an exe or DLL next to it or in the game folder, was
  * copied or unpacked only partly (AgvnPeCheck). Wine cannot load such a file, so the game would close at once on a
  * black screen with nothing said. A Ren'Py game going to Wine without the Python its launcher runs (lib/, often left
  * out to save room) showed nothing for minutes, its process busy, and nothing was said either (03/11/2026). The player
@@ -43,8 +43,9 @@ final class AgvnGameFilesCheck {
             new AlertDialog.Builder(activity)
                     .setTitle(R.string.agvn_renpy_lib_title)
                     .setMessage(R.string.agvn_renpy_lib_message)
-                    .setPositiveButton(R.string.agvn_close, null)
+                    .setPositiveButton(R.string.agvn_close, (d, w) -> AgvnStartCheckActivity.over(activity))
                     .setNeutralButton(R.string.agvn_broken_files_open_anyway, (d, w) -> scan(activity, shortcut, gameDir, next))
+                    .setOnCancelListener(d -> AgvnStartCheckActivity.over(activity))
                     .show();
             return;
         }
@@ -80,8 +81,9 @@ final class AgvnGameFilesCheck {
         new AlertDialog.Builder(activity)
                 .setTitle(R.string.agvn_broken_files_title)
                 .setMessage(activity.getString(R.string.agvn_broken_files_message, list(activity, broken, gameDir)))
-                .setPositiveButton(R.string.agvn_close, null)
+                .setPositiveButton(R.string.agvn_close, (d, w) -> AgvnStartCheckActivity.over(activity))
                 .setNeutralButton(R.string.agvn_broken_files_open_anyway, (d, w) -> next.run())
+                .setOnCancelListener(d -> AgvnStartCheckActivity.over(activity))
                 .show();
     }
 

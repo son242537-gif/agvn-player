@@ -21,7 +21,15 @@ lại AGVN Player, app thấy tệp nén mới trong thư mục Download và m�
 - Cách cũ vẫn còn: bấm vào tệp đã tải (hoặc thông báo của trình duyệt) rồi chọn AGVN Player.
 - Đang giải nén mà app bị tắt (vuốt tắt, hết pin): lần mở app sau hiện hộp "Có phần giải nén dở" kèm dung lượng, có nút
   "Giải nén lại" (khi tệp nén còn trong máy) và "Xóa". Đóng hộp thì app không hỏi lại về phần đó. Đang dán trong Quản lý
-  tệp, hay đang chép bản vá, mà app bị tắt cũng vậy: hộp "Có phần chép dở", chỉ có "Xóa".
+  tệp, đang chép bản vá, hay đang bung game web để "Chạy nhẹ", mà app bị tắt cũng vậy: hộp "Có phần chép dở", chỉ có "Xóa".
+- Bộ nhiều tệp nén riêng (`Game.part1.zip`, part2...) mà máy không đủ chỗ cho cả tệp nén lẫn game: khi xóa dần thì vừa, app
+  hỏi đúng một câu "Không đủ chỗ cho cả bộ", nói rõ thấy mấy tệp và tệp cuối là tệp nào. Chỉ khi người chơi đồng ý, app mới giải xong tệp nào xóa tệp đó, trừ tệp cuối.
+  Dừng giữa chừng thì phần đã giải được giữ lại, và hộp "Có phần giải nén dở" có nút "Giải nén tiếp".
+- Máy không đủ chỗ mà thẻ nhớ còn đủ: app mời giải nén vào `AGVN` trên thẻ. Android 9 và 10 không cho app ghi vào thẻ, và
+  thẻ FAT32 không chứa được tệp trên 4 GB: khi đó app chỉ nói lý do, không thử (`AgvnMemoryCard`, `AgvnUnpackRoom`).
+- Chuyển một game đã thêm giữa bộ nhớ máy và thẻ: chạm bìa game → "Nâng cao" → "Chuyển sang thẻ nhớ hoặc bộ nhớ máy"
+  (`AgvnCardMove`; nút chỉ hiện khi máy có thẻ). App chép, kiểm rồi mới xóa chỗ cũ, và thư viện nhận chỗ mới. Game nằm
+  chung thư mục với thứ khác (ngay trong Download, AGVN) thì app không chuyển. Test: `AgvnMemoryCardTest`.
 
 ## Luật của phần này
 
@@ -30,6 +38,8 @@ Mã: `AgvnNewArchives` (chọn tệp nào để mời, xếp thứ tự, Java th
 
 - App chỉ đọc tên, dung lượng và giờ sửa của các tệp trong thư mục Download. Không dùng mạng.
 - Chỉ mời tệp nén (ZIP, RAR, 7z, tar) từ 16 MB trở lên; bộ nhiều phần tính là một, cộng dung lượng các phần.
+  Ảnh đĩa `.iso` không mời, vì cũng hay là game của máy khác (PSP, PS2): người chơi tự chọn ở "Thêm từ tệp nén".
+  Gói game Android `.xapk`, `.apks`, `.apkm` cũng vậy: không mời, chọn thì app cài gói đó thay vì giải nén (`AgvnApkInstall`).
 - Mỗi tệp chỉ mời một lần. Tệp người chơi đã tự giải nén (bấm vào tệp, hoặc "Thêm từ tệp nén") thì không mời.
 - Màn "Thêm game" chỉ hiện tệp đã mời mà chưa giải nén, hai tệp mới nhất (xoay ngang: một).
 - Chưa mời khi tệp vừa được ghi trong 5 giây qua, hoặc khi trình duyệt còn đang tải dở một tệp khác trong Download
@@ -38,9 +48,11 @@ Mã: `AgvnNewArchives` (chọn tệp nào để mời, xếp thứ tự, Java th
   ngày thì mời, vì người mới thường tải game trước rồi mới mở app. Người đang dùng app mà vừa giải nén một tệp trong
   ngày sẽ bị hỏi lại đúng một lần về tệp đó sau khi cập nhật.
 - Không mời khi chưa cài đặt xong lần đầu, hoặc khi app chưa có quyền truy cập tệp.
-- Phần giải nén dở là thư mục ẩn `.<tên>.agvn-dang-giai-nen` trong Bộ nhớ trong/AGVN. App tìm một lần mỗi khi mở, ngoài
+- Phần giải nén dở là thư mục ẩn `.<tên>.agvn-dang-giai-nen` trong thư mục AGVN của bộ nhớ trong hoặc thẻ nhớ. App tìm một lần mỗi khi mở, ngoài
   luồng giao diện, và chỉ xóa đúng thư mục kiểu đó khi người chơi bấm (`AgvnUnpackLeftover`, `AgvnUnpackStopped`; test:
-  `AgvnUnpackLeftoverTest`). Phần chép dở nằm ở nơi đang dán (`.agvn-dang-dan`) hoặc trong thư mục game
+  `AgvnUnpackLeftoverTest`). Khi tệp nén bị xóa dần, thư mục đó có sổ `.agvn-da-xong` (`AgvnUnpackSpent`): tệp nén chỉ bị xóa
+  sau khi phần của nó đã kiểm, đã ghi hẳn xuống bộ nhớ và đã vào sổ; app không tự xóa thư mục còn sổ như vậy (test:
+  `AgvnUnpackSpentTest`, có mất điện ở từng bước). Phần chép dở nằm ở nơi đang dán (`.agvn-dang-dan`) hoặc trong thư mục game
   (`.agvn-ban-va/moi`): app ghi lại chỗ khi bắt đầu, và chỉ xem những chỗ đã ghi.
 
 ## Thử máy

@@ -43,8 +43,7 @@ Anh Sơn quyết định ngày 02/10/2026:
     - Ren'Py có thêm Lưu, Tải và Tự chạy trong cùng cột đó để đọc bằng một ngón tay (sau bản 0.1.148, `AgvnReadingKeys`):
       là lưu nhanh, tải nhanh và tự chuyển câu có sẵn của Ren'Py. "Tự chạy" sáng khi đang bật, kể cả khi bật bằng nút của
       game. MV/MZ có ba phím này khi người chơi tải bộ "AGVN · Visual novel" bằng 🗂 (`html-reading.js`): Lưu, Tải mở màn
-      lưu và tải của game, Tự chạy bấm OK thay người chơi khi đã đủ thời gian đọc câu. KiriKiri chưa có, vì màn chơi đó
-      chưa gắn bộ công cụ này.
+      lưu và tải của game, Tự chạy bấm OK thay người chơi khi đã đủ thời gian đọc câu. KiriKiri chưa có.
     - RPG Maker và MV/MZ: D-pad, OK, Hủy, Chạy, Menu (Esc), Enter, Space.
     - Ren'Py nhận "Menu" là chuột phải và "Lịch sử" là lăn chuột lên, như trên PC. RPG Maker XP/VX/VX Ace nhận OK là
       Enter.
@@ -60,6 +59,16 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Chơi bằng tay cầm** (sau bản 0.1.148, cả game Windows; `AgvnPadPlay`): bấm nút đầu tiên trên tay cầm thật thì
     phím ảo tạm ẩn và app báo một dòng, rút tay cầm thì phím hiện lại. Phím đã ẩn bằng 👁 thì vẫn ẩn. Bấm 👁 Hiện
     lúc tay cầm đang nối thì từ đó phím ở lại trên màn hình trong game này, tới khi bấm 👁 Ẩn.
+  - **"Tay cầm" trong menu** (29/12/2026, cả ở menu bên của game Windows, dưới "Rung"; `AgvnPadDialog`, `AgvnPadMap`): bấm
+    một nút thật thì dòng của nút đó sáng lên, hai cần và L2/R2 hiện theo tay. Chạm vào một dòng để đổi nút đó, chỉ cho
+    game này.
+    - Nút đổi thành phím bàn phím hoặc nút chuột; cần và phím hướng đổi cả cụm bốn hướng (mũi tên, W A S D). Game Windows
+      còn đổi được thành nút khác của tay cầm và thành di chuột. "Cần phải: đảo lên xuống" cũng theo từng game.
+    - "Vùng chết của cần" (15 đến 60%) dùng cho mọi game, cho tay cầm cũ bị trôi cần. Không thấp hơn 15% được, vì
+      `ExternalController` và phím ảo đã bỏ phần đó.
+    - Chưa đổi gì thì sự kiện của tay cầm đi như trước, không qua lớp này. Game "Chạy nhẹ" tự đọc tay cầm: nút nào đổi thì
+      game không nhận nút đó nữa mà nhận phím. Nút đã gán trong "Điều khiển" vẫn dùng khi game chưa có gì trong "Tay cầm".
+    - "Camera 3D" có thêm "Đảo chiều lên xuống" cho ngón tay và cần xoay, không tính con quay.
   - **Không còn cây viết ✎ ở góc trên bên trái** (có từ 03/10/2026; anh Sơn bỏ ngày 31/10/2026 vì khi chơi game hành
     động, ngón cái hay chạm nhầm vào nó). Sửa phím ngay trên game bằng nút ✎ của thanh trên cùng, hoặc trong menu bên
     trái. HUD về lại góc trên bên trái.
@@ -67,9 +76,30 @@ Anh Sơn quyết định ngày 02/10/2026:
     có cheat của nhóm), hiện phím ảo, độ mờ phím, "Rung khi chạm màn hình" (chung một công tắc với game Windows,
     `AgvnKeyVibration`), sửa phím, tốc độ tua (game RPG Maker), "Phóng to bằng hai ngón", "Xoay dọc", HUD, "30 FPS, mát
     máy" (RPG Maker MV/MZ), "Chụp ảnh game", "Quay video", "Gửi nhật ký", "Nạp lại game" (game web), "Chạy bằng Windows"
-    (nếu có `.exe`), thoát game. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có của engine: "Chữ và giọng đọc"
+    (nếu có `.exe`), thoát game. Từ 29/12/2026 có "Hiện giờ" (giờ nhỏ ở giữa cạnh dưới, một công tắc cho mọi game,
+    `AgvnClock`) và "Khóa chạm" (`AgvnTouchLock`): game vẫn chạy, tay cầm vẫn bấm được, còn ngón tay không chạm được gì;
+    dòng chữ ở giữa cạnh trên chỉ cách mở: giữ ngón tay trên dòng đó 0,8 giây. Nút Quay lại làm dòng đó sáng lại. Game
+    Windows có cả hai trong menu bên, mục màn hình, dưới "Phóng to bằng hai ngón". Cũng từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có của engine: "Chữ và giọng đọc"
     (Ren'Py, đợt 1), "Kiểu phóng to hình" (RPG Maker XP/VX/VX Ace, đợt 3), "Cài đặt của game (tiếng Anh)" (RPG Maker
     2000/2003, đợt 5).
+    - "Cửa sổ nổi" (29/12/2026, `AgvnSmallWindow`; chỉ game web và Ren'Py, game Windows đã có trong menu bên): game chạy
+      tiếp trong ô nhỏ của Android, chỉ còn hình game, không vẽ phím, thanh, HUD. Chỉ vào khi người chơi bấm. Đóng ô nhỏ
+      hay tắt màn hình thì game dừng, cả game Windows. Ô nhỏ còn mở mà mở game khác: app đưa game trước ra lại và báo một
+      dòng, vì mỗi engine chỉ chạy được một game một lúc.
+    - "Đưa hình ra TV" (29/12/2026, `AgvnTvScreen`; chỉ game web, chỉ hiện khi máy đang nối TV hay màn hình khác, bằng dây hoặc
+      bằng "Truyền màn hình" của máy): TV chỉ có hình game, điện thoại còn phím ảo trên một bàn di chuột màu đen
+      (`AgvnTvPad`, `AgvnTvPointer`). Vuốt là đưa con trỏ, chạm nhanh là bấm chỗ con trỏ, giữ yên 0,3 giây rồi kéo là kéo trong
+      game, hai ngón là chuột phải và lăn.
+      - Trang được chuyển nguyên sang cửa sổ `Presentation` trên TV, không nạp lại. Cửa sổ đó không nhận tiêu điểm, nên tay
+        cầm và bàn phím thật vẫn vào điện thoại rồi được chuyển cho trang.
+      - Trang có ô gõ chữ đang chờ thì hình về điện thoại, gõ xong tự ra lại. TV ngắt thì hình về điện thoại, game chạy tiếp.
+      - Lúc hình ở TV thì ẩn "Phóng to", "Hai ngón như chuột", "Cửa sổ nổi", "Chụp ảnh game" và "Quay video", vì các mục đó làm
+        việc với hình trên điện thoại.
+      - Chưa thử trên máy nào. Ren'Py, RPG Maker và Godot vẽ lên một surface, đổi cửa sổ thì engine mất surface; game Windows
+        phải có bộ vẽ thứ hai: chưa làm.
+    - "Tự ẩn phím ảo khi không chạm" (`AgvnKeysFade`, mặc định tắt, một công tắc cho mọi game Chạy nhẹ; game Windows có
+      công tắc riêng): 5 giây không chạm thì phím mờ hẳn đi, chạm lại thì hiện. Ngón chạm trúng một nút đang ẩn chỉ làm
+      phím hiện lại, không bấm nút đó và không tới game; chạm chỗ khác vẫn tới game như thường.
   - **"Đang nạp game…" và "Nạp lại game"** (game HTML, 29/12/2026; `AgvnHtmlLoading`, `html-loading.js`): game nặng màn
     hình đen rất lâu, người chơi tưởng treo. Quá 1,2 giây mà game chưa hiện gì thì cuối màn hình có dòng "Đang nạp
     game…", quá 20 giây thì dòng đó chỉ thêm nút "Nạp lại game". Dòng tự mất khi game hiện hình đầu tiên (MV/MZ: cảnh
@@ -85,7 +115,13 @@ Anh Sơn quyết định ngày 02/10/2026:
     - Lúc bật, ngón đầu tiên phải đợi xem có ngón thứ hai không (0,1 giây khi hình chưa phóng), nên game không nhận nhầm một
       cú bấm mỗi khi chụm. Chạm nhanh hai ngón vẫn là chuột phải; lăn chuột bằng hai ngón thì tắt mục này mới có.
     - Game Windows để "Bàn di chuột": lúc bật thì chạm đâu bấm đó, vì con trỏ có thể nằm ngoài phần đang thấy.
-    - Chưa có ở KiriKiri (màn chơi đó không có menu của app).
+  - **"Hai ngón như chuột"** (29/12/2026, `AgvnZoomView.mouse`; game web không phải RPG Maker, Ren'Py, Godot): trượt hai
+    ngón là lăn chuột, chạm hai ngón là chuột phải, tại chỗ hai ngón đặt xuống, như game Windows. Mặc định tắt vì chưa thử
+    trên máy, nhớ theo từng game.
+    - Một nấc lăn là 100/720 cạnh ngắn của hình, bằng `TouchpadView`. Ngón kéo xuống là lăn lên.
+    - Lúc bật, ngón đầu tiên đợi 0,1 giây như "Phóng to bằng hai ngón"; ba ngón vẫn là của game. "Phóng to" đang bật thì hai
+      ngón là phóng.
+    - RPG Maker (MV/MZ, XP–VX Ace, 2000/2003) không có: hai ngón ở MV/MZ là Hủy của game.
   - **"Xoay dọc"** (sau bản 0.1.148, mọi game "Chạy nhẹ" trừ KiriKiri; `AgvnUpright`): cầm máy đứng, hình ở trên, phím ở
     dưới, để đọc truyện bằng một tay. Nhớ theo từng game; chưa bật thì game vẫn nằm ngang.
     - Hình rộng bằng màn hình, nằm dưới lỗ camera, giữa phần mà phím chừa ra. Trang chỉ nhận một khung có đúng tỉ lệ hình
@@ -101,12 +137,11 @@ Anh Sơn quyết định ngày 02/10/2026:
     - Màn dọc có bộ phím riêng. Lúc đầu là bộ của màn ngang dồn xuống đáy, phím to và cách mép như cũ; ✎ và ⇄ khi đang đứng
       chỉ đổi bộ này, "Mặc định" trả về như lúc đầu. 🗂 chỉ có khi nằm ngang, vì các bộ đã lưu là của màn ngang.
     - App xét theo hình dạng thật của màn: máy tính bảng không chịu xoay thì vẫn là phím màn ngang.
-    - Chưa có ở KiriKiri (màn chơi đó không có menu của app) và game Windows (phím ảo của Wine là bộ khác). Engine nào thử
+    - Chưa có ở KiriKiri (chưa thử engine đó ở màn dọc) và game Windows (phím ảo của Wine là bộ khác). Engine nào thử
       trên máy thấy hỏng thì cho `canTurn()` trong Host của engine đó trả về `false`.
   - **"Chụp ảnh game"** (sau bản 0.1.148, cả ở menu bên của game Windows; `AgvnShot`): lưu riêng hình của game, không có
     phím ảo, thanh trên cùng, HUD và viền đen. Lần đầu app hỏi lưu vào Thư viện ảnh (`Pictures/AGVN-Player`) hay thư mục
-    của app (`AGVN-Player/screenshots`, Thư viện ảnh không thấy); nhấn giữ mục này để chọn lại. Chưa có ở KiriKiri (màn
-    chơi đó không có menu của app) và ở game Windows chạy bằng DisplayX (app không đọc được hình, nên chỉ cách dùng 👁 rồi
+    của app (`AGVN-Player/screenshots`, Thư viện ảnh không thấy); nhấn giữ mục này để chọn lại. Chưa có ở game Windows chạy bằng DisplayX (app không đọc được hình, nên chỉ cách dùng 👁 rồi
     chụp bằng phím của máy).
   - **Mở menu hoặc sửa phím thì game tạm dừng** (sau bản 0.1.148, `AgvnLightTools.Host.pause`) ở game web (MV/MZ, Tyrano:
     trang đứng yên như lúc rời app) và RPG Maker 2000/2003 (cách dừng riêng của EasyRPG Player, như khi có hộp thoại che
@@ -120,16 +155,21 @@ Anh Sơn quyết định ngày 02/10/2026:
       sang W A S D; ở game đi được 8 hướng thì cho nó đi 4 hướng cũng được;
     - － ＋ đổi cỡ, "Xóa" xoá phím đang chọn, "Mặc định" (hỏi trước) trả về bộ phím của AGVN, kể cả phím app thêm cho
       game đó ("Tua nhanh", "Chuột phải", "Lưu", "Tải", "Tự chạy"), ⇅ dời thanh xuống dưới;
+    - "Hoàn tác" lùi lại từng bước, kể cả "Mặc định" (game Windows cũng có hai nút này; ở đó "Phím…" còn thêm được phím
+      thứ hai cho một nút: "Bấm cùng lúc với…");
     - "Xong" hoặc nút Quay lại: lưu thành bộ phím riêng của game này, như game Windows có bộ phím riêng.
   - Bàn phím vẽ sẵn chỉ hiện phím game nhận được: RPG Maker XP/VX/VX Ace (mkxp-z) không có cột chuột, vì chuột của
     game là ngón tay chạm vào hình (đợt 3); game HTML chưa nhận các phím dấu câu và bàn phím số. Phím OK của AGVN là
     Enter ở RPG Maker XP/VX/VX Ace; phím Z người chơi tự chọn vẫn là Z.
   - Phím bấm nhanh tới mấy cũng được giữ 0,1 giây (`AgvnLightHold`, 29/12/2026): EasyRPG và mkxp-z đọc phím mỗi khung
-    hình một lần, nên cú bấm lọt giữa hai lần đọc trước đó không tới game. Trượt ngón trên cụm mũi tên thì đổi hướng ngay.
+    hình một lần, nên cú bấm lọt giữa hai lần đọc trước đó không tới game. Game đang chạy dưới 20 khung hình một giây (đo mỗi 5
+    giây, `AgvnLightSlow`) thì giữ đủ hai khung của nó, lâu nhất 0,25 giây như game Windows. Trượt ngón trên cụm mũi tên thì đổi hướng ngay.
   - Bộ phím riêng nằm trong `files/agvn-light.properties` (`layout.<thư mục game>`, màn dọc là
     `layout.upright.<thư mục game>`, dạng `.icp`), vì Ren'Py và RPG Maker chạy ở tiến trình riêng. Game chưa có bộ phím
     riêng dùng bộ phím của loại game, với vị trí phím bản 0.1.6–0.1.8 đã lưu cho cả loại game (`keys.<loại>`).
-  - **HUD** (góc trên bên trái): RAM của game (Ren'Py, RPG Maker), RAM trống, pin, nhiệt độ; FPS chỉ đo được ở game HTML.
+  - **HUD** (góc trên bên trái, từ 29/12/2026 kéo đi đâu cũng được và lần sau nằm đúng chỗ đó, một chỗ cho mọi game,
+    `AgvnLightHudDrag`): RAM của game (Ren'Py, RPG Maker), RAM trống, pin, nhiệt độ; FPS. Game Ren'Py chỉ hiện FPS lúc
+    hình đang chuyển động, vì đứng yên thì nó không vẽ gì. Chạm vào HUD là chạm vào game phía dưới.
   - **Bàn phím ở game HTML:** chữ gõ được gửi vào trang thành phím bấm, cho game đọc phím (plugin nhập tên của MV).
 - **Gửi nhật ký khi đang chơi:** "Gửi nhật ký" (menu ⋮ của game, menu Chạy nhẹ, hay mục dưới "Xem log" ở menu bên của
   game Windows) gom luôn phiên đang chạy: log engine và log Wine tới lúc đó, logcat của app (mkxp-z, SDL, Ren'Py,
@@ -339,7 +379,7 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **compileSdk:** AGVN giữ 35; mã SDL của Ren'Py 8.5.3 biên dịch được với SDK 35.
   - **APK:** nặng thêm 22,6 MB (556,8 MB so với 534,2 MB của 0.1.5).
 - **Thử máy:** cần 3 game Ren'Py 8 khác nhau.
-  1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước ghi "Cách chạy: Chạy nhẹ".
+  1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước, phần "Chi tiết", ghi "Cách chạy: Chạy nhẹ".
   2. Mỗi game:
      - mở game (lần đầu chờ app chuẩn bị Ren'Py);
      - chơi 10 phút, lưu, tải lại;
@@ -351,7 +391,7 @@ Anh Sơn quyết định ngày 02/10/2026:
   7. Hồi quy: game MV/MZ "Chạy nhẹ" và game Windows vẫn chạy như cũ.
   8. Màn "Giấy phép mã nguồn mở" có phần Ren'Py.
   9. Một game dựng bằng Ren'Py 8.6.2, bỏ tệp `.rpy` (`build.classify('game/**.rpy', None)`):
-     - bảng xem trước có câu "Game được làm bằng bản công cụ mới mà Chạy nhẹ chưa hỗ trợ, nên app chạy game bằng
+     - bảng xem trước, phần "Chi tiết", có câu "Game được làm bằng bản công cụ mới mà Chạy nhẹ chưa hỗ trợ, nên app chạy game bằng
        Windows"; bấm Chơi thì vào Windows và lên được menu; "Cách chạy" ghi cùng câu đó;
      - cũng game đó nhưng kèm đủ tệp `.rpy`: "Cách chạy: Chạy nhẹ", lên được menu.
   10. Một game có bản dịch tiếng Việt (`game/tl/vietnamese`) mà máy chưa mở lần nào, app để tiếng Việt: game hiện tiếng
@@ -516,7 +556,8 @@ Anh Sơn chốt ngày 02/10/2026:
     trước bản này vẫn chạy Windows; nhập lại (Cập nhật) để chuyển.
   - **Bản cho điện thoại (không có `.exe`, kiểu gói JoiPlay):** quét tự động và "Chọn thư mục khác" đều nhận được game
     RPG Maker XP/VX/VX Ace, MV/MZ, Tyrano và Ren'Py 8 không có `.exe`. Trong "Chọn thư mục khác", chạm vào
-    `index.html`, `Game.ini` hoặc file `.rgss*a` để thêm đúng game đó. Những game này chỉ chạy bằng Chạy nhẹ, nên menu
+    `index.html`, `Game.ini` hoặc file `.rgss*a` để thêm đúng game đó; trang lẻ, `.pck` và `.xp3` không kèm `.exe` cũng
+    thêm được (`AgvnFileGame`, xem [`tu-sua-loi.md`](./tu-sua-loi.md)). Những game này chỉ chạy bằng Chạy nhẹ, nên menu
     và hộp thoại lỗi không có mục "Chạy bằng Windows".
   - **Quét sâu hơn:** gốc bộ nhớ quét 3 tầng (`RPG/Việt hoá/Game`), AGVN, Download, Games và thư mục tự chọn 4 tầng.
   - **Máy yếu và trung bình:** bật bỏ khung hình (`frameSkip`): khi máy chậm hơn trọn một khung hình, mkxp-z bỏ vẽ khung
@@ -557,6 +598,16 @@ Anh Sơn chốt ngày 02/10/2026:
       đó là một phần của tên tệp, nên game vẫn đọc lại được nhưng bản Windows không thấy.
     - Script tự xoay xở khi thiếu biến (để dữ liệu trong thư mục game) thì từ bản này để ở `AppData` như trên PC.
     - `ENV['USERNAME']` là `xuser`, `ENV['COMPUTERNAME']` là `LOCALHOST`, như Wine đặt.
+  - **DLL xử lý ảnh** (`agvn_images.rb`, `agvn_images_tktk.rb`, `agvn_images_trgssx.rb`, 29/12/2026): nhiều script mang
+    theo `tktk_bitmap`, `bado_bmp` hay `TRGSSX` để cắt mảng, làm mờ, ghép, xoay, vẽ đa giác. Điện thoại không nạp được DLL
+    Windows, trước đó hàm nào cũng trả 0 nên hình không đổi. Nay app làm thay bằng Ruby, cho cả ba bản Ruby.
+    - Việc nào mkxp-z làm được trên GPU thì để GPU làm (ghép thường, kéo giãn, nghiêng, làm mờ). Việc tính từng điểm ảnh
+      thì chậm: đo trên PC (Ruby 1.9.2, hình 640x480) đảo màu 0,04 giây, `ClipMask` 0,15, `Mosaic` 0,2, ghép cộng màu
+      0,55. Điện thoại chậm hơn, chưa đo.
+    - Script gọi ở mọi khung hình thì game sẽ giật. Hàm nào ăn hơn nửa thời gian trong khi game vẫn vẽ thì app thôi làm từ
+      đó tới lúc thoát, game chạy như trước; `tim-tep.txt` có dòng `(RuntimeError: too slow at every frame, left alone)`.
+    - Chưa có: hàm vẽ và đo chữ, `ClipBlt` của TRGSSX; `GetAddress`, `ChangeSize` của tktk_bitmap; Mode7 và KGL2 (nền
+      nghiêng, ánh sáng). Script tự xoay xở khi thiếu TRGSSX (`rescue`) thì vẫn dùng cách của nó, vì cách đó có cả chữ.
   - **Nút Quay lại:** cùng menu với Ren'Py: mở menu game (nút B), ẩn/hiện phím ảo, thoát game, "Chạy bằng Windows".
   - **Game dừng vì lỗi:** app hiện lỗi gốc của game, gợi ý "Chạy bằng Windows". Nếu lỗi là thiếu file và máy chưa có RTP
     game cần, app chỉ chỗ chép RTP.
@@ -578,7 +629,7 @@ Anh Sơn chốt ngày 02/10/2026:
     - Icon của những game này là ô vuông giữa ảnh đó. Không có ảnh nào thì ảnh bìa vẽ chữ cái đầu của tên game, không vẽ
       icon mặc định của RPG Maker. Game đã nhập từ trước tự đổi ảnh bìa và icon một lần sau khi cập nhật app.
 - **Thử máy:** cần một game XP, một game VX, một game VX Ace (tốt nhất một game dùng nhạc MIDI và một game cần RTP).
-  1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước ghi "Cách chạy: Chạy nhẹ".
+  1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước, phần "Chi tiết", ghi "Cách chạy: Chạy nhẹ".
   2. Mỗi game:
      - mở game, nghe nhạc nền và tiếng động;
      - đi bằng D-pad, giữ "Chạy", mở menu bằng "Hủy"/"Menu (Esc)", xác nhận bằng "OK";
@@ -606,7 +657,7 @@ Anh Sơn chốt ngày 02/10/2026:
       - ✎ "+ Nút" chọn phím A, "Phím…" đổi "Chạy" sang phím khác, "Xóa" một phím, "Xong": các phím mới bấm được
         trong game, mở lại game vẫn còn; game khác cùng loại vẫn giữ bộ phím của nó; "Mặc định" trả về như cũ;
       - game RPG Maker XP: phím OK vẫn xác nhận; thêm phím Z thì Z không phải Enter; bàn phím vẽ sẵn không có cột chuột;
-      - nút Quay lại mở menu bên trái; thử từng mục; HUD hiện RAM, pin, nhiệt độ (FPS ở game MV);
+      - nút Quay lại mở menu bên trái; thử từng mục; HUD hiện RAM, pin, nhiệt độ, FPS;
       - "Chụp ảnh game", cả ở một game Windows: lần đầu hỏi nơi lưu; ảnh chỉ có hình game, không có phím, thanh trên cùng,
         HUD; chọn "Thư mục của app" thì Thư viện ảnh không thấy ảnh đó;
       - "Phóng to bằng hai ngón", cả ở một game Windows (thử cả bộ vẽ DisplayX): chụm phóng to được và game không nhận cú
@@ -639,6 +690,10 @@ Anh Sơn chốt ngày 02/10/2026:
       - ở mỗi kiểu, mở menu game, một hộp thoại và một cảnh có màu phủ (đêm, chớp sáng): chữ và hình không vỡ, không
         lệch, nhất là kiểu Viền trơn;
       - thoát, mở lại: game giữ kiểu đã chọn, game khác vẫn là Mềm.
+  16. Rei and the Floating City (nhật ký 08/11/2026 gọi `tktk_bitmap!ClipMask`), so với "Chạy bằng Windows": hình có cắt
+      mảng giống nhau, menu và chuyển cảnh không giật hơn trước. "Gửi nhật ký": `tim-tep.txt` không còn dòng
+      `Win32API giả: System/tktk_bitmap!ClipMask`; có dòng `too slow at every frame` thì báo lại. Thêm một game dùng
+      `bado_bmp` hoặc `TRGSSX` nếu có.
 
 ## Đợt 4: Godot 4
 
@@ -668,7 +723,21 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
   - game làm bằng Spine bản khác 4.2 (bản 0.1.31, `AgvnGodotModules`): engine của app có Spine 4.2, mà Spine chỉ đọc
     skeleton xuất từ đúng bản của nó. App nhận ra game Spine qua file `.spatlas`, `.spskel` hay `.spjson` trong
     `.godot/imported/` của gói, và đọc bản Spine từ skeleton đầu tiên;
-  - Godot bản mới hơn 4.7.
+  - Godot bản mới hơn 4.7. Godot 4.8 đã có mã, đang tắt (xem "Godot 4.8 cạnh 4.7.2" ngay dưới).
+- **Godot 4.8 cạnh 4.7.2** (29/12/2026, đang tắt, `AgvnGodotEngine`):
+  - Chỉ game Godot 4.8 dùng engine 4.8. Mọi game 4.0–4.7 giữ engine 4.7.2 trong APK, nên không game nào đang chạy tốt bị đổi.
+  - Engine 4.8 là thành phần tải khi cần: engine (có Spine và các bản vá 0001, 0002, 0005) cùng phần Java của Godot 4.8. Phải mang theo
+    phần Java vì hàm JNI hai bản khác nhau (`dispatchTouchEvent`, `dispatchMouseEvent` của 4.8 thêm tham số).
+  - Lớp Java hai bản trùng tên, nên 4.8 chạy trong tiến trình riêng `:godot48` (`AgvnGodot48Activity`). Tiến trình đó có bộ nạp lớp tìm
+    trong phần tải về trước rồi mới tới APK (`AgvnGodotEngine.Loader`, khai ở `appComponentFactory`; cần Android 10 trở lên). Các tiến
+    trình khác vẫn dùng bộ nạp lớp của Android.
+  - Đã đối chiếu mã Godot 4.8-stable: định dạng gói vẫn là 4, token script vẫn 101; cùng Kotlin 2.1.21 và AndroidX với 4.7.2; mọi hàm
+    Java app gọi đều còn, trừ `dispatchMouseEvent` (app đã lo). Chưa dựng engine 4.8, chưa chạy trên máy nào.
+  - `AgvnGodotEngine.PART` còn dung lượng 0 thì game 4.8 vẫn chạy bằng Windows như trước. Các bước bật:
+    [`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md).
+- **Godot 3** (29/12/2026, chưa làm): 360 sổ của nhóm chỉ có một game Godot 3, nên vẫn chạy bằng Windows. Khi có nhiều game thì làm như 4.8:
+  Godot 3.6.3 (`org.godotengine:godot:3.6.3.stable`) thành một phần tải, tiến trình riêng. Khác ở chỗ phần Java của 3.6 là đời cũ nên cần
+  màn chạy game riêng, app phải đọc được gói định dạng 1, và ba bản vá 0001, 0002, 0005 phải viết lại cho 3.6.
 - **Người chơi thấy lý do** (29/12/2026, `AgvnGodotReason`): khung xem trước lúc thêm game và "Cách chạy" nói game vướng
   điều nào ở trên. Game đang Chạy nhẹ mà bản cập nhật của nó cần thứ app không có thì lần mở sau chạy bằng Windows, kèm
   một câu báo. Trước đây chỉ logcat ghi lý do.
@@ -711,6 +780,11 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
   - **Game dừng trước khi hiện hình:** cùng hộp "Game chưa mở được" với Ren'Py; câu gốc lấy trong `godot.log`.
   - **Không mở trang web:** link game mở (`OS.shell_open`, ví dụ trang Steam) bị chặn.
   - **Nhật ký:** `adb logcat -s godot AGVN`; `AGVN-Player/godot/<thư mục game>/godot.log`. "Gửi nhật ký" kèm file này.
+    Từ Android 11, khi app chỉ có quyền tệp kiểu cũ thì Godot không mở được tệp `.log` ở đó ("Failed to open log file for
+    writing"). Khi đó Godot ghi vào thư mục riêng của app, app chép ra lúc game đóng và trước khi gửi nhật ký
+    (`AgvnGodotLog`, 29/12/2026).
+  - **FPS và nhắc game chậm** (29/12/2026): app đếm từng khung Godot vẽ (`AgvnGodotFrames`), không dùng `--print-fps` của
+    Godot vì mỗi giây nó thêm một dòng vào nhật ký. HUD hiện FPS; dưới 20 FPS suốt một phút thì app nhắc như ở game khác.
 - **Thử máy:** Party Me trên máy Mali-G615, thêm một game Godot 4.5–4.7 khác nếu có.
   1. Cài đè bản đang dùng. Mở Party Me đã nhập từ trước: game chạy "Chạy nhẹ". Có dòng `Godot 4.6.x game ... on Chạy
      nhẹ` trong `adb logcat -s AGVN`.
@@ -727,6 +801,10 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
       Thư viện Godot cần AndroidX Fragment 1.8.6 (trước là 1.4.0) và Kotlin stdlib 2.1.21, nên cả app dùng bản mới này.
   12. Thêm một game Godot 3, C# hay có GodotSteam: khung xem trước có câu "App chạy game này bằng Windows." kèm lý do;
       thêm xong, giữ vào game → "Cách chạy" nói cùng lý do đó.
+  13. Bật HUD ở một game Godot: có FPS, đúng mức game đang vẽ. Một game nặng trên máy yếu, dưới 20 FPS hơn một phút: thanh
+      "Game đang chạy chậm (… FPS)" hiện một lần; game chạy tốt thì không có thanh nào.
+  14. Android 11 trở lên, tắt quyền "Truy cập mọi tệp" của app (còn quyền Bộ nhớ): chơi rồi thoát một game Godot,
+      `AGVN-Player/godot/<thư mục game>/godot.log` là của lần chơi đó.
 
 ## Đợt 5: RPG Maker 2000/2003 (EasyRPG Player)
 
@@ -784,6 +862,10 @@ Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B4), 
   - **Hình:** giữ tỉ lệ 4:3, điểm ảnh đều (`--scaling bilinear`). Bật "Toàn màn hình cho mọi game" thì kéo kín màn.
   - **Nhạc MIDI:** FluidLite với bộ tiếng `wt_210k_G.sf2` của app; MP3, Ogg, WAV đọc được.
   - **Bảng mã:** engine tự đoán (Nhật, Hàn, Trung, Việt, Thái, Nga, Tây Âu…), hoặc theo `RPG_RT.ini`.
+  - **Chữ Thái:** phông có sẵn của EasyRPG không có chữ Thái, mỗi chữ hiện thành "?". Game có `Encoding=874` trong mục
+    `[EasyRPG]` của `RPG_RT.ini` thì app đưa cho engine phông Thái của máy (`AgvnEasyRpgThai`, 29/12/2026), trừ khi người
+    chơi đã chọn phông trong màn cài đặt. Engine không tự nhận ra chữ Thái: game thiếu dòng đó hiện chữ lạ, phải thêm dòng
+    đó vào `RPG_RT.ini`.
   - **RTP:** engine tìm ở `AGVN-Player/RTP/2000` và `AGVN-Player/RTP/2003`. Thiếu RTP thì game vẫn chạy nhưng thiếu
     hình hoặc nhạc của RTP; engine hiện dòng cảnh báo. Từ 03/12/2026 (bản 0.1.119) app mời tải RTP 2000/2003 từ
     trang của hãng trước khi mở game cần nó: [`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md). Tự chép vẫn được.
@@ -806,12 +888,12 @@ Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B4), 
   4. Nút Quay lại: thử từng mục của menu. "Chạy bằng Windows": game mở bằng Wine và thấy save vừa lưu.
   5. Game tiếng Nhật: chữ hiện đúng, không thành ô vuông hay ký tự lạ.
   6. Bấm Home rồi quay lại game: game chạy tiếp, có tiếng.
-  7. Một game 2000 và một game 2003 thêm bằng bản trước 0.1.118, rồi cập nhật app: mở game thì vào "Chạy nhẹ", không
-     thấy màn khởi động của Wine, và nạp được save của bản Windows. Menu → "Chạy bằng Windows": game về Windows, mở lại
-     vẫn ở Windows. Vào "Cách chạy" đổi sang "Chạy nhẹ": mở bằng EasyRPG. Game cũ có phim (`Movie/*.avi`, `*.mpg`) thì
-     vẫn mở bằng Windows như trước; xem phim có hiện ở đó không.
+  7. Một game 2000 và một game 2003 thêm bằng bản trước 0.1.118, rồi cập nhật app: mở game thì vẫn chạy bằng Windows như
+     trước. Vào "Cách chạy" đổi sang "Chạy nhẹ": mở bằng EasyRPG, không thấy màn khởi động của Wine, và nạp được save
+     của bản Windows. Menu → "Chạy bằng Windows": game về Windows, mở lại vẫn ở Windows. Game có phim (`Movie/*.avi`,
+     `*.mpg`): xem phim có hiện khi chạy bằng Windows không.
   8. Game cần RTP mà máy chưa có: từ bản 0.1.119 app hỏi tải RTP trước khi mở (các bước thử ở
-     `tai-rtp-rpg-maker.md`), cả với game cũ ở bước 7. Chọn "Chơi không cần RTP": game vẫn vào, thiếu vài hình hoặc
+     `tai-rtp-rpg-maker.md`), cả với game cũ ở bước 7 sau khi đổi sang "Chạy nhẹ". Chọn "Chơi không cần RTP": game vẫn vào, thiếu vài hình hoặc
      nhạc. Tự chép RTP vào `AGVN-Player/RTP/2000` (hoặc `2003`) rồi mở lại: đủ hình và nhạc, app không hỏi nữa.
   9. "Gửi nhật ký" sau một lần chơi: gói có `easyrpg/easyrpg-player.log`.
   10. Hồi quy: một game RPG Maker XP/VX/VX Ace, một game Ren'Py 8 và một game Windows vẫn chạy như cũ. Màn "Giấy phép
@@ -827,6 +909,8 @@ Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B4), 
       thoát, nạp lại; nhạc và tiếng như trước, kể cả game cũ có tiếng `.wav`. Với một game làm bằng RPG Maker 2003 tiếng
       Anh có trận đánh: thẻ có sẵn từ trước thì để yên ở lượt chọn lệnh, kẻ địch vẫn đánh; xóa game khỏi thư viện (giữ
       thư mục) rồi thêm lại thì kẻ địch đứng yên chờ.
+  15. Một game 2000 hoặc 2003 có chữ Thái, thêm `Encoding=874` vào mục `[EasyRPG]` của `RPG_RT.ini`: thoại và menu hiện chữ
+      Thái, dấu nằm trên đúng chữ, không có "?"; dòng dài nhất vẫn nằm trong khung. Game tiếng Nhật vẫn như cũ.
 
 ## Đợt 6: Ruby đời cũ cho RPG Maker XP/VX/VX Ace
 
@@ -922,6 +1006,130 @@ người chơi đang đứng (`html-resume.js`, `AgvnHtmlResume`).
 - **Đã thử trên máy tính:** engine MV 1.6.1, 1.6.2 và MZ 1.7.0 trong trình duyệt: về đúng bản đồ, chỗ đứng, tiền, biến.
 - **Thử máy:** vào game MV, đi vài bước trên bản đồ, về màn hình chính, vuốt AGVN khỏi danh sách app gần đây. Mở lại game:
   ở màn tiêu đề có câu hỏi, "Chơi tiếp" về đúng chỗ, nhạc và giờ chơi đúng. Màn "Tải" không có thêm ô nào.
+
+### Lưu nhanh, Tải nhanh (29/12/2026)
+
+Menu của nút Quay lại có hai dòng "Lưu nhanh" và "Tải nhanh", ở game mà engine có cách lưu an toàn của nó:
+
+- **RPG Maker MV/MZ** (`AgvnHtmlQuick`, `html-resume.js`): lưu đúng những thứ màn "Lưu" của game lưu, vào một chỗ riêng của
+  app (`files/agvn/html-quick/<mã game>`), mỗi game một chỗ. Màn "Tải" của game không thấy nó, save của người chơi không bị
+  ghi đè. Chỉ lưu khi game đang yên trên bản đồ và cho phép lưu, như phần giữ chỗ đang dở ở trên; lúc khác app báo "Đoạn này
+  chưa lưu được". Tải được khi đang ở bản đồ hoặc màn tiêu đề; app hỏi trước vì phần chơi sau đó sẽ mất.
+- **Ren'Py:** là lưu nhanh, tải nhanh có sẵn của Ren'Py, như hai phím Lưu và Tải (`agvn_reading.py`), cho người chơi dùng bộ
+  phím không có hai phím đó.
+- **Engine khác chưa có:** RPG Maker XP/VX/VX Ace, 2000/2003, Godot, KiriKiri. App không biết chắc lúc nào lưu là an toàn, lưu
+  sai lúc có thể hỏng cảnh.
+- **Đã thử trên máy tính:** engine MV 1.6.1 và 1.6.2 trong trình duyệt: về đúng bản đồ, chỗ đứng, tiền, biến, từ bản đồ và từ
+  màn tiêu đề. MZ chỉ mới thử bằng giả lập (`html_resume_sim.js`).
+- **Thử máy:**
+  1. Game MV rồi game MZ: đứng trên bản đồ, nút Quay lại → "Lưu nhanh": báo "Đã lưu nhanh". Đi sang bản đồ khác, nhặt đồ, rồi
+     "Tải nhanh" → "Tải": về đúng bản đồ, chỗ đứng, tiền, đồ, nhạc. Màn "Tải" của game không có thêm ô nào.
+  2. Đang có thoại, đang trong trận, trong menu của game: "Lưu nhanh" báo chưa lưu được, game chơi tiếp bình thường.
+  3. Thoát hẳn, mở lại game, ở màn tiêu đề "Tải nhanh": về đúng chỗ. Game chưa lưu nhanh lần nào: báo chưa có bản lưu nhanh.
+  4. Game Ren'Py: "Lưu nhanh" lúc đang thoại, đọc tiếp vài câu, "Tải nhanh": Ren'Py hỏi rồi về đúng câu.
+
+### Khung đọc (29/12/2026)
+
+Câu thoại đang hiện trong game được viết lại chữ to trong một khung ở phía trên màn hình (`AgvnReadFrame`), cho game PC chữ
+nhỏ. App không dịch gì. Mặc định tắt, bật riêng cho từng game: menu của nút Quay lại → "Khung đọc". Dòng này chỉ có sau khi
+game đã hiện câu thoại đầu tiên, nên game không nói được câu thoại cho app thì không có dòng nào thừa.
+
+- **Trên khung:** tên người nói, "A−" "A+" (cỡ chữ, chung cho mọi game), "🔊" đọc to câu đang hiện và từng câu sau đó bằng
+  giọng của máy, "📋" chép câu đang hiện, "▾" (hoặc chạm vào câu) mở danh sách 200 câu gần nhất, "✕" tắt. Trong danh sách:
+  chạm một câu để nghe, giữ để chép; nút Quay lại thu danh sách. Danh sách chỉ nằm trong bộ nhớ, đóng game là hết.
+- **Ren'Py** (cả 7 và 8): `agvn_reading.py` đứng trước `renpy.character.display_say`, nói câu cho `AgvnRenpyLines` rồi để
+  Ren'Py hiện như cũ. Bỏ thẻ chữ bằng đúng hàm Ren'Py dùng khi đọc to.
+- **RPG Maker MV/MZ** (`html-lines.js`): câu lấy từ cửa sổ thoại sau khi engine đã thay tên và biến, bỏ mã màu và mã chờ; có cả
+  chữ cuộn. Cửa sổ thoại đóng quá 1,5 giây thì khung thu lại còn hàng nút.
+- **Tyrano** (`html-lines.js`): thẻ `[text]`. Một trang thoại ghép từ nhiều thẻ nên câu dài dần ra; `AgvnLines` giữ là một câu.
+- **Chưa có:** lời chọn, RPG Maker XP/VX/VX Ace, 2000/2003, Godot, KiriKiri; câu thoại mà plugin tự vẽ, không qua cửa sổ thoại.
+- **Đã thử trên máy tính:** Tyrano 5 thật và hai game MZ thật trong trình duyệt (đúng câu, đúng tên, chữ cuộn); MV và Ren'Py
+  bằng giả lập (`html_lines_sim.js`, `test_renpy_reading.py`). Hình dáng khung chưa xem trên máy nào.
+- **Thử máy:** game Ren'Py, MZ, MV và Tyrano, mỗi loại một game:
+  1. Bật "Khung đọc" lúc đang thoại: câu đang hiện có ngay trong khung, đọc tiếp thì khung đổi theo, chạm ngoài khung vẫn là
+     chạm vào game. "A+" vài lần: chữ to lên, câu dài thì cuộn được trong khung.
+  2. "▾": danh sách mở ở câu mới nhất, vuốt lên thấy câu cũ, chạm để nghe, giữ để chép rồi dán sang app khác. Nút Quay lại thu
+     danh sách, bấm lần nữa mới mở menu.
+  3. "🔊": đọc đúng giọng theo thứ tiếng của game; về màn hình chính thì ngừng đọc; thoát game không còn tiếng.
+  4. "Xoay dọc" cùng khung đọc: khung nằm ngay dưới hình game. Xoay lại màn ngang: khung về phía trên.
+  5. Tắt bằng "✕", đóng rồi mở lại game: khung vẫn tắt. Bật lại, đóng, mở: khung có từ câu đầu tiên.
+
+## NScripter bằng OnscripterYuri (29/12/2026, đang tắt)
+
+Game NScripter có thể chạy ở "Chạy nhẹ" bằng OnscripterYuri 0.7.7beta (GPL 2 hoặc mới hơn), trong tiến trình riêng `:onscripter`, cùng bộ lớp
+SDL với EasyRPG Player. Windows vẫn là cách chạy mặc định; người chơi tự đổi ở "Cách chạy". Engine là thành phần tải khi cần;
+`AgvnOnsGame.PART` còn dung lượng 0 thì không gì đổi. Cách dựng: `scripts/agvn/onscripter/README.md`. Các bước bật:
+[`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md). Tới ngày viết, nhóm chưa gặp game NScripter nào.
+
+- **Nhận game** (`AgvnOnsGame`): engine NScripter và có một tệp kịch bản mà OnscripterYuri đọc được (`0.txt`, `nscript.dat`, `nscr_sec.dat`,
+  `onscript.nt2`...).
+- **Bảng mã:** app đọc kịch bản để biết chữ là tiếng Nhật (Shift-JIS), tiếng Trung (GBK) hay UTF-8 rồi báo cho engine. Game có tệp `ons_args`
+  ghi sẵn thì theo tệp đó. Game không kèm `default.ttf` thì dùng phông của app.
+- **Phím:** engine trên Android không nghe chuột, nên nút chuột phải là Esc (menu của game), lăn là xem lại chữ. Chạm ba ngón cũng là chuột phải.
+- **Save:** ở `agvn-chay-nhe` trong thư mục game, có trong "Xuất save". Tách với save của Windows vì trùng tên tệp.
+- **Giới hạn:** bản dịch làm bằng cách sửa exe thì engine không thấy chữ dịch; không có phim, không có nhạc MIDI.
+- **Chưa có thư viện thật nên chưa chạy lần nào.** Trên máy tính đã thử: nhận game, bảng mã, dòng lệnh, bước ghép thư viện với mã giả.
+
+## WOLF RPG bằng wolf-web (29/12/2026, đang tắt)
+
+Game WOLF RPG Editor 2.x và 3.x có thể chạy ở "Chạy nhẹ" bằng wolf-web 0.9.5 (MPL 2.0), một engine viết lại bằng WebAssembly, trong
+cùng WebView với game HTML. Windows vẫn là cách chạy mặc định: người chơi tự đổi ở "Cách chạy", app và "Tự sửa lỗi" không bao giờ tự
+đổi. Engine là thành phần tải khi cần; `AgvnWolfWeb.PART` còn dung lượng 0 thì không gì đổi. Các bước bật:
+[`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md).
+
+- **Nhận game** (`AgvnWolfGame`): engine WOLF RPG, có `Data` hoặc `Data.wolf` cạnh exe.
+- **Chạy:** trang `assets/agvn/wolf.html`. Engine xin danh sách tệp của game, rồi đọc từng đoạn khi cần (mỗi lần tối đa 4 MB), nên tệp
+  `.wolf` lớn không bị đọc cả vào RAM. Mọi câu trả lời kèm `Document-Isolation-Policy`, điều kiện để có bộ nhớ chung giữa các luồng.
+- **Phím:** bộ phím RPG. Nút chuột trên màn hình được đổi thành con trỏ mà engine nghe được.
+- **Save** (`AgvnWolfSaves`): engine giao save trong vòng một giây sau khi game lưu, app ghi thành tệp ở `Save/agvn-chay-nhe` trong thư mục
+  game. Có trong "Xuất save" và bản sao của app. Save của Windows không bị ghi đè và không mang sang; "Cách chạy" nói rõ điều đó.
+- **Nhạc MIDI:** bộ tiếng của app, hoặc bộ tiếng lớn mà người chơi đã tải.
+- **Giới hạn của wolf-web 0.9.5:** bỏ qua phim WMV; tài liệu không nhắc tới bảng mã 1258, nên bản Việt hoá game 2.x có thể sai chữ.
+- **Đã thử trên máy tính:** trang chạy trong trình duyệt thật với một engine giả (`wolf_cases.js`): bộ nhớ chung, đọc tệp, phím, save.
+  **Chưa thử với engine thật.**
+
+## Game truyện Nhật khác: kế hoạch từng engine (29/12/2026, chưa làm engine nào)
+
+App nhận ra chín loại: Siglus từ trước, tám loại kia từ 29/12/2026 (`AgvnNovelEngine`). Cả chín đang chạy bằng
+Windows, đã có sẵn tiếng Nhật và phím đọc truyện. Trong 360 sổ của nhóm có 2 game Artemis, 1 YU-RIS, 1 AliceSoft, không có game
+nào của các loại khác. Vì vậy **chưa dựng engine nào**; bảng này để khi cần thì biết lấy gì.
+
+| Loại | Engine mã mở (xem ngày 29/12/2026) | Giấy phép | Android | Khi cần thì |
+|---|---|---|---|---|
+| AliceSoft, tệp `.ald`, `System40.ini` | `kichikuou/xsystem35-sdl2` 2.21.0; dự án ghi 68 trong 80 game chạy trọn | GPL 2 hoặc mới hơn | có, từ Android 5, SDL3 | **làm trước:** chín nhất. Dự án nhận game bằng tệp nén hoặc ảnh đĩa, app phải chỉ thẳng thư mục game |
+| AliceSoft, tệp `.afa`, `AliceStart.ini` | `nunuhara/xsystem4` 1.0.0; 56 trong 81 game, không có game sau Rance X | GPL 2 hoặc mới hơn | không nhắc tới | để Windows |
+| YU-RIS | `NotFaceGUI/yuris-kernel` 0.6.2 | GPL 3 hoặc mới hơn | có, Android 7, thư viện `.so` với vỏ Java mỏng, phim qua FFmpeg | **làm thứ hai:** save ở `save/` trong thư mục game, thử xem có dùng chung với Windows được không |
+| Artemis | `SIRENA-Core/artemis-compat`, chưa có bản phát hành | GPL 3 | dựng ra `libartemis.so` cho arm64 | đợi bản phát hành đầu tiên; nhóm gặp loại này nhiều nhất |
+| Siglus, RealLive | `xmoezzz/siglus_rs` 1.1.0 | MPL 2 | có arm64 | khi có game thật. Game Siglus có khoá: engine tự dò khoá, đo xem mất bao lâu trên điện thoại |
+| BGI | `xmoezzz/ethornell-rs`, `Cytlan/openbgi` (gắn vào exe, vẫn cần Windows) | chưa xem | chưa rõ | để Windows |
+| CatSystem2 | `Alphaly2K/KatzeSystem2` và vài dự án nhỏ, chưa cái nào nói chạy trọn game | chưa xem | chưa rõ | để Windows |
+| Majiro | `luoyily/Re_Majiro_` | chưa xem | chưa rõ | để Windows |
+| LiveMaker | `GeMu404/livenyan`, cho Linux | chưa xem | không | để Windows |
+
+- **Thế nào là cần thật:** ít nhất ba game khác nhau của cùng một loại mà khách hỏi tới hoặc nhóm nhận làm, và Windows chạy chậm
+  hay lỗi. Ba game đó cũng là ba game để thử.
+- **Giữ đường Windows:** người chơi tự chọn "Chạy nhẹ" trong "Cách chạy", app không tự chọn. Bản dịch nằm trong exe hay DLL thì
+  engine ngoài không thấy, game hiện chữ gốc hoặc dừng: app phải nói trước điều này, như với NScripter.
+- **Cách làm một gói:** [`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md), mục "Khung chung cho một engine tải khi cần".
+
+## Game Flash bằng Ruffle (29/12/2026, đang tắt)
+
+Game là tệp `.swf` chạy ở "Chạy nhẹ" bằng Ruffle 0.8.0, gói web tự đặt của dự án đó, trong cùng WebView với game HTML. Ruffle
+là thành phần tải khi cần (10,2 MB); chưa đưa lên Releases thì `AgvnRuffle.PART` có dung lượng 0 và không gì đổi: thư mục chỉ
+có `.swf` vẫn không thêm được, như trước. Các bước bật: [`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md).
+
+- **Nhận game** (`AgvnFlashGame`): thư mục không thuộc engine nào khác, có tệp `.swf` thật ở ngay trong đó. Nhiều tệp thì chọn
+  theo thứ tự: tệp mà trang HTML bên cạnh mở, tệp trùng tên exe, `main` / `index` / `game` / `start`, rồi tệp lớn nhất. Game
+  Adobe AIR không nhận. Có exe thì game vẫn mở bằng Windows như cũ, "Chạy nhẹ" nằm trong "Cách chạy".
+- **Chạy:** trang `assets/agvn/flash.html` do app phục vụ trong thư mục game, tệp của Ruffle ở `/__agvn/ruffle/`. Lần đầu app hỏi
+  tải, giải nén vào `files/ruffle` rồi mở game. Chữ không kèm phông thì vẽ bằng phông của máy.
+- **Phím:** bộ phím 2D (mũi tên, Z, X, C, Shift, Enter, Space, Esc). Chạm là chuột trái. Nút chuột trên màn hình chưa có tác dụng.
+- **Save:** Ruffle giữ trong localStorage, nên có tệp save và xuất, nhập như game HTML khác (`AgvnHtmlStore`).
+- **Nhật ký:** cảnh báo và lỗi của Ruffle vào "Gửi nhật ký" như lỗi trang.
+- **Giới hạn của Ruffle 0.8.0:** ActionScript 1/2 gần đủ (99% ngôn ngữ, 82% API); ActionScript 3 còn thiếu (90%, 82%). Mạng bị chặn
+  như mọi game web. Exe gộp sẵn Flash Player (projector) không có tệp `.swf` rời thì chưa mở được ở đây.
+- **Đã thử trên máy tính:** trang chạy trong trình duyệt thật với một Ruffle giả (`flash_cases.js`): nạp, phím, save. **Chưa thử với
+  Ruffle thật.**
 
 ## Dữ liệu riêng của plugin MV/MZ (09/10/2026)
 
@@ -1212,7 +1420,7 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   `"window"`, hoặc cạnh đó có `nw.dll`, `nw_elf.dll`, `nw.pak`, `resources.pak`. Game cần Node thật ở lại Windows:
   `"node-main"`, `"bg-script"`, thư mục `node_modules`, addon `.node` (như greenworks của Steam). Trang nằm ở thư mục
   con (`www/index.html`) cũng ở lại Windows, vì thư mục game là gốc của trang. RPG Maker MV/MZ và Tyrano giữ cách cũ.
-- **Khi nào:** thêm game mới thì "Chạy nhẹ" (hộp xem trước ghi "Cách chạy: Chạy nhẹ"). Game đã thêm từ trước, chưa
+- **Khi nào:** thêm game mới thì "Chạy nhẹ" (hộp xem trước, phần "Chi tiết", ghi "Cách chạy: Chạy nhẹ"). Game đã thêm từ trước, chưa
   chọn cách chạy, được chuyển ở lần mở sau, như game Godot (`AgvnNwjsLight`); logcat có `NW.js page game … moves to
   Chạy nhẹ`. Game đã chọn "Chạy bằng Windows" giữ Windows. Game lỗi khi chạy nhẹ: "Tự sửa lỗi" và hộp hỏi khi game tắt
   có "Chạy bằng Windows" như các game HTML khác.
@@ -1231,7 +1439,8 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   - Trước đây chỉ trang mở đầu và các trang tên `index.html` có `html-compat.js`: game chuyển sang `game.html` thì từ đó
     `require`, `process`, `nw` không còn, trong khi trên PC trang nào cũng có. Nay mọi trang `.html` của game NW.js và
     Electron đều có, kể cả trang trong `<iframe>`. Game RPG Maker và Tyrano (cả bản đóng bằng Electron) giữ như cũ.
-    Trang của game web thường không có lớp này, chỉ có `html-store.js` (save) và `html-offline.js` (không đường ra mạng).
+    Trang của game web thường không có lớp này, chỉ có `html-store.js` (save), `html-offline.js` (không đường ra mạng) và
+    `html-lines.js` (khung đọc).
   - Chỉ tính lúc trang được mở. Script đọc một trang như văn bản (`fs`, `fetch`, `XMLHttpRequest`) vẫn nhận đúng nội
     dung của game. Trang trên 16 MB (trừ trang mở đầu) được đưa nguyên như trước, không có lớp vá.
   - Địa chỉ thư mục, cho mọi game chạy trong WebView: `/x/` là `x/index.html`, như máy chủ web. `/x` (không có `/` ở
@@ -1274,7 +1483,7 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
 - **Thử máy:**
   1. Love My Back đã có trong thư viện (bản 0.1.41 trở về trước): mở game, game chạy trong "Chạy nhẹ" (thanh ⌨ ✎ 👁 ☰,
      không có Wine), vào được màn tiêu đề, có tiếng, chạm được. Thư viện ghi cách chạy "Chạy nhẹ".
-  2. Thêm lại Love My Back: hộp xem trước ghi "Cách chạy: Chạy nhẹ". Lưu ván, thoát, mở lại: ván còn.
+  2. Thêm lại Love My Back: hộp xem trước, phần "Chi tiết", ghi "Cách chạy: Chạy nhẹ". Lưu ván, thoát, mở lại: ván còn.
   3. "Tự sửa lỗi" → "Lỗi khác" có "Chạy bằng Windows"; chọn thì lần sau game chạy bằng Wine và giữ như vậy.
   4. Hồi quy: một game RPG Maker MV (Chạy nhẹ) và một game Tyrano vẫn chạy, save như cũ; game Windows khác (Unity,
      Unreal) không đổi cách chạy.

@@ -1,7 +1,10 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.os.SystemClock;
+import android.view.InputDevice;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.webkit.WebView;
 
 import com.winlator.cmod.R;
@@ -44,6 +47,37 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
         }
     }
 
+    @Override
+    public boolean canWheel() {
+        return !rpgMaker(root);
+    }
+
+    /** The wheel as a real mouse's: one a script makes scrolls no list of the page itself (Tyrano's log, a Twine page). */
+    @Override
+    public void mouse(int action, float x, float y) {
+        if (action != AgvnLightActions.RIGHT_CLICK) {
+            wheel(action == AgvnLightActions.SCROLL_UP ? 1 : -1, x, y);
+            return;
+        }
+        web.evaluateJavascript(AgvnHtmlKeys.point(x / web.getWidth(), y / web.getHeight()), null);
+        web.evaluateJavascript(AgvnHtmlKeys.rightButton(true, false), null);
+        web.postDelayed(() -> web.evaluateJavascript(AgvnHtmlKeys.rightButton(false, false), null), AgvnTouchMouse.HOLD);
+    }
+
+    private void wheel(int notch, float x, float y) {
+        MotionEvent.PointerProperties mouse = new MotionEvent.PointerProperties();
+        mouse.toolType = MotionEvent.TOOL_TYPE_MOUSE;
+        MotionEvent.PointerCoords at = new MotionEvent.PointerCoords();
+        at.x = x;
+        at.y = y;
+        at.setAxisValue(MotionEvent.AXIS_VSCROLL, notch);
+        long now = SystemClock.uptimeMillis();
+        MotionEvent event = MotionEvent.obtain(now, now, MotionEvent.ACTION_SCROLL, 1, new MotionEvent.PointerProperties[] {mouse},
+                new MotionEvent.PointerCoords[] {at}, 0, 0, 1, 1, 0, 0, InputDevice.SOURCE_MOUSE, 0);
+        web.dispatchGenericMotionEvent(event);
+        event.recycle();
+    }
+
     /** An RPG Maker page: html-fast.js steps its scene several times a frame. */
     @Override
     public boolean canFastForward() {
@@ -62,6 +96,16 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
 
     @Override
     public boolean canTurn() {
+        return true;
+    }
+
+    @Override
+    public boolean canFloat() {
+        return true;
+    }
+
+    @Override
+    public boolean canTv() {
         return true;
     }
 
@@ -96,6 +140,13 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
     public void read(String key) {
         web.evaluateJavascript("window.__agvnRead&&window.__agvnRead('" + key + "')",
                 answer -> activity.tools.reading.said(key, String.valueOf(answer).replace("\"", "")));
+    }
+
+    /** In a place of the app's own, not the game's save screen ({@link AgvnHtmlQuick}). */
+    @Override
+    public Runnable quick(boolean load) {
+        AgvnHtmlQuick quick = activity.quick;
+        return quick == null ? null : load ? quick::load : quick::save;
     }
 
     @Override

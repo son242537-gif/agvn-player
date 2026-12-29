@@ -91,11 +91,12 @@ public final class AgvnElectronGame {
         return archive != null ? AgvnAsar.of(archive).text(AgvnAsar.pathIn(archive, main), MAX_SCRIPT) : read(main, MAX_SCRIPT);
     }
 
-    /** The page {@code gameDir} plays in "Chạy nhẹ": its Electron app's, else its NW.js one's ({@link AgvnNwjsGame}). */
+    /** What {@code gameDir} plays in "Chạy nhẹ": its Electron app's page, its NW.js one's, or its Flash movie. */
     static File pageOf(File gameDir) {
         if (gameDir == null) return null;
         File page = page(gameDir);
-        return page != null ? page : AgvnNwjsGame.index(gameDir);
+        if (page == null) page = AgvnNwjsGame.index(gameDir);
+        return page != null ? page : AgvnFlashGame.movie(gameDir);
     }
 
     /** {@link #pageOf(File)}, else the page of an RPG Maker MV or MZ or Tyrano game set to Windows; null for none. */

@@ -1,7 +1,6 @@
 package com.winlator.cmod.ui.library
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -23,8 +22,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PageSize
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material3.Icon
@@ -36,9 +37,10 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
@@ -46,20 +48,27 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.drawerlayout.widget.DrawerLayout
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnCardText
+import com.winlator.cmod.agvn.AgvnPoint
+import com.winlator.cmod.agvn.agvnArtwork
+import com.winlator.cmod.agvn.AgvnFocusFirstEnds
+import com.winlator.cmod.agvn.agvnFocusFirst
+import com.winlator.cmod.agvn.agvnPadKeys
+import com.winlator.cmod.agvn.agvnPoint
 import com.winlator.cmod.ui.KeepLandscapeChromeHidden
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.withContext
-import java.io.File
 import kotlin.math.absoluteValue
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -69,15 +78,20 @@ internal fun LandscapePagerCore(
     selectedShortcutPath: MutableState<String?>,
     callbacks: LibraryCallbacks,
     header: @Composable () -> Unit,
+    onMenu: (LibraryItem) -> Unit,
     footerActions: @Composable (LibraryItem) -> Unit
 ) {
     val initialPage = remember(items, selectedShortcutPath.value) {
         items.indexOfFirst { it.shortcutPath == selectedShortcutPath.value }
             .takeIf { it >= 0 } ?: 0
     }
+    var padStart by remember { mutableIntStateOf(initialPage) } // AGVN: where a gamepad starts, once
+    AgvnFocusFirstEnds(true) { padStart = -1 }
     val pager = rememberPagerState(initialPage = initialPage, pageCount = { items.size })
     val item = items[pager.currentPage.coerceIn(items.indices)]
     val activity = LocalContext.current as? MainActivity
+
+    val screen = LocalConfiguration.current
 
     KeepLandscapeChromeHidden(activity)
 
@@ -111,7 +125,7 @@ internal fun LandscapePagerCore(
     }
 
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        PagerImage(userArtworkPath(item) ?: item.bannerPath ?: item.coverPath, item.fallbackIcon, Modifier.fillMaxSize())
+        PagerImage(userArtworkPath(item) ?: item.bannerPath ?: item.coverPath, item.fallbackIcon, Modifier.fillMaxSize(), screen.screenWidthDp.dp, screen.screenHeightDp.dp)
         Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color.Black.copy(.84f), Color.Black.copy(.48f), Color.Black.copy(.20f)))))
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Black.copy(.18f), Color.Transparent, Color.Black.copy(.72f)))))
         Column(Modifier.fillMaxSize().padding(horizontal = 26.dp, vertical = 12.dp)) {
@@ -152,19 +166,22 @@ internal fun LandscapePagerCore(
                             Surface(
                                 onClick = { callbacks.onOpen(candidate.shortcutPath) },
                                 modifier = Modifier
+                                    .semantics { contentDescription = candidate.name } // AGVN: the card is only a picture
+                                    .agvnFocusFirst(page == padStart) { padStart = -1 }
+                                    .agvnPadKeys({ callbacks.onRun(candidate.shortcutPath) }) { onMenu(candidate) }
                                     .size(206.dp, 322.dp)
                                     .scale(cardScale),
                                 shape = RoundedCornerShape(16.dp),
                                 color = Color.Black.copy(.30f),
                                 border = BorderStroke(if (selected) 2.dp else 1.dp, Color.White.copy(if (selected) .88f else .20f))
                             ) {
-                                PagerImage(userArtworkPath(candidate) ?: candidate.coverPath ?: candidate.bannerPath ?: candidate.iconPath, candidate.fallbackIcon, Modifier.fillMaxSize())
+                                PagerImage(userArtworkPath(candidate) ?: candidate.coverPath ?: candidate.bannerPath ?: candidate.iconPath, candidate.fallbackIcon, Modifier.fillMaxSize(), 206.dp, 322.dp)
                             }
                         }
                     }
                 }
                 Spacer(Modifier.width(26.dp))
-                Column(Modifier.weight(.9f)) {
+                Column(Modifier.weight(.9f).verticalScroll(rememberScrollState())) { // AGVN: large letters need more than the screen
                     Text(item.name, color = Color.White, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Text(
                         AgvnCardText.lines(LocalContext.current, item.light, item.lastRunAt, item.playTime, false),
@@ -182,7 +199,7 @@ internal fun LandscapePagerCore(
                         ) { Text(stringResource(R.string.agvn_ui_library_details), Modifier.padding(horizontal = 21.dp, vertical = 11.dp)) }
                         Surface(
                             onClick = { callbacks.onRun(item.shortcutPath) },
-                            modifier = Modifier.size(44.dp),
+                            modifier = Modifier.agvnPoint(AgvnPoint.PLAY).size(48.dp),
                             shape = CircleShape,
                             color = Color.Black.copy(.62f),
                             contentColor = Color.White
@@ -199,12 +216,8 @@ private fun userArtworkPath(item: LibraryItem): String? =
     item.iconPath?.takeIf { it.endsWith(".user.png", ignoreCase = true) }
 
 @Composable
-private fun PagerImage(path: String?, fallback: Bitmap?, modifier: Modifier) {
-    val image by produceState<Bitmap?>(fallback, path, fallback) {
-        value = withContext(Dispatchers.IO) {
-            path?.takeIf { File(it).isFile }?.let { BitmapFactory.decodeFile(it) } ?: fallback
-        }
-    }
-    if (image != null) Image(image!!.asImageBitmap(), null, modifier, contentScale = ContentScale.Crop)
+private fun PagerImage(path: String?, fallback: Bitmap?, modifier: Modifier, width: Dp, height: Dp) {
+    val image = agvnArtwork(path, fallback, width, height)
+    if (image != null) Image(image.asImageBitmap(), null, modifier, contentScale = ContentScale.Crop)
     else Box(modifier.background(MaterialTheme.colorScheme.surfaceVariant))
 }

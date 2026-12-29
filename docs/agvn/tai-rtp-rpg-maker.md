@@ -76,7 +76,7 @@ Player, và trước đây RTP của chúng phải chép tay vào `AGVN-Player/R
 | RPG Maker 2003 | `rpg2003_rtp_installer.zip` | 13,3 MB | 18,0 MB, 675 tệp, vào `AGVN-Player/RTP/2003` |
 
 **Khi nào app mời.** EasyRPG Player vẫn chạy game thiếu RTP, chỉ là mất hình hoặc mất nhạc, nên không có hộp lỗi để
-gắn nút. App mời ngay trước khi mở game từ thư viện, khi cả bốn điều sau đúng (`AgvnEasyRpgRtp`):
+gắn nút. App mời ngay trước khi mở game, khi cả bốn điều sau đúng (`AgvnEasyRpgRtp`):
 
 1. game đang chạy bằng EasyRPG Player;
 2. game **tự nói nó cần RTP**: `RPG_RT.ini` không có `FullPackageFlag=1`. Đây cũng là cách `RPG_RT.exe` trên Windows

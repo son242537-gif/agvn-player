@@ -48,6 +48,11 @@ final class AgvnHtmlKeys {
 
     private AgvnHtmlKeys() {}
 
+    /** The next mouse action is at {@code across} and {@code down} of the page as it shows, 0 to 1 ({@link #TRACK}). */
+    static String point(float across, float down) {
+        return "window.__agvnPointer={x:innerWidth*" + across + ",y:innerHeight*" + down + "};";
+    }
+
     /** The number a page answered; 0 for anything else. */
     static float number(String answer) {
         try {

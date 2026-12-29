@@ -25,7 +25,7 @@ final class AgvnNwjsGame {
     /** NW.js's own files beside its exe (the runtime a game ships), when package.json sets no window. */
     static final String[] RUNTIME = {"nw.dll", "nw_elf.dll", "nw.pak", "resources.pak"};
     private static final Pattern MAIN = Pattern.compile("\"main\"\\s*:\\s*\"([^\"]*)\"");
-    private static final Pattern NODE = Pattern.compile("\"(node-main|bg-script)\"\\s*:\\s*\"[^\"]+\"");
+    static final Pattern NODE = Pattern.compile("\"(node-main|bg-script)\"\\s*:\\s*\"[^\"]+\"");
     private static final Pattern WINDOW = Pattern.compile("\"window\"\\s*:\\s*\\{");
 
     private AgvnNwjsGame() {}
@@ -80,7 +80,7 @@ final class AgvnNwjsGame {
 
     /** True for NW.js's package.json: a window it opens, or NW.js's runtime beside it. */
     static boolean nwjs(File gameDir, String json) {
-        if (WINDOW.matcher(json).find()) return true;
+        if (WINDOW.matcher(json).find() || gameDir.getName().equals(AgvnWebPack.FOLDER)) return true; // NW.js had it packed
         for (String name : RUNTIME) if (new File(gameDir, name).isFile()) return true;
         return false;
     }

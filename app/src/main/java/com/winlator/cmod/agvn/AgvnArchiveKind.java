@@ -5,6 +5,8 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.RandomAccessFile;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -17,7 +19,8 @@ import java.util.regex.Pattern;
  * that is not there. RAR sets are in {@link AgvnArchiveRarSet}. Pure Java (JVM-testable).
  */
 public final class AgvnArchiveKind {
-    public enum Type { ZIP, SEVEN_Z, RAR, /** .tar, also packed again: .tar.gz, .tar.xz, .tar.zst, .tar.bz2 */ TAR, UNKNOWN }
+    public enum Type { ZIP, SEVEN_Z, RAR, /** .tar, also packed again: .tar.gz, .tar.xz, .tar.zst, .tar.bz2 */ TAR,
+        /** The image of a disc: ISO 9660 or UDF */ ISO, UNKNOWN }
 
     /** name.zip.001, name.7z.002, name.001 */
     private static final Pattern NUMBERED = Pattern.compile("(?i)^(.+?)(\\.(zip|7z|rar))?\\.(\\d{3})$");
@@ -29,6 +32,9 @@ public final class AgvnArchiveKind {
     static final Pattern PART_N = Pattern.compile("(?i)^(.+)\\.part(\\d+)\\.(zip|7z|rar)$");
     private static final Pattern SINGLE = Pattern.compile("(?i)^(.+)\\.(zip|7z|rar)$");
     private static final Pattern TAR = Pattern.compile("(?i)^(.+)\\.(tar|tar\\.(gz|xz|zst|bz2)|tgz|txz|tzst|tbz2)$");
+    private static final Pattern ISO = Pattern.compile("(?i)^(.+)\\.iso$");
+    /** Where a disc's description begins; the bytes before it are free for anything. */
+    private static final int ISO_MARK = 32 * 1024 + 1;
 
     /** The archive a picked file belongs to. */
     public static final class Volumes {
@@ -58,10 +64,16 @@ public final class AgvnArchiveKind {
 
     private AgvnArchiveKind() {}
 
-    /** A file "Thêm từ tệp nén" lists: an archive or a part of one. */
+    /** A file "Thêm từ tệp nén" lists: an archive or a part of one, or an Android game in parts ({@link AgvnApkInstall}). */
     public static boolean isArchiveName(String name) {
         return SINGLE.matcher(name).matches() || NUMBERED.matcher(name).matches() || ZIP_PART.matcher(name).matches()
-                || RAR_PART.matcher(name).matches() || TAR.matcher(name).matches();
+                || RAR_PART.matcher(name).matches() || TAR.matcher(name).matches()
+                || ISO.matcher(name).matches() || AgvnApkSet.isPackage(name);
+    }
+
+    /** The image of a disc, whose game may as well be one for a console. */
+    static boolean isDiscName(String name) {
+        return ISO.matcher(name).matches();
     }
 
     /** The archives of a folder, one name per split archive (its first part; a later part when the first is not there). */
@@ -100,7 +112,21 @@ public final class AgvnArchiveKind {
         } catch (IOException e) {
             return Type.UNKNOWN;
         }
-        return sniff(b, n);
+        Type type = sniff(b, n);
+        return type == Type.UNKNOWN && isDisc(file) ? Type.ISO : type;
+    }
+
+    private static boolean isDisc(File file) {
+        try (RandomAccessFile in = new RandomAccessFile(file, "r")) {
+            if (in.length() < ISO_MARK + 5) return false;
+            byte[] mark = new byte[5];
+            in.seek(ISO_MARK);
+            in.readFully(mark);
+            String text = new String(mark, StandardCharsets.US_ASCII);
+            return text.equals("CD001") || text.equals("BEA01"); // UDF alone, without ISO 9660
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     static Type sniff(byte[] b, int n) {
@@ -180,6 +206,10 @@ public final class AgvnArchiveKind {
             AgvnArchiveRarSet.oldStyle(v, dir, names);
         } else if ((m = TAR.matcher(name)).matches()) {
             named = Type.TAR;
+            v.baseName = m.group(1);
+            v.first = picked;
+        } else if ((m = ISO.matcher(name)).matches()) {
+            named = Type.ISO;
             v.baseName = m.group(1);
             v.first = picked;
         } else {

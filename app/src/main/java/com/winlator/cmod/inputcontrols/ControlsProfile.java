@@ -155,7 +155,7 @@ public class ControlsProfile implements Comparable<ControlsProfile> {
             }
             if (controllersJSONArray.length() > 0) data.put("controllers", controllersJSONArray);
 
-            FileUtils.writeString(file, data.toString());
+            com.winlator.cmod.agvn.AgvnKeySetFiles.write(file, data.toString()); // AGVN: another name is no new keys
         }
         catch (JSONException e) {}
     }
@@ -227,7 +227,10 @@ public class ControlsProfile implements Comparable<ControlsProfile> {
         if (!file.isFile()) return;
 
         try {
-            JSONObject profileJSONObject = new JSONObject(FileUtils.readString(file));
+            // AGVN: a control this app does not know closed the game, or left out all those after it
+            String known = com.winlator.cmod.agvn.AgvnKeySetCheck.known(FileUtils.readString(file));
+            if (known == null) return;
+            JSONObject profileJSONObject = new JSONObject(known);
             if (profileJSONObject.has("themeColor")) themeColor = profileJSONObject.getInt("themeColor");
             JSONArray elementsJSONArray = profileJSONObject.getJSONArray("elements");
             for (int i = 0; i < elementsJSONArray.length(); i++) {
@@ -236,8 +239,8 @@ public class ControlsProfile implements Comparable<ControlsProfile> {
                 element.setType(ControlElement.Type.valueOf(elementJSONObject.getString("type")));
                 element.setShape(ControlElement.Shape.valueOf(elementJSONObject.getString("shape")));
                 element.setToggleSwitch(elementJSONObject.getBoolean("toggleSwitch"));
-                element.setX((int)(elementJSONObject.getDouble("x") * inputControlsView.getMaxWidth()));
-                element.setY((int)(elementJSONObject.getDouble("y") * inputControlsView.getMaxHeight()));
+                element.setX((int)Math.round(elementJSONObject.getDouble("x") * inputControlsView.getMaxWidth())); // AGVN: rounded, or each load and save moved it by a pixel
+                element.setY((int)Math.round(elementJSONObject.getDouble("y") * inputControlsView.getMaxHeight()));
                 element.setScale((float)elementJSONObject.getDouble("scale"));
                 element.setText(elementJSONObject.getString("text"));
                 element.setIconId(elementJSONObject.getInt("iconId"));

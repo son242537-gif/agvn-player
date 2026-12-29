@@ -60,11 +60,15 @@ public class AgvnUnpackedKindTest {
         k = AgvnUnpackedKind.classify(dir("apks", "a.apk", "b.apk", "main.1.com.game.obb"));
         assertEquals(Kind.ANDROID, k.kind);
         assertNull("several: the player chooses in the file manager", k.file);
+        assertNull("they may be two games", k.apks);
+        k = AgvnUnpackedKind.classify(dir("splits", "Hoa/base.apk", "Hoa/split_config.vi.apk", "main.1.com.game.obb"));
+        assertEquals("one game in two parts can be installed", 2, k.apks.parts.size());
+        assertTrue(k.apks.data);
         k = AgvnUnpackedKind.classify(dir("xapk", "game.xapk"));
         assertEquals(Kind.ANDROID, k.kind);
         assertNull("not a file Android's installer takes", k.file);
         assertEquals(Kind.ANDROID, AgvnUnpackedKind.classify(dir("obb", "Android/obb/com.game/main.1.com.game.obb")).kind);
-        assertEquals("with an installer for PC beside it: not said to be Android", Kind.NOTHING,
+        assertEquals("with an installer for PC beside it: not said to be Android", Kind.INSTALLER,
                 AgvnUnpackedKind.classify(dir("mixed", "setup.exe", "game.apk")).kind);
     }
 
@@ -90,7 +94,7 @@ public class AgvnUnpackedKindTest {
         assertEquals(Kind.INNER_ARCHIVE, k.kind);
         assertEquals(new HashSet<>(Arrays.asList(new File(d, "1. Game/Hoa.part1.rar"), new File(d, "2. Viet hoa/VH.zip"))), k.archives.keySet());
         assertEquals("the set counts as one, with both its parts", Long.valueOf(2), k.archives.get(new File(d, "1. Game/Hoa.part1.rar")));
-        assertEquals("an installer with its data is no archive of a game", Kind.NOTHING,
+        assertEquals("an installer with its data is no archive of a game", Kind.INSTALLER,
                 AgvnUnpackedKind.classify(dir("installer", "setup.exe", "data1.zip", "data2.zip")).kind);
     }
 
@@ -122,7 +126,7 @@ public class AgvnUnpackedKindTest {
         assertEquals("Linux", k.system);
         assertEquals("a patch, pictures, a text", Kind.NOTHING, AgvnUnpackedKind.classify(dir("patch", "data/Map001.json", "readme.txt")).kind);
         assertEquals(Kind.NOTHING, AgvnUnpackedKind.classify(dir("empty")).kind);
-        assertEquals("a lone installer", Kind.NOTHING, AgvnUnpackedKind.classify(dir("setup", "setup.exe")).kind);
+        assertEquals("a lone installer", Kind.INSTALLER, AgvnUnpackedKind.classify(dir("setup", "setup.exe")).kind);
     }
 
     /** A folder of the games folder {@code games} the app has just unpacked, with its .nomedia. */

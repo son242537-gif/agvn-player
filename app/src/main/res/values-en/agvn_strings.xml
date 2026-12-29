@@ -16,21 +16,21 @@
     <string name="agvn_import_manual">Pick the .exe yourself</string>
     <string name="agvn_close">Close</string>
     <string name="agvn_cancel">Cancel</string>
-    <string name="agvn_import_confirm">Import</string>
+    <string name="agvn_import_confirm">Add</string>
     <string name="agvn_import_preview_exe">Game file: %1$s</string>
     <string name="agvn_import_preview_no_exe">Game file: no .exe (phone version), the game only runs with Lite Run</string>
     <string name="agvn_import_preview_fps">FPS limit: %1$s</string>
     <string name="agvn_import_preview_resolution">Resolution: %1$s</string>
     <string name="agvn_import_preview_game_size">Resolution: %1$s (larger than the game, so it runs in a window instead of hanging on a black screen)</string>
     <string name="agvn_import_preview_pool">Texture pool: %1$d MB</string>
-    <string name="agvn_import_pool_warning">Note: free RAM is now less than the game\'s texture pool, so the game may close midway.</string>
+    <string name="agvn_import_pool_warning">Note: your phone has little free memory (RAM) right now, so the game may close midway. Close other apps before you play.</string>
     <string name="agvn_unlimited">unlimited</string>
     <string name="agvn_default_value">default</string>
     <string name="agvn_import_no_container">There is no environment (container) yet. Finish the first-time setup, then try again.</string>
-    <string name="agvn_import_failed">Could not import the game: %1$s</string>
+    <string name="agvn_import_failed">The game was not added to the library. Your phone\'s storage may be full: free some space and try again.</string>
     <string name="agvn_import_done">Added \"%1$s\" to the library</string>
     <string name="agvn_import_new_version">Added \"%1$s\". It is a new version of \"%2$s\": it shares saves with the old one.</string>
-    <string name="agvn_import_error_title">Invalid game profile</string>
+    <string name="agvn_import_error_title">The game was not added</string>
     <string name="agvn_import_summary">Finds games in the AGVN and Download folders and on the SD card</string>
     <string name="agvn_tier_title">Device mode</string>
     <string name="agvn_tier_auto">Auto (%1$s)</string>
@@ -69,7 +69,7 @@
     <string name="agvn_startup_last">last time %1$s</string>
     <string name="agvn_import_empty">No games found yet.\n\nCopy the game folder to Internal storage (for example Internal storage/AGVN/Game name), the Download folder or the SD card, then open this again. The app looks in subfolders too.</string>
     <string name="agvn_import_scanning">Looking for games on your phone…</string>
-    <string name="agvn_import_no_permission">AGVN Player isn\'t allowed to read storage yet, so it can\'t see games.\n\nTap "Grant access", turn on "Allow access to manage all files" for AGVN Player, then come back.</string>
+    <string name="agvn_import_no_permission">AGVN Player isn\'t allowed to read storage yet, so it can\'t see games.\n\nTap "Grant access", turn on "Allow access to manage all files" for AGVN Player, then come back. If your phone doesn\'t have it, pick Allow when it asks about storage, or go to Permissions → Storage → Allow.</string>
     <string name="agvn_import_grant">Grant access</string>
     <string name="agvn_internal_storage">Internal storage</string>
     <string name="agvn_import_preview_controls">Key set: %1$s</string>
@@ -303,12 +303,12 @@
     <string name="agvn_import_update">Update</string>
     <!-- in-app folder picker for "Pick another folder" -->
     <string name="agvn_folder_title">Pick the folder with the game</string>
-    <string name="agvn_folder_hint">Open the folder that holds the game (or a folder with many games), then tap \"Scan this folder\". Or tap the game\'s .exe, index.html or Game.ini to add just that game.</string>
+    <string name="agvn_folder_hint">Open the folder that holds the game (or a folder with many games), then tap \"Scan this folder\". Or tap the game\'s main file (.exe, .html, Game.ini, .pck or .xp3) to add just that game.</string>
     <string name="agvn_no_windows_exe">This game has no .exe (phone version), so it only runs with Lite Run, not with Windows.</string>
     <string name="agvn_folder_drives">Pick where your games are</string>
     <string name="agvn_folder_up">Up</string>
     <string name="agvn_folder_scan">Scan this folder</string>
-    <string name="agvn_folder_empty">This folder has no subfolders or .exe files</string>
+    <string name="agvn_folder_empty">This folder has no subfolders or game files</string>
     <string name="agvn_folder_sd">SD card (%1$s)</string>
     <string name="agvn_save_import">Import saves</string>
     <string name="agvn_save_export">Export saves</string>
@@ -342,7 +342,6 @@
     <string name="agvn_update_available">New version: %1$s (%2$s)\nCurrent version: %3$s\n\n%4$sYour games, saves and settings stay as they are. The file is large, so Wi-Fi is best.</string>
     <string name="agvn_update_now">Update</string>
     <string name="agvn_update_later">Later</string>
-    <string name="agvn_update_downloading">Downloading… %1$d%%</string>
     <string name="agvn_update_verifying">Checking the downloaded file…</string>
     <string name="agvn_update_paused">Download paused. Tap Update next time to continue.</string>
     <string name="agvn_update_failed">Could not update: %1$s</string>
@@ -518,7 +517,7 @@
     <string name="agvn_unpack_action">Add from an archive (ZIP, RAR, 7z)</string>
     <string name="agvn_unpack_pick_title">Pick the game\'s archive</string>
     <string name="agvn_unpack_pick_hint">Open the folder that holds the downloaded archive (usually Download), then tap the file. For an archive split into parts, tap any part. The app extracts it to Internal storage/AGVN.</string>
-    <string name="agvn_unpack_pick_empty">This folder has no subfolders or ZIP, RAR, 7z, TAR archives</string>
+    <string name="agvn_unpack_pick_empty">This folder has no subfolders or ZIP, RAR, 7z, TAR, ISO files</string>
     <string name="agvn_unpack_opening">Opening the archive…</string>
     <string name="agvn_unpack_progress_title">Extracting %1$s</string>
     <string name="agvn_unpack_progress">%1$d%% · %2$s / %3$s</string>
@@ -536,8 +535,8 @@
     <string name="agvn_unpack_err_missing_any">A part of the archive is missing. Download all parts into the same folder, then try again.</string>
     <string name="agvn_unpack_err_no_space">Not enough free space: about %1$s more is needed. Delete some apps, photos or videos, then try again.</string>
     <string name="agvn_unpack_err_method">This archive uses a compression method the app cannot read yet. Extract it with ZArchiver into Internal storage/AGVN, then tap \"Add game\" as before.</string>
-    <string name="agvn_unpack_err_not_archive">This file is not a ZIP, RAR, 7z or TAR archive.</string>
-    <string name="agvn_unpack_err_write">Could not write to Internal storage/AGVN (%1$s). Check storage access and free space, then try again.</string>
+    <string name="agvn_unpack_err_not_archive">This file is not a ZIP, RAR, 7z, TAR or ISO file.</string>
+    <string name="agvn_unpack_err_write">Could not write to the AGVN folder (%1$s). Check storage access and free space, then try again.</string>
     <string name="agvn_unpack_err_damaged_file">The archive is damaged at file \"%1$s\", usually because the download was incomplete. The password is not wrong. Download the archive again, then try again.</string>
     <string name="agvn_unpack_err_damaged">The archive is damaged or the download did not finish. Download it again, then try again.</string>
     <string name="agvn_redownload">Delete the old archive and download it again with Cốc Cốc or ADM. While downloading, don\'t switch between tabs or other apps, and keep the screen on so the download isn\'t cut off.</string>
@@ -574,9 +573,6 @@
     <string name="agvn_dup_message">The library already has \"%1$s\", stored in:\n%2$s\n\nThe copy you are adding is in another folder:\n%3$s\n\nIf you keep both, the library has two entries for the same game, each with its own settings.</string>
     <string name="agvn_dup_message_gone">The library already has \"%1$s\", which was stored in:\n%2$s\n(that folder is no longer on the phone)\n\nThe copy you are adding is in:\n%3$s\n\nIf you keep both, the library has two entries for the same game. The old entry can no longer run; you can remove it in the library.</string>
     <string name="agvn_dup_keep_both">Keep both</string>
-    <string name="agvn_dup_show">See the existing copy</string>
-    <string name="agvn_dup_info">Folder: %1$s\nProgram: %2$s\nLast played: %3$s</string>
-    <string name="agvn_dup_info_gone">This folder is no longer on the phone: this entry can no longer run.</string>
     <string name="agvn_dup_never_played">never</string>
     <string name="agvn_sharp_switch">Sharpen the picture when it is stretched to the screen (uses a little more GPU)</string>
     <string name="agvn_add_from_phone">Add a game already on the phone</string>

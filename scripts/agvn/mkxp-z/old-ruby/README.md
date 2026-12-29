@@ -72,6 +72,7 @@ lẫn 1.9.3 đều đọc được, cho nhóm việc mà Ruby nào cũng cần:
 
 Dùng chung với Ruby 3.1, không sửa: `agvn_fast.rb` (tua nhanh), `agvn_screen.rb` (cỡ hình game tự đặt),
 `agvn_scaling.rb` (kiểu phóng to hình), `agvn_env.rb` (biến thư mục và tên người dùng của Windows),
+`agvn_images*.rb` (các DLL xử lý ảnh mà script mang theo),
 `mkxp_wrap.rb`, `win32_wrap.rb` (của mkxp-z).
 
 **Chưa có cho Ruby cũ:** tìm tệp khi tên bị sai bảng mã hay khác dạng Unicode (`agvn_files.rb`, `agvn_names.rb`), DLL

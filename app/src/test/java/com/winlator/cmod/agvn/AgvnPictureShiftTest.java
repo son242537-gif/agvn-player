@@ -110,10 +110,52 @@ public class AgvnPictureShiftTest {
     @Test
     public void theVulkanViewNotesWhatItDrawsWith() throws IOException {
         String view = new String(Files.readAllBytes(new File("src/main/java/com/winlator/cmod/widget/VulkanXServerView.java").toPath()), StandardCharsets.UTF_8);
-        assertTrue(view.contains("fullscreen, ox, oy, sx, sy);"));
+        assertTrue(view.contains("screenOffsetYRelativeToCursor, ox, oy, sx, sy);"));
         assertTrue(view.contains("nativeSetTransformAndScissor(nativeHandle, ox, oy, sx, sy,"));
         assertTrue(view.contains("ox = viewTransformation.sceneOffsetX + ptrX * viewTransformation.sceneScaleX * (1f - zoom);"));
-        assertTrue(view.contains("oy = viewTransformation.sceneOffsetY - py + ptrY * viewTransformation.sceneScaleY * (1f - zoom);"));
+        assertEquals("between bars and stretched", 3, view.split(
+                java.util.regex.Pattern.quote("oy = viewTransformation.sceneOffsetY - py + ptrY * viewTransformation.sceneScaleY * (1f - zoom);")).length);
+        assertTrue("the whole view", view.contains("oy = -py;"));
+    }
+
+    /** "Vừa màn hình": there the keyboard lay over a field low in the picture, and the magnifier did nothing. */
+    @Test
+    public void aFittedWindowMovesToo() {
+        for (float[] rect : new float[][]{{0, 0, W, H}, {300, 150, 640, 400}, {-10, -20, 1400, 800}}) for (int k = 0; k < 2; k++) {
+            float[] usual = AgvnFitMath.render(rect, W, H, VIEW_W, VIEW_H, k == 1);
+            float x = rect[0] + rect[2] * 0.6f, y = rect[1] + rect[3] * 0.9f;
+            typeAt((int) x, (int) y);
+            take(shift.fitted(usual, 1, false, H));
+            assertNull("its usual place", shift.shown(640, 360));
+            float plain = onScreen(x, y)[1];
+            take(shift.fitted(usual, 1, true, H));
+            float[] field = onScreen((int) x, (int) y);
+            assertTrue("half a view up, or a quarter from the top: " + plain + " -> " + field[1],
+                    Math.abs(plain - field[1] - VIEW_H / 2f) < 2 || Math.abs(field[1] - VIEW_H / 4f) < 2);
+            assertSees((int) x, (int) y, field);
+            take(shift.fitted(usual, 2, false, H));
+            assertEquals("enlarged around the pointer", plain, onScreen(x, y)[1], 4);
+            assertEquals(2 * usual[2], sx, 0.001f);
+            assertSees((int) x, (int) y, onScreen((int) x, (int) y));
+        }
+    }
+
+    @Test
+    public void aKeyboardOverMoreThanHalfTheScreen() {
+        typeAt(700, 618);
+        shift.covers(0.64f);
+        assertEquals("the field and the button below it show", 438, shift.up(618, H), 0.01f);
+        assertEquals("never past the picture's end", 0.64f * H, shift.up(719, H), 0.01f);
+        assertEquals(438, shift.centred(bars, 1, true, W, H)[1], 0.01f);
+        shift.covers(0.3f);
+        assertEquals("as before", H / 2f, shift.up(618, H), 0.01f);
+    }
+
+    private void take(float[] at) {
+        ox = at[0];
+        oy = at[1];
+        sx = at[2];
+        sy = at[3];
     }
 
     private void typeAt(int x, int y) {

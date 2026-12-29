@@ -38,6 +38,8 @@ object AgvnGuideContent {
     const val TROUBLE = "trouble"
     const val INSTALL = "install"
     const val EXPERT = "expert"
+    /** No topic: the guide opens at its search box. */
+    val SEARCH = "search"
 
     private val fromArchive = AgvnGuideAction(R.string.agvn_unpack_action) { AgvnImportDialog.showArchive(it) }
     private val fromPhone = AgvnGuideAction(R.string.agvn_add_from_phone) { AgvnImportDialog.show(it) }

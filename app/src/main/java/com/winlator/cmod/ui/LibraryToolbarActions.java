@@ -21,7 +21,7 @@ import java.util.WeakHashMap;
 
 public final class LibraryToolbarActions {
     private static final int MENU_SEARCH = 2;
-    private static final int MENU_FILE_MANAGER = 3;
+    public static final int MENU_FILE_MANAGER = 3;
     private static final int MENU_MORE = 4;
     private static final int[] DESIRED_ORDER = {
             MENU_SEARCH,

@@ -6,6 +6,8 @@
 # Godot's own library of the same version: app/agvn-godot.gradle puts this engine into it.
 # Output: app/agvn-godot/libgodot_android.so.gz (stripped, gzip) and app/src/main/assets/agvn/godot-license.txt; the
 # library's SHA-256 goes into scripts/agvn/pins.txt (godot_so_sha256), which the app build checks.
+# "build-godot.sh 4.8" builds Godot 4.8 instead (sources-4.8.lock), for the games only it reads (AgvnGodotEngine): the part
+# app/agvn-downloads/godot-4.8-arm64.zip with the engine, Godot's own Java classes of that version and the licenses.
 # Inputs are pinned in scripts/agvn/godot/sources.lock. Linux x86_64 only (the cloud container or WSL); about 10 minutes
 # on 4 cores. See scripts/agvn/godot/README.md.
 # Copyright (c) 2026 agvn.io - MIT License.
@@ -13,19 +15,24 @@ set -euo pipefail
 
 ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 HERE="$ROOT/scripts/agvn/godot"
-LOCK="$HERE/sources.lock"
-WORK="${AGVN_GODOT_WORK:-$ROOT/build/agvn-godot}"
+SERIES="${1:-}" # empty: the Godot in the APK
+LOCK="$HERE/sources${SERIES:+-$SERIES}.lock"
+WORK="${AGVN_GODOT_WORK:-$ROOT/build/agvn-godot${SERIES:+-$SERIES}}"
 OUT="$ROOT/app/agvn-godot/libgodot_android.so.gz"
 LICENSE_OUT="$ROOT/app/src/main/assets/agvn/godot-license.txt"
 log() { echo "[AGVN Godot] $*"; }
 fail() { echo "[AGVN Godot] LỖI: $*" >&2; exit 1; }
 lock() { awk -v k="$1" '$1 == k { $1 = ""; sub(/^ /, ""); print; exit }' "$LOCK"; }
 
+[ -f "$LOCK" ] || fail "không có $LOCK"
 read -r GODOT_VERSION GODOT_URL GODOT_SHA <<< "$(lock godot)"
 read -r SWAPPY_URL SWAPPY_SHA <<< "$(lock swappy)"
 read -r SCONS_VERSION SCONS_SHA <<< "$(lock scons)"
 read -r SPINE_BRANCH SPINE_COMMIT SPINE_REPO <<< "$(lock spine)"
 NDK_VERSION=$(lock ndk)
+PATCHES=() # all of them, or the ones the lock names
+for n in $(lock patches); do PATCHES+=("$HERE"/patches/"$n"-*.patch); done
+[ "${#PATCHES[@]}" -gt 0 ] || PATCHES=("$HERE"/patches/*.patch)
 SDK="${ANDROID_HOME:-/opt/android-sdk}"
 TC="$SDK/ndk/$NDK_VERSION/toolchains/llvm/prebuilt/linux-x86_64"
 
@@ -74,7 +81,7 @@ fi
 # spine-cpp inside it as Esoteric's setup.sh puts it, and AGVN's patches for Godot 4.7 (spine-patches/).
 SRC="$WORK/godot-$GODOT_VERSION-stable"
 SPINE_MODULE="$WORK/spine_godot"
-STAMP=$(cat "$LOCK" "$HERE"/patches/*.patch "$HERE"/spine-patches/*.patch | sha256sum | cut -c1-64)
+STAMP=$(cat "$LOCK" "${PATCHES[@]}" "$HERE"/spine-patches/*.patch | sha256sum | cut -c1-64)
 if [ "$(cat "$SPINE_MODULE/.agvn-stamp" 2> /dev/null)" != "$STAMP" ]; then
     rm -rf "$SPINE_MODULE"
     cp -r "$SPINE_SRC/spine-godot/spine_godot" "$SPINE_MODULE"
@@ -89,7 +96,7 @@ if [ "$(cat "$SRC/.agvn-stamp" 2> /dev/null)" != "$STAMP" ]; then
     rm -rf "$SRC"
     tar -xJf "$TARBALL" -C "$WORK"
     [ -f "$SRC/SConstruct" ] || fail "không thấy $SRC/SConstruct"
-    for p in "$HERE"/patches/*.patch; do
+    for p in "${PATCHES[@]}"; do
         patch -d "$SRC" -p1 --forward --fuzz=0 --no-backup-if-mismatch -s < "$p" || fail "không áp được $(basename "$p")"
     done
     for arch in arm64-v8a armeabi-v7a x86 x86_64; do # Godot's detect.py wants all four, though only arm64 is built
@@ -126,7 +133,7 @@ done
 ! grep -q 'attempting to load from outside of the executable' <<< "$texts" || fail "engine vẫn chặn gói game ngoài APK (disable_path_overrides)"
 grep -q 'AGVN_GODOT_APPDATA' <<< "$texts" || fail "engine thiếu bản vá user:// (patches/0001)"
 grep -q 'AGVN_GODOT_EXECUTABLE' <<< "$texts" || fail "engine thiếu bản vá đường dẫn .exe (patches/0002)"
-grep -q 'AGVN Player: binary GDScript is cut short' <<< "$texts" || fail "engine thiếu bản vá đọc script Godot 4.3, 4.4 (patches/0003)"
+[[ "${PATCHES[*]}" != */0003-* ]] || grep -q 'AGVN Player: binary GDScript is cut short' <<< "$texts" || fail "engine thiếu bản vá đọc script Godot 4.3, 4.4 (patches/0003)"
 # patches/0004 adds no text of its own: step 2 stops when it does not apply
 grep -q 'AGVN_GODOT_STRETCH' <<< "$texts" || fail "engine thiếu bản vá kéo giãn toàn màn hình (patches/0005)"
 grep -q 'SpineSkeletonDataResource' <<< "$texts" || fail "engine thiếu Spine (module spine_godot)"
@@ -138,8 +145,9 @@ log "libgodot_android.so: Godot $GODOT_VERSION, mở được gói game ngoài A
 # --- 5. install into the app ---------------------------------------------------------------------------------------
 STRIPPED="$WORK/libgodot_android.so"
 "$TC/bin/llvm-strip" --strip-unneeded -o "$STRIPPED" "$LIB"
+[ -z "$SERIES" ] || LICENSE_OUT="$WORK/LICENSE.txt"
 mkdir -p "$(dirname "$OUT")"
-gzip -9 -n -c "$STRIPPED" > "$OUT"
+[ -n "$SERIES" ] || gzip -9 -n -c "$STRIPPED" > "$OUT"
 {
     echo "Godot Engine $GODOT_VERSION (libgodot_android.so, built by AGVN Player from Godot's release source with"
     echo "disable_path_overrides=no and the patches in scripts/agvn/godot/patches; the Java side is Godot's own library)"
@@ -157,6 +165,19 @@ gzip -9 -n -c "$STRIPPED" > "$OUT"
     echo
     cat "$SPINE_SRC/LICENSE"
 } > "$LICENSE_OUT"
+if [ -n "$SERIES" ]; then # a part the app downloads: Godot's Java classes of the same version go with the engine
+    read -r AAR_URL AAR_SHA <<< "$(lock aar)"
+    AAR="$WORK/$(basename "$AAR_URL")"
+    fetch "$AAR_URL" "$AAR_SHA" "$AAR"
+    unzip -q -o -j "$AAR" classes.jar -d "$WORK"
+    "$SDK/build-tools/35.0.0/d8" --release --min-api 28 --lib "$SDK/platforms/android-35/android.jar" \
+        --output "$WORK/godot.jar" "$WORK/classes.jar" || fail "d8 không đổi được phần Java của Godot"
+    PART="$ROOT/app/agvn-downloads/godot-$SERIES-arm64.zip"
+    mkdir -p "$(dirname "$PART")"
+    python3 "$ROOT/scripts/agvn/pack-part.py" "$PART" "$STRIPPED" "$WORK/godot.jar" "$LICENSE_OUT"
+    log "xong. Điền hai số trên vào AgvnGodotEngine.PART (docs/agvn/thanh-phan-tai-khi-can.md)"
+    exit 0
+fi
 SO_SHA=$(sha256sum "$STRIPPED" | cut -c1-64)
 PINS="$ROOT/scripts/agvn/pins.txt"
 if grep -q '^godot_so_sha256=' "$PINS"; then

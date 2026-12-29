@@ -35,7 +35,19 @@ final class AgvnHtmlSaves {
 
     /** {@code indexDir}: the folder of the game's index.html (www/ for an MV game made for PC). */
     AgvnHtmlSaves(File indexDir) {
-        dir = new File(indexDir, FOLDER);
+        dir = folder(indexDir);
+    }
+
+    /** The save folder of the game with its index.html in {@code indexDir}: the page's, and what a backup, a restore and a delete take. */
+    static File folder(File indexDir) {
+        return new File(AgvnWebPackPlace.savesIn(indexDir), FOLDER);
+    }
+
+    /** {@link #folder} for {@link AgvnSaveLocations}; "game/resources/app/save" in an Electron game. */
+    static AgvnSaveLocations.Location place(File gameDir, File indexDir) {
+        File saves = folder(indexDir);
+        String inGame = AgvnProfileSettings.relative(gameDir, saves);
+        return new AgvnSaveLocations.Location(saves, "game/" + (inGame != null ? inGame : FOLDER), null);
     }
 
     /** True for a save's file name ("file1.rpgsave"): no folder, no other kind of file. */

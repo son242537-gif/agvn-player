@@ -51,6 +51,7 @@ public final class AgvnGoodParts {
             Properties state = AgvnGoodConfig.load(ctx, s);
             begins(state, parts, AgvnUpdater.installedCode(ctx));
             AgvnGoodConfig.save(ctx, s, state);
+            if (dark(state)) AgvnSystemFiles.look(ctx, s);
             if (updated(state)) AgvnSessionLog.event("Lần mở thứ " + state.getProperty(STARTS) + " từ khi cập nhật app, các lần"
                     + " trước chưa lên hình. Lần cuối chạy tốt: " + told(state, GOOD) + ". Lần này: " + told(state, NOW));
         } catch (RuntimeException e) {
@@ -83,11 +84,15 @@ public final class AgvnGoodParts {
         state.remove(STARTS);
     }
 
+    /** This start and the one before it, at least, have shown no picture. */
+    static boolean dark(Properties state) {
+        return Integer.parseInt(state.getProperty(STARTS, "0")) >= TWICE;
+    }
+
     /** The game ran well with an app before this one, and has shown nothing in {@link #TWICE} starts since. */
     static boolean updated(Properties state) {
         String good = state.getProperty(GOOD + APP);
-        return good != null && !good.equals(state.getProperty(NOW + APP))
-                && Integer.parseInt(state.getProperty(STARTS, "0")) >= TWICE;
+        return good != null && !good.equals(state.getProperty(NOW + APP)) && dark(state);
     }
 
     /** The parts of the good run that are others now, once {@link #updated}; none else. */

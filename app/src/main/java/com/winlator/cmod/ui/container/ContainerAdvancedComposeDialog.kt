@@ -67,6 +67,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.agvnSwitchRow
+import com.winlator.cmod.agvn.agvnTickRow
 import com.winlator.cmod.container.ContainerManager
 import com.winlator.cmod.ui.theme.WinZTheme
 import com.winlator.cmod.winhandler.WinHandler
@@ -326,7 +328,10 @@ private fun AdvancedEnvironmentPage(rows: MutableList<AdvancedEnvEntry>) {
 @Composable
 private fun AdvancedEnvRow(item: AdvancedEnvEntry, onValue: (String) -> Unit, onRemove: () -> Unit) {
     val spec = advancedEnvSpecs[item.name] ?: AdvancedEnvSpec(AdvancedEnvKind.TEXT)
-    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+    val off = spec.options.getOrElse(0) { "0" }
+    val on = spec.options.getOrElse(1) { "1" }
+    val whole = if (spec.kind == AdvancedEnvKind.CHECKBOX) Modifier.agvnSwitchRow(item.value == on) { onValue(if (it) on else off) } else Modifier
+    Column(Modifier.fillMaxWidth().then(whole).padding(vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 item.name,
@@ -338,9 +343,7 @@ private fun AdvancedEnvRow(item: AdvancedEnvEntry, onValue: (String) -> Unit, on
             )
             IconButton(onClick = onRemove) { Icon(Icons.Outlined.Delete, stringResource(R.string.agvn_ui_container_remove)) }
             if (spec.kind == AdvancedEnvKind.CHECKBOX) {
-                val off = spec.options.getOrElse(0) { "0" }
-                val on = spec.options.getOrElse(1) { "1" }
-                Switch(checked = item.value == on, onCheckedChange = { onValue(if (it) on else off) })
+                Switch(checked = item.value == on, onCheckedChange = null)
             }
         }
         if (spec.kind != AdvancedEnvKind.CHECKBOX) {
@@ -457,11 +460,11 @@ private fun CpuSelector(values: MutableList<Boolean>) {
 @Composable
 private fun AdvancedToggle(label: String, checked: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        modifier = Modifier.fillMaxWidth().agvnSwitchRow(checked, enabled, onChange).padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-        Switch(checked = checked, enabled = enabled, onCheckedChange = onChange)
+        Switch(checked = checked, enabled = enabled, onCheckedChange = null)
     }
 }
 
@@ -521,14 +524,13 @@ private fun AdvancedMultiChoice(selected: String, entries: List<String>, onSelec
                 LazyColumn(Modifier.heightIn(max = 430.dp)) {
                     items(entries) { option ->
                         Row(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                            modifier = Modifier.fillMaxWidth().agvnTickRow(option in draft) { enabled ->
+                                if (enabled) { if (option !in draft) draft.add(option) } else draft.remove(option)
+                            }.padding(vertical = 5.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Checkbox(
-                                checked = option in draft,
-                                onCheckedChange = { enabled -> if (enabled) { if (option !in draft) draft.add(option) } else draft.remove(option) }
-                            )
-                            Text(option, modifier = Modifier.weight(1f))
+                            Checkbox(checked = option in draft, onCheckedChange = null)
+                            Text(option, modifier = Modifier.weight(1f).padding(start = 12.dp))
                         }
                     }
                 }

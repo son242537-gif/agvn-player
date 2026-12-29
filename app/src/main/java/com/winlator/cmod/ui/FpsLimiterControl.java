@@ -46,6 +46,7 @@ public class FpsLimiterControl extends LinearLayout {
     private final NumericEditText customValue;
     private final CheckBox pacing; // AGVN
     private final TextView pacingHint; // AGVN
+    private final com.winlator.cmod.agvn.AgvnFpsHint tryMore; // AGVN
 
     private boolean initializing = true;
     private boolean stateLoaded;
@@ -123,6 +124,9 @@ public class FpsLimiterControl extends LinearLayout {
         LayoutParams customParams = new LayoutParams(LayoutParams.MATCH_PARENT, dp(44));
         customParams.topMargin = dp(8);
         sliderGroup.addView(customValue, customParams);
+
+        tryMore = new com.winlator.cmod.agvn.AgvnFpsHint(context, onSurfaceVariant); // AGVN
+        sliderGroup.addView(tryMore, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
         // AGVN: the limit on the screen's vsync (AgvnVsyncLimiter), per game; off = upstream's timer
         pacing = new CheckBox(context);
@@ -349,6 +353,7 @@ public class FpsLimiterControl extends LinearLayout {
         else if (!pacing.isChecked()) valueLabel.setText((position * STEP_FPS) + " FPS");
         else valueLabel.setText(com.winlator.cmod.agvn.AgvnFramePacing.label(position * STEP_FPS,
                 com.winlator.cmod.agvn.AgvnFramePacing.refreshHz(this))); // AGVN: "25 → 20 FPS" on 60 Hz
+        tryMore.show(getChosenLimit()); // AGVN
         pacing.setVisibility(position > 0 ? VISIBLE : GONE); // AGVN: only under a limit
         pacingHint.setVisibility(position > 0 ? VISIBLE : GONE);
     }

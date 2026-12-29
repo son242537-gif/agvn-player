@@ -24,10 +24,10 @@ import java.io.File
 /**
  * "Thêm game": the archives in Download that the app offered and the player skipped ([AgvnNewArchive.waiting]), the
  * newest two (one on a phone lying down), a tap unpacks. All others are behind "Thêm từ tệp nén". Looked at again with
- * every scan ([scanned]: its result). [onAdded]: the game was added; [onUnpacked]: there is a new folder in AGVN.
+ * every scan ([scanned]: its result). [onAdded]: for the game that was added ([AgvnAdded.say]); [onUnpacked]: there is a new folder in AGVN.
  */
 @Composable
-fun AgvnWaitingArchives(scanned: List<AgvnImportEntry>?, onAdded: () -> Unit, onUnpacked: () -> Unit) {
+fun AgvnWaitingArchives(scanned: List<AgvnImportEntry>?, onAdded: Runnable, onUnpacked: () -> Unit) {
     val activity = LocalContext.current as? MainActivity ?: return
     val waiting by produceState(emptyList<Pair<File, String>>(), scanned) {
         value = withContext(Dispatchers.IO) {
@@ -43,6 +43,6 @@ fun AgvnWaitingArchives(scanned: List<AgvnImportEntry>?, onAdded: () -> Unit, on
     )
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     for ((archive, note) in waiting.take(if (landscape) 1 else 2)) FolderRow(Icons.Outlined.FolderZip, archive.name, note) {
-        AgvnUnpackFlow.run(activity, archive, { onAdded() }) { onUnpacked() }
+        AgvnUnpackFlow.run(activity, archive, onAdded) { onUnpacked() }
     }
 }

@@ -70,9 +70,9 @@ public class AgvnNewPartsTest {
     @Test
     public void thePublishScriptAsksForTheFileOfASwitchThatIsOn() throws Exception {
         String script = source("../tools/agvn/dang-ban-cap-nhat.ps1");
-        int asks = script.indexOf("gh release view " + AgvnParts.TAG), reads = script.indexOf("agvn\\AgvnNewParts.java)");
+        int asks = script.indexOf("gh release view " + AgvnParts.TAG), reads = script.indexOf("foreach ($part in $offered)");
         assertTrue(asks > 0 && reads > asks && reads < script.indexOf("gh release create $tag"));
-        Matcher on = Pattern.compile("\\$line -notmatch '([^']+)'").matcher(script);
+        Matcher on = Pattern.compile("\"AgvnNewParts\", '([^']+)'").matcher(script);
         assertTrue(on.find());
         String parts = source("src/main/java/com/winlator/cmod/agvn/AgvnNewParts.java");
         for (Map.Entry<String, AgvnParts.Part> e : SWITCHES.entrySet()) {
@@ -82,6 +82,23 @@ public class AgvnNewPartsTest {
             Matcher file = Pattern.compile(on.group(1)).matcher(turnedOn);
             assertTrue(e.getKey(), file.find());
             assertEquals(e.getValue().file, file.group(1));
+        }
+    }
+
+    /** The same for a part that is only a line of AgvnParts, once its size is written there. */
+    @Test
+    public void thePublishScriptAsksForAPartThatHasItsSize() throws Exception {
+        Matcher sized = Pattern.compile("\"AgvnParts\", '([^']+)'").matcher(source("../tools/agvn/dang-ban-cap-nhat.ps1"));
+        assertTrue(sized.find());
+        String parts = source("src/main/java/com/winlator/cmod/agvn/AgvnParts.java");
+        for (AgvnParts.Part part : new AgvnParts.Part[]{AgvnParts.SAREK, AgvnParts.RENPY86, AgvnParts.DXVK3,
+                AgvnParts.VKD3D3, AgvnParts.TURNIP_26_3, AgvnParts.PANVK, AgvnParts.RADV}) {
+            Matcher line = Pattern.compile("new Part\\([^)]*" + Pattern.quote(part.file) + "[^)]*\\)").matcher(parts);
+            assertTrue(part.file, line.find());
+            assertEquals(part.file, part.published(), Pattern.compile(sized.group(1)).matcher(line.group()).find());
+            Matcher file = Pattern.compile(sized.group(1)).matcher(line.group().replaceAll("\", \\d+L?,", "\", 26_000_000L,"));
+            assertTrue(part.file, file.find());
+            assertEquals(part.file, file.group(1));
         }
     }
 

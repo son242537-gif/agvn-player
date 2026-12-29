@@ -124,7 +124,7 @@ public final class AgvnLook {
             if (share <= 0) return;
             AgvnCameraSettings s = settings;
             float k = share * AgvnCamera.STICK_COUNTS_PER_S * s.speed * cursorSpeed * seconds / m;
-            send(camera.take(x * k, y * k * s.vertical));
+            send(camera.take(x * k, y * k * s.upDown()));
             return;
         }
         float k = cursorSpeed * CURSOR_STICK_PER_TICK;
@@ -145,7 +145,7 @@ public final class AgvnLook {
 
     private void turn(float dx, float dy, int longSide) {
         AgvnCameraSettings s = settings;
-        float x = AgvnCamera.drag(dx, longSide, s.speed), y = AgvnCamera.drag(dy, longSide, s.speed) * s.vertical;
+        float x = AgvnCamera.drag(dx, longSide, s.speed), y = AgvnCamera.drag(dy, longSide, s.speed) * s.upDown();
         send(camera.take(x, y));
     }
 

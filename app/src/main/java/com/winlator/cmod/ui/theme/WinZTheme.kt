@@ -9,6 +9,7 @@ import android.view.View
 import androidx.appcompat.widget.Toolbar
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Surface
@@ -16,10 +17,13 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.AbstractComposeView
@@ -33,11 +37,13 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.drawerlayout.widget.DrawerLayout
-import androidx.preference.PreferenceManager
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.navigation.NavigationView
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnFocusRipple
+import com.winlator.cmod.agvn.AgvnNight
 import androidx.annotation.StringRes
+import com.winlator.cmod.agvn.agvnFocusFrame
 
 enum class WinlatorThemeType(
     val id: String,
@@ -49,7 +55,8 @@ enum class WinlatorThemeType(
     AMOLED("amoled", R.string.agvn_ui_app_theme_amoled, R.string.agvn_ui_app_theme_amoled_desc),
     BLUE("blue", R.string.agvn_ui_app_theme_blue, R.string.agvn_ui_app_theme_blue_desc),
     RED("red", R.string.agvn_ui_app_theme_red, R.string.agvn_ui_app_theme_red_desc),
-    PURPLE("purple", R.string.agvn_ui_app_theme_purple, R.string.agvn_ui_app_theme_purple_desc);
+    PURPLE("purple", R.string.agvn_ui_app_theme_purple, R.string.agvn_ui_app_theme_purple_desc),
+    PHONE(AgvnNight.PHONE, R.string.agvn_nc_theme_phone, R.string.agvn_nc_theme_phone_desc); // AGVN: a choice, never shown as itself
 
     companion object {
         fun fromId(id: String?): WinlatorThemeType = values().firstOrNull { it.id == id } ?: BLACK
@@ -57,37 +64,46 @@ enum class WinlatorThemeType(
 }
 
 object WinlatorThemeManager {
-    private const val PREF_KEY = "winlator_ui_theme"
     private val currentState = mutableStateOf(WinlatorThemeType.BLACK)
     private var initialized = false
 
     private fun ensureInitialized(context: Context) {
         if (initialized) return
-        val prefs = PreferenceManager.getDefaultSharedPreferences(context.applicationContext)
-        currentState.value = WinlatorThemeType.fromId(prefs.getString(PREF_KEY, WinlatorThemeType.BLACK.id))
+        currentState.value = WinlatorThemeType.fromId(AgvnNight.picked(context))
         initialized = true
+    }
+
+    private fun shown(): WinlatorThemeType = when {
+        currentState.value != WinlatorThemeType.PHONE -> currentState.value
+        AgvnNight.phoneLight() -> WinlatorThemeType.WHITE
+        else -> WinlatorThemeType.BLACK
+    }
+
+    /** The one picked, for the list of themes; [currentTheme] is the one to draw with. */
+    @Composable
+    fun pickedTheme(): WinlatorThemeType {
+        ensureInitialized(LocalContext.current)
+        return currentState.value
     }
 
     @Composable
     fun currentTheme(): WinlatorThemeType {
         val context = LocalContext.current
+        LocalConfiguration.current // read again when the phone goes from light to dark
         ensureInitialized(context)
-        return currentState.value
+        return shown()
     }
 
     fun currentTheme(context: Context): WinlatorThemeType {
         ensureInitialized(context)
-        return currentState.value
+        return shown()
     }
 
     fun setTheme(context: Context, theme: WinlatorThemeType) {
         ensureInitialized(context)
         if (currentState.value == theme) return
-        PreferenceManager.getDefaultSharedPreferences(context.applicationContext)
-            .edit()
-            .putString(PREF_KEY, theme.id)
-            .apply()
         currentState.value = theme
+        AgvnNight.pick(context, theme.id) // AGVN: for the dialogs and older screens too; makes the screens anew if need be
     }
 }
 
@@ -165,7 +181,7 @@ private val PurpleColors = darkColorScheme(
 
 internal fun winlatorColorScheme(theme: WinlatorThemeType): ColorScheme = when (theme) {
     WinlatorThemeType.WHITE -> WhiteColors
-    WinlatorThemeType.BLACK -> BlackColors
+    WinlatorThemeType.BLACK, WinlatorThemeType.PHONE -> BlackColors
     WinlatorThemeType.AMOLED -> AmoledColors
     WinlatorThemeType.BLUE -> BlueColors
     WinlatorThemeType.RED -> RedColors
@@ -197,11 +213,14 @@ fun WinlatorTheme(content: @Composable () -> Unit) {
     HideSystemBars(theme)
     ApplyLegacyChrome(colors)
     MaterialTheme(colorScheme = colors, typography = WinlatorTypography, shapes = WinlatorShapes) {
-        Surface(
-            color = MaterialTheme.colorScheme.background,
-            contentColor = MaterialTheme.colorScheme.onBackground
-        ) {
-            content()
+        CompositionLocalProvider(LocalRippleConfiguration provides AgvnFocusRipple) { // AGVN: a gamepad's or keyboard's way through the screen is seen
+            Surface(
+                modifier = Modifier.agvnFocusFrame(),
+                color = MaterialTheme.colorScheme.background,
+                contentColor = MaterialTheme.colorScheme.onBackground
+            ) {
+                content()
+            }
         }
     }
 }

@@ -174,7 +174,7 @@
     },
     "file-not-found": {
       "title": "Hindi makita ang file ng game",
-      "cause": "Sabi ng Wine, \"File not found.\": wala na sa dating lugar ang executable ng game, o ang isang file na kailangan ng game. Kung kakapalit mo lang ng pangalan, inilipat o binura ang folder ng game, kopyahin ulit ang folder na iyon at idagdag ulit ang game sa library."
+      "cause": "Sabi ng Wine, \"File not found.\": wala na sa dating lugar ang executable ng game, o ang isang file na kailangan ng game. Kung kakapalit mo lang ng pangalan o inilipat ang folder ng game, buksan ang page ng mga detalye ng game, piliin ang \"Advanced\", saka ang \"Ituro ulit ang folder\". Kung nabura ang folder o may kulang na file, kopyahin ulit ang game sa dating lugar."
     },
     "dll-no-access": {
       "title": "Hindi mabuksan ng game ang sarili nitong DLL library",
@@ -311,6 +311,10 @@
     "report-flicker": {
       "title": "Kumikislap, kumukurap ang larawan",
       "cause": "Kadalasan, kumikislap ang larawan dahil ipinapakita ng DXVK ang larawan bago matapos ang pag-render (async), dahil hindi naka-sync ang frame sa screen, o dahil sa paraan ng Turnip sa pagguhit ng screen nang paisa-isang bahagi."
+    },
+    "report-bars": {
+      "title": "Kumukurap ang status bar o navigation bar ng phone habang naglalaro",
+      "cause": "Magkaiba ang setting ng Turnip driver at ng driver ng phone sa GPU, kaya kumukurap ang mga bahagi ng screen na iginuguhit ng phone habang tumatakbo ang game. Karaniwang maayos ang larawan ng mismong game."
     },
     "report-artifacts": {
       "title": "May itim na tuldok, itim na bahagi, guhit o maling kulay",

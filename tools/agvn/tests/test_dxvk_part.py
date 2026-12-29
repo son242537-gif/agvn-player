@@ -1,4 +1,4 @@
-"""Tests for scripts/agvn/dxvk/make-dxvk-part.py: the packages of DXVK 2.7.1 and DXVK-Sarek, as the app reads one.
+"""Tests for scripts/agvn/dxvk/make-dxvk-part.py: the packages of DXVK, DXVK-Sarek and VKD3D-Proton, as the app reads one.
 
 Run: python -m unittest discover -s tools/agvn/tests
 """
@@ -98,10 +98,32 @@ class DxvkPart(unittest.TestCase):
         self.assertIn("sarek", version)  # AgvnDxvkPick.isSarek: the wrapper's settings for a Sarek
         self.assertIn('"agvn/%s"' % name, source("agvn", "AgvnParts.java"))
 
+    def test_the_pair_for_proton_11_is_what_the_fix_asks_for(self):
+        fix = source("agvn", "AgvnDxvk3.java")
+        dxvk, vkd3d = re.search(r'String DXVK = "([^"]+)", VKD3D = "([^"]+)"', fix).groups()
+        files, name = self.make(release("dxvk-3.2.1/"), "dxvk3")
+        self.check(files, dxvk)
+        self.assertIn('"agvn/%s"' % name, source("agvn", "AgvnParts.java"))
+        os.remove(os.path.join(self.script.OUT, name))
+
+        self.script.unpacked = lambda archive: archive  # its .tar.zst, once opened
+        self.assertEqual(".tar.zst", self.script.BUILDS["vkd3d3"]["end"])
+        dlls = ["%s/%s.dll" % (a, b) for a in ("x86", "x64") for b in ("d3d12", "d3d12core")]
+        files, name = self.make(release("vkd3d-proton-3.2/", dlls + ["setup_vkd3d_proton.sh"]), "vkd3d3")
+        self.assertIn('"agvn/%s"' % name, source("agvn", "AgvnParts.java"))
+        profile = json.loads(files["profile.json"])
+        self.assertEqual(["VKD3D", vkd3d, 1], [profile[k] for k in ("type", "versionName", "versionCode")])
+        trusted = re.search(r"VKD3D_TRUST_FILES = \{(.*?)\};", source("contents", "ContentsManager.java"), re.S).group(1)
+        self.assertEqual(4, len(profile["files"]))
+        for f in profile["files"]:
+            self.assertIn('"%s"' % f["target"], trusted)
+        self.assertEqual(b"x64/d3d12core.dll", files["system32/d3d12core.dll"])
+        self.assertEqual(b"x86/d3d12.dll", files["syswow64/d3d12.dll"])
+
     def test_another_archive_is_refused(self):
         with open(self.archive, "wb") as f:
             f.write(release("dxvk-2.7.1/"))
-        for build in ("2.7.1", "sarek"):
+        for build in self.script.BUILDS:
             self.assertRegex(self.script.pin(self.script.BUILDS[build]), "^[0-9a-f]{64}$")
             with self.assertRaises(SystemExit):
                 self.script.main(["", build, self.archive])

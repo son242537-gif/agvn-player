@@ -63,7 +63,8 @@ final class AgvnGameFacts {
     static List<String> facts(File exe, String engine) {
         List<String> facts = new ArrayList<>(Collections.singletonList(describe(exe, engine)));
         File dir = exe.getParentFile();
-        boolean unknown = engine == null || engine.isEmpty() || engine.equals(GameExeResolver.Engine.UNKNOWN.name());
+        boolean unknown = engine == null || engine.isEmpty() || engine.equals(GameExeResolver.Engine.UNKNOWN.name())
+                || AgvnNovelEngine.is(engine); // what plays its movies and draws it, only its exe tells
         List<String> mods = new ArrayList<>();
         for (String name : MOD_FOLDERS) {
             File folder = new File(dir, name);

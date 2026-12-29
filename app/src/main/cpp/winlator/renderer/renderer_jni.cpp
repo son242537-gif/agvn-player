@@ -54,6 +54,7 @@ Java_com_winlator_cmod_widget_XServerView_nativeInit(JNIEnv *env, jobject thiz, 
     drawable->width = env->GetShortField(drawableObj, cache.drawableWidth);
     drawable->height = env->GetShortField(drawableObj, cache.drawableHeight);
     drawable->ahb = (AHardwareBuffer *)env->GetLongField(drawableObj, cache.drawableAHB);
+    if (drawable->ahb) AHardwareBuffer_acquire(drawable->ahb); // AGVN: as in nativeCreateWindow
     drawable->stride = env->GetShortField(drawableObj, cache.drawableStride);
     drawable->format = env->GetIntField(drawableObj, cache.drawableFormat);
     drawable->data = nullptr;
@@ -215,6 +216,7 @@ Java_com_winlator_cmod_widget_XServerView_nativeCreateWindow(JNIEnv *env, jobjec
         drawable->height = env->GetShortField(drawableObj, cache.drawableHeight);
         drawable->data = nullptr;
         drawable->ahb = (AHardwareBuffer *)env->GetLongField(drawableObj, cache.drawableAHB);
+        if (drawable->ahb) AHardwareBuffer_acquire(drawable->ahb); // AGVN: ours until dropPictures; Java gives its own back
         drawable->stride = env->GetShortField(drawableObj, cache.drawableStride);
         drawable->format = env->GetIntField(drawableObj, cache.drawableFormat);
         drawable->isDirectContent = false;
@@ -283,6 +285,31 @@ Java_com_winlator_cmod_widget_XServerView_nativeUnmapWindow(JNIEnv *env, jobject
     }
 }
 
+// AGVN: a window's buffer goes back on the thread that draws it, after what that thread draws now
+static void dropBuffer(AHardwareBuffer *ahb) {
+    if (!ahb) return;
+    if (xserver.isDisplayX())
+        displayX.retireBuffer(ahb);
+    else
+        renderer.queueEvent([ahb] { AHardwareBuffer_release(ahb); });
+}
+
+// AGVN: the pictures of a closed window, and of the windows in it, which deleteWindow takes with it
+static void dropPictures(Window *window) {
+    for (auto &child : window->children) dropPictures(child);
+    if (!window->drawable) return;
+    
+    if (xserver.isDisplayX()) {
+        if (window->drawable->composerTexture != nullptr)
+            effectComposer.destroyComposerTexture(window->drawable.get());
+    }
+    else if (window->drawable->glTexture != nullptr)
+        renderer.destroyTexture(window->drawable->glTexture.get());
+        
+    dropBuffer(window->drawable->ahb);
+    window->drawable->ahb = nullptr;
+}
+
 extern "C" JNIEXPORT void JNICALL
 Java_com_winlator_cmod_widget_XServerView_nativeDestroyWindow(JNIEnv *env, jobject thiz, jint id) {
     auto window = windowManager.getWindow(id);
@@ -290,18 +317,14 @@ Java_com_winlator_cmod_widget_XServerView_nativeDestroyWindow(JNIEnv *env, jobje
     
     if (xserver.isDisplayX()) {
         displayX.queueEvent([window] { 
-            if (window->inputOutput && window->drawable->composerTexture != nullptr)
-                effectComposer.destroyComposerTexture(window->drawable.get());
-                
+            dropPictures(window);
             displayX.destroyWindowControl(window);
             windowManager.deleteWindow(window); 
         });
     }    
     else {
         renderer.queueEvent([window] { 
-            if (window->inputOutput && window->drawable->glTexture != nullptr) 
-                renderer.destroyTexture(window->drawable->glTexture.get());
-                
+            dropPictures(window);
             windowManager.deleteWindow(window);
             renderer.updateScene(); 
         });
@@ -433,7 +456,11 @@ Java_com_winlator_cmod_widget_XServerView_nativeUpdateWindowGeometry(JNIEnv *env
         window->drawable->data = nullptr;
         window->drawable->width = width;
         window->drawable->height = height;
-        window->drawable->ahb = (AHardwareBuffer *)env->GetLongField(window->drawable->drawableObj, cache.drawableAHB);
+        AHardwareBuffer *oldAhb = window->drawable->ahb;
+        AHardwareBuffer *newAhb = (AHardwareBuffer *)env->GetLongField(window->drawable->drawableObj, cache.drawableAHB);
+        if (newAhb) AHardwareBuffer_acquire(newAhb); // AGVN: as in nativeCreateWindow
+        window->drawable->ahb = newAhb;
+        dropBuffer(oldAhb);
         window->drawable->stride = env->GetShortField(window->drawable->drawableObj, cache.drawableStride);
         if (window->drawable->glTexture != nullptr) window->drawable->glTexture->sizeChanged = true;
         if (window->drawable->composerTexture != nullptr) window->drawable->composerTexture->sizeChanged = true;

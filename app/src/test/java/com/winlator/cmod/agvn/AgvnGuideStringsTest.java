@@ -92,7 +92,7 @@ public class AgvnGuideStringsTest {
         String library = read(new File(JAVA, "com/winlator/cmod/MainActivity.java"));
         assertTrue(library.contains("AgvnGuideActivity.onResume(this)"));
         // dark before it is attached: else a phone in light mode makes it anew right then, and the screen opened is gone
-        int dark = library.indexOf("AppCompatDelegate.setDefaultNightMode(");
+        int dark = library.indexOf("AgvnNight.apply(base)");
         assertTrue(dark > 0 && dark < library.indexOf("super.attachBaseContext("));
     }
 

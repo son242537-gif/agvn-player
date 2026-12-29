@@ -20,13 +20,19 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.FolderZip
 import androidx.compose.material.icons.outlined.HelpOutline
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -40,17 +46,18 @@ import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnLibraryList
 import com.winlator.cmod.ui.LandscapeMainNavigation
+import kotlinx.coroutines.delay
 
 @Composable
 internal fun LibraryRootWithoutEmptyDescription(
-    items: List<LibraryItem>,
+    items: List<LibraryItem>?,
     grid: Boolean,
     list: AgvnLibraryList,
     selectedShortcutPath: MutableState<String?>,
     callbacks: LibraryCallbacks
 ) {
-    if (items.isNotEmpty() || list.searching) {
-        LibraryRoot(items, grid, list, selectedShortcutPath, callbacks)
+    if (!items.isNullOrEmpty() || list.searching) {
+        LibraryRoot(items.orEmpty(), grid, list, selectedShortcutPath, callbacks)
         return
     }
 
@@ -66,6 +73,10 @@ internal fun LibraryRootWithoutEmptyDescription(
             activity?.setMainToolbarVisible(true)
         }
     }
+    if (items == null) { // AGVN: still being read: no word of an empty library
+        LibraryBeingRead()
+        return
+    }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         if (landscape) {
             LandscapeMainNavigation(
@@ -76,6 +87,18 @@ internal fun LibraryRootWithoutEmptyDescription(
             )
         }
         EmptyLibraryContent(activity, Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun LibraryBeingRead() {
+    var long by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(500)
+        long = true
+    }
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.Center) {
+        if (long) CircularProgressIndicator()
     }
 }
 

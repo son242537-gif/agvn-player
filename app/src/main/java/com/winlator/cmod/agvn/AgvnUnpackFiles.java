@@ -74,16 +74,22 @@ final class AgvnUnpackFiles {
         return new AgvnUnpackException(Reason.CANNOT_WRITE, name, 0, e);
     }
 
-    /** Room for {@code total} bytes of content and a spare? {@code freeBytes}: the room to count on, -1 to ask the storage. */
-    static void checkRoom(long total, File gamesRoot, long freeBytes) throws AgvnUnpackException {
+    /** Room for {@code total} bytes of content ({@code largest}: of its biggest file) and a spare? {@code freeBytes}: the room to count on, -1 to ask the storage. */
+    static void checkRoom(long total, long largest, File gamesRoot, long freeBytes) throws AgvnUnpackException {
         if (!gamesRoot.isDirectory() && !gamesRoot.mkdirs()) throw new AgvnUnpackException(Reason.CANNOT_WRITE, gamesRoot.getPath());
         long free = freeBytes >= 0 ? freeBytes : gamesRoot.getUsableSpace();
-        if (total + AgvnUnpack.SPARE_BYTES > free) throw new AgvnUnpackException(Reason.NO_SPACE, null, total + AgvnUnpack.SPARE_BYTES - free, null);
+        if (total + AgvnUnpack.SPARE_BYTES <= free) return;
+        AgvnUnpackException e = new AgvnUnpackException(Reason.NO_SPACE, null, total + AgvnUnpack.SPARE_BYTES - free, null);
+        e.total = total;
+        e.largest = largest;
+        throw e;
     }
 
     /** The hidden folder {@code name} is unpacked into: new and empty but for its .nomedia. */
     static File begin(File gamesRoot, String name) throws AgvnUnpackException {
         File partial = AgvnArchiveNames.partialFolder(gamesRoot, name);
+        // what a set left whose archives are deleted is nowhere else: it is not in the way of another archive
+        for (int n = 2; AgvnUnpackSpent.of(partial) != null; n++) partial = AgvnArchiveNames.partialFolder(gamesRoot, name + " (" + n + ")");
         delete(partial); // left by a run the phone killed
         if (!partial.mkdirs()) throw new AgvnUnpackException(Reason.CANNOT_WRITE, partial.getPath());
         try {

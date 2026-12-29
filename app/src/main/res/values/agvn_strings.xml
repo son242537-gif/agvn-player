@@ -16,21 +16,21 @@
     <string name="agvn_import_manual">Tự chọn file .exe</string>
     <string name="agvn_close">Đóng</string>
     <string name="agvn_cancel">Hủy</string>
-    <string name="agvn_import_confirm">Nhập</string>
+    <string name="agvn_import_confirm">Thêm</string>
     <string name="agvn_import_preview_exe">File chạy: %1$s</string>
     <string name="agvn_import_preview_no_exe">File chạy: không có file .exe (bản cho điện thoại), game chỉ chạy bằng Chạy nhẹ</string>
     <string name="agvn_import_preview_fps">Giới hạn FPS: %1$s</string>
     <string name="agvn_import_preview_resolution">Độ phân giải: %1$s</string>
     <string name="agvn_import_preview_game_size">Độ phân giải: %1$s (lớn hơn khổ game, để game chạy trong cửa sổ, không treo màn đen)</string>
     <string name="agvn_import_preview_pool">Texture pool: %1$d MB</string>
-    <string name="agvn_import_pool_warning">Lưu ý: RAM trống hiện tại ít hơn texture pool của game, game có thể bị tắt giữa chừng.</string>
+    <string name="agvn_import_pool_warning">Lưu ý: máy đang còn ít bộ nhớ (RAM) trống, game có thể bị tắt giữa chừng. Hãy tắt bớt ứng dụng khác trước khi chơi.</string>
     <string name="agvn_unlimited">không giới hạn</string>
     <string name="agvn_default_value">mặc định</string>
     <string name="agvn_import_no_container">Chưa có môi trường chạy (container). Hãy hoàn tất phần cài đặt ban đầu rồi thử lại.</string>
-    <string name="agvn_import_failed">Không nhập được game: %1$s</string>
+    <string name="agvn_import_failed">Chưa thêm được game vào thư viện. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại.</string>
     <string name="agvn_import_done">Đã thêm \"%1$s\" vào thư viện</string>
     <string name="agvn_import_new_version">Đã thêm \"%1$s\". Đây là bản mới của \"%2$s\": game dùng chung save với bản cũ.</string>
-    <string name="agvn_import_error_title">Profile game không hợp lệ</string>
+    <string name="agvn_import_error_title">Chưa thêm được game</string>
     <string name="agvn_import_summary">Tự tìm game trong thư mục AGVN, Download và thẻ nhớ</string>
     <string name="agvn_tier_title">Chế độ thiết bị</string>
     <string name="agvn_tier_auto">Tự động (%1$s)</string>
@@ -69,7 +69,7 @@
     <string name="agvn_startup_last">lần trước %1$s</string>
     <string name="agvn_import_empty">Chưa tìm thấy game nào.\n\nHãy chép thư mục game vào Bộ nhớ trong (ví dụ Bộ nhớ trong/AGVN/Tên game), thư mục Download hoặc thẻ nhớ, rồi mở lại mục này. App tự tìm cả trong các thư mục con.</string>
     <string name="agvn_import_scanning">Đang tìm game trong máy…</string>
-    <string name="agvn_import_no_permission">AGVN Player chưa được phép đọc bộ nhớ nên không thấy game.\n\nBấm "Cấp quyền" rồi bật "Cho phép quản lý tất cả tệp" cho AGVN Player, sau đó quay lại.</string>
+    <string name="agvn_import_no_permission">AGVN Player chưa được phép đọc bộ nhớ nên không thấy game.\n\nBấm "Cấp quyền" rồi bật "Cho phép quản lý tất cả tệp" cho AGVN Player, sau đó quay lại. Nếu máy không có mục đó, hãy chọn Cho phép khi máy hỏi quyền bộ nhớ, hoặc vào Quyền → Bộ nhớ → Cho phép.</string>
     <string name="agvn_import_grant">Cấp quyền</string>
     <string name="agvn_internal_storage">Bộ nhớ trong</string>
     <string name="agvn_import_preview_controls">Bộ phím: %1$s</string>
@@ -303,12 +303,12 @@
     <string name="agvn_import_update">Cập nhật</string>
     <!-- in-app folder picker for "Chọn thư mục khác" -->
     <string name="agvn_folder_title">Chọn thư mục có game</string>
-    <string name="agvn_folder_hint">Mở tới thư mục chứa game (hoặc thư mục chứa nhiều game) rồi bấm \"Quét thư mục này\". Hoặc chạm vào file .exe, index.html hay Game.ini của game để thêm đúng game đó.</string>
+    <string name="agvn_folder_hint">Mở tới thư mục chứa game (hoặc thư mục chứa nhiều game) rồi bấm \"Quét thư mục này\". Hoặc chạm vào file chính của game (.exe, .html, Game.ini, .pck hay .xp3) để thêm đúng game đó.</string>
     <string name="agvn_no_windows_exe">Game này không có file .exe (bản cho điện thoại), nên chỉ chạy được bằng Chạy nhẹ, không chạy bằng Windows.</string>
     <string name="agvn_folder_drives">Chọn nơi lưu game</string>
     <string name="agvn_folder_up">Lên trên</string>
     <string name="agvn_folder_scan">Quét thư mục này</string>
-    <string name="agvn_folder_empty">Thư mục này không có thư mục con hay file .exe</string>
+    <string name="agvn_folder_empty">Thư mục này không có thư mục con hay file game nào</string>
     <string name="agvn_folder_sd">Thẻ nhớ (%1$s)</string>
     <string name="agvn_save_import">Nhập save</string>
     <string name="agvn_save_export">Xuất save</string>
@@ -342,7 +342,6 @@
     <string name="agvn_update_available">Bản mới: %1$s (%2$s)\nBản đang dùng: %3$s\n\n%4$sGame, save và cài đặt vẫn giữ nguyên. Tệp khá nặng, nên dùng Wi-Fi.</string>
     <string name="agvn_update_now">Cập nhật</string>
     <string name="agvn_update_later">Để sau</string>
-    <string name="agvn_update_downloading">Đang tải… %1$d%%</string>
     <string name="agvn_update_verifying">Đang kiểm tra tệp tải về…</string>
     <string name="agvn_update_paused">Đã dừng tải. Lần sau bấm Cập nhật sẽ tải tiếp.</string>
     <string name="agvn_update_failed">Không cập nhật được: %1$s</string>
@@ -518,7 +517,7 @@
     <string name="agvn_unpack_action">Thêm từ tệp nén (ZIP, RAR, 7z)</string>
     <string name="agvn_unpack_pick_title">Chọn tệp nén của game</string>
     <string name="agvn_unpack_pick_hint">Mở tới nơi có tệp nén đã tải (thường là Download) rồi chạm vào tệp. Tệp chia nhiều phần thì chạm phần nào cũng được. App giải nén vào Bộ nhớ trong/AGVN.</string>
-    <string name="agvn_unpack_pick_empty">Thư mục này không có thư mục con hay tệp nén ZIP, RAR, 7z, TAR</string>
+    <string name="agvn_unpack_pick_empty">Thư mục này không có thư mục con hay tệp nén ZIP, RAR, 7z, TAR, ISO</string>
     <string name="agvn_unpack_opening">Đang mở tệp nén…</string>
     <string name="agvn_unpack_progress_title">Đang giải nén %1$s</string>
     <string name="agvn_unpack_progress">%1$d%% · %2$s / %3$s</string>
@@ -536,8 +535,8 @@
     <string name="agvn_unpack_err_missing_any">Thiếu một phần của tệp nén. Tải đủ mọi phần về cùng một thư mục rồi thử lại.</string>
     <string name="agvn_unpack_err_no_space">Không đủ chỗ trống: còn thiếu khoảng %1$s. Xóa bớt ứng dụng, ảnh hoặc video rồi thử lại.</string>
     <string name="agvn_unpack_err_method">Tệp nén này dùng kiểu nén app chưa đọc được. Hãy giải nén bằng ZArchiver vào Bộ nhớ trong/AGVN, rồi bấm \"Thêm game\" như trước.</string>
-    <string name="agvn_unpack_err_not_archive">Tệp này không phải tệp nén ZIP, RAR, 7z hay TAR.</string>
-    <string name="agvn_unpack_err_write">Không ghi được vào Bộ nhớ trong/AGVN (%1$s). Kiểm tra quyền truy cập bộ nhớ và chỗ trống rồi thử lại.</string>
+    <string name="agvn_unpack_err_not_archive">Tệp này không phải tệp nén ZIP, RAR, 7z, TAR hay ISO.</string>
+    <string name="agvn_unpack_err_write">Không ghi được vào thư mục AGVN (%1$s). Kiểm tra quyền truy cập bộ nhớ và chỗ trống rồi thử lại.</string>
     <string name="agvn_unpack_err_damaged_file">Tệp nén bị hỏng ở file \"%1$s\", thường do tải về chưa trọn vẹn. Mật khẩu không sai. Hãy tải lại tệp nén rồi thử lại.</string>
     <string name="agvn_unpack_err_damaged">Tệp nén bị hỏng hoặc tải về chưa xong. Hãy tải lại rồi thử lại.</string>
     <string name="agvn_redownload">Xóa tệp nén cũ rồi tải lại bằng Cốc Cốc hoặc ADM. Trong lúc tải, đừng chuyển qua lại giữa các tab hay ứng dụng khác, và giữ màn hình luôn sáng để tải không bị ngắt.</string>
@@ -574,9 +573,6 @@
     <string name="agvn_dup_message">Thư viện đã có mục \"%1$s\", nằm ở:\n%2$s\n\nBản bạn đang thêm nằm ở thư mục khác:\n%3$s\n\nThêm cả hai thì thư viện có hai mục cho cùng một game, mỗi mục có cấu hình riêng.</string>
     <string name="agvn_dup_message_gone">Thư viện đã có mục \"%1$s\", trước đây nằm ở:\n%2$s\n(thư mục này không còn trên máy)\n\nBản bạn đang thêm nằm ở:\n%3$s\n\nThêm cả hai thì thư viện có hai mục cho cùng một game. Mục cũ không còn chạy được, bạn có thể xóa nó trong thư viện.</string>
     <string name="agvn_dup_keep_both">Thêm cả hai</string>
-    <string name="agvn_dup_show">Xem bản đã có</string>
-    <string name="agvn_dup_info">Thư mục: %1$s\nFile chạy: %2$s\nChơi lần cuối: %3$s</string>
-    <string name="agvn_dup_info_gone">Thư mục này không còn trên máy: mục này không chạy được nữa.</string>
     <string name="agvn_dup_never_played">chưa chơi</string>
     <string name="agvn_sharp_switch">Làm nét hình khi phóng lên màn hình (tốn thêm một chút GPU)</string>
     <string name="agvn_add_from_phone">Thêm game có sẵn trong máy</string>

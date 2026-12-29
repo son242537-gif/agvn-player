@@ -174,7 +174,7 @@
     },
     "file-not-found": {
       "title": "File game tidak ditemukan",
-      "cause": "Wine melaporkan \"File not found.\": file exe game, atau file yang dibutuhkan game, sudah tidak ada di tempat semula. Jika Anda baru saja mengganti nama, memindahkan, atau menghapus folder game, salin lagi folder itu lalu tambahkan ulang game ke pustaka."
+      "cause": "Wine melaporkan \"File not found.\": file exe game, atau file yang dibutuhkan game, sudah tidak ada di tempat semula. Jika Anda baru saja mengganti nama atau memindahkan folder game, buka halaman detail game, pilih \"Lanjutan\", lalu \"Tunjukkan lagi foldernya\". Jika folder itu terhapus atau ada file yang hilang, salin lagi game ke tempat semula."
     },
     "dll-no-access": {
       "title": "Game tidak bisa membuka pustaka DLL-nya",
@@ -311,6 +311,10 @@
     "report-flicker": {
       "title": "Gambar berkedip-kedip",
       "cause": "Gambar berkedip biasanya karena DXVK menampilkan gambar sebelum selesai dirender (async), karena frame belum sinkron dengan layar, atau karena cara Turnip menggambar layar per bagian."
+    },
+    "report-bars": {
+      "title": "Bilah status atau navigasi ponsel berkedip saat bermain",
+      "cause": "Driver Turnip dan driver bawaan ponsel mengatur GPU secara berbeda, jadi bagian layar yang digambar ponsel berkedip saat game berjalan. Gambar game sendiri biasanya baik-baik saja."
     },
     "report-artifacts": {
       "title": "Gambar ada bintik hitam, area hitam, garis, atau warna salah",

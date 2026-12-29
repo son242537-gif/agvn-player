@@ -33,11 +33,12 @@ final class AgvnSlowBar {
         AgvnProblemCatalog.Finding f = AgvnDoctor.catalog(a).finding(problem, params);
         if (f == null) return;
         List<AgvnFixes.Fix> fixes = AgvnFixes.applicable(a, s, f, state);
-        a.runOnUiThread(() -> show(a, s, f, fixes, state, restartGame));
+        AgvnFixes.Fix tune = AgvnTune.first(s, problem, params, fixes, state);
+        a.runOnUiThread(() -> show(a, s, f, fixes, tune, state, restartGame));
     }
 
     private static void show(Activity a, Shortcut s, AgvnProblemCatalog.Finding f, List<AgvnFixes.Fix> fixes,
-            Properties state, Runnable restartGame) {
+            AgvnFixes.Fix tune, Properties state, Runnable restartGame) {
         if (a.isFinishing() || a.isDestroyed()) return;
         List<AgvnWarningBar.Choice> choices = new ArrayList<>();
         for (AgvnFixes.Fix fix : fixes) {
@@ -45,6 +46,8 @@ final class AgvnSlowBar {
                 if (AgvnFixApply.apply(a, s, fix, state)) offerRestart(a, s, fix.label, restartGame);
             }));
         }
+        if (tune != null) choices.add(new AgvnWarningBar.Choice(a.getString(R.string.agvn_nc_tune),
+                () -> AgvnTune.start(a, s, f.id(), AgvnTune.fps(f.params), tune, restartGame)));
         String detail = f.cause() + (choices.isEmpty() ? "" : "\n" + a.getString(R.string.agvn_doctor_lead));
         choices.add(new AgvnWarningBar.Choice(a.getString(R.string.agvn_doctor_keep), () -> {
             state.setProperty(QUIET, "1");

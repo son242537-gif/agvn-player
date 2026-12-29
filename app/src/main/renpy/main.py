@@ -246,6 +246,7 @@ except Exception as e:
 
 try:  # text size, font, reading aloud from the app's menu; a new game starts in the app's language (agvn_reading.py)
     import agvn_reading
+    ModuleHooks.HOOKS["renpy.character"] = agvn_reading.hear
     agvn_reading.begin()
 except Exception as e:
     print("AGVN: text and voice:", e)

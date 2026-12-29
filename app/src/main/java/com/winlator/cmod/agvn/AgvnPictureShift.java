@@ -20,6 +20,8 @@ public final class AgvnPictureShift {
 
     /** What the magnifier enlarges the picture around, and the height the keyboard's move is made for. */
     private int x, y, typingY;
+    /** How far up the keyboard may move the picture, as a share of its height. */
+    private float most = 0.5f;
     private boolean touched;
     /** {ox, oy, sx, sy} as in {@link AgvnFitMath#render}; null while the picture is in its usual place. */
     private float[] drawn;
@@ -47,6 +49,19 @@ public final class AgvnPictureShift {
     /** The keyboard opened, with the pointer at this height: where the player tapped to type. */
     public synchronized void typing(int y) {
         typingY = y;
+    }
+
+    /**
+     * The keyboard that opens now covers this share of the screen's height. On a phone held sideways that is more than half:
+     * moved half a screen, a field low in the picture just showed its top, and the "OK" below it was out of reach.
+     */
+    public synchronized void covers(float share) {
+        most = Mathf.clamp(share, 0.5f, 0.75f);
+    }
+
+    /** How far up the keyboard has a picture of height {@code h} whose field is drawn at height {@code at}. */
+    public synchronized float up(float at, int h) {
+        return Mathf.clamp(at - h * 0.25f, 0, h * most);
     }
 
     public synchronized int x() {
@@ -77,12 +92,24 @@ public final class AgvnPictureShift {
     public synchronized float[] centred(ViewTransformation view, float zoom, boolean keyboard, int w, int h) {
         float z = keyboard ? 1 : zoom;
         float left = Mathf.clamp(x * z - w * 0.5f, 0, w * (z - 1));
-        float top = keyboard ? Mathf.clamp(typingY - h * 0.25f, 0, h * 0.5f) : Mathf.clamp(y * z - h * 0.5f, 0, h * (z - 1));
+        float top = keyboard ? up(typingY, h) : Mathf.clamp(y * z - h * 0.5f, 0, h * (z - 1));
         boolean moved = keyboard || z != 1;
         if (view == null) drawn(moved, -left, -top, z, z);
         else drawn(moved, view.sceneOffsetX - left * view.sceneScaleX, view.sceneOffsetY - top * view.sceneScaleY,
                 z * view.sceneScaleX, z * view.sceneScaleY);
         return new float[]{left, top};
+    }
+
+    /**
+     * As {@link #centred} for "Vừa màn hình", in the Vulkan renderer: {@code usual} is {ox, oy, sx, sy} of the window drawn
+     * over the view ({@link AgvnFitMath#render}), {@code h} the height of the game's screen. The magnifier leaves the
+     * pointer where it is. Noted as {@link #drawn}.
+     */
+    public synchronized float[] fitted(float[] usual, float zoom, boolean keyboard, int h) {
+        float up = keyboard ? up(usual[1] + typingY * usual[3], h) : 0;
+        float ox = usual[0] + x * usual[2] * (1 - zoom), oy = usual[1] - up + y * usual[3] * (1 - zoom);
+        drawn(keyboard || zoom != 1, ox, oy, usual[2] * zoom, usual[3] * zoom);
+        return new float[]{ox, oy, usual[2] * zoom, usual[3] * zoom};
     }
 
     /** The game's point that shows at (x, y) of the view, both as for {@link #drawn}; null with the picture in its usual place. */

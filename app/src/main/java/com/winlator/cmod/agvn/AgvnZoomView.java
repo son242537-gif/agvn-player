@@ -25,7 +25,7 @@ import java.util.function.Predicate;
  * What the game draws on is a view, and Android enlarges any: no engine and no renderer has to know of it. While it is on
  * the game's fingers pass here first: {@link AgvnZoom} says whose they are, and what the game may still get waits here.
  * Android brings a touch to the right point of an enlarged view; TouchpadView, which reads a Windows game's touches and
- * keeps its size, asks {@link #x} and {@link #y}. UI thread.
+ * keeps its size, asks {@link #x} and {@link #y}. While it is off, {@link #mouse} may have two fingers. UI thread.
  */
 public final class AgvnZoomView {
     private final Activity activity;
@@ -36,12 +36,20 @@ public final class AgvnZoomView {
     private final boolean inWindow;
     private final View.OnLayoutChangeListener resized = (v, l, t, r, b, ol, ot, or, ob) -> place();
     private final Runnable stayed = this::stayed, lift = this::give;
-    /** What the game draws on, null while off. */
+    /** "Hai ngón như chuột" of a "Chạy nhẹ" game: what gets the wheel and the right button; null while that is off. */
+    Mouse mouse;
+    private boolean zooms;
+    /** What the game draws on, null while two fingers do nothing here. */
     private View game;
     private final List<MotionEvent> held = new ArrayList<>();
     /** The game has the finger of a tap down: what is held ends it. */
     private boolean tapping;
     private Predicate<MotionEvent> rest;
+
+    interface Mouse {
+        /** A mouse action of {@link AgvnLightActions}, done at once, at a point of what the game draws on. */
+        void at(int action, float x, float y);
+    }
 
     AgvnZoomView(Activity activity, boolean inWindow, BooleanSupplier away) {
         this.activity = activity;
@@ -69,7 +77,7 @@ public final class AgvnZoomView {
     }
 
     boolean on() {
-        return game != null;
+        return zooms;
     }
 
     void set(boolean on) {
@@ -77,6 +85,7 @@ public final class AgvnZoomView {
         if (on) {
             game = AgvnShot.game(activity.findViewById(android.R.id.content));
             if (game == null) return;
+            zooms = true;
             game.addOnLayoutChangeListener(resized);
             AppUtils.showToast(activity, R.string.agvn_nc_zoom_on);
         } else {
@@ -85,6 +94,7 @@ public final class AgvnZoomView {
             place();
             game.removeOnLayoutChangeListener(resized);
             game = null;
+            zooms = false;
         }
     }
 
@@ -100,8 +110,11 @@ public final class AgvnZoomView {
     /** A touch of the game's screen; {@code to}: the way it goes without the zoom. */
     public boolean dispatch(MotionEvent ev, Predicate<MotionEvent> to) {
         int action = ev.getActionMasked(), tool = ev.getToolType(0); // a pen or a mouse has no second finger to wait for
-        if (!on() || tool > MotionEvent.TOOL_TYPE_FINGER || !AgvnTouchGroups.isTouch(action)) return to.test(ev);
+        if (!on() && mouse == null || tool > MotionEvent.TOOL_TYPE_FINGER || !AgvnTouchGroups.isTouch(action)) return to.test(ev);
         if (tapping) give(); // the tap before ends first
+        if (!on() && action == MotionEvent.ACTION_DOWN) game = AgvnShot.game(activity.findViewById(android.R.id.content));
+        if (game == null) return to.test(ev);
+        zoom.wheel = !on();
         if (away.getAsBoolean()) {
             drop();
             return to.test(ev);
@@ -122,7 +135,11 @@ public final class AgvnZoomView {
         }
         if (whose == AgvnZoom.To.PICTURE) {
             drop();
-            place();
+            if (on()) place();
+            else roll(zoom.notches());
+        } else if (whose == AgvnZoom.To.TAP && !on() && zoom.landed() == 2) {
+            drop();
+            mouse.at(AgvnLightActions.RIGHT_CLICK, zoom.midX(), zoom.midY());
         } else if (action != MotionEvent.ACTION_MOVE) {
             if (lands(action) && zoom.fingers() == 1) {
                 drop();
@@ -132,6 +149,11 @@ public final class AgvnZoomView {
             if (whose == AgvnZoom.To.TAP) tap();
         }
         return true;
+    }
+
+    private void roll(int notches) {
+        int way = notches > 0 ? AgvnLightActions.SCROLL_UP : AgvnLightActions.SCROLL_DOWN;
+        for (int i = Math.abs(notches); i > 0; i--) mouse.at(way, zoom.midX(), zoom.midY());
     }
 
     private void stayed() {

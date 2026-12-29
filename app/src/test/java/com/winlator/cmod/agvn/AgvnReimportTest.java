@@ -63,6 +63,31 @@ public class AgvnReimportTest {
         assertTrue("a new game: nothing", AgvnReimport.kept(Collections.emptyMap(), gave).isEmpty());
     }
 
+    /** A game that ran well as one of no known engine is not given Japanese and other keys by "Đổi file chạy" or "Cập nhật". */
+    @Test
+    public void whatTheAppLearnedToSeeIsForNewGames() throws Exception {
+        GameExeResolver.Engine bgi = GameExeResolver.Engine.BGI, none = GameExeResolver.Engine.UNKNOWN;
+        assertEquals(bgi, AgvnReimport.keysOf(null, bgi));
+        assertEquals(none, AgvnReimport.keysOf("UNKNOWN", bgi));
+        assertEquals(none, AgvnReimport.keysOf("", bgi));
+        assertEquals("added since", bgi, AgvnReimport.keysOf("BGI", bgi));
+        assertEquals("known before too", GameExeResolver.Engine.RENPY, AgvnReimport.keysOf("UNKNOWN", GameExeResolver.Engine.RENPY));
+        AgvnProfile p = AgvnProfile.defaultFor("G");
+        for (GameExeResolver.Engine e : new GameExeResolver.Engine[]{bgi, none}) {
+            assertEquals(AgvnLocale.JAPANESE, AgvnReimport.locale(null, p, e, "G", "g.exe", "ja"));
+            org.junit.Assert.assertNull(AgvnReimport.locale("", p, e, "G", "g.exe", "ja"));
+        }
+        assertEquals("by its name, as before", AgvnLocale.JAPANESE, AgvnReimport.locale("", p, bgi, "G", "ゆめ.exe", ""));
+        assertEquals("as before", AgvnLocale.JAPANESE, AgvnReimport.locale("", p, GameExeResolver.Engine.KIRIKIRI, "G", "g.exe", ""));
+        p.locale = "ja_JP";
+        assertEquals("the profile's word", AgvnLocale.JAPANESE, AgvnReimport.locale("", p, none, "G", "g.exe", ""));
+        String importer = AgvnGamePlaceTest.read("AgvnGameImporter"), dialog = AgvnGamePlaceTest.read("AgvnImportDialog");
+        for (String code : new String[]{importer, dialog}) {
+            assertTrue(code.contains("AgvnReimport.keysOf("));
+            assertTrue(code.contains("AgvnReimport.locale("));
+        }
+    }
+
     private static final DeviceTierRules RULES = DeviceTierRules.parse(null);
 
     /** An Unreal game's entry on a phone of the middle, as the import writes it from {@code p}. */
@@ -154,6 +179,18 @@ public class AgvnReimportTest {
         assertEquals("9002", kept.get(AgvnLayouts.EXTRA_PROFILE));
         assertEquals("", kept.get(AgvnLayouts.EXTRA_AUTO));
         assertFalse(kept.containsKey("nativeFpsLimit"));
+    }
+
+    @Test
+    public void aDownloadedVersionKeepsWhatItReplaced() {
+        Map<String, String> entry = new java.util.HashMap<>();
+        entry.put("dxwrapperConfig", "version=" + AgvnDxvk3.DXVK);
+        entry.put(AgvnDxvk3.EXTRA_BEFORE, "1.10.3;compute");
+        entry.put(AgvnDriverFix.EXTRA_BEFORE, "turnip25.1.0");
+        Map<String, String> kept = AgvnReimport.kept(entry, Collections.emptyMap());
+        assertEquals("1.10.3;compute", kept.get(AgvnDxvk3.EXTRA_BEFORE));
+        assertFalse("its driver is the new entry's", kept.containsKey(AgvnDriverFix.EXTRA_BEFORE));
+        assertFalse("a friend is not told", AgvnReimport.PLAYER.contains(AgvnDxvk3.EXTRA_BEFORE));
     }
 
     @Test

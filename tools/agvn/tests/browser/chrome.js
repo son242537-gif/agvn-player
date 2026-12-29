@@ -44,6 +44,11 @@ window.AgvnDisk = { state: function () { return __disk('state', '/'); }, wrote: 
   write: function (p, text, bytes) { return __disk(bytes ? 'bytes' : 'text', p, text) === 'true'; } };
 window.AgvnMainPart = { asked: function (ch) { (__bench.part = __bench.part || []).push('asked: ' + ch); },
   failed: function (why) { (__bench.part = __bench.part || []).push('failed: ' + why); } };
+window.AgvnWolfSaves = { kept: function () { return JSON.parse(localStorage.agvnWolf || '{}'); }, full: false,
+  all: function () { var k = this.kept(); return JSON.stringify(Object.keys(k).map(function (p) { return { path: p, data: k[p] }; })); },
+  put: function (k) { localStorage.agvnWolf = JSON.stringify(k); },
+  write: function (p, data) { var k = this.kept(); if (this.full) return false; k[p] = data; this.put(k); return true; },
+  remove: function (p) { var k = this.kept(); delete k[p]; this.put(k); } };
 window.AgvnPageStore = { read: function (empty) { return empty ? this.file : undefined; }, taken: function () {},
   begin: function () { this.all = {}; }, put: function (k, v) { this.all[k] = v; },
   done: function () { var all = this.all; __bench.file = '{"data":{' + Object.keys(all)

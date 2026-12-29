@@ -23,7 +23,6 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.core.widget.ImageViewCompat;
 import androidx.core.widget.TextViewCompat;
-import androidx.preference.PreferenceManager;
 
 import com.winlator.cmod.R;
 import com.winlator.cmod.ui.FpsLimiterControl;
@@ -52,8 +51,7 @@ public class IngameSidebarThemeLayout extends FrameLayout {
     }
 
     private static void applyChosenTheme(Context context) {
-        String theme = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext())
-                .getString("winlator_ui_theme", "black");
+        String theme = com.winlator.cmod.agvn.AgvnNight.theme(context);
         int overlay;
         if ("white".equals(theme)) overlay = R.style.IngameSidebarTheme_White;
         else if ("amoled".equals(theme)) overlay = R.style.IngameSidebarTheme_Amoled;
