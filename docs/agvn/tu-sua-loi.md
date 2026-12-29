@@ -5886,6 +5886,27 @@ Báo cáo ngày 27/11/2026 (phiếu KiriKiri 2.30 bản Trung): thêm `"locale":
 - Hộp lỗi là `Application->ShowException` của VCL (tiêu đề là tên exe) với một ngoại lệ không có lời. Chưa biết ngoại lệ
   nào. Cần nhật ký Wine có kênh `seh`, `loaddll`, `file`: bật "Bật debug Wine" trong Cài đặt, đặt
   `"env": {"WINEDEBUG": "+seh,+loaddll,+file,+msgbox"}` trong hồ sơ, mở game một lần rồi "Gửi nhật ký".
+- Xem lại ngày 29/12/2026: exe đó không còn trên PC và chưa có nhật ký mới, nên vẫn chưa sửa.
+
+### KiriKiri Z văng trong plugin Delphi/VCL (phiếu 06/10/2026): chưa tìm ra, thiếu dữ liệu
+
+- Engine ghi `C0000005`, đọc địa chỉ 0, ở `<plugin nhập chữ>.dll+0x2FF1`. Plugin tạo cửa sổ `TFormMain` của Delphi. Tệp `.dmp`
+  của phiếu không còn trên PC (tìm ngày 29/12/2026), nên không biết hàm Windows nào trả rỗng cho plugin.
+- **Cần:** đúng game đó, `"env": {"WINEDEBUG": "+seh,+module"}` trong hồ sơ, chơi mới tới bước nhập tên cho tới khi văng, "Gửi nhật ký",
+  kèm tệp `savedata\Kirikiri1.4.0.8-….dmp` và chính plugin. Trong lúc chờ có thể thử "Cho game dùng bộ nhớ theo cách dễ tính hơn".
+
+### Godot "Chạy nhẹ" văng SIGSEGV khi đổi cảnh (phiếu 01/12/2026): đã rõ vì sao, chờ dựng lại engine
+
+- Tombstone: địa chỉ `0x438`, `#00 pc 024ed6bc`, `#01 pc 015e96f4`. BuildId trùng thư viện đang nằm trong app, nên giải được bằng chính
+  nó: `#00` là `Viewport::set_input_as_handled` với đối tượng rỗng, `#01` là máy chạy GDScript, dưới đó là Godot đang phát một phím bấm
+  cho game (`_unhandled_key_input`, `_push_unhandled_input_internal`, `push_input`).
+- Vậy script của game hoặc của bảng cheat gọi `get_viewport().set_input_as_handled()` **sau khi** phím đó đã đổi cảnh:
+  `change_scene_to_…` gỡ cảnh cũ khỏi cây ngay, nên `get_viewport()` trả rỗng. Bản Godot để phát hành không kiểm điều đó, trên PC cũng vậy.
+  Không phải lỗi khởi tạo OpenGL như phiếu nghi.
+- **Tránh ở phía game:** trong `_input`, `_unhandled_input`, `_unhandled_key_input`, gọi `set_input_as_handled()` trước khi đổi cảnh, hoặc
+  `if is_inside_tree():` rồi mới gọi.
+- **Sửa ở engine:** một chỗ kiểm trong máy chạy GDScript, xem "Còn nợ" trong
+  [`scripts/agvn/godot/README.md`](../../scripts/agvn/godot/README.md). Phải dựng lại trên Linux.
 
 ## Game tải về bị thiếu hoặc hỏng file: nói thẳng với người chơi (bản 0.1.112)
 

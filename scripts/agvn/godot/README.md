@@ -82,6 +82,18 @@ kiểm tra:
    `keep_height`, nên có viền đen) được kéo giãn kín màn hình (`ignore`). Game đặt `expand` vốn đã kín màn nên giữ
    nguyên. Game tự đổi cách co giãn trong script thì theo game.
 
+### Còn nợ, làm ở lần dựng tới
+
+`0006`: script gọi hàm của engine trên một đối tượng rỗng (`get_viewport().set_input_as_handled()` sau khi đổi cảnh) làm bản phát
+hành văng SIGSEGV. Vì sao: "Godot Chạy nhẹ văng SIGSEGV khi đổi cảnh" trong [`tu-sua-loi.md`](../../../docs/agvn/tu-sua-loi.md).
+
+- Chỗ sửa: `modules/gdscript/gdscript_vm.cpp`, `OPCODE_CALL_METHOD_BIND_VALIDATED_RETURN` và `…_NO_RETURN`. Chỉ bản debug kiểm
+  `base_obj`; bản phát hành lấy `VariantInternal::get_object(base)` rồi gọi luôn. Khi `base_obj` rỗng: ghi một dòng lỗi có tên hàm, để giá
+  trị trả về là rỗng, `ip += 3` như nhánh thường, rồi đi tiếp. Đừng kiểm `this` trong `Viewport`: trình biên dịch bỏ phép kiểm đó.
+- Chưa viết thành tệp vá vì PC này không có mã nguồn Godot, mà `build-godot.sh` không cho lệch một dòng nào.
+- Kiểm: một project nhỏ, `_unhandled_key_input` gọi `change_scene_to_file()` rồi `get_viewport().set_input_as_handled()`. Trước khi vá: bấm
+  Enter là văng. Sau khi vá: vào cảnh mới, `godot.log` có dòng lỗi. Đo lại FPS một game nặng script: không chậm đi.
+
 ## Cách chạy (Linux x86_64: máy cloud hoặc WSL)
 
 ```bash
