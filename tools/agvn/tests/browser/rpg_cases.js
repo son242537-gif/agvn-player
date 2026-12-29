@@ -1,7 +1,7 @@
 /* Faults of RPG Maker games that need a real page: its width on a phone, a finger, pictures that are really decoded.
  * Copyright (c) 2026 agvn.io - MIT License. The engine is the few lines of samples.js; cases as in page_cases.js. */
 const assert = require('assert');
-const { KEY, encrypted, png, rpg } = require('./samples.js');
+const { JPEG, KEY, OGG, WEBP, encrypted, png, rpg } = require('./samples.js');
 
 module.exports = [{
   name: "RPG Maker's page is as wide as the screen",
@@ -35,6 +35,21 @@ module.exports = [{
     await p.until('all.every(b => b.state)');
     assert.deepStrictEqual(await p.eval('all.map(b => b.state + " " + b._image.naturalWidth)'), ['loaded 40', 'loaded 40', 'loaded 8']);
     assert.deepStrictEqual(server.told.standIns, ['/img/pictures (wrong key, repaired)']);
+  },
+}, {
+  name: 'a WebP, a JPEG and a sound encrypted with another key than the game\'s open too',
+  files: rpg(`Decrypter.key = '${KEY}'; var all = ['a', 'b'].map(n => new Bitmap('img/pictures/' + n + '.rpgmvp'));
+    var sound = fetch('audio/bgm/Theme.rpgmvo').then(r => r.arrayBuffer())
+      .then(b => new AudioContext().decodeAudioData(Decrypter.decrypt(b).buffer)).then(s => s.duration);`,
+    { 'img/pictures/a.rpgmvp': encrypted(WEBP, 'c0ffee'.padEnd(32, '7')), 'img/pictures/b.rpgmvp': encrypted(JPEG, 'c0ffee'.padEnd(32, '7')),
+      'img/system/IconSet.rpgmvp': encrypted(png(8, 8)), 'audio/se/Ok.rpgmvo': encrypted(OGG),
+      'audio/bgm/Theme.rpgmvo': encrypted(OGG, 'c0ffee'.padEnd(32, '7')) }),
+  async run(p, server) {
+    await p.until('all.every(b => b.state)');
+    assert.deepStrictEqual(await p.eval('all.map(b => b.state + " " + b._image.naturalWidth + "x" + b._image.naturalHeight)'),
+      ['loaded 16x8', 'loaded 16x8']);
+    assert.ok(Math.abs(await p.eval('sound') - 0.1) < 0.02);
+    assert.strictEqual(server.told.standIns.length, 3);
   },
 }, {
   name: 'a plugin that tries the names of pictures hears which are missing', without: 'html-pictures.js',

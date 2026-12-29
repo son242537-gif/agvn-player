@@ -108,10 +108,7 @@ final class AgvnHtmlStandIn {
             if (key == null) continue;
             try {
                 byte[] all = Files.readAllBytes(packed.toPath());
-                byte[] out = java.util.Arrays.copyOfRange(all, HEADER.length, all.length);
-                for (int i = 0; i < key.length && i < out.length; i++) out[i] ^= key[i];
-                if (AgvnHtmlWrongKey.isPng(out, 0)) System.arraycopy(AgvnArt.PNG_HEAD, 0, out, 0, key.length); // whatever its key
-                return out;
+                return decrypt(all, key);
             } catch (IOException e) {
                 return null;
             }
@@ -174,6 +171,15 @@ final class AgvnHtmlStandIn {
         System.arraycopy(HEADER, 0, out, 0, HEADER.length);
         System.arraycopy(png, 0, out, HEADER.length, png.length);
         for (int i = 0; i < key.length && i < png.length; i++) out[HEADER.length + i] ^= key[i];
+        return out;
+    }
+
+    /** The plain bytes of encrypted {@code file}, also when it was made with another key ({@link AgvnHtmlTrueHead}). */
+    static byte[] decrypt(byte[] file, byte[] key) {
+        byte[] out = java.util.Arrays.copyOfRange(file, HEADER.length, file.length);
+        for (int i = 0; i < key.length && i < out.length; i++) out[i] ^= key[i];
+        byte[] head = AgvnHtmlWrongKey.known(out) ? null : AgvnHtmlTrueHead.of(out, 0, out.length);
+        if (head != null) System.arraycopy(head, 0, out, 0, head.length);
         return out;
     }
 

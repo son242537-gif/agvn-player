@@ -1,13 +1,13 @@
 /* A page game answered as "Chạy nhẹ" answers its WebView, over http on this computer. Copyright (c) 2026 agvn.io -
  * MIT License. The rules of AgvnHtmlActivity.intercept, AgvnHtmlFiles, AgvnHtmlStandIn, AgvnHtmlWrongKey, AgvnHtmlPages
  * and AgvnHtmlFs for a game in a folder, written again here, in page_text.js what the app does to a page's text, and in
- * file_list.js AgvnHtmlStamp: a rule changed there is changed here too. Types, pairs of formats, headers and the list of
- * scripts are read from the Java, so they cannot differ. Not here: a game packed in app.asar, and requests to other
- * hosts (AgvnHtmlOutside).
+ * file_list.js AgvnHtmlStamp, in true_head.js AgvnHtmlTrueHead: a rule changed there is changed here too. Types, pairs of
+ * formats, headers and the list of scripts are read from the Java, so they cannot differ. Not here: a game packed in
+ * app.asar, and requests to other hosts (AgvnHtmlOutside).
  * A game by hand, in any browser: node tools/agvn/tests/browser/app_server.js <folder of its page> [port] */
 const fs = require('fs'), http = require('http'), path = require('path');
-const { crc32 } = require('./samples.js'), { charsetOf, screenWide, withCompat } = require('./page_text.js');
-const { listFor } = require('./file_list.js');
+const { charsetOf, screenWide, withCompat } = require('./page_text.js');
+const { listFor } = require('./file_list.js'), { known, trueHead } = require('./true_head.js');
 const MAIN = path.join(__dirname, '..', '..', '..', '..', 'app', 'src', 'main');
 const asset = name => fs.readFileSync(path.join(MAIN, 'assets', name), 'utf8');
 
@@ -27,7 +27,6 @@ const TRIED = constant('AgvnHtmlStandIn', 'TRIED')[0].toLowerCase();
 const HEADERS = { 'Access-Control-Allow-Origin': '*', 'Content-Security-Policy': constant('AgvnHtmlResponse', 'CSP')[0] };
 const TO_FOLDER = constant('AgvnHtmlPages', 'TO_FOLDER').join('');
 const HEADER = Buffer.from('5250474d560000000003010000000000', 'hex'), SHORTEST = 32, MAX_CHECKED = 4 << 20;
-const PNG = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex'); // the first 16 bytes of every PNG
 
 const mimeType = name => MIME[(/\.([^.]*)$/.exec(name) || ['', ''])[1].toLowerCase()] || 'application/octet-stream';
 const ends = (p, ...list) => list.some(e => p.toLowerCase().endsWith(e));
@@ -81,7 +80,7 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
   const key = digits && Buffer.from(digits[1], 'hex');
   const xor = bytes => Buffer.from(bytes).map((b, i) => i < key.length ? b ^ key[i] : b);
   const whole = file => !!file && fs.statSync(file).size >= SHORTEST;
-  const shortSound = (p, file) => file && !whole(file) && ends(p, '.rpgmvo', '.rpgmvm', '.ogg_', '.m4a_');
+  const shortSound = (p, file) => file && !whole(file) && isSound(p);
   const plainFor = (p, file) => { // the plain file of an encrypted name, encrypted
     const name = !key || whole(file) ? null : swap(p, PLAIN), plain = name && fileFor(name);
     return plain && fs.statSync(plain).size ? Buffer.concat([HEADER, xor(fs.readFileSync(plain))]) : null;
@@ -90,20 +89,22 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
     const packed = !key ? [] : PLAIN.filter(x => ends(p, x[1])).map(x => fileFor(p.slice(0, -x[1].length) + x[0]));
     if (!packed.some(whole)) return null;
     const plain = xor(fs.readFileSync(packed.find(whole)).subarray(HEADER.length));
-    return isPng(plain) ? Buffer.concat([PNG, plain.subarray(16)]) : plain;
+    const head = known(plain) ? null : trueHead(plain);
+    return head ? Buffer.concat([head, plain.subarray(16)]) : plain;
   };
 
-  // AgvnHtmlWrongKey: a PNG whatever its first 16 bytes, a picture the key opens, and whether it opens any of the game's
-  const isPng = b => b.length > 32 && crc32(Buffer.concat([PNG.subarray(12), b.subarray(16, 29)])) === b.readUInt32BE(29);
-  const opened = file => /^(\x89PNG\r\n\x1a\n\0{3}\rIHDR|RIFF.{4}WEBP|\xff\xd8\xff)/s.test(xor(file.subarray(16, 32)).toString('latin1'));
-  const isPicture = p => ends(p, '.rpgmvp', '.png_');
-  const pictures = dir => fs.readdirSync(dir).filter(isPicture).slice(0, 20).map(name => fs.readFileSync(path.join(dir, name)));
-  const opensAny = () => fs.readdirSync(path.join(root, 'img'), { withFileTypes: true }).filter(e => e.isDirectory())
-    .some(e => pictures(path.join(root, 'img', e.name)).some(opened));
+  // AgvnHtmlWrongKey: a file the key opens, and whether it opens any of the game's pictures, or of its sounds
+  const opened = file => known(xor(file.subarray(16, 32)));
+  const isPicture = p => ends(p, '.rpgmvp', '.png_'), isSound = p => ends(p, '.rpgmvo', '.rpgmvm', '.ogg_', '.m4a_');
+  const files = dir => fs.readdirSync(dir).filter(n => isPicture(n) || isSound(n)).slice(0, 20).map(n => fs.readFileSync(path.join(dir, n)));
+  const opensAny = kind => fs.readdirSync(path.join(root, kind), { withFileTypes: true }).filter(e => e.isDirectory())
+    .some(e => files(path.join(root, kind, e.name)).some(opened));
   const repaired = (p, bytes) => {
-    if (!key || !isPicture(p) || !bytes.subarray(0, 16).equals(HEADER) || opened(bytes) || !isPng(bytes.subarray(16)) || !opensAny()) return bytes;
+    if (!key || !isPicture(p) && !isSound(p) || !bytes.subarray(0, 16).equals(HEADER) || opened(bytes)) return bytes;
+    const head = trueHead(bytes.subarray(16));
+    if (!head || !opensAny(isSound(p) ? 'audio' : 'img')) return bytes;
     told.standIns.push(decode(p).replace(/\/[^/]*$/, ' (wrong key, repaired)'));
-    return Buffer.concat([HEADER, xor(PNG), bytes.subarray(32)]);
+    return Buffer.concat([HEADER, xor(head), bytes.subarray(32)]);
   };
 
   const answer = (status, type, body, charset) => ({ status, type, body, charset });

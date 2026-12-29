@@ -1344,19 +1344,23 @@ trống là ảnh thật, nên cả nhân vật không hiện (báo cáo 26/12/2
 - **Test:** `tools/agvn/tests/html_pictures_sim.js`, `html_pictures_back_sim.js` (trong `test_toolkit.py`),
   `AgvnHtmlStandInTest`.
 
-Ảnh mã hoá có đủ trên máy nhưng **sai khoá** (gói ghép từ hai bản phát hành, hoặc công cụ dịch mã hoá lại bằng khoá
+Ảnh hay âm thanh mã hoá có đủ trên máy nhưng **sai khoá** (gói ghép từ hai bản phát hành, hoặc công cụ dịch mã hoá lại bằng khoá
 khác): engine giải ra rác rồi game dừng ở "Failed to load", trên PC cũng vậy (hai game, 08/10 và 12/10/2026). Từ
-29/12/2026 app trả ảnh đó cho game với 16 byte đầu theo đúng khoá của game, còn tệp trên máy giữ nguyên
+29/12/2026 app trả tệp đó cho game với 16 byte đầu theo đúng khoá của game, còn tệp trên máy giữ nguyên
 (`AgvnHtmlWrongKey`):
 
-- Khoá chỉ che 16 byte đầu của ảnh, và 16 byte đó ở ảnh PNG nào cũng giống nhau. App biết bên trong là PNG nhờ mã kiểm
-  (CRC) của đoạn ghi cỡ ảnh, nằm ngay sau 16 byte đó. WebP, JPEG, GIF hay dữ liệu khác để tên mã hoá thì trả nguyên.
-- Chỉ sửa khi khoá trong `data/System.json` mở được ít nhất một ảnh của game: một game có thể ghi khoá giả ở đó để
-  chống lấy ảnh, còn khoá thật nằm trong plugin.
+- Khoá chỉ che 16 byte đầu của tệp. App dựng lại 16 byte đó khi phần còn lại nói chắc tệp là gì (`AgvnHtmlTrueHead`):
+  - PNG: mã kiểm (CRC) của đoạn ghi cỡ ảnh. 16 byte đầu của ảnh PNG nào cũng giống nhau.
+  - Ogg: mã kiểm của trang đầu, tính với số hiệu luồng đọc ở trang thứ hai.
+  - WebP: cỡ của đoạn đầu khớp với cỡ tệp, và dấu riêng ở trong đoạn đó.
+  - JPEG kiểu JFIF: các đoạn sau phần đầu nối nhau đúng.
+  - M4A, JPEG chụp từ máy ảnh (Exif), GIF hay dữ liệu khác thì trả nguyên: không đủ chắc.
+- Chỉ sửa khi khoá trong `data/System.json` mở được ít nhất một ảnh của game (với âm thanh: ít nhất một âm thanh): một
+  game có thể ghi khoá giả ở đó để chống lấy ảnh, còn khoá thật nằm trong plugin.
 - `chay-nhe.txt` ghi thư mục ở dòng `standIn=`: `/img/pictures (wrong key, repaired)`; logcat ghi từng ảnh. Người chơi
   không thấy thông báo nào.
 - **Đo (chỉ đọc):** 42.800 ảnh mã hoá của 9 game trên máy tính, không ảnh nào đang đúng khoá bị coi là sai.
-- **Test:** `AgvnHtmlWrongKeyTest`, `tools/agvn/tests/html_browser.js`.
+- **Test:** `AgvnHtmlWrongKeyTest`, `AgvnHtmlTrueHeadTest`, `tools/agvn/tests/html_browser.js`.
 
 Game RPG Maker dùng plugin **DKTools** (thường kèm `DKTools_Localization`, chữ nằm trong `locales/`) mà không có
 `data/Stamp.json`: game chạy trên PC nhưng "Chạy nhẹ" dừng ở "Localization file does not exist: locales/vi.json"
