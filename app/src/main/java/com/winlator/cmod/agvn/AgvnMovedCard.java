@@ -30,6 +30,7 @@ final class AgvnMovedCard {
         AgvnNoMedia.mark(ctx, dir);
         new AgvnLightPrefs(ctx.getFilesDir()).carry(from.getPath(), dir.getPath()); // the "Chạy nhẹ" keys go by the folder
         Shortcut now = new Shortcut(s.container, s.file);
+        AgvnWebPackCard.refresh(now, dir); // its pages may have been unpacked just before
         AgvnGameMark.note(ctx, now);
         // "Lưu hồ sơ game" keeps what the player set by the folder, for when the game is added again
         File root = AgvnSavedConfig.root();

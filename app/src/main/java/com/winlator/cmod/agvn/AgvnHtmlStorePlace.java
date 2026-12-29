@@ -51,11 +51,10 @@ final class AgvnHtmlStorePlace {
 
     /** Where the game whose first page is {@code index} has its saves in files. */
     private static AgvnSaveLocations.Location of(File index, File agvnPlayer, boolean light) {
-        File gameDir = AgvnLightGame.folderOf(index), root = index.getParentFile();
+        File gameDir = AgvnLightGame.folderOf(index);
         if (!rpgMaker(index)) return new AgvnSaveLocations.Location(folder(gameDir, agvnPlayer), ZIP, FILE,
                 light); // on Windows the game reads others, which the app may not know
-        String inGame = root.getPath().substring(gameDir.getPath().length()).replace(File.separatorChar, '/'); // /resources/app
-        return new AgvnSaveLocations.Location(new File(root, AgvnHtmlSaves.FOLDER), "game" + inGame + "/" + AgvnHtmlSaves.FOLDER, null);
+        return AgvnHtmlSaves.place(gameDir, index.getParentFile());
     }
 
     /** The game's folder, or the app's for the game while nothing can be written there (a memory card on Android 9 and 10). */

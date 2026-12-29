@@ -61,6 +61,26 @@ public class AgvnHtmlStorePlaceTest extends AgvnHtmlStoreFixture {
         assertEquals(new File(app, "save"), mz.dir);
     }
 
+    /** Its card may know no engine: the page and what keeps its saves went to different folders, and a delete took them unseen. */
+    @Test
+    public void unpackedPagesOfRpgMakerHaveTheirSavesWhereThePageWritesThem() throws Exception {
+        for (String www : new String[]{"www/", ""}) {
+            File dir = tmp.newFolder("Mv" + www.length()), index = new File(dir, "agvn-web/" + www + "index.html");
+            write(index, "");
+            write(new File(dir, "agvn-web/" + www + "js/rpg_core.js"), "");
+            for (boolean light : new boolean[]{true, false}) {
+                AgvnSaveLocations.Location place = places(index, light).get(light ? 0 : 1);
+                assertTrue(new AgvnHtmlSaves(index.getParentFile()).write("file1.rpgsave", "1"));
+                assertEquals(new File(dir, www + "save"), place.dir);
+                assertTrue(new File(place.dir, "file1.rpgsave").delete());
+                assertEquals("game/" + www + "save", place.zipPath);
+                AgvnSaveLocations.Location known = AgvnSaveLocations.inGameFolder(dir, "RPGMAKER_MV").get(0);
+                assertEquals("as with a card that knows it", known.dir + known.zipPath, place.dir + place.zipPath);
+            }
+        }
+        assertTrue("a card that follows its game learns of them", AgvnGamePlaceTest.read("AgvnMovedCard").contains("AgvnWebPackCard.refresh(now, dir)"));
+    }
+
     private AgvnSavePutBack game(File dir) {
         AgvnSaveOwners alone = new AgvnSaveOwners(new AgvnSaveOwners.Game("Vn", new File("Game.exe"), null, ""), Collections.emptyList());
         List<AgvnSaveLocations.Location> places = new ArrayList<>();
