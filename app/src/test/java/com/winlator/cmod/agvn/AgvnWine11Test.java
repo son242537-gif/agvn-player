@@ -80,11 +80,11 @@ public class AgvnWine11Test {
                 assertTrue(p.id + ": " + later + " costs less than Proton 11, after it", after.contains(later));
             }
         }
-        assertEquals(6, withNew);
+        assertEquals(7, withNew);
         assertEquals(8, withEleven);
         // Ren'Py's own sound levels first: for a "Chạy nhẹ" game, which Wine's ways do not reach (AgvnRenpyVolume)
-        assertEquals(Arrays.asList("renpy-volume", "audio-other", AgvnDirectAudio.FIX, AgvnEngineRules.MOVIE, "wine-11"),
-                catalog.byId(AgvnWine11Fix.SOUND).fixes.subList(0, 5));
+        assertEquals(Arrays.asList("renpy-volume", AgvnMidiFix.FIX, "audio-other", AgvnDirectAudio.FIX, AgvnEngineRules.MOVIE,
+                "wine-new", "wine-11"), catalog.byId(AgvnWine11Fix.SOUND).fixes.subList(0, 7));
     }
 
     /** The code that asked "is this game on Proton 9?" by "not on Proton 10" now asks for neither newer Wine. */

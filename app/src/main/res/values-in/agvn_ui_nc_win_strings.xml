@@ -39,6 +39,8 @@
     <string name="agvn_nc_fix_kirikiri_movie">Gambar film game KiriKiri di dalam gambar game</string>
     <string name="agvn_nc_help_kirikiri_movie">Film di game KiriKiri biasanya diputar di jendela di atas game, jadi gambarnya bisa hilang, suaranya pecah, atau game macet saat film selesai. Perbaikan ini membuat game menggambar film di gambarnya sendiri. Film bisa kurang mulus. Ada game yang tidak membaca pengaturan ini, jadi tidak ada yang berubah.</string>
     <string name="agvn_nc_guarded">Catatan: game ini punya lapisan perlindungan yang belum bisa dijalankan aplikasi, jadi kemungkinan besar layarnya akan hitam saat dibuka. Kamu tetap bisa menambahkannya untuk mencoba.</string>
+    <string name="agvn_nc_fix_midi">Nyalakan pemutar musik MIDI aplikasi</string>
+    <string name="agvn_nc_help_midi">Game ini punya file musik MIDI, yang harus dimainkan perangkat dengan kumpulan suara instrumen. Aplikasi sudah punya kumpulan itu tetapi dimatikan. Perbaikan ini menyalakannya hanya untuk game ini. Nada panjang bisa terpotong; kalau terdengar kurang pas, kembalikan seperti semula.</string>
     <string name="agvn_nc_wine_links">Lingkungan sekitar 400 MB lebih kecil (eksperimental)</string>
     <string name="agvn_nc_no_network">Blokir jaringan game ini (eksperimental)</string>
 </resources>

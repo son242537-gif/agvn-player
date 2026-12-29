@@ -43,7 +43,7 @@ final class AgvnFixes {
             AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH, AgvnSmcFix.OFF, AgvnSmcFix.FULL,
             "unity-gfx-direct", AgvnFexNew.FIX, AgvnMemoryType.FIX_OPAQUE, AgvnMemoryType.FIX_AHB, AgvnSarek.ID,
             AgvnDx12.FIX, AgvnDirectDraw.CNC, AgvnDirectDraw.D7VK, "runtime-mfc", "runtime-openal", "runtime-physx", AgvnFontConfig.FIX, AgvnVramTold.FIX,
-            AgvnDirectAudio.FIX, AgvnEngineRules.HEAP, AgvnEngineRules.UNREAL_11, AgvnEngineRules.MOVIE);
+            AgvnDirectAudio.FIX, AgvnMidiFix.FIX, AgvnEngineRules.HEAP, AgvnEngineRules.UNREAL_11, AgvnEngineRules.MOVIE);
     /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
     static final List<String> TO_LIGHT = Arrays.asList(
             "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);

@@ -38,7 +38,7 @@ public class AgvnDoctorTest {
             AgvnSmcFix.OFF, AgvnSmcFix.FULL, AgvnWineRtp.FIX, AgvnLargeAddress.LESS, "unity-gfx-direct", "fex-new",
             "memory-opaque", "memory-ahb", "dxvk-sarek", AgvnDx12.FIX, AgvnDirectDraw.CNC, AgvnDirectDraw.D7VK,
             "runtime-mfc", "runtime-openal", "runtime-physx", AgvnFontConfig.FIX, AgvnVramTold.FIX, AgvnDirectAudio.FIX,
-            AgvnEngineRules.HEAP, AgvnEngineRules.UNREAL_11, AgvnEngineRules.MOVIE));
+            AgvnMidiFix.FIX, AgvnEngineRules.HEAP, AgvnEngineRules.UNREAL_11, AgvnEngineRules.MOVIE));
     private static final Set<String> CONDITIONS = new HashSet<>(Arrays.asList("failed", "no-start", "crash", "ended",
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",

@@ -452,7 +452,7 @@
       "when": ["reported"],
       "title": "Không có tiếng, tiếng rè hoặc lắp",
       "cause": "Tiếng lỗi thường do cách phát tiếng của Wine chưa hợp với máy: app đổi giữa PulseAudio và ALSA. Game Ren'Py giữ mức âm lượng người chơi chỉnh: một thanh kéo về 0 hay bị tắt tiếng thì lần mở sau vẫn im.",
-      "fixes": ["renpy-volume", "audio-other", "audio-direct", "kirikiri-movie", "wine-11", "reset", "run-windows", "send-logs"] },
+      "fixes": ["renpy-volume", "midi-on", "audio-other", "audio-direct", "kirikiri-movie", "wine-new", "wine-11", "reset", "run-windows", "send-logs"] },
     { "id": "report-text",
       "when": ["reported"],
       "title": "Chữ lỗi, ô vuông, ký tự lạ",

@@ -42,11 +42,13 @@ final class AgvnWine10Fix {
     /**
      * The button for {@code s}, or null: a game on Proton 9 that did not come back from 10, and a Chromium one (Electron,
      * NW.js), unless Wine itself did not start ({@link #WINE_GONE}): then Proton 10's own container may; or the game
-     * ended as its movie began ({@link #MOVIE_CRASH}), a movie Proton 10 may read.
+     * ended as its movie began ({@link #MOVIE_CRASH}), a movie Proton 10 may read; or the player hears nothing of a game
+     * with MIDI files, which Proton 9 may not play ({@link AgvnMidiFix}).
      */
     static AgvnFixes.Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding) {
         if (AgvnWine10.newer(s.container) || AgvnWine10.failed(s) || AgvnWineMono.staysOnNine(s)) return null;
-        boolean any = finding != null && (WINE_GONE.equals(finding.id()) || MOVIE_CRASH.equals(finding.id()));
+        boolean any = finding != null && (WINE_GONE.equals(finding.id()) || MOVIE_CRASH.equals(finding.id())
+                || AgvnWine11Fix.SOUND.equals(finding.id()) && AgvnMidiFix.needsNewerWine(AgvnEngineLogs.gameDir(s)));
         if (!any && !GameExeResolver.chromiumShell(AgvnEngineLogs.gameDir(s))) return null;
         return new AgvnFixes.Fix(ID, a.getString(R.string.agvn_fix_wine_new), null);
     }

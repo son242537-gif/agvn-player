@@ -48,8 +48,8 @@ public class AgvnDirectAudioTest {
     @Test
     public void afterTheTwoTheAppAlwaysHasAndInNoList() throws IOException {
         AgvnDoctorTest.load();
-        assertEquals(Arrays.asList("renpy-volume", "audio-other", AgvnDirectAudio.FIX),
-                AgvnDoctorTest.catalog.byId("report-sound").fixes.subList(0, 3));
+        assertEquals(Arrays.asList(AgvnMidiFix.FIX, "audio-other", AgvnDirectAudio.FIX),
+                AgvnDoctorTest.catalog.byId("report-sound").fixes.subList(1, 4));
         assertFalse("not a Chạy nhẹ game, which has no Wine", AgvnFixes.fits(AgvnDirectAudio.FIX, AgvnHtmlGame.RUNNER_RGSS));
         assertEquals("a second try goes back to a known way", "alsa", AgvnRepairFixes.otherAudio(AgvnDirectAudio.DRIVER));
         String choices = new String(Files.readAllBytes(new File("src/main/res/values/arrays.xml").toPath()), StandardCharsets.UTF_8);

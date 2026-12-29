@@ -39,6 +39,8 @@
     <string name="agvn_nc_fix_kirikiri_movie">Draw a KiriKiri game\'s movies inside the game\'s own picture</string>
     <string name="agvn_nc_help_kirikiri_movie">Movies in KiriKiri games usually play in a window on top of the game, so they may stay blank, crackle or hang when they end. This fix lets the game draw the movie in its own picture. The movie may be less smooth. Some games do not read this setting, and then nothing changes.</string>
     <string name="agvn_nc_guarded">Note: this game has an anti-tamper layer the app can\'t run yet, so it will most likely stay on a black screen. You can still add it to try.</string>
+    <string name="agvn_nc_fix_midi">Turn on the app\'s MIDI music player</string>
+    <string name="agvn_nc_help_midi">The game has MIDI music files, which the device has to play with a set of instruments. The app has such a set but keeps it off. This fix turns it on for this game only. Long notes may be cut short; if it doesn\'t sound right, go back to how it was.</string>
     <string name="agvn_nc_wine_links">Environment about 400 MB smaller (experimental)</string>
     <string name="agvn_nc_no_network">Block this game\'s network (experimental)</string>
 </resources>
