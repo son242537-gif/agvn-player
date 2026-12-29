@@ -40,6 +40,8 @@ public final class PreLaunchCheck {
             AgvnStartCheckActivity.over(activity);
             return;
         }
+        // a fix changed the way a page game runs, and its saves stayed; every answer goes on with the start
+        if (AgvnPageSaveMove.before(activity, shortcut, () -> run(activity, shortcut, launch))) return;
         Runnable checks = () -> {
             // what this very start runs it on; the game's file may hold no runner until then (AgvnLightRecheck)
             String runner = AgvnLightRecheck.runner(shortcut);

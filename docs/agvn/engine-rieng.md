@@ -210,22 +210,27 @@ Anh Sơn quyết định ngày 02/10/2026:
     - Đổi cách chạy thì save đi theo, sau bản 0.1.148 (`AgvnPageSaveMove`, `AgvnWindowsPageSaves`), dù đổi ở "Cách chạy",
       ở "Chạy bằng Windows" trong game hay ở "Tự sửa lỗi". Bên kia chưa có save thì app tự mang sang; đã có save khác thì
       hỏi. File game ghi bằng `fs` trong thư mục game cũng tính là save bản Windows. Game chưa lưu gì ở Chạy nhẹ thì lần mở
-      đầu lấy save bản Windows.
+      đầu lấy save bản Windows. "Tự sửa lỗi" đổi cách chạy mà chưa mở game ngay thì lần mở sau mới hỏi, mở từ đâu cũng vậy
+      (`PreLaunchCheck`). Game Flash thì không: save Ruffle và Windows để riêng (`AgvnRunMode.savesApart`).
       - Save bị thay được giữ trong thư mục game: localStorage và `.sav` ở `agvn-page-save-<ngày giờ>.json`,
         `agvn-windows-save-<ngày giờ>.json`; file ở thư mục `agvn-light-save-<ngày giờ>/`, `agvn-windows-save-<ngày giờ>/`.
       - Game làm bằng cùng một công cụ có khi trùng tên trong `package.json` nên chung một chỗ lưu trên Windows. Trong thư
         viện có game khác trùng tên thì app không lấy, không ghi vào chỗ đó, và nói ra (`AgvnPageNames`). Ghi sang Windows
-        chỉ thêm hoặc đổi khóa của trang, không bao giờ xóa khóa khác.
+        chỉ thêm hoặc đổi khóa của trang, không bao giờ xóa khóa khác. Bản cũ và bản mới của một game (cùng tên, cùng tên
+        exe) không tính là trùng (`AgvnGameVersions.otherGames`).
       - Đọc và ghi được: localStorage của NW.js (`AppData/Local/<tên>/User Data/Default`, hoặc `--user-data-dir`) và
         Electron (`AppData/Roaming/<tên>`), dạng LevelDB (`AgvnLevelDb`) hay SQLite của bản cũ (`AgvnOldChromeStore`);
         `.sav` cạnh file .exe của Tyrano có `configSave=file`; file script chính của game Electron ghi ở
         `AppData/Roaming/<tên>` (cần bật phần của bản máy tính, `AgvnHtmlMainPart`); file game ghi bằng `fs`.
+      - File `fs` nào có chỗ trên Windows thì `AgvnPagePaths` định: `Documents`, `AppData`... của game Electron ở thư mục người
+        dùng Windows; game đã bung ra `agvn-web` thì cạnh file .exe. File có sẵn của game chỉ bị thay khi nằm trong thư mục
+        `sav*` hoặc tên có `sav`; file khác thì để yên và app nói là không mang theo được.
       - Ghi sang Windows chỉ thêm một file `.log` vào LevelDB, không sửa file nào có sẵn. Game phải từng mở bằng Windows
         một lần thì mới có chỗ ghi; chưa thì app nói ra. `.sav` thì không cần.
       - "Nhập save" nhận `.sav` của Tyrano (`<tên>_tyrano_data.sav`, `_sf.sav`...) chép từ máy tính.
       - Save của JoiPlay: file nằm trong thư mục game (`save/`, `.sav`) đọc được như trên. localStorage của JoiPlay nằm
         trong vùng riêng của app đó, Android không cho app khác đọc, nên chưa mang sang được.
-      - Test: `AgvnChromeStoreTest`, `AgvnWindowsPageSavesTest`. Thử máy: một game NW.js có save ở cả hai cách chạy, trong
+      - Test: `AgvnChromeStoreTest`, `AgvnWindowsPageSavesTest`, `AgvnPagePathsTest`. Thử máy: một game NW.js có save ở cả hai cách chạy, trong
         game bấm "Chạy bằng Windows", rồi làm lại bằng "Tự sửa lỗi": lần nào cũng hỏi, "Mang theo" thì Windows có save của
         Chạy nhẹ và save cũ nằm trong thư mục game.
     - Thư mục game chép về từ điện thoại có file này: bỏ nó ra trước khi đóng gói cho khách, không thì máy của khách lấy

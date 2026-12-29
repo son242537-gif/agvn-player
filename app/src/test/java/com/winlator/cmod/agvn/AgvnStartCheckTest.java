@@ -40,6 +40,17 @@ public class AgvnStartCheckTest {
                 read("agvn/AgvnHtmlGame.java").contains("intent.removeExtra(AgvnStartCheckActivity.EXTRA_DONE)"));
     }
 
+    /** "Tự sửa lỗi" changed the way a page game runs and the player chose "later": "Chơi" and an icon ask about its saves too. */
+    @Test
+    public void everyStartSeesToTheSavesOfAGameWhoseWayChanged() throws IOException {
+        String check = read("agvn/PreLaunchCheck.java");
+        int saves = check.indexOf("if (AgvnPageSaveMove.before(activity, shortcut, () -> run(activity, shortcut, launch))) return;");
+        assertTrue(saves > check.indexOf("AgvnStartCard.ready(activity, shortcut)") && saves < check.indexOf("AgvnWine10Fix.prepare("));
+        String move = read("agvn/AgvnPageSaveMove.java");
+        int done = move.indexOf("Runnable done = () -> {");
+        assertTrue("once: the mark goes before the start goes on", done > 0 && move.indexOf("mark(s, null);", done) < move.indexOf("then.run();", done));
+    }
+
     /** A question closed without an answer that left the invisible screen open would leave the phone seeming dead. */
     @Test
     public void everyNoEndsTheCheck() throws IOException {

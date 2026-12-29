@@ -16,7 +16,6 @@ import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -29,7 +28,7 @@ import java.util.Map;
  * ({@link AgvnWindowsPageSaves#shared}).
  */
 final class AgvnPageSaveMove {
-    /** In a game's extras: "Tự sửa lỗi" has changed the way it runs, and its next start asks about its saves first. */
+    /** In a game's extras: the way it runs has changed, and nobody has seen to its saves yet: its next start does first. */
     static final String EXTRA = "agvnPageMove";
     private static final String TAG = "AGVN";
 
@@ -41,9 +40,9 @@ final class AgvnPageSaveMove {
         dir = AgvnHtmlStorePlace.folder(gameDir, new File(SettingsFragment.DEFAULT_WINLATOR_PATH));
         written = new File(dir, AgvnHtmlDisk.FOLDER);
         windows = new AgvnWindowsPageSaves(index, container != null ? new File(container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER) : null, () -> {
-            List<File> games = new ArrayList<>();
-            for (Shortcut s : new ContainerManager(ctx).loadShortcuts()) if (s.container.id == container.id) games.add(AgvnEngineLogs.gameDir(s));
-            return AgvnPageNames.others(gameDir, AgvnElectronGame.gameDirOf(index) != null, games);
+            List<Shortcut> library = new ContainerManager(ctx).loadShortcuts();
+            library.removeIf(s -> s.container.id != container.id);
+            return AgvnPageNames.others(gameDir, AgvnElectronGame.gameDirOf(index) != null, AgvnGameVersions.otherGames(library, gameDir));
         });
     }
 
@@ -58,7 +57,7 @@ final class AgvnPageSaveMove {
     static Map<String, String> first(Activity activity, File index) {
         try {
             AgvnPageSaveMove move = of(activity, index);
-            Map<String, String> found = move.windows.toLight(move.windows.read(), Collections.emptyMap(), 0, move.written);
+            Map<String, String> found = move.windows.first(move.written);
             if (!found.isEmpty()) Log.i(TAG, found.size() + " saves of the Windows version for " + index);
             return found;
         } catch (IOException | RuntimeException e) {
@@ -73,7 +72,7 @@ final class AgvnPageSaveMove {
             try {
                 store.close();
                 store.written();
-                of(game, index).carry(game, false, then);
+                of(game, index).carry(game, false, () -> {}, then);
             } catch (IOException | RuntimeException | InterruptedException e) {
                 Log.w(TAG, "the saves of " + index + " stay on Chạy nhẹ", e);
                 game.runOnUiThread(then);
@@ -81,52 +80,81 @@ final class AgvnPageSaveMove {
         }, "AgvnPageSaveMove").start();
     }
 
-    /** {@code s} has just been set to "Chạy nhẹ" ({@code light}) or to Windows; {@code then}, on the main thread, once its saves are. */
+    /**
+     * {@code s} has just been set to "Chạy nhẹ" ({@code light}) or to Windows; {@code then}, on the main thread, once its saves
+     * are too. Not when the screen is gone by then (left, or made anew for light or dark): the next start asks then.
+     */
     static void offer(Activity activity, Shortcut s, boolean light, Runnable then) {
         File index = AgvnHtmlStorePlace.pageOf(s);
-        if (index == null || AgvnHtmlStorePlace.rpgMaker(index)) {
+        if (index == null || AgvnHtmlStorePlace.rpgMaker(index) || AgvnRunMode.savesApart(null, index.getPath())) {
+            mark(s, null);
             then.run();
             return;
         }
+        mark(s, "1");
+        Runnable done = () -> {
+            if (AgvnPageSaveWait.gone(activity)) return;
+            mark(s, null);
+            then.run();
+        };
+        AgvnPageSaveWait wait = new AgvnPageSaveWait(activity); // up to 10 s: nothing is to be started meanwhile
         new Thread(() -> {
             try {
                 AgvnHtmlStoreVisit.copy(activity, s); // what the page has now
-                new AgvnPageSaveMove(activity, index, s.container).carry(activity, light, then);
+                new AgvnPageSaveMove(activity, index, s.container).carry(activity, light, wait::close, done);
             } catch (IOException | RuntimeException e) {
                 Log.w(TAG, "saves not compared for " + index, e);
-                activity.runOnUiThread(then);
+                activity.runOnUiThread(() -> {
+                    wait.close();
+                    done.run();
+                });
             }
         }, "AgvnPageSaveMove").start();
     }
 
-    /** True when a fix has changed the way {@code s} runs: its saves are seen to first, and {@code start} runs after. */
+    /** True when the way {@code s} runs has changed since: its saves are seen to first, and {@code start} runs after. */
     static boolean before(Activity activity, Shortcut s, Runnable start) {
         if (s.getExtra(EXTRA).isEmpty()) return false;
-        s.putExtra(EXTRA, null);
-        s.saveData();
-        offer(activity, s, AgvnRunMode.isLight(s), () -> {
-            if (!activity.isFinishing()) start.run();
-        });
+        offer(activity, s, AgvnRunMode.isLight(s), start);
         return true;
+    }
+
+    private static void mark(Shortcut s, String value) {
+        if (s.getExtra(EXTRA).equals(value != null ? value : "")) return;
+        s.putExtra(EXTRA, value);
+        s.saveData();
     }
 
     private Map<String, String> page() throws IOException {
         return AgvnPageData.read(new File(dir, AgvnHtmlStoreFile.NAME));
     }
 
-    private void carry(Activity activity, boolean light, Runnable then) throws IOException {
-        AgvnWindowsPageSaves.Step step = windows.step(page(), written, new File(dir, AgvnHtmlStoreFile.NAME).lastModified(), light);
+    /** {@code looked} runs, on the main thread, before the player is asked, or before {@code then}. */
+    private void carry(Activity activity, boolean light, Runnable looked, Runnable then) throws IOException {
+        AgvnWindowsPageSaves.Step step = windows.step(page(), written, time(), light);
         if (step == AgvnWindowsPageSaves.Step.ASK) {
-            activity.runOnUiThread(() -> ask(activity, light, then));
+            activity.runOnUiThread(() -> {
+                looked.run();
+                ask(activity, light, then);
+            });
             return;
         }
+        boolean left = windows.leaves(page(), written, time(), light);
         if (step == AgvnWindowsPageSaves.Step.MOVE) move(activity, light);
-        else if (light && windows.shared) say(activity, R.string.agvn_nc_move_shared);
-        activity.runOnUiThread(then);
+        else if (windows.shared && (light || left)) say(activity, R.string.agvn_nc_move_shared);
+        else if (left) say(activity, R.string.agvn_nc_move_part);
+        activity.runOnUiThread(() -> {
+            looked.run();
+            then.run();
+        });
+    }
+
+    private long time() {
+        return new File(dir, AgvnHtmlStoreFile.NAME).lastModified();
     }
 
     private void ask(Activity activity, boolean light, Runnable then) {
-        if (activity.isFinishing()) {
+        if (AgvnPageSaveWait.gone(activity)) {
             then.run();
             return;
         }
@@ -134,10 +162,16 @@ final class AgvnPageSaveMove {
         new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(R.string.agvn_nc_move_title)
                 .setMessage(light ? R.string.agvn_nc_move_light : R.string.agvn_nc_move_windows)
-                .setPositiveButton(R.string.agvn_nc_move_yes, (d, w) -> new Thread(() -> {
-                    move(activity, light);
-                    activity.runOnUiThread(then);
-                }, "AgvnPageSaveMove").start())
+                .setPositiveButton(R.string.agvn_nc_move_yes, (d, w) -> {
+                    AgvnPageSaveWait wait = new AgvnPageSaveWait(activity);
+                    new Thread(() -> {
+                        move(activity, light);
+                        activity.runOnUiThread(() -> {
+                            wait.close();
+                            then.run();
+                        });
+                    }, "AgvnPageSaveMove").start();
+                })
                 .setNegativeButton(R.string.agvn_nc_move_no, (d, w) -> then.run())
                 .setOnCancelListener(d -> then.run()).show();
     }
@@ -145,6 +179,8 @@ final class AgvnPageSaveMove {
     private void move(Activity activity, boolean light) {
         int said = R.string.agvn_nc_move_done;
         try {
+            boolean left = windows.leaves(page(), written, time(), light);
+            if (left) said = windows.shared ? R.string.agvn_nc_move_shared : R.string.agvn_nc_move_part;
             if (light) toLight();
             else if (!windows.write(page(), written)) said = windows.shared ? R.string.agvn_nc_move_shared : R.string.agvn_nc_move_nowhere;
         } catch (IOException | RuntimeException e) {
@@ -159,7 +195,6 @@ final class AgvnPageSaveMove {
     }
 
     private void toLight() throws IOException {
-        File file = new File(dir, AgvnHtmlStoreFile.NAME);
-        AgvnHtmlStoreFile.put(dir, windows.toLight(windows.read(), page(), file.lastModified(), written));
+        AgvnHtmlStoreFile.put(dir, windows.toLight(windows.read(), page(), time(), written));
     }
 }

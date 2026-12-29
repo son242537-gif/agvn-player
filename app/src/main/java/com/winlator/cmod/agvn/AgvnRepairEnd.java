@@ -109,8 +109,18 @@ final class AgvnRepairEnd {
      * player had gone on to another fix (audit of 20/11/2026). The caller saves.
      */
     static void goBack(Shortcut s, Properties state) {
+        String way = s.getExtra(AgvnHtmlGame.EXTRA_RUNNER);
         AgvnRepair.restore(s, goingBack(state));
+        s.putExtra(AgvnPageSaveMove.EXTRA, wayBack(s.getExtra(AgvnPageSaveMove.EXTRA), way, s.getExtra(AgvnHtmlGame.EXTRA_RUNNER)));
         for (String extra : moveExtras(AgvnRepair.trying(state))) s.putExtra(extra, null);
+    }
+
+    /**
+     * {@link AgvnPageSaveMove#EXTRA} of a game, {@code mark} now, whose runner goes back from {@code was} to {@code is}. One
+     * that has not started since the fix has its saves where it goes back to.
+     */
+    static String wayBack(String mark, String was, String is) {
+        return mark.isEmpty() == was.equals(is) ? null : "1";
     }
 
     /**
