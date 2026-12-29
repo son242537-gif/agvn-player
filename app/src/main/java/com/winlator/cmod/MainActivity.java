@@ -62,6 +62,10 @@ import java.util.List;
 public class MainActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     @Override
     protected void attachBaseContext(android.content.Context base) {
+        // AGVN: before the screen takes light or dark from the phone. Set in onCreate alone, a phone in light mode made this
+        // screen anew at its first return in a process, so after every game, and the box just opened over it was gone
+        AppCompatDelegate.setDefaultNightMode(PreferenceManager.getDefaultSharedPreferences(base).getBoolean("dark_mode", true)
+                ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
         super.attachBaseContext(com.winlator.cmod.agvn.AgvnLanguage.wrap(base)); // AGVN: the app's language
     }
 

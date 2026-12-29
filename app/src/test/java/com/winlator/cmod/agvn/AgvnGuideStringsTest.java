@@ -89,7 +89,11 @@ public class AgvnGuideStringsTest {
             String code = read(new File(AGVN, menu));
             assertTrue(menu, code.contains("R.string.agvn_guide_title") && code.contains("AgvnGuideActivity.open("));
         }
-        assertTrue(read(new File(JAVA, "com/winlator/cmod/MainActivity.java")).contains("AgvnGuideActivity.onResume(this)"));
+        String library = read(new File(JAVA, "com/winlator/cmod/MainActivity.java"));
+        assertTrue(library.contains("AgvnGuideActivity.onResume(this)"));
+        // dark before it is attached: else a phone in light mode makes it anew right then, and the screen opened is gone
+        int dark = library.indexOf("AppCompatDelegate.setDefaultNightMode(");
+        assertTrue(dark > 0 && dark < library.indexOf("super.attachBaseContext("));
     }
 
     /** The menu of a running Windows game opens with the panel used last: the guide says to look at its end. */
