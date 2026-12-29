@@ -96,4 +96,33 @@ public class AgvnFollowGamesTest {
         assertFalse("another's", AgvnFileMove.free(game, "Lan"));
         for (String none : new String[]{"", "  ", ".", "..", "../Hoa", "a/b"}) assertFalse(none, AgvnFileMove.free(game, none));
     }
+
+    @Test
+    public void aRenamedWebGameKeepsItsSaves() throws Exception {
+        File one = new File(download, "Hoa"), two = new File(download, "Hoa VN"), three = new File(agvn, "Hoa 3");
+        AgvnUnpackFixtures.write(new File(one, "www/index.html"), new byte[1]);
+        String host = AgvnHtmlGame.hostFor(new File(one, "www/index.html"));
+        assertTrue(one.renameTo(two));
+        AgvnPageName.follow(new File(two, "www/index.html"), one, two);
+        assertEquals(host, AgvnHtmlGame.hostFor(new File(two, "www/index.html")));
+        assertTrue("again, moved and renamed", two.renameTo(three));
+        AgvnPageName.follow(new File(three, "www/index.html"), two, three);
+        assertEquals(host, AgvnHtmlGame.hostFor(new File(three, "www/index.html")));
+
+        File copy = new File(agvn, "Lan"); // of the folder, called otherwise with another file manager
+        AgvnUnpackFixtures.write(new File(copy, "index.html"), new byte[1]);
+        java.nio.file.Files.copy(new File(three, AgvnPageName.FILE).toPath(), new File(copy, AgvnPageName.FILE).toPath());
+        assertEquals("Lan", AgvnPageName.of(copy));
+
+        File above = new File(tmp.getRoot(), "Games"); // only the folder above is renamed
+        assertTrue(agvn.renameTo(above));
+        AgvnPageName.follow(new File(above, "Hoa 3/www/index.html"), agvn, above);
+        assertEquals(host, AgvnHtmlGame.hostFor(new File(above, "Hoa 3/www/index.html")));
+
+        File back = new File(above, "Hoa");
+        assertTrue(new File(above, "Hoa 3").renameTo(back));
+        AgvnPageName.follow(new File(back, "www/index.html"), new File(above, "Hoa 3"), back);
+        assertEquals(host, AgvnHtmlGame.hostFor(new File(back, "www/index.html")));
+        assertFalse("called as at first: nothing to say", new File(back, AgvnPageName.FILE).exists());
+    }
 }
