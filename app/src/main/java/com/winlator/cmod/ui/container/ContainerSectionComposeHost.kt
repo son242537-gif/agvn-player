@@ -906,7 +906,7 @@ private fun GraphicsDriverOptionsPanel(
             ThinDivider()
             InlineChoice(stringResource(R.string.agvn_ui_container_present_mode), presentMode, arrayOf("mailbox", "fifo", "immediate", "relaxed"), onPresentMode)
             ThinDivider()
-            InlineChoice(stringResource(R.string.agvn_ui_container_resource_type), resourceType, arrayOf("auto", "buffer", "image"), onResourceType)
+            InlineChoice(stringResource(R.string.agvn_ui_container_resource_type), resourceType, arrayOf("auto", "dmabuf", "ahb", "opaque"), onResourceType)
             ThinDivider()
             InlineChoice(stringResource(R.string.agvn_ui_container_bcn_emulation), bcnEmulation, arrayOf("none", "partial", "full", "auto"), onBcnEmulation)
             ThinDivider()

@@ -915,8 +915,10 @@ private fun ShortcutCategoryV2(
                     SettingChoice(stringResource(R.string.agvn_ui_library_vkd3d_level), s.vkd3dLevel, listOf("12_0", "12_1", "12_2", "11_1", "11_0", "10_1", "10_0", "9_3", "9_2", "9_1")) { s.vkd3dLevel = it; s.wrapperValue("vkd3dLevel", it) }
                     SettingsDivider()
                     SettingText(stringResource(R.string.agvn_ui_library_fps_limit), s.frameRate) { s.frameRate = it.filter(Char::isDigit).take(4); s.wrapperValue("framerate", s.frameRate.ifBlank { "0" }) }
-                    SettingsDivider()
-                    SettingToggle(stringResource(R.string.agvn_ui_library_max_frame_latency), s.maxFrameLatency) { s.maxFrameLatency = it; s.wrapperValue("maxFrameLatency", if (it) "1" else "0") }
+                    if (com.winlator.cmod.agvn.AgvnDxvkPick.readsConfig(s.dxvkVersion)) { // AGVN: 1.10.3 would not hear of it
+                        SettingsDivider()
+                        SettingToggle(stringResource(R.string.agvn_ui_library_max_frame_latency), s.maxFrameLatency) { s.maxFrameLatency = it; s.wrapperValue("maxFrameLatency", if (it) "1" else "0") }
+                    }
                     val asyncMode = dxvkAsyncMode(s.dxvkVersion)
                     if (asyncMode != DxvkAsyncMode.NONE) {
                         SettingsDivider()
