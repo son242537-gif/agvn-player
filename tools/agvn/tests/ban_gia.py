@@ -20,7 +20,8 @@ POWERSHELL = os.path.join(os.environ.get("SystemRoot", "C:\\Windows"), "System32
 READY = os.path.exists(POWERSHELL) and shutil.which("git") is not None
 RELEASES = "https://github.com/son242537-gif/agvn-player/releases"
 KEY, OTHER_KEY = "ab" * 32, "cd" * 32
-PARTS = ["proton-11.0-3-arm64ec.wcp", "proton-10.0-4-arm64ec.wcp", "wine-mono-9.3.1-x86.tar.xz"]
+PARTS = ["proton-11.0-3-arm64ec.wcp", "proton-10.0-4-arm64ec.wcp", "wine-mono-9.3.1-x86.tar.xz", "default_music.mp3",
+         "proton-9.0-x86_64_container_pattern.tzst"]
 
 
 def write(path, text):

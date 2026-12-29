@@ -147,13 +147,14 @@ android {
     }
 
     // AGVN: AGVN_OPTIONAL_PARTS=download (gradle.properties or -P) leaves out of the APK the parts only some games
-    // need, 150 MB: the app then downloads one, with the player's yes, when a game needs it (agvn/AgvnParts.java).
-    // The build still fetches and pins both files: they are what the maintainer uploads to the release that
-    // AgvnParts.TAG names. "bundled", the default, keeps them in the APK as before.
+    // need, 150 MB, and two small ones few players meet, 17 MB: the app then downloads one, with the player's yes, when
+    // it is needed (agvn/AgvnParts.java). The build still has all four files: they are what the maintainer uploads to
+    // the release that AgvnParts.TAG names. "bundled", the default, keeps them in the APK as before.
     if ((project.findProperty("AGVN_OPTIONAL_PARTS") ?: "bundled").toString() == "download") {
         androidResources {
             ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~" +
-                    ":!proton-10.0-4-arm64ec.wcp:!wine-mono-9.3.1-x86.tar.xz"
+                    ":!proton-10.0-4-arm64ec.wcp:!wine-mono-9.3.1-x86.tar.xz" +
+                    ":!default_music.mp3:!proton-9.0-x86_64_container_pattern.tzst"
         }
     }
 
@@ -267,7 +268,9 @@ dependencies {
     implementation 'androidx.compose.ui:ui'
     implementation 'androidx.compose.ui:ui-tooling-preview'
     implementation 'androidx.compose.material3:material3'
-    implementation 'androidx.compose.material:material-icons-extended'
+    // AGVN: the icons it lacks are in src/main/java/androidx/compose/material/icons. material-icons-extended brings
+    // 11,400 classes, and nothing takes the unused ones out (minifyEnabled false)
+    implementation 'androidx.compose.material:material-icons-core'
     debugImplementation 'androidx.compose.ui:ui-tooling'
 
     // Winlator’s dependencies
@@ -287,14 +290,7 @@ dependencies {
     implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
     implementation 'com.squareup.okhttp3:okhttp:4.9.3'
     implementation 'com.google.code.gson:gson:2.8.8'
-    implementation 'org.conscrypt:conscrypt-android:2.5.2'
-    implementation 'org.bouncycastle:bcprov-jdk15on:1.68'
-    implementation 'org.openjsse:openjsse:1.1.7'
     implementation 'androidx.core:core:1.0.1'
-    implementation 'com.github.bumptech.glide:glide:4.11.0'
-    implementation 'com.kohlschutter.junixsocket:junixsocket-common:2.6.0'
-    implementation 'com.kohlschutter.junixsocket:junixsocket-native-common:2.6.0'
-    annotationProcessor 'com.github.bumptech.glide:compiler:4.11.0'
 
     // AGVN unit tests (pure-Java logic in com.winlator.cmod.agvn)
     testImplementation 'junit:junit:4.13.2'

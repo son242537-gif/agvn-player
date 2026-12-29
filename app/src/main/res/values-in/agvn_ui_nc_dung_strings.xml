@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): texts of the app's own update. -->
+<!-- AGVN Player (agvn.io): texts of the app's own update, and of the parts it downloads when they are needed. -->
 <resources>
     <string name="agvn_nc_update_bad">Versi yang Anda pakai bermasalah, sebaiknya perbarui.</string>
+    <!-- %1$s: one of the two names below; %2$s: its size -->
+    <string name="agvn_nc_part_ask">%1$s tidak ada di dalam aplikasi, agar aplikasi lebih kecil. Aplikasi akan mengunduhnya (%2$s) satu kali dari halaman rilis AGVN Player di GitHub.</string>
+    <string name="agvn_nc_part_music">Musik Big Picture</string>
+    <string name="agvn_nc_part_prefix">Paket awal Proton 9 x86_64</string>
 </resources>

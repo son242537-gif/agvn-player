@@ -130,10 +130,11 @@ if (-not $DryRun) {
     if ($parts -notmatch 'proton-11\.0-3-arm64ec\.wcp') {
         Stop-With "Release thanh-phan-1 chưa có tệp proton-11.0-3-arm64ec.wcp, mà bản này mời người chơi tải Proton 11 từ đó. Làm theo mục Việc anh Sơn cần làm trong docs\agvn\proton-11.md, rồi chạy lại script."
     }
-    # AGVN_OPTIONAL_PARTS=download leaves Proton 10 and Wine Mono out of the APK as well (app/build.gradle): the
-    # app downloads them from the same release (AgvnParts.PROTON10, AgvnParts.MONO)
+    # AGVN_OPTIONAL_PARTS=download leaves these four out of the APK as well (app/build.gradle): the app downloads them
+    # from the same release (AgvnParts.PROTON10, MONO, MUSIC, PREFIX_X86_64)
     if ($props | Select-String '^AGVN_OPTIONAL_PARTS=download\s*$') {
-        foreach ($part in @('proton-10.0-4-arm64ec.wcp', 'wine-mono-9.3.1-x86.tar.xz')) {
+        foreach ($part in @('proton-10.0-4-arm64ec.wcp', 'wine-mono-9.3.1-x86.tar.xz', 'default_music.mp3',
+                'proton-9.0-x86_64_container_pattern.tzst')) {
             if ($parts -notmatch [regex]::Escape($part)) {
                 Stop-With "Release thanh-phan-1 chưa có tệp $part, mà bản này không gói sẵn nó trong APK (AGVN_OPTIONAL_PARTS=download). Xem docs\agvn\thanh-phan-tai-khi-can.md, rồi chạy lại script."
             }
@@ -175,7 +176,7 @@ if ($more -gt $TangToiDa) { Stop-With "APK nặng hơn bản $($before.Name) đa
 # What players download is scanned before it goes out: the APK, and the packages the app fetches later (thanh-phan-1)
 $goods = @($apk)
 foreach ($part in "app\src\main\assets\agvn\proton-10.0-4-arm64ec.wcp", "app\src\main\assets\wine-mono-9.3.1-x86.tar.xz",
-    "app\agvn-downloads\proton-11.0-3-arm64ec.wcp") {
+    "app\agvn-downloads\proton-11.0-3-arm64ec.wcp", "app\src\main\assets\proton-9.0-x86_64_container_pattern.tzst") {
     if (Test-Path $part) { $goods += $part }
     else { Write-Host "Không quét được gói $(Split-Path $part -Leaf): máy này không có tệp $part" -ForegroundColor Yellow }
 }

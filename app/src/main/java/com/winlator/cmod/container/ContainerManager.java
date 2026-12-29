@@ -292,7 +292,8 @@ public class ContainerManager {
         WineInfo wineInfo = WineInfo.fromIdentifier(context, contentsManager, wineVersion);
         if (wineInfo.path == null || wineInfo.path.isEmpty()) return false;
         String containerPattern = wineVersion + "_container_pattern.tzst";
-        boolean result = TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, context, containerPattern, containerDir, onExtractFileListener);
+        boolean result = TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, context, containerPattern, containerDir, onExtractFileListener)
+                || com.winlator.cmod.agvn.AgvnSmallParts.prefix(context, containerPattern, containerDir, onExtractFileListener); // AGVN
 
         if (!result) {
             File containerPatternFile = new File(wineInfo.path + "/prefixPack.txz");

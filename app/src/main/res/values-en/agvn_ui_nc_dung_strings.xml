@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): texts of the app's own update. -->
+<!-- AGVN Player (agvn.io): texts of the app's own update, and of the parts it downloads when they are needed. -->
 <resources>
     <string name="agvn_nc_update_bad">The version you are using has a known problem. Please update.</string>
+    <!-- %1$s: one of the two names below; %2$s: its size -->
+    <string name="agvn_nc_part_ask">%1$s is not inside the app, to keep the app smaller. The app will download it (%2$s) once from AGVN Player\'s release page on GitHub.</string>
+    <string name="agvn_nc_part_music">Big Picture music</string>
+    <string name="agvn_nc_part_prefix">Proton 9 x86_64 starter package</string>
 </resources>

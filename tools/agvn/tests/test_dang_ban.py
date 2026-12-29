@@ -122,6 +122,14 @@ class Publishing(unittest.TestCase):
         self.assertIn("HỎNG  APK tải về khác dung lượng", said)
         self.assertIn("rut-ban.ps1 -Ban 0.1.149", said)
 
+    def test_a_part_the_app_downloads_must_be_on_its_release(self):
+        for gone in ban_gia.PARTS:
+            self.world.attach("thanh-phan-1", [p for p in ban_gia.PARTS if p != gone])
+            code, said = self.world.run("dang-ban-cap-nhat.ps1")
+            self.assertEqual(1, code, said)
+            self.assertIn("Release thanh-phan-1 chưa có tệp " + gone, said)
+            self.assertNotIn("Dựng AGVN Player", said)
+
     def test_a_version_to_go_back_to_older_than_a_month_is_said(self):
         words = "bản dự phòng agvn/backup-0.1.%d đã cũ"
         for code, name, backup, days in (165, "0.1.150", 100, 40), (166, "0.1.151", 148, 3):
