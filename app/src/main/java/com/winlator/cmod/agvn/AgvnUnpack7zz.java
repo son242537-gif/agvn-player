@@ -47,6 +47,11 @@ final class AgvnUnpack7zz {
             if (!AgvnUnpack7zzErrors.ok(run.exit, run.errors) && (entries.isEmpty() || !run.errors.trim().isEmpty()))
                 throw failure(run, password, null, volumes, gamesRoot);
 
+            List<String> names = volumes.type == AgvnArchiveKind.Type.ZIP ? AgvnZipNames.read(volumes, entries) : null;
+            if (names != null) // in an old charset 7-Zip does not know
+                return AgvnUnpack.write(new AgvnUnpack7zzPipe(exe, volumes, password, entries, names, gamesRoot, listener), volumes,
+                        password != null, gamesRoot, listener, freeBytes);
+
             List<String> paths = new ArrayList<>(entries.size()), skipped = new ArrayList<>();
             long total = 0;
             boolean locked = false;
@@ -130,7 +135,7 @@ final class AgvnUnpack7zz {
         return file;
     }
 
-    private static AgvnUnpackException failure(AgvnUnpack7zzProcess.Outcome run, String password, List<Entry> entries,
+    static AgvnUnpackException failure(AgvnUnpack7zzProcess.Outcome run, String password, List<Entry> entries,
                                                AgvnArchiveKind.Volumes volumes, File gamesRoot) {
         AgvnUnpackException e = AgvnUnpack7zzErrors.classify(run.errors, run.exit, password != null, entries, volumes.files.size() > 1);
         switch (e.reason) {

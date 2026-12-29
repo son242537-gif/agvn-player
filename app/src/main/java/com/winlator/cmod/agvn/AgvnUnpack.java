@@ -171,6 +171,12 @@ public final class AgvnUnpack {
             if (next != null) throw new AgvnUnpackException(Reason.MISSING_PART, next, 0, e);
             throw e;
         }
+        return write(reader, volumes, key != null, gamesRoot, listener, freeBytes);
+    }
+
+    /** Unpacks the opened archive, and closes it. {@code unlocked}: a password was given. */
+    static Result write(AgvnArchiveReader reader, AgvnArchiveKind.Volumes volumes, boolean unlocked, File gamesRoot,
+                        Listener listener, long freeBytes) throws AgvnUnpackException {
         File partial = null;
         try {
             List<Item> items = reader.items();
@@ -182,7 +188,7 @@ public final class AgvnUnpack {
                 total += item.size;
                 locked |= item.encrypted;
             }
-            if (locked && key == null) throw new AgvnUnpackException(Reason.NEED_PASSWORD);
+            if (locked && !unlocked) throw new AgvnUnpackException(Reason.NEED_PASSWORD);
 
             String top = AgvnArchiveNames.singleTop(paths);
             String name = AgvnArchiveNames.folderName(top != null ? top : volumes.baseName);
@@ -215,6 +221,7 @@ public final class AgvnUnpack {
                 verified |= item.encrypted && item.size > 0; // an empty file fits any password that passes a ZIP's one byte
                 files++;
             }
+            reader.finish();
             listener.onProgress(total, total, "");
             reader.close();
             File dir = AgvnArchiveNames.freeFolder(gamesRoot, name);

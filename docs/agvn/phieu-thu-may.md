@@ -169,6 +169,8 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    chép và các tệp sẽ bị thay. Chép, vào game thấy đổi. Chép thêm một bản nữa đè lên, rồi "Hoàn tác bản gần nhất" hai lần:
    game trở lại như lúc đầu. Thử thêm một game Ren'Py với bản dịch chỉ có `game/tl/<tên>/`: nơi chép đúng là `game/tl`, không
    thay tệp nào của game; vào chơi, thoát, hoàn tác, vào lại: game là bản gốc.
+10. Một ZIP tên tiếng Nhật kiểu cũ mà chỉ 7-Zip đọc được. Trên PC (7-Zip cho Windows):
+    `7z a -tzip -mm=Deflate64 -mcp=932 thu.zip <thư mục có tên tiếng Nhật>`. Giải nén trong app: tên tệp đúng tiếng Nhật.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

@@ -5032,7 +5032,8 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   - Giải vào thư mục tạm ẩn `.<tên>.agvn-dang-giai-nen`, xong mới đổi tên; hỏng, huỷ hay hết chỗ thì xoá. Không bao
     giờ ghi đè thư mục game đang có ("Tên (2)").
   - Mật khẩu: cắt khoảng trắng và xuống dòng; "sai mật khẩu" tách khỏi "tệp hỏng / tải chưa xong". Thiếu phần thì nêu
-    tên phần thiếu. Kiểm chỗ trống trước khi ghi. Tên tệp cũ: UTF-8 → CP932 → GBK → CP437.
+    tên phần thiếu. Kiểm chỗ trống trước khi ghi. Tên tệp cũ: UTF-8 → CP932 → GBK → CP437; tiếng Hàn và
+    chữ Phồn thể nhận bằng chữ thường gặp (`AgvnNameLanguage`, 29/12/2026).
   - RAR: nhận ra bằng chữ ký tệp (kể cả đổi đuôi thành .zip) và báo dùng ZArchiver. Chưa hỗ trợ vì giấy phép unrar
     không hợp GPL của app: cần maintainer quyết.
   - Xong thì vào thẳng màn xem trước của "Thêm game" (một game), hoặc quét lại danh sách (nhiều game).
@@ -5068,7 +5069,8 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
 - **Chưa kiểm ở đây:** tệp `libagvn7zz.so` chưa chạy được trên máy dựng (không có qemu); giải nén RAR có nén thật, RAR4
   và RAR mã hoá tên chưa được chạy (máy không có `rar`: test dùng RAR5 dạng "stored" tự dựng và lời báo đã chụp lại);
   zstd trong ZIP. `name.part1.zip` / `name.part01.7z` không được ghép bộ (7-Zip cũng không ghép). ZIP tên Shift-JIS/GBK
-  mà phải chuyển sang 7zz có thể ra tên lạ. Tên tệp có `: ? * < > |` (tệp nén từ Linux/macOS) báo không ghi được.
+  mà phải chuyển sang 7zz: từ 29/12/2026 app đọc tên ở mục lục của ZIP và tự ghi tệp, 7zz chỉ đưa ra nội dung
+  (`AgvnZipNames`, `AgvnUnpack7zzPipe`). Tên tệp có `: ? * < > |` (tệp nén từ Linux/macOS) báo không ghi được.
 - **Test:** 753 bài, 2 bỏ qua. `AgvnUnpack7zzTest`, `AgvnUnpack7zzRarTest` cần `build-7zz.sh --host` (không có thì tự bỏ
   qua); `AgvnUnpack7zzParseTest`, `AgvnUnpack7zzSweepTest` luôn chạy.
 - **Thử máy (quan trọng nhất: 7zz có chạy được từ thư mục thư viện của app trên Android 16 / HyperOS 3 không):**
