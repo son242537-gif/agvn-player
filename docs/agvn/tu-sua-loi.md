@@ -47,7 +47,7 @@ Thư viện và Big Picture đều hỏi, tùy màn hình nào đang mở: hộp
 | Driver đồ họa thiếu tính năng DirectX 11 | DXVK: `D3D11CoreCreateDevice: Requested feature level not supported`: driver không đủ tính năng cho mức DirectX nào game xin (vẽ khung dây, geometry shader, transform feedback...) | Đổi driver, dùng WineD3D (trừ khi OpenGL đã không chạy với driver này), gửi nhật ký. Không đổi bản DXVK: bản nào cũng cần các tính năng đó |
 | Wine lỗi khi game gọi dịch vụ của Windows (bản 0.1.52) | Wine: một lỗi truy cập bộ nhớ (`EXCEPTION_ACCESS_VIOLATION`) có khung `L"rpcrt4.dll"` trong backtrace, thường ngay sau đó game đứng màn hình đen (Unreal tự bắt lỗi, Wine không in lỗi nào của nó); tìm cả khi game không tự tắt | Chạy bằng Wine cũ (Proton 9), giả lập CPU ổn định, gửi nhật ký |
 | Game khoá chết, đứng hình (bản 0.1.63) | Wine: `err:sync:RtlpWaitForCriticalSection section … wait timed out in thread …, blocked by …` lần thứ hai cho cùng một luồng và một khoá, tức luồng đó chờ khoá hơn 1 phút. App bật sẵn kênh `err+sync` khi nhật ký Wine tắt, và ghi `[AGVN] Khoá chết: …` vào dòng cuối của Wine và `su-kien.txt` (`AgvnLockWatch`); tìm cả khi người chơi tự thoát hay vuốt tắt app. Xem "Game khoá chết khi nạp cảnh" bên dưới | Giả lập CPU giữ đúng thứ tự bộ nhớ, tắt Esync, giả lập CPU ổn định hơn, chạy bằng Wine cũ (Proton 9), chạy không có mod, gửi nhật ký |
-| Bản 32-bit của game không dùng được bộ nhớ đồ họa (bản 0.1.51) | DXVK: `DxvkMemoryAllocator: Mapping memory failed with VK_ERROR_MEMORY_MAP_FAILED`: chương trình 32-bit không nhận được bộ nhớ đồ họa với driver này (Mali), nên không có DirectX; tìm cả khi game không tự tắt | Chạy bản 64-bit của game (nếu có), đổi driver, dùng WineD3D, gửi nhật ký. Không đổi bản DXVK: bản nào cũng cần bộ nhớ đó |
+| Bản 32-bit của game không dùng được bộ nhớ đồ họa (bản 0.1.51) | DXVK: `DxvkMemoryAllocator: Mapping memory failed with VK_ERROR_MEMORY_MAP_FAILED`: chương trình 32-bit không nhận được bộ nhớ đồ họa với driver này (Mali), nên không có DirectX; tìm cả khi game không tự tắt | Chạy bản 64-bit của game (nếu có), đổi driver, đổi loại bộ nhớ đồ họa (kiểu 1 rồi kiểu 2, từ 29/12/2026), dùng WineD3D, gửi nhật ký. Không đổi bản DXVK: bản nào cũng cần bộ nhớ đó |
 | Máy không chạy được OpenGL với driver này | Mesa: `failed to load driver: zink`: Zink không khởi động được trên driver Vulkan của game, nên game OpenGL và WineD3D không vẽ được | Dùng lại DXVK (game đang dùng WineD3D), đổi driver, gửi nhật ký. Từ đó app không đề nghị WineD3D với driver này nữa (`AgvnOpenGlCheck`, nhớ theo driver và bản app), dù game kết thúc thế nào (từ 09/10/2026, cả khi người chơi tự thoát) |
 | Không tạo được DirectX / thiếu DirectX 11 | Câu lỗi của DXVK, Unity (`InitializeEngineGraphics failed`) | Đổi bản DXVK, đổi driver (Turnip ↔ System), dùng WineD3D. "Đổi bản DXVK" chỉ hiện khi bản kia chạy được: DXVK 2.x cần Vulkan 1.3, nên với driver của máy (System) thấp hơn, lúc mở game vẫn chạy 1.10.3 và nút đó không hiện (`AgvnDxvkPick.sameAtStart`) |
 | DXVK không đọc được texture nén (bản 0.1.45) | DXVK: `D3D11: Cannot create shader resource view`, rồi game tự tắt (game Unreal hiện hộp "LowLevelFatalError … CreateShaderResourceView … failed with error E_INVALIDARG"). Ca đầu, 15/10/2026: Av Director Life, Mali-G925, DXVK 2.3.1. Xem "Texture nén BCn với DXVK 2.x" bên dưới | Đổi DXVK về 1.10.3 (fix `dxvk-old`, có cả khi "Đổi DXVK" đã thử), đổi driver (Turnip tự đọc được BCn), gửi nhật ký |
@@ -1904,8 +1904,9 @@ driver System Vulkan 1.1; Proton 9; bản 0.1.54; 19/10/2026): năm lần mở, 
 - **Vì sao bộ nhớ không vào được:** chương trình 32-bit chỉ dùng được địa chỉ dưới 4 GB, mà driver Mali đặt bộ nhớ đồ
   họa ở địa chỉ cao. Wine (winevulkan của Proton 9 có `VK_EXT_map_memory_placed`) xin wrapper đặt bộ nhớ vào một chỗ dưới
   4 GB. Wrapper của app (`libvulkan_wrapper.so`, bản Pipetto, đọc mã máy) giả lập việc này:
-  - nó tự xin bộ nhớ theo "Loại tài nguyên bộ nhớ" (`WRAPPER_RESOURCE_TYPE`): `auto` thử dma-heap/ION
-    (`/dev/dma_heap/system`) rồi AHardwareBuffer; `dmabuf`, `ahb` và `opaque` chỉ dùng một cách;
+  - nó tự xin bộ nhớ theo "Loại tài nguyên" (`WRAPPER_RESOURCE_TYPE`): `auto` thử dma-heap
+    (`/dev/dma_heap/system-uncached`, không có thì `/dev/ion`), rồi AHardwareBuffer, rồi bộ nhớ của chính driver
+    (`opaque`); `dmabuf`, `ahb` và `opaque` chỉ dùng một cách;
   - rồi `mmap` file của bộ nhớ đó vào đúng địa chỉ Wine đưa (`MAP_FIXED`).
 
   Một bước trong đó hỏng trên máy này. Đến bản 0.1.54, wrapper không ghi gì ra, nên chưa biết bước nào.
@@ -1914,13 +1915,21 @@ driver System Vulkan 1.1; Proton 9; bản 0.1.54; 19/10/2026): năm lần mở, 
   <errno>`, `[error]: Failed to import dmaheap memory, res <mã Vulkan>` hay `[error]: Placed address/mapped address
   mismatch`. Khi mọi thứ chạy tốt, wrapper không ghi dòng nào. Nếu người chơi đã tự đặt `WRAPPER_LOG_LEVEL` thì app giữ
   nguyên.
-- **Thử ngay, không cần bản mới:** trong cấu hình driver đồ họa của game ("Cấu hình driver đồ họa"), đổi "Loại tài
-  nguyên bộ nhớ" từ `auto` sang `ahb`, rồi mở game. Vẫn đen thì thử `opaque`. Ghi lại kết quả: nếu một kiểu chạy được,
-  "Tự sửa lỗi" có thể đề nghị kiểu đó khi gặp `dxvk-map-32`.
+- **"Đổi loại bộ nhớ đồ họa" (từ 29/12/2026, `AgvnMemoryType`):** với `dxvk-map-32`, "Tự sửa lỗi" có thêm hai nút đổi
+  "Loại tài nguyên" của riêng game đó: kiểu 1 là `opaque`, kiểu 2 là `ahb`. Mặc định vẫn là `auto`.
+  - Thứ tự này theo mã nguồn của wrapper (Pipetto-crypto/mesa, `wrapper_device_memory.c`, commit `6eff1712`; mã máy của
+    bản trong app khớp): `auto` chỉ sang cách sau khi **không xin được** bộ nhớ, không sang khi xin được mà không
+    `mmap` được. Máy báo "Mapping memory failed" vì vậy chưa bao giờ thử `opaque`. `ahb` chỉ khác `auto` khi `auto` đã
+    dừng ở dma-heap. Với AHardwareBuffer, wrapper `mmap` file đầu tiên của nó, có máy file đó không chứa bộ nhớ.
+  - Driver không cấp loại vừa đổi (`gpu-refused`) thì nút của kiểu còn lại đứng đầu.
+  - Wrapper bản 17/12/2026 thử mọi file của AHardwareBuffer. Script dựng bản đó: `scripts/agvn/wrapper/build-wrapper.sh`
+    (chưa dựng lần nào).
 - **Thử máy:**
   1. The Clumsy Witch Seris trên vivo V2160 (bản 0.1.55, `auto`): "Gửi nhật ký" có `wine-cuoi.txt` với các dòng
      `[error]: …` của wrapper.
   2. Hồi quy: một game chạy tốt không có dòng `[error]:` nào trong `wine-cuoi.txt`, FPS như cũ.
+  3. Game ở bước 1: thoát, chọn "Đổi loại bộ nhớ đồ họa (kiểu 1)", game mở lại. Vẫn đen thì thoát và chọn kiểu 2. Ghi lại
+     kiểu nào có hình, và gửi nhật ký của cả hai lần.
 
 ## Bấm không ăn trong game Unity: nhật ký nói cú bấm đi đường nào (bản 0.1.55)
 
@@ -2882,6 +2891,11 @@ thêm DLL, cũng vậy.
     RAM. Cách sửa, theo thứ tự: "Tắt bộ nhớ đồ họa chia sẻ của driver" (`vk-no-shared`: thêm `VK_KHR_external_memory_fd`
     vào danh sách tiện ích Vulkan tắt của riêng game, tức `WRAPPER_EXTENSION_BLACKLIST`), đổi driver, đổi DXVK, gửi
     nhật ký.
+    - Từ 29/12/2026, cách đó đặt luôn "Loại tài nguyên" của game là `ahb`. Bộ nhớ của game 32-bit do wrapper xin, và
+      wrapper vẫn gọi hàm của `VK_KHR_external_memory_fd` với hai loại kia dù tiện ích đã tắt, nên game văng ngay khi
+      mở. Game 64-bit không đổi gì.
+    - Game 32-bit vừa đổi loại bộ nhớ mà bị từ chối thì nút của loại còn lại đứng trước: xem "Game 32-bit màn hình đen
+      trên Mali".
   - **Lúc đang chơi (`AgvnGpuAllocWatch`):** thấy lỗi đó trong lúc chơi thì `su-kien.txt` ghi lại, và một thanh báo hiện
     một lần mỗi phiên, kèm nút "Chạy lại, tắt bộ nhớ chia sẻ" (game tắt và tự mở lại; phần chưa lưu mất).
   - **Nhật ký Unreal (`AgvnUnrealLogs`):** project được tìm từ thư mục trên `Binaries/Win64` của exe, từ các thư mục

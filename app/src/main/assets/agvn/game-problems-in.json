@@ -114,7 +114,7 @@
     },
     "dxvk-map-32": {
       "title": "Versi 32-bit game tidak bisa memakai memori grafis",
-      "cause": "Game sedang menjalankan versi 32-bit. Dengan driver grafis yang dipilih, DXVK (bagian yang mengubah DirectX ke Vulkan) tidak bisa memberikan memori grafis ke program 32-bit, jadi DirectX tidak bisa dibuat dan game tidak bisa menggambar apa pun, walau jendelanya tetap terbuka. Game Ren'Py juga begitu: saat OpenGL tidak berjalan, game menggambar dengan DirectX. Versi 64-bit game, jika ada, tidak punya batasan ini. Mengganti versi DXVK tidak membantu."
+      "cause": "Game sedang menjalankan versi 32-bit. Dengan driver grafis yang dipilih, DXVK (bagian yang mengubah DirectX ke Vulkan) tidak bisa memberikan memori grafis ke program 32-bit, jadi DirectX tidak bisa dibuat dan game tidak bisa menggambar apa pun, walau jendelanya tetap terbuka. Game Ren'Py juga begitu: saat OpenGL tidak berjalan, game menggambar dengan DirectX. Versi 64-bit game, jika ada, tidak punya batasan ini. Mengganti versi DXVK tidak membantu. Mengganti jenis memori grafis mungkin membantu: aplikasi meminta memori ke driver dengan cara lain. Coba pilihannya satu per satu."
     },
     "gpu-refused": {
       "title": "Driver grafis tidak memberi memori ke game, padahal masih ada",

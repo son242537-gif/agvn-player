@@ -114,7 +114,7 @@
     },
     "dxvk-map-32": {
       "title": "Hindi magamit ng 32-bit na bersyon ng game ang graphics memory",
-      "cause": "32-bit na bersyon ng game ang tumatakbo. Sa napiling graphics driver, hindi maipasok ng DXVK (ang bahaging nagsasalin ng DirectX sa Vulkan) ang graphics memory sa 32-bit na program, kaya hindi makagawa ng DirectX at walang maiguhit ang game, kahit bukas pa ang window. Ganoon din ang Ren'Py game: kapag hindi gumana ang OpenGL, DirectX ang gamit nito sa pagguhit. Walang ganitong limitasyon ang 64-bit na bersyon ng game, kung mayroon ang game. Hindi makakatulong ang pagpalit ng bersyon ng DXVK."
+      "cause": "32-bit na bersyon ng game ang tumatakbo. Sa napiling graphics driver, hindi maipasok ng DXVK (ang bahaging nagsasalin ng DirectX sa Vulkan) ang graphics memory sa 32-bit na program, kaya hindi makagawa ng DirectX at walang maiguhit ang game, kahit bukas pa ang window. Ganoon din ang Ren'Py game: kapag hindi gumana ang OpenGL, DirectX ang gamit nito sa pagguhit. Walang ganitong limitasyon ang 64-bit na bersyon ng game, kung mayroon ang game. Hindi makakatulong ang pagpalit ng bersyon ng DXVK. Puwedeng makatulong ang pagpalit ng uri ng graphics memory: hihingi ang app ng memory sa driver sa ibang paraan. Subukan ang mga opsyon nang isa-isa."
     },
     "gpu-refused": {
       "title": "Ayaw magbigay ng memory ang graphics driver sa game, kahit mayroon pa",

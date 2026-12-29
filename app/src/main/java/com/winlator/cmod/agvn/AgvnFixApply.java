@@ -76,6 +76,10 @@ final class AgvnFixApply {
             case AgvnGpuAlloc.FIX:
                 s.putExtra("graphicsDriverConfig", AgvnGpuAlloc.withHidden(AgvnFixes.driverConfig(s)));
                 break;
+            case AgvnMemoryType.FIX_OPAQUE:
+            case AgvnMemoryType.FIX_AHB:
+                s.putExtra("graphicsDriverConfig", AgvnFixEdits.withConfigValue(AgvnFixes.driverConfig(s), AgvnMemoryType.KEY, fix.to, ';'));
+                break;
             case "wined3d":
             case "dxvk-back":
                 s.putExtra("dxwrapper", fix.to);

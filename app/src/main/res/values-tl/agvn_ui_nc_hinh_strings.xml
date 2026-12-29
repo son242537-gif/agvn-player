@@ -10,4 +10,5 @@
     <string name="agvn_nc_outside_no_game">Wala sa library ang game na ito, kaya hindi ito mabuksan ng ibang app. Idagdag ang game sa library, saka subukan ulit.</string>
     <string name="agvn_nc_ram_limit_title">May limit ang RAM ng bawat app sa phone na ito</string>
     <string name="agvn_nc_ram_limit_message">Kailangan ng game ng mga %1$d MB na RAM, pero mga %2$d MB na lang ang puwedeng idagdag ng app sa phone na ito, kahit may bakante pang RAM. Hindi ito maitataas ng app, at hindi makakatulong ang pagsara ng ibang app.\n\nKung itutuloy, puwedeng bumagal ang game o magsara habang naglalaro. Mag-save nang madalas, o ibaba ang \"Graphics\" ng game para mas kaunting RAM ang kailangan.</string>
+    <string name="agvn_nc_memory_type">Palitan ang uri ng graphics memory (opsyon %1$d)</string>
 </resources>

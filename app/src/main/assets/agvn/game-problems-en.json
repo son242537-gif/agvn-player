@@ -114,7 +114,7 @@
     },
     "dxvk-map-32": {
       "title": "The game's 32-bit version can't use graphics memory",
-      "cause": "The game is running its 32-bit version. With the chosen graphics driver, DXVK (which turns DirectX into Vulkan) can't give graphics memory to 32-bit programs, so it can't create DirectX and the game draws nothing, even though its window is open. Ren'Py games too: when OpenGL doesn't work, they draw with DirectX. The game's 64-bit version, if it has one, doesn't have this limit. Changing the DXVK version won't help."
+      "cause": "The game is running its 32-bit version. With the chosen graphics driver, DXVK (which turns DirectX into Vulkan) can't give graphics memory to 32-bit programs, so it can't create DirectX and the game draws nothing, even though its window is open. Ren'Py games too: when OpenGL doesn't work, they draw with DirectX. The game's 64-bit version, if it has one, doesn't have this limit. Changing the DXVK version won't help. Changing the graphics memory type may help: the app then asks the driver for memory in another way. Try the options one at a time."
     },
     "gpu-refused": {
       "title": "The graphics driver won't give the game memory, though there's room",

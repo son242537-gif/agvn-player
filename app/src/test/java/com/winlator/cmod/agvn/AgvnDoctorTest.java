@@ -33,7 +33,7 @@ public class AgvnDoctorTest {
             "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "godot-light",
             "godot-light-renderer", "mods-off", "raw-mouse", "ue-wait", "exe-64", "exe-main", "dll-wine", "emulator-order",
             "esync-off", "emulator-wowbox64", "page-light", "media-old", "wine-new", "wine-11", "vk-no-shared",
-            "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address"));
+            "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address", "memory-opaque", "memory-ahb"));
     private static final Set<String> CONDITIONS = new HashSet<>(Arrays.asList("failed", "no-start", "crash", "ended",
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",
@@ -125,7 +125,8 @@ public class AgvnDoctorTest {
                 "err:   D3D11CoreCreateDevice: Failed to create D3D11 device"));
         AgvnProblemCatalog.Finding f = catalog.find(ev);
         assertEquals("dxvk-map-32", f.id());
-        assertEquals("its 64-bit exe first", Arrays.asList(AgvnExe64.FIX, "driver-other", "wined3d", "send-logs"), f.fixes());
+        assertEquals("its 64-bit exe first; a Mali phone has no other driver", Arrays.asList(AgvnExe64.FIX, "driver-other",
+                "memory-opaque", "memory-ahb", "wined3d", "send-logs"), f.fixes());
         assertEquals("then a game that cannot start DirectX", AgvnExe64.FIX, catalog.finding("directx",
                 Collections.<String, String>emptyMap()).fixes().get(0));
     }
@@ -147,7 +148,8 @@ public class AgvnDoctorTest {
         froze.lines.addAll(Arrays.asList(refused));
         AgvnProblemCatalog.Finding f = catalog.find(froze);
         assertEquals("gpu-refused", f.id());
-        assertEquals(Arrays.asList("vk-no-shared", "driver-other", "dxvk-other", "send-logs"), f.fixes());
+        assertEquals("the memory types: only for a 32-bit game that has one (AgvnMemoryType)", Arrays.asList("memory-opaque",
+                "memory-ahb", "vk-no-shared", "driver-other", "dxvk-other", "send-logs"), f.fixes());
         assertFalse("not running out of RAM", AgvnMemorySaver.ranOutOfRam(f.id()));
 
         AgvnEvidence full = noStart(refused);
@@ -166,10 +168,10 @@ public class AgvnDoctorTest {
                         + "3355 MB budget (driver), 8341 MB total")));
         assertFalse("no heap listed", AgvnGpuAlloc.roomLeft(Collections.singletonList("err:   DxvkMemoryAllocator: Memory allocation failed")));
 
-        assertEquals("version=turnip26.2.0;blacklistedExtensions=VK_KHR_external_memory_fd",
+        assertEquals("version=turnip26.2.0;blacklistedExtensions=VK_KHR_external_memory_fd;resourceType=ahb",
                 AgvnGpuAlloc.withHidden("version=turnip26.2.0;blacklistedExtensions="));
-        assertEquals("version=System;blacklistedExtensions=VK_EXT_a,VK_KHR_external_memory_fd;gpuName=Device",
-                AgvnGpuAlloc.withHidden("version=System;blacklistedExtensions=VK_EXT_a;gpuName=Device"));
+        assertEquals("version=System;blacklistedExtensions=VK_EXT_a,VK_KHR_external_memory_fd;resourceType=ahb;gpuName=Device",
+                AgvnGpuAlloc.withHidden("version=System;blacklistedExtensions=VK_EXT_a;resourceType=auto;gpuName=Device"));
         String once = "blacklistedExtensions=VK_KHR_external_memory_fd";
         assertEquals(once, AgvnGpuAlloc.withHidden(once));
     }

@@ -10,4 +10,5 @@
     <string name="agvn_nc_outside_no_game">Game ini tidak ada di pustaka, jadi aplikasi lain tidak bisa membukanya. Tambahkan game ke pustaka, lalu coba lagi.</string>
     <string name="agvn_nc_ram_limit_title">Ponsel ini membatasi RAM tiap aplikasi</string>
     <string name="agvn_nc_ram_limit_message">Game butuh sekitar %1$d MB RAM, tetapi ponsel ini hanya mengizinkan aplikasi memakai sekitar %2$d MB lagi, walau RAM ponsel masih kosong. Aplikasi tidak bisa menaikkan batas ini, dan menutup aplikasi lain juga tidak membantu.\n\nJika tetap main, game bisa lambat atau tertutup di tengah jalan. Sering-seringlah menyimpan game, atau turunkan \"Grafis\" game agar RAM yang dibutuhkan lebih sedikit.</string>
+    <string name="agvn_nc_memory_type">Ganti jenis memori grafis (pilihan %1$d)</string>
 </resources>
