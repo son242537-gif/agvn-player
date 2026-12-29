@@ -194,6 +194,51 @@ Muốn cài bằng cáp thì dùng đúng APK trong `build\agvn-update`. Bản d
 và Android báo `INSTALL_FAILED_UPDATE_INCOMPATIBLE` khi cài đè. Chạy một lần
 `setx AGVN_KEYSTORE_PROPS "C:\AGVN\Keys\keystore.properties"` rồi mở cửa sổ PowerShell mới để bản dựng tay cũng ký đúng khoá.
 
+## Gói nền: giữ bản của mình
+
+APK gói sẵn hai gói lớn mà mọi game Windows cần: bộ hệ thống (`imagefs.tar.zst`) và Proton 9. Bản dựng tải chúng từ kho
+của người khác. Tài khoản đó đã đổi tên một lần; kho mất thì PC mới không dựng được app.
+
+Từ sau bản 0.1.148, bản dựng hỏi release `goi-nen-1` của mình trước, và hỏi `thanh-phan-1` cho Proton 10, Proton 11,
+Wine Mono. Chưa có tệp, hoặc tệp không đúng `scripts/agvn/pins.txt`, thì nó lấy ở chỗ cũ như trước.
+
+**Chốt trước: 18 phông của Microsoft trong `imagefs`** (`usr/share/fonts/truetype/ms`). Đưa nguyên gói lên kho của mình là
+chính mình phát lại phông của họ. Bỏ chúng thì phải có phông mở thay trước: đó là phông tiếng Hàn (`malgun.ttf`), Nhật
+(`YuGothR.ttc`), Trung (`simsun.ttc`), Thái (`LeelawUI.ttf`)..., và môi trường Windows không có bản thứ hai.
+
+**Việc của anh, một lần (chưa làm, `goi-nen-1` chưa có):**
+
+1. Đưa hai gói lên kho:
+
+   ```powershell
+   cd C:\AGVN\ap
+   gh release create goi-nen-1 `
+     app\src\main\assets\imagefs.tar.zst `
+     app\src\main\assets\proton-9.0-arm64ec.tar.zst `
+     --repo son242537-gif/agvn-player --prerelease `
+     --title "AGVN Player: gói nền để dựng app (1)" `
+     --notes "Bộ hệ thống và Proton 9 của https://github.com/stevenmx2/winlator-imagefs-v2. Giấy phép: docs/agvn/LICENSES.md. Chỉ dùng khi dựng app, không cài bằng tay."
+   ```
+
+2. Thử như một PC mới: đổi tên hai gói trong `app\src\main\assets`, rồi chạy
+   `.\gradlew.bat downloadImageFS downloadProton "-PagvnAssetCache=C:\AGVN\thu-tai"`. Hai gói phải về đủ, không có dòng lỗi nào.
+
+Đổi gói lần nữa thì mở `goi-nen-2` và sửa tên trong `app/build.gradle`; đừng đè tệp lên release cũ.
+
+**Các bản Proton người chơi tự tải thêm** (danh sách trong `ProtonPackageManager`) cũng nằm ở tài khoản đó. App hỏi
+`thanh-phan-1` trước, theo đúng tên tệp, không có mới lấy ở chỗ cũ. Đưa bản của mình lên lúc nào cũng được, không cần ra
+bản mới; so SHA-256 với danh sách trước, vì app không nhận tệp sai:
+
+```powershell
+$d = "C:\AGVN\proton-them"
+gh release download c --repo stevenmx2/winlator-imagefs-v2 --dir $d -p proton-9.0-x86_64.tar.zst
+gh release download d --repo stevenmx2/winlator-imagefs-v2 --dir $d -p proton-wine-10.0-5-arm64ec.tar.zst `
+  -p proton-10.0-5-x86_64.wcp -p proton-wine-11.0-1-arm64ec.wcp.xz
+gh release download protons-zst-latest --repo stevenmx2/winlator-imagefs --dir $d -p "proton-10-arm64ec.tar.zst.*"
+Get-FileHash $d\* | Format-List Path, Hash
+gh release upload thanh-phan-1 (Get-ChildItem $d).FullName --repo son242537-gif/agvn-player
+```
+
 ## Link tải cho người chơi
 
 Link tải chính thức, chốt từ 01/10/2026 và không đổi nữa. Bấm là tải ngay bản mới nhất, không mở trang GitHub:

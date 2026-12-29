@@ -36,7 +36,8 @@ def fileSHA256 = { File file ->
     digest.digest().collect { String.format("%02x", ((int) it) & 0xff) }.join()
 }
 
-def pinnedAsset = { File target, String pinKey, Closure download ->
+// Several downloads: the next one is tried where one brings nothing, or another file than the pinned one.
+def pinnedAsset = { File target, String pinKey, Closure... downloads ->
     String expected = agvnPins.getProperty(pinKey)
     if (!expected) throw new GradleException("Missing pin '" + pinKey + "' in scripts/agvn/pins.txt")
     def isValid = { File f -> f.isFile() && fileSHA256(f).equalsIgnoreCase(expected) }
@@ -56,18 +57,36 @@ def pinnedAsset = { File target, String pinKey, Closure download ->
         return
     }
     println("${target.name} was not present or failed validation, downloading...\n")
-    download(target)
-    if (!isValid(target)) {
+    boolean fits = downloads.any { Closure download ->
+        try {
+            download(target)
+        } catch (IOException e) {
+            println("${target.name}: ${e}")
+        }
+        isValid(target)
+    }
+    if (!fits) {
         target.delete()
-        throw new GradleException("Downloaded ${target.name} failed SHA-256 validation (pin '${pinKey}')")
+        throw new GradleException("${target.name} could not be downloaded or failed SHA-256 validation (pin '${pinKey}')")
     }
     if (cached != null) {
         cached.parentFile.mkdirs()
         cached.bytes = target.bytes
     }
 }
-// for agvn-renpy.gradle and agvn-rgss.gradle (applied at the end of this file)
+// The project's own copy of a package from another person's repository, which can go any day (the account that has
+// imagefs and Proton 9 was renamed once already): asked for first, so that a new PC can still build the app. Which
+// release has it: docs/agvn/cap-nhat-ung-dung.md, "Gói nền".
+def ownCopy = { String release ->
+    return { File target ->
+        target.parentFile.mkdirs()
+        String address = "https://github.com/son242537-gif/agvn-player/releases/download/${release}/${target.name}"
+        new URL(address).withInputStream { input -> target.withOutputStream { output -> output << input } }
+    }
+}
+// for the agvn-*.gradle files (applied at the end of this file)
 ext.agvnPinnedAsset = pinnedAsset
+ext.agvnOwnCopy = ownCopy
 
 tasks.register("downloadImageFS") {
     def assetDir = new File(project.rootDir, ["app","src","main","assets"].join(File.separator))
@@ -75,7 +94,7 @@ tasks.register("downloadImageFS") {
     int parts = 2
 
     doLast {
-        pinnedAsset(imageFS, "imagefs_sha256") { File target ->
+        pinnedAsset(imageFS, "imagefs_sha256", ownCopy("goi-nen-1")) { File target ->
             target.withOutputStream { outputStream ->
                 for (int i = 0; i < parts; i++) {
                     String partURL = String.format("https://raw.githubusercontent.com/Other-backup/winlator-imagefs-v2/main/imagefs.tar.zst.%02d", i)
@@ -94,7 +113,7 @@ tasks.register("downloadProton") {
 
     doLast {
         if (staleProtonARM64EC.exists()) staleProtonARM64EC.delete()
-        pinnedAsset(protonARM64EC, "proton_arm64ec_sha256") { File target ->
+        pinnedAsset(protonARM64EC, "proton_arm64ec_sha256", ownCopy("goi-nen-1")) { File target ->
             new URL(protonURL).withInputStream { input ->
                 target.withOutputStream { output -> output << input }
             }
@@ -110,7 +129,7 @@ tasks.register("downloadWineMono") {
     String wineMonoURL = "https://github.com/wine-mono/wine-mono/releases/download/wine-mono-9.3.1/wine-mono-9.3.1-x86.tar.xz"
 
     doLast {
-        pinnedAsset(wineMono, "wine_mono_sha256") { File target ->
+        pinnedAsset(wineMono, "wine_mono_sha256", ownCopy("thanh-phan-1")) { File target ->
             new URL(wineMonoURL).withInputStream { input ->
                 target.withOutputStream { output -> output << input }
             }

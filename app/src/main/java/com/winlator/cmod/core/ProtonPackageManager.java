@@ -26,7 +26,8 @@ public abstract class ProtonPackageManager {
     private static final String RELEASE_BASE_URL = "https://github.com/Other-backup/winlator-imagefs/releases/download/protons-zst-latest/";
     private static final String RELEASE_NEW_BASE_URL = "https://github.com/Other-backup/winlator-imagefs-v2/releases/download/c/";
     private static final String RELEASE_D_BASE_URL = "https://github.com/Other-backup/winlator-imagefs-v2/releases/download/d/";
-    private static final OkHttpClient HTTP = new OkHttpClient();
+    private static final OkHttpClient HTTP = new OkHttpClient.Builder()
+            .addInterceptor(new com.winlator.cmod.agvn.AgvnOwnCopy()).build(); // AGVN
 
     public static class PackageInfo {
         public final String identifier;

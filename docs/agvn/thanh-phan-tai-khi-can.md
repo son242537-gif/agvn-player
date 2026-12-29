@@ -129,6 +129,8 @@ lượng và SHA-256. Test `thePartsAreTheOnesTheBuildPins` so các số đó v�
 - `AgvnPartFetch`: tải có nối tiếp và thử lại, kiểm SHA-256 (Java thuần). Test `AgvnPartFetchTest` với máy chủ giả
   `AgvnPartHost`: cắt mạng, từ chối, tệp sai.
 - `AgvnPartDialog`: hộp hỏi, hộp tiến độ, lý do lỗi.
+- `AgvnOwnCopy`: các bản Proton người chơi tự tải thêm cũng được hỏi ở `thanh-phan-1` trước, không có mới lấy ở kho cũ
+  ([`cap-nhat-ung-dung.md`](./cap-nhat-ung-dung.md), mục "Gói nền").
 - Chỗ nối: `AgvnWine10.fetched` (gọi từ `AgvnMovieWatch` và `AgvnWine10Fix`), `AgvnWineMono.install`,
   `BigPictureActivity.playDefaultMp3FromAssets`, `ContainerManager.extractContainerPatternFile`.
 - `app/build.gradle`: `ignoreAssetsPattern` khi `AGVN_OPTIONAL_PARTS=download`.

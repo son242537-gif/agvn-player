@@ -64,8 +64,12 @@ final class AgvnParts {
         }
 
         String url() {
-            return AgvnUpdateInfo.RELEASES + "download/" + TAG + "/" + file;
+            return address(file);
         }
+    }
+
+    static String address(String file) {
+        return AgvnUpdateInfo.RELEASES + "download/" + TAG + "/" + file;
     }
 
     /** Sizes and SHA-256 as scripts/agvn/pins.txt pins them for the build (proton10_wcp_sha256, wine_mono_sha256). */

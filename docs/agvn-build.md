@@ -42,7 +42,9 @@ Never commit `.jks`, `.keystore` or `keystore.properties` files.
 ## Pinned downloads
 `imagefs.tar.zst`, `proton-9.0-arm64ec.tar.zst` and `wine-mono-9.3.1-x86.tar.xz` (Wine Mono's own release file,
 see `docs/agvn/tu-sua-loi.md`) are downloaded at build time and checked against the SHA-256 values in
-`scripts/agvn/pins.txt`; a mismatch fails the build.
+`scripts/agvn/pins.txt`; a mismatch fails the build. This repository's own releases are asked first (`goi-nen-1`, and
+`thanh-phan-1` for Proton 10, Proton 11 and Wine Mono), then the place each package came from; how to put them there:
+`docs/agvn/cap-nhat-ung-dung.md`, "Gói nền".
 For offline rebuilds pass a cache folder: `./gradlew assembleRelease -PagvnAssetCache=/path/to/cache`.
 Verified files are copied into the cache after the first download and reused from it afterwards.
 
