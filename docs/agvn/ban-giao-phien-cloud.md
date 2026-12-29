@@ -167,12 +167,13 @@ export ANDROID_HOME=/opt/android-sdk
 (cd tools/agvn/tests && for t in test_*.py; do python3 $t; done)
 for t in scripts/agvn/mkxp-z/test-agvn-*.rb; do ruby $t; done
 node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js mất khoảng 60 giây
-node tools/agvn/tests/html_browser.js              # lỗi đã biết của Chạy nhẹ, chạy trong Chrome ẩn; không có Chrome thì bỏ qua
 ```
 
 - `mergeReleaseNativeLibs` không chạy được trên máy cloud (thiếu phần CMake). Để kiểm đóng gói, dùng
   `:app:mergeReleaseAssets` và `:app:mergeReleaseJniLibFolders`.
 - Kiểm thử với bộ cài RTP thật chỉ chạy khi đặt `AGVN_RTP_DOWNLOADS` (xem `tai-rtp-rpg-maker.md`).
+- `node tools/agvn/tests/html_browser.js` chạy lại các lỗi đã biết của "Chạy nhẹ" trong Chrome hoặc Edge có sẵn trên máy,
+  ẩn, khoảng 20 giây. Máy không có trình duyệt thì nó báo bỏ qua.
 
 ## Những điều đã vấp, đừng vấp lại
 
