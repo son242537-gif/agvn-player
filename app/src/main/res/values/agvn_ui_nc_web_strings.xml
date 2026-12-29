@@ -41,6 +41,7 @@
     <string name="agvn_nc_move_yes">Mang theo</string>
     <string name="agvn_nc_move_no">Không mang</string>
     <string name="agvn_nc_move_done">Đã mang save theo.</string>
+    <string name="agvn_nc_move_part">Một số file của game không mang theo được. Mỗi bên vẫn dùng file riêng của mình.</string>
     <string name="agvn_nc_move_failed">Chưa mang được save. Save cũ vẫn còn nguyên.</string>
     <string name="agvn_nc_move_nowhere">Bản Windows chưa mở lần nào nên chưa nhận được save. Mở game bằng Windows một lần, rồi đổi cách chạy lại từ đầu.</string>
     <string name="agvn_nc_move_shared">Không mang save theo: ở bản Windows, một game khác trong thư viện lưu chung chỗ với game này, mang theo có thể làm lẫn save của hai game.</string>

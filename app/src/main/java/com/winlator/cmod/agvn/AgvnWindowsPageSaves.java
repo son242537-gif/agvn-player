@@ -7,7 +7,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -36,6 +35,7 @@ final class AgvnWindowsPageSaves {
     final boolean shared;
     private final boolean electron;
     private final String text;
+    private final AgvnPagePaths paths;
 
     /**
      * The game with first page {@code index}, and the Windows user folder {@code profile} it ran in, null for none; {@code
@@ -50,9 +50,11 @@ final class AgvnWindowsPageSaves {
         names = AgvnPageNames.of(text);
         String in = electron ? "AppData/Roaming/" : "AppData/Local/";
         boolean there = false;
-        if (profile != null) for (String name : names) there |= new File(profile, in + name).isDirectory();
+        if (profile != null) for (String name : names)
+            there |= new File(profile, in + name).isDirectory() || new File(profile, "Documents/" + name).isDirectory();
         if (there) taken.addAll(others.get());
         shared = names.removeIf(taken::contains) && names.isEmpty();
+        paths = new AgvnPagePaths(gameDir, index.getParentFile(), profile, electron, taken);
     }
 
     /** The folders whose "Local Storage" may be the game's. */
@@ -86,7 +88,7 @@ final class AgvnWindowsPageSaves {
         Map<String, File> files = files();
         boolean here = !page.isEmpty() || written.isDirectory(), differs = false, all = true;
         AgvnPageWritten own = new AgvnPageWritten(page, written, time);
-        for (Map.Entry<String, File> e : places(own).entrySet()) {
+        for (Map.Entry<String, File> e : paths.of(own).entrySet()) {
             boolean same = own.same(e.getKey(), e.getValue());
             all &= same;
             differs |= !same && e.getValue().isFile() && (!light || own.older(e.getKey(), e.getValue()));
@@ -108,16 +110,6 @@ final class AgvnWindowsPageSaves {
         return out;
     }
 
-    /** Where Windows has each of the files the page wrote, there or not. */
-    private Map<String, File> places(AgvnPageWritten own) throws IOException {
-        Map<String, File> out = new LinkedHashMap<>();
-        for (String path : own.paths()) {
-            File to = file(path);
-            if (to != null) out.put(path, to);
-        }
-        return out;
-    }
-
     /**
      * {@code values}, all the page has on "Chạy nhẹ", to Windows, beside what else is there; {@code written}: the folder of
      * the files it wrote there ({@link AgvnHtmlDisk}). False when Windows has no place for them: the game has never run
@@ -132,7 +124,7 @@ final class AgvnWindowsPageSaves {
         try (AgvnSaveCopy copy = new AgvnSaveCopy(); AgvnSaveCopy before = new AgvnSaveCopy()) {
             if (files) AgvnTyranoSav.write(storage, gameDir, copy);
             AgvnPageWritten own = new AgvnPageWritten(values, written, 0);
-            for (Map.Entry<String, File> e : places(own).entrySet()) {
+            for (Map.Entry<String, File> e : paths.of(own).entrySet()) {
                 if (own.same(e.getKey(), e.getValue())) continue;
                 if (e.getValue().isFile()) before.add(e.getValue(), new File(kept, e.getKey()));
                 own.add(e.getKey(), e.getValue(), copy);
@@ -145,26 +137,23 @@ final class AgvnWindowsPageSaves {
         return true;
     }
 
-    /**
-     * Where Windows has the file the game's scripts know as {@code path}: in the user folder, or the game's. Null for one
-     * that may not go there: in an app.asar, or in the place of a file of the game that is no save by its folder.
-     */
-    private File file(String path) throws IOException {
-        if ((path + "/").contains("/../")) return null;
-        if (path.startsWith("/AppData/")) {
-            String[] parts = path.split("/"); // "", AppData, Roaming, the game's name
-            return profile != null && !(parts.length > 3 && taken.contains(parts[3])) ? new File(profile, path.substring(1)) : null;
-        }
-        boolean pc = path.startsWith(AgvnElectronFiles.PREFIX + "/");
-        String in = pc ? path.substring(AgvnElectronFiles.PREFIX.length()) : path;
-        File root = pc ? gameDir : index.getParentFile(), to = AgvnHtmlFs.walk(root, in.replace("%", "%25"));
-        if (AgvnAsar.archiveOf(new File(root, in)) != null) return null;
-        return to == null ? new File(root, in.substring(1)) : to.isFile() && in.matches("(?i)/(?:www/)?(?:user)?sav[^/]*/.*") ? to : null;
+    /** {@link AgvnPagePaths#leaves}, of the files {@code page} wrote (the rest: {@link #step}). */
+    boolean leaves(Map<String, String> page, File written, long time, boolean light) throws IOException {
+        return paths.leaves(new AgvnPageWritten(page, written, time), light);
     }
 
     /** The files an Electron game's main script keeps in the Windows user folder, by their paths there. */
     Map<String, File> files() throws IOException {
         return electron && profile != null ? AgvnPageProfile.files(profile, names) : new TreeMap<>();
+    }
+
+    /**
+     * What a page that has nothing itself starts with ({@link #toLight}): nothing when it has files in {@code written}, as
+     * its player may have left the Windows saves there.
+     */
+    Map<String, String> first(File written) throws IOException {
+        return new AgvnPageWritten(Collections.emptyMap(), written, 0).paths().isEmpty()
+                ? toLight(read(), Collections.emptyMap(), 0, written) : Collections.emptyMap();
     }
 
     /**
@@ -175,22 +164,28 @@ final class AgvnWindowsPageSaves {
      */
     Map<String, String> toLight(Map<String, String> windows, Map<String, String> page, long time, File written) throws IOException {
         Map<String, String> out = new TreeMap<>(windows.isEmpty() ? page : windows); // none: only files, and it keeps what it has
+        Map<String, File> unread = new TreeMap<>(); // Windows' newer ones that the page would not find where they are
         for (Map.Entry<String, String> e : page.entrySet()) {
             if (!e.getKey().startsWith(AgvnHtmlDisk.PREFIX)) continue;
-            File there = file(e.getKey().substring(AgvnHtmlDisk.PREFIX.length()));
+            String path = e.getKey().substring(AgvnHtmlDisk.PREFIX.length());
+            File there = paths.of(path);
             if (there == null || there.lastModified() <= time) out.put(e.getKey(), e.getValue());
-            else out.remove(e.getKey());
+            else {
+                out.remove(e.getKey());
+                if (!paths.reads(path, there) && !new File(written, path).exists()) unread.put(path, there);
+            }
         }
         File kept = AgvnPageWritten.kept(written, "light");
         try (AgvnSaveCopy copy = new AgvnSaveCopy(); AgvnSaveCopy before = new AgvnSaveCopy()) {
-            for (Map.Entry<String, File> e : places(new AgvnPageWritten(Collections.emptyMap(), written, 0)).entrySet()) {
+            for (Map.Entry<String, File> e : paths.of(new AgvnPageWritten(Collections.emptyMap(), written, 0)).entrySet()) {
                 File own = new File(written, e.getKey()), there = e.getValue();
                 if (there.lastModified() <= own.lastModified() || FileUtils.contentEquals(there, own)) continue;
                 before.add(own, new File(kept, e.getKey()));
                 copy.add(there, own);
             }
+            for (Map.Entry<String, File> e : unread.entrySet()) copy.add(e.getValue(), new File(written, e.getKey()));
             for (Map.Entry<String, File> e : files().entrySet())
-                if (!new File(written, e.getKey()).exists() && !out.containsKey(AgvnHtmlDisk.PREFIX + "/" + e.getKey()))
+                if (!unread.containsKey("/" + e.getKey()) && !new File(written, e.getKey()).exists() && !out.containsKey(AgvnHtmlDisk.PREFIX + "/" + e.getKey()))
                     copy.add(e.getValue(), new File(written, e.getKey()));
             before.finish(false);
             copy.finish(false);

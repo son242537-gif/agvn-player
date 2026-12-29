@@ -19,9 +19,9 @@ import java.util.TreeSet;
 final class AgvnPageNames {
     private AgvnPageNames() {}
 
-    /** package.json of the game in {@code gameDir}, "" for none. */
+    /** package.json of the game in {@code gameDir}, also one the app unpacked ({@link AgvnWebPack}); "" for none. */
     static String json(File gameDir, boolean electron) {
-        String json = electron ? AgvnElectronGame.packageJson(gameDir) : AgvnNwjsGame.read(new File(gameDir, AgvnNwjsGame.PACKAGE));
+        String json = electron ? AgvnElectronGame.packageJson(gameDir) : AgvnNwjsGame.read(new File(AgvnWebPack.filesOf(gameDir), AgvnNwjsGame.PACKAGE));
         return json != null ? json : "";
     }
 

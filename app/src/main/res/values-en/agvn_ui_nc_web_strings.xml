@@ -41,6 +41,7 @@
     <string name="agvn_nc_move_yes">Bring them</string>
     <string name="agvn_nc_move_no">Leave them</string>
     <string name="agvn_nc_move_done">The saves came along.</string>
+    <string name="agvn_nc_move_part">Some of the game\'s files could not come along. Each side keeps using its own.</string>
     <string name="agvn_nc_move_failed">The saves could not be moved. The old saves are untouched.</string>
     <string name="agvn_nc_move_nowhere">The Windows version has never been opened, so it cannot take the saves yet. Open the game with Windows once, then change how it runs again.</string>
     <string name="agvn_nc_move_shared">The saves were not brought along: on Windows, another game in the library keeps its saves in the same place, and the two could get mixed up.</string>

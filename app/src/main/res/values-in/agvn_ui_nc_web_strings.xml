@@ -41,6 +41,7 @@
     <string name="agvn_nc_move_yes">Bawa</string>
     <string name="agvn_nc_move_no">Jangan bawa</string>
     <string name="agvn_nc_move_done">Save sudah dibawa.</string>
+    <string name="agvn_nc_move_part">Beberapa file game tidak bisa dibawa. Masing-masing versi tetap memakai file-nya sendiri.</string>
     <string name="agvn_nc_move_failed">Save belum bisa dibawa. Save lama tetap utuh.</string>
     <string name="agvn_nc_move_nowhere">Versi Windows belum pernah dibuka, jadi belum bisa menerima save. Buka game dengan Windows sekali, lalu ubah lagi cara menjalankannya dari awal.</string>
     <string name="agvn_nc_move_shared">Save tidak dibawa: di versi Windows, game lain di pustaka menyimpan di tempat yang sama dengan game ini, jadi save keduanya bisa tercampur.</string>
