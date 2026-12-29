@@ -28,7 +28,8 @@ rồi họ phải tự tìm tệp và tự chọn app để gửi. Nhiều ngư�
 5. Gửi không được: app nói lý do, nhắc tệp vẫn nằm ở Download, và có nút "Chia sẻ" để gửi cách khác. Không hỏi xóa.
 
 Lần cài đầu bị dừng thì dưới lý do cũng có nút "Gửi nhật ký", hộp "Chưa cài xong bộ chạy game" (sau "Cài lại Imagefs",
-hoặc khi bản mới nâng bộ hệ thống) cũng vậy. Nút này mở thẳng hộp ghi chú ở bước 3, không hỏi "Game đang bị gì?".
+hoặc khi bản mới nâng bộ hệ thống) cũng vậy. Nút này mở thẳng hộp ghi chú ở bước 3, không hỏi "Game đang bị gì?"; mã
+của các gói đã gửi nằm ở cuối hộp đó.
 Gói có thêm `cai-dat.txt`: mỗi lần cài ghi chỗ trống của máy, từng phần đã bung và lý do dừng. Khi người chơi chưa cho
 app quyền đọc tệp, gói nằm trong `Android/data/com.agvn.player/files` thay vì Download.
 
@@ -106,4 +107,5 @@ trạm mới vẫn chạy như trước (không hiện mã). App mới gửi t�
 8. Xoay ngang máy, mở hộp ghi chú, bật bàn phím: vẫn cuộn được để thấy nút gửi.
 9. "Chia sẻ" vẫn chạy như trước.
 10. Cài mới app trên máy còn trống dưới 2 GB: màn hình đầu nói app cần bao nhiêu và máy còn bao nhiêu. Chưa bấm "Cho
-    phép", bấm "Gửi nhật ký": hộp liệt kê `cai-dat.txt`, gửi được. Tắt mạng gửi lại: nút "Chia sẻ" mở được gói.
+    phép", bấm "Gửi nhật ký": hộp liệt kê `cai-dat.txt`, gửi được. Bấm "Gửi nhật ký" lần nữa: cuối hộp có mã vừa nhận.
+    Tắt mạng gửi lại: nút "Chia sẻ" mở được gói.

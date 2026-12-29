@@ -180,6 +180,11 @@ final class AgvnLogSend {
         String what = a.getString(R.string.agvn_logs_to_agvn_message, zip.getName(), listing(names(send), more));
         if (!left.isEmpty()) what += "\n\n" + a.getString(R.string.agvn_nc_logs_left_out, listing(left, more));
         text.setText(what);
+        if (problem.isEmpty()) new Thread(() -> { // the set-up screen: AgvnLogShare's box did not show the codes kept
+            String sent = AgvnLogCodes.recent(a);
+            if (!sent.isEmpty())
+                a.runOnUiThread(() -> text.append("\n\n" + a.getString(R.string.agvn_nc_log_codes, sent)));
+        }, "AgvnLogCodes").start();
         EditText note = new EditText(themed);
         note.setHint(R.string.agvn_logs_to_agvn_note);
         note.setFilters(new InputFilter[]{new InputFilter.LengthFilter(NOTE_CHARS)});

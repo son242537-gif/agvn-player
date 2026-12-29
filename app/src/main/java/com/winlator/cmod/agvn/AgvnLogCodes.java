@@ -13,8 +13,8 @@ import java.util.Properties;
  * The codes of the logs last sent to AGVN ({@link AgvnLogSent}), each with when it went and of which game. The code was
  * shown once and kept nowhere, while the send box says to give it to AGVN to have the log deleted; and a player who
  * turned the phone during the send in Big Picture, which is made anew then, never saw it. "Gửi nhật ký" shows them again
- * ({@link AgvnLogShare}). A file of its own: the "Chạy nhẹ" engines send from their own processes. Pure Java but the
- * Context.
+ * ({@link AgvnLogShare}; on the set-up screen {@link AgvnLogSend}). A file of its own: the "Chạy nhẹ" engines send from
+ * their own processes. Pure Java but the Context.
  */
 final class AgvnLogCodes {
     static final int KEPT = 5;

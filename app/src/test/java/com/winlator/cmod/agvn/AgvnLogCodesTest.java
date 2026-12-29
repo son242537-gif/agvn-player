@@ -43,7 +43,15 @@ public class AgvnLogCodesTest {
         int kept = send.indexOf("if (status == SENT) AgvnLogCodes.keep(a, code[0], gameName);");
         assertTrue(kept > send.indexOf("int status = post("));
         assertTrue(kept < send.indexOf("a.isDestroyed()", send.indexOf("int status = post(")));
-        assertTrue(source("AgvnLogShare").contains("activity.getString(R.string.agvn_nc_log_codes, sent)"));
+    }
+
+    /** The box with a new code says "Gửi nhật ký" shows it again: a game's first box, the set-up screen's only one. */
+    @Test
+    public void sendLogsShowsThemAgain() throws Exception {
+        String shown = ".getString(R.string.agvn_nc_log_codes, sent)", send = source("AgvnLogSend");
+        assertTrue(source("AgvnLogShare").contains(shown));
+        int asked = send.indexOf("if (problem.isEmpty()) new Thread(");
+        assertTrue(asked > send.indexOf("private static void confirm(") && send.indexOf(shown) > asked);
     }
 
     private static String source(String name) throws Exception {
