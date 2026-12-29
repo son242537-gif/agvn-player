@@ -106,11 +106,13 @@ public final class AgvnHtmlFiles {
         }
         String mime = mimeType(file.getName());
         boolean page = compatJs != null && (file.getName().equalsIgnoreCase("index.html") || file.getName().equalsIgnoreCase(entry));
-        if (page || AgvnHtmlResponse.checked(mime, file.length())) { // read whole: UTF-8 or not, and the page's script
+        boolean large = page && file.length() > AgvnHtmlAsar.MAX_PAGE; // a story kept in one file, its pictures too
+        if (!large && (page || AgvnHtmlResponse.checked(mime, file.length()))) { // read whole: UTF-8 or not, and the page's script
             byte[] bytes = FileUtils.read(file);
             if (bytes != null) return AgvnHtmlResponse.text(mime, page ? AgvnHtmlViewport.screenWide(root, bytes) : bytes, page);
         }
         try {
+            if (large) return AgvnHtmlResponse.largePage(mime, new java.io.FileInputStream(file));
             return AgvnHtmlResponse.file(mime, isText(mime) ? "UTF-8" : null, AgvnHtmlWrongKey.open(root, urlPath, file, standIn));
         } catch (IOException e) {
             return blocked();
