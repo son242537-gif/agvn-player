@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left, checking a game's files. -->
+<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left, checking a game's files, archives waiting in "Thêm game". -->
 <resources>
     <string name="agvn_nc_nen_left_title">Có phần giải nén dở</string>
     <!-- %1$s: the game's folder; %2$s: a size -->
@@ -32,4 +32,6 @@
     <!-- the notification when the player is in another app -->
     <string name="agvn_nc_nen_check_told_good">Đã kiểm tra xong: tệp của %1$s đủ và đúng.</string>
     <string name="agvn_nc_nen_check_told_bad">Đã kiểm tra xong: %1$s có %2$d tệp thiếu hoặc khác bản gốc. Chạm để mở AGVN Player.</string>
+    <!-- above the archives in Download that were offered and skipped, in "Thêm game" -->
+    <string name="agvn_nc_nen_waiting">Tệp nén chưa giải nén</string>
 </resources>

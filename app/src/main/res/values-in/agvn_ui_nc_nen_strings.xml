@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left, checking a game's files. -->
+<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left, checking a game's files, archives waiting in "Thêm game". -->
 <resources>
     <string name="agvn_nc_nen_left_title">Ada sisa ekstraksi</string>
     <string name="agvn_nc_nen_left_ask">Terakhir kali, ekstraksi \"%1$s\" berhenti di tengah jalan. Sisanya memakan %2$s dan tidak bisa dimainkan.\n\nEkstrak lagi, atau hapus untuk mengosongkan ruang?</string>
@@ -25,4 +25,5 @@
     <string name="agvn_nc_nen_check_stopped">Pemeriksaan dihentikan.</string>
     <string name="agvn_nc_nen_check_told_good">Pemeriksaan selesai: file %1$s lengkap dan sama dengan aslinya.</string>
     <string name="agvn_nc_nen_check_told_bad">Pemeriksaan selesai: %1$s punya %2$d file yang hilang atau berbeda. Ketuk untuk membuka AGVN Player.</string>
+    <string name="agvn_nc_nen_waiting">Arsip yang belum diekstrak</string>
 </resources>

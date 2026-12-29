@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left, checking a game's files. -->
+<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left, checking a game's files, archives waiting in "Thêm game". -->
 <resources>
     <string name="agvn_nc_nen_left_title">มีไฟล์ที่แตกค้างไว้</string>
     <string name="agvn_nc_nen_left_ask">ครั้งก่อนการแตกไฟล์ \"%1$s\" หยุดกลางคัน ส่วนที่ค้างอยู่ใช้พื้นที่ %2$s และเล่นไม่ได้\n\nจะแตกไฟล์ใหม่ หรือลบเพื่อเพิ่มพื้นที่ว่าง</string>
@@ -25,4 +25,5 @@
     <string name="agvn_nc_nen_check_stopped">หยุดตรวจแล้ว</string>
     <string name="agvn_nc_nen_check_told_good">ตรวจเสร็จแล้ว ไฟล์ของ %1$s ครบและตรงกับต้นฉบับ</string>
     <string name="agvn_nc_nen_check_told_bad">ตรวจเสร็จแล้ว %1$s มีไฟล์ที่ขาดหรือไม่ตรงกับต้นฉบับ %2$d ไฟล์ แตะเพื่อเปิด AGVN Player</string>
+    <string name="agvn_nc_nen_waiting">ไฟล์บีบอัดที่ยังไม่ได้แตก</string>
 </resources>

@@ -15,20 +15,22 @@ lại AGVN Player, app thấy tệp nén mới trong thư mục Download và m�
 - Tải game bằng trình duyệt, rồi mở lại AGVN Player.
 - Thư viện hiện hộp "Tệp nén mới trong Download": tên tệp, dung lượng, nút "Giải nén" và "Bỏ qua".
 - "Giải nén" chạy đúng như "Thêm từ tệp nén" (tệp có mật khẩu thì app thử các mật khẩu đã nhớ rồi tới chữ vừa chép,
-  không đúng mới hỏi; thấy game rồi mới hỏi có xóa tệp nén không). "Bỏ qua" thì app không hỏi lại về tệp đó; lúc khác vẫn
-  giải nén được ở "Thêm game" → "Thêm từ tệp nén".
+  không đúng mới hỏi; thấy game rồi mới hỏi có xóa tệp nén không). "Bỏ qua" thì app không hỏi lại về tệp đó; tệp nằm ở đầu
+  màn "Thêm game", mục "Tệp nén chưa giải nén", tới khi được giải nén.
+- "Thêm từ tệp nén" xếp tệp mới nhất lên đầu, trên các thư mục, kèm dung lượng và ngày.
 - Cách cũ vẫn còn: bấm vào tệp đã tải (hoặc thông báo của trình duyệt) rồi chọn AGVN Player.
 - Đang giải nén mà app bị tắt (vuốt tắt, hết pin): lần mở app sau hiện hộp "Có phần giải nén dở" kèm dung lượng, có nút
   "Giải nén lại" (khi tệp nén còn trong máy) và "Xóa". Đóng hộp thì app không hỏi lại về phần đó.
 
 ## Luật của phần này
 
-Mã: `AgvnNewArchives` (chọn tệp nào để mời, Java thuần), `AgvnNewArchive` (đọc Download, hộp hỏi). Test:
-`AgvnNewArchivesTest`.
+Mã: `AgvnNewArchives` (chọn tệp nào để mời, xếp thứ tự, Java thuần), `AgvnNewArchive` (đọc Download, hộp hỏi),
+`AgvnWaitingArchives` (tệp đã bỏ qua, ở màn "Thêm game"). Test: `AgvnNewArchivesTest`.
 
 - App chỉ đọc tên, dung lượng và giờ sửa của các tệp trong thư mục Download. Không dùng mạng.
 - Chỉ mời tệp nén (ZIP, RAR, 7z, tar) từ 16 MB trở lên; bộ nhiều phần tính là một, cộng dung lượng các phần.
 - Mỗi tệp chỉ mời một lần. Tệp người chơi đã tự giải nén (bấm vào tệp, hoặc "Thêm từ tệp nén") thì không mời.
+- Màn "Thêm game" chỉ hiện tệp đã mời mà chưa giải nén, hai tệp mới nhất (xoay ngang: một).
 - Chưa mời khi tệp vừa được ghi trong 5 giây qua, hoặc khi trình duyệt còn đang tải dở một tệp khác trong Download
   (tên kiểu `.crdownload`, `.part`, `.tmp`… mới ghi trong 10 phút), vì đó có thể là phần còn thiếu của cùng bộ.
 - Lần đầu app nhìn vào Download: tệp nén cũ hơn một ngày được coi là đã biết, không bao giờ mời. Tệp trong vòng một
@@ -43,8 +45,8 @@ Mã: `AgvnNewArchives` (chọn tệp nào để mời, Java thuần), `AgvnNewAr
 
 1. Tải một game bằng trình duyệt từ MediaFire hoặc Buzz. Mở AGVN Player: hộp "Tệp nén mới trong Download" hiện tên
    và dung lượng. Bấm "Giải nén": hỏi mật khẩu (đã chép sẵn mật khẩu thì không hỏi), giải nén, hiện màn cài đặt game.
-2. Tải một game khác, mở app, bấm "Bỏ qua". Thoát ra rồi mở lại app: không hỏi lại. "Thêm game" → "Thêm từ tệp nén"
-   vẫn thấy tệp đó.
+2. Tải một game khác, mở app, bấm "Bỏ qua". Thoát ra rồi mở lại app: không hỏi lại. "Thêm game": tệp đó nằm ở đầu màn,
+   chạm là giải nén, xong thì không còn ở đó. "Thêm từ tệp nén": tệp mới nhất nằm đầu, có dung lượng và ngày.
 3. Đang tải dở trong trình duyệt mà mở app: chưa hỏi. Tải xong, mở lại app: hỏi.
 4. Tải xong, bấm vào thông báo của trình duyệt và chọn AGVN Player (cách cũ): giải nén như trước, và app không hỏi
    thêm lần nữa về tệp đó.

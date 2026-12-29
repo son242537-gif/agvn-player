@@ -161,6 +161,7 @@ public final class AgvnUnpackDialog {
             } catch (Throwable t) { // never leaves the dialog up
                 error = new AgvnUnpackException(Reason.DAMAGED, null, 0, t);
             }
+            if (result != null) AgvnNewArchive.unpacked(app, archive);
             AgvnUnpack.Result unpacked = result;
             AgvnUnpackException failure = error;
             main.post(() -> {

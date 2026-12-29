@@ -1,7 +1,10 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn
 
+import android.content.Context
 import android.os.Environment
+import android.text.format.DateUtils
+import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -58,7 +61,8 @@ import java.io.File
  * này" scans the open folder. Tapping an .exe adds that very exe (any game, even one the scan does not pick); tapping
  * index.html, Game.ini or an RPG Maker archive adds the game of that folder, also a phone copy without an .exe.
  * With [archives] it is the picker of "Thêm từ tệp nén": it opens at [start] and lists downloaded archives instead, one
- * row per split archive ([AgvnArchiveKind.pickable]); there is nothing to scan.
+ * row per split archive ([AgvnNewArchives.archives]), the newest first and above the folders, with size and date; there
+ * is nothing to scan.
  */
 @Composable
 fun AgvnFolderBrowser(onBack: () -> Unit, onScan: (File) -> Unit, onPickFile: (File) -> Unit, archives: Boolean = false, start: File? = null) {
@@ -74,18 +78,19 @@ fun AgvnFolderBrowser(onBack: () -> Unit, onScan: (File) -> Unit, onPickFile: (F
     }
     BackHandler { if (current == null) onBack() else goUp() }
 
-    // (file, is a game file): folders first, then the .exe and other game files
-    val children by produceState<List<Pair<File, Boolean>>?>(null, path) {
+    // (file, is a game file, size and date of an archive): folders first, then the .exe and other game files
+    val children by produceState<List<Triple<File, Boolean, String?>>?>(null, path) {
         value = null
-        value = if (current == null) volumes.map { it to false } else withContext(Dispatchers.IO) {
+        value = if (current == null) volumes.map { Triple(it, false, null) } else withContext(Dispatchers.IO) {
             val files = current.listFiles { f -> !f.name.startsWith(".") } ?: emptyArray()
-            val dirs = files.filter { it.isDirectory }.sortedBy { AgvnGameTitle.searchKey(it.name) }
-            val picks = if (archives) {
-                AgvnArchiveKind.pickable(files.filter { it.isFile }.map { it.name }.toTypedArray()).map { File(current, it) }
+            val dirs = files.filter { it.isDirectory }.sortedBy { AgvnGameTitle.searchKey(it.name) }.map { Triple(it, false, null) }
+            if (archives) {
+                AgvnNewArchives.newestFirst(files.filter { it.isFile }.map { AgvnNewArchives.Entry(it.name, it.length(), it.lastModified()) })
+                    .map { Triple(File(current, it.name), true, archiveNote(context, it.total, it.latest)) } + dirs
             } else {
-                files.filter { it.isFile && (it.name.endsWith(".exe", ignoreCase = true) || AgvnLightGame.isGameFile(it.name)) }
-            }.sortedBy { AgvnGameTitle.searchKey(it.name) }
-            dirs.map { it to false } + picks.map { it to true }
+                dirs + files.filter { it.isFile && (it.name.endsWith(".exe", ignoreCase = true) || AgvnLightGame.isGameFile(it.name)) }
+                    .sortedBy { AgvnGameTitle.searchKey(it.name) }.map { Triple(it, true, null) }
+            }
         }
     }
     val shownPath = current?.let { dir ->
@@ -125,14 +130,14 @@ fun AgvnFolderBrowser(onBack: () -> Unit, onScan: (File) -> Unit, onPickFile: (F
                     )
                 } else if (list != null) {
                     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 4.dp)) {
-                        items(list, key = { it.first.absolutePath }) { (file, exe) ->
+                        items(list, key = { it.first.absolutePath }) { (file, exe, note) ->
                             val icon = when {
                                 exe -> if (archives) Icons.Outlined.FolderZip else Icons.Outlined.SportsEsports
                                 current != null -> Icons.Outlined.Folder
                                 file == internal -> Icons.Outlined.Smartphone
                                 else -> Icons.Outlined.SdStorage
                             }
-                            FolderRow(icon, if (current == null) volumeLabel(file) else file.name) {
+                            FolderRow(icon, if (current == null) volumeLabel(file) else file.name, note) {
                                 if (exe) onPickFile(file) else path = file.absolutePath
                             }
                         }
@@ -148,14 +153,22 @@ fun AgvnFolderBrowser(onBack: () -> Unit, onScan: (File) -> Unit, onPickFile: (F
     }
 }
 
+/** "1,2 GB · 28/12/2026, 14:05" of an archive: of all its parts, and when the last of them came. */
+internal fun archiveNote(context: Context, bytes: Long, time: Long): String = Formatter.formatShortFileSize(context, bytes) + " · " +
+    DateUtils.formatDateTime(context, time, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_NUMERIC_DATE or DateUtils.FORMAT_SHOW_YEAR or DateUtils.FORMAT_SHOW_TIME)
+
 @Composable
-private fun FolderRow(icon: ImageVector, label: String, onClick: () -> Unit) {
+internal fun FolderRow(icon: ImageVector, label: String, note: String?, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
-        Text(label, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (note == null) Text(label, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        else Column {
+            Text(label, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }

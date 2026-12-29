@@ -150,6 +150,7 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 5. Game có tệp `.sha256` đi kèm: để tệp đó cạnh thư mục game. Chạm bìa game → "Nâng cao" → "Kiểm tra tệp của game": "Tệp của
    game còn đủ". Xóa một tệp, sửa một tệp rồi kiểm lại: nêu đúng hai tệp đó. Đang kiểm mà sang app khác: có thông báo phần
    trăm, rồi kết quả.
+6. Tệp nén mới, tệp đã bỏ qua, trình chọn tệp nén: mục "Thử máy" ở `tep-nen-moi-trong-download.md`.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

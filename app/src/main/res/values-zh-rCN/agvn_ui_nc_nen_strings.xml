@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left, checking a game's files. -->
+<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left, checking a game's files, archives waiting in "Thêm game". -->
 <resources>
     <string name="agvn_nc_nen_left_title">有未完成的解压</string>
     <string name="agvn_nc_nen_left_ask">上次解压“%1$s”时中途停止了。留下的部分占用 %2$s，无法游玩。\n\n要重新解压，还是删除以释放空间？</string>
@@ -25,4 +25,5 @@
     <string name="agvn_nc_nen_check_stopped">已停止检查。</string>
     <string name="agvn_nc_nen_check_told_good">检查完成：%1$s 的文件完整，与原版一致。</string>
     <string name="agvn_nc_nen_check_told_bad">检查完成：%1$s 有 %2$d 个文件缺失或与原版不同。点按打开 AGVN Player。</string>
+    <string name="agvn_nc_nen_waiting">尚未解压的压缩包</string>
 </resources>
