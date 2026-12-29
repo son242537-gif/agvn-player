@@ -47,6 +47,7 @@ public final class AgvnRunModeDialog {
                 AppUtils.showToast(activity, activity.getString(
                         which == 0 ? R.string.agvn_runner_now_light : R.string.agvn_runner_now_windows));
                 if (onChanged != null) onChanged.run();
+                AgvnPageSaveMove.offer(activity, shortcut, which == 0);
             };
             // a Ren'Py 6 or 7 game back to Windows: its "Chạy nhẹ" saves do not go with it (AgvnRenpy7)
             if (which == 1 && AgvnRenpyPy2.canTry(AgvnEngineLogs.gameDir(shortcut))) savesStay(activity, change);

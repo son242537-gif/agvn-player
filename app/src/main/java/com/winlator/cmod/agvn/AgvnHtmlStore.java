@@ -12,6 +12,7 @@ import java.util.TreeMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Supplier;
 
 /**
  * window.{@value #NAME} of a page game that is no RPG Maker one (Tyrano, NW.js, Electron): its saves in a file
@@ -42,9 +43,11 @@ final class AgvnHtmlStore {
         this.file = file;
     }
 
-    /** For the game whose first page is {@code index}. */
-    static AgvnHtmlStore of(Context ctx, File index) {
-        return new AgvnHtmlStore(AgvnHtmlStoreFile.of(ctx, index));
+    /** For the game whose first page is {@code index}; {@code first}: what it starts with when it has never kept anything. */
+    static AgvnHtmlStore of(Context ctx, File index, Supplier<Map<String, String>> first) {
+        AgvnHtmlStoreFile file = AgvnHtmlStoreFile.of(ctx, index);
+        file.first = first;
+        return new AgvnHtmlStore(file);
     }
 
     /** The file the page is to take, or null when it goes on with what it has; {@code empty}: it has nothing. */

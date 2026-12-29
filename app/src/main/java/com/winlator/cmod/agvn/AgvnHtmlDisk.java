@@ -31,8 +31,9 @@ import java.util.function.Supplier;
  */
 final class AgvnHtmlDisk {
     static final String NAME = "AgvnDisk", FOLDER = "agvn-files";
-    /** Its folder in an exported zip ({@link AgvnSaveLocations.Location#zipPath}). */
-    static final String ZIP = "web-files";
+    static final String ZIP = "web-files"; // its folder in an exported zip
+    /** Of the page's storage: the key of a file it keeps there, and the start of one that is bytes (html-compat.js). */
+    static final String PREFIX = "agvn_fs:", BYTES = "\0agvn-b64:";
 
     private final File root;
     private final Supplier<File> place;
@@ -127,6 +128,11 @@ final class AgvnHtmlDisk {
         }
     }
 
+    /** The file whose text in the page's storage is {@code value}. */
+    static byte[] bytes(String value) {
+        return value.startsWith(BYTES) ? Base64.getDecoder().decode(value.substring(BYTES.length())) : value.getBytes(StandardCharsets.UTF_8);
+    }
+
     /** The file of the page's path {@code path}, there or not, found ignoring case; null for one that is no path here. */
     private File at(String path) {
         String inRoot = AgvnHtmlFiles.withoutRootName(root, path.replace("%", "%25"));
@@ -142,10 +148,7 @@ final class AgvnHtmlDisk {
         return at.equals(dir()) ? null : at;
     }
 
-    /**
-     * The answer for {@code urlPath} from here, or {@code game}'s when it is the game's: a file, its facts, or a folder's
-     * names, with those of the game.
-     */
+    /** The answer for {@code urlPath}, else {@code game}'s: a file, its facts, or a folder's names with the game's. */
     WebResourceResponse answer(String method, String urlPath, Supplier<WebResourceResponse> game) {
         if (urlPath == null || !used) return game.get();
         boolean asks = AgvnHtmlFs.handles(urlPath);

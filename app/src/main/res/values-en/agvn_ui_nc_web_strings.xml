@@ -35,4 +35,12 @@
     <string name="agvn_nc_main_save">The game saves with a part of its PC version, and the app has not turned that part on. Turning it on reloads the game from the start, and unsaved progress is lost.</string>
     <string name="agvn_nc_page_main">Also run the PC part of the game (still being tested). Choose this when the game does not open or does not save.</string>
     <string name="agvn_nc_page_files">Keep the files the game writes as real files (still being tested). Choose this when the game cannot save or does not show a picture it saved.</string>
+    <string name="agvn_nc_move_title">Bring the saves along?</string>
+    <string name="agvn_nc_move_light">The Windows version of this game has saves. Bring them to Lite Run? The saves in Lite Run now are kept as a separate file in the game folder.</string>
+    <string name="agvn_nc_move_windows">Bring the saves from Lite Run to the Windows version? The saves in the Windows version now are kept as a separate file in the game folder.</string>
+    <string name="agvn_nc_move_yes">Bring them</string>
+    <string name="agvn_nc_move_no">Leave them</string>
+    <string name="agvn_nc_move_done">The saves came along.</string>
+    <string name="agvn_nc_move_failed">The saves could not be moved. The old saves are untouched.</string>
+    <string name="agvn_nc_move_nowhere">The Windows version has never been opened, so it cannot take the saves yet. Open the game with Windows once, then change how it runs again.</string>
 </resources>

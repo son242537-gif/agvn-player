@@ -166,8 +166,21 @@ Anh Sơn quyết định ngày 02/10/2026:
       tới lần mở sau). Ngoài ra save trong trang là bản đúng, file chỉ ghi theo. File do nơi khác chép vào được giữ lại
       thành `agvn-page-save-<ngày giờ>.json` trước khi ghi đè: muốn dùng nó thì đổi lại tên cũ rồi "Nhập save".
     - Chưa có trong file: IndexedDB (localForage, Construct 3, game Unity hay Godot xuất ra web) và cookie. Trang có
-      IndexedDB thì "Xuất save" và "Nhập save" nói ra. Save của bản PC (`.sav` của Tyrano, file game Electron tự ghi)
-      chưa được đổi sang.
+      IndexedDB thì "Xuất save" và "Nhập save" nói ra.
+    - Đổi cách chạy thì save đi theo, sau bản 0.1.148 (`AgvnPageSaveMove`, `AgvnWindowsPageSaves`). Bên kia chưa có save
+      thì app tự mang sang; đã có thì hỏi, và save bị thay được giữ thành file riêng trong thư mục game
+      (`agvn-page-save-<ngày giờ>.json`, `agvn-windows-save-<ngày giờ>.json`). Game chưa lưu gì ở Chạy nhẹ thì lần mở đầu
+      lấy save bản Windows, dù cách chạy được đổi ở đâu.
+      - Đọc và ghi được: localStorage của NW.js (`AppData/Local/<tên>/User Data/Default`, hoặc `--user-data-dir`) và
+        Electron (`AppData/Roaming/<tên>`), dạng LevelDB (`AgvnLevelDb`) hay SQLite của bản cũ (`AgvnOldChromeStore`);
+        `.sav` cạnh file .exe của Tyrano có `configSave=file`; file script chính của game Electron ghi ở
+        `AppData/Roaming/<tên>` (cần bật phần của bản máy tính, `AgvnHtmlMainPart`); file game ghi bằng `fs`.
+      - Ghi sang Windows chỉ thêm một file `.log` vào LevelDB, không sửa file nào có sẵn. Game phải từng mở bằng Windows
+        một lần thì mới có chỗ ghi; chưa thì app nói ra. `.sav` thì không cần.
+      - "Nhập save" nhận `.sav` của Tyrano (`<tên>_tyrano_data.sav`, `_sf.sav`...) chép từ máy tính.
+      - Save của JoiPlay: file nằm trong thư mục game (`save/`, `.sav`) đọc được như trên. localStorage của JoiPlay nằm
+        trong vùng riêng của app đó, Android không cho app khác đọc, nên chưa mang sang được.
+      - Test: `AgvnChromeStoreTest`, `AgvnWindowsPageSavesTest`.
     - Thư mục game chép về từ điện thoại có file này: bỏ nó ra trước khi đóng gói cho khách, không thì máy của khách lấy
       save của người thử.
   - File game HTML tự ghi bằng `fs` của Node (hình một plugin lưu lại, dữ liệu riêng), sau bản 0.1.148 (`AgvnHtmlDisk`,
@@ -1201,7 +1214,7 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   với `on`, `enterFullscreen`, `setAlwaysOnTop`, `reload`..., `nw.App.manifest` đọc `package.json`, `nw.Screen`), cho
   script gọi thẳng `nw` mà không hỏi. Game MV và Tyrano không có `nw` như trước. Save: localStorage của trang, hay file
   ghi qua `fs` (cũng vào localStorage), được chép ra `agvn-page-save.json` (xem "Save, Nhập save và Xuất save" ở phần
-  chung). Save của bản Windows hay JoiPlay (`save/`, `savedata/`) chưa được chuyển sang.
+  chung, cả cách mang save của bản Windows sang). File trong `save/`, `savedata/` của thư mục game thì `fs` đọc thẳng.
 - **`nw.Window.open` (29/12/2026):** trước đây không có, game gọi tới là lỗi "is not a function". Điện thoại chỉ có một
   cửa sổ, nên trang được mở thay chỗ trang đang chạy khi game tự rời cửa sổ của mình trong 10 giây: đóng hoặc ẩn nó
   (`close`, `hide`, `window.close`), hay `package.json` để nó ẩn (`"show": false`) và nó mở trang kia ngay lúc đầu, như

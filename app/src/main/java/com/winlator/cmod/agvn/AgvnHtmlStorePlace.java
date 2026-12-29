@@ -16,7 +16,8 @@ import java.util.regex.Pattern;
 final class AgvnHtmlStorePlace {
     /** Its folder in an exported zip ({@link AgvnSaveLocations.Location#zipPath}): saves that only "Chạy nhẹ" reads. */
     static final String ZIP = "web";
-    private static final Pattern FILE = Pattern.compile(Pattern.quote(AgvnHtmlStoreFile.NAME));
+    /** Also a Tyrano game's saves of a PC, which the page takes once they are put there ({@link AgvnTyranoSav#into}). */
+    private static final Pattern FILE = Pattern.compile(Pattern.quote(AgvnHtmlStoreFile.NAME) + "|(?i:" + AgvnTyranoSav.FILES + ")");
 
     private AgvnHtmlStorePlace() {}
 

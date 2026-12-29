@@ -35,4 +35,12 @@
     <string name="agvn_nc_main_save">游戏靠电脑版的一个部分来存档，而应用还没有开启它。开启后游戏会从头重新加载，未存档的进度会丢失。</string>
     <string name="agvn_nc_page_main">同时运行电脑版的部分（测试中）。游戏打不开或无法存档时选择。</string>
     <string name="agvn_nc_page_files">把游戏写出的文件存成真实文件（测试中）。游戏无法存档或不显示自己保存的图片时选择。</string>
+    <string name="agvn_nc_move_title">要带上存档吗？</string>
+    <string name="agvn_nc_move_light">这个游戏的 Windows 版有存档。要带到轻量运行吗？轻量运行现有的存档会另存为游戏文件夹里的一个单独文件。</string>
+    <string name="agvn_nc_move_windows">要把轻量运行的存档带到 Windows 版吗？Windows 版现有的存档会另存为游戏文件夹里的一个单独文件。</string>
+    <string name="agvn_nc_move_yes">带上</string>
+    <string name="agvn_nc_move_no">不带</string>
+    <string name="agvn_nc_move_done">存档已带过去。</string>
+    <string name="agvn_nc_move_failed">存档没能带过去。原来的存档完好无损。</string>
+    <string name="agvn_nc_move_nowhere">Windows 版还从未打开过，所以暂时收不了存档。请先用 Windows 打开游戏一次，再从头更改运行方式。</string>
 </resources>

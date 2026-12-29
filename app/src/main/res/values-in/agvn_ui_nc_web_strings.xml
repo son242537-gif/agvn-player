@@ -35,4 +35,12 @@
     <string name="agvn_nc_main_save">Game menyimpan lewat bagian dari versi PC, dan aplikasi belum mengaktifkannya. Jika diaktifkan, game dimuat ulang dari awal dan progres yang belum disimpan akan hilang.</string>
     <string name="agvn_nc_page_main">Jalankan juga bagian versi PC (masih dicoba). Pilih jika game tidak bisa dibuka atau tidak bisa menyimpan.</string>
     <string name="agvn_nc_page_files">Simpan file yang ditulis game sebagai file asli (masih dicoba). Pilih jika game tidak bisa menyimpan atau tidak menampilkan gambar yang sudah disimpannya.</string>
+    <string name="agvn_nc_move_title">Bawa save-nya?</string>
+    <string name="agvn_nc_move_light">Versi Windows game ini punya save. Bawa ke Mode Ringan? Save yang sekarang ada di Mode Ringan disimpan sebagai file terpisah di folder game.</string>
+    <string name="agvn_nc_move_windows">Bawa save dari Mode Ringan ke versi Windows? Save yang sekarang ada di versi Windows disimpan sebagai file terpisah di folder game.</string>
+    <string name="agvn_nc_move_yes">Bawa</string>
+    <string name="agvn_nc_move_no">Jangan bawa</string>
+    <string name="agvn_nc_move_done">Save sudah dibawa.</string>
+    <string name="agvn_nc_move_failed">Save belum bisa dibawa. Save lama tetap utuh.</string>
+    <string name="agvn_nc_move_nowhere">Versi Windows belum pernah dibuka, jadi belum bisa menerima save. Buka game dengan Windows sekali, lalu ubah lagi cara menjalankannya dari awal.</string>
 </resources>

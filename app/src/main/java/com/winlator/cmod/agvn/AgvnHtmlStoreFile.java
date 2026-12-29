@@ -24,6 +24,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.LongConsumer;
 import java.util.function.LongSupplier;
+import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -52,6 +53,8 @@ final class AgvnHtmlStoreFile {
     private final LongSupplier last;
     private final LongConsumer note;
     private File dir;
+    /** Gives the saves of the game's Windows version ({@link AgvnPageSaveMove#first}); null: not asked for. */
+    Supplier<Map<String, String>> first;
 
     AgvnHtmlStoreFile(File gameDir, File agvnPlayer, LongSupplier last, LongConsumer note) {
         this.gameDir = gameDir;
@@ -77,6 +80,28 @@ final class AgvnHtmlStoreFile {
         new File(dir, TAKE).createNewFile();
     }
 
+    /** The page has {@code values} from its next start; the file that is in {@code dir} is kept under a name of its own. */
+    static void put(File dir, Map<String, String> values) throws IOException {
+        synchronized (LOCK) {
+            File file = new File(dir, NAME);
+            if (file.isFile()) aside(file);
+            keep(file, values);
+            changed(dir);
+        }
+    }
+
+    /** {@code values} in {@code file}, a new one as the app writes them. */
+    static void keep(File file, Map<String, String> values) throws IOException {
+        File part = new File(file.getPath() + AgvnSaveCopy.PART);
+        file.getParentFile().mkdirs();
+        try {
+            write(part, System.currentTimeMillis(), AgvnPageData.json(values));
+            AgvnSaveCopy.replace(part, file);
+        } finally {
+            part.delete();
+        }
+    }
+
     /** What the page is to take now, or null; {@code empty}: it has nothing, and the game has not run yet. */
     String forPage(boolean empty) {
         synchronized (LOCK) {
@@ -85,6 +110,10 @@ final class AgvnHtmlStoreFile {
                 if (!mark.isFile()) {
                     if (!empty) return null;
                     if (!file.isFile()) fetch(file);
+                    if (!file.isFile() && first != null && last.getAsLong() == NONE) {
+                        Map<String, String> windows = first.get();
+                        if (!windows.isEmpty()) put(dir, windows);
+                    }
                     if (!file.isFile()) return null;
                     changed(dir); // until the page has all of it: a part would pass for the whole at its next start
                 }

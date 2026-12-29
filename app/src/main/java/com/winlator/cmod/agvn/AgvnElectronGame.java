@@ -59,14 +59,22 @@ public final class AgvnElectronGame {
         return null;
     }
 
+    /** package.json of {@code gameDir}'s Electron app, or null. */
+    static String packageJson(File gameDir) {
+        File resources = child(gameDir, "resources"), app = resources != null ? child(resources, "app") : null;
+        if (app != null && app.isDirectory()) return read(child(app, "package.json"), AgvnNwjsGame.MAX_PACKAGE);
+        File packed = resources != null ? child(resources, "app.asar") : null;
+        AgvnAsar asar = packed != null && packed.isFile() ? AgvnAsar.of(packed) : null;
+        return asar != null ? asar.text("package.json", AgvnNwjsGame.MAX_PACKAGE) : null;
+    }
+
     /** The main script of {@code gameDir}'s Electron app, as a file (inside its app.asar for a packed one); null for none. */
     static File main(File gameDir) {
         File resources = child(gameDir, "resources"), app = resources != null ? child(resources, "app") : null;
         boolean folder = app != null && app.isDirectory();
         File packed = resources != null && !folder ? child(resources, "app.asar") : null;
         AgvnAsar asar = packed != null && packed.isFile() ? AgvnAsar.of(packed) : null;
-        String json = folder ? read(child(app, "package.json"), AgvnNwjsGame.MAX_PACKAGE)
-                : asar != null ? asar.text("package.json", AgvnNwjsGame.MAX_PACKAGE) : null;
+        String json = packageJson(gameDir);
         if (json == null) return null;
         String main = AgvnElectronMain.mainOf(json);
         for (String name : new String[]{main, main + ".js", main + "/index.js"}) { // as Node looks for it

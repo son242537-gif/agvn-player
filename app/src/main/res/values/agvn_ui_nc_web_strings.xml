@@ -35,4 +35,12 @@
     <string name="agvn_nc_main_save">Game nhờ một phần của bản máy tính để lưu, mà app chưa bật phần đó. Bật lên thì game nạp lại từ đầu, đoạn chơi chưa lưu sẽ mất.</string>
     <string name="agvn_nc_page_main">Chạy thêm phần của bản máy tính (đang thử). Chọn khi game không mở được hoặc không lưu được.</string>
     <string name="agvn_nc_page_files">Lưu file game ghi ra thành file thật (đang thử). Chọn khi game không lưu được hoặc không hiện hình nó đã lưu.</string>
+    <string name="agvn_nc_move_title">Mang save theo?</string>
+    <string name="agvn_nc_move_light">Bản Windows của game có save. Mang sang Chạy nhẹ? Save đang có ở Chạy nhẹ được giữ thành một file riêng trong thư mục game.</string>
+    <string name="agvn_nc_move_windows">Mang save từ Chạy nhẹ sang bản Windows? Save đang có ở bản Windows được giữ thành một file riêng trong thư mục game.</string>
+    <string name="agvn_nc_move_yes">Mang theo</string>
+    <string name="agvn_nc_move_no">Không mang</string>
+    <string name="agvn_nc_move_done">Đã mang save theo.</string>
+    <string name="agvn_nc_move_failed">Chưa mang được save. Save cũ vẫn còn nguyên.</string>
+    <string name="agvn_nc_move_nowhere">Bản Windows chưa mở lần nào nên chưa nhận được save. Mở game bằng Windows một lần, rồi đổi cách chạy lại từ đầu.</string>
 </resources>

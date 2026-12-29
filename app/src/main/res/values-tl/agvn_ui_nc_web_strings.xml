@@ -35,4 +35,12 @@
     <string name="agvn_nc_main_save">Nagse-save ang laro gamit ang isang bahagi ng bersyon nito sa PC, at hindi pa iyon naka-on sa app. Kapag in-on, magre-reload ang laro mula sa simula at mawawala ang hindi pa na-save.</string>
     <string name="agvn_nc_page_main">Patakbuhin din ang bahaging pang-PC ng laro (sinusubukan pa). Piliin kapag hindi mabuksan o hindi makapag-save ang laro.</string>
     <string name="agvn_nc_page_files">Itago bilang totoong file ang mga file na isinusulat ng laro (sinusubukan pa). Piliin kapag hindi makapag-save ang laro o hindi nito maipakita ang larawang na-save nito.</string>
+    <string name="agvn_nc_move_title">Dalhin ang mga save?</string>
+    <string name="agvn_nc_move_light">May mga save ang bersyong Windows ng larong ito. Dalhin sa Magaang Takbo? Ang mga save na nasa Magaang Takbo ngayon ay itatago bilang hiwalay na file sa folder ng laro.</string>
+    <string name="agvn_nc_move_windows">Dalhin ang mga save mula Magaang Takbo papunta sa bersyong Windows? Ang mga save na nasa bersyong Windows ngayon ay itatago bilang hiwalay na file sa folder ng laro.</string>
+    <string name="agvn_nc_move_yes">Dalhin</string>
+    <string name="agvn_nc_move_no">Huwag dalhin</string>
+    <string name="agvn_nc_move_done">Nadala na ang mga save.</string>
+    <string name="agvn_nc_move_failed">Hindi nadala ang mga save. Buo pa rin ang mga dating save.</string>
+    <string name="agvn_nc_move_nowhere">Hindi pa nabubuksan ang bersyong Windows kaya hindi pa ito makatanggap ng save. Buksan ang laro gamit ang Windows nang isang beses, saka palitan ulit ang paraan ng pagtakbo mula sa simula.</string>
 </resources>

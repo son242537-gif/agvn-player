@@ -129,7 +129,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         if (compatJs != null && !frameJs.isEmpty()) compatJs = frameJs + "\n" + compatJs; // before the engine's scripts
         compatJs = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-offline.js") + (compatJs != null ? compatJs : "");
         if (!rpgMaker) { // first of all; a Tyrano page gets it too, as it changes nothing there
-            store = AgvnHtmlStore.of(this, index);
+            store = AgvnHtmlStore.of(this, index, () -> AgvnPageSaveMove.first(this, index));
             compatJs = com.winlator.cmod.core.FileUtils.readString(this, AgvnHtmlStore.SCRIPT) + compatJs;
         }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -346,7 +346,12 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     void switchToWindows() {
         Intent intent = AgvnHtmlGame.toWindows(this, EXTRA_INDEX_PATH);
         toWindows = intent != null;
-        if (intent != null) startActivity(intent);
+        if (intent == null || store == null) leaveFor(intent);
+        else AgvnPageSaveMove.leaving(this, new File(getIntent().getStringExtra(EXTRA_INDEX_PATH)), store, () -> leaveFor(intent));
+    }
+
+    private void leaveFor(Intent windows) {
+        if (windows != null) startActivity(windows);
         finish();
     }
 

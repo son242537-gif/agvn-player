@@ -47,7 +47,7 @@ final class AgvnHtmlStoreVisit {
         if (index == null || AgvnHtmlStorePlace.rpgMaker(index)) return "";
         String host = AgvnHtmlGame.hostFor(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), index);
         String page = "<!DOCTYPE html><script>" + FileUtils.readString(ctx, AgvnHtmlStore.SCRIPT) + THEN + "</script>";
-        AgvnHtmlStore store = AgvnHtmlStore.of(ctx, index);
+        AgvnHtmlStore store = AgvnHtmlStore.of(ctx, index, null);
         AgvnHtmlStoreVisit visit = new AgvnHtmlStoreVisit();
         Handler main = new Handler(Looper.getMainLooper());
         main.post(() -> visit.open(ctx.getApplicationContext(), "https://" + host + "/", page, store));

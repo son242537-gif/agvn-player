@@ -35,4 +35,12 @@
     <string name="agvn_nc_main_save">เกมบันทึกผ่านส่วนหนึ่งของเวอร์ชันคอมพิวเตอร์ ซึ่งแอปยังไม่ได้เปิดใช้ ถ้าเปิดใช้ เกมจะโหลดใหม่ตั้งแต่ต้น และส่วนที่เล่นโดยยังไม่ได้บันทึกจะหายไป</string>
     <string name="agvn_nc_page_main">เปิดใช้ส่วนของเวอร์ชันคอมพิวเตอร์ด้วย (กำลังทดลอง) เลือกเมื่อเกมเปิดไม่ได้หรือบันทึกไม่ได้</string>
     <string name="agvn_nc_page_files">เก็บไฟล์ที่เกมเขียนเป็นไฟล์จริง (กำลังทดลอง) เลือกเมื่อเกมบันทึกไม่ได้หรือไม่แสดงภาพที่เกมบันทึกไว้</string>
+    <string name="agvn_nc_move_title">นำเซฟไปด้วยไหม</string>
+    <string name="agvn_nc_move_light">เกมเวอร์ชัน Windows มีเซฟอยู่ นำมาที่โหมดเบาไหม เซฟที่มีอยู่ในโหมดเบาจะถูกเก็บเป็นไฟล์แยกในโฟลเดอร์เกม</string>
+    <string name="agvn_nc_move_windows">นำเซฟจากโหมดเบาไปที่เวอร์ชัน Windows ไหม เซฟที่มีอยู่ในเวอร์ชัน Windows จะถูกเก็บเป็นไฟล์แยกในโฟลเดอร์เกม</string>
+    <string name="agvn_nc_move_yes">นำไปด้วย</string>
+    <string name="agvn_nc_move_no">ไม่นำไป</string>
+    <string name="agvn_nc_move_done">นำเซฟมาแล้ว</string>
+    <string name="agvn_nc_move_failed">ยังนำเซฟไปไม่ได้ เซฟเดิมยังอยู่ครบ</string>
+    <string name="agvn_nc_move_nowhere">ยังไม่เคยเปิดเวอร์ชัน Windows จึงยังรับเซฟไม่ได้ เปิดเกมด้วย Windows หนึ่งครั้ง แล้วเปลี่ยนวิธีรันใหม่ตั้งแต่ต้น</string>
 </resources>
