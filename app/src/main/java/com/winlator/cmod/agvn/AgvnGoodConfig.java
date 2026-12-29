@@ -152,6 +152,8 @@ public final class AgvnGoodConfig {
         for (Map.Entry<String, String> e : now.entrySet()) state.setProperty(GOOD + e.getKey(), e.getValue());
         state.setProperty(HAS_GOOD, "1");
         state.remove(TRIED);
+        AgvnAutoRules.forget(state);
+        AgvnGoodParts.good(state);
         if (AgvnProfileSwitch.canGoBack(state)) state.setProperty(AgvnProfileSwitch.WELL, "1");
     }
 

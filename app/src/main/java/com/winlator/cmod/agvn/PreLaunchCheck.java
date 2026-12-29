@@ -42,7 +42,7 @@ public final class PreLaunchCheck {
     }
 
     private static void checks(Activity activity, Shortcut shortcut, String runner, Runnable launch) {
-        applyUeConfig(activity, shortcut);
+        if (!AgvnGameMove.asked(shortcut)) applyUeConfig(activity, shortcut); // else in the environment it moves to
         int pool = parseInt(shortcut.getExtra(AgvnGameImporter.EXTRA_TEXTURE_POOL, "0"));
         long requiredMb = RamGuard.getRequiredRamMb(runner, pool);
         AgvnPowerSave.ask(activity, () ->

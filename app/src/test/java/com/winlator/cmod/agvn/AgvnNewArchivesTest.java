@@ -110,6 +110,37 @@ public class AgvnNewArchivesTest {
         assertEquals("G.7z.001", offered(numbered, NONE));
     }
 
+    private static String names(List<AgvnNewArchives.Entry> files) {
+        StringBuilder out = new StringBuilder();
+        for (AgvnNewArchives.Entry e : files) out.append(e.name).append(' ');
+        return out.toString().trim();
+    }
+
+    @Test
+    public void thePickerListsTheNewestFirst() {
+        long part = 10L << 20;
+        List<AgvnNewArchives.Entry> files = folder(file("b.zip", GB, 9 * HOUR), file("Bo.part1.rar", part, 5 * HOUR),
+                file("anh.jpg", GB, MIN), file("Bo.part2.rar", part, 2 * HOUR), file("C.7z", GB, 3 * HOUR),
+                file("A.zip", GB, 9 * HOUR), file("nho.zip", 5, 4 * HOUR));
+        List<AgvnNewArchives.Entry> sorted = AgvnNewArchives.newestFirst(files);
+        assertEquals("a set counts from its last part; the same time: by name", "Bo.part1.rar C.7z nho.zip A.zip b.zip", names(sorted));
+        assertEquals("the size shown is all of the set", 2 * part, sorted.get(0).total);
+        assertEquals("and its date the last part's", NOW - 2 * HOUR, sorted.get(0).latest);
+    }
+
+    @Test
+    public void whatWasSkippedWaitsWhileItsFileIsThere() {
+        long part = 10L << 20;
+        List<AgvnNewArchives.Entry> files = folder(file("Cu.zip", GB, 9 * HOUR), file("Bo.part1.rar", part, 5 * HOUR),
+                file("Bo.part2.rar", part, 2 * HOUR), file("Chua hoi.zip", GB, MIN));
+        assertEquals("", names(AgvnNewArchives.waiting(files, NONE)));
+        Set<String> offered = new HashSet<>(Arrays.asList(AgvnNewArchives.key("Cu.zip", GB), AgvnNewArchives.key("Bo.part1.rar", part),
+                AgvnNewArchives.key("Da xoa.zip", GB)));
+        assertEquals("Bo.part1.rar Cu.zip", names(AgvnNewArchives.waiting(files, offered)));
+        files.set(0, file("Cu.zip", GB + 5, MIN)); // another file under that name: offered on its own
+        assertEquals("Bo.part1.rar", names(AgvnNewArchives.waiting(files, offered)));
+    }
+
     @Test
     public void whatIsKnownStaysBounded() {
         Set<String> known = new HashSet<>();

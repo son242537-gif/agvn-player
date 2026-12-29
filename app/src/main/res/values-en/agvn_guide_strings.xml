@@ -12,9 +12,9 @@
     <string-array name="agvn_guide_add_steps">
         <item>Downloaded the game as a ZIP, RAR or 7z file? No need to extract it yourself. Tap + in the library, pick \"Add from an archive\", then tap the file (usually in Download). If you open the app right after a download, it asks whether to extract the file.</item>
         <item>If the app asks for a password, enter the one shown on the game\'s download page. For an archive split into parts, first download every part into the same folder.</item>
-        <item>Once it is extracted, the app shows the game\'s settings. Tap \"Import\": the game goes into the library, with on-screen keys and Graphics that suit your phone.</item>
+        <item>Once it is extracted, the app shows the game\'s settings. Tap \"Add\": the game goes into the library, with on-screen keys and Graphics that suit your phone.</item>
         <item>Game already extracted (a folder with the game\'s .exe, not a setup installer)? Put the whole folder in AGVN or Download, in internal storage or on the SD card. Don\'t put it in Documents: the app doesn\'t look there.</item>
-        <item>Then tap +: the app finds the game (if you see two choices, pick \"Add a game already on the phone\"). Tap the game under \"Not added\", then tap \"Import\".</item>
+        <item>Then tap +: the app finds the game (if you see two choices, pick \"Add a game already on the phone\"). Tap the game under \"Not added\", then tap \"Add\".</item>
         <item>Game somewhere else? Tap \"Pick another folder\", open the folder with the game, then tap \"Scan this folder\". The app remembers that folder for next time.</item>
         <item>If the app says it can\'t read storage: tap \"Grant access\", then turn on Allow access to manage all files (Android 11 and up) or go to Permissions → Storage → Allow (Android 9, 10).</item>
     </string-array>

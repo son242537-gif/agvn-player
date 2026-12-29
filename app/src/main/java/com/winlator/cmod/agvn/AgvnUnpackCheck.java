@@ -24,7 +24,7 @@ import java.util.function.IntConsumer;
  * {@link AgvnGameScanner} finds none, the player is told what the archive held instead ({@link AgvnUnpackedKind}): the
  * Android version (an .apk, installed like any app, not added here), archives inside the archive (the one the player
  * agrees to or picks is unpacked too, with the same password tried first, and what lies beside it stays; the others are
- * offered again while no game is found, {@link Offer}), the macOS or Linux version, or nothing the app knows.
+ * offered again while no game is found, {@link Offer}), the macOS or Linux version, an installer, or nothing the app knows.
  */
 final class AgvnUnpackCheck {
     private static final String TAG = "AGVN";
@@ -127,6 +127,9 @@ final class AgvnUnpackCheck {
                 break;
             case OTHER_OS:
                 dialog.setTitle(R.string.agvn_unpacked_other_os_title).setMessage(a.getString(R.string.agvn_unpacked_other_os, what.system, place));
+                break;
+            case INSTALLER:
+                dialog.setTitle(R.string.agvn_nc_installer_title).setMessage(AgvnInstaller.words(a, what.file));
                 break;
             default:
                 if (next == null) return false;

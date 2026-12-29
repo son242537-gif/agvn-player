@@ -106,7 +106,7 @@ public final class AgvnProfileUpdate {
     }
 
     /** The library reads its games again; false when the app is out of sight, where it does by itself once back. */
-    private static boolean reload(MainActivity a) {
+    static boolean reload(MainActivity a) {
         if (a.isFinishing() || a.isDestroyed() || a.getSupportFragmentManager().isStateSaved()) return false;
         a.navigateToMainDestination(R.id.main_menu_shortcuts);
         return true;

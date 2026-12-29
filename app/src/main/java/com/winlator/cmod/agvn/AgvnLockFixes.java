@@ -23,7 +23,10 @@ import java.util.Locale;
  *   order (TSO) on, and still rewrites.</li>
  *   <li>esync-off: Wine waits and locks through its own server instead of esync (WINEESYNC=0). Its cost: a game with
  *   many threads spends more time waiting.</li>
+ *   <li>unity-gc-off: a Unity game that stands still as it starts, without its garbage collector ({@link AgvnUnityGc}).</li>
  * </ul>
+ * Two more of FEX's, for code it would not run, are {@link AgvnSmcFix}'s.
+ * And start-again, which sets nothing: the game that stood still only starts once more ({@link AgvnStartHang}).
  */
 final class AgvnLockFixes {
     static final String ORDER = "emulator-order", ESYNC = "esync-off";
@@ -50,15 +53,24 @@ final class AgvnLockFixes {
                 return "0".equals(env.get(WINEESYNC)) ? null
                         : new AgvnFixes.Fix(id, a.getString(R.string.agvn_fix_esync_off), "0");
             }
+            case AgvnUnityGc.FIX:
+                return AgvnUnityGc.fix(a, s);
+            case AgvnSmcFix.OFF:
+            case AgvnSmcFix.FULL:
+                return AgvnSmcFix.make(a, s, id);
+            case AgvnStartHang.FIX:
+                return AgvnStartHang.fix(a);
             default:
-                return null;
+                return AgvnTurnipChips.make(a, s, id); // a fault of Turnip's on some chips
         }
     }
 
     /** Does {@code fix} on the game's environment; false when it is not one of these. The caller saves. */
     static boolean apply(Shortcut s, AgvnFixes.Fix fix) {
-        String name = ORDER.equals(fix.id) ? HALF_BARRIER : ESYNC.equals(fix.id) ? WINEESYNC : null;
-        if (name == null) return false;
+        String name = ORDER.equals(fix.id) ? HALF_BARRIER : ESYNC.equals(fix.id) ? WINEESYNC
+                : AgvnUnityGc.FIX.equals(fix.id) ? AgvnUnityGc.VAR
+                : AgvnSmcFix.is(fix.id) ? AgvnSmcFix.VAR : null;
+        if (name == null) return AgvnTurnipChips.apply(s, fix);
         s.putExtra("envVars", withVar(s.getExtra("envVars"), name, fix.to));
         return true;
     }

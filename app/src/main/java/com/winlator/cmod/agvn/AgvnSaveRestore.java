@@ -8,7 +8,6 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.winlator.cmod.R;
 import com.winlator.cmod.container.Shortcut;
-import com.winlator.cmod.core.GameSaveManager;
 
 import java.io.File;
 import java.io.IOException;
@@ -17,69 +16,43 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * "Khôi phục" in the two screens that show a game's backups. One tap used to write the newest zip over the saves being
- * played, for good. Now it says first which save takes the place of which, by their dates; the saves that go are kept
- * (AgvnSavePutBack), and the same question offers them back ("Lấy lại save đã thay"), which can be undone the same way.
+ * "Khôi phục" of one of the copies in "Save của game". One tap used to write the newest zip over the saves being played, for
+ * good. Now it says first which save takes the place of which, by their dates; the saves that go are kept
+ * (AgvnSavePutBack), and are in the same list then, so this can be undone the same way.
  */
 public final class AgvnSaveRestore {
-    /** What is asked about: the zip to put back, and when the saves there are were last written. */
-    private static final class Question {
-        File zip, kept;
-        boolean undo;
-        AgvnSavePutBack game;
-        long last;
-    }
-
     private AgvnSaveRestore() {}
 
-    /** True when there are saves that were kept as others took their place, by a change of Wine too: no backup is needed. */
-    public static boolean undoable(Shortcut shortcut) {
-        return AgvnSaveBackups.latestKept(GameSaveManager.getGameDir(shortcut)) != null;
-    }
-
     /**
-     * Asks, then restores; {@code done} once it is over, on the main thread, however it ends: the screen's button waits for
-     * it, as a second tap while the saves are being read asked twice, and the second restore hid the saves of the first.
+     * Asks, then puts {@code zip} back; {@code done} once it is over, on the main thread, however it ends: the screen's
+     * buttons wait for it, as a second tap while the saves are being read asked twice, and the second restore hid the saves
+     * of the first.
      */
-    public static void ask(Activity activity, Shortcut shortcut, Runnable done) {
-        ask(activity, shortcut, false, done);
-    }
-
-    /** {@code undo}, and without a backup: the zip is the saves kept when others took their place. */
-    private static void ask(Activity activity, Shortcut shortcut, boolean undo, Runnable done) {
+    public static void ask(Activity activity, Shortcut shortcut, File zip, Runnable done) {
+        long[] last = new long[1];
         AgvnSaveDialogs.read(activity, () -> {
             AgvnHtmlStoreVisit.copy(activity, shortcut); // what the page has now is to be kept too
-            File dir = GameSaveManager.getGameDir(shortcut), backup = AgvnSaveBackups.latest(dir);
-            Question q = new Question();
-            q.kept = AgvnSaveBackups.latestKept(dir);
-            q.undo = undo || backup == null;
-            q.zip = q.undo ? q.kept : backup;
-            q.game = AgvnSaveDialogs.game(shortcut);
-            if (q.zip != null) q.last = q.game.lastPlayed(q.zip);
-            return q;
-        }, q -> {
-            if (q.zip == null) { // deleted since the screen was opened
-                done.run();
-                return;
-            }
-            String then = date(q.undo ? q.game.saved : q.zip.lastModified());
-            String now = q.last > 0 ? date(q.last) : activity.getString(R.string.agvn_nc_luu_no_save);
-            String back = q.game.found ? activity.getString(R.string.agvn_nc_luu_restore_back) : AgvnSaveDialogs.unsure(activity, q.game);
-            String text = q.undo ? activity.getString(R.string.agvn_nc_luu_undo_ask, then, now)
+            AgvnSavePutBack game = AgvnSaveDialogs.game(shortcut);
+            last[0] = game.lastPlayed(zip);
+            return game;
+        }, game -> {
+            boolean undo = AgvnSaveBackups.kept(zip.getName());
+            String then = date(undo ? game.saved : zip.lastModified());
+            String now = last[0] > 0 ? date(last[0]) : activity.getString(R.string.agvn_nc_luu_no_save);
+            String back = game.found ? activity.getString(R.string.agvn_nc_luu_restore_back) : AgvnSaveDialogs.unsure(activity, game);
+            String text = undo ? activity.getString(R.string.agvn_nc_luu_undo_ask, then, now)
                     : activity.getString(R.string.agvn_nc_luu_restore_ask, then, now, back);
-            if (q.undo ? AgvnSaveBackups.newer(q.zip, q.game.saved, q.last) : q.last > q.zip.lastModified())
-                text += activity.getString(q.undo ? R.string.agvn_nc_luu_undo_older : R.string.agvn_nc_luu_restore_older);
-            if (q.game.strangers) text += activity.getString(R.string.agvn_nc_luu_restore_strangers);
-            AlertDialog.Builder dialog = new AlertDialog.Builder(activity)
-                    .setTitle(q.undo ? R.string.agvn_nc_luu_undo_title : R.string.agvn_nc_luu_restore_title)
+            if (undo ? AgvnSaveBackups.newer(zip, game.saved, last[0]) : last[0] > zip.lastModified())
+                text += activity.getString(undo ? R.string.agvn_nc_luu_undo_older : R.string.agvn_nc_luu_restore_older);
+            if (game.strangers) text += activity.getString(R.string.agvn_nc_luu_restore_strangers);
+            new AlertDialog.Builder(activity)
+                    .setTitle(undo ? R.string.agvn_nc_luu_undo_title : R.string.agvn_nc_luu_restore_title)
                     .setMessage(text)
-                    .setPositiveButton(q.undo ? R.string.agvn_nc_luu_undo_yes : R.string.agvn_ui_library_restore,
-                            (d, w) -> restore(activity, shortcut, q.zip, done))
+                    .setPositiveButton(undo ? R.string.agvn_nc_luu_undo_yes : R.string.agvn_ui_library_restore,
+                            (d, w) -> restore(activity, shortcut, zip, done))
                     .setNegativeButton(R.string.agvn_cancel, (d, w) -> done.run())
-                    .setOnCancelListener(d -> done.run());
-            if (!q.undo && q.kept != null)
-                dialog.setNeutralButton(R.string.agvn_nc_luu_undo, (d, w) -> ask(activity, shortcut, true, done));
-            dialog.show();
+                    .setOnCancelListener(d -> done.run())
+                    .show();
         }, done);
     }
 
@@ -103,8 +76,8 @@ public final class AgvnSaveRestore {
         }, done);
     }
 
-    /** As the backup's own date is shown beside the button. */
-    private static String date(long time) {
+    /** A day and a time, as everywhere in "Save của game". */
+    static String date(long time) {
         return new SimpleDateFormat("dd MMM yyyy • HH:mm", Locale.getDefault()).format(new Date(time));
     }
 }

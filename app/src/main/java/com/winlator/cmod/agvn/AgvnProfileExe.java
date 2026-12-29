@@ -40,7 +40,7 @@ public final class AgvnProfileExe {
      * entry changed with nothing to say, or null when nothing changed. The caller saves the shortcut.
      */
     static String atLaunch(Shortcut s, AgvnProfile p, File gameDir) {
-        if (GameExeResolver.Engine.UNREAL.name().equals(s.getExtra(AgvnGameImporter.EXTRA_ENGINE))) return null;
+        if (!heard(s.getExtra(AgvnGameImporter.EXTRA_ENGINE), s.getExtra(AgvnExeChoice.EXTRA_CHOSEN))) return null;
         File entry = AgvnHtmlGame.exeIn(s.file);
         String to = follow(p.exe, gameDir, entry), now = s.getExtra(EXTRA);
         if (to == null) {
@@ -49,6 +49,11 @@ public final class AgvnProfileExe {
         if (to.equals(now)) return null;
         s.putExtra(EXTRA, to.isEmpty() ? null : to);
         return to.isEmpty() ? "" : "ghi exe = " + p.exe + ", nay chạy " + to + " thay cho " + entry.getName();
+    }
+
+    /** False for an Unreal game, and for one the player has start with another exe ({@code chosen}): that is not undone. */
+    static boolean heard(String engine, String chosen) {
+        return !GameExeResolver.Engine.UNREAL.name().equals(engine) && chosen.isEmpty();
     }
 
     private static String clear(Shortcut s) {

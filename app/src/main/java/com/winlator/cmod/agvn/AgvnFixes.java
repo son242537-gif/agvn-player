@@ -29,20 +29,21 @@ import java.util.Set;
 final class AgvnFixes {
     /** Fixes that change no game setting: offered every time. */
     private static final List<String> ALWAYS = Arrays.asList("send-logs", "power-save-settings", "app-settings",
-            AgvnOldEntry.FIX, AgvnProfileUpdate.FIX);
+            AgvnOldEntry.FIX, AgvnProfileUpdate.FIX, AgvnWineRtp.FIX);
     /** Fixes of Wine's settings: none of them changes a "Chạy nhẹ" game. */
     private static final List<String> WINE_ONLY = Arrays.asList("restore-good", "reset", "dxvk-other", "dxvk-old", "dxvk-arm64ec",
             "driver-other", "wined3d", "godot-renderer", "godot-angle", "godot-undo", "render-gmem", "render-auto",
-            "emulator-stable", "emulator-fast", "wincomponent", "wrapper-constants", "wrapper-clip", "wine-mono",
-            "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
-            "bcn-full", AgvnBcnLayer.FIX, "bcn-cpu", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off",
-            "raw-mouse", "ue-wait",
+            AgvnUnityGc.FIX, AgvnGoodParts.FIX,
+            "emulator-stable", "emulator-fast", AgvnBox64Spin.FIX, "wincomponent", "wrapper-constants", "wrapper-clip", "wine-mono",
+            AgvnWineRtp.FIX, "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
+            "bcn-full", AgvnBcnLayer.FIX, "bcn-cpu", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", "ue-wait",
             AgvnExe64.FIX, AgvnExeMain.FIX, AgvnDllProxy.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
-            AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX, "unity-gfx-direct",
-            AgvnFexNew.FIX, AgvnMemoryType.FIX_OPAQUE, AgvnMemoryType.FIX_AHB, AgvnSarek.ID);
+            AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX, AgvnLargeAddress.LESS,
+            AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH, AgvnSmcFix.OFF, AgvnSmcFix.FULL,
+            "unity-gfx-direct", AgvnFexNew.FIX, AgvnMemoryType.FIX_OPAQUE, AgvnMemoryType.FIX_AHB, AgvnSarek.ID);
     /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
-    private static final List<String> TO_LIGHT = Arrays.asList(
+    static final List<String> TO_LIGHT = Arrays.asList(
             "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);
     static final String SYSTEM = "System";
 
@@ -78,11 +79,12 @@ final class AgvnFixes {
     static List<Fix> applicable(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Set<String> tried,
             Properties state) {
         List<Fix> fixes = new ArrayList<>();
-        for (String id : AgvnTurnipTiles.order(a, s, finding)) {
+        for (String id : AgvnGpuLost.order(a, s, finding, AgvnTurnipTiles.order(a, s, finding))) {
             if (tried.contains(id) && !ALWAYS.contains(id)) continue;
             Fix fix = make(a, s, finding, state, id);
             if (fix != null) fixes.add(fix);
         }
+        AgvnFixMemory.order(a, finding.id(), fixes); // what ended this problem on this phone before comes first
         // the settings of the same game's other entry (AgvnGameTwin), for a problem settings may fix: first when that
         // entry ran well with them, else before "send-logs"
         boolean windows = !AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER));
@@ -97,6 +99,10 @@ final class AgvnFixes {
         // has run well with the new ones: a problem that comes later is not theirs
         Fix undo = changesSettings(finding.fixes()) ? AgvnProfileUpdate.fix(a, state) : null;
         if (undo != null) fixes.add(AgvnProfileSwitch.ranWell(state) ? end(fixes) : 0, undo);
+        // the app was updated since the game ran well: the parts from before it first (AgvnGoodParts), whatever it shows
+        Fix parts = windows && !tried.contains(AgvnGoodParts.FIX) && changesSettings(finding.fixes())
+                && !finding.fixes().contains(AgvnGoodParts.FIX) ? AgvnGoodParts.fix(a, s, state) : null;
+        if (parts != null) fixes.add(0, parts);
         return fixes;
     }
 
@@ -111,7 +117,7 @@ final class AgvnFixes {
      * a broken file: "Gửi nhật ký" alone, or "Chạy nhẹ") is not one another entry's settings fix (audit of 20/11/2026).
      */
     static boolean changesSettings(List<String> ids) {
-        for (String id : ids) if (!ALWAYS.contains(id) && !TO_LIGHT.contains(id)) return true;
+        for (String id : ids) if (!ALWAYS.contains(id) && !TO_LIGHT.contains(id) && !id.equals(AgvnStartHang.FIX)) return true;
         return false;
     }
 
@@ -136,10 +142,16 @@ final class AgvnFixes {
         return null;
     }
 
-    private static Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Properties state, String id) {
+    /** Pure: fix {@code id} can change a game that runs with {@code runner}: "Chạy nhẹ" reads no setting of Wine's. */
+    static boolean fits(String id, String runner) {
+        return !AgvnHtmlGame.isLight(runner)
+                || !WINE_ONLY.contains(id) && (!id.startsWith("quality-") || AgvnHtmlGame.RUNNER_RENPY.equals(runner));
+    }
+
+    static Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Properties state, String id) {
         String runner = s.getExtra(AgvnHtmlGame.EXTRA_RUNNER);
         boolean light = AgvnHtmlGame.isLight(runner);
-        if (light && (WINE_ONLY.contains(id) || id.startsWith("quality-") && !AgvnHtmlGame.RUNNER_RENPY.equals(runner))) return null;
+        if (!fits(id, runner)) return null;
         if (TO_LIGHT.contains(id) && (light || AgvnRunMode.saysWindows(AgvnRenpyWine.profile(s)))) return null;
         if (TO_LIGHT.contains(id) && AgvnRunMode.lightFailed(a, s)) return null; // it left there over an error
         switch (id) {
@@ -150,12 +162,14 @@ final class AgvnFixes {
             case "rgss-frameskip":
                 return AgvnHtmlGame.RUNNER_RGSS.equals(runner) && !AgvnRgssFiles.frameSkip(a, s)
                         ? new Fix(id, a.getString(R.string.agvn_fix_rgss_frameskip), "1") : null;
-            case AgvnLargeAddress.FIX: // a 32-bit game out of memory: 4 GB of addresses instead of 2
-                return AgvnLargeAddress.fix(a, s);
+            case AgvnLargeAddress.FIX: case AgvnLargeAddress.LESS: // a 32-bit game's addresses: 4 GB again, or 2 GB
+                return AgvnLargeAddress.fix(a, s, id);
             case AgvnMediaFoundation.FIX: // a movie that needs Steam's converter: Wine's old media source plays it
                 return AgvnMediaFoundation.fix(a, s);
             case AgvnGpuAlloc.FIX: // the driver refused memory it could export: DXVK makes shared textures plain ones
                 return AgvnGpuAlloc.fix(a, s);
+            case AgvnWineRtp.FIX: // an RPG Maker game whose RTP the phone lacks: from its maker
+                return AgvnWineRtp.fix(a, s);
             case AgvnMemoryType.FIX_OPAQUE: // a 32-bit game's memory, asked of the driver in another way
             case AgvnMemoryType.FIX_AHB:
                 return AgvnMemoryType.fix(a, s, finding, id);
@@ -189,6 +203,8 @@ final class AgvnFixes {
                         AgvnGoodConfig.asRun(now, s.container)).isEmpty()
                         ? new Fix(id, a.getString(R.string.agvn_fix_restore_good), null) : null;
             }
+            case AgvnGoodParts.FIX:
+                return AgvnGoodParts.fix(a, s, state);
             case "reset":
                 return s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR).isEmpty() ? null : new Fix(id, a.getString(R.string.agvn_fix_reset), null);
             case "quality-down":

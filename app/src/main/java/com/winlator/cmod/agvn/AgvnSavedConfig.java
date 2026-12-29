@@ -58,6 +58,18 @@ final class AgvnSavedConfig {
         return FileUtils.writeString(fileFor(root, gameDir), out.toString());
     }
 
+    /** {@code from} is {@code to} now: what was saved for a game in it is found for its new folder. */
+    static void moved(File root, File from, File to) {
+        File[] files = root.listFiles((dir, name) -> name.endsWith(".txt"));
+        if (files != null) for (File file : files) {
+            String text = FileUtils.readString(file);
+            int end = text.indexOf('\n');
+            String now = end > 0 && text.startsWith(PATH) ? AgvnFollowGames.path(text.substring(PATH.length(), end), from, to) : null;
+            File there = now != null ? fileFor(root, new File(now)) : file;
+            if (!there.equals(file) && FileUtils.writeString(there, PATH + now + text.substring(end))) file.delete();
+        }
+    }
+
     /** The settings saved for {@code gameDir} with exe {@code exe} (relative to it); empty when none or another exe. */
     static Map<String, String> load(File root, File gameDir, String exe) {
         Map<String, String> out = new LinkedHashMap<>();

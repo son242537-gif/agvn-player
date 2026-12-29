@@ -71,7 +71,7 @@ final class AgvnWinKeyCard {
         String mark = shortcut.getExtra(AgvnKeyCard.EXTRA);
         if (mark.isEmpty() || activity.isFinishing() || activity.isDestroyed()) return;
         boolean held = held();
-        if (AgvnKeyCard.due(mark, AgvnSessionTrack.showedFrames(), held) && !busy()) {
+        if (AgvnKeyCard.due(mark, AgvnSessionTrack.bigWindowSeen(), held) && !busy()) {
             show(true);
             shortcut.putExtra(AgvnKeyCard.EXTRA, AgvnKeyCard.after(held));
             shortcut.saveData();

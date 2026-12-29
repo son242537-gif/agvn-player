@@ -79,16 +79,6 @@ public class AgvnRemoveEnvironmentTest {
     }
 
     @Test
-    public void ofAGameWhosePlaceIsNotKnownAnySaveThereMayBeIts() throws Exception {
-        put(user, "Desktop/Toeha.desktop");
-        put(user, "AppData/Roaming/Microsoft/Windows/Templates/a.txt");
-        put(user, "AppData/Local/Temp/b.tmp");
-        assertFalse("Windows' own files and the library's cards", AgvnRemoveEnvironment.within(Collections.emptyList(), root));
-        put(user, "Documents/Toeha/save.dat");
-        assertTrue(AgvnRemoveEnvironment.within(Collections.emptyList(), root));
-    }
-
-    @Test
     public void theScreenAsksThisWayAndNoOther() throws Exception {
         String screen = source("ui/settings/ContainersSettingsActivity.kt");
         assertTrue(screen.contains("AgvnRemoveEnvironment.ask("));

@@ -30,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,8 +52,10 @@ import com.winlator.cmod.R
 fun AgvnAddGameScreen(
     entries: List<AgvnImportEntry>?,
     onClose: () -> Unit,
+    onAdded: Runnable,
     onRescan: () -> Unit,
     onPick: (AgvnImportEntry) -> Unit,
+    onAddAll: (List<AgvnImportEntry>) -> Unit,
     onPickFolder: () -> Unit,
     onPickArchive: () -> Unit,
     onPickExe: () -> Unit
@@ -81,11 +84,12 @@ fun AgvnAddGameScreen(
                 Spacer(Modifier.height(10.dp))
                 SearchField(query, { query = it }, Modifier.fillMaxWidth())
             }
+            AgvnWaitingArchives(entries, onAdded, onRescan)
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 when {
                     entries == null -> Message(stringResource(R.string.agvn_import_scanning), loading = true)
                     entries.isEmpty() -> EmptyState(onRescan)
-                    else -> GameList(entries.filter { AgvnGameTitle.matches(it.title, query) }, query, icons, onPick)
+                    else -> GameList(entries.filter { AgvnGameTitle.matches(it.title, query) }, query, icons, onPick, onAddAll)
                 }
             }
             AgvnAddGameActions(landscape, onPickFolder, onPickArchive, onPickExe)
@@ -109,7 +113,13 @@ private fun SearchField(query: String, onChange: (String) -> Unit, modifier: Mod
 }
 
 @Composable
-private fun GameList(visible: List<AgvnImportEntry>, query: String, icons: HashMap<String, ImageBitmap?>, onPick: (AgvnImportEntry) -> Unit) {
+private fun GameList(
+    visible: List<AgvnImportEntry>,
+    query: String,
+    icons: HashMap<String, ImageBitmap?>,
+    onPick: (AgvnImportEntry) -> Unit,
+    onAddAll: (List<AgvnImportEntry>) -> Unit
+) {
     if (visible.isEmpty()) {
         Message(stringResource(R.string.agvn_add_no_match, query.trim()))
         return
@@ -119,7 +129,12 @@ private fun GameList(visible: List<AgvnImportEntry>, query: String, icons: HashM
     val unsure = visible.filter { it.existing == null && it.unsure }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (fresh.isNotEmpty()) {
-            item(key = "h-new") { SectionHeader(stringResource(R.string.agvn_add_section_new, fresh.size)) }
+            item(key = "h-new") {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) { SectionHeader(stringResource(R.string.agvn_add_section_new, fresh.size)) }
+                    if (fresh.count { it.sure } > 1) TextButton(onClick = { onAddAll(fresh) }) { Text(stringResource(R.string.agvn_nc_add_all)) }
+                }
+            }
             items(fresh, key = { it.key }) { AgvnAddGameRow(it, icons) { onPick(it) } }
         }
         if (added.isNotEmpty()) {

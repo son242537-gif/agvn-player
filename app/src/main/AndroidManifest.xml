@@ -416,6 +416,13 @@
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
             android:exported="false" />
 
+        <!-- AGVN: a game started by its home-screen icon or Big Picture moves to its new Wine before its screen opens (agvn/AgvnGameMove) -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnMoveActivity"
+            android:theme="@style/AgvnTranslucent"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
+            android:exported="false" />
+
         <activity
             android:name="com.winlator.cmod.XrActivity"
             android:theme="@style/AppThemeFullscreen"

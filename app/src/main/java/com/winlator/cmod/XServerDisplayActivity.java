@@ -70,7 +70,6 @@ import com.winlator.cmod.core.AppUtils;
 import com.winlator.cmod.core.DefaultVersion;
 import com.winlator.cmod.core.EnvVars;
 import com.winlator.cmod.core.FileUtils;
-import com.winlator.cmod.core.GameSaveManager;
 import com.winlator.cmod.core.GPUInformation;
 import com.winlator.cmod.core.KeyValueSet;
 import com.winlator.cmod.core.OnExtractFileListener;
@@ -333,6 +332,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
             finish();
             return;
         }
+        if (com.winlator.cmod.agvn.AgvnMoveActivity.stop(this)) { // AGVN: a game that is to run on the other Wine moves first
+            finish();
+            return;
+        }
         AppUtils.hideSystemUI(this);
         AppUtils.keepScreenOn(this);
 
@@ -468,6 +471,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         }
         com.winlator.cmod.agvn.AgvnControls.applyDefault(this, shortcut);
         com.winlator.cmod.agvn.AgvnQuality.upgrade(shortcut);
+        com.winlator.cmod.agvn.AgvnAutoStart.atLaunch(this, shortcut); // AGVN: what the app starts or tries by itself
 
         taskAffinityMask = (short) ProcessHelper.getAffinityMask(container.getCPUList(true));
         taskAffinityMaskWoW64 = (short) ProcessHelper.getAffinityMask(container.getCPUListWoW64(true));
@@ -622,16 +626,13 @@ public class XServerDisplayActivity extends AppCompatActivity {
         xServer.windowManager.addOnWindowModificationListener(new WindowManager.OnWindowModificationListener() {
             @Override
             public void onUpdateWindowContent(Window window) {
-                if (agvnStartup != null && window.isApplicationWindow()) agvnStartup.onWindowUpdate(); // AGVN: the game draws
-                com.winlator.cmod.agvn.AgvnSessionTrack.onWindowUpdate(window.getWidth(), window.getHeight(), // AGVN: its own window?
-                        xServer.screenInfo.width, xServer.screenInfo.height, window.isApplicationWindow());
+                com.winlator.cmod.agvn.AgvnOwnWindow.drew(window, xServer, agvnStartup); // AGVN: the game draws, or Wine's desktop
                 if (!winStarted[0] && window.isApplicationWindow()) {
                     if (!simulateTouchScreen) {
                         xServerView.setCursorVisible(true);
                     }
                     preloaderDialog.closeOnUiThread();
                     winStarted[0] = true;
-                    com.winlator.cmod.agvn.AgvnLaunchSteps.window(); // AGVN
                 }
 
                 if (frameRatingWindowId == window.id) {
@@ -765,6 +766,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
                         com.winlator.cmod.agvn.AgvnElectra.noLock());
                 com.winlator.cmod.agvn.AgvnLaunchSteps.done("registry, phông"); // AGVN
                 extractGraphicsDriverFiles();
+                com.winlator.cmod.agvn.AgvnGoodParts.launched(this, shortcut, this.graphicsDriverConfig.get("version"), // AGVN: what it runs with
+                        dxwrapper.contains("dxvk") ? this.dxwrapperConfig.get("version") : "");
                 com.winlator.cmod.agvn.AgvnLaunchSteps.done("driver đồ họa"); // AGVN
                 changeWineAudioDriver();
                 applyGameRefreshRateUnlock();
@@ -1030,14 +1033,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
             if (debugDialog != null) debugDialog.flush();
             if (shortcut != null) com.winlator.cmod.agvn.AgvnDoctor.afterGame(this, shortcut); // AGVN: what went wrong, if anything
             if (shortcut != null) com.winlator.cmod.agvn.AgvnSessionLog.finish(this, com.winlator.cmod.agvn.AgvnSessionLog.closedText());
-            if (shortcut != null && GameSaveManager.shouldAutoBackup(this, shortcut)) {
-                GameSaveManager.BackupResult saveResult = GameSaveManager.backup(shortcut, true);
-                if (saveResult.ok) {
-                    Log.i("GameSaveManager", "Auto backup completed: " + saveResult.fileCount + " files");
-                } else {
-                    Log.w("GameSaveManager", "Auto backup skipped/failed: " + saveResult.error);
-                }
-            }
 
             preloaderDialog.closeOnUiThread();
             runOnUiThread(() -> AppUtils.restartApplication(getApplicationContext()));
@@ -1186,6 +1181,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 wineInfo.path != null ? new File(wineInfo.path, "share/wine/fonts") : null, imageFs.getRootDir());
         if (com.winlator.cmod.agvn.AgvnMidiBank.apply(this, container, imageFs.getRootDir())) // AGVN: instruments for
             containerDataChanged = true; // DirectMusic's MIDI music
+        com.winlator.cmod.agvn.AgvnWineRtp.apply(container, shortcut); // AGVN: RPG Maker finds the RTP the phone has
 
         if (shortcut != null)
             startupSelection = shortcut.getExtra("startupSelection", String.valueOf(container.getStartupSelection()));

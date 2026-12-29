@@ -59,8 +59,8 @@ Ghi chú từng mục:
     mặc định tắt.
 - **A3:** MTool sửa giá trị này lúc game đọc tệp. AGVN ghi vào `Game.ini` lúc mở game thì là đổi cài đặt của game, như
   người chơi tự chọn trong `Config.exe`. Chỉ nên làm khi toàn màn hình của Wolf thật sự lỗi trên AGVN: cần một nhật ký.
-- **A4:** biến `WINE_LARGE_ADDRESS_AWARE=1` có trong Wine của AGVN (đã kiểm chuỗi trong `ntdll.so`). Mời trong hộp
-  "Game hết RAM" cho game 32-bit, cạnh nút "exe 64-bit".
+- **A4:** Wine của AGVN cho sẵn mọi game 32-bit 4 GB địa chỉ, không cần đặt `WINE_LARGE_ADDRESS_AWARE=1` (đọc mã máy của
+  `ntdll.so` ngày 29/12/2026). Xem mục "Game 32-bit: Wine của app cho sẵn 4 GB địa chỉ" trong `tu-sua-loi.md`.
 - **A6:** Ren'Py 8.5.3 gốc thoát hẳn khi không lấy được tiêu điểm, và biên dịch lại mọi `.rpy` nếu `.rpyc` của bản
   Ren'Py khác. Phải tự viết trong `app/src/main/renpy/main.py`, không chép bản vá của họ. Giới hạn bộ đệm theo RAM
   máy như GVNVH thì trái luật "sửa cho mọi máy"; xả đệm khi RAM trống thật sự thấp thì không trái.

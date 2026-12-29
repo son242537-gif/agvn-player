@@ -21,7 +21,7 @@ def apk(files, seal=b""):
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as z:
         for name, data, packed in files:
-            z.writestr(name, data, zipfile.ZIP_DEFLATED if packed else zipfile.ZIP_STORED)
+            z.writestr(zipfile.ZipInfo(name), data, zipfile.ZIP_DEFLATED if packed else zipfile.ZIP_STORED)
         z.fp.write(seal)
         z.start_dir = z.fp.tell()
     return laid(out.getvalue())
