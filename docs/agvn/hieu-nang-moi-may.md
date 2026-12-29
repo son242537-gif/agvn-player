@@ -218,7 +218,7 @@ giải nén ảnh BCn (driver tự làm). Nút và hình của chính app vẫn 
 
 Làm gói: tải `mali-panvk-27.0.0-devel-r11.zip` (4 652 438 byte) ở trang phát hành v1.7.0 của dự án, rồi
 `python scripts/agvn/turnip/make-driver-part.py mali <tệp>`. Script so SHA-256 với `pins.txt`, ra `panvk-mali-1.7.0.zip`. **Thử trên
-một máy G57 và một máy G610 trước khi đăng** (`phieu-thu-may.md`, mục 15): dự án chỉ nói về app giả lập khác, chưa ai chứng minh
+một máy G57 và một máy G610 trước khi đăng** (`phieu-thu-may.md`, mục 15): chưa ai chứng minh
 game Windows đang đen màn sẽ mở được. Đăng như Turnip, ghi hai số vào `AgvnParts.PANVK`. Máy G610 mà hỏng thì bỏ `610` khỏi
 `AgvnDriverParts.PANVK` rồi mới đăng.
 
