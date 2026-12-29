@@ -31,7 +31,8 @@ final class AgvnGameVersions {
     private static final Pattern VERSION = Pattern.compile("v\\d+([._]\\d+)*[a-z]?|\\d+([._]\\d+)+[a-z]?");
 
     /** Titles from a folder that a packer or the phone named. */
-    private static final Pattern UNNAMED = Pattern.compile("(?:win .*)?unpacked|package|app|nw|nwjs|electron|new folder|download");
+    private static final Pattern UNNAMED = Pattern.compile("new folder.*|download|"
+            + "(?:(?:win|windows|win32|win64|ia32|x86|x64|arm64|unpacked|package|app|nw|nwjs|electron|sdk)(?: |$))+");
 
     /** What a new version has of the old one's saves. */
     enum Saves {

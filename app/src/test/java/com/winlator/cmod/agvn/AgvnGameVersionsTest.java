@@ -196,7 +196,8 @@ public class AgvnGameVersionsTest {
         assertTrue(AgvnGameVersions.surelySame("Rina v1.2", "Game.exe", "Rina v1.1", "game.exe"));
         assertFalse(AgvnGameVersions.surelySame("Rina v1.2", "Game.exe", "Other v1.1", "Game.exe"));
         assertFalse(AgvnGameVersions.surelySame("Rina v1.2", "Rina.exe", "Rina v1.1", "Game.exe"));
-        for (String any : new String[]{"Game", "Win Unpacked", "Package", "Win Ia32 Unpacked v1.2", "Bin"})
+        for (String any : new String[]{"Game", "Win Unpacked", "Package", "Win Ia32 Unpacked v1.2", "Bin",
+                AgvnGameTitle.pretty("nwjs-v0.44.2-win-x64"), AgvnGameTitle.pretty("electron-v25.1.0-win32-x64"), "New Folder (2)"})
             assertFalse("any game's folder: " + any, AgvnGameVersions.surelySame(any, "Game.exe", any, "Game.exe"));
     }
 }
