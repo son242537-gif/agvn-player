@@ -31,6 +31,7 @@
     <string name="agvn_nc_help_fonts">App có sẵn phông chữ Trung, Nhật, Hàn và nhiều chữ khác, nhưng Windows trong app chưa thấy chúng. Cách này cho riêng game này thấy các phông đó. Chữ có thể đổi nét một chút. Lần mở đầu lâu hơn vài giây.</string>
     <string name="agvn_nc_fix_vram">Báo cho game là máy có %1$s MB bộ nhớ hình</string>
     <string name="agvn_nc_help_vram">Có game tự chọn mức đồ họa theo bộ nhớ hình của máy. Điện thoại báo số này rất lớn nên game có thể tự chọn mức Cao. Cách này báo số nhỏ hơn để game chọn nhẹ hơn. Nếu game đã nhớ mức cũ, vào phần cài đặt trong game chọn lại đồ họa mặc định. Game báo thiếu bộ nhớ hình thì trả lại như cũ.</string>
+    <string name="agvn_nc_fix_audio_direct">Phát tiếng thẳng ra Android, bỏ bước trung gian của app (thử nghiệm)</string>
     <string name="agvn_nc_wine_links">Môi trường nhẹ hơn khoảng 400 MB (thử nghiệm)</string>
     <string name="agvn_nc_no_network">Chặn mạng của game (thử nghiệm)</string>
 </resources>

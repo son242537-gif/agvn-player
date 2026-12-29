@@ -148,6 +148,27 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    như cũ. Bật, mở lại: game báo mất mạng ngay, không treo; chuột, bàn phím ảo, tay cầm, tiếng, phim vẫn chạy;
    `su-kien.txt` ghi `Chặn mạng của game (libagvnnonetwork.so)`, nhật ký Wine không có dòng `without the kernel's filter`.
    Bấm một nút mở trang web trong game: trình duyệt của máy không mở. Thử một máy Android 10 hay 11 (Linux cũ hơn 5.7).
+7. Tiếng trễ và tiếng rè theo từng đường tiếng. Chưa khách nào báo trễ qua Bluetooth, nên đo trước rồi mới sửa tiếp. Cần một tai
+   nghe Bluetooth thật, một máy thứ hai quay chậm 240 hình/giây, và một game Windows ở Proton 10 có tiếng ngay khi bấm
+   (nút menu, tiếng súng).
+   - Đổi đường tiếng: PulseAudio-GN và ALSA trong "Cấu hình". Đường thẳng: "Tự sửa lỗi" → "Không có tiếng, tiếng rè hoặc lắp" →
+     "Phát tiếng thẳng ra Android". Mở lại game sau mỗi lần đổi. Đúng đường thì
+     `adb shell dumpsys media.audio_flinger` có luồng của app lúc có tiếng.
+   - Độ trễ: máy thứ hai quay cả ngón tay lẫn tiếng (loa máy; với tai nghe thì để một bên sát micro). Đếm số hình từ lúc nút
+     đổi hình tới lúc sóng tiếng bật lên, chia 240. Đo 5 lần, lấy số giữa. Làm thêm một app khác (YouTube, một game Android) với
+     cùng tai nghe: phần đó là của tai nghe, app không bớt được.
+   - Rè: chơi cảnh nặng 5 phút trên một máy yếu, đếm số lần rè hay khựng tiếng.
+   - Mỗi đường tiếng, lúc đang có nhạc: cắm rồi tháo tai nghe, bấm ⏸ 10 giây, sang app khác 1 phút, gọi vào máy. Sau mỗi lần
+     tiếng phải còn, đúng cao độ (không nhanh, không chậm). Thử một game 32-bit và một máy Mali.
+
+   | Máy, game | Đường tiếng | Trễ loa (ms) | Trễ Bluetooth (ms) | Số lần rè / 5 phút | Mất tiếng ở bước nào |
+   |---|---|---|---|---|---|
+   | | PulseAudio-GN | | | | |
+   | | ALSA | | | | |
+   | | Thẳng ra Android | | | | |
+
+   Đường thẳng bớt trễ từ 40 ms trở lên hoặc hết rè, không mất tiếng ở bước nào: giữ cách sửa, và có thể thêm vào danh sách
+   "Driver âm thanh". Mất tiếng hay lệch cao độ ở một bước: bỏ `audio-direct` khỏi `report-sound` trong `game-problems.json`.
 
 ## 8. Hết RAM, nóng, hết pin
 

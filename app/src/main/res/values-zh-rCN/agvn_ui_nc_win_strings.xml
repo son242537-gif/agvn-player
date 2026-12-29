@@ -31,6 +31,7 @@
     <string name="agvn_nc_help_fonts">应用自带中文、日文、韩文等多种字体，但应用里的 Windows 还看不到它们。这个方法只让这个游戏看到这些字体。文字的样子可能会有一点变化。第一次启动会多花几秒。</string>
     <string name="agvn_nc_fix_vram">告诉游戏设备有 %1$s MB 显存</string>
     <string name="agvn_nc_help_vram">有些游戏会按设备的显存自动选择画质。手机报告的数字很大，游戏可能会自己选“高”。这个方法报告较小的数字，让游戏选择更轻的画质。如果游戏记住了原来的画质，请在游戏自己的设置里重新选择默认画质。如果游戏提示显存不足，就改回原样。</string>
+    <string name="agvn_nc_fix_audio_direct">声音直接交给 Android 播放，不经过应用的中间环节（试验）</string>
     <string name="agvn_nc_wine_links">运行环境约小 400 MB（试验功能）</string>
     <string name="agvn_nc_no_network">阻止此游戏联网（试验功能）</string>
 </resources>

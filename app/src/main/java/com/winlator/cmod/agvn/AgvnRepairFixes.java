@@ -27,7 +27,8 @@ import java.util.Map;
  *   ({@link AgvnBcn#cpuHelps});</li>
  *   <li>unity-quality-own: a Unity game keeps its own quality where Đồ họa Thấp or Siêu nhẹ set its lowest
  *   ({@link AgvnUnityQuality});</li>
- *   <li>audio-other: PulseAudio or ALSA;</li>
+ *   <li>audio-other: PulseAudio or ALSA; audio-direct: neither, where Wine has a way of its own
+ *   ({@link AgvnDirectAudio});</li>
  *   <li>locale-ja, locale-zh: the language Windows runs the game in, which its text needs (LC_ALL);</li>
  *   <li>mods-off: the game without its mod loader, through Wine's own copy of the loader's DLL ({@link AgvnMods});</li>
  *   <li>raw-mouse: touches as a real mouse, raw input included, or back to the X server's pointer events for a game
@@ -51,7 +52,7 @@ final class AgvnRepairFixes {
             "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", AgvnExe64.FIX, AgvnLockFixes.ORDER,
             AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnExeMain.FIX, AgvnMlangFix.FIX, AgvnBox64Spin.FIX, AgvnDirectDraw.CNC, AgvnDirectDraw.D7VK,
-            AgvnFontConfig.FIX, AgvnVramTold.FIX);
+            AgvnFontConfig.FIX, AgvnVramTold.FIX, AgvnDirectAudio.FIX);
     static final String CHINESE = "zh_CN.UTF-8", PULSE = "pulse-audio-gn", ALSA = "alsa";
 
     private AgvnRepairFixes() {}
@@ -128,6 +129,8 @@ final class AgvnRepairFixes {
                 return AgvnFontConfig.fix(a, s);
             case AgvnVramTold.FIX:
                 return AgvnVramTold.fix(a, s);
+            case AgvnDirectAudio.FIX:
+                return AgvnDirectAudio.fix(a, s);
             default:
                 return AgvnLockFixes.make(a, s, id); // a game stuck on a lock: FEX's order, esync
         }
@@ -167,6 +170,7 @@ final class AgvnRepairFixes {
                 s.putExtra(AgvnUnityQuality.EXTRA_OWN, fix.to);
                 return true;
             case "audio-other":
+            case AgvnDirectAudio.FIX:
                 s.putExtra("audioDriver", fix.to);
                 return true;
             case "locale-ja":

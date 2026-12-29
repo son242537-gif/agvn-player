@@ -36,8 +36,8 @@ public class AgvnWineLinksWritersTest {
             String found = all.filter(p -> p.toString().endsWith(".java") || p.toString().endsWith(".kt"))
                     .filter(p -> names.matcher(source(p)).find()).map(p -> p.getFileName().toString()).sorted()
                     .collect(Collectors.joining(" "));
-            assertEquals("AgvnDwriteFonts.java AgvnDxvkKeyedMutex.java AgvnDxvkSet.java AgvnMfFileUrl.java AgvnMidiBank.java"
-                    + " AgvnRawMouse.java AgvnSharedGpu.java AgvnStarter.java AgvnWineLinks.java ContainerManager.java"
+            assertEquals("AgvnDirectAudio.java AgvnDwriteFonts.java AgvnDxvkKeyedMutex.java AgvnDxvkSet.java AgvnMfFileUrl.java"
+                    + " AgvnMidiBank.java AgvnRawMouse.java AgvnSharedGpu.java AgvnStarter.java AgvnWineLinks.java ContainerManager.java"
                     + " ContentsManager.java D7VKManager.java GuestProgramLauncherComponent.java WineUtils.java"
                     + " XServerDisplayActivity.java", found);
         }

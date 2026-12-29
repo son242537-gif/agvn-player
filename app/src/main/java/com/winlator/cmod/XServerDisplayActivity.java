@@ -543,6 +543,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             graphicsDriver = shortcut.getExtra("graphicsDriver", container.getGraphicsDriver());
             graphicsDriverConfig = shortcut.getExtra("graphicsDriverConfig", container.getGraphicsDriverConfig());
             audioDriver = Container.normalizeAudioDriver(shortcut.getExtra("audioDriver", container.getAudioDriver()));
+            audioDriver = com.winlator.cmod.agvn.AgvnDirectAudio.atLaunch(audioDriver, wineInfo.path, container.getRootDir()); // AGVN
             emulator = shortcut.getExtra("emulator", container.getEmulator());
             dxwrapper = shortcut.getExtra("dxwrapper", container.getDXWrapper());
             dxwrapperConfig = shortcut.getExtra("dxwrapperConfig", container.getDXWrapperConfig());
@@ -3218,6 +3219,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     registryEditor.setStringValue("Software\\Wine\\Drivers", "Audio", "alsa");
                 } else if (audioDriver.equals("pulseaudio") || audioDriver.equals("pulse-audio-gn")) {
                     registryEditor.setStringValue("Software\\Wine\\Drivers", "Audio", "pulse");
+                } else if (audioDriver.equals(com.winlator.cmod.agvn.AgvnDirectAudio.DRIVER)) { // AGVN: no server of the app's
+                    registryEditor.setStringValue("Software\\Wine\\Drivers", "Audio", audioDriver);
                 }
             }
             container.putExtra("audioDriver", audioDriver);

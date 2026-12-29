@@ -81,7 +81,7 @@ final class AgvnFixHelp {
                 return R.string.agvn_nc_help_light;
             case "locale-ja": case "locale-zh":
                 return R.string.agvn_nc_help_language;
-            case "audio-other": case AgvnRenpyVolume.FIX:
+            case "audio-other": case AgvnDirectAudio.FIX: case AgvnRenpyVolume.FIX:
                 return R.string.agvn_nc_help_sound;
             case "runtime-mfc": case "runtime-openal": case "runtime-physx":
                 return R.string.agvn_nc_help_runtime;

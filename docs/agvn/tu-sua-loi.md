@@ -470,7 +470,7 @@ lỗi: người chơi báo …, thử: …"). Trạng thái nằm cùng file c�
 | Game chậm, giật, lag | Godot: Chạy nhẹ; hạ Đồ họa; DXVK chạy thẳng trên chip ARM; chế độ Gmem; để Turnip tự chọn; giả lập CPU nhanh hơn; báo cho game bộ nhớ hình nhỏ hơn (4096 MB máy mạnh, 2048 MB máy khác; game Unreal, Unity và game chưa rõ engine, không cho game DirectX 8, 9: `AgvnVramTold`); bỏ bớt khung hình (RPG Maker); mở cài đặt Tiết kiệm pin |
 | Game đứng hình, treo | Giả lập CPU ổn định hơn; chạy không có mod; giả lập CPU giữ đúng thứ tự bộ nhớ; tắt Esync; game Unity: vẽ bằng một luồng; Godot: Chạy nhẹ; tắt DXVK async; Godot: cách vẽ khác; đổi DXVK; đổi driver; về cấu hình gốc |
 | Game tự tắt, văng ra | Giả lập CPU ổn định hơn; để game Unity tự chọn chất lượng; chạy không có mod; game Unity: vẽ bằng một luồng; Godot: Chạy nhẹ, cách vẽ khác; đổi DXVK; đổi driver; về cấu hình gốc |
-| Không có tiếng, tiếng rè hoặc lắp | Đổi giữa PulseAudio và ALSA; về cấu hình gốc |
+| Không có tiếng, tiếng rè hoặc lắp | Đổi giữa PulseAudio và ALSA; game ở Proton 10, 11: phát thẳng ra Android; về cấu hình gốc |
 | Chữ lỗi, ô vuông, ký tự lạ | Chạy game bằng tiếng Nhật; bằng tiếng Trung; cho game thấy phông có sẵn trong app và quy tắc làm mịn chữ (`AgvnFontConfig`, chỉ khi bấm vì chữ có thể đổi nét); game ở Proton 10 (bản 9 không nhận ngôn ngữ nào): Proton 11 thay cho hai cách đó; về cấu hình gốc |
 | Hình mờ, vỡ hoặc quá nhỏ | Nâng Đồ họa; Godot: Chạy nhẹ; để game Unity tự chọn chất lượng |
 | Hoạt ảnh, video hoặc hiệu ứng không chạy (bản 0.1.28) | Godot: Chạy nhẹ, cách vẽ khác; tắt DXVK async; nâng Đồ họa; để game Unity tự chọn chất lượng; đổi DXVK; đổi driver; WineD3D; về cấu hình gốc |
@@ -516,6 +516,11 @@ Các cách sửa mới (`AgvnRepairFixes`), mỗi cách đổi một cấu hình
   của nó" của RPG Maker VX Ace: lỗi đó có ở mọi bản FEX. Gói, cách bật và những gì phải đo: "FEX 2611" trong
   [`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md).
 - **Đổi cách phát tiếng:** PulseAudio ↔ ALSA.
+- **Phát tiếng thẳng ra Android** (`audio-direct`, `AgvnDirectAudio`, sau bản 0.1.148, **chưa thử máy**): dùng
+  `winedirectaudio.drv` có sẵn trong gói Proton 10 (bản 9) và Proton 11 (bản 18), không tải gì. Wine đưa tiếng thẳng cho AAudio
+  ngay trong tiến trình của game, không qua PulseAudio hay ALSA của app. Có thể bớt trễ và bớt rè trên máy yếu, chưa có số đo;
+  phần trễ của tai nghe Bluetooth thì vẫn còn. Game ở Proton 9 không có cách này, và game quay về Proton 9 thì tự dùng lại
+  PulseAudio. Không phải lựa chọn trong "Cấu hình" cho tới khi đo xong (lượt 7 của `phieu-thu-may.md`).
 - **Tiếng Nhật, tiếng Trung** (`LC_ALL` = `ja_JP.UTF-8`, `zh_CN.UTF-8`).
 - **Game Godot** (bản 0.1.28, sau nhật ký Train45 ngày 07/10/2026: game Godot 4.5 chạy qua Wine, khựng 1–10 giây,
   người chơi báo cảnh có hoạt ảnh bị đứng):
