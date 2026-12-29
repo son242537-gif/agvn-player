@@ -231,6 +231,8 @@ python .\tools\agvn\thu-tren-may.py --cai build\agvn-update\AGVN-Player.apk "@C:
 - Danh sách mỗi dòng một `cách=tên thẻ` (`windows=...`, `html=...`, `renpy=...`; `-h` in ra đủ tám cách), mỗi cách chạy
   ít nhất một game. Tệp này để ngoài kho mã vì có tên game.
 - ĐẠT chỉ có nghĩa là game lên và có hình, nên vẫn phải xem lại hình trong `build\thu-tren-may`.
+- Chạy thêm một lượt ở chế độ máy bay (lượt 16 của [`phieu-thu-may.md`](./phieu-thu-may.md)): trang tải hứa "Chơi không cần
+  mạng".
 - Điện thoại đang có người dùng (khoá của phiên khác, game đang mở) thì nó không đụng vào, chỉ báo BẬN.
 - Một máy không nói thay cho chip khác, nhất là Mali: bản đổi phần đồ hoạ vẫn đi bản thử trước.
 
@@ -350,6 +352,9 @@ Chữ đặt cạnh nút tải trên agvn.io, chép nguyên sang trang đó. Ph�
 >   Snapdragon là tốt nhất.
 > - **Máy không cài được:** Android 8 trở xuống, và máy chạy Android 32-bit (thường là máy giá rẻ ít RAM, có khi vẫn
 >   còn mới). Máy 32-bit thì lúc cài báo "không tương thích với điện thoại", tải lại cũng không cài được.
+> - **Chơi không cần mạng:** cài app và chép game vào máy xong là tắt mạng vẫn chơi được. Chỉ cần mạng khi tải game, cập nhật
+>   app, và khi một game cần phần tải thêm mà máy chưa có (Proton 10, Proton 11, .NET, RTP của RPG Maker): app hỏi trước, mỗi
+>   phần tải một lần. Game vốn phải chơi online thì vẫn cần mạng.
 > - **Chrome hỏi "Tệp này có thể gây hại":** chọn "Vẫn tải xuống". Mọi file APK tải từ web đều bị hỏi như vậy.
 > - **Bấm mà không tải** (đang mở trong Facebook, Messenger hay Zalo): bấm ⋮ → "Mở bằng trình duyệt", rồi bấm lại.
 > - **Cài mà báo "gói có vẻ không hợp lệ" hoặc "sự cố khi phân tích cú pháp gói":** thường là file tải dở. Xem dung

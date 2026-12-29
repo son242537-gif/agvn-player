@@ -27,6 +27,7 @@ thử trên máy thì thêm một dòng vào lượt hợp với nó.
 | 13 | Bàn phím, chuột, tay cầm thật | | | | |
 | 14 | Bản mới của game, mod, gói tải thêm | | | | |
 | 15 | Máy Mali, PowerVR, máy yếu | | | | |
+| 16 | Chế độ máy bay, trước mỗi bản | | | | |
 
 **Đã thấy chạy trên POCO ngày 29/12/2026**, khi thử bản kế tiếp, nên không có trong phiếu: RPG Maker 2000 bằng EasyRPG và
 Ruby 1.8.7 với game tự dựng, thanh "Thoát game?", nút tạm dừng, khung game nhỏ được phóng to, game MV/MZ thiếu tệp.
@@ -161,6 +162,20 @@ Nhờ hai, ba người chơi có máy Mali hoặc Adreno 6xx, 4-8 GB RAM: chơi 
 2. Hộp "Assertion failed!", bấm OK: "Driver đồ họa bị lỗi khi game vẽ hình", thử nút đầu.
 3. Godot tự tắt khi vẽ hình: app mời Vulkan, rồi Direct3D 11 (ANGLE).
 4. Game nặng: "GPU hết bộ nhớ dựng hình" có nút hạ "Đồ họa".
+
+## 16. Chế độ máy bay, trước mỗi bản
+
+Trang tải ghi "Chơi không cần mạng", nên bản nào cũng phải thử lại điều đó. Cần mỗi cách chạy một game đã chơi được: Windows,
+RPG Maker MV hoặc MZ, Ren'Py, RPG Maker XP/VX/VX Ace, RPG Maker 2000/2003, KiriKiri, Godot, Electron.
+
+1. Cài bản mới, bật chế độ máy bay, tắt cả Wi-Fi, rồi vuốt tắt app và mở lại: thư viện hiện như thường, không hộp báo lỗi nào.
+2. Mở lần lượt từng game, chơi một phút, lưu, thoát, mở lại: save còn, không game nào chờ lâu hơn lúc có mạng hay đòi mạng.
+   Làm nhanh bằng cáp: `adb shell cmd connectivity airplane-mode enable` (Android 11 trở lên), chạy `thu-tren-may.py` với danh
+   sách game thường dùng, rồi `adb shell cmd connectivity airplane-mode disable`.
+3. Thêm một game mới từ tệp nén: giải nén, thêm, mở được.
+4. Game cần phần tải thêm mà máy chưa có (Proton 10, Proton 11, .NET, RTP): app nói không có mạng, không văng, không đứng.
+5. "Kiểm tra cập nhật": app nói không kết nối được, app vẫn dùng bình thường.
+6. Bản nào cũng thử thêm một máy vừa xoá dữ liệu app: cài bộ chạy game và mở game đầu tiên không cần mạng.
 
 ## Hai tuần một lần: thử trước WebView sắp ra
 
