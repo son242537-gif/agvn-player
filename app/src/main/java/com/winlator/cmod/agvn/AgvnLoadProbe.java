@@ -62,6 +62,11 @@ final class AgvnLoadProbe {
         return busiest;
     }
 
+    /** The processes {@link #busiestThread} last looked at. */
+    List<String> processes() {
+        return pids;
+    }
+
     /** The share of one core the game's main thread used up to the last {@link #busiestThread}; -1 when unknown. */
     double mainThread() {
         return main;
