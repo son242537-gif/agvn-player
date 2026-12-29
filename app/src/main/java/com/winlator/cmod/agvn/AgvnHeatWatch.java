@@ -22,20 +22,22 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Checks heat every 5 s while a game is on screen ({@link AgvnHeatRules} decides). When the phone slows the CPU down
+ * Checks heat every 10 s while a game is on screen ({@link AgvnHeatRules} decides). When the phone slows the CPU down
  * for heat, a bar says so and offers "Hạ FPS 20", and tells the player to unplug the charger if charging. The session
  * log gets each warning and the session's worst readings. {@link GameSessionGuard} still warns about real danger
- * (battery at 45 °C, severe thermal status).
+ * (battery at 45 °C, severe thermal status). With "Tự hạ FPS khi nóng" on, {@link AgvnHeatFps} lowers the limit itself.
  */
 public final class AgvnHeatWatch {
     private static final String TAG = "AGVN";
-    private static final long POLL_S = 5, PEAKS_EVERY_MS = 60_000;
+    static final long POLL_S = ThermalMonitor.HEADROOM_EVERY_MS / 1000; // no reading counts twice
+    private static final long PEAKS_EVERY_MS = 60_000;
     private static final int LOWER_FPS = 20;
     private static final File CPUFREQ = new File("/sys/devices/system/cpu/cpufreq");
     private static final Set<Object> warnedSessions = Collections.newSetFromMap(new WeakHashMap<>());
 
     private final XServerDisplayActivity activity;
     private final AgvnHeatRules rules = new AgvnHeatRules();
+    private final AgvnHeatFps autoFps;
     private ScheduledExecutorService poller;
     private float minCap = Float.NaN, maxHeadroom = Float.NaN, maxBatteryC = Float.NaN;
     private boolean charged;
@@ -43,6 +45,7 @@ public final class AgvnHeatWatch {
 
     public AgvnHeatWatch(XServerDisplayActivity activity) {
         this.activity = activity;
+        autoFps = new AgvnHeatFps(activity);
     }
 
     public synchronized void start() {
@@ -76,9 +79,11 @@ public final class AgvnHeatWatch {
             long now = SystemClock.uptimeMillis();
             if (now - peaksWrittenMs >= PEAKS_EVERY_MS) writePeaks();
             AgvnHeatRules.Reason reason = rules.feed(now, cap, headroom, battery);
+            String reading = "CPU mạnh nhất tối đa " + percent(cap) + " tốc độ, headroom " + headroom + ", pin " + battery
+                    + " °C, " + (charging ? "đang sạc" : "không sạc");
+            autoFps.sample(now, rules.hot(), rules.cool(), reading);
             if (reason == AgvnHeatRules.Reason.NONE) return;
-            AgvnSessionLog.event("Cảnh báo nóng (" + reason + "): CPU mạnh nhất tối đa " + percent(cap) + " tốc độ, headroom "
-                    + headroom + ", pin " + battery + " °C, " + (charging ? "đang sạc" : "không sạc"));
+            AgvnSessionLog.event("Cảnh báo nóng (" + reason + "): " + reading);
             if (!AgvnHeatAck.quiet(activity) && firstHeatWarning(activity))
                 activity.runOnUiThread(() -> showBar(reason, cap, charging));
         } catch (RuntimeException e) {
@@ -91,14 +96,16 @@ public final class AgvnHeatWatch {
         int fps = view != null ? view.getFpsLimit() : 0;
         Shortcut game = activity.agvnShortcut(); // a game that runs a step per frame would slow down, not cool down
         boolean frameLocked = game != null && AgvnFrameLock.frameLocked(game.getExtra(AgvnGameImporter.EXTRA_ENGINE));
-        boolean canLower = !frameLocked && (fps == 0 || fps > LOWER_FPS);
+        int held = AgvnHeatFps.held(); // lowered by itself: the limit is not the player's to lower now
+        boolean canLower = held == 0 && !frameLocked && (fps == 0 || fps > LOWER_FPS);
         boolean capped = reason == AgvnHeatRules.Reason.CPU_CAPPED;
         String title = activity.getString(capped ? R.string.agvn_heat_title_capped : R.string.agvn_heat_title_hot);
         StringBuilder detail = new StringBuilder(capped
                 ? activity.getString(R.string.agvn_heat_capped, Math.round(cap * 100)) : activity.getString(R.string.agvn_heat_hot));
         if (charging) detail.append('\n').append(activity.getString(R.string.agvn_heat_charging));
         if (canLower) detail.append('\n').append(activity.getString(R.string.agvn_heat_fps));
-        AgvnWarningBar.Choice later = new AgvnWarningBar.Choice(R.string.agvn_heat_later, null);
+        if (held > 0) detail.append('\n').append(activity.getString(R.string.agvn_nc_heat_fps_held, held));
+        AgvnWarningBar.Choice later = new AgvnWarningBar.Choice(held > 0 ? R.string.agvn_help_ok : R.string.agvn_heat_later, null);
         if (canLower) AgvnWarningBar.show(activity, title, detail.toString(), later,
                 new AgvnWarningBar.Choice(R.string.agvn_heat_fps20, this::lowerFps));
         else AgvnWarningBar.show(activity, title, detail.toString(), later);

@@ -5,4 +5,7 @@
     <string name="agvn_nc_exit_slow_detail">应用会再等几秒，让游戏来得及存档。如果游戏卡住了，请点“立即关闭”。</string>
     <string name="agvn_nc_exit_now">立即关闭</string>
     <string name="agvn_nc_fix_unity_one_thread">让 Unity 游戏只用一个线程绘制（减少闪退和卡死；大型游戏会变慢）</string>
+    <string name="agvn_nc_heat_fps">手机发热时自动降低 FPS</string>
+    <string name="agvn_nc_heat_fps_hint">手机发热时，FPS 上限会降低一档，让游戏少卡顿；手机凉下来后自动恢复。对所有游戏生效。</string>
+    <string name="agvn_nc_heat_fps_held">手机正在发热，应用暂时让游戏保持在 %1$d FPS，凉下来后恢复。</string>
 </resources>

@@ -36,21 +36,27 @@ public final class ThermalMonitor {
         return pm != null ? pm.getCurrentThermalStatus() : -1;
     }
 
-    private static volatile float lastHeadroom = Float.NaN;
-    private static volatile long lastHeadroomMs = Long.MIN_VALUE / 2;
+    /** Android's thermal guide: "You shouldn't call it more than once every 10 seconds", else it may answer NaN. */
+    static final long HEADROOM_EVERY_MS = 10_000;
+    private static float lastHeadroom = Float.NaN;
+    private static long lastHeadroomMs = Long.MIN_VALUE / 2;
 
-    /** Android returns NaN when asked more than once a second, and two guards ask: a reading under 1.5 s old is reused. */
-    public static float headroom(Context ctx) {
+    /**
+     * Asked once in {@link #HEADROOM_EVERY_MS}, whichever guard wants it; in between the last answer holds, NaN too: a NaN
+     * was asked again 2 s later, so a phone that wants to be asked seldom never came to give a number.
+     */
+    public static synchronized float headroom(Context ctx) {
         if (Build.VERSION.SDK_INT < 30) return Float.NaN;
         long now = android.os.SystemClock.uptimeMillis();
-        if (now - lastHeadroomMs < 1500) return lastHeadroom;
+        if (!mayAsk(lastHeadroomMs, now)) return lastHeadroom;
         PowerManager pm = (PowerManager) ctx.getSystemService(Context.POWER_SERVICE);
-        float h = pm != null ? pm.getThermalHeadroom(10) : Float.NaN;
-        if (!Float.isNaN(h)) {
-            lastHeadroom = h;
-            lastHeadroomMs = now;
-        }
-        return h;
+        lastHeadroom = pm != null ? pm.getThermalHeadroom(10) : Float.NaN;
+        lastHeadroomMs = now;
+        return lastHeadroom;
+    }
+
+    static boolean mayAsk(long askedMs, long nowMs) {
+        return nowMs - askedMs >= HEADROOM_EVERY_MS;
     }
 
     /** Plugged into a charger or a USB port. */

@@ -5,4 +5,7 @@
     <string name="agvn_nc_exit_slow_detail">แอปจะรออีกไม่กี่วินาทีเพื่อให้เกมเซฟทัน ถ้าเกมค้าง ให้แตะ \"ปิดเลย\"</string>
     <string name="agvn_nc_exit_now">ปิดเลย</string>
     <string name="agvn_nc_fix_unity_one_thread">ให้เกม Unity วาดภาพด้วยเธรดเดียว (ปิดเองหรือค้างน้อยลง แต่เกมหนักจะช้าลง)</string>
+    <string name="agvn_nc_heat_fps">ลด FPS เองเมื่อเครื่องร้อน</string>
+    <string name="agvn_nc_heat_fps_hint">เมื่อเครื่องร้อน จำกัด FPS จะลดลงหนึ่งขั้นเพื่อให้เกมกระตุกน้อยลง พอเครื่องเย็นก็กลับมาเท่าเดิม ใช้กับทุกเกม</string>
+    <string name="agvn_nc_heat_fps_held">เครื่องกำลังร้อน แอปจึงให้เกมวิ่งที่ %1$d FPS ไว้ก่อน พอเครื่องเย็นก็กลับมาเท่าเดิม</string>
 </resources>

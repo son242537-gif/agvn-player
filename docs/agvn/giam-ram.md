@@ -71,6 +71,19 @@ app ghi được từ bên ngoài game cho phần này.
     ⏸) không tính là đứng hình: nhật ký ghi "Rời app…" và "Game chạy tiếp sau N giây dừng…" (`AgvnGamePause`). Bản
     0.1.21 trở về trước tính cả lúc đó vào "Đứng hình".
   - Trong game, người chơi nâng, hạ hoặc tắt được. Khi tắt, game và menu cheat tự chỉnh FPS.
+  - "Tự hạ FPS khi nóng" (`AgvnHeatFps`, sau bản 0.1.148, chưa thử máy) là công tắc ngay dưới "Giới hạn FPS", dùng chung
+    cho mọi game, tắt sẵn:
+    - Máy nóng thì game đang chạy hạ một nấc, còn 60, 45, 30 hoặc 20 FPS: nấc đầu tiên thấp hơn mức game đang đạt ít
+      nhất 15%. App không hạ thêm nấc nữa. Nóng là lúc thanh báo nóng hiện (CPU bị hạ xung khi máy nóng, hoặc Android
+      báo sắp hạ xung), hoặc pin từ 45 °C.
+    - Máy nguội suốt 1 phút (pin dưới 40 °C, headroom dưới 0,70) thì game trở lại mức của người chơi. Mỗi lần phải hạ
+      lại, app chờ máy nguội lâu gấp đôi rồi mới trả, tới 16 phút.
+    - Mức lưu cho game không đổi. Người chơi tự đổi "Giới hạn FPS" lúc đang hạ thì app để yên tới hết lần chơi.
+    - Game chạy mỗi khung hình một bước (`AgvnFrameLock`: GameMaker, Wolf RPG, RPG Maker tới VX Ace, SRPG Studio) không
+      có công tắc này và không bao giờ bị hạ, vì cả game sẽ chậm lại.
+    - `su-kien.txt` ghi mỗi lần hạ và mỗi lần trả lại, kèm nhiệt độ. **Test:** `AgvnHeatStepTest`, `AgvnHeatRulesTest`.
+    - App hỏi Android còn bao nhiêu phần nhiệt (headroom) 10 giây một lần, như Android khuyên (`ThermalMonitor`). Trước
+      đây app hỏi 2 giây một lần, và máy nào chỉ trả lời khi được hỏi thưa thì không bao giờ cho số.
   - AGVN không còn ghi `DXVK_FRAME_RATE`: DXVK khoá cứng mức này, trong game không nâng lên được. Game cũ có biến này
     được chuyển sang "Giới hạn FPS" khi mở (`AgvnQuality.upgrade`).
   - Cách này cần bật "Dùng tiện ích DRI3".

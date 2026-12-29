@@ -5,4 +5,7 @@
     <string name="agvn_nc_exit_slow_detail">App menunggu beberapa detik lagi supaya game sempat menyimpan. Kalau game macet, ketuk \"Tutup sekarang\".</string>
     <string name="agvn_nc_exit_now">Tutup sekarang</string>
     <string name="agvn_nc_fix_unity_one_thread">Biarkan game Unity menggambar dengan satu thread (lebih jarang tertutup sendiri atau macet; game berat jadi lebih lambat)</string>
+    <string name="agvn_nc_heat_fps">Turunkan FPS otomatis saat ponsel panas</string>
+    <string name="agvn_nc_heat_fps_hint">Saat ponsel panas, batas FPS turun satu tingkat agar game tidak terlalu tersendat, lalu kembali setelah ponsel dingin. Berlaku untuk semua game.</string>
+    <string name="agvn_nc_heat_fps_held">Ponsel sedang panas, jadi aplikasi menahan game di %1$d FPS sampai ponsel dingin.</string>
 </resources>

@@ -5,4 +5,7 @@
     <string name="agvn_nc_exit_slow_detail">The app waits a few more seconds so the game can save. If the game is frozen, tap \"Close now\".</string>
     <string name="agvn_nc_exit_now">Close now</string>
     <string name="agvn_nc_fix_unity_one_thread">Let the Unity game draw on a single thread (fewer crashes and freezes; heavy games run slower)</string>
+    <string name="agvn_nc_heat_fps">Lower FPS when the phone is hot</string>
+    <string name="agvn_nc_heat_fps_hint">When the phone gets hot, the FPS limit goes down one step so the game stutters less, and comes back once it cools. Used for every game.</string>
+    <string name="agvn_nc_heat_fps_held">The phone is hot, so the app keeps the game at %1$d FPS until it cools.</string>
 </resources>
