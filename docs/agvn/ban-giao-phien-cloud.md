@@ -36,7 +36,8 @@ phải tệp này.
 | Bản đã phát hành cho mọi máy | 0.1.147 (mã 161), tag `v0.1.147`, anh đăng ngày 19/12/2026 |
 | Bản thử đang trên GitHub | 0.1.148 (mã 162), tag `ban-thu`, anh đăng ngày 22/12/2026 |
 | Bản đã chuẩn bị mà anh chưa đăng | không có; bản kế tiếp mang mã từ 163 trở lên |
-| Bản phát hành `thanh-phan-1` | đã có đủ ba tệp: Proton 11.0-3, Proton 10.0-4, Wine Mono 9.3.1 |
+| Bản phát hành `thanh-phan-1` | có ba tệp: Proton 11.0-3, Proton 10.0-4, Wine Mono 9.3.1. Bản kế tiếp cần thêm hai tệp nhỏ, lệnh ở `thanh-phan-tai-khi-can.md` |
+| Bản phát hành `goi-nen-1` (hai gói nền để dựng app) | chưa có; cách làm ở `cap-nhat-ung-dung.md`, mục "Gói nền" |
 | Bản phát hành `ho-so-game` (danh sách cấu hình game, C2) | chưa có; anh tạo khi muốn đưa danh sách mới tới người chơi |
 | Bản dự phòng để quay về | `agvn/backup-0.1.147` |
 | `agvn/main` | nhánh mặc định trên GitHub, dừng ở 11/12/2026 (`1c44db07`); chỉ anh đưa lên, phiên cloud không đẩy thẳng |
@@ -52,8 +53,7 @@ phải tệp này.
   dùng cộng một: `git fetch origin`, rồi `git branch -a --list "*agvn/p*"` (29/12/2026: PC của anh đã dùng tới `p145`,
   nhiều nhánh chưa đẩy lên GitHub).
 - Lệnh anh chạy để đăng bản cho mọi máy (thêm `-BanThu` ở cuối là đăng bản thử, thêm `-TiLe 20` là báo cho 20% số máy
-  trước: mục "Ra bản từng đợt" trong `cap-nhat-ung-dung.md`). Script dừng và nhắc nếu `thanh-phan-1` chưa có tệp
-  Proton 11:
+  trước: mục "Ra bản từng đợt" trong `cap-nhat-ung-dung.md`). Script dừng và nhắc nếu `thanh-phan-1` còn thiếu tệp:
 
   ```powershell
   cd C:\AGVN\ap
