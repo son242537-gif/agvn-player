@@ -74,6 +74,7 @@ final class AgvnReadFrame {
 
     /** The game closed its message window: the frame leaves the picture free, but for its row of keys. */
     void over() {
+        lines.over();
         tools.keys.removeCallbacks(shrink);
         tools.keys.postDelayed(shrink, OVER_MS);
     }

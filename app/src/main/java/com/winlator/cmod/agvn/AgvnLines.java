@@ -7,7 +7,8 @@ import java.util.List;
 /**
  * The last {@value #MOST} sentences a "Chạy nhẹ" game showed, for {@link AgvnReadFrame}: in the app's memory only, gone
  * with the game. A sentence that grew (Tyrano writes a page in pieces, Ren'Py's "extend" goes on with a line) takes the
- * place of what there was of it. Pure Java, UI thread.
+ * place of what there was of it, unless the game closed its message window in between ({@link #over}: RPG Maker MV/MZ does
+ * after each message). Pure Java, UI thread.
  */
 final class AgvnLines {
     static final int MOST = 200, LONGEST = 4000;
@@ -28,13 +29,17 @@ final class AgvnLines {
     }
 
     private final List<Line> lines = new ArrayList<>();
+    /** The next sentence is a new one, whatever it begins with. */
+    private boolean over;
 
     /** The part of {@code what} that is new, to be read aloud; null when the game only showed the same again. */
     String add(String who, String what) {
         Line line = new Line(clean(who).replace('\n', ' '), clean(what)), last = last();
         if (line.what.isEmpty()) return null;
+        boolean grows = !over;
+        over = false;
         String fresh = line.what;
-        if (last != null && last.who.equals(line.who) && line.what.startsWith(last.what)) {
+        if (grows && last != null && last.who.equals(line.who) && line.what.startsWith(last.what)) {
             fresh = line.what.substring(last.what.length()).trim();
             if (fresh.isEmpty()) return null;
             lines.remove(lines.size() - 1);
@@ -42,6 +47,11 @@ final class AgvnLines {
         lines.add(line);
         if (lines.size() > MOST) lines.remove(0);
         return fresh;
+    }
+
+    /** The game closed its message window. */
+    void over() {
+        over = true;
     }
 
     /** The latest sentence; null before the first. */

@@ -36,6 +36,21 @@ public class AgvnLinesTest {
         assertEquals("Tôi nghĩ...\nmưa rồi.", lines.last().what);
     }
 
+    /** RPG Maker MV/MZ closes its window after each message: the next one is whole, though it begins with the last. */
+    @Test
+    public void afterTheWindowClosedASentenceIsNew() {
+        AgvnLines lines = new AgvnLines();
+        lines.add("", "Không");
+        lines.over();
+        assertEquals("Không được đâu!", lines.add("", "Không được đâu!"));
+        assertNull("the same window", lines.add("", "Không được đâu!"));
+        lines.over();
+        lines.add("", "...");
+        lines.over();
+        assertEquals("said twice", "...", lines.add("", "..."));
+        assertEquals("[Không, Không được đâu!, ..., ...]", lines.all().toString());
+    }
+
     @Test
     public void theOldestGo() {
         AgvnLines lines = new AgvnLines();
