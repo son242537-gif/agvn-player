@@ -42,16 +42,19 @@
 
         <ImageButton
             android:id="@+id/BTAddElement"
+            android:contentDescription="@string/agvn_nc_say_key_add"
             style="@style/ToolButton"
             android:src="@drawable/icon_add"  />
 
         <ImageButton
             android:id="@+id/BTRemoveElement"
+            android:contentDescription="@string/agvn_nc_say_key_remove"
             style="@style/ToolButton"
             android:src="@drawable/icon_remove"  />
 
         <ImageButton
             android:id="@+id/BTElementSettings"
+            android:contentDescription="@string/agvn_nc_say_key_change"
             style="@style/ToolButton"
             android:src="@drawable/icon_settings"  />
 
@@ -59,6 +62,7 @@
 
         <ImageButton
             android:id="@+id/BTSchemeColor"
+            android:contentDescription="@string/agvn_nc_say_key_color"
             style="@style/ToolButton"
             android:src="@android:drawable/ic_menu_edit"  />
     </LinearLayout>

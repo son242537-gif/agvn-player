@@ -36,6 +36,9 @@ val Icons.Outlined.Computer: ImageVector by agvnIcon("Outlined.Computer",
 val Icons.Outlined.ContentCopy: ImageVector by agvnIcon("Outlined.ContentCopy",
     "M16 1L4 1c-1.1 0 -2 .9 -2 2v14h2L4 3h12L16 1zM19 5L8 5c-1.1 0 -2 .9 -2 2v14c0 1.1 .9 2 2 2h11c1.1 0 2 -.9 2 -2L21 7c0 -1.1 -.9 -2 -2 -2zM19 21L8 21L8 7h11v14z")
 
+val Icons.Outlined.ContentPaste: ImageVector by agvnIcon("Outlined.ContentPaste",
+    "M19 2h-4.18C14.4 .84 13.3 0 12 0s-2.4 .84 -2.82 2H5c-1.1 0 -2 .9 -2 2v16c0 1.1 .9 2 2 2h14c1.1 0 2 -.9 2 -2V4c0 -1.1 -.9 -2 -2 -2zM12 2c.55 0 1 .45 1 1s-.45 1 -1 1s-1 -.45 -1 -1s.45 -1 1 -1zM19 20H5V4h2v3h10V4h2v16z")
+
 val Icons.Outlined.DeleteOutline: ImageVector by agvnIcon("Outlined.DeleteOutline",
     "M6 19c0 1.1 .9 2 2 2h8c1.1 0 2 -.9 2 -2L18 7L6 7v12zM8 9h8v10L8 19L8 9zM15.5 4l-1 -1h-5l-1 1L5 4v2h14L19 4h-3.5z")
 

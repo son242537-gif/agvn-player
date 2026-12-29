@@ -11,6 +11,7 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -45,6 +46,13 @@ class AgvnLibraryList(context: Context) {
     var order by mutableStateOf(AgvnLibrarySort.order(preferences.getString("order", null)))
         private set
 
+    /** How large the covers are on a wide screen. */
+    var size by mutableStateOf(AgvnCardSize.of(preferences.getString("card_size", null)))
+        private set
+
+    /** The card of the game opened or played last: a gamepad goes on from there when the library is back. */
+    var opened: String? = null
+
     private var shown = ""
     private var place = LazyGridState()
 
@@ -66,6 +74,11 @@ class AgvnLibraryList(context: Context) {
         order = by
         preferences.edit().putString("order", by.name).apply()
     }
+
+    fun resize(to: AgvnCardSize) {
+        size = to
+        preferences.edit().putString("card_size", to.name).apply()
+    }
 }
 
 /** Finds games while a name is typed, without accents and case; the cross ends the search. */
@@ -86,9 +99,9 @@ fun AgvnLibrarySearchField(list: AgvnLibraryList, modifier: Modifier) {
     )
 }
 
-/** The order the games stand in, [shown], and the others to choose from. */
+/** The order the games stand in, [shown], and the others to choose from; below them how large the covers of [covers] are. */
 @Composable
-fun AgvnLibrarySortMenu(shown: AgvnLibrarySort.Order, tint: Color, onSort: (AgvnLibrarySort.Order) -> Unit) {
+fun AgvnLibrarySortMenu(shown: AgvnLibrarySort.Order, tint: Color, covers: AgvnLibraryList?, onSort: (AgvnLibrarySort.Order) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
@@ -105,8 +118,27 @@ fun AgvnLibrarySortMenu(shown: AgvnLibrarySort.Order, tint: Color, onSort: (Agvn
                     }
                 )
             }
+            if (covers != null) {
+                HorizontalDivider()
+                AgvnCardSize.values().forEach { size ->
+                    DropdownMenuItem(
+                        text = { Text(stringResource(label(size))) },
+                        trailingIcon = { if (size == covers.size) Icon(Icons.Outlined.Check, null) },
+                        onClick = {
+                            open = false
+                            covers.resize(size)
+                        }
+                    )
+                }
+            }
         }
     }
+}
+
+private fun label(size: AgvnCardSize): Int = when (size) {
+    AgvnCardSize.SMALL -> R.string.agvn_nc_lib_card_small
+    AgvnCardSize.MEDIUM -> R.string.agvn_nc_lib_card_medium
+    AgvnCardSize.LARGE -> R.string.agvn_nc_lib_card_large
 }
 
 private fun label(order: AgvnLibrarySort.Order): Int = when (order) {

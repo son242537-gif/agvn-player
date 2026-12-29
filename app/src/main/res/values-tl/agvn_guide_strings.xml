@@ -58,6 +58,7 @@
         <item>Ipinapakita ng \"+ Button\" ang buong keyboard at mouse, i-tap ang key na gusto mo. Nagdadagdag ang \"+ Swipe area\" ng area na pang-swipe para iikot ang camera sa 3D na game.</item>
         <item>I-check ang \"Hawakan\" kapag pumipili ng key kung gusto mong mahawakan ang button sa isang pindot at mabitawan sa susunod na pindot (halimbawa, hawakan ang mouse para mag-drag).</item>
         <item>Pindutin ang \"Tapos\" para i-save. Hiwalay na naka-save ang key layout ng bawat game.</item>
+        <item>Kung may gamepad ka, magagamit ang library nang hindi hinahawakan ang screen: mga arrow o kaliwang stick para lumipat ng game, A para buksan, B para bumalik, START para laruin agad, X para buksan ang menu ng napiling game.</item>
     </string-array>
 
     <string name="agvn_guide_mouse_title">Gamitin ang mouse gamit ang daliri</string>

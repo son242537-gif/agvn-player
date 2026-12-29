@@ -16,6 +16,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.contentdialog.ContentDialog;
@@ -44,10 +45,11 @@ public class GameDetailFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup parent,
                              @Nullable Bundle savedInstanceState) {
         ContainerManager manager = new ContainerManager(requireContext());
-        for (Shortcut candidate : manager.loadShortcuts()) {
-            if (candidate != null && candidate.file != null
-                    && candidate.file.getPath().equals(shortcutPath)) {
-                shortcut = candidate;
+        shortcut = null;
+        File card = new File(shortcutPath); // AGVN: only this game: the whole library was read for it, with every icon
+        for (Container container : manager.getContainers()) {
+            if (card.isFile() && container.getDesktopDir().equals(card.getParentFile())) {
+                shortcut = new Shortcut(container, card);
                 break;
             }
         }

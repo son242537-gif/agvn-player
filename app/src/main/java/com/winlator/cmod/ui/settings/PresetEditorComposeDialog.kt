@@ -55,6 +55,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.agvnSwitchRow
 import com.winlator.cmod.ui.theme.WinZTheme
 import androidx.compose.ui.res.stringResource
 
@@ -274,7 +275,8 @@ private fun PresetVariableRow(
     onChoose: () -> Unit,
     onHelp: () -> Unit
 ) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)) {
+    val whole = if (variable.toggle) Modifier.agvnSwitchRow(value == "1", !readOnly) { onValueChange(if (it) "1" else "0") } else Modifier
+    Column(Modifier.fillMaxWidth().then(whole).padding(horizontal = 12.dp, vertical = 10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 variable.name,
@@ -285,7 +287,7 @@ private fun PresetVariableRow(
                 overflow = TextOverflow.Ellipsis
             )
             if (!variable.help.isNullOrBlank()) {
-                IconButton(onClick = onHelp, modifier = Modifier.size(36.dp)) {
+                IconButton(onClick = onHelp, modifier = Modifier.size(48.dp)) {
                     Icon(
                         Icons.Outlined.HelpOutline,
                         contentDescription = stringResource(R.string.agvn_ui_app_help),
@@ -299,7 +301,7 @@ private fun PresetVariableRow(
                 Switch(
                     checked = value == "1",
                     enabled = !readOnly,
-                    onCheckedChange = { onValueChange(if (it) "1" else "0") }
+                    onCheckedChange = null
                 )
             }
         }

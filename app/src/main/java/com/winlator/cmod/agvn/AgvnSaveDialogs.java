@@ -147,13 +147,18 @@ public final class AgvnSaveDialogs {
 
     /** Shows what {@code job} says, then {@code done}; the work is off the main thread. */
     static void run(Activity activity, Callable<String> job, Runnable done) {
-        AlertDialog working = new AlertDialog.Builder(activity).setMessage(R.string.agvn_save_working).setCancelable(false).show();
+        run(activity, R.string.agvn_save_working, R.string.agvn_save_error, job, done);
+    }
+
+    /** The same for what is no save: {@code wait} is shown meanwhile, {@code error} when it fails. */
+    static void run(Activity activity, int wait, int error, Callable<String> job, Runnable done) {
+        AlertDialog working = new AlertDialog.Builder(activity).setMessage(wait).setCancelable(false).show();
         read(activity, () -> {
             try {
                 return job.call();
             } catch (Exception e) {
                 Log.w(TAG, "save transfer failed", e);
-                return activity.getString(R.string.agvn_save_error, String.valueOf(e.getMessage()));
+                return activity.getString(error, String.valueOf(e.getMessage()));
             }
         }, text -> {
             working.dismiss();
@@ -164,6 +169,11 @@ public final class AgvnSaveDialogs {
 
     /** {@code show}s what {@code job} finds off the main thread, or why it {@code failed}, unless the screen is gone by then. */
     static <T> void read(Activity activity, Callable<T> job, Consumer<T> show, Runnable failed) {
+        read(activity, R.string.agvn_save_error, job, show, failed);
+    }
+
+    /** The same for what is no save: {@code error} is said when it fails. */
+    static <T> void read(Activity activity, int error, Callable<T> job, Consumer<T> show, Runnable failed) {
         new Thread(() -> {
             Runnable then;
             try {
@@ -172,7 +182,7 @@ public final class AgvnSaveDialogs {
             } catch (Exception e) {
                 Log.w(TAG, "saves not read", e);
                 then = () -> {
-                    message(activity, activity.getString(R.string.agvn_save_error, String.valueOf(e.getMessage())));
+                    message(activity, activity.getString(error, String.valueOf(e.getMessage())));
                     failed.run();
                 };
             }

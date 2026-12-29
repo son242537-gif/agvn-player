@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnSaveKeeper
 import com.winlator.cmod.agvn.AgvnSaveScreen
+import com.winlator.cmod.agvn.agvnSwitchRow
 import com.winlator.cmod.container.Shortcut
 import com.winlator.cmod.ui.settings.SettingHelpButton
 
@@ -32,21 +33,20 @@ import com.winlator.cmod.ui.settings.SettingHelpButton
 internal fun AutoSwitch(shortcut: Shortcut, saves: AgvnSaveScreen, enabled: Boolean, changed: () -> Unit) {
     var on by remember(saves) { mutableStateOf(saves.auto) }
     val label = stringResource(R.string.agvn_ui_library_auto_backup)
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier.agvnSwitchRow(on, enabled) {
+            on = it
+            AgvnSaveKeeper.set(shortcut, it)
+            changed()
+        },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Column(Modifier.weight(1f)) {
             Text(label, fontWeight = FontWeight.SemiBold)
             Small(saves.note.ifEmpty { stringResource(R.string.agvn_nc_luu_auto_how) })
         }
         SettingHelpButton(label)
-        Switch(
-            checked = on,
-            onCheckedChange = {
-                on = it
-                AgvnSaveKeeper.set(shortcut, it)
-                changed()
-            },
-            enabled = enabled
-        )
+        Switch(checked = on, onCheckedChange = null, enabled = enabled)
     }
 }
 

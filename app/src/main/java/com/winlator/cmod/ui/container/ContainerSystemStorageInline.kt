@@ -224,12 +224,12 @@ internal fun ContainerStorageInline(containerId: Int, callbacks: ContainerInline
                 )
                 OutlinedButton(
                     onClick = { browseIndex = index; picker.launch(null) },
-                    modifier = Modifier.size(42.dp),
+                    modifier = Modifier.size(48.dp),
                     contentPadding = PaddingValues(0.dp)
                 ) { Icon(Icons.Outlined.Folder, stringResource(R.string.agvn_ui_container_browse)) }
                 OutlinedButton(
                     onClick = { if (index in drives.indices) drives.removeAt(index) },
-                    modifier = Modifier.size(42.dp),
+                    modifier = Modifier.size(48.dp),
                     contentPadding = PaddingValues(0.dp)
                 ) { Icon(Icons.Outlined.Delete, stringResource(R.string.agvn_ui_container_remove)) }
             }

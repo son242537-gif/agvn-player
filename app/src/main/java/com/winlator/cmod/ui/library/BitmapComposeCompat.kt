@@ -1,7 +1,6 @@
 package com.winlator.cmod.ui.library
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -11,6 +10,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -39,6 +39,7 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.FolderZip
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Favorite
@@ -80,7 +81,6 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -98,22 +98,32 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnCardSize
 import com.winlator.cmod.agvn.AgvnCardText
 import com.winlator.cmod.agvn.AgvnGameTitle
 import com.winlator.cmod.agvn.AgvnLibraryList
 import com.winlator.cmod.agvn.AgvnLibrarySearchField
 import com.winlator.cmod.agvn.AgvnLibrarySort
 import com.winlator.cmod.agvn.AgvnLibrarySortMenu
+import com.winlator.cmod.agvn.AgvnPoint
+import com.winlator.cmod.agvn.AgvnPointsAt
+import com.winlator.cmod.agvn.AgvnPointsOver
 import com.winlator.cmod.agvn.AgvnRedDot
+import com.winlator.cmod.agvn.agvnArtwork
+import com.winlator.cmod.agvn.AgvnFocusFirstEnds
+import com.winlator.cmod.agvn.agvnFocusFirst
+import com.winlator.cmod.agvn.agvnPadKeys
+import com.winlator.cmod.agvn.agvnPoint
 import com.winlator.cmod.agvn.rememberAgvnUpdateDot
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import java.io.File
 
 internal fun Bitmap.asImageBitmap(): ImageBitmap = this.composeAsImageBitmap()
 
@@ -130,7 +140,9 @@ internal fun LibraryRoot(
     BackHandler(enabled = list.searching) { list.search(false) }
     BackHandler(enabled = selection.active) { selection.end() }
     CompositionLocalProvider(LocalLibrarySelection provides selection) {
-        LibraryRootBody(items, grid, list, selectedShortcutPath, cb, selection)
+        AgvnPointsOver(!list.searching && !selection.active) { // AGVN: the first time there is a game here
+            LibraryRootBody(items, grid, list, selectedShortcutPath, cb, selection)
+        }
     }
 }
 
@@ -187,8 +199,9 @@ private fun LibraryRootBody(
                     Spacer(Modifier.height(7.dp))
                     LibraryFilterRow(filter, list, Color.White, Modifier, fromTheFirst, last?.let { { LibraryContinueButton(it, cb) } }) { filterName = it.name }
                 },
+                onMenu = { menu = it },
                 footerActions = { item ->
-                    IconButton(onClick = { menu = item }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.agvn_ui_library_more_options), tint = Color.White) }
+                    IconButton(onClick = { menu = item }, modifier = Modifier.agvnPoint(AgvnPoint.MENU)) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.agvn_ui_library_more_options), tint = Color.White) }
                 }
             )
         }
@@ -208,7 +221,8 @@ private fun LibraryRootBody(
             Spacer(Modifier.height(7.dp))
         } else if (list.searching) AgvnLibrarySearchField(list, Modifier.fillMaxWidth().padding(top = 10.dp))
         if (selection.active) LibrarySelectionBar(selection, visible, cb::onRemoveMany)
-        LibraryFilterRow(filter, list, MaterialTheme.colorScheme.onSurfaceVariant, Modifier.padding(vertical = 6.dp)) { filterName = it.name }
+        LibraryFilterRow(filter, list, MaterialTheme.colorScheme.onSurfaceVariant, Modifier.padding(vertical = 6.dp),
+            covers = grid && AgvnCardSize.wide(configuration.smallestScreenWidthDp)) { filterName = it.name }
         if (visible.isEmpty()) {
             if (list.query.isNotBlank() || (filter != LibraryFilter.All && items.isNotEmpty())) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -245,12 +259,15 @@ private fun LibraryRootBody(
             }
         } else key(filter, list.order) { // AGVN: from the top again: the list went along with the game that stood there
             val place = remember { list.place(filter.name + list.order) }
+            // AGVN: where a gamepad starts, once: the card comes and goes as the list is scrolled
+            var padStart by remember { mutableStateOf<String?>((visible.firstOrNull { it.shortcutPath == list.opened } ?: visible[0]).shortcutPath) }
+            AgvnFocusFirstEnds(!list.searching) { padStart = null }
             // "Chơi tiếp" comes in over the first game: a list at its top goes along, else it would stand out of sight
             LaunchedEffect(last != null) {
                 if (last != null && place.firstVisibleItemIndex <= 1 && place.firstVisibleItemScrollOffset == 0) place.scrollToItem(0)
             }
             LazyVerticalGrid(
-                columns = GridCells.Adaptive(if (grid) 172.dp else 360.dp),
+                columns = GridCells.Adaptive(list.size.cell(grid, configuration.smallestScreenWidthDp, configuration.fontScale).dp),
                 state = place,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 112.dp),
@@ -258,10 +275,13 @@ private fun LibraryRootBody(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 if (last != null) item(key = "agvn-continue", span = { GridItemSpan(maxLineSpan) }) {
-                    LibraryContinueCard(last, cb) { ArtworkCompat(userArtworkPath(last) ?: last.coverPath ?: last.bannerPath ?: last.iconPath, last.fallbackIcon, it) }
+                    LibraryContinueCard(last, cb) { ArtworkCompat(userArtworkPath(last) ?: last.coverPath ?: last.bannerPath ?: last.iconPath, last.fallbackIcon, it, 48.dp, 48.dp) }
                 }
                 items(visible, key = { it.id }) { item ->
-                    if (grid) CoverArtworkCard(item, cb) else CompactArtworkCard(item, cb)
+                    val pad = Modifier.agvnFocusFirst(item.shortcutPath == padStart && !list.searching) { padStart = null }
+                    AgvnPointsAt(item === visible[0]) {
+                        if (grid) CoverArtworkCard(item, cb, pad) else CompactArtworkCard(item, cb, pad)
+                    }
                 }
             }
         }
@@ -281,6 +301,7 @@ private fun LibraryFilterRow(
     modifier: Modifier,
     changed: () -> Unit = {},
     beside: (@Composable () -> Unit)? = null,
+    covers: Boolean = false, // AGVN: their size may be chosen
     onFilter: (LibraryFilter) -> Unit
 ) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
@@ -295,7 +316,7 @@ private fun LibraryFilterRow(
             }
         }
         beside?.invoke()
-        AgvnLibrarySortMenu(orderOf(filter, list), sortTint) { order ->
+        AgvnLibrarySortMenu(orderOf(filter, list), sortTint, list.takeIf { covers }) { order ->
             changed()
             if (filter == LibraryFilter.Recent) onFilter(LibraryFilter.All)
             list.sort(order)
@@ -332,7 +353,9 @@ private fun LibraryLandscapeHeader(
         // AGVN: "+" names both ways to add a game; unpacking an archive was only at the bottom of "Thêm game"
         var addMenu by remember { mutableStateOf(false) }
         Box {
-            LibraryTopIcon(Icons.Outlined.Add, false, stringResource(R.string.agvn_ui_library_add_game)) { addMenu = true }
+            Box(Modifier.agvnPoint(AgvnPoint.ADD)) {
+                LibraryTopIcon(Icons.Outlined.Add, false, stringResource(R.string.agvn_ui_library_add_game)) { addMenu = true }
+            }
             DropdownMenu(expanded = addMenu, onDismissRequest = { addMenu = false }) {
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.agvn_add_from_phone)) },
@@ -388,6 +411,7 @@ private fun LibraryOrientationMenu(activity: MainActivity?) {
 @Composable
 private fun OrientationToggleMenuItem(label: String, checked: Boolean, onClick: () -> Unit) {
     DropdownMenuItem(
+        modifier = Modifier.semantics { toggleableState = ToggleableState(checked) }, // AGVN: a screen reader says how it stands
         text = { Text(label) },
         trailingIcon = { Switch(checked = checked, onCheckedChange = null) },
         onClick = onClick
@@ -417,6 +441,7 @@ private fun LibraryTopIcon(icon: ImageVector, selected: Boolean, label: String, 
 @Composable
 private fun LibraryFilterChip(label: String, selected: Boolean, click: () -> Unit) {
     Surface(
+        selected = selected,
         onClick = click,
         shape = RoundedCornerShape(10.dp),
         color = if (selected) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent,
@@ -426,14 +451,14 @@ private fun LibraryFilterChip(label: String, selected: Boolean, click: () -> Uni
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
+internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks, modifier: Modifier = Modifier) {
     RequestArtworkCompat(item, cb)
     var longPressMenu by remember { mutableStateOf(false) } // AGVN: long-press shows the simple menu
     if (longPressMenu) LibraryItemMenuCompat(item, cb) { longPressMenu = false }
     val selection = LocalLibrarySelection.current
     val picking = selection?.active == true
     Surface(
-        modifier = Modifier.fillMaxWidth().combinedClickable(
+        modifier = modifier.fillMaxWidth().agvnPadKeys({ if (!picking) cb.onRun(item.shortcutPath) }) { longPressMenu = !picking }.combinedClickable(
             onClick = { if (picking) selection?.toggle(item.shortcutPath) else cb.onOpen(item.shortcutPath) },
             onLongClick = { if (picking) selection?.toggle(item.shortcutPath) else longPressMenu = true }
         ),
@@ -445,7 +470,8 @@ internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
             ArtworkCompat(
                 userArtworkPath(item) ?: item.bannerPath ?: item.coverPath ?: item.iconPath,
                 item.fallbackIcon,
-                Modifier.matchParentSize().alpha(.52f)
+                Modifier.matchParentSize().alpha(.52f),
+                220.dp, 92.dp // AGVN: under a shade, half as fine is as good
             )
             Box(
                 Modifier.matchParentSize().background(
@@ -463,7 +489,8 @@ internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
                 ArtworkCompat(
                     userArtworkPath(item) ?: item.coverPath ?: item.bannerPath ?: item.iconPath,
                     item.fallbackIcon,
-                    Modifier.size(68.dp).clip(RoundedCornerShape(11.dp))
+                    Modifier.size(68.dp).clip(RoundedCornerShape(11.dp)),
+                    68.dp, 68.dp
                 )
                 Spacer(Modifier.width(13.dp))
                 Column(Modifier.weight(1f)) {
@@ -486,14 +513,14 @@ internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun CoverArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
+internal fun CoverArtworkCard(item: LibraryItem, cb: LibraryCallbacks, modifier: Modifier = Modifier) {
     RequestArtworkCompat(item, cb)
     var longPressMenu by remember { mutableStateOf(false) } // AGVN: long-press shows the simple menu
     if (longPressMenu) LibraryItemMenuCompat(item, cb) { longPressMenu = false }
     val selection = LocalLibrarySelection.current
     val picking = selection?.active == true
     Surface(
-        modifier = Modifier.fillMaxWidth().combinedClickable(
+        modifier = modifier.fillMaxWidth().agvnPadKeys({ if (!picking) cb.onRun(item.shortcutPath) }) { longPressMenu = !picking }.combinedClickable(
             onClick = { if (picking) selection?.toggle(item.shortcutPath) else cb.onOpen(item.shortcutPath) },
             onLongClick = { if (picking) selection?.toggle(item.shortcutPath) else longPressMenu = true }
         ),
@@ -501,10 +528,10 @@ internal fun CoverArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
         color = MaterialTheme.colorScheme.surface,
         border = cardBorder(selection?.isPicked(item.shortcutPath) == true)
     ) {
-        Box(Modifier.aspectRatio(.72f)) {
-            ArtworkCompat(userArtworkPath(item) ?: item.coverPath ?: item.bannerPath ?: item.iconPath, item.fallbackIcon, Modifier.fillMaxSize())
+        BoxWithConstraints(Modifier.aspectRatio(.72f)) { // AGVN: as fine as the card is wide, which on a tablet is up to twice a phone's
+            ArtworkCompat(userArtworkPath(item) ?: item.coverPath ?: item.bannerPath ?: item.iconPath, item.fallbackIcon, Modifier.fillMaxSize(), maxWidth, maxHeight)
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent, Color.Black.copy(.92f)))))
-            Column(Modifier.align(Alignment.BottomStart).padding(start = 14.dp, end = 50.dp, bottom = 13.dp)) {
+            Column(Modifier.align(Alignment.BottomStart).padding(start = 14.dp, end = 54.dp, bottom = 13.dp)) {
                 Text(item.name, color = Color.White, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(
                     AgvnCardText.lines(LocalContext.current, item.light, item.lastRunAt, item.playTime, true),
@@ -515,7 +542,7 @@ internal fun CoverArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
             if (picking) LibrarySelectionMark(selection?.isPicked(item.shortcutPath) == true, Modifier.align(Alignment.TopEnd).padding(9.dp))
             else {
                 Box(Modifier.align(Alignment.TopEnd)) { MenuButtonCompat(item, cb, true) }
-                Box(Modifier.align(Alignment.BottomEnd).padding(9.dp)) { PlayCompat(item, cb, true) }
+                Box(Modifier.align(Alignment.BottomEnd).padding(6.dp)) { PlayCompat(item, cb, true) }
             }
         }
     }
@@ -539,13 +566,9 @@ private fun userArtworkPath(item: LibraryItem): String? =
     item.iconPath?.takeIf { it.endsWith(".user.png", ignoreCase = true) }
 
 @Composable
-private fun ArtworkCompat(path: String?, fallback: Bitmap?, modifier: Modifier) {
-    val bitmap by produceState<Bitmap?>(fallback, path, fallback) {
-        value = withContext(Dispatchers.IO) {
-            path?.takeIf { File(it).isFile }?.let(BitmapFactory::decodeFile) ?: fallback
-        }
-    }
-    if (bitmap != null) Image(bitmap!!.asImageBitmap(), null, modifier, contentScale = ContentScale.Crop)
+private fun ArtworkCompat(path: String?, fallback: Bitmap?, modifier: Modifier, width: Dp, height: Dp) {
+    val bitmap = agvnArtwork(path, fallback, width, height)
+    if (bitmap != null) Image(bitmap.asImageBitmap(), null, modifier, contentScale = ContentScale.Crop)
     else Box(modifier.background(MaterialTheme.colorScheme.surfaceVariant))
 }
 
@@ -553,7 +576,7 @@ private fun ArtworkCompat(path: String?, fallback: Bitmap?, modifier: Modifier) 
 private fun PlayCompat(item: LibraryItem, cb: LibraryCallbacks, overlay: Boolean) {
     Surface(
         onClick = { cb.onRun(item.shortcutPath) },
-        modifier = Modifier.size(42.dp),
+        modifier = Modifier.agvnPoint(AgvnPoint.PLAY).size(48.dp),
         shape = CircleShape,
         color = if (overlay) Color.Black.copy(.72f) else MaterialTheme.colorScheme.surfaceVariant,
         contentColor = if (overlay) Color.White else MaterialTheme.colorScheme.onSurface
@@ -563,7 +586,7 @@ private fun PlayCompat(item: LibraryItem, cb: LibraryCallbacks, overlay: Boolean
 @Composable
 private fun MenuButtonCompat(item: LibraryItem, cb: LibraryCallbacks, light: Boolean) {
     var open by remember { mutableStateOf(false) }
-    IconButton(onClick = { open = true }) {
+    IconButton(onClick = { open = true }, modifier = Modifier.agvnPoint(AgvnPoint.MENU)) {
         Icon(Icons.Outlined.MoreVert, stringResource(R.string.agvn_ui_library_more_options), tint = if (light) Color.White else MaterialTheme.colorScheme.onSurfaceVariant)
     }
     if (open) LibraryItemMenuCompat(item, cb) { open = false }
@@ -660,6 +683,7 @@ private fun libraryMenuGroups(item: LibraryItem, cb: LibraryCallbacks, selection
         R.string.agvn_nc_lib_menu_settings to listOf(
             tile(Icons.Outlined.Settings, R.string.agvn_ui_library_configure, LibraryComposeHost.ACTION_SETTINGS),
             tile(Icons.Outlined.Share, R.string.agvn_ui_library_share_config, LibraryComposeHost.ACTION_SHARE_CONFIG),
+            tile(Icons.Outlined.ContentPaste, R.string.agvn_nc_cfg_take, LibraryComposeHost.ACTION_TAKE_CONFIG),
             tile(Icons.Outlined.FileDownload, R.string.agvn_ui_library_save_import, LibraryComposeHost.ACTION_SAVE_IMPORT),
             tile(Icons.Outlined.Save, R.string.agvn_ui_library_save_export, LibraryComposeHost.ACTION_SAVE_EXPORT)
         ),
