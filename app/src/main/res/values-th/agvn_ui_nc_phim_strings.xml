@@ -40,4 +40,9 @@
     <string name="agvn_nc_touch_pad_note">ปัดตรงไหนก็ได้เพื่อเลื่อนเคอร์เซอร์ เหมือนบนโน้ตบุ๊ก แตะเร็ว ๆ เพื่อคลิกตรงที่เคอร์เซอร์อยู่</string>
     <string name="agvn_nc_touch_hold">กดค้างคือคลิกขวา</string>
     <string name="agvn_nc_touch_hold_note">วางนิ้วเดียวนิ่ง ๆ ครึ่งวินาทีเพื่อคลิกขวา เมื่อเปิดใช้ ถ้าจะลากสิ่งของให้ลากทันที อย่าวางนิ่งก่อน</string>
+    <string name="agvn_nc_menu_screen">หน้าจอ</string>
+    <string name="agvn_nc_menu_stats">ข้อมูล</string>
+    <string name="agvn_nc_menu_tasks">งาน</string>
+    <string name="agvn_nc_menu_pause">หยุดชั่วคราว</string>
+    <string name="agvn_nc_menu_resume">เล่นต่อ</string>
 </resources>

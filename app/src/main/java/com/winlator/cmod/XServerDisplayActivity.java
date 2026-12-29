@@ -1662,6 +1662,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 }
                 isPaused = !isPaused;
                 agvnPausedCover.setPaused(isPaused); // AGVN
+                com.winlator.cmod.agvn.AgvnMenuRail.paused(btItemPause, isPaused); // AGVN
                 drawerLayout.closeDrawers();
             });
         }

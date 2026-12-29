@@ -40,4 +40,9 @@
     <string name="agvn_nc_touch_pad_note">Vuốt ở đâu cũng được để đẩy con trỏ, như máy tính xách tay. Chạm nhanh để bấm ở chỗ con trỏ.</string>
     <string name="agvn_nc_touch_hold">Nhấn giữ là chuột phải</string>
     <string name="agvn_nc_touch_hold_note">Giữ yên một ngón nửa giây là bấm chuột phải. Khi bật, muốn kéo đồ thì kéo ngay, đừng giữ yên trước.</string>
+    <string name="agvn_nc_menu_screen">Màn hình</string>
+    <string name="agvn_nc_menu_stats">Thông số</string>
+    <string name="agvn_nc_menu_tasks">Tác vụ</string>
+    <string name="agvn_nc_menu_pause">Tạm dừng</string>
+    <string name="agvn_nc_menu_resume">Chơi tiếp</string>
 </resources>

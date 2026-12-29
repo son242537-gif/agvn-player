@@ -40,4 +40,9 @@
     <string name="agvn_nc_touch_pad_note">Swipe anywhere to push the cursor, as on a laptop. Tap quickly to click where the cursor is.</string>
     <string name="agvn_nc_touch_hold">Press and hold for right click</string>
     <string name="agvn_nc_touch_hold_note">Keep one finger still for half a second to right-click. When this is on, start dragging at once instead of holding still first.</string>
+    <string name="agvn_nc_menu_screen">Screen</string>
+    <string name="agvn_nc_menu_stats">Stats</string>
+    <string name="agvn_nc_menu_tasks">Tasks</string>
+    <string name="agvn_nc_menu_pause">Pause</string>
+    <string name="agvn_nc_menu_resume">Resume</string>
 </resources>

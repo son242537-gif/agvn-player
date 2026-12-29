@@ -23,7 +23,7 @@
     <string-array name="agvn_guide_play_steps">
         <item>Sa library, pindutin ang ▶ sa cover ng game (o i-tap ang cover at pindutin ang \"Laruin\"). Medyo matagal ang unang pagbukas ng game.</item>
         <item>Sa loob ng game, pindutin ang Back button ng phone para buksan ang menu sa kaliwa. Binubuksan din ito ng ☰ sa maliit na bar sa itaas, at ng sabay na pag-tap ng 4 na daliri.</item>
-        <item>Para lumabas sa game: i-save muna ang game, buksan ang menu at pindutin ang pulang power button sa pinakaibaba. Agad magsasara ang game, walang tanong.</item>
+        <item>Para lumabas sa game: i-save muna ang game, buksan ang menu at pindutin ang \"Lumabas\" (ang pulang power button sa pinakaibaba). Magtatanong muna ang app bago isara ang game.</item>
         <item>Ihihinto ng pause button sa menu ang game: didilim ang screen at lalabas ang \"Naka-pause\". Para ituloy, i-tap ang screen.</item>
     </string-array>
 

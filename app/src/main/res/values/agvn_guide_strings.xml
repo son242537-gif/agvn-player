@@ -23,7 +23,7 @@
     <string-array name="agvn_guide_play_steps">
         <item>Ở thư viện, bấm nút ▶ trên bìa game (hoặc chạm vào bìa rồi bấm \"Chơi\"). Lần đầu mở game sẽ lâu hơn một chút.</item>
         <item>Trong game, bấm nút Quay lại của điện thoại để mở menu bên trái. Nút ☰ trên thanh nhỏ ở mép trên cũng mở menu này, chạm 4 ngón cùng lúc cũng được.</item>
-        <item>Để thoát game: lưu game trước, mở menu rồi bấm nút nguồn màu đỏ ở dưới cùng. Game tắt ngay, không hỏi lại.</item>
+        <item>Để thoát game: lưu game trước, mở menu rồi bấm \"Thoát\" (nút nguồn màu đỏ ở dưới cùng). App hỏi lại một lần rồi mới đóng game.</item>
         <item>Nút tạm dừng trong menu sẽ dừng game lại, màn hình tối đi và ghi \"Đang tạm dừng\". Muốn chơi tiếp: chạm vào màn hình.</item>
     </string-array>
 

@@ -40,4 +40,9 @@
     <string name="agvn_nc_touch_pad_note">在任意位置滑动来推动光标，和笔记本电脑一样。快速轻点会在光标处点击。</string>
     <string name="agvn_nc_touch_hold">长按为鼠标右键</string>
     <string name="agvn_nc_touch_hold_note">一根手指按住不动半秒即按鼠标右键。开启后，要拖放物品请直接拖动，不要先按住不动。</string>
+    <string name="agvn_nc_menu_screen">屏幕</string>
+    <string name="agvn_nc_menu_stats">信息</string>
+    <string name="agvn_nc_menu_tasks">任务</string>
+    <string name="agvn_nc_menu_pause">暂停</string>
+    <string name="agvn_nc_menu_resume">继续</string>
 </resources>

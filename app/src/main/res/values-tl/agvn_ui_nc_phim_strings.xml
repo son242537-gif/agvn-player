@@ -40,4 +40,9 @@
     <string name="agvn_nc_touch_pad_note">Mag-swipe kahit saan para itulak ang cursor, gaya ng sa laptop. Mabilis na tap para mag-click kung nasaan ang cursor.</string>
     <string name="agvn_nc_touch_hold">Pindutin nang matagal para sa right click</string>
     <string name="agvn_nc_touch_hold_note">Huwag igalaw ang isang daliri nang kalahating segundo para mag-right click. Kapag naka-on ito, i-drag agad ang item, huwag munang hawakan nang matagal.</string>
+    <string name="agvn_nc_menu_screen">Screen</string>
+    <string name="agvn_nc_menu_stats">Stats</string>
+    <string name="agvn_nc_menu_tasks">Tasks</string>
+    <string name="agvn_nc_menu_pause">I-pause</string>
+    <string name="agvn_nc_menu_resume">Ituloy</string>
 </resources>

@@ -40,4 +40,9 @@
     <string name="agvn_nc_touch_pad_note">Usap di mana saja untuk mendorong kursor, seperti di laptop. Ketuk cepat untuk klik di tempat kursor.</string>
     <string name="agvn_nc_touch_hold">Tekan lama untuk klik kanan</string>
     <string name="agvn_nc_touch_hold_note">Diamkan satu jari setengah detik untuk klik kanan. Saat aktif, langsung geser untuk menyeret barang, jangan ditahan diam dulu.</string>
+    <string name="agvn_nc_menu_screen">Layar</string>
+    <string name="agvn_nc_menu_stats">Info</string>
+    <string name="agvn_nc_menu_tasks">Tugas</string>
+    <string name="agvn_nc_menu_pause">Jeda</string>
+    <string name="agvn_nc_menu_resume">Lanjut</string>
 </resources>

@@ -23,7 +23,7 @@
     <string-array name="agvn_guide_play_steps">
         <item>In the library, tap ▶ on the game\'s cover (or tap the cover, then \"Play\"). The first start takes a little longer.</item>
         <item>In game, press the phone\'s Back button to open the menu on the left. The ☰ button on the small bar at the top opens it too, and so does a tap with 4 fingers at once.</item>
-        <item>To exit a game: save first, open the menu, then tap the red power button at the bottom. The game closes right away, without asking.</item>
+        <item>To exit a game: save first, open the menu, then tap \"Exit\" (the red power button at the bottom). The app asks once before it closes the game.</item>
         <item>The pause button in the menu stops the game: the screen dims and says \"Paused\". To keep playing, tap the screen.</item>
     </string-array>
 
