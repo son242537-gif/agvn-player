@@ -62,6 +62,10 @@ import java.util.List;
 public class MainActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     @Override
     protected void attachBaseContext(android.content.Context base) {
+        // AGVN: before the screen takes light or dark from the phone. Set in onCreate alone, a phone in light mode made this
+        // screen anew at its first return in a process, so after every game, and the box just opened over it was gone
+        AppCompatDelegate.setDefaultNightMode(PreferenceManager.getDefaultSharedPreferences(base).getBoolean("dark_mode", true)
+                ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
         super.attachBaseContext(com.winlator.cmod.agvn.AgvnLanguage.wrap(base)); // AGVN: the app's language
     }
 
@@ -108,6 +112,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         com.winlator.cmod.agvn.AgvnUpdateBadge.refresh(this); // AGVN: a red dot on "Cài đặt" while a newer version is out
         com.winlator.cmod.agvn.AgvnUpdateRetry.onResume(this); // AGVN: the other way to install, when one did not
         com.winlator.cmod.agvn.AgvnOpenArchiveActivity.onResume(this); // AGVN: an archive opened with the app from another app
+        com.winlator.cmod.agvn.AgvnGuideActivity.onResume(this); // AGVN: a button of "Hướng dẫn" opens its screen here
         com.winlator.cmod.agvn.AgvnNewArchive.onResume(this); // AGVN: a game archive that has just arrived in Download
     }
 

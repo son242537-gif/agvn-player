@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.drawerlayout.widget.DrawerLayout
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnCardText
 import com.winlator.cmod.ui.KeepLandscapeChromeHidden
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -76,7 +77,6 @@ internal fun LandscapePagerCore(
     }
     val pager = rememberPagerState(initialPage = initialPage, pageCount = { items.size })
     val item = items[pager.currentPage.coerceIn(items.indices)]
-    val environmentLabel = libraryEnvironmentLabel(item)
     val activity = LocalContext.current as? MainActivity
 
     KeepLandscapeChromeHidden(activity)
@@ -166,7 +166,11 @@ internal fun LandscapePagerCore(
                 Spacer(Modifier.width(26.dp))
                 Column(Modifier.weight(.9f)) {
                     Text(item.name, color = Color.White, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Text(environmentLabel, color = Color.White.copy(.72f), style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        AgvnCardText.lines(LocalContext.current, item.light, item.lastRunAt, item.playTime, false),
+                        color = Color.White.copy(.72f),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
                     Spacer(Modifier.size(13.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Surface(

@@ -295,7 +295,7 @@
     <string name="agvn_add_engine_unsure">Windows 游戏（引擎不明）</string>
     <string name="agvn_add_sd_card">存储卡</string>
     <string name="agvn_add_empty_title">还没有找到游戏</string>
-    <string name="agvn_add_empty_body">从电脑上将完整的游戏文件夹（已解压，含 .exe 文件）复制到 内部存储/AGVN 或 Download，然后点“重新查找”。如果游戏在别处，点“选择其他文件夹”。</string>
+    <string name="agvn_add_empty_body">如果游戏还是压缩包（ZIP、RAR、7z），点“从压缩包添加”。如果已经解压（文件夹里有 .exe 文件），把整个文件夹放到 内部存储/AGVN 或 Download，然后点“重新查找”。如果游戏在别处，点“选择其他文件夹”。</string>
     <string name="agvn_add_no_match">没有与“%1$s”匹配的游戏</string>
     <string name="agvn_add_pick_folder">选择其他文件夹</string>
     <string name="agvn_add_pick_exe">手动选择 .exe 文件（高级）</string>
@@ -499,7 +499,7 @@
     <string name="agvn_camera_done">完成</string>
     <string name="agvn_camera_on_drag">拖动时转动视角</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
-    <string name="agvn_profile_save_action">保存游戏配置档 (agvn-profile.json)</string>
+    <string name="agvn_profile_save_action">保存游戏配置档</string>
     <string name="agvn_profile_saved">已把游戏设置保存到 %1$s。在这台手机上重新添加游戏，你调整过的所有设置都会保持不变。把游戏文件夹复制到另一台手机，游戏会沿用适用于任何手机的设置（DXVK、Windows 库、声音、模拟器、环境变量、启动参数）。</string>
     <string name="agvn_profile_save_failed">无法把 agvn-profile.json 写入游戏文件夹。</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the app's own update, and of the parts it downloads when they are needed. -->
+<resources>
+    <string name="agvn_nc_update_bad">你正在使用的版本有问题，建议更新。</string>
+    <!-- %1$s: one of the two names below; %2$s: its size -->
+    <string name="agvn_nc_part_ask">为了让应用更小，%1$s没有包含在应用内。应用将从 AGVN Player 在 GitHub 上的发布页下载它（%2$s），只需一次。</string>
+    <string name="agvn_nc_part_music">Big Picture 的音乐</string>
+    <string name="agvn_nc_part_prefix">Proton 9 x86_64 初始包</string>
+</resources>

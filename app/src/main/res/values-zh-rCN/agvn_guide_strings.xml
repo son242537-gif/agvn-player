@@ -8,14 +8,26 @@
     <string name="agvn_guide_close">关闭</string>
 
     <string name="agvn_guide_add_title">添加游戏</string>
-    <string name="agvn_guide_add_summary">把游戏文件夹复制到手机，点 + 应用就会自动查找</string>
+    <string name="agvn_guide_add_summary">选择下载好的压缩包，应用会自动解压并添加游戏</string>
     <string-array name="agvn_guide_add_steps">
-        <item>从电脑上将完整的游戏文件夹（已解压，含 .exe 文件）复制到手机，例如：内部存储/AGVN/游戏名。不要复制 .zip 文件或安装程序（setup）。</item>
-        <item>建议把游戏放在 AGVN 或 Download 文件夹中（内部存储或存储卡都可以）。不要放在 Documents 文件夹中，应用不会在那里查找。</item>
-        <item>点游戏库中的 + 按钮（或设置中的“添加游戏”）。应用会自动查找游戏并显示列表：“未添加”的游戏在上方，已在游戏库中的游戏在下方（带勾号）。在“搜索游戏”框中输入几个字即可快速筛选，无需输入变音符号。</item>
-        <item>点游戏名，然后点“导入”（已有的游戏按钮为“更新”）。应用会自动选择适合游戏和你手机的虚拟按键和画质。</item>
+        <item>下载的游戏是 ZIP、RAR、7z 文件时，不用自己解压。点游戏库中的 +，选择“从压缩包添加”，然后点该文件（通常在 Download 中）。下载完后马上打开应用，应用会问你要不要解压。</item>
+        <item>如果应用要求输入密码，请输入游戏下载页面上写的密码。分卷压缩包要先把所有分卷下载到同一个文件夹。</item>
+        <item>解压完成后，应用会显示游戏的设置。点“导入”，游戏就会进入游戏库，虚拟按键和画质已按你的手机选好。</item>
+        <item>已经解压的游戏（文件夹里有游戏的 .exe 文件，不是 setup 安装程序）：把整个文件夹放进 AGVN 或 Download，内部存储或存储卡都可以。不要放在 Documents 中，应用不会在那里查找。</item>
+        <item>然后点 +，应用会自动查找游戏（如果出现两个选项，选择“添加手机里已有的游戏”）。点“未添加”下面的游戏，再点“导入”。</item>
         <item>游戏在别处？点“选择其他文件夹”，打开游戏所在的文件夹，然后点“扫描此文件夹”。应用会记住这个文件夹，下次继续使用。</item>
         <item>如果应用提示没有读取存储的权限：点“授予权限”，然后开启“允许管理所有文件”（Android 11 及以上），或进入 权限 → 存储 → 允许（Android 9、10）。</item>
+    </string-array>
+
+    <string name="agvn_guide_pc_title">从电脑复制游戏</string>
+    <string name="agvn_guide_pc_summary">用 Quick Share 通过 Wi-Fi 传，或用数据线</string>
+    <string-array name="agvn_guide_pc_steps">
+        <item>直接发送整个压缩包（ZIP、RAR、7z）即可，不用在电脑上解压。一个文件比成千上万个小文件复制得更快，应用也能自己解压。</item>
+        <item>不用数据线：在 Windows 10 或 11（64 位）电脑上安装 Google 的 Quick Share 并打开。电脑和手机都打开蓝牙，并连接同一个 Wi-Fi。</item>
+        <item>在手机上从顶部边缘向下滑，打开快速分享（Quick Share），允许附近的所有人向你发送。</item>
+        <item>在电脑上把文件拖进 Quick Share 窗口，选择你的手机，然后在手机上接受。</item>
+        <item>收到的文件在 Download 的 Quick Share 文件夹中。在应用里点 +，选择“从压缩包添加”，打开 Quick Share 文件夹，然后点该文件。</item>
+        <item>用数据线：把手机接到电脑，在手机上选择文件传输，然后把文件复制到手机的 Download 文件夹。</item>
     </string-array>
 
     <string name="agvn_guide_play_title">玩游戏和退出游戏</string>
@@ -23,8 +35,9 @@
     <string-array name="agvn_guide_play_steps">
         <item>在游戏库中，点游戏封面上的 ▶ 按钮（或点封面后点“开始游戏”）。第一次打开游戏会稍慢一些。</item>
         <item>在游戏中，按手机的返回键可打开左侧菜单。点顶部小工具栏上的 ☰，或四指同时轻点，也能打开。</item>
-        <item>退出游戏：先存档，打开菜单后点最下方的红色电源按钮。游戏会立即关闭，不再询问。</item>
+        <item>退出游戏：先存档，打开菜单，点最下方的红色退出按钮，然后选择“退出游戏”。</item>
         <item>菜单中的暂停按钮会让游戏停住，画面变暗并显示“游戏已暂停”。要继续玩，轻点屏幕即可。</item>
+        <item>玩的时候忘了怎么操作？打开菜单，滑到最下面，点“使用指南”即可再次查看本页。</item>
     </string-array>
 
     <string name="agvn_guide_graphics_title">调整画质（手机发热、游戏卡顿）</string>
@@ -54,21 +67,36 @@
         <item>鼠标右键：先用一根手指点要点击的位置，再用两根手指同时轻点 = 在该位置按鼠标右键。</item>
         <item>按住拖动 = 按住鼠标左键拖动（拖放物品、拉选框…）。</item>
         <item>双指上下滑动可滚动鼠标滚轮（翻页）。</item>
+        <item>在用鼠标转动视角的 3D 游戏中：单指拖动可转动视角，快速轻点 = 鼠标左键。</item>
     </string-array>
 
     <string name="agvn_guide_trouble_title">游戏出错或打不开</string>
-    <string name="agvn_guide_trouble_summary">降低画质、关闭其他应用、发送错误日志</string>
+    <string name="agvn_guide_trouble_summary">让应用自动修复、降低画质、换运行方式、发送日志</string>
     <string-array name="agvn_guide_trouble_steps">
-        <item>把画质降到“超轻”（游戏上的 ⋮，“调整画质”），然后重新打开游戏。</item>
-        <item>关闭其他正在运行的应用，让游戏有足够的内存。</item>
-        <item>检查游戏文件夹是否已完整复制，没有缺少文件。</item>
-        <item>仍然出错：进入设置，点“导出错误日志”。日志文件在 Download 文件夹中，请把它发给 AGVN 以获得帮助。</item>
+        <item>在游戏库中，点游戏上的 ⋮，选择“自动修复”，再选择游戏遇到的问题。应用会逐个尝试修复方法：游戏重新打开，你试玩一下，再回答问题是否还在。没用的方法会恢复原样。</item>
+        <item>手机发热、游戏卡顿或自己关闭：点游戏上的 ⋮，选择“调整画质”，然后拖到“超轻”。关闭一些其他应用，让游戏有足够的内存。</item>
+        <item>“轻量运行”的游戏出错：点游戏上的 ⋮，选择“运行方式”，再选择 Windows。正在玩的时候，打开菜单，点“游戏出错？用 Windows 运行”。</item>
+        <item>缺少画面、声音，或提示缺少文件：可能没有下载完或复制完整。请重新下载压缩包，或重新复制整个游戏文件夹。</item>
+        <item>仍然出错：点游戏上的 ⋮，选择“发送日志”，点“发送给 AGVN”，并写明游戏出了什么问题。</item>
+        <item>还需要帮助？请访问 agvn.io，那里有教程和联系支持的方式。</item>
+    </string-array>
+
+    <string name="agvn_guide_install_title">手机阻止安装应用</string>
+    <string name="agvn_guide_install_summary">为什么被阻止、怎样继续安装、应用是否安全</string>
+    <string-array name="agvn_guide_install_steps">
+        <item>应用安全吗？AGVN Player 没有广告，不需要注册账号，也不会读取你的照片或短信。手机发出警告，是因为应用不在 Google Play 上。</item>
+        <item>请只从 agvn.io 下载应用，不要从其他网站下载。在应用内下载的新版本，应用会先确认来自 AGVN，再询问你是否安装。</item>
+        <item>三星手机提示 Auto Blocker，或无法开启安装应用的权限：打开手机的 设置 → 安全和隐私 → Auto Blocker，把它关闭。装好应用后记得重新开启，让手机继续受到保护。下次更新时也这样做。</item>
+        <item>Play 保护机制提示应用是针对旧版 Android 开发的：确实如此，否则应用无法运行 Windows 游戏。点开更多详情，再选择‘仍然安装’。如果 Play 保护机制建议扫描应用，就让它扫描，然后继续安装。</item>
+        <item>手机提示开发者未经验证（Google 从 2027 年开始检查）：在手机设置中打开手机信息，连续点 7 次‘版本号’（Build 号）。然后进入 系统 → 开发者选项，开启‘允许安装未经验证的开发者提供的应用’。</item>
+        <item>之后手机会要求等待 24 小时，只有第一次需要。时间到后，再次打开同一个选项，用指纹或 PIN 码确认，然后选择 7 天或无限期。之后重新安装应用，并选择‘仍然安装’。请只对你信任的应用这样做。</item>
+        <item>要继续安装新版本：在 AGVN Player 中打开设置，点“应用更新”，再点“检查更新”。已下载的部分不用重新下载，游戏和存档都还在。</item>
     </string-array>
 
     <string name="agvn_guide_expert_title">进阶用户</string>
     <string name="agvn_guide_expert_summary">下载更多 Wine、驱动，详细调整</string>
     <string-array name="agvn_guide_expert_steps">
-        <item>应用已预装玩游戏所需的一切，你无需再下载任何东西。</item>
+        <item>应用自带玩游戏所需的一切。少数游戏还需要额外的组件，应用会先询问你再下载。</item>
         <item>如果你熟悉 Wine/驱动：进入设置，打开“高级（进阶用户）”，即可下载更多 Wine、Proton、DXVK、图形驱动，并管理运行环境。</item>
         <item>想详细调整某个游戏：点游戏上的 ⋮，然后选择“配置”。</item>
     </string-array>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the library: a game's card, its name, removing it, its environment. -->
+<resources>
+    <string name="agvn_nc_lib_gone">This game is no longer in the library. It may have been removed or renamed.</string>
+    <string name="agvn_nc_lib_no_program_start">This game has no file to start. Tap the game in the library to pick the file again.</string>
+    <string name="agvn_nc_lib_no_program">The app no longer knows which file starts this game. Find the game\'s folder, then tap the file that starts it (usually an .exe file). Your saves are still there.</string>
+    <string name="agvn_nc_lib_pick_program">Pick the file again</string>
+    <string name="agvn_nc_lib_copy_failed">The game could not be duplicated. Your phone\'s storage may be full: free some space and try again.</string>
+    <string name="agvn_nc_lib_installed_there">This game is installed on drive C: of the environment “%1$s”, so it only runs there.</string>
+    <string name="agvn_nc_lib_move_taken">The environment “%1$s” already has a game called “%2$s”. Rename one of the two games, then move it again.</string>
+    <string name="agvn_nc_lib_moving">Moving the game and its saves…</string>
+    <string name="agvn_nc_lib_move_failed">The game could not be moved. Your phone\'s storage may be full: free some space and try again. The game and your saves are still where they were.</string>
+    <string name="agvn_nc_lib_rename_taken">The library already has a game called “%1$s”, so this one is still called “%2$s”. Choose another name.</string>
+    <string name="agvn_nc_lib_rename_failed">The game could not be renamed. Your phone\'s storage may be full: free some space and try again.</string>
+    <string name="agvn_nc_lib_env_games">The environment “%1$s” has %2$d game(s). If you delete it, they leave the library, and the settings you changed and the saves on its drive C: are lost.</string>
+    <string name="agvn_nc_lib_env_saves">%3$d game(s) keep their saves there, or the app does not know where they are. Back up the saves first.</string>
+    <string name="agvn_nc_lib_env_files_stay">The game files stay on your phone, so you can add the games again.</string>
+    <string name="agvn_nc_lib_env_installed">%4$d game(s) are installed on drive C: of this environment, so their game files are lost as well. The files of the other games stay on your phone.</string>
+    <string name="agvn_nc_lib_env_installed_all">The game files are lost as well: they are on drive C: of this environment. To play again, you have to install the game again.</string>
+    <string name="agvn_nc_lib_env_move">To keep a game with its saves and settings, move it to another environment first: open Configure on the game, then choose Environment.</string>
+    <string name="agvn_nc_lib_env_keep">Back up saves</string>
+    <string name="agvn_nc_lib_env_kept">The saves of %5$d game(s) are backed up. When you add a game again, give it the same name, then open Saves to restore them.</string>
+    <string name="agvn_nc_lib_env_not_kept">The saves of these games could not be backed up: %6$s. Your phone\'s storage may be full: free some space and try again.</string>
+    <string name="agvn_nc_lib_env_last">“%1$s” is the only environment that still has games, so the app does not delete it. Move the games to another environment, or remove them from the library first.</string>
+    <string name="agvn_nc_lib_env_removing">Deleting the environment…</string>
+    <string name="agvn_nc_lib_env_failed">The environment could not be deleted completely. Exit the running game, then try again.</string>
+    <string name="agvn_nc_lib_move_saves_unknown">The game is in “%1$s” now. The app does not know where this game keeps its saves, so they may still be in “%2$s”. If the game starts without your saves, move it back there.</string>
+    <string name="agvn_nc_lib_move_shared">“%2$s” in the environment “%1$s” keeps its saves in the same place as this game. If you move this game there, the two share their saves, and the saves of this game may replace those of “%2$s”. To keep them separate, choose another environment.</string>
+    <string name="agvn_nc_lib_move_anyway">Move anyway</string>
+    <string name="agvn_nc_lib_mode_light">Lite Run</string>
+    <string name="agvn_nc_lib_mode_windows">Runs with Windows</string>
+    <string name="agvn_nc_lib_played_never">Not played yet</string>
+    <string name="agvn_nc_lib_played_today">Played today</string>
+    <string name="agvn_nc_lib_played_yesterday">Played yesterday</string>
+    <string name="agvn_nc_lib_played_days">Played %1$d days ago</string>
+    <string name="agvn_nc_lib_played_on">Played on %1$s</string>
+    <string name="agvn_nc_lib_total_minutes">%1$d min in all</string>
+    <string name="agvn_nc_lib_total_hours">%1$d h in all</string>
+    <string name="agvn_nc_lib_total_hours_minutes">%1$d h %2$d min in all</string>
+    <string name="agvn_nc_lib_menu_trouble">When the game fails or runs slowly</string>
+    <string name="agvn_nc_lib_menu_settings">Settings and saves</string>
+    <string name="agvn_nc_lib_menu_library">In the library</string>
+    <string name="agvn_nc_lib_sort">Sort games</string>
+    <string name="agvn_nc_lib_sort_name">By name</string>
+    <string name="agvn_nc_lib_sort_played">Last played first</string>
+    <string name="agvn_nc_lib_sort_added">Last added first</string>
+    <string name="agvn_nc_install_hint">Is the phone blocking the install (Samsung\'s Auto Blocker, Play Protect)? Tap \"View guide\" to see how to go on.</string>
+    <string name="agvn_nc_install_not_checked">the phone couldn\'t check who made the app, turn on the network and install again</string>
+    <string name="agvn_nc_install_developer">Google hasn\'t verified who makes the app, so the phone didn\'t install it</string>
+    <string name="agvn_nc_install_scanner">the phone\'s safety scan (Play Protect) didn\'t allow it</string>
+    <string name="agvn_nc_fit_good">This phone can probably run this game well.</string>
+    <string name="agvn_nc_fit_lower">This phone can probably run this game. If it stutters or closes by itself, lower \"Graphics\" by one level.</string>
+    <string name="agvn_nc_fit_heavy">This game is probably heavy for this phone: it may stutter, or close by itself because RAM runs out. Keep \"Graphics\" at a low level.</string>
+    <string name="agvn_nc_fit_no_driver">This phone probably can\'t run this game: its graphics chip lacks a feature the game needs. You can still add it and try.</string>
+    <string name="agvn_nc_fit_no_32bit">This phone probably can\'t run this 32-bit version of the game. If the game has a 64-bit version, use that one. You can still add it and try.</string>
+</resources>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the library: a game's card, its name, removing it, its environment. -->
+<resources>
+    <string name="agvn_nc_lib_gone">游戏库里已经没有这个游戏了，可能已被移除或改名。</string>
+    <string name="agvn_nc_lib_no_program_start">这个游戏还没有启动文件。请在游戏库中点这个游戏，重新选择。</string>
+    <string name="agvn_nc_lib_no_program">应用已不知道该用哪个文件启动这个游戏。请找到游戏所在的文件夹，然后点启动游戏的文件（通常是 .exe 文件）。游戏存档仍然都在。</string>
+    <string name="agvn_nc_lib_pick_program">重新选择启动文件</string>
+    <string name="agvn_nc_lib_copy_failed">没能复制这个游戏。手机存储可能已满，请清理一些空间后再试。</string>
+    <string name="agvn_nc_lib_installed_there">这个游戏安装在运行环境“%1$s”的 C: 盘里，只能在那里运行。</string>
+    <string name="agvn_nc_lib_move_taken">运行环境“%1$s”里已有名为“%2$s”的游戏。请先给其中一个游戏改名，再移动。</string>
+    <string name="agvn_nc_lib_moving">正在移动游戏和存档…</string>
+    <string name="agvn_nc_lib_move_failed">没能移动这个游戏。手机存储可能已满，请清理一些空间后再试。游戏和存档仍在原处。</string>
+    <string name="agvn_nc_lib_rename_taken">游戏库里已有名为“%1$s”的游戏，所以这个游戏仍叫“%2$s”。请换一个名称。</string>
+    <string name="agvn_nc_lib_rename_failed">没能给游戏改名。手机存储可能已满，请清理一些空间后再试。</string>
+    <string name="agvn_nc_lib_env_games">运行环境“%1$s”里有 %2$d 个游戏。删除后，这些游戏会从游戏库消失，你调整过的设置和它 C: 盘里的存档也会丢失。</string>
+    <string name="agvn_nc_lib_env_saves">有 %3$d 个游戏的存档在那里，或者应用不知道它们存在哪里。请先备份存档。</string>
+    <string name="agvn_nc_lib_env_files_stay">游戏文件仍保留在手机里，你可以重新添加这些游戏。</string>
+    <string name="agvn_nc_lib_env_installed">有 %4$d 个游戏就安装在这个运行环境的 C: 盘里，游戏文件也会一起丢失。其他游戏的文件仍保留在手机里。</string>
+    <string name="agvn_nc_lib_env_installed_all">游戏文件也会一起丢失，因为游戏就安装在这个运行环境的 C: 盘里。想再玩，需要重新安装游戏。</string>
+    <string name="agvn_nc_lib_env_move">想保留某个游戏及其存档和设置，请先把它移到其他运行环境：打开该游戏的“配置”，再选择“运行环境”。</string>
+    <string name="agvn_nc_lib_env_keep">备份存档</string>
+    <string name="agvn_nc_lib_env_kept">已备份 %5$d 个游戏的存档。以后重新添加游戏时，请使用原来的名称，然后打开“存档”进行恢复。</string>
+    <string name="agvn_nc_lib_env_not_kept">这些游戏的存档没能备份：%6$s。手机存储可能已满，请清理一些空间后再试。</string>
+    <string name="agvn_nc_lib_env_last">“%1$s”是唯一还有游戏的运行环境，所以应用不会删除它。请先把游戏移到其他运行环境，或从游戏库移除这些游戏。</string>
+    <string name="agvn_nc_lib_env_removing">正在删除运行环境…</string>
+    <string name="agvn_nc_lib_env_failed">这个运行环境没能完全删除。请先退出正在运行的游戏，再试一次。</string>
+    <string name="agvn_nc_lib_move_saves_unknown">游戏已移到“%1$s”。应用不知道这个游戏的存档在哪里，存档可能还留在“%2$s”。如果打开游戏后看不到存档，请把游戏移回去。</string>
+    <string name="agvn_nc_lib_move_shared">运行环境“%1$s”里的“%2$s”和这个游戏的存档在同一个位置。把这个游戏移过去后，两个游戏会共用存档，这个游戏的存档可能会替换“%2$s”的存档。想让它们各用各的存档，请选择其他运行环境。</string>
+    <string name="agvn_nc_lib_move_anyway">仍然移动</string>
+    <string name="agvn_nc_lib_mode_light">轻量运行</string>
+    <string name="agvn_nc_lib_mode_windows">用 Windows 运行</string>
+    <string name="agvn_nc_lib_played_never">还没玩过</string>
+    <string name="agvn_nc_lib_played_today">今天玩过</string>
+    <string name="agvn_nc_lib_played_yesterday">昨天玩过</string>
+    <string name="agvn_nc_lib_played_days">%1$d 天前玩过</string>
+    <string name="agvn_nc_lib_played_on">%1$s 玩过</string>
+    <string name="agvn_nc_lib_total_minutes">共 %1$d 分钟</string>
+    <string name="agvn_nc_lib_total_hours">共 %1$d 小时</string>
+    <string name="agvn_nc_lib_total_hours_minutes">共 %1$d 小时 %2$d 分钟</string>
+    <string name="agvn_nc_lib_menu_trouble">游戏出错或卡顿时</string>
+    <string name="agvn_nc_lib_menu_settings">设置与存档</string>
+    <string name="agvn_nc_lib_menu_library">在游戏库中</string>
+    <string name="agvn_nc_lib_sort">游戏排序</string>
+    <string name="agvn_nc_lib_sort_name">按名称</string>
+    <string name="agvn_nc_lib_sort_played">最近玩过的在前</string>
+    <string name="agvn_nc_lib_sort_added">最近添加的在前</string>
+    <string name="agvn_nc_install_hint">手机阻止安装（如三星的 Auto Blocker、Play 保护机制）？点“查看指南”了解怎样继续安装。</string>
+    <string name="agvn_nc_install_not_checked">手机无法确认应用的开发者，请打开网络后重新安装</string>
+    <string name="agvn_nc_install_developer">Google 尚未验证应用的开发者，因此手机不允许安装</string>
+    <string name="agvn_nc_install_scanner">手机的安全扫描（Play 保护机制）不允许安装</string>
+    <string name="agvn_nc_fit_good">这台手机大概可以流畅运行这个游戏。</string>
+    <string name="agvn_nc_fit_lower">这台手机大概可以运行这个游戏。如果卡顿或自动关闭，请把“画质”调低一档。</string>
+    <string name="agvn_nc_fit_heavy">这个游戏对这台手机来说大概比较吃力：可能卡顿，或因内存不足自动关闭。建议把“画质”设为低档。</string>
+    <string name="agvn_nc_fit_no_driver">这台手机大概无法运行这个游戏：手机的图形芯片缺少游戏需要的功能。你仍然可以添加并试玩。</string>
+    <string name="agvn_nc_fit_no_32bit">这台手机大概无法运行这个 32 位版本的游戏。如果游戏有 64 位版本，请用 64 位版本。你仍然可以添加并试玩。</string>
+</resources>

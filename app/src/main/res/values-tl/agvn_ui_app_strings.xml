@@ -189,7 +189,7 @@
     <string name="agvn_ui_app_duplicate">I-duplicate</string>
     <string name="agvn_ui_app_env_duplicated">Na-duplicate ang environment</string>
     <string name="agvn_ui_app_env_remove_title">Burahin ang environment?</string>
-    <string name="agvn_ui_app_env_remove_message">Buburahin ang %1$s at ang mga file nito.</string>
+    <string name="agvn_ui_app_env_remove_message">Walang game sa environment na “%1$s”. Mabubura rin ang natitira sa drive C: nito, gaya ng mga naka-install na program o lumang save.</string>
     <string name="agvn_ui_app_env_removed">Nabura ang environment</string>
     <string name="agvn_ui_app_env_title">Environment</string>
     <string name="agvn_ui_app_env_new">Bagong environment</string>

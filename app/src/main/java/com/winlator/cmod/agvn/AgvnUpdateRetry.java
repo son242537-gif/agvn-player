@@ -20,6 +20,8 @@ import java.io.File;
  * to AGVN soon after and the update is still not installed, AGVN offers once the other way: an install session of
  * Android ({@link AgvnSessionInstall}), or the phone's installer after a session that did not install. The way that
  * installed an update is the first one tried next time. Learned from what happened on the phone, never from its maker.
+ * What stopped the phone's installer AGVN is not told, so the same question leads to the guide's page about blocked
+ * installs.
  */
 public final class AgvnUpdateRetry {
     static final String PREF_CODE = "agvn_update_tried_code", PREF_AT = "agvn_update_tried_at",
@@ -64,10 +66,12 @@ public final class AgvnUpdateRetry {
         if (!offer(code, installed, at, System.currentTimeMillis(), apk.isFile())) return;
         new AlertDialog.Builder(activity)
                 .setTitle(R.string.agvn_update_retry_title)
-                .setMessage(session ? R.string.agvn_update_retry_installer : R.string.agvn_update_retry_session)
+                .setMessage(activity.getString(session ? R.string.agvn_update_retry_installer : R.string.agvn_update_retry_session)
+                        + "\n\n" + activity.getString(R.string.agvn_nc_install_hint))
                 .setPositiveButton(R.string.agvn_update_retry_now,
                         (d, w) -> AgvnUpdateInstall.install(activity, apk, code, !session))
                 .setNegativeButton(R.string.agvn_update_later, null)
+                .setNeutralButton(R.string.agvn_ui_library_view_guide, (d, w) -> AgvnGuideActivity.open(activity, AgvnGuideContent.INSTALL))
                 .show();
     }
 

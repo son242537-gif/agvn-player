@@ -295,7 +295,7 @@
     <string name="agvn_add_engine_unsure">เกม Windows (ยังไม่รู้เอนจิน)</string>
     <string name="agvn_add_sd_card">การ์ด SD</string>
     <string name="agvn_add_empty_title">ยังไม่พบเกมเลย</string>
-    <string name="agvn_add_empty_body">คัดลอกโฟลเดอร์เกมทั้งโฟลเดอร์ (แตกไฟล์แล้ว มีไฟล์ .exe) จากคอมพิวเตอร์ไปที่ ที่เก็บข้อมูลภายใน/AGVN หรือ Download แล้วกด \"ค้นหาใหม่\" ถ้าเกมอยู่ที่อื่น กด \"เลือกโฟลเดอร์อื่น\"</string>
+    <string name="agvn_add_empty_body">ถ้าเกมยังเป็นไฟล์บีบอัด (ZIP, RAR, 7z) กด \"เพิ่มจากไฟล์บีบอัด\" ถ้าแตกไฟล์แล้ว (โฟลเดอร์ที่มีไฟล์ .exe) วางทั้งโฟลเดอร์ไว้ที่ ที่เก็บข้อมูลภายใน/AGVN หรือ Download แล้วกด \"ค้นหาใหม่\" ถ้าเกมอยู่ที่อื่น กด \"เลือกโฟลเดอร์อื่น\"</string>
     <string name="agvn_add_no_match">ไม่มีเกมที่ตรงกับ \"%1$s\"</string>
     <string name="agvn_add_pick_folder">เลือกโฟลเดอร์อื่น</string>
     <string name="agvn_add_pick_exe">เลือกไฟล์ .exe เอง (ขั้นสูง)</string>
@@ -499,7 +499,7 @@
     <string name="agvn_camera_done">เสร็จ</string>
     <string name="agvn_camera_on_drag">หมุนกล้องเมื่อลาก</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
-    <string name="agvn_profile_save_action">บันทึกโปรไฟล์เกม (agvn-profile.json)</string>
+    <string name="agvn_profile_save_action">บันทึกโปรไฟล์เกม</string>
     <string name="agvn_profile_saved">บันทึกการตั้งค่าของเกมไว้ที่ %1$s แล้ว เพิ่มเกมอีกครั้งบนโทรศัพท์เครื่องนี้ การตั้งค่าทั้งหมดที่คุณปรับไว้จะยังคงเดิม คัดลอกโฟลเดอร์เกมไปยังโทรศัพท์เครื่องอื่น เกมจะได้รับการตั้งค่าที่ใช้ได้กับทุกเครื่อง (DXVK, ไลบรารี Windows, เสียง, ตัวจำลอง, ตัวแปร, อาร์กิวเมนต์ตอนเปิด)</string>
     <string name="agvn_profile_save_failed">เขียน agvn-profile.json ลงโฟลเดอร์เกมไม่ได้</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->

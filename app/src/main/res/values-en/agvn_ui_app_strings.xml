@@ -189,7 +189,7 @@
     <string name="agvn_ui_app_duplicate">Duplicate</string>
     <string name="agvn_ui_app_env_duplicated">Environment duplicated</string>
     <string name="agvn_ui_app_env_remove_title">Delete environment?</string>
-    <string name="agvn_ui_app_env_remove_message">%1$s and its files will be deleted.</string>
+    <string name="agvn_ui_app_env_remove_message">The environment “%1$s” has no games. What is left on its drive C:, such as installed programs or old saves, is deleted too.</string>
     <string name="agvn_ui_app_env_removed">Environment deleted</string>
     <string name="agvn_ui_app_env_title">Environment</string>
     <string name="agvn_ui_app_env_new">New environment</string>

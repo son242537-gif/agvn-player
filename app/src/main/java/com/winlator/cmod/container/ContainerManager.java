@@ -23,7 +23,7 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Collections;
 import java.util.concurrent.Executors;
 
 public class ContainerManager {
@@ -115,14 +115,6 @@ public class ContainerManager {
         });
     }
 
-    public void removeContainerAsync(Container container, Runnable callback) {
-        final Handler handler = new Handler();
-        Executors.newSingleThreadExecutor().execute(() -> {
-            removeContainer(container);
-            handler.post(callback);
-        });
-    }
-
     private int findNextContainerId() {
         int id = Math.max(1, maxContainerId + 1);
         while (new File(homeDir, ImageFs.USER + "-" + id).exists()) id++;
@@ -200,13 +192,15 @@ public class ContainerManager {
         dstContainer.setDesktopTheme(srcContainer.getDesktopTheme());
         dstContainer.setWineVersion(srcContainer.getWineVersion());
         dstContainer.saveData();
+        com.winlator.cmod.agvn.AgvnDuplicate.split(dstContainer, containers); // AGVN: its games are games of their own
 
         maxContainerId = Math.max(maxContainerId, id);
         containers.add(dstContainer);
     }
 
 
-    private void removeContainer(Container container) {
+    /** AGVN: on the calling (worker) thread; the environment stays in the list when its folder could not be deleted. */
+    public void removeContainer(Container container) {
         if (FileUtils.delete(container.getRootDir())) containers.remove(container);
     }
 
@@ -225,7 +219,8 @@ public class ContainerManager {
                         File desktopFile = new File(filePath.substring(0, filePath.lastIndexOf(".")) + ".desktop");
                         if (!desktopFile.exists()) {
                             MSLink.createDesktopFile(file, context);
-                            shortcuts.add(new Shortcut(container, desktopFile));
+                            shortcuts.add(com.winlator.cmod.agvn.AgvnLibrarySort.added( // AGVN: new in the library today
+                                    new Shortcut(container, desktopFile), Collections.emptyMap()));
                         }
                     }
                     else if (fileName.endsWith(".desktop")) shortcuts.add(new Shortcut(container, file));
@@ -233,7 +228,7 @@ public class ContainerManager {
             }
         }
 
-        shortcuts.sort(Comparator.comparing(a -> a.name));
+        shortcuts.sort(com.winlator.cmod.agvn.AgvnLibrarySort.byName(a -> a.name)); // AGVN: small letters and accents in their place
         return shortcuts;
     }
 
@@ -276,7 +271,8 @@ public class ContainerManager {
         WineInfo wineInfo = WineInfo.fromIdentifier(context, contentsManager, wineVersion);
         if (wineInfo.path == null || wineInfo.path.isEmpty()) return false;
         String containerPattern = wineVersion + "_container_pattern.tzst";
-        boolean result = TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, context, containerPattern, containerDir, onExtractFileListener);
+        boolean result = TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, context, containerPattern, containerDir, onExtractFileListener)
+                || com.winlator.cmod.agvn.AgvnSmallParts.prefix(context, containerPattern, containerDir, onExtractFileListener); // AGVN
 
         if (!result) {
             File containerPatternFile = new File(wineInfo.path + "/prefixPack.txz");

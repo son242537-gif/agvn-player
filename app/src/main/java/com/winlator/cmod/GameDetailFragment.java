@@ -19,9 +19,7 @@ import androidx.fragment.app.Fragment;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.contentdialog.ContentDialog;
-import com.winlator.cmod.contents.ContentsManager;
 import com.winlator.cmod.core.FileUtils;
-import com.winlator.cmod.core.WineInfo;
 import com.winlator.cmod.ui.library.GameDetailCallbacks;
 import com.winlator.cmod.ui.library.GameDetailComposeHost;
 import com.winlator.cmod.ui.library.GameSavesComposeDialog;
@@ -30,7 +28,7 @@ import com.winlator.cmod.ui.shortcut.ShortcutSettingsComposeDialog;
 import java.io.File;
 
 public class GameDetailFragment extends Fragment {
-    private final String shortcutPath;
+    private String shortcutPath;
     private Shortcut shortcut;
 
     public GameDetailFragment() {
@@ -75,11 +73,16 @@ public class GameDetailFragment extends Fragment {
         View content = GameDetailComposeHost.create(
                 requireContext(),
                 shortcut.name,
-                buildEnvironmentSubtitle(),
                 artworkPath,
                 fallback,
                 "1".equals(shortcut.getExtra("favorite", "0")),
                 new GameDetailCallbacks() {
+                    @NonNull
+                    @Override
+                    public Shortcut shortcut() {
+                        return shortcut;
+                    }
+
                     @Override
                     public void onPlay() {
                         reloadShortcut();
@@ -110,8 +113,25 @@ public class GameDetailFragment extends Fragment {
                     @Override
                     public void onRemove() {
                         ContentDialog.confirm(requireContext(), R.string.do_you_want_to_remove_this_shortcut, () -> {
-                            if (shortcut.file.delete()) getParentFragmentManager().popBackStack();
+                            // AGVN: as the library removes it: its .lnk and home-screen icon left here started a game that is gone
+                            if (ShortcutsFragment.removeShortcut(requireContext(), shortcut)) getParentFragmentManager().popBackStack();
                         });
+                    }
+
+                    // AGVN: as in the game's menu in the library
+                    @Override
+                    public void onRepair() {
+                        com.winlator.cmod.agvn.AgvnRepairDialog.pick(requireActivity(), reloadShortcut(), null);
+                    }
+
+                    @Override
+                    public void onQuality() {
+                        com.winlator.cmod.agvn.AgvnQualityDialog.show(requireActivity(), reloadShortcut(), null);
+                    }
+
+                    @Override
+                    public void onSendLogs() {
+                        com.winlator.cmod.agvn.AgvnLogShare.share(requireActivity(), reloadShortcut());
                     }
                 }
         );
@@ -119,24 +139,19 @@ public class GameDetailFragment extends Fragment {
         return content;
     }
 
-    private String buildEnvironmentSubtitle() {
-        String runtime = shortcut.container.getWineVersion();
-        try {
-            ContentsManager contents = new ContentsManager(requireContext());
-            contents.syncContents();
-            WineInfo info = WineInfo.fromIdentifier(requireContext(), contents, runtime);
-            String version = info.fullVersion();
-            if (version.endsWith(".0")) version = version.substring(0, version.length() - 2);
-            runtime = ("proton".equalsIgnoreCase(info.type) ? "Proton " : "Wine ") + version + " " + info.getArch();
-        } catch (Exception ignored) {}
-        String renderer = shortcut.getUseDisplayX() ? "DisplayX" : shortcut.getRendererNative() ? "EGL" : "Vulkan";
-        return runtime + "  •  " + renderer;
-    }
-
     /** AGVN: the game as its file holds it now (AgvnShortcutReload): a fix put on it since this page showed is kept. */
     private Shortcut reloadShortcut() {
         shortcut = com.winlator.cmod.agvn.AgvnShortcutReload.of(shortcut);
         return shortcut;
+    }
+
+    /** AGVN: the card of this game has another environment or name now ({@code now}): the page goes on with it. */
+    public void follow(Shortcut now) {
+        shortcut = now;
+        shortcutPath = now.file.getPath();
+        if (!isAdded() || isStateSaved()) return;
+        getParentFragmentManager().beginTransaction().detach(this).commitNow();
+        getParentFragmentManager().beginTransaction().attach(this).commitNow();
     }
 
     private void runShortcut() {
