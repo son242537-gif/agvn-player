@@ -220,7 +220,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         upright = host.canTurn() ? new AgvnUpright(this) : null;
         pad = new AgvnPadPlay(this, prefs.padKeys(game));
         pad.watch(activity, true);
-        slow = new AgvnLightSlow(activity, host); // "Tự sửa lỗi": a game slow for a minute says why
+        slow = new AgvnLightSlow(activity, host, keys::gameFps); // "Tự sửa lỗi": a game slow for a minute says why
         slow.start();
         guards = new AgvnLightGuards(this);
         guards.start();

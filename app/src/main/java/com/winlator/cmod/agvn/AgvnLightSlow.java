@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.function.IntConsumer;
 
 /**
  * The slow-game check of a "Chạy nhẹ" game, as {@link AgvnSlowWatch} does it for Windows games. Every 5 s:
@@ -39,8 +40,11 @@ final class AgvnLightSlow {
     private boolean looked;
     private ScheduledExecutorService poller;
     private volatile boolean asked;
+    /** Hears each reading of the game's FPS: how long a tap on a key lasts depends on it. */
+    private final IntConsumer heard;
 
-    AgvnLightSlow(Activity activity, AgvnLightTools.Host host) {
+    AgvnLightSlow(Activity activity, AgvnLightTools.Host host, IntConsumer heard) {
+        this.heard = heard;
         this.activity = activity;
         this.host = host;
         probe = new AgvnLoadProbe(AgvnHtmlGame.RUNNER_HTML.equals(host.runner()) ? AgvnLoadProbe.Threads.NONE : AgvnLoadProbe.Threads.SELF);
@@ -62,8 +66,10 @@ final class AgvnLightSlow {
         try {
             long now = SystemClock.uptimeMillis();
             List<AgvnSlowWatch.Sample> window;
+            int fps = host.fps();
+            heard.accept(fps);
             synchronized (this) {
-                samples.addLast(new AgvnSlowWatch.Sample(host.fps(), probe.gpuPercent(now), probe.busiestThread(now)));
+                samples.addLast(new AgvnSlowWatch.Sample(fps, probe.gpuPercent(now), probe.busiestThread(now)));
                 while (samples.size() > AgvnSlowWatch.WINDOW) samples.removeFirst();
                 window = new ArrayList<>(samples);
             }

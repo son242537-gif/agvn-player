@@ -127,7 +127,8 @@ Anh Sơn quyết định ngày 02/10/2026:
     game là ngón tay chạm vào hình (đợt 3); game HTML chưa nhận các phím dấu câu và bàn phím số. Phím OK của AGVN là
     Enter ở RPG Maker XP/VX/VX Ace; phím Z người chơi tự chọn vẫn là Z.
   - Phím bấm nhanh tới mấy cũng được giữ 0,1 giây (`AgvnLightHold`, 29/12/2026): EasyRPG và mkxp-z đọc phím mỗi khung
-    hình một lần, nên cú bấm lọt giữa hai lần đọc trước đó không tới game. Trượt ngón trên cụm mũi tên thì đổi hướng ngay.
+    hình một lần, nên cú bấm lọt giữa hai lần đọc trước đó không tới game. Game đang chạy dưới 20 khung hình một giây (đo mỗi 5
+    giây, `AgvnLightSlow`) thì giữ đủ hai khung của nó, lâu nhất 0,25 giây như game Windows. Trượt ngón trên cụm mũi tên thì đổi hướng ngay.
   - Bộ phím riêng nằm trong `files/agvn-light.properties` (`layout.<thư mục game>`, màn dọc là
     `layout.upright.<thư mục game>`, dạng `.icp`), vì Ren'Py và RPG Maker chạy ở tiến trình riêng. Game chưa có bộ phím
     riêng dùng bộ phím của loại game, với vị trí phím bản 0.1.6–0.1.8 đã lưu cho cả loại game (`keys.<loại>`).

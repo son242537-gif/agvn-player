@@ -51,6 +51,11 @@ final class AgvnLightKeys extends View {
         presses = new AgvnLightHold(sink, this::postDelayed, SystemClock::uptimeMillis);
     }
 
+    /** The frames a second the game draws, as last measured ({@link AgvnLightHold#fps}). */
+    void gameFps(int fps) {
+        presses.fps(fps);
+    }
+
     /**
      * The keys are see-through (the player's opacity, a view alpha): drawn with the alpha in each shape, not into a
      * layer as big as the screen, which Android made at every frame the game drew (120 a second on a 120 Hz screen).
