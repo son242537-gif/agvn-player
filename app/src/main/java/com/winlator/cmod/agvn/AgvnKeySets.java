@@ -167,6 +167,15 @@ final class AgvnKeySets {
         return profile != null ? profile.toString() : null;
     }
 
+    /** The name of the set {@code json}; empty when it has none or is no set. */
+    static String name(String json) {
+        try {
+            return text(JsonParser.parseString(json).getAsJsonObject(), "name");
+        } catch (RuntimeException e) {
+            return "";
+        }
+    }
+
     private static String text(JsonObject o, String key) {
         JsonElement v = o.get(key);
         return v != null && v.isJsonPrimitive() ? v.getAsString() : "";

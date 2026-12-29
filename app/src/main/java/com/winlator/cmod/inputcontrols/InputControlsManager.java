@@ -15,6 +15,7 @@ import com.winlator.cmod.core.FileUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -125,31 +126,21 @@ public class InputControlsManager {
         if (file.isFile() && file.delete()) profiles.remove(profile);
     }
 
-    public ControlsProfile importProfile(JSONObject data) {
+    public synchronized ControlsProfile importProfile(JSONObject data) { // AGVN: downloads end in threads of their own
         try {
-            if (!data.has("id") || !data.has("name")) return null;
+            // AGVN: a friend's set has the name of the player's own for that game, and took its place in the list: it gets
+            // a name of its own. Read before it is written: a broken one would stop every later list of profiles.
+            ArrayList<String> names = new ArrayList<>();
+            for (ControlsProfile profile : profiles) names.add(profile.getName());
             int newId = ++maxProfileId;
-            File newFile = ControlsProfile.getProfileFile(context, newId);
-            data.put("id", newId);
-            FileUtils.writeString(newFile, data.toString());
-            ControlsProfile newProfile = loadProfile(context, newFile);
-
-            int foundIndex = -1;
-            for (int i = 0; i < profiles.size(); i++) {
-                ControlsProfile profile = profiles.get(i);
-                if (profile.getName().equals(newProfile.getName())) {
-                    foundIndex = i;
-                    break;
-                }
-            }
-
-            if (foundIndex != -1) {
-                profiles.set(foundIndex, newProfile);
-            }
-            else profiles.add(newProfile);
+            String json = com.winlator.cmod.agvn.AgvnKeySetFiles.received(data.toString(), newId, names);
+            if (json == null) return null;
+            ControlsProfile newProfile = loadProfile(context, new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8)));
+            if (newProfile == null || !FileUtils.writeString(ControlsProfile.getProfileFile(context, newId), json)) return null;
+            profiles.add(newProfile);
             return newProfile;
         }
-        catch (JSONException e) {
+        catch (RuntimeException e) {
             return null;
         }
     }

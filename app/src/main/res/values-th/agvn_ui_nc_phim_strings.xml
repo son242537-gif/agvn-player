@@ -69,4 +69,9 @@
     <string name="agvn_nc_zoom_on">ใช้สองนิ้วเพื่อซูม ลากนิ้วเดียวเพื่อเลื่อนภาพ ถ้าจะลากในเกม ให้กดนิ่ง ๆ ก่อนลาก</string>
     <string name="agvn_nc_upright">โหมดแนวตั้ง</string>
     <string name="agvn_nc_upright_on">ภาพอยู่ด้านบน ปุ่มอยู่ด้านล่าง แก้ปุ่มแนวตั้งได้ด้วย ✎ ส่วนปุ่มแนวนอนยังเหมือนเดิม</string>
+    <string name="agvn_nc_set_send">ส่งให้เพื่อน</string>
+    <string name="agvn_nc_set_sent">เพื่อนใช้ไฟล์นี้ได้โดยเปิด AGVN Player ไปที่ %1$s แล้วกด %2$s</string>
+    <string name="agvn_nc_set_more">ส่ง เปลี่ยนชื่อ หรือลบชุดปุ่ม %1$s</string>
+    <string name="agvn_nc_set_delete_ask">ลบชุดปุ่ม \"%1$s\"? เกมที่ใช้ชุดนี้จะใช้ปุ่มของ AGVN แทน</string>
+    <string name="agvn_nc_set_in_use">เกมนี้กำลังใช้ชุดปุ่มนั้นอยู่ โหลดชุดอื่นก่อนแล้วค่อยลบ</string>
 </resources>

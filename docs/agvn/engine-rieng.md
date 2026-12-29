@@ -881,6 +881,16 @@ mỗi game có chỗ đặt phím ảo và chỗ tải: "set - lưu - tải".
       lưu thành "… (1)".
     - Phím của game "Chạy nhẹ" được lưu đủ các trường mà game Windows cần để mở bộ (`toggleSwitch`, `iconId`).
   - **✎ Sửa:** sửa phím ngay trên màn game, như nút ✎.
+  - **⋮ cạnh mỗi bộ của người chơi** (sau bản 0.1.148, `AgvnKeySetMenu`): gửi, đổi tên, xóa. Bộ của AGVN không có nút này.
+    - **Gửi cho bạn bè** mở bảng chia sẻ của Android với file `<tên bộ>.icp` (chép tạm trong cache của app, qua
+      FileProvider). Màn "Điều khiển" cũng có nút này; "Xuất" ở đó vẫn chỉ chép file vào thư mục của app.
+    - Bạn bè mở file bằng "Điều khiển" → "Nhập". Trùng tên một bộ đang có thì bộ mới thành "… (1)": hai người chơi cùng
+      một game hay đặt cùng tên, trước đây bộ nhập vào chiếm chỗ bộ cũ trong danh sách. File không có phím thì app báo
+      không nhập được (`AgvnKeySetFiles.received`).
+    - **Đổi tên:** trùng thì thêm số. File giữ nguyên ngày giờ, nếu không thì game "Chạy nhẹ" có phím riêng làm từ bộ đó
+      sẽ tưởng bộ vừa được sửa và cất phím riêng đi (`AgvnLightPick.ownIsNewest`).
+    - **Xóa:** hỏi trước, không xóa bộ mà game đang mở dùng. Game khác đang dùng bộ đã xóa thì lần mở sau dùng bộ AGVN
+      theo loại game (`AgvnKeySetFiles.gone`); trước đây game Windows như vậy mở lên không có phím nào.
 - **Game Windows:**
   - Chọn bộ ở menu bên trái giờ được nhớ cho game (`AgvnControlsSets.sidebarPicked`). Chọn "Tắt" ở đó thì như 👁 Ẩn: bộ
     của game vẫn giữ.
@@ -896,7 +906,8 @@ mỗi game có chỗ đặt phím ảo và chỗ tải: "set - lưu - tải".
     khác trong cài đặt, hoặc lưu lại bộ đang chọn ở chỗ khác. Lúc đó app lưu phím riêng thành bộ mang tên game trước
     (`AgvnLightSets.keep`) và báo "Phím đã sửa trước đây của game được giữ thành bộ phím …". Đã có bộ đúng các phím đó
     thì app không lưu thêm.
-- **Test:** `AgvnKeySetsTest`, `AgvnDesktopExtrasTest`, `AgvnLightToolsTest.settingsLiveInAFileEveryProcessReads`.
+- **Test:** `AgvnKeySetsTest`, `AgvnKeySetFilesTest`, `AgvnDesktopExtrasTest`,
+  `AgvnLightToolsTest.settingsLiveInAFileEveryProcessReads`.
 - **Thử máy:**
   1. Game Windows: ✎ sửa phím (thêm một nút) → Xong. 🗂 → 💾 Lưu… đặt tên "Thử A" → Lưu. 🗂 → chạm "AGVN · Máy tính":
      phím đổi ngay. Thoát, mở lại: vẫn "AGVN · Máy tính". 🗂 → chạm "Thử A": có lại nút vừa thêm.
@@ -909,7 +920,13 @@ mỗi game có chỗ đặt phím ảo và chỗ tải: "set - lưu - tải".
      khác → mở game. App báo phím cũ được giữ thành bộ tên game, game dùng bộ vừa chọn, 🗂 có bộ tên game và tải lại
      được.
   6. Game "Chạy nhẹ": 🗂 → tải một bộ: phím đổi ngay. Thoát, mở lại: vẫn bộ đó.
-  7. Hồi quy: game chưa chọn gì vẫn dùng bộ AGVN theo loại game. 👁 Ẩn vẫn giữ ẩn ở lần mở sau. ✎ rồi Xong mà không đổi
+  7. 🗂 → ⋮ cạnh một bộ, ở một game Windows và một game "Chạy nhẹ":
+     - "Gửi cho bạn bè" mở bảng chia sẻ, gửi được qua ứng dụng nhắn tin; ở máy kia, "Điều khiển" → "Nhập" file đó thì có
+       đủ phím. Nút này ở màn "Điều khiển" gửi bộ đang chọn;
+     - "Đổi tên": danh sách và menu bên đổi theo; ✎ sửa một nút của bộ đó rồi mở lại 🗂 vẫn là tên mới;
+     - "Xóa" bộ đang dùng: app bảo tải bộ khác trước. Xóa một bộ khác: mất khỏi danh sách; game Windows từng chọn bộ đó mở
+       lên có phím của AGVN.
+  8. Hồi quy: game chưa chọn gì vẫn dùng bộ AGVN theo loại game. 👁 Ẩn vẫn giữ ẩn ở lần mở sau. ✎ rồi Xong mà không đổi
      gì thì không có bộ mới.
 
 ## Game NW.js dạng trang chạy nhẹ (bản 0.1.42)

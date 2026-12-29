@@ -61,6 +61,12 @@ public final class AgvnControlsSets implements AgvnKeySetDialog.Host {
         return view != null && view.getVisibility() == View.VISIBLE && view.getProfile() != null ? view.getProfile().id : -1;
     }
 
+    @Override
+    public int pickedId() {
+        ControlsProfile picked = AgvnControlsFork.gameProfile(activity);
+        return picked != null ? picked.id : -1;
+    }
+
     /** The shown profile's file (every edit is saved to it at once, AgvnControlsEditor), else the game's hidden by 👁. */
     @Override
     public String shownKeys() {
@@ -98,7 +104,16 @@ public final class AgvnControlsSets implements AgvnKeySetDialog.Host {
 
     @Override
     public void saved(int id) {
+        stamp = ""; // a set with another name keeps the time of its file
         refresh();
+        InputControlsManager manager = activity.agvnControlsManager();
+        ControlsProfile now = manager != null ? manager.getProfile(id) : null, shown = activity.getInputControlsView().getProfile();
+        if (now != null && shown != null && shown.id == id) shown.setName(now.getName()); // the key editor writes it with the keys
+        Shortcut game = activity.agvnShortcut();
+        if (game != null && AgvnKeySetFiles.gone(InputControlsManager.getProfilesDir(activity), game.getExtra(AgvnControlsFork.EXTRA_OWN, null))) {
+            game.putExtra(AgvnControlsFork.EXTRA_OWN, null); // deleted: another game's next set may get its number
+            game.saveData();
+        }
     }
 
     /** The sidebar's list changed to {@code profile} (null: "Tắt") by the player: kept for the game, as "Tải" keeps it. */

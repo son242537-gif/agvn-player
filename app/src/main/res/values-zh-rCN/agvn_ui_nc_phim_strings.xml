@@ -69,4 +69,9 @@
     <string name="agvn_nc_zoom_on">双指缩放，单指拖动可移动画面。要在游戏里拖动，请先按住不动再拖。</string>
     <string name="agvn_nc_upright">竖屏模式</string>
     <string name="agvn_nc_upright_on">画面在上，按键在下。用 ✎ 单独调整竖屏按键，横屏按键不变。</string>
+    <string name="agvn_nc_set_send">发给朋友</string>
+    <string name="agvn_nc_set_sent">朋友使用此文件：打开 AGVN Player，进入“%1$s”，点“%2$s”。</string>
+    <string name="agvn_nc_set_more">发送、重命名或删除按键布局 %1$s</string>
+    <string name="agvn_nc_set_delete_ask">删除按键布局“%1$s”？正在使用该布局的游戏将改用 AGVN 的按键。</string>
+    <string name="agvn_nc_set_in_use">此游戏正在使用该按键布局。请先加载其他布局，再删除它。</string>
 </resources>

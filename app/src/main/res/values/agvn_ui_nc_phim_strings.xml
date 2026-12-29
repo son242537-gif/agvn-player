@@ -69,4 +69,9 @@
     <string name="agvn_nc_zoom_on">Chụm hai ngón để phóng to, kéo một ngón để dời hình. Giữ yên rồi mới kéo là kéo trong game.</string>
     <string name="agvn_nc_upright">Xoay dọc</string>
     <string name="agvn_nc_upright_on">Hình ở trên, phím ở dưới. Phím màn dọc sửa riêng bằng ✎, phím màn ngang vẫn như cũ.</string>
+    <string name="agvn_nc_set_send">Gửi cho bạn bè</string>
+    <string name="agvn_nc_set_sent">Bạn bè dùng file này: mở AGVN Player, vào %1$s, bấm %2$s.</string>
+    <string name="agvn_nc_set_more">Gửi, đổi tên hoặc xóa bộ phím %1$s</string>
+    <string name="agvn_nc_set_delete_ask">Xóa bộ phím \"%1$s\"? Game nào đang dùng bộ này sẽ dùng phím của AGVN.</string>
+    <string name="agvn_nc_set_in_use">Game này đang dùng bộ phím đó. Bạn tải bộ khác rồi hãy xóa.</string>
 </resources>

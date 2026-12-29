@@ -154,9 +154,13 @@ public final class AgvnLogShare {
 
     /** The share sheet for {@code zip}: "Chia sẻ". */
     static void send(Activity activity, File zip) {
+        send(activity, zip, "application/zip");
+    }
+
+    static void send(Activity activity, File file, String type) {
         try {
-            Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".tileprovider", zip);
-            Intent intent = new Intent(Intent.ACTION_SEND).setType("application/zip")
+            Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".tileprovider", file);
+            Intent intent = new Intent(Intent.ACTION_SEND).setType(type)
                     .putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             activity.startActivity(Intent.createChooser(intent, activity.getString(R.string.agvn_logs_share)));
         } catch (RuntimeException e) {
