@@ -14,7 +14,8 @@
     tên <phiên bản>-thu<mã>. Việc lớn nên lên bản thử trước, ổn vài ngày rồi mới phát hành cho mọi máy với mã cao hơn.
   - Phiên bản lấy từ gradle.properties (AGVN_VERSION_CODE, AGVN_VERSION_NAME). Mã phải lớn hơn bản đang đăng,
     vì Android chỉ cài đè bản có mã lớn hơn.
-  - Ghi chú lấy từ docs\agvn\release\ghi-chu-phat-hanh-v<phiên bản>.txt, hoặc từ -Notes / -NotesFile.
+  - Ghi chú lấy từ docs\agvn\release\ghi-chu-phat-hanh-v<phiên bản>.txt, hoặc từ -Notes / -NotesFile. Bản dịch thì ở tệp
+    cùng tên thêm mã tiếng trước .txt (.en, .th, .in, .tl, .zh): khách nước đó đọc tiếng của mình, thiếu thì tiếng Anh.
 
   Script dừng, không đăng gì, khi còn tệp chưa commit, có bài thử hỏng (Java, game web, Python), APK không ký bằng khoá
   ghi trong scripts\agvn\pins.txt, nặng hơn bản đang đăng quá -TangToiDa MB, hoặc Windows Defender báo gì trong APK và
@@ -163,6 +164,11 @@ $defaultNotes = "docs\agvn\release\ghi-chu-phat-hanh-v$name.txt"
 if ($NotesFile) { $Notes = (Get-Content -Encoding UTF8 -Raw -ErrorAction Stop $NotesFile).Trim() }
 elseif (-not $Notes -and (Test-Path $defaultNotes)) { $Notes = (Get-Content -Encoding UTF8 -Raw $defaultNotes).Trim() }
 if (-not $Notes) { $Notes = "AGVN Player $name" }
+$translated = @(foreach ($lang in "en", "th", "in", "tl", "zh") {   # AgvnUpdateInfo.notesFor
+    $file = $defaultNotes -replace '\.txt$', ".$lang.txt"
+    if (Test-Path $file) { Get-Content -Encoding UTF8 $file | Where-Object { $_.Trim() } | ForEach-Object { "notes.$lang=$($_.Trim())" } }
+    elseif ($lang -eq "en") { Write-Host "Nhắc: chưa có $file, nên khách nước ngoài thấy ghi chú tiếng Việt." -ForegroundColor Yellow }
+})
 # Gradle runs the Java tests with the build; those of the web games, Ren'Py and the toolkit come first, they are quick
 cmd /c "python --version >nul 2>&1"
 if ($LASTEXITCODE -ne 0) { Stop-With "Chưa có Python, các bài thử nhẹ cần nó: winget install Python.Python.3.13, rồi mở PowerShell mới." }
@@ -224,6 +230,7 @@ if ($TiLe -lt 100) { $lines += "share=$TiLe" }
 $bad = @($bad | Where-Object { $_ } | Select-Object -Unique)
 if ($bad) { $lines += "bad=$($bad -join ',')" }
 foreach ($line in ($Notes -split "`r?`n")) { if ($line.Trim()) { $lines += "notes=$($line.Trim())" } }
+$lines += $translated
 $manifest = Join-Path $out "agvn-update.txt"
 $notesFile = Join-Path $out "ghi-chu.txt"
 $utf8 = New-Object Text.UTF8Encoding($false)

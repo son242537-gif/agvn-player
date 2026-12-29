@@ -41,6 +41,18 @@ class Gates(unittest.TestCase):
         self.assertIn("sha256=" + ban_gia.sha256(self.world.apk), version)
         self.assertEqual("", self.world.said("gh"), "a rehearsal asks GitHub nothing")
 
+    def test_the_version_file_has_the_notes_in_every_language_there_is(self):
+        for name, text in ("", "Sửa lỗi:\n- Một = hai\n"), (".en", "Fixed:\n\n- One = two\n"), (".th", "แก้แล้ว\n"):
+            self.world.file("docs/agvn/release/ghi-chu-phat-hanh-v0.1.149%s.txt" % name, text)
+        self.world.commit()
+        code, said = self.rehearse()
+        self.assertEqual(0, code, said)
+        with open(os.path.join(self.world.source, "build", "agvn-update", "agvn-update.txt"), encoding="utf-8") as f:
+            notes = [line for line in f.read().splitlines() if line.startswith("notes")]
+        self.assertEqual(["notes=Sửa lỗi:", "notes=- Một = hai", "notes.en=Fixed:", "notes.en=- One = two",
+                          "notes.th=แก้แล้ว"], notes)
+        self.assertNotIn("khách nước ngoài thấy ghi chú tiếng Việt", said)
+
     def test_a_changed_file_stops_it(self):
         self.world.file("app/App.java", "class App { int half; }\n")
         self.stops(" M app/App.java", False)

@@ -124,7 +124,8 @@ public final class AgvnUpdateDialogs {
     }
 
     private static void offer(Activity activity, AgvnUpdateInfo info) {
-        String notes = info.notes.isEmpty() ? "" : info.notes + "\n\n";
+        String said = info.notesFor(AgvnLanguage.textLanguage(activity));
+        String notes = said.isEmpty() ? "" : said + "\n\n";
         if (info.isBad(AgvnUpdater.installedName(activity)))
             notes = activity.getString(R.string.agvn_nc_update_bad) + "\n\n" + notes;
         new AlertDialog.Builder(activity)

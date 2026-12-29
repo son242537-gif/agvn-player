@@ -1,0 +1,163 @@
+﻿No.,About,Vietnamese,The app says now (English),Better sentence (leave empty when it is right),Name (do not change)
+1,"Deleting a game, its environment or files","Xóa %1$d game đã chọn khỏi thư viện?
+Tệp game và save vẫn còn trong máy. Chỉ mất cài đặt bạn đã chỉnh cho các game này.","Remove %1$d selected game(s) from the library?
+The game files and your saves stay on your phone. Only the settings you changed for these games are lost.",,agvn_ui_library_remove_many_question
+2,"Deleting a game, its environment or files","Xóa game này khỏi thư viện?
+Tệp game và save vẫn còn trong máy. Chỉ mất cài đặt bạn đã chỉnh cho game này.","Remove this game from the library?
+The game files and your saves stay on your phone. Only the settings you changed for this game are lost.",,do_you_want_to_remove_this_shortcut
+3,"Deleting a game, its environment or files","Môi trường chạy “%1$s” có %2$d game. Nếu xóa, các game này không còn trong thư viện, mất cài đặt bạn đã chỉnh và mất save nằm trong ổ C: của nó.","The environment “%1$s” has %2$d game(s). If you delete it, they leave the library, and the settings you changed and the saves on its drive C: are lost.",,agvn_nc_lib_env_games
+4,"Deleting a game, its environment or files","Có %3$d game lưu save ở đó, hoặc app chưa rõ lưu ở đâu. Hãy sao lưu save trước.","%3$d game(s) keep their saves there, or the app does not know where they are. Back up the saves first.",,agvn_nc_lib_env_saves
+5,"Deleting a game, its environment or files","Muốn giữ game nào cùng save và cài đặt, hãy chuyển game đó sang môi trường chạy khác trước: mở Cấu hình của game rồi chọn Môi trường chạy.","To keep a game with its saves and settings, move it to another environment first: open Configure on the game, then choose Environment.",,agvn_nc_lib_env_move
+6,"Deleting a game, its environment or files","Đã sao lưu save của %5$d game. Sau này thêm lại game, hãy đặt đúng tên cũ rồi vào Bản lưu để khôi phục.","The saves of %5$d game(s) are backed up. When you add a game again, give it the same name, then open Saves to restore them.",,agvn_nc_lib_env_kept
+7,"Deleting a game, its environment or files","Chưa sao lưu được save của: %6$s. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại.",The saves of these games could not be backed up: %6$s. Your phone's storage may be full: free some space and try again.,,agvn_nc_lib_env_not_kept
+8,"Deleting a game, its environment or files","“%1$s” là môi trường chạy duy nhất còn game nên app không xóa. Hãy chuyển game sang môi trường chạy khác, hoặc xóa game khỏi thư viện trước.","“%1$s” is the only environment that still has games, so the app does not delete it. Move the games to another environment, or remove them from the library first.",,agvn_nc_lib_env_last
+9,"Deleting a game, its environment or files",Chưa xóa hết được môi trường chạy này. Hãy thoát game đang chạy rồi thử lại.,"The environment could not be deleted completely. Exit the running game, then try again.",,agvn_nc_lib_env_failed
+10,"Deleting a game, its environment or files","Môi trường chạy “%1$s” không có game nào. Những gì còn trong ổ C: của nó, như phần mềm đã cài hay save cũ, cũng bị xóa.","The environment “%1$s” has no games. What is left on its drive C:, such as installed programs or old saves, is deleted too.",,agvn_ui_app_env_remove_message
+11,"Deleting a game, its environment or files",Xóa môi trường chạy này?,Remove this environment?,,do_you_want_to_remove_this_container
+12,"Deleting a game, its environment or files",Xóa môi trường chạy?,Delete environment?,,agvn_ui_app_env_remove_title
+13,"Deleting a game, its environment or files",Bạn có chắc muốn xóa %1$s?,Delete %1$s?,,agvn_ui_app_fm_delete_confirm
+14,"Deleting a game, its environment or files","Game đã giải nén xong vào %1$s. Tệp nén ""%2$s"" không còn cần nữa, xóa đi sẽ có thêm %3$s chỗ trống.","The game is extracted to %1$s. The archive ""%2$s"" is no longer needed; deleting it frees %3$s.",,agvn_unpack_delete_message
+15,"Deleting a game, its environment or files","Game đã giải nén xong vào %1$s. Bộ tệp nén ""%2$s"" (%3$d phần) không còn cần nữa, xóa đi sẽ có thêm %4$s chỗ trống.","The game is extracted to %1$s. The archive set ""%2$s"" (%3$d parts) is no longer needed; deleting it frees %4$s.",,agvn_unpack_delete_message_set
+16,"Deleting a game, its environment or files",Xóa tệp nén cho đỡ tốn chỗ?,Delete the archive to free space?,,agvn_unpack_delete_title
+17,"Deleting a game, its environment or files",Xóa tệp nén,Delete archive,,agvn_unpack_delete_yes
+18,"Deleting a game, its environment or files",Không xóa được %1$s. Bạn có thể xóa bằng ứng dụng Quản lý tệp.,Could not delete %1$s. You can delete it with the Files app.,,agvn_unpack_delete_failed
+19,"Deleting a game, its environment or files","Ở đây đã có thư mục ""%1$s"". Nếu gộp vào, tệp trùng tên được thay bằng tệp mới, các tệp khác giữ nguyên.","There is already a folder ""%1$s"" here. Merging replaces files of the same name with the new ones and keeps all the others.",,agvn_nc_fm_merge_message
+20,"Deleting a game, its environment or files","Đây là phần hệ thống của app, thiếu nó thì game không chạy được. Ở đây chỉ xem và chép ra, không xóa hay sửa được.","This is the app's own system; games cannot run without it. Here you can look and copy things out, not delete or change them.",,agvn_nc_fm_drive_z_refused
+21,"Deleting a game, its environment or files","Xóa bộ phím ""%1$s""? Game nào đang dùng bộ này sẽ dùng phím của AGVN.","Delete key set ""%1$s""? Games using it switch to AGVN's keys.",,agvn_nc_set_delete_ask
+22,"Deleting a game, its environment or files",Game này đang dùng bộ phím đó. Bạn tải bộ khác rồi hãy xóa.,"This game is using that key set. Load another one, then delete it.",,agvn_nc_set_in_use
+23,"Deleting a game, its environment or files",Đưa bộ phím của game này về như ban đầu? Phím đã thêm hoặc đã đổi sẽ mất.,Put this game's keys back as they were? Keys you added or changed will be lost.,,agvn_light_reset_ask
+24,"Deleting a game, its environment or files","Tệp vừa gửi vẫn còn trong máy bạn:
+%1$s
+Bạn có muốn xóa tệp này không?","The file you just sent is still on your phone:
+%1$s
+Do you want to delete it?",,agvn_nc_log_delete_question
+25,"Deleting a game, its environment or files",Xóa mật khẩu đã nhớ?,Delete the remembered passwords?,,agvn_nc_passwords_forget
+26,"Deleting a game, its environment or files",File driver đã cài sẽ bị xóa.,The installed driver files will be deleted.,,agvn_ui_app_onb_remove_driver_message
+27,"Deleting a game, its environment or files",File đã cài sẽ bị xóa khỏi AGVN Player.,The installed files will be deleted from AGVN Player.,,agvn_ui_app_onb_remove_component_message
+28,"Deleting a game, its environment or files",File Proton đi kèm sẽ bị xóa. Bạn có thể cài lại sau.,The bundled Proton files will be deleted. You can install them again later.,,agvn_ui_app_onb_remove_bundled_proton_message
+29,"Deleting a game, its environment or files",Bạn có muốn xóa thành phần này không?,Do you want to remove this component?,,do_you_want_to_remove_this_content
+30,"Deleting a game, its environment or files",Bạn có muốn xóa phiên bản Wine này không?,Do you want to remove this Wine version?,,do_you_want_to_remove_this_wine_version
+31,"Deleting a game, its environment or files",Xóa hồ sơ này?,Remove this profile?,,do_you_want_to_remove_this_profile
+32,"Deleting a game, its environment or files",Xóa khỏi thư viện,Remove from library,,agvn_ui_library_remove_from_library
+33,Restoring or replacing saves,Khôi phục save?,Restore saves?,,agvn_nc_luu_restore_title
+34,Restoring or replacing saves,"Bản sao lưu: %1$s
+Save đang có: %2$s
+
+%3$s
+
+App giữ lại save đang có trước khi thay, nên bạn vẫn lấy lại được.","Backup: %1$s
+Current saves: %2$s
+
+%3$s
+
+The app keeps the current saves before replacing them, so you can still get them back.",,agvn_nc_luu_restore_ask
+35,Restoring or replacing saves,Save trong game sẽ trở về như bản sao lưu.,The game's saves will go back to the backup.,,agvn_nc_luu_restore_back
+36,Restoring or replacing saves,Chú ý: save đang có mới hơn bản sao lưu.,Note: the current saves are newer than the backup.,,agvn_nc_luu_restore_older
+37,Restoring or replacing saves,"App không chắc bản sao lưu này có save của game, nên save trong game có thể vẫn như cũ.","The app is not sure this backup has saves of this game, so the game's saves may stay as they are.",,agvn_nc_luu_unsure
+38,Restoring or replacing saves,"Game này lưu save trong thư mục của nó, mà ""Sao lưu ngay"" không lấy thư mục đó. Muốn sao lưu save của game này, hãy bấm ⋮ trên game rồi chọn ""Xuất save"".","This game saves in its own folder, which ""Back up now"" does not take. To back up its saves, tap ⋮ on the game and pick ""Export saves"".",,agvn_nc_luu_unsure_folder
+39,Restoring or replacing saves,"Save vừa bị thay đã được giữ lại. Muốn lấy lại, bấm ""Khôi phục"" rồi chọn ""Lấy lại save đã thay"".","The saves it replaced were kept. To get them back, tap ""Restore"", then ""Get replaced saves back"".",,agvn_nc_luu_restore_kept
+40,Restoring or replacing saves,"Bản sao lưu này không có save nào của game, nên app không thay gì.","This backup has no saves of this game, so nothing was changed.",,agvn_nc_luu_restore_none
+41,Restoring or replacing saves,"Save trong đó giống hệt save đang có, nên app không thay gì.","The saves in it are exactly the ones you have now, so nothing was changed.",,agvn_nc_luu_same
+42,Restoring or replacing saves,Lấy lại save đã thay,Get replaced saves back,,agvn_nc_luu_undo
+43,Restoring or replacing saves,Lấy lại save đã thay?,Get the replaced saves back?,,agvn_nc_luu_undo_title
+44,Restoring or replacing saves,"Save đã thay, lưu lần cuối: %1$s
+Save đang có: %2$s
+
+Save trong game sẽ trở về như lúc đó. App giữ lại save đang có trước khi thay, nên bạn vẫn đổi lại được.","Replaced saves, last saved: %1$s
+Current saves: %2$s
+
+The game's saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.",,agvn_nc_luu_undo_ask
+45,Restoring or replacing saves,Chú ý: save đang có mới hơn save đã thay.,Note: the current saves are newer than the replaced ones.,,agvn_nc_luu_undo_older
+46,Restoring or replacing saves,"Save đang có vẫn giữ nguyên. Nếu máy hết chỗ trống, hãy xóa bớt dữ liệu rồi thử lại.","The current saves are unchanged. If the phone is full, free up some space and try again.",,agvn_nc_luu_unchanged
+47,Restoring or replacing saves,Khôi phục,Restore,,agvn_ui_library_restore
+48,Restoring or replacing saves,Đã khôi phục %1$d file.,Restored %1$d file(s).,,agvn_ui_library_restored
+49,Restoring or replacing saves,Khôi phục thất bại: %1$s,Restore failed: %1$s,,agvn_ui_library_restore_failed
+50,Restoring or replacing saves,"Game đã chuyển sang Wine khác. Ở đó game có save từ trước, app đã thay bằng save mới hơn và giữ lại bản cũ.
+
+Muốn lấy lại save cũ: Thư viện → chạm bìa game → ""Bản lưu"" → ""Khôi phục"" → ""Lấy lại save đã thay"".","The game has moved to the other Wine. It had saves there from before: the app replaced them with the newer ones and kept the old ones.
+
+To get the old saves back: Library → tap the game's cover → ""Saves"" → ""Restore"" → ""Get replaced saves back"".",,agvn_nc_luu_moved_kept
+51,"Bringing saves in, taking them out, backing them up","Save sẽ được chép vào:
+%1$s
+
+Chọn file save hoặc file .zip trong máy. File .zip do AGVN xuất ra sẽ được trả về đúng chỗ cũ. Save đang có được sao lưu trước khi chép.","Saves will be copied to:
+%1$s
+
+Pick a save file or a .zip file on the phone. A .zip exported by AGVN goes back to its original place. Your current saves are backed up first.",,agvn_save_import_where
+52,"Bringing saves in, taking them out, backing them up","Chưa biết game này lưu save ở đâu. Hãy mở game, lưu một lần, rồi thử lại.","The app doesn't know where this game keeps its saves yet. Open the game, save once, then try again.",,agvn_save_import_unknown
+53,"Bringing saves in, taking them out, backing them up",Không có file nào được nhập: file đã chọn không phải save của game này.,Nothing imported: the file you picked isn't a save of this game.,,agvn_save_import_none
+54,"Bringing saves in, taking them out, backing them up","Đã nhập %1$d file save vào:
+%2$s","Imported %1$d save files to:
+%2$s",,agvn_save_imported
+55,"Bringing saves in, taking them out, backing them up","Save cũ đã được sao lưu ở:
+%1$s","Old saves were backed up to:
+%1$s",,agvn_save_imported_backup
+56,"Bringing saves in, taking them out, backing them up","Đã xuất %1$d file save vào:
+%2$s
+
+Chép file .zip này sang máy khác rồi dùng ""Nhập save"" để chơi tiếp.","Exported %1$d save files to:
+%2$s
+
+Copy this .zip to another phone and use ""Import saves"" to keep playing.",,agvn_save_exported
+57,"Bringing saves in, taking them out, backing them up",Chưa có save nào để xuất. Hãy chơi và lưu game trước.,No saves to export yet. Play and save the game first.,,agvn_save_export_empty
+58,"Bringing saves in, taking them out, backing them up","Chưa có file save nào trong thư mục game. Save chơi bằng bản AGVN trước 0.1.24 còn nằm trong trình duyệt của app: mở game một lần để app chép chúng vào thư mục save của game, rồi xuất lại.","No save files in the game folder yet. Saves made with AGVN before 0.1.24 are still in the app's browser: open the game once so the app copies them into the game's save folder, then export again.",,agvn_save_export_empty_html
+59,"Bringing saves in, taking them out, backing them up","Game này còn cất dữ liệu ở một chỗ khác trong trình duyệt của app, chỗ đó app chưa xuất hay nhập được, nên có thể vẫn còn save ở đó. Đừng xóa dữ liệu của app, kẻo mất những save này.","This game also keeps data in another part of the app's browser, which the app cannot export or import yet, so some saves may still be there. Do not clear the app's data, or you may lose them.",,agvn_save_html_note
+60,"Bringing saves in, taking them out, backing them up",Không xử lý được save: %1$s,Could not handle saves: %1$s,,agvn_save_error
+61,"Bringing saves in, taking them out, backing them up","Nếu bạn có file .zip do ""Sao lưu ngay"" hoặc ""Xuất save"" tạo ra thì chọn được ngay.","If you have a .zip made by ""Back up now"" or ""Export saves"", you can pick it right away.",,agvn_nc_luu_import_zip
+62,"Bringing saves in, taking them out, backing them up","Save chơi ở Chạy nhẹ chỉ mở được ở Chạy nhẹ, mà ""%1$s"" đang chạy bằng Windows. Muốn chơi tiếp save đó: Thư viện → giữ vào game → ""Cách chạy"", rồi chọn Chạy nhẹ.","Saves made in Lite Run open only in Lite Run, and ""%1$s"" now runs with Windows. To go on with them: Library → hold the game → ""Run mode"", then pick Lite Run.",,agvn_nc_luu_light_only
+63,"Bringing saves in, taking them out, backing them up",Nhập save,Import saves,,agvn_save_import
+64,"Bringing saves in, taking them out, backing them up",Xuất save,Export saves,,agvn_save_export
+65,"Bringing saves in, taking them out, backing them up",Tự động sao lưu,Auto backup,,agvn_ui_library_auto_backup
+66,"Bringing saves in, taking them out, backing them up",Đang bật chung trong Cài đặt. Mọi game được sao lưu khi thoát.,On for every game in Settings. Every game is backed up when you quit it.,,agvn_ui_library_saves_global_on
+67,"Bringing saves in, taking them out, backing them up",Tự tìm và sao lưu bản lưu mỗi khi thoát game,Find and back up saves each time you quit a game,,agvn_settings_saves_all_summary
+68,"Bringing saves in, taking them out, backing them up",Chưa có bản sao lưu,No backup yet,,agvn_ui_library_no_backup
+69,"Bringing saves in, taking them out, backing them up",Chưa tìm thấy thư mục lưu riêng của game. Sao lưu thủ công sẽ lưu toàn bộ hồ sơ Wine.,The game's own save folder was not found yet. A manual backup will save the whole Wine profile.,,agvn_ui_library_no_own_folder_whole
+70,"Bringing saves in, taking them out, backing them up",Sao lưu xong: %1$d file.,Backup done: %1$d file(s).,,agvn_ui_library_backup_done
+71,"Bringing saves in, taking them out, backing them up",Sao lưu xong: %1$d file. App không chắc save nằm ở thư mục nào nên đã sao lưu cả hồ sơ Wine.,"Backup done: %1$d file(s). The app is not sure which folder has the saves, so the whole Wine profile was backed up.",,agvn_ui_library_backup_done_whole
+72,"Bringing saves in, taking them out, backing them up",Sao lưu thất bại: %1$s,Backup failed: %1$s,,agvn_ui_library_backup_failed
+73,"Bringing saves in, taking them out, backing them up",Sao lưu ngay,Back up now,,agvn_ui_library_backup_now
+74,Saves when a game moves or changes,"Đã thêm ""%1$s"". Đây là bản mới của ""%2$s"": game dùng chung save với bản cũ.","Added ""%1$s"". It is a new version of ""%2$s"": it shares saves with the old one.",,agvn_import_new_version
+75,Saves when a game moves or changes,"Chưa chép được save của ""%1$s"" sang bản mới, có thể vì máy hết chỗ trống. Save vẫn còn nguyên ở bản cũ.
+
+Hãy xóa bớt dữ liệu, bấm ⋮ trên bản cũ rồi chọn ""Xuất save"", sau đó dùng ""Nhập save"" ở bản mới.","The saves of ""%1$s"" could not be copied to the new version, maybe because the phone is full. They are all still in the old version.
+
+Free up some space, tap ⋮ on the old version and pick ""Export saves"", then use ""Import saves"" on the new one.",,agvn_nc_luu_version_failed
+76,Saves when a game moves or changes,"Không chép được save nên game chưa chuyển sang Wine khác. Game vẫn chạy như cũ, save không mất. Hãy xóa bớt dữ liệu cho máy trống thêm rồi thử lại.","The saves could not be copied, so the game was not moved to the other Wine. It runs as before and no save is lost. Free up some space on the phone and try again.",,agvn_nc_luu_not_moved
+77,Saves when a game moves or changes,"Chưa chuyển được game. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại. Game và save vẫn ở chỗ cũ.",The game could not be moved. Your phone's storage may be full: free some space and try again. The game and your saves are still where they were.,,agvn_nc_lib_move_failed
+78,Saves when a game moves or changes,"Đã chuyển game sang “%1$s”. App chưa rõ game này lưu save ở đâu, nên save có thể còn ở “%2$s”. Mở game mà không thấy save thì hãy chuyển game về đó.","The game is in “%1$s” now. The app does not know where this game keeps its saves, so they may still be in “%2$s”. If the game starts without your saves, move it back there.",,agvn_nc_lib_move_saves_unknown
+79,Saves when a game moves or changes,"“%2$s” ở môi trường chạy “%1$s” lưu save cùng một chỗ với game này. Nếu chuyển game này sang đó, hai game sẽ dùng chung save, và save của game này có thể thay chỗ save của “%2$s”. Muốn mỗi game giữ save riêng, hãy chọn môi trường chạy khác.","“%2$s” in the environment “%1$s” keeps its saves in the same place as this game. If you move this game there, the two share their saves, and the saves of this game may replace those of “%2$s”. To keep them separate, choose another environment.",,agvn_nc_lib_move_shared
+80,Saves when a game moves or changes,"Wine mới của app (Proton 10) phát được loại phim này. Chọn ""Chạy lại bằng Wine mới"": game mở lại trên Wine mới, save đi theo (lần đầu app cài Wine mới, khoảng 1 phút).","The app's new Wine (Proton 10) can play this kind of movie. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).",,agvn_movie_wine10
+81,Saves when a game moves or changes,"Wine mới nhất của app (Proton 11) có phần phát phim mới hơn và có thể phát được phim này. Chọn ""Chạy lại bằng Proton 11"": app tải Proton 11 một lần (hơn 100 MB), cài (cần khoảng 1,3 GB trống), rồi mở lại game trên đó; save đi theo. Nếu không hơn, game quay về Wine trước đó được.","The app's newest Wine (Proton 11) has newer movie code and may play this movie. Choose ""Run again with Proton 11"": the app downloads Proton 11 once (over 100 MB), installs it (about 1.3 GB free needed) and opens the game again on it; saves come along. If it is no better, the game can go back to the Wine it had.",,agvn_movie_wine11
+82,Saves when a game moves or changes,"Wine mới của app (Proton 10) có thể qua được chỗ này. Chọn ""Chạy lại bằng Wine mới"": game mở lại trên Wine mới, save đi theo (lần đầu app cài Wine mới, khoảng 1 phút).","The app's new Wine (Proton 10) may get past this. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).",,agvn_nc_movie_over_wine10
+83,What was not saved is lost,"Cách đọc phim cũ của Wine mở được loại phim này. Chọn ""Chạy lại, đọc phim cách cũ"": game tắt rồi mở lại; phần chơi chưa lưu sẽ mất.","Wine's old way of reading movies can open this kind. Pick ""Restart, read movies the old way"": the game closes and reopens; unsaved progress will be lost.",,agvn_movie_open_old
+84,What was not saved is lost,"Thường là texture game đánh dấu ""chia sẻ"". Chạy lại với bộ nhớ chia sẻ của driver tắt thì game tạo texture thường. Phần chơi chưa lưu sẽ mất.","Usually the game marks its textures as ""shared"". Restarting with the driver's shared memory off makes the game create normal textures. Unsaved progress will be lost.",,agvn_gpu_refused_fix
+85,What was not saved is lost,"Lưu game trước, rồi bấm ""%1$s"". Phần chơi chưa lưu sẽ mất.","Save your game first, then tap ""%1$s"". Anything not saved will be lost.",,agvn_nc_quality_save_first
+86,What was not saved is lost,Game mở lại từ đầu. Đoạn chơi chưa lưu sẽ mất.,The game starts over from its first screen. Anything you haven't saved is lost.,,agvn_nc_reload_detail
+87,What was not saved is lost,App đã giữ lại chỗ bạn đang chơi lúc %1$s. Các file save của bạn vẫn còn nguyên.,The app kept the place where you were at %1$s. Your own saves are unchanged.,,agvn_nc_resume_detail
+88,What was not saved is lost,Không mở lại được chỗ đang dở. Hãy vào game bằng save của bạn.,Could not go back to where you were. Please load your own save.,,agvn_nc_resume_failed
+89,What was not saved is lost,Đoạn này chưa lưu được,You can't save here,,agvn_nc_read_no_save
+90,Updating or reinstalling the app,"Bản mới: %1$s (%2$s)
+Bản đang dùng: %3$s
+
+%4$sGame, save và cài đặt vẫn giữ nguyên. Tệp khá nặng, nên dùng Wi-Fi.","New version: %1$s (%2$s)
+Current version: %3$s
+
+%4$sYour games, saves and settings stay as they are. The file is large, so Wi-Fi is best.",,agvn_update_available
+91,Updating or reinstalling the app,"Cài ngay bây giờ? Game, save và cài đặt vẫn giữ nguyên.","Install it now? Your games, saves and settings stay as they are.",,agvn_nc_update_ready_ask
+92,Updating or reinstalling the app,"Bạn có thể rời app hoặc tắt màn hình, app vẫn tải tiếp. Đừng vuốt tắt AGVN Player.","You can leave the app or turn the screen off, the download goes on. Do not swipe AGVN Player away.",,agvn_nc_update_note
+93,Updating or reinstalling the app,"Gói cài của app bị hỏng hoặc thiếu tệp. Hãy tải lại AGVN Player rồi cài đè lên app này, đừng gỡ app. Nếu vẫn bị, hãy bấm ""Gửi nhật ký"".","The app's install package is damaged or incomplete. Download AGVN Player again and install it over this app, without uninstalling it. If it still fails, tap ""Send logs"".",,agvn_nc_setup_damaged
+94,Updating or reinstalling the app,"Bạn có muốn cài lại imagefs không? Thao tác này khôi phục file hệ thống, các môi trường chạy của bạn sẽ không bị thay đổi.",Do you want to reinstall imagefs? This restores the system files; your environments won't change.,,do_you_want_to_reinstall_imagefs
+95,Updating or reinstalling the app,"Máy còn trống %1$s, cần khoảng %2$s để tải và cài bản mới. Hãy xóa bớt dữ liệu rồi thử lại.",The phone has %1$s free; about %2$s is needed to download and install the new version. Free up some space and try again.,,agvn_update_no_space
+96,"Room on the phone, broken files","Các file sau của game bị thiếu dữ liệu, thường do chép hoặc giải nén chưa xong. Game sẽ không mở được:
+
+%1$s
+
+Hãy xoá thư mục game rồi chép hoặc giải nén lại. Khi giải nén, để đủ chỗ trống, giữ màn hình sáng và chờ tới khi xong 100%%.","These game files are missing data, usually because copying or unzipping didn't finish. The game won't open:
+
+%1$s
+
+Delete the game folder, then copy or unzip it again. When unzipping, leave enough free space, keep the screen on and wait until it reaches 100%%.",,agvn_broken_files_message
+97,"Room on the phone, broken files","File %1$s của game bị thiếu, rỗng hoặc hỏng, nên game có thể không chạy được. Lỗi này nằm ở file game đã tải về (tải chưa trọn vẹn, hoặc giải nén bị ngắt giữa chừng), không phải lỗi của app hay của máy. Cách sửa: xóa thư mục game và tệp nén cũ, tải lại, giải nén rồi thêm lại game.","The game's file %1$s is missing, empty or damaged, so the game may not run. The fault is in the downloaded game files (an incomplete download, or unpacking that was cut short), not in the app or the phone. To fix it: delete the game folder and the old archive, download again, unpack, then add the game again.",,agvn_html_broken_message
+98,"Room on the phone, broken files","Không đủ chỗ trống: còn thiếu khoảng %1$s. Xóa bớt ứng dụng, ảnh hoặc video rồi thử lại.","Not enough free space: about %1$s more is needed. Delete some apps, photos or videos, then try again.",,agvn_unpack_err_no_space
+99,"Room on the phone, broken files","Xóa tệp nén cũ rồi tải lại bằng Cốc Cốc hoặc ADM. Trong lúc tải, đừng chuyển qua lại giữa các tab hay ứng dụng khác, và giữ màn hình luôn sáng để tải không bị ngắt.","Delete the old archive and download it again with Cốc Cốc or ADM. While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off.",,agvn_redownload
+100,"Room on the phone, broken files",Bộ nhớ máy đã đầy nên game không ghi được tệp. Hãy xóa bớt tệp rồi mở lại game.,"The phone's storage is full, so the game couldn't write its files. Delete some files, then open the game again.",,agvn_nc_light_fail_storage

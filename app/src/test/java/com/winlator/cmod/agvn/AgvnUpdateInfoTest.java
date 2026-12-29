@@ -33,6 +33,29 @@ public class AgvnUpdateInfoTest {
         assertFalse(info.isNewerThan(7));
     }
 
+    /** The version file in the app's six languages: each player reads his own, else English, else Vietnamese. */
+    @Test
+    public void theNotesAreInTheAppsLanguage() {
+        String file = manifest(APK, SHA);
+        AgvnUpdateInfo old = AgvnUpdateInfo.parse(file);
+        for (String[] choice : AgvnLanguage.CHOICES) {
+            String language = choice[0].substring(0, 2); // as AgvnLanguage.textLanguage says it: "zh" for zh-CN
+            assertEquals("a file from before", "Sửa 9 cài đặt\nThêm nút ?", old.notesFor(language));
+        }
+        file += "notes.en=9 settings fixed\nnotes.en=A new button = ?\n";
+        AgvnUpdateInfo two = AgvnUpdateInfo.parse(file);
+        assertEquals("Sửa 9 cài đặt\nThêm nút ?", two.notesFor("vi"));
+        assertEquals("9 settings fixed\nA new button = ?", two.notesFor("en"));
+        assertEquals("nobody wrote it in Thai", "9 settings fixed\nA new button = ?", two.notesFor("th"));
+        file += "notes.th=แก้ 9 รายการ\nnotes.in=9 setelan\nnotes.tl=9 na setting\nnotes.zh=修复 9 项\n";
+        AgvnUpdateInfo six = AgvnUpdateInfo.parse(file);
+        assertEquals("แก้ 9 รายการ", six.notesFor("th"));
+        assertEquals("9 setelan", six.notesFor("in"));
+        assertEquals("9 na setting", six.notesFor("tl"));
+        assertEquals("修复 9 项", six.notesFor("zh"));
+        assertEquals("the Vietnamese ones stay as every older app reads them", old.notes, six.notes);
+    }
+
     /** "Nhận bản thử" (01/12/2026): the test build is one pre-release with a fixed tag; a phone takes the newer one. */
     @Test
     public void aPhoneThatAskedGetsTheTestBuildWhileItIsTheNewerOne() {

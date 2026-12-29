@@ -151,7 +151,8 @@ powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -Ban
   higher code. See "Quay về bản cũ" in [`docs/agvn/cap-nhat-ung-dung.md`](./docs/agvn/cap-nhat-ung-dung.md).
 - Before each release, a cloud session raises `AGVN_VERSION_CODE` and `AGVN_VERSION_NAME` in `gradle.properties`.
   Android only installs a higher code over the installed one.
-- It also writes the player-facing notes to `docs/agvn/release/ghi-chu-phat-hanh-v<version>.txt`.
+- It also writes the player-facing notes to `docs/agvn/release/ghi-chu-phat-hanh-v<version>.txt`, and the same in English
+  to `ghi-chu-phat-hanh-v<version>.en.txt`: a player whose app is not in Vietnamese reads those.
 - The script stops before anything is uploaded when a file is not committed, a test fails (Java, web games, Python: they
   all run on Windows there), the APK is not signed with the key pinned as `release_cert_sha256`, it is over 15 MB
   larger than the published one, or Windows Defender finds something in it or in the packages the app downloads later.

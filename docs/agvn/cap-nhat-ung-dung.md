@@ -171,7 +171,10 @@ Android không cài đè bản có mã thấp hơn, nên "quay về" nghĩa là 
 
 1. Trước đó, phiên làm việc trên cloud chuẩn bị hai thứ trên nhánh:
    - tăng `AGVN_VERSION_CODE` và `AGVN_VERSION_NAME` trong `gradle.properties`;
-   - viết ghi chú cho người chơi vào `docs/agvn/release/ghi-chu-phat-hanh-v<phiên bản>.txt`.
+   - viết ghi chú cho người chơi vào `docs/agvn/release/ghi-chu-phat-hanh-v<phiên bản>.txt`, và bản tiếng Anh vào tệp
+     cùng tên đuôi `.en.txt`. Có người dịch thì thêm `.th.txt`, `.in.txt`, `.tl.txt`, `.zh.txt`. App hiện đúng tiếng khách
+     đang chọn, không có thì tiếng Anh, không có nữa thì tiếng Việt. Thiếu tệp nào script vẫn đăng, chỉ nhắc khi thiếu bản
+     tiếng Anh. App từ bản mã 162 trở về trước luôn hiện tiếng Việt.
 2. Trong `C:\AGVN\ap`, sau khi đã `git fetch` và checkout đúng nhánh (commit phải có trên GitHub), chạy:
 
 ```powershell
