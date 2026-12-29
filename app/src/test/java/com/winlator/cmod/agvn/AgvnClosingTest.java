@@ -146,6 +146,22 @@ public class AgvnClosingTest {
     }
 
     @Test
+    public void theWaitForTheGameToCloseIsNotTheGamesTime() {
+        // the player left 7 s into a start, no window yet; the app gave the game its 5 s to close, and 12 s without a
+        // window read as a game that does not open
+        AgvnSessionTrack.start(1_000);
+        assertEquals("it plays", 7, AgvnSessionTrack.seconds(8_500));
+        AgvnSessionTrack.noteEnd(8_500); // the player's exit
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.playerQuit = true;
+        ev.seconds = AgvnSessionTrack.seconds(13_500);
+        assertEquals(7, ev.seconds);
+        assertNull("nothing to ask", asked(ev));
+        ev.seconds = AgvnEvidence.QUIT_AFTER_S;
+        assertEquals("no-start", asked(ev));
+    }
+
+    @Test
     public void theExitNotesItAndTheDoctorReadsIt() throws IOException {
         assertTrue(source("AgvnGracefulExit").replaceAll("\\s+", " ").contains(
                 "AgvnClosing.begin(activity.agvnShortcut()); game.originClient.sendEvent(new DeleteWindow(game));"));

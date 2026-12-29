@@ -391,6 +391,7 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
         }
 
         ld_preload = com.winlator.cmod.agvn.AgvnFastDir.preload(ld_preload, nativeLibDir, imageFs.getLibDir(), this.envVars); // AGVN
+        com.winlator.cmod.agvn.AgvnSilentStart.starts(ld_preload, this.envVars, imageFs.getWinePath()); // AGVN: a Wine that hangs starts again
 
         File[] jpegCandidates = new File[] {
             new File("/system/lib64/libjpeg.so"),

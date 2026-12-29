@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): what "Tự sửa lỗi", the watch over a game's start and the sending of a log say. -->
+<resources>
+    <string name="agvn_nc_silent_start_again">Na-stuck ang game habang nagbubukas. Binubuksan ulit ito ng app sa ibang paraan, sandali lang.</string>
+    <string name="agvn_nc_logs_left_out">Masyadong malaki ang package para ipadala, kaya hindi isinama ng app ang mga pinakaluma at pinakamalaking file sa ibaba. Nasa phone mo pa rin ang buong package.\n%1$s</string>
+    <string name="agvn_nc_log_code">Code ng log: %1$s</string>
+    <string name="agvn_nc_log_code_use">Kapag humihingi ng tulong, ibigay ang code na ito para mahanap agad ang log na kakapadala mo lang. Para makita ulit ang code, i-tap ang \"Ipadala ang logs\".</string>
+    <string name="agvn_nc_log_codes">Mga code ng mga log na ipinadala mo kamakailan:\n%1$s</string>
+    <string name="agvn_nc_log_code_copy">Kopyahin ang code</string>
+    <string name="agvn_nc_log_code_copied">Nakopya na ang code</string>
+    <string name="agvn_nc_log_delete_question">Nasa phone mo pa rin ang file na kakapadala mo lang:\n%1$s\nGusto mo ba itong burahin?</string>
+    <string name="agvn_nc_log_delete">Burahin ang file</string>
+    <string name="agvn_nc_log_deleted">Nabura na ang log file.</string>
+    <string name="agvn_nc_log_help">Kailangan pa ng tulong? Pumunta sa agvn.io: may mga gabay at paraan para ma-message ang support.</string>
+</resources>

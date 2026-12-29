@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): what "Tự sửa lỗi", the watch over a game's start and the sending of a log say. -->
+<resources>
+    <string name="agvn_nc_silent_start_again">Game bị treo lúc mở. App đang tự mở lại theo cách khác, bạn chờ một chút.</string>
+    <string name="agvn_nc_logs_left_out">Gói quá lớn để gửi nên app bỏ bớt những tệp cũ nhất, lớn nhất dưới đây. Gói đầy đủ vẫn nằm trong máy bạn.\n%1$s</string>
+    <string name="agvn_nc_log_code">Mã nhật ký: %1$s</string>
+    <string name="agvn_nc_log_code_use">Khi nhờ hỗ trợ, bạn đưa mã này để người giúp tìm ra đúng nhật ký vừa gửi. Muốn xem lại mã, bạn bấm \"Gửi nhật ký\".</string>
+    <string name="agvn_nc_log_codes">Mã của các nhật ký đã gửi gần đây:\n%1$s</string>
+    <string name="agvn_nc_log_code_copy">Chép mã</string>
+    <string name="agvn_nc_log_code_copied">Đã chép mã</string>
+    <string name="agvn_nc_log_delete_question">Tệp vừa gửi vẫn còn trong máy bạn:\n%1$s\nBạn có muốn xóa tệp này không?</string>
+    <string name="agvn_nc_log_delete">Xóa tệp</string>
+    <string name="agvn_nc_log_deleted">Đã xóa tệp nhật ký.</string>
+    <string name="agvn_nc_log_help">Cần giúp thêm, bạn vào agvn.io: có hướng dẫn và chỗ nhắn hỗ trợ.</string>
+</resources>

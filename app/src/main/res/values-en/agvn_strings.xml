@@ -55,7 +55,7 @@
     <string name="agvn_prelaunch_message">The game needs about %1$d MB of free RAM, the phone has %2$d MB.\n\nOpen your recent apps and close some, then tap \"Check again\". If you play anyway, the game may load slowly (about 30–60 seconds) or close midway.</string>
     <string name="agvn_prelaunch_recheck">Check again</string>
     <string name="agvn_prelaunch_play_anyway">Play anyway</string>
-    <string name="agvn_about_message">Version %1$s\n\nPlay PC games on your phone, Vietnamese edition.\nagvn.io\n\nFree software under the GNU GPL 3 license, based on Winlator.</string>
+    <string name="agvn_about_message">Version %1$s\n\nPlay PC games on your phone, Vietnamese edition.\nagvn.io\n\nFree software under the GNU GPL 3 license, based on Winlator.\nFull source code of each release: https://github.com/son242537-gif/agvn-player</string>
     <string name="agvn_licenses">Open source licenses</string>
     <string name="agvn_notification_running">A game is running, don\'t dismiss this notification</string>
     <string name="agvn_notification_game">Running %1$s, don\'t dismiss this notification</string>
@@ -362,7 +362,7 @@
     <string name="agvn_logs_share">Share</string>
     <string name="agvn_logs_to_agvn">Send to AGVN</string>
     <string name="agvn_logs_to_agvn_title">Send the logs to AGVN</string>
-    <string name="agvn_logs_to_agvn_message">The log package %1$s will be sent to AGVN through agvn.io.\n\nIt holds log files only: the phone\'s model, Android version, GPU and RAM; the game\'s name and folder; the app\'s and the game\'s logs. No photos, contacts, messages or personal files of yours.\n\nFiles in the package:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_message">The log package %1$s will be sent to AGVN through agvn.io.\n\nIt holds log files only: the phone\'s model, Android version, GPU and RAM; the game\'s name and folder; the app\'s and the game\'s logs. No photos, contacts, messages or personal files of yours.\n\nThe package, a few lines of summary taken from it and your note go to the Discord channel where AGVN\'s support team receives logs and reads them to find the problem. To have a sent package deleted, give AGVN the log code the app shows after sending.\n\nFiles in the package:\n%2$s</string>
     <string name="agvn_logs_to_agvn_more">… and %1$d more files</string>
     <string name="agvn_logs_to_agvn_note">Note (optional): what went wrong, how to reach you</string>
     <string name="agvn_logs_to_agvn_sending">Sending the logs…</string>
@@ -370,7 +370,7 @@
     <string name="agvn_logs_to_agvn_failed">Not sent: %1$s.\n\nThe log file is still at:\n%2$s\n\nTap \"Share\" to send it another way.</string>
     <string name="agvn_logs_to_agvn_big">the log file is larger than 9 MB</string>
     <string name="agvn_logs_to_agvn_no_network">no network, or agvn.io cannot be reached</string>
-    <string name="agvn_logs_to_agvn_often">this phone has just sent several times, try again in an hour</string>
+    <string name="agvn_logs_to_agvn_often">too many logs were sent just now, try again in an hour</string>
     <string name="agvn_logs_to_agvn_refused">the log relay answered error %1$d</string>
     <string name="agvn_logs_send">Send logs</string>
     <string name="agvn_logs_error">Could not collect logs: %1$s</string>

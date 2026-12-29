@@ -102,7 +102,7 @@
     },
     "froze-loading": {
       "title": "The game isn't frozen: it is loading its data very slowly",
-      "cause": "The game hasn't drawn anything yet but is still opening its data files, one after another (Wolf RPG and RPG Maker games with thousands of loose files). Each file opened on Android's shared storage is much slower than on a PC, so the game can take 1-3 minutes before it shows. Open it again and wait longer; if it is still black after 5 minutes, send the logs to AGVN."
+      "cause": "The game hasn't drawn anything yet but is still loading its data: it keeps opening files, reading the phone's storage or taking more RAM (common with Wolf RPG and RPG Maker games that have a lot of data). This is much slower on a phone than on a PC, so the game can take 1-5 minutes before it shows. Open it again and wait longer; if it is still black after 10 minutes, send the logs to AGVN."
     },
     "froze-probing": {
       "title": "The game searched tens of thousands of times for a file that isn't there",

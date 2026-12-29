@@ -30,7 +30,10 @@ public final class AgvnSlowWatch {
     private static final String TAG = "AGVN";
     static final long POLL_S = 5, WARMUP_S = 90;
     static final int WINDOW = 12, SLOW_FPS = 20, STILL_FPS = 5, GPU_BUSY = 85;
-    static final double CPU_BUSY = 0.9, CPU_BUSY_ALONE = 0.95;
+    static final double CPU_BUSY = 0.9, CPU_BUSY_ALONE = 0.95, CPU_FREE = 0.5;
+    /** Frame rates under {@link #SLOW_FPS} a game may keep by its own clock, and how near them it then stays. */
+    private static final double[] OWN_FPS = {10, 12, 15, 20};
+    private static final double OWN_FPS_SPREAD = 0.5;
     /** game-problems.json: Mali's tiler heap ran out again and again ({@link AgvnEvidence#TILER_OOM_MANY}). */
     static final String TILER_PROBLEM = "gpu-tiler", TILER_EVENT = "GPU hết bộ nhớ dựng hình (Mali, TILER_HEAP_OOM) ";
 
@@ -101,6 +104,7 @@ public final class AgvnSlowWatch {
             synchronized (this) {
                 samples.addLast(new Sample(fps, probe.gpuPercent(now), probe.busiestThread(now)));
                 AgvnFileLoad.sample(now); // files opened, for a game black at its end (AgvnDoctor)
+                AgvnStillLoading.read(probe.readMb()); // and data read
                 AgvnSessionLog.keepWineTail(now); // Wine's last lines, also for a game the player swipes away
                 while (samples.size() > WINDOW) samples.removeFirst();
                 window = new ArrayList<>(samples);
@@ -129,7 +133,8 @@ public final class AgvnSlowWatch {
     /**
      * "slow-gpu", "slow-cpu", "slow" or null for the last {@link #WINDOW} polls: under {@code slowFps} steadily, a GPU
      * from {@link #GPU_BUSY}% or a thread from {@link #CPU_BUSY} of a core. Without any FPS reading (Ren'Py draws only
-     * when something moves), only a thread busy all the time ({@link #CPU_BUSY_ALONE}) counts. Pure Java.
+     * when something moves), only a thread busy all the time ({@link #CPU_BUSY_ALONE}) counts. A game that keeps a round
+     * frame rate by itself ({@link #ownPace}) is not slow, unless the app knows a faster one of its own. Pure Java.
      */
     static String verdict(List<Sample> window, int fpsCap, float slowFps) {
         if (window.size() < WINDOW) return null;
@@ -140,7 +145,24 @@ public final class AgvnSlowWatch {
         if (gpu >= GPU_BUSY) return "slow-gpu";
         if (cpu >= CPU_BUSY) return "slow-cpu";
         if (gpu >= 0) return null; // the GPU says it is not busy: the game holds its own pace
+        if (slowFps <= SLOW_FPS && ownPace(window, cpu)) return null;
         return cpu >= 0 ? "slow" : "slow-unknown"; // "slow": the CPU is not busy, so most likely the GPU is
+    }
+
+    /**
+     * True when nearly every poll (3 may differ: a scene that loads) found the same round frame rate while the busiest
+     * thread had half its time free: a game that cannot keep up wavers. A game that draws 20 frames a second by its own
+     * clock (19.97 for a minute, its busiest thread at 17% of a core, a phone that tells nothing of its GPU) was called
+     * slow, "so most likely the GPU is" busy (17/12/2026).
+     */
+    private static boolean ownPace(List<Sample> window, double cpu) {
+        if (cpu < 0 || cpu >= CPU_FREE) return false;
+        for (double pace : OWN_FPS) {
+            int kept = 0;
+            for (Sample s : window) if (Math.abs(s.fps - pace) <= OWN_FPS_SPREAD) kept++;
+            if (kept >= window.size() - 3) return true;
+        }
+        return false;
     }
 
     /** Median FPS ('f'), GPU ('g') or CPU ('c') of the known values; -1 when none is known. */

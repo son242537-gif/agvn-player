@@ -64,8 +64,12 @@ final class AgvnFixes {
 
     private AgvnFixes() {}
 
+    /** The buttons of a warning (a slow, frozen or crashed game): not one the app saw failing ({@link AgvnFailedFix}). */
     static List<Fix> applicable(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Properties state) {
-        return applicable(a, s, finding, AgvnGoodConfig.tried(state), state);
+        List<Fix> fixes = applicable(a, s, finding, AgvnGoodConfig.tried(state), state);
+        long app = AgvnUpdater.installedCode(a);
+        fixes.removeIf(fix -> AgvnFailedFix.failed(state, fix, app));
+        return fixes;
     }
 
     /** The buttons of {@code finding} but those in {@code tried}; the ones that change no setting are always there. */
@@ -175,7 +179,8 @@ final class AgvnFixes {
             case "restore-good": {
                 Map<String, String> now = AgvnGoodConfig.snapshot(s);
                 return AgvnGoodConfig.hasGood(state) && !AgvnGoodConfig.changed(
-                        AgvnGoodConfig.restored(AgvnGoodConfig.good(state), now), now).isEmpty()
+                        AgvnGoodConfig.asRun(AgvnGoodConfig.restored(AgvnGoodConfig.good(state), now), s.container),
+                        AgvnGoodConfig.asRun(now, s.container)).isEmpty()
                         ? new Fix(id, a.getString(R.string.agvn_fix_restore_good), null) : null;
             }
             case "reset":

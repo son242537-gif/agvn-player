@@ -71,6 +71,8 @@ final class AgvnEvidence {
     /** Files the game opened in its last {@link #LOADING_FILES_MS} ({@link AgvnFileLoad}); -1 when not known. */
     long filesOpened = -1;
     static final long LOADING_FILES_MS = 15_000;
+    /** MB the game grew by in RAM, and read, in its last seconds without a frame ({@link AgvnStillLoading#into}). */
+    long ramMb, readMb;
     /** Seconds from the game's first frame to its last (-1: none). */
     long shownS = -1;
     /** Seconds from the start of its last stretch of frames after a long gap to its end (-1: none), presses in it. */
@@ -115,9 +117,9 @@ final class AgvnEvidence {
             case "script-error": return scriptError;
             case "page-crash": return pageCrash;
             case "frozen": return frozen;
-            case "froze": return frozeAtEnd() || loadingOnly();
+            case "froze": return (frozeAtEnd() || loadingOnly()) && !stillLoading();
+            case "loading": return stillLoading() && playerQuit; // it only needed more time
             case "at-rest": return frozenCpu >= 0 && frozenCpu < AgvnFrozenRest.REST; // frozen, its threads waiting
-            case "loading-files": return AgvnFileLoad.loading(filesOpened, LOADING_FILES_MS); // black, still opening files
             case "chromium": return chromium;
             case "helper-exe": return helperExe;
             case "media-new": return newMediaSource;
@@ -192,6 +194,15 @@ final class AgvnEvidence {
      */
     boolean loadingOnly() {
         return frozenS >= FROZEN_S && shownS >= 0 && shownS < FROZEN_S;
+    }
+
+    /**
+     * The game showed nothing at its end, but still took in its data: it opened file after file, its memory grew or it
+     * read from storage. Believed up to {@link AgvnStillLoading#MOST_MS} without a frame.
+     */
+    boolean stillLoading() {
+        return (frozeAtEnd() || loadingOnly()) && frozenS * 1000 < AgvnStillLoading.MOST_MS
+                && (AgvnFileLoad.loading(filesOpened, LOADING_FILES_MS) || AgvnStillLoading.takes(ramMb, readMb));
     }
 
     /**

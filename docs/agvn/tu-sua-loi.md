@@ -284,7 +284,9 @@ App đọc mọi file mà kernel các dòng GPU ghi mức bận, giống HUD c�
 - mọi nút `devfreq` có tên giống GPU.
 
 Máy nào giấu hết các file này thì app dựa vào CPU: CPU không bận mà game vẫn chậm thì nhiều khả năng do GPU, và app
-nói đúng như vậy.
+nói đúng như vậy. Trừ game tự giữ nhịp (`AgvnSlowWatch.ownPace`): ít nhất 9 trong 12 lần đo ở cùng một mức 10, 12, 15
+hoặc 20 FPS (lệch không quá 0,5) và luồng bận nhất dưới 50% một nhân. Máy làm không kịp thì FPS lên xuống, không đứng
+yên một mức. Ngày 17/12/2026, một game tự giữ 19,97 FPS, luồng bận nhất 17% một nhân, bị báo "Game đang chạy chậm".
 
 ## Người chơi báo lỗi (thử lần lượt, giữ cách hết lỗi)
 
@@ -503,6 +505,8 @@ Từ bản 0.1.39 (`AgvnGracefulExit`). Phiếu ngày 08/10/2026: khách cập n
   "Tự sửa lỗi" chỉ đọc những gì Wine và nhật ký Unity đã ghi tới lúc app bảo game đóng (`AgvnClosing`). Crash đến sau đó
   không tính: thư viện không hỏi, cấu hình vẫn được giữ là chạy tốt, cách sửa đang thử không bị gỡ. Crash đã bắt đầu
   trước đó thì vẫn tính.
+- **Thời gian chơi tính tới lúc bấm Thoát** (`AgvnSessionTrack.seconds`, từ 29/12/2026): trước đó 5 giây chờ game đóng
+  cũng bị tính, nên ai thoát ở giây 5-9, lúc game chưa kịp hiện, có thể bị hỏi "Game tắt ngay sau khi mở".
 - **Nhật ký:** `su-kien.txt` có `Thoát: game tự đóng sau … ms`, `Thoát: game mở hộp hỏi khi đóng, app tắt game`,
   `Thoát: người chơi bấm "Tắt ngay" sau … ms` hoặc `Thoát: game không tự đóng sau 5 giây, app tắt game`. Game văng lúc
   đóng thì có thêm dòng `… lúc app đang đóng game: không tính là lỗi`; `crash.txt`, `unity-crash.txt` vẫn được chép.
@@ -600,8 +604,25 @@ có `create_local_cached_stream Failed to open … C:\windows\fonts\tahoma.ttf` 
 ## App biết gì về từng game (`files/agvn/doctor/`)
 
 - **Cấu hình đã chạy được:** cấu hình của lần chơi gần nhất mà game hiện hình và không crash, kéo dài ít nhất 1
-  phút hoặc người chơi tự thoát. Nút "Dùng lại cấu hình đã chạy được" đặt lại đúng cấu hình này.
+  phút hoặc người chơi tự thoát. Nút "Dùng lại cấu hình đã chạy được" đặt lại đúng cấu hình này. Từ 29/12/2026 có đủ
+  mọi mục của màn Cấu hình game: thêm phiên bản FEXCore và Box64, chế độ khởi động, đồng bộ cấu trúc CPU, MIDI
+  SoundFont, tay cầm (XInput, DInput), chuột và giả lập màn hình cảm ứng.
+  - Cấu hình nhớ từ trước đó chưa có các mục này: app để nguyên trên game, không coi là đã đổi.
+  - Mục nào trong số này game không đặt riêng thì app so bằng giá trị của môi trường, tức là thứ game thật sự chạy: bật
+    DInput rồi tắt lại không tính là đổi cấu hình, dù màn đó vẫn ghi mục ấy vào game.
+  - Phím ảo và HUD: người chơi đổi cả trong lúc chơi, nên app nhớ như lúc lần chơi đó kết thúc và trả lại cùng các mục
+    khác, nhưng chỉ đổi phím hay HUD thì không tính là đổi cấu hình. Bộ phím người chơi đã sửa thì ở lại trên game.
+    Phím và HUD đổi trong lúc đang thử một cách sửa cũng ở lại khi app trả cấu hình về như trước.
+  - Không trả lại: hai công tắc sao lưu save. Trả về "tắt" thì mất bản sao lưu người chơi mới bật.
+  - "Về cấu hình gốc của AGVN" cũng đưa các mục này về như lúc thêm game. Phím ảo, HUD, ảnh bìa và save giữ nguyên.
+  - Thêm mục mới vào màn Cấu hình thì thêm vào cuối `AgvnGoodConfig.KEYS`, vào `AgvnGoodConfig.asRun` (giá trị của môi
+    trường) và vào `AgvnReimport.PLAYER`: `AgvnSettingsKeptTest` đọc mã của màn đó và báo hỏng khi thiếu.
 - **Cách sửa đã thử** từ lần chạy tốt gần nhất.
+- **Cách sửa làm game hỏng** (`AgvnFailedFix`, từ 29/12/2026): lần trước game không tự tắt sớm, đặt cách đó xong thì game
+  văng hoặc tự tắt trong chưa tới một phút. Thanh và hộp hỏi (game chậm, đứng hình, màn hình đen, văng…) không mời lại
+  cách đó, kể cả khi game đã chạy tốt lại, cho tới khi app lên bản mới. "Tự sửa lỗi" trong menu ⋮ của game vẫn thử được.
+  Cách không đổi cài đặt Wine của game (chuyển Wine, "Chạy nhẹ") không tính ở đây. Màn hình mà thanh trên game vừa đổi
+  cũng được xét như một cách sửa: game tự tắt sớm ở cỡ đó thì thanh "Màn hình game vẫn đen" không đề nghị lại cỡ đó.
 - **Độ phân giải game từ chối:** từ đó hộp Đồ họa ghi "⚠ Lần trước game này không chịu chạy ở độ phân giải này",
   và hộp game chậm không gợi ý hạ xuống mức đó.
 
@@ -700,10 +721,12 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
   game treo đen lúc vào toàn màn hình, 5 phút liền app không hỏi.
 - App hỏi khi màn hình đen 3 lần đọc liền nhau (6 giây), sau 20 giây kể từ lúc mở game. Game thường mở chậm thì thời
   gian chờ là lần mở trước cộng 10 giây (`AgvnStartTimes`). App chỉ canh trong 1 phút sau thời gian chờ.
-- RAM của app và game còn tăng nhanh (từ 64 MB trở lên giữa hai lần đo RAM, 5 giây một lần) thì game đang tải: lần đọc
-  đen lúc đó không tính, và 1 phút canh tính từ lúc game tải xong (`AgvnSessionTrack.grewMb`). Ví dụ ngày 05/10: Lg Light
-  (Unity) trên máy Mali-G925 đen trong lúc RAM tăng 150–300 MB mỗi 10 giây, rồi bị tắt vì hết RAM. Bản 0.1.17 đề nghị
-  nó màn hình 1920×1080 lúc 22 giây, mà màn hình lớn hơn chỉ tốn RAM hơn.
+- Game còn đang nạp dữ liệu thì lần đọc đen không tính, và 1 phút canh tính từ lúc game nạp xong: RAM của app và game
+  tăng, hoặc game đọc bộ nhớ máy, từ 20 MB trở lên trong 15 giây gần nhất (`AgvnStillLoading`), hay game mở từ 5 tệp mỗi
+  giây (`AgvnFileLoad`). Nạp lúc hình đang hiện (game sang cảnh mới) thì không làm thời gian canh dài thêm.
+  Quá 10 phút thì app hỏi, dù game còn nạp. Ví dụ ngày 05/10: Lg Light (Unity) trên máy
+  Mali-G925 đen trong lúc RAM tăng 150–300 MB mỗi 10 giây, rồi bị tắt vì hết RAM. Bản 0.1.17 đề nghị nó màn hình
+  1920×1080 lúc 22 giây, mà màn hình lớn hơn chỉ tốn RAM hơn.
 - Game đã hiện hình rồi mới đen (cảnh mờ dần, cảnh tối) thì app không hỏi. Game đã hiện một hộp thông báo
   (`trace:msgbox`) cũng vậy: game đang chờ người chơi bấm, hoặc đã lỗi ("Assertion failed!", "Tự sửa lỗi" đọc hộp này
   khi game tắt). Trừ khi Wine đã từ chối độ phân giải game xin: nhật ký Wine có dòng `display settings returned -2`. Khi
@@ -730,7 +753,10 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
   khung hình" (`AgvnPresentSync`). Bấm thì cài đặt đồ họa của game có `syncFrame=1` và `disablePresentWait=1`, rồi "Mở
   lại game ngay". Người chơi tắt lại được trong cài đặt game. Bản 0.1.18 tự bật hai mục này cho mọi game DirectX trên
   máy dưới 9 GB RAM không dùng Turnip, nên cả game vẫn chạy tốt cũng mất khung hình. Bản sau chỉ đề nghị khi game đen.
-- Game chạy Proton 10 vẫn đen khi "Đồng bộ khung hình" đã bật (hoặc không có gì khác để đề nghị): thanh đề nghị "Chạy
+  - Từ 29/12/2026, bấm là bắt đầu một lần thử của "Tự sửa lỗi" cho lỗi "Màn hình đen dù game vẫn chạy": lần mở sau app
+    hỏi còn lỗi không, không giúp thì trả cấu hình về. Cách này đã thử từ lần chạy tốt gần nhất, hoặc đã làm game tự
+    tắt, thì thanh không đề nghị lại. Trước đó, bấm "Vẫn còn lỗi" xong thì lần mở sau thanh lại mời đúng cách vừa thử.
+- Game chạy Proton 10 vẫn đen khi "Đồng bộ khung hình" đã bật, đã thử (hay không có gì để đề nghị): thanh đề nghị "Chạy
   bằng Wine cũ (Proton 9)" (từ bản 0.1.40, `AgvnFixes.wineOld`). Bấm thì game về container Proton 9 ở lần mở sau, cùng save
   trong thư mục Windows (`AgvnGameMove`), và Proton 10 không được đề nghị lại cho game đó. Phiếu ngày 12/10: Xung Đột Bại
   Đức (HaitokunoShoudou.exe, DirectX 11, khung 854×480 kín màn) trên Galaxy S20 FE (Adreno 650), bản 0.1.38, chạy Proton
@@ -1047,6 +1073,9 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
       "Game không chạy ở độ phân giải 640×360" kèm nút "Đổi Đồ họa sang Thấp (854×480)". Bấm nút, game mở lại và chạy.
       Mở hộp Đồ họa, kéo về Siêu nhẹ: có dòng ⚠.
 - [ ] Đổi DXVK của một game đang chạy tốt sang bản game không chạy được. Hộp hỏi có "Dùng lại cấu hình đã chạy được".
+- [ ] Một game văng được ở chỗ biết trước, đã có một lần chơi tốt: trong Cấu hình bật DInput rồi tắt lại, mở game cho
+      văng. Hộp hỏi "Game bị lỗi và tự tắt", không phải "Game bị lỗi với cấu hình mới". Để DInput bật thì hộp hỏi câu
+      sau, có "Dùng lại cấu hình đã chạy được".
 - [ ] Game nặng trên máy yếu (GPU 100%): sau khoảng 2,5 phút, thanh "Game đang chạy chậm" hiện với nút hạ Đồ họa và
       nút Gmem. Bấm một nút: thanh "Đã lưu…" hỏi "Mở lại game ngay"; bấm thì game đóng rồi tự mở lại với cấu hình mới.
       Lần khác bấm "Để vậy, không hỏi lại": lần sau không hiện.
@@ -1269,6 +1298,8 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
       Một game chọn tắt "Kéo giãn toàn màn hình" trong cài đặt game thì vẫn giữ tỉ lệ. Tắt công tắc: mọi game như cũ.
 - [ ] Bản 0.1.40, game DirectX chạy Proton 10 đen màn hình: lần đầu thanh hỏi "Bật Đồng bộ khung hình"; bật mà vẫn đen
       thì lần sau thanh hỏi "Chạy bằng Wine cũ (Proton 9)". Bấm, mở lại: `moi-truong.txt` là Proton 9, save còn.
+- [ ] Bản có sửa đổi ngày 29/12/2026, game DirectX đen màn hình: bấm "Bật Đồng bộ khung hình", mở lại, vẫn đen, rồi bấm
+      "Vẫn còn lỗi": các lần mở sau thanh "Màn hình game vẫn đen" không hỏi "Bật Đồng bộ khung hình" nữa.
 - [ ] Bản 0.1.39, game Unity lưu bằng PlayerPrefs: chơi, lưu, bấm "Thoát" ngay. `su-kien.txt` có `Thoát: game tự
       đóng sau … ms`; mở lại game thì save còn. Game KiriKiri hỏi khi đóng: app tắt game ngay, không treo.
 - [ ] Bản 0.1.32, bàn phím Bluetooth hoặc bộ thu USB: `thiet-bi.txt` có dòng `Bàn phím, chuột, tay cầm ngoài: …`.
@@ -1544,6 +1575,15 @@ và `app/logcat.txt`. Logcat là một dòng `--------- beginning of (HKS)…`: 
 - **Lần chơi trước:** thư viện đọc xong lần chơi đã kết thúc thì giữ file thành `files/agvn/light-session-last.properties`
   (thay cho lần trước nữa). "Gửi nhật ký" của đúng game đó có thêm `app/chay-nhe-lan-truoc.txt`, nên gửi từ thư viện sau
   khi thoát game vẫn có.
+- **Mỗi game Chạy nhẹ có nhật ký riêng (từ 29/12/2026, `AgvnLightLog`):** hai file trên chỉ có một lần chơi, chung cho mọi
+  game Chạy nhẹ. Mở game khác, hay mở lại chính game đó, là mất lần bị lỗi. Nay khi thư viện đọc xong một lần chơi đã kết
+  thúc, app ghi nó vào `AGVN-Player/logs/<tên game>/<giờ mở>/`, giữ 5 lần gần nhất như game Windows:
+  - `tom-tat.txt`: runner, thư mục game, đã lên màn đầu chưa, lỗi, `missing`, `page`, `standIn`, lý do kết thúc (`end=`: của
+    app khi game thoát bình thường, của Android khi tiến trình bị tắt);
+  - `logcat-lan-choi.txt`: tối đa 128 KB cuối mà tiến trình của game ghi vào logcat từ lúc mở;
+  - lần nào mkxp-z hay EasyRPG đã tự ghi một phiên có `loi-game.txt` thì dùng luôn phiên đó.
+  Game mở bằng biểu tượng ngoài màn hình chính cũng vậy: trước đây lần chơi đó không có tên game, nên "Gửi nhật ký" của
+  game không tìm ra. Test: `AgvnLightLogTest`.
 - **`thiet-bi.txt`** có thêm dòng `WebView (game HTML): <phiên bản> · <gói>`: game HTML chạy trong WebView của máy, và máy
   bán ở Trung Quốc (như HONOR AAK-AN00) thường có WebView riêng của hãng, không phải bản của Google.
 - **Chưa rõ:** vì sao Vệ Tinh Đức không có chữ. Cần gói nhật ký từ bản 0.1.47 (gửi lúc game đang mở, hay ngay sau khi
@@ -1555,7 +1595,8 @@ và `app/logcat.txt`. Logcat là một dòng `--------- beginning of (HKS)…`: 
      trong menu Chạy nhẹ: `app/chay-nhe.txt` có `missing=` tên file tiếng đó một lần (dù tiếng phát nhiều lần) và
      `page=` có `AGVN thu (/js/plugins/<file>.js:1)`. `app/thiet-bi.txt` có dòng `WebView (game HTML): …`.
   2. Thoát game, về thư viện, bấm "Gửi nhật ký" của game đó trong menu ⋮: có `app/chay-nhe-lan-truoc.txt` với các dòng
-     trên. "Gửi nhật ký" của một game khác thì không có file này.
+     trên. "Gửi nhật ký" của một game khác thì không có file này. Mở và thoát thêm một game Chạy nhẹ khác, rồi gửi nhật ký
+     của game đầu: vẫn có `<giờ mở>/tom-tat.txt` với các dòng trên và `logcat-lan-choi.txt`.
   3. Game chạy như trước: tiếng thiếu vẫn bị bỏ qua, ảnh thiếu vẫn để trống, không có hộp lỗi mới.
 
 ## App tự tắt khi mở game: tên quá dài cho WinHandler (bản 0.1.48)
@@ -2155,8 +2196,10 @@ Unhandled exception: page fault on execute access to 0x79811e80 in wow64 32-bit 
     2. "Chạy phần 32-bit của game bằng WOWBox64 thay FEXCore" (`emulator-wowbox64`, đặt "Giả lập 32-bit" của game là
        `Box64`, tức `wowbox64.dll`);
     3. giả lập ổn định;
-    4. gửi nhật ký.
-  - Module khác (`emulator-noexec`): WOWBox64, giả lập ổn định, gửi nhật ký.
+    4. dùng lại cấu hình đã chạy được (từ 29/12/2026), khi cài đặt đã đổi từ lần chạy tốt gần nhất: có thể chính phiên
+       bản bộ giả lập là thứ đã đổi;
+    5. gửi nhật ký.
+  - Module khác (`emulator-noexec`): WOWBox64, giả lập ổn định, dùng lại cấu hình đã chạy được, gửi nhật ký.
   - Chỉ đề nghị khi lỗi này hiện, cho game đang chạy FEXCore với Wine arm64ec. Game khác không đổi gì.
   - Giới hạn: các lần chạy tắt debug Wine (12:06 cùng ngày, và 19/10 trên Snapdragon 8+ Gen 1) cũng dừng 1–2 giây sau
     `ScriptingCore Start`, nhưng không in báo cáo crash nào. Có thể `Game.exe` (nạp `dbghelp`) tự bắt lỗi. Khi đó app
@@ -4571,7 +4614,7 @@ lưu cho `Toeha`; người chơi mở `Toeha Player`, vẫn Turnip + DXVK 2.3.1,
     tắc sẵn có của "bản mới của game").
   - Khi "Tự sửa lỗi" hỏi về một mục mà thư viện có mục khác của cùng game với cấu hình khác, có thêm nút **"Dùng cấu hình
     của mục «…» (cùng game này)"**: đứng đầu nếu mục kia đã chạy tốt với cấu hình đó, không thì đứng trước "Gửi nhật ký".
-    Bấm thì mục này nhận toàn bộ cấu hình chạy của mục kia (các khoá của `AgvnGoodConfig`).
+    Bấm thì mục này nhận toàn bộ cấu hình chạy của mục kia (các khoá của `AgvnGoodConfig`), trừ phím ảo và HUD.
   - `su-kien.txt` của mỗi phiên ghi "Thư viện có mục khác của cùng game: «…», cấu hình khác mục này…".
   - Không tự chép cấu hình khi không có lỗi, theo luật "không đánh đổi game đang chạy tốt".
 - **Chưa làm:** gắn sửa theo "vân tay" game cho mọi mục; cảnh báo trùng game lúc thêm mục; kiểm lại driver/DXVK thật sự
@@ -5837,9 +5880,20 @@ với `TypeError: mCrypto.scryptSync is not a function`.
     Ren'Py 6/7 và game trang web), đứng trước `swapchain-frozen` và `froze-waiting`;
     `su-kien.txt` ghi "… vẫn đang mở tệp (n tệp trong 15 giây cuối): đang nạp, chưa phải đứng hình". Lần chạy đó vẫn
     không tính là lần chạy tốt.
+  - Từ 29/12/2026, game nạp mà không mở nhiều tệp cũng được nhận ra (`AgvnStillLoading`). Một game Wolf RPG Pro khác
+    (POCO, 13/12/2026) đọc 1,4 GB gói dữ liệu vào RAM rồi giải mã ngay ở đó: màn đen 4 phút, một luồng kín một nhân, RAM
+    tăng khoảng 35 MB mỗi 5 giây, dưới mức 64 MB của luật cũ. Hộp "Màn hình game vẫn đen" hiện ở giây 20, và người chơi
+    thoát ở giây 45, 95, 183 thì "Tự sửa lỗi" báo `swapchain-frozen`.
+    - Đang nạp là: 15 giây cuối (tính từ khung hình cuối) RAM tăng hoặc game đọc từ 20 MB, hoặc mở từ 5 tệp mỗi giây, và
+      chưa quá 10 phút không có khung hình nào. Số đọc lấy từ `/proc/<pid>/io` của các tiến trình Wine, trừ phần trả lời
+      của wineserver; máy không cho đọc thì chỉ dựa vào RAM và số tệp.
+    - Người chơi thoát lúc đó: `froze-loading`. Game tự tắt lúc đó (Lg Light hết RAM khi đang nạp): không còn bị gọi là
+      đứng hình, nên các vấn đề sau như `low-ram-end` được xét.
+    - `su-kien.txt` ghi "… vẫn đang nạp (mở n tệp, RAM tăng x MB, đọc y MB trong 15 giây cuối): chưa phải đứng hình".
 - **Chưa làm:** làm chính việc mở tệp nhanh hơn (bộ đệm cho cả tên có thật, hoặc chép dữ liệu game ra bộ nhớ riêng của
   app không qua FUSE). Cần số đo trên bản mới trước.
-- **Test:** `AgvnFileLoadTest`, `AgvnFastDirTest`, `AgvnDoctorTest`, `AgvnLanguageTest`, `run-test.sh`.
+- **Test:** `AgvnFileLoadTest`, `AgvnStillLoadingTest`, `AgvnFastDirTest`, `AgvnDoctorTest`, `AgvnLanguageTest`,
+  `run-test.sh`.
 - **Thử máy:**
   1. Huyết Long (bản gốc, không bỏ dòng lặp) trên 0.1.124: bấm giờ tới khi lên hình. So với 120-180 s của 0.1.102.
   2. Trong lúc đen: không có hộp "Màn hình game vẫn đen" khi game còn nạp.
@@ -5934,7 +5988,8 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   game lên hình (`AgvnStartupProgress`). Hai lần mở liên tiếp không lên hình → lần kế tiếp tự mở với
   `AGVN_FASTDIR=0`. Lên hình: giữ cho game đó (`agvnSafeStart=keep`) và `su-kien.txt` ghi rõ, tức là đã tìm ra thủ
   phạm. Không lên: bật lại, không thử nữa (`no`). Game lên hình bình thường không bao giờ bị đụng; biến
-  `AGVN_FASTDIR` người chơi tự đặt được giữ.
+  `AGVN_FASTDIR` người chơi tự đặt được giữ. Từ 29/12/2026, lần mở mà Wine không ghi dòng nào không phải chờ đủ hai lần
+  (`AgvnSilentStart`, mục "Không vào được game nào, Wine không ghi một dòng" bên dưới).
 - **Cái giá:** game Unity dò tệp nhiều (Kameko) mà người chơi thoát sớm hai lần sẽ có một lần mở chậm hơn.
 - **Test:** `AgvnSafeStartTest`.
 - **Đọc nhật ký sau bản này:** tìm "Tra tệp nhanh" trong `su-kien.txt`: "lần này app tự mở không có…", rồi "Game lên
@@ -5989,7 +6044,24 @@ với `TypeError: mCrypto.scryptSync is not a function`.
 - **Đọc nhật ký sau bản này:** không có tiến trình → Wine thoát ngay (xem mã thoát); chỉ có `wine`, không có
   `wineserver` → kẹt ở bộ nạp / thư viện nạp trước; có `wineserver` trạng thái T → bị hệ thống dừng; `chờ ở` cho biết
   hàm của kernel (futex, đọc ống, FUSE…).
-- **Test:** `AgvnSilentStartTest`.
+- **Tự mở lại (từ 29/12/2026, `AgvnSilentStart.startsAgain`):** Wine chạy đủ 30 giây mà chưa ghi dòng nào thì app tự tắt
+  lần mở đó, báo "Game bị treo lúc mở. App đang tự mở lại theo cách khác…" và mở lại game không có "Tra tệp nhanh", ngay
+  ở lần đầu. Trước đó người chơi phải tự tắt hai lần, lần thứ ba mới vào được.
+  - Chỉ khi chắc là treo: lần mở đó có `libagvnfastdir.so`, esync đang bật (`WINEESYNC=1`), wineserver của bản Wine đó có
+    dòng "esync: up and running" để ghi (Proton 9 và Proton 10 của app đều có), và Wine chưa mở cửa sổ nào. Lúc game bị
+    tạm dừng hoặc người chơi đang ở app khác không tính vào 30 giây.
+  - Lần mở lại lên hình: cả máy mở game không có thư viện từ đó (`agvn_fastdir_off_phone`, mục 0.1.139 bên dưới). Chưa
+    lên hình thì chưa nhớ gì cho máy; lần mở kế vẫn không có thư viện, phòng khi người chơi thoát sớm
+    (`agvnSafeStart=silent`).
+  - Hai lần không có thư viện đều không lên: thư viện không phải thủ phạm. Bật lại, và app không tự mở lại game đó nữa
+    (`agvnSafeStart=no:2`).
+  - Game mang dấu `no` (một lần thử không lên, có khi chỉ vì người chơi thoát sớm) cũng được mở lại như vậy khi Wine
+    treo. Bản 0.1.147 trở về trước coi `no` là xong, nên game đó treo mãi, kể cả trên máy đã biết là kẹt vì thư viện.
+  - Phiên bị tắt như vậy không tính cho game hay cho cách sửa đang thử: "Tự sửa lỗi" bỏ qua, `tom-tat.txt` ghi "Wine bị
+    treo lúc mở: app tự tắt để mở lại game".
+  - `su-kien.txt`: "Wine bị treo lúc mở: 30 giây không ghi dòng nào…" kèm các tiến trình Wine; phiên sau có "Ở lần mở trước
+    Wine bị treo khi có "Tra tệp nhanh"…", rồi "Game lên hình khi mở không có…" nếu đúng là do thư viện.
+- **Test:** `AgvnSilentStartTest`, `AgvnSafeStartTest` (giả lập máy treo khi có thư viện, và máy treo cả khi không có).
 
 ## "Tra tệp nhanh" là thứ chặn Wine trên máy OPPO/OnePlus Android 16+; tắt cho cả máy (bản 0.1.139)
 
@@ -6001,7 +6073,7 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   ngay lúc đầu). `AgvnSilentStart` (0.1.138) sẽ ghi tiến trình nào chờ ở đâu.
 - **Sửa:** `AgvnSafeStart.PREF_PHONE` (`agvn_fastdir_off_phone`): lần thử của một game lên hình → cả máy mở mọi game
   không có thư viện ngay từ lần đầu. Game mà lần thử riêng của nó không giúp (`no`) vẫn dùng thư viện. Biến
-  `AGVN_FASTDIR` người chơi tự đặt được giữ.
+  `AGVN_FASTDIR` người chơi tự đặt được giữ. Màn hình Wine mở không qua game nào cũng vậy (từ 29/12/2026).
 - **Cái giá:** trên máy đó game Unity dò tệp nhiều (Kameko) mở chậm hơn, như trước khi có thư viện. Máy khác không đổi.
 - **Test:** `AgvnSafeStartTest.aPhoneWhereATrialCameUpStartsEveryGameWithoutTheLibrary`.
 
@@ -6034,7 +6106,8 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   thư viện được mở **một lần** với thư viện mới. Lên hình → `ok:2`, bật lại cho mọi game, sự kiện "Game lên hình với
   "Tra tệp nhanh" bản mới…". Không lên → lần mở sau `bad:2`, tắt như cũ, không thử nữa; phiên hỏng đó có dòng của
   `AgvnSilentStart` cho biết tiến trình nào chờ ở đâu. Máy chưa từng bị không qua bước này.
-- **Cái giá:** nếu bản mới vẫn kẹt trên một máy, người chơi máy đó gặp đúng một lần mở hỏng.
+- **Cái giá:** nếu bản mới vẫn kẹt trên một máy, người chơi máy đó gặp đúng một lần mở hỏng; từ 29/12/2026 app tự mở lại
+  lần đó sau 30 giây.
 - **Đọc nhật ký sau bản này:** `agvn_fastdir_retest=ok:2` trong `thiet-bi.txt` (Cài đặt rút gọn) = đã sửa đúng trên máy
   đó; `bad:2` = chưa, xem `su-kien.txt` của phiên thử.
 

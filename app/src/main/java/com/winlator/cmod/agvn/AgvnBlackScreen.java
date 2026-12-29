@@ -94,9 +94,8 @@ public final class AgvnBlackScreen {
             List<String> lines = AgvnWineTail.get().lines();
             refused |= AgvnBlackScreenRules.refused(lines);
             box |= AgvnBlackScreenRules.boxShown(lines);
-            long grewMb = AgvnSessionTrack.grewMb(System.currentTimeMillis(), AgvnBlackScreenRules.LOADING_SAMPLE_MS);
-            // memory that grows fast, or files opened one after another (a Wolf RPG game's 2,000 icons): loading
-            boolean loading = grewMb >= AgvnBlackScreenRules.LOADING_MB
+            // memory that grows, data read, or files opened one after another (a Wolf RPG game's 2,000 icons): loading
+            boolean loading = AgvnStillLoading.now(System.currentTimeMillis())
                     || AgvnFileLoad.loadingNow(SystemClock.uptimeMillis(), AgvnBlackScreenRules.LOADING_SAMPLE_MS);
             AgvnBlackScreenRules.Step step = rules.next(look(ROWS), elapsed, refused, box, loading);
             if (step == AgvnBlackScreenRules.Step.OFFER) findLight(elapsed, refused);
@@ -177,12 +176,15 @@ public final class AgvnBlackScreen {
         String bigger = AgvnBlackScreenRules.bigger(screen, s.getExtra(AgvnKirikiri.EXTRA_GAME_SIZE),
                 follows ? null : window, refused);
         java.util.Properties state = AgvnGoodConfig.load(activity, s);
+        if (bigger != null && AgvnFailedFix.failed(state, AgvnFailedFix.screen(bigger),
+                AgvnUpdater.installedCode(activity))) bigger = null; // the app saw the game end on that screen
         // a Ren'Py game black with OpenGL: ANGLE first (AgvnRenpyWine)
         AgvnFixes.Fix renpy = bigger == null ? AgvnRenpyWine.blackFix(activity, s, state) : null;
         AgvnFixes.Fix light = bigger == null && renpy == null ? itsLight : null;
-        boolean sync = bigger == null && renpy == null && light == null && AgvnPresentSync.offerable(s);
-        // still black with frame sync on (or nothing else to offer): a game on Proton 10 may want Proton 9 back
-        boolean old = bigger == null && renpy == null && light == null && !sync;
+        AgvnFixes.Fix sync = bigger == null && renpy == null && light == null
+                ? AgvnPresentSync.blackFix(activity, s, state) : null;
+        // still black with frame sync on, or tried (or nothing to offer): a game on Proton 10 may want Proton 9 back
+        boolean old = bigger == null && renpy == null && light == null && sync == null;
         AgvnFixes.Fix wineOld = old ? AgvnFixes.wineOld(activity, s, state) : null;
         long seconds = elapsedMs / 1000;
         String frame = window != null ? window[2] + "x" + window[3] : "?";
@@ -191,19 +193,19 @@ public final class AgvnBlackScreen {
                 + (bigger != null ? ": hỏi đổi sang " + bigger
                 : renpy != null ? ": hỏi cho Ren'Py vẽ bằng " + renpy.to
                 : light != null ? ": hỏi chạy bằng \"Chạy nhẹ\" (" + light.id + ")"
-                : sync ? ": hỏi bật đồng bộ khung hình"
+                : sync != null ? ": hỏi bật đồng bộ khung hình"
                 : wineOld != null ? ": hỏi chạy bằng Wine cũ (Proton 9)" : ": không hỏi")
                 + (ask || old && wineOld == null ? ""
                 : " (không hiện thanh: game đã chọn \"Để vậy, không hỏi lại\")"));
         Log.i(TAG, "black screen after " + seconds + " s on " + screen + ", window " + frame
-                + (refused ? ", mode refused" : "") + ", offer " + (sync ? "frame sync" : bigger != null ? bigger
+                + (refused ? ", mode refused" : "") + ", offer " + (sync != null ? "frame sync" : bigger != null ? bigger
                 : renpy != null ? renpy.to : light != null ? light.id : wineOld != null ? "Proton 9" : null)
                 + (ask ? "" : ", not asked"));
         if (!ask) return; // "Để vậy, không hỏi lại"
         if (bigger != null) offerScreen(s, bigger, screen, seconds, refused);
         else if (renpy != null) offerTrial(s, renpy, R.string.agvn_black_renpy_detail, seconds);
         else if (light != null) offerTrial(s, light, R.string.agvn_nc_black_light_detail, seconds);
-        else if (sync) offerSync(s, seconds);
+        else if (sync != null) offerTrial(s, sync, R.string.agvn_black_sync_detail, seconds);
         else if (wineOld != null) offerWineOld(s, wineOld, seconds);
     }
 
@@ -240,7 +242,10 @@ public final class AgvnBlackScreen {
         show(s, detail, new AgvnWarningBar.Choice(label, () -> AgvnScreenFit.resize(activity, bigger, label, seen)));
     }
 
-    /** ANGLE or "Chạy nhẹ", as "Tự sửa lỗi" tries it (kept as tried, so it is not asked again). */
+    /**
+     * ANGLE, "Chạy nhẹ" or frame sync (what got Support Pregnancy School to show), as "Tự sửa lỗi" tries it: the player
+     * is asked whether it helped, and it is not offered again when it did not.
+     */
     private void offerTrial(Shortcut s, AgvnFixes.Fix fix, int why, long seconds) {
         String detail = activity.getString(why, seconds) + "\n" + activity.getString(R.string.agvn_doctor_lead);
         show(s, detail, new AgvnWarningBar.Choice(fix.label, () -> {
@@ -248,17 +253,6 @@ public final class AgvnBlackScreen {
                     AgvnDoctor.catalog(activity).finding("report-black", java.util.Collections.emptyMap());
             if (black != null && AgvnRepair.start(activity, s, black, fix))
                 AgvnSlowBar.offerRestart(activity, s, fix.label, activity::agvnExit);
-        }));
-    }
-
-    /** A DirectX game black with nothing to offer for its screen: what got Support Pregnancy School to show. */
-    private void offerSync(Shortcut s, long seconds) {
-        String label = activity.getString(R.string.agvn_black_sync);
-        String detail = activity.getString(R.string.agvn_black_sync_detail, seconds)
-                + "\n" + activity.getString(R.string.agvn_doctor_lead);
-        show(s, detail, new AgvnWarningBar.Choice(label, () -> {
-            AgvnPresentSync.turnOn(s);
-            AgvnSlowBar.offerRestart(activity, s, label, activity::agvnExit);
         }));
     }
 

@@ -1,7 +1,9 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Rule;
 import org.junit.Test;
@@ -10,11 +12,14 @@ import org.junit.rules.TemporaryFolder;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Date;
 import java.util.Enumeration;
 import java.util.List;
+import java.util.Locale;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
@@ -53,6 +58,24 @@ public class AgvnLogShareTest {
         File zip = new File(tmp.getRoot(), "out.zip");
         assertEquals(1, AgvnLogShare.zip(null, live, zip));
         assertEquals(Arrays.asList("app/logcat.txt"), names(zip));
+    }
+
+    /** The file lies in Download, where anyone who borrows the phone sees its name: when, not which game. */
+    @Test
+    public void theZipsNameSaysWhenAndNotWhichGame() throws Exception {
+        Date at = new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).parse("20261229-101500");
+        assertEquals("AGVN-nhat-ky-20261229-101500.zip", AgvnLogShare.name(at));
+    }
+
+    /** "Xóa tệp" after a send takes that file alone, and one that is gone already is no failure. */
+    @Test
+    public void onlyTheFileThatWasSentIsDeleted() throws Exception {
+        File download = tmp.newFolder("Download");
+        File sent = write(new File(download, "AGVN-nhat-ky-20261229-101500.zip"), "x");
+        write(new File(download, "AGVN-nhat-ky-20261228-090000.zip"), "y");
+        assertTrue(AgvnLogSent.delete(sent));
+        assertArrayEquals(new String[]{"AGVN-nhat-ky-20261228-090000.zip"}, download.list());
+        assertTrue(AgvnLogSent.delete(sent));
     }
 
     private static File write(File f, String text) throws Exception {

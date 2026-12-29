@@ -13,10 +13,7 @@ import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 import java.util.Properties;
 
 /**
@@ -45,13 +42,15 @@ public final class AgvnLightDoctor {
             if (!ended && alive(ctx, pid, p.getProperty(AgvnLightSession.PROCESS, ""))) return; // still playing
             AgvnLightSession.clear(ctx);
             long start = number(p.getProperty(AgvnLightSession.START));
+            String renpyError = renpyError(p, start);
+            File log = AgvnLightLog.keep(AgvnSessionLog.root(), p, renpyError); // each game's own, for "Gửi nhật ký"
             if (System.currentTimeMillis() - start > AgvnDoctor.KILL_RECENT_MS) return;
             if ("1".equals(p.getProperty(AgvnLightSession.SHOWN))) return; // the runner said it, with its fixes
             Shortcut s = game(ctx, p);
             if (s == null) return;
             AgvnExitReason.Exit exit = ended ? null : exitOf(ctx, start, pid);
-            if (exit != null && (exit.reason == REASON_CRASH || exit.reason == REASON_CRASH_NATIVE)) saveCrash(s.name, p, start, exit);
-            AgvnEvidence ev = evidence(p, exit, renpyError(p, start));
+            if (exit != null && log != null) saveEnd(log, exit);
+            AgvnEvidence ev = evidence(p, exit, renpyError);
             ev.engine = s.getExtra(AgvnGameImporter.EXTRA_ENGINE);
             ev.ramSaved = AgvnMemorySaver.ranOut(s);
             AgvnDoctor.diagnoseLight(ctx, s, ev);
@@ -90,20 +89,16 @@ public final class AgvnLightDoctor {
     }
 
     /**
-     * A runner that crashed leaves a session in AGVN-Player/logs/&lt;game&gt;, for "Gửi nhật ký": how it ended and, for a
-     * native crash, the tombstone's signal and frames (mkxp-z died before any log of its own, 14/10/2026).
+     * How Android ended the run whose log is {@code dir} ({@link AgvnLightLog}), for "Gửi nhật ký"; for a native crash
+     * also the tombstone's signal and frames (mkxp-z died before any log of its own, 14/10/2026).
      */
-    private static void saveCrash(String game, Properties p, long start, AgvnExitReason.Exit exit) {
-        File dir = new File(new File(AgvnSessionLog.root(), AgvnLogFolders.safeName(game)),
-                new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new Date(start)));
-        if (!dir.mkdirs()) return;
-        String how = AgvnExitReason.describe(exit.reason) + " (" + exit.description + ")";
-        FileUtils.writeString(new File(dir, AgvnSessionLog.SUMMARY), "runner=" + runnerName(p.getProperty(AgvnLightSession.RUNNER, ""))
-                + "\ngame=" + p.getProperty(AgvnLightSession.GAME_DIR, "") + "\nprocess=" + p.getProperty(AgvnLightSession.PROCESS, "")
-                + "\nstarted=" + "1".equals(p.getProperty(AgvnLightSession.STARTED)) + "\nend=crash: " + how + "\n"
+    private static void saveEnd(File dir, AgvnExitReason.Exit exit) {
+        boolean crash = exit.reason == REASON_CRASH || exit.reason == REASON_CRASH_NATIVE;
+        String how = AgvnExitReason.describe(exit.reason);
+        AgvnLightLog.add(dir, "end=" + (crash ? "crash: " : "") + how + " (" + exit.description + ")\n"
                 + (exit.tombstone != null ? "tombstone=" + CRASH_FILE + "\n" : ""));
         if (exit.tombstone != null) FileUtils.writeString(new File(dir, CRASH_FILE), exit.tombstone + "\n");
-        Log.w(TAG, "light game crashed: " + AgvnExitReason.describe(exit.reason) + (exit.tombstone != null ? "\n" + exit.tombstone : ""));
+        if (crash) Log.w(TAG, "light game crashed: " + how + (exit.tombstone != null ? "\n" + exit.tombstone : ""));
     }
 
     /** How Android ended the runner's process: its record is written a moment after the library comes back. */

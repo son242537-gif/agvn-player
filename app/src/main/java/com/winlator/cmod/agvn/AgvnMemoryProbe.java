@@ -142,7 +142,7 @@ final class AgvnMemoryProbe {
         return size >= 0 && (ino >= 0 || exported) ? new long[]{size, ino} : null;
     }
 
-    private static String read(File f) {
+    static String read(File f) {
         try {
             return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
         } catch (IOException | RuntimeException e) {
