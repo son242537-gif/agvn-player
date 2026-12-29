@@ -113,4 +113,6 @@
     <string name="agvn_nc_pad_to_key">Thành phím bàn phím hoặc chuột</string>
     <string name="agvn_nc_pad_to_button">Thành nút khác của tay cầm</string>
     <string name="agvn_nc_camera_flip">Đảo chiều lên xuống</string>
+    <string name="agvn_nc_wheel">Hai ngón như chuột</string>
+    <string name="agvn_nc_wheel_on">Trượt hai ngón là lăn chuột, chạm hai ngón là chuột phải.</string>
 </resources>

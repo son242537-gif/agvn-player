@@ -22,7 +22,7 @@ import com.winlator.cmod.R;
 /**
  * The menu Back (or [☰]) opens on a "Chạy nhẹ" game: a panel on the left, dark as the Windows games' sidebar, with
  * the game's own menu, the keyboard, the on-screen keys (show, opacity, vibration, fading, move, key sets, the speed of "Tua
- * nhanh"), a gamepad's buttons, the zoom, "Xoay dọc", the HUD, the time, "Khóa chạm", the small window, a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and
+ * nhanh"), a gamepad's buttons, the zoom, two fingers as a mouse, "Xoay dọc", the HUD, the time, "Khóa chạm", the small window, a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and
  * quitting. The game waits behind it, or keeps running when its engine cannot wait ({@link AgvnLightTools.Host#canPause});
  * Back or a tap beside the panel closes it.
  */
@@ -38,8 +38,8 @@ final class AgvnLightMenu {
     private final FrameLayout root;
     private final ScrollView scroll;
     private final LinearLayout panel, sets;
-    /** {@link #upright} and {@link #cool} are null for a runner without them. */
-    private final Switch keys, vibrates, zoom, upright, hud, clock, cool, fade;
+    /** {@link #wheel}, {@link #upright} and {@link #cool} are null for a runner without them. */
+    private final Switch keys, vibrates, zoom, wheel, upright, hud, clock, cool, fade;
     private final SeekBar opacity;
     /** True while {@link #open} sets the switches, so their listeners do nothing. */
     private boolean filling, open;
@@ -81,6 +81,8 @@ final class AgvnLightMenu {
         if (tools.fast != null) text(a.getString(R.string.agvn_nc_fast_hint, a.getString(R.string.agvn_light_fast_forward)), 12, MUTED, false, px(4), 0);
         text(a.getString(R.string.agvn_light_other_section), 12, MUTED, true, px(12), 0);
         zoom = switchRow("🔍", R.string.agvn_nc_zoom, (b, on) -> { if (!filling) after(() -> tools.zoom.set(on)); });
+        wheel = !tools.host.canWheel() ? null
+                : switchRow("🖱", R.string.agvn_nc_wheel, (b, on) -> { if (!filling) after(() -> tools.setWheel(on)); });
         upright = !tools.host.canTurn() ? null
                 : switchRow("📱", R.string.agvn_nc_upright, (b, on) -> { if (!filling) after(() -> tools.upright.set(on)); });
         hud = switchRow("📊", R.string.agvn_light_hud, (b, on) -> { if (!filling) tools.setHud(on); });
@@ -125,6 +127,7 @@ final class AgvnLightMenu {
         vibrates.setChecked(tools.keys.vibrates);
         fade.setChecked(tools.fade.on());
         zoom.setChecked(tools.zoom.on());
+        if (wheel != null) wheel.setChecked(tools.zoom.mouse != null);
         if (upright != null) upright.setChecked(tools.upright.on());
         hud.setChecked(hudOn);
         clock.setChecked(tools.clock.on());

@@ -68,6 +68,41 @@ public class AgvnZoomTest {
     }
 
     @Test
+    public void twoFingersThatSlideTurnTheWheel() {
+        zoom.wheel = true;
+        assertEquals(WAIT, touch(DOWN, 0, 0, 1100, 300));
+        assertEquals(WAIT, touch(MORE, 1, 0, 1100, 300, 1, 1300, 320));
+        assertEquals(PICTURE, touch(MOVE, 0, 0, 1100, 330, 1, 1300, 350));
+        assertEquals("a slide has begun", 0, zoom.notches());
+        assertEquals(PICTURE, touch(MOVE, 0, 0, 1100, 490, 1, 1300, 510));
+        assertEquals("150 of 1080 points down is one notch up", 1, zoom.notches());
+        assertEquals(PICTURE, touch(MOVE, 0, 0, 1100, 40, 1, 1300, 60));
+        assertEquals("and the 10 points over count", -2, zoom.notches());
+        assertEquals("where they landed", 1200, zoom.midX(), NEAR);
+        assertEquals(310, zoom.midY(), NEAR);
+        assertEquals("nothing is enlarged", 1, zoom.scale(), 0);
+        assertEquals(PICTURE, touch(LESS, 1, 0, 1100, 40, 1, 1300, 60));
+        assertEquals(PICTURE, touch(MOVE, 0, 0, 1100, 900));
+        assertEquals("one that stays behind turns nothing", 0, zoom.notches());
+        assertEquals(PICTURE, touch(UP, 0, 0, 1100, 900));
+    }
+
+    @Test
+    public void withTheWheelATapOfTwoIsKnownFromATapOfOne() {
+        zoom.wheel = true;
+        assertEquals(WAIT, touch(DOWN, 0, 0, 1100, 300));
+        assertEquals(TAP, touch(UP, 0, 0, 1100, 300));
+        assertEquals(1, zoom.landed());
+        assertEquals(WAIT, touch(DOWN, 0, 0, 1100, 300));
+        assertEquals(WAIT, touch(MORE, 1, 0, 1100, 300, 1, 1300, 300));
+        assertEquals(WAIT, touch(LESS, 0, 0, 1100, 300, 1, 1300, 300));
+        assertEquals(TAP, touch(UP, 0, 1, 1300, 300));
+        assertEquals(2, zoom.landed());
+        assertEquals("one finger that slides is the game's", WAIT, touch(DOWN, 0, 0, 1100, 300));
+        assertEquals(GAME, touch(MOVE, 0, 0, 1100, 340));
+    }
+
+    @Test
     public void oneFingerMovesAnEnlargedPictureUpToItsEdges() {
         pinch(1200, 540, 2);
         assertEquals(WAIT, touch(DOWN, 0, 0, 1000, 500));

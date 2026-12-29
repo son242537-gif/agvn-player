@@ -160,6 +160,10 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    sáng lên. Đổi A thành một phím, cần trái thành W A S D: game nhận phím, không nhận nút cũ. Giữ nút rồi mở menu: phím
    không bị kẹt. Thoát, mở lại: vẫn như đã đổi. "Mặc định": tay cầm chạy như trước.
 5. Game Windows: đổi A và B cho nhau, cần phải thành di chuột, đảo lên xuống, kéo vùng chết lên 40%.
+6. "Hai ngón như chuột" trong menu của game Chạy nhẹ (mặc định tắt). Ren'Py: trượt hai ngón trong Lịch sử thì danh sách
+   lăn, ngoài màn truyện thì quay lại câu trước; chạm hai ngón mở menu game. Game web (Tyrano, Twine): trang lăn, chạm hai
+   ngón là chuột phải. Godot: danh sách dưới ngón lăn. Một ngón vẫn chạm, kéo như thường; phím ảo bấm cùng lúc vẫn ăn.
+   Bật thêm "Phóng to": hai ngón phóng hình. Game RPG Maker không có mục này.
 
 ## 14. Bản mới của game, mod, tệp nén, gói tải thêm
 

@@ -121,6 +121,17 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
             return false;
         }
 
+        /**
+         * True for a game whose two fingers can be a mouse's wheel and right button, as in a Windows game ("Hai ngón như
+         * chuột"). RPG Maker's games have a use of their own for them: they cancel.
+         */
+        default boolean canWheel() {
+            return false;
+        }
+
+        /** {@link AgvnZoomView.Mouse#at}. */
+        default void mouse(int action, float x, float y) {}
+
         /** True for a runner whose game can be played on an upright phone ({@link AgvnUpright}). */
         default boolean canTurn() {
             return false;
@@ -224,6 +235,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         fade = new AgvnKeysFade(keys, prefs::opacity, editor::active, prefs.fade());
         split = new AgvnTouchSplit(keys, layout);
         zoom = new AgvnZoomView(activity, true, this::waiting);
+        if (host.canWheel() && prefs.wheel(game)) zoom.mouse = host::mouse;
         hud = new AgvnLightHud(activity, host);
         hud.movable(prefs, zoom::on);
         clock = new AgvnClock(activity, prefs);
@@ -311,6 +323,13 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     /** The player is in the menu or changes the keys, and cannot play. */
     boolean waiting() {
         return menu.isOpen() || editor.active();
+    }
+
+    /** "Hai ngón như chuột", in this game. */
+    void setWheel(boolean on) {
+        prefs.setWheel(game, on);
+        zoom.mouse = on ? host::mouse : null;
+        if (on) AppUtils.showToast(activity, R.string.agvn_nc_wheel_on);
     }
 
     boolean keysShown() {

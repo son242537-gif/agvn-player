@@ -113,4 +113,6 @@
     <string name="agvn_nc_pad_to_key">ปุ่มคีย์บอร์ดหรือเมาส์</string>
     <string name="agvn_nc_pad_to_button">ปุ่มอื่นของจอย</string>
     <string name="agvn_nc_camera_flip">สลับขึ้นลง</string>
+    <string name="agvn_nc_wheel">สองนิ้วแทนเมาส์</string>
+    <string name="agvn_nc_wheel_on">เลื่อนสองนิ้วคือหมุนล้อเมาส์ แตะสองนิ้วคือคลิกขวา</string>
 </resources>

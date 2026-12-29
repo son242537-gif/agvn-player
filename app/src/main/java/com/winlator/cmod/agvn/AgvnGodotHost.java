@@ -22,6 +22,19 @@ final class AgvnGodotHost implements AgvnLightTools.Host {
     }
 
     @Override
+    public boolean canWheel() {
+        return true;
+    }
+
+    @Override
+    public void mouse(int action, float x, float y) {
+        AgvnGodotInput.send(activity.getGodot(), action, true, x, y);
+        if (action != AgvnLightActions.RIGHT_CLICK) return;
+        activity.getWindow().getDecorView().postDelayed(
+                () -> AgvnGodotInput.send(activity.getGodot(), action, false, x, y), AgvnTouchMouse.HOLD);
+    }
+
+    @Override
     public void openGameMenu() {
         AgvnGodotInput.tap(activity.getGodot(), KeyEvent.KEYCODE_ESCAPE); // ui_cancel: most PC games' menu, or "back"
     }

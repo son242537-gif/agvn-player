@@ -50,6 +50,16 @@ final class AgvnLightPrefs {
         save();
     }
 
+    /** "Hai ngón như chuột": two fingers are the wheel and the right button in this game. */
+    boolean wheel(String game) {
+        return "1".equals(props.getProperty("wheel." + game));
+    }
+
+    void setWheel(String game, boolean on) {
+        put("wheel." + game, on ? "1" : null);
+        save();
+    }
+
     /** What the player made of a gamepad's buttons in this game ({@link AgvnPadMap#format}), or null. */
     String pad(String game) {
         return props.getProperty("pad." + game);

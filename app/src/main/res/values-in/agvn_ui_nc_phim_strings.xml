@@ -113,4 +113,6 @@
     <string name="agvn_nc_pad_to_key">Tombol keyboard atau mouse</string>
     <string name="agvn_nc_pad_to_button">Tombol kontroler lain</string>
     <string name="agvn_nc_camera_flip">Balik atas-bawah</string>
+    <string name="agvn_nc_wheel">Dua jari seperti mouse</string>
+    <string name="agvn_nc_wheel_on">Geser dua jari untuk memutar roda mouse, ketuk dua jari untuk klik kanan.</string>
 </resources>

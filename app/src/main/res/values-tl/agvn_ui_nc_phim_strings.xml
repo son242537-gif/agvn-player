@@ -113,4 +113,6 @@
     <string name="agvn_nc_pad_to_key">Key ng keyboard o button ng mouse</string>
     <string name="agvn_nc_pad_to_button">Ibang button ng controller</string>
     <string name="agvn_nc_camera_flip">Baligtarin ang taas at baba</string>
+    <string name="agvn_nc_wheel">Dalawang daliri bilang mouse</string>
+    <string name="agvn_nc_wheel_on">I-slide ang dalawang daliri para paikutin ang mouse wheel, i-tap ang dalawang daliri para mag-right-click.</string>
 </resources>

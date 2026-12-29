@@ -106,6 +106,13 @@ Anh Sơn quyết định ngày 02/10/2026:
       cú bấm mỗi khi chụm. Chạm nhanh hai ngón vẫn là chuột phải; lăn chuột bằng hai ngón thì tắt mục này mới có.
     - Game Windows để "Bàn di chuột": lúc bật thì chạm đâu bấm đó, vì con trỏ có thể nằm ngoài phần đang thấy.
     - Chưa có ở KiriKiri (màn chơi đó không có menu của app).
+  - **"Hai ngón như chuột"** (29/12/2026, `AgvnZoomView.mouse`; game web không phải RPG Maker, Ren'Py, Godot): trượt hai
+    ngón là lăn chuột, chạm hai ngón là chuột phải, tại chỗ hai ngón đặt xuống, như game Windows. Mặc định tắt vì chưa thử
+    trên máy, nhớ theo từng game.
+    - Một nấc lăn là 100/720 cạnh ngắn của hình, bằng `TouchpadView`. Ngón kéo xuống là lăn lên.
+    - Lúc bật, ngón đầu tiên đợi 0,1 giây như "Phóng to bằng hai ngón"; ba ngón vẫn là của game. "Phóng to" đang bật thì hai
+      ngón là phóng.
+    - RPG Maker (MV/MZ, XP–VX Ace, 2000/2003) không có: hai ngón ở MV/MZ là Hủy của game.
   - **"Xoay dọc"** (sau bản 0.1.148, mọi game "Chạy nhẹ" trừ KiriKiri; `AgvnUpright`): cầm máy đứng, hình ở trên, phím ở
     dưới, để đọc truyện bằng một tay. Nhớ theo từng game; chưa bật thì game vẫn nằm ngang.
     - Hình rộng bằng màn hình, nằm dưới lỗ camera, giữa phần mà phím chừa ra. Trang chỉ nhận một khung có đúng tỉ lệ hình

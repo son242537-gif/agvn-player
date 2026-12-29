@@ -76,6 +76,17 @@ public class AgvnLightPrefsTest {
     }
 
     @Test
+    public void twoFingersAreAMouseOnlyWhereThePlayerAsked() {
+        AgvnLightPrefs prefs = new AgvnLightPrefs(dir);
+        assertFalse("off until a phone has shown it", prefs.wheel("/a"));
+        prefs.setWheel("/a", true);
+        assertTrue(new AgvnLightPrefs(dir).wheel("/a"));
+        assertFalse(new AgvnLightPrefs(dir).wheel("/b"));
+        prefs.setWheel("/a", false);
+        assertFalse(new AgvnLightPrefs(dir).wheel("/a"));
+    }
+
+    @Test
     public void aGamepadsButtonsAreTheGamesAndItsDeadZoneIsForAll() {
         AgvnLightPrefs prefs = new AgvnLightPrefs(dir);
         assertNull(prefs.pad("/a"));
