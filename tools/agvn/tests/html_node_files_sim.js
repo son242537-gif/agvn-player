@@ -21,8 +21,9 @@ function page(files, at = '/index.html') {
   }
   const store = {};
   const ctx = {
-    console: { warn: () => {}, error: text => errors.push(String(text)), log: () => {} }, XMLHttpRequest, setTimeout, setInterval,
-    clearInterval, document: { title: 't', getElementById: () => null }, addEventListener: () => {},
+    console: { warn: () => {}, error: text => errors.push(String(text)), log: () => {} }, XMLHttpRequest, setTimeout,
+    setInterval: (f, ms) => setInterval(f, ms).unref(), clearInterval, // the script looks for the engine for a minute
+    document: { title: 't', getElementById: () => null }, addEventListener: () => {},
     location: { pathname: encodeURI(at), origin: 'https://g1.agvn.game', href: 'https://g1.agvn.game' + at },
     localStorage: { getItem: k => k in store ? store[k] : null, setItem: (k, v) => { store[k] = v; }, removeItem: k => { delete store[k]; } },
   };
