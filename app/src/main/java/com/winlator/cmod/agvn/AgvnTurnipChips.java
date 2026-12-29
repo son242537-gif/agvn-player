@@ -64,6 +64,11 @@ final class AgvnTurnipChips {
         return true;
     }
 
+    /** Pure: {@code problem} is one that a player with {@code gpu} can report: {@link #BARS} is of one chip. */
+    static boolean reported(AgvnProblemCatalog.Problem problem, String gpu) {
+        return problem.when != null && problem.when.contains("reported") && (!BARS.equals(problem.id) || on(HINT, gpu));
+    }
+
     /** Pure: chip {@code gpu} has the fault that {@code id} mends. */
     static boolean on(String id, String gpu) {
         return gpu != null

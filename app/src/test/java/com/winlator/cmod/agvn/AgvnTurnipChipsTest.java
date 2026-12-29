@@ -50,6 +50,11 @@ public class AgvnTurnipChipsTest {
         for (AgvnProblemCatalog.Problem p : AgvnDoctorTest.catalog.all()) // offered for that problem alone
             assertEquals(p.id, p.id.equals(AgvnTurnipChips.BARS), p.fixes.contains(AgvnTurnipChips.HINT));
         assertFalse(AgvnAutoRules.FIXES.contains(AgvnTurnipChips.HINT) || AgvnAutoRules.SLOWER.contains(AgvnTurnipChips.HINT));
+        AgvnProblemCatalog.Problem bars = AgvnDoctorTest.catalog.byId(AgvnTurnipChips.BARS);
+        assertTrue(AgvnTurnipChips.reported(bars, "Adreno (TM) 740"));
+        assertFalse("not in the list, nor found in the guide", AgvnTurnipChips.reported(bars, "Adreno (TM) 830"));
+        assertTrue(AgvnTurnipChips.reported(AgvnDoctorTest.catalog.byId("report-flicker"), "Mali-G57"));
+        assertFalse("the app tells of it itself", AgvnTurnipChips.reported(AgvnDoctorTest.catalog.byId("gpu-lost"), "Adreno (TM) 740"));
     }
 
     @Test

@@ -42,6 +42,10 @@ final class AgvnReimport {
             AgvnMenuChoices.SOFT_STRETCH, AgvnTouchMode.EXTRA_POINT, AgvnTouchMode.EXTRA_HOLD,
             AgvnProfileArgs.EXTRA, AgvnProfileEnv.EXTRA, AgvnProfileLocale.EXTRA);
 
+    /** The setting of a version the app downloaded, and where the game's own version from before it is. */
+    private static final Map<String, String> BEFORE = Map.of("dxwrapperConfig", AgvnDxvk3.EXTRA_BEFORE,
+            "graphicsDriverConfig", AgvnDriverFix.EXTRA_BEFORE, AgvnFexNew.EXTRA, AgvnFexNew.EXTRA_BEFORE);
+
     private AgvnReimport() {}
 
     /** The extras of a library entry's file ("[Extra Data]", key=value), in order; empty when it is not there. */
@@ -157,6 +161,8 @@ final class AgvnReimport {
             String was = old.get(key);
             if (was != null && !was.equals(gave.get(key))) out.put(key, was);
         }
+        for (Map.Entry<String, String> e : BEFORE.entrySet()) // a downloaded version that stays knows what to go back to
+            if (out.containsKey(e.getKey()) && old.containsKey(e.getValue())) out.put(e.getValue(), old.get(e.getValue()));
         // keys the player picked are not AGVN's pick: one of AGVN's own layouts, marked so, was changed at the next start
         if (old.containsKey(AgvnLayouts.EXTRA_PROFILE) && !old.containsKey(AgvnLayouts.EXTRA_AUTO))
             out.put(AgvnLayouts.EXTRA_AUTO, "");

@@ -46,8 +46,7 @@ public final class AgvnRepairDialog {
     static List<AgvnProblemCatalog.Problem> reported(Activity a) {
         List<AgvnProblemCatalog.Problem> out = new ArrayList<>();
         for (AgvnProblemCatalog.Problem p : AgvnDoctor.catalog(a).all()) {
-            if (p.when == null || !p.when.contains("reported")) continue;
-            if (!AgvnTurnipChips.BARS.equals(p.id) || AgvnTurnipChips.on(AgvnTurnipChips.HINT, AgvnDeviceFacts.gpu(a))) out.add(p);
+            if (AgvnTurnipChips.reported(p, AgvnDeviceFacts.gpu(a))) out.add(p);
         }
         return out;
     }
