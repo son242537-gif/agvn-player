@@ -24,6 +24,8 @@
     <string name="agvn_nc_lib_env_removing">Binubura ang environment…</string>
     <string name="agvn_nc_lib_env_failed">Hindi nabura nang buo ang environment na ito. Lumabas sa tumatakbong game, saka subukan ulit.</string>
     <string name="agvn_nc_lib_move_saves_unknown">Nailipat na ang game sa “%1$s”. Hindi alam ng app kung saan nagse-save ang game na ito, kaya maaaring nasa “%2$s” pa ang mga save. Kung wala ang save mo pagbukas ng game, ibalik ang game doon.</string>
+    <string name="agvn_nc_lib_move_shared">Nasa iisang lugar ang save ng game na ito at ng “%2$s” sa environment na “%1$s”. Kapag inilipat doon ang game na ito, iisang save na ang gagamitin ng dalawa, at maaaring mapalitan ng save ng game na ito ang save ng “%2$s”. Para manatiling hiwalay ang mga save, pumili ng ibang environment.</string>
+    <string name="agvn_nc_lib_move_anyway">Ilipat pa rin</string>
     <string name="agvn_nc_lib_mode_light">Magaang Takbo</string>
     <string name="agvn_nc_lib_mode_windows">Tumatakbo sa Windows</string>
     <string name="agvn_nc_lib_played_never">Hindi pa nalalaro</string>

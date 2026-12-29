@@ -24,6 +24,8 @@
     <string name="agvn_nc_lib_env_removing">Đang xóa môi trường chạy…</string>
     <string name="agvn_nc_lib_env_failed">Chưa xóa hết được môi trường chạy này. Hãy thoát game đang chạy rồi thử lại.</string>
     <string name="agvn_nc_lib_move_saves_unknown">Đã chuyển game sang “%1$s”. App chưa rõ game này lưu save ở đâu, nên save có thể còn ở “%2$s”. Mở game mà không thấy save thì hãy chuyển game về đó.</string>
+    <string name="agvn_nc_lib_move_shared">“%2$s” ở môi trường chạy “%1$s” lưu save cùng một chỗ với game này. Nếu chuyển game này sang đó, hai game sẽ dùng chung save, và save của game này có thể thay chỗ save của “%2$s”. Muốn mỗi game giữ save riêng, hãy chọn môi trường chạy khác.</string>
+    <string name="agvn_nc_lib_move_anyway">Vẫn chuyển</string>
     <string name="agvn_nc_lib_mode_light">Chạy nhẹ</string>
     <string name="agvn_nc_lib_mode_windows">Chạy bằng Windows</string>
     <string name="agvn_nc_lib_played_never">Chưa chơi</string>

@@ -24,6 +24,8 @@
     <string name="agvn_nc_lib_env_removing">正在删除运行环境…</string>
     <string name="agvn_nc_lib_env_failed">这个运行环境没能完全删除。请先退出正在运行的游戏，再试一次。</string>
     <string name="agvn_nc_lib_move_saves_unknown">游戏已移到“%1$s”。应用不知道这个游戏的存档在哪里，存档可能还留在“%2$s”。如果打开游戏后看不到存档，请把游戏移回去。</string>
+    <string name="agvn_nc_lib_move_shared">运行环境“%1$s”里的“%2$s”和这个游戏的存档在同一个位置。把这个游戏移过去后，两个游戏会共用存档，这个游戏的存档可能会替换“%2$s”的存档。想让它们各用各的存档，请选择其他运行环境。</string>
+    <string name="agvn_nc_lib_move_anyway">仍然移动</string>
     <string name="agvn_nc_lib_mode_light">轻量运行</string>
     <string name="agvn_nc_lib_mode_windows">用 Windows 运行</string>
     <string name="agvn_nc_lib_played_never">还没玩过</string>

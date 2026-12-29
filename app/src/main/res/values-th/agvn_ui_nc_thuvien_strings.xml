@@ -24,6 +24,8 @@
     <string name="agvn_nc_lib_env_removing">กำลังลบสภาพแวดล้อม…</string>
     <string name="agvn_nc_lib_env_failed">ลบสภาพแวดล้อมนี้ได้ไม่หมด โปรดออกจากเกมที่กำลังเล่นอยู่ แล้วลองใหม่</string>
     <string name="agvn_nc_lib_move_saves_unknown">ย้ายเกมไปที่ “%1$s” แล้ว แอปไม่ทราบว่าเกมนี้เก็บเซฟไว้ที่ไหน เซฟจึงอาจยังอยู่ใน “%2$s” หากเปิดเกมแล้วไม่พบเซฟ ให้ย้ายเกมกลับไปที่นั่น</string>
+    <string name="agvn_nc_lib_move_shared">“%2$s” ในสภาพแวดล้อม “%1$s” เก็บเซฟไว้ที่เดียวกับเกมนี้ หากย้ายเกมนี้ไปที่นั่น ทั้งสองเกมจะใช้เซฟร่วมกัน และเซฟของเกมนี้อาจแทนที่เซฟของ “%2$s” หากต้องการให้แต่ละเกมมีเซฟของตัวเอง ให้เลือกสภาพแวดล้อมอื่น</string>
+    <string name="agvn_nc_lib_move_anyway">ย้ายเลย</string>
     <string name="agvn_nc_lib_mode_light">โหมดเบา</string>
     <string name="agvn_nc_lib_mode_windows">รันด้วย Windows</string>
     <string name="agvn_nc_lib_played_never">ยังไม่เคยเล่น</string>
