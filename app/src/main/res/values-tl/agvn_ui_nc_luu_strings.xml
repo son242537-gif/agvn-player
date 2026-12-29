@@ -63,6 +63,8 @@
     <string name="agvn_nc_luu_whole_web">Nasa browser ng app ang save ng mga game na ito kaya hindi pa ito naisama: %1$s</string>
     <string name="agvn_nc_luu_whole_left">Hindi pa alam ng app kung saan nagse-save ang mga game na ito, o hindi ito mabasa, kaya walang save sa file ng: %1$s</string>
     <string name="agvn_nc_luu_whole_cut">Hindi buo ang naisulat na file, baka puno na ang lalagyan. Tinanggal na ito ng app. Pumili ng ibang lalagyan at subukan ulit.</string>
+    <string name="agvn_nc_luu_whole_no_write">Hindi maisulat ang file sa napiling lalagyan. Pumili ng iba, halimbawa ang folder na Download, at subukan ulit.</string>
+    <string name="agvn_nc_luu_whole_no_read">Hindi mabuksan ang napiling file. Kopyahin ito sa storage ng phone, halimbawa sa folder na Download, at piliin ulit.</string>
     <string name="agvn_nc_luu_whole_looking">Binubuksan ang file at hinahanap ang mga game sa phone…</string>
     <string name="agvn_nc_luu_whole_not_one">Hindi ginawa ng \"I-back up ang buong library\" ang file na ito, o hindi ito buo.\n\nKung save ito ng isang game: Library → pindutin ang cover ng game → \"Saves\", saka pindutin ang \"I-import ang save\".</string>
     <string name="agvn_nc_luu_whole_is_one">Back up ito ng buong library. Buksan ito sa Settings → \"Ibalik ang buong library\".</string>
@@ -71,11 +73,13 @@
     <string name="agvn_nc_luu_whole_not_here">Wala pa sa phone ang alinman sa mga game sa file na ito: %1$s\n\nKopyahin ang mga folder ng game sa phone, halimbawa sa folder na AGVN, saka buksan ulit ang file.</string>
     <string name="agvn_nc_luu_whole_back_ask">May %1$d game sa file na ito. Nakita sa phone (%2$d): %3$s</string>
     <string name="agvn_nc_luu_whole_missing">Wala pa sa phone na ito: %1$s. Kapag nakopya na ang mga folder ng game, buksan ulit ang file na ito.</string>
-    <string name="agvn_nc_luu_whole_back_how">Idaragdag ng app ang mga game na wala pa sa library, at ibabalik ang save, cover, settings at key set na nasa file. Hindi gagalawin ang mas bagong save sa phone. Itatabi sa \"Saves\" ang mga save na mapapalitan.</string>
+    <string name="agvn_nc_luu_whole_back_how">Idaragdag ng app ang mga game na wala pa sa library, at ibabalik ang save, cover, settings at key set na nasa file. Kung nalaro mo na ang game sa phone na ito at mas bago ang save dito, hindi ito gagalawin. Itatabi sa \"Saves\" ang mga save na mapapalitan.</string>
     <string name="agvn_nc_luu_whole_other_phone">Ginawa ang file na ito sa ibang phone, kaya hindi dadalhin ang settings nito sa larawan, FPS at driver.</string>
     <string name="agvn_nc_luu_whole_back_done">Naibalik na ang %1$d game.</string>
     <string name="agvn_nc_luu_whole_newer">Mas bago ang save sa phone na ito kaysa sa file kaya hindi ito ginalaw: %1$s. Back up na sa \"Saves\" ang save mula sa file; pindutin doon ang \"Ibalik\" kung gusto mo itong gamitin.</string>
+    <string name="agvn_nc_luu_whole_over">Mas bago ang petsa ng save na nasa folder ng game, pero pinalitan na ito ng app ng save mula sa file: %1$s. Kung ang napalitang save ang huli mong nilaro: pindutin ang cover ng game → \"Saves\", saka pindutin ang \"Ibalik\" sa tabi ng \"Itinabi bago ibalik ang back up\".</string>
     <string name="agvn_nc_luu_whole_out">Hindi pa nailagay ang save sa game: %1$s. Back up ito sa \"Saves\": buksan ang game nang isang beses, saka pindutin doon ang \"Ibalik\".</string>
+    <string name="agvn_nc_luu_whole_versions">Wala sa file ang mga bersyong na-download mo para sa mga game na ito, kaya ginagamit ng app ang nasa phone na: %1$s. Kung iba ang takbo ng game kaysa dati, i-download ulit ang bersyong iyon sa settings ng game.</string>
     <string name="agvn_nc_luu_whole_failed">Hindi naibalik: %1$s</string>
     <string name="agvn_nc_luu_whole_full">Puno na ang phone</string>
     <string name="agvn_nc_luu_find_seen">Hindi pa sigurado ang app kung saan nagse-save ang game na ito. Habang naglalaro ka, dito nagsulat ang game:</string>

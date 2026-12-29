@@ -89,9 +89,7 @@ public final class AgvnWholeMake {
         List<String> web = new ArrayList<>(), left = new ArrayList<>();
         File side = new File(ctx.getCacheDir(), "agvn-whole/" + AgvnWholeCopy.SAVES);
         side.getParentFile().mkdirs();
-        OutputStream out = ctx.getContentResolver().openOutputStream(to, "wt");
-        if (out == null) throw new IOException("cannot write there");
-        AgvnWholeCopy.Writer copy = new AgvnWholeCopy.Writer(out, phone());
+        AgvnWholeCopy.Writer copy = new AgvnWholeCopy.Writer(open(ctx, to), phone());
         try (AgvnWholeCopy.Writer closed = copy) {
             File sets = InputControlsManager.getProfilesDir(ctx);
             for (Map.Entry<String, String> set : AgvnWholeKeys.of(sets).entrySet()) copy.keys(set.getKey(), set.getValue());
@@ -119,6 +117,16 @@ public final class AgvnWholeMake {
         if (!whole) throw new IOException(ctx.getString(R.string.agvn_nc_luu_whole_cut));
         return ctx.getString(R.string.agvn_nc_luu_whole_done, copy.games, Formatter.formatShortFileSize(ctx, copy.size))
                 + list(ctx, R.string.agvn_nc_luu_whole_web, web) + list(ctx, R.string.agvn_nc_luu_whole_left, left);
+    }
+
+    private static OutputStream open(Context ctx, Uri to) throws IOException {
+        try {
+            OutputStream out = ctx.getContentResolver().openOutputStream(to, "wt");
+            if (out != null) return out;
+        } catch (IOException | RuntimeException e) { // what it says is in English, and for no player
+            Log.w(TAG, "not opened: " + to, e);
+        }
+        throw new IOException(ctx.getString(R.string.agvn_nc_luu_whole_no_write));
     }
 
     /** {@code text} about {@code games} after an empty line, or "" without any. */

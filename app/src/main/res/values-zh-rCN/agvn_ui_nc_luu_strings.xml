@@ -63,6 +63,8 @@
     <string name="agvn_nc_luu_whole_web">这些游戏的存档在应用的浏览器里，暂时没能带上：%1$s</string>
     <string name="agvn_nc_luu_whole_left">应用不知道这些游戏的存档位置，或读不了，所以文件里没有它们的存档：%1$s</string>
     <string name="agvn_nc_luu_whole_cut">文件没有写完整，可能是那里空间不足。应用已删掉它。请换个位置再试。</string>
+    <string name="agvn_nc_luu_whole_no_write">无法把文件写到所选位置。请换个位置再试，例如 Download 文件夹。</string>
+    <string name="agvn_nc_luu_whole_no_read">无法打开所选文件。请把它复制到手机存储，例如 Download 文件夹，然后重新选择。</string>
     <string name="agvn_nc_luu_whole_looking">正在打开文件并在手机上查找游戏…</string>
     <string name="agvn_nc_luu_whole_not_one">这个文件不是“备份整个游戏库”生成的，或者不完整。\n\n如果是某个游戏的存档：游戏库 → 点游戏封面 →“存档”，再点“导入存档”。</string>
     <string name="agvn_nc_luu_whole_is_one">这是整个游戏库的备份。请到 设置 →“恢复整个游戏库”打开。</string>
@@ -71,11 +73,13 @@
     <string name="agvn_nc_luu_whole_not_here">手机上还没有这个文件里的任何游戏：%1$s\n\n请把游戏文件夹复制到手机，例如 AGVN 文件夹，再重新打开文件。</string>
     <string name="agvn_nc_luu_whole_back_ask">这个文件里有 %1$d 个游戏。手机上找到 %2$d 个：%3$s</string>
     <string name="agvn_nc_luu_whole_missing">这台手机上还没有：%1$s。复制好游戏文件夹后，请重新打开这个文件。</string>
-    <string name="agvn_nc_luu_whole_back_how">应用会把还没有的游戏加入游戏库，并恢复文件里的存档、封面、设置和按键方案。手机上更新的存档保持不变。被替换的存档会保留在“存档”里。</string>
+    <string name="agvn_nc_luu_whole_back_how">应用会把还没有的游戏加入游戏库，并恢复文件里的存档、封面、设置和按键方案。如果你在这台手机上玩过某个游戏，而且这里的存档更新，应用会保持不变。被替换的存档会保留在“存档”里。</string>
     <string name="agvn_nc_luu_whole_other_phone">这个文件是在另一台手机上生成的，所以那台手机的画面、FPS 和驱动设置不会带过来。</string>
     <string name="agvn_nc_luu_whole_back_done">已恢复 %1$d 个游戏。</string>
     <string name="agvn_nc_luu_whole_newer">这台手机上的存档比文件里的新，所以保持不变：%1$s。文件里的存档已作为一份备份放在“存档”里，想用的话在那里点“恢复”。</string>
+    <string name="agvn_nc_luu_whole_over">游戏文件夹里原有的存档日期更新，但应用已换成文件里的存档：%1$s。如果被替换的才是你最后玩的存档：点游戏封面 →“存档”，再在“恢复备份前保留”旁点“恢复”。</string>
     <string name="agvn_nc_luu_whole_out">存档没能放进游戏：%1$s。它已作为一份备份放在“存档”里：先打开一次游戏，再在那里点“恢复”。</string>
+    <string name="agvn_nc_luu_whole_versions">你以前为这些游戏下载的版本不在文件里，所以应用改用手机上已有的版本：%1$s。如果游戏运行和以前不同，请在游戏设置里重新下载该版本。</string>
     <string name="agvn_nc_luu_whole_failed">没能恢复：%1$s</string>
     <string name="agvn_nc_luu_whole_full">手机空间不足</string>
     <string name="agvn_nc_luu_find_seen">应用还不确定这个游戏的存档在哪里。你玩的时候，游戏写入了这些位置：</string>

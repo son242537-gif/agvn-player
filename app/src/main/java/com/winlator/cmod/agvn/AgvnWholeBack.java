@@ -51,9 +51,7 @@ public final class AgvnWholeBack {
         file.getParentFile().mkdirs();
         AgvnWholeCopy.Reader copy = null;
         try {
-            InputStream in = a.getContentResolver().openInputStream(from);
-            if (in == null) throw new IOException("cannot open the file");
-            AgvnWholeCopy.fetch(in, file);
+            AgvnWholeCopy.fetch(read(a, from), file);
             copy = AgvnWholeCopy.open(file);
             if (copy == null) throw new IOException(a.getString(R.string.agvn_nc_luu_whole_not_one));
             return new AgvnWholeBack(a, file, copy, AgvnWholeMatch.of(copy.games, places(a)));
@@ -62,6 +60,16 @@ public final class AgvnWholeBack {
             file.delete();
             throw e;
         }
+    }
+
+    private static InputStream read(Context ctx, Uri from) throws IOException {
+        try {
+            InputStream in = ctx.getContentResolver().openInputStream(from);
+            if (in != null) return in;
+        } catch (IOException | RuntimeException e) { // what it says is in English, and for no player
+            Log.w("AGVN", "not opened: " + from, e);
+        }
+        throw new IOException(ctx.getString(R.string.agvn_nc_luu_whole_no_read));
     }
 
     /** The games of the library, and those "Thêm game" finds on the phone. */
@@ -127,15 +135,17 @@ public final class AgvnWholeBack {
     }
 
     private String put() {
-        List<String> newer = new ArrayList<>(), out = new ArrayList<>(), failed = new ArrayList<>();
+        List<String> newer = new ArrayList<>(), over = new ArrayList<>(), out = new ArrayList<>(), failed = new ArrayList<>();
         int done = 0;
+        AgvnWholePut to;
         try {
-            AgvnWholePut to = new AgvnWholePut(a, copy);
+            to = new AgvnWholePut(a, copy);
             to.keySets();
             for (AgvnWholeMatch m : games) if (m.place != null) try {
                 AgvnWholePut.Saves saves = to.put(m);
                 done++;
                 if (saves == AgvnWholePut.Saves.NEWER) newer.add(m.game.name);
+                else if (saves == AgvnWholePut.Saves.OVER) over.add(m.game.name);
                 else if (saves == AgvnWholePut.Saves.OUT) out.add(m.game.name);
             } catch (Exception e) { // the others go on
                 Log.w("AGVN", "not brought back: " + m.game.name, e);
@@ -146,7 +156,9 @@ public final class AgvnWholeBack {
         }
         return a.getString(R.string.agvn_nc_luu_whole_back_done, done)
                 + AgvnWholeMake.list(a, R.string.agvn_nc_luu_whole_newer, newer)
+                + AgvnWholeMake.list(a, R.string.agvn_nc_luu_whole_over, over)
                 + AgvnWholeMake.list(a, R.string.agvn_nc_luu_whole_out, out)
+                + AgvnWholeMake.list(a, R.string.agvn_nc_luu_whole_versions, to.versions)
                 + AgvnWholeMake.list(a, R.string.agvn_nc_luu_whole_failed, failed)
                 + AgvnWholeMake.list(a, R.string.agvn_nc_luu_whole_missing, missing());
     }

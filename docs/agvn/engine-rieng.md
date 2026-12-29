@@ -152,7 +152,10 @@ Anh Sơn quyết định ngày 02/10/2026:
   - "Khôi phục cả thư viện" (`AgvnWholeBack`, `AgvnWholePut`) tìm game của file trong thư viện và trong các thư mục "Thêm game"
     tìm thấy (`AgvnWholeMatch`): đúng tên thư mục và đúng file chạy thì nhận. Tên thư mục nhiều game cùng có (`Game`), bản khác số
     phiên bản, hoặc có hai nơi giống nhau thì app hỏi. Game chưa có trên máy thì để đó: chép thư mục game sang rồi mở lại file.
-    - Save trên máy mới hơn thì giữ, save trong file thành một bản sao lưu của game. Game vừa thêm trên máy khác thì lấy save của file.
+    - Save trên máy mới hơn thì giữ, save trong file thành một bản sao lưu của game. Game vừa thêm trên máy khác thì lấy save của file
+      (ngày của file trong thư mục game có thể chỉ là ngày chép); save bị thay mà ngày mới hơn thì app nêu tên game và chỗ lấy lại.
+    - Bản DXVK, VKD3D, D7VK, FEXCore, Box64 người chơi tự tải không có trong file. Máy chưa có bản đó thì game dùng bản có sẵn, app
+      nêu tên bản cần tải lại (`AgvnWholeVersions`).
     - File làm trên máy khác thì bỏ các cài đặt tùy máy: cỡ màn hình, FPS, driver, mức chất lượng (`AgvnWholeGame.PHONE`).
 - **Nhận diện:** `GameExeResolver` đã nhận ra engine (`RENPY`, `RPGMAKER`). Cần thêm phần đọc phiên bản:
   - Ren'Py: `renpy/__init__.py` hoặc thư mục `lib/py3-*` / `lib/py2-*`.

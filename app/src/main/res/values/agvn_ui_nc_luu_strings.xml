@@ -64,6 +64,8 @@
     <string name="agvn_nc_luu_whole_web">Save của game này nằm trong trình duyệt của app nên chưa mang theo được: %1$s</string>
     <string name="agvn_nc_luu_whole_left">App chưa biết game này lưu save ở đâu, hoặc không đọc được, nên file không có save của: %1$s</string>
     <string name="agvn_nc_luu_whole_cut">File ghi ra bị thiếu, có thể vì nơi lưu hết chỗ trống. App đã bỏ file đó. Hãy chọn nơi khác rồi thử lại.</string>
+    <string name="agvn_nc_luu_whole_no_write">Không ghi được file vào chỗ đã chọn. Hãy chọn nơi khác, ví dụ thư mục Download, rồi thử lại.</string>
+    <string name="agvn_nc_luu_whole_no_read">Không mở được file đã chọn. Hãy chép file vào bộ nhớ máy, ví dụ thư mục Download, rồi chọn lại.</string>
     <string name="agvn_nc_luu_whole_looking">Đang mở file và tìm game trên máy…</string>
     <string name="agvn_nc_luu_whole_not_one">File này không phải do \"Sao lưu cả thư viện\" tạo ra, hoặc bị thiếu.\n\nNếu đây là save của một game: Thư viện → chạm bìa game → \"Save của game\", rồi bấm \"Nhập save\".</string>
     <string name="agvn_nc_luu_whole_is_one">Đây là file sao lưu của cả thư viện. Hãy vào Cài đặt → \"Khôi phục cả thư viện\" để mở nó.</string>
@@ -72,11 +74,13 @@
     <string name="agvn_nc_luu_whole_not_here">Chưa thấy game nào trong file này trên máy: %1$s\n\nHãy chép thư mục game vào máy, ví dụ vào thư mục AGVN, rồi mở lại file.</string>
     <string name="agvn_nc_luu_whole_back_ask">File này có %1$d game. Tìm thấy %2$d game trên máy: %3$s</string>
     <string name="agvn_nc_luu_whole_missing">Chưa có trên máy này: %1$s. Khi đã chép thư mục game sang, hãy mở lại file này.</string>
-    <string name="agvn_nc_luu_whole_back_how">App sẽ thêm vào thư viện những game chưa có, và lấy lại save, bìa, cài đặt, bộ phím theo file. Save trên máy mà mới hơn thì app để nguyên. Save bị thay vẫn được giữ lại trong \"Save của game\".</string>
+    <string name="agvn_nc_luu_whole_back_how">App sẽ thêm vào thư viện những game chưa có, và lấy lại save, bìa, cài đặt, bộ phím theo file. Nếu bạn đã chơi game trên máy này và save ở đây mới hơn thì app để nguyên. Save bị thay vẫn được giữ lại trong \"Save của game\".</string>
     <string name="agvn_nc_luu_whole_other_phone">File này tạo trên máy khác, nên cài đặt hình, FPS và driver của máy đó không mang sang.</string>
     <string name="agvn_nc_luu_whole_back_done">Đã khôi phục %1$d game.</string>
     <string name="agvn_nc_luu_whole_newer">Save trên máy này mới hơn trong file nên app để nguyên: %1$s. Save trong file là một bản sao lưu trong \"Save của game\", bấm \"Khôi phục\" ở đó nếu bạn muốn dùng.</string>
+    <string name="agvn_nc_luu_whole_over">Save có sẵn trong thư mục game có ngày mới hơn, nhưng app đã thay bằng save trong file: %1$s. Nếu save vừa bị thay mới là bản bạn chơi gần nhất: chạm bìa game → \"Save của game\", rồi bấm \"Khôi phục\" ở bản \"Giữ lại trước khi khôi phục\".</string>
     <string name="agvn_nc_luu_whole_out">Chưa đưa được save vào game: %1$s. Save đó là một bản sao lưu trong \"Save của game\": mở game một lần rồi bấm \"Khôi phục\" ở đó.</string>
+    <string name="agvn_nc_luu_whole_versions">Bản mà bạn từng tải cho game không có trong file, nên app dùng bản có sẵn trên máy: %1$s. Nếu game chạy khác trước, hãy tải lại bản đó trong cài đặt của game.</string>
     <string name="agvn_nc_luu_whole_failed">Không khôi phục được: %1$s</string>
     <string name="agvn_nc_luu_whole_full">Máy hết chỗ trống</string>
     <string name="agvn_nc_luu_find_seen">App chưa biết chắc game này lưu save ở đâu. Lúc bạn chơi, game có ghi vào những chỗ này:</string>

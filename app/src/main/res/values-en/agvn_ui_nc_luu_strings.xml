@@ -63,6 +63,8 @@
     <string name="agvn_nc_luu_whole_web">These games keep their saves in the app\'s browser, so the saves could not be included: %1$s</string>
     <string name="agvn_nc_luu_whole_left">The app does not know where these games keep their saves, or could not read them, so the file has no saves of: %1$s</string>
     <string name="agvn_nc_luu_whole_cut">The file was not written completely, maybe because there is no free space there. The app removed it. Choose another place and try again.</string>
+    <string name="agvn_nc_luu_whole_no_write">The file could not be written there. Choose another place, for example the Download folder, and try again.</string>
+    <string name="agvn_nc_luu_whole_no_read">The chosen file could not be opened. Copy it to the phone\'s storage, for example to the Download folder, and choose it again.</string>
     <string name="agvn_nc_luu_whole_looking">Opening the file and looking for the games on this phone…</string>
     <string name="agvn_nc_luu_whole_not_one">This file was not made by \"Back up the whole library\", or it is not complete.\n\nIf it has the saves of one game: Library → tap the game\'s cover → \"Saves\", then tap \"Import saves\".</string>
     <string name="agvn_nc_luu_whole_is_one">This is a backup of the whole library. Open it in Settings → \"Restore the whole library\".</string>
@@ -71,11 +73,13 @@
     <string name="agvn_nc_luu_whole_not_here">None of the games in this file are on this phone yet: %1$s\n\nCopy the game folders to the phone, for example to the AGVN folder, then open the file again.</string>
     <string name="agvn_nc_luu_whole_back_ask">This file has %1$d games. Found on this phone (%2$d): %3$s</string>
     <string name="agvn_nc_luu_whole_missing">Not on this phone yet: %1$s. Once you have copied the game folders, open this file again.</string>
-    <string name="agvn_nc_luu_whole_back_how">The app adds the games that are not in the library yet, and brings back the saves, covers, settings and key sets in the file. Newer saves on this phone stay as they are. Saves that are replaced are kept in \"Saves\".</string>
+    <string name="agvn_nc_luu_whole_back_how">The app adds the games that are not in the library yet, and brings back the saves, covers, settings and key sets in the file. If you have played a game on this phone and its saves here are newer, they stay as they are. Saves that are replaced are kept in \"Saves\".</string>
     <string name="agvn_nc_luu_whole_other_phone">This file was made on another phone, so that phone\'s picture, FPS and driver settings are not brought over.</string>
     <string name="agvn_nc_luu_whole_back_done">%1$d games restored.</string>
     <string name="agvn_nc_luu_whole_newer">The saves on this phone are newer than in the file, so they stay: %1$s. The saves in the file are now a backup in \"Saves\"; tap \"Restore\" there if you want them.</string>
+    <string name="agvn_nc_luu_whole_over">The saves that were in the game folder had a newer date, but the app replaced them with those in the file: %1$s. If the replaced saves are the ones you played last: tap the game\'s cover → \"Saves\", then tap \"Restore\" beside \"Kept before a backup was restored\".</string>
     <string name="agvn_nc_luu_whole_out">The saves could not be put in the game: %1$s. They are a backup in \"Saves\": open the game once, then tap \"Restore\" there.</string>
+    <string name="agvn_nc_luu_whole_versions">The versions you had downloaded for these games are not in the file, so the app uses ones already on this phone: %1$s. If a game runs differently from before, download that version again in the game\'s settings.</string>
     <string name="agvn_nc_luu_whole_failed">Could not be restored: %1$s</string>
     <string name="agvn_nc_luu_whole_full">No free space on the phone</string>
     <string name="agvn_nc_luu_find_seen">The app is not sure where this game keeps its saves. While you played, the game wrote here:</string>

@@ -14,9 +14,13 @@ import com.winlator.cmod.inputcontrols.InputControlsManager;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.function.Predicate;
 
 /**
  * Gives a game on this phone what a copy of a library has of it ({@link AgvnWholeBack}): first a card when it has none,
@@ -34,8 +38,11 @@ final class AgvnWholePut {
         PICTURES.put("banner.png", "banners/%s.png");
     }
 
-    /** What became of the saves: they are in the game, those on this phone are newer, or they could not be put there. */
-    enum Saves {IN, NEWER, OUT}
+    /**
+     * What became of the saves: they are in the game; in place of some with a newer day; those on this phone are newer and
+     * stayed; or they could not be put there.
+     */
+    enum Saves {IN, OVER, NEWER, OUT}
 
     private final Context ctx;
     private final AgvnWholeCopy.Reader copy;
@@ -44,12 +51,16 @@ final class AgvnWholePut {
     private final boolean samePhone;
     /** The numbers the key sets of the copy have here. */
     private final Map<String, Integer> keys = new HashMap<>();
+    /** The games set to a version of DXVK and the like that is not on this phone, and which ({@link AgvnWholeVersions}). */
+    final List<String> versions = new ArrayList<>();
+    private final Predicate<String> here;
 
     AgvnWholePut(Context ctx, AgvnWholeCopy.Reader copy) {
         this.ctx = ctx;
         this.copy = copy;
         made = copy.made();
         samePhone = copy.phone.equals(AgvnWholeMake.phone());
+        here = AgvnWholeVersions.here(ctx);
     }
 
     /** All key sets of the player, those no game has too. */
@@ -68,7 +79,12 @@ final class AgvnWholePut {
     Saves put(AgvnWholeMatch m) throws Exception {
         boolean card = m.place.what instanceof Shortcut;
         Shortcut s = card ? AgvnShortcutReload.of((Shortcut) m.place.what) : add(m);
-        for (Map.Entry<String, String> e : m.game.settings(samePhone).entrySet())
+        Map<String, String> settings = m.game.settings(samePhone);
+        boolean arm64ec = s.container.getWineVersion().toLowerCase(Locale.ROOT).contains("arm64ec");
+        List<String> gone = AgvnWholeVersions.fit(settings, arm64ec ? "WOWBox64" : "Box64", here,
+                s.getExtra("dxwrapperConfig"), s.container.getDXWrapperConfig());
+        if (!gone.isEmpty()) versions.add(m.game.name + " (" + String.join(", ", gone) + ")");
+        for (Map.Entry<String, String> e : settings.entrySet())
             s.putExtra(e.getKey(), e.getValue().isEmpty() ? null : e.getValue());
         int set = m.game.keys.isEmpty() ? -1 : keySet(m.game.keys, s.name);
         if (set > 0) for (Map.Entry<String, String> e : AgvnKeySets.pickExtras(set).entrySet()) s.putExtra(e.getKey(), e.getValue());
@@ -112,7 +128,7 @@ final class AgvnWholePut {
 
     /**
      * The saves of the copy into the game; those replaced are kept as ever. {@code played}: it was played on this phone, and
-     * newer saves of its own stay. Else what is in its folder came with the game, and has the day it was copied here.
+     * newer saves of its own stay. Else what is in its folder came with the game, and may have the day it was copied here.
      */
     private Saves saves(AgvnWholeGame game, Shortcut s, boolean played) throws IOException {
         File zip = new File(ctx.getCacheDir(), "agvn-whole/" + AgvnWholeCopy.SAVES);
@@ -120,21 +136,26 @@ final class AgvnWholePut {
             if (!copy.take(game, AgvnWholeCopy.SAVES, zip)) return Saves.IN; // it had none
             AgvnSaveSet now = AgvnSaveSet.ofPlaces(s);
             if (!now.isEmpty() && now.in(zip, false)) return Saves.IN; // put back once already
-            Saves done = Saves.NEWER;
-            AgvnSavePutBack back = AgvnSaveDialogs.game(s);
+            Saves done;
             try {
-                long last = back.lastPlayed(zip);
-                if (!played || last <= back.saved + 2_000) // a zip's times are coarse
-                    done = back.restore(zip, AgvnSaveDialogs.newZip(s, "truoc-khi-khoi-phuc")) > 0 || back.same ? Saves.IN : Saves.OUT;
+                done = into(AgvnSaveDialogs.game(s), zip, AgvnSaveDialogs.newZip(s, "truoc-khi-khoi-phuc"), played);
             } catch (IOException | RuntimeException e) { // a full phone
                 Log.w("AGVN", "saves not put back: " + s.name, e);
                 done = Saves.OUT;
             }
-            if (done != Saves.IN) keep(s, zip);
+            if (done == Saves.NEWER || done == Saves.OUT) keep(s, zip);
             return done;
         } finally {
             zip.delete();
         }
+    }
+
+    static Saves into(AgvnSavePutBack game, File zip, File keep, boolean played) throws IOException {
+        long last = game.lastPlayed(zip);
+        boolean newer = last > game.saved + 2_000; // a zip's times are coarse
+        if (newer && played) return Saves.NEWER;
+        if (game.restore(zip, keep) > 0) return newer ? Saves.OVER : Saves.IN;
+        return game.same ? Saves.IN : Saves.OUT;
     }
 
     /** {@code zip} is one of the game's copies from now on, of the day it was made. */

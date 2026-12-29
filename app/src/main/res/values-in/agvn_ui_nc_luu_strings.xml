@@ -63,6 +63,8 @@
     <string name="agvn_nc_luu_whole_web">Save game ini ada di browser aplikasi, jadi belum bisa ikut: %1$s</string>
     <string name="agvn_nc_luu_whole_left">Aplikasi belum tahu di mana game ini menyimpan save, atau tidak bisa membacanya, jadi file ini tidak berisi save dari: %1$s</string>
     <string name="agvn_nc_luu_whole_cut">File tidak tertulis lengkap, mungkin karena ruang di sana penuh. Aplikasi sudah membuangnya. Pilih tempat lain lalu coba lagi.</string>
+    <string name="agvn_nc_luu_whole_no_write">File tidak bisa ditulis di tempat itu. Pilih tempat lain, misalnya folder Download, lalu coba lagi.</string>
+    <string name="agvn_nc_luu_whole_no_read">File yang dipilih tidak bisa dibuka. Salin file itu ke penyimpanan ponsel, misalnya ke folder Download, lalu pilih lagi.</string>
     <string name="agvn_nc_luu_whole_looking">Membuka file dan mencari game di ponsel…</string>
     <string name="agvn_nc_luu_whole_not_one">File ini tidak dibuat oleh \"Cadangkan seluruh pustaka\", atau tidak lengkap.\n\nJika ini save satu game: Pustaka → ketuk sampul game → \"Save\", lalu ketuk \"Impor save\".</string>
     <string name="agvn_nc_luu_whole_is_one">Ini cadangan seluruh pustaka. Buka lewat Pengaturan → \"Pulihkan seluruh pustaka\".</string>
@@ -71,11 +73,13 @@
     <string name="agvn_nc_luu_whole_not_here">Belum ada game dari file ini di ponsel: %1$s\n\nSalin folder game ke ponsel, misalnya ke folder AGVN, lalu buka lagi file ini.</string>
     <string name="agvn_nc_luu_whole_back_ask">File ini berisi %1$d game. Ditemukan di ponsel (%2$d): %3$s</string>
     <string name="agvn_nc_luu_whole_missing">Belum ada di ponsel ini: %1$s. Setelah folder game disalin, buka lagi file ini.</string>
-    <string name="agvn_nc_luu_whole_back_how">Aplikasi menambahkan game yang belum ada di pustaka, lalu mengembalikan save, sampul, pengaturan, dan set tombol dari file. Save di ponsel yang lebih baru dibiarkan. Save yang diganti tetap disimpan di \"Save\".</string>
+    <string name="agvn_nc_luu_whole_back_how">Aplikasi menambahkan game yang belum ada di pustaka, lalu mengembalikan save, sampul, pengaturan, dan set tombol dari file. Jika Anda sudah memainkan game di ponsel ini dan save di sini lebih baru, save itu dibiarkan. Save yang diganti tetap disimpan di \"Save\".</string>
     <string name="agvn_nc_luu_whole_other_phone">File ini dibuat di ponsel lain, jadi pengaturan gambar, FPS, dan driver ponsel itu tidak dibawa.</string>
     <string name="agvn_nc_luu_whole_back_done">%1$d game sudah dipulihkan.</string>
     <string name="agvn_nc_luu_whole_newer">Save di ponsel ini lebih baru daripada di file, jadi dibiarkan: %1$s. Save dari file kini menjadi cadangan di \"Save\"; ketuk \"Pulihkan\" di sana jika ingin memakainya.</string>
+    <string name="agvn_nc_luu_whole_over">Save yang ada di folder game bertanggal lebih baru, tetapi aplikasi sudah menggantinya dengan save dari file: %1$s. Jika save yang diganti itu yang terakhir Anda mainkan: ketuk sampul game → \"Save\", lalu ketuk \"Pulihkan\" di samping \"Disimpan sebelum memulihkan cadangan\".</string>
     <string name="agvn_nc_luu_whole_out">Save belum bisa dimasukkan ke game: %1$s. Save itu ada sebagai cadangan di \"Save\": buka game sekali, lalu ketuk \"Pulihkan\" di sana.</string>
+    <string name="agvn_nc_luu_whole_versions">Versi yang pernah Anda unduh untuk game ini tidak ada di dalam file, jadi aplikasi memakai versi yang sudah ada di ponsel: %1$s. Jika game berjalan berbeda dari sebelumnya, unduh lagi versi itu di pengaturan game.</string>
     <string name="agvn_nc_luu_whole_failed">Tidak bisa dipulihkan: %1$s</string>
     <string name="agvn_nc_luu_whole_full">Ruang ponsel penuh</string>
     <string name="agvn_nc_luu_find_seen">Aplikasi belum yakin di mana game ini menyimpan save. Saat Anda bermain, game menulis di sini:</string>
