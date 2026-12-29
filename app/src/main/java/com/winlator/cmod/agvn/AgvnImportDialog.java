@@ -118,12 +118,13 @@ public final class AgvnImportDialog {
         String screen = AgvnKirikiriScreen.larger(eff.resolution, candidate.gameSize); // as the import writes it
         msg.append(screen != null && !screen.equals(eff.resolution) ? activity.getString(R.string.agvn_import_preview_game_size, screen)
                 : activity.getString(R.string.agvn_import_preview_resolution, screen != null ? screen : activity.getString(R.string.agvn_default_value))).append('\n');
-        msg.append(activity.getString(R.string.agvn_import_preview_controls, activity.getString(AgvnLayouts.labelRes(AgvnLayouts.kindFor(p, candidate.engine))))).append('\n');
+        msg.append(activity.getString(R.string.agvn_import_preview_controls, activity.getString(AgvnLayouts.labelRes(AgvnLayouts.kindFor(p,
+                AgvnReimport.keysOf(existing != null ? existing.engine : null, candidate.engine)))))).append('\n');
         if (AgvnRunMode.atImport(p, candidate.engine, gameDir, new File(gameDir, candidate.exe), existing != null ? existing.runner(p) : null) != null)
             msg.append(activity.getString(R.string.agvn_import_preview_html)).append('\n');
         else if (AgvnRenpyNewer.needsWindows(gameDir))
             msg.append(activity.getString(R.string.agvn_nc_renpy_newer)).append('\n');
-        if (AgvnLocale.JAPANESE.equals(AgvnLocale.forGame(p, candidate.engine, gameDir.getName(), candidate.exe,
+        if (AgvnLocale.JAPANESE.equals(AgvnReimport.locale(existing != null ? existing.locale : null, p, candidate.engine, gameDir.getName(), candidate.exe,
                 AgvnExeLanguage.of(new File(gameDir, candidate.exe)))))
             msg.append(activity.getString(R.string.agvn_import_preview_japanese)).append('\n');
         if (eff.texturePool > 0 && candidate.engine == GameExeResolver.Engine.UNREAL) {

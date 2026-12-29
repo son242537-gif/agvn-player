@@ -191,6 +191,7 @@ public final class AgvnGameImporter {
         Map<String, String> old = AgvnReimport.extras(desktopFile);
         AgvnProfile was = AgvnReimport.profile(old.get(EXTRA_PROFILE_PATH));
         Map<String, String> gave = was != null ? AgvnReimport.given(old, was, DeviceTierManager.getRules(ctx)) : Collections.emptyMap();
+        Map<String, String> former = old;
         if (old.isEmpty()) old = AgvnSavedConfig.load(AgvnSavedConfig.root(), c.gameDir, c.exe); // "Lưu hồ sơ game"
         File profileDir = new File(getProfilesRoot(), name);
         profileDir.mkdirs();
@@ -207,7 +208,7 @@ public final class AgvnGameImporter {
         Shortcut shortcut = new Shortcut(container, desktopFile);
         LaunchPresetResolver.Effective eff = LaunchPresetResolver.resolve(c.profile, tier, DeviceTierManager.getRules(ctx).preset(tier));
         for (Map.Entry<String, String> e : kept.entrySet()) shortcut.putExtra(e.getKey(), e.getValue());
-        applyProfile(shortcut, c, profileCopy, eff);
+        applyProfile(shortcut, c, profileCopy, eff, former);
         AgvnProfileControls.apply(ctx, shortcut, c.gameDir, c.profile); // the game's own .icp, when it names one
         shortcut.putExtra(EXTRA_TIER, tier.name());
         AgvnReimport.keep(shortcut, old, gave); // the player's settings, over the profile's and the tier's
@@ -305,7 +306,9 @@ public final class AgvnGameImporter {
         return kept;
     }
 
-    static void applyProfile(Shortcut shortcut, Candidate c, File profileCopy, LaunchPresetResolver.Effective eff) {
+    /** {@code former}: the extras of the card written over, empty for a new game. */
+    static void applyProfile(Shortcut shortcut, Candidate c, File profileCopy, LaunchPresetResolver.Effective eff, Map<String, String> former) {
+        boolean known = !former.isEmpty();
         AgvnProfile p = c.profile;
         String args = AgvnProfileArgs.given(p);
         shortcut.putExtra("execArgs", args);
@@ -317,7 +320,7 @@ public final class AgvnGameImporter {
         String given = AgvnProfileEnv.given(p); // what a later edit of the profile replaces (AgvnProfileEnv)
         shortcut.putExtra(AgvnProfileEnv.EXTRA, given.isEmpty() ? null : given);
         AgvnQuality.setStartFps(shortcut, AgvnFrameLock.fps(c.engine.name(), eff.fps));
-        AgvnLayouts.applyImport(shortcut, AgvnLayouts.kindFor(p, c.engine));
+        AgvnLayouts.applyImport(shortcut, AgvnLayouts.kindFor(p, AgvnReimport.keysOf(known ? former.getOrDefault(EXTRA_ENGINE, "") : null, c.engine)));
         AgvnProfileSettings.apply(shortcut, p); // the profile's "settings", over the app's own choices
         String screen = AgvnKirikiriScreen.larger(eff.resolution, c.gameSize); // a KiriKiri game plays in its window
         if (screen != null) shortcut.putExtra("screenSize", screen);
@@ -332,7 +335,7 @@ public final class AgvnGameImporter {
         shortcut.putExtra(EXTRA_ENGINE, c.engine.name());
         String language = AgvnExeLanguage.of(new File(c.gameDir, c.exe));
         shortcut.putExtra(AgvnExeLanguage.EXTRA, language.isEmpty() ? null : language);
-        shortcut.putExtra("lc_all", AgvnLocale.forGame(p, c.engine, c.gameDir.getName(), c.exe, language));
+        shortcut.putExtra("lc_all", AgvnReimport.locale(known ? former.getOrDefault("lc_all", "") : null, p, c.engine, c.gameDir.getName(), c.exe, language));
         shortcut.putExtra(AgvnProfileLocale.EXTRA, AgvnProfileLocale.record(p.locale)); // followed when edited later
         String now = shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER);
         File exe = new File(c.gameDir, c.exe);

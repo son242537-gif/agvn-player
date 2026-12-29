@@ -23,6 +23,8 @@ public final class AgvnLibraryIndex {
         final String runner;
         /** The strength it was set up for ({@link AgvnGameImporter#EXTRA_TIER}): the phone's, or one picked for this game. */
         final String tier;
+        /** The engine and the LC_ALL on the card, "" for none ({@link AgvnReimport#keysOf}, {@link AgvnReimport#locale}). */
+        String engine = "", locale = "";
         /** The card of an exe picked beside its folder's own game ({@link AgvnExeChoice#EXTRA_BESIDE}): not that game's. */
         boolean beside;
         /** The exe it starts by the player's choice ({@link AgvnExeChoice#EXTRA_CHOSEN}); null: the app's own choice. */
@@ -39,6 +41,8 @@ public final class AgvnLibraryIndex {
 
         static Existing of(Shortcut s) {
             Existing e = new Existing(s.container, s.name, s.getExtra(AgvnHtmlGame.EXTRA_RUNNER), s.getExtra(AgvnGameImporter.EXTRA_TIER));
+            e.engine = s.getExtra(AgvnGameImporter.EXTRA_ENGINE);
+            e.locale = s.getExtra("lc_all");
             e.beside = !s.getExtra(AgvnExeChoice.EXTRA_BESIDE).isEmpty();
             e.chosen = s.getExtra(AgvnExeChoice.EXTRA_CHOSEN, null);
             return e;

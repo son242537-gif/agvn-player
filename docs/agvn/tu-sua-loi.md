@@ -2536,7 +2536,8 @@ cách nhận engine lúc thêm game.
   hay tiếng Hàn thì tám engine trên không bị đặt tiếng Nhật. Game "không rõ loại" mà exe chỉ có tiếng Nhật (và tiếng
   Anh) thì được đặt tiếng Nhật. Engine đã biết khác (RPG Maker, Unity...) không theo mục này.
 - **Chỉ cho game mới thêm:** `GameExeResolver.detectEngine`, thứ được hỏi lại lúc mở game, vẫn trả "không rõ". Game đã có
-  trong thư viện giữ nguyên; muốn đổi thì bấm "Cập nhật". Đặt nhầm thì đường về là "Ngôn ngữ" trong cài đặt của game,
+  trong thư viện giữ nguyên ngôn ngữ và bộ phím, cả khi bấm "Cập nhật" hay "Đổi file chạy"; chữ ra rác thì đặt "Ngôn ngữ"
+  trong cài đặt của game, hoặc xóa mục rồi thêm lại. Đặt nhầm thì đường về là "Ngôn ngữ" trong cài đặt của game,
   hoặc `"locale": ""` trong hồ sơ.
 - **Bộ công cụ PC** nhận giống app (`agvn_profile_lib.py`, `_novel_engine`), trừ ngôn ngữ của exe.
 - **Test:** `AgvnNovelEngineTest`, `test_toolkit.py`. Chưa có game thật nào của tám engine được thử.
