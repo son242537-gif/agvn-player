@@ -315,6 +315,7 @@ public class FpsLimiterControl extends LinearLayout {
 
         XServerRendererView renderer = activity.getXServerView();
         if (renderer != null) applyEffectiveLimit(renderer);
+        com.winlator.cmod.agvn.AgvnHeatFps.chosen(renderer, chosen); // AGVN: the limit may be lower while the phone is hot
     }
 
     private void applyCurrentLimit() {

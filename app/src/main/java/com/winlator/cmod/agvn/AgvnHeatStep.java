@@ -6,7 +6,7 @@ package com.winlator.cmod.agvn;
  * 10 s. Hot: one step down, to 60, 45, 30 or 20 FPS, and no further however long it stays hot, as the game should still
  * play well. Cool for {@link #COOL_MS}: the player's own limit again. Each time it has to go down once more, the phone has
  * to stay cool twice as long before the limit comes back, so the game does not change its pace every few minutes. A limit
- * the player sets meanwhile is left alone until the game ends. Pure Java (JVM-testable).
+ * the player sets meanwhile is left alone until the game ends ({@link #chosen}). Pure Java (JVM-testable).
  */
 final class AgvnHeatStep {
     private static final int[] STEPS = {60, 45, 30, 20};
@@ -26,14 +26,23 @@ final class AgvnHeatStep {
     }
 
     /**
+     * The limit the game runs at now that the menu gives {@code limit} (0 = none) as the player's. His own one again is no
+     * change, as the menu gives it whatever he touches there: the lower one stays. Any other is his from here on, the one
+     * held for heat too.
+     */
+    int chosen(int limit) {
+        if (held == 0) return limit;
+        if (limit == own) return held;
+        held = 0;
+        leftAlone = true;
+        return limit;
+    }
+
+    /**
      * The limit the game runs at from now on (0 = none). {@code limit}: the one it runs at; {@code fps}: the frame rate it
      * reaches, -1 when not known.
      */
     int next(long nowMs, int limit, double fps, boolean hot, boolean cool) {
-        if (held > 0 && limit != held) { // the player moved "Giới hạn FPS"
-            held = 0;
-            leftAlone = true;
-        }
         if (leftAlone) return limit;
         if (held == 0) {
             int lower = hot ? below(limit, fps) : 0;
@@ -46,12 +55,12 @@ final class AgvnHeatStep {
         }
         if (!cool) coolSinceMs = -1;
         else if (coolSinceMs < 0) coolSinceMs = nowMs;
-        return cool && nowMs - coolSinceMs >= coolMs ? giveBack(limit) : limit;
+        return cool && nowMs - coolSinceMs >= coolMs ? giveBack(limit) : held;
     }
 
     /** The player's own limit, where the game does not run at it already: the phone has cooled, or the switch is off. */
     int giveBack(int limit) {
-        int back = held > 0 && limit == held ? own : limit;
+        int back = held > 0 ? own : limit;
         held = 0;
         leftAlone = false; // the switch, off and on again, starts anew
         return back;

@@ -78,7 +78,8 @@ app ghi được từ bên ngoài game cho phần này.
       báo sắp hạ xung), hoặc pin từ 45 °C.
     - Máy nguội suốt 1 phút (pin dưới 40 °C, headroom dưới 0,70) thì game trở lại mức của người chơi. Mỗi lần phải hạ
       lại, app chờ máy nguội lâu gấp đôi rồi mới trả, tới 16 phút.
-    - Mức lưu cho game không đổi. Người chơi tự đổi "Giới hạn FPS" lúc đang hạ thì app để yên tới hết lần chơi.
+    - Mức lưu cho game không đổi. Người chơi tự đổi "Giới hạn FPS" lúc đang hạ, kể cả chọn đúng mức app đang giữ, thì app
+      để yên tới hết lần chơi. Đổi thứ khác ở đó ("Khớp nhịp màn hình") thì game vẫn chạy ở mức đã hạ.
     - Game chạy mỗi khung hình một bước (`AgvnFrameLock`: GameMaker, Wolf RPG, RPG Maker tới VX Ace, SRPG Studio) không
       có công tắc này và không bao giờ bị hạ, vì cả game sẽ chậm lại.
     - `su-kien.txt` ghi mỗi lần hạ và mỗi lần trả lại, kèm nhiệt độ. **Test:** `AgvnHeatStepTest`, `AgvnHeatRulesTest`.

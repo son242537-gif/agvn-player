@@ -82,12 +82,48 @@ public class AgvnHeatStepTest {
 
     @Test
     public void aLimitThePlayerSetsIsLeftAlone() {
+        assertEquals("nothing held", 30, step.chosen(30));
         assertEquals(20, hot(0, 30));
-        assertEquals("the player wants 40", 40, hot(10 * S, 40));
+        assertEquals("the player wants 40", 40, step.chosen(40));
         assertEquals(0, step.held());
         assertEquals(40, hot(5 * MIN, 40));
         assertEquals("the switch goes off", 40, step.giveBack(40));
         assertEquals("and on again", 30, hot(6 * MIN, 40));
+    }
+
+    @Test
+    public void soIsTheHeldOneOnceThePlayerPicksIt() {
+        assertEquals(45, hot(0, 60));
+        assertEquals(45, step.chosen(45));
+        assertEquals(0, step.held());
+        assertEquals("saved and shown as 45", 45, cool(MIN, 45));
+        assertEquals("no 60 once the phone has cooled", 45, cool(3 * MIN, 45));
+        assertEquals(45, hot(4 * MIN, 45));
+        assertEquals("the switch goes off", 45, step.giveBack(45));
+    }
+
+    /** The menu gives the player's limit whatever he changes there: "Khớp nhịp màn hình" is no change of the limit. */
+    @Test
+    public void thePlayersLimitGivenAgainIsNoChange() {
+        assertEquals(45, hot(0, 60));
+        assertEquals("the lower one stays", 45, step.chosen(60));
+        assertEquals(45, step.held());
+        assertEquals("the slider on its way", 45, hot(10 * S, 80));
+        assertEquals(45, cool(MIN, 45));
+        assertEquals("cool: his own again", 60, cool(2 * MIN, 45));
+        assertEquals("hot again: lower again", 45, hot(3 * MIN, 60));
+        assertEquals("the switch goes off", 60, step.giveBack(45));
+    }
+
+    /** The step is told what the player chose; the number on the view alone does not say who wrote it. */
+    @Test
+    public void theMenuTellsTheStep() throws IOException {
+        String control = source("ui/FpsLimiterControl");
+        int save = control.indexOf("private void saveAndApply()"), after = control.indexOf("private void applyCurrentLimit()");
+        int told = control.indexOf("AgvnHeatFps.chosen(renderer, chosen)");
+        assertTrue("once it is saved and set", save > 0 && save < told && told < after);
+        assertTrue("\"Hạ FPS 20\" of the heat warning, where there is no menu",
+                source("agvn/AgvnHeatWatch").contains("AgvnHeatFps.chosen(activity.getXServerView(), LOWER_FPS)"));
     }
 
     @Test

@@ -27,6 +27,8 @@ public final class AgvnHeatFps {
     private static final String PREF = "agvn_heat_fps";
     /** The limit held for heat in the running game, for the menu; 0 = none. */
     private static volatile int held;
+    /** The running game's step, for {@link #chosen}. */
+    private static volatile AgvnHeatStep running = new AgvnHeatStep();
 
     private final XServerDisplayActivity activity;
     private final AgvnHeatStep step = new AgvnHeatStep();
@@ -34,22 +36,34 @@ public final class AgvnHeatFps {
     AgvnHeatFps(XServerDisplayActivity activity) {
         this.activity = activity;
         held = 0;
+        running = step;
     }
 
     /** One sample, on the watch's thread. {@code reading}: the temperatures, for the session's events. */
     void sample(long nowMs, boolean hot, boolean cool, String reading) {
         XServerRendererView view = activity.getXServerView();
         if (view == null) return;
-        int limit = view.getFpsLimit(), before = step.held();
         boolean on = on(activity) && fits(activity.agvnShortcut());
-        int next = on ? step.next(nowMs, limit, AgvnSlowWatch.minuteFps(), hot, cool) : step.giveBack(limit);
-        held = step.held();
-        if (next != limit) view.setFpsLimit(next);
+        int limit, next, before = held;
+        synchronized (step) {
+            limit = view.getFpsLimit();
+            next = on ? step.next(nowMs, limit, AgvnSlowWatch.minuteFps(), hot, cool) : step.giveBack(limit);
+            held = step.held();
+            if (next != limit) view.setFpsLimit(next);
+        }
         if (before == held) return;
         if (held > 0) AgvnSessionLog.event("Tự hạ FPS khi nóng: " + name(limit) + " → " + name(held) + " (" + reading + ")");
         else if (next == limit) AgvnSessionLog.event("Người chơi đổi giới hạn FPS lúc máy nóng: app để yên tới hết lần chơi");
         else AgvnSessionLog.event("Giới hạn FPS trở lại " + name(next)
                 + (on ? ", máy đã nguội (" + reading + ")" : ", người chơi tắt tự hạ khi nóng"));
+    }
+
+    /** The player's "Giới hạn FPS" as the menu gives it, on the main thread: {@code view} gets it, or the lower one held. */
+    public static void chosen(XServerRendererView view, int limit) {
+        AgvnHeatStep step = running;
+        synchronized (step) { // not in the middle of a sample
+            if (view != null) view.setFpsLimit(step.chosen(limit));
+        }
     }
 
     /** The limit now held for heat; 0 = none. */

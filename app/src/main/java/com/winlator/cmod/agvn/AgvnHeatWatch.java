@@ -123,7 +123,7 @@ public final class AgvnHeatWatch {
     private void lowerFps() {
         FpsLimiterControl control = find(activity.getWindow().getDecorView());
         if (control != null) control.setLimit(LOWER_FPS);
-        else if (activity.getXServerView() != null) activity.getXServerView().setFpsLimit(LOWER_FPS);
+        else AgvnHeatFps.chosen(activity.getXServerView(), LOWER_FPS);
         AgvnSessionLog.event("Hạ giới hạn FPS xuống " + LOWER_FPS + " từ cảnh báo nóng");
     }
 
