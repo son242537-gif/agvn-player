@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -18,8 +19,8 @@ import java.util.Properties;
  * Over a game that starts with a fix "Tự sửa lỗi" is trying ({@link AgvnRepair}): once it shows frames and has played
  * {@link #ASK_AFTER_MS} (time the app kept it stopped does not count), a bar asks whether the problem the player
  * reported is gone. "Hết lỗi rồi" keeps the fix, "Vẫn còn lỗi" puts the settings back and the next fix on (then "Mở lại
- * game ngay"), "Hỏi lần sau" asks at the next start. Not over a game that crashed: the doctor asks about that. Once per
- * start. UI thread.
+ * game ngay"), "Hỏi lần sau" asks at the next start. A player who leaves the game without an answer is asked at the
+ * library ({@link #leave}). Not over a game that crashed: the doctor asks about that. Once per start. UI thread.
  * <p>Not while the game shows nothing ({@link #waitsForFrames}): it may be loading. Immoral Bathhouse (Unity, Adreno 725,
  * 17/10/2026) drew its logo, then nothing for 2–2.5 min while its first scene loaded; asked at 45 s, the player answered
  * "Vẫn còn lỗi" to four fixes in a row, and each restart cut the load short.
@@ -30,6 +31,10 @@ public final class AgvnRepairAsk {
     static final long STILL_MS = 5_000;
     /** ... unless it has shown nothing for this long of play: frozen, or a load longer than any seen. */
     static final long FROZEN_MS = 180_000;
+    /** The value a report carries to the library whose question the player left open here. */
+    static final String OPEN = "open";
+    /** The bar asked in this session, and "Hỏi lần sau" was not pressed. */
+    private static volatile boolean open;
 
     private final XServerDisplayActivity activity;
     private final Shortcut shortcut;
@@ -47,6 +52,7 @@ public final class AgvnRepairAsk {
 
     /** Watches the game of {@code activity} when a fix is being tried on it. */
     public static void start(XServerDisplayActivity activity) {
+        open = false;
         Shortcut s = activity.agvnShortcut();
         if (s == null || AgvnRepair.trying(AgvnGoodConfig.load(activity, s)).isEmpty()) return;
         AgvnRepairAsk ask = new AgvnRepairAsk(activity, s);
@@ -92,12 +98,34 @@ public final class AgvnRepairAsk {
         String title = f != null ? f.title() : activity.getString(R.string.agvn_repair_title);
         AgvnSessionLog.event("Tự sửa lỗi: hỏi người chơi còn lỗi \"" + title + "\" không (đang thử "
                 + AgvnRepair.label(state) + ")");
+        open = true;
         AgvnWarningBar.show(activity, activity.getString(R.string.agvn_repair_ask_title, title),
                 activity.getString(R.string.agvn_repair_ask_detail, AgvnRepair.label(state)),
                 new AgvnWarningBar.Choice(R.string.agvn_repair_gone, () -> AgvnRepairDialog.gone(activity, shortcut)),
                 new AgvnWarningBar.Choice(R.string.agvn_repair_still,
                         () -> AgvnRepairDialog.still(activity, shortcut, activity::agvnExit)),
-                new AgvnWarningBar.Choice(R.string.agvn_repair_later, null));
+                new AgvnWarningBar.Choice(R.string.agvn_repair_later, () -> open = false));
+    }
+
+    /**
+     * The game ended and left no problem of its own (AgvnDoctor): the library asks what the bar asked, once for each fix,
+     * when the player went without an answer. It was asked again only over the next start, which a player whose game is
+     * still broken may never make (POCO, 29/12/2026).
+     */
+    static void leave(Context ctx, Shortcut s, Properties state) {
+        AgvnProblemCatalog.Finding f = !leftOpen(open, state, s.getExtra("lastRunAt")) ? null
+                : AgvnDoctor.catalog(ctx).finding(AgvnRepair.symptom(state), Collections.singletonMap(OPEN, "1"));
+        if (f == null) return;
+        state.setProperty(AgvnRepair.ASKED, "1");
+        AgvnGoodConfig.save(ctx, s, state);
+        AgvnDoctorStore.ask(ctx, s, f);
+        AgvnSessionLog.event("Tự sửa lỗi: người chơi thoát game mà chưa trả lời còn lỗi không: hỏi ở thư viện");
+    }
+
+    /** True when the bar's question is {@code open} about the fix still on trial, and the library has not asked it yet. */
+    static boolean leftOpen(boolean open, Properties state, String lastRunAt) {
+        return open && !AgvnRepair.trying(state).isEmpty() && AgvnRepair.ran(state, lastRunAt)
+                && !state.containsKey(AgvnRepair.ASKED);
     }
 
     /** True while the game has shown nothing for {@code stillMs} of play, under {@link #FROZEN_MS}. Pure Java. */

@@ -36,6 +36,12 @@ public final class AgvnRepairDialog {
         else symptoms(a, s, restartGame);
     }
 
+    /** At the library: did the fix on trial help? Nothing when there is none any more. */
+    static void onTrial(Activity a, Shortcut s) {
+        Properties state = AgvnGoodConfig.load(a, s);
+        if (!AgvnRepair.trying(state).isEmpty()) status(a, s, state, null);
+    }
+
     /** The problems a player can report, in the catalog's order. */
     static List<AgvnProblemCatalog.Problem> reported(Activity a) {
         List<AgvnProblemCatalog.Problem> out = new ArrayList<>();

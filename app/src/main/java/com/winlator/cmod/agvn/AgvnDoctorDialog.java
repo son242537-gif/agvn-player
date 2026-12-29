@@ -62,6 +62,7 @@ public final class AgvnDoctorDialog {
         AgvnProblemCatalog.Finding f = AgvnDoctor.catalog(a).finding(e.problem, e.params);
         if (s == null || f == null) return;
         if (f.params.containsKey(AgvnRepairEnd.UNDONE)) AgvnRepairDialog.plan(a, s, f, null); // the player's report goes on
+        else if (f.params.containsKey(AgvnRepairAsk.OPEN)) AgvnRepairDialog.onTrial(a, s); // left unanswered in the game
         else show(a, s, f);
     }
 

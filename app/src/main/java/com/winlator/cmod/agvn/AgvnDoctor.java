@@ -168,7 +168,9 @@ public final class AgvnDoctor {
         if (f == null) {
             if (timed && ev.endedByGame && ev.seconds < AgvnEvidence.GOOD_AFTER_S)
                 AgvnSessionLog.event(AgvnOwnWindow.closedSoon(ev.seconds, AgvnGameEnd.told())); // what a report can tell
-            if (keepsGood(ev, state, timed && AgvnDoctorStore.relaunchAsked(ctx, s, AgvnSessionTrack.startMs()))) {
+            boolean again = timed && AgvnDoctorStore.relaunchAsked(ctx, s, AgvnSessionTrack.startMs());
+            if (timed && !again) AgvnRepairAsk.leave(ctx, s, state); // did the fix on trial help? Left unanswered
+            if (keepsGood(ev, state, again)) {
                 AgvnGoodConfig.setGood(state, AgvnGoodConfig.asLeft(now, AgvnGoodConfig.snapshot(s)));
                 AgvnGoodConfig.save(ctx, s, state);
             }

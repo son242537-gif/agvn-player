@@ -29,6 +29,8 @@ final class AgvnRepair {
     static final String PREFIX = "report", SYMPTOM = "report", TRYING = "report.trying", LABEL = "report.label",
             TRIED = "report.tried", HAS_BEFORE = "report.before", BEFORE = "report.before.", AT = "report.at",
             TO = "report.to";
+    /** The library asked about the fix on trial once ({@link AgvnRepairAsk#leave}). */
+    static final String ASKED = "report.asked";
     /**
      * Settings the fixes change besides AgvnGoodConfig.KEYS: Đồ họa's texture pool, tier and FPS preset, Unity's own
      * quality, the runner of a "Chạy nhẹ" game, RPG Maker's frame skip, Godot for Android's renderer and touches as a
@@ -141,6 +143,7 @@ final class AgvnRepair {
         state.setProperty(LABEL, fix.label);
         state.setProperty(TO, fix.to != null ? fix.to : ""); // what it sets: did a start have it (AgvnRepairCheck)
         state.setProperty(AT, String.valueOf(System.currentTimeMillis()));
+        state.remove(ASKED);
         Set<String> tried = tried(state);
         tried.add(fix.id);
         state.setProperty(TRIED, String.join(",", tried));
@@ -148,7 +151,7 @@ final class AgvnRepair {
 
     /** No fix on trial any more; the report goes on (its settings before, the fixes tried, that one too). */
     static void stopTrying(Properties state) {
-        for (String key : new String[]{TRYING, LABEL, AT, TO}) state.remove(key);
+        for (String key : new String[]{TRYING, LABEL, AT, TO, ASKED}) state.remove(key);
     }
 
     /** Forgets the report: what was tried and the settings before it. */

@@ -306,6 +306,9 @@ app không nhìn ra chắc chắn từ hình. Với những lỗi đó, người
    - **Vẫn còn lỗi:** app trả mọi cấu hình về như trước khi thử cách đầu tiên, rồi đặt cách tiếp theo và hỏi "Mở lại
      game ngay". Hết cách: cấu hình về như cũ, app mời "Gửi nhật ký".
    - **Hỏi lần sau:** lần mở game sau app hỏi lại.
+   - **Thoát game mà chưa trả lời** (từ 29/12/2026, `AgvnRepairAsk.leave`): về thư viện app hỏi đúng câu đó, một lần cho
+     mỗi cách. Bấm "Để sau" thì lần mở game sau thanh hỏi lại. Trước đó thư viện không hỏi gì, mà game còn hỏng thì người
+     chơi có thể không mở lại nữa. Lần chơi đó để lại lỗi app nhận ra được thì app hỏi về lỗi đó, chưa hỏi câu này.
    - **Game đang không vẽ gì thì chưa hỏi (bản 0.1.50):** tới lúc hỏi mà 5 giây qua game không vẽ khung nào, có thể game
      đang tải. App chờ game vẽ lại rồi mới hỏi. Game đứng yên 3 phút liền thì app hỏi luôn (`AgvnRepairAsk.waitsForFrames`;
      thời gian app dừng game không tính). `su-kien.txt` ghi một dòng "Tự sửa lỗi: game không vẽ khung nào từ … giây (có
