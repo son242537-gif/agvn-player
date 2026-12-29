@@ -64,7 +64,6 @@
     <string name="agvn_ui_library_cover_remove">Remove custom cover art</string>
     <string name="agvn_ui_library_cover_upload">Upload new cover art</string>
     <string name="agvn_ui_library_play_count">Times played: %1$d</string>
-    <string name="agvn_ui_library_playtime">Playtime: %1$s</string>
     <string name="agvn_ui_library_not_set">Not set</string>
     <string name="agvn_ui_library_cover_not_found">No matching cover art found for %1$s. Tap the image to upload your own cover art, or rename the game so SteamGrid recognizes it.</string>
     <string name="agvn_ui_library_display_style">Choose display style</string>

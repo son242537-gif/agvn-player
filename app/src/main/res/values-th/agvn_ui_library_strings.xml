@@ -64,7 +64,6 @@
     <string name="agvn_ui_library_cover_remove">ลบภาพปกที่ตั้งเอง</string>
     <string name="agvn_ui_library_cover_upload">อัปโหลดภาพปกใหม่</string>
     <string name="agvn_ui_library_play_count">จำนวนครั้งที่เล่น: %1$d</string>
-    <string name="agvn_ui_library_playtime">เวลาเล่น: %1$s</string>
     <string name="agvn_ui_library_not_set">ยังไม่ได้ตั้ง</string>
     <string name="agvn_ui_library_cover_not_found">ไม่พบภาพปกที่ตรงกับ %1$s แตะที่ภาพเพื่ออัปโหลดภาพปกเอง หรือเปลี่ยนชื่อเกมให้ SteamGrid รู้จัก</string>
     <string name="agvn_ui_library_display_style">เลือกรูปแบบการแสดงผล</string>

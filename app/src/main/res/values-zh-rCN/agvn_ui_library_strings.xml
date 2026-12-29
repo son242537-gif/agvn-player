@@ -64,7 +64,6 @@
     <string name="agvn_ui_library_cover_remove">删除自定义封面</string>
     <string name="agvn_ui_library_cover_upload">上传新封面</string>
     <string name="agvn_ui_library_play_count">游玩次数：%1$d</string>
-    <string name="agvn_ui_library_playtime">游玩时间：%1$s</string>
     <string name="agvn_ui_library_not_set">未设置</string>
     <string name="agvn_ui_library_cover_not_found">找不到 %1$s 的匹配封面。点击图片上传自定义封面，或给游戏改名，让 SteamGrid 能识别。</string>
     <string name="agvn_ui_library_display_style">选择显示方式</string>

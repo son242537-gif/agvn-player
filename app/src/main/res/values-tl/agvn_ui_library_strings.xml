@@ -64,7 +64,6 @@
     <string name="agvn_ui_library_cover_remove">Alisin ang custom na cover art</string>
     <string name="agvn_ui_library_cover_upload">Mag-upload ng bagong cover art</string>
     <string name="agvn_ui_library_play_count">Ilang beses nilaro: %1$d</string>
-    <string name="agvn_ui_library_playtime">Oras ng paglalaro: %1$s</string>
     <string name="agvn_ui_library_not_set">Hindi pa naka-set</string>
     <string name="agvn_ui_library_cover_not_found">Walang nakitang tugmang cover art para sa %1$s. I-tap ang larawan para mag-upload ng sariling cover art, o palitan ang pangalan ng game para makilala ito ng SteamGrid.</string>
     <string name="agvn_ui_library_display_style">Pumili ng istilo ng display</string>

@@ -64,7 +64,6 @@
     <string name="agvn_ui_library_cover_remove">Hapus sampul kustom</string>
     <string name="agvn_ui_library_cover_upload">Unggah sampul baru</string>
     <string name="agvn_ui_library_play_count">Jumlah dimainkan: %1$d</string>
-    <string name="agvn_ui_library_playtime">Waktu bermain: %1$s</string>
     <string name="agvn_ui_library_not_set">Belum diatur</string>
     <string name="agvn_ui_library_cover_not_found">Sampul yang cocok untuk %1$s tidak ditemukan. Ketuk gambar untuk mengunggah sampul sendiri, atau ganti nama game agar dikenali SteamGrid.</string>
     <string name="agvn_ui_library_display_style">Pilih gaya tampilan</string>
