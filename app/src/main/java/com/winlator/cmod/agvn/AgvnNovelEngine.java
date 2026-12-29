@@ -139,14 +139,19 @@ final class AgvnNovelEngine {
 
     /**
      * For {@code now}, the places of a new version just added to {@code gameDir}: the folder its {@code old} one has saves
-     * in. Such a game makes it with its first save, and until then nothing would be copied. The old one's card may be of no
-     * known engine still ({@link #of}), so its folder {@code oldDir} is looked at as this one's.
+     * in ({@link #saves}). Such a game makes it with its first save, and until then nothing would be copied. Whatever the
+     * engine: the old one's card may be of none, and one the app knows may save elsewhere than most of its games. With a
+     * folder of another name in the new version the old saves are only told of.
      */
-    static void addSaves(List<AgvnSaveLocations.Location> old, File oldDir, List<AgvnSaveLocations.Location> now, File gameDir, String engine) {
-        File saves = is(engine) && oldDir != null && gameDir != null && saves(gameDir) == null ? saves(oldDir) : null;
+    static void addSaves(List<AgvnSaveLocations.Location> old, File oldDir, List<AgvnSaveLocations.Location> now, File gameDir) {
+        File saves = oldDir != null && gameDir != null ? saves(oldDir) : null;
         if (saves == null) return;
-        String zip = "game/" + saves.getName();
-        if (old.stream().noneMatch(place -> place.zipPath.equals(zip))) old.add(new AgvnSaveLocations.Location(saves, zip, null));
-        now.add(new AgvnSaveLocations.Location(new File(gameDir, saves.getName()), zip, null));
+        String name = "game/" + saves.getName();
+        String zip = old.stream().map(place -> place.zipPath).filter(name::equalsIgnoreCase).findFirst().orElse(null);
+        if (zip == null) old.add(new AgvnSaveLocations.Location(saves, zip = name, null));
+        String in = zip;
+        File own = saves(gameDir);
+        if ((own == null || own.getName().equalsIgnoreCase(saves.getName())) && now.stream().noneMatch(place -> place.zipPath.equals(in)))
+            now.add(new AgvnSaveLocations.Location(own != null ? own : new File(gameDir, saves.getName()), zip, null));
     }
 }

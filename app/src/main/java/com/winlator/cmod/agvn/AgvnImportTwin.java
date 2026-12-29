@@ -81,7 +81,7 @@ final class AgvnImportTwin {
         new AlertDialog.Builder(a)
                 .setTitle(R.string.agvn_dup_title)
                 .setMessage(message + "\n\n" + a.getString(R.string.agvn_nc_ver_had, twin.name, AgvnGameVersions.exeOf(twin).getName(), played(a, twin))
-                        + "\n\n" + a.getString(R.string.agvn_nc_ver_hint))
+                        + "\n\n" + a.getString(there ? R.string.agvn_nc_ver_hint : R.string.agvn_nc_ver_hint_gone))
                 .setPositiveButton(R.string.agvn_nc_ver_new, (d, w) -> {
                     c.newOf = twin;
                     proceed.run();

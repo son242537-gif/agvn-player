@@ -4958,7 +4958,10 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
     `files/agvn/new-versions.properties`).
   - Chỉ đề nghị xóa thư mục khi trong đó chỉ có game này (`AgvnOldFolder.alone`): không phải Download, Games hay gốc bộ nhớ,
     không có ảnh riêng của người chơi, không chứa hoặc nằm trong thư mục của mục khác. Còn lại chỉ đề nghị bỏ mục khỏi thư viện.
-    Save nằm trong thư mục được nén ra `AGVN-Player/Saves` trước; nén không được thì không xóa gì.
+    Save nằm trong thư mục được nén ra `AGVN-Player/Saves` trước; nén không được thì không xóa gì. Engine nào cũng tìm
+    thêm theo tên (`save`, `savedata`, `UserData`, `*.sav`..., sâu 3 cấp), vì mục cũ có thể thuộc engine app không biết. Không
+    thấy save nào ở đâu cả thì cũng chỉ đề nghị bỏ mục: save duy nhất có thể nằm trong thư mục dưới tên lạ.
+  - Không thấy save cũ để chép thì hộp "Đã thêm" nói rõ và nhắc đừng xóa bản cũ khi chưa chắc.
   - Game lưu trong trình duyệt của app: save theo sang khi nhánh "web" (save trang thành tệp) đã gộp.
   - **Test:** `AgvnNewVersionTest`. **Thử máy:** hai bản của một game mẫu, bản cũ đã đổi độ phân giải, phím, ảnh bìa và có save;
     thêm bản mới → "Đây là bản mới" → đủ các thứ trên và save; chơi rồi thoát → hộp "Xóa bản cũ?" hiện một lần.

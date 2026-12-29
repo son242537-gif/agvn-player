@@ -75,10 +75,14 @@
     <string name="agvn_nc_add_file_unread">应用暂时打不开文件“%1$s”：文件已加密、已损坏，或属于应用还读不了的类型。请找到完整的 Windows 版游戏（带 .exe 文件），再点 .exe 文件添加。</string>
     <string name="agvn_nc_ver_new">这是新版本</string>
     <string name="agvn_nc_ver_had">已有的“%1$s”：程序 %2$s，上次游玩：%3$s。</string>
-    <string name="agvn_nc_ver_hint">如果你正在添加这个游戏的新版本，请点“这是新版本”：旧版的设置、按键、封面、游玩时间和存档都会复制到新版。旧版保持原样。</string>
+    <string name="agvn_nc_ver_hint">如果你正在添加这个游戏的新版本，请点“这是新版本”：旧版的设置、按键、封面、游玩时间，以及应用找到的存档都会复制到新版。旧版保持原样。</string>
+    <string name="agvn_nc_ver_hint_gone">如果你正在添加这个游戏的新版本，请点“这是新版本”：旧版的设置、按键、封面和游玩时间都会复制到新版。应用已找不到旧文件夹，所以放在里面的存档无法复制。</string>
     <string name="agvn_nc_ver_taken">旧版的设置、按键、封面和游玩时间也已带过来。旧版仍在游戏库里。等新版运行正常后，应用会问你是否删除旧版。</string>
+    <string name="agvn_nc_ver_no_saves">应用没有找到旧版的存档可以复制。请打开新版看看存档是否齐全，没有确认之前不要删除旧版。</string>
     <string name="agvn_nc_ver_title">删除旧版？</string>
     <string name="agvn_nc_ver_ask">新版“%1$s”已正常运行。旧版“%2$s”仍在：\n%3$s\n（占用 %4$s）\n\n删除旧版会删除整个文件夹，无法恢复。请先确认新版里已有你的全部存档。</string>
+    <string name="agvn_nc_ver_ask_kept">删除之前，应用会先把在这个文件夹里找到的存档另外保存好。</string>
+    <string name="agvn_nc_ver_ask_none">应用在这个文件夹里没有找到存档。如果游戏确实把存档放在这里，删除后就会丢失。</string>
     <string name="agvn_nc_ver_card">新版“%1$s”已正常运行。要把旧版“%2$s”从游戏库移除吗？应用只移除这个条目，不会删除手机里的任何游戏文件。</string>
     <string name="agvn_nc_ver_delete">删除旧版</string>
     <string name="agvn_nc_ver_keep">保留</string>

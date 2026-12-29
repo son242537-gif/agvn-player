@@ -119,11 +119,33 @@ public class AgvnNovelEngineTest {
         assertTrue("not of an engine nobody knows", AgvnSaveLocations.inGameFolder(dir, "UNKNOWN").isEmpty());
         File next = game("data01000.arc", "PackFile    ");
         List<AgvnSaveLocations.Location> old = new ArrayList<>(), now = new ArrayList<>();
-        AgvnNovelEngine.addSaves(old, dir, now, next, "UNKNOWN");
-        assertTrue(old.isEmpty() && now.isEmpty());
-        AgvnNovelEngine.addSaves(old, dir, now, next, "BGI");
+        AgvnNovelEngine.addSaves(old, next, now, dir);
+        assertTrue("the old one has none", old.isEmpty() && now.isEmpty());
+        AgvnNovelEngine.addSaves(old, dir, now, next);
         assertEquals("a new version before its first save", 1, AgvnGameVersions.copyFolderSaves(old, now));
         assertTrue(new File(next, "SaveData/save001.dat").isFile());
+    }
+
+    @Test
+    public void aNewVersionWithAFolderForSavesOfItsOwn() throws Exception {
+        File dir = game("data.bin", ""); // of no known engine, or added before the app knew it
+        write(dir, "savedata/save001.dat", "x");
+        File empty = game("data.bin", ""), own = game("data.bin", ""), other = game("data.bin", "");
+        assertTrue(new File(empty, "savedata").mkdirs());
+        write(own, "savedata/save001.dat", "its own");
+        write(other, "save/readme.txt", "x");
+        assertEquals("put in the empty one", AgvnGameVersions.Saves.COPIED, versions(dir, empty));
+        assertTrue(new File(empty, "savedata/save001.dat").isFile());
+        assertEquals("the player is told", AgvnGameVersions.Saves.LEFT, versions(dir, own));
+        assertEquals(7, new File(own, "savedata/save001.dat").length());
+        assertEquals("the player is told", AgvnGameVersions.Saves.LEFT, versions(dir, other));
+        assertFalse(new File(other, "savedata").exists());
+    }
+
+    private static AgvnGameVersions.Saves versions(File from, File to) throws Exception {
+        List<AgvnSaveLocations.Location> old = new ArrayList<>(), now = new ArrayList<>();
+        AgvnNovelEngine.addSaves(old, from, now, to);
+        return AgvnGameVersions.saves(old, now, AgvnGameVersions.copyFolderSaves(old, now));
     }
 
     /** A 32-bit exe with one resource of {@code type} for each of {@code languages}. */

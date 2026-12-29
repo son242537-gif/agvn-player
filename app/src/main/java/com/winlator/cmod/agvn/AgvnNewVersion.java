@@ -75,6 +75,7 @@ final class AgvnNewVersion {
 
     /** What the player is told of it; {@code saves}: what is said of the saves ({@link AgvnGameVersions#copyFolderSaves}), or null. */
     static String told(Context ctx, Shortcut to, String saves) {
-        return (saves != null ? saves : ctx.getString(R.string.agvn_import_done, to.name)) + "\n\n" + ctx.getString(R.string.agvn_nc_ver_taken);
+        if (saves == null) saves = ctx.getString(R.string.agvn_import_done, to.name) + "\n\n" + ctx.getString(R.string.agvn_nc_ver_no_saves);
+        return saves + "\n\n" + ctx.getString(R.string.agvn_nc_ver_taken);
     }
 }

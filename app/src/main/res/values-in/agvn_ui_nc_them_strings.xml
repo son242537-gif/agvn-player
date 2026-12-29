@@ -75,10 +75,14 @@
     <string name="agvn_nc_add_file_unread">Aplikasi belum bisa membuka file \"%1$s\": file terkunci, rusak, atau dari jenis yang belum bisa dibaca aplikasi. Cari versi lengkap game untuk Windows (ada file .exe), lalu ketuk file .exe untuk menambahkannya.</string>
     <string name="agvn_nc_ver_new">Ini versi baru</string>
     <string name="agvn_nc_ver_had">Salinan \"%1$s\" yang sudah ada: program %2$s, terakhir dimainkan: %3$s.</string>
-    <string name="agvn_nc_ver_hint">Jika Anda menambahkan versi baru dari game ini, ketuk \"Ini versi baru\": pengaturan, tombol, sampul, waktu bermain, dan save versi lama disalin ke versi baru. Versi lama tetap seperti semula.</string>
+    <string name="agvn_nc_ver_hint">Jika Anda menambahkan versi baru dari game ini, ketuk \"Ini versi baru\": pengaturan, tombol, sampul, waktu bermain, dan save versi lama yang ditemukan aplikasi disalin ke versi baru. Versi lama tetap seperti semula.</string>
+    <string name="agvn_nc_ver_hint_gone">Jika Anda menambahkan versi baru dari game ini, ketuk \"Ini versi baru\": pengaturan, tombol, sampul, dan waktu bermain versi lama disalin ke versi baru. Aplikasi tidak lagi menemukan folder lama, jadi save di dalamnya tidak bisa disalin.</string>
     <string name="agvn_nc_ver_taken">Pengaturan, tombol, sampul, dan waktu bermain versi lama juga sudah ikut. Versi lama masih ada di pustaka. Setelah versi baru berjalan baik, aplikasi akan bertanya apakah versi lama mau dihapus.</string>
+    <string name="agvn_nc_ver_no_saves">Aplikasi tidak menemukan save versi lama untuk disalin. Buka versi baru dan periksa apakah save Anda lengkap, dan jangan hapus versi lama sebelum yakin.</string>
     <string name="agvn_nc_ver_title">Hapus versi lama?</string>
     <string name="agvn_nc_ver_ask">Versi baru \"%1$s\" sudah berjalan baik. Versi lama \"%2$s\" masih ada di:\n%3$s\n(memakai %4$s)\n\nMenghapus versi lama berarti menghapus seluruh folder ini dan tidak bisa dikembalikan. Pastikan dulu versi baru sudah punya semua save Anda.</string>
+    <string name="agvn_nc_ver_ask_kept">Save yang ditemukan aplikasi di folder ini akan disimpan terpisah sebelum dihapus.</string>
+    <string name="agvn_nc_ver_ask_none">Aplikasi tidak menemukan save di folder ini. Jika game memang menyimpan save di sana, save itu akan hilang saat dihapus.</string>
     <string name="agvn_nc_ver_card">Versi baru \"%1$s\" sudah berjalan baik. Mau mengeluarkan versi lama \"%2$s\" dari pustaka? Aplikasi hanya menghapus entri itu, tidak menghapus file game apa pun di ponsel.</string>
     <string name="agvn_nc_ver_delete">Hapus versi lama</string>
     <string name="agvn_nc_ver_keep">Simpan</string>

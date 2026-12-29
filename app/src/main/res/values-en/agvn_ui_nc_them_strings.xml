@@ -75,10 +75,14 @@
     <string name="agvn_nc_add_file_unread">The app cannot open the file \"%1$s\": it is locked, damaged, or of a kind the app cannot read yet. Get the full Windows version of the game (with an .exe file), then tap the .exe to add it.</string>
     <string name="agvn_nc_ver_new">This is a new version</string>
     <string name="agvn_nc_ver_had">The copy you have of \"%1$s\": program %2$s, last played: %3$s.</string>
-    <string name="agvn_nc_ver_hint">If you are adding a new version of this game, tap \"This is a new version\": the old version\'s settings, keys, cover, play time and saves are copied to the new one. The old version stays as it is.</string>
+    <string name="agvn_nc_ver_hint">If you are adding a new version of this game, tap \"This is a new version\": the old version\'s settings, keys, cover, play time and the saves the app finds are copied to the new one. The old version stays as it is.</string>
+    <string name="agvn_nc_ver_hint_gone">If you are adding a new version of this game, tap \"This is a new version\": the old version\'s settings, keys, cover and play time are copied to the new one. The app no longer finds the old folder, so saves that were in it cannot be copied.</string>
     <string name="agvn_nc_ver_taken">The old version\'s settings, keys, cover and play time came along too. The old version is still in the library. Once the new one has run well, the app will ask whether to delete the old one.</string>
+    <string name="agvn_nc_ver_no_saves">The app found no saves of the old version to copy. Open the new version and check that your saves are there, and don\'t delete the old one until you are sure.</string>
     <string name="agvn_nc_ver_title">Delete the old version?</string>
     <string name="agvn_nc_ver_ask">The new version \"%1$s\" has run well. The old version \"%2$s\" is still in:\n%3$s\n(it takes %4$s)\n\nDeleting the old version deletes this whole folder, and it cannot be brought back. Make sure the new version has all your saves first.</string>
+    <string name="agvn_nc_ver_ask_kept">The saves the app found in this folder are put aside before it is deleted.</string>
+    <string name="agvn_nc_ver_ask_none">The app found no saves in this folder. If the game does keep saves there, deleting it loses them.</string>
     <string name="agvn_nc_ver_card">The new version \"%1$s\" has run well. Do you want to remove the old version \"%2$s\" from the library? The app only removes that entry and deletes none of the game\'s files on the phone.</string>
     <string name="agvn_nc_ver_delete">Delete old version</string>
     <string name="agvn_nc_ver_keep">Keep it</string>

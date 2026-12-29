@@ -27,7 +27,8 @@ import java.util.Properties;
 /**
  * The version a new one took over from ({@link AgvnNewVersion}). It stays until the new one ran well, and then the player is
  * asked once whether to delete it. Its folder goes only when nothing but the game is in it ({@link AgvnOldFolder#alone}); else the card
- * alone. Its saves in the folder are zipped first, and nothing is deleted when they cannot be.
+ * alone. Its saves in the folder are zipped first, and nothing is deleted when they cannot be. With no save found
+ * anywhere the folder is left too: the only ones may be in it.
  */
 final class AgvnOldVersion {
     /** id of the new card = id of the old one | how long the game was played by then (ms). */
@@ -39,11 +40,19 @@ final class AgvnOldVersion {
     /** The old version's folder, or null when it is not to be deleted. */
     private final File folder;
     private final long size;
+    private final AgvnOldFolder.Where saves;
 
-    private AgvnOldVersion(Shortcut now, Shortcut old, File folder) {
+    private AgvnOldVersion(Shortcut now, Shortcut old, File dir) {
         this.now = now;
         this.old = old;
-        this.folder = folder;
+        AgvnOldFolder.Where found = AgvnOldFolder.Where.NOWHERE;
+        if (dir != null) try {
+            found = AgvnOldFolder.where(AgvnOldFolder.places(AgvnSaveLocations.find(old), dir), dir);
+        } catch (IOException e) {
+            Log.w("AGVN", "saves of the old version not read: " + old.name, e);
+        }
+        saves = found;
+        folder = found != AgvnOldFolder.Where.NOWHERE ? dir : null;
         size = folder != null ? AgvnOldFolder.size(folder) : 0;
     }
 
@@ -123,7 +132,8 @@ final class AgvnOldVersion {
                 .setNegativeButton(R.string.agvn_nc_ver_keep, null);
         if (folder == null) box.setMessage(a.getString(R.string.agvn_nc_ver_card, now.name, old.name))
                 .setPositiveButton(R.string.agvn_ui_library_remove_from_library, (d, w) -> remove(a));
-        else box.setMessage(a.getString(R.string.agvn_nc_ver_ask, now.name, old.name, AgvnImportTwin.where(a, folder), Formatter.formatFileSize(a, size)))
+        else box.setMessage(a.getString(R.string.agvn_nc_ver_ask, now.name, old.name, AgvnImportTwin.where(a, folder), Formatter.formatFileSize(a, size))
+                        + "\n\n" + a.getString(saves == AgvnOldFolder.Where.INSIDE ? R.string.agvn_nc_ver_ask_kept : R.string.agvn_nc_ver_ask_none))
                 .setPositiveButton(R.string.agvn_nc_ver_delete, (d, w) -> remove(a));
         box.show();
         AgvnPlayTime.DISK.execute(() -> {
@@ -149,7 +159,7 @@ final class AgvnOldVersion {
     private String removed(Context ctx) {
         File zip = null;
         if (folder != null) try {
-            zip = AgvnOldFolder.keepSaves(AgvnSaveLocations.find(old), folder, GameSaveManager.getGameDir(old), old.name);
+            zip = AgvnOldFolder.keepSaves(AgvnOldFolder.places(AgvnSaveLocations.find(old), folder), folder, GameSaveManager.getGameDir(old), old.name);
         } catch (IOException | RuntimeException e) {
             Log.w("AGVN", "old version not deleted, its saves could not be copied: " + old.name, e);
             return ctx.getString(R.string.agvn_nc_ver_failed);

@@ -148,4 +148,52 @@ public class AgvnNewVersionTest {
         }
         assertNull(AgvnOldFolder.keepSaves(Collections.singletonList(out), old, at("Saves/Rina 1"), "Rina 1"));
     }
+
+    private static final List<AgvnSaveLocations.Location> NONE = Collections.emptyList();
+
+    /** Known by its name alone: the only save of a game of no known engine went with the folder, and nothing was said. */
+    @Test
+    public void savesOfNoKnownEngineAreKeptToo() throws Exception {
+        for (String file : new String[]{"save/1.dat", "SaveData/1.dat", "Game_Data/MySaves/a/1.dat", "Rina.sav", "bin/save01.bin", "User Data/Default/x"}) {
+            File old = at(file.replace('/', '_'));
+            write(old.getName() + "/Game.exe");
+            assertEquals(AgvnOldFolder.Where.NOWHERE, AgvnOldFolder.where(AgvnOldFolder.places(NONE, old), old));
+            write(old.getName() + "/" + file);
+            List<AgvnSaveLocations.Location> places = AgvnOldFolder.places(AgvnSaveLocations.inGameFolder(old, "UNKNOWN"), old);
+            assertEquals(file, AgvnOldFolder.Where.INSIDE, AgvnOldFolder.where(places, old));
+            try (ZipFile z = new ZipFile(AgvnOldFolder.keepSaves(places, old, at("Saves/" + old.getName()), "Rina"))) {
+                assertTrue(file, z.getEntry("game/" + file) != null);
+                assertNull(z.getEntry("game/Game.exe"));
+            }
+        }
+    }
+
+    @Test
+    public void aPlaceTheAppKnowsIsZippedOnce() throws Exception {
+        File mv = at("Mv"), ace = at("Ace");
+        write("Mv/www/save/file1.rpgsave");
+        write("Ace/Save01.rvdata2");
+        write("Ace/extra.sav");
+        for (File old : new File[]{mv, ace}) {
+            List<AgvnSaveLocations.Location> known = AgvnSaveLocations.inGameFolder(old, old == mv ? "RPGMAKER_MV" : "RPGMAKER");
+            try (ZipFile z = new ZipFile(AgvnOldFolder.keepSaves(AgvnOldFolder.places(known, old), old, at("Saves/" + old.getName()), "x"))) {
+                assertEquals("with the file that says it is an export", old == mv ? 2 : 3, z.size());
+            }
+        }
+    }
+
+    @Test
+    public void theFolderIsNotOfferedWhenNoSaveWasFound() throws Exception {
+        File old = at("Rina 1");
+        write("Rina 1/Game.exe");
+        write("LocalLow/Rina/Player.log");
+        List<AgvnSaveLocations.Location> places = Collections.singletonList(new AgvnSaveLocations.Location(at("LocalLow/Rina"), "profile/Rina", null));
+        assertEquals("a log is no save", AgvnOldFolder.Where.NOWHERE, AgvnOldFolder.where(places, old));
+        write("LocalLow/Rina/1.es3");
+        assertEquals(AgvnOldFolder.Where.ELSEWHERE, AgvnOldFolder.where(places, old));
+        String code = AgvnGamePlaceTest.read("AgvnOldVersion");
+        assertTrue(code.contains("folder = found != AgvnOldFolder.Where.NOWHERE ? dir : null;"));
+        assertTrue(code.contains("keepSaves(AgvnOldFolder.places("));
+        assertTrue("said when none was copied", AgvnGamePlaceTest.read("AgvnNewVersion").contains("R.string.agvn_nc_ver_no_saves"));
+    }
 }

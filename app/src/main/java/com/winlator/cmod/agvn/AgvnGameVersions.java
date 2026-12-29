@@ -107,7 +107,7 @@ final class AgvnGameVersions {
         String more;
         try {
             List<AgvnSaveLocations.Location> old = AgvnSaveLocations.find(from), now = AgvnSaveLocations.find(to);
-            AgvnNovelEngine.addSaves(old, AgvnImportTwin.folderOf(from), now, AgvnImportTwin.folderOf(to), to.getExtra(AgvnGameImporter.EXTRA_ENGINE));
+            AgvnNovelEngine.addSaves(old, AgvnImportTwin.folderOf(from), now, AgvnImportTwin.folderOf(to));
             int copied = copyFolderSaves(old, now);
             if (AgvnRunMode.isLight(to) || !AgvnRenpySaves.any(now)) {
                 Saves saves = saves(old, now, copied);
