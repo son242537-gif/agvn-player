@@ -326,6 +326,27 @@ Thử trên POCO, một máy Mali và một máy Android 10 hoặc 11:
 - [ ] Bộ game Godot 4.x cũ (Party Me, Mii Chan): vẫn chạy bằng 4.7.2, không hỏi tải gì, log ghi `Godot Engine v4.7.2`.
 - [ ] Nếu có game 4.8 dùng Spine 4.2: cảnh Spine hiện đúng.
 
+### Khung chung cho một engine tải khi cần
+
+Ruffle, wolf-web, OnscripterYuri và Godot 4.8 đều đi theo khung này. Engine sau làm đúng chừng đó việc, không thêm khung mới:
+
+1. **Tệp:** một zip dựng bằng script trong `scripts/agvn/<engine>`, nguồn ghim SHA-256, có toàn văn giấy phép bên trong.
+   `scripts/agvn/pack-part.py` làm zip lần nào cũng ra cùng mã và in số byte với SHA-256.
+2. **Khai báo:** `AgvnParts.Part PART` trong lớp của engine, thêm vào `AgvnParts.ALL`. **Dung lượng 0 là công tắc tắt**: app
+   không mời ở đâu cả. Điền số byte và SHA-256 là bật.
+3. **Tải, giải nén, xoá zip:** `AgvnEnginePart` (`unpacked`, `bring`). Engine web lấy tệp qua `AgvnEnginePart.serve`. Engine là
+   thư viện thì có một màn chờ nhỏ ở tiến trình của app như `AgvnOnsGate`, vì màn chơi SDL không đợi tải được.
+4. **Nhận game:** `offered(engine, gameDir)` hỏi `PART.published()` trước, rồi loại game, rồi xem tệp của game có đọc được không. Gọi
+   ở `AgvnRunMode.lightFor` và `AgvnHtmlGame.redirect`; không bao giờ là lựa chọn sẵn cho game mới thêm.
+5. **Màn chơi:** tiến trình riêng, `AgvnLightTools` với một `Host`, `AgvnLightSession`, tên trong `AgvnLightDoctor.runnerName`,
+   thông báo `AgvnKeepAlive`. Save để riêng nếu định dạng khác Windows (`AgvnRunMode.savesApart`).
+6. **Giấy phép:** một mục trong `LICENSES.md`, một dòng trong sáu tệp `licenses*.html`.
+
+`dang-ban-cap-nhat.ps1` không đăng bản app nào mời tải một gói mà `thanh-phan-1` chưa có. Từ 29/12/2026 nó xem cả các gói khai báo
+trong lớp của engine; trước đó chỉ xem Proton, FEX, Wine Mono và Ren'Py. `AgvnEnginePartsTest` giữ các điểm 2, 4 và script khớp nhau.
+
+Engine nào nên làm tiếp: [`engine-rieng.md`](./engine-rieng.md), mục "Game truyện Nhật khác".
+
 ## Việc anh Sơn cần làm trước khi bật
 
 **Từ 02/12/2026 có thêm Proton 11**, một thành phần không bao giờ gói trong APK ([`proton-11.md`](./proton-11.md)).

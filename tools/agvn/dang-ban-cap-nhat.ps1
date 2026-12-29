@@ -152,6 +152,16 @@ if (-not $DryRun) {
     if ((Select-String -Path 'scripts\agvn\pins.txt' -Pattern '^renpy86_part_sha256=' -Quiet) -and $parts -notmatch 'renpy-8\.6\.2-arm64\.zip') {
         Stop-With "Release thanh-phan-1 chưa có tệp renpy-8.6.2-arm64.zip, mà bản này mời người chơi tải Ren'Py 8.6.2 từ đó. Xem mục Ren'Py 8.6.2 trong docs\agvn\engine-rieng.md, rồi chạy lại script."
     }
+    # An engine or a sound bank that has its size in its own class (AgvnOnsGame, AgvnMidiSound...; 0: not published, and
+    # the app does not offer it). AgvnNewParts has switches instead, looked through above
+    foreach ($java in Get-ChildItem app\src\main\java\com\winlator\cmod\agvn\Agvn*.java -Exclude AgvnNewParts.java) {
+        foreach ($m in [regex]::Matches((Get-Content -Encoding UTF8 -Raw $java.FullName), 'new AgvnParts\.Part\([^;]*?"(?:[^"/;]*/)?([^"/; ]+\.\w+)",\s*[1-9][\d_]*L?,')) {
+            $part = $m.Groups[1].Value
+            if ($parts -notmatch [regex]::Escape($part)) {
+                Stop-With "Release thanh-phan-1 chưa có tệp $part, mà bản này mời người chơi tải nó ($($java.Name)). Cách đưa lên: docs\agvn\thanh-phan-tai-khi-can.md. Xong thì chạy lại script."
+            }
+        }
+    }
 }
 $defaultNotes = "docs\agvn\release\ghi-chu-phat-hanh-v$name.txt"
 if ($NotesFile) { $Notes = (Get-Content -Encoding UTF8 -Raw -ErrorAction Stop $NotesFile).Trim() }

@@ -1015,6 +1015,30 @@ cùng WebView với game HTML. Windows vẫn là cách chạy mặc định: ng�
 - **Đã thử trên máy tính:** trang chạy trong trình duyệt thật với một engine giả (`wolf_cases.js`): bộ nhớ chung, đọc tệp, phím, save.
   **Chưa thử với engine thật.**
 
+## Game truyện Nhật khác: kế hoạch từng engine (29/12/2026, chưa làm engine nào)
+
+App nhận ra chín loại: Siglus từ trước, tám loại kia từ nhánh `agvn/p142-them-game` (`AgvnNovelEngine`). Cả chín đang chạy bằng
+Windows, đã có sẵn tiếng Nhật và phím đọc truyện. Trong 360 sổ của nhóm có 2 game Artemis, 1 YU-RIS, 1 AliceSoft, không có game
+nào của các loại khác. Vì vậy **chưa dựng engine nào**; bảng này để khi cần thì biết lấy gì.
+
+| Loại | Engine mã mở (xem ngày 29/12/2026) | Giấy phép | Android | Khi cần thì |
+|---|---|---|---|---|
+| AliceSoft, tệp `.ald`, `System40.ini` | `kichikuou/xsystem35-sdl2` 2.21.0; dự án ghi 68 trong 80 game chạy trọn | GPL 2 hoặc mới hơn | có, từ Android 5, SDL3 | **làm trước:** chín nhất. Dự án nhận game bằng tệp nén hoặc ảnh đĩa, app phải chỉ thẳng thư mục game |
+| AliceSoft, tệp `.afa`, `AliceStart.ini` | `nunuhara/xsystem4` 1.0.0; 56 trong 81 game, không có game sau Rance X | GPL 2 hoặc mới hơn | không nhắc tới | để Windows |
+| YU-RIS | `NotFaceGUI/yuris-kernel` 0.6.2 | GPL 3 hoặc mới hơn | có, Android 7, thư viện `.so` với vỏ Java mỏng, phim qua FFmpeg | **làm thứ hai:** save ở `save/` trong thư mục game, thử xem có dùng chung với Windows được không |
+| Artemis | `SIRENA-Core/artemis-compat`, chưa có bản phát hành | GPL 3 | dựng ra `libartemis.so` cho arm64 | đợi bản phát hành đầu tiên; nhóm gặp loại này nhiều nhất |
+| Siglus, RealLive | `xmoezzz/siglus_rs` 1.1.0 | MPL 2 | có arm64 | khi có game thật. Game Siglus có khoá: engine tự dò khoá, đo xem mất bao lâu trên điện thoại |
+| BGI | `xmoezzz/ethornell-rs`, `Cytlan/openbgi` (gắn vào exe, vẫn cần Windows) | chưa xem | chưa rõ | để Windows |
+| CatSystem2 | `Alphaly2K/KatzeSystem2` và vài dự án nhỏ, chưa cái nào nói chạy trọn game | chưa xem | chưa rõ | để Windows |
+| Majiro | `luoyily/Re_Majiro_` | chưa xem | chưa rõ | để Windows |
+| LiveMaker | `GeMu404/livenyan`, cho Linux | chưa xem | không | để Windows |
+
+- **Thế nào là cần thật:** ít nhất ba game khác nhau của cùng một loại mà khách hỏi tới hoặc nhóm nhận làm, và Windows chạy chậm
+  hay lỗi. Ba game đó cũng là ba game để thử.
+- **Giữ đường Windows:** người chơi tự chọn "Chạy nhẹ" trong "Cách chạy", app không tự chọn. Bản dịch nằm trong exe hay DLL thì
+  engine ngoài không thấy, game hiện chữ gốc hoặc dừng: app phải nói trước điều này, như với NScripter.
+- **Cách làm một gói:** [`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md), mục "Khung chung cho một engine tải khi cần".
+
 ## Game Flash bằng Ruffle (29/12/2026, đang tắt)
 
 Game là tệp `.swf` chạy ở "Chạy nhẹ" bằng Ruffle 0.8.0, gói web tự đặt của dự án đó, trong cùng WebView với game HTML. Ruffle
