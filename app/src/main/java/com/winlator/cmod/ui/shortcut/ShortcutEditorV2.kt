@@ -81,6 +81,7 @@ import com.winlator.cmod.R
 import com.winlator.cmod.ShortcutsFragment
 import com.winlator.cmod.XrActivity
 import com.winlator.cmod.XServerDisplayActivity
+import com.winlator.cmod.agvn.AgvnSaveDialogs
 import com.winlator.cmod.agvn.AgvnSaveRestore
 import com.winlator.cmod.agvn.AgvnScreenSize
 import com.winlator.cmod.box64.Box64PresetManager
@@ -747,15 +748,7 @@ private fun ShortcutGameSavesCard(s: ShortcutEditorStateV2, context: Context) {
                             busy = true
                             message = context.getString(R.string.agvn_ui_library_backing_up)
                             scope.launch {
-                                val result = withContext(Dispatchers.IO) {
-                                    GameSaveManager.backup(s.shortcut, false)
-                                }
-                                message = when {
-                                    result.ok && result.wholeProfile ->
-                                        context.getString(R.string.agvn_ui_library_backup_done_whole_game, result.fileCount)
-                                    result.ok -> context.getString(R.string.agvn_ui_library_backup_done, result.fileCount)
-                                    else -> context.getString(R.string.agvn_ui_library_backup_failed, result.error ?: context.getString(R.string.agvn_ui_library_unknown_error))
-                                }
+                                message = withContext(Dispatchers.IO) { AgvnSaveDialogs.backUp(context, s.shortcut) }
                                 refreshKey++
                                 busy = false
                             }

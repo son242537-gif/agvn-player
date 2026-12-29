@@ -37,11 +37,18 @@ final class AgvnSaveLocations {
         /** Where the files go in an exported zip: "game/...", "profile/..." or a folder of {@link AgvnRenpySaves}. */
         final String zipPath;
         final Pattern files;
+        /** False for a folder that is only called much like the game ({@link AgvnSaveOwners#keep}). */
+        final boolean sure;
 
         Location(File dir, String zipPath, Pattern files) {
+            this(dir, zipPath, files, true);
+        }
+
+        Location(File dir, String zipPath, Pattern files, boolean sure) {
             this.dir = dir;
             this.zipPath = zipPath;
             this.files = files;
+            this.sure = sure;
         }
 
         boolean takes(String name) {
@@ -63,8 +70,10 @@ final class AgvnSaveLocations {
         if (gameDir != null && "RENPY".equals(engine)) AgvnRenpySaves.add(out, gameDir,
                 AgvnRenpyGame.publicDir(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), gameDir), AgvnRunMode.isLight(shortcut));
         File profile = new File(shortcut.container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
-        for (String rel : inProfile(exe, gameDir, engine, GameSaveManager.getSaveRoots(shortcut)))
-            out.add(new Location(new File(profile, rel), "profile/" + rel, null));
+        List<String> found = GameSaveManager.getSaveRoots(shortcut);
+        List<String> sure = found.isEmpty() ? found : AgvnSaveOwners.of(shortcut).keep(found);
+        for (String rel : inProfile(exe, gameDir, engine, found))
+            out.add(new Location(new File(profile, rel), "profile/" + rel, null, !found.contains(rel) || sure.contains(rel)));
         return out;
     }
 

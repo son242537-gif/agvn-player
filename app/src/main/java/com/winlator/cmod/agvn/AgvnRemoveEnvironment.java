@@ -12,18 +12,12 @@ import com.winlator.cmod.ShortcutsFragment;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.container.Shortcut;
-import com.winlator.cmod.core.GameSaveManager;
-import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 import java.util.stream.Collectors;
 
 /**
@@ -124,22 +118,15 @@ public final class AgvnRemoveEnvironment {
     /** True when {@code s} has saves in its environment, or may have some there: the app does not know its places. */
     static boolean hasSaves(Shortcut s) {
         try {
-            List<AgvnSaveLocations.Location> places = AgvnSaveLocations.find(s);
-            if (places.isEmpty() && AgvnRunMode.isLight(s)) return false; // a web game: in the app's own browser
-            return within(places, s.container.getRootDir()) || !prefs(s).isEmpty();
+            return AgvnSaveSet.of(s).anyIn(s.container.getRootDir());
         } catch (IOException | RuntimeException e) {
             Log.w(TAG, "saves not read: " + s.name, e);
             return true; // it may
         }
     }
 
-    /**
-     * True when a save lies in one of {@code places} within the environment {@code root}. For a game whose places are not
-     * known, any file in the Windows user folder may be one, and {@link GameSaveManager#backup} copies all of it.
-     */
+    /** True when a save lies in one of {@code places} within the environment {@code root}. */
     static boolean within(List<AgvnSaveLocations.Location> places, File root) {
-        if (places.isEmpty()) places = Collections.singletonList(
-                new AgvnSaveLocations.Location(new File(root, ".wine/drive_c/users/" + ImageFs.USER), "profile", null));
         for (AgvnSaveLocations.Location place : places)
             if (AgvnProfileValidator.isInside(place.dir, root) && holds(place, place.dir)) return true;
         return false;
@@ -150,15 +137,9 @@ public final class AgvnRemoveEnvironment {
         if (files != null) for (File f : files) {
             if (!f.isDirectory()) {
                 if (place.takes(f.getName())) return true;
-            } else if (place.files == null && !f.getName().matches("Microsoft|Temp|CrashDumps|Desktop") && holds(place, f)) return true;
+            } else if (place.files == null && holds(place, f)) return true;
         }
         return false;
-    }
-
-    /** What a Unity game keeps in the environment's registry. */
-    private static List<String> prefs(Shortcut s) throws IOException {
-        String key = AgvnSaveDialogs.prefsKey(s);
-        return key != null ? AgvnSavePrefs.read(new File(s.container.getRootDir(), ".wine/user.reg"), key) : Collections.emptyList();
     }
 
     private void keep() {
@@ -170,20 +151,12 @@ public final class AgvnRemoveEnvironment {
 
     /** The saves of {@code s} as "Xuất save" zips them, in the folder where "Bản lưu" of a game with its name looks. */
     private static boolean copied(Shortcut s) {
-        File dir = GameSaveManager.getGameDir(s);
-        String stamp = new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new Date());
-        File zip = new File(dir, dir.getName() + "_save_" + stamp + ".zip");
         try {
-            List<AgvnSaveLocations.Location> places = AgvnSaveLocations.find(s);
-            List<String> prefs = prefs(s);
-            if (places.isEmpty() && prefs.isEmpty()) return GameSaveManager.backup(s, false).ok;
-            dir.mkdirs();
-            if (AgvnSaveTransfer.export(places, prefs, s.name, zip) > 0) return true;
+            return AgvnSaveSet.of(s).write(AgvnSaveDialogs.newZip(s, "save")) > 0;
         } catch (IOException | RuntimeException e) {
             Log.w(TAG, "saves not copied: " + s.name, e);
+            return false;
         }
-        zip.delete(); // not whole
-        return false;
     }
 
     /** The cards first, each with its home-screen icon and what "Tự sửa lỗi" noted of it; then the folder. */

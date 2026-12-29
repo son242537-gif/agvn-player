@@ -42,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
+import com.winlator.cmod.agvn.AgvnSaveDialogs
 import com.winlator.cmod.agvn.AgvnSaveRestore
 import com.winlator.cmod.container.Shortcut
 import com.winlator.cmod.core.GameSaveManager
@@ -228,16 +229,8 @@ private fun GameSavesPanel(shortcut: Shortcut, onClose: () -> Unit) {
                                 busy = true
                                 message = context.getString(R.string.agvn_ui_library_backing_up)
                                 scope.launch {
-                                    val result = withContext(Dispatchers.IO) {
-                                        GameSaveManager.backup(shortcut, false)
-                                    }
+                                    message = withContext(Dispatchers.IO) { AgvnSaveDialogs.backUp(context, shortcut) }
                                     refreshLatest()
-                                    message = when {
-                                        result.ok && result.wholeProfile ->
-                                            context.getString(R.string.agvn_ui_library_backup_done_whole, result.fileCount)
-                                        result.ok -> context.getString(R.string.agvn_ui_library_backup_done, result.fileCount)
-                                        else -> context.getString(R.string.agvn_ui_library_backup_failed, result.error ?: context.getString(R.string.agvn_ui_library_unknown_error))
-                                    }
                                     busy = false
                                 }
                             }

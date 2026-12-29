@@ -10,7 +10,7 @@
     <string name="agvn_nc_luu_restore_older">\n\n注意：当前存档比备份更新。</string>
     <string name="agvn_nc_luu_restore_strangers">\n\n同一运行环境中其他游戏的存档也可能回到当时的状态。</string>
     <string name="agvn_nc_luu_unsure">应用不确定这个备份里有没有本游戏的存档，所以游戏里的存档可能不会变。</string>
-    <string name="agvn_nc_luu_unsure_folder">\n\n这个游戏把存档保存在自己的文件夹里，“立即备份”不包含那个文件夹。要备份它的存档，请点游戏上的 ⋮，再选择“导出存档”。</string>
+    <string name="agvn_nc_luu_unsure_folder">\n\n这个游戏把存档放在自己的文件夹里，而这个备份里没有那个文件夹。</string>
     <string name="agvn_nc_luu_restore_kept">\n\n被替换的存档已保留。要取回，请点“恢复”，再选择“取回被替换的存档”。</string>
     <string name="agvn_nc_luu_restore_none">这个备份里没有本游戏的存档，所以没有做任何更改。</string>
     <string name="agvn_nc_luu_same">里面的存档与当前存档完全相同，所以没有做任何更改。</string>
@@ -23,4 +23,6 @@
     <string name="agvn_nc_luu_import_zip">\n\n如果有“立即备份”或“导出存档”生成的 .zip 文件，可以直接选择。</string>
     <string name="agvn_nc_luu_light_only">在轻量运行中创建的存档只能在轻量运行中打开，而“%1$s”现在用 Windows 运行。想接着玩这些存档：游戏库 → 长按游戏 → “运行方式”，然后选择轻量运行。</string>
     <string name="agvn_nc_luu_prefs_left">注意：这个游戏可能把部分进度保存在 Windows 设置里。应用找不到这部分，所以没有一起带上。</string>
+    <string name="agvn_nc_luu_copied">存档已备份（%1$s）。</string>
+    <string name="agvn_nc_luu_guess">\n\n注意：应用还不知道这个游戏的存档位置，所以复制了游戏可能写入的文件。</string>
 </resources>

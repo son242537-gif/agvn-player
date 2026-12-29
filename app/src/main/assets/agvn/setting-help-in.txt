@@ -337,9 +337,9 @@ Vì sao chỉnh: Ganti hanya saat game Anda tertutup sendiri saat dibuka atau me
 Chỉnh thế nào: Sebaiknya biarkan auto (default). Jika game error seperti di atas, coba berurutan dmabuf, ahb, opaque; jika tidak membaik, kembalikan ke auto.
 
 [Lưu game]
-Là gì: Mengaktifkan pencadangan save (progres main) khusus untuk game ini. Aplikasi mencari folder save di drive Windows virtual dan menyimpan salinannya ke folder AGVN-Player/Saves.
+Là gì: Mengaktifkan cadangan save (progres game) khusus untuk game ini. Aplikasi mencari save game dan menyimpan salinannya di folder AGVN-Player/Saves.
 Vì sao chỉnh: Sebaiknya aktifkan sebelum menghapus game, memasang ulang aplikasi, mengganti lingkungan, atau mencoba pengaturan aneh, agar progres tidak hilang.
-Chỉnh thế nào: Ketuk “Cadangkan sekarang” untuk menyimpan. Ketuk “Pulihkan” untuk kembali ke cadangan terbaru: aplikasi bertanya dulu dan menyimpan save yang sekarang, jadi masih bisa ditukar lagi. Game yang menyimpan save langsung di folder game (seperti banyak game RPG Maker) tidak dicadangkan oleh ini.
+Chỉnh thế nào: Ketuk “Cadangkan sekarang” untuk menyimpan. Ketuk “Pulihkan” untuk kembali ke cadangan terbaru: aplikasi bertanya dulu dan menyimpan save yang sekarang, jadi masih bisa ditukar lagi.
 
 [Lọc texture]
 Là gì: Cara memperbesar gambar game agar pas di layar ponsel. Tidak mengubah kualitas gambar permukaan (texture) di dalam game. Perender EGL hanya punya Bilinear dan Titik terdekat.

@@ -6,6 +6,8 @@ import com.winlator.cmod.core.GameSaveManager;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -35,6 +37,10 @@ public final class AgvnSaveBackups {
      */
     private static final Pattern STRAYS = Pattern.compile("agvn-save\\.txt|(?:game|profile|registry|renpy[78])/.*");
 
+    /** As many of the {@link #KEPT} ones stay, and all of the last week: by then a wrong import has been seen. */
+    private static final int KEPT_STAY = 5;
+    private static final long WEEK_MS = 7 * 24 * 3_600_000L;
+
     /** What is known to lie in that folder, for names that a backup made on Android 9 or 10 cut short ({@link #path}). */
     private static final String[] TOPS = {"AppData/", "Documents/", "Saved Games/", "Desktop/", "Temp/", "game/", "profile/",
             "registry/", AgvnSaveTransfer.MARKER};
@@ -58,6 +64,15 @@ public final class AgvnSaveBackups {
      */
     static boolean newer(File kept, long saved, long last) {
         return last > (kept.getName().contains("_truoc-khi-chuyen_") ? saved + 2_000 : kept.lastModified() + 60_000);
+    }
+
+    /** Deletes the oldest saves that were kept as others took their place; there was no end to them. */
+    static void tidy(File dir) {
+        File[] kept = dir.listFiles((d, name) -> KEPT.matcher(name).matches());
+        if (kept == null) return;
+        Arrays.sort(kept, Comparator.comparingLong(File::lastModified).reversed());
+        for (int i = KEPT_STAY; i < kept.length; i++)
+            if (System.currentTimeMillis() - kept[i].lastModified() > WEEK_MS) kept[i].delete();
     }
 
     private static File newest(File dir, Pattern names) {
@@ -100,6 +115,11 @@ public final class AgvnSaveBackups {
                 return rel == null || stray(rel) ? null : AgvnSavePutBack.PROFILE + rel;
             }
         };
+    }
+
+    /** False for a file of the Windows user folder that surely is no save: Windows' own, or left by an old restore. */
+    static boolean mayBeSave(String rel) {
+        return !NOT_SAVES.matcher(rel).matches() && !stray(rel);
     }
 
     /** True for a file of the Windows user folder that an old restore left there ({@link #STRAYS}). */

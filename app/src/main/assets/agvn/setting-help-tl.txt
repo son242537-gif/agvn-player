@@ -337,9 +337,9 @@ Vì sao chỉnh: Palitan lang kapag kusang nagsasara ang game mo pagbukas o haba
 Chỉnh thế nào: Hayaan sa auto (default). Kung may error na gaya ng nasa itaas, subukan isa-isa ang dmabuf, ahb, opaque; kung hindi gumanda, ibalik sa auto.
 
 [Lưu game]
-Là gì: Ino-on ang pag-back up ng saves (progress sa laro) para sa game na ito lang. Hinahanap ng app ang save folder sa virtual na Windows drive at itinatago ang kopya sa folder na AGVN-Player/Saves.
+Là gì: I-on ang backup ng save (progress sa laro) para lang sa game na ito. Hinahanap ng app ang save ng game at naglalagay ng kopya sa folder na AGVN-Player/Saves.
 Vì sao chỉnh: Magandang i-on bago burahin ang game, i-install ulit ang app, palitan ang environment o sumubok ng kakaibang setting, para hindi mawala ang progress.
-Chỉnh thế nào: Pindutin ang “I-back up ngayon” para mag-back up, “Ibalik” para bumalik sa pinakabagong backup: magtatanong muna ang app at itatabi ang kasalukuyang save, kaya maibabalik mo pa rin ito. Kung sa mismong folder ng game nagse-save ang game (gaya ng maraming RPG Maker game), hindi ito naba-back up dito.
+Chỉnh thế nào: Pindutin ang “I-back up ngayon” para mag-back up, “Ibalik” para bumalik sa pinakabagong backup: magtatanong muna ang app at itatabi ang kasalukuyang save, kaya maibabalik mo pa rin ito.
 
 [Lọc texture]
 Là gì: Paano pinapalaki ang larawan ng game para magkasya sa screen ng phone. Hindi nito binabago ang kalidad ng texture sa game. Bilinear at Pinakamalapit na punto lang ang nasa EGL na Renderer ng display.

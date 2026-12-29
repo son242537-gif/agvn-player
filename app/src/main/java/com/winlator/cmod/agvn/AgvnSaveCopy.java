@@ -17,7 +17,6 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 
 /**
@@ -30,8 +29,6 @@ import java.util.zip.ZipEntry;
 public class AgvnSaveCopy implements AutoCloseable {
     /** The end of a save's name while it is written; one left behind by a phone that went off is no save. */
     static final String PART = ".agvn-part";
-    /** What an engine writes beside the saves at every start: another one there makes no other save. */
-    private static final Pattern LOG = Pattern.compile("(?i).*\\.log|output_log\\.txt");
     /** Between the times of saves put over others ({@link #finish}): the smallest step an SD card (exFAT) keeps. */
     private static final long STEP_MS = 10;
 
@@ -48,7 +45,7 @@ public class AgvnSaveCopy implements AutoCloseable {
 
     private final Map<File, Entry> entries = new LinkedHashMap<>();
 
-    /** Every save of {@code place} (not of a folder that is not there), without what a copy cut short left. */
+    /** Every save of {@code place} (not of a folder that is not there), without caches and what a copy cut short left. */
     static List<File> files(AgvnSaveLocations.Location place) throws IOException {
         List<File> out = new ArrayList<>();
         if (place.dir.exists()) list(place, place.dir, out);
@@ -61,7 +58,7 @@ public class AgvnSaveCopy implements AutoCloseable {
         for (File f : files) {
             if (Files.isSymbolicLink(f.toPath()) || f.getName().endsWith(PART)) continue;
             if (f.isDirectory()) {
-                if (place.files == null) list(place, f, out);
+                if (place.files == null && !AgvnSaveNoise.folder(f.getName())) list(place, f, out);
             } else if (place.takes(f.getName())) {
                 out.add(f);
             }
@@ -119,7 +116,7 @@ public class AgvnSaveCopy implements AutoCloseable {
 
     /** True when {@link #finish} will put one of them over another, logs aside. */
     boolean replaces() {
-        for (File to : entries.keySet()) if (to.exists() && !LOG.matcher(to.getName()).matches()) return true;
+        for (File to : entries.keySet()) if (to.exists() && !AgvnSaveNoise.file(to.getName())) return true;
         return false;
     }
 
@@ -130,12 +127,12 @@ public class AgvnSaveCopy implements AutoCloseable {
     boolean same(List<AgvnSaveLocations.Location> places) throws IOException {
         long oldest = Long.MAX_VALUE;
         for (Entry e : entries.values()) {
-            if (LOG.matcher(e.to.getName()).matches()) continue;
+            if (AgvnSaveNoise.file(e.to.getName())) continue;
             if (!FileUtils.contentEquals(e.part, e.to)) return false;
             oldest = Math.min(oldest, e.to.lastModified());
         }
         for (AgvnSaveLocations.Location place : places) for (File f : files(place))
-            if (f.lastModified() > oldest && !LOG.matcher(f.getName()).matches() && !entries.containsKey(f.getCanonicalFile()))
+            if (f.lastModified() > oldest && !AgvnSaveNoise.file(f.getName()) && !entries.containsKey(f.getCanonicalFile()))
                 return false;
         return entries.isEmpty() || oldest < Long.MAX_VALUE; // nothing but logs is no save
     }

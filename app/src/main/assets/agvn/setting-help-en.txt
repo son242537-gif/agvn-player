@@ -338,9 +338,9 @@ Vì sao chỉnh: Only change it when your game closes at launch or while loading
 Chỉnh thế nào: Keep auto (default). If the game has the problems above, try dmabuf, ahb, opaque in turn; if nothing helps, go back to auto.
 
 [Lưu game]
-Là gì: Turns on save (game progress) backup for this game only. The app finds the save folder on the virtual Windows drive and stores a copy in the AGVN-Player/Saves folder.
+Là gì: Turns on save (game progress) backup for this game only. The app finds the game's saves and stores a copy in the AGVN-Player/Saves folder.
 Vì sao chỉnh: Turn it on before deleting the game, reinstalling the app, changing environments or trying unusual settings, so you don't lose progress.
-Chỉnh thế nào: Tap “Back up now” to save a copy. Tap “Restore” to go back to the newest backup: the app asks first and keeps your current saves, so you can still switch back. Games that keep saves inside the game folder (like many RPG Maker games) aren't backed up by this.
+Chỉnh thế nào: Tap “Back up now” to save a copy. Tap “Restore” to go back to the newest backup: the app asks first and keeps your current saves, so you can still switch back.
 
 [Lọc texture]
 Là gì: How the game picture is scaled to fit your phone screen. It doesn't change texture quality inside the game. The EGL renderer only has Bilinear and Nearest neighbor.

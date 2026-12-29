@@ -320,7 +320,7 @@
     <string name="agvn_save_imported">%1$d file save diimpor ke:\n%2$s</string>
     <string name="agvn_save_imported_backup">\n\nSave lama dicadangkan di:\n%1$s</string>
     <string name="agvn_save_exported">%1$d file save diekspor ke:\n%2$s\n\nSalin file .zip ini ke perangkat lain lalu pakai \"Impor save\" untuk lanjut main.</string>
-    <string name="agvn_save_export_empty">Belum ada save untuk diekspor. Main dan simpan game dulu.</string>
+    <string name="agvn_save_export_empty">Belum ada save game ini. Main dan simpan game dulu.</string>
     <string name="agvn_save_export_empty_html">Belum ada file save di folder game. Save dari versi AGVN sebelum 0.1.24 masih ada di browser aplikasi: buka game sekali agar aplikasi menyalinnya ke folder save game, lalu ekspor lagi.</string>
     <string name="agvn_save_html_note">Game ini berjalan di browser bawaan aplikasi, save-nya ada di memori browser itu. AGVN baru bisa impor/ekspor save game RPG Maker MV/MZ, belum untuk jenis game ini.</string>
     <string name="agvn_save_error">Gagal memproses save: %1$s</string>

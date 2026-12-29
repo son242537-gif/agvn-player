@@ -10,7 +10,7 @@
     <string name="agvn_nc_luu_restore_older">\n\nNote: the current saves are newer than the backup.</string>
     <string name="agvn_nc_luu_restore_strangers">\n\nSaves of other games in the same environment may go back to that time too.</string>
     <string name="agvn_nc_luu_unsure">The app is not sure this backup has saves of this game, so the game\'s saves may stay as they are.</string>
-    <string name="agvn_nc_luu_unsure_folder">\n\nThis game saves in its own folder, which \"Back up now\" does not take. To back up its saves, tap ⋮ on the game and pick \"Export saves\".</string>
+    <string name="agvn_nc_luu_unsure_folder">\n\nThis game saves in its own folder, and this backup does not have that folder.</string>
     <string name="agvn_nc_luu_restore_kept">\n\nThe saves it replaced were kept. To get them back, tap \"Restore\", then \"Get replaced saves back\".</string>
     <string name="agvn_nc_luu_restore_none">This backup has no saves of this game, so nothing was changed.</string>
     <string name="agvn_nc_luu_same">The saves in it are exactly the ones you have now, so nothing was changed.</string>
@@ -23,4 +23,6 @@
     <string name="agvn_nc_luu_import_zip">\n\nIf you have a .zip made by \"Back up now\" or \"Export saves\", you can pick it right away.</string>
     <string name="agvn_nc_luu_light_only">Saves made in Lite Run open only in Lite Run, and \"%1$s\" now runs with Windows. To go on with them: Library → hold the game → \"Run mode\", then pick Lite Run.</string>
     <string name="agvn_nc_luu_prefs_left">Note: this game may keep part of its progress in the Windows settings. The app could not find that part, so it was not brought along.</string>
+    <string name="agvn_nc_luu_copied">Saves backed up (%1$s).</string>
+    <string name="agvn_nc_luu_guess">\n\nNote: the app doesn\'t know yet where this game keeps its saves, so it copied the files the game may have written.</string>
 </resources>

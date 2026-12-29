@@ -10,7 +10,7 @@
     <string name="agvn_nc_luu_restore_older">\n\nPaalala: mas bago ang kasalukuyang save kaysa sa back up.</string>
     <string name="agvn_nc_luu_restore_strangers">\n\nPuwede ring bumalik sa dati noon ang save ng ibang game sa parehong environment.</string>
     <string name="agvn_nc_luu_unsure">Hindi sigurado ang app kung may save ng game na ito sa back up, kaya baka hindi magbago ang save sa game.</string>
-    <string name="agvn_nc_luu_unsure_folder">\n\nSa sariling folder nagse-save ang game na ito, at hindi iyon kinukuha ng \"I-back up ngayon\". Para i-back up ang save nito, pindutin ang ⋮ sa game at piliin ang \"I-export ang save\".</string>
+    <string name="agvn_nc_luu_unsure_folder">\n\nSa sariling folder nito nagse-save ang game na ito, at wala ang folder na iyon sa back up na ito.</string>
     <string name="agvn_nc_luu_restore_kept">\n\nItinabi ang napalitang save. Para mabawi ito, pindutin ang \"Ibalik\" at piliin ang \"Bawiin ang napalitang save\".</string>
     <string name="agvn_nc_luu_restore_none">Walang save ng game na ito sa back up, kaya walang binago.</string>
     <string name="agvn_nc_luu_same">Kaparehong-kapareho ng kasalukuyang save ang nasa loob nito, kaya walang binago.</string>
@@ -23,4 +23,6 @@
     <string name="agvn_nc_luu_import_zip">\n\nKung may .zip file ka mula sa \"I-back up ngayon\" o \"I-export ang save\", puwede mo na itong piliin.</string>
     <string name="agvn_nc_luu_light_only">Sa Magaang Takbo lang mabubuksan ang mga save na ginawa roon, pero sa Windows ngayon tumatakbo ang \"%1$s\". Para ituloy ang mga iyon: Library → pindutin nang matagal ang game → \"Paraan ng pagtakbo\", saka piliin ang Magaang Takbo.</string>
     <string name="agvn_nc_luu_prefs_left">Paalala: maaaring nasa settings ng Windows ang bahagi ng progress ng game na ito. Hindi iyon nahanap ng app kaya hindi naisama.</string>
+    <string name="agvn_nc_luu_copied">Na-back up na ang save (%1$s).</string>
+    <string name="agvn_nc_luu_guess">\n\nPaalala: hindi pa alam ng app kung saan nagse-save ang game na ito, kaya kinopya nito ang mga file na maaaring isinulat ng game.</string>
 </resources>

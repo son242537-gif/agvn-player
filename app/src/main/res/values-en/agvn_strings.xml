@@ -320,7 +320,7 @@
     <string name="agvn_save_imported">Imported %1$d save files to:\n%2$s</string>
     <string name="agvn_save_imported_backup">\n\nOld saves were backed up to:\n%1$s</string>
     <string name="agvn_save_exported">Exported %1$d save files to:\n%2$s\n\nCopy this .zip to another phone and use \"Import saves\" to keep playing.</string>
-    <string name="agvn_save_export_empty">No saves to export yet. Play and save the game first.</string>
+    <string name="agvn_save_export_empty">No saves of this game yet. Play and save the game first.</string>
     <string name="agvn_save_export_empty_html">No save files in the game folder yet. Saves made with AGVN before 0.1.24 are still in the app\'s browser: open the game once so the app copies them into the game\'s save folder, then export again.</string>
     <string name="agvn_save_html_note">This game runs in the app\'s built-in browser, and its saves are in that browser\'s storage. AGVN can import/export saves of RPG Maker MV/MZ games, but not of this kind of game yet.</string>
     <string name="agvn_save_error">Could not handle saves: %1$s</string>

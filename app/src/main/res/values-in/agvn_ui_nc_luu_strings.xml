@@ -10,7 +10,7 @@
     <string name="agvn_nc_luu_restore_older">\n\nPerhatian: save yang sekarang lebih baru daripada cadangan.</string>
     <string name="agvn_nc_luu_restore_strangers">\n\nSave game lain di lingkungan yang sama mungkin ikut kembali seperti saat itu.</string>
     <string name="agvn_nc_luu_unsure">Aplikasi tidak yakin cadangan ini berisi save game ini, jadi save di game mungkin tetap seperti sekarang.</string>
-    <string name="agvn_nc_luu_unsure_folder">\n\nGame ini menyimpan save di foldernya sendiri, dan \"Cadangkan sekarang\" tidak mengambil folder itu. Untuk mencadangkan save game ini, ketuk ⋮ pada game lalu pilih \"Ekspor save\".</string>
+    <string name="agvn_nc_luu_unsure_folder">\n\nGame ini menyimpan save di foldernya sendiri, dan cadangan ini tidak punya folder itu.</string>
     <string name="agvn_nc_luu_restore_kept">\n\nSave yang diganti sudah disimpan. Untuk mengambilnya lagi, ketuk \"Pulihkan\" lalu pilih \"Ambil save yang diganti\".</string>
     <string name="agvn_nc_luu_restore_none">Cadangan ini tidak berisi save game ini, jadi tidak ada yang diubah.</string>
     <string name="agvn_nc_luu_same">Save di dalamnya sama persis dengan yang ada sekarang, jadi tidak ada yang diubah.</string>
@@ -23,4 +23,6 @@
     <string name="agvn_nc_luu_import_zip">\n\nJika ada file .zip dari \"Cadangkan sekarang\" atau \"Ekspor save\", file itu bisa langsung dipilih.</string>
     <string name="agvn_nc_luu_light_only">Save yang dibuat di Mode Ringan hanya bisa dibuka di Mode Ringan, sedangkan \"%1$s\" sekarang dijalankan dengan Windows. Untuk melanjutkannya: Pustaka → tahan game → \"Cara menjalankan\", lalu pilih Mode Ringan.</string>
     <string name="agvn_nc_luu_prefs_left">Catatan: game ini mungkin menyimpan sebagian progres di pengaturan Windows. Aplikasi tidak menemukan bagian itu, jadi tidak ikut dibawa.</string>
+    <string name="agvn_nc_luu_copied">Save sudah dicadangkan (%1$s).</string>
+    <string name="agvn_nc_luu_guess">\n\nCatatan: aplikasi belum tahu di mana game ini menyimpan save, jadi file yang mungkin ditulis game ini yang disalin.</string>
 </resources>

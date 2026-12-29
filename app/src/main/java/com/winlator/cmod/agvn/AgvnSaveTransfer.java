@@ -81,6 +81,7 @@ final class AgvnSaveTransfer {
                 }
             }
             AgvnSaveCopy.replace(part, zip);
+            AgvnSaveBackups.tidy(zip.getParentFile());
         } finally {
             part.delete();
         }

@@ -61,7 +61,7 @@ public final class GameSaveManager {
             "AppData/LocalLow"
     };
 
-    private static final String[] IDENTITY_ROOTS = {
+    public static final String[] IDENTITY_ROOTS = { // AGVN: public for AgvnSaveSet
             "AppData/Roaming/FLT",
             "AppData/Roaming/GSE Saves/settings"
     };

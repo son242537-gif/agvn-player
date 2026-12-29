@@ -337,9 +337,9 @@ Vì sao chỉnh: Chỉ đổi khi game của bạn tự tắt lúc mở hoặc l
 Chỉnh thế nào: Bạn nên để auto (mặc định). Nếu game lỗi như trên, thử lần lượt dmabuf, ahb, opaque; không đỡ thì trả về auto.
 
 [Lưu game]
-Là gì: Bật sao lưu bản lưu (tiến trình chơi) cho riêng game này. App tìm thư mục bản lưu trong ổ Windows ảo và cất bản sao vào thư mục AGVN-Player/Saves.
+Là gì: Bật sao lưu bản lưu (tiến trình chơi) cho riêng game này. App tìm save của game và cất bản sao vào thư mục AGVN-Player/Saves.
 Vì sao chỉnh: Nên bật trước khi xóa game, cài lại app, đổi môi trường chạy hoặc thử cài đặt lạ, để không mất tiến trình chơi.
-Chỉnh thế nào: Bấm “Sao lưu ngay” để lưu. Bấm “Khôi phục” để quay về bản sao lưu mới nhất: app hỏi trước và giữ lại save đang có, nên bạn vẫn đổi lại được. Game cất bản lưu ngay trong thư mục game (như nhiều game RPG Maker) thì mục này không sao lưu.
+Chỉnh thế nào: Bấm “Sao lưu ngay” để lưu. Bấm “Khôi phục” để quay về bản sao lưu mới nhất: app hỏi trước và giữ lại save đang có, nên bạn vẫn đổi lại được.
 
 [Lọc texture]
 Là gì: Cách phóng hình game cho vừa màn hình điện thoại. Không đổi chất lượng ảnh bề mặt (texture) trong game. Bộ dựng hình EGL chỉ có Bilinear và Điểm gần nhất.

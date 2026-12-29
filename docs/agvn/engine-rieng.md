@@ -97,16 +97,19 @@ Anh Sơn quyết định ngày 02/10/2026:
   - "Khôi phục" (Bản lưu game, và thẻ "Lưu game" trong "Cấu hình") lấy bản mới nhất của "Sao lưu ngay" hay "Xuất save", bỏ qua
     file .zip khác trong thư mục. Nút hỏi lại kèm ngày giờ hai bản, giữ save đang có trước khi thay
     (`<game>_truoc-khi-khoi-phuc_<giờ>.zip`), và "Lấy lại save đã thay" trả nó về (`AgvnSaveRestore`). Save trong file giống
-    hệt save đang có thì app không thay và không giữ thêm bản nào, để nút đó vẫn đưa đúng save đã thay. "Sao lưu ngay" chưa
-    lấy save nằm trong thư mục game (RPG Maker, Wolf, KiriKiri, Ren'Py...): bản sao lưu không có gì ở chỗ game đọc save thì
-    hộp hỏi và kết quả đều nói ra, và chỉ sang "Xuất save".
-  - "Sao lưu ngay" và "Xuất save" ghi file .zip theo hai kiểu khác nhau. "Khôi phục" và "Nhập save" đọc được cả hai, và
-    trả file về đúng chỗ của nó (`AgvnSavePutBack`).
+    hệt save đang có thì app không thay và không giữ thêm bản nào, để nút đó vẫn đưa đúng save đã thay. Bản sao
+    lưu không có gì ở chỗ game đọc save (bản của app trước 12/2026 không lấy thư mục game) thì hộp hỏi và kết quả đều nói ra.
+  - Các file `<game>_truoc-khi-*.zip` app giữ 5 bản mới nhất, và mọi bản trong 7 ngày (`AgvnSaveBackups.tidy`).
+  - "Sao lưu ngay" và "Xuất save" ghi cùng một kiểu file .zip (`AgvnSaveSet`): save trong thư mục game (RPG Maker, Wolf,
+    KiriKiri, Ren'Py...), save trong thư mục Windows và PlayerPrefs của Unity. Bộ đệm và báo cáo lỗi không lấy
+    (`AgvnSaveNoise`). App không chắc game lưu ở đâu thì lấy mọi file game có thể đã ghi trong thư mục Windows, trừ file của
+    Windows, bộ đệm, nhật ký và file của game khác, và nói ra điều đó. Bản sao lưu kiểu cũ (đường dẫn tính từ thư mục Windows,
+    không có `agvn-save.txt`) vẫn dùng được: "Khôi phục" và "Nhập save" trả file về đúng chỗ của nó (`AgvnSavePutBack`).
   - Thư mục Windows (`AppData`, `Documents`, `Saved Games`) là của chung mọi game cùng container. Một thư mục trong đó
     là của game khi engine nói rõ chỗ (Unity, Unreal, Godot), hoặc khi tên nó đúng là tên game, tên thư mục game hay tên
     file chạy, sau khi bỏ dấu, số phiên bản và chữ nhóm phát hành thêm vào (`AgvnSaveNames`). Tên file chạy mà nhiều
     game có (`Game.exe`, `nw.exe`...) không được tính. Không có thư mục nào chắc chắn thì lấy tạm thư mục tên gần giống
-    ("GTA San Andreas User Files"), trừ "Sao lưu ngay": nút đó lấy cả thư mục Windows cho khỏi sót. Thư mục của game khác
+    ("GTA San Andreas User Files"), còn "Sao lưu ngay" thì lấy mọi file game có thể đã ghi cho khỏi sót. Thư mục của game khác
     trong thư viện thì không lấy, cả lúc khôi phục bản sao lưu cả thư mục Windows: khi engine, tên game, tên file chạy của
     game kia nói vậy, hoặc tên thư mục giống game kia hơn (`AgvnSaveOwners`).
   - Khôi phục bản sao lưu cả thư mục Windows thì trả lại mọi file, trừ file của Windows, file tạm, lối tắt của thư viện, và

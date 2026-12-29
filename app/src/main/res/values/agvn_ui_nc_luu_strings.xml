@@ -11,7 +11,7 @@
     <string name="agvn_nc_luu_restore_older">\n\nChú ý: save đang có mới hơn bản sao lưu.</string>
     <string name="agvn_nc_luu_restore_strangers">\n\nSave của game khác trong cùng môi trường chạy cũng có thể trở về như lúc đó.</string>
     <string name="agvn_nc_luu_unsure">App không chắc bản sao lưu này có save của game, nên save trong game có thể vẫn như cũ.</string>
-    <string name="agvn_nc_luu_unsure_folder">\n\nGame này lưu save trong thư mục của nó, mà \"Sao lưu ngay\" không lấy thư mục đó. Muốn sao lưu save của game này, hãy bấm ⋮ trên game rồi chọn \"Xuất save\".</string>
+    <string name="agvn_nc_luu_unsure_folder">\n\nGame này lưu save trong thư mục của nó, mà bản sao lưu này không có thư mục đó.</string>
     <string name="agvn_nc_luu_restore_kept">\n\nSave vừa bị thay đã được giữ lại. Muốn lấy lại, bấm \"Khôi phục\" rồi chọn \"Lấy lại save đã thay\".</string>
     <string name="agvn_nc_luu_restore_none">Bản sao lưu này không có save nào của game, nên app không thay gì.</string>
     <string name="agvn_nc_luu_same">Save trong đó giống hệt save đang có, nên app không thay gì.</string>
@@ -24,4 +24,6 @@
     <string name="agvn_nc_luu_import_zip">\n\nNếu bạn có file .zip do \"Sao lưu ngay\" hoặc \"Xuất save\" tạo ra thì chọn được ngay.</string>
     <string name="agvn_nc_luu_light_only">Save chơi ở Chạy nhẹ chỉ mở được ở Chạy nhẹ, mà \"%1$s\" đang chạy bằng Windows. Muốn chơi tiếp save đó: Thư viện → giữ vào game → \"Cách chạy\", rồi chọn Chạy nhẹ.</string>
     <string name="agvn_nc_luu_prefs_left">Chú ý: game này có thể cất một phần tiến độ trong cài đặt của Windows. App không tìm được phần đó nên chưa mang theo.</string>
+    <string name="agvn_nc_luu_copied">Đã sao lưu save (%1$s).</string>
+    <string name="agvn_nc_luu_guess">\n\nChú ý: app chưa biết game này lưu save ở đâu, nên đã chép những file mà game có thể đã ghi.</string>
 </resources>
