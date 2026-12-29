@@ -64,11 +64,11 @@ public final class AgvnArchiveKind {
 
     private AgvnArchiveKind() {}
 
-    /** A file "Thêm từ tệp nén" lists: an archive or a part of one. */
+    /** A file "Thêm từ tệp nén" lists: an archive or a part of one, or an Android game in parts ({@link AgvnApkInstall}). */
     public static boolean isArchiveName(String name) {
         return SINGLE.matcher(name).matches() || NUMBERED.matcher(name).matches() || ZIP_PART.matcher(name).matches()
                 || RAR_PART.matcher(name).matches() || TAR.matcher(name).matches()
-                || ISO.matcher(name).matches();
+                || ISO.matcher(name).matches() || AgvnApkSet.isPackage(name);
     }
 
     /** The image of a disc, whose game may as well be one for a console. */

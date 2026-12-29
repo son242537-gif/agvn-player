@@ -78,4 +78,13 @@
     <string name="agvn_nc_nen_place_to_card">Move the whole game folder (%1$s) to the SD card?\n\nThe phone gets more free space, but the game will open and load more slowly. You cannot play it while the card is removed. Your saves are kept.</string>
     <string name="agvn_nc_nen_place_to_phone">Move the whole game folder (%1$s) from the SD card to the phone\'s storage?\n\nThe game will open and load faster. Your saves are kept.</string>
     <string name="agvn_nc_nen_place_yes">Move</string>
+    <string name="agvn_nc_nen_apk_ask">\"%1$s\" is the Android version of the game, not the Windows version. The app can install it for you, like any other app. It will not be in the AGVN Player library.</string>
+    <string name="agvn_nc_nen_apk_data">This package also has data of its own. Android does not let other apps copy that data into the game, so once installed the game may ask to download more or may not open.</string>
+    <string name="agvn_nc_nen_apk_install">Install game</string>
+    <string name="agvn_nc_nen_apk_unread">This package could not be read, usually because the download is not complete. Download it again, then try once more.</string>
+    <string name="agvn_nc_nen_apk_title">Getting %1$s ready to install</string>
+    <string name="agvn_nc_nen_apk_progress">Getting %1$s ready to install · %2$d%%</string>
+    <string name="agvn_nc_nen_apk_ready">%1$s is ready to install.</string>
+    <string name="agvn_nc_nen_apk_done">%1$s is installed. Open it from your phone\'s home screen.</string>
+    <string name="agvn_nc_nen_apk_failed">%1$s could not be installed: %2$s.</string>
 </resources>

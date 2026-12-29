@@ -27,9 +27,13 @@ public final class AgvnUnpackFlow {
 
     /**
      * Unpacks {@code archive} (any part of it) behind its dialog, looks at what came out ({@link AgvnUnpackCheck}) and
-     * goes on to the settings preview of the game. {@code onImported}: after the game was added (may be null).
+     * goes on to the settings preview of the game; an Android game in parts is installed instead. {@code onImported}: after the game was added (may be null).
      */
     public static void run(MainActivity a, File archive, Runnable onImported, After after) {
+        if (AgvnApkSet.isPackage(archive.getName())) {
+            AgvnApkInstall.offer(a, archive);
+            return;
+        }
         AgvnNewArchive.seen(a, archive); // unpacked by the player's own choice: not offered as "new in Download"
         AgvnUnpackCheck.start(a, archive, onImported, after);
     }

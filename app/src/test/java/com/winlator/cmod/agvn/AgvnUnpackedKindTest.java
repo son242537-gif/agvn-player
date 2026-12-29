@@ -60,6 +60,10 @@ public class AgvnUnpackedKindTest {
         k = AgvnUnpackedKind.classify(dir("apks", "a.apk", "b.apk", "main.1.com.game.obb"));
         assertEquals(Kind.ANDROID, k.kind);
         assertNull("several: the player chooses in the file manager", k.file);
+        assertNull("they may be two games", k.apks);
+        k = AgvnUnpackedKind.classify(dir("splits", "Hoa/base.apk", "Hoa/split_config.vi.apk", "main.1.com.game.obb"));
+        assertEquals("one game in two parts can be installed", 2, k.apks.parts.size());
+        assertTrue(k.apks.data);
         k = AgvnUnpackedKind.classify(dir("xapk", "game.xapk"));
         assertEquals(Kind.ANDROID, k.kind);
         assertNull("not a file Android's installer takes", k.file);

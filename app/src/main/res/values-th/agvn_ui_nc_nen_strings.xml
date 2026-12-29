@@ -78,4 +78,13 @@
     <string name="agvn_nc_nen_place_to_card">ย้ายทั้งโฟลเดอร์เกม (%1$s) ไปการ์ด SD ไหม\n\nเครื่องจะมีที่ว่างเพิ่ม แต่เกมจะเปิดและโหลดช้าลง ถ้าถอดการ์ดออกจะเล่นเกมนี้ไม่ได้ เซฟยังอยู่</string>
     <string name="agvn_nc_nen_place_to_phone">ย้ายทั้งโฟลเดอร์เกม (%1$s) จากการ์ด SD กลับมาที่เครื่องไหม\n\nเกมจะเปิดและโหลดเร็วขึ้น เซฟยังอยู่</string>
     <string name="agvn_nc_nen_place_yes">ย้าย</string>
+    <string name="agvn_nc_nen_apk_ask">\"%1$s\" เป็นเกมเวอร์ชัน Android ไม่ใช่เวอร์ชัน Windows แอปช่วยติดตั้งให้ได้เหมือนแอปทั่วไป เกมจะไม่อยู่ในคลังของ AGVN Player</string>
+    <string name="agvn_nc_nen_apk_data">แพ็กเกจนี้มีข้อมูลแยกของเกมมาด้วย Android ไม่ให้แอปอื่นคัดลอกข้อมูลส่วนนั้นเข้าเกม หลังติดตั้งเกมอาจขอดาวน์โหลดเพิ่มหรือเข้าเกมไม่ได้</string>
+    <string name="agvn_nc_nen_apk_install">ติดตั้งเกม</string>
+    <string name="agvn_nc_nen_apk_unread">อ่านแพ็กเกจนี้ไม่ได้ ส่วนใหญ่เป็นเพราะดาวน์โหลดมาไม่ครบ ลองดาวน์โหลดใหม่แล้วลองอีกครั้ง</string>
+    <string name="agvn_nc_nen_apk_title">กำลังเตรียมติดตั้ง %1$s</string>
+    <string name="agvn_nc_nen_apk_progress">กำลังเตรียมติดตั้ง %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_apk_ready">%1$s พร้อมติดตั้งแล้ว</string>
+    <string name="agvn_nc_nen_apk_done">ติดตั้ง %1$s เสร็จแล้ว เปิดเกมได้จากหน้าจอหลักของเครื่อง</string>
+    <string name="agvn_nc_nen_apk_failed">ยังติดตั้ง %1$s ไม่ได้: %2$s</string>
 </resources>

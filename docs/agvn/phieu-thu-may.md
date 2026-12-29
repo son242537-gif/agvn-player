@@ -185,6 +185,11 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 15. Máy Android 16 trở lên: giải nén một tệp từ 2 GB, về màn hình chính rồi khóa máy. Thanh trạng thái có số phần trăm,
     chạm vào ra thông báo có thanh tiến độ và "Hủy"; màn hình khóa cũng có. Xong thì mất. Máy của hãng không cho (hay người
     chơi đã tắt "Cập nhật trực tiếp" của app): vẫn là thông báo như cũ. Chép game trong Quản lý tệp cũng vậy.
+16. "Thêm từ tệp nén", chọn một game `.xapk` hoặc `.apks`: app hỏi "Cài game", chạy phần trăm, Android hỏi cài, xong có
+    "Đã cài xong". Game có ở màn hình chính, mở vào được. Làm lại với gói có `.obb`: hộp hỏi nói trước là Android không cho
+    chép phần dữ liệu. Bấm "Hủy" giữa chừng, và bấm "Hủy" ở hộp hỏi của Android: không cài gì, không báo lỗi. Đang chuẩn bị
+    mà sang app khác: có thông báo, quay lại thì app hỏi rồi mới cài. Gói tải dở: "Không đọc được gói này".
+17. Một tệp nén có đúng một `.apk`, giải nén vào thẻ nhớ: "Cài đặt" vẫn ra hộp hỏi của Android.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

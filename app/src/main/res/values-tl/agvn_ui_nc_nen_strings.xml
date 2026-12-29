@@ -78,4 +78,13 @@
     <string name="agvn_nc_nen_place_to_card">Ilipat ang buong folder ng laro (%1$s) sa SD card?\n\nLuluwag ang phone, pero mas mabagal magbukas at mag-load ang laro. Hindi ito malalaro kapag tinanggal ang card. Mananatili ang mga save.</string>
     <string name="agvn_nc_nen_place_to_phone">Ilipat ang buong folder ng laro (%1$s) mula sa SD card papunta sa storage ng phone?\n\nMas mabilis magbukas at mag-load ang laro. Mananatili ang mga save.</string>
     <string name="agvn_nc_nen_place_yes">Ilipat</string>
+    <string name="agvn_nc_nen_apk_ask">Ang \"%1$s\" ay bersyong Android ng laro, hindi bersyong Windows. Kaya itong i-install ng app para sa iyo, gaya ng karaniwang app. Hindi ito mapupunta sa library ng AGVN Player.</string>
+    <string name="agvn_nc_nen_apk_data">May sarili ring data ang package na ito. Hindi pinapayagan ng Android na kopyahin ng ibang app ang data na iyon sa laro, kaya pagkatapos ma-install ay baka humingi pa ng download ang laro o hindi ito mabuksan.</string>
+    <string name="agvn_nc_nen_apk_install">I-install ang laro</string>
+    <string name="agvn_nc_nen_apk_unread">Hindi mabasa ang package na ito, kadalasan dahil hindi kumpleto ang download. I-download ulit, tapos subukan muli.</string>
+    <string name="agvn_nc_nen_apk_title">Inihahanda ang pag-install ng %1$s</string>
+    <string name="agvn_nc_nen_apk_progress">Inihahanda ang pag-install ng %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_apk_ready">Handa nang i-install ang %1$s.</string>
+    <string name="agvn_nc_nen_apk_done">Na-install na ang %1$s. Buksan ito mula sa home screen ng phone.</string>
+    <string name="agvn_nc_nen_apk_failed">Hindi na-install ang %1$s: %2$s.</string>
 </resources>

@@ -119,15 +119,19 @@ final class AgvnUnpackCheck {
         AlertDialog.Builder dialog = new AlertDialog.Builder(a).setNegativeButton(R.string.agvn_close, null);
         switch (what != null ? what.kind : AgvnUnpackedKind.Kind.NOTHING) {
             case ANDROID:
-                dialog.setTitle(R.string.agvn_unpacked_apk_title).setMessage(a.getString(R.string.agvn_unpacked_apk, place));
+                dialog.setTitle(R.string.agvn_unpacked_apk_title).setMessage(a.getString(R.string.agvn_unpacked_apk, place)
+                        + (what.apks != null ? AgvnApkInstall.data(a, what.apks) : ""));
                 // Android's own installer, which asks the player; only for the one .apk of the folder
                 if (what.file != null) dialog.setPositiveButton(R.string.agvn_unpacked_apk_install, (d, w) -> {
                     try {
                         a.startActivity(AgvnUpdater.installIntent(a, what.file));
                     } catch (RuntimeException e) { // a place the app cannot share from (an SD card), no installer
                         Log.w(TAG, "installer not opened for " + what.file, e);
+                        if (what.apks != null) AgvnApkInstall.start(a, what.apks, what.file.getName());
                     }
                 });
+                else if (what.apks != null) dialog.setPositiveButton(R.string.agvn_unpacked_apk_install,
+                        (d, w) -> AgvnApkInstall.start(a, what.apks, dir.getName()));
                 break;
             case OTHER_OS:
                 dialog.setTitle(R.string.agvn_unpacked_other_os_title).setMessage(a.getString(R.string.agvn_unpacked_other_os, what.system, place));

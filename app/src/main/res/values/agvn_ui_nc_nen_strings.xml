@@ -90,4 +90,16 @@
     <string name="agvn_nc_nen_place_to_card">Chuyển cả thư mục game (%1$s) sang thẻ nhớ?\n\nBộ nhớ máy sẽ trống thêm, nhưng game sẽ mở và tải cảnh chậm hơn. Khi tháo thẻ thì không chơi được game này. Save vẫn còn.</string>
     <string name="agvn_nc_nen_place_to_phone">Chuyển cả thư mục game (%1$s) từ thẻ nhớ về bộ nhớ máy?\n\nGame sẽ mở và tải cảnh nhanh hơn. Save vẫn còn.</string>
     <string name="agvn_nc_nen_place_yes">Chuyển</string>
+    <!-- an Android game that comes in parts (.xapk, .apks); %1$s: the file or the game -->
+    <string name="agvn_nc_nen_apk_ask">\"%1$s\" là bản Android của game, không phải bản Windows. App cài giúp bạn được, như một ứng dụng thường. Game sẽ không nằm trong thư viện của AGVN Player.</string>
+    <!-- added to the text before, for a game with .obb files -->
+    <string name="agvn_nc_nen_apk_data">Gói này còn có phần dữ liệu riêng. Android không cho app khác chép phần đó vào game, nên cài xong game có thể đòi tải thêm hoặc không vào được.</string>
+    <string name="agvn_nc_nen_apk_install">Cài game</string>
+    <string name="agvn_nc_nen_apk_unread">Không đọc được gói này, thường do tải về chưa trọn vẹn. Hãy tải lại rồi thử lần nữa.</string>
+    <string name="agvn_nc_nen_apk_title">Đang chuẩn bị cài %1$s</string>
+    <string name="agvn_nc_nen_apk_progress">Đang chuẩn bị cài %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_apk_ready">%1$s đã sẵn sàng để cài.</string>
+    <string name="agvn_nc_nen_apk_done">Đã cài xong %1$s. Mở game ở màn hình chính của máy.</string>
+    <!-- %2$s: why, from Android -->
+    <string name="agvn_nc_nen_apk_failed">Chưa cài được %1$s: %2$s.</string>
 </resources>

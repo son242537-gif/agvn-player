@@ -78,4 +78,13 @@
     <string name="agvn_nc_nen_place_to_card">Pindahkan seluruh folder game (%1$s) ke kartu SD?\n\nRuang di HP bertambah, tetapi game akan lebih lambat dibuka dan dimuat. Game tidak bisa dimainkan saat kartu dilepas. Save tetap ada.</string>
     <string name="agvn_nc_nen_place_to_phone">Pindahkan seluruh folder game (%1$s) dari kartu SD ke penyimpanan HP?\n\nGame akan lebih cepat dibuka dan dimuat. Save tetap ada.</string>
     <string name="agvn_nc_nen_place_yes">Pindahkan</string>
+    <string name="agvn_nc_nen_apk_ask">\"%1$s\" adalah versi Android dari game, bukan versi Windows. Aplikasi bisa memasangnya untukmu, seperti aplikasi biasa. Game ini tidak akan ada di perpustakaan AGVN Player.</string>
+    <string name="agvn_nc_nen_apk_data">Paket ini juga punya data sendiri. Android tidak mengizinkan aplikasi lain menyalin data itu ke dalam game, jadi setelah dipasang game mungkin meminta unduhan tambahan atau tidak bisa dibuka.</string>
+    <string name="agvn_nc_nen_apk_install">Pasang game</string>
+    <string name="agvn_nc_nen_apk_unread">Paket ini tidak bisa dibaca, biasanya karena unduhan belum lengkap. Unduh lagi, lalu coba sekali lagi.</string>
+    <string name="agvn_nc_nen_apk_title">Menyiapkan pemasangan %1$s</string>
+    <string name="agvn_nc_nen_apk_progress">Menyiapkan pemasangan %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_apk_ready">%1$s siap dipasang.</string>
+    <string name="agvn_nc_nen_apk_done">%1$s sudah terpasang. Buka game dari layar utama HP.</string>
+    <string name="agvn_nc_nen_apk_failed">%1$s belum bisa dipasang: %2$s.</string>
 </resources>

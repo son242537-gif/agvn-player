@@ -36,6 +36,8 @@ final class AgvnUnpackedKind {
     final Kind kind;
     /** ANDROID: the .apk when there is exactly one (else null). */
     final File file;
+    /** ANDROID: what can be installed, in one part or several ({@link AgvnApkSet}); null when it is unclear or unreadable. */
+    AgvnApkSet apks;
     /** INNER_ARCHIVE: the archives, a split one by the part to open, each with the size of all its parts. */
     final Map<File, Long> archives;
     /** OTHER_OS: "macOS" or "Linux". */
@@ -58,9 +60,12 @@ final class AgvnUnpackedKind {
     static AgvnUnpackedKind withoutGame(File dir) {
         Seen seen = new Seen();
         walk(dir, DEPTH, seen);
-        if (!seen.exe && (!seen.apks.isEmpty() || seen.obb))
-            return new AgvnUnpackedKind(Kind.ANDROID, seen.apks.size() == 1 && seen.apks.get(0).getName().toLowerCase(Locale.ROOT).endsWith(".apk")
+        if (!seen.exe && (!seen.apks.isEmpty() || seen.obb)) {
+            AgvnUnpackedKind android = new AgvnUnpackedKind(Kind.ANDROID, seen.apks.size() == 1 && seen.apks.get(0).getName().toLowerCase(Locale.ROOT).endsWith(".apk")
                     ? seen.apks.get(0) : null, null, null);
+            android.apks = AgvnApkSet.of(seen.apks, seen.obb);
+            return android;
+        }
         if (!seen.exe && !seen.mac && !seen.linux && !seen.archives.isEmpty())
             return new AgvnUnpackedKind(Kind.INNER_ARCHIVE, null, seen.archives, null);
         if (!seen.exe && (seen.mac || seen.linux)) return new AgvnUnpackedKind(Kind.OTHER_OS, null, null, seen.mac ? "macOS" : "Linux");
