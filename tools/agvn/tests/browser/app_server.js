@@ -58,7 +58,7 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
   const text = p => resolve(p) ? fs.readFileSync(resolve(p), 'utf8') : '';
   const rpg = !!(resolve('/js/rpg_core.js') || resolve('/js/rmmz_core.js'));
   const node = !rpg && !walk(root, 'tyrano', true) && /"main"\s*:\s*"[^"/]+\.html?"/.test(text('/package.json'));
-  const compat = rpg || node; // a plain web page and a Tyrano game get no script of the app
+  const compat = rpg || node; // of the app's scripts a plain web page and a Tyrano game get html-store.js alone
   const app = !fs.existsSync(path.join(root, 'package.json')) && fs.existsSync(path.join(root, '../package.json'));
   const told = { standIns: [], missing: [] }; // what "Gửi nhật ký" would have
   const inRoot = p => { // AgvnHtmlFiles.withoutRootName
@@ -113,7 +113,7 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
   };
 
   function serve(p, page, tried) { // AgvnHtmlFiles.serve
-    if (p === COMPAT && compat) return answer(200, 'application/javascript', Buffer.from(script()), 'UTF-8');
+    if (p === COMPAT) return answer(200, 'application/javascript', Buffer.from(script()), 'UTF-8');
     const file = fileFor(p), plain = plainFor(p, file);
     if (plain) return answer(200, 'application/octet-stream', plain);
     if (isPicture(p) && !whole(file) && key)
@@ -123,7 +123,7 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
     if (!file && ends(p, '.png')) return shownEmpty('image/png', EMPTY, p, tried);
     if (!file || shortSound(p, file)) { told.missing.push(decode(p)); return none(); }
     const type = mimeType(file), name = path.basename(file).toLowerCase(), bytes = fs.readFileSync(file);
-    const first = compat && (name === 'index.html' || name === page.toLowerCase());
+    const first = name === 'index.html' || name === page.toLowerCase();
     if (first || bytes.length <= MAX_CHECKED && /^text\/(html|css)$|\/javascript$/.test(type)) {
       const charset = charsetOf(type, bytes);
       return answer(200, type, first ? withCompat(rpg ? screenWide(bytes) : bytes, charset, COMPAT) : bytes, charset);
@@ -150,9 +150,10 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
   }
 
   /** /__agvn/compat.js, as AgvnHtmlActivity.onCreate and AgvnHtmlNode put it together. */
-  const scripts = constant('AgvnHtmlNode', 'SCRIPTS').concat('agvn/html-compat.js').filter(f => !without.includes(path.basename(f)));
-  const script = () => [frame(), "window.__agvnExe = 'Game.exe';", node ? 'window.__agvnNwjs = true;' : '',
-    ...scripts.map(asset)].join('\n');
+  const scripts = names => names.filter(f => !without.includes(path.basename(f))).map(asset);
+  const script = () => [...(rpg ? [] : scripts(['agvn/html-store.js'])), ...(!compat ? [] : [frame(),
+    "window.__agvnExe = 'Game.exe';", node ? 'window.__agvnNwjs = true;' : '',
+    ...scripts(constant('AgvnHtmlNode', 'SCRIPTS').concat('agvn/html-compat.js'))])].join('\n');
   return { intercept, told, entry };
 }
 

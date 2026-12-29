@@ -52,6 +52,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     private AgvnHtmlPages pages;
     /** assets/agvn/html-compat.js; null when unreadable (the game then runs without it). */
     private String compatJs;
+    /** The saves of a page that is no RPG Maker game's, also in a file; null for one that is. */
+    private AgvnHtmlStore store;
     /** "Chạy bằng Windows" was picked: the Wine game now owns the keep-alive notification. */
     private boolean toWindows;
     AgvnLightTools tools;
@@ -83,7 +85,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         standIns = AgvnHtmlPictureNotice.around(this, // a system picture shown empty is also told on the game screen
                 AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.STAND_IN, AgvnLightSession.STAND_INS));
         missing = AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.MISSING, AgvnLightSession.LISTED);
-        boolean rpgMaker = AgvnHtmlFiles.resolve(root, "/js/rpg_core.js") != null || AgvnHtmlFiles.resolve(root, "/js/rmmz_core.js") != null;
+        boolean rpgMaker = AgvnHtmlStorePlace.rpgMaker(index);
         // an NW.js page game (AgvnNwjsGame) gets the stand-ins for require, process and nw too; Tyrano runs as before
         boolean electron = AgvnElectronGame.gameDirOf(index) != null; // and an Electron one, for require('electron') too
         boolean nwjs = !rpgMaker && !electron && !new File(root, "tyrano").isDirectory() && AgvnNwjsGame.index(root) != null;
@@ -102,6 +104,10 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         String frame = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-frame.js");
         if (frame != null) frameJs = "window.__agvnMaxFps = " + AgvnRefreshCap.pageFps(this) + ";\n" + frame;
         if (compatJs != null && !frameJs.isEmpty()) compatJs = frameJs + "\n" + compatJs; // before the engine's scripts
+        if (!rpgMaker) { // first of all; a Tyrano page gets it too, as it changes nothing there
+            store = AgvnHtmlStore.of(this, index);
+            compatJs = com.winlator.cmod.core.FileUtils.readString(this, AgvnHtmlStore.SCRIPT) + (compatJs != null ? compatJs : "");
+        }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         AgvnRefreshCap.apply(this); // 60 Hz: the page draws every refresh, the games move 60 times a second
         // with a log setting on (Cài đặt > Nhật ký), the page can be inspected over USB and logs all its console
@@ -140,6 +146,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         webView.setWebChromeClient(new AgvnHtmlConsole(logs,
                 AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED)));
         if (rpgMaker) webView.addJavascriptInterface(new AgvnHtmlSaves(root), AgvnHtmlSaves.NAME); // saves as on a PC
+        else webView.addJavascriptInterface(store, AgvnHtmlStore.NAME);
         webView.addJavascriptInterface(new AgvnPageKeyboard(this, webView), AgvnPageKeyboard.NAME); // a field's keyboard
         keyboardJs = AgvnPageKeyboard.script(this);
         setContentView(webView);
@@ -312,6 +319,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             webView.destroy();
             webView = null;
         }
+        if (store != null) store.close();
         if (serving == this) serving = null; // a service worker still running is answered with nothing
         if (isFinishing() && !toWindows) AgvnKeepAlive.stop(this); // back to the library, which needs no keep-alive
         if (isFinishing()) AgvnLightSession.ended(this);

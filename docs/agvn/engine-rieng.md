@@ -94,7 +94,21 @@ Anh Sơn quyết định ngày 02/10/2026:
     "Nhập save") thì lấy save trong thư mục, bỏ qua save cũ trong trình duyệt.
   - RPG Maker MV/MZ, dữ liệu riêng của plugin (thành tựu, thư viện CG, mở khoá chung mọi ván): nằm ở file bản PC ghi,
     cạnh save, như `mydata.rpgsave` hay `fileMy Plugin Data.rpgsave`. Xem "Dữ liệu riêng của plugin MV/MZ" bên dưới.
-  - Game HTML khác (Tyrano) vẫn để save trong trình duyệt: hai nút báo chưa làm được.
+  - Game HTML khác (Tyrano, NW.js, Electron) giữ save trong bộ nhớ của trang (localStorage), mất theo khi dữ liệu của app
+    bị xóa. Từ 29/12/2026 app chép cả bộ nhớ đó ra `agvn-page-save.json` trong thư mục game (`html-store.js`,
+    `AgvnHtmlStore`): 2 giây một lần khi có gì đổi, và ngay khi rời game. Thư mục game không ghi được (thẻ nhớ trên
+    Android 9 và 10) thì file nằm ở `AGVN-Player/web/<thư mục game>/`. "Xuất save", "Nhập save", "Khôi phục" và việc thêm
+    bản mới dùng file này. Trước khi đọc nó, app tự chép lại từ trang (`AgvnHtmlStoreVisit`), nên game chưa mở lần nào từ
+    lúc cập nhật app cũng có save để xuất. Bản mới của game Electron luôn vào thư viện ở chế độ chạy Windows, nơi nó
+    không đọc file này: save của bản cũ vẫn được chép sang, và app nhắc chọn Chạy nhẹ để dùng.
+    - Trang lấy file khi bộ nhớ của nó trống, hoặc khi "Nhập save" vừa đặt file vào (cạnh đó có `agvn-page-save.take` cho
+      tới lần mở sau). Ngoài ra save trong trang là bản đúng, file chỉ ghi theo. File do nơi khác chép vào được giữ lại
+      thành `agvn-page-save-<ngày giờ>.json` trước khi ghi đè: muốn dùng nó thì đổi lại tên cũ rồi "Nhập save".
+    - Chưa có trong file: IndexedDB (localForage, Construct 3, game Unity hay Godot xuất ra web) và cookie. Trang có
+      IndexedDB thì "Xuất save" và "Nhập save" nói ra. Save của bản PC (`.sav` của Tyrano, file game Electron tự ghi)
+      chưa được đổi sang.
+    - Thư mục game chép về từ điện thoại có file này: bỏ nó ra trước khi đóng gói cho khách, không thì máy của khách lấy
+      save của người thử.
   - "Khôi phục" (Bản lưu game, và thẻ "Lưu game" trong "Cấu hình") lấy bản mới nhất của "Sao lưu ngay" hay "Xuất save", bỏ qua
     file .zip khác trong thư mục. Nút hỏi lại kèm ngày giờ hai bản, giữ save đang có trước khi thay
     (`<game>_truoc-khi-khoi-phuc_<giờ>.zip`), và "Lấy lại save đã thay" trả nó về (`AgvnSaveRestore`). Save trong file giống
@@ -596,7 +610,9 @@ Chỗ để save của từng loại game: xem "Save, Nhập save và Xuất sav
   6. Godot (Party Me): "Xuất save" có `profile/AppData/Roaming/Godot/app_userdata/<tên dự án>/...`. "Nhập save" file
      .zip đó trên máy khác: save hiện trong game.
   7. Ren'Py, RPG Maker XP/VX/VX Ace "Chạy nhẹ": "Xuất save" rồi "Nhập save" trên máy khác: save hiện trong game.
-  8. Game Tyrano: "Nhập save" / "Xuất save" báo chưa làm được, như trước.
+  8. Game Tyrano, NW.js, Electron (29/12/2026): chơi, lưu, thoát. Thư mục game có `agvn-page-save.json`. Xóa dữ liệu của
+     app, thêm lại game, mở: save còn đủ. "Xuất save" rồi "Nhập save" trên máy khác: lần mở sau có các save đó. Game đã
+     chơi bằng bản app cũ, chưa mở lại lần nào: "Xuất save" vẫn cho file .zip có `web/agvn-page-save.json`.
 
 ## Dữ liệu riêng của plugin MV/MZ (09/10/2026)
 
@@ -876,7 +892,8 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   `window.__agvnNwjs`: có `require('fs'/'path'/'os'/'nw.gui')`, `process` như game MV, và thêm `nw` (`nw.Window.get()`
   với `on`, `enterFullscreen`, `setAlwaysOnTop`, `reload`..., `nw.App.manifest` đọc `package.json`, `nw.Screen`), cho
   script gọi thẳng `nw` mà không hỏi. Game MV và Tyrano không có `nw` như trước. Save: localStorage của trang, hay file
-  ghi qua `fs` (cũng vào localStorage). Save của bản Windows hay JoiPlay (`save/`, `savedata/`) chưa được chuyển sang.
+  ghi qua `fs` (cũng vào localStorage), được chép ra `agvn-page-save.json` (xem "Save, Nhập save và Xuất save" ở phần
+  chung). Save của bản Windows hay JoiPlay (`save/`, `savedata/`) chưa được chuyển sang.
 - **`nw.Window.open` (29/12/2026):** trước đây không có, game gọi tới là lỗi "is not a function". Điện thoại chỉ có một
   cửa sổ, nên trang được mở thay chỗ trang đang chạy khi game tự rời cửa sổ của mình trong 10 giây: đóng hoặc ẩn nó
   (`close`, `hide`, `window.close`), hay `package.json` để nó ẩn (`"show": false`) và nó mở trang kia ngay lúc đầu, như

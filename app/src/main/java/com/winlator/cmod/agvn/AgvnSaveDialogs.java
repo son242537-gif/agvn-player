@@ -30,7 +30,8 @@ import java.util.function.Consumer;
  * "Nhập save" / "Xuất save" in the library's ⋮ menu. Zips go to AGVN-Player/Saves/&lt;game&gt;/, the folder of the
  * existing "Bản lưu game" backups. Import first saves the current saves there, so a wrong file can be undone. "Chạy
  * nhẹ" games keep their saves in files too (AgvnSaveLocations), RPG Maker MV/MZ ones where the PC game does
- * ({@link AgvnHtmlSaves}); other HTML games keep theirs in the app's browser, which this does not reach.
+ * ({@link AgvnHtmlSaves}); other page games keep theirs in the page's storage, copied to a file
+ * ({@link AgvnHtmlStoreFile}) which is brought up to date first ({@link AgvnHtmlStoreVisit}).
  */
 public final class AgvnSaveDialogs {
     private static final String TAG = "AGVN";
@@ -38,11 +39,11 @@ public final class AgvnSaveDialogs {
     private AgvnSaveDialogs() {}
 
     public static void exportSaves(Activity activity, Shortcut shortcut) {
-        if (htmlRunner(activity, shortcut)) return;
         run(activity, () -> {
+            String more = AgvnHtmlStoreVisit.copy(activity, shortcut);
             File zip = newZip(shortcut, "save");
             int count = AgvnSaveTransfer.export(AgvnSaveLocations.find(shortcut), prefs(shortcut), shortcut.name, zip);
-            String left = prefsUnknown(shortcut) ? "\n\n" + activity.getString(R.string.agvn_nc_luu_prefs_left) : "";
+            String left = (prefsUnknown(shortcut) ? "\n\n" + activity.getString(R.string.agvn_nc_luu_prefs_left) : "") + more;
             if (count == 0) {
                 zip.delete();
                 return activity.getString(rpgMakerHtml(shortcut) ? R.string.agvn_save_export_empty_html
@@ -54,10 +55,9 @@ public final class AgvnSaveDialogs {
 
     /** Says where the saves will go, then lets {@code pickFiles} open the file picker. */
     public static void askImport(Activity activity, Shortcut shortcut, Runnable pickFiles) {
-        if (htmlRunner(activity, shortcut)) return;
         read(activity, () -> AgvnSaveLocations.find(shortcut), places -> new AlertDialog.Builder(activity)
                 .setTitle(R.string.agvn_save_import)
-                .setMessage(!places.isEmpty()
+                .setMessage(AgvnSaveLocations.known(places, AgvnRunMode.isLight(shortcut))
                         ? activity.getString(R.string.agvn_save_import_where, readable(places.get(0).dir))
                         // no save yet: a zip of the app says itself where its files go
                         : activity.getString(R.string.agvn_save_import_unknown) + activity.getString(R.string.agvn_nc_luu_import_zip))
@@ -70,6 +70,7 @@ public final class AgvnSaveDialogs {
         List<AgvnSaveTransfer.Source> sources = new ArrayList<>();
         for (Uri uri : uris) sources.add(source(activity, uri));
         run(activity, () -> {
+            String more = AgvnHtmlStoreVisit.copy(activity, shortcut); // what the page has now is to be kept too
             AgvnSavePutBack game = game(shortcut);
             File backup = newZip(shortcut, "truoc-khi-nhap");
             int count;
@@ -78,12 +79,12 @@ public final class AgvnSaveDialogs {
             } catch (IOException e) { // a broken zip, a full phone
                 throw new IOException(e.getMessage() + before(activity, backup), e);
             }
-            if (count == 0 && !game.same) return activity.getString(game.places.isEmpty() ? R.string.agvn_save_import_unknown
-                    : R.string.agvn_save_import_none) + notes(activity, shortcut, game);
+            if (count == 0 && !game.same) return activity.getString(AgvnSaveLocations.known(game.places, game.light)
+                    ? R.string.agvn_save_import_none : R.string.agvn_save_import_unknown) + notes(activity, shortcut, game);
             String text = game.plain && !game.same
                     ? activity.getString(R.string.agvn_save_imported, count, readable(game.places.get(0).dir))
                     : restored(activity, game, count);
-            return text + (backup.isFile() ? before(activity, backup) : "") + notes(activity, shortcut, game);
+            return text + (backup.isFile() ? before(activity, backup) : "") + notes(activity, shortcut, game) + more;
         }, () -> {});
     }
 
@@ -105,7 +106,8 @@ public final class AgvnSaveDialogs {
 
     /** For a zip with nothing where {@code game} reads its saves: "Sao lưu ngay" does not take those in the game's folder. */
     static String unsure(Activity activity, AgvnSavePutBack game) {
-        boolean ownFolder = !game.places.isEmpty() && !game.places.get(0).zipPath.startsWith(AgvnSavePutBack.PROFILE);
+        boolean ownFolder = AgvnSaveLocations.known(game.places, game.light)
+                && !game.places.get(0).zipPath.startsWith(AgvnSavePutBack.PROFILE);
         return activity.getString(R.string.agvn_nc_luu_unsure)
                 + (ownFolder ? activity.getString(R.string.agvn_nc_luu_unsure_folder) : "");
     }
@@ -162,13 +164,6 @@ public final class AgvnSaveDialogs {
 
     static void message(Activity activity, String text) {
         new AlertDialog.Builder(activity).setMessage(text).setPositiveButton(android.R.string.ok, null).show();
-    }
-
-    static boolean htmlRunner(Activity activity, Shortcut shortcut) {
-        String runner = shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER);
-        if (!AgvnHtmlGame.RUNNER_HTML.equals(runner) || rpgMakerHtml(shortcut)) return false;
-        message(activity, activity.getString(R.string.agvn_save_html_note));
-        return true;
     }
 
     /** An RPG Maker MV/MZ game on "Chạy nhẹ": its saves are files in its save folder, as on a PC. */

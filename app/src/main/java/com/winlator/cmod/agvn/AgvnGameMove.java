@@ -164,7 +164,8 @@ public final class AgvnGameMove {
         new File(base + ".lnk").delete();
         new File(base + ".bat").delete();
         Log.i(TAG, "game " + s.name + " moved to container " + target.id + " (" + target.getWineVersion() + ")");
-        if (places.isEmpty() && key == null) note("Đã chuyển " + s.name + " sang Wine khác mà không biết game lưu save ở đâu");
+        if (!AgvnSaveLocations.known(places, false) && key == null)
+            note("Đã chuyển " + s.name + " sang Wine khác mà không biết game lưu save ở đâu");
         return new Shortcut(target, to);
     }
 
