@@ -92,6 +92,22 @@ public class AgvnKrkr2WiringTest {
         assertTrue(new File("src/main/assets/agvn/krkr2-license.txt").length() > 100_000);
     }
 
+    /** The bar, the keys and the menu of the other light games, and an error that says so instead of a plain exit. */
+    @Test
+    public void theBarTheErrorAndTheLogAreThere() throws Exception {
+        String dir = "src/main/java/com/winlator/cmod/agvn/";
+        String activity = source(dir + "AgvnKrkr2Activity.java");
+        assertTrue(activity.contains("AgvnLightTools.attach(this, AgvnLayouts.VN, name, gameDir, new AgvnKrkr2Host(this))"));
+        // the engine reads the keys as it starts
+        assertTrue(activity.indexOf("AgvnKrkr2Keys.prepare(gameDir)") < activity.indexOf("super.onCreate(savedInstanceState)"));
+        assertTrue(activity.contains("AgvnLightSession.shown(this, text)") && activity.contains("AgvnRgssFailure.ask(this, text"));
+        assertTrue(activity.contains("() -> answerMessage(0)")); // the engine waits for it, and quits by itself then
+        assertTrue(source("src/krkr2/java/org/tvp/kirikiri2/KR2Activity.java")
+                .contains("if (sInstance != null && sInstance.onEngineMessage(title, text, Buttons)) return;"));
+        assertTrue(source("src/krkr2/java/org/cocos2dx/lib/Cocos2dxRenderer.java").contains("if (drawn != null) drawn.run();"));
+        assertTrue(source(dir + "AgvnLiveLogs.java").contains("AgvnKrkr2Log.copy(gameDir, "));
+    }
+
     /** Hard rule 3: nothing is sent or fetched, no link leaves the app, no other app is talked to. */
     @Test
     public void theEnginesJavaSideReachesNothingOutside() throws Exception {

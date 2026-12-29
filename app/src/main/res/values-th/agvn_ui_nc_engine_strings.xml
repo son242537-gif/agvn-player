@@ -76,4 +76,5 @@
     <string name="agvn_nc_lines_off_note">หากต้องการเปิดอีกครั้ง: ปุ่มย้อนกลับ → \"กรอบอ่าน\"</string>
     <string name="agvn_nc_lines_hint">แตะประโยคเพื่อฟัง แตะค้างเพื่อคัดลอก</string>
     <string name="agvn_nc_saves_apart">เซฟของโหมดเบากับเซฟของเวอร์ชัน Windows ของเกมนี้แยกกันและใช้ร่วมกันไม่ได้ เซฟทั้งสองฝั่งยังอยู่ครบเมื่อคุณสลับไปมา</string>
+    <string name="agvn_nc_krkr2_menu_bar">แถบเมนูของเกม</string>
 </resources>

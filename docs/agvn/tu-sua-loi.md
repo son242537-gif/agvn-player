@@ -548,7 +548,7 @@ Từ bản 0.1.39 (`AgvnGracefulExit`). Phiếu ngày 08/10/2026: khách cập n
   sắp hết RAM, và mọi "Mở lại game ngay" (màn hình đen, phim, khung hình, chuyển Wine, "Tự sửa lỗi"). Chỉ game mà Unity
   báo đã crash là tắt ngay (`agvnExitNow`).
 - **Hỏi trước khi thoát:** menu bên trái và menu "Chạy nhẹ" cũng hỏi "Thoát game?" như thanh trên game. Game Ren'Py
-  "Chạy nhẹ" tự hỏi, nên app không hỏi thêm; KiriKiri "Chạy nhẹ" dùng menu của engine. Game PC đang tạm dừng (⏸) chạy
+  "Chạy nhẹ" tự hỏi, nên app không hỏi thêm. Game PC đang tạm dừng (⏸) chạy
   lại trước khi app hỏi: lúc tạm dừng, màn hình không nhận chạm, nên hai nút của câu hỏi cũng không bấm được.
 - **Game đứng hình:** quá 1,5 giây game chưa đóng thì app bỏ lớp che, hiện "Game chưa tự đóng" với nút "Tắt ngay". Game
   hỏi xác nhận ngay trong màn chơi (Ren'Py chạy bằng Windows) cũng trả lời được lúc đó; không trả lời thì hết 5 giây app
@@ -6506,8 +6506,7 @@ với `TypeError: mCrypto.scryptSync is not a function`.
     (`AgvnRecordMux`, giữ các gói tới trước khi đủ track để video không mất khung đầu).
   - Lưu `Movies/AGVN-Player/AGVN-<ngày>-<giờ>.mp4`, báo cho Thư viện ảnh quét. Không có mạng trong các lớp này.
 - **Chỗ bấm:** thanh bên của game Windows (`AgvnRecordRow`, cạnh "Camera 3D") và menu "Chạy nhẹ" (`AgvnLightMenu`).
-  `AgvnLightMenu` là menu chung của HTML, Ren'Py, RPG Maker (RGSS, EasyRPG) và Godot, nên cả năm đều có mục này.
-  Máy KiriKiri (`:krkr2`) không dùng menu đó: **chưa có** mục "Quay video".
+  `AgvnLightMenu` là menu chung của HTML, Ren'Py, RPG Maker (RGSS, EasyRPG), Godot và KiriKiri (từ 29/12/2026), nên đều có mục này.
 - **Quyền mới trong APK:** `RECORD_AUDIO` (chỉ để thu tiếng game; người chơi từ chối thì video không tiếng) và
   `FOREGROUND_SERVICE_MEDIA_PROJECTION`.
 - **Cái giá:** khi đang quay, bộ mã hoá video chạy cùng game, máy yếu sẽ tụt khung. Không quay thì không tốn gì.
@@ -6526,8 +6525,8 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - **Bật tắt tiếng:** `AgvnRecordActivity` hiện hộp "Quay video" với ô "Thu tiếng của game" (nhớ trong
     `agvn_record/sound`, mặc định bật) và nút "Bắt đầu quay". Tắt thì không xin quyền ghi âm, video không tiếng, app báo
     "không thu tiếng". Android 9 trở xuống: ô bị khoá, có chữ giải thích.
-  - **KiriKiri:** máy `:krkr2` tự vẽ menu của nó (cocos2d-x), app không thêm dòng vào được và chưa gắn menu "Chạy nhẹ".
-    Mục "Quay video" nằm ở **thông báo** "đang chạy game" của máy đó (`AgvnKeepAlive.Krkr2.agvnActions`,
+  - **KiriKiri:** từ 29/12/2026 có menu "Chạy nhẹ" như các game khác. Trước đó máy `:krkr2` chỉ có menu của engine, nên mục
+    "Quay video" còn nằm ở **thông báo** "đang chạy game" của máy đó (`AgvnKeepAlive.Krkr2.agvnActions`,
     `NotificationService.agvnActions`). Dừng bằng chính nút đó hoặc thông báo "Đang quay video".
   - **Thử máy:** (1) bỏ dấu ô tiếng → không hỏi quyền ghi âm, video không tiếng; mở lại thấy ô vẫn bỏ dấu; (2) game
     KiriKiri: kéo thông báo, bấm "Quay video", hộp hiện đè lên game, quay và dừng được, game chạy tiếp.

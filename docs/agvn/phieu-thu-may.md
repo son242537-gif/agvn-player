@@ -115,10 +115,27 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 
 ## 10. KiriKiri
 
-1. "Cách chạy" → "Chạy nhẹ", rồi các bước ở `kirikiri.md`. Chưa có kết quả máy nào.
-2. Chạy bằng Windows, thêm mới một game 1280×720: hộp xem trước ghi "Độ phân giải: 1280x1024", hình được phóng vừa màn hình.
-3. Game đen mãi lúc mở: chừng 30 giây sau có "Đổi màn hình game thành 1280×1024". Bấm, mở lại: có hình.
-4. Phim không phát: "Phim trong game không phát được" có "Bỏ qua phim" và "Chạy lại bằng Wine mới", thử cả hai.
+Cần ba game không khoá đang chạy tốt bằng Windows: một game thường, một game có phim mở đầu, một game có bản dịch tiếng
+Việt. Chưa có kết quả máy nào.
+
+1. Từng game: "Cách chạy" → "Chạy nhẹ", rồi các bước ở `kirikiri.md`, mục "Thử máy". Bước 11 (từng phím) trước tiên: phần
+   phím làm theo mã nguồn và bảng phím trong thư viện, chưa nghe game nào trả lời.
+2. **So với krkr2 2.0.0** (cài APK arm64 của dự án đó làm app riêng, chỉ trên máy thử; chưa đưa gì vào AGVN Player). Mỗi game
+   chơi cùng một đoạn 10 phút ở cả hai, chép thư mục game làm hai bản để save không lẫn. Ghi:
+
+   | Game | Bản | Vào tới menu (giây) | Chữ, dấu tiếng Việt, ngắt giữa từ | Phim | Nhạc, tiếng | Lưu, nạp | FPS, máy nóng | Lỗi |
+   |---|---|---|---|---|---|---|---|---|
+   | thường | đang có | | | | | | | |
+   | thường | 2.0.0 | | | | | | | |
+   | có phim | đang có | | | | | | | |
+   | có phim | 2.0.0 | | | | | | | |
+   | tiếng Việt | đang có | | | | | | | |
+   | tiếng Việt | 2.0.0 | | | | | | | |
+
+   Khi nào thì đổi engine: `kirikiri.md`, mục "So với krkr2 2.0".
+3. Chạy bằng Windows, thêm mới một game 1280×720: hộp xem trước ghi "Độ phân giải: 1280x1024", hình được phóng vừa màn hình.
+4. Game đen mãi lúc mở: chừng 30 giây sau có "Đổi màn hình game thành 1280×1024". Bấm, mở lại: có hình.
+5. Phim không phát: "Phim trong game không phát được" có "Bỏ qua phim" và "Chạy lại bằng Wine mới", thử cả hai.
 
 ## 11. Unreal, Godot
 

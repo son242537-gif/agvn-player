@@ -76,4 +76,5 @@
     <string name="agvn_nc_lines_off_note">To bring it back: Back button → \"Reading frame\".</string>
     <string name="agvn_nc_lines_hint">Tap a line to hear it, hold it to copy it.</string>
     <string name="agvn_nc_saves_apart">This game\'s Lite Run saves and Windows saves are separate and cannot be shared. Both stay untouched when you switch between the two.</string>
+    <string name="agvn_nc_krkr2_menu_bar">The game\'s menu bar</string>
 </resources>

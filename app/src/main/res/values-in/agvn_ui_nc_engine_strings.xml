@@ -76,4 +76,5 @@
     <string name="agvn_nc_lines_off_note">Untuk membukanya lagi: tombol Kembali → \"Bingkai baca\".</string>
     <string name="agvn_nc_lines_hint">Ketuk kalimat untuk mendengarnya, tahan untuk menyalinnya.</string>
     <string name="agvn_nc_saves_apart">Save Mode Ringan dan save versi Windows game ini terpisah dan tidak bisa dipakai bersama. Keduanya tetap utuh saat Anda berpindah.</string>
+    <string name="agvn_nc_krkr2_menu_bar">Bilah menu game</string>
 </resources>

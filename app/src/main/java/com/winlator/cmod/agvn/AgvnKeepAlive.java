@@ -60,8 +60,8 @@ public final class AgvnKeepAlive {
         }
 
         /**
-         * "Quay video" on the notification: the engine draws its own menu, which the app cannot add a row to, and
-         * has no "Chạy nhẹ" menu yet (maintainer's word, 15/12/2026: KiriKiri games record too).
+         * "Quay video" on the notification too, from before this engine had the "Chạy nhẹ" menu (maintainer's word,
+         * 15/12/2026: KiriKiri games record too).
          */
         @Override
         protected void agvnActions(androidx.core.app.NotificationCompat.Builder builder) {

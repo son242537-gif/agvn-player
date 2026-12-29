@@ -43,8 +43,7 @@ Anh Sơn quyết định ngày 02/10/2026:
     - Ren'Py có thêm Lưu, Tải và Tự chạy trong cùng cột đó để đọc bằng một ngón tay (sau bản 0.1.148, `AgvnReadingKeys`):
       là lưu nhanh, tải nhanh và tự chuyển câu có sẵn của Ren'Py. "Tự chạy" sáng khi đang bật, kể cả khi bật bằng nút của
       game. MV/MZ có ba phím này khi người chơi tải bộ "AGVN · Visual novel" bằng 🗂 (`html-reading.js`): Lưu, Tải mở màn
-      lưu và tải của game, Tự chạy bấm OK thay người chơi khi đã đủ thời gian đọc câu. KiriKiri chưa có, vì màn chơi đó
-      chưa gắn bộ công cụ này.
+      lưu và tải của game, Tự chạy bấm OK thay người chơi khi đã đủ thời gian đọc câu. KiriKiri chưa có.
     - RPG Maker và MV/MZ: D-pad, OK, Hủy, Chạy, Menu (Esc), Enter, Space.
     - Ren'Py nhận "Menu" là chuột phải và "Lịch sử" là lăn chuột lên, như trên PC. RPG Maker XP/VX/VX Ace nhận OK là
       Enter.
@@ -85,7 +84,6 @@ Anh Sơn quyết định ngày 02/10/2026:
     - Lúc bật, ngón đầu tiên phải đợi xem có ngón thứ hai không (0,1 giây khi hình chưa phóng), nên game không nhận nhầm một
       cú bấm mỗi khi chụm. Chạm nhanh hai ngón vẫn là chuột phải; lăn chuột bằng hai ngón thì tắt mục này mới có.
     - Game Windows để "Bàn di chuột": lúc bật thì chạm đâu bấm đó, vì con trỏ có thể nằm ngoài phần đang thấy.
-    - Chưa có ở KiriKiri (màn chơi đó không có menu của app).
   - **"Xoay dọc"** (sau bản 0.1.148, mọi game "Chạy nhẹ" trừ KiriKiri; `AgvnUpright`): cầm máy đứng, hình ở trên, phím ở
     dưới, để đọc truyện bằng một tay. Nhớ theo từng game; chưa bật thì game vẫn nằm ngang.
     - Hình rộng bằng màn hình, nằm dưới lỗ camera, giữa phần mà phím chừa ra. Trang chỉ nhận một khung có đúng tỉ lệ hình
@@ -101,12 +99,11 @@ Anh Sơn quyết định ngày 02/10/2026:
     - Màn dọc có bộ phím riêng. Lúc đầu là bộ của màn ngang dồn xuống đáy, phím to và cách mép như cũ; ✎ và ⇄ khi đang đứng
       chỉ đổi bộ này, "Mặc định" trả về như lúc đầu. 🗂 chỉ có khi nằm ngang, vì các bộ đã lưu là của màn ngang.
     - App xét theo hình dạng thật của màn: máy tính bảng không chịu xoay thì vẫn là phím màn ngang.
-    - Chưa có ở KiriKiri (màn chơi đó không có menu của app) và game Windows (phím ảo của Wine là bộ khác). Engine nào thử
+    - Chưa có ở KiriKiri (chưa thử engine đó ở màn dọc) và game Windows (phím ảo của Wine là bộ khác). Engine nào thử
       trên máy thấy hỏng thì cho `canTurn()` trong Host của engine đó trả về `false`.
   - **"Chụp ảnh game"** (sau bản 0.1.148, cả ở menu bên của game Windows; `AgvnShot`): lưu riêng hình của game, không có
     phím ảo, thanh trên cùng, HUD và viền đen. Lần đầu app hỏi lưu vào Thư viện ảnh (`Pictures/AGVN-Player`) hay thư mục
-    của app (`AGVN-Player/screenshots`, Thư viện ảnh không thấy); nhấn giữ mục này để chọn lại. Chưa có ở KiriKiri (màn
-    chơi đó không có menu của app) và ở game Windows chạy bằng DisplayX (app không đọc được hình, nên chỉ cách dùng 👁 rồi
+    của app (`AGVN-Player/screenshots`, Thư viện ảnh không thấy); nhấn giữ mục này để chọn lại. Chưa có ở game Windows chạy bằng DisplayX (app không đọc được hình, nên chỉ cách dùng 👁 rồi
     chụp bằng phím của máy).
   - **Mở menu hoặc sửa phím thì game tạm dừng** (sau bản 0.1.148, `AgvnLightTools.Host.pause`) ở game web (MV/MZ, Tyrano:
     trang đứng yên như lúc rời app) và RPG Maker 2000/2003 (cách dừng riêng của EasyRPG Player, như khi có hộp thoại che
@@ -130,7 +127,7 @@ Anh Sơn quyết định ngày 02/10/2026:
     `layout.upright.<thư mục game>`, dạng `.icp`), vì Ren'Py và RPG Maker chạy ở tiến trình riêng. Game chưa có bộ phím
     riêng dùng bộ phím của loại game, với vị trí phím bản 0.1.6–0.1.8 đã lưu cho cả loại game (`keys.<loại>`).
   - **HUD** (góc trên bên trái): RAM của game (Ren'Py, RPG Maker), RAM trống, pin, nhiệt độ; FPS. Game
-    Ren'Py chỉ hiện FPS lúc hình đang chuyển động, vì đứng yên thì nó không vẽ gì; game KiriKiri không có FPS.
+    Ren'Py chỉ hiện FPS lúc hình đang chuyển động, vì đứng yên thì nó không vẽ gì.
   - **Bàn phím ở game HTML:** chữ gõ được gửi vào trang thành phím bấm, cho game đọc phím (plugin nhập tên của MV).
 - **Gửi nhật ký khi đang chơi:** "Gửi nhật ký" (menu ⋮ của game, menu Chạy nhẹ, hay mục dưới "Xem log" ở menu bên của
   game Windows) gom luôn phiên đang chạy: log engine và log Wine tới lúc đó, logcat của app (mkxp-z, SDL, Ren'Py,

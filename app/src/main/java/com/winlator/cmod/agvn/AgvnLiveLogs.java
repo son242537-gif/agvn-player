@@ -82,6 +82,7 @@ final class AgvnLiveLogs {
         File easyRpg = new File(into, AgvnEasyRpgFiles.RUN_DIR);
         if (easyRpgLog.isFile() && easyRpg.mkdirs())
             AgvnEngineLogs.copy(Collections.singletonList(easyRpgLog), easyRpg, 0);
+        AgvnKrkr2Log.copy(gameDir, new File(into, AgvnKrkr2Log.FOLDER), 0); // a KiriKiri game's own log of its last error
         List<File> own = AgvnGameDirLogs.beside(gameDir);
         long since = lastIsThis ? startOf(last) : 0;
         File game = new File(into, GAME);

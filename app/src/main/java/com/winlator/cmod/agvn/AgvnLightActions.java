@@ -88,11 +88,13 @@ final class AgvnLightActions {
 
     /**
      * True when {@code runner}'s game gets {@code binding}: the mouse of an RPG Maker XP/VX/VX Ace game is the finger
-     * on its picture ({@link AgvnTouchMouse}), EasyRPG Player takes none, an HTML page the keys {@link #dom} knows.
+     * on its picture ({@link AgvnTouchMouse}), EasyRPG Player takes none, an HTML page the keys {@link #dom} knows, the
+     * KiriKiri engine those of {@link AgvnKrkr2Keys} and no middle button.
      */
     static boolean sendable(String runner, String binding) {
         int action = of(binding);
         if (action == NONE) return false;
+        if (AgvnHtmlGame.RUNNER_KRKR2.equals(runner)) return action > 0 ? AgvnKrkr2Keys.reaches(action) : action != MIDDLE_CLICK;
         if (action < 0) return !AgvnHtmlGame.RUNNER_RGSS.equals(runner) && !AgvnHtmlGame.RUNNER_EASYRPG.equals(runner);
         return !AgvnHtmlGame.RUNNER_HTML.equals(runner) || dom(action) != null;
     }
