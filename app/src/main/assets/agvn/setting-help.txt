@@ -446,7 +446,7 @@ Là gì: Kéo giãn hình của mọi game cho phủ kín màn hình điện tho
 Vì sao chỉnh: Bật khi muốn hình game to hết màn hình. Màn điện thoại dài hơn khung game, nên hình sẽ hơi bè ngang (nhân vật béo ra một chút).
 Chỉnh thế nào: Mặc định tắt (giữ đúng tỷ lệ). Game nào đã chọn riêng "Kéo giãn toàn màn hình" trong cài đặt game thì theo lựa chọn của game đó. Áp dụng từ lần mở game sau.
 
-[Sao lưu bản lưu cho mọi game]
+[Tự sao lưu save cho mọi game]
 Là gì: Khi bật, sau mỗi lần chơi, app tự sao lưu save của game nếu save có thay đổi. Bản sao lưu nằm trong thư mục AGVN-Player/Saves/<tên game>/ trong bộ nhớ máy.
 Vì sao chỉnh: Nên để bật để đỡ mất tiến trình chơi khi save bị hỏng, lỡ xóa dữ liệu hoặc cài lại app.
 Chỉnh thế nào: Mặc định: bật. Mỗi game giữ 3 bản tự động mới nhất; muốn giữ thêm thì bấm “Sao lưu ngay” trong “Save của game”. Ở đó cũng bật hoặc tắt được cho riêng từng game.
@@ -514,7 +514,7 @@ Chỉnh thế nào: Để tắt (mặc định). Chỉ muốn tắt cho một ga
 [Tự động sao lưu]
 Là gì: Sau mỗi lần chơi, app tự sao lưu save của game nếu save có thay đổi, kể cả khi game bị tắt ngang. App giữ 3 bản tự động mới nhất, không đụng tới các bản bạn tự sao lưu.
 Vì sao chỉnh: Nên để bật, phòng khi save bị hỏng, lỡ lưu đè hoặc lỡ xóa game. Tắt nếu bạn cần tiết kiệm chỗ trống.
-Chỉnh thế nào: Mặc định: bật. Công tắc này chỉ dùng cho game đang xem; muốn đổi cho mọi game thì vào Cài đặt → “Sao lưu bản lưu cho mọi game”. Save quá lớn thì app không tự sao lưu, hãy bấm “Sao lưu ngay”.
+Chỉnh thế nào: Mặc định: bật. Công tắc này chỉ dùng cho game đang xem; muốn đổi cho mọi game thì vào Cài đặt → “Tự sao lưu save cho mọi game”. Save quá lớn thì app không tự sao lưu, hãy bấm “Sao lưu ngay”.
 
 [Visual C++ 2010]
 Là gì: Bộ thư viện chạy Visual C++ 2010 (msvcp100, msvcr100) mà nhiều game và công cụ cần để mở được.

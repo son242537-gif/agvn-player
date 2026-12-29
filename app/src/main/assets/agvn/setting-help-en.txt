@@ -447,7 +447,7 @@ Là gì: Stretches every game's picture to fill the phone screen, with no black 
 Vì sao chỉnh: Turn it on for game pictures that fill the screen. Phone screens are longer than the game frame, so the picture will look a bit wide (characters look slightly chubbier).
 Chỉnh thế nào: Off by default (keeps the right proportions). Games with their own "Stretch to full screen" choice in Game settings follow that choice. Applies from the next time you open a game.
 
-[Sao lưu bản lưu cho mọi game]
+[Tự sao lưu save cho mọi game]
 Là gì: When on, after each time you play, the app backs up the game's saves if they changed. Backups go to the AGVN-Player/Saves/<game name>/ folder on your phone storage.
 Vì sao chỉnh: Best left on, so you're less likely to lose progress when a save breaks, data gets deleted by mistake, or you reinstall the app.
 Chỉnh thế nào: Default: on. Each game keeps its 3 newest automatic backups; to keep more, tap “Back up now” in Game saves. You can also turn this on or off for a single game there.

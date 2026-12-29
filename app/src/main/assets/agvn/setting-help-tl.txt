@@ -446,7 +446,7 @@ Là gì: Ini-stretch ang larawan ng lahat ng game para mapuno ang screen ng phon
 Vì sao chỉnh: I-on kapag gusto mong punong-puno ang screen. Mas mahaba ang screen ng phone kaysa sa frame ng game, kaya bahagyang lalapad ang larawan (medyo tataba ang mga karakter).
 Chỉnh thế nào: Default: naka-off (tamang ratio). Ang game na may sariling pili sa "I-stretch sa buong screen" sa settings ng game ay susunod sa pili nito. Mag-a-apply sa susunod na pagbukas ng game.
 
-[Sao lưu bản lưu cho mọi game]
+[Tự sao lưu save cho mọi game]
 Là gì: Kapag naka-on, pagkatapos ng bawat laro, kusang bina-back up ng app ang save ng game kapag nagbago ito. Nasa folder na AGVN-Player/Saves/<pangalan ng game>/ sa storage ng phone ang mga backup.
 Vì sao chỉnh: Mas mabuting naka-on para hindi mawala ang progress kapag nasira ang save, nabura ang data o in-install ulit ang app.
 Chỉnh thế nào: Default: naka-on. 3 pinakabagong auto backup ang itinatabi sa bawat game; para magtabi ng higit pa, pindutin ang “I-back up ngayon” sa Mga save ng game. Doon mo rin ito mai-o-on o mai-o-off para sa isang game lang.

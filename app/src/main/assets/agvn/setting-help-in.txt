@@ -446,7 +446,7 @@ Là gì: Merentangkan gambar semua game hingga memenuhi layar ponsel, tanpa gari
 Vì sao chỉnh: Aktifkan jika ingin gambar game sebesar layar. Layar ponsel lebih panjang dari bingkai game, jadi gambar akan sedikit melebar (karakter tampak sedikit lebih gemuk).
 Chỉnh thế nào: Default mati (rasio tetap). Game yang sudah memilih sendiri "Regangkan ke layar penuh" di Pengaturan game akan mengikuti pilihannya. Berlaku mulai game dibuka berikutnya.
 
-[Sao lưu bản lưu cho mọi game]
+[Tự sao lưu save cho mọi game]
 Là gì: Jika aktif, setiap selesai bermain, aplikasi otomatis mencadangkan save game jika berubah. Cadangan ada di folder AGVN-Player/Saves/<nama game>/ di penyimpanan ponsel.
 Vì sao chỉnh: Sebaiknya biarkan aktif agar progres tidak hilang saat save rusak, data terhapus tanpa sengaja, atau aplikasi dipasang ulang.
 Chỉnh thế nào: Default: aktif. Tiap game menyimpan 3 cadangan otomatis terbaru; untuk menyimpan lebih banyak, ketuk “Cadangkan sekarang” di Save game. Di sana juga bisa diaktifkan atau dimatikan untuk satu game saja.
