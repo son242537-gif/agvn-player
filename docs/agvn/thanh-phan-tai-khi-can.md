@@ -300,3 +300,54 @@ xem "DXVK 2.7.1 và bản arm64ec" trong [`hieu-nang-moi-may.md`](./hieu-nang-mo
 DXVK Sarek 1.15 (từ 29/12/2026) đã có đủ trong app: script làm gói, mục trong `AgvnParts` và cách sửa `dxvk-sarek`. App chưa
 mời tải vì gói chưa đăng: `AgvnParts.SAREK` còn để dung lượng 0. Cách đăng: xem "DXVK-Sarek cho máy Mali" trong
 [`hieu-nang-moi-may.md`](./hieu-nang-moi-may.md).
+
+## Engine của "Chạy nhẹ" thành phần tải khi cần: chuẩn bị, chưa làm
+
+Viết ngày 29/12/2026. App **chưa có** công tắc nào cho việc này: mọi engine vẫn nằm trong APK. Mục này ghi sẵn tách được
+gì, nhẹ được bao nhiêu và hỏng gì khi không có mạng, để anh Sơn quyết.
+
+Đo trên APK 0.1.148 (613 MiB). "Trong APK" là cỡ đã nén, tức phần người mới tải nhẹ đi:
+
+| Engine | Tệp | Trong APK | Giải nén | Tách? |
+|---|---|---|---|---|
+| Ruby cũ của RPG Maker XP, VX, VX Ace | `libmkxp-z-18.so`, `libmkxp-z-19.so` | 12,7 MiB | 28,5 MiB | Nên tách đầu tiên |
+| Ren'Py 7 | `librenpython7.so`, `assets/agvn/renpy7.zip` | 14,1 MiB | 36,4 MiB | Được |
+| KiriKiri | `libkrkr2yuri.so`, `assets/agvn/krkr2/` | 14,5 MiB | 33,6 MiB | Được |
+| Godot | `libgodot_android.so` | 23,3 MiB | 69,0 MiB | Được, khó nhất |
+| Ren'Py 8, mkxp-z (Ruby 3.1), EasyRPG | | 34 MiB | | Giữ trong APK: loại game hay gặp nhất, hoặc quá nhỏ |
+
+Tách cả bốn thì người mới tải nhẹ đi khoảng 65 MiB, còn chừng 548 MiB. Người đang dùng app gần như không được lợi: họ cập
+nhật bằng tệp vá, và engine không đổi thì không nằm trong tệp vá.
+
+**Hỏng gì khi không có mạng.** Trang tải hứa "Chơi không cần mạng" ([`cap-nhat-ung-dung.md`](./cap-nhat-ung-dung.md)). Tách
+engine là một **ngoại lệ** của câu đó: cài app xong, tắt mạng, chép thêm một game loại này vào thì chưa mở bằng "Chạy nhẹ"
+được cho tới khi có mạng một lần.
+
+- Ruby cũ: chỉ mất cách sửa "đổi sang Ruby cũ" khi một game báo lỗi script. Game vẫn mở bằng Ruby 3.1.
+- Ren'Py 7, KiriKiri, Godot: game có exe thì mở tạm bằng Windows, chậm hơn, và save hai bên có thể nằm ở hai chỗ. Game
+  không có exe thì không mở được.
+- Nếu làm thì phải thêm tên các engine này vào câu "phần tải thêm" của trang tải, và vào mục "Chế độ máy bay" của
+  [`phieu-thu-may.md`](./phieu-thu-may.md), cùng lúc với bản đầu tiên không gói sẵn.
+
+**Bẫy phải xử lý trước khi tách:**
+
+1. **Người đã có game loại đó trong thư viện.** Bản mới cài đè là engine trong APK mất ngay, game hôm qua còn chơi được
+   hôm nay đòi tải. Bản **trước** bản tách phải chép sẵn engine mà thư viện đang dùng ra thư mục của app, theo đúng tên và
+   SHA-256 của phần tải.
+2. **Đổi engine là tải lại trọn phần đó.** Phần tải không đi theo tệp vá. Mã Java và thư viện gọi nhau theo tên, nên app mới
+   phải đi với đúng bản thư viện: tên tệp phải mang số phiên bản, tệp cũ trên `thanh-phan-1` giữ nguyên.
+3. **Nạp thư viện từ thư mục của app** (`System.load` với đường dẫn đủ) thay cho `System.loadLibrary`. Ren'Py 8.6.2 đã
+   viết theo cách này (`AgvnRenpy86`, `app/src/renpy86`), nhưng chưa chạy trên máy nào: thử nó trước.
+   - Ruby cũ, Ren'Py 7: SDL nạp thư viện chính theo tên (`getLibraries`, `getMainSharedObject`), phải đổi cả hai chỗ.
+     `AgvnRgssRuby.available` đã biết "không có thư viện thì không mời", nên phần này ít việc nhất.
+   - KiriKiri: `AgvnKrkr2Activity` và `Cocos2dxActivity` cùng nạp theo tên, và đọc giao diện, phông từ `assets/agvn/krkr2`:
+     hoặc để `assets` lại trong APK (3 MiB), hoặc sửa chỗ đọc.
+   - Godot: thư viện Java của Godot tự nạp `godot_android` khi lớp của nó được dùng lần đầu, phải nạp trước bằng đường dẫn đủ
+     và thử xem lần nạp theo tên sau đó có chịu không.
+4. **Chỗ quyết định "Chạy nhẹ" lúc thêm game** (`AgvnRunMode.atImport`) đang coi engine lúc nào cũng có. Phải hỏi tải ở đó
+   hoặc ở lần mở đầu, với "Để sau" đưa về Windows như Ren'Py 8.6.2.
+5. **Giấy phép:** tệp giấy phép của engine ở lại trong APK. Phần tải của engine GPL cần kèm cách lấy mã nguồn như APK.
+
+**Thứ tự đề nghị:** đưa Ren'Py 8.6.2 lên trước, vì nó dùng đúng cơ chế này mà không lấy đi gì của ai. Chạy ổn trên máy thật thì
+tách Ruby cũ. Ren'Py 7, KiriKiri và Godot chỉ tách khi có số cho thấy người mới bỏ cuộc vì APK nặng: 65 MiB trên 613 MiB là
+khoảng 11%, trong khi hệ tệp gốc và Proton 9 (254 MiB) vẫn phải tải.
