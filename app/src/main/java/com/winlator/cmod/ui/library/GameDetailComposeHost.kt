@@ -157,7 +157,7 @@ private fun LandscapeDetail(title: String, subtitle: String, artwork: Bitmap?, f
 
         Surface(
             onClick = { activity?.onBackPressedDispatcher?.onBackPressed() },
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 16.dp).size(44.dp),
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 16.dp).size(48.dp),
             shape = RoundedCornerShape(12.dp),
             color = Color.Black.copy(.62f),
             contentColor = Color.White,
@@ -195,7 +195,7 @@ private fun LandscapeDetail(title: String, subtitle: String, artwork: Bitmap?, f
                     Spacer(Modifier.height(20.dp))
                     Button(
                         onClick = callbacks::onPlay,
-                        modifier = Modifier.fillMaxWidth().height(52.dp),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black)
                     ) {
@@ -229,7 +229,7 @@ private fun PortraitDetail(title: String, subtitle: String, artwork: Bitmap?, fa
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(
                 onClick = callbacks::onPlay,
-                modifier = Modifier.fillMaxWidth().height(54.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
             ) { Icon(Icons.Outlined.PlayArrow, null); Spacer(Modifier.size(8.dp)); Text(stringResource(R.string.agvn_ui_library_play), fontWeight = FontWeight.Bold) }

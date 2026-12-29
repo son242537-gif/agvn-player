@@ -141,4 +141,14 @@
     <string name="agvn_nc_dung_cache_note">Shared by all games that run on Windows; it makes them smoother. Tap to clear.</string>
     <string name="agvn_nc_dung_cache_ask">Clear the picture cache of all games? The next time you play, a game may load slowly and stutter at first, then it is as before. Games and saves are not lost.</string>
     <string name="agvn_nc_dung_cache_clear">Clear cache</string>
+    <string name="agvn_nc_say_key_add">Add a button</string>
+    <string name="agvn_nc_say_key_remove">Remove the selected button</string>
+    <string name="agvn_nc_say_key_change">Change the selected button</string>
+    <string name="agvn_nc_say_key_color">Color of the keys</string>
+    <string name="agvn_nc_say_lens_move">Hold and drag to move this panel</string>
+    <string name="agvn_nc_say_lens_hide">Close the magnifier</string>
+    <string name="agvn_nc_say_larger">Zoom in</string>
+    <string name="agvn_nc_say_smaller">Zoom out</string>
+    <string name="agvn_nc_say_less">Less</string>
+    <string name="agvn_nc_say_more">More</string>
 </resources>

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -112,9 +113,9 @@ internal fun AgvnSetupSteps(state: AgvnSetupState, actions: AgvnSetupActions) {
         Spacer(Modifier.height(10.dp))
         Text(state.problem, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(6.dp))
-        Button(onClick = actions::onRetry, modifier = Modifier.fillMaxWidth().height(50.dp)) { Text(stringResource(R.string.agvn_setup_retry)) }
+        Button(onClick = actions::onRetry, modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(stringResource(R.string.agvn_setup_retry)) }
         Spacer(Modifier.height(6.dp))
-        OutlinedButton(onClick = actions::onSendLogs, modifier = Modifier.fillMaxWidth().height(50.dp)) { Text(stringResource(R.string.agvn_logs_send)) }
+        OutlinedButton(onClick = actions::onSendLogs, modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(stringResource(R.string.agvn_logs_send)) }
     }
 }
 

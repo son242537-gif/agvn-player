@@ -23,8 +23,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PageSize
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material3.Icon
@@ -48,6 +50,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -152,6 +156,7 @@ internal fun LandscapePagerCore(
                             Surface(
                                 onClick = { callbacks.onOpen(candidate.shortcutPath) },
                                 modifier = Modifier
+                                    .semantics { contentDescription = candidate.name } // AGVN: the card is only a picture
                                     .size(206.dp, 322.dp)
                                     .scale(cardScale),
                                 shape = RoundedCornerShape(16.dp),
@@ -164,7 +169,7 @@ internal fun LandscapePagerCore(
                     }
                 }
                 Spacer(Modifier.width(26.dp))
-                Column(Modifier.weight(.9f)) {
+                Column(Modifier.weight(.9f).verticalScroll(rememberScrollState())) { // AGVN: large letters need more than the screen
                     Text(item.name, color = Color.White, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Text(
                         AgvnCardText.lines(LocalContext.current, item.light, item.lastRunAt, item.playTime, false),
@@ -182,7 +187,7 @@ internal fun LandscapePagerCore(
                         ) { Text(stringResource(R.string.agvn_ui_library_details), Modifier.padding(horizontal = 21.dp, vertical = 11.dp)) }
                         Surface(
                             onClick = { callbacks.onRun(item.shortcutPath) },
-                            modifier = Modifier.size(44.dp),
+                            modifier = Modifier.size(48.dp),
                             shape = CircleShape,
                             color = Color.Black.copy(.62f),
                             contentColor = Color.White

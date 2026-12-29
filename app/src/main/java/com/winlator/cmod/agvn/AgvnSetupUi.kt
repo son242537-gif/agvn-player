@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -118,7 +119,7 @@ private fun SetupHeader(compact: Boolean) {
 private fun StartButton(state: AgvnSetupState, actions: AgvnSetupActions) {
     if (!state.ready) return
     Spacer(Modifier.height(14.dp))
-    Button(onClick = actions::onStartPlaying, modifier = Modifier.fillMaxWidth().height(54.dp)) {
+    Button(onClick = actions::onStartPlaying, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) {
         Text(stringResource(R.string.agvn_setup_start), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
     }
 }

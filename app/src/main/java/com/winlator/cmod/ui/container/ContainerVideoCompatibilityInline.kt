@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.agvnSwitchRow
 import com.winlator.cmod.box64.Box64PresetManager
 import com.winlator.cmod.container.ContainerManager
 import com.winlator.cmod.contents.ContentProfile
@@ -295,9 +296,9 @@ private fun VCField(label: String, value: String, onChange: (String) -> Unit) {
 
 @Composable
 private fun VCToggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().agvnSwitchRow(checked, onChange = onChange).padding(horizontal = 12.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f))
-        Switch(checked = checked, onCheckedChange = onChange)
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 

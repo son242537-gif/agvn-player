@@ -141,4 +141,14 @@
     <string name="agvn_nc_dung_cache_note">所有用 Windows 方式运行的游戏共用，让画面更流畅。点按可清理。</string>
     <string name="agvn_nc_dung_cache_ask">清理所有游戏的画面缓存？下次玩时，游戏一开始可能加载较慢、有些卡顿，之后会恢复正常。游戏和存档不会丢失。</string>
     <string name="agvn_nc_dung_cache_clear">清理缓存</string>
+    <string name="agvn_nc_say_key_add">添加按键</string>
+    <string name="agvn_nc_say_key_remove">删除选中的按键</string>
+    <string name="agvn_nc_say_key_change">调整选中的按键</string>
+    <string name="agvn_nc_say_key_color">按键颜色</string>
+    <string name="agvn_nc_say_lens_move">按住拖动可移动此面板</string>
+    <string name="agvn_nc_say_lens_hide">关闭放大镜</string>
+    <string name="agvn_nc_say_larger">放大</string>
+    <string name="agvn_nc_say_smaller">缩小</string>
+    <string name="agvn_nc_say_less">减少</string>
+    <string name="agvn_nc_say_more">增加</string>
 </resources>

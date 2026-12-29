@@ -141,4 +141,14 @@
     <string name="agvn_nc_dung_cache_note">เกมทั้งหมดที่รันด้วย Windows ใช้ร่วมกัน ช่วยให้ภาพลื่นขึ้น แตะเพื่อล้าง</string>
     <string name="agvn_nc_dung_cache_ask">ล้างแคชภาพของทุกเกม? ครั้งต่อไปที่เล่น เกมอาจโหลดนานและกระตุกในช่วงแรก แล้วจะกลับมาเหมือนเดิม เกมและเซฟไม่หาย</string>
     <string name="agvn_nc_dung_cache_clear">ล้างแคช</string>
+    <string name="agvn_nc_say_key_add">เพิ่มปุ่ม</string>
+    <string name="agvn_nc_say_key_remove">ลบปุ่มที่เลือก</string>
+    <string name="agvn_nc_say_key_change">ปรับปุ่มที่เลือก</string>
+    <string name="agvn_nc_say_key_color">สีของชุดปุ่ม</string>
+    <string name="agvn_nc_say_lens_move">แตะค้างแล้วลากเพื่อย้ายแผงนี้</string>
+    <string name="agvn_nc_say_lens_hide">ปิดแว่นขยาย</string>
+    <string name="agvn_nc_say_larger">ขยาย</string>
+    <string name="agvn_nc_say_smaller">ย่อ</string>
+    <string name="agvn_nc_say_less">ลด</string>
+    <string name="agvn_nc_say_more">เพิ่ม</string>
 </resources>

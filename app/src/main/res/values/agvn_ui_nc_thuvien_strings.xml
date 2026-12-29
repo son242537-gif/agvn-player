@@ -141,4 +141,14 @@
     <string name="agvn_nc_dung_cache_note">Mọi game chạy bằng Windows dùng chung, giúp hình đỡ giật. Chạm để xóa.</string>
     <string name="agvn_nc_dung_cache_ask">Xóa bộ đệm hình của mọi game? Lần chơi sau, game có thể nạp lâu và giật lúc đầu, rồi trở lại như cũ. Game và save không mất.</string>
     <string name="agvn_nc_dung_cache_clear">Xóa bộ đệm</string>
+    <string name="agvn_nc_say_key_add">Thêm nút</string>
+    <string name="agvn_nc_say_key_remove">Xóa nút đang chọn</string>
+    <string name="agvn_nc_say_key_change">Chỉnh nút đang chọn</string>
+    <string name="agvn_nc_say_key_color">Màu của bộ phím</string>
+    <string name="agvn_nc_say_lens_move">Giữ rồi kéo để dời bảng này</string>
+    <string name="agvn_nc_say_lens_hide">Tắt kính lúp</string>
+    <string name="agvn_nc_say_larger">Phóng to</string>
+    <string name="agvn_nc_say_smaller">Thu nhỏ</string>
+    <string name="agvn_nc_say_less">Giảm</string>
+    <string name="agvn_nc_say_more">Tăng</string>
 </resources>

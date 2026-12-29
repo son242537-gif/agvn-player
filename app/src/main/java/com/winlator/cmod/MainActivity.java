@@ -487,7 +487,10 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
             actionBar.setDisplayHomeAsUpEnabled(detail);
-            if (detail) actionBar.setHomeAsUpIndicator(R.drawable.ui_ic_back);
+            if (detail) {
+                actionBar.setHomeAsUpIndicator(R.drawable.ui_ic_back);
+                actionBar.setHomeActionContentDescription(R.string.agvn_ui_library_back); // AGVN: not the flag's words
+            }
             else showLanguageFlag(actionBar); // AGVN
         }
     }

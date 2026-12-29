@@ -99,6 +99,7 @@
         <!-- Play Button in between title and playtime -->
         <ImageButton
             android:id="@+id/playButton"
+            android:contentDescription="@string/play"
             android:layout_width="64dp"
             android:layout_height="64dp"
             android:src="@drawable/icon_play"

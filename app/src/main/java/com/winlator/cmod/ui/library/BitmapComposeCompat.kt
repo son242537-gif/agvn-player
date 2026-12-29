@@ -98,6 +98,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -250,7 +253,7 @@ private fun LibraryRootBody(
                 if (last != null && place.firstVisibleItemIndex <= 1 && place.firstVisibleItemScrollOffset == 0) place.scrollToItem(0)
             }
             LazyVerticalGrid(
-                columns = GridCells.Adaptive(if (grid) 172.dp else 360.dp),
+                columns = GridCells.Adaptive(if (grid) coverWidth(configuration.fontScale) else 360.dp),
                 state = place,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 112.dp),
@@ -267,6 +270,9 @@ private fun LibraryRootBody(
         }
     }
 }
+
+/** AGVN: a cover's words lie on the cover: in large letters they need a larger one. */
+private fun coverWidth(fontScale: Float) = if (fontScale > 1.3f) 240.dp else 172.dp
 
 /** "Gần đây" is an order of its own: the games played last first. */
 private fun orderOf(filter: LibraryFilter, list: AgvnLibraryList): AgvnLibrarySort.Order =
@@ -388,6 +394,7 @@ private fun LibraryOrientationMenu(activity: MainActivity?) {
 @Composable
 private fun OrientationToggleMenuItem(label: String, checked: Boolean, onClick: () -> Unit) {
     DropdownMenuItem(
+        modifier = Modifier.semantics { toggleableState = ToggleableState(checked) }, // AGVN: a screen reader says how it stands
         text = { Text(label) },
         trailingIcon = { Switch(checked = checked, onCheckedChange = null) },
         onClick = onClick
@@ -417,6 +424,7 @@ private fun LibraryTopIcon(icon: ImageVector, selected: Boolean, label: String, 
 @Composable
 private fun LibraryFilterChip(label: String, selected: Boolean, click: () -> Unit) {
     Surface(
+        selected = selected,
         onClick = click,
         shape = RoundedCornerShape(10.dp),
         color = if (selected) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent,
@@ -504,7 +512,7 @@ internal fun CoverArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
         Box(Modifier.aspectRatio(.72f)) {
             ArtworkCompat(userArtworkPath(item) ?: item.coverPath ?: item.bannerPath ?: item.iconPath, item.fallbackIcon, Modifier.fillMaxSize())
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent, Color.Black.copy(.92f)))))
-            Column(Modifier.align(Alignment.BottomStart).padding(start = 14.dp, end = 50.dp, bottom = 13.dp)) {
+            Column(Modifier.align(Alignment.BottomStart).padding(start = 14.dp, end = 54.dp, bottom = 13.dp)) {
                 Text(item.name, color = Color.White, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(
                     AgvnCardText.lines(LocalContext.current, item.light, item.lastRunAt, item.playTime, true),
@@ -515,7 +523,7 @@ internal fun CoverArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
             if (picking) LibrarySelectionMark(selection?.isPicked(item.shortcutPath) == true, Modifier.align(Alignment.TopEnd).padding(9.dp))
             else {
                 Box(Modifier.align(Alignment.TopEnd)) { MenuButtonCompat(item, cb, true) }
-                Box(Modifier.align(Alignment.BottomEnd).padding(9.dp)) { PlayCompat(item, cb, true) }
+                Box(Modifier.align(Alignment.BottomEnd).padding(6.dp)) { PlayCompat(item, cb, true) }
             }
         }
     }
@@ -553,7 +561,7 @@ private fun ArtworkCompat(path: String?, fallback: Bitmap?, modifier: Modifier) 
 private fun PlayCompat(item: LibraryItem, cb: LibraryCallbacks, overlay: Boolean) {
     Surface(
         onClick = { cb.onRun(item.shortcutPath) },
-        modifier = Modifier.size(42.dp),
+        modifier = Modifier.size(48.dp),
         shape = CircleShape,
         color = if (overlay) Color.Black.copy(.72f) else MaterialTheme.colorScheme.surfaceVariant,
         contentColor = if (overlay) Color.White else MaterialTheme.colorScheme.onSurface
