@@ -58,11 +58,12 @@ def newParts = [
         "wine-mono-10.4.1-x86.tar.xz": ["wine_mono_10_4_1_sha256",
                 "https://github.com/wine-mono/wine-mono/releases/download/wine-mono-10.4.1/wine-mono-10.4.1-x86.tar.xz"],
 ]
+def newPartsDir = new File(projectDir, "agvn-downloads")
 
 tasks.register("downloadNewParts") {
     doLast {
         newParts.each { name, from ->
-            File part = new File(projectDir, "agvn-downloads/${name}")
+            File part = new File(newPartsDir, name)
             wine10Pinned(part, from[0]) { File target ->
                 target.parentFile.mkdirs()
                 new URL(from[1]).withInputStream { input ->
