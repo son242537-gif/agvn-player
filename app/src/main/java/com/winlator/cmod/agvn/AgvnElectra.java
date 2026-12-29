@@ -240,7 +240,7 @@ public final class AgvnElectra {
 
     /** The line for the session's events, once; null when the game has no Electra. */
     static String takeNote() {
-        String n = note, dll = AgvnDxvkKeyedMutex.takeNote();
+        String n = note, dll = AgvnDxvkKeyedMutex.takeNote() + AgvnMovieRows.takeNote();
         note = null;
         return n == null ? null : n + dll;
     }

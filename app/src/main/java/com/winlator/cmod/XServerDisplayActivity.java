@@ -2753,6 +2753,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         String bcnEmulationType = graphicsDriverConfig.get("bcnEmulationType");
         // AGVN: a game set to the app's own unpacker (libagvnbcn.so): the two below stay off
         if (com.winlator.cmod.agvn.AgvnBcnLayer.on(this, envVars, rootDir, bcnEmulation, bcnEmulationType)) bcnEmulation = "none";
+        com.winlator.cmod.agvn.AgvnMovieRows.apply(this, envVars, rootDir); // AGVN: Electra's movies on Turnip
 
         switch (bcnEmulation) {
             case "auto" -> {
