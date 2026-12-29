@@ -84,7 +84,7 @@ public final class AgvnImportDialog {
             if (eff.texturePool > availableRamMb(activity))
                 msg.append('\n').append(activity.getString(R.string.agvn_import_pool_warning)).append('\n');
         }
-        new AlertDialog.Builder(activity)
+        AlertDialog shown = new AlertDialog.Builder(activity)
                 .setTitle(p.name)
                 .setMessage(msg.toString().trim())
                 .setPositiveButton(existing != null ? R.string.agvn_import_update : R.string.agvn_import_confirm,
@@ -95,6 +95,8 @@ public final class AgvnImportDialog {
                                 chosen -> preview(activity, gameDir, variant, chosen != null ? chosen : DeviceTierManager.detect(activity), existing, onImported)))
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();
+        // a guess whether the phone can run it; a player who has the game already knows better
+        if (existing == null) AgvnGameFit.tell(activity, candidate, shown, msg.toString().trim());
     }
 
     /**

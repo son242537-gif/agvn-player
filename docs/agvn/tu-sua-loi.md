@@ -74,6 +74,8 @@ nguồn DXVK 1.10.3 (`D3D11Device::GetDeviceFeatures`), DirectX 11 cần geometr
 sửa lỗi" chỉ biết "Game báo thiếu DirectX", và vì game đang dùng WineD3D nên hộp hỏi chỉ còn "Gửi nhật ký". Giờ app nói
 đúng lý do, đề nghị đưa game về DXVK, và không đề nghị WineD3D với driver đó nữa. Máy chỉ có driver như vậy thì không
 chạy được game DirectX 10/11. Game "Chạy nhẹ" (Ren'Py, RPG Maker, Godot) không cần DirectX nên vẫn chạy.
+Thêm game Unity hay Unreal trên máy như vậy thì app nói trước là có lẽ không chạy được (`AgvnGameFit`, xem
+`hieu-nang-moi-may.md`).
 
 Ví dụ ngày 09/10 (bản 0.1.32): Support Pregnancy School (Unreal) trên Samsung Galaxy M34 (Exynos 1280, GPU Mali-G68,
 driver Vulkan 1.1, 7,2 GB RAM), Proton 10. Ở Đồ họa Thấp (854×480), game chạy bằng DXVK 1.10.3 nhưng màn hình đen: GPU
@@ -1766,6 +1768,8 @@ driver System Vulkan 1.1; Proton 9; bản 0.1.54; 19/10/2026): năm lần mở, 
 - **Thử ngay, không cần bản mới:** trong cấu hình driver đồ họa của game ("Cấu hình driver đồ họa"), đổi "Loại tài
   nguyên bộ nhớ" từ `auto` sang `ahb`, rồi mở game. Vẫn đen thì thử `opaque`. Ghi lại kết quả: nếu một kiểu chạy được,
   "Tự sửa lỗi" có thể đề nghị kiểu đó khi gặp `dxvk-map-32`.
+- **Nói trước:** thêm game 32-bit dùng DirectX trên máy Mali có Vulkan dưới 1.2 thì app nói có lẽ không chạy được, và
+  nhắc dùng bản 64-bit nếu có (`AgvnGameFit`). Khi có cách chạy được thì bỏ câu này.
 - **Thử máy:**
   1. The Clumsy Witch Seris trên vivo V2160 (bản 0.1.55, `auto`): "Gửi nhật ký" có `wine-cuoi.txt` với các dòng
      `[error]: …` của wrapper.

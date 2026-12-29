@@ -45,4 +45,9 @@
     <string name="agvn_nc_install_not_checked">the phone couldn\'t check who made the app, turn on the network and install again</string>
     <string name="agvn_nc_install_developer">Google hasn\'t verified who makes the app, so the phone didn\'t install it</string>
     <string name="agvn_nc_install_scanner">the phone\'s safety scan (Play Protect) didn\'t allow it</string>
+    <string name="agvn_nc_fit_good">This phone can probably run this game well.</string>
+    <string name="agvn_nc_fit_lower">This phone can probably run this game. If it stutters or closes by itself, lower \"Graphics\" by one level.</string>
+    <string name="agvn_nc_fit_heavy">This game is probably heavy for this phone: it may stutter, or close by itself because RAM runs out. Keep \"Graphics\" at a low level.</string>
+    <string name="agvn_nc_fit_no_driver">This phone probably can\'t run this game: its graphics chip lacks a feature the game needs. You can still add it and try.</string>
+    <string name="agvn_nc_fit_no_32bit">This phone probably can\'t run this 32-bit version of the game. If the game has a 64-bit version, use that one. You can still add it and try.</string>
 </resources>

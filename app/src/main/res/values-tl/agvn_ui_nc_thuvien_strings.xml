@@ -45,4 +45,9 @@
     <string name="agvn_nc_install_not_checked">hindi masuri ng phone kung sino ang gumawa ng app, i-on ang internet at i-install ulit</string>
     <string name="agvn_nc_install_developer">hindi pa na-verify ng Google ang gumawa ng app kaya hindi ito in-install ng phone</string>
     <string name="agvn_nc_install_scanner">hindi ito pinayagan ng safety scan ng phone (Play Protect)</string>
+    <string name="agvn_nc_fit_good">Malamang na tatakbo nang maayos ang game na ito sa phone na ito.</string>
+    <string name="agvn_nc_fit_lower">Malamang na tatakbo ang game na ito sa phone na ito. Kung mag-lag o kusang magsara, ibaba nang isang antas ang \"Graphics\".</string>
+    <string name="agvn_nc_fit_heavy">Malamang na mabigat ang game na ito para sa phone na ito: puwedeng mag-lag, o kusang magsara dahil kulang ang RAM. Panatilihing mababa ang \"Graphics\".</string>
+    <string name="agvn_nc_fit_no_driver">Malamang na hindi tatakbo ang game na ito sa phone na ito: kulang ang graphics chip nito ng feature na kailangan ng game. Puwede mo pa rin itong idagdag at subukan.</string>
+    <string name="agvn_nc_fit_no_32bit">Malamang na hindi tatakbo sa phone na ito ang 32-bit na bersyong ito ng game. Kung may 64-bit na bersyon ang game, iyon ang gamitin. Puwede mo pa rin itong idagdag at subukan.</string>
 </resources>

@@ -45,4 +45,9 @@
     <string name="agvn_nc_install_not_checked">máy chưa kiểm tra được ai làm ra app, hãy bật mạng rồi cài lại</string>
     <string name="agvn_nc_install_developer">Google chưa xác minh người làm app nên máy không cho cài</string>
     <string name="agvn_nc_install_scanner">phần quét an toàn của máy (Play Protect) không cho cài</string>
+    <string name="agvn_nc_fit_good">Máy này có lẽ chạy tốt game này.</string>
+    <string name="agvn_nc_fit_lower">Máy này có lẽ chạy được game này. Nếu bị giật hoặc tự tắt, hãy hạ \"Đồ họa\" xuống một mức.</string>
+    <string name="agvn_nc_fit_heavy">Game này có lẽ nặng so với máy này: có thể giật, hoặc tự tắt vì thiếu RAM. Nên để \"Đồ họa\" ở mức thấp.</string>
+    <string name="agvn_nc_fit_no_driver">Có lẽ máy này không chạy được game này: chip đồ họa của máy thiếu tính năng game cần. Bạn vẫn có thể thêm và chơi thử.</string>
+    <string name="agvn_nc_fit_no_32bit">Có lẽ máy này không chạy được bản 32-bit này của game. Nếu game có bản 64-bit, hãy dùng bản đó. Bạn vẫn có thể thêm và chơi thử.</string>
 </resources>

@@ -45,4 +45,9 @@
     <string name="agvn_nc_install_not_checked">ponsel tidak bisa memeriksa siapa pembuat aplikasi, aktifkan jaringan lalu pasang lagi</string>
     <string name="agvn_nc_install_developer">Google belum memverifikasi pembuat aplikasi, jadi ponsel tidak memasangnya</string>
     <string name="agvn_nc_install_scanner">pemindaian keamanan ponsel (Play Protect) tidak mengizinkannya</string>
+    <string name="agvn_nc_fit_good">Ponsel ini mungkin bisa menjalankan game ini dengan lancar.</string>
+    <string name="agvn_nc_fit_lower">Ponsel ini mungkin bisa menjalankan game ini. Jika tersendat atau tertutup sendiri, turunkan \"Grafis\" satu tingkat.</string>
+    <string name="agvn_nc_fit_heavy">Game ini mungkin berat untuk ponsel ini: bisa tersendat, atau tertutup sendiri karena kehabisan RAM. Sebaiknya pakai \"Grafis\" tingkat rendah.</string>
+    <string name="agvn_nc_fit_no_driver">Ponsel ini mungkin tidak bisa menjalankan game ini: chip grafisnya tidak punya kemampuan yang dibutuhkan game. Anda tetap bisa menambahkan dan mencobanya.</string>
+    <string name="agvn_nc_fit_no_32bit">Ponsel ini mungkin tidak bisa menjalankan versi 32-bit game ini. Jika game punya versi 64-bit, pakai versi itu. Anda tetap bisa menambahkan dan mencobanya.</string>
 </resources>

@@ -45,4 +45,9 @@
     <string name="agvn_nc_install_not_checked">手机无法确认应用的开发者，请打开网络后重新安装</string>
     <string name="agvn_nc_install_developer">Google 尚未验证应用的开发者，因此手机不允许安装</string>
     <string name="agvn_nc_install_scanner">手机的安全扫描（Play 保护机制）不允许安装</string>
+    <string name="agvn_nc_fit_good">这台手机大概可以流畅运行这个游戏。</string>
+    <string name="agvn_nc_fit_lower">这台手机大概可以运行这个游戏。如果卡顿或自动关闭，请把“画质”调低一档。</string>
+    <string name="agvn_nc_fit_heavy">这个游戏对这台手机来说大概比较吃力：可能卡顿，或因内存不足自动关闭。建议把“画质”设为低档。</string>
+    <string name="agvn_nc_fit_no_driver">这台手机大概无法运行这个游戏：手机的图形芯片缺少游戏需要的功能。你仍然可以添加并试玩。</string>
+    <string name="agvn_nc_fit_no_32bit">这台手机大概无法运行这个 32 位版本的游戏。如果游戏有 64 位版本，请用 64 位版本。你仍然可以添加并试玩。</string>
 </resources>
