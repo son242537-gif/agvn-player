@@ -69,7 +69,7 @@
     <string name="agvn_startup_last">sebelumnya %1$s</string>
     <string name="agvn_import_empty">Belum ada game yang ditemukan.\n\nSalin folder game ke Penyimpanan internal (misalnya Penyimpanan internal/AGVN/Nama game), folder Download, atau kartu SD, lalu buka lagi bagian ini. Aplikasi juga mencari di subfolder.</string>
     <string name="agvn_import_scanning">Mencari game di ponsel…</string>
-    <string name="agvn_import_no_permission">AGVN Player belum diizinkan membaca penyimpanan sehingga tidak melihat game.\n\nKetuk "Beri izin" lalu aktifkan "Izinkan akses untuk mengelola semua file" untuk AGVN Player, lalu kembali.</string>
+    <string name="agvn_import_no_permission">AGVN Player belum diizinkan membaca penyimpanan sehingga tidak melihat game.\n\nKetuk "Beri izin" lalu aktifkan "Izinkan akses untuk mengelola semua file" untuk AGVN Player, lalu kembali. Jika ponsel tidak punya pilihan itu, pilih Izinkan saat ponsel meminta izin penyimpanan, atau buka Izin → Penyimpanan → Izinkan.</string>
     <string name="agvn_import_grant">Beri izin</string>
     <string name="agvn_internal_storage">Penyimpanan internal</string>
     <string name="agvn_import_preview_controls">Set tombol: %1$s</string>

@@ -69,7 +69,7 @@
     <string name="agvn_startup_last">ครั้งก่อน %1$s</string>
     <string name="agvn_import_empty">ยังไม่พบเกมเลย\n\nโปรดคัดลอกโฟลเดอร์เกมไปไว้ในที่เก็บข้อมูลภายใน (เช่น ที่เก็บข้อมูลภายใน/AGVN/ชื่อเกม) โฟลเดอร์ Download หรือการ์ด SD แล้วเปิดหน้านี้ใหม่ แอปจะค้นหาในโฟลเดอร์ย่อยด้วย</string>
     <string name="agvn_import_scanning">กำลังค้นหาเกมในเครื่อง…</string>
-    <string name="agvn_import_no_permission">AGVN Player ยังไม่ได้รับสิทธิ์อ่านที่เก็บข้อมูล จึงมองไม่เห็นเกม\n\nกด \"ให้สิทธิ์\" แล้วเปิด \"อนุญาตให้เข้าถึงเพื่อจัดการไฟล์ทั้งหมด\" ให้ AGVN Player จากนั้นกลับมาที่แอป</string>
+    <string name="agvn_import_no_permission">AGVN Player ยังไม่ได้รับสิทธิ์อ่านที่เก็บข้อมูล จึงมองไม่เห็นเกม\n\nกด \"ให้สิทธิ์\" แล้วเปิด \"อนุญาตให้เข้าถึงเพื่อจัดการไฟล์ทั้งหมด\" ให้ AGVN Player จากนั้นกลับมาที่แอป ถ้าเครื่องไม่มีตัวเลือกนี้ ให้เลือก อนุญาต เมื่อเครื่องถามสิทธิ์ที่เก็บข้อมูล หรือไปที่ สิทธิ์ → ที่เก็บข้อมูล → อนุญาต</string>
     <string name="agvn_import_grant">ให้สิทธิ์</string>
     <string name="agvn_internal_storage">ที่เก็บข้อมูลภายใน</string>
     <string name="agvn_import_preview_controls">ชุดปุ่ม: %1$s</string>

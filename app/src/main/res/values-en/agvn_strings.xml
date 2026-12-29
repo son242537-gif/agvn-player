@@ -69,7 +69,7 @@
     <string name="agvn_startup_last">last time %1$s</string>
     <string name="agvn_import_empty">No games found yet.\n\nCopy the game folder to Internal storage (for example Internal storage/AGVN/Game name), the Download folder or the SD card, then open this again. The app looks in subfolders too.</string>
     <string name="agvn_import_scanning">Looking for games on your phone…</string>
-    <string name="agvn_import_no_permission">AGVN Player isn\'t allowed to read storage yet, so it can\'t see games.\n\nTap "Grant access", turn on "Allow access to manage all files" for AGVN Player, then come back.</string>
+    <string name="agvn_import_no_permission">AGVN Player isn\'t allowed to read storage yet, so it can\'t see games.\n\nTap "Grant access", turn on "Allow access to manage all files" for AGVN Player, then come back. If your phone doesn\'t have it, pick Allow when it asks about storage, or go to Permissions → Storage → Allow.</string>
     <string name="agvn_import_grant">Grant access</string>
     <string name="agvn_internal_storage">Internal storage</string>
     <string name="agvn_import_preview_controls">Key set: %1$s</string>

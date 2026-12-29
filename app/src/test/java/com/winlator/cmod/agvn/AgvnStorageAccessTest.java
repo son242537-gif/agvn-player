@@ -6,6 +6,8 @@ import static com.winlator.cmod.agvn.AgvnStorageAccess.Step.APP_PAGE;
 import static com.winlator.cmod.agvn.AgvnStorageAccess.Step.QUESTION;
 import static com.winlator.cmod.agvn.AgvnStorageAccess.step;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -22,6 +24,14 @@ public class AgvnStorageAccessTest {
         assertEquals(QUESTION, step(30, false, false, false));
         assertEquals("refused once: Android shows it again", QUESTION, step(34, false, true, true));
         assertEquals("Android shows it no more: a tap must not do nothing", APP_PAGE, step(34, false, true, false));
+    }
+
+    @Test
+    public void whoPlaysWithTheOrdinaryPermissionIsNotSentToThePageAgain() {
+        assertTrue("never offered yet", AgvnStorageAccess.offerPage(false, true, false));
+        assertFalse(AgvnStorageAccess.offerPage(false, true, true));
+        assertTrue("the ordinary one was taken back", AgvnStorageAccess.offerPage(false, false, true));
+        assertFalse("he has it", AgvnStorageAccess.offerPage(true, true, false));
     }
 
     @Test

@@ -69,7 +69,7 @@
     <string name="agvn_startup_last">上次 %1$s</string>
     <string name="agvn_import_empty">还没有找到游戏。\n\n请将游戏文件夹复制到内部存储（例如 内部存储/AGVN/游戏名）、Download 文件夹或存储卡，然后重新打开此页面。应用也会在子文件夹中查找。</string>
     <string name="agvn_import_scanning">正在手机中查找游戏…</string>
-    <string name="agvn_import_no_permission">AGVN Player 还没有读取存储的权限，所以找不到游戏。\n\n点“授予权限”，为 AGVN Player 开启“允许管理所有文件”，然后返回。</string>
+    <string name="agvn_import_no_permission">AGVN Player 还没有读取存储的权限，所以找不到游戏。\n\n点“授予权限”，为 AGVN Player 开启“允许管理所有文件”，然后返回。如果手机没有这个选项，请在手机询问存储权限时选择“允许”，或进入 权限 → 存储 → 允许。</string>
     <string name="agvn_import_grant">授予权限</string>
     <string name="agvn_internal_storage">内部存储</string>
     <string name="agvn_import_preview_controls">按键布局：%1$s</string>

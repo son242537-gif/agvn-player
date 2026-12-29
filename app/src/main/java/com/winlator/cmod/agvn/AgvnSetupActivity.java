@@ -159,6 +159,7 @@ public class AgvnSetupActivity extends AppCompatActivity implements AgvnFirstRun
     private void refreshAccess() {
         boolean had = state.getAccessDone();
         state.setAccessDone(AgvnStorageAccess.allowed(this));
+        state.setAccessQuestioned(AgvnStorageAccess.questioned(this));
         if (!had && state.getAccessDone() && Build.VERSION.SDK_INT >= 33
                 && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_NOTIFICATIONS);

@@ -51,6 +51,9 @@ class AgvnSetupState {
     var problem by mutableStateOf("")
     var accessDone by mutableStateOf(false)
     var accessAsked by mutableStateOf(false)
+
+    /** It was asked for as the ordinary storage permission, not only on Android 11's page. */
+    var accessQuestioned by mutableStateOf(false)
     var accessSkipped by mutableStateOf(false)
 
     val ready: Boolean get() = coreDone && containerDone && (accessDone || accessSkipped)

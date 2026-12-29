@@ -27,6 +27,8 @@ public final class AgvnStorageAccess {
     public static final int REQUEST = 934;
     /** The question was answered before: Android may then no longer show it. */
     private static final String ASKED = "agvn_storage_asked";
+    /** The player tapped a button that allows it, so the page was opened, or tried. */
+    private static final String TAPPED = "agvn_storage_tapped";
     private static final String[] ORDINARY = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
 
     enum Step {
@@ -45,6 +47,24 @@ public final class AgvnStorageAccess {
         return AgvnFirstContainer.hasStorageAccess(ctx) || granted(ctx) && !AgvnGameImporter.storageBlocked();
     }
 
+    /**
+     * True when the library asks for Android 11's page by itself: not again from a player who was sent there, came back
+     * without it and plays with the ordinary permission. That is all his phone gives, or all he wants to give.
+     */
+    public static boolean offerPage(Context ctx) {
+        return offerPage(AgvnFirstContainer.hasStorageAccess(ctx), allowed(ctx),
+                PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean(TAPPED, false));
+    }
+
+    static boolean offerPage(boolean allFiles, boolean allowed, boolean tapped) {
+        return !allFiles && !(allowed && tapped);
+    }
+
+    /** Android's question was asked: the page is missing here, or the player came back from it without the access. */
+    static boolean questioned(Context ctx) {
+        return PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean(ASKED, false);
+    }
+
     private static boolean granted(Context ctx) {
         for (String each : ORDINARY)
             if (ContextCompat.checkSelfPermission(ctx, each) != PackageManager.PERMISSION_GRANTED) return false;
@@ -59,6 +79,7 @@ public final class AgvnStorageAccess {
 
     /** For a button that allows it. */
     public static void ask(Activity a) {
+        PreferenceManager.getDefaultSharedPreferences(a).edit().putBoolean(TAPPED, true).apply();
         go(a, true);
     }
 

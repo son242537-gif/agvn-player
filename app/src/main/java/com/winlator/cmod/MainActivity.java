@@ -304,7 +304,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     private void requestAppPermissions() {
         boolean hasWritePermission = ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
         boolean hasReadPermission = ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
-        boolean hasManageStoragePermission = Build.VERSION.SDK_INT < Build.VERSION_CODES.R || Environment.isExternalStorageManager();
         boolean hasPostNotificationPermission = Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
 
         if (!hasWritePermission || !hasReadPermission) {
@@ -319,7 +318,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             ActivityCompat.requestPermissions(this, permissions, PERMISSION_POST_NOTIFICATIONS_REQUEST_CODE);
         }
 
-        if (!hasManageStoragePermission) {
+        if (com.winlator.cmod.agvn.AgvnStorageAccess.offerPage(this)) { // AGVN: once is enough where the ordinary permission does
             showAllFilesAccessDialog();
         }
     }
