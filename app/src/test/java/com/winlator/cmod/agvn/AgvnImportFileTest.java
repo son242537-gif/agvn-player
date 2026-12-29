@@ -84,6 +84,12 @@ public class AgvnImportFileTest {
         assertEquals("My Game", picked(new File(tmp.getRoot(), "My Game/bin/Game.exe")).profile.name);
         assertEquals("My Game", AgvnGameImporter.load(new File(tmp.getRoot(), "My Game/bin")).profile.name);
         assertEquals("release", AgvnGameTitle.folderName(new File(tmp.getRoot(), "Games/release")));
+        // the folder most archives have in them: five games in the library were all called "Game"
+        assertEquals("Ten Game v1.2", AgvnGameImporter.load(game("AGVN/TEN-GAME-V1.2/game", "Game.exe", "x.dll")).profile.name);
+        assertEquals("a Ren'Py game's own game/ is no game", "Rpy", AgvnGameImporter.load(
+                game("AGVN/Rpy/game", "Rpy.exe", "renpy/x", "game/script.rpy")).profile.name);
+        assertEquals("nothing above it says more", "Game", AgvnGameImporter.load(game("AGVN/game", "Game.exe", "x.dll")).profile.name);
+        assertEquals("Game", picked(new File(game("Download/game", "Game.exe", "x.dll"), "Game.exe")).profile.name);
         game("Old Unreal/Binaries/Win32", "OldGame.exe", "x.dll"); // Unreal 3, or a build without its -Shipping.exe
         assertEquals("Old Unreal", picked(new File(tmp.getRoot(), "Old Unreal/Binaries/Win32/OldGame.exe")).profile.name);
     }

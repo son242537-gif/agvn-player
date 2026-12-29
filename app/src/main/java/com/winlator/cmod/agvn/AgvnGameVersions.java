@@ -56,7 +56,7 @@ final class AgvnGameVersions {
                 unity = AgvnSaveLocations.unityNames(exe);
                 unityRead = true;
             }
-            if (sameGame(name, exe.getName(), unity, s.name, other.getName(), AgvnSaveLocations.unityNames(other)))
+            if (sameGame(name, exe.getName(), unity, title(s), other.getName(), AgvnSaveLocations.unityNames(other)))
                 return s;
         }
         return null;
@@ -66,7 +66,19 @@ final class AgvnGameVersions {
     static Shortcut twin(List<Shortcut> library, Shortcut s) {
         List<Shortcut> others = new ArrayList<>();
         for (Shortcut o : library) if (!o.file.equals(s.file)) others.add(o);
-        return older(others, s.name, exeOf(s));
+        return older(others, title(s), exeOf(s));
+    }
+
+    private static String title(Shortcut s) {
+        return title(s.name, AgvnImportTwin.folderOf(s));
+    }
+
+    /**
+     * What to know the entry {@code name} of the game in {@code dir} by. A game in a folder called "game" was named so, as
+     * the next one was, "Game (2)": it goes by the folder above, as it is named now ({@link AgvnGameTitle#folderName}).
+     */
+    static String title(String name, File dir) {
+        return dir != null && name.matches("(?i)game( \\(\\d+\\))?") ? AgvnGameTitle.pretty(AgvnGameTitle.folderName(dir)) : name;
     }
 
     static boolean sameGame(String name, String exeName, String[] unity, String otherName, String otherExe,
