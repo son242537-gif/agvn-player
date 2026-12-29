@@ -28,7 +28,7 @@ final class AgvnRelaunch {
         intent.putExtra("shortcut_name", s.name);
         intent.putExtra("disableXinput", s.getExtra("disableXinput", "0"));
         intent.putExtra("native_rendering", s.getRendererNative());
-        PreLaunchCheck.run(a, s, () -> a.startActivity(intent));
+        PreLaunchCheck.start(a, s, intent);
     }
 
     /** The game {@code path} names in container {@code containerId}, or null when either is gone. */

@@ -326,6 +326,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
             finish();
             return;
         }
+        if (com.winlator.cmod.agvn.AgvnStartCheckActivity.stop(this)) { // AGVN: an icon's start is checked as the library's
+            finish();
+            return;
+        }
         // AGVN: RPG Maker MV/MZ and Tyrano games set to "Chạy nhẹ" open in a WebView instead of Wine
         if (com.winlator.cmod.agvn.AgvnHtmlGame.redirect(this)) {
             com.winlator.cmod.agvn.AgvnPlayTime.startedLight(this); // AGVN: played last now, from wherever it was started

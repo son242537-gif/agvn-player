@@ -976,9 +976,10 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
 - **Chuyển game giữa hai bản** (`AgvnGameMove`): app ghi `agvnMoveTo` vào lối tắt, và lần mở sau, trước khi đọc game,
   app chuyển lối tắt sang container kia: file lối tắt, biểu tượng, save trong thư mục Windows (`AgvnSaveLocations`,
   phần `profile/`) và PlayerPrefs của Unity (`AgvnSavePrefs`). Thư mục game không đổi, save nằm trong đó giữ nguyên. Chuyển
-  lúc mở chứ không lúc đang chơi, vì game đang chạy ghi lại cài đặt vào file của nó khi tắt. Mở từ thư viện thì app chuyển
-  ở luồng nền, có hộp "Đang xử lý save…", xong mới mở màn chơi (`AgvnGameMove.prepare`, bước cuối của `PreLaunchCheck`); mở
-  từ biểu tượng ngoài màn hình chính hay Big Picture thì chuyển ngay trong màn chơi (`pending`). `agvnMoveTo` chỉ được xóa
+  lúc mở chứ không lúc đang chơi, vì game đang chạy ghi lại cài đặt vào file của nó khi tắt. App chuyển
+  ở luồng nền, có hộp "Đang xử lý save…", xong mới mở màn chơi (`AgvnGameMove.prepare`, bước cuối của `PreLaunchCheck`). Mở
+  từ biểu tượng ngoài màn hình chính hay Big Picture cũng vậy: màn chơi gọi `AgvnStartCheckActivity` trước khi mở gì khác,
+  nên biểu tượng ghim từ trước cũng được kiểm như mở từ thư viện, mỗi lần mở một lượt. `agvnMoveTo` chỉ được xóa
   khi chuyển xong, nên app bị tắt giữa chừng thì lần mở sau làm lại. Save không chép được đủ (máy hết chỗ trống) thì không
   chuyển: game chạy tiếp ở chỗ cũ, app báo, và cách sửa đó không tính là đã thử. Bên kia đã có save của game thì save nào
   mới hơn được giữ, và trước khi thay save cũ hơn app cất tất cả vào file `<game>_truoc-khi-chuyen_<giờ>.zip`. Mới hơn
@@ -3003,7 +3004,7 @@ Báo cáo ngày 27/10/2026 (Xiaomi 2510DPC44G và POCO F8 Pro, Snapdragon 8 Elit
   - Đứng trước "Chạy nhẹ": Proton 10 chạy cả tiến trình chính của Electron (Steam, lưu game), còn "Chạy nhẹ" chỉ chạy
     trang.
   - Proton 10 đã cài thì game chuyển sang container của nó ở lần mở sau (`AgvnGameMove`).
-  - Proton 10 chưa cài (khoảng một phút, cần trống khoảng 900 MB) thì lần mở sau từ thư viện cài trước
+  - Proton 10 chưa cài (khoảng một phút, cần trống khoảng 900 MB) thì lần mở sau cài trước
     (`PreLaunchCheck`), có hộp ghi phần trăm, rồi mới chuyển.
   - Cài không được thì báo "Không cài được Wine mới…" và game mở bằng Proton 9 như trước.
 - **Mở game theo container đang giữ file của game (`AgvnStartContainer`):**

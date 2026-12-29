@@ -710,7 +710,7 @@ public class ShortcutsFragment extends Fragment {
             intent.putExtra("shortcut_name", shortcut.name);
             intent.putExtra("disableXinput", shortcut.getExtra("disableXinput", "0"));
             intent.putExtra("native_rendering", shortcut.getRendererNative());
-            com.winlator.cmod.agvn.PreLaunchCheck.run(activity, shortcut, () -> activity.startActivity(intent));
+            com.winlator.cmod.agvn.PreLaunchCheck.start(activity, shortcut, intent);
         } else {
             XrActivity.openIntent(activity, shortcut.container.id, shortcut.file.getPath());
         }

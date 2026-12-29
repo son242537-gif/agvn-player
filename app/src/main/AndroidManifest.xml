@@ -417,6 +417,13 @@
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
             android:exported="false" />
 
+        <!-- AGVN: the checks before a game that was not started from the library (agvn/PreLaunchCheck) -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnStartCheckActivity"
+            android:theme="@style/AgvnTranslucent"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation|uiMode"
+            android:exported="false" />
+
         <activity
             android:name="com.winlator.cmod.XrActivity"
             android:theme="@style/AppThemeFullscreen"
