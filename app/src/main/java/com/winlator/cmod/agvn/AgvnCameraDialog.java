@@ -91,6 +91,15 @@ public final class AgvnCameraDialog {
             s.vertical = AgvnCameraSettings.verticalAt(step);
             return s.vertical;
         }, save);
+        Switch flip = new Switch(a);
+        flip.setText(R.string.agvn_nc_camera_flip);
+        flip.setChecked(s.flip);
+        flip.setPadding(0, dp(a, 14), 0, dp(a, 4));
+        flip.setOnCheckedChangeListener((b, on) -> {
+            s.flip = on;
+            save.run();
+        });
+        box.addView(flip);
         boolean hasGyro = AgvnGyroLook.available(a);
         Switch tilt = new Switch(a);
         tilt.setText(hasGyro ? R.string.agvn_camera_gyro : R.string.agvn_camera_no_gyro);
@@ -155,6 +164,7 @@ public final class AgvnCameraDialog {
             vertical.setProgress(AgvnCameraSettings.MIDDLE);
             gyroSpeed.setProgress(AgvnCameraSettings.MIDDLE);
             s.speed = s.vertical = s.gyroSpeed = 1f;
+            flip.setChecked(false);
             tilt.setChecked(false);
             walkSize.setProgress(AgvnCameraSettings.MIDDLE);
             s.walkSize = 1f;

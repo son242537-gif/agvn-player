@@ -79,6 +79,7 @@ public final class AgvnControlsBar implements AgvnPadPlay.Keys {
         pad = new AgvnPadPlay(this, shortcut != null && "1".equals(shortcut.getExtra(AgvnPadPlay.EXTRA)));
         activity.getInputControlsView().agvnPad = pad;
         watchDrawer();
+        AgvnClock.attach(activity); // "Hiện giờ" and "Khóa chạm" of the sidebar
         autoHide.reveal(); // up for the first seconds of the game, then tucked away
     }
 

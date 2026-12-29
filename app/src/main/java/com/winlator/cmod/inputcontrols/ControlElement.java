@@ -396,7 +396,7 @@ public class ControlElement {
 
     private String getDisplayText() {
         if (text != null && !text.isEmpty()) {
-            return text;
+            return com.winlator.cmod.agvn.AgvnKeyLabels.shown(inputControlsView.getContext(), text); // AGVN: in the player's language
         }
         else if (type == Type.BUTTON) {
             StringBuilder sb = new StringBuilder();

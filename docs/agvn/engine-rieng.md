@@ -60,6 +60,16 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Chơi bằng tay cầm** (sau bản 0.1.148, cả game Windows; `AgvnPadPlay`): bấm nút đầu tiên trên tay cầm thật thì
     phím ảo tạm ẩn và app báo một dòng, rút tay cầm thì phím hiện lại. Phím đã ẩn bằng 👁 thì vẫn ẩn. Bấm 👁 Hiện
     lúc tay cầm đang nối thì từ đó phím ở lại trên màn hình trong game này, tới khi bấm 👁 Ẩn.
+  - **"Tay cầm" trong menu** (29/12/2026, cả ở menu bên của game Windows, dưới "Rung"; `AgvnPadDialog`, `AgvnPadMap`): bấm
+    một nút thật thì dòng của nút đó sáng lên, hai cần và L2/R2 hiện theo tay. Chạm vào một dòng để đổi nút đó, chỉ cho
+    game này.
+    - Nút đổi thành phím bàn phím hoặc nút chuột; cần và phím hướng đổi cả cụm bốn hướng (mũi tên, W A S D). Game Windows
+      còn đổi được thành nút khác của tay cầm và thành di chuột. "Cần phải: đảo lên xuống" cũng theo từng game.
+    - "Vùng chết của cần" (15 đến 60%) dùng cho mọi game, cho tay cầm cũ bị trôi cần. Không thấp hơn 15% được, vì
+      `ExternalController` và phím ảo đã bỏ phần đó.
+    - Chưa đổi gì thì sự kiện của tay cầm đi như trước, không qua lớp này. Game "Chạy nhẹ" tự đọc tay cầm: nút nào đổi thì
+      game không nhận nút đó nữa mà nhận phím. Nút đã gán trong "Điều khiển" vẫn dùng khi game chưa có gì trong "Tay cầm".
+    - "Camera 3D" có thêm "Đảo chiều lên xuống" cho ngón tay và cần xoay, không tính con quay.
   - **Không còn cây viết ✎ ở góc trên bên trái** (có từ 03/10/2026; anh Sơn bỏ ngày 31/10/2026 vì khi chơi game hành
     động, ngón cái hay chạm nhầm vào nó). Sửa phím ngay trên game bằng nút ✎ của thanh trên cùng, hoặc trong menu bên
     trái. HUD về lại góc trên bên trái.
@@ -67,9 +77,30 @@ Anh Sơn quyết định ngày 02/10/2026:
     có cheat của nhóm), hiện phím ảo, độ mờ phím, "Rung khi chạm màn hình" (chung một công tắc với game Windows,
     `AgvnKeyVibration`), sửa phím, tốc độ tua (game RPG Maker), "Phóng to bằng hai ngón", "Xoay dọc", HUD, "30 FPS, mát
     máy" (RPG Maker MV/MZ), "Chụp ảnh game", "Quay video", "Gửi nhật ký", "Nạp lại game" (game web), "Chạy bằng Windows"
-    (nếu có `.exe`), thoát game. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có của engine: "Chữ và giọng đọc"
+    (nếu có `.exe`), thoát game. Từ 29/12/2026 có "Hiện giờ" (giờ nhỏ ở giữa cạnh dưới, một công tắc cho mọi game,
+    `AgvnClock`) và "Khóa chạm" (`AgvnTouchLock`): game vẫn chạy, tay cầm vẫn bấm được, còn ngón tay không chạm được gì;
+    dòng chữ ở giữa cạnh trên chỉ cách mở: giữ ngón tay trên dòng đó 0,8 giây. Nút Quay lại làm dòng đó sáng lại. Game
+    Windows có cả hai trong menu bên, mục màn hình, dưới "Phóng to bằng hai ngón". Cũng từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có của engine: "Chữ và giọng đọc"
     (Ren'Py, đợt 1), "Kiểu phóng to hình" (RPG Maker XP/VX/VX Ace, đợt 3), "Cài đặt của game (tiếng Anh)" (RPG Maker
     2000/2003, đợt 5).
+    - "Cửa sổ nổi" (29/12/2026, `AgvnSmallWindow`; chỉ game web và Ren'Py, game Windows đã có trong menu bên): game chạy
+      tiếp trong ô nhỏ của Android, chỉ còn hình game, không vẽ phím, thanh, HUD. Chỉ vào khi người chơi bấm. Đóng ô nhỏ
+      hay tắt màn hình thì game dừng, cả game Windows. Ô nhỏ còn mở mà mở game khác: app đưa game trước ra lại và báo một
+      dòng, vì mỗi engine chỉ chạy được một game một lúc.
+    - "Đưa hình ra TV" (29/12/2026, `AgvnTvScreen`; chỉ game web, chỉ hiện khi máy đang nối TV hay màn hình khác, bằng dây hoặc
+      bằng "Truyền màn hình" của máy): TV chỉ có hình game, điện thoại còn phím ảo trên một bàn di chuột màu đen
+      (`AgvnTvPad`, `AgvnTvPointer`). Vuốt là đưa con trỏ, chạm nhanh là bấm chỗ con trỏ, giữ yên 0,3 giây rồi kéo là kéo trong
+      game, hai ngón là chuột phải và lăn.
+      - Trang được chuyển nguyên sang cửa sổ `Presentation` trên TV, không nạp lại. Cửa sổ đó không nhận tiêu điểm, nên tay
+        cầm và bàn phím thật vẫn vào điện thoại rồi được chuyển cho trang.
+      - Trang có ô gõ chữ đang chờ thì hình về điện thoại, gõ xong tự ra lại. TV ngắt thì hình về điện thoại, game chạy tiếp.
+      - Lúc hình ở TV thì ẩn "Phóng to", "Hai ngón như chuột", "Cửa sổ nổi", "Chụp ảnh game" và "Quay video", vì các mục đó làm
+        việc với hình trên điện thoại.
+      - Chưa thử trên máy nào. Ren'Py, RPG Maker và Godot vẽ lên một surface, đổi cửa sổ thì engine mất surface; game Windows
+        phải có bộ vẽ thứ hai: chưa làm.
+    - "Tự ẩn phím ảo khi không chạm" (`AgvnKeysFade`, mặc định tắt, một công tắc cho mọi game Chạy nhẹ; game Windows có
+      công tắc riêng): 5 giây không chạm thì phím mờ hẳn đi, chạm lại thì hiện. Ngón chạm trúng một nút đang ẩn chỉ làm
+      phím hiện lại, không bấm nút đó và không tới game; chạm chỗ khác vẫn tới game như thường.
   - **"Đang nạp game…" và "Nạp lại game"** (game HTML, 29/12/2026; `AgvnHtmlLoading`, `html-loading.js`): game nặng màn
     hình đen rất lâu, người chơi tưởng treo. Quá 1,2 giây mà game chưa hiện gì thì cuối màn hình có dòng "Đang nạp
     game…", quá 20 giây thì dòng đó chỉ thêm nút "Nạp lại game". Dòng tự mất khi game hiện hình đầu tiên (MV/MZ: cảnh
@@ -86,6 +117,13 @@ Anh Sơn quyết định ngày 02/10/2026:
       cú bấm mỗi khi chụm. Chạm nhanh hai ngón vẫn là chuột phải; lăn chuột bằng hai ngón thì tắt mục này mới có.
     - Game Windows để "Bàn di chuột": lúc bật thì chạm đâu bấm đó, vì con trỏ có thể nằm ngoài phần đang thấy.
     - Chưa có ở KiriKiri (màn chơi đó không có menu của app).
+  - **"Hai ngón như chuột"** (29/12/2026, `AgvnZoomView.mouse`; game web không phải RPG Maker, Ren'Py, Godot): trượt hai
+    ngón là lăn chuột, chạm hai ngón là chuột phải, tại chỗ hai ngón đặt xuống, như game Windows. Mặc định tắt vì chưa thử
+    trên máy, nhớ theo từng game.
+    - Một nấc lăn là 100/720 cạnh ngắn của hình, bằng `TouchpadView`. Ngón kéo xuống là lăn lên.
+    - Lúc bật, ngón đầu tiên đợi 0,1 giây như "Phóng to bằng hai ngón"; ba ngón vẫn là của game. "Phóng to" đang bật thì hai
+      ngón là phóng.
+    - RPG Maker (MV/MZ, XP–VX Ace, 2000/2003) không có: hai ngón ở MV/MZ là Hủy của game.
   - **"Xoay dọc"** (sau bản 0.1.148, mọi game "Chạy nhẹ" trừ KiriKiri; `AgvnUpright`): cầm máy đứng, hình ở trên, phím ở
     dưới, để đọc truyện bằng một tay. Nhớ theo từng game; chưa bật thì game vẫn nằm ngang.
     - Hình rộng bằng màn hình, nằm dưới lỗ camera, giữa phần mà phím chừa ra. Trang chỉ nhận một khung có đúng tỉ lệ hình
@@ -120,16 +158,21 @@ Anh Sơn quyết định ngày 02/10/2026:
       sang W A S D; ở game đi được 8 hướng thì cho nó đi 4 hướng cũng được;
     - － ＋ đổi cỡ, "Xóa" xoá phím đang chọn, "Mặc định" (hỏi trước) trả về bộ phím của AGVN, kể cả phím app thêm cho
       game đó ("Tua nhanh", "Chuột phải", "Lưu", "Tải", "Tự chạy"), ⇅ dời thanh xuống dưới;
+    - "Hoàn tác" lùi lại từng bước, kể cả "Mặc định" (game Windows cũng có hai nút này; ở đó "Phím…" còn thêm được phím
+      thứ hai cho một nút: "Bấm cùng lúc với…");
     - "Xong" hoặc nút Quay lại: lưu thành bộ phím riêng của game này, như game Windows có bộ phím riêng.
   - Bàn phím vẽ sẵn chỉ hiện phím game nhận được: RPG Maker XP/VX/VX Ace (mkxp-z) không có cột chuột, vì chuột của
     game là ngón tay chạm vào hình (đợt 3); game HTML chưa nhận các phím dấu câu và bàn phím số. Phím OK của AGVN là
     Enter ở RPG Maker XP/VX/VX Ace; phím Z người chơi tự chọn vẫn là Z.
   - Phím bấm nhanh tới mấy cũng được giữ 0,1 giây (`AgvnLightHold`, 29/12/2026): EasyRPG và mkxp-z đọc phím mỗi khung
-    hình một lần, nên cú bấm lọt giữa hai lần đọc trước đó không tới game. Trượt ngón trên cụm mũi tên thì đổi hướng ngay.
+    hình một lần, nên cú bấm lọt giữa hai lần đọc trước đó không tới game. Game đang chạy dưới 20 khung hình một giây (đo mỗi 5
+    giây, `AgvnLightSlow`) thì giữ đủ hai khung của nó, lâu nhất 0,25 giây như game Windows. Trượt ngón trên cụm mũi tên thì đổi hướng ngay.
   - Bộ phím riêng nằm trong `files/agvn-light.properties` (`layout.<thư mục game>`, màn dọc là
     `layout.upright.<thư mục game>`, dạng `.icp`), vì Ren'Py và RPG Maker chạy ở tiến trình riêng. Game chưa có bộ phím
     riêng dùng bộ phím của loại game, với vị trí phím bản 0.1.6–0.1.8 đã lưu cho cả loại game (`keys.<loại>`).
-  - **HUD** (góc trên bên trái): RAM của game (Ren'Py, RPG Maker), RAM trống, pin, nhiệt độ; FPS chỉ đo được ở game HTML.
+  - **HUD** (góc trên bên trái, từ 29/12/2026 kéo đi đâu cũng được và lần sau nằm đúng chỗ đó, một chỗ cho mọi game,
+    `AgvnLightHudDrag`): RAM của game (Ren'Py, RPG Maker), RAM trống, pin, nhiệt độ; FPS chỉ đo được ở game HTML. Chạm vào
+    HUD là chạm vào game phía dưới.
   - **Bàn phím ở game HTML:** chữ gõ được gửi vào trang thành phím bấm, cho game đọc phím (plugin nhập tên của MV).
 - **Gửi nhật ký khi đang chơi:** "Gửi nhật ký" (menu ⋮ của game, menu Chạy nhẹ, hay mục dưới "Xem log" ở menu bên của
   game Windows) gom luôn phiên đang chạy: log engine và log Wine tới lúc đó, logcat của app (mkxp-z, SDL, Ren'Py,

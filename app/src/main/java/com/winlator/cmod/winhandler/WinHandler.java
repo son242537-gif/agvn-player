@@ -663,7 +663,9 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
             if (profileController != null && profileController.getControllerBindingCount() > 0) {
                 int slot = assignSlot(controller.getDeviceId());
                 if (slot >= 0 && writers[slot] != null) {
-                    writers[slot].writeGamepadState(controller.remappedState);
+                    // AGVN: the profile's, not that of this class's own copy of the gamepad, which is never filled: a
+                    // button bound to another one was let go and pressed again at every move of a stick
+                    writers[slot].writeGamepadState(profileController.remappedState);
                 }
                 return;
             }
@@ -673,6 +675,12 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
         if (slot >= 0 && writers[slot] != null) {
             writers[slot].writeGamepadState(controller.state);
         }
+    }
+
+    /** AGVN: a gamepad as the player set it for this game (agvn/AgvnPadInput). */
+    public void agvnSendPad(int deviceId, GamepadState state) {
+        int slot = xinputDisabled ? -1 : assignSlot(deviceId);
+        if (slot >= 0 && writers[slot] != null) writers[slot].writeGamepadState(state);
     }
 
     /** AGVN: a gamepad takes over from the on-screen one: the game keeps its first gamepad, and this one is it. */

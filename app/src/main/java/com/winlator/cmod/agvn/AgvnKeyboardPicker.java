@@ -18,11 +18,13 @@ import com.winlator.cmod.R;
 import com.winlator.cmod.inputcontrols.Binding;
 import com.winlator.cmod.inputcontrols.ControlElement;
 
+import java.util.List;
 import java.util.function.Predicate;
 
 /**
  * Picks a button's key on a drawn PC keyboard plus a mouse panel (tap the key itself, no scrolling list), with a
- * "Giữ (bật/tắt)" switch that makes the button latch, e.g. to hold the left mouse button while dragging.
+ * "Giữ (bật/tắt)" switch that makes the button latch, e.g. to hold the left mouse button while dragging, and one that
+ * adds the key to those the button has ({@link AgvnKeyChord}).
  */
 final class AgvnKeyboardPicker {
     private AgvnKeyboardPicker() {}
@@ -41,10 +43,15 @@ final class AgvnKeyboardPicker {
         hold.setText(R.string.agvn_kb_hold);
         hold.setChecked(element.isToggleSwitch());
 
+        List<Binding> keys = AgvnKeyChord.of(element);
+        CheckBox with = new CheckBox(activity);
+        with.setText(activity.getString(R.string.agvn_nc_key_with, AgvnKeyChord.face(activity, keys)));
+
         View.OnClickListener onKey = v -> {
             Binding binding = (Binding) v.getTag();
             handled[0] = true;
-            AgvnBindingPicker.setKey(activity, element, binding);
+            if (with.isChecked()) AgvnKeyChord.add(activity, element, binding);
+            else AgvnBindingPicker.setKey(activity, element, binding);
             element.setToggleSwitch(hold.isChecked());
             if (dialog[0] != null) dialog[0].dismiss();
             result.done(true);
@@ -52,6 +59,7 @@ final class AgvnKeyboardPicker {
 
         root.addView(board(activity, b -> true, onKey));
         root.addView(hold);
+        if (!keys.isEmpty() && keys.size() < AgvnKeyChord.MOST) root.addView(with);
         ScrollView scroll = new ScrollView(activity);
         scroll.addView(root);
 

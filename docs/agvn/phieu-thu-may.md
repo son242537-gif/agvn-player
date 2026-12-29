@@ -23,7 +23,7 @@ thử trên máy thì thêm một dòng vào lượt hợp với nó.
 | 9 | Chữ, khung hình, thư mục có dấu | | | | |
 | 10 | KiriKiri | | | | |
 | 11 | Unreal, Godot | | | | |
-| 12 | Quay video, Big Picture | | | | |
+| 12 | Quay video, TV, Big Picture | | | | |
 | 13 | Bàn phím, chuột, tay cầm thật | | | | |
 | 14 | Bản mới của game, mod, tệp nén, gói tải thêm | | | | |
 | 15 | Máy Mali, PowerVR, máy yếu | | | | |
@@ -43,6 +43,15 @@ Cần một game Unity đã chơi được, có phim, có thanh trượt (âm l�
 5. Lưu, bấm "Thoát game" rồi bấm Home ngay. Mở lại: save còn, nhật ký ghi `Thoát: game tự đóng sau … ms`.
 6. Đang chơi thì vuốt tắt app rồi mở lại: không bị hỏi gì, nhật ký ghi `Người chơi vuốt tắt AGVN`.
 7. Bật "Toàn màn hình cho mọi game", mở mỗi loại một game: kín màn hình, nút ở mép phải và mép dưới vẫn trúng.
+8. Một game Windows 2D đời cũ (không dùng DirectX 9 trở lên hay OpenGL), bật HUD: có số FPS. Chọn HUD "Cổ điển", thoát,
+   mở lại: HUD vẫn hiện.
+9. "Cửa sổ nổi": ô nhỏ chỉ có hình game, không phím, không HUD, tiếng vẫn chạy. Tắt rồi mở màn hình: game chạy tiếp. Đóng
+   ô nhỏ: hết tiếng. Phóng to lại: phím và HUD về đủ.
+10. Bật "Tự ẩn phím ảo khi không chạm", để yên 5 giây rồi chạm đúng chỗ một nút: phím hiện lại, game không nhận nút đó.
+    Chạm lần nữa: nút ăn.
+11. Mở app ghi chú trong cửa sổ nổi của máy (không phải của app) cạnh game Windows, gõ vài chữ: ghi lại game chạy tiếp, đứng
+    hay văng, và `adb shell dumpsys activity activities | grep -i resumed` lúc đó. Chạm lại vào game: phím ảo vẫn ăn. Chạy
+    tốt thì mới thêm một dòng vào Hướng dẫn.
 
 ## 2. "Tự sửa lỗi" từ đầu tới cuối
 
@@ -72,6 +81,10 @@ Cần một game MV, một game MZ. Phần vẽ bản đồ viết lại từ b�
 2. Mở menu, chuyển cảnh, chỗ game làm mờ hình: không có sọc ngang.
 3. Chạm vào dải giữa màn hình trúng như chỗ khác. Nhạc và tốc độ đi lại như trên PC.
 4. Làm lại bước 1 trên một máy Mali, là loại máy từng có đường kẻ.
+5. Bật HUD, kéo sang góc khác, thoát, mở lại: HUD ở góc đó, xoay dọc cũng vậy. Chạm nhanh vào HUD: game nhận cú chạm.
+6. "Cửa sổ nổi": game chạy tiếp trong ô nhỏ, chỉ có hình. Tắt rồi mở màn hình: vẫn chạy. Đóng ô nhỏ: hết tiếng. Lúc còn ô
+   nhỏ mà mở game khác trong app: game trước ra lại, có một dòng báo.
+7. Mở app ghi chú trong cửa sổ nổi của máy cạnh game: ghi lại game chạy tiếp hay đứng, như bước 11 của lượt 1.
 
 ## 5. Ren'Py 8 và 7 ("Chạy nhẹ")
 
@@ -82,6 +95,10 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 3. "Đồ họa" ở Thấp: thư mục `game` có `zz_agvn_mem.rpy`. Kéo lên Cao, mở lại: tệp đó mất.
 4. Game dừng vì lỗi script, thoát ra: thư viện hỏi "Game báo lỗi khi Chạy nhẹ" và có nút "Chạy bằng Windows".
 5. Game chậm: bấm cách sửa trên thanh, "Mở lại game ngay": game tự mở lại và chơi được.
+6. "Cửa sổ nổi" ở một game Ren'Py 8 và một game Ren'Py 7, các bước như bước 6 của lượt 4. Phóng to lại: chữ và hình nét như
+   cũ. Sau đó "Chạy bằng Windows": game mở bằng Windows, không bị báo "Game trước vẫn đang chạy".
+7. Bật "Tự ẩn phím ảo khi không chạm", đọc 5 phút: phím ẩn sau 5 giây. Chạm giữa màn hình: qua câu, phím hiện. Phím ẩn rồi
+   chạm đúng chỗ "Tua" hay "Menu": chỉ hiện phím, câu chuyện đứng yên.
 
 ## 6. RPG Maker XP, VX, VX Ace, 2000, 2003 ("Chạy nhẹ")
 
@@ -128,18 +145,39 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 3. Godot chạy bằng Windows: "Game chậm, giật, lag" → cách đầu là "Chạy nhẹ". Save còn; "Vẫn còn lỗi" thì về Windows.
 4. Godot "Chạy nhẹ" có đốm đen: cách đầu là đổi giữa Vulkan và OpenGL. Game có Spine: nhân vật Spine cử động.
 
-## 12. Quay video, Big Picture
+## 12. Quay video, TV, Big Picture
 
 1. Quay 30 giây ở một game Windows, một game web, một game KiriKiri (nút nằm trong thông báo). Dừng bằng app, bằng thông
    báo, bằng nút của Android: tệp nào trong `Movies/AGVN-Player` cũng mở được, hình khớp tiếng. Chưa có kết quả máy nào.
 2. Từ chối quyền ghi âm: vẫn quay được, không tiếng. Đang quay mà vuốt tắt app: ghi lại tệp còn mở được không.
 3. Bật Big Picture rồi để một game lỗi: hộp hỏi hiện ngay trong đó.
+4. Quay cùng một cảnh, chọn "Hình vừa" rồi "Hình nét hơn": tệp mở được, cỡ hình và số MB mỗi phút gần đúng như hộp đã ghi, FPS
+   trên HUD lúc quay kém lúc không quay bao nhiêu. Lần sau mở hộp: vẫn chọn như trước. Từ PC,
+   `ffprobe -v error -select_streams v -show_entries stream=width,height,avg_frame_rate <tệp>` cho số khung thật mỗi giây.
+   Mọi bước 1, 2, 4 tốt rồi mới làm tiếp phần thu micro và lưu 30 giây vừa chơi.
+5. "Đưa hình ra TV", một game MV, một game MZ, một game Tyrano hoặc Twine. Chưa nối TV: menu không có mục này. Nối bằng dây
+   HDMI, rồi bằng "Truyền màn hình" của máy: mục hiện ra. Không có TV thì thử trước bằng màn hình giả:
+   `adb shell settings put global overlay_display_devices 1920x1080/240`, xong thì `adb shell settings delete global overlay_display_devices`.
+   - Bật: TV chỉ có hình game, đầy màn; điện thoại có phím ảo trên nền đen. Game chạy tiếp, không nạp lại, có tiếng.
+   - Phím ảo và tay cầm thật ăn. Vuốt: vòng tròn trên TV đi theo; chạm nhanh: bấm đúng chỗ vòng tròn; giữ yên rồi kéo: kéo
+     được; chạm hai ngón: Hủy (MV, MZ) hoặc chuột phải; trượt hai ngón: lăn.
+   - Mở menu, đóng menu. Sang app khác rồi quay lại: TV soi gương rồi lại có game. Tắt mục này: hình về điện thoại.
+   - Rút dây khi đang chơi: hình về điện thoại, có dòng báo, game chạy tiếp. Bật lại rồi "Thoát game": app không văng.
+   - Chỗ game cho gõ chữ trong ô của trang: hình về điện thoại kèm bàn phím, gõ xong hình tự ra lại TV.
 
 ## 13. Bàn phím, chuột, tay cầm thật
 
 1. Bàn phím: chữ, mũi tên, Enter, Esc tới game; nhật ký ghi `Bàn phím "…": phím tới game`.
 2. Chuột: con trỏ đi theo, bấm trái, phải, lăn được, kể cả sau khi mở rồi đóng menu bên. Chạm màn hình thì con trỏ ẩn.
 3. Tay cầm: nút, D-pad, cần gạt đều ăn. Đang gán phím mà tắt tay cầm rồi xoay máy: app không văng.
+4. "Tay cầm" trong menu, một game Windows, một game web, một game Ren'Py và một game Godot: bấm từng nút, dòng của nút đó
+   sáng lên. Đổi A thành một phím, cần trái thành W A S D: game nhận phím, không nhận nút cũ. Giữ nút rồi mở menu: phím
+   không bị kẹt. Thoát, mở lại: vẫn như đã đổi. "Mặc định": tay cầm chạy như trước.
+5. Game Windows: đổi A và B cho nhau, cần phải thành di chuột, đảo lên xuống, kéo vùng chết lên 40%.
+6. "Hai ngón như chuột" trong menu của game Chạy nhẹ (mặc định tắt). Ren'Py: trượt hai ngón trong Lịch sử thì danh sách
+   lăn, ngoài màn truyện thì quay lại câu trước; chạm hai ngón mở menu game. Game web (Tyrano, Twine): trang lăn, chạm hai
+   ngón là chuột phải. Godot: danh sách dưới ngón lăn. Một ngón vẫn chạm, kéo như thường; phím ảo bấm cùng lúc vẫn ăn.
+   Bật thêm "Phóng to": hai ngón phóng hình. Game RPG Maker không có mục này.
 
 ## 14. Bản mới của game, mod, tệp nén, gói tải thêm
 
@@ -191,6 +229,26 @@ Nhờ hai, ba người chơi có máy Mali hoặc Adreno 6xx, 4-8 GB RAM: chơi 
 2. Hộp "Assertion failed!", bấm OK: "Driver đồ họa bị lỗi khi game vẽ hình", thử nút đầu.
 3. Godot tự tắt khi vẽ hình: app mời Vulkan, rồi Direct3D 11 (ANGLE).
 4. Game nặng: "GPU hết bộ nhớ dựng hình" có nút hạ "Đồ họa".
+
+**Phím ảo và HUD có làm chậm game không.** App chỉ vẽ lại phần phím vừa đổi, và HUD chừng ba lần một giây, nhưng chưa đo trên
+máy Mali nào. Đo trên một máy Mali và trên POCO, cùng một game 3D Windows, cùng một cảnh, máy nguội, "Giới hạn FPS" tắt, cần ảo
+bật. Game phải chạy dưới số Hz của màn hình, nếu không thì chậm đi cũng không thấy.
+
+1. Người chơi tự đo được, không cần PC: bật HUD, đứng yên 60 giây, đọc FPS; rồi đặt ngón lên cần ảo và xoay nhẹ liên tục 60 giây
+   (nhân vật quay tại chỗ), đọc FPS. Làm hai lượt, lượt sau đổi thứ tự.
+2. Tách nguyên nhân: ẩn phím bằng 👁, xoay ngón y như vậy 60 giây ở nửa phải màn hình (cảnh quay theo), đọc FPS vào cột "Chỉ
+   chạm". Cũng tụt như lúc giữ cần thì là do cú chạm và cảnh động, không phải do vẽ phím.
+3. Có PC thì lấy số của Android, đúng hơn HUD và đo được cả lúc tắt HUD. Mỗi lần đo:
+   `adb shell "dumpsys SurfaceFlinger --timestats -clear -enable; sleep 60; dumpsys SurfaceFlinger --timestats -dump" > do.txt`,
+   rồi đọc `averageFPS` của lớp SurfaceView thuộc `com.agvn.player`. Đo năm lần: ẩn phím bằng 👁 và tắt HUD; chỉ hiện phím; chỉ
+   bật HUD; giữ cần; giữ cần và bật HUD. Xong thì `adb shell dumpsys SurfaceFlinger --timestats -disable`.
+
+| Ngày | Máy, GPU | Game | Tắt hết | Chỉ phím | Chỉ HUD | Giữ cần | Giữ cần + HUD | Chỉ chạm |
+|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | |
+
+Giữ cần kém "chỉ phím" từ 10% trở lên ở cả hai lượt, mà "chỉ chạm" không kém, thì mới đáng đổi cách vẽ phím
+(`InputControlsView.onDraw`). Kém dưới 5% thì đóng mục này.
 
 ## 16. Chế độ máy bay, trước mỗi bản
 
