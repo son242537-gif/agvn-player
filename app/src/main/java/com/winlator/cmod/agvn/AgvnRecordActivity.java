@@ -6,6 +6,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.media.projection.MediaProjectionConfig;
 import android.media.projection.MediaProjectionManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -121,7 +122,10 @@ public final class AgvnRecordActivity extends Activity {
     private void askScreen() {
         try {
             MediaProjectionManager m = (MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
-            startActivityForResult(m.createScreenCaptureIntent(), ASK_SCREEN);
+            // the whole screen, at once: Android 14 offers "one app" first, and then a list of apps with this one far down
+            startActivityForResult(Build.VERSION.SDK_INT >= 34
+                    ? m.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
+                    : m.createScreenCaptureIntent(), ASK_SCREEN);
         } catch (RuntimeException e) {
             Toast.makeText(this, R.string.agvn_record_failed, Toast.LENGTH_LONG).show();
             finish();
