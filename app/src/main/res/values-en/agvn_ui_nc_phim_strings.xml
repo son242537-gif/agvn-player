@@ -29,4 +29,15 @@
     <string name="agvn_nc_use_take">pick up, open doors, talk</string>
     <string name="agvn_nc_use_cheat">open the cheat table</string>
     <string name="agvn_nc_pad_keys_away">You are playing with a controller, so the on-screen keys are hidden for now. Tap 👁 to show them again.</string>
+    <string name="agvn_nc_touch_row">Touch mode: %1$s</string>
+    <string name="agvn_nc_touch_title">Touch mode</string>
+    <string name="agvn_nc_touch_note">Works right away, for this game only.</string>
+    <string name="agvn_nc_touch_tap">Tap to click</string>
+    <string name="agvn_nc_touch_tap_note">Clicks the left mouse button where you touch. Hold and drag to drag items.</string>
+    <string name="agvn_nc_touch_point">Move the cursor</string>
+    <string name="agvn_nc_touch_point_note">The cursor follows your finger without clicking, so you can read hints in the game. Tap quickly to click.</string>
+    <string name="agvn_nc_touch_pad">Touchpad</string>
+    <string name="agvn_nc_touch_pad_note">Swipe anywhere to push the cursor, as on a laptop. Tap quickly to click where the cursor is.</string>
+    <string name="agvn_nc_touch_hold">Press and hold for right click</string>
+    <string name="agvn_nc_touch_hold_note">Keep one finger still for half a second to right-click. When this is on, start dragging at once instead of holding still first.</string>
 </resources>

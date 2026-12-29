@@ -51,9 +51,10 @@
     <string name="agvn_guide_mouse_summary">Ketuk untuk klik, tahan lalu seret untuk seret lepas</string>
     <string-array name="agvn_guide_mouse_steps">
         <item>Ketuk 1 jari = klik kiri tepat di tempat yang Anda ketuk.</item>
-        <item>Klik kanan: ketuk 1 jari dulu di tempat yang ingin diklik, lalu ketuk 2 jari sekaligus = klik kanan di tempat itu.</item>
+        <item>Ketuk 2 jari sekaligus = klik kanan tepat di tengah kedua jari.</item>
         <item>Tahan lalu seret = tahan klik kiri dan seret (seret lepas benda, seret kotak pilihan…).</item>
         <item>Usap ke atas atau ke bawah dengan 2 jari untuk menggulir (scroll halaman).</item>
+        <item>Untuk mengarahkan mouse dan membaca keterangan di game: buka menu, bagian Kontrol, lalu \"Cara sentuh\".</item>
     </string-array>
 
     <string name="agvn_guide_trouble_title">Game error atau tidak bisa dibuka</string>

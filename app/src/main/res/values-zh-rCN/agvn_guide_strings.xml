@@ -51,9 +51,10 @@
     <string name="agvn_guide_mouse_summary">轻点即点击，按住拖动即拖放</string>
     <string-array name="agvn_guide_mouse_steps">
         <item>单指轻点 = 在你点的位置按鼠标左键。</item>
-        <item>鼠标右键：先用一根手指点要点击的位置，再用两根手指同时轻点 = 在该位置按鼠标右键。</item>
+        <item>两根手指同时轻点 = 在两指正中间按鼠标右键。</item>
         <item>按住拖动 = 按住鼠标左键拖动（拖放物品、拉选框…）。</item>
         <item>双指上下滑动可滚动鼠标滚轮（翻页）。</item>
+        <item>想移动鼠标查看游戏里的说明：打开菜单，在“控制”一栏选择“触摸方式”。</item>
     </string-array>
 
     <string name="agvn_guide_trouble_title">游戏出错或打不开</string>

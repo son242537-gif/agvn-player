@@ -29,4 +29,15 @@
     <string name="agvn_nc_use_take">拾取、开门、对话</string>
     <string name="agvn_nc_use_cheat">打开作弊菜单</string>
     <string name="agvn_nc_pad_keys_away">你正在使用手柄，虚拟按键已暂时隐藏。点 👁 可重新显示。</string>
+    <string name="agvn_nc_touch_row">触摸方式：%1$s</string>
+    <string name="agvn_nc_touch_title">触摸方式</string>
+    <string name="agvn_nc_touch_note">立即生效，只用于这个游戏。</string>
+    <string name="agvn_nc_touch_tap">轻点即点击</string>
+    <string name="agvn_nc_touch_tap_note">点哪里就在哪里按鼠标左键。按住再拖动可拖放物品。</string>
+    <string name="agvn_nc_touch_point">移动光标</string>
+    <string name="agvn_nc_touch_point_note">光标跟着手指走，不会点击，方便查看游戏里的说明。快速轻点即点击。</string>
+    <string name="agvn_nc_touch_pad">触控板</string>
+    <string name="agvn_nc_touch_pad_note">在任意位置滑动来推动光标，和笔记本电脑一样。快速轻点会在光标处点击。</string>
+    <string name="agvn_nc_touch_hold">长按为鼠标右键</string>
+    <string name="agvn_nc_touch_hold_note">一根手指按住不动半秒即按鼠标右键。开启后，要拖放物品请直接拖动，不要先按住不动。</string>
 </resources>

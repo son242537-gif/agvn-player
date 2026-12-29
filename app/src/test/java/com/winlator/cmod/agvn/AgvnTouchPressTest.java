@@ -14,6 +14,7 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
 /** The left button of the simulated touchscreen: whatever the fingers do, what went down comes up, and before the next press. */
 public class AgvnTouchPressTest {
@@ -21,13 +22,26 @@ public class AgvnTouchPressTest {
     /** What is still to be done, and when. */
     private final List<Object[]> timers = new ArrayList<>();
     private long now;
-    private boolean down;
+    private boolean down, right;
     private final AgvnTouchPress touch = new AgvnTouchPress(new AgvnTouchPress.Game() {
         @Override
         public void press(Object finger, int x, int y) {
-            assertFalse("the last press is over", down);
+            assertFalse("the last press is over", down || right);
             down = true;
             game.add(now + " down " + finger + " " + x + "," + y);
+        }
+
+        @Override
+        public void point(Object finger, int x, int y) {
+            assertFalse("the last press is over", down || right);
+            game.add(now + " at " + finger + " " + x + "," + y);
+        }
+
+        @Override
+        public void right(boolean pressed) {
+            assertTrue("once down, once up, and not with the left one", pressed != right && !down);
+            right = pressed;
+            game.add(now + (pressed ? " right down" : " right up"));
         }
 
         @Override
@@ -64,6 +78,15 @@ public class AgvnTouchPressTest {
 
     private void saw(String... expected) {
         assertEquals(Arrays.asList(expected), game);
+    }
+
+    /** As {@link #saw}, a second after the finger lifted; the next touch starts at 0 again. */
+    private void sawInAll(String... expected) {
+        after(1000);
+        saw(expected);
+        assertTrue("nothing to come", timers.isEmpty());
+        game.clear();
+        now = 0;
     }
 
     @Test
@@ -151,8 +174,8 @@ public class AgvnTouchPressTest {
         after(200);
         assertTrue(touch.leads("palm"));
         assertFalse("beside it a finger moves nothing yet", touch.leads("A"));
-        touch.drags("A", 3, 3);
-        touch.drags("A", 3, 3);
+        touch.drags("A", 3, 3, false);
+        touch.drags("A", 3, 3, false);
         saw("80 down palm 10,10", "1200 cut");
         assertTrue(touch.holds("A"));
         assertFalse("the game has not seen its press", touch.leads("A"));
@@ -168,7 +191,7 @@ public class AgvnTouchPressTest {
     public void aQuickDragBesideAPalmGoesAllItsWay() {
         touch.landed("palm", 10, 10);
         after(1000);
-        touch.drags("A", 3, 3);
+        touch.drags("A", 3, 3, false);
         after(20);
         touch.lifted(); // before its press is made
         after(1000);
@@ -176,7 +199,7 @@ public class AgvnTouchPressTest {
         game.clear();
         touch.landed("palm", 10, 10); // at 2020
         after(1000);
-        touch.drags("A", 3, 3);
+        touch.drags("A", 3, 3, false);
         after(20);
         touch.lifted();
         after(10);
@@ -187,6 +210,109 @@ public class AgvnTouchPressTest {
         saw("2100 down palm 10,10", "3020 cut", "3100 down A 3,3", "3130 to A", "3130 up", "3130 down B 7,7", "3430 up");
     }
 
+    /** "Rê chuột": a game tells what an item is while the mouse rests on it, and a finger could only press it. */
+    @Test
+    public void aPointingFingerClicksOnlyWithATap() {
+        touch.waits("A", 5, 6, true, false);
+        after(60);
+        touch.lifted();
+        sawInAll("80 down A 5,6", "140 up");
+        touch.waits("A", 5, 6, true, false);
+        after(300);
+        assertTrue("the pointer goes with it", touch.leads("A") && touch.moves("A"));
+        touch.lifted();
+        sawInAll("80 at A 5,6", "300 down A 5,6", "380 up");
+        touch.waits("A", 5, 6, true, false);
+        after(100);
+        touch.slides("A");
+        after(100);
+        touch.lifted();
+        sawInAll("80 at A 5,6");
+        touch.waits("A", 5, 6, true, false);
+        after(700); // it stays to read what the item is
+        touch.lifted();
+        sawInAll("80 at A 5,6");
+        touch.landed("palm", 10, 10);
+        after(100);
+        touch.drags("A", 3, 3, true);
+        after(300);
+        assertTrue(touch.moves("A"));
+        touch.lifted();
+        sawInAll("80 down palm 10,10", "100 cut", "180 at A 3,3", "480 to A");
+    }
+
+    /** "Nhấn giữ là chuột phải": it takes the place of the left button only for a finger that stays. */
+    @Test
+    public void aFingerThatStaysHoldsTheRightButton() {
+        for (boolean points : new boolean[]{false, true}) {
+            touch.waits("A", 5, 6, points, true);
+            after(700);
+            touch.slides("A"); // it may drag with it
+            assertTrue(touch.moves("A"));
+            after(100);
+            touch.lifted();
+            sawInAll("80 at A 5,6", "500 right down", "880 right up");
+            touch.waits("A", 5, 6, points, true);
+            after(700);
+            touch.cancel();
+            sawInAll("80 at A 5,6", "500 right down", "700 right up");
+            touch.waits("A", 5, 6, points, true);
+            after(300);
+            touch.lifted();
+            sawInAll("80 at A 5,6", "300 down A 5,6", "380 up");
+            touch.waits("A", 5, 6, points, true);
+            after(200);
+            touch.joined(); // two fingers are a right click or a scroll, as ever
+            after(600);
+            touch.lifted();
+            sawInAll("80 at A 5,6");
+        }
+        touch.waits("A", 5, 6, false, true);
+        after(200);
+        touch.slides("A"); // it drags from where it landed
+        assertFalse(touch.moves("A"));
+        after(800);
+        touch.lifted();
+        sawInAll("80 at A 5,6", "200 down A 5,6", "1080 up");
+        touch.waits("A", 5, 6, false, true);
+        after(30);
+        touch.slides("A");
+        after(800);
+        touch.lifted();
+        sawInAll("80 down A 5,6", "910 up");
+    }
+
+    /** Whatever the fingers do in whatever way of touching, no button stays down and the two are never down together. */
+    @Test
+    public void nothingStaysDown() {
+        Random random = new Random(11);
+        for (int i = 0; i < 20000; i++) {
+            StringBuilder what = new StringBuilder();
+            for (int touches = 1 + random.nextInt(3); touches > 0; touches--) {
+                boolean points = random.nextBoolean(), hold = random.nextBoolean();
+                what.append(points ? " points" : "").append(hold ? " hold" : "");
+                if (points || hold) touch.waits("A" + touches, 1, 1, points, hold);
+                else touch.landed("A" + touches, 1, 1);
+                for (int steps = random.nextInt(5); steps > 0; steps--) {
+                    int ms = random.nextInt(random.nextBoolean() ? 100 : 700), step = random.nextInt(4);
+                    after(ms);
+                    what.append(' ').append(ms).append("sjdh".charAt(step));
+                    if (step == 0) touch.slides("A" + touches);
+                    if (step == 1) touch.joined();
+                    if (step == 2) touch.drags("B" + random.nextInt(2), 2, 2, points);
+                }
+                after(random.nextInt(200));
+                boolean lifted = random.nextInt(4) > 0;
+                what.append(lifted ? " up" : " away");
+                if (lifted) touch.lifted();
+                else touch.cancel();
+                after(random.nextInt(200));
+            }
+            after(1000);
+            assertFalse(what.toString(), down || right);
+        }
+    }
+
     /** Which of the touchpad's fingers it is told of. */
     @Test
     public void theTouchpadTellsItOfEveryFinger() throws IOException {
@@ -194,7 +320,12 @@ public class AgvnTouchPressTest {
                 new File("src/main/java/com/winlator/cmod/widget/TouchpadView.java").toPath()), StandardCharsets.UTF_8);
         assertFalse("a finger numbered 2 or 3 pressed nothing", view.contains("pointerId == 0") || view.contains("pointerId == 1"));
         assertTrue(view.contains("if (numFingers > 1) agvnTouch.joined();"));
-        assertTrue(view.contains("agvnTouch.drags(finger1, finger1.startX, finger1.startY);"));
+        assertTrue(view.contains("agvnTouch.drags(finger1, finger1.startX, finger1.startY, agvnPoints());"));
+        assertTrue("as ever unless the player chose another way",
+                view.contains("else agvnTouch.landed(finger, lastTouchedPosX, lastTouchedPosY);"));
+        String mode = view.substring(view.indexOf("public void setAgvnTouchMode("));
+        assertTrue("a touch under way ends before the next way begins",
+                mode.indexOf("dropFinger(i);") < mode.indexOf("setSimTouchScreen("));
         String drop = view.substring(view.indexOf("private void dropFinger("), view.indexOf("private byte countFingers()"));
         assertTrue("a touch taken away", drop.contains("if (countFingers() == 0) agvnTouch.cancel();"));
         String cancel = view.substring(view.indexOf("case MotionEvent.ACTION_CANCEL:"));

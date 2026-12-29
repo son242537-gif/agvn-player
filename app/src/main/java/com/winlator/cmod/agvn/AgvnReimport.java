@@ -37,7 +37,7 @@ final class AgvnReimport {
             "autoSaveBackup", AgvnQuality.EXTRA_QUALITY, AgvnGameImporter.EXTRA_TIER, AgvnGameImporter.EXTRA_TEXTURE_POOL,
             "agvnCamera", "agvnControls", "agvnControlsAuto", "agvnControlsOwn", "agvnControlsHidden", AgvnPadPlay.EXTRA, "agvnFit",
             "agvnFitWindow", "agvnSharp", "agvnUnityOwnQuality", "agvnRgssFrameSkip", "agvnFrameLockFps",
-            AgvnMenuChoices.SOFT_STRETCH,
+            AgvnMenuChoices.SOFT_STRETCH, AgvnTouchMode.EXTRA_POINT, AgvnTouchMode.EXTRA_HOLD,
             AgvnProfileArgs.EXTRA, AgvnProfileEnv.EXTRA, AgvnProfileLocale.EXTRA);
 
     private AgvnReimport() {}

@@ -29,4 +29,15 @@
     <string name="agvn_nc_use_take">หยิบของ เปิดประตู พูดคุย</string>
     <string name="agvn_nc_use_cheat">เปิดเมนูโกง</string>
     <string name="agvn_nc_pad_keys_away">กำลังเล่นด้วยจอย จึงซ่อนปุ่มบนจอไว้ก่อน กด 👁 เพื่อแสดงอีกครั้ง</string>
+    <string name="agvn_nc_touch_row">วิธีแตะ: %1$s</string>
+    <string name="agvn_nc_touch_title">วิธีแตะ</string>
+    <string name="agvn_nc_touch_note">มีผลทันที เฉพาะเกมนี้</string>
+    <string name="agvn_nc_touch_tap">แตะคือคลิก</string>
+    <string name="agvn_nc_touch_tap_note">คลิกซ้ายตรงจุดที่แตะ กดค้างแล้วลากเพื่อลากสิ่งของ</string>
+    <string name="agvn_nc_touch_point">เลื่อนเคอร์เซอร์</string>
+    <string name="agvn_nc_touch_point_note">เคอร์เซอร์ตามนิ้วไปโดยไม่คลิก เพื่ออ่านคำอธิบายในเกม แตะเร็ว ๆ เพื่อคลิก</string>
+    <string name="agvn_nc_touch_pad">ทัชแพด</string>
+    <string name="agvn_nc_touch_pad_note">ปัดตรงไหนก็ได้เพื่อเลื่อนเคอร์เซอร์ เหมือนบนโน้ตบุ๊ก แตะเร็ว ๆ เพื่อคลิกตรงที่เคอร์เซอร์อยู่</string>
+    <string name="agvn_nc_touch_hold">กดค้างคือคลิกขวา</string>
+    <string name="agvn_nc_touch_hold_note">วางนิ้วเดียวนิ่ง ๆ ครึ่งวินาทีเพื่อคลิกขวา เมื่อเปิดใช้ ถ้าจะลากสิ่งของให้ลากทันที อย่าวางนิ่งก่อน</string>
 </resources>

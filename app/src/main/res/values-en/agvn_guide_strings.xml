@@ -51,9 +51,10 @@
     <string name="agvn_guide_mouse_summary">Tap to click, touch, hold and drag to drag and drop</string>
     <string-array name="agvn_guide_mouse_steps">
         <item>1-finger tap = left click right where you tap.</item>
-        <item>Right click: first tap 1 finger where you want to click, then tap 2 fingers at once = right click at that spot.</item>
+        <item>2-finger tap = right click halfway between your two fingers.</item>
         <item>Touch, hold and drag = hold the left mouse button and drag (drag items, draw a selection box…).</item>
         <item>Swipe up or down with 2 fingers to scroll.</item>
+        <item>To hover the mouse and read hints in the game: open the menu, Controls section, then \"Touch mode\".</item>
     </string-array>
 
     <string name="agvn_guide_trouble_title">Game errors or won\'t open</string>

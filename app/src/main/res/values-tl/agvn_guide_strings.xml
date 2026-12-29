@@ -51,9 +51,10 @@
     <string name="agvn_guide_mouse_summary">Tap para mag-click, pindutin nang matagal at i-drag para mag-drag</string>
     <string-array name="agvn_guide_mouse_steps">
         <item>Tap ng 1 daliri = left click sa mismong lugar na tinap mo.</item>
-        <item>Right click: i-tap muna ng 1 daliri ang lugar na ika-click, saka mag-tap ng 2 daliri nang sabay = right click sa lugar na iyon.</item>
+        <item>Tap ng 2 daliri nang sabay = right click sa mismong gitna ng dalawang daliri.</item>
         <item>Pindutin nang matagal at i-drag = hawakan ang left click at i-drag (mag-drag ng item, gumawa ng selection box…).</item>
         <item>Mag-swipe pataas o pababa gamit ang 2 daliri para mag-scroll.</item>
+        <item>Para itapat ang mouse at mabasa ang paliwanag sa game: buksan ang menu, seksyong Controls, saka \"Paraan ng pag-tap\".</item>
     </string-array>
 
     <string name="agvn_guide_trouble_title">May error o hindi mabuksan ang game</string>

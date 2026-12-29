@@ -1648,6 +1648,15 @@ E AndroidRuntime:   at com.winlator.cmod.widget.InputControlsView.onTouchEvent(I
   - ngón số 2, 3 không nhấn được gì (hai ngón đầu đang ở phím ảo): giờ ngón nào ở một mình trên hình cũng nhấn;
   - lần kéo đầu bên cạnh bàn tay đặt sẵn bắt đầu ở chỗ bàn tay: giờ nút nhả ở đó, và cú kéo bắt đầu ở chỗ ngón tay đặt
     xuống. Cú vuốt chưa quá 200 ms bên cạnh bàn tay thì vẫn không thành kéo.
+- **Sau bản 0.1.148 ("Cách chạm", `AgvnTouchMode`, `AgvnTouchDialog`):** menu bên trái → Điều khiển → "Cách chạm", có tác
+  dụng ngay trong game và nhớ theo game. Trước đó chỉ đổi được ở thư viện, và không có cách nào rê chuột bằng tay.
+  - "Chạm là bấm" và "Bàn di chuột" là công tắc "Giả lập màn hình cảm ứng" của thư viện bật và tắt (`simTouchScreen`).
+  - "Rê chuột" (thêm `agvnTouchPoint=1`): con trỏ hiện ra, đi theo ngón và không nhấn gì, để xem chú thích của game. Nhấc
+    trước nửa giây mà chưa trượt thì là nhấn trái. "Kéo để xoay" (Camera 3D) đang bật thì trượt ngón vẫn là xoay.
+  - "Nhấn giữ là chuột phải" (`agvnTouchHoldRight=1`), mặc định tắt: ngón nằm yên nửa giây thì nhấn phải tới khi nhấc. Khi
+    bật, nút trái đợi xem ngón làm gì, nên chỉ kéo được món đồ khi ngón trượt ngay.
+  - Đổi cách chạm giữa lúc ngón đang giữ thì nút chuột được nhả. Ở chế độ bàn di, chạm nhanh hai ngón chỉ còn là nhấn
+    phải: trước đó ngón nhấc sau còn nhấn trái thêm một cái.
 
 ## Game chỉ vẽ bằng OpenGL, và nhật ký riêng cạnh file chạy (bản 0.1.50)
 

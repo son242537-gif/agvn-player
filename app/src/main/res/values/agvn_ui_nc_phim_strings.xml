@@ -29,4 +29,15 @@
     <string name="agvn_nc_use_take">nhặt, mở cửa, nói chuyện</string>
     <string name="agvn_nc_use_cheat">mở bảng cheat</string>
     <string name="agvn_nc_pad_keys_away">Đang chơi bằng tay cầm nên phím ảo tạm ẩn. Bấm 👁 để hiện lại.</string>
+    <string name="agvn_nc_touch_row">Cách chạm: %1$s</string>
+    <string name="agvn_nc_touch_title">Cách chạm</string>
+    <string name="agvn_nc_touch_note">Đổi là có tác dụng ngay, chỉ cho game này.</string>
+    <string name="agvn_nc_touch_tap">Chạm là bấm</string>
+    <string name="agvn_nc_touch_tap_note">Chạm vào đâu là bấm chuột trái ở đó. Giữ ngón rồi kéo để kéo đồ.</string>
+    <string name="agvn_nc_touch_point">Rê chuột</string>
+    <string name="agvn_nc_touch_point_note">Con trỏ đi theo ngón tay mà không bấm, để xem chú thích trong game. Chạm nhanh để bấm.</string>
+    <string name="agvn_nc_touch_pad">Bàn di chuột</string>
+    <string name="agvn_nc_touch_pad_note">Vuốt ở đâu cũng được để đẩy con trỏ, như máy tính xách tay. Chạm nhanh để bấm ở chỗ con trỏ.</string>
+    <string name="agvn_nc_touch_hold">Nhấn giữ là chuột phải</string>
+    <string name="agvn_nc_touch_hold_note">Giữ yên một ngón nửa giây là bấm chuột phải. Khi bật, muốn kéo đồ thì kéo ngay, đừng giữ yên trước.</string>
 </resources>

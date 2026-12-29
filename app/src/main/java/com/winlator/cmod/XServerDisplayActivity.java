@@ -580,7 +580,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             }
             Log.d("XServerDisplayActivity", "XInput Disabled from Shortcut: " + xinputDisabledFromShortcut);
 
-            simulateTouchScreen = shortcut.getExtra("simTouchScreen").equals("1");
+            simulateTouchScreen = com.winlator.cmod.agvn.AgvnTouchMode.of(shortcut) == com.winlator.cmod.agvn.AgvnTouchMode.TAP; // AGVN: no pointer to see
             isRelativeMouseMovement = shortcut.getExtra("enableRelativeMouse").equals("1");
             isMouseDisabled = shortcut.getExtra("disableMouse").equals("1");
         }
@@ -756,6 +756,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             com.winlator.cmod.agvn.AgvnSidebarLogs.attach(this); // AGVN: "Gửi nhật ký" while the game runs
             com.winlator.cmod.agvn.AgvnRecordRow.attach(this); // AGVN: "Quay video"
             com.winlator.cmod.agvn.AgvnCameraDialog.attach(this); // AGVN: the game's camera speed, gyroscope, "Camera 3D"
+            com.winlator.cmod.agvn.AgvnTouchDialog.attach(this); // AGVN: "Cách chạm"
             com.winlator.cmod.agvn.AgvnPowerSave.warn(this); // AGVN: battery saver slows the game
             if (controlsProfile.isEmpty()) {
 
@@ -2951,6 +2952,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
     // AGVN: "Vừa màn hình" (agvn/AgvnScreenFit) maps touches as it draws, and closes the game for "Mở lại game ngay"
     public TouchpadView agvnTouchpadView() {
         return touchpadView;
+    }
+
+    /** AGVN: "Cách chạm" changed (agvn/AgvnTouchDialog); {@code on}: a touch clicks where it is, with no pointer to see. */
+    public void agvnTouchPlay(boolean on) {
+        simulateTouchScreen = on;
+        agvnMouseCursor.touchPlay(on);
     }
 
     /** AGVN: a game that crashed has nothing left to save: ended at once. Every other way out is {@link #agvnExit}. */

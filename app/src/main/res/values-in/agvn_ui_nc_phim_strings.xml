@@ -29,4 +29,15 @@
     <string name="agvn_nc_use_take">ambil, buka pintu, bicara</string>
     <string name="agvn_nc_use_cheat">buka menu cheat</string>
     <string name="agvn_nc_pad_keys_away">Sedang bermain dengan kontroler, jadi tombol layar disembunyikan dulu. Ketuk 👁 untuk menampilkannya lagi.</string>
+    <string name="agvn_nc_touch_row">Cara sentuh: %1$s</string>
+    <string name="agvn_nc_touch_title">Cara sentuh</string>
+    <string name="agvn_nc_touch_note">Langsung berlaku, hanya untuk game ini.</string>
+    <string name="agvn_nc_touch_tap">Ketuk untuk klik</string>
+    <string name="agvn_nc_touch_tap_note">Klik kiri tepat di tempat yang disentuh. Tahan lalu geser untuk menyeret barang.</string>
+    <string name="agvn_nc_touch_point">Gerakkan kursor</string>
+    <string name="agvn_nc_touch_point_note">Kursor mengikuti jari tanpa mengeklik, untuk membaca keterangan di game. Ketuk cepat untuk klik.</string>
+    <string name="agvn_nc_touch_pad">Touchpad</string>
+    <string name="agvn_nc_touch_pad_note">Usap di mana saja untuk mendorong kursor, seperti di laptop. Ketuk cepat untuk klik di tempat kursor.</string>
+    <string name="agvn_nc_touch_hold">Tekan lama untuk klik kanan</string>
+    <string name="agvn_nc_touch_hold_note">Diamkan satu jari setengah detik untuk klik kanan. Saat aktif, langsung geser untuk menyeret barang, jangan ditahan diam dulu.</string>
 </resources>

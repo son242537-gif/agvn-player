@@ -29,4 +29,15 @@
     <string name="agvn_nc_use_take">pumulot, magbukas ng pinto, makipag-usap</string>
     <string name="agvn_nc_use_cheat">buksan ang cheat menu</string>
     <string name="agvn_nc_pad_keys_away">Controller ang gamit mo, kaya nakatago muna ang on-screen keys. Pindutin ang 👁 para ipakita ulit.</string>
+    <string name="agvn_nc_touch_row">Paraan ng pag-tap: %1$s</string>
+    <string name="agvn_nc_touch_title">Paraan ng pag-tap</string>
+    <string name="agvn_nc_touch_note">Gagana agad, para sa game na ito lang.</string>
+    <string name="agvn_nc_touch_tap">Tap para mag-click</string>
+    <string name="agvn_nc_touch_tap_note">Left click sa mismong lugar na tinap mo. Pindutin nang matagal at i-drag para mag-drag ng item.</string>
+    <string name="agvn_nc_touch_point">Igalaw ang cursor</string>
+    <string name="agvn_nc_touch_point_note">Sumusunod ang cursor sa daliri nang hindi nagki-click, para mabasa ang paliwanag sa game. Mabilis na tap para mag-click.</string>
+    <string name="agvn_nc_touch_pad">Touchpad</string>
+    <string name="agvn_nc_touch_pad_note">Mag-swipe kahit saan para itulak ang cursor, gaya ng sa laptop. Mabilis na tap para mag-click kung nasaan ang cursor.</string>
+    <string name="agvn_nc_touch_hold">Pindutin nang matagal para sa right click</string>
+    <string name="agvn_nc_touch_hold_note">Huwag igalaw ang isang daliri nang kalahating segundo para mag-right click. Kapag naka-on ito, i-drag agad ang item, huwag munang hawakan nang matagal.</string>
 </resources>
