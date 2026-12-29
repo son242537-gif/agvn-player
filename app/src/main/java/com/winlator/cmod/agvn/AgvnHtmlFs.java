@@ -52,18 +52,26 @@ final class AgvnHtmlFs {
         File f = find(root, path(urlPath));
         if (op.isEmpty() || f == null) return missing();
         if (op.equals("stat")) return json(stat(f.isDirectory(), f.isDirectory() ? 0 : f.length(), f.lastModified()));
-        File[] children = f.listFiles();
-        if (children == null) return missing();
+        String list = list(root, path(urlPath));
+        return list != null ? json(list) : missing();
+    }
+
+    /** What is in the folder {@code urlPath} of the game in {@code root}; null for no folder. */
+    static String list(File root, String urlPath) {
+        File f = find(root, urlPath);
+        File[] children = f != null ? f.listFiles() : null;
+        if (children == null) return null;
         StringBuilder sb = new StringBuilder("[");
         Set<String> names = new HashSet<>();
         for (File c : children) {
             entry(sb, c.getName(), c.isDirectory());
             names.add(c.getName().toLowerCase(Locale.ROOT));
         }
-        File loose = AgvnWebPackPlace.beside(root), same = loose != null ? walk(loose, path(urlPath)) : null;
+        File loose = AgvnWebPackPlace.beside(root), same = loose != null ? find(loose, urlPath) : null;
         File[] more = same != null ? same.listFiles() : null; // the exe reads both as one folder
+        names.add(AgvnWebPack.FOLDER); // these pages themselves
         if (more != null) for (File c : more) if (names.add(c.getName().toLowerCase(Locale.ROOT))) entry(sb, c.getName(), c.isDirectory());
-        return json(sb.append(']').toString());
+        return sb.append(']').toString();
     }
 
     /**

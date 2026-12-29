@@ -233,6 +233,18 @@ public class AgvnWebPackTest {
     }
 
     @Test
+    public void aFolderIsListedWithWhatLiesBesideTheExe() throws Exception {
+        File dir = game("listed", "package.nw", zip("package.json", "index.html", "js/rmmz_core.js", "js/plugins/DKTools.js", "mods/a.js")), pages = unpacked(dir);
+        AgvnUnpackFixtures.write(new File(dir, "Mods/b.js"), new byte[1]);
+        AgvnUnpackFixtures.write(new File(dir, "movies/c.webm"), new byte[1]);
+        assertEquals("[{\"name\":\"a.js\",\"dir\":false},{\"name\":\"b.js\",\"dir\":false}]", AgvnHtmlFs.list(pages, "/mods"));
+        String top = AgvnHtmlFs.list(pages, "/");
+        assertTrue(top, top.contains("\"movies\"") && top.contains("\"Game.exe\"") && !top.contains("\"agvn-web\""));
+        String stamp = AgvnHtmlStamp.json(pages);
+        assertTrue(stamp, stamp.contains("\"movies\"") && stamp.contains("\"b.js\"") && !stamp.contains("\"agvn-web\""));
+    }
+
+    @Test
     public void onlyNwjsOwnFilesAreLeftOut() throws Exception {
         String[] names = {"package.json", "index.html", "js/rmmz_core.js", "credits.html", "locales/en.json", "locales/vi/translation.json",
                 "locales/vi.pak", "locales/vi.pak.info"};
