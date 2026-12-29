@@ -21,9 +21,10 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * "Đổi file chạy", in the preview of a game being added and in its settings, for a folder with several .exe files. The app
- * picks one by the names and what is beside them; a wrong pick was a game that did not open, and the only way on was to add
- * the right file by hand as a second game. The list marks the app's own choice, so the player can always go back to it.
+ * "Đổi file chạy", in "Chi tiết" of a game being added ({@link AgvnImportDetails}) and in its settings, for a folder with
+ * several .exe files. The app picks one by the names and what is beside them; a wrong pick was a game that did not open,
+ * and the only way on was to add the right file by hand as a second game. The list marks the app's own choice, so the
+ * player can always go back to it.
  */
 final class AgvnExePick {
     private AgvnExePick() {}
@@ -48,7 +49,7 @@ final class AgvnExePick {
     }
 
     /**
-     * Puts the button below the text of the preview {@code shown}, once the folder was read; {@code again} previews the game
+     * Puts the button below the text of {@code shown}, once the folder was read; {@code again} previews the game
      * with another exe. In the text's own scrolling view: beside a view of its own, a long text on a phone held sideways
      * leaves no room for the dialog's buttons.
      */

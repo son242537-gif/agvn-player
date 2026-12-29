@@ -141,7 +141,8 @@ public final class AgvnGameImporter {
         if (variant != null) {
             profile.exe = variant;
             profile.picked = true;
-            profile.name = AgvnGameTitle.ofExe(gameDir, profile.name, variant);
+            String name = AgvnGameTitle.ofExe(gameDir, profile.name, variant);
+            profile.name = name.length() > 80 ? name.substring(0, 80).trim() : name; // the longest the rules take: it was refused
         } else if (chosen != null && new File(gameDir, chosen).isFile()) {
             profile.exe = profile.chosen = chosen;
         }
@@ -154,7 +155,7 @@ public final class AgvnGameImporter {
         } catch (AgvnProfileException e) {
             // no exe to start: the one the profile names, not copied yet, was left out of it as wrong
             if (wrong.isEmpty()) throw e;
-            throw new AgvnProfileException(e.getMessage() + "\n\n" + String.join("\n", wrong.values()));
+            throw new AgvnProfileException(e.getMessage() + "\n\n" + String.join("\n", wrong.values()), e.words, e.name);
         }
     }
 

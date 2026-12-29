@@ -840,7 +840,7 @@ bình thường. Wine không thiếu độ phân giải: trong màn nền ảo, 
 - Nếu không: cỡ đầu tiên trong 640×480, 800×600, 1024×768, 1280×1024, 1600×1200, 1920×1440, 2560×1920 có chiều ngang
   không nhỏ hơn game và chiều dọc hơn game ít nhất 64 điểm ảnh (chỗ cho thanh tiêu đề, thanh menu và viền cửa sổ). Ví
   dụ: game 1280×720 hoặc 1280×960 → 1280×1024; 800×600 → 1024×768; 1024×768 → 1280×1024; 1600×900 → 1600×1200.
-- Áp dụng khi thêm game (hộp xem trước ghi "Độ phân giải: 1280x1024 (lớn hơn khổ game, để game chạy trong cửa sổ,
+- Áp dụng khi thêm game (hộp xem trước, phần "Chi tiết", ghi "Độ phân giải: 1280x1024 (lớn hơn khổ game, để game chạy trong cửa sổ,
   không treo màn đen)"), khi đổi mức "Đồ họa" (và cách sửa "Đổi Đồ họa sang …"), và mỗi lần mở game: lối tắt cũ đang để
   màn hình bằng khổ game được nâng lên và lưu lại (`adb logcat -s AGVN`: `KiriKiri game 1280x720: screen 1280x720 ->
   1280x1024`).
@@ -1228,7 +1228,7 @@ Từ 29/12/2026 kết quả ghi ở [`phieu-thu-may.md`](./phieu-thu-may.md), ph
 - [ ] Bản 0.1.41, game DXVK mở chậm (như Legend Cleaner lần đầu): dòng "Đang khởi động" mất trong vài giây sau khi
       game vào menu. Thoát game: `su-kien.txt` có `Phút cuối của game … FPS` gần mức FPS của HUD, không có "không vẽ
       khung nào" khi game vẫn chạy.
-- [ ] Thêm một game KiriKiri 1280×720 (máy nào cũng vậy): hộp xem trước ghi "Độ phân giải: 1280x1024 (lớn hơn khổ game,
+- [ ] Thêm một game KiriKiri 1280×720 (máy nào cũng vậy): hộp xem trước, phần "Chi tiết", ghi "Độ phân giải: 1280x1024 (lớn hơn khổ game,
       …)"; `adb logcat -s AGVN` có `KiriKiri game size 1280x720 (data.xp3>system/Config.tjs)`. Vào game: không có dòng
       `DDSCL_ALLOWREBOOT` trong nhật ký Wine, plugin nạp ở `first.ks` có trong nhật ký, game vẽ hình trong cửa sổ, và
       vài giây sau khung game được phóng vừa màn hình điện thoại (thanh "Khung game nhỏ hơn màn hình"), không còn viền
@@ -4959,8 +4959,8 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
 - **Không làm:** mục game đã thêm bằng `BootStrap.exe` mà không có hồ sơ ghi `exe` vẫn chạy BootStrap (không tự đổi
   tệp chạy của game đang mở được); dùng "Đổi file chạy", hoặc ghi `exe` vào hồ sơ. Không đặt `SkipBootStrap` trong
   registry.
-- **"Đổi file chạy" (29/12/2026, `AgvnExePick`):** thư mục có nhiều `.exe` thì màn xem trước có nút này, và trang "Chung"
-  trong cài đặt của game có dòng "File chạy" với nút "Đổi". Danh sách ghi rõ tệp app tự chọn, chọn lại tệp đó là về như
+- **"Đổi file chạy" (29/12/2026, `AgvnExePick`):** thư mục có nhiều `.exe` thì phần "Chi tiết" của màn xem trước có nút này,
+  và trang "Chung" trong cài đặt của game có dòng "File chạy" với nút "Đổi". Danh sách ghi rõ tệp app tự chọn, chọn lại tệp đó là về như
   cũ (kể cả "Chạy nhẹ"). Mục game nhớ tệp đã đổi (`agvnExeChosen`): "Cập nhật" giữ nguyên, hồ sơ ghi `exe` khác cũng không
   đổi lại; game chạy bằng Windows, vì "Chạy nhẹ" đi theo thư mục chứ không theo tệp. Tệp đã đổi mà mất thì app tự chọn lại.
   Game Unreal và thư mục nhiều game (mỗi game một mục) không có nút này.
@@ -4968,8 +4968,8 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
 - **Thử máy:**
   1. Mục Oppai Spy Gakuen đang chạy BootStrap, hồ sơ có `"exe": "hspy.exe"`: mở game vào thẳng game; `su-kien.txt` có
      dòng "Chạy file game chính: hspy.exe thay cho BootStrap.exe (theo exe trong agvn-profile.json)".
-  2. Xoá mục, bỏ `exe` khỏi hồ sơ, thêm lại: màn xem trước ghi tệp chạy `hspy.exe`.
-  3. Màn xem trước đó có nút "Đổi file chạy": chọn `BootStrap.exe`, thêm, mở: ra menu của hãng. Vào cài đặt của game →
+  2. Xoá mục, bỏ `exe` khỏi hồ sơ, thêm lại: màn xem trước, phần "Chi tiết", ghi tệp chạy `hspy.exe`.
+  3. "Chi tiết" ở màn xem trước đó có nút "Đổi file chạy": chọn `BootStrap.exe`, thêm, mở: ra menu của hãng. Vào cài đặt của game →
      "File chạy" → "Đổi" → tệp có ghi "app tự chọn" → "Cập nhật": game mở thẳng như trước. Thử cả khi cầm ngang máy.
   4. Bản game không có đoạn `default.tjs` tự phóng: cửa sổ game được "Vừa màn hình" phóng kín sau khoảng 3 giây.
 
@@ -4988,12 +4988,19 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   trong danh sách, chạm từng game mới thêm: hai bản hay hai phiên bản của một game (cùng tên bỏ số phiên bản, hoặc Unity
   cùng hãng và tên), game đã có trong thư viện hay vừa dời chỗ, hồ sơ có mục sai, thư mục nhiều game, engine lạ. Game nào
   thêm hỏng thì bỏ qua, cuối cùng kể tên.
-- **Test:** `AgvnAddAllTest` (10 thư mục giả; các loại để lại).
-- **Thử máy:** "+" → hai dòng; dòng hai mở trình chọn ở Download, chọn tệp thì giải nén; Back ở trình chọn về danh
+- **Màn xem trước (29/12/2026, `AgvnImportDetails`):** hình của game, tên, chỗ để, điều cần biết (máy đang ít RAM trống, máy
+  có chơi được không, tệp cấu hình ghi sai) và nút "Thêm" (trước là "Nhập"). Mức máy, tệp chạy, FPS, độ phân giải, bộ phím,
+  cách chạy cùng nút "Đổi mức" và "Đổi file chạy" nằm trong "Chi tiết"; đóng "Chi tiết" thì màn xem trước vẫn còn đó.
+- **Không thêm được (29/12/2026, `AgvnProfileException.say`):** hộp "Chưa thêm được game" nói một trong bốn việc, đủ 6 thứ
+  tiếng: không có tệp chạy, tệp chạy đã mất, tên thư mục có chữ "wine" rồi dấu cách, tệp `agvn-profile.json` ghi sai. Lý do
+  đúng từng chữ (khoá nào, giá trị nào) chỉ vào nhật ký. Trước đó lỗi gì cũng mang tên "Profile game không hợp lệ".
+- **Test:** `AgvnAddAllTest` (10 thư mục giả; các loại để lại); `AgvnImportWordsTest`.
+- **Thử máy:** màn xem trước của một game Unity, một game RPG Maker MV: có hình, chữ không bị cắt ở 6 thứ tiếng, cả khi cầm
+  ngang. "Chi tiết" → "Đổi mức": màn xem trước mở lại theo mức mới. "+" → hai dòng; dòng hai mở trình chọn ở Download, chọn tệp thì giải nén; Back ở trình chọn về danh
   sách "Thêm game". Thư viện trống: ba ô, ô giữa là tệp nén. Chưa cấp quyền tệp: hỏi quyền trước.
   1. Thêm một game mới: "Chơi ngay" mở game; thoát game thấy nó trong thư viện. Thêm game nữa, "Thêm game khác": danh
      sách ở nguyên chỗ, không quét lại; Back về thư viện có đủ hai game.
-  2. Ba thư mục game khác nhau và hai bản của một game: "Thêm tất cả" kể ba game, nói để lại hai. Bấm "Nhập", tắt màn hình
+  2. Ba thư mục game khác nhau và hai bản của một game: "Thêm tất cả" kể ba game, nói để lại hai. Bấm "Thêm", tắt màn hình
      lúc đang thêm rồi mở lại: hộp kết quả còn đó, app không văng, thư viện có ba game chơi được.
 
 ## "Chạy nhẹ": video MP4 đọc lỗi, game RPG Maker MV đứng ở "Now Loading" (bản 0.1.104)

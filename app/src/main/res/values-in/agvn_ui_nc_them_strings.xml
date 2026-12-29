@@ -61,4 +61,10 @@
     <string name="agvn_nc_add_all_progress">Menambahkan game %1$d/%2$d…\n%3$s</string>
     <string name="agvn_nc_add_all_done">%1$d game ditambahkan ke pustaka.</string>
     <string name="agvn_nc_add_all_failed">Belum ditambahkan: %1$s.\nPenyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.</string>
+    <string name="agvn_nc_preview_place">Lokasi: %1$s</string>
+    <string name="agvn_nc_preview_details">Detail</string>
+    <string name="agvn_nc_add_no_exe">Tidak ada file untuk menjalankan game (file .exe) di folder ini. Mungkin game belum selesai disalin atau diekstrak. Salin atau ekstrak lagi seluruh folder game, lalu coba lagi.</string>
+    <string name="agvn_nc_add_exe_gone">File \"%1$s\" yang menjalankan game tidak ada di folder game. Mungkin sudah dihapus, diganti nama, atau belum selesai disalin. Salin lagi seluruh folder game, lalu coba lagi.</string>
+    <string name="agvn_nc_add_wine_path">Aplikasi tidak bisa membuka game di dalam \"%1$s\", karena nama itu berisi kata \"wine\" yang diikuti spasi. Ganti namanya, misalnya tanpa spasi itu, lalu coba lagi.</string>
+    <string name="agvn_nc_add_bad_profile">File konfigurasi bawaan game (%1$s) ada yang salah, jadi aplikasi belum bisa menambahkan game. Hapus file itu dari folder game lalu coba lagi, aplikasi akan memilih pengaturannya sendiri.</string>
 </resources>

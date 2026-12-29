@@ -61,4 +61,10 @@
     <string name="agvn_nc_add_all_progress">正在添加游戏 %1$d/%2$d…\n%3$s</string>
     <string name="agvn_nc_add_all_done">已将 %1$d 个游戏添加到游戏库。</string>
     <string name="agvn_nc_add_all_failed">没有添加：%1$s。\n手机存储可能已满，请清理一些空间后再试。</string>
+    <string name="agvn_nc_preview_place">位置：%1$s</string>
+    <string name="agvn_nc_preview_details">详细信息</string>
+    <string name="agvn_nc_add_no_exe">这个文件夹里没有用来启动游戏的文件（.exe 文件）。可能是游戏没有复制完或没有解压完。请重新复制或解压整个游戏文件夹，然后再试。</string>
+    <string name="agvn_nc_add_exe_gone">游戏文件夹里没有启动文件“%1$s”。它可能被删除、改名，或者没有复制完。请重新复制整个游戏文件夹，然后再试。</string>
+    <string name="agvn_nc_add_wine_path">应用无法打开“%1$s”里的游戏，因为这个名字里有“wine”后面跟着一个空格。请改名（例如去掉那个空格），然后再试。</string>
+    <string name="agvn_nc_add_bad_profile">游戏自带的配置文件（%1$s）有错误，所以应用没能添加游戏。请在游戏文件夹里删除这个文件后再试，应用会自动选择设置。</string>
 </resources>

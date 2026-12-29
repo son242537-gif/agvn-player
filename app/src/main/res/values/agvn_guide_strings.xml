@@ -12,9 +12,9 @@
     <string-array name="agvn_guide_add_steps">
         <item>Game tải về là tệp ZIP, RAR, 7z thì không cần tự giải nén. Bấm + ở thư viện, chọn \"Thêm từ tệp nén\" rồi chạm vào tệp (thường nằm trong Download). Vừa tải xong mà mở lại app, app sẽ hỏi bạn có giải nén luôn không.</item>
         <item>App hỏi mật khẩu thì nhập mật khẩu ghi ở trang tải game. Tệp chia nhiều phần thì phải tải đủ mọi phần về cùng một thư mục trước.</item>
-        <item>Giải nén xong, app cho xem cài đặt của game. Bấm \"Nhập\" là game vào thư viện, phím ảo và đồ họa đã chọn sẵn cho hợp với máy của bạn.</item>
+        <item>Giải nén xong, app cho xem cài đặt của game. Bấm \"Thêm\" là game vào thư viện, phím ảo và đồ họa đã chọn sẵn cho hợp với máy của bạn.</item>
         <item>Game đã giải nén sẵn (thư mục có file .exe của game, không phải bộ cài setup): để cả thư mục trong AGVN hoặc Download, ở bộ nhớ trong hay thẻ nhớ. Đừng để trong Documents vì app không tìm ở đó.</item>
-        <item>Rồi bấm +, app tự tìm game (nếu hiện hai lựa chọn thì chọn \"Thêm game có sẵn trong máy\"). Chạm vào game ở mục \"Chưa thêm\" rồi bấm \"Nhập\".</item>
+        <item>Rồi bấm +, app tự tìm game (nếu hiện hai lựa chọn thì chọn \"Thêm game có sẵn trong máy\"). Chạm vào game ở mục \"Chưa thêm\" rồi bấm \"Thêm\".</item>
         <item>Game nằm ở chỗ khác? Bấm \"Chọn thư mục khác\", mở tới thư mục có game rồi bấm \"Quét thư mục này\". App nhớ thư mục đó cho những lần sau.</item>
         <item>Nếu app báo chưa được phép đọc bộ nhớ: bấm \"Cấp quyền\", rồi bật Cho phép quản lý tất cả tệp (Android 11 trở lên) hoặc vào Quyền → Bộ nhớ → Cho phép (Android 9, 10).</item>
     </string-array>

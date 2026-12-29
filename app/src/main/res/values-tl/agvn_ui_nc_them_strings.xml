@@ -61,4 +61,10 @@
     <string name="agvn_nc_add_all_progress">Idinadagdag ang game %1$d/%2$d…\n%3$s</string>
     <string name="agvn_nc_add_all_done">%1$d game ang naidagdag sa library.</string>
     <string name="agvn_nc_add_all_failed">Hindi naidagdag: %1$s.\nMaaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit.</string>
+    <string name="agvn_nc_preview_place">Nasa: %1$s</string>
+    <string name="agvn_nc_preview_details">Mga detalye</string>
+    <string name="agvn_nc_add_no_exe">Walang file na pambukas ng game (.exe file) sa folder na ito. Baka hindi pa tapos makopya o ma-extract ang game. Kopyahin o i-extract ulit ang buong folder ng game, saka subukan ulit.</string>
+    <string name="agvn_nc_add_exe_gone">Wala sa folder ng game ang file na nagbubukas dito, ang \"%1$s\". Baka nabura, napalitan ang pangalan, o hindi pa tapos makopya. Kopyahin ulit ang buong folder ng game, saka subukan ulit.</string>
+    <string name="agvn_nc_add_wine_path">Hindi mabuksan ng app ang game na nasa \"%1$s\", dahil may salitang \"wine\" na may kasunod na espasyo ang pangalang ito. Palitan ang pangalan, halimbawa alisin ang espasyong iyon, saka subukan ulit.</string>
+    <string name="agvn_nc_add_bad_profile">May mali sa config file na kasama ng game (%1$s), kaya hindi pa ito maidagdag ng app. Burahin ang file na iyon sa folder ng game, saka subukan ulit: ang app na ang pipili ng settings.</string>
 </resources>

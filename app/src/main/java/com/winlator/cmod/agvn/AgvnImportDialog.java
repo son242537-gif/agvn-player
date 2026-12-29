@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.provider.Settings;
 import android.util.Log;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -34,6 +35,12 @@ public final class AgvnImportDialog {
     static final ExecutorService IO = Executors.newSingleThreadExecutor();
 
     private AgvnImportDialog() {}
+
+    /** Adds {@code more} to what {@code box} says, if it still shows: several looks at the game's files end after it opened. */
+    static void add(AlertDialog box, String more) {
+        TextView said = box.findViewById(android.R.id.message);
+        if (box.isShowing() && said != null) said.append(more);
+    }
 
     public static void show(MainActivity activity) {
         if (AgvnGameImporter.storageBlocked()) {
@@ -82,9 +89,11 @@ public final class AgvnImportDialog {
     }
 
     /**
-     * Settings preview for one game ({@code variant}: its exe when the folder holds several games or it was picked by
-     * hand, else null; {@code exe}: the one the player has the folder's own game start with, null for the app's choice);
-     * {@code onImported} runs after a successful import; one that is an {@link AgvnAdded.Screen} can stay open for another.
+     * One game before it is added: its picture, its name, where it is, and what the player should know; the settings it
+     * will get are behind "Chi tiết" ({@link AgvnImportDetails}). {@code variant}: its exe when the folder holds several
+     * games or it was picked by hand, else null; {@code exe}: the one the player has the folder's own game start with, null
+     * for the app's choice; {@code onImported} runs after a successful import; one that is an {@link AgvnAdded.Screen} can
+     * stay open for another.
      */
     static void preview(MainActivity activity, File gameDir, String variant, String exe, DeviceTier tier,
                         AgvnLibraryIndex.Existing existing, Runnable onImported) {
@@ -92,12 +101,14 @@ public final class AgvnImportDialog {
         try {
             candidate = AgvnGameImporter.load(gameDir, AgvnProfileCatalog.get(activity), variant, exe);
         } catch (AgvnProfileException e) {
-            showError(activity, activity.getString(R.string.agvn_import_error_title), e.getMessage());
+            Log.w("AGVN", "game not added: " + gameDir, e);
+            showError(activity, activity.getString(R.string.agvn_import_error_title), e.say(activity));
             return;
         }
         AgvnProfile p = candidate.profile;
         LaunchPresetResolver.Effective eff = LaunchPresetResolver.resolve(p, tier, DeviceTierManager.getRules(activity).preset(tier));
-        StringBuilder msg = new StringBuilder();
+        StringBuilder say = new StringBuilder(activity.getString(R.string.agvn_nc_preview_place, AgvnImportTwin.where(activity, gameDir)));
+        StringBuilder msg = new StringBuilder(); // "Chi tiết"
         msg.append(activity.getString(R.string.agvn_import_preview_tier, DeviceTierManager.label(activity, tier))).append('\n');
         boolean hasExe = new File(gameDir, candidate.exe).isFile();
         msg.append(hasExe ? activity.getString(R.string.agvn_import_preview_exe, candidate.exe)
@@ -117,24 +128,25 @@ public final class AgvnImportDialog {
         if (eff.texturePool > 0 && candidate.engine == GameExeResolver.Engine.UNREAL) {
             msg.append(activity.getString(R.string.agvn_import_preview_pool, eff.texturePool)).append('\n');
             if (eff.texturePool > availableRamMb(activity))
-                msg.append('\n').append(activity.getString(R.string.agvn_import_pool_warning)).append('\n');
+                say.append("\n\n").append(activity.getString(R.string.agvn_import_pool_warning));
         }
         if (!candidate.wrong.isEmpty())
-            msg.append('\n').append(activity.getString(R.string.agvn_nc_profile_wrong, String.join(", ", candidate.wrong))).append('\n');
+            say.append("\n\n").append(activity.getString(R.string.agvn_nc_profile_wrong, String.join(", ", candidate.wrong)));
         AlertDialog shown = new AlertDialog.Builder(activity)
                 .setTitle(p.name)
-                .setMessage(msg.toString().trim())
+                .setMessage(say)
                 .setPositiveButton(existing != null ? R.string.agvn_import_update : R.string.agvn_import_confirm,
                         // AGVN: a second copy of a game the library has is asked about first (AgvnImportTwin)
                         (d, w) -> AgvnImportTwin.ask(activity, candidate, existing, onImported, () -> doImport(activity, candidate, tier, existing, onImported)))
-                .setNeutralButton(activity.getString(R.string.agvn_import_change_tier, DeviceTierManager.label(activity, tier)), (d, w) ->
-                        AgvnTierDialog.choose(activity, activity.getString(R.string.agvn_tier_for_game), tier.ordinal() + 1,
-                                chosen -> preview(activity, gameDir, variant, exe, chosen != null ? chosen : DeviceTierManager.detect(activity), existing, onImported)))
+                .setNeutralButton(R.string.agvn_nc_preview_details, null) // AgvnImportDetails
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();
-        AgvnExePick.offer(activity, candidate, shown, other -> preview(activity, gameDir, null, other, tier, existing, onImported));
+        AgvnImportDetails.picture(activity, candidate, shown);
+        AgvnImportDetails.offer(activity, candidate, shown, msg.toString().trim(), tier,
+                chosen -> preview(activity, gameDir, variant, exe, chosen, existing, onImported),
+                other -> preview(activity, gameDir, null, other, tier, existing, onImported));
         // a guess whether the phone can run it; a player who has the game already knows better
-        if (existing == null) AgvnGameFit.tell(activity, candidate, shown, msg.toString().trim());
+        if (existing == null) AgvnGameFit.tell(activity, candidate, shown);
     }
 
     private static void doImport(MainActivity activity, AgvnGameImporter.Candidate candidate, DeviceTier tier,

@@ -61,4 +61,10 @@
     <string name="agvn_nc_add_all_progress">Đang thêm game %1$d/%2$d…\n%3$s</string>
     <string name="agvn_nc_add_all_done">Đã thêm %1$d game vào thư viện.</string>
     <string name="agvn_nc_add_all_failed">Chưa thêm được: %1$s.\nCó thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại.</string>
+    <string name="agvn_nc_preview_place">Nằm ở: %1$s</string>
+    <string name="agvn_nc_preview_details">Chi tiết</string>
+    <string name="agvn_nc_add_no_exe">Không thấy tệp chạy của game (tệp .exe) trong thư mục này. Có thể game chưa được chép hoặc giải nén xong. Hãy chép hoặc giải nén lại cả thư mục game rồi thử lại.</string>
+    <string name="agvn_nc_add_exe_gone">Không thấy tệp chạy \"%1$s\" trong thư mục của game. Có thể tệp đã bị xóa, đổi tên hoặc chưa chép xong. Hãy chép lại cả thư mục game rồi thử lại.</string>
+    <string name="agvn_nc_add_wine_path">App không mở được game nằm trong \"%1$s\", vì tên này có chữ \"wine\" rồi tới dấu cách. Hãy đổi tên, ví dụ bỏ dấu cách đó, rồi thử lại.</string>
+    <string name="agvn_nc_add_bad_profile">Tệp cấu hình đi kèm game (%1$s) bị ghi sai nên app chưa thêm được game. Hãy xóa tệp đó trong thư mục game rồi thử lại, app sẽ tự chọn cài đặt cho game.</string>
 </resources>
