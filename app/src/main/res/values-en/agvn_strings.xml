@@ -295,7 +295,7 @@
     <string name="agvn_add_engine_unsure">Windows game (engine unknown)</string>
     <string name="agvn_add_sd_card">SD card</string>
     <string name="agvn_add_empty_title">No games found yet</string>
-    <string name="agvn_add_empty_body">Copy the whole game folder (unzipped, with its .exe) from your computer to Internal storage/AGVN or Download, then tap \"Search again\". If the game is somewhere else, tap \"Pick another folder\".</string>
+    <string name="agvn_add_empty_body">If the game is still an archive (ZIP, RAR, 7z), tap \"Add from an archive\". If it is already extracted (a folder with its .exe), put the whole folder in Internal storage/AGVN or Download, then tap \"Search again\". If the game is somewhere else, tap \"Pick another folder\".</string>
     <string name="agvn_add_no_match">No games match \"%1$s\"</string>
     <string name="agvn_add_pick_folder">Pick another folder</string>
     <string name="agvn_add_pick_exe">Pick the .exe yourself (advanced)</string>
@@ -499,7 +499,7 @@
     <string name="agvn_camera_done">Done</string>
     <string name="agvn_camera_on_drag">Turn the camera when dragged</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
-    <string name="agvn_profile_save_action">Save game profile (agvn-profile.json)</string>
+    <string name="agvn_profile_save_action">Save game profile</string>
     <string name="agvn_profile_saved">Saved the game\'s settings to %1$s. Add the game again on this phone and it keeps all the settings you made. Copy the game folder to another phone and the game takes the settings that suit any phone (DXVK, Windows libraries, sound, emulator, variables, launch arguments).</string>
     <string name="agvn_profile_save_failed">Could not write agvn-profile.json into the game folder.</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->

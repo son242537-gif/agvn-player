@@ -196,7 +196,7 @@ public final class AgvnGameImporter {
         if (old.isEmpty()) shortcut.putExtra(AgvnKeyCard.EXTRA, AgvnKeyCard.NEW); // its first play says what to press
         if (old.isEmpty()) shortcut.putExtra(EXTRA_TIER_RULES, String.valueOf(DeviceTierManager.getRules(ctx).newest()));
         shortcut.saveData();
-        shortcut.genUUID();
+        AgvnLibrarySort.added(shortcut, old); // its id, and the day it came to the library
         PreLaunchCheck.applyUeConfig(ctx, shortcut);
         AgvnGameIcons.write(container, c.gameDir, c.engine, exeFile, name);
         AgvnNoMedia.mark(ctx, c.gameDir); // its pictures stay out of the phone's Gallery

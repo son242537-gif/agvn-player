@@ -240,12 +240,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
     private SensorManager sensorManager;
 
-    private long startTime;
-    private SharedPreferences playtimePrefs;
-    private String shortcutName;
     private Handler handler;
-    private Runnable savePlaytimeRunnable;
-    private static final long SAVE_INTERVAL_MS = 1000;
 
     private Handler timeoutHandler = new Handler(Looper.getMainLooper());
     private Runnable hideControlsRunnable;
@@ -329,6 +324,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
         }
         // AGVN: RPG Maker MV/MZ and Tyrano games set to "Chạy nhẹ" open in a WebView instead of Wine
         if (com.winlator.cmod.agvn.AgvnHtmlGame.redirect(this)) {
+            com.winlator.cmod.agvn.AgvnPlayTime.startedLight(this); // AGVN: played last now, from wherever it was started
+            finish();
+            return;
+        }
+        // AGVN: a card that is gone or names no program: the player is told, instead of a crash in getWineStartCommand
+        if (com.winlator.cmod.agvn.AgvnStartCard.stop(this)) {
             finish();
             return;
         }
@@ -359,17 +360,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         boolean xinputDisabledFromShortcut = false;
 
-        startTime = System.currentTimeMillis();
-
         handler = new Handler(Looper.getMainLooper());
-        savePlaytimeRunnable = new Runnable() {
-            @Override
-            public void run() {
-                savePlaytimeData();
-                handler.postDelayed(this, SAVE_INTERVAL_MS);
-            }
-        };
-        handler.postDelayed(savePlaytimeRunnable, SAVE_INTERVAL_MS);
 
         hideControlsRunnable = () -> {
             if (DISABLE_TOUCHSCREEN_AUTO_HIDE) {
@@ -448,20 +439,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
             containerId = parseContainerIdFromDesktopFile(shortcutFile);
             Log.d("XServerDisplayActivity", "Parsed Container ID from .desktop file: " + containerId);
         }
-
-        playtimePrefs = getSharedPreferences("playtime_stats", MODE_PRIVATE);
-        shortcutName = getIntent().getStringExtra("shortcut_name");
-
-        if (shortcutPath != null && !shortcutPath.isEmpty()) {
-            if (shortcutName == null || shortcutName.isEmpty()) {
-                shortcutName = parseShortcutNameFromDesktopFile(new File(shortcutPath));
-                Log.d("XServerDisplayActivity", "Parsed Shortcut Name from .desktop file: " + shortcutName);
-            }
-        } else {
-            Log.d("XServerDisplayActivity", "No shortcut path provided, skipping shortcut parsing.");
-        }
-
-        incrementPlayCount();
 
         Log.d("XServerDisplayActivity", "Final Container ID: " + containerId);
 
@@ -555,6 +532,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (shortcut != null) {
             shortcut.putExtra("lastRunAt", String.valueOf(System.currentTimeMillis()));
             shortcut.saveData();
+            com.winlator.cmod.agvn.AgvnPlayTime.started(this, shortcut); // AGVN: counted by the game's id, as a light game
             com.winlator.cmod.agvn.AgvnEngineRecheck.atLaunch(shortcut); // AGVN: an Electron game once taken for KiriKiri
             com.winlator.cmod.agvn.AgvnProfileEnv.atLaunch(shortcut); // AGVN: env of agvn-profile.json edited since
 
@@ -918,8 +896,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
             xServerView.onResume();
             environment.onResume();
         }
-        startTime = System.currentTimeMillis();
-        handler.postDelayed(savePlaytimeRunnable, SAVE_INTERVAL_MS);
         if (agvnSessionGuard == null) agvnSessionGuard = new com.winlator.cmod.agvn.GameSessionGuard(this);
         agvnSessionGuard.start();
         if (agvnMemoryWatch == null) agvnMemoryWatch = new com.winlator.cmod.agvn.AgvnMemoryWatch(this, this::agvnExit);
@@ -969,9 +945,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 if (!ending) agvnRest(true);
             }
         }
-
-        savePlaytimeData();
-        handler.removeCallbacks(savePlaytimeRunnable);
     }
 
     private void enterPipMode() {
@@ -1006,32 +979,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
         }
     }
 
-    private void savePlaytimeData() {
-        long endTime = System.currentTimeMillis();
-        long playtime = endTime - startTime;
-
-        if (playtime < 0) {
-            playtime = 0;
-        }
-
-        SharedPreferences.Editor editor = playtimePrefs.edit();
-        String playtimeKey = shortcutName + "_playtime";
-
-        long totalPlaytime = playtimePrefs.getLong(playtimeKey, 0) + playtime;
-        editor.putLong(playtimeKey, totalPlaytime);
-        editor.apply();
-
-        startTime = System.currentTimeMillis();
-    }
-
-    private void incrementPlayCount() {
-        SharedPreferences.Editor editor = playtimePrefs.edit();
-        String playCountKey = shortcutName + "_play_count";
-        int playCount = playtimePrefs.getInt(playCountKey, 0) + 1;
-        editor.putInt(playCountKey, playCount);
-        editor.apply();
-    }
-
     private void exit() {
         if (!exiting.compareAndSet(false, true)) return;
         com.winlator.cmod.agvn.AgvnSessionTrack.exitStarted(); // AGVN: the player, unless Wine ended first
@@ -1049,9 +996,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
             xServerView.forceCleanup();
         }
 
-        savePlaytimeData();
-        handler.removeCallbacks(savePlaytimeRunnable);
-
         if (midiHandler != null)
             midiHandler.stop();
 
@@ -1063,6 +1007,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             wineRequestHandler.stop();
 
         Executors.newSingleThreadExecutor().execute(() -> {
+            com.winlator.cmod.agvn.AgvnPlayClock.stop(this); // AGVN: the app starts anew below, and what waits is lost
 
             ProcessHelper.terminateAllWineProcesses();
 
@@ -1114,13 +1059,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (agvnSlowWatch != null) agvnSlowWatch.stop();
         if (agvnLoadingHint != null) agvnLoadingHint.stop(); // AGVN
         super.onDestroy();
-    }
-
-    @Override
-    protected void onStop() {
-        super.onStop();
-        savePlaytimeData();
-        handler.removeCallbacks(savePlaytimeRunnable);
     }
 
     @Override
@@ -1597,24 +1535,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     editInputControlsCallback = null;
                 }
             });
-
-    private String parseShortcutNameFromDesktopFile(File desktopFile) {
-        String shortcutName = "";
-        if (desktopFile.exists()) {
-            try (BufferedReader reader = new BufferedReader(new FileReader(desktopFile))) {
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    if (line.startsWith("Name=")) {
-                        shortcutName = line.split("=")[1].trim();
-                        break;
-                    }
-                }
-            } catch (IOException e) {
-                Log.e("XServerDisplayActivity", "Error reading shortcut name from .desktop file", e);
-            }
-        }
-        return shortcutName;
-    }
 
     private void setTextColorForDialog(ViewGroup viewGroup, int color) {
         for (int i = 0; i < viewGroup.getChildCount(); i++) {

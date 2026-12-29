@@ -77,6 +77,7 @@ final class AgvnLightMenu {
         hud = switchRow("📊", R.string.agvn_light_hud, (b, on) -> { if (!filling) tools.setHud(on); });
         row("⏺", R.string.agvn_record_toggle, TEXT, () -> after(() -> AgvnRecordActivity.toggle(tools.activity)));
         row("📋", R.string.agvn_logs_send, TEXT, () -> after(tools::sendLogs));
+        row("📖", R.string.agvn_guide_title, TEXT, () -> after(() -> AgvnGuideActivity.open(a, AgvnGuideContent.PLAY)));
         Runnable windows = tools.host.windows();
         if (windows != null) row("🖥", R.string.agvn_html_use_windows, TEXT, () -> after(() -> AgvnRunModeDialog.confirmWindows(a, windows)));
         row("✕", R.string.agvn_html_exit, DANGER, () -> after(tools.host.asksToQuit() ? tools.host::quit

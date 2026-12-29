@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the library: a game's card, its name, removing it, its environment. -->
+<resources>
+    <string name="agvn_nc_lib_gone">Không thấy game này trong thư viện nữa. Có thể game đã bị xóa hoặc đổi tên.</string>
+    <string name="agvn_nc_lib_no_program_start">Game này chưa có tệp chạy. Hãy chạm vào game trong thư viện để chọn lại.</string>
+    <string name="agvn_nc_lib_no_program">App không còn biết phải mở tệp nào để chạy game này. Hãy tìm thư mục của game rồi chạm vào tệp chạy (thường là tệp .exe). Save của game vẫn còn nguyên.</string>
+    <string name="agvn_nc_lib_pick_program">Chọn lại tệp chạy</string>
+    <string name="agvn_nc_lib_copy_failed">Chưa nhân bản được game. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại.</string>
+    <string name="agvn_nc_lib_installed_there">Game này được cài vào ổ C: của môi trường chạy “%1$s” nên chỉ chạy được ở đó.</string>
+    <string name="agvn_nc_lib_move_taken">Môi trường chạy “%1$s” đã có một game tên “%2$s”. Hãy đổi tên một trong hai game rồi chuyển lại.</string>
+    <string name="agvn_nc_lib_moving">Đang chuyển game và save…</string>
+    <string name="agvn_nc_lib_move_failed">Chưa chuyển được game. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại. Game và save vẫn ở chỗ cũ.</string>
+    <string name="agvn_nc_lib_rename_taken">Thư viện đã có game tên “%1$s”, nên game này vẫn tên “%2$s”. Hãy chọn tên khác.</string>
+    <string name="agvn_nc_lib_rename_failed">Chưa đổi được tên game. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại.</string>
+    <string name="agvn_nc_lib_env_games">Môi trường chạy “%1$s” có %2$d game. Nếu xóa, các game này không còn trong thư viện, mất cài đặt bạn đã chỉnh và mất save nằm trong ổ C: của nó.</string>
+    <string name="agvn_nc_lib_env_saves">Có %3$d game lưu save ở đó, hoặc app chưa rõ lưu ở đâu. Hãy sao lưu save trước.</string>
+    <string name="agvn_nc_lib_env_files_stay">Tệp game vẫn còn trong máy, bạn thêm lại được.</string>
+    <string name="agvn_nc_lib_env_installed">%4$d game được cài ngay trong ổ C: của môi trường chạy này nên mất cả tệp game. Tệp của các game khác vẫn còn trong máy.</string>
+    <string name="agvn_nc_lib_env_installed_all">Tệp game cũng mất, vì game được cài ngay trong ổ C: của môi trường chạy này. Muốn chơi lại thì bạn phải cài lại game.</string>
+    <string name="agvn_nc_lib_env_move">Muốn giữ game nào cùng save và cài đặt, hãy chuyển game đó sang môi trường chạy khác trước: mở Cấu hình của game rồi chọn Môi trường chạy.</string>
+    <string name="agvn_nc_lib_env_keep">Sao lưu save</string>
+    <string name="agvn_nc_lib_env_kept">Đã sao lưu save của %5$d game. Sau này thêm lại game, hãy đặt đúng tên cũ rồi vào Bản lưu để khôi phục.</string>
+    <string name="agvn_nc_lib_env_not_kept">Chưa sao lưu được save của: %6$s. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại.</string>
+    <string name="agvn_nc_lib_env_last">“%1$s” là môi trường chạy duy nhất còn game nên app không xóa. Hãy chuyển game sang môi trường chạy khác, hoặc xóa game khỏi thư viện trước.</string>
+    <string name="agvn_nc_lib_env_removing">Đang xóa môi trường chạy…</string>
+    <string name="agvn_nc_lib_env_failed">Chưa xóa hết được môi trường chạy này. Hãy thoát game đang chạy rồi thử lại.</string>
+    <string name="agvn_nc_lib_move_saves_unknown">Đã chuyển game sang “%1$s”. App chưa rõ game này lưu save ở đâu, nên save có thể còn ở “%2$s”. Mở game mà không thấy save thì hãy chuyển game về đó.</string>
+    <string name="agvn_nc_lib_move_shared">“%2$s” ở môi trường chạy “%1$s” lưu save cùng một chỗ với game này. Nếu chuyển game này sang đó, hai game sẽ dùng chung save, và save của game này có thể thay chỗ save của “%2$s”. Muốn mỗi game giữ save riêng, hãy chọn môi trường chạy khác.</string>
+    <string name="agvn_nc_lib_move_anyway">Vẫn chuyển</string>
+    <string name="agvn_nc_lib_mode_light">Chạy nhẹ</string>
+    <string name="agvn_nc_lib_mode_windows">Chạy bằng Windows</string>
+    <string name="agvn_nc_lib_played_never">Chưa chơi</string>
+    <string name="agvn_nc_lib_played_today">Chơi hôm nay</string>
+    <string name="agvn_nc_lib_played_yesterday">Chơi hôm qua</string>
+    <string name="agvn_nc_lib_played_days">Chơi %1$d ngày trước</string>
+    <string name="agvn_nc_lib_played_on">Chơi ngày %1$s</string>
+    <string name="agvn_nc_lib_total_minutes">tổng %1$d phút</string>
+    <string name="agvn_nc_lib_total_hours">tổng %1$d giờ</string>
+    <string name="agvn_nc_lib_total_hours_minutes">tổng %1$d giờ %2$d phút</string>
+    <string name="agvn_nc_lib_menu_trouble">Khi game lỗi hoặc chạy chậm</string>
+    <string name="agvn_nc_lib_menu_settings">Cài đặt và save</string>
+    <string name="agvn_nc_lib_menu_library">Trong thư viện</string>
+    <string name="agvn_nc_lib_sort">Cách xếp game</string>
+    <string name="agvn_nc_lib_sort_name">Theo tên</string>
+    <string name="agvn_nc_lib_sort_played">Mới chơi trước</string>
+    <string name="agvn_nc_lib_sort_added">Mới thêm trước</string>
+    <string name="agvn_nc_install_hint">Máy chặn, không cho cài (như Tự động chặn của Samsung, Play Protect)? Bấm \"Xem hướng dẫn\" để biết cách cài tiếp.</string>
+    <string name="agvn_nc_install_not_checked">máy chưa kiểm tra được ai làm ra app, hãy bật mạng rồi cài lại</string>
+    <string name="agvn_nc_install_developer">Google chưa xác minh người làm app nên máy không cho cài</string>
+    <string name="agvn_nc_install_scanner">phần quét an toàn của máy (Play Protect) không cho cài</string>
+    <string name="agvn_nc_fit_good">Máy này có lẽ chạy tốt game này.</string>
+    <string name="agvn_nc_fit_lower">Máy này có lẽ chạy được game này. Nếu bị giật hoặc tự tắt, hãy hạ \"Đồ họa\" xuống một mức.</string>
+    <string name="agvn_nc_fit_heavy">Game này có lẽ nặng so với máy này: có thể giật, hoặc tự tắt vì thiếu RAM. Nên để \"Đồ họa\" ở mức thấp.</string>
+    <string name="agvn_nc_fit_no_driver">Có lẽ máy này không chạy được game này: chip đồ họa của máy thiếu tính năng game cần. Bạn vẫn có thể thêm và chơi thử.</string>
+    <string name="agvn_nc_fit_no_32bit">Có lẽ máy này không chạy được bản 32-bit này của game. Nếu game có bản 64-bit, hãy dùng bản đó. Bạn vẫn có thể thêm và chơi thử.</string>
+</resources>

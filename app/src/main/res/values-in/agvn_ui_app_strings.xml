@@ -189,7 +189,7 @@
     <string name="agvn_ui_app_duplicate">Duplikat</string>
     <string name="agvn_ui_app_env_duplicated">Lingkungan diduplikat</string>
     <string name="agvn_ui_app_env_remove_title">Hapus lingkungan?</string>
-    <string name="agvn_ui_app_env_remove_message">%1$s dan file-filenya akan dihapus.</string>
+    <string name="agvn_ui_app_env_remove_message">Lingkungan “%1$s” tidak berisi game. Semua yang tersisa di drive C:-nya, seperti program yang terpasang atau save lama, ikut terhapus.</string>
     <string name="agvn_ui_app_env_removed">Lingkungan dihapus</string>
     <string name="agvn_ui_app_env_title">Lingkungan</string>
     <string name="agvn_ui_app_env_new">Lingkungan baru</string>

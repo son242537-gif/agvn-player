@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the library: a game's card, its name, removing it, its environment. -->
+<resources>
+    <string name="agvn_nc_lib_gone">ไม่พบเกมนี้ในคลังเกมแล้ว อาจถูกลบหรือเปลี่ยนชื่อไปแล้ว</string>
+    <string name="agvn_nc_lib_no_program_start">เกมนี้ยังไม่มีไฟล์สำหรับเปิดเกม แตะเกมในคลังเกมเพื่อเลือกไฟล์ใหม่</string>
+    <string name="agvn_nc_lib_no_program">แอปไม่รู้แล้วว่าต้องเปิดไฟล์ไหนเพื่อเล่นเกมนี้ หาโฟลเดอร์ของเกม แล้วแตะไฟล์ที่ใช้เปิดเกม (มักเป็นไฟล์ .exe) เซฟของเกมยังอยู่ครบ</string>
+    <string name="agvn_nc_lib_pick_program">เลือกไฟล์เปิดเกมใหม่</string>
+    <string name="agvn_nc_lib_copy_failed">ทำสำเนาเกมไม่สำเร็จ ที่เก็บข้อมูลของเครื่องอาจเต็ม ลองลบบางอย่างออกแล้วลองใหม่</string>
+    <string name="agvn_nc_lib_installed_there">เกมนี้ติดตั้งอยู่ในไดรฟ์ C: ของสภาพแวดล้อม “%1$s” จึงเล่นได้เฉพาะที่นั่น</string>
+    <string name="agvn_nc_lib_move_taken">สภาพแวดล้อม “%1$s” มีเกมชื่อ “%2$s” อยู่แล้ว เปลี่ยนชื่อเกมใดเกมหนึ่ง แล้วค่อยย้ายอีกครั้ง</string>
+    <string name="agvn_nc_lib_moving">กำลังย้ายเกมและเซฟ…</string>
+    <string name="agvn_nc_lib_move_failed">ย้ายเกมไม่สำเร็จ ที่เก็บข้อมูลของเครื่องอาจเต็ม ลองลบบางอย่างออกแล้วลองใหม่ เกมและเซฟยังอยู่ที่เดิม</string>
+    <string name="agvn_nc_lib_rename_taken">คลังเกมมีเกมชื่อ “%1$s” อยู่แล้ว เกมนี้จึงยังใช้ชื่อ “%2$s” โปรดเลือกชื่ออื่น</string>
+    <string name="agvn_nc_lib_rename_failed">เปลี่ยนชื่อเกมไม่สำเร็จ ที่เก็บข้อมูลของเครื่องอาจเต็ม ลองลบบางอย่างออกแล้วลองใหม่</string>
+    <string name="agvn_nc_lib_env_games">สภาพแวดล้อม “%1$s” มี %2$d เกม หากลบ เกมเหล่านี้จะหายไปจากคลังเกม พร้อมการตั้งค่าที่คุณปรับไว้และเซฟในไดรฟ์ C: ของมัน</string>
+    <string name="agvn_nc_lib_env_saves">มี %3$d เกมที่เก็บเซฟไว้ที่นั่น หรือแอปไม่ทราบว่าเก็บไว้ที่ไหน โปรดสำรองเซฟก่อน</string>
+    <string name="agvn_nc_lib_env_files_stay">ไฟล์เกมยังอยู่ในเครื่อง คุณเพิ่มเกมกลับเข้ามาได้</string>
+    <string name="agvn_nc_lib_env_installed">%4$d เกมติดตั้งอยู่ในไดรฟ์ C: ของสภาพแวดล้อมนี้ ไฟล์เกมจึงหายไปด้วย ไฟล์ของเกมอื่นยังอยู่ในเครื่อง</string>
+    <string name="agvn_nc_lib_env_installed_all">ไฟล์เกมจะหายไปด้วย เพราะเกมติดตั้งอยู่ในไดรฟ์ C: ของสภาพแวดล้อมนี้ หากต้องการเล่นอีก คุณต้องติดตั้งเกมใหม่</string>
+    <string name="agvn_nc_lib_env_move">หากต้องการเก็บเกมพร้อมเซฟและการตั้งค่า ให้ย้ายเกมไปยังสภาพแวดล้อมอื่นก่อน: เปิดการตั้งค่าของเกม แล้วเลือกสภาพแวดล้อม</string>
+    <string name="agvn_nc_lib_env_keep">สำรองเซฟ</string>
+    <string name="agvn_nc_lib_env_kept">สำรองเซฟของ %5$d เกมแล้ว เมื่อเพิ่มเกมอีกครั้ง ให้ใช้ชื่อเดิม แล้วเปิดไฟล์เซฟเพื่อกู้คืน</string>
+    <string name="agvn_nc_lib_env_not_kept">สำรองเซฟของเกมเหล่านี้ไม่สำเร็จ: %6$s ที่เก็บข้อมูลของเครื่องอาจเต็ม ลองลบบางอย่างออกแล้วลองใหม่</string>
+    <string name="agvn_nc_lib_env_last">“%1$s” เป็นสภาพแวดล้อมเดียวที่ยังมีเกมอยู่ แอปจึงไม่ลบ ย้ายเกมไปยังสภาพแวดล้อมอื่น หรือลบเกมออกจากคลังเกมก่อน</string>
+    <string name="agvn_nc_lib_env_removing">กำลังลบสภาพแวดล้อม…</string>
+    <string name="agvn_nc_lib_env_failed">ลบสภาพแวดล้อมนี้ได้ไม่หมด โปรดออกจากเกมที่กำลังเล่นอยู่ แล้วลองใหม่</string>
+    <string name="agvn_nc_lib_move_saves_unknown">ย้ายเกมไปที่ “%1$s” แล้ว แอปไม่ทราบว่าเกมนี้เก็บเซฟไว้ที่ไหน เซฟจึงอาจยังอยู่ใน “%2$s” หากเปิดเกมแล้วไม่พบเซฟ ให้ย้ายเกมกลับไปที่นั่น</string>
+    <string name="agvn_nc_lib_move_shared">“%2$s” ในสภาพแวดล้อม “%1$s” เก็บเซฟไว้ที่เดียวกับเกมนี้ หากย้ายเกมนี้ไปที่นั่น ทั้งสองเกมจะใช้เซฟร่วมกัน และเซฟของเกมนี้อาจแทนที่เซฟของ “%2$s” หากต้องการให้แต่ละเกมมีเซฟของตัวเอง ให้เลือกสภาพแวดล้อมอื่น</string>
+    <string name="agvn_nc_lib_move_anyway">ย้ายเลย</string>
+    <string name="agvn_nc_lib_mode_light">โหมดเบา</string>
+    <string name="agvn_nc_lib_mode_windows">รันด้วย Windows</string>
+    <string name="agvn_nc_lib_played_never">ยังไม่เคยเล่น</string>
+    <string name="agvn_nc_lib_played_today">เล่นวันนี้</string>
+    <string name="agvn_nc_lib_played_yesterday">เล่นเมื่อวาน</string>
+    <string name="agvn_nc_lib_played_days">เล่นเมื่อ %1$d วันก่อน</string>
+    <string name="agvn_nc_lib_played_on">เล่นเมื่อ %1$s</string>
+    <string name="agvn_nc_lib_total_minutes">รวม %1$d นาที</string>
+    <string name="agvn_nc_lib_total_hours">รวม %1$d ชั่วโมง</string>
+    <string name="agvn_nc_lib_total_hours_minutes">รวม %1$d ชั่วโมง %2$d นาที</string>
+    <string name="agvn_nc_lib_menu_trouble">เมื่อเกมมีปัญหาหรือช้า</string>
+    <string name="agvn_nc_lib_menu_settings">การตั้งค่าและเซฟ</string>
+    <string name="agvn_nc_lib_menu_library">ในคลังเกม</string>
+    <string name="agvn_nc_lib_sort">เรียงเกม</string>
+    <string name="agvn_nc_lib_sort_name">ตามชื่อ</string>
+    <string name="agvn_nc_lib_sort_played">เล่นล่าสุดก่อน</string>
+    <string name="agvn_nc_lib_sort_added">เพิ่มล่าสุดก่อน</string>
+    <string name="agvn_nc_install_hint">เครื่องบล็อกไม่ให้ติดตั้ง (เช่น ตัวบล็อกอัตโนมัติของ Samsung หรือ Play Protect)? กด \"ดูวิธีใช้\" เพื่อดูวิธีติดตั้งต่อ</string>
+    <string name="agvn_nc_install_not_checked">เครื่องตรวจไม่ได้ว่าใครเป็นผู้สร้างแอป โปรดเปิดอินเทอร์เน็ตแล้วติดตั้งใหม่</string>
+    <string name="agvn_nc_install_developer">Google ยังไม่ได้ยืนยันผู้สร้างแอป เครื่องจึงไม่ให้ติดตั้ง</string>
+    <string name="agvn_nc_install_scanner">ระบบสแกนความปลอดภัยของเครื่อง (Play Protect) ไม่ให้ติดตั้ง</string>
+    <string name="agvn_nc_fit_good">เครื่องนี้น่าจะเล่นเกมนี้ได้ดี</string>
+    <string name="agvn_nc_fit_lower">เครื่องนี้น่าจะเล่นเกมนี้ได้ ถ้ากระตุกหรือปิดเอง ให้ลด \"กราฟิก\" ลงหนึ่งระดับ</string>
+    <string name="agvn_nc_fit_heavy">เกมนี้น่าจะหนักสำหรับเครื่องนี้: อาจกระตุก หรือปิดเองเพราะ RAM ไม่พอ ควรตั้ง \"กราฟิก\" ไว้ที่ระดับต่ำ</string>
+    <string name="agvn_nc_fit_no_driver">เครื่องนี้น่าจะเล่นเกมนี้ไม่ได้: ชิปกราฟิกของเครื่องขาดความสามารถที่เกมต้องใช้ คุณยังเพิ่มเกมแล้วลองเล่นได้</string>
+    <string name="agvn_nc_fit_no_32bit">เครื่องนี้น่าจะเล่นเกมรุ่น 32 บิตนี้ไม่ได้ ถ้าเกมมีรุ่น 64 บิต ให้ใช้รุ่นนั้น คุณยังเพิ่มเกมแล้วลองเล่นได้</string>
+</resources>

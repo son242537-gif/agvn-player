@@ -60,6 +60,7 @@ public final class AgvnLightSession {
         p.setProperty(PROCESS, Application.getProcessName());
         p.setProperty(PID, String.valueOf(Process.myPid()));
         store(a, p);
+        AgvnPlayClock.follow(a);
         AgvnVolumeHint.show(a);
     }
 
@@ -71,6 +72,7 @@ public final class AgvnLightSession {
     /** The game ended normally (the player quit, or the game closed itself). */
     static void ended(Context ctx) {
         set(ctx, ENDED, "1");
+        AgvnPlayClock.stop(ctx);
     }
 
     /** The player swiped AGVN away while this process ran the game: it ended as they chose. */

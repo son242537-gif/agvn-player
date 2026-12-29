@@ -74,6 +74,8 @@ nguồn DXVK 1.10.3 (`D3D11Device::GetDeviceFeatures`), DirectX 11 cần geometr
 sửa lỗi" chỉ biết "Game báo thiếu DirectX", và vì game đang dùng WineD3D nên hộp hỏi chỉ còn "Gửi nhật ký". Giờ app nói
 đúng lý do, đề nghị đưa game về DXVK, và không đề nghị WineD3D với driver đó nữa. Máy chỉ có driver như vậy thì không
 chạy được game DirectX 10/11. Game "Chạy nhẹ" (Ren'Py, RPG Maker, Godot) không cần DirectX nên vẫn chạy.
+Thêm game Unity hay Unreal trên máy như vậy thì app nói trước là có lẽ không chạy được (`AgvnGameFit`, xem
+`hieu-nang-moi-may.md`).
 
 Ví dụ ngày 09/10 (bản 0.1.32): Support Pregnancy School (Unreal) trên Samsung Galaxy M34 (Exynos 1280, GPU Mali-G68,
 driver Vulkan 1.1, 7,2 GB RAM), Proton 10. Ở Đồ họa Thấp (854×480), game chạy bằng DXVK 1.10.3 nhưng màn hình đen: GPU
@@ -294,8 +296,8 @@ App tự thấy các lỗi để lại dấu vết: crash, game tắt ngay, màn
 chạy, Unity tự bắt crash. Còn hình chập chờn, đốm đen, chữ lỗi hay mất tiếng thì không để lại gì trong nhật ký, và
 app không nhìn ra chắc chắn từ hình. Với những lỗi đó, người chơi nói app biết game đang bị gì, rồi app tự chữa:
 
-1. Chọn "Tự sửa lỗi" trong menu ⋮ của game ở thư viện, hoặc bấm "🩺 Tự sửa" trên thanh trong game. App hỏi "Game
-   đang bị gì?" (các lỗi `report-*` trong `game-problems.json`).
+1. Chọn "Tự sửa lỗi" trong menu ⋮ của game ở thư viện hoặc ở trang của game, hay bấm "🩺 Tự sửa" trên thanh trong
+   game. App hỏi "Game đang bị gì?" (các lỗi `report-*` trong `game-problems.json`).
 2. App nói lỗi đó thường do đâu và liệt kê các cách nó sẽ thử, theo thứ tự (chỉ những cách đổi được gì đó cho game
    này). Bấm "Thử cách 1": app đổi cấu hình của riêng game đó rồi mở lại game.
 3. Sau khi game hiện hình và chạy được 45 giây (thời gian người chơi rời app không tính), thanh trên game hỏi "Còn lỗi
@@ -1916,6 +1918,8 @@ driver System Vulkan 1.1; Proton 9; bản 0.1.54; 19/10/2026): năm lần mở, 
 - **Thử ngay, không cần bản mới:** trong cấu hình driver đồ họa của game ("Cấu hình driver đồ họa"), đổi "Loại tài
   nguyên bộ nhớ" từ `auto` sang `ahb`, rồi mở game. Vẫn đen thì thử `opaque`. Ghi lại kết quả: nếu một kiểu chạy được,
   "Tự sửa lỗi" có thể đề nghị kiểu đó khi gặp `dxvk-map-32`.
+- **Nói trước:** thêm game 32-bit dùng DirectX trên máy Mali có Vulkan dưới 1.2 thì app nói có lẽ không chạy được, và
+  nhắc dùng bản 64-bit nếu có (`AgvnGameFit`). Khi có cách chạy được thì bỏ câu này.
 - **Thử máy:**
   1. The Clumsy Witch Seris trên vivo V2160 (bản 0.1.55, `auto`): "Gửi nhật ký" có `wine-cuoi.txt` với các dòng
      `[error]: …` của wrapper.
@@ -2740,6 +2744,14 @@ Báo cáo ngày 27/10/2026 (Xiaomi 2510DPC44G và POCO F8 Pro, Snapdragon 8 Elit
   - Giờ, lúc mở, container nào có file của game trên màn hình Windows (Desktop) thì game chạy ở container đó. File đã
     mất thì app tìm file cùng tên ở Desktop của container khác. File không nằm trên Desktop nào (lệnh chạy của trình
     quản lý file) thì giữ container đã ghi.
+  - File không còn ở Desktop nào (game đã xoá mà biểu tượng ngoài màn hình chính còn đó) thì app báo một câu rồi về thư
+    viện (`AgvnStartCard`). Trước đó Wine chạy với lệnh rỗng và cả app văng (`StringIndexOutOfBoundsException` ở
+    `FileUtils.getDirname`, máy thử, 29/12/2026).
+  - Đổi tên game (menu của game, hoặc ô Tên trong cài đặt) thì biểu tượng đó đổi tên theo và mở file mới. Giờ chơi, ảnh tự
+    chọn, hồ sơ, trạng thái "Tự sửa lỗi", bản lưu và nhật ký giữ theo tên game nên cũng được chuyển sang tên mới, một chỗ
+    làm cho cả hai cách đổi (`AgvnRename`). Tên đã có game khác dùng thì app báo và giữ tên cũ.
+  - File còn nhưng mất dòng chạy (`Exec`) thì thư viện mời "Chọn lại tệp chạy" bằng màn chọn thư mục của "Thêm game", rồi
+    ghi lại đúng mục đó, trong đúng container đó (`AgvnPickProgram`).
 - **Tham số chạy và biến môi trường (lỗi 3 của báo cáo):**
   - Đường đi đã kiểm: "Tham số chạy" trong cài đặt game (`execArgs`) → lệnh Wine (`getWineStartCommand`) →
     `agvn-winhandler.exe` chuyển từng tham số cho game, mỗi tham số trong ngoặc kép.
@@ -2761,7 +2773,8 @@ Báo cáo ngày 27/10/2026 (Xiaomi 2510DPC44G và POCO F8 Pro, Snapdragon 8 Elit
     lúc hình lệch, để có danh sách cửa sổ với vị trí và cỡ.
   - **SELinux chặn chạy `D3DCompiler_47.dll` nằm trên bộ nhớ chung** (`avc: denied { execute } … dev="fuse"`). Chưa
     đổi, vì với Proton 10 game đã chạy được.
-- **Test:** `AgvnStartContainerTest`; `AgvnDoctorTest` và `AgvnRepairTest` (thứ tự nút).
+- **Test:** `AgvnStartContainerTest`; `AgvnStartCardTest`; `AgvnRenameTest`; `AgvnDoctorTest` và `AgvnRepairTest` (thứ
+  tự nút).
 - **Thử máy:**
   1. Game Electron của báo cáo trên Proton 9, đứng ở trang đầu rồi thoát: "Tự sửa lỗi" có "Chạy bằng Wine mới (Proton
      10)" đứng đầu. Bấm vào thì hộp cài Wine mới hiện ra (lần đầu), rồi game mở bằng Proton 10.

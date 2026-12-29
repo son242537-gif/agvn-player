@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN. Copyright (c) 2026 agvn.io — MIT License. -->
+<resources>
+    <bool name="agvn_ask_keep_data">true</bool>
+</resources>
