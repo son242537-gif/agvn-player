@@ -5,7 +5,7 @@ import com.winlator.cmod.sysvshm.SysVSharedMemory;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-public class ALSAClient {
+public class ALSAClient implements com.winlator.cmod.agvn.AgvnAudioRest.Stream {
     public enum DataType {
         U8(1), S16LE(2), S16BE(2), FLOATLE(4), FLOATBE(4);
         public final byte byteCount;
@@ -23,12 +23,14 @@ public class ALSAClient {
     private ByteBuffer sharedBuffer;
     private boolean playing = false;
     private long streamPtr = 0;
+    private boolean agvnResting = false; // AGVN: the game is stopped; "playing" stays what the game asked for
+    private static final int AGVN_DISCONNECTED = -899; // AGVN: AAUDIO_ERROR_DISCONNECTED
 
     static {
         System.loadLibrary("winlator");
     }
 
-    public void release() {
+    public synchronized void release() { // AGVN: synchronized, as agvnRest comes from another thread
         if (sharedBuffer != null) {
             SysVSharedMemory.unmapSHMSegment(sharedBuffer, sharedBuffer.capacity());
             sharedBuffer = null;
@@ -51,25 +53,45 @@ public class ALSAClient {
         if (streamPtr > 0) start();
     }
 
-    public void start() {
+    public synchronized void start() {
         if (streamPtr > 0 && !playing) {
-            start(streamPtr);
+            if (!agvnResting) start(streamPtr); // AGVN
             playing = true;
         }
     }
 
-    public void stop() {
+    public synchronized void stop() {
         if (streamPtr > 0 && playing) {
             stop(streamPtr);
             playing = false;
         }
     }
 
-    public void pause() {
+    public synchronized void pause() {
         if (streamPtr > 0) {
             pause(streamPtr);
             playing = false;
         }
+    }
+
+    /** AGVN: the game was stopped ({@code rest}) or goes on: a stream it plays rests meanwhile (agvn/AgvnAudioRest). */
+    @Override
+    public synchronized void agvnRest(boolean rest) {
+        if (rest == agvnResting) return;
+        agvnResting = rest;
+        if (streamPtr <= 0 || !playing) return;
+        if (rest) pause(streamPtr);
+        else start(streamPtr);
+    }
+
+    /**
+     * AGVN: a headset put in or a phone call moves the phone's sound to another output, and AAudio ends the streams of
+     * the one before: a new stream goes on in its place, else the game stayed silent until it was started again.
+     */
+    private synchronized void agvnReopen() {
+        close(streamPtr);
+        streamPtr = create(dataType.ordinal(), channelCount, sampleRate, bufferSize);
+        if (streamPtr > 0 && !agvnResting) start(streamPtr);
     }
 
     public void drain() {
@@ -87,6 +109,10 @@ public class ALSAClient {
         if (playing) {
             int numFrames = data.limit() / frameBytes;
             int framesWritten = write(streamPtr, data, numFrames);
+            if (framesWritten == AGVN_DISCONNECTED) { // AGVN
+                agvnReopen();
+                framesWritten = write(streamPtr, data, numFrames);
+            }
             if (framesWritten > 0) position += framesWritten;
             data.rewind();
         }

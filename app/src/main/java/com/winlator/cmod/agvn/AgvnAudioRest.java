@@ -11,17 +11,20 @@ import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 /**
- * The game's sound output rests while the game is stopped (the player left the app or the screen went off). The
+ * The game's sound output rests while the game is stopped (the player left the app, the screen went off, or ⏸). The
  * activity stops Wine's processes then, but PulseAudio is not one of them: its AAudio stream went on playing silence,
  * so the phone's audio path and CPU never slept while AGVN was in the background (players, 09/10/2026). The bundled
  * PulseAudio's pactl suspends its sink: module-aaudio-sink then stops the AAudio stream, and starts it again when the
  * sink resumes. One worker applies each wish in order, so a quick leave and return never leaves the game silent. A
- * PulseAudio without pactl (the older runtime) plays on, as before.
+ * PulseAudio without pactl (the older runtime) plays on, as before. A game on ALSA plays through streams of the app's
+ * own ({@link Stream}), which went on just the same: these are paused and started again.
  */
 public final class AgvnAudioRest {
     private static final String TAG = "AGVN";
@@ -30,10 +33,29 @@ public final class AgvnAudioRest {
     /** True once a rest was asked for, until pactl resumed the sink: a return then never skips it. On the worker only. */
     private static boolean resting;
 
+    /** A sound stream the app plays for the game (alsaserver/ALSAClient). */
+    public interface Stream {
+        void agvnRest(boolean rest);
+    }
+
+    private static final Set<Stream> STREAMS = ConcurrentHashMap.newKeySet();
+
     private AgvnAudioRest() {}
 
-    /** {@code rest}: the game stopped; else it goes on. Never blocks; nothing happens without the game's PulseAudio. */
+    /** The game opened a sound stream. */
+    public static void opened(Stream stream) {
+        STREAMS.add(stream);
+    }
+
+    public static void closed(Stream stream) {
+        STREAMS.remove(stream);
+    }
+
+    /** {@code rest}: the game stopped; else it goes on. Never blocks. */
     public static void set(PulseAudioComponent audio, boolean rest) {
+        WORKER.execute(() -> {
+            for (Stream stream : STREAMS) stream.agvnRest(rest);
+        });
         if (audio == null) return;
         File dir = audio.agvnRuntimeDir();
         String socket = audio.agvnSocketPath();

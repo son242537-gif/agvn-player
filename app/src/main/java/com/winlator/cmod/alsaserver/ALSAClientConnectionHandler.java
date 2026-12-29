@@ -7,11 +7,14 @@ public class ALSAClientConnectionHandler implements ConnectionHandler {
     @Override
     public void handleNewConnection(Client client) {
         client.createIOStreams();
-        client.setTag(new ALSAClient());
+        ALSAClient alsaClient = new ALSAClient();
+        client.setTag(alsaClient);
+        com.winlator.cmod.agvn.AgvnAudioRest.opened(alsaClient); // AGVN
     }
 
     @Override
     public void handleConnectionShutdown(Client client) {
+        com.winlator.cmod.agvn.AgvnAudioRest.closed((ALSAClient)client.getTag()); // AGVN
         ((ALSAClient)client.getTag()).release();
     }
 }

@@ -913,7 +913,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (!isInPictureInPictureMode()) {
             agvnAway = false; // AGVN: a game that loaded on while away (agvn/AgvnLoadAway) has nothing to stop
             com.winlator.cmod.agvn.AgvnLoadAway.back();
-            agvnRest(false);
+            agvnRest(isPaused);
             if (!isPaused) { // AGVN: a game the player stopped with ⏸ stays stopped until ⏸ again, as its button says
                 com.winlator.cmod.agvn.AgvnGamePause.resumed(); // AGVN: the time away is not the game's
                 ProcessHelper.resumeAllWineProcesses();
@@ -1583,6 +1583,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     if (pauseIcon != null) pauseIcon.setImageResource(R.drawable.icon_play);
                 }
                 isPaused = !isPaused;
+                agvnRest(isPaused); // AGVN
                 agvnPausedCover.setPaused(isPaused); // AGVN
                 com.winlator.cmod.agvn.AgvnMenuRail.paused(btItemPause, isPaused); // AGVN
                 drawerLayout.closeDrawers();
@@ -2442,7 +2443,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     }
 
     /**
-     * AGVN: while the game is stopped (the player left the app, the screen went off) what still ran for it rests: the
+     * AGVN: while the game is stopped (the player left the app, the screen went off, ⏸) what still ran for it rests: the
      * sound output (agvn/AgvnAudioRest) and the X server's cursor check, 60 times a second until the app restarted.
      * Players found AGVN costly on battery in the background (09/10/2026).
      */
@@ -2904,6 +2905,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             com.winlator.cmod.agvn.AgvnGamePause.resumed();
             ProcessHelper.resumeAllWineProcesses();
             isPaused = false;
+            agvnRest(false);
             agvnPausedCover.setPaused(false);
         }
         preloaderDialog.showOnUiThread(R.string.shutdown);

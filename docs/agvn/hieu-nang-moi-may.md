@@ -197,7 +197,8 @@ Người chơi báo AGVN tốn pin khi chạy nền (09/10/2026). Rời một ga
 dừng các tiến trình Wine, nhưng ba thứ vẫn chạy cho game, và dịch vụ giữ app sống làm chúng chạy mãi:
 - **Âm thanh:** PulseAudio không phải tiến trình Wine, nên không dừng theo game. Luồng AAudio của nó vẫn phát im lặng.
   Giờ app dùng `pactl` của bản PulseAudio đi kèm để tạm nghỉ âm thanh khi game dừng (`suspend-sink`), rồi mở lại khi
-  quay về (`AgvnAudioRest`). `module-aaudio-sink` dừng hẳn luồng AAudio khi nghỉ. Bản PulseAudio cũ không có `pactl`
+  quay về (`AgvnAudioRest`). `module-aaudio-sink` dừng hẳn luồng AAudio khi nghỉ. Sau
+  bản 0.1.148, nút ⏸ và đường tiếng ALSA (`ALSAClient`) cũng nghỉ như vậy. Bản PulseAudio cũ không có `pactl`
   thì vẫn như trước.
 - **Bộ giữ chuột của X server** (`CursorLocker`) chạy 60 lần mỗi giây từ lúc mở game tới khi app khởi động lại. Giờ nó
   nghỉ khi game dừng, và chạy theo khoảng nghỉ cố định nên không chạy bù một loạt khi quay lại.

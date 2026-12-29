@@ -20,6 +20,20 @@ public class AgvnAudioRestTest {
     }
 
     @Test
+    public void theAppsOwnStreamsRestToo() throws InterruptedException {
+        java.util.concurrent.BlockingQueue<Boolean> told = new java.util.concurrent.LinkedBlockingQueue<>();
+        AgvnAudioRest.Stream alsa = told::add;
+        AgvnAudioRest.opened(alsa);
+        AgvnAudioRest.set(null, true); // a game on ALSA has no PulseAudio
+        AgvnAudioRest.set(null, false);
+        assertEquals(true, told.poll(5, java.util.concurrent.TimeUnit.SECONDS));
+        assertEquals(false, told.poll(5, java.util.concurrent.TimeUnit.SECONDS));
+        AgvnAudioRest.closed(alsa);
+        AgvnAudioRest.set(null, true);
+        assertEquals("a stream that is gone", null, told.poll(300, java.util.concurrent.TimeUnit.MILLISECONDS));
+    }
+
+    @Test
     public void pactlReachesTheGamesPulseAudioWithTheRuntimesLibraries() {
         Map<String, String> env = new HashMap<>();
         File dir = new File("/data/user/0/com.agvn.player/files/pulseaudio-gn");
