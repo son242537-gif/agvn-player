@@ -54,7 +54,8 @@ public final class AgvnRepairAsk {
     public static void start(XServerDisplayActivity activity) {
         open = false;
         Shortcut s = activity.agvnShortcut();
-        if (s == null || AgvnRepair.trying(AgvnGoodConfig.load(activity, s)).isEmpty()) return;
+        Properties state = s == null ? new Properties() : AgvnGoodConfig.load(activity, s);
+        if (AgvnRepair.trying(state).isEmpty() || AgvnAutoRules.on(state)) return; // none, or one the app judges itself
         AgvnRepairAsk ask = new AgvnRepairAsk(activity, s);
         ask.handler.postDelayed(ask::poll, POLL_MS);
     }

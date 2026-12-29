@@ -31,6 +31,8 @@ final class AgvnRepair {
             TO = "report.to";
     /** The library asked about the fix on trial once ({@link AgvnRepairAsk#leave}). */
     static final String ASKED = "report.asked";
+    /** The app tries this fix by itself, for a problem no player reported ({@link AgvnAutoFix}): the settings with it. */
+    static final String AUTO = "report.auto";
     /**
      * Settings the fixes change besides AgvnGoodConfig.KEYS: Đồ họa's texture pool, tier and FPS preset, Unity's own
      * quality, the runner of a "Chạy nhẹ" game, RPG Maker's frame skip, Godot for Android's renderer and touches as a
@@ -144,6 +146,7 @@ final class AgvnRepair {
         state.setProperty(TO, fix.to != null ? fix.to : ""); // what it sets: did a start have it (AgvnRepairCheck)
         state.setProperty(AT, String.valueOf(System.currentTimeMillis()));
         state.remove(ASKED);
+        state.remove(AUTO);
         Set<String> tried = tried(state);
         tried.add(fix.id);
         state.setProperty(TRIED, String.join(",", tried));
@@ -151,7 +154,7 @@ final class AgvnRepair {
 
     /** No fix on trial any more; the report goes on (its settings before, the fixes tried, that one too). */
     static void stopTrying(Properties state) {
-        for (String key : new String[]{TRYING, LABEL, AT, TO, ASKED}) state.remove(key);
+        for (String key : new String[]{TRYING, LABEL, AT, TO, ASKED, AUTO}) state.remove(key);
     }
 
     /** Forgets the report: what was tried and the settings before it. */
@@ -188,6 +191,7 @@ final class AgvnRepair {
     /** Starts trying {@code fix} for {@code finding}: false when it could not be put on the game. */
     static boolean start(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, AgvnFixes.Fix fix) {
         Properties state = AgvnGoodConfig.load(a, s);
+        if (AgvnAutoFix.helped(state)) clear(state); // the fix that got this game going stays under the new one
         if (otherOnTrial(state, finding.id())) { // not asked about any more: it goes back first, as the dialog does,
             abandon(a, s); // else it stayed on the game for good (the black-screen bar's fix over a report's trial)
             state = AgvnGoodConfig.load(a, s);

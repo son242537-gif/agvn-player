@@ -18,4 +18,8 @@
     <string name="agvn_nc_auto_on">Bật tự thử</string>
     <string name="agvn_nc_auto_is_off">Đã tắt: app sẽ không tự mở lại game này hay tự thử cách sửa nữa.</string>
     <string name="agvn_nc_auto_is_on">Đã bật: khi game này không chạy được, app sẽ tự mở lại hoặc tự thử cách sửa.</string>
+    <string name="agvn_nc_auto_next">Bấm Chơi lần nữa, app sẽ tự thử: %1$s. Chạy được thì giữ, không thì trả lại như cũ.</string>
+    <string name="agvn_nc_auto_trying">App đang tự thử: %1$s. Chạy được thì giữ, không thì trả lại như cũ.</string>
+    <string name="agvn_nc_auto_undone">App đã tự thử: %1$s, nhưng game vẫn không chạy. Cài đặt cũ đã trở lại.</string>
+    <string name="agvn_nc_auto_not_here">Đừng tự thử với game này</string>
 </resources>

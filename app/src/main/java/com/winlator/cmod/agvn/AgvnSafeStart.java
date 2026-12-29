@@ -83,6 +83,12 @@ public final class AgvnSafeStart {
         return "try".equals(state) || "silent".equals(state);
     }
 
+    /** True when a game's next start ({@code extra}: its extras) is its trial without the library: that comes alone. */
+    static boolean tries(java.util.function.Function<String, String> extra) {
+        String[] next = next(extra.apply(EXTRA_STATE), number(extra.apply(EXTRA_MISSES)), "1".equals(extra.apply(EXTRA_PENDING)));
+        return trial(next[0]) && "1".equals(next[2]);
+    }
+
     /** The state after a start that hung with the library in; null once two starts without it did no better. */
     static String afterHang(String state) {
         return "no:2".equals(state) ? null : "silent";

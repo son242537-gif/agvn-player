@@ -18,4 +18,8 @@
     <string name="agvn_nc_auto_on">I-on ang kusang pagsubok</string>
     <string name="agvn_nc_auto_is_off">Naka-off: hindi na kusang bubuksan ulit ng app ang game na ito o susubok ng pag-aayos.</string>
     <string name="agvn_nc_auto_is_on">Naka-on: kapag hindi gumana ang game na ito, kusa itong bubuksan ulit ng app o susubok ng pag-aayos.</string>
+    <string name="agvn_nc_auto_next">I-tap ulit ang Laruin at kusang susubukan ng app: %1$s. Kung gumana ang game, mananatili ito; kung hindi, ibabalik sa dati.</string>
+    <string name="agvn_nc_auto_trying">Kusang sinusubukan ng app: %1$s. Kung gumana ang game, mananatili ito; kung hindi, ibabalik sa dati.</string>
+    <string name="agvn_nc_auto_undone">Kusang sinubukan ng app: %1$s, pero hindi pa rin gumana ang game. Naibalik na ang dating settings.</string>
+    <string name="agvn_nc_auto_not_here">Huwag kusang sumubok sa game na ito</string>
 </resources>

@@ -155,6 +155,7 @@ public final class AgvnDoctor {
                     + " (Zink)" + (again ? ", và game được mở lại ngay" : ""));
             return;
         }
+        if (timed && AgvnAutoFix.ended(ctx, s, ev, now)) return; // the fix the app tried by itself went back
         if (timed && AgvnRepairEnd.afterGame(ctx, s, ev, now)) return; // the fix on trial went back: its report goes on
         Properties state = AgvnGoodConfig.load(ctx, s);
         List<String> changed = AgvnGoodConfig.changed(AgvnGoodConfig.asRun(AgvnGoodConfig.good(state), s.container),
@@ -191,6 +192,8 @@ public final class AgvnDoctor {
             AgvnSessionLog.event("Căn cứ kết luận hết RAM: " + basis);
             AgvnMemorySaver.markRamShort(s, f.id() + ": " + basis);
         }
+        AgvnAutoFix.failed(s, state, f, ev, now, timed); // twice the same: the next start tries a fix by itself
+        AgvnGoodConfig.save(ctx, s, state);
         AgvnDoctorStore.ask(ctx, s, f);
     }
 

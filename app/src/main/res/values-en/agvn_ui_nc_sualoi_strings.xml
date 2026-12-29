@@ -18,4 +18,8 @@
     <string name="agvn_nc_auto_on">Turn on automatic tries</string>
     <string name="agvn_nc_auto_is_off">Off: the app will no longer reopen this game or try fixes on its own.</string>
     <string name="agvn_nc_auto_is_on">On: when this game does not run, the app will reopen it or try a fix on its own.</string>
+    <string name="agvn_nc_auto_next">Tap Play again and the app will try this on its own: %1$s. If the game runs, the change stays; if not, it is undone.</string>
+    <string name="agvn_nc_auto_trying">The app is trying this on its own: %1$s. If the game runs, the change stays; if not, it is undone.</string>
+    <string name="agvn_nc_auto_undone">The app tried this on its own: %1$s, but the game still did not run. The old settings are back.</string>
+    <string name="agvn_nc_auto_not_here">Don\'t try on its own with this game</string>
 </resources>

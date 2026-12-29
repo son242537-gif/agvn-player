@@ -18,4 +18,8 @@
     <string name="agvn_nc_auto_on">Nyalakan coba otomatis</string>
     <string name="agvn_nc_auto_is_off">Nonaktif: aplikasi tidak akan lagi membuka ulang game ini atau mencoba perbaikan sendiri.</string>
     <string name="agvn_nc_auto_is_on">Aktif: jika game ini tidak berjalan, aplikasi akan membukanya lagi atau mencoba perbaikan sendiri.</string>
+    <string name="agvn_nc_auto_next">Ketuk Main sekali lagi, aplikasi akan mencoba sendiri: %1$s. Kalau game berjalan, cara ini dipakai terus; kalau tidak, dikembalikan seperti semula.</string>
+    <string name="agvn_nc_auto_trying">Aplikasi sedang mencoba sendiri: %1$s. Kalau game berjalan, cara ini dipakai terus; kalau tidak, dikembalikan seperti semula.</string>
+    <string name="agvn_nc_auto_undone">Aplikasi sudah mencoba sendiri: %1$s, tetapi game tetap tidak berjalan. Setelan lama sudah dikembalikan.</string>
+    <string name="agvn_nc_auto_not_here">Jangan mencoba sendiri pada game ini</string>
 </resources>

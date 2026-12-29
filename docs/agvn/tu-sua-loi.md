@@ -27,13 +27,15 @@ Thư viện và Big Picture đều hỏi, tùy màn hình nào đang mở: hộp
 
 ## Khi nào app tự làm, không hỏi (từ 29/12/2026, `AgvnAutoStart`)
 
-Vài chỗ trong app tự mở lại game Windows khi game không lên. Mỗi chỗ tự quyết thì game có thể bị đóng mở mãi, hoặc một
-lần mở đổi hai thứ và không ai biết thứ nào giúp. Nên tất cả đi qua một cửa, theo một luật:
+Vài chỗ trong app tự mở lại game Windows, hoặc tự thử một cách sửa, khi game không lên. Mỗi chỗ tự quyết thì game có thể
+bị đóng mở mãi, hoặc một lần mở đổi hai thứ và không ai biết thứ nào giúp. Nên tất cả đi qua một cửa, theo một luật:
 
 - **Mỗi lần bấm "Chơi", app tự mở lại nhiều nhất một lần.** Lần mở do app tự làm mà vẫn hỏng thì app dừng ở đó, để người
   chơi quyết. "Mở lại game ngay" là người chơi bấm, tính như một lần bấm "Chơi".
-- **Thứ tự cố định:** Wine treo lúc mở (`AgvnSilentStart`: mở lại không có "Tra tệp nhanh"), rồi driver OpenGL không mở
-  được GPU (`AgvnOpenGlCheck`: mở lại qua Vulkan).
+- **Thứ tự cố định.** Tự mở lại: Wine treo lúc mở (`AgvnSilentStart`: mở lại không có "Tra tệp nhanh"), rồi driver OpenGL
+  không mở được GPU (`AgvnOpenGlCheck`: mở lại qua Vulkan). Lần người chơi bấm "Chơi" thì thử một thứ: tắt "Tra tệp nhanh"
+  sau hai lần không lên hình (`AgvnSafeStart`, lần thứ ba), không thì cách sửa đầu tiên cho lỗi đã gặp hai lần
+  (`AgvnAutoFix`, bên dưới). Lần mở do app tự làm không thử thêm gì mới.
 - **Ghi lại trước khi đóng game:** lần mở sau đổi gì thì app ghi trước, nên dù app không được tự mở lại, lần bấm "Chơi" kế
   tiếp vẫn chạy theo cách mới.
 - **Tắt được cho từng game:** "Tự sửa lỗi" của game (menu ⋮ ở thư viện, hay "🩺 Tự sửa" trong game) có nút "Tắt tự thử".
@@ -41,6 +43,33 @@ lần mở đổi hai thứ và không ai biết thứ nào giúp. Nên tất c�
 
 `su-kien.txt` của lần mở do app tự làm có dòng "Lần mở này do app tự mở lại, không phải người chơi bấm". Test:
 `AgvnAutoStartTest`.
+
+### Hỏng giống nhau hai lần: lần sau app tự thử một cách (`AgvnAutoFix`, `AgvnAutoRules`)
+
+App nhận ra phần lớn lỗi nhưng chỉ hiện nút. Người chơi không bấm nút nào thì lần nào cũng gặp đúng lỗi cũ.
+
+1. Cùng một lỗi làm hỏng cùng một game Windows ở hai lần mở liền nhau, cài đặt của game không đổi. Chỉ tính lần game hỏng
+   lúc mở: không lên, tự tắt trong phút đầu, hay đứng hình khi chưa chơi được một phút. Không tính: người chơi vừa bấm gì
+   đó rồi game mới tắt, app đang dừng game, Android tắt app, game còn đang tải.
+2. Hộp hỏi ở thư viện vẫn hiện các nút như trước, thêm một dòng "Bấm Chơi lần nữa, app sẽ tự thử: …" và nút "Đừng tự thử
+   với game này" (tắt luôn như "Tắt tự thử").
+3. Lần bấm "Chơi" sau, app đặt cách đầu tiên trong danh sách của lỗi mà app được tự làm, và hiện một dòng nói rõ.
+   - Game chạy được một phút: giữ cách đó.
+   - Game lại hỏng lúc mở: trả mọi cài đặt về như trước, hộp hỏi nói "App đã tự thử: …" và cách tiếp theo.
+   - Không biết được gì (người chơi thoát ngay): thử tiếp ở lần mở sau. Lần thử không lên hình mà app bị vuốt tắt: trả về.
+4. Người chơi tự đổi cài đặt của game thì app bỏ dự định, không ghi đè.
+
+App được tự làm (`AgvnAutoRules.FIXES`): dùng lại cấu hình đã chạy được, đổi bản DXVK, đổi driver, về DXVK, để Turnip tự
+chọn, cách vẽ khác của Godot, tắt một bước sửa shader, WOWBox64 hay FEXCore cho phần 32-bit, bật thư viện Windows, cách đọc
+phim cũ, tắt bộ nhớ đồ họa chia sẻ, tắt Present Wait, cho Unreal chờ lâu hơn, 4 GB địa chỉ cho game 32-bit. Những cách làm
+game chậm hơn (`SLOWER`: giả lập CPU ổn định, giữ thứ tự bộ nhớ, tắt Esync, WineD3D, Đồng bộ khung hình, chất lượng của
+riêng game Unity, nâng Đồ họa) chỉ khi game chưa từng chạy tốt với đúng cài đặt này. **Không bao giờ tự làm:** về cấu hình
+gốc, chuyển Wine, "Chạy nhẹ" hay "Chạy bằng Windows" (save đi theo), tắt mod, đổi file chạy, hạ Đồ họa, tải thêm phần, ghi
+file vào thư mục game. Cách mới không có tên trong hai danh sách đó thì chỉ là nút.
+
+Lần thử này nằm ở `report.*` như lần thử của lỗi người chơi báo, có thêm `report.auto`: thanh trong game không hỏi "Còn lỗi
+không?", và "Tự sửa lỗi" vẫn mở danh sách lỗi như thường. Người chơi báo một lỗi khác lúc game đang chạy được nhờ cách này
+thì cách này ở lại. Test: `AgvnAutoFixTest` (thử, giữ, trả lại, và năm game hay hỏng).
 
 ## Lỗi app nhận ra (`assets/agvn/game-problems.json`)
 
@@ -646,6 +675,8 @@ có `create_local_cached_stream Failed to open … C:\windows\fonts\tahoma.ttf` 
   - Thêm mục mới vào màn Cấu hình thì thêm vào cuối `AgvnGoodConfig.KEYS`, vào `AgvnGoodConfig.asRun` (giá trị của môi
     trường) và vào `AgvnReimport.PLAYER`: `AgvnSettingsKeptTest` đọc mã của màn đó và báo hỏng khi thiếu.
 - **Cách sửa đã thử** từ lần chạy tốt gần nhất.
+- **Lỗi làm hỏng mấy lần mở liền nhau**, với cài đặt nào, và cách app sẽ tự thử (các khóa `auto.*`, từ 29/12/2026): xem
+  "Hỏng giống nhau hai lần: lần sau app tự thử một cách". Game chạy tốt một lần thì quên hết.
 - **Cách sửa làm game hỏng** (`AgvnFailedFix`, từ 29/12/2026): lần trước game không tự tắt sớm, đặt cách đó xong thì game
   văng hoặc tự tắt trong chưa tới một phút. Thanh và hộp hỏi (game chậm, đứng hình, màn hình đen, văng…) không mời lại
   cách đó, kể cả khi game đã chạy tốt lại, cho tới khi app lên bản mới. "Tự sửa lỗi" trong menu ⋮ của game vẫn thử được.

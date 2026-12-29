@@ -18,4 +18,8 @@
     <string name="agvn_nc_auto_on">开启自动尝试</string>
     <string name="agvn_nc_auto_is_off">已关闭：应用不会再自动重新打开这个游戏，也不会自动尝试修复。</string>
     <string name="agvn_nc_auto_is_on">已开启：这个游戏无法运行时，应用会自动重新打开它，或自动尝试修复。</string>
+    <string name="agvn_nc_auto_next">再点一次“开始游戏”，应用会自动尝试：%1$s。能运行就保留，不能就恢复原样。</string>
+    <string name="agvn_nc_auto_trying">应用正在自动尝试：%1$s。能运行就保留，不能就恢复原样。</string>
+    <string name="agvn_nc_auto_undone">应用已自动尝试：%1$s，但游戏还是无法运行。原来的设置已恢复。</string>
+    <string name="agvn_nc_auto_not_here">不要对这个游戏自动尝试</string>
 </resources>

@@ -18,4 +18,8 @@
     <string name="agvn_nc_auto_on">เปิดการลองอัตโนมัติ</string>
     <string name="agvn_nc_auto_is_off">ปิดแล้ว: แอปจะไม่เปิดเกมนี้ใหม่หรือลองวิธีแก้เองอีก</string>
     <string name="agvn_nc_auto_is_on">เปิดแล้ว: เมื่อเกมนี้รันไม่ได้ แอปจะเปิดเกมใหม่หรือลองวิธีแก้เอง</string>
+    <string name="agvn_nc_auto_next">แตะ \"เล่น\" อีกครั้ง แล้วแอปจะลองเอง: %1$s ถ้าเกมรันได้จะเก็บไว้ ถ้าไม่ได้จะคืนเหมือนเดิม</string>
+    <string name="agvn_nc_auto_trying">แอปกำลังลองเอง: %1$s ถ้าเกมรันได้จะเก็บไว้ ถ้าไม่ได้จะคืนเหมือนเดิม</string>
+    <string name="agvn_nc_auto_undone">แอปได้ลองเองแล้ว: %1$s แต่เกมยังรันไม่ได้ การตั้งค่าเดิมกลับมาแล้ว</string>
+    <string name="agvn_nc_auto_not_here">อย่าลองเองกับเกมนี้</string>
 </resources>

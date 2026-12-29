@@ -13,14 +13,16 @@ import java.util.function.BiConsumer;
 import java.util.function.Function;
 
 /**
- * The one way by which the app starts a Windows game again by itself. Each of the parts that do so helps a game that did
- * not come up; each deciding alone, they could close and open a game over and over, or change two things in one start,
- * and nobody would know which of them helped. So:
+ * The one way by which the app starts a Windows game again, or tries something on it, by itself. Each of the parts that
+ * do so helps a game that did not come up; each deciding alone, they could close and open a game over and over, or change
+ * two things in one start, and nobody would know which of them helped. So:
  * <ul>
  *   <li>for one tap on "Chơi" the app makes at most one start of its own ({@link #again}): a start it made itself never
  *   leads to another, and nothing new is tried in it;</li>
- *   <li>the order is fixed: Wine that hung as it started ({@link AgvnSilentStart}: again without "Tra tệp nhanh"), then
- *   OpenGL's driver that could not open the GPU ({@link AgvnDoctor}: again through Vulkan);</li>
+ *   <li>the order is fixed. A start is made again for a Wine that hung as it started ({@link AgvnSilentStart}: without "Tra
+ *   tệp nhanh"), then for OpenGL's driver that could not open the GPU ({@link AgvnDoctor}: through Vulkan). The player's
+ *   own start tries one thing: "Tra tệp nhanh" off after two that did not come up ({@link AgvnSafeStart}), else the
+ *   first known fix of a problem that stopped the game twice ({@link AgvnAutoFix});</li>
  *   <li>what the next start does otherwise is written down before the app closes the game, so it holds for the player's
  *   next "Chơi" too when the app may not make that start itself;</li>
  *   <li>the player can turn it off for a game, in its "Tự sửa lỗi" ({@link #set}).</li>
@@ -45,7 +47,9 @@ public final class AgvnAutoStart {
         if (s == null) return;
         try {
             own = begins(s::getExtra, s::putExtra, System.currentTimeMillis()); // the activity saves the game after this
-            if (own) note = "Lần mở này do app tự mở lại, không phải người chơi bấm: app không tự mở lại thêm lần nữa";
+            String tried = AgvnAutoFix.atLaunch(a, s, own);
+            note = !own ? tried : "Lần mở này do app tự mở lại, không phải người chơi bấm: app không tự mở lại thêm lần nữa"
+                    + (tried == null ? "" : ". " + tried);
         } catch (RuntimeException e) {
             Log.w("AGVN", "start not read", e);
         }
@@ -98,7 +102,7 @@ public final class AgvnAutoStart {
         Toast.makeText(a, on ? R.string.agvn_nc_auto_is_on : R.string.agvn_nc_auto_is_off, Toast.LENGTH_LONG).show();
     }
 
-    /** The line for the session's events, once; null for a start of the player's. */
+    /** The line for the session's events, once; null for a start of the player's that tries nothing. */
     static String takeNote() {
         String n = note;
         note = null;

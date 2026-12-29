@@ -77,6 +77,8 @@ public final class AgvnDoctorDialog {
         game.setAlpha(0.7f);
         box.addView(game);
         box.addView(text(a, f.cause(), 15, false));
+        String auto = AgvnAutoFix.plan(a, s, f, fixes, state); // what the app tried by itself, what the next "Chơi" tries
+        if (!auto.isEmpty()) box.addView(text(a, auto, 15, true));
         if (!fixes.isEmpty()) box.addView(text(a, a.getString(R.string.agvn_doctor_lead), 15, true));
         ScrollView scroll = new ScrollView(a);
         scroll.addView(box);
@@ -104,6 +106,16 @@ public final class AgvnDoctorDialog {
             TextView hint = text(a, a.getString(R.string.agvn_doctor_hint), 13, false);
             hint.setAlpha(0.7f);
             box.addView(hint);
+        }
+        if (AgvnAutoRules.planned(state) && AgvnAutoStart.on(s)) {
+            Button off = new Button(a);
+            off.setAllCaps(false);
+            off.setText(R.string.agvn_nc_auto_not_here);
+            off.setOnClickListener(v -> {
+                dialog.dismiss();
+                AgvnAutoStart.set(a, s, false);
+            });
+            box.addView(off);
         }
         dialog.show();
     }

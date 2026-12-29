@@ -32,8 +32,8 @@ public final class AgvnRepairDialog {
     public static void pick(Activity a, Shortcut s, Runnable restartGame) {
         if (a == null || s == null || a.isFinishing() || a.isDestroyed()) return;
         Properties state = AgvnGoodConfig.load(a, s);
-        if (!AgvnRepair.trying(state).isEmpty()) status(a, s, state, restartGame);
-        else symptoms(a, s, restartGame);
+        if (!AgvnRepair.trying(state).isEmpty() && !AgvnAutoRules.on(state)) status(a, s, state, restartGame);
+        else symptoms(a, s, restartGame); // the app judges a fix it tries by itself, and the player reported nothing yet
     }
 
     /** At the library: did the fix on trial help? Nothing when there is none any more. */
