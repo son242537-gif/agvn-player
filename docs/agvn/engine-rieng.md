@@ -309,7 +309,7 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **compileSdk:** AGVN giữ 35; mã SDL của Ren'Py 8.5.3 biên dịch được với SDK 35.
   - **APK:** nặng thêm 22,6 MB (556,8 MB so với 534,2 MB của 0.1.5).
 - **Thử máy:** cần 3 game Ren'Py 8 khác nhau.
-  1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước ghi "Cách chạy: Chạy nhẹ".
+  1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước, phần "Chi tiết", ghi "Cách chạy: Chạy nhẹ".
   2. Mỗi game:
      - mở game (lần đầu chờ app chuẩn bị Ren'Py);
      - chơi 10 phút, lưu, tải lại;
@@ -321,7 +321,7 @@ Anh Sơn quyết định ngày 02/10/2026:
   7. Hồi quy: game MV/MZ "Chạy nhẹ" và game Windows vẫn chạy như cũ.
   8. Màn "Giấy phép mã nguồn mở" có phần Ren'Py.
   9. Một game dựng bằng Ren'Py 8.6.2, bỏ tệp `.rpy` (`build.classify('game/**.rpy', None)`):
-     - bảng xem trước có câu "Game được làm bằng bản công cụ mới mà Chạy nhẹ chưa hỗ trợ, nên app chạy game bằng
+     - bảng xem trước, phần "Chi tiết", có câu "Game được làm bằng bản công cụ mới mà Chạy nhẹ chưa hỗ trợ, nên app chạy game bằng
        Windows"; bấm Chơi thì vào Windows và lên được menu; "Cách chạy" ghi cùng câu đó;
      - cũng game đó nhưng kèm đủ tệp `.rpy`: "Cách chạy: Chạy nhẹ", lên được menu.
   10. Một game có bản dịch tiếng Việt (`game/tl/vietnamese`) mà máy chưa mở lần nào, app để tiếng Việt: game hiện tiếng
@@ -486,7 +486,8 @@ Anh Sơn chốt ngày 02/10/2026:
     trước bản này vẫn chạy Windows; nhập lại (Cập nhật) để chuyển.
   - **Bản cho điện thoại (không có `.exe`, kiểu gói JoiPlay):** quét tự động và "Chọn thư mục khác" đều nhận được game
     RPG Maker XP/VX/VX Ace, MV/MZ, Tyrano và Ren'Py 8 không có `.exe`. Trong "Chọn thư mục khác", chạm vào
-    `index.html`, `Game.ini` hoặc file `.rgss*a` để thêm đúng game đó. Những game này chỉ chạy bằng Chạy nhẹ, nên menu
+    `index.html`, `Game.ini` hoặc file `.rgss*a` để thêm đúng game đó; trang lẻ, `.pck` và `.xp3` không kèm `.exe` cũng
+    thêm được (`AgvnFileGame`, xem [`tu-sua-loi.md`](./tu-sua-loi.md)). Những game này chỉ chạy bằng Chạy nhẹ, nên menu
     và hộp thoại lỗi không có mục "Chạy bằng Windows".
   - **Quét sâu hơn:** gốc bộ nhớ quét 3 tầng (`RPG/Việt hoá/Game`), AGVN, Download, Games và thư mục tự chọn 4 tầng.
   - **Máy yếu và trung bình:** bật bỏ khung hình (`frameSkip`): khi máy chậm hơn trọn một khung hình, mkxp-z bỏ vẽ khung
@@ -548,7 +549,7 @@ Anh Sơn chốt ngày 02/10/2026:
     - Icon của những game này là ô vuông giữa ảnh đó. Không có ảnh nào thì ảnh bìa vẽ chữ cái đầu của tên game, không vẽ
       icon mặc định của RPG Maker. Game đã nhập từ trước tự đổi ảnh bìa và icon một lần sau khi cập nhật app.
 - **Thử máy:** cần một game XP, một game VX, một game VX Ace (tốt nhất một game dùng nhạc MIDI và một game cần RTP).
-  1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước ghi "Cách chạy: Chạy nhẹ".
+  1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước, phần "Chi tiết", ghi "Cách chạy: Chạy nhẹ".
   2. Mỗi game:
      - mở game, nghe nhạc nền và tiếng động;
      - đi bằng D-pad, giữ "Chạy", mở menu bằng "Hủy"/"Menu (Esc)", xác nhận bằng "OK";
@@ -1182,7 +1183,7 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   `"window"`, hoặc cạnh đó có `nw.dll`, `nw_elf.dll`, `nw.pak`, `resources.pak`. Game cần Node thật ở lại Windows:
   `"node-main"`, `"bg-script"`, thư mục `node_modules`, addon `.node` (như greenworks của Steam). Trang nằm ở thư mục
   con (`www/index.html`) cũng ở lại Windows, vì thư mục game là gốc của trang. RPG Maker MV/MZ và Tyrano giữ cách cũ.
-- **Khi nào:** thêm game mới thì "Chạy nhẹ" (hộp xem trước ghi "Cách chạy: Chạy nhẹ"). Game đã thêm từ trước, chưa
+- **Khi nào:** thêm game mới thì "Chạy nhẹ" (hộp xem trước, phần "Chi tiết", ghi "Cách chạy: Chạy nhẹ"). Game đã thêm từ trước, chưa
   chọn cách chạy, được chuyển ở lần mở sau, như game Godot (`AgvnNwjsLight`); logcat có `NW.js page game … moves to
   Chạy nhẹ`. Game đã chọn "Chạy bằng Windows" giữ Windows. Game lỗi khi chạy nhẹ: "Tự sửa lỗi" và hộp hỏi khi game tắt
   có "Chạy bằng Windows" như các game HTML khác.
@@ -1212,7 +1213,7 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
 - **Thử máy:**
   1. Love My Back đã có trong thư viện (bản 0.1.41 trở về trước): mở game, game chạy trong "Chạy nhẹ" (thanh ⌨ ✎ 👁 ☰,
      không có Wine), vào được màn tiêu đề, có tiếng, chạm được. Thư viện ghi cách chạy "Chạy nhẹ".
-  2. Thêm lại Love My Back: hộp xem trước ghi "Cách chạy: Chạy nhẹ". Lưu ván, thoát, mở lại: ván còn.
+  2. Thêm lại Love My Back: hộp xem trước, phần "Chi tiết", ghi "Cách chạy: Chạy nhẹ". Lưu ván, thoát, mở lại: ván còn.
   3. "Tự sửa lỗi" → "Lỗi khác" có "Chạy bằng Windows"; chọn thì lần sau game chạy bằng Wine và giữ như vậy.
   4. Hồi quy: một game RPG Maker MV (Chạy nhẹ) và một game Tyrano vẫn chạy, save như cũ; game Windows khác (Unity,
      Unreal) không đổi cách chạy.

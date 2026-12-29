@@ -77,6 +77,24 @@ final class AgvnReimport {
     }
 
     /**
+     * The engine whose keys a game added now gets: {@code now}, but what its card was added with ({@code was}, "" for
+     * none; null for a new game) when only {@link AgvnNovelEngine} tells them apart. "Đổi file chạy" and "Cập nhật" on a
+     * game that ran well gave it other keys, and {@link #locale} another language, which nobody had asked for.
+     */
+    static GameExeResolver.Engine keysOf(String was, GameExeResolver.Engine now) {
+        return was != null && AgvnNovelEngine.is(now) && !AgvnNovelEngine.is(was) ? AgvnRunMode.engine(was) : now;
+    }
+
+    /**
+     * {@link AgvnLocale#forGame} for a game added now; {@code had}: the LC_ALL of its card, "" for none, null for a new game.
+     * One that runs without gets none for what its archives or its exe say: that is for games added since the app reads them.
+     */
+    static String locale(String had, AgvnProfile p, GameExeResolver.Engine engine, String folderName, String exe, String language) {
+        if (had == null || !had.isEmpty()) return AgvnLocale.forGame(p, engine, folderName, exe, language);
+        return AgvnLocale.forGame(p, AgvnNovelEngine.is(engine) ? GameExeResolver.Engine.UNKNOWN : engine, folderName, exe);
+    }
+
+    /**
      * What an entry with these {@code extras} gets from profile {@code p} on a phone of its strength, as
      * {@link AgvnGameImporter#applyProfile} writes it: a setting with the very value its former profile gives is not the
      * player's. Without the keys once the player picked them, without the screen, FPS and texture pool once they chose a

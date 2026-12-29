@@ -163,6 +163,7 @@ private data class ShortcutCategoryItemV2(val key: String, @StringRes val label:
 private class ShortcutEditorStateV2(val shortcut: Shortcut) {
     val container: Container = shortcut.container
     val arm64 = container.getWineVersion().contains("arm64ec", true)
+    var close: () -> Unit = {} // AGVN: for a change that writes the game's card anew
 
     var name by mutableStateOf(shortcut.name)
     var screen by mutableStateOf(normalizeResolution(shortcut.getExtra("screenSize", container.getScreenSize())))
@@ -486,6 +487,7 @@ internal fun ShortcutEditorV2(fragment: Fragment, shortcut: Shortcut, close: () 
         }
     }
 
+    state.close = close
     var card by remember { mutableStateOf(shortcut) } // AGVN: another one once the game went to another environment
     DisposableEffect(Unit) { // AGVN: the name typed counts however this closes; with Back it was lost
         onDispose {
@@ -683,6 +685,7 @@ private fun ShortcutCategoryV2(
     when (category) {
         "Chung" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             SettingsCard { SettingText(stringResource(R.string.agvn_ui_library_name), s.name) { s.name = it } }
+            com.winlator.cmod.agvn.AgvnExeRow(s.shortcut) { s.close() }
             SettingsCard {
                 val currentLabel = environmentLabel(s.container)
                 if (containers.size > 1) {

@@ -138,7 +138,7 @@ thì cách này ở lại. Test: `AgvnAutoFixTest` (thử, giữ, trả lại, v
 | Hết bộ nhớ đồ họa / hết RAM | DXVK, Unity, Unreal báo hết bộ nhớ; DXVK không gắn được bộ nhớ cho texture (`Failed to bind device memory`, xem ví dụ Boxman bên dưới) | Hạ Đồ họa. Hết bộ nhớ đồ họa trên máy Mali còn có "Nén lại ảnh của game" (`bcn-astc`), "Đổi cách giải nén ảnh" (`bcn-cpu`) và đổi sang DXVK Sarek (khi có). Từ lần mở sau, game tự tiết kiệm RAM như Siêu nhẹ (`giam-ram.md`) |
 | GPU hết bộ nhớ dựng hình (bản 0.1.30) | Driver Mali báo `GROUP_ERROR_TILER_HEAP_OOM` từ 20 lần trong một phiên, khi game đang chạy (xem ví dụ Thanh Âm Mùa Hạ bên dưới) | Hỏi ngay trên thanh trong game: hạ Đồ họa. Từ lần mở sau, game tự tiết kiệm RAM như Siêu nhẹ. Phiên đó không được tính là chạy tốt |
 | File game hỏng | Unity: `is corrupted` | Gửi nhật ký (cần chép lại game) |
-| Không tìm thấy file của game | Hộp "File not found." của Wine: file chạy của game, hoặc file game cần, không còn ở chỗ cũ (thư mục game bị đổi tên, chuyển hay xoá) | Gửi nhật ký (cần chép lại thư mục game, thêm lại game) |
+| Không tìm thấy file của game | Hộp "File not found." của Wine: file chạy của game, hoặc file game cần, không còn ở chỗ cũ. File chạy không còn thì từ 29/12/2026 app báo ngay lúc bấm "Chơi", chưa mở Wine (`AgvnGamePlace`) | Gửi nhật ký (cần chép lại game, hoặc "Trỏ lại thư mục" nếu thư mục game đã được đổi tên hay dời) |
 | Game không mở được thư viện DLL của nó (bản 0.1.42) | Hộp "No access to memory location." của Wine (dòng `MSGBOX_OnInit`, có cả khi tắt nhật ký Wine). Ca đầu, 14/10/2026: game RPG Maker VX Ace ở `Download`, Proton 10 + FEX. `DllMain` của `RGSS301.dll` gặp lỗi truy cập bộ nhớ, ngay sau dòng `noexec filesystem, mapped … without PROT_EXEC`. Xem "DLL ở bộ nhớ chung" bên dưới | Chạy nhẹ (game RPG Maker XP/VX/VX Ace), chạy phần 32-bit bằng WOWBox64, chạy bằng Wine cũ (Proton 9), gửi nhật ký |
 | File chạy của game không đúng định dạng | Hộp "Bad EXE format" của Wine: file được mở không phải chương trình Windows mà Wine chạy được (file hỏng hoặc chép chưa xong, chương trình 16-bit hay DOS, không phải file chạy của game). Trước đây app chỉ báo "Game tắt ngay sau khi mở" | Gửi nhật ký (cần chép lại game, hoặc thêm lại game bằng đúng file chạy) |
 | Game Unity crash rồi đứng hình | Unity tự bắt crash nên Wine không thấy gì: nhật ký Unity (`Player.log`) có `Crash!!!` và "A crash has been intercepted by the crash handler". App đọc nhật ký này cả lúc game đang chạy (xem ví dụ Become A Vtuber bên dưới) | Giả lập CPU ổn định hơn, vẽ bằng một luồng, Wine cũ (Proton 9), đổi DXVK, đổi driver, về cấu hình gốc, gửi nhật ký |
@@ -1055,7 +1055,7 @@ bình thường. Wine không thiếu độ phân giải: trong màn nền ảo, 
 - Nếu không: cỡ đầu tiên trong 640×480, 800×600, 1024×768, 1280×1024, 1600×1200, 1920×1440, 2560×1920 có chiều ngang
   không nhỏ hơn game và chiều dọc hơn game ít nhất 64 điểm ảnh (chỗ cho thanh tiêu đề, thanh menu và viền cửa sổ). Ví
   dụ: game 1280×720 hoặc 1280×960 → 1280×1024; 800×600 → 1024×768; 1024×768 → 1280×1024; 1600×900 → 1600×1200.
-- Áp dụng khi thêm game (hộp xem trước ghi "Độ phân giải: 1280x1024 (lớn hơn khổ game, để game chạy trong cửa sổ,
+- Áp dụng khi thêm game (hộp xem trước, phần "Chi tiết", ghi "Độ phân giải: 1280x1024 (lớn hơn khổ game, để game chạy trong cửa sổ,
   không treo màn đen)"), khi đổi mức "Đồ họa" (và cách sửa "Đổi Đồ họa sang …"), và mỗi lần mở game: lối tắt cũ đang để
   màn hình bằng khổ game được nâng lên và lưu lại (`adb logcat -s AGVN`: `KiriKiri game 1280x720: screen 1280x720 ->
   1280x1024`).
@@ -1167,8 +1167,9 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
     ở đó dùng chung luôn, như cài bản mới trên PC. Save nằm trong thư mục game cũ (RPG Maker, Ren'Py, KiriKiri...,
     `agvn-page-save.json` của game Tyrano, NW.js, Electron) và
     save Ren'Py 6/7 Chạy nhẹ trong thư mục của app được chép sang chỗ của bản mới, nhưng chỉ khi chỗ đó ở bản mới
-    chưa có save nào; save của bản mới không bao giờ bị ghi đè. Thông báo sau khi thêm: "Đây là bản mới của …: game
-    dùng chung save với bản cũ." Save được chép bằng `AgvnSaveCopy`: so đủ dung lượng từng file, giữ ngày giờ của nó
+    chưa có save nào; save của bản mới không bao giờ bị ghi đè. Thêm xong, app nói đúng chuyện đã xảy ra với save: hai
+    bản dùng chung, đã chép sang, hay còn nằm ở bản cũ (bản mới có sẵn save riêng) kèm cách chuyển, để người chơi không
+    xóa bản cũ rồi mất save. Save được chép bằng `AgvnSaveCopy`: so đủ dung lượng từng file, giữ ngày giờ của nó
     (nhiều game mở "Chơi tiếp" theo file mới nhất), và chép không đủ thì không để lại file nào ở bản mới, app báo để
     người chơi chuyển lại bằng "Xuất save".
   - Cùng game: trùng tên file exe, và với Unity thì trùng hãng và tên game trong `app.info` (Unity lưu save theo hai tên
@@ -1475,7 +1476,7 @@ Từ 29/12/2026 kết quả ghi ở [`phieu-thu-may.md`](./phieu-thu-may.md), ph
 - [ ] Bản 0.1.41, game DXVK mở chậm (như Legend Cleaner lần đầu): dòng "Đang khởi động" mất trong vài giây sau khi
       game vào menu. Thoát game: `su-kien.txt` có `Phút cuối của game … FPS` gần mức FPS của HUD, không có "không vẽ
       khung nào" khi game vẫn chạy.
-- [ ] Thêm một game KiriKiri 1280×720 (máy nào cũng vậy): hộp xem trước ghi "Độ phân giải: 1280x1024 (lớn hơn khổ game,
+- [ ] Thêm một game KiriKiri 1280×720 (máy nào cũng vậy): hộp xem trước, phần "Chi tiết", ghi "Độ phân giải: 1280x1024 (lớn hơn khổ game,
       …)"; `adb logcat -s AGVN` có `KiriKiri game size 1280x720 (data.xp3>system/Config.tjs)`. Vào game: không có dòng
       `DDSCL_ALLOWREBOOT` trong nhật ký Wine, plugin nạp ở `first.ks` có trong nhật ký, game vẽ hình trong cửa sổ, và
       vài giây sau khung game được phóng vừa màn hình điện thoại (thanh "Khung game nhỏ hơn màn hình"), không còn viền
@@ -2849,6 +2850,27 @@ cách nhận engine lúc thêm game.
      còn engine KIRIKIRI. `moi-truong.txt` không còn `LC_ALL=ja_JP.UTF-8`.
   2. Hồi quy: một game KiriKiri thật vẫn ghi engine KIRIKIRI, vẫn chạy tiếng Nhật, vẫn vừa khung hình.
 
+## Game truyện Nhật của tám engine nữa: nhận ra và đặt sẵn tiếng Nhật (29/12/2026)
+
+- **Trước đó:** BGI (Ethornell), CatSystem2, YU-RIS, Majiro, Artemis, RealLive, AliceSoft và LiveMaker đều là "không rõ
+  loại". Chữ ra rác tới khi người chơi tự đặt tiếng Nhật, phím là của game PC, thư mục không có `.dll` thì "Thêm game"
+  không liệt kê.
+- **Nay (`AgvnNovelEngine`):** nhận bằng mấy byte đầu của tệp dữ liệu, không bằng tên tệp, vì `.arc`, `.int`, `.dat` thì
+  game nào cũng có thể có. Riêng RealLive cần đủ `Gameexe.ini` và `Seen.txt`; AliceSoft có thể chỉ cần `System40.ini`
+  hay `AliceStart.ini`. Game nhận ra thì có bộ phím đọc truyện, tiếng Nhật, và "Save của game" lấy thư mục `savedata`,
+  `save` hay `UserData` trong thư mục game khi có.
+- **Ngôn ngữ của exe (`AgvnExeLanguage`):** đọc trong menu, hộp thoại, bảng chữ và phần phiên bản của exe. Exe tiếng Trung
+  hay tiếng Hàn thì tám engine trên không bị đặt tiếng Nhật. Game "không rõ loại" mà exe chỉ có tiếng Nhật (và tiếng
+  Anh) thì được đặt tiếng Nhật. Engine đã biết khác (RPG Maker, Unity...) không theo mục này.
+- **Chỉ cho game mới thêm:** `GameExeResolver.detectEngine`, thứ được hỏi lại lúc mở game, vẫn trả "không rõ". Game đã có
+  trong thư viện giữ nguyên ngôn ngữ và bộ phím, cả khi bấm "Cập nhật" hay "Đổi file chạy"; chữ ra rác thì đặt "Ngôn ngữ"
+  trong cài đặt của game, hoặc xóa mục rồi thêm lại. Đặt nhầm thì đường về là "Ngôn ngữ" trong cài đặt của game,
+  hoặc `"locale": ""` trong hồ sơ.
+- **Bộ công cụ PC** nhận giống app (`agvn_profile_lib.py`, `_novel_engine`), trừ ngôn ngữ của exe.
+- **Test:** `AgvnNovelEngineTest`, `test_toolkit.py`. Chưa có game thật nào của tám engine được thử.
+- **Thử máy:** mỗi engine một game thật: "Thêm game" → "Chi tiết" ghi tiếng Nhật và phím đọc truyện → chữ trong game
+  đúng, lưu rồi mở lại còn save, "Save của game" thấy save.
+
 ## Game Electron đứng hình: chạy trang của game bằng "Chạy nhẹ" (bản 0.1.69)
 
 Cùng báo cáo ngày 26/10/2026. Qua Windows, Chromium của Electron đứng ở trang đầu trên máy mạnh nhất đã thử, và chưa
@@ -3197,6 +3219,16 @@ Báo cáo ngày 27/10/2026 (Xiaomi 2510DPC44G và POCO F8 Pro, Snapdragon 8 Elit
     làm cho cả hai cách đổi (`AgvnRename`). Tên đã có game khác dùng thì app báo và giữ tên cũ.
   - File còn nhưng mất dòng chạy (`Exec`) thì thư viện mời "Chọn lại tệp chạy" bằng màn chọn thư mục của "Thêm game", rồi
     ghi lại đúng mục đó, trong đúng container đó (`AgvnPickProgram`).
+  - Bấm "Chơi" mà game không còn ở chỗ ghi trong mục của nó thì app nói rõ: thẻ nhớ chưa cắm, thư mục đã dời hay đổi tên,
+    hoặc mất tệp chạy (`AgvnGamePlace`). Trước đó Wine vẫn chạy: màn đen rồi tắt. Chỉ xét game trên bộ nhớ chung
+    (`/storage`), game cài trong ổ C: thì chạy như cũ.
+  - "Trỏ lại thư mục" (hộp trên, hoặc trang game → "Nâng cao", `AgvnMovedGame`): người chơi mở chỗ mới, app tìm game ở đó
+    và trong các thư mục con, rồi chỉ đổi đường dẫn trong mục cũ (`AgvnMovedCard`), nên phím (cả phím "Chạy nhẹ", nhớ theo thư mục), đồ họa, driver còn đủ. App
+    ghi cỡ của tệp chạy và của tệp dữ liệu lớn nhất lúc thêm game và mỗi lần chơi (`AgvnGameMark`): cả hai còn khớp thì
+    trỏ ngay, khớp một nửa hoặc chưa từng ghi thì hỏi, không khớp gì thì coi là game khác. Riêng tệp chạy không đủ: mọi
+    game RPG Maker VX Ace có chung một `Game.exe`.
+  - Save của Ren'Py 6/7 trên "Chạy nhẹ" (`AGVN-Player/renpy/<tên thư mục>`) được chép theo tên mới. Game chạy bằng trang
+    web (trừ RPG Maker MV/MZ) giữ save theo tên thư mục nên app nhắc khi tên đã đổi.
 - **Tham số chạy và biến môi trường (lỗi 3 của báo cáo):**
   - Đường đi đã kiểm: "Tham số chạy" trong cài đặt game (`execArgs`) → lệnh Wine (`getWineStartCommand`) →
     `agvn-winhandler.exe` chuyển từng tham số cho game, mỗi tham số trong ngoặc kép.
@@ -3218,8 +3250,8 @@ Báo cáo ngày 27/10/2026 (Xiaomi 2510DPC44G và POCO F8 Pro, Snapdragon 8 Elit
     lúc hình lệch, để có danh sách cửa sổ với vị trí và cỡ.
   - **SELinux chặn chạy `D3DCompiler_47.dll` nằm trên bộ nhớ chung** (`avc: denied { execute } … dev="fuse"`). Chưa
     đổi, vì với Proton 10 game đã chạy được.
-- **Test:** `AgvnStartContainerTest`; `AgvnStartCardTest`; `AgvnRenameTest`; `AgvnDoctorTest` và `AgvnRepairTest` (thứ
-  tự nút).
+- **Test:** `AgvnStartContainerTest`; `AgvnStartCardTest`; `AgvnGamePlaceTest`; `AgvnGameMarkTest`; `AgvnMovedGameTest`;
+  `AgvnRenameTest`; `AgvnDoctorTest` và `AgvnRepairTest` (thứ tự nút).
 - **Thử máy:**
   1. Game Electron của báo cáo trên Proton 9, đứng ở trang đầu rồi thoát: "Tự sửa lỗi" có "Chạy bằng Wine mới (Proton
      10)" đứng đầu. Bấm vào thì hộp cài Wine mới hiện ra (lần đầu), rồi game mở bằng Proton 10.
@@ -3586,7 +3618,11 @@ Báo cáo ngày 03/11/2026 (POCO F8 Pro, app 0.1.74).
     - Game được thêm với exe giữ chỗ `Game.exe`, không bao giờ chạy, và không có "Chạy bằng Windows".
     - "Thêm game" tìm thấy thư mục này dù không có hồ sơ (`AgvnGameScanner.isGameDir`).
     - Danh sách ghi loại "HTML" (`AgvnImportEntry.engineLabel`).
-  - Thư mục chỉ có `index.html` (không có `package.json`) vẫn không phải game, như trước.
+  - Thư mục chỉ có `index.html` (không có `package.json`): quét tự động vẫn không coi là game, vì có thể chỉ là một trang
+    hướng dẫn. Từ 29/12/2026, người chơi tự chạm vào tệp trong "Chọn thư mục khác" thì thêm được: trang `.html` (truyện
+    Twine tên gì cũng được), gói Godot `.pck`, `.xp3` của KiriKiri không kèm `.exe` (`AgvnFileGame`). Mục trong thư viện
+    mở đúng tệp đó và chỉ có "Chạy nhẹ"; tệp bị khoá hay loại app chưa đọc được thì app nói rõ và không thêm. Thư mục có
+    game thì chạm vào `index.html`, `.pck`, `.xp3` vẫn là game của thư mục đó, trừ thư mục chung như Download.
   - Người báo lỗi đang vá tạm phía game bằng một file `Game.exe` giữ chỗ cộng `"exe": "Game.exe"`. Cách đó vẫn chạy,
     nhưng từ bản này không cần nữa.
 - **Tên game có ký tự không đặt được trong tên file:**
@@ -5308,8 +5344,25 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   Android (APK/OBB; có đúng một APK thì có nút "Cài APK" mở trình cài của Android), tệp nén lồng bên trong (đề nghị
   giải tiếp, thử mật khẩu ngoài trước, xoá thư mục ngoài khi xong), bản macOS/Linux, còn lại là hộp "Không thấy game".
 - **Trùng game** (`AgvnImportTwin`): bấm "Thêm" mà cùng game đã có ở thư mục khác (`AgvnGameVersions`) thì hỏi một
-  lần: Thêm cả hai / Xem bản đã có / Hủy. Thêm lại đúng thư mục cũ không hỏi. Có thể nhận nhầm hai game khác nhau
-  cùng tên thư mục và tên exe, nên lời hỏi là "Có vẻ…" và nêu cả hai đường dẫn.
+  lần: Đây là bản mới / Thêm cả hai / Hủy. Thêm lại đúng thư mục cũ không hỏi. Có thể nhận nhầm hai game khác nhau
+  cùng tên thư mục và tên exe, nên lời hỏi là "Có vẻ…" và nêu cả hai đường dẫn. Game của mục cũ không còn ở chỗ đã ghi thì
+  nút đầu là "Dùng lại mục cũ": mục đó trỏ sang thư mục đang thêm (`AgvnMovedGame`), không thêm mục mới.
+- **"Đây là bản mới"** (`AgvnNewVersion`): chỉ khi người chơi bấm. Ngoài save như trước, mục mới nhận của mục cũ: cài đặt
+  người chơi đã chỉnh (theo luật của `AgvnReimport`, thứ hồ sơ cũ cho thì theo hồ sơ mới), bộ phím, phím "Chạy nhẹ" (nhớ theo
+  thư mục), ảnh bìa và biểu tượng người chơi tự đặt, dấu yêu thích, giờ chơi, và "Chạy bằng Windows" nếu bản cũ đang để vậy.
+  Hồ sơ, biểu tượng lấy từ exe và ảnh app tự làm là của bản mới. Mục cũ giữ nguyên.
+  - Khi bản mới đã chạy tốt (Windows: có cấu hình tốt trong `AgvnGoodConfig`; "Chạy nhẹ": phiên cuối thoát bình thường, không
+    lỗi, đã chơi từ 2 phút), về thư viện app hỏi **một lần** có xóa bản cũ không (`AgvnOldVersion`, chờ trong
+    `files/agvn/new-versions.properties`).
+  - Chỉ đề nghị xóa thư mục khi trong đó chỉ có game này (`AgvnOldFolder.alone`): không phải Download, Games hay gốc bộ nhớ,
+    không có ảnh riêng của người chơi, không chứa hoặc nằm trong thư mục của mục khác. Còn lại chỉ đề nghị bỏ mục khỏi thư viện.
+    Save nằm trong thư mục được nén ra `AGVN-Player/Saves` trước; nén không được thì không xóa gì. Engine nào cũng tìm
+    thêm theo tên (`save`, `savedata`, `UserData`, `*.sav`..., sâu 3 cấp), vì mục cũ có thể thuộc engine app không biết. Không
+    thấy save nào ở đâu cả thì cũng chỉ đề nghị bỏ mục: save duy nhất có thể nằm trong thư mục dưới tên lạ.
+  - Không thấy save cũ để chép thì hộp "Đã thêm" nói rõ và nhắc đừng xóa bản cũ khi chưa chắc.
+  - Game lưu trong trình duyệt của app: save theo sang khi nhánh "web" (save trang thành tệp) đã gộp.
+  - **Test:** `AgvnNewVersionTest`. **Thử máy:** hai bản của một game mẫu, bản cũ đã đổi độ phân giải, phím, ảnh bìa và có save;
+    thêm bản mới → "Đây là bản mới" → đủ các thứ trên và save; chơi rồi thoát → hộp "Xóa bản cũ?" hiện một lần.
 - **Test:** `AgvnUriPathTest`, `AgvnUnpackSeriesTest`, `AgvnUnpackSeriesRarTest`, `AgvnUnpackedKindTest` (771 bài, 2
   bỏ qua). Chưa kiểm: các intent filter và việc đổi địa chỉ trên máy thật, hộp thoại, nút "Cài APK".
 - **Thử máy:**
@@ -5342,13 +5395,22 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   - `AgvnScreenFit` nhớ cỡ cửa sổ của lựa chọn (`agvnFitWindow`); cửa sổ lệch quá 10% so với cửa sổ đã từ chối là cửa
     sổ khác và được xét lại (`AgvnFitMath.otherWindow`). Lựa chọn cũ không có cỡ cửa sổ thì giữ nguyên.
 - **Không làm:** mục game đã thêm bằng `BootStrap.exe` mà không có hồ sơ ghi `exe` vẫn chạy BootStrap (không tự đổi
-  tệp chạy của game đang mở được); thêm lại game hoặc ghi `exe` vào hồ sơ. Không đặt `SkipBootStrap` trong registry.
-- **Test:** `AgvnProfileExeTest` (774 bài, 2 bỏ qua).
+  tệp chạy của game đang mở được); dùng "Đổi file chạy", hoặc ghi `exe` vào hồ sơ. Không đặt `SkipBootStrap` trong
+  registry.
+- **"Đổi file chạy" (29/12/2026, `AgvnExePick`):** thư mục có nhiều `.exe` thì phần "Chi tiết" của màn xem trước có
+  nút này, và trang "Chung" trong cài đặt của game có dòng "File chạy" với nút "Đổi". Danh sách ghi rõ tệp app tự
+  chọn, chọn lại tệp đó là về như cũ (kể cả "Chạy nhẹ"). Mục game nhớ tệp đã đổi (`agvnExeChosen`): "Cập nhật" giữ
+  nguyên, hồ sơ ghi `exe` khác cũng không đổi lại; game chạy bằng Windows, vì "Chạy nhẹ" đi theo thư mục chứ không
+  theo tệp. Tệp đã đổi mà mất thì app tự chọn lại. Game Unreal và thư mục nhiều game (mỗi game một mục) không có nút
+  này.
+- **Test:** `AgvnProfileExeTest` (774 bài, 2 bỏ qua); `AgvnExeChoiceTest`.
 - **Thử máy:**
   1. Mục Oppai Spy Gakuen đang chạy BootStrap, hồ sơ có `"exe": "hspy.exe"`: mở game vào thẳng game; `su-kien.txt` có
      dòng "Chạy file game chính: hspy.exe thay cho BootStrap.exe (theo exe trong agvn-profile.json)".
-  2. Xoá mục, bỏ `exe` khỏi hồ sơ, thêm lại: màn xem trước ghi tệp chạy `hspy.exe`.
-  3. Bản game không có đoạn `default.tjs` tự phóng: cửa sổ game được "Vừa màn hình" phóng kín sau khoảng 3 giây.
+  2. Xoá mục, bỏ `exe` khỏi hồ sơ, thêm lại: màn xem trước, phần "Chi tiết", ghi tệp chạy `hspy.exe`.
+  3. "Chi tiết" ở màn xem trước đó có nút "Đổi file chạy": chọn `BootStrap.exe`, thêm, mở: ra menu của hãng. Vào cài đặt của game →
+     "File chạy" → "Đổi" → tệp có ghi "app tự chọn" → "Cập nhật": game mở thẳng như trước. Thử cả khi cầm ngang máy.
+  4. Bản game không có đoạn `default.tjs` tự phóng: cửa sổ game được "Vừa màn hình" phóng kín sau khoảng 3 giây.
 
 ## "Thêm từ tệp nén" ngay ở thư viện (bản 0.1.103)
 
@@ -5357,8 +5419,42 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   và "Thêm từ tệp nén (ZIP, RAR, 7z)" (`AgvnImportDialog.showArchive` → `AgvnAddGameHost.show(activity, true)`: mở
   thẳng trình chọn tệp nén ở Download). Thư viện trống có thêm ô "Thêm từ tệp nén". Nút cuối màn "Thêm game" giữ nguyên.
 - **Đánh đổi:** thêm game từ thư mục giờ là hai lần bấm ("+" rồi chọn) thay vì một.
-- **Thử máy:** "+" → hai dòng; dòng hai mở trình chọn ở Download, chọn tệp thì giải nén; Back ở trình chọn về danh
-  sách "Thêm game". Thư viện trống: ba ô, ô giữa là tệp nén. Chưa cấp quyền tệp: hỏi quyền trước.
+- **Thêm xong (29/12/2026, `AgvnAdded`):** game mới có hộp "Đã thêm…" với "Chơi ngay" (mở luôn, như bấm "Chơi" ở thư
+  viện), "Thêm game khác" (màn "Thêm game" ở lại, danh sách vừa quét giữ nguyên, game vừa thêm sang "Đã có trong thư
+  viện") và "Đóng" (về thư viện như trước). "Cập nhật" game đã có thì vẫn chỉ báo một dòng rồi về thư viện.
+- **"Thêm tất cả" (29/12/2026, `AgvnAddAll`):** ở dòng "Chưa thêm" khi có từ hai game app đã nhận chắc: biết engine, có hồ
+  sơ, hoặc là game web "Chạy nhẹ" được. Hỏi một lần, kể tên từng game, rồi thêm lần lượt theo mức máy đang chọn. Để lại
+  trong danh sách, chạm từng game mới thêm: hai bản hay hai phiên bản của một game (cùng tên bỏ số phiên bản, hoặc Unity
+  cùng hãng và tên), game đã có trong thư viện hay vừa dời chỗ, thiếu tệp, hồ sơ có mục sai, thư mục nhiều game, engine lạ. Game nào
+  thêm hỏng thì bỏ qua, cuối cùng kể tên.
+- **Màn xem trước (29/12/2026, `AgvnImportDetails`):** hình của game, tên, chỗ để, điều cần biết (máy đang ít RAM trống, máy
+  có chơi được không, tệp cấu hình ghi sai) và nút "Thêm" (trước là "Nhập"). Mức máy, tệp chạy, FPS, độ phân giải, bộ phím,
+  cách chạy cùng nút "Đổi mức" và "Đổi file chạy" nằm trong "Chi tiết"; đóng "Chi tiết" thì màn xem trước vẫn còn đó.
+- **Thiếu tệp, nói ngay lúc thêm (29/12/2026, `AgvnGameMissing`):** màn xem trước kể tệp thiếu, rỗng hay toàn byte 0 mà
+  engine không mở game được nếu không có: `level0` và `globalgamemanagers` của Unity, `Content` và cặp `.utoc`/`.ucas` của
+  Unreal, tệp `Scripts=` ghi trong `Game.ini`, `RPG_RT.lmt`, `first.ks` của Tyrano, các gói `.rpa .xp3 .wolf .pck .nsa`…, kèm
+  những gì app vẫn soát lúc mở game (exe và dll bị cụt, `lib/` của Ren'Py, tệp chính của RPG Maker MV/MZ). Chỉ nhắc, vẫn thêm
+  được; "Thêm tất cả" để game đó lại trong danh sách. Tệp nào engine không chắc chắn cần thì không kể.
+- **Bộ cài (29/12/2026, `AgvnInstaller`):** thư mục hay tệp nén chỉ có `setup.exe`, `.msi` hoặc bộ cài Inno Setup, NSIS, WiX
+  mang tên khác (nhận bằng dấu bộ cài để lại trong exe): app nói đó là bộ cài và hai cách (cài trên PC rồi chép thư mục sang,
+  hoặc tải bản đã cài sẵn). Trong danh sách, thư mục như vậy ở nhóm "app chưa nhận ra là game", ghi "Bộ cài, chưa phải
+  game". Còn một tệp chạy khác trong đó hay trong thư mục con thì không coi là bộ cài. Tự chọn `setup.exe` vẫn thêm được
+  như trước, màn xem trước nhắc thêm đoạn này. NSIS cũng dùng để gói cả game vào một `.exe` chạy thẳng, nên tệp NSIS không
+  mang tên setup/install thì hộp đó có thêm nút "Vẫn thêm" (`AgvnInstaller.mayRun`).
+- **Không thêm được (29/12/2026, `AgvnProfileException.say`):** hộp "Chưa thêm được game" nói một trong bốn việc, đủ 6 thứ
+  tiếng: không có tệp chạy, tệp chạy đã mất, tên thư mục có chữ "wine" rồi dấu cách, tệp `agvn-profile.json` ghi sai. Lý do
+  đúng từng chữ (khoá nào, giá trị nào) chỉ vào nhật ký. Trước đó lỗi gì cũng mang tên "Profile game không hợp lệ".
+- **Test:** `AgvnAddAllTest` (10 thư mục giả; các loại để lại); `AgvnImportWordsTest`; `AgvnGameMissingTest`; `AgvnInstallerTest`.
+- **Thử máy:** màn xem trước của một game Unity, một game RPG Maker MV: có hình, chữ không bị cắt ở 6 thứ tiếng, cả
+  khi cầm ngang. "Chi tiết" → "Đổi mức": màn xem trước mở lại theo mức mới. Xoá `level0` của game Unity rồi thêm: có
+  dòng "Game có vẻ bị thiếu hoặc hỏng tệp"; vài game đang chơi tốt thì không có dòng đó. Tệp nén chỉ có `setup.exe` và
+  `data1.cab`: giải nén xong hộp nói là bộ cài; "Thêm game" có dòng "Bộ cài, chưa phải game", chạm vào thấy đúng hộp
+  đó. "+" → hai dòng; dòng hai mở trình chọn ở Download, chọn tệp thì giải nén; Back ở trình chọn về danh sách "Thêm
+  game". Thư viện trống: ba ô, ô giữa là tệp nén. Chưa cấp quyền tệp: hỏi quyền trước.
+  1. Thêm một game mới: "Chơi ngay" mở game; thoát game thấy nó trong thư viện. Thêm game nữa, "Thêm game khác": danh
+     sách ở nguyên chỗ, không quét lại; Back về thư viện có đủ hai game.
+  2. Ba thư mục game khác nhau và hai bản của một game: "Thêm tất cả" kể ba game, nói để lại hai. Bấm "Thêm", tắt màn hình
+     lúc đang thêm rồi mở lại: hộp kết quả còn đó, app không văng, thư viện có ba game chơi được.
 
 ## "Chạy nhẹ": video MP4 đọc lỗi, game RPG Maker MV đứng ở "Now Loading" (bản 0.1.104)
 

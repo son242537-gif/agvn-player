@@ -116,7 +116,7 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 ## 10. KiriKiri
 
 1. "Cách chạy" → "Chạy nhẹ", rồi các bước ở `kirikiri.md`. Chưa có kết quả máy nào.
-2. Chạy bằng Windows, thêm mới một game 1280×720: hộp xem trước ghi "Độ phân giải: 1280x1024", hình được phóng vừa màn hình.
+2. Chạy bằng Windows, thêm mới một game 1280×720: hộp xem trước, phần "Chi tiết", ghi "Độ phân giải: 1280x1024", hình được phóng vừa màn hình.
 3. Game đen mãi lúc mở: chừng 30 giây sau có "Đổi màn hình game thành 1280×1024". Bấm, mở lại: có hình.
 4. Phim không phát: "Phim trong game không phát được" có "Bỏ qua phim" và "Chạy lại bằng Wine mới", thử cả hai.
 

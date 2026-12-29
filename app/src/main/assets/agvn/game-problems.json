@@ -241,7 +241,7 @@
     { "id": "file-not-found",
       "lines": ["MSGBOX_OnInit L\"File not found\\."],
       "title": "Không tìm thấy file của game",
-      "cause": "Wine báo \"File not found.\": file chạy của game, hoặc một file game cần, không còn ở chỗ cũ. Nếu bạn vừa đổi tên, chuyển hay xoá thư mục game, hãy chép lại thư mục đó rồi thêm lại game vào thư viện.",
+      "cause": "Wine báo \"File not found.\": file chạy của game, hoặc một file game cần, không còn ở chỗ cũ. Nếu bạn vừa đổi tên hay chuyển thư mục game, hãy mở trang chi tiết của game, chọn \"Nâng cao\" rồi \"Trỏ lại thư mục\". Nếu thư mục đã bị xoá hoặc thiếu file, hãy chép lại game vào đúng chỗ cũ.",
       "fixes": ["send-logs"] },
     { "id": "dll-no-access",
       "when": [],

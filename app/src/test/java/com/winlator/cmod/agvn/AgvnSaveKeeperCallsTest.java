@@ -55,6 +55,8 @@ public class AgvnSaveKeeperCallsTest {
         Files.write(card.toPath(), "[Desktop Entry]\nExec=wine x\n\n[Extra Data]\nuuid=a\n".getBytes(StandardCharsets.UTF_8));
         assertEquals(0, AgvnHtmlGame.containerIdIn(card));
         assertEquals(1, AgvnStartContainer.owner(new File[]{folder.newFolder("xuser-1", "Desktop"), desktop}, card));
+        assertTrue("a link on the way", AgvnRelaunch.sameFolder(desktop, new File(folder.getRoot(), "xuser-1/../xuser-2/Desktop")));
+        assertFalse(AgvnRelaunch.sameFolder(desktop, new File(folder.getRoot(), "xuser-1/Desktop")));
     }
 
     @Test

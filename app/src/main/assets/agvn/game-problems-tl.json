@@ -174,7 +174,7 @@
     },
     "file-not-found": {
       "title": "Hindi makita ang file ng game",
-      "cause": "Sabi ng Wine, \"File not found.\": wala na sa dating lugar ang executable ng game, o ang isang file na kailangan ng game. Kung kakapalit mo lang ng pangalan, inilipat o binura ang folder ng game, kopyahin ulit ang folder na iyon at idagdag ulit ang game sa library."
+      "cause": "Sabi ng Wine, \"File not found.\": wala na sa dating lugar ang executable ng game, o ang isang file na kailangan ng game. Kung kakapalit mo lang ng pangalan o inilipat ang folder ng game, buksan ang page ng mga detalye ng game, piliin ang \"Advanced\", saka ang \"Ituro ulit ang folder\". Kung nabura ang folder o may kulang na file, kopyahin ulit ang game sa dating lugar."
     },
     "dll-no-access": {
       "title": "Hindi mabuksan ng game ang sarili nitong DLL library",
