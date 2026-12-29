@@ -137,6 +137,17 @@ public class AgvnAddAllTest {
         assertNull("the rows on the screen are not changed under it", a.existing);
     }
 
+    /** The library cannot be opened while the app is out of sight, where such work may well end: that closed the app. */
+    @Test
+    public void whatEndsInTheBackgroundOpensNoLibraryThere() throws Exception {
+        for (String name : new String[]{"AgvnImportDialog", "AgvnMovedGame"}) {
+            String code = AgvnGamePlaceTest.read(name);
+            assertTrue(name, code.contains("AgvnProfileUpdate.reload(a"));
+            assertFalse(name, code.contains("navigateToMainDestination"));
+        }
+        assertTrue(AgvnGamePlaceTest.read("AgvnProfileUpdate").contains("isStateSaved()) return false;"));
+    }
+
     private static AgvnImportEntry row(String dir, AgvnLibraryIndex.Existing existing) {
         File folder = new File(dir);
         return new AgvnImportEntry(folder, folder.getName(), "", false, null, GameExeResolver.Engine.WOLFRPG, existing, null);

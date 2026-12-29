@@ -155,7 +155,7 @@ public final class AgvnMovedGame {
                 else Toast.makeText(a, a.getString(R.string.agvn_nc_place_done, s.name, AgvnImportTwin.where(a, dir)), Toast.LENGTH_LONG).show();
                 if (!moved) return;
                 if (close != null) close.run();
-                a.navigateToMainDestination(R.id.main_menu_shortcuts);
+                AgvnProfileUpdate.reload(a);
             });
         });
     }

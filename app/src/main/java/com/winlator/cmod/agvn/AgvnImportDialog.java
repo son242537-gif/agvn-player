@@ -169,7 +169,7 @@ public final class AgvnImportDialog {
                 }
                 Toast.makeText(activity, activity.getString(R.string.agvn_import_done, added.game.name), Toast.LENGTH_LONG).show();
                 if (onImported != null) onImported.run();
-                activity.navigateToMainDestination(R.id.main_menu_shortcuts);
+                AgvnProfileUpdate.reload(activity);
             });
         });
     }
