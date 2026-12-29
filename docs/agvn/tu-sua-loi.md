@@ -5467,7 +5467,8 @@ Báo cáo ngày 01/12/2026: KAMEKO: Cosplay Love Story (Unity 6000.0.69 Mono, Na
   ngay sau bước Steam, luồng chính tốn 10–17% một nhân.
 - **Sửa: `libagvnfastdir.so`** (`app/src/main/cpp/agvn/fast-dir*.c`), nạp trước vào mọi tiến trình Wine (LD_PRELOAD,
   cạnh `libfakeinput.so`), chỉ cho các ổ trên bộ nhớ dùng chung (`AgvnFastDir.java`: mặc định F: và D:, cả hai tên
-  `…/dosdevices/f:/` và `/storage/emulated/0/`), chỉ trên FUSE hoặc sdcardfs.
+  `…/dosdevices/f:/` và `/storage/emulated/0/`), chỉ trên FUSE hoặc sdcardfs. Từ 29/12/2026 có cả `C:\agvn-links`, nơi
+  Wine thấy file của game mở qua liên kết (`AgvnPathLink`); phần còn lại của ổ C: vẫn đi thẳng.
   - Mỗi thư mục được đọc danh sách một lần, giữ tối đa 1 giây.
   - `stat` một tên không có trong danh sách (bất kể hoa thường) trả "không có" ngay. Tên có trong danh sách vẫn hỏi đĩa
     như cũ.
