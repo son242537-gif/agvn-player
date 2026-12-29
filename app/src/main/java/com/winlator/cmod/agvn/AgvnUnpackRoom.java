@@ -50,7 +50,7 @@ final class AgvnUnpackRoom {
     private static void askDeleting(MainActivity a, AgvnUnpackException e, Runnable yes) {
         new AlertDialog.Builder(a)
                 .setTitle(R.string.agvn_nc_nen_deleting_title)
-                .setMessage(a.getString(R.string.agvn_nc_nen_deleting_ask, Formatter.formatShortFileSize(a, e.bytes)))
+                .setMessage(a.getString(R.string.agvn_nc_nen_deleting_ask, Formatter.formatShortFileSize(a, e.bytes), e.archives, e.lastArchive))
                 .setPositiveButton(R.string.agvn_nc_nen_deleting_yes, (d, w) -> yes.run())
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();

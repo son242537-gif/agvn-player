@@ -63,7 +63,7 @@
     <string name="agvn_nc_nen_kept">The app kept the part that was finished, because its archives are already deleted. To go on, pick one of the remaining files of this set again in \"Add from an archive\".</string>
     <string name="agvn_nc_nen_stopped_title">Extraction stopped</string>
     <string name="agvn_nc_nen_deleting_title">Not enough space for the whole set</string>
-    <string name="agvn_nc_nen_deleting_ask">About %1$s more is needed to keep the archives and extract the game at the same time.\n\nThe app can delete each archive as soon as it is extracted to make room. Deleted files cannot be recovered. If a later file is damaged, you only need to download that one again.\n\nDo you agree?</string>
+    <string name="agvn_nc_nen_deleting_ask">About %1$s more is needed to keep the archives and extract the game at the same time.\n\nThe app can delete each archive as soon as it is extracted to make room. Deleted files cannot be recovered. If a later file is damaged, you only need to download that one again.\n\nThe app found %2$d files in this set, and the last one is \"%3$s\". If the set has more files, download all of them first.\n\nDo you agree?</string>
     <string name="agvn_nc_nen_deleting_yes">Extract and delete</string>
     <string name="agvn_nc_nen_card_title">Not enough space on the phone</string>
     <string name="agvn_nc_nen_card_ask">The phone\'s storage needs about %1$s more to extract this game. The SD card has %2$s free.\n\nExtract to the SD card? A game on the card opens and loads more slowly.</string>

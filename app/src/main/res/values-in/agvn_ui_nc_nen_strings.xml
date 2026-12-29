@@ -63,7 +63,7 @@
     <string name="agvn_nc_nen_kept">Aplikasi menyimpan bagian yang sudah selesai, karena arsip bagian itu sudah dihapus. Untuk melanjutkan, pilih lagi salah satu file yang tersisa dari set ini di \"Tambah dari file arsip\".</string>
     <string name="agvn_nc_nen_stopped_title">Ekstraksi dihentikan</string>
     <string name="agvn_nc_nen_deleting_title">Ruang tidak cukup untuk semua arsip</string>
-    <string name="agvn_nc_nen_deleting_ask">Masih kurang sekitar %1$s untuk menyimpan arsip sekaligus mengekstrak game.\n\nAplikasi bisa langsung menghapus tiap arsip setelah selesai diekstrak supaya ada ruang. File yang dihapus tidak bisa dikembalikan. Kalau ada file berikutnya yang rusak, cukup unduh lagi file itu.\n\nKamu setuju?</string>
+    <string name="agvn_nc_nen_deleting_ask">Masih kurang sekitar %1$s untuk menyimpan arsip sekaligus mengekstrak game.\n\nAplikasi bisa langsung menghapus tiap arsip setelah selesai diekstrak supaya ada ruang. File yang dihapus tidak bisa dikembalikan. Kalau ada file berikutnya yang rusak, cukup unduh lagi file itu.\n\nAplikasi menemukan %2$d file di set ini, yang terakhir \"%3$s\". Kalau masih ada file lain, unduh semuanya dulu.\n\nKamu setuju?</string>
     <string name="agvn_nc_nen_deleting_yes">Ekstrak dan hapus</string>
     <string name="agvn_nc_nen_card_title">Ruang di HP tidak cukup</string>
     <string name="agvn_nc_nen_card_ask">Penyimpanan HP masih kurang sekitar %1$s untuk mengekstrak game ini. Kartu SD punya ruang kosong %2$s.\n\nEkstrak ke kartu SD? Game di kartu akan lebih lambat dibuka dan dimuat.</string>

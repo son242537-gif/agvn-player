@@ -166,6 +166,8 @@ final class AgvnUnpackSeries {
         } catch (AgvnUnpackException e) {
             long free = freeBytes >= 0 ? freeBytes : gamesRoot.getUsableSpace();
             e.fitsDeleting = known && most + AgvnUnpack.SPARE_BYTES <= free;
+            e.archives = series.archives.size();
+            e.lastArchive = series.archives.get(e.archives - 1).getName();
             throw e;
         }
     }

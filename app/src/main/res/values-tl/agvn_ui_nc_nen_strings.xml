@@ -63,7 +63,7 @@
     <string name="agvn_nc_nen_kept">Itinabi ng app ang bahaging tapos na, dahil nabura na ang mga archive nito. Para ituloy, piliin ulit ang isa sa mga natitirang file nito sa \"Magdagdag mula sa archive\".</string>
     <string name="agvn_nc_nen_stopped_title">Itinigil ang pag-extract</string>
     <string name="agvn_nc_nen_deleting_title">Kulang ang espasyo para sa lahat ng archive</string>
-    <string name="agvn_nc_nen_deleting_ask">Mga %1$s pa ang kailangan para maitabi ang mga archive habang ine-extract ang laro.\n\nPuwedeng burahin ng app ang bawat archive pagkatapos itong ma-extract para magkaroon ng espasyo. Hindi na maibabalik ang mga nabura. Kung sira ang kasunod na file, iyon lang ang kailangan mong i-download ulit.\n\nPayag ka ba?</string>
+    <string name="agvn_nc_nen_deleting_ask">Mga %1$s pa ang kailangan para maitabi ang mga archive habang ine-extract ang laro.\n\nPuwedeng burahin ng app ang bawat archive pagkatapos itong ma-extract para magkaroon ng espasyo. Hindi na maibabalik ang mga nabura. Kung sira ang kasunod na file, iyon lang ang kailangan mong i-download ulit.\n\nMay nakitang %2$d file ang app sa set na ito, at ang huli ay \"%3$s\". Kung may iba pang file ang set, i-download muna ang lahat.\n\nPayag ka ba?</string>
     <string name="agvn_nc_nen_deleting_yes">I-extract at burahin</string>
     <string name="agvn_nc_nen_card_title">Kulang ang espasyo sa phone</string>
     <string name="agvn_nc_nen_card_ask">Kulang pa ng mga %1$s ang storage ng phone para ma-extract ang larong ito. May %2$s na bakante sa SD card.\n\nI-extract sa SD card? Mas mabagal magbukas at mag-load ang laro sa card.</string>

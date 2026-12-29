@@ -29,6 +29,9 @@ public final class AgvnUnpackException extends Exception {
     long total, largest;
     /** NO_SPACE: it fits when each archive of the set is deleted once it is unpacked ({@link AgvnUnpackSpent}). */
     boolean fitsDeleting;
+    /** With that: how many archives the set has as far as they are here, and the name of the last. */
+    int archives;
+    String lastArchive;
     /** What is unpacked was kept, its archives are deleted: the next unpacking goes on from there. */
     boolean kept;
 

@@ -23,7 +23,7 @@ lại AGVN Player, app thấy tệp nén mới trong thư mục Download và m�
   "Giải nén lại" (khi tệp nén còn trong máy) và "Xóa". Đóng hộp thì app không hỏi lại về phần đó. Đang dán trong Quản lý
   tệp, hay đang chép bản vá, mà app bị tắt cũng vậy: hộp "Có phần chép dở", chỉ có "Xóa".
 - Bộ nhiều tệp nén riêng (`Game.part1.zip`, part2...) mà máy không đủ chỗ cho cả tệp nén lẫn game: khi xóa dần thì vừa, app
-  hỏi đúng một câu "Không đủ chỗ cho cả bộ". Chỉ khi người chơi đồng ý, app mới giải xong tệp nào xóa tệp đó, trừ tệp cuối.
+  hỏi đúng một câu "Không đủ chỗ cho cả bộ", nói rõ thấy mấy tệp và tệp cuối là tệp nào. Chỉ khi người chơi đồng ý, app mới giải xong tệp nào xóa tệp đó, trừ tệp cuối.
   Dừng giữa chừng thì phần đã giải được giữ lại, và hộp "Có phần giải nén dở" có nút "Giải nén tiếp".
 - Máy không đủ chỗ mà thẻ nhớ còn đủ: app mời giải nén vào `AGVN` trên thẻ. Android 9 và 10 không cho app ghi vào thẻ, và
   thẻ FAT32 không chứa được tệp trên 4 GB: khi đó app chỉ nói lý do, không thử (`AgvnMemoryCard`, `AgvnUnpackRoom`).

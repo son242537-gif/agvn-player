@@ -119,6 +119,8 @@ public class AgvnUnpackSpentTest {
         AgvnUnpackException e = stopped(set[0], null, new AgvnUnpackFixtures.Quiet(), SHORT);
         assertEquals(Reason.NO_SPACE, e.reason);
         assertTrue("the question can be asked", e.fitsDeleting);
+        assertEquals("and tells what the app takes for the whole set", 3, e.archives);
+        assertEquals(set[2].getName(), e.lastArchive);
         assertFalse(e.kept);
         assertEquals("what a memory card must have room for", 3 * BIG + 18, e.total);
         assertEquals(BIG, e.largest);

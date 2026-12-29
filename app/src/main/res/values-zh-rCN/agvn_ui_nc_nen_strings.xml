@@ -63,7 +63,7 @@
     <string name="agvn_nc_nen_kept">应用保留了已解压好的部分，因为这部分的压缩包已经删除。要继续，请在“从压缩包添加”中重新选择这一套里剩下的任意一个文件。</string>
     <string name="agvn_nc_nen_stopped_title">已停止解压</string>
     <string name="agvn_nc_nen_deleting_title">空间不够放下整套文件</string>
-    <string name="agvn_nc_nen_deleting_ask">要同时保留压缩包并解压游戏，还差约 %1$s。\n\n应用可以每解压完一个压缩包就立即删除它，以腾出空间。删除的文件无法恢复。如果后面的某个文件损坏，只需重新下载那一个。\n\n是否同意？</string>
+    <string name="agvn_nc_nen_deleting_ask">要同时保留压缩包并解压游戏，还差约 %1$s。\n\n应用可以每解压完一个压缩包就立即删除它，以腾出空间。删除的文件无法恢复。如果后面的某个文件损坏，只需重新下载那一个。\n\n应用在这一组里找到 %2$d 个文件，最后一个是“%3$s”。如果这一组还有其他文件，请先全部下载。\n\n是否同意？</string>
     <string name="agvn_nc_nen_deleting_yes">边解压边删除</string>
     <string name="agvn_nc_nen_card_title">手机空间不足</string>
     <string name="agvn_nc_nen_card_ask">解压这个游戏，手机存储还差约 %1$s。存储卡还有 %2$s 可用空间。\n\n要解压到存储卡吗？放在卡上的游戏打开和加载会更慢。</string>
