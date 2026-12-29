@@ -380,6 +380,24 @@ Cách sửa nào không đổi được gì thì không hiện. Ví dụ:
 - không có nút "Chạy bằng Windows" cho bản game không có `.exe`;
 - game "Chạy nhẹ" không có các nút chỉnh Wine.
 
+### Để app thử từng cách và đo
+
+Thanh "Game đang chạy chậm" của game Windows có thêm nút "Để app thử từng cách và đo" (`AgvnTune`, `AgvnTuneRules`).
+Không bấm thì không có gì đổi; game không chậm thì không thấy nút này. Bấm thì:
+
+1. App đổi **một** thứ rồi mời mở lại game. Thứ tự: chế độ Gmem, DXVK arm64ec, giả lập CPU nhanh hơn, sau cùng mới hạ
+   Đồ họa một mức. Chỉ những cách hợp với chỗ đang nghẽn (GPU hay CPU), và chưa đo lần nào với game này.
+2. Lần chơi sau, từ giây thứ 90, app đọc FPS mỗi 5 giây tới khi đủ 3 phút liền, rồi lấy phút chậm nhất so với phút chậm
+   trước khi đổi. Màn hình đứng yên, lúc máy nóng, lúc app đang hạ FPS vì nóng không tính. App không biết người chơi có
+   trở lại đúng chỗ đã chậm hay không, nên thanh dặn trước điều đó.
+3. Nhanh hơn ít nhất 15% và ít nhất 2 FPS thì giữ. Không thì cấu hình về như cũ. Thanh nói cả hai số FPS, và mời thử cách
+   kế tiếp nếu còn cách mà game còn chậm.
+4. Game gặp lỗi khi đang thử, hoặc ba lần chơi liền đều quá ngắn để đo: cấu hình về như cũ.
+
+Cách đã giữ thì trả lại được ngay trên thanh, sau này là dòng đầu trong "Tự sửa lỗi" của game. Cài đặt nào người chơi tự
+đổi sau đó thì để yên. Đang có một cách khác được thử cho lỗi người chơi báo thì không có nút này. Nhật ký ghi "Tự chỉnh khi
+chậm: …" cho từng bước. Hai mức 15% và 2 FPS là ước lượng, chưa đo trên máy nào.
+
 ## Mức bận của GPU
 
 App đọc mọi file mà kernel các dòng GPU ghi mức bận, giống HUD của Winlator:

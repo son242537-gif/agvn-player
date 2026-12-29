@@ -28,4 +28,16 @@
     <string name="agvn_nc_fix_driver_back">换回之前的显卡驱动</string>
     <string name="agvn_nc_driver_part_failed">下载的驱动无法在本机运行，游戏将使用之前的驱动。</string>
     <string name="agvn_nc_help_driver_part">此驱动不随应用提供，需要下载一次。它可能解决当前驱动的画面错误或闪退，但有些游戏会运行得更差。最初几分钟游戏可能比平时更卡。只有这个游戏使用它，点一下即可换回之前的驱动。</string>
+    <string name="agvn_nc_tune">让应用逐个尝试并测速</string>
+    <string name="agvn_nc_tune_restart">应用会只带这一项改动重新打开游戏，并测量速度。请先存档，回到刚才变慢的地方，玩大约 5 分钟。明显更快就保留，否则应用会恢复原样。</string>
+    <string name="agvn_nc_tune_better">游戏变快了：%1$d → %2$d FPS</string>
+    <string name="agvn_nc_tune_better_detail">应用保留了这个方法：%1$s。如果画面变差或游戏出错，请点“恢复原样”。以后也可以在游戏的“自动修复”里恢复。</string>
+    <string name="agvn_nc_tune_same">没有明显变快：%1$d → %2$d FPS</string>
+    <string name="agvn_nc_tune_same_detail">刚才试的是：%1$s。应用已恢复原样，重新打开游戏后生效。</string>
+    <string name="agvn_nc_tune_next">继续试：%1$s</string>
+    <string name="agvn_nc_tune_undo">恢复原样</string>
+    <string name="agvn_nc_tune_keep">保留</string>
+    <string name="agvn_nc_tune_stop">到此为止</string>
+    <string name="agvn_nc_tune_way_back">撤销应用为加快游戏所做的改动</string>
+    <string name="agvn_nc_tune_undone">已恢复原样，重新打开游戏后生效。</string>
 </resources>

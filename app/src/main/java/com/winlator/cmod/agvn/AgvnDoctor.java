@@ -178,12 +178,14 @@ public final class AgvnDoctor {
                 AgvnSessionLog.event(AgvnOwnWindow.closedSoon(ev.seconds, AgvnGameEnd.told())); // what a report can tell
             boolean again = timed && AgvnDoctorStore.relaunchAsked(ctx, s, AgvnSessionTrack.startMs());
             if (timed && !again) AgvnRepairAsk.leave(ctx, s, state); // did the fix on trial help? Left unanswered
-            if (keepsGood(ev, state, again)) {
+            if (keepsGood(ev, state, again || AgvnTuneRules.isBack(state))) {
                 AgvnGoodConfig.setGood(state, AgvnGoodConfig.asLeft(now, AgvnGoodConfig.snapshot(s)));
                 AgvnGoodConfig.save(ctx, s, state);
             }
+            if (timed) AgvnTune.ended(ctx, s, state, false);
             return;
         }
+        if (timed) AgvnTune.ended(ctx, s, state, true); // a change measured for a slow game goes back
         String screen = now.containsKey("screenSize") ? now.get("screenSize") : s.container.getScreenSize();
         boolean differs = AgvnGoodConfig.hasGood(state) && !changed.isEmpty();
         if (refusedScreen(asChanged(f.id(), differs), differs, changed, screen,

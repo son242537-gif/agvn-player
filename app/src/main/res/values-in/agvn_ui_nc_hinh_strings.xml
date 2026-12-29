@@ -28,4 +28,16 @@
     <string name="agvn_nc_fix_driver_back">Kembali ke driver grafis sebelumnya</string>
     <string name="agvn_nc_driver_part_failed">Driver yang diunduh tidak berfungsi di HP ini. Game memakai driver sebelumnya.</string>
     <string name="agvn_nc_help_driver_part">Driver ini tidak ada di dalam app, jadi perlu diunduh sekali. Driver ini bisa memperbaiki gambar rusak atau game yang menutup sendiri, tetapi ada game yang berjalan lebih buruk. Beberapa menit pertama game bisa lebih tersendat. Hanya game ini yang memakainya, dan satu ketukan mengembalikan driver sebelumnya.</string>
+    <string name="agvn_nc_tune">Biarkan app mencoba tiap cara dan mengukur</string>
+    <string name="agvn_nc_tune_restart">App membuka lagi game dengan satu perubahan ini lalu mengukur kecepatannya. Simpan game dulu, kembali ke tempat yang tadi lambat, lalu main sekitar 5 menit. Kalau game jelas lebih cepat, app mempertahankannya. Kalau tidak, app mengembalikan seperti semula.</string>
+    <string name="agvn_nc_tune_better">Game lebih cepat: %1$d → %2$d FPS</string>
+    <string name="agvn_nc_tune_better_detail">App mempertahankan cara ini: %1$s. Kalau gambar memburuk atau game bermasalah, ketuk \"Kembalikan seperti semula\". Nanti kamu tetap bisa mengembalikannya di \"Perbaikan Otomatis\" milik game.</string>
+    <string name="agvn_nc_tune_same">Belum jelas lebih cepat: %1$d → %2$d FPS</string>
+    <string name="agvn_nc_tune_same_detail">Cara yang baru dicoba: %1$s. App sudah mengembalikan seperti semula, berlaku saat game dibuka lagi.</string>
+    <string name="agvn_nc_tune_next">Coba berikutnya: %1$s</string>
+    <string name="agvn_nc_tune_undo">Kembalikan seperti semula</string>
+    <string name="agvn_nc_tune_keep">Pertahankan</string>
+    <string name="agvn_nc_tune_stop">Berhenti di sini</string>
+    <string name="agvn_nc_tune_way_back">Batalkan perubahan app yang mempercepat game</string>
+    <string name="agvn_nc_tune_undone">Sudah dikembalikan. Berlaku saat game dibuka lagi.</string>
 </resources>

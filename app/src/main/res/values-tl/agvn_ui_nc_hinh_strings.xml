@@ -28,4 +28,16 @@
     <string name="agvn_nc_fix_driver_back">Bumalik sa dating graphics driver</string>
     <string name="agvn_nc_driver_part_failed">Hindi gumagana sa phone na ito ang na-download na driver. Gagamitin ng laro ang dating driver.</string>
     <string name="agvn_nc_help_driver_part">Wala sa app ang driver na ito kaya kailangan itong i-download nang isang beses. Maaari nitong ayusin ang sirang larawan o pag-crash sa kasalukuyang driver, pero may mga larong mas hihina ang takbo. Maaaring mas maputol-putol ang laro sa unang ilang minuto. Ang larong ito lang ang gagamit nito, at isang tap lang para bumalik sa dating driver.</string>
+    <string name="agvn_nc_tune">Hayaang subukan at sukatin ng app ang bawat paraan</string>
+    <string name="agvn_nc_tune_restart">Bubuksan muli ng app ang laro na may isang pagbabagong ito at susukatin ang bilis. I-save muna ang laro, bumalik sa lugar na mabagal, at maglaro nang mga 5 minuto. Kung malinaw na mas mabilis, pananatilihin ito ng app. Kung hindi, ibabalik ng app sa dati.</string>
+    <string name="agvn_nc_tune_better">Mas mabilis ang laro: %1$d → %2$d FPS</string>
+    <string name="agvn_nc_tune_better_detail">Pinanatili ng app ang paraang ito: %1$s. Kung pumangit ang larawan o nagkaproblema ang laro, pindutin ang \"Ibalik sa dati\". Maibabalik mo pa rin ito mamaya sa \"Kusang Ayos\" ng laro.</string>
+    <string name="agvn_nc_tune_same">Hindi pa malinaw na mas mabilis: %1$d → %2$d FPS</string>
+    <string name="agvn_nc_tune_same_detail">Kasusubok lang: %1$s. Ibinalik na ito ng app sa dati, at gagana iyon kapag binuksan muli ang laro.</string>
+    <string name="agvn_nc_tune_next">Subukan ang susunod: %1$s</string>
+    <string name="agvn_nc_tune_undo">Ibalik sa dati</string>
+    <string name="agvn_nc_tune_keep">Panatilihin</string>
+    <string name="agvn_nc_tune_stop">Huminto na rito</string>
+    <string name="agvn_nc_tune_way_back">Bawiin ang binago ng app para bumilis ang laro</string>
+    <string name="agvn_nc_tune_undone">Naibalik na sa dati. Gagana ito kapag binuksan muli ang laro.</string>
 </resources>

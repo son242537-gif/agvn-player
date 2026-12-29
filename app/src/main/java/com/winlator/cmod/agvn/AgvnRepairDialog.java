@@ -54,13 +54,20 @@ public final class AgvnRepairDialog {
 
     private static void symptoms(Activity a, Shortcut s, Runnable restartGame) {
         List<AgvnProblemCatalog.Problem> problems = reported(a);
-        String[] titles = new String[problems.size()];
-        for (int i = 0; i < titles.length; i++) titles[i] = problems.get(i).title;
+        Runnable wayBack = AgvnTune.wayBack(a, s); // changes the app measured and kept for a slow game
+        int first = wayBack != null ? 1 : 0;
+        String[] titles = new String[first + problems.size()];
+        if (wayBack != null) titles[0] = a.getString(R.string.agvn_nc_tune_way_back);
+        for (int i = first; i < titles.length; i++) titles[i] = problems.get(i - first).title;
         boolean auto = AgvnAutoStart.on(s);
         new AlertDialog.Builder(a)
                 .setTitle(R.string.agvn_repair_pick)
                 .setItems(titles, (d, which) -> {
-                    String id = problems.get(which).id;
+                    if (which < first) {
+                        wayBack.run();
+                        return;
+                    }
+                    String id = problems.get(which - first).id;
                     // which window covers which, as the player saw the problem (AgvnWindowList)
                     if (a instanceof XServerDisplayActivity)
                         AgvnWindowList.note(((XServerDisplayActivity) a).getXServer());

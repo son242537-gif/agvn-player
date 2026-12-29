@@ -109,6 +109,13 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    ký ghi `Tiết kiệm RAM như Siêu nhẹ`. Game đen lâu vì đang tải thì không bị hỏi "Màn hình game vẫn đen".
 4. Chơi tới khi máy nóng: "Máy đang nóng". "Máy bố, bố biết": 24 giờ tới không báo nữa.
 5. Game nặng trên máy yếu: chừng 2,5 phút sau có "Game đang chạy chậm" với nút hạ "Đồ họa".
+   - Bấm "Để app thử từng cách và đo", "Mở lại game ngay", vào lại đúng chỗ vừa chậm, chơi 5 phút: không có thanh "Game đang
+     chạy chậm", mà có thanh ghi hai số FPS. So số sau với HUD.
+   - Không nhanh hơn: thoát, xem "Cấu hình": như trước khi thử. Nhanh hơn: "Tự sửa lỗi" của game có dòng đầu "Trả lại như trước
+     khi app chỉnh cho game nhanh hơn", bấm thì cấu hình về như lúc đầu.
+   - Mở lại rồi thoát sau 2 phút, ba lần: lần thứ ba nhật ký ghi `Tự chỉnh khi chậm: chưa đo được`, cấu hình như cũ.
+   - Làm trên hai máy khác chip. Chơi lại cùng một chỗ hai lần mà không đổi gì, ghi FPS cả hai lần: lệch quá 15% thì mức này
+     còn thấp, phải nâng `AgvnTuneRules.BETTER`.
 6. Game "Chạy nhẹ" trên màn 120 Hz: `adb shell dumpsys SurfaceFlinger | grep -i refresh` ra 60 Hz khi chơi, thoát thì như cũ.
 
 ## 9. Chữ, khung hình, thư mục có dấu
