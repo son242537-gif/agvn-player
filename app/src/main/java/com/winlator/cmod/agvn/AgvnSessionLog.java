@@ -55,6 +55,7 @@ public final class AgvnSessionLog {
         AgvnWineTail.get().reset();
         AgvnSilentStart.reset();
         AgvnSessionTrack.start(System.currentTimeMillis(), AgvnGoodConfig.snapshot(shortcut));
+        if (shortcut.getUseDisplayX() && shortcut.getTrueDisplayX()) AgvnSessionTrack.framesUnseen();
         try {
             File gameLogs = new File(root(), AgvnLogFolders.safeName(shortcut.name));
             File dir = new File(gameLogs, new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new Date()));
@@ -78,6 +79,8 @@ public final class AgvnSessionLog {
                     AgvnMedia32.takeNote(), AgvnVkd3d.takeNote(), AgvnRenpyWine.why(shortcut), AgvnGameTwin.takeNote(),
                     AgvnFastDir.takeNote(), AgvnMidiBank.takeNote(), AgvnGameMove.takeNote(), AgvnWinePointer.takeNote()};
             for (String note : notes) if (note != null) event(note);
+            if (AgvnSessionTrack.unseen()) event("Khung hình của game không đi qua app (DisplayX, \"Bỏ qua X11\"):"
+                    + " app không xét game đen màn hình, đứng hình hay chậm");
             String stale = staleWine();
             if (stale != null) event(stale);
             AgvnLogFolders.prune(gameLogs);

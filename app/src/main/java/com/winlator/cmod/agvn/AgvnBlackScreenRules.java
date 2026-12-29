@@ -102,6 +102,14 @@ final class AgvnBlackScreenRules {
         return !lit ? Look.BLACK : plain ? Look.PLAIN : Look.PICTURE;
     }
 
+    /**
+     * What the look at a window's own content ({@code held}) tells: of a game whose frames go past the app ({@code
+     * unseen}, {@link AgvnSessionTrack#unseen}) the window stays black however well it runs, so only a picture counts.
+     */
+    static Look held(Look held, boolean unseen) {
+        return unseen && held != Look.PICTURE ? Look.UNKNOWN : held;
+    }
+
     /** True when Wine refused a resolution the game asked for. */
     static boolean refused(List<String> wineLines) {
         for (String line : wineLines) if (line.contains(REFUSED)) return true;

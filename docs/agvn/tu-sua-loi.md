@@ -651,9 +651,15 @@ hỏi như vậy khi:
 
 Màn nền của Wine không phải cửa sổ game (`AgvnOwnWindow`, từ 29/12/2026). Nó lớn bằng cả màn hình và vẽ 15–31 lần lúc
 Wine mở, nên trước đó game nào cũng bị coi là đã hiện hình sau một giây, và một chương trình tự tắt sau 4 giây mà không
-mở cửa sổ nào thì app không hỏi gì. Với DisplayX, khung hình của game có thể không đi qua app, nên mọi cửa sổ vẫn tính
-như trước. Game tự tắt trong phút đầu mà app không nhận ra lỗi nào thì `su-kien.txt` ghi "Game tự tắt sau 4 giây mà app
-không nhận ra lỗi nào: …": cửa sổ game vẽ mấy lần, mấy khung hình đưa ra, mã thoát, người chơi bấm mấy lần.
+mở cửa sổ nào thì app không hỏi gì. Với DisplayX thì mọi cửa sổ vẫn tính như trước. Game tự tắt trong phút đầu mà app
+không nhận ra lỗi nào thì `su-kien.txt` ghi "Game tự tắt sau 4 giây mà app không nhận ra lỗi nào: …": cửa sổ game vẽ
+mấy lần, mấy khung hình đưa ra, mã thoát, người chơi bấm mấy lần.
+
+Game chọn DisplayX và bật "Bỏ qua X11" thì khung hình của game không đi qua app (`AgvnSessionTrack.unseen`, từ
+29/12/2026). App không biết game có hình hay không, nên không xét game đen màn hình, đứng hình, chậm hay chưa hiện hình;
+`su-kien.txt` ghi "Khung hình của game không đi qua app". Trước đó game chạy tốt cũng gặp thanh "Màn hình game vẫn đen",
+và chơi lâu rồi thoát thì bị coi là đứng hình. Game báo lỗi, tự tắt với mã lỗi hay hết RAM thì app vẫn hỏi. Cấu hình chỉ
+được giữ làm cấu hình tốt khi game đã chạy một phút mà không lỗi.
 
 Game "Chạy nhẹ" chạy trong tiến trình riêng. Lúc game mở, tiến trình đó ghi `files/agvn/light-session.properties`:
 game nào, tiến trình nào, game đã hiện màn hình đầu chưa, đã kết thúc bình thường chưa, có lỗi gì. Khi về thư viện,
@@ -796,6 +802,8 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
   một lần thử của "Tự sửa lỗi"; không đỡ thì app trả lại và thanh không hỏi cách đó nữa. App đọc thư mục game ở luồng
   riêng, xong mới hiện thanh.
 - Khung game lớn theo màn hình (xem trên) thì không được đề nghị màn hình cỡ khung nữa.
+- Game vẽ bằng DisplayX với "Bỏ qua X11" thì app không hỏi: cửa sổ của game luôn đen dù game chạy tốt
+  (`AgvnBlackScreenRules.held`, xem mục "Game đã hiện hình" ở trên).
 - Lúc app dừng game (người chơi rời app hoặc tắt màn hình, hay bấm nút tạm dừng ⏸ ở thanh bên), app không đọc hình,
   và khoảng đó không tính vào thời gian chờ và thời gian canh (`AgvnGamePause`). Trước đây, game đang đen lúc tải mà
   người chơi sang app khác thì quay lại có thể gặp ngay thanh "Màn hình game vẫn đen".

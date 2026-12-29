@@ -98,7 +98,7 @@ public final class AgvnSlowWatch {
     private void poll() {
         try {
             long now = SystemClock.uptimeMillis();
-            float fps = AgvnSessionTrack.takeFrames() * 1000f / Math.max(1, now - lastMs);
+            float fps = AgvnSessionTrack.unseen() ? -1 : AgvnSessionTrack.takeFrames() * 1000f / Math.max(1, now - lastMs);
             lastMs = now;
             List<Sample> window;
             synchronized (this) {

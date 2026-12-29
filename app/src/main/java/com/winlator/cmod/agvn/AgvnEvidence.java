@@ -44,6 +44,8 @@ final class AgvnEvidence {
     boolean crashed, endedByGame, playerQuit, started, bigWindowSeen, changed, smallScreen;
     /** The game showed something of its own, however small ({@link AgvnOwnWindow#seen}). */
     boolean windowSeen;
+    /** The app does not see the game's frames: whether it showed anything is not known ({@link AgvnSessionTrack#unseen}). */
+    boolean unseen;
     /** A Godot game started with the renderer a fix picked (AgvnFixEdits.godotSwitched). */
     boolean godotSwitched;
     /** The app stopped the game's processes during the session: the player left the app, or ⏸ (AgvnGamePause). */
@@ -100,7 +102,7 @@ final class AgvnEvidence {
      * while it showed such a window, or while a thread of it was at work: it was loading.
      */
     boolean noStart() {
-        if (crashed || started || killedReason >= 0) return false;
+        if (crashed || started || unseen || killedReason >= 0) return false;
         boolean window = bigWindowSeen || windowSeen && !AgvnBlackScreenRules.boxShown(lines);
         if (endedByGame)
             return !(bigWindowSeen && (exitClean || calmMs < CALM_MS) || window && seconds >= GOOD_AFTER_S);

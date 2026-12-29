@@ -120,7 +120,7 @@ public final class AgvnBlackScreen {
             game = AgvnGameWindow.find(xServer.windowManager.rootWindow);
             if (game == null) return AgvnBlackScreenRules.Look.NO_WINDOW;
             window = rect(game);
-            return look(game.getContent(), count); // GDI: what the window holds
+            return AgvnBlackScreenRules.held(look(game.getContent(), count), AgvnSessionTrack.unseen()); // GDI
         }
     }
 

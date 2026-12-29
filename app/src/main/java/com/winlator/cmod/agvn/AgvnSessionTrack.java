@@ -37,7 +37,7 @@ public final class AgvnSessionTrack {
     private static volatile long startMs;
     private static volatile Map<String, String> settings = Collections.emptyMap();
     private static volatile String engineCrash;
-    private static volatile boolean bigSeen, desktopSeen, wineEnded, playerQuit, exiting;
+    private static volatile boolean bigSeen, desktopSeen, wineEnded, playerQuit, exiting, unseen;
     private static volatile long firstFrameMs, stretchMs, lastFrameMs, endMs, stoppedAtStartNs;
     private static final AtomicInteger pressesSinceFrame = new AtomicInteger(), framesSeen = new AtomicInteger();
     private static final AtomicInteger pressesInStretch = new AtomicInteger();
@@ -62,7 +62,7 @@ public final class AgvnSessionTrack {
         settings = Collections.emptyMap();
         frames.set(0);
         smallUpdates.set(0);
-        bigSeen = desktopSeen = wineEnded = playerQuit = exiting = false;
+        bigSeen = desktopSeen = wineEnded = playerQuit = exiting = unseen = false;
         firstFrameMs = stretchMs = lastFrameMs = endMs = 0;
         pressesSinceFrame.set(0);
         pressesInStretch.set(0);
@@ -86,6 +86,19 @@ public final class AgvnSessionTrack {
     /** True when the app stopped this game's processes for a while (the player left the app, or ⏸). */
     static boolean stopped(long nowNs) {
         return AgvnGamePause.pausedNs(nowNs) > stoppedAtStartNs;
+    }
+
+    /**
+     * This game's frames go past the app: with DisplayX and "Bỏ qua X11" a Vulkan layer in the game puts them on the
+     * screen (GuestProgramLauncherComponent). Whether it shows a picture, froze or is slow is then not known, and nothing
+     * is said of it: a game that ran well was told to be black, or to have frozen.
+     */
+    static void framesUnseen() {
+        unseen = true;
+    }
+
+    static boolean unseen() {
+        return unseen;
     }
 
     /** When this game first showed a frame (wall clock), 0 before that. */
@@ -201,11 +214,11 @@ public final class AgvnSessionTrack {
 
     /**
      * True when the frames seen can tell what the game showed: Wine's desktop drew, or {@link #STARTED_UPDATES} frames
-     * of the game's came. Not when they do not pass through the app (EGL, DisplayX), nor when the game drew only small
+     * of the game's came. Not when they do not pass through the app ({@link #unseen}), nor when the game drew only small
      * windows, whose few updates are no frames: an error box, a launcher.
      */
     private static boolean judged() {
-        return (desktopSeen || framesSeen.get() >= STARTED_UPDATES) && (bigSeen || smallUpdates.get() == 0);
+        return !unseen && (desktopSeen || framesSeen.get() >= STARTED_UPDATES) && (bigSeen || smallUpdates.get() == 0);
     }
 
     /**
@@ -241,9 +254,12 @@ public final class AgvnSessionTrack {
         return pressesInStretch.get();
     }
 
-    /** Milliseconds from the game's last frame (drawn or presented) to {@code nowMs}; Long.MAX_VALUE before one. */
+    /**
+     * Milliseconds from the game's last frame (drawn or presented) to {@code nowMs}; Long.MAX_VALUE before one. 0, as for a
+     * game that draws, when its frames are {@link #unseen}.
+     */
     static long msSinceFrame(long nowMs) {
-        long last = lastFrameMs;
+        long last = unseen ? nowMs : lastFrameMs;
         return last == 0 ? Long.MAX_VALUE : Math.max(0, nowMs - last);
     }
 
@@ -325,9 +341,12 @@ public final class AgvnSessionTrack {
         return engineCrash;
     }
 
-    /** The game showed {@link #STARTED_UPDATES} frames, drawn into its own window or presented (Vulkan, OpenGL). */
+    /**
+     * The game showed {@link #STARTED_UPDATES} frames, drawn into its own window or presented (Vulkan, OpenGL). False when
+     * they are {@link #unseen}: not known.
+     */
     static boolean started() {
-        return framesSeen.get() >= STARTED_UPDATES;
+        return !unseen && framesSeen.get() >= STARTED_UPDATES;
     }
 
     static boolean showedFrames() {
