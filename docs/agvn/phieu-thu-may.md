@@ -182,6 +182,9 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
     có tệp trên 4 GB: app nói vì sao không được. Cắm USB thay thẻ: không mời.
 14. Trang của game → "Nâng cao" → "Chuyển sang thẻ nhớ hoặc bộ nhớ máy" (máy không có thẻ: không có nút). Chuyển sang thẻ rồi
     chuyển về: mỗi lần đều vào được game, còn save, còn bìa. Máy Android 9 hoặc 10 có thẻ: app nói cần Android 11.
+15. Máy Android 16 trở lên: giải nén một tệp từ 2 GB, về màn hình chính rồi khóa máy. Thanh trạng thái có số phần trăm,
+    chạm vào ra thông báo có thanh tiến độ và "Hủy"; màn hình khóa cũng có. Xong thì mất. Máy của hãng không cho (hay người
+    chơi đã tắt "Cập nhật trực tiếp" của app): vẫn là thông báo như cũ. Chép game trong Quản lý tệp cũng vậy.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

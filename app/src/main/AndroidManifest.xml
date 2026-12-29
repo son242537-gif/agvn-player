@@ -26,6 +26,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <!-- AGVN: "Thêm từ tệp nén" keeps unpacking while the player is in another app (agvn/AgvnUnpackService) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <!-- Android 16 shows the progress of an extraction on the lock screen and in the status bar (AgvnLiveProgress) -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS"/>
     <!-- AGVN: "Quay video" (agvn/AgvnRecordService): Android's screen capture, and the app's own sound, never the microphone -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
