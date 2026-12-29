@@ -55,9 +55,10 @@ const onLoaded = () => [asset('agvn/html-keyboard.js'), frame(), constant('AgvnH
  * The game whose first page is {entry} in {root}; {without}: scripts of the app left out, to see the fault they cure;
  * {pcWindow}: the size of the window of a PC the page is laid out in, with AgvnHtmlChoices.WINDOW turned on; {main}: the
  * main script of an Electron game ("main.js" in resources/app), with AgvnHtmlChoices.MAIN turned on; {disk}: with
- * AgvnHtmlChoices.FILES turned on; {off}: the plugins turned off (AgvnHtmlPlugins); {writing}: what of AgvnHtmlWriting is on.
+ * AgvnHtmlChoices.FILES turned on; {off}: the plugins turned off (AgvnHtmlPlugins); {writing}: what of AgvnHtmlWriting is on;
+ * {music}: with AgvnHtmlMusic turned on.
  */
-function game(root, { entry = 'index.html', without = [], pcWindow = null, main = null, disk = false, off = [], writing = null } = {}) {
+function game(root, { entry = 'index.html', without = [], pcWindow = null, main = null, disk = false, off = [], writing = null, music = false } = {}) {
   const [, pc] = /^(.*)[\\/]resources[\\/]app(?:[\\/]|$)/.exec(root) || [], electron = !!pc;
   const resolve = p => (p = decode(p), (!p || p.endsWith('/')) && walk(root, p + '/index.html') || walk(root, p));
   const text = p => resolve(p) ? fs.readFileSync(resolve(p), 'utf8') : '';
@@ -187,6 +188,7 @@ function game(root, { entry = 'index.html', without = [], pcWindow = null, main 
     ...(!story ? [] : [frame(), 'window.__agvnStory = true;', ...scripts(['agvn/html-recover.js', 'agvn/html-stop.js'])]), ...(!compat ? [] : [frame(),
     ...(off.length ? ['window.__agvnPluginsOff = ' + JSON.stringify(off) + ';', ...scripts(['agvn/html-plugins.js'])] : []),
     ...(writing ? ['window.__agvnWriting = ' + JSON.stringify(writing) + ';', ...scripts(['agvn/html-writing.js'])] : []),
+    music ? 'window.__agvnMusicEarly = true;' : '',
     main ? 'window.__agvnMain = ' + JSON.stringify(PC + '/resources/app/' + main) + ';' : '',
     "window.__agvnExe = 'Game.exe';", node ? 'window.__agvnNwjs = true;' : '',
     ...(!electron ? [] : ['window.__agvnElectron = true;', ...scripts(['agvn/html-electron.js'])]),

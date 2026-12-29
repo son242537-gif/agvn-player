@@ -34,8 +34,8 @@ import java.util.function.Consumer;
  * <p>{@link #MAIN}, an Electron game whose main script serves its page ({@link AgvnHtmlMainPart}): that script runs too.
  * Only for a game whose player turns it on: no phone has run one yet.
  *
- * <p>An RPG Maker game: how its message window writes ({@link AgvnHtmlWriting}), and the list of its plugins
- * ({@link AgvnHtmlPlugins}).
+ * <p>An RPG Maker game: how its message window writes ({@link AgvnHtmlWriting}), its music ({@link AgvnHtmlMusic}), and
+ * the list of its plugins ({@link AgvnHtmlPlugins}).
  *
  * <p>{@link #FILES}, a game that writes files with Node's fs ({@link AgvnHtmlDisk}): real files. See {@link #FILES_ADDED}.
  */
@@ -130,9 +130,9 @@ final class AgvnHtmlChoices {
                 new File(SettingsFragment.DEFAULT_WINLATOR_PATH)), writes, () -> writes = true);
     }
 
-    /** The script for how an RPG Maker game writes; "" for another, and while nothing is turned on. */
+    /** The scripts for how an RPG Maker game writes and for its music; "" for another, and while nothing is turned on. */
     String writing() {
-        return plugins == null ? "" : AgvnHtmlWriting.script(this::on, asset -> FileUtils.readString(activity, asset));
+        return plugins == null ? "" : AgvnHtmlMusic.script(this::on) + AgvnHtmlWriting.script(this::on, asset -> FileUtils.readString(activity, asset));
     }
 
     private int[] size() {
@@ -217,6 +217,10 @@ final class AgvnHtmlChoices {
             List<Integer> words = new ArrayList<>();
             AgvnHtmlWriting.rows(its, keys, words);
             for (int word : words) names.add(activity.getString(word));
+            if (AgvnHtmlMusic.fits(activity.index())) {
+                names.add(activity.getString(R.string.agvn_nc_words_music));
+                keys.add(AgvnHtmlMusic.EARLY);
+            }
         }
         boolean[] now = new boolean[keys.size()];
         for (int i = 0; i < now.length; i++) now[i] = on(keys.get(i));

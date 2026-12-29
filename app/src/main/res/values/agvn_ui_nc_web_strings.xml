@@ -56,4 +56,5 @@
     <string name="agvn_nc_words_wrap">Tự xuống dòng khi câu thoại tràn khung</string>
     <string name="agvn_nc_words_size">Chữ trong khung thoại to hơn</string>
     <string name="agvn_nc_words_font">Dùng phông chữ của máy. Chọn khi chữ thiếu dấu hoặc khó đọc</string>
+    <string name="agvn_nc_words_music">Nhạc nền vào sớm hơn. Chọn khi đổi nhạc phải chờ lâu mới có tiếng</string>
 </resources>

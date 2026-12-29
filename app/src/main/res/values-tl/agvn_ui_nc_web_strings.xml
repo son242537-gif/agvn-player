@@ -56,4 +56,5 @@
     <string name="agvn_nc_words_wrap">Kusang lumipat ng linya kapag lampas sa kahon ang usapan</string>
     <string name="agvn_nc_words_size">Mas malaking teksto sa kahon ng usapan</string>
     <string name="agvn_nc_words_font">Gamitin ang font ng telepono. Piliin kapag may kulang na letra o mahirap basahin</string>
+    <string name="agvn_nc_words_music">Mas maagang tumugtog ang background music. Piliin kapag matagal bago marinig ang bagong tugtog</string>
 </resources>

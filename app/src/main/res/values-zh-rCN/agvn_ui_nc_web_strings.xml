@@ -56,4 +56,5 @@
     <string name="agvn_nc_words_wrap">对话超出文本框时自动换行</string>
     <string name="agvn_nc_words_size">放大对话框里的文字</string>
     <string name="agvn_nc_words_font">使用手机的字体。文字缺失或难以辨认时选择</string>
+    <string name="agvn_nc_words_music">背景音乐更早响起。换音乐后要等很久才有声音时选择</string>
 </resources>

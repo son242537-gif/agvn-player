@@ -1252,6 +1252,8 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   - Chỉ trong khung thoại: mô tả vật phẩm, lựa chọn, bảng của plugin giữ như cũ.
   - Game có plugin tự xuống dòng (`WordWrap`, `VisuMZ_1_MessageCore`, `YEP_MessageCore`…) thì chỉ còn mục phông.
   - Test: `tools/agvn/tests/browser/writing_cases.js`, `AgvnHtmlPluginsTest`.
+- **Nhạc nền vào sớm hơn, game RPG Maker MZ (sau bản 0.1.148, `AgvnHtmlMusic`, `html-music.js`):** mục thứ tư của menu đó,
+  tắt sẵn; cách làm và số đo ở `hoc-tu-app-khac.md` mục F5.
 - **Game Unity, Godot xuất ra web (sau bản 0.1.148):** các game này trông vào máy chủ web, ở đây là app.
   - Tệp nén `.gz` (`AgvnHtmlGzip`): WebView không tự giải nén thứ app trả về, nên app giải nén trước. Chỉ áp cho thư mục
     có `*.loader.js` (Unity 2020 trở lên) và cho tệp chỉ có ở dạng `.gz` (trang xin `a.json`, game có `a.json.gz`). Tệp

@@ -189,6 +189,15 @@ Nhờ hai, ba người chơi có máy Mali hoặc Adreno 6xx, 4-8 GB RAM: chơi 
 3. Godot tự tắt khi vẽ hình: app mời Vulkan, rồi Direct3D 11 (ANGLE).
 4. Game nặng: "GPU hết bộ nhớ dựng hình" có nút hạ "Đồ họa".
 
+Đo nhạc của game RPG Maker MZ, trên một máy yếu (tốt nhất là Mali), cùng một game có bài nhạc dài từ 3 phút:
+
+1. Mở game, vào tới bản đồ, đổi bản đồ có nhạc khác, vào rồi ra một trận đấu. "Gửi nhật ký": dòng `nhạc nền: chờ … giây` ghi
+   chờ bao lâu, riêng giải mã bao lâu. Không có dòng nào: mọi bài đều có tiếng trong 1 giây, thôi không cần công tắc.
+2. ☰ → "Chữ và plugin của game" → bật "Nhạc nền vào sớm hơn", làm lại y hệt. So hai con số; bấm giờ thêm bằng tai.
+3. Vẫn bật: nghe một bài chạy hết rồi lặp lại (không khựng, không hai đoạn chồng nhau), nhạc sau trận đấu nối đúng chỗ, tiếng
+   động không trễ. Xem FPS và nhiệt sau 10 phút so với lúc tắt.
+4. Chờ trên 2 giây khi tắt, và khi bật còn dưới 1 giây mà FPS không kém: báo lại để app mời bật khi game chờ lâu.
+
 ## Hai tuần một lần: thử trước WebView sắp ra
 
 Game MV, MZ, HTML và Electron "Chạy nhẹ" trong WebView của máy, do Google tự cập nhật. Từ 08/09/2026 (bản 153) cứ hai tuần
