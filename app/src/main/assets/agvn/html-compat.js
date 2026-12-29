@@ -997,10 +997,15 @@
         // in logcat and the session's logs too: MZ's main.js shows it on the game screen only (26/10/2026)
         console.error('[AGVN] lỗi khi nạp script: ' + loadError + (e && e.stack ? '\n' + e.stack : ''));
     });
+    /** What MZ's error screen (main.js's, or the engine's own) says now; '' when it says nothing. */
+    function errorShown() {
+        var printer = document.getElementById('errorPrinter');
+        return printer ? String(printer.innerText || printer.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    }
+
     window.addEventListener('load', function () {
         setTimeout(function () { // main.js has had the load event by then
-            var printer = document.getElementById('errorPrinter');
-            var shown = printer ? String(printer.innerText || printer.textContent || '').replace(/\s+/g, ' ').trim() : '';
+            var shown = errorShown();
             if (shown && !(window.SceneManager && SceneManager._scene)) keepFatal(loadError || shown);
         }, 0);
         // 15: MV goes on after an error in a script as it loads; when that error kept its first scene from coming, the
@@ -1014,7 +1019,8 @@
             console.error('[AGVN] game chưa vào cảnh đầu sau 15 giây: ' + text);
             if (!loadError) return;
             keepFatal(text);
-            if (window.Graphics && typeof Graphics.printError === 'function')
+            // MZ's main.js has shown it by now: the engine would make a second screen over it, and neither could be read
+            if (!errorShown() && window.Graphics && typeof Graphics.printError === 'function')
                 Graphics.printError(said('loadTitle', 'Lỗi khi nạp game'), text);
         }, 15000);
     });

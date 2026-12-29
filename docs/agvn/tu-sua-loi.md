@@ -3561,7 +3561,8 @@ trong mã app.
     lỗi bắt được), `module` (`createRequire`).
   - **MV đen màn:** 15 giây sau sự kiện `load`, nếu `SceneManager._scene` vẫn chưa có mà đã có lỗi nạp script hay mô-đun
     thiếu, app hiện lỗi đó trên màn hình lỗi của game (`Graphics.printError`) và giữ cho "Tự sửa lỗi". Không có lỗi nào
-    thì không hiện gì, nên game nạp chậm không bị báo nhầm.
+    thì không hiện gì, nên game nạp chậm không bị báo nhầm. MZ đã có màn lỗi của `main.js` thì app để nguyên màn đó: in
+    thêm là hai lớp chữ đè nhau, không đọc được lớp nào.
 - **Mục 7 của báo cáo (phím ảo che danh sách lệnh):** "Chạy nhẹ" đã có nút 👁 trên thanh trên cùng để ẩn hay hiện toàn
   bộ phím ảo, nhớ theo từng game; ✎ dời hay xoá từng phím.
 - **Chưa thử:** thư viện pino thật với các mô-đun mới (người báo cũng chưa thử: bản vá của họ thay hẳn thư viện). Nếu nó
