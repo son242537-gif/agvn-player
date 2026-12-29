@@ -105,6 +105,9 @@ Cần một game DirectX đang chạy tốt.
    thư mục game. Mở: tắt, thư viện nói "Game thiếu file mfc100.dll" có nút "Lấy mfc100.dll từ bộ cài…". Bấm: game chạy,
    `su-kien.txt` có dòng `Thư viện lấy từ bộ cài`, cạnh exe có `mfc100.dll`. Làm lại với `oalinst.exe` và một bộ cài PhysX:
    hai loại này chưa có bộ cài nào để thử trên PC.
+6. "Cho game dùng bộ nhớ theo cách dễ tính hơn": một game Windows đang chạy tốt và một game hay văng bất chợt. Báo "Game tự tắt, văng ra",
+   thử tới cách đó, mở lại. `moi-truong.txt` có `WINE_HEAP_DELAY_FREE=1` và `WINE_HEAP_ZERO_MEMORY=1`. Ghi FPS và RAM ở cùng một chỗ, trước
+   và sau, rồi chơi game hay văng 30 phút: còn văng không.
 
 ## 4. RPG Maker MV, MZ ("Chạy nhẹ")
 
@@ -208,11 +211,15 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 2. Chạy bằng Windows, thêm mới một game 1280×720: hộp xem trước, phần "Chi tiết", ghi "Độ phân giải: 1280x1024", hình được phóng vừa màn hình.
 3. Game đen mãi lúc mở: chừng 30 giây sau có "Đổi màn hình game thành 1280×1024". Bấm, mở lại: có hình.
 4. Phim không phát: "Phim trong game không phát được" có "Bỏ qua phim" và "Chạy lại bằng Wine mới", thử cả hai.
+5. "Vẽ phim của game KiriKiri trong khung hình của game": một game KiriKiri Z có phim mở đầu phát được. Báo "Hoạt ảnh, video hoặc hiệu
+   ứng không chạy", chọn cách đó, mở lại: phim nằm trong hình game, có tiếng, hết phim vào menu. Ghi phim mượt hơn hay kém hơn.
 
 ## 11. Unreal, Godot
 
 1. Thêm một game Unreal: app chọn đúng tệp `…-Shipping.exe`, vào chơi được; FPS, RAM, nhiệt không kém bản trước.
 2. Unreal báo "Feature Level 11.0" hoặc "GameThread timed out", bấm OK: thư viện nói đúng lỗi, thử nút đầu.
+   Unreal 5 tắt sớm và `su-kien.txt` ghi `Game nạp d3d12.dll của Wine`: nút "Cho game Unreal vẽ bằng DirectX 11" đứng trước nút VKD3D.
+   Bấm, mở lại: game vào menu. Game báo không có DirectX 11 thì "Vẫn còn lỗi" bỏ tham số `-dx11`.
 3. Godot chạy bằng Windows: "Game chậm, giật, lag" → cách đầu là "Chạy nhẹ". Save còn; "Vẫn còn lỗi" thì về Windows.
 4. Godot "Chạy nhẹ" có đốm đen: cách đầu là đổi giữa Vulkan và OpenGL. Game có Spine: nhân vật Spine cử động.
 

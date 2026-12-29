@@ -31,6 +31,12 @@ final class AgvnFixHelp {
                 return R.string.agvn_nc_help_wined3d;
             case AgvnDx12.FIX:
                 return R.string.agvn_nc_help_vkd3d;
+            case AgvnEngineRules.HEAP:
+                return R.string.agvn_nc_help_heap;
+            case AgvnEngineRules.UNREAL_11:
+                return R.string.agvn_nc_help_ue_dx11;
+            case AgvnEngineRules.MOVIE:
+                return R.string.agvn_nc_help_kirikiri_movie;
             case AgvnDirectDraw.CNC: case AgvnDirectDraw.D7VK:
                 return R.string.agvn_nc_help_ddraw;
             case "driver-other":

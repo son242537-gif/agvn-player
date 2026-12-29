@@ -469,11 +469,11 @@ lỗi: người chơi báo …, thử: …"). Trạng thái nằm cùng file c�
 | Màn hình đen dù game vẫn chạy | Đồng bộ khung hình; Godot: Chạy nhẹ, cách vẽ khác; sysmem; nâng Đồ họa; đổi DXVK; đổi driver; WineD3D; chạy không có mod; về cấu hình gốc |
 | Game chậm, giật, lag | Godot: Chạy nhẹ; hạ Đồ họa; DXVK chạy thẳng trên chip ARM; chế độ Gmem; để Turnip tự chọn; giả lập CPU nhanh hơn; báo cho game bộ nhớ hình nhỏ hơn (4096 MB máy mạnh, 2048 MB máy khác; game Unreal, Unity và game chưa rõ engine, không cho game DirectX 8, 9: `AgvnVramTold`); bỏ bớt khung hình (RPG Maker); mở cài đặt Tiết kiệm pin |
 | Game đứng hình, treo | Giả lập CPU ổn định hơn; chạy không có mod; giả lập CPU giữ đúng thứ tự bộ nhớ; tắt Esync; game Unity: vẽ bằng một luồng; Godot: Chạy nhẹ; tắt DXVK async; Godot: cách vẽ khác; đổi DXVK; đổi driver; về cấu hình gốc |
-| Game tự tắt, văng ra | Giả lập CPU ổn định hơn; để game Unity tự chọn chất lượng; chạy không có mod; game Unity: vẽ bằng một luồng; Godot: Chạy nhẹ, cách vẽ khác; đổi DXVK; đổi driver; về cấu hình gốc |
-| Không có tiếng, tiếng rè hoặc lắp | Đổi giữa PulseAudio và ALSA; game ở Proton 10, 11: phát thẳng ra Android; về cấu hình gốc |
+| Game tự tắt, văng ra | Giả lập CPU ổn định hơn; để game Unity tự chọn chất lượng; chạy không có mod; game Unity: vẽ bằng một luồng; Godot: Chạy nhẹ, cách vẽ khác; đổi DXVK; đổi driver; dùng bộ nhớ dễ tính hơn; về cấu hình gốc |
+| Không có tiếng, tiếng rè hoặc lắp | Đổi giữa PulseAudio và ALSA; game ở Proton 10, 11: phát thẳng ra Android; KiriKiri: vẽ phim trong khung hình; về cấu hình gốc |
 | Chữ lỗi, ô vuông, ký tự lạ | Chạy game bằng tiếng Nhật; bằng tiếng Trung; cho game thấy phông có sẵn trong app và quy tắc làm mịn chữ (`AgvnFontConfig`, chỉ khi bấm vì chữ có thể đổi nét); game ở Proton 10 (bản 9 không nhận ngôn ngữ nào): Proton 11 thay cho hai cách đó; về cấu hình gốc |
 | Hình mờ, vỡ hoặc quá nhỏ | Nâng Đồ họa; Godot: Chạy nhẹ; để game Unity tự chọn chất lượng |
-| Hoạt ảnh, video hoặc hiệu ứng không chạy (bản 0.1.28) | Godot: Chạy nhẹ, cách vẽ khác; tắt DXVK async; nâng Đồ họa; để game Unity tự chọn chất lượng; đổi DXVK; đổi driver; WineD3D; về cấu hình gốc |
+| Hoạt ảnh, video hoặc hiệu ứng không chạy (bản 0.1.28) | Godot: Chạy nhẹ, cách vẽ khác; KiriKiri: vẽ phim trong khung hình; tắt DXVK async; nâng Đồ họa; để game Unity tự chọn chất lượng; đổi DXVK; đổi driver; WineD3D; về cấu hình gốc |
 | Chạm, bấm không ăn (bản 0.1.31) | Gửi cú chạm như chuột thật, hoặc như trước với game đang bật cách đó; chạy bằng bản Windows (game Chạy nhẹ); về cấu hình gốc |
 | Lỗi khác | Dùng lại cấu hình đã chạy được; về cấu hình gốc; giả lập CPU ổn định hơn; Godot: Chạy nhẹ, cách vẽ khác; đổi DXVK; đổi driver; chạy không có mod |
 
@@ -521,6 +521,18 @@ Các cách sửa mới (`AgvnRepairFixes`), mỗi cách đổi một cấu hình
   ngay trong tiến trình của game, không qua PulseAudio hay ALSA của app. Có thể bớt trễ và bớt rè trên máy yếu, chưa có số đo;
   phần trễ của tai nghe Bluetooth thì vẫn còn. Game ở Proton 9 không có cách này, và game quay về Proton 9 thì tự dùng lại
   PulseAudio. Không phải lựa chọn trong "Cấu hình" cho tới khi đo xong (lượt 7 của `phieu-thu-may.md`).
+- **Luật theo loại game, học từ danh sách công khai của người chơi Linux** (`AgvnEngineRules`, sau bản 0.1.148, **chưa thử máy**).
+  Đọc ngày 29/12/2026: umu-protonfixes (BSD-2, chừng 370 tệp, mỗi tệp cho một game) và script của Proton. Chỉ lấy cách lặp lại ở
+  nhiều game và app chưa có; không chép mã, không lấy bản sửa riêng của game nào. Cả ba chỉ là nút bấm, app không tự bật:
+  - **Dùng bộ nhớ dễ tính hơn** (`heap-safe`: `WINE_HEAP_DELAY_FREE=1`, `WINE_HEAP_ZERO_MEMORY=1`; Proton đặt cho 8 và 3 game):
+    game văng bất chợt vì đọc bộ nhớ đã trả hay chưa ghi. Có ở crash, crash của Unity, tắt ngay, "Game tự tắt, văng ra". `ntdll.dll`
+    của Proton 9, 10, 11 trong app đều có hai biến này (đọc chuỗi trong tệp).
+  - **Unreal vẽ bằng DirectX 11** (`ue-dx11`: `-dx11`): khi game đã nạp DirectX 12 rồi tắt sớm, trước khi thử VKD3D. Danh sách không có
+    luật này; đây là tham số của chính Unreal, thêm vì UE5 tự chọn DirectX 12 khi thấy nó.
+  - **Phim KiriKiri vẽ trong khung hình của game** (`kirikiri-movie`: `-vomstyle=layer`): có khi tắt lúc mở phim, "Không có tiếng…" và
+    "Hoạt ảnh, video…". Script của một số game KiriKiri Z đọc tham số này (đã đọc thấy trong một game thật); game khác bỏ qua.
+  - Đã có sẵn từ trước nên không thêm: `d3dcompiler_47`, `xactengine`/`xaudio`, bộ DirectMusic, ngôn ngữ, mod qua `winhttp.dll`, đổi
+    file chạy. Giới hạn số nhân CPU (Proton đặt cho 18 game) đã có ở "Cấu hình", chưa thành cách sửa. `hidewineexports` chỉ Proton 11 đọc.
 - **Tiếng Nhật, tiếng Trung** (`LC_ALL` = `ja_JP.UTF-8`, `zh_CN.UTF-8`).
 - **Game Godot** (bản 0.1.28, sau nhật ký Train45 ngày 07/10/2026: game Godot 4.5 chạy qua Wine, khựng 1–10 giây,
   người chơi báo cảnh có hoạt ảnh bị đứng):

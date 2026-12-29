@@ -32,6 +32,12 @@
     <string name="agvn_nc_fix_vram">告诉游戏设备有 %1$s MB 显存</string>
     <string name="agvn_nc_help_vram">有些游戏会按设备的显存自动选择画质。手机报告的数字很大，游戏可能会自己选“高”。这个方法报告较小的数字，让游戏选择更轻的画质。如果游戏记住了原来的画质，请在游戏自己的设置里重新选择默认画质。如果游戏提示显存不足，就改回原样。</string>
     <string name="agvn_nc_fix_audio_direct">声音直接交给 Android 播放，不经过应用的中间环节（试验）</string>
+    <string name="agvn_nc_fix_heap">用更宽松的方式管理游戏内存（适合随机闪退）</string>
+    <string name="agvn_nc_help_heap">有些游戏会读取已经归还的内存，或读取从未写过的内存。Windows 通常不会出错，在 Wine 上游戏却可能随机闪退。这个方法会让归还的内存多保留一会儿，并在交给游戏前把内存清零。游戏可能会多用一点运行内存，也会稍慢一点。</string>
+    <string name="agvn_nc_fix_ue_dx11">让这个 Unreal 游戏用 DirectX 11 绘图</string>
+    <string name="agvn_nc_help_ue_dx11">游戏尝试使用 DirectX 12 后很快就关闭了。很多 Unreal 游戏也能用 DirectX 11 绘图，对手机更轻。少数游戏只有 DirectX 12，会提示错误：这时请改回原样。</string>
+    <string name="agvn_nc_fix_kirikiri_movie">在游戏画面内绘制 KiriKiri 游戏的视频</string>
+    <string name="agvn_nc_help_kirikiri_movie">KiriKiri 游戏的视频通常在盖住游戏的窗口里播放，可能没有画面、声音破裂，或播放结束后卡住。这个方法让游戏把视频画在自己的画面里。视频可能没那么流畅。有些游戏不读取这个设置，那就不会有任何变化。</string>
     <string name="agvn_nc_wine_links">运行环境约小 400 MB（试验功能）</string>
     <string name="agvn_nc_no_network">阻止此游戏联网（试验功能）</string>
 </resources>
