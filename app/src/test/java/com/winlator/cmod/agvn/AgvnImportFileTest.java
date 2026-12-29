@@ -174,6 +174,22 @@ public class AgvnImportFileTest {
         assertTrue("the card is written over by its name", read("AgvnGameImporter").contains("String name = c.over ? c.profile.name : freeName("));
     }
 
+    /** On a full phone "Nhập" ended in "Profile game không hợp lệ", with "cannot write /data/user/0/…desktop" (29/12/2026). */
+    @Test
+    public void aFullPhoneIsSaidInPlainWordsAndTheGameStaysAsItWas() throws Exception {
+        File copy = new File(tmp.newFolder("profiles"), "agvn-profile.json");
+        assertTrue(AgvnGameImporter.put(copy, "{\"name\":\"old\"}"));
+        assertTrue(new File(copy.getPath() + AgvnSaveCopy.PART, "x").mkdirs()); // nothing can be written beside it
+        assertFalse(AgvnGameImporter.put(copy, "{\"name\":\"new\"}"));
+        assertEquals("it was emptied", "{\"name\":\"old\"}", com.winlator.cmod.core.FileUtils.readString(copy));
+        String dialog = read("AgvnImportDialog"), importer = read("AgvnGameImporter");
+        assertEquals("only a profile that really is wrong is called so", 2, dialog.split("agvn_import_error_title", -1).length);
+        assertFalse("what could not be written is for the log", dialog.contains("failure.getMessage()"));
+        int saved = importer.indexOf("shortcut.saveData();"), none = importer.indexOf("AgvnReimport.extras(desktopFile).isEmpty()", saved);
+        assertTrue("a card without its settings is not \"added\"", saved > 0 && none > saved
+                && none < importer.indexOf("AgvnLibrarySort.added(shortcut, old);"));
+    }
+
     /** 0.1.147 added an Unreal game picked by hand by its exe's folder, as "Win64"; "Cập nhật" then made a "Win64 (2)". */
     @Test
     public void anEntryThatStartsTheVeryExeIsTheSameGame() throws Exception {

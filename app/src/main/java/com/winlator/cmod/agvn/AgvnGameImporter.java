@@ -179,10 +179,10 @@ public final class AgvnGameImporter {
         File profileDir = new File(getProfilesRoot(), name);
         profileDir.mkdirs();
         File profileCopy = new File(profileDir, AgvnProfile.FILE_NAME);
-        if (!FileUtils.writeString(profileCopy, c.profile.toJson()))
-            throw new IOException("cannot write profile to " + profileCopy);
+        if (!put(profileCopy, c.profile.toJson())) throw new IOException("cannot write profile to " + profileCopy);
 
         Map<String, String> kept = keptExtras(container, desktopFile);
+        String before = desktopFile.isFile() ? AgvnLibraryFile.read(desktopFile) : null;
         String entry = "[Desktop Entry]\nName=" + name + "\nExec=env WINEPREFIX=\"" + wineHome(ctx, container) + "/.wine\" wine \""
                 + exeFile.getAbsolutePath() + "\"\nType=Application\nIcon=" + name + "\n";
         if (!AgvnLibraryFile.write(desktopFile, entry)) throw new IOException("cannot write " + desktopFile);
@@ -198,11 +198,31 @@ public final class AgvnGameImporter {
         if (old.isEmpty()) shortcut.putExtra(AgvnKeyCard.EXTRA, AgvnKeyCard.NEW); // its first play says what to press
         if (old.isEmpty()) shortcut.putExtra(EXTRA_TIER_RULES, String.valueOf(DeviceTierManager.getRules(ctx).newest()));
         shortcut.saveData();
+        if (AgvnReimport.extras(desktopFile).isEmpty()) { // room for the program's name, none for the settings after it
+            if (before != null) AgvnLibraryFile.write(desktopFile, before);
+            else desktopFile.delete();
+            throw new IOException("cannot write the settings of " + desktopFile);
+        }
         AgvnLibrarySort.added(shortcut, old); // its id, and the day it came to the library
         PreLaunchCheck.applyUeConfig(ctx, shortcut);
         AgvnGameIcons.write(container, c.gameDir, c.engine, exeFile, name);
         AgvnNoMedia.mark(ctx, c.gameDir); // its pictures stay out of the phone's Gallery
         return desktopFile;
+    }
+
+    /** Writes {@code file} beside its place first: with no room left, the one a game in the library has was emptied. */
+    static boolean put(File file, String text) {
+        File part = new File(file.getPath() + AgvnSaveCopy.PART);
+        try {
+            if (FileUtils.writeString(part, text)) {
+                AgvnSaveCopy.replace(part, file);
+                return true;
+            }
+        } catch (IOException e) {
+            Log.w("AGVN", "not written: " + file, e);
+        }
+        part.delete();
+        return false;
     }
 
     /**

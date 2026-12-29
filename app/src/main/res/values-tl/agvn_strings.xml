@@ -27,7 +27,7 @@
     <string name="agvn_unlimited">walang limit</string>
     <string name="agvn_default_value">default</string>
     <string name="agvn_import_no_container">Wala pang environment (container). Tapusin muna ang unang setup at subukan ulit.</string>
-    <string name="agvn_import_failed">Hindi ma-import ang game: %1$s</string>
+    <string name="agvn_import_failed">Hindi naidagdag ang game sa library. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit.</string>
     <string name="agvn_import_done">Naidagdag ang \"%1$s\" sa library</string>
     <string name="agvn_import_new_version">Naidagdag ang \"%1$s\". Bagong bersyon ito ng \"%2$s\": parehong save ang gamit nito at ng luma.</string>
     <string name="agvn_import_error_title">Hindi valid ang profile ng game</string>

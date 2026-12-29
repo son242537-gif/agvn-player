@@ -27,7 +27,7 @@
     <string name="agvn_unlimited">unlimited</string>
     <string name="agvn_default_value">default</string>
     <string name="agvn_import_no_container">There is no environment (container) yet. Finish the first-time setup, then try again.</string>
-    <string name="agvn_import_failed">Could not import the game: %1$s</string>
+    <string name="agvn_import_failed">The game was not added to the library. Your phone\'s storage may be full: free some space and try again.</string>
     <string name="agvn_import_done">Added \"%1$s\" to the library</string>
     <string name="agvn_import_new_version">Added \"%1$s\". It is a new version of \"%2$s\": it shares saves with the old one.</string>
     <string name="agvn_import_error_title">Invalid game profile</string>

@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.provider.Settings;
+import android.util.Log;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -56,17 +57,15 @@ public final class AgvnImportDialog {
     public static void previewFile(MainActivity activity, File file, Runnable onImported) {
         IO.execute(() -> { // the folder and the library are read from storage
             AgvnImportEntry found = null;
-            RuntimeException error = null;
             try {
                 found = AgvnImportEntry.forFile(activity, file);
             } catch (RuntimeException e) {
-                error = e;
+                Log.w("AGVN", "game not looked at: " + file, e);
             }
             AgvnImportEntry entry = found;
-            String failure = error != null ? String.valueOf(error.getMessage()) : null;
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
-                if (entry == null) showError(activity, activity.getString(R.string.agvn_import_failed, failure));
+                if (entry == null) showError(activity, file.getName(), activity.getString(R.string.agvn_import_failed));
                 else preview(activity, entry, onImported);
             });
         });
@@ -88,7 +87,7 @@ public final class AgvnImportDialog {
         try {
             candidate = AgvnGameImporter.load(gameDir, AgvnProfileCatalog.get(activity), variant);
         } catch (AgvnProfileException e) {
-            showError(activity, e.getMessage());
+            showError(activity, activity.getString(R.string.agvn_import_error_title), e.getMessage());
             return;
         }
         AgvnProfile p = candidate.profile;
@@ -139,7 +138,7 @@ public final class AgvnImportDialog {
     private static void doImport(MainActivity activity, AgvnGameImporter.Candidate candidate, DeviceTier tier,
                                  AgvnLibraryIndex.Existing existing, Runnable onImported) {
         if (new ContainerManager(activity).getContainers().isEmpty()) {
-            showError(activity, activity.getString(R.string.agvn_import_no_container));
+            showError(activity, candidate.profile.name, activity.getString(R.string.agvn_import_no_container));
             return;
         }
         if (existing != null) {
@@ -150,28 +149,29 @@ public final class AgvnImportDialog {
         File exe = new File(candidate.gameDir, candidate.exe);
         // writing the shortcut and reading the exe icon touch storage: off the main thread
         IO.execute(() -> {
-            Exception error = null;
-            String saves = null;
+            String error = null, saves = null;
             try {
                 Container own = known != null ? known : holding(activity, exe);
                 // AGVN: another version of a game in the library joins its container, where its saves are
                 com.winlator.cmod.container.Shortcut older = own != null ? null : AgvnGameVersions.older(
                         new ContainerManager(activity).loadShortcuts(), candidate.profile.name, exe);
                 Container container = own != null ? own : older != null ? older.container : AgvnWine10.forImport(activity);
-                if (container == null) throw new IllegalStateException(activity.getString(R.string.agvn_import_no_container));
+                if (container == null) throw new IllegalStateException("no container");
                 FileManagerFragment.ensureExternalStorageMapped(container, exe); // a memory card's game: its drive letter
                 File made = AgvnGameImporter.importGame(activity, container, candidate, tier);
                 if (older != null) saves = AgvnGameVersions.copyFolderSaves(activity, older,
                         new com.winlator.cmod.container.Shortcut(container, made));
             } catch (Exception e) {
-                error = e;
+                // most often no room left; what could not be written ("/data/user/0/…desktop") says nothing to the player
+                Log.w("AGVN", "game not added: " + exe, e);
+                error = activity.getString(R.string.agvn_import_failed);
             }
-            Exception failure = error;
+            String failure = error;
             String ofSaves = saves;
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 if (failure != null) {
-                    showError(activity, activity.getString(R.string.agvn_import_failed, String.valueOf(failure.getMessage())));
+                    showError(activity, candidate.profile.name, failure);
                     return;
                 }
                 if (ofSaves != null) AgvnSaveDialogs.message(activity, ofSaves); // more than one reads in a toast
@@ -200,9 +200,9 @@ public final class AgvnImportDialog {
         }
     }
 
-    private static void showError(Context ctx, String message) {
+    private static void showError(Context ctx, String title, String message) {
         new AlertDialog.Builder(ctx)
-                .setTitle(R.string.agvn_import_error_title)
+                .setTitle(title)
                 .setMessage(message)
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
