@@ -31,13 +31,14 @@ module.exports = [{
     assert.strictEqual(await p.eval('fs.writeFileSync("big.bin", new Uint8Array(9e6)), fs.statSync("big.bin").size'), 9e6);
   },
 }, {
-  name: 'what the page kept before is still read, and the folder counts when both have a file',
+  name: 'what the page kept before goes to the folder, and the folder counts when both have a file',
   options: { disk: true }, files: { ...files, 'agvn-files/two.txt': 'folder' },
   async run(p) {
     await p.until('window.size');
-    await p.eval('localStorage.setItem("agvn_fs:/old.txt", "old"); localStorage.setItem("agvn_fs:/two.txt", "page"); started = false; location.reload(); 0');
-    await p.until('window.started');
-    assert.deepStrictEqual(await p.eval('[fs.readFileSync("old.txt"), fs.readFileSync("two.txt")]'), ['old', 'folder']);
+    await p.eval('fs.unlinkSync("album/shot.png"); localStorage.setItem("agvn_fs:/old.txt", "old"); localStorage.setItem("agvn_fs:/two.txt", "page"); localStorage.setItem("agvn_fs:/album/shot.png", "\\0agvn-b64:' + SHOT + '"); size = null; started = false; location.reload(); 0');
+    await p.until('window.started && window.size');
+    assert.deepStrictEqual(await p.eval('[fs.readFileSync("old.txt"), fs.readFileSync("two.txt"), Object.keys(localStorage).join()]'), ['old', 'folder', '']);
+    assert.deepStrictEqual(await p.eval('size'), [3, 2], 'a picture saved before is shown');
     assert.deepStrictEqual(await p.eval('fs.writeFileSync("old.txt", "new"), [fs.readFileSync("old.txt"), Object.keys(localStorage).join()]'), ['new', '']);
   },
 }, {

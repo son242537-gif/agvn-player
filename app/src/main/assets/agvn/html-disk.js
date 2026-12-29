@@ -3,7 +3,8 @@
  * data, had them in the page's storage (localStorage): 5 MB at most, and never at an address <img> could show.
  *  - A folder of the app's beside the game holds them, and the app looks there before it looks in the game, whose own
  *    files stay as they are. A file is in one place: written there, it leaves the page's storage, and the other way round.
- *    So what a game wrote before is still read, and when both have it (saves put back), the folder's is the one.
+ *    What a game wrote before goes to the folder as the page starts; when both have it (saves put back), the folder's is
+ *    the one.
  *  - Off until the player turns it on (AgvnHtmlChoices.FILES): then the page's storage takes what is written, as before.
  *    What the folder has is read all the same.
  *  - A name or a size the folder does not take goes to the page's storage too.
@@ -17,15 +18,6 @@
     var take = Storage.prototype.removeItem; // not a game's own
 
     function forget(p) { try { take.call(localStorage, PREFIX + p); } catch (e) { /* no storage */ } }
-
-    if (used) {
-        try {
-            Object.keys(localStorage).forEach(function (key) {
-                var p = key.slice(PREFIX.length);
-                if (key.indexOf(PREFIX) === 0 && app.has(p)) forget(p);
-            });
-        } catch (e) { /* no storage */ }
-    }
 
     window.__agvnDisk = {
         /** {value}, as the page's storage would have it, written to the file {p}; false: it goes to that storage. */
@@ -51,4 +43,15 @@
             };
         }
     };
+
+    if (used) {
+        try {
+            Object.keys(localStorage).forEach(function (key) {
+                var p = key.slice(PREFIX.length);
+                if (key.indexOf(PREFIX) !== 0) return;
+                if (app.has(p)) forget(p);
+                else if (on) window.__agvnDisk.write(p, localStorage.getItem(key)); // turned on for a picture saved before
+            });
+        } catch (e) { /* no storage */ }
+    }
 })();
