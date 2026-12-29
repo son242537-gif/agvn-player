@@ -6391,6 +6391,11 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   `AgvnSilentStart` cho biết tiến trình nào chờ ở đâu. Máy chưa từng bị không qua bước này.
 - **Cái giá:** nếu bản mới vẫn kẹt trên một máy, người chơi máy đó gặp đúng một lần mở hỏng; từ 29/12/2026 app tự mở lại
   lần đó sau 30 giây.
+- **Tắt oan (đo trên POCO F8 Pro, 29/12/2026):** một game Unity có hình sau 0,9 giây rồi đứng yên chờ chạm. Người chơi
+  thoát hai lần mà không chạm, app đếm là hai lần không lên hình (khi đó "lên hình" là vẽ đều hoặc trả lời cú chạm); lần
+  thử không có thư viện có chạm, nên cả máy bị tắt "Tra tệp nhanh" mãi mãi (`bad:2`). Nay khung hình đầu tiên của game đã
+  là lên hình (`AgvnStartupProgress.showed`). `LIB` = 3: máy từng bị tắt, đúng hay oan, được mở thử một lần với thư viện;
+  các số `ok:2`, `bad:2` ở trên nay là `ok:3`, `bad:3`.
 - **Đọc nhật ký sau bản này:** `agvn_fastdir_retest=ok:2` trong `thiet-bi.txt` (Cài đặt rút gọn) = đã sửa đúng trên máy
   đó; `bad:2` = chưa, xem `su-kien.txt` của phiên thử.
 

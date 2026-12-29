@@ -69,6 +69,7 @@ public final class AgvnStartupProgress {
     private String lastLine = "";
     private long lastChangeMs = startMs;
     private volatile boolean done, answered;
+    private boolean showed;
 
     private AgvnStartupProgress(Activity activity, AgvnStatusLine line, List<File> logs, String game) {
         this.activity = activity;
@@ -130,10 +131,13 @@ public final class AgvnStartupProgress {
             if (answers(AgvnMemoryWatch.playerInputMs(), AgvnInputHold.lastFrameMs(), startUptimeMs)) answered = true;
             String tail = tail(log());
             boolean up = drawingTicks >= 2 || answered || ready(tail);
+            if (!showed && (up || showed(AgvnSessionTrack.firstFrameMs(), startMs))) {
+                showed = true; // a still title screen the player leaves without a tap is no failed start
+                if (activity instanceof com.winlator.cmod.XServerDisplayActivity) AgvnSafeStart.up(activity, ((com.winlator.cmod.XServerDisplayActivity) activity).agvnShortcut());
+            }
             if (up || elapsed >= MAX_MS) {
                 if (up) AgvnStartTimes.remember(activity, game, elapsed);
                 if (up) AgvnLaunchSteps.up();
-                if (up && activity instanceof com.winlator.cmod.XServerDisplayActivity) AgvnSafeStart.up(activity, ((com.winlator.cmod.XServerDisplayActivity) activity).agvnShortcut());
                 stop();
                 AgvnLoadAway.up(up); // it loaded on while the player was away: it stops now
                 return;
@@ -206,6 +210,11 @@ public final class AgvnStartupProgress {
     /** CPU used over a span, in cores (1.0 = one core busy all the time). */
     static double share(long ticks, long ms, long clockTicksPerSecond) {
         return ms <= 0 || clockTicksPerSecond <= 0 ? 1 : ticks * 1000.0 / clockTicksPerSecond / ms;
+    }
+
+    /** True when the game showed its first frame at {@code firstFrameMs} (0: none yet) in the start made at {@code startMs}. */
+    static boolean showed(long firstFrameMs, long startMs) {
+        return firstFrameMs != 0 && firstFrameMs >= startMs;
     }
 
     static boolean ready(String tail) {
