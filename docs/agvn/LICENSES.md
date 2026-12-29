@@ -72,6 +72,7 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
       https://github.com/lfdevs/mesa-for-android-container (commit `6fb40f7c`), MIT như Mesa.
     - PanVK cho Mali đã chuẩn bị, chưa đăng: https://github.com/JimVulkan/mali-panvk bản 1.7.0, MIT; gói giữ `NOTICE.txt` của
       dự án. Số 1.34 của driver trong nhân lấy từ ghi chú của https://github.com/zenithblue-oss/panvk-kbase-android (không lấy mã).
+    - RADV cho Xclipse đã chuẩn bị, chưa đăng: https://github.com/JimVulkan/radv-xclipse bản 1.9.5, MIT; gói giữ `NOTICE.txt`.
   - libadrenotools và liblinkernsbypass: BSD-2-Clause. Bản vá cho Android 17 (trong `app/src/main/cpp/agvn/adrenotools.cmake`)
     là của Henrik Rydgård: https://github.com/bylaws/liblinkernsbypass/pull/6 (commit `6b345182`) và
     https://github.com/hrydgard/libadrenotools (commit `8e71ddf1`), cùng giấy phép.

@@ -2725,6 +2725,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
         envVars.put("WRAPPER_VK_VERSION", vulkanVersion);
 
         String blacklistedExtensions = graphicsDriverConfig.get("blacklistedExtensions");
+        blacklistedExtensions = com.winlator.cmod.agvn.AgvnDriverParts.hidden(adrenoToolsDriverId, // AGVN: ray tracing hangs two Xclipse
+                com.winlator.cmod.agvn.DriverSafety.getGpuRenderer(this), blacklistedExtensions);
         envVars.put("WRAPPER_EXTENSION_BLACKLIST", blacklistedExtensions);
 
         String gpuName = graphicsDriverConfig.get("gpuName");

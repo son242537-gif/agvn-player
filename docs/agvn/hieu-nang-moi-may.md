@@ -222,6 +222,16 @@ một máy G57 và một máy G610 trước khi đăng** (`phieu-thu-may.md`, m�
 game Windows đang đen màn sẽ mở được. Đăng như Turnip, ghi hai số vào `AgvnParts.PANVK`. Máy G610 mà hỏng thì bỏ `610` khỏi
 `AgvnDriverParts.PANVK` rồi mới đăng.
 
+**RADV cho Xclipse** (`AgvnParts.RADV`, `github.com/JimVulkan/radv-xclipse` 1.9.5, MIT, không cần root). Cho Galaxy có GPU Xclipse 530,
+540, 550, 920, 940, 950, 960 (Exynos 1480, 1580, 2200 trở lên), Android 14 trở lên. Exynos 1280 và 1380 dùng Mali, không dùng được.
+Driver đọc thẳng ảnh nén BCn nên app tắt phần giải nén ảnh, game tốn ít bộ nhớ hình hơn: hợp với máy Xclipse 960 đã báo driver
+không cấp được bộ nhớ (`tu-sua-loi.md`). Dò tia (ray tracing) làm treo GPU trên 950 và 960, nên trên hai chip này app giấu ba phần
+mở rộng của nó với game (`AgvnDriverParts.hidden`). Còn lại như PanVK.
+
+Làm gói: tải `radv-xclipse-27.0.0-devel-1fb017b.zip` (5 429 615 byte) ở trang phát hành v1.9.5 của dự án, rồi
+`python scripts/agvn/turnip/make-driver-part.py xclipse <tệp>`, ra `radv-xclipse-1.9.5.zip`. Thử trên một máy Exynos (mục 15 của
+`phieu-thu-may.md`), đăng như Turnip, ghi hai số vào `AgvnParts.RADV`.
+
 - **Test:** `AgvnDriverPartsTest`, `tools/agvn/tests/test_driver_part.py`.
 
 ### OpenGL cho game Godot (`AgvnGlDriver.forGodot`)

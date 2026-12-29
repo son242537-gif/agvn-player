@@ -225,6 +225,8 @@ Nhờ hai, ba người chơi có máy Mali hoặc Adreno 6xx, 4-8 GB RAM: chơi 
    game): `thiet-bi.txt` trong "Gửi nhật ký" có dòng "driver Mali trong nhân (kbase)" kèm số. Một game đang đen màn, một game Unity, một game Unreal, một
    game DirectX 9: có hình không, màu đúng không, chơi 30 phút, có lúc RAM gần hết, máy không đứng. Rồi "Tự sửa lỗi": cách đầu là
    "Quay về driver đồ họa trước", bấm một lần thì game chạy lại như cũ.
+8. Galaxy có Xclipse, Android 14 trở lên, driver mở RADV (`radv-xclipse-1.9.5.zip`, cài từ tệp): làm như bước 7, thêm một game 3D
+   nhiều ảnh lớn. Trên 950 hoặc 960, một game DirectX 12 bật được dò tia: game báo máy không có, máy không treo.
 
 **Làm nét hình trên máy tầm trung: đo trước, mặc định chưa đổi.** Máy mạnh mở game với bước làm nét SGSR bật sẵn, máy khác
 thì người chơi tự bật ở "Chỉnh đồ họa". Đo trên hai máy hạng Trung bình (một Snapdragon như 7s Gen 3 hay 870, một Mali), game

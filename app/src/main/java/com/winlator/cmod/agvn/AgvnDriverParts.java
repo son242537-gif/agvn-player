@@ -49,7 +49,17 @@ public final class AgvnDriverParts {
     static final Driver PANVK = new Driver("panvk-mali-1.7.0", AgvnParts.PANVK, 31, 64,
             "Mali-G(31|51|52|57|68|71|72|76|77|78|610|615|710|715|720|925|1-Ultra)");
 
-    private static final Driver[] ALL = {TURNIP, PANVK};
+    /**
+     * RADV for the Xclipse GPU of an Exynos phone (github.com/JimVulkan/radv-xclipse 1.9.5, MIT, no root). Not for an Exynos
+     * with a Mali (1280, 1380). It reads BCn textures as they are, which holds less graphics memory than unpacked ones.
+     */
+    static final Driver RADV = new Driver("radv-xclipse-1.9.5", AgvnParts.RADV, 34, 64,
+            "Xclipse\\D*(530|540|550|920|940|950|960)");
+    /** Ray tracing hangs these two with {@link #RADV} (its page, 12/2026), so a game is not shown that they can. */
+    private static final Pattern NO_RAYS = Pattern.compile("Xclipse\\D*9[56]0(?!\\d)", Pattern.CASE_INSENSITIVE);
+    private static final String[] RAYS = {"VK_KHR_ray_tracing_pipeline", "VK_KHR_ray_query", "VK_KHR_acceleration_structure"};
+
+    private static final Driver[] ALL = {TURNIP, PANVK, RADV};
 
     private AgvnDriverParts() {}
 
@@ -70,6 +80,14 @@ public final class AgvnDriverParts {
      */
     public static String forDisplay(String driver) {
         return isPart(driver) && !TURNIP.id.equals(driver) ? AgvnFixes.SYSTEM : driver;
+    }
+
+    /** The extensions hidden from a game ({@code hidden}, "A,B") with those {@code driver} must not use on {@code gpu}. */
+    public static String hidden(String driver, String gpu, String hidden) {
+        if (!RADV.id.equals(driver) || gpu == null || !NO_RAYS.matcher(gpu).find()) return hidden;
+        StringBuilder all = new StringBuilder(hidden == null ? "" : hidden);
+        for (String ray : RAYS) if (all.indexOf(ray) < 0) all.append(all.length() > 0 ? "," : "").append(ray);
+        return all.toString();
     }
 
     /** The driver called {@code id} in a game's settings, or null: one of the app's own, the phone's or the player's. */

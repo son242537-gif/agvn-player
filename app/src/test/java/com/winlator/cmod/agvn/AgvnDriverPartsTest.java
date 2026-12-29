@@ -22,7 +22,8 @@ import java.util.Map;
 
 /** The graphics drivers a phone may download: which phone gets which, the way back, and what a start does without one. */
 public class AgvnDriverPartsTest {
-    private static final AgvnDriverParts.Driver[] ALL = {AgvnDriverParts.TURNIP, AgvnDriverParts.PANVK};
+    private static final AgvnDriverParts.Driver[] ALL = {AgvnDriverParts.TURNIP, AgvnDriverParts.PANVK,
+            AgvnDriverParts.RADV};
 
     @Test
     public void aSnapdragonGetsTheNewTurnip() {
@@ -53,6 +54,24 @@ public class AgvnDriverPartsTest {
         assertTrue(AgvnKbase.fits("Mali-G57", before));
         assertFalse("an app may not open it, or it did not answer", AgvnKbase.fits("Mali-G57", 0));
         assertEquals("1.34", AgvnKbase.name(fresh));
+    }
+
+    @Test
+    public void anXclipseGetsRadvWithoutRayTracingWhereThatHangs() {
+        String radv = AgvnDriverParts.RADV.id, rays = "VK_KHR_ray_tracing_pipeline,VK_KHR_ray_query,VK_KHR_acceleration_structure";
+        for (String chip : Arrays.asList("530", "540", "550", "920", "940", "950", "960")) {
+            String gpu = "Samsung Xclipse " + chip;
+            assertSame(chip, AgvnDriverParts.RADV, AgvnDriverParts.forPhone(gpu, 34));
+            assertNull("Android 13", AgvnDriverParts.forPhone(gpu, 33));
+            boolean hangs = chip.equals("950") || chip.equals("960");
+            assertEquals(chip, hangs ? rays : "", AgvnDriverParts.hidden(radv, gpu, ""));
+            assertEquals("the phone's own driver", "", AgvnDriverParts.hidden("System", gpu, ""));
+        }
+        assertEquals("the game's own stay, none twice", "VK_KHR_ray_query,VK_KHR_ray_tracing_pipeline,VK_KHR_acceleration_structure",
+                AgvnDriverParts.hidden(radv, "Xclipse 960", "VK_KHR_ray_query"));
+        assertNull(AgvnDriverParts.forPhone("Xclipse 970", 34));
+        assertEquals("System", AgvnDriverParts.forDisplay(radv));
+        assertEquals("it reads textures as they are", "none", AgvnBcn.effective("full", radv));
     }
 
     @Test

@@ -4,6 +4,7 @@
 
   turnip <libvulkan_freedreno.so> <license.rst> [<opengl_freedreno.tzst>]     what build-turnip.sh made
   mali   <mali-panvk-27.0.0-devel-r11.zip>     from github.com/JimVulkan/mali-panvk, release v1.7.0, as published there
+  xclipse <radv-xclipse-27.0.0-devel-1fb017b.zip>    from github.com/JimVulkan/radv-xclipse, release v1.9.5
 
 The library is looked at, not run: a 64-bit ARM one that names its version and the chips the app offers it for. A
 project's own .zip is used only when its SHA-256 is the one in scripts/agvn/pins.txt.
@@ -27,6 +28,9 @@ BUILDS = {
     "mali": {"id": "panvk-mali-1.7.0", "file": "panvk-mali-1.7.0.zip", "library": "libvulkan_panfrost.so",
              "version": "PanVK 27.0.0-devel r11", "source": "https://github.com/JimVulkan/mali-panvk (MIT)",
              "says": ("PANVK_DEBUG",), "android": 31, "pin": "mali_panvk_zip_sha256"},
+    "xclipse": {"id": "radv-xclipse-1.9.5", "file": "radv-xclipse-1.9.5.zip", "library": "vulkan.radeon.so",
+                "version": "RADV 27.0.0-devel 1fb017b", "source": "https://github.com/JimVulkan/radv-xclipse (MIT)",
+                "says": ("RADV_DEBUG",), "android": 34, "pin": "radv_xclipse_zip_sha256"},
 }
 OPENGL = "opengl_freedreno.tzst"
 
