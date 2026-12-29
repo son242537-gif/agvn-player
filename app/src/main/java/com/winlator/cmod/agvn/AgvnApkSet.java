@@ -1,7 +1,10 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.os.Build;
+
 import java.io.Closeable;
+import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -9,8 +12,10 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
@@ -23,6 +28,8 @@ final class AgvnApkSet {
     private static final List<String> PACKAGES = Arrays.asList(".xapk", ".apks", ".apkm");
     /** Of a package made with bundletool: the same app once more, for old phones and for trying it out. */
     private static final List<String> OTHER_COPIES = Arrays.asList("standalones/", "instant/");
+
+    private static final int MAX_TOC = 16 << 20;
 
     /** One APK of the game. */
     static final class Part {
@@ -51,14 +58,29 @@ final class AgvnApkSet {
         return false;
     }
 
-    /** What the package {@code file} brings; an IOException when it cannot be read or has no APK. */
+    /** What the package {@code file} brings for this phone; an IOException when it cannot be read or has no APK. */
     static AgvnApkSet ofPackage(File file) throws IOException {
+        return ofPackage(file, Build.VERSION.SDK_INT);
+    }
+
+    static AgvnApkSet ofPackage(File file, int sdk) throws IOException {
         AgvnApkSet set = new AgvnApkSet(file);
         try (ZipFile zip = new ZipFile(file)) {
             for (ZipEntry e : Collections.list(zip.entries())) {
                 String lower = e.getName().toLowerCase(Locale.ROOT);
                 if (lower.endsWith(".obb")) set.data = true;
                 if (lower.endsWith(".apk") && !otherCopy(lower)) set.parts.add(new Part(e.getName(), e.getSize()));
+            }
+            ZipEntry toc = zip.getEntry("toc.pb");
+            if (toc != null && toc.getSize() < MAX_TOC) {
+                Set<String> names = new HashSet<>();
+                for (Part part : set.parts) names.add(part.name);
+                byte[] list = new byte[(int) Math.max(0, toc.getSize())];
+                try (DataInputStream in = new DataInputStream(zip.getInputStream(toc))) {
+                    in.readFully(list);
+                }
+                Set<String> others = AgvnApkVariants.notFor(list, sdk, names);
+                set.parts.removeIf(part -> others.contains(part.name));
             }
         } catch (IllegalArgumentException e) { // a name that is no text
             throw new IOException(e);

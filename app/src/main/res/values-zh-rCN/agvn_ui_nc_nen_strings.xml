@@ -78,7 +78,7 @@
     <string name="agvn_nc_nen_place_to_card">要把整个游戏文件夹（%1$s）移到存储卡吗？\n\n手机会腾出空间，但游戏打开和加载会更慢。取出存储卡后无法玩这个游戏。存档会保留。</string>
     <string name="agvn_nc_nen_place_to_phone">要把整个游戏文件夹（%1$s）从存储卡移回手机存储吗？\n\n游戏打开和加载会更快。存档会保留。</string>
     <string name="agvn_nc_nen_place_yes">移动</string>
-    <string name="agvn_nc_nen_apk_ask">“%1$s”是游戏的安卓版，不是 Windows 版。App 可以帮你安装，和普通应用一样。它不会出现在 AGVN Player 的游戏库里。</string>
+    <string name="agvn_nc_nen_apk_ask">“%1$s”是游戏的安卓版，不是 Windows 版。本应用可以帮你安装，和普通应用一样。它不会出现在 AGVN Player 的游戏库里。</string>
     <string name="agvn_nc_nen_apk_data">这个安装包还带有单独的数据。安卓不允许其他应用把这些数据复制到游戏里，所以装好后游戏可能会要求再下载，或者打不开。</string>
     <string name="agvn_nc_nen_apk_install">安装游戏</string>
     <string name="agvn_nc_nen_apk_unread">读不了这个安装包，通常是因为没有下载完整。请重新下载后再试一次。</string>
