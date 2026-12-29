@@ -67,4 +67,6 @@
     <string name="agvn_nc_shot_folder">应用文件夹</string>
     <string name="agvn_nc_zoom">双指缩放</string>
     <string name="agvn_nc_zoom_on">双指缩放，单指拖动可移动画面。要在游戏里拖动，请先按住不动再拖。</string>
+    <string name="agvn_nc_upright">竖屏模式</string>
+    <string name="agvn_nc_upright_on">画面在上，按键在下。用 ✎ 单独调整竖屏按键，横屏按键不变。</string>
 </resources>

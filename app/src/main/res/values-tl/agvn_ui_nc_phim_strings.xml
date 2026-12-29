@@ -67,4 +67,6 @@
     <string name="agvn_nc_shot_folder">Folder ng app</string>
     <string name="agvn_nc_zoom">Mag-zoom gamit ang dalawang daliri</string>
     <string name="agvn_nc_zoom_on">Dalawang daliri para mag-zoom, isa para ilipat ang larawan. Pumirmi muna bago mag-drag sa game.</string>
+    <string name="agvn_nc_upright">Portrait mode</string>
+    <string name="agvn_nc_upright_on">Nasa itaas ang larawan, nasa ibaba ang mga key. I-edit sa ✎ ang mga key ng portrait; hindi magbabago ang sa landscape.</string>
 </resources>

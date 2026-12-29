@@ -44,7 +44,7 @@ final class AgvnLightEditor {
         active = false;
         toolbar.setVisible(false);
         boolean changed = tools.keys.changed();
-        if (changed) tools.prefs.setLayout(tools.game, tools.layout.toJson(), tools.pick.id);
+        if (changed) tools.keepKeys();
         tools.keys.setEditing(false);
         tools.editEnded();
         AppUtils.showToast(tools.activity, changed ? R.string.agvn_edit_saved : R.string.agvn_edit_unchanged);
@@ -59,6 +59,7 @@ final class AgvnLightEditor {
     }
 
     private void add(AgvnLightLayout.Element key) {
+        if (tools.upright != null) tools.upright.size(key);
         tools.layout.elements.add(key);
         tools.keys.select(tools.layout.elements.size() - 1); // the tools act on it at once
         tools.keys.markChanged();

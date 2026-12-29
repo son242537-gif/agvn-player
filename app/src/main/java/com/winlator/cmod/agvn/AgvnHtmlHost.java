@@ -7,6 +7,7 @@ import android.webkit.WebView;
 import com.winlator.cmod.R;
 
 import java.io.File;
+import java.util.function.Consumer;
 
 /**
  * What the "Chạy nhẹ" toolkit asks of an HTML game ({@link AgvnHtmlActivity}): keys and mouse actions as page events
@@ -54,6 +55,16 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
     @Override
     public boolean eightWay() {
         return !rpgMaker(root);
+    }
+
+    @Override
+    public boolean canTurn() {
+        return true;
+    }
+
+    @Override
+    public void askPicture(Consumer<Float> told) {
+        web.evaluateJavascript(AgvnHtmlKeys.PICTURE, shape -> told.accept(AgvnHtmlKeys.number(shape)));
     }
 
     @Override

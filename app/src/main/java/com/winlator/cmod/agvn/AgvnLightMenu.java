@@ -22,9 +22,9 @@ import com.winlator.cmod.R;
 /**
  * The menu Back (or [☰]) opens on a "Chạy nhẹ" game: a panel on the left, dark as the Windows games' sidebar, with
  * the game's own menu, the keyboard, the on-screen keys (show, opacity, vibration, move, key sets, the speed of "Tua
- * nhanh"), the zoom, the HUD, a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and quitting. The
- * game waits behind it, or keeps running when its engine cannot wait ({@link AgvnLightTools.Host#canPause}); Back or a
- * tap beside the panel closes it.
+ * nhanh"), the zoom, "Xoay dọc", the HUD, a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and
+ * quitting. The game waits behind it, or keeps running when its engine cannot wait ({@link AgvnLightTools.Host#canPause});
+ * Back or a tap beside the panel closes it.
  */
 final class AgvnLightMenu {
     private static final int TEXT = 0xFFDDF6FF, MUTED = 0xFF9FA5B1, ROW = 0xFF1A1A20, PANEL = 0xF2121216;
@@ -34,11 +34,12 @@ final class AgvnLightMenu {
     /** The switch and the slider in today's look: the Ren'Py and RPG Maker screens keep Android's oldest theme. */
     private final Context widgets;
     private final float dp;
-    private final int width;
+    private int width;
     private final FrameLayout root;
     private final ScrollView scroll;
-    private final LinearLayout panel;
-    private final Switch keys, vibrates, zoom, hud;
+    private final LinearLayout panel, sets;
+    /** {@link #upright} is null for a runner without it. */
+    private final Switch keys, vibrates, zoom, upright, hud;
     private final SeekBar opacity;
     /** True while {@link #open} sets the switches, so their listeners do nothing. */
     private boolean filling, open;
@@ -73,11 +74,13 @@ final class AgvnLightMenu {
         opacity = seekRow();
         vibrates = switchRow("📳", R.string.enable_touchscreen_haptics, (b, on) -> { if (!filling) tools.setVibrates(on); });
         row("✎", R.string.agvn_light_edit, TEXT, tools::edit);
-        row("🗂", R.string.agvn_light_sets, TEXT, tools::openSets);
+        sets = row("🗂", R.string.agvn_light_sets, TEXT, tools::openSets);
         if (tools.fast != null) tools.fast.speedRow(rowLayout("⏩", R.string.agvn_nc_fast_speed, TEXT));
         if (tools.fast != null) text(a.getString(R.string.agvn_nc_fast_hint, a.getString(R.string.agvn_light_fast_forward)), 12, MUTED, false, px(4), 0);
         text(a.getString(R.string.agvn_light_other_section), 12, MUTED, true, px(12), 0);
         zoom = switchRow("🔍", R.string.agvn_nc_zoom, (b, on) -> { if (!filling) after(() -> tools.zoom.set(on)); });
+        upright = !tools.host.canTurn() ? null
+                : switchRow("📱", R.string.agvn_nc_upright, (b, on) -> { if (!filling) after(() -> tools.upright.set(on)); });
         hud = switchRow("📊", R.string.agvn_light_hud, (b, on) -> { if (!filling) tools.setHud(on); });
         row("📷", R.string.agvn_nc_shot, TEXT, () -> after(() -> AgvnShot.take(a))).setOnLongClickListener(v -> {
             after(() -> AgvnShot.askWhere(a, null));
@@ -91,8 +94,7 @@ final class AgvnLightMenu {
                 : () -> AgvnGracefulExit.ask(a, tools.host::quit)));
         scroll = new ScrollView(a);
         scroll.addView(panel);
-        width = Math.min(px(330), (int) (a.getResources().getDisplayMetrics().widthPixels * 0.48f));
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(width, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.START);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(px(330), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.START);
         lp.setMargins(px(10), px(10), 0, px(10));
         root.addView(scroll, lp);
         a.addContentView(root, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -112,9 +114,15 @@ final class AgvnLightMenu {
         keys.setChecked(keysShown);
         vibrates.setChecked(tools.keys.vibrates);
         zoom.setChecked(tools.zoom.on());
+        if (upright != null) upright.setChecked(tools.upright.on());
         hud.setChecked(hudOn);
         opacity.setProgress(Math.round(keyOpacity * 100) - Math.round(AgvnLightPrefs.MIN_OPACITY * 100));
         filling = false;
+        sets.setVisibility(tools.isUpright() ? View.GONE : View.VISIBLE);
+        int screen = tools.activity.getResources().getDisplayMetrics().widthPixels;
+        width = Math.min(px(330), (int) (screen * (tools.isUpright() ? 0.9f : 0.48f)));
+        scroll.getLayoutParams().width = width;
+        scroll.requestLayout();
         open = true;
         root.setVisibility(View.VISIBLE);
         root.bringToFront(); // over a bar that came later, as the keys' card of a game's first play

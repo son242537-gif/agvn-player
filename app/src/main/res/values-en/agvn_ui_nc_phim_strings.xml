@@ -67,4 +67,6 @@
     <string name="agvn_nc_shot_folder">The app\'s folder</string>
     <string name="agvn_nc_zoom">Zoom with two fingers</string>
     <string name="agvn_nc_zoom_on">Pinch to zoom, drag with one finger to move the picture. Hold still first to drag in the game.</string>
+    <string name="agvn_nc_upright">Portrait mode</string>
+    <string name="agvn_nc_upright_on">Picture on top, keys below. Edit the portrait keys with ✎; the landscape keys stay as they are.</string>
 </resources>

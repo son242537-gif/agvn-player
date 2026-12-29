@@ -12,6 +12,7 @@ import com.winlator.cmod.core.AppUtils;
 import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
+import java.util.function.Consumer;
 
 /**
  * The toolkit of a "Chạy nhẹ" game, as Windows games have it: the on-screen keys of the game type
@@ -100,6 +101,14 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         default boolean eightWay() {
             return false;
         }
+
+        /** True for a runner whose game can be played on an upright phone ({@link AgvnUpright}). */
+        default boolean canTurn() {
+            return false;
+        }
+
+        /** Tells how wide the game's picture is for its height; 0 while it has none, or none with a shape of its own. */
+        default void askPicture(Consumer<Float> told) {}
     }
 
     final Activity activity;
@@ -120,12 +129,14 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     /** Takes the keys off the screen while a gamepad plays. */
     final AgvnPadPlay pad;
     private final AgvnLightHud hud;
-    private final AgvnLightBar bar;
+    final AgvnLightBar bar;
     private final AgvnLightMenu menu;
     final AgvnLightSlow slow;
     private final AgvnTouchSplit split;
     /** "Phóng to bằng hai ngón". */
     final AgvnZoomView zoom;
+    /** "Xoay dọc"; null for a runner without it. */
+    final AgvnUpright upright;
     private final AgvnLightEditor editor = new AgvnLightEditor(this);
     private final AgvnLightSets sets = new AgvnLightSets(this);
 
@@ -182,6 +193,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         menu = new AgvnLightMenu(this, this.gameName);
         if (prefs.hud()) hud.start();
         bar.update(keysShown());
+        upright = host.canTurn() ? new AgvnUpright(this) : null;
         pad = new AgvnPadPlay(this, prefs.padKeys(game));
         pad.watch(activity, true);
         slow = new AgvnLightSlow(activity, host); // "Tự sửa lỗi": a game slow for a minute says why
@@ -285,7 +297,17 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     void flip() {
         keys.releaseAll();
         AgvnReadingKeys.flip(layout);
-        prefs.setLayout(game, layout.toJson(), pick.id);
+        keepKeys();
+    }
+
+    /** The keys on the screen, as the player arranged them, are the game's own from now on. */
+    void keepKeys() {
+        prefs.setLayout(isUpright() ? AgvnUpright.KEYS + game : game, layout.toJson(), pick.id);
+    }
+
+    /** The screen is upright, and the keys are the ones for it. */
+    boolean isUpright() {
+        return upright != null && upright.now();
     }
 
     void setOpacity(float opacity) {

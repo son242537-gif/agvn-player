@@ -6,10 +6,10 @@ import java.util.Properties;
 
 /**
  * The "Chạy nhẹ" toolkit's settings, in files/agvn-light.properties: keys hidden per game, the keys' opacity and
- * vibration, the HUD, each game's own key set and the key profile it was made from, its speed of "Tua nhanh", and the
- * profile picked for each game when it last ran ({@link AgvnLightPick}). A file rather than SharedPreferences, because
- * the Ren'Py and RPG Maker games run in processes of their own and SharedPreferences keeps each process's first read.
- * Pure Java.
+ * vibration, the HUD, each game's own key set and the key profile it was made from, its speed of "Tua nhanh", whether it
+ * is played upright, and the profile picked for each game when it last ran ({@link AgvnLightPick}). A file rather than
+ * SharedPreferences, because the Ren'Py and RPG Maker games run in processes of their own and SharedPreferences keeps
+ * each process's first read. Pure Java.
  */
 final class AgvnLightPrefs {
     /** As the Windows controls start (InputControlsView.DEFAULT_OVERLAY_OPACITY). */
@@ -72,6 +72,17 @@ final class AgvnLightPrefs {
 
     void setFastSpeed(String game, int speed) {
         props.setProperty("fastSpeed." + game, String.valueOf(speed));
+        save();
+    }
+
+    /** "Xoay dọc" ({@link AgvnUpright}). */
+    boolean upright(String game) {
+        return "1".equals(props.getProperty("upright." + game));
+    }
+
+    void setUpright(String game, boolean on) {
+        if (on) props.setProperty("upright." + game, "1");
+        else props.remove("upright." + game);
         save();
     }
 

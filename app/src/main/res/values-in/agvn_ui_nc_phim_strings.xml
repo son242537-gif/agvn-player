@@ -67,4 +67,6 @@
     <string name="agvn_nc_shot_folder">Folder aplikasi</string>
     <string name="agvn_nc_zoom">Perbesar dengan dua jari</string>
     <string name="agvn_nc_zoom_on">Cubit untuk memperbesar, geser satu jari untuk memindahkan gambar. Tahan dulu untuk menyeret di game.</string>
+    <string name="agvn_nc_upright">Mode potret</string>
+    <string name="agvn_nc_upright_on">Gambar di atas, tombol di bawah. Ubah tombol mode potret dengan ✎; tombol mode lanskap tetap sama.</string>
 </resources>

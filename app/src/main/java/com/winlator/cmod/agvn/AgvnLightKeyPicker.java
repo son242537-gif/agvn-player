@@ -4,9 +4,11 @@ package com.winlator.cmod.agvn;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.text.InputFilter;
+import android.util.DisplayMetrics;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
@@ -34,6 +36,7 @@ final class AgvnLightKeyPicker {
     static final String[] WASD = {"KEY_W", "KEY_D", "KEY_S", "KEY_A"};
     /** Longest text the player can type, as on Windows (AgvnBindingPicker). */
     private static final int MAX_LABEL = 12;
+    private static final int UPRIGHT_BOARD_DP = 640;
     private static final int THEME = android.R.style.Theme_DeviceDefault_Dialog_Alert;
 
     private AgvnLightKeyPicker() {}
@@ -49,11 +52,18 @@ final class AgvnLightKeyPicker {
         root.setOrientation(LinearLayout.VERTICAL);
         int pad = Math.round(6 * a.getResources().getDisplayMetrics().density);
         root.setPadding(pad, pad, pad, pad);
-        root.addView(AgvnKeyboardPicker.board(a, b -> AgvnLightActions.sendable(runner, b.name()), v -> {
+        LinearLayout board = AgvnKeyboardPicker.board(a, b -> AgvnLightActions.sendable(runner, b.name()), v -> {
             Binding b = (Binding) v.getTag();
             if (dialog[0] != null) dialog[0].dismiss();
             picked.key(b.name(), AgvnBindingLabels.faceText(a, b), hold.isChecked());
-        }));
+        });
+        DisplayMetrics screen = a.getResources().getDisplayMetrics();
+        // an upright phone is too narrow for a keyboard whose keys a finger can hit: there it slides sideways
+        if (screen.heightPixels > screen.widthPixels) board.setMinimumWidth(Math.round(UPRIGHT_BOARD_DP * screen.density));
+        HorizontalScrollView across = new HorizontalScrollView(a);
+        across.setFillViewport(true);
+        across.addView(board);
+        root.addView(across);
         root.addView(hold);
         ScrollView scroll = new ScrollView(a);
         scroll.addView(root);

@@ -67,4 +67,6 @@
     <string name="agvn_nc_shot_folder">โฟลเดอร์ของแอป</string>
     <string name="agvn_nc_zoom">ซูมด้วยสองนิ้ว</string>
     <string name="agvn_nc_zoom_on">ใช้สองนิ้วเพื่อซูม ลากนิ้วเดียวเพื่อเลื่อนภาพ ถ้าจะลากในเกม ให้กดนิ่ง ๆ ก่อนลาก</string>
+    <string name="agvn_nc_upright">โหมดแนวตั้ง</string>
+    <string name="agvn_nc_upright_on">ภาพอยู่ด้านบน ปุ่มอยู่ด้านล่าง แก้ปุ่มแนวตั้งได้ด้วย ✎ ส่วนปุ่มแนวนอนยังเหมือนเดิม</string>
 </resources>

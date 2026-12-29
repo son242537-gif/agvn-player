@@ -19,7 +19,7 @@ import com.winlator.cmod.R;
 final class AgvnLightBar {
     private final LinearLayout bar;
     private final AgvnLightTools tools;
-    private final TextView eye, flip;
+    private final TextView eye, flip, sets;
     private final AgvnBarAutoHide autoHide;
 
     AgvnLightBar(AgvnLightTools tools) {
@@ -35,7 +35,8 @@ final class AgvnLightBar {
         bar.addView(eye);
         flip = AgvnBarButton.make(tools.activity, "⇄", 18, R.string.agvn_nc_bar_flip, v -> tools.flip());
         bar.addView(flip);
-        bar.addView(AgvnBarButton.make(tools.activity, "🗂", 16, R.string.agvn_bar_sets, v -> tools.openSets()));
+        sets = AgvnBarButton.make(tools.activity, "🗂", 16, R.string.agvn_bar_sets, v -> tools.openSets());
+        bar.addView(sets);
         bar.addView(AgvnBarButton.make(tools.activity, "☰", 18, R.string.agvn_light_menu, v -> tools.openMenu()));
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
@@ -45,8 +46,12 @@ final class AgvnLightBar {
         autoHide.reveal(); // up for the first seconds of the game, then tucked away
     }
 
-    /** [👁] says what a tap does: hide the keys while they show, show them while hidden. [⇄] is there for a column of keys. */
+    /**
+     * [👁] says what a tap does: hide the keys while they show, show them while hidden. [⇄] is there for a column of keys,
+     * [🗂] not on an upright screen, whose keys are none of its sets ({@link AgvnUpright}).
+     */
     void update(boolean keysShown) {
+        sets.setVisibility(tools.isUpright() ? View.GONE : View.VISIBLE);
         flip.setVisibility(keysShown && AgvnReadingKeys.column(tools.layout) ? View.VISIBLE : View.GONE);
         ((GradientDrawable) eye.getBackground()).setColor(keysShown ? AgvnBarButton.BG_NORMAL : AgvnBarButton.BG_HIDDEN);
         eye.setText(keysShown ? R.string.agvn_bar_hide_label : R.string.agvn_bar_show_label);
