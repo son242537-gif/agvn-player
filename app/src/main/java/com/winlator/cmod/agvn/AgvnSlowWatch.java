@@ -143,14 +143,16 @@ public final class AgvnSlowWatch {
 
     /**
      * "slow-gpu", "slow-cpu", "slow" or null for the last {@link #WINDOW} polls: under {@code slowFps} steadily, a GPU
-     * from {@link #GPU_BUSY}% or a thread from {@link #CPU_BUSY} of a core. Without any FPS reading (Ren'Py draws only
-     * when something moves), only a thread busy all the time ({@link #CPU_BUSY_ALONE}) counts. A game that keeps a round
+     * from {@link #GPU_BUSY}% or a thread from {@link #CPU_BUSY} of a core. Without an FPS reading in half of them (Ren'Py
+     * has one only while something moves), only a thread busy all the time ({@link #CPU_BUSY_ALONE}) counts. A game that keeps a round
      * frame rate by itself ({@link #ownPace}) is not slow, unless the app knows a faster one of its own. Pure Java.
      */
     static String verdict(List<Sample> window, int fpsCap, float slowFps) {
         if (window.size() < WINDOW) return null;
         double fps = median(window, 'f'), gpu = median(window, 'g'), cpu = median(window, 'c');
-        if (fps < 0) return cpu >= CPU_BUSY_ALONE ? "slow-cpu" : null;
+        int known = 0;
+        for (Sample s : window) if (s.fps >= 0) known++;
+        if (known < WINDOW / 2) return cpu >= CPU_BUSY_ALONE ? "slow-cpu" : null;
         for (Sample s : window) if (s.fps >= 0 && s.fps < STILL_FPS) return null; // a still screen at times
         if (fps >= slowFps || (fpsCap > 0 && fps >= fpsCap - 2)) return null;
         if (gpu >= GPU_BUSY) return "slow-gpu";

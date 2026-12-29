@@ -91,7 +91,7 @@ final class AgvnReadingPanel {
         voice.setChecked(now.voice);
         voice.setOnCheckedChangeListener((b, on) -> change(() -> now.voice = on));
         rows.row(R.string.agvn_nc_reading_voice, "", voice::toggle).addView(voice);
-        if (now.voice) rows.row(R.string.agvn_nc_reading_voice_pick, "", this::phoneVoices);
+        if (now.voice) rows.row(R.string.agvn_nc_reading_voice_pick, "", () -> phoneVoices(a));
         if (!now.languages.isEmpty()) rows.row(R.string.agvn_nc_reading_language, name(now.language), this::pickLanguage);
         rows.row(R.string.agvn_nc_reading_reset, "", () -> change(now::resetText));
         rows.row(R.string.agvn_nc_reading_own_screen, "", () -> {
@@ -140,7 +140,7 @@ final class AgvnReadingPanel {
     }
 
     /** Android's own screen of voices, where the player gets one or picks another. */
-    private void phoneVoices() {
+    static void phoneVoices(Activity a) {
         try {
             a.startActivity(new Intent("com.android.settings.TTS_SETTINGS"));
         } catch (ActivityNotFoundException | SecurityException e) {

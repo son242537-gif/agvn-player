@@ -167,6 +167,26 @@ public class AgvnEasyRpgGameTest {
                 AgvnEasyRpgGame.publicDir(new File("/sdcard/AGVN-Player"), new File("/sdcard/Download/g")));
     }
 
+    @Test
+    public void aThaiGameGetsThePhonesThaiFont() throws Exception {
+        File thai = game("thai", "RPG_RT.ldb", "RPG_RT.lmt", "rpg_rt.ini"), other = game("other", "RPG_RT.ini");
+        Files.write(new File(thai, "rpg_rt.ini").toPath(), "[RPG_RT]\r\nGameTitle=x\r\n[EasyRPG]\r\nEncoding=874\r\n".getBytes());
+        Files.write(new File(other, "RPG_RT.ini").toPath(), "[EasyRPG]\r\nEncoding=932\r\n".getBytes());
+        File config = tmp.newFolder("config"), fonts = game("fonts", "NotoSansCJK-Regular.ttc", "NotoSansThai-Bold.ttf",
+                "NotoSansThai-Regular.ttf", "NotoSerifThai-Regular.ttf", "NotoSansThaiUI-Regular.ttf", "NotoSansThaiUI-Bold.ttf");
+        String font = new File(fonts, "NotoSansThaiUI-Regular.ttf").getPath();
+        assertEquals(Arrays.asList("--font1", font, "--font2", font), AgvnEasyRpgThai.args(thai, config, fonts));
+        File newer = game("newer", "NotoSansThai-VF.ttf");
+        assertEquals(new File(newer, "NotoSansThai-VF.ttf").getPath(), AgvnEasyRpgThai.args(thai, config, newer).get(1));
+        assertTrue("a phone without one", AgvnEasyRpgThai.args(thai, config, config).isEmpty());
+        assertTrue("a Japanese game", AgvnEasyRpgThai.args(other, config, fonts).isEmpty());
+        assertTrue("no RPG_RT.ini", AgvnEasyRpgThai.args(config, config, fonts).isEmpty());
+        Files.write(new File(config, "config.ini").toPath(), "[Player]\nFont1=\nFont1Size=12\n".getBytes());
+        assertFalse(AgvnEasyRpgThai.args(thai, config, fonts).isEmpty());
+        Files.write(new File(config, "config.ini").toPath(), "[Player]\nFont1=/system/fonts/Roboto-Regular.ttf\n".getBytes());
+        assertTrue("the player's own pick", AgvnEasyRpgThai.args(thai, config, fonts).isEmpty());
+    }
+
     /** The library in the app is the one scripts/agvn/easyrpg/build-easyrpg.sh pinned; its license text is there. */
     @Test
     public void theEngineIsTheBuildThePinsName() throws Exception {

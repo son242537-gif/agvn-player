@@ -370,7 +370,11 @@ FPS" người chơi tự đặt không tính.
 - **RPG Maker XP/VX/VX Ace:** dưới 3/4 tốc độ của game, tức dưới 30 với XP, dưới 45 với VX. FPS lấy từ
   `agvn_fps.rb`, một script nhỏ mkxp-z nạp trước game. HUD giờ cũng hiện FPS của game RPG Maker.
 - **Game HTML:** dưới 45 FPS.
-- **Ren'Py:** chỉ vẽ khi có gì chuyển động nên không đo FPS. Chỉ tính khi một nhân CPU bận suốt.
+- **Godot:** dưới 20 FPS (từ 29/12/2026; trước đó app không đếm được khung hình của Godot).
+- **Ren'Py:** chỉ vẽ khi có gì chuyển động, nên app chỉ đo FPS lúc đó (`Motion` trong `agvn_mobile.py`, 29/12/2026; phim
+  không tính). Dưới 20 FPS mỗi khi hình chuyển động, trong ít nhất nửa phút, là chậm. Không đo được thì chỉ tính khi một
+  nhân CPU bận suốt.
+- **Mọi game "Chạy nhẹ":** gần như đứng hình (dưới 5 FPS) suốt một phút mà một nhân CPU vẫn bận suốt cũng là chậm.
 
 Cách sửa nào không đổi được gì thì không hiện. Ví dụ:
 - không có nút đổi driver khi máy chỉ có một driver dùng được;
@@ -653,7 +657,7 @@ Từ bản 0.1.39 (`AgvnGracefulExit`). Phiếu ngày 08/10/2026: khách cập n
   sắp hết RAM, và mọi "Mở lại game ngay" (màn hình đen, phim, khung hình, chuyển Wine, "Tự sửa lỗi"). Chỉ game mà Unity
   báo đã crash là tắt ngay (`agvnExitNow`).
 - **Hỏi trước khi thoát:** menu bên trái và menu "Chạy nhẹ" cũng hỏi "Thoát game?" như thanh trên game. Game Ren'Py
-  "Chạy nhẹ" tự hỏi, nên app không hỏi thêm; KiriKiri "Chạy nhẹ" dùng menu của engine. Game PC đang tạm dừng (⏸) chạy
+  "Chạy nhẹ" tự hỏi, nên app không hỏi thêm. Game PC đang tạm dừng (⏸) chạy
   lại trước khi app hỏi: lúc tạm dừng, màn hình không nhận chạm, nên hai nút của câu hỏi cũng không bấm được.
 - **Game đứng hình:** quá 1,5 giây game chưa đóng thì app bỏ lớp che, hiện "Game chưa tự đóng" với nút "Tắt ngay". Game
   hỏi xác nhận ngay trong màn chơi (Ren'Py chạy bằng Windows) cũng trả lời được lúc đó; không trả lời thì hết 5 giây app
@@ -1449,6 +1453,8 @@ Từ 29/12/2026 kết quả ghi ở [`phieu-thu-may.md`](./phieu-thu-may.md), ph
       Chạy nhẹ" kèm câu lỗi và nút "Chạy bằng Windows".
 - [ ] Game MV "Chạy nhẹ" hiện màn hình lỗi hoặc báo thiếu file, thoát game: thư viện hỏi như trên.
 - [ ] Game RPG Maker XP "Chạy nhẹ": HUD hiện FPS (khoảng 40).
+- [ ] Game Ren'Py 8 và Ren'Py 6/7 "Chạy nhẹ": HUD hiện FPS (khoảng 60 trên máy khoẻ) lúc cảnh đang chuyển động, và không có
+      FPS sau vài giây đứng yên. Cảnh có phim, đồng hồ hay dấu nhấp nháy: không có thanh "Game đang chạy chậm".
 - [ ] Game RPG Maker XP hoặc Ren'Py "Chạy nhẹ" chậm: bấm cách sửa trên thanh, rồi "Mở lại game ngay". Game đóng, về
       thư viện vài giây rồi tự mở lại và chơi được (không tắt ngay sau khi mở).
 - [ ] Bật Big Picture rồi để một game gặp lỗi: hộp hỏi hiện trong Big Picture.
@@ -4514,7 +4520,7 @@ Báo cáo ngày 08/11/2026 (POCO, app 0.1.85). Game có các script "解像度�
 | 10 | `GetWindowLong`, `MultiByteToWideChar` trả 0 | Bản giả: kiểu cửa sổ có thanh tiêu đề; đổi chữ giữa bảng mã (0 và 932 là Shift_JIS, 65001 là UTF-8) và UTF-16 (`agvn_win32_text.rb`). |
 
 - **Chưa làm:**
-  - `tktk_bitmap` (`ClipMask`, `blur`, `mosaic`): DLL của game sửa ảnh trong bộ nhớ, vẫn trả 0.
+  - `tktk_bitmap` (`ClipMask`, `blur`, `mosaic`): làm ngày 29/12/2026 (`agvn_images.rb`, xem `engine-rieng.md`, đợt 3).
   - Lỗi 9: app chuyển sang Wine sau khi mkxp-z văng, rồi kẹt vì `No access to memory location` (`RGSS301.dll` trong bộ
     nhớ chung, mục `dll-no-access`). Sửa được các lỗi 1–8 thì game không văng tới bước đó.
   - Lỗi 11: chạm bằng `adb input tap`. Lệnh này nhấn và nhả gần như cùng lúc, nên cần thử bằng tay.
@@ -6810,8 +6816,7 @@ với `TypeError: mCrypto.scryptSync is not a function`.
     (`AgvnRecordMux`, giữ các gói tới trước khi đủ track để video không mất khung đầu).
   - Lưu `Movies/AGVN-Player/AGVN-<ngày>-<giờ>.mp4`, báo cho Thư viện ảnh quét. Không có mạng trong các lớp này.
 - **Chỗ bấm:** thanh bên của game Windows (`AgvnRecordRow`, cạnh "Camera 3D") và menu "Chạy nhẹ" (`AgvnLightMenu`).
-  `AgvnLightMenu` là menu chung của HTML, Ren'Py, RPG Maker (RGSS, EasyRPG) và Godot, nên cả năm đều có mục này.
-  Máy KiriKiri (`:krkr2`) không dùng menu đó: **chưa có** mục "Quay video".
+  `AgvnLightMenu` là menu chung của HTML, Ren'Py, RPG Maker (RGSS, EasyRPG), Godot và KiriKiri (từ 29/12/2026), nên đều có mục này.
 - **Quyền mới trong APK:** `RECORD_AUDIO` (chỉ để thu tiếng game; người chơi từ chối thì video không tiếng) và
   `FOREGROUND_SERVICE_MEDIA_PROJECTION`.
 - **Cái giá:** khi đang quay, bộ mã hoá video chạy cùng game, máy yếu sẽ tụt khung. Không quay thì không tốn gì.
@@ -6834,8 +6839,8 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - **Bật tắt tiếng:** `AgvnRecordActivity` hiện hộp "Quay video" với ô "Thu tiếng của game" (nhớ trong
     `agvn_record/sound`, mặc định bật) và nút "Bắt đầu quay". Tắt thì không xin quyền ghi âm, video không tiếng, app báo
     "không thu tiếng". Android 9 trở xuống: ô bị khoá, có chữ giải thích.
-  - **KiriKiri:** máy `:krkr2` tự vẽ menu của nó (cocos2d-x), app không thêm dòng vào được và chưa gắn menu "Chạy nhẹ".
-    Mục "Quay video" nằm ở **thông báo** "đang chạy game" của máy đó (`AgvnKeepAlive.Krkr2.agvnActions`,
+  - **KiriKiri:** từ 29/12/2026 có menu "Chạy nhẹ" như các game khác. Trước đó máy `:krkr2` chỉ có menu của engine, nên mục
+    "Quay video" còn nằm ở **thông báo** "đang chạy game" của máy đó (`AgvnKeepAlive.Krkr2.agvnActions`,
     `NotificationService.agvnActions`). Dừng bằng chính nút đó hoặc thông báo "Đang quay video".
   - **Thử máy:** (1) bỏ dấu ô tiếng → không hỏi quyền ghi âm, video không tiếng; mở lại thấy ô vẫn bỏ dấu; (2) game
     KiriKiri: kéo thông báo, bấm "Quay video", hộp hiện đè lên game, quay và dừng được, game chạy tiếp.

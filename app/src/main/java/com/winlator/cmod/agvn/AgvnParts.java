@@ -107,8 +107,9 @@ final class AgvnParts {
      * missing here, to be written once {@link #TAG} holds the file (docs/agvn/hieu-nang-moi-may.md).
      */
     static final Part SAREK = new Part("DXVK Sarek 1.15", "agvn/dxvk-sarek-1.15.0.wcp", 0, "", false);
-    static final Part[] ALL = {PROTON10, PROTON11, MONO, MUSIC, PREFIX_X86_64, SAREK, RENPY86, AgvnNewParts.PROTON10_21,
-            AgvnNewParts.PROTON11_21, AgvnNewParts.MONO_10_4_1, AgvnNewParts.FEXCORE_2611};
+    static final Part[] ALL = {PROTON10, PROTON11, MONO, MUSIC, PREFIX_X86_64, SAREK, RENPY86, AgvnMidiSound.PART, AgvnRuffle.PART,
+            AgvnWolfWeb.PART, AgvnOnsGame.PART, AgvnGodotEngine.PART,
+            AgvnNewParts.PROTON10_21, AgvnNewParts.PROTON11_21, AgvnNewParts.MONO_10_4_1, AgvnNewParts.FEXCORE_2611};
     /** A download not gone on with for this long gives its room back. */
     static final long STALE_MS = 7L * 24 * 60 * 60 * 1000;
 

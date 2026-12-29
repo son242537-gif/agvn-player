@@ -7,7 +7,7 @@
 
 Tên thẻ là tên game trong thư viện của app trên điện thoại. Tệp sau dấu @ (UTF-8) giữ mỗi dòng một "cách=tên thẻ",
 dòng bắt đầu bằng # là ghi chú. Các cách chạy: windows, html, renpy, renpy7, rgss (RPG Maker XP, VX, VX Ace), easyrpg
-(RPG Maker 2000, 2003), krkr2 (KiriKiri), godot. Cách nào chưa có game thì cuối cùng script nhắc.
+(RPG Maker 2000, 2003), krkr2 (KiriKiri), godot, godot48, onscripter (NScripter). Cách nào chưa có game thì cuối cùng script nhắc.
 
   --cai     cài đè tệp APK này trước (giữ game, save, cài đặt), rồi mở thư viện một lần như người chơi
   --phien   tên ghi vào khoá điện thoại dùng chung. Phiên đang tự giữ khoá thì đưa đúng tên đang ghi trong khoá
@@ -31,7 +31,8 @@ LIBRARY, ICON = "thu-vien", "com.winlator.cmod.agvn.SplashActivity"
 RUNNERS = {  # how a game runs: the screen it runs in
     "windows": "XServerDisplayActivity", "html": "AgvnHtmlActivity", "renpy": "AgvnRenpyActivity",
     "renpy7": "AgvnRenpy7Activity", "rgss": "AgvnRgssActivity", "easyrpg": "AgvnEasyRpgActivity",
-    "krkr2": "AgvnKrkr2Activity", "godot": "AgvnGodotActivity"}
+    "krkr2": "AgvnKrkr2Activity", "godot": "AgvnGodotActivity", "godot48": "AgvnGodot48Activity",
+    "onscripter": "AgvnOnsActivity"}
 DESKTOP = "/data/user/0/" + APP + "/files/imagefs/home/xuser-1/.wine/drive_c/users/xuser/Desktop/"
 SESSIONS = "ls -1d /sdcard/AGVN-Player/logs/*/2*-* 2>/dev/null"
 SESSION_FILES = ("su-kien.txt", "tom-tat.txt", "moi-truong.txt", "ram.txt", "wine-cuoi.txt")

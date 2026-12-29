@@ -19,7 +19,7 @@ final class AgvnLightGame {
         switch (engine) {
             case RPGMAKER_MV:
             case TYRANO:
-            case UNKNOWN: // an NW.js page game: its page beside package.json
+            case UNKNOWN: // an NW.js page game: its page beside package.json; or a Flash game
                 return AgvnHtmlGame.indexFor(dir, engine) != null;
             case RENPY:
                 return AgvnRenpyGame.canRun(dir);

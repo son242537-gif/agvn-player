@@ -16,7 +16,8 @@ import java.util.Locale;
  * one never says which language a text is in, so the phone's default voice reads them all: an English voice, on the
  * many Vietnamese phones kept in English. Here the voice follows the text ({@link AgvnTextLanguage}); on a phone
  * without a voice for it the player is told once where to get one, and the default voice reads on. The phone's speech
- * service starts with the first text read, not with every game.
+ * service starts with the first text read, not with every game. "Khung đọc" ({@link AgvnReadFrame}) reads with it too, in
+ * web games as well.
  */
 public final class AgvnRenpyVoice {
     /** The game's screen ({@link AgvnRenpyActivity}), set as its engine starts. */
@@ -28,6 +29,8 @@ public final class AgvnRenpyVoice {
     private static String waiting, translation, language, voice;
     /** How fast the text is to be read, and how fast the last one was: 1 is the speed set on the phone. */
     private static float speed, spoken = 1;
+    /** The games that ended: a speech service asked for by one of them answers for nobody. */
+    private static int ended;
 
     private AgvnRenpyVoice() {}
 
@@ -43,7 +46,8 @@ public final class AgvnRenpyVoice {
         speed = rate;
         if (speech == null || failed) {
             failed = false;
-            speech = new TextToSpeech(activity.getApplicationContext(), status -> started(activity, status == TextToSpeech.SUCCESS));
+            int game = ended;
+            speech = new TextToSpeech(activity.getApplicationContext(), status -> started(activity, game, status == TextToSpeech.SUCCESS));
         } else if (ready) {
             read(activity);
         }
@@ -54,13 +58,25 @@ public final class AgvnRenpyVoice {
         if (ready) speech.stop();
     }
 
+    /** The game ended, and the app goes on without its screen: the phone's speech service is let go. */
+    static synchronized void close() {
+        if (speech != null) speech.shutdown();
+        speech = null;
+        screen = null;
+        waiting = translation = language = voice = null;
+        ready = failed = told = false;
+        spoken = 1;
+        ended++;
+    }
+
     /** True while a text is read: Ren'Py 8.6 waits for its end before the game goes on by itself. */
     public static synchronized boolean speaking() {
         return ready && speech.isSpeaking();
     }
 
-    /** The phone's speech service is up, or there is none. */
-    private static synchronized void started(Activity activity, boolean up) {
+    /** The phone's speech service is up, or there is none: Android then says so before {@link #speech} is even set. */
+    private static synchronized void started(Activity activity, int game, boolean up) {
+        if (game != ended) return; // closed since
         ready = up;
         failed = !up;
         if (up) read(activity);

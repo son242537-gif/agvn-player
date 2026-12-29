@@ -39,6 +39,10 @@ Cùng thư mục `assets/agvn/mkxp-z` còn có phần của AGVN, script này kh
   như Wine đặt (`USERNAME` = `xuser`, `COMPUTERNAME` = `LOCALHOST`). Tên viết hoa hay thường
   đều tra được, như Ruby trên Windows. Trên điện thoại chúng trống, nên script ghép chúng với tên tệp làm game dừng.
   Thử: `ruby scripts/agvn/mkxp-z/test-agvn-env.rb` (Ruby đời nào cũng được).
+- `agvn_images.rb`, `agvn_images_tktk.rb`, `agvn_images_trgssx.rb` (29/12/2026, GPL 2 hoặc mới hơn): bản thay cho
+  `tktk_bitmap`, `bado_bmp` và phần hình của `TRGSSX`, các DLL xử lý ảnh mà script mang theo. Xem
+  `docs/agvn/engine-rieng.md`, "DLL xử lý ảnh". Thử: `ruby scripts/agvn/mkxp-z/test-agvn-images.rb` (Ruby đời nào cũng
+  được).
 - `agvn_win32.rb`, `agvn_win32_screen.rb`, `agvn_win32_ini.rb` (từ bản 0.1.77): nạp ngay sau `win32_wrap.rb`, không
   sửa file đó. Tên DLL viết kiểu nào (`USER32.DLL`, `System/KGL2.klib`) cũng tra được, không bao giờ làm văng game; hàm
   không có bản giả trả 0 (chuỗi rỗng khi script khai hàm trả về chuỗi, kiểu `P`) và ghi một dòng

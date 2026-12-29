@@ -46,6 +46,8 @@
         android:allowAudioPlaybackCapture="true"
         android:hardwareAccelerated="true"
         android:supportsRtl="true"
+        android:appComponentFactory="com.winlator.cmod.agvn.AgvnGodotEngine$Loader"
+        tools:replace="android:appComponentFactory"
         tools:ignore="DataExtractionRules,GoogleAppIndexingWarning">
 
         <service
@@ -88,10 +90,22 @@
             android:foregroundServiceType="specialUse"
             android:exported="false" />
 
+        <!-- AGVN: and in the NScripter process -->
+        <service
+            android:name="com.winlator.cmod.agvn.AgvnKeepAlive$Ons"
+            android:process=":onscripter"
+            android:foregroundServiceType="specialUse"
+            android:exported="false" />
+
         <!-- AGVN: and in the Godot process -->
         <service
             android:name="com.winlator.cmod.agvn.AgvnKeepAlive$Godot"
             android:process=":godot"
+            android:foregroundServiceType="specialUse"
+            android:exported="false" />
+        <service
+            android:name="com.winlator.cmod.agvn.AgvnKeepAlive$Godot48"
+            android:process=":godot48"
             android:foregroundServiceType="specialUse"
             android:exported="false" />
 
@@ -241,6 +255,23 @@
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
             android:exported="false" />
 
+        <!-- AGVN: NScripter visual novels on "Chạy nhẹ" with OnscripterYuri (agvn/AgvnOnsActivity), in their own process; the
+             screen before it asks for the engine, a part the app downloads (agvn/AgvnOnsGate) -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnOnsGate"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnOnsActivity"
+            android:process=":onscripter"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:launchMode="singleTop"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+
         <!-- AGVN: KiriKiri visual novels on "Chạy nhẹ" with the Kirikiroid2 engine (agvn/AgvnKrkr2Activity), in their
              own process -->
         <activity
@@ -258,6 +289,22 @@
         <activity
             android:name="com.winlator.cmod.agvn.AgvnGodotActivity"
             android:process=":godot"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:launchMode="singleTop"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+        <!-- AGVN: and games of Godot 4.8, an engine the app downloads (agvn/AgvnGodotEngine): the screen that asks for it, and
+             the game in a process of its own -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnGodotGate"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnGodot48Activity"
+            android:process=":godot48"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
             android:screenOrientation="sensorLandscape"
             android:launchMode="singleTop"

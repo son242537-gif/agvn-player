@@ -40,6 +40,8 @@ final class AgvnLightMenu {
     private final LinearLayout panel, sets;
     /** {@link #wheel}, {@link #upright}, {@link #tv} and {@link #cool} are null for a runner without them. */
     private final Switch keys, vibrates, zoom, wheel, upright, hud, clock, tv, cool, fade;
+    /** "Khung đọc": its row is there once the game showed a sentence. */
+    private final Switch frame;
     /** Rows for the picture on the phone, which are not there while it is on the TV. */
     private final View[] onPhone;
     private final SeekBar opacity;
@@ -69,6 +71,8 @@ final class AgvnLightMenu {
         row("▶", R.string.agvn_html_keep_playing, TEXT, this::close);
         row("☰", R.string.agvn_html_menu, TEXT, () -> after(tools.host::openGameMenu));
         row("⌨", R.string.agvn_bar_keyboard, TEXT, () -> after(tools.host::showKeyboard));
+        if (tools.host.quick(false) != null) row("💾", R.string.agvn_nc_quick_save, TEXT, () -> after(tools.host.quick(false)));
+        if (tools.host.quick(true) != null) row("📂", R.string.agvn_nc_quick_load, TEXT, () -> after(tools.host.quick(true)));
         if (tools.host.settingsLabel() != 0) row("⚙", tools.host.settingsLabel(), TEXT, () -> after(tools.host::openSettings));
         AgvnLightKeyCard.attach(tools, rowLayout("💡", R.string.agvn_nc_card_title, TEXT), rowLayout("★", R.string.agvn_nc_cheat_open, TEXT), this::after);
         text(a.getString(R.string.agvn_light_keys_section), 12, MUTED, true, px(12), 0);
@@ -82,6 +86,7 @@ final class AgvnLightMenu {
         if (tools.fast != null) tools.fast.speedRow(rowLayout("⏩", R.string.agvn_nc_fast_speed, TEXT));
         if (tools.fast != null) text(a.getString(R.string.agvn_nc_fast_hint, a.getString(R.string.agvn_light_fast_forward)), 12, MUTED, false, px(4), 0);
         text(a.getString(R.string.agvn_light_other_section), 12, MUTED, true, px(12), 0);
+        frame = switchRow("💬", R.string.agvn_nc_lines_title, (b, on) -> { if (!filling) after(() -> tools.frame.set(on)); });
         zoom = switchRow("🔍", R.string.agvn_nc_zoom, (b, on) -> { if (!filling) after(() -> tools.zoom.set(on)); });
         wheel = !tools.host.canWheel() ? null
                 : switchRow("🖱", R.string.agvn_nc_wheel, (b, on) -> { if (!filling) after(() -> tools.setWheel(on)); });
@@ -94,6 +99,7 @@ final class AgvnLightMenu {
                 : row("⧉", R.string.agvn_ui_layout_floating_window, TEXT, () -> after(() -> AgvnSmallWindow.enter(tools)));
         tv = tools.tv == null ? null : switchRow("📺", R.string.agvn_nc_tv, (b, on) -> { if (!filling) after(() -> tools.tv.set(on)); });
         cool = tools.cool == null ? null : switchRow("❄", R.string.agvn_nc_cool, (b, on) -> { if (!filling) tools.cool.set(on); });
+        if (AgvnMidiSound.offered(tools.host.runner(), tools.game)) row("🎵", R.string.agvn_nc_midi_title, TEXT, () -> after(() -> AgvnMidiSound.choose(a)));
         View shot = row("📷", R.string.agvn_nc_shot, TEXT, () -> after(() -> AgvnShot.take(a)));
         shot.setOnLongClickListener(v -> {
             after(() -> AgvnShot.askWhere(a, null));
@@ -130,6 +136,8 @@ final class AgvnLightMenu {
         filling = true;
         keys.setChecked(keysShown);
         vibrates.setChecked(tools.keys.vibrates);
+        frame.setChecked(tools.frame.on());
+        ((View) frame.getParent()).setVisibility(tools.frame.offered() ? View.VISIBLE : View.GONE);
         fade.setChecked(tools.fade.on());
         zoom.setChecked(tools.zoom.on());
         if (wheel != null) wheel.setChecked(tools.zoom.mouse != null);

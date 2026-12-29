@@ -58,7 +58,13 @@ final class AgvnGodotInput {
 
     /** As GodotInputHandler does for a mouse: on Godot's render thread when the engine asks for it. */
     private static void mouse(Godot godot, int action, int buttons, float x, float y, float scroll) {
-        Runnable event = () -> GodotLib.dispatchMouseEvent(action, buttons, x, y, 0f, scroll, false, false, 1f, 0f, 0f);
+        Runnable event = () -> {
+            try {
+                GodotLib.dispatchMouseEvent(action, buttons, x, y, 0f, scroll, false, false, 1f, 0f, 0f);
+            } catch (NoSuchMethodError e) { // Godot 4.8's own classes (AgvnGodotEngine)
+                AgvnGodotEngine.mouse(GodotLib.class, action, buttons, x, y, 0f, scroll, false, false, 1f, 0f, 0f);
+            }
+        };
         if (GodotLib.shouldDispatchInputToRenderThread()) godot.runOnRenderThread(event);
         else event.run();
     }

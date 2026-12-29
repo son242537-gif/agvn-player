@@ -37,8 +37,8 @@ final class AgvnMovedCard {
         if (AgvnSavedConfig.fileFor(root, from).isFile()) AgvnSavedConfig.save(root, now, dir, exe);
         if (index.isEmpty() && !AgvnGameIds.ENGINES.contains(engine)) return null;
         boolean kept = named(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), index.isEmpty() ? new File(from, "index.html") : new File(index), from, dir);
-        // RPG Maker's saves are files in the folder
-        return kept || !light || GameExeResolver.Engine.RPGMAKER_MV.name().equals(engine) ? null
+        // RPG Maker's saves are files in the folder, and so are WOLF RPG's
+        return kept || !light || GameExeResolver.Engine.RPGMAKER_MV.name().equals(engine) || AgvnWolfGame.isExe(new File(index)) ? null
                 : ctx.getString(R.string.agvn_nc_place_page_saves, from.getName());
     }
 

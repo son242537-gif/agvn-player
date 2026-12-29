@@ -142,6 +142,13 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
                 answer -> activity.tools.reading.said(key, String.valueOf(answer).replace("\"", "")));
     }
 
+    /** In a place of the app's own, not the game's save screen ({@link AgvnHtmlQuick}). */
+    @Override
+    public Runnable quick(boolean load) {
+        AgvnHtmlQuick quick = activity.quick;
+        return quick == null ? null : load ? quick::load : quick::save;
+    }
+
     @Override
     public boolean canPause() {
         return true;

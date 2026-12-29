@@ -11,8 +11,11 @@ import android.view.MotionEvent;
 
 import org.godotengine.godot.Godot;
 import org.godotengine.godot.GodotActivity;
+import org.godotengine.godot.plugin.GodotPlugin;
 
 import java.io.File;
+import java.util.Collections;
+import java.util.Set;
 
 /**
  * Plays a Godot 4 game on "Chạy nhẹ" ({@link AgvnGodotLight}) with Godot for Android, in its own process (":godot"):
@@ -37,6 +40,7 @@ public class AgvnGodotActivity extends GodotActivity {
     private File gameDir;
     private volatile boolean drawing;
     private boolean ending;
+    final AgvnFrameRate frames = new AgvnFrameRate();
     /** Where the player last touched the game, for the mouse buttons of on-screen keys. */
     float touchX = -1, touchY = -1;
 
@@ -59,7 +63,12 @@ public class AgvnGodotActivity extends GodotActivity {
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_GODOT, gameDir); // "Tự sửa lỗi" reads how it ends
         String name = intent.getStringExtra("shortcut_name");
         tools = AgvnLightTools.attach(this, AgvnGodotLight.layoutKind(intent), name, gameDir, new AgvnGodotHost(this));
-        AgvnKeepAlive.startGodot(this, name); // keeps running in the background
+        AgvnKeepAlive.startGodot(this, name, this instanceof AgvnGodot48Activity); // keeps running in the background
+    }
+
+    @Override
+    public Set<GodotPlugin> getHostPlugins(Godot engine) {
+        return Collections.singleton(new AgvnGodotFrames(engine, frames));
     }
 
     @Override
@@ -169,6 +178,7 @@ public class AgvnGodotActivity extends GodotActivity {
 
     /** Ends this process: Godot cannot start twice in one process, and the app's screens live elsewhere. */
     private void end() {
+        AgvnGodotLog.publish(this, gameDir);
         AgvnLightSession.ended(this); // a choice of the player or the game, never a crash
         Process.killProcess(Process.myPid());
     }

@@ -60,7 +60,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
             return null;
         }
 
-        /** Frames per second the game draws now; -1 when it cannot be measured. */
+        /** Frames per second the game draws now; -1 when it cannot be measured, or nothing moves in a Ren'Py game. */
         int fps();
 
         /** The game's own memory in MB; -1 when it cannot be measured (an HTML game runs in WebView's process). */
@@ -103,6 +103,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
         /** One of those keys was tapped; {@link AgvnReadingKeys#said} takes the answer. */
         default void read(String key) {}
+
+        /** "Lưu nhanh", or "Tải nhanh" for {@code load}; null for an engine without a safe way of its own. */
+        default Runnable quick(boolean load) {
+            return null;
+        }
 
         /**
          * True for an engine that can wait without stopping, and does while the player is in the menu or changes the
@@ -187,6 +192,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     final AgvnZoomView zoom;
     /** "Xoay dọc"; null for a runner without it. */
     final AgvnUpright upright;
+    /** "Khung đọc". */
+    final AgvnReadFrame frame;
     /** "Đưa hình ra TV"; null for a runner without it. */
     final AgvnTvScreen tv;
     private final AgvnLightEditor editor = new AgvnLightEditor(this);
@@ -242,6 +249,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         fade = new AgvnKeysFade(keys, prefs::opacity, editor::active, prefs.fade());
         split = new AgvnTouchSplit(keys, layout);
         zoom = new AgvnZoomView(activity, true, this::waiting);
+        frame = new AgvnReadFrame(this);
         if (host.canWheel() && prefs.wheel(game)) zoom.mouse = host::mouse;
         hud = new AgvnLightHud(activity, host);
         hud.movable(prefs, zoom::on);
@@ -286,12 +294,15 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         return padInput.key(event);
     }
 
-    /** Back: says how to unlock a locked screen, ends editing, else closes the menu, else opens it. Always handled. */
+    /**
+     * Back: says how to unlock a locked screen, ends editing, else closes the menu or the list of "Khung đọc", else opens
+     * the menu. Always handled.
+     */
     boolean onBack() {
         if (AgvnTouchLock.back(activity)) return true;
         if (editor.active()) editor.finish();
         else if (menu.isOpen()) menu.close();
-        else openMenu();
+        else if (!frame.back()) openMenu();
         return true;
     }
 
@@ -304,6 +315,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         guards.stop();
         pad.watch(activity, false);
         if (upright != null) upright.keep();
+        frame.onPause();
         if (activity.isFinishing()) AgvnLightSession.ended(activity); // before the library comes back and reads it
     }
 
