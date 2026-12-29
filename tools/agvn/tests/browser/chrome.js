@@ -136,9 +136,11 @@ async function start(profile) {
     send('Browser.close').catch(() => {});
     await within(gone, 5000, '').catch(() => {});
     if (ended) return;
-    if (process.platform === 'win32') execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
-    else child.kill('SIGKILL');
-    await gone;
+    try {
+      if (process.platform === 'win32') execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+      else child.kill('SIGKILL');
+    } catch (e) { /* it went by itself just now */ }
+    await within(gone, 5000, 'the browser does not end: process ' + child.pid);
   }
   return { open, close, send, pid: child.pid };
 }
