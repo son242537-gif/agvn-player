@@ -129,6 +129,8 @@ Game chậm đều dưới 20 FPS thì app tự hỏi người chơi ngay trên 
 
 ## Thử trên máy
 
+Kết quả ghi ở [`phieu-thu-may.md`](./phieu-thu-may.md), nơi gộp các ô này với những phần khác chưa thử.
+
 - [ ] POCO F8 Pro: `thiet-bi.txt` ghi `Mức máy: FLAGSHIP`, đúng GPU, xung CPU và tần số quét; game Windows vẫn như cũ.
 - [ ] Ren'Py "Chạy nhẹ" trên màn 120 Hz: lệnh `adb shell dumpsys SurfaceFlinger | grep -i "refresh"` cho thấy 60 Hz
       khi đang chơi và trở lại bình thường khi thoát. Bật "Tần số quét cao" trong Cài đặt thì màn hình giữ 120 Hz.

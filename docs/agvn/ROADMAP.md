@@ -113,7 +113,8 @@ P1 (local)
 1. **Claim a phase:** Pick the next unblocked phase from the roadmap.
 2. **Read the phase file:** Open `docs/agvn/phases/phase-NN-<slug>.md` for detailed requirements, code files, and success criteria.
 3. **Implement on a branch:** Create `agvn/pNN-<slug>` based on the release branch ([`ban-giao-phien-cloud.md`](./ban-giao-phien-cloud.md)); one phase per branch.
-4. **Include device test checklist:** PR description lists all manual tests + expected results.
+4. **Include device test checklist:** PR description lists all manual tests + expected results. What is still to be tried
+   on a phone is on one sheet: [`phieu-thu-may.md`](./phieu-thu-may.md).
 5. **Merge to the release branch:** Maintainer reviews, runs device tests, merges.
 
 ## Key Measurements & Targets
