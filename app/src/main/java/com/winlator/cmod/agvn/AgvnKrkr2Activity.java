@@ -100,10 +100,15 @@ public class AgvnKrkr2Activity extends KR2Activity {
         return tools != null ? tools.dispatchTouch(event, super::dispatchTouchEvent) : super.dispatchTouchEvent(event);
     }
 
+    @Override
+    public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        return tools != null ? tools.padInput.motion(event, super::dispatchGenericMotionEvent) : super.dispatchGenericMotionEvent(event);
+    }
+
     /** Back opens the menu; a real keyboard's and a gamepad's keys, but for a text being typed, go as the on-screen ones. */
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
-        if (tools != null) tools.pad.on(event, this); // a gamepad's first button takes the on-screen keys away
+        if (tools != null && tools.dispatchKey(event)) return true; // a gamepad's
         boolean mouse = (event.getSource() & InputDevice.SOURCE_MOUSE) == InputDevice.SOURCE_MOUSE;
         int key = event.getKeyCode();
         if (key == KeyEvent.KEYCODE_BACK && !mouse) {

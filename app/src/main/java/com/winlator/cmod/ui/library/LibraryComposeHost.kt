@@ -115,6 +115,7 @@ object LibraryComposeHost {
     fun create(
         context: Context,
         initialGridView: Boolean,
+        list: AgvnLibraryList,
         callbacks: LibraryCallbacks
     ): LibraryComposeBinding {
         val activity = context as? MainActivity
@@ -123,7 +124,6 @@ object LibraryComposeHost {
 
         val items = mutableStateOf<List<LibraryItem>>(emptyList())
         val grid = mutableStateOf(initialGridView)
-        val list = AgvnLibraryList(context)
         val selectedShortcutPath = mutableStateOf(
             context.getSharedPreferences("library_compose_state", Context.MODE_PRIVATE)
                 .getString("selected_shortcut_path", null)

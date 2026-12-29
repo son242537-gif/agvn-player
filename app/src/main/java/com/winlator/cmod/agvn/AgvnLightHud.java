@@ -18,11 +18,12 @@ import java.util.Locale;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BooleanSupplier;
 
 /**
  * The HUD of a "Chạy nhẹ" game, at the top left: FPS where it can be measured (a Ren'Py game: while something moves), the game's memory where
  * it runs in a process of its own, the phone's free RAM, the battery and its temperature, every
- * {@value #EVERY_MS} ms. It takes no touches.
+ * {@value #EVERY_MS} ms. The player can drag it to another place ({@link AgvnLightHudDrag}).
  */
 final class AgvnLightHud {
     static final long EVERY_MS = 1500;
@@ -51,6 +52,11 @@ final class AgvnLightHud {
                 ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
         lp.setMargins((int) (8 * dp), (int) (8 * dp), 0, 0);
         activity.addContentView(view, lp);
+    }
+
+    /** The player can move it, and it is where they left it. */
+    void movable(AgvnLightPrefs prefs, BooleanSupplier zoomed) {
+        new AgvnLightHudDrag(view, prefs, zoomed);
     }
 
     synchronized void start() {

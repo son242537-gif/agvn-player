@@ -6,4 +6,31 @@
     <string name="agvn_nc_part_ask">%1$s tidak ada di dalam aplikasi, agar aplikasi lebih kecil. Aplikasi akan mengunduhnya (%2$s) satu kali dari halaman rilis AGVN Player di GitHub.</string>
     <string name="agvn_nc_part_music">Musik Big Picture</string>
     <string name="agvn_nc_part_prefix">Paket awal Proton 9 x86_64</string>
+    <!-- The download of an update (agvn/AgvnUpdateBox, AgvnUpdateEnd) -->
+    <string name="agvn_nc_update_getting">Mengunduh versi %1$s</string>
+    <string name="agvn_nc_update_hide">Unduh di latar belakang</string>
+    <string name="agvn_nc_update_hidden">Aplikasi terus mengunduh di latar belakang dan memberi tahu Anda jika sudah selesai.</string>
+    <string name="agvn_nc_update_note">Anda boleh meninggalkan aplikasi atau mematikan layar, unduhan tetap berjalan. Jangan geser AGVN Player untuk menutupnya.</string>
+    <string name="agvn_nc_update_use_mobile">Pakai data seluler</string>
+    <string name="agvn_nc_update_metered">Ponsel Anda memakai data seluler. Versi baru masih harus diunduh sekitar %1$s. Jika kuota Anda terbatas, sebaiknya tunggu Wi-Fi.</string>
+    <string name="agvn_nc_update_metered_wifi">Wi-Fi ini mungkin memakai kuota, misalnya hotspot dari ponsel lain, atau VPN sedang aktif. Versi baru masih harus diunduh sekitar %1$s. Unduh sekarang?</string>
+    <string name="agvn_nc_update_wait_wifi">Wi-Fi terputus. Aplikasi menunggu Wi-Fi agar tidak memakai data seluler.</string>
+    <string name="agvn_nc_update_wait_network">Tidak ada jaringan. Unduhan berlanjut saat jaringan kembali.</string>
+    <string name="agvn_nc_update_ready">Versi %1$s sudah diunduh</string>
+    <string name="agvn_nc_update_ready_ask">Pasang sekarang? Game, save, dan pengaturan Anda tetap ada.</string>
+    <string name="agvn_nc_update_ready_tap">Versi %1$s sudah diunduh. Ketuk untuk memasang.</string>
+    <string name="agvn_nc_update_install">Pasang sekarang</string>
+    <string name="agvn_nc_update_again">Coba lagi</string>
+    <string name="agvn_nc_update_cut">jaringan terputus atau GitHub tidak bisa dihubungi. Bagian yang sudah diunduh disimpan, lain kali aplikasi melanjutkannya.</string>
+    <string name="agvn_nc_update_no_wifi">Wi-Fi tidak kunjung tersedia. Bagian yang sudah diunduh disimpan, lain kali aplikasi melanjutkannya.</string>
+    <string name="agvn_nc_update_no_write">aplikasi tidak bisa menulis ke penyimpanan ponsel. Periksa sisa ruang yang kosong.</string>
+    <!-- An update that downloads only what changed (agvn/AgvnUpdatePatch) -->
+    <string name="agvn_nc_update_available_small">Versi baru: %1$s\nVersi saat ini: %2$s\n\n%3$sGame, save, dan pengaturan tetap aman. Hanya perlu mengunduh sekitar %4$s, sisanya sudah ada di ponsel Anda.</string>
+    <string name="agvn_nc_update_building">Menyusun versi baru, tidak perlu jaringan…</string>
+    <!-- %1$s: the size of the whole new version -->
+    <string name="agvn_nc_update_whole_wait">Kali ini aplikasi harus mengunduh seluruh versi baru (%1$s). Aplikasi menunggu Wi-Fi yang tidak memakai kuota.</string>
+    <!-- The notes of the installed version, again (agvn/AgvnReleaseNotes) -->
+    <string name="agvn_nc_update_notes">Yang baru di versi ini</string>
+    <string name="agvn_nc_update_notes_title">Yang baru di versi %1$s</string>
+    <string name="agvn_nc_update_notes_none">Belum ada catatan untuk versi ini.</string>
 </resources>

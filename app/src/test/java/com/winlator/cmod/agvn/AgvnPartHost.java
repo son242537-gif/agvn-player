@@ -23,6 +23,8 @@ final class AgvnPartHost implements Closeable {
     final byte[] file;
     /** Each of the first downloads ends after this many bytes; 0: all of them are whole. */
     volatile int cutAfter, cuts;
+    /** How many requests for the rest of the file it hangs up on without a word. */
+    volatile int hangUps;
     /** An HTTP status to answer downloads with instead of the bytes; 0: none. */
     volatile int refuse;
     volatile String refusal = "";
@@ -66,6 +68,10 @@ final class AgvnPartHost implements Closeable {
         }
         String path = request.split(" ")[1];
         asked.add("GET " + path + (range != null ? " Range=" + range : ""));
+        if (range != null && hangUps > 0) {
+            hangUps--;
+            return;
+        }
         OutputStream out = s.getOutputStream();
         if (refuse != 0) {
             send(out, refuse, refusal, null);

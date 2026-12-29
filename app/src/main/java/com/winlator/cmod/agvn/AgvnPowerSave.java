@@ -16,8 +16,8 @@ import java.util.Collections;
 
 /**
  * Battery saver ("Tiết kiệm pin") lowers the CPU's clocks on most phones, which an emulated game feels first. Before a
- * game starts from the library, the player is asked: open battery saver's settings, or play anyway (game-problems.json
- * "power-save"). A game started another way says so once with a toast. Nothing is changed on the phone. After "Chơi
+ * game starts, the player is asked: open battery saver's settings, or play anyway (game-problems.json "power-save"). An
+ * environment's desktop, or a game started on a headset, says so once with a toast. Nothing is changed on the phone. After "Chơi
  * luôn" neither comes back for {@link #QUIET_MS}: a player who keeps battery saver on was asked before every start.
  */
 public final class AgvnPowerSave {
@@ -56,13 +56,16 @@ public final class AgvnPowerSave {
         new AlertDialog.Builder(activity)
                 .setTitle(f.title())
                 .setMessage(f.cause() + "\n\n" + activity.getString(R.string.agvn_power_save_quiet))
-                .setPositiveButton(R.string.agvn_fix_power_save,
-                        (d, w) -> AgvnFixApply.open(activity, new Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS)))
+                .setPositiveButton(R.string.agvn_fix_power_save, (d, w) -> {
+                    AgvnFixApply.open(activity, new Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS));
+                    AgvnStartCheckActivity.over(activity);
+                })
                 .setNegativeButton(R.string.agvn_fix_play_anyway, (d, w) -> {
                     activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                             .putLong(ASKED_AT, System.currentTimeMillis()).commit(); // no question or toast for a day
                     play.run();
                 })
+                .setOnCancelListener(d -> AgvnStartCheckActivity.over(activity))
                 .show();
     }
 

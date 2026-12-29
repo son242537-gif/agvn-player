@@ -2,6 +2,7 @@
 package com.winlator.cmod.agvn;
 
 import android.app.Activity;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -125,8 +126,29 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
             return false;
         }
 
+        /**
+         * True for a game whose two fingers can be a mouse's wheel and right button, as in a Windows game ("Hai ngón như
+         * chuột"). RPG Maker's games have a use of their own for them: they cancel.
+         */
+        default boolean canWheel() {
+            return false;
+        }
+
+        /** {@link AgvnZoomView.Mouse#at}. */
+        default void mouse(int action, float x, float y) {}
+
         /** True for a runner whose game can be played on an upright phone ({@link AgvnUpright}). */
         default boolean canTurn() {
+            return false;
+        }
+
+        /** True for a runner whose game goes on in Android's small window ({@link AgvnSmallWindow}). */
+        default boolean canFloat() {
+            return false;
+        }
+
+        /** True for a runner whose picture can go to another screen while the game runs ({@link AgvnTvScreen}). */
+        default boolean canTv() {
             return false;
         }
 
@@ -145,6 +167,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     AgvnLightPick pick;
     final AgvnLightLayout layout;
     final AgvnLightKeys keys;
+    /** "Tự ẩn phím ảo khi không chạm". */
+    final AgvnKeysFade fade;
     /** "Tua nhanh"; null for a runner without it. */
     final AgvnFastKey fast;
     /** "30 FPS, mát máy"; null for a runner without it. */
@@ -153,7 +177,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     final AgvnReadingKeys reading;
     /** Takes the keys off the screen while a gamepad plays. */
     final AgvnPadPlay pad;
+    /** "Tay cầm". */
+    final AgvnPadInput padInput;
     private final AgvnLightHud hud;
+    /** "Hiện giờ". */
+    final AgvnClock clock;
     final AgvnLightBar bar;
     private final AgvnLightMenu menu;
     final AgvnLightSlow slow;
@@ -166,6 +194,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     final AgvnUpright upright;
     /** "Khung đọc". */
     final AgvnReadFrame frame;
+    /** "Đưa hình ra TV"; null for a runner without it. */
+    final AgvnTvScreen tv;
     private final AgvnLightEditor editor = new AgvnLightEditor(this);
     private final AgvnLightSets sets = new AgvnLightSets(this);
 
@@ -216,19 +246,25 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         keys.setAlpha(prefs.opacity());
         keys.setVisibility(pick.id == AgvnLightPick.OFF || prefs.keysHidden(game) ? View.GONE : View.VISIBLE);
         activity.addContentView(keys, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        fade = new AgvnKeysFade(keys, prefs::opacity, editor::active, prefs.fade());
         split = new AgvnTouchSplit(keys, layout);
         zoom = new AgvnZoomView(activity, true, this::waiting);
         frame = new AgvnReadFrame(this);
+        if (host.canWheel() && prefs.wheel(game)) zoom.mouse = host::mouse;
         hud = new AgvnLightHud(activity, host);
+        hud.movable(prefs, zoom::on);
+        clock = new AgvnClock(activity, prefs);
         bar = new AgvnLightBar(this);
         cool = host.canCool() ? new AgvnLightCool(this) : null;
+        tv = host.canTv() ? new AgvnTvScreen(this) : null;
         menu = new AgvnLightMenu(this, this.gameName);
         if (prefs.hud()) hud.start();
         bar.update(keysShown());
         upright = host.canTurn() ? new AgvnUpright(this) : null;
         pad = new AgvnPadPlay(this, prefs.padKeys(game));
         pad.watch(activity, true);
-        slow = new AgvnLightSlow(activity, host); // "Tự sửa lỗi": a game slow for a minute says why
+        padInput = AgvnLightPad.attach(this);
+        slow = new AgvnLightSlow(activity, host, keys::gameFps); // "Tự sửa lỗi": a game slow for a minute says why
         slow.start();
         guards = new AgvnLightGuards(this);
         guards.start();
@@ -247,11 +283,23 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     /** A touch of the game's screen: each finger to the keys or to the game, as it landed ({@link AgvnTouchSplit}). */
     boolean dispatchTouch(MotionEvent event, AgvnTouchSplit.Rest rest) {
         AgvnMemoryWatch.touched();
-        return split.dispatch(event, e -> zoom.dispatch(e, rest::dispatch), keysShown() && !editor.active());
+        if (AgvnTouchLock.on(activity)) return rest.dispatch(event); // all to its cover, none to the keys
+        if (!editor.active()) fade.on(event);
+        return split.dispatch(event, e -> zoom.dispatch(e, rest::dispatch), keysShown() && !editor.active(), fade.woke());
     }
 
-    /** Back: ends editing, else closes the menu or the list of "Khung đọc", else opens the menu. Always handled. */
+    /** A key event of the game's screen: true when it was a gamepad's, and is dealt with. */
+    boolean dispatchKey(KeyEvent event) {
+        pad.on(event, activity); // a gamepad's first button takes the on-screen keys away
+        return padInput.key(event);
+    }
+
+    /**
+     * Back: says how to unlock a locked screen, ends editing, else closes the menu or the list of "Khung đọc", else opens
+     * the menu. Always handled.
+     */
     boolean onBack() {
+        if (AgvnTouchLock.back(activity)) return true;
         if (editor.active()) editor.finish();
         else if (menu.isOpen()) menu.close();
         else if (!frame.back()) openMenu();
@@ -297,6 +345,13 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         return menu.isOpen() || editor.active();
     }
 
+    /** "Hai ngón như chuột", in this game. */
+    void setWheel(boolean on) {
+        prefs.setWheel(game, on);
+        zoom.mouse = on ? host::mouse : null;
+        if (on) AppUtils.showToast(activity, R.string.agvn_nc_wheel_on);
+    }
+
     boolean keysShown() {
         return keys.getVisibility() == View.VISIBLE;
     }
@@ -304,6 +359,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     void setKeysShown(boolean shown) {
         if (!shown) keys.releaseAll();
         keys.setVisibility(shown ? View.VISIBLE : View.GONE);
+        fade.show();
         prefs.setKeysHidden(game, !shown);
         pad.picked(shown);
         bar.update(shown);
@@ -318,6 +374,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     public void away(boolean away, int device) {
         if (away) keys.releaseAll();
         keys.setVisibility(away ? View.GONE : View.VISIBLE);
+        fade.show();
         bar.update(!away);
         if (away && !menu.isOpen()) bar.reveal(); // the player is told of [👁]
     }
@@ -359,6 +416,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         keys.vibrates = on;
     }
 
+    void setFade(boolean on) {
+        prefs.setFade(on);
+        fade.set(on);
+    }
+
     void setHud(boolean on) {
         prefs.setHud(on);
         if (on) hud.start();
@@ -390,7 +452,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     /** The editor is done: the keys show again at the player's opacity, with the bar. */
     void editEnded() {
         host.pause(false);
-        keys.setAlpha(prefs.opacity());
+        fade.show();
         prefs.setKeysHidden(game, false);
         bar.update(true);
         bar.reveal();

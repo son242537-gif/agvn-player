@@ -31,7 +31,8 @@ HELPER_PARTS = ("launcher", "setup", "config", "crash", "report", "update", "pat
 CONTROLS = ("pc", "vn", "rpg", "2d", "action", "mouse")
 _ENGINE_CONTROLS = {"RENPY": "vn", "KIRIKIRI": "vn", "TYRANO": "vn", "SIGLUS": "vn", "NSCRIPTER": "vn",
                     "RPGMAKER": "rpg", "RPGMAKER_MV": "rpg", "WOLFRPG": "rpg", "SRPG_STUDIO": "rpg", "GAMEMAKER": "2d",
-                    "GODOT": "2d"}
+                    "GODOT": "2d", "BGI": "vn", "CATSYSTEM2": "vn", "YURIS": "vn", "MAJIRO": "vn", "ARTEMIS": "vn",
+                    "REALLIVE": "vn", "ALICESOFT": "vn", "LIVEMAKER": "vn"}
 
 
 class ProfileError(Exception):
@@ -134,8 +135,71 @@ def _embeds_godot(game_dir, limit=8):
     return False
 
 
+# Visual novel engines by the first bytes of their archives (AgvnNovelEngine.engine): type -> (first bytes, engine).
+NOVEL_ARCHIVES = {
+    "arc": ((b"PackFile    ", "BGI"), (b"BURIKO ARC20", "BGI"), (b"MajiroArcV", "MAJIRO")),
+    "int": ((b"KIF\0", "CATSYSTEM2"),),
+    "ypf": ((b"YPF\0", "YURIS"),),
+    "pfs": ((b"pf2", "ARTEMIS"), (b"pf6", "ARTEMIS"), (b"pf8", "ARTEMIS")),
+    "afa": ((b"AFAH", "ALICESOFT"),)}
+LIVEMAKER_LIST = re.compile(rb"^vf[\x64-\x66]\0\0\0")
+
+
+def _novel_archive(path):
+    """The visual novel engine whose archive ``path`` is, or None."""
+    name = os.path.basename(path).lower()
+    kind = name.rsplit(".", 1)[-1]
+    if (kind not in NOVEL_ARCHIVES and kind not in ("ald", "ext", "exe") and name != "game.dat") or not os.path.isfile(path):
+        return None
+    try:
+        with open(path, "rb") as f:
+            head = f.read(12)
+            for magic, engine in NOVEL_ARCHIVES.get(kind, ()):
+                if head.startswith(magic):
+                    return engine
+            length = f.seek(0, os.SEEK_END)
+            if kind == "ald" and length >= 16:  # it ends with its version and, in the next four bytes, 16
+                f.seek(length - 16)
+                end = f.read(8)
+                if int.from_bytes(end[:4], "little") in (0x014c4e, 0x012020) and int.from_bytes(end[4:], "little") == 16:
+                    return "ALICESOFT"
+            if kind == "exe" and length >= 6:  # a LiveMaker game in one exe: where its files start, and "lv"
+                f.seek(length - 6)
+                end = f.read(6)
+                f.seek(int.from_bytes(end[:4], "little"))
+                head = f.read(6) if end[4:] == b"lv" else b""
+            if (kind in ("ext", "exe") or name == "game.dat") and LIVEMAKER_LIST.match(head):
+                return "LIVEMAKER"
+    except OSError:
+        pass
+    return None
+
+
+def _novel_engine(game_dir, limit=24):
+    """Same rules and order as AgvnNovelEngine.find."""
+    real_live = lambda d: _is_file(_path(d, "gameexe.ini")) and _is_file(_path(d, "seen.txt"))  # noqa: E731
+    if _is_file(_path(game_dir, "system40.ini")) or _is_file(_path(game_dir, "alicestart.ini")):
+        return "ALICESOFT"
+    if real_live(game_dir):
+        return "REALLIVE"
+    kinds = tuple(NOVEL_ARCHIVES) + ("ald", "ext", "exe")
+    for n in _children(game_dir):
+        path = os.path.join(game_dir, n)
+        if os.path.isdir(path):
+            if n.lower() in ("reallivedata", "kineticdata") and real_live(path):
+                return "REALLIVE"
+            if n.lower() == "pac" and any(_novel_archive(os.path.join(path, p)) == "YURIS" for p in _children(path)[:limit]):
+                return "YURIS"
+        elif limit > 0 and (n.lower().rsplit(".", 1)[-1] in kinds or n.lower() == "game.dat"):
+            limit -= 1
+            engine = _novel_archive(path)
+            if engine:
+                return engine
+    return "UNKNOWN"
+
+
 def detect_engine(game_dir):
-    """Same rules and order as GameExeResolver.detectEngine (Siglus before the generic *.pck Godot rule)."""
+    """Same rules and order as AgvnNovelEngine.of and GameExeResolver.detectEngine (Siglus before the generic *.pck Godot rule)."""
     if find_shipping(game_dir) or os.path.isdir(os.path.join(game_dir, "Engine", "Binaries")):
         return "UNREAL"
     for n in _children(game_dir):
@@ -175,7 +239,7 @@ def detect_engine(game_dir):
         return "GODOT"
     if _is_file(sub("data.win")):
         return "GAMEMAKER"
-    return "UNKNOWN"
+    return "UNKNOWN" if chromium else _novel_engine(game_dir)
 
 
 def _machine(path):

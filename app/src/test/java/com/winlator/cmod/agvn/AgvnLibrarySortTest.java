@@ -45,6 +45,20 @@ public class AgvnLibrarySortTest {
     }
 
     @Test
+    public void theGameToContinueIsTheOnePlayedLast() {
+        Map<String, Long> played = Map.of("B", 100L, "D", 300L);
+        assertEquals("D", toContinue(played, "A", "B", "C", "D"));
+        assertEquals("the last one was removed", "B", toContinue(played, "A", "B", "C"));
+        assertNull("nothing was played yet", toContinue(played, "A", "C"));
+        assertNull("a library of one game has its button already", toContinue(played, "D"));
+        assertNull(toContinue(played));
+    }
+
+    private static String toContinue(Map<String, Long> played, String... names) {
+        return AgvnLibrarySort.toContinue(Arrays.asList(names), n -> played.getOrDefault(n, 0L));
+    }
+
+    @Test
     public void theChoiceIsRememberedAndByNameWithoutOne() {
         for (AgvnLibrarySort.Order order : AgvnLibrarySort.Order.values())
             assertEquals(order, AgvnLibrarySort.order(order.name()));

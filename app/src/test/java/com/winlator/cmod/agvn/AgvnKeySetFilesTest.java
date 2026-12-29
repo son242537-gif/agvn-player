@@ -141,6 +141,31 @@ public class AgvnKeySetFilesTest {
         assertEquals(3, sets.list().length);
     }
 
+    /** "Điều khiển" writes the whole set, a new name or another gamepad button alike. */
+    @Test
+    public void onlyNewKeysMakeASetNewer() throws Exception {
+        File file = new File(sets, "controls-12.icp");
+        long then = 1_700_000_000_000L;
+        assertTrue(file.setLastModified(then));
+        JsonObject set = read(sets, 12);
+        set.addProperty("name", "Song Tu, tay trái");
+        set.remove("controllers");
+        assertTrue(AgvnKeySetFiles.write(file, set.toString()));
+        assertEquals(set, read(sets, 12));
+        assertEquals("a \"Chạy nhẹ\" game keeps the keys it made from the set", then, file.lastModified());
+
+        set.getAsJsonArray("elements").get(0).getAsJsonObject().addProperty("x", 0.5);
+        assertTrue(AgvnKeySetFiles.write(file, set.toString()));
+        assertNotEquals("the player wants these in the game", then, file.lastModified());
+
+        File fresh = new File(sets, "controls-13.icp");
+        assertTrue(AgvnKeySetFiles.write(fresh, set.toString()));
+        assertTrue(fresh.lastModified() > then);
+        String profile = text(new File("src/main/java/com/winlator/cmod/inputcontrols/ControlsProfile.java"));
+        assertTrue("every save of \"Điều khiển\" goes this way", profile.contains("AgvnKeySetFiles.write(file")
+                && !profile.contains("FileUtils.writeString("));
+    }
+
     @Test
     public void aGameWhoseSetIsGoneIsGivenAnother() throws Exception {
         assertFalse(AgvnKeySetFiles.gone(sets, "12"));

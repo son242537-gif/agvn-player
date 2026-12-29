@@ -20,6 +20,8 @@ final class AgvnZoom {
     static final float MAX = 4;
     /** How long a finger stays before it plays, and how long while nothing is enlarged: only a second one can come then. */
     static final int HOLD = 300, JOIN = 100;
+    /** A notch of the wheel is this part of the picture's shorter side: TouchpadView's 100 points of a game 720 high. */
+    private static final float NOTCH = 100 / 720f;
 
     /** Whose an event is. */
     enum To {
@@ -49,6 +51,11 @@ final class AgvnZoom {
     private To now = To.GAME;
     /** The picture's place, how much larger than it the picture is, and where in it the picture's top left corner is. */
     private float width, height, scale = 1, left, top;
+    /** Two fingers that slide turn the mouse's wheel, as TouchpadView's do, and enlarge nothing ("Hai ngón như chuột"). */
+    boolean wheel;
+    /** Between the fingers as the second one landed, how far they went since the last notch, and how many landed. */
+    private float midX, midY, rolled;
+    private int landed;
 
     /** {@code slop}: how far a finger that taps may slide. */
     AgvnZoom(float slop) {
@@ -94,6 +101,26 @@ final class AgvnZoom {
         return fingers.size();
     }
 
+    /** The most fingers of this touch. */
+    int landed() {
+        return landed;
+    }
+
+    float midX() {
+        return midX;
+    }
+
+    float midY() {
+        return midY;
+    }
+
+    /** The notches of the wheel since the last call: over 0 up, for fingers that went down, as on Windows. */
+    int notches() {
+        int notches = (int) (rolled / (Math.min(width, height) * NOTCH));
+        rolled -= notches * Math.min(width, height) * NOTCH;
+        return notches;
+    }
+
     /** How long the first finger waits, for {@link #stayed}. */
     int patience() {
         return scale > 1 ? HOLD : JOIN;
@@ -125,6 +152,8 @@ final class AgvnZoom {
             case MotionEvent.ACTION_DOWN:
             case MotionEvent.ACTION_POINTER_DOWN:
                 fingers.put(ids[index], new Finger(x[index], y[index]));
+                landed++;
+                if (fingers.size() == 2) between();
                 if (fingers.size() == 1) now = To.WAIT;
                 else if (fingers.size() > 2 && now == To.WAIT) now = To.GAME;
                 return now;
@@ -149,6 +178,8 @@ final class AgvnZoom {
     }
 
     private void forget() {
+        landed = 0;
+        rolled = 0;
         fingers.clear();
         now = To.GAME;
     }
@@ -156,6 +187,14 @@ final class AgvnZoom {
     private boolean slid() {
         for (Finger f : fingers.values()) if (Math.hypot(f.x - f.fromX, f.y - f.fromY) > slop) return true;
         return false;
+    }
+
+    private void between() {
+        midX = midY = 0;
+        for (Finger f : fingers.values()) {
+            midX += f.x / 2;
+            midY += f.y / 2;
+        }
     }
 
     /** The fingers have the picture where they are now. */
@@ -170,6 +209,11 @@ final class AgvnZoom {
     private void follow() {
         float x = 0, y = 0, fromX = 0, fromY = 0, span = 0, fromSpan = 0;
         int n = fingers.size();
+        if (wheel) {
+            for (Finger f : fingers.values()) if (n == 2) rolled += (f.y - f.fromY) / n;
+            hold();
+            return;
+        }
         for (Finger f : fingers.values()) {
             x += f.x / n;
             y += f.y / n;

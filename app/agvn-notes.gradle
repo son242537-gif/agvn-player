@@ -1,0 +1,21 @@
+// Copyright (c) 2026 agvn.io — MIT License (see LICENSE).
+//
+// AGVN: the notes of the version being built, for "Bản này có gì mới" in the app (agvn/AgvnReleaseNotes.java): the files
+// docs/agvn/release/ghi-chu-phat-hanh-v<AGVN_VERSION_NAME>*.txt as assets/agvn/notes/<language>.txt, "vi" for the one
+// without a language in its name. A version nobody has written notes for yet is built without them. Applied from
+// build.gradle. The name is the one of gradle.properties: a test build's "-thu<code>" has the same notes.
+
+def notesVersion = project.property("AGVN_VERSION_NAME").toString().trim()
+def notesOut = new File(buildDir, "generated/agvn/notes/assets")
+
+tasks.register("prepareReleaseNotes", Sync) {
+    String start = "ghi-chu-phat-hanh-v${notesVersion}"
+    from(rootProject.file("docs/agvn/release")) {
+        include "${start}.txt", "${start}.*.txt"
+        rename { String name -> name == "${start}.txt" ? "vi.txt" : name.substring(start.length() + 1) }
+    }
+    into(new File(notesOut, "agvn/notes"))
+}
+
+android.sourceSets.main.assets.srcDir(notesOut)
+preBuild.dependsOn("prepareReleaseNotes")

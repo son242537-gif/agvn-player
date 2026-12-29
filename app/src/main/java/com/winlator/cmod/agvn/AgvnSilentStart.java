@@ -27,7 +27,7 @@ import java.util.List;
  *
  * <p>Such a start does not come up any more, and without libagvnfastdir.so ({@link AgvnFastDir}) those phones' games
  * did. So after {@link #HANGS_MS} the app ends it and starts the game again without the library
- * ({@link AgvnSafeStart#hung}): the player had to give up two starts by hand before.
+ * ({@link AgvnSafeStart#hung}, {@link AgvnAutoStart}): the player had to give up two starts by hand before.
  */
 public final class AgvnSilentStart {
     static final long FIRST_MS = 15_000, SECOND_MS = 60_000;
@@ -87,11 +87,15 @@ public final class AgvnSilentStart {
         Shortcut s = activity.agvnShortcut();
         List<String> processes = processes();
         if (s == null || processes.isEmpty() || activity.isFinishing() || AgvnSessionTrack.endMs() != 0) return false;
-        if (!AgvnSafeStart.hung(activity, s)) return false;
-        AgvnSessionLog.event("Wine bị treo lúc mở: " + HANGS_MS / 1000 + " giây không ghi dòng nào. App tự mở lại game,"
-                + " không có \"Tra tệp nhanh\" (libagvnfastdir.so). Tiến trình Wine: " + String.join("; ", processes));
-        again = true;
-        AgvnDoctor.requestRelaunch(activity, s);
+        if (!AgvnSafeStart.hung(activity, s)) return false; // else the next start is without it, whoever makes it
+        again = AgvnAutoStart.again(activity, s);
+        AgvnSessionLog.event("Wine bị treo lúc mở: " + HANGS_MS / 1000 + " giây không ghi dòng nào. "
+                + (again ? "App tự mở lại game," : "Lần sau app mở game") + " không có \"Tra tệp nhanh\""
+                + " (libagvnfastdir.so). Tiến trình Wine: " + String.join("; ", processes));
+        if (!again) { // the wait goes on for good: the player has to leave it
+            AgvnStartupProgress.problem(R.string.agvn_nc_silent_start_leave);
+            return false;
+        }
         activity.runOnUiThread(() -> {
             Toast.makeText(activity, R.string.agvn_nc_silent_start_again, Toast.LENGTH_LONG).show();
             activity.agvnExit(); // at once: there is no game window to ask

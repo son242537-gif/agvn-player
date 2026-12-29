@@ -133,6 +133,17 @@ final class AgvnKeySets {
         return extras;
     }
 
+    /** {@code json} with the controls of {@code from} in place of its own; null when one of them is no key set. */
+    static String withKeys(String json, String from) {
+        try {
+            JsonObject profile = JsonParser.parseString(json).getAsJsonObject();
+            profile.add("elements", JsonParser.parseString(from).getAsJsonObject().getAsJsonArray("elements").deepCopy());
+            return profile.toString();
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
     /** The controls of {@code json}, each with toggleSwitch, iconId and text; null when it is not a key set. */
     private static JsonArray keys(String json) {
         try {

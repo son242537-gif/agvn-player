@@ -13,7 +13,7 @@ import java.util.Map;
 /**
  * What an archive turned out to hold when no game was found in it, so the player is told what to do instead of "không
  * thấy game": the Android version of the game (an .apk), more archives (the download was an archive in an archive),
- * the macOS or Linux version, or nothing the app knows. Whether there is a game is {@link AgvnGameScanner}'s word
+ * the macOS or Linux version, an installer, or nothing the app knows. Whether there is a game is {@link AgvnGameScanner}'s word
  * alone; this only names what is there in its place. Pure Java (JVM-testable).
  */
 final class AgvnUnpackedKind {
@@ -26,6 +26,8 @@ final class AgvnUnpackedKind {
         INNER_ARCHIVE,
         /** A .app bundle, a .dmg or Linux programs, and no .exe. */
         OTHER_OS,
+        /** An installer, the game still packed in it ({@link AgvnInstaller}): {@link #file}. */
+        INSTALLER,
         NOTHING
     }
 
@@ -34,8 +36,10 @@ final class AgvnUnpackedKind {
     private static final List<String> LINUX = Arrays.asList(".x86_64", ".x86", ".appimage", ".sh");
 
     final Kind kind;
-    /** ANDROID: the .apk when there is exactly one (else null). */
+    /** ANDROID: the .apk when there is exactly one (else null). INSTALLER: the installer. */
     final File file;
+    /** ANDROID: what can be installed, in one part or several ({@link AgvnApkSet}); null when it is unclear or unreadable. */
+    AgvnApkSet apks;
     /** INNER_ARCHIVE: the archives, a split one by the part to open, each with the size of all its parts. */
     final Map<File, Long> archives;
     /** OTHER_OS: "macOS" or "Linux". */
@@ -58,12 +62,16 @@ final class AgvnUnpackedKind {
     static AgvnUnpackedKind withoutGame(File dir) {
         Seen seen = new Seen();
         walk(dir, DEPTH, seen);
-        if (!seen.exe && (!seen.apks.isEmpty() || seen.obb))
-            return new AgvnUnpackedKind(Kind.ANDROID, seen.apks.size() == 1 && seen.apks.get(0).getName().toLowerCase(Locale.ROOT).endsWith(".apk")
+        if (!seen.exe && (!seen.apks.isEmpty() || seen.obb)) {
+            AgvnUnpackedKind android = new AgvnUnpackedKind(Kind.ANDROID, seen.apks.size() == 1 && seen.apks.get(0).getName().toLowerCase(Locale.ROOT).endsWith(".apk")
                     ? seen.apks.get(0) : null, null, null);
+            android.apks = AgvnApkSet.of(seen.apks, seen.obb);
+            return android;
+        }
         if (!seen.exe && !seen.mac && !seen.linux && !seen.archives.isEmpty())
             return new AgvnUnpackedKind(Kind.INNER_ARCHIVE, null, seen.archives, null);
         if (!seen.exe && (seen.mac || seen.linux)) return new AgvnUnpackedKind(Kind.OTHER_OS, null, null, seen.mac ? "macOS" : "Linux");
+        if (seen.installer != null) return new AgvnUnpackedKind(Kind.INSTALLER, seen.installer, null, null);
         return new AgvnUnpackedKind(Kind.NOTHING, null, null, null);
     }
 
@@ -71,6 +79,7 @@ final class AgvnUnpackedKind {
         final List<File> apks = new ArrayList<>();
         final Map<File, Long> archives = new LinkedHashMap<>();
         boolean obb, exe, mac, linux;
+        File installer;
         int visited;
     }
 
@@ -78,6 +87,7 @@ final class AgvnUnpackedKind {
         File[] children = dir.listFiles();
         if (children == null || seen.visited++ > MAX_VISITED) return;
         Arrays.sort(children);
+        if (seen.installer == null) seen.installer = AgvnInstaller.in(dir);
         List<AgvnNewArchives.Entry> packed = new ArrayList<>();
         for (File child : children) {
             String name = child.getName(), lower = name.toLowerCase(Locale.ROOT);

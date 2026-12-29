@@ -40,7 +40,7 @@ public final class AgvnPatchGame {
     public static void start(Context screen, Shortcut game) {
         if (!(screen instanceof MainActivity)) return;
         MainActivity a = (MainActivity) screen;
-        File dir = AgvnImportTwin.folderOf(game);
+        File dir = AgvnImportTwin.folderOf(AgvnShortcutReload.of(game));
         if (AgvnGameImporter.storageBlocked()) AgvnImportDialog.show(a); // the permission question first
         else if (AgvnUnpackService.running()) Toast.makeText(a, R.string.agvn_nc_nen_busy, Toast.LENGTH_LONG).show();
         else if (dir == null || !dir.isDirectory()) say(a, a.getString(R.string.agvn_nc_nen_patch_no_folder, game.name));
@@ -148,7 +148,7 @@ public final class AgvnPatchGame {
             }
         }, told -> told, told -> {
             if (told == null) Toast.makeText(a, R.string.agvn_ui_app_fm_cancelled, Toast.LENGTH_SHORT).show();
-            else say(a, told);
+            else say(a, told).setOnDismissListener(d -> AgvnWebPackOffer.replaced(a, dir, title));
         });
     }
 
@@ -158,7 +158,7 @@ public final class AgvnPatchGame {
         });
     }
 
-    private static void say(MainActivity a, String text) {
-        new AlertDialog.Builder(a).setMessage(text).setPositiveButton(R.string.agvn_close, null).show();
+    private static AlertDialog say(MainActivity a, String text) {
+        return new AlertDialog.Builder(a).setMessage(text).setPositiveButton(R.string.agvn_close, null).show();
     }
 }

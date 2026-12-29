@@ -69,7 +69,7 @@ final class AgvnLightFailure {
                         () -> ask(a, reason, error, gameDir, windows, close)))
                 .setCancelable(false);
         if (windows != null) b.setPositiveButton(R.string.agvn_runner_confirm_yes, (d, w) -> windows.run());
-        b.show();
+        AgvnWholeButtons.show(b.create());
     }
 
     private static CharSequence message(Activity a, Reason reason, String error, boolean windows) {

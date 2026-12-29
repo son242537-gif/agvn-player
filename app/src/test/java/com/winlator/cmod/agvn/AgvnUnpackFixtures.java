@@ -26,7 +26,7 @@ final class AgvnUnpackFixtures {
     private AgvnUnpackFixtures() {}
 
     /** Never cancels; remembers the last file named. */
-    static final class Quiet implements AgvnUnpack.Listener {
+    static class Quiet implements AgvnUnpack.Listener {
         String last;
         long done, total;
 

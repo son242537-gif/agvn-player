@@ -44,8 +44,10 @@ try {
     if ($isTest) {
         if ($DryRun) { Write-Host "Chạy thử (-DryRun): sẽ rút bản thử $Ban (mã $($bad.Code)). Chưa đổi gì."; exit 0 }
         # Without an "apk=" line a phone finds no version in the file and goes by the release for every phone. The code
-        # stays in it, for dang-ban-cap-nhat.ps1: a phone already on this build moves on only to a higher one
-        $lines = @("# Bản thử này đã rút", "versionCode=$($bad.Code)", "versionName=$($bad.Name)")
+        # stays in it, for dang-ban-cap-nhat.ps1: a phone already on this build moves on only to a higher one. So do the size
+        # and SHA-256 of its APK, which stays on the release: the next version's patch for those phones is made from it
+        $lines = @("# Bản thử này đã rút", "versionCode=$($bad.Code)", "versionName=$($bad.Name)",
+            "size=$($bad.Size)", "sha256=$($bad.Sha256)")
         [IO.File]::WriteAllLines($file, [string[]]$lines, (New-Object Text.UTF8Encoding($false)))
         gh release upload ban-thu $file --repo $Repo --clobber
         if ($LASTEXITCODE -ne 0) { Stop-With "GitHub chưa nhận tệp phiên bản mới của bản thử. Chạy lại lệnh này." }

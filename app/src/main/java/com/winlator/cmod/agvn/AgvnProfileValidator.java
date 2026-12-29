@@ -1,6 +1,8 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import com.winlator.cmod.R;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.Map;
@@ -38,8 +40,10 @@ public final class AgvnProfileValidator {
         String exe = resolveExe(p, gameDir);
         // the whole path: the entry's command is cut at its last "wine ", so a parent folder ("/Download/wine games/X")
         // added the game and then it could not start
-        if (new File(gameDir, exe).getAbsolutePath().contains("wine "))
-            throw new AgvnProfileException("Đường dẫn tới game không được chứa chữ \"wine \" (viết thường, có dấu cách) ở thư mục nào. Hãy đổi tên thư mục đó.");
+        for (File f = new File(gameDir, exe).getAbsoluteFile(); f != null; f = f.getParentFile())
+            if (f.getName().contains("wine "))
+                throw new AgvnProfileException("Đường dẫn tới game không được chứa chữ \"wine \" (viết thường, có dấu cách): " + f,
+                        R.string.agvn_nc_add_wine_path, f.getName());
         return exe;
     }
 
@@ -93,19 +97,19 @@ public final class AgvnProfileValidator {
             throw new AgvnProfileException("File chạy phải là .exe: " + exe);
         File file = new File(gameDir, exe);
         if (!isInside(file, gameDir)) throw new AgvnProfileException("Đường dẫn exe phải nằm trong thư mục game: " + exe);
-        if (!file.isFile()) throw new AgvnProfileException("Không tìm thấy file chạy: " + exe);
+        if (!file.isFile()) throw new AgvnProfileException("Không tìm thấy file chạy: " + exe, R.string.agvn_nc_add_exe_gone, exe);
     }
 
     /** The exe to start, for a profile that passed {@link #check}. */
     private static String resolveExe(AgvnProfile p, File gameDir) throws AgvnProfileException {
-        GameExeResolver.Engine engine = GameExeResolver.detectEngine(gameDir);
+        GameExeResolver.Engine engine = AgvnNovelEngine.of(gameDir);
         String suggested = GameExeResolver.resolveExe(gameDir, engine);
         String exe = exeOf(p);
         if (exe.isEmpty()) {
             if (suggested != null) return suggested;
             // a copy made for phones without the .exe: "Chạy nhẹ" runs it, the placeholder is never started
             if (AgvnLightGame.canRun(gameDir, engine)) return AgvnLightGame.placeholderExe(gameDir, engine);
-            throw new AgvnProfileException("Không tìm thấy file .exe để chạy. Hãy ghi rõ \"exe\" trong profile.");
+            throw new AgvnProfileException("Không tìm thấy file .exe để chạy.", R.string.agvn_nc_add_no_exe, "");
         }
         if (engine == GameExeResolver.Engine.UNREAL && GameExeResolver.isExe(exe) && !exe.toLowerCase().endsWith("-shipping.exe")
                 && suggested != null) return suggested;

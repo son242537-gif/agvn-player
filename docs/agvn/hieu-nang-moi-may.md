@@ -131,7 +131,8 @@ tải hay chưa cài được thì game chạy 1.10.3 như cũ và app không h�
    driver" → "Gói trên máy". Mục DXVK phải có thêm `1.15.0-sarek`; không có thì **không đăng**. Giải nén được trên PC
    chưa đủ: app chỉ tạo thư mục nào có mục riêng trong gói. Thử xong bấm "Xóa", kẻo máy đó không hỏi tải khi thử nút.
 4. `gh release upload thanh-phan-1 app\agvn-downloads\dxvk-sarek-1.15.0.wcp --repo son242537-gif/agvn-player`
-5. Ghi dung lượng và SHA-256 của gói vào `AgvnParts.SAREK`. Test `AgvnSarekTest` so hai số đó với gói vừa làm.
+5. Ghi dung lượng và SHA-256 của gói vào `AgvnParts.SAREK`. Test `AgvnSarekTest` so hai số đó với gói vừa làm. Từ lúc có
+   dung lượng, script đăng bản dừng nếu `thanh-phan-1` chưa có gói, và quét virus gói cùng APK.
 
 Đo trên một máy Mali trước khi nghĩ tới việc đặt sẵn cho game mới thêm: cùng một game Unity 64-bit, cùng một cảnh, chơi một
 giờ với 1.10.3 rồi một giờ với Sarek, mỗi 10 phút ghi RAM của game (`ram.txt` trong "Gửi nhật ký") và FPS; làm thêm một game
@@ -271,7 +272,7 @@ Kết quả ghi ở [`phieu-thu-may.md`](./phieu-thu-may.md), nơi gộp các ô
 - [ ] "Gửi nhật ký" từ menu bên của game Ren'Py/RPG Maker "Chạy nhẹ" có `app/thiet-bi.txt` với tên GPU.
 - [ ] Máy Snapdragon 865, 870, 888 hoặc Dimensity 9500 đã có game, cập nhật app: `thiet-bi.txt` ghi `Mức máy: TRUNG_BINH`.
       Game cũ để "Tự động" thì thanh "Đồ họa" vẫn gợi ý Thấp, và `moi-truong.txt` của game DirectX vẫn có
-      `dxvk.trackPipelineLifetime=True`. Thêm một game mới: bảng xem trước ghi "Trung bình".
+      `dxvk.trackPipelineLifetime=True`. Thêm một game mới: bảng xem trước, phần "Chi tiết", ghi "Trung bình".
 - [ ] Máy khác (nếu có người thử): gửi `thiet-bi.txt` để chỉnh `device-tiers.json`.
 
 ## Mỗi mốc Android mới: phiếu thử sớm

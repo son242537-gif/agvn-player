@@ -55,7 +55,8 @@ public class AgvnEnginePartsTest {
         String script = source("../tools/agvn/dang-ban-cap-nhat.ps1");
         Matcher asks = Pattern.compile("Matches\\(\\(Get-Content -Encoding UTF8 -Raw \\$java\\.FullName\\), '([^']+)'\\)").matcher(script);
         assertTrue(asks.find());
-        assertTrue(asks.start() > script.indexOf("gh release view " + AgvnParts.TAG) && asks.start() < script.indexOf("gh release create $tag"));
+        // in the list that is asked for on the release, and scanned for viruses, before anything goes out
+        assertTrue(asks.start() > script.indexOf("$offered = @(") && asks.start() < script.indexOf("foreach ($part in $offered)"));
         Pattern on = Pattern.compile(asks.group(1));
         Map<String, String> classes = classes();
         assertTrue(classes.keySet().toString(), classes.size() >= 5);

@@ -81,6 +81,7 @@ public final class AgvnRunMode {
      * (Ren'Py 6/7, KiriKiri, NScripter, Electron) stays: "Cập nhật" sent it to Windows, where a Ren'Py game's new saves are not read.
      */
     static Light atImport(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe, String now) {
+        if (AgvnFileGame.is(exe.getName())) return AgvnFileGame.light(gameDir, exe); // a page or a pack, no program
         if (keepsWindows(profile, exe, now)) return null;
         Light own = own(profile, engine, gameDir, exe);
         return own == null && AgvnHtmlGame.isLight(now) ? lightFor(profile, engine, gameDir, exe) : own;
@@ -88,11 +89,11 @@ public final class AgvnRunMode {
 
     /**
      * True for a game the player set to "Chạy bằng Windows": added again it stays so, unless the profile decides (a
-     * game without an .exe cannot have picked Windows). Also for a .bat or .msi the player picked: only Windows runs it,
-     * "Chạy nhẹ" would run the folder's game in its place.
+     * game without an .exe cannot have picked Windows). Also for a .bat or .msi the player picked, or another exe than the
+     * folder's game: only Windows runs it, "Chạy nhẹ" would run that game in its place. An entry already on it stays.
      */
     static boolean keepsWindows(AgvnProfile profile, File exe, String now) {
-        if (!GameExeResolver.isExe(exe.getName())) return true;
+        if (!GameExeResolver.isExe(exe.getName()) || profile.beside && !AgvnHtmlGame.isLight(now)) return true;
         return profile.runner == null && AgvnHtmlGame.RUNNER_WINE.equals(now) && exe.isFile();
     }
 

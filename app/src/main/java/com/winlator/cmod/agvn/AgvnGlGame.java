@@ -27,7 +27,7 @@ final class AgvnGlGame {
     /** True when {@code s}'s game draws with OpenGL alone. Remembered per exe while the app runs. Never throws. */
     static boolean openGlOnly(Shortcut s) {
         String engine = s.getExtra(AgvnGameImporter.EXTRA_ENGINE);
-        if (!engine.isEmpty() && !GameExeResolver.Engine.UNKNOWN.name().equals(engine)) return false;
+        if (!engine.isEmpty() && !GameExeResolver.Engine.UNKNOWN.name().equals(engine) && !AgvnNovelEngine.is(engine)) return false;
         String exe = AgvnExeRedirect.toUnixPath(s.path, s.container);
         return exe != null && openGlOnly(new File(exe), engine.isEmpty());
     }

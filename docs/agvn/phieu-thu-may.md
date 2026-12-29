@@ -23,10 +23,11 @@ thử trên máy thì thêm một dòng vào lượt hợp với nó.
 | 9 | Chữ, khung hình, thư mục có dấu | | | | |
 | 10 | KiriKiri | | | | |
 | 11 | Unreal, Godot | | | | |
-| 12 | Quay video, Big Picture | | | | |
+| 12 | Quay video, TV, Big Picture | | | | |
 | 13 | Bàn phím, chuột, tay cầm thật | | | | |
 | 14 | Bản mới của game, mod, tệp nén, gói tải thêm | | | | |
 | 15 | Máy Mali, PowerVR, máy yếu | | | | |
+| 16 | Chế độ máy bay, trước mỗi bản | | | | |
 
 **Đã thấy chạy trên POCO ngày 29/12/2026**, khi thử bản kế tiếp, nên không có trong phiếu: RPG Maker 2000 bằng EasyRPG và
 Ruby 1.8.7 với game tự dựng, thanh "Thoát game?", nút tạm dừng, khung game nhỏ được phóng to, game MV/MZ thiếu tệp.
@@ -42,6 +43,15 @@ Cần một game Unity đã chơi được, có phim, có thanh trượt (âm l�
 5. Lưu, bấm "Thoát game" rồi bấm Home ngay. Mở lại: save còn, nhật ký ghi `Thoát: game tự đóng sau … ms`.
 6. Đang chơi thì vuốt tắt app rồi mở lại: không bị hỏi gì, nhật ký ghi `Người chơi vuốt tắt AGVN`.
 7. Bật "Toàn màn hình cho mọi game", mở mỗi loại một game: kín màn hình, nút ở mép phải và mép dưới vẫn trúng.
+8. Một game Windows 2D đời cũ (không dùng DirectX 9 trở lên hay OpenGL), bật HUD: có số FPS. Chọn HUD "Cổ điển", thoát,
+   mở lại: HUD vẫn hiện.
+9. "Cửa sổ nổi": ô nhỏ chỉ có hình game, không phím, không HUD, tiếng vẫn chạy. Tắt rồi mở màn hình: game chạy tiếp. Đóng
+   ô nhỏ: hết tiếng. Phóng to lại: phím và HUD về đủ.
+10. Bật "Tự ẩn phím ảo khi không chạm", để yên 5 giây rồi chạm đúng chỗ một nút: phím hiện lại, game không nhận nút đó.
+    Chạm lần nữa: nút ăn.
+11. Mở app ghi chú trong cửa sổ nổi của máy (không phải của app) cạnh game Windows, gõ vài chữ: ghi lại game chạy tiếp, đứng
+    hay văng, và `adb shell dumpsys activity activities | grep -i resumed` lúc đó. Chạm lại vào game: phím ảo vẫn ăn. Chạy
+    tốt thì mới thêm một dòng vào Hướng dẫn.
 
 ## 2. "Tự sửa lỗi" từ đầu tới cuối
 
@@ -71,6 +81,10 @@ Cần một game MV, một game MZ. Phần vẽ bản đồ viết lại từ b�
 2. Mở menu, chuyển cảnh, chỗ game làm mờ hình: không có sọc ngang.
 3. Chạm vào dải giữa màn hình trúng như chỗ khác. Nhạc và tốc độ đi lại như trên PC.
 4. Làm lại bước 1 trên một máy Mali, là loại máy từng có đường kẻ.
+5. Bật HUD, kéo sang góc khác, thoát, mở lại: HUD ở góc đó, xoay dọc cũng vậy. Chạm nhanh vào HUD: game nhận cú chạm.
+6. "Cửa sổ nổi": game chạy tiếp trong ô nhỏ, chỉ có hình. Tắt rồi mở màn hình: vẫn chạy. Đóng ô nhỏ: hết tiếng. Lúc còn ô
+   nhỏ mà mở game khác trong app: game trước ra lại, có một dòng báo.
+7. Mở app ghi chú trong cửa sổ nổi của máy cạnh game: ghi lại game chạy tiếp hay đứng, như bước 11 của lượt 1.
 
 ## 5. Ren'Py 8 và 7 ("Chạy nhẹ")
 
@@ -81,6 +95,10 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 3. "Đồ họa" ở Thấp: thư mục `game` có `zz_agvn_mem.rpy`. Kéo lên Cao, mở lại: tệp đó mất.
 4. Game dừng vì lỗi script, thoát ra: thư viện hỏi "Game báo lỗi khi Chạy nhẹ" và có nút "Chạy bằng Windows".
 5. Game chậm: bấm cách sửa trên thanh, "Mở lại game ngay": game tự mở lại và chơi được.
+6. "Cửa sổ nổi" ở một game Ren'Py 8 và một game Ren'Py 7, các bước như bước 6 của lượt 4. Phóng to lại: chữ và hình nét như
+   cũ. Sau đó "Chạy bằng Windows": game mở bằng Windows, không bị báo "Game trước vẫn đang chạy".
+7. Bật "Tự ẩn phím ảo khi không chạm", đọc 5 phút: phím ẩn sau 5 giây. Chạm giữa màn hình: qua câu, phím hiện. Phím ẩn rồi
+   chạm đúng chỗ "Tua" hay "Menu": chỉ hiện phím, câu chuyện đứng yên.
 
 ## 6. RPG Maker XP, VX, VX Ace, 2000, 2003 ("Chạy nhẹ")
 
@@ -133,7 +151,7 @@ Việt. Chưa có kết quả máy nào.
    | tiếng Việt | 2.0.0 | | | | | | | |
 
    Khi nào thì đổi engine: `kirikiri.md`, mục "So với krkr2 2.0".
-3. Chạy bằng Windows, thêm mới một game 1280×720: hộp xem trước ghi "Độ phân giải: 1280x1024", hình được phóng vừa màn hình.
+3. Chạy bằng Windows, thêm mới một game 1280×720: hộp xem trước, phần "Chi tiết", ghi "Độ phân giải: 1280x1024", hình được phóng vừa màn hình.
 4. Game đen mãi lúc mở: chừng 30 giây sau có "Đổi màn hình game thành 1280×1024". Bấm, mở lại: có hình.
 5. Phim không phát: "Phim trong game không phát được" có "Bỏ qua phim" và "Chạy lại bằng Wine mới", thử cả hai.
 
@@ -144,18 +162,39 @@ Việt. Chưa có kết quả máy nào.
 3. Godot chạy bằng Windows: "Game chậm, giật, lag" → cách đầu là "Chạy nhẹ". Save còn; "Vẫn còn lỗi" thì về Windows.
 4. Godot "Chạy nhẹ" có đốm đen: cách đầu là đổi giữa Vulkan và OpenGL. Game có Spine: nhân vật Spine cử động.
 
-## 12. Quay video, Big Picture
+## 12. Quay video, TV, Big Picture
 
 1. Quay 30 giây ở một game Windows, một game web, một game KiriKiri (nút nằm trong thông báo). Dừng bằng app, bằng thông
    báo, bằng nút của Android: tệp nào trong `Movies/AGVN-Player` cũng mở được, hình khớp tiếng. Chưa có kết quả máy nào.
 2. Từ chối quyền ghi âm: vẫn quay được, không tiếng. Đang quay mà vuốt tắt app: ghi lại tệp còn mở được không.
 3. Bật Big Picture rồi để một game lỗi: hộp hỏi hiện ngay trong đó.
+4. Quay cùng một cảnh, chọn "Hình vừa" rồi "Hình nét hơn": tệp mở được, cỡ hình và số MB mỗi phút gần đúng như hộp đã ghi, FPS
+   trên HUD lúc quay kém lúc không quay bao nhiêu. Lần sau mở hộp: vẫn chọn như trước. Từ PC,
+   `ffprobe -v error -select_streams v -show_entries stream=width,height,avg_frame_rate <tệp>` cho số khung thật mỗi giây.
+   Mọi bước 1, 2, 4 tốt rồi mới làm tiếp phần thu micro và lưu 30 giây vừa chơi.
+5. "Đưa hình ra TV", một game MV, một game MZ, một game Tyrano hoặc Twine. Chưa nối TV: menu không có mục này. Nối bằng dây
+   HDMI, rồi bằng "Truyền màn hình" của máy: mục hiện ra. Không có TV thì thử trước bằng màn hình giả:
+   `adb shell settings put global overlay_display_devices 1920x1080/240`, xong thì `adb shell settings delete global overlay_display_devices`.
+   - Bật: TV chỉ có hình game, đầy màn; điện thoại có phím ảo trên nền đen. Game chạy tiếp, không nạp lại, có tiếng.
+   - Phím ảo và tay cầm thật ăn. Vuốt: vòng tròn trên TV đi theo; chạm nhanh: bấm đúng chỗ vòng tròn; giữ yên rồi kéo: kéo
+     được; chạm hai ngón: Hủy (MV, MZ) hoặc chuột phải; trượt hai ngón: lăn.
+   - Mở menu, đóng menu. Sang app khác rồi quay lại: TV soi gương rồi lại có game. Tắt mục này: hình về điện thoại.
+   - Rút dây khi đang chơi: hình về điện thoại, có dòng báo, game chạy tiếp. Bật lại rồi "Thoát game": app không văng.
+   - Chỗ game cho gõ chữ trong ô của trang: hình về điện thoại kèm bàn phím, gõ xong hình tự ra lại TV.
 
 ## 13. Bàn phím, chuột, tay cầm thật
 
 1. Bàn phím: chữ, mũi tên, Enter, Esc tới game; nhật ký ghi `Bàn phím "…": phím tới game`.
 2. Chuột: con trỏ đi theo, bấm trái, phải, lăn được, kể cả sau khi mở rồi đóng menu bên. Chạm màn hình thì con trỏ ẩn.
 3. Tay cầm: nút, D-pad, cần gạt đều ăn. Đang gán phím mà tắt tay cầm rồi xoay máy: app không văng.
+4. "Tay cầm" trong menu, một game Windows, một game web, một game Ren'Py và một game Godot: bấm từng nút, dòng của nút đó
+   sáng lên. Đổi A thành một phím, cần trái thành W A S D: game nhận phím, không nhận nút cũ. Giữ nút rồi mở menu: phím
+   không bị kẹt. Thoát, mở lại: vẫn như đã đổi. "Mặc định": tay cầm chạy như trước.
+5. Game Windows: đổi A và B cho nhau, cần phải thành di chuột, đảo lên xuống, kéo vùng chết lên 40%.
+6. "Hai ngón như chuột" trong menu của game Chạy nhẹ (mặc định tắt). Ren'Py: trượt hai ngón trong Lịch sử thì danh sách
+   lăn, ngoài màn truyện thì quay lại câu trước; chạm hai ngón mở menu game. Game web (Tyrano, Twine): trang lăn, chạm hai
+   ngón là chuột phải. Godot: danh sách dưới ngón lăn. Một ngón vẫn chạm, kéo như thường; phím ảo bấm cùng lúc vẫn ăn.
+   Bật thêm "Phóng to": hai ngón phóng hình. Game RPG Maker không có mục này.
 
 ## 14. Bản mới của game, mod, tệp nén, gói tải thêm
 
@@ -186,6 +225,49 @@ Việt. Chưa có kết quả máy nào.
    chép và các tệp sẽ bị thay. Chép, vào game thấy đổi. Chép thêm một bản nữa đè lên, rồi "Hoàn tác bản gần nhất" hai lần:
    game trở lại như lúc đầu. Thử thêm một game Ren'Py với bản dịch chỉ có `game/tl/<tên>/`: nơi chép đúng là `game/tl`, không
    thay tệp nào của game; vào chơi, thoát, hoàn tác, vào lại: game là bản gốc.
+10. Cập nhật app bằng Wi-Fi: hộp tải ghi số MB. Khoá màn hình một phút, mở lại: số MB đã tăng. Tắt Wi-Fi 30 giây (tắt cả dữ liệu
+    di động) rồi bật: tải tiếp, không về 0. Bấm "Tải ở nền", mở một game, chờ tải xong: chỉ có thông báo, không gì đè lên game; về
+    thư viện thì app hỏi "Cài ngay". Làm lại, lần này thoát một game Windows khi chưa tải xong: về thư viện, app báo tải tiếp ở nền,
+    số MB đi tiếp từ chỗ dở.
+11. Làm lại khi chỉ có dữ liệu di động: app hỏi trước khi tải. Đang tải bằng Wi-Fi mà tắt Wi-Fi: hộp ghi đang chờ Wi-Fi, bấm "Dùng
+    mạng di động" thì tải tiếp. Đang tải bằng Wi-Fi mà bật VPN: vẫn tải, không ghi mất Wi-Fi. Vừa giải nén game vừa tải:
+    hai thông báo, "Hủy" cái nào dừng cái đó.
+12. Cập nhật xong: Cài đặt → "Cập nhật ứng dụng" → "Bản này có gì mới" có ghi chú. Đổi app sang tiếng Anh: ghi chú tiếng Anh.
+13. Máy đang ở bản liền trước (mã trên 162): hộp mời ghi "Chỉ cần tải khoảng … MB". Bấm "Cập nhật": tải vài chục MB, hộp ghi "Đang
+    ghép bản mới" dưới một phút, rồi trình cài hiện như thường, cài được. Làm lại trên máy 4 GB RAM: app không văng. Bấm "Hủy" lúc
+    đang ghép, rồi "Cập nhật" lần nữa: ghép lại từ đầu, cài được.
+14. Một ZIP tên tiếng Nhật kiểu cũ mà chỉ 7-Zip đọc được. Trên PC (7-Zip cho Windows):
+    `7z a -tzip -mm=Deflate64 -mcp=932 thu.zip <thư mục có tên tiếng Nhật>`. Giải nén trong app: tên tệp đúng tiếng Nhật.
+15. Một ảnh đĩa `.iso` của game Nhật cũ trong Download: mở app thì không bị hỏi; "Thêm từ tệp nén" có liệt kê, chạm vào thì
+    giải ra đủ tệp, tên đúng. Trên đĩa là bộ cài: app nói đó là bộ cài và hai cách làm.
+16. Một bộ `Game.part1.zip` + part2 + part3 (mỗi tệp chừng 1 GB), máy trống ít hơn cỡ game nhưng nhiều hơn hai phần ba: app
+    hỏi "Không đủ chỗ cho cả bộ". "Hủy": không tệp nào mất. Đồng ý, rồi khi part1 đã biến khỏi Download thì buộc dừng app (lần
+    nữa: tắt nguồn). Mở lại: "Có phần giải nén dở" với "Giải nén tiếp"; bấm thì chạy tiếp từ phần còn lại, game đủ tệp và vào
+    được, part3 còn nguyên tới lúc app hỏi xóa.
+17. Máy Android 11 trở lên có thẻ nhớ: "Thêm game" và "Chọn thư mục khác" thấy thẻ và game trên thẻ. Máy gần đầy, giải nén
+    một game: app mời "Giải nén vào thẻ nhớ"; đồng ý thì game nằm ở `AGVN` trên thẻ, thêm được, chơi được. Thẻ FAT32 với game
+    có tệp trên 4 GB: app nói vì sao không được. Cắm USB thay thẻ: không mời.
+18. Trang của game → "Nâng cao" → "Chuyển sang thẻ nhớ hoặc bộ nhớ máy" (máy không có thẻ: không có nút). Chuyển sang thẻ rồi
+    chuyển về: mỗi lần đều vào được game, còn save, còn bìa. Máy Android 9 hoặc 10 có thẻ: app nói cần Android 11.
+19. Máy Android 16 trở lên: giải nén một tệp từ 2 GB, về màn hình chính rồi khóa máy. Thanh trạng thái có số phần trăm,
+    chạm vào ra thông báo có thanh tiến độ và "Hủy"; màn hình khóa cũng có. Xong thì mất. Máy của hãng không cho (hay người
+    chơi đã tắt "Cập nhật trực tiếp" của app): vẫn là thông báo như cũ. Chép game trong Quản lý tệp cũng vậy.
+20. "Thêm từ tệp nén", chọn một game `.xapk` hoặc `.apks`: app hỏi "Cài game", chạy phần trăm, Android hỏi cài, xong có
+    "Đã cài xong". Game có ở màn hình chính, mở vào được. Làm lại với gói có `.obb`: hộp hỏi nói trước là Android không cho
+    chép phần dữ liệu. Bấm "Hủy" giữa chừng, và bấm "Hủy" ở hộp hỏi của Android: không cài gì, không báo lỗi. Đang chuẩn bị
+    mà sang app khác: có thông báo, quay lại thì app hỏi rồi mới cài. Gói tải dở: "Không đọc được gói này".
+21. Một tệp nén có đúng một `.apk`, giải nén vào thẻ nhớ: "Cài đặt" vẫn ra hộp hỏi của Android.
+22. "Thêm game" một game web đóng gói, mỗi kiểu một game: `package.nw` cạnh exe; cả game nằm trong exe của NW.js; exe
+    đóng bằng Enigma Virtual Box. App hỏi "Bung ra để chạy nhẹ" với số chỗ cần. Bung: hộp thêm game ghi "Chạy nhẹ", vào
+    game đủ hình, tiếng, lưu rồi mở lại còn save; thư mục game có thêm `agvn-web`, tệp exe không đổi. Đổi sang Windows ở
+    trang của game: vẫn chạy, và với exe Enigma thì còn save của "Chạy nhẹ" (cùng nằm ở `www/save` cạnh exe). Thêm lại game
+    đó và chọn "Chạy bằng Windows": như trước đây. Máy gần đầy: app nói thiếu bao nhiêu, không để lại tệp nào. Thay
+    `package.nw` bằng bản khác rồi thêm lại game, hoặc chép bằng "Chép bản dịch, bản vá": app hỏi "Bung lại", xong thì chơi
+    bản mới, save vẫn còn. Exe của bản mới tên khác (`Game 1.1.exe` thay `Game.exe`): app cũng hỏi. Đã chép một bản dịch rồi
+    mới "Bung lại": "Gỡ" bản dịch đó không đụng tới bản mới. Đang bung mà tắt app: lần mở sau có hộp "Có phần chép dở"; tắt
+    đúng lúc gần xong 100%: không có hộp đó, hoặc vẫn chơi được bản cũ hay bản mới, không lúc nào game mất trang.
+23. Game web đóng gói đã có trong thư viện và đang chạy bằng Windows: đổi tên thư mục game trong Quản lý tệp của máy, "Thêm
+    game" ở chỗ mới, chọn bung, rồi "Dùng lại mục cũ". Game vào "Chạy nhẹ"; lưu, rồi "Sao lưu" và "Xuất save" thấy save đó.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 
@@ -196,6 +278,40 @@ Nhờ hai, ba người chơi có máy Mali hoặc Adreno 6xx, 4-8 GB RAM: chơi 
 2. Hộp "Assertion failed!", bấm OK: "Driver đồ họa bị lỗi khi game vẽ hình", thử nút đầu.
 3. Godot tự tắt khi vẽ hình: app mời Vulkan, rồi Direct3D 11 (ANGLE).
 4. Game nặng: "GPU hết bộ nhớ dựng hình" có nút hạ "Đồ họa".
+
+**Phím ảo và HUD có làm chậm game không.** App chỉ vẽ lại phần phím vừa đổi, và HUD chừng ba lần một giây, nhưng chưa đo trên
+máy Mali nào. Đo trên một máy Mali và trên POCO, cùng một game 3D Windows, cùng một cảnh, máy nguội, "Giới hạn FPS" tắt, cần ảo
+bật. Game phải chạy dưới số Hz của màn hình, nếu không thì chậm đi cũng không thấy.
+
+1. Người chơi tự đo được, không cần PC: bật HUD, đứng yên 60 giây, đọc FPS; rồi đặt ngón lên cần ảo và xoay nhẹ liên tục 60 giây
+   (nhân vật quay tại chỗ), đọc FPS. Làm hai lượt, lượt sau đổi thứ tự.
+2. Tách nguyên nhân: ẩn phím bằng 👁, xoay ngón y như vậy 60 giây ở nửa phải màn hình (cảnh quay theo), đọc FPS vào cột "Chỉ
+   chạm". Cũng tụt như lúc giữ cần thì là do cú chạm và cảnh động, không phải do vẽ phím.
+3. Có PC thì lấy số của Android, đúng hơn HUD và đo được cả lúc tắt HUD. Mỗi lần đo:
+   `adb shell "dumpsys SurfaceFlinger --timestats -clear -enable; sleep 60; dumpsys SurfaceFlinger --timestats -dump" > do.txt`,
+   rồi đọc `averageFPS` của lớp SurfaceView thuộc `com.agvn.player`. Đo năm lần: ẩn phím bằng 👁 và tắt HUD; chỉ hiện phím; chỉ
+   bật HUD; giữ cần; giữ cần và bật HUD. Xong thì `adb shell dumpsys SurfaceFlinger --timestats -disable`.
+
+| Ngày | Máy, GPU | Game | Tắt hết | Chỉ phím | Chỉ HUD | Giữ cần | Giữ cần + HUD | Chỉ chạm |
+|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | |
+
+Giữ cần kém "chỉ phím" từ 10% trở lên ở cả hai lượt, mà "chỉ chạm" không kém, thì mới đáng đổi cách vẽ phím
+(`InputControlsView.onDraw`). Kém dưới 5% thì đóng mục này.
+
+## 16. Chế độ máy bay, trước mỗi bản
+
+Trang tải ghi "Chơi không cần mạng", nên bản nào cũng phải thử lại điều đó. Cần mỗi cách chạy một game đã chơi được: Windows,
+RPG Maker MV hoặc MZ, Ren'Py, RPG Maker XP/VX/VX Ace, RPG Maker 2000/2003, KiriKiri, Godot, Electron.
+
+1. Cài bản mới, bật chế độ máy bay, tắt cả Wi-Fi, rồi vuốt tắt app và mở lại: thư viện hiện như thường, không hộp báo lỗi nào.
+2. Mở lần lượt từng game, chơi một phút, lưu, thoát, mở lại: save còn, không game nào chờ lâu hơn lúc có mạng hay đòi mạng.
+   Làm nhanh bằng cáp: `adb shell cmd connectivity airplane-mode enable` (Android 11 trở lên), chạy `thu-tren-may.py` với danh
+   sách game thường dùng, rồi `adb shell cmd connectivity airplane-mode disable`.
+3. Thêm một game mới từ tệp nén: giải nén, thêm, mở được.
+4. Game cần phần tải thêm mà máy chưa có (Proton 10, Proton 11, .NET, RTP): app nói không có mạng, không văng, không đứng.
+5. "Kiểm tra cập nhật": app nói không kết nối được, app vẫn dùng bình thường.
+6. Bản nào cũng thử thêm một máy vừa xoá dữ liệu app: cài bộ chạy game và mở game đầu tiên không cần mạng.
 
 ## Hai tuần một lần: thử trước WebView sắp ra
 

@@ -53,4 +53,92 @@
     <string name="agvn_nc_fit_heavy">Game này có lẽ nặng so với máy này: có thể giật, hoặc tự tắt vì thiếu RAM. Nên để \"Đồ họa\" ở mức thấp.</string>
     <string name="agvn_nc_fit_no_driver">Có lẽ máy này không chạy được game này: chip đồ họa của máy thiếu tính năng game cần. Bạn vẫn có thể thêm và chơi thử.</string>
     <string name="agvn_nc_fit_no_32bit">Có lẽ máy này không chạy được bản 32-bit này của game. Nếu game có bản 64-bit, hãy dùng bản đó. Bạn vẫn có thể thêm và chơi thử.</string>
+    <string name="agvn_nc_set_simple">Đơn giản</string>
+    <string name="agvn_nc_set_all">Nâng cao</string>
+    <string name="agvn_nc_set_tab_other">Khác</string>
+    <string name="agvn_nc_set_light">Game này đang Chạy nhẹ nên ở đây chỉ có các mục có tác dụng. Khi chuyển sang chạy bằng Windows, các mục còn lại sẽ hiện ra.</string>
+    <string name="agvn_nc_set_differs">Khác khuyến nghị</string>
+    <string name="agvn_nc_set_same">Game đang dùng đúng khuyến nghị của AGVN.</string>
+    <string name="agvn_nc_set_count">Số mục đang khác khuyến nghị của AGVN: %1$d. Do bạn hoặc \"Tự sửa lỗi\" đã đổi.</string>
+    <string name="agvn_nc_set_back">Về khuyến nghị của AGVN</string>
+    <string name="agvn_nc_set_back_ask">Các mục cài đặt sẽ về như lúc mới thêm game, kể cả những mục \"Tự sửa lỗi\" đã đổi. Save, phím ảo, HUD, tên và ảnh bìa vẫn giữ nguyên.</string>
+    <string name="agvn_nc_set_back_yes">Về khuyến nghị</string>
+    <string name="agvn_nc_set_back_done">Đã về khuyến nghị của AGVN.</string>
+    <string name="agvn_nc_theme_phone">Theo máy</string>
+    <string name="agvn_nc_theme_phone_desc">Trắng khi máy ở chế độ sáng, Đen khi máy ở chế độ tối</string>
+    <string name="agvn_nc_cover_other">Chọn ảnh khác</string>
+    <string name="agvn_nc_cover_auto">Dùng lại bìa tự động</string>
+    <string name="agvn_nc_lib_continue">Chơi tiếp</string>
+    <string name="agvn_nc_privacy_title">RIÊNG TƯ</string>
+    <string name="agvn_nc_privacy_recents">Che màn hình app trong danh sách app gần đây</string>
+    <string name="agvn_nc_privacy_recents_note">Người khác mở danh sách app gần đây sẽ không thấy hình game hay thư viện.</string>
+    <string name="agvn_nc_privacy_recents_no_shots">Người khác mở danh sách app gần đây sẽ không thấy hình game hay thư viện. Khi bật, bạn cũng không chụp hay quay màn hình của app được, kể cả để gửi khi cần giúp.</string>
+    <string name="agvn_nc_privacy_icon">Ẩn game khi nhấn giữ biểu tượng app</string>
+    <string name="agvn_nc_privacy_icon_note">Tên và bìa game không hiện ở đó nữa. Biểu tượng game bạn đã đưa ra màn hình chính vẫn còn.</string>
+    <string name="agvn_nc_privacy_lock">Khóa app</string>
+    <string name="agvn_nc_privacy_lock_note">Mở app hoặc mở game từ màn hình chính phải dùng vân tay hoặc mã khóa màn hình của máy. Rời app chưa tới một phút thì không hỏi lại.</string>
+    <string name="agvn_nc_privacy_lock_none">Máy chưa có khóa màn hình. Hãy đặt vân tay hoặc mã khóa trong Cài đặt của điện thoại trước.</string>
+    <string name="agvn_nc_lock_locked">AGVN Player đang khóa</string>
+    <string name="agvn_nc_lock_open">Mở khóa</string>
+    <string name="agvn_nc_lock_why">Mở khóa để vào app</string>
+    <!-- For the search in the guide, never shown: how players say a problem or a topic (its id first); after "-", words to pass over. -->
+    <string-array name="agvn_nc_search_words">
+        <item>-|sao game, tại sao, vì sao, vậy, gì, kiểu, thế, nào, với, ạ, ơi, hỏi, mình, em, anh, shop, ad, giúp, quá</item>
+        <item>report-sound|mất tiếng, mất âm thanh, không nghe gì, im re, câm, mất nhạc, tiếng rẹt rẹt</item>
+        <item>report-slow|lag, game chạy chậm, giật lag, ì ạch, tụt fps, fps thấp, chạy rùa, không mượt</item>
+        <item>report-freeze|đơ, đứng im, treo máy, treo game, kẹt, load mãi, tải mãi không vào</item>
+        <item>report-crash|văng game, bị văng, bị out, crash, sập, tự thoát, tự đóng, thoát ra ngoài</item>
+        <item>report-black|đen màn hình, đen thui, đen màn, không lên hình, không hiện hình</item>
+        <item>report-text|lỗi font, lỗi phông, mất chữ, chữ ô vuông, chữ dấu hỏi, chữ tiếng Nhật bị lỗi</item>
+        <item>report-blurry|hình nhòe, không nét, vỡ hình, màn hình nhỏ</item>
+        <item>report-touch|không bấm được, không chạm được, cảm ứng không ăn, liệt cảm ứng, click không ăn</item>
+        <item>report-flicker|nháy màn hình, chớp chớp, chớp tắt</item>
+        <item>report-artifacts|loang màu, vỡ màu, rách hình, mất hình nhân vật</item>
+        <item>report-animation|không xem được phim, không chạy video, không có hoạt cảnh</item>
+        <item>memory|hết ram, tràn ram, thiếu ram, đầy ram</item>
+        <item>no-start|không mở được game, không vào được game, mở lên là tắt, bấm chơi không vào</item>
+        <item>graphics|nóng máy, máy nóng, hao pin, tốn pin, tăng fps, đồ họa đẹp hơn</item>
+        <item>add|cách thêm game, cài game, nhập game, tìm game, tải game xong làm sao, zip, rar, 7z, giải nén, mật khẩu</item>
+        <item>pc|chép game, chép từ máy tính, laptop, usb</item>
+        <item>play|thoát game, mở menu, tạm dừng</item>
+        <item>controls|nút ảo, chỉnh nút, thêm nút, bàn phím, che màn hình</item>
+        <item>mouse|click phải, chuột phải, lăn chuột</item>
+        <item>install|không cài được app, không cập nhật được, có virus không, có an toàn không</item>
+        <item>trouble|gửi log, liên hệ, hỗ trợ, báo lỗi</item>
+    </string-array>
+    <string name="agvn_nc_search_hint">Tìm lỗi, cài đặt, cách làm. Ví dụ: không có tiếng</string>
+    <string name="agvn_nc_search_open">Tìm trong hướng dẫn</string>
+    <string name="agvn_nc_search_clear">Xóa chữ đang tìm</string>
+    <string name="agvn_nc_search_none">Không tìm thấy. Bạn thử ít chữ hơn, ví dụ: đen màn hình, giật, phím ảo.</string>
+    <string name="agvn_nc_search_problem">Lỗi game</string>
+    <string name="agvn_nc_search_setting">Cài đặt</string>
+    <string name="agvn_nc_search_fix">Cách sửa: ở thư viện, bấm ⋮ trên game, chọn \"Tự sửa lỗi\" rồi chọn \"%1$s\". App thử từng cách và hỏi bạn còn lỗi không.</string>
+    <string name="agvn_nc_search_told">App tự nhận ra lỗi này khi game dừng hoặc chạy chậm, rồi hiện nút sửa cho bạn bấm.</string>
+    <string name="agvn_nc_dung_title">Dung lượng</string>
+    <string name="agvn_nc_dung_summary">Xem game nào nặng, xóa game kèm tệp, dọn bộ đệm</string>
+    <string name="agvn_nc_dung_free">Máy còn trống %1$s</string>
+    <string name="agvn_nc_dung_hint">Chạm vào một game để xóa game cùng tệp của nó. App luôn hỏi lại trước khi xóa.</string>
+    <string name="agvn_nc_dung_none">Thư viện chưa có game nào.</string>
+    <string name="agvn_nc_dung_no_folder">Không có thư mục riêng, hoặc không thấy thư mục</string>
+    <string name="agvn_nc_dung_looking">Đang xem thư mục và save của game…</string>
+    <string name="agvn_nc_dung_gone">Không thấy thư mục của game này trong máy. Nếu game nằm trên thẻ nhớ, hãy gắn thẻ rồi xem lại. Nếu tệp game đã bị xóa, bạn có thể xóa game khỏi thư viện.</string>
+    <string name="agvn_nc_dung_shared">Tệp của game này nằm trong thư mục chung với nhiều thứ khác, hoặc app chưa rõ nằm ở đâu, nên app không xóa. Bạn hãy tự xóa bằng Quản lý tệp, rồi xóa game khỏi thư viện.</string>
+    <string name="agvn_nc_dung_other">Thư mục của game này còn chứa game khác (%1$s), nên app không xóa tệp. Muốn xóa cả thư mục, hãy xóa game kia khỏi thư viện hoặc chuyển nó ra chỗ khác trước.</string>
+    <string name="agvn_nc_dung_ask_title">Xóa \"%1$s\" cùng tệp game?</string>
+    <string name="agvn_nc_dung_ask">Xóa hẳn khỏi máy thư mục này và mọi thứ trong đó, không lấy lại được:\n%1$s\n(%2$s)\n\nGame cũng không còn trong thư viện.</string>
+    <string name="agvn_nc_dung_ask_saves">App sẽ cất một bản save trong máy trước khi xóa.</string>
+    <string name="agvn_nc_dung_ask_no_saves">App không tìm thấy save của game này. Nếu game lưu save ngay trong thư mục trên thì save cũng mất.</string>
+    <string name="agvn_nc_dung_ask_unsure">App chưa chắc game này lưu save ở đâu. Nếu game lưu cả trong thư mục trên thì phần đó sẽ mất, không có trong bản đã cất.</string>
+    <string name="agvn_nc_dung_remove">Xóa game và tệp</string>
+    <string name="agvn_nc_dung_removing">Đang xóa game…</string>
+    <string name="agvn_nc_dung_no_copy_title">Chưa cất được save</string>
+    <string name="agvn_nc_dung_no_copy">App chưa xóa gì. Có thể bộ nhớ máy đã đầy: hãy xóa bớt thứ khác rồi thử lại. Nếu bạn không cần save của game này nữa thì có thể xóa luôn.</string>
+    <string name="agvn_nc_dung_no_copy_yes">Xóa luôn, mất save</string>
+    <string name="agvn_nc_dung_left">Chưa xóa hết được tệp game trong:\n%1$s\n\nGame vẫn còn trong thư viện. Hãy tắt hẳn game nếu game đang chạy, rồi thử lại.</string>
+    <string name="agvn_nc_dung_removed">Đã xóa %1$s, dọn được %2$s.</string>
+    <string name="agvn_nc_dung_removed_saves">Đã xóa %1$s, dọn được %2$s.\n\nSave được cất ở:\n%3$s\n\nSau này thêm lại game, bấm ⋮ trên game, chọn \"Nhập save\" rồi chọn tệp đó.</string>
+    <string name="agvn_nc_dung_cache">Bộ đệm hình</string>
+    <string name="agvn_nc_dung_cache_note">Mọi game chạy bằng Windows dùng chung, giúp hình đỡ giật. Chạm để xóa.</string>
+    <string name="agvn_nc_dung_cache_ask">Xóa bộ đệm hình của mọi game? Lần chơi sau, game có thể nạp lâu và giật lúc đầu, rồi trở lại như cũ. Game và save không mất.</string>
+    <string name="agvn_nc_dung_cache_clear">Xóa bộ đệm</string>
 </resources>

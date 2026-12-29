@@ -10,8 +10,11 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.BitSet;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.regex.Pattern;
 import java.util.zip.DeflaterOutputStream;
 
@@ -39,29 +42,35 @@ final class AgvnHtmlStamp {
     static byte[] bytesFor(File root, String urlPath) {
         if (!LIST.equals(urlPath) || AgvnHtmlFiles.resolve(root, PLUGIN) == null) return null;
         Log.i("AGVN", "HTML game file list for DKTools, made by the app: " + urlPath);
+        String json = json(root);
+        return AgvnHtmlFiles.resolve(root, MZ) != null ? zipped(json) : lzBase64(json).getBytes(StandardCharsets.US_ASCII);
+    }
+
+    static String json(File root) {
         StringBuilder json = new StringBuilder("{");
-        list(json, root, true);
-        json.append('}');
-        if (AgvnHtmlFiles.resolve(root, MZ) != null) return zipped(json.toString());
-        return lzBase64(json.toString()).getBytes(StandardCharsets.US_ASCII);
+        list(json, root, AgvnWebPackPlace.beside(root), true);
+        return json.append('}').toString();
     }
 
     /**
      * Adds what {@code dir} holds. {@code top}: the game folder itself, whose node_modules the plugin leaves out too, and
      * whose save files are the app's to give (the plugin keeps its own choice of language in the browser's storage).
+     * {@code loose}: the same folder beside the exe, of a game whose pages were unpacked ({@link AgvnWebPackPlace#beside}); else null.
      */
-    private static void list(StringBuilder json, File dir, boolean top) {
-        String[] names = dir.list();
-        if (names == null) return;
-        Arrays.sort(names, String.CASE_INSENSITIVE_ORDER); // as Windows lists them
+    private static void list(StringBuilder json, File dir, File loose, boolean top) {
+        Set<String> names = new TreeSet<>(String.CASE_INSENSITIVE_ORDER.thenComparing(Comparator.naturalOrder())); // as Windows lists them
+        for (File from : new File[]{dir, loose}) {
+            String[] in = from != null ? from.list() : null;
+            if (in != null) names.addAll(Arrays.asList(in));
+        }
         for (String name : names) {
-            if (top && (name.equals("save") || name.equals("node_modules"))) continue;
-            File f = new File(dir, name);
-            boolean folder = !FILE.matcher(name).find() && f.isDirectory();
+            if (top && (name.equals("save") || name.equals("node_modules") || name.equals(AgvnWebPack.FOLDER))) continue;
+            File f = new File(dir, name), beside = loose != null ? new File(loose, name) : null;
+            boolean folder = !FILE.matcher(name).find() && (f.isDirectory() || beside != null && beside.isDirectory());
             if (json.charAt(json.length() - 1) != '{') json.append(',');
             json.append('"').append(name.replace("\\", "\\\\").replace("\"", "\\\"").replaceAll("\\p{Cntrl}", "?"))
                     .append("\":{\"__stats__\":{\"type\":\"").append(folder ? "directory" : "file").append("\"}");
-            if (folder) list(json, f, false);
+            if (folder) list(json, f, beside, false);
             json.append('}');
         }
     }

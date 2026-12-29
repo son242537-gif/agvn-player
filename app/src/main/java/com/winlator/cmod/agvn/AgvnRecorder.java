@@ -9,6 +9,7 @@ import android.media.AudioPlaybackCaptureConfiguration;
 import android.media.AudioRecord;
 import android.media.MediaCodec;
 import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
 import android.media.MediaFormat;
 import android.media.projection.MediaProjection;
 import android.os.Build;
@@ -17,6 +18,7 @@ import android.util.Log;
 import android.view.Surface;
 
 import java.nio.ByteBuffer;
+import java.util.Arrays;
 
 /**
  * One recording: the screen through Android's own screen capture into an H.264 encoder, the app's own sound (never
@@ -24,7 +26,7 @@ import java.nio.ByteBuffer;
  * an MP4 ({@link AgvnRecordMux}). Runs on its own threads; {@link #stop} ends them and closes the file.
  */
 final class AgvnRecorder {
-    private static final int RATE = 44100, AUDIO_BITS = 128_000;
+    private static final int RATE = 44100;
     private final MediaProjection projection;
     private final AgvnRecordMux mux;
     private final MediaCodec video;
@@ -35,10 +37,10 @@ final class AgvnRecorder {
     private Thread videoThread, audioThread;
     private volatile boolean stopping;
 
-    AgvnRecorder(MediaProjection projection, String path, int screenW, int screenH, int dpi, boolean withSound)
+    AgvnRecorder(MediaProjection projection, String path, int screenW, int screenH, int dpi, boolean sharp, boolean withSound)
             throws Exception {
         this.projection = projection;
-        int[] size = AgvnRecordSize.of(screenW, screenH);
+        int[] size = AgvnRecordSize.of(screenW, screenH, sharp);
         sound = withSound ? sound(projection) : null;
         mux = new AgvnRecordMux(path, sound != null ? 2 : 1);
         MediaFormat f = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, size[0], size[1]);
@@ -56,7 +58,7 @@ final class AgvnRecorder {
         if (sound != null) {
             MediaFormat a = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, RATE, 2);
             a.setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC);
-            a.setInteger(MediaFormat.KEY_BIT_RATE, AUDIO_BITS);
+            a.setInteger(MediaFormat.KEY_BIT_RATE, AgvnRecordSize.SOUND_BITRATE);
             a.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 16384);
             audio = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC);
             audio.configure(a, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
@@ -67,6 +69,22 @@ final class AgvnRecorder {
         }
         videoThread = new Thread(this::drainPicture, "agvn-record-video");
         videoThread.start();
+    }
+
+    /** This phone's encoder keeps up with a picture of {@code size}, lying or upright: the screen may be turned by then. */
+    static boolean takes(int[] size) {
+        try {
+            for (MediaCodecInfo codec : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
+                if (!codec.isEncoder() || !Arrays.asList(codec.getSupportedTypes()).contains(MediaFormat.MIMETYPE_VIDEO_AVC)) continue;
+                MediaCodecInfo.VideoCapabilities can =
+                        codec.getCapabilitiesForType(MediaFormat.MIMETYPE_VIDEO_AVC).getVideoCapabilities();
+                return can.areSizeAndRateSupported(size[0], size[1], AgvnRecordSize.FPS)
+                        && can.areSizeAndRateSupported(size[1], size[0], AgvnRecordSize.FPS); // the first: createEncoderByType's
+            }
+        } catch (RuntimeException e) {
+            Log.w("AGVN", "video encoders not read", e);
+        }
+        return false;
     }
 
     boolean hasSound() {

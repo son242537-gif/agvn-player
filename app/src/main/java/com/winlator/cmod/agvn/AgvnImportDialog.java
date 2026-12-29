@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.provider.Settings;
+import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,8 +17,12 @@ import com.winlator.cmod.MainActivity;
 import com.winlator.cmod.R;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
+import com.winlator.cmod.container.Shortcut;
 
 import java.io.File;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -28,6 +33,9 @@ import java.util.concurrent.Executors;
 public final class AgvnImportDialog {
     /** One import at a time, in tap order. */
     static final ExecutorService IO = Executors.newSingleThreadExecutor();
+
+    /** The preview asked for last: a second tap while the first is read opens one box, not two. On the main thread. */
+    private static int asked;
 
     private AgvnImportDialog() {}
 
@@ -63,17 +71,15 @@ public final class AgvnImportDialog {
     public static void previewFile(MainActivity activity, File file, Runnable onImported) {
         IO.execute(() -> { // the folder and the library are read from storage
             AgvnImportEntry found = null;
-            RuntimeException error = null;
             try {
                 found = AgvnImportEntry.forFile(activity, file);
             } catch (RuntimeException e) {
-                error = e;
+                Log.w("AGVN", "game not looked at: " + file, e);
             }
             AgvnImportEntry entry = found;
-            String failure = error != null ? String.valueOf(error.getMessage()) : null;
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
-                if (entry == null) showError(activity, activity.getString(R.string.agvn_import_failed, failure));
+                if (entry == null) showError(activity, file.getName(), activity.getString(R.string.agvn_import_failed));
                 else preview(activity, entry, onImported);
             });
         });
@@ -81,26 +87,52 @@ public final class AgvnImportDialog {
 
     /** The preview of {@code entry}, at its own strength when the library has it ({@link AgvnReimport#tier}). */
     static void preview(MainActivity activity, AgvnImportEntry entry, Runnable onImported) {
+        if (AgvnWebPackOffer.asks(activity, entry, () -> preview(activity, entry, onImported))) return;
         DeviceTier tier = AgvnReimport.tier(entry.existing, DeviceTierManager.current(activity));
-        preview(activity, entry.dir, entry.variant, tier, entry.existing, onImported);
+        preview(activity, entry.dir, entry.variant, entry.chosen, tier, entry.existing, onImported);
     }
 
     /**
-     * Settings preview for one game ({@code variant}: its exe when the folder holds several games or it was picked by
-     * hand, else null); {@code onImported} runs after a successful import.
+     * One game before it is added: its picture, its name, where it is, and what the player should know; the settings it
+     * will get are behind "Chi tiết" ({@link AgvnImportDetails}). {@code variant}: its exe when the folder holds several
+     * games or it was picked by hand, else null; {@code exe}: the one the player has the folder's own game start with, null
+     * for the app's choice; {@code onImported} runs after a successful import; one that is an {@link AgvnAdded.Screen} can
+     * stay open for another.
      */
-    static void preview(MainActivity activity, File gameDir, String variant, DeviceTier tier,
+    static void preview(MainActivity activity, File gameDir, String variant, String exe, DeviceTier tier,
                         AgvnLibraryIndex.Existing existing, Runnable onImported) {
-        AgvnGameImporter.Candidate candidate;
-        try {
-            candidate = AgvnGameImporter.load(gameDir, AgvnProfileCatalog.get(activity), variant);
-        } catch (AgvnProfileException e) {
-            showError(activity, e.getMessage());
-            return;
-        }
+        int turn = ++asked;
+        IO.execute(() -> { // the game's files are read: a slow memory card held the screen
+            AgvnGameImporter.Candidate read = null;
+            StringBuilder say = new StringBuilder(), details = new StringBuilder();
+            String title = activity.getString(R.string.agvn_import_error_title), wrong = activity.getString(R.string.agvn_import_failed);
+            try {
+                AgvnGameImporter.Candidate c = AgvnGameImporter.load(gameDir, AgvnProfileCatalog.get(activity), variant, exe);
+                describe(activity, c, tier, existing, say, details);
+                read = c;
+            } catch (AgvnProfileException e) {
+                Log.w("AGVN", "game not added: " + gameDir, e);
+                wrong = e.say(activity);
+            } catch (RuntimeException e) {
+                Log.w("AGVN", "game not looked at: " + gameDir, e);
+            }
+            AgvnGameImporter.Candidate candidate = read;
+            String error = wrong;
+            activity.runOnUiThread(() -> {
+                if (turn != asked || activity.isFinishing() || activity.isDestroyed()) return;
+                if (candidate == null) showError(activity, title, error);
+                else box(activity, candidate, variant, exe, tier, existing, onImported, say, details.toString().trim());
+            });
+        });
+    }
+
+    /** What the preview says of {@code candidate}, and what is behind its "Chi tiết" ({@code msg}). Reads the game's files. */
+    private static void describe(MainActivity activity, AgvnGameImporter.Candidate candidate, DeviceTier tier,
+                                 AgvnLibraryIndex.Existing existing, StringBuilder say, StringBuilder msg) {
+        File gameDir = candidate.gameDir;
         AgvnProfile p = candidate.profile;
         LaunchPresetResolver.Effective eff = LaunchPresetResolver.resolve(p, tier, DeviceTierManager.getRules(activity).preset(tier));
-        StringBuilder msg = new StringBuilder();
+        say.append(activity.getString(R.string.agvn_nc_preview_place, AgvnImportTwin.where(activity, gameDir)));
         msg.append(activity.getString(R.string.agvn_import_preview_tier, DeviceTierManager.label(activity, tier))).append('\n');
         boolean hasExe = new File(gameDir, candidate.exe).isFile();
         msg.append(hasExe ? activity.getString(R.string.agvn_import_preview_exe, candidate.exe)
@@ -111,90 +143,111 @@ public final class AgvnImportDialog {
         int why = candidate.engine == GameExeResolver.Engine.KIRIKIRI ? R.string.agvn_import_preview_game_size : R.string.agvn_nc_frame_preview;
         msg.append(screen != null && !screen.equals(eff.resolution) ? activity.getString(why, screen)
                 : activity.getString(R.string.agvn_import_preview_resolution, screen != null ? screen : activity.getString(R.string.agvn_default_value))).append('\n');
-        msg.append(activity.getString(R.string.agvn_import_preview_controls, activity.getString(AgvnLayouts.labelRes(AgvnLayouts.kindFor(p, candidate.engine))))).append('\n');
-        String runner = existing != null ? existing.runner : null;
+        msg.append(activity.getString(R.string.agvn_import_preview_controls, activity.getString(AgvnLayouts.labelRes(AgvnLayouts.kindFor(p,
+                AgvnReimport.keysOf(existing != null ? existing.engine : null, candidate.engine)))))).append('\n');
+        String runner = existing != null ? existing.runner(p) : null;
         AgvnRunMode.Light light = AgvnRunMode.atImport(p, candidate.engine, gameDir, new File(gameDir, candidate.exe), runner);
+        candidate.toWindows = light == null;
         if (light != null)
             msg.append(activity.getString(R.string.agvn_import_preview_html)).append('\n');
         else if (AgvnRenpyNewer.needsWindows(gameDir))
             msg.append(activity.getString(R.string.agvn_nc_renpy_newer)).append('\n');
-        boolean films = AgvnImportFilms.skipped(light, gameDir), choose = films && AgvnImportFilms.asks(candidate, runner);
-        if (films && !choose) msg.append(activity.getString(R.string.agvn_nc_films_skipped)).append('\n');
-        if (AgvnLocale.JAPANESE.equals(AgvnLocale.forGame(p, candidate.engine, gameDir.getName(), candidate.exe)))
+        boolean films = AgvnImportFilms.skipped(light, gameDir);
+        candidate.askFilms = films && AgvnImportFilms.asks(candidate, runner);
+        if (films && !candidate.askFilms) say.append("\n\n").append(activity.getString(R.string.agvn_nc_films_skipped));
+        if (AgvnLocale.JAPANESE.equals(AgvnReimport.locale(existing != null ? existing.locale : null, p, candidate.engine, gameDir.getName(), candidate.exe,
+                AgvnExeLanguage.of(new File(gameDir, candidate.exe)))))
             msg.append(activity.getString(R.string.agvn_import_preview_japanese)).append('\n');
         if (eff.texturePool > 0 && candidate.engine == GameExeResolver.Engine.UNREAL) {
             msg.append(activity.getString(R.string.agvn_import_preview_pool, eff.texturePool)).append('\n');
             if (eff.texturePool > availableRamMb(activity))
-                msg.append('\n').append(activity.getString(R.string.agvn_import_pool_warning)).append('\n');
+                say.append("\n\n").append(activity.getString(R.string.agvn_import_pool_warning));
         }
         if (!candidate.wrong.isEmpty())
-            msg.append('\n').append(activity.getString(R.string.agvn_nc_profile_wrong, String.join(", ", candidate.wrong))).append('\n');
+            say.append("\n\n").append(activity.getString(R.string.agvn_nc_profile_wrong, String.join(", ", candidate.wrong)));
+    }
+
+    private static void box(MainActivity activity, AgvnGameImporter.Candidate candidate, String variant, String exe, DeviceTier tier,
+                            AgvnLibraryIndex.Existing existing, Runnable onImported, CharSequence say, String details) {
+        File gameDir = candidate.gameDir;
+        AgvnProfile p = candidate.profile;
         AlertDialog box = new AlertDialog.Builder(activity)
                 .setTitle(p.name)
-                .setMessage(msg.toString().trim())
+                .setMessage(say)
                 .setPositiveButton(existing != null ? R.string.agvn_import_update : R.string.agvn_import_confirm,
                         // AGVN: a second copy of a game the library has is asked about first (AgvnImportTwin)
-                        (d, w) -> AgvnImportTwin.ask(activity, candidate, existing, () -> AgvnImportFilms.ask(activity, candidate, choose,
+                        (d, w) -> AgvnImportTwin.ask(activity, candidate, existing, onImported, () -> AgvnImportFilms.ask(activity, candidate, candidate.askFilms,
                                 () -> doImport(activity, candidate, tier, existing, onImported))))
-                .setNeutralButton(activity.getString(R.string.agvn_import_change_tier, DeviceTierManager.label(activity, tier)), (d, w) ->
-                        AgvnTierDialog.choose(activity, activity.getString(R.string.agvn_tier_for_game), tier.ordinal() + 1,
-                                chosen -> preview(activity, gameDir, variant, chosen != null ? chosen : DeviceTierManager.detect(activity), existing, onImported)))
+                .setNeutralButton(R.string.agvn_nc_preview_details, null) // AgvnImportDetails
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();
-        if (light == null) AgvnGodotReason.explain(activity, candidate.engine, new File(gameDir, candidate.exe), box, true);
+        AgvnImportDetails.picture(activity, candidate, box);
+        AgvnImportDetails.offer(activity, candidate, box, details, tier,
+                chosen -> preview(activity, gameDir, variant, exe, chosen, existing, onImported),
+                other -> preview(activity, gameDir, null, other, tier, existing, onImported));
+        AgvnGameMissing.tell(activity, candidate, existing != null ? existing.runner(p) : null, box);
+        if (candidate.toWindows) AgvnGodotReason.explain(activity, candidate.engine, new File(gameDir, candidate.exe), box, true);
         AgvnRenpy7Default.look(activity, candidate, existing != null, box);
         // a guess whether the phone can run it; a player who has the game already knows better
         if (existing == null) AgvnGameFit.tell(activity, candidate, box);
     }
 
-    /**
-     * Imports into the container the game already lives in (same name, so the shortcut is updated), else Proton 9's
-     * ({@link AgvnWine10#forImport}).
-     */
     private static void doImport(MainActivity activity, AgvnGameImporter.Candidate candidate, DeviceTier tier,
                                  AgvnLibraryIndex.Existing existing, Runnable onImported) {
         if (new ContainerManager(activity).getContainers().isEmpty()) {
-            showError(activity, activity.getString(R.string.agvn_import_no_container));
+            showError(activity, candidate.profile.name, activity.getString(R.string.agvn_import_no_container));
             return;
         }
-        if (existing != null) candidate.profile.name = existing.name;
+        if (existing != null) {
+            candidate.profile.name = existing.name;
+            candidate.over = existing.over;
+        }
         Container known = existing != null ? existing.container : null;
-        File exe = new File(candidate.gameDir, candidate.exe);
-        // writing the shortcut and reading the exe icon touch storage: off the main thread
         IO.execute(() -> {
-            Exception error = null;
-            String olderName = null;
+            AgvnAdded made = null;
             try {
-                Container own = known != null ? known : holding(activity, exe);
-                // AGVN: another version of a game in the library joins its container, where its saves are
-                com.winlator.cmod.container.Shortcut older = own != null ? null : AgvnGameVersions.older(
-                        new ContainerManager(activity).loadShortcuts(), candidate.profile.name, exe);
-                Container container = own != null ? own : older != null ? older.container : AgvnWine10.forImport(activity);
-                if (container == null) throw new IllegalStateException(activity.getString(R.string.agvn_import_no_container));
-                FileManagerFragment.ensureExternalStorageMapped(container, exe); // a memory card's game: its drive letter
-                File made = AgvnGameImporter.importGame(activity, container, candidate, tier);
-                // "both use the same saves" is said only when it is so
-                if (older != null && AgvnGameVersions.copyFolderSaves(activity, older,
-                        new com.winlator.cmod.container.Shortcut(container, made))) olderName = older.name;
+                made = add(activity, candidate, tier, known, known != null ? Collections.emptyList() : new ContainerManager(activity).loadShortcuts());
             } catch (Exception e) {
-                error = e;
+                // most often no room left; what could not be written ("/data/user/0/…desktop") says nothing to the player
+                Log.w("AGVN", "game not added: " + candidate.gameDir, e);
             }
-            Exception failure = error;
-            String sharedWith = olderName;
+            AgvnAdded added = made;
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
-                if (failure != null) {
-                    showError(activity, activity.getString(R.string.agvn_import_failed, String.valueOf(failure.getMessage())));
+                if (added == null) {
+                    showError(activity, candidate.profile.name, activity.getString(R.string.agvn_import_failed));
                     return;
                 }
-                String done = sharedWith != null
-                        ? activity.getString(R.string.agvn_import_new_version, candidate.profile.name, sharedWith)
-                        : activity.getString(R.string.agvn_import_done, candidate.profile.name);
-                Toast.makeText(activity, done, Toast.LENGTH_LONG).show();
+                if (existing == null) { // "Chơi ngay", "Thêm game khác"
+                    added.tell(activity, onImported);
+                    return;
+                }
+                Toast.makeText(activity, activity.getString(R.string.agvn_import_done, added.game.name), Toast.LENGTH_LONG).show();
                 if (onImported != null) onImported.run();
-                activity.navigateToMainDestination(R.id.main_menu_shortcuts);
+                AgvnProfileUpdate.reload(activity);
             });
         });
+    }
+
+    /**
+     * Imports into {@code known}, the container the game already lives in (same name, so the shortcut is updated), else
+     * Proton 9's ({@link AgvnWine10#forImport}). {@code library}: where an older version of the game may be. Writing the
+     * shortcut and reading the exe icon touch storage: off the main thread.
+     */
+    static AgvnAdded add(Context ctx, AgvnGameImporter.Candidate candidate, DeviceTier tier, Container known, List<Shortcut> library)
+            throws IOException {
+        File exe = new File(candidate.gameDir, candidate.exe);
+        Container own = known != null ? known : holding(ctx, exe);
+        // AGVN: another version of a game in the library joins its container, where its saves are
+        Shortcut older = candidate.newOf != null ? candidate.newOf
+                : own != null ? null : AgvnGameVersions.older(library, candidate.profile.name, exe);
+        Container container = own != null ? own : older != null ? older.container : AgvnWine10.forImport(ctx);
+        if (container == null) throw new IllegalStateException("no container");
+        FileManagerFragment.ensureExternalStorageMapped(container, exe); // a memory card's game: its drive letter
+        Shortcut game = new Shortcut(container, AgvnGameImporter.importGame(ctx, container, candidate, tier));
+        boolean taken = candidate.newOf != null && AgvnNewVersion.take(ctx, older, game); // first: where it saves goes by how it runs
+        String saves = older != null ? AgvnGameVersions.copyFolderSaves(ctx, older, game) : null;
+        return new AgvnAdded(game, taken ? AgvnNewVersion.told(ctx, game, saves) : saves);
     }
 
     /** The container on whose drive C the game is (an installer put it there), or null: it runs in that one only. */
@@ -215,9 +268,9 @@ public final class AgvnImportDialog {
         }
     }
 
-    private static void showError(Context ctx, String message) {
+    private static void showError(Context ctx, String title, String message) {
         new AlertDialog.Builder(ctx)
-                .setTitle(R.string.agvn_import_error_title)
+                .setTitle(title)
                 .setMessage(message)
                 .setPositiveButton(android.R.string.ok, null)
                 .show();

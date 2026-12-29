@@ -27,19 +27,21 @@ import java.util.Set;
 public class AgvnDoctorTest {
     private static final Set<String> FIXES = new HashSet<>(Arrays.asList("restore-good", "reset", "quality-down",
             "quality-up", "dxvk-other", "dxvk-old", "dxvk-arm64ec", "driver-other", "wined3d", "godot-renderer", "godot-angle", "godot-undo",
-            "render-gmem", "render-auto", "emulator-stable", "emulator-fast", "wincomponent", "power-save-settings",
+            "render-gmem", "render-auto", "emulator-stable", "emulator-fast", "emulator-fexcore", "wincomponent", "power-save-settings",
             "app-settings", "send-logs", "run-windows", "rgss-frameskip", "rgss-light", "renpy-volume", "easyrpg-light", "wrapper-constants", "wrapper-clip", "wine-mono",
             "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
             "bcn-full", "bcn-astc", "bcn-cpu", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "godot-light",
             "godot-light-renderer", "mods-off", "raw-mouse", "ue-wait", "exe-64", "exe-main", "dll-wine", "emulator-order",
             "esync-off", "emulator-wowbox64", "page-light", "media-old", "wine-new", "wine-11", "vk-no-shared",
-            "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address", "unity-gfx-direct", "fex-new",
+            "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address", AgvnStartHang.FIX,
+            AgvnUnityGc.FIX, AgvnGoodParts.FIX, AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH,
+            AgvnSmcFix.OFF, AgvnSmcFix.FULL, AgvnWineRtp.FIX, AgvnLargeAddress.LESS, "unity-gfx-direct", "fex-new",
             "memory-opaque", "memory-ahb", "dxvk-sarek"));
     private static final Set<String> CONDITIONS = new HashSet<>(Arrays.asList("failed", "no-start", "crash", "ended",
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",
             "closed-on-start", "froze", "chromium", "helper-exe", "media-new", "gpu-room", "killed-ram-limit",
-            "swapchain-last", "dotnet-crash", "movie-end", "windows", "at-rest", "loading"));
+            "swapchain-last", "gpu-stopped", "dotnet-crash", "movie-end", "windows", "at-rest", "loading"));
     static AgvnProblemCatalog catalog;
 
     @BeforeClass
@@ -493,7 +495,9 @@ public class AgvnDoctorTest {
         ev.frozenPresses = 9;
         ev.lines.addAll(AgvnSwapchainStuckTest.REPORT);
         assertEquals("swapchain-frozen", found(ev));
-        assertEquals(Arrays.asList("present-wait-off", "present-sync"), catalog.byId("swapchain-frozen").fixes.subList(0, 2));
+        // it was not the wait on a frame but Unity's garbage collector (AgvnSwapchainStuck): those two go first
+        assertEquals(Arrays.asList(AgvnStartHang.FIX, AgvnUnityGc.FIX, "present-wait-off", "present-sync"),
+                catalog.byId("swapchain-frozen").fixes.subList(0, 4));
         ev.lines.add(AgvnLockWatch.NOTE + " luồng chính chờ khoá");
         assertEquals("a lock the app saw is the cause first", "deadlock", found(ev));
         ev.lines.remove(ev.lines.size() - 1);
@@ -516,9 +520,10 @@ public class AgvnDoctorTest {
         ev.frozenCpu = 0.01;
         ev.lines.addAll(AgvnSwapchainStuckTest.FUCK_EVERYTHING);
         assertEquals("froze-waiting", found(ev));
-        // "Chạy nhẹ" before them, for the games that have one: it has neither the CPU emulator nor Wine
-        assertEquals(Arrays.asList("rgss-light", "easyrpg-light", "renpy-light", "page-light", "emulator-order",
-                "esync-off"), catalog.byId("froze-waiting").fixes.subList(0, 6));
+        // a new start, then Unity's collector; "Chạy nhẹ" before the others, for the games that have one: it has neither
+        // the CPU emulator nor Wine
+        assertEquals(Arrays.asList(AgvnStartHang.FIX, AgvnUnityGc.FIX, "rgss-light", "easyrpg-light", "renpy-light",
+                "page-light", "emulator-order", "esync-off"), catalog.byId("froze-waiting").fixes.subList(0, 8));
         ev.frozenCpu = 0.67;
         assertNull("frozen while a thread works: loading or a loop, not threads waiting", found(ev));
         ev.frozenCpu = -1;
@@ -526,6 +531,27 @@ public class AgvnDoctorTest {
         ev.frozenCpu = 0.01;
         ev.runner = AgvnHtmlGame.RUNNER_RENPY;
         assertNull("a \"Chạy nhẹ\" game has no FEX nor Wine", found(ev));
+    }
+
+    @Test
+    public void aStillGameNobodyAskedAnythingOfDidNotFreeze() {
+        // a Win32 sample that paints only when it has something new (POCO, 29/12/2026): 14 s untouched, "Thoát game"
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.started = true;
+        ev.playerQuit = true;
+        ev.seconds = 17;
+        ev.shownS = 2;
+        ev.frozenS = 14;
+        ev.frozenCpu = 0.01;
+        assertNull(found(ev));
+        assertFalse("nor is it known to run well", ev.good());
+        ev.frozenPresses = 1;
+        assertEquals("a press it did not answer", "froze-waiting", found(ev));
+        ev.playerQuit = false;
+        ev.endedByGame = ev.exitKnown = ev.exitClean = true;
+        assertNull("left from its own menu, which it answered by ending", found(ev));
+        ev.frozenPresses = AgvnEvidence.FROZEN_PRESSES;
+        assertEquals("pressed again and again", "froze-waiting", found(ev));
     }
 
     @Test

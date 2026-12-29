@@ -6,4 +6,31 @@
     <string name="agvn_nc_part_ask">%1$s: wala ito sa loob ng app, para mas maliit ang app. Ida-download ito ng app (%2$s) nang isang beses mula sa release page ng AGVN Player sa GitHub.</string>
     <string name="agvn_nc_part_music">Musika ng Big Picture</string>
     <string name="agvn_nc_part_prefix">Panimulang package ng Proton 9 x86_64</string>
+    <!-- The download of an update (agvn/AgvnUpdateBox, AgvnUpdateEnd) -->
+    <string name="agvn_nc_update_getting">Dina-download ang bersyong %1$s</string>
+    <string name="agvn_nc_update_hide">I-download sa background</string>
+    <string name="agvn_nc_update_hidden">Tuloy ang pag-download ng app sa background at sasabihin nito kapag tapos na.</string>
+    <string name="agvn_nc_update_note">Puwede kang umalis sa app o patayin ang screen, tuloy pa rin ang download. Huwag i-swipe palayo ang AGVN Player.</string>
+    <string name="agvn_nc_update_use_mobile">Gamitin ang mobile data</string>
+    <string name="agvn_nc_update_metered">Naka-mobile data ang telepono mo. Mga %1$s pa ng bagong bersyon ang ida-download. Kung limitado ang data mo, mas mabuting maghintay ng Wi-Fi.</string>
+    <string name="agvn_nc_update_metered_wifi">Maaaring may bayad ayon sa data ang Wi-Fi na ito, halimbawa kung galing ito sa hotspot ng ibang phone, o kung naka-on ang VPN. Mga %1$s pa ng bagong bersyon ang ida-download. I-download na ngayon?</string>
+    <string name="agvn_nc_update_wait_wifi">Nawala ang Wi-Fi. Naghihintay ang app ng Wi-Fi para hindi maubos ang mobile data mo.</string>
+    <string name="agvn_nc_update_wait_network">Walang network. Itutuloy ng app ang download kapag bumalik ito.</string>
+    <string name="agvn_nc_update_ready">Na-download na ang bersyong %1$s</string>
+    <string name="agvn_nc_update_ready_ask">I-install na ngayon? Mananatili ang mga laro, save at setting mo.</string>
+    <string name="agvn_nc_update_ready_tap">Na-download na ang bersyong %1$s. I-tap para i-install.</string>
+    <string name="agvn_nc_update_install">I-install na</string>
+    <string name="agvn_nc_update_again">Subukan ulit</string>
+    <string name="agvn_nc_update_cut">naputol ang network o hindi maabot ang GitHub. Nakatabi ang na-download na, at itutuloy ito ng app sa susunod.</string>
+    <string name="agvn_nc_update_no_wifi">matagal nang walang Wi-Fi. Nakatabi ang na-download na, at itutuloy ito ng app sa susunod.</string>
+    <string name="agvn_nc_update_no_write">hindi makasulat ang app sa storage ng telepono. Tingnan kung gaano pa kalaki ang libreng espasyo.</string>
+    <!-- An update that downloads only what changed (agvn/AgvnUpdatePatch) -->
+    <string name="agvn_nc_update_available_small">Bagong bersyon: %1$s\nKasalukuyang bersyon: %2$s\n\n%3$sMananatili ang mga game, save at settings. Mga %4$s lang ang ida-download, nasa telepono mo na ang iba.</string>
+    <string name="agvn_nc_update_building">Binubuo ang bagong bersyon, hindi kailangan ng network…</string>
+    <!-- %1$s: the size of the whole new version -->
+    <string name="agvn_nc_update_whole_wait">Sa pagkakataong ito, kailangang i-download ng app ang buong bagong bersyon (%1$s). Naghihintay ito ng Wi-Fi na walang bayad ayon sa data.</string>
+    <!-- The notes of the installed version, again (agvn/AgvnReleaseNotes) -->
+    <string name="agvn_nc_update_notes">Ano ang bago</string>
+    <string name="agvn_nc_update_notes_title">Ano ang bago sa bersyong %1$s</string>
+    <string name="agvn_nc_update_notes_none">Wala pang tala para sa bersyong ito.</string>
 </resources>

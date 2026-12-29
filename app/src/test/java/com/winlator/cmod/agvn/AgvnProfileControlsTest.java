@@ -95,4 +95,26 @@ public class AgvnProfileControlsTest {
         assertNull(AgvnProfileControls.sourceOf(ICP));
         assertTrue(AgvnProfileControls.elementsOf(kept));
     }
+
+    /** "Mặc định" in the game: the first key moved is saved without the set's source, and gave AGVN's keys instead. */
+    @Test
+    public void theGamesOwnKeysComeBackAfterThePlayerChangedThem() throws Exception {
+        File dir = game(), copy = tmp.newFile("agvn-profile.json");
+        for (String controls : new String[]{"phim-ao.icp", " keys\\\\hanh-dong.icp "}) {
+            Files.write(copy.toPath(), ("{\"schemaVersion\":1,\"controls\":\"" + controls + "\"}").getBytes(StandardCharsets.UTF_8));
+            String mine = "{\"id\":13,\"name\":\"Kim Dung 5 (1)\",\"cursorSpeed\":1,\"elements\":[]}"; // as ControlsProfile.save
+            String back = AgvnKeySets.withKeys(mine, AgvnProfileControls.keysOf(dir.getPath(), copy.getPath()));
+            assertEquals(JsonParser.parseString(ICP).getAsJsonObject().get("elements"),
+                    JsonParser.parseString(back).getAsJsonObject().get("elements"));
+            assertNull("adding the game again leaves the player's set alone", AgvnProfileControls.sourceOf(back));
+        }
+        for (String none : new String[]{"action", "khac.icp", "notes.icp", "../phim-ao.icp"}) {
+            Files.write(copy.toPath(), ("{\"schemaVersion\":1,\"controls\":\"" + none + "\"}").getBytes(StandardCharsets.UTF_8));
+            assertNull(none, AgvnProfileControls.keysOf(dir.getPath(), copy.getPath()));
+        }
+        assertNull("a game not added with a profile", AgvnProfileControls.keysOf("", ""));
+        String fork = new String(Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/AgvnControlsFork.java").toPath()),
+                StandardCharsets.UTF_8);
+        assertTrue("\"Mặc định\" asks for them", fork.contains("AgvnProfileControls.keysOf("));
+    }
 }

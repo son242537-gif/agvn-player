@@ -20,7 +20,8 @@ import java.io.File;
  * home-screen icon or an open page still had the old one) and a card that names no program (its file was cut short, or
  * written back empty) went on to Wine with nothing to run, and the whole app died (StringIndexOutOfBoundsException in
  * FileUtils.getDirname, test phone, 29/12/2026). Now the player is told and is back in the library, which asks for the
- * program of a card that lost it ({@link AgvnPickProgram}).
+ * program of a card that lost it ({@link AgvnPickProgram}), and for the folder of a game that was moved
+ * ({@link AgvnGamePlace}).
  */
 public final class AgvnStartCard {
     enum State {READY, GONE, NO_PROGRAM}
@@ -43,7 +44,7 @@ public final class AgvnStartCard {
         State state = of(s.file.isFile(), AgvnLightRecheck.runner(s), s.path);
         if (state == State.NO_PROGRAM && a instanceof MainActivity) AgvnPickProgram.ask((MainActivity) a, s);
         else if (state != State.READY) say(a, state);
-        return state == State.READY;
+        return state == State.READY && AgvnGamePlace.ready(a, s);
     }
 
     /**
@@ -58,11 +59,13 @@ public final class AgvnStartCard {
             File card = new File(path);
             int id = intent.getIntExtra("container_id", 0);
             Container c = new ContainerManager(a).getContainerById(id != 0 ? id : AgvnHtmlGame.containerIdIn(card));
-            boolean there = c != null && card.isFile();
-            State state = of(there, null, there ? new Shortcut(c, card).path : null);
-            if (state == State.READY) return false;
-            Log.w("AGVN", "not started, " + state + ": " + path);
-            say(a, state);
+            Shortcut s = c != null && card.isFile() ? new Shortcut(c, card) : null;
+            State state = of(s != null, null, s != null ? s.path : null);
+            String moved = state == State.READY ? AgvnGamePlace.why(a, s) : null;
+            if (state == State.READY && moved == null) return false;
+            Log.w("AGVN", "not started, " + (moved != null ? moved : state) + ": " + path);
+            if (moved != null) Toast.makeText(a.getApplicationContext(), moved, Toast.LENGTH_LONG).show();
+            else say(a, state);
             // an icon tapped while the app was closed: there is no library below to go back to
             if (a.isTaskRoot()) a.startActivity(Intent.makeRestartActivityTask(new ComponentName(a, MainActivity.class)));
             return true;

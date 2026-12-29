@@ -37,16 +37,21 @@ public final class AgvnSlowWatch {
     /** game-problems.json: Mali's tiler heap ran out again and again ({@link AgvnEvidence#TILER_OOM_MANY}). */
     static final String TILER_PROBLEM = "gpu-tiler", TILER_EVENT = "GPU hết bộ nhớ dựng hình (Mali, TILER_HEAP_OOM) ";
 
-    /** One poll: frames per second (-1 unknown), GPU percent (-1 unknown), busiest thread in cores (-1 unknown). */
+    /** One poll: frames per second (-1 unknown), GPU percent (-1), the busiest thread and the main one in cores (-1). */
     static final class Sample {
         final float fps;
         final int gpu;
-        final double cpu;
+        final double cpu, main;
 
         Sample(float fps, int gpu, double cpu) {
+            this(fps, gpu, cpu, -1);
+        }
+
+        Sample(float fps, int gpu, double cpu, double main) {
             this.fps = fps;
             this.gpu = gpu;
             this.cpu = cpu;
+            this.main = main;
         }
     }
 
@@ -100,11 +105,11 @@ public final class AgvnSlowWatch {
     private void poll() {
         try {
             long now = SystemClock.uptimeMillis();
-            float fps = AgvnSessionTrack.takeFrames() * 1000f / Math.max(1, now - lastMs);
+            float fps = AgvnSessionTrack.unseen() ? -1 : AgvnSessionTrack.takeFrames() * 1000f / Math.max(1, now - lastMs);
             lastMs = now;
             List<Sample> window;
             synchronized (this) {
-                samples.addLast(new Sample(fps, probe.gpuPercent(now), probe.busiestThread(now)));
+                samples.addLast(new Sample(fps, probe.gpuPercent(now), probe.busiestThread(now), probe.mainThread()));
                 AgvnFileLoad.sample(now); // files opened, for a game black at its end (AgvnDoctor)
                 AgvnStillLoading.read(probe.readMb()); // and data read
                 AgvnSessionLog.keepWineTail(now); // Wine's last lines, also for a game the player swipes away
@@ -120,6 +125,9 @@ public final class AgvnSlowWatch {
                 AgvnSlowBar.ask(activity, shortcut, TILER_PROBLEM, params(window), exitGame);
                 return;
             }
+            AgvnBox64Spin.sampled(shortcut, window); // for the black-screen bar
+            AgvnStartHang.sampled(activity, shortcut, window.get(window.size() - 1)); // a start that stands still
+            AgvnGoodParts.polled(activity, shortcut); // or one that shows its picture
             if (asked || !AgvnSessionTrack.started() || AgvnSessionTrack.seconds(System.currentTimeMillis()) < WARMUP_S) return;
             XServerRendererView view = activity.getXServerView();
             String id = verdict(window, view != null ? view.getFpsLimit() : 0, SLOW_FPS);

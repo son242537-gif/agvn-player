@@ -38,6 +38,9 @@ interface AgvnArchiveReader extends Closeable {
      */
     AgvnUnpackException failure(Exception e, Item item, boolean verified);
 
+    /** After the last entry: what is wrong with one of them and shows only now. */
+    default void finish() throws AgvnUnpackException {}
+
     @Override
     void close();
 }

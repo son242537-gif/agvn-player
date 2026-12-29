@@ -17,10 +17,21 @@ import com.winlator.cmod.widget.TouchpadView;
 public final class AgvnTouchDrag {
     /** The finger that was down before the last one landed, until the two turn the wheel. */
     private Object holder;
+    /** The most fingers that were down together since the first of them landed. */
+    private int most;
 
-    /** A finger landed; {@code other} was down already, null if none was. */
-    public void landed(Object other) {
+    /** A finger landed; {@code other} was down already, null if none was; {@code fingers} are down now. */
+    public void landed(Object other, int fingers) {
         holder = other;
+        most = fingers > 1 ? Math.max(most, fingers) : fingers;
+    }
+
+    /**
+     * False while the fingers of a touch lift that had three or more down: the tap of four opens the app's menu, and its
+     * last two fingers are no right click, nor its last one a left click.
+     */
+    public boolean clicks() {
+        return most <= 2;
     }
 
     /** Two fingers near each other turned the wheel: the pointer stays where it is until the next touch. */

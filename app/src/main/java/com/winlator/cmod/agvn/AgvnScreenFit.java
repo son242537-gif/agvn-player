@@ -47,7 +47,7 @@ public final class AgvnScreenFit {
     private boolean on, asked;
     private String refused;
     private float[] shown, last;
-    private int stable;
+    private int stable, cut;
 
     AgvnScreenFit(XServerDisplayActivity activity) {
         this.activity = activity;
@@ -83,14 +83,33 @@ public final class AgvnScreenFit {
         if (activity.isFinishing() || activity.isDestroyed()) return;
         try {
             float[] rect = mainWindow();
-            if (on) show(rect);
-            else if (!asked && AgvnSessionTrack.started()) settle(rect);
+            if (on) {
+                show(rect);
+                recheck(rect);
+            }
+            else if (!asked) settle(rect); // of the game's own window: null, and nothing done, before it is there
             else if (rect != null && !Arrays.equals(rect, last) // the one just asked about waits for its answer
                     && (AgvnFitMath.otherWindow(refused, rect[2], rect[3]) || givenUp(rect))) asked = false;
         } catch (RuntimeException e) {
             Log.w(TAG, "screen fit check failed", e);
         }
         handler.postDelayed(poll, POLL_MS);
+    }
+
+    /**
+     * A fit kept from a larger screen: at "Thấp" the game's window no longer has room, and only the part of it on the
+     * screen has a picture, the rest black. The game is looked at as one never asked about: it gets a screen that holds it.
+     */
+    private void recheck(float[] rect) {
+        cut = rect != null && AgvnFitMath.OVERFLOW.equals(verdict(rect)) ? cut + 1 : 0;
+        if (cut < STABLE_POLLS) return;
+        cut = 0;
+        on = asked = false;
+        show(null);
+        Shortcut s = activity.agvnShortcut();
+        if (s == null) return;
+        s.putExtra(EXTRA_FIT, null);
+        s.saveData();
     }
 
     /**

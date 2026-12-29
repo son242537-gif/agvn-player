@@ -149,7 +149,7 @@ public final class AgvnSaveKeeper {
             File other = new File(desktop, name + ".desktop");
             if (id.equals(AgvnHtmlGame.readExtras(other).get("uuid"))) found = other;
         }
-        return found != null ? AgvnRelaunch.find(app, AgvnHtmlGame.containerIdIn(found), found.getPath()) : null;
+        return found != null ? AgvnRelaunch.find(app, found) : null;
     }
 
     /**
