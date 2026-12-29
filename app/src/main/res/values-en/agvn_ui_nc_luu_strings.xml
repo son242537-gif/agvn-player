@@ -78,4 +78,16 @@
     <string name="agvn_nc_luu_whole_out">The saves could not be put in the game: %1$s. They are a backup in \"Saves\": open the game once, then tap \"Restore\" there.</string>
     <string name="agvn_nc_luu_whole_failed">Could not be restored: %1$s</string>
     <string name="agvn_nc_luu_whole_full">No free space on the phone</string>
+    <string name="agvn_nc_luu_find_seen">The app is not sure where this game keeps its saves. While you played, the game wrote here:</string>
+    <string name="agvn_nc_luu_find_look">Choose which are saves</string>
+    <string name="agvn_nc_luu_find_ask">Which of these are saves?</string>
+    <string name="agvn_nc_luu_find_yes">Use the chosen ones</string>
+    <string name="agvn_nc_luu_find_no">None of them</string>
+    <string name="agvn_nc_luu_find_pick">Point to the save folder</string>
+    <string name="agvn_nc_luu_find_forget">Forget the save places I chose</string>
+    <string name="agvn_nc_luu_find_where">Where is the save folder?</string>
+    <string name="agvn_nc_luu_find_in_game">In the game folder</string>
+    <string name="agvn_nc_luu_find_in_windows">In the Windows user folder (Documents, AppData, Saved Games)</string>
+    <string name="agvn_nc_luu_find_this">Use this folder</string>
+    <string name="agvn_nc_luu_find_not_saves">This folder has the game\'s program files or is too large, so it is not a save folder. Choose the folder that holds only the saves.</string>
 </resources>

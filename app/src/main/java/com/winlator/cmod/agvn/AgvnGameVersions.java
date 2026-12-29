@@ -78,6 +78,7 @@ final class AgvnGameVersions {
     static boolean copyFolderSaves(Activity a, Shortcut from, Shortcut to) {
         String text = null;
         try {
+            AgvnSaveFind.tell(to, AgvnSaveSpots.split(from.getExtra(AgvnSaveSpots.EXTRA))); // it saves where the old one did
             List<AgvnSaveLocations.Location> targets = AgvnSaveLocations.find(to);
             copyFolderSaves(AgvnSaveLocations.find(from), targets);
             if (!AgvnRunMode.isLight(to) && AgvnRenpySaves.any(targets))

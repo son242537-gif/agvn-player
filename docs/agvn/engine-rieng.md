@@ -137,6 +137,14 @@ Anh Sơn quyết định ngày 02/10/2026:
   - Khôi phục bản sao lưu cả thư mục Windows thì trả lại mọi file, trừ file của Windows, file tạm, lối tắt của thư viện, và
     những gì "Khôi phục" của bản 0.1.147 trở về trước từng bung nhầm vào đó (`agvn-save.txt`, `game/`, `profile/`,
     `registry/`; `AgvnSaveBackups`).
+  - Game của engine app chưa biết chỗ save: chơi xong một lần, cùng lúc với "Tự động sao lưu", `AgvnSaveFind` tìm file game đã ghi
+    trong thư mục game và trong thư mục Windows (giờ sửa từ lúc mở game trở đi; không đọc nội dung), bỏ nhật ký, bộ đệm, file chạy
+    và file của game khác. Màn "Save của game" hiện các chỗ đó và hỏi chỗ nào là save; người chơi chưa trả lời thì chưa chỗ nào
+    được tính. "Chỉ thư mục save" (`AgvnSavePickDir`) để chọn tay một thư mục trong hai nơi đó; thư mục có file chạy hoặc quá
+    200 MB thì app không nhận.
+    - Chỗ đã chỉ nằm ở `agvnSavePlaces` trên thẻ game (`AgvnSaveSpots`), ghi kiểu đường dẫn trong file .zip: `game/data/save`,
+      hoặc `game/*save#.dat` khi file save nằm lẫn với file game (`#` là số bất kỳ). Từ đó mọi nút save chạy như với engine
+      app biết. Chỗ này đi theo khi thêm lại game, thêm bản mới của game và trong file "Sao lưu cả thư viện".
   - "Sao lưu cả thư viện" (Cài đặt, phần save; `AgvnWholeMake`) ghi một file .zip ở chỗ người chơi chọn (`AgvnWholeCopy`): save
     của từng game (cùng kiểu "Xuất save"), bìa và biểu tượng người chơi tự đặt, cài đặt và mọi bộ phím. Không có
     file game, driver, bộ đệm hay nhật ký. Ghi xong app đọc lại file, thiếu thì bỏ. Save trong trình duyệt (Tyrano) và save của game

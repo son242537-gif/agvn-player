@@ -78,4 +78,16 @@
     <string name="agvn_nc_luu_whole_out">Hindi pa nailagay ang save sa game: %1$s. Back up ito sa \"Saves\": buksan ang game nang isang beses, saka pindutin doon ang \"Ibalik\".</string>
     <string name="agvn_nc_luu_whole_failed">Hindi naibalik: %1$s</string>
     <string name="agvn_nc_luu_whole_full">Puno na ang phone</string>
+    <string name="agvn_nc_luu_find_seen">Hindi pa sigurado ang app kung saan nagse-save ang game na ito. Habang naglalaro ka, dito nagsulat ang game:</string>
+    <string name="agvn_nc_luu_find_look">Piliin kung alin ang save</string>
+    <string name="agvn_nc_luu_find_ask">Alin sa mga ito ang save?</string>
+    <string name="agvn_nc_luu_find_yes">Gamitin ang napili</string>
+    <string name="agvn_nc_luu_find_no">Wala sa mga ito</string>
+    <string name="agvn_nc_luu_find_pick">Ituro ang folder ng save</string>
+    <string name="agvn_nc_luu_find_forget">Kalimutan ang itinuro kong lugar ng save</string>
+    <string name="agvn_nc_luu_find_where">Nasaan ang folder ng save?</string>
+    <string name="agvn_nc_luu_find_in_game">Sa folder ng game</string>
+    <string name="agvn_nc_luu_find_in_windows">Sa Windows user folder (Documents, AppData, Saved Games)</string>
+    <string name="agvn_nc_luu_find_this">Gamitin ang folder na ito</string>
+    <string name="agvn_nc_luu_find_not_saves">May program file ng game ang folder na ito o masyado itong malaki, kaya hindi ito folder ng save. Piliin ang folder na save lang ang laman.</string>
 </resources>

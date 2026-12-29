@@ -38,6 +38,10 @@ public final class AgvnSaveScreen {
     public final String note;
     /** False for a game whose saves the app cannot reach: there is nothing to copy or to put back. */
     public final boolean reachable;
+    /** What the game wrote while it was played and may be its saves, for the player to say ({@link AgvnSaveFind}); or "". */
+    public final String seen;
+    /** True when the player may have to say where the saves are; and when he has. */
+    public final boolean unknown, told;
     public final List<Copy> copies = new ArrayList<>();
 
     /** Reads files: worker threads. */
@@ -57,13 +61,16 @@ public final class AgvnSaveScreen {
         auto = AgvnSaveKeeper.on(ctx, s);
         reachable = !AgvnSaveDialogs.inBrowser(s);
         String now = ctx.getString(R.string.agvn_save_html_note), note = "";
-        List<String> where = new ArrayList<>();
+        List<String> where = new ArrayList<>(), seen = new ArrayList<>();
+        boolean unknown = false;
         if (reachable) try {
             GameSaveManager.rediscoverSaveRoots(s); // the game may have made another folder since
             AgvnSaveSet saves = AgvnSaveSet.ofPlaces(s);
             now = saves.isEmpty() ? AgvnSaveDialogs.none(ctx, s, saves.placed) : now(ctx, saves, zips);
             for (AgvnSaveLocations.Location place : saves.places)
                 if (place.dir.isDirectory()) where.add(AgvnSaveDialogs.readable(place.dir));
+            unknown = !saves.known || saves.isEmpty();
+            if (!saves.known) for (AgvnSaveLocations.Location place : AgvnSaveFind.seen(ctx, s)) seen.add(AgvnSaveFind.row(place));
             int why = auto ? AgvnSaveKeeper.hindrance(saves, AgvnSaveKeeper.free()) : 0;
             if (why != 0) note = ctx.getString(why, Formatter.formatShortFileSize(ctx, saves.size()));
         } catch (IOException | RuntimeException e) {
@@ -72,6 +79,9 @@ public final class AgvnSaveScreen {
         }
         this.now = now;
         this.note = note;
+        this.seen = String.join("\n", seen);
+        this.unknown = unknown;
+        told = AgvnSaveFind.told(s);
         places = String.join("\n", where);
     }
 

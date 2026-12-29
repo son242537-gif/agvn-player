@@ -182,7 +182,9 @@ public final class AgvnSaveReset {
                 if (container && !new AgvnSaveOwners(other, Collections.emptyList()).keep(Collections.singletonList(rel)).isEmpty())
                     return true;
             } else if (other.dir != null) {
-                for (AgvnSaveLocations.Location own : AgvnSaveLocations.inGameFolder(other.dir, other.engine))
+                List<AgvnSaveLocations.Location> its = AgvnSaveLocations.inGameFolder(other.dir, other.engine);
+                if (its.isEmpty() && (place.dir + File.separator).startsWith(other.dir + File.separator)) return true; // as told
+                for (AgvnSaveLocations.Location own : its)
                     if (own.dir.equals(place.dir)) return true;
             }
         }

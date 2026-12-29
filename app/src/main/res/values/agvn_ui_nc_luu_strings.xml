@@ -79,4 +79,16 @@
     <string name="agvn_nc_luu_whole_out">Chưa đưa được save vào game: %1$s. Save đó là một bản sao lưu trong \"Save của game\": mở game một lần rồi bấm \"Khôi phục\" ở đó.</string>
     <string name="agvn_nc_luu_whole_failed">Không khôi phục được: %1$s</string>
     <string name="agvn_nc_luu_whole_full">Máy hết chỗ trống</string>
+    <string name="agvn_nc_luu_find_seen">App chưa biết chắc game này lưu save ở đâu. Lúc bạn chơi, game có ghi vào những chỗ này:</string>
+    <string name="agvn_nc_luu_find_look">Chọn chỗ là save</string>
+    <string name="agvn_nc_luu_find_ask">Chỗ nào là save?</string>
+    <string name="agvn_nc_luu_find_yes">Dùng chỗ đã chọn</string>
+    <string name="agvn_nc_luu_find_no">Không có chỗ nào</string>
+    <string name="agvn_nc_luu_find_pick">Chỉ thư mục save</string>
+    <string name="agvn_nc_luu_find_forget">Bỏ chỗ save đã chỉ</string>
+    <string name="agvn_nc_luu_find_where">Thư mục save nằm ở đâu?</string>
+    <string name="agvn_nc_luu_find_in_game">Trong thư mục game</string>
+    <string name="agvn_nc_luu_find_in_windows">Trong thư mục người dùng Windows (Documents, AppData, Saved Games)</string>
+    <string name="agvn_nc_luu_find_this">Chọn thư mục này</string>
+    <string name="agvn_nc_luu_find_not_saves">Thư mục này có file chạy của game hoặc quá lớn, nên không phải thư mục save. Hãy chọn đúng thư mục chỉ chứa save.</string>
 </resources>

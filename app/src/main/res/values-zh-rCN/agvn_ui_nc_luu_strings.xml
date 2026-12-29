@@ -78,4 +78,16 @@
     <string name="agvn_nc_luu_whole_out">存档没能放进游戏：%1$s。它已作为一份备份放在“存档”里：先打开一次游戏，再在那里点“恢复”。</string>
     <string name="agvn_nc_luu_whole_failed">没能恢复：%1$s</string>
     <string name="agvn_nc_luu_whole_full">手机空间不足</string>
+    <string name="agvn_nc_luu_find_seen">应用还不确定这个游戏的存档在哪里。你玩的时候，游戏写入了这些位置：</string>
+    <string name="agvn_nc_luu_find_look">选出哪些是存档</string>
+    <string name="agvn_nc_luu_find_ask">哪些是存档？</string>
+    <string name="agvn_nc_luu_find_yes">使用所选</string>
+    <string name="agvn_nc_luu_find_no">都不是</string>
+    <string name="agvn_nc_luu_find_pick">指定存档文件夹</string>
+    <string name="agvn_nc_luu_find_forget">取消我指定的存档位置</string>
+    <string name="agvn_nc_luu_find_where">存档文件夹在哪里？</string>
+    <string name="agvn_nc_luu_find_in_game">在游戏文件夹里</string>
+    <string name="agvn_nc_luu_find_in_windows">在 Windows 用户文件夹里（Documents、AppData、Saved Games）</string>
+    <string name="agvn_nc_luu_find_this">用这个文件夹</string>
+    <string name="agvn_nc_luu_find_not_saves">这个文件夹里有游戏的程序文件，或者太大，所以不是存档文件夹。请选择只放存档的文件夹。</string>
 </resources>

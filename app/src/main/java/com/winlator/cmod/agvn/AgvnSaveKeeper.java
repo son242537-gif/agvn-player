@@ -69,11 +69,12 @@ public final class AgvnSaveKeeper {
     /** The game {@code id} starts, or has just been handed to its runner. Not on the screen's thread. */
     static void starts(Context app, String id, File card) {
         File mark = new File(marks(app), id.replaceAll("[^0-9A-Za-z-]", "_") + ".properties");
-        if (mark.isFile()) background(() -> copy(app, id, card, LARGEST_AT_START)); // of the time before
+        if (mark.isFile()) background(() -> copy(app, id, card, LARGEST_AT_START, 0)); // of the time before
         Properties p = new Properties();
         p.setProperty("id", id);
         p.setProperty("card", card.getPath());
         p.setProperty("start", String.valueOf(System.currentTimeMillis()));
+        p.setProperty("since", AgvnPropsFile.load(mark).getProperty("since", p.getProperty("start"))); // not looked at since
         mark.getParentFile().mkdirs();
         synchronized (MARKS) {
             AgvnPropsFile.store(p, mark, "AGVN Player: a game played since its saves were looked at");
@@ -105,7 +106,8 @@ public final class AgvnSaveKeeper {
         if (marks != null) for (File mark : marks) {
             if (playing(app)) return;
             Properties p = AgvnPropsFile.load(mark);
-            if (!copy(app, p.getProperty("id", ""), new File(p.getProperty("card", "")), LARGEST)) continue;
+            long start = Long.parseLong(p.getProperty("since", "0"));
+            if (!copy(app, p.getProperty("id", ""), new File(p.getProperty("card", "")), LARGEST, start)) continue;
             synchronized (MARKS) {
                 if (p.equals(AgvnPropsFile.load(mark))) mark.delete(); // else it was started again meanwhile
             }
@@ -121,14 +123,18 @@ public final class AgvnSaveKeeper {
         return false;
     }
 
-    /** Copies the saves of the game {@code id}, whose card was {@code card}, if need be; false: another time. */
-    private static synchronized boolean copy(Context app, String id, File card, long most) {
+    /**
+     * Copies the saves of the game {@code id}, whose card was {@code card}, if need be; false: another time. {@code start}:
+     * when it was played, to look where it saves if that is not known ({@link AgvnSaveFind}); 0: do not.
+     */
+    private static synchronized boolean copy(Context app, String id, File card, long most, long start) {
         try {
             Shortcut s = game(app, id, card);
-            if (s == null || !on(app, s) || AgvnSaveDialogs.inBrowser(s)) return true;
+            if (s == null || AgvnSaveDialogs.inBrowser(s)) return true;
             GameSaveManager.rediscoverSaveRoots(s); // the game may have made another folder since
             AgvnSaveSet saves = AgvnSaveSet.ofPlaces(s);
-            return saves.size() > most || keep(saves, AgvnSaveFolder.of(s).zips(), free(),
+            AgvnSaveFind.look(app, s, saves, start);
+            return !on(app, s) || saves.size() > most || keep(saves, AgvnSaveFolder.of(s).zips(), free(),
                     () -> AgvnSaveDialogs.newZip(s, KIND), () -> AgvnSaveSet.ofPlaces(s));
         } catch (Exception e) { // a folder that cannot be read, a phone that is full after all
             Log.w(TAG, "saves not copied: " + card, e);

@@ -40,7 +40,9 @@ import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnPickSaves
 import com.winlator.cmod.agvn.AgvnSaveDialogs
+import com.winlator.cmod.agvn.AgvnSaveFind
 import com.winlator.cmod.agvn.AgvnSaveKeeper
+import com.winlator.cmod.agvn.AgvnSavePickDir
 import com.winlator.cmod.agvn.AgvnSaveReset
 import com.winlator.cmod.agvn.AgvnSaveRestore
 import com.winlator.cmod.agvn.AgvnSaveScreen
@@ -93,6 +95,17 @@ internal fun AgvnGameSaves(shortcut: Shortcut, onClose: () -> Unit) {
                     return@Column
                 }
                 Part(R.string.agvn_nc_luu_now, now.now)
+                if (now.seen.isNotEmpty()) {
+                    Part(R.string.agvn_nc_luu_find_seen, now.seen)
+                    Button(
+                        onClick = {
+                            busy = true
+                            AgvnSaveFind.ask(activity, shortcut, done)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !busy
+                    ) { Text(stringResource(R.string.agvn_nc_luu_find_look)) }
+                }
                 if (now.reachable) {
                     AutoSwitch(shortcut, now, !busy) { turn++ }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -121,6 +134,20 @@ internal fun AgvnGameSaves(shortcut: Shortcut, onClose: () -> Unit) {
                 Part(R.string.agvn_ui_library_backup_folder, now.folder)
                 if (now.reachable) Small(stringResource(R.string.agvn_nc_luu_other_phone))
                 if (now.places.isNotEmpty()) Part(R.string.agvn_nc_luu_places, now.places)
+                if (now.reachable && now.unknown) TextButton(
+                    onClick = {
+                        busy = true
+                        AgvnSavePickDir.start(activity, shortcut, done)
+                    },
+                    enabled = !busy
+                ) { Text(stringResource(R.string.agvn_nc_luu_find_pick)) }
+                if (now.told) TextButton(
+                    onClick = {
+                        AgvnSaveFind.forget(shortcut)
+                        turn++
+                    },
+                    enabled = !busy
+                ) { Text(stringResource(R.string.agvn_nc_luu_find_forget)) }
                 if (now.reachable) TextButton(
                     onClick = {
                         busy = true

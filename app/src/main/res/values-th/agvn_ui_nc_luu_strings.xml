@@ -78,4 +78,16 @@
     <string name="agvn_nc_luu_whole_out">ยังใส่เซฟเข้าเกมไม่ได้: %1$s เซฟนั้นเป็นข้อมูลสำรองใน \"ไฟล์เซฟ\" ให้เปิดเกมหนึ่งครั้ง แล้วกด \"กู้คืน\" ที่นั่น</string>
     <string name="agvn_nc_luu_whole_failed">กู้คืนไม่ได้: %1$s</string>
     <string name="agvn_nc_luu_whole_full">พื้นที่ในเครื่องเต็ม</string>
+    <string name="agvn_nc_luu_find_seen">แอปยังไม่แน่ใจว่าเกมนี้เก็บเซฟไว้ที่ไหน ตอนที่คุณเล่น เกมเขียนไฟล์ไว้ที่นี่:</string>
+    <string name="agvn_nc_luu_find_look">เลือกว่าอันไหนคือเซฟ</string>
+    <string name="agvn_nc_luu_find_ask">อันไหนคือเซฟ</string>
+    <string name="agvn_nc_luu_find_yes">ใช้ที่เลือก</string>
+    <string name="agvn_nc_luu_find_no">ไม่มีเลย</string>
+    <string name="agvn_nc_luu_find_pick">ระบุโฟลเดอร์เซฟ</string>
+    <string name="agvn_nc_luu_find_forget">ยกเลิกที่เก็บเซฟที่ระบุไว้</string>
+    <string name="agvn_nc_luu_find_where">โฟลเดอร์เซฟอยู่ที่ไหน</string>
+    <string name="agvn_nc_luu_find_in_game">ในโฟลเดอร์เกม</string>
+    <string name="agvn_nc_luu_find_in_windows">ในโฟลเดอร์ผู้ใช้ Windows (Documents, AppData, Saved Games)</string>
+    <string name="agvn_nc_luu_find_this">ใช้โฟลเดอร์นี้</string>
+    <string name="agvn_nc_luu_find_not_saves">โฟลเดอร์นี้มีไฟล์โปรแกรมของเกมหรือใหญ่เกินไป จึงไม่ใช่โฟลเดอร์เซฟ เลือกโฟลเดอร์ที่มีแต่เซฟ</string>
 </resources>

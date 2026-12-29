@@ -78,4 +78,16 @@
     <string name="agvn_nc_luu_whole_out">Save belum bisa dimasukkan ke game: %1$s. Save itu ada sebagai cadangan di \"Save\": buka game sekali, lalu ketuk \"Pulihkan\" di sana.</string>
     <string name="agvn_nc_luu_whole_failed">Tidak bisa dipulihkan: %1$s</string>
     <string name="agvn_nc_luu_whole_full">Ruang ponsel penuh</string>
+    <string name="agvn_nc_luu_find_seen">Aplikasi belum yakin di mana game ini menyimpan save. Saat Anda bermain, game menulis di sini:</string>
+    <string name="agvn_nc_luu_find_look">Pilih yang merupakan save</string>
+    <string name="agvn_nc_luu_find_ask">Mana yang merupakan save?</string>
+    <string name="agvn_nc_luu_find_yes">Pakai yang dipilih</string>
+    <string name="agvn_nc_luu_find_no">Tidak ada</string>
+    <string name="agvn_nc_luu_find_pick">Tunjukkan folder save</string>
+    <string name="agvn_nc_luu_find_forget">Lupakan tempat save pilihan saya</string>
+    <string name="agvn_nc_luu_find_where">Di mana folder save-nya?</string>
+    <string name="agvn_nc_luu_find_in_game">Di folder game</string>
+    <string name="agvn_nc_luu_find_in_windows">Di folder pengguna Windows (Documents, AppData, Saved Games)</string>
+    <string name="agvn_nc_luu_find_this">Pakai folder ini</string>
+    <string name="agvn_nc_luu_find_not_saves">Folder ini berisi file program game atau terlalu besar, jadi bukan folder save. Pilih folder yang hanya berisi save.</string>
 </resources>

@@ -189,5 +189,9 @@ public class AgvnSaveResetTest {
         assertTrue(AgvnSaveReset.shares(beside, places, true));
         assertFalse("another Windows", AgvnSaveReset.shares(beside, places, false));
         assertFalse(AgvnSaveReset.shares(red, places, true));
+        // an engine the app does not know: the player told the place of one
+        places = AgvnSaveSpots.places("game/data", dir, tmp.newFolder("user"));
+        assertTrue(AgvnSaveReset.shares(new AgvnSaveOwners.Game("Kana (2)", new File(dir, "Game.exe"), dir, "OTHER"), places, false));
+        assertFalse(AgvnSaveReset.shares(new AgvnSaveOwners.Game("Red", new File("Red.exe"), tmp.newFolder("wolf2"), "OTHER"), places, true));
     }
 }
