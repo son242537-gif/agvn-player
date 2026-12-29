@@ -573,6 +573,12 @@ class HtmlCompatTest(unittest.TestCase):
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
 
     @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_an_rpg_maker_game_goes_on_where_it_was_left(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_resume_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
     def test_known_faults_in_a_real_browser(self):
         bench = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_browser.js")
         out = subprocess.run(["node", bench], capture_output=True, text=True)

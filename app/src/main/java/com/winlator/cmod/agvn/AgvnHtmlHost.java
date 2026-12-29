@@ -87,7 +87,7 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
 
     @Override
     public void quit() {
-        activity.finish();
+        activity.quit();
     }
 
     @Override

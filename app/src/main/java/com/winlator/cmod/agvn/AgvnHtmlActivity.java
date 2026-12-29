@@ -59,6 +59,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     AgvnLightTools tools;
     /** "Đang nạp game…" until the game shows something, and "Nạp lại game". */
     AgvnHtmlLoading loading;
+    /** Where the player was as they left an RPG Maker MV/MZ game; null for another. */
+    private AgvnHtmlResume resume;
     /** Requests to other hosts: a file of the game folder, else blocked ({@link AgvnHtmlOutside}). */
     private final AgvnHtmlOutside outside = new AgvnHtmlOutside();
     /** assets/agvn/html-keyboard.js, run on each page once loaded ({@link AgvnPageKeyboard}). */
@@ -148,6 +150,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         }
         webView.setWebChromeClient(new AgvnHtmlConsole(logs,
                 AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED)));
+        if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host);
         if (rpgMaker) webView.addJavascriptInterface(new AgvnHtmlSaves(root), AgvnHtmlSaves.NAME); // saves as on a PC
         else webView.addJavascriptInterface(store, AgvnHtmlStore.NAME);
         webView.addJavascriptInterface(new AgvnPageKeyboard(this, webView), AgvnPageKeyboard.NAME); // a field's keyboard
@@ -184,6 +187,12 @@ public class AgvnHtmlActivity extends AppCompatActivity {
                 + ", nwBin: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_nw_bin))
                 + ", glReloaded: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_gl_reloaded))
                 + ", glLostAgain: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_gl_lost_again)) + "};\n";
+    }
+
+    /** The player quits the game, having been asked. */
+    void quit() {
+        if (resume != null) resume.quit();
+        finish();
     }
 
     /** The answer to a request of the page, or of a service worker of it: a file of the game, or nothing. */
@@ -305,6 +314,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         if (tools != null) tools.onPause();
+        if (resume != null) resume.watch(false);
         if (webView != null) {
             webView.onPause();
             webView.pauseTimers();
@@ -319,10 +329,12 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             webView.resumeTimers();
         }
         if (tools != null) tools.onResume();
+        if (resume != null) resume.watch(true);
     }
 
     @Override
     protected void onDestroy() {
+        if (resume != null) resume.close();
         if (webView != null) {
             webView.destroy();
             webView = null;

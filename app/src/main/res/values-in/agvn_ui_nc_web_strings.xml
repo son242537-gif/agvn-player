@@ -17,4 +17,9 @@
     <string name="agvn_nc_cool_no">Game ini hanya berjalan dengan kecepatan yang benar di 60 FPS, jadi tetap 60 FPS.</string>
     <string name="agvn_nc_cool_heat">Pilih \"30 FPS, HP lebih dingin\" agar HP lebih dingin: kecepatan game tetap sama, hanya kurang mulus.</string>
     <string name="agvn_nc_ram_free">RAM kosong tinggal %1$s.</string>
+    <string name="agvn_nc_resume_title">Lanjutkan dari tempat terakhir?</string>
+    <string name="agvn_nc_resume_detail">Terakhir kali game tertutup sebelum kamu keluar. Aplikasi menyimpan posisi bermainmu pada %1$s. File save kamu tidak berubah.</string>
+    <string name="agvn_nc_resume_yes">Lanjutkan</string>
+    <string name="agvn_nc_resume_no">Lewati</string>
+    <string name="agvn_nc_resume_failed">Tidak bisa kembali ke posisi terakhir. Muat save kamu sendiri.</string>
 </resources>

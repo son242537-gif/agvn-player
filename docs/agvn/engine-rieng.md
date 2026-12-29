@@ -620,6 +620,24 @@ Chỗ để save của từng loại game: xem "Save, Nhập save và Xuất sav
      app, thêm lại game, mở: save còn đủ. "Xuất save" rồi "Nhập save" trên máy khác: lần mở sau có các save đó. Game đã
      chơi bằng bản app cũ, chưa mở lại lần nào: "Xuất save" vẫn cho file .zip có `web/agvn-page-save.json`.
 
+### Giữ chỗ đang dở của game RPG Maker MV/MZ (29/12/2026)
+
+Android tắt game chạy nền khi cần RAM, hoặc máy hết pin: đoạn chơi từ lần lưu cuối mất. Từ 29/12/2026 app giữ lại chỗ
+người chơi đang đứng (`html-resume.js`, `AgvnHtmlResume`).
+
+- **Khi nào giữ:** lúc rời game (về màn hình chính, mở app khác, tắt màn hình), và khi pin còn 10% trở xuống mà không
+  cắm sạc, mỗi lần tụt thêm một phần trăm. Chỉ khi game đang yên trên bản đồ và cho phép lưu: không thoại, không sự kiện,
+  không trận đánh, không đang chuyển bản đồ, không ở trong menu. Pin yếu mà game chưa yên thì app chờ tới lúc yên.
+- **Để ở đâu:** `files/agvn/html-resume/<mã game>` của app, không phải một ô save. Màn "Tải" của game và "Xuất save" không
+  thấy nó, save của người chơi không bao giờ bị ghi đè, số lần lưu của game không đổi.
+- **Lần mở sau:** ở màn tiêu đề app hỏi một lần "Chơi tiếp chỗ đang dở?". "Chơi tiếp" nạp lại như màn "Tải" của game;
+  "Bỏ qua" thì xóa. Vào game bằng cách khác thì câu hỏi tự mất. Người chơi thoát bằng nút "Thoát" của app thì lần sau
+  không hỏi.
+- **Game tự lưu thì app không làm:** MZ có bật tự lưu, hoặc game có plugin tên "AutoSave".
+- **Đã thử trên máy tính:** engine MV 1.6.1, 1.6.2 và MZ 1.7.0 trong trình duyệt: về đúng bản đồ, chỗ đứng, tiền, biến.
+- **Thử máy:** vào game MV, đi vài bước trên bản đồ, về màn hình chính, vuốt AGVN khỏi danh sách app gần đây. Mở lại game:
+  ở màn tiêu đề có câu hỏi, "Chơi tiếp" về đúng chỗ, nhạc và giờ chơi đúng. Màn "Tải" không có thêm ô nào.
+
 ## Dữ liệu riêng của plugin MV/MZ (09/10/2026)
 
 Anh Sơn báo ngày 09/10/2026: game RPG Maker MV chơi bình thường, tới lúc mở một thành tựu thì dừng ở màn lỗi "Error:
