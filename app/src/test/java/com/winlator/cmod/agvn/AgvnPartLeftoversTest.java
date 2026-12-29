@@ -85,7 +85,7 @@ public class AgvnPartLeftoversTest {
         String dir = "src/main/java/com/winlator/cmod/agvn/";
         assertTrue(source(dir + "AgvnWine10.java").contains("await(asker, PART, NEEDED_BYTES)"));
         assertTrue(source(dir + "AgvnWine11.java").contains("await(asker, PART, NEEDED_BYTES)"));
-        assertTrue(source(dir + "AgvnWineMono.java").contains("await(a, AgvnParts.MONO, UNPACKED_BYTES)"));
+        assertTrue(source(dir + "AgvnWineMono.java").contains("await(a, part, UNPACKED_BYTES)"));
     }
 
     @Test

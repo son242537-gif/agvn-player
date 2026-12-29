@@ -634,7 +634,8 @@ public class AgvnDoctorTest {
         assertEquals("bad-exe", found(noStart("00d0:trace:msgbox:MSGBOX_OnInit L\"Bad EXE format for \"")));
         assertEquals("dotnet", found(noStart("00e4:err:mscoree:CLRRuntimeInfo_GetRuntimeHost Wine Mono is not installed")));
         // the engine's own exe first, for a .NET launcher beside it (GameMaker, 24/10/2026); else Wine Mono
-        assertEquals(Arrays.asList("exe-main", "wine-mono", "send-logs"), catalog.byId("dotnet").fixes);
+        // "wine-old": a .NET game on Proton 10 or 11, whose own Wine Mono the app may not have
+        assertEquals(Arrays.asList("exe-main", "wine-mono", "wine-old", "send-logs"), catalog.byId("dotnet").fixes);
         // Wine Mono there, but Wine could not load it or mscoree.dll: installing it again would not help
         assertEquals("dotnet-load", found(noStart("0110:err:mscoree:load_mono Could not load Mono into this process")));
         assertEquals("dotnet-load", found(noStart("0024:err:module:fixup_imports_ilonly mscoree.dll not found, "

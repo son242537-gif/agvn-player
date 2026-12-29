@@ -13,6 +13,7 @@ package com.winlator.cmod.agvn;
 final class AgvnNewParts {
     static final boolean PROTON10 = false; // proton-10.0-4-arm64ec-21.wcp
     static final boolean PROTON11 = false; // proton-11.0-3-arm64ec-21.wcp
+    static final boolean MONO = false; // wine-mono-10.4.1-x86.tar.xz
 
     /**
      * Proton 10.0-4, build 21 (22/12/2026) from the maker of build 9. By its notes, since then a game runs in the language
@@ -27,6 +28,9 @@ final class AgvnNewParts {
      */
     static final AgvnParts.Part PROTON11_21 = new AgvnParts.Part("Proton 11 (21)", "agvn/proton-11.0-3-arm64ec-21.wcp",
             101_776_046L, "8100c42d418667a03b95887b3a79b05bc11420e8f0256f5e8fb37c4e30078041", false);
+    /** Wine Mono as Proton 10 and 11 ask for it, whichever build; unpacked into each of them, so kept like the older one. */
+    static final AgvnParts.Part MONO_10_4_1 = new AgvnParts.Part("Wine Mono 10.4.1", "agvn/wine-mono-10.4.1-x86.tar.xz",
+            39_590_692L, "a16606ef0724202e6a6848ece6e0cbba64d11e2f11aefe744af1d93c6d9f99bb", true);
 
     private AgvnNewParts() {}
 }

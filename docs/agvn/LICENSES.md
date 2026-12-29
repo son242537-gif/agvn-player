@@ -35,7 +35,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     WPF là MIT; SharpZipLib là GPL có ngoại lệ. Wine Mono chạy riêng trong Wine, không liên kết vào app. App giữ
     nguyên file phát hành gốc `wine-mono-9.3.1-x86.tar.xz`. Mã nguồn đúng bản này là `wine-mono-9.3.1-src.tar.xz`
     trên trang phát hành https://github.com/wine-mono/wine-mono/releases/tag/wine-mono-9.3.1; kho mã:
-    https://gitlab.winehq.org/mono/wine-mono.
+    https://gitlab.winehq.org/mono/wine-mono. Bản 10.4.1 cho Proton 10 và 11 đã chuẩn bị, chưa bật: cùng nơi phát hành, thẻ
+    `wine-mono-10.4.1`, mã nguồn `wine-mono-10.4.1-src.tar.xz`.
   - Phông DejaVu (có trong imagefs): giấy phép Bitstream Vera, phần DejaVu là public domain. Từ bản 0.1.40 app tạo
     trên máy bản đổi tên "Tahoma" và "Segoe UI" của DejaVu Sans cho chữ DirectWrite (`AgvnDwriteFonts`). Giấy phép cho
     sửa phông khi tên mới không chứa "Bitstream" hay "Vera"; dòng bản quyền và nguyên văn giấy phép trong phông được

@@ -85,7 +85,8 @@ final class AgvnWineBuild {
         boolean eleven = AgvnWine11.runs(s.container);
         AgvnWineBuild builds = eleven ? AgvnWine11.BUILDS : AgvnWine10.BUILDS;
         String mark = s.getExtra(eleven ? AgvnWine11.EXTRA_NOT : AgvnGameMove.EXTRA_NOT_TEN);
-        if (!builds.offered(s.container.getWineVersion(), mark, finding.id(), finding.fixes())) return;
+        if (!builds.offered(s.container.getWineVersion(), mark, finding.id(), finding.fixes())
+                || AgvnWineMono.staysOnNine(s)) return;
         fixes.add(place(fixes), new AgvnFixes.Fix(eleven ? AgvnWine11Fix.ID : AgvnWine10Fix.ID,
                 a.getString(R.string.agvn_nc_fix_wine_newer, eleven ? "Proton 11" : "Proton 10"), null));
     }

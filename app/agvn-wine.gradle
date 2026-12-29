@@ -54,6 +54,9 @@ def newParts = [
         // Proton 11.0-3, branch proton_11.0-3 at b89448be0
         "proton-11.0-3-arm64ec-21.wcp": ["proton11_21_wcp_sha256",
                 "https://github.com/The412Banner/proton-wine/releases/download/build-bionic-layers-20261222-v21/proton-11.0-3-arm64ec.wcp"],
+        // the Wine Mono both of them ask for, whichever build
+        "wine-mono-10.4.1-x86.tar.xz": ["wine_mono_10_4_1_sha256",
+                "https://github.com/wine-mono/wine-mono/releases/download/wine-mono-10.4.1/wine-mono-10.4.1-x86.tar.xz"],
 ]
 
 tasks.register("downloadNewParts") {

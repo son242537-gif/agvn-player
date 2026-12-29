@@ -32,6 +32,7 @@ public class AgvnNewPartsTest {
     static {
         SWITCHES.put("PROTON10", AgvnNewParts.PROTON10_21);
         SWITCHES.put("PROTON11", AgvnNewParts.PROTON11_21);
+        SWITCHES.put("MONO", AgvnNewParts.MONO_10_4_1);
     }
     private static final Pattern SWITCH = Pattern.compile("static final boolean (\\w+) = (?:true|false); // (\\S+)");
     @Rule public TemporaryFolder tmp = new TemporaryFolder();
@@ -95,6 +96,13 @@ public class AgvnNewPartsTest {
         assertEquals(AgvnNewParts.PROTON11 ? AgvnNewParts.PROTON11_21 : AgvnParts.PROTON11, AgvnWine11.PART);
         assertEquals(AgvnNewParts.PROTON11 ? 21 : 18, AgvnWine11.BUILDS.now);
         wine(AgvnNewParts.PROTON11_21, "Proton-11.0-3-arm64ec-21", 456L << 20, AgvnWine11.NEEDED_BYTES);
+    }
+
+    @Test
+    public void wineMonoIsTheVersionTheNewerWinesAskFor() throws Exception {
+        assertEquals("wine-mono-" + AgvnWineMono.NEWER + "-x86.tar.xz", AgvnNewParts.MONO_10_4_1.file);
+        long bytes = AgvnWineMonoTest.unpacked(here(AgvnNewParts.MONO_10_4_1), AgvnWineMono.NEWER);
+        assertTrue(bytes + " bytes: the room asked for", bytes <= AgvnWineMono.UNPACKED_BYTES);
     }
 
     /** Looks into {@code part}'s package, when it is on this PC: its name, and the room its files take. */

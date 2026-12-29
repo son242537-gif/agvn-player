@@ -45,7 +45,7 @@ final class AgvnWine10Fix {
      * ended as its movie began ({@link #MOVIE_CRASH}), a movie Proton 10 may read.
      */
     static AgvnFixes.Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding) {
-        if (AgvnWine10.newer(s.container) || AgvnWine10.failed(s)) return null;
+        if (AgvnWine10.newer(s.container) || AgvnWine10.failed(s) || AgvnWineMono.staysOnNine(s)) return null;
         boolean any = finding != null && (WINE_GONE.equals(finding.id()) || MOVIE_CRASH.equals(finding.id()));
         // an Unreal game with Electra's movies too: on Proton 9 they show with lines across them, and no way led it
         // to Proton 10 to see whether its newer sharing of textures plays them (POCO F8 Pro, 13/12/2026)

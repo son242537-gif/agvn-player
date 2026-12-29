@@ -58,9 +58,10 @@ Sau bản 0.1.148 app nhận được bản cũ và bản mới của một thà
 |---|---|---|---|
 | `PROTON10` | `proton-10.0-4-arm64ec-21.wcp` | 94 825 553 byte | `The412Banner/proton-wine`, bản phát hành `build-bionic-layers-20261222-v21`, tệp `proton-10.0-4-arm64ec.wcp` |
 | `PROTON11` | `proton-11.0-3-arm64ec-21.wcp` | 101 776 046 byte | cùng bản phát hành đó, tệp `proton-11.0-3-arm64ec.wcp` |
+| `MONO` | `wine-mono-10.4.1-x86.tar.xz` | 39 590 692 byte | `wine-mono/wine-mono`, bản phát hành `wine-mono-10.4.1`, tệp cùng tên |
 
 Địa chỉ đầy đủ nằm trong `app/agvn-wine.gradle` (`newParts`), SHA-256 trong `scripts/agvn/pins.txt` và `AgvnNewParts`. SHA-256
-lấy từ ghi chú phát hành và từ số GitHub tính cho tệp; hai nơi khớp nhau.
+lấy từ số GitHub tính cho tệp; với hai gói Proton, ghi chú phát hành ghi cùng số đó.
 
 **Thử và bật, mỗi lần một phần:**
 
@@ -115,6 +116,23 @@ Thử trên POCO, thêm vào danh sách trong [`proton-11.md`](./proton-11.md):
       là cách app mình vẽ; gói Proton 11.0-3 thì chưa ai thử.
 - [ ] Máy có trang nhớ 4 KB (gần như mọi máy hiện nay) và, nếu mượn được, máy trang nhớ 16 KB: game vào được.
 - [ ] FPS khi có và không có `WINE_FAST_YIELD=1` (xem [`proton-11.md`](./proton-11.md)).
+
+### Wine Mono 10.4.1, cho Proton 10 và Proton 11
+
+Game .NET (C#, Bakin, XNA) cần đúng bản Wine Mono mà Wine của nó tìm: Proton 9 tìm 9.3.1, Proton 10 và 11 tìm 10.4.1, ở mọi bản
+dựng nói trên. Bật `MONO` không cần bật `PROTON10` hay `PROTON11`. Khi bật: game .NET được mời sang Proton 10 và 11 như game
+khác, và lần mở đầu ở đó app hỏi tải tệp này rồi giải nén vào Wine đó. Tệp được giữ lại như bản 9.3.1. Dung lượng giải nén
+chưa đo, app tính bằng bản 9.3.1 (235 MB); `AgvnNewPartsTest` đo khi có tệp.
+
+Thử trên POCO, với hai game .NET 32-bit (một game Bakin, một game XNA hoặc WinForms):
+
+- [ ] Ở Proton 10: lần mở đầu màn hình khởi động ghi "Đang cài .NET cho game", game vào được, `su-kien.txt` có "Đã cài Wine
+      Mono 10.4.1 cho game cần .NET". Lần mở sau không cài lại. Bản phát hành thì hỏi tải "Wine Mono 10.4.1" trước; bản thử
+      có sẵn tệp thì không hỏi.
+- [ ] Cũng vậy ở Proton 11, và không hỏi tải lần nữa: tệp đã tải còn trên máy.
+- [ ] Cùng game đó ở Proton 9: chạy như cũ với bản 9.3.1, không hỏi gì.
+- [ ] Một chương trình .NET 64-bit, thứ chưa chạy được ở Proton 9 (`Could not load Mono into this process`): có chạy được ở
+      Proton 10 với bản này không. Được thì hộp "Wine chưa chạy được phần .NET của game" nên mời Wine mới.
 
 ## Việc anh Sơn cần làm trước khi bật
 

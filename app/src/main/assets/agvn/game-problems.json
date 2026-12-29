@@ -55,7 +55,7 @@
       "lines": ["Wine Mono is not installed"],
       "title": "Game cần .NET",
       "cause": "File chạy của game, hoặc chương trình nó mở, viết bằng .NET (C#). Wine cần bộ chạy .NET (Wine Mono) để mở nó, mà bản Wine game đang dùng chưa có bộ này. Nếu file đó chỉ là chương trình mở game và thư mục còn file chạy chính của game, nút \"Chạy file game chính\" mở thẳng file đó, không cần .NET. Nếu không có nút đó, bạn cũng có thể thêm lại game bằng file chạy chính: \"Thêm game\" → \"Chọn thư mục khác\", mở thư mục của game rồi chạm vào file đó.",
-      "fixes": ["exe-main", "wine-mono", "send-logs"] },
+      "fixes": ["exe-main", "wine-mono", "wine-old", "send-logs"] },
     { "id": "dotnet-load",
       "lines": ["Could not load Mono into this process", "mscoree\\.dll not found, IL-only binary"],
       "title": "Wine chưa chạy được phần .NET của game",

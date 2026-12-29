@@ -49,7 +49,7 @@ final class AgvnWine11Fix {
         boolean sound = finding != null && SOUND.equals(finding.id());
         boolean on10 = finding != null && TEXT.equals(finding.id())
                 ? AgvnWine10.ignoresLanguage(s.container.getWineVersion()) : AgvnWine10.runs(s.container);
-        if (!offered(on10, AgvnWine11.runs(s.container), AgvnWine11.failed(s), sound)) return null;
+        if (!offered(on10, AgvnWine11.runs(s.container), AgvnWine11.failed(s), sound) || AgvnWineMono.staysOnNine(s)) return null;
         return new AgvnFixes.Fix(ID, a.getString(R.string.agvn_fix_wine_11), null);
     }
 

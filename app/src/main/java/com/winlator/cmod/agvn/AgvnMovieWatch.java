@@ -130,9 +130,10 @@ public final class AgvnMovieWatch implements Callback<String> {
         Log.i(TAG, (ended ? "movie over, the game waits: " : "movie not decoded: ") + movie);
         Shortcut s = activity.agvnShortcut();
         boolean skip = s == null || !"0".equals(s.getExtra(EXTRA_SKIP));
-        boolean wine = s != null && !AgvnWine10.newer(s.container) && !AgvnWine10.failed(s);
+        boolean moves = s != null && !AgvnWineMono.staysOnNine(); // a .NET game would not run on another Wine
+        boolean wine = moves && !AgvnWine10.newer(s.container) && !AgvnWine10.failed(s);
         // on Proton 10 already: Proton 11's movie code is newer still (AgvnWine11), unless the game came back from it
-        boolean eleven = s != null && AgvnWine10.runs(s.container) && !AgvnWine11.failed(s);
+        boolean eleven = moves && AgvnWine10.runs(s.container) && !AgvnWine11.failed(s);
         int ten = ended ? R.string.agvn_nc_movie_over_wine10 : R.string.agvn_movie_wine10;
         String detail = (ended ? activity.getString(R.string.agvn_nc_movie_over_detail)
                 : activity.getString(R.string.agvn_movie_detail,
