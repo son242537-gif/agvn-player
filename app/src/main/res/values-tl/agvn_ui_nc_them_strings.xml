@@ -49,4 +49,7 @@
     <string name="agvn_nc_place_page_saves">Napalitan na ang folder. Sa Magaang Takbo, iniuugnay ng larong ito ang mga save sa pangalan ng folder. Kung hindi mo makita ang mga lumang save sa laro, ibalik sa \"%1$s\" ang pangalan ng folder, saka ituro ito ulit.</string>
     <string name="agvn_nc_place_twin">Mayroon nang \"%1$s\" sa library, na dating nasa:\n%2$s\n(hindi na ito makita ng app doon)\n\nAng kopyang idinadagdag mo ay nasa:\n%3$s\n\nKung ito pa rin ang larong iyon, i-tap ang \"Gamitin ang lumang entry\": mananatili ang mga key, graphics at lahat ng inayos mo. Kung ibang laro ito, i-tap ang \"Itago ang dalawa\".</string>
     <string name="agvn_nc_place_reuse">Gamitin ang lumang entry</string>
+    <string name="agvn_nc_exe_label">Executable</string>
+    <string name="agvn_nc_exe_change">Palitan ang executable</string>
+    <string name="agvn_nc_exe_own">%1$s (pinili ng app)</string>
 </resources>

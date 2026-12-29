@@ -49,4 +49,7 @@
     <string name="agvn_nc_place_page_saves">Folder sudah diganti. Dengan Mode Ringan, game ini menyimpan save menurut nama foldernya. Jika save lama tidak terlihat di game, ganti lagi nama foldernya menjadi \"%1$s\", lalu tunjukkan sekali lagi.</string>
     <string name="agvn_nc_place_twin">Pustaka sudah punya \"%1$s\", yang dulu tersimpan di:\n%2$s\n(sekarang aplikasi tidak menemukan game di sana)\n\nSalinan yang sedang ditambahkan ada di:\n%3$s\n\nJika masih game yang sama, ketuk \"Pakai entri lama\": tombol, grafik, dan semua yang Anda atur tetap sama. Jika game lain, ketuk \"Simpan keduanya\".</string>
     <string name="agvn_nc_place_reuse">Pakai entri lama</string>
+    <string name="agvn_nc_exe_label">File exe</string>
+    <string name="agvn_nc_exe_change">Ganti file exe</string>
+    <string name="agvn_nc_exe_own">%1$s (pilihan aplikasi)</string>
 </resources>

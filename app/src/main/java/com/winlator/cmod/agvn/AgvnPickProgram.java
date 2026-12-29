@@ -40,14 +40,18 @@ final class AgvnPickProgram {
             try {
                 AgvnImportEntry entry = file.isDirectory() ? null : AgvnImportEntry.forFile(a, file);
                 File dir = entry != null ? entry.dir : file;
-                String variant = entry != null ? entry.variant : null;
+                String variant = entry != null ? entry.variant : null, exe = entry != null ? entry.chosen : null;
                 // This card is updated, not a "name (2)" made beside it. The folder is written into it with the rest, once the
                 // player agrees: kept from a preview that was cancelled, "Thêm game" on that folder wrote its game over this card
                 AgvnLibraryIndex.Existing own = AgvnLibraryIndex.Existing.of(AgvnShortcutReload.of(s));
                 own.over = true;
+                // the card of the folder's own game starts what is picked, and stays the folder's: marked as that of an exe
+                // beside the game, the folder was listed as not added, and adding it wrote over this card
+                boolean whole = variant != null && !own.beside && GameExeResolver.isExe(variant) && AgvnExeChoice.oneGame(dir, entry.hasProfile);
                 a.runOnUiThread(() -> {
                     if (a.isFinishing() || a.isDestroyed()) return;
-                    AgvnImportDialog.preview(a, dir, variant, AgvnReimport.tier(own, DeviceTierManager.current(a)), own, onImported);
+                    AgvnImportDialog.preview(a, dir, whole ? null : variant, whole ? variant : exe,
+                            AgvnReimport.tier(own, DeviceTierManager.current(a)), own, onImported);
                 });
             } catch (RuntimeException e) {
                 Log.w("AGVN", "program not picked: " + file, e);

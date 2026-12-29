@@ -108,8 +108,11 @@ public final class AgvnMovedGame {
 
     /** Whether the game in {@code dir}, with program {@code exe}, is that of {@code s}, whose own is not where its card says. */
     static AgvnGameMark.Match match(Context ctx, Shortcut s, File dir, String exe) {
-        if (!exe.equalsIgnoreCase(program(s)) || AgvnGamePlace.of(s, false) == AgvnGamePlace.State.THERE) return AgvnGameMark.Match.OTHER;
-        return AgvnGameMark.compare(AgvnGameMark.noted(ctx, s), AgvnGameMark.of(dir, exe), exe, light(s));
+        String own = program(s);
+        // a card that starts another exe by the player's choice is that of the folder all the same
+        boolean has = exe.equalsIgnoreCase(own) || !s.getExtra(AgvnExeChoice.EXTRA_CHOSEN).isEmpty() && new File(dir, own).isFile();
+        if (!has || AgvnGamePlace.of(s, false) == AgvnGamePlace.State.THERE) return AgvnGameMark.Match.OTHER;
+        return AgvnGameMark.compare(AgvnGameMark.noted(ctx, s), AgvnGameMark.of(dir, own), own, light(s));
     }
 
     /** The card of {@code library} whose game surely is the one now in {@code dir}, under whatever name; or null. */

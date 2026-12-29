@@ -25,6 +25,8 @@ public final class AgvnLibraryIndex {
         final String tier;
         /** The card of an exe picked beside its folder's own game ({@link AgvnExeChoice#EXTRA_BESIDE}): not that game's. */
         boolean beside;
+        /** The exe it starts by the player's choice ({@link AgvnExeChoice#EXTRA_CHOSEN}); null: the app's own choice. */
+        String chosen;
         /** The player picked a game for this very card ({@link AgvnPickProgram}): it is written over, whatever it says now. */
         boolean over;
 
@@ -38,7 +40,13 @@ public final class AgvnLibraryIndex {
         static Existing of(Shortcut s) {
             Existing e = new Existing(s.container, s.name, s.getExtra(AgvnHtmlGame.EXTRA_RUNNER), s.getExtra(AgvnGameImporter.EXTRA_TIER));
             e.beside = !s.getExtra(AgvnExeChoice.EXTRA_BESIDE).isEmpty();
+            e.chosen = s.getExtra(AgvnExeChoice.EXTRA_CHOSEN, null);
             return e;
+        }
+
+        /** How it runs, as its card is written anew from {@code p}; null when that starts another exe, for which it is found again. */
+        String runner(AgvnProfile p) {
+            return AgvnExeChoice.same(chosen, p.chosen) ? runner : null;
         }
     }
 

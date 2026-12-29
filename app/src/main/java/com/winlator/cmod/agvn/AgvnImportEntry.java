@@ -35,6 +35,8 @@ public final class AgvnImportEntry {
     public final String key;
     /** A folder with an exe no rule recognises, listed apart ({@link AgvnGameScanner.Found#unsure}). */
     public boolean unsure;
+    /** What its card starts by the player's choice ({@link AgvnExeChoice#EXTRA_CHOSEN}), for "Cập nhật" to keep; else null. */
+    String chosen;
 
     AgvnImportEntry(File dir, String title, String detail, boolean hasProfile, File exe, GameExeResolver.Engine engine,
                     AgvnLibraryIndex.Existing existing, String variant) {
@@ -63,6 +65,7 @@ public final class AgvnImportEntry {
             AgvnImportEntry shown = new AgvnImportEntry(row.dir, row.title, unsure + " · " + place(ctx, dir),
                     row.hasProfile, row.exe, row.engine, row.existing, row.variant);
             shown.unsure = true;
+            shown.chosen = row.chosen;
             out.add(shown);
         }
         Collections.sort(out, (a, b) -> {
@@ -131,7 +134,9 @@ public final class AgvnImportEntry {
         if (picked != null && GameExeResolver.neverAGame(picked) && exe != null && games.size() <= 1) picked = exe;
         if (picked != null) {
             String variant = variantOf(dir, picked, exe, engine, hasProfile, games.size());
-            rows.add(row(dir, title, detail, hasProfile, picked, engine, variant, library));
+            AgvnImportEntry row = row(dir, title, detail, hasProfile, picked, engine, variant, library);
+            if (!picked.equalsIgnoreCase(row.chosen)) row.chosen = null; // the exe picked now counts, not the one chosen before
+            rows.add(row);
         } else if (games.size() > 1) {
             for (String game : games) rows.add(row(dir, title, detail, false, game, engine, game, library));
         } else {
@@ -142,9 +147,14 @@ public final class AgvnImportEntry {
 
     private static AgvnImportEntry row(File dir, String title, String detail, boolean hasProfile, String exe,
                                        GameExeResolver.Engine engine, String variant, AgvnLibraryIndex library) {
+        AgvnLibraryIndex.Existing existing = library.find(dir, variant);
+        // the folder's own card starts this exe by the player's choice: it is no game of its own
+        if (existing != null && existing.chosen != null) variant = null;
         String shown = variant != null ? AgvnGameTitle.ofExe(dir, title, variant) : title;
-        return new AgvnImportEntry(dir, shown, detail, hasProfile, exe != null ? new File(dir, exe) : null, engine,
-                library.find(dir, variant), variant);
+        AgvnImportEntry row = new AgvnImportEntry(dir, shown, detail, hasProfile, exe != null ? new File(dir, exe) : null, engine,
+                existing, variant);
+        if (existing != null) row.chosen = existing.chosen;
+        return row;
     }
 
     /**

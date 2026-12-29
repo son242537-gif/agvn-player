@@ -49,4 +49,7 @@
     <string name="agvn_nc_place_page_saves">The folder was changed. On Lite Run this game keeps its saves by the name of its folder. If you do not see your old saves in the game, rename the folder back to \"%1$s\" and find it once more.</string>
     <string name="agvn_nc_place_twin">The library already has \"%1$s\", which was stored in:\n%2$s\n(the app does not find the game there now)\n\nThe copy you are adding is in:\n%3$s\n\nIf it is still that game, tap \"Use the old entry\": its keys, graphics and all you set stay. If it is another game, tap \"Keep both\".</string>
     <string name="agvn_nc_place_reuse">Use the old entry</string>
+    <string name="agvn_nc_exe_label">Game file</string>
+    <string name="agvn_nc_exe_change">Change the game file</string>
+    <string name="agvn_nc_exe_own">%1$s (picked by the app)</string>
 </resources>

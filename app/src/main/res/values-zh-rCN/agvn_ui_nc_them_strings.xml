@@ -49,4 +49,7 @@
     <string name="agvn_nc_place_page_saves">文件夹已更换。用轻量运行时，这个游戏按文件夹名称保存存档。如果进游戏后看不到旧存档，请把文件夹改回“%1$s”，再重新指定一次。</string>
     <string name="agvn_nc_place_twin">游戏库里已有“%1$s”，原先位于：\n%2$s\n（现在应用在那里找不到游戏）\n\n你正在添加的这份位于：\n%3$s\n\n如果还是同一个游戏，请点“沿用旧条目”：按键、画面和你调过的设置都会保留。如果是别的游戏，请点“两份都保留”。</string>
     <string name="agvn_nc_place_reuse">沿用旧条目</string>
+    <string name="agvn_nc_exe_label">启动文件</string>
+    <string name="agvn_nc_exe_change">更换启动文件</string>
+    <string name="agvn_nc_exe_own">%1$s（应用选择）</string>
 </resources>

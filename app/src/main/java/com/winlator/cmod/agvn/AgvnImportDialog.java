@@ -74,18 +74,19 @@ public final class AgvnImportDialog {
     /** The preview of {@code entry}, at its own strength when the library has it ({@link AgvnReimport#tier}). */
     static void preview(MainActivity activity, AgvnImportEntry entry, Runnable onImported) {
         DeviceTier tier = AgvnReimport.tier(entry.existing, DeviceTierManager.current(activity));
-        preview(activity, entry.dir, entry.variant, tier, entry.existing, onImported);
+        preview(activity, entry.dir, entry.variant, entry.chosen, tier, entry.existing, onImported);
     }
 
     /**
      * Settings preview for one game ({@code variant}: its exe when the folder holds several games or it was picked by
-     * hand, else null); {@code onImported} runs after a successful import.
+     * hand, else null; {@code exe}: the one the player has the folder's own game start with, null for the app's choice);
+     * {@code onImported} runs after a successful import.
      */
-    static void preview(MainActivity activity, File gameDir, String variant, DeviceTier tier,
+    static void preview(MainActivity activity, File gameDir, String variant, String exe, DeviceTier tier,
                         AgvnLibraryIndex.Existing existing, Runnable onImported) {
         AgvnGameImporter.Candidate candidate;
         try {
-            candidate = AgvnGameImporter.load(gameDir, AgvnProfileCatalog.get(activity), variant);
+            candidate = AgvnGameImporter.load(gameDir, AgvnProfileCatalog.get(activity), variant, exe);
         } catch (AgvnProfileException e) {
             showError(activity, activity.getString(R.string.agvn_import_error_title), e.getMessage());
             return;
@@ -103,7 +104,7 @@ public final class AgvnImportDialog {
         msg.append(screen != null && !screen.equals(eff.resolution) ? activity.getString(R.string.agvn_import_preview_game_size, screen)
                 : activity.getString(R.string.agvn_import_preview_resolution, screen != null ? screen : activity.getString(R.string.agvn_default_value))).append('\n');
         msg.append(activity.getString(R.string.agvn_import_preview_controls, activity.getString(AgvnLayouts.labelRes(AgvnLayouts.kindFor(p, candidate.engine))))).append('\n');
-        if (AgvnRunMode.atImport(p, candidate.engine, gameDir, new File(gameDir, candidate.exe), existing != null ? existing.runner : null) != null)
+        if (AgvnRunMode.atImport(p, candidate.engine, gameDir, new File(gameDir, candidate.exe), existing != null ? existing.runner(p) : null) != null)
             msg.append(activity.getString(R.string.agvn_import_preview_html)).append('\n');
         else if (AgvnRenpyNewer.needsWindows(gameDir))
             msg.append(activity.getString(R.string.agvn_nc_renpy_newer)).append('\n');
@@ -124,9 +125,10 @@ public final class AgvnImportDialog {
                         (d, w) -> AgvnImportTwin.ask(activity, candidate, existing, onImported, () -> doImport(activity, candidate, tier, existing, onImported)))
                 .setNeutralButton(activity.getString(R.string.agvn_import_change_tier, DeviceTierManager.label(activity, tier)), (d, w) ->
                         AgvnTierDialog.choose(activity, activity.getString(R.string.agvn_tier_for_game), tier.ordinal() + 1,
-                                chosen -> preview(activity, gameDir, variant, chosen != null ? chosen : DeviceTierManager.detect(activity), existing, onImported)))
+                                chosen -> preview(activity, gameDir, variant, exe, chosen != null ? chosen : DeviceTierManager.detect(activity), existing, onImported)))
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();
+        AgvnExePick.offer(activity, candidate, shown, other -> preview(activity, gameDir, null, other, tier, existing, onImported));
         // a guess whether the phone can run it; a player who has the game already knows better
         if (existing == null) AgvnGameFit.tell(activity, candidate, shown, msg.toString().trim());
     }

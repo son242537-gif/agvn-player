@@ -49,6 +49,7 @@ final class AgvnGamePlace {
 
     /** True when this start takes the program that the game's profile, changed since, names instead ({@link AgvnProfileExe}). */
     private static boolean profileStarts(Shortcut s, File dir) {
+        if (!AgvnProfileExe.heard(s.getExtra(AgvnGameImporter.EXTRA_ENGINE), s.getExtra(AgvnExeChoice.EXTRA_CHOSEN))) return false;
         File file = AgvnProfileEnv.edited(new File(dir, AgvnProfile.FILE_NAME), new File(s.getExtra(AgvnGameImporter.EXTRA_PROFILE_PATH)));
         AgvnProfile p = file != null ? AgvnProfileMend.read(FileUtils.readString(file), null, new HashMap<>()) : null;
         String name = p != null ? AgvnProfileExe.follow(p.exe, dir, AgvnGameVersions.exeOf(s)) : null;
