@@ -48,4 +48,15 @@ public class AgvnNoNetworkTest {
         assertEquals("a.so", AgvnNoNetwork.preload("1", "a.so", tmp.getRoot().getPath(), env));
         assertTrue(AgvnNoNetwork.takeNote().contains("KHÔNG chặn được"));
     }
+
+    /** The session's log is open before Wine's libraries are known: these two lines were never written (30/12/2026). */
+    @Test
+    public void theNoteIsToldOnceTheLibrariesAreKnown() throws IOException {
+        String start = new String(java.nio.file.Files.readAllBytes(new File("src/main/java/com/winlator/cmod/xenvironment/"
+                + "components/GuestProgramLauncherComponent.java").toPath()), java.nio.charset.StandardCharsets.UTF_8);
+        int told = start.indexOf("AgvnSessionLog.preloaded()");
+        assertTrue(told > start.indexOf("AgvnNoNetwork.preload(") && told > start.indexOf("AgvnWineLinks.preload("));
+        assertTrue(told < start.indexOf("AgvnSilentStart.starts("));
+        assertEquals("no other start", told, start.lastIndexOf("AgvnSessionLog.preloaded()"));
+    }
 }

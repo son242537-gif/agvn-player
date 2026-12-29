@@ -133,6 +133,7 @@ public final class AgvnSlowWatch {
                 AgvnSlowBar.ask(activity, shortcut, TILER_PROBLEM, params(window), exitGame);
                 return;
             }
+            if (AgvnSessionTrack.seconds(System.currentTimeMillis()) < AgvnEvidence.GOOD_AFTER_S) AgvnDx12.look(); // a game may load it after its splash
             AgvnBox64Spin.sampled(shortcut, window); // for the black-screen bar
             AgvnStartHang.sampled(activity, shortcut, window.get(window.size() - 1)); // a start that stands still
             AgvnGoodParts.polled(activity, shortcut); // or one that shows its picture
