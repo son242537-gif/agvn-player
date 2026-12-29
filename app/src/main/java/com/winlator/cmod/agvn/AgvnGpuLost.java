@@ -74,8 +74,7 @@ final class AgvnGpuLost {
 
     /** For the bar of a black screen: the older DXVK, when it was not tried yet; else null, and the bar's own offers come. */
     static AgvnFixes.Fix blackFix(Activity a, Shortcut s, Properties state, boolean lost) {
-        if (!lost || !on(AgvnDeviceFacts.gpu(a)) || AgvnFixes.dxvkVersion(s).startsWith("1.")
-                || AgvnGoodConfig.tried(state).contains(FIX)) return null;
+        if (!lost || !on(AgvnDeviceFacts.gpu(a)) || AgvnFixes.dxvkVersion(s).startsWith("1.")) return null;
         return AgvnFailedFix.untried(state, AgvnFixes.make(a, s, null, state, FIX), AgvnUpdater.installedCode(a));
     }
 }
