@@ -84,6 +84,8 @@ final class AgvnLightMenu {
         hud = switchRow("📊", R.string.agvn_light_hud, (b, on) -> { if (!filling) tools.setHud(on); });
         clock = switchRow("🕒", R.string.agvn_nc_clock, (b, on) -> { if (!filling) tools.clock.set(on); });
         row("🔒", R.string.agvn_nc_lock, TEXT, () -> after(() -> AgvnTouchLock.lock(a)));
+        if (tools.host.canFloat() && AgvnSmallWindow.has(a))
+            row("⧉", R.string.agvn_ui_layout_floating_window, TEXT, () -> after(() -> AgvnSmallWindow.enter(tools)));
         cool = tools.cool == null ? null : switchRow("❄", R.string.agvn_nc_cool, (b, on) -> { if (!filling) tools.cool.set(on); });
         row("📷", R.string.agvn_nc_shot, TEXT, () -> after(() -> AgvnShot.take(a))).setOnLongClickListener(v -> {
             after(() -> AgvnShot.askWhere(a, null));

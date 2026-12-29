@@ -44,6 +44,8 @@ Cần một game Unity đã chơi được, có phim, có thanh trượt (âm l�
 7. Bật "Toàn màn hình cho mọi game", mở mỗi loại một game: kín màn hình, nút ở mép phải và mép dưới vẫn trúng.
 8. Một game Windows 2D đời cũ (không dùng DirectX 9 trở lên hay OpenGL), bật HUD: có số FPS. Chọn HUD "Cổ điển", thoát,
    mở lại: HUD vẫn hiện.
+9. "Cửa sổ nổi": ô nhỏ chỉ có hình game, không phím, không HUD, tiếng vẫn chạy. Tắt rồi mở màn hình: game chạy tiếp. Đóng
+   ô nhỏ: hết tiếng. Phóng to lại: phím và HUD về đủ.
 
 ## 2. "Tự sửa lỗi" từ đầu tới cuối
 
@@ -74,6 +76,8 @@ Cần một game MV, một game MZ. Phần vẽ bản đồ viết lại từ b�
 3. Chạm vào dải giữa màn hình trúng như chỗ khác. Nhạc và tốc độ đi lại như trên PC.
 4. Làm lại bước 1 trên một máy Mali, là loại máy từng có đường kẻ.
 5. Bật HUD, kéo sang góc khác, thoát, mở lại: HUD ở góc đó, xoay dọc cũng vậy. Chạm nhanh vào HUD: game nhận cú chạm.
+6. "Cửa sổ nổi": game chạy tiếp trong ô nhỏ, chỉ có hình. Tắt rồi mở màn hình: vẫn chạy. Đóng ô nhỏ: hết tiếng. Lúc còn ô
+   nhỏ mà mở game khác trong app: game trước ra lại, có một dòng báo.
 
 ## 5. Ren'Py 8 và 7 ("Chạy nhẹ")
 
@@ -84,6 +88,8 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 3. "Đồ họa" ở Thấp: thư mục `game` có `zz_agvn_mem.rpy`. Kéo lên Cao, mở lại: tệp đó mất.
 4. Game dừng vì lỗi script, thoát ra: thư viện hỏi "Game báo lỗi khi Chạy nhẹ" và có nút "Chạy bằng Windows".
 5. Game chậm: bấm cách sửa trên thanh, "Mở lại game ngay": game tự mở lại và chơi được.
+6. "Cửa sổ nổi" ở một game Ren'Py 8 và một game Ren'Py 7, các bước như bước 6 của lượt 4. Phóng to lại: chữ và hình nét như
+   cũ. Sau đó "Chạy bằng Windows": game mở bằng Windows, không bị báo "Game trước vẫn đang chạy".
 
 ## 6. RPG Maker XP, VX, VX Ace, 2000, 2003 ("Chạy nhẹ")
 

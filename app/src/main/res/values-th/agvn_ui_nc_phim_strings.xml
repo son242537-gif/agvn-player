@@ -95,4 +95,6 @@
     <string name="agvn_nc_lock_how">ล็อกการสัมผัสอยู่ กดค้างตรงนี้เพื่อปลดล็อก</string>
     <string name="agvn_nc_lock_keep">กดค้างต่ออีกนิด…</string>
     <string name="agvn_nc_lock_off">ปลดล็อกการสัมผัสแล้ว</string>
+    <string name="agvn_nc_float_no">โทรศัพท์ไม่อนุญาตให้เปิดหน้าต่างลอย เข้าการตั้งค่าของโทรศัพท์ หา AGVN Player อนุญาต \"การแสดงภาพซ้อนภาพ\" แล้วลองอีกครั้ง</string>
+    <string name="agvn_nc_float_busy">เกมก่อนหน้ายังทำงานอยู่ ออกจากเกมนั้นก่อน แล้วค่อยเปิดเกมนี้</string>
 </resources>

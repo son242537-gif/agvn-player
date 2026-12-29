@@ -125,6 +125,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
             return false;
         }
 
+        /** True for a runner whose game goes on in Android's small window ({@link AgvnSmallWindow}). */
+        default boolean canFloat() {
+            return false;
+        }
+
         /** Tells how wide the game's picture is for its height; 0 while it has none, or none with a shape of its own. */
         default void askPicture(Consumer<Float> told) {}
     }

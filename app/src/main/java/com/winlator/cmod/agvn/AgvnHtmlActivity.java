@@ -56,6 +56,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     private AgvnHtmlStore store;
     /** "Chạy bằng Windows" was picked: the Wine game now owns the keep-alive notification. */
     private boolean toWindows;
+    /** The page waits ({@link #pause}). */
+    private boolean paused;
     AgvnLightTools tools;
     /** "Đang nạp game…" until the game shows something, and "Nạp lại game". */
     AgvnHtmlLoading loading;
@@ -300,7 +302,10 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     void switchToWindows() {
         Intent intent = AgvnHtmlGame.toWindows(this, EXTRA_INDEX_PATH);
         toWindows = intent != null;
-        if (intent != null) startActivity(intent);
+        if (intent != null) {
+            AgvnLightSession.ended(this); // before it starts there: AgvnSmallWindow.busy
+            startActivity(intent);
+        }
         finish();
     }
 
@@ -322,7 +327,27 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         super.onPause();
         if (tools != null) tools.onPause();
         if (resume != null) resume.watch(false);
-        pause(true);
+        if (!isInPictureInPictureMode()) pause(true); // "Cửa sổ nổi" plays on
+    }
+
+    /** The small window was closed, or the screen went off with it: onPause was long before. */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (!paused) pause(true); // the timers are those of every page here, of a game just started too
+    }
+
+    /** The screen is on again and the game still in the small window: no onResume comes. */
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (isInPictureInPictureMode()) pause(false);
+    }
+
+    @Override
+    public void onPictureInPictureModeChanged(boolean in, android.content.res.Configuration now) {
+        super.onPictureInPictureModeChanged(in, now);
+        AgvnSmallWindow.changed(this, in);
     }
 
     @Override
@@ -333,9 +358,13 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         if (resume != null) resume.watch(true);
     }
 
-    /** While the app is left and behind the menu the page waits: no frames, no timers, its last picture stays. */
+    /**
+     * While the app is left, but for the small window, and behind the menu the page waits: no frames, no timers, its
+     * last picture stays.
+     */
     void pause(boolean on) {
         if (webView == null) return;
+        paused = on;
         if (on) {
             webView.onPause();
             webView.pauseTimers();

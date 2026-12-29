@@ -95,4 +95,6 @@
     <string name="agvn_nc_lock_how">Touch is locked. Hold your finger here to unlock</string>
     <string name="agvn_nc_lock_keep">Keep holding…</string>
     <string name="agvn_nc_lock_off">Touch is unlocked</string>
+    <string name="agvn_nc_float_no">Your phone did not allow the floating window. In your phone\'s Settings, find AGVN Player, allow \"Picture-in-picture\", then try again.</string>
+    <string name="agvn_nc_float_busy">Your last game is still running. Quit it, then open this one.</string>
 </resources>

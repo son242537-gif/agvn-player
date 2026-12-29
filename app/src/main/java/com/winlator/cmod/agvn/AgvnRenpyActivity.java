@@ -197,6 +197,13 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         if (tools != null) tools.onResume();
     }
 
+    /** SDL stops the game in onStop, not in onPause: in "Cửa sổ nổi" it plays on. */
+    @Override
+    public void onPictureInPictureModeChanged(boolean in, Configuration now) {
+        super.onPictureInPictureModeChanged(in, now);
+        AgvnSmallWindow.changed(this, in);
+    }
+
     @Override
     protected void onWebPageRefused() {
         Toast.makeText(this, R.string.agvn_renpy_no_web, Toast.LENGTH_SHORT).show();
@@ -234,7 +241,10 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
     /** "Chạy bằng Windows": the shortcut remembers Wine and the game starts there; this process ends. */
     void switchToWindows() {
         Intent intent = AgvnHtmlGame.toWindows(this, EXTRA_GAME_DIR);
-        if (intent != null) startActivity(intent);
+        if (intent != null) {
+            AgvnLightSession.ended(this); // before it starts there: AgvnSmallWindow.busy
+            startActivity(intent);
+        }
         end();
     }
 

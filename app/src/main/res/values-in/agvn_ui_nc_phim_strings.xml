@@ -95,4 +95,6 @@
     <string name="agvn_nc_lock_how">Sentuhan terkunci. Tahan jari di sini untuk membuka</string>
     <string name="agvn_nc_lock_keep">Tahan sebentar lagi…</string>
     <string name="agvn_nc_lock_off">Kunci sentuhan dibuka</string>
+    <string name="agvn_nc_float_no">Ponsel tidak mengizinkan jendela mengambang. Buka Setelan ponsel, cari AGVN Player, izinkan \"Picture-in-picture\", lalu coba lagi.</string>
+    <string name="agvn_nc_float_busy">Game sebelumnya masih berjalan. Keluar dari game itu, lalu buka game ini.</string>
 </resources>

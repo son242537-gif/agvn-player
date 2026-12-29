@@ -82,6 +82,7 @@ public final class AgvnHtmlGame {
         Intent from = activity.getIntent();
         String path = from != null ? from.getStringExtra("shortcut_path") : null;
         if (path == null || path.isEmpty()) return false;
+        if (AgvnSmallWindow.busy(activity)) return true;
         Map<String, String> extras = readExtras(new File(path));
         AgvnLightRecheck.atStart(activity, from, extras); // a Ren'Py 8 or RPG Maker game that suits Chạy nhẹ only now
         AgvnFullscreen.forLight(activity, from, extras); // each runner's intent copies it from "from"

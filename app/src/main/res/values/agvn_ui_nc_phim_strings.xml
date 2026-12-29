@@ -95,4 +95,6 @@
     <string name="agvn_nc_lock_how">Đang khóa chạm. Giữ ngón tay ở đây để mở</string>
     <string name="agvn_nc_lock_keep">Cứ giữ thêm chút nữa…</string>
     <string name="agvn_nc_lock_off">Đã mở khóa chạm</string>
+    <string name="agvn_nc_float_no">Máy không cho mở cửa sổ nổi. Bạn vào Cài đặt của máy, tìm AGVN Player, cho phép \"Hình trong hình\" rồi thử lại.</string>
+    <string name="agvn_nc_float_busy">Game trước vẫn đang chạy. Bạn thoát game đó rồi mở game này.</string>
 </resources>

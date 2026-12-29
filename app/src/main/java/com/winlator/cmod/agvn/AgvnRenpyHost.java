@@ -53,6 +53,11 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
         return true;
     }
 
+    @Override
+    public boolean canFloat() {
+        return true;
+    }
+
     /** 4:3, the highest a game has: a wider one has all of the width in it too. One stretched over it gets a PC's 16:9. */
     @Override
     public void askPicture(Consumer<Float> told) {

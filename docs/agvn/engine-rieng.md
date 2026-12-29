@@ -73,6 +73,10 @@ Anh Sơn quyết định ngày 02/10/2026:
     Windows có cả hai trong menu bên, mục màn hình, dưới "Phóng to bằng hai ngón". Cũng từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có của engine: "Chữ và giọng đọc"
     (Ren'Py, đợt 1), "Kiểu phóng to hình" (RPG Maker XP/VX/VX Ace, đợt 3), "Cài đặt của game (tiếng Anh)" (RPG Maker
     2000/2003, đợt 5).
+    - "Cửa sổ nổi" (29/12/2026, `AgvnSmallWindow`; chỉ game web và Ren'Py, game Windows đã có trong menu bên): game chạy
+      tiếp trong ô nhỏ của Android, chỉ còn hình game, không vẽ phím, thanh, HUD. Chỉ vào khi người chơi bấm. Đóng ô nhỏ
+      hay tắt màn hình thì game dừng, cả game Windows. Ô nhỏ còn mở mà mở game khác: app đưa game trước ra lại và báo một
+      dòng, vì mỗi engine chỉ chạy được một game một lúc.
   - **"Đang nạp game…" và "Nạp lại game"** (game HTML, 29/12/2026; `AgvnHtmlLoading`, `html-loading.js`): game nặng màn
     hình đen rất lâu, người chơi tưởng treo. Quá 1,2 giây mà game chưa hiện gì thì cuối màn hình có dòng "Đang nạp
     game…", quá 20 giây thì dòng đó chỉ thêm nút "Nạp lại game". Dòng tự mất khi game hiện hình đầu tiên (MV/MZ: cảnh

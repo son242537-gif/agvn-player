@@ -8,11 +8,8 @@ import android.app.Activity;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
-import android.app.PictureInPictureParams;
-import android.graphics.Rect;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
-import android.util.Rational;
 import android.util.TypedValue;
 import android.content.Context;
 import android.content.Intent;
@@ -915,15 +912,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 () -> agvnStartup != null && agvnStartup.starting()); // AGVN
         agvnLoadingHint.start();
         if (agvnStatus != null) agvnStatus.followDebugSetting(preferences.getBoolean("enable_wine_debug", false)); // AGVN
-        if (!isInPictureInPictureMode()) {
-            agvnAway = false; // AGVN: a game that loaded on while away (agvn/AgvnLoadAway) has nothing to stop
-            com.winlator.cmod.agvn.AgvnLoadAway.back();
-            agvnRest(false);
-            if (!isPaused) { // AGVN: a game the player stopped with ⏸ stays stopped until ⏸ again, as its button says
-                com.winlator.cmod.agvn.AgvnGamePause.resumed(); // AGVN: the time away is not the game's
-                ProcessHelper.resumeAllWineProcesses();
-            }
-        }
+        if (!isInPictureInPictureMode()) agvnReturn();
     }
 
     @Override
@@ -936,44 +925,66 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (agvnLoadingHint != null) agvnLoadingHint.stop(); // AGVN
         super.onPause();
 
-        if (!isInPictureInPictureMode()) {
-            // AGVN: a game asked to close goes on until it has (agvn/AgvnGracefulExit): stopped, it could not save
-            boolean ending = isFinishing() || exiting.get(), closing = agvnClosing && !ending;
-            if (environment != null) {
-                if (!closing) environment.onPause();
-                xServerView.onPause();
-            }
+        if (!isInPictureInPictureMode()) agvnLeave();
+    }
 
-            agvnAway = true; // AGVN: a game still starting loads on, and stops once it is up (agvn/AgvnLoadAway)
-            if (ending || !closing && !com.winlator.cmod.agvn.AgvnLoadAway.keepLoading(
-                    agvnStartup != null && agvnStartup.starting(), () -> runOnUiThread(this::agvnPauseAway))) {
-                if (!ending) com.winlator.cmod.agvn.AgvnGamePause.paused(true); // AGVN
-                ProcessHelper.pauseAllWineProcesses();
-                if (!ending) agvnRest(true);
-            }
+    /** AGVN: the small window was closed, or the screen went off with it: the game ran on unseen, with its sound. */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (!agvnAway) agvnLeave();
+    }
+
+    /** AGVN: the screen is on again and the game still in the small window: no onResume comes. */
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (!agvnAway || !isInPictureInPictureMode()) return;
+        if (environment != null) {
+            xServerView.onResume();
+            environment.onResume();
+        }
+        agvnReturn();
+    }
+
+    /** AGVN: the game leaves the screen: it stops. */
+    private void agvnLeave() {
+        // AGVN: a game asked to close goes on until it has (agvn/AgvnGracefulExit): stopped, it could not save
+        boolean ending = isFinishing() || exiting.get(), closing = agvnClosing && !ending;
+        if (environment != null) {
+            if (!closing) environment.onPause();
+            xServerView.onPause();
+        }
+
+        agvnAway = true; // AGVN: a game still starting loads on, and stops once it is up (agvn/AgvnLoadAway)
+        if (ending || !closing && !com.winlator.cmod.agvn.AgvnLoadAway.keepLoading(
+                agvnStartup != null && agvnStartup.starting(), () -> runOnUiThread(this::agvnPauseAway))) {
+            if (!ending) com.winlator.cmod.agvn.AgvnGamePause.paused(true); // AGVN
+            ProcessHelper.pauseAllWineProcesses();
+            if (!ending) agvnRest(true);
+        }
+    }
+
+    /** AGVN: the game is on the screen again and goes on. */
+    private void agvnReturn() {
+        agvnAway = false; // AGVN: a game that loaded on while away (agvn/AgvnLoadAway) has nothing to stop
+        com.winlator.cmod.agvn.AgvnLoadAway.back();
+        agvnRest(false);
+        if (!isPaused) { // AGVN: a game the player stopped with ⏸ stays stopped until ⏸ again, as its button says
+            com.winlator.cmod.agvn.AgvnGamePause.resumed(); // AGVN: the time away is not the game's
+            ProcessHelper.resumeAllWineProcesses();
         }
     }
 
     private void enterPipMode() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
-        int w = xServer.screenInfo.width;
-        int h = xServer.screenInfo.height;
-        PictureInPictureParams.Builder builder = new PictureInPictureParams.Builder()
-                .setAspectRatio(new Rational(w, h));
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && xServerView != null) {
-            int[] loc = new int[2];
-            xServerView.getLocationOnScreen(loc);
-            Rect hint = new Rect(loc[0], loc[1],
-                    loc[0] + xServerView.getWidth(), loc[1] + xServerView.getHeight());
-            builder.setSourceRectHint(hint);
-        }
-        enterPictureInPictureMode(builder.build());
+        com.winlator.cmod.agvn.AgvnSmallWindow.enter(this, xServerView, xServer.screenInfo.width, xServer.screenInfo.height); // AGVN
     }
 
     @Override
     public void onPictureInPictureModeChanged(boolean isInPictureInPictureMode,
             Configuration newConfig) {
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig);
+        com.winlator.cmod.agvn.AgvnSmallWindow.changed(this, isInPictureInPictureMode); // AGVN: the game's picture alone
         if (xServerView == null) return;
         xServerView.setPipMode(isInPictureInPictureMode);
         if (!isInPictureInPictureMode) {
@@ -2440,7 +2451,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
     /** AGVN: the game that loaded on while the player was away is up, and the player is still away: it stops now. */
     private void agvnPauseAway() {
-        if (!agvnAway || isFinishing() || exiting.get() || isInPictureInPictureMode()) return;
+        if (!agvnAway || isFinishing() || exiting.get()) return;
         com.winlator.cmod.agvn.AgvnGamePause.paused(true);
         ProcessHelper.pauseAllWineProcesses();
         agvnRest(true);

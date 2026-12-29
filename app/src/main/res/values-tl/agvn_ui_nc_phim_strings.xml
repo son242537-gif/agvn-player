@@ -95,4 +95,6 @@
     <string name="agvn_nc_lock_how">Naka-lock ang pagpindot. Idiin ang daliri dito para i-unlock</string>
     <string name="agvn_nc_lock_keep">Idiin mo pa nang kaunti…</string>
     <string name="agvn_nc_lock_off">Naka-unlock na ang pagpindot</string>
+    <string name="agvn_nc_float_no">Hindi pinayagan ng phone ang floating window. Sa Settings ng phone, hanapin ang AGVN Player, payagan ang \"Picture-in-picture\", tapos subukan ulit.</string>
+    <string name="agvn_nc_float_busy">Tumatakbo pa ang nakaraang laro. Lumabas muna doon, tapos buksan ang larong ito.</string>
 </resources>

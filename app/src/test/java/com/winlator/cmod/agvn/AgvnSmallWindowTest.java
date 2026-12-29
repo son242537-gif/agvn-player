@@ -1,0 +1,47 @@
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+package com.winlator.cmod.agvn;
+
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+
+import org.junit.Test;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
+
+import java.io.File;
+import java.util.Set;
+import java.util.TreeSet;
+
+import javax.xml.parsers.DocumentBuilderFactory;
+
+/** "Cửa sổ nổi": the shape Android takes, and which screens may go into it. */
+public class AgvnSmallWindowTest {
+    @Test
+    public void aGamesOwnShapeIsKept() {
+        assertArrayEquals(new int[]{1280, 720}, AgvnSmallWindow.shape(1280, 720));
+        assertArrayEquals(new int[]{640, 480}, AgvnSmallWindow.shape(640, 480));
+        assertArrayEquals(new int[]{239, 100}, AgvnSmallWindow.shape(239, 100));
+    }
+
+    @Test
+    public void aShapeAndroidRefusesIsTheNearestItTakes() {
+        assertArrayEquals(new int[]{239, 100}, AgvnSmallWindow.shape(2560, 1066));
+        assertArrayEquals(new int[]{239, 100}, AgvnSmallWindow.shape(3000, 1000));
+        assertArrayEquals(new int[]{100, 239}, AgvnSmallWindow.shape(400, 1000));
+        assertArrayEquals(new int[]{16, 9}, AgvnSmallWindow.shape(0, 0));
+    }
+
+    /** Android throws at a screen that asks for the window without this. */
+    @Test
+    public void theScreensThatOfferItMayGoIntoIt() throws Exception {
+        NodeList screens = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+                .parse(new File("src/main/AndroidManifest.xml")).getElementsByTagName("activity");
+        Set<String> may = new TreeSet<>();
+        for (int i = 0; i < screens.getLength(); i++) {
+            Element screen = (Element) screens.item(i);
+            String name = screen.getAttribute("android:name");
+            if ("true".equals(screen.getAttribute("android:supportsPictureInPicture"))) may.add(name.substring(name.lastIndexOf('.') + 1));
+        }
+        assertEquals("[AgvnHtmlActivity, AgvnRenpy7Activity, AgvnRenpyActivity, XServerDisplayActivity]", may.toString());
+    }
+}
