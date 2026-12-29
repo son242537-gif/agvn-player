@@ -25,8 +25,6 @@ import java.util.Map;
 final class AgvnSavePrefs {
     /** The end of the name of user.reg as it was before the last {@link #write}. */
     static final String BEFORE = ".agvn-before";
-    /** From 1601, where the times in the registry start, to 1970. */
-    private static final long TO_1970_MS = 11_644_473_600_000L;
 
     private AgvnSavePrefs() {}
 
@@ -61,24 +59,24 @@ final class AgvnSavePrefs {
     /** As {@link #time}, but as a file's time. */
     static long written(File userReg, String key) throws IOException {
         long time = time(userReg, key);
-        return time > 0 ? time / 10_000 - TO_1970_MS : 0;
+        return time > 0 ? time / 10_000 - AgvnRegText.TO_1970_MS : 0;
     }
 
     /** Writes {@code lines} (as {@link #read} returns them) under {@code key}; returns how many values were written. */
     static int write(File userReg, String key, List<String> lines) throws IOException {
         Map<String, String> values = new LinkedHashMap<>();
-        for (String line : lines) if (name(line) != null) values.put(name(line), ascii(line));
+        for (String line : lines) if (name(line) != null) values.put(name(line), AgvnRegText.ascii(line));
         int written = values.size();
         List<String> reg = lines(userReg, key), now = new ArrayList<>();
         if (written == 0 || !reg.get(0).startsWith("WINE REGISTRY")) return 0; // no game to write for, a broken file
 
         List<Integer> found = find(reg, key);
         int at = found.isEmpty() ? -1 : found.get(found.size() - 1), end = end(reg, at); // of two, the last one counts
-        String header = at < 0 ? "[" + ascii(key.replaceAll("[\\\\\\[\\]]", "\\\\$0")) + "]"
+        String header = at < 0 ? "[" + AgvnRegText.key(key) + "]"
                 : reg.get(at).substring(0, AgvnRegKey.text(reg.get(at), 1, ']', new StringBuilder()));
         long ms = System.currentTimeMillis();
         now.add(header + " " + ms / 1000);
-        now.add("#time=" + Long.toHexString((ms + TO_1970_MS) * 10_000)); // of all Wines, this one has the newest now
+        now.add(AgvnRegText.time(ms)); // of all Wines, this one has the newest now
         for (int i = at + 1, next; i < end; i = next) {
             for (next = i + 1; next < end && reg.get(next - 1).endsWith("\\"); ) next++;
             String value = values.remove(name(utf8(reg.get(i))));
@@ -120,8 +118,8 @@ final class AgvnSavePrefs {
     }
 
     /**
-     * The lines that open {@code key}. Two when the app set the graphics quality of a game with a Japanese name
-     * (WineRegistryEditor writes the name in UTF-8, without escapes): Wine makes them one when it loads the file.
+     * The lines that open {@code key}. Two when an older app set the graphics quality of a game with a Japanese name
+     * (it wrote the name in UTF-8, without escapes) and Wine has not run since: it makes them one when it loads the file.
      */
     private static List<Integer> find(List<String> reg, String key) {
         List<Integer> out = new ArrayList<>();
@@ -150,17 +148,5 @@ final class AgvnSavePrefs {
 
     private static String utf8(String line) {
         return new String(line.getBytes(StandardCharsets.ISO_8859_1), StandardCharsets.UTF_8);
-    }
-
-    /** {@code text} with escapes as Wine writes them: of four digits where the next character would be read as one. */
-    private static String ascii(String text) {
-        StringBuilder out = new StringBuilder();
-        for (int i = 0; i < text.length(); i++) {
-            char c = text.charAt(i), next = i + 1 < text.length() ? text.charAt(i + 1) : ' ';
-            boolean digit = next < 128 && Character.digit(next, 16) >= 0;
-            if (c < 128) out.append(c);
-            else out.append(String.format(Locale.ROOT, digit ? "\\x%04x" : "\\x%x", (int) c));
-        }
-        return out.toString();
     }
 }
