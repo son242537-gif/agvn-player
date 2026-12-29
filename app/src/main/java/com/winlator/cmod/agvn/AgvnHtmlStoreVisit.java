@@ -33,7 +33,7 @@ final class AgvnHtmlStoreVisit {
             + ".then(function (all) { AgvnPageVisit.over(all.length > 0); }, function () { AgvnPageVisit.over(false); });";
 
     private final CountDownLatch over = new CountDownLatch(1);
-    private volatile boolean more;
+    private volatile boolean more, whole;
     private WebView web;
 
     private AgvnHtmlStoreVisit() {}
@@ -45,6 +45,16 @@ final class AgvnHtmlStoreVisit {
     static String copy(Context ctx, Shortcut s) {
         File index = AgvnHtmlStorePlace.pageOf(s);
         if (index == null || AgvnHtmlStorePlace.rpgMaker(index)) return "";
+        return visit(ctx, index).more ? "\n\n" + ctx.getString(R.string.agvn_save_html_note) : "";
+    }
+
+    /** {@link #copy}; false when some of what the page of {@code s} has may not be in the file. */
+    static boolean whole(Context ctx, Shortcut s) {
+        File index = AgvnHtmlStorePlace.pageOf(s);
+        return index != null && visit(ctx, index).whole;
+    }
+
+    private static AgvnHtmlStoreVisit visit(Context ctx, File index) {
         String host = AgvnHtmlGame.hostFor(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), index);
         String page = "<!DOCTYPE html><script>" + FileUtils.readString(ctx, AgvnHtmlStore.SCRIPT) + THEN + "</script>";
         AgvnHtmlStore store = AgvnHtmlStore.of(ctx, index, null);
@@ -55,6 +65,7 @@ final class AgvnHtmlStoreVisit {
             if (!visit.over.await(10, TimeUnit.SECONDS)) Log.w(TAG, "the page of " + index + " did not hand over its saves");
             store.close();
             if (!store.written()) Log.w(TAG, "the saves of " + index + " are still being written");
+            visit.whole = store.whole();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
@@ -63,7 +74,7 @@ final class AgvnHtmlStoreVisit {
             if (AgvnHtmlActivity.waits()) visit.web.pauseTimers(); // as they were
             visit.web.destroy();
         });
-        return visit.more ? "\n\n" + ctx.getString(R.string.agvn_save_html_note) : "";
+        return visit;
     }
 
     @JavascriptInterface

@@ -128,6 +128,7 @@ public final class AgvnHtmlGame {
         if (path == null || container == null) return null;
         Shortcut shortcut = new Shortcut(container, new File(path));
         shortcut.putExtra(EXTRA_RUNNER, RUNNER_WINE);
+        if (AgvnHtmlActivity.EXTRA_INDEX_PATH.equals(ownExtra)) shortcut.putExtra(AgvnPageSaveMove.EXTRA, "1"); // until they are seen to
         // from the box of a game that stopped on an error (AgvnLightSession.shown), not a choice in its menu
         boolean failed = AgvnLightSession.read(activity).containsKey(AgvnLightSession.ERROR);
         if (failed) AgvnRunMode.markLightFailed(activity, shortcut);

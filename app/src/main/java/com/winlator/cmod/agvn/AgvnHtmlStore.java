@@ -36,6 +36,8 @@ final class AgvnHtmlStore {
     private boolean complete;
     /** The page has begun to hand over what it has; some of it is not in the file. */
     private boolean begun, changed;
+    /** The file holds {@link #entries} as they are. */
+    private boolean kept;
     /** No write before this time, in ms of {@link System#nanoTime}, but when the page is being left. */
     private long next = Long.MIN_VALUE;
 
@@ -71,7 +73,7 @@ final class AgvnHtmlStore {
     public void begin() {
         synchronized (entries) {
             begun = changed = true;
-            complete = false;
+            complete = kept = false;
             entries.clear();
         }
     }
@@ -81,6 +83,7 @@ final class AgvnHtmlStore {
     public void put(String key, String value) {
         synchronized (entries) {
             changed = true;
+            kept = false;
             if (value != null) entries.put(key, value);
             else entries.remove(key);
         }
@@ -110,6 +113,7 @@ final class AgvnHtmlStore {
         }
         synchronized (entries) {
             changed |= failed;
+            kept = !changed;
             next = System.nanoTime() / 1_000_000 + wait;
         }
     }
@@ -119,6 +123,13 @@ final class AgvnHtmlStore {
         synchronized (entries) {
             if (complete) done(true);
             writer.shutdown();
+        }
+    }
+
+    /** All the page has handed over is in the file. */
+    boolean whole() {
+        synchronized (entries) {
+            return complete && kept;
         }
     }
 

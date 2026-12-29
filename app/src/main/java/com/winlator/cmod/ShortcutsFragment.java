@@ -725,7 +725,7 @@ public class ShortcutsFragment extends Fragment {
             intent.putExtra("native_rendering", shortcut.getRendererNative());
             com.winlator.cmod.agvn.PreLaunchCheck.start(activity, shortcut, intent);
         } else {
-            XrActivity.openIntent(activity, shortcut.container.id, shortcut.file.getPath());
+            com.winlator.cmod.agvn.AgvnRelaunch.start(activity, shortcut);
         }
     }
 

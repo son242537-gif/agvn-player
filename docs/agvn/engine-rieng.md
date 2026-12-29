@@ -212,6 +212,8 @@ Anh Sơn quyết định ngày 02/10/2026:
       hỏi. File game ghi bằng `fs` trong thư mục game cũng tính là save bản Windows. Game chưa lưu gì ở Chạy nhẹ thì lần mở
       đầu lấy save bản Windows. "Tự sửa lỗi" đổi cách chạy mà chưa mở game ngay thì lần mở sau mới hỏi, mở từ đâu cũng vậy
       (`PreLaunchCheck`). Game Flash thì không: save Ruffle và Windows để riêng (`AgvnRunMode.savesApart`).
+      - App chưa lấy đủ save của trang, hoặc máy đầy không ghi được (`AgvnPageSaveSwitch`): hộp hỏi "Thử lại" hay để save lại.
+        Bấm Back ở hộp nào cũng là chưa trả lời: game chưa mở, lần mở sau hỏi lại (dấu `agvnPageMove` trong shortcut).
       - Save bị thay được giữ trong thư mục game: localStorage và `.sav` ở `agvn-page-save-<ngày giờ>.json`,
         `agvn-windows-save-<ngày giờ>.json`; file ở thư mục `agvn-light-save-<ngày giờ>/`, `agvn-windows-save-<ngày giờ>/`.
       - Game làm bằng cùng một công cụ có khi trùng tên trong `package.json` nên chung một chỗ lưu trên Windows. Trong thư
@@ -222,9 +224,10 @@ Anh Sơn quyết định ngày 02/10/2026:
         Electron (`AppData/Roaming/<tên>`), dạng LevelDB (`AgvnLevelDb`) hay SQLite của bản cũ (`AgvnOldChromeStore`);
         `.sav` cạnh file .exe của Tyrano có `configSave=file`; file script chính của game Electron ghi ở
         `AppData/Roaming/<tên>` (cần bật phần của bản máy tính, `AgvnHtmlMainPart`); file game ghi bằng `fs`.
-      - File `fs` nào có chỗ trên Windows thì `AgvnPagePaths` định: `Documents`, `AppData`... của game Electron ở thư mục người
-        dùng Windows; game đã bung ra `agvn-web` thì cạnh file .exe. File có sẵn của game chỉ bị thay khi nằm trong thư mục
-        `sav*` hoặc tên có `sav`; file khác thì để yên và app nói là không mang theo được.
+      - File `fs` nào có chỗ trên Windows thì `AgvnPagePaths` định: `AppData`, `Documents`... ở thư mục người dùng Windows;
+        game đã bung ra `agvn-web` thì cạnh file .exe. Với trang, thư mục người dùng, thư mục của exe và của trang đều là `/`:
+        đường nào có thể là hai nơi thì xem Windows đang có thư mục đó ở đâu, không rõ thì để yên và nói ra. File có
+        sẵn của game chỉ bị thay khi nằm trong thư mục `sav*` hoặc tên có `sav`; file khác thì để yên và app nói là không mang theo được.
       - Ghi sang Windows chỉ thêm một file `.log` vào LevelDB, không sửa file nào có sẵn. Game phải từng mở bằng Windows
         một lần thì mới có chỗ ghi; chưa thì app nói ra. `.sav` thì không cần.
       - "Nhập save" nhận `.sav` của Tyrano (`<tên>_tyrano_data.sav`, `_sf.sav`...) chép từ máy tính.

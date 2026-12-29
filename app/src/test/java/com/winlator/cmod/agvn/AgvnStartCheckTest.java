@@ -44,11 +44,24 @@ public class AgvnStartCheckTest {
     @Test
     public void everyStartSeesToTheSavesOfAGameWhoseWayChanged() throws IOException {
         String check = read("agvn/PreLaunchCheck.java");
-        int saves = check.indexOf("if (AgvnPageSaveMove.before(activity, shortcut, () -> run(activity, shortcut, launch))) return;");
-        assertTrue(saves > check.indexOf("AgvnStartCard.ready(activity, shortcut)") && saves < check.indexOf("AgvnWine10Fix.prepare("));
-        String move = read("agvn/AgvnPageSaveMove.java");
-        int done = move.indexOf("Runnable done = () -> {");
-        assertTrue("once: the mark goes before the start goes on", done > 0 && move.indexOf("mark(s, null);", done) < move.indexOf("then.run();", done));
+        int saves = check.indexOf("AgvnPageSaveMove.before(activity, shortcut, parts);");
+        assertTrue("goes on by itself: run again, a start whose mark stays would ask for ever", saves > check.indexOf("AgvnStartCard.ready(activity, shortcut)"));
+        assertTrue("a headset's start too", read("agvn/AgvnRelaunch.java").contains("AgvnPageSaveMove.before(a, s, () -> XrActivity.openIntent("));
+        for (String file : new String[]{"ShortcutsFragment.java", "GameDetailFragment.java"})
+            assertFalse(file, read(file).contains("XrActivity.openIntent(activity, shortcut.container.id, shortcut.file.getPath())"));
+        assertTrue("from the game's menu", read("agvn/AgvnHtmlGame.java").contains("shortcut.putExtra(AgvnPageSaveMove.EXTRA, \"1\");"));
+    }
+
+    /** A full phone, or a page that did not hand over its saves: the mark went, and the game started without a word. */
+    @Test
+    public void savesThatCouldNotBeMovedAreAskedAboutAgain() throws IOException {
+        String saves = read("agvn/AgvnPageSaveSwitch.java");
+        assertEquals("only with an answer, or once they are moved", 1, count(saves, "AgvnPageSaveMove.mark(s, null)"));
+        String failed = saves.substring(saves.indexOf("private void failed()"), saves.indexOf("private void box("));
+        assertTrue(failed.contains("this::start") && !failed.contains("over("));
+        assertTrue("the player can go on without", saves.contains(".setNegativeButton(R.string.agvn_nc_move_no, (d, w) -> over(0))"));
+        assertTrue("before the file is compared", saves.indexOf("if (!bring.call()) throw") < saves.indexOf("move.step(light)"));
+        assertTrue("a screen that is gone", saves.contains("if (!AgvnPageSaveWait.gone(activity)) last.run();"));
     }
 
     /** A question closed without an answer that left the invisible screen open would leave the phone seeming dead. */
