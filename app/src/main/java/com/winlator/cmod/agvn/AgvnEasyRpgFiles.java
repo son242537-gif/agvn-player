@@ -59,6 +59,7 @@ final class AgvnEasyRpgFiles {
             if (!logDir.isDirectory() && !logDir.mkdirs()) log = null; // the game runs without its log
             else if (log.isFile() && !log.delete()) Log.w(TAG, "the last EasyRPG log stays");
             List<String> args = AgvnEasyRpgGame.args(gameDir, runDir, soundFont, log, stretch);
+            args.addAll(AgvnEasyRpgThai.args(gameDir, runDir, AgvnEasyRpgThai.PHONE_FONTS));
             Log.i(TAG, "EasyRPG Player: " + args);
             return args.toArray(new String[0]);
         } catch (IOException e) {

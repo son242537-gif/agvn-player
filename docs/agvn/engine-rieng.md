@@ -754,6 +754,10 @@ Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B4), 
   - **Hình:** giữ tỉ lệ 4:3, điểm ảnh đều (`--scaling bilinear`). Bật "Toàn màn hình cho mọi game" thì kéo kín màn.
   - **Nhạc MIDI:** FluidLite với bộ tiếng `wt_210k_G.sf2` của app; MP3, Ogg, WAV đọc được.
   - **Bảng mã:** engine tự đoán (Nhật, Hàn, Trung, Việt, Thái, Nga, Tây Âu…), hoặc theo `RPG_RT.ini`.
+  - **Chữ Thái:** phông có sẵn của EasyRPG không có chữ Thái, mỗi chữ hiện thành "?". Game có `Encoding=874` trong mục
+    `[EasyRPG]` của `RPG_RT.ini` thì app đưa cho engine phông Thái của máy (`AgvnEasyRpgThai`, 29/12/2026), trừ khi người
+    chơi đã chọn phông trong màn cài đặt. Engine không tự nhận ra chữ Thái: game thiếu dòng đó hiện chữ lạ, phải thêm dòng
+    đó vào `RPG_RT.ini`.
   - **RTP:** engine tìm ở `AGVN-Player/RTP/2000` và `AGVN-Player/RTP/2003`. Thiếu RTP thì game vẫn chạy nhưng thiếu
     hình hoặc nhạc của RTP; engine hiện dòng cảnh báo. Từ 03/12/2026 (bản 0.1.119) app mời tải RTP 2000/2003 từ
     trang của hãng trước khi mở game cần nó: [`tai-rtp-rpg-maker.md`](./tai-rtp-rpg-maker.md). Tự chép vẫn được.
@@ -797,6 +801,8 @@ Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B4), 
       thoát, nạp lại; nhạc và tiếng như trước, kể cả game cũ có tiếng `.wav`. Với một game làm bằng RPG Maker 2003 tiếng
       Anh có trận đánh: thẻ có sẵn từ trước thì để yên ở lượt chọn lệnh, kẻ địch vẫn đánh; xóa game khỏi thư viện (giữ
       thư mục) rồi thêm lại thì kẻ địch đứng yên chờ.
+  15. Một game 2000 hoặc 2003 có chữ Thái, thêm `Encoding=874` vào mục `[EasyRPG]` của `RPG_RT.ini`: thoại và menu hiện chữ
+      Thái, dấu nằm trên đúng chữ, không có "?"; dòng dài nhất vẫn nằm trong khung. Game tiếng Nhật vẫn như cũ.
 
 ## Đợt 6: Ruby đời cũ cho RPG Maker XP/VX/VX Ace
 
