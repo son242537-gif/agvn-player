@@ -63,6 +63,11 @@ final class AgvnParts {
             return label == 0 ? name : ctx.getString(label);
         }
 
+        /** False for a part {@link #TAG} does not hold yet (no size here): nothing may offer it. */
+        boolean published() {
+            return size > 0;
+        }
+
         String url() {
             return address(file);
         }
@@ -91,7 +96,12 @@ final class AgvnParts {
     static final Part PREFIX_X86_64 = new Part(R.string.agvn_nc_part_prefix,
             "proton-9.0-x86_64_container_pattern.tzst", 8_698_674L,
             "fa25987a3ba4f1b951bd1161f9a65a9450f0b72b87583fd3d9971d92c63a9608");
-    static final Part[] ALL = {PROTON10, PROTON11, MONO, MUSIC, PREFIX_X86_64, AgvnNewParts.PROTON10_21,
+    /**
+     * Never bundled, and not published yet: scripts/agvn/dxvk/make-dxvk-part.py makes it and prints the two values
+     * missing here, to be written once {@link #TAG} holds the file (docs/agvn/hieu-nang-moi-may.md).
+     */
+    static final Part SAREK = new Part("DXVK Sarek 1.15", "agvn/dxvk-sarek-1.15.0.wcp", 0, "", false);
+    static final Part[] ALL = {PROTON10, PROTON11, MONO, MUSIC, PREFIX_X86_64, SAREK, AgvnNewParts.PROTON10_21,
             AgvnNewParts.PROTON11_21, AgvnNewParts.MONO_10_4_1, AgvnNewParts.FEXCORE_2611};
     /** A download not gone on with for this long gives its room back. */
     static final long STALE_MS = 7L * 24 * 60 * 60 * 1000;

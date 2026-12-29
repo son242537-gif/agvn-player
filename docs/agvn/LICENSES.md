@@ -53,7 +53,12 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     - `387e33c4` (24/12/2026): cò L2/R2 của tay cầm gửi bằng phím (`ExternalController`), bộ đệm của `FakeInputWriter`.
     - `88d28ea` (13/12/2026): xin giữ chuột ngoài lại khi máy từ chối lần đầu (`AgvnMouseHold`, cả tệp theo GPL 3).
   - proot: GPL 2.
-  - DXVK, D8VK, dxwrapper: zlib.
+  - Bộ giải texture BCn của app (`libagvnbcn.so`, `app/src/main/cpp/agvn/bcn`): mã AGVN (MIT), viết theo ý của
+    leegao/bcn_layer (https://github.com/leegao/bcn_layer, commit `68b7292f`): MIT, Copyright (c) 2025 Pipetto-crypto,
+    bộ nén ASTC Copyright (c) 2026 Lee Gao. Hai bảng chia khối của BC6H và BC7 (`subsets.glsl`) lấy từ bộ giải của Granite
+    trong kho đó: MIT, Copyright (c) 2020-2024 Hans-Kristian Arntzen.
+  - DXVK, D8VK, dxwrapper: zlib. DXVK-Sarek (phần tải thêm, `github.com/pythonlover02/DXVK-Sarek`): zlib. Với game
+    Unreal phát phim bằng Electra, app đổi vài byte trong bản `d3d11.dll` của DXVK ở container (`AgvnDxvkKeyedMutex`).
   - Box64, FEX, Mesa, cnc-ddraw: MIT.
     - FEX 2611 đã chuẩn bị, chưa bật ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)): gói `gn-14` của
       https://github.com/GameNative/FEX, giữ nguyên tệp. Mã nguồn: FEX-2611.1 của https://github.com/FEX-Emu/FEX cùng

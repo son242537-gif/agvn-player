@@ -13,6 +13,8 @@ import java.util.Map;
 final class AgvnEvidence {
     /** ApplicationExitInfo's REASON_SIGNALED, REASON_LOW_MEMORY and REASON_EXCESSIVE_RESOURCE_USAGE; its importance. */
     static final int REASON_SIGNALED = 2, REASON_LOW_MEMORY = 3, REASON_TOO_MUCH = 9, IMPORTANCE_FOREGROUND = 100;
+    /** Its REASON_MEMORY_LIMITER: the app went over the RAM Android 17 lets one app hold ({@link AgvnRamLimit}). */
+    static final int REASON_RAM_LIMIT = 17;
     /** A player who quits a game that showed nothing for this long, besides maybe an error box, saw it fail. */
     static final long QUIT_AFTER_S = 10;
     /** A session that ran this long without a crash ran well, however it ended, unless it froze. */
@@ -58,6 +60,8 @@ final class AgvnEvidence {
     long seconds;
     /** How Android ended the app, for a session found unfinished at the next start; -1 when it was not. */
     int killedReason = -1, killedImportance;
+    /** The app went on, but Android ended a process of the game for that limit ({@link AgvnRamLimit#endedAProcess}). */
+    boolean processEnded;
     /** Free RAM (MB) when it last fell under the RAM bar's level, shortly before the game ended; -1 when it did not. */
     long lowRamFreeMb = -1;
     /** Under this much free RAM (MB) the phone had none left ({@link AgvnMemoryRules#floorMb}); 0: not known. */
@@ -109,6 +113,7 @@ final class AgvnEvidence {
             case "changed": return changed;
             case "small-screen": return smallScreen;
             case "killed-low-memory": return killedReason == REASON_LOW_MEMORY;
+            case "killed-ram-limit": return killedReason == REASON_RAM_LIMIT || processEnded && (crashed || endedByGame);
             case "killed-background": return killedInBackground();
             case "low-ram": return lowRam();
             case "ram-saved": return ramSaved;
@@ -157,6 +162,8 @@ final class AgvnEvidence {
     String ramBasis(String exitCode) {
         StringBuilder s = new StringBuilder();
         if (killedReason == REASON_LOW_MEMORY) s.append("Android báo đã tắt app vì hết RAM");
+        if (killedReason == REASON_RAM_LIMIT) s.append("Android báo đã tắt app vì app dùng quá mức RAM máy cho phép");
+        if (processEnded) s.append("Android đã tắt một tiến trình của game vì app dùng quá mức RAM máy cho phép");
         if (lowRamFreeMb >= 0) {
             s.append(s.length() > 0 ? "; " : "").append("RAM trống thấp nhất 30 giây cuối ").append(lowRamFreeMb)
                     .append(" MB");

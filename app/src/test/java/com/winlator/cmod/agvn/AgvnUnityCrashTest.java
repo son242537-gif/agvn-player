@@ -179,7 +179,7 @@ public class AgvnUnityCrashTest {
         AgvnUnityCrash.into(ev, AgvnUnityCrash.describe(ev.lines));
         AgvnProblemCatalog.Finding f = catalog.find(ev);
         assertEquals("gpu-memory", f.id());
-        assertEquals(Arrays.asList("quality-down", "send-logs"), f.fixes());
+        assertEquals(Arrays.asList("quality-down", "bcn-astc", "bcn-cpu", "dxvk-sarek", "send-logs"), f.fixes());
         assertTrue("the next start saves memory: Unity at its lowest quality", AgvnMemorySaver.ranOutOfRam(f.id()));
     }
 

@@ -573,11 +573,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         this.graphicsDriverConfig = GraphicsDriverConfigDialog.parseGraphicsDriverConfig(graphicsDriverConfig);
         this.dxwrapperConfig = DXVKConfigDialog.parseConfig(dxwrapperConfig);
-        // AGVN: DXVK 1.11.1-sarek is not bundled (Windows Defender flags its DLLs); use the other legacy DXVK instead
-        if ("1.11.1-sarek".equals(this.dxwrapperConfig.get("version"))) {
-            Log.w("AGVN", "DXVK 1.11.1-sarek is not bundled, using 1.10.3");
-            this.dxwrapperConfig.put("version", "1.10.3");
-        }
+        com.winlator.cmod.agvn.AgvnSarek.atLaunch(shortcut, contentsManager, this.dxwrapperConfig); // AGVN: no Sarek is bundled
         com.winlator.cmod.agvn.AgvnVkd3d.atLaunch(shortcut, dxwrapper, this.dxwrapperConfig); // AGVN: a DirectX 12-only game gets VKD3D
 
         if (!wineInfo.isWin64()) {
@@ -2751,6 +2747,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // AGVN: Turnip reads BCn textures itself; the wrapper's emulation only slows loading and costs RAM
         String bcnEmulation = com.winlator.cmod.agvn.AgvnBcn.effective(graphicsDriverConfig.get("bcnEmulation"), adrenoToolsDriverId);
         String bcnEmulationType = graphicsDriverConfig.get("bcnEmulationType");
+        // AGVN: a game set to the app's own unpacker (libagvnbcn.so): the two below stay off
+        if (com.winlator.cmod.agvn.AgvnBcnLayer.on(this, envVars, rootDir, bcnEmulation, bcnEmulationType)) bcnEmulation = "none";
 
         switch (bcnEmulation) {
             case "auto" -> {

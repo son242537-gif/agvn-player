@@ -910,7 +910,7 @@ private fun GraphicsDriverOptionsPanel(
             ThinDivider()
             InlineChoice(stringResource(R.string.agvn_ui_container_bcn_emulation), bcnEmulation, arrayOf("none", "partial", "full", "auto"), onBcnEmulation)
             ThinDivider()
-            InlineChoice(stringResource(R.string.agvn_ui_container_bcn_type), bcnEmulationType, arrayOf("software", "compute"), onBcnEmulationType)
+            InlineChoice(stringResource(R.string.agvn_ui_container_bcn_type), bcnEmulationType, com.winlator.cmod.agvn.AgvnBcnLayer.TYPES.toTypedArray(), onBcnEmulationType)
             ThinDivider()
             ToggleSetting(stringResource(R.string.agvn_ui_container_bcn_cache), bcnEmulationCache, onBcnEmulationCache)
             ThinDivider()
