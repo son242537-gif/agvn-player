@@ -770,7 +770,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExeRedirect.effectivePath(shortcut.path, container); // AGVN
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExe64.apply(agvnEffectiveExePath, shortcut, container); // AGVN: <Name>.exe for <Name>-32.exe
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExeMain.apply(agvnEffectiveExePath, shortcut, container); // AGVN: the game's exe for its .NET launcher
-                if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnPathLink.apply(agvnEffectiveExePath, container); // AGVN: "Game " folder
+                if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnPathLink.apply(this, agvnEffectiveExePath, shortcut, container, lc_all); // AGVN: "Game " folder, or one an old game cannot read
                 com.winlator.cmod.agvn.AgvnGodotGame.recognize(shortcut); // AGVN: a Godot game in one exe gets Godot's settings
                 com.winlator.cmod.agvn.AgvnKirikiri.recognize(shortcut); // AGVN: a KiriKiri game's size, for the black-screen bar
                 com.winlator.cmod.agvn.AgvnMemorySaver.applyGameSettings(this, shortcut); // AGVN: Ren'Py/Unity RAM per step

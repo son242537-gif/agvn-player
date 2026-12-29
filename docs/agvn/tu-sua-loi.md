@@ -478,6 +478,26 @@ Từ bản 0.1.37 (`AgvnStarter`). Ngày 10/10/2026, game "GAMEHUB" (Lifeguard H
   nguyên vẹn).
 - **Nhật ký:** `su-kien.txt` có dòng `Đường dẫn game có chữ ngoài ASCII (ệ, ó): mở game bằng agvn-winhandler.exe…`, và
   dòng `File chạy: …` có `chữ ngoài ASCII: …`.
+- **Game đời cũ tự đọc đường dẫn bằng bảng mã (`AgvnAnsiPath`, 29/12/2026):**
+  - **Vì sao:** chương trình viết trước thời Unicode hỏi Windows thư mục của chính nó bằng `GetModuleFileNameA`, và nhận
+    về bằng bảng mã của `LC_ALL` (game Nhật: 932; để trống: 1252). Chữ ngoài bảng mã đó bị thay bằng chữ khác hoặc dấu
+    `?`, nên game không thấy file nào của mình. KiriKiri 2 tìm `data.xp3` theo cách này. Trên Windows thật (bảng mã
+    1252), một file chạy thử loại này nhận `Trò choi` cho thư mục `Trò chơi`, `??` cho `游戏`, và không mở được file cạnh
+    nó; đi qua liên kết tên không dấu thì mở được.
+  - **Cách sửa:** app mở game qua liên kết `C:\agvn-links\Tr_ ch_i-<mã>` (`AgvnPathLink`, xem mục "Thư mục có dấu cách
+    hoặc dấu chấm ở cuối tên"), trỏ về đúng thư mục đó, nên file và save vẫn ở chỗ cũ.
+  - **Chỉ khi đủ ba điều:** một thư mục trên đường tới file chạy có chữ ngoài bảng mã của game; file chạy là chương trình
+    đời cũ, xét theo các hàm nó gọi (hỏi thư mục bằng hàm cũ, không có cửa sổ Unicode); game chưa lần nào chạy tốt từ
+    đường dẫn thật. Đã đi qua liên kết thì các lần sau cũng vậy (`pathLink` trong tệp cấu hình chạy tốt của game).
+  - Đọc thử 926 file chạy trên máy dựng: 22 file được nhận là đời cũ (ba game Nhật, còn lại là bộ cài và công cụ), không
+    có file nào của Unity, Unreal, Godot, GameMaker, Ren'Py hay NW.js. File chạy bị đóng gói (UPX…) giấu các hàm nó gọi
+    nên mở như trước; khi đó đổi tên thư mục sang chữ không dấu.
+  - **Nhật ký:** `Thư mục "Trò chơi" có chữ ngoài bảng mã Shift_JIS mà game đời cũ này dùng để đọc đường dẫn: mở game
+    qua …`. **Quay lại cách cũ:** đặt `AGVN_PATH_LINK=0` trong biến môi trường của game, app luôn mở từ đường dẫn thật.
+  - **Test:** `AgvnAnsiPathTest`, `AgvnPathLinkTest`.
+  - **Thử máy:** đặt một game Nhật đời cũ (KiriKiri 2, hoặc game có dòng nhật ký trên) vào thư mục `Trò chơi`, thêm vào
+    app và mở: game vào được, `su-kien.txt` có dòng trên. Lưu, thoát, mở lại: save còn. Làm lại với thư mục `游戏`. Hồi
+    quy: game đó ở thư mục cũ, và game Unity ở thư mục có dấu, không có dòng này.
 
 ## Thoát game: để game tự đóng và lưu (game Windows)
 
