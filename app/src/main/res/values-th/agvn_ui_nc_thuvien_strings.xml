@@ -180,4 +180,7 @@
     <string name="agvn_nc_cfg_undone">กลับไปใช้ค่าก่อนหน้านี้แล้ว สิ่งที่คุณปรับเองหลังจากนั้นยังอยู่</string>
     <string name="agvn_nc_cfg_driver">ไดรเวอร์กราฟิก</string>
     <string name="agvn_nc_cfg_directx">วิธีวาดภาพของเกม Windows</string>
+    <string name="agvn_nc_sys_title">ไฟล์สำหรับรันเกม Windows หายไป</string>
+    <string name="agvn_nc_sys_missing">เปิดเกม \"%1$s\" สองครั้งแล้วไม่ขึ้นภาพ เพราะไฟล์บางส่วนที่แอปใช้รันเกม Windows หายไปจากเครื่องนี้\n\nติดตั้งส่วนนี้ใหม่ก็ใช้ได้ ใช้เวลาไม่กี่นาที เกม เซฟ และการตั้งค่าของคุณยังอยู่เหมือนเดิม</string>
+    <string name="agvn_nc_sys_again">ติดตั้งใหม่เลย</string>
 </resources>

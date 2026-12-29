@@ -789,6 +789,9 @@ có `create_local_cached_stream Failed to open … C:\windows\fonts\tahoma.ttf` 
     loại này: vẫn cần một bản app mới.
   - `su-kien.txt` ghi "Lần mở thứ … từ khi cập nhật app… Lần cuối chạy tốt: …. Lần này: …" từ lần thứ hai, cả khi không có
     gì để lùi. Test: `AgvnGoodPartsTest`.
+  - Hai lần mở liền không lên hình thì app xem vài tệp mà game Windows nào cũng cần (`AgvnSystemFiles`: X11, phông,
+    Vulkan, Wine). Thiếu hoặc rỗng thì ghi tên tệp vào `su-kien.txt`, và về thư viện app mời cài lại bộ chạy game (như
+    "Cài lại Imagefs") thay cho các cách sửa của riêng game đó. Không xem ở lần mở bình thường. Test: `AgvnSystemFilesTest`.
 - **Cách sửa đã thử** từ lần chạy tốt gần nhất.
 - **Lỗi làm hỏng mấy lần mở liền nhau**, với cài đặt nào, và cách app sẽ tự thử (các khóa `auto.*`, từ 29/12/2026): xem
   "Hỏng giống nhau hai lần: lần sau app tự thử một cách". Game chạy tốt một lần thì quên hết.

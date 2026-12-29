@@ -180,4 +180,7 @@
     <string name="agvn_nc_cfg_undone">Pengaturan sebelumnya sudah kembali. Yang Anda ubah sendiri setelah itu tetap ada.</string>
     <string name="agvn_nc_cfg_driver">Driver grafis</string>
     <string name="agvn_nc_cfg_directx">Cara menggambar game Windows</string>
+    <string name="agvn_nc_sys_title">File untuk menjalankan game Windows hilang</string>
+    <string name="agvn_nc_sys_missing">Game \"%1$s\" dibuka dua kali tanpa gambar, karena beberapa file yang dibutuhkan aplikasi untuk game Windows hilang dari ponsel ini.\n\nPasang ulang bagian ini, hanya beberapa menit. Game, save, dan pengaturan Anda tetap ada.</string>
+    <string name="agvn_nc_sys_again">Pasang ulang sekarang</string>
 </resources>

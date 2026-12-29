@@ -180,4 +180,7 @@
     <string name="agvn_nc_cfg_undone">Đã trả lại cài đặt trước khi nhận. Những gì bạn tự chỉnh sau đó vẫn giữ nguyên.</string>
     <string name="agvn_nc_cfg_driver">Trình điều khiển đồ họa</string>
     <string name="agvn_nc_cfg_directx">Cách vẽ hình của game Windows</string>
+    <string name="agvn_nc_sys_title">Thiếu tệp để chạy game Windows</string>
+    <string name="agvn_nc_sys_missing">Game \"%1$s\" mở hai lần liền không lên hình, vì điện thoại đang thiếu vài tệp app cần để chạy game Windows.\n\nBạn cài lại phần này là được, mất vài phút. Game, save và cài đặt của bạn giữ nguyên.</string>
+    <string name="agvn_nc_sys_again">Cài lại ngay</string>
 </resources>

@@ -40,7 +40,11 @@ public final class AgvnDoctorDialog {
             AgvnDoctorStore.awaitRelaunch(app);
             AgvnLightDoctor.check(app);
             AgvnOldVersion old = AgvnOldVersion.ready(a); // the version a new one replaced, once that ran well
-            a.runOnUiThread(() -> showIfPending(a));
+            String broken = AgvnSystemFiles.game(app); // no game of the app starts: before what is said of one
+            a.runOnUiThread(() -> {
+                if (broken != null) AgvnSystemFiles.ask(a, broken);
+                else showIfPending(a);
+            });
             if (old != null) a.runOnUiThread(() -> old.ask((MainActivity) a));
         }, "AgvnDoctor").start();
     }
