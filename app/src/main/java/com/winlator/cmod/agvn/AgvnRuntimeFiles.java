@@ -23,13 +23,13 @@ import java.util.Map;
  * installer never runs, nothing is downloaded, and no file of the game is replaced. The fix is a setting of the game
  * ({@link #EXTRA}, the DLLs Wine asked for), which "Vẫn còn lỗi" puts back as it does the others: at each start
  * {@link #atLaunch} puts the files there while it is on, and takes the app's own away when it is off. The app keeps a
- * copy of them, by which it knows them again.
+ * copy of them and a list of those it wrote ({@link AgvnRuntimeKept}).
  */
 public final class AgvnRuntimeFiles {
     static final String EXTRA = "agvnRuntime";
     /** The finding's parameter: the DLL the installer is there for; it travels with the finding to the library. */
     static final String PARAM = "runtime";
-    private static final String TAG = "AGVN", KEPT = "agvn-runtime", WORK = "agvn-runtime-work";
+    private static final String TAG = "AGVN", WORK = "agvn-runtime-work";
     private static volatile String note;
 
     private AgvnRuntimeFiles() {}
@@ -84,11 +84,11 @@ public final class AgvnRuntimeFiles {
             File gameDir = AgvnEngineLogs.gameDir(s);
             String unix = AgvnExeRedirect.toUnixPath(exePath, container);
             if (gameDir == null || unix == null) return;
-            File kept = new File(new File(ctx.getFilesDir(), KEPT), Integer.toHexString(gameDir.getPath().hashCode()));
+            File kept = AgvnRuntimeKept.dir(ctx, gameDir);
             File exe = new File(unix);
             List<String> dlls = list(s.getExtra(EXTRA));
             if (dlls.isEmpty()) {
-                if (kept.isDirectory()) takeAway(kept, exe.getParentFile());
+                if (kept.isDirectory()) AgvnRuntimeKept.takeAway(kept);
                 return;
             }
             StringBuilder told = new StringBuilder();
@@ -97,7 +97,7 @@ public final class AgvnRuntimeFiles {
                 told.append(told.length() > 0 ? "; " : "").append(dll)
                         .append(new File(kept, dll).isFile() ? "" : ": không có trong bộ cài nào ở thư mục game");
             }
-            note = "Thư viện lấy từ bộ cài trong thư mục game: " + told + ". " + put(kept, exe.getParentFile());
+            note = "Thư viện lấy từ bộ cài trong thư mục game: " + told + ". " + AgvnRuntimeKept.put(kept, exe.getParentFile());
             Log.i(TAG, note);
         } catch (IOException | RuntimeException e) {
             Log.w(TAG, "run-time files not prepared", e);
@@ -117,65 +117,10 @@ public final class AgvnRuntimeFiles {
                 if (!work.mkdirs()) throw new IOException("cannot create " + work);
                 Map<String, File> found = new AgvnInstallerFiles(sevenZip, work, x64 ? 0x8664 : 0x14c,
                         name -> kind.goesWith(name, dll)).take(installer);
-                if (keep(found, dll, kept)) return;
+                if (AgvnRuntimeKept.keep(found, dll, kept)) return;
             } finally {
                 FileUtils.delete(work);
             }
-        }
-    }
-
-    /** {@code found} into {@code kept} when it has {@code dll}. */
-    static boolean keep(Map<String, File> found, String dll, File kept) throws IOException {
-        if (!found.containsKey(dll)) return false;
-        if (!kept.isDirectory() && !kept.mkdirs()) throw new IOException("cannot create " + kept);
-        for (Map.Entry<String, File> e : found.entrySet()) copy(e.getValue(), new File(kept, e.getKey()));
-        return true;
-    }
-
-    /** The files of {@code kept} beside the exe; one the game has there already stays. What was done, for the log. */
-    static String put(File kept, File beside) {
-        List<String> there = new ArrayList<>(), own = new ArrayList<>(), failed = new ArrayList<>();
-        File[] files = kept.listFiles();
-        if (files != null) for (File f : files) {
-            File to = new File(beside, f.getName());
-            if (to.exists()) {
-                (same(f, to) ? there : own).add(f.getName());
-                continue;
-            }
-            try {
-                copy(f, to);
-                there.add(f.getName());
-            } catch (IOException e) {
-                failed.add(f.getName());
-            }
-        }
-        return "Cạnh file chạy của game: " + there + (own.isEmpty() ? "" : ", game có sẵn: " + own)
-                + (failed.isEmpty() ? "" : ", không ghi được: " + failed);
-    }
-
-    /** The fix was put back: the app's files beside the exe go, then its copies. Any other file stays. */
-    static void takeAway(File kept, File beside) {
-        File[] files = kept.listFiles();
-        if (files != null) for (File f : files) {
-            File there = new File(beside, f.getName());
-            if (there.isFile() && same(f, there)) there.delete();
-            f.delete();
-        }
-        kept.delete();
-    }
-
-    private static boolean same(File a, File b) {
-        return a.length() == b.length() && AgvnMlangFix.same(FileUtils.read(a), FileUtils.read(b));
-    }
-
-    /** Whole or not at all: under another name first. */
-    private static void copy(File from, File to) throws IOException {
-        File part = new File(to.getPath() + ".agvn");
-        try {
-            java.nio.file.Files.copy(from.toPath(), part.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-            if (part.length() != from.length() || !part.renameTo(to)) throw new IOException("cannot write " + to);
-        } finally {
-            part.delete();
         }
     }
 

@@ -95,17 +95,53 @@ public class AgvnRuntimeFilesTest {
         Map<String, File> files = new java.util.HashMap<>();
         files.put("mfc100u.dll", own);
         File kept = new File(tmp.getRoot(), "kept"), game = tmp.newFolder("G");
-        assertFalse("not the one the game asked for", AgvnRuntimeFiles.keep(files, "mfc100.dll", kept));
+        assertFalse("not the one the game asked for", AgvnRuntimeKept.keep(files, "mfc100.dll", kept));
         assertFalse(kept.exists());
         files.put("mfc100.dll", found);
-        assertTrue(AgvnRuntimeFiles.keep(files, "mfc100.dll", kept));
+        assertTrue(AgvnRuntimeKept.keep(files, "mfc100.dll", kept));
         file(game, "mfc100u.dll", new byte[]{1, 2, 3}); // the game's own
-        AgvnRuntimeFiles.put(kept, game);
+        AgvnRuntimeKept.put(kept, game);
         assertArrayEquals(dll("mfc100.dll", X86, 10), Files.readAllBytes(new File(game, "mfc100.dll").toPath()));
         assertEquals("never replaced", 3, new File(game, "mfc100u.dll").length());
-        AgvnRuntimeFiles.takeAway(kept, game);
+        AgvnRuntimeKept.takeAway(kept);
         assertArrayEquals(new String[]{"mfc100u.dll"}, game.list());
         assertFalse(kept.exists());
+    }
+
+    @Test
+    public void aFileOfTheGameStaysThoughItIsTheVerySame() throws IOException {
+        byte[] same = dll("mfc100u.dll", X86, 10);
+        Map<String, File> files = new java.util.HashMap<>();
+        files.put("mfc100.dll", file(tmp.getRoot(), "w/a", dll("mfc100.dll", X86, 10)));
+        files.put("mfc100u.dll", file(tmp.getRoot(), "w/b", same));
+        File kept = new File(tmp.getRoot(), "kept"), game = tmp.newFolder("G");
+        assertTrue(AgvnRuntimeKept.keep(files, "mfc100.dll", kept));
+        file(game, "mfc100u.dll", same);
+        AgvnRuntimeKept.put(kept, game);
+        String again = AgvnRuntimeKept.put(kept, game); // every start
+        assertTrue(again, again.endsWith("[mfc100.dll], game có sẵn: [mfc100u.dll]"));
+        assertFalse("the list is no DLL", new File(game, AgvnRuntimeKept.WRITTEN).exists());
+        AgvnRuntimeKept.takeAway(kept);
+        assertArrayEquals(new String[]{"mfc100u.dll"}, game.list());
+        assertArrayEquals(same, Files.readAllBytes(new File(game, "mfc100u.dll").toPath()));
+
+        assertTrue(AgvnRuntimeKept.keep(files, "mfc100.dll", kept));
+        AgvnRuntimeKept.put(kept, game);
+        file(game, "mfc100.dll", new byte[]{1, 2, 3}); // an update of the game brought its own since
+        AgvnRuntimeKept.takeAway(kept);
+        assertEquals(3, new File(game, "mfc100.dll").length());
+    }
+
+    @Test
+    public void theCopiesGoWithTheLastEntryOfTheFolder() throws IOException {
+        File kept = tmp.newFolder("kept"), game = tmp.newFolder("G"), other = tmp.newFolder("H");
+        file(kept, "mfc100.dll", new byte[9]);
+        file(game, "mfc100.dll", new byte[9]);
+        AgvnRuntimeKept.forget(kept, game, Arrays.asList(other, null, new File(game.getPath())));
+        assertTrue("another entry of the same folder", new File(kept, "mfc100.dll").isFile());
+        AgvnRuntimeKept.forget(kept, game, Arrays.asList(other, null));
+        assertFalse(kept.exists());
+        assertTrue("the game's folder stays as it is", new File(game, "mfc100.dll").isFile());
     }
 
     /** As Visual C++ 2012 and newer are made: a first cabinet of texts, a second whose files are cabinets again. */
