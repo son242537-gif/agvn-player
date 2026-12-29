@@ -56,6 +56,16 @@ public class AgvnLightPrefsTest {
     }
 
     @Test
+    public void theTimeIsOffUntilAskedForAndThenInEveryGame() {
+        AgvnLightPrefs prefs = new AgvnLightPrefs(dir);
+        assertFalse(prefs.clock());
+        prefs.setClock(true);
+        assertTrue(new AgvnLightPrefs(dir).clock());
+        prefs.setClock(false);
+        assertFalse(new AgvnLightPrefs(dir).clock());
+    }
+
+    @Test
     public void aFileThatIsGoneIsWrittenAnewFromWhatWasRead() {
         AgvnLightPrefs prefs = new AgvnLightPrefs(dir);
         prefs.setFastSpeed("A", 4);

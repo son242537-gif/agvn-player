@@ -90,4 +90,9 @@
     <string name="agvn_nc_edit_undo">Hoàn tác</string>
     <string name="agvn_nc_edit_undo_none">Không còn gì để hoàn tác</string>
     <string name="agvn_nc_key_with">Bấm cùng lúc với %1$s</string>
+    <string name="agvn_nc_clock">Hiện giờ</string>
+    <string name="agvn_nc_lock">Khóa chạm</string>
+    <string name="agvn_nc_lock_how">Đang khóa chạm. Giữ ngón tay ở đây để mở</string>
+    <string name="agvn_nc_lock_keep">Cứ giữ thêm chút nữa…</string>
+    <string name="agvn_nc_lock_off">Đã mở khóa chạm</string>
 </resources>

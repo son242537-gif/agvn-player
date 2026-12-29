@@ -1057,6 +1057,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
+        if (com.winlator.cmod.agvn.AgvnTouchLock.back(this)) return; // AGVN: "Khóa chạm" says how to unlock
         if (environment != null) {
             if (!drawerLayout.isDrawerOpen(GravityCompat.START)) {
                 drawerLayout.openDrawer(GravityCompat.START);

@@ -67,7 +67,10 @@ Anh Sơn quyết định ngày 02/10/2026:
     có cheat của nhóm), hiện phím ảo, độ mờ phím, "Rung khi chạm màn hình" (chung một công tắc với game Windows,
     `AgvnKeyVibration`), sửa phím, tốc độ tua (game RPG Maker), "Phóng to bằng hai ngón", "Xoay dọc", HUD, "30 FPS, mát
     máy" (RPG Maker MV/MZ), "Chụp ảnh game", "Quay video", "Gửi nhật ký", "Nạp lại game" (game web), "Chạy bằng Windows"
-    (nếu có `.exe`), thoát game. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có của engine: "Chữ và giọng đọc"
+    (nếu có `.exe`), thoát game. Từ 29/12/2026 có "Hiện giờ" (giờ nhỏ ở giữa cạnh dưới, một công tắc cho mọi game,
+    `AgvnClock`) và "Khóa chạm" (`AgvnTouchLock`): game vẫn chạy, tay cầm vẫn bấm được, còn ngón tay không chạm được gì;
+    dòng chữ ở giữa cạnh trên chỉ cách mở: giữ ngón tay trên dòng đó 0,8 giây. Nút Quay lại làm dòng đó sáng lại. Game
+    Windows có cả hai trong menu bên, mục màn hình, dưới "Phóng to bằng hai ngón". Cũng từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có của engine: "Chữ và giọng đọc"
     (Ren'Py, đợt 1), "Kiểu phóng to hình" (RPG Maker XP/VX/VX Ace, đợt 3), "Cài đặt của game (tiếng Anh)" (RPG Maker
     2000/2003, đợt 5).
   - **"Đang nạp game…" và "Nạp lại game"** (game HTML, 29/12/2026; `AgvnHtmlLoading`, `html-loading.js`): game nặng màn

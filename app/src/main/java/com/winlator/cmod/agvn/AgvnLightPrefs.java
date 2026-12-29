@@ -148,6 +148,16 @@ final class AgvnLightPrefs {
         save();
     }
 
+    /** The time on the screen of every game, Windows ones too ({@link AgvnClock}). */
+    boolean clock() {
+        return "1".equals(props.getProperty("clock"));
+    }
+
+    void setClock(boolean on) {
+        put("clock", on ? "1" : null);
+        save();
+    }
+
     /** The game's own key set ({@link AgvnLightLayout#toJson}), or null: the game type's keys then. */
     String layout(String game) {
         return props.getProperty("layout." + game);

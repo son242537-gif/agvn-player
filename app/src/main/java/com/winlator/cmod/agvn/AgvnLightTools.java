@@ -149,6 +149,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     /** Takes the keys off the screen while a gamepad plays. */
     final AgvnPadPlay pad;
     private final AgvnLightHud hud;
+    /** "Hiện giờ". */
+    final AgvnClock clock;
     final AgvnLightBar bar;
     private final AgvnLightMenu menu;
     final AgvnLightSlow slow;
@@ -212,6 +214,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         split = new AgvnTouchSplit(keys, layout);
         zoom = new AgvnZoomView(activity, true, this::waiting);
         hud = new AgvnLightHud(activity, host);
+        clock = new AgvnClock(activity, prefs);
         bar = new AgvnLightBar(this);
         cool = host.canCool() ? new AgvnLightCool(this) : null;
         menu = new AgvnLightMenu(this, this.gameName);
@@ -239,11 +242,13 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     /** A touch of the game's screen: each finger to the keys or to the game, as it landed ({@link AgvnTouchSplit}). */
     boolean dispatchTouch(MotionEvent event, AgvnTouchSplit.Rest rest) {
         AgvnMemoryWatch.touched();
+        if (AgvnTouchLock.on(activity)) return rest.dispatch(event); // all to its cover, none to the keys
         return split.dispatch(event, e -> zoom.dispatch(e, rest::dispatch), keysShown() && !editor.active());
     }
 
-    /** Back: ends editing, else closes the menu, else opens it. Always handled. */
+    /** Back: says how to unlock a locked screen, ends editing, else closes the menu, else opens it. Always handled. */
     boolean onBack() {
+        if (AgvnTouchLock.back(activity)) return true;
         if (editor.active()) editor.finish();
         else if (menu.isOpen()) menu.close();
         else openMenu();

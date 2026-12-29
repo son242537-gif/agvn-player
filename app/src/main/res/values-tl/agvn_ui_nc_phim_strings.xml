@@ -90,4 +90,9 @@
     <string name="agvn_nc_edit_undo">I-undo</string>
     <string name="agvn_nc_edit_undo_none">Wala nang maa-undo</string>
     <string name="agvn_nc_key_with">Pindutin kasabay ng %1$s</string>
+    <string name="agvn_nc_clock">Ipakita ang oras</string>
+    <string name="agvn_nc_lock">I-lock ang pagpindot</string>
+    <string name="agvn_nc_lock_how">Naka-lock ang pagpindot. Idiin ang daliri dito para i-unlock</string>
+    <string name="agvn_nc_lock_keep">Idiin mo pa nang kaunti…</string>
+    <string name="agvn_nc_lock_off">Naka-unlock na ang pagpindot</string>
 </resources>

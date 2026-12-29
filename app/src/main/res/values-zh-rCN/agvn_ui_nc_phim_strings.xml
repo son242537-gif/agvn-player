@@ -90,4 +90,9 @@
     <string name="agvn_nc_edit_undo">撤销</string>
     <string name="agvn_nc_edit_undo_none">没有可以撤销的了</string>
     <string name="agvn_nc_key_with">与 %1$s 同时按下</string>
+    <string name="agvn_nc_clock">显示时间</string>
+    <string name="agvn_nc_lock">锁定触摸</string>
+    <string name="agvn_nc_lock_how">触摸已锁定。按住这里解锁</string>
+    <string name="agvn_nc_lock_keep">再按住一会儿…</string>
+    <string name="agvn_nc_lock_off">触摸已解锁</string>
 </resources>

@@ -22,7 +22,7 @@ import com.winlator.cmod.R;
 /**
  * The menu Back (or [☰]) opens on a "Chạy nhẹ" game: a panel on the left, dark as the Windows games' sidebar, with
  * the game's own menu, the keyboard, the on-screen keys (show, opacity, vibration, move, key sets, the speed of "Tua
- * nhanh"), the zoom, "Xoay dọc", the HUD, a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and
+ * nhanh"), the zoom, "Xoay dọc", the HUD, the time, "Khóa chạm", a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and
  * quitting. The game waits behind it, or keeps running when its engine cannot wait ({@link AgvnLightTools.Host#canPause});
  * Back or a tap beside the panel closes it.
  */
@@ -39,7 +39,7 @@ final class AgvnLightMenu {
     private final ScrollView scroll;
     private final LinearLayout panel, sets;
     /** {@link #upright} and {@link #cool} are null for a runner without them. */
-    private final Switch keys, vibrates, zoom, upright, hud, cool;
+    private final Switch keys, vibrates, zoom, upright, hud, clock, cool;
     private final SeekBar opacity;
     /** True while {@link #open} sets the switches, so their listeners do nothing. */
     private boolean filling, open;
@@ -82,6 +82,8 @@ final class AgvnLightMenu {
         upright = !tools.host.canTurn() ? null
                 : switchRow("📱", R.string.agvn_nc_upright, (b, on) -> { if (!filling) after(() -> tools.upright.set(on)); });
         hud = switchRow("📊", R.string.agvn_light_hud, (b, on) -> { if (!filling) tools.setHud(on); });
+        clock = switchRow("🕒", R.string.agvn_nc_clock, (b, on) -> { if (!filling) tools.clock.set(on); });
+        row("🔒", R.string.agvn_nc_lock, TEXT, () -> after(() -> AgvnTouchLock.lock(a)));
         cool = tools.cool == null ? null : switchRow("❄", R.string.agvn_nc_cool, (b, on) -> { if (!filling) tools.cool.set(on); });
         row("📷", R.string.agvn_nc_shot, TEXT, () -> after(() -> AgvnShot.take(a))).setOnLongClickListener(v -> {
             after(() -> AgvnShot.askWhere(a, null));
@@ -120,6 +122,7 @@ final class AgvnLightMenu {
         zoom.setChecked(tools.zoom.on());
         if (upright != null) upright.setChecked(tools.upright.on());
         hud.setChecked(hudOn);
+        clock.setChecked(tools.clock.on());
         if (cool != null) cool.setChecked(tools.cool.on());
         opacity.setProgress(Math.round(keyOpacity * 100) - Math.round(AgvnLightPrefs.MIN_OPACITY * 100));
         filling = false;

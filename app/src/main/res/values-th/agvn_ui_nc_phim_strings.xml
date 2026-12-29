@@ -90,4 +90,9 @@
     <string name="agvn_nc_edit_undo">เลิกทำ</string>
     <string name="agvn_nc_edit_undo_none">ไม่มีอะไรให้เลิกทำแล้ว</string>
     <string name="agvn_nc_key_with">กดพร้อมกับ %1$s</string>
+    <string name="agvn_nc_clock">แสดงเวลา</string>
+    <string name="agvn_nc_lock">ล็อกการสัมผัส</string>
+    <string name="agvn_nc_lock_how">ล็อกการสัมผัสอยู่ กดค้างตรงนี้เพื่อปลดล็อก</string>
+    <string name="agvn_nc_lock_keep">กดค้างต่ออีกนิด…</string>
+    <string name="agvn_nc_lock_off">ปลดล็อกการสัมผัสแล้ว</string>
 </resources>
