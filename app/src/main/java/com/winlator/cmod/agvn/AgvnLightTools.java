@@ -214,6 +214,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         split = new AgvnTouchSplit(keys, layout);
         zoom = new AgvnZoomView(activity, true, this::waiting);
         hud = new AgvnLightHud(activity, host);
+        hud.movable(prefs, zoom::on);
         clock = new AgvnClock(activity, prefs);
         bar = new AgvnLightBar(this);
         cool = host.canCool() ? new AgvnLightCool(this) : null;

@@ -148,6 +148,16 @@ final class AgvnLightPrefs {
         save();
     }
 
+    /** Where the player dragged the HUD ({@link AgvnLightHudDrag}), or null. */
+    String hudAt() {
+        return props.getProperty("hudAt");
+    }
+
+    void setHudAt(String place) {
+        put("hudAt", place);
+        save();
+    }
+
     /** The time on the screen of every game, Windows ones too ({@link AgvnClock}). */
     boolean clock() {
         return "1".equals(props.getProperty("clock"));

@@ -42,6 +42,8 @@ Cần một game Unity đã chơi được, có phim, có thanh trượt (âm l�
 5. Lưu, bấm "Thoát game" rồi bấm Home ngay. Mở lại: save còn, nhật ký ghi `Thoát: game tự đóng sau … ms`.
 6. Đang chơi thì vuốt tắt app rồi mở lại: không bị hỏi gì, nhật ký ghi `Người chơi vuốt tắt AGVN`.
 7. Bật "Toàn màn hình cho mọi game", mở mỗi loại một game: kín màn hình, nút ở mép phải và mép dưới vẫn trúng.
+8. Một game Windows 2D đời cũ (không dùng DirectX 9 trở lên hay OpenGL), bật HUD: có số FPS. Chọn HUD "Cổ điển", thoát,
+   mở lại: HUD vẫn hiện.
 
 ## 2. "Tự sửa lỗi" từ đầu tới cuối
 
@@ -71,6 +73,7 @@ Cần một game MV, một game MZ. Phần vẽ bản đồ viết lại từ b�
 2. Mở menu, chuyển cảnh, chỗ game làm mờ hình: không có sọc ngang.
 3. Chạm vào dải giữa màn hình trúng như chỗ khác. Nhạc và tốc độ đi lại như trên PC.
 4. Làm lại bước 1 trên một máy Mali, là loại máy từng có đường kẻ.
+5. Bật HUD, kéo sang góc khác, thoát, mở lại: HUD ở góc đó, xoay dọc cũng vậy. Chạm nhanh vào HUD: game nhận cú chạm.
 
 ## 5. Ren'Py 8 và 7 ("Chạy nhẹ")
 

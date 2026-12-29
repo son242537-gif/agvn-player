@@ -205,6 +205,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     private short taskAffinityMaskWoW64 = 0;
     private String wineCpuTopologyValue = "";
     private int frameRatingWindowId = -1;
+    private final com.winlator.cmod.agvn.AgvnPlainFrames agvnPlainFrames = new com.winlator.cmod.agvn.AgvnPlainFrames();
 
     private int activeRendererWindowId = -1;
     private String lastRendererName = null;
@@ -648,6 +649,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     frameRatingWindowId = window.id;
                     activeRendererWindowId = window.id;
                     if (xServerView != null) xServerView.setFpsWindowId(window.id);
+                    if (classicHud != null) classicHud.update();
+                    if (modernHud != null) modernHud.onFrame();
+                } else if (frameRatingWindowId == -1 && lastRendererName == null // AGVN: a game without Vulkan and OpenGL
+                        && (classicHud != null || modernHud != null) && agvnPlainFrames.drew(window, xServer.screenInfo)) {
                     if (classicHud != null) classicHud.update();
                     if (modernHud != null) modernHud.onFrame();
                 }
@@ -1477,6 +1482,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 classicHud = new FrameRating(this, graphicsDriverConfig);
                 classicHud.setVisibility(View.GONE);
                 rootView.addView(classicHud);
+                classicHud.enableByUser(); // AGVN: as the other style below; it counts and shows nothing before that
                 renderer.setFrameRating(classicHud);
             } else if (hudMode == 2) {
 
