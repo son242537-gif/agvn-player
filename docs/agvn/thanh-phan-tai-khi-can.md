@@ -43,8 +43,8 @@ Bỏ hai tệp này khỏi APK thì APK và mỗi lần cập nhật nhẹ đi 1
   3. Bấm "Tải": hộp tiến độ có nút "Hủy". Đứt mạng thì app tự thử lại 5 lần, lần sau tải tiếp phần còn thiếu.
   4. Tải xong app so dung lượng và SHA-256 với số ghi sẵn trong app (cùng số với `scripts/agvn/pins.txt`). Sai thì xóa.
      Tệp trên GitHub có dung lượng khác số ghi sẵn thì app từ chối ngay từ đầu, không tải.
-  5. App giải nén như trước. Tệp Proton 10 (và Proton 11) tải về được xóa sau khi giải nén. Tệp Wine Mono (42 MB) được
-     **giữ lại**: Wine Mono phải giải nén riêng cho từng bản Wine, và lại lần nữa mỗi khi app cài lại hệ tệp gốc; giữ
+  5. App giải nén như trước. Tệp Proton 10, Proton 11 và DXVK Sarek tải về được xóa sau khi giải nén. Tệp Wine Mono (42 MB)
+     được **giữ lại**: Wine Mono phải giải nén riêng cho từng bản Wine, và lại lần nữa mỗi khi app cài lại hệ tệp gốc; giữ
      tệp thì những lần đó không phải hỏi và tải lại.
 - **Chỉ tải từ GitHub Releases của kho này**, ở bản phát hành có tag `thanh-phan-1` (`AgvnParts.TAG`). App chỉ gửi tên
   "AGVN-Player", không gửi đi thông tin gì của máy.
@@ -54,8 +54,10 @@ Bỏ hai tệp này khỏi APK thì APK và mỗi lần cập nhật nhẹ đi 1
   - Proton 10 (và Proton 11): game chạy tiếp trên bản Wine đang dùng. **App không hỏi lại ở mỗi lần mở.** Cách sửa
     "Chạy bằng Wine mới" coi như chưa thử (nó chưa chạy lần nào), nên "Tự sửa lỗi" sẽ mời lại khi lỗi còn; người chơi
     bấm lại thì app hỏi tải lại.
+  - DXVK Sarek: như Proton 10, game chạy tiếp trên DXVK 1.10.3.
   - Wine Mono: game vẫn mở, và báo thiếu .NET như khi chưa cài. Lần mở sau app hỏi lại, vì game .NET không chạy được
     khi thiếu nó.
+  - Ren'Py 8.6.2: game chạy bằng Ren'Py có sẵn trong app nếu bản đó đọc được, không thì bằng Windows, và không hỏi lại.
 - **Tệp tải dở** không ai tải tiếp trong 7 ngày thì app xóa lúc khởi động, trả chỗ cho máy.
 
 Tám điểm trên do một lượt soát mã độc lập ngày 03/12/2026 tìm ra trước khi bật công tắc (bản đầu tải xong mới báo
@@ -214,6 +216,10 @@ lựa chọn. Hộp "No access to memory location" của RPG Maker VX Ace không
 **Từ 02/12/2026 có thêm Proton 11**, một thành phần không bao giờ gói trong APK ([`proton-11.md`](./proton-11.md)).
 Lệnh trong tệp đó tạo `thanh-phan-1` với cả ba tệp; chạy lệnh đó thì bỏ qua bước 1 dưới đây.
 
+**Từ 29/12/2026 có thêm Ren'Py 8.6.2** (khoảng 26 MB, giải nén ra khoảng 60 MB), cũng không bao giờ gói trong APK. Mã đã
+có sẵn, phần tải **chưa lên** Releases nên app chưa hỏi tải nó: các bước bật ở [`engine-rieng.md`](./engine-rieng.md),
+mục "Ren'Py 8.6.2, phần tải khi cần".
+
 1. **Đưa hai tệp lên Releases, một lần.** Sau một lần dựng bản trên PC, hai tệp đã nằm trong thư mục mã nguồn:
 
    ```powershell
@@ -287,3 +293,10 @@ gh release upload thanh-phan-1 `
 Chưa làm, ghi lại để tính sau: bộ tiếng GeneralUser GS cho nhạc MIDI (32 MB, hiện chưa có trong APK, xem
 [`nhac-midi.md`](./nhac-midi.md)); engine Godot (23 MB) và Ren'Py cho người chỉ chơi game Windows. Hệ tệp gốc của Wine
 (185 MB) và Proton 9 (70 MB) thì mọi game Windows đều cần.
+
+DXVK 2.7.1 cũng sẽ là một thành phần tải khi cần, nếu đo thấy hơn bản đang dùng. Script làm gói đã có, app chưa mời tải:
+xem "DXVK 2.7.1 và bản arm64ec" trong [`hieu-nang-moi-may.md`](./hieu-nang-moi-may.md).
+
+DXVK Sarek 1.15 (từ 29/12/2026) đã có đủ trong app: script làm gói, mục trong `AgvnParts` và cách sửa `dxvk-sarek`. App chưa
+mời tải vì gói chưa đăng: `AgvnParts.SAREK` còn để dung lượng 0. Cách đăng: xem "DXVK-Sarek cho máy Mali" trong
+[`hieu-nang-moi-may.md`](./hieu-nang-moi-may.md).

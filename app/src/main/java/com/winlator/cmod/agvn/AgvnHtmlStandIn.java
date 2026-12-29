@@ -110,6 +110,7 @@ final class AgvnHtmlStandIn {
                 byte[] all = Files.readAllBytes(packed.toPath());
                 byte[] out = java.util.Arrays.copyOfRange(all, HEADER.length, all.length);
                 for (int i = 0; i < key.length && i < out.length; i++) out[i] ^= key[i];
+                if (AgvnHtmlWrongKey.isPng(out, 0)) System.arraycopy(AgvnArt.PNG_HEAD, 0, out, 0, key.length); // whatever its key
                 return out;
             } catch (IOException e) {
                 return null;

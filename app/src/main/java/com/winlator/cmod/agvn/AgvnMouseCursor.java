@@ -14,7 +14,7 @@ import java.util.function.Consumer;
  * as before. Nothing changes for a game played with the pointer shown. UI thread.
  */
 public final class AgvnMouseCursor {
-    private final boolean touchPlay;
+    private boolean touchPlay;
     private final Consumer<Boolean> show;
     private boolean shown;
 
@@ -22,6 +22,13 @@ public final class AgvnMouseCursor {
     public AgvnMouseCursor(boolean touchPlay, Consumer<Boolean> show) {
         this.touchPlay = touchPlay;
         this.show = show;
+    }
+
+    /** The player chose another way to touch the game ({@link AgvnTouchMode}); {@code touchPlay}: one with no pointer. */
+    public void touchPlay(boolean touchPlay) {
+        this.touchPlay = touchPlay;
+        shown = !touchPlay;
+        show.accept(shown);
     }
 
     /** {@code event} reached the game screen: a mouse's shows the pointer, a finger's hides it again. */

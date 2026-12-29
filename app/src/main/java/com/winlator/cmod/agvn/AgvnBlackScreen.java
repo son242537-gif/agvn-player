@@ -200,7 +200,7 @@ public final class AgvnBlackScreen {
         int sw = xServer.screenInfo.width, sh = xServer.screenInfo.height;
         // a window that followed the screen made larger for it gets no larger one (AgvnScreenGrowth)
         boolean follows = window != null && AgvnScreenGrowth.followed(s, window[2], window[3], sw, sh);
-        String bigger = AgvnBlackScreenRules.bigger(screen, s.getExtra(AgvnKirikiri.EXTRA_GAME_SIZE),
+        String bigger = AgvnBlackScreenRules.bigger(screen, AgvnKirikiri.kept(s),
                 follows ? null : window, refused);
         java.util.Properties state = AgvnGoodConfig.load(activity, s);
         if (bigger != null && AgvnFailedFix.failed(state, AgvnFailedFix.screen(bigger),

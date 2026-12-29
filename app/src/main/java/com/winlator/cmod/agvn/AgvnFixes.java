@@ -35,11 +35,12 @@ final class AgvnFixes {
             "driver-other", "wined3d", "godot-renderer", "godot-angle", "godot-undo", "render-gmem", "render-auto",
             "emulator-stable", "emulator-fast", "wincomponent", "wrapper-constants", "wrapper-clip", "wine-mono",
             "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
-            "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", "ue-wait",
+            "bcn-full", AgvnBcnLayer.FIX, "bcn-cpu", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off",
+            "raw-mouse", "ue-wait",
             AgvnExe64.FIX, AgvnExeMain.FIX, AgvnDllProxy.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
             AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX, "unity-gfx-direct",
-            AgvnFexNew.FIX);
+            AgvnFexNew.FIX, AgvnMemoryType.FIX_OPAQUE, AgvnMemoryType.FIX_AHB, AgvnSarek.ID);
     /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
     private static final List<String> TO_LIGHT = Arrays.asList(
             "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);
@@ -155,6 +156,9 @@ final class AgvnFixes {
                 return AgvnMediaFoundation.fix(a, s);
             case AgvnGpuAlloc.FIX: // the driver refused memory it could export: DXVK makes shared textures plain ones
                 return AgvnGpuAlloc.fix(a, s);
+            case AgvnMemoryType.FIX_OPAQUE: // a 32-bit game's memory, asked of the driver in another way
+            case AgvnMemoryType.FIX_AHB:
+                return AgvnMemoryType.fix(a, s, finding, id);
             case "page-light": { // a web game on Windows, its page in Android's own browser (AgvnElectronGame)
                 GameExeResolver.Engine engine = AgvnRunMode.engine(s.getExtra(AgvnGameImporter.EXTRA_ENGINE));
                 File page = AgvnElectronGame.pageOf(AgvnEngineLogs.gameDir(s), engine);
@@ -173,7 +177,7 @@ final class AgvnFixes {
                 return !light && !dir.isEmpty() && AgvnEasyRpgGame.canRun(new File(dir))
                         ? new Fix(id, a.getString(R.string.agvn_fix_rgss_light), AgvnHtmlGame.RUNNER_EASYRPG) : null;
             }
-            case AgvnRenpyVolume.FIX: // a Ren'Py 8 game in "Chạy nhẹ" silent from the sound levels it keeps
+            case AgvnRenpyVolume.FIX: // a Ren'Py game in "Chạy nhẹ" silent from the sound levels it keeps
                 return AgvnRenpyVolume.fix(a, s);
             case AgvnRenpyWine.LIGHT: // a Ren'Py 6 or 7 game tried on "Chạy nhẹ" (AgvnRenpyPy2)
             case AgvnRenpyWine.ANGLE: // Ren'Py through ANGLE for a black game
@@ -205,6 +209,8 @@ final class AgvnFixes {
                 String to = dxvk(s) && s.container.getWineVersion().contains("arm64ec") ? AgvnFixEdits.arm64ecDxvk(dxvkVersion(s)) : null;
                 return to == null ? null : fix(a, id, R.string.agvn_fix_dxvk_arm64ec, to);
             }
+            case AgvnSarek.ID: // DXVK 1.10.3's own line, kept up by others: a part to download
+                return AgvnSarek.make(a, s);
             case "driver-other": {
                 String to = turnip(a, s) ? SYSTEM : DefaultVersion.WRAPPER_ADRENO;
                 if (!DriverSafety.isUsable(a, to)) return null;

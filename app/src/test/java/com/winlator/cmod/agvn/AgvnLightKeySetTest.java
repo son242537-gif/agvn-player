@@ -12,6 +12,9 @@ import org.junit.Test;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /** A "Chạy nhẹ" game's own key set: keys changed, added and deleted, kept and read back, and what each game gets. */
 public class AgvnLightKeySetTest {
@@ -58,6 +61,97 @@ public class AgvnLightKeySetTest {
         assertEquals(0.865f, again.elements.get(1).x, 1e-6);
         assertEquals(0.9f, again.elements.get(1).scale, 1e-6);
         assertArrayEquals(new String[]{"KEY_SPACE", "NONE", "NONE", "NONE"}, again.elements.get(6).bindings);
+    }
+
+    /** "Mặc định" went back to the .icp's keys alone, and "Xong" kept those: the game had no "Tua nhanh" any more. */
+    @Test
+    public void theDefaultKeysHaveTheAppsOwnToo() throws Exception {
+        AgvnLightLayout rpg = layout(AgvnLayouts.RPG);
+        rpg.extra = set -> {
+            AgvnHtmlRightButton.add(set, "Chuột phải");
+            AgvnFastForward.add(set, "Tua nhanh");
+        };
+        rpg.elements.clear();
+        rpg.reset();
+        rpg.reset();
+        AgvnLightLayout kept = layout(AgvnLayouts.RPG);
+        assertTrue(kept.load(rpg.toJson()));
+        assertEquals("the .icp's seven, and each of the app's once", 9, kept.elements.size());
+        assertEquals("Chuột phải", kept.elements.get(7).text);
+        assertArrayEquals(new String[]{AgvnFastForward.BINDING}, kept.elements.get(8).bindings);
+        rpg.use(icp(AgvnLayouts.VN)); // [🗂]: another set, whose next start has them as well
+        assertArrayEquals(new String[]{AgvnFastForward.BINDING}, rpg.elements.get(rpg.elements.size() - 1).bindings);
+        String tools = new String(Files.readAllBytes(
+                new File("src/main/java/com/winlator/cmod/agvn/AgvnLightTools.java").toPath()), StandardCharsets.UTF_8);
+        String extra = tools.substring(tools.indexOf("layout.extra = "), tools.indexOf("keys = new AgvnLightKeys("));
+        assertTrue(extra.contains("host.addKeys(set);") && extra.contains("AgvnFastForward.add(set,"));
+    }
+
+    /** A set of a Windows game whose "Chạy" stays down with a tap, saved from a "Chạy nhẹ" one: it lost that. */
+    @Test
+    public void aKeyThatStaysDownIsKeptSo() throws Exception {
+        AgvnLightLayout action = layout(AgvnLayouts.ACTION);
+        AgvnLightLayout again = layout(AgvnLayouts.RPG);
+        assertTrue(again.load(action.toJson()));
+        int down = 0;
+        for (int i = 0; i < again.elements.size(); i++) {
+            assertEquals(action.elements.get(i).toggle, again.elements.get(i).toggle);
+            if (!again.elements.get(i).toggle) continue;
+            down++;
+            assertArrayEquals(new String[]{"KEY_SHIFT_L", "NONE", "NONE", "NONE"}, again.elements.get(i).bindings);
+        }
+        assertEquals(1, down);
+        String saved = AgvnKeySets.profileJson(again.toJson(), 12, "Của tôi");
+        assertEquals("for the Windows controls, on every key", again.elements.size(), saved.split("\"toggleSwitch\":").length - 1);
+        assertEquals(1, saved.split("\"toggleSwitch\":true").length - 1);
+    }
+
+    /** What a version up to 0.1.148 kept of these keys: it knew nothing of "Giữ". */
+    private static String old(AgvnLightLayout keys) {
+        return keys.toJson().replaceAll(",\"toggleSwitch\":(true|false)", "");
+    }
+
+    private static List<String> stay(AgvnLightLayout keys) {
+        List<String> found = new ArrayList<>();
+        for (AgvnLightLayout.Element e : keys.elements) if (e.toggle) found.add(e.text);
+        return found;
+    }
+
+    /** "Tua" stayed down with AGVN's keys, and no more in a game whose player had moved one of them before. */
+    @Test
+    public void keysKeptByAnOlderVersionStayDownToo() throws Exception {
+        AgvnLightLayout vn = layout(AgvnLayouts.VN), action = layout(AgvnLayouts.ACTION), now = layout(AgvnLayouts.VN);
+        vn.elements.get(0).x = 0.4f;
+        assertTrue(now.load(old(vn)));
+        assertEquals(Arrays.asList("Tua"), stay(now));
+        assertEquals("they say so from now on, also as a set of the player's", vn.toJson(), now.toJson());
+        assertTrue(new String(Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/AgvnLightTools.java").toPath()),
+                StandardCharsets.UTF_8).contains("if (own && !layout.toJson().equals(prefs.layout(game))) prefs.setLayout("));
+        now.use(icp(AgvnLayouts.ACTION)); // a set loaded with [🗂], then changed
+        assertTrue(now.load(old(action)));
+        assertEquals(Arrays.asList("Chạy"), stay(now));
+
+        now = layout(AgvnLayouts.VN);
+        vn.elements.get(4).bindings = new String[]{"KEY_A"}; // "Tua" was made another key
+        assertTrue(now.load(old(vn)));
+        assertEquals(Arrays.asList(), stay(now));
+        vn = layout(AgvnLayouts.VN);
+        vn.elements.get(4).toggle = false; // the player took "Giữ" away, in this version
+        assertTrue(now.load(vn.toJson()));
+        assertEquals(Arrays.asList(), stay(now));
+    }
+
+    /** The way back for a game that walks aslant badly: this pad keeps to four directions, here and in a saved set. */
+    @Test
+    public void aPadKeptToFourDirectionsIsKeptSo() throws Exception {
+        AgvnLightLayout rpg = layout(AgvnLayouts.RPG);
+        assertFalse(rpg.elements.get(0).fourWay);
+        rpg.elements.get(0).fourWay = true;
+        AgvnLightLayout again = layout(AgvnLayouts.RPG);
+        assertTrue(again.load(AgvnKeySets.profileJson(rpg.toJson(), 12, "Của tôi")));
+        for (int i = 0; i < again.elements.size(); i++) assertEquals(i == 0, again.elements.get(i).fourWay);
+        again.reset();
+        assertFalse("\"Mặc định\"", again.elements.get(0).fourWay);
     }
 
     @Test

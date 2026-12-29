@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
  * Unreal AppData/Local/&lt;project&gt;/Saved/SaveGames, Godot's user:// ({@link AgvnGodotUserDir}, the same on "Chạy
  * nhẹ"), and those {@link GameSaveManager} finds by the game's name. Ren'Py 8 and RPG Maker games on "Chạy nhẹ" save in
  * the game folder as on a PC, RPG Maker MV/MZ ones through {@link AgvnHtmlSaves}; Ren'Py 6 and 7 ones in folders of the
- * app ({@link AgvnRenpySaves}).
+ * app ({@link AgvnRenpySaves}); other page games have what their page keeps in a file ({@link AgvnHtmlStorePlace}).
  * Unity PlayerPrefs, which live in the registry, are handled by {@link AgvnSavePrefs}.
  */
 final class AgvnSaveLocations {
@@ -65,7 +65,14 @@ final class AgvnSaveLocations {
         File profile = new File(shortcut.container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
         for (String rel : inProfile(exe, gameDir, engine, GameSaveManager.getSaveRoots(shortcut)))
             out.add(new Location(new File(profile, rel), "profile/" + rel, null));
+        AgvnHtmlStorePlace.add(out, AgvnHtmlStorePlace.pageOf(shortcut), new File(SettingsFragment.DEFAULT_WINLATOR_PATH),
+                AgvnRunMode.isLight(shortcut));
         return out;
+    }
+
+    /** False when none of {@code places} is known to be read as the game runs now: Windows does not read a page's file. */
+    static boolean known(List<Location> places, boolean light) {
+        return !places.isEmpty() && (light || !AgvnHtmlStorePlace.ZIP.equals(places.get(0).zipPath));
     }
 
     /** Save places inside the game folder for {@code engine} (a {@link GameExeResolver.Engine} name). */

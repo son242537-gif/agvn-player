@@ -13,6 +13,9 @@
 #     memory is short (agvn_mobile.py, the file Ren'Py 8 gets too): Ren'Py 7.8.7 has the same two spots.
 #   - AGVN_RENPY_READING, AGVN_RENPY_LANGUAGE: text size, font, reading aloud from the app's menu, and a new game's
 #     language (agvn_reading.py, the file Ren'Py 8 gets too).
+#   - AGVN_RENPY_LIVE2D_MISSING: what a Live2D game says instead of closing with no word (agvn_live2d.py).
+#   - AGVN_RENPY_RESET_VOLUME: the sound levels the game keeps go into log.txt at each start, and back to full when
+#     the app asks (agvn_volume.py, the file Ren'Py 8 gets too).
 # Ren'Py 7 compares a script with its compiled file by the plain MD5 every Ren'Py 6.99 to 7.8 used, so a game's
 # .rpyc files are used as they are without help.
 # Written in what Python 2.7 and Python 3 both read: the test (tools/agvn/tests/test_renpy7_start.py) runs it on the
@@ -159,6 +162,46 @@ def patch_when_imported(install):
         time.sleep(0.05)
 
 
+class WhenImported(object):
+    """
+    Runs a function on a module of Ren'Py's (hooks: by the module's name) once it is imported, before Ren'Py goes on. A
+    thread that looks for the module, as above, can come too late: Ren'Py backs up its modules right after it imported
+    them, and a reload brings them back as they were then. Whatever goes wrong here, Ren'Py goes on as it is.
+    """
+
+    def __init__(self, hooks):
+        self.hooks = hooks
+
+    def find_module(self, name, path=None):
+        return self if name in self.hooks else None
+
+    def load_module(self, name):
+        hook = self.hooks.pop(name)  # so the import below is Python's own
+        __import__(name)
+        module = sys.modules[name]
+
+        try:
+            hook(module)
+        except Exception as e:
+            print("AGVN: %s: %s" % (name, e))
+
+        return module
+
+
+def import_hooks():
+    hooks = {}
+
+    try:
+        import agvn_live2d
+        hooks["renpy.gl2.live2d"] = agvn_live2d.install
+        import agvn_volume
+        hooks["renpy.persistent"] = agvn_volume.install
+    except Exception as e:
+        print("AGVN: Live2D, sound levels: %s" % (e,))
+
+    return hooks
+
+
 def background(target, name, args=()):
     thread = threading.Thread(target=target, name=name, args=args)
     thread.daemon = True
@@ -186,6 +229,7 @@ def begin(environ=os.environ):
     except Exception as e:
         print("AGVN: text and voice: %s" % (e,))
 
+    sys.meta_path.insert(0, WhenImported(import_hooks()))
     background(keep_old_names, "agvn-old-names")
 
     if environ.get("AGVN_RENPY_STRETCH") == "1":

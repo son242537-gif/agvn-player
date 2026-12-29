@@ -30,6 +30,7 @@ import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.FileUpload
 import androidx.compose.material.icons.outlined.Gamepad
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -97,6 +98,7 @@ interface InputControlsCallbacks {
     fun onRemoveProfile()
     fun onImportProfile()
     fun onExportProfile()
+    fun onSendProfile() // AGVN
     fun onOpenEditor()
     fun onOpenController(index: Int)
     fun onRemoveController(index: Int)
@@ -155,6 +157,7 @@ private fun InputControlsScreen(model: InputControlsModel, callbacks: InputContr
                     item { ProfileSection(model, selectedName, callbacks) }
                     item { OpacityCard(model.opacityPercent, callbacks::onOpacityChanged) }
                     item { TransferActions(callbacks) }
+                    item { SendButton(callbacks) }
                     item { EditorButton(callbacks) }
                 }
                 LazyColumn(
@@ -191,6 +194,7 @@ private fun PortraitContent(model: InputControlsModel, selectedName: String, cal
         item { ProfileSection(model, selectedName, callbacks) }
         item { OpacityCard(model.opacityPercent, callbacks::onOpacityChanged) }
         item { TransferActions(callbacks) }
+        item { SendButton(callbacks) }
         item { EditorButton(callbacks) }
         item {
             Text(
@@ -239,6 +243,17 @@ private fun TransferActions(callbacks: InputControlsCallbacks) {
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         ) { Icon(Icons.Outlined.FileUpload, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.export)) }
     }
+}
+
+/** AGVN: "Xuất" only leaves a file in a folder; this hands it to the app the player talks to friends with. */
+@Composable
+private fun SendButton(callbacks: InputControlsCallbacks) {
+    OutlinedButton(
+        onClick = callbacks::onSendProfile,
+        modifier = Modifier.fillMaxWidth().height(48.dp),
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) { Icon(Icons.Outlined.Share, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.agvn_nc_set_send)) }
 }
 
 @Composable

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN: Ren'Py 8.6 games on "Chạy nhẹ" (agvn/AgvnRenpy86). app/agvn-renpy86.gradle merges this into the app's
+     manifest once the part they need is published; before that none of these screens is in the app. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- finds which Ren'Py the game runs on, asks for the part, unpacks it -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnRenpy86Gate"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:launchMode="singleTop"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+
+        <!-- another library than Ren'Py 8.5.3's, so another process -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnRenpy86Activity"
+            android:process=":renpy86"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:launchMode="singleTop"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+
+        <service
+            android:name="com.winlator.cmod.agvn.AgvnRenpy86Activity$KeepAlive"
+            android:process=":renpy86"
+            android:foregroundServiceType="specialUse"
+            android:exported="false" />
+    </application>
+</manifest>

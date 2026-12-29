@@ -67,6 +67,7 @@ final class AgvnRepairCheck {
             case "dxvk-other":
             case "dxvk-old":
             case "dxvk-arm64ec":
+            case AgvnSarek.ID:
                 return dx.contains("dxvk") && (to.isEmpty() || to.equals(
                         AgvnFixEdits.configValue(value(ran, "dxwrapperConfig", envDxConfig), "version", ',')));
             case "driver-other": {

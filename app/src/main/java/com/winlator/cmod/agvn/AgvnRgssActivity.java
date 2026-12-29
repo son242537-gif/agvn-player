@@ -10,11 +10,13 @@ import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 
+import com.winlator.cmod.R;
 import com.winlator.cmod.agvn.sdl.SDLActivity;
 import com.winlator.cmod.agvn.sdl.SDLSurface;
 import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
+import java.util.function.Consumer;
 
 /**
  * Plays an RPG Maker XP/VX/VX Ace game on "Chạy nhẹ" ({@link AgvnRgssGame}) with mkxp-z (libmkxp-z.so, built by
@@ -44,6 +46,8 @@ public class AgvnRgssActivity extends SDLActivity {
     private File fpsFile;
     /** There while "Tua nhanh" is on, as many bytes long as the speed: agvn_fast.rb looks at it. */
     private File fastFile;
+    /** The way to enlarge the picture that was picked since the game started: agvn_scaling.rb looks at it. */
+    private File scalingFile;
     private AgvnLightTools tools;
     private boolean failed;
 
@@ -70,6 +74,8 @@ public class AgvnRgssActivity extends SDLActivity {
         fpsFile.delete();
         fastFile = new File(runDir, "fast");
         fastFile.delete();
+        scalingFile = new File(runDir, "scaling");
+        scalingFile.delete();
         oldRuby = getIntent().getBooleanExtra(EXTRA_OLD_RUBY, false);
         if (dir != null) config = AgvnRgssFiles.prepare(this, new File(dir), driveC != null ? new File(driveC) : null, runDir,
                 getIntent().getBooleanExtra(EXTRA_FRAME_SKIP, false),
@@ -85,6 +91,7 @@ public class AgvnRgssActivity extends SDLActivity {
         nativeSetenv("AGVN_MKXPZ_ERROR_FILE", errorFile.getPath());
         nativeSetenv("AGVN_RGSS_FPS_FILE", fpsFile.getPath());
         nativeSetenv("AGVN_RGSS_FAST_FILE", fastFile.getPath()); // agvn_fast.rb
+        nativeSetenv(AgvnRgssScaling.ENV, scalingFile.getPath()); // agvn_scaling.rb
         nativeSetenv("AGVN_RGSS_FILES_LOG", config.filesLog.getPath()); // agvn_files.rb
         if (driveC != null) nativeSetenv("AGVN_RGSS_DRIVE_C", driveC); // agvn_env.rb
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_RGSS, config.gameDir); // "Tự sửa lỗi" reads how it ends
@@ -129,6 +136,14 @@ public class AgvnRgssActivity extends SDLActivity {
         return true;
     }
 
+    /**
+     * Keeps the orientation the manifest sets, or "Xoay dọc" ({@link AgvnUpright}), as Ren'Py's screen does. SDL asks for
+     * any as the game's window opens: held upright the phone turned the game, with the wide screen's keys tiny over it.
+     */
+    @Override
+    public void setOrientationBis(int w, int h, boolean resizable, String hint) {
+    }
+
     /** mkxp-z's own box, in English and with only an OK: an error it has written down is told by {@link #finish}. */
     @Override
     public int messageboxShowMessageBox(int flags, String title, String message, int[] buttonFlags, int[] buttonIds,
@@ -154,6 +169,16 @@ public class AgvnRgssActivity extends SDLActivity {
         }
 
         @Override
+        public int settingsLabel() {
+            return R.string.agvn_nc_scaling_title;
+        }
+
+        @Override
+        public void openSettings() {
+            AgvnRgssScaling.choose(AgvnRgssActivity.this, tools.prefs, tools.game, scalingFile);
+        }
+
+        @Override
         public void showKeyboard() {
             showTextInput(0, 0, 1, 1); // typed letters reach the game as keys, and as text for scripts that ask for it
         }
@@ -161,6 +186,17 @@ public class AgvnRgssActivity extends SDLActivity {
         @Override
         public void quit() {
             nativeSendQuit(); // as when a PC window is closed
+        }
+
+        @Override
+        public boolean canTurn() {
+            return true;
+        }
+
+        /** RPG Maker's 4:3; a game's own wider picture has all of the width in it too. */
+        @Override
+        public void askPicture(Consumer<Float> told) {
+            told.accept(4 / 3f);
         }
 
         @Override

@@ -148,6 +148,10 @@ if (-not $DryRun) {
             }
         }
     }
+    # Ren'Py 8.6.2, once pins.txt names it, is always such a download (AgvnParts.RENPY86, app/agvn-renpy86.gradle)
+    if ((Select-String -Path 'scripts\agvn\pins.txt' -Pattern '^renpy86_part_sha256=' -Quiet) -and $parts -notmatch 'renpy-8\.6\.2-arm64\.zip') {
+        Stop-With "Release thanh-phan-1 chưa có tệp renpy-8.6.2-arm64.zip, mà bản này mời người chơi tải Ren'Py 8.6.2 từ đó. Xem mục Ren'Py 8.6.2 trong docs\agvn\engine-rieng.md, rồi chạy lại script."
+    }
 }
 $defaultNotes = "docs\agvn\release\ghi-chu-phat-hanh-v$name.txt"
 if ($NotesFile) { $Notes = (Get-Content -Encoding UTF8 -Raw -ErrorAction Stop $NotesFile).Trim() }

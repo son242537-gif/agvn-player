@@ -148,6 +148,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         // AGVN: sessions whose process Android killed get their logs and exit reason now
         new Thread(() -> com.winlator.cmod.agvn.AgvnSessionLog.finishPending(getApplicationContext()), "AgvnSessionLog").start();
         com.winlator.cmod.agvn.AgvnNoMedia.markLibraryOnce(this); // AGVN: games' pictures out of the phone's Gallery
+        com.winlator.cmod.agvn.AgvnGameIds.libraryOnce(this); // AGVN: which folder's saves have which name
         com.winlator.cmod.agvn.AgvnProfileUpdate.look(this); // AGVN: newer profiles for games in the library, asked once
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && (Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED))

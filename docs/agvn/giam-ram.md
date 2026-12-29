@@ -10,12 +10,15 @@ giữ lại. Tài liệu này ghi lại AGVN làm gì ở từng mức và vì s
 | Thành phần | Siêu nhẹ | Thấp | Trung bình | Cao, Rất cao |
 |---|---|---|---|---|
 | FPS lúc vào game (mọi loại game; chỉnh lại được trong game) | 20 | 24 | 30 | Cao: 30. Rất cao: không giới hạn |
-| DXVK: khối bộ nhớ 16 MB (`dxvk.maxChunkSize=16`) | có | có | có | không |
-| DXVK: giải phóng pipeline library không dùng (`dxvk.trackPipelineLifetime=True`) | có | có | không | không |
+| DXVK 2.3.1 (*): khối bộ nhớ 16 MB (`dxvk.maxChunkSize=16`) | có | có | có | không |
+| DXVK 2.3.1 (*): giải phóng pipeline library không dùng (`dxvk.trackPipelineLifetime=True`) | có | có | không | không |
 | Ren'Py: bộ đệm ảnh (`config.image_cache_size_mb`), trong Wine và "Chạy nhẹ" | 128 MB | 192 MB | 256 MB | để game tự chọn |
 | Unity: mức chất lượng thấp nhất của game | có | có | không | không |
 | Unreal: texture pool (`r.Streaming.PoolSize`); với driver của máy (Mali, Qualcomm) là một phần tư, ít nhất 64 MB | 384 MB | 512 MB | 768 MB | Cao: 1024 MB. Rất cao: 1536 MB |
 | Zink (OpenGL): vùng đệm bộ đệm GPU đã dùng xong | 256 MB | 256 MB | 256 MB | 256 MB |
+
+(*) Hai dòng này không có tác dụng với DXVK 1.10.3, tức trên máy Mali và máy có Vulkan dưới 1.3: xem "DXVK 1.10.3" ở mục
+"Chi tiết".
 
 Mức "Tự động" dùng mức gợi ý cho máy: máy yếu là Thấp, máy tầm trung là Trung bình, máy flagship là Cao. Khi app nâng mức
 một dòng máy, game có từ trước vẫn theo mức cũ (xem `hieu-nang-moi-may.md`).
@@ -35,7 +38,7 @@ hy sinh game khác để sửa lỗi riêng của một máy.
 
 | Engine | Phần giảm |
 |---|---|
-| DXVK (mọi game DirectX 8–11: Unity, Unreal, game khác) | Khối bộ nhớ 16 MB, giải phóng pipeline library không dùng |
+| DXVK 2.3.1 (game DirectX 8–11: Unity, Unreal, game khác). Máy Mali chạy 1.10.3 thì không có phần này | Khối bộ nhớ 16 MB, giải phóng pipeline library không dùng |
 | Unity | Mức chất lượng thấp nhất của game |
 | Unreal | Texture pool của Siêu nhẹ (384 MB), trên driver của máy là một phần tư: 96 MB |
 | Ren'Py (Wine và "Chạy nhẹ") | Bộ đệm ảnh 128 MB, chỉ khi game từng hết RAM (ảnh Ren'Py không phải BCn) |
@@ -94,6 +97,17 @@ app ghi được từ bên ngoài game cho phần này.
   - Theo mặc định, DXVK chỉ giải phóng pipeline library cho game 32-bit. Ở Siêu nhẹ và Thấp, nó làm vậy cho mọi game.
     Đổi lại, game có thể khựng nhẹ khi gặp lại shader cũ.
   - Nguồn: `dxvk.conf` và `src/dxvk/dxvk_memory.cpp` của bản v2.3.1.
+- **DXVK 1.10.3 (máy Mali, máy có Vulkan dưới 1.3): không bớt được gì ở lớp này.**
+  - Bản này không đọc `DXVK_CONFIG` (chỉ đọc tệp `DXVK_CONFIG_FILE` chỉ tới, hoặc `dxvk.conf` cạnh game). Ghi ra tệp cũng
+    vô ích: nó chưa có `dxvk.maxChunkSize` và `dxvk.trackPipelineLifetime`. Sáu mục `dxvk.*` của nó không mục nào bớt
+    được bộ nhớ trên điện thoại (`src/dxvk/dxvk_options.cpp`). Cỡ khối ghi cứng trong mã: 128 MB, hoặc 64 MB cho phần CPU cũng đọc được (game
+    32-bit: 16 MB), và giữ lại một khối trống mỗi loại.
+  - Còn hai mục bớt được bộ nhớ thật, app cố ý không dùng. `d3d11.disableMsaa` bỏ khử răng cưa, hình xấu đi, và chỉ game
+    có bật khử răng cưa mới bớt. `d3d9.evictManagedOnUnlock` bỏ bản sao texture ở RAM, rồi chép ngược từ GPU về khi game
+    cần lại: trên Mali, texture nén đã được giải ra lớn gấp 4–8 lần mà hai bộ giải của app chỉ lo chiều chép lên, nên chép
+    ngược sẽ ghi tràn ra ngoài vùng nhớ của game (bộ giải mới `libagvnbcn.so` thì bỏ lệnh chép ngược đó).
+  - Trên máy Mali, phần bớt RAM còn lại là của engine (Unity, Unreal, Ren'Py) và của FEX. Muốn bớt ở lớp DirectX thì phải
+    đổi DXVK: DXVK-Sarek có cách chia bộ nhớ mới, đang chờ đăng (`hieu-nang-moi-may.md`).
 - **Ren'Py:**
   - AGVN ghi file `game/zz_agvn_mem.rpy`, chạy ở `init 999`, tức sau code của game. Ở mức Cao, AGVN xoá file này cùng
     với `.rpyc` mà Ren'Py dịch ra.
@@ -107,8 +121,8 @@ app ghi được từ bên ngoài game cho phần này.
 - **Unreal trên driver của máy:**
   - Unreal tính texture theo cỡ nén BCn. Driver của máy (Mali, và Qualcomm khi không dùng Turnip) không đọc được BCn,
     nên wrapper giải nén texture ra lớn gấp 4–8 lần. Texture pool vì vậy chiếm RAM gấp ít nhất 4 lần con số đặt.
-  - AGVN đặt pool bằng một phần tư mức của thanh, ít nhất 64 MB và không lớn hơn mức gốc (`AgvnBcn.texturePool`).
-    Turnip đọc BCn trực tiếp nên giữ nguyên mức.
+  - AGVN đặt pool bằng một phần tư mức của thanh, ít nhất 64 MB và không lớn hơn mức gốc (`AgvnBcn.texturePool`). Game
+    dùng "Kiểu giả lập BCn: astc" thì bằng một nửa. Turnip đọc BCn trực tiếp nên giữ nguyên mức.
   - Ví dụ ngày 05/10: Legend Cleaner (Unreal) trên máy Mali-G610 7,2 GB lên 4,1 GB khi đang tải rồi bị tắt vì hết RAM.
   - Đổi lại, texture của game Unreal trên các máy này mờ hơn. Mức mới chưa được đo trên máy thật.
 - **FEX (bộ dịch lệnh CPU), chỉ cho game từng hết RAM:**
@@ -152,6 +166,32 @@ process" cộng các dòng `com.agvn.player` (gồm `:renpy`, `:renpy7`, `:rgss`
 cộng thêm dòng `sandboxed_process` của trang. Lớn hơn mức trên thì nâng mức đó trong `RamGuard`. Chỉ hạ mức của một
 engine sau khi đã đo như vậy: số 906 MB của Ren'Py mới là ở màn tiêu đề, chưa phải sau 10 phút chơi.
 
+### Mức RAM cho mỗi app (Android 17 trở lên)
+
+Từ Android 17, máy có thể chỉ cho mỗi app dùng một mức RAM, dù máy còn bao nhiêu RAM trống. App và mọi tiến trình Wine
+của game tính chung; bộ nhớ của driver GPU và DMA-BUF không tính. Quá mức thì máy làm app chậm lại, rồi tắt app, hoặc chỉ
+tắt tiến trình game. App không nâng được mức này. Mức Google đề xuất
+(`source.android.com/docs/core/perf/memory-limiter`), hãng máy có thể đặt khác:
+
+| RAM của máy | App đang mở | Đang ở app khác | Swap thêm |
+|---|---|---|---|
+| 4 GB | 2 GB | 1 GB | 1 GB |
+| 6 GB | 4 GB | 2 GB | 2 GB |
+| 8 GB | 5 GB | 3 GB | 3 GB |
+| 12 GB | 8 GB | 4 GB | 4 GB |
+| 16 GB | 10 GB | 5 GB | 5 GB |
+
+- **Trước khi mở game:** từ Android 17 QPR2, app hỏi được mức này (`AgvnRamLimit`, bằng `MemoryBudgetManager`). Phần còn
+  lại ít hơn mức game cần thì hiện hộp "Máy giới hạn RAM của mỗi app", một lần cho mỗi game, và không hiện với game đã
+  từng chạy tốt trên máy.
+- **Sau khi game bị tắt:** hộp hỏi ghi "Game dùng quá mức RAM máy cho phép" (`killed-ram-limit`), và từ lần mở sau game
+  tiết kiệm RAM như Siêu nhẹ. App nhận ra nhờ lý do Android ghi lại: mã 17 từ Android 17 QPR2, trước đó là mã 13 kèm chữ
+  `MemoryLimiter`. Khi chỉ tiến trình game bị tắt, app dựa vào số `oom_kill` trong `memory.events` của chính nó.
+- `thiet-bi.txt` có dòng "RAM Android cho app dùng nhiều nhất" khi máy cho hỏi.
+- **Chưa thử trên máy Android 17 thật.** Cách thử: đang chơi một game Windows, chạy
+  `adb shell am memory-limiter manual <pid của app> <số MB nhỏ hơn mức đang dùng>`, rồi xem hộp hỏi ở thư viện và
+  `adb shell dumpsys activity exit-info com.agvn.player`.
+
 ## Khi game vẫn bị tắt vì hết RAM
 
 Thanh "Đồ họa" chỉ bớt được những phần trong bảng trên. Nếu game cần nhiều RAM hơn máy còn trống, hệ thống tắt tiến
@@ -181,7 +221,8 @@ khi đã tiết kiệm như vậy thì "Tự sửa lỗi" không đề nghị h�
     (`libvulkan_wrapper.so`, bằng CPU) và lớp `libbcn_layer.so` (bằng compute shader, bật khi `ENABLE_BCN_COMPUTE=1`).
     BC1 lớn gấp 8, BC2, BC3, BC7 gấp 4 ở cả hai. BC4, BC5 gấp 2 ở wrapper (ra R8, RG8), nhưng lớp compute giải mọi
     loại ra 4 kênh (RGBA8, BC6H ra RGBA16F). Phần này chỉ bớt khi game nạp ít texture hơn, hoặc texture nhỏ hơn (nửa
-    cỡ là một phần tư số điểm ảnh). Texture không nén (RGBA32) trên Mali tốn bằng BCn đã giải nén.
+    cỡ là một phần tư số điểm ảnh). Texture không nén (RGBA32) trên Mali tốn bằng BCn đã giải nén. Bộ giải thứ ba,
+    `libagvnbcn.so` (29/12/2026), chỉ chạy khi người chơi chọn; xem "Texture nén BCn với DXVK 2.x" trong `tu-sua-loi.md`.
   - Trong game, GPU Mali có `SystemInfo.graphicsDeviceVendor` là `ARM` (Player.log ghi `Vendor: ARM`). RAM của máy là
     `SystemInfo.systemMemorySize`.
   - `QualitySettings.masterTextureLimit` chỉ thu nhỏ texture có mipmap. Ảnh CG và sprite thường không có mipmap nên vẫn
@@ -196,18 +237,29 @@ khi đã tiết kiệm như vậy thì "Tự sửa lỗi" không đề nghị h�
 - **Giới hạn VRAM báo cho game:** `WRAPPER_VMEM_MAX_SIZE`, `dxgi.maxDeviceMemory`, `VideoMemorySize` của WineD3D.
   Cách này chỉ giúp những game tự chọn chất lượng theo VRAM. Lần đo với game Unreal DX11 trong `device-findings.md`
   không bớt được RAM. Với WineD3D, d3d8/d3d9 còn có thể báo lỗi hết bộ nhớ.
-- **Một số tuỳ chọn DXVK:**
+- **Một số tuỳ chọn DXVK 2.3.1:**
   - `dxvk.maxMemoryBudget` chỉ dùng để gỡ lỗi.
   - `d3d9.textureMemory` không đổi lượng bộ nhớ dùng thật.
   - `samplerLodBias` vẫn giữ nguyên texture đầy đủ trong bộ nhớ.
 - **VKD3D-Proton, Mesa, Turnip:** không có biến môi trường nào giới hạn bộ nhớ.
 - **Chưa làm, cần máy thật để đo:**
-  - Wrapper của GameNative đổi BCn sang ASTC thay vì giải nén ra RGBA8 (lớn gấp 4–8 lần). Cách này chỉ có ích với
-    driver không hỗ trợ BCn, như driver Qualcomm và Mali. Turnip hỗ trợ BCn sẵn.
+  - Đổi BCn sang ASTC thay vì giải nén ra RGBA8 (lớn gấp 4–8 lần), như wrapper của GameNative: app có rồi, từ 29/12/2026,
+    ở bộ giải `libagvnbcn.so` ("Kiểu giả lập BCn: astc"). Người chơi bật bằng nút "Nén lại ảnh của game" (`bcn-astc`) khi
+    game hết RAM trên máy Mali; không game nào tự bật. Cỡ của ảnh 256×256 (đo trên PC): BC1 32 KB, giải ra 256 KB, ASTC
+    64 KB; BC3 và BC7 64 KB, 256 KB, 64 KB; BC4 và BC5 gấp 2 ở cả hai kiểu của bộ giải này. Cần đo trên máy Mali: RAM và
+    FPS cùng một cảnh với `compute` và `astc`. Bớt RAM rõ mà không chậm thì mới tính tới việc đặt sẵn cho game mới.
   - Trên Mali, bộ giải BCn bằng compute và bộ giải BCn của wrapper đang cùng bật (`ENABLE_BCN_COMPUTE` và
-    `WRAPPER_EMULATE_BCN=3`). Lớp compute giải BC4, BC5 ra RGBA8, tốn gấp đôi hoặc gấp bốn bộ giải của wrapper. Cần đo
-    trên máy Mali xem game nào nhiều BC4, BC5 (thường là normal map của game 3D) có bớt RAM khi chỉ dùng bộ giải của
-    wrapper ("Kiểu giả lập BCN: software") không, và tải chậm hơn bao nhiêu.
+    `WRAPPER_EMULATE_BCN=3`). Lớp compute giải BC4, BC5 ra RGBA8, tốn gấp đôi hoặc gấp bốn bộ giải của wrapper. Từ
+    29/12/2026, game Windows bị tắt vì hết RAM trên máy Mali có thêm nút "Đổi cách giải nén ảnh" trong "Tự sửa lỗi"
+    (`bcn-cpu`, `AgvnBcn.cpuHelps`): riêng game đó chỉ dùng bộ giải của wrapper ("Kiểu giả lập BCn: software"). Mặc định
+    vẫn là `compute`, vì chưa đo trên máy nào:
+    - Chỉ game có nhiều BC4, BC5 (thường là normal map của game 3D) mới bớt được RAM. Texture loại khác tốn bằng nhau.
+    - Lúc nạp cảnh, bộ giải của wrapper giữ thêm một vùng đệm bằng cỡ đã giải nén cho mỗi lần chép, tới khi GPU chép
+      xong. RAM lúc đó có thể cao hơn, và game nạp lâu hơn.
+    - Nút chỉ hiện khi game chạy DXVK 1.x với kiểu `compute`. Hai bộ giải này chỉ bắt lệnh `vkCmdCopyBufferToImage`, còn
+      DXVK 2.3.1 chép texture bằng `vkCmdCopyBufferToImage2`.
+    - Cần đo: cùng một game 3D, cùng một cảnh, với từng kiểu: RAM khi đã vào màn chơi, RAM cao nhất lúc nạp, thời gian
+      nạp. Bớt RAM rõ thì giữ nút; không bớt thì bỏ.
   - Cờ V8 `--optimize-for-size` cho game NW.js (RPG Maker MV/MZ, Tyrano).
   - Giảm số luồng dịch shader của DXVK.
 

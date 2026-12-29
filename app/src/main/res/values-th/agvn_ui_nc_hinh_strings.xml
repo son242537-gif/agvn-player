@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): texts about drivers and downloads, and about another app that opens a game. -->
+<!-- AGVN Player (agvn.io): texts about drivers and downloads, about another app that opens a game, and about RAM. -->
 <resources>
     <string name="agvn_nc_more_versions">ดาวน์โหลดเพิ่ม</string>
     <string name="agvn_nc_more_versions_failed">โหลดรายการไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต แล้วแตะ \"ดาวน์โหลดเพิ่ม\" อีกครั้ง</string>
@@ -8,4 +8,11 @@
     <string name="agvn_nc_outside_allow">อนุญาต</string>
     <string name="agvn_nc_outside_unknown">แอปอื่น</string>
     <string name="agvn_nc_outside_no_game">เกมนี้ไม่มีในคลังเกม แอปอื่นจึงเปิดไม่ได้ เพิ่มเกมลงในคลังเกม แล้วลองเปิดใหม่</string>
+    <string name="agvn_nc_ram_limit_title">เครื่องนี้จำกัด RAM ของแต่ละแอป</string>
+    <string name="agvn_nc_ram_limit_message">เกมต้องใช้ RAM ประมาณ %1$d MB แต่เครื่องนี้ให้แอปใช้เพิ่มได้อีกแค่ประมาณ %2$d MB แม้เครื่องยังมี RAM ว่าง แอปเพิ่มขีดจำกัดนี้ไม่ได้ และการปิดแอปอื่นก็ไม่ช่วย\n\nถ้ายังเล่นต่อ เกมอาจช้าหรือถูกปิดกลางคัน โปรดเซฟเกมบ่อยๆ หรือลด \"กราฟิก\" ของเกมเพื่อให้เกมใช้ RAM น้อยลง</string>
+    <string name="agvn_nc_memory_type">เปลี่ยนชนิดหน่วยความจำกราฟิก (แบบที่ %1$d)</string>
+    <string name="agvn_nc_bcn_cpu">เปลี่ยนวิธีแตกการบีบอัดภาพ (อาจใช้ RAM น้อยลง แต่เกมโหลดนานขึ้น)</string>
+    <string name="agvn_nc_bcn_astc">บีบอัดภาพของเกมใหม่ (อาจใช้ RAM น้อยลง)</string>
+    <string name="agvn_nc_dxvk_sarek">เปลี่ยนไปใช้ %1$s (ดาวน์โหลดเพิ่มครั้งเดียว %2$s)</string>
+    <string name="agvn_nc_dxvk_sarek_failed">ติดตั้งส่วนที่ดาวน์โหลดมาไม่สำเร็จ เกมยังทำงานเหมือนเดิม</string>
 </resources>

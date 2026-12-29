@@ -8,11 +8,11 @@ OUT="$2"
 
 # name | what it is | license | files (relative to the source dir)
 ENTRIES=(
-"EasyRPG Player 0.8.1.1|RPG Maker 2000/2003 engine (https://github.com/EasyRPG/Player), with AGVN's patch|GPL-3.0-or-later|player/COPYING"
+"EasyRPG Player 0.8.2|RPG Maker 2000/2003 engine (https://github.com/EasyRPG/Player), with AGVN's patch|GPL-3.0-or-later|player/COPYING"
 "FMMidi (in EasyRPG Player)|YM2608 FM synthesizer, Copyright (c) 2003-2006 yuno (Yoshio Uno)|BSD-3-Clause|"
 "dr_wav (in EasyRPG Player)|WAV reader, Copyright (c) David Reid|public domain or MIT-0|"
-"Shinonome, Baekmuk, WenQuanYi and ttyp0 fonts (in EasyRPG Player)|the built-in fonts: Shinonome public domain; Baekmuk under the Baekmuk License; WenQuanYi GPL-2.0-or-later with the font exception; ttyp0 below|see each|player/resources/ttyp0/LICENSE"
-"liblcf 0.8.1|reads RPG Maker 2000/2003 game data (https://github.com/EasyRPG/liblcf)|MIT|liblcf/COPYING"
+"Shinonome, Baekmuk, WenQuanYi and ttyp0 fonts (in EasyRPG Player)|the built-in fonts: Shinonome public domain; WenQuanYi GPL-2.0-or-later with the font exception; Baekmuk and ttyp0 below|see each|player/resources/shinonome/korean/COPYING player/resources/ttyp0/LICENSE"
+"liblcf 0.8.2|reads RPG Maker 2000/2003 game data (https://github.com/EasyRPG/liblcf)|MIT|liblcf/COPYING"
 "inih r62|.ini files|BSD-3-Clause|inih/LICENSE.txt"
 "ICU 77.1|the code pages games were written in|Unicode License V3; third-party parts in the same file|icu/LICENSE"
 "SDL 2.28.1|window, input, sound output, OpenGL ES|zlib|sdl2/LICENSE.txt"

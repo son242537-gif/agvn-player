@@ -26,7 +26,7 @@ EasyRPG Player makes use of the following 3rd party software:
   provided under the MIT license (only used by the Emscripten web shell)
 
 ------------------------------------------------------------------------
-EasyRPG Player 0.8.1.1 - RPG Maker 2000/2003 engine (https://github.com/EasyRPG/Player), with AGVN's patch
+EasyRPG Player 0.8.2 - RPG Maker 2000/2003 engine (https://github.com/EasyRPG/Player), with AGVN's patch
 License: GPL-3.0-or-later
 
                     GNU GENERAL PUBLIC LICENSE
@@ -713,8 +713,41 @@ dr_wav (in EasyRPG Player) - WAV reader, Copyright (c) David Reid
 License: public domain or MIT-0
 
 ------------------------------------------------------------------------
-Shinonome, Baekmuk, WenQuanYi and ttyp0 fonts (in EasyRPG Player) - the built-in fonts: Shinonome public domain; Baekmuk under the Baekmuk License; WenQuanYi GPL-2.0-or-later with the font exception; ttyp0 below
+Shinonome, Baekmuk, WenQuanYi and ttyp0 fonts (in EasyRPG Player) - the built-in fonts: Shinonome public domain; WenQuanYi GPL-2.0-or-later with the font exception; Baekmuk and ttyp0 below
 License: see each
+
+This font is based on Baekmuk Gulim as downloaded here:
+http://koji.fedoraproject.org/koji/buildinfo?buildID=523096
+
+The original comment is as follows:
+----
+Glyphs are imported from the Baekmuk font and heavily modified
+  to make a new font named as a johab font.
+Hangul fonts are automatically generated from this johab(32x15x11) font.
+Symbol glyphs are made by Woo-Hyun Jang <louis@mail.mizi.com>
+  and retouched by Won-kyu Park <wkpark@kldp.org>
+Hanja glyphs are imported from K12.bdf(a japaness public domain font)
+  and missing glyphs are made by wkpark@kldp.org
+
+ Wed Oct  9 15:33:42 KST 2002
+----
+
+Baekmuk license is as follows:
+----
+(c) Copyright 1986-2000, Hwan Design Inc.
+
+You are hereby granted permission under all Hwan Design propriety rights
+to use, copy, modify, sublicense, sell, and redistribute the 4 Baekmuk
+truetype outline fonts for any purpose and without restriction;
+provided, that this notice is left intact on all copies of such fonts
+and that Hwan Design Int.'s trademark is acknowledged as shown below
+on all copies of the 4 Baekmuk truetype fonts.
+
+BAEKMUK BATANG is a registered trademark of Hwan Design Inc.
+BAEKMUK GULIM is a registered trademark of Hwan Design Inc.
+BAEKMUK DOTUM is a registered trademark of Hwan Design Inc.
+BAEKMUK HEADLINE is a registered trademark of Hwan Design Inc.
+----
 
 The font is based on UW ttyp0, Copyright (C) 2012-2015 Uwe Waldmann
 
@@ -755,10 +788,10 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
-liblcf 0.8.1 - reads RPG Maker 2000/2003 game data (https://github.com/EasyRPG/liblcf)
+liblcf 0.8.2 - reads RPG Maker 2000/2003 game data (https://github.com/EasyRPG/liblcf)
 License: MIT
 
-Copyright (c) 2014-2025 liblcf authors
+Copyright (c) 2014-2026 liblcf authors
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the

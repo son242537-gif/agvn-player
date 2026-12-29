@@ -17,9 +17,9 @@ import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 
-/** The two variables a game of .NET 5 or newer gets as it is added, and which games those are. */
+/** The variable a game of .NET 5 or newer gets as it is added, and which games those are. */
 public class AgvnDotNetCoreTest {
-    private static final String BOTH = "DOTNET_SYSTEM_GLOBALIZATION_USENLS=true DOTNET_EnableWriteXorExecute=0";
+    private static final String ITS = "DOTNET_SYSTEM_GLOBALIZATION_USENLS=true";
     /** As in ilspycmd.exe, Il2CppDumper.exe (net6), UndertaleModCli.exe and one-file Il2CppInspector (net8). */
     private static final String MARK = "8b1202b96a612038727b930214d7a03213f5b9e6efae3318ee3b2dce24b36aae";
     @Rule public TemporaryFolder tmp = new TemporaryFolder();
@@ -56,8 +56,8 @@ public class AgvnDotNetCoreTest {
     public void theExeDotNetMakesIsKnownByItsMark() throws IOException {
         File exe = write("mono/Game.exe", pe(true)); // MonoGame or FNA, one-file or with its DLLs beside it
         assertEquals(exe.getParentFile(), AgvnDotNetCore.runtime(exe));
-        assertEquals(BOTH, AgvnDotNetCore.env("", exe));
-        assertEquals("WINEDLLOVERRIDES=winmm=n,b DXVK_HUD=0 " + BOTH,
+        assertEquals(ITS, AgvnDotNetCore.env("", exe));
+        assertEquals("WINEDLLOVERRIDES=winmm=n,b DXVK_HUD=0 " + ITS,
                 AgvnDotNetCore.env("WINEDLLOVERRIDES=winmm=n,b DXVK_HUD=0", exe));
         assertFalse("it needs no Wine Mono", AgvnWineMono.isDotNet(exe));
     }
@@ -66,13 +66,13 @@ public class AgvnDotNetCoreTest {
     public void aGameThatLoadsDotNetItselfIsKnownByItsFolder() throws IOException {
         File godot = write("godot/Game.exe", pe(false));
         write("godot/data_Game_windows_x86_64/coreclr.dll", pe(false));
-        assertEquals(BOTH, AgvnDotNetCore.env("", godot));
+        assertEquals(ITS, AgvnDotNetCore.env("", godot));
         File unity = write("unity/Game.exe", pe(false)); // BepInEx 6 in an IL2CPP game
         write("unity/dotnet/coreclr.dll", pe(false));
         assertEquals("dotnet", AgvnDotNetCore.runtime(unity).getName());
         File beside = write("beside/Game.exe", pe(false));
         write("beside/coreclr.dll", pe(false));
-        assertEquals(BOTH, AgvnDotNetCore.env("", beside));
+        assertEquals(ITS, AgvnDotNetCore.env("", beside));
     }
 
     @Test
@@ -92,7 +92,7 @@ public class AgvnDotNetCoreTest {
         assertEquals("DOTNET_SYSTEM_GLOBALIZATION_USENLS=false DOTNET_EnableWriteXorExecute=1",
                 AgvnDotNetCore.env("DOTNET_SYSTEM_GLOBALIZATION_USENLS=false DOTNET_EnableWriteXorExecute=1", exe));
         write("own/icuuc72.dll", pe(false));
-        assertEquals("DOTNET_EnableWriteXorExecute=0", AgvnDotNetCore.env("", exe));
+        assertEquals("", AgvnDotNetCore.env("", exe));
     }
 
     /** Given as a game is added and by "Về cấu hình gốc", never kept as the profile's (AgvnProfileEnv would take them off). */
@@ -102,7 +102,7 @@ public class AgvnDotNetCoreTest {
         assertTrue(add.contains("putExtra(\"envVars\", AgvnDotNetCore.env(buildEnvVars(p.env, dlls), new File(c.gameDir, c.exe)))"));
         assertTrue(back.contains("AgvnDotNetCore.env(AgvnGameImporter.buildEnvVars(p.env, dlls), exe)"));
         assertFalse(source("AgvnProfileEnv").contains("AgvnDotNetCore"));
-        assertEquals("a profile edited later leaves them", "A=2 " + BOTH, AgvnProfileEnv.apply("A=1 " + BOTH, "A=1", "A=2"));
+        assertEquals("a profile edited later leaves them", "A=2 " + ITS, AgvnProfileEnv.apply("A=1 " + ITS, "A=1", "A=2"));
     }
 
     private static String source(String name) throws IOException {

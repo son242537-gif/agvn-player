@@ -192,4 +192,19 @@ public class AgvnRenpyPy2Test {
                 new File("src/main/java/com/winlator/cmod/agvn/AgvnRenpyActivity.java").toPath()), StandardCharsets.UTF_8);
         assertTrue(activity.contains("File home7 = engine() == 7 ? AgvnRenpy7.home(publicDir) : null;"));
     }
+
+    /** "Đặt lại âm lượng của game" was offered for Ren'Py 8 only, and a Ren'Py 7 game's start did not take the request. */
+    @Test
+    public void aRenpy7GamesSoundLevelsCanBePutBack() throws Exception {
+        File r7 = game("sound", "lib/py2-windows-x86_64/");
+        assertTrue(AgvnRenpyVolume.applies("renpy", r7.getPath()));
+        assertTrue("as a Ren'Py 8 game's", AgvnRenpyVolume.applies("renpy", game("r8s", "lib/py3-windows-x86_64/").getPath()));
+        assertFalse(AgvnRenpyVolume.applies("wine", r7.getPath()));
+        assertFalse(AgvnRenpyVolume.applies("", r7.getPath()));
+        assertFalse(AgvnRenpyVolume.applies("renpy", ""));
+        assertFalse("its folder is gone", AgvnRenpyVolume.applies("renpy", new File(r7, "moved").getPath()));
+        String start = new String(Files.readAllBytes(
+                new File("src/main/java/com/winlator/cmod/agvn/AgvnRenpyGame.java").toPath()), StandardCharsets.UTF_8);
+        assertTrue("at the start of either Ren'Py", start.contains("\n        AgvnRenpyVolume.take(activity, from, extras, intent);"));
+    }
 }

@@ -11,6 +11,7 @@ import org.junit.rules.TemporaryFolder;
 
 import java.io.File;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -60,6 +61,44 @@ public class AgvnHtmlFsTest {
         assertEquals(Arrays.asList("ModA", "ModB"), asar.children("/mods/", new HashSet<>()));
         assertEquals(Arrays.asList("a.png"), asar.children("mods/moda/img", new HashSet<>()));
         assertNull(asar.children("mods/nope", new HashSet<>()));
+    }
+
+    /** {@code op} ("list/js") as the page asks an Electron game whose page is {@code page} in {@code archive}. */
+    private static String answer(File archive, String page, String op) {
+        return AgvnHtmlAsar.forPage(new File(archive, page)).fsJson(AgvnHtmlFs.PREFIX + op);
+    }
+
+    @Test
+    public void thePatchFolderOfAnElectronGameCountsAsItsFilesDo() throws Exception {
+        // resources/patch/ wins over app.asar in serve(); stat told the archive's size, and an added file was not there
+        for (String root : new String[]{"", "web desktop/"}) {
+            File archive = new File(tmp.newFolder(), "resources/app.asar");
+            Map<String, byte[]> files = new LinkedHashMap<>();
+            files.put(root + "index.html", new byte[]{1});
+            files.put(root + "js/plugins.js", new byte[]{1, 2});
+            files.put(root + "js/z.js", new byte[]{1, 2, 3});
+            AgvnElectronGameTest.asar(archive, files);
+            assertTrue(archive.setLastModified(1000000));
+            String page = root + "index.html", before = "[{\"name\":\"plugins.js\",\"dir\":false},{\"name\":\"z.js\",\"dir\":false}]";
+            assertEquals(before, answer(archive, page, "list/js"));
+            File js = new File(archive.getParentFile(), "patch/" + root + "JS");
+            assertTrue(new File(js, "more").mkdirs());
+            for (String name : new String[]{"Plugins.js", "new file.js"}) {
+                Files.write(new File(js, name).toPath(), new byte[]{1, 2, 3, 4, 5});
+                assertTrue(new File(js, name).setLastModified(2000000));
+            }
+            assertEquals("{\"dir\":false,\"size\":5,\"mtime\":2000000}", answer(archive, page, "stat/js/plugins.js"));
+            assertEquals("the archive's own", "{\"dir\":false,\"size\":3,\"mtime\":1000000}", answer(archive, page, "stat/js/z.js"));
+            assertEquals("only there", "{\"dir\":false,\"size\":5,\"mtime\":2000000}", answer(archive, page, "stat/js/new%20file.js"));
+            assertEquals("{\"dir\":true,\"size\":0,\"mtime\":1000000}", answer(archive, page, "stat/js"));
+            assertEquals("{\"dir\":true,\"size\":0,\"mtime\":1000000}", answer(archive, page, "stat/js/more/"));
+            assertEquals("each name once", "[{\"name\":\"more\",\"dir\":true},{\"name\":\"new file.js\",\"dir\":false},"
+                    + "{\"name\":\"plugins.js\",\"dir\":false},{\"name\":\"z.js\",\"dir\":false}]", answer(archive, page, "list/js"));
+            assertEquals("[{\"name\":\"index.html\",\"dir\":false},{\"name\":\"js\",\"dir\":true}]", answer(archive, page, "list/"));
+            assertEquals("[]", answer(archive, page, "list/js/more"));
+            for (String none : new String[]{"stat/nope", "list/nope", "list/js/z.js", "stat/patch/js", "stat/../app.asar", "delete/js"})
+                assertNull(none, answer(archive, page, none));
+        }
     }
 
     @Test

@@ -1046,7 +1046,7 @@ private fun ShortcutCategoryV2(
                 SettingsDivider()
                 SettingChoice(stringResource(R.string.agvn_ui_library_bcn_emulation), s.bcn, listOf("none", "partial", "full", "auto")) { s.bcn = it; s.graphics("bcnEmulation", it) }
                 SettingsDivider()
-                SettingChoice(stringResource(R.string.agvn_ui_library_bcn_type), s.bcnType, listOf("software", "compute")) { s.bcnType = it; s.graphics("bcnEmulationType", it) }
+                SettingChoice(stringResource(R.string.agvn_ui_library_bcn_type), s.bcnType, com.winlator.cmod.agvn.AgvnBcnLayer.TYPES) { s.bcnType = it; s.graphics("bcnEmulationType", it) }
                 SettingsDivider()
                 SettingToggle(stringResource(R.string.agvn_ui_library_bcn_cache), s.bcnCache) { s.bcnCache = it; s.graphics("bcnEmulationCache", if (it) "1" else "0") }
             }

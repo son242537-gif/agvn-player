@@ -66,7 +66,8 @@ final class AgvnHtmlFs {
         return inRoot != null ? walk(root, inRoot) : found;
     }
 
-    private static File walk(File root, String urlPath) {
+    /** As {@link #find}, with the root's own name taken as any other. */
+    static File walk(File root, String urlPath) {
         File current = root;
         for (String part : AgvnHtmlFiles.decode(urlPath).replace('\\', '/').split("/")) {
             if (part.isEmpty() || part.equals(".")) continue;

@@ -117,8 +117,9 @@ final class AgvnRenpyWine {
     static String why(Shortcut s) {
         if (!GameExeResolver.Engine.RENPY.name().equals(s.getExtra(AgvnGameImporter.EXTRA_ENGINE))) return null;
         File dir = AgvnEngineLogs.gameDir(s);
-        if (AgvnRenpyNewer.needsWindows(dir)) return "Game làm bằng Ren'Py mới hơn Ren'Py " + AgvnRenpyNewer.NEWEST[0] + "."
-                + AgvnRenpyNewer.NEWEST[1] + " của Chạy nhẹ, và thiếu tệp .rpy để biên dịch lại: game chạy bằng Windows";
+        int[] newest = AgvnRenpyNewer.newest();
+        if (AgvnRenpyNewer.needsWindows(dir, newest)) return "Game làm bằng Ren'Py mới hơn Ren'Py " + newest[0] + "."
+                + newest[1] + " của Chạy nhẹ, và thiếu tệp .rpy để biên dịch lại: game chạy bằng Windows";
         if (!AgvnRenpyPy2.canTry(dir)) return null;
         return whyText(AgvnRunMode.saysWindows(profile(s)));
     }

@@ -101,13 +101,13 @@ public class AgvnFollowGamesTest {
     public void aRenamedWebGameKeepsItsSaves() throws Exception {
         File one = new File(download, "Hoa"), two = new File(download, "Hoa VN"), three = new File(agvn, "Hoa 3");
         AgvnUnpackFixtures.write(new File(one, "www/index.html"), new byte[1]);
-        String host = AgvnHtmlGame.hostFor(new File(one, "www/index.html"));
+        String host = AgvnHtmlGame.hostFor(tmp.getRoot(), new File(one, "www/index.html"));
         assertTrue(one.renameTo(two));
         AgvnPageName.follow(new File(two, "www/index.html"), one, two);
-        assertEquals(host, AgvnHtmlGame.hostFor(new File(two, "www/index.html")));
+        assertEquals(host, AgvnHtmlGame.hostFor(tmp.getRoot(), new File(two, "www/index.html")));
         assertTrue("again, moved and renamed", two.renameTo(three));
         AgvnPageName.follow(new File(three, "www/index.html"), two, three);
-        assertEquals(host, AgvnHtmlGame.hostFor(new File(three, "www/index.html")));
+        assertEquals(host, AgvnHtmlGame.hostFor(tmp.getRoot(), new File(three, "www/index.html")));
 
         File copy = new File(agvn, "Lan"); // of the folder, called otherwise with another file manager
         AgvnUnpackFixtures.write(new File(copy, "index.html"), new byte[1]);
@@ -117,12 +117,46 @@ public class AgvnFollowGamesTest {
         File above = new File(tmp.getRoot(), "Games"); // only the folder above is renamed
         assertTrue(agvn.renameTo(above));
         AgvnPageName.follow(new File(above, "Hoa 3/www/index.html"), agvn, above);
-        assertEquals(host, AgvnHtmlGame.hostFor(new File(above, "Hoa 3/www/index.html")));
+        assertEquals(host, AgvnHtmlGame.hostFor(tmp.getRoot(), new File(above, "Hoa 3/www/index.html")));
 
         File back = new File(above, "Hoa");
         assertTrue(new File(above, "Hoa 3").renameTo(back));
         AgvnPageName.follow(new File(back, "www/index.html"), new File(above, "Hoa 3"), back);
-        assertEquals(host, AgvnHtmlGame.hostFor(new File(back, "www/index.html")));
+        assertEquals(host, AgvnHtmlGame.hostFor(tmp.getRoot(), new File(back, "www/index.html")));
         assertFalse("called as at first: nothing to say", new File(back, AgvnPageName.FILE).exists());
+    }
+
+    @Test
+    public void aGamePutWhereARenamedOneWasHasSavesOfItsOwn() throws Exception {
+        File player = tmp.newFolder("AGVN-Player"), one = new File(download, "game"), two = new File(download, "Hoa");
+        AgvnUnpackFixtures.write(new File(one, "index.html"), new byte[1]);
+        assertEquals("game", AgvnGameIds.choose(player, one));
+        String host = AgvnHtmlGame.hostFor(player, new File(one, "index.html"));
+        File saves = AgvnRenpyGame.publicDir(player, one);
+        assertTrue(one.renameTo(two));
+        AgvnPageName.follow(new File(two, "index.html"), one, two);
+        AgvnGameIds.moved(player, one, two, java.util.Collections.singleton(two));
+        assertEquals(host, AgvnHtmlGame.hostFor(player, new File(two, "index.html")));
+        assertEquals("a Ren'Py 7 game's too", saves, AgvnRenpyGame.publicDir(player, two));
+
+        AgvnUnpackFixtures.write(new File(one, "index.html"), new byte[1]); // another archive that unpacks to "game"
+        String second = AgvnGameIds.choose(player, one);
+        assertTrue(second, second.startsWith("game-"));
+        assertEquals("the renamed one added again", "game", AgvnGameIds.choose(player, two));
+
+        File three = new File(agvn, "game 2"); // one with a name of its own, moved
+        assertTrue(one.renameTo(three));
+        AgvnPageName.follow(new File(three, "index.html"), one, three);
+        AgvnGameIds.moved(player, one, three, java.util.Collections.singleton(three));
+        assertEquals(second, AgvnGameIds.of(player, three));
+    }
+
+    @Test
+    public void aNameThatLeadsOutOfTheFolderIsNotTaken() throws Exception {
+        File game = new File(download, "Hoa");
+        for (String name : new String[]{"../../x", "..", ".", "a/b", "a\\b", ""}) {
+            AgvnUnpackFixtures.write(new File(game, AgvnPageName.FILE), (name + "\nHoa").getBytes("UTF-8"));
+            assertEquals(name, "Hoa", AgvnPageName.of(game));
+        }
     }
 }

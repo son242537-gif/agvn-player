@@ -93,6 +93,29 @@ public class AgvnRunModeTest {
         assertTrue("and the next start does not look at the folder again", AgvnRunMode.keepsWindows(picked.profile, bat, null));
     }
 
+    /**
+     * A "Chạy nhẹ" the player picked in "Cách chạy", for a kind of game that gets none by itself: "Cập nhật" sent it to
+     * Windows, and a Ren'Py game's saves made since then are not where Windows reads.
+     */
+    @Test
+    public void addedAgainAGameStaysOnTheChayNheThePlayerPicked() throws Exception {
+        File renpy7 = game("Renpy7", "Mau.exe", "MZ", "Mau.py", "", "lib/windows-i686/python.exe", "", "game/script.rpyc", "");
+        assertEquals(AgvnHtmlGame.RUNNER_RENPY, added(renpy7, AgvnHtmlGame.RUNNER_RENPY));
+        assertNull("a new one goes to Windows", added(renpy7, null));
+        assertNull("one with no runner stays there", added(renpy7, ""));
+        assertNull("so does the player's Windows", added(renpy7, AgvnHtmlGame.RUNNER_WINE));
+        File krkr = game("Krkr", "Game.exe", "MZ", "data.xp3", Xp3Fixture.archive(true, true, true,
+                new String[] {"startup.tjs"}, new byte[][] {"Scripts.execStorage(\"system/Initialize.tjs\");\n".getBytes()}));
+        assertEquals(AgvnHtmlGame.RUNNER_KRKR2, added(krkr, AgvnHtmlGame.RUNNER_KRKR2));
+        assertNull(added(krkr, null));
+        AgvnProfile p = AgvnProfile.defaultFor("Renpy7");
+        p.runner = AgvnHtmlGame.RUNNER_WINE;
+        assertNull("the profile decides", AgvnRunMode.atImport(p, GameExeResolver.Engine.RENPY, renpy7,
+                new File(renpy7, "Mau.exe"), AgvnHtmlGame.RUNNER_RENPY));
+        assertNull("nothing here runs on Chạy nhẹ any more", added(game("Unity", "Game.exe", "MZ", "UnityPlayer.dll", ""),
+                AgvnHtmlGame.RUNNER_RENPY));
+    }
+
     @Test
     public void anUnknownEngineNameIsNoEngine() {
         assertEquals(GameExeResolver.Engine.UNKNOWN, AgvnRunMode.engine(""));

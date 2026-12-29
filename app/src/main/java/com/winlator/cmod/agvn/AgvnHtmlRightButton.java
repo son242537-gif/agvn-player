@@ -6,13 +6,14 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
 /**
  * The right mouse button of an HTML game in "Chạy nhẹ". RPG Maker MV's action games (QABS and the plugins of its kind)
  * put their main attack on it ("mouse2" among their keys) and shoot while it is held, aiming at the pointer. A finger
  * gives the page touches and left clicks only, and the key set's right button clicked once at the centre of the
  * screen: such a game could not attack at all (Xiaomi, Mali-G720, 07/11/2026). The key now holds the
- * button as long as it is held, where the player last touched on an RPG Maker page ({@link AgvnHtmlKeys#rightButton}),
+ * button as long as it is held, where the player last touched ({@link AgvnHtmlKeys#rightButton}),
  * and a game whose plugins.js names "mouse2" gets a "Chuột phải" key in its default key set. Pure Java.
  */
 final class AgvnHtmlRightButton {
@@ -43,6 +44,14 @@ final class AgvnHtmlRightButton {
         key.y = Y;
         layout.elements.add(key);
         return true;
+    }
+
+    /** True when the right button of {@code layout} is the reading keys' "Menu". */
+    static boolean menu(AgvnLightLayout layout) {
+        for (AgvnLightLayout.Element e : layout.elements) {
+            if ("Menu".equals(e.text) && Arrays.asList(e.bindings).contains(BINDING)) return true;
+        }
+        return false;
     }
 
     private static String read(File file) {

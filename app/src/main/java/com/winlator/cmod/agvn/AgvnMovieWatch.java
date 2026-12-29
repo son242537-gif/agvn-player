@@ -48,6 +48,7 @@ public final class AgvnMovieWatch implements Callback<String> {
 
     private final XServerDisplayActivity activity;
     private final AgvnMovieRules rules = new AgvnMovieRules();
+    private final AgvnMovieFacts facts = new AgvnMovieFacts();
     private final Handler handler = new Handler(Looper.getMainLooper());
     /** The last caps Wine could not decode (Wine's output thread); whether the bar told of a movie not opened (UI). */
     private volatile String undecoded;
@@ -76,6 +77,8 @@ public final class AgvnMovieWatch implements Callback<String> {
         if (caps >= 0) undecoded = line.substring(caps + CANNOT_DECODE.length());
         if (line.contains(AgvnMediaFoundation.NO_TRANSCODER)) handler.post(() -> notOpened(false));
         else if (line.contains(AgvnMedia32.NO_DATA)) handler.post(() -> notOpened(true));
+        String fact = facts.line(line);
+        if (fact != null) AgvnSessionLog.event(fact);
     }
 
     /**

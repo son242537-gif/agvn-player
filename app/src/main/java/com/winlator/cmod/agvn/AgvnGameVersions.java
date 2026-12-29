@@ -78,7 +78,9 @@ final class AgvnGameVersions {
     static boolean copyFolderSaves(Activity a, Shortcut from, Shortcut to) {
         String text = null;
         try {
+            AgvnHtmlStoreVisit.copy(a, from); // a page game's saves, from its page to their file
             List<AgvnSaveLocations.Location> targets = AgvnSaveLocations.find(to);
+            AgvnHtmlStorePlace.addNext(targets, from, to);
             copyFolderSaves(AgvnSaveLocations.find(from), targets);
             if (!AgvnRunMode.isLight(to) && AgvnRenpySaves.any(targets))
                 text = a.getString(R.string.agvn_nc_luu_light_only, to.name);

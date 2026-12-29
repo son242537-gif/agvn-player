@@ -1,0 +1,31 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+// BC1, BC2 and BC3 (DXT1, DXT3, DXT5)
+#include "block.glsl"
+#include "texels.glsl"
+
+vec3 unpack565(uint c) {
+    uvec3 v = uvec3(bitfieldExtract(c, 11, 5), bitfieldExtract(c, 5, 6), bitfieldExtract(c, 0, 5));
+    return vec3(v << uvec3(3, 2, 3) | v >> uvec3(2, 4, 2));
+}
+
+// KIND: 0 BC1 read without alpha, 1 BC1, 2 BC2, 3 BC3
+void main() {
+    if (any(greaterThanEqual(at, strip.size))) return;
+    readBlock(KIND < 2u ? 2u : 4u);
+    uvec2 colour = KIND < 2u ? block.xy : block.zw;
+    uint a = colour.x & 0xffffu, b = colour.x >> 16;
+    vec3 from = unpack565(a), to = unpack565(b);
+    bool four = KIND > 1u || a > b; // else three colours, and black that BC1 shows through
+    for (uint i = 0u; i < 16u; i++) {
+        uint nth = bitfieldExtract(colour.y, int(2u * i), 2);
+        vec3 between = four ? mix(from, to, nth == 2u ? 1.0 / 3.0 : 2.0 / 3.0)
+                : nth == 2u ? mix(from, to, 0.5) : vec3(0.0);
+        texel[i] = vec4(nth == 0u ? from : nth == 1u ? to : between, 255.0);
+        if (KIND == 1u && !four && nth == 3u) texel[i].a = 0.0;
+        if (KIND == 2u) texel[i].a = float(bits(4u * i, 4u) * 17u);
+        if (KIND == 3u) texel[i].a = ramp(0u, i, false);
+    }
+    writeTexels();
+}

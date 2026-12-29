@@ -11,20 +11,16 @@ import com.winlator.cmod.core.StringUtils;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
-import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 
 /**
  * A folder or file was moved or renamed in the file manager ({@link AgvnFileMove}): the library's cards of the games in
  * it, the settings saved for them ({@link AgvnSavedConfig}) and the folders picked for "Thêm game" follow it. They kept
- * the old place, and such a game no longer started. A Ren'Py game's folder in AGVN-Player has the name of the game's
- * folder, and gets the new one with it: the saves of a Ren'Py 7 game are there. Those of a web game keep the old name
- * ({@link AgvnPageName}).
+ * the old place, and such a game no longer started. The saves of a web game and of a Ren'Py 7 one keep the name they are
+ * under ({@link AgvnPageName}, {@link AgvnGameIds}).
  */
 final class AgvnFollowGames {
     private AgvnFollowGames() {}
@@ -32,36 +28,29 @@ final class AgvnFollowGames {
     /** {@code from} is {@code to} now. How many cards were changed. Slow: off the main thread. */
     static int follow(Context ctx, File from, File to) {
         int games = 0;
-        Map<String, String> renamed = new HashMap<>();
-        Set<String> kept = new HashSet<>();
         Set<File> pages = new HashSet<>();
         for (Container c : new ContainerManager(ctx).getContainers()) {
             File[] cards = c.getDesktopDir().listFiles((dir, name) -> name.endsWith(".desktop"));
             if (cards != null) for (File card : cards) {
                 List<String> lines = AgvnLibraryFile.lines(card), now = card(lines, from, to, exe -> AgvnExeRedirect.toUnixPath(exe, c));
-                String was = new File(extra(lines, AgvnGameImporter.EXTRA_GAME_DIR)).getName();
-                String is = new File(extra(now != null ? now : lines, AgvnGameImporter.EXTRA_GAME_DIR)).getName();
-                if (now == null || !AgvnLibraryFile.write(card, String.join("\n", now) + "\n")) {
-                    kept.add(was.toLowerCase(Locale.ROOT));
-                    continue;
-                }
+                if (now == null || !AgvnLibraryFile.write(card, String.join("\n", now) + "\n")) continue;
                 games++;
-                String page = extra(now, AgvnHtmlGame.EXTRA_INDEX);
+                String page = extra(now, AgvnHtmlGame.EXTRA_INDEX), dir = extra(now, AgvnGameImporter.EXTRA_GAME_DIR);
                 if (!page.isEmpty()) pages.add(new File(page));
-                kept.add(is.toLowerCase(Locale.ROOT));
-                if (!is.equals(was)) renamed.put(was, is);
+                else if (!dir.isEmpty() && AgvnGameIds.ENGINES.contains(extra(now, AgvnGameImporter.EXTRA_ENGINE)))
+                    pages.add(new File(dir, "index.html")); // a Ren'Py game has none: only its folder counts
                 FileManagerFragment.ensureExternalStorageMapped(c, to); // on a memory card: its drive letter
             }
         }
         File root = new File(SettingsFragment.DEFAULT_WINLATOR_PATH);
         AgvnSavedConfig.moved(AgvnSavedConfig.root(), from, to);
         AgvnGameRoots.moved(ctx, from, to);
-        for (File page : pages) AgvnPageName.follow(page, from, to);
-        for (Map.Entry<String, String> name : renamed.entrySet()) {
-            File there = AgvnRenpyGame.publicDir(root, new File(name.getKey()));
-            boolean both = kept.contains(name.getKey().toLowerCase(Locale.ROOT)); // another game's folder is still called so
-            if (there.isDirectory()) AgvnNamedFiles.folder(there, AgvnRenpyGame.publicDir(root, new File(name.getValue())), both);
+        Set<File> folders = new HashSet<>();
+        for (File page : pages) {
+            AgvnPageName.follow(page, from, to);
+            folders.add(AgvnLightGame.folderOf(page));
         }
+        AgvnGameIds.moved(root, from, to, folders);
         return games;
     }
 
