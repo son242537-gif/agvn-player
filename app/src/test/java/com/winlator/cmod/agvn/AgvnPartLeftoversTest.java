@@ -83,7 +83,7 @@ public class AgvnPartLeftoversTest {
         assertEquals(margin, AgvnPartDialog.need(109 * mb, 200 * mb, -1));
         // each caller names what its part takes to unpack
         String dir = "src/main/java/com/winlator/cmod/agvn/";
-        assertTrue(source(dir + "AgvnWine10.java").contains("await(asker, AgvnParts.PROTON10, NEEDED_BYTES)"));
+        assertTrue(source(dir + "AgvnWine10.java").contains("await(asker, PART, NEEDED_BYTES)"));
         assertTrue(source(dir + "AgvnWine11.java").contains("await(asker, AgvnParts.PROTON11, NEEDED_BYTES)"));
         assertTrue(source(dir + "AgvnWineMono.java").contains("await(a, AgvnParts.MONO, UNPACKED_BYTES)"));
     }
@@ -107,7 +107,7 @@ public class AgvnPartLeftoversTest {
             assertTrue(name, fix.contains("AgvnRepairCheck.notFetched(a, s, ID);"));
         }
         assertTrue(source(dir + "AgvnRepairCheck.java").contains(
-                "if (!onWine(id, AgvnWine10.runs(s.container), AgvnWine11.runs(s.container))) return false;"));
+                "if (!onWine(id, AgvnWine10.current(s.container), AgvnWine11.current(s.container))) return false;"));
     }
 
     @Test

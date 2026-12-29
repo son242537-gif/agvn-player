@@ -49,6 +49,55 @@ Tám điểm trên do một lượt soát mã độc lập ngày 03/12/2026 tìm
 hết chỗ, hỏi tải lại mãi sau "Để sau", và tải lặp vô hạn khi tệp trên GitHub sai dung lượng); đã sửa trên nhánh
 `agvn/p107-c1-bat-c5-giay-phep`.
 
+## Bản mới hơn, chưa bật
+
+Sau bản 0.1.148 app nhận được bản cũ và bản mới của một thành phần cùng lúc, và có sẵn những phần dưới đây. Tất cả đang
+**tắt**: chưa máy nào của mình chạy thử, và `thanh-phan-1` chưa có tệp. Khi tắt, app tải và cài đúng những bản như trước.
+
+| Công tắc (`AgvnNewParts`) | Tệp trên `thanh-phan-1` | Dung lượng | Lấy ở đâu |
+|---|---|---|---|
+| `PROTON10` | `proton-10.0-4-arm64ec-21.wcp` | 94 825 553 byte | `The412Banner/proton-wine`, bản phát hành `build-bionic-layers-20261222-v21`, tệp `proton-10.0-4-arm64ec.wcp` |
+
+Địa chỉ đầy đủ nằm trong `app/agvn-wine.gradle` (`newParts`), SHA-256 trong `scripts/agvn/pins.txt` và `AgvnNewParts`. SHA-256
+lấy từ ghi chú phát hành và từ số GitHub tính cho tệp; hai nơi khớp nhau.
+
+**Thử và bật, mỗi lần một phần:**
+
+1. `.\gradlew.bat :app:downloadNewParts` tải tệp về `app\agvn-downloads` và kiểm SHA-256.
+2. Dựng bản thử: đổi công tắc đó thành `true` và chép tệp vào thư mục `app\src\main\assets\agvn`. APK có sẵn tệp thì app
+   không hỏi tải, nên thử được khi `thanh-phan-1` chưa có nó. Test `AgvnNewPartsTest` mở tệp thật ra đo.
+3. Thử máy theo danh sách của phần đó ở dưới. Không ổn thì đổi công tắc về `false`.
+4. Ổn thì xóa tệp khỏi `assets\agvn`, đưa lên Releases, rồi phát hành với công tắc `true`:
+   `gh release upload thanh-phan-1 app\agvn-downloads\<tên tệp> --repo son242537-gif/agvn-player`. Đừng đổi tên tệp và đừng
+   xóa tệp cũ trên đó: các bản app đã phát hành vẫn tải tệp cũ. Script phát hành dừng nếu công tắc đang bật mà
+   `thanh-phan-1` chưa có tệp.
+
+### Proton 10, bản dựng 21
+
+Bản đang dùng là bản 9 (30/09/2026). Theo ghi chú của người dựng, từ đó tới bản 21 (22/12/2026): game nhận đúng ngôn ngữ của
+nó (bản 9 bỏ qua `LC_ALL`), phát được thêm phim WMV và WMA, và save mã hóa không có IV không làm game tắt nữa. Tải về nhẹ hơn
+(95 MB thay vì 114 MB); giải nén ra ước chừng vẫn 394 MB.
+
+Bật rồi thì: game đang ở bản 9 **ở yên đó**, và chỉ khi gặp lỗi mới được mời bản 21 (`AgvnWineBuild`). Game đồng ý chuyển vào
+container riêng "AGVN Proton 10 (21)" cùng save, và về lại đúng bản 9 được. Game ở Proton 9 được mời "Wine mới" thì vào thẳng
+bản 21.
+
+Bản 21 và 20 phần lớn chưa được người dựng thử trên máy; bản 19 (29/11/2026) thì đã, trên một máy Snapdragon 8 Elite. Muốn
+bản 19: thay số 21, dung lượng, SHA-256 và địa chỉ trong `AgvnNewParts`, `AgvnWine10.BUILDS`, `pins.txt`, `agvn-wine.gradle`,
+`AgvnWine10Test` và `AgvnNewPartsTest`. Tệp cùng tên ở bản phát hành `build-bionic-layers-20261129-v19`, 109 809 262 byte,
+SHA-256 `6ef9e4f2d7b51d36ef9220698624daf03d3dee497aaaf35295db8db3f7d3f33f`.
+
+Thử trên POCO, bản 21 rồi bản 19 nếu cần (`winever=` trong `tom-tat.txt` cho biết game chạy bản nào):
+
+- [ ] Game Nhật đời cũ (chữ Shift-JIS) và game Trung đời cũ (GBK) đang ở bản 9 và bị chữ lạ: "Tự sửa lỗi" → "Chữ lỗi, ô
+      vuông, ký tự lạ" → "Chạy bằng bản Proton 10 mới hơn". Chữ và tên tệp đúng, save còn.
+- [ ] Game có phim WMV3 hoặc WMV9 cùng tiếng WMA, ở Proton 9: thanh phim → "Chạy lại bằng Wine mới". Phim chạy, có tiếng, bấm bỏ
+      qua được, hết phim game đi tiếp.
+- [ ] Một game Electron hoặc NW.js, một game DirectX 9 và một game DirectX 11 đang chạy tốt ở bản 9: chuyển sang bản 21, FPS
+      không thấp hơn, cửa sổ và thanh tiêu đề bình thường (bản 19 trở đi vẽ kiểu Windows 10).
+- [ ] Game ở bản 21 gặp lỗi: "Quay về Wine trước đó" đưa về bản 9 cùng save, và bản 21 không được mời lại cho game đó.
+- [ ] Game đang ở bản 9 mà không bị lỗi: mở như cũ, không có câu hỏi nào.
+
 ## Việc anh Sơn cần làm trước khi bật
 
 **Từ 02/12/2026 có thêm Proton 11**, một thành phần không bao giờ gói trong APK ([`proton-11.md`](./proton-11.md)).
@@ -70,8 +119,8 @@ Lệnh trong tệp đó tạo `thanh-phan-1` với cả ba tệp; chạy lệnh 
 2. **Báo em bật công tắc** cho một bản thử (`AGVN_OPTIONAL_PARTS=download`), rồi thử theo mục dưới. Ổn thì mới bật cho bản
    phát hành.
 
-Đổi phiên bản của một thành phần sau này: đưa tệp mới lên một tag mới (`thanh-phan-2`), sửa `AgvnParts.TAG`, dung
-lượng và SHA-256. Test `thePartsAreTheOnesTheBuildPins` so các số đó với `pins.txt` và với tệp thật.
+Đổi phiên bản của một thành phần sau này: làm như "Bản mới hơn, chưa bật" ở trên, tệp mới mang tên mới trên cùng
+`thanh-phan-1`. Test `thePartsAreTheOnesTheBuildPins` và `AgvnNewPartsTest` so các số với `pins.txt` và với tệp thật.
 
 ## Thử máy (bản dựng với `download`)
 

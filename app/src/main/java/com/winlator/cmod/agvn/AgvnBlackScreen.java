@@ -221,12 +221,12 @@ public final class AgvnBlackScreen {
                 : renpy != null ? ": hỏi cho Ren'Py vẽ bằng " + renpy.to
                 : light != null ? ": hỏi chạy bằng \"Chạy nhẹ\" (" + light.id + ")"
                 : sync != null ? ": hỏi bật đồng bộ khung hình"
-                : wineOld != null ? ": hỏi chạy bằng Wine cũ (Proton 9)" : ": không hỏi")
+                : wineOld != null ? ": hỏi \"" + wineOld.label + "\"" : ": không hỏi")
                 + (ask || old && wineOld == null ? ""
                 : " (không hiện thanh: game đã chọn \"Để vậy, không hỏi lại\")"));
         Log.i(TAG, "black screen after " + seconds + " s on " + screen + ", window " + frame
                 + (refused ? ", mode refused" : "") + ", offer " + (sync != null ? "frame sync" : bigger != null ? bigger
-                : renpy != null ? renpy.to : light != null ? light.id : wineOld != null ? "Proton 9" : null)
+                : renpy != null ? renpy.to : light != null ? light.id : wineOld != null ? wineOld.label : null)
                 + (ask ? "" : ", not asked"));
         if (!ask) return; // "Để vậy, không hỏi lại"
         if (bigger != null) offerScreen(s, bigger, screen, seconds, refused);
@@ -237,11 +237,12 @@ public final class AgvnBlackScreen {
     }
 
     /**
-     * Black on Proton 10 with frame sync on: the game back on Proton 9, its saves with it (AgvnGameMove). A fix "Tự sửa
-     * lỗi" was trying, black too, goes back first (AgvnRepairEnd).
+     * Black on Proton 10 with frame sync on: the game back on Proton 9, or the Wine it came from (AgvnWineBuild), its saves
+     * with it (AgvnGameMove). A fix "Tự sửa lỗi" was trying, black too, goes back first (AgvnRepairEnd).
      */
     private void offerWineOld(Shortcut s, AgvnFixes.Fix fix, long seconds) {
-        String detail = activity.getString(R.string.agvn_black_wine_old_detail, seconds)
+        boolean nine = fix.label.equals(activity.getString(R.string.agvn_fix_wine_old));
+        String detail = activity.getString(nine ? R.string.agvn_black_wine_old_detail : R.string.agvn_nc_black_wine_before, seconds)
                 + "\n" + activity.getString(R.string.agvn_doctor_lead);
         show(s, detail, new AgvnWarningBar.Choice(fix.label, () -> {
             java.util.Properties state = AgvnGoodConfig.load(activity, s);

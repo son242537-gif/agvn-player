@@ -27,6 +27,7 @@ hết:
 | Game đang ở Proton 10 mà phim vẫn không phát | thanh cảnh báo phim: nút "Chạy lại bằng Proton 11" |
 | Game đang ở Proton 10 mà vẫn tự tắt khi mở phim, Wine không khởi động, đứng ở trang đầu, đứng hình | "Tự sửa lỗi": "Chạy bằng Wine mới nhất (Proton 11, phải tải thêm)", sau mọi cách sửa không tốn gì |
 | Người chơi báo "Không có tiếng, tiếng rè hoặc lắp" (game ở Proton 9 hay 10) | "Tự sửa lỗi", sau cách sửa tiếng rẻ hơn |
+| Người chơi báo "Chữ lỗi, ô vuông, ký tự lạ" (game ở Proton 10 bản 9, bản không nhận ngôn ngữ của game) | "Tự sửa lỗi" |
 
 - Game đang chạy tốt không thấy gì mới. Game mới thêm vẫn vào Proton 9.
 - Bấm rồi: app hỏi tải (tên, dung lượng, cảnh báo dữ liệu di động), tải có nối tiếp, kiểm SHA-256, giải nén, tạo
@@ -124,5 +125,6 @@ Cần một game đang ở Proton 10 mà phim vẫn lỗi, hoặc một game Kir
 - `AgvnWine10.newer`: các chỗ hỏi "game có ở Proton 9 không" nay tính cả Proton 11 (`AgvnMedia32`,
   `AgvnMediaFoundation`, `AgvnWine10Fix`, `AgvnMovieWatch`); `AgvnWine10.find(…, false)` chỉ trả container Proton 9.
 - `AgvnFixes`, `AgvnFixApply`: `wine-11`, và `wine-old` cho game ở Proton 11. `game-problems.json`: `wine-11` ở 5
-  lỗi có `wine-new` và ở "Không có tiếng", luôn đứng sau các cách sửa không tốn gì (test giữ thứ tự này).
+  lỗi có `wine-new`, ở "Không có tiếng" và ở "Chữ lỗi", luôn đứng sau các cách sửa không tốn gì (test giữ thứ tự này).
+- `AgvnWineBuild`: nhiều bản dựng của Proton 10 hay 11 trên một máy, nơi quay về và số bản đã thử.
 - `app/agvn-wine.gradle`: `downloadWine11` (không bản dựng nào phụ thuộc vào nó).

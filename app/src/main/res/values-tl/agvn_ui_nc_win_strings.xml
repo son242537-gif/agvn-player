@@ -11,4 +11,6 @@
     <string name="agvn_nc_movie_over_title">Tapos na ang video pero naghihintay pa rin ang game</string>
     <string name="agvn_nc_movie_over_detail">Huminto na ang video sa game, pero hindi nagbabago ang larawan kapag pumipindot ka. Mukhang hinihintay pa rin ng game ang video na iyon.</string>
     <string name="agvn_nc_movie_over_wine10">Baka makalampas dito ang bagong Wine ng app (Proton 10). Piliin ang \"Patakbuhin ulit sa bagong Wine\": bubuksan ulit ang game sa bagong Wine, kasama ang saves (sa unang beses, ii-install ng app ang bagong Wine, mga 1 minuto).</string>
+    <string name="agvn_nc_fix_wine_newer">Patakbuhin sa mas bagong bersyon ng %1$s (kailangang i-download)</string>
+    <string name="agvn_nc_black_wine_before">%1$d segundo nang tumatakbo ang game pero wala pang lumalabas. May mga game na lumalabas lang sa dating Wine nito. Kokopyahin ang saves sa Windows folder ng game.</string>
 </resources>

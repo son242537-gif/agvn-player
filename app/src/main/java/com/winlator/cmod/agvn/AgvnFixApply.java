@@ -120,7 +120,8 @@ final class AgvnFixApply {
                 boolean eleven = AgvnWine11.runs(s.container);
                 AgvnGameMove.request(s, old); // the next start moves it back to the Wine it had
                 // and the Wine it failed on is not offered to it again
-                s.putExtra(eleven ? AgvnWine11.EXTRA_NOT : AgvnGameMove.EXTRA_NOT_TEN, "1");
+                s.putExtra(eleven ? AgvnWine11.EXTRA_NOT : AgvnGameMove.EXTRA_NOT_TEN,
+                        (eleven ? AgvnWine11.BUILDS : AgvnWine10.BUILDS).failedOn(s.container.getWineVersion()));
                 break;
             }
             case "run-windows": // for a problem the game has on "Chạy nhẹ", which is then not offered back to it

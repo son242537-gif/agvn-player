@@ -354,7 +354,7 @@ lỗi: người chơi báo …, thử: …"). Trạng thái nằm cùng file c�
 | Game đứng hình, treo | Giả lập CPU ổn định hơn; chạy không có mod; giả lập CPU giữ đúng thứ tự bộ nhớ; tắt Esync; game Unity: vẽ bằng một luồng; Godot: Chạy nhẹ; tắt DXVK async; Godot: cách vẽ khác; đổi DXVK; đổi driver; về cấu hình gốc |
 | Game tự tắt, văng ra | Giả lập CPU ổn định hơn; để game Unity tự chọn chất lượng; chạy không có mod; game Unity: vẽ bằng một luồng; Godot: Chạy nhẹ, cách vẽ khác; đổi DXVK; đổi driver; về cấu hình gốc |
 | Không có tiếng, tiếng rè hoặc lắp | Đổi giữa PulseAudio và ALSA; về cấu hình gốc |
-| Chữ lỗi, ô vuông, ký tự lạ | Chạy game bằng tiếng Nhật; bằng tiếng Trung; về cấu hình gốc |
+| Chữ lỗi, ô vuông, ký tự lạ | Chạy game bằng tiếng Nhật; bằng tiếng Trung; game ở Proton 10 (bản 9 không nhận ngôn ngữ nào): Proton 11 thay cho hai cách đó; về cấu hình gốc |
 | Hình mờ, vỡ hoặc quá nhỏ | Nâng Đồ họa; Godot: Chạy nhẹ; để game Unity tự chọn chất lượng |
 | Hoạt ảnh, video hoặc hiệu ứng không chạy (bản 0.1.28) | Godot: Chạy nhẹ, cách vẽ khác; tắt DXVK async; nâng Đồ họa; để game Unity tự chọn chất lượng; đổi DXVK; đổi driver; WineD3D; về cấu hình gốc |
 | Chạm, bấm không ăn (bản 0.1.31) | Gửi cú chạm như chuột thật, hoặc như trước với game đang bật cách đó; chạy bằng bản Windows (game Chạy nhẹ); về cấu hình gốc |
@@ -785,7 +785,8 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
     tắt, thì thanh không đề nghị lại. Trước đó, bấm "Vẫn còn lỗi" xong thì lần mở sau thanh lại mời đúng cách vừa thử.
 - Game chạy Proton 10 vẫn đen khi "Đồng bộ khung hình" đã bật, đã thử (hay không có gì để đề nghị): thanh đề nghị "Chạy
   bằng Wine cũ (Proton 9)" (từ bản 0.1.40, `AgvnFixes.wineOld`). Bấm thì game về container Proton 9 ở lần mở sau, cùng save
-  trong thư mục Windows (`AgvnGameMove`), và Proton 10 không được đề nghị lại cho game đó. Phiếu ngày 12/10: Xung Đột Bại
+  trong thư mục Windows (`AgvnGameMove`), và Proton 10 không được đề nghị lại cho game đó. Game đã đi lên từ một Wine khác
+  thì về đúng Wine đó, và thanh nói vậy (sau bản 0.1.148). Phiếu ngày 12/10: Xung Đột Bại
   Đức (HaitokunoShoudou.exe, DirectX 11, khung 854×480 kín màn) trên Galaxy S20 FE (Adreno 650), bản 0.1.38, chạy Proton
   10: chỉ vẽ 2 khung rồi đen; bật đồng bộ khung hình, đổi Đồ họa, đổi DXVK 1.10.3 đều không giúp, và từ lần mở thứ hai
   thanh không hỏi gì nữa. Không đưa vào "Tự sửa lỗi" cho lỗi người chơi báo: vòng thử ở đó trả cấu hình về nếu không giúp,
@@ -906,6 +907,14 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
     viện Wayland/Mesa trong `lib/` cùng `share/vulkan` (app vẽ qua X11, `lib/` không nằm trong đường dẫn thư viện). Còn
     khoảng 394 MB thay vì 553 MB.
   - Không cài được (thiếu chỗ) thì game mới vào Proton 9 như trước.
+  - **Bản 9 bỏ qua ngôn ngữ của game**: nó chỉ đọc `LC_ALL` khi libc không có locale, mà Android luôn trả "C.UTF-8", nên
+    mọi game chạy như trên máy tiếng Anh. Vì vậy (sau bản 0.1.148, `AgvnWine10.ignoresLanguage`) game ở đó bị chữ lạ
+    không còn được mời "Chạy game bằng tiếng Nhật" hay "tiếng Trung", hai cách không đổi được gì, mà được mời Proton 11.
+- **Nhiều bản dựng của một Wine** (`AgvnWineBuild`, sau bản 0.1.148). Số cuối của tên Wine là số bản dựng
+  (`Proton-10.0-4-arm64ec-9`). Trước đây app chỉ biết đúng một tên, nên đổi gói là game ở gói cũ bị coi như ở Proton 9. Giờ
+  mỗi bản dựng có container riêng và cùng nằm trên một máy. Game ở bản cũ ở yên đó; khi nó gặp lỗi mà Wine khác có thể
+  chữa, "Tự sửa lỗi" mời "Chạy bằng bản Proton 10 mới hơn (phải tải thêm)". Hiện app chưa mời bản mới nào: xem "Bản mới
+  hơn, chưa bật" trong [`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md).
 - **Chuyển game giữa hai bản** (`AgvnGameMove`): app ghi `agvnMoveTo` vào lối tắt, và lần mở sau, trước khi đọc game,
   app chuyển lối tắt sang container kia: file lối tắt, biểu tượng, save trong thư mục Windows (`AgvnSaveLocations`,
   phần `profile/`) và PlayerPrefs của Unity (`AgvnSavePrefs`). Thư mục game không đổi, save nằm trong đó giữ nguyên. Chuyển
@@ -941,7 +950,8 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
     "Xuất save", rồi menu ⋮ của bản mới → "Nhập save" và chọn file .zip vừa xuất (có cả PlayerPrefs của Unity).
 - **Đường lui:** game chạy Proton 10 mà "Game bị lỗi và tự tắt" hoặc "Game tắt ngay sau khi mở": "Tự sửa lỗi" có "Chạy
   bằng Wine cũ (Proton 9)". Bấm thì game về Proton 9 ở lần mở sau, và Proton 10 không được đề nghị cho game đó nữa
-  (`agvnNotWine10`).
+  (`agvnNotWine10` giữ số bản dựng đã thử: bản mới hơn vẫn được mời). Game về đúng container nó đã đi ra
+  (`agvnWine10From`, `agvnWine11From`); container đó không còn thì về Proton 9.
 - **Tiếng WMA trên Proton 10 và 11** (của phim WMV, của game XAudio2; sau bản 0.1.148, chưa thử máy): hai bản này hỏi
   "Proton audio converter" của Steam trước bộ giải mã của FFmpeg. Bộ đó chỉ phát thứ Steam đã chuyển mã sẵn nên không
   khởi động được trong app, và bộ giải mã WMA của Wine (`wmadmod`) không thử bộ nào khác. Proton 9 bỏ hẳn nó nhờ
@@ -1418,6 +1428,8 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
       chất lượng hình". Thử: lần mở sau `adb logcat -s AGVN` có `Unity quality back to the game's own`.
 - [ ] Game Nhật bị chữ ô vuông, chọn "Chữ lỗi, ô vuông, ký tự lạ": "Chạy game bằng tiếng Nhật" sửa được; game đã chạy
       tiếng Nhật thì không có cách đó.
+- [ ] Game Nhật đời cũ ở Proton 10 (`winever=Proton-10.0-4-arm64ec-9`) bị chữ lạ, chọn mục đó: có "Chạy bằng Wine mới nhất
+      (Proton 11, phải tải thêm)", không có hai cách đổi ngôn ngữ; sang Proton 11 thì chữ đúng, save còn.
 - [ ] Một game khác không bị báo lỗi: cấu hình không đổi gì.
 - [ ] Nếu gặp game chơi tốt nhưng lần nào đóng cũng crash: thoát bằng "✕ Thoát" của app thì thư viện không hỏi gì,
       `su-kien.txt` có `… lúc app đang đóng game: không tính là lỗi`. Game Unity như vậy mà thoát từ menu của chính nó

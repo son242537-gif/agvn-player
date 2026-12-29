@@ -84,6 +84,7 @@ final class AgvnFixes {
         // the settings of the same game's other entry (AgvnGameTwin), for a problem settings may fix: first when that
         // entry ran well with them, else before "send-logs"
         boolean windows = !AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER));
+        if (windows) AgvnWineBuild.offer(a, s, finding, fixes); // a newer build of the Proton 10 or 11 it runs on
         Fix twin = windows && !fixes.isEmpty() && !tried.contains(AgvnGameTwin.FIX) && changesSettings(finding.fixes())
                 ? AgvnGameTwin.fix(a, s) : null;
         if (twin != null) fixes.add(AgvnGameTwin.ranWell(a, twin.twin) ? 0 : end(fixes), twin);
@@ -113,7 +114,7 @@ final class AgvnFixes {
     }
 
     /**
-     * "Chạy bằng Wine cũ (Proton 9)" for a game on Proton 10 that has not tried it yet, or null: the black-screen bar
+     * The way back to an older Wine for a game on Proton 10 or 11 that has not tried it yet, or null: the black-screen bar
      * offers it once "Đồng bộ khung hình" did not help ({@link AgvnBlackScreen}).
      */
     static Fix wineOld(Activity a, Shortcut s, Properties state) {
@@ -253,15 +254,13 @@ final class AgvnFixes {
                 return AgvnWine10Fix.make(a, s, finding);
             case AgvnWine11Fix.ID: // Proton 10 did not cure it, or the player reports the game's sound
                 return AgvnWine11Fix.make(a, s, finding);
-            case "wine-old": { // a game that fails on Proton 10 goes back to Proton 9's container (AgvnWine10)
-                if (AgvnWine11.runs(s.container)) { // and one that fails on Proton 11, to where it came from
-                    Container before = AgvnWine11.back(new ContainerManager(a).getContainers(),
-                            s.getExtra(AgvnWine11.EXTRA_FROM));
-                    if (before == null) return null;
-                    return new Fix(id, a.getString(R.string.agvn_fix_wine_before), String.valueOf(before.id));
-                }
-                Container old = AgvnWine10.runs(s.container) ? AgvnWine10.find(new ContainerManager(a).getContainers(), false) : null;
-                return old != null ? new Fix(id, a.getString(R.string.agvn_fix_wine_old), String.valueOf(old.id)) : null;
+            case "wine-old": { // a game that fails on Proton 10 or 11 goes back to where it came from (AgvnWineBuild)
+                if (!AgvnWine10.newer(s.container)) return null;
+                boolean eleven = AgvnWine11.runs(s.container);
+                Container old = (eleven ? AgvnWine11.BUILDS : AgvnWine10.BUILDS).back(new ContainerManager(a).getContainers(),
+                        s.getExtra(eleven ? AgvnWine11.EXTRA_FROM : AgvnWine10.EXTRA_FROM), s.container);
+                int label = eleven || AgvnWine10.runs(old) ? R.string.agvn_fix_wine_before : R.string.agvn_fix_wine_old;
+                return old != null ? new Fix(id, a.getString(label), String.valueOf(old.id)) : null;
             }
             case "power-save-settings":
                 return AgvnPowerSave.on(a) ? new Fix(id, a.getString(R.string.agvn_fix_power_save), null) : null;

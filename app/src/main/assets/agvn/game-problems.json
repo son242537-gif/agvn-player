@@ -427,7 +427,7 @@
       "when": ["reported"],
       "title": "Chữ lỗi, ô vuông, ký tự lạ",
       "cause": "Game Nhật hay game Trung cần chạy với ngôn ngữ của game thì mới hiện được chữ; sai ngôn ngữ, chữ thành ô vuông hoặc ký tự lạ.",
-      "fixes": ["locale-ja", "locale-zh", "reset", "run-windows", "send-logs"] },
+      "fixes": ["locale-ja", "locale-zh", "wine-11", "reset", "run-windows", "send-logs"] },
     { "id": "report-blurry",
       "when": ["reported"],
       "title": "Hình mờ, vỡ hoặc quá nhỏ",

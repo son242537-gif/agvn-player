@@ -21,7 +21,9 @@ import java.util.function.IntConsumer;
  * <ul><li>to a game on Proton 10 for the problems Proton 10 was offered for (a movie that ends the game, Wine that does
  * not start, a Chromium game that stays on its first page, a freeze): Proton 10 did not cure it;</li>
  * <li>to a game on Proton 9 or 10 whose sound the player reports ({@link #SOUND}): Proton 11's DirectMusic and
- * DirectShow are what the older two lack.</li></ul>
+ * DirectShow are what the older two lack;</li>
+ * <li>to a game whose text is broken ({@link #TEXT}) on a Proton 10 that runs it in English whatever it is set to:
+ * Proton 11 takes the game's language ({@link AgvnWine10#ignoresLanguage}).</li></ul>
  * The game moves to Proton 11's container at its next start ({@link AgvnGameMove}); the start from the library
  * downloads and unpacks Proton 11 first when it is not there ({@link #prepare}). A game that fails on Proton 11 goes
  * back to the container it came from ("wine-old") and is not offered Proton 11 again.
@@ -32,6 +34,8 @@ final class AgvnWine11Fix {
     static final String EXTRA_WANTED = "agvnWine11Wanted";
     /** game-problems.json's report of no sound, or bad sound. */
     static final String SOUND = "report-sound";
+    /** Its report of broken text, boxes or strange letters. */
+    static final String TEXT = "report-text";
 
     private AgvnWine11Fix() {}
 
@@ -43,8 +47,9 @@ final class AgvnWine11Fix {
     /** The button for {@code s}, or null. */
     static AgvnFixes.Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding) {
         boolean sound = finding != null && SOUND.equals(finding.id());
-        boolean cameBack = "1".equals(s.getExtra(AgvnWine11.EXTRA_NOT));
-        if (!offered(AgvnWine10.runs(s.container), AgvnWine11.runs(s.container), cameBack, sound)) return null;
+        boolean on10 = finding != null && TEXT.equals(finding.id())
+                ? AgvnWine10.ignoresLanguage(s.container.getWineVersion()) : AgvnWine10.runs(s.container);
+        if (!offered(on10, AgvnWine11.runs(s.container), AgvnWine11.failed(s), sound)) return null;
         return new AgvnFixes.Fix(ID, a.getString(R.string.agvn_fix_wine_11), null);
     }
 

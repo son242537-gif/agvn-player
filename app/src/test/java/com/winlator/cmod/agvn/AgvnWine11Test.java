@@ -27,7 +27,7 @@ public class AgvnWine11Test {
         String wine = AgvnWine11.IDENTIFIER.replaceFirst("-\\d+$", "").toLowerCase(java.util.Locale.ROOT);
         assertEquals("proton-11.0-3-arm64ec", wine);
         assertTrue(wine.matches("^(wine|proton)-([0-9.]+)-?([0-9.]+)?-(x86|x86_64|arm64ec)$"));
-        // the same for Proton 10's one-digit code, as before
+        // the same for Proton 10's code
         assertEquals("proton-10.0-4-arm64ec", AgvnWine10.IDENTIFIER.replaceFirst("-\\d+$", "").toLowerCase());
     }
 
@@ -71,7 +71,8 @@ public class AgvnWine11Test {
         for (AgvnProblemCatalog.Problem p : catalog.all()) {
             int ten = p.fixes.indexOf(AgvnWine10Fix.ID), eleven = p.fixes.indexOf(AgvnWine11Fix.ID);
             if (ten >= 0) withNew++;
-            if (ten >= 0 || AgvnWine11Fix.SOUND.equals(p.id)) assertTrue(p.id + " offers Proton 11", eleven > ten);
+            boolean own = Arrays.asList(AgvnWine11Fix.SOUND, AgvnWine11Fix.TEXT).contains(p.id);
+            if (ten >= 0 || own) assertTrue(p.id + " offers Proton 11", eleven > ten);
             else assertEquals(p.id, -1, eleven);
             if (eleven < 0) continue;
             withEleven++;
@@ -80,7 +81,7 @@ public class AgvnWine11Test {
             }
         }
         assertEquals(6, withNew);
-        assertEquals(7, withEleven);
+        assertEquals(8, withEleven);
         // Ren'Py's own sound levels first: for a "Chạy nhẹ" game, which Wine's ways do not reach (AgvnRenpyVolume)
         assertEquals(Arrays.asList("renpy-volume", "audio-other", "wine-11"), catalog.byId(AgvnWine11Fix.SOUND).fixes.subList(0, 3));
     }
@@ -97,7 +98,7 @@ public class AgvnWine11Test {
         }
         String watch = source(dir + "AgvnMovieWatch.java");
         assertTrue(watch.contains("!AgvnWine10.newer(s.container)")); // Proton 10 is offered from Proton 9 only
-        assertTrue(watch.contains("AgvnWine10.runs(s.container) && !\"1\".equals(s.getExtra(AgvnWine11.EXTRA_NOT))"));
+        assertTrue(watch.contains("AgvnWine10.runs(s.container) && !AgvnWine11.failed(s)"));
     }
 
     /**

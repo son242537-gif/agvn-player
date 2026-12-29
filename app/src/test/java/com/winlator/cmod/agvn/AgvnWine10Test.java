@@ -40,9 +40,9 @@ public class AgvnWine10Test {
     @Test
     public void theNameTheAppKnowsItBy() {
         // ContentsManager.getEntryName: type, versionName and versionCode of the package's profile.json
-        assertEquals("Proton-10.0-4-arm64ec-9", AgvnWine10.IDENTIFIER);
-        // WineInfo.fromIdentifier drops "-<versionCode>" (one digit) and reads proton-<version>-<arch>
-        String wine = AgvnWine10.IDENTIFIER.substring(0, AgvnWine10.IDENTIFIER.length() - 2).toLowerCase(java.util.Locale.ROOT);
+        assertEquals(AgvnNewParts.PROTON10 ? "Proton-10.0-4-arm64ec-21" : "Proton-10.0-4-arm64ec-9", AgvnWine10.IDENTIFIER);
+        // WineInfo.fromIdentifier drops "-<versionCode>" and reads proton-<version>-<arch>
+        String wine = AgvnWine10.IDENTIFIER.replaceFirst("-\\d+$", "").toLowerCase(java.util.Locale.ROOT);
         assertTrue(wine.matches("^(wine|proton)-([0-9.]+)-?([0-9.]+)?-(x86|x86_64|arm64ec)$"));
     }
 

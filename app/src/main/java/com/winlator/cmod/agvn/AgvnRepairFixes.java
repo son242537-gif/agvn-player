@@ -79,6 +79,7 @@ final class AgvnRepairFixes {
             case "locale-ja":
             case "locale-zh": {
                 String to = id.equals("locale-ja") ? AgvnLocale.JAPANESE : CHINESE;
+                if (AgvnWine10.ignoresLanguage(s.container.getWineVersion())) return null; // it would change nothing
                 return to.equals(s.getExtra("lc_all")) ? null : fix(a, id, label(id), to);
             }
             case "mods-off": {

@@ -11,4 +11,6 @@
     <string name="agvn_nc_movie_over_title">视频已经放完，游戏还在等</string>
     <string name="agvn_nc_movie_over_detail">游戏中的视频已经停止播放，但你点按后画面没有变化。游戏似乎还在等这段视频。</string>
     <string name="agvn_nc_movie_over_wine10">应用的新版 Wine（Proton 10）也许能过这一段。选择“用新版 Wine 重新运行”：游戏会在新版 Wine 上重新打开，存档也会带过去（首次需要安装新版 Wine，约 1 分钟）。</string>
+    <string name="agvn_nc_fix_wine_newer">用更新版本的 %1$s 运行（需要另外下载）</string>
+    <string name="agvn_nc_black_wine_before">游戏已运行 %1$d 秒，但还没有显示画面。有些游戏只有在之前的 Wine 下才会显示画面。游戏 Windows 文件夹中的存档会一并复制过去。</string>
 </resources>

@@ -7,6 +7,7 @@ import android.util.Log;
 
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
+import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.contents.ContentProfile;
 import com.winlator.cmod.contents.ContentsManager;
 import com.winlator.cmod.core.TarCompressorUtils;
@@ -32,9 +33,13 @@ import java.util.regex.Pattern;
 public final class AgvnWine10 {
     private static final String TAG = "AGVN";
     static final String ASSET = "agvn/proton-10.0-4-arm64ec.wcp";
+    static final AgvnWineBuild BUILDS = new AgvnWineBuild("Proton-10.0-4-arm64ec-", 9, AgvnNewParts.PROTON10 ? 21 : 9);
+    static final AgvnParts.Part PART = AgvnNewParts.PROTON10 ? AgvnNewParts.PROTON10_21 : AgvnParts.PROTON10;
     /** ContentsManager's name for it and a container's wineVersion: type, versionName and versionCode of its profile. */
-    public static final String IDENTIFIER = "Proton-10.0-4-arm64ec-9";
-    static final String CONTAINER_NAME = "AGVN Proton 10";
+    public static final String IDENTIFIER = BUILDS.identifier();
+    static final String CONTAINER_NAME = "AGVN Proton 10" + (AgvnNewParts.PROTON10 ? " (" + BUILDS.now + ")" : "");
+    /** Shortcut extra: the id of the container the game came from. */
+    static final String EXTRA_FROM = "agvnWine10From";
     /** Bytes of the files kept (for the progress), and the free space it needs with a container made from it. */
     static final long UNPACKED_BYTES = 394L << 20, NEEDED_BYTES = 900L << 20;
     /** Files of the package left out: Windows import libraries, lib/'s Wayland and Mesa libraries, their Vulkan ICDs. */
@@ -56,9 +61,29 @@ public final class AgvnWine10 {
         return SKIP.matcher(entry).matches();
     }
 
-    /** True when {@code c} runs Proton 10. */
+    /** True when {@code c} runs Proton 10, whichever build. */
     public static boolean runs(Container c) {
-        return c != null && IDENTIFIER.equals(c.getWineVersion());
+        return c != null && BUILDS.of(c.getWineVersion()) > 0;
+    }
+
+    /** True when {@code c} runs the build of Proton 10 a game moves to now ({@link AgvnWineBuild}). */
+    static boolean current(Container c) {
+        return runs(c) && BUILDS.of(c.getWineVersion()) >= BUILDS.now;
+    }
+
+    /** True when {@code s} went back from Proton 10: it is not offered that build again. */
+    static boolean failed(Shortcut s) {
+        return BUILDS.failed(s.getExtra(AgvnGameMove.EXTRA_NOT_TEN));
+    }
+
+    /**
+     * True when Wine runs every game in English there, whatever its LC_ALL: Proton 10 before build 16 reads LC_ALL only
+     * where libc has no locale, and Android's always answers "C.UTF-8" (proton-wine 987718161). A Japanese or Chinese game
+     * from before Unicode then shows strange letters.
+     */
+    static boolean ignoresLanguage(String wineVersion) {
+        int build = BUILDS.of(wineVersion);
+        return build > 0 && build < 16;
     }
 
     /** True when {@code c} runs a Wine newer than the first one: Proton 10, or Proton 11 ({@link AgvnWine11}). */
@@ -88,7 +113,7 @@ public final class AgvnWine10 {
         AtomicLong done = new AtomicLong();
         AtomicInteger said = new AtomicInteger(-1);
         TarCompressorUtils.Type zstd = TarCompressorUtils.Type.ZSTD;
-        boolean unpacked = AgvnParts.extract(ctx, AgvnParts.PROTON10, zstd, tmp, (file, size) -> {
+        boolean unpacked = AgvnParts.extract(ctx, PART, zstd, tmp, (file, size) -> {
             String path = file.getPath();
             if (skip(path.startsWith(root) ? path.substring(root.length()) : path)) return null;
             int now = (int) Math.min(99, done.addAndGet(Math.max(0, size)) * 100 / UNPACKED_BYTES);
@@ -115,7 +140,7 @@ public final class AgvnWine10 {
         });
         if (percent != null) percent.accept(100);
         boolean there = installed(ctx);
-        if (there) AgvnParts.unpacked(ctx, AgvnParts.PROTON10);
+        if (there) AgvnParts.unpacked(ctx, PART);
         return there;
     }
 
@@ -126,7 +151,7 @@ public final class AgvnWine10 {
      */
     static boolean fetched(android.app.Activity asker) {
         return find(new ContainerManager(asker).getContainers(), true) != null || installed(asker)
-                || AgvnPartDialog.await(asker, AgvnParts.PROTON10, NEEDED_BYTES);
+                || AgvnPartDialog.await(asker, PART, NEEDED_BYTES);
     }
 
     /** Proton 10's container: the one made before, else a new one like the first container; null when it cannot be. */
@@ -149,9 +174,9 @@ public final class AgvnWine10 {
         }
     }
 
-    /** The first container that runs Proton 10 ({@code ten}) or the first Wine (not Proton 11's either), or null. */
+    /** The first container with the Proton 10 a game moves to ({@code ten}), or with neither newer Wine; or null. */
     static Container find(List<Container> containers, boolean ten) {
-        for (Container c : containers) if (ten ? runs(c) : !newer(c)) return c;
+        for (Container c : containers) if (ten ? current(c) : !newer(c)) return c;
         return null;
     }
 

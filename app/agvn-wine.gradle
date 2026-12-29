@@ -43,3 +43,27 @@ tasks.register("downloadWine11") {
         println("Proton 11: ${wine11Wcp} (${wine11Wcp.length()} bytes), checked against proton11_wcp_sha256")
     }
 }
+
+// AGVN: newer files of the parts the app downloads, for the maintainer to try and to put on the release "thanh-phan-1"
+// beside the older ones: agvn/AgvnNewParts.java, which offers them, and docs/agvn/thanh-phan-tai-khi-can.md. Each is saved
+// under the name the app asks for and checked against its pin. No build depends on this.
+def newParts = [
+        // Proton 10.0-4 for Android from the same builder, branch proton_10.0 at 472879871
+        "proton-10.0-4-arm64ec-21.wcp": ["proton10_21_wcp_sha256",
+                "https://github.com/The412Banner/proton-wine/releases/download/build-bionic-layers-20261222-v21/proton-10.0-4-arm64ec.wcp"],
+]
+
+tasks.register("downloadNewParts") {
+    doLast {
+        newParts.each { name, from ->
+            File part = new File(projectDir, "agvn-downloads/${name}")
+            wine10Pinned(part, from[0]) { File target ->
+                target.parentFile.mkdirs()
+                new URL(from[1]).withInputStream { input ->
+                    target.withOutputStream { output -> output << input }
+                }
+            }
+            println("${part} (${part.length()} bytes), checked against ${from[0]}")
+        }
+    }
+}

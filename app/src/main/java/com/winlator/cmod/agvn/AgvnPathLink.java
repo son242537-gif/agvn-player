@@ -48,8 +48,9 @@ public final class AgvnPathLink {
             env.putAll(s.getExtra("envVars")); // the game's over the container's, and both over locale, as Wine gets them
             if ("0".equals(env.get(ENV))) return launch;
             Map<String, String> drives = AgvnExeRedirect.driveMap(container);
-            Charset page = AgvnAnsiPath.codePage(ctx, s, AgvnExeRedirect.toUnixPath(launch, drives),
-                    env.has("LC_ALL") ? env.get("LC_ALL") : locale);
+            if (env.has("LC_ALL")) locale = env.get("LC_ALL");
+            if (AgvnWine10.ignoresLanguage(container.getWineVersion())) locale = ""; // Wine takes none of them there
+            Charset page = AgvnAnsiPath.codePage(ctx, s, AgvnExeRedirect.toUnixPath(launch, drives), locale);
             return apply(launch, drives, new File(container.getRootDir(), ".wine/drive_c"), page);
         } catch (IOException | RuntimeException e) {
             Log.w(TAG, "no link for " + launch, e);
