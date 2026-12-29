@@ -66,4 +66,6 @@
     <string name="agvn_nc_set_back_done">已恢复 AGVN 推荐设置。</string>
     <string name="agvn_nc_theme_phone">跟随手机</string>
     <string name="agvn_nc_theme_phone_desc">手机为浅色模式时用白色，深色模式时用黑色</string>
+    <string name="agvn_nc_cover_other">选择其他图片</string>
+    <string name="agvn_nc_cover_auto">恢复自动封面</string>
 </resources>

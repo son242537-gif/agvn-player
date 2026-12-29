@@ -66,4 +66,6 @@
     <string name="agvn_nc_set_back_done">Naibalik na sa rekomendasyon ng AGVN.</string>
     <string name="agvn_nc_theme_phone">Sundan ang phone</string>
     <string name="agvn_nc_theme_phone_desc">Puti kapag naka-light mode ang phone, Itim kapag dark mode</string>
+    <string name="agvn_nc_cover_other">Pumili ng ibang larawan</string>
+    <string name="agvn_nc_cover_auto">Gamitin ulit ang awtomatikong cover</string>
 </resources>

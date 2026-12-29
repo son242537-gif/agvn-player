@@ -66,4 +66,6 @@
     <string name="agvn_nc_set_back_done">Back to AGVN\'s recommendation.</string>
     <string name="agvn_nc_theme_phone">Same as phone</string>
     <string name="agvn_nc_theme_phone_desc">White while the phone is in light mode, Black in dark mode</string>
+    <string name="agvn_nc_cover_other">Pick another picture</string>
+    <string name="agvn_nc_cover_auto">Use the automatic cover again</string>
 </resources>

@@ -66,4 +66,6 @@
     <string name="agvn_nc_set_back_done">กลับไปใช้ค่าที่ AGVN แนะนำแล้ว</string>
     <string name="agvn_nc_theme_phone">ตามเครื่อง</string>
     <string name="agvn_nc_theme_phone_desc">สีขาวเมื่อเครื่องอยู่ในโหมดสว่าง สีดำเมื่ออยู่ในโหมดมืด</string>
+    <string name="agvn_nc_cover_other">เลือกรูปอื่น</string>
+    <string name="agvn_nc_cover_auto">กลับไปใช้ปกอัตโนมัติ</string>
 </resources>

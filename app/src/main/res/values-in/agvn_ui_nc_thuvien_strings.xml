@@ -66,4 +66,6 @@
     <string name="agvn_nc_set_back_done">Sudah kembali ke rekomendasi AGVN.</string>
     <string name="agvn_nc_theme_phone">Ikuti ponsel</string>
     <string name="agvn_nc_theme_phone_desc">Putih saat ponsel dalam mode terang, Hitam saat mode gelap</string>
+    <string name="agvn_nc_cover_other">Pilih gambar lain</string>
+    <string name="agvn_nc_cover_auto">Pakai lagi sampul otomatis</string>
 </resources>

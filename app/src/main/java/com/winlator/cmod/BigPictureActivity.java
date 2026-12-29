@@ -1143,8 +1143,7 @@ public class BigPictureActivity extends AppCompatActivity {
         } else if (requestCode == REQUEST_CODE_UPLOAD_CUSTOM_COVER && data.getData() != null) {
             Uri selectedImageUri = data.getData();
             try {
-                InputStream inputStream = getContentResolver().openInputStream(selectedImageUri);
-                Bitmap customCoverArt = BitmapFactory.decodeStream(inputStream);
+                Bitmap customCoverArt = com.winlator.cmod.agvn.AgvnCoverPick.read(getContentResolver(), selectedImageUri); // AGVN: at a cover's size
 
                 if (currentShortcut != null) {
                     currentShortcut.saveCustomCoverArt(customCoverArt);  // Save custom cover art
