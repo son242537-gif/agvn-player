@@ -50,6 +50,7 @@ public class InputControlsView extends View {
     private static final byte MOUSE_WHEEL_DELTA = 120;
     private static final boolean AUTO_HIDE_CONTROLS = false;
     private boolean editMode = false;
+    public Runnable agvnMoved; // AGVN: the finger that moved a control in edit mode lifted
     private boolean overlayEditStyle = false; // AGVN: in-game editor keeps the game visible under a light grid
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Path path = new Path();
@@ -688,6 +689,7 @@ public class InputControlsView extends View {
                 }
                 case MotionEvent.ACTION_UP: {
                     if (selectedElement != null && profile != null) profile.save();
+                    if (agvnMoved != null) agvnMoved.run(); // AGVN
                     if (moveCursor) cursor.set((int)Mathf.roundTo(event.getX(), snappingSize), (int)Mathf.roundTo(event.getY(), snappingSize));
                     invalidate();
                     break;

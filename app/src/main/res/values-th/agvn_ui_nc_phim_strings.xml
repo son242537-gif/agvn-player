@@ -87,4 +87,7 @@
     <string name="agvn_nc_look_crt">ทีวีเก่า (CRT)</string>
     <string name="agvn_nc_look_vivid">สีสด (HDR)</string>
     <string name="agvn_nc_look_natural">ธรรมชาติ</string>
+    <string name="agvn_nc_edit_undo">เลิกทำ</string>
+    <string name="agvn_nc_edit_undo_none">ไม่มีอะไรให้เลิกทำแล้ว</string>
+    <string name="agvn_nc_key_with">กดพร้อมกับ %1$s</string>
 </resources>

@@ -87,4 +87,7 @@
     <string name="agvn_nc_look_crt">老电视 (CRT)</string>
     <string name="agvn_nc_look_vivid">鲜艳 (HDR)</string>
     <string name="agvn_nc_look_natural">自然</string>
+    <string name="agvn_nc_edit_undo">撤销</string>
+    <string name="agvn_nc_edit_undo_none">没有可以撤销的了</string>
+    <string name="agvn_nc_key_with">与 %1$s 同时按下</string>
 </resources>

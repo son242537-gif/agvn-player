@@ -87,4 +87,7 @@
     <string name="agvn_nc_look_crt">TV lama (CRT)</string>
     <string name="agvn_nc_look_vivid">Cerah (HDR)</string>
     <string name="agvn_nc_look_natural">Alami</string>
+    <string name="agvn_nc_edit_undo">Urungkan</string>
+    <string name="agvn_nc_edit_undo_none">Tidak ada lagi yang bisa diurungkan</string>
+    <string name="agvn_nc_key_with">Tekan bersama %1$s</string>
 </resources>

@@ -87,4 +87,7 @@
     <string name="agvn_nc_look_crt">Lumang TV (CRT)</string>
     <string name="agvn_nc_look_vivid">Matingkad (HDR)</string>
     <string name="agvn_nc_look_natural">Natural</string>
+    <string name="agvn_nc_edit_undo">I-undo</string>
+    <string name="agvn_nc_edit_undo_none">Wala nang maa-undo</string>
+    <string name="agvn_nc_key_with">Pindutin kasabay ng %1$s</string>
 </resources>

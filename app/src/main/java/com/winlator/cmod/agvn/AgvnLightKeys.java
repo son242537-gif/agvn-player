@@ -39,6 +39,8 @@ final class AgvnLightKeys extends View {
     /** The arrow pads have eight directions ({@link AgvnLightTools.Host#eightWay}); a key vibrates as a finger lands on it. */
     boolean eightWay, vibrates;
     private boolean editing, changed;
+    /** The player changed a key, or let go of one that was moved. */
+    Runnable edited = () -> {};
     private int selected = -1, dragId = -1;
     private float grabDx, grabDy;
 
@@ -186,6 +188,13 @@ final class AgvnLightKeys extends View {
     void markChanged() {
         changed = true;
         invalidate();
+        edited.run();
+    }
+
+    /** "Hoàn tác" put other keys here; {@code changed}: not yet those the editing began with. */
+    void restored(boolean changed) {
+        this.changed = changed;
+        select(-1);
     }
 
     /** The key being edited, or -1. */
@@ -222,6 +231,7 @@ final class AgvnLightKeys extends View {
             invalidate();
         } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
             dragId = -1;
+            edited.run();
         }
         return true;
     }

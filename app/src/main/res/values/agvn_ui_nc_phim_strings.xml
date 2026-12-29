@@ -87,4 +87,7 @@
     <string name="agvn_nc_look_crt">TV cũ (CRT)</string>
     <string name="agvn_nc_look_vivid">Rực rỡ (HDR)</string>
     <string name="agvn_nc_look_natural">Tự nhiên</string>
+    <string name="agvn_nc_edit_undo">Hoàn tác</string>
+    <string name="agvn_nc_edit_undo_none">Không còn gì để hoàn tác</string>
+    <string name="agvn_nc_key_with">Bấm cùng lúc với %1$s</string>
 </resources>

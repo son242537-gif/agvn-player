@@ -120,6 +120,8 @@ Anh Sơn quyết định ngày 02/10/2026:
       sang W A S D; ở game đi được 8 hướng thì cho nó đi 4 hướng cũng được;
     - － ＋ đổi cỡ, "Xóa" xoá phím đang chọn, "Mặc định" (hỏi trước) trả về bộ phím của AGVN, kể cả phím app thêm cho
       game đó ("Tua nhanh", "Chuột phải", "Lưu", "Tải", "Tự chạy"), ⇅ dời thanh xuống dưới;
+    - "Hoàn tác" lùi lại từng bước, kể cả "Mặc định" (game Windows cũng có hai nút này; ở đó "Phím…" còn thêm được phím
+      thứ hai cho một nút: "Bấm cùng lúc với…");
     - "Xong" hoặc nút Quay lại: lưu thành bộ phím riêng của game này, như game Windows có bộ phím riêng.
   - Bàn phím vẽ sẵn chỉ hiện phím game nhận được: RPG Maker XP/VX/VX Ace (mkxp-z) không có cột chuột, vì chuột của
     game là ngón tay chạm vào hình (đợt 3); game HTML chưa nhận các phím dấu câu và bàn phím số. Phím OK của AGVN là

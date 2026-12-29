@@ -54,7 +54,7 @@
     <string name="agvn_guide_controls_summary">Add, move and change keys right in game</string>
     <string-array name="agvn_guide_controls_steps">
         <item>In game there is a small bar at the top center: \"✎ Edit\" to change keys, \"👁 Hide\" to hide or show the keys, \"⌨\" to open the keyboard, \"☰\" to open the menu. The bar hides after 3 seconds so it doesn\'t cover the game, leaving a faint line at the top edge: tap that line to show it again.</item>
-        <item>Tap \"✎ Edit\": drag a button to move it. Tap a button to select it, then use \"Keys…\" to change its key, \"－\" / \"＋\" to shrink or enlarge it, \"Style…\" to change its shape (circle, square, rectangle, rounded) and opacity, \"Delete\" to remove it.</item>
+        <item>Tap \"✎ Edit\": drag a button to move it. Tap a button to select it, then use \"Keys…\" to change its key, \"－\" / \"＋\" to shrink or enlarge it, \"Style…\" to change its shape (circle, square, rectangle, rounded) and opacity, \"Delete\" to remove it, \"Undo\" to take back the last change, \"Default\" to have the first keys again.</item>
         <item>\"+ Button\" shows the full keyboard and mouse: tap the key you want. \"+ Look area\" adds a swipe area to turn the camera in 3D games.</item>
         <item>Tick \"Hold\" when picking a key if you want the button to hold on one tap and release on the next (for example, holding the mouse to drag and drop).</item>
         <item>Tap \"Done\" to save. Keys are saved separately for each game.</item>
