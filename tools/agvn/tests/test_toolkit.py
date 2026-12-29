@@ -501,6 +501,12 @@ class HtmlCompatTest(unittest.TestCase):
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
 
     @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_missing_map_or_data_file_reaches_the_engine_as_on_a_pc(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_rpg_files_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
     def test_a_plugin_hears_of_a_missing_picture_and_the_engine_does_not_stop(self):
         sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_pictures_sim.js")
         out = subprocess.run(["node", sim], capture_output=True, text=True)

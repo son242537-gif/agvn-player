@@ -232,6 +232,10 @@ giữ lỗi trong `__agvnFatal`:
   game chạy tiếp thì thanh tự tắt và lỗi đó được quên đi.
 - Người chơi đã bấm một nút trên thanh thì thư viện không hỏi lại lỗi đó; riêng lỗi thiếu tệp thư viện vẫn chỉ cách tải
   lại game.
+- MV thiếu một bản đồ hay tệp dữ liệu engine chờ (`data/Map002.json`): app trả mã 404, MV coi như đã nạp nên game đứng im
+  mãi mà không báo gì. `html-rpg-files.js` cho engine biết như trên PC: engine xin lại bản đồ 3 lần, rồi hiện "Failed to
+  load" kèm nút Retry (MV 1.5.0 trở về trước không có nút), và thanh này hiện lên. Yêu cầu của plugin vẫn nhận mã 404,
+  âm thanh thiếu vẫn được bỏ qua.
 - WebView của máy cũ hơn bản 94 (9/2021) và có script của game nó không đọc được (`SyntaxError`, kể cả của một plugin
   lúc nạp): thanh nói rõ phần nào đã cũ, bản mấy (`AgvnOldWebView`). Máy có cửa hàng Google thì có thêm nút "Cập nhật"
   mở đúng trang của nó. Máy không có, hoặc WebView là của hãng máy, thì mời như trên. Android 8 và 9 được cập nhật tới
