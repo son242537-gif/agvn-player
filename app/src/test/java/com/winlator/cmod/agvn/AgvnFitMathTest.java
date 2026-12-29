@@ -3,7 +3,9 @@ package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import com.winlator.cmod.math.XForm;
 import com.winlator.cmod.renderer.ViewTransformation;
@@ -13,6 +15,14 @@ import org.junit.Test;
 /** "Vừa màn hình": which windows are a small frame or cut off, and how they are drawn and touched over the view. */
 public class AgvnFitMathTest {
     private static final int W = 2400, H = 1080; // a phone in landscape
+
+    @Test
+    public void aContainersDesktopIsLeftAsItIs() {
+        assertTrue("no game: the file manager keeps its size, the taskbar and Start stay", AgvnFitMath.settled(null));
+        assertFalse("a game without a choice", AgvnFitMath.settled(""));
+        assertTrue("kept", AgvnFitMath.settled("1"));
+        assertTrue("undone", AgvnFitMath.settled("0"));
+    }
 
     @Test
     public void smallFramesAndCutOffWindows() {
@@ -89,6 +99,15 @@ public class AgvnFitMathTest {
                 assertArrayEquals("stretch " + stretch, p, XForm.transformPoint(xform, viewX, viewY), 1e-2f);
             }
         }
+    }
+
+    @Test
+    public void aRefusalIsForItsWindow() {
+        assertTrue(AgvnFitMath.sameWindow("1288x732", 1288, 732));
+        assertTrue("the same window with its frame", AgvnFitMath.sameWindow("1280x720", 1288, 746));
+        assertFalse("the game after its start menu", AgvnFitMath.sameWindow("400x640", 1288, 769));
+        assertFalse("none noted", AgvnFitMath.sameWindow("", 1288, 732));
+        assertFalse(AgvnFitMath.sameWindow(null, 1288, 732));
     }
 
     @Test

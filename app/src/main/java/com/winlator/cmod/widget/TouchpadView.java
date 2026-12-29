@@ -8,6 +8,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.util.Log;
 import android.os.Handler;
+import android.view.HapticFeedbackConstants;
 import android.view.InputDevice;
 import android.view.MotionEvent;
 import android.view.PointerIcon;
@@ -18,7 +19,11 @@ import android.widget.FrameLayout;
 import androidx.preference.PreferenceManager;
 
 import com.winlator.cmod.R;
+import com.winlator.cmod.agvn.AgvnPictureShift;
+import com.winlator.cmod.agvn.AgvnSoftStretch;
 import com.winlator.cmod.agvn.AgvnTouchDrag;
+import com.winlator.cmod.agvn.AgvnTouchMode;
+import com.winlator.cmod.agvn.AgvnTouchPress;
 import com.winlator.cmod.core.AppUtils;
 import com.winlator.cmod.math.Mathf;
 import com.winlator.cmod.math.XForm;
@@ -49,11 +54,8 @@ public class TouchpadView extends View {
     private Runnable fourFingersTapCallback;
     private final float[] xform = XForm.getInstance();
     private boolean simTouchScreen = false;
-    private boolean continueClick = true;
     private int lastTouchedPosX;
     private int lastTouchedPosY;
-    // AGVN: 80 ms (was 50) so a second finger landing a moment later still makes a right-click, not a left-click too
-    private static final Byte CLICK_DELAYED_TIME = 80;
     private static final Byte EFFECTIVE_TOUCH_DISTANCE = 20;
     private float resolutionScale;
     private static final int UPDATE_FORM_DELAYED_TIME = 50;
@@ -131,6 +133,48 @@ public class TouchpadView extends View {
             XForm.makeScale(xform, (float) innerWidth / outerWidth, (float) innerHeight / outerHeight);
     }
 
+    /** AGVN: "Phóng to bằng hai ngón" while it is on: which fingers play, and what shows at a point (agvn/AgvnZoomView). */
+    public com.winlator.cmod.agvn.AgvnZoomView agvnZoom;
+
+    /** AGVN: the X screen's point that shows at (x, y) of this view, with "Kéo giãn mềm" too (agvn/AgvnSoftStretch). */
+    private float[] agvnPoint(float x, float y) {
+        if (agvnZoom != null) {
+            x = agvnZoom.x(x);
+            y = agvnZoom.y(y);
+        }
+        if (xServer.getXServerView().agvnSoftStretched()) x = com.winlator.cmod.agvn.AgvnSoftStretch.flat(x, getWidth());
+        return XForm.transformPoint(xform, x, y);
+    }
+
+    /**
+     * AGVN: {@link #agvnPoint} for a finger or a pen, also while the keyboard or the magnifier has the picture elsewhere: it
+     * keeps still under them (agvn/AgvnPictureShift). A mouse takes that picture along, and is read as on the usual one.
+     */
+    private float[] agvnTouchPoint(float x, float y) {
+        XServerRendererView view = xServer.getXServerView();
+        float zx = agvnZoom != null ? agvnZoom.x(x) : x, zy = agvnZoom != null ? agvnZoom.y(y) : y;
+        float flat = view.agvnSoftStretched() ? AgvnSoftStretch.flat(zx, getWidth()) : zx;
+        float[] shown = view.agvnShift.shown(flat / getWidth() * xServer.screenInfo.width, zy / getHeight() * xServer.screenInfo.height);
+        if (shown == null) return agvnPoint(x, y);
+        view.agvnShift.touched();
+        removeCallbacks(agvnSettle);
+        postDelayed(agvnSettle, AgvnPictureShift.SETTLE);
+        return shown;
+    }
+
+    private boolean agvnPen;
+    private final Runnable agvnSettle = new Runnable() {
+        @Override
+        public void run() {
+            if (numFingers > 0 || agvnPen) postDelayed(this, AgvnPictureShift.SETTLE); // it lies there still
+            else {
+                XServerRendererView view = xServer.getXServerView();
+                view.agvnShift.settled(xServer.pointer.getX(), xServer.pointer.getY());
+                view.agvnPlacePicture();
+            }
+        }
+    };
+
     private class Finger {
         private int x;
         private int y;
@@ -142,9 +186,11 @@ public class TouchpadView extends View {
         private int lastY;
         private final long touchTime;
         private boolean dragging; // AGVN: it drags something in the game (agvn/AgvnTouchDrag)
+        private boolean besideResting; // AGVN: it moved while another finger, landed with it, lay still far from it
+        private boolean clicked; // AGVN: the finger beside it lifted, and the two made their right click
 
         public Finger(float x, float y) {
-            float[] transformedPoint = XForm.transformPoint(xform, x, y);
+            float[] transformedPoint = simTouchScreen ? agvnTouchPoint(x, y) : XForm.transformPoint(xform, x, y); // AGVN
             this.x = this.startX = this.lastX = (int)transformedPoint[0];
             this.y = this.startY = this.lastY = (int)transformedPoint[1];
             touchTime = System.currentTimeMillis();
@@ -159,7 +205,7 @@ public class TouchpadView extends View {
             screenLastY = screenY;
             screenX = x;
             screenY = y;
-            float[] transformedPoint = XForm.transformPoint(xform, x, y);
+            float[] transformedPoint = simTouchScreen ? agvnTouchPoint(x, y) : XForm.transformPoint(xform, x, y); // AGVN
             this.x = (int)transformedPoint[0];
             this.y = (int)transformedPoint[1];
         }
@@ -177,7 +223,7 @@ public class TouchpadView extends View {
         }
 
         private boolean isTap() {
-            return (System.currentTimeMillis() - touchTime) < MAX_TAP_MILLISECONDS && travelDistance() < MAX_TAP_TRAVEL_DISTANCE;
+            return !clicked && (System.currentTimeMillis() - touchTime) < MAX_TAP_MILLISECONDS && travelDistance() < MAX_TAP_TRAVEL_DISTANCE;
         }
 
         private float travelDistance() {
@@ -191,6 +237,10 @@ public class TouchpadView extends View {
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
+        return agvnZoom != null ? agvnZoom.dispatch(event, this::agvnPlay) : agvnPlay(event); // AGVN
+    }
+
+    private boolean agvnPlay(MotionEvent event) {
         // If mouse is disabled, ignore all input
         if (!mouseEnabled) return true;
         
@@ -227,7 +277,7 @@ public class TouchpadView extends View {
 
     /**
      * AGVN: forgets finger {@code id}, whose UP never came here (the controls took it, or the game was paused), and lets go
-     * of the mouse button it held.
+     * of the mouse button it held; with the last one, of the simulated touchscreen's.
      */
     private void dropFinger(int id) {
         Finger stale = fingers[id];
@@ -241,6 +291,7 @@ public class TouchpadView extends View {
             fingerPointerButtonRight = null;
         }
         fingers[id] = null;
+        if (countFingers() == 0) agvnTouch.cancel();
     }
 
     /** AGVN: the fingers down on the touchpad, counted from {@link #fingers} so the count cannot drift from it. */
@@ -252,7 +303,9 @@ public class TouchpadView extends View {
 
     /** AGVN: a finger down here drags something in the game, the button still held (agvn/AgvnTouchDrag). */
     private boolean agvnDragging() {
-        for (Finger finger : fingers) if (finger != null && finger.dragging) return xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT);
+        for (Finger finger : fingers) {
+            if (finger != null && finger.dragging) return agvnTouch.holds(finger) || xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT);
+        }
         return false;
     }
 
@@ -274,7 +327,7 @@ public class TouchpadView extends View {
                 break;
             case MotionEvent.ACTION_HOVER_MOVE:
                 Log.d("StylusEvent", "Hover Move: (" + event.getX() + ", " + event.getY() + ")");
-                float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+                float[] transformedPoint = agvnTouchPoint(event.getX(), event.getY());
                 xServer.injectPointerMove((int) transformedPoint[0], (int) transformedPoint[1]);
                 break;
             case MotionEvent.ACTION_HOVER_EXIT:
@@ -289,6 +342,7 @@ public class TouchpadView extends View {
     private boolean handleStylusEvent(MotionEvent event) {
         int action = event.getActionMasked();
         int buttonState = event.getButtonState();
+        agvnPen = action != MotionEvent.ACTION_UP && action != MotionEvent.ACTION_CANCEL; // AGVN
 
         switch (action) {
             case MotionEvent.ACTION_DOWN:
@@ -310,19 +364,19 @@ public class TouchpadView extends View {
     }
 
     private void handleStylusLeftClick(MotionEvent event) {
-        float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+        float[] transformedPoint = agvnTouchPoint(event.getX(), event.getY());
         xServer.injectPointerMove((int) transformedPoint[0], (int) transformedPoint[1]);
         xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
     }
 
     private void handleStylusRightClick(MotionEvent event) {
-        float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+        float[] transformedPoint = agvnTouchPoint(event.getX(), event.getY());
         xServer.injectPointerMove((int) transformedPoint[0], (int) transformedPoint[1]);
         xServer.injectPointerButtonPress(Pointer.Button.BUTTON_RIGHT);
     }
 
     private void handleStylusMove(MotionEvent event) {
-        float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+        float[] transformedPoint = agvnTouchPoint(event.getX(), event.getY());
         xServer.injectPointerMove((int) transformedPoint[0], (int) transformedPoint[1]);
     }
 
@@ -357,44 +411,25 @@ public class TouchpadView extends View {
                 agvnDrag.landed(findSecondFinger(fingers[pointerId])); // AGVN
                 xServer.agvnLook.fingerDown(); // AGVN
                 if (simTouchScreen) {
-                    final Finger agvnFinger = fingers[pointerId]; // AGVN
-                    final Runnable clickDelay = () -> {
-                        if (continueClick) {
-                            // AGVN: while the game holds the cursor the finger turns the camera: the pointer stays, and
-                            // a finger that already swept it (a flick quicker than this delay) clicks nothing (agvn/AgvnLook)
-                            boolean held = xServer.agvnMouseLook.locked();
-                            if (!held) xServer.injectPointerMove(lastTouchedPosX, lastTouchedPosY);
-                            // AGVN: "Kéo để xoay": the cursor is at the finger, no button yet (agvn/AgvnOrbitDrag)
-                            if (xServer.agvnLook.orbitArm()) xServer.agvnMouseLook.holdPress(Pointer.Button.BUTTON_LEFT);
-                            else if (!held || agvnFinger.travelDistance() <= agvnTapSlop()) agvnPress(Pointer.Button.BUTTON_LEFT);
+                    // AGVN: a finger that is alone here presses, whatever its number: the others may be on the controls
+                    Finger finger = fingers[pointerId];
+                    if (numFingers > 1) agvnTouch.joined();
+                    else {
+                        if (Math.hypot(finger.x - lastTouchedPosX, finger.y - lastTouchedPosY) * resolutionScale > EFFECTIVE_TOUCH_DISTANCE) {
+                            lastTouchedPosX = finger.x;
+                            lastTouchedPosY = finger.y;
                         }
-                    };
-                    if (pointerId == 0) {
-                        continueClick = true;
-                        if (Math.hypot(fingers[0].x - lastTouchedPosX, fingers[0].y - lastTouchedPosY) * resolutionScale > EFFECTIVE_TOUCH_DISTANCE) {
-                            lastTouchedPosX = fingers[0].x;
-                            lastTouchedPosY = fingers[0].y;
-                        }
-                        postDelayed(clickDelay, CLICK_DELAYED_TIME);
-                    } else if (pointerId == 1) {
-                        // When put a finger on InputControl, such as a button.
-                        // The pointerId that TouchPadView got won't increase from 1, so map 1 as 0 here.
-                        Finger first = findSecondFinger(fingers[1]); // AGVN: finger 0 may be on a control: not here
-                        if (first == null) {
-                            continueClick = true;
-                            if (Math.hypot(fingers[1].x - lastTouchedPosX, fingers[1].y - lastTouchedPosY) * resolutionScale > EFFECTIVE_TOUCH_DISTANCE) {
-                                lastTouchedPosX = fingers[1].x;
-                                lastTouchedPosY = fingers[1].y;
-                            }
-                            postDelayed(clickDelay, CLICK_DELAYED_TIME);
-                        } else
-                            continueClick = System.currentTimeMillis() - first.touchTime > CLICK_DELAYED_TIME;
+                        if (agvnPoints() || agvnHoldRight)
+                            agvnTouch.waits(finger, lastTouchedPosX, lastTouchedPosY, agvnPoints(), agvnHoldRight);
+                        else agvnTouch.landed(finger, lastTouchedPosX, lastTouchedPosY);
                     }
                 }
+                else if (numFingers > 1) agvnTouch.cancel(); // AGVN: a touchpad: only its long press is made there
+                else if (agvnHoldRight) agvnTouch.waits(fingers[pointerId], 0, 0, true, true);
                 break;
             case MotionEvent.ACTION_MOVE:
                 if (event.isFromSource(InputDevice.SOURCE_MOUSE)) {
-                    float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+                    float[] transformedPoint = agvnPoint(event.getX(), event.getY());
                     if (xServer.isRelativeMouseMovement())
                         xServer.getWinHandler().mouseEvent(MouseEventFlags.MOVE, (int)transformedPoint[0], (int)transformedPoint[1], 0);
                     else
@@ -417,6 +452,9 @@ public class TouchpadView extends View {
                 break;
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_POINTER_UP:
+                // AGVN: as at a down: counted as a finger still there, one whose UP went elsewhere kept the button down
+                for (int i = 0; i < MAX_FINGERS; i++) if (event.findPointerIndex(i) < 0) dropFinger(i);
+                numFingers = countFingers();
                 if (fingers[pointerId] != null) {
                     fingers[pointerId].update(event.getX(actionIndex), event.getY(actionIndex));
                     handleFingerUp(fingers[pointerId]);
@@ -473,7 +511,7 @@ public class TouchpadView extends View {
     }
 
     private void handleTouchDown(MotionEvent event) {
-        float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+        float[] transformedPoint = agvnPoint(event.getX(), event.getY());
         if (xServer.isRelativeMouseMovement())
             xServer.getWinHandler().mouseEvent(MouseEventFlags.MOVE, (int)transformedPoint[0], (int)transformedPoint[1], 0);
         else
@@ -489,7 +527,7 @@ public class TouchpadView extends View {
     }
 
     private void handleTouchMove(MotionEvent event) {
-        float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+        float[] transformedPoint = agvnPoint(event.getX(), event.getY());
         if (xServer.isRelativeMouseMovement())
             xServer.getWinHandler().mouseEvent(MouseEventFlags.MOVE, (int)transformedPoint[0], (int)transformedPoint[1], 0);
         else
@@ -504,6 +542,51 @@ public class TouchpadView extends View {
             xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT);
         }
     }
+
+    /** AGVN: the presses of the simulated touchscreen (agvn/AgvnTouchPress). */
+    private final AgvnTouchPress agvnTouch = new AgvnTouchPress(new AgvnTouchPress.Game() {
+        @Override
+        public void press(Object finger, int x, int y) {
+            // while the game holds the cursor the finger turns the camera: the pointer stays, and a finger that already
+            // swept it (a flick quicker than the press) clicks nothing (agvn/AgvnLook)
+            boolean held = xServer.agvnMouseLook.locked();
+            if (!held) xServer.injectPointerMove(x, y);
+            // "Kéo để xoay": the cursor is at the finger, no button yet (agvn/AgvnOrbitDrag)
+            if (xServer.agvnLook.orbitArm()) xServer.agvnMouseLook.holdPress(Pointer.Button.BUTTON_LEFT);
+            else if (!held || ((Finger) finger).travelDistance() <= agvnTapSlop()) agvnPress(Pointer.Button.BUTTON_LEFT);
+        }
+
+        @Override
+        public void point(Object finger, int x, int y) {
+            if (simTouchScreen && !xServer.agvnMouseLook.locked()) xServer.injectPointerMove(x, y);
+        }
+
+        @Override
+        public void right(boolean down) {
+            if (!down) xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_RIGHT);
+            else {
+                performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                xServer.injectPointerButtonPress(Pointer.Button.BUTTON_RIGHT);
+            }
+        }
+
+        @Override
+        public void follow(Object finger) {
+            xServer.injectPointerMove(((Finger) finger).x, ((Finger) finger).y);
+        }
+
+        @Override
+        public void release(boolean lifted) {
+            if (lifted) agvnTapPress();
+            else xServer.agvnMouseLook.takePress(); // its press waited for the finger to lift: it does not click
+            xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT);
+        }
+
+        @Override
+        public void later(Runnable action, long ms) {
+            postDelayed(action, ms);
+        }
+    });
 
     /**
      * AGVN: a finger's press. While the game holds the cursor (a camera that turns with the mouse) it waits for the
@@ -556,16 +639,9 @@ public class TouchpadView extends View {
         if (numFingers <= 1) xServer.agvnLook.fingerUp(); // AGVN: the button "Kéo để xoay" held comes up
         switch (numFingers) {
             case 1:
-                if (simTouchScreen) {
-                    final Runnable clickDelay = () -> {
-                        if (continueClick) {
-                            agvnTapPress();
-                            xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT);
-                        }
-                    };
-                    postDelayed(clickDelay, CLICK_DELAYED_TIME);
-                }
-                else if (finger1.isTap()) pressPointerButtonLeft(finger1);
+                if (!simTouchScreen) agvnTouch.joined(); // AGVN: no click of it on a touchpad, whose taps are its own
+                agvnTouch.lifted(); // AGVN
+                if (!simTouchScreen && finger1.isTap()) pressPointerButtonLeft(finger1);
                 break;
             case 2:
                 Finger finger2 = findSecondFinger(finger1);
@@ -573,6 +649,7 @@ public class TouchpadView extends View {
                     // AGVN: with the simulated touchscreen the cursor is not under the fingers, so right-click between them
                     if (simTouchScreen && !xServer.agvnMouseLook.locked()) xServer.injectPointerMove((finger1.x + finger2.x) / 2, (finger1.y + finger2.y) / 2);
                     pressPointerButtonRight(finger1);
+                    finger2.clicked = true; // AGVN: on a touchpad it made a left click right after, as it lifted
                 }
                 break;
             case 4:
@@ -590,6 +667,8 @@ public class TouchpadView extends View {
     }
 
     private void handleFingerMove(Finger finger1) {
+        // AGVN: "Cách chạm": past a tap's reach the finger is there to drag or to move the pointer (agvn/AgvnTouchPress)
+        if (finger1.travelDistance() > (simTouchScreen ? agvnTapSlop() : MAX_TAP_TRAVEL_DISTANCE)) agvnTouch.slides(finger1);
         // AGVN: while the game holds the cursor every finger turns the camera, at once and at the player's speed, and
         // a second finger is no scroll or click that stops it (agvn/AgvnLook)
         if (xServer.agvnLook.finger(finger1.screenX - finger1.screenLastX, finger1.screenY - finger1.screenLastY, getWidth(), getHeight())) return;
@@ -618,15 +697,20 @@ public class TouchpadView extends View {
             }
             else if (currDistance >= MAX_TWO_FINGERS_SCROLL_DISTANCE && !xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT) &&
                      finger2.travelDistance() < MAX_TAP_TRAVEL_DISTANCE) {
-                pressPointerButtonLeft(finger1);
-                skipPointerMove = true;
+                // AGVN: the simulated touchscreen: it presses where it landed once it drags, not where the pointer was
+                if (simTouchScreen) finger1.besideResting = true;
+                else {
+                    pressPointerButtonLeft(finger1);
+                    skipPointerMove = true;
+                }
             }
         }
 
         // AGVN: a finger that begins to drag (agvn/AgvnTouchDrag) ends a "scroll" that was only another one's touch near it
         boolean agvnDrags = !finger1.dragging && AgvnTouchDrag.begins(
-                xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT), finger1.travelDistance(), agvnTapSlop(),
-                System.currentTimeMillis() - finger1.touchTime);
+                finger1.besideResting || xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT)
+                        || simTouchScreen && agvnTouch.moves(finger1), finger1.travelDistance(),
+                agvnTapSlop(), System.currentTimeMillis() - finger1.touchTime);
         if (agvnDrags && agvnDrag.goesOn(finger1, numFingers)) scrolling = false;
 
         if (!scrolling && numFingers <= 2 && !skipPointerMove) {
@@ -635,8 +719,8 @@ public class TouchpadView extends View {
             // finger, lying there, is what makes the drag
             if (agvnDrags) {
                 finger1.dragging = true;
-                if (simTouchScreen && finger2 != null) {
-                    if (fingerPointerButtonLeft != null) fingerPointerButtonLeft = finger1;
+                if (simTouchScreen) {
+                    agvnTouch.drags(finger1, finger1.startX, finger1.startY, agvnPoints());
                     for (byte i = 0; i < MAX_FINGERS; i++) if (fingers[i] == finger2) fingers[i] = null;
                     numFingers = countFingers();
                 }
@@ -645,8 +729,7 @@ public class TouchpadView extends View {
             int dy = finger1.deltaY();
 
             if (simTouchScreen) {
-                if (System.currentTimeMillis() - finger1.touchTime > CLICK_DELAYED_TIME)
-                    xServer.injectPointerMove(finger1.x, finger1.y);
+                if (agvnTouch.leads(finger1)) xServer.injectPointerMove(finger1.x, finger1.y); // AGVN
             }
             else if (xServer.isRelativeMouseMovement()) {
                 WinHandler winHandler = xServer.getWinHandler();
@@ -661,7 +744,7 @@ public class TouchpadView extends View {
      * controls makes.
      */
     public void agvnTapAt(float x, float y) {
-        float[] point = XForm.transformPoint(xform, x, y);
+        float[] point = agvnTouchPoint(x, y);
         if (!xServer.agvnMouseLook.locked()) xServer.injectPointerMove((int)point[0], (int)point[1]);
         xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
         postDelayed(() -> xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT), 30);
@@ -815,7 +898,7 @@ public class TouchpadView extends View {
                     break;
                 case MotionEvent.ACTION_MOVE:
                 case MotionEvent.ACTION_HOVER_MOVE:
-                    float[] transformedPoint = XForm.transformPoint(xform, event.getX(), event.getY());
+                    float[] transformedPoint = agvnPoint(event.getX(), event.getY());
                     if (xServer.isRelativeMouseMovement())
                         xServer.getWinHandler().mouseEvent(MouseEventFlags.MOVE, (int)transformedPoint[0], (int)transformedPoint[1], 0);
                     else
@@ -882,6 +965,26 @@ public class TouchpadView extends View {
 
     public boolean isSimTouchScreen() {
         return simTouchScreen;
+    }
+
+    /** AGVN: "Rê chuột" (agvn/AgvnTouchMode): the finger takes the pointer along and presses nothing. */
+    private boolean agvnPointing;
+    /** AGVN: "Nhấn giữ là chuột phải". */
+    private boolean agvnHoldRight;
+
+    /** AGVN: "Cách chạm", also as it changes during the game: a touch under way ends as one that Android takes away. */
+    public void setAgvnTouchMode(AgvnTouchMode mode, boolean holdRight) {
+        for (int i = 0; i < MAX_FINGERS; i++) dropFinger(i);
+        numFingers = 0;
+        xServer.agvnLook.fingerUp();
+        setSimTouchScreen(mode != AgvnTouchMode.PAD);
+        agvnPointing = mode == AgvnTouchMode.POINT;
+        agvnHoldRight = holdRight;
+    }
+
+    /** AGVN: a sliding finger only takes the pointer along; with "Kéo để xoay" it turns the camera (agvn/AgvnLook). */
+    private boolean agvnPoints() {
+        return agvnPointing && xServer.agvnLook.settings().drag == 0;
     }
 
     public void toggleFullscreen() {

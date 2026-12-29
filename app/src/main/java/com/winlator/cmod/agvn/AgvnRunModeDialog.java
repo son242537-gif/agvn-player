@@ -25,9 +25,11 @@ public final class AgvnRunModeDialog {
         int shown = AgvnRunMode.ways(light != null, windows, nowLight);
         if (shown != 2) { // one way only: say which, and why there is nothing to choose
             boolean newer = shown == 0 && AgvnRenpyNewer.needsWindows(AgvnEngineLogs.gameDir(shortcut));
-            b.setMessage(newer ? R.string.agvn_nc_renpy_newer
-                    : shown == 0 ? R.string.agvn_runner_only_windows : R.string.agvn_no_windows_exe)
-                    .setPositiveButton(android.R.string.ok, null).show();
+            String text = activity.getString(newer ? R.string.agvn_nc_renpy_newer
+                    : shown == 0 ? R.string.agvn_runner_only_windows : R.string.agvn_no_windows_exe);
+            AlertDialog box = b.setMessage(text).setPositiveButton(android.R.string.ok, null).show();
+            if (shown == 0) AgvnGodotReason.explain(activity, AgvnRunMode.engine(shortcut.getExtra(AgvnGameImporter.EXTRA_ENGINE)),
+                    AgvnEngineLogs.exe(shortcut), box, false);
             return;
         }
         CharSequence[] ways = {activity.getString(R.string.agvn_runner_light), activity.getString(R.string.agvn_runner_windows)};

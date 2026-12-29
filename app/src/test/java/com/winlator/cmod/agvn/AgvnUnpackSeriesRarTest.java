@@ -7,6 +7,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 import org.junit.Assume;
 import org.junit.Before;
@@ -80,6 +81,13 @@ public class AgvnUnpackSeriesRarTest {
         assertEquals("MZ", AgvnUnpackFixtures.read(new File(r.dir, "Game.exe")));
         assertArrayEquals(big, AgvnUnpackFixtures.readBytes(new File(r.dir, "data/big.bin")));
         assertArrayEquals(new String[]{"Rieng"}, games.list());
+        try { // room for either of them, not for both
+            AgvnUnpack.extract(first, null, games, program, new AgvnUnpackFixtures.Quiet(), AgvnUnpack.SPARE_BYTES + big.length + 1);
+            fail("unpacked");
+        } catch (AgvnUnpackException e) {
+            assertEquals(AgvnUnpackException.Reason.NO_SPACE, e.reason);
+            assertEquals("what both lack", 1, e.bytes);
+        }
         // the real set still unpacks as one archive
         AgvnUnpack.Result set = AgvnUnpack.extract(volumes.get(2), null, games, program, new AgvnUnpackFixtures.Quiet());
         assertArrayEquals(big, AgvnUnpackFixtures.readBytes(new File(set.dir, "big.bin")));

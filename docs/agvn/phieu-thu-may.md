@@ -25,7 +25,7 @@ thử trên máy thì thêm một dòng vào lượt hợp với nó.
 | 11 | Unreal, Godot | | | | |
 | 12 | Quay video, Big Picture | | | | |
 | 13 | Bàn phím, chuột, tay cầm thật | | | | |
-| 14 | Bản mới của game, mod, gói tải thêm | | | | |
+| 14 | Bản mới của game, mod, tệp nén, gói tải thêm | | | | |
 | 15 | Máy Mali, PowerVR, máy yếu | | | | |
 
 **Đã thấy chạy trên POCO ngày 29/12/2026**, khi thử bản kế tiếp, nên không có trong phiếu: RPG Maker 2000 bằng EasyRPG và
@@ -140,11 +140,35 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 2. Chuột: con trỏ đi theo, bấm trái, phải, lăn được, kể cả sau khi mở rồi đóng menu bên. Chạm màn hình thì con trỏ ẩn.
 3. Tay cầm: nút, D-pad, cần gạt đều ăn. Đang gán phím mà tắt tay cầm rồi xoay máy: app không văng.
 
-## 14. Bản mới của game, mod, gói tải thêm
+## 14. Bản mới của game, mod, tệp nén, gói tải thêm
 
 1. Thêm bản mới của một game đã chơi, ở thư mục khác (một game Unity, một game MV): "Đây là bản mới của", vào thấy save cũ.
 2. Game có BepInEx: "Game đứng hình, treo" có "Chạy game không có mod". Thử, rồi "Vẫn còn lỗi": mod chạy lại.
 3. Cài lại một bản DXVK, VKD3D hay Box64 đã có, rồi một tệp hỏng: app báo, không văng.
+4. Đang giải nén một tệp từ 2 GB trở lên thì buộc dừng app, rồi mở lại: "Có phần giải nén dở" kèm dung lượng. "Giải nén
+   lại": ra đủ game. Làm lại rồi bấm "Xóa": máy trống thêm đúng chừng đó. Làm lại rồi bấm Back: lần mở sau không hỏi nữa.
+5. Game có tệp `.sha256` đi kèm: để tệp đó cạnh thư mục game. Chạm bìa game → "Nâng cao" → "Kiểm tra tệp của game": "Tệp của
+   game còn đủ". Xóa một tệp, sửa một tệp rồi kiểm lại: nêu đúng hai tệp đó. Đang kiểm mà sang app khác: có thông báo phần
+   trăm, rồi kết quả.
+6. Tệp nén mới, tệp đã bỏ qua, trình chọn tệp nén: mục "Thử máy" ở `tep-nen-moi-trong-download.md`.
+7. Đo xem 7-Zip giải `.7z` nhanh hơn bao nhiêu, trên một máy mạnh và một máy 4 GB RAM. Cần một tệp `.7z` không mật khẩu
+   từ 2 GB trở lên trong Download; máy nguội, màn hình sáng.
+   - Trong app: "Thêm từ tệp nén", bấm giờ từ lúc chọn tệp tới lúc hộp giải nén đóng.
+   - Từ PC: `adb shell pm path com.agvn.player` ra đường dẫn của `base.apk`; thay `base.apk` bằng `lib/arm64/libagvn7zz.so`:
+     `adb shell "time <đường dẫn đó> x -y -p -o/sdcard/Download/thu7z /sdcard/Download/<tệp>.7z"`.
+   - Chạy trong từng thư mục game vừa ra, hai mã phải giống nhau:
+     `find . -type f ! -name .nomedia -print0 | sort -z | xargs -0 sha256sum | sha256sum`.
+   - Làm hai lần, lần sau đảo thứ tự. 7-Zip nhanh hơn rõ trên cả hai máy, hai mã giống nhau, máy 4 GB không tắt app nào:
+     thêm `SEVEN_Z` vào `PROGRAM_FIRST` trong `AgvnUnpack.java` (một dòng). Không thì để như cũ.
+8. Quản lý tệp: chép một thư mục game vài GB, khóa màn hình ba phút rồi mở lại: thông báo vẫn chạy phần trăm, chép xong đủ.
+   Chép lần nữa, xoay máy giữa chừng: xong thì danh sách tự hiện thư mục mới. Cắt một game đã có trong thư viện sang thẻ nhớ
+   rồi dán, sau đó đổi tên thư mục của nó: "Thư viện đã nhận chỗ mới của game", bìa còn, bấm Chơi vẫn vào, save còn.
+   Đổi tên cả thư mục một game web không phải RPG Maker (TyranoBuilder): save cũng còn. Đang chép thì buộc dừng app, rồi
+   mở lại: "Có phần chép dở" kèm dung lượng, bấm "Xóa" thì máy trống thêm chừng đó.
+9. Chạm bìa game → "Nâng cao" → "Chép bản dịch, bản vá", chọn một tệp nén có vài tệp trùng tên với game: hộp hỏi nêu đúng nơi
+   chép và các tệp sẽ bị thay. Chép, vào game thấy đổi. Chép thêm một bản nữa đè lên, rồi "Hoàn tác bản gần nhất" hai lần:
+   game trở lại như lúc đầu. Thử thêm một game Ren'Py với bản dịch chỉ có `game/tl/<tên>/`: nơi chép đúng là `game/tl`, không
+   thay tệp nào của game; vào chơi, thoát, hoàn tác, vào lại: game là bản gốc.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

@@ -105,6 +105,8 @@ class EGLRenderer {
         bool toggleFullscreen = false;
         bool magnifierEnabled = true;
         float magnifierZoom = 1.0f;
+        float pictureShiftX = 0.0f; // AGVN: how far the picture is moved for the magnifier or the keyboard (agvn/AgvnPictureShift)
+        float pictureShiftY = 0.0f;
         bool cursorVisible = true;
         WindowManager *windowManager;
         CursorManager *cursorManager;

@@ -32,6 +32,18 @@ public final class AgvnGameRoots {
         prefs(ctx).edit().putString(PREF, String.join("\n", paths)).apply();
     }
 
+    /** {@code from} is {@code to} now: a folder in there is looked into where it is. */
+    static void moved(Context ctx, File from, File to) {
+        List<String> paths = new ArrayList<>();
+        boolean changed = false;
+        for (File known : load(ctx)) {
+            String now = AgvnFollowGames.path(known.getPath(), from, to);
+            changed |= now != null;
+            paths.add(now != null ? now : known.getPath());
+        }
+        if (changed) prefs(ctx).edit().putString(PREF, String.join("\n", paths)).apply();
+    }
+
     static List<String> remember(List<File> known, File dir) {
         List<String> paths = new ArrayList<>();
         paths.add(dir.getAbsolutePath());

@@ -145,13 +145,21 @@ public class AgvnSafeStartTest {
         assertArrayEquals("a phone that never had the trouble is not touched",
                 new String[]{"", "0", ""}, AgvnSafeStart.retest("", false));
         assertArrayEquals(new String[]{"", "0", ""}, AgvnSafeStart.retest(null, false));
-        assertArrayEquals("its one start, with the library", new String[]{"try:2", "1", "try"}, AgvnSafeStart.retest("", true));
+        assertArrayEquals("its one start, with the library", new String[]{"try:3", "1", "try"}, AgvnSafeStart.retest("", true));
         assertArrayEquals("that start did not come up: off again, for good",
-                new String[]{"bad:2", "0", "bad"}, AgvnSafeStart.retest("try:2", true));
-        assertArrayEquals("not offered again", new String[]{"bad:2", "0", ""}, AgvnSafeStart.retest("bad:2", true));
-        assertArrayEquals("it came up: the library is back", new String[]{"ok:2", "1", "ok"}, AgvnSafeStart.retest("ok:2", true));
+                new String[]{"bad:3", "0", "bad"}, AgvnSafeStart.retest("try:3", true));
+        assertArrayEquals("not offered again", new String[]{"bad:3", "0", ""}, AgvnSafeStart.retest("bad:3", true));
+        assertArrayEquals("it came up: the library is back", new String[]{"ok:3", "1", "ok"}, AgvnSafeStart.retest("ok:3", true));
         assertArrayEquals("an older library's verdict does not count for this one",
-                new String[]{"try:2", "1", "try"}, AgvnSafeStart.retest("bad:1", true));
+                new String[]{"try:3", "1", "try"}, AgvnSafeStart.retest("bad:2", true));
+    }
+
+    /** POCO F8 Pro, 29/12/2026: a still title screen, left twice without a tap, turned the library off for the phone. */
+    @org.junit.Test
+    public void aGameThatShowedAFrameCameUp() {
+        assertFalse("nothing shown yet", AgvnStartupProgress.showed(0, 5_000));
+        assertFalse("the game before", AgvnStartupProgress.showed(4_000, 5_000));
+        org.junit.Assert.assertTrue(AgvnStartupProgress.showed(5_870, 5_000));
     }
 
     /** The library itself: no pthread_once, no waiting lock, checked on a PC by scripts/agvn/fastdir/run-test.sh. */

@@ -35,7 +35,7 @@
     <string-array name="agvn_guide_play_steps">
         <item>Ở thư viện, bấm nút ▶ trên bìa game (hoặc chạm vào bìa rồi bấm \"Chơi\"). Lần đầu mở game sẽ lâu hơn một chút.</item>
         <item>Trong game, bấm nút Quay lại của điện thoại để mở menu bên trái. Nút ☰ trên thanh nhỏ ở mép trên cũng mở menu này, chạm 4 ngón cùng lúc cũng được.</item>
-        <item>Để thoát game: lưu game trước, mở menu, bấm nút thoát màu đỏ ở dưới cùng rồi chọn \"Thoát game\".</item>
+        <item>Để thoát game: lưu game trước, mở menu, bấm \"Thoát\" (nút đỏ ở dưới cùng) rồi chọn \"Thoát game\".</item>
         <item>Nút tạm dừng trong menu sẽ dừng game lại, màn hình tối đi và ghi \"Đang tạm dừng\". Muốn chơi tiếp: chạm vào màn hình.</item>
         <item>Quên cách làm khi đang chơi? Mở menu, kéo xuống cuối rồi bấm \"Hướng dẫn\" để xem lại trang này.</item>
     </string-array>
@@ -64,9 +64,10 @@
     <string name="agvn_guide_mouse_summary">Chạm là click, chạm giữ rồi kéo là kéo thả</string>
     <string-array name="agvn_guide_mouse_steps">
         <item>Chạm 1 ngón = bấm chuột trái đúng chỗ bạn chạm.</item>
-        <item>Bấm chuột phải: chạm 1 ngón vào chỗ cần bấm trước, rồi chạm 2 ngón cùng lúc = bấm chuột phải tại chỗ đó.</item>
+        <item>Chạm nhanh 2 ngón cùng lúc = bấm chuột phải ở chính giữa hai ngón.</item>
         <item>Chạm giữ rồi kéo = giữ chuột trái và kéo (kéo thả đồ vật, kéo khung chọn…).</item>
         <item>Vuốt lên hoặc xuống bằng 2 ngón để lăn chuột (cuộn trang).</item>
+        <item>Cần rê chuột để xem chú thích trong game: mở menu, mục Điều khiển, chọn \"Cách chạm\".</item>
         <item>Trong game 3D xoay góc nhìn bằng chuột: kéo 1 ngón để xoay, chạm nhanh để bấm chuột trái.</item>
     </string-array>
 

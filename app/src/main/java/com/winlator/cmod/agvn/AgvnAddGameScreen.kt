@@ -81,6 +81,7 @@ fun AgvnAddGameScreen(
                 Spacer(Modifier.height(10.dp))
                 SearchField(query, { query = it }, Modifier.fillMaxWidth())
             }
+            AgvnWaitingArchives(entries, onClose, onRescan)
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 when {
                     entries == null -> Message(stringResource(R.string.agvn_import_scanning), loading = true)

@@ -130,7 +130,7 @@ public final class AgvnSaveKeeper {
     private static synchronized boolean copy(Context app, String id, File card, long most, long start) {
         try {
             Shortcut s = game(app, id, card);
-            if (s == null || AgvnSaveDialogs.inBrowser(s)) return true;
+            if (s == null) return true;
             GameSaveManager.rediscoverSaveRoots(s); // the game may have made another folder since
             AgvnSaveSet saves = AgvnSaveSet.ofPlaces(s);
             AgvnSaveFind.look(app, s, saves, start);

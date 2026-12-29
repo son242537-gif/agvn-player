@@ -61,6 +61,29 @@ public class AgvnFixesTest {
         assertEquals(AgvnFixEdits.GODOT3_ARGS, AgvnFixEdits.withArgs(null, AgvnFixEdits.GODOT3_ARGS));
     }
 
+    /** A heavy Unity game is slower drawn from one thread: never set by itself, only offered to one that closed or froze. */
+    @Test
+    public void aUnityGameThatClosedOrFrozeMayDrawFromOneThread() throws IOException {
+        assertTrue(AgvnFixEdits.unityDrawsBeside("UNITY", ""));
+        assertFalse("another engine does not know the argument", AgvnFixEdits.unityDrawsBeside("UNREAL", ""));
+        String args = AgvnFixEdits.withArgs("-screen-fullscreen 0", AgvnFixEdits.UNITY_ONE_THREAD);
+        assertEquals("-screen-fullscreen 0 -force-gfx-direct", args);
+        assertFalse("not twice", AgvnFixEdits.unityDrawsBeside("UNITY", args));
+        AgvnProblemCatalog catalog;
+        try (Reader in = Files.newBufferedReader(new File("src/main/assets/" + AgvnProblemCatalog.ASSET).toPath(), StandardCharsets.UTF_8)) {
+            catalog = AgvnProblemCatalog.parse(in);
+        }
+        List<String> offered = Arrays.asList("deadlock", "froze-waiting", "unity-crash", "crash", "closed-on-start",
+                "no-start", "report-freeze", "report-crash");
+        for (AgvnProblemCatalog.Problem p : catalog.all()) {
+            int at = p.fixes.indexOf("unity-gfx-direct");
+            assertEquals(p.id, offered.contains(p.id), at >= 0);
+            assertTrue(p.id + ": what costs no speed comes first", at < 0 || p.fixes.indexOf("mods-off") < at
+                    || p.fixes.indexOf("emulator-stable") < at);
+            assertTrue(p.id + ": before another driver", at < 0 || !p.fixes.contains("driver-other") || at < p.fixes.indexOf("driver-other"));
+        }
+    }
+
     @Test
     public void oneGodotRendererAtATime() {
         String vulkan = AgvnFixEdits.withGodotRenderer("--fullscreen", AgvnFixEdits.GODOT4_ARGS);

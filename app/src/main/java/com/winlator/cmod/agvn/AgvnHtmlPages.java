@@ -19,7 +19,8 @@ import java.util.Map;
  *
  * <p>Every page of an NW.js or Electron game gets html-compat.js: on a PC require, process and nw are there on each of
  * them. Only the page the game starts on and the ones named index.html got it, so a game that goes on to game.html
- * missed them from there on. An RPG Maker or Tyrano game is one page, and stays as it was.
+ * missed them from there on. So does every page of a plain web game, whose saves (html-store.js) and way to the network
+ * (html-offline.js) are each page's. An RPG Maker or Tyrano game is one page, and stays as it was.
  *
  * <p>Only where a page opens, in the window or in a frame: a page that a script reads as text stays as the game has it,
  * and a folder that fs asks for is no file. Pure Java but the answer.
@@ -34,13 +35,13 @@ final class AgvnHtmlPages {
 
     private final File root;
     private final AgvnHtmlAsar asar;
-    private final boolean node;
+    private final boolean every;
 
-    /** {@code asar}: the archive the page is in, or null for one in {@code root}; {@code node}: NW.js or Electron. */
-    AgvnHtmlPages(File root, AgvnHtmlAsar asar, boolean node) {
+    /** {@code asar}: the archive the page is in, or null for one in {@code root}; {@code every}: no RPG Maker game. */
+    AgvnHtmlPages(File root, AgvnHtmlAsar asar, boolean every) {
         this.root = root;
         this.asar = asar;
-        this.node = node;
+        this.every = every;
     }
 
     /** True for a request that opens a page: the window's, or a frame's, which takes XHTML as no script's does. */
@@ -70,7 +71,7 @@ final class AgvnHtmlPages {
     String compatPage(String path, String first) {
         String name = AgvnHtmlFiles.decode(path == null ? "" : path);
         name = name.substring(name.lastIndexOf('/') + 1);
-        if (!node || name.equalsIgnoreCase(first) || !AgvnHtmlFiles.mimeType(name).equals("text/html")
+        if (!every || name.equalsIgnoreCase(first) || !AgvnHtmlFiles.mimeType(name).equals("text/html")
                 || size(path) > AgvnHtmlAsar.MAX_PAGE) return first;
         for (String file : ONE_PAGE) if (size(file) >= 0) return first;
         return name;

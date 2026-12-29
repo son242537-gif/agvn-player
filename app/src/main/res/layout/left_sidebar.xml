@@ -1,132 +1,156 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN: clickable: a touch between the menu's rows ends here, or it would go on to the game under the menu -->
 <com.winlator.cmod.ui.theme.IngameSidebarThemeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/IngameSidebarRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clickable="true"
+    android:focusable="false"
+    android:importantForAccessibility="no"
     android:clipChildren="false"
     android:clipToPadding="false">
 
-    <LinearLayout
+    <!-- AGVN: all of its buttons are in view at once, a word under each icon (agvn/AgvnMenuRail sets their height) -->
+    <com.winlator.cmod.agvn.AgvnMenuRail
         android:id="@+id/IngameSidebarRail"
-        android:layout_width="58dp"
+        android:layout_width="64dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:layout_marginStart="6dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="10dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp"
         android:orientation="vertical"
         android:gravity="center_horizontal"
         android:clipChildren="false"
         android:clipToPadding="false"
-        android:paddingStart="5dp"
-        android:paddingEnd="5dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="12dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
         android:background="@drawable/sidebar_rail_bg"
         android:elevation="14dp"
         android:translationZ="14dp">
 
         <com.winlator.cmod.ui.SidebarNavItemView
             android:id="@+id/BTItemGraphics"
-            android:layout_width="48dp"
+            android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:orientation="vertical"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:background="@drawable/sidebar_nav_icon_bg">
             <ImageView
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:duplicateParentState="true"
                 android:src="@drawable/ic_sidebar_gpu"
                 app:tint="@color/ingame_sidebar_icon_tint" />
+            <TextView
+                style="@style/AgvnMenuRailWord"
+                android:text="@string/video" />
         </com.winlator.cmod.ui.SidebarNavItemView>
 
         <com.winlator.cmod.ui.SidebarNavItemView
             android:id="@+id/BTItemScreen"
-            android:layout_width="48dp"
+            android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginTop="10dp"
+            android:orientation="vertical"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:background="@drawable/sidebar_nav_icon_bg">
             <ImageView
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:duplicateParentState="true"
                 android:src="@drawable/ic_sidebar_effects"
                 app:tint="@color/ingame_sidebar_icon_tint" />
+            <TextView
+                style="@style/AgvnMenuRailWord"
+                android:text="@string/agvn_nc_menu_screen" />
         </com.winlator.cmod.ui.SidebarNavItemView>
 
     
         <com.winlator.cmod.ui.SidebarNavItemView
             android:id="@+id/BTItemInput"
-            android:layout_width="48dp"
+            android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginTop="10dp"
+            android:orientation="vertical"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:background="@drawable/sidebar_nav_icon_bg">
             <ImageView
-                android:layout_width="26dp"
-                android:layout_height="26dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:duplicateParentState="true"
                 android:src="@drawable/icon_mouse"
                 app:tint="@color/ingame_sidebar_icon_tint" />
+            <TextView
+                style="@style/AgvnMenuRailWord"
+                android:text="@string/agvn_nav_controls" />
         </com.winlator.cmod.ui.SidebarNavItemView>
 
         <com.winlator.cmod.ui.SidebarNavItemView
             android:id="@+id/BTItemFPS"
-            android:layout_width="48dp"
+            android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginTop="10dp"
+            android:orientation="vertical"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:background="@drawable/sidebar_nav_icon_bg">
             <ImageView
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:duplicateParentState="true"
                 android:src="@drawable/ic_sidebar_performance"
                 app:tint="@color/ingame_sidebar_icon_tint" />
+            <TextView
+                style="@style/AgvnMenuRailWord"
+                android:text="@string/agvn_nc_menu_stats" />
         </com.winlator.cmod.ui.SidebarNavItemView>
 
         <com.winlator.cmod.ui.SidebarNavItemView
             android:id="@+id/BTItemTaskManager"
-            android:layout_width="48dp"
+            android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginTop="16dp"
+            android:orientation="vertical"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:background="@drawable/sidebar_nav_icon_bg">
             <ImageView
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:duplicateParentState="true"
                 android:src="@drawable/ic_sidebar_task_manager"
                 app:tint="@color/ingame_sidebar_icon_tint" />
+            <TextView
+                style="@style/AgvnMenuRailWord"
+                android:text="@string/agvn_nc_menu_tasks" />
         </com.winlator.cmod.ui.SidebarNavItemView>
 
         <com.winlator.cmod.ui.SidebarNavItemView
             android:id="@+id/BTItemPause"
-            android:layout_width="48dp"
+            android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginTop="10dp"
+            android:orientation="vertical"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:background="@drawable/sidebar_nav_icon_bg">
             <ImageView
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:duplicateParentState="true"
                 android:src="@drawable/icon_pause"
                 app:tint="@color/ingame_sidebar_icon_tint" />
+            <TextView
+                style="@style/AgvnMenuRailWord"
+                android:text="@string/agvn_nc_menu_pause" />
         </com.winlator.cmod.ui.SidebarNavItemView>
 
         <View
@@ -136,19 +160,24 @@
 
         <LinearLayout
             android:id="@+id/BTItemExit"
-            android:layout_width="48dp"
+            android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:orientation="vertical"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:background="@drawable/sidebar_exit">
             <ImageView
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 android:src="@drawable/ic_sidebar_power"
                 app:tint="@color/ingame_sidebar_power" />
+            <TextView
+                style="@style/AgvnMenuRailWord"
+                android:text="@string/exit"
+                android:textColor="@color/ingame_sidebar_power" />
         </LinearLayout>
-    </LinearLayout>
+    </com.winlator.cmod.agvn.AgvnMenuRail>
 
     <include
         layout="@layout/left_sidebar_original"

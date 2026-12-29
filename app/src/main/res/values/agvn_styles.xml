@@ -9,4 +9,17 @@
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:windowAnimationStyle">@null</item>
     </style>
+
+    <!-- The word under a button of a Windows game's menu (agvn/AgvnMenuRail): small rather than cut, as large as fits with
+         the phone's large text -->
+    <style name="AgvnMenuRailWord">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">16dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">?attr/ingameSidebarOnSurface</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">7dp</item>
+        <item name="android:autoSizeMaxTextSize">11sp</item>
+    </style>
 </resources>

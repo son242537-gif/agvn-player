@@ -41,6 +41,7 @@ public final class AgvnSaveReset {
         boolean[] any = new boolean[1];
         AgvnSaveDialogs.read(activity, () -> {
             if (AgvnSaveKeeper.playing(activity)) return activity.getString(R.string.agvn_nc_luu_reset_running);
+            AgvnHtmlStoreVisit.copy(activity, shortcut); // what the page of a web game has now is to be in the copy
             AgvnSaveSet saves = saves(shortcut);
             any[0] = !sure(saves.places).isEmpty() || saves.values();
             String left = left(activity, shortcut, saves);
@@ -145,7 +146,10 @@ public final class AgvnSaveReset {
                 Files.move(f.toPath(), to.toPath(), StandardCopyOption.REPLACE_EXISTING);
                 aside.put(to, f);
             }
-            for (AgvnSaveLocations.Location place : saves.places) AgvnHtmlSaves.emptied(place);
+            for (AgvnSaveLocations.Location place : saves.places) {
+                AgvnHtmlSaves.emptied(place);
+                if (place.sure && AgvnHtmlStorePlace.ZIP.equals(place.zipPath)) AgvnHtmlStoreFile.changed(place.dir); // the page too
+            }
             AgvnSavePrefs.remove(userReg, prefsKey, line -> !AgvnSaveNoise.value(line));
             all = true;
         } finally {

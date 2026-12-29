@@ -96,7 +96,7 @@ public final class AgvnQuality {
 
     /**
      * Effective values for {@code level}: AUTO follows the phone tier and game profile, a slider step is fixed. The
-     * screen is larger than a KiriKiri game ({@link AgvnKirikiriScreen#screenFor}).
+     * screen is larger than a KiriKiri game and holds a WOLF RPG one ({@link AgvnKirikiriScreen#screenFor}).
      */
     public static LaunchPresetResolver.Effective effective(Context ctx, Shortcut shortcut, Level level) {
         LaunchPresetResolver.Effective eff;

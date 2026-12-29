@@ -62,7 +62,7 @@
     <string name="agvn_nc_luu_whole_ask">The app will put the saves, covers, settings and key sets of the %1$d games in the library in one .zip file. The games themselves are not in it: you copy the game folders to the new phone yourself.\n\nChoose where to save the file.</string>
     <string name="agvn_nc_luu_whole_pick">Choose where</string>
     <string name="agvn_nc_luu_whole_done">%1$d games backed up in one file (%2$s).\n\nBefore you uninstall the app or change phones, copy this file to a computer, a memory card or the new phone. On the new phone: copy the game folders there first, then go to Settings → \"Restore the whole library\".</string>
-    <string name="agvn_nc_luu_whole_web">These games keep their saves in the app\'s browser, so the saves could not be included: %1$s</string>
+    <string name="agvn_nc_luu_whole_web">These games also keep some data in the app\'s browser, which could not be included: %1$s</string>
     <string name="agvn_nc_luu_whole_left">The app does not know where these games keep their saves, or could not read them, so the file has no saves of: %1$s</string>
     <string name="agvn_nc_luu_whole_cut">The file was not written completely, maybe because there is no free space there. The app removed it. Choose another place and try again.</string>
     <string name="agvn_nc_luu_whole_no_write">The file could not be written there. Choose another place, for example the Download folder, and try again.</string>

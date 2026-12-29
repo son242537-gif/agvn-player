@@ -39,6 +39,20 @@ public class AgvnMouseCursorTest {
         assertEquals(Collections.emptyList(), untouched);
     }
 
+    /** "Cách chạm" changed during the game: a finger that moves the pointer needs it in sight. */
+    @Test
+    public void theOtherWaysToTouchShowThePointer() {
+        List<Boolean> shown = new ArrayList<>();
+        AgvnMouseCursor cursor = new AgvnMouseCursor(true, shown::add);
+        cursor.touchPlay(false);
+        cursor.on(InputDevice.SOURCE_TOUCHSCREEN, MotionEvent.TOOL_TYPE_FINGER, MotionEvent.ACTION_DOWN);
+        assertEquals(Collections.singletonList(true), shown);
+        cursor.touchPlay(true);
+        cursor.mouse();
+        cursor.on(InputDevice.SOURCE_TOUCHSCREEN, MotionEvent.TOOL_TYPE_FINGER, MotionEvent.ACTION_DOWN);
+        assertEquals(Arrays.asList(true, false, true, false), shown);
+    }
+
     @Test
     public void miceAndFingersAreToldApart() {
         assertTrue(AgvnMouseCursor.fromMouse(InputDevice.SOURCE_MOUSE, MotionEvent.TOOL_TYPE_MOUSE));

@@ -100,35 +100,33 @@ internal fun AgvnGameSaves(shortcut: Shortcut, onClose: () -> Unit) {
                         enabled = !busy
                     ) { Text(stringResource(R.string.agvn_nc_luu_find_look)) }
                 }
-                if (now.reachable) {
-                    AutoSwitch(shortcut, now, !busy) { turn++ }
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Button(
-                            onClick = {
-                                busy = true
-                                AgvnSaveDialogs.backUp(activity, shortcut, done)
-                            },
-                            modifier = Modifier.weight(1f),
-                            enabled = !busy
-                        ) { Text(stringResource(R.string.agvn_ui_library_backup_now)) }
-                        OutlinedButton(
-                            onClick = { AgvnSaveDialogs.askImport(activity, shortcut) { picker.launch(it) } },
-                            modifier = Modifier.weight(1f),
-                            enabled = !busy
-                        ) { Text(stringResource(R.string.agvn_save_import)) }
-                    }
+                AutoSwitch(shortcut, now, !busy) { turn++ }
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Button(
+                        onClick = {
+                            busy = true
+                            AgvnSaveDialogs.backUp(activity, shortcut, done)
+                        },
+                        modifier = Modifier.weight(1f),
+                        enabled = !busy
+                    ) { Text(stringResource(R.string.agvn_ui_library_backup_now)) }
+                    OutlinedButton(
+                        onClick = { AgvnSaveDialogs.askImport(activity, shortcut) { picker.launch(it) } },
+                        modifier = Modifier.weight(1f),
+                        enabled = !busy
+                    ) { Text(stringResource(R.string.agvn_save_import)) }
                 }
                 Part(R.string.agvn_nc_luu_copies, if (now.copies.isEmpty()) stringResource(R.string.agvn_ui_library_no_backup) else "")
                 now.copies.forEach { copy ->
-                    CopyRow(copy, now.reachable && !busy) {
+                    CopyRow(copy, !busy) {
                         busy = true
                         AgvnSaveRestore.ask(activity, shortcut, copy.zip, done)
                     }
                 }
                 Part(R.string.agvn_ui_library_backup_folder, now.folder)
-                if (now.reachable) Small(stringResource(R.string.agvn_nc_luu_other_phone))
+                Small(stringResource(R.string.agvn_nc_luu_other_phone))
                 if (now.places.isNotEmpty()) Part(R.string.agvn_nc_luu_places, now.places)
-                if (now.reachable && now.unknown) TextButton(
+                if (now.unknown) TextButton(
                     onClick = {
                         busy = true
                         AgvnSavePickDir.start(activity, shortcut, done)
@@ -142,7 +140,7 @@ internal fun AgvnGameSaves(shortcut: Shortcut, onClose: () -> Unit) {
                     },
                     enabled = !busy
                 ) { Text(stringResource(R.string.agvn_nc_luu_find_forget)) }
-                if (now.reachable) TextButton(
+                TextButton(
                     onClick = {
                         busy = true
                         AgvnSaveReset.ask(activity, shortcut, done)

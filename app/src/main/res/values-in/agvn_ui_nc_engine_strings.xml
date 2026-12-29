@@ -14,6 +14,17 @@
     <string name="agvn_nc_light_fail_logs">Jika masih belum bisa, ketuk \"Kirim log ke AGVN\" untuk mendapat bantuan.</string>
     <string name="agvn_nc_light_fail_raw">Error asli dari game: %1$s</string>
     <string name="agvn_nc_renpy_newer">Game ini dibuat dengan versi alat baru yang belum didukung Mode Ringan, jadi aplikasi menjalankannya dengan Windows.</string>
+    <string name="agvn_nc_renpy_part_later">Aplikasi menjalankan game ini dengan Windows. Untuk mengunduh bagian yang dibutuhkan Mode Ringan: Pustaka → tahan game → \"Cara menjalankan\".</string>
+    <string name="agvn_nc_films_skipped">Game ini punya video. Mode Ringan belum bisa memutar video, jadi bagian itu dilewati. Sisanya tetap bisa dimainkan.</string>
+    <string name="agvn_nc_films_windows">Dengan Windows, videonya mungkin bisa diputar, tetapi lebih berat dan ponsel lebih panas.\n\nUntuk mengubahnya nanti: Pustaka → tahan game → \"Cara menjalankan\".</string>
+    <string name="agvn_nc_films_light">Mode Ringan</string>
+    <string name="agvn_nc_godot_no_data">Aplikasi tidak bisa membaca file data game ini.</string>
+    <string name="agvn_nc_godot_older">Game ini dibuat dengan versi alat lama yang tidak didukung Mode Ringan.</string>
+    <string name="agvn_nc_godot_locked">Data game ini terkunci dan hanya bisa dibuka oleh versi Windows-nya.</string>
+    <string name="agvn_nc_godot_scripts">Kode game ini disimpan dalam bentuk yang belum bisa dibaca Mode Ringan.</string>
+    <string name="agvn_nc_godot_animations">Animasi game ini dibuat dengan versi alat yang belum bisa dibaca Mode Ringan.</string>
+    <string name="agvn_nc_godot_language">Game ini ditulis dengan bahasa pemrograman yang belum didukung Mode Ringan.</string>
+    <string name="agvn_nc_godot_on_windows">Aplikasi menjalankan game ini dengan Windows. %1$s</string>
     <string name="agvn_nc_black_light_detail">Game sudah berjalan %1$d detik tetapi belum tampil. Game ini bisa memakai Mode Ringan, tanpa Windows. Anda bisa membatalkannya di \"Perbaikan Otomatis\" jika tidak membantu.</string>
     <string name="agvn_nc_reading_title">Teks dan suara</string>
     <string name="agvn_nc_reading_hint">Perubahan langsung terlihat di game.</string>
@@ -33,6 +44,14 @@
     <string name="agvn_nc_reading_reset">Kembalikan teks seperti semula</string>
     <string name="agvn_nc_reading_own_screen">Pengaturan lain (bahasa Inggris)</string>
     <string name="agvn_nc_reading_busy">Game sedang sibuk. Tunggu sebentar, lalu coba lagi.</string>
+    <string name="agvn_nc_frame_preview">Resolusi: %1$s (cukup besar untuk menampilkan seluruh game)</string>
+    <string name="agvn_nc_frame_detail">Bingkai game %1$s lebih besar dari layar %2$s sehingga sebagian terpotong. Mulai pembukaan berikutnya, aplikasi memberi game layar %3$s agar terlihat seluruhnya.\nUntuk mengubahnya nanti: Pustaka → tahan game → \"Konfigurasi\" → \"Gambar\" → \"Resolusi\".</string>
+    <string name="agvn_nc_scaling_title">Cara memperbesar gambar</string>
+    <string name="agvn_nc_scaling_soft">Lembut (bawaan)\nRingan untuk ponsel, gambar agak buram.</string>
+    <string name="agvn_nc_scaling_sharp">Tajam\nLebih jelas dari Lembut, sedikit lebih berat untuk ponsel.</string>
+    <string name="agvn_nc_scaling_sharper">Lebih tajam\nSedikit lebih jelas lagi, lebih berat untuk ponsel. Jika game melambat, kembali ke Lembut.</string>
+    <string name="agvn_nc_scaling_outlines">Garis halus\nCocok untuk gambar piksel: garis bersih tanpa tepi bergerigi. Lebih berat untuk ponsel.</string>
+    <string name="agvn_nc_scaling_squares">Kotak\nSetiap piksel gambar asli terlihat jelas. Ringan untuk ponsel.</string>
     <string name="agvn_nc_easyrpg_settings">Pengaturan game (bahasa Inggris)</string>
     <string name="agvn_nc_easyrpg_settings_hint">Agar perubahan tersimpan, pilih &lt;Save Settings&gt; sebelum menutup.</string>
 </resources>

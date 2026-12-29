@@ -6,7 +6,7 @@
     <string name="agvn_nc_fm_paste_inside">The folder \"%1$s\" cannot be pasted inside itself. Open another folder, then paste.</string>
     <string name="agvn_nc_fm_paste_here_already">\"%1$s\" is already here. Open another folder, then paste.</string>
     <string name="agvn_nc_fm_link">\"%1$s\" is only a shortcut to another place, so it cannot be copied or moved.</string>
-    <string name="agvn_nc_fm_deleting">Deleting...</string>
+    <string name="agvn_nc_fm_deleting">Deleting %1$s</string>
     <string name="agvn_nc_fm_drive_z_view">The app\'s own system, view only</string>
     <string name="agvn_nc_fm_drive_z_refused">This is the app\'s own system; games cannot run without it. Here you can look and copy things out, not delete or change them.</string>
     <string name="agvn_nc_inner_pick">There are several archives inside. Which one is the game?</string>

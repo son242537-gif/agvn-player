@@ -322,7 +322,7 @@
     <string name="agvn_save_exported">Đã xuất %1$d file save vào:\n%2$s\n\nChép file .zip này sang máy khác rồi dùng \"Nhập save\" để chơi tiếp.</string>
     <string name="agvn_save_export_empty">Chưa thấy save nào của game. Hãy chơi và lưu game trước.</string>
     <string name="agvn_save_export_empty_html">Chưa có file save nào trong thư mục game. Save chơi bằng bản AGVN trước 0.1.24 còn nằm trong trình duyệt của app: mở game một lần để app chép chúng vào thư mục save của game, rồi xuất lại.</string>
-    <string name="agvn_save_html_note">Game này chạy bằng trình duyệt có sẵn trong app, save nằm trong bộ nhớ của trình duyệt đó. AGVN mới nhập/xuất được save của game RPG Maker MV/MZ, chưa được với loại game này.</string>
+    <string name="agvn_save_html_note">Game này còn cất dữ liệu ở một chỗ khác trong trình duyệt của app, chỗ đó app chưa xuất hay nhập được, nên có thể vẫn còn save ở đó. Đừng xóa dữ liệu của app, kẻo mất những save này.</string>
     <string name="agvn_save_error">Không xử lý được save: %1$s</string>
     <!-- In-app update (AgvnUpdateDialogs, AgvnUpdateInstall) -->
     <string name="agvn_update_title">Cập nhật ứng dụng</string>
@@ -544,10 +544,10 @@
     <string name="agvn_unpack_done">Đã giải nén vào %1$s</string>
     <string name="agvn_unpack_done_many">Đã giải nén vào %1$s. Chạm vào game trong danh sách để thêm.</string>
     <string name="agvn_unpack_no_game_title">Không thấy game trong tệp nén</string>
-    <string name="agvn_unpack_no_game">Đã giải nén vào %1$s nhưng app không thấy game trong đó. Nếu đây là bản vá hay phần bổ sung, hãy chép nó vào thư mục của game.</string>
+    <string name="agvn_unpack_no_game">Đã giải nén vào %1$s nhưng app không thấy game trong đó. Nếu đây là bản dịch hay bản vá, hãy mở trang của game trong thư viện, bấm \"Nâng cao\" rồi \"Chép bản dịch, bản vá\".</string>
     <string name="agvn_unpack_offer">Thư mục này chưa có game đã giải nén, nhưng có tệp nén: %1$s.\n\nGiải nén vào Bộ nhớ trong/AGVN rồi thêm game?</string>
     <string name="agvn_new_archive_title">Tệp nén mới trong Download</string>
-    <string name="agvn_new_archive_message">%1$s (%2$s) vừa có trong thư mục Download.\n\nGiải nén vào Bộ nhớ trong/AGVN rồi thêm game?\n\nBỏ qua thì lúc khác vẫn giải nén được ở \"Thêm game\" → \"Thêm từ tệp nén\".</string>
+    <string name="agvn_new_archive_message">%1$s (%2$s) vừa có trong thư mục Download.\n\nGiải nén vào Bộ nhớ trong/AGVN rồi thêm game?\n\nBỏ qua thì tệp vẫn nằm sẵn trong màn \"Thêm game\".</string>
     <string name="agvn_unpack_delete_title">Xóa tệp nén cho đỡ tốn chỗ?</string>
     <string name="agvn_unpack_delete_message">Game đã giải nén xong vào %1$s. Tệp nén \"%2$s\" không còn cần nữa, xóa đi sẽ có thêm %3$s chỗ trống.</string>
     <string name="agvn_unpack_delete_message_set">Game đã giải nén xong vào %1$s. Bộ tệp nén \"%2$s\" (%3$d phần) không còn cần nữa, xóa đi sẽ có thêm %4$s chỗ trống.</string>

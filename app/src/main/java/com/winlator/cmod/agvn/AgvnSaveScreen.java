@@ -36,8 +36,6 @@ public final class AgvnSaveScreen {
     /** The switch; and why nothing is copied by itself though it is on, or "". */
     public final boolean auto;
     public final String note;
-    /** False for a game whose saves the app cannot reach: there is nothing to copy or to put back. */
-    public final boolean reachable;
     /** What the game wrote while it was played and may be its saves, for the player to say ({@link AgvnSaveFind}); or "". */
     public final String seen;
     /** True when the player may have to say where the saves are; and when he has. */
@@ -59,11 +57,10 @@ public final class AgvnSaveScreen {
         }
         folder = AgvnSaveDialogs.readable(dir.dir()) + "/";
         auto = AgvnSaveKeeper.on(ctx, s);
-        reachable = !AgvnSaveDialogs.inBrowser(s);
-        String now = ctx.getString(R.string.agvn_save_html_note), note = "";
+        String now, note = "", more = AgvnHtmlStoreVisit.copy(ctx, s); // a page game's saves, from its page to their file
         List<String> where = new ArrayList<>(), seen = new ArrayList<>();
         boolean unknown = false;
-        if (reachable) try {
+        try {
             GameSaveManager.rediscoverSaveRoots(s); // the game may have made another folder since
             AgvnSaveSet saves = AgvnSaveSet.ofPlaces(s);
             now = saves.isEmpty() ? AgvnSaveDialogs.none(ctx, s, saves.placed) : now(ctx, saves, zips);
@@ -77,7 +74,7 @@ public final class AgvnSaveScreen {
             Log.w("AGVN", "saves not read: " + s.name, e);
             now = ctx.getString(R.string.agvn_save_error, String.valueOf(e.getMessage()));
         }
-        this.now = now;
+        this.now = now + more;
         this.note = note;
         this.seen = String.join("\n", seen);
         this.unknown = unknown;

@@ -1,9 +1,11 @@
+# -*- coding: utf-8 -*-
 # Copyright (c) 2026 agvn.io - MIT License (see LICENSE).
 #
 # The game's sound levels as Ren'Py keeps them in its persistent data (_preferences.volumes and .mute, per mixer:
 # main, music, sfx, voice and the game's own). A player of Champion Of Realms (Ren'Py 8.5.3, "Chạy nhẹ", nubia
 # NX769J, 09/12/2026) dragged the music slider and lost every sound, at that start and at every one after: the
-# levels are kept with the game. main.py puts install() on renpy.persistent as Ren'Py imports it:
+# levels are kept with the game. main.py (agvn7.py for Ren'Py 7, so this is written in what Python 2.7 reads too) puts
+# install() on renpy.persistent as Ren'Py imports it:
 #   - every start writes the levels to log.txt, so a log the player sends says whether one is 0 or muted;
 #   - with AGVN_RENPY_RESET_VOLUME=1 ("Tự sửa lỗi": "Đặt lại âm lượng của game") every level goes back to full and
 #     nothing stays muted, as a new game has them; Ren'Py saves that with the persistent data as it always does.
@@ -61,7 +63,7 @@ def init():
                 changed = reset(prefs)
                 write("AGVN: sound levels reset to full, nothing muted" + ("" if changed else " (they were already)"))
     except Exception as e:
-        print("AGVN: sound levels:", e)
+        print("AGVN: sound levels: %s" % (e,))
     return persistent
 
 

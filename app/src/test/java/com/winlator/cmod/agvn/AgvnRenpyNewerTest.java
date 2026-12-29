@@ -21,6 +21,8 @@ import java.util.zip.Deflater;
 /** Ren'Py games of a later Ren'Py than "Chạy nhẹ" has. The folders are those Ren'Py 8.6.2's own launcher packed. */
 public class AgvnRenpyNewerTest {
     private static final GameExeResolver.Engine RENPY = GameExeResolver.Engine.RENPY;
+    /** Later than any Ren'Py of the app, also once the part of 8.6 is published ({@link AgvnRenpy86Test}). */
+    private static final String LATER = "(8, 7, 1)";
     @Rule public TemporaryFolder tmp = new TemporaryFolder();
 
     /** What a build has besides its scripts, then {@code files}. */
@@ -62,8 +64,8 @@ public class AgvnRenpyNewerTest {
     }
 
     @Test
-    public void aGameOfRenpy86WithoutItsSourcesGoesToWindows() throws Exception {
-        File dir = game("compiled", "(8, 6, 2)", "game/options.rpyc", "game/script.rpyc");
+    public void aGameOfALaterRenpyWithoutItsSourcesGoesToWindows() throws Exception {
+        File dir = game("compiled", LATER, "game/options.rpyc", "game/script.rpyc");
         assertTrue(AgvnRenpyNewer.needsWindows(dir));
         assertFalse(AgvnRenpyGame.canRun(dir));
         assertFalse("as it is added", AgvnRenpyGame.useRenpy(null, RENPY, dir));
@@ -71,18 +73,18 @@ public class AgvnRenpyNewerTest {
         asks.runner = AgvnHtmlGame.RUNNER_RENPY;
         assertFalse("a profile cannot make it readable", AgvnRenpyGame.useRenpy(asks, RENPY, dir));
         assertNull("no Chạy nhẹ to choose in \"Cách chạy\"", AgvnRunMode.lightFor(null, RENPY, dir, null));
-        for (String version : new String[]{"(8, 6, 0)", "(8, 10, 1)", "(9, 0, 0)\n"}) {
+        for (String version : new String[]{"(8, 6, 0)", "(8, 6, 2)", "(8, 10, 1)", "(9, 0, 0)\n"}) {
             write(dir, "game/script_version.txt", version);
-            assertTrue(version, AgvnRenpyNewer.needsWindows(dir));
+            assertTrue(version, AgvnRenpyNewer.needsWindows(dir, AgvnRenpyNewer.NEWEST));
         }
     }
 
     @Test
     public void itsSourcesKeepItOnChayNhe() throws Exception {
-        File dir = game("sources", "(8, 6, 2)", "game/options.rpy", "game/options.rpyc", "game/script.rpy", "game/script.rpyc",
+        File dir = game("sources", LATER, "game/options.rpy", "game/options.rpyc", "game/script.rpy", "game/script.rpyc",
                 "game/tools_ren.py", "game/tools.rpyc", "game/tl/vi/script.rpy", "game/tl/vi/script.rpyc");
         archive(dir, "game/images.rpa", "images/bg.png", "gui/main_menu.png");
-        assertFalse(AgvnRenpyNewer.tooNew(dir));
+        assertFalse(AgvnRenpyNewer.tooNew(dir, AgvnRenpyNewer.NEWEST));
         assertTrue(AgvnRenpyGame.useRenpy(null, RENPY, dir));
         write(dir, "game/tl/vi/screens.rpyc", "");
         assertTrue("one script it cannot make again, in a folder below", AgvnRenpyNewer.needsWindows(dir));
@@ -90,7 +92,7 @@ public class AgvnRenpyNewerTest {
 
     @Test
     public void scriptsInAnArchiveCountUnlessALooseFileTakesTheirPlace() throws Exception {
-        File dir = game("packed", "(8, 6, 2)", "game/vietnamese.rpy");
+        File dir = game("packed", LATER, "game/vietnamese.rpy");
         archive(dir, "game/scripts.rpa", "options.rpyc", "script.rpyc");
         assertTrue(AgvnRenpyNewer.needsWindows(dir));
         for (String loose : new String[]{"options.rpyc", "options.rpy", "script.rpyc", "script.rpy"}) write(dir, "game/" + loose, "");
@@ -103,7 +105,7 @@ public class AgvnRenpyNewerTest {
     public void gamesChayNheReadsStay() throws Exception {
         for (String version : new String[]{"(8, 5, 3)", "(8, 0, 3)", ""}) {
             File dir = game("r" + version.replaceAll("\\D", ""), version, "game/options.rpyc", "game/script.rpyc");
-            assertFalse(version, AgvnRenpyNewer.tooNew(dir));
+            assertFalse(version, AgvnRenpyNewer.tooNew(dir, AgvnRenpyNewer.NEWEST));
             assertTrue(version, AgvnRenpyGame.useRenpy(null, RENPY, dir));
         }
         assertFalse(AgvnRenpyNewer.needsWindows(null));
@@ -112,19 +114,19 @@ public class AgvnRenpyNewerTest {
     /** Nothing else runs it: it is added all the same, and its failure box says why ({@link AgvnLightFailure}). */
     @Test
     public void aCopyWindowsCannotRunStaysOnChayNhe() throws Exception {
-        File dir = game("phone", "(8, 6, 2)", "game/options.rpyc");
+        File dir = game("phone", LATER, "game/options.rpyc");
         assertTrue(new File(dir, "Mau.exe").delete());
-        assertTrue(AgvnRenpyNewer.tooNew(dir));
+        assertTrue(AgvnRenpyNewer.tooNew(dir, AgvnRenpyNewer.NEWEST));
         assertFalse(AgvnRenpyNewer.needsWindows(dir));
         assertTrue(AgvnLightGame.canRun(dir, RENPY));
-        File noLib = game("nolib", "(8, 6, 2)", "game/options.rpyc");
+        File noLib = game("nolib", LATER, "game/options.rpyc");
         assertTrue(new File(noLib, "lib/py3-windows-x86_64").renameTo(new File(noLib, "lib/py3-linux-x86_64")));
         assertFalse("its launcher has no Python", AgvnRenpyNewer.needsWindows(noLib));
     }
 
     @Test
     public void aGameAddedBeforeMovesAtItsNextStart() throws Exception {
-        File dir = game("before", "(8, 6, 2)", "game/options.rpyc");
+        File dir = game("before", LATER, "game/options.rpyc");
         assertNull(AgvnLightRecheck.runner("renpy", RENPY.name(), null, dir));
         assertEquals("a game added now has no runner of its own", "", AgvnLightRecheck.runner("", RENPY.name(), null, dir));
         assertEquals("wine", AgvnLightRecheck.runner("wine", RENPY.name(), null, dir));

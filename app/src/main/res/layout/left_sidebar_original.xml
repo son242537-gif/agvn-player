@@ -471,24 +471,29 @@
                         android:textColor="#FFFFFF"
                         android:textSize="15sp" />
                 </LinearLayout>
-                <LinearLayout
+                <Switch
+                    android:id="@+id/SWZoom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/sidebar_card"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="@string/agvn_nc_zoom"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
+                <Switch
                     android:id="@+id/BTItemSoftStretch"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="10dp"
-                    android:gravity="center_vertical"
                     android:background="@drawable/sidebar_card"
                     android:paddingStart="14dp"
                     android:paddingEnd="14dp"
-                    android:clickable="true"
-                    android:focusable="true">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/agvn_ui_layout_soft_stretch"
-                        android:textColor="#FFFFFF"
-                        android:textSize="15sp" />
-                </LinearLayout>
+                    android:text="@string/agvn_ui_layout_soft_stretch"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
             </LinearLayout>
         </ScrollView>
 

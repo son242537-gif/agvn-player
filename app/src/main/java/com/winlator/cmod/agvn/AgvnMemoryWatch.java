@@ -27,6 +27,8 @@ public final class AgvnMemoryWatch {
 
     private final Activity activity;
     private final Runnable exitGame;
+    /** False for a game in a process the app cannot read: the bar then says what is free alone. */
+    private final boolean counted;
     private final long totalMb = AgvnMemoryProbe.totalMb();
     private final AgvnMemoryRules rules = new AgvnMemoryRules(totalMb);
     private final long startedMs = SystemClock.uptimeMillis();
@@ -38,8 +40,13 @@ public final class AgvnMemoryWatch {
     private volatile boolean nearLow;
 
     public AgvnMemoryWatch(Activity activity, Runnable exitGame) {
+        this(activity, exitGame, true);
+    }
+
+    AgvnMemoryWatch(Activity activity, Runnable exitGame, boolean counted) {
         this.activity = activity;
         this.exitGame = exitGame;
+        this.counted = counted;
     }
 
     /** Called on every touch, key or controller input. */
@@ -140,8 +147,8 @@ public final class AgvnMemoryWatch {
 
     /** {@code gpuMb}: the GPU driver's memory, counted as the game's and as graphics memory. */
     private void showBar(AgvnMemoryRules.Reason reason, long freeMb, AgvnMemoryProbe.Usage use, long gpuMb) {
-        String detail = activity.getString(R.string.agvn_ram_detail, gb(freeMb), gb(use.rssMb + use.dmabufMb + gpuMb),
-                gb(use.dmabufMb + gpuMb));
+        String detail = !counted ? activity.getString(R.string.agvn_nc_ram_free, gb(freeMb))
+                : activity.getString(R.string.agvn_ram_detail, gb(freeMb), gb(use.rssMb + use.dmabufMb + gpuMb), gb(use.dmabufMb + gpuMb));
         if (reason == AgvnMemoryRules.Reason.GROWING) detail += "\n" + activity.getString(R.string.agvn_ram_growing);
         AgvnWarningBar.show(activity, activity.getString(R.string.agvn_ram_title), detail,
                 new AgvnWarningBar.Choice(R.string.agvn_ram_later, rules::later), // asked again only if RAM halves

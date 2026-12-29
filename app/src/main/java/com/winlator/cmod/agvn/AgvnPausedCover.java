@@ -18,7 +18,8 @@ import com.winlator.cmod.R;
  * The dim layer over a game stopped with ⏸ in the menu: "Đang tạm dừng, chạm để chơi tiếp". The picture stood still, every
  * touch was dropped and nothing said why, so it read as a freeze; only the phone's Back button led to the menu and its ▶.
  * The layer lies over the whole screen, the bar at the top too, and takes every touch: none reaches the stopped game, and
- * a tap goes on with it. It steps aside while the menu is open. On the UI thread.
+ * a tap goes on with it. Only a warning about RAM or heat stays above it, whose buttons work all the same. It steps aside
+ * while the menu is open. On the UI thread.
  */
 public final class AgvnPausedCover extends DrawerLayout.SimpleDrawerListener {
     private final Activity activity;
@@ -69,5 +70,6 @@ public final class AgvnPausedCover extends DrawerLayout.SimpleDrawerListener {
                     ViewGroup.LayoutParams.MATCH_PARENT));
         }
         if (cover != null) cover.setVisibility(isUp() ? View.VISIBLE : View.GONE);
+        if (isUp()) AgvnWarningBar.toFront(activity); // one up before the pause: a tap on it went on with the game
     }
 }

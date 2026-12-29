@@ -62,7 +62,7 @@
     <string name="agvn_nc_luu_whole_ask">Aplikasi akan mengumpulkan save, sampul, pengaturan, dan set tombol dari %1$d game di pustaka ke satu file .zip. File game tidak ikut: Anda menyalin sendiri folder game ke ponsel baru.\n\nPilih tempat menyimpan file.</string>
     <string name="agvn_nc_luu_whole_pick">Pilih tempat</string>
     <string name="agvn_nc_luu_whole_done">%1$d game sudah dicadangkan ke satu file (%2$s).\n\nSebelum mencopot aplikasi atau ganti ponsel, salin file ini ke komputer, kartu memori, atau ponsel baru. Di ponsel baru: salin dulu folder game, lalu buka Pengaturan → \"Pulihkan seluruh pustaka\".</string>
-    <string name="agvn_nc_luu_whole_web">Save game ini ada di browser aplikasi, jadi belum bisa ikut: %1$s</string>
+    <string name="agvn_nc_luu_whole_web">Sebagian data game ini ada di browser aplikasi, jadi belum bisa ikut: %1$s</string>
     <string name="agvn_nc_luu_whole_left">Aplikasi belum tahu di mana game ini menyimpan save, atau tidak bisa membacanya, jadi file ini tidak berisi save dari: %1$s</string>
     <string name="agvn_nc_luu_whole_cut">File tidak tertulis lengkap, mungkin karena ruang di sana penuh. Aplikasi sudah membuangnya. Pilih tempat lain lalu coba lagi.</string>
     <string name="agvn_nc_luu_whole_no_write">File tidak bisa ditulis di tempat itu. Pilih tempat lain, misalnya folder Download, lalu coba lagi.</string>

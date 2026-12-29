@@ -18,11 +18,13 @@
  *     the app (window.AgvnSaves): "Nhập save" / "Xuất save" and the Windows version reach them. Saves the browser kept
  *     before are carried over while the folder holds none. A plugin's own data (achievements, a gallery) is the file
  *     its PC version writes, never the game's settings; when the folder will not take it, it stays in the browser and
- *     the game goes on.
+ *     the game goes on. All of it works from the first plugin on, which may read its data as it loads, as on a PC.
  *  7. The page counts as the picked window while it shows (document.hasFocus): RPG Maker MZ moves its scenes only
  *     then, and WebView can leave the page without the focus, so every MZ game stood still on its first scene.
  *  8. Other NW.js games made of pages (the app sets __agvnNwjs first, AgvnNwjsGame) also get `nw` as NW.js has it,
- *     for scripts that call nw.Window.get() or nw.App without asking whether they run on NW.js.
+ *     for scripts that call nw.Window.get() or nw.App without asking whether they run on NW.js. A phone shows one
+ *     window: the page given to nw.Window.open comes in this one's place when the game leaves its own (a launcher,
+ *     which closes or hides it), and is not shown beside a game that goes on.
  *  9. RPG Maker MZ's touch buttons take a narrow img/system/ButtonSet (the app's empty picture for a missing or
  *     unreadable one, an MV game's) stretched to the size they are cut from, instead of stopping the game with
  *     "ButtonSet image is too small".
@@ -38,6 +40,7 @@
  * 13. Node's Buffer and require('crypto') (html-node-*.js, loaded first) for a plugin that decrypts its settings, and
  *     require('child_process') as an error it can catch. A module the app has not is an empty object, as before, but
  *     the console names it and so does the error that stops the game (5); so is an error in a script as it loads.
+ *     A script or a list the game ships itself, require('./js/libs/x'), is loaded as Node does (html-node-files.js).
  * 14. An Electron game's page (the app sets __agvnElectron first, AgvnElectronGame) gets require('electron') from
  *     html-electron.js, and every page game greenworks and steamworks.js (Steam) from html-steam.js, loaded before this.
  * 15. fs as a game scanning its folder needs it (an RPG Maker MV game's mod loader, 0.1.77, 06/11/2026): existsSync is
@@ -416,6 +419,31 @@
     var gui = { Window: { get: function () { return nwWindow; } }, App: { quit: noop, argv: [], dataPath: '/' },
         Shell: { openExternal: noop, openItem: noop }, Menu: function () { return { append: noop, createMacBuiltin: noop }; },
         MenuItem: function () { return {}; }, Screen: { Init: noop, on: noop, screens: [] } };
+    // 8: the page asked for with nw.Window.open, and when the game left its own window: it goes there when the two are
+    // within 10 s of each other. Null: the game has said nothing, and package.json may have the first page's window hidden
+    var asked = null, leftAt = null;
+    function go() { if (asked && leftAt && Math.abs(leftAt - asked.at) < 10000) location.href = asked.url; }
+    function leave() { leftAt = Date.now(); go(); }
+    nwWindow.close = nwWindow.hide = leave;
+    nwWindow.show = function () { leftAt = 0; };
+    if (window.__agvnNwjs) window.close = leave;
+    gui.Window.open = function (url, options, done) { // the window comes back (NW.js to 0.12) and goes to {done} (0.13 on)
+        var win = Object.create(nwWindow), to = new URL(url, location.href), own = (gui.App.manifest || {}).window;
+        win.on = win.once = function (name, f) {
+            if (name === 'loaded') setTimeout(function () { f.call(win); }, 0); // where a launcher closes itself
+            return win;
+        };
+        win.show = win.hide = noop;
+        win.close = function () { asked = null; };
+        if (typeof options === 'function') done = options;
+        if (typeof done === 'function') setTimeout(function () { done(win); }, 0);
+        console.warn('[AGVN] nw.Window.open: điện thoại chỉ có một cửa sổ: ' + to.href);
+        if (to.host !== location.host || to.href === location.href) return win; // not the game's, or itself: no end to that
+        asked = { url: to.href, at: Date.now() };
+        if (leftAt === null && own && own.show === false && !document.referrer && os.uptime() < 10) leftAt = Date.now();
+        go();
+        return win;
+    };
     // os: a plugin that measures the machine read os.cpus() and os.totalmem() as it ticked, and stopped on each
     // "os.cpus is not a function" (07/11/2026): what the phone tells, else plain numbers
     var nav = typeof navigator !== 'undefined' ? navigator : {};
@@ -484,7 +512,7 @@
 
     if (typeof window.require !== 'function') {
         window.__agvnMissingModules = [];
-        window.require = function (name) {
+        var find = window.require = function (name, dir) {
             name = String(name).replace(/^node:/, '');
             if (modules[name]) return modules[name];
             // 14: an Electron game's own (html-electron.js), and Steam's for every game (html-steam.js), by name or by a
@@ -495,6 +523,9 @@
                 var own = tables[t];
                 if (own && (own[name] || own[base])) return own[name] || own[base];
             }
+            // 13: a file of the game's own; one it runs asks here too, with its folder
+            var file = window.__agvnNodeFiles && window.__agvnNodeFiles(name, typeof dir === 'string' ? dir : '', find);
+            if (file) return file.exports;
             // 13: an empty stand-in, so a plugin that only looks goes on; the one that stops the game names it (5)
             if (window.__agvnMissingModules.indexOf(name) < 0) window.__agvnMissingModules.push(name);
             console.error('[AGVN] app chưa hỗ trợ mô-đun Node: ' + name + ' (require("' + name + '"))');
@@ -573,6 +604,34 @@
             mvSaves(SM, saves, fromBrowser);
             mvFileSaves = true;
         } else if (typeof SM.saveToForage === 'function') mzSaves(SM, saves, fromBrowser);
+    }
+
+    // MZ, while its plugins load. On a PC a save is a file, and one that is not there an error. A browser's save has the
+    // game's id in its key, from data/System.json, which comes after the plugins: one that read its own data as it loaded
+    // (StorageManager.loadObject) stopped the game at start, "Cannot read properties of null (reading 'advanced')"
+    // (12/2026). The id is read for that question alone: $dataSystem stays null, as on a PC. Looked at after each script,
+    // for a plugin that brings its own of the two functions
+    var systemFile;
+    function savesBeforeData(SM) {
+        var key = SM && SM.forageKey, load = SM && SM.loadFromForage;
+        if (typeof key !== 'function' || typeof load !== 'function') return;
+        if (!key.__agvnEarly) SM.forageKey = function () {
+            if (window.$dataSystem) return key.apply(this, arguments);
+            if (systemFile === undefined) {
+                try { systemFile = JSON.parse(httpGet('/data/System.json').responseText); } catch (e) { systemFile = null; }
+            }
+            window.$dataSystem = systemFile;
+            try { return key.apply(this, arguments); } finally { window.$dataSystem = null; }
+        };
+        if (!load.__agvnEarly) SM.loadFromForage = function () {
+            var self = this, args = arguments;
+            if (window.$dataSystem) return load.apply(self, args);
+            return new Promise(function (done) { done(load.apply(self, args)); }).then(function (zip) {
+                if (!zip) throw new Error('Savefile not found'); // the engine's own words on a PC
+                return zip;
+            });
+        };
+        SM.forageKey.__agvnEarly = SM.loadFromForage.__agvnEarly = true;
     }
 
     // MV with its saves as files: a slot is this game's when the global file lists it with this game's id, as NW.js
@@ -997,10 +1056,15 @@
         // in logcat and the session's logs too: MZ's main.js shows it on the game screen only (26/10/2026)
         console.error('[AGVN] lỗi khi nạp script: ' + loadError + (e && e.stack ? '\n' + e.stack : ''));
     });
+    /** What MZ's error screen (main.js's, or the engine's own) says now; '' when it says nothing. */
+    function errorShown() {
+        var printer = document.getElementById('errorPrinter');
+        return printer ? String(printer.innerText || printer.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    }
+
     window.addEventListener('load', function () {
         setTimeout(function () { // main.js has had the load event by then
-            var printer = document.getElementById('errorPrinter');
-            var shown = printer ? String(printer.innerText || printer.textContent || '').replace(/\s+/g, ' ').trim() : '';
+            var shown = errorShown();
             if (shown && !(window.SceneManager && SceneManager._scene)) keepFatal(loadError || shown);
         }, 0);
         // 15: MV goes on after an error in a script as it loads; when that error kept its first scene from coming, the
@@ -1014,7 +1078,8 @@
             console.error('[AGVN] game chưa vào cảnh đầu sau 15 giây: ' + text);
             if (!loadError) return;
             keepFatal(text);
-            if (window.Graphics && typeof Graphics.printError === 'function')
+            // MZ's main.js has shown it by now: the engine would make a second screen over it, and neither could be read
+            if (!errorShown() && window.Graphics && typeof Graphics.printError === 'function')
                 Graphics.printError(said('loadTitle', 'Lỗi khi nạp game'), text);
         }, 15000);
     });
@@ -1024,6 +1089,10 @@
     if (typeof document.addEventListener === 'function') {
         document.addEventListener('load', function scripts() {
             if (formTaps()) document.removeEventListener('load', scripts, true);
+        }, true);
+        document.addEventListener('load', function () { // 6: before the next script, which may be the first plugin
+            filesForSaves(window.StorageManager);
+            savesBeforeData(window.StorageManager);
         }, true);
         document.addEventListener('focusin', function (ev) { fitSoon(ev.target); }, true);
         window.addEventListener('resize', function () { fitSoon(document.activeElement); });

@@ -25,7 +25,7 @@ public final class AgvnGameScanner {
     public static final class Root {
         final File dir;
         final int depth;
-        /** The root itself may be the game (a folder the player picked by hand). */
+        /** The root itself may be the game (a folder the player picked by hand, that of an archive just unpacked). */
         final boolean includeSelf;
 
         public Root(File dir, int depth) {
@@ -57,8 +57,8 @@ public final class AgvnGameScanner {
         /**
          * Folders with an exe that may be a game of an engine no rule knows: no profile, no engine, no DLL beside the
          * exe (SRPG Studio's game.exe before the app knew it, 05/11/2026), its exe no installer, launcher or tool, and
-         * something of the game beside it. Not the search's own folders (Download, AGVN, Games), nor a folder above a
-         * game.
+         * something of the game beside it. Not a folder the search starts from (Download, AGVN, Games), but for one that
+         * may itself be the game ({@link Root#includeSelf}), nor a folder above a game.
          */
         public final List<File> unsure = new ArrayList<>();
     }
@@ -101,7 +101,7 @@ public final class AgvnGameScanner {
 
     public static Found find(List<Root> roots) {
         Walk w = new Walk();
-        for (Root root : roots) if (root.dir != null) w.roots.add(canonical(root.dir));
+        for (Root root : roots) if (root.dir != null && !root.includeSelf) w.roots.add(canonical(root.dir));
         for (Root root : roots) {
             w.visited = 0; // each root its own share: a crowded Download no longer left the roots after it unsearched
             if (root.dir != null && root.dir.isDirectory()) walk(root.dir, root.depth, w, !root.includeSelf, 0);
@@ -116,6 +116,7 @@ public final class AgvnGameScanner {
     /** Scan state: a folder reached again from a root with a bigger depth budget is searched again. */
     private static final class Walk {
         final Found found = new Found();
+        /** Where the search starts, never itself a game: not even when the player picked Download by hand. */
         final Set<String> roots = new HashSet<>();
         final Map<String, Integer> budget = new HashMap<>();
         final Set<String> checked = new HashSet<>();

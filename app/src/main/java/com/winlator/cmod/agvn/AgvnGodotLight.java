@@ -154,6 +154,7 @@ public final class AgvnGodotLight {
         if (fit != Fit.OK) {
             String needs = fit == Fit.MODULES ? " " + AgvnGodotModules.missing(pack) : "";
             Log.w(TAG, "Godot game " + exe + " goes to Wine: " + fit + needs);
+            if (exe != null && exe.isFile()) AgvnGodotReason.moved(activity, shortcut, fit); // not for a memory card taken out
             return false;
         }
         if (!AgvnHtmlGame.RUNNER_GODOT.equals(shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER))) {

@@ -79,6 +79,14 @@ target_link_libraries(agvnfastdir
         dl
 )
 
+include(agvn/bcn/bcn.cmake) # AGVN: libagvnbcn.so, BCn textures for GPUs that cannot read them
+
+# AGVN: libagvnmovie.so, a Vulkan layer for games whose movies Turnip draws as stripes (agvn/movie/layer.h)
+add_library(agvnmovie SHARED agvn/movie/layer.cpp agvn/movie/copies.cpp)
+target_compile_features(agvnmovie PRIVATE cxx_std_17)
+target_compile_options(agvnmovie PRIVATE -O2 -Wall -Wextra -fvisibility=hidden -fno-exceptions -fno-rtti)
+target_link_options(agvnmovie PRIVATE -Wl,--exclude-libs,ALL)
+
 # Keep the Pypetto DisplayX/EGL target above untouched.  The optional Vulkan
 # renderer is a separate JNI library so selecting it cannot change the native
 # presentation path used by DisplayX or EGL.

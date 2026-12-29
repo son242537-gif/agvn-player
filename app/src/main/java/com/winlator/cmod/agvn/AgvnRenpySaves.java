@@ -44,9 +44,12 @@ final class AgvnRenpySaves {
             places.add(onLight && py2 && on8 ? 0 : places.size(), new AgvnSaveLocations.Location(eight, EIGHT, null));
     }
 
-    /** True when {@code places} hold saves that only "Chạy nhẹ" reads. */
+    /** True when {@code places} hold saves that only "Chạy nhẹ" reads, a page game's ({@link AgvnHtmlStorePlace}) too. */
     static boolean any(List<AgvnSaveLocations.Location> places) {
-        for (AgvnSaveLocations.Location p : places) if (light(p.zipPath) && AgvnRenpy7.hasFiles(p.dir)) return true;
+        for (AgvnSaveLocations.Location p : places) {
+            if (light(p.zipPath) && AgvnRenpy7.hasFiles(p.dir)) return true;
+            if (AgvnHtmlStorePlace.ZIP.equals(p.zipPath) && new File(p.dir, AgvnHtmlStoreFile.NAME).isFile()) return true;
+        }
         return false;
     }
 

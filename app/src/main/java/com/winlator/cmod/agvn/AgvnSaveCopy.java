@@ -114,6 +114,11 @@ public class AgvnSaveCopy implements AutoCloseable {
         return entries.size();
     }
 
+    /** True when one of them goes to {@code to}. */
+    boolean has(File to) throws IOException {
+        return entries.containsKey(to.getCanonicalFile());
+    }
+
     /** True when {@link #finish} will put one of them over another, logs aside. */
     boolean replaces() {
         for (File to : entries.keySet()) if (to.exists() && !AgvnSaveNoise.file(to.getName())) return true;

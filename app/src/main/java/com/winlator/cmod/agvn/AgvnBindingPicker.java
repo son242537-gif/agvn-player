@@ -109,16 +109,17 @@ final class AgvnBindingPicker {
         }
         window.setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
         dialog.show();
+        WindowInsetsController controller = null;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            WindowInsetsController controller = window.getInsetsController();
-            if (controller != null) {
-                controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
-                controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-            }
+            controller = window.getInsetsController();
+            if (controller != null) controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
         } else {
             View decor = window.getDecorView();
             decor.setSystemUiVisibility(activity.getWindow().getDecorView().getSystemUiVisibility());
         }
         window.clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        // After the flags: Android 11 forgets it with them, and then the first tap only brings the bars back
+        if (controller != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+            controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
     }
 }

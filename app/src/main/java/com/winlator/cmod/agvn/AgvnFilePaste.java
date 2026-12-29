@@ -173,7 +173,7 @@ public final class AgvnFilePaste {
         }
     }
 
-    private static boolean same(File a, File b) {
+    static boolean same(File a, File b) {
         try {
             return Files.isSameFile(a.toPath(), b.toPath());
         } catch (IOException | RuntimeException e) {

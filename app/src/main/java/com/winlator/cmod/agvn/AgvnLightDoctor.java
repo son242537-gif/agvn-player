@@ -88,7 +88,7 @@ public final class AgvnLightDoctor {
             ev.lines.addAll(java.util.Arrays.asList(error.split("\\r?\\n"))); // a file it lacks: "corrupt-files"
         }
         if (exit != null) {
-            ev.killedReason = exit.reason;
+            ev.killedReason = exit.cause();
             ev.killedImportance = exit.importance;
             ev.crashed = exit.reason == REASON_CRASH || exit.reason == REASON_CRASH_NATIVE;
             ev.frozen = exit.reason == REASON_ANR;
@@ -103,7 +103,7 @@ public final class AgvnLightDoctor {
      */
     private static void saveEnd(File dir, AgvnExitReason.Exit exit) {
         boolean crash = exit.reason == REASON_CRASH || exit.reason == REASON_CRASH_NATIVE;
-        String how = AgvnExitReason.describe(exit.reason);
+        String how = AgvnExitReason.describe(exit.cause());
         AgvnLightLog.add(dir, "end=" + (crash ? "crash: " : "") + how + " (" + exit.description + ")\n"
                 + (exit.tombstone != null ? "tombstone=" + CRASH_FILE + "\n" : ""));
         if (exit.tombstone != null) FileUtils.writeString(new File(dir, CRASH_FILE), exit.tombstone + "\n");

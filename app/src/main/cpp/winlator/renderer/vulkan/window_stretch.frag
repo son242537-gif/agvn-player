@@ -10,6 +10,8 @@ layout(push_constant) uniform PC {
     int   useTexAlpha;
     float strength;
     float profile;
+    float flatX0; // AGVN: the window's sides on the picture without the stretch
+    float flatX1;
 } pc;
 
 layout(location = 0) in  vec2 fragTexCoord;
@@ -26,10 +28,10 @@ float hybrid_curve(float x, float prof) {
 }
 
 void main() {
-    float x = fragTexCoord.x * 2.0 - 1.0;
+    float x = mix(pc.ndcX0, pc.ndcX1, fragTexCoord.x); // AGVN: the view's, not the window's (SoftStretch.h)
     float curved = hybrid_curve(x, pc.profile);
     float warped = mix(x, curved, pc.strength);
-    float u = clamp(0.5 * warped + 0.5, 0.0, 1.0);
+    float u = clamp((warped - pc.flatX0) / (pc.flatX1 - pc.flatX0), 0.0, 1.0);
 
     vec4 c = texture(texSampler, vec2(u, fragTexCoord.y));
     outColor = vec4(c.rgb, pc.useTexAlpha != 0 ? c.a : 1.0);

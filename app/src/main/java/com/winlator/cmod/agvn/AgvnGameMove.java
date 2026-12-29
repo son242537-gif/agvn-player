@@ -36,7 +36,7 @@ import java.util.function.Supplier;
 public final class AgvnGameMove {
     private static final String TAG = "AGVN", PROFILE = "profile/";
     static final String EXTRA_TO = "agvnMoveTo";
-    /** "1": the game failed on Proton 10 and went back, so Proton 10 is not offered to it again. */
+    /** The game failed on Proton 10 and went back, so that build ({@link AgvnWineBuild#failedOn}) is not offered again. */
     static final String EXTRA_NOT_TEN = "agvnNotWine10";
 
     private AgvnGameMove() {}
@@ -139,7 +139,8 @@ public final class AgvnGameMove {
     private static void stays(Context ctx, Shortcut s, Container target, IOException why) {
         Log.w(TAG, "game not moved: its saves cannot be copied", why);
         note("Chưa chuyển game sang Wine khác: không chép được save (" + why.getMessage() + ")");
-        String fix = AgvnWine11.runs(target) ? AgvnWine11Fix.ID : AgvnWine10.newer(s.container) ? "wine-old" : AgvnWine10Fix.ID;
+        String fix = AgvnWine11.current(target) ? AgvnWine11Fix.ID
+                : AgvnWine10.current(target) && !AgvnWine11.runs(s.container) ? AgvnWine10Fix.ID : "wine-old";
         Properties state = AgvnGoodConfig.load(ctx, s);
         if (fix.equals(AgvnRepair.trying(state))) AgvnRepairCheck.letGo(state);
         Set<String> tried = AgvnGoodConfig.tried(state);
@@ -189,7 +190,8 @@ public final class AgvnGameMove {
         new File(base + ".lnk").delete();
         new File(base + ".bat").delete();
         Log.i(TAG, "game " + s.name + " moved to container " + target.id + " (" + target.getWineVersion() + ")");
-        if (places.isEmpty() && key == null) note("Đã chuyển " + s.name + " sang Wine khác mà không biết game lưu save ở đâu");
+        if (!AgvnSaveLocations.known(places, false) && key == null)
+            note("Đã chuyển " + s.name + " sang Wine khác mà không biết game lưu save ở đâu");
         return new Shortcut(target, to);
     }
 

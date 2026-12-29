@@ -17,4 +17,16 @@ public class AgvnExitReasonTest {
         assertEquals("app vẫn hiện trên màn hình", AgvnExitReason.importance(200));
         assertEquals("chạy nền, không được giữ", AgvnExitReason.importance(300));
     }
+
+    @Test
+    public void android17sRamLimitIsOneReasonHoweverItIsTold() {
+        // Android 17 and its first update: "other" (13), the limiter in the description; then a reason of its own
+        assertEquals(17, new AgvnExitReason.Exit(13, 100, "[MemoryLimiter:AnonSwap] 5243904kB").cause());
+        assertEquals(17, new AgvnExitReason.Exit(17, 125, null).cause());
+        assertTrue(AgvnExitReason.describe(17).contains("app dùng quá mức RAM máy cho phép"));
+        assertEquals("other, for something else", 13, new AgvnExitReason.Exit(13, 100, "system update done").cause());
+        assertEquals("Lý do khác (13)", AgvnExitReason.describe(13));
+        assertEquals(3, new AgvnExitReason.Exit(3, 100, null).cause());
+        assertTrue(AgvnExitReason.describe(18).contains("ANOMALY"));
+    }
 }

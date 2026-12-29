@@ -100,8 +100,8 @@ public final class AgvnWholeMake {
                 if (own != null) copy.keys(game.keys = AgvnWholeKeys.OWN + copy.games, own);
                 Map<String, File> files = pictures(s);
                 side.delete();
-                if (AgvnSaveDialogs.inBrowser(s)) web.add(s.name);
-                else if (saves(s, side)) files.put(AgvnWholeCopy.SAVES, side);
+                if (!AgvnHtmlStoreVisit.copy(ctx, s).isEmpty()) web.add(s.name); // some of it stays in the page
+                if (saves(s, side)) files.put(AgvnWholeCopy.SAVES, side);
                 else left.add(s.name);
                 copy.game(game, files);
             }

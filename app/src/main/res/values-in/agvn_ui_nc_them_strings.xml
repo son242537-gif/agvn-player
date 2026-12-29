@@ -6,7 +6,7 @@
     <string name="agvn_nc_fm_paste_inside">Folder \"%1$s\" tidak bisa ditempel di dalam dirinya sendiri. Buka folder lain, lalu tempel.</string>
     <string name="agvn_nc_fm_paste_here_already">\"%1$s\" sudah ada di sini. Buka folder lain, lalu tempel.</string>
     <string name="agvn_nc_fm_link">\"%1$s\" hanya pintasan ke tempat lain, jadi tidak bisa disalin atau dipindahkan.</string>
-    <string name="agvn_nc_fm_deleting">Menghapus...</string>
+    <string name="agvn_nc_fm_deleting">Menghapus %1$s</string>
     <string name="agvn_nc_fm_drive_z_view">Sistem milik aplikasi, hanya untuk dilihat</string>
     <string name="agvn_nc_fm_drive_z_refused">Ini bagian sistem aplikasi; tanpa ini game tidak bisa berjalan. Di sini hanya bisa melihat dan menyalin keluar, tidak bisa menghapus atau mengubah.</string>
     <string name="agvn_nc_inner_pick">Ada beberapa arsip di dalamnya. Yang mana game-nya?</string>

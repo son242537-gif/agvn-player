@@ -62,7 +62,7 @@
     <string name="agvn_nc_luu_whole_ask">应用会把游戏库里 %1$d 个游戏的存档、封面、设置和按键方案放进一个 .zip 文件。里面没有游戏本身：游戏文件夹要你自己复制到新手机。\n\n请选择文件的保存位置。</string>
     <string name="agvn_nc_luu_whole_pick">选择位置</string>
     <string name="agvn_nc_luu_whole_done">已把 %1$d 个游戏备份到一个文件（%2$s）。\n\n卸载应用或换手机之前，请把这个文件复制到电脑、存储卡或新手机。在新手机上：先复制游戏文件夹，再到 设置 →“恢复整个游戏库”。</string>
-    <string name="agvn_nc_luu_whole_web">这些游戏的存档在应用的浏览器里，暂时没能带上：%1$s</string>
+    <string name="agvn_nc_luu_whole_web">这些游戏有一部分数据在应用的浏览器里，暂时没能带上：%1$s</string>
     <string name="agvn_nc_luu_whole_left">应用不知道这些游戏的存档位置，或读不了，所以文件里没有它们的存档：%1$s</string>
     <string name="agvn_nc_luu_whole_cut">文件没有写完整，可能是那里空间不足。应用已删掉它。请换个位置再试。</string>
     <string name="agvn_nc_luu_whole_no_write">无法把文件写到所选位置。请换个位置再试，例如 Download 文件夹。</string>

@@ -31,6 +31,7 @@ public final class AgvnSaveRestore {
     public static void ask(Activity activity, Shortcut shortcut, File zip, Runnable done) {
         long[] last = new long[1];
         AgvnSaveDialogs.read(activity, () -> {
+            AgvnHtmlStoreVisit.copy(activity, shortcut); // what the page has now is to be kept too
             AgvnSavePutBack game = AgvnSaveDialogs.game(shortcut);
             last[0] = game.lastPlayed(zip);
             return game;

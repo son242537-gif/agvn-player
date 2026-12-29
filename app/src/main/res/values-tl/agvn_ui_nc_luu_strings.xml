@@ -62,7 +62,7 @@
     <string name="agvn_nc_luu_whole_ask">Ilalagay ng app sa isang .zip file ang save, cover, settings at key set ng %1$d game sa library. Wala roon ang mismong game: ikaw ang kokopya ng folder ng game sa bagong phone.\n\nPiliin kung saan ise-save ang file.</string>
     <string name="agvn_nc_luu_whole_pick">Pumili ng lalagyan</string>
     <string name="agvn_nc_luu_whole_done">Na-back up na ang %1$d game sa isang file (%2$s).\n\nBago i-uninstall ang app o magpalit ng phone, kopyahin ang file na ito sa computer, memory card o bagong phone. Sa bagong phone: kopyahin muna ang mga folder ng game, saka pumunta sa Settings → \"Ibalik ang buong library\".</string>
-    <string name="agvn_nc_luu_whole_web">Nasa browser ng app ang save ng mga game na ito kaya hindi pa ito naisama: %1$s</string>
+    <string name="agvn_nc_luu_whole_web">May bahagi ng data ng mga game na ito na nasa browser ng app kaya hindi pa iyon naisama: %1$s</string>
     <string name="agvn_nc_luu_whole_left">Hindi pa alam ng app kung saan nagse-save ang mga game na ito, o hindi ito mabasa, kaya walang save sa file ng: %1$s</string>
     <string name="agvn_nc_luu_whole_cut">Hindi buo ang naisulat na file, baka puno na ang lalagyan. Tinanggal na ito ng app. Pumili ng ibang lalagyan at subukan ulit.</string>
     <string name="agvn_nc_luu_whole_no_write">Hindi maisulat ang file sa napiling lalagyan. Pumili ng iba, halimbawa ang folder na Download, at subukan ulit.</string>

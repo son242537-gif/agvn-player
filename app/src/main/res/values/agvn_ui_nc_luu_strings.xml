@@ -63,7 +63,7 @@
     <string name="agvn_nc_luu_whole_ask">App sẽ gom save, bìa, cài đặt và bộ phím của %1$d game trong thư viện vào một file .zip. Trong đó không có file game: bạn tự chép thư mục game sang máy mới.\n\nHãy chọn nơi lưu file.</string>
     <string name="agvn_nc_luu_whole_pick">Chọn nơi lưu</string>
     <string name="agvn_nc_luu_whole_done">Đã sao lưu %1$d game vào một file (%2$s).\n\nTrước khi gỡ app hoặc đổi máy, hãy chép file này sang máy tính, thẻ nhớ hoặc máy mới. Ở máy mới: chép thư mục game sang trước, rồi vào Cài đặt → \"Khôi phục cả thư viện\".</string>
-    <string name="agvn_nc_luu_whole_web">Save của game này nằm trong trình duyệt của app nên chưa mang theo được: %1$s</string>
+    <string name="agvn_nc_luu_whole_web">Một phần dữ liệu của các game này nằm trong trình duyệt của app nên chưa mang theo được: %1$s</string>
     <string name="agvn_nc_luu_whole_left">App chưa biết game này lưu save ở đâu, hoặc không đọc được, nên file không có save của: %1$s</string>
     <string name="agvn_nc_luu_whole_cut">File ghi ra bị thiếu, có thể vì nơi lưu hết chỗ trống. App đã bỏ file đó. Hãy chọn nơi khác rồi thử lại.</string>
     <string name="agvn_nc_luu_whole_no_write">Không ghi được file vào chỗ đã chọn. Hãy chọn nơi khác, ví dụ thư mục Download, rồi thử lại.</string>

@@ -8,6 +8,10 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -35,5 +39,14 @@ public class AgvnMenuChoicesTest {
         for (String key : new String[]{AgvnMenuChoices.RELATIVE_MOUSE, AgvnMenuChoices.MOUSE_OFF, AgvnMenuChoices.SOFT_STRETCH,
                 AgvnFullscreen.EXTRA}) old.put(key, AgvnMenuChoices.stored(key, true));
         assertEquals(old, AgvnReimport.kept(old, Collections.emptyMap()));
+    }
+
+    /** "Kéo giãn mềm" was a plain row: nothing in the menu said that it was on, least of all after a restart. */
+    @Test
+    public void theSoftStretchIsASwitchAsTheMouseRowsAre() throws IOException {
+        String menu = new String(Files.readAllBytes(new File("src/main/res/layout/left_sidebar_original.xml").toPath()),
+                StandardCharsets.UTF_8).replaceAll("\\s+", " ");
+        for (String row : new String[]{"SWRelativeMouse", "SWDisableMouse", "BTItemSoftStretch"})
+            assertTrue(row, menu.contains("<Switch android:id=\"@+id/" + row + "\""));
     }
 }

@@ -134,6 +134,7 @@ final class AgvnWholePut {
         File zip = new File(ctx.getCacheDir(), "agvn-whole/" + AgvnWholeCopy.SAVES);
         try {
             if (!copy.take(game, AgvnWholeCopy.SAVES, zip)) return Saves.IN; // it had none
+            AgvnHtmlStoreVisit.copy(ctx, s); // what a page has now is to be kept too
             AgvnSaveSet now = AgvnSaveSet.ofPlaces(s);
             if (!now.isEmpty() && now.in(zip, false)) return Saves.IN; // put back once already
             Saves done;

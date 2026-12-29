@@ -114,6 +114,17 @@ public class AgvnDxvkSetTest {
         assertNotEquals("a prefix an older app left a wrapper in is put right once", "1", AgvnDxvkSet.DONE);
     }
 
+    /**
+     * CNC_DDRAW_CONFIG_FILE was set only when a set was unpacked. The bundled cnc-ddraw finds that ddraw.ini without it;
+     * a game with its own cnc-ddraw read the app's settings at that one start, its own at the others.
+     */
+    @Test
+    public void everyStartLeavesCncDdrawItsOwnSettings() throws Exception {
+        String start = read(new File("src/main/java/com/winlator/cmod/XServerDisplayActivity.java"));
+        assertTrue(start.contains("\"ddrawrapper/\" + ddrawrapper + \".tzst\""));
+        assertFalse(start.contains("\"CNC_DDRAW_CONFIG_FILE\""));
+    }
+
     @Test
     public void theChoicesWithoutAnArchiveMeanWinesDdraw() {
         assertTrue(AgvnDxvkSet.wineDdraw("none")); // as Container and the settings write it

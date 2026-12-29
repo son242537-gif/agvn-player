@@ -62,4 +62,13 @@ public abstract class XServerRendererView extends SurfaceView {
 
     /** AGVN: draw the newest content now, to be shown no earlier than {@code desiredPresentNs} (0 = as soon as it can). */
     public void requestPacedFrame(long desiredPresentNs) {}
+
+    /** AGVN: true while "Kéo giãn mềm" is what the picture is drawn with: touches follow it (agvn/AgvnSoftStretch). */
+    public boolean agvnSoftStretched() { return false; }
+
+    /** AGVN: where the keyboard and the magnifier have the picture, and what shows at a finger then. */
+    public final com.winlator.cmod.agvn.AgvnPictureShift agvnShift = new com.winlator.cmod.agvn.AgvnPictureShift();
+
+    /** AGVN: draws the picture where {@link #agvnShift} has it now. */
+    public abstract void agvnPlacePicture();
 }

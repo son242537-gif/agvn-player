@@ -15,8 +15,9 @@ import java.util.List;
  * Lower "Đồ họa" steps also cut RAM, each where the game spends it. Phones share RAM with the GPU, so texture and
  * buffer memory count in full. Per step:
  * <ul>
- *   <li>DXVK (DirectX 8–11): smaller memory chunks (16 MB instead of 64 MB per memory type) from Trung bình down;
- *       pipeline libraries freed once unused on Thấp and Siêu nhẹ;</li>
+ *   <li>DXVK 2.3.1 (DirectX 8–11): smaller memory chunks (16 MB instead of 64 MB per memory type) from Trung bình
+ *       down; pipeline libraries freed once unused on Thấp and Siêu nhẹ. DXVK 1.10.3, which a Mali phone's games run
+ *       on, saves nothing: it reads no DXVK_CONFIG and has neither option (docs/agvn/giam-ram.md);</li>
  *   <li>Ren'Py: image cache capped at 256 / 192 / 128 MB (the engine default is 300–400 MB, games may raise it), in
  *       Wine and on "Chạy nhẹ";</li>
  *   <li>Unity: the game starts at its lowest quality level on Thấp and Siêu nhẹ;</li>
@@ -48,7 +49,7 @@ public final class AgvnMemorySaver {
     static final String EXTRA_RAM_SHORT_WHY = "agvnRamShortWhy";
     /** The problems of game-problems.json that say a game ran out of RAM (the -saved ones: with these savings on). */
     static final List<String> OUT_OF_RAM = Arrays.asList("memory", "gpu-memory", "killed-low-memory", "low-ram-end",
-            "killed-low-memory-saved", "low-ram-saved");
+            "killed-low-memory-saved", "low-ram-saved", "killed-ram-limit", "killed-ram-limit-saved");
     /** Why the last start saved the most RAM, for its session log ({@link #takeNote}); null when it did not. */
     private static volatile String note;
 
@@ -71,9 +72,9 @@ public final class AgvnMemorySaver {
     }
 
     /** The Unreal texture pool (MB, 0: the game's own) for a step's {@code poolMb}: Siêu nhẹ's if tight, BCn's part. */
-    static int ueTexturePool(int poolMb, boolean tight, boolean bcnUnpacked) {
+    static int ueTexturePool(int poolMb, boolean tight, int bcnGrows) {
         int lowest = AgvnQuality.Level.LOWEST.texturePool;
-        return AgvnBcn.texturePool(tight ? (poolMb > 0 ? Math.min(poolMb, lowest) : lowest) : poolMb, bcnUnpacked);
+        return AgvnBcn.texturePool(tight ? (poolMb > 0 ? Math.min(poolMb, lowest) : lowest) : poolMb, bcnGrows);
     }
 
     /** True when {@code why} ({@link #EXTRA_RAM_SHORT_WHY}) is the GPU's tiler memory: the phone had RAM left. */
@@ -171,7 +172,7 @@ public final class AgvnMemorySaver {
         return trimmed + (trimmed.endsWith(";") ? "" : ";") + options;
     }
 
-    /** At launch, after the DXVK settings: adds this step's DXVK memory options to DXVK_CONFIG. */
+    /** At launch, after the DXVK settings: adds this step's DXVK memory options to DXVK_CONFIG (1.10.3 ignores it). */
     public static void applyDxvk(Context ctx, Shortcut shortcut, EnvVars envVars) {
         boolean tight = ranOut(shortcut);
         if (tight) noteTight(shortcut);
@@ -194,6 +195,15 @@ public final class AgvnMemorySaver {
 
     static void smallFexTables(EnvVars envVars) {
         for (String[] v : FEX_SMALL_TABLES) if (!envVars.has(v[0])) envVars.put(v[0], v[1]);
+    }
+
+    /**
+     * A FEX preset whose first table grows ("Hiệu năng", or one the player made) must not let it shrink again either:
+     * see {@link #FEX_SMALL_TABLES}. The table then takes at most what the other presets give it from the start.
+     */
+    public static void keepFexTable(EnvVars preset) {
+        String[] grows = FEX_SMALL_TABLES[1], stays = FEX_SMALL_TABLES[2];
+        if (grows[1].equals(preset.get(grows[0])) && !preset.has(stays[0])) preset.put(stays[0], stays[1]);
     }
 
     /**

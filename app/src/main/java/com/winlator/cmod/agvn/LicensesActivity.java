@@ -13,6 +13,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.winlator.cmod.core.FileUtils;
 
+import java.io.File;
+
 /**
  * "Giấy phép mã nguồn mở": the app's GNU GPL 3 notice, upstream MIT notice and third-party list from
  * assets/agvn/licenses.html (licenses-en.html etc. in the app's other languages; the license texts stay as written),
@@ -44,6 +46,9 @@ public class LicensesActivity extends AppCompatActivity {
         // Ren'Py 7.8.7 (librenpython7.so, for Ren'Py 6 and 7 games): its own LICENSE.txt, under its name
         String renpy7 = FileUtils.readString(this, "agvn/renpy7-license.txt");
         if (renpy != null && renpy7 != null && !renpy7.isEmpty()) renpy += "\n\nRen'Py 7.8.7 (Python 2.7)\n\n" + renpy7;
+        // Ren'Py 8.6.2's, once its part is on the phone (AgvnRenpy86)
+        String renpy86 = FileUtils.readString(new File(getFilesDir(), AgvnRenpyFiles.dir(AgvnRenpy86.ENGINE) + "/LICENSE.txt"));
+        if (renpy != null && !renpy86.isEmpty()) renpy += "\n\n" + AgvnParts.RENPY86.name(this) + "\n\n" + renpy86;
         String mkxpz = FileUtils.readString(this, "agvn/mkxp-z-license.txt");
         // the Rubies of libmkxp-z-19.so and libmkxp-z-18.so (scripts/agvn/mkxp-z/old-ruby/licenses-old-ruby.sh)
         for (String ruby : new String[]{"1.9", "1.8"}) {

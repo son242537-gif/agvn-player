@@ -10,6 +10,7 @@ import com.google.gson.JsonParser;
 import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.core.FileUtils;
 import com.winlator.cmod.inputcontrols.ControlsProfile;
+import com.winlator.cmod.inputcontrols.InputControlsManager;
 
 import java.io.File;
 import java.util.HashSet;
@@ -69,14 +70,17 @@ public final class AgvnControls {
     }
 
     /**
-     * Launch hook (before the controls are shown): picks the layout for games that have none, the legacy 900, or an
-     * AGVN layout AGVN picked itself. Saved with the shortcut by the activity, which keeps agvnControlsAuto = "1".
+     * Launch hook (before the controls are shown): picks the layout for games that have none, a set deleted since, the
+     * legacy 900, or an AGVN layout AGVN picked itself. Saved with the shortcut by the activity, which keeps
+     * agvnControlsAuto = "1".
      */
     public static void applyDefault(Context ctx, Shortcut shortcut) {
+        AgvnKeyVibration.toWindows(ctx);
         if (shortcut == null) return;
         Set<String> available = ensureProfiles(ctx);
         String current = shortcut.getExtra(AgvnLayouts.EXTRA_PROFILE, null);
-        if (!AgvnLayouts.shouldAssign(current, shortcut.getExtra(AgvnLayouts.EXTRA_AUTO, null))) return;
+        if (!AgvnLayouts.shouldAssign(current, shortcut.getExtra(AgvnLayouts.EXTRA_AUTO, null))
+                && !AgvnKeySetFiles.gone(InputControlsManager.getProfilesDir(ctx), current)) return;
         String kind = AgvnLayouts.launchKind(shortcut.getExtra(AgvnLayouts.EXTRA_KIND, null),
                 shortcut.getExtra(AgvnGameImporter.EXTRA_ENGINE, null), shortcut.getExtra(AgvnGameImporter.EXTRA_GAME_DIR, null),
                 AgvnExeRedirect.toUnixPath(shortcut.path, shortcut.container));

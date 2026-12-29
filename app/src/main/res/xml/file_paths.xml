@@ -2,4 +2,6 @@
     <external-path name="external_files" path="." />
     <!-- AGVN: checked update APKs (agvn/AgvnUpdater) -->
     <cache-path name="agvn_updates" path="updates/" />
+    <!-- AGVN: a key set for a friend (agvn/AgvnKeySetMenu) -->
+    <cache-path name="agvn_key_sets" path="key-sets/" />
 </paths>

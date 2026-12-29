@@ -1,17 +1,19 @@
 # -*- coding: utf-8 -*-
 # AGVN Player (agvn.io) - MIT License (see LICENSE).
 # Checks the scripts mkxp-z loads before a game on Ruby 1.8.7 and 1.9.3 (app/src/main/assets/agvn/mkxp-z/old, with
-# mkxp-z's own win32_wrap.rb and mkxp_wrap.rb and the shared agvn_fast.rb, agvn_screen.rb and agvn_env.rb), in the
-# order AgvnRgssFiles gives them.
+# mkxp-z's own win32_wrap.rb and mkxp_wrap.rb and the shared agvn_fast.rb, agvn_screen.rb, agvn_scaling.rb and
+# agvn_env.rb), in the order AgvnRgssFiles gives them.
 # Run by build-old-ruby.sh with the Android build of each Ruby under qemu; by hand with any Ruby 1.8.7 or 1.9.3:
 #   build/agvn-mkxp-z/ruby-host-1.8/miniruby scripts/agvn/mkxp-z/old-ruby/test-old-preload.rb
 # Win32API here is mkxp-z's on a phone (MiniFFI): no DLL loads. Graphics, Input and System answer as mkxp-z on a
 # 2400x1080 phone with a 544x416 game. Written for Ruby 1.8: no syntax newer than that.
 HERE = File.dirname(File.expand_path(__FILE__))
 ASSETS = File.expand_path('../../../../app/src/main/assets/agvn/mkxp-z', HERE)
-ORDER = %w[old/agvn_old.rb agvn_fast.rb agvn_screen.rb agvn_env.rb mkxp_wrap.rb win32_wrap.rb old/agvn_win32.rb
-           old/agvn_win32_screen.rb old/agvn_win32_ini.rb old/agvn_win32_text.rb old/agvn_win32_input.rb
-           old/agvn_win32_mouse.rb old/agvn_dl.rb old/agvn_dl_cfunc.rb old/agvn_text_files.rb old/agvn_fps.rb]
+ORDER = %w[old/agvn_old.rb old/agvn_regexp.rb agvn_fast.rb agvn_screen.rb agvn_scaling.rb agvn_env.rb
+           mkxp_wrap.rb win32_wrap.rb
+           old/agvn_win32.rb old/agvn_win32_screen.rb old/agvn_win32_ini.rb old/agvn_win32_text.rb
+           old/agvn_win32_input.rb old/agvn_win32_mouse.rb old/agvn_dl.rb old/agvn_dl_cfunc.rb old/agvn_text_files.rb
+           old/agvn_fps.rb]
 THIS_RUBY = RUBY_VERSION # agvn_old.rb gives RGSS's number
 TMP = File.join(ENV['TMPDIR'] || '/tmp', "agvn-old-preload-#{$$}")
 Dir.mkdir(TMP)
@@ -19,7 +21,8 @@ at_exit { (Dir.entries(TMP) - %w[. ..]).each { |f| File.delete(File.join(TMP, f)
 ENV['AGVN_RGSS_FILES_LOG'] = File.join(TMP, 'tim-tep.txt')
 ENV['AGVN_RGSS_FPS_FILE'] = File.join(TMP, 'fps.txt')
 ENV['AGVN_RGSS_FAST_FILE'] = File.join(TMP, 'fast')
-ENV.delete('APPDATA') # a phone has none of Windows' folders
+ENV['AGVN_RGSS_SCALING_FILE'] = File.join(TMP, 'scaling')
+%w[APPDATA USERNAME COMPUTERNAME].each { |name| ENV.delete(name) } # a phone has none of Windows' variables
 $failures = 0
 $stdout.sync = true
 $KCODE = 'U' if RUBY_VERSION < '1.9' # as mkxp-z sets it
@@ -38,7 +41,7 @@ end
 
 module Graphics
   class << self
-    attr_accessor :frame_count, :drawn, :show_cursor, :box
+    attr_accessor :frame_count, :drawn, :show_cursor, :box, :smooth_scaling
     def update; @drawn = (@drawn || 0) + 1; @frame_count += 1; end
     def width; 544; end
     def height; 416; end
@@ -81,6 +84,15 @@ class Win32API # mkxp-z's MiniFFI on a phone
   alias_method :Call, :call
 end
 
+# Line 115 of the script in the report of 16/12/2026, and one with a "{" at the end of the pattern
+BRACES = <<'RUBY'
+$agvn_ran = ($agvn_ran || 0) + 1
+$agvn_brace = 'fade {1,20,3,4}' =~ /{(\d+),(\d+),(\d+),(\d+)}/ ? [$1, $4] : nil
+$agvn_open = 'Item {' =~ /(\w+) {/ ? [$1, __LINE__] : nil
+RUBY
+PLAIN = "$agvn_plain = 'a11 {b}'[/a1{2} \\{b/]\n"
+$RGSS_SCRIPTS = [[1, 'Drago Fade Effect Room', '', BRACES.dup], [2, 'Plain', '', PLAIN.dup]] # as mkxp-z decodes them
+
 ORDER.each do |name| # as mkxp-z does: the file's text, evaluated under its name
   src = File.open(File.join(ASSETS, name), 'rb') { |f| f.read }
   src.force_encoding('UTF-8') if src.respond_to?(:force_encoding)
@@ -89,6 +101,21 @@ end
 check 'every script loaded', defined?(AgvnText) && defined?(DL::CFunc) && Graphics.respond_to?(:agvn_fps_update)
 check 'RUBY_VERSION is that of the engine\'s own Ruby', RUBY_VERSION, defined?(Encoding) ? '1.9.2' : '1.8.1'
 check 'the app gave no Windows drive: no folder is made up', ENV['APPDATA'], nil # test-agvn-env.rb has the rest
+check 'the names need no drive', [ENV['USERNAME'], ENV['COMPUTERNAME']], %w[xuser LOCALHOST]
+
+# --- a "{" that repeats nothing in a regular expression --------------------------------------------------------------
+check 'no script ran while Ruby looked at it', $agvn_ran, nil
+$RGSS_SCRIPTS.each { |script| eval(script[3], TOPLEVEL_BINDING, script[1]) } # 1.8.7 alone stops here, SyntaxError
+check 'a "{" that begins a pattern is the character', $agvn_brace, %w[1 4]
+check 'and one that ends it, on the same line', $agvn_open, ['Item', 3]
+check 'a script without one is as it was', [$RGSS_SCRIPTS[1][3], $agvn_plain], [PLAIN, 'a11 {b']
+check 'a pattern made in the game too', 'x{12,3}'[Regexp.new('{(\d+),(\d+)}|{y'), 2], '3'
+check 'and with Regexp.compile\'s options', Regexp.compile('^{A', Regexp::IGNORECASE) =~ '{a', 0
+check 'a wrong pattern is still an error', (Regexp.new('(a') rescue $!.class), RegexpError
+unless defined?(Encoding)
+  log = File.open(ENV['AGVN_RGSS_FILES_LOG'], 'rb') { |f| f.read }
+  check 'tim-tep.txt names the script and its lines', log.include?("script 0 'Drago Fade Effect Room', dòng 2, 3)")
+end
 
 # --- Win32API under any spelling, and none stopping the game ---------------------------------------------------------
 find = Win32API.new('user32', 'FindWindow', 'pp', 'i')
@@ -194,6 +221,9 @@ drawn, counted = Graphics.drawn, Graphics.frame_count
 30.times { Graphics.update }
 check 'fast-forward draws one frame in three, and counts each',
       [Graphics.drawn - drawn, Graphics.frame_count - counted], [10, 30]
+spit('scaling', "\0" * 4) # one byte more than the number of the way to enlarge the picture
+AgvnScaling::EVERY.times { Graphics.update }
+check 'the way picked to enlarge the picture shows', Graphics.smooth_scaling, 3
 
 puts($failures == 0 ? "test-old-preload: ok on Ruby #{THIS_RUBY}" : "test-old-preload: #{$failures} failed")
 exit($failures == 0 ? 0 : 1)

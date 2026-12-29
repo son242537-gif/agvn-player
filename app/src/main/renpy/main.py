@@ -13,6 +13,7 @@
 #     division and dict methods.
 #   - AGVN_RENPY_LIVE2D_MISSING: what the error screen says to a Live2D game, in the app's language.
 #   - AGVN_RENPY_READING, AGVN_RENPY_LANGUAGE: "Chữ và giọng đọc" and a new game's language (agvn_reading.py).
+#   - AGVN_RENPY_SDL3: "1" on Ren'Py 8.6, whose Java classes have other names in the app (agvn_sdl3.py).
 # Live2D is checked as Ren'Py meant, each start time goes into log.txt once, Ren'Py waits for the app to be in
 # front instead of closing (agvn_mobile.py), and scripts an older Ren'Py compiled are used as they are
 # (agvn_rpyc.py), all through ModuleHooks. Then Ren'Py's renpy.py
@@ -116,9 +117,15 @@ def check_live2d(live2d):
     onetime_init = live2d.onetime_init
 
     def checked_init():
-        onetime_init()
+        failure = None
+        try:
+            onetime_init()
+        except Exception as e:  # Ren'Py 8.6 stops there by itself, on the name of the file alone
+            failure = e
         if loaded and not loaded[0]:
             raise Exception(LIVE2D_MISSING)
+        if failure is not None:
+            raise failure
 
     live2d.onetime_init = checked_init
 
@@ -217,6 +224,13 @@ if os.environ.get("AGVN_RENPY_PY2") == "1":
         agvn_py2.install(ModuleHooks.HOOKS)
     except Exception as e:
         print("AGVN: Python 2 support:", e)
+
+if os.environ.get("AGVN_RENPY_SDL3") == "1":
+    try:
+        import agvn_sdl3
+        ModuleHooks.HOOKS["jnius"] = agvn_sdl3.install
+    except Exception as e:
+        print("AGVN: Java classes:", e)
 
 try:  # the game's sound levels in log.txt, and put back to full when "Tự sửa lỗi" asks (agvn_volume.py)
     import agvn_volume
