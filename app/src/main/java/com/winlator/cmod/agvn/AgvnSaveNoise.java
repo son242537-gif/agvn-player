@@ -13,15 +13,20 @@ final class AgvnSaveNoise {
     private static final Pattern FOLDER = Pattern.compile("(?i)(?:(?:code |media |application |(?:gr|graphitedawn|dawn\\w*|d3ds?|dx|gl|gpu)?"
             + "(?:shader)?_?)?caches?|webcache.*|crash(?:es|pad|dumps))");
     private static final Pattern FILE = Pattern.compile("(?i).*\\.(?:log|dmp|upipelinecache|ushaderprecache|dxvk-cache)|output_log\\.txt");
+    private static final Pattern HASH = Pattern.compile("[0-9a-f]{32}");
     /** Of a Unity game's PlayerPrefs: its screen, its quality level (AgvnUnityQuality sets it too), and what it counts for Unity. */
     private static final Pattern VALUE = Pattern.compile(
             "\"(?:Screenmanager |UnitySelectMonitor|UnityGraphicsQuality|unity\\.(?:cloud_userid|player_session)).*");
 
     private AgvnSaveNoise() {}
 
-    /** Also Unity/&lt;id&gt;/Analytics, which Unity writes among a game's saves; a folder a game itself calls so is no noise. */
+    /**
+     * Also Unity/&lt;id&gt;/Analytics, which Unity writes among a game's saves (a folder a game itself calls so is no noise), and
+     * a part of a game that Unity downloaded and keeps under its hash (LocalLow/Unity/&lt;game&gt;/&lt;part&gt;/&lt;hash&gt;/__data).
+     */
     static boolean folder(File dir) {
         if (FOLDER.matcher(dir.getName()).matches()) return true;
+        if (HASH.matcher(dir.getName()).matches() && new File(dir, "__data").isFile()) return true;
         File id = dir.getName().equals("Analytics") ? dir.getParentFile() : null;
         return id != null && id.getParentFile() != null && id.getParentFile().getName().equals("Unity");
     }

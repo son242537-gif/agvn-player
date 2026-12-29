@@ -128,6 +128,17 @@ public class AgvnSaveKeeperTest {
         assertEquals(2, over(places, null));
     }
 
+    /** The app does not know the place of every game's saves and then takes all a player's folders: 125 MB of 260 were these. */
+    @Test
+    public void whatUnityDownloadedForAGameIsInNoCopy() throws Exception {
+        String kept = "AppData/LocalLow/Unity/Studio_Kana/lobby/50ca85c175d028d8b1b025961a30ee8b";
+        saves(new File(profile, kept + "/__data"), "a part of the game");
+        saves(new File(profile, "AppData/LocalLow/Studio/Kana/50ca85c175d028d8b1b025961a30ee8b/1.sav"), "a slot called so");
+        assertEquals(Collections.singletonList("1.sav"), AgvnSaveCopy.files(new AgvnSaveLocations.Location(
+                new File(profile, "AppData/LocalLow"), "profile/AppData/LocalLow", null)).stream().map(File::getName)
+                .collect(java.util.stream.Collectors.toList()));
+    }
+
     /** A backup of the app as it was: "Sao lưu ngay", the one made as a game closed, both without times of their own. */
     @Test
     public void whatAnOldBackupHasIsNotCopiedAgain() throws Exception {
