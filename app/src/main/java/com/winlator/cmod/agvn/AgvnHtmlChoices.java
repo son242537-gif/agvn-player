@@ -1,0 +1,106 @@
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+package com.winlator.cmod.agvn;
+
+import android.app.AlertDialog;
+import android.content.SharedPreferences;
+import android.widget.TextView;
+
+import com.winlator.cmod.R;
+import com.winlator.cmod.core.FileUtils;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+/**
+ * What the app adds to a web game's page that games ran without until now, so that it can be turned off for one game:
+ * "Trang game" in the menu, on a page where one of these applies. What the player picked is kept by the game's address;
+ * until then it depends on the day the game came to the library ({@link #EXTRA}).
+ *
+ * <p>{@link #LAYER}, a TyranoBuilder game: html-recover.js (its picture lost for good: the page is loaded again) and
+ * html-stop.js (an error that stopped it is told). For a game added from now on, and for one whose page has reported an
+ * error nobody caught, from its next start. Never the stand-ins for NW.js: with a require there, one such game took
+ * jQuery for a module and lost it (03/11/2026).
+ */
+final class AgvnHtmlChoices {
+    /** In the extras of a game added since these choices are there: they start turned on for it. */
+    static final String EXTRA = "agvnWebPage", NEW = "1";
+    static final String LAYER = "layer";
+    private static final String FILE = "agvn_web_page";
+
+    private final AgvnHtmlActivity activity;
+    private final SharedPreferences kept;
+    private final String host;
+    private final boolean tyrano;
+
+    /** {@code tyrano}: a TyranoBuilder game in a folder, which gets nothing else of html-compat.js. */
+    AgvnHtmlChoices(AgvnHtmlActivity activity, String host, boolean tyrano) {
+        this.activity = activity;
+        this.host = host;
+        this.tyrano = tyrano;
+        kept = activity.getSharedPreferences(FILE, 0);
+    }
+
+    private boolean on(String what) {
+        String key = what + "." + host;
+        return kept.contains(key) ? kept.getBoolean(key, false) : added();
+    }
+
+    /** True for a game added since {@link #EXTRA}. */
+    private boolean added() {
+        String card = activity.getIntent().getStringExtra("shortcut_path");
+        return card != null && NEW.equals(AgvnHtmlGame.readExtras(new File(card)).get(EXTRA));
+    }
+
+    /** The scripts before the game's own, or null; {@code texts}: what they say, in the app's language. */
+    String scripts(String texts) {
+        if (!tyrano || !on(LAYER)) return null;
+        String recover = FileUtils.readString(activity, "agvn/html-recover.js"), stop = FileUtils.readString(activity, "agvn/html-stop.js");
+        return texts + "window.__agvnStory = true;\nwindow.__agvnText.glReloaded = "
+                + AgvnHtmlKeys.js(activity.getString(R.string.agvn_nc_page_reloaded)) + ";\n" + recover + "\n" + stop + "\n";
+    }
+
+    /** {@code problems} with an ear for an error the game's page did not catch. */
+    Consumer<String> hears(Consumer<String> problems) {
+        if (!tyrano) return problems;
+        return problem -> {
+            if (error(problem) && !kept.contains(LAYER + "." + host)) kept.edit().putBoolean(LAYER + "." + host, true).apply();
+            problems.accept(problem);
+        };
+    }
+
+    /** True for an error of the game's scripts; a sound stopped before it began is none. */
+    static boolean error(String problem) {
+        return problem.startsWith("Uncaught") && !problem.contains("AbortError");
+    }
+
+    /** The menu's row, or 0 when there is nothing to choose. */
+    int label() {
+        return tyrano ? R.string.agvn_nc_page : 0;
+    }
+
+    void open() {
+        List<String> names = new ArrayList<>(), keys = new ArrayList<>();
+        if (tyrano) {
+            names.add(activity.getString(R.string.agvn_nc_page_layer));
+            keys.add(LAYER);
+        }
+        boolean[] now = new boolean[keys.size()];
+        for (int i = 0; i < now.length; i++) now[i] = on(keys.get(i));
+        TextView lost = new TextView(activity);
+        lost.setText(R.string.agvn_nc_reload_detail);
+        int space = Math.round(24 * activity.getResources().getDisplayMetrics().density);
+        lost.setPadding(space, space / 2, space, 0);
+        new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle(R.string.agvn_nc_page)
+                .setMultiChoiceItems(names.toArray(new String[0]), now, (d, i, on) -> now[i] = on)
+                .setView(lost)
+                .setNegativeButton(R.string.agvn_cancel, null)
+                .setPositiveButton(R.string.agvn_nc_reload_yes, (d, w) -> {
+                    SharedPreferences.Editor edit = kept.edit();
+                    for (int i = 0; i < now.length; i++) edit.putBoolean(keys.get(i) + "." + host, now[i]);
+                    edit.apply();
+                    activity.recreate();
+                }).show();
+    }
+}

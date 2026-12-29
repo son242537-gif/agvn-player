@@ -22,4 +22,7 @@
     <string name="agvn_nc_resume_yes">Ituloy</string>
     <string name="agvn_nc_resume_no">Laktawan</string>
     <string name="agvn_nc_resume_failed">Hindi mabalikan kung saan ka huminto. I-load ang sarili mong save.</string>
+    <string name="agvn_nc_page">Page ng game</string>
+    <string name="agvn_nc_page_layer">I-load ulit ang game kapag nawala ang larawan, sabihin kapag huminto ito dahil sa error</string>
+    <string name="agvn_nc_page_reloaded">Binawi ng phone ang graphics memory ng game kaya ni-load ulit ang game.</string>
 </resources>

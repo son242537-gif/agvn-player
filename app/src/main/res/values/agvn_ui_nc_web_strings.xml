@@ -22,4 +22,7 @@
     <string name="agvn_nc_resume_yes">Chơi tiếp</string>
     <string name="agvn_nc_resume_no">Bỏ qua</string>
     <string name="agvn_nc_resume_failed">Không mở lại được chỗ đang dở. Hãy vào game bằng save của bạn.</string>
+    <string name="agvn_nc_page">Trang game</string>
+    <string name="agvn_nc_page_layer">Tự nạp lại khi game mất hình, báo khi game dừng vì lỗi</string>
+    <string name="agvn_nc_page_reloaded">Máy vừa thu hồi bộ nhớ đồ họa của game nên game được nạp lại.</string>
 </resources>

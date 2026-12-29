@@ -58,7 +58,8 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
   const rpg = !!(resolve('/js/rpg_core.js') || resolve('/js/rmmz_core.js'));
   const every = !rpg && !walk(root, 'tyrano', true); // AgvnHtmlPages: each of its pages gets the app's scripts
   const node = every && /"main"\s*:\s*"[^"/]+\.html?"/.test(text('/package.json'));
-  const compat = rpg || node; // a plain web page and a Tyrano game get html-store.js and html-offline.js alone
+  const compat = rpg || node; // a plain web page gets html-store.js and html-offline.js alone
+  const story = !rpg && !!walk(root, 'tyrano', true); // a Tyrano game two more, with AgvnHtmlChoices.LAYER on
   const app = !fs.existsSync(path.join(root, 'package.json')) && fs.existsSync(path.join(root, '../package.json'));
   const told = { standIns: [], missing: [] }; // what "Gửi nhật ký" would have
   const inRoot = p => { // AgvnHtmlFiles.withoutRootName
@@ -165,7 +166,8 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
 
   /** /__agvn/compat.js, as AgvnHtmlActivity.onCreate and AgvnHtmlNode put it together. */
   const scripts = names => names.filter(f => !without.includes(path.basename(f))).map(asset);
-  const script = () => [...scripts((rpg ? [] : ['agvn/html-store.js']).concat('agvn/html-offline.js')), ...(!compat ? [] : [frame(),
+  const script = () => [...scripts((rpg ? [] : ['agvn/html-store.js']).concat('agvn/html-offline.js')),
+    ...(!story ? [] : [frame(), 'window.__agvnStory = true;', ...scripts(['agvn/html-recover.js', 'agvn/html-stop.js'])]), ...(!compat ? [] : [frame(),
     "window.__agvnExe = 'Game.exe';", node ? 'window.__agvnNwjs = true;' : '',
     ...scripts(constant('AgvnHtmlNode', 'SCRIPTS').concat('agvn/html-compat.js'))])].join('\n');
   // AgvnHtmlThreads

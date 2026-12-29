@@ -123,6 +123,17 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
         web.postDelayed(() -> web.evaluateJavascript(AgvnHtmlKeys.press(esc, false), null), 120);
     }
 
+    /** "Trang game" ({@link AgvnHtmlChoices}). */
+    @Override
+    public int settingsLabel() {
+        return activity.choices.label();
+    }
+
+    @Override
+    public void openSettings() {
+        activity.choices.open();
+    }
+
     @Override
     public void showKeyboard() {
         typing.show();

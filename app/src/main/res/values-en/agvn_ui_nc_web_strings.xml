@@ -22,4 +22,7 @@
     <string name="agvn_nc_resume_yes">Continue</string>
     <string name="agvn_nc_resume_no">Skip</string>
     <string name="agvn_nc_resume_failed">Could not go back to where you were. Please load your own save.</string>
+    <string name="agvn_nc_page">Game page</string>
+    <string name="agvn_nc_page_layer">Load the game again when its picture is lost, tell when an error stops it</string>
+    <string name="agvn_nc_page_reloaded">The phone took back the game\'s graphics memory, so the game was loaded again.</string>
 </resources>

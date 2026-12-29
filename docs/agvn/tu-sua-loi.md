@@ -317,6 +317,15 @@ người chơi. Trang bị tắt lúc người chơi đang ở app khác thì ch
 thư viện: khuyên đóng app khác trước, vì chạy bằng Windows còn tốn RAM hơn. "Tắt tự thử" của game tắt luôn việc này. Game
 Tyrano không có `html-compat.js` nên nạp lại mà không thu nhỏ ảnh. Test: `AgvnHtmlReloadTest`.
 
+Game Tyrano dạng thư mục (sau bản 0.1.148, `AgvnHtmlChoices`) có thêm hai phần thuần trình duyệt: `html-recover.js` (mất
+hình quá 5 giây thì nạp lại trang) và `html-stop.js` (lỗi làm game dừng thì báo). Không có `require`, `process`, `nw`: phần
+đó từng làm một game Tyrano mất jQuery.
+
+- Áp cho game thêm từ nay về sau, và cho game đã có mà trang vừa báo một lỗi không ai bắt (`Uncaught …`), từ lần mở sau.
+- Canvas bị mất nhỏ hơn nửa màn hình thì không nạp lại: chữ và ảnh của game nằm ngoài canvas, truyện vẫn đi tiếp.
+- **Đường lùi:** menu ☰ → "Trang game" → bỏ chọn, chỉ cho game đó.
+- Test: `AgvnHtmlChoicesTest`, `tools/agvn/tests/browser/tyrano_cases.js`.
+
 Game web dừng vì lỗi thì có ngay một thanh ở mép trên màn hình game (`AgvnHtmlStop`), chậm nhất 2 giây sau khi trang
 giữ lỗi trong `__agvnFatal`:
 

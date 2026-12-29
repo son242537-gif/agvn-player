@@ -22,4 +22,7 @@
     <string name="agvn_nc_resume_yes">เล่นต่อ</string>
     <string name="agvn_nc_resume_no">ข้าม</string>
     <string name="agvn_nc_resume_failed">กลับไปจุดที่ค้างไว้ไม่ได้ โปรดโหลดเซฟของคุณเอง</string>
+    <string name="agvn_nc_page">หน้าเกม</string>
+    <string name="agvn_nc_page_layer">โหลดเกมใหม่เมื่อภาพหาย และแจ้งเมื่อเกมหยุดเพราะข้อผิดพลาด</string>
+    <string name="agvn_nc_page_reloaded">เครื่องเรียกคืนหน่วยความจำกราฟิกของเกม เกมจึงถูกโหลดใหม่</string>
 </resources>

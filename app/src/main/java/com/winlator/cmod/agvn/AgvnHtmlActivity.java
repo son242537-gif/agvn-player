@@ -50,6 +50,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     /** The page the game starts on, which gets html-compat.js; its other pages: {@link #pages}. */
     private String entry;
     private AgvnHtmlPages pages;
+    /** What of the app's a player can turn off for this game's page. */
+    AgvnHtmlChoices choices;
     /** The header of a game made for several threads. */
     private AgvnHtmlThreads threads;
     /** assets/agvn/html-compat.js; null when unreadable (the game then runs without it). */
@@ -95,7 +97,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
                 AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.STAND_IN, AgvnLightSession.STAND_INS));
         missing = AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.MISSING, AgvnLightSession.LISTED);
         boolean rpgMaker = AgvnHtmlStorePlace.rpgMaker(index);
-        // an NW.js page game (AgvnNwjsGame) gets the stand-ins for require, process and nw too; Tyrano runs as before
+        // an NW.js page game (AgvnNwjsGame) gets the stand-ins for require, process and nw too; Tyrano never does
         boolean electron = AgvnElectronGame.gameDirOf(index) != null; // and an Electron one, for require('electron') too
         boolean nwjs = !rpgMaker && !electron && !new File(root, "tyrano").isDirectory() && AgvnNwjsGame.index(root) != null;
         entry = index.getName();
@@ -114,6 +116,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         boolean again = AgvnHtmlReload.begins(this,
                 AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED));
         if (compatJs != null && again) compatJs = "window.__agvnTextureCap = " + AgvnHtmlReload.CAP + ";\n" + compatJs;
+        choices = new AgvnHtmlChoices(this, host, !rpgMaker && !electron && new File(root, "tyrano").isDirectory());
+        if (compatJs == null) compatJs = choices.scripts(pageTexts()); // a Tyrano game's: two of its scripts, no Node
         String frame = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-frame.js");
         if (frame != null) frameJs = "window.__agvnMaxFps = " + AgvnRefreshCap.pageFps(this) + ";\n" + frame;
         if (compatJs != null && !frameJs.isEmpty()) compatJs = frameJs + "\n" + compatJs; // before the engine's scripts
@@ -157,8 +161,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         } catch (RuntimeException e) {
             android.util.Log.w("AGVN", "no service worker client: " + e);
         }
-        webView.setWebChromeClient(new AgvnHtmlConsole(logs,
-                AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED)));
+        webView.setWebChromeClient(new AgvnHtmlConsole(logs, choices.hears(
+                AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED))));
         if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host, new File(root, AgvnHtmlSaves.FOLDER));
         if (rpgMaker) webView.addJavascriptInterface(new AgvnHtmlSaves(root), AgvnHtmlSaves.NAME); // saves as on a PC
         else webView.addJavascriptInterface(store, AgvnHtmlStore.NAME);

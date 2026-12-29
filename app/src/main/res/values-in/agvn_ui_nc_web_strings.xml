@@ -22,4 +22,7 @@
     <string name="agvn_nc_resume_yes">Lanjutkan</string>
     <string name="agvn_nc_resume_no">Lewati</string>
     <string name="agvn_nc_resume_failed">Tidak bisa kembali ke posisi terakhir. Muat save Anda sendiri.</string>
+    <string name="agvn_nc_page">Halaman game</string>
+    <string name="agvn_nc_page_layer">Muat ulang game saat gambarnya hilang, beri tahu saat game berhenti karena error</string>
+    <string name="agvn_nc_page_reloaded">Ponsel mengambil kembali memori grafis game, jadi game dimuat ulang.</string>
 </resources>

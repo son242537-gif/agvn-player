@@ -22,4 +22,7 @@
     <string name="agvn_nc_resume_yes">继续玩</string>
     <string name="agvn_nc_resume_no">跳过</string>
     <string name="agvn_nc_resume_failed">无法回到上次的位置，请读取你自己的存档。</string>
+    <string name="agvn_nc_page">游戏页面</string>
+    <string name="agvn_nc_page_layer">画面丢失时重新载入游戏，游戏因错误停止时提示</string>
+    <string name="agvn_nc_page_reloaded">手机收回了游戏的图形内存，游戏已重新载入。</string>
 </resources>

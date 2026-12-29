@@ -202,6 +202,7 @@ public final class AgvnGameImporter {
         shortcut.putExtra(EXTRA_TIER, tier.name());
         AgvnReimport.keep(shortcut, old, gave); // the player's settings, over the profile's and the tier's
         if (old.isEmpty()) shortcut.putExtra(AgvnKeyCard.EXTRA, AgvnKeyCard.NEW); // its first play says what to press
+        if (old.isEmpty()) shortcut.putExtra(AgvnHtmlChoices.EXTRA, AgvnHtmlChoices.NEW); // what its page gets, if it is a web game
         if (old.isEmpty()) shortcut.putExtra(EXTRA_TIER_RULES, String.valueOf(DeviceTierManager.getRules(ctx).newest()));
         shortcut.saveData();
         AgvnLibrarySort.added(shortcut, old); // its id, and the day it came to the library
@@ -255,7 +256,7 @@ public final class AgvnGameImporter {
      */
     static final String[] KEPT_EXTRAS = {"uuid", "favorite", "lastRunAt", "customCoverArtPath",
             AgvnHtmlGame.EXTRA_RUNNER, AgvnEasyRpgRtp.EXTRA_DECLINED, AgvnKeyCard.EXTRA,
-            AgvnEasyRpgGame.EXTRA_OWN_BATTLES};
+            AgvnEasyRpgGame.EXTRA_OWN_BATTLES, AgvnHtmlChoices.EXTRA};
 
     private static Map<String, String> keptExtras(Container container, File desktopFile) {
         Map<String, String> kept = new java.util.HashMap<>();
