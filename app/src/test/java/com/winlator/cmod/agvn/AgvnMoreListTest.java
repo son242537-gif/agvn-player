@@ -14,6 +14,7 @@ import android.content.res.Resources;
 
 import com.winlator.cmod.R;
 import com.winlator.cmod.contents.RemoteDriverCatalog;
+import com.winlator.cmod.core.ProtonPackageManager;
 import com.winlator.cmod.ui.settings.DriverOption;
 import com.winlator.cmod.ui.settings.RuntimeSettingsSupportKt;
 import com.winlator.cmod.ui.settings.SettingsCatalog;
@@ -55,6 +56,7 @@ public class AgvnMoreListTest {
     /** Every connection of HttpURLConnection and OkHttp is written down, and goes nowhere. */
     @Before
     public void setUp() throws IOException {
+        ProtonPackageManager.getPackages(); // its client lives on, for other tests too: made now, it is not in the trap
         before = ProxySelector.getDefault();
         ProxySelector.setDefault(new ProxySelector() {
             @Override
