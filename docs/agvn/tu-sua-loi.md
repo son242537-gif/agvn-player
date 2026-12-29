@@ -237,8 +237,8 @@ giữ lỗi trong `__agvnFatal`:
   mở đúng trang của nó. Máy không có, hoặc WebView là của hãng máy, thì mời như trên. Android 8 và 9 được cập nhật tới
   bản 138, vẫn mới hơn mức này.
 - Game NW.js và Electron không có màn lỗi như RPG Maker. `html-stop.js` coi trang là đã dừng khi có lỗi không ai bắt, và
-  suốt khoảng 15 giây trang không nhúc nhích, lại không có gì để xem hoặc vòng vẽ đã chết vì lỗi. Game vẫn chạy sau lỗi
-  thì không hiện gì.
+  suốt khoảng 15 giây trang không nhúc nhích, lại không có gì để xem hoặc vòng vẽ đã chết vì lỗi. `<canvas>` có sẵn
+  trong trang mà chưa script nào vẽ lên cũng là không có gì để xem. Game vẫn chạy sau lỗi thì không hiện gì.
 
 ### Cả hai loại game
 
