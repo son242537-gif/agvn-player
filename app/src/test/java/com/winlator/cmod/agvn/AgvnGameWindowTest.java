@@ -2,6 +2,7 @@
 package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
@@ -92,6 +93,29 @@ public class AgvnGameWindowTest {
         assertEquals("one lock, then every row", 2, rows.split("AHardwareBuffer_lock\\(").length);
         assertTrue(rows.indexOf("AHardwareBuffer_lock(") < rows.indexOf("for (int i = 1; i <= count; i++)"));
         assertTrue(rows.indexOf("memcpy(") < rows.indexOf("AHardwareBuffer_unlock("));
+    }
+
+    /** Wine's DirectDraw draws in an unnamed window inside the game's: the game counted as one that shows nothing. */
+    @Test
+    public void whatIsDrawnInsideTheGamesWindowIsTheGames() {
+        AgvnOwnWindow.reset();
+        Window game = add(window(40, 40, "Game.exe", 640, 480)), drawn = window(41, 0, null, 640, 480);
+        game.addChild(drawn);
+        assertTrue(AgvnOwnWindow.own(drawn));
+        assertTrue(AgvnOwnWindow.own(game));
+        String[] name = {null};
+        Window late = add(new Window(42, null, 0, 0, 640, 480, null) {
+            @Override
+            public String getClassName() {
+                return name[0] != null ? name[0] : "";
+            }
+        });
+        late.attributes.setMapped(true);
+        assertFalse("inside Wine's desktop", AgvnOwnWindow.own(late));
+        name[0] = "Game.exe";
+        assertTrue("named later", AgvnOwnWindow.own(late));
+        assertFalse(AgvnOwnWindow.own(desktop));
+        AgvnOwnWindow.reset();
     }
 
     private static String read(String path) throws Exception {

@@ -76,15 +76,18 @@ public final class AgvnOwnWindow {
 
     /**
      * True for a window of a program that does not start games ({@link AgvnGameWindow#starter}), also one that another
-     * window of the game owns, which is no application window (the forms of a Delphi program). The windows inside one
-     * have no class.
+     * window of the game owns, which is no application window (the forms of a Delphi program). A window inside one has
+     * no class: it is its parent's. Wine draws a DirectDraw game there, which counted as one that shows nothing (a
+     * sample, 30/12/2026).
      */
-    private static boolean own(Window w) {
+    static boolean own(Window w) {
         if (!w.attributes.isMapped() || w.getWidth() <= 1 || w.getHeight() <= 1) return false;
         Known last = known;
         if (last == null || last.window.get() != w) { // not by its id: a program that ended leaves its ids to the next
-            String name = w.getClassName();
-            if (name.isEmpty()) return false;
+            String name = "";
+            for (Window p = w; p != null && name.isEmpty(); p = p.getParent()) name = p.getClassName();
+            // Wine names a window before it shows it: one inside the desktop may still get its name
+            if (name.isEmpty() || !game(name) && w.getClassName().isEmpty()) return false;
             last = know(w, game(name));
         }
         return last.game;
