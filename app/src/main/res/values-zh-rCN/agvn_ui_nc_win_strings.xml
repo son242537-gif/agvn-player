@@ -20,4 +20,7 @@
     <string name="agvn_nc_page_size_message">这台手机的 Android 把内存按 %1$s 一页划分，而应用中运行 Windows 游戏的部分是为 4 KB 页制作的，和大多数手机一样。游戏可能一打开就关闭，或者打不开。如果你在开发者选项中打开过“Boot with 16KB page size”，请关闭它再打开游戏。如果游戏支持“轻量运行”，请选择那种方式。</string>
     <string name="agvn_nc_fix_vkd3d">开启应用的 DirectX 12 部分（VKD3D）</string>
     <string name="agvn_nc_help_vkd3d">游戏尝试使用 DirectX 12，很快就关闭了。这一部分让游戏能在手机上用 DirectX 12 绘制，但更吃性能。有些本来能用其他方式绘制的游戏反而会因此关闭：如果没有改善，请恢复原样。</string>
+    <string name="agvn_nc_fix_ddraw_2d">用另一种方式绘制老 2D 游戏（cnc-ddraw）</string>
+    <string name="agvn_nc_fix_ddraw_3d">用另一种方式绘制老 3D 游戏（D7VK）</string>
+    <string name="agvn_nc_help_ddraw">老游戏使用 DirectDraw，这是 DirectX 8 之前的绘制方式。应用里有两个部分可以代替它绘制：一个适合 2D 游戏，一个适合 3D 游戏。换一个试试可能解决黑屏或画面错误；如果没有改善，请恢复原样。</string>
 </resources>

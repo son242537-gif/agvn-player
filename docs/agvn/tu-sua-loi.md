@@ -3985,6 +3985,9 @@ Báo cáo thứ hai của game SRPG Studio, ngày 05–06/11/2026 (POCO, app 0.1
     - `ddraw.dll` cũng vậy (sau bản 0.1.148): mục "DDraw Wrapper" (cnc-ddraw, dd7to9, D7VK) là một phần của bộ. Cài đặt
       ghi "none" hay "wined3d", còn lúc mở game app tìm chữ "None", nên game DirectDraw không dùng wrapper mở sau một
       game có wrapper vẫn chạy `ddraw.dll` của game kia.
+    - Game 32-bit chỉ vẽ bằng DirectDraw (nạp `ddraw`, không nạp Direct3D 8 trở lên hay OpenGL, không có `ddraw.dll`
+      riêng) mà người chơi báo đen màn, sai hình hay nhấp nháy: "Tự sửa lỗi" cho thử cnc-ddraw rồi D7VK
+      (`AgvnDirectDraw`, sau bản 0.1.148).
     - cnc-ddraw đọc `ddraw.ini` cạnh DLL của nó (bản của app: `C:\windows\syswow64\ddraw.ini`; game có cnc-ddraw riêng:
       tệp của game). App không đặt `CNC_DDRAW_CONFIG_FILE` nữa: trước đây biến này chỉ có ở lần mở phải giải nén bộ.
     - Container đã có bộ DXVK từ bản cũ được giải nén lại một lần ở lần mở game đầu tiên trên bản này.

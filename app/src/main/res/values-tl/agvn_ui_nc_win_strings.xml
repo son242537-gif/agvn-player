@@ -20,4 +20,7 @@
     <string name="agvn_nc_page_size_message">Hinahati ng Android sa phone na ito ang memory sa mga page na %1$s, pero ang bahagi ng app na nagpapatakbo ng mga Windows game ay ginawa para sa 4 KB na page, gaya ng sa karamihan ng phone. Maaaring magsara agad ang game o hindi mabuksan. Kung binuksan mo ang “Boot with 16KB page size” sa Developer options, i-off ito at buksan ulit ang game. Kung may “Magaang Takbo” ang game, iyon ang piliin.</string>
     <string name="agvn_nc_fix_vkd3d">I-on ang DirectX 12 na bahagi ng app (VKD3D)</string>
     <string name="agvn_nc_help_vkd3d">Sinubukan ng game ang DirectX 12 at maagang nagsara. Sa bahaging ito, makakaguhit ang game gamit ang DirectX 12 sa phone, pero mas mabigat ito. May ilang game na kaya namang gumuhit sa ibang paraan na nagsasara dahil dito: kung hindi nakatulong, ibalik sa dati.</string>
+    <string name="agvn_nc_fix_ddraw_2d">Iguhit sa ibang paraan ang lumang 2D game (cnc-ddraw)</string>
+    <string name="agvn_nc_fix_ddraw_3d">Iguhit sa ibang paraan ang lumang 3D game (D7VK)</string>
+    <string name="agvn_nc_help_ddraw">Gumagamit ang mga lumang game ng DirectDraw, paraan ng pagguhit bago pa ang DirectX 8. May dalawang bahagi ang app na puwedeng gumuhit kapalit nito: isa para sa 2D game, isa para sa 3D game. Maaaring maayos nito ang itim na screen o maling larawan; kung hindi nakatulong, ibalik sa dati.</string>
 </resources>
