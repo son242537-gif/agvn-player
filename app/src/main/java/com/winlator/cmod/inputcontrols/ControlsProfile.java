@@ -227,7 +227,10 @@ public class ControlsProfile implements Comparable<ControlsProfile> {
         if (!file.isFile()) return;
 
         try {
-            JSONObject profileJSONObject = new JSONObject(FileUtils.readString(file));
+            // AGVN: a control this app does not know closed the game, or left out all those after it
+            String known = com.winlator.cmod.agvn.AgvnKeySetCheck.known(FileUtils.readString(file));
+            if (known == null) return;
+            JSONObject profileJSONObject = new JSONObject(known);
             if (profileJSONObject.has("themeColor")) themeColor = profileJSONObject.getInt("themeColor");
             JSONArray elementsJSONArray = profileJSONObject.getJSONArray("elements");
             for (int i = 0; i < elementsJSONArray.length(); i++) {
