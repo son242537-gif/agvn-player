@@ -14,4 +14,8 @@
     <string name="agvn_nc_log_help">Need more help? Go to agvn.io: it has guides and a way to message support.</string>
     <string name="agvn_nc_fix_emulator_fexcore">Run the game\'s 32-bit part with FEXCore instead of WOWBox64</string>
     <string name="agvn_nc_black_fexcore_detail">The game has run for %1$d seconds without showing anything. It may have crashed without being able to close. Emulating its 32-bit part in another way may get it running. You can undo this in \"Auto Fix\" if it doesn\'t help.</string>
+    <string name="agvn_nc_auto_off">Turn off automatic tries</string>
+    <string name="agvn_nc_auto_on">Turn on automatic tries</string>
+    <string name="agvn_nc_auto_is_off">Off: the app will no longer reopen this game or try fixes on its own.</string>
+    <string name="agvn_nc_auto_is_on">On: when this game does not run, the app will reopen it or try a fix on its own.</string>
 </resources>

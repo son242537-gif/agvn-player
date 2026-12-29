@@ -468,6 +468,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         }
         com.winlator.cmod.agvn.AgvnControls.applyDefault(this, shortcut);
         com.winlator.cmod.agvn.AgvnQuality.upgrade(shortcut);
+        com.winlator.cmod.agvn.AgvnAutoStart.atLaunch(this, shortcut); // AGVN: what the app starts or tries by itself
 
         taskAffinityMask = (short) ProcessHelper.getAffinityMask(container.getCPUList(true));
         taskAffinityMaskWoW64 = (short) ProcessHelper.getAffinityMask(container.getCPUListWoW64(true));

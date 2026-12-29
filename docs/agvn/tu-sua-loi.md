@@ -25,6 +25,23 @@ bản 0.1.17 tính lần dài 88 giây là chạy tốt, nên quên các cách v
 
 Thư viện và Big Picture đều hỏi, tùy màn hình nào đang mở: hộp hỏi chỉ hiện ở màn hình đang ở trên cùng.
 
+## Khi nào app tự làm, không hỏi (từ 29/12/2026, `AgvnAutoStart`)
+
+Vài chỗ trong app tự mở lại game Windows khi game không lên. Mỗi chỗ tự quyết thì game có thể bị đóng mở mãi, hoặc một
+lần mở đổi hai thứ và không ai biết thứ nào giúp. Nên tất cả đi qua một cửa, theo một luật:
+
+- **Mỗi lần bấm "Chơi", app tự mở lại nhiều nhất một lần.** Lần mở do app tự làm mà vẫn hỏng thì app dừng ở đó, để người
+  chơi quyết. "Mở lại game ngay" là người chơi bấm, tính như một lần bấm "Chơi".
+- **Thứ tự cố định:** Wine treo lúc mở (`AgvnSilentStart`: mở lại không có "Tra tệp nhanh"), rồi driver OpenGL không mở
+  được GPU (`AgvnOpenGlCheck`: mở lại qua Vulkan).
+- **Ghi lại trước khi đóng game:** lần mở sau đổi gì thì app ghi trước, nên dù app không được tự mở lại, lần bấm "Chơi" kế
+  tiếp vẫn chạy theo cách mới.
+- **Tắt được cho từng game:** "Tự sửa lỗi" của game (menu ⋮ ở thư viện, hay "🩺 Tự sửa" trong game) có nút "Tắt tự thử".
+  Tắt rồi thì nút đó thành "Bật tự thử" (extra `agvnAutoStart=0` của game; thêm lại game vẫn giữ).
+
+`su-kien.txt` của lần mở do app tự làm có dòng "Lần mở này do app tự mở lại, không phải người chơi bấm". Test:
+`AgvnAutoStartTest`.
+
 ## Lỗi app nhận ra (`assets/agvn/game-problems.json`)
 
 ### Game Windows
@@ -5250,7 +5267,9 @@ Báo cáo ngày 27/11/2026: Kim Dung Quần Hiệp Truyện 5 (RPG Maker chạy 
   - Khi dòng `failed to load driver: kgsl` có trong nhật ký Wine, app ghi nhớ cho máy đó (theo bản app) rằng freedreno
     không mở được GPU (`AgvnOpenGlCheck.freedrenoFailed`). Từ đó mọi game trên máy chạy OpenGL qua Vulkan bằng Zink
     (`GALLIUM_DRIVER=zink`, `MESA_LOADER_DRIVER_OVERRIDE=zink`), như trên các driver khác.
-  - Lần game tắt vì lỗi này (tắt trong vòng một phút), app tự mở lại game ngay, lần này với Zink, không hỏi.
+  - Lần game tắt vì lỗi này (tắt trong vòng một phút), app tự mở lại game ngay, lần này với Zink, không hỏi. Từ
+    29/12/2026 theo luật chung ở mục "Khi nào app tự làm" (nhiều nhất một lần cho mỗi lần bấm "Chơi", tắt được cho từng
+    game); không được tự mở lại thì lần bấm "Chơi" sau vẫn chạy bằng Zink.
   - Không bật theo tên GPU: Adreno nào mà freedreno mở được thì vẫn dùng freedreno như cũ. Bản app mới có thể mang Mesa
     nhận ra GPU, nên mỗi bản app thử lại freedreno một lần.
   - `su-kien.txt` ghi lý do: "OpenGL chạy qua Vulkan (Zink): driver OpenGL freedreno không mở được GPU của máy này".
@@ -6113,6 +6132,8 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - Chỉ khi chắc là treo: lần mở đó có `libagvnfastdir.so`, esync đang bật (`WINEESYNC=1`), wineserver của bản Wine đó có
     dòng "esync: up and running" để ghi (Proton 9 và Proton 10 của app đều có), và Wine chưa mở cửa sổ nào. Lúc game bị
     tạm dừng hoặc người chơi đang ở app khác không tính vào 30 giây.
+  - Theo luật chung ở mục "Khi nào app tự làm": nhiều nhất một lần cho mỗi lần bấm "Chơi", và người chơi tắt được cho
+    từng game. Không được tự mở lại thì app chỉ ghi lại: lần bấm "Chơi" sau mở không có thư viện.
   - Lần mở lại lên hình: cả máy mở game không có thư viện từ đó (`agvn_fastdir_off_phone`, mục 0.1.139 bên dưới). Chưa
     lên hình thì chưa nhớ gì cho máy; lần mở kế vẫn không có thư viện, phòng khi người chơi thoát sớm
     (`agvnSafeStart=silent`).

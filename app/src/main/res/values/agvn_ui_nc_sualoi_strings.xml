@@ -14,4 +14,8 @@
     <string name="agvn_nc_log_help">Cần giúp thêm, bạn vào agvn.io: có hướng dẫn và chỗ nhắn hỗ trợ.</string>
     <string name="agvn_nc_fix_emulator_fexcore">Chạy phần 32-bit của game bằng FEXCore thay WOWBox64</string>
     <string name="agvn_nc_black_fexcore_detail">Game đã chạy %1$d giây mà chưa hiện hình. Có thể game đã gặp lỗi mà không tự tắt được. Đổi cách giả lập 32-bit có thể giúp game chạy. Bạn bỏ được trong \"Tự sửa lỗi\" nếu không đỡ.</string>
+    <string name="agvn_nc_auto_off">Tắt tự thử</string>
+    <string name="agvn_nc_auto_on">Bật tự thử</string>
+    <string name="agvn_nc_auto_is_off">Đã tắt: app sẽ không tự mở lại game này hay tự thử cách sửa nữa.</string>
+    <string name="agvn_nc_auto_is_on">Đã bật: khi game này không chạy được, app sẽ tự mở lại hoặc tự thử cách sửa.</string>
 </resources>

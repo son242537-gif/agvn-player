@@ -14,4 +14,8 @@
     <string name="agvn_nc_log_help">Kailangan pa ng tulong? Pumunta sa agvn.io: may mga gabay at paraan para ma-message ang support.</string>
     <string name="agvn_nc_fix_emulator_fexcore">Patakbuhin ang 32-bit na bahagi ng game gamit ang FEXCore sa halip na WOWBox64</string>
     <string name="agvn_nc_black_fexcore_detail">%1$d segundo nang tumatakbo ang game pero wala pang lumalabas. Baka nagka-error ang game pero hindi ito makapagsara nang mag-isa. Puwedeng gumana ang game kapag pinalitan ang paraan ng 32-bit emulation. Puwede mo itong alisin sa \"Kusang Ayos\" kung hindi nakatulong.</string>
+    <string name="agvn_nc_auto_off">I-off ang kusang pagsubok</string>
+    <string name="agvn_nc_auto_on">I-on ang kusang pagsubok</string>
+    <string name="agvn_nc_auto_is_off">Naka-off: hindi na kusang bubuksan ulit ng app ang game na ito o susubok ng pag-aayos.</string>
+    <string name="agvn_nc_auto_is_on">Naka-on: kapag hindi gumana ang game na ito, kusa itong bubuksan ulit ng app o susubok ng pag-aayos.</string>
 </resources>

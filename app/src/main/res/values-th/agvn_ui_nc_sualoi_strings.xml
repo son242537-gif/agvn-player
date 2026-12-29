@@ -14,4 +14,8 @@
     <string name="agvn_nc_log_help">หากต้องการความช่วยเหลือเพิ่ม เข้าไปที่ agvn.io มีคู่มือและช่องทางติดต่อทีมช่วยเหลือ</string>
     <string name="agvn_nc_fix_emulator_fexcore">รันส่วน 32-bit ของเกมด้วย FEXCore แทน WOWBox64</string>
     <string name="agvn_nc_black_fexcore_detail">เกมรันมา %1$d วินาทีแล้วแต่ยังไม่ขึ้นภาพ เกมอาจเกิดข้อผิดพลาดแต่ปิดตัวเองไม่ได้ การเปลี่ยนวิธีจำลอง 32-bit อาจทำให้เกมรันได้ ถ้าไม่ช่วย คุณยกเลิกได้ใน \"แก้ปัญหาอัตโนมัติ\"</string>
+    <string name="agvn_nc_auto_off">ปิดการลองอัตโนมัติ</string>
+    <string name="agvn_nc_auto_on">เปิดการลองอัตโนมัติ</string>
+    <string name="agvn_nc_auto_is_off">ปิดแล้ว: แอปจะไม่เปิดเกมนี้ใหม่หรือลองวิธีแก้เองอีก</string>
+    <string name="agvn_nc_auto_is_on">เปิดแล้ว: เมื่อเกมนี้รันไม่ได้ แอปจะเปิดเกมใหม่หรือลองวิธีแก้เอง</string>
 </resources>

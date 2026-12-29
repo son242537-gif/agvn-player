@@ -55,6 +55,7 @@ public final class AgvnRepairDialog {
         List<AgvnProblemCatalog.Problem> problems = reported(a);
         String[] titles = new String[problems.size()];
         for (int i = 0; i < titles.length; i++) titles[i] = problems.get(i).title;
+        boolean auto = AgvnAutoStart.on(s);
         new AlertDialog.Builder(a)
                 .setTitle(R.string.agvn_repair_pick)
                 .setItems(titles, (d, which) -> {
@@ -65,6 +66,8 @@ public final class AgvnRepairDialog {
                     AgvnProblemCatalog.Finding f = AgvnDoctor.catalog(a).finding(id, AgvnGodotGame.params(s));
                     if (f != null) plan(a, s, f, restartGame);
                 })
+                .setNeutralButton(auto ? R.string.agvn_nc_auto_off : R.string.agvn_nc_auto_on,
+                        (d, w) -> AgvnAutoStart.set(a, s, !auto))
                 .setNegativeButton(R.string.agvn_doctor_later, null)
                 .show();
     }
