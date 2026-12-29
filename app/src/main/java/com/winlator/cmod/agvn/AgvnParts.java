@@ -109,8 +109,11 @@ final class AgvnParts {
     static final Part SAREK = new Part("DXVK Sarek 1.15", "agvn/dxvk-sarek-1.15.0.wcp", 0, "", false);
     /** A graphics driver ({@link AgvnDriverParts}), not published yet: scripts/agvn/turnip makes it and prints both values. */
     static final Part TURNIP_26_3 = new Part("Turnip 26.3.4", "agvn/turnip-26.3.4.zip", 0, "", false);
+    /** The pair for Proton 11 ({@link AgvnDxvk3}), not published yet: made by the same script as {@link #SAREK}. */
+    static final Part DXVK3 = new Part("DXVK 3.2.1", "agvn/dxvk-3.2.1.wcp", 0, "", false);
+    static final Part VKD3D3 = new Part("VKD3D 3.2", "agvn/vkd3d-proton-3.2.wcp", 0, "", false);
     static final Part[] ALL = {PROTON10, PROTON11, MONO, MUSIC, PREFIX_X86_64, SAREK, RENPY86, AgvnNewParts.PROTON10_21,
-            AgvnNewParts.PROTON11_21, AgvnNewParts.MONO_10_4_1, AgvnNewParts.FEXCORE_2611, TURNIP_26_3};
+            AgvnNewParts.PROTON11_21, AgvnNewParts.MONO_10_4_1, AgvnNewParts.FEXCORE_2611, TURNIP_26_3, DXVK3, VKD3D3};
     /** A download not gone on with for this long gives its room back. */
     static final long STALE_MS = 7L * 24 * 60 * 60 * 1000;
 

@@ -25,7 +25,7 @@ final class AgvnFixHelp {
     /** Pure: the text for fix {@code id}, 0 for one whose own words say it all ("Gửi nhật ký"). */
     static int text(String id) {
         switch (id) {
-            case "dxvk-other": case "dxvk-old": case "dxvk-arm64ec": case "dxvk-back": case "dxvk-sarek":
+            case "dxvk-other": case "dxvk-old": case "dxvk-arm64ec": case "dxvk-back": case "dxvk-sarek": case AgvnDxvk3.ID:
                 return R.string.agvn_nc_help_dxvk;
             case "wined3d":
                 return R.string.agvn_nc_help_wined3d;

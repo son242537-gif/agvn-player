@@ -580,6 +580,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         this.dxwrapperConfig = DXVKConfigDialog.parseConfig(dxwrapperConfig);
         com.winlator.cmod.agvn.AgvnSarek.atLaunch(shortcut, contentsManager, this.dxwrapperConfig); // AGVN: no Sarek is bundled
         com.winlator.cmod.agvn.AgvnVkd3d.atLaunch(shortcut, dxwrapper, this.dxwrapperConfig); // AGVN: a DirectX 12-only game gets VKD3D
+        com.winlator.cmod.agvn.AgvnDxvk3.atLaunch(this, shortcut, container, contentsManager, this.dxwrapperConfig, this.graphicsDriverConfig); // AGVN: only on Proton 11
 
         if (!wineInfo.isWin64()) {
             onExtractFileListener = (file, size) -> {

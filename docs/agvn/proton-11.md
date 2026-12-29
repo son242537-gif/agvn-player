@@ -143,3 +143,33 @@ Cần một game đang ở Proton 10 mà phim vẫn lỗi, hoặc một game Kir
   lỗi có `wine-new`, ở "Không có tiếng" và ở "Chữ lỗi", luôn đứng sau các cách sửa không tốn gì (test giữ thứ tự này).
 - `AgvnWineBuild`: nhiều bản dựng của Proton 10 hay 11 trên một máy, nơi quay về và số bản đã thử.
 - `app/agvn-wine.gradle`: `downloadWine11` (không bản dựng nào phụ thuộc vào nó).
+
+## DXVK 3 và VKD3D 3 chỉ đi với Proton 11 (29/12/2026, gói chưa đăng)
+
+DXVK 3 đòi Wine 10.1 và driver có Vulkan 1.4. Trên Proton 9 nó văng ngay (thiếu `D3DKMTOpenResource2` của `gdi32`), Proton 10
+là Wine 10.0. Nên cặp này bị khóa ở hai nơi (`AgvnDxvk3`):
+
+- **Lúc mời:** "Tự sửa lỗi" chỉ hiện "Đổi sang DXVK 3.2.1" cho game ở Proton 11, driver có Vulkan 1.4 và đủ
+  `VK_EXT_robustness2`, `VK_EXT_transform_feedback`, `VK_EXT_depth_clip_enable`, và cho lỗi mà đổi DXVK có thể chữa. Khi hai gói
+  chưa đăng thì không hiện ở đâu.
+- **Mỗi lần mở:** game đã đặt bản này mà sang Wine khác, đổi driver, hoặc gói bị gỡ thì lần mở đó dùng lại DXVK 2.3.1 và VKD3D
+  2.14.1. DXVK 3 người chơi tự cài (tên khác) thì app không động tới.
+
+Game chỉ có DirectX 11 trở xuống tải một gói; game DirectX 12 tải thêm VKD3D 3.2. Không hơn thì "Tự sửa lỗi" đưa nút về 2.3.1
+lên đầu. Lớp trung gian (wrapper) bình thường báo Vulkan 1.3 cho game; ở bản này app bảo nó báo 1.4. Theo mã nguồn thì nó
+nhận số nào cũng được và chuyển phần còn lại từ driver, nhưng **chưa ai thử**: máy đầu tiên báo "No adapters found" thì tìm
+ở đó trước. DXVK 3.2.1 có sẵn cách tránh lỗi văng của Turnip cũ với nhiều game Unity; Turnip 26.3 thì đã sửa.
+
+Làm gói rồi đăng:
+
+1. `python scripts/agvn/dxvk/make-dxvk-part.py dxvk3` (tải 19 MB từ `doitsujin/dxvk`) và
+   `python scripts/agvn/dxvk/make-dxvk-part.py vkd3d3` (6 MB từ `HansKristian-Work/vkd3d-proton`, cần `pip install zstandard`).
+   Script so SHA-256 với `pins.txt`, ra `dxvk-3.2.1.wcp` và `vkd3d-proton-3.2.wcp` trong `app/agvn-downloads`, in dung lượng
+   và SHA-256 của gói.
+2. Thử trên một máy Snapdragon có Vulkan 1.4 trước khi đăng: cài hai gói bằng "Tải thêm" → "Gói trên máy", một game Unity, một
+   game Unreal và một game DirectX 12 ở Proton 11. Chuyển một game về Proton 9 rồi mở: `adb logcat -s AGVN` phải có
+   "DXVK 3 needs Proton 11".
+3. `gh release upload thanh-phan-1 app\agvn-downloads\dxvk-3.2.1.wcp app\agvn-downloads\vkd3d-proton-3.2.wcp --repo son242537-gif/agvn-player`
+4. Ghi dung lượng và SHA-256 vào `AgvnParts.DXVK3` và `AgvnParts.VKD3D3`. Cả hai phải có thì app mới mời.
+
+Test: `AgvnDxvk3Test`, `tools/agvn/tests/test_dxvk_part.py`.

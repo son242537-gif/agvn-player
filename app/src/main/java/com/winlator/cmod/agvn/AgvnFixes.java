@@ -41,7 +41,8 @@ final class AgvnFixes {
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
             AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX, AgvnLargeAddress.LESS,
             AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH, AgvnTurnipChips.HINT, AgvnSmcFix.OFF, AgvnSmcFix.FULL,
-            "unity-gfx-direct", AgvnFexNew.FIX, AgvnMemoryType.FIX_OPAQUE, AgvnMemoryType.FIX_AHB, AgvnSarek.ID, AgvnDriverFix.ID);
+            "unity-gfx-direct", AgvnFexNew.FIX, AgvnMemoryType.FIX_OPAQUE, AgvnMemoryType.FIX_AHB, AgvnSarek.ID, AgvnDriverFix.ID,
+            AgvnDxvk3.ID);
     /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
     static final List<String> TO_LIGHT = Arrays.asList(
             "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);
@@ -89,6 +90,7 @@ final class AgvnFixes {
         // entry ran well with them, else before "send-logs"
         boolean windows = !AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER));
         if (windows) AgvnDriverFix.offer(a, s, finding, tried, fixes); // a driver to download, or the way back from one
+        if (windows) AgvnDxvk3.offer(a, s, finding, tried, fixes); // DXVK 3 for a game on Proton 11, or the way back from it
         if (windows) AgvnWineBuild.offer(a, s, finding, fixes); // a newer build of the Proton 10 or 11 it runs on
         Fix twin = windows && !fixes.isEmpty() && !tried.contains(AgvnGameTwin.FIX) && changesSettings(finding.fixes())
                 ? AgvnGameTwin.fix(a, s) : null;

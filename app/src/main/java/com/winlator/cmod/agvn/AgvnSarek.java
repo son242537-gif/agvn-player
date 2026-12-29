@@ -80,7 +80,7 @@ public final class AgvnSarek {
             return;
         }
         new Thread(() -> {
-            boolean had = !AgvnFixes.dxvk(s) || installed(a); // a game that draws another way needs none
+            boolean had = !AgvnFixes.dxvk(s) || installed(a, "dxvk-" + VERSION); // a game that draws another way needs none
             AlertDialog[] box = {null};
             if (!had) a.runOnUiThread(() -> {
                 if (a.isFinishing() || a.isDestroyed()) return;
@@ -88,7 +88,7 @@ public final class AgvnSarek {
             });
             boolean fetched = had || AgvnParts.SAREK.published()
                     && AgvnPartDialog.await(a, AgvnParts.SAREK, UNPACKED_BYTES);
-            boolean there = had || fetched && install(a);
+            boolean there = had || fetched && install(a, AgvnParts.SAREK, "dxvk-", VERSION);
             a.runOnUiThread(() -> {
                 try {
                     if (box[0] != null && box[0].isShowing()) box[0].dismiss();
@@ -106,37 +106,38 @@ public final class AgvnSarek {
         }, "AgvnSarek").start();
     }
 
-    private static boolean installed(Context ctx) {
+    /** Whether the DXVK or VKD3D {@code entry} ("dxvk-1.15.0-sarek") is on this phone. */
+    static boolean installed(Context ctx, String entry) {
         ContentsManager contents = new ContentsManager(ctx);
         contents.syncContents();
-        return contents.getProfileByEntryName("dxvk-" + VERSION) != null; // as a start looks for it
+        return contents.getProfileByEntryName(entry) != null; // as a start looks for it
     }
 
-    /** Unpacks the downloaded package to where ContentsManager keeps a DXVK the player installs. */
-    private static synchronized boolean install(Context ctx) {
+    /** Unpacks the downloaded {@code part} to where ContentsManager keeps a DXVK or VKD3D the player installs. */
+    static synchronized boolean install(Context ctx, AgvnParts.Part part, String type, String version) {
         ContentsManager.cleanTmpDir(ctx);
         File tmp = ContentsManager.getTmpDir(ctx);
         ContentsManager contents = new ContentsManager(ctx);
-        ContentProfile profile = AgvnParts.extract(ctx, AgvnParts.SAREK, TarCompressorUtils.Type.XZ, tmp, null)
+        ContentProfile profile = AgvnParts.extract(ctx, part, TarCompressorUtils.Type.XZ, tmp, null)
                 ? contents.readProfile(new File(tmp, "profile.json")) : null;
-        if (profile == null || !VERSION.equals(profile.verName)) {
-            Log.w("AGVN", "DXVK Sarek not installed: " + (profile == null ? "not unpacked" : profile.verName));
+        if (profile == null || !version.equals(profile.verName)) {
+            Log.w("AGVN", type + version + " not installed: " + (profile == null ? "not unpacked" : profile.verName));
             ContentsManager.cleanTmpDir(ctx);
             return false;
         }
         contents.finishInstallContent(profile, new ContentsManager.OnInstallFinishedCallback() {
             @Override
             public void onFailed(ContentsManager.InstallFailedReason reason, Exception e) {
-                Log.w("AGVN", "DXVK Sarek not installed: " + reason, e);
+                Log.w("AGVN", type + version + " not installed: " + reason, e);
             }
 
             @Override
             public void onSucceed(ContentProfile p) {
-                Log.i("AGVN", "DXVK Sarek installed");
+                Log.i("AGVN", type + version + " installed");
             }
         });
-        boolean there = installed(ctx);
-        if (there) AgvnParts.unpacked(ctx, AgvnParts.SAREK);
+        boolean there = installed(ctx, type + version);
+        if (there) AgvnParts.unpacked(ctx, part);
         return there;
     }
 }

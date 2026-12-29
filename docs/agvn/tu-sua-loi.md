@@ -290,6 +290,9 @@ và máy có Vulkan dưới 1.3: khi hết RAM hay hết bộ nhớ đồ họa,
 chơi báo đen màn. Bấm nút thì lần mở đó app hỏi tải rồi cài; không tải thì game chạy 1.10.3 như cũ và nút vẫn còn. **Nút
 chưa hiện ở bản nào**, vì gói tải thêm chưa đăng: xem "DXVK-Sarek cho máy Mali" trong `hieu-nang-moi-may.md`.
 
+"Đổi sang DXVK 3.2.1" (`dxvk-3`, từ 29/12/2026, cũng chờ đăng gói) chỉ hiện cho game ở Proton 11 trên driver có Vulkan 1.4; game
+rời Proton 11 thì tự về DXVK 2.3.1. Vì sao và cách đăng: "DXVK 3 và VKD3D 3 chỉ đi với Proton 11" trong `proton-11.md`.
+
 Wrapper Vulkan đi kèm app (`libvulkan_wrapper.so`, hàm `wrapper_CreateShaderModule`) chỉ sửa shader khi GPU là Mali
 (driver ARM). Nó chép shader ra rồi chạy hai bước: đổi `OpConstantComposite` thành `OpSpecConstantComposite`, và bỏ
 `ClipDistance`/`CullDistance`. Mỗi bước có một công tắc (`WRAPPER_NO_PATCH_OPCONSTCOMP`,

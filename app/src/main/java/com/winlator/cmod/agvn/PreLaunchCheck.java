@@ -39,7 +39,8 @@ public final class PreLaunchCheck {
                     AgvnEasyRpgRtp.prepare(activity, shortcut, runner, () -> checks(activity, shortcut, runner, start)));
         };
         AgvnWine10Fix.prepare(activity, shortcut, () -> AgvnWine11Fix.prepare(activity, shortcut,
-                () -> AgvnFexNew.prepare(activity, shortcut, () -> AgvnSarek.prepare(activity, shortcut, checks))));
+                () -> AgvnFexNew.prepare(activity, shortcut, () -> AgvnDxvk3.prepare(activity, shortcut,
+                        () -> AgvnSarek.prepare(activity, shortcut, checks)))));
     }
 
     private static void checks(Activity activity, Shortcut shortcut, String runner, Runnable launch) {

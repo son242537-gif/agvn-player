@@ -203,6 +203,9 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
     `thiet-bi.txt` ghi driver mới là `ok`. Vào "Tự sửa lỗi" lần nữa: cách đầu là "Quay về driver đồ họa trước", bấm một lần là
     game chạy driver cũ. Game khác không đổi driver. Gói có OpenGL đi kèm: một game OpenGL (Godot 3) ở driver đó, `su-kien.txt`
     có "OpenGL: freedreno đi cùng driver …"; mở xen kẽ với một game OpenGL ở driver cũ, cả hai đều có hình. Bảng 20 loại game: "Driver đồ họa tải thêm" ở `hieu-nang-moi-may.md`.
+15. DXVK 3 (chỉ khi hai gói đã đăng, máy Snapdragon có Vulkan 1.4): game Unity ở Proton 11 → "Tự sửa lỗi" → đen màn, có
+    "Đổi sang DXVK 3.2.1", tải và cài được, game có hình. Game DirectX 12: tải thêm VKD3D 3.2. Chuyển game về Proton 9: vẫn mở
+    được, bằng DXVK 2.3.1. Cùng game đó ở Proton 9 hay 10 thì nút không hiện.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 
