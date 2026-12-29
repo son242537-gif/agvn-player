@@ -197,7 +197,7 @@ và Android báo `INSTALL_FAILED_UPDATE_INCOMPATIBLE` khi cài đè. Chạy mộ
 ## Mỗi tuần: ca hỗ trợ trên 1.000 lượt tải
 
 Để thấy bản mới có làm khách đỡ hỏng hay không. Xuất sổ ca hỗ trợ ra tệp CSV có ba cột "ngày", "bản", "nhóm" (thêm "xong"
-cũng được), để ngoài kho mã vì đó là chuyện của khách, rồi chạy:
+cũng được), để ngoài kho mã vì đó là chuyện của khách. Excel thì lưu kiểu "CSV UTF-8". Rồi chạy:
 
 ```powershell
 python .\tools\agvn\bang-do.py C:\AGVN\ca-ho-tro.csv

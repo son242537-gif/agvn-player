@@ -66,6 +66,13 @@ class TheTable(unittest.TestCase):
         code, said = self.run_it("2026-12-22")
         self.assertEqual(1, code)
         self.assertIn("Dòng 2", said)
+        for kind in ("cp1252", "utf-16"):  # what Excel writes as plain "CSV" and as "Unicode Text"
+            with open(self.cases, "wb") as f:
+                f.write("ngày,bản,nhóm\n20/12/2026,0.1.147,Màn đen\n".encode(kind, "replace"))
+            code, said = self.run_it("2026-12-22")
+            self.assertEqual(1, code)
+            self.assertIn("kiểu \"CSV UTF-8\"", said)
+            self.assertNotIn("Traceback", said)
 
 
 if __name__ == "__main__":

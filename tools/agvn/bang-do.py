@@ -3,9 +3,9 @@
 """Bảng đo mỗi tuần: bao nhiêu ca hỗ trợ trên 1.000 lượt tải app, theo bản và theo nhóm lỗi.
 
 Dùng:  python tools/agvn/bang-do.py C:\\AGVN\\ca-ho-tro.csv
-Tệp ca là bảng anh tự xuất (Excel, Google Trang tính), mỗi ca một dòng, có ba cột tên "ngày" (29/12/2026 hoặc
-2026-12-29), "bản" (0.1.147; bỏ trống khi khách không nói) và "nhóm" (tên nhóm lỗi, viết ngắn); thêm cột "xong" (ghi x)
-thì có tỉ lệ xong. Cột khác không đọc. Để tệp ngoài kho mã, vì đó là chuyện của khách.
+Tệp ca là bảng anh tự xuất (Google Trang tính, hoặc Excel lưu kiểu "CSV UTF-8"), mỗi ca một dòng, có ba cột tên "ngày"
+(29/12/2026 hoặc 2026-12-29), "bản" (0.1.147; bỏ trống khi khách không nói) và "nhóm" (tên nhóm lỗi, viết ngắn); thêm cột
+"xong" (ghi x) thì có tỉ lệ xong. Cột khác không đọc. Để tệp ngoài kho mã, vì đó là chuyện của khách.
 
 Lượt tải lấy từ trang phát hành công khai của app trên GitHub: chỉ đọc, không đăng nhập, không gửi gì của tệp ca. GitHub
 chỉ có tổng số tới lúc này, nên mỗi lần chạy script ghi tổng hôm nay vào <tệp ca>.luot-tai.csv; bảng theo tuần là phần
@@ -49,10 +49,13 @@ def version(text):
 
 
 def read_cases(path):
-    with open(path, encoding="utf-8-sig", newline="") as f:
-        head = f.readline()
-        f.seek(0)
-        rows = list(csv.DictReader(f, delimiter=max(",;\t", key=head.count)))
+    try:
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            head = f.readline()
+            f.seek(0)
+            rows = list(csv.DictReader(f, delimiter=max(",;\t", key=head.count)))
+    except UnicodeDecodeError:  # Excel's plain "CSV" and its "Unicode Text"
+        sys.exit("Tệp ca không phải UTF-8 nên không đọc được. Trong Excel chọn Lưu dưới dạng (Save As), kiểu \"CSV UTF-8\".")
     cases = []
     for line, row in enumerate(rows, 2):
         row = {plain(k): v or "" for k, v in row.items() if k}
