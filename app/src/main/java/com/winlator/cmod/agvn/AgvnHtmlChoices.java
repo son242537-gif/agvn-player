@@ -34,6 +34,9 @@ import java.util.function.Consumer;
  * <p>{@link #MAIN}, an Electron game whose main script serves its page ({@link AgvnHtmlMainPart}): that script runs too.
  * Only for a game whose player turns it on: no phone has run one yet.
  *
+ * <p>An RPG Maker game: how its message window writes ({@link AgvnHtmlWriting}), and the list of its plugins
+ * ({@link AgvnHtmlPlugins}).
+ *
  * <p>{@link #FILES}, a game that writes files with Node's fs ({@link AgvnHtmlDisk}): real files. See {@link #FILES_ADDED}.
  */
 final class AgvnHtmlChoices {
@@ -44,7 +47,7 @@ final class AgvnHtmlChoices {
     private static final boolean WINDOW_ADDED = false;
     /** FILES too: not before a phone has kept a picture a plugin saved, after the game was left and opened again. */
     private static final boolean FILES_ADDED = false;
-    private static final String FILE = "agvn_web_page";
+    static final String FILE = "agvn_web_page";
 
     private final AgvnHtmlActivity activity;
     private final SharedPreferences kept;
@@ -52,6 +55,8 @@ final class AgvnHtmlChoices {
     private final boolean tyrano;
     /** {@link AgvnHtmlPcWindow#of}, looked for in the background: only a page that uses it, or the menu, waits for it. */
     private final Future<int[]> size;
+    /** The plugins of an RPG Maker game ({@link AgvnHtmlPlugins#of}), read in the background; null for another. */
+    private final Future<List<String>> plugins;
     /** The page has written a file, or has some in the folder for them. */
     private volatile boolean writes;
     /** What an Electron game has beside its page; null for another game. */
@@ -62,11 +67,13 @@ final class AgvnHtmlChoices {
     /**
      * {@code tyrano}: a TyranoBuilder game in a folder, which gets nothing else of html-compat.js; {@code page}: looks for
      * the window of a PC its page was made for, null for a game that has none; {@code electron}: the folder of an Electron
-     * game, or null.
+     * game, or null; {@code rpgMaker}: an RPG Maker MV/MZ game in a folder.
      */
-    AgvnHtmlChoices(AgvnHtmlActivity activity, String host, boolean tyrano, Callable<int[]> page, File electron) {
+    AgvnHtmlChoices(AgvnHtmlActivity activity, String host, boolean tyrano, Callable<int[]> page, File electron,
+            boolean rpgMaker) {
         part = electron != null ? new AgvnHtmlMainPart(activity, electron) : null;
         size = page != null ? AgvnPlayTime.DISK.submit(page) : null;
+        plugins = rpgMaker ? AgvnPlayTime.DISK.submit(() -> AgvnHtmlPlugins.of(activity.index())) : null;
         this.activity = activity;
         this.host = host;
         this.tyrano = tyrano;
@@ -123,9 +130,18 @@ final class AgvnHtmlChoices {
                 new File(SettingsFragment.DEFAULT_WINLATOR_PATH)), writes, () -> writes = true);
     }
 
+    /** The script for how an RPG Maker game writes; "" for another, and while nothing is turned on. */
+    String writing() {
+        return plugins == null ? "" : AgvnHtmlWriting.script(this::on, asset -> FileUtils.readString(activity, asset));
+    }
+
     private int[] size() {
+        return got(size);
+    }
+
+    private static <T> T got(Future<T> read) {
         try {
-            return size != null ? size.get() : null;
+            return read != null ? read.get() : null;
         } catch (ExecutionException | InterruptedException e) {
             return null;
         }
@@ -173,6 +189,7 @@ final class AgvnHtmlChoices {
 
     /** The menu's row, or 0 when there is nothing to choose. */
     int label() {
+        if (plugins != null) return R.string.agvn_nc_words;
         return tyrano || size() != null || part != null && part.there() || writes ? R.string.agvn_nc_page : 0;
     }
 
@@ -195,13 +212,22 @@ final class AgvnHtmlChoices {
             names.add(activity.getString(R.string.agvn_nc_page_files));
             keys.add(FILES);
         }
+        List<String> its = got(plugins);
+        if (its != null) {
+            List<Integer> words = new ArrayList<>();
+            AgvnHtmlWriting.rows(its, keys, words);
+            for (int word : words) names.add(activity.getString(word));
+        }
         boolean[] now = new boolean[keys.size()];
         for (int i = 0; i < now.length; i++) now[i] = on(keys.get(i));
         TextView lost = new TextView(activity);
         lost.setText(R.string.agvn_nc_reload_detail);
         int space = Math.round(24 * activity.getResources().getDisplayMetrics().density);
         lost.setPadding(space, space / 2, space, 0);
-        new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle(R.string.agvn_nc_page)
+        AlertDialog.Builder box = new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert);
+        if (its != null && !its.isEmpty()) box.setNeutralButton(R.string.agvn_nc_plugins, (d, w) -> AgvnHtmlPlugins.open(activity,
+                activity.index(), activity.getIntent().getStringExtra("shortcut_name"), activity::recreate, null));
+        box.setTitle(label())
                 .setMultiChoiceItems(names.toArray(new String[0]), now, (d, i, on) -> now[i] = on)
                 .setView(lost)
                 .setNegativeButton(R.string.agvn_cancel, null)

@@ -43,4 +43,17 @@
     <string name="agvn_nc_move_done">นำเซฟมาแล้ว</string>
     <string name="agvn_nc_move_failed">ยังนำเซฟไปไม่ได้ เซฟเดิมยังอยู่ครบ</string>
     <string name="agvn_nc_move_nowhere">ยังไม่เคยเปิดเวอร์ชัน Windows จึงยังรับเซฟไม่ได้ เปิดเกมด้วย Windows หนึ่งครั้ง แล้วเปลี่ยนวิธีรันใหม่ตั้งแต่ต้น</string>
+    <string name="agvn_nc_plugins">ส่วนเสริมของเกม (ปลั๊กอิน)</string>
+    <string name="agvn_nc_plugins_fix">ลองปิดส่วนเสริมของเกม (ปลั๊กอิน)</string>
+    <string name="agvn_nc_plugins_off">ปิดส่วนที่ผิดพลาด</string>
+    <string name="agvn_nc_plugins_note">เอาเครื่องหมายออกจากส่วนที่สงสัยทีละส่วน แล้วลองเล่นเกม ถ้าปิดผิดส่วน เกมอาจผิดพลาดหรือขาดความสามารถบางอย่าง เลือกอีกครั้งที่นี่เพื่อเปิดกลับ ไฟล์ของเกมไม่ถูกแก้ไข</string>
+    <string name="agvn_nc_plugins_blamed">ส่วนที่มีชื่ออยู่ในข้อผิดพลาดอยู่บนสุดของรายการ เอาเครื่องหมายออกทีละส่วน แล้วลองเล่นเกม ถ้าปิดผิดส่วน เกมอาจผิดพลาดหรือขาดความสามารถบางอย่าง เลือกอีกครั้งที่นี่เพื่อเปิดกลับ ไฟล์ของเกมไม่ถูกแก้ไข</string>
+    <string name="agvn_nc_plugins_none">อ่านรายการส่วนเสริมของเกมนี้ไม่ได้</string>
+    <string name="agvn_nc_plugins_play">บันทึกแล้วเปิดเกม</string>
+    <string name="agvn_nc_plugins_all">เปิดทั้งหมดอีกครั้ง</string>
+    <string name="agvn_nc_stop_plugin">ข้อผิดพลาดอยู่ในส่วนเสริม (ปลั๊กอิน) ของเกม ลองปิดส่วนนั้นแล้วเล่นต่อได้</string>
+    <string name="agvn_nc_words">ข้อความและปลั๊กอินของเกม</string>
+    <string name="agvn_nc_words_wrap">ขึ้นบรรทัดใหม่เองเมื่อบทพูดล้นกรอบ</string>
+    <string name="agvn_nc_words_size">ตัวอักษรในกรอบบทพูดใหญ่ขึ้น</string>
+    <string name="agvn_nc_words_font">ใช้แบบอักษรของเครื่อง เลือกเมื่อตัวอักษรหายหรืออ่านยาก</string>
 </resources>

@@ -43,4 +43,17 @@
     <string name="agvn_nc_move_done">The saves came along.</string>
     <string name="agvn_nc_move_failed">The saves could not be moved. The old saves are untouched.</string>
     <string name="agvn_nc_move_nowhere">The Windows version has never been opened, so it cannot take the saves yet. Open the game with Windows once, then change how it runs again.</string>
+    <string name="agvn_nc_plugins">Game add-ons (plugins)</string>
+    <string name="agvn_nc_plugins_fix">Try turning off a game add-on (plugin)</string>
+    <string name="agvn_nc_plugins_off">Turn off the faulty part</string>
+    <string name="agvn_nc_plugins_note">Untick the parts you suspect, one at a time, then try the game. Turning off the wrong one can break the game or remove a feature; tick it again here to turn it back on. The game\'s files are not changed.</string>
+    <string name="agvn_nc_plugins_blamed">The parts named in the error are at the top of the list. Untick them one at a time, then try the game. Turning off the wrong one can break the game or remove a feature; tick it again here to turn it back on. The game\'s files are not changed.</string>
+    <string name="agvn_nc_plugins_none">The list of add-ons of this game could not be read.</string>
+    <string name="agvn_nc_plugins_play">Save and open the game</string>
+    <string name="agvn_nc_plugins_all">Turn all back on</string>
+    <string name="agvn_nc_stop_plugin">The error is in an add-on (plugin) of the game. You can try turning that part off and keep playing.</string>
+    <string name="agvn_nc_words">Game text and plugins</string>
+    <string name="agvn_nc_words_wrap">Wrap dialogue lines that run past the box</string>
+    <string name="agvn_nc_words_size">Larger text in the dialogue box</string>
+    <string name="agvn_nc_words_font">Use the phone\'s font. Choose this when letters are missing or hard to read</string>
 </resources>

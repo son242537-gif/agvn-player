@@ -43,4 +43,17 @@
     <string name="agvn_nc_move_done">Save sudah dibawa.</string>
     <string name="agvn_nc_move_failed">Save belum bisa dibawa. Save lama tetap utuh.</string>
     <string name="agvn_nc_move_nowhere">Versi Windows belum pernah dibuka, jadi belum bisa menerima save. Buka game dengan Windows sekali, lalu ubah lagi cara menjalankannya dari awal.</string>
+    <string name="agvn_nc_plugins">Tambahan game (plugin)</string>
+    <string name="agvn_nc_plugins_fix">Coba matikan tambahan game (plugin)</string>
+    <string name="agvn_nc_plugins_off">Matikan bagian yang error</string>
+    <string name="agvn_nc_plugins_note">Hapus centang bagian yang dicurigai, satu per satu, lalu coba mainkan. Salah mematikan bisa membuat game error atau kehilangan fitur; centang lagi di sini untuk menyalakannya. File game tidak diubah.</string>
+    <string name="agvn_nc_plugins_blamed">Bagian yang disebut dalam error ada di atas daftar. Hapus centangnya satu per satu, lalu coba mainkan. Salah mematikan bisa membuat game error atau kehilangan fitur; centang lagi di sini untuk menyalakannya. File game tidak diubah.</string>
+    <string name="agvn_nc_plugins_none">Daftar tambahan game ini tidak bisa dibaca.</string>
+    <string name="agvn_nc_plugins_play">Simpan dan buka game</string>
+    <string name="agvn_nc_plugins_all">Nyalakan semua lagi</string>
+    <string name="agvn_nc_stop_plugin">Error ada di salah satu tambahan (plugin) game. Kamu bisa coba matikan bagian itu lalu lanjut bermain.</string>
+    <string name="agvn_nc_words">Teks dan plugin game</string>
+    <string name="agvn_nc_words_wrap">Pindah baris otomatis saat dialog melewati kotak</string>
+    <string name="agvn_nc_words_size">Teks lebih besar di kotak dialog</string>
+    <string name="agvn_nc_words_font">Pakai font HP. Pilih jika huruf hilang atau sulit dibaca</string>
 </resources>

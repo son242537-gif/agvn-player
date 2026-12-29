@@ -326,6 +326,16 @@ hình quá 5 giây thì nạp lại trang) và `html-stop.js` (lỗi làm game d
 - **Đường lùi:** menu ☰ → "Trang game" → bỏ chọn, chỉ cho game đó.
 - Test: `AgvnHtmlChoicesTest`, `tools/agvn/tests/browser/tyrano_cases.js`.
 
+Tắt thử plugin của game RPG Maker MV/MZ (sau bản 0.1.148, `AgvnHtmlPlugins`, `html-plugins.js`): "Tự sửa lỗi", kể cả
+"Lỗi khác", có "Tắt thử phần mở rộng (plugin) của game" khi game báo lỗi script, bị treo, thiếu tệp, hoặc người chơi tự
+báo. Menu ☰ → "Chữ và plugin của game" cũng mở được danh sách đó.
+
+- Chọn là bật, bỏ chọn là tắt. Plugin có tên trong lỗi nằm đầu danh sách, và lúc đó thanh báo lỗi trong game có nút "Tắt thử
+  phần lỗi".
+- Chỉ tắt lúc chạy: app đổi `status` trong `$plugins` trước khi engine đọc, `js/plugins.js` của game không bị sửa.
+- **Đường lùi:** mở lại danh sách, chọn lại, hoặc "Bật lại tất cả".
+- Test: `AgvnHtmlPluginsTest`, `tools/agvn/tests/browser/plugin_cases.js`.
+
 Game web dừng vì lỗi thì có ngay một thanh ở mép trên màn hình game (`AgvnHtmlStop`), chậm nhất 2 giây sau khi trang
 giữ lỗi trong `__agvnFatal`:
 

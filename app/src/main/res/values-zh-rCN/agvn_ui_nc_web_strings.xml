@@ -43,4 +43,17 @@
     <string name="agvn_nc_move_done">存档已带过去。</string>
     <string name="agvn_nc_move_failed">存档没能带过去。原来的存档完好无损。</string>
     <string name="agvn_nc_move_nowhere">Windows 版还从未打开过，所以暂时收不了存档。请先用 Windows 打开游戏一次，再从头更改运行方式。</string>
+    <string name="agvn_nc_plugins">游戏扩展（插件）</string>
+    <string name="agvn_nc_plugins_fix">尝试关闭游戏的扩展（插件）</string>
+    <string name="agvn_nc_plugins_off">关闭出错的部分</string>
+    <string name="agvn_nc_plugins_note">取消勾选可能出错的部分，每次一个，然后试玩。关错了可能会让游戏出错或缺少功能；在这里重新勾选即可打开。不会修改游戏文件。</string>
+    <string name="agvn_nc_plugins_blamed">错误中提到的部分排在列表最前面。每次取消勾选一个，然后试玩。关错了可能会让游戏出错或缺少功能；在这里重新勾选即可打开。不会修改游戏文件。</string>
+    <string name="agvn_nc_plugins_none">无法读取这个游戏的扩展列表。</string>
+    <string name="agvn_nc_plugins_play">保存并打开游戏</string>
+    <string name="agvn_nc_plugins_all">全部重新打开</string>
+    <string name="agvn_nc_stop_plugin">错误出在游戏的一个扩展（插件）里。你可以尝试关闭它，然后继续玩。</string>
+    <string name="agvn_nc_words">游戏文字和插件</string>
+    <string name="agvn_nc_words_wrap">对话超出文本框时自动换行</string>
+    <string name="agvn_nc_words_size">放大对话框里的文字</string>
+    <string name="agvn_nc_words_font">使用手机的字体。文字缺失或难以辨认时选择</string>
 </resources>

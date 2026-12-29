@@ -43,4 +43,17 @@
     <string name="agvn_nc_move_done">Đã mang save theo.</string>
     <string name="agvn_nc_move_failed">Chưa mang được save. Save cũ vẫn còn nguyên.</string>
     <string name="agvn_nc_move_nowhere">Bản Windows chưa mở lần nào nên chưa nhận được save. Mở game bằng Windows một lần, rồi đổi cách chạy lại từ đầu.</string>
+    <string name="agvn_nc_plugins">Phần mở rộng (plugin) của game</string>
+    <string name="agvn_nc_plugins_fix">Tắt thử phần mở rộng (plugin) của game</string>
+    <string name="agvn_nc_plugins_off">Tắt thử phần lỗi</string>
+    <string name="agvn_nc_plugins_note">Bỏ chọn phần nghi gây lỗi, từng phần một, rồi chơi thử. Tắt nhầm có thể làm game lỗi hoặc thiếu tính năng; bật lại bằng cách chọn lại ở đây. File của game không bị sửa.</string>
+    <string name="agvn_nc_plugins_blamed">Phần có tên trong lỗi nằm ở đầu danh sách. Bỏ chọn từng phần một rồi chơi thử. Tắt nhầm có thể làm game lỗi hoặc thiếu tính năng; bật lại bằng cách chọn lại ở đây. File của game không bị sửa.</string>
+    <string name="agvn_nc_plugins_none">Không đọc được danh sách phần mở rộng của game này.</string>
+    <string name="agvn_nc_plugins_play">Lưu và mở game</string>
+    <string name="agvn_nc_plugins_all">Bật lại tất cả</string>
+    <string name="agvn_nc_stop_plugin">Lỗi nằm ở một phần mở rộng (plugin) của game. Bạn có thể tắt thử phần đó rồi chơi tiếp.</string>
+    <string name="agvn_nc_words">Chữ và plugin của game</string>
+    <string name="agvn_nc_words_wrap">Tự xuống dòng khi câu thoại tràn khung</string>
+    <string name="agvn_nc_words_size">Chữ trong khung thoại to hơn</string>
+    <string name="agvn_nc_words_font">Dùng phông chữ của máy. Chọn khi chữ thiếu dấu hoặc khó đọc</string>
 </resources>

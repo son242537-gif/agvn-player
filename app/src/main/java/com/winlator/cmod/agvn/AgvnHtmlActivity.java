@@ -86,7 +86,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        File index = new File(String.valueOf(getIntent().getStringExtra(EXTRA_INDEX_PATH)));
+        File index = index();
         asar = index.isFile() ? null : AgvnHtmlAsar.forPage(index);
         if (!index.isFile() && asar == null) {
             finish();
@@ -120,10 +120,12 @@ public class AgvnHtmlActivity extends AppCompatActivity {
                 AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED));
         if (compatJs != null && again) compatJs = "window.__agvnTextureCap = " + AgvnHtmlReload.CAP + ";\n" + compatJs;
         choices = new AgvnHtmlChoices(this, host, !rpgMaker && !electron && new File(root, "tyrano").isDirectory(),
-                !rpgMaker && (nwjs || electron) ? () -> AgvnHtmlPcWindow.of(index, asar) : null, AgvnElectronGame.gameDirOf(index));
+                !rpgMaker && (nwjs || electron) ? () -> AgvnHtmlPcWindow.of(index, asar) : null, AgvnElectronGame.gameDirOf(index),
+                rpgMaker);
         disk = choices.disk(root, index); // the files the page writes
         if (compatJs != null) compatJs = choices.withPart(compatJs); // an Electron game's main script
         if (compatJs == null) compatJs = choices.scripts(pageTexts()); // a Tyrano game's: two of its scripts, no Node
+        if (compatJs != null) compatJs = AgvnHtmlPlugins.script(this, host) + choices.writing() + compatJs; // RPG Maker's
         String frame = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-frame.js");
         if (frame != null) frameJs = "window.__agvnMaxFps = " + AgvnRefreshCap.pageFps(this) + ";\n" + frame;
         if (compatJs != null && !frameJs.isEmpty()) compatJs = frameJs + "\n" + compatJs; // before the engine's scripts
@@ -215,6 +217,11 @@ public class AgvnHtmlActivity extends AppCompatActivity {
                 + ", nwBin: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_nw_bin))
                 + ", glReloaded: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_gl_reloaded))
                 + ", glLostAgain: " + AgvnHtmlKeys.js(getString(R.string.agvn_ui_agvn1_html_gl_lost_again)) + "};\n";
+    }
+
+    /** The game's first page. */
+    File index() {
+        return new File(String.valueOf(getIntent().getStringExtra(EXTRA_INDEX_PATH)));
     }
 
     /** The player quits the game, having been asked. */

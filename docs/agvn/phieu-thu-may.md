@@ -71,6 +71,10 @@ Cần một game MV, một game MZ. Phần vẽ bản đồ viết lại từ b�
 2. Mở menu, chuyển cảnh, chỗ game làm mờ hình: không có sọc ngang.
 3. Chạm vào dải giữa màn hình trúng như chỗ khác. Nhạc và tốc độ đi lại như trên PC.
 4. Làm lại bước 1 trên một máy Mali, là loại máy từng có đường kẻ.
+5. ☰ → "Chữ và plugin của game" → "Phần mở rộng (plugin) của game": tắt một plugin dễ thấy, "Lưu và mở game", nó không còn;
+   mở lại danh sách, "Bật lại tất cả", nó trở lại. "Tự sửa lỗi" → "Lỗi khác" của game đó cũng có mục này.
+6. Năm bản Việt hoá có câu tràn khung: bật lần lượt ba mục chữ. Câu dài sang dòng sau, không mất chữ, chữ đủ dấu, màu và biểu
+   tượng trong câu còn đúng chỗ. Tắt cả ba: khung thoại như cũ.
 
 ## 5. Ren'Py 8 và 7 ("Chạy nhẹ")
 

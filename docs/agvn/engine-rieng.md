@@ -1245,6 +1245,13 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   - Mục này đang tắt sẵn cho mọi game, vì chưa thử trên máy thật. Thử đúng rồi thì đổi `AgvnHtmlChoices.WINDOW_ADDED`
     thành `true`: game thêm từ đó về sau được bật sẵn, game đã có giữ như cũ.
   - Test: `AgvnHtmlPcWindowTest`, `tools/agvn/tests/browser/window_cases.js`.
+- **Chữ trong khung thoại của game RPG Maker MV/MZ (sau bản 0.1.148, `AgvnHtmlWriting`, `html-writing.js`):** menu ☰ →
+  "Chữ và plugin của game" có ba mục cho bản Việt hoá tràn khung, đều tắt sẵn, chỉ áp cho game đó: tự xuống dòng (câu dài
+  hơn khung thì sang dòng sau, hết khung thì sang trang; nửa câu còn lại nối với dòng sau khi dòng đó bắt đầu bằng chữ
+  thường), chữ to hơn 4 px (kèm tự xuống dòng), phông của máy (thay phông game khi thiếu dấu).
+  - Chỉ trong khung thoại: mô tả vật phẩm, lựa chọn, bảng của plugin giữ như cũ.
+  - Game có plugin tự xuống dòng (`WordWrap`, `VisuMZ_1_MessageCore`, `YEP_MessageCore`…) thì chỉ còn mục phông.
+  - Test: `tools/agvn/tests/browser/writing_cases.js`, `AgvnHtmlPluginsTest`.
 - **Game Unity, Godot xuất ra web (sau bản 0.1.148):** các game này trông vào máy chủ web, ở đây là app.
   - Tệp nén `.gz` (`AgvnHtmlGzip`): WebView không tự giải nén thứ app trả về, nên app giải nén trước. Chỉ áp cho thư mục
     có `*.loader.js` (Unity 2020 trở lên) và cho tệp chỉ có ở dạng `.gz` (trang xin `a.json`, game có `a.json.gz`). Tệp
