@@ -72,5 +72,8 @@ public class AgvnDirectRunTest {
         killed.lowRamFreeMb = 90;
         killed.lowRamFloorMb = 200;
         assertFalse("the kernel ended it for want of RAM: code 0 too", AgvnDirectRun.done(card, killed));
+        AgvnEvidence noPicture = silent();
+        noPicture.lines.add("libGL error: " + AgvnOpenGlCheck.KGSL_FAILED);
+        assertFalse("its OpenGL did not open the GPU: it starts again with Zink", AgvnDirectRun.done(card, noPicture));
     }
 }

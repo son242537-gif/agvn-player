@@ -40,10 +40,12 @@ public final class AgvnDirectRun {
     /**
      * True when there is nothing to ask about: a program started this way ended by itself with exit code 0. An installer
      * or a tool did its work, often without a window (a silent .msi), and was told as "Game tắt ngay sau khi mở", with
-     * fixes for games. Not one the kernel ended for want of RAM, which shows code 0 too ({@link AgvnEvidence#lowRam}).
+     * fixes for games. Not one the kernel ended for want of RAM, which shows code 0 too ({@link AgvnEvidence#lowRam}),
+     * nor one whose OpenGL did not open the GPU: the doctor learns that and starts it again at once, with Zink.
      */
     static boolean done(File card, AgvnEvidence ev) {
         File dir = card.getParentFile();
-        return dir != null && dir.getName().equals(DIR) && ev.endedByGame && !ev.playerQuit && ev.exitClean && !ev.lowRam();
+        return dir != null && dir.getName().equals(DIR) && ev.endedByGame && !ev.playerQuit && ev.exitClean && !ev.lowRam()
+                && !AgvnOpenGlCheck.freedrenoFailed(ev.lines);
     }
 }
