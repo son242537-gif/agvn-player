@@ -13,7 +13,6 @@ import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -31,6 +30,8 @@ public final class AgvnGameImporter {
     public static final String EXTRA_TEXTURE_POOL = "agvnTexturePool";
     public static final String EXTRA_ENGINE = "agvnEngine";
     public static final String EXTRA_TIER = "agvnTier";
+    /** The version of device-tiers.json's rules the game was added by; none: before they had versions. */
+    static final String EXTRA_TIER_RULES = "agvnTierRules";
 
     /** A validated profile ready to import. */
     public static final class Candidate {
@@ -180,13 +181,9 @@ public final class AgvnGameImporter {
             throw new IOException("cannot write profile to " + profileCopy);
 
         Map<String, String> kept = keptExtras(container, desktopFile);
-        try (PrintWriter writer = new PrintWriter(desktopFile, "UTF-8")) {
-            writer.println("[Desktop Entry]");
-            writer.println("Name=" + name);
-            writer.println("Exec=env WINEPREFIX=\"" + wineHome(ctx, container) + "/.wine\" wine \"" + exeFile.getAbsolutePath() + "\"");
-            writer.println("Type=Application");
-            writer.println("Icon=" + name);
-        }
+        String entry = "[Desktop Entry]\nName=" + name + "\nExec=env WINEPREFIX=\"" + wineHome(ctx, container) + "/.wine\" wine \""
+                + exeFile.getAbsolutePath() + "\"\nType=Application\nIcon=" + name + "\n";
+        if (!AgvnLibraryFile.write(desktopFile, entry)) throw new IOException("cannot write " + desktopFile);
 
         AgvnControls.ensureProfiles(ctx);
         Shortcut shortcut = new Shortcut(container, desktopFile);
@@ -196,6 +193,8 @@ public final class AgvnGameImporter {
         AgvnProfileControls.apply(ctx, shortcut, c.gameDir, c.profile); // the game's own .icp, when it names one
         shortcut.putExtra(EXTRA_TIER, tier.name());
         AgvnReimport.keep(shortcut, old, gave); // the player's settings, over the profile's and the tier's
+        if (old.isEmpty()) shortcut.putExtra(AgvnKeyCard.EXTRA, AgvnKeyCard.NEW); // its first play says what to press
+        if (old.isEmpty()) shortcut.putExtra(EXTRA_TIER_RULES, String.valueOf(DeviceTierManager.getRules(ctx).newest()));
         shortcut.saveData();
         shortcut.genUUID();
         PreLaunchCheck.applyUeConfig(ctx, shortcut);
@@ -239,11 +238,11 @@ public final class AgvnGameImporter {
     }
 
     /**
-     * Extras a re-import must not lose: the launcher-shortcut id, favourite flag, last run, a picked cover, and the
-     * player's no to the RTP offer (an offer turned down twice is not made again).
+     * Extras a re-import must not lose: the launcher-shortcut id, favourite flag, last run, a picked cover, the
+     * player's no to the RTP offer (an offer turned down twice is not made again), and that the game was not played yet.
      */
     static final String[] KEPT_EXTRAS = {"uuid", "favorite", "lastRunAt", "customCoverArtPath",
-            AgvnHtmlGame.EXTRA_RUNNER, AgvnEasyRpgRtp.EXTRA_DECLINED};
+            AgvnHtmlGame.EXTRA_RUNNER, AgvnEasyRpgRtp.EXTRA_DECLINED, AgvnKeyCard.EXTRA};
 
     private static Map<String, String> keptExtras(Container container, File desktopFile) {
         Map<String, String> kept = new java.util.HashMap<>();

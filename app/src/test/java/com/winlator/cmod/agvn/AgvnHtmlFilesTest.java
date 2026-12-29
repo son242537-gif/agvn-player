@@ -54,6 +54,19 @@ public class AgvnHtmlFilesTest {
     }
 
     @Test
+    public void aPageSavedAsUtf16StaysReadable() {
+        // Notepad's "Unicode": the browser knows it by its first two bytes, whatever charset is named
+        String page = "\uFEFF<title>Trò chơi</title><p>ゲーム", served = "\uFEFF" + TAG + "<title>Trò chơi</title><p>ゲーム";
+        for (Charset utf16 : new Charset[]{StandardCharsets.UTF_16LE, StandardCharsets.UTF_16BE}) {
+            byte[] bytes = page.getBytes(utf16);
+            assertEquals(utf16.name(), served,
+                    new String(AgvnHtmlResponse.withCompat(bytes, AgvnHtmlResponse.charset("text/html", bytes)), utf16));
+        }
+        byte[] marked = AgvnHtmlResponse.withCompat(page.getBytes(StandardCharsets.UTF_8), "UTF-8");
+        assertEquals("UTF-8's own mark stays first too", served, new String(marked, StandardCharsets.UTF_8));
+    }
+
+    @Test
     public void thePageConnectsOnlyWhereTheAppIsAsked() {
         // WebView shows the app http(s) requests (shouldInterceptRequest) and not WebSockets: ws: and wss: to another host
         // are not in the list, and nothing but connections is limited (no default-src, script-src, img-src, media-src)

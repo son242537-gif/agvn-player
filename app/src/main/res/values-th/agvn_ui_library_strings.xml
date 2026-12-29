@@ -53,10 +53,6 @@
     <string name="agvn_ui_library_cloned">ทำสำเนาเสร็จแล้ว</string>
     <string name="agvn_ui_library_icon_updated">อัปเดตไอคอนแล้ว!</string>
     <string name="agvn_ui_library_icon_save_error">บันทึกไอคอนไม่สำเร็จ</string>
-    <string name="agvn_ui_library_device_unsupported">ขออภัย อุปกรณ์ของคุณอาจไม่รองรับ</string>
-    <string name="agvn_ui_library_shortcut_add_failed">เพิ่มทางลัดไม่สำเร็จ</string>
-    <string name="agvn_ui_library_shortcut_added_pin">เพิ่มทางลัดแล้ว!</string>
-    <string name="agvn_ui_library_shortcut_added">เพิ่มทางลัดแล้ว</string>
     <string name="agvn_ui_library_back">ย้อนกลับ</string>
     <string name="agvn_ui_library_open_environment">เปิดสภาพแวดล้อม</string>
     <string name="agvn_ui_library_saves">ไฟล์เซฟ</string>
@@ -100,12 +96,11 @@
     <string name="agvn_ui_library_rescan_game">สแกนตำแหน่งไฟล์เซฟเกมใหม่</string>
     <string name="agvn_ui_library_backing_up">กำลังสำรอง…</string>
     <string name="agvn_ui_library_backup_done">สำรองเสร็จ: %1$d ไฟล์</string>
-    <string name="agvn_ui_library_backup_done_whole">สำรองเสร็จ: %1$d ไฟล์ ไม่พบโฟลเดอร์เซฟแยก จึงสำรองโปรไฟล์ Wine ทั้งหมด</string>
-    <string name="agvn_ui_library_backup_done_whole_game">สำรองเสร็จ: %1$d ไฟล์ สำรองโปรไฟล์ Wine ทั้งหมดเพราะไม่พบโฟลเดอร์เซฟของเกมนี้</string>
+    <string name="agvn_ui_library_backup_done_whole">สำรองเสร็จ: %1$d ไฟล์ แอปไม่แน่ใจว่าเซฟอยู่ในโฟลเดอร์ไหน จึงสำรองโปรไฟล์ Wine ทั้งหมด</string>
+    <string name="agvn_ui_library_backup_done_whole_game">สำรองเสร็จ: %1$d ไฟล์ สำรองโปรไฟล์ Wine ทั้งหมดเพราะแอปไม่แน่ใจว่าเซฟของเกมนี้อยู่ในโฟลเดอร์ไหน</string>
     <string name="agvn_ui_library_backup_failed">สำรองไม่สำเร็จ: %1$s</string>
     <string name="agvn_ui_library_unknown_error">ข้อผิดพลาดที่ไม่ทราบสาเหตุ</string>
     <string name="agvn_ui_library_backup_now">สำรองตอนนี้</string>
-    <string name="agvn_ui_library_restoring">กำลังกู้คืนข้อมูลสำรองล่าสุด…</string>
     <string name="agvn_ui_library_restored">กู้คืน %1$d ไฟล์แล้ว</string>
     <string name="agvn_ui_library_restore_failed">กู้คืนไม่สำเร็จ: %1$s</string>
     <string name="agvn_ui_library_restore">กู้คืน</string>

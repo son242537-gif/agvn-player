@@ -99,6 +99,8 @@ public class WinHandler {
             @Override
             public void onInputDeviceRemoved(int deviceId) {
                 releaseSlot(deviceId);
+                com.winlator.cmod.widget.InputControlsView keys = activity.getInputControlsView();
+                if (keys != null && keys.agvnPad != null) keys.agvnPad.onInputDeviceRemoved(deviceId); // AGVN
             }
 
             @Override
@@ -637,7 +639,8 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
 
         final GamepadState gamepadState = profile.getGamepadState();
         final boolean useVirtualGamepad = profile.isVirtualGamepad()
-                && activity.getInputControlsView().isShowTouchscreenControls();
+                && activity.getInputControlsView().isShowTouchscreenControls()
+                && !activity.getInputControlsView().agvnPadPlays(); // AGVN: a real one has its place
 
         if (useVirtualGamepad) {
             int slot = assignSlot(OSC_DEVICE_ID);
@@ -670,6 +673,16 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
         if (slot >= 0 && writers[slot] != null) {
             writers[slot].writeGamepadState(controller.state);
         }
+    }
+
+    /** AGVN: a gamepad takes over from the on-screen one: the game keeps its first gamepad, and this one is it. */
+    public void agvnTakeSlot(int deviceId) {
+        Integer slot = deviceToSlot.get(OSC_DEVICE_ID);
+        if (slot == null) return; // the on-screen keys are no gamepad
+        releaseSlot(deviceId); // the second one, had since a stick moved before the first button
+        deviceToSlot.remove(OSC_DEVICE_ID);
+        deviceToSlot.put(deviceId, slot);
+        if (writers[slot] != null) writers[slot].reset(); // no on-screen button stays held
     }
 
     private int assignSlot(int deviceId) {

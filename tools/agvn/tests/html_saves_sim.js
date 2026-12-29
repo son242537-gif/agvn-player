@@ -113,6 +113,29 @@ function counterPlugin(SM) {
   return () => { const n = Number(SM.load(ID) || 0) + 1; SM.save(ID, String(n)); return n; };
 }
 
+/* A plugin that keeps its flags for every playthrough under a number below -1, saved with each game save. With a file
+ * and a key of its own on a PC (AnotherNewGame.js, id -1001), or with neither: the engine then names the settings'. */
+function flagsPlugin(SM, id, file, key) {
+  const lfp = SM.localFilePath, wsk = SM.webStorageKey;
+  if (file) {
+    SM.localFilePath = function (n) { return n === id ? this.localFileDirectoryPath() + file : lfp.apply(this, arguments); };
+    SM.webStorageKey = function (n) { return n === id ? key : wsk.apply(this, arguments); };
+  }
+  return {
+    read: () => (SM.exists(id) ? JSON.parse(SM.load(id)) : {}),
+    save: flags => SM.save(id, JSON.stringify(flags)),
+    remove: () => SM.remove(id),
+  };
+}
+
+/* The settings as MV's ConfigManager keeps them, under -1. */
+function settings(SM) {
+  return {
+    save: bgmVolume => SM.save(-1, JSON.stringify({ alwaysDash: true, commandRemember: false, bgmVolume })),
+    volume: () => { const json = SM.load(-1), c = json ? JSON.parse(json) : {}; return c.bgmVolume === undefined ? 100 : c.bgmVolume; },
+  };
+}
+
 (async () => {
   // MV, played on the phone before: the browser's saves become files, then every save goes to the folder
   let files = new Map(), browser = { 'RPG Global': 'Z[g]', 'RPG File1': 'Z{1}', 'RPG Config': 'Z{c}', other: 'x' };
@@ -256,6 +279,73 @@ function counterPlugin(SM) {
   enterMap = counterPlugin(SM);
   assert.strictEqual(enterMap(), 42);
   assert.strictEqual(files.get('mydata.rpgsave'), 'Z42');
+
+  // MV: a plugin's data under a number below -1 is not the settings: each has its own file (11/12/2026)
+  const start = (on, kept) => {
+    p = page(on, kept);
+    SM = mvEngine(p.ctx);
+    p.start(); // before the plugins load, as the app's layer may be
+    return { config: settings(SM), a: flagsPlugin(SM, -15, 'flags.rpgsave', 'Flags'), b: flagsPlugin(SM, -1001) };
+  };
+  files = new Map();
+  browser = {};
+  let g = start(files, browser);
+  g.config.save(30);
+  g.a.save({ ending: 1 });
+  g.b.save({ cg: [7] });
+  assert.strictEqual(g.config.volume(), 30, "a plugin's save leaves the settings alone");
+  assert.deepStrictEqual([...files.keys()].sort(), ['config.rpgsave', 'file-1001.rpgsave', 'flags.rpgsave'],
+    "the plugin's PC file, or one of its own when it names none");
+  g.config.save(40);
+  g = start(files, browser);
+  assert.strictEqual(g.config.volume(), 40);
+  assert.deepStrictEqual([g.a.read(), g.b.read()], [{ ending: 1 }, { cg: [7] }], 'the settings leave the plugins alone');
+  assert.strictEqual(Object.keys(browser).length, 0);
+  g.a.remove();
+  assert.ok(!files.has('flags.rpgsave') && !SM.exists(-15) && files.has('config.rpgsave'));
+
+  // a plugin's data the app kept in config.rpgsave until 0.1.148: found, and safe once the settings are saved
+  files = new Map([['file1.rpgsave', 'Z{1}'], ['config.rpgsave', 'Z{"ending":2}']]);
+  g = start(files, browser);
+  assert.strictEqual(g.config.volume(), 100, 'no settings are left in there');
+  assert.deepStrictEqual(g.a.read(), { ending: 2 });
+  g.config.save(50);
+  g = start(files, browser);
+  assert.deepStrictEqual([g.config.volume(), g.a.read(), g.b.read()], [50, { ending: 2 }, {}]);
+  // deleted by the plugin: not found there again
+  files = new Map([['config.rpgsave', 'Z{"ending":2}']]);
+  g = start(files, browser);
+  g.a.remove();
+  assert.deepStrictEqual(g.a.read(), {});
+  // the settings are never taken for a plugin's data, nor removed with it
+  files = new Map([['config.rpgsave', 'Z{"alwaysDash":true,"bgmVolume":60}']]);
+  g = start(files, browser);
+  assert.ok(!SM.exists(-15) && SM.load(-15) === '' && !SM.exists(-1001) && SM.load(-1001) === '');
+  g.a.remove();
+  g.b.remove();
+  assert.strictEqual(g.config.volume(), 60);
+  assert.deepStrictEqual([...files.keys()], ['config.rpgsave']);
+
+  // the folder will not take them: the browser keeps each under a key of its own, the newest, and the game goes on
+  files = new Map([['file1.rpgsave', 'Z{1}'], ['config.rpgsave', 'Z{"ending":2}']]);
+  g = start(files, browser);
+  p.ctx.AgvnSaves.fail = true;
+  g.a.save({ ending: 3 });
+  g.b.save({ cg: [8] });
+  assert.deepStrictEqual(browser, { Flags: 'Z{"ending":3}', 'RPG Fileplugin-1001': 'Z{"cg":[8]}' }, "not the settings' key");
+  assert.deepStrictEqual([g.a.read(), g.b.read()], [{ ending: 3 }, { cg: [8] }]);
+  p.ctx.AgvnSaves.fail = false;
+  g = start(files, browser);
+  assert.deepStrictEqual([g.a.read(), g.b.read()], [{ ending: 3 }, { cg: [8] }]);
+  assert.strictEqual(files.get('flags.rpgsave'), 'Z{"ending":3}', 'then its file');
+  assert.strictEqual(files.get('file-1001.rpgsave'), 'Z{"cg":[8]}');
+
+  // from before the saves were files: the settings go to their file, a plugin's data to its own when it had a key
+  files = new Map();
+  browser = { 'RPG Config': 'Z{"alwaysDash":false,"bgmVolume":20}', Flags: 'Z{"ending":4}' };
+  g = start(files, browser);
+  assert.deepStrictEqual([g.config.volume(), g.a.read(), g.b.read()], [20, { ending: 4 }, {}]);
+  assert.deepStrictEqual([...files.keys()].sort(), ['config.rpgsave', 'flags.rpgsave']);
 
   // MZ: a plugin's own data has a name of its own, which may have a space
   files = new Map([['global.rmmzsave', 'pc']]);

@@ -75,13 +75,24 @@ public class AgvnLayoutAssetsTest {
         assertTrue(where, scale >= 0.5 && scale <= 2.5);
         // read with getBoolean/getString/getInt by ControlsProfile.loadElements: must be present
         e.get("toggleSwitch").getAsBoolean();
-        // the face text is shrunk to fit the button: longer labels need a bigger button to stay readable
-        assertTrue(where, e.get("text").getAsString().length() <= (scale >= 0.9 ? 7 : 6));
+        // the face text is shrunk to fit the button: longer labels need a bigger button, or two lines, to stay readable
+        for (String line : e.get("text").getAsString().split("\n")) assertTrue(where, line.length() <= (scale >= 0.9 ? 7 : 6));
         assertEquals(where, 0, e.get("iconId").getAsInt());
         // a camera zone is a large square over the game: drawn fainter than the keys
         assertEquals(where, type.equals("TRACKPAD") ? 0.3 : 0.6, e.get("opacity").getAsDouble(), 1e-9);
         if (e.has("agvnLook")) assertTrue(where, e.get("agvnLook").getAsBoolean()); // read with getBoolean
         assertTrue(where, !e.has("agvnLook") || type.equals("BUTTON") || type.equals("TRACKPAD"));
+    }
+
+    /** A game or a guide that says "press Esc": the RPG set called that key "Menu", as the app's own menu is called. */
+    @Test
+    public void everySetNamesItsEscKey() throws Exception {
+        for (String kind : AgvnLayouts.KINDS) {
+            JsonObject p = JsonParser.parseString(read(kind)).getAsJsonObject();
+            for (JsonElement e : p.getAsJsonArray("elements"))
+                if (e.toString().contains("\"KEY_ESC\"")) assertTrue(kind, e.getAsJsonObject().get("text").getAsString().contains("Esc"));
+            if (kind.equals(AgvnLayouts.RPG)) assertTrue("installed copies are refreshed", p.get(AgvnControls.VERSION_KEY).getAsInt() >= 2);
+        }
     }
 
     @Test

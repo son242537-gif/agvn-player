@@ -30,7 +30,6 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
 
     <application
         android:name=".agvn.AgvnApp"
@@ -403,6 +402,13 @@
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
             android:exported="true" />
 
+        <!-- AGVN: another app opens a game through XServerDisplayActivity: the player is asked once (agvn/AgvnOutsideStart) -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnAskStartActivity"
+            android:theme="@style/AgvnTranslucent"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
+            android:exported="false" />
+
         <activity
             android:name="com.winlator.cmod.XrActivity"
             android:theme="@style/AppThemeFullscreen"
@@ -411,7 +417,7 @@
             android:screenOrientation="landscape"
             android:process=":vr_process"
             android:configChanges="density|orientation|screenSize|keyboard|keyboardHidden|uiMode"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="com.oculus.intent.category.VR" />
@@ -430,12 +436,6 @@
             android:theme="@style/AppTheme"
             android:screenOrientation="sensor"
             android:exported="false" />
-
-        <receiver android:name=".ShortcutBroadcastReceiver" android:exported="true">
-            <intent-filter>
-                <action android:name="com.winlator.cmod.SHORTCUT_ADDED" />
-            </intent-filter>
-        </receiver>
 
         <!-- AGVN: Godot's library brings the same provider as ${applicationId}.fileprovider; the app keeps its own -->
         <provider

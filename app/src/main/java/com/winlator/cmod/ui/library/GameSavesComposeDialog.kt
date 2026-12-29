@@ -1,5 +1,6 @@
 package com.winlator.cmod.ui.library
 
+import android.app.Activity
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.ViewGroup
@@ -29,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -40,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
+import com.winlator.cmod.agvn.AgvnSaveRestore
 import com.winlator.cmod.container.Shortcut
 import com.winlator.cmod.core.GameSaveManager
 import com.winlator.cmod.ui.theme.WinZTheme
@@ -85,6 +88,9 @@ private fun GameSavesPanel(shortcut: Shortcut, onClose: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var autoBackup by remember { mutableStateOf(GameSaveManager.isAutoBackupEnabled(shortcut)) }
     var latest by remember { mutableStateOf(GameSaveManager.getLatestBackup(shortcut)) }
+    val undoable by produceState(false, shortcut.file.path) { // AGVN: saves a change of Wine replaced
+        value = withContext(Dispatchers.IO) { AgvnSaveRestore.undoable(shortcut) }
+    }
     var message by remember { mutableStateOf<String?>(null) }
 
     fun refreshLatest() {
@@ -243,25 +249,18 @@ private fun GameSavesPanel(shortcut: Shortcut, onClose: () -> Unit) {
                     }
 
                     OutlinedButton(
+                        // AGVN: asks first, and keeps the saves the backup replaces
                         onClick = {
                             if (!busy) {
                                 busy = true
-                                message = context.getString(R.string.agvn_ui_library_restoring)
-                                scope.launch {
-                                    val result = withContext(Dispatchers.IO) {
-                                        GameSaveManager.restoreLatest(shortcut)
-                                    }
-                                    message = if (result.ok) {
-                                        context.getString(R.string.agvn_ui_library_restored, result.fileCount)
-                                    } else {
-                                        context.getString(R.string.agvn_ui_library_restore_failed, result.error ?: context.getString(R.string.agvn_ui_library_unknown_error))
-                                    }
+                                AgvnSaveRestore.ask(context as Activity, shortcut) {
+                                    refreshLatest()
                                     busy = false
                                 }
                             }
                         },
                         modifier = Modifier.weight(1f),
-                        enabled = !busy && latest != null
+                        enabled = !busy && (latest != null || undoable)
                     ) {
                         Text(stringResource(R.string.agvn_ui_library_restore))
                     }

@@ -21,8 +21,8 @@ import com.winlator.cmod.R;
 
 /**
  * The menu Back (or [☰]) opens on a "Chạy nhẹ" game: a panel on the left, dark as the Windows games' sidebar, with
- * the game's own menu, the keyboard, the on-screen keys (show, opacity, move, key sets), the HUD, "Gửi nhật ký", "Chạy bằng
- * Windows" and quitting. The game keeps running behind it; Back or a tap beside the panel closes it.
+ * the game's own menu, the keyboard, the on-screen keys (show, opacity, move, key sets, the speed of "Tua nhanh"), the
+ * HUD, "Gửi nhật ký", "Chạy bằng Windows" and quitting. The game keeps running behind it; Back or a tap beside the panel closes it.
  */
 final class AgvnLightMenu {
     private static final int TEXT = 0xFFDDF6FF, MUTED = 0xFF9FA5B1, ROW = 0xFF1A1A20, PANEL = 0xF2121216;
@@ -64,11 +64,15 @@ final class AgvnLightMenu {
         row("▶", R.string.agvn_html_keep_playing, TEXT, this::close);
         row("☰", R.string.agvn_html_menu, TEXT, () -> after(tools.host::openGameMenu));
         row("⌨", R.string.agvn_bar_keyboard, TEXT, () -> after(tools.host::showKeyboard));
+        if (tools.host.settingsLabel() != 0) row("⚙", tools.host.settingsLabel(), TEXT, () -> after(tools.host::openSettings));
+        AgvnLightKeyCard.attach(tools, rowLayout("💡", R.string.agvn_nc_card_title, TEXT), rowLayout("★", R.string.agvn_nc_cheat_open, TEXT), this::after);
         text(a.getString(R.string.agvn_light_keys_section), 12, MUTED, true, px(12), 0);
         keys = switchRow("👁", R.string.agvn_rgss_show_keys, (b, on) -> { if (!filling) tools.setKeysShown(on); });
         opacity = seekRow();
         row("✎", R.string.agvn_light_edit, TEXT, tools::edit);
         row("🗂", R.string.agvn_light_sets, TEXT, tools::openSets);
+        if (tools.fast != null) tools.fast.speedRow(rowLayout("⏩", R.string.agvn_nc_fast_speed, TEXT));
+        if (tools.fast != null) text(a.getString(R.string.agvn_nc_fast_hint, a.getString(R.string.agvn_light_fast_forward)), 12, MUTED, false, px(4), 0);
         text(a.getString(R.string.agvn_light_other_section), 12, MUTED, true, px(12), 0);
         hud = switchRow("📊", R.string.agvn_light_hud, (b, on) -> { if (!filling) tools.setHud(on); });
         row("⏺", R.string.agvn_record_toggle, TEXT, () -> after(() -> AgvnRecordActivity.toggle(tools.activity)));
@@ -98,6 +102,7 @@ final class AgvnLightMenu {
         filling = false;
         open = true;
         root.setVisibility(View.VISIBLE);
+        root.bringToFront(); // over a bar that came later, as the keys' card of a game's first play
         scroll.setTranslationX(-width - px(10));
         scroll.animate().translationX(0).setDuration(160).start();
     }

@@ -88,11 +88,7 @@
     <string name="agvn_renpy_unpack_failed">Could not prepare Ren\'Py. Your storage may be full: free at least 100 MB, then open it again.</string>
     <string name="agvn_renpy_no_web">AGVN Player doesn\'t open web pages from inside games.</string>
     <string name="agvn_renpy_failed_title">The game couldn\'t open</string>
-    <string name="agvn_renpy_failed_message">This game doesn\'t run with Lite Run yet. You can run it with Windows.\n\nError log (send it to AGVN if needed): %1$s</string>
     <string name="agvn_rgss_show_keys">Show on-screen keys</string>
-    <string name="agvn_godot_failed_title">The game couldn\'t open</string>
-    <string name="agvn_godot_failed_message">Godot stopped before the game showed anything: %1$s\n\nThe game\'s Windows version usually still works: tap \"Run with Windows\". Logs are in AGVN-Player/godot.</string>
-    <string name="agvn_godot_failed_unknown">unknown reason</string>
     <string name="agvn_rgss_failed_title">The game stopped with an error</string>
     <string name="agvn_rgss_failed_message">This game hit an error with Lite Run. You can run it with Windows. The game\'s original error:</string>
     <string name="agvn_rgss_script_failed">The game\'s script stopped with the error below. Run with Windows usually stops at the same spot, so please send the logs to AGVN. The game\'s original error:</string>

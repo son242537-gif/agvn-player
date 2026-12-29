@@ -88,11 +88,7 @@
     <string name="agvn_renpy_unpack_failed">Gagal menyiapkan Ren\'Py. Penyimpanan ponsel mungkin penuh: kosongkan minimal 100 MB lalu buka lagi.</string>
     <string name="agvn_renpy_no_web">AGVN Player tidak membuka halaman web dari dalam game.</string>
     <string name="agvn_renpy_failed_title">Game belum bisa dibuka</string>
-    <string name="agvn_renpy_failed_message">Game ini belum bisa berjalan dengan Mode Ringan. Anda bisa menjalankannya dengan Windows.\n\nLog error (kirim ke AGVN jika perlu): %1$s</string>
     <string name="agvn_rgss_show_keys">Tampilkan tombol layar</string>
-    <string name="agvn_godot_failed_title">Game belum bisa dibuka</string>
-    <string name="agvn_godot_failed_message">Godot berhenti sebelum game tampil: %1$s\n\nVersi Windows game biasanya tetap bisa berjalan: ketuk \"Jalankan dengan Windows\". Log ada di AGVN-Player/godot.</string>
-    <string name="agvn_godot_failed_unknown">alasan tidak diketahui</string>
     <string name="agvn_rgss_failed_title">Game berhenti karena error</string>
     <string name="agvn_rgss_failed_message">Game ini error saat berjalan dengan Mode Ringan. Anda bisa menjalankannya dengan Windows. Error asli dari game:</string>
     <string name="agvn_rgss_script_failed">Script game berhenti karena error di bawah. Dengan Windows biasanya juga berhenti di tempat yang sama, jadi kirim log ke AGVN. Error asli dari game:</string>

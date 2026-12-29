@@ -106,6 +106,8 @@ public final class AgvnImportDialog {
         msg.append(activity.getString(R.string.agvn_import_preview_controls, activity.getString(AgvnLayouts.labelRes(AgvnLayouts.kindFor(p, candidate.engine))))).append('\n');
         if (AgvnRunMode.atImport(p, candidate.engine, gameDir, new File(gameDir, candidate.exe), existing != null ? existing.runner : null) != null)
             msg.append(activity.getString(R.string.agvn_import_preview_html)).append('\n');
+        else if (AgvnRenpyNewer.needsWindows(gameDir))
+            msg.append(activity.getString(R.string.agvn_nc_renpy_newer)).append('\n');
         if (AgvnLocale.JAPANESE.equals(AgvnLocale.forGame(p, candidate.engine, gameDir.getName(), candidate.exe)))
             msg.append(activity.getString(R.string.agvn_import_preview_japanese)).append('\n');
         if (eff.texturePool > 0 && candidate.engine == GameExeResolver.Engine.UNREAL) {
@@ -155,7 +157,7 @@ public final class AgvnImportDialog {
                 FileManagerFragment.ensureExternalStorageMapped(container, exe); // a memory card's game: its drive letter
                 File made = AgvnGameImporter.importGame(activity, container, candidate, tier);
                 if (older != null) {
-                    AgvnGameVersions.copyFolderSaves(older, new com.winlator.cmod.container.Shortcut(container, made));
+                    AgvnGameVersions.copyFolderSaves(activity, older, new com.winlator.cmod.container.Shortcut(container, made));
                     olderName = older.name;
                 }
             } catch (Exception e) {

@@ -88,11 +88,7 @@
     <string name="agvn_renpy_unpack_failed">Không chuẩn bị được Ren\'Py. Bộ nhớ máy có thể đã đầy: hãy để trống ít nhất 100 MB rồi mở lại.</string>
     <string name="agvn_renpy_no_web">AGVN Player không mở trang web từ trong game.</string>
     <string name="agvn_renpy_failed_title">Game chưa mở được</string>
-    <string name="agvn_renpy_failed_message">Game này chưa chạy được bằng Chạy nhẹ. Bạn có thể chạy bằng Windows.\n\nNhật ký lỗi (gửi cho AGVN nếu cần): %1$s</string>
     <string name="agvn_rgss_show_keys">Hiện phím ảo</string>
-    <string name="agvn_godot_failed_title">Game chưa mở được</string>
-    <string name="agvn_godot_failed_message">Godot dừng trước khi game hiện hình: %1$s\n\nBản Windows của game thường vẫn chạy được: bấm \"Chạy bằng Windows\". Nhật ký nằm ở AGVN-Player/godot.</string>
-    <string name="agvn_godot_failed_unknown">không rõ lý do</string>
     <string name="agvn_rgss_failed_title">Game bị dừng vì lỗi</string>
     <string name="agvn_rgss_failed_message">Game này gặp lỗi khi chạy bằng Chạy nhẹ. Bạn có thể chạy bằng Windows. Lỗi gốc của game:</string>
     <string name="agvn_rgss_script_failed">Script của game dừng vì lỗi bên dưới. Chạy bằng Windows thường cũng dừng ở cùng chỗ đó, nên hãy gửi nhật ký cho AGVN. Lỗi gốc của game:</string>

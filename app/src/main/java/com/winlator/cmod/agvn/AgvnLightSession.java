@@ -95,6 +95,14 @@ public final class AgvnLightSession {
         store(ctx, p);
     }
 
+    /** The game went on after all (RPG Maker's Retry button): its error is nothing to ask about. */
+    static synchronized void wentOn(Context ctx) {
+        Properties p = read(ctx);
+        if (p.remove(ERROR) == null) return;
+        p.remove(SHOWN);
+        store(ctx, p);
+    }
+
     /** The HTML game's page process died (crash, or Android took its memory). */
     static void pageCrashed(Context ctx) {
         set(ctx, PAGE_CRASH, "1");

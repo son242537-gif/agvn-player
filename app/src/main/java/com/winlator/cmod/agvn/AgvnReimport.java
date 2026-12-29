@@ -35,8 +35,10 @@ final class AgvnReimport {
             "rendererSwapRB", "graphicsColorMode", "graphicsFilterMode", "graphicsFpsPreset", "graphicsPostFXMode",
             "graphicsSharpness", "nativeFpsLimiterEnabled", "nativeFpsLimit", "agvnVsyncPacing", "gameSavesEnabled",
             "autoSaveBackup", AgvnQuality.EXTRA_QUALITY, AgvnGameImporter.EXTRA_TIER, AgvnGameImporter.EXTRA_TEXTURE_POOL,
-            "agvnCamera", "agvnControls", "agvnControlsAuto", "agvnControlsOwn", "agvnControlsHidden", "agvnFit",
+            AgvnGameImporter.EXTRA_TIER_RULES, // not a choice: goes with the tier (DeviceTierManager.forGame)
+            "agvnCamera", "agvnControls", "agvnControlsAuto", "agvnControlsOwn", "agvnControlsHidden", AgvnPadPlay.EXTRA, "agvnFit",
             "agvnFitWindow", "agvnSharp", "agvnUnityOwnQuality", "agvnRgssFrameSkip", "agvnFrameLockFps",
+            AgvnMenuChoices.SOFT_STRETCH,
             AgvnProfileArgs.EXTRA, AgvnProfileEnv.EXTRA, AgvnProfileLocale.EXTRA);
 
     private AgvnReimport() {}
@@ -46,7 +48,7 @@ final class AgvnReimport {
         Map<String, String> out = new LinkedHashMap<>();
         if (desktopFile == null || !desktopFile.isFile()) return out;
         boolean extra = false;
-        for (String line : FileUtils.readLines(desktopFile)) {
+        for (String line : AgvnLibraryFile.lines(desktopFile)) {
             if (line.startsWith("[")) extra = line.trim().equals("[Extra Data]");
             int eq = line.indexOf('=');
             if (extra && eq > 0) out.put(line.substring(0, eq), line.substring(eq + 1));

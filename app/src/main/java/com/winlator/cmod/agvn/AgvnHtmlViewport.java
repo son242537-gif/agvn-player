@@ -15,7 +15,8 @@ import java.util.regex.Pattern;
  * out a quarter wider than the screen and not shown smaller: its title sat at x≈1570 instead of 1255, its long lines
  * ran off the right edge. Android's WebView does this without its "wide viewport": the layout takes the page's scale,
  * the display does not (Chromium's quirks for WebView). Such a page gets the wide viewport, as Chrome does; a page
- * that asks for no scale below 1, RPG Maker's and Tyrano's among them, stays as it is. Pure Java (JVM-testable).
+ * that asks for no scale below 1 stays as it is. RPG Maker's page, which says nothing of its width, is given the
+ * screen's ({@link #screenWide}). Pure Java (JVM-testable).
  */
 final class AgvnHtmlViewport {
     /** How much of the page is read for its meta tags. */
@@ -24,6 +25,10 @@ final class AgvnHtmlViewport {
     private static final Pattern VIEWPORT = Pattern.compile("name\\s*=\\s*[\"']?viewport", Pattern.CASE_INSENSITIVE);
     private static final Pattern CONTENT = Pattern.compile("content\\s*=\\s*(\"([^\"]*)\"|'([^']*)')", Pattern.CASE_INSENSITIVE);
     private static final Pattern SCALE = Pattern.compile("initial-scale\\s*=\\s*([0-9]*\\.?[0-9]+)", Pattern.CASE_INSENSITIVE);
+    /** For {@link #screenWide}: a comment, passed over, a meta tag, or the head (1). */
+    private static final Pattern TAG = Pattern.compile("<!--.*?-->|<meta\\b[^>]*>|(<head(?:\\s[^>]*)?>)",
+            Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
+    private static final Pattern SIZED = Pattern.compile("\\b(?:width|initial-scale)\\s*=", Pattern.CASE_INSENSITIVE);
 
     private AgvnHtmlViewport() {}
 
@@ -52,6 +57,33 @@ final class AgvnHtmlViewport {
             }
         }
         return null;
+    }
+
+    /**
+     * The page {@code html} of the game in {@code root}, laid out as wide as the screen when the game is RPG Maker's and
+     * its page names neither a width nor a scale. The engine's own page does not ({@code content="user-scalable=no"}),
+     * and WebView then keeps a window 980 wide of which the screen shows its own width, 837 on a POCO F8 Pro
+     * (11/12/2026): the game's picture sat right, but what a plugin puts at the window's right edge, a CHEAT button or a
+     * fast-forward bar, was off the screen. On a PC the page is as wide as its window. The line is the one that was put
+     * into such games one by one; here only the page as served changes, and one that says how wide it is does not.
+     */
+    static byte[] screenWide(File root, byte[] html) {
+        if (AgvnHtmlFiles.resolve(root, "/js/rpg_core.js") == null && AgvnHtmlFiles.resolve(root, "/js/rmmz_core.js") == null)
+            return html;
+        String page = new String(html, StandardCharsets.ISO_8859_1); // byte for byte: these tags are ASCII
+        String line = "<meta name=\"viewport\" content=\"width=device-width, user-scalable=no\">";
+        int at = -1;
+        Matcher tag = TAG.matcher(page);
+        while (tag.find()) {
+            if (tag.group(1) != null && at < 0) at = tag.end(); // a page with no viewport line gets one in its head
+            if (tag.group().startsWith("<!") || !VIEWPORT.matcher(tag.group()).find()) continue;
+            Matcher content = CONTENT.matcher(tag.group());
+            if (!content.find() || SIZED.matcher(content.group(1)).find()) return html;
+            at = tag.start() + content.start(1) + 1;
+            line = content.group(1).length() > 2 ? "width=device-width, " : "width=device-width";
+            break;
+        }
+        return at < 0 ? html : (page.substring(0, at) + line + page.substring(at)).getBytes(StandardCharsets.ISO_8859_1);
     }
 
     private static String head(File index) {

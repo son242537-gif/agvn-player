@@ -1,7 +1,6 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Color;
@@ -51,6 +50,8 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
     private File quitFile;
     private TextView splash;
     private AgvnLightTools tools;
+    /** "Chữ và giọng đọc", once opened from the menu. */
+    private AgvnReadingPanel reading;
     /** True once Ren'Py shows its first screen; before that Back just leaves (a dialog then would stop Ren'Py). */
     private volatile boolean started;
     private volatile boolean failed;
@@ -144,6 +145,10 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         nativeSetEnv(AgvnRenpyVolume.ENV, getIntent().getBooleanExtra(AgvnRenpyVolume.INTENT, false) ? "1" : "0");
         nativeSetEnv("AGVN_RENPY_STRETCH", getIntent().getBooleanExtra(AgvnFullscreen.INTENT, false) ? "1" : "0");
         nativeSetEnv("AGVN_RENPY_LIVE2D_MISSING", screenText(R.string.agvn_ui_agvn2_renpy_live2d_missing)); // main.py
+        // "Chữ và giọng đọc", and the language of a game that runs for the first time (agvn_reading.py)
+        readingFile().delete(); // asked for the game before, which closed first
+        nativeSetEnv("AGVN_RENPY_READING", readingFile().getPath());
+        nativeSetEnv("AGVN_RENPY_LANGUAGE", AgvnLanguage.textLanguage(this));
         Log.i(TAG, "Ren'Py game " + gameDir + ", logs in " + publicDir);
     }
 
@@ -154,6 +159,15 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         Configuration english = new Configuration(getResources().getConfiguration());
         english.setLocale(Locale.ENGLISH);
         return createConfigurationContext(english).getString(res);
+    }
+
+    private File readingFile() {
+        return new File(getCacheDir(), "agvn-renpy-reading" + engine());
+    }
+
+    /** "Chữ và giọng đọc", from the menu ({@link AgvnRenpyHost}). */
+    void openReading() {
+        if (reading == null || reading.isClosed()) reading = new AgvnReadingPanel(this, readingFile());
     }
 
     @Override
@@ -194,10 +208,12 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        if (tools != null) tools.pad.on(event, this); // a gamepad's first button takes the on-screen keys away
         boolean mouse = (event.getSource() & InputDevice.SOURCE_MOUSE) == InputDevice.SOURCE_MOUSE;
         if (event.getKeyCode() != KeyEvent.KEYCODE_BACK || mouse) return super.dispatchKeyEvent(event);
         if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
-            if (tools != null) tools.onBack();
+            if (reading != null && !reading.isClosed()) reading.close();
+            else if (tools != null) tools.onBack();
             else end(); // before the first screen a menu would stop Ren'Py
         }
         return true;
@@ -234,18 +250,10 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         String error = AgvnRenpyGame.errorSince(publicDir, startMs); // "ModuleNotFoundError: No module named 'saga'"
         // the dialog offers the fixes: nothing for the doctor to ask again
         AgvnLightSession.shown(this, error != null ? error : "Ren'Py stopped before its first screen");
-        boolean windows = AgvnHtmlGame.hasWindowsExe(this);
-        String message = getString(R.string.agvn_renpy_failed_message, new File(publicDir, "traceback.txt").getPath())
-                + (error != null ? "\n\n" + error : "");
-        runOnUiThread(() -> {
-            AlertDialog.Builder b = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle(R.string.agvn_renpy_failed_title)
-                    .setMessage(message)
-                    .setNegativeButton(R.string.agvn_close, (d, w) -> end())
-                    .setCancelable(false);
-            if (windows) b.setPositiveButton(R.string.agvn_html_use_windows, (d, w) -> switchToWindows());
-            b.show();
-        });
+        Runnable windows = AgvnHtmlGame.hasWindowsExe(this) ? this::switchToWindows : null;
+        AgvnLightFailure.Reason why = AgvnRenpyNewer.tooNew(gameDir) ? AgvnLightFailure.Reason.NEWER // no Windows copy here
+                : AgvnLightFailure.reason(error);
+        runOnUiThread(() -> AgvnLightFailure.ask(this, why, error != null ? error : "", gameDir, windows, this::end));
     }
 
     /**

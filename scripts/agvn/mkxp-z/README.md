@@ -22,13 +22,22 @@ Cùng thư mục `assets/agvn/mkxp-z` còn có phần của AGVN, script này kh
   - `normalize.rb`: `089c87f05934646902828f97385aa7843a4a79e6863d90a66033fdac3b1bc4a1`
   - `tables.rb`: `a19a5ccdc58df5ac5c21cb2068513c7c6772fd2dfcc6c2dcc06d8cb415a802eb`
 - `agvn_fps.rb`: báo số khung hình mỗi giây của game cho HUD và "Tự sửa lỗi".
-- `agvn_fast.rb` (01/12/2026): phím "Tua nhanh". Lúc tệp cờ của app còn đó (`AGVN_RGSS_FAST_FILE`), ba lần
-  `Graphics.update` chỉ vẽ một, nên vòng lặp của game chạy nhanh gấp 3; `Graphics.frame_count` vẫn đếm đủ và
-  `Graphics.wait` chờ ngắn bằng một phần ba. Nạp trước mọi script khác có bọc `Graphics.update`. Thử:
+- `agvn_fast.rb` (01/12/2026): phím "Tua nhanh". Lúc tệp cờ của app còn đó (`AGVN_RGSS_FAST_FILE`), tệp dài bao nhiêu
+  byte (2 đến 4) thì bấy nhiêu lần `Graphics.update` chỉ vẽ một, nên vòng lặp của game chạy nhanh gấp ngần ấy;
+  `Graphics.frame_count` vẫn đếm đủ và `Graphics.wait` chờ ngắn lại đúng tỉ lệ. Nạp trước mọi script khác có bọc
+  `Graphics.update`. Thử:
   `ruby scripts/agvn/mkxp-z/test-agvn-fast.rb`.
+- `agvn_screen.rb` (29/12/2026): game tự đặt cỡ hình bằng `Graphics.resize_screen` thì khung hình và tỉ lệ chuột theo
+  cỡ mới. mkxp-z chỉ tính lại hai thứ đó khi cửa sổ đổi cỡ, mà cửa sổ trên điện thoại luôn là cả màn hình. Thử:
+  `ruby scripts/agvn/mkxp-z/test-agvn-screen.rb` (Ruby đời nào cũng được).
+- `agvn_env.rb` (29/12/2026): các biến thư mục của Windows (`APPDATA`, `CommonProgramFiles`, `USERPROFILE`, `TEMP`,
+  `SystemRoot`…), chỉ đặt khi máy chưa có, trỏ vào ổ C Wine của game (`AGVN_RGSS_DRIVE_C`). Tên viết hoa hay thường
+  đều tra được, như Ruby trên Windows. Trên điện thoại chúng trống, nên script ghép chúng với tên tệp làm game dừng.
+  Thử: `ruby scripts/agvn/mkxp-z/test-agvn-env.rb` (Ruby đời nào cũng được).
 - `agvn_win32.rb`, `agvn_win32_screen.rb`, `agvn_win32_ini.rb` (từ bản 0.1.77): nạp ngay sau `win32_wrap.rb`, không
   sửa file đó. Tên DLL viết kiểu nào (`USER32.DLL`, `System/KGL2.klib`) cũng tra được, không bao giờ làm văng game; hàm
-  không có bản giả trả 0 và ghi một dòng `Win32API giả: <dll>!<hàm>` vào `tim-tep.txt`. Các hàm đo màn hình, cửa sổ và
+  không có bản giả trả 0 (chuỗi rỗng khi script khai hàm trả về chuỗi, kiểu `P`) và ghi một dòng
+  `Win32API giả: <dll>!<hàm>` vào `tim-tep.txt`. Các hàm đo màn hình, cửa sổ và
   đọc `.ini` trả lời như PC có màn hình là màn điện thoại. Xem `docs/agvn/tu-sua-loi.md`, "Game RPG Maker VX Ace văng lúc
   nạp script vì Win32API". Kiểm trên PC: `ruby scripts/agvn/mkxp-z/test-agvn-win32.rb`.
 - `agvn_win32_rescue.rb`, `agvn_win32_input.rb`, `agvn_dl.rb`, `agvn_text_files.rb` (từ bản 0.1.78):

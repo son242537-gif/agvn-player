@@ -15,7 +15,7 @@ import java.util.function.Consumer;
 /**
  * Serves the page of an Electron game packed in app.asar ({@link AgvnElectronGame}) to "Chạy nhẹ", as
  * {@link AgvnHtmlFiles} serves a game folder: from the page's folder in the archive, names found ignoring case, the
- * entry page with html-compat.js first, and nothing from outside the archive (app.asar.unpacked/ aside) but
+ * game's pages with html-compat.js first, and nothing from outside the archive (app.asar.unpacked/ aside) but
  * resources/patch/: a file there wins over the archive's, as the main script of an Electron 44 game served them
  * (31/10/2026).
  */
@@ -45,11 +45,18 @@ final class AgvnHtmlAsar {
         return new AgvnHtmlAsar(asar, inner.isEmpty() ? "" : inner + "/");
     }
 
-    /** The archive's path for URL path {@code urlPath} ("/res/a%20b.png"), or null when it has none. */
+    /** The archive's path for URL path {@code urlPath} ("/res/a%20b.png"; for "/x/" x/index.html), or null for none. */
     String find(String urlPath) {
         String path = AgvnHtmlFiles.decode(urlPath == null ? "" : urlPath);
-        if (path.isEmpty() || path.equals("/")) path = "/index.html";
-        return asar.find(root + path);
+        String page = path.isEmpty() || path.endsWith("/") ? asar.find(root + path + "/index.html") : null;
+        return page != null ? page : asar.find(root + path);
+    }
+
+    /** The length of the file for URL path {@code urlPath}, resources/patch/'s or the archive's; -1 for none. */
+    long size(String urlPath) {
+        File f = patched(urlPath);
+        String real = f == null ? find(urlPath) : null;
+        return f != null ? f.length() : real != null ? asar.length(real) : -1;
     }
 
     /** URL path {@code urlPath} ("/res/a%20b.png", still encoded) from resources/patch/, as the page's folder is there. */

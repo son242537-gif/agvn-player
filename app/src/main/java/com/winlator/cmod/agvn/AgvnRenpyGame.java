@@ -75,9 +75,13 @@ public final class AgvnRenpyGame {
         return false;
     }
 
-    /** True when "Chạy nhẹ" can run the game: a Ren'Py 8 game with its game/ folder. */
+    /**
+     * True when "Chạy nhẹ" can run the game: a Ren'Py 8 game with its game/ folder, not one left to Windows for being
+     * too new ({@link AgvnRenpyNewer}).
+     */
     public static boolean canRun(File gameDir) {
-        return gameDir != null && new File(gameDir, "game").isDirectory() && pythonOf(gameDir) == 3;
+        return gameDir != null && new File(gameDir, "game").isDirectory() && pythonOf(gameDir) == 3
+                && !AgvnRenpyNewer.needsWindows(gameDir);
     }
 
     /**
@@ -147,14 +151,14 @@ public final class AgvnRenpyGame {
     /**
      * Called by AgvnHtmlGame.redirect for a shortcut set to "Chạy nhẹ" Ren'Py: a Ren'Py 8 game, or a Ren'Py 6 or 7 one
      * on trial (only the player or the profile sets that runner for it). Returns false, so the game runs in Wine, when
-     * its folder moved or no longer holds a Ren'Py game.
+     * its folder moved, no longer holds a Ren'Py game or holds one too new ({@link AgvnRenpyNewer}).
      */
     static boolean start(Activity activity, Intent from, Map<String, String> extras) {
         String dir = extras.get(AgvnGameImporter.EXTRA_GAME_DIR);
         File gameDir = dir != null && !dir.isEmpty() ? new File(dir) : null;
         if (!canRun(gameDir) && !AgvnRenpyPy2.canTry(gameDir)) return false;
         AgvnMemorySaver.applyRenpyLight(activity, gameDir, extras.get(AgvnQuality.EXTRA_QUALITY),
-                "1".equals(extras.get(AgvnMemorySaver.EXTRA_RAM_SHORT)));
+                extras.get(AgvnGameImporter.EXTRA_TIER_RULES), "1".equals(extras.get(AgvnMemorySaver.EXTRA_RAM_SHORT)));
         // a Ren'Py 6/7 game runs on Ren'Py 7 itself, unless its trial on Ren'Py 8 has saves Ren'Py 7 cannot read
         File trialSaves = AgvnRenpyPy2.savesDir(publicDir(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), gameDir));
         boolean seven = AgvnRenpy7.wanted(AgvnRenpyFiles.bundled(activity, 7), pythonOf(gameDir),

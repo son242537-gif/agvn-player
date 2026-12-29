@@ -216,6 +216,7 @@ public class VulkanXServerView extends XServerRendererView implements SurfaceHol
                     nativeSetPaced(nativeHandle, pacedPresentation);
                     nativeSetFilterMode(nativeHandle, pendingFilterMode);
                     nativeSetSwapRB(nativeHandle, pendingSwapRB);
+                    nativeSetStretchMode(nativeHandle, pendingStretchMode); // AGVN: a soft stretch put back before the first surface
                     nativeSetPostFXMode(nativeHandle, pendingPostFXMode);
                     nativeSetSharpness(nativeHandle, pendingSharpness);
                     updateTransform();

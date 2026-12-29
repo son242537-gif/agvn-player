@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): the texts of values/agvn_ui_nc_engine_strings.xml. -->
+<resources>
+    <string name="agvn_nc_light_fail_storage">The phone\'s storage is full, so the game couldn\'t write its files. Delete some files, then open the game again.</string>
+    <string name="agvn_nc_light_fail_memory">The phone ran out of RAM while opening the game. Close other apps, then open the game again.</string>
+    <string name="agvn_nc_light_fail_newer">The game was made with a newer tool version that Lite Run doesn\'t support yet.</string>
+    <string name="agvn_nc_light_fail_part">The game needs a part that only its Windows version has.</string>
+    <string name="agvn_nc_light_fail_files">A file of the game is missing or damaged, usually because it wasn\'t fully downloaded or extracted.</string>
+    <string name="agvn_nc_light_fail_graphics">The phone couldn\'t start the way of drawing the game needs.</string>
+    <string name="agvn_nc_light_fail_script">The game hit an error while opening and stopped before showing anything.</string>
+    <string name="agvn_nc_light_fail_unknown">The game stopped before showing anything and didn\'t say why.</string>
+    <string name="agvn_nc_light_fail_windows">Its Windows version usually still works: tap \"Run with Windows\".</string>
+    <string name="agvn_nc_light_fail_no_exe">This game folder has no Windows version (an .exe file). If you have the game\'s Windows version, add that one.</string>
+    <string name="agvn_nc_light_fail_logs">If it still doesn\'t work, tap \"Send logs to AGVN\" to get help.</string>
+    <string name="agvn_nc_light_fail_raw">The game\'s own error: %1$s</string>
+    <string name="agvn_nc_renpy_newer">The game was made with a newer tool version that Lite Run doesn\'t support yet, so the app runs it with Windows.</string>
+    <string name="agvn_nc_black_light_detail">The game has run for %1$d seconds without showing anything. This game can use Lite Run, which doesn\'t need Windows. You can undo this in \"Auto Fix\" if it doesn\'t help.</string>
+    <string name="agvn_nc_reading_title">Text and voice</string>
+    <string name="agvn_nc_reading_hint">Changes show in the game right away.</string>
+    <string name="agvn_nc_reading_size">Text size</string>
+    <string name="agvn_nc_reading_spacing">Line spacing</string>
+    <string name="agvn_nc_reading_less">%1$s: less</string>
+    <string name="agvn_nc_reading_more">%1$s: more</string>
+    <string name="agvn_nc_reading_font">Font</string>
+    <string name="agvn_nc_reading_font_game">the game\'s own</string>
+    <string name="agvn_nc_reading_font_clear">clear, easy to read</string>
+    <string name="agvn_nc_reading_font_dyslexic">for dyslexia</string>
+    <string name="agvn_nc_reading_voice">Read the text aloud</string>
+    <string name="agvn_nc_reading_voice_pick">Choose the phone\'s voice</string>
+    <string name="agvn_nc_reading_voice_missing">This phone has no voice for %1$s yet. Open \"Choose the phone\'s voice\" to get one. Until then the game is read in the voice it has.</string>
+    <string name="agvn_nc_reading_language">Game language</string>
+    <string name="agvn_nc_reading_language_own">the original</string>
+    <string name="agvn_nc_reading_reset">Put the text back as it was</string>
+    <string name="agvn_nc_reading_own_screen">Other settings (in English)</string>
+    <string name="agvn_nc_reading_busy">The game is busy. Wait a moment, then try again.</string>
+    <string name="agvn_nc_easyrpg_settings">Game settings (in English)</string>
+    <string name="agvn_nc_easyrpg_settings_hint">To keep your changes, choose &lt;Save Settings&gt; before closing.</string>
+</resources>

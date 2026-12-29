@@ -39,6 +39,9 @@ final class AgvnFixes {
             AgvnExe64.FIX, AgvnExeMain.FIX, AgvnDllProxy.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
             AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX);
+    /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
+    private static final List<String> TO_LIGHT = Arrays.asList(
+            "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);
     static final String SYSTEM = "System";
 
     /** A button: its fix id, its words, and what it sets ({@code to}). */
@@ -73,7 +76,7 @@ final class AgvnFixes {
     static List<Fix> applicable(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Set<String> tried,
             Properties state) {
         List<Fix> fixes = new ArrayList<>();
-        for (String id : finding.fixes()) {
+        for (String id : AgvnTurnipTiles.order(a, s, finding)) {
             if (tried.contains(id) && !ALWAYS.contains(id)) continue;
             Fix fix = make(a, s, finding, state, id);
             if (fix != null) fixes.add(fix);
@@ -102,10 +105,10 @@ final class AgvnFixes {
 
     /**
      * True when a problem names a fix of the game's settings among {@code ids}: one that names none (a missing Steam,
-     * a broken file: "Gửi nhật ký" alone) is not one another entry's settings fix (audit of 20/11/2026).
+     * a broken file: "Gửi nhật ký" alone, or "Chạy nhẹ") is not one another entry's settings fix (audit of 20/11/2026).
      */
     static boolean changesSettings(List<String> ids) {
-        for (String id : ids) if (!ALWAYS.contains(id)) return true;
+        for (String id : ids) if (!ALWAYS.contains(id) && !TO_LIGHT.contains(id)) return true;
         return false;
     }
 
@@ -117,10 +120,25 @@ final class AgvnFixes {
         return AgvnGoodConfig.tried(state).contains("wine-old") ? null : make(a, s, null, state, "wine-old");
     }
 
+    /**
+     * "Chạy nhẹ" for a game on Windows that has one and has not tried it yet, or null: for the black-screen bar
+     * ({@link AgvnBlackScreen}). Off the UI thread: it reads the game's folder.
+     */
+    static Fix light(Activity a, Shortcut s, Properties state) {
+        Set<String> tried = AgvnGoodConfig.tried(state);
+        for (String id : TO_LIGHT) {
+            Fix fix = tried.contains(id) ? null : make(a, s, null, state, id);
+            if (fix != null) return fix;
+        }
+        return null;
+    }
+
     private static Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Properties state, String id) {
         String runner = s.getExtra(AgvnHtmlGame.EXTRA_RUNNER);
         boolean light = AgvnHtmlGame.isLight(runner);
         if (light && (WINE_ONLY.contains(id) || id.startsWith("quality-") && !AgvnHtmlGame.RUNNER_RENPY.equals(runner))) return null;
+        if (TO_LIGHT.contains(id) && (light || AgvnRunMode.saysWindows(AgvnRenpyWine.profile(s)))) return null;
+        if (TO_LIGHT.contains(id) && AgvnRunMode.lightFailed(a, s)) return null; // it left there over an error
         switch (id) {
             case AgvnDllProxy.FIX: // the game's own copy of the DLL Wine named, a cheat's or a mod's
                 return AgvnDllProxy.fix(a, s, finding);
@@ -135,9 +153,13 @@ final class AgvnFixes {
                 return AgvnMediaFoundation.fix(a, s);
             case AgvnGpuAlloc.FIX: // the driver refused memory it could export: DXVK makes shared textures plain ones
                 return AgvnGpuAlloc.fix(a, s);
-            case "page-light": { // an Electron or NW.js game on Windows, its page in Android's own browser (AgvnElectronGame)
-                File page = light ? null : AgvnElectronGame.pageOf(AgvnEngineLogs.gameDir(s));
-                return page != null ? new Fix(id, a.getString(R.string.agvn_fix_page_light), page.getPath()) : null;
+            case "page-light": { // a web game on Windows, its page in Android's own browser (AgvnElectronGame)
+                GameExeResolver.Engine engine = AgvnRunMode.engine(s.getExtra(AgvnGameImporter.EXTRA_ENGINE));
+                File page = AgvnElectronGame.pageOf(AgvnEngineLogs.gameDir(s), engine);
+                // RPG Maker MV and MZ keep the same save files both ways (AgvnHtmlSaves); the other pages do not
+                int label = engine == GameExeResolver.Engine.RPGMAKER_MV
+                        ? R.string.agvn_fix_rgss_light : R.string.agvn_fix_page_light;
+                return page != null ? new Fix(id, a.getString(label), page.getPath()) : null;
             }
             case "rgss-light": { // an RPG Maker XP/VX/VX Ace game on Windows, back on mkxp-z (Chạy nhẹ needs no Wine)
                 String dir = s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR);
@@ -260,7 +282,7 @@ final class AgvnFixes {
     private static Fix quality(Activity a, Shortcut s, Properties state, String id) {
         AgvnQuality.Level now = AgvnQuality.current(s);
         boolean auto = now == AgvnQuality.Level.AUTO;
-        int step = (auto ? AgvnQuality.recommended(a) : now).step();
+        int step = (auto ? AgvnQuality.recommended(a, s) : now).step();
         int to = id.equals("quality-down") ? step - 1 : auto ? step : step + 1;
         if (to < 0 || to > 4) return null;
         AgvnQuality.Level level = AgvnQuality.Level.atStep(to);

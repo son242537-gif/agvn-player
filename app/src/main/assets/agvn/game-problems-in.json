@@ -94,7 +94,7 @@
     },
     "deadlock": {
       "title": "Game terkunci (deadlock), membeku",
-      "cause": "Thread-thread game saling menunggu tanpa akhir: satu thread memegang kunci tanpa melepasnya, thread utama menunggu kunci itu lebih dari 1 menit sehingga game membeku (biasanya saat memuat adegan, layar hitam). Ini bukan kerusakan data game: masalahnya ada di cara emulator CPU atau Wine menjalankan thread game di ponsel. Tiap perbaikan di bawah membuat game sedikit lebih lambat, jadi aplikasi hanya menyarankannya saat game terkunci."
+      "cause": "Thread-thread game saling menunggu tanpa akhir: satu thread memegang kunci tanpa melepasnya, thread utama menunggu kunci itu lebih dari 1 menit sehingga game membeku (biasanya saat memuat adegan, layar hitam). Ini bukan kerusakan data game: masalahnya ada di cara emulator CPU atau Wine menjalankan thread game di ponsel. Perbaikan pada emulator CPU atau Wine membuat game sedikit lebih lambat, jadi aplikasi hanya menyarankannya saat game terkunci."
     },
     "swapchain-frozen": {
       "title": "Game membeku tepat setelah mengganti mode gambar",
@@ -110,7 +110,7 @@
     },
     "froze-waiting": {
       "title": "Game macet: thread game saling menunggu tanpa akhir",
-      "cause": "Game berhenti menggambar dan diam saja sementara CPU hampir tidak bekerja: game tidak lagi memuat apa pun, thread-nya saling menunggu dan tidak ada yang berjalan lagi (sering saat memuat adegan atau tepat setelah game mulai). Ini bukan masalah data game: masalahnya ada pada cara emulator CPU atau Wine menjalankan thread game di ponsel. Menurunkan Grafis tidak membantu. Setiap perbaikan di bawah membuat game sedikit lebih lambat, jadi aplikasi hanya menawarkannya saat game macet seperti ini."
+      "cause": "Game berhenti menggambar dan diam saja sementara CPU hampir tidak bekerja: game tidak lagi memuat apa pun, thread-nya saling menunggu dan tidak ada yang berjalan lagi (sering saat memuat adegan atau tepat setelah game mulai). Ini bukan masalah data game: masalahnya ada pada cara emulator CPU atau Wine menjalankan thread game di ponsel. Menurunkan Grafis tidak membantu. Perbaikan pada emulator CPU atau Wine membuat game sedikit lebih lambat, jadi aplikasi hanya menawarkannya saat game macet seperti ini."
     },
     "dxvk-map-32": {
       "title": "Versi 32-bit game tidak bisa memakai memori grafis",
@@ -294,7 +294,7 @@
     },
     "report-artifacts": {
       "title": "Gambar ada bintik hitam, area hitam, garis, atau warna salah",
-      "cause": "Bintik hitam dan area hitam biasanya karena driver grafis salah menggambar satu langkah (buffer kedalaman LRZ, kompresi gambar UBWC, atau memori tile Turnip), karena texture terkompresi yang tidak bisa dibaca GPU, atau karena versi DXVK belum cocok dengan driver."
+      "cause": "Bintik hitam dan area hitam biasanya karena driver grafis salah menggambar satu langkah (buffer kedalaman LRZ, kompresi gambar UBWC, atau memori tile Turnip), karena texture terkompresi yang tidak bisa dibaca GPU, atau karena versi DXVK belum cocok dengan driver. Garis dan gambar yang robek juga bisa karena frame ditampilkan sebelum GPU selesai menggambarnya; \"Sinkron frame\" membuat game menunggu tiap frame, jadi bisa sedikit lebih lambat."
     },
     "report-black": {
       "title": "Layar hitam padahal game masih berjalan",

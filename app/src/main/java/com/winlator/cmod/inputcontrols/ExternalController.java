@@ -191,10 +191,42 @@ public class ExternalController {
     private void processTriggerButton(MotionEvent event) {
         float l = event.getAxisValue(MotionEvent.AXIS_LTRIGGER) == 0f ? event.getAxisValue(MotionEvent.AXIS_BRAKE) : event.getAxisValue(MotionEvent.AXIS_LTRIGGER);
         float r = event.getAxisValue(MotionEvent.AXIS_RTRIGGER) == 0f ? event.getAxisValue(MotionEvent.AXIS_GAS) : event.getAxisValue(MotionEvent.AXIS_RTRIGGER);
-        state.triggerL = l;
-        state.triggerR = r;
-        state.setPressed(IDX_BUTTON_L2, l == 1.0f);
-        state.setPressed(IDX_BUTTON_R2, r == 1.0f);
+        triggerAxes(l, r);
+    }
+
+    // AGVN: L2 and R2 of a gamepad that sends them as keys and has no axis for them (Switch Pro and others) did nothing,
+    // and every move of a stick set them to its trigger axes, which read 0 there. From Winlator-Ludashi 387e33c4
+    // (24/12/2026, GPL-3.0, https://github.com/StevenMXZ/Winlator-Ludashi); triggerAxes and triggerKey apart for the tests
+    void triggerAxes(float l, float r) {
+        if (l > 0f || !triggerLPressedViaButton) {
+            state.triggerL = l;
+            state.setPressed(IDX_BUTTON_L2, l == 1.0f);
+        }
+        if (r > 0f || !triggerRPressedViaButton) {
+            state.triggerR = r;
+            state.setPressed(IDX_BUTTON_R2, r == 1.0f);
+        }
+    }
+
+    /** L2 or R2 ({@code buttonIdx}) sent as a key; nothing when the gamepad has an axis for it, which says it all. */
+    void triggerKey(int buttonIdx, boolean pressed, boolean hasAxis) {
+        if (hasAxis) return;
+        if (buttonIdx == IDX_BUTTON_L2) {
+            triggerLPressedViaButton = pressed;
+            state.triggerL = pressed ? 1.0f : 0f;
+        } else {
+            triggerRPressedViaButton = pressed;
+            state.triggerR = pressed ? 1.0f : 0f;
+        }
+        state.setPressed(buttonIdx, pressed);
+    }
+
+    private static boolean hasAnalogTriggerAxis(InputDevice device, int primaryAxis, int fallbackAxis) {
+        if (device == null) return false;
+        InputDevice.MotionRange primary = device.getMotionRange(primaryAxis);
+        if (primary != null && primary.getRange() > 0f) return true;
+        InputDevice.MotionRange fallback = device.getMotionRange(fallbackAxis);
+        return fallback != null && fallback.getRange() > 0f;
     }
 
     public boolean isXboxController() {
@@ -368,8 +400,10 @@ public class ExternalController {
         int buttonIdx = getButtonIdxByKeyCode(keyCode);
         if (buttonIdx != -1) {
             if (buttonIdx == IDX_BUTTON_L2) {
+                triggerKey(buttonIdx, pressed, hasAnalogTriggerAxis(event.getDevice(), MotionEvent.AXIS_LTRIGGER, MotionEvent.AXIS_BRAKE));
                 return true;
             } else if (buttonIdx == IDX_BUTTON_R2) {
+                triggerKey(buttonIdx, pressed, hasAnalogTriggerAxis(event.getDevice(), MotionEvent.AXIS_RTRIGGER, MotionEvent.AXIS_GAS));
                 return true;
             } else
                 state.setPressed(buttonIdx, pressed);

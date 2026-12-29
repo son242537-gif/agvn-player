@@ -14,6 +14,10 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - File AGVN mới ghi `Copyright (c) 2026 agvn.io — MIT License`.
 - **Thành phần bên thứ ba** giữ giấy phép riêng, danh sách ở `app/src/main/assets/agvn/licenses.html`. Ví dụ:
   - Wine, Proton, VKD3D, PulseAudio: LGPL 2.1.
+  - Proton 9.0 arm64ec (Wine chính): LGPL 2.1. Sau bản 0.1.148 app sửa một chỗ trong `win32u.so` của nó, trên máy, lúc
+    mở game (`AgvnWinePointer`): 25 lệnh trong `process_mouse_message`, làm như commit "win32u: Better handle flags for
+    mouse in pointer messages." của Paul Gofman (Wine `b94237cd3486`, https://github.com/ValveSoftware/wine
+    `a08e3a242e6c`).
   - Proton 10.0-4 arm64ec (Wine thứ hai, cho game có phim WMV3 mà Proton 9 không phát được): LGPL 2.1.
     App giữ nguyên gói `proton-10.0-4-arm64ec.wcp` của bản phát hành `build-bionic-layers-20260930-v9` tại
     https://github.com/The412Banner/proton-wine (SHA-256 ghim trong `scripts/agvn/pins.txt`); mã nguồn đúng bản này là
@@ -39,10 +43,16 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     (commit 4129f19, 14/12/2026): shader bản đồ MV/MZ dựng highp, blur cường độ 0 một lượt, băng lỗi không nhận chạm.
     Tệp đó mang giấy phép GPL 3 (không phải MIT như các tệp AGVN khác), ghi công ở đầu tệp và ở màn giấy phép trong
     app. Các thứ khác học từ GameNative (`html-audio-compat.js`, `AgvnHtmlFiles.decode`) là viết lại, vẫn MIT.
+  - Winlator-Ludashi (https://github.com/StevenMXZ/Winlator-Ludashi, GPL 3 từ 11/11/2026; phần app dùng làm gốc là bản
+    trước ngày đó, MIT): các đoạn lấy **sau** ngày đó giữ GPL 3, tên commit ghi ở chú thích cạnh mã:
+    - `387e33c4` (24/12/2026): cò L2/R2 của tay cầm gửi bằng phím (`ExternalController`), bộ đệm của `FakeInputWriter`.
+    - `88d28ea` (13/12/2026): xin giữ chuột ngoài lại khi máy từ chối lần đầu (`AgvnMouseHold`, cả tệp theo GPL 3).
   - proot: GPL 2.
   - DXVK, D8VK, dxwrapper: zlib.
   - Box64, FEX, Mesa, cnc-ddraw: MIT.
-  - libadrenotools: BSD-2-Clause.
+  - libadrenotools và liblinkernsbypass: BSD-2-Clause. Bản vá cho Android 17 (trong `app/src/main/cpp/agvn/adrenotools.cmake`)
+    là của Henrik Rydgård: https://github.com/bylaws/liblinkernsbypass/pull/6 (commit `6b345182`) và
+    https://github.com/hrydgard/libadrenotools (commit `8e71ddf1`), cùng giấy phép.
   - Ren'Py 8.5.3 ("Chạy nhẹ" cho game Ren'Py): MIT. `librenpython.so` của Ren'Py chứa thêm Python (PSF), SDL2 (zlib),
     pyjnius (MIT), FFmpeg và FriBiDi (LGPL 2.1), OpenSSL (Apache 2.0) cùng các thư viện khác. Danh sách đủ nằm trong
     `LICENSE.txt` của Ren'Py; app hiện nguyên văn file này ở cuối màn giấy phép. Mã nguồn:

@@ -53,10 +53,6 @@
     <string name="agvn_ui_library_cloned">Selesai digandakan.</string>
     <string name="agvn_ui_library_icon_updated">Ikon diperbarui!</string>
     <string name="agvn_ui_library_icon_save_error">Gagal menyimpan ikon</string>
-    <string name="agvn_ui_library_device_unsupported">Maaf, perangkat Anda mungkin tidak didukung</string>
-    <string name="agvn_ui_library_shortcut_add_failed">Gagal menambahkan pintasan.</string>
-    <string name="agvn_ui_library_shortcut_added_pin">Pintasan ditambahkan!</string>
-    <string name="agvn_ui_library_shortcut_added">Pintasan ditambahkan.</string>
     <string name="agvn_ui_library_back">Kembali</string>
     <string name="agvn_ui_library_open_environment">Buka lingkungan</string>
     <string name="agvn_ui_library_saves">Save</string>
@@ -100,12 +96,11 @@
     <string name="agvn_ui_library_rescan_game">Pindai ulang lokasi save game</string>
     <string name="agvn_ui_library_backing_up">Mencadangkan…</string>
     <string name="agvn_ui_library_backup_done">Cadangan selesai: %1$d file.</string>
-    <string name="agvn_ui_library_backup_done_whole">Cadangan selesai: %1$d file. Folder save tersendiri tidak ditemukan, jadi seluruh profil Wine dicadangkan.</string>
-    <string name="agvn_ui_library_backup_done_whole_game">Cadangan selesai: %1$d file. Seluruh profil Wine dicadangkan karena folder save milik game ini tidak ditemukan.</string>
+    <string name="agvn_ui_library_backup_done_whole">Cadangan selesai: %1$d file. Aplikasi tidak yakin folder mana yang berisi save, jadi seluruh profil Wine dicadangkan.</string>
+    <string name="agvn_ui_library_backup_done_whole_game">Cadangan selesai: %1$d file. Seluruh profil Wine dicadangkan karena aplikasi tidak yakin folder mana yang berisi save game ini.</string>
     <string name="agvn_ui_library_backup_failed">Pencadangan gagal: %1$s</string>
     <string name="agvn_ui_library_unknown_error">kesalahan tidak diketahui</string>
     <string name="agvn_ui_library_backup_now">Cadangkan sekarang</string>
-    <string name="agvn_ui_library_restoring">Memulihkan cadangan terbaru…</string>
     <string name="agvn_ui_library_restored">%1$d file dipulihkan.</string>
     <string name="agvn_ui_library_restore_failed">Pemulihan gagal: %1$s</string>
     <string name="agvn_ui_library_restore">Pulihkan</string>

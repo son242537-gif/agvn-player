@@ -57,7 +57,7 @@ public final class AgvnMemorySaver {
     /** The step whose savings apply: the slider's step, or the phone's suggested step for AUTO. */
     static AgvnQuality.Level stepOf(Context ctx, Shortcut shortcut) {
         AgvnQuality.Level level = shortcut != null ? AgvnQuality.current(shortcut) : AgvnQuality.Level.AUTO;
-        return level == AgvnQuality.Level.AUTO ? AgvnQuality.recommended(ctx) : level;
+        return level == AgvnQuality.Level.AUTO ? AgvnQuality.recommended(ctx, shortcut) : level;
     }
 
     /** True when the game ran out of RAM on this phone before ({@link #markRamShort}): it then saves the most RAM. */
@@ -135,13 +135,14 @@ public final class AgvnMemorySaver {
 
     /**
      * "Chạy nhẹ" Ren'Py, before the game starts: the image cache cap of the game's "Đồ họa" step ({@code quality}, the
-     * shortcut's {@link AgvnQuality#EXTRA_QUALITY}), or Siêu nhẹ's when it ran out of RAM before ({@code ranOut}), as
-     * in Wine. Never throws: a failure must not block the launch.
+     * shortcut's {@link AgvnQuality#EXTRA_QUALITY}; {@code rules}: its {@link AgvnGameImporter#EXTRA_TIER_RULES}), or
+     * Siêu nhẹ's when it ran out of RAM before ({@code ranOut}), as in Wine. Never throws: a failure must not block the
+     * launch.
      */
-    static void applyRenpyLight(Context ctx, File gameDir, String quality, boolean ranOut) {
+    static void applyRenpyLight(Context ctx, File gameDir, String quality, String rules, boolean ranOut) {
         try {
             AgvnQuality.Level level = AgvnQuality.Level.of(quality);
-            level = level == AgvnQuality.Level.AUTO ? AgvnQuality.recommended(ctx) : level;
+            level = level == AgvnQuality.Level.AUTO ? AgvnQuality.recommended(DeviceTierManager.forGame(ctx, rules)) : level;
             AgvnRenpyCache.apply(gameDir, renpyCacheMb(memoryStep(level, ranOut)));
         } catch (Exception e) {
             Log.w(TAG, "Ren'Py memory setting not applied", e);

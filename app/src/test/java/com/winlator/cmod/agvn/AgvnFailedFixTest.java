@@ -112,9 +112,9 @@ public class AgvnFailedFixTest {
     @Test
     public void theBlackScreenBarUsesIt() throws IOException {
         String bar = source("AgvnBlackScreen");
-        assertTrue(bar.contains("AgvnPresentSync.blackFix(activity, s, state) != null;"));
+        assertTrue(bar.contains("AgvnPresentSync.blackFix(activity, s, state) : null;"));
         assertTrue(bar.contains("AgvnFailedFix.failed(state, AgvnFailedFix.screen(bigger),"));
-        assertTrue(bar.substring(bar.indexOf("private void offerSync("), bar.indexOf("private void show("))
+        assertTrue(bar.substring(bar.indexOf("private void offerTrial("), bar.indexOf("private void show("))
                 .contains("AgvnRepair.start(activity, s, black, fix)"));
         assertTrue(source("AgvnPresentSync").contains(
                 "return AgvnFailedFix.untried(state, AgvnRepairFixes.make(a, s, \"present-sync\"),"));

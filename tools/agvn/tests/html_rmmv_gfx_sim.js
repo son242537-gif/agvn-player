@@ -1,6 +1,7 @@
 /* Checks assets/agvn/html-rmmv-gfx.js with stand-ins for PIXI 5 (MZ) and PIXI 4 (MV): the tilemap shaders are built
  * highp and nothing else is, a blur of strength 0 is one pass, a real blur is PIXI's own, the error banner takes no
- * taps, and a page that is no RPG Maker game is left alone. Copyright (c) 2026 agvn.io - MIT License. */
+ * taps but its Retry button does, and a page that is no RPG Maker game is left alone. Copyright (c) 2026 agvn.io -
+ * MIT License. */
 const fs = require('fs'), vm = require('vm'), assert = require('assert'), path = require('path');
 const file = path.join(__dirname, '..', '..', '..', 'app', 'src', 'main', 'assets', 'agvn', 'html-rmmv-gfx.js');
 const src = fs.readFileSync(file, 'utf8');
@@ -17,7 +18,8 @@ function page(setup) {
 }
 // --- MZ (PIXI 5): the engine loads after the script, as on a real page
 let w = page();
-assert.strictEqual(w.styles[0].textContent, '#ErrorPrinter { pointer-events: none !important; }');
+assert.strictEqual(w.styles[0].textContent, '#ErrorPrinter { pointer-events: none !important; }'
+  + ' #ErrorPrinter button { pointer-events: auto !important; }');
 const built = [];
 w.PIXI = { settings: { PRECISION_FRAGMENT: 'mediump' }, filters: {},
   Program: { from(v, f) { built.push([w.PIXI.settings.PRECISION_FRAGMENT, f]); return { v, f }; } } };

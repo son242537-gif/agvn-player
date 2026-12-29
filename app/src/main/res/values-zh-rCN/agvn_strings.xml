@@ -88,11 +88,7 @@
     <string name="agvn_renpy_unpack_failed">无法准备 Ren\'Py。手机存储可能已满：请至少留出 100 MB 空间后重新打开。</string>
     <string name="agvn_renpy_no_web">AGVN Player 不会从游戏内打开网页。</string>
     <string name="agvn_renpy_failed_title">游戏暂时打不开</string>
-    <string name="agvn_renpy_failed_message">这个游戏暂时无法用轻量运行。你可以用 Windows 运行。\n\n错误日志（如有需要请发给 AGVN）：%1$s</string>
     <string name="agvn_rgss_show_keys">显示虚拟按键</string>
-    <string name="agvn_godot_failed_title">游戏暂时打不开</string>
-    <string name="agvn_godot_failed_message">Godot 在游戏显示画面前就停止了：%1$s\n\n游戏的 Windows 版通常仍能运行：点“用 Windows 运行”。日志位于 AGVN-Player/godot。</string>
-    <string name="agvn_godot_failed_unknown">原因不明</string>
     <string name="agvn_rgss_failed_title">游戏因出错而停止</string>
     <string name="agvn_rgss_failed_message">这个游戏用轻量运行时出错了。你可以用 Windows 运行。游戏的原始错误：</string>
     <string name="agvn_rgss_script_failed">游戏脚本因下面的错误而停止。用 Windows 运行通常也会停在同一处，所以请把日志发给 AGVN。游戏的原始错误：</string>

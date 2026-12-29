@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts about drivers and downloads, and about another app that opens a game. -->
+<resources>
+    <string name="agvn_nc_more_versions">Get more</string>
+    <string name="agvn_nc_more_versions_failed">The list could not be loaded. Check your connection, then tap \"Get more\" again.</string>
+    <string name="agvn_nc_outside_title">Let another app open games?</string>
+    <string name="agvn_nc_outside_question">%1$s wants to open \"%2$s\" from your library.\n\nIf you allow it, you will not be asked again when that app opens a game.</string>
+    <string name="agvn_nc_outside_allow">Allow</string>
+    <string name="agvn_nc_outside_unknown">Another app</string>
+    <string name="agvn_nc_outside_no_game">This game is not in your library, so another app cannot open it. Add it to the library, then try again.</string>
+</resources>

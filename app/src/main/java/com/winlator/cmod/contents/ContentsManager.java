@@ -181,29 +181,30 @@ public class ContentsManager {
                     TarCompressorUtils.Type.ZSTD, context, uri, file, null, listener);
         }
         if (!ret) {
-            callback.onFailed(InstallFailedReason.ERROR_BADTAR, null);
+            refuse(InstallFailedReason.ERROR_BADTAR, callback);
             return;
         }
         File proFile = new File(file, PROFILE_NAME);
         if (!proFile.exists()) {
-            callback.onFailed(InstallFailedReason.ERROR_NOPROFILE, null);
+            refuse(InstallFailedReason.ERROR_NOPROFILE, callback);
             return;
         }
         ContentProfile profile = readProfile(proFile);
-        if (profile == null) {
-            callback.onFailed(InstallFailedReason.ERROR_BADPROFILE, null);
+        // AGVN: an unknown type has no folder to go to, and a "/" in the version would lead out of its type's
+        if (profile == null || profile.type == null || profile.verName.indexOf('/') >= 0) {
+            refuse(InstallFailedReason.ERROR_BADPROFILE, callback);
             return;
         }
         String imagefsPath = context.getFilesDir().getAbsolutePath() + "/imagefs";
         for (ContentProfile.ContentFile contentFile : profile.fileList) {
             File tmpFile = resolveContentSource(file, contentFile.source);
             if (tmpFile == null) {
-                callback.onFailed(InstallFailedReason.ERROR_MISSINGFILES, null);
+                refuse(InstallFailedReason.ERROR_MISSINGFILES, callback);
                 return;
             }
             String realPath = getPathFromTemplate(contentFile.target);
             if (!isSubPath(imagefsPath, realPath) || isSubPath(ContentsManager.getContentDir(context).getAbsolutePath(), realPath) || realPath.contains("dosdevices")) {
-                callback.onFailed(InstallFailedReason.ERROR_UNTRUSTPROFILE, null);
+                refuse(InstallFailedReason.ERROR_UNTRUSTPROFILE, callback);
                 return;
             }
         }
@@ -212,11 +213,17 @@ public class ContentsManager {
             File lib = new File(file, profile.wineLibPath);
             File cp = new File(file, profile.winePrefixPack);
             if (!bin.exists() || !bin.isDirectory() || !lib.exists() || !lib.isDirectory() || !cp.exists() || !cp.isFile()) {
-                callback.onFailed(InstallFailedReason.ERROR_MISSINGFILES, null);
+                refuse(InstallFailedReason.ERROR_MISSINGFILES, callback);
                 return;
             }
         }
         callback.onSucceed(profile);
+    }
+
+    /** AGVN: nothing of a refused package stays. */
+    private void refuse(InstallFailedReason reason, OnInstallFinishedCallback callback) {
+        cleanTmpDir(context);
+        callback.onFailed(reason, null);
     }
 
     public void finishInstallContent(ContentProfile profile, OnInstallFinishedCallback callback) {
