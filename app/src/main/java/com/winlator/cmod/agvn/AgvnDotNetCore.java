@@ -11,22 +11,17 @@ import java.util.Locale;
 
 /**
  * A game of .NET 5 or newer (MonoGame, FNA, Godot 4 in C#, a Unity game's BepInEx 6): it brings its own .NET and needs no
- * Wine Mono ({@link AgvnWineMono}), but two variables, which that .NET alone reads. "Thêm game" gives them to a new game
- * and "Về cấu hình gốc" to one already there, among its own variables, where the player sees and can take them off; what
- * its profile sets wins:
- * <ul>
- *   <li>DOTNET_SYSTEM_GLOBALIZATION_USENLS=true: .NET asks icu.dll how languages sort and write, and ends the program when
- *   one function is missing (abort() in its pal_icushim.c). Wine's icu.dll only names icuuc68.dll and icuin68.dll for
- *   each, which no Wine of the app has, so such a game closed as it started. With it .NET asks Windows' own functions, as
- *   it did before .NET 5, and Wine has those. A game with an ICU of its own keeps that;</li>
- *   <li>DOTNET_EnableWriteXorExecute=0: from .NET 7 on, code .NET makes is written through a second view of its memory
- *   (executableallocator.cpp), which costs several calls to Wine's server each time, and an emulator that watches the
- *   code's own pages for changes may not see it.</li>
- * </ul>
+ * Wine Mono ({@link AgvnWineMono}), but one variable, which that .NET alone reads. "Thêm game" gives it to a new game and
+ * "Về cấu hình gốc" to one already there, among its own variables, where the player sees and can take it off; what its
+ * profile sets wins. DOTNET_SYSTEM_GLOBALIZATION_USENLS=true: .NET asks icu.dll how languages sort and write, and ends the
+ * program when one function is missing (abort() in its pal_icushim.c). An icu.dll of Wine only names icuuc68.dll and
+ * icuin68.dll for each, which no Wine of the app has. With it .NET asks Windows' own functions, as it did before .NET 5,
+ * and Wine has those. A game with an ICU of its own keeps that. DOTNET_EnableWriteXorExecute=0, which others advise for
+ * emulators, is left out: FEX made .NET's code 2.4 times as slowly with it (POCO F8 Pro, .NET 8, 29/12/2026).
  * Pure Java (JVM-testable).
  */
 final class AgvnDotNetCore {
-    static final String NLS = "DOTNET_SYSTEM_GLOBALIZATION_USENLS", TWO_VIEWS = "DOTNET_EnableWriteXorExecute";
+    static final String NLS = "DOTNET_SYSTEM_GLOBALIZATION_USENLS";
     private static final String RUNTIME = "coreclr.dll";
     /** The mark in the data of the exe .NET makes for a program, one-file games' too (bundle_marker.cpp). */
     private static final int[] MARK = {
@@ -36,14 +31,13 @@ final class AgvnDotNetCore {
 
     private AgvnDotNetCore() {}
 
-    /** {@code envVars}, what a game's profile gives it, with the two variables when {@code exe} is such a game's. */
+    /** {@code envVars}, what a game's profile gives it, with the variable when {@code exe} is such a game's. */
     static String env(String envVars, File exe) {
         File runtime = runtime(exe);
         if (runtime == null) return envVars;
         EnvVars vars = new EnvVars(envVars);
         String[] icu = runtime.list((dir, name) -> name.toLowerCase(Locale.ROOT).startsWith("icuuc"));
         if (!vars.has(NLS) && (icu == null || icu.length == 0)) vars.put(NLS, "true");
-        if (!vars.has(TWO_VIEWS)) vars.put(TWO_VIEWS, "0");
         return vars.toString();
     }
 

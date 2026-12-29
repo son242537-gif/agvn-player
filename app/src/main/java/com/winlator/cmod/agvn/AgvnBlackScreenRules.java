@@ -70,6 +70,12 @@ final class AgvnBlackScreenRules {
         return elapsedMs >= Math.max(waitMs, loadingMs) + WATCH_MS ? Step.STOP : Step.WAIT;
     }
 
+    /** A look after the last step was OFFER or STOP: true while the game still never showed a picture. */
+    boolean stillBlack(Look look) {
+        if (look == Look.PICTURE) shown = true;
+        return blackNow() && !shown;
+    }
+
     /** True when the last {@link #BLACK_LOOKS} looks or more found black. */
     boolean blackNow() {
         return black >= BLACK_LOOKS;
@@ -102,6 +108,14 @@ final class AgvnBlackScreenRules {
         return !lit ? Look.BLACK : plain ? Look.PLAIN : Look.PICTURE;
     }
 
+    /**
+     * What the look at a window's own content ({@code held}) tells: of a game whose frames go past the app ({@code
+     * unseen}, {@link AgvnSessionTrack#unseen}) the window stays black however well it runs, so only a picture counts.
+     */
+    static Look held(Look held, boolean unseen) {
+        return unseen && held != Look.PICTURE ? Look.UNKNOWN : held;
+    }
+
     /** True when Wine refused a resolution the game asked for. */
     static boolean refused(List<String> wineLines) {
         for (String line : wineLines) if (line.contains(REFUSED)) return true;
@@ -116,15 +130,15 @@ final class AgvnBlackScreenRules {
 
     /**
      * A screen larger than {@code screen} to offer: the game's own size when the screen is smaller ({@link AgvnKirikiri}),
-     * else the window's ({x, y, width, height}, or null) when the screen cuts it off ({@link AgvnFitMath#cutOff}), else
-     * the next of {@link #SCREENS} when Wine refused the game's resolution. Black without one of these is a game still
-     * loading, or one whose frames do not reach the screen, and a larger screen lights neither: Legend Cleaner opened
-     * 711x400 on 854x480 while it loaded, and Support Pregnancy School stayed black full screen (1280x720) on a
-     * Mali-G615 until "Đồng bộ khung hình" and "Tắt Present Wait" were on ({@link AgvnPresentSync}, which the bar then
-     * offers a DirectX game). {@code window} is null for one that followed its screen ({@link AgvnScreenGrowth}). A
-     * KiriKiri game whose size could not be read ({@link AgvnKirikiri#UNKNOWN}) and stays black has gone full screen,
-     * so it is no smaller than the screen: it gets one larger ({@link AgvnKirikiriScreen#larger}). Null when there is
-     * none.
+     * else the window's ({x, y, width, height}, or null) when the screen cuts it off ({@link AgvnFitMath#cutOff}; one
+     * that holds the game when Wine cut the window too, {@link AgvnGameFrame#holding}), else the next of
+     * {@link #SCREENS} when Wine refused the game's resolution. Black without one of these is a game still loading, or
+     * one whose frames do not reach the screen, and a larger screen lights neither: Legend Cleaner opened 711x400 on
+     * 854x480 while it loaded, and Support Pregnancy School stayed black full screen (1280x720) on a Mali-G615 until
+     * "Đồng bộ khung hình" and "Tắt Present Wait" were on ({@link AgvnPresentSync}, which the bar then offers a DirectX
+     * game). {@code window} is null for one that followed its screen ({@link AgvnScreenGrowth}). A KiriKiri game whose
+     * size could not be read ({@link AgvnKirikiri#UNKNOWN}) and stays black has gone full screen, so it is no smaller
+     * than the screen: it gets one larger ({@link AgvnKirikiriScreen#larger}). Null when there is none.
      */
     static String bigger(String screen, String gameSize, int[] window, boolean refused) {
         int[] now = size(screen);
@@ -132,7 +146,9 @@ final class AgvnBlackScreenRules {
         String forGame = AgvnKirikiriScreen.larger(screen, gameSize);
         if (forGame != null && !forGame.equals(screen)) return forGame;
         if (window != null && AgvnFitMath.cutOff(window[0], window[1], window[2], window[3], now[0], now[1]))
-            return AgvnFitMath.screenFor(Math.max(window[2], now[0]), Math.max(window[3], now[1]));
+            return AgvnGameFrame.cut(window[2], window[3], now[0], now[1])
+                    ? AgvnGameFrame.holding(window[2], window[3], now[0], now[1], null)
+                    : AgvnFitMath.screenFor(Math.max(window[2], now[0]), Math.max(window[3], now[1]));
         if (AgvnKirikiri.UNKNOWN.equals(gameSize)) {
             String kirikiri = AgvnKirikiriScreen.larger(screen, screen);
             if (!screen.equals(kirikiri)) return kirikiri;

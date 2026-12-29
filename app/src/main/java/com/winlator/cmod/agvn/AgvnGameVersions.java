@@ -106,7 +106,10 @@ final class AgvnGameVersions {
     static String copyFolderSaves(Context ctx, Shortcut from, Shortcut to) {
         String more;
         try {
+            AgvnSaveFind.tell(to, AgvnSaveSpots.split(from.getExtra(AgvnSaveSpots.EXTRA))); // it saves where the old one did
+            AgvnHtmlStoreVisit.copy(ctx, from); // a page game's saves, from its page to their file
             List<AgvnSaveLocations.Location> old = AgvnSaveLocations.find(from), now = AgvnSaveLocations.find(to);
+            AgvnHtmlStorePlace.addNext(now, from, to);
             AgvnNovelEngine.addSaves(old, AgvnImportTwin.folderOf(from), now, AgvnImportTwin.folderOf(to));
             int copied = copyFolderSaves(old, now);
             if (AgvnRunMode.isLight(to) || !AgvnRenpySaves.any(now)) {

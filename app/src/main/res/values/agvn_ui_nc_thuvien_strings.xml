@@ -19,7 +19,7 @@
     <string name="agvn_nc_lib_env_installed_all">Tệp game cũng mất, vì game được cài ngay trong ổ C: của môi trường chạy này. Muốn chơi lại thì bạn phải cài lại game.</string>
     <string name="agvn_nc_lib_env_move">Muốn giữ game nào cùng save và cài đặt, hãy chuyển game đó sang môi trường chạy khác trước: mở Cấu hình của game rồi chọn Môi trường chạy.</string>
     <string name="agvn_nc_lib_env_keep">Sao lưu save</string>
-    <string name="agvn_nc_lib_env_kept">Đã sao lưu save của %5$d game. Sau này thêm lại game, hãy đặt đúng tên cũ rồi vào Bản lưu để khôi phục.</string>
+    <string name="agvn_nc_lib_env_kept">Đã sao lưu save của %5$d game. Sau này thêm lại game, hãy đặt đúng tên cũ rồi vào \"Save của game\" để khôi phục.</string>
     <string name="agvn_nc_lib_env_not_kept">Chưa sao lưu được save của: %6$s. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại.</string>
     <string name="agvn_nc_lib_env_last">“%1$s” là môi trường chạy duy nhất còn game nên app không xóa. Hãy chuyển game sang môi trường chạy khác, hoặc xóa game khỏi thư viện trước.</string>
     <string name="agvn_nc_lib_env_removing">Đang xóa môi trường chạy…</string>

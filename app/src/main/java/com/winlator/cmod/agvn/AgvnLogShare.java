@@ -16,10 +16,10 @@ import com.winlator.cmod.R;
 import com.winlator.cmod.container.Shortcut;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
-import java.nio.file.Files;
+import java.io.InputStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashSet;
@@ -138,7 +138,9 @@ public final class AgvnLogShare {
     private static void add(ZipOutputStream out, Set<String> names, String name, File f) throws IOException {
         if (!names.add(name)) return;
         out.putNextEntry(new ZipEntry(name));
-        Files.copy(f.toPath(), (OutputStream) out);
+        try (InputStream in = new FileInputStream(f)) {
+            AgvnLogPrivacy.copy(in, out);
+        }
         out.closeEntry();
     }
 
@@ -165,9 +167,13 @@ public final class AgvnLogShare {
 
     /** The share sheet for {@code zip}: "Chia sẻ". */
     static void send(Activity activity, File zip) {
+        send(activity, zip, "application/zip");
+    }
+
+    static void send(Activity activity, File file, String type) {
         try {
-            Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".tileprovider", zip);
-            Intent intent = new Intent(Intent.ACTION_SEND).setType("application/zip")
+            Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".tileprovider", file);
+            Intent intent = new Intent(Intent.ACTION_SEND).setType(type)
                     .putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             activity.startActivity(Intent.createChooser(intent, activity.getString(R.string.agvn_logs_share)));
         } catch (RuntimeException e) {

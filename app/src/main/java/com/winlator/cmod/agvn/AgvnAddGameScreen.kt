@@ -52,6 +52,7 @@ import com.winlator.cmod.R
 fun AgvnAddGameScreen(
     entries: List<AgvnImportEntry>?,
     onClose: () -> Unit,
+    onAdded: Runnable,
     onRescan: () -> Unit,
     onPick: (AgvnImportEntry) -> Unit,
     onAddAll: (List<AgvnImportEntry>) -> Unit,
@@ -83,6 +84,7 @@ fun AgvnAddGameScreen(
                 Spacer(Modifier.height(10.dp))
                 SearchField(query, { query = it }, Modifier.fillMaxWidth())
             }
+            AgvnWaitingArchives(entries, onAdded, onRescan)
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 when {
                     entries == null -> Message(stringResource(R.string.agvn_import_scanning), loading = true)

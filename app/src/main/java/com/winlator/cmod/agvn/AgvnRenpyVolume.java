@@ -13,7 +13,7 @@ import java.io.File;
 import java.util.Map;
 
 /**
- * "Đặt lại âm lượng của game" for a Ren'Py 8 game in "Chạy nhẹ": Ren'Py keeps the player's sound levels with the
+ * "Đặt lại âm lượng của game" for a Ren'Py game in "Chạy nhẹ": Ren'Py keeps the player's sound levels with the
  * game, so one set to nothing (or a mixer muted) stays so at every start, and the game is silent though the phone
  * plays sound. Champion Of Realms (nubia NX769J, 09/12/2026) lost every sound as its music slider was dragged, and
  * kept none; "Tự sửa lỗi" had nothing for a "Chạy nhẹ" game's sound ("Không có tiếng…" offered Wine's ways only).
@@ -29,12 +29,17 @@ public final class AgvnRenpyVolume {
 
     private AgvnRenpyVolume() {}
 
-    /** The fix for a Ren'Py 8 game set to "Chạy nhẹ"; else null. */
+    /** The fix for a Ren'Py game set to "Chạy nhẹ"; else null. */
     static AgvnFixes.Fix fix(Context a, Shortcut s) {
-        if (!AgvnHtmlGame.RUNNER_RENPY.equals(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER))) return null;
-        String dir = s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR);
-        if (dir.isEmpty() || !AgvnRenpyGame.canRun(new File(dir))) return null;
+        if (!applies(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER), s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR))) return null;
         return new AgvnFixes.Fix(FIX, a.getString(R.string.agvn_fix_renpy_volume), "1");
+    }
+
+    /** Pure: the game starts on "Chạy nhẹ" ({@link AgvnRenpyGame#start}), on Ren'Py 8 or 7: both read the request. */
+    static boolean applies(String runner, String gameDir) {
+        if (!AgvnHtmlGame.RUNNER_RENPY.equals(runner) || gameDir.isEmpty()) return false;
+        File dir = new File(gameDir);
+        return AgvnRenpyGame.canRun(dir) || AgvnRenpyPy2.canTry(dir);
     }
 
     /** Applies the fix: the next start resets the levels; the caller saves. */
@@ -58,7 +63,7 @@ public final class AgvnRenpyVolume {
     }
 
     /** The shortcut the intent started, as AgvnHtmlGame.toWindows finds it; null when it is gone. */
-    private static Shortcut shortcutOf(Context ctx, Intent from) {
+    static Shortcut shortcutOf(Context ctx, Intent from) {
         String path = from.getStringExtra("shortcut_path");
         if (path == null) return null;
         int id = from.getIntExtra("container_id", 0);

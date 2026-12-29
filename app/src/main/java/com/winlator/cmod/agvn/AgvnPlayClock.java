@@ -49,6 +49,11 @@ public final class AgvnPlayClock implements Application.ActivityLifecycleCallbac
         clock.save();
     }
 
+    /** True while this process shows a game. */
+    static boolean runs() {
+        return now != null;
+    }
+
     private void end() {
         if (now == this) now = null;
         game.getApplication().unregisterActivityLifecycleCallbacks(this);

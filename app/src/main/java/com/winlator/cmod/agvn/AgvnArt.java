@@ -19,7 +19,7 @@ final class AgvnArt {
     /** Largest picture read: no cover or icon needs more. */
     static final int MAX_BYTES = 32 << 20;
     /** The first 16 bytes of every PNG: signature, then the IHDR chunk's length and type. */
-    private static final byte[] PNG_HEAD = {(byte) 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0x0D, 'I', 'H', 'D', 'R'};
+    static final byte[] PNG_HEAD = {(byte) 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0x0D, 'I', 'H', 'D', 'R'};
 
     /** Where it comes from, for logs and tests: a path, or "<archive>:<path inside>". */
     final String name;

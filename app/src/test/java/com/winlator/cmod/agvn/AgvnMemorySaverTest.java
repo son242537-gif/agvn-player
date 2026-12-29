@@ -53,12 +53,12 @@ public class AgvnMemorySaverTest {
         assertEquals(AgvnMemorySaver.dxvkOptions(Level.LOWEST), AgvnMemorySaver.dxvkOptions(ranOutHigh));
         assertEquals("", AgvnMemorySaver.dxvkOptions(AgvnMemorySaver.memoryStep(Level.HIGH, false)));
         // Unreal: Siêu nhẹ's pool after running out of RAM, then a quarter of it where BCn is unpacked
-        assertEquals(96, AgvnMemorySaver.ueTexturePool(768, true, true)); // Trung bình on the Mali phone
-        assertEquals(384, AgvnMemorySaver.ueTexturePool(1024, true, false));
-        assertEquals("a game's own pool is capped too", 96, AgvnMemorySaver.ueTexturePool(0, true, true));
-        assertEquals("its step's pool, BCn's part", 256, AgvnMemorySaver.ueTexturePool(1024, false, true));
-        assertEquals(1024, AgvnMemorySaver.ueTexturePool(1024, false, false));
-        assertEquals(0, AgvnMemorySaver.ueTexturePool(0, false, true));
+        assertEquals(96, AgvnMemorySaver.ueTexturePool(768, true, 4)); // Trung bình on the Mali phone
+        assertEquals(384, AgvnMemorySaver.ueTexturePool(1024, true, 1));
+        assertEquals("a game's own pool is capped too", 96, AgvnMemorySaver.ueTexturePool(0, true, 4));
+        assertEquals("its step's pool, BCn's part", 256, AgvnMemorySaver.ueTexturePool(1024, false, 4));
+        assertEquals(1024, AgvnMemorySaver.ueTexturePool(1024, false, 1));
+        assertEquals(0, AgvnMemorySaver.ueTexturePool(0, false, 4));
         for (String id : Arrays.asList("memory", "gpu-memory", "killed-low-memory", "low-ram-end"))
             assertTrue(id, AgvnMemorySaver.ranOutOfRam(id));
         assertFalse(AgvnMemorySaver.ranOutOfRam("crash"));

@@ -19,8 +19,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /**
@@ -45,31 +47,46 @@ public final class AgvnGameMove {
         s.saveData();
     }
 
+    /** True when the game of {@code card} moves before it runs again; "Chạy nhẹ" needs no Wine and does not wait for that. */
+    static boolean asked(File card) {
+        Map<String, String> extras = AgvnHtmlGame.readExtras(card);
+        return !extras.getOrDefault(EXTRA_TO, "").isEmpty() && !AgvnHtmlGame.isLight(extras.get(AgvnHtmlGame.EXTRA_RUNNER));
+    }
+
+    static boolean asked(Shortcut s) {
+        return !s.getExtra(EXTRA_TO).isEmpty() && !AgvnRunMode.isLight(s);
+    }
+
     private static volatile String note;
 
-    /**
-     * The last step before a library start (PreLaunchCheck): the move asked for, off the main thread, then {@code next}.
-     * The saves may be hundreds of MB, and those they replace are zipped too: done as the game's screen opened, that left
-     * it black for so long that Android offered to close the app.
-     */
+    /** The last step before a library start (PreLaunchCheck): {@link #prepare(Activity, Shortcut, Consumer)}. */
     static void prepare(Activity a, Shortcut s, Runnable next) {
-        if (s.getExtra(EXTRA_TO).isEmpty() || AgvnRunMode.isLight(s)) {
-            next.run();
+        prepare(a, s, moved -> next.run());
+    }
+
+    /**
+     * The move asked for, off the main thread, then {@code next} with the moved game, null when it did not move. The saves
+     * may be hundreds of MB, and those they replace are zipped too: done as the game's screen opened, that left it black
+     * for so long that Android offered to close the app.
+     */
+    static void prepare(Activity a, Shortcut s, Consumer<Shortcut> next) {
+        if (!asked(s)) {
+            next.accept(null);
             return;
         }
         AlertDialog working = new AlertDialog.Builder(a).setMessage(R.string.agvn_save_working).setCancelable(false).show();
         List<String> told = new ArrayList<>();
         AgvnSaveDialogs.read(a, () -> pending(a, s, told), moved -> {
             working.dismiss();
-            if (told.isEmpty()) next.run();
+            if (told.isEmpty()) next.accept(moved);
             else new AlertDialog.Builder(a).setMessage(String.join("\n\n", told)).setPositiveButton(android.R.string.ok, null)
-                    .setOnDismissListener(d -> next.run()).show();
-        }, next);
+                    .setOnDismissListener(d -> next.accept(moved)).show();
+        }, () -> next.accept(null));
     }
 
     /**
-     * For a start that did not come by the library (a home-screen icon, Big Picture), from XServerDisplayActivity: the
-     * moved game when a move was asked for and is done, else null. Never throws.
+     * For a start that neither the library nor {@link AgvnMoveActivity} prepared (a headset's), from
+     * XServerDisplayActivity: the moved game when a move was asked for and is done, else null. Never throws.
      */
     public static Shortcut pending(Context ctx, Shortcut s) {
         List<String> told = new ArrayList<>();
@@ -78,9 +95,9 @@ public final class AgvnGameMove {
         return moved;
     }
 
-    /** As above; {@code told} gets what the player is to know. */
-    private static Shortcut pending(Context ctx, Shortcut s, List<String> told) {
-        String to = s != null ? s.getExtra(EXTRA_TO) : "";
+    /** As above; {@code told} gets what the player is to know. One at a time: the second finds the card gone. */
+    private static synchronized Shortcut pending(Context ctx, Shortcut s, List<String> told) {
+        String to = s != null && s.file.isFile() ? s.getExtra(EXTRA_TO) : "";
         if (to.isEmpty()) return null;
         Shortcut moved = null;
         try {
@@ -99,6 +116,7 @@ public final class AgvnGameMove {
             Shortcut now = moved != null ? moved : s;
             now.putExtra(EXTRA_TO, null);
             now.saveData();
+            PreLaunchCheck.applyUeConfig(ctx, now); // where it runs now: the checks before the start left it for this
         }
         return moved;
     }
@@ -172,7 +190,8 @@ public final class AgvnGameMove {
         new File(base + ".lnk").delete();
         new File(base + ".bat").delete();
         Log.i(TAG, "game " + s.name + " moved to container " + target.id + " (" + target.getWineVersion() + ")");
-        if (places.isEmpty() && key == null) note("Đã chuyển " + s.name + " sang Wine khác mà không biết game lưu save ở đâu");
+        if (!AgvnSaveLocations.known(places, false) && key == null)
+            note("Đã chuyển " + s.name + " sang Wine khác mà không biết game lưu save ở đâu");
         return new Shortcut(target, to);
     }
 

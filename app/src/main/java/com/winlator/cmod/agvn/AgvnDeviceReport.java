@@ -60,6 +60,8 @@ final class AgvnDeviceReport {
             ((ActivityManager) ctx.getSystemService(Context.ACTIVITY_SERVICE)).getMemoryInfo(mi);
             lines.add("RAM: tổng " + gb(mi.totalMem >> 20) + " · trống " + gb(mi.availMem >> 20) + " · Android dọn app khi dưới "
                     + gb(mi.threshold >> 20));
+            long limit = AgvnRamLimit.limitMb(ctx);
+            if (limit >= 0) lines.add("RAM Android cho app dùng nhiều nhất: " + gb(limit));
         } catch (Throwable ignored) {}
         try {
             Display d = ctx.getSystemService(DisplayManager.class).getDisplay(Display.DEFAULT_DISPLAY);

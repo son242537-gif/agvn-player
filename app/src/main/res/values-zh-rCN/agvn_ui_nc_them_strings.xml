@@ -6,7 +6,7 @@
     <string name="agvn_nc_fm_paste_inside">不能把文件夹“%1$s”粘贴到它自己里面。请打开其他文件夹再粘贴。</string>
     <string name="agvn_nc_fm_paste_here_already">“%1$s”已经在这里了。请打开其他文件夹再粘贴。</string>
     <string name="agvn_nc_fm_link">“%1$s”只是指向别处的快捷方式，无法复制或移动。</string>
-    <string name="agvn_nc_fm_deleting">正在删除...</string>
+    <string name="agvn_nc_fm_deleting">正在删除 %1$s</string>
     <string name="agvn_nc_fm_drive_z_view">应用自身的系统，仅供查看</string>
     <string name="agvn_nc_fm_drive_z_refused">这是应用自身的系统，没有它游戏无法运行。这里只能查看和复制出去，不能删除或修改。</string>
     <string name="agvn_nc_inner_pick">里面有多个压缩包，哪个是游戏？</string>

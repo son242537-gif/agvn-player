@@ -49,6 +49,11 @@ final class AgvnLightSets implements AgvnKeySetDialog.Host {
     }
 
     @Override
+    public int pickedId() {
+        return tools.pick.id;
+    }
+
+    @Override
     public String shownKeys() {
         return tools.layout.toJson();
     }

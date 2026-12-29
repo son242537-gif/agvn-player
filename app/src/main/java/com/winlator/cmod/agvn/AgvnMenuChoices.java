@@ -1,7 +1,6 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
-import android.view.View;
 import android.widget.CompoundButton;
 
 import com.winlator.cmod.R;
@@ -28,9 +27,9 @@ public final class AgvnMenuChoices {
         if (game == null) return;
         check(activity.findViewById(R.id.SWRelativeMouse), game, RELATIVE_MOUSE);
         check(activity.findViewById(R.id.SWDisableMouse), game, MOUSE_OFF);
-        View softStretch = activity.findViewById(R.id.BTItemSoftStretch);
+        CompoundButton softStretch = activity.findViewById(R.id.BTItemSoftStretch);
         if (softStretch == null || !game.getExtra(SOFT_STRETCH).equals("1")) return;
-        if (activity.getXServerView().isFullscreen()) softStretch.callOnClick();
+        if (activity.getXServerView().isFullscreen()) softStretch.setChecked(true);
         else keep(game, SOFT_STRETCH, false); // the library turned the full screen off since
     }
 
@@ -52,7 +51,7 @@ public final class AgvnMenuChoices {
     public static void fullscreen(XServerDisplayActivity activity, boolean soft) {
         boolean on = activity.getXServerView().isFullscreen();
         keep(activity.agvnShortcut(), AgvnFullscreen.EXTRA, on);
-        if (soft && !on) activity.findViewById(R.id.BTItemSoftStretch).callOnClick();
+        if (soft && !on) activity.<CompoundButton>findViewById(R.id.BTItemSoftStretch).setChecked(false);
     }
 
     /** As the library's settings store it: a full screen turned off is a choice too, against the one for all games. */

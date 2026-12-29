@@ -141,6 +141,7 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
         AgvnAddGameScreen(
             entries = entries,
             onClose = onClose,
+            onAdded = screen,
             onRescan = { scanRevision++ },
             onPick = { entry ->
                 val installer = entry.installer

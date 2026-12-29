@@ -87,13 +87,14 @@ public class AgvnAddAllTest {
         game("Đường Về", "Game.exe", "Data.wolf");
         game("Cut", "Cut.exe", "Cut.wolf");
         file("AGVN/Cut/Cut.wolf", "");
+        game("Phim", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "Movie/mo dau.avi"); // "Chạy nhẹ" skips it: asked about
         game("Tool", "tool.exe", "x.dll");
         game("Collection", "one.exe", "two.exe", "x.dll");
         file("AGVN/Sai/agvn-profile.json", "{\"schemaVersion\":1,\"name\":\"Sai\",\"env\":{\"A B\":\"1\"}}");
         game("Sai", "Sai.exe", "x.dll");
         file("AGVN/Thieu/agvn-profile.json", "{\"schemaVersion\":1,\"name\":\"Thieu\",\"exe\":\"None.exe\"}");
         List<AgvnImportEntry> rows = listed();
-        assertEquals("a row for each, two for the collection", 10, rows.size());
+        assertEquals("a row for each, two for the collection", 11, rows.size());
         List<AgvnAddAll.Game> library = Collections.singletonList(new AgvnAddAll.Game("Duong Ve 1.0", new File("/x/Game.exe")));
         assertEquals(Collections.singletonList("Tot"), names(AgvnAddAll.plain(rows, NONE, library)));
 

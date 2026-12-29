@@ -8,13 +8,17 @@
       "title": "The downloaded game is broken: files missing or damaged",
       "cause": "The game stopped because one of its files is missing or damaged. The problem is in the game files you downloaded (the download didn't finish, or unpacking was cut off), not in the app or your phone. To fix it: delete the old game folder and archive, then download again with Cốc Cốc or ADM (Advanced Download Manager). While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off. When it's done, unpack it and add the game again."
     },
+    "rtp-missing": {
+      "title": "RPG Maker's RTP package is missing",
+      "cause": "The game uses RPG Maker's shared pictures and music (the RTP package) and says it cannot find them. If your phone doesn't have them yet, the app can download them from the maker's site: tap the download button below. If there is no download button, the game needs another package: ask where you got the game."
+    },
     "light-script-error": {
       "title": "The game reports an error in Lite Run",
       "cause": "The game reports an error: {error}. If the game stops or misbehaves, its Windows version usually works."
     },
     "light-page-crash": {
       "title": "The game page closed midway",
-      "cause": "The part that runs HTML games (Android's WebView) closed while you were playing, usually because the phone ran out of RAM."
+      "cause": "The part that runs HTML games (Android's WebView) closed while you were playing, usually because the phone ran out of RAM. Close other apps first, then open the game again. What you saved in the game is still there. Running with Windows takes more RAM: try it only if this still happens with other apps closed."
     },
     "light-frozen": {
       "title": "The game froze in Lite Run",
@@ -98,7 +102,7 @@
     },
     "swapchain-frozen": {
       "title": "The game froze right after changing display mode",
-      "cause": "The game just changed resolution or turned on vsync (DXVK rebuilds the swapchain, often when entering a menu), then drew no more frames and froze: it is waiting for the screen to report that the last frame was shown, and that report never comes. With Present Wait off, the game stops waiting for it. If that doesn't work, \"Frame sync\" makes the game wait for each frame another way."
+      "cause": "The game just changed resolution or turned on vsync, often when entering a menu, then drew no more frames and stands still. This is common in Unity games: while cleaning up its memory, the game waits forever for a thread that doesn't answer. Some games get in after a restart. If it stops like this every time, try stopping the game from cleaning up memory (uses more RAM), then \"Do not wait for the screen to show each frame (Present Wait)\" and \"Frame sync\"."
     },
     "froze-loading": {
       "title": "The game isn't frozen: it is loading its data very slowly",
@@ -110,11 +114,11 @@
     },
     "froze-waiting": {
       "title": "The game froze: its threads wait for each other forever",
-      "cause": "The game stopped drawing and stands still while the CPU barely runs: the game is no longer loading anything, its threads are waiting for each other and none of them goes on (often while loading a scene or right after the game starts up). This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. Lowering Graphics doesn't help. The fixes to the CPU emulator or Wine make the game a bit slower, so the app only offers them when the game freezes like this."
+      "cause": "The game stopped drawing and stands still while the CPU barely runs: the game is no longer loading anything, its threads are waiting for each other and none of them goes on (often while loading a scene or right after the game starts up). Some games do this only now and then: restarting usually gets you in. In Unity games it often happens while the game cleans up its memory. This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. Lowering Graphics doesn't help. The fixes to the CPU emulator or Wine make the game a bit slower, so the app only offers them when the game freezes like this."
     },
     "dxvk-map-32": {
       "title": "The game's 32-bit version can't use graphics memory",
-      "cause": "The game is running its 32-bit version. With the chosen graphics driver, DXVK (which turns DirectX into Vulkan) can't give graphics memory to 32-bit programs, so it can't create DirectX and the game draws nothing, even though its window is open. Ren'Py games too: when OpenGL doesn't work, they draw with DirectX. The game's 64-bit version, if it has one, doesn't have this limit. Changing the DXVK version won't help."
+      "cause": "The game is running its 32-bit version. With the chosen graphics driver, DXVK (which turns DirectX into Vulkan) can't give graphics memory to 32-bit programs, so it can't create DirectX and the game draws nothing, even though its window is open. Ren'Py games too: when OpenGL doesn't work, they draw with DirectX. The game's 64-bit version, if it has one, doesn't have this limit. Changing the DXVK version won't help. Changing the graphics memory type may help: the app then asks the driver for memory in another way. Try the options one at a time."
     },
     "gpu-refused": {
       "title": "The graphics driver won't give the game memory, though there's room",
@@ -179,6 +183,14 @@
     "bad-exe": {
       "title": "The game's exe has the wrong format",
       "cause": "Wine says \"Bad EXE format\": the file being opened isn't a Windows program Wine can run. It may be broken or not fully copied, a very old program (16-bit or DOS), or not the game's exe at all. Copy the game folder again from the original, or add the game again with its correct exe: \"Add game\" → \"Pick another folder\", open the game's folder and tap that file."
+    },
+    "killed-ram-limit-saved": {
+      "title": "The game used more RAM than the phone allows",
+      "cause": "Android closed the game because this phone lets each app use only a certain amount of RAM, even when RAM is free, and the game still went over it with the highest RAM saving the app can give it. The app can't raise this limit, and closing other apps won't help. When you switch to another app, the limit is even lower. Save often, above all before you switch to another app."
+    },
+    "killed-ram-limit": {
+      "title": "The game used more RAM than the phone allows",
+      "cause": "Android closed the game because this phone lets each app use only a certain amount of RAM, even when RAM is free. The app can't raise this limit, and closing other apps won't help. When you switch to another app, the limit is even lower, so save your game before you switch. From the next start, the app uses this game's highest RAM saving level."
     },
     "killed-low-memory-saved": {
       "title": "The phone ran out of RAM and closed the game",
@@ -264,6 +276,14 @@
       "title": "The game closes right after opening",
       "cause": "The game closed before showing anything and left no error the app can read."
     },
+    "parts-changed": {
+      "title": "The game shows nothing since the app was updated",
+      "cause": "The game used to run well with the previous version of the app. Since the update it has shown nothing in two starts in a row, and some of the parts that run the game are different now. \"Run as before\" uses the old parts that are still on the phone. If that doesn't help, please send the logs."
+    },
+    "opengl-switched": {
+      "title": "The app just changed how this phone draws",
+      "cause": "The game closed because the way the app drew OpenGL doesn't work with this phone's graphics chip. The app has switched to another way for every game, so the game may open next time. Please open it again."
+    },
     "gpu-tiler": {
       "title": "The GPU ran out of rendering memory",
       "cause": "The GPU driver reported running out of rendering memory many times (Mali: TILER_HEAP_OOM). Each time, the GPU has to draw the frame in several parts, so the game stalls for a few seconds, sometimes with a black screen. From the next start, the app uses the highest RAM saving for this game. Lowering Graphics (a smaller game screen) or the in-game picture quality also helps."
@@ -302,7 +322,7 @@
     },
     "report-slow": {
       "title": "Slow, choppy, laggy game",
-      "cause": "The game is slow when the phone's GPU or CPU can't keep up. Lowering Graphics takes load off the GPU; DXVK running directly on the ARM chip and a faster CPU emulator take load off the CPU."
+      "cause": "The game is slow when the phone's GPU or CPU can't keep up. Lowering Graphics takes load off the GPU; drawing with less work for the phone (DXVK) and running the game in a faster way take load off the CPU."
     },
     "report-freeze": {
       "title": "The game freezes or hangs",
@@ -334,7 +354,7 @@
     },
     "report-other": {
       "title": "Other problem",
-      "cause": "The app tries the general fixes: going back to settings that worked, back to the original settings, a more stable CPU emulator, changing DXVK and the driver."
+      "cause": "The app tries the general fixes: going back to settings that worked, back to the original settings, running the game in a safer way, changing DXVK and the driver."
     }
   }
 }

@@ -43,6 +43,10 @@ public class AgvnUnpackedKindTest {
                 AgvnUnpackedKind.classify(dir("mv", "www/index.html", "www/js/rpg_core.js", "www/data/System.json", "package.json")).kind);
         assertEquals("an exe of an engine no rule knows, with the game's data beside it", Kind.GAME,
                 AgvnUnpackedKind.classify(dir("unsure", "X/play.exe", "X/data.pak")).kind);
+        assertEquals("the same, its files loose at the top of the archive", Kind.GAME,
+                AgvnUnpackedKind.classify(dir("loose", "play.exe", "data.pak")).kind);
+        assertEquals("a program with only a text beside it is none", Kind.NOTHING,
+                AgvnUnpackedKind.classify(dir("tool", "tool.exe", "readme.txt")).kind);
         assertEquals("a game with its Android version beside it is a game", Kind.GAME,
                 AgvnUnpackedKind.classify(dir("both", "Game.exe", "UnityPlayer.dll", "Game_Data/app.info", "game.apk")).kind);
     }

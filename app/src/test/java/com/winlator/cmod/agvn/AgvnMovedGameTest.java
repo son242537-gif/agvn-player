@@ -121,20 +121,22 @@ public class AgvnMovedGameTest {
         assertEquals("as the app reads it", TO + "/Game.exe", AgvnExeRedirect.toUnixPath(path, Collections.emptyMap()));
     }
 
-    /** Ren'Py 6 and 7 games on "Chạy nhẹ" save by the name of their folder: renamed, the game had none of its saves. */
+    /** A page game's saves, and a Ren'Py 6 or 7 one's on "Chạy nhẹ", go by a name: renamed, the game had none of them. */
     @Test
-    public void aRenpyGameTakesItsSavesToTheNewName() throws Exception {
-        File player = game("AGVN-Player", "renpy/Rina/renpy7/game/saves/1-1-LT1.save:30", "renpy/Rina/log.txt:3", "renpy/New/renpy7/game/saves/2-1-LT1.save:5");
-        File save = new File(player, "renpy/Rina/renpy7/game/saves/1-1-LT1.save");
-        assertTrue(save.setLastModified(1_700_000_000_000L));
-        AgvnMovedCard.carry(new File("/a/Rina"), new File("/b/New"), player);
-        File there = new File(player, "renpy/New/renpy7/game/saves/1-1-LT1.save");
-        assertEquals(30, there.length());
-        assertEquals("the newest is still the newest", save.lastModified(), there.lastModified());
-        assertTrue("two games may have had a folder of that name", save.isFile());
-        assertEquals(5, new File(there.getParentFile(), "2-1-LT1.save").length());
-        AgvnMovedCard.carry(new File("/a/Rina"), new File("/b/Rina"), player); // the name stayed: the same folder
-        assertEquals(30, save.length());
+    public void aRenamedGameKeepsTheNameOfItsSaves() throws Exception {
+        File player = tmp.newFolder("AGVN-Player"), from = game("Rina", "www/index.html:5"), page = new File(from, "www/index.html");
+        assertEquals("Rina", AgvnGameIds.choose(player, from));
+        String host = AgvnHtmlGame.hostFor(player, page);
+        File saves = AgvnRenpyGame.publicDir(player, from), to = new File(tmp.getRoot(), "Games/Rina Viet");
+        assertTrue(to.getParentFile().mkdirs() && from.renameTo(to)); // with another file manager
+        assertFalse("before", host.equals(AgvnHtmlGame.hostFor(player, new File(to, "www/index.html"))));
+        assertTrue(AgvnMovedCard.named(player, page, from, to));
+        assertEquals(host, AgvnHtmlGame.hostFor(player, new File(to, "www/index.html")));
+        assertEquals(saves, AgvnRenpyGame.publicDir(player, to));
+        File next = game("Rina", "index.html:5"); // another game, where it was
+        assertFalse(AgvnGameIds.choose(player, next).equals("Rina"));
+        File gone = new File(tmp.getRoot(), "Nowhere/Lan"); // nothing can be written: the player is told
+        assertFalse(AgvnMovedCard.named(player, new File(to, "www/index.html"), to, gone));
     }
 
     @Test

@@ -10,6 +10,7 @@ import com.winlator.cmod.container.Shortcut;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Collections;
 
 /** A game's card written for another folder of the game ({@link AgvnMovedGame}). Off the main thread. */
 final class AgvnMovedCard {
@@ -21,8 +22,8 @@ final class AgvnMovedCard {
      */
     static String move(Context ctx, Shortcut s, File dir) throws IOException {
         File from = AgvnImportTwin.folderOf(s);
-        String exe = AgvnMovedGame.program(s), engine = s.getExtra(AgvnGameImporter.EXTRA_ENGINE);
-        if (GameExeResolver.Engine.RENPY.name().equals(engine)) carry(from, dir, new File(SettingsFragment.DEFAULT_WINLATOR_PATH));
+        String exe = AgvnMovedGame.program(s), index = s.getExtra(AgvnHtmlGame.EXTRA_INDEX), engine = s.getExtra(AgvnGameImporter.EXTRA_ENGINE);
+        boolean light = AgvnMovedGame.light(s);
         if (!AgvnLibraryFile.write(s.file, moved(AgvnLibraryFile.read(s.file), from.getPath(), dir.getPath(), exe)))
             throw new IOException("cannot write " + s.file);
         FileManagerFragment.ensureExternalStorageMapped(s.container, new File(dir, exe)); // a memory card's drive letter
@@ -33,24 +34,23 @@ final class AgvnMovedCard {
         // "Lưu hồ sơ game" keeps what the player set by the folder, for when the game is added again
         File root = AgvnSavedConfig.root();
         if (AgvnSavedConfig.fileFor(root, from).isFile()) AgvnSavedConfig.save(root, now, dir, exe);
-        // a page keeps its saves by the name of its folder (AgvnHtmlGame.hostFor), but RPG Maker's are files in it
-        String index = s.getExtra(AgvnHtmlGame.EXTRA_INDEX);
-        boolean page = AgvnHtmlGame.RUNNER_HTML.equals(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER)) && !index.isEmpty()
-                && !GameExeResolver.Engine.RPGMAKER_MV.name().equals(engine) && from.equals(AgvnLightGame.folderOf(new File(index)));
-        return page && !from.getName().equalsIgnoreCase(dir.getName()) ? ctx.getString(R.string.agvn_nc_place_page_saves, from.getName()) : null;
+        if (index.isEmpty() && !AgvnGameIds.ENGINES.contains(engine)) return null;
+        boolean kept = named(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), index.isEmpty() ? new File(from, "index.html") : new File(index), from, dir);
+        // RPG Maker's saves are files in the folder
+        return kept || !light || GameExeResolver.Engine.RPGMAKER_MV.name().equals(engine) ? null
+                : ctx.getString(R.string.agvn_nc_place_page_saves, from.getName());
     }
 
     /**
-     * A Ren'Py 6 or 7 game's saves on "Chạy nhẹ" are in AGVN-Player, by the name of its folder ({@link AgvnRenpyGame#publicDir}):
-     * they are copied to where the new name has them. The old ones stay: two games may have had folders of that name.
+     * A page game's saves, and those of a Ren'Py 6 or 7 one on "Chạy nhẹ", are under a name, the folder's at first: the game,
+     * whose first page was {@code page}, keeps it in {@code to} ({@link AgvnFollowGames#names}). False: it could not, as
+     * nothing can be written there (a memory card on Android 9 and 10).
      */
-    static void carry(File from, File to, File agvnPlayer) throws IOException {
-        File old = AgvnRenpyGame.publicDir(agvnPlayer, from), now = AgvnRenpyGame.publicDir(agvnPlayer, to);
-        if (old.equals(now)) return;
-        try (AgvnSaveCopy copy = new AgvnSaveCopy()) {
-            copy.addAll(new AgvnSaveLocations.Location(old, "", null), now);
-            copy.finish(false);
-        }
+    static boolean named(File agvnPlayer, File page, File from, File to) {
+        String now = AgvnFollowGames.path(page.getPath(), from, to), name = AgvnGameIds.of(agvnPlayer, AgvnLightGame.folderOf(page));
+        if (now == null) return true; // the page is of another folder, and stays there
+        AgvnFollowGames.names(agvnPlayer, Collections.singleton(new File(now)), from, to);
+        return name.equalsIgnoreCase(AgvnGameIds.of(agvnPlayer, AgvnLightGame.folderOf(new File(now))));
     }
 
     /** {@code card}, the text of a card, with the game in {@code to} instead of {@code from}, and all else as it was. */

@@ -6,8 +6,6 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
-import com.winlator.cmod.core.GameSaveManager;
-
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -68,7 +66,7 @@ public class AgvnSavePutBackTest {
 
     private File backup(String name, String... roots) throws Exception {
         File zip = new File(saves, name);
-        GameSaveManager.writeZip(profile, roots.length > 0 ? Arrays.asList(roots) : null, zip);
+        AgvnOldBackup.write(profile, roots.length > 0 ? Arrays.asList(roots) : null, zip);
         return zip;
     }
 
@@ -80,17 +78,20 @@ public class AgvnSavePutBackTest {
         write(user(RENPY + "/1-1-LT1.save"), "played on");
         write(user(RENPY + "/1-2-LT1.save"), "a slot of its own");
         write(new File(game, "game/saves/1-1-LT1.save"), "played on");
+        // played a while ago: the files put back get times a step apart, up to now, and this test is faster than that
+        for (File f : new File[] {user(RENPY + "/1-1-LT1.save"), user(RENPY + "/1-2-LT1.save"), new File(game, "game/saves/1-1-LT1.save")})
+            assertTrue(f.setLastModified(System.currentTimeMillis() - 60_000));
 
         File kept = new File(saves, "Vn_truoc-khi-khoi-phuc_20261229-010203.zip");
-        assertEquals(2, game(renpy()).restore(AgvnSaveBackups.latest(saves), kept));
+        assertEquals(2, game(renpy()).restore(AgvnOldBackup.latest(saves), kept));
         assertEquals("old", read(user(RENPY + "/1-1-LT1.save")));
         // the engine opens the newer of its two folders, and "Continue" the newest slot: the one put back
         assertTrue(user(RENPY + "/1-1-LT1.save").lastModified() >= new File(game, "game/saves/1-1-LT1.save").lastModified());
         assertTrue(user(RENPY + "/1-1-LT1.save").lastModified() >= user(RENPY + "/1-2-LT1.save").lastModified());
-        assertEquals(backup, AgvnSaveBackups.latest(saves)); // "Khôi phục" does not offer what it replaced itself
+        assertEquals(backup, AgvnOldBackup.latest(saves)); // "Khôi phục" does not offer what it replaced itself
 
         File again = new File(saves, "Vn_truoc-khi-khoi-phuc_20261229-010304.zip");
-        assertEquals(kept, AgvnSaveBackups.latestKept(saves));
+        assertEquals(kept, AgvnOldBackup.latestKept(saves));
         assertEquals(4, game(renpy()).restore(kept, again));
         assertEquals("played on", read(user(RENPY + "/1-1-LT1.save")));
         assertEquals("a slot of its own", read(user(RENPY + "/1-2-LT1.save")));
@@ -106,7 +107,7 @@ public class AgvnSavePutBackTest {
         assertEquals(1, AgvnSaveTransfer.export(places, Collections.emptyList(), "Rpg", export));
         write(new File(game, "www/save/file1.rpgsave"), "changed");
 
-        assertEquals(export, AgvnSaveBackups.latest(saves));
+        assertEquals(export, AgvnOldBackup.latest(saves));
         assertEquals(1, game(places).restore(export, new File(saves, "kept.zip")));
         assertEquals("slot 1", read(new File(game, "www/save/file1.rpgsave")));
         assertEquals(0, profile.list().length); // it made a "game" folder here and said "restored"

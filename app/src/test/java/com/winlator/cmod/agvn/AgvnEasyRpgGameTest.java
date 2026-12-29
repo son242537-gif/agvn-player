@@ -14,6 +14,7 @@ import org.junit.rules.TemporaryFolder;
 import java.io.File;
 import java.nio.file.Files;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Properties;
 
@@ -81,6 +82,51 @@ public class AgvnEasyRpgGameTest {
         assertEquals(wine, AgvnLightRecheck.runner(wine, RPGMAKER.name(), null, old));
     }
 
+    /** EasyRPG Player plays no movie: "Thêm game" says so and lets the player pick the way the game runs. */
+    @Test
+    public void aGameWithMoviesAsksHowItRunsAsItIsAdded() throws Exception {
+        assertTrue("asked", asked(game("avi", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "Movie/op.avi"), null, null));
+        File mpg = game("mpg", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "movie/ED.MPG");
+        assertTrue("in the library, on Windows until now", asked(mpg, null, ""));
+        assertFalse("on \"Chạy nhẹ\" already", asked(mpg, null, AgvnHtmlGame.RUNNER_EASYRPG));
+        assertFalse("its profile has picked", asked(mpg, AgvnHtmlGame.RUNNER_EASYRPG, null));
+        assertFalse("no exe for Windows", asked(game("copy", "RPG_RT.ldb", "RPG_RT.lmt", "Movie/op.avi"), null, null));
+
+        // these games' previews say that the movies are skipped, others' do not
+        assertTrue(skipped(mpg, AgvnHtmlGame.RUNNER_EASYRPG));
+        assertFalse("on Windows by the player's choice", skipped(mpg, AgvnHtmlGame.RUNNER_WINE));
+        assertFalse(skipped(game("none", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "Movie/Thumbs.db", "Movie/op.avi/x"), null));
+        assertFalse(skipped(game("plain", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt", "op.avi"), null));
+        assertFalse(AgvnEasyRpgGame.hasMovies(null));
+    }
+
+    private static boolean skipped(File dir, String runnerNow) throws Exception {
+        AgvnGameImporter.Candidate c = AgvnGameImporter.load(dir);
+        return AgvnImportFilms.skipped(AgvnRunMode.atImport(c.profile, c.engine, dir, new File(dir, c.exe), runnerNow), dir);
+    }
+
+    private static boolean asked(File dir, String profileRunner, String runnerNow) throws Exception {
+        AgvnGameImporter.Candidate c = AgvnGameImporter.load(dir);
+        c.profile.runner = profileRunner;
+        assertTrue(skipped(dir, runnerNow));
+        return AgvnImportFilms.asks(c, runnerNow);
+    }
+
+    /** Since EasyRPG Player 0.8.2 battles of the English RPG Maker 2003 wait; a game in the library keeps them running. */
+    @Test
+    public void onlyAGameAddedNowGetsTheNewBattles() throws Exception {
+        File dir = game("g", "RPG_RT.exe", "RPG_RT.ldb", "RPG_RT.lmt"), card = new File(tmp.getRoot(), "g.desktop");
+        assertTrue(AgvnEasyRpgGame.addedNow(card, dir));
+        assertFalse("another maker's game", AgvnEasyRpgGame.addedNow(card, game("vx", "Game.exe", "Game.rgss2a")));
+        Files.write(card.toPath(), "[Desktop Entry]\n".getBytes());
+        assertFalse("in the library already, added again", AgvnEasyRpgGame.addedNow(card, dir));
+        String mark = AgvnEasyRpgGame.EXTRA_OWN_BATTLES;
+        assertTrue("and what it was added with stays", Arrays.asList(AgvnGameImporter.KEPT_EXTRAS).contains(mark));
+
+        assertTrue("a card without the mark", AgvnEasyRpgGame.battlesAsBefore(Collections.emptyMap()));
+        assertFalse(AgvnEasyRpgGame.battlesAsBefore(Collections.singletonMap(mark, "1")));
+    }
+
     @Test
     public void theNewRunnerIsOneOfChayNhe() {
         assertTrue(AgvnHtmlGame.isValidRunner(AgvnHtmlGame.RUNNER_EASYRPG));
@@ -132,11 +178,16 @@ public class AgvnEasyRpgGameTest {
         assertTrue(lib.isFile());
         java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
         StringBuilder hex = new StringBuilder();
-        for (byte b : md.digest(Files.readAllBytes(lib.toPath()))) hex.append(String.format("%02x", b));
+        byte[] code = Files.readAllBytes(lib.toPath());
+        for (byte b : md.digest(code)) hex.append(String.format("%02x", b));
         assertEquals(pins.getProperty("easyrpg_so_sha256"), hex.toString());
+        String words = new String(code, java.nio.charset.StandardCharsets.ISO_8859_1);
+        for (String set : new String[]{"AGVN_EASYRPG_ERROR_FILE", "AGVN_EASYRPG_ATB_ACTIVE"}) {
+            assertTrue("AgvnEasyRpgActivity sets it, the library reads it: " + set, words.contains(set));
+        }
         String license = new String(Files.readAllBytes(new File("src/main/assets/agvn/easyrpg-license.txt").toPath()),
                 java.nio.charset.StandardCharsets.UTF_8);
-        for (String part : new String[]{"EasyRPG Player 0.8.1.1", "liblcf", "ICU 77.1", "SDL 2.28.1", "mpg123",
+        for (String part : new String[]{"EasyRPG Player 0.8.2", "liblcf 0.8.2", "ICU 77.1", "SDL 2.28.1", "mpg123",
                 "FluidLite", "GNU GENERAL PUBLIC LICENSE", "GNU LESSER GENERAL PUBLIC LICENSE"}) {
             assertTrue(part, license.contains(part));
         }

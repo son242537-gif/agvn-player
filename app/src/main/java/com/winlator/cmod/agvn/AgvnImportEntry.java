@@ -189,7 +189,8 @@ public final class AgvnImportEntry {
     static String engineLabel(Context ctx, GameExeResolver.Engine engine, File dir) {
         if (engine == GameExeResolver.Engine.UNKNOWN && AgvnNwjsGame.index(dir) != null) return "HTML";
         // a Ren'Py 6/7 game (Python 2) runs in Wine: said before it is added (AgvnRenpyPy2)
-        if (engine == GameExeResolver.Engine.RENPY && AgvnRenpyPy2.canTry(dir)) return ctx.getString(R.string.agvn_add_engine_renpy7);
+        if (!AgvnRenpy7Default.ON && engine == GameExeResolver.Engine.RENPY && AgvnRenpyPy2.canTry(dir))
+            return ctx.getString(R.string.agvn_add_engine_renpy7);
         return engineLabel(ctx, engine);
     }
 

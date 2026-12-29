@@ -4,7 +4,10 @@ package com.winlator.cmod.agvn;
 import android.webkit.WebResourceResponse;
 
 import java.io.ByteArrayInputStream;
+import java.io.DataInputStream;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.PushbackInputStream;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.Charset;
@@ -26,14 +29,17 @@ final class AgvnHtmlResponse {
     /**
      * WebView asks the app (shouldInterceptRequest) about every http(s) request, and the app answers from the game folder
      * or refuses; it does not ask about a WebSocket, which went straight to the network. This lets the page connect only
-     * where the app is asked: http(s) addresses, the page's own data, and its own host. Nothing else is restricted
-     * (inline scripts, eval, pictures and sound from anywhere stay as they were).
+     * where the app is asked: http(s) addresses, its own host's too, and the page's own data. No 'self', which would allow
+     * a WebSocket to that host. Nothing else is restricted (inline scripts, eval, pictures and sound from anywhere stay as
+     * they were). What no such rule reaches: assets/agvn/html-offline.js.
      */
-    static final String CSP = "connect-src 'self' data: blob: http: https:";
+    static final String CSP = "connect-src data: blob: http: https:";
     /** On every answer: a script may be run as a worker, whose connections follow its own headers, not the page's. */
     static final Map<String, String> HEADERS;
     /** A page, script or style sheet up to this size is read whole to see whether it is UTF-8. */
     static final long MAX_CHECKED = 4 << 20;
+    /** Of a page too large to be read whole, as much as is looked at: its charset, and the place of the app's script. */
+    static final int START = 1 << 16;
     private static final Pattern CHARSET = Pattern.compile("charset\\s*=\\s*[\"']?\\s*([a-z0-9_.:-]+)");
 
     static {
@@ -74,6 +80,24 @@ final class AgvnHtmlResponse {
     }
 
     /**
+     * As {@link #text} for a page too large for that, from {@code in} at its first byte: read whole it would stand in
+     * memory several times over, and one read up to a limit ended there. Its charset is the one it names, as on a PC.
+     */
+    static WebResourceResponse largePage(String mime, InputStream in) throws IOException {
+        byte[] start = new byte[START];
+        new DataInputStream(in).readFully(start);
+        return file(mime, named(start), largePage(start, in));
+    }
+
+    /** {@code start} with html-compat.js's tag, byte for byte (it may end inside a letter), then {@code rest} as it is. */
+    static InputStream largePage(byte[] start, InputStream rest) throws IOException {
+        byte[] first = withCompat(start, null);
+        PushbackInputStream page = new PushbackInputStream(rest, first.length); // available(): all of it, for WebView
+        page.unread(first);
+        return page;
+    }
+
+    /**
      * The page {@code html} with html-compat.js's tag; one that is not UTF-8 ({@code charset} null) byte for byte, and
      * one saved as UTF-16 (Notepad's "Unicode"), which the browser knows by its first two bytes, in UTF-16.
      */
@@ -92,8 +116,12 @@ final class AgvnHtmlResponse {
      */
     static String charset(String mime, byte[] bytes) {
         if (utf8(bytes)) return "UTF-8";
-        if (!mime.equals("text/html")) return null;
-        String head = new String(bytes, 0, Math.min(bytes.length, 4096), StandardCharsets.ISO_8859_1)
+        return mime.equals("text/html") ? named(bytes) : null;
+    }
+
+    /** {@link #charset} of a page by what it names itself: null for another charset, else "UTF-8". */
+    static String named(byte[] page) {
+        String head = new String(page, 0, Math.min(page.length, 4096), StandardCharsets.ISO_8859_1)
                 .toLowerCase(Locale.ROOT);
         Matcher m = CHARSET.matcher(head);
         return m.find() && !m.group(1).equals("utf-8") && !m.group(1).equals("utf8") ? null : "UTF-8";

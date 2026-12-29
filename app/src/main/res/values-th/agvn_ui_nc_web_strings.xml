@@ -7,4 +7,19 @@
     <string name="agvn_nc_stop_files">ไฟล์หนึ่งของเกมหายไปหรือเสียหาย มักเป็นเพราะดาวน์โหลดไม่ครบ เมื่อคุณออกจากเกม แอปจะบอกวิธีแก้</string>
     <string name="agvn_nc_stop_webview_old">%1$s ในเครื่องเก่าแล้ว (เวอร์ชัน %2$d) จึงอาจรันเกมนี้ไม่ได้</string>
     <string name="agvn_nc_stop_webview_update">โปรดอัปเดตแล้วเปิดเกมอีกครั้ง</string>
+    <string name="agvn_nc_load">กำลังโหลดเกม…</string>
+    <string name="agvn_nc_load_long">กำลังโหลดเกม… เกมหนักอาจใช้เวลานานกว่า หากรอนานเกินไป ให้เปิดเมนู ☰ แล้วเลือก \"โหลดเกมใหม่\"</string>
+    <string name="agvn_nc_reload">โหลดเกมใหม่</string>
+    <string name="agvn_nc_reload_title">โหลดเกมใหม่ไหม</string>
+    <string name="agvn_nc_reload_detail">เกมจะเปิดใหม่ตั้งแต่ต้น ส่วนที่ยังไม่ได้เซฟจะหายไป</string>
+    <string name="agvn_nc_reload_yes">โหลดใหม่</string>
+    <string name="agvn_nc_cool">30 FPS เครื่องเย็นลง</string>
+    <string name="agvn_nc_cool_no">เกมนี้วิ่งด้วยความเร็วที่ถูกต้องเฉพาะที่ 60 FPS จึงคงไว้ที่ 60 FPS</string>
+    <string name="agvn_nc_cool_heat">เลือก \"30 FPS เครื่องเย็นลง\" เพื่อให้เครื่องเย็นลง เกมยังวิ่งเร็วเท่าเดิม แค่ลื่นน้อยลง</string>
+    <string name="agvn_nc_ram_free">เหลือ RAM ว่าง %1$s</string>
+    <string name="agvn_nc_resume_title">เล่นต่อจากจุดที่ค้างไว้ไหม</string>
+    <string name="agvn_nc_resume_detail">แอปเก็บจุดที่คุณเล่นอยู่เมื่อ %1$s ไว้ให้ เซฟของคุณยังอยู่ครบเหมือนเดิม</string>
+    <string name="agvn_nc_resume_yes">เล่นต่อ</string>
+    <string name="agvn_nc_resume_no">ข้าม</string>
+    <string name="agvn_nc_resume_failed">กลับไปจุดที่ค้างไว้ไม่ได้ โปรดโหลดเซฟของคุณเอง</string>
 </resources>

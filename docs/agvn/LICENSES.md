@@ -14,14 +14,16 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - File AGVN mới ghi `Copyright (c) 2026 agvn.io — MIT License`.
 - **Thành phần bên thứ ba** giữ giấy phép riêng, danh sách ở `app/src/main/assets/agvn/licenses.html`. Ví dụ:
   - Wine, Proton, VKD3D, PulseAudio: LGPL 2.1.
-  - Proton 9.0 arm64ec (Wine chính): LGPL 2.1. Sau bản 0.1.148 app sửa một chỗ trong `win32u.so` của nó, trên máy, lúc
-    mở game (`AgvnWinePointer`): 25 lệnh trong `process_mouse_message`, làm như commit "win32u: Better handle flags for
-    mouse in pointer messages." của Paul Gofman (Wine `b94237cd3486`, https://github.com/ValveSoftware/wine
-    `a08e3a242e6c`).
+  - Proton 9.0 arm64ec (Wine chính): LGPL 2.1. Sau bản 0.1.148 app sửa hai chỗ của nó, trên máy, lúc mở game:
+    - `win32u.so` (`AgvnWinePointer`): 25 lệnh trong `process_mouse_message`, làm như commit "win32u: Better handle
+      flags for mouse in pointer messages." của Paul Gofman (Wine `b94237cd3486`,
+      https://github.com/ValveSoftware/wine `a08e3a242e6c`).
+    - `winex11.so` (`AgvnWineClip`): 13 lệnh trong `X11DRV_ClipCursor`, mã của AGVN.
   - Proton 10.0-4 arm64ec (Wine thứ hai, cho game có phim WMV3 mà Proton 9 không phát được): LGPL 2.1.
     App giữ nguyên gói `proton-10.0-4-arm64ec.wcp` của bản phát hành `build-bionic-layers-20260930-v9` tại
     https://github.com/The412Banner/proton-wine (SHA-256 ghim trong `scripts/agvn/pins.txt`); mã nguồn đúng bản này là
-    nhánh `proton_10.0` của kho đó, dựng từ Proton 10 của Valve (https://github.com/ValveSoftware/wine). Bản dựng 21 của
+    nhánh `proton_10.0` của kho đó, dựng từ Proton 10 của Valve (https://github.com/ValveSoftware/wine). Trên máy, lúc
+    mở game, app sửa 13 lệnh trong `X11DRV_ClipCursor` của `winex11.so` như ở Proton 9 (`AgvnWineClip`). Bản dựng 21 của
     cùng kho (`build-bionic-layers-20261222-v21`, commit 472879871) đã chuẩn bị, chưa bật
     ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)).
   - Proton 11.0-3 arm64ec (Wine thứ ba, từ 02/12/2026, cho game mà Proton 10 vẫn không phát được phim hay nhạc):
@@ -53,7 +55,13 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     - `387e33c4` (24/12/2026): cò L2/R2 của tay cầm gửi bằng phím (`ExternalController`), bộ đệm của `FakeInputWriter`.
     - `88d28ea` (13/12/2026): xin giữ chuột ngoài lại khi máy từ chối lần đầu (`AgvnMouseHold`, cả tệp theo GPL 3).
   - proot: GPL 2.
-  - DXVK, D8VK, dxwrapper: zlib.
+  - Bộ giải texture BCn của app (`libagvnbcn.so`, `app/src/main/cpp/agvn/bcn`): mã AGVN (MIT), viết theo ý của
+    leegao/bcn_layer (https://github.com/leegao/bcn_layer, commit `68b7292f`): MIT, Copyright (c) 2025 Pipetto-crypto,
+    bộ nén ASTC Copyright (c) 2026 Lee Gao. Hai bảng chia khối của BC6H và BC7 (`subsets.glsl`) lấy từ bộ giải của Granite
+    trong kho đó: MIT, Copyright (c) 2020-2024 Hans-Kristian Arntzen.
+  - Lớp chép hình của phim (`libagvnmovie.so`, `app/src/main/cpp/agvn/movie`): mã AGVN (MIT).
+  - DXVK, D8VK, dxwrapper: zlib. DXVK-Sarek (phần tải thêm, `github.com/pythonlover02/DXVK-Sarek`): zlib. Với game
+    Unreal phát phim bằng Electra, app đổi vài byte trong bản `d3d11.dll` của DXVK ở container (`AgvnDxvkKeyedMutex`).
   - Box64, FEX, Mesa, cnc-ddraw: MIT.
     - FEX 2611 đã chuẩn bị, chưa bật ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)): gói `gn-14` của
       https://github.com/GameNative/FEX, giữ nguyên tệp. Mã nguồn: FEX-2611.1 của https://github.com/FEX-Emu/FEX cùng
@@ -68,6 +76,10 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - Ren'Py 7.8.7 ("Chạy nhẹ" cho game Ren'Py 6 và 7, từ 02/12/2026): MIT, cùng nguồn và cùng bộ thư viện như trên, với
     Python 2.7.18 (PSF). `librenpython7.so` là tệp `librenpython.so` trong gói RAPT 7.8.7 chính thức, chỉ đổi tên tệp.
     `LICENSE.txt` của bản 7.8.7 cũng được hiện nguyên văn ở màn giấy phép, dưới dòng "Ren'Py 7.8.7 (Python 2.7)".
+  - Ren'Py 8.6.2 (phần tải khi cần, cho game làm bằng Ren'Py 8.6; chưa phát hành): MIT, cùng nguồn và cùng bộ thư viện như
+    8.5.3, với SDL3 (zlib) thay SDL2. `librenpython.so` lấy trong gói RAPT 8.6.2 chính thức, **có sửa**: tên gói của năm
+    lớp Java SDL ghi trong đó, `org/libsdl/app` thành `org/libsd3/app`; mã Java SDL3 trong RAPT đổi tên gói theo
+    (`app/agvn-renpy86.gradle`). `LICENSE.txt` của bản này nằm trong phần tải, và hiện ở màn giấy phép khi đã tải.
   - Godot Engine 4.7.2 ("Chạy nhẹ" cho game Godot 4): MIT. Phần Java là thư viện Android của chính Godot
     (`org.godotengine:godot`); `libgodot_android.so` được AGVN dựng lại từ mã nguồn chính thức (`disable_path_overrides=no`,
     thêm các bản vá trong `scripts/agvn/godot/patches`) và chứa thêm FreeType, HarfBuzz, ICU, mbedTLS, Swappy (Apache 2.0)
@@ -92,7 +104,7 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     riêng `regex.c` bên trong là LGPL 2.1. Bản dùng là bản phát hành chính thức ở cache.ruby-lang.org kèm bản vá của
     AGVN (công khai trong `scripts/agvn/mkxp-z/old-ruby`, đúng điều kiện "sửa thì phải công bố" của Ruby License).
     Nguyên văn giấy phép: `app/src/main/assets/agvn/mkxp-z-ruby-1.9-license.txt` và `mkxp-z-ruby-1.8-license.txt`.
-  - EasyRPG Player 0.8.1.1 ("Chạy nhẹ" cho game RPG Maker 2000/2003, từ 02/12/2026): GPL 3 hoặc mới hơn.
+  - EasyRPG Player 0.8.2 ("Chạy nhẹ" cho game RPG Maker 2000/2003, từ 02/12/2026): GPL 3 hoặc mới hơn.
     `libeasyrpg.so` còn chứa liblcf (MIT), ICU (Unicode License V3), SDL (zlib), pixman, libpng, FreeType, {fmt},
     libogg và libvorbis (BSD), mpg123 và FluidLite (LGPL 2.1), bộ đổi tần số của speexdsp (BSD), inih (BSD). Danh sách
     và giấy phép đầy đủ: `app/src/main/assets/agvn/easyrpg-license.txt`, tạo bởi `scripts/agvn/easyrpg/licenses.sh`.
@@ -104,7 +116,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     nguyên từ `androidx.compose.material:material-icons-extended` 1.7.8 vào
     `app/src/main/java/androidx/compose/material/icons` (cả thư viện có 11.400 lớp, app không cần).
   - Zip4j 2.11.5 (`net.lingala.zip4j:zip4j`, cho "Thêm từ tệp nén": đọc ZIP có mật khẩu và ZIP chia nhiều phần):
-    Apache 2.0. Tệp 7z do Apache Commons Compress 1.20 (Apache 2.0) và XZ for Java đọc, hai thư viện app đã có sẵn.
+    Apache 2.0. Tệp 7z do Apache Commons Compress 1.28.0 đọc (Apache 2.0; kéo theo Commons IO 2.20.0, Commons
+    Lang 3.18.0, Commons Codec 1.19.0, cùng giấy phép), nhờ XZ for Java 1.10 (0BSD).
     Mã nguồn: https://github.com/srikanth-lingala/zip4j.
   - 7-Zip 26.06 (chương trình dòng lệnh `7zz`, cho "Thêm từ tệp nén": RAR/RAR5, TAR và `.tar.gz/.xz/.zst`, ZIP nén
     Deflate64/LZMA/zstd, 7z nén PPMd/BCJ2): Copyright (C) 1999-2026 Igor Pavlov, **GNU LGPL 2.1 hoặc mới hơn**; riêng

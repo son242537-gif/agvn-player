@@ -30,6 +30,8 @@ public class AgvnEasyRpgActivity extends SDLActivity {
 
     private static final String TAG = "AGVN";
     public static final String EXTRA_GAME_DIR = "agvn_easyrpg_game_dir";
+    /** {@link AgvnEasyRpgGame#battlesAsBefore}. */
+    static final String EXTRA_OLD_BATTLES = "agvn_easyrpg_old_battles";
     private File gameDir, errorFile;
     private String[] args;
     private AgvnLightTools tools;
@@ -84,6 +86,7 @@ public class AgvnEasyRpgActivity extends SDLActivity {
             return;
         }
         nativeSetenv("AGVN_EASYRPG_ERROR_FILE", errorFile.getPath()); // a fatal error comes back through finish()
+        if (getIntent().getBooleanExtra(EXTRA_OLD_BATTLES, false)) nativeSetenv("AGVN_EASYRPG_ATB_ACTIVE", "1");
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_EASYRPG, gameDir); // "Tự sửa lỗi" reads how it ends
         String name = getIntent().getStringExtra("shortcut_name");
         tools = AgvnLightTools.attach(this, AgvnLayouts.RPG, name, gameDir, new AgvnEasyRpgHost(this));
@@ -116,6 +119,14 @@ public class AgvnEasyRpgActivity extends SDLActivity {
         if (event.getKeyCode() != KeyEvent.KEYCODE_BACK || mouse) return super.dispatchKeyEvent(event);
         if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled() && tools != null) tools.onBack();
         return true;
+    }
+
+    /**
+     * Keeps the orientation the manifest sets, or "Xoay dọc" ({@link AgvnUpright}), as Ren'Py's screen does. SDL asks for
+     * any as the game's window opens: held upright the phone turned the game, with the wide screen's keys tiny over it.
+     */
+    @Override
+    public void setOrientationBis(int w, int h, boolean resizable, String hint) {
     }
 
     /** "Chạy bằng Windows": the shortcut remembers Wine and the game starts there; this process ends. */

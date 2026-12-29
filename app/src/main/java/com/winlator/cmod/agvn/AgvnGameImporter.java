@@ -42,7 +42,7 @@ public final class AgvnGameImporter {
         public final GameExeResolver.Engine engine;
         /** The exe of one game of a folder that holds several, or of an exe picked by hand; null for the folder's game. */
         public final String variant;
-        /** A KiriKiri game's own size ("1280x720"), or null when unknown. */
+        /** The size its screen must hold ("1280x720") when its files tell ({@link AgvnGameFrame#size}), else null. */
         public final String gameSize;
         /** What was wrong in the folder's own profile and is not used ("env.A B"), empty when all of it was right. */
         final Collection<String> wrong;
@@ -50,6 +50,12 @@ public final class AgvnGameImporter {
         boolean over;
         /** The library's card of the old version, once the player said this is a new one of it ({@link AgvnNewVersion}). */
         Shortcut newOf;
+        /** The player chose "Chạy bằng Windows" as the game was added ({@link AgvnImportFilms}). */
+        boolean onWindows;
+        /** A new Ren'Py 6 or 7 game that goes to "Chạy nhẹ" by itself ({@link AgvnRenpy7Default}). */
+        boolean onRenpy7;
+        /** As its preview found it: it goes to Windows, and the player is asked which way because of its movies ({@link AgvnImportFilms}). */
+        boolean toWindows, askFilms;
 
         Candidate(File gameDir, AgvnProfile profile, String exe, GameExeResolver.Engine engine, String variant,
                   Collection<String> wrong) {
@@ -59,7 +65,7 @@ public final class AgvnGameImporter {
             this.engine = engine;
             this.variant = variant;
             this.wrong = wrong;
-            this.gameSize = engine == GameExeResolver.Engine.KIRIKIRI ? AgvnKirikiri.gameSize(gameDir) : null;
+            this.gameSize = AgvnGameFrame.size(engine, gameDir);
         }
     }
 
@@ -193,12 +199,16 @@ public final class AgvnGameImporter {
         Map<String, String> gave = was != null ? AgvnReimport.given(old, was, DeviceTierManager.getRules(ctx)) : Collections.emptyMap();
         Map<String, String> former = old;
         if (old.isEmpty()) old = AgvnSavedConfig.load(AgvnSavedConfig.root(), c.gameDir, c.exe); // "Lưu hồ sơ game"
+        AgvnGameIds.added(ctx, c.gameDir, c.engine); // a second folder of one name: its saves apart from the first's
         File profileDir = new File(getProfilesRoot(), name);
         profileDir.mkdirs();
         File profileCopy = new File(profileDir, AgvnProfile.FILE_NAME);
         if (!put(profileCopy, c.profile.toJson())) throw new IOException("cannot write profile to " + profileCopy);
 
         Map<String, String> kept = keptExtras(container, desktopFile, c.profile.chosen);
+        if (c.onWindows) kept.put(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_WINE);
+        if (c.onRenpy7 && !desktopFile.isFile()) kept.put(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_RENPY);
+        if (AgvnEasyRpgGame.addedNow(desktopFile, c.gameDir)) kept.put(AgvnEasyRpgGame.EXTRA_OWN_BATTLES, "1");
         String before = desktopFile.isFile() ? AgvnLibraryFile.read(desktopFile) : null;
         String entry = "[Desktop Entry]\nName=" + name + "\nExec=env WINEPREFIX=\"" + wineHome(ctx, container) + "/.wine\" wine \""
                 + exeFile.getAbsolutePath() + "\"\nType=Application\nIcon=" + name + "\n";
@@ -287,10 +297,12 @@ public final class AgvnGameImporter {
 
     /**
      * Extras a re-import must not lose: the launcher-shortcut id, favourite flag, last run, a picked cover, the
-     * player's no to the RTP offer (an offer turned down twice is not made again), and that the game was not played yet.
+     * player's no to the RTP offer (an offer turned down twice is not made again), that the game was not played yet, and
+     * the battles an RPG Maker 2003 game was added with.
      */
     static final String[] KEPT_EXTRAS = {"uuid", "favorite", "lastRunAt", "customCoverArtPath",
-            AgvnHtmlGame.EXTRA_RUNNER, AgvnEasyRpgRtp.EXTRA_DECLINED, AgvnKeyCard.EXTRA};
+            AgvnHtmlGame.EXTRA_RUNNER, AgvnEasyRpgRtp.EXTRA_DECLINED, AgvnKeyCard.EXTRA,
+            AgvnEasyRpgGame.EXTRA_OWN_BATTLES};
 
     /** {@code chosen}: the exe the entry starts now by the player's choice, or null ({@link AgvnExeChoice#EXTRA_CHOSEN}). */
     private static Map<String, String> keptExtras(Container container, File desktopFile, String chosen) {
@@ -322,7 +334,7 @@ public final class AgvnGameImporter {
         AgvnQuality.setStartFps(shortcut, AgvnFrameLock.fps(c.engine.name(), eff.fps));
         AgvnLayouts.applyImport(shortcut, AgvnLayouts.kindFor(p, AgvnReimport.keysOf(known ? former.getOrDefault(EXTRA_ENGINE, "") : null, c.engine)));
         AgvnProfileSettings.apply(shortcut, p); // the profile's "settings", over the app's own choices
-        String screen = AgvnKirikiriScreen.larger(eff.resolution, c.gameSize); // a KiriKiri game plays in its window
+        String screen = AgvnGameFrame.screen(c.engine.name(), eff.resolution, c.gameSize); // its whole window shows
         if (screen != null) shortcut.putExtra("screenSize", screen);
         shortcut.putExtra(AgvnKirikiri.EXTRA_GAME_SIZE, c.gameSize);
         shortcut.putExtra("simTouchScreen", p.isSimulatedTouchscreen() ? "1" : "0");

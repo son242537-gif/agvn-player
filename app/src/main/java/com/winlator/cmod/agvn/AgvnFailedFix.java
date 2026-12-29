@@ -35,16 +35,21 @@ final class AgvnFailedFix {
      * was on and the session before did not end so. True when {@code state} changed.
      */
     static boolean ended(Properties state, Map<String, String> ran, boolean tooSoon, long app) {
-        boolean before = "1".equals(state.getProperty(SOON)), on = state.containsKey(ON);
-        for (String key : AgvnGoodConfig.KEYS) {
-            String set = state.getProperty(SET + key);
-            if (set != null && !set.equals(ran.containsKey(key) ? ran.get(key) : "")) on = false; // it ran without it
-        }
+        boolean before = "1".equals(state.getProperty(SOON)), on = ranWith(state, ran) != null;
         if (on && tooSoon && !before) state.setProperty(FAILED + state.getProperty(ON), String.valueOf(app));
         if (on) forget(state);
         if (tooSoon) state.setProperty(SOON, "1");
         else state.remove(SOON);
         return on || tooSoon != before;
+    }
+
+    /** The fix put on last ({@link #key}) when a session with the settings {@code ran} had it on; else null. */
+    static String ranWith(Properties state, Map<String, String> ran) {
+        for (String key : AgvnGoodConfig.KEYS) {
+            String set = state.getProperty(SET + key);
+            if (set != null && !set.equals(ran.containsKey(key) ? ran.get(key) : "")) return null; // it ran without it
+        }
+        return state.getProperty(ON);
     }
 
     /** True when the app of version {@code app} saw {@code fix} fail on this game. */
@@ -69,6 +74,10 @@ final class AgvnFailedFix {
 
     /** A fix is what it sets: another DXVK version or Đồ họa step under the same id is another fix. */
     private static String key(AgvnFixes.Fix fix) {
-        return fix.id + "=" + (fix.to != null ? fix.to : "");
+        return key(fix.id, fix.to);
+    }
+
+    static String key(String id, String to) {
+        return id + "=" + (to != null ? to : "");
     }
 }

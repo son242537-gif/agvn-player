@@ -226,6 +226,8 @@ public class AgvnUnpackZipTest {
             assertEquals(Reason.CANCELLED, e.reason);
         }
         assertEquals(0, games.list().length);
+        // what a run left that the phone stopped: gone before the room is looked at, or the next one had none
+        AgvnUnpackFixtures.write(new File(AgvnUnpackFiles.begin(games, "Game"), "data/a.dat"), new byte[100]);
         try {
             AgvnUnpack.extract(z, null, games, null, new AgvnUnpackFixtures.Quiet(), AgvnUnpack.SPARE_BYTES + 5);
             fail();

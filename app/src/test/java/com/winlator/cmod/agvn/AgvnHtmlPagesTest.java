@@ -135,7 +135,7 @@ public class AgvnHtmlPagesTest {
             assertEquals("index.html", pages.compatPage(null, "index.html"));
         }
         for (AgvnHtmlPages pages : both(false))
-            assertEquals("a web game with no layer", "index.html", pages.compatPage("/game.html", "index.html"));
+            assertEquals("an RPG Maker game is one page", "index.html", pages.compatPage("/game.html", "index.html"));
     }
 
     @Test

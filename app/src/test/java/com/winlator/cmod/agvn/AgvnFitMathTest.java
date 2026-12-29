@@ -102,6 +102,15 @@ public class AgvnFitMathTest {
     }
 
     @Test
+    public void aRefusalIsForItsWindow() {
+        assertTrue(AgvnFitMath.sameWindow("1288x732", 1288, 732));
+        assertTrue("the same window with its frame", AgvnFitMath.sameWindow("1280x720", 1288, 746));
+        assertFalse("the game after its start menu", AgvnFitMath.sameWindow("400x640", 1288, 769));
+        assertFalse("none noted", AgvnFitMath.sameWindow("", 1288, 732));
+        assertFalse(AgvnFitMath.sameWindow(null, 1288, 732));
+    }
+
+    @Test
     public void aScreenThatHoldsTheWindow() {
         assertEquals("1280x720", AgvnFitMath.screenFor(1280, 720));
         assertEquals("1284x722", AgvnFitMath.screenFor(1283, 721));

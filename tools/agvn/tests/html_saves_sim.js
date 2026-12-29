@@ -8,12 +8,18 @@ const java = fs.readFileSync(require('path').join(root, 'app', 'src', 'main', 'j
 const FILE = new RegExp('^(?:' + JSON.parse('"' + /FILE = Pattern\.compile\("((?:[^"\\]|\\.)*)"\)/.exec(java)[1] + '"') + ')$', 'u');
 
 function page(files, browser, readOnly) {
-  const listeners = {};
+  const listeners = {}, ran = [];
   const keys = () => Object.keys(browser);
   const ctx = {
     console: { warn: () => {}, error: () => {}, log: console.log },
-    document: { title: 't' }, setInterval, clearInterval, setTimeout, Date, Error, TypeError, ReferenceError, String, Array,
-    Number, Object, Promise, encodeURI,
+    document: { title: 't', addEventListener: (n, f) => { if (n === 'load') ran.push(f); }, removeEventListener: () => {} },
+    setInterval, clearInterval, setTimeout, Date, Error, TypeError, ReferenceError, String, Array, Number, Object, Promise, encodeURI,
+    XMLHttpRequest: function () {
+      this.open = (m, u) => { this.url = u; };
+      this.overrideMimeType = () => {};
+      this.send = () => { this.status = this.url in ctx.data ? 200 : 404; this.responseText = ctx.data[this.url] || ''; };
+    },
+    data: { '/data/System.json': '{"advanced":{"gameId":4242}}' },
     localStorage: {
       get length() { return keys().length; }, key: i => keys()[i] || null,
       getItem: k => (k in browser ? browser[k] : null), setItem: (k, v) => { browser[k] = String(v); }, removeItem: k => { delete browser[k]; },
@@ -37,7 +43,7 @@ function page(files, browser, readOnly) {
   vm.createContext(ctx);
   vm.runInContext(src, ctx);
   ctx.SceneManager = { catchException() {}, requestUpdate() {} };
-  return { ctx, start: () => listeners.load() };
+  return { ctx, start: () => listeners.load(), ran: () => ran.forEach(f => f({})) }; // ran: a script has run
 }
 
 /* MV's DataManager, as in rpg_managers.js 1.6 in a browser: a slot is the game's when the global file lists it with
@@ -90,17 +96,17 @@ function mvEngine(ctx) {
 
 /* MZ's forage functions, as in rmmz_managers.js; its keys hold the game's id. */
 function mzEngine(ctx) {
-  const key = name => 'rmmzsave.4242.' + name;
   ctx.Utils = { RPGMAKER_NAME: 'MZ' };
+  ctx.$dataSystem = { advanced: { gameId: 4242 } };
   ctx.StorageManager = {
     _keys: [],
-    forageKey: key,
+    forageKey: name => 'rmmzsave.' + ctx.$dataSystem.advanced.gameId + '.' + name,
     fileDirectoryPath() { const path = ctx.require('path'); return path.join(path.dirname(ctx.process.mainModule.filename), 'save/'); },
     filePath(name) { return this.fileDirectoryPath() + name + '.rmmzsave'; },
-    saveToForage(name, zip) { this._keys.push(key(name)); return ctx.localforage.setItem(key(name), zip); },
-    loadFromForage: name => ctx.localforage.getItem(key(name)),
-    forageExists(name) { return this._keys.includes(key(name)); },
-    removeForage: name => ctx.localforage.removeItem(key(name)),
+    saveToForage(name, zip) { const key = this.forageKey(name); this._keys.push(key); return ctx.localforage.setItem(key, zip); },
+    loadFromForage(name) { const key = this.forageKey(name); return ctx.localforage.getItem(key); },
+    forageExists(name) { return this._keys.includes(this.forageKey(name)); },
+    removeForage(name) { const key = this.forageKey(name); return ctx.localforage.removeItem(key); },
   };
   return ctx.StorageManager;
 }
@@ -368,5 +374,43 @@ function settings(SM) {
   p.ctx.AgvnSaves.fail = false;
   await SM.removeForage('My Data');
   assert.ok(!('rmmzsave.4242.My Data' in browser) && !files.has('My Data.rmmzsave'));
+
+  // a plugin that reads its own data as it loads, right after the engine and before data/System.json with the game's id:
+  // as on a PC, where it is a file, or an error when there is none (an MZ game stopped at start here, 12/2026)
+  const early = (on, kept, readOnly) => {
+    p = page(on, kept, readOnly);
+    SM = mzEngine(p.ctx);
+    p.ctx.$dataSystem = null;
+    p.ran();
+    return SM.loadFromForage('Achievements');
+  };
+  assert.strictEqual(await early(new Map([['Achievements.rmmzsave', 'file']]), { 'rmmzsave.4242.Achievements': 'old' }), 'file');
+  files = new Map();
+  assert.strictEqual(await early(files, { 'rmmzsave.4242.Achievements': 'old', 'rmmzsave.4242.file1': 'z1' }), 'old');
+  assert.deepStrictEqual([...files.keys()].sort(), ['Achievements.rmmzsave', 'file1.rmmzsave'], 'the browser\'s, as files');
+  assert.strictEqual(await early(new Map(), { 'rmmzsave.4242.Achievements': 'old' }, true), 'old', 'saves in the browser');
+  for (const readOnly of [false, true]) {
+    await assert.rejects(early(new Map(), {}, readOnly), /Savefile not found/, 'the first run, as on a PC');
+    assert.ok(!SM.forageExists('Achievements') && p.ctx.$dataSystem === null);
+    await SM.saveToForage('Achievements', 'new');
+    assert.strictEqual(await SM.loadFromForage('Achievements'), 'new');
+    SM.forageKey = name => 'mine.' + p.ctx.$dataSystem.advanced.gameId + '.' + name; // the next plugin's own
+    p.ran();
+    assert.strictEqual(SM.forageKey('a'), 'mine.4242.a');
+    p.ctx.$dataSystem = { advanced: { gameId: 5 } };
+    assert.strictEqual(await SM.loadFromForage('file9'), null, 'once the data is there: as before');
+    assert.strictEqual(SM.forageKey('a'), 'mine.5.a');
+  }
+  p = page(new Map(), {}, true);
+  p.ctx.data = { '/data/System.json': '{"packed":"..."}' }; // no id to read: an error the plugin can catch, no stop
+  SM = mzEngine(p.ctx);
+  p.ctx.$dataSystem = null;
+  p.ran();
+  await assert.rejects(SM.loadFromForage('Achievements'));
+  // MV: from its file, not from the browser, before the first plugin
+  p = page(new Map([['mydata.rpgsave', 'Z7']]), {});
+  SM = mvEngine(p.ctx);
+  p.ran();
+  assert.strictEqual(counterPlugin(SM)(), 8);
   console.log('saves simulation OK');
 })().catch(e => { console.error(e); process.exit(1); });

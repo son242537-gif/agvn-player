@@ -8,6 +8,7 @@
 #   - AGVN_RENPY_READING: the file the app writes what it wants in, a line each ("size=120"). It is taken within a
 #     quarter of a second and done on Ren'Py's own thread, by the actions Ren'Py's screen has. How things are then goes
 #     into the same name + ".state", for the app's panel. An empty file only asks.
+#   - The same name + "." + one of KEYS, an empty file: that key was tapped on the app's column of keys (AgvnRenpyKeys).
 #   - Reading aloud: the app speaks, in a voice of the text's language (AgvnRenpyVoice). Ren'Py's own speaker reads
 #     every language with the phone's default voice.
 #   - A game's first language: agvn_language.py.
@@ -24,8 +25,14 @@ import agvn_language
 # What Ren'Py says around the text it reads, in English in nearly every game.
 SAID = (u"Self-voicing enabled. ", u"Self-voicing disabled.")
 
+# "Lưu", "Tải" and "Tự chạy", by their names in the app's key sets: Ren'Py's quick save, quick load and auto-forward.
+KEYS = ("AGVN_SAVE", "AGVN_LOAD", "AGVN_AUTO")
+
 original = []
 fonts = {}
+
+# Whether "Tự chạy" is lit in the app.
+lit = [False]
 
 
 class Voice(object):
@@ -48,10 +55,22 @@ class Voice(object):
         # "indonesian" is "id": letters do not tell the languages of the Latin alphabet apart, the translation does
         chosen = renpy.game.preferences.language
         codes = [code for code, name in renpy.translation.locales.items() if name == chosen]
-        self.app.speak(s, min(codes, key=len) if codes else "")
+        # Ren'Py 8.6 has a speed of its own, in its own screen
+        speed = getattr(renpy.game.preferences, "tts_speed", 1.0)
+        self.app.speak(s, min(codes, key=len) if codes else "", speed)
 
     def stop(self):
         self.app.stop()
+
+    def is_speaking(self):
+        """Ren'Py 8.6 asks this while text goes on by itself, reading aloud or not."""
+
+        return self.app.speaking()
+
+    def get_tts_voices(self):
+        """The voices Ren'Py 8.6 lists in its own screen: none, the voice follows the text."""
+
+        return []
 
 
 def dejavusans(font):
@@ -158,6 +177,88 @@ def take(path):
     renpy.exports.invoke_in_main_thread(answer, wanted, path + ".state")
 
 
+def auto():
+    """Whether the text goes on by itself now, by the app's key or by the game's own button."""
+
+    import renpy
+    prefs = renpy.game.preferences
+    return bool(prefs and prefs.afm_enable and prefs.afm_time)
+
+
+def turn_auto(on):
+    """
+    As the game's own button does. A game that never set a time gets the one of Ren'Py's template, 15 seconds for 250
+    letters. A game from before Ren'Py had a switch for it (Ren'Py turns that on at each start) goes by the time alone.
+    """
+
+    import renpy
+    prefs = renpy.game.preferences
+
+    if on:
+        prefs.afm_time = prefs.afm_time or 15
+
+    if renpy.config.default_afm_enable is not None:
+        prefs.afm_enable = on
+    elif not on:
+        prefs.afm_time = 0
+
+    renpy.exports.restart_interaction()
+
+
+def tell(key, word):
+    """To the app, on Ren'Py's own thread."""
+
+    from jnius import autoclass
+    autoclass("com.winlator.cmod.agvn.AgvnRenpyKeys").said(key, word)
+
+
+def press(key):
+    """One of KEYS, on Ren'Py's own thread, between two frames. Returns nothing, as answer()."""
+
+    import renpy
+
+    if key == "AGVN_AUTO":
+        turn_auto(not auto())
+        return
+
+    save = key == "AGVN_SAVE"
+    action = renpy.store.QuickSave() if save else renpy.store.QuickLoad()
+
+    if not renpy.exports.is_sensitive(action):
+        tell(key, "no" if save else "none")  # not in the main menu; no quick save yet
+        return
+
+    try:
+        renpy.exports.run(action)
+    except renpy.game.CONTROL_EXCEPTIONS:
+        raise  # the main menu loads at once: this is how Ren'Py goes there
+    except Exception as e:
+        print("AGVN: %s: %s" % (key, e))
+        tell(key, "no")
+
+
+def look(path):
+    """Hands the keys tapped since the last look to Ren'Py's own thread, and "Tự chạy" going on or off to the app."""
+
+    import renpy
+
+    if not renpy.game.contexts or renpy.game.contexts[-1].init_phase:
+        return  # the game's scripts still start: no keys on the screen yet
+
+    for key in KEYS:
+        tapped = path + "." + key
+
+        if os.path.exists(tapped):
+            os.unlink(tapped)
+            renpy.exports.invoke_in_main_thread(press, key)
+
+    now = auto()
+
+    if now != lit[0]:
+        renpy.exports.invoke_in_main_thread(tell, "AGVN_AUTO", "on" if now else "off")
+        lit[0] = now
+
+
 def patch(modules):
     """
     Puts this in Ren'Py's place as soon as its modules are there; True when it is. Asked again and again, should a
@@ -185,8 +286,11 @@ def watch(path):
         try:
             ready = patch(sys.modules)
 
-            if ready and path and os.path.exists(path):
-                take(path)
+            if ready and path:
+                if os.path.exists(path):
+                    take(path)
+
+                look(path)
         except Exception as e:
             print("AGVN: text and voice wait: %s" % (e,))
 

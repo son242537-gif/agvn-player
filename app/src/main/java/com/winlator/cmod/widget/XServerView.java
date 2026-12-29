@@ -88,6 +88,7 @@ public class XServerView extends XServerRendererView implements SurfaceHolder.Ca
     public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {
         if (destroyed) return;
         nativeChangeSurface(width, height);
+        agvnPlacePicture(); // AGVN
     }
     
     public void onDestroy() {
@@ -110,6 +111,7 @@ public class XServerView extends XServerRendererView implements SurfaceHolder.Ca
         fullscreen = !fullscreen; // AGVN: isFullscreen() said no for ever: touches were read for the picture with black bars
         toggleFullscreen = true;
         nativeToggleFullscreen();
+        agvnPlacePicture(); // AGVN
     }
     
     public void setCursorVisible(boolean cursorVisible) {
@@ -120,6 +122,22 @@ public class XServerView extends XServerRendererView implements SurfaceHolder.Ca
     public void setScreenOffsetYRelativeToCursor(boolean screenOffsetYRelativeToCursor) {
         this.screenOffsetYRelativeToCursor = screenOffsetYRelativeToCursor;
         nativeSetScreenOffsetYRelativeToCursor(screenOffsetYRelativeToCursor);
+        if (screenOffsetYRelativeToCursor) agvnShift.typing(xServer.pointer.getY()); // AGVN
+        agvnPlacePicture();
+    }
+
+    /**
+     * AGVN: the keyboard and the magnifier move the picture as agvn/AgvnPictureShift says, by which the touches are read too:
+     * the native renderer had its own sum of it, for the pointer of each frame. DisplayX draws the picture in its usual place.
+     */
+    @Override
+    public void agvnPlacePicture() {
+        if (xServer.isDisplayX()) return;
+        agvnShift.pointer(xServer.pointer.getX(), xServer.pointer.getY());
+        ViewTransformation bars = fullscreen ? null : new ViewTransformation();
+        if (bars != null) bars.update(getWidth(), getHeight(), xServer.screenInfo.width, xServer.screenInfo.height);
+        float[] moved = agvnShift.centred(bars, magnifierZoom, screenOffsetYRelativeToCursor, xServer.screenInfo.width, xServer.screenInfo.height);
+        nativeSetPictureShift(moved[0], moved[1]);
     }
 
     public boolean isFullscreen() {
@@ -133,6 +151,7 @@ public class XServerView extends XServerRendererView implements SurfaceHolder.Ca
     public void setMagnifierZoom(float magnifierZoom) {
         this.magnifierZoom = magnifierZoom;
         nativeSetMagnifierZoom(magnifierZoom);
+        agvnPlacePicture(); // AGVN
     }
 
     public void setUnviewableWMClass(String unviewableWMName) {
@@ -284,6 +303,7 @@ public class XServerView extends XServerRendererView implements SurfaceHolder.Ca
     
     @Override
     public void onPointerMove(short x, short y) {
+        if (screenOffsetYRelativeToCursor || magnifierZoom != 1.0f) agvnPlacePicture(); // AGVN
         nativePointerMove(x, y);
     }
     
@@ -339,6 +359,8 @@ public class XServerView extends XServerRendererView implements SurfaceHolder.Ca
     public native void nativeSetScreenOffsetYRelativeToCursor(boolean cond);
     @FastNative
     public native void nativeSetMagnifierZoom(float magnifierZoom);
+    @FastNative
+    public native void nativeSetPictureShift(float x, float y); // AGVN
     @FastNative
     public native void nativeSetUnviewableWMClass(String unviewableWMName);
     @FastNative

@@ -35,7 +35,7 @@
     <string-array name="agvn_guide_play_steps">
         <item>Di pustaka, ketuk tombol ▶ di sampul game (atau ketuk sampul lalu ketuk \"Main\"). Pertama kali membuka game akan sedikit lebih lama.</item>
         <item>Di dalam game, tekan tombol Kembali ponsel untuk membuka menu di kiri. Tombol ☰ di bilah kecil di tepi atas juga membukanya, begitu juga ketukan 4 jari sekaligus.</item>
-        <item>Untuk keluar game: simpan game dulu, buka menu, ketuk tombol keluar merah di paling bawah, lalu pilih \"Keluar game\".</item>
+        <item>Untuk keluar game: simpan game dulu, buka menu, ketuk \"Keluar\" (tombol merah di paling bawah), lalu pilih \"Keluar game\".</item>
         <item>Tombol jeda di menu menghentikan game sementara: layar meredup dan bertuliskan \"Game dijeda\". Untuk lanjut main, ketuk layar.</item>
         <item>Lupa caranya saat sedang main? Buka menu, gulir ke paling bawah, lalu ketuk \"Panduan\" untuk melihat halaman ini lagi.</item>
     </string-array>
@@ -64,9 +64,10 @@
     <string name="agvn_guide_mouse_summary">Ketuk untuk klik, tahan lalu seret untuk seret lepas</string>
     <string-array name="agvn_guide_mouse_steps">
         <item>Ketuk 1 jari = klik kiri tepat di tempat yang Anda ketuk.</item>
-        <item>Klik kanan: ketuk 1 jari dulu di tempat yang ingin diklik, lalu ketuk 2 jari sekaligus = klik kanan di tempat itu.</item>
+        <item>Ketuk 2 jari sekaligus = klik kanan tepat di tengah kedua jari.</item>
         <item>Tahan lalu seret = tahan klik kiri dan seret (seret lepas benda, seret kotak pilihan…).</item>
         <item>Usap ke atas atau ke bawah dengan 2 jari untuk menggulir (scroll halaman).</item>
+        <item>Untuk mengarahkan mouse dan membaca keterangan di game: buka menu, bagian Kontrol, lalu \"Cara sentuh\".</item>
         <item>Di game 3D yang memutar pandangan dengan mouse: seret 1 jari untuk memutar, ketuk cepat untuk klik kiri.</item>
     </string-array>
 

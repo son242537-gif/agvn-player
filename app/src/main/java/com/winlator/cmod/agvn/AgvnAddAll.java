@@ -21,7 +21,7 @@ import java.util.List;
  * "Thêm tất cả" on "Thêm game": the games the app surely knows ({@link AgvnImportEntry#sure}), each added as by a tap on it and
  * "Nhập", after one question that names them all. What the app asks about, or has something to say of, stays in the list
  * for a tap of its own: a second copy or another version of a game, among these or in the library; a game that was moved;
- * one whose profile is wrong, or whose files are ({@link AgvnGameMissing}).
+ * one whose profile is wrong, or whose files are ({@link AgvnGameMissing}); one with movies that "Chạy nhẹ" skips.
  */
 final class AgvnAddAll {
     private static final String TAG = "AGVN";
@@ -61,12 +61,19 @@ final class AgvnAddAll {
         }
         for (int i = 0; i < found.size(); i++) {
             Game game = games.get(i);
-            boolean alone = found.get(i).wrong.isEmpty() && AgvnGameMissing.find(found.get(i), null).isEmpty();
+            Candidate c = found.get(i);
+            boolean alone = c.wrong.isEmpty() && AgvnGameMissing.find(c, null).isEmpty() && !films(c);
             for (Game other : games) alone &= other == game || !game.twin(other);
             for (Game other : library) alone &= !game.twin(other);
-            if (alone) out.add(found.get(i));
+            if (alone) out.add(c);
         }
         return out;
+    }
+
+    /** Its preview asks which way it is to run: on "Chạy nhẹ" its movies are skipped ({@link AgvnImportFilms}). */
+    private static boolean films(Candidate c) {
+        return AgvnImportFilms.skipped(AgvnRunMode.atImport(c.profile, c.engine, c.gameDir, new File(c.gameDir, c.exe), null), c.gameDir)
+                && AgvnImportFilms.asks(c, null);
     }
 
     /** Null while there is no environment to add a game to. */

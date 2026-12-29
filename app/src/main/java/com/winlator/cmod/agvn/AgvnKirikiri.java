@@ -23,7 +23,10 @@ import java.util.regex.Pattern;
  */
 public final class AgvnKirikiri {
     private static final String TAG = "AGVN";
-    /** The game's own size, "1280x720", read at import or at its first start; "-" when it cannot be read. */
+    /**
+     * The game's own size, "1280x720", read at import or at its first start; "-" when it cannot be read. A WOLF RPG
+     * game's is kept here too, from its import, when its screen must hold it ({@link AgvnGameFrame#size}).
+     */
     public static final String EXTRA_GAME_SIZE = "agvnGameSize";
     /** {@link #EXTRA_GAME_SIZE} of a KiriKiri game whose size could not be read. */
     static final String UNKNOWN = "-";
@@ -45,6 +48,12 @@ public final class AgvnKirikiri {
         } catch (RuntimeException e) {
             Log.w(TAG, "KiriKiri size not kept", e);
         }
+    }
+
+    /** The size kept with a KiriKiri game ({@link #UNKNOWN} too), "" for a game of another engine. */
+    static String kept(Shortcut s) {
+        return GameExeResolver.Engine.KIRIKIRI.name().equals(s.getExtra(AgvnGameImporter.EXTRA_ENGINE))
+                ? s.getExtra(EXTRA_GAME_SIZE) : "";
     }
 
     /** "1280x720" from the game folder's Config.tjs, or null. Never throws. */

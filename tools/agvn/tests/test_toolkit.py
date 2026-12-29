@@ -471,6 +471,18 @@ class HtmlCompatTest(unittest.TestCase):
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
 
     @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_games_own_files_load_by_require(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_node_files_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_finger_moves_the_mouse_for_plugins_that_read_it(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_pointer_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
     def test_a_file_that_is_no_text_is_read_as_its_bytes(self):
         sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_fs_bytes_sim.js")
         out = subprocess.run(["node", sim], capture_output=True, text=True)
@@ -519,6 +531,12 @@ class HtmlCompatTest(unittest.TestCase):
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
 
     @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_missing_map_or_data_file_reaches_the_engine_as_on_a_pc(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_rpg_files_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
     def test_a_plugin_hears_of_a_missing_picture_and_the_engine_does_not_stop(self):
         sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_pictures_sim.js")
         out = subprocess.run(["node", sim], capture_output=True, text=True)
@@ -558,6 +576,32 @@ class HtmlCompatTest(unittest.TestCase):
     def test_a_page_field_that_takes_the_focus_brings_the_keyboard_up(self):
         sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_keyboard_sim.js")
         out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_page_games_saves_are_in_a_file_too(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_store_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_web_game_keeps_its_speed_at_30_fps(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_cool_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_an_rpg_maker_game_goes_on_where_it_was_left(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_resume_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_known_faults_in_a_real_browser(self):
+        bench = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_browser.js")
+        out = subprocess.run(["node", bench], capture_output=True, text=True)
+        if out.stdout.startswith("SKIPPED"):
+            self.skipTest("no Chrome or Edge here")
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
 
 

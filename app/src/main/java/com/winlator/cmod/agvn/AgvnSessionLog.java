@@ -55,6 +55,7 @@ public final class AgvnSessionLog {
         AgvnWineTail.get().reset();
         AgvnSilentStart.reset();
         AgvnSessionTrack.start(System.currentTimeMillis(), AgvnGoodConfig.snapshot(shortcut));
+        if (shortcut.getUseDisplayX() && shortcut.getTrueDisplayX()) AgvnSessionTrack.framesUnseen();
         try {
             File gameLogs = new File(root(), AgvnLogFolders.safeName(shortcut.name));
             File dir = new File(gameLogs, new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new Date()));
@@ -72,12 +73,15 @@ public final class AgvnSessionLog {
             for (String fact : AgvnGameFacts.of(shortcut)) event(fact); // what runs: exe, engine, DLLs, folders, mods
             String[] notes = {AgvnMemorySaver.takeNote(), AgvnWineMono.takeNote(), AgvnRawMouse.takeNote(),
                     AgvnStarter.takeNote(), AgvnInputDevices.sessionStart(), AgvnDwriteFonts.takeNote(),
-                    AgvnExe64.takeNote(), AgvnPathLink.takeNote(), AgvnFrameLock.takeNote(),
+                    AgvnExe64.takeNote(), AgvnPathLink.takeNote(), AgvnFrameLock.takeNote(), AgvnAutoStart.takeNote(),
                     AgvnExeMain.takeNote(), AgvnSafeStart.takeNote(), AgvnElectra.takeNote(), AgvnEngineRecheck.takeNote(), AgvnDxvkSet.takeNote(),
                     AgvnProfileEnv.takeNote(), AgvnHeapPad.takeNote(), AgvnMlangFix.takeNote(),
                     AgvnMedia32.takeNote(), AgvnVkd3d.takeNote(), AgvnRenpyWine.why(shortcut), AgvnGameTwin.takeNote(),
-                    AgvnFastDir.takeNote(), AgvnMidiBank.takeNote(), AgvnGameMove.takeNote(), AgvnWinePointer.takeNote()};
+                    AgvnFastDir.takeNote(), AgvnMidiBank.takeNote(), AgvnGameMove.takeNote(), AgvnWinePointer.takeNote(),
+                    AgvnWineClip.takeNote()};
             for (String note : notes) if (note != null) event(note);
+            if (AgvnSessionTrack.unseen()) event("Khung hình của game không đi qua app (DisplayX, \"Bỏ qua X11\"):"
+                    + " app không xét game đen màn hình, đứng hình hay chậm");
             String stale = staleWine();
             if (stale != null) event(stale);
             AgvnLogFolders.prune(gameLogs);
@@ -128,7 +132,7 @@ public final class AgvnSessionLog {
      */
     public static String closedText() {
         if (AgvnSilentStart.again()) return "Wine bị treo lúc mở: app tự tắt để mở lại game (xem su-kien.txt)";
-        return AgvnSessionTrack.endText(AgvnSessionTrack.playerQuit(), AgvnSessionTrack.showedFrames(),
+        return AgvnSessionTrack.endText(AgvnSessionTrack.playerQuit(), AgvnOwnWindow.seen(),
                 AgvnSessionTrack.frozenSecondsAtEnd(), AgvnSessionTrack.seconds(System.currentTimeMillis()));
     }
 

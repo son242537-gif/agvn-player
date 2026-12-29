@@ -135,8 +135,7 @@ public final class AgvnControlsFork {
             File source = ControlsProfile.getProfileFile(ctx, sourceId);
             String json = source.isFile() ? FileUtils.readString(source) : "";
             if (json.trim().isEmpty()) return null;
-            Set<Integer> ids = idsOf(InputControlsManager.getProfilesDir(ctx).list());
-            int id = nextForkId(ids);
+            int id = AgvnKeySetFiles.nextId(InputControlsManager.getProfilesDir(ctx));
             Set<String> taken = new HashSet<>();
             for (ControlsProfile p : manager.getProfiles()) if (p.id != id) taken.add(p.getName());
             if (!FileUtils.writeString(ControlsProfile.getProfileFile(ctx, id), forkJson(json, id, uniqueName(name, taken)))) return null;

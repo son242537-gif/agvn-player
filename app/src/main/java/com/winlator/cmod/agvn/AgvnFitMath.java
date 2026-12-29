@@ -44,6 +44,11 @@ public final class AgvnFitMath {
         return Math.abs(w - rw) > Math.max(rw, w) * 0.1f || Math.abs(h - rh) > Math.max(rh, h) * 0.1f;
     }
 
+    /** True when a w x h window is the one of size {@code refused}, within that tenth. */
+    static boolean sameWindow(String refused, float w, float h) {
+        return refused != null && refused.matches("\\d{1,5}x\\d{1,5}") && !otherWindow(refused, w, h);
+    }
+
     /** {@link #SMALL}, {@link #OVERFLOW}, or null when a w x h window at x, y suits an sw x sh screen. */
     static String verdict(int x, int y, int w, int h, int sw, int sh) {
         return verdict(x, y, w, h, sw, sh, 0, 0);

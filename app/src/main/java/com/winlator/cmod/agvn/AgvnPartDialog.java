@@ -41,6 +41,11 @@ final class AgvnPartDialog {
      * downloaded, not after.
      */
     static boolean await(Activity a, AgvnParts.Part part, long unpacked) {
+        return await(a, part, unpacked, () -> {});
+    }
+
+    /** As above; {@code later} is run when the player says no to the question, and not when the download fails. */
+    static boolean await(Activity a, AgvnParts.Part part, long unpacked, Runnable later) {
         if (AgvnParts.ready(a, part)) return true;
         if (Looper.myLooper() == Looper.getMainLooper()) return false; // waiting here would stop the screen
         long need = need(part.size, AgvnParts.partFile(a, part).length(), unpacked);
@@ -49,7 +54,10 @@ final class AgvnPartDialog {
             tell(a, a.getString(R.string.agvn_part_no_space, part.name(a), size(a, need), size(a, free)));
             return false;
         }
-        if (!ask(a, part)) return false;
+        if (!ask(a, part)) {
+            if (!a.isFinishing() && !a.isDestroyed()) later.run(); // else its screen went away with the question
+            return false;
+        }
         AtomicBoolean cancel = new AtomicBoolean();
         AlertDialog[] box = {null};
         ProgressBar[] bar = {null};

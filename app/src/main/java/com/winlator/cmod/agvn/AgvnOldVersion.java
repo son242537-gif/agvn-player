@@ -159,6 +159,7 @@ final class AgvnOldVersion {
     private String removed(Context ctx) {
         File zip = null;
         if (folder != null) try {
+            AgvnHtmlStoreVisit.copy(ctx, old); // a page game's saves, from its page to their file
             zip = AgvnOldFolder.keepSaves(AgvnOldFolder.places(AgvnSaveLocations.find(old), folder), folder, GameSaveManager.getGameDir(old), old.name);
         } catch (IOException | RuntimeException e) {
             Log.w("AGVN", "old version not deleted, its saves could not be copied: " + old.name, e);

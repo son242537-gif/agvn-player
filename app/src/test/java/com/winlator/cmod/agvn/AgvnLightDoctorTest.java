@@ -56,6 +56,7 @@ public class AgvnLightDoctorTest {
         assertTrue(crash.cause(), crash.cause().contains("mkxp-z (RPG Maker)") && crash.cause().contains("CRASH_NATIVE"));
         assertEquals("light-frozen", find(rgss, new AgvnExitReason.Exit(AgvnLightDoctor.REASON_ANR, 100, "anr"), null).id());
         assertEquals("killed-low-memory", find(rgss, new AgvnExitReason.Exit(AgvnEvidence.REASON_LOW_MEMORY, 125, "lmk"), null).id());
+        assertEquals("killed-ram-limit", find(rgss, new AgvnExitReason.Exit(13, 100, "MemoryLimiter:AnonSwap"), null).id());
         assertEquals("killed-background", find(rgss, new AgvnExitReason.Exit(AgvnEvidence.REASON_SIGNALED, 125, "kill"), null).id());
         assertNull("swiped away by the player", find(rgss, new AgvnExitReason.Exit(10, 400, "user"), null));
     }

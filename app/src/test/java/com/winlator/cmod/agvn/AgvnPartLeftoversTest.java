@@ -86,6 +86,7 @@ public class AgvnPartLeftoversTest {
         assertTrue(source(dir + "AgvnWine10.java").contains("await(asker, PART, NEEDED_BYTES)"));
         assertTrue(source(dir + "AgvnWine11.java").contains("await(asker, PART, NEEDED_BYTES)"));
         assertTrue(source(dir + "AgvnWineMono.java").contains("await(a, part, UNPACKED_BYTES)"));
+        assertTrue(source(dir + "AgvnRenpy86Gate.java").contains("await(this, AgvnParts.RENPY86, AgvnRenpy86.UNPACKED_BYTES, later)"));
     }
 
     @Test

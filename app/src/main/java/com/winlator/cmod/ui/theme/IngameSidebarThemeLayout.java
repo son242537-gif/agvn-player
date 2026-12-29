@@ -75,7 +75,7 @@ public class IngameSidebarThemeLayout extends FrameLayout {
             if (legacyRoot.getChildCount() >= 3) {
                 legacyRoot.getChildAt(0).setVisibility(View.GONE);
                 legacyRoot.getChildAt(1).setVisibility(View.GONE);
-                legacyRoot.setPaddingRelative(dp(64), legacyRoot.getPaddingTop(),
+                legacyRoot.setPaddingRelative(dp(70), legacyRoot.getPaddingTop(), // AGVN: beside the wider rail
                         legacyRoot.getPaddingEnd(), legacyRoot.getPaddingBottom());
             }
         }

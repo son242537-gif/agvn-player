@@ -36,6 +36,8 @@ public final class AgvnOpenGlCheck {
     static final String PROBLEM = "opengl-unavailable", PREFS = "agvn_opengl", ZINK_FAILED = "failed to load driver: zink";
     /** A game's DirectX 11 level was not reached ("d3d11-level"); the doctor-state key of a WineD3D that fell short. */
     static final String LEVEL_PROBLEM = "d3d11-level", SHORT = "wined3dShort";
+    /** freedreno did not open the GPU, and the app may not start the game again itself: the library says what changed. */
+    static final String SWITCHED = "opengl-switched";
     /** freedreno's OpenGL (the "freedreno" driver's kgsl) could not open the GPU. */
     static final String KGSL_FAILED = "failed to load driver: kgsl";
     private static final String FREEDRENO = "freedreno-gl";

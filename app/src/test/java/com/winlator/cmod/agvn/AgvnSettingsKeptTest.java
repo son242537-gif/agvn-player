@@ -27,8 +27,8 @@ import java.util.regex.Pattern;
 /** "Tự sửa lỗi" keeps and gives back every setting the game's settings screen writes, the player's own keys apart. */
 public class AgvnSettingsKeptTest {
     private static final String SRC = "src/main/java/com/winlator/cmod/";
-    /** The one part of the screen a game does not run with: going back would turn off backups asked for since. */
-    private static final List<String> BACKUPS = Arrays.asList("gameSavesEnabled", "autoSaveBackup");
+    /** The switch of "Save của game", which that screen opens: a game does not run with it, and going back would undo it. */
+    private static final String BACKUPS = "autoSaveBackup";
 
     private static String read(String file) throws Exception {
         return new String(Files.readAllBytes(new File(SRC + file).toPath()), StandardCharsets.UTF_8);
@@ -61,22 +61,21 @@ public class AgvnSettingsKeptTest {
         keys.remove("container_id"); // of the intent that opens the environment
         for (String set : find(screen, "shortcut\\.(set\\w+)\\("))
             keys.add(one("container/Shortcut.java", "void " + set + "\\([^)]*\\)\\s*\\{\\s*putExtra\\(\"(\\w+)\""));
-        assertEquals(new TreeSet<>(Arrays.asList("setEnabled", "setAutoBackupEnabled")),
-                find(screen, "GameSaveManager\\.(set\\w+)\\("));
-        keys.addAll(find(read("core/GameSaveManager.java"), "String EXTRA_\\w+ = \"(\\w+)\""));
+        assertTrue(screen.contains("GameSavesComposeDialog.show("));
+        keys.add(one("core/GameSaveManager.java", "String EXTRA_\\w+ = \"(\\w+)\""));
         return keys;
     }
 
     @Test
     public void everySettingOfTheGamesScreenIsKept() throws Exception {
         Set<String> written = written();
-        assertTrue("" + written, written.size() >= 47 && written.containsAll(Arrays.asList("screenSize", "graphicsDriver",
-                "disableMouse", "surfaceFormat", AgvnLayouts.EXTRA_AUTO, "gameSavesEnabled", "autoSaveBackup")));
+        assertTrue("" + written, written.size() >= 46 && written.containsAll(Arrays.asList("screenSize", "graphicsDriver",
+                "disableMouse", "surfaceFormat", AgvnLayouts.EXTRA_AUTO, BACKUPS)));
         Set<String> lost = new TreeSet<>(written);
         lost.removeAll(AgvnReimport.PLAYER);
         assertEquals("a game added again loses it", Collections.emptySet(), lost);
         lost = new TreeSet<>(written);
-        lost.removeAll(BACKUPS);
+        lost.remove(BACKUPS);
         assertTrue("a trial undone gives it back", AgvnRepair.keys().containsAll(lost));
         lost.removeAll(AgvnGoodConfig.KEYS);
         lost.removeAll(AgvnGoodConfig.IN_GAME);

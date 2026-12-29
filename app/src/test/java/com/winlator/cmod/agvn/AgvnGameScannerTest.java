@@ -158,6 +158,12 @@ public class AgvnGameScannerTest {
                 new AgvnGameScanner.Root(sd, 1)));
         assertEquals("Inner|Unity Game|", names(found.games));
         assertEquals("Plain Game|", names(found.unsure));
+        // picked by hand, the folder may be the game itself: picking it took it off the list
+        AgvnGameScanner.Root agvn = new AgvnGameScanner.Root(new File(sd, "AGVN"), 3), download = new AgvnGameScanner.Root(new File(sd, "Download"), 2);
+        found = AgvnGameScanner.find(Arrays.asList(new AgvnGameScanner.Root(new File(sd, "AGVN/Plain Game"), 4, true), agvn, download));
+        assertEquals("Plain Game|", names(found.unsure));
+        found = AgvnGameScanner.find(Arrays.asList(new AgvnGameScanner.Root(new File(sd, "Download"), 4, true), agvn, download));
+        assertEquals("Download is no game, picked by hand or not", "Plain Game|", names(found.unsure));
     }
 
     private static String names(List<File> dirs) {
