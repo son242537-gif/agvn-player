@@ -57,4 +57,12 @@
     <string name="agvn_nc_light_paused">Magaang Takbo · naka-pause ang game</string>
     <string name="agvn_nc_quality_restart">Kailangang i-restart ang game para sa bagong graphics</string>
     <string name="agvn_nc_quality_save_first">I-save muna ang game, saka i-tap ang \"%1$s\". Mawawala ang hindi pa nase-save.</string>
+    <string name="agvn_nc_shot">Kunan ng larawan ang game</string>
+    <string name="agvn_nc_shot_saved">Na-save ang larawan: %1$s</string>
+    <string name="agvn_nc_shot_failed">Hindi makunan ng app ng larawan ang game na ito. I-tap ang 👁 para itago ang keys, saka gamitin ang screenshot ng telepono.</string>
+    <string name="agvn_nc_shot_not_saved">Hindi ma-save ang larawan. Tingnan kung may libreng espasyo pa ang telepono.</string>
+    <string name="agvn_nc_shot_where">Saan ise-save ang mga larawan ng game?</string>
+    <string name="agvn_nc_shot_where_note">Gallery: makikita agad sa Photos app, pero makikita rin ng sinumang magbubukas ng gallery sa teleponong ito.\n\nFolder ng app: hindi ito ipinapakita ng gallery. Tingnan gamit ang file manager, sa folder na AGVN-Player.\n\nPara palitan ito mamaya, pindutin nang matagal ang \"%1$s\" sa menu.</string>
+    <string name="agvn_nc_shot_gallery">Gallery</string>
+    <string name="agvn_nc_shot_folder">Folder ng app</string>
 </resources>

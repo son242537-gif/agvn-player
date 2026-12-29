@@ -57,4 +57,12 @@
     <string name="agvn_nc_light_paused">Mode Ringan · game sedang dijeda</string>
     <string name="agvn_nc_quality_restart">Grafis baru perlu memulai ulang game</string>
     <string name="agvn_nc_quality_save_first">Simpan game dulu, lalu ketuk \"%1$s\". Permainan yang belum disimpan akan hilang.</string>
+    <string name="agvn_nc_shot">Ambil gambar game</string>
+    <string name="agvn_nc_shot_saved">Gambar disimpan: %1$s</string>
+    <string name="agvn_nc_shot_failed">Aplikasi tidak bisa mengambil gambar game ini. Ketuk 👁 untuk menyembunyikan tombol, lalu pakai tombol tangkapan layar ponsel.</string>
+    <string name="agvn_nc_shot_not_saved">Gambar tidak bisa disimpan. Periksa apakah ponsel masih punya ruang kosong.</string>
+    <string name="agvn_nc_shot_where">Simpan gambar game di mana?</string>
+    <string name="agvn_nc_shot_where_note">Galeri foto: langsung terlihat di aplikasi Foto, tetapi siapa pun yang membuka galeri di ponsel ini juga melihatnya.\n\nFolder aplikasi: galeri tidak menampilkannya. Lihat dengan pengelola file, di folder AGVN-Player.\n\nUntuk mengubahnya nanti, tekan lama \"%1$s\" di menu.</string>
+    <string name="agvn_nc_shot_gallery">Galeri foto</string>
+    <string name="agvn_nc_shot_folder">Folder aplikasi</string>
 </resources>

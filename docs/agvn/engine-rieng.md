@@ -64,9 +64,14 @@ Anh Sơn quyết định ngày 02/10/2026:
     trái. HUD về lại góc trên bên trái.
   - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, "Bấm gì ở game này", "Mở cheat" (game
     có cheat của nhóm), hiện phím ảo, độ mờ phím, "Rung khi chạm màn hình" (chung một công tắc với game Windows,
-    `AgvnKeyVibration`), sửa phím, tốc độ tua (game RPG Maker), HUD, "Gửi nhật ký", "Chạy bằng Windows" (nếu có `.exe`),
-    thoát game. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có
+    `AgvnKeyVibration`), sửa phím, tốc độ tua (game RPG Maker), HUD, "Chụp ảnh game", "Quay video", "Gửi nhật ký",
+    "Chạy bằng Windows" (nếu có `.exe`), thoát game. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có
     của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Cài đặt của game (tiếng Anh)" (RPG Maker 2000/2003, đợt 5).
+  - **"Chụp ảnh game"** (sau bản 0.1.148, cả ở menu bên của game Windows; `AgvnShot`): lưu riêng hình của game, không có
+    phím ảo, thanh trên cùng, HUD và viền đen. Lần đầu app hỏi lưu vào Thư viện ảnh (`Pictures/AGVN-Player`) hay thư mục
+    của app (`AGVN-Player/screenshots`, Thư viện ảnh không thấy); nhấn giữ mục này để chọn lại. Chưa có ở KiriKiri (màn
+    chơi đó không có menu của app) và ở game Windows chạy bằng DisplayX (app không đọc được hình, nên chỉ cách dùng 👁 rồi
+    chụp bằng phím của máy).
   - **Mở menu hoặc sửa phím thì game tạm dừng** (sau bản 0.1.148, `AgvnLightTools.Host.pause`) ở game web (MV/MZ, Tyrano:
     trang đứng yên như lúc rời app) và RPG Maker 2000/2003 (cách dừng riêng của EasyRPG Player, như khi có hộp thoại che
     game). Đóng menu là chơi tiếp. Ren'Py, RPG Maker XP/VX/VX Ace và Godot vẫn chạy phía sau: các engine này không có
@@ -391,6 +396,8 @@ Anh Sơn chốt ngày 02/10/2026:
         trong game, mở lại game vẫn còn; game khác cùng loại vẫn giữ bộ phím của nó; "Mặc định" trả về như cũ;
       - game RPG Maker XP: phím OK vẫn xác nhận; thêm phím Z thì Z không phải Enter; bàn phím vẽ sẵn không có cột chuột;
       - nút Quay lại mở menu bên trái; thử từng mục; HUD hiện RAM, pin, nhiệt độ (FPS ở game MV);
+      - "Chụp ảnh game", cả ở một game Windows: lần đầu hỏi nơi lưu; ảnh chỉ có hình game, không có phím, thanh trên cùng,
+        HUD; chọn "Thư mục của app" thì Thư viện ảnh không thấy ảnh đó;
       - game MV và game RPG Maker 2000/2003: lúc nhân vật hay quái đang đi thì mở menu, hình đứng yên (không đen), nhạc
         ngừng; bấm Home rồi quay lại lúc menu còn mở, game vẫn đứng; đóng menu thì chạy tiếp, nhạc trở lại. ✎ sửa phím
         cũng vậy, tới lúc bấm "Xong".

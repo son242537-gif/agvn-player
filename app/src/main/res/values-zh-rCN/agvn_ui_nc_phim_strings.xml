@@ -57,4 +57,12 @@
     <string name="agvn_nc_light_paused">轻量运行 · 游戏已暂停</string>
     <string name="agvn_nc_quality_restart">新画质需要重启游戏</string>
     <string name="agvn_nc_quality_save_first">请先存档，再点“%1$s”。未存档的进度会丢失。</string>
+    <string name="agvn_nc_shot">截取游戏画面</string>
+    <string name="agvn_nc_shot_saved">图片已保存：%1$s</string>
+    <string name="agvn_nc_shot_failed">无法截取这个游戏的画面。请点 👁 隐藏按键，再用手机自带的截屏键。</string>
+    <string name="agvn_nc_shot_not_saved">图片保存失败。请看看手机是否还有可用空间。</string>
+    <string name="agvn_nc_shot_where">游戏图片保存到哪里？</string>
+    <string name="agvn_nc_shot_where_note">相册：马上能在“照片”里看到，但打开这部手机相册的人也会看到。\n\n应用文件夹：相册里不会显示。请用文件管理器打开 AGVN-Player 文件夹查看。\n\n以后想更改，请在菜单里长按“%1$s”。</string>
+    <string name="agvn_nc_shot_gallery">相册</string>
+    <string name="agvn_nc_shot_folder">应用文件夹</string>
 </resources>

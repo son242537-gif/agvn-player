@@ -22,8 +22,9 @@ import com.winlator.cmod.R;
 /**
  * The menu Back (or [☰]) opens on a "Chạy nhẹ" game: a panel on the left, dark as the Windows games' sidebar, with
  * the game's own menu, the keyboard, the on-screen keys (show, opacity, vibration, move, key sets, the speed of "Tua
- * nhanh"), the HUD, "Gửi nhật ký", "Chạy bằng Windows" and quitting. The game waits behind it, or keeps running when its
- * engine cannot wait ({@link AgvnLightTools.Host#canPause}); Back or a tap beside the panel closes it.
+ * nhanh"), the HUD, a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and quitting. The game waits
+ * behind it, or keeps running when its engine cannot wait ({@link AgvnLightTools.Host#canPause}); Back or a tap beside
+ * the panel closes it.
  */
 final class AgvnLightMenu {
     private static final int TEXT = 0xFFDDF6FF, MUTED = 0xFF9FA5B1, ROW = 0xFF1A1A20, PANEL = 0xF2121216;
@@ -77,6 +78,10 @@ final class AgvnLightMenu {
         if (tools.fast != null) text(a.getString(R.string.agvn_nc_fast_hint, a.getString(R.string.agvn_light_fast_forward)), 12, MUTED, false, px(4), 0);
         text(a.getString(R.string.agvn_light_other_section), 12, MUTED, true, px(12), 0);
         hud = switchRow("📊", R.string.agvn_light_hud, (b, on) -> { if (!filling) tools.setHud(on); });
+        row("📷", R.string.agvn_nc_shot, TEXT, () -> after(() -> AgvnShot.take(a))).setOnLongClickListener(v -> {
+            after(() -> AgvnShot.askWhere(a, null));
+            return true;
+        });
         row("⏺", R.string.agvn_record_toggle, TEXT, () -> after(() -> AgvnRecordActivity.toggle(tools.activity)));
         row("📋", R.string.agvn_logs_send, TEXT, () -> after(tools::sendLogs));
         Runnable windows = tools.host.windows();
@@ -167,8 +172,10 @@ final class AgvnLightMenu {
         return row;
     }
 
-    private void row(String glyph, int label, int color, Runnable action) {
-        rowLayout(glyph, label, color).setOnClickListener(v -> action.run());
+    private LinearLayout row(String glyph, int label, int color, Runnable action) {
+        LinearLayout row = rowLayout(glyph, label, color);
+        row.setOnClickListener(v -> action.run());
+        return row;
     }
 
     private Switch switchRow(String glyph, int label, CompoundButton.OnCheckedChangeListener onChange) {

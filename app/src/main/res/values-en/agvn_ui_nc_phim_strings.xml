@@ -57,4 +57,12 @@
     <string name="agvn_nc_light_paused">Lite Run · the game is paused</string>
     <string name="agvn_nc_quality_restart">The new graphics need a game restart</string>
     <string name="agvn_nc_quality_save_first">Save your game first, then tap \"%1$s\". Anything not saved will be lost.</string>
+    <string name="agvn_nc_shot">Take a picture of the game</string>
+    <string name="agvn_nc_shot_saved">Picture saved: %1$s</string>
+    <string name="agvn_nc_shot_failed">The app could not take a picture of this game. Tap 👁 to hide the keys, then use your phone\'s screenshot buttons.</string>
+    <string name="agvn_nc_shot_not_saved">The picture could not be saved. Check that your phone still has free space.</string>
+    <string name="agvn_nc_shot_where">Where should game pictures go?</string>
+    <string name="agvn_nc_shot_where_note">Photo gallery: they show up in your Photos app right away, but anyone who opens the gallery on this phone sees them too.\n\nThe app\'s folder: the gallery does not show them. Look at them with a file manager, in the AGVN-Player folder.\n\nTo change this later, touch and hold \"%1$s\" in the menu.</string>
+    <string name="agvn_nc_shot_gallery">Photo gallery</string>
+    <string name="agvn_nc_shot_folder">The app\'s folder</string>
 </resources>

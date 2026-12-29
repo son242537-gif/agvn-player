@@ -57,4 +57,12 @@
     <string name="agvn_nc_light_paused">โหมดเบา · เกมหยุดชั่วคราว</string>
     <string name="agvn_nc_quality_restart">ต้องเปิดเกมใหม่เพื่อใช้กราฟิกใหม่</string>
     <string name="agvn_nc_quality_save_first">เซฟเกมก่อน แล้วแตะ \"%1$s\" ส่วนที่ยังไม่เซฟจะหายไป</string>
+    <string name="agvn_nc_shot">ถ่ายภาพเกม</string>
+    <string name="agvn_nc_shot_saved">บันทึกภาพแล้ว: %1$s</string>
+    <string name="agvn_nc_shot_failed">แอปถ่ายภาพเกมนี้ไม่ได้ แตะ 👁 เพื่อซ่อนปุ่ม แล้วใช้ปุ่มจับภาพหน้าจอของโทรศัพท์</string>
+    <string name="agvn_nc_shot_not_saved">บันทึกภาพไม่ได้ ลองดูว่าโทรศัพท์ยังมีพื้นที่ว่างพอไหม</string>
+    <string name="agvn_nc_shot_where">จะเก็บภาพเกมไว้ที่ไหน?</string>
+    <string name="agvn_nc_shot_where_note">แกลเลอรี: เห็นในแอปรูปภาพทันที แต่ใครก็ตามที่เปิดแกลเลอรีในเครื่องนี้ก็จะเห็นด้วย\n\nโฟลเดอร์ของแอป: แกลเลอรีจะไม่แสดง เปิดดูด้วยแอปจัดการไฟล์ ในโฟลเดอร์ AGVN-Player\n\nถ้าจะเปลี่ยนทีหลัง ให้แตะค้างที่ \"%1$s\" ในเมนู</string>
+    <string name="agvn_nc_shot_gallery">แกลเลอรี</string>
+    <string name="agvn_nc_shot_folder">โฟลเดอร์ของแอป</string>
 </resources>
