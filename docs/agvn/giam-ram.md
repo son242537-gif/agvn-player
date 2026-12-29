@@ -104,13 +104,16 @@ app ghi được từ bên ngoài game cho phần này.
     game. App đang kèm FEX 2601 và chỉ bật khi game đã hết RAM thật (`AgvnMemorySaver.applyFex`).
   - Bảng thứ nhất chỉ lớn lên, không nhỏ lại (`FEX_DYNAMICL1CACHEDECREASECOUNTHEURISTIC=0`). Ở FEX 2601, bảng nhỏ lại
     rồi thì game có thể chạy nhầm mã cũ mà nó đã sửa (Unity Mono, .NET). FEX sửa lỗi này ngày 26/08/2026.
+    "Preset FEXCore" nào bật bảng lớn dần ("Hiệu năng", hoặc preset người chơi tự tạo) cũng được đặt như vậy, cho mọi
+    game (`AgvnMemorySaver.keepFexTable`): trước đây các preset này để bảng nhỏ lại.
   - Biến đã đặt trong biến môi trường của container, của game hoặc trong hồ sơ của game thì giữ nguyên. Giá trị trong
     "Preset FEXCore" thì không, kể cả preset người chơi tự tạo: preset tự tạo luôn ghi cả hai mục này, bằng 0 khi người
     chơi không chạm tới, nên app không biết đó có phải là ý của người chơi. Bỏ chọn "Tiết kiệm RAM tối đa" trong "Đồ
     họa" cũng tắt phần này. Game bị đánh dấu vì GPU hết bộ nhớ dựng hình (`gpu-tiler`) không dùng phần này: máy không
     thiếu RAM.
   - Nguồn: `FEXCore/Source/Interface/Core/LookupCache.h` và `Config.json.in` của bản FEX-2601.
-  - **Test:** `AgvnMemorySaverTest.aGameThatRanOutOfRamGetsFexsSmallerTables`, `aGpuShortOfTilerMemoryIsNotAPhoneShortOfRam`.
+  - **Test:** `AgvnMemorySaverTest.aGameThatRanOutOfRamGetsFexsSmallerTables`, `aFexPresetsTableThatGrowsNeverShrinks`,
+    `aGpuShortOfTilerMemoryIsNotAPhoneShortOfRam`.
   - **Thử máy (chưa đo):** mở một game có ô "Tiết kiệm RAM tối đa" trong "Đồ họa": `moi-truong.txt` có ba biến trên.
     Game khác thì không có. Rồi đặt `FEX_DISABLEL2CACHE=0` và `FEX_DYNAMICL1CACHE=0` trong biến môi trường của game đó,
     chơi lại cùng cảnh, so `ram.txt` và FPS. Làm với một game Unity và một game 32-bit.
