@@ -78,6 +78,9 @@ public class AgvnSavePutBackTest {
         write(user(RENPY + "/1-1-LT1.save"), "played on");
         write(user(RENPY + "/1-2-LT1.save"), "a slot of its own");
         write(new File(game, "game/saves/1-1-LT1.save"), "played on");
+        // played a while ago: the files put back get times a step apart, up to now, and this test is faster than that
+        for (File f : new File[] {user(RENPY + "/1-1-LT1.save"), user(RENPY + "/1-2-LT1.save"), new File(game, "game/saves/1-1-LT1.save")})
+            assertTrue(f.setLastModified(System.currentTimeMillis() - 60_000));
 
         File kept = new File(saves, "Vn_truoc-khi-khoi-phuc_20261229-010203.zip");
         assertEquals(2, game(renpy()).restore(AgvnOldBackup.latest(saves), kept));
