@@ -102,6 +102,15 @@ public class AgvnLibraryLoadTest {
         }
     }
 
+    /** A tablet of 800 dp at 1.25 px each with "Ô lớn": two covers of 381 dp, which half of 600x900 does not fill. */
+    @Test
+    public void aLargeCardGetsACoverAsWide() throws IOException {
+        assertEquals("the size of a phone's card", 2, AgvnArtwork.sample(600, 900, 300, 417));
+        assertEquals(1, AgvnArtwork.sample(600, 900, 476, 661));
+        String cards = read("ui/library/BitmapComposeCompat.kt");
+        assertTrue(cards.substring(cards.indexOf("fun CoverArtworkCard(")).contains("Modifier.fillMaxSize(), maxWidth, maxHeight)"));
+    }
+
     @Test
     public void theLibraryAndAGamesPageReadNothingWhole() throws Exception {
         String library = read("ShortcutsFragment.java"), page = read("GameDetailFragment.java"), card = read("container/Shortcut.java");

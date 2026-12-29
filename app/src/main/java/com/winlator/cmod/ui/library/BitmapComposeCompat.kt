@@ -10,6 +10,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -525,8 +526,8 @@ internal fun CoverArtworkCard(item: LibraryItem, cb: LibraryCallbacks, modifier:
         color = MaterialTheme.colorScheme.surface,
         border = cardBorder(selection?.isPicked(item.shortcutPath) == true)
     ) {
-        Box(Modifier.aspectRatio(.72f)) {
-            ArtworkCompat(userArtworkPath(item) ?: item.coverPath ?: item.bannerPath ?: item.iconPath, item.fallbackIcon, Modifier.fillMaxSize(), 240.dp, 334.dp)
+        BoxWithConstraints(Modifier.aspectRatio(.72f)) { // AGVN: as fine as the card is wide, which on a tablet is up to twice a phone's
+            ArtworkCompat(userArtworkPath(item) ?: item.coverPath ?: item.bannerPath ?: item.iconPath, item.fallbackIcon, Modifier.fillMaxSize(), maxWidth, maxHeight)
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent, Color.Black.copy(.92f)))))
             Column(Modifier.align(Alignment.BottomStart).padding(start = 14.dp, end = 54.dp, bottom = 13.dp)) {
                 Text(item.name, color = Color.White, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
