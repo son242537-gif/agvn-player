@@ -40,6 +40,15 @@ public class AgvnSystemFilesTest {
                 AgvnSystemFiles.missing(tmp.getRoot(), null));
     }
 
+    /** The offer is made once: under Big Picture it was made, unseen, and gone. */
+    @Test
+    public void onlyTheScreenInFrontAsks() throws IOException {
+        String code = new String(Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/AgvnSystemFiles.java").toPath()), "UTF-8");
+        String ask = code.substring(code.indexOf("static void ask("));
+        assertTrue(ask.contains("if (!AgvnDoctorDialog.inFront(a)) return;"));
+        assertTrue("before the mark goes", ask.indexOf("inFront(a)") < ask.indexOf("remove(MISSING)"));
+    }
+
     @Test
     public void theyAreLookedAtFromTheSecondDarkStart() {
         Properties state = new Properties();

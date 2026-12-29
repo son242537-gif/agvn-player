@@ -68,7 +68,7 @@ final class AgvnSystemFiles {
 
     /** Offers to install the system again; what the doctor says of {@code game} comes of the same and is dropped. */
     static void ask(Activity a, String game) {
-        if (a.isFinishing() || a.isDestroyed()) return;
+        if (!AgvnDoctorDialog.inFront(a)) return; // Big Picture over the library asks instead
         PreferenceManager.getDefaultSharedPreferences(a).edit().remove(MISSING).remove(GAME).apply();
         AgvnDoctorStore.take(a, AgvnDoctorStore.PENDING);
         new AlertDialog.Builder(a)
