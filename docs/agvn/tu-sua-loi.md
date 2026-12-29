@@ -392,7 +392,8 @@ Không bấm thì không có gì đổi; game không chậm thì không thấy n
    trở lại đúng chỗ đã chậm hay không, nên thanh dặn trước điều đó.
 3. Nhanh hơn ít nhất 15% và ít nhất 2 FPS thì giữ. Không thì cấu hình về như cũ. Thanh nói cả hai số FPS, và mời thử cách
    kế tiếp nếu còn cách mà game còn chậm.
-4. Game gặp lỗi khi đang thử, hoặc ba lần chơi liền đều quá ngắn để đo: cấu hình về như cũ.
+4. Game gặp lỗi khi đang thử, hoặc ba lần chơi liền đều quá ngắn để đo (kể cả lần app bị vuốt tắt hay bị máy tắt): cấu
+   hình về như cũ.
 
 Cách đã giữ thì trả lại được ngay trên thanh, sau này là dòng đầu trong "Tự sửa lỗi" của game. Cài đặt nào người chơi tự
 đổi sau đó thì để yên. Đang có một cách khác được thử cho lỗi người chơi báo thì không có nút này. Nhật ký ghi "Tự chỉnh khi

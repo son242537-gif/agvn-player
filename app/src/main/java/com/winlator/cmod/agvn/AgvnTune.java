@@ -153,7 +153,7 @@ final class AgvnTune {
         Toast.makeText(a, R.string.agvn_nc_tune_undone, Toast.LENGTH_LONG).show();
     }
 
-    /** A session ended ({@link AgvnDoctor}), with a {@code problem} the doctor asks about or not. */
+    /** A session ended or was killed ({@link AgvnDoctor}), with a {@code problem} the doctor asks about or not. */
     static void ended(Context ctx, Shortcut s, Properties state, boolean problem) {
         boolean changed = AgvnTuneRules.over(state);
         if (AgvnTuneRules.on(state) && AgvnRepair.ran(state, s.getExtra("lastRunAt"))) {

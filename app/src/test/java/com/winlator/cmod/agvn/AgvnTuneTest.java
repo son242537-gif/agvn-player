@@ -175,9 +175,22 @@ public class AgvnTuneTest {
         assertTrue(source("AgvnRepairDialog").contains("AgvnTune.wayBack(a, s)"));
         assertTrue(doctor.contains("again || AgvnTuneRules.isBack(state)"));
         assertTrue("the good settings are kept before the session is forgotten",
-                doctor.indexOf("AgvnTuneRules.isBack(state)") < doctor.indexOf("AgvnTune.ended(ctx, s, state, false)"));
+                doctor.indexOf("AgvnTuneRules.isBack(state)") < doctor.lastIndexOf("AgvnTune.ended(ctx, s, state, false)"));
         assertTrue("before the library's buttons are made",
                 doctor.indexOf("AgvnTune.ended(ctx, s, state, true)") < doctor.lastIndexOf("AgvnDoctorStore.ask(ctx, s, f);"));
+    }
+
+    /** A game always swiped away or killed before it was measured kept the change for good. */
+    @Test
+    public void aSessionThatWasSwipedAwayOrKilledCountsToo() throws IOException {
+        String doctor = source("AgvnDoctor");
+        assertFalse("however the session ended", doctor.contains("if (timed) AgvnTune.ended("));
+        String kill = doctor.substring(doctor.indexOf("static void afterKill("), doctor.indexOf("private static void diagnose("));
+        String counts = "AgvnTune.ended(ctx, s, state, false);\n                return;";
+        int old = kill.indexOf(counts), untold = kill.indexOf(counts, old + 1);
+        assertTrue("a day old", old > kill.indexOf("> KILL_RECENT_MS)"));
+        assertTrue("nothing told of its end", untold > kill.indexOf("wine.isEmpty()"));
+        assertTrue("else as any other", kill.indexOf("diagnose(ctx, s, ev,") > untold);
     }
 
     private static String source(String name) throws IOException {

@@ -125,15 +125,22 @@ public final class AgvnDoctor {
     static void afterKill(Context ctx, String notes, File dir) {
         try {
             long start = AgvnSessionNotes.value(notes, "start", 0);
-            if (System.currentTimeMillis() - start > KILL_RECENT_MS) return; // too long ago to ask about
-            String crash = AgvnUnityCrashFiles.inLogs(AgvnSessionNotes.engineLogs(notes, start), start);
-            AgvnExitReason.Exit exit = AgvnSessionNotes.removedByPlayer(notes) ? null : AgvnExitReason.exit(ctx, start);
-            List<String> wine = AgvnWineTail.saved(dir);
             Shortcut s = AgvnRelaunch.find(ctx,
                     (int) AgvnSessionNotes.value(notes, "container", -1), AgvnSessionNotes.text(notes, "shortcut"));
             if (s == null) return;
+            Properties state = AgvnGoodConfig.load(ctx, s);
+            if (System.currentTimeMillis() - start > KILL_RECENT_MS) { // too long ago to ask about
+                AgvnTune.ended(ctx, s, state, false);
+                return;
+            }
+            String crash = AgvnUnityCrashFiles.inLogs(AgvnSessionNotes.engineLogs(notes, start), start);
+            AgvnExitReason.Exit exit = AgvnSessionNotes.removedByPlayer(notes) ? null : AgvnExitReason.exit(ctx, start);
+            List<String> wine = AgvnWineTail.saved(dir);
             if (exit == null && crash == null && wine.isEmpty() // nothing told, as on the phones an update stopped
-                    && AgvnGoodParts.finding(ctx, s, AgvnGoodConfig.load(ctx, s)) == null) return;
+                    && AgvnGoodParts.finding(ctx, s, state) == null) {
+                AgvnTune.ended(ctx, s, state, false);
+                return;
+            }
             AgvnEvidence ev = new AgvnEvidence();
             ev.engine = s.getExtra(AgvnGameImporter.EXTRA_ENGINE);
             ev.ramSaved = AgvnMemorySaver.ranOut(s);
@@ -182,10 +189,10 @@ public final class AgvnDoctor {
                 AgvnGoodConfig.setGood(state, AgvnGoodConfig.asLeft(now, AgvnGoodConfig.snapshot(s)));
                 AgvnGoodConfig.save(ctx, s, state);
             }
-            if (timed) AgvnTune.ended(ctx, s, state, false);
+            AgvnTune.ended(ctx, s, state, false); // swiped away too: else its change stayed unmeasured for good
             return;
         }
-        if (timed) AgvnTune.ended(ctx, s, state, true); // a change measured for a slow game goes back
+        AgvnTune.ended(ctx, s, state, true); // a change measured for a slow game goes back
         String screen = now.containsKey("screenSize") ? now.get("screenSize") : s.container.getScreenSize();
         boolean differs = AgvnGoodConfig.hasGood(state) && !changed.isEmpty();
         if (refusedScreen(asChanged(f.id(), differs), differs, changed, screen,
