@@ -40,7 +40,7 @@ public final class AgvnSettingLevels {
     private static final List<String> SIMPLE = Arrays.asList("name", "environment", "fullscreen", "hud", "locale", "saves",
             "screen", "customScreen", "controls");
     /** Moving a "Chạy nhẹ" game to another environment moves its card, with the settings and the saves. */
-    private static final List<String> LIGHT = Arrays.asList("name", "environment", "saves", "controls");
+    private static final List<String> LIGHT = Arrays.asList("name", "environment", "fullscreen", "saves", "controls");
 
     private AgvnSettingLevels() {}
 

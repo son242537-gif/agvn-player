@@ -58,6 +58,20 @@ public class AgvnSettingLevelsTest {
         assertTrue(AgvnSettingLevels.shown("controls", true, false, NONE));
     }
 
+    /** "Toàn màn hình cho mọi game" stretches these games too, and only this switch leaves one of them out. */
+    @Test
+    public void aLightGameHasTheSwitchItsRunnerReads() throws IOException {
+        assertTrue(AgvnSettingLevels.shown("fullscreen", true, false, NONE));
+        String[][] runners = {{AgvnHtmlGame.RUNNER_HTML, "Html"}, {AgvnHtmlGame.RUNNER_RENPY, "Renpy"}, {AgvnHtmlGame.RUNNER_RGSS, "Rgss"},
+                {AgvnHtmlGame.RUNNER_GODOT, "Godot"}, {AgvnHtmlGame.RUNNER_EASYRPG, "EasyRpg"}, {AgvnHtmlGame.RUNNER_KRKR2, "Krkr2"}};
+        for (String[] runner : runners) {
+            String code = new String(Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/Agvn" + runner[1]
+                    + "Activity.java").toPath()), StandardCharsets.UTF_8);
+            assertEquals(runner[0], code.contains("AgvnFullscreen.INTENT"), AgvnFullscreen.canStretch(runner[0]));
+        }
+        assertTrue("Windows", AgvnFullscreen.canStretch(AgvnHtmlGame.RUNNER_WINE) && AgvnFullscreen.canStretch(""));
+    }
+
     /** A row the levels do not know would show at "Nâng cao" only, and its tab might be missing. */
     @Test
     public void everySettingOfTheScreenIsKnownHere() throws IOException {

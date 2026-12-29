@@ -903,7 +903,8 @@ private fun ShortcutCategoryV2(
                 row("audio") { SettingChoice(stringResource(R.string.agvn_ui_library_audio_driver), audioEntries.firstOrNull { StringUtils.parseIdentifier(it).equals(s.audio, true) } ?: s.audio, audioEntries) {
                     s.audio = StringUtils.parseIdentifier(it); s.extra("audioDriver", s.audio)
                 } }
-                row("fullscreen") { SettingToggle(stringResource(R.string.agvn_ui_library_stretch_fullscreen), s.fullscreen) {
+                val runner = s.shortcut.getExtra(com.winlator.cmod.agvn.AgvnHtmlGame.EXTRA_RUNNER)
+                if (com.winlator.cmod.agvn.AgvnFullscreen.canStretch(runner)) row("fullscreen") { SettingToggle(stringResource(R.string.agvn_ui_library_stretch_fullscreen), s.fullscreen) {
                     s.fullscreen = it; s.extra("fullscreenStretched", if (it) "1" else "0")
                 } }
             }
