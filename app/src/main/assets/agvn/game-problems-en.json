@@ -294,7 +294,7 @@
     },
     "report-artifacts": {
       "title": "Black spots, black patches, stripes or wrong colors",
-      "cause": "Black spots and patches usually come from the graphics driver getting a step wrong (Turnip's LRZ depth buffer, UBWC compression or tile memory), from compressed textures the GPU can't read, or from a DXVK version that doesn't suit the driver."
+      "cause": "Black spots and patches usually come from the graphics driver getting a step wrong (Turnip's LRZ depth buffer, UBWC compression or tile memory), from compressed textures the GPU can't read, or from a DXVK version that doesn't suit the driver. Stripes and torn pictures can also come from a frame being shown before the GPU has finished drawing it; \"Frame sync\" makes the game wait for each frame, so it may run a bit slower."
     },
     "report-black": {
       "title": "Black screen while the game still runs",

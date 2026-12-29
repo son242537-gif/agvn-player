@@ -72,7 +72,7 @@ final class AgvnFixes {
     static List<Fix> applicable(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Set<String> tried,
             Properties state) {
         List<Fix> fixes = new ArrayList<>();
-        for (String id : finding.fixes()) {
+        for (String id : AgvnTurnipTiles.order(a, s, finding)) {
             if (tried.contains(id) && !ALWAYS.contains(id)) continue;
             Fix fix = make(a, s, finding, state, id);
             if (fix != null) fixes.add(fix);
@@ -277,7 +277,7 @@ final class AgvnFixes {
     private static Fix quality(Activity a, Shortcut s, Properties state, String id) {
         AgvnQuality.Level now = AgvnQuality.current(s);
         boolean auto = now == AgvnQuality.Level.AUTO;
-        int step = (auto ? AgvnQuality.recommended(a) : now).step();
+        int step = (auto ? AgvnQuality.recommended(a, s) : now).step();
         int to = id.equals("quality-down") ? step - 1 : auto ? step : step + 1;
         if (to < 0 || to > 4) return null;
         AgvnQuality.Level level = AgvnQuality.Level.atStep(to);

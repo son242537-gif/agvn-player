@@ -49,7 +49,9 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - proot: GPL 2.
   - DXVK, D8VK, dxwrapper: zlib.
   - Box64, FEX, Mesa, cnc-ddraw: MIT.
-  - libadrenotools: BSD-2-Clause.
+  - libadrenotools và liblinkernsbypass: BSD-2-Clause. Bản vá cho Android 17 (trong `app/src/main/cpp/agvn/adrenotools.cmake`)
+    là của Henrik Rydgård: https://github.com/bylaws/liblinkernsbypass/pull/6 (commit `6b345182`) và
+    https://github.com/hrydgard/libadrenotools (commit `8e71ddf1`), cùng giấy phép.
   - Ren'Py 8.5.3 ("Chạy nhẹ" cho game Ren'Py): MIT. `librenpython.so` của Ren'Py chứa thêm Python (PSF), SDL2 (zlib),
     pyjnius (MIT), FFmpeg và FriBiDi (LGPL 2.1), OpenSSL (Apache 2.0) cùng các thư viện khác. Danh sách đủ nằm trong
     `LICENSE.txt` của Ren'Py; app hiện nguyên văn file này ở cuối màn giấy phép. Mã nguồn:

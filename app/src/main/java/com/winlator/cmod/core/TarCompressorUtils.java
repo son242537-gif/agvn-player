@@ -5,6 +5,7 @@ import android.content.res.AssetFileDescriptor;
 import android.net.Uri;
 import android.util.Log;
 
+import com.winlator.cmod.agvn.AgvnTarPaths;
 import com.winlator.cmod.contents.D7VKManager;
 
 import org.apache.commons.compress.archivers.ArchiveInputStream;
@@ -233,7 +234,7 @@ public abstract class TarCompressorUtils {
             unpack(type, source, destination, onExtractFileListener);
             return true;
         }
-        catch (IOException e) {
+        catch (IOException | RuntimeException e) { // AGVN: the tar reader throws both on a broken archive
             e.printStackTrace();
             return false;
         }
@@ -244,10 +245,11 @@ public abstract class TarCompressorUtils {
         try (InputStream inStream = getCompressorInputStream(type, source);
              ArchiveInputStream tar = new TarArchiveInputStream(inStream)) {
             byte[] buffer = new byte[StreamUtils.BUFFER_SIZE];
+            AgvnTarPaths paths = new AgvnTarPaths(destination);
             TarArchiveEntry entry;
             while ((entry = (TarArchiveEntry)tar.getNextEntry()) != null) {
                 if (!tar.canReadEntryData(entry)) continue;
-                File file = new File(destination, entry.getName());
+                File file = paths.file(entry.getName(), entry.isSymbolicLink() ? entry.getLinkName() : null);
 
                 if (onExtractFileListener != null) {
                     file = onExtractFileListener.onExtractFile(file, entry.getSize());

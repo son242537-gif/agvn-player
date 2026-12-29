@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts about drivers and downloads, and about another app that opens a game. -->
+<resources>
+    <string name="agvn_nc_more_versions">Tải thêm</string>
+    <string name="agvn_nc_more_versions_failed">Chưa tải được danh sách. Bạn kiểm tra mạng rồi bấm \"Tải thêm\" lần nữa.</string>
+    <string name="agvn_nc_outside_title">Cho app khác mở game?</string>
+    <string name="agvn_nc_outside_question">%1$s muốn mở game \"%2$s\" trong thư viện của bạn.\n\nNếu bạn cho phép, lần sau app đó mở game sẽ không hỏi lại.</string>
+    <string name="agvn_nc_outside_allow">Cho phép</string>
+    <string name="agvn_nc_outside_unknown">Một app khác</string>
+    <string name="agvn_nc_outside_no_game">Game này không có trong thư viện nên app khác không mở được. Bạn thêm game vào thư viện rồi mở lại.</string>
+</resources>

@@ -346,7 +346,7 @@ lỗi: người chơi báo …, thử: …"). Trạng thái nằm cùng file c�
 | Người chơi chọn | App thử, theo thứ tự |
 |---|---|
 | Hình chập chờn, nhấp nháy | Tắt DXVK async; bật Đồng bộ khung hình; Godot: Chạy nhẹ, cách vẽ khác; Turnip vẽ cả khung hình trong bộ nhớ (sysmem); tắt LRZ của Turnip; đổi DXVK; đổi driver; về cấu hình gốc |
-| Hình có đốm đen, mảng đen, sọc hoặc sai màu | Godot: Chạy nhẹ, cách vẽ khác; tắt LRZ của Turnip; tắt nén hình UBWC; sysmem; giải nén mọi texture BCn (GPU không phải Turnip); đổi DXVK; đổi driver; để game Unity tự chọn chất lượng; WineD3D; về cấu hình gốc |
+| Hình có đốm đen, mảng đen, sọc hoặc sai màu | Godot: Chạy nhẹ, cách vẽ khác; tắt LRZ của Turnip; tắt nén hình UBWC; sysmem; giải nén mọi texture BCn (GPU không phải Turnip); bật Đồng bộ khung hình; đổi DXVK; đổi driver; để game Unity tự chọn chất lượng; WineD3D; về cấu hình gốc |
 | Màn hình đen dù game vẫn chạy | Đồng bộ khung hình; Godot: Chạy nhẹ, cách vẽ khác; sysmem; nâng Đồ họa; đổi DXVK; đổi driver; WineD3D; chạy không có mod; về cấu hình gốc |
 | Game chậm, giật, lag | Godot: Chạy nhẹ; hạ Đồ họa; DXVK chạy thẳng trên chip ARM; chế độ Gmem; để Turnip tự chọn; giả lập CPU nhanh hơn; bỏ bớt khung hình (RPG Maker); mở cài đặt Tiết kiệm pin |
 | Game đứng hình, treo | Giả lập CPU ổn định hơn; chạy không có mod; giả lập CPU giữ đúng thứ tự bộ nhớ; tắt Esync; Godot: Chạy nhẹ; tắt DXVK async; Godot: cách vẽ khác; đổi DXVK; đổi driver; về cấu hình gốc |
@@ -366,6 +366,14 @@ Các cách sửa mới (`AgvnRepairFixes`), mỗi cách đổi một cấu hình
 
 - **Turnip: sysmem, tắt LRZ, tắt UBWC** (`TU_DEBUG`, cờ cũ của game giữ nguyên). Đây là các nguyên nhân hay gặp của
   hình chập chờn, đốm đen, sai màu trên Adreno. Chỉ có khi game chạy driver Turnip.
+  - **Adreno 710, 720, 722** (Snapdragon 6 Gen 1, 7s Gen 2, 7 Gen 3, 7 Gen 4; sau bản 0.1.148, chưa thử máy): báo đốm đen,
+    sọc thì sysmem được thử **đầu tiên** (`AgvnTurnipTiles`). Trên đúng các chip này Turnip có lỗi để lại ô hình cũ khi
+    vẽ từng ô trong bộ nhớ GPU; Mesa sửa trong tháng 12/2026 (commit `65dba12a`), Turnip 26.2.0 của app cũ hơn. Không
+    bật sẵn, vì cách này có thể làm game chậm hơn và chưa ca nào của khách được chứng minh là do lỗi đó. Game mà người
+    chơi tự chọn Gmem hay Autotuner ở "Chế độ dựng hình" thì giữ thứ tự thường. Khi Turnip của app đã có bản sửa thì bỏ
+    lớp này.
+  - Thử máy (Adreno 710 thật): game có sọc hay ô vỡ, "Tự sửa lỗi" → "Hình có đốm đen, mảng đen, sọc hoặc sai màu": cách 1
+    là "Cho Turnip vẽ cả khung hình trong bộ nhớ (sysmem)". So hình và FPS trước và sau; "Vẫn còn lỗi" trả lại như cũ.
 - **Tắt DXVK async** (`async=0`): DXVK dựng xong pipeline rồi mới vẽ, nên không có vật thể nhấp nháy hay hiện thiếu.
   Lúc đầu game có thể giật hơn. Chỉ có khi async đang bật.
 - **Giải nén mọi texture BCn** (`bcnEmulation=full`): cho driver không đọc được texture nén (không phải Turnip).
@@ -2689,6 +2697,15 @@ Báo cáo ngày 27/10/2026 (Xiaomi 2510DPC44G và POCO F8 Pro, Snapdragon 8 Elit
     `agvn-winhandler.exe` chuyển từng tham số cho game, mỗi tham số trong ngoặc kép.
   - `moi-truong.txt` ghi đủ biến môi trường, tham số và lệnh chạy (từ bản 0.1.68).
   - Cần một lần chạy có đặt tham số để chốt.
+- **App khác mở game (`AgvnOutsideStart`, 29/12/2026):**
+  - Màn chạy game phải mở cho app khác gọi (phần mềm dàn game), nhưng trước đó nó chạy bất kỳ file `.desktop` nào được
+    đưa: app lạ ghi một file vào Download là chạy được chương trình của nó bằng quyền đọc mọi file của app.
+  - Giờ app khác chỉ mở được game có trong thư viện, bằng chính file của thư viện. Bản "Xuất" cho phần mềm dàn game được
+    đổi về file đó: tìm theo tên, rồi theo chương trình nó chạy. Mỗi app hỏi người chơi một lần; bấm "Không" thì lần
+    sau hỏi lại.
+  - Không hỏi: chính app, lối tắt ngoài màn hình chính (Android mở nó bằng tên app) và adb (`com.android.shell`).
+    Android 9 và 10 không kiểm tên app gọi, nên ở đó adb cũng chỉ mở được file nằm trong thư mục riêng của app.
+  - Test: `AgvnOutsideStartTest`, `AgvnManifestTest` (danh sách quyền, và những màn app khác mở được).
 - **Chưa sửa:**
   - **Hình lệch khi Chromium ghép hình bằng GPU** (cấu hình C/D: bỏ `--disable-gpu-compositing`). Hình lệch lên trên,
     sang trái khoảng 100×63 điểm ảnh máy, còn chỗ chạm vẫn đúng. Bộ vẽ Vulkan đặt mỗi cửa sổ theo vị trí trong cửa sổ
@@ -6132,3 +6149,27 @@ với `TypeError: mCrypto.scryptSync is not a function`.
 - **Thử máy:** (1) máy Gen 6: mở một game DX11; `thiet-bi.txt` ghi "System ok · turnip26.2.0 lỗi". (2) Vẫn máy đó: cài
   zip Banners-AIO ở màn "Driver GPU Adrenotools", chọn cho game, mở lại. (3) POCO F8 Pro: danh sách driver vẫn không có
   System, game vẫn chạy bằng Turnip.
+
+## Android 17 QPR3: app tắt ngay khi mở (sau bản 0.1.148)
+
+- **Yêu cầu (28/12/2026):** trên Android 17 QPR3 bản thử, các app cùng gốc văng ngay lúc mở (liblinkernsbypass issue 5,
+  GameNative PR 2520). App này mang đúng đoạn mã đó. Chưa có báo cáo nào từ người chơi AGVN Player.
+- **Nguyên nhân:** `linkernsbypass`, phần của libadrenotools để nạp Turnip, đi tìm hàm mở thư viện nội bộ của Android ngay
+  lúc thư viện được nạp, tức là ở mọi lần mở app, dùng Turnip hay không. CPU đời mới chặn cú nhảy lạ vào các trang mã
+  của Android (BTI), và đoạn mã gỡ chặn nhầm trang: trang của một biến, không phải trang của hàm. Trước giờ hàm đó nằm
+  cùng trang với `dlopen`, vốn đã được gỡ, nên không sao; Android 17 QPR3 để nó ở trang khác, và app nhận SIGILL.
+- **Sửa (`app/src/main/cpp/agvn/adrenotools.cmake`):** bản vá công khai: chỉ tìm hàm ở lần dùng đầu tiên, gỡ chặn đúng
+  trang. Máy không cho gỡ thì coi như không nạp được driver riêng, không văng. Thư mục `adrenotools` (git submodule) giữ
+  nguyên: CMake vá bản chép trong thư mục dựng, và dừng lại nếu mã gốc đã khác.
+- **Năm tệp có đoạn mã này:** `libwinlator.so`, `libvulkan_renderer.so`, `libhook_impl.so` trong APK, dựng cùng app; và
+  `libadrenotools.so`, `libhook_impl.so` trong `graphics_driver/wrapper.tzst`, thứ mọi game Windows nạp. Dựng lại hai tệp
+  sau: `scripts/agvn/adrenotools/build-wrapper-libs.py`.
+- **Máy đang dùng:** lần mở game Windows đầu tiên sau khi cập nhật, app bung lại ba gói đồ họa (khoảng 73 MB), vì tên dấu
+  trong `XServerDisplayActivity` đã đổi. Dấu giờ chỉ được ghi khi bung đủ: máy hết chỗ giữa chừng thì lần sau bung lại,
+  trước đây thì thiếu tệp mãi. Đổi một trong ba gói mà quên đổi tên dấu thì `AgvnWrapperPackageTest` báo.
+- **Đã thử trên PC:** `scripts/agvn/adrenotools/test-android17.py` chạy chính mã máy ARM64 của cả năm tệp với một
+  `libdl.so` giả. Tệp cũ nhận SIGILL ở `libdl.so+0x1058`, đúng chỗ trong báo cáo công khai; tệp mới nạp được, tìm được
+  hàm với cả hai cách xếp trang, và khi máy không cho gỡ chặn thì báo không nạp được.
+- **Thử máy:** (1) Pixel dùng Android 17 QPR3: app mở được, vào được một game. (2) POCO F8 Pro cập nhật đè lên bản cũ: ba
+  game DirectX và một game OpenGL vẫn chạy, `thiet-bi.txt` vẫn ghi Turnip nạp được. (3) Một máy Mali: game vẫn chạy bằng
+  driver của máy.

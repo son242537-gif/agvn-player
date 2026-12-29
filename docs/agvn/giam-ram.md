@@ -17,7 +17,8 @@ giữ lại. Tài liệu này ghi lại AGVN làm gì ở từng mức và vì s
 | Unreal: texture pool (`r.Streaming.PoolSize`); với driver của máy (Mali, Qualcomm) là một phần tư, ít nhất 64 MB | 384 MB | 512 MB | 768 MB | Cao: 1024 MB. Rất cao: 1536 MB |
 | Zink (OpenGL): vùng đệm bộ đệm GPU đã dùng xong | 256 MB | 256 MB | 256 MB | 256 MB |
 
-Mức "Tự động" dùng mức gợi ý cho máy: máy yếu là Thấp, máy tầm trung là Trung bình, máy flagship là Cao.
+Mức "Tự động" dùng mức gợi ý cho máy: máy yếu là Thấp, máy tầm trung là Trung bình, máy flagship là Cao. Khi app nâng mức
+một dòng máy, game có từ trước vẫn theo mức cũ (xem `hieu-nang-moi-may.md`).
 
 ## Khi game từng hết RAM trên máy
 

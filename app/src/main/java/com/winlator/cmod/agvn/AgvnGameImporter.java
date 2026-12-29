@@ -30,6 +30,8 @@ public final class AgvnGameImporter {
     public static final String EXTRA_TEXTURE_POOL = "agvnTexturePool";
     public static final String EXTRA_ENGINE = "agvnEngine";
     public static final String EXTRA_TIER = "agvnTier";
+    /** The version of device-tiers.json's rules the game was added by; none: before they had versions. */
+    static final String EXTRA_TIER_RULES = "agvnTierRules";
 
     /** A validated profile ready to import. */
     public static final class Candidate {
@@ -192,6 +194,7 @@ public final class AgvnGameImporter {
         shortcut.putExtra(EXTRA_TIER, tier.name());
         AgvnReimport.keep(shortcut, old, gave); // the player's settings, over the profile's and the tier's
         if (old.isEmpty()) shortcut.putExtra(AgvnKeyCard.EXTRA, AgvnKeyCard.NEW); // its first play says what to press
+        if (old.isEmpty()) shortcut.putExtra(EXTRA_TIER_RULES, String.valueOf(DeviceTierManager.getRules(ctx).newest()));
         shortcut.saveData();
         shortcut.genUUID();
         PreLaunchCheck.applyUeConfig(ctx, shortcut);

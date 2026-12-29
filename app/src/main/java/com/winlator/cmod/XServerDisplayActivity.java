@@ -323,6 +323,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         com.winlator.cmod.agvn.AgvnLaunchSteps.begin(); // AGVN: each step of the start, in su-kien.txt
         com.winlator.cmod.agvn.AgvnStartContainer.fix(this); // AGVN: the container that holds the game's file now
+        if (com.winlator.cmod.agvn.AgvnOutsideStart.stop(this)) { // AGVN: another app opens only a game of the library
+            finish();
+            return;
+        }
         // AGVN: RPG Maker MV/MZ and Tyrano games set to "Chạy nhẹ" open in a WebView instead of Wine
         if (com.winlator.cmod.agvn.AgvnHtmlGame.redirect(this)) {
             finish();
@@ -2764,17 +2768,18 @@ public class XServerDisplayActivity extends AppCompatActivity {
             envVars.put("WRAPPER_LOG_FILE", "stdout"); // writes nothing while all goes well
         }
 
+        // AGVN: the names are git's for the packages, so a phone in use unpacks a changed one (AgvnWrapperPackageTest)
         File graphicsRuntimeMarker = new File(rootDir,
-                "usr/lib/.winlator-graphics-runtime-c7474f7e-25b50a11-v2");
+                "usr/lib/.winlator-graphics-runtime-ecafa6d7-1b3b4f12-v2");
         if (firstTimeBoot || !graphicsRuntimeMarker.isFile()) {
             Log.d("XServerDisplayActivity", "Installing paired Pipetto wrapper and common graphics runtime");
-            TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "graphics_driver/wrapper" + ".tzst",
+            boolean whole = TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "graphics_driver/wrapper" + ".tzst",
                     rootDir);
-            TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "layers" + ".tzst", rootDir);
-            TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "graphics_driver/extra_libs" + ".tzst",
+            whole &= TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "layers" + ".tzst", rootDir);
+            whole &= TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "graphics_driver/extra_libs" + ".tzst",
                     rootDir);
-            FileUtils.writeString(graphicsRuntimeMarker,
-                    "wrapper=c7474f7e;extra_libs=25b50a11;layers=9d57736d;opengl=split-v1");
+            if (whole) FileUtils.writeString(graphicsRuntimeMarker, // AGVN: cut short on a full phone, it is done again
+                    "wrapper=ecafa6d7;extra_libs=1b3b4f12;layers=9d57736d;opengl=split-v1");
         }
 
         extractOpenGLDriver(rootDir);

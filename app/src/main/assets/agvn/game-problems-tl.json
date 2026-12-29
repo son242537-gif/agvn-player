@@ -294,7 +294,7 @@
     },
     "report-artifacts": {
       "title": "May itim na tuldok, itim na bahagi, guhit o maling kulay",
-      "cause": "Kadalasan, may itim na tuldok at itim na bahagi dahil mali ang isang hakbang ng graphics driver sa pagguhit (ang LRZ depth buffer, ang UBWC compression o ang tile memory ng Turnip), dahil sa compressed texture na hindi mabasa ng GPU, o dahil hindi pa bagay ang bersyon ng DXVK sa driver."
+      "cause": "Kadalasan, may itim na tuldok at itim na bahagi dahil mali ang isang hakbang ng graphics driver sa pagguhit (ang LRZ depth buffer, ang UBWC compression o ang tile memory ng Turnip), dahil sa compressed texture na hindi mabasa ng GPU, o dahil hindi pa bagay ang bersyon ng DXVK sa driver. Puwede ring magkaroon ng guhit o punit na larawan kapag lumabas ang frame bago pa ito matapos iguhit ng GPU; ipinaghihintay ng \"Frame sync\" ang game sa bawat frame, kaya puwede itong bumagal nang kaunti."
     },
     "report-black": {
       "title": "Itim ang screen kahit tumatakbo ang game",
