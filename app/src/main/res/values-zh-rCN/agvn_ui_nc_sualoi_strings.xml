@@ -67,4 +67,5 @@
     <string name="agvn_nc_fix_smc_off">不监视游戏修改自身指令（不会变慢，但游戏可能出错）</string>
     <string name="agvn_nc_fix_smc_full">每次运行都检查游戏指令（非常慢）</string>
     <string name="agvn_nc_help_smc">应用需要知道游戏在运行时何时修改了自己的指令。平常的监视方式有时会误让游戏关闭。不监视则速度快，但有些游戏会出错。每次都检查则正确，但非常慢。</string>
+    <string name="agvn_nc_help_rtp">从 RPG Maker 制作方的网站下载游戏需要的公用图片和音乐。请先阅读并同意许可协议，应用才会下载。下载完成后游戏会重新打开。同类游戏只需下载一次。</string>
 </resources>

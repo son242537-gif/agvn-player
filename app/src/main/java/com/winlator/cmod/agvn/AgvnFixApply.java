@@ -46,6 +46,9 @@ final class AgvnFixApply {
             case "app-settings":
                 open(a, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", a.getPackageName(), null)));
                 return false;
+            case AgvnWineRtp.FIX: // the game starts once it is there
+                AgvnWineRtp.download(a, s, fix);
+                return false;
             case AgvnStartHang.FIX: // no setting changes: the game only starts again
                 if (AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER))) return true; // after closing other apps
                 AgvnGoodConfig.addTried(state, fix.id); // once, until the game has run well

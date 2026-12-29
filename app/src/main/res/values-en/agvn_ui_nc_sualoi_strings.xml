@@ -67,4 +67,5 @@
     <string name="agvn_nc_fix_smc_off">Do not watch for the game changing its own code (no slower, the game may go wrong)</string>
     <string name="agvn_nc_fix_smc_full">Check the game\'s code each time it runs (very slow)</string>
     <string name="agvn_nc_help_smc">The app has to notice when a game changes its own code while it runs. The usual way sometimes ends a game by mistake. Without watching it is fast, but some games go wrong. Checking each time is right, but very slow.</string>
+    <string name="agvn_nc_help_rtp">Downloads the shared pictures and music the game needs from the site of RPG Maker\'s own maker. You read and accept the license first, and only then does the app download. The game opens again afterwards. Once is enough for every game of this kind.</string>
 </resources>

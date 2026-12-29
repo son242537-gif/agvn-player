@@ -67,4 +67,5 @@
     <string name="agvn_nc_fix_smc_off">Huwag bantayan kung binabago ng game ang sarili nitong code (hindi babagal, pero puwedeng magkamali ang game)</string>
     <string name="agvn_nc_fix_smc_full">Suriin ang code ng game sa bawat takbo (napakabagal)</string>
     <string name="agvn_nc_help_smc">Kailangang mapansin ng app kapag binabago ng game ang sarili nitong code habang tumatakbo. Minsan nagsasara ang game dahil sa pagkakamali ng karaniwang paraan. Mabilis kapag walang bantay, pero may game na magkakamali. Tama kapag sinusuri palagi, pero napakabagal.</string>
+    <string name="agvn_nc_help_rtp">Dina-download ang mga pinagsasaluhang larawan at musika na kailangan ng game mula sa site ng gumawa ng RPG Maker. Babasahin at tatanggapin mo muna ang lisensya bago mag-download ang app. Bubukas muli ang game pagkatapos. Isang beses lang para sa lahat ng ganitong game.</string>
 </resources>

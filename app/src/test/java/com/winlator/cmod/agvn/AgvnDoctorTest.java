@@ -35,7 +35,7 @@ public class AgvnDoctorTest {
             "esync-off", "emulator-wowbox64", "page-light", "media-old", "wine-new", "wine-11", "vk-no-shared",
             "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address", AgvnStartHang.FIX,
             AgvnUnityGc.FIX, AgvnGoodParts.FIX, AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH,
-            AgvnSmcFix.OFF, AgvnSmcFix.FULL));
+            AgvnSmcFix.OFF, AgvnSmcFix.FULL, AgvnWineRtp.FIX));
     private static final Set<String> CONDITIONS = new HashSet<>(Arrays.asList("failed", "no-start", "crash", "ended",
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",

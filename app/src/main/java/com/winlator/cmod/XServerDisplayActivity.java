@@ -1187,6 +1187,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 wineInfo.path != null ? new File(wineInfo.path, "share/wine/fonts") : null, imageFs.getRootDir());
         if (com.winlator.cmod.agvn.AgvnMidiBank.apply(this, container, imageFs.getRootDir())) // AGVN: instruments for
             containerDataChanged = true; // DirectMusic's MIDI music
+        com.winlator.cmod.agvn.AgvnWineRtp.apply(container, shortcut); // AGVN: RPG Maker finds the RTP the phone has
 
         if (shortcut != null)
             startupSelection = shortcut.getExtra("startupSelection", String.valueOf(container.getStartupSelection()));

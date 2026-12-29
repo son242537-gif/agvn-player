@@ -37,7 +37,11 @@ trang của hãng khi người chơi đồng ý.
   `https://www.rpgmakerweb.com/run-time-package`. App không tải RTP từ nơi nào khác (`AgvnRtpRecipe.HOST`).
 - Game ghi tên RTP khác (bản tiếng Nhật, RTP của bên thứ ba) thì không có nút tải, app báo cách chép như cũ.
 - RPG Maker 2000 và 2003: làm ngày 03/12/2026, xem mục "RPG Maker 2000 và 2003" dưới đây.
-- Game đang "Chạy bằng Windows" mà thiếu RTP: chưa có nút này. RTP tải về nằm ở `AGVN-Player/RTP`, nơi Wine không tìm.
+- Game đang "Chạy bằng Windows": từ 29/12/2026 (`AgvnWineRtp`, chưa thử máy), trước khi Wine mở, app ghi đường dẫn của RTP
+  máy đang có (trong `AGVN-Player/RTP`) vào registry của Wine, đúng chỗ bộ cài của hãng ghi
+  (`HKLM\Software\[Wow6432Node\]Enterbrain\RGSS[2|3]\RTP`), nên game XP, VX, VX Ace tìm ra. Đường dẫn do bộ cài hay người
+  chơi ghi mà thư mục còn đó thì giữ nguyên. Máy chưa có RTP thì hộp báo thiếu của game được nhận ra (`rtp-missing` trong
+  `game-problems.json`): bảng "Tự sửa lỗi" có nút "Tải RTP (…)" như trên, tải xong game tự mở lại.
 
 ## Cách làm
 
@@ -94,7 +98,8 @@ Hộp mời có hai nút: "Tải RTP (…)" và "Chơi không cần RTP". Bấm 
   giữ điều này.
 - Bấm "Hủy" lúc đang tải: hộp tiến độ ở lại (nút mờ đi) tới khi việc tải dừng hẳn, rồi game mới mở. Mạng treo thì có
   thể mất tới 30 giây.
-- Game 2000/2003 đang chạy bằng Windows: không mời (RTP tải về nằm ở nơi Wine không tìm).
+- Game 2000/2003 đang chạy bằng Windows: không mời trước khi mở. RTP đã có trên máy thì app ghi vào registry của Wine
+  (`RuntimePackagePath`, từ 29/12/2026); game vẫn báo thiếu RTP thì có nút tải ở "Tự sửa lỗi".
 - `AGVN-Player/RTP` có tệp `.nomedia`, để hình và nhạc của RTP không hiện trong ứng dụng ảnh và nhạc của máy.
 
 Bản đầu (nhánh `agvn/p103-rtp-2000`) hỏi cả game đang chạy tốt, và lời mời đã từ chối luôn hiện lại vì EasyRPG ghi

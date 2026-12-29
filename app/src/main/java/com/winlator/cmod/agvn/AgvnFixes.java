@@ -29,13 +29,13 @@ import java.util.Set;
 final class AgvnFixes {
     /** Fixes that change no game setting: offered every time. */
     private static final List<String> ALWAYS = Arrays.asList("send-logs", "power-save-settings", "app-settings",
-            AgvnOldEntry.FIX, AgvnProfileUpdate.FIX);
+            AgvnOldEntry.FIX, AgvnProfileUpdate.FIX, AgvnWineRtp.FIX);
     /** Fixes of Wine's settings: none of them changes a "Chạy nhẹ" game. */
     private static final List<String> WINE_ONLY = Arrays.asList("restore-good", "reset", "dxvk-other", "dxvk-old", "dxvk-arm64ec",
             "driver-other", "wined3d", "godot-renderer", "godot-angle", "godot-undo", "render-gmem", "render-auto",
             AgvnUnityGc.FIX, AgvnGoodParts.FIX,
             "emulator-stable", "emulator-fast", AgvnBox64Spin.FIX, "wincomponent", "wrapper-constants", "wrapper-clip", "wine-mono",
-            "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
+            AgvnWineRtp.FIX, "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
             "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", "ue-wait",
             AgvnExe64.FIX, AgvnExeMain.FIX, AgvnDllProxy.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
@@ -166,6 +166,8 @@ final class AgvnFixes {
                 return AgvnMediaFoundation.fix(a, s);
             case AgvnGpuAlloc.FIX: // the driver refused memory it could export: DXVK makes shared textures plain ones
                 return AgvnGpuAlloc.fix(a, s);
+            case AgvnWineRtp.FIX: // an RPG Maker game whose RTP the phone lacks: from its maker
+                return AgvnWineRtp.fix(a, s);
             case "page-light": { // a web game on Windows, its page in Android's own browser (AgvnElectronGame)
                 GameExeResolver.Engine engine = AgvnRunMode.engine(s.getExtra(AgvnGameImporter.EXTRA_ENGINE));
                 File page = AgvnElectronGame.pageOf(AgvnEngineLogs.gameDir(s), engine);

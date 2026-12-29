@@ -8,6 +8,10 @@
       "title": "Game yang diunduh rusak: ada file yang hilang atau rusak",
       "cause": "Game berhenti karena salah satu filenya hilang atau rusak. Masalahnya ada pada file game yang diunduh (unduhan belum selesai, atau ekstrak terputus), bukan pada aplikasi atau ponsel Anda. Cara memperbaiki: hapus folder game dan file arsip lama, lalu unduh ulang dengan Cốc Cốc atau ADM (Advanced Download Manager). Selama mengunduh, jangan berpindah-pindah tab atau aplikasi lain, dan biarkan layar tetap menyala agar unduhan tidak terputus. Setelah selesai, ekstrak lalu tambahkan game lagi."
     },
+    "rtp-missing": {
+      "title": "Paket RTP dari RPG Maker tidak ada",
+      "cause": "Game memakai gambar dan musik bersama RPG Maker (paket RTP) dan melaporkan tidak menemukannya. Jika belum ada di ponsel, aplikasi bisa mengunduhnya dari situs pembuatnya: ketuk tombol unduh di bawah. Jika tidak ada tombol unduh, game membutuhkan paket lain: tanyakan ke tempat Anda mengunduh game."
+    },
     "light-script-error": {
       "title": "Game error saat Mode Ringan",
       "cause": "Game melaporkan error: {error}. Jika game berhenti atau berjalan tidak benar, versi Windows game biasanya bisa berjalan."

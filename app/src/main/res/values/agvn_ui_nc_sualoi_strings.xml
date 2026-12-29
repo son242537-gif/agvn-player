@@ -70,4 +70,6 @@
     <string name="agvn_nc_fix_smc_off">Không theo dõi game tự đổi lệnh (không chậm hơn, game có thể chạy sai)</string>
     <string name="agvn_nc_fix_smc_full">Kiểm lại lệnh của game mỗi lần chạy (rất chậm)</string>
     <string name="agvn_nc_help_smc">App phải biết khi game tự đổi lệnh của nó lúc đang chạy. Cách theo dõi thường dùng đôi khi làm game tắt nhầm. Bỏ theo dõi thì nhanh, nhưng vài game sẽ chạy sai. Kiểm lại mỗi lần thì đúng, nhưng rất chậm.</string>
+    <!-- an RPG Maker game on Windows without its RTP -->
+    <string name="agvn_nc_help_rtp">Tải bộ hình và nhạc dùng chung mà game cần từ trang của hãng làm ra RPG Maker. Bạn đọc và đồng ý giấy phép trước, rồi app mới tải. Tải xong game tự mở lại. Chỉ cần tải một lần cho mọi game cùng loại.</string>
 </resources>

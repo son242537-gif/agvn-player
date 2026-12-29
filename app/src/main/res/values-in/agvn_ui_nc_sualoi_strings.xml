@@ -67,4 +67,5 @@
     <string name="agvn_nc_fix_smc_off">Tidak memantau game mengubah kodenya sendiri (tidak lebih lambat, game bisa salah)</string>
     <string name="agvn_nc_fix_smc_full">Periksa kode game setiap kali dijalankan (sangat lambat)</string>
     <string name="agvn_nc_help_smc">Aplikasi harus tahu saat game mengubah kodenya sendiri ketika berjalan. Cara biasa kadang membuat game tertutup karena keliru. Tanpa pemantauan cepat, tetapi beberapa game jadi salah. Memeriksa setiap kali benar, tetapi sangat lambat.</string>
+    <string name="agvn_nc_help_rtp">Mengunduh gambar dan musik bersama yang dibutuhkan game dari situs pembuat RPG Maker. Anda membaca dan menyetujui lisensinya dulu, baru aplikasi mengunduh. Setelah itu game dibuka lagi. Cukup sekali untuk semua game sejenis.</string>
 </resources>
