@@ -293,6 +293,13 @@ nhưng chưa có phông nào thay: đó là phông tiếng Hàn (`malgun.ttf`), 
 5. Thử như một PC mới: đổi tên hai gói trong `app\src\main\assets`, rồi chạy
    `.\gradlew.bat downloadImageFS downloadProton "-PagvnAssetCache=C:\AGVN\thu-tai"`. Hai gói phải về đủ, không có dòng lỗi nào.
 
+**Nhớ khi dựng lại bộ hệ thống từ nguồn** (hai gói trên chỉ làm nhẹ gói cũ, chưa có việc này): `libgnutls.so` 3.8.9 trong đó dựng
+không có mã tăng tốc AES của chip ARM. Game Windows ở Proton 9 giải mã save kiểu AES-CBC mà không đưa IV thì thư viện tự dừng, game
+văng lúc nạp save. Dựng GnuTLS từ 3.8.9 trở lên với tăng tốc phần cứng (đừng `--disable-hardware-acceleration`), hoặc để `bcrypt`
+của Proton 9 đặt IV toàn số 0 như gói Proton 10, 11 mới đã làm. Kiểm bằng một chương trình Windows nhỏ gọi `BCryptDecrypt` AES-CBC với
+`pbIV` rỗng: trước thì văng, sau thì trả đúng chữ. Chưa khách nào báo lỗi này, nên không dựng lại chỉ vì nó. Có khách báo trước
+lúc đó: chuyển game sang gói Proton 10 mới ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)).
+
 **Vì sao cần bản của mình:** tài khoản giữ hai gói đã đổi tên một lần; kho đó mất thì PC mới không dựng được app. Từ sau
 bản 0.1.148, bản dựng hỏi `goi-nen-1` trước, và hỏi `thanh-phan-1` cho Proton 10, Proton 11, Wine Mono. Chưa có tệp, hoặc tệp
 không đúng `pins.txt`, thì nó lấy ở chỗ cũ như trước. Đổi gói lần nữa thì mở `goi-nen-2` và sửa tên trong
