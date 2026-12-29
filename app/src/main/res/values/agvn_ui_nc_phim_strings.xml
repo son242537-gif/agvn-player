@@ -45,4 +45,6 @@
     <string name="agvn_nc_menu_tasks">Tác vụ</string>
     <string name="agvn_nc_menu_pause">Tạm dừng</string>
     <string name="agvn_nc_menu_resume">Chơi tiếp</string>
+    <string name="agvn_nc_pad_four">Chỉ đi 4 hướng, không đi chéo</string>
+    <string name="agvn_nc_pad_eight">Đi được cả đường chéo (8 hướng)</string>
 </resources>

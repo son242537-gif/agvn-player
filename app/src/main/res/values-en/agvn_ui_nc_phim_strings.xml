@@ -45,4 +45,6 @@
     <string name="agvn_nc_menu_tasks">Tasks</string>
     <string name="agvn_nc_menu_pause">Pause</string>
     <string name="agvn_nc_menu_resume">Resume</string>
+    <string name="agvn_nc_pad_four">4 directions only, no diagonals</string>
+    <string name="agvn_nc_pad_eight">Diagonals too (8 directions)</string>
 </resources>

@@ -13,6 +13,8 @@ final class AgvnLightGeometry {
     static final float SLACK = 1.15f;
     /** The pad's centre where no direction is pressed, as a share of its radius. */
     static final float DEAD_ZONE = 0.22f;
+    /** tan 22.5°: between two arrows of an eight-way pad this much of the stronger axis presses the other arrow too. */
+    private static final float ASLANT = 0.4142f;
 
     private AgvnLightGeometry() {}
 
@@ -43,14 +45,27 @@ final class AgvnLightGeometry {
 
     /**
      * The pad binding a touch at (x, y) presses: 0 up, 1 right, 2 down, 3 left (the .icp's order), or -1 in the dead
-     * zone at the centre. RPG Maker walks in four directions, so the stronger axis wins; a finger that slides off the
-     * pad keeps steering.
+     * zone at the centre. The stronger axis wins; a finger that slides off the pad keeps steering.
      */
     static int padPart(AgvnLightLayout.Element pad, float x, float y, int w, int h) {
         float dx = x - pad.x * w, dy = y - pad.y * h;
         if (Math.hypot(dx, dy) < halfWidth(pad, unit(w)) * DEAD_ZONE) return -1;
         if (Math.abs(dx) >= Math.abs(dy)) return dx >= 0 ? 1 : 3;
         return dy >= 0 ? 2 : 0;
+    }
+
+    /**
+     * As {@link #padPart}: that one, or none; on an {@code eightWay} pad two between two arrows, each of the eight
+     * directions with an eighth of the circle. RPG Maker walks in four directions: there the stronger axis is all.
+     */
+    static int[] padParts(AgvnLightLayout.Element pad, float x, float y, int w, int h, boolean eightWay) {
+        int part = padPart(pad, x, y, w, h);
+        if (part < 0) return new int[0];
+        float dx = x - pad.x * w, dy = y - pad.y * h;
+        boolean across = part == 1 || part == 3;
+        float strong = across ? dx : dy, weak = across ? dy : dx;
+        if (!eightWay || Math.abs(weak) < Math.abs(strong) * ASLANT) return new int[]{part};
+        return new int[]{part, across ? (weak >= 0 ? 2 : 0) : (weak >= 0 ? 1 : 3)};
     }
 
     /** A key's new centre, as fractions of the screen, after a drag to (x, y) that grabbed it (dx, dy) off-centre. */

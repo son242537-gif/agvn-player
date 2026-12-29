@@ -45,4 +45,6 @@
     <string name="agvn_nc_menu_tasks">งาน</string>
     <string name="agvn_nc_menu_pause">หยุดชั่วคราว</string>
     <string name="agvn_nc_menu_resume">เล่นต่อ</string>
+    <string name="agvn_nc_pad_four">เดินได้แค่ 4 ทิศ ไม่เดินเฉียง</string>
+    <string name="agvn_nc_pad_eight">เดินเฉียงได้ด้วย (8 ทิศ)</string>
 </resources>

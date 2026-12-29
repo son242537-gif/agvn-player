@@ -103,6 +103,19 @@ public class AgvnLightKeySetTest {
         assertEquals(1, saved.split("\"toggleSwitch\":true").length - 1);
     }
 
+    /** The way back for a game that walks aslant badly: this pad keeps to four directions, here and in a saved set. */
+    @Test
+    public void aPadKeptToFourDirectionsIsKeptSo() throws Exception {
+        AgvnLightLayout rpg = layout(AgvnLayouts.RPG);
+        assertFalse(rpg.elements.get(0).fourWay);
+        rpg.elements.get(0).fourWay = true;
+        AgvnLightLayout again = layout(AgvnLayouts.RPG);
+        assertTrue(again.load(AgvnKeySets.profileJson(rpg.toJson(), 12, "Của tôi")));
+        for (int i = 0; i < again.elements.size(); i++) assertEquals(i == 0, again.elements.get(i).fourWay);
+        again.reset();
+        assertFalse("\"Mặc định\"", again.elements.get(0).fourWay);
+    }
+
     @Test
     public void placesOfEarlierVersionsStillApply() throws Exception {
         AgvnLightLayout vn = layout(AgvnLayouts.VN); // 0.1.6-0.1.8 kept places per game type, "x,y,scale;…"

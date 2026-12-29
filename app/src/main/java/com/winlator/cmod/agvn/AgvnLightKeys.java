@@ -34,6 +34,8 @@ final class AgvnLightKeys extends View {
     private final SparseArray<Object[]> held = new SparseArray<>();
     /** A binding whose key looks held with no finger on it: a locked "Tua nhanh" ({@link AgvnFastKey}); null: none. */
     String lit;
+    /** The arrow pads have eight directions ({@link AgvnLightTools.Host#eightWay}); a key vibrates as a finger lands on it. */
+    boolean eightWay, vibrates;
     private boolean editing, changed;
     private int selected = -1, dragId = -1;
     private float grabDx, grabDy;
@@ -70,6 +72,7 @@ final class AgvnLightKeys extends View {
                 int i = AgvnLightGeometry.hit(layout.elements, x, y, getWidth(), getHeight());
                 if (i < 0) return action != MotionEvent.ACTION_DOWN; // a first touch elsewhere is the game's
                 hold(id, i, bindingsAt(i, x, y));
+                if (vibrates) AgvnKeyTouch.tick(getContext());
                 break;
             }
             case MotionEvent.ACTION_MOVE:
@@ -80,12 +83,15 @@ final class AgvnLightKeys extends View {
                 }
                 break;
             case MotionEvent.ACTION_UP:
-            case MotionEvent.ACTION_POINTER_UP:
+            case MotionEvent.ACTION_POINTER_UP: {
+                Object[] h = held.get(id);
+                if (h != null && stays((int) h[0])) presses.latch((int) h[0], (String[]) h[1]);
                 hold(id, -1, NOTHING);
                 held.remove(id);
                 break;
+            }
             case MotionEvent.ACTION_CANCEL:
-                releaseAll();
+                lift();
                 break;
             default:
                 break;
@@ -96,13 +102,20 @@ final class AgvnLightKeys extends View {
     /** What a touch at (x, y) on key {@code i} presses: the pad's direction (none at its centre), or the button's keys. */
     private String[] bindingsAt(int i, float x, float y) {
         AgvnLightLayout.Element e = layout.elements.get(i);
-        if (e.pad) {
-            int part = AgvnLightGeometry.padPart(e, x, y, getWidth(), getHeight());
-            return part >= 0 && part < e.bindings.length && !e.bindings[part].equals("NONE") ? new String[]{e.bindings[part]} : NOTHING;
-        }
         List<String> out = new ArrayList<>();
-        for (String b : e.bindings) if (!b.equals("NONE")) out.add(b);
+        if (e.pad) {
+            for (int part : AgvnLightGeometry.padParts(e, x, y, getWidth(), getHeight(), eightWay && !e.fourWay))
+                if (part < e.bindings.length) out.add(e.bindings[part]);
+        } else {
+            out.addAll(Arrays.asList(e.bindings));
+        }
+        out.removeIf("NONE"::equals);
         return out.toArray(NOTHING);
+    }
+
+    /** Key {@code i} is a button with "Giữ". */
+    private boolean stays(int i) {
+        return !layout.elements.get(i).pad && layout.elements.get(i).toggle;
     }
 
     /** Pointer {@code id} now holds {@code bindings} of key {@code element} (-1: nothing): releases the old, presses the new. */
@@ -113,11 +126,25 @@ final class AgvnLightKeys extends View {
         invalidate();
     }
 
-    /** Lets go of every key, as when the game goes to the background with a finger still down. */
-    void releaseAll() {
+    /** Every finger lets go of its key, without a tap: one with "Giữ" stays as it was. */
+    private void lift() {
         for (int i = held.size() - 1; i >= 0; i--) hold(held.keyAt(i), -1, NOTHING);
         held.clear();
         presses.flush();
+    }
+
+    /** Lets go of every key, as when the game goes to the background with a finger still down, or its menu opens. */
+    void releaseAll() {
+        lift();
+        presses.unlatch();
+        invalidate();
+    }
+
+    /** A dialog, another app or the notifications: the engines forget the keys that are down, so a lit one would lie. */
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (!hasFocus) releaseAll();
     }
 
     private String[] pressedBy(int element) {
@@ -125,6 +152,7 @@ final class AgvnLightKeys extends View {
             Object[] h = held.valueAt(i);
             if ((int) h[0] == element && ((String[]) h[1]).length > 0) return (String[]) h[1];
         }
+        if (presses.latched(element).length > 0) return presses.latched(element);
         return lit != null && Arrays.asList(layout.elements.get(element).bindings).contains(lit) ? new String[]{lit} : NOTHING;
     }
 

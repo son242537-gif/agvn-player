@@ -45,4 +45,6 @@
     <string name="agvn_nc_menu_tasks">任务</string>
     <string name="agvn_nc_menu_pause">暂停</string>
     <string name="agvn_nc_menu_resume">继续</string>
+    <string name="agvn_nc_pad_four">只走 4 个方向，不走斜线</string>
+    <string name="agvn_nc_pad_eight">也可以走斜线（8 个方向）</string>
 </resources>

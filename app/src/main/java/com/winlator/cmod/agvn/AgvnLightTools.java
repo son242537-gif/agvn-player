@@ -75,6 +75,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
         /** "Tua nhanh": the game runs {@code speed} times as fast from now on; 1 is its own speed. */
         default void fastForward(int speed) {}
+
+        /** True for a game that may walk aslant with two arrows down at once; RPG Maker walks in four directions. */
+        default boolean eightWay() {
+            return false;
+        }
     }
 
     final Activity activity;
@@ -133,6 +138,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
             if (!AgvnFastForward.BINDING.equals(binding)) host.binding(binding, down);
             else if (fast != null) fast.key(down);
         });
+        keys.eightWay = host.eightWay();
+        keys.vibrates = AgvnKeyVibration.on(activity, prefs);
         keys.setAlpha(prefs.opacity());
         keys.setVisibility(pick.id == AgvnLightPick.OFF || prefs.keysHidden(game) ? View.GONE : View.VISIBLE);
         activity.addContentView(keys, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -185,6 +192,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
     void openMenu() {
         if (editor.active()) editor.finish();
+        keys.releaseAll(); // also the ones a tap left down ("Giữ")
         bar.suspend();
         menu.open(keysShown(), prefs.opacity(), prefs.hud());
     }
@@ -232,6 +240,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     void setOpacity(float opacity) {
         prefs.setOpacity(opacity);
         keys.setAlpha(prefs.opacity());
+    }
+
+    void setVibrates(boolean on) {
+        prefs.setVibrates(on);
+        keys.vibrates = on;
     }
 
     void setHud(boolean on) {

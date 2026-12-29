@@ -21,6 +21,8 @@ final class AgvnLightLayout {
     static final float MIN_SCALE = 0.5f, MAX_SCALE = 2.5f;
     /** A key the player adds: a pill as the Windows editor's new button, an arrow pad as the RPG layout's. */
     static final float NEW_BUTTON_SCALE = 0.7f, NEW_PAD_SCALE = 0.9f;
+    /** AGVN's own in the .icp, which the Windows controls pass over. */
+    private static final String FOUR_WAY = "agvnFourWay";
 
     static final class Element {
         /** A four-way pad (bindings up, right, down, left), else a button. */
@@ -30,8 +32,10 @@ final class AgvnLightLayout {
         String text;
         String[] bindings;
         float x, y, scale;
-        /** The .icp's toggleSwitch ("Giữ"): kept, so that a set saved in this game still has it in a Windows game. */
+        /** The .icp's toggleSwitch ("Giữ"): a tap leaves the button down until the next one ({@link AgvnLightHold#latch}). */
         boolean toggle;
+        /** A pad that keeps to four directions in a game that walks aslant too ({@link AgvnLightTools.Host#eightWay}). */
+        boolean fourWay;
 
         Element(boolean pad, boolean round, String text, String[] bindings, float x, float y, float scale) {
             this.pad = pad;
@@ -117,6 +121,7 @@ final class AgvnLightLayout {
             o.addProperty("y", e.y);
             o.addProperty("scale", e.scale);
             if (e.toggle) o.addProperty("toggleSwitch", true);
+            if (e.fourWay) o.addProperty(FOUR_WAY, true);
             all.add(o);
         }
         JsonObject root = new JsonObject();
@@ -168,6 +173,7 @@ final class AgvnLightLayout {
                         clamp(number(e, "x", 0.5f), 0, 1), clamp(number(e, "y", 0.5f), 0, 1),
                         clamp(number(e, "scale", 1f), MIN_SCALE, MAX_SCALE));
                 key.toggle = text(e, "toggleSwitch").equals("true");
+                key.fourWay = text(e, FOUR_WAY).equals("true");
                 out.add(key);
             }
         } catch (RuntimeException e) {

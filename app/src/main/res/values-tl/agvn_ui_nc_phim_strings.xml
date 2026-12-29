@@ -45,4 +45,6 @@
     <string name="agvn_nc_menu_tasks">Tasks</string>
     <string name="agvn_nc_menu_pause">I-pause</string>
     <string name="agvn_nc_menu_resume">Ituloy</string>
+    <string name="agvn_nc_pad_four">4 na direksyon lang, walang pahilis</string>
+    <string name="agvn_nc_pad_eight">Puwede ring pahilis (8 direksyon)</string>
 </resources>

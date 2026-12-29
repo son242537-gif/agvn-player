@@ -43,8 +43,17 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
     /** An RPG Maker page: html-fast.js steps its scene several times a frame. */
     @Override
     public boolean canFastForward() {
+        return rpgMaker(root);
+    }
+
+    static boolean rpgMaker(File root) {
         return AgvnHtmlFiles.resolve(root, "/js/rpg_core.js") != null
                 || AgvnHtmlFiles.resolve(root, "/js/rmmz_core.js") != null;
+    }
+
+    @Override
+    public boolean eightWay() {
+        return !rpgMaker(root);
     }
 
     @Override

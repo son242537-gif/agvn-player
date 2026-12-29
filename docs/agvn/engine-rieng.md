@@ -43,6 +43,11 @@ Anh Sơn quyết định ngày 02/10/2026:
     - RPG Maker và MV/MZ: D-pad, OK, Hủy, Chạy, Menu (Esc), Enter, Space.
     - Ren'Py nhận "Menu" là chuột phải và "Lịch sử" là lăn chuột lên, như trên PC. RPG Maker XP/VX/VX Ace nhận OK là
       Enter.
+    - Phím có đánh dấu "Giữ" ("Tua", hoặc phím người chơi tự đánh dấu) chạm một lần là nằm xuống, chạm lần nữa là nhả,
+      như ở game Windows. Giữ tay lâu hơn nửa giây thì thả tay là nhả, như trước. Rời app, mở menu, ẩn phím hay sửa phím
+      thì phím đang nằm tự nhả.
+    - Game Godot và game web không phải RPG Maker: đặt ngón giữa hai mũi tên thì đi chéo (8 hướng). RPG Maker chỉ đi 4
+      hướng nên giữ nguyên.
   - **Thanh trên cùng:** ⌨ bàn phím Android, ✎ sửa phím, 👁 ẩn/hiện phím (nhớ theo từng game), ☰ menu. Thanh tự ẩn
     sau 3 giây như ở game Windows.
   - **Chơi bằng tay cầm** (sau bản 0.1.148, cả game Windows; `AgvnPadPlay`): bấm nút đầu tiên trên tay cầm thật thì
@@ -52,14 +57,16 @@ Anh Sơn quyết định ngày 02/10/2026:
     động, ngón cái hay chạm nhầm vào nó). Sửa phím ngay trên game bằng nút ✎ của thanh trên cùng, hoặc trong menu bên
     trái. HUD về lại góc trên bên trái.
   - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, "Bấm gì ở game này", "Mở cheat" (game
-    có cheat của nhóm), hiện phím ảo, độ mờ phím, sửa phím, tốc độ tua (game RPG Maker), HUD, "Gửi nhật ký", "Chạy bằng
-    Windows" (nếu có `.exe`), thoát game. Game vẫn chạy phía sau. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có
+    có cheat của nhóm), hiện phím ảo, độ mờ phím, "Rung khi chạm màn hình" (chung một công tắc với game Windows,
+    `AgvnKeyVibration`), sửa phím, tốc độ tua (game RPG Maker), HUD, "Gửi nhật ký", "Chạy bằng Windows" (nếu có `.exe`),
+    thoát game. Game vẫn chạy phía sau. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có
     của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Cài đặt của game (tiếng Anh)" (RPG Maker 2000/2003, đợt 5).
   - **Sửa phím** (anh Sơn yêu cầu 03/10/2026: đổi, thêm, xoá phím như JoiPlay; `AgvnLightEditor`). Thanh công cụ giống
     hệt khi sửa phím game Windows:
     - kéo phím để dời; chạm một phím để chọn;
     - "+ Nút": chọn phím trên bàn phím vẽ sẵn, nút mới hiện giữa màn hình; "+ Mũi tên": thêm cụm mũi tên;
-    - "Phím…": đổi phím đang chọn sang phím khác, hoặc "Đổi tên" chữ trên phím. Cụm mũi tên đổi được sang W A S D;
+    - "Phím…": đổi phím đang chọn sang phím khác, đánh dấu "Giữ", hoặc "Đổi tên" chữ trên phím. Cụm mũi tên đổi được
+      sang W A S D; ở game đi được 8 hướng thì cho nó đi 4 hướng cũng được;
     - － ＋ đổi cỡ, "Xóa" xoá phím đang chọn, "Mặc định" (hỏi trước) trả về bộ phím của AGVN, kể cả phím app thêm cho
       game đó ("Tua nhanh", "Chuột phải"), ⇅ dời thanh xuống dưới;
     - "Xong" hoặc nút Quay lại: lưu thành bộ phím riêng của game này, như game Windows có bộ phím riêng.
@@ -362,7 +369,8 @@ Anh Sơn chốt ngày 02/10/2026:
       tiêu đề hoặc menu của game, không phải icon Ren'Py hay RPG Maker. Thử thêm một game Ren'Py đóng gói `.rpa` và một
       game MV có ảnh mã hoá.
   11. Bộ công cụ, ở một game Ren'Py, một game RPG Maker XP/VX/VX Ace và một game MV:
-      - phím ảo hiện đúng chỗ như khi chạy Windows và bấm được; Tua (giữ) tua chữ, Lịch sử lùi lại ở Ren'Py;
+      - phím ảo hiện đúng chỗ như khi chạy Windows và bấm được; Tua (giữ, hoặc chạm một lần rồi chạm lại để dừng) tua
+        chữ, Lịch sử lùi lại ở Ren'Py;
       - ⌨ mở bàn phím, gõ tên được; 👁 ẩn phím, mở lại game vẫn ẩn;
       - ✎: kéo phím, － ＋, "Xong"; mở lại game thấy đúng vị trí mới;
       - góc trên bên trái không còn cây viết ✎ (sửa phím bằng ✎ của thanh trên cùng); HUD nằm ở góc đó;

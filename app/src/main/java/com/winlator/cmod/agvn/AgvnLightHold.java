@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.LongSupplier;
@@ -16,11 +17,18 @@ import java.util.function.LongSupplier;
  * Player, mkxp-z and RPG Maker's page read the keys once a frame: one pressed and let go between two readings was never
  * there (an adb tap in EasyRPG Player, 29/12/2026; at 20 frames a second a quick tap of a finger). A finger that lifts
  * lets its key go {@link #HOLD} ms after the press at the earliest; a finger that slides on a pad changes the direction
- * at once. Pure Java, on the UI thread.
+ * at once. A key with "Giữ" ({@link AgvnLightLayout.Element#toggle}) stays down after a tap until the next one, as the
+ * Windows controls do ({@link #latch}). Pure Java, on the UI thread.
  */
 final class AgvnLightHold {
     /** Two frames of a game at 20 frames a second, as a tap on the game's picture ({@link AgvnTouchMouse#HOLD}). */
     static final int HOLD = 100;
+    /**
+     * A press of a key with "Giữ" up to this long is a tap, which leaves it down; a longer one holds it only as long as
+     * the finger does. These keys knew nothing else before 12/2026: a reader who holds "Tua" still stops with the finger.
+     */
+    static final int TAP = 500;
+    private static final String[] NOTHING = new String[0];
 
     /** Does {@code action} in {@code ms} milliseconds, on the UI thread. */
     interface Later {
@@ -34,6 +42,8 @@ final class AgvnLightHold {
     private final Map<String, Long> pressedAt = new HashMap<>();
     /** The releases still to come. */
     private final Map<String, Runnable> waiting = new LinkedHashMap<>();
+    /** The keys down with no finger on them, by their place in the layout, and what each holds. */
+    private final Map<Integer, String[]> latched = new LinkedHashMap<>();
 
     AgvnLightHold(AgvnLightKeys.Sink game, Later later, LongSupplier clock) {
         this.game = game;
@@ -46,6 +56,32 @@ final class AgvnLightHold {
         Set<String> old = new LinkedHashSet<>(Arrays.asList(before)), now = new LinkedHashSet<>(Arrays.asList(after));
         for (String b : old) if (!now.contains(b) && fingers.merge(b, -1, Integer::sum) == 0) release(b, lifted);
         for (String b : now) if (!old.contains(b) && fingers.merge(b, 1, Integer::sum) == 1) press(b);
+    }
+
+    /**
+     * The finger on key {@code key}, one with "Giữ", is about to lift from {@code bindings}: after a tap they stay down
+     * without it, and if they did so already they go up with it.
+     */
+    void latch(int key, String[] bindings) {
+        String[] down = latched.remove(key);
+        if (down != null) {
+            change(down, NOTHING, false);
+        } else if (bindings.length > 0 && clock.getAsLong() - pressedAt.get(bindings[0]) <= TAP) {
+            latched.put(key, bindings);
+            change(NOTHING, bindings, false);
+        }
+    }
+
+    /** What key {@code key} holds without a finger; nothing when it does not. */
+    String[] latched(int key) {
+        return latched.getOrDefault(key, NOTHING);
+    }
+
+    /** Every key goes up that a tap left down. */
+    void unlatch() {
+        List<String[]> down = new ArrayList<>(latched.values());
+        latched.clear();
+        for (String[] bindings : down) change(bindings, NOTHING, false);
     }
 
     /** Every key whose release still waits goes up now: the game leaves the screen, or its keys do. */

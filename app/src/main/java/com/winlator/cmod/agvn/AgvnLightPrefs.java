@@ -5,10 +5,11 @@ import java.io.File;
 import java.util.Properties;
 
 /**
- * The "Chạy nhẹ" toolkit's settings, in files/agvn-light.properties: keys hidden per game, the keys' opacity, the
- * HUD, each game's own key set and the key profile it was made from, its speed of "Tua nhanh", and the profile picked
- * for each game when it last ran ({@link AgvnLightPick}). A file rather than SharedPreferences, because the Ren'Py and RPG Maker games run
- * in processes of their own and SharedPreferences keeps each process's first read. Pure Java.
+ * The "Chạy nhẹ" toolkit's settings, in files/agvn-light.properties: keys hidden per game, the keys' opacity and
+ * vibration, the HUD, each game's own key set and the key profile it was made from, its speed of "Tua nhanh", and the
+ * profile picked for each game when it last ran ({@link AgvnLightPick}). A file rather than SharedPreferences, because
+ * the Ren'Py and RPG Maker games run in processes of their own and SharedPreferences keeps each process's first read.
+ * Pure Java.
  */
 final class AgvnLightPrefs {
     /** As the Windows controls start (InputControlsView.DEFAULT_OVERLAY_OPACITY). */
@@ -74,6 +75,19 @@ final class AgvnLightPrefs {
 
     void setOpacity(float opacity) {
         props.setProperty("opacity", String.valueOf(AgvnLightLayout.clamp(opacity, MIN_OPACITY, 1f)));
+        save();
+    }
+
+    /** "Rung khi chạm màn hình" as last set in a "Chạy nhẹ" game; null: as in Windows games ({@link AgvnKeyVibration}). */
+    Boolean vibrates() {
+        String set = props.getProperty("vibrates");
+        return set != null ? set.equals("1") : null;
+    }
+
+    /** {@code on} null: the Windows games have it now. */
+    void setVibrates(Boolean on) {
+        if (on != null) props.setProperty("vibrates", on ? "1" : "0");
+        else props.remove("vibrates");
         save();
     }
 

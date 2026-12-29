@@ -21,8 +21,9 @@ import com.winlator.cmod.R;
 
 /**
  * The menu Back (or [☰]) opens on a "Chạy nhẹ" game: a panel on the left, dark as the Windows games' sidebar, with
- * the game's own menu, the keyboard, the on-screen keys (show, opacity, move, key sets, the speed of "Tua nhanh"), the
- * HUD, "Gửi nhật ký", "Chạy bằng Windows" and quitting. The game keeps running behind it; Back or a tap beside the panel closes it.
+ * the game's own menu, the keyboard, the on-screen keys (show, opacity, vibration, move, key sets, the speed of "Tua
+ * nhanh"), the HUD, "Gửi nhật ký", "Chạy bằng Windows" and quitting. The game keeps running behind it; Back or a tap
+ * beside the panel closes it.
  */
 final class AgvnLightMenu {
     private static final int TEXT = 0xFFDDF6FF, MUTED = 0xFF9FA5B1, ROW = 0xFF1A1A20, PANEL = 0xF2121216;
@@ -36,7 +37,7 @@ final class AgvnLightMenu {
     private final FrameLayout root;
     private final ScrollView scroll;
     private final LinearLayout panel;
-    private final Switch keys, hud;
+    private final Switch keys, vibrates, hud;
     private final SeekBar opacity;
     /** True while {@link #open} sets the switches, so their listeners do nothing. */
     private boolean filling, open;
@@ -69,6 +70,7 @@ final class AgvnLightMenu {
         text(a.getString(R.string.agvn_light_keys_section), 12, MUTED, true, px(12), 0);
         keys = switchRow("👁", R.string.agvn_rgss_show_keys, (b, on) -> { if (!filling) tools.setKeysShown(on); });
         opacity = seekRow();
+        vibrates = switchRow("📳", R.string.enable_touchscreen_haptics, (b, on) -> { if (!filling) tools.setVibrates(on); });
         row("✎", R.string.agvn_light_edit, TEXT, tools::edit);
         row("🗂", R.string.agvn_light_sets, TEXT, tools::openSets);
         if (tools.fast != null) tools.fast.speedRow(rowLayout("⏩", R.string.agvn_nc_fast_speed, TEXT));
@@ -97,6 +99,7 @@ final class AgvnLightMenu {
     void open(boolean keysShown, float keyOpacity, boolean hudOn) {
         filling = true;
         keys.setChecked(keysShown);
+        vibrates.setChecked(tools.keys.vibrates);
         hud.setChecked(hudOn);
         opacity.setProgress(Math.round(keyOpacity * 100) - Math.round(AgvnLightPrefs.MIN_OPACITY * 100));
         filling = false;

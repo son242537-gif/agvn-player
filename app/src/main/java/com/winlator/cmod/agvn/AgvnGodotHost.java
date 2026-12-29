@@ -38,6 +38,11 @@ final class AgvnGodotHost implements AgvnLightTools.Host {
     }
 
     @Override
+    public boolean eightWay() {
+        return true;
+    }
+
+    @Override
     public Runnable windows() {
         return AgvnHtmlGame.hasWindowsExe(activity) ? activity::switchToWindows : null;
     }

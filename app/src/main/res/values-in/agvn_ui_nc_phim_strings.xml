@@ -45,4 +45,6 @@
     <string name="agvn_nc_menu_tasks">Tugas</string>
     <string name="agvn_nc_menu_pause">Jeda</string>
     <string name="agvn_nc_menu_resume">Lanjut</string>
+    <string name="agvn_nc_pad_four">Hanya 4 arah, tanpa diagonal</string>
+    <string name="agvn_nc_pad_eight">Bisa diagonal juga (8 arah)</string>
 </resources>

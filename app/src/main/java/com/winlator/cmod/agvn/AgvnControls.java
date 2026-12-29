@@ -73,6 +73,7 @@ public final class AgvnControls {
      * AGVN layout AGVN picked itself. Saved with the shortcut by the activity, which keeps agvnControlsAuto = "1".
      */
     public static void applyDefault(Context ctx, Shortcut shortcut) {
+        AgvnKeyVibration.toWindows(ctx);
         if (shortcut == null) return;
         Set<String> available = ensureProfiles(ctx);
         String current = shortcut.getExtra(AgvnLayouts.EXTRA_PROFILE, null);
