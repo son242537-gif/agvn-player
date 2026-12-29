@@ -13,7 +13,7 @@
     'use strict';
     if (!window.__agvnElectron) return;
     var noop = function () {};
-    var told = {}, SAVES = /sav|load|stor|writ|persist|progress|slot/i;
+    var told = {};
 
     function tell(what) {
         if (told[what] || window.__agvnMain) return;
@@ -23,7 +23,16 @@
 
     function asked(how, ch) {
         tell('ipcRenderer.' + how + '("' + ch + '")');
-        if (window.AgvnMainPart && SAVES.test(ch)) window.AgvnMainPart.asked(String(ch));
+        if (window.AgvnMainPart && saves(String(ch), how === 'send')) window.AgvnMainPart.asked(String(ch));
+    }
+
+    // a name of saves by its whole words ('save-game', 'fs:loadSlot', 'autosave'), not 'game-loaded', 'restore-window'; only
+    // one that says "save" when the page waits for no answer, or keeps something in its own storage: it may save there
+    function saves(ch, sent) {
+        var words = ' ' + ch.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/).join(' ') + ' ';
+        if (/ (auto|quick|load)?save[sd]?(game|data|file|slot)?s? /.test(words)) return true;
+        try { sent = sent || window.localStorage.length > 0; } catch (e) { /* a page that may keep nothing */ }
+        return !sent && (/ slots? | load(game|data|slot)s? /.test(words) || / (load|write|store) /.test(words) && / (game|data) /.test(words));
     }
 
     // unknown methods do nothing; never a thenable, so that `await` on one goes on

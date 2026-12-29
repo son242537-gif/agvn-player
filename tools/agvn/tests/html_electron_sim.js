@@ -44,6 +44,19 @@ function page(electron) {
   assert.strictEqual(run('require("electron").contextBridge.exposeInMainWorld("api", {x: 1}), api.x'), 1);
   assert.strictEqual(await run('require("electron").remote.getCurrentWebContents().executeJavaScript("1 + 2")'), 3);
 
+  // the app hears of the messages that are about saves, and of no other (AgvnHtmlMainPart shows a bar over the game)
+  let heard = [];
+  ctx.AgvnMainPart = { asked: ch => heard.push(ch) };
+  const hears = (how, names) => { heard = []; names.forEach(n => run(`require("electron").ipcRenderer.${how}(${JSON.stringify(n)})`)); return heard; };
+  const save = ['save-game', 'saveGame', 'fs:writeSave', 'SAVE_FILE', 'autosave', 'savegame', 'get-saves', 'loadSave'];
+  const weak = ['load-game', 'loadData', 'fs:loadSlot', 'write-game', 'storeData', 'loadgame'];
+  const none = ['game-loaded', 'page-loaded', 'reload', 'download', 'restore-window', 'loading-progress', 'preload', 'open-store', 'set-title'];
+  assert.deepStrictEqual(hears('invoke', [...save, ...weak, ...none]), [...save, ...weak]);
+  assert.deepStrictEqual(hears('send', [...save, ...weak, ...none]), save, 'a message nobody waits for');
+  ctx.localStorage.length = 1;
+  assert.deepStrictEqual(hears('invoke', [...save, ...weak, ...none]), save, 'a page that keeps something itself');
+  delete ctx.localStorage.length;
+
   const steam = run('require("./lib/greenworks.js")');
   assert.strictEqual(steam, run('require("greenworks")'), 'by a path too');
   assert.strictEqual(steam.init(), true);

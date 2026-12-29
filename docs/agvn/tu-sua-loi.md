@@ -2908,7 +2908,9 @@ WebView của Android, như đã làm với game NW.js (`AgvnNwjsGame`, Love My 
   (`contextBridge`). Không có hai phần đó thì game chết ngay lúc mở, hoặc chơi được mà không lưu.
   - Chỉ game có script chính trả lời trang (`AgvnElectronMain.serves`) mới thấy phần này. Nơi bật:
     - thanh báo khi game dừng: "Bật và nạp lại" đứng đầu, "Chạy bằng Windows" đứng cuối;
-    - thanh "Game có thể chưa lưu được", hiện một lần cho mỗi game, khi trang gọi script chính bằng một tên thuộc về lưu;
+    - thanh "Game có thể chưa lưu được", hiện một lần cho mỗi game, khi trang gọi script chính bằng một tên thuộc về lưu
+      (so cả từ: `save-game`, `loadSlot`; không phải `game-loaded`). Trang không chờ trả lời, hoặc tự lưu được gì đó trong
+      localStorage, thì chỉ tính tên có chữ "save";
     - menu ☰ → "Trang game". Bỏ chọn ở đó là đường lùi.
   - Bật rồi mà game vẫn dừng thì thanh báo nói game cần một phần app chưa chạy được, kèm nút gửi nhật ký.
   - Script chạy thật, với Electron giả: `ipcMain` và `ipcRenderer` nối thẳng với nhau, một cửa sổ là chính trang đó, menu,
