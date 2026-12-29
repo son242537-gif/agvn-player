@@ -19,7 +19,7 @@ import com.winlator.cmod.core.FileUtils;
  * and a WebGL context the browser took away for good loads the page again (01/12/2026). html-stop.js: an error that
  * stopped a page game with no error screen of its own is told as RPG Maker's is. html-pictures.js: a plugin of an RPG
  * Maker game that tries names of pictures hears which are missing. html-rpg-files.js: the engine hears of a map or a
- * data file the game lacks, as on a PC. And html-fast.js: "Tua nhanh".
+ * data file the game lacks, as on a PC, and MZ goes on without a missing effect. And html-fast.js: "Tua nhanh".
  */
 final class AgvnHtmlNode {
     /** In the order they need each other. */
