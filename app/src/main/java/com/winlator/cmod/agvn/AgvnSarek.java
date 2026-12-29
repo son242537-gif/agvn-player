@@ -52,8 +52,8 @@ public final class AgvnSarek {
 
     /**
      * At a start: a game set to a Sarek the phone does not have would get no DXVK at all, so it gets 1.10.3. That is
-     * 1.11.1-sarek, which the APK no longer holds, or this one started from outside the library before its download. The
-     * game's own setting follows, so a fix on trial is not taken for on ({@link AgvnRepairCheck}).
+     * 1.11.1-sarek, which the APK no longer holds, or this one started from outside the library before its download.
+     * The game's own setting follows, so a fix on trial is not taken for on ({@link AgvnRepairCheck}).
      */
     public static void atLaunch(Shortcut s, ContentsManager contents, KeyValueSet config) {
         String version = config.get("version");
@@ -82,8 +82,10 @@ public final class AgvnSarek {
         new Thread(() -> {
             boolean had = !AgvnFixes.dxvk(s) || installed(a); // a game that draws another way needs none
             AlertDialog[] box = {null};
-            if (!had) a.runOnUiThread(() -> box[0] = new AlertDialog.Builder(a)
-                    .setMessage(R.string.installing_content).setCancelable(false).show());
+            if (!had) a.runOnUiThread(() -> {
+                if (a.isFinishing() || a.isDestroyed()) return;
+                box[0] = new AlertDialog.Builder(a).setMessage(R.string.installing_content).setCancelable(false).show();
+            });
             boolean fetched = had || AgvnParts.SAREK.published()
                     && AgvnPartDialog.await(a, AgvnParts.SAREK, UNPACKED_BYTES);
             boolean there = had || fetched && install(a);
