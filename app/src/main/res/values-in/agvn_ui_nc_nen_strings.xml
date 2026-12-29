@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left. -->
+<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left, checking a game's files. -->
 <resources>
     <string name="agvn_nc_nen_left_title">Ada sisa ekstraksi</string>
     <string name="agvn_nc_nen_left_ask">Terakhir kali, ekstraksi \"%1$s\" berhenti di tengah jalan. Sisanya memakan %2$s dan tidak bisa dimainkan.\n\nEkstrak lagi, atau hapus untuk mengosongkan ruang?</string>
@@ -8,4 +8,21 @@
     <string name="agvn_nc_nen_left_delete">Hapus</string>
     <string name="agvn_nc_nen_left_deleted">Sisa ekstraksi dihapus, ruang kosong bertambah %1$s.</string>
     <string name="agvn_nc_nen_left_not_deleted">Sisanya belum terhapus semua. Aplikasi akan bertanya lagi saat dibuka berikutnya.</string>
+    <string name="agvn_nc_nen_busy">Aplikasi sedang mengekstrak atau memeriksa file lain. Tunggu sampai selesai, lalu ketuk lagi.</string>
+    <string name="agvn_nc_nen_keep_open">Anda boleh pindah ke aplikasi lain, proses ini tetap berjalan (lihat notifikasi). Jangan tutup AGVN Player dengan menggesernya.</string>
+    <string name="agvn_nc_nen_check_action">Periksa file game</string>
+    <string name="agvn_nc_nen_check_title">Memeriksa file %1$s</string>
+    <string name="agvn_nc_nen_check_progress">Memeriksa file %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_check_none_title">Belum bisa diperiksa</string>
+    <string name="agvn_nc_nen_check_none">Aplikasi membandingkan game dengan daftar asli di file \"%1$s\", tetapi file itu tidak ada di sebelah folder game.\n\nJika tempat Anda mengunduh game menyediakannya, unduh file itu, taruh di sebelah folder game, lalu periksa lagi.</string>
+    <string name="agvn_nc_nen_check_good_title">File game lengkap</string>
+    <string name="agvn_nc_nen_check_good">Semua %1$d file ada dan sama dengan aslinya. Jika game bermasalah, penyebabnya bukan file yang hilang atau rusak.</string>
+    <string name="agvn_nc_nen_check_bad_title">Ada file yang hilang atau berbeda</string>
+    <string name="agvn_nc_nen_check_missing">Hilang (%1$d):</string>
+    <string name="agvn_nc_nen_check_changed">Berbeda dari aslinya (%1$d):</string>
+    <string name="agvn_nc_nen_check_more">… dan %1$d file lagi</string>
+    <string name="agvn_nc_nen_check_advice">File pengaturan dan save memang berubah saat game dimainkan. Jika file lain, ekstrak lagi gamenya; jika masih ada yang hilang, unduh ulang file arsipnya.</string>
+    <string name="agvn_nc_nen_check_stopped">Pemeriksaan dihentikan.</string>
+    <string name="agvn_nc_nen_check_told_good">Pemeriksaan selesai: file %1$s lengkap dan sama dengan aslinya.</string>
+    <string name="agvn_nc_nen_check_told_bad">Pemeriksaan selesai: %1$s punya %2$d file yang hilang atau berbeda. Ketuk untuk membuka AGVN Player.</string>
 </resources>

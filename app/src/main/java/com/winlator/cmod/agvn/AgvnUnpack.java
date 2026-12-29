@@ -121,13 +121,34 @@ public final class AgvnUnpack {
         }
     }
 
+    private static AgvnArchiveReader open(AgvnArchiveKind.Volumes volumes, char[] key) throws AgvnUnpackException {
+        return volumes.type == AgvnArchiveKind.Type.ZIP ? new AgvnUnpackZip(volumes.first, key)
+                : new AgvnUnpack7z(volumes.parts.isEmpty() ? Collections.singletonList(volumes.first) : volumes.parts, key);
+    }
+
+    /**
+     * The size of all that is in an archive, by its own list, with none of it unpacked. 0 when that cannot be read
+     * (locked, damaged): unpacking it then says why.
+     */
+    static long contentBytes(AgvnArchiveKind.Volumes volumes, String password, File sevenZip, Listener listener) {
+        String key = AgvnArchiveNames.trimPassword(password);
+        if (volumes.type != AgvnArchiveKind.Type.ZIP && volumes.type != AgvnArchiveKind.Type.SEVEN_Z)
+            return AgvnUnpack7zz.contentBytes(sevenZip, volumes, key, listener);
+        try (AgvnArchiveReader reader = open(volumes, key != null ? key.toCharArray() : null)) {
+            long total = 0;
+            for (Item item : reader.items()) total += item.size;
+            return total;
+        } catch (AgvnUnpackException e) {
+            return 0;
+        }
+    }
+
     private static Result extractOnce(AgvnArchiveKind.Volumes volumes, String password, File gamesRoot, Listener listener,
                                       long freeBytes, boolean[] opened) throws AgvnUnpackException {
         char[] key = password != null ? password.toCharArray() : null;
         AgvnArchiveReader reader;
         try {
-            reader = volumes.type == AgvnArchiveKind.Type.ZIP ? new AgvnUnpackZip(volumes.first, key)
-                    : new AgvnUnpack7z(volumes.parts.isEmpty() ? Collections.singletonList(volumes.first) : volumes.parts, key);
+            reader = open(volumes, key);
             opened[0] = true;
         } catch (AgvnUnpackException e) {
             // the end of a ZIP or 7z lists its files: a set whose last part is not there cannot be opened

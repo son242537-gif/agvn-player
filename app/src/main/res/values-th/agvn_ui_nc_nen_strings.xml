@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left. -->
+<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left, checking a game's files. -->
 <resources>
     <string name="agvn_nc_nen_left_title">มีไฟล์ที่แตกค้างไว้</string>
     <string name="agvn_nc_nen_left_ask">ครั้งก่อนการแตกไฟล์ \"%1$s\" หยุดกลางคัน ส่วนที่ค้างอยู่ใช้พื้นที่ %2$s และเล่นไม่ได้\n\nจะแตกไฟล์ใหม่ หรือลบเพื่อเพิ่มพื้นที่ว่าง</string>
@@ -8,4 +8,21 @@
     <string name="agvn_nc_nen_left_delete">ลบ</string>
     <string name="agvn_nc_nen_left_deleted">ลบส่วนที่ค้างแล้ว ได้พื้นที่ว่างเพิ่ม %1$s</string>
     <string name="agvn_nc_nen_left_not_deleted">ยังลบส่วนที่ค้างได้ไม่หมด แอปจะถามอีกครั้งเมื่อเปิดครั้งหน้า</string>
+    <string name="agvn_nc_nen_busy">แอปกำลังแตกไฟล์หรือตรวจไฟล์อื่นอยู่ รอให้เสร็จแล้วกดอีกครั้ง</string>
+    <string name="agvn_nc_nen_keep_open">สลับไปใช้แอปอื่นได้ งานนี้ยังทำงานต่อ (ดูที่การแจ้งเตือน) อย่าปัดปิด AGVN Player</string>
+    <string name="agvn_nc_nen_check_action">ตรวจไฟล์เกม</string>
+    <string name="agvn_nc_nen_check_title">กำลังตรวจไฟล์ของ %1$s</string>
+    <string name="agvn_nc_nen_check_progress">กำลังตรวจไฟล์ของ %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_check_none_title">ยังตรวจไม่ได้</string>
+    <string name="agvn_nc_nen_check_none">แอปเทียบไฟล์เกมกับรายการต้นฉบับในไฟล์ \"%1$s\" แต่ไม่พบไฟล์นี้ข้างโฟลเดอร์เกม\n\nถ้าที่ที่คุณดาวน์โหลดเกมมีไฟล์นี้ ให้ดาวน์โหลดมาวางไว้ข้างโฟลเดอร์เกม แล้วตรวจอีกครั้ง</string>
+    <string name="agvn_nc_nen_check_good_title">ไฟล์เกมครบถ้วน</string>
+    <string name="agvn_nc_nen_check_good">ไฟล์ทั้ง %1$d ไฟล์ครบและตรงกับต้นฉบับ ถ้าเกมมีปัญหา สาเหตุไม่ใช่ไฟล์ขาดหรือเสีย</string>
+    <string name="agvn_nc_nen_check_bad_title">มีไฟล์ที่ขาดหรือไม่ตรงกับต้นฉบับ</string>
+    <string name="agvn_nc_nen_check_missing">ขาด %1$d ไฟล์:</string>
+    <string name="agvn_nc_nen_check_changed">ไม่ตรงกับต้นฉบับ %1$d ไฟล์:</string>
+    <string name="agvn_nc_nen_check_more">… และอีก %1$d ไฟล์</string>
+    <string name="agvn_nc_nen_check_advice">ไฟล์ตั้งค่าและเซฟเปลี่ยนระหว่างเล่นเป็นเรื่องปกติ ถ้าเป็นไฟล์อื่น ให้แตกไฟล์เกมใหม่ ถ้ายังขาดอยู่ ให้ดาวน์โหลดไฟล์บีบอัดใหม่</string>
+    <string name="agvn_nc_nen_check_stopped">หยุดตรวจแล้ว</string>
+    <string name="agvn_nc_nen_check_told_good">ตรวจเสร็จแล้ว ไฟล์ของ %1$s ครบและตรงกับต้นฉบับ</string>
+    <string name="agvn_nc_nen_check_told_bad">ตรวจเสร็จแล้ว %1$s มีไฟล์ที่ขาดหรือไม่ตรงกับต้นฉบับ %2$d ไฟล์ แตะเพื่อเปิด AGVN Player</string>
 </resources>

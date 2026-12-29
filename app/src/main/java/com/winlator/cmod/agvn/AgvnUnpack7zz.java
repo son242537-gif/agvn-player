@@ -106,6 +106,21 @@ final class AgvnUnpack7zz {
         }
     }
 
+    /** {@link AgvnUnpack#contentBytes} of a RAR or a TAR; 0 for a packed TAR too, whose list needs all of it unpacked. */
+    static long contentBytes(File program, AgvnArchiveKind.Volumes volumes, String password, AgvnUnpack.Listener listener) {
+        if (program == null || !program.isFile() || volumes.tarWrapped) return 0;
+        AtomicReference<List<Entry>> listed = new AtomicReference<>();
+        try {
+            AgvnUnpack7zzProcess.run(Arrays.asList(program.getAbsolutePath(), "l", "-slt", "-ba", "-sccUTF-8", "-p" + (password != null ? password : ""),
+                    "--", volumes.first.getAbsolutePath()), null, in -> listed.set(AgvnUnpack7zzList.parse(in)), null, null, listener);
+        } catch (IOException e) { // the program could not be started
+            return 0;
+        }
+        long total = 0;
+        if (listed.get() != null) for (Entry e : listed.get()) if (!e.link) total += e.size;
+        return total;
+    }
+
     /** The entries 7-Zip is to leave out, one stored path per line (it reads them as its -x list). */
     private static File skipList(List<String> skipped) throws IOException {
         File file = File.createTempFile("agvn-7zz-", ".txt");

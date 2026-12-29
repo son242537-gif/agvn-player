@@ -27,7 +27,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * Keeps "Thêm từ tệp nén" unpacking while the player is in another app: a foreground service with the notification
  * "Đang giải nén <tệp> · 42%" and "Hủy", and the phone's processor kept awake. The work itself stays where it was
  * ({@link AgvnUnpackDialog}'s thread); this only tells Android the app is busy. Without the notification permission the
- * service runs all the same, the phone just shows nothing. Tapping the notification returns to the app.
+ * service runs all the same, the phone just shows nothing. Tapping the notification returns to the app. Other long work
+ * on files ({@link AgvnFileWork}) uses it with a text of its own.
  */
 public final class AgvnUnpackService extends Service {
     private static final String ACTION_CANCEL = "com.winlator.cmod.agvn.UNPACK_CANCEL";
@@ -38,23 +39,30 @@ public final class AgvnUnpackService extends Service {
     /** An archive that takes longer than this has hung; the processor is let go. */
     private static final long AWAKE_MS = 3 * 60 * 60 * 1000L;
 
-    /** The running work's "Hủy"; null while nothing is unpacked. */
+    /** The running work's "Hủy", which also tells one piece of work from the next; null while nothing is unpacked. */
     private static volatile AtomicBoolean cancel;
     private static volatile String archiveName = "";
+    private static volatile int progressText = R.string.agvn_unpack_notif_progress;
     private static long drawnAt;
     /** The service once it is in the foreground: only then may it be stopped (Android ends an app that stops it earlier). */
     private static volatile AgvnUnpackService live;
     private PowerManager.WakeLock awake;
 
-    /** An archive is being unpacked, on the screen or behind it. */
+    /** An archive is being unpacked, or other work on files goes on: on the screen or behind it. */
     static boolean running() {
         return cancel != null;
     }
 
     /** Unpacking begins (called while the app is on screen). */
-    static synchronized void begin(Context context, String archive, AtomicBoolean cancelFlag) {
+    static void begin(Context context, String archive, AtomicBoolean cancelFlag) {
+        begin(context, R.string.agvn_unpack_notif_progress, archive, cancelFlag);
+    }
+
+    /** {@code text}: what the notification says is done, with the name and the percent. */
+    static synchronized void begin(Context context, int text, String archive, AtomicBoolean cancelFlag) {
         cancel = cancelFlag;
         archiveName = archive;
+        progressText = text;
         drawnAt = 0;
         try {
             NotificationManager manager = context.getSystemService(NotificationManager.class);
@@ -65,10 +73,10 @@ public final class AgvnUnpackService extends Service {
         }
     }
 
-    /** From the working thread, often. */
-    static synchronized void progress(Context context, int permille) {
+    /** From the working thread, often. {@code work}: the flag it began with. */
+    static synchronized void progress(Context context, AtomicBoolean work, int permille) {
         long now = SystemClock.uptimeMillis();
-        if (cancel == null || now - drawnAt < REDRAW_MS) return;
+        if (cancel != work || now - drawnAt < REDRAW_MS) return;
         drawnAt = now;
         try {
             NotificationManager manager = context.getSystemService(NotificationManager.class);
@@ -80,16 +88,18 @@ public final class AgvnUnpackService extends Service {
 
     /**
      * Unpacking ended. {@code result}: what to tell a player who is not looking at the app (null: nothing, the app
-     * is on screen or the player cancelled).
+     * is on screen or the player cancelled). {@code work}: the flag it began with; when the next piece of work has begun
+     * already and waits for this one (an archive opened from another app), the service stays for that.
      */
-    static synchronized void end(Context context, String result) {
-        cancel = null;
+    static synchronized void end(Context context, AtomicBoolean work, String result) {
+        boolean last = cancel == work;
+        if (last) cancel = null;
         try {
             // not yet up: it stops itself when it comes up and finds no work
-            if (live != null) context.stopService(new Intent(context, AgvnUnpackService.class));
+            if (last && live != null) context.stopService(new Intent(context, AgvnUnpackService.class));
             NotificationManager manager = context.getSystemService(NotificationManager.class);
             if (manager == null) return;
-            manager.cancel(PROGRESS_ID);
+            if (last) manager.cancel(PROGRESS_ID);
             if (result == null) return;
             channel(manager, context);
             manager.notify(RESULT_ID, new NotificationCompat.Builder(context, MainActivity.NOTIFICATION_CHANNEL_ID)
@@ -124,7 +134,7 @@ public final class AgvnUnpackService extends Service {
         return new NotificationCompat.Builder(context, MainActivity.NOTIFICATION_CHANNEL_ID)
                 .setSmallIcon(R.drawable.winlator_mark)
                 .setContentTitle(context.getString(R.string.app_name))
-                .setContentText(context.getString(R.string.agvn_unpack_notif_progress, archive, permille / 10))
+                .setContentText(context.getString(progressText, archive, permille / 10))
                 .setProgress(1000, permille, false)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .setOnlyAlertOnce(true)

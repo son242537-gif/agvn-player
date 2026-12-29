@@ -147,6 +147,9 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 3. Cài lại một bản DXVK, VKD3D hay Box64 đã có, rồi một tệp hỏng: app báo, không văng.
 4. Đang giải nén một tệp từ 2 GB trở lên thì buộc dừng app, rồi mở lại: "Có phần giải nén dở" kèm dung lượng. "Giải nén
    lại": ra đủ game. Làm lại rồi bấm "Xóa": máy trống thêm đúng chừng đó. Làm lại rồi bấm Back: lần mở sau không hỏi nữa.
+5. Game có tệp `.sha256` đi kèm: để tệp đó cạnh thư mục game. Chạm bìa game → "Nâng cao" → "Kiểm tra tệp của game": "Tệp của
+   game còn đủ". Xóa một tệp, sửa một tệp rồi kiểm lại: nêu đúng hai tệp đó. Đang kiểm mà sang app khác: có thông báo phần
+   trăm, rồi kết quả.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

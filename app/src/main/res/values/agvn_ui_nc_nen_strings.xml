@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left. -->
+<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left, checking a game's files. -->
 <resources>
     <string name="agvn_nc_nen_left_title">Có phần giải nén dở</string>
     <!-- %1$s: the game's folder; %2$s: a size -->
@@ -10,4 +10,26 @@
     <string name="agvn_nc_nen_left_delete">Xóa</string>
     <string name="agvn_nc_nen_left_deleted">Đã xóa phần dở, máy trống thêm %1$s.</string>
     <string name="agvn_nc_nen_left_not_deleted">Chưa xóa hết được phần dở. Lần sau mở app sẽ hỏi lại.</string>
+    <string name="agvn_nc_nen_busy">App đang bận giải nén hoặc kiểm tra tệp khác. Chờ xong rồi bấm lại.</string>
+    <string name="agvn_nc_nen_keep_open">Bạn có thể chuyển sang app khác, việc này vẫn chạy tiếp (xem ở thanh thông báo). Đừng vuốt tắt AGVN Player.</string>
+    <!-- a button on the game's page -->
+    <string name="agvn_nc_nen_check_action">Kiểm tra tệp của game</string>
+    <string name="agvn_nc_nen_check_title">Đang kiểm tra tệp của %1$s</string>
+    <!-- the notification: the game and the percent done -->
+    <string name="agvn_nc_nen_check_progress">Đang kiểm tra tệp của %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_check_none_title">Chưa kiểm tra được</string>
+    <!-- %1$s: the file with the list, "Game.sha256" -->
+    <string name="agvn_nc_nen_check_none">App so game với danh sách gốc trong tệp \"%1$s\", nhưng không thấy tệp này nằm cạnh thư mục game.\n\nNơi bạn tải game có tệp đó thì tải về, để cạnh thư mục game rồi kiểm tra lại.</string>
+    <string name="agvn_nc_nen_check_good_title">Tệp của game còn đủ</string>
+    <string name="agvn_nc_nen_check_good">Cả %1$d tệp đều đủ và đúng như bản gốc. Game lỗi thì không phải do thiếu hay hỏng tệp.</string>
+    <string name="agvn_nc_nen_check_bad_title">Có tệp thiếu hoặc khác bản gốc</string>
+    <!-- then the names of the files, one on a line -->
+    <string name="agvn_nc_nen_check_missing">Thiếu %1$d tệp:</string>
+    <string name="agvn_nc_nen_check_changed">Khác bản gốc %1$d tệp:</string>
+    <string name="agvn_nc_nen_check_more">… và %1$d tệp nữa</string>
+    <string name="agvn_nc_nen_check_advice">Tệp cài đặt và save tự đổi khi chơi là bình thường. Nếu là tệp khác, hãy giải nén lại game; vẫn thiếu thì tải lại tệp nén.</string>
+    <string name="agvn_nc_nen_check_stopped">Đã dừng kiểm tra.</string>
+    <!-- the notification when the player is in another app -->
+    <string name="agvn_nc_nen_check_told_good">Đã kiểm tra xong: tệp của %1$s đủ và đúng.</string>
+    <string name="agvn_nc_nen_check_told_bad">Đã kiểm tra xong: %1$s có %2$d tệp thiếu hoặc khác bản gốc. Chạm để mở AGVN Player.</string>
 </resources>

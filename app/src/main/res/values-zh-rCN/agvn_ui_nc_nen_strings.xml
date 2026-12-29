@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left. -->
+<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left, checking a game's files. -->
 <resources>
     <string name="agvn_nc_nen_left_title">有未完成的解压</string>
     <string name="agvn_nc_nen_left_ask">上次解压“%1$s”时中途停止了。留下的部分占用 %2$s，无法游玩。\n\n要重新解压，还是删除以释放空间？</string>
@@ -8,4 +8,21 @@
     <string name="agvn_nc_nen_left_delete">删除</string>
     <string name="agvn_nc_nen_left_deleted">已删除未完成的部分，释放了 %1$s。</string>
     <string name="agvn_nc_nen_left_not_deleted">未能全部删除。下次打开应用时会再次询问。</string>
+    <string name="agvn_nc_nen_busy">应用正在解压或检查其他文件。请等完成后再点。</string>
+    <string name="agvn_nc_nen_keep_open">可以切换到其他应用，这项工作会继续进行（见通知栏）。请不要划掉 AGVN Player。</string>
+    <string name="agvn_nc_nen_check_action">检查游戏文件</string>
+    <string name="agvn_nc_nen_check_title">正在检查 %1$s 的文件</string>
+    <string name="agvn_nc_nen_check_progress">正在检查 %1$s 的文件 · %2$d%%</string>
+    <string name="agvn_nc_nen_check_none_title">暂时无法检查</string>
+    <string name="agvn_nc_nen_check_none">应用要用文件“%1$s”中的原始清单来核对游戏，但它不在游戏文件夹旁边。\n\n如果下载游戏的地方有这个文件，请下载后放到游戏文件夹旁边，然后再检查一次。</string>
+    <string name="agvn_nc_nen_check_good_title">游戏文件完整</string>
+    <string name="agvn_nc_nen_check_good">全部 %1$d 个文件都在，并且与原版一致。如果游戏有问题，原因不是文件缺失或损坏。</string>
+    <string name="agvn_nc_nen_check_bad_title">有文件缺失或与原版不同</string>
+    <string name="agvn_nc_nen_check_missing">缺少 %1$d 个文件：</string>
+    <string name="agvn_nc_nen_check_changed">与原版不同的 %1$d 个文件：</string>
+    <string name="agvn_nc_nen_check_more">……还有 %1$d 个文件</string>
+    <string name="agvn_nc_nen_check_advice">设置文件和存档在游戏过程中会改变，这是正常的。如果是其他文件，请重新解压游戏；如果仍然缺少文件，请重新下载压缩包。</string>
+    <string name="agvn_nc_nen_check_stopped">已停止检查。</string>
+    <string name="agvn_nc_nen_check_told_good">检查完成：%1$s 的文件完整，与原版一致。</string>
+    <string name="agvn_nc_nen_check_told_bad">检查完成：%1$s 有 %2$d 个文件缺失或与原版不同。点按打开 AGVN Player。</string>
 </resources>

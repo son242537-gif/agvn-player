@@ -115,7 +115,7 @@ public final class AgvnUnpackDialog {
                 if (now - drawn < REDRAW_MS && doneBytes < totalBytes) return;
                 drawn = now;
                 int permille = totalBytes > 0 ? (int) (doneBytes * 1000 / totalBytes) : 1000;
-                AgvnUnpackService.progress(app, permille);
+                AgvnUnpackService.progress(app, cancel, permille);
                 main.post(() -> {
                     if (finished.get()) return;
                     bar.setIndeterminate(false);
@@ -167,7 +167,7 @@ public final class AgvnUnpackDialog {
                 finished.set(true);
                 boolean gone = a.isFinishing() || a.isDestroyed();
                 boolean watching = !gone && a.getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED);
-                AgvnUnpackService.end(app, watching ? null : AgvnUnpackPassword.notice(a, archive.getName(), failure));
+                AgvnUnpackService.end(app, cancel, watching ? null : AgvnUnpackPassword.notice(a, archive.getName(), failure));
                 if (gone) return; // the folder is in AGVN: "Thêm game" finds it
                 dialog.dismiss();
                 if (unpacked == null) failed(guessed ? null : password, failure);
