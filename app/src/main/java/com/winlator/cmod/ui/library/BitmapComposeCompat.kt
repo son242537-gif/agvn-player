@@ -1,7 +1,6 @@
 package com.winlator.cmod.ui.library
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -80,7 +79,6 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -103,6 +101,7 @@ import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
@@ -113,10 +112,8 @@ import com.winlator.cmod.agvn.AgvnLibrarySearchField
 import com.winlator.cmod.agvn.AgvnLibrarySort
 import com.winlator.cmod.agvn.AgvnLibrarySortMenu
 import com.winlator.cmod.agvn.AgvnRedDot
+import com.winlator.cmod.agvn.agvnArtwork
 import com.winlator.cmod.agvn.rememberAgvnUpdateDot
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import java.io.File
 
 internal fun Bitmap.asImageBitmap(): ImageBitmap = this.composeAsImageBitmap()
 
@@ -261,7 +258,7 @@ private fun LibraryRootBody(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 if (last != null) item(key = "agvn-continue", span = { GridItemSpan(maxLineSpan) }) {
-                    LibraryContinueCard(last, cb) { ArtworkCompat(userArtworkPath(last) ?: last.coverPath ?: last.bannerPath ?: last.iconPath, last.fallbackIcon, it) }
+                    LibraryContinueCard(last, cb) { ArtworkCompat(userArtworkPath(last) ?: last.coverPath ?: last.bannerPath ?: last.iconPath, last.fallbackIcon, it, 48.dp, 48.dp) }
                 }
                 items(visible, key = { it.id }) { item ->
                     if (grid) CoverArtworkCard(item, cb) else CompactArtworkCard(item, cb)
@@ -453,7 +450,8 @@ internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
             ArtworkCompat(
                 userArtworkPath(item) ?: item.bannerPath ?: item.coverPath ?: item.iconPath,
                 item.fallbackIcon,
-                Modifier.matchParentSize().alpha(.52f)
+                Modifier.matchParentSize().alpha(.52f),
+                220.dp, 92.dp // AGVN: under a shade, half as fine is as good
             )
             Box(
                 Modifier.matchParentSize().background(
@@ -471,7 +469,8 @@ internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
                 ArtworkCompat(
                     userArtworkPath(item) ?: item.coverPath ?: item.bannerPath ?: item.iconPath,
                     item.fallbackIcon,
-                    Modifier.size(68.dp).clip(RoundedCornerShape(11.dp))
+                    Modifier.size(68.dp).clip(RoundedCornerShape(11.dp)),
+                    68.dp, 68.dp
                 )
                 Spacer(Modifier.width(13.dp))
                 Column(Modifier.weight(1f)) {
@@ -510,7 +509,7 @@ internal fun CoverArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
         border = cardBorder(selection?.isPicked(item.shortcutPath) == true)
     ) {
         Box(Modifier.aspectRatio(.72f)) {
-            ArtworkCompat(userArtworkPath(item) ?: item.coverPath ?: item.bannerPath ?: item.iconPath, item.fallbackIcon, Modifier.fillMaxSize())
+            ArtworkCompat(userArtworkPath(item) ?: item.coverPath ?: item.bannerPath ?: item.iconPath, item.fallbackIcon, Modifier.fillMaxSize(), 240.dp, 334.dp)
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent, Color.Black.copy(.92f)))))
             Column(Modifier.align(Alignment.BottomStart).padding(start = 14.dp, end = 54.dp, bottom = 13.dp)) {
                 Text(item.name, color = Color.White, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -547,13 +546,9 @@ private fun userArtworkPath(item: LibraryItem): String? =
     item.iconPath?.takeIf { it.endsWith(".user.png", ignoreCase = true) }
 
 @Composable
-private fun ArtworkCompat(path: String?, fallback: Bitmap?, modifier: Modifier) {
-    val bitmap by produceState<Bitmap?>(fallback, path, fallback) {
-        value = withContext(Dispatchers.IO) {
-            path?.takeIf { File(it).isFile }?.let(BitmapFactory::decodeFile) ?: fallback
-        }
-    }
-    if (bitmap != null) Image(bitmap!!.asImageBitmap(), null, modifier, contentScale = ContentScale.Crop)
+private fun ArtworkCompat(path: String?, fallback: Bitmap?, modifier: Modifier, width: Dp, height: Dp) {
+    val bitmap = agvnArtwork(path, fallback, width, height)
+    if (bitmap != null) Image(bitmap.asImageBitmap(), null, modifier, contentScale = ContentScale.Crop)
     else Box(modifier.background(MaterialTheme.colorScheme.surfaceVariant))
 }
 

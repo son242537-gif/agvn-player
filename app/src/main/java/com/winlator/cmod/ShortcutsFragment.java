@@ -130,7 +130,8 @@ public class ShortcutsFragment extends Fragment {
         }
     }
 
-    private ContainerManager manager;
+    private com.winlator.cmod.agvn.AgvnLibraryLoad<Shortcut, LibraryItem> libraryLoad; // AGVN: off the screen's thread
+    private List<LibraryItem> libraryItems;
     private SharedPreferences preferences;
     private LibraryComposeController libraryController;
     private com.winlator.cmod.agvn.AgvnLibraryList libraryList; // AGVN: the search stays while a game's page lies over it
@@ -183,8 +184,6 @@ public class ShortcutsFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        manager = new ContainerManager(getContext());
-        loadShortcutsList();
         if (getActivity() != null && ((AppCompatActivity) getActivity()).getSupportActionBar() != null) {
             ((AppCompatActivity) getActivity()).getSupportActionBar().setTitle(R.string.library);
         }
@@ -193,9 +192,7 @@ public class ShortcutsFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        if (manager == null || libraryController == null) return;
-        manager = new ContainerManager(getContext()); // AGVN: with an environment made meanwhile, whose games were not shown
-        loadShortcutsList();
+        loadShortcutsList(); // AGVN: once: it was read when the view was made too
     }
 
     @Nullable
@@ -254,6 +251,9 @@ public class ShortcutsFragment extends Fragment {
                 }
         );
         libraryController = binding.getController();
+        Context context = requireContext();
+        libraryLoad = new com.winlator.cmod.agvn.AgvnLibraryLoad<>(() -> readShortcuts(context), games -> describe(context, games), this::showLibrary);
+        if (libraryItems != null) libraryController.setItems(libraryItems); // AGVN: back from a game's page, as it was left
         return binding.getView();
     }
 
@@ -472,18 +472,30 @@ public class ShortcutsFragment extends Fragment {
         return targetDir;
     }
 
+    /** Reads the library again; the list shows it a moment later (AgvnLibraryLoad). */
     public void loadShortcutsList() {
-        ArrayList<Shortcut> shortcuts = manager.loadShortcuts();
-        allShortcuts.clear();
-        if (shortcuts != null) {
-            shortcuts.removeIf(shortcut -> shortcut == null || shortcut.file == null || shortcut.file.getName().isEmpty());
-            Bitmap defaultIcon = BitmapFactory.decodeResource(getResources(), R.drawable.icon_wine);
-            for (Shortcut shortcut : shortcuts) {
-                if (shortcut.icon == null) shortcut.icon = defaultIcon;
-            }
-            allShortcuts.addAll(shortcuts);
+        if (libraryLoad != null) libraryLoad.games();
+    }
+
+    /** AGVN: not on the screen's thread; with an environment made meanwhile, whose games were not shown. */
+    private static List<Shortcut> readShortcuts(Context context) {
+        ArrayList<Shortcut> shortcuts = new ContainerManager(context).loadShortcuts();
+        shortcuts.removeIf(shortcut -> shortcut == null || shortcut.file == null || shortcut.file.getName().isEmpty());
+        Bitmap defaultIcon = BitmapFactory.decodeResource(context.getResources(), R.drawable.icon_wine);
+        for (Shortcut shortcut : shortcuts) {
+            if (shortcut.icon == null) shortcut.icon = defaultIcon;
         }
-        publishLibraryItems();
+        return shortcuts;
+    }
+
+    /** AGVN: {@code games} is null when only their pictures were looked for again. */
+    private void showLibrary(@Nullable List<Shortcut> games, List<LibraryItem> items) {
+        if (getContext() == null) return;
+        libraryItems = items;
+        libraryController.setItems(items);
+        if (games == null) return;
+        allShortcuts.clear();
+        allShortcuts.addAll(games);
         syncDynamicAppShortcuts();
     }
 
@@ -503,10 +515,9 @@ public class ShortcutsFragment extends Fragment {
         return null;
     }
 
-    private void publishLibraryItems() {
-        if (libraryController == null) return;
+    private List<LibraryItem> describe(Context context, List<Shortcut> games) { // AGVN: not on the screen's thread
         ArrayList<LibraryItem> items = new ArrayList<>();
-        for (Shortcut shortcut : allShortcuts) {
+        for (Shortcut shortcut : games) {
             String baseName = FileUtils.getBasename(shortcut.file.getPath());
             File userIcon = new File(getImagesDir(false), baseName + ".user.png");
             File autoIcon = new File(getImagesDir(false), baseName + ".png");
@@ -537,11 +548,11 @@ public class ShortcutsFragment extends Fragment {
                     "1".equals(shortcut.getExtra("favorite", "0")),
                     parseLastRunAt(shortcut),
                     shortcut.getExtra("uuid"),
-                    0,
+                    com.winlator.cmod.agvn.AgvnPlayTime.of(context, shortcut.getExtra("uuid"), shortcut.name).time,
                     com.winlator.cmod.agvn.AgvnLibrarySort.addedAt(shortcut)
             ));
         }
-        libraryController.setItems(items);
+        return items;
     }
 
     private long parseLastRunAt(Shortcut shortcut) {
@@ -851,7 +862,7 @@ public class ShortcutsFragment extends Fragment {
         return Bitmap.createBitmap(source, x, y, size, size);
     }
 
-    private Bitmap getLauncherShortcutBitmap(Shortcut shortcut, ShortcutManager shortcutManager) {
+    private Bitmap getLauncherShortcutBitmap(Context context, Shortcut shortcut, ShortcutManager shortcutManager) {
         String baseName = FileUtils.getBasename(shortcut.file.getPath());
         File userIconFile = new File(getImagesDir(false), baseName + ".user.png");
         File coverFile = new File(getImagesDir(true), baseName + ".png");
@@ -876,7 +887,7 @@ public class ShortcutsFragment extends Fragment {
             bitmap = BitmapFactory.decodeFile(autoIconFile.getPath());
         }
         if (bitmap == null) bitmap = shortcut.icon;
-        if (bitmap == null) bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.icon_wine);
+        if (bitmap == null) bitmap = BitmapFactory.decodeResource(context.getResources(), R.drawable.icon_wine);
         if (bitmap == null) return null;
 
         if (artwork) bitmap = centerCropSquare(bitmap);
@@ -892,7 +903,7 @@ public class ShortcutsFragment extends Fragment {
     }
 
     private void refreshArtworkAndLauncherShortcuts(Shortcut shortcut) {
-        publishLibraryItems();
+        libraryLoad.pictures();
         syncDynamicAppShortcuts();
 
         if (shortcut == null || shortcut.container == null) return;
@@ -902,11 +913,15 @@ public class ShortcutsFragment extends Fragment {
         ShortcutManager shortcutManager = getSystemService(requireContext(), ShortcutManager.class);
         if (shortcutManager == null) return;
 
-        Bitmap bitmap = getLauncherShortcutBitmap(shortcut, shortcutManager);
-        if (bitmap == null) return;
-
-        updateShortcutOnScreen(shortcut.name, shortcut.name, shortcut.container.id,
-                shortcut.file.getPath(), Icon.createWithBitmap(bitmap), uuid);
+        Activity activity = requireActivity();
+        DYNAMIC_SHORTCUT_EXECUTOR.execute(() -> { // AGVN: the pictures are read whole there, for every cover that is ready
+            Bitmap bitmap = getLauncherShortcutBitmap(activity, shortcut, shortcutManager);
+            if (bitmap == null) return;
+            activity.runOnUiThread(() -> {
+                if (isAdded()) updateShortcutOnScreen(shortcut.name, shortcut.name, shortcut.container.id,
+                        shortcut.file.getPath(), Icon.createWithBitmap(bitmap), uuid);
+            });
+        });
     }
 
     private ArrayList<DynamicShortcutEntry> snapshotDynamicShortcuts() {
@@ -1097,7 +1112,7 @@ public class ShortcutsFragment extends Fragment {
     private void addShortcutToScreen(Shortcut shortcut) {
         ShortcutManager shortcutManager = getSystemService(requireContext(), ShortcutManager.class);
         if (shortcutManager != null && shortcutManager.isRequestPinShortcutSupported()) {
-            Bitmap bmp = getLauncherShortcutBitmap(shortcut, shortcutManager);
+            Bitmap bmp = getLauncherShortcutBitmap(requireContext(), shortcut, shortcutManager);
             if (bmp == null) return;
 
             shortcutManager.requestPinShortcut(buildScreenShortCut(shortcut.name, shortcut.name, shortcut.container.id,

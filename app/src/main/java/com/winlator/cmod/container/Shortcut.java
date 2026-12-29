@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory;
 import android.os.Environment;
 import android.util.Log;
 
+import com.winlator.cmod.agvn.AgvnArtwork;
 import com.winlator.cmod.agvn.AgvnLibraryFile;
 import com.winlator.cmod.core.FileUtils;
 import com.winlator.cmod.core.KeyValueSet;
@@ -68,7 +69,7 @@ public class Shortcut {
                             if (!potentialIcon.exists()) potentialIcon = new File(iconDir, value+".ico");
 
                             if (potentialIcon.isFile()){
-                                icon = BitmapFactory.decodeFile(potentialIcon.getPath());
+                                icon = AgvnArtwork.icon(potentialIcon);
                                 iconFile = potentialIcon;
                                 break;
                             }
@@ -93,7 +94,7 @@ public class Shortcut {
             File customIcon = userIcon.isFile() ? userIcon : new File(customIconsDir, baseName + ".png");
 
             if (customIcon.isFile()) {
-                Bitmap customBitmap = BitmapFactory.decodeFile(customIcon.getAbsolutePath());
+                Bitmap customBitmap = AgvnArtwork.icon(customIcon); // AGVN: a cover of the player's was held whole for every game
                 if (customBitmap != null) {
                     icon = customBitmap;
                     iconFile = customIcon;

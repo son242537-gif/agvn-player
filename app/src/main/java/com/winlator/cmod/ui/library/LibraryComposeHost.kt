@@ -2,8 +2,6 @@ package com.winlator.cmod.ui.library
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.os.Handler
-import android.os.Looper
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.MutableState
@@ -14,11 +12,9 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnLibraryList
-import com.winlator.cmod.agvn.AgvnPlayTime
 import com.winlator.cmod.ui.LibraryToolbarActions
 import com.winlator.cmod.ui.applyAppFullscreen
 import com.winlator.cmod.ui.theme.WinZTheme
-import java.util.concurrent.atomic.AtomicInteger
 
 @Immutable
 data class LibraryItem(
@@ -53,27 +49,14 @@ interface LibraryCallbacks {
 
 class LibraryComposeController internal constructor(
     private val context: Context,
-    private val items: MutableState<List<LibraryItem>>,
+    private val items: MutableState<List<LibraryItem>?>,
     private val grid: MutableState<Boolean>,
     private val list: AgvnLibraryList,
     private val selectedShortcutPath: MutableState<String?>
 ) {
     private val statePreferences = context.getSharedPreferences("library_compose_state", Context.MODE_PRIVATE)
-    private val metadataGeneration = AtomicInteger(0)
-    private val mainHandler = Handler(Looper.getMainLooper())
 
-    fun setItems(value: List<LibraryItem>) {
-        val known = items.value.associate { it.id to it.playTime }
-        val snapshot = value.map { it.copy(playTime = known[it.id] ?: 0) }
-        items.value = snapshot
-        val generation = metadataGeneration.incrementAndGet()
-        Thread {
-            val resolved = snapshot.map { it.copy(playTime = AgvnPlayTime.of(context, it.uuid, it.name).time) }
-            mainHandler.post {
-                if (metadataGeneration.get() == generation) items.value = resolved
-            }
-        }.start()
-    }
+    fun setItems(value: List<LibraryItem>) { items.value = value }
 
     fun setGridView(value: Boolean) { grid.value = value }
     /** AGVN: the magnifier on the bar opens the search field and closes it. */
@@ -122,7 +105,7 @@ object LibraryComposeHost {
         applyAppFullscreen(activity)
         activity?.let(LibraryToolbarActions::install)
 
-        val items = mutableStateOf<List<LibraryItem>>(emptyList())
+        val items = mutableStateOf<List<LibraryItem>?>(null) // AGVN: null: not read yet
         val grid = mutableStateOf(initialGridView)
         val selectedShortcutPath = mutableStateOf(
             context.getSharedPreferences("library_compose_state", Context.MODE_PRIVATE)
