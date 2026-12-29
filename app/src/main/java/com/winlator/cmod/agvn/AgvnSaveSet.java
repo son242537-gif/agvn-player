@@ -109,7 +109,7 @@ final class AgvnSaveSet {
             String name = rel + f.getName();
             if (Files.isSymbolicLink(f.toPath())) continue;
             if (f.isDirectory()) {
-                if (!AgvnSaveNoise.folder(f.getName())) mayBe(f, name + "/", owners);
+                if (!AgvnSaveNoise.folder(f)) mayBe(f, name + "/", owners);
             } else if (!AgvnSaveNoise.file(f.getName()) && AgvnSaveBackups.mayBeSave(name)
                     && !GameSaveManager.isIdentityPath(name) && owners.whose(name) >= 0) {
                 add(f, AgvnSavePutBack.PROFILE + name);

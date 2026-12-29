@@ -110,6 +110,24 @@ public class AgvnSaveKeeperTest {
         assertEquals(2, over(Collections.emptyList(), KEY));
     }
 
+    /** Unity counts its starts in a folder among the saves: played without saving, the copies of the real saves were pushed out. */
+    @Test
+    public void whatUnityCountsAtEveryStartIsNoSave() throws Exception {
+        String rel = IN_PROFILE[0];
+        List<AgvnSaveLocations.Location> places = Collections.singletonList(
+                new AgvnSaveLocations.Location(new File(profile, rel), "profile/" + rel, null));
+        File counted = new File(profile, rel + "/Unity/1f2e/Analytics/values");
+        saves(counted, "start 0");
+        assertEquals("nothing saved yet", 0, over(places, null));
+        saves(new File(profile, rel + "/1.sav"), "10%");
+        for (int i = 1; i < 5; i++) {
+            saves(counted, "start " + i);
+            assertEquals("start " + i, 1, over(places, null));
+        }
+        saves(new File(profile, rel + "/Analytics/1.sav"), "a folder the game calls so");
+        assertEquals(2, over(places, null));
+    }
+
     /** A backup of the app as it was: "Sao lưu ngay", the one made as a game closed, both without times of their own. */
     @Test
     public void whatAnOldBackupHasIsNotCopiedAgain() throws Exception {

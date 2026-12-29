@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import java.io.File;
 import java.util.regex.Pattern;
 
 /**
@@ -18,8 +19,11 @@ final class AgvnSaveNoise {
 
     private AgvnSaveNoise() {}
 
-    static boolean folder(String name) {
-        return FOLDER.matcher(name).matches();
+    /** Also Unity/&lt;id&gt;/Analytics, which Unity writes among a game's saves; a folder a game itself calls so is no noise. */
+    static boolean folder(File dir) {
+        if (FOLDER.matcher(dir.getName()).matches()) return true;
+        File id = dir.getName().equals("Analytics") ? dir.getParentFile() : null;
+        return id != null && id.getParentFile() != null && id.getParentFile().getName().equals("Unity");
     }
 
     static boolean file(String name) {

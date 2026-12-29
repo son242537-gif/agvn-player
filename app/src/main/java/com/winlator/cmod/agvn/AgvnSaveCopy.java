@@ -58,7 +58,7 @@ public class AgvnSaveCopy implements AutoCloseable {
         for (File f : files) {
             if (Files.isSymbolicLink(f.toPath()) || f.getName().endsWith(PART)) continue;
             if (f.isDirectory()) {
-                if (place.files == null && !AgvnSaveNoise.folder(f.getName())) list(place, f, out);
+                if (place.files == null && !AgvnSaveNoise.folder(f)) list(place, f, out);
             } else if (place.takes(f.getName())) {
                 out.add(f);
             }

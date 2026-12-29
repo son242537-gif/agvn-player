@@ -140,7 +140,7 @@ final class AgvnSaveSpots {
             String name = f.getName();
             if (looked[0]++ > LOOKED_AT || Files.isSymbolicLink(f.toPath())) continue;
             if (f.isDirectory()) {
-                if (!AgvnSaveNoise.folder(name)) walk(f, rel + name + "/", since, looked, out);
+                if (!AgvnSaveNoise.folder(f)) walk(f, rel + name + "/", since, looked, out);
             } else if (f.lastModified() >= since && f.length() > 0 && !AgvnSaveNoise.file(name) && !NOT_A_SAVE.matcher(name).matches()
                     && !name.endsWith(AgvnSaveCopy.PART) && name.indexOf('*') < 0 && name.indexOf('|') < 0) {
                 out.add(rel + name);
