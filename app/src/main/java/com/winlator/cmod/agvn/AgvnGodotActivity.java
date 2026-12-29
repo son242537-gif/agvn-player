@@ -100,7 +100,8 @@ public class AgvnGodotActivity extends GodotActivity {
         touchY = event.getY(event.getActionIndex());
         if (tools != null) {
             touchX = tools.zoom.x(touchX);
-            touchY = tools.zoom.y(touchY) - tools.upright.top();
+            touchY = tools.zoom.y(touchY);
+            if (tools.upright != null) touchY -= tools.upright.top();
         }
         return super.dispatchTouchEvent(event);
     }
@@ -108,7 +109,8 @@ public class AgvnGodotActivity extends GodotActivity {
     /** Godot asks for the orientation of the game's project as it starts: "Xoay dọc" ({@link AgvnUpright}) goes before it. */
     @Override
     public void setRequestedOrientation(int wanted) {
-        super.setRequestedOrientation(tools != null && tools.upright.on() ? AgvnUpright.ORIENTATION : wanted);
+        boolean upright = tools != null && tools.upright != null && tools.upright.on();
+        super.setRequestedOrientation(upright ? AgvnUpright.ORIENTATION : wanted);
     }
 
     /** "Chạy bằng Windows": the shortcut remembers Wine and the game starts there; this process ends. */
