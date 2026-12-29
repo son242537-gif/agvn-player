@@ -5863,8 +5863,8 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - pool của winegstreamer: `padded dimension 1280-720`, `plane 0/1 stride 1280`, NV12, 1382400 byte;
   - Wine trả cho game **bộ đệm thường** 1382400 byte (`Read 1382400 bytes`; `memory_buffer_QueryInterface Unsupported
     {33ae5ea6…}` 111 lần, mỗi khung một lần): game không nhận texture từ Wine mà tự chép bộ đệm này lên texture của nó;
-  - trước khung đầu, game xin 3110400 byte (1920x1080 NV12) 113 lần (`Cannot read 3110400 bytes`), rồi mới đọc khung
-    1280x720: kiểu khai báo ban đầu là 1920x1080, đổi sang 1280x720 khi có khung.
+  - game đưa một bộ đệm 3110400 byte (cỡ 1920x1080 NV12) ở **mỗi khung**, suốt cả phim, và nhận về 1382400 byte: dòng
+    `Cannot read 3110400 bytes` xen kẽ từng khung với `Read 1382400 bytes` (113 và 109 lần), không phải chỉ lúc mở phim.
   Vậy sọc sinh ra **sau** Wine: ở bước Unreal chép bộ đệm lên texture chia sẻ, ở DXVK, hoặc ở Turnip. Giả thuyết còn
   lại: (a) đọc khi đang ghi dở vì texture chia sẻ không có khoá (hợp với "cảnh tĩnh không sọc"); (b) bước dòng 1472 là
   của ảnh trên Turnip (ảnh map trực tiếp). Phép thử không cần dựng lại gì: đặt `TU_DEBUG=sysmem`, rồi `TU_DEBUG=flushall`
@@ -5898,6 +5898,69 @@ với `TypeError: mCrypto.scryptSync is not a function`.
 - **0.1.136 (bản thử):** game có Electra được mời "Chạy bằng Wine mới (Proton 10)" (`AgvnWine10Fix.make`), đứng đầu
   mục "Hình có đốm đen, mảng đen, sọc hoặc sai màu"; trước đó game Unreal không có đường nào sang Proton 10. Chưa ai
   thấy nó hết sọc: khoá không tạo được là do Turnip, nên có thể vẫn như cũ. Không giúp thì gỡ lời mời này.
+- **Nguyên nhân sọc: chính việc bỏ khoá của 0.1.128 (đọc mã DXVK và đo trên PC 29/12/2026, chưa thử trên máy).** Ở DXVK
+  2.3.1, hàm nhả khoá (`ReleaseSync`, `src/d3d11/d3d11_resource.cpp`) làm hai việc: chờ GPU ghi xong texture, rồi nhả
+  khoá. Không có phần mở rộng thì hàm trả về ngay ở dòng đầu, **bỏ luôn việc chờ**, nên device vẽ đọc khung còn đang
+  ghi dở. Cảnh tĩnh không thấy gì vì phần chưa ghi còn giữ khung trước, giống hệt; cảnh đổi nhiều thì đầy sọc. Các phép
+  thử ở trên (UBWC, GMEM, flushall, loại bộ nhớ, TSO) không đụng tới thứ tự giữa hai device nên không đổi gì. DXVK 2.7.1
+  viết y như vậy.
+  - **Đo trên PC** (RTX 5060 Ti, đúng `d3d11.dll` x64 trong app, hai device trong một tiến trình, mỗi khung một texture
+    chia sẻ mới, 500 khung mỗi lượt): bỏ khoá như 0.1.128 thì sai 0 đến 9 khung khi GPU rảnh và **cả 500 khung khi GPU
+    bận**. Có chờ thì không sai khung nào ở mọi lượt; `ReleaseSync` mất 0,8-1 ms, GPU bận thì 7-8 ms. Đo lại:
+    `python scripts/agvn/dxvk/shared-texture-test.py "zig c++ -target x86_64-windows-gnu"`.
+  - **Sửa:** vẫn bỏ khoá như cũ, và đổi thêm hai chỗ trong mã máy của `ReleaseSync` để nó vẫn chờ GPU
+    (`AgvnDxvkKeyedMutex.WAIT`, cho hai bản 64-bit của DXVK 2.3.1 trong app; bản DXVK khác thì chỉ đổi tên phần mở rộng
+    như cũ). Vẫn chỉ game Electra trên Turnip; lần mở của game khác trả `d3d11.dll` về đúng như gốc. Bản arm64ec mới
+    kiểm bằng cách đọc mã máy, PC không chạy được nó. Thay gói DXVK 2.3.1 trong app thì `test_dxvk_wait.py` báo hỏng.
+  - `su-kien.txt` ghi thêm ", chờ GPU ghi xong từng khung phim". Ghi "không chờ GPU ghi xong khung phim" là chỉ đổi được
+    tên, "DXVK giữ nguyên" là không đổi gì. Nhật ký của DXVK vẫn có `AcquireSync: Not supported`, đó là đúng.
+  - **Quay về cách cũ, để so sánh:** đặt `AGVN_MOVIE_WAIT=0` trong biến môi trường của game.
+- **Nhật ký nêu thẳng bộ giải mã và kiểu ảnh (29/12/2026, `AgvnMovieFacts`):** với "Bật debug Wine", mỗi loại phim có
+  một dòng trong `su-kien.txt`, vào lúc khung đầu tới game: "Phim trong game: avdec_h264 giải mã ra I420 1280x720, game
+  nhận NV12 1280x720, 1382400 byte mỗi khung (dòng 1280 byte, không đệm)". Mức ghi của lượt chơi Electra giảm còn
+  `GST_DEBUG=2,WINE:4,libav:4,videodecoder:5`: mức của 0.1.131 ghi 90 dòng mỗi khung (2 MB trong 5 giây), và phần giữa
+  bị cắt bỏ là đúng đoạn mở phim. `avdec_…` là giải mã bằng CPU.
+- **Thử máy (POCO, Turnip, đúng game đã báo):**
+  1. Mở game tới phim. `su-kien.txt` có "chờ GPU ghi xong từng khung phim"; phim hết sọc, tiếng khớp hình. Ghi FPS.
+  2. Đặt `AGVN_MOVIE_WAIT=0`, xem lại đúng phim đó: sọc phải trở lại. Ghi FPS. Xong thì bỏ biến này.
+  3. Đổi DXVK của game sang `2.3.1-arm64ec-gplasync`, làm lại bước 1.
+  4. Hết sọc: xoá phiếu dưới đây và gỡ lời mời Proton 10 của 0.1.136 (`AgvnWine10Fix.make`). Còn sọc: làm phiếu.
+- **Phiếu so sánh với app gốc (chỉ làm khi bước 1 còn sọc; hai app cài cạnh nhau được, tên gói khác nhau).** Cùng máy,
+  cùng thư mục game, cùng một phim. Cột giữa là số đã biết; cột phải ghi ở máy.
+
+  | Thứ | AGVN Player, còn sọc (0.1.133, 13/12/2026) | App gốc 4.1 khi chưa chỉnh gì (đọc mã `b8048ac8`) | App gốc trên máy |
+  | --- | --- | --- | --- |
+  | Bản app | 0.1.133 | 4.1, `versionCode` 20, `com.winlator.cmod` | |
+  | Wine của container | `proton-9.0-arm64ec` | `proton-9.0-arm64ec`; cài thêm được 9.0 x86_64, 10.0-5 (cả hai loại), 11.0-1 | |
+  | Giả lập CPU | FEXCore 2601 | FEXCore 2601, kiểu INTERMEDIATE (Wine x86_64: Box64 0.4.2, COMPATIBILITY) | |
+  | DXVK | 2.3.1 (x64), bỏ khoá | 2.3.1, cùng tệp, nguyên gốc | |
+  | Driver | Turnip 26.2.0 (System bị ẩn trên Adreno 8xx) | Turnip 26.2.0, cùng tệp; chọn được System | |
+  | Lớp Wrapper | `wrapper.tzst` của app (commit `453afbbd`) | `wrapper.tzst` gốc | |
+  | Vulkan, cách hiện hình, loại tài nguyên | 1.3.352, mailbox, auto | 1.3, mailbox, auto | |
+  | `TU_DEBUG` | không đặt | `noconform,sysmem` | |
+  | Biến khác | `WINEESYNC=1`, `WINE_FAST_YIELD=1` | `WINEESYNC=1` | |
+  | `system32/drivers/sharedgpures.sys` | có (app chép vào) | có ở container x86_64, **không có** ở container arm64ec | |
+  | DXGI device manager | có | có (`WINE_DO_NOT_CREATE_DXGI_DEVICE_MANAGER` chưa đặt) | |
+  | `Engine.ini`, `UseOldOutputPath` | 0 | không ghi | |
+  | Giới hạn FPS | 30 | không | |
+  | Bộ giải mã, ảnh nó cho, ảnh game nhận | `avdec_h264`, I420 1280x720, NV12 1280x720 | | |
+  | Phim có hình không, có sọc không, FPS | có hình, có sọc | | |
+
+  - **Nhật ký của app gốc:** trong Settings bật Wine debug (kênh `warn,err,fixme` có sẵn); thêm vào biến môi trường của
+    game `GST_DEBUG=2,WINE:4,libav:4,videodecoder:5`; xem phim 10 giây rồi thoát. Tệp ở
+    `/storage/emulated/0/Winlator/logs/`, tên là tên file exe viết thường kèm ngày giờ.
+  - **Tìm trong cả hai nhật ký:** `DXVK: v`, `Created element <`, `setting caps video/x-raw`, `output caps video/x-raw`,
+    `read_transform_output_video`, `KEYEDMUTEX: not supported`, `AcquireSync: Not supported`, `create_keyed_mutex`,
+    `import_keyed_mutex`, `create_gpu_resource`, `sharedgpures.sys`.
+  - **Đọc kết quả:** app gốc không báo lỗi ở `create_keyed_mutex` và cũng không có `KEYEDMUTEX: not supported` thì khoá
+    của nó chạy thật: tìm ở driver và Wine. Có `KEYEDMUTEX: not supported` mà phim vẫn đúng thì phim của nó không đi qua
+    texture chia sẻ, hoặc bản DXVK của nó vẫn chờ: so bản DXVK và dòng `create_gpu_resource`. Hai nghi ngờ đầu tiên là
+    container x86_64 và driver System.
+  - **Rồi đổi trong AGVN Player, mỗi lượt một thứ,** theo thứ tự: Wine (các bản trên có đủ trong Cài đặt → "Nâng cao
+    (cho người rành)" → "Tải thêm Wine / Proton / DXVK / driver"), DXVK, driver, biến môi trường, giả lập CPU. Hết sọc ở
+    lượt nào thì dừng và ghi lại lượt đó. Đã thử, không cần lặp lại: `TU_DEBUG` noubwc, sysmem, flushall; loại tài
+    nguyên opaque; TSO của FEX; kiểu CPU ổn định hơn; `UseOldOutputPath` 0 và 1; DXVK 3.2.1-arm64ec (Proton 9: văng).
+- **Test:** `AgvnDxvkKeyedMutexTest`, `AgvnMovieFactsTest`, `AgvnElectraTest`, `tools/agvn/tests/test_dxvk_wait.py`.
 
 ## Wolf RPG nạp 1,5-3 phút màn đen; app gọi là "Màn hình game vẫn đen" và "đứng hình" (bản 0.1.124)
 

@@ -52,7 +52,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     leegao/bcn_layer (https://github.com/leegao/bcn_layer, commit `68b7292f`): MIT, Copyright (c) 2025 Pipetto-crypto,
     bộ nén ASTC Copyright (c) 2026 Lee Gao. Hai bảng chia khối của BC6H và BC7 (`subsets.glsl`) lấy từ bộ giải của Granite
     trong kho đó: MIT, Copyright (c) 2020-2024 Hans-Kristian Arntzen.
-  - DXVK, D8VK, dxwrapper: zlib. DXVK-Sarek (phần tải thêm, `github.com/pythonlover02/DXVK-Sarek`): zlib.
+  - DXVK, D8VK, dxwrapper: zlib. DXVK-Sarek (phần tải thêm, `github.com/pythonlover02/DXVK-Sarek`): zlib. Với game
+    Unreal phát phim bằng Electra, app đổi vài byte trong bản `d3d11.dll` của DXVK ở container (`AgvnDxvkKeyedMutex`).
   - Box64, FEX, Mesa, cnc-ddraw: MIT.
   - libadrenotools và liblinkernsbypass: BSD-2-Clause. Bản vá cho Android 17 (trong `app/src/main/cpp/agvn/adrenotools.cmake`)
     là của Henrik Rydgård: https://github.com/bylaws/liblinkernsbypass/pull/6 (commit `6b345182`) và

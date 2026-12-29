@@ -4,6 +4,7 @@ package com.winlator.cmod.agvn;
 import android.util.Log;
 
 import com.winlator.cmod.container.Shortcut;
+import com.winlator.cmod.core.EnvVars;
 import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.BufferedInputStream;
@@ -61,7 +62,9 @@ public final class AgvnElectra {
     static final String EXTRA_REFUSED = "agvnElectraRefused";
     private static volatile String note;
     private static volatile boolean driverLog;
-    private static volatile boolean noLock;
+    private static volatile boolean noLock, waits;
+    /** A variable of the game's: "0" has DXVK hand a movie frame over before the GPU has written it, to compare. */
+    static final String WAIT = "AGVN_MOVIE_WAIT";
 
     /**
      * Pure: the Engine.ini lines. {@code old} false: UE's own way since 5.4, written as "0" over what an earlier
@@ -87,6 +90,7 @@ public final class AgvnElectra {
         note = null;
         driverLog = false;
         noLock = false;
+        waits = false;
         try {
             if (s == null || !seen(s)) return false;
             StringBuilder said = new StringBuilder("Game Unreal phát phim bằng Electra Player: có DXGI device manager");
@@ -114,7 +118,9 @@ public final class AgvnElectra {
             String left = driverConfig == null ? "" : value(driverConfig.get(AgvnGpuAlloc.KEY));
             if (turnip && shared && !AgvnGpuAlloc.hidden(left)) { // the memory is shared; the lock cannot be made
                 noLock = true;
-                said.append(", DXVK không dùng khoá của texture chia sẻ");
+                EnvVars env = new EnvVars(s.container.getEnvVars());
+                env.putAll(s.getExtra("envVars"));
+                waits = !"0".equals(env.get(WAIT));
             }
             File gameDir = new File(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR));
             File exe = AgvnEngineLogs.exe(s);
@@ -144,13 +150,18 @@ public final class AgvnElectra {
         return noLock;
     }
 
+    /** After {@link #prepare}: true when DXVK is to wait until the GPU has written each frame, lock or no lock. */
+    static boolean waits() {
+        return waits;
+    }
+
     /**
-     * GST_DEBUG for a start that shares the movie's texture without a lock, with "ghi log Wine chi tiết" on: how the
-     * decoder lays each frame out (row length, padding) and whether Wine copies it or hands its own memory over.
-     * The lines across the picture are left with Unreal's own output too (0.1.130, 11/12/2026), and their place
-     * (192 bytes further each row) says a copy below Unreal uses another row length; no log so far names it.
+     * GST_DEBUG for a start that shares the movie's texture without a lock, with "ghi log Wine chi tiết" on: which
+     * decoder runs, what it gives and what the game gets ({@link AgvnMovieFacts}). It wrote every step of every frame
+     * to find the stripes (0.1.131), 90 lines a frame: the decoding was clean, and the log was cut in the middle, with
+     * the lines that name the decoder and the format in the part left out.
      */
-    public static final String DECODER_LOG = "2,WINE:7,libav:6,videodecoder:6,videopool:6,video-info:6";
+    public static final String DECODER_LOG = "2,WINE:4,libav:4,videodecoder:5";
 
     /** After {@link #prepare}: true when this start has the driver's layer write all it does (WRAPPER_LOG_LEVEL). */
     public static boolean driverLog() {
@@ -229,8 +240,8 @@ public final class AgvnElectra {
 
     /** The line for the session's events, once; null when the game has no Electra. */
     static String takeNote() {
-        String n = note;
+        String n = note, dll = AgvnDxvkKeyedMutex.takeNote();
         note = null;
-        return n;
+        return n == null ? null : n + dll;
     }
 }
