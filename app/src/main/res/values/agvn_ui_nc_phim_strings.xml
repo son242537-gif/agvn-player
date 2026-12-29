@@ -65,4 +65,6 @@
     <string name="agvn_nc_shot_where_note">Thư viện ảnh: thấy ngay trong ứng dụng Ảnh, nhưng ai mở Thư viện ảnh trên máy này cũng thấy.\n\nThư mục của app: Thư viện ảnh không hiện. Bạn xem bằng ứng dụng quản lý tệp, trong thư mục AGVN-Player.\n\nSau này muốn đổi thì nhấn giữ \"%1$s\" trong menu.</string>
     <string name="agvn_nc_shot_gallery">Thư viện ảnh</string>
     <string name="agvn_nc_shot_folder">Thư mục của app</string>
+    <string name="agvn_nc_zoom">Phóng to bằng hai ngón</string>
+    <string name="agvn_nc_zoom_on">Chụm hai ngón để phóng to, kéo một ngón để dời hình. Giữ yên rồi mới kéo là kéo trong game.</string>
 </resources>

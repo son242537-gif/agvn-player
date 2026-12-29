@@ -64,9 +64,19 @@ Anh Sơn quyết định ngày 02/10/2026:
     trái. HUD về lại góc trên bên trái.
   - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, "Bấm gì ở game này", "Mở cheat" (game
     có cheat của nhóm), hiện phím ảo, độ mờ phím, "Rung khi chạm màn hình" (chung một công tắc với game Windows,
-    `AgvnKeyVibration`), sửa phím, tốc độ tua (game RPG Maker), HUD, "Chụp ảnh game", "Quay video", "Gửi nhật ký",
-    "Chạy bằng Windows" (nếu có `.exe`), thoát game. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có
-    của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Cài đặt của game (tiếng Anh)" (RPG Maker 2000/2003, đợt 5).
+    `AgvnKeyVibration`), sửa phím, tốc độ tua (game RPG Maker), "Phóng to bằng hai ngón", HUD, "Chụp ảnh game", "Quay
+    video", "Gửi nhật ký", "Chạy bằng Windows" (nếu có `.exe`), thoát game. Từ 29/12/2026, dưới "Bàn phím" có thêm cài
+    đặt sẵn có của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Cài đặt của game (tiếng Anh)" (RPG Maker 2000/2003, đợt 5).
+  - **"Phóng to bằng hai ngón"** (sau bản 0.1.148, cả ở menu bên của game Windows, dưới "Kính lúp"; `AgvnZoomView`,
+    `AgvnZoom`): để đọc chữ nhỏ của game PC. Mỗi lần mở game là tắt.
+    - Chụm hai ngón để phóng tới 4 lần, hai ngón hoặc một ngón trượt thì dời hình. Chạm trúng đúng chỗ đang thấy. Ngón nằm
+      yên 0,3 giây rồi mới trượt thì là kéo trong game.
+    - Hình là khung nhìn mà game vẽ lên, phóng to bằng cách của Android, nên engine nào và bộ vẽ nào (cả DisplayX) cũng dùng
+      được mà không phải sửa. Phím ảo, thanh trên cùng, HUD giữ nguyên cỡ.
+    - Lúc bật, ngón đầu tiên phải đợi xem có ngón thứ hai không (0,1 giây khi hình chưa phóng), nên game không nhận nhầm một
+      cú bấm mỗi khi chụm. Chạm nhanh hai ngón vẫn là chuột phải; lăn chuột bằng hai ngón thì tắt mục này mới có.
+    - Game Windows để "Bàn di chuột": lúc bật thì chạm đâu bấm đó, vì con trỏ có thể nằm ngoài phần đang thấy.
+    - Chưa có ở KiriKiri (màn chơi đó không có menu của app).
   - **"Chụp ảnh game"** (sau bản 0.1.148, cả ở menu bên của game Windows; `AgvnShot`): lưu riêng hình của game, không có
     phím ảo, thanh trên cùng, HUD và viền đen. Lần đầu app hỏi lưu vào Thư viện ảnh (`Pictures/AGVN-Player`) hay thư mục
     của app (`AGVN-Player/screenshots`, Thư viện ảnh không thấy); nhấn giữ mục này để chọn lại. Chưa có ở KiriKiri (màn
@@ -398,6 +408,9 @@ Anh Sơn chốt ngày 02/10/2026:
       - nút Quay lại mở menu bên trái; thử từng mục; HUD hiện RAM, pin, nhiệt độ (FPS ở game MV);
       - "Chụp ảnh game", cả ở một game Windows: lần đầu hỏi nơi lưu; ảnh chỉ có hình game, không có phím, thanh trên cùng,
         HUD; chọn "Thư mục của app" thì Thư viện ảnh không thấy ảnh đó;
+      - "Phóng to bằng hai ngón", cả ở một game Windows (thử cả bộ vẽ DisplayX): chụm phóng to được và game không nhận cú
+        bấm nào, chạm nút nhỏ trúng nút đó, một ngón trượt dời hình tới mép là dừng, giữ yên rồi trượt thì kéo trong game;
+        tắt đi thì hình về như cũ;
       - game MV và game RPG Maker 2000/2003: lúc nhân vật hay quái đang đi thì mở menu, hình đứng yên (không đen), nhạc
         ngừng; bấm Home rồi quay lại lúc menu còn mở, game vẫn đứng; đóng menu thì chạy tiếp, nhạc trở lại. ✎ sửa phím
         cũng vậy, tới lúc bấm "Xong".

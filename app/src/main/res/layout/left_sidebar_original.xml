@@ -472,6 +472,18 @@
                         android:textSize="15sp" />
                 </LinearLayout>
                 <Switch
+                    android:id="@+id/SWZoom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/sidebar_card"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="@string/agvn_nc_zoom"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
+                <Switch
                     android:id="@+id/BTItemSoftStretch"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"

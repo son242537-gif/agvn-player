@@ -65,4 +65,6 @@
     <string name="agvn_nc_shot_where_note">Photo gallery: they show up in your Photos app right away, but anyone who opens the gallery on this phone sees them too.\n\nThe app\'s folder: the gallery does not show them. Look at them with a file manager, in the AGVN-Player folder.\n\nTo change this later, touch and hold \"%1$s\" in the menu.</string>
     <string name="agvn_nc_shot_gallery">Photo gallery</string>
     <string name="agvn_nc_shot_folder">The app\'s folder</string>
+    <string name="agvn_nc_zoom">Zoom with two fingers</string>
+    <string name="agvn_nc_zoom_on">Pinch to zoom, drag with one finger to move the picture. Hold still first to drag in the game.</string>
 </resources>

@@ -757,6 +757,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             com.winlator.cmod.agvn.AgvnRecordRow.attach(this); // AGVN: "Quay video"
             com.winlator.cmod.agvn.AgvnCameraDialog.attach(this); // AGVN: the game's camera speed, gyroscope, "Camera 3D"
             com.winlator.cmod.agvn.AgvnTouchDialog.attach(this); // AGVN: "Cách chạm"
+            com.winlator.cmod.agvn.AgvnZoomView.attach(this); // AGVN: "Phóng to bằng hai ngón"
             com.winlator.cmod.agvn.AgvnQualityRow.attach(this); // AGVN: "Đồ họa"
             com.winlator.cmod.agvn.AgvnPowerSave.warn(this); // AGVN: battery saver slows the game
             if (controlsProfile.isEmpty()) {

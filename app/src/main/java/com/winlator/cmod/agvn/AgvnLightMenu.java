@@ -22,9 +22,9 @@ import com.winlator.cmod.R;
 /**
  * The menu Back (or [☰]) opens on a "Chạy nhẹ" game: a panel on the left, dark as the Windows games' sidebar, with
  * the game's own menu, the keyboard, the on-screen keys (show, opacity, vibration, move, key sets, the speed of "Tua
- * nhanh"), the HUD, a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and quitting. The game waits
- * behind it, or keeps running when its engine cannot wait ({@link AgvnLightTools.Host#canPause}); Back or a tap beside
- * the panel closes it.
+ * nhanh"), the zoom, the HUD, a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and quitting. The
+ * game waits behind it, or keeps running when its engine cannot wait ({@link AgvnLightTools.Host#canPause}); Back or a
+ * tap beside the panel closes it.
  */
 final class AgvnLightMenu {
     private static final int TEXT = 0xFFDDF6FF, MUTED = 0xFF9FA5B1, ROW = 0xFF1A1A20, PANEL = 0xF2121216;
@@ -38,7 +38,7 @@ final class AgvnLightMenu {
     private final FrameLayout root;
     private final ScrollView scroll;
     private final LinearLayout panel;
-    private final Switch keys, vibrates, hud;
+    private final Switch keys, vibrates, zoom, hud;
     private final SeekBar opacity;
     /** True while {@link #open} sets the switches, so their listeners do nothing. */
     private boolean filling, open;
@@ -77,6 +77,7 @@ final class AgvnLightMenu {
         if (tools.fast != null) tools.fast.speedRow(rowLayout("⏩", R.string.agvn_nc_fast_speed, TEXT));
         if (tools.fast != null) text(a.getString(R.string.agvn_nc_fast_hint, a.getString(R.string.agvn_light_fast_forward)), 12, MUTED, false, px(4), 0);
         text(a.getString(R.string.agvn_light_other_section), 12, MUTED, true, px(12), 0);
+        zoom = switchRow("🔍", R.string.agvn_nc_zoom, (b, on) -> { if (!filling) after(() -> tools.zoom.set(on)); });
         hud = switchRow("📊", R.string.agvn_light_hud, (b, on) -> { if (!filling) tools.setHud(on); });
         row("📷", R.string.agvn_nc_shot, TEXT, () -> after(() -> AgvnShot.take(a))).setOnLongClickListener(v -> {
             after(() -> AgvnShot.askWhere(a, null));
@@ -110,6 +111,7 @@ final class AgvnLightMenu {
         filling = true;
         keys.setChecked(keysShown);
         vibrates.setChecked(tools.keys.vibrates);
+        zoom.setChecked(tools.zoom.on());
         hud.setChecked(hudOn);
         opacity.setProgress(Math.round(keyOpacity * 100) - Math.round(AgvnLightPrefs.MIN_OPACITY * 100));
         filling = false;

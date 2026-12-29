@@ -65,4 +65,6 @@
     <string name="agvn_nc_shot_where_note">相册：马上能在“照片”里看到，但打开这部手机相册的人也会看到。\n\n应用文件夹：相册里不会显示。请用文件管理器打开 AGVN-Player 文件夹查看。\n\n以后想更改，请在菜单里长按“%1$s”。</string>
     <string name="agvn_nc_shot_gallery">相册</string>
     <string name="agvn_nc_shot_folder">应用文件夹</string>
+    <string name="agvn_nc_zoom">双指缩放</string>
+    <string name="agvn_nc_zoom_on">双指缩放，单指拖动可移动画面。要在游戏里拖动，请先按住不动再拖。</string>
 </resources>

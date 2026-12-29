@@ -133,8 +133,15 @@ public class TouchpadView extends View {
             XForm.makeScale(xform, (float) innerWidth / outerWidth, (float) innerHeight / outerHeight);
     }
 
+    /** AGVN: "Phóng to bằng hai ngón" while it is on: which fingers play, and what shows at a point (agvn/AgvnZoomView). */
+    public com.winlator.cmod.agvn.AgvnZoomView agvnZoom;
+
     /** AGVN: the X screen's point that shows at (x, y) of this view, with "Kéo giãn mềm" too (agvn/AgvnSoftStretch). */
     private float[] agvnPoint(float x, float y) {
+        if (agvnZoom != null) {
+            x = agvnZoom.x(x);
+            y = agvnZoom.y(y);
+        }
         if (xServer.getXServerView().agvnSoftStretched()) x = com.winlator.cmod.agvn.AgvnSoftStretch.flat(x, getWidth());
         return XForm.transformPoint(xform, x, y);
     }
@@ -145,8 +152,9 @@ public class TouchpadView extends View {
      */
     private float[] agvnTouchPoint(float x, float y) {
         XServerRendererView view = xServer.getXServerView();
-        float flat = view.agvnSoftStretched() ? AgvnSoftStretch.flat(x, getWidth()) : x;
-        float[] shown = view.agvnShift.shown(flat / getWidth() * xServer.screenInfo.width, y / getHeight() * xServer.screenInfo.height);
+        float zx = agvnZoom != null ? agvnZoom.x(x) : x, zy = agvnZoom != null ? agvnZoom.y(y) : y;
+        float flat = view.agvnSoftStretched() ? AgvnSoftStretch.flat(zx, getWidth()) : zx;
+        float[] shown = view.agvnShift.shown(flat / getWidth() * xServer.screenInfo.width, zy / getHeight() * xServer.screenInfo.height);
         if (shown == null) return agvnPoint(x, y);
         view.agvnShift.touched();
         removeCallbacks(agvnSettle);
@@ -229,6 +237,10 @@ public class TouchpadView extends View {
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
+        return agvnZoom != null ? agvnZoom.dispatch(event, this::agvnPlay) : agvnPlay(event); // AGVN
+    }
+
+    private boolean agvnPlay(MotionEvent event) {
         // If mouse is disabled, ignore all input
         if (!mouseEnabled) return true;
         

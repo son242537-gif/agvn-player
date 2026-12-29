@@ -65,4 +65,6 @@
     <string name="agvn_nc_shot_where_note">Gallery: makikita agad sa Photos app, pero makikita rin ng sinumang magbubukas ng gallery sa teleponong ito.\n\nFolder ng app: hindi ito ipinapakita ng gallery. Tingnan gamit ang file manager, sa folder na AGVN-Player.\n\nPara palitan ito mamaya, pindutin nang matagal ang \"%1$s\" sa menu.</string>
     <string name="agvn_nc_shot_gallery">Gallery</string>
     <string name="agvn_nc_shot_folder">Folder ng app</string>
+    <string name="agvn_nc_zoom">Mag-zoom gamit ang dalawang daliri</string>
+    <string name="agvn_nc_zoom_on">Dalawang daliri para mag-zoom, isa para ilipat ang larawan. Pumirmi muna bago mag-drag sa game.</string>
 </resources>

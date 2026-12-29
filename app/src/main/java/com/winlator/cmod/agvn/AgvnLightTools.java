@@ -124,6 +124,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     private final AgvnLightMenu menu;
     final AgvnLightSlow slow;
     private final AgvnTouchSplit split;
+    /** "Phóng to bằng hai ngón". */
+    final AgvnZoomView zoom;
     private final AgvnLightEditor editor = new AgvnLightEditor(this);
     private final AgvnLightSets sets = new AgvnLightSets(this);
 
@@ -174,6 +176,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         keys.setVisibility(pick.id == AgvnLightPick.OFF || prefs.keysHidden(game) ? View.GONE : View.VISIBLE);
         activity.addContentView(keys, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         split = new AgvnTouchSplit(keys, layout);
+        zoom = new AgvnZoomView(activity, true, this::waiting);
         hud = new AgvnLightHud(activity, host);
         bar = new AgvnLightBar(this);
         menu = new AgvnLightMenu(this, this.gameName);
@@ -197,7 +200,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
     /** A touch of the game's screen: each finger to the keys or to the game, as it landed ({@link AgvnTouchSplit}). */
     boolean dispatchTouch(MotionEvent event, AgvnTouchSplit.Rest rest) {
-        return split.dispatch(event, rest, keysShown() && !editor.active());
+        return split.dispatch(event, e -> zoom.dispatch(e, rest::dispatch), keysShown() && !editor.active());
     }
 
     /** Back: ends editing, else closes the menu, else opens it. Always handled. */

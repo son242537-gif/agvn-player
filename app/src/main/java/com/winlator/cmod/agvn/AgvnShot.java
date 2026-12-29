@@ -73,7 +73,7 @@ final class AgvnShot {
     }
 
     /** What the game draws on: a surface, or the page; null while there is none. */
-    private static View game(View v) {
+    static View game(View v) {
         if (v instanceof SurfaceView || v instanceof WebView) return v.isShown() && v.getWidth() > 0 ? v : null;
         if (!(v instanceof ViewGroup)) return null;
         for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) {

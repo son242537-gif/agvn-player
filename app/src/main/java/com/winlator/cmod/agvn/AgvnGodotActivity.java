@@ -98,6 +98,10 @@ public class AgvnGodotActivity extends GodotActivity {
     private boolean gameTouch(MotionEvent event) {
         touchX = event.getX(event.getActionIndex());
         touchY = event.getY(event.getActionIndex());
+        if (tools != null) {
+            touchX = tools.zoom.x(touchX);
+            touchY = tools.zoom.y(touchY);
+        }
         return super.dispatchTouchEvent(event);
     }
 

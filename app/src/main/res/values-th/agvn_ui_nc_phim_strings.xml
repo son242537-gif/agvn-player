@@ -65,4 +65,6 @@
     <string name="agvn_nc_shot_where_note">แกลเลอรี: เห็นในแอปรูปภาพทันที แต่ใครก็ตามที่เปิดแกลเลอรีในเครื่องนี้ก็จะเห็นด้วย\n\nโฟลเดอร์ของแอป: แกลเลอรีจะไม่แสดง เปิดดูด้วยแอปจัดการไฟล์ ในโฟลเดอร์ AGVN-Player\n\nถ้าจะเปลี่ยนทีหลัง ให้แตะค้างที่ \"%1$s\" ในเมนู</string>
     <string name="agvn_nc_shot_gallery">แกลเลอรี</string>
     <string name="agvn_nc_shot_folder">โฟลเดอร์ของแอป</string>
+    <string name="agvn_nc_zoom">ซูมด้วยสองนิ้ว</string>
+    <string name="agvn_nc_zoom_on">ใช้สองนิ้วเพื่อซูม ลากนิ้วเดียวเพื่อเลื่อนภาพ ถ้าจะลากในเกม ให้กดนิ่ง ๆ ก่อนลาก</string>
 </resources>
