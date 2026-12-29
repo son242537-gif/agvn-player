@@ -128,6 +128,7 @@
     <string name="agvn_nc_dung_ask">This folder and everything in it is deleted from the phone for good:\n%1$s\n(%2$s)\n\nThe game leaves the library too.</string>
     <string name="agvn_nc_dung_ask_saves">The app keeps a copy of your saves on the phone before it deletes.</string>
     <string name="agvn_nc_dung_ask_no_saves">The app found no saves of this game. If the game keeps them in the folder above, they are lost too.</string>
+    <string name="agvn_nc_dung_ask_unsure">The app is not sure where this game keeps its saves. Any it keeps in the folder above are lost and not in the copy.</string>
     <string name="agvn_nc_dung_remove">Delete game and files</string>
     <string name="agvn_nc_dung_removing">Deleting the game…</string>
     <string name="agvn_nc_dung_no_copy_title">The saves could not be copied</string>

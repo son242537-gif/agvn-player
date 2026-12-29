@@ -171,6 +171,8 @@ public class AgvnGameFolderTest {
                 files = remove.indexOf("AgvnFilePaste.delete(dir"), card = remove.indexOf("ShortcutsFragment.removeShortcut(");
         assertTrue(guard > 0 && copy > guard && stop > copy && files > stop && card > files);
         assertEquals("one place deletes files", 2, code.split("AgvnFilePaste\\.delete").length);
+        assertTrue("the copy is read again, byte for byte", code.contains("AgvnSaveSet.of(s).in(zip, true)"));
+        assertTrue("not under a game that runs", remove.indexOf("if (running) return;") < guard);
     }
 
     private AgvnGameFolder.Answer check(AgvnGameFolder.Game game, AgvnGameFolder.Game... others) {

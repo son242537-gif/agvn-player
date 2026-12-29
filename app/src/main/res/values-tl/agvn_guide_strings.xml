@@ -12,9 +12,9 @@
     <string-array name="agvn_guide_add_steps">
         <item>Kung ZIP, RAR o 7z ang na-download na game, hindi mo kailangang i-extract ito. Pindutin ang + sa library, piliin ang \"Magdagdag mula sa archive\", saka i-tap ang file (kadalasan ay nasa Download). Kung bubuksan mo ang app pagkatapos mismo ng download, itatanong nito kung ie-extract na ang file.</item>
         <item>Kung humingi ng password ang app, ilagay ang password na nakasulat sa download page ng game. Kung hati sa ilang bahagi ang archive, i-download muna ang lahat ng bahagi sa iisang folder.</item>
-        <item>Pagkatapos ma-extract, ipapakita ng app ang settings ng game. Pindutin ang \"I-import\" at papasok ang game sa library, na may on-screen keys at Graphics na bagay sa phone mo.</item>
+        <item>Pagkatapos ma-extract, ipapakita ng app ang settings ng game. Pindutin ang \"Idagdag\" at papasok ang game sa library, na may on-screen keys at Graphics na bagay sa phone mo.</item>
         <item>Na-extract na ang game (folder na may .exe ng game, hindi setup installer)? Ilagay ang buong folder sa AGVN o Download, sa internal storage o SD card. Huwag sa Documents dahil hindi naghahanap doon ang app.</item>
-        <item>Saka pindutin ang +, kusang hahanapin ng app ang game (kung may dalawang pagpipilian, piliin ang \"Magdagdag ng game na nasa phone na\"). I-tap ang game sa ilalim ng \"Hindi pa naidagdag\", saka pindutin ang \"I-import\".</item>
+        <item>Saka pindutin ang +, kusang hahanapin ng app ang game (kung may dalawang pagpipilian, piliin ang \"Magdagdag ng game na nasa phone na\"). I-tap ang game sa ilalim ng \"Hindi pa naidagdag\", saka pindutin ang \"Idagdag\".</item>
         <item>Nasa ibang lugar ang game? Pindutin ang \"Pumili ng ibang folder\", pumunta sa folder na may game at pindutin ang \"I-scan ang folder na ito\". Tatandaan ng app ang folder na iyon sa susunod.</item>
         <item>Kung sabi ng app na wala pa itong permisong basahin ang storage: pindutin ang \"Magbigay ng permiso\", saka i-on ang Payagan ang pamamahala sa lahat ng file (Android 11 pataas) o pumunta sa Mga Pahintulot → Storage → Payagan (Android 9, 10).</item>
     </string-array>

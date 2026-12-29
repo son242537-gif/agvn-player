@@ -15,6 +15,7 @@ import com.winlator.cmod.core.FileUtils;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -43,7 +44,7 @@ public final class AgvnGameIds {
     /** A name of its own, which becomes a folder's: nothing else in a file anyone can write is taken for one. */
     private static final Pattern OWN = Pattern.compile("[^/\\\\:*?\"<>|\\p{Cntrl}]+-[0-9a-f]{8}");
     /** Games that run as a page or on Ren'Py, or may once the player asks for it; "": an entry that does not say. */
-    private static final List<String> ENGINES = Arrays.asList("RENPY", "RPGMAKER_MV", "TYRANO", "UNKNOWN", "");
+    static final List<String> ENGINES = Arrays.asList("RENPY", "RPGMAKER_MV", "TYRANO", "UNKNOWN", "");
 
     private AgvnGameIds() {}
 
@@ -86,6 +87,20 @@ public final class AgvnGameIds {
         return write(agvnPlayer, known);
     }
 
+    /**
+     * {@code from} is {@code to} now ({@link AgvnFollowGames}), with the games of {@code dirs} in it: they keep their names,
+     * and another game put where one of them was does not get it.
+     */
+    static synchronized void moved(File agvnPlayer, File from, File to, Collection<File> dirs) {
+        Map<String, String> known = read(agvnPlayer);
+        for (String was : new ArrayList<>(known.keySet())) {
+            String is = AgvnFollowGames.path(was, from, to);
+            if (is != null) known.put(AgvnGameScanner.canonical(new File(is)), known.remove(was));
+        }
+        for (File dir : dirs) known.merge(AgvnGameScanner.canonical(dir), says(dir), (had, says) -> OWN.matcher(had).matches() ? had : says);
+        if (!write(agvnPlayer, known)) Log.w(TAG, "names not noted for " + to);
+    }
+
     /** The name for {@code gameDir}, being added: the one it had, else its folder's unless another folder has that. */
     static synchronized String choose(File agvnPlayer, File gameDir) {
         Map<String, String> known = read(agvnPlayer);
@@ -102,10 +117,10 @@ public final class AgvnGameIds {
         return name;
     }
 
-    /** The name {@code dir} itself says: its {@link #MARK}'s, else its own. */
+    /** The name {@code dir} itself says: its {@link #MARK}'s, else its own, or what it was called before. */
     private static String says(File dir) {
         String mark = FileUtils.readString(new File(dir, MARK)).trim();
-        return OWN.matcher(mark).matches() ? mark : dir.getName();
+        return OWN.matcher(mark).matches() ? mark : AgvnPageName.of(dir);
     }
 
     private static boolean taken(Map<String, String> known, String name) {
@@ -145,7 +160,7 @@ public final class AgvnGameIds {
             int tab = line.indexOf('\t');
             if (tab <= 0) continue;
             String name = line.substring(0, tab), dir = line.substring(tab + 1);
-            if (name.equalsIgnoreCase(new File(dir).getName()) || OWN.matcher(name).matches()) known.put(dir, name);
+            if (name.equalsIgnoreCase(AgvnPageName.of(new File(dir))) || OWN.matcher(name).matches()) known.put(dir, name);
         }
         return known;
     }

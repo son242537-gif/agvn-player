@@ -8,7 +8,7 @@
     <string name="agvn_settings_fullscreen_all_summary">Rentangkan gambar game memenuhi layar, tanpa bilah hitam di kedua sisi</string>
     <string name="agvn_settings_saves">SAVE GAME</string>
     <string name="agvn_settings_saves_all">Cadangkan save semua game</string>
-    <string name="agvn_settings_saves_all_summary">Cari dan cadangkan save setiap kali Anda keluar dari game</string>
+    <string name="agvn_settings_saves_all_summary">Setiap selesai bermain, cadangkan save game jika berubah</string>
     <string name="agvn_settings_about_section">TENTANG</string>
     <string name="agvn_settings_about">Tentang</string>
     <string name="agvn_settings_advanced_section">Lanjutan (untuk yang paham)</string>

@@ -120,6 +120,12 @@
             android:foregroundServiceType="dataSync"
             android:exported="false" />
 
+        <!-- AGVN: an update the player asked for goes on downloading with the app in the background or the screen off -->
+        <service
+            android:name="com.winlator.cmod.agvn.AgvnUpdateService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+
         <activity
             android:name="com.winlator.cmod.OnboardingActivity"
             android:theme="@style/AppThemeFullscreen.Dark"
@@ -430,6 +436,13 @@
             android:name="com.winlator.cmod.agvn.AgvnStartCheckActivity"
             android:theme="@style/AgvnTranslucent"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation|uiMode"
+            android:exported="false" />
+
+        <!-- AGVN: a game started by its home-screen icon or Big Picture moves to its new Wine before its screen opens (agvn/AgvnGameMove) -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnMoveActivity"
+            android:theme="@style/AgvnTranslucent"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
             android:exported="false" />
 
         <activity

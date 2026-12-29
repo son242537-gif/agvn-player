@@ -41,8 +41,8 @@ final class AgvnLightGame {
     }
 
     /**
-     * The game folder of a file picked in "Chọn thư mục khác" that is not an exe: index.html, Game.ini or an RPG Maker
-     * archive. MV keeps index.html in www/, so a pick there means the folder above it; an Electron game its page in
+     * The game folder of a file picked in "Chọn thư mục khác" that is not an exe: index.html, Game.ini, an RPG Maker
+     * archive or a file of {@link AgvnFileGame}. MV keeps index.html in www/, so a pick there means the folder above it; an Electron game its page in
      * resources/app(.asar), so one there means the folder above resources/.
      */
     static File folderOf(File picked) {
@@ -54,12 +54,12 @@ final class AgvnLightGame {
     }
 
     /**
-     * True for the non-exe files the folder browser offers: index.html, Game.ini, RPG Maker archives and the database
-     * of an RPG Maker 2000/2003 game.
+     * True for the non-exe files the folder browser offers: index.html, Game.ini, RPG Maker archives, the database
+     * of an RPG Maker 2000/2003 game, and those that may be a game by themselves ({@link AgvnFileGame}).
      */
     static boolean isGameFile(String name) {
         String n = name.toLowerCase(java.util.Locale.ROOT);
-        return n.equals("index.html") || n.equals("game.ini") || n.endsWith(".rgssad") || n.endsWith(".rgss2a")
+        return AgvnFileGame.offered(name) || n.equals("game.ini") || n.endsWith(".rgssad") || n.endsWith(".rgss2a")
                 || n.endsWith(".rgss3a") || n.equalsIgnoreCase(AgvnEasyRpgGame.DATABASE);
     }
 }

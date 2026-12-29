@@ -53,7 +53,7 @@ final class AgvnHtmlBroken {
     }
 
     /** True when the file's first bytes are all zero: what a download that never filled it in leaves. */
-    private static boolean zeros(File f) {
+    static boolean zeros(File f) {
         byte[] head = new byte[HEAD];
         int n = read(f, head);
         if (n <= 0) return false; // unreadable: not known to be broken

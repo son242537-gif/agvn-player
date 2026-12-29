@@ -128,6 +128,7 @@
     <string name="agvn_nc_dung_ask">Tuluyang buburahin sa phone ang folder na ito at ang lahat ng nasa loob nito:\n%1$s\n(%2$s)\n\nMawawala rin ang game sa library.</string>
     <string name="agvn_nc_dung_ask_saves">Magtatabi muna ang app ng kopya ng mga save sa phone bago magbura.</string>
     <string name="agvn_nc_dung_ask_no_saves">Walang nakitang save ng game na ito ang app. Kung nasa folder sa itaas ang mga save, mawawala rin ang mga iyon.</string>
+    <string name="agvn_nc_dung_ask_unsure">Hindi tiyak ng app kung saan nagse-save ang game na ito. Mawawala ang mga save na nasa folder sa itaas at wala ang mga iyon sa kopya.</string>
     <string name="agvn_nc_dung_remove">Burahin ang game at mga file</string>
     <string name="agvn_nc_dung_removing">Binubura ang game…</string>
     <string name="agvn_nc_dung_no_copy_title">Hindi nakopya ang mga save</string>

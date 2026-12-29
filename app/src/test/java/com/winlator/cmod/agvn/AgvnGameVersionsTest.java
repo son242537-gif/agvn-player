@@ -57,6 +57,22 @@ public class AgvnGameVersionsTest {
         assertFalse(AgvnGameVersions.sameGame("Rina v1.2", "Rina.exe", null, "Rina v1.1", "Game.exe", null));
     }
 
+    /**
+     * Every game unpacked into a folder "game" was called "Game": each counted as a version of the others, whose saves it
+     * got. Now it has the name above; an entry from before keeps its own, and is still found by a new version.
+     */
+    @Test
+    public void anEntryCalledGameIsKnownByTheFolderAbove() {
+        File first = new File("AGVN/Rina v1.1/game"), second = new File("AGVN/Other/game");
+        assertEquals("Rina v1.1", AgvnGameVersions.title("Game", first));
+        assertEquals("Other", AgvnGameVersions.title("Game (2)", second));
+        assertTrue(AgvnGameVersions.sameGame("Rina v1.2", "Game.exe", null, AgvnGameVersions.title("Game", first), "Game.exe", null));
+        assertFalse(AgvnGameVersions.sameGame("Rina v1.2", "Game.exe", null, AgvnGameVersions.title("Game (2)", second), "Game.exe", null));
+        assertEquals("the player's own name", "Rina", AgvnGameVersions.title("Rina", second));
+        assertEquals("Game", AgvnGameVersions.title("Game", new File("Download/game")));
+        assertEquals("Game", AgvnGameVersions.title("Game", null));
+    }
+
     @Test
     public void savesOfTheOldFolderGoToTheNewOne() throws Exception {
         write("old/www/save/file1.rpgsave", "a");
@@ -75,6 +91,26 @@ public class AgvnGameVersionsTest {
         List<AgvnSaveLocations.Location> from = places("old", "RENPY"), to = places("new", "RENPY");
         assertEquals(0, AgvnGameVersions.copyFolderSaves(from, to));
         assertEquals("new", new String(Files.readAllBytes(kept.toPath()), StandardCharsets.UTF_8));
+    }
+
+    /** "Both use the same saves" was said of all four: a player then deletes the old version, and his saves with it. */
+    @Test
+    public void whatBecameOfTheOldSavesIsSaidAsItIs() throws Exception {
+        List<AgvnSaveLocations.Location> from = places("old", "RPGMAKER_MV"), to = places("new", "RPGMAKER_MV");
+        assertEquals("never played", AgvnGameVersions.Saves.NONE, AgvnGameVersions.saves(from, to, 0));
+        write("old/save/file1.rpgsave", "a");
+        assertEquals(AgvnGameVersions.Saves.COPIED, AgvnGameVersions.saves(from, to, AgvnGameVersions.copyFolderSaves(from, to)));
+
+        write("own/save/config.rpgsave", "in the archive"); // the new version came with one
+        List<AgvnSaveLocations.Location> own = places("own", "RPGMAKER_MV");
+        assertEquals(AgvnGameVersions.Saves.LEFT, AgvnGameVersions.saves(from, own, AgvnGameVersions.copyFolderSaves(from, own)));
+        assertEquals("kept elsewhere", AgvnGameVersions.Saves.LEFT, AgvnGameVersions.saves(from, places("new", "UNITY"), 0));
+
+        write("c/LocalLow/a/b/save.dat", "in the container");
+        AgvnSaveLocations.Location both = new AgvnSaveLocations.Location(new File(tmp.getRoot(), "c/LocalLow/a/b"),
+                "profile/AppData/LocalLow/a/b", null);
+        assertEquals(AgvnGameVersions.Saves.SHARED, AgvnGameVersions.saves(Collections.singletonList(both),
+                Collections.singletonList(both), 0));
     }
 
     @Test

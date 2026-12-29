@@ -128,11 +128,7 @@ final class AgvnGameFit {
         File exe = new File(game.gameDir, game.exe);
         Facts f = new Facts();
         f.engine = game.engine;
-        f.light = AgvnHtmlGame.useHtml(game.profile, AgvnHtmlGame.indexFor(game.gameDir, game.engine))
-                || AgvnRenpyGame.useRenpy(game.profile, game.engine, game.gameDir)
-                || AgvnRgssGame.useRgss(game.profile, game.engine, game.gameDir)
-                || AgvnEasyRpgGame.useEasyRpg(game.profile, game.engine, game.gameDir)
-                || AgvnGodotLight.useGodot(game.profile, game.engine, exe);
+        f.light = AgvnRunMode.atImport(game.profile, game.engine, game.gameDir, exe, null) != null;
         f.exe32 = AgvnPeFacts.machine(exe) == 0x14c;
         List<String> dlls = f.exe32 ? AgvnPeFacts.imports(exe) : null;
         if (dlls != null) for (String dll : dlls) f.direct3d |= dll.startsWith("d3d");

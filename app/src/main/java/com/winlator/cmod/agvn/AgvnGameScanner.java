@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -25,7 +26,7 @@ public final class AgvnGameScanner {
     public static final class Root {
         final File dir;
         final int depth;
-        /** The root itself may be the game (a folder the player picked by hand). */
+        /** The root itself may be the game (a folder the player picked by hand, that of an archive just unpacked). */
         final boolean includeSelf;
 
         public Root(File dir, int depth) {
@@ -57,19 +58,21 @@ public final class AgvnGameScanner {
         /**
          * Folders with an exe that may be a game of an engine no rule knows: no profile, no engine, no DLL beside the
          * exe (SRPG Studio's game.exe before the app knew it, 05/11/2026), its exe no installer, launcher or tool, and
-         * something of the game beside it. Not the search's own folders (Download, AGVN, Games), nor a folder above a
-         * game.
+         * something of the game beside it. Not a folder the search starts from (Download, AGVN, Games), but for one that
+         * may itself be the game ({@link Root#includeSelf}), nor a folder above a game.
          */
         public final List<File> unsure = new ArrayList<>();
+        /** Folders that hold no game but an installer of one ({@link AgvnInstaller#in}), each with it. */
+        final Map<File, File> installers = new LinkedHashMap<>();
     }
 
     public static boolean isGameDir(File dir) {
         if (new File(dir, AgvnProfile.FILE_NAME).isFile()) return true;
-        GameExeResolver.Engine engine = GameExeResolver.detectEngine(dir);
+        GameExeResolver.Engine engine = AgvnNovelEngine.of(dir);
         // copies made for phones often have no .exe; "Chạy nhẹ" runs them anyway
         if (GameExeResolver.resolveExe(dir, engine) == null) return AgvnLightGame.canRun(dir, engine);
         // unknown engine: a lone installer in Download is not a game; real games ship DLLs next to the exe
-        return engine != GameExeResolver.Engine.UNKNOWN || hasDll(dir);
+        return engine != GameExeResolver.Engine.UNKNOWN || hasDll(dir) && AgvnInstaller.in(dir) == null;
     }
 
     private static boolean hasDll(File dir) {
@@ -101,7 +104,7 @@ public final class AgvnGameScanner {
 
     public static Found find(List<Root> roots) {
         Walk w = new Walk();
-        for (Root root : roots) if (root.dir != null) w.roots.add(canonical(root.dir));
+        for (Root root : roots) if (root.dir != null && !root.includeSelf) w.roots.add(canonical(root.dir));
         for (Root root : roots) {
             w.visited = 0; // each root its own share: a crowded Download no longer left the roots after it unsearched
             if (root.dir != null && root.dir.isDirectory()) walk(root.dir, root.depth, w, !root.includeSelf, 0);
@@ -109,6 +112,7 @@ public final class AgvnGameScanner {
         for (File game : w.found.games) {
             String inside = canonical(game) + File.separator;
             w.found.unsure.removeIf(dir -> inside.startsWith(canonical(dir) + File.separator));
+            w.found.installers.keySet().removeIf(dir -> inside.startsWith(canonical(dir) + File.separator));
         }
         return w.found;
     }
@@ -116,6 +120,7 @@ public final class AgvnGameScanner {
     /** Scan state: a folder reached again from a root with a bigger depth budget is searched again. */
     private static final class Walk {
         final Found found = new Found();
+        /** Where the search starts, never itself a game: not even when the player picked Download by hand. */
         final Set<String> roots = new HashSet<>();
         final Map<String, Integer> budget = new HashMap<>();
         final Set<String> checked = new HashSet<>();
@@ -134,7 +139,9 @@ public final class AgvnGameScanner {
                 w.budget.put(key, Integer.MAX_VALUE);
                 return;
             }
-            if (!w.roots.contains(key) && unsure(dir)) w.found.unsure.add(dir); // and folders below it are searched
+            File installer = w.roots.contains(key) ? null : AgvnInstaller.in(dir);
+            if (installer != null) w.found.installers.put(dir, installer);
+            else if (!w.roots.contains(key) && unsure(dir)) w.found.unsure.add(dir); // and folders below it are searched
         }
         if (depthLeft <= 0) {
             // a download unpacked into a folder of its own name: the wrapper costs no depth (a few in a row at most)

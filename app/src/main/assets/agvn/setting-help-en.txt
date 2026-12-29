@@ -337,10 +337,10 @@ Là gì: How the driver requests memory that both the CPU and GPU read and write
 Vì sao chỉnh: Only change it when your game closes at launch or while loading, or reports a graphics memory error.
 Chỉnh thế nào: Keep auto (default). If the game has the problems above, try dmabuf, ahb, opaque in turn; if nothing helps, go back to auto.
 
-[Lưu game]
-Là gì: Turns on save (game progress) backup for this game only. The app finds the save folder on the virtual Windows drive and stores a copy in the AGVN-Player/Saves folder.
-Vì sao chỉnh: Turn it on before deleting the game, reinstalling the app, changing environments or trying unusual settings, so you don't lose progress.
-Chỉnh thế nào: Tap “Back up now” to save a copy, or “Restore” to copy the newest backup over your current save. Games that keep saves inside the game folder (like many RPG Maker games) aren't backed up by this.
+[Save của game]
+Là gì: Shows this game's saves (your progress) and its backups by date and time. Backups are kept in the AGVN-Player/Saves folder.
+Vì sao chỉnh: Use it when a save is broken or was overwritten by mistake, to go back to an older one. Also back up before you delete the game, reinstall the app or change environments.
+Chỉnh thế nào: Tap “Open”. Tap “Back up now” to keep one more backup. Tap “Restore” beside the one you want: the app asks first and keeps your current saves, so you can still switch back. To play from the beginning, tap “Delete saves and start over” at the bottom: the app backs up first here too.
 
 [Lọc texture]
 Là gì: How the game picture is scaled to fit your phone screen. It doesn't change texture quality inside the game. The EGL renderer only has Bilinear and Nearest neighbor.
@@ -355,7 +355,7 @@ Chỉnh thế nào: Game missing background music: pick wt_210k_G.sf2 (built in)
 [Môi trường chạy]
 Là gì: An environment is a separate virtual Windows PC with its own Wine/Proton version (what runs Windows games), drivers and settings. This shows which environment the game runs in.
 Vì sao chỉnh: Change it when the game won't run or keeps breaking with the current Wine/Proton version, or when you want separate settings for this game without affecting others.
-Chỉnh thế nào: Picking another environment copies the game there; the old copy stays. Saves don't move by themselves: back them up, then restore them in the new copy. If there's only one environment, tap + to create another.
+Chỉnh thế nào: Pick another environment and the app moves the game there with its saves and settings. If the app doesn't know where the game saves, it tells you: if your saves are missing, move the game back. If there's only one environment, tap + to create another.
 
 [Mở chế độ Big Picture khi khởi động]
 Là gì: Big Picture is a large game picker you browse by cover art, great for TVs or controllers. With this on, the app goes straight to it every time it opens.
@@ -438,9 +438,9 @@ Vì sao chỉnh: Turn it on for game pictures that fill the screen. Phone screen
 Chỉnh thế nào: Off by default (keeps the right proportions). Games with their own "Stretch to full screen" choice in Game settings follow that choice. Applies from the next time you open a game.
 
 [Sao lưu bản lưu cho mọi game]
-Là gì: When on, each time a game closes, the app finds its saves and zips them into the AGVN-Player/Saves/<game name>/ folder on your phone storage.
-Vì sao chỉnh: Turn it on so you're less likely to lose progress when a game breaks, data gets deleted by mistake, or you reinstall the app.
-Chỉnh thế nào: Default: off. Only games whose own save folder the app can find get backed up. Each game keeps one latest automatic backup; to keep more, tap “Back up now” in Game saves.
+Là gì: When on, after each time you play, the app backs up the game's saves if they changed. Backups go to the AGVN-Player/Saves/<game name>/ folder on your phone storage.
+Vì sao chỉnh: Best left on, so you're less likely to lose progress when a save breaks, data gets deleted by mistake, or you reinstall the app.
+Chỉnh thế nào: Default: on. Each game keeps its 3 newest automatic backups; to keep more, tap “Back up now” in Game saves. You can also turn this on or off for a single game there.
 
 [Shader Async]
 Là gì: Lets DXVK build shaders (small programs that create visual effects) in the background so the game doesn't stop and wait. Only works with DXVK versions that have async or gplasync in the name.
@@ -503,9 +503,9 @@ Vì sao chỉnh: For when a controller (a real one or controller buttons in on-s
 Chỉnh thế nào: Keep it off (default). To turn controllers off for one game only, use Turn off XInput in that game's settings. Reopen the game after changing it.
 
 [Tự động sao lưu]
-Là gì: Each time the game closes, the app backs up its save folder. The new automatic backup always replaces the old automatic one, and never touches backups you made yourself.
-Vì sao chỉnh: Turn it on so you don't have to remember to back up, in case your saves get corrupted or you delete the game by mistake.
-Chỉnh thế nào: Only works once the app has found the game's own save folder (see “Save location”). Exit with the power button in the game menu; don't swipe the app away. With “Back up saves for every game” on, this is always on.
+Là gì: After each time you play, the app backs up the game's saves if they changed, even when the game was cut off. It keeps the 3 newest automatic backups and never touches the ones you made yourself.
+Vì sao chỉnh: Best left on, in case a save breaks, gets overwritten, or you delete the game by mistake. Turn it off if you need the space.
+Chỉnh thế nào: Default: on. This switch is for this game only; to change it for every game, go to Settings → “Back up saves for every game”. Very large saves are not backed up automatically: tap “Back up now” for those.
 
 [Visual C++ 2010]
 Là gì: The Visual C++ 2010 runtime libraries (msvcp100, msvcr100) that many games and tools need in order to open.

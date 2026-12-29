@@ -101,7 +101,7 @@ public class GameDetailFragment extends Fragment {
 
                     @Override
                     public void onSaves() {
-                        GameSavesComposeDialog.show(GameDetailFragment.this, reloadShortcut());
+                        GameSavesComposeDialog.show(requireActivity(), reloadShortcut());
                     }
 
                     @Override

@@ -173,6 +173,8 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
     val landscape = configuration.screenWidthDp > configuration.screenHeightDp
     val activity = context as? MainActivity
     val passwords = com.winlator.cmod.agvn.rememberAgvnPasswords()
+    val wholeMake = com.winlator.cmod.agvn.rememberAgvnWholeMake() // AGVN: here, as a row scrolled away loses its file picker
+    val wholeBack = com.winlator.cmod.agvn.rememberAgvnWholeBack()
 
     DisposableEffect(activity, landscape) {
         if (landscape) {
@@ -266,6 +268,12 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
                         stringResource(R.string.agvn_settings_saves_all_summary)
                     ) { callbacks.onBooleanChanged("game_saves_all_shortcuts", it) }
                 }
+            }
+            item("library-copy") {
+                NavigationRow(Icons.Outlined.Storage, stringResource(R.string.agvn_nc_luu_whole_title), stringResource(R.string.agvn_nc_luu_whole_summary), wholeMake)
+            }
+            item("library-back") {
+                NavigationRow(Icons.Outlined.Refresh, stringResource(R.string.agvn_nc_luu_whole_back_title), stringResource(R.string.agvn_nc_luu_whole_back_summary), wholeBack)
             }
 
             item("privacy-title") { SectionTitle(stringResource(R.string.agvn_nc_privacy_title)) }

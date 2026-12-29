@@ -1,7 +1,7 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
-import android.app.Activity;
+import android.content.Context;
 import android.util.Log;
 
 import com.winlator.cmod.R;
@@ -30,6 +30,18 @@ final class AgvnGameVersions {
     /** "v0.7.6", "1.044", "v2": a version; a lone "2" is a sequel's number and stays. */
     private static final Pattern VERSION = Pattern.compile("v\\d+([._]\\d+)*[a-z]?|\\d+([._]\\d+)+[a-z]?");
 
+    /** What a new version has of the old one's saves. */
+    enum Saves {
+        /** All: both keep them in one folder of the container. */
+        SHARED,
+        /** All: they were in the old game folder, and were copied. */
+        COPIED,
+        /** None: the new version came with saves of its own, or keeps them elsewhere. */
+        LEFT,
+        /** The old version has none the app knows of. */
+        NONE
+    }
+
     private AgvnGameVersions() {}
 
     /** The library game that is another version of the one being added ({@code name}, {@code exe}), or null. */
@@ -44,7 +56,7 @@ final class AgvnGameVersions {
                 unity = AgvnSaveLocations.unityNames(exe);
                 unityRead = true;
             }
-            if (sameGame(name, exe.getName(), unity, s.name, other.getName(), AgvnSaveLocations.unityNames(other)))
+            if (sameGame(name, exe.getName(), unity, title(s), other.getName(), AgvnSaveLocations.unityNames(other)))
                 return s;
         }
         return null;
@@ -54,7 +66,19 @@ final class AgvnGameVersions {
     static Shortcut twin(List<Shortcut> library, Shortcut s) {
         List<Shortcut> others = new ArrayList<>();
         for (Shortcut o : library) if (!o.file.equals(s.file)) others.add(o);
-        return older(others, s.name, exeOf(s));
+        return older(others, title(s), exeOf(s));
+    }
+
+    private static String title(Shortcut s) {
+        return title(s.name, AgvnImportTwin.folderOf(s));
+    }
+
+    /**
+     * What to know the entry {@code name} of the game in {@code dir} by. A game in a folder called "game" was named so, as
+     * the next one was, "Game (2)": it goes by the folder above, as it is named now ({@link AgvnGameTitle#folderName}).
+     */
+    static String title(String name, File dir) {
+        return dir != null && name.matches("(?i)game( \\(\\d+\\))?") ? AgvnGameTitle.pretty(AgvnGameTitle.folderName(dir)) : name;
     }
 
     static boolean sameGame(String name, String exeName, String[] unity, String otherName, String otherExe,
@@ -74,26 +98,42 @@ final class AgvnGameVersions {
         return String.join(" ", words);
     }
 
-    /** As below, off the main thread; saves that could not be copied are told to the player, who can move them: false then. */
-    static boolean copyFolderSaves(Activity a, Shortcut from, Shortcut to) {
-        String text = null;
+    /**
+     * As below, for {@code to}, a new version of {@code from} just added; off the main thread. Returns what to say of it and
+     * of its saves, or null when there are none to speak of. "Both use the same saves" was said of copied ones, and of a
+     * new version that came with its own, where none are copied: who then deletes the old version loses his.
+     */
+    static String copyFolderSaves(Context ctx, Shortcut from, Shortcut to) {
+        String more;
         try {
-            AgvnHtmlStoreVisit.copy(a, from); // a page game's saves, from its page to their file
-            List<AgvnSaveLocations.Location> targets = AgvnSaveLocations.find(to);
-            AgvnHtmlStorePlace.addNext(targets, from, to);
-            copyFolderSaves(AgvnSaveLocations.find(from), targets);
-            if (!AgvnRunMode.isLight(to) && AgvnRenpySaves.any(targets))
-                text = a.getString(R.string.agvn_nc_luu_light_only, to.name);
-        } catch (IOException e) {
+            AgvnSaveFind.tell(to, AgvnSaveSpots.split(from.getExtra(AgvnSaveSpots.EXTRA))); // it saves where the old one did
+            AgvnHtmlStoreVisit.copy(ctx, from); // a page game's saves, from its page to their file
+            List<AgvnSaveLocations.Location> old = AgvnSaveLocations.find(from), now = AgvnSaveLocations.find(to);
+            AgvnHtmlStorePlace.addNext(now, from, to);
+            AgvnNovelEngine.addSaves(old, AgvnImportTwin.folderOf(from), now, AgvnImportTwin.folderOf(to));
+            int copied = copyFolderSaves(old, now);
+            if (AgvnRunMode.isLight(to) || !AgvnRenpySaves.any(now)) {
+                Saves saves = saves(old, now, copied);
+                return saves == Saves.NONE ? null : ctx.getString(saves == Saves.SHARED ? R.string.agvn_import_new_version
+                        : saves == Saves.COPIED ? R.string.agvn_nc_saves_copied : R.string.agvn_nc_saves_left, to.name, from.name);
+            }
+            more = ctx.getString(R.string.agvn_nc_luu_light_only, to.name);
+        } catch (IOException | RuntimeException e) { // the game itself is added
             Log.w(TAG, "saves of " + from.name + " not copied", e);
-            text = a.getString(R.string.agvn_nc_luu_version_failed, from.name);
+            more = ctx.getString(R.string.agvn_nc_luu_version_failed, from.name);
         }
-        if (text == null) return true;
-        String told = text;
-        a.runOnUiThread(() -> {
-            if (!a.isFinishing() && !a.isDestroyed()) AgvnSaveDialogs.message(a, told);
-        });
-        return false;
+        return ctx.getString(R.string.agvn_import_done, to.name) + "\n\n" + more;
+    }
+
+    /** What {@code to} has of the saves in {@code from}, {@code copied} places of which were copied ({@link #copyFolderSaves}). */
+    static Saves saves(List<AgvnSaveLocations.Location> from, List<AgvnSaveLocations.Location> to, int copied) throws IOException {
+        boolean some = false;
+        for (AgvnSaveLocations.Location src : from) {
+            if (AgvnSaveCopy.files(src).isEmpty()) continue;
+            for (AgvnSaveLocations.Location dst : to) if (same(src.dir, dst.dir)) return Saves.SHARED;
+            some = true;
+        }
+        return copied > 0 ? Saves.COPIED : some ? Saves.LEFT : Saves.NONE;
     }
 
     /**

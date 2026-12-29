@@ -16,7 +16,7 @@ final class AgvnEvidence {
     /** Its REASON_MEMORY_LIMITER: the app went over the RAM Android 17 lets one app hold ({@link AgvnRamLimit}). */
     static final int REASON_RAM_LIMIT = 17;
     /** A player who quits a game that showed nothing for this long, besides maybe an error box, saw it fail. */
-    static final long QUIT_AFTER_S = 10;
+    static final long QUIT_AFTER_S = 15; // by then frozenCpu mostly tells one that is slow to show anything
     /** A session that ran this long without a crash ran well, however it ended, unless it froze. */
     static final long GOOD_AFTER_S = 60;
     /**
@@ -26,6 +26,11 @@ final class AgvnEvidence {
      */
     static final long FROZEN_S = 10;
     static final int FROZEN_PRESSES = 5;
+    /**
+     * A game that crashed this soon after the player's last input may have been asked to close. The app hears of an end
+     * about 5 s late: agvn-winhandler.exe waits for the game's other processes, then Wine closes.
+     */
+    static final long CALM_MS = 15_000;
     /**
      * Mali's tiler heap ran out this often ({@link AgvnWineTail#TILER_OOM}): the GPU draws each frame in parts, so the
      * game stalls for seconds. Thanh Âm Mùa Hạ (Unreal, Mali-G925, 07/10/2026): 30 to 80 in a minute, 1-5 s stalls.
@@ -39,6 +44,12 @@ final class AgvnEvidence {
     /** "" for a Windows game; renpy, rgss or html for a "Chạy nhẹ" game (AgvnLightDoctor). */
     String runner = "";
     boolean crashed, endedByGame, playerQuit, started, bigWindowSeen, changed, smallScreen;
+    /** The game showed something of its own, however small ({@link AgvnOwnWindow#seen}). */
+    boolean windowSeen;
+    /** The app does not see the game's frames: whether it showed anything is not known ({@link AgvnSessionTrack#unseen}). */
+    boolean unseen;
+    /** Every look at the screen found black, never a picture ({@link AgvnBlackScreen#stayedBlack}). */
+    boolean stayedBlack;
     /** A Godot game started with the renderer a fix picked (AgvnFixEdits.godotSwitched). */
     boolean godotSwitched;
     /** The app stopped the game's processes during the session: the player left the app, or ⏸ (AgvnGamePause). */
@@ -55,6 +66,8 @@ final class AgvnEvidence {
     boolean dotNet, exitCrash;
     /** agvn-winhandler.exe told the game's exit code ({@link AgvnGameEnd#known}). */
     boolean exitKnown;
+    /** Milliseconds from the player's last touch, key or controller input to the game's end ({@link AgvnMemoryWatch}). */
+    long calmMs = Long.MAX_VALUE;
     /** Milliseconds from Wine's last line on a movie to the game's end ({@link AgvnMovieEnd}); -1: none. */
     long movieEndMs = -1;
     long seconds;
@@ -87,12 +100,31 @@ final class AgvnEvidence {
     int tilerOoms;
     /** The busiest thread's share of a core while the game showed nothing at its end ({@link AgvnFrozenRest}); -1. */
     double frozenCpu = -1;
+    /** The game stood still as it started, its main thread doing nothing at all ({@link AgvnStartHang}). */
+    boolean hung;
 
-    /** The game never drew its window and then closed, or the player gave up on it. */
+    /**
+     * The game never showed itself and then closed, or the player gave up on it. Not an old game that draws only when it
+     * has something new: its large window was there and it left with exit code 0, as from its own menu, or just after the
+     * player pressed something, or a window of its own (no message box) was there for a minute. Nor one closed from its
+     * small start window ({@link #leftSmallWindow}), or one the player left while it showed such a window, or while a
+     * thread of it was at work: it was loading.
+     */
     boolean noStart() {
-        if (crashed || started || killedReason >= 0) return false;
-        if (endedByGame) return true;
-        return playerQuit && !bigWindowSeen && seconds >= QUIT_AFTER_S;
+        if (crashed || started || unseen || killedReason >= 0) return false;
+        boolean window = bigWindowSeen || windowSeen && !AgvnBlackScreenRules.boxShown(lines);
+        if (endedByGame)
+            return !(bigWindowSeen && (exitClean || calmMs < CALM_MS) || leftSmallWindow()
+                    || window && seconds >= GOOD_AFTER_S);
+        return playerQuit && !window && seconds >= QUIT_AFTER_S && frozenCpu < AgvnFrozenRest.REST;
+    }
+
+    /**
+     * The game ended with exit code 0 just after the player pressed something, and had shown a window of its own but no
+     * message box: "Quit" in an old Unity game's resolution window or a visual novel's launcher.
+     */
+    boolean leftSmallWindow() {
+        return windowSeen && exitClean && calmMs < CALM_MS && !AgvnBlackScreenRules.boxShown(lines);
     }
 
     /** The game failed within a minute: it crashed or closed by itself, or never showed its window. */
@@ -102,12 +134,13 @@ final class AgvnEvidence {
 
     boolean holds(String condition) {
         switch (condition) {
-            case "failed": return crashed || noStart();
+            case "failed": return crashed || crashCode() || noStart();
             case "no-start": return noStart();
-            case "crash": return crashed;
+            case "crash": return crashed || crashCode();
             case "module-code": return crashed && AgvnEmulatorNoExec.moduleCode(lines);
             case "closed-on-start": return closedOnStart();
             case "ended": return crashed || endedByGame;
+            case "gpu-stopped": return AgvnGpuLost.stopped(this);
             case "ended-early": return endedEarly();
             case "godot-switched": return godotSwitched;
             case "changed": return changed;
@@ -122,9 +155,11 @@ final class AgvnEvidence {
             case "script-error": return scriptError;
             case "page-crash": return pageCrash;
             case "frozen": return frozen;
-            case "froze": return (frozeAtEnd() || loadingOnly()) && !stillLoading();
+            case "froze": // not one that ended by itself, or waits at a message box, before it showed anything
+                return (frozeAtEnd() || loadingOnly()) && !stillLoading()
+                        && !(noStart() && (endedByGame || AgvnBlackScreenRules.boxShown(lines)));
             case "loading": return stillLoading() && playerQuit; // it only needed more time
-            case "at-rest": return frozenCpu >= 0 && frozenCpu < AgvnFrozenRest.REST; // frozen, its threads waiting
+            case "at-rest": return frozenCpu >= 0 && frozenCpu < AgvnFrozenRest.REST && !leftAlone(); // its threads wait
             case "chromium": return chromium;
             case "helper-exe": return helperExe;
             case "media-new": return newMediaSource;
@@ -188,9 +223,25 @@ final class AgvnEvidence {
                 && (crashed || exitCrash || endedByGame && !exitKnown);
     }
 
-    /** The game stopped showing frames before it ended, though the player kept pressing ({@link #FROZEN_S}). */
+    /**
+     * The game ended by itself in its first minute with a crash code ({@link #exitCrash}) and no crash in Wine's log,
+     * which is mostly off: samples that crashed 4 to 6 s into a start on a POCO brought the player back to the library
+     * without a word (29/12/2026). Many games crash only while they close, after good play, so it is one only that soon,
+     * with nothing asked of the game for {@link #CALM_MS} (one that showed nothing had no "Exit" to press), and when the
+     * app did not stop it. Nor is it one where the list knows better: a .NET program, a phone short of RAM, a program
+     * that is no game, Chromium, a game that failed as it came up.
+     */
+    boolean crashCode() {
+        return exitCrash && endedByGame && !stopped && seconds < GOOD_AFTER_S && (calmMs >= CALM_MS || !windowSeen)
+                && !dotNet && lowRamFreeMb < 0 && !helperExe && !chromium && !closedOnStart();
+    }
+
+    /**
+     * The game stopped showing frames before it ended, though the player kept pressing ({@link #FROZEN_S}), or it was
+     * {@link #hung}: then nobody need have pressed anything.
+     */
     boolean frozeAtEnd() {
-        return frozenS >= FROZEN_S && frozenPresses >= FROZEN_PRESSES;
+        return hung || frozenS >= FROZEN_S && frozenPresses >= FROZEN_PRESSES;
     }
 
     /**
@@ -201,6 +252,17 @@ final class AgvnEvidence {
      */
     boolean loadingOnly() {
         return frozenS >= FROZEN_S && shownS >= 0 && shownS < FROZEN_S;
+    }
+
+    /**
+     * Nobody asked anything of the game since its last frame: the player pressed nothing and quit, or it left by itself
+     * with exit code 0. One that draws only when it has something new (an old Win32 program, a card game) is then as
+     * still, its threads as much at rest, as one that hangs. A sample on a POCO, open for 14 s and closed with "Thoát
+     * game", was told that its threads wait for each other for ever, with fixes that make it slower (29/12/2026). Not
+     * one that never showed anything: it has no picture to wait with.
+     */
+    boolean leftAlone() {
+        return (started || bigWindowSeen) && !frozeAtEnd() && (exitClean || playerQuit && frozenPresses == 0);
     }
 
     /**
@@ -226,10 +288,11 @@ final class AgvnEvidence {
     /**
      * The game drew its window and ran without a crash, a freeze, its GPU running out of tiler memory again and
      * again, showing only its loading screen or closing as it came up: its settings work and are kept
-     * (AgvnGoodConfig).
+     * (AgvnGoodConfig). A game that seldom draws has drawn it in a minute, if not {@link #started}.
      */
     boolean good() {
-        return started && !crashed && killedReason < 0 && !frozeAtEnd() && !loadingOnly() && !closedOnStart()
-                && !movieEnd() && tilerOoms < TILER_OOM_MANY && (playerQuit || seconds >= GOOD_AFTER_S);
+        return (started || bigWindowSeen && seconds >= GOOD_AFTER_S) && !crashed && killedReason < 0 && !frozeAtEnd()
+                && !loadingOnly() && !closedOnStart() && !movieEnd() && tilerOoms < TILER_OOM_MANY
+                && (playerQuit || seconds >= GOOD_AFTER_S);
     }
 }

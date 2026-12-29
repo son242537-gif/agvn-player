@@ -55,7 +55,6 @@
     <string name="agvn_ui_app_fm_success">Done!</string>
     <string name="agvn_ui_app_fm_cancelled">Cancelled</string>
     <string name="agvn_ui_app_fm_paste_error">Error: %1$s. The original file was kept.</string>
-    <string name="agvn_ui_app_fm_calculating">Calculating...</string>
     <string name="agvn_ui_app_fm_rename_failed">Rename failed</string>
     <string name="agvn_ui_app_fm_run_open">Run / Open</string>
     <string name="agvn_ui_app_fm_add_this_game">Add this game</string>

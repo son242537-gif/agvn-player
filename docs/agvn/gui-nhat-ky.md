@@ -39,6 +39,16 @@ app quyền đọc tệp, gói nằm trong `Android/data/com.agvn.player/files` 
 - **Chỉ khi người chơi bấm.** App không tự gửi gì, kể cả khi game văng.
 - **Gói .zip** đúng như tệp trong Download: nhật ký các lần chơi của game đó, `app/logcat.txt`, `app/thiet-bi.txt` (tên
   máy, Android, GPU, RAM), nhật ký của engine và của game. Không có ảnh hay tệp nào khác trên máy.
+- **Thông tin riêng bị lọc trước khi vào gói** (từ 29/12/2026, `AgvnLogPrivacy`): mọi tệp, của app, Wine hay game, đều đi qua
+  một chỗ lọc, ở cả "Gửi nhật ký" của game lẫn gói của Cài đặt và của hộp báo app bị tắt. Trong gói, chỗ bị lọc ghi:
+  `<email>`, `<account>` (tên tài khoản trên máy), `<ip>`, `<mac>`, `<login>` và `<token>` (phần đăng nhập, mã trong địa chỉ
+  web), `<user>` (tên người dùng trong `C:\Users\…`, `/home/…`, `/Users/…`: thường là máy tính của người làm game).
+  - Thứ cần để sửa lỗi còn nguyên: đường dẫn trong game, tên driver, mã lỗi, số phiên bản, cổng của chính máy
+    (`127.0.0.1`), thư mục người dùng của Wine (`xuser`). Bốn số như `31.0.15.123` thường là phiên bản: app chỉ coi là địa
+    chỉ mạng khi nó thuộc mạng trong nhà (`192.168…`), có cổng đi kèm, hoặc đứng sau một từ như "address", "connect to".
+  - Nhật ký gốc trong `AGVN-Player/logs/` trên máy không đổi. Ghi chú người chơi tự gõ khi gửi cũng không bị lọc (họ có
+    thể ghi cách liên lạc).
+  - Chữ sao chép qua lại với Wine và địa chỉ web game mở thì app không ghi vào nhật ký nào.
 - **Mấy dòng kèm theo** để đọc nhanh trong kênh: tên game, phiên bản app, tên máy và bản Android, ghi chú (mở đầu là
   điều người chơi chọn ở "Game đang bị gì?", luôn bằng tiếng Việt).
 - **Bản tóm tắt chữ** (`AgvnLogSummary`, tối đa 1500 ký tự), để người hỗ trợ và bot hỗ trợ đọc được mà không cần mở
@@ -71,12 +81,12 @@ app quyền đọc tệp, gói nằm trong `Android/data/com.agvn.player/files` 
 
 - `agvn/AgvnLogSend.java`: hộp hỏi, việc gửi, lý do lỗi. `agvn/AgvnLogShare.java`: thêm nút vào hộp "Đã lưu nhật ký".
   `agvn/AgvnSetupLogs.java`: nút khi app chưa cài xong. `agvn/AgvnLogFit.java`: bớt gói quá cỡ.
-  `agvn/AgvnLogSummary.java`: bản tóm tắt chữ. `agvn/AgvnLogSent.java`: hộp có mã sau khi gửi.
+  `agvn/AgvnLogPrivacy.java`: lọc thông tin riêng. `agvn/AgvnLogSummary.java`: bản tóm tắt chữ. `agvn/AgvnLogSent.java`: hộp có mã sau khi gửi.
   `agvn/AgvnLogCodes.java`: mã của các gói gửi gần nhất (`files/agvn/log-codes.properties`).
   `agvn/AgvnSiteLink.java`: chữ "agvn.io" bấm được.
   `agvn/AgvnLightLog.java`: nhật ký riêng của từng game "Chạy nhẹ" (xem `tu-sua-loi.md`, mục "Game HTML không có chữ").
 - `tools/agvn/nhat-ky-worker/worker.mjs`: trạm. Thử bằng `node tools/agvn/tests/nhat_ky_worker_sim.mjs`.
-- Test: `AgvnLogSendTest`, `AgvnLogShareTest`, `AgvnLogFitTest`, `AgvnLogSummaryTest`, `AgvnLogCodesTest`,
+- Test: `AgvnLogPrivacyTest`, `AgvnLogSendTest`, `AgvnLogShareTest`, `AgvnLogFitTest`, `AgvnLogSummaryTest`, `AgvnLogCodesTest`,
   `AgvnLightLogTest`, `AgvnSiteLinkTest`.
 
 ## Thứ tự phát hành
@@ -110,3 +120,6 @@ trạm mới vẫn chạy như trước (không hiện mã). App mới gửi t�
 10. Cài mới app trên máy còn trống dưới 2 GB: màn hình đầu nói app cần bao nhiêu và máy còn bao nhiêu. Chưa bấm "Cho
     phép", bấm "Gửi nhật ký": hộp liệt kê `cai-dat.txt`, gửi được. Bấm "Gửi nhật ký" lần nữa: cuối hộp có mã vừa nhận.
     Tắt mạng gửi lại: nút "Chia sẻ" mở được gói.
+11. Bật "Chia sẻ bộ nhớ tạm Android với Wine", sao chép một câu có một địa chỉ email, mở game Windows, dán câu đó trong
+    game, rồi "Gửi nhật ký". Mở gói, tìm câu đó và email đó trong mọi tệp: không có. `app/thiet-bi.txt`,
+    `su-kien.txt`, `tom-tat.txt` vẫn đủ phiên bản driver, đường dẫn và mã lỗi.

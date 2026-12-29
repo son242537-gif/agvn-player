@@ -128,6 +128,7 @@
     <string name="agvn_nc_dung_ask">โฟลเดอร์นี้และทุกอย่างในโฟลเดอร์จะถูกลบออกจากเครื่องถาวร กู้คืนไม่ได้:\n%1$s\n(%2$s)\n\nเกมจะหายไปจากคลังเกมด้วย</string>
     <string name="agvn_nc_dung_ask_saves">แอปจะเก็บสำเนาเซฟไว้ในเครื่องก่อนลบ</string>
     <string name="agvn_nc_dung_ask_no_saves">แอปไม่พบเซฟของเกมนี้ ถ้าเกมเก็บเซฟไว้ในโฟลเดอร์ข้างบน เซฟก็จะหายไปด้วย</string>
+    <string name="agvn_nc_dung_ask_unsure">แอปไม่แน่ใจว่าเกมนี้เก็บเซฟไว้ที่ไหน เซฟที่อยู่ในโฟลเดอร์ข้างบนจะหายไปและไม่มีอยู่ในสำเนา</string>
     <string name="agvn_nc_dung_remove">ลบเกมและไฟล์</string>
     <string name="agvn_nc_dung_removing">กำลังลบเกม…</string>
     <string name="agvn_nc_dung_no_copy_title">ยังเก็บเซฟไม่ได้</string>

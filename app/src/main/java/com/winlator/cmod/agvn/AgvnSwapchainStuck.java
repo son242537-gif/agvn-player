@@ -8,10 +8,12 @@ import java.util.regex.Pattern;
  * A DirectX game that froze right after DXVK made its swap chain again. A Unity 2022.3 game (D3D11, Adreno 830, app
  * 0.1.74, 03/11/2026) showed its Unity logo, then asked for its menu's resolution and vsync: DXVK made the swap chain
  * again in FIFO, printed its properties, and nothing more. The game's main thread waited at 0% CPU, black, at every
- * start, and its Player.log stopped there. It waits on the frame it presented: DXVK 2.x waits for each present
- * through VK_KHR_present_wait, which the wrapper may never answer for a swap chain made again
- * ({@link AgvnPresentSync}). The sign in Wine's tail: DXVK made a swap chain twice or more, and printed nothing after
- * the last one but its properties. With "froze" it is game-problems.json's "swapchain-frozen". Pure Java.
+ * start, and its Player.log stopped there. It was taken for a wait on the frame it presented (VK_KHR_present_wait,
+ * {@link AgvnPresentSync}). Tried on that game, this proved wrong: it was Unity's garbage collector ({@link
+ * AgvnUnityGc}), the game stopped somewhere else at each start, and the swap chain was only the last thing DXVK had to
+ * say. So a new start and the collector come first there. The sign in Wine's tail: DXVK made a swap chain twice or more,
+ * and printed nothing after the last one but its properties. With "froze" it is game-problems.json's
+ * "swapchain-frozen". Pure Java.
  *
  * <p>Nor did the game load a DLL after it: its code went on past that swap chain. Fuck Everything (Unity 6000.3, Adreno
  * 825, 30/11/2026) made its swap chain twice at start, drew its logo for 5 s, loaded steam_api64.dll, and froze 1-2 s

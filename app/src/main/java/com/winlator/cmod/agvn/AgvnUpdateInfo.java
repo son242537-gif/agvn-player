@@ -1,14 +1,22 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * The "agvn-update.txt" that tools/agvn/dang-ban-cap-nhat.ps1 attaches to a GitHub release: one "key=value" per
  * line, "#" for comments, one "notes=" line per line of release notes. "share" and "bad" may be missing: then every
- * phone is told of the version at once, and no version is known to be bad. An app passes over a line it does not know.
+ * phone is told of the version at once, and no version is known to be bad. The notes are Vietnamese; "notes.en=" and the
+ * like, one per line too, are the same in the app's other languages (AgvnLanguage: en, th, in, tl, zh), where somebody
+ * wrote them. "patch=", one for each of the last versions, says what a phone at that version needs beside its installed
+ * APK ({@link Patch}). An app passes over a line it does not know.
  * Example:
  * <pre>
  * versionCode=5
@@ -18,7 +26,9 @@ import java.util.Locale;
  * sha256=64 hex digits
  * share=20
  * bad=0.1.1,0.1.2-thu4
+ * patch=4 451234567 3123456 64 hex digits
  * notes=Sửa 9 cài đặt
+ * notes.en=9 settings fixed
  * </pre>
  */
 public final class AgvnUpdateInfo {
@@ -37,25 +47,49 @@ public final class AgvnUpdateInfo {
     static final String APK_PREFIX = RELEASES + "download/";
     static final long DAY_MS = 24L * 60 * 60 * 1000;
 
+    /**
+     * "patch=&lt;code of the older version> &lt;size of its APK> &lt;size of the patch> &lt;SHA-256 of the patch>": the
+     * file {@link AgvnUpdatePatch} makes this version's APK with. It lies beside that APK on the release.
+     */
+    static final class Patch {
+        static final Pattern LINE = Pattern.compile("(\\d{1,9}) (\\d{1,15}) (\\d{1,15}) ([0-9a-f]{64})");
+
+        final int fromCode;
+        final long fromSize, size;
+        final String sha256, url;
+
+        Patch(Matcher line, String apkUrl) {
+            fromCode = Integer.parseInt(line.group(1));
+            fromSize = Long.parseLong(line.group(2));
+            size = Long.parseLong(line.group(3));
+            sha256 = line.group(4);
+            url = apkUrl.substring(0, apkUrl.lastIndexOf('/') + 1) + "ban-va-tu-ma-" + fromCode + ".bin";
+        }
+    }
+
     public final int versionCode;
     public final String versionName;
     public final String apkUrl;
     public final long size;
     public final String sha256;
     public final String notes;
+    /** By language: what {@link #notes} says, in the ones the file has. */
+    private final Map<String, String> translated;
     /** Of 100 phones, how many the app tells of this version by itself ({@link AgvnUpdateTurn}). */
     private final int share;
     /** The names of versions known to be bad. */
     private final List<String> bad;
+    private final List<Patch> patches = new ArrayList<>();
 
     private AgvnUpdateInfo(int versionCode, String versionName, String apkUrl, long size, String sha256, String notes,
-                           int share, List<String> bad) {
+                           Map<String, String> translated, int share, List<String> bad) {
         this.versionCode = versionCode;
         this.versionName = versionName;
         this.apkUrl = apkUrl;
         this.size = size;
         this.sha256 = sha256;
         this.notes = notes;
+        this.translated = translated;
         this.share = share;
         this.bad = bad;
     }
@@ -67,6 +101,8 @@ public final class AgvnUpdateInfo {
         long size = 0;
         String name = null, apk = null, sha = null, bad = "";
         StringBuilder notes = new StringBuilder();
+        Map<String, String> translated = new HashMap<>();
+        List<Matcher> patches = new ArrayList<>();
         for (String raw : text.split("\r?\n")) {
             String line = raw.trim();
             int eq = line.indexOf('=');
@@ -81,8 +117,14 @@ public final class AgvnUpdateInfo {
                     case "sha256": sha = value.toLowerCase(Locale.ROOT); break;
                     case "share": if (value.matches("\\d{1,3}")) share = Integer.parseInt(value); break;
                     case "bad": bad = value; break;
+                    case "patch":
+                        Matcher patch = Patch.LINE.matcher(value);
+                        if (patch.matches()) patches.add(patch);
+                        break;
                     case "notes": if (notes.length() > 0) notes.append('\n'); notes.append(value); break;
-                    default: break;
+                    default:
+                        if (key.startsWith("notes.")) translated.merge(key.substring(6), value, (a, b) -> a + '\n' + b);
+                        break;
                 }
             } catch (NumberFormatException e) {
                 return null;
@@ -91,8 +133,17 @@ public final class AgvnUpdateInfo {
         boolean ok = code > 0 && name != null && !name.isEmpty() && size > 0
                 && apk != null && apk.startsWith(APK_PREFIX) && apk.endsWith(".apk") && !apk.contains("..")
                 && sha != null && sha.matches("[0-9a-f]{64}");
-        return ok ? new AgvnUpdateInfo(code, name, apk, size, sha, notes.toString(), share,
-                Arrays.asList(bad.split("\\s*,\\s*"))) : null;
+        if (!ok) return null;
+        AgvnUpdateInfo info = new AgvnUpdateInfo(code, name, apk, size, sha, notes.toString(), translated, share,
+                Arrays.asList(bad.split("\\s*,\\s*")));
+        for (Matcher patch : patches) info.patches.add(new Patch(patch, apk));
+        return info;
+    }
+
+    /** The patch made for the version on the phone, whose APK has this size; null: the whole APK is needed. */
+    Patch patchFrom(long installedCode, long installedSize) {
+        for (Patch p : patches) if (p.fromCode == installedCode && p.fromSize == installedSize && p.size > 0) return p;
+        return null;
     }
 
     /**
@@ -103,6 +154,13 @@ public final class AgvnUpdateInfo {
     static AgvnUpdateInfo newest(AgvnUpdateInfo stable, AgvnUpdateInfo beta) {
         if (beta == null) return stable;
         return stable == null || beta.versionCode > stable.versionCode ? beta : stable;
+    }
+
+    /** The notes for a player whose app is in {@code language} (AgvnLanguage.textLanguage): else English, else Vietnamese. */
+    String notesFor(String language) {
+        if (AgvnLanguage.VIETNAMESE.equals(language)) return notes;
+        String own = translated.get(language);
+        return own != null ? own : translated.getOrDefault("en", notes);
     }
 
     /** True for a test build: its APK is the one attached to the {@link #BETA_TAG} pre-release. */

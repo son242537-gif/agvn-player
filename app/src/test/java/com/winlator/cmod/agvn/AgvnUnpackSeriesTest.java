@@ -155,6 +155,24 @@ public class AgvnUnpackSeriesTest {
     }
 
     @Test
+    public void theRoomForAllOfThemIsLookedAtFirst() throws Exception {
+        File first = zip("Hoa.part1.zip", null, "Hoa/Game.exe", b("MZ"));
+        zip("Hoa.part2.zip", null, "Hoa/data1.bin", big);
+        zip("Hoa.part3.zip", null, "Hoa/data2.bin", big);
+        AgvnUnpackFixtures.Quiet quiet = new AgvnUnpackFixtures.Quiet();
+        try { // room for each of them, not for all
+            AgvnUnpack.extract(first, null, games, null, quiet, AgvnUnpack.SPARE_BYTES + 200_000);
+            fail("unpacked");
+        } catch (AgvnUnpackException e) {
+            assertEquals(Reason.NO_SPACE, e.reason);
+            assertEquals("what the whole set lacks", 2 + 2 * 120_000 - 200_000, e.bytes);
+        }
+        assertNull("told before a file was written", quiet.last);
+        assertEquals("nothing left behind", 0, games.list().length);
+        AgvnUnpack.extract(first, null, games, null, quiet, AgvnUnpack.SPARE_BYTES + 2 + 2 * 120_000);
+    }
+
+    @Test
     public void onePasswordOpensAllAndAFailureLeavesNothing() throws Exception {
         File first = zip("Khoa.part1.zip", "mật khẩu", "Khoa/Game.exe", b("MZ"));
         zip("Khoa.part2.zip", "mật khẩu", "Khoa/data.bin", big);

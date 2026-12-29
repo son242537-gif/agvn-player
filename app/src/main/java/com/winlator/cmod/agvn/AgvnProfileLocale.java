@@ -64,7 +64,7 @@ final class AgvnProfileLocale {
         if (now.equals(recorded)) return null;
         File exe = AgvnHtmlGame.exeIn(s.file);
         String own = AgvnLocale.forGame(null, AgvnRunMode.engine(s.getExtra(AgvnGameImporter.EXTRA_ENGINE)),
-                gameDir != null ? gameDir.getName() : null, exe != null ? exe.getName() : null);
+                gameDir != null ? gameDir.getName() : null, exe != null ? exe.getName() : null, s.getExtra(AgvnExeLanguage.EXTRA));
         if (own == null) own = "";
         String after = recorded.isEmpty() ? unrecorded(current, recordOf(other), now, own)
                 : apply(current, recorded, now, own);

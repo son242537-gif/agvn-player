@@ -65,6 +65,19 @@ public class AgvnUnpack7zTest {
         assertFalse(new File(r.dir, "My Game").exists());
     }
 
+    /** With 7-Zip's program put first ({@link AgvnUnpack#route}), a phone where it is missing or does not start loses nothing. */
+    @Test
+    public void javaUnpacksWhereTheProgramCannotRun() throws Exception {
+        File z = AgvnUnpackFixtures.sevenZ(new File(downloads, "Hoa.7z"), "Hoa/Game.exe", "MZ", "Hoa/data/a.txt", "a");
+        File broken = AgvnUnpackFixtures.write(new File(downloads, "libagvn7zz.so"), AgvnUnpackFixtures.bytes("no program"));
+        for (File program : new File[]{null, broken}) {
+            AgvnUnpack.Result r = AgvnUnpack.route(AgvnArchiveKind.resolve(z), null, games, program, new AgvnUnpackFixtures.Quiet(), -1, true);
+            assertEquals(new File(games, "Hoa"), r.dir);
+            assertEquals("a", AgvnUnpackFixtures.read(new File(r.dir, "data/a.txt")));
+            AgvnUnpackFixtures.delete(r.dir);
+        }
+    }
+
     @Test
     public void partsAreReadAsOneArchive() throws Exception {
         File z = AgvnUnpackFixtures.sevenZ(new File(downloads, "Game.7z"), "Game.exe", "MZ", "data/a.dat", "0123456789abcdefghij0123456789", "data/b.dat", "bbb");
@@ -132,6 +145,34 @@ public class AgvnUnpack7zTest {
             assertEquals(lockNames ? Reason.DAMAGED : Reason.WRONG_PASSWORD, failure(z, "pw"));
             assertEquals(Reason.WRONG_PASSWORD, failure(z, "pw2"));
         }
+    }
+
+    /** Its file list says it is packed three times over, the last time by itself: older readers followed that until the memory was full. */
+    @Test
+    public void aMadeUpArchiveThatRunsInACircleIsDamaged() throws Exception {
+        byte[] list = {0x17, 6, 0, 1, 9, 1, 0, // EncodedHeader; one packed stream of one byte
+                7, 0x0B, 1, 0, 3, 1, 0, 1, 0, 1, 0, // one folder of three coders that only copy
+                0, 1, 0, 0, // the first reads what the second wrote, and what it wrote itself
+                0x0C, 1, 1, 1, 0, 0};
+        java.nio.ByteBuffer start = java.nio.ByteBuffer.allocate(20).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+        start.putLong(1).putLong(list.length).putInt((int) crc(list));
+        java.nio.ByteBuffer all = java.nio.ByteBuffer.allocate(33 + list.length).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+        all.put(new byte[]{'7', 'z', (byte) 0xBC, (byte) 0xAF, 0x27, 0x1C, 0, 4}).putInt((int) crc(start.array())).put(start.array());
+        all.put((byte) 1).put(list);
+        File z = AgvnUnpackFixtures.write(new File(downloads, "Vong.7z"), all.array());
+        try {
+            unpack(z, null);
+            fail();
+        } catch (AgvnUnpackException e) {
+            assertEquals(Reason.DAMAGED, e.reason);
+            for (Throwable t = e; t != null; t = t.getCause()) assertFalse("found by looking, not by a full memory", t instanceof OutOfMemoryError);
+        }
+    }
+
+    private static long crc(byte[] data) {
+        java.util.zip.CRC32 crc = new java.util.zip.CRC32();
+        crc.update(data);
+        return crc.getValue();
     }
 
     @Test

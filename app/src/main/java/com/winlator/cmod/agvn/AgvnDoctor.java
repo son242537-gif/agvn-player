@@ -107,6 +107,7 @@ public final class AgvnDoctor {
                     + "bấm " + ev.frozenPresses + " lần mà hình không đổi): không tính là lần chạy tốt");
             if (ev.movieEnd()) AgvnSessionLog.event("Game tắt " + ev.movieEndMs / 1000.0
                     + " giây sau khi Wine bắt đầu mở phim: không tính là lần chạy tốt");
+            if (AgvnDirectRun.done(s.file, ev)) return; // an installer or a tool opened in the file manager, its work done
             diagnose(ctx, s, ev, ranWith, true);
         } catch (RuntimeException e) {
             Log.w(TAG, "doctor: game end not read", e);
@@ -128,9 +129,11 @@ public final class AgvnDoctor {
             String crash = AgvnUnityCrashFiles.inLogs(AgvnSessionNotes.engineLogs(notes, start), start);
             AgvnExitReason.Exit exit = AgvnSessionNotes.removedByPlayer(notes) ? null : AgvnExitReason.exit(ctx, start);
             List<String> wine = AgvnWineTail.saved(dir);
-            Shortcut s = exit == null && crash == null && wine.isEmpty() ? null : AgvnRelaunch.find(ctx,
+            Shortcut s = AgvnRelaunch.find(ctx,
                     (int) AgvnSessionNotes.value(notes, "container", -1), AgvnSessionNotes.text(notes, "shortcut"));
             if (s == null) return;
+            if (exit == null && crash == null && wine.isEmpty() // nothing told, as on the phones an update stopped
+                    && AgvnGoodParts.finding(ctx, s, AgvnGoodConfig.load(ctx, s)) == null) return;
             AgvnEvidence ev = new AgvnEvidence();
             ev.engine = s.getExtra(AgvnGameImporter.EXTRA_ENGINE);
             ev.ramSaved = AgvnMemorySaver.ranOut(s);
@@ -149,12 +152,15 @@ public final class AgvnDoctor {
     private static void diagnose(Context ctx, Shortcut s, AgvnEvidence ev, Map<String, String> now, boolean timed) {
         if (AgvnOpenGlCheck.zinkFailed(ev.lines)) AgvnOpenGlCheck.failed(ctx, s); // no more WineD3D with this driver
         boolean noFreedreno = AgvnOpenGlCheck.freedrenoFailed(ev.lines) && AgvnOpenGlCheck.freedrenoFailed(ctx); // new
-        if (noFreedreno && timed && ev.endedEarly()) {
+        if (noFreedreno && timed && ev.endedEarly()) { // the game failed for it alone: nothing else to say of it
+            boolean again = AgvnAutoStart.again(ctx, s); // at once, now with Zink
             AgvnSessionLog.event("Driver OpenGL freedreno không mở được GPU của máy này: từ giờ OpenGL chạy qua Vulkan"
-                    + " (Zink), và game được mở lại ngay");
-            AgvnDoctorStore.relaunch(ctx, s); // the game failed for it alone: it starts again at once, now with Zink
+                    + " (Zink)" + (again ? ", và game được mở lại ngay" : ""));
+            AgvnProblemCatalog.Finding switched = catalog(ctx).finding(AgvnOpenGlCheck.SWITCHED, Collections.emptyMap());
+            if (!again && switched != null) AgvnDoctorStore.ask(ctx, s, switched); // else the game closed without a word
             return;
         }
+        if (timed && AgvnAutoFix.ended(ctx, s, ev, now)) return; // the fix the app tried by itself went back
         if (timed && AgvnRepairEnd.afterGame(ctx, s, ev, now)) return; // the fix on trial went back: its report goes on
         Properties state = AgvnGoodConfig.load(ctx, s);
         List<String> changed = AgvnGoodConfig.changed(AgvnGoodConfig.asRun(AgvnGoodConfig.good(state), s.container),
@@ -163,10 +169,16 @@ public final class AgvnDoctor {
         ev.changed = AgvnGoodConfig.hasGood(state)
                 && !Collections.disjoint(changed, AgvnGoodConfig.changedByPlayer(state, now));
         AgvnProblemCatalog.Finding f = catalog(ctx).find(ev);
+        if (timed) AgvnFixMemory.afterGame(ctx, state, now, f == null && ev.good(), f != null ? f.id() : null);
         if (timed && AgvnFailedFix.ended(state, now, AgvnRepairEnd.endedTooSoon(ev, f != null), AgvnUpdater.installedCode(ctx)))
             AgvnGoodConfig.save(ctx, s, state);
+        if (f == null) f = AgvnGoodParts.finding(ctx, s, state); // only that it shows nothing since the app's update
         if (f == null) {
-            if (keepsGood(ev, state, timed && AgvnDoctorStore.relaunchAsked(ctx, s, AgvnSessionTrack.startMs()))) {
+            if (timed && ev.endedByGame && ev.seconds < AgvnEvidence.GOOD_AFTER_S)
+                AgvnSessionLog.event(AgvnOwnWindow.closedSoon(ev.seconds, AgvnGameEnd.told())); // what a report can tell
+            boolean again = timed && AgvnDoctorStore.relaunchAsked(ctx, s, AgvnSessionTrack.startMs());
+            if (timed && !again) AgvnRepairAsk.leave(ctx, s, state); // did the fix on trial help? Left unanswered
+            if (keepsGood(ev, state, again)) {
                 AgvnGoodConfig.setGood(state, AgvnGoodConfig.asLeft(now, AgvnGoodConfig.snapshot(s)));
                 AgvnGoodConfig.save(ctx, s, state);
             }
@@ -180,13 +192,16 @@ public final class AgvnDoctor {
             AgvnGoodConfig.save(ctx, s, state);
         }
         if (AgvnOpenGlCheck.keepShort(ctx, s, state, f.id(), now)) AgvnGoodConfig.save(ctx, s, state); // no more WineD3D
-        AgvnSessionLog.event("Tự sửa lỗi: " + f.id() + " – " + f.title());
+        AgvnSessionLog.event("Tự sửa lỗi: " + f.id() + " – " + f.title()
+                + AgvnStartStep.note(f.params, AgvnLaunchSteps.reached(AgvnSessionTrack.firstFrameMs())));
         Log.i(TAG, "doctor: " + f.id() + " for " + s.name);
         if (AgvnMemorySaver.ranOutOfRam(f.id())) { // its next starts save the most RAM
             String basis = ev.ramBasis(timed ? AgvnGameEnd.told() : null);
             AgvnSessionLog.event("Căn cứ kết luận hết RAM: " + basis);
             AgvnMemorySaver.markRamShort(s, f.id() + ": " + basis);
         }
+        AgvnAutoFix.failed(s, state, f, ev, now, timed); // twice the same: the next start tries a fix by itself
+        AgvnGoodConfig.save(ctx, s, state);
         AgvnDoctorStore.ask(ctx, s, f);
     }
 
@@ -228,6 +243,8 @@ public final class AgvnDoctor {
         ev.playerQuit = AgvnSessionTrack.playerQuit();
         ev.started = AgvnSessionTrack.started();
         ev.bigWindowSeen = AgvnSessionTrack.bigWindowSeen();
+        ev.windowSeen = AgvnOwnWindow.seen();
+        ev.unseen = AgvnSessionTrack.unseen();
         ev.seconds = AgvnSessionTrack.seconds(nowMs);
         ev.stopped = AgvnSessionTrack.stopped(System.nanoTime());
         ev.smallScreen = screenLines(screen) < SMALL_SCREEN_LINES;
@@ -239,7 +256,9 @@ public final class AgvnDoctor {
         ev.stretchS = AgvnSessionTrack.lastStretchSecondsAtEnd();
         ev.stretchPresses = AgvnSessionTrack.pressesInLastStretch();
         ev.frozenPresses = AgvnSessionTrack.pressesWithoutFrame();
+        ev.hung = AgvnStartHang.hung();
         AgvnStillLoading.into(ev, AgvnSessionTrack.endMs()); // what it still took in then
+        ev.calmMs = AgvnMemoryWatch.sincePlayerInput(AgvnSessionTrack.endMs());
         ev.tilerOoms = AgvnWineTail.get().tilerOoms();
         ev.chromium = GameExeResolver.chromiumShell(AgvnEngineLogs.gameDir(s)); // Electron, NW.js: "Chạy nhẹ" may take its page
         String helper = AgvnExeMain.helperName(s); // UnityCrashHandler64.exe started, no game beside it
@@ -253,6 +272,8 @@ public final class AgvnDoctor {
         ev.processEnded = AgvnRamLimit.endedAProcess();
         ev.movieEndMs = AgvnMovieEnd.msBefore(AgvnSessionTrack.endMs()); // a game that ended as its movie began
         if (ev.lowRamFreeMb >= 0) ev.params.put("free", String.valueOf(ev.lowRamFreeMb));
+        AgvnStartStep.into(ev, AgvnSessionTrack.desktopSeen());
+        AgvnGpuLost.into(ev, AgvnBlackScreen.stayedBlack());
         return ev;
     }
 

@@ -336,10 +336,10 @@ Là gì: Paano humihingi ang driver ng memory na sabay binabasa at sinusulatan n
 Vì sao chỉnh: Palitan lang kapag kusang nagsasara ang game mo pagbukas o habang naglo-load, o may error sa graphics memory.
 Chỉnh thế nào: Hayaan sa auto (default). Kung may error na gaya ng nasa itaas, subukan isa-isa ang dmabuf, ahb, opaque; kung hindi gumanda, ibalik sa auto.
 
-[Lưu game]
-Là gì: Ino-on ang pag-back up ng saves (progress sa laro) para sa game na ito lang. Hinahanap ng app ang save folder sa virtual na Windows drive at itinatago ang kopya sa folder na AGVN-Player/Saves.
-Vì sao chỉnh: Magandang i-on bago burahin ang game, i-install ulit ang app, palitan ang environment o sumubok ng kakaibang setting, para hindi mawala ang progress.
-Chỉnh thế nào: Pindutin ang “I-back up ngayon” para mag-back up, “Ibalik” para ibalik ang pinakabagong backup sa ibabaw ng kasalukuyang save. Kung sa mismong folder ng game nagse-save ang game (gaya ng maraming RPG Maker game), hindi ito naba-back up dito.
+[Save của game]
+Là gì: Dito makikita ang save (progress) ng game na ito at ang mga backup nito ayon sa petsa at oras. Nasa folder na AGVN-Player/Saves ang mga backup.
+Vì sao chỉnh: Gamitin kapag nasira ang save o napatungan nang hindi sinasadya, para bumalik sa mas luma. Mag-back up din bago burahin ang game, i-install ulit ang app o palitan ang environment.
+Chỉnh thế nào: Pindutin ang “Buksan”. Pindutin ang “I-back up ngayon” para magtabi ng isa pa. Pindutin ang “Ibalik” sa tabi ng gusto mo: magtatanong muna ang app at itatabi ang kasalukuyang save, kaya maibabalik mo pa rin ito. Para maglaro mula sa simula, pindutin ang “Burahin ang save, magsimula ulit” sa ibaba: magba-back up din muna ang app.
 
 [Lọc texture]
 Là gì: Paano pinapalaki ang larawan ng game para magkasya sa screen ng phone. Hindi nito binabago ang kalidad ng texture sa game. Bilinear at Pinakamalapit na punto lang ang nasa EGL na Renderer ng display.
@@ -354,7 +354,7 @@ Chỉnh thế nào: Walang background music ang game: piliin ang wt_210k_G.sf2 (
 [Môi trường chạy]
 Là gì: Ang Environment ay sariling virtual na Windows, may Wine/Proton (tumutulong magpatakbo ng Windows game), driver at settings. Ipinapakita rito kung saang environment tumatakbo ang game.
 Vì sao chỉnh: Palitan kapag hindi tumatakbo o madalas mag-error ang game sa kasalukuyang Wine/Proton, o gusto mo ng hiwalay na settings para sa game na ito nang hindi naaapektuhan ang ibang game.
-Chỉnh thế nào: Kapag pumili ng ibang environment, kokopyahin doon ang game at maiiwan ang luma. Hindi kusang sumasama ang saves: i-back up, saka ibalik sa bago. Kung iisa lang ang environment, pindutin ang + para gumawa ng bago.
+Chỉnh thế nào: Pumili ng ibang environment at ililipat doon ng app ang game kasama ang saves at settings nito. Kung hindi alam ng app kung saan nagse-save ang game, sasabihin nito: kapag wala ang save mo, ibalik ang game. Kung iisa lang ang environment, pindutin ang + para gumawa ng bago.
 
 [Mở chế độ Big Picture khi khởi động]
 Là gì: Ang Big Picture ay malaking screen para pumili ng game, ini-scroll ayon sa cover, bagay sa TV o controller. Kapag naka-on, diretso ka roon tuwing bubuksan ang app.
@@ -437,9 +437,9 @@ Vì sao chỉnh: I-on kapag gusto mong punong-puno ang screen. Mas mahaba ang sc
 Chỉnh thế nào: Default: naka-off (tamang ratio). Ang game na may sariling pili sa "I-stretch sa buong screen" sa settings ng game ay susunod sa pili nito. Mag-a-apply sa susunod na pagbukas ng game.
 
 [Sao lưu bản lưu cho mọi game]
-Là gì: Kapag naka-on, tuwing nagsasara ang game, kusang hahanapin at iko-compress ng app ang saves nito sa folder na AGVN-Player/Saves/<pangalan ng game>/ sa storage ng phone.
-Vì sao chỉnh: I-on para hindi mawala ang progress kapag nag-error ang game, nabura ang data o in-install ulit ang app.
-Chỉnh thế nào: Default: naka-off. Nai-back up lang ang game na nahanapan ng app ng sariling save folder. Isang pinakabagong auto backup ang itinatago sa bawat game; para magtago ng higit pa, pindutin ang “I-back up ngayon” sa Mga save ng game.
+Là gì: Kapag naka-on, pagkatapos ng bawat laro, kusang bina-back up ng app ang save ng game kapag nagbago ito. Nasa folder na AGVN-Player/Saves/<pangalan ng game>/ sa storage ng phone ang mga backup.
+Vì sao chỉnh: Mas mabuting naka-on para hindi mawala ang progress kapag nasira ang save, nabura ang data o in-install ulit ang app.
+Chỉnh thế nào: Default: naka-on. 3 pinakabagong auto backup ang itinatago sa bawat game; para magtago ng higit pa, pindutin ang “I-back up ngayon” sa Mga save ng game. Doon mo rin ito mai-o-on o mai-o-off para sa isang game lang.
 
 [Shader Async]
 Là gì: Pinapagawa sa DXVK ang shader (maliit na program na gumagawa ng visual effect) sa background para hindi tumigil at maghintay ang game. May epekto lang sa DXVK na may async o gplasync sa pangalan.
@@ -502,9 +502,9 @@ Vì sao chỉnh: Para sa pagkakataong ginugulo ng controller (totoong controller
 Chỉnh thế nào: Hayaang naka-off (default). Para i-off lang sa isang game, gamitin ang I-off ang XInput sa settings ng game na iyon. Pagkapalit, buksan ulit ang game.
 
 [Tự động sao lưu]
-Là gì: Tuwing nagsasara ang game, kusang bina-back up ng app ang save folder ng game. Laging pinapalitan ng bagong auto backup ang luma, at hindi nagagalaw ang mga backup na ikaw mismo ang gumawa.
-Vì sao chỉnh: I-on para hindi mo na kailangang tandaang mag-back up, kung sakaling masira ang save o aksidente mong mabura ang game.
-Chỉnh thế nào: Gumagana lang kapag nahanap na ng app ang sariling save folder (tingnan ang “Mga lokasyon ng save ng game”). Lumabas gamit ang power button sa menu ng game, huwag i-swipe pasara ang app. Kapag naka-on ang “I-back up ang saves ng lahat ng game”, laging naka-on ito.
+Là gì: Pagkatapos ng bawat laro, kusang bina-back up ng app ang save ng game kapag nagbago ito, kahit biglang nagsara ang game. Itinatabi ang 3 pinakabagong auto backup, at hindi nagagalaw ang mga backup na ikaw mismo ang gumawa.
+Vì sao chỉnh: Mas mabuting naka-on, kung sakaling masira o mapatungan ang save, o aksidente mong mabura ang game. I-off kung kailangan mo ng espasyo.
+Chỉnh thế nào: Default: naka-on. Para sa game na ito lang ang switch na ito; para sa lahat ng game, pumunta sa Settings → “I-back up ang saves ng lahat ng game”. Hindi kusang bina-back up ang napakalaking save: pindutin ang “I-back up ngayon”.
 
 [Visual C++ 2010]
 Là gì: Ang Visual C++ 2010 runtime library (msvcp100, msvcr100) na kailangan ng maraming game at tool para mabuksan.

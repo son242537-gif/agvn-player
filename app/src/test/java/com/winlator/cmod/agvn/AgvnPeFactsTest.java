@@ -82,7 +82,7 @@ public class AgvnPeFactsTest {
         assertNull(AgvnPeFacts.describe(new File(tmp.getRoot(), "missing.exe")));
     }
 
-    /** A 32-bit game out of memory is offered 4 GB of addresses only when its exe has 2 GB (AgvnLargeAddress). */
+    /** The fixes about a 32-bit game's addresses are for an exe Windows would give 2 GB (AgvnLargeAddress). */
     @Test
     public void a32BitExeWithoutTheLargeAddressMarkHasTwoGigabytes() throws Exception {
         File plain = tmp.newFile("Game.exe");
@@ -101,11 +101,30 @@ public class AgvnPeFactsTest {
         File none = tmp.newFile("notes.txt");
         Files.write(none.toPath(), "not a program".getBytes(StandardCharsets.US_ASCII));
         assertEquals(false, AgvnPeFacts.smallAddressSpace(none));
-        // the switch goes among the game's own variables, beside what is there
-        assertEquals(false, AgvnLargeAddress.on("WINEDEBUG=-all"));
-        String with = AgvnLargeAddress.with("WINEDEBUG=-all");
-        assertEquals("WINEDEBUG=-all WINE_LARGE_ADDRESS_AWARE=1", with);
-        assertEquals(true, AgvnLargeAddress.on(with));
-        assertEquals("WINE_LARGE_ADDRESS_AWARE=1", AgvnLargeAddress.with(""));
+    }
+
+    /** Proton gives 4 GB with nothing set: setting that again was a button that changed nothing. */
+    @Test
+    public void onlyAValueOtherThanOneKeepsA32BitGameAtTwoGigabytes() {
+        assertEquals("nothing set", false, AgvnLargeAddress.off("WINEDEBUG=-all", ""));
+        assertEquals("what the button of before set", false, AgvnLargeAddress.off("WINE_LARGE_ADDRESS_AWARE=1", ""));
+        String with = AgvnLockFixes.withVar("WINEDEBUG=-all", AgvnLargeAddress.ENV, "0");
+        assertEquals("WINEDEBUG=-all WINE_LARGE_ADDRESS_AWARE=0", with);
+        assertEquals(true, AgvnLargeAddress.off(with, ""));
+        assertEquals("the container's", true, AgvnLargeAddress.off("", "WINE_LARGE_ADDRESS_AWARE=0"));
+        assertEquals("the game's own comes first", false,
+                AgvnLargeAddress.off("WINE_LARGE_ADDRESS_AWARE=1", "WINE_LARGE_ADDRESS_AWARE=0"));
+        assertEquals("Wine asks whether it is 1", true, AgvnLargeAddress.off("WINE_LARGE_ADDRESS_AWARE=10", ""));
+    }
+
+    /** 2 GB can only cost a game memory, so it is a button for a crash, never for a lack of memory nor by itself. */
+    @Test
+    public void twoGigabytesAreOfferedForACrashOnly() throws Exception {
+        AgvnDoctorTest.load();
+        for (AgvnProblemCatalog.Problem p : AgvnDoctorTest.catalog.all())
+            assertEquals(p.id, p.id.equals("crash") || p.id.equals("report-crash"), p.fixes.contains(AgvnLargeAddress.LESS));
+        assertEquals(false, AgvnAutoRules.FIXES.contains(AgvnLargeAddress.LESS)
+                || AgvnAutoRules.SLOWER.contains(AgvnLargeAddress.LESS));
+        assertEquals("a setting of Wine's", false, AgvnFixes.fits(AgvnLargeAddress.LESS, AgvnHtmlGame.RUNNER_RGSS));
     }
 }

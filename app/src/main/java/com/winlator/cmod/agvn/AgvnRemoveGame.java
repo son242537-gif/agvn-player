@@ -14,8 +14,6 @@ import com.winlator.cmod.container.Shortcut;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Collections;
-import java.util.List;
 
 /**
  * "Xóa game và tệp" on "Dung lượng". Removing a game from the library leaves its files, several GB that nothing in the
@@ -32,7 +30,9 @@ final class AgvnRemoveGame {
     private AgvnGameFolder.Answer answer;
     private File dir, copy;
     private long size;
-    private boolean saves, notCopied;
+    private boolean running, saves, sure, notCopied;
+    /** What a web game's page keeps where the app does not reach; or "". */
+    private String more = "";
 
     private AgvnRemoveGame(Activity a, Shortcut s, Runnable done) {
         this.a = a;
@@ -60,13 +60,18 @@ final class AgvnRemoveGame {
     }
 
     private void look() {
+        running = AgvnSaveKeeper.playing(a);
+        if (running) return;
         AgvnStorageGames library = new AgvnStorageGames(a);
         answer = library.check(s);
         dir = library.folder(s);
         if (answer.state != AgvnGameFolder.State.OWN) return;
         size = AgvnGameFolder.size(dir, () -> false);
         try {
-            saves = hasSaves();
+            more = AgvnHtmlStoreVisit.copy(a, s); // a page game's saves, from its page to their file
+            AgvnSaveSet found = AgvnSaveSet.of(s);
+            saves = !found.isEmpty();
+            sure = found.known;
         } catch (IOException | RuntimeException e) {
             Log.w(TAG, "saves not read: " + s.name, e);
             saves = true; // it may; the copy says so when it cannot be made
@@ -74,6 +79,10 @@ final class AgvnRemoveGame {
     }
 
     private void question() {
+        if (running) {
+            say(a.getString(R.string.agvn_nc_luu_reset_running));
+            return;
+        }
         switch (answer.state) {
             case GONE:
                 new AlertDialog.Builder(a).setTitle(s.name).setMessage(R.string.agvn_nc_dung_gone)
@@ -90,7 +99,8 @@ final class AgvnRemoveGame {
                 break;
             default:
                 String text = a.getString(R.string.agvn_nc_dung_ask, AgvnSaveDialogs.readable(dir), Formatter.formatShortFileSize(a, size))
-                        + "\n\n" + a.getString(saves ? R.string.agvn_nc_dung_ask_saves : R.string.agvn_nc_dung_ask_no_saves);
+                        + "\n\n" + a.getString(saves ? R.string.agvn_nc_dung_ask_saves : R.string.agvn_nc_dung_ask_no_saves)
+                        + (saves && !sure ? "\n\n" + a.getString(R.string.agvn_nc_dung_ask_unsure) : "") + more;
                 confirm(a.getString(R.string.agvn_nc_dung_ask_title, s.name), text, R.string.agvn_nc_dung_remove, true);
         }
     }
@@ -103,6 +113,8 @@ final class AgvnRemoveGame {
 
     /** {@code keep}: nothing is removed before the saves are copied. */
     private void remove(boolean keep) {
+        running = AgvnSaveKeeper.playing(a);
+        if (running) return;
         answer = new AgvnStorageGames(a).check(s); // a question may stay open for long, and a game be unpacked meanwhile
         if (answer.state != AgvnGameFolder.State.OWN) return;
         notCopied = keep && saves && !copySaves();
@@ -112,7 +124,7 @@ final class AgvnRemoveGame {
     }
 
     private void removed() {
-        if (answer.state != AgvnGameFolder.State.OWN) {
+        if (running || answer.state != AgvnGameFolder.State.OWN) {
             question();
             return;
         }
@@ -132,24 +144,18 @@ final class AgvnRemoveGame {
         new AlertDialog.Builder(a).setTitle(s.name).setMessage(text).setPositiveButton(R.string.agvn_close, null).show();
     }
 
-    private boolean hasSaves() throws IOException {
-        AgvnHtmlStoreVisit.copy(a, s); // a page game's saves, from its page to their file
-        for (AgvnSaveLocations.Location place : AgvnSaveLocations.find(s)) if (!AgvnSaveCopy.files(place).isEmpty()) return true;
-        return !prefs().isEmpty();
-    }
-
-    private List<String> prefs() throws IOException {
-        String key = AgvnSaveDialogs.prefsKey(s);
-        return key == null ? Collections.emptyList()
-                : AgvnSavePrefs.read(new File(s.container.getRootDir(), ".wine/user.reg"), key);
-    }
-
-    /** As "Xuất save" zips them, in the folder where a game added again under this name finds them. */
+    /**
+     * As "Xuất save" zips them, in the folder where a game added again under this name finds them. True once the copy has
+     * each of them, byte for byte: the files themselves may go now.
+     */
     private boolean copySaves() {
         try {
+            AgvnHtmlStoreVisit.copy(a, s); // the question may have been open for long
+            AgvnSaveSet found = AgvnSaveSet.of(s);
+            if (found.isEmpty()) return false; // there were some, or they could not be read: the player says what now
             File zip = AgvnSaveDialogs.newZip(s, "save");
-            if (AgvnSaveTransfer.export(AgvnSaveLocations.find(s), prefs(), s.name, zip) > 0) copy = zip;
-            else zip.delete(); // only what could not be read made it seem that there are some
+            if (found.write(zip) > 0 && AgvnSaveSet.of(s).in(zip, true)) copy = zip;
+            else zip.delete();
             return copy != null;
         } catch (IOException | RuntimeException e) {
             Log.w(TAG, "saves not copied: " + s.name, e);

@@ -128,6 +128,7 @@
     <string name="agvn_nc_dung_ask">将从手机中永久删除这个文件夹和里面的所有内容，无法恢复：\n%1$s\n（%2$s）\n\n游戏也会从游戏库中移除。</string>
     <string name="agvn_nc_dung_ask_saves">删除前，应用会先在手机里保存一份存档。</string>
     <string name="agvn_nc_dung_ask_no_saves">应用没有找到这个游戏的存档。如果存档就在上面的文件夹里，也会一起丢失。</string>
+    <string name="agvn_nc_dung_ask_unsure">应用不确定这个游戏把存档放在哪里。放在上面文件夹里的存档会丢失，也不在备份里。</string>
     <string name="agvn_nc_dung_remove">删除游戏和文件</string>
     <string name="agvn_nc_dung_removing">正在删除游戏…</string>
     <string name="agvn_nc_dung_no_copy_title">未能保存存档</string>
