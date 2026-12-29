@@ -13,6 +13,7 @@
     <string name="agvn_nc_update_note">คุณออกจากแอปหรือปิดหน้าจอได้ การดาวน์โหลดจะทำงานต่อ อย่าปัด AGVN Player ทิ้ง</string>
     <string name="agvn_nc_update_use_mobile">ใช้เน็ตมือถือ</string>
     <string name="agvn_nc_update_metered">โทรศัพท์กำลังใช้เน็ตมือถือ เวอร์ชันใหม่ยังต้องดาวน์โหลดอีกประมาณ %1$s ถ้าเน็ตมีจำกัด ควรรอใช้ Wi-Fi</string>
+    <string name="agvn_nc_update_metered_wifi">Wi-Fi นี้อาจคิดเงินตามปริมาณเน็ต เช่น แชร์มาจากโทรศัพท์เครื่องอื่น หรือกำลังเปิด VPN อยู่ เวอร์ชันใหม่ยังต้องดาวน์โหลดอีกประมาณ %1$s ดาวน์โหลดตอนนี้เลยไหม</string>
     <string name="agvn_nc_update_wait_wifi">Wi-Fi หลุด แอปกำลังรอ Wi-Fi เพื่อไม่ให้เปลืองเน็ตมือถือ</string>
     <string name="agvn_nc_update_wait_network">ไม่มีอินเทอร์เน็ต เมื่อเน็ตกลับมาแอปจะดาวน์โหลดต่อ</string>
     <string name="agvn_nc_update_ready">ดาวน์โหลดเวอร์ชัน %1$s เสร็จแล้ว</string>
@@ -21,12 +22,13 @@
     <string name="agvn_nc_update_install">ติดตั้งเลย</string>
     <string name="agvn_nc_update_again">ลองอีกครั้ง</string>
     <string name="agvn_nc_update_cut">เน็ตหลุดหรือเข้า GitHub ไม่ได้ ส่วนที่ดาวน์โหลดแล้วยังเก็บไว้ ครั้งหน้าแอปจะดาวน์โหลดต่อ</string>
+    <string name="agvn_nc_update_no_wifi">รอนานแล้วยังไม่มี Wi-Fi ส่วนที่ดาวน์โหลดแล้วยังเก็บไว้ ครั้งหน้าแอปจะดาวน์โหลดต่อ</string>
     <string name="agvn_nc_update_no_write">แอปเขียนลงพื้นที่เก็บข้อมูลของเครื่องไม่ได้ กรุณาดูว่าเครื่องเหลือพื้นที่เท่าไร</string>
     <!-- An update that downloads only what changed (agvn/AgvnUpdatePatch) -->
     <string name="agvn_nc_update_available_small">เวอร์ชันใหม่: %1$s\nเวอร์ชันที่ใช้อยู่: %2$s\n\n%3$sเกม เซฟ และการตั้งค่าจะยังอยู่ครบ ดาวน์โหลดแค่ประมาณ %4$s ส่วนที่เหลือมีอยู่ในเครื่องแล้ว</string>
     <string name="agvn_nc_update_building">กำลังประกอบเวอร์ชันใหม่ ไม่ต้องใช้เน็ต…</string>
     <!-- %1$s: the size of the whole new version -->
-    <string name="agvn_nc_update_whole_wait">ครั้งนี้แอปต้องดาวน์โหลดเวอร์ชันใหม่ทั้งหมด (%1$s) แอปกำลังรอ Wi-Fi เพื่อไม่ให้เปลืองเน็ตมือถือ</string>
+    <string name="agvn_nc_update_whole_wait">ครั้งนี้แอปต้องดาวน์โหลดเวอร์ชันใหม่ทั้งหมด (%1$s) แอปกำลังรอ Wi-Fi ที่ไม่คิดเงินตามปริมาณเน็ต</string>
     <!-- The notes of the installed version, again (agvn/AgvnReleaseNotes) -->
     <string name="agvn_nc_update_notes">มีอะไรใหม่</string>
     <string name="agvn_nc_update_notes_title">มีอะไรใหม่ในเวอร์ชัน %1$s</string>

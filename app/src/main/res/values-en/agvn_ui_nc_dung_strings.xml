@@ -13,6 +13,7 @@
     <string name="agvn_nc_update_note">You can leave the app or turn the screen off, the download goes on. Do not swipe AGVN Player away.</string>
     <string name="agvn_nc_update_use_mobile">Use mobile data</string>
     <string name="agvn_nc_update_metered">Your phone is on mobile data. About %1$s of the new version is still to be downloaded. If your data is limited, it is better to wait for Wi-Fi.</string>
+    <string name="agvn_nc_update_metered_wifi">This Wi-Fi may be charged by the amount of data, for example when it comes from another phone, or a VPN is on. About %1$s of the new version is still to be downloaded. Download it now?</string>
     <string name="agvn_nc_update_wait_wifi">Wi-Fi is gone. The app is waiting for Wi-Fi so it does not use your mobile data.</string>
     <string name="agvn_nc_update_wait_network">No network. The download goes on when the network is back.</string>
     <string name="agvn_nc_update_ready">Version %1$s is downloaded</string>
@@ -21,12 +22,13 @@
     <string name="agvn_nc_update_install">Install now</string>
     <string name="agvn_nc_update_again">Try again</string>
     <string name="agvn_nc_update_cut">the network broke off or GitHub could not be reached. What was downloaded is kept, and the app goes on from there next time.</string>
+    <string name="agvn_nc_update_no_wifi">there was no Wi-Fi for too long. What was downloaded is kept, and the app goes on from there next time.</string>
     <string name="agvn_nc_update_no_write">the app could not write to the phone\'s storage. Please check how much space is free.</string>
     <!-- An update that downloads only what changed (agvn/AgvnUpdatePatch) -->
     <string name="agvn_nc_update_available_small">New version: %1$s\nCurrent version: %2$s\n\n%3$sYour games, saves and settings stay as they are. Only about %4$s to download, your phone already has the rest.</string>
     <string name="agvn_nc_update_building">Putting the new version together, no network needed…</string>
     <!-- %1$s: the size of the whole new version -->
-    <string name="agvn_nc_update_whole_wait">This time the app has to download the whole new version (%1$s). It is waiting for Wi-Fi so it does not use your mobile data.</string>
+    <string name="agvn_nc_update_whole_wait">This time the app has to download the whole new version (%1$s). It is waiting for Wi-Fi that is not charged by the amount of data.</string>
     <!-- The notes of the installed version, again (agvn/AgvnReleaseNotes) -->
     <string name="agvn_nc_update_notes">What is new</string>
     <string name="agvn_nc_update_notes_title">What is new in version %1$s</string>

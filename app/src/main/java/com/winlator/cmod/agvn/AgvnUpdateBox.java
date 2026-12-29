@@ -44,11 +44,7 @@ final class AgvnUpdateBox {
         AlertDialog box = new AlertDialog.Builder(activity)
                 .setTitle(activity.getString(R.string.agvn_nc_update_getting, run.info.versionName))
                 .setView(view)
-                .setPositiveButton(R.string.agvn_nc_update_hide, (d, w) -> {
-                    run.hidden = true;
-                    dismiss();
-                    Toast.makeText(activity, R.string.agvn_nc_update_hidden, Toast.LENGTH_LONG).show();
-                })
+                .setPositiveButton(R.string.agvn_nc_update_hide, (d, w) -> hide(activity))
                 .setNeutralButton(R.string.agvn_nc_update_use_mobile, null)
                 .setNegativeButton(R.string.agvn_cancel, (d, w) -> run.fetch.cancel())
                 .setCancelable(false)
@@ -63,10 +59,20 @@ final class AgvnUpdateBox {
                 if (!box.isShowing() || activity.isDestroyed()) return;
                 bar.setProgress(run.permille());
                 words.setText(run.words(activity));
+                mobile.setText(AgvnUpdateDownload.onMobile(activity) ? R.string.agvn_nc_update_use_mobile : R.string.agvn_part_download);
                 mobile.setVisibility(run.waitsForWifi() ? View.VISIBLE : View.GONE);
                 bar.postDelayed(this, 500);
             }
         }.run();
+    }
+
+    /** The download goes on out of sight; the player is told so. */
+    static void hide(Activity activity) {
+        AgvnUpdateDownload run = AgvnUpdateDownload.running();
+        dismiss();
+        if (run == null) return;
+        run.hidden = true;
+        Toast.makeText(activity, R.string.agvn_nc_update_hidden, Toast.LENGTH_LONG).show();
     }
 
     /** The player sees it on this screen, or will when the screen is back. */

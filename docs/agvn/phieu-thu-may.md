@@ -148,9 +148,11 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 3. Cài lại một bản DXVK, VKD3D hay Box64 đã có, rồi một tệp hỏng: app báo, không văng.
 4. Cập nhật app bằng Wi-Fi: hộp tải ghi số MB. Khoá màn hình một phút, mở lại: số MB đã tăng. Tắt Wi-Fi 30 giây (tắt cả dữ liệu
    di động) rồi bật: tải tiếp, không về 0. Bấm "Tải ở nền", mở một game, chờ tải xong: chỉ có thông báo, không gì đè lên game; về
-   thư viện thì app hỏi "Cài ngay".
+   thư viện thì app hỏi "Cài ngay". Làm lại, lần này thoát một game Windows khi chưa tải xong: về thư viện, app báo tải tiếp ở nền,
+   số MB đi tiếp từ chỗ dở.
 5. Làm lại khi chỉ có dữ liệu di động: app hỏi trước khi tải. Đang tải bằng Wi-Fi mà tắt Wi-Fi: hộp ghi đang chờ Wi-Fi, bấm "Dùng
-   mạng di động" thì tải tiếp. Vừa giải nén game vừa tải: hai thông báo, "Hủy" cái nào dừng cái đó.
+   mạng di động" thì tải tiếp. Đang tải bằng Wi-Fi mà bật VPN: vẫn tải, không ghi mất Wi-Fi. Vừa giải nén game vừa tải:
+   hai thông báo, "Hủy" cái nào dừng cái đó.
 6. Cập nhật xong: Cài đặt → "Cập nhật ứng dụng" → "Bản này có gì mới" có ghi chú. Đổi app sang tiếng Anh: ghi chú tiếng Anh.
 7. Máy đang ở bản liền trước (mã trên 162): hộp mời ghi "Chỉ cần tải khoảng … MB". Bấm "Cập nhật": tải vài chục MB, hộp ghi "Đang
    ghép bản mới" dưới một phút, rồi trình cài hiện như thường, cài được. Làm lại trên máy 4 GB RAM: app không văng. Bấm "Hủy" lúc

@@ -13,6 +13,7 @@
     <string name="agvn_nc_update_note">你可以离开应用或关闭屏幕，下载会继续。请不要从最近任务中划掉 AGVN Player。</string>
     <string name="agvn_nc_update_use_mobile">使用移动数据</string>
     <string name="agvn_nc_update_metered">手机正在使用移动数据。新版本还需下载约 %1$s。如果流量有限，建议等有 Wi-Fi 时再下载。</string>
+    <string name="agvn_nc_update_metered_wifi">此 Wi-Fi 可能按流量计费，例如来自另一部手机的热点，或者手机开着 VPN。新版本还需下载约 %1$s。现在下载吗？</string>
     <string name="agvn_nc_update_wait_wifi">Wi-Fi 已断开。应用正在等待 Wi-Fi，以免消耗移动数据。</string>
     <string name="agvn_nc_update_wait_network">没有网络。网络恢复后应用会继续下载。</string>
     <string name="agvn_nc_update_ready">新版本 %1$s 已下载完成</string>
@@ -21,12 +22,13 @@
     <string name="agvn_nc_update_install">立即安装</string>
     <string name="agvn_nc_update_again">重试</string>
     <string name="agvn_nc_update_cut">网络中断或无法连接 GitHub。已下载的部分会保留，下次应用会接着下载。</string>
+    <string name="agvn_nc_update_no_wifi">等了很久仍没有 Wi-Fi。已下载的部分会保留，下次应用会接着下载。</string>
     <string name="agvn_nc_update_no_write">应用无法写入手机存储。请检查剩余空间。</string>
     <!-- An update that downloads only what changed (agvn/AgvnUpdatePatch) -->
     <string name="agvn_nc_update_available_small">新版本：%1$s\n当前版本：%2$s\n\n%3$s游戏、存档和设置都会保留。只需下载约 %4$s，其余部分手机里已经有了。</string>
     <string name="agvn_nc_update_building">正在合成新版本，不需要网络…</string>
     <!-- %1$s: the size of the whole new version -->
-    <string name="agvn_nc_update_whole_wait">这次应用需要下载完整的新版本（%1$s）。应用正在等待 Wi-Fi，以免消耗移动数据。</string>
+    <string name="agvn_nc_update_whole_wait">这次应用需要下载完整的新版本（%1$s）。应用正在等待不按流量计费的 Wi-Fi。</string>
     <!-- The notes of the installed version, again (agvn/AgvnReleaseNotes) -->
     <string name="agvn_nc_update_notes">本版本的新内容</string>
     <string name="agvn_nc_update_notes_title">版本 %1$s 的新内容</string>

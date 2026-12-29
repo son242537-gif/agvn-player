@@ -127,7 +127,8 @@ public final class AgvnUpdater {
             throw new IOException(e.status == 0 ? context.getString(R.string.agvn_ui_agvn2_update_damaged)
                     : context.getString(R.string.agvn_ui_agvn2_update_server_error, e.status), e);
         } catch (IOException e) {
-            throw new IOException(context.getString(AgvnPartDialog.why(e) == R.string.agvn_part_write
+            throw new IOException(context.getString(e instanceof AgvnUpdateFetch.WaitedOut && AgvnPartDialog.metered(context)
+                    ? R.string.agvn_nc_update_no_wifi : AgvnPartDialog.why(e) == R.string.agvn_part_write
                     ? R.string.agvn_nc_update_no_write : R.string.agvn_nc_update_cut), e);
         }
         if (!fetch.verify(apk, info.size, info.sha256)) {

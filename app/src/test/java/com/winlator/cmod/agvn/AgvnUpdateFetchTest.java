@@ -7,6 +7,8 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+import android.net.NetworkCapabilities;
+
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
@@ -95,9 +97,7 @@ public class AgvnUpdateFetchTest {
         try {
             download((have, size) -> usable.set(false));
             fail();
-        } catch (AgvnPartFetch.Refused | AgvnPartFetch.Stopped e) {
-            throw e;
-        } catch (IOException expected) {
+        } catch (AgvnUpdateFetch.WaitedOut expected) { // the player hears that no network came, not that one broke off
             assertTrue(apk.length() > 0 && apk.length() < host.file.length);
         }
     }
@@ -139,9 +139,21 @@ public class AgvnUpdateFetchTest {
     public void mobileDataNeedsAYesAndTheServiceIsDeclared() throws Exception {
         String dir = "src/main/java/com/winlator/cmod/agvn/";
         String start = source(dir + "AgvnUpdateInstall.java");
-        assertTrue(start.contains("AgvnPartDialog.metered(activity)") && start.contains("begin(activity, info, patch, apk, false)"));
+        assertTrue(start.contains("AgvnPartDialog.metered(activity)") && start.contains("begin(activity, info, patch, apk, false, hidden)"));
         assertTrue(source("src/main/AndroidManifest.xml").contains("com.winlator.cmod.agvn.AgvnUpdateService"));
         assertTrue(source("src/main/java/com/winlator/cmod/MainActivity.java").contains("AgvnUpdateEnd.onResume(this)"));
+    }
+
+    /** Hotspots and Wi-Fi under a VPN are paid by the byte for Android: not mobile data, so no Wi-Fi was lost. */
+    @Test
+    public void wifiPaidByTheByteIsNotMobileData() {
+        int cellular = NetworkCapabilities.TRANSPORT_CELLULAR, wifi = NetworkCapabilities.TRANSPORT_WIFI;
+        int vpn = NetworkCapabilities.TRANSPORT_VPN;
+        assertTrue(AgvnUpdateDownload.overWifi(t -> t == wifi));
+        assertTrue(AgvnUpdateDownload.overWifi(t -> t == wifi || t == vpn));
+        assertFalse(AgvnUpdateDownload.overWifi(t -> t == cellular));
+        assertFalse(AgvnUpdateDownload.overWifi(t -> t == cellular || t == vpn));
+        assertFalse("both at once: some of it may be mobile data", AgvnUpdateDownload.overWifi(t -> t != vpn));
     }
 
     private static String source(String path) throws IOException {

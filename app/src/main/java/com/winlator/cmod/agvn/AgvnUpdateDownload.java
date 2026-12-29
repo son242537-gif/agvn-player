@@ -3,16 +3,20 @@ package com.winlator.cmod.agvn;
 
 import android.content.Context;
 import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.format.Formatter;
 import android.util.Log;
 
+import androidx.preference.PreferenceManager;
+
 import com.winlator.cmod.R;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.function.IntPredicate;
 
 /**
  * The one download of an update, on a thread of its own that no screen owns: it goes on when the player leaves the app
@@ -54,6 +58,7 @@ final class AgvnUpdateDownload implements AgvnUpdatePatch.Steps {
             boolean mobileAgreed) {
         Context app = context.getApplicationContext();
         AgvnUpdateDownload it = running = new AgvnUpdateDownload(app, info, patch, apk, mobileAgreed);
+        AgvnUpdateAsked.begun(PreferenceManager.getDefaultSharedPreferences(app), info.versionCode);
         AgvnUpdateService.begin(app, it);
         new Thread(() -> {
             Exception error = null;
@@ -98,9 +103,32 @@ final class AgvnUpdateDownload implements AgvnUpdatePatch.Steps {
         AgvnUpdateService.progress(app, this);
     }
 
-    /** True when only mobile data is there and the player has not agreed to it. */
+    /**
+     * True when only mobile data is there and the player has not agreed to it; for the whole APK in the patch's place, of
+     * which nobody has asked them, also on Wi-Fi that is paid by the byte.
+     */
     boolean waitsForWifi() {
-        return !mobileAgreed && AgvnPartDialog.metered(app);
+        return !mobileAgreed && (wholeInstead ? AgvnPartDialog.metered(app) : onMobile(app));
+    }
+
+    /**
+     * The phone is on mobile data. Android counts Wi-Fi as paid by the byte as well when it is another phone's hotspot or
+     * a VPN runs over it: worth a question before the download, but no Wi-Fi was lost there and none is waited for.
+     */
+    static boolean onMobile(Context ctx) {
+        if (!AgvnPartDialog.metered(ctx)) return false;
+        try {
+            ConnectivityManager cm = (ConnectivityManager) ctx.getSystemService(Context.CONNECTIVITY_SERVICE);
+            NetworkCapabilities net = cm.getNetworkCapabilities(cm.getActiveNetwork());
+            return net == null || !overWifi(net::hasTransport);
+        } catch (RuntimeException e) {
+            return true; // the phone does not say: better to ask
+        }
+    }
+
+    /** {@code has}: NetworkCapabilities.hasTransport of a network; a VPN has that of the network it runs over too. */
+    static boolean overWifi(IntPredicate has) {
+        return has.test(NetworkCapabilities.TRANSPORT_WIFI) && !has.test(NetworkCapabilities.TRANSPORT_CELLULAR);
     }
 
     int permille() {

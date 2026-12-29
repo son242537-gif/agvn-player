@@ -38,6 +38,7 @@ public final class AgvnUpdateEnd {
     /** The download is over: whole and checked ({@code why} null), cancelled, or failed. */
     static void ended(Context app, AgvnUpdateDownload run, Exception why) {
         AgvnUpdateInfo info = run.info;
+        AgvnUpdateAsked.ended(prefs(app));
         Activity a = library.get();
         boolean here = a instanceof LifecycleOwner && !a.isFinishing()
                 && ((LifecycleOwner) a).getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED);
@@ -65,8 +66,24 @@ public final class AgvnUpdateEnd {
     public static void onResume(Activity activity) {
         library = new WeakReference<>(activity);
         AgvnUpdateDownload run = AgvnUpdateDownload.running();
-        if (run == null) say(activity);
-        else if (!run.hidden && !AgvnUpdateBox.isOn(activity)) AgvnUpdateBox.show(activity);
+        if (run != null) {
+            if (!run.hidden && !AgvnUpdateBox.isOn(activity)) AgvnUpdateBox.show(activity);
+            return;
+        }
+        say(activity);
+        if (!AgvnUpdateAsked.cutOff(prefs(activity))) return;
+        // after a crash it stays ended: should the download be what crashed the app, the app would crash again and again
+        if (CrashRecorder.hasPendingCrash(activity)) AgvnUpdateAsked.ended(prefs(activity));
+        else AgvnUpdateDialogs.goOn(activity);
+    }
+
+    /** The check has read {@code found}. True when its download was cut off with the app: it goes on, out of sight. */
+    static boolean goesOn(Activity activity, AgvnUpdateInfo found, boolean manual) {
+        if (AgvnUpdateDownload.running() != null || !AgvnUpdateAsked.goesOn(prefs(activity), found) || manual
+                || !found.isNewerThan(AgvnUpdater.installedCode(activity))) return false;
+        told = found.versionCode;
+        AgvnUpdateInstall.start(activity, found, true);
+        return true;
     }
 
     /** True when the player has been asked about {@code info} already: the daily check does not ask again over that. */

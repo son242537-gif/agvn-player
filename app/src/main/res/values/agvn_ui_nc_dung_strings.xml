@@ -13,6 +13,7 @@
     <string name="agvn_nc_update_note">Bạn có thể rời app hoặc tắt màn hình, app vẫn tải tiếp. Đừng vuốt tắt AGVN Player.</string>
     <string name="agvn_nc_update_use_mobile">Dùng mạng di động</string>
     <string name="agvn_nc_update_metered">Máy đang dùng dữ liệu di động. Bản mới còn phải tải khoảng %1$s. Gói mạng có hạn thì bạn nên chờ có Wi-Fi.</string>
+    <string name="agvn_nc_update_metered_wifi">Mạng Wi-Fi này có thể tính tiền theo dung lượng, ví dụ Wi-Fi phát từ điện thoại khác, hoặc máy đang bật VPN. Bản mới còn phải tải khoảng %1$s. Tải bây giờ?</string>
     <string name="agvn_nc_update_wait_wifi">Mất Wi-Fi. App đang chờ Wi-Fi để khỏi tốn dữ liệu di động.</string>
     <string name="agvn_nc_update_wait_network">Mất mạng. Có mạng lại là app tải tiếp.</string>
     <string name="agvn_nc_update_ready">Bản mới %1$s đã tải xong</string>
@@ -21,12 +22,13 @@
     <string name="agvn_nc_update_install">Cài ngay</string>
     <string name="agvn_nc_update_again">Thử lại</string>
     <string name="agvn_nc_update_cut">mạng bị đứt hoặc không tới được GitHub. Phần đã tải được giữ lại, lần sau app tải tiếp.</string>
+    <string name="agvn_nc_update_no_wifi">chờ mãi chưa có Wi-Fi. Phần đã tải được giữ lại, lần sau app tải tiếp.</string>
     <string name="agvn_nc_update_no_write">app không ghi được vào bộ nhớ máy. Hãy xem máy còn trống bao nhiêu.</string>
     <!-- An update that downloads only what changed (agvn/AgvnUpdatePatch) -->
     <string name="agvn_nc_update_available_small">Bản mới: %1$s\nBản đang dùng: %2$s\n\n%3$sGame, save và cài đặt vẫn giữ nguyên. Chỉ cần tải khoảng %4$s, phần còn lại máy đã có sẵn.</string>
     <string name="agvn_nc_update_building">Đang ghép bản mới, không cần mạng…</string>
     <!-- %1$s: the size of the whole new version -->
-    <string name="agvn_nc_update_whole_wait">Lần này app phải tải trọn bản mới (%1$s). App đang chờ Wi-Fi để khỏi tốn dữ liệu di động.</string>
+    <string name="agvn_nc_update_whole_wait">Lần này app phải tải trọn bản mới (%1$s). App đang chờ Wi-Fi không tính tiền theo dung lượng.</string>
     <!-- The notes of the installed version, again (agvn/AgvnReleaseNotes) -->
     <string name="agvn_nc_update_notes">Bản này có gì mới</string>
     <string name="agvn_nc_update_notes_title">Bản %1$s có gì mới</string>

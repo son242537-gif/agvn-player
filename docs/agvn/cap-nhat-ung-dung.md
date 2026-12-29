@@ -24,12 +24,16 @@ cần bấm "Cập nhật", rồi bấm "Cập nhật" thêm một lần trên h
   sẵn đúng màn hình đó. Bật xong, quay lại bấm "Cài tiếp".
 - **Trong lúc tải:** hộp tải ghi số MB đã tải và tổng số MB. Bấm "Tải ở nền", rời app hay tắt màn hình thì vẫn tải tiếp;
   thanh thông báo có số MB và nút "Hủy". Tải xong lúc người chơi không nhìn hộp đó thì app báo bằng thông báo, và hỏi "Cài
-  ngay" khi thư viện hiện lên, không tự mở trình cài đè lên game hay app khác. Vuốt tắt app thì việc tải dừng.
+  ngay" khi thư viện hiện lên, không tự mở trình cài đè lên game hay app khác.
+- **App đóng lúc đang tải:** thoát một game Windows là app tự khởi động lại, việc tải dừng theo; vuốt tắt app cũng vậy. Thư viện
+  hiện lên là app đọc lại `agvn-update.txt` rồi tải tiếp ở nền từ chỗ dở, dùng mạng di động thì hỏi lại. Bản đó đã rút hoặc đã
+  có bản mới hơn thì không tải nốt. Bấm "Hủy", tải hỏng, hoặc app vừa văng thì không tự tải tiếp.
 - **Chỉ tải phần thay đổi:** máy đang ở một trong vài bản gần nhất chỉ tải tệp vá, vài MB tới vài chục MB, và hộp mời ghi số
   đó. Tải xong app ghép nó với bản đang cài thành đúng tệp APK mới, không cần mạng (trên PC một, hai giây; điện thoại chưa đo). Máy ở bản cũ hơn,
   hoặc ghép không ra đúng tệp, thì tải trọn gói; đang dùng mạng di động thì app hỏi lại trước. Xem "Tệp vá" ở dưới.
 - **Mạng di động:** máy đang dùng dữ liệu di động thì app nói còn phải tải bao nhiêu và hỏi trước. Đang tải mà mất Wi-Fi thì
-  app chờ Wi-Fi, trong hộp có nút "Dùng mạng di động".
+  app chờ Wi-Fi, trong hộp có nút "Dùng mạng di động". Wi-Fi phát từ điện thoại khác hay Wi-Fi có bật VPN thì Android cũng coi là
+  tính tiền: app hỏi một câu trước khi tải, đang tải thì không dừng.
 - **Mất mạng giữa chừng:** app chờ tới mười phút, có mạng lại thì tự tải tiếp. Lâu hơn, hoặc bấm "Hủy", thì phần đã tải
   được giữ lại, lần sau tải tiếp.
 - **Trình cài của máy không cài được** (từ bản 0.1.38, `AgvnUpdateRetry`): người chơi quay lại AGVN trong 30 phút mà
@@ -413,6 +417,7 @@ từng đợt thì máy tự xét đã tới lượt mình chưa, không hỏi a
   - `AgvnUpdateTurn`: bản ra từng đợt đã tới lượt máy này chưa;
   - `AgvnUpdater`: đọc bản mới, kiểm APK, dọn file;
   - `AgvnUpdateDownload`, `AgvnUpdateFetch`, `AgvnUpdateService`: tải ở nền, chờ mạng, tải tiếp (bằng `AgvnPartFetch`);
+  - `AgvnUpdateAsked`: bản đang tải dở khi app đóng, để tải tiếp;
   - `AgvnUpdatePatch`: ghép APK mới từ bản đang cài và tệp vá;
   - `AgvnUpdateDialogs`: mục Cài đặt và kiểm tra mỗi ngày;
   - `AgvnUpdateBox`: hộp tải; `AgvnUpdateEnd`: tải xong hay hỏng thì nói ở đâu;

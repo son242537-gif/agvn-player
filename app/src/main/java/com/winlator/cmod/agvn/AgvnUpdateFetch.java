@@ -14,6 +14,13 @@ import java.util.function.BooleanSupplier;
  * network the download may use: none at all, or only mobile data the player has not agreed to. Pure Java.
  */
 final class AgvnUpdateFetch {
+    /** No network the download may use came within {@link #patienceMs}. */
+    static final class WaitedOut extends IOException {
+        WaitedOut() {
+            super("no network to go on with");
+        }
+    }
+
     /** Since the last bytes came: then the player is told, and what came stays. */
     static long patienceMs = 10 * 60 * 1000;
     /** How often the network is looked at. */
@@ -49,7 +56,7 @@ final class AgvnUpdateFetch {
         while (true) {
             go();
             while (file.length() != size && !usable.getAsBoolean()) {
-                if (now() - came[0] > patienceMs) throw new IOException("no network to go on with");
+                if (now() - came[0] > patienceMs) throw new WaitedOut();
                 progress.at(file.length(), size);
                 sleep();
             }

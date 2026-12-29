@@ -27,6 +27,11 @@ final class AgvnUpdateInstall {
     private AgvnUpdateInstall() {}
 
     static void start(Activity activity, AgvnUpdateInfo info) {
+        start(activity, info, false);
+    }
+
+    /** {@code hidden}: as after "Tải ở nền", without the dialog over what the player is doing. */
+    static void start(Activity activity, AgvnUpdateInfo info, boolean hidden) {
         if (AgvnUpdateDownload.running() != null) {
             AgvnUpdateBox.show(activity);
             return;
@@ -43,13 +48,16 @@ final class AgvnUpdateInstall {
             return;
         }
         if (left == 0 || !AgvnPartDialog.metered(activity)) {
-            begin(activity, info, patch, apk, false);
+            begin(activity, info, patch, apk, false, hidden);
             return;
         }
+        boolean mobile = AgvnUpdateDownload.onMobile(activity);
         new AlertDialog.Builder(activity)
                 .setTitle(activity.getString(R.string.agvn_update_available_title, info.versionName))
-                .setMessage(activity.getString(R.string.agvn_nc_update_metered, Formatter.formatShortFileSize(activity, left)))
-                .setPositiveButton(R.string.agvn_nc_update_use_mobile, (d, w) -> begin(activity, info, patch, apk, true))
+                .setMessage(activity.getString(mobile ? R.string.agvn_nc_update_metered : R.string.agvn_nc_update_metered_wifi,
+                        Formatter.formatShortFileSize(activity, left)))
+                .setPositiveButton(mobile ? R.string.agvn_nc_update_use_mobile : R.string.agvn_part_download,
+                        (d, w) -> begin(activity, info, patch, apk, mobile, hidden))
                 .setNegativeButton(R.string.agvn_update_later, null)
                 .show();
     }
@@ -61,9 +69,11 @@ final class AgvnUpdateInstall {
         return patch != null && activity.getCacheDir().getUsableSpace() > patch.size + 2 * info.size + SPARE_BYTES ? patch : null;
     }
 
-    private static void begin(Activity activity, AgvnUpdateInfo info, AgvnUpdateInfo.Patch patch, File apk, boolean mobileAgreed) {
+    private static void begin(Activity activity, AgvnUpdateInfo info, AgvnUpdateInfo.Patch patch, File apk, boolean mobileAgreed,
+            boolean hidden) {
         if (AgvnUpdateDownload.running() == null) AgvnUpdateDownload.begin(activity, info, patch, apk, mobileAgreed);
-        AgvnUpdateBox.show(activity);
+        if (hidden) AgvnUpdateBox.hide(activity);
+        else AgvnUpdateBox.show(activity);
     }
 
     /**

@@ -73,6 +73,11 @@ public final class AgvnUpdateDialogs {
         check(activity, false);
     }
 
+    /** A download was cut off with the app: the version is read again, and the download goes on ({@link AgvnUpdateEnd}). */
+    static void goOn(Activity activity) {
+        check(activity, false);
+    }
+
     private static void check(Activity activity, boolean manual) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
         AlertDialog working = manual ? new AlertDialog.Builder(activity)
@@ -99,6 +104,7 @@ public final class AgvnUpdateDialogs {
                 if (working != null && working.isShowing()) working.dismiss();
                 AgvnUpdateBadge.refresh(activity);
                 if (games > 0) AgvnProfileUpdate.look(activity); // the library's games the new list knows better
+                if (failed == null && AgvnUpdateEnd.goesOn(activity, found, manual)) return;
                 if (found != null && found.isNewerThan(AgvnUpdater.installedCode(activity))) {
                     if (!manual && (AgvnUpdateDownload.running() != null || AgvnUpdateEnd.told(found))) return;
                     offer(activity, found);
