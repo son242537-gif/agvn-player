@@ -2877,7 +2877,7 @@ Báo cáo ngày 27/10/2026 (Xiaomi 2510DPC44G và POCO F8 Pro, Snapdragon 8 Elit
     hoặc mất tệp chạy (`AgvnGamePlace`). Trước đó Wine vẫn chạy: màn đen rồi tắt. Chỉ xét game trên bộ nhớ chung
     (`/storage`), game cài trong ổ C: thì chạy như cũ.
   - "Trỏ lại thư mục" (hộp trên, hoặc trang game → "Nâng cao", `AgvnMovedGame`): người chơi mở chỗ mới, app tìm game ở đó
-    và trong các thư mục con, rồi chỉ đổi đường dẫn trong mục cũ (`AgvnMovedCard`), nên phím, đồ họa, driver còn đủ. App
+    và trong các thư mục con, rồi chỉ đổi đường dẫn trong mục cũ (`AgvnMovedCard`), nên phím (cả phím "Chạy nhẹ", nhớ theo thư mục), đồ họa, driver còn đủ. App
     ghi cỡ của tệp chạy và của tệp dữ liệu lớn nhất lúc thêm game và mỗi lần chơi (`AgvnGameMark`): cả hai còn khớp thì
     trỏ ngay, khớp một nửa hoặc chưa từng ghi thì hỏi, không khớp gì thì coi là game khác. Riêng tệp chạy không đủ: mọi
     game RPG Maker VX Ace có chung một `Game.exe`.

@@ -27,6 +27,7 @@ final class AgvnMovedCard {
             throw new IOException("cannot write " + s.file);
         FileManagerFragment.ensureExternalStorageMapped(s.container, new File(dir, exe)); // a memory card's drive letter
         AgvnNoMedia.mark(ctx, dir);
+        new AgvnLightPrefs(ctx.getFilesDir()).carry(from.getPath(), dir.getPath()); // the "Chạy nhẹ" keys go by the folder
         Shortcut now = new Shortcut(s.container, s.file);
         AgvnGameMark.note(ctx, now);
         // "Lưu hồ sơ game" keeps what the player set by the folder, for when the game is added again

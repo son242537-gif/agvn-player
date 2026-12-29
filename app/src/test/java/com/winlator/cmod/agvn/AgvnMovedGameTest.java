@@ -144,4 +144,9 @@ public class AgvnMovedGameTest {
         assertTrue("the very game before another version of it", own > 0 && other > own);
         assertTrue(twin.contains("AgvnMovedGame.point(a, twin, c.gameDir, onImported)"));
     }
+
+    @Test
+    public void itsLightKeysGoWithIt() throws Exception { // AgvnNewVersionTest: what carry does
+        assertTrue(AgvnGamePlaceTest.read("AgvnMovedCard").contains(".carry(from.getPath(), dir.getPath())"));
+    }
 }
