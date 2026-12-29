@@ -303,12 +303,14 @@ public class VulkanXServerView extends XServerRendererView implements SurfaceHol
         if (fit != null && surfaceWidth > 0 && surfaceHeight > 0) { // AGVN: "Vừa màn hình"
             float[] t = com.winlator.cmod.agvn.AgvnFitMath.render(fit, xServer.screenInfo.width, xServer.screenInfo.height,
                     surfaceWidth, surfaceHeight, fullscreen);
+            agvnShift.drawn(false, t[0], t[1], t[2], t[3]);
             nativeSetTransformAndScissor(nativeHandle, t[0], t[1], t[2], t[3], true, (int) t[4], (int) t[5], (int) t[6], (int) t[7]);
             return;
         }
         final float zoom = magnifierZoom;
-        final float ptrX = xServer.pointer.getX();
-        final float ptrY = xServer.pointer.getY();
+        agvnShift.pointer(xServer.pointer.getX(), xServer.pointer.getY()); // AGVN: but the picture keeps still under a finger
+        final float ptrX = agvnShift.x();
+        final float ptrY = agvnShift.y();
 
         final float ox, oy, sx, sy;
         if (fullscreen) {
@@ -326,7 +328,7 @@ public class VulkanXServerView extends XServerRendererView implements SurfaceHol
             float py = 0;
             if (screenOffsetYRelativeToCursor) {
                 short halfH = (short)(xServer.screenInfo.height / 2);
-                py = Math.max(0, Math.min(ptrY - halfH / 2.0f, halfH));
+                py = Math.max(0, Math.min(agvnShift.typingY() - halfH / 2.0f, halfH)); // AGVN
             }
             ox = viewTransformation.sceneOffsetX + ptrX * viewTransformation.sceneScaleX * (1f - zoom);
             oy = viewTransformation.sceneOffsetY - py + ptrY * viewTransformation.sceneScaleY * (1f - zoom);
@@ -334,6 +336,7 @@ public class VulkanXServerView extends XServerRendererView implements SurfaceHol
             sy = viewTransformation.sceneScaleY * zoom;
         }
 
+        agvnShift.drawn(zoom != 1.0f || screenOffsetYRelativeToCursor && !fullscreen, ox, oy, sx, sy); // AGVN: for the touches
         final boolean needScissor = !(fullscreen && zoom == 1.0f);
         nativeSetTransformAndScissor(nativeHandle, ox, oy, sx, sy,
             needScissor,
@@ -702,6 +705,7 @@ public class VulkanXServerView extends XServerRendererView implements SurfaceHol
     @Override
     public void setScreenOffsetYRelativeToCursor(boolean b) {
         screenOffsetYRelativeToCursor = b;
+        if (b) agvnShift.typing(xServer.pointer.getY()); // AGVN
         synchronized (lock) { updateTransform(); }
     }
     public boolean isScreenOffsetYRelativeToCursor() { return screenOffsetYRelativeToCursor; }
@@ -712,6 +716,8 @@ public class VulkanXServerView extends XServerRendererView implements SurfaceHol
     }
     @Override
     public float getMagnifierZoom() { return magnifierZoom; }
+    @Override
+    public void agvnPlacePicture() { synchronized (lock) { updateTransform(); } }
     @Override
     public void setUnviewableWMClasses(String... classes) { this.unviewableWMClasses = classes; }
 

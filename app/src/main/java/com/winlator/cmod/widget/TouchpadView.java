@@ -19,6 +19,8 @@ import android.widget.FrameLayout;
 import androidx.preference.PreferenceManager;
 
 import com.winlator.cmod.R;
+import com.winlator.cmod.agvn.AgvnPictureShift;
+import com.winlator.cmod.agvn.AgvnSoftStretch;
 import com.winlator.cmod.agvn.AgvnTouchDrag;
 import com.winlator.cmod.agvn.AgvnTouchMode;
 import com.winlator.cmod.agvn.AgvnTouchPress;
@@ -137,6 +139,34 @@ public class TouchpadView extends View {
         return XForm.transformPoint(xform, x, y);
     }
 
+    /**
+     * AGVN: {@link #agvnPoint} for a finger or a pen, also while the keyboard or the magnifier has the picture elsewhere: it
+     * keeps still under them (agvn/AgvnPictureShift). A mouse takes that picture along, and is read as on the usual one.
+     */
+    private float[] agvnTouchPoint(float x, float y) {
+        XServerRendererView view = xServer.getXServerView();
+        float flat = view.agvnSoftStretched() ? AgvnSoftStretch.flat(x, getWidth()) : x;
+        float[] shown = view.agvnShift.shown(flat / getWidth() * xServer.screenInfo.width, y / getHeight() * xServer.screenInfo.height);
+        if (shown == null) return agvnPoint(x, y);
+        view.agvnShift.touched();
+        removeCallbacks(agvnSettle);
+        postDelayed(agvnSettle, AgvnPictureShift.SETTLE);
+        return shown;
+    }
+
+    private boolean agvnPen;
+    private final Runnable agvnSettle = new Runnable() {
+        @Override
+        public void run() {
+            if (numFingers > 0 || agvnPen) postDelayed(this, AgvnPictureShift.SETTLE); // it lies there still
+            else {
+                XServerRendererView view = xServer.getXServerView();
+                view.agvnShift.settled(xServer.pointer.getX(), xServer.pointer.getY());
+                view.agvnPlacePicture();
+            }
+        }
+    };
+
     private class Finger {
         private int x;
         private int y;
@@ -152,7 +182,7 @@ public class TouchpadView extends View {
         private boolean clicked; // AGVN: the finger beside it lifted, and the two made their right click
 
         public Finger(float x, float y) {
-            float[] transformedPoint = simTouchScreen ? agvnPoint(x, y) : XForm.transformPoint(xform, x, y); // AGVN
+            float[] transformedPoint = simTouchScreen ? agvnTouchPoint(x, y) : XForm.transformPoint(xform, x, y); // AGVN
             this.x = this.startX = this.lastX = (int)transformedPoint[0];
             this.y = this.startY = this.lastY = (int)transformedPoint[1];
             touchTime = System.currentTimeMillis();
@@ -167,7 +197,7 @@ public class TouchpadView extends View {
             screenLastY = screenY;
             screenX = x;
             screenY = y;
-            float[] transformedPoint = simTouchScreen ? agvnPoint(x, y) : XForm.transformPoint(xform, x, y); // AGVN
+            float[] transformedPoint = simTouchScreen ? agvnTouchPoint(x, y) : XForm.transformPoint(xform, x, y); // AGVN
             this.x = (int)transformedPoint[0];
             this.y = (int)transformedPoint[1];
         }
@@ -285,7 +315,7 @@ public class TouchpadView extends View {
                 break;
             case MotionEvent.ACTION_HOVER_MOVE:
                 Log.d("StylusEvent", "Hover Move: (" + event.getX() + ", " + event.getY() + ")");
-                float[] transformedPoint = agvnPoint(event.getX(), event.getY());
+                float[] transformedPoint = agvnTouchPoint(event.getX(), event.getY());
                 xServer.injectPointerMove((int) transformedPoint[0], (int) transformedPoint[1]);
                 break;
             case MotionEvent.ACTION_HOVER_EXIT:
@@ -300,6 +330,7 @@ public class TouchpadView extends View {
     private boolean handleStylusEvent(MotionEvent event) {
         int action = event.getActionMasked();
         int buttonState = event.getButtonState();
+        agvnPen = action != MotionEvent.ACTION_UP && action != MotionEvent.ACTION_CANCEL; // AGVN
 
         switch (action) {
             case MotionEvent.ACTION_DOWN:
@@ -321,19 +352,19 @@ public class TouchpadView extends View {
     }
 
     private void handleStylusLeftClick(MotionEvent event) {
-        float[] transformedPoint = agvnPoint(event.getX(), event.getY());
+        float[] transformedPoint = agvnTouchPoint(event.getX(), event.getY());
         xServer.injectPointerMove((int) transformedPoint[0], (int) transformedPoint[1]);
         xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
     }
 
     private void handleStylusRightClick(MotionEvent event) {
-        float[] transformedPoint = agvnPoint(event.getX(), event.getY());
+        float[] transformedPoint = agvnTouchPoint(event.getX(), event.getY());
         xServer.injectPointerMove((int) transformedPoint[0], (int) transformedPoint[1]);
         xServer.injectPointerButtonPress(Pointer.Button.BUTTON_RIGHT);
     }
 
     private void handleStylusMove(MotionEvent event) {
-        float[] transformedPoint = agvnPoint(event.getX(), event.getY());
+        float[] transformedPoint = agvnTouchPoint(event.getX(), event.getY());
         xServer.injectPointerMove((int) transformedPoint[0], (int) transformedPoint[1]);
     }
 
@@ -701,7 +732,7 @@ public class TouchpadView extends View {
      * controls makes.
      */
     public void agvnTapAt(float x, float y) {
-        float[] point = agvnPoint(x, y);
+        float[] point = agvnTouchPoint(x, y);
         if (!xServer.agvnMouseLook.locked()) xServer.injectPointerMove((int)point[0], (int)point[1]);
         xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
         postDelayed(() -> xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT), 30);

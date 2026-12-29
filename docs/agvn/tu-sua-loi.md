@@ -1657,6 +1657,13 @@ E AndroidRuntime:   at com.winlator.cmod.widget.InputControlsView.onTouchEvent(I
     bật, nút trái đợi xem ngón làm gì, nên chỉ kéo được món đồ khi ngón trượt ngay.
   - Đổi cách chạm giữa lúc ngón đang giữ thì nút chuột được nhả. Ở chế độ bàn di, chạm nhanh hai ngón chỉ còn là nhấn
     phải: trước đó ngón nhấc sau còn nhấn trái thêm một cái.
+- **Sau bản 0.1.148 (bàn phím và kính lúp, `AgvnPictureShift`):** bàn phím Android mở thì hình dời lên, kính lúp bật thì
+  hình phóng to, và chỗ chạm giờ đọc bằng đúng các số mà bộ vẽ dùng (cả hai bộ vẽ). Trước đó chạm được đọc như hình còn ở
+  chỗ thường: gõ tên xong bấm OK thì trúng chỗ cao hơn, tới nửa màn hình, rồi hình còn nhảy theo con trỏ.
+  - Hình đứng yên dưới ngón tay và bút. Bàn phím mở thì hình ở nguyên một chỗ tới khi bàn phím đóng. Kính lúp dời tới con
+    trỏ khi ngón đã nhấc nửa giây, nên bấm đúp trúng cùng một chỗ.
+  - Chuột thật, cần điều khiển và "Bàn di chuột" vẫn kéo hình đi theo con trỏ như trước.
+  - Bộ vẽ Vulkan không dời hình lên khi đang toàn màn hình hoặc "Vừa màn hình": ô chữ nằm thấp vẫn bị bàn phím che.
 
 ## Game chỉ vẽ bằng OpenGL, và nhật ký riêng cạnh file chạy (bản 0.1.50)
 

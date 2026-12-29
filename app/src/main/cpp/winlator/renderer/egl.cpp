@@ -218,21 +218,10 @@ EGLBoolean EGLRenderer::drawFrame() {
     glClear(GL_COLOR_BUFFER_BIT);
         
     if (magnifierEnabled) {
-        float pointerX = 0;
-        float pointerY = 0;
         float magnifierZoom = !screenOffsetYRelativeToCursor ? this->magnifierZoom : 1.0f;
-
-        if (magnifierZoom != 1.0f) {
-            pointerX = std::clamp(cursorManager->pointer.posX * magnifierZoom - windowManager->getRootWindow()->width * 0.5f, 0.0f, windowManager->getRootWindow()->width * std::abs(1.0f - magnifierZoom));
-        }
-
-        if (screenOffsetYRelativeToCursor || magnifierZoom != 1.0f) {
-            float scaleY = magnifierZoom != 1.0f ? std::abs(1.0f - magnifierZoom) : 0.5f;
-            float offsetY = windowManager->getRootWindow()->height * (screenOffsetYRelativeToCursor ? 0.25f : 0.5f);
-            pointerY = std::clamp(cursorManager->pointer.posY * magnifierZoom - offsetY, 0.0f, windowManager->getRootWindow()->height * scaleY);
-        }
         
-        XForm::makeTransform(tmpXForm2, -pointerX, -pointerY, magnifierZoom, magnifierZoom, 0.0f);
+        // AGVN: moved by the numbers the touches are read by (agvn/AgvnPictureShift), no longer by the pointer of this frame
+        XForm::makeTransform(tmpXForm2, -pictureShiftX, -pictureShiftY, magnifierZoom, magnifierZoom, 0.0f);
     } else {
         if (!fullscreen) {
             int pointerY = 0;
