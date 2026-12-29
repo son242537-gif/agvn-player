@@ -5,7 +5,8 @@ import types
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "app", "src", "main", "renpy"))
+RENPY_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "app", "src", "main", "renpy")
+sys.path.insert(0, RENPY_DIR)
 import agvn_language  # noqa: E402
 import agvn_reading  # noqa: E402
 

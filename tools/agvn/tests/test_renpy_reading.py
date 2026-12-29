@@ -4,14 +4,17 @@ app's menu.
 Run: python -m unittest discover -s tools/agvn/tests
 """
 import io
+import json
 import os
 import pickle
+import shutil
+import subprocess
 import sys
 import tempfile
 import types
 import unittest
 
-from renpy_stand_in import Restart, WithEngine, agvn_language, agvn_reading, engine
+from renpy_stand_in import RENPY_DIR, Restart, WithEngine, agvn_language, agvn_reading, engine
 
 
 class Asked(WithEngine):
@@ -208,11 +211,9 @@ class Sentences(WithApp):
         self.told, self.shown = [], []
         self.app("AgvnRenpyLines", said=lambda *line: self.told.append(line))
         self.renpy.text.extras = types.SimpleNamespace(filter_alt_text=lambda s: s.replace(u"{b}", u"").replace(u"{/b}", u""))
-        self.character, self.exports = [types.SimpleNamespace(display_say=self.own) for _ in range(2)]
-        tts = types.SimpleNamespace(init=lambda: None, AndroidTTS=object, displayable=None)
-        self.modules = {"renpy": self.renpy, "renpy.config": self.renpy.config, "renpy.translation": self.renpy.translation,
-                        "renpy.display.tts": tts, "renpy.character": self.character, "renpy.exports": self.exports}
-        agvn_reading.patch(self.modules)
+        self.character = types.SimpleNamespace(display_say=self.own)
+        agvn_reading.hear(self.character)
+        self.exports = types.SimpleNamespace(display_say=self.character.display_say)  # as Ren'Py imports it from there
 
     def own(self, who, what, *args, **kwargs):
         self.shown.append((who, what, args, kwargs))
@@ -227,11 +228,17 @@ class Sentences(WithApp):
         self.assertEqual((u"{b}Lan{/b}", u"Xin {b}chào{/b}.", ("show",), {"interact": True}), self.shown[0])
         self.assertEqual(3, len(self.shown))
 
-    def test_again_after_a_restart_and_once(self):
-        agvn_reading.patch(self.modules)
-        self.character.display_say = self.own  # as Ren'Py's own restart leaves it
-        agvn_reading.patch(self.modules)
-        self.character.display_say(None, u"Một.")
+    def test_the_thread_leaves_it_alone(self):
+        """It comes at any moment: inside Ren'Py's backup, and once a game put a function of its own there."""
+
+        before = self.exports.display_say
+        own = self.exports.display_say = lambda who, what: before(who, what)
+        late = types.SimpleNamespace(display_say=self.own)
+        tts = types.SimpleNamespace(init=lambda: None, AndroidTTS=object, displayable=None)
+        self.assertTrue(agvn_reading.patch({"renpy.config": self.renpy.config, "renpy.translation": self.renpy.translation,
+                                            "renpy.display.tts": tts, "renpy.character": late, "renpy.exports": self.exports}))
+        self.assertEqual((self.own, own), (late.display_say, self.exports.display_say))
+        self.exports.display_say(None, u"Một.")
         self.assertEqual((1, 1), (len(self.told), len(self.shown)))
 
     def test_a_failure_does_not_stop_the_game(self):
@@ -241,6 +248,34 @@ class Sentences(WithApp):
 
     def test_renpys_backup_can_name_it(self):
         self.assertIs(agvn_reading.say, pickle.loads(pickle.dumps(agvn_reading.say, 2)))
+
+
+# Stands in for Ren'Py's renpy.py: imports its modules, then backs them up at once, as renpy.import_all does
+FAKE_RENPY = '''
+import json, os, pickle
+import renpy.exports
+with open(os.environ["TEST_REPORT"], "w") as f:
+    json.dump([m.display_say.__module__ for m in (renpy.character, renpy.exports)
+               if pickle.loads(pickle.dumps(m.display_say, 2)) is m.display_say], f)
+'''
+
+
+class OnStart(unittest.TestCase):
+    def test_the_sentences_are_heard_before_renpy_backs_up_its_modules(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("main.py", "agvn_reading.py", "agvn_language.py"):
+                shutil.copy(os.path.join(RENPY_DIR, name), tmp)
+            os.makedirs(os.path.join(tmp, "renpy"))
+            for name, text in (("renpy.py", FAKE_RENPY), ("renpy/__init__.py", ""),
+                               ("renpy/character.py", "def display_say(who, what):\n    pass\n"),
+                               ("renpy/exports.py", "import renpy.character\nfrom renpy.character import display_say\n")):
+                with open(os.path.join(tmp, name), "w") as f:
+                    f.write(text)
+            report = os.path.join(tmp, "report.json")
+            subprocess.run([sys.executable, os.path.join(tmp, "main.py")], env=dict(os.environ, TEST_REPORT=report),
+                           check=True, timeout=30, cwd=tmp, stdout=subprocess.DEVNULL)
+            with open(report) as f:
+                self.assertEqual(["agvn_reading", "agvn_reading"], json.load(f))
 
 
 class InRenpysPlace(WithEngine):

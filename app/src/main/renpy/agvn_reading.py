@@ -11,7 +11,8 @@
 #   - The same name + "." + one of KEYS, an empty file: that key was tapped on the app's column of keys (AgvnRenpyKeys).
 #   - Reading aloud: the app speaks, in a voice of the text's language (AgvnRenpyVoice). Ren'Py's own speaker reads
 #     every language with the phone's default voice.
-#   - "Khung đọc" (AgvnReadFrame): each sentence goes to the app as it comes up, who says it and what (say).
+#   - "Khung đọc" (AgvnReadFrame): each sentence goes to the app as it comes up, who says it and what (say). hear() sets
+#     that as Ren'Py imports renpy.character: main.py and agvn7.py put it among their hooks.
 #   - A game's first language: agvn_language.py.
 # patch() puts only functions and classes of these files on Ren'Py's modules: Ren'Py's backup of them pickles by name.
 
@@ -66,6 +67,16 @@ def say(who, what, *args, **kwargs):
         print("AGVN: a sentence could not be read: %s" % (e,))
 
     return own_say[0](who, what, *args, **kwargs)
+
+
+def hear(character):
+    """
+    character: renpy.character, just imported; renpy.exports takes say() from it. Not for patch(), whose thread comes at
+    any moment: inside Ren'Py's backup of its modules that stops the game (PicklingError, "it's not the same object").
+    """
+
+    own_say[:] = [character.display_say]
+    character.display_say = say
 
 
 class Voice(object):
@@ -304,12 +315,6 @@ def patch(modules):
     if tts.init is not init:
         original[:] = [tts.init]
         tts.init, tts.AndroidTTS = init, Voice
-
-    # the script's lines go by the first, NVL mode's by the second; saves hold neither
-    for module in [modules.get("renpy." + name) for name in ("character", "exports")]:
-        if getattr(module, "display_say", say) is not say:
-            own_say[:] = [module.display_say]
-            module.display_say = say
 
     agvn_language.install(config, lang)
     return True
