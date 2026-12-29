@@ -80,6 +80,22 @@ public class AgvnReimportTest {
     }
 
     @Test
+    public void aWolfGameAddedAgainGetsTheScreenThatHoldsIt() throws Exception {
+        AgvnProfile p = profile("");
+        Map<String, String> before = new HashMap<>();
+        before.put(AgvnGameImporter.EXTRA_ENGINE, "WOLFRPG");
+        before.put(AgvnGameImporter.EXTRA_TIER, "TRUNG_BINH");
+        before.put("screenSize", "960x544"); // added before its size was read
+        Map<String, String> gave = AgvnReimport.given(before, p, RULES);
+        assertEquals("960x544", gave.get("screenSize"));
+        assertFalse("the app's, not the player's: the new entry's stands", AgvnReimport.kept(before, gave).containsKey("screenSize"));
+        before.put(AgvnKirikiri.EXTRA_GAME_SIZE, "1280x960");
+        assertEquals("1808x1024", AgvnReimport.given(before, p, RULES).get("screenSize"));
+        before.put(AgvnKirikiri.EXTRA_GAME_SIZE, "960x544");
+        assertEquals("the very size of the game holds it", "960x544", AgvnReimport.given(before, p, RULES).get("screenSize"));
+    }
+
+    @Test
     public void whatTheFormerProfileGaveFollowsTheNewOne() throws Exception {
         AgvnProfile old = profile(",\"resolution\":\"1280x720\",\"settings\":{\"audioDriver\":\"alsa\"}");
         AgvnProfile now = profile(",\"resolution\":\"960x544\",\"fpsLimit\":60,\"texturePool\":512,\"controls\":\"action\"");

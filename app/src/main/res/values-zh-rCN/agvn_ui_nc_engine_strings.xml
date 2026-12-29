@@ -43,6 +43,8 @@
     <string name="agvn_nc_reading_reset">文字恢复原样</string>
     <string name="agvn_nc_reading_own_screen">其他设置（英文）</string>
     <string name="agvn_nc_reading_busy">游戏正忙，请稍等再试。</string>
+    <string name="agvn_nc_frame_preview">分辨率：%1$s（足够大，能完整显示游戏画面）</string>
+    <string name="agvn_nc_frame_detail">游戏画面 %1$s 大于屏幕 %2$s，因此被裁掉了一部分。下次打开起，应用会给游戏 %3$s 的屏幕，以显示完整画面。\n以后想改：游戏库 → 长按游戏 → “配置” → “画面” → “分辨率”。</string>
     <string name="agvn_nc_easyrpg_settings">游戏设置（英文）</string>
     <string name="agvn_nc_easyrpg_settings_hint">想保留改动，请在关闭前选择 &lt;Save Settings&gt;。</string>
 </resources>

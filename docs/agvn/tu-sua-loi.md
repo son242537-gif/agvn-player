@@ -651,7 +651,7 @@ nằm bên trong cửa sổ màn nền; app tìm ở mọi tầng. Khi game đã
 | Khung game | App làm gì |
 |---|---|
 | Nhỏ hơn 85% màn hình cả chiều ngang lẫn chiều dọc, hoặc khung phóng lên lấp màn hình điện thoại thì to ra ít nhất 1/0,85 lần (khoảng 18%), như khung 1288×769 của game KiriKiri 1280×720 trên màn hình 1280×1024 (ngang đã kín, dọc chỉ ba phần tư) | Phóng khung game ra cả màn hình ngay, giữ đúng tỉ lệ (hoặc kéo giãn nếu game đang bật "Kéo giãn"). Chạm vào đâu trên khung là trúng chỗ đó trong game. Thanh báo có "Giữ như vậy" và "Trả lại như cũ". |
-| Lớn hơn màn hình | Phần thừa bị cắt, chuột cũng không tới được, nên không phóng nhỏ được. Thanh báo đề nghị "Đổi màn hình game thành <cỡ khung>", rồi "Mở lại game ngay". Cửa sổ phóng to thì viền của nó thò ra ngoài mỗi cạnh vài điểm ảnh (Wine: 6), hình game bên trong vẫn đủ: thò ra không quá 16 điểm ảnh mỗi cạnh thì không tính là bị cắt (`AgvnFitMath.cutOff`). Khung game lớn theo màn hình thì đổi màn hình không giúp được: xem "Khung game lớn theo màn hình" bên dưới. |
+| Lớn hơn màn hình | Phần thừa bị cắt, chuột cũng không tới được, nên không phóng nhỏ được. Thanh báo đề nghị "Đổi màn hình game thành <cỡ chứa trọn khung>", rồi "Mở lại game ngay"; khung lớn hơn hẳn màn hình thì app tự đổi từ lần mở sau (xem "Khung game lớn hơn hẳn màn hình" bên dưới). Cửa sổ phóng to thì viền của nó thò ra ngoài mỗi cạnh vài điểm ảnh (Wine: 6), hình game bên trong vẫn đủ: thò ra không quá 16 điểm ảnh mỗi cạnh thì không tính là bị cắt (`AgvnFitMath.cutOff`). Khung game lớn theo màn hình thì đổi màn hình không giúp được: xem "Khung game lớn theo màn hình" bên dưới. |
 | Vừa | Không làm gì. Khung đổi cỡ sau đó thì app xét lại. |
 
 - Nút ⛶ trên thanh ⌨ ✎ 👁 bật hoặc tắt "Vừa màn hình" bất cứ lúc nào. Khung lớn hơn màn hình thì ⛶ mở thanh đổi màn
@@ -662,6 +662,33 @@ nằm bên trong cửa sổ màn nền; app tìm ở mọi tầng. Khi game đã
 - Khung game không bao giờ là cửa sổ của chương trình mở game: `explorer.exe`, `winhandler.exe`, `start.exe`. Ngày 05/10,
   hộp "File not found." 144×106 của `winhandler.exe` (file chạy của Monster Black Market không còn ở chỗ cũ) bị phóng ra
   cả màn hình như khung game.
+
+### Khung game lớn hơn hẳn màn hình (Wolf RPG và vài game cửa sổ)
+
+Báo cáo 11/12/2026: game Wolf RPG 2.x 1280×960 trên màn hình 1280×720 mất khung thoại ở đáy. Từ 29/12/2026:
+
+- **Lúc thêm game** (`AgvnWolfSize`, `AgvnGameFrame.screen`): app đọc khổ game Wolf RPG trong `Data/BasicData/Game.dat` như
+  đọc khổ game KiriKiri. Màn hình nhỏ hơn khổ game thì lớn lên theo tỉ lệ cho đủ chỗ (1280×720 → 1824×1024 cho game
+  1280×960); bằng hoặc lớn hơn thì giữ nguyên. Hộp xem trước ghi "đủ lớn để thấy trọn khung game". Tệp bị khóa hoặc nằm
+  trong gói `.wolf` thì không đọc được: xét theo cửa sổ lúc chơi. Vị trí hai con số đã đối chiếu với bảy tệp thật của Wolf
+  3.x; với 2.x mới chỉ theo hai dự án mã mở đọc cùng tệp (WolfTL, wolf-web).
+- **Wine cắt cửa sổ có thanh tiêu đề** còn đúng màn hình + 12 điểm ảnh mỗi chiều (`SM_CXMAXTRACK`, `SM_CYMAXTRACK`). Game
+  nói trên báo khung 1288×732, chỉ thò ra 12 điểm ảnh mà mất hơn 250 dòng hình. Trước đây app đề nghị màn hình 1288×732,
+  lần sau lại 1288×744, rồi kết luận "khung lớn theo màn hình" và thôi. Nay cửa sổ bị cắt như vậy được đề nghị màn hình chứa
+  khổ thật của game, không biết khổ thì chứa một khung 4:3 rộng bằng cửa sổ (`AgvnGameFrame.holding`).
+- **Tự đổi, không hỏi** (`AgvnGameFrame.set`), mỗi game một lần, khi khổ game đã biết lớn hơn màn hình và cửa sổ bị cắt, hoặc
+  cửa sổ lớn hơn màn hình quá 64 điểm ảnh và có dáng khung game (từ 5:4 tới 21:9, không quá 2560×1600). Màn hình mới dùng từ
+  lần mở sau; thanh báo có "Mở lại game ngay" và "Trả lại như cũ" (trả màn hình cũ, không hỏi lại cho cửa sổ đó). Người
+  chơi đã từng trả lời thanh "Vừa màn hình" thì app không tự đổi.
+- Thò ra vài chục điểm ảnh (thanh tiêu đề) vẫn hỏi như cũ. Game Wolf RPG 3.x tự thu cửa sổ cho vừa màn hình nên không mất
+  gì: cũng chỉ hỏi.
+- `su-kien.txt`: "Khung game … : overflow, khổ game 1280x960", rồi "Khung game 1280×960 lớn hơn hẳn màn hình: từ lần mở sau
+  màn hình 1824x1024".
+- **Test:** `AgvnGameFrameTest`, `AgvnReimportTest`, `AgvnBlackScreenTest`, `AgvnFitMathTest`.
+- **Thử máy:** (1) thêm một game Wolf RPG 1280×960 có `Game.dat` để rời, không có `agvn-profile.json`: hộp xem trước ghi
+  màn hình lớn hơn, mở game thấy đủ khung và chữ ở đáy, không có thanh hỏi nào. (2) Thẻ cũ của game đó đang ở 1280×720: mở
+  game, sau vài giây có thanh "Game bị tràn ra ngoài màn hình … Từ lần mở sau…"; bấm "Mở lại game ngay" thì thấy đủ khung.
+  (3) Làm lại (2) nhưng bấm "Trả lại như cũ": lần mở sau vẫn 1280×720 và không hỏi nữa.
 
 ### Khung game lớn theo màn hình
 
@@ -705,7 +732,7 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
   `wined3d_output_get_mode Invalid mode_idx N`) là lúc game đọc hết danh sách độ phân giải, game DirectDraw/Direct3D nào
   cũng có. Số `index 0` trong dòng là phần còn lại sau khi đếm, không phải "chế độ đầu tiên".
 - Màn hình đề nghị (`AgvnBlackScreenRules.bigger`): màn hình lớn hơn khổ game KiriKiri nếu biết khổ
-  (`AgvnKirikiriScreen.larger`); khung game nếu khung lớn hơn màn hình; game KiriKiri chưa đọc được khổ (`-`): game đã
+  (`AgvnKirikiriScreen.larger`); cỡ chứa trọn khung game nếu khung lớn hơn màn hình; game KiriKiri chưa đọc được khổ (`-`): game đã
   vào toàn màn hình nên không nhỏ hơn màn hình, app đề nghị màn hình lớn hơn chính màn hình đang dùng (1280×720 thành
   1280×1024); nếu không thì cỡ kế tiếp trong 1280×720, 1600×900, 1920×1080. Màn hình đã là 1920×1080 thì app chỉ ghi
   vào nhật ký.

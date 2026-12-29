@@ -43,6 +43,8 @@
     <string name="agvn_nc_reading_reset">Ibalik ang teksto sa dati</string>
     <string name="agvn_nc_reading_own_screen">Iba pang settings (Ingles)</string>
     <string name="agvn_nc_reading_busy">Abala ang game. Maghintay sandali, saka subukan ulit.</string>
+    <string name="agvn_nc_frame_preview">Resolution: %1$s (sapat ang laki para makita ang buong game)</string>
+    <string name="agvn_nc_frame_detail">Mas malaki ang game na %1$s kaysa sa screen na %2$s kaya naputol ang isang bahagi. Simula sa susunod na pagbukas, bibigyan ito ng app ng screen na %3$s para makita ang buong game.\nPara palitan ito mamaya: Library → pindutin nang matagal ang game → \"Config\" → \"Video\" → \"Resolution\".</string>
     <string name="agvn_nc_easyrpg_settings">Settings ng game (Ingles)</string>
     <string name="agvn_nc_easyrpg_settings_hint">Para manatili ang mga binago, piliin ang &lt;Save Settings&gt; bago isara.</string>
 </resources>

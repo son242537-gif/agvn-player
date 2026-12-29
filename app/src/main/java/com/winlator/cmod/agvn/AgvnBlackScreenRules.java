@@ -117,8 +117,8 @@ final class AgvnBlackScreenRules {
 
     /**
      * A screen larger than {@code screen} to offer: the game's own size when the screen is smaller ({@link AgvnKirikiri}),
-     * else the window's ({x, y, width, height}, or null) when the screen cuts it off ({@link AgvnFitMath#cutOff}), else
-     * the next of {@link #SCREENS} when Wine refused the game's resolution. Black without one of these is a game still
+     * else the window's ({x, y, width, height}, or null) when the screen cuts it off ({@link AgvnFitMath#cutOff}; one
+     * that holds the game when Wine cut the window too, {@link AgvnGameFrame#holding}), else the next of {@link #SCREENS} when Wine refused the game's resolution. Black without one of these is a game still
      * loading, or one whose frames do not reach the screen, and a larger screen lights neither: Legend Cleaner opened
      * 711x400 on 854x480 while it loaded, and Support Pregnancy School stayed black full screen (1280x720) on a
      * Mali-G615 until "Đồng bộ khung hình" and "Tắt Present Wait" were on ({@link AgvnPresentSync}, which the bar then
@@ -133,7 +133,9 @@ final class AgvnBlackScreenRules {
         String forGame = AgvnKirikiriScreen.larger(screen, gameSize);
         if (forGame != null && !forGame.equals(screen)) return forGame;
         if (window != null && AgvnFitMath.cutOff(window[0], window[1], window[2], window[3], now[0], now[1]))
-            return AgvnFitMath.screenFor(Math.max(window[2], now[0]), Math.max(window[3], now[1]));
+            return AgvnGameFrame.cut(window[2], window[3], now[0], now[1])
+                    ? AgvnGameFrame.holding(window[2], window[3], now[0], now[1], null)
+                    : AgvnFitMath.screenFor(Math.max(window[2], now[0]), Math.max(window[3], now[1]));
         if (AgvnKirikiri.UNKNOWN.equals(gameSize)) {
             String kirikiri = AgvnKirikiriScreen.larger(screen, screen);
             if (!screen.equals(kirikiri)) return kirikiri;

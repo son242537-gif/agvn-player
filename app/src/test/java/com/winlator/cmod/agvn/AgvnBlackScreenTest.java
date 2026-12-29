@@ -200,6 +200,8 @@ public class AgvnBlackScreenTest {
         assertNull("a larger screen already", AgvnBlackScreenRules.bigger("1280x1024", "1280x720", hd720, false));
         // a window the screen cuts off: its own size
         assertEquals("1024x768", AgvnBlackScreenRules.bigger("854x480", null, new int[]{0, 0, 1024, 768}, false));
+        // one Wine cut too: not its size, which would be cut again (AgvnGameFrame)
+        assertEquals("1832x1032", AgvnBlackScreenRules.bigger("1280x720", null, new int[]{-4, -22, 1288, 732}, false));
         assertEquals("1280x720", AgvnBlackScreenRules.bigger("854x480", "", full, true)); // refused: the next screen
         // a maximized window's frame past the edges is no reason for a screen its size: the next one
         assertEquals("1280x720", AgvnBlackScreenRules.bigger("960x544", null, new int[]{-6, -6, 972, 556}, true));

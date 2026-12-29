@@ -43,6 +43,8 @@
     <string name="agvn_nc_reading_reset">Kembalikan teks seperti semula</string>
     <string name="agvn_nc_reading_own_screen">Pengaturan lain (bahasa Inggris)</string>
     <string name="agvn_nc_reading_busy">Game sedang sibuk. Tunggu sebentar, lalu coba lagi.</string>
+    <string name="agvn_nc_frame_preview">Resolusi: %1$s (cukup besar untuk menampilkan seluruh game)</string>
+    <string name="agvn_nc_frame_detail">Bingkai game %1$s lebih besar dari layar %2$s sehingga sebagian terpotong. Mulai pembukaan berikutnya, aplikasi memberi game layar %3$s agar terlihat seluruhnya.\nUntuk mengubahnya nanti: Pustaka → tahan game → \"Konfigurasi\" → \"Gambar\" → \"Resolusi\".</string>
     <string name="agvn_nc_easyrpg_settings">Pengaturan game (bahasa Inggris)</string>
     <string name="agvn_nc_easyrpg_settings_hint">Agar perubahan tersimpan, pilih &lt;Save Settings&gt; sebelum menutup.</string>
 </resources>

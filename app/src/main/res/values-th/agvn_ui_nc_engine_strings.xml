@@ -43,6 +43,8 @@
     <string name="agvn_nc_reading_reset">คืนตัวอักษรเป็นแบบเดิม</string>
     <string name="agvn_nc_reading_own_screen">การตั้งค่าอื่น (ภาษาอังกฤษ)</string>
     <string name="agvn_nc_reading_busy">เกมกำลังทำงานอยู่ รอสักครู่แล้วลองใหม่</string>
+    <string name="agvn_nc_frame_preview">ความละเอียด: %1$s (ใหญ่พอให้เห็นเกมได้ครบทั้งกรอบ)</string>
+    <string name="agvn_nc_frame_detail">กรอบเกม %1$s ใหญ่กว่าหน้าจอ %2$s จึงถูกตัดไปบางส่วน ตั้งแต่การเปิดครั้งถัดไป แอปจะให้เกมใช้หน้าจอ %3$s เพื่อให้เห็นครบทั้งกรอบ\nถ้าจะเปลี่ยนภายหลัง: คลัง → กดค้างที่เกม → \"การตั้งค่า\" → \"ภาพ\" → \"ความละเอียด\"</string>
     <string name="agvn_nc_easyrpg_settings">การตั้งค่าของเกม (ภาษาอังกฤษ)</string>
     <string name="agvn_nc_easyrpg_settings_hint">ถ้าต้องการเก็บการเปลี่ยนแปลง ให้เลือก &lt;Save Settings&gt; ก่อนปิด</string>
 </resources>

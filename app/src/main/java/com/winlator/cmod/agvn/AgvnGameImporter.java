@@ -39,7 +39,7 @@ public final class AgvnGameImporter {
         public final GameExeResolver.Engine engine;
         /** The exe of one game of a folder that holds several, or of an exe picked by hand; null for the folder's game. */
         public final String variant;
-        /** A KiriKiri game's own size ("1280x720"), or null when unknown. */
+        /** The game's own size ("1280x720") when its files tell ({@link AgvnGameFrame#size}), else null. */
         public final String gameSize;
         /** What was wrong in the folder's own profile and is not used ("env.A B"), empty when all of it was right. */
         final Collection<String> wrong;
@@ -54,7 +54,7 @@ public final class AgvnGameImporter {
             this.engine = engine;
             this.variant = variant;
             this.wrong = wrong;
-            this.gameSize = engine == GameExeResolver.Engine.KIRIKIRI ? AgvnKirikiri.gameSize(gameDir) : null;
+            this.gameSize = AgvnGameFrame.size(engine, gameDir);
         }
     }
 
@@ -268,7 +268,7 @@ public final class AgvnGameImporter {
         AgvnQuality.setStartFps(shortcut, AgvnFrameLock.fps(c.engine.name(), eff.fps));
         AgvnLayouts.applyImport(shortcut, AgvnLayouts.kindFor(p, c.engine));
         AgvnProfileSettings.apply(shortcut, p); // the profile's "settings", over the app's own choices
-        String screen = AgvnKirikiriScreen.larger(eff.resolution, c.gameSize); // a KiriKiri game plays in its window
+        String screen = AgvnGameFrame.screen(c.engine.name(), eff.resolution, c.gameSize); // its whole window shows
         if (screen != null) shortcut.putExtra("screenSize", screen);
         shortcut.putExtra(AgvnKirikiri.EXTRA_GAME_SIZE, c.gameSize);
         shortcut.putExtra("simTouchScreen", p.isSimulatedTouchscreen() ? "1" : "0");
