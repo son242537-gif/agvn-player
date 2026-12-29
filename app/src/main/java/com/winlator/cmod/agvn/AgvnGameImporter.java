@@ -45,6 +45,8 @@ public final class AgvnGameImporter {
         final Collection<String> wrong;
         /** The player chose "Chạy bằng Windows" as the game was added ({@link AgvnImportFilms}). */
         boolean onWindows;
+        /** A new Ren'Py 6 or 7 game that goes to "Chạy nhẹ" by itself ({@link AgvnRenpy7Default}). */
+        boolean onRenpy7;
 
         Candidate(File gameDir, AgvnProfile profile, String exe, GameExeResolver.Engine engine, String variant,
                   Collection<String> wrong) {
@@ -182,6 +184,7 @@ public final class AgvnGameImporter {
 
         Map<String, String> kept = keptExtras(container, desktopFile);
         if (c.onWindows) kept.put(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_WINE);
+        if (c.onRenpy7 && !desktopFile.isFile()) kept.put(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_RENPY);
         String entry = "[Desktop Entry]\nName=" + name + "\nExec=env WINEPREFIX=\"" + wineHome(ctx, container) + "/.wine\" wine \""
                 + exeFile.getAbsolutePath() + "\"\nType=Application\nIcon=" + name + "\n";
         if (!AgvnLibraryFile.write(desktopFile, entry)) throw new IOException("cannot write " + desktopFile);

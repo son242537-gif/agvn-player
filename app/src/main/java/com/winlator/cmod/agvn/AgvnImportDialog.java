@@ -136,6 +136,7 @@ public final class AgvnImportDialog {
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();
         if (light == null) AgvnGodotReason.explain(activity, candidate.engine, new File(gameDir, candidate.exe), box, text, true);
+        AgvnRenpy7Default.look(activity, candidate, existing != null, box, text);
     }
 
     /**

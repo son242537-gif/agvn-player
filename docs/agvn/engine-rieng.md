@@ -248,6 +248,12 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Game nào chạy bằng Ren'Py 7** (`AgvnRenpy7.wanted`): game Python 2 mà runner là "Chạy nhẹ" (người chơi chọn
     trong "Tự sửa lỗi", hoặc hồ sơ ghi `"runner": "renpy"`), như điều kiện của cách chạy thử trước đây. Game Ren'Py 6/7
     mặc định vẫn chạy bằng Windows.
+    - **Công tắc cho game mới** (29/12/2026): `AgvnRenpy7Default.ON`, một chỗ duy nhất, đang **tắt**. Bật thì game
+      Ren'Py 6/7 **mới thêm** tự vào "Chạy nhẹ" khi qua hết các phép kiểm (`AgvnRenpy7Default.fits`):
+      `game/script_version.txt` ghi 6.x đến 7.8; `.rpa` và `.rpyc` đúng dạng Ren'Py ghi ra (game sửa engine thì có
+      dạng riêng); không có mô hình Live2D (`.moc3`), không có `.dll` / `.pyd` trong `game/`, không có
+      `game/python-packages/`. Không qua thì vào Windows như cũ. Game đã có trong thư viện không bị đổi, bật hay tắt.
+      Trước khi bật: chơi thử khoảng 8 game bằng "Cách chạy" → "Chạy nhẹ" (các bước ở "Thử máy" dưới đây).
     - "Cập nhật" một game đang ở "Chạy nhẹ" nhờ người chơi chọn (Ren'Py 6/7, KiriKiri, Electron) thì giữ "Chạy nhẹ"
       (`AgvnRunMode.atImport`, 29/12/2026). Trước đó game về Windows, và với Ren'Py 6/7 thì mất dấu save mới.
     - Game **đã chơi bằng cách chạy thử trên Ren'Py 8 và có save ở đó** thì giữ nguyên cách chạy thử: save đó do
