@@ -81,6 +81,7 @@ class WithEngine(unittest.TestCase):
             sys.modules["renpy"] = self.saved
         os.environ.pop("AGVN_RENPY_LANGUAGE", None)
         agvn_reading.original[:] = []
+        agvn_reading.own_say[:] = []
         agvn_language.original[:] = []
         agvn_reading.fonts.clear()
         agvn_reading.lit[0] = False

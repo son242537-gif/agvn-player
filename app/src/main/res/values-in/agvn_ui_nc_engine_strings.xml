@@ -63,4 +63,16 @@
     <string name="agvn_nc_quick_load">Muat cepat</string>
     <string name="agvn_nc_quick_saved">Simpan cepat selesai</string>
     <string name="agvn_nc_quick_load_ask">Kembali ke simpanan cepat pada %1$s? Permainan setelah itu yang belum disimpan akan hilang.</string>
+    <string name="agvn_nc_lines_title">Bingkai baca</string>
+    <string name="agvn_nc_lines_smaller">Huruf lebih kecil</string>
+    <string name="agvn_nc_lines_larger">Huruf lebih besar</string>
+    <string name="agvn_nc_lines_aloud">Bacakan setiap kalimat</string>
+    <string name="agvn_nc_lines_aloud_stop">Berhenti membacakan</string>
+    <string name="agvn_nc_lines_copy">Salin kalimat ini</string>
+    <string name="agvn_nc_lines_copied">Disalin</string>
+    <string name="agvn_nc_lines_all">Lihat kalimat sebelumnya</string>
+    <string name="agvn_nc_lines_less">Tutup daftar</string>
+    <string name="agvn_nc_lines_off">Matikan bingkai baca</string>
+    <string name="agvn_nc_lines_off_note">Untuk membukanya lagi: tombol Kembali → \"Bingkai baca\".</string>
+    <string name="agvn_nc_lines_hint">Ketuk kalimat untuk mendengarnya, tahan untuk menyalinnya.</string>
 </resources>

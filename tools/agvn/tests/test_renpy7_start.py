@@ -35,8 +35,12 @@ class Python2Reads(unittest.TestCase):
             if any(b > 127 for b in bytearray(raw)):
                 self.assertIn(b"coding: utf-8", raw.split(b"\n", 2)[0] + raw.split(b"\n", 2)[1], path)
             tree = ast.parse(raw.decode("utf-8"), path)
+            # f(a, *args) is Python 2 as well, when nothing but names comes after it
+            passed_on = [node.args[-1] for node in ast.walk(tree) if isinstance(node, ast.Call) and node.args]
             for node in ast.walk(tree):
                 name = type(node).__name__
+                if name == "Starred" and node in passed_on:
+                    continue
                 self.assertNotIn(name, ("JoinedStr", "AnnAssign", "Nonlocal", "YieldFrom", "AsyncFunctionDef",
                                         "Await", "NamedExpr", "MatMult", "Starred", "Match", "TryStar"),
                                  "%s line %s" % (path, getattr(node, "lineno", "?")))

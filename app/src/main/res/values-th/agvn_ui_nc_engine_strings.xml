@@ -63,4 +63,16 @@
     <string name="agvn_nc_quick_load">โหลดด่วน</string>
     <string name="agvn_nc_quick_saved">บันทึกด่วนแล้ว</string>
     <string name="agvn_nc_quick_load_ask">กลับไปจุดที่บันทึกด่วนไว้เมื่อ %1$s ไหม ส่วนที่เล่นหลังจากนั้นและยังไม่ได้บันทึกจะหายไป</string>
+    <string name="agvn_nc_lines_title">กรอบอ่าน</string>
+    <string name="agvn_nc_lines_smaller">ตัวอักษรเล็กลง</string>
+    <string name="agvn_nc_lines_larger">ตัวอักษรใหญ่ขึ้น</string>
+    <string name="agvn_nc_lines_aloud">อ่านออกเสียงทุกประโยค</string>
+    <string name="agvn_nc_lines_aloud_stop">หยุดอ่านออกเสียง</string>
+    <string name="agvn_nc_lines_copy">คัดลอกประโยคนี้</string>
+    <string name="agvn_nc_lines_copied">คัดลอกแล้ว</string>
+    <string name="agvn_nc_lines_all">ดูประโยคก่อนหน้า</string>
+    <string name="agvn_nc_lines_less">ย่อรายการ</string>
+    <string name="agvn_nc_lines_off">ปิดกรอบอ่าน</string>
+    <string name="agvn_nc_lines_off_note">หากต้องการเปิดอีกครั้ง: ปุ่มย้อนกลับ → \"กรอบอ่าน\"</string>
+    <string name="agvn_nc_lines_hint">แตะประโยคเพื่อฟัง แตะค้างเพื่อคัดลอก</string>
 </resources>

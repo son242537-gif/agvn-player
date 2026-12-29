@@ -152,7 +152,7 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
 
   /** /__agvn/compat.js, as AgvnHtmlActivity.onCreate and AgvnHtmlNode put it together. */
   const scripts = names => names.filter(f => !without.includes(path.basename(f))).map(asset);
-  const script = () => [...scripts((rpg ? [] : ['agvn/html-store.js']).concat('agvn/html-offline.js')), ...(!compat ? [] : [frame(),
+  const script = () => [...scripts((rpg ? [] : ['agvn/html-store.js']).concat('agvn/html-offline.js', 'agvn/html-lines.js')), ...(!compat ? [] : [frame(),
     "window.__agvnExe = 'Game.exe';", node ? 'window.__agvnNwjs = true;' : '',
     ...scripts(constant('AgvnHtmlNode', 'SCRIPTS').concat('agvn/html-compat.js'))])].join('\n');
   return { intercept, told, entry };

@@ -109,6 +109,28 @@ final class AgvnLightPrefs {
         save();
     }
 
+    /** "Khung đọc" ({@link AgvnReadFrame}). */
+    boolean readFrame(String game) {
+        return "1".equals(props.getProperty("readFrame." + game));
+    }
+
+    void setReadFrame(String game, boolean on) {
+        if (on) props.setProperty("readFrame." + game, "1");
+        else props.remove("readFrame." + game);
+        save();
+    }
+
+    /** The size of its letters (sp), the same in every game. */
+    int readSize() {
+        int size = number(props.getProperty("readSize"));
+        return size > 0 ? size : 24;
+    }
+
+    void setReadSize(int sp) {
+        props.setProperty("readSize", String.valueOf(Math.max(16, Math.min(40, sp))));
+        save();
+    }
+
     float opacity() {
         try {
             return AgvnLightLayout.clamp(Float.parseFloat(props.getProperty("opacity", "")), MIN_OPACITY, 1f);

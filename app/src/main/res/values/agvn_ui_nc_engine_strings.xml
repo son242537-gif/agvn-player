@@ -63,4 +63,16 @@
     <string name="agvn_nc_quick_load">Tải nhanh</string>
     <string name="agvn_nc_quick_saved">Đã lưu nhanh</string>
     <string name="agvn_nc_quick_load_ask">Về chỗ bạn lưu nhanh lúc %1$s? Phần đã chơi sau lúc đó mà chưa lưu sẽ mất.</string>
+    <string name="agvn_nc_lines_title">Khung đọc</string>
+    <string name="agvn_nc_lines_smaller">Chữ nhỏ hơn</string>
+    <string name="agvn_nc_lines_larger">Chữ to hơn</string>
+    <string name="agvn_nc_lines_aloud">Đọc to từng câu</string>
+    <string name="agvn_nc_lines_aloud_stop">Thôi đọc to</string>
+    <string name="agvn_nc_lines_copy">Chép câu này</string>
+    <string name="agvn_nc_lines_copied">Đã chép</string>
+    <string name="agvn_nc_lines_all">Xem lại các câu trước</string>
+    <string name="agvn_nc_lines_less">Thu gọn</string>
+    <string name="agvn_nc_lines_off">Tắt khung đọc</string>
+    <string name="agvn_nc_lines_off_note">Muốn mở lại: nút Quay lại → \"Khung đọc\".</string>
+    <string name="agvn_nc_lines_hint">Chạm vào một câu để nghe, giữ để chép.</string>
 </resources>

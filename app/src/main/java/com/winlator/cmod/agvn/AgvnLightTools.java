@@ -164,6 +164,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     final AgvnZoomView zoom;
     /** "Xoay dọc"; null for a runner without it. */
     final AgvnUpright upright;
+    /** "Khung đọc". */
+    final AgvnReadFrame frame;
     private final AgvnLightEditor editor = new AgvnLightEditor(this);
     private final AgvnLightSets sets = new AgvnLightSets(this);
 
@@ -216,6 +218,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         activity.addContentView(keys, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         split = new AgvnTouchSplit(keys, layout);
         zoom = new AgvnZoomView(activity, true, this::waiting);
+        frame = new AgvnReadFrame(this);
         hud = new AgvnLightHud(activity, host);
         bar = new AgvnLightBar(this);
         cool = host.canCool() ? new AgvnLightCool(this) : null;
@@ -247,11 +250,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         return split.dispatch(event, e -> zoom.dispatch(e, rest::dispatch), keysShown() && !editor.active());
     }
 
-    /** Back: ends editing, else closes the menu, else opens it. Always handled. */
+    /** Back: ends editing, else closes the menu or the list of "Khung đọc", else opens the menu. Always handled. */
     boolean onBack() {
         if (editor.active()) editor.finish();
         else if (menu.isOpen()) menu.close();
-        else openMenu();
+        else if (!frame.back()) openMenu();
         return true;
     }
 
@@ -264,6 +267,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         guards.stop();
         pad.watch(activity, false);
         if (upright != null) upright.keep();
+        frame.onPause();
         if (activity.isFinishing()) AgvnLightSession.ended(activity); // before the library comes back and reads it
     }
 

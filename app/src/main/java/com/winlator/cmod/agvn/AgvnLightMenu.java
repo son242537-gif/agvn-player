@@ -40,6 +40,8 @@ final class AgvnLightMenu {
     private final LinearLayout panel, sets;
     /** {@link #upright} and {@link #cool} are null for a runner without them. */
     private final Switch keys, vibrates, zoom, upright, hud, cool;
+    /** "Khung đọc": its row is there once the game showed a sentence. */
+    private final Switch frame;
     private final SeekBar opacity;
     /** True while {@link #open} sets the switches, so their listeners do nothing. */
     private boolean filling, open;
@@ -80,6 +82,7 @@ final class AgvnLightMenu {
         if (tools.fast != null) tools.fast.speedRow(rowLayout("⏩", R.string.agvn_nc_fast_speed, TEXT));
         if (tools.fast != null) text(a.getString(R.string.agvn_nc_fast_hint, a.getString(R.string.agvn_light_fast_forward)), 12, MUTED, false, px(4), 0);
         text(a.getString(R.string.agvn_light_other_section), 12, MUTED, true, px(12), 0);
+        frame = switchRow("💬", R.string.agvn_nc_lines_title, (b, on) -> { if (!filling) after(() -> tools.frame.set(on)); });
         zoom = switchRow("🔍", R.string.agvn_nc_zoom, (b, on) -> { if (!filling) after(() -> tools.zoom.set(on)); });
         upright = !tools.host.canTurn() ? null
                 : switchRow("📱", R.string.agvn_nc_upright, (b, on) -> { if (!filling) after(() -> tools.upright.set(on)); });
@@ -120,6 +123,8 @@ final class AgvnLightMenu {
         filling = true;
         keys.setChecked(keysShown);
         vibrates.setChecked(tools.keys.vibrates);
+        frame.setChecked(tools.frame.on());
+        ((View) frame.getParent()).setVisibility(tools.frame.offered() ? View.VISIBLE : View.GONE);
         zoom.setChecked(tools.zoom.on());
         if (upright != null) upright.setChecked(tools.upright.on());
         hud.setChecked(hudOn);

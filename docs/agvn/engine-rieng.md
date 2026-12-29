@@ -944,6 +944,32 @@ Menu của nút Quay lại có hai dòng "Lưu nhanh" và "Tải nhanh", ở gam
   3. Thoát hẳn, mở lại game, ở màn tiêu đề "Tải nhanh": về đúng chỗ. Game chưa lưu nhanh lần nào: báo chưa có bản lưu nhanh.
   4. Game Ren'Py: "Lưu nhanh" lúc đang thoại, đọc tiếp vài câu, "Tải nhanh": Ren'Py hỏi rồi về đúng câu.
 
+### Khung đọc (29/12/2026)
+
+Câu thoại đang hiện trong game được viết lại chữ to trong một khung ở phía trên màn hình (`AgvnReadFrame`), cho game PC chữ
+nhỏ. App không dịch gì. Mặc định tắt, bật riêng cho từng game: menu của nút Quay lại → "Khung đọc". Dòng này chỉ có sau khi
+game đã hiện câu thoại đầu tiên, nên game không nói được câu thoại cho app thì không có dòng nào thừa.
+
+- **Trên khung:** tên người nói, "A−" "A+" (cỡ chữ, chung cho mọi game), "🔊" đọc to câu đang hiện và từng câu sau đó bằng
+  giọng của máy, "📋" chép câu đang hiện, "▾" (hoặc chạm vào câu) mở danh sách 200 câu gần nhất, "✕" tắt. Trong danh sách:
+  chạm một câu để nghe, giữ để chép; nút Quay lại thu danh sách. Danh sách chỉ nằm trong bộ nhớ, đóng game là hết.
+- **Ren'Py** (cả 7 và 8): `agvn_reading.py` đứng trước `renpy.character.display_say`, nói câu cho `AgvnRenpyLines` rồi để
+  Ren'Py hiện như cũ. Bỏ thẻ chữ bằng đúng hàm Ren'Py dùng khi đọc to.
+- **RPG Maker MV/MZ** (`html-lines.js`): câu lấy từ cửa sổ thoại sau khi engine đã thay tên và biến, bỏ mã màu và mã chờ; có cả
+  chữ cuộn. Cửa sổ thoại đóng quá 1,5 giây thì khung thu lại còn hàng nút.
+- **Tyrano** (`html-lines.js`): thẻ `[text]`. Một trang thoại ghép từ nhiều thẻ nên câu dài dần ra; `AgvnLines` giữ là một câu.
+- **Chưa có:** lời chọn, RPG Maker XP/VX/VX Ace, 2000/2003, Godot, KiriKiri; câu thoại mà plugin tự vẽ, không qua cửa sổ thoại.
+- **Đã thử trên máy tính:** Tyrano 5 thật và hai game MZ thật trong trình duyệt (đúng câu, đúng tên, chữ cuộn); MV và Ren'Py
+  bằng giả lập (`html_lines_sim.js`, `test_renpy_reading.py`). Hình dáng khung chưa xem trên máy nào.
+- **Thử máy:** game Ren'Py, MZ, MV và Tyrano, mỗi loại một game:
+  1. Bật "Khung đọc" lúc đang thoại: câu đang hiện có ngay trong khung, đọc tiếp thì khung đổi theo, chạm ngoài khung vẫn là
+     chạm vào game. "A+" vài lần: chữ to lên, câu dài thì cuộn được trong khung.
+  2. "▾": danh sách mở ở câu mới nhất, vuốt lên thấy câu cũ, chạm để nghe, giữ để chép rồi dán sang app khác. Nút Quay lại thu
+     danh sách, bấm lần nữa mới mở menu.
+  3. "🔊": đọc đúng giọng theo thứ tiếng của game; về màn hình chính thì ngừng đọc; thoát game không còn tiếng.
+  4. "Xoay dọc" cùng khung đọc: khung nằm ngay dưới hình game. Xoay lại màn ngang: khung về phía trên.
+  5. Tắt bằng "✕", đóng rồi mở lại game: khung vẫn tắt. Bật lại, đóng, mở: khung có từ câu đầu tiên.
+
 ## Dữ liệu riêng của plugin MV/MZ (09/10/2026)
 
 Anh Sơn báo ngày 09/10/2026: game RPG Maker MV chơi bình thường, tới lúc mở một thành tựu thì dừng ở màn lỗi "Error:

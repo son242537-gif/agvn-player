@@ -200,6 +200,49 @@ class Aloud(WithApp):
         self.assertEqual([(u"Xin chào.", "", 1.0), "stop", "stop", "stop"], self.said)
 
 
+class Sentences(WithApp):
+    """For the app's "Khung đọc"."""
+
+    def setUp(self):
+        WithApp.setUp(self)
+        self.told, self.shown = [], []
+        self.app("AgvnRenpyLines", said=lambda *line: self.told.append(line))
+        self.renpy.text.extras = types.SimpleNamespace(filter_alt_text=lambda s: s.replace(u"{b}", u"").replace(u"{/b}", u""))
+        self.character, self.exports = [types.SimpleNamespace(display_say=self.own) for _ in range(2)]
+        tts = types.SimpleNamespace(init=lambda: None, AndroidTTS=object, displayable=None)
+        self.modules = {"renpy": self.renpy, "renpy.config": self.renpy.config, "renpy.translation": self.renpy.translation,
+                        "renpy.display.tts": tts, "renpy.character": self.character, "renpy.exports": self.exports}
+        agvn_reading.patch(self.modules)
+
+    def own(self, who, what, *args, **kwargs):
+        self.shown.append((who, what, args, kwargs))
+        return "own"
+
+    def test_each_is_told_and_shown_as_before(self):
+        self.assertEqual("own", self.character.display_say(u"{b}Lan{/b}", u"Xin {b}chào{/b}.", "show", interact=True))
+        self.renpy.game.preferences.language = "vietnamese"
+        self.exports.display_say(None, u"Trời mưa.")
+        self.exports.display_say(object(), u"...")  # a name that is a picture
+        self.assertEqual([(u"Lan", u"Xin chào.", ""), (u"", u"Trời mưa.", "vi"), (u"", u"...", "vi")], self.told)
+        self.assertEqual((u"{b}Lan{/b}", u"Xin {b}chào{/b}.", ("show",), {"interact": True}), self.shown[0])
+        self.assertEqual(3, len(self.shown))
+
+    def test_again_after_a_restart_and_once(self):
+        agvn_reading.patch(self.modules)
+        self.character.display_say = self.own  # as Ren'Py's own restart leaves it
+        agvn_reading.patch(self.modules)
+        self.character.display_say(None, u"Một.")
+        self.assertEqual((1, 1), (len(self.told), len(self.shown)))
+
+    def test_a_failure_does_not_stop_the_game(self):
+        self.renpy.text.extras = None
+        self.assertEqual("own", self.character.display_say(None, u"Một."))
+        self.assertEqual([], self.told)
+
+    def test_renpys_backup_can_name_it(self):
+        self.assertIs(agvn_reading.say, pickle.loads(pickle.dumps(agvn_reading.say, 2)))
+
+
 class InRenpysPlace(WithEngine):
     def modules(self, renpy):
         ran = []

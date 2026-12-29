@@ -63,4 +63,16 @@
     <string name="agvn_nc_quick_load">Quick load</string>
     <string name="agvn_nc_quick_saved">Quick save done</string>
     <string name="agvn_nc_quick_load_ask">Go back to your quick save from %1$s? Anything you played after that and did not save will be lost.</string>
+    <string name="agvn_nc_lines_title">Reading frame</string>
+    <string name="agvn_nc_lines_smaller">Smaller text</string>
+    <string name="agvn_nc_lines_larger">Larger text</string>
+    <string name="agvn_nc_lines_aloud">Read each line aloud</string>
+    <string name="agvn_nc_lines_aloud_stop">Stop reading aloud</string>
+    <string name="agvn_nc_lines_copy">Copy this line</string>
+    <string name="agvn_nc_lines_copied">Copied</string>
+    <string name="agvn_nc_lines_all">Look back at earlier lines</string>
+    <string name="agvn_nc_lines_less">Close the list</string>
+    <string name="agvn_nc_lines_off">Turn off the reading frame</string>
+    <string name="agvn_nc_lines_off_note">To bring it back: Back button → \"Reading frame\".</string>
+    <string name="agvn_nc_lines_hint">Tap a line to hear it, hold it to copy it.</string>
 </resources>

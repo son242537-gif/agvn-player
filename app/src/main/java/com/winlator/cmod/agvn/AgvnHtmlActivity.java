@@ -109,7 +109,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         String frame = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-frame.js");
         if (frame != null) frameJs = "window.__agvnMaxFps = " + AgvnRefreshCap.pageFps(this) + ";\n" + frame;
         if (compatJs != null && !frameJs.isEmpty()) compatJs = frameJs + "\n" + compatJs; // before the engine's scripts
-        compatJs = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-offline.js") + (compatJs != null ? compatJs : "");
+        compatJs = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-offline.js")
+                + com.winlator.cmod.core.FileUtils.readString(this, AgvnHtmlLines.SCRIPT) + (compatJs != null ? compatJs : "");
         if (!rpgMaker) { // first of all; a Tyrano page gets it too, as it changes nothing there
             store = AgvnHtmlStore.of(this, index);
             compatJs = com.winlator.cmod.core.FileUtils.readString(this, AgvnHtmlStore.SCRIPT) + compatJs;
@@ -155,6 +156,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host, new File(root, AgvnHtmlSaves.FOLDER));
         if (rpgMaker) webView.addJavascriptInterface(new AgvnHtmlSaves(root), AgvnHtmlSaves.NAME); // saves as on a PC
         else webView.addJavascriptInterface(store, AgvnHtmlStore.NAME);
+        webView.addJavascriptInterface(new AgvnHtmlLines(this), AgvnHtmlLines.NAME); // "Khung đọc"
         webView.addJavascriptInterface(new AgvnPageKeyboard(this, webView), AgvnPageKeyboard.NAME); // a field's keyboard
         keyboardJs = AgvnPageKeyboard.script(this);
         setContentView(webView);

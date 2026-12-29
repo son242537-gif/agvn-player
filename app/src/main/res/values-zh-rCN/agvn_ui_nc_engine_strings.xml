@@ -63,4 +63,16 @@
     <string name="agvn_nc_quick_load">快速读取</string>
     <string name="agvn_nc_quick_saved">已快速保存</string>
     <string name="agvn_nc_quick_load_ask">要回到 %1$s 的快速存档吗？之后玩过但没有保存的内容会丢失。</string>
+    <string name="agvn_nc_lines_title">阅读框</string>
+    <string name="agvn_nc_lines_smaller">缩小文字</string>
+    <string name="agvn_nc_lines_larger">放大文字</string>
+    <string name="agvn_nc_lines_aloud">朗读每一句</string>
+    <string name="agvn_nc_lines_aloud_stop">停止朗读</string>
+    <string name="agvn_nc_lines_copy">复制这一句</string>
+    <string name="agvn_nc_lines_copied">已复制</string>
+    <string name="agvn_nc_lines_all">查看之前的句子</string>
+    <string name="agvn_nc_lines_less">收起列表</string>
+    <string name="agvn_nc_lines_off">关闭阅读框</string>
+    <string name="agvn_nc_lines_off_note">想再次打开：返回键 → \"阅读框\"。</string>
+    <string name="agvn_nc_lines_hint">点一下句子可以听，按住可以复制。</string>
 </resources>

@@ -11,6 +11,7 @@
 #   - The same name + "." + one of KEYS, an empty file: that key was tapped on the app's column of keys (AgvnRenpyKeys).
 #   - Reading aloud: the app speaks, in a voice of the text's language (AgvnRenpyVoice). Ren'Py's own speaker reads
 #     every language with the phone's default voice.
+#   - "Khung đọc" (AgvnReadFrame): each sentence goes to the app as it comes up, who says it and what (say).
 #   - A game's first language: agvn_language.py.
 # patch() puts only functions and classes of these files on Ren'Py's modules: Ren'Py's backup of them pickles by name.
 
@@ -31,8 +32,40 @@ KEYS = ("AGVN_SAVE", "AGVN_LOAD", "AGVN_AUTO")
 original = []
 fonts = {}
 
+# Ren'Py's own display_say, behind say().
+own_say = []
+
 # Whether "Tự chạy" is lit in the app.
 lit = [False]
+
+
+def translation():
+    """The code of the translation the game shows ("vi"), "" for none or one without a code."""
+
+    import renpy
+
+    # "indonesian" is "id": letters do not tell the languages of the Latin alphabet apart, the translation does
+    chosen = renpy.game.preferences.language
+    codes = [code for code, name in renpy.translation.locales.items() if name == chosen]
+    return min(codes, key=len) if codes else ""
+
+
+def say(who, what, *args, **kwargs):
+    """
+    In the place of renpy.character.display_say, which shows a sentence once its variables are in: tells the app, then
+    does what Ren'Py does. A failure never stops the game.
+    """
+
+    try:
+        from jnius import autoclass
+        import renpy
+        plain = renpy.text.extras.filter_alt_text
+        name = plain(who) if hasattr(who, "strip") else u""  # a name may be a picture, or nobody's
+        autoclass("com.winlator.cmod.agvn.AgvnRenpyLines").said(name, plain(what), translation())
+    except Exception as e:
+        print("AGVN: a sentence could not be read: %s" % (e,))
+
+    return own_say[0](who, what, *args, **kwargs)
 
 
 class Voice(object):
@@ -52,12 +85,9 @@ class Voice(object):
             self.app.stop()
             return
 
-        # "indonesian" is "id": letters do not tell the languages of the Latin alphabet apart, the translation does
-        chosen = renpy.game.preferences.language
-        codes = [code for code, name in renpy.translation.locales.items() if name == chosen]
         # Ren'Py 8.6 has a speed of its own, in its own screen
         speed = getattr(renpy.game.preferences, "tts_speed", 1.0)
-        self.app.speak(s, min(codes, key=len) if codes else "", speed)
+        self.app.speak(s, translation(), speed)
 
     def stop(self):
         self.app.stop()
@@ -274,6 +304,12 @@ def patch(modules):
     if tts.init is not init:
         original[:] = [tts.init]
         tts.init, tts.AndroidTTS = init, Voice
+
+    # the script's lines go by the first, NVL mode's by the second; saves hold neither
+    for module in [modules.get("renpy." + name) for name in ("character", "exports")]:
+        if getattr(module, "display_say", say) is not say:
+            own_say[:] = [module.display_say]
+            module.display_say = say
 
     agvn_language.install(config, lang)
     return True
