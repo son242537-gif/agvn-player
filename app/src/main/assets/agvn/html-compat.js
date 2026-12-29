@@ -78,6 +78,8 @@
  *     update, a failed promise in MZ) is kept for "Tự sửa lỗi" (5), as the ones it catches in a scene are.
  * 23. A video that WebGL refuses as another site's (WebView's reading of a video the app serves) is read again by
  *     XHR and played from a blob: URL, so a game that draws a video as a texture shows it instead of stopping.
+ * 25. nw.Window.get().on('loaded', f) of the game's own window: f runs once the page has loaded, as on NW.js; a game that
+ *     starts itself there never did. An error in it is told in the console only: until 0.1.148 it was never called.
  */
 (function () {
     'use strict';
@@ -400,7 +402,14 @@
         resizeBy: noop, moveTo: noop, moveBy: noop, setPosition: noop, setAlwaysOnTop: noop, setResizable: noop,
         setMinimumSize: noop, setMaximumSize: noop, reload: function () { location.reload(); },
         isFullscreen: true, title: document.title };
-    nwWindow.on = nwWindow.once = function () { return nwWindow; };
+    nwWindow.on = nwWindow.once = function (name, f) {
+        if (name === 'loaded' && typeof f === 'function') window.addEventListener('load', function () { // 25
+            setTimeout(function () { // after the page's own: NW.js tells it then
+                try { f.call(nwWindow); } catch (e) { console.error('[AGVN] nw.Window "loaded": ' + (e && e.stack || e)); }
+            }, 0);
+        });
+        return nwWindow;
+    };
     // 18: code compiled by NW.js's nwjc for its own V8 (a .bin a game runs with nw.Window.get().evalNWBin), which no
     // other engine can run: Lovey-Dovey Lockdown's main.js waited on it (its Spine system, js/plugins/ChimakiSpine.bin)
     // before SceneManager.run, so the game stayed black and the screen named only a module it never used (14/11/2026).

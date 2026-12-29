@@ -85,6 +85,14 @@ module.exports = [{
     'index.html': page('<script>nw.Window.open("game.html", {}, function () { nw.Window.get().close(); });</script>') },
   async run(p) { assert.strictEqual(await p.until('document.title === "game" && typeof nw'), 'object'); },
 }, {
+  name: "a game that starts itself at its window's 'loaded' starts",
+  files: { 'package.json': NWJS, 'index.html': page('<script>var ran = []; addEventListener("load", () => ran.push("load"));'
+    + 'nw.Window.get().on("loaded", function () { ran.push("loaded", this === nw.Window.get()); nw.none.x(); });</script>') },
+  async run(p) {
+    assert.deepStrictEqual(await p.until('ran.length > 2 && ran'), ['load', 'loaded', true]);
+    assert.strictEqual(await p.eval('window.__agvnFatal'), undefined);
+  },
+}, {
   name: "fs tells what is there, and reads a file's bytes as they are",
   files: { 'package.json': NWJS, 'index.html': page(''), 'img/a.png': png(2, 2), 'data/a#1.txt': 'một',
     'data/marks.bin': Buffer.from('fffe4100ff00', 'hex'), 'data/utf8.bin': Buffer.from('efbbbf61', 'hex') },
