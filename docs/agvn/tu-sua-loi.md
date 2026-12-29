@@ -12,7 +12,7 @@ là một nút. Bấm nút là app đổi cấu hình của riêng game đó r�
 | Đang chơi, máy nóng | Hộp báo, tự đóng sau 30 giây | "Máy đang nóng". Nút "Máy bố, bố biết" tắt mọi báo nóng (hộp này và thanh "Máy đang nóng lên") trong 24 giờ (`AgvnHeatAck`). |
 | Đang chơi | Thanh trên game; game vẫn chạy bên dưới | Game chậm đều suốt 1 phút. Sau khi bấm một cách sửa, thanh hỏi "Mở lại game ngay" (nhớ lưu game trước) hay "Để lần sau". |
 | Game vừa thoát hoặc bị lỗi | Hộp hỏi ở thư viện (hoặc Big Picture) | Game tắt ngay khi mở, crash, thiếu DirectX, thiếu file `.dll`; game "Chạy nhẹ" báo lỗi script, bị tắt đột ngột, bị treo. Bấm một cách sửa là game mở lại ngay. |
-| Android đã tắt game | Hộp hỏi khi về thư viện (trong 24 giờ) | Máy hết RAM; HyperOS tắt game khi chuyển sang app khác. |
+| Android đã tắt game | Hộp hỏi khi về thư viện (trong 24 giờ) | Máy hết RAM; app dùng quá mức RAM máy cho phép (Android 17); HyperOS tắt game khi chuyển sang app khác. |
 | Game Windows vừa hiện khung | Thanh trên game | Khung game nhỏ hơn màn hình: app phóng cho vừa luôn. Khung game lớn hơn màn hình: app đề nghị đổi màn hình game. Xem "Vừa màn hình" bên dưới. |
 | Bất cứ lúc nào, người chơi thấy lỗi | Nút "Tự sửa lỗi" trong menu ⋮ của game ở thư viện, nút "🩺 Tự sửa" trên thanh trong game | Hình chập chờn, đốm đen, chữ lỗi, không có tiếng: những lỗi app không tự thấy được. Người chơi chọn lỗi, app thử lần lượt từng cách. Xem "Người chơi báo lỗi" bên dưới. |
 | Game Windows vẫn đen màn hình | Thanh trên game | Khoảng 20 giây sau khi mở (lâu hơn nếu game thường mở chậm), game vẫn chưa hiện hình, và có dấu hiệu màn hình chưa đủ lớn cho game (khổ game KiriKiri, game KiriKiri chưa đọc được khổ, khung game bị cắt, Wine từ chối độ phân giải game xin): app đề nghị màn hình lớn hơn. Không có dấu hiệu đó: app mời "Chạy nhẹ" nếu game có, không thì game DirectX được đề nghị "Bật Đồng bộ khung hình". Xem "Màn hình đen" bên dưới. |
@@ -180,7 +180,7 @@ còn 170–370 MB. Bản 0.1.17 đọc hai lần trong đó thành "Game tắt n
 chịu). Không cách nào trong đó bớt được RAM.
 
 Game đã tiết kiệm RAM như Siêu nhẹ (vì từng hết RAM) mà vẫn hết RAM thì hộp hỏi nói rõ điều đó ("…dù game đã chạy với
-mức tiết kiệm RAM cao nhất…", `low-ram-saved`, `killed-low-memory-saved`) và không đề nghị hạ Đồ họa. Lúc đó hạ Đồ họa
+mức tiết kiệm RAM cao nhất…", `low-ram-saved`, `killed-low-memory-saved`, `killed-ram-limit-saved`) và không đề nghị hạ Đồ họa. Lúc đó hạ Đồ họa
 chỉ đổi màn hình và FPS, gần như không bớt RAM: Lg Light lên 5,8 GB ở 1600×900 và 6,8 GB ở 640×360. Còn lại là đóng
 app khác, khởi động lại máy, dùng lại cấu hình đã chạy được (nếu có) và gửi nhật ký. Nếu vẫn vậy, game cần nhiều RAM
 hơn máy còn trống.
@@ -245,6 +245,7 @@ giữ lỗi trong `__agvnFatal`:
 | Lỗi | App nhận ra nhờ | Cách sửa |
 |---|---|---|
 | Máy hết RAM nên Android tắt game | Lý do Android ghi lại (`LOW_MEMORY`) | Hạ Đồ họa (game Windows và Ren'Py), gửi nhật ký. Từ lần mở sau, game tự tiết kiệm RAM như Siêu nhẹ. Game đã tiết kiệm như vậy mà vẫn bị tắt: dùng lại cấu hình đã chạy được, gửi nhật ký, không đề nghị hạ Đồ họa nữa |
+| Game dùng quá mức RAM máy cho phép (Android 17 trở lên) | Lý do Android ghi lại (`MEMORY_LIMITER`), hoặc nhân hệ điều hành đã tắt tiến trình game trong lúc chơi (`AgvnRamLimit`) | Như trên. Hộp hỏi nói rõ đóng bớt app khác không giúp được. Xem `giam-ram.md` |
 | Máy tắt game khi chạy nền | Lý do Android ghi lại (`SIGKILL` khi game chạy nền) | Mở cài đặt pin của AGVN |
 | Game chậm vì GPU | GPU từ 85% trở lên | Hạ Đồ họa, thử chế độ dựng hình Gmem, để Turnip tự chọn, bỏ bớt khung hình (RPG Maker) |
 | Game chậm vì CPU | Một nhân CPU từ 90% trở lên | DXVK chạy thẳng trên chip ARM (bản arm64ec), giả lập CPU nhanh hơn, bỏ bớt khung hình (RPG Maker), tắt Tiết kiệm pin |

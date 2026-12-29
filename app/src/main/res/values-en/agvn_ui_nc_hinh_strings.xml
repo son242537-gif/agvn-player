@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): texts about drivers and downloads, and about another app that opens a game. -->
+<!-- AGVN Player (agvn.io): texts about drivers and downloads, about another app that opens a game, and about RAM. -->
 <resources>
     <string name="agvn_nc_more_versions">Get more</string>
     <string name="agvn_nc_more_versions_failed">The list could not be loaded. Check your connection, then tap \"Get more\" again.</string>
@@ -8,4 +8,6 @@
     <string name="agvn_nc_outside_allow">Allow</string>
     <string name="agvn_nc_outside_unknown">Another app</string>
     <string name="agvn_nc_outside_no_game">This game is not in your library, so another app cannot open it. Add it to the library, then try again.</string>
+    <string name="agvn_nc_ram_limit_title">This phone limits RAM for each app</string>
+    <string name="agvn_nc_ram_limit_message">The game needs about %1$d MB of RAM, but this phone lets the app use only about %2$d MB more, even though it still has free RAM. The app cannot raise this limit, and closing other apps does not help.\n\nIf you play anyway, the game may be slow or close midway. Save often, or lower the game\'s \"Graphics\" so that it needs less RAM.</string>
 </resources>

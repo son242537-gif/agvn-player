@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): texts about drivers and downloads, and about another app that opens a game. -->
+<!-- AGVN Player (agvn.io): texts about drivers and downloads, about another app that opens a game, and about RAM. -->
 <resources>
     <string name="agvn_nc_more_versions">Unduh lainnya</string>
     <string name="agvn_nc_more_versions_failed">Daftar belum bisa dimuat. Periksa koneksi internet, lalu ketuk \"Unduh lainnya\" lagi.</string>
@@ -8,4 +8,6 @@
     <string name="agvn_nc_outside_allow">Izinkan</string>
     <string name="agvn_nc_outside_unknown">Aplikasi lain</string>
     <string name="agvn_nc_outside_no_game">Game ini tidak ada di pustaka, jadi aplikasi lain tidak bisa membukanya. Tambahkan game ke pustaka, lalu coba lagi.</string>
+    <string name="agvn_nc_ram_limit_title">Ponsel ini membatasi RAM tiap aplikasi</string>
+    <string name="agvn_nc_ram_limit_message">Game butuh sekitar %1$d MB RAM, tetapi ponsel ini hanya mengizinkan aplikasi memakai sekitar %2$d MB lagi, walau RAM ponsel masih kosong. Aplikasi tidak bisa menaikkan batas ini, dan menutup aplikasi lain juga tidak membantu.\n\nJika tetap main, game bisa lambat atau tertutup di tengah jalan. Sering-seringlah menyimpan game, atau turunkan \"Grafis\" game agar RAM yang dibutuhkan lebih sedikit.</string>
 </resources>

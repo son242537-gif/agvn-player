@@ -133,7 +133,7 @@ public final class AgvnDoctor {
             ev.lines.addAll(engineLogTails(s, start));
             ev.lines.addAll(wine);
             AgvnUnityCrash.into(ev, crash);
-            ev.killedReason = crash == null && exit != null ? exit.reason : -1; // a dead game: its crash, not Android's end
+            ev.killedReason = crash == null && exit != null ? exit.cause() : -1; // a dead game: its crash, not Android's end
             ev.killedImportance = crash == null && exit != null ? exit.importance : 0;
             diagnose(ctx, s, ev, AgvnGoodConfig.snapshot(s), false);
         } catch (RuntimeException e) {
@@ -246,6 +246,7 @@ public final class AgvnDoctor {
         ev.exitKnown = AgvnGameEnd.known();
         ev.exitClean = AgvnGameEnd.clean() && !ev.crashed;
         ev.lowRamFloorMb = AgvnSessionTrack.lowRamFloorMb();
+        ev.processEnded = AgvnRamLimit.endedAProcess();
         ev.movieEndMs = AgvnMovieEnd.msBefore(AgvnSessionTrack.endMs()); // a game that ended as its movie began
         if (ev.lowRamFreeMb >= 0) ev.params.put("free", String.valueOf(ev.lowRamFreeMb));
         return ev;

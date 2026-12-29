@@ -180,6 +180,14 @@
       "title": "Format file exe game salah",
       "cause": "Wine melaporkan \"Bad EXE format\": file yang dibuka bukan program Windows yang bisa dijalankan Wine. File mungkin rusak atau belum selesai disalin, program yang sangat lama (16-bit atau DOS), atau bukan file exe game. Salin ulang folder game dari versi aslinya, atau tambahkan ulang game dengan file exe yang benar: \"Tambah game\" → \"Pilih folder lain\", buka folder game lalu ketuk file itu."
     },
+    "killed-ram-limit-saved": {
+      "title": "Game memakai RAM melebihi batas ponsel",
+      "cause": "Android menutup game karena ponsel ini hanya mengizinkan tiap aplikasi memakai RAM sampai batas tertentu, walau RAM ponsel masih kosong, dan game tetap melewati batas itu meski sudah berjalan dengan tingkat hemat RAM tertinggi yang bisa diberikan aplikasi. Aplikasi tidak bisa menaikkan batas ini, dan menutup aplikasi lain juga tidak membantu. Saat Anda berpindah ke aplikasi lain, batasnya lebih rendah lagi. Sering-seringlah menyimpan game, terutama sebelum berpindah aplikasi."
+    },
+    "killed-ram-limit": {
+      "title": "Game memakai RAM melebihi batas ponsel",
+      "cause": "Android menutup game karena ponsel ini hanya mengizinkan tiap aplikasi memakai RAM sampai batas tertentu, walau RAM ponsel masih kosong. Aplikasi tidak bisa menaikkan batas ini, dan menutup aplikasi lain juga tidak membantu. Saat Anda berpindah ke aplikasi lain, batasnya lebih rendah lagi, jadi simpan game sebelum berpindah. Mulai pembukaan berikutnya, aplikasi otomatis memakai tingkat hemat RAM tertinggi yang dimiliki game ini."
+    },
     "killed-low-memory-saved": {
       "title": "RAM ponsel habis sehingga game ditutup",
       "cause": "Android menutup game saat sedang dimainkan karena RAM ponsel Anda habis, walau game sudah berjalan dengan tingkat hemat RAM tertinggi yang bisa diberikan aplikasi untuk game ini. Menurunkan Grafis lagi juga tidak banyak menghemat RAM. Sebelum main, tutup aplikasi lain atau mulai ulang ponsel. Jika masih terjadi, game ini butuh RAM lebih banyak daripada yang masih kosong di ponsel Anda."

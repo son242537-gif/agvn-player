@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): texts about drivers and downloads, and about another app that opens a game. -->
+<!-- AGVN Player (agvn.io): texts about drivers and downloads, about another app that opens a game, and about RAM. -->
 <resources>
     <string name="agvn_nc_more_versions">Tải thêm</string>
     <string name="agvn_nc_more_versions_failed">Chưa tải được danh sách. Bạn kiểm tra mạng rồi bấm \"Tải thêm\" lần nữa.</string>
@@ -8,4 +8,6 @@
     <string name="agvn_nc_outside_allow">Cho phép</string>
     <string name="agvn_nc_outside_unknown">Một app khác</string>
     <string name="agvn_nc_outside_no_game">Game này không có trong thư viện nên app khác không mở được. Bạn thêm game vào thư viện rồi mở lại.</string>
+    <string name="agvn_nc_ram_limit_title">Máy giới hạn RAM của mỗi app</string>
+    <string name="agvn_nc_ram_limit_message">Game cần khoảng %1$d MB RAM, nhưng máy này chỉ cho app dùng thêm khoảng %2$d MB, dù máy vẫn còn RAM trống. App không nâng được mức này, và đóng bớt app khác cũng không giúp được.\n\nNếu vẫn chơi, game có thể chậm hoặc bị tắt giữa chừng. Bạn hãy lưu game thường xuyên, hoặc hạ \"Đồ họa\" của game để game cần ít RAM hơn.</string>
 </resources>

@@ -20,7 +20,7 @@ final class AgvnExitReason {
     static String after(Context context, long startMs) {
         Exit exit = exit(context, startMs);
         if (exit == null) return "App dừng giữa phiên, không rõ lý do";
-        return describe(exit.reason) + " (reason=" + exit.reason + ", importance=" + exit.importance + " – "
+        return describe(exit.cause()) + " (reason=" + exit.reason + ", importance=" + exit.importance + " – "
                 + importance(exit.importance) + ", " + exit.description + ")";
     }
 
@@ -40,6 +40,14 @@ final class AgvnExitReason {
             this.importance = importance;
             this.description = description;
             this.tombstone = tombstone;
+        }
+
+        /**
+         * The reason, one number for Android 17's limit on an app's RAM ({@link AgvnRamLimit}): it has a reason of its own
+         * from QPR2 (API 37.2) on; before that it is "other", with "MemoryLimiter:AnonSwap" in the description.
+         */
+        int cause() {
+            return description != null && description.contains("MemoryLimiter") ? AgvnEvidence.REASON_RAM_LIMIT : reason;
         }
     }
 
@@ -93,6 +101,8 @@ final class AgvnExitReason {
             case 12: return "Một thành phần hệ thống mà app dùng đã chết (DEPENDENCY_DIED)";
             case 14: return "Android tắt app lúc đang đóng băng app chạy nền (FREEZER)";
             case 16: return "App vừa được cập nhật (PACKAGE_UPDATED)";
+            case 17: return "Android tắt app vì app dùng quá mức RAM máy cho phép (MEMORY_LIMITER)";
+            case 18: return "Android tắt app vì app dùng tài nguyên khác thường (ANOMALY)";
             default: return "Lý do khác (" + reason + ")";
         }
     }

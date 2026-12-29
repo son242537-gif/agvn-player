@@ -180,6 +180,14 @@
       "title": "Mali ang format ng executable ng game",
       "cause": "Sabi ng Wine, \"Bad EXE format\": hindi Windows program na kayang patakbuhin ng Wine ang binuksang file. Maaaring sira ito o hindi natapos makopya, napakalumang program (16-bit o DOS), o hindi ito executable ng game. Kopyahin ulit ang folder ng game mula sa orihinal, o idagdag ulit ang game gamit ang tamang executable nito: \"Magdagdag ng game\" → \"Pumili ng ibang folder\", buksan ang folder ng game at i-tap ang file na iyon."
     },
+    "killed-ram-limit-saved": {
+      "title": "Lumampas ang game sa RAM na pinapayagan ng phone",
+      "cause": "Isinara ng Android ang game dahil may limit ang RAM na puwedeng gamitin ng bawat app sa phone na ito, kahit may bakante pang RAM, at lumampas pa rin ang game kahit tumakbo na ito sa pinakatipid sa RAM na antas na kaya ng app. Hindi maitataas ng app ang limit na ito, at hindi makakatulong ang pagsara ng ibang app. Mas mababa pa ang limit kapag lumipat ka sa ibang app. Mag-save nang madalas, lalo na bago lumipat ng app."
+    },
+    "killed-ram-limit": {
+      "title": "Lumampas ang game sa RAM na pinapayagan ng phone",
+      "cause": "Isinara ng Android ang game dahil may limit ang RAM na puwedeng gamitin ng bawat app sa phone na ito, kahit may bakante pang RAM. Hindi maitataas ng app ang limit na ito, at hindi makakatulong ang pagsara ng ibang app. Mas mababa pa ang limit kapag lumipat ka sa ibang app, kaya i-save muna ang game bago lumipat. Simula sa susunod na pagbukas, kusang gagamitin ng app ang pinakatipid sa RAM na antas na mayroon ang game na ito."
+    },
     "killed-low-memory-saved": {
       "title": "Naubusan ng RAM ang phone kaya isinara ang game",
       "cause": "Isinara ng Android ang game habang naglalaro dahil naubusan ng RAM ang phone mo, kahit tumakbo na ang game sa pinakatipid sa RAM na antas na kaya ng app para sa game na ito. Hindi na gaanong makakabawas ng RAM ang pagbaba pa ng Graphics. Bago maglaro, isara ang ibang app o i-restart ang phone. Kung mangyari pa rin, mas maraming RAM ang kailangan ng game na ito kaysa sa bakante sa phone mo."

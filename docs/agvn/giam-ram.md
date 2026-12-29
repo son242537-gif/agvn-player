@@ -135,6 +135,32 @@ process" cộng các dòng `com.agvn.player` (gồm `:renpy`, `:renpy7`, `:rgss`
 cộng thêm dòng `sandboxed_process` của trang. Lớn hơn mức trên thì nâng mức đó trong `RamGuard`. Chỉ hạ mức của một
 engine sau khi đã đo như vậy: số 906 MB của Ren'Py mới là ở màn tiêu đề, chưa phải sau 10 phút chơi.
 
+### Mức RAM cho mỗi app (Android 17 trở lên)
+
+Từ Android 17, máy có thể chỉ cho mỗi app dùng một mức RAM, dù máy còn bao nhiêu RAM trống. App và mọi tiến trình Wine
+của game tính chung; bộ nhớ của driver GPU và DMA-BUF không tính. Quá mức thì máy làm app chậm lại, rồi tắt app, hoặc chỉ
+tắt tiến trình game. App không nâng được mức này. Mức Google đề xuất
+(`source.android.com/docs/core/perf/memory-limiter`), hãng máy có thể đặt khác:
+
+| RAM của máy | App đang mở | Đang ở app khác | Swap thêm |
+|---|---|---|---|
+| 4 GB | 2 GB | 1 GB | 1 GB |
+| 6 GB | 4 GB | 2 GB | 2 GB |
+| 8 GB | 5 GB | 3 GB | 3 GB |
+| 12 GB | 8 GB | 4 GB | 4 GB |
+| 16 GB | 10 GB | 5 GB | 5 GB |
+
+- **Trước khi mở game:** từ Android 17 QPR2, app hỏi được mức này (`AgvnRamLimit`, bằng `MemoryBudgetManager`). Phần còn
+  lại ít hơn mức game cần thì hiện hộp "Máy giới hạn RAM của mỗi app", một lần cho mỗi game, và không hiện với game đã
+  từng chạy tốt trên máy.
+- **Sau khi game bị tắt:** hộp hỏi ghi "Game dùng quá mức RAM máy cho phép" (`killed-ram-limit`), và từ lần mở sau game
+  tiết kiệm RAM như Siêu nhẹ. App nhận ra nhờ lý do Android ghi lại: mã 17 từ Android 17 QPR2, trước đó là mã 13 kèm chữ
+  `MemoryLimiter`. Khi chỉ tiến trình game bị tắt, app dựa vào số `oom_kill` trong `memory.events` của chính nó.
+- `thiet-bi.txt` có dòng "RAM Android cho app dùng nhiều nhất" khi máy cho hỏi.
+- **Chưa thử trên máy Android 17 thật.** Cách thử: đang chơi một game Windows, chạy
+  `adb shell am memory-limiter manual <pid của app> <số MB nhỏ hơn mức đang dùng>`, rồi xem hộp hỏi ở thư viện và
+  `adb shell dumpsys activity exit-info com.agvn.player`.
+
 ## Khi game vẫn bị tắt vì hết RAM
 
 Thanh "Đồ họa" chỉ bớt được những phần trong bảng trên. Nếu game cần nhiều RAM hơn máy còn trống, hệ thống tắt tiến

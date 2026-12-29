@@ -37,7 +37,7 @@ public class AgvnDoctorTest {
     private static final Set<String> CONDITIONS = new HashSet<>(Arrays.asList("failed", "no-start", "crash", "ended",
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",
-            "closed-on-start", "froze", "chromium", "helper-exe", "media-new", "gpu-room",
+            "closed-on-start", "froze", "chromium", "helper-exe", "media-new", "gpu-room", "killed-ram-limit",
             "swapchain-last", "dotnet-crash", "movie-end", "windows", "at-rest", "loading"));
     static AgvnProblemCatalog catalog;
 
@@ -662,6 +662,39 @@ public class AgvnDoctorTest {
         assertTrue(AgvnExitReason.describe(9).contains("EXCESSIVE_RESOURCE_USAGE"));
         assertTrue("an unknown reason keeps its number", AgvnExitReason.describe(99).contains("99"));
         ev.killedReason = 10; // the player swiped AGVN away
+        assertNull(found(ev));
+    }
+
+    @Test
+    public void theAppWentOverTheRamAndroid17LetsItHold() {
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.killedReason = new AgvnExitReason.Exit(13, 100, "MemoryLimiter:AnonSwap").cause();
+        ev.killedImportance = 100;
+        AgvnProblemCatalog.Finding f = catalog.find(ev);
+        assertEquals("killed-ram-limit", f.id());
+        assertTrue("other apps are not to blame", f.cause().contains("đóng bớt app khác cũng không giúp được"));
+        assertTrue("its next starts save the most RAM", AgvnMemorySaver.ranOutOfRam(f.id()));
+        assertTrue(ev.ramBasis(null), ev.ramBasis(null).startsWith("Android báo đã tắt app vì app dùng quá mức RAM"));
+        ev.killedImportance = 400; // behind another app, where the limit is lower: not a clean-up of the phone's
+        assertEquals("killed-ram-limit", found(ev));
+        ev.ramSaved = true;
+        assertEquals("killed-ram-limit-saved", found(ev));
+        assertFalse(catalog.find(ev).fixes().contains("quality-down"));
+        assertTrue(AgvnMemorySaver.ranOutOfRam(found(ev)));
+    }
+
+    @Test
+    public void onlyTheGamesProcessWentOverThatRam() {
+        // the app lives, and Wine gives code 0 for a process the kernel ended: it read as a game that left by itself
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.started = ev.endedByGame = ev.exitKnown = ev.exitClean = true;
+        ev.seconds = 600;
+        assertNull(found(ev));
+        ev.processEnded = true;
+        assertEquals("killed-ram-limit", found(ev));
+        assertTrue(ev.ramBasis("0"), ev.ramBasis("0").contains("tắt một tiến trình của game"));
+        ev.endedByGame = false;
+        ev.playerQuit = true; // the game went on without that process, and the player left it
         assertNull(found(ev));
     }
 
