@@ -2667,7 +2667,10 @@ Input System nên cú chạm đã đi qua `agvn-winhandler.exe`, Adreno 830). S�
       bằng nút [⌨].
     - Bản AGVN 7 dựng bằng zig 0.13.0 (`scripts/agvn/winhandler/build-winhandler-zig.py`), cùng kiến trúc và cùng danh
       sách hàm nhập với bản dựng bằng mingw-w64, SHA-256
-      `e9cd0888d8bbbb0e49bf7e64daf920e7cfd64921239ab31066f4c906d8000860`.
+      `e1a71f551cfb24b9669f3c487887d325e860b6c6a2a0977522035f91d0a64790`.
+    - Bản này (29/12/2026) có thêm `break` sau `RC_EXEC`. Trước đó gói bảo mở file chạy tiếp vào `RC_KILL_PROCESS`: tên
+      nào đọc được từ chính gói đó thì chương trình trùng tên bị tắt. Gói của app chỉ cho ra tên một ký tự, nên chưa game
+      nào bị tắt vì lỗi này.
     - Test: `AgvnHelperKeyTest`; `scripts/agvn/winhandler/test/app-key-test.c` và `key-test.py` (chạy exe thật).
 - **Sửa: app (`AgvnMouseLook`):**
   - App coi là game giữ chuột khi `agvn-winhandler.exe` báo bit 0. App cũng coi vậy khi game đưa con trỏ X về cùng một
