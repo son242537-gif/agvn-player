@@ -24,9 +24,11 @@ final class AgvnMovieEnd {
         lastMs = 0;
     }
 
-    /** A line of Wine's output, read at {@code nowMs} (AgvnMovieWatch, every game's output). */
-    static void line(String line, long nowMs) {
-        if (line != null && MOVIE.matcher(line).find()) lastMs = nowMs;
+    /** A line of Wine's output, read at {@code nowMs} (AgvnMovieWatch, every game's output): true for one on a movie. */
+    static boolean line(String line, long nowMs) {
+        if (line == null || !MOVIE.matcher(line).find()) return false;
+        lastMs = nowMs;
+        return true;
     }
 
     /** Milliseconds from Wine's last movie line to {@code endMs}; -1 without one, or before the end. */

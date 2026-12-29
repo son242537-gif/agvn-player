@@ -867,6 +867,18 @@ App canh lỗi này cho mọi game (`AgvnMovieWatch`, `AgvnMovieRules`):
   hoặc "Bỏ qua phim: không được". Không được thì lối tắt nhớ (`agvnMovieSkip`: 0), lần sau thanh chỉ báo lỗi, không
   đề nghị bỏ qua nữa.
 - Phim ngừng lỗi 10 giây rồi một phim khác lỗi: app báo lại.
+- Phim đã hết mà game vẫn chờ (`AgvnMovieOver`, sau bản 0.1.148, chưa thử máy): ngày 26/12/2026 một game Artemis
+  (64-bit, Proton 9) phát xong phim logo WMV3 dài 4 giây rồi cứ vẽ lại đúng một hình, người chơi bấm 25 lần không qua.
+  - Wine chỉ báo game hết phim khi mọi luồng của phim (hình, tiếng) đã hết; lần đó có luồng không hết. Bộ giải mã không
+    từ chối khung nào nên cách nhận ra ở trên không thấy gì, và Wine không in độ dài của phim.
+  - App nhận ra khi cả ba điều này kéo dài 10 giây: game còn giữ phim mở mà các luồng phát phim (`multiqueue…`, `av:…`)
+    không làm gì nữa; hình đứng yên; người chơi bấm từ 5 lần. Phim đang phát hay lặp, game đang nạp, game đổi hình khi
+    bấm: không tính.
+  - Thanh "Phim đã hết mà game vẫn chờ" có "Bỏ qua phim" (đứng đầu), "Chạy lại bằng Wine mới" (game ở Proton 9) hoặc
+    "Chạy lại bằng Proton 11" (game ở Proton 10), và "Chờ thêm". `su-kien.txt` ghi "Phim trong game đã hết mà game vẫn
+    chờ: …", rồi "Bỏ qua phim: …" như trên.
+  - Game bật "Bỏ qua X11" (trình vẽ DisplayX) thì không nhận ra được, vì khung hình không đi qua app.
+  - **Test:** `AgvnMovieOverTest`.
 
 Nhật ký Wine không còn phình vì dòng lặp (`AgvnLogRepeats`): dòng nào đã ghi trong 5 giây qua (bỏ qua giờ, luồng và
 địa chỉ `0x…`) thì không ghi lại, mỗi giây ghi một dòng "[AGVN] ×N nữa: …". Quá 64 MB thì ngừng ghi, kèm một dòng báo.
@@ -1211,6 +1223,9 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
       thanh "Phim trong game không phát được" với "Bỏ qua phim"; dòng góc phải ghi "Phim trong game không phát được
       (…)"; `su-kien.txt` có "Phim trong game không phát được: WMV3 1280x720". Bấm "Bỏ qua phim": `su-kien.txt` có "Bỏ
       qua phim: được, …" và game đi tiếp, hoặc "Bỏ qua phim: không được"; khi đó lần mở sau thanh không còn nút bỏ qua.
+- [ ] Game Artemis ở phiếu 26/12 (phim logo WMV3, Proton 9), chọn ngôn ngữ rồi bấm liên tục khoảng 15 giây khi hình đứng
+      ở logo: thanh "Phim đã hết mà game vẫn chờ" với "Bỏ qua phim"; `su-kien.txt` có dòng cùng tên và kết quả bỏ qua.
+      Game có phim nền lặp ở màn tiêu đề, và game phát hết phim mở đầu bình thường: không có thanh này.
 - [ ] Bật "Bật debug Wine", để phim lỗi chạy 5 phút: file nhật ký Wine dưới vài MB, có các dòng "[AGVN] ×… nữa: …"
       thay cho hàng trăm nghìn dòng lặp; `wine-cuoi.txt` có "[AGVN] ×… dòng lặp lại" và vẫn còn các dòng khác.
 - [ ] Game Unity phát phim H.264/MP4 qua Media Foundation: phim vẫn phát như trước, không có thanh phim lỗi;

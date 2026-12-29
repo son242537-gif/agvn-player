@@ -8,4 +8,7 @@
     <string name="agvn_nc_heat_fps">Tự hạ FPS khi nóng</string>
     <string name="agvn_nc_heat_fps_hint">Máy nóng thì giới hạn FPS hạ một nấc cho game bớt khựng, máy nguội thì trả lại. Dùng chung cho mọi game.</string>
     <string name="agvn_nc_heat_fps_held">Máy đang nóng nên app giữ game ở %1$d FPS, máy nguội thì trả lại.</string>
+    <string name="agvn_nc_movie_over_title">Phim đã hết mà game vẫn chờ</string>
+    <string name="agvn_nc_movie_over_detail">Phim trong game đã ngừng phát, nhưng bạn bấm mà hình vẫn đứng yên. Có vẻ game vẫn chờ phim đó.</string>
+    <string name="agvn_nc_movie_over_wine10">Wine mới của app (Proton 10) có thể qua được chỗ này. Chọn \"Chạy lại bằng Wine mới\": game mở lại trên Wine mới, save đi theo (lần đầu app cài Wine mới, khoảng 1 phút).</string>
 </resources>
