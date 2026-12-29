@@ -18,4 +18,6 @@
     <string name="agvn_nc_net_copy_anyway">Duplicate anyway</string>
     <string name="agvn_nc_page_size_title">This phone uses %1$s memory pages</string>
     <string name="agvn_nc_page_size_message">Android on this phone splits memory into %1$s pages, while the part of the app that runs Windows games is made for 4 KB pages, as on most phones. The game may close at once or not open. If you turned on “Boot with 16KB page size” in Developer options, turn it off and open the game again. If the game has “Lite Run”, pick that.</string>
+    <string name="agvn_nc_fix_vkd3d">Turn on the app\'s DirectX 12 part (VKD3D)</string>
+    <string name="agvn_nc_help_vkd3d">The game tried DirectX 12 and closed early. This part lets it draw with DirectX 12 on the phone, but it is heavier. Some games that can draw another way close because of it: if it does not help, put it back.</string>
 </resources>

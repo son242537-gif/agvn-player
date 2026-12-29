@@ -182,6 +182,9 @@ final class AgvnRepairFixes {
             case AgvnBox64Spin.FIX: // both set the 32-bit emulator
                 s.putExtra("emulator", fix.to);
                 return true;
+            case AgvnDx12.FIX:
+                s.putExtra("dxwrapperConfig", AgvnDx12.apply(AgvnFixes.dxvkConfig(s), fix.to));
+                return true;
             default:
                 return AgvnLockFixes.apply(s, fix);
         }

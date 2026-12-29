@@ -18,4 +18,6 @@
     <string name="agvn_nc_net_copy_anyway">I-duplicate pa rin</string>
     <string name="agvn_nc_page_size_title">Gumagamit ang phone na ito ng %1$s na memory page</string>
     <string name="agvn_nc_page_size_message">Hinahati ng Android sa phone na ito ang memory sa mga page na %1$s, pero ang bahagi ng app na nagpapatakbo ng mga Windows game ay ginawa para sa 4 KB na page, gaya ng sa karamihan ng phone. Maaaring magsara agad ang game o hindi mabuksan. Kung binuksan mo ang “Boot with 16KB page size” sa Developer options, i-off ito at buksan ulit ang game. Kung may “Magaang Takbo” ang game, iyon ang piliin.</string>
+    <string name="agvn_nc_fix_vkd3d">I-on ang DirectX 12 na bahagi ng app (VKD3D)</string>
+    <string name="agvn_nc_help_vkd3d">Sinubukan ng game ang DirectX 12 at maagang nagsara. Sa bahaging ito, makakaguhit ang game gamit ang DirectX 12 sa phone, pero mas mabigat ito. May ilang game na kaya namang gumuhit sa ibang paraan na nagsasara dahil dito: kung hindi nakatulong, ibalik sa dati.</string>
 </resources>

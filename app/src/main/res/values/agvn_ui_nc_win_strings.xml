@@ -18,4 +18,6 @@
     <string name="agvn_nc_net_copy_anyway">Vẫn nhân bản</string>
     <string name="agvn_nc_page_size_title">Máy dùng trang nhớ %1$s</string>
     <string name="agvn_nc_page_size_message">Android trên máy này chia bộ nhớ theo trang %1$s, còn phần chạy game Windows của app được làm cho trang 4 KB như hầu hết máy khác. Game có thể tắt ngay hoặc không mở được. Nếu bạn từng bật mục “Boot with 16KB page size” trong Tùy chọn cho nhà phát triển thì hãy tắt đi rồi mở lại game. Game có “Chạy nhẹ” thì nên chọn cách đó.</string>
+    <string name="agvn_nc_fix_vkd3d">Bật phần chạy DirectX 12 của app (VKD3D)</string>
+    <string name="agvn_nc_help_vkd3d">Game đã thử dùng DirectX 12 rồi tắt sớm. Phần này cho game vẽ bằng DirectX 12 trên điện thoại, đổi lại nặng máy hơn. Vài game vốn vẽ được cách khác lại tắt khi có nó: không đỡ thì trả lại như cũ.</string>
 </resources>

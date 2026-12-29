@@ -5494,12 +5494,14 @@ POCO F8 Pro, app 0.1.102, Proton 9, DXVK 2.3.1.
     - Exe, hoặc một DLL cạnh nó, nạp `d3d12.dll`, và không tệp nào nạp `d3d11`, `d3d10`, `d3d9`, `d3d8`, `ddraw` hay
       `opengl32`.
   - Game vẽ được cả DirectX 11 thì để nguyên. Unreal Engine 5 tự chọn DirectX 12 khi có, và từng làm game UE 5.8 chết
-    lúc mở.
+    lúc mở. Nếu game đó tắt sớm, "Tự sửa lỗi" có nút bật VKD3D (xem "Giới hạn").
   - Người chơi đã chọn một bản VKD3D cho game thì app giữ nguyên lựa chọn đó.
   - Chỉ áp khi game dùng DXVK. VKD3D nằm trong bộ DXVK của app; WineD3D không dùng được VKD3D.
   - `su-kien.txt`: "Game chỉ vẽ bằng DirectX 12 (engine Magine): dùng VKD3D 2.14.1 cho lần chạy này…".
 - **Giới hạn:** game nạp `d3d12.dll` lúc chạy (như SDL3 tự nạp) và không phải Magine thì app chưa nhận ra. Bảng nạp
-  (import) của exe không có DLL đó. Game như vậy chọn VKD3D trong cài đặt DXVK của game.
+  (import) của exe không có DLL đó. Từ sau bản 0.1.148, app nhìn các DLL trong tiến trình của game lúc đang mở
+  (`AgvnDx12`): game đã nạp `d3d12.dll` của Wine rồi tắt trong phút đầu thì "Tự sửa lỗi" có thêm "Bật phần chạy
+  DirectX 12 của app (VKD3D)". Chỉ có nút khi driver có Vulkan 1.3 và lần mở dùng DXVK 2.x. App không bao giờ tự bật.
 
 ### Lỗi 3: engine Magine
 

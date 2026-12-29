@@ -29,6 +29,8 @@ final class AgvnFixHelp {
                 return R.string.agvn_nc_help_dxvk;
             case "wined3d":
                 return R.string.agvn_nc_help_wined3d;
+            case AgvnDx12.FIX:
+                return R.string.agvn_nc_help_vkd3d;
             case "driver-other":
                 return R.string.agvn_nc_help_driver;
             case "render-sysmem": case "render-gmem": case "render-auto":

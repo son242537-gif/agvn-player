@@ -18,4 +18,6 @@
     <string name="agvn_nc_net_copy_anyway">ทำสำเนาต่อไป</string>
     <string name="agvn_nc_page_size_title">โทรศัพท์นี้ใช้หน้าหน่วยความจำ %1$s</string>
     <string name="agvn_nc_page_size_message">Android บนโทรศัพท์นี้แบ่งหน่วยความจำเป็นหน้าละ %1$s แต่ส่วนของแอปที่ใช้รันเกม Windows ทำมาสำหรับหน้าละ 4 KB เหมือนโทรศัพท์ส่วนใหญ่ เกมอาจปิดทันทีหรือเปิดไม่ได้ ถ้าคุณเคยเปิด “Boot with 16KB page size” ในตัวเลือกสำหรับนักพัฒนา ให้ปิดแล้วเปิดเกมใหม่ ถ้าเกมมี “โหมดเบา” ให้เลือกแบบนั้น</string>
+    <string name="agvn_nc_fix_vkd3d">เปิดส่วน DirectX 12 ของแอป (VKD3D)</string>
+    <string name="agvn_nc_help_vkd3d">เกมลองใช้ DirectX 12 แล้วปิดไปเร็ว ส่วนนี้ทำให้เกมวาดภาพด้วย DirectX 12 บนโทรศัพท์ได้ แต่กินเครื่องมากขึ้น บางเกมที่วาดด้วยวิธีอื่นได้กลับปิดเพราะส่วนนี้ ถ้าไม่ดีขึ้นให้เปลี่ยนกลับ</string>
 </resources>

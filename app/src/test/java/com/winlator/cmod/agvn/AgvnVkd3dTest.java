@@ -25,7 +25,7 @@ public class AgvnVkd3dTest {
     @Rule public TemporaryFolder tmp = new TemporaryFolder();
 
     /** A 32-bit PE file whose import table names {@code first} and KERNEL32.dll (as AgvnPeFactsTest's). */
-    private static byte[] pe(String first) {
+    static byte[] pe(String first) {
         int peAt = 0x80, optSize = 0xe0, table = peAt + 24 + optSize;
         ByteBuffer b = ByteBuffer.allocate(0x800).order(ByteOrder.LITTLE_ENDIAN);
         b.put(0, (byte) 'M').put(1, (byte) 'Z').putInt(0x3c, peAt);
