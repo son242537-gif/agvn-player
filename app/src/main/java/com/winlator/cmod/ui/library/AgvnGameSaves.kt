@@ -15,11 +15,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -33,21 +31,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnPickSaves
 import com.winlator.cmod.agvn.AgvnSaveDialogs
 import com.winlator.cmod.agvn.AgvnSaveFind
-import com.winlator.cmod.agvn.AgvnSaveKeeper
 import com.winlator.cmod.agvn.AgvnSavePickDir
 import com.winlator.cmod.agvn.AgvnSaveReset
 import com.winlator.cmod.agvn.AgvnSaveRestore
 import com.winlator.cmod.agvn.AgvnSaveScreen
 import com.winlator.cmod.container.Shortcut
-import com.winlator.cmod.ui.settings.SettingHelpButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -158,58 +152,4 @@ internal fun AgvnGameSaves(shortcut: Shortcut, onClose: () -> Unit) {
             }
         }
     }
-}
-
-/** "Tự động sao lưu", and why nothing is copied by itself though it is on. */
-@Composable
-private fun AutoSwitch(shortcut: Shortcut, saves: AgvnSaveScreen, enabled: Boolean, changed: () -> Unit) {
-    var on by remember(saves) { mutableStateOf(saves.auto) }
-    val label = stringResource(R.string.agvn_ui_library_auto_backup)
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(label, fontWeight = FontWeight.SemiBold)
-            Small(saves.note.ifEmpty { stringResource(R.string.agvn_nc_luu_auto_how) })
-        }
-        SettingHelpButton(label)
-        Switch(
-            checked = on,
-            onCheckedChange = {
-                on = it
-                AgvnSaveKeeper.set(shortcut, it)
-                changed()
-            },
-            enabled = enabled
-        )
-    }
-}
-
-@Composable
-private fun CopyRow(copy: AgvnSaveScreen.Copy, enabled: Boolean, onRestore: () -> Unit) {
-    val restore = stringResource(R.string.agvn_ui_library_restore)
-    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .52f))
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(copy.date, style = MaterialTheme.typography.bodyLarge)
-            Small(copy.about)
-        }
-        TextButton(
-            onClick = onRestore,
-            modifier = Modifier.semantics { contentDescription = "$restore ${copy.date}" },
-            enabled = enabled
-        ) { Text(restore) }
-    }
-}
-
-/** A heading, and what it is of. */
-@Composable
-private fun Part(title: Int, text: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Text(stringResource(title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-        if (text.isNotEmpty()) Small(text)
-    }
-}
-
-@Composable
-private fun Small(text: String) {
-    Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
