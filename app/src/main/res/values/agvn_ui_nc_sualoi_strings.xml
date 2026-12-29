@@ -2,6 +2,7 @@
 <!-- AGVN Player (agvn.io): what "Tự sửa lỗi", the watch over a game's start and the sending of a log say. -->
 <resources>
     <string name="agvn_nc_silent_start_again">Game bị treo lúc mở. App đang tự mở lại theo cách khác, bạn chờ một chút.</string>
+    <string name="agvn_nc_silent_start_leave">Game bị treo lúc mở (%1$s). Bạn thoát ra rồi bấm Chơi lại, app sẽ mở theo cách khác.</string>
     <string name="agvn_nc_logs_left_out">Gói quá lớn để gửi nên app bỏ bớt những tệp cũ nhất, lớn nhất dưới đây. Gói đầy đủ vẫn nằm trong máy bạn.\n%1$s</string>
     <string name="agvn_nc_log_code">Mã nhật ký: %1$s</string>
     <string name="agvn_nc_log_code_use">Khi nhờ hỗ trợ, bạn đưa mã này để người giúp tìm ra đúng nhật ký vừa gửi. Muốn xem lại mã, bạn bấm \"Gửi nhật ký\".</string>
@@ -12,4 +13,69 @@
     <string name="agvn_nc_log_delete">Xóa tệp</string>
     <string name="agvn_nc_log_deleted">Đã xóa tệp nhật ký.</string>
     <string name="agvn_nc_log_help">Cần giúp thêm, bạn vào agvn.io: có hướng dẫn và chỗ nhắn hỗ trợ.</string>
+    <string name="agvn_nc_fix_emulator_fexcore">Đổi bộ chạy phần 32-bit của game (sang FEXCore)</string>
+    <string name="agvn_nc_black_fexcore_detail">Game đã chạy %1$d giây mà chưa hiện hình. Có thể game đã gặp lỗi mà không tự tắt được. Đổi cách giả lập 32-bit có thể giúp game chạy. Bạn bỏ được trong \"Tự sửa lỗi\" nếu không đỡ.</string>
+    <string name="agvn_nc_auto_off">Tắt tự thử</string>
+    <string name="agvn_nc_auto_on">Bật tự thử</string>
+    <string name="agvn_nc_auto_is_off">Đã tắt: app sẽ không tự mở lại game này hay tự thử cách sửa nữa.</string>
+    <string name="agvn_nc_auto_is_on">Đã bật: khi game này không chạy được, app sẽ tự mở lại hoặc tự thử cách sửa.</string>
+    <string name="agvn_nc_auto_next">Bấm Chơi lần nữa, app sẽ tự thử: %1$s. Chạy được thì giữ, không thì trả lại như cũ.</string>
+    <string name="agvn_nc_auto_trying">App đang tự thử: %1$s. Chạy được thì giữ, không thì trả lại như cũ.</string>
+    <string name="agvn_nc_auto_undone">App đã tự thử: %1$s, nhưng game vẫn không chạy. Cài đặt cũ đã trở lại.</string>
+    <string name="agvn_nc_auto_not_here">Đừng tự thử với game này</string>
+    <string name="agvn_nc_start_again">Mở lại game</string>
+    <string name="agvn_nc_hang_title">Game đứng hẳn lúc nạp</string>
+    <string name="agvn_nc_hang_detail">%1$d giây rồi game không vẽ gì và cũng không nạp thêm gì. Chờ thêm thường không giúp. Mở lại thì phần lớn là vào được.</string>
+    <string name="agvn_nc_hang_again_title">Game lại đứng hẳn lúc nạp</string>
+    <string name="agvn_nc_hang_again_detail">Mở lại rồi mà game vẫn đứng. Bạn có thể thử cách dưới đây: app đổi cài đặt của game rồi mở lại. Không đỡ thì app trả lại như cũ.</string>
+    <string name="agvn_nc_fix_unity_gc_off">Không cho game dọn bộ nhớ lúc chơi (tốn thêm RAM)</string>
+    <string name="agvn_nc_html_again">Trang game vừa bị tắt, thường vì máy thiếu RAM. App đã nạp lại game, ảnh lớn được thu nhỏ. Nên đóng bớt các app khác.</string>
+    <string name="agvn_nc_fix_as_before">Chạy như trước khi cập nhật app</string>
+    <!-- the step a start stopped at, and what each fix does ("?") -->
+    <string name="agvn_nc_step_wine">Dừng ở bước: mở Windows cho game. Windows chưa chạy lên được.</string>
+    <string name="agvn_nc_step_window">Dừng ở bước: mở game. Windows đã chạy, nhưng game chưa hiện cửa sổ nào.</string>
+    <string name="agvn_nc_step_picture">Dừng ở bước: vẽ hình. Game đã mở cửa sổ, nhưng chưa vào được bên trong.</string>
+    <string name="agvn_nc_step_shown">Game đã lên hình rồi mới tắt, sau %1$s giây.</string>
+    <string name="agvn_nc_help_button">Cách sửa này làm gì?</string>
+    <string name="agvn_nc_help_dxvk">DXVK đổi hình của game sang cách vẽ mà điện thoại hiểu. Mỗi bản hợp với những game khác nhau, nên đổi bản có thể hết đen màn, tự tắt hay sai hình.</string>
+    <string name="agvn_nc_help_wined3d">Đây là cách vẽ hình khác của app. Nó chạy được vài game mà cách thường dùng không chạy, đổi lại game chậm hơn.</string>
+    <string name="agvn_nc_help_driver">Driver điều khiển chip vẽ hình của máy. Có loại sẵn trong máy và loại đi kèm app (Turnip). Game lỗi với loại này có thể chạy đúng với loại kia.</string>
+    <string name="agvn_nc_help_drawing">Chip có hai cách vẽ: chia khung hình thành mảnh nhỏ, hoặc vẽ cả khung một lần. Game vỡ hình với cách này có thể đúng với cách kia. Tốc độ có thể nhanh hơn hoặc chậm hơn.</string>
+    <string name="agvn_nc_help_shortcut">Driver có vài bước làm tắt để vẽ nhanh hơn. Trên một số chip, bước đó gây đốm đen, sọc hay sai màu. Tắt đi thì hình đúng, game có thể chậm hơn một chút.</string>
+    <string name="agvn_nc_help_async">App đang cho hiện cảnh khi hình chưa dựng xong để đỡ giật. Có game vì vậy mà nhấp nháy hay thiếu hình. Cách này chờ dựng xong mới hiện, nên lần đầu vào cảnh có thể giật hơn.</string>
+    <string name="agvn_nc_help_present">Cách này đổi lúc game đưa hình lên màn hình. Trên vài máy, game chờ mãi tin báo hình đã hiện nên đen hoặc đứng yên. Đổi xong, game không phải chờ như vậy nữa.</string>
+    <string name="agvn_nc_help_pictures">Cách này đổi nơi để hình và cách mở hình nén của game. Nó sửa được hình đen, thiếu hình, hay game tắt lúc nạp hình. Game có thể tốn thêm bộ nhớ.</string>
+    <string name="agvn_nc_help_mali">Với chip Mali, app sửa lại vài phần vẽ của game trước khi chạy. Có game tắt vì chính bước sửa này. Cách này bỏ một bước; vài chỗ trong game có thể hiện sai.</string>
+    <string name="agvn_nc_help_emulator">Game viết cho máy tính, nên app phải dịch lệnh của game cho chip điện thoại. Dịch kỹ thì ít lỗi nhưng chậm hơn; dịch nhanh thì mượt hơn nhưng dễ lỗi hơn.</string>
+    <string name="agvn_nc_help_emulator32">App có hai bộ dịch lệnh cho phần 32-bit của game. Game đứng hay tắt với bộ này có thể chạy được với bộ kia.</string>
+    <string name="agvn_nc_help_esync">Các phần của game chạy cùng lúc và phải chờ nhau. Cách chờ nhanh đôi khi làm game đứng mãi. Cách cũ chậm hơn một chút nhưng chắc hơn.</string>
+    <string name="agvn_nc_help_wine">Wine là phần giúp game Windows chạy trên điện thoại. Mỗi bản hợp với những game khác nhau. File lưu trong thư mục Windows của game được chép sang.</string>
+    <string name="agvn_nc_help_quality">Đồ họa thấp thì hình kém nét hơn, nhưng game nhẹ và đỡ tốn bộ nhớ. Đồ họa cao thì ngược lại. Bạn đổi lại được trong cài đặt game.</string>
+    <string name="agvn_nc_help_mods">Mod, cheat hay file thêm vào có thể làm game không chạy được trên điện thoại. Cách này bỏ qua phần đó khi chạy. App không xoá hay sửa file của game.</string>
+    <string name="agvn_nc_help_renderer">Game này có vài cách vẽ hình. Máy không chạy được cách này có thể chạy được cách kia. File của game giữ nguyên.</string>
+    <string name="agvn_nc_help_settings">App nhớ cài đặt riêng của từng game. Cách này đưa game về một bộ cài đặt khác mà app đã có. File của game giữ nguyên.</string>
+    <string name="agvn_nc_help_exe">Trong thư mục game có nhiều file chạy. Cách này mở game bằng file khác. File của game giữ nguyên.</string>
+    <string name="agvn_nc_help_touch">Có game chỉ nhận chuột thật nên chạm vào không ăn. Cách này đổi kiểu gửi cú chạm cho game. Bạn vẫn chạm như thường.</string>
+    <string name="agvn_nc_help_light">\"Chạy nhẹ\" chạy game thẳng trên điện thoại, không qua Windows, nên mượt hơn và ít tốn máy hơn. Có game chỉ chạy đúng khi qua Windows. File lưu của hai cách có thể để riêng.</string>
+    <string name="agvn_nc_help_language">Game tiếng Nhật hay tiếng Trung đời cũ cần Windows chạy đúng tiếng đó thì chữ mới hiện đúng. Cách này không dịch game, chỉ sửa chữ bị lỗi.</string>
+    <string name="agvn_nc_help_sound">Cách này đổi đường phát tiếng hoặc mức âm lượng của game. Hữu ích khi game mất tiếng, rè hay tiếng đến trễ.</string>
+    <string name="agvn_nc_help_parts">Game cần một phần của Windows mà app chưa bật hoặc chạy chưa đúng. Cách này bật hoặc thay phần đó cho riêng game này.</string>
+    <string name="agvn_nc_help_memory">Cách này cho game giữ nhiều bộ nhớ hơn, nên đỡ tắt giữa chừng hay đứng yên. Máy ít RAM thì nên tắt bớt app khác.</string>
+    <string name="agvn_nc_help_wait">Game này tự dừng khi chờ vẽ hình quá lâu, dù điện thoại chỉ chậm hơn máy tính. Cách này cho game chờ tiếp.</string>
+    <string name="agvn_nc_help_skip">Khi máy chậm, game bỏ bớt hình để giữ đúng tốc độ: nhạc và bước đi không chậm lại, nhưng hình kém mượt hơn.</string>
+    <!-- two faults of Turnip that only some chips have -->
+    <string name="agvn_nc_fix_turnip_noearly">Bỏ một bước chuẩn bị của driver mà chip này hay lỗi (sửa hình sai, đứng hình)</string>
+    <string name="agvn_nc_fix_turnip_flush">Cho driver vẽ xong từng việc một (sửa hình vỡ thoáng qua, game chậm đi nhiều)</string>
+    <string name="agvn_nc_help_flush">Driver làm xong hẳn việc này mới sang việc kia, nên hình không bị vỡ. Đổi lại game chậm đi nhiều, có khi chỉ còn một phần ba tốc độ. Chỉ nên giữ khi các cách khác không giúp được.</string>
+    <!-- how FEX watches code that changes itself -->
+    <string name="agvn_nc_fix_smc_off">Không theo dõi game tự đổi lệnh (không chậm hơn, game có thể chạy sai)</string>
+    <string name="agvn_nc_fix_smc_full">Kiểm lại lệnh của game mỗi lần chạy (rất chậm)</string>
+    <string name="agvn_nc_help_smc">App phải biết khi game tự đổi lệnh của nó lúc đang chạy. Cách theo dõi thường dùng đôi khi làm game tắt nhầm. Bỏ theo dõi thì nhanh, nhưng vài game sẽ chạy sai. Kiểm lại mỗi lần thì đúng, nhưng rất chậm.</string>
+    <!-- an RPG Maker game on Windows without its RTP -->
+    <string name="agvn_nc_help_rtp">Tải bộ hình và nhạc dùng chung mà game cần từ trang của hãng làm ra RPG Maker. Bạn đọc và đồng ý giấy phép trước, rồi app mới tải. Tải xong game tự mở lại. Chỉ cần tải một lần cho mọi game cùng loại.</string>
+    <!-- black screen: the GPU is lost -->
+    <string name="agvn_nc_black_gpu_lost_detail">Game đã chạy %1$d giây mà chưa hiện hình, vì phần vẽ hình của máy đã dừng. Trên loại máy này, phần đồ họa DirectX bản cũ hơn có thể giúp game lên hình. Bạn bỏ được trong \"Tự sửa lỗi\" nếu không đỡ.</string>
+    <!-- a 32-bit game kept at the 2 GB of addresses Windows gives it -->
+    <string name="agvn_nc_fix_address_2gb">Giới hạn bộ nhớ của game ở 2 GB như trên Windows</string>
+    <string name="agvn_nc_help_address_2gb">Windows chỉ cho game cũ dùng 2 GB bộ nhớ, còn app cho tới 4 GB. Vài game cũ bị lỗi khi được nhiều như vậy. Đổi lại, game nhiều hình có thể hết bộ nhớ sớm hơn.</string>
 </resources>

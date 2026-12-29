@@ -17,6 +17,7 @@ import androidx.lifecycle.LifecycleOwner;
 import com.winlator.cmod.R;
 import com.winlator.cmod.container.Shortcut;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Properties;
 
@@ -62,6 +63,7 @@ public final class AgvnDoctorDialog {
         AgvnProblemCatalog.Finding f = AgvnDoctor.catalog(a).finding(e.problem, e.params);
         if (s == null || f == null) return;
         if (f.params.containsKey(AgvnRepairEnd.UNDONE)) AgvnRepairDialog.plan(a, s, f, null); // the player's report goes on
+        else if (f.params.containsKey(AgvnRepairAsk.OPEN)) AgvnRepairDialog.onTrial(a, s); // left unanswered in the game
         else show(a, s, f);
     }
 
@@ -75,7 +77,11 @@ public final class AgvnDoctorDialog {
         TextView game = text(a, a.getString(R.string.agvn_doctor_game, s.name), 13, false);
         game.setAlpha(0.7f);
         box.addView(game);
+        int step = AgvnStartStep.text(f.params); // how far the start came
+        if (step != 0) box.addView(text(a, a.getString(step, f.params.get(AgvnStartStep.SECONDS)), 15, false));
         box.addView(text(a, f.cause(), 15, false));
+        String auto = AgvnAutoFix.plan(a, s, f, fixes, state); // what the app tried by itself, what the next "Chơi" tries
+        if (!auto.isEmpty()) box.addView(text(a, auto, 15, true));
         if (!fixes.isEmpty()) box.addView(text(a, a.getString(R.string.agvn_doctor_lead), 15, true));
         ScrollView scroll = new ScrollView(a);
         scroll.addView(box);
@@ -92,17 +98,32 @@ public final class AgvnDoctorDialog {
             b.setOnClickListener(v -> {
                 dialog.dismiss();
                 if (AgvnFixApply.apply(a, s, fix, state)) {
-                    Toast.makeText(a, a.getString(R.string.agvn_doctor_fixed, fix.label), Toast.LENGTH_LONG).show();
+                    AgvnFixMemory.pressed(state, f.id(), fix);
+                    AgvnAutoRules.unplan(s::putExtra, state);
+                    AgvnGoodConfig.save(a, s, state);
+                    s.saveData();
+                    if (!fix.id.equals(AgvnStartHang.FIX)) // that one mends nothing
+                        Toast.makeText(a, a.getString(R.string.agvn_doctor_fixed, fix.label), Toast.LENGTH_LONG).show();
                     AgvnRelaunch.start(a, s);
                 }
             });
-            box.addView(b);
+            box.addView(AgvnFixHelp.beside(a, b, Collections.singletonList(fix)));
             restarts |= fix.changesGame();
         }
         if (restarts) {
             TextView hint = text(a, a.getString(R.string.agvn_doctor_hint), 13, false);
             hint.setAlpha(0.7f);
             box.addView(hint);
+        }
+        if (AgvnAutoRules.planned(state) && AgvnAutoStart.on(s)) {
+            Button off = new Button(a);
+            off.setAllCaps(false);
+            off.setText(R.string.agvn_nc_auto_not_here);
+            off.setOnClickListener(v -> {
+                dialog.dismiss();
+                AgvnAutoStart.set(a, s, false);
+            });
+            box.addView(off);
         }
         dialog.show();
     }

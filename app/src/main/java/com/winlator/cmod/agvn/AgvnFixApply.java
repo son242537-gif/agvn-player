@@ -46,6 +46,14 @@ final class AgvnFixApply {
             case "app-settings":
                 open(a, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", a.getPackageName(), null)));
                 return false;
+            case AgvnWineRtp.FIX: // the game starts once it is there
+                AgvnWineRtp.download(a, s, fix);
+                return false;
+            case AgvnStartHang.FIX: // no setting changes: the game only starts again
+                if (AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER))) return true; // after closing other apps
+                AgvnGoodConfig.addTried(state, fix.id); // once, until the game has run well
+                AgvnGoodConfig.save(a, s, state);
+                return true;
             case AgvnOldEntry.FIX: // the preview of "Thêm game": the player updates the entry there
                 AgvnOldEntry.open(a, fix);
                 return false;
@@ -54,6 +62,9 @@ final class AgvnFixApply {
                 return false;
             case "restore-good":
                 AgvnGoodConfig.restore(s, AgvnGoodConfig.restored(AgvnGoodConfig.good(state), was));
+                break;
+            case AgvnGoodParts.FIX:
+                AgvnGoodParts.apply(s, fix);
                 break;
             case "reset":
                 reset(a, s);
@@ -141,8 +152,8 @@ final class AgvnFixApply {
             case "easyrpg-light":
                 s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, fix.to); // the next start is mkxp-z's or EasyRPG's
                 break;
-            case AgvnLargeAddress.FIX: // WINE_LARGE_ADDRESS_AWARE=1 among the game's own variables
-                AgvnLargeAddress.apply(s);
+            case AgvnLargeAddress.FIX: case AgvnLargeAddress.LESS: // among the game's own variables
+                s.putExtra("envVars", AgvnLockFixes.withVar(s.getExtra("envVars"), AgvnLargeAddress.ENV, fix.to));
                 break;
             case AgvnMediaFoundation.FIX: // WINE_OLD_MEDIA_SOURCE=1 among the game's own variables
                 AgvnMediaFoundation.useOldSource(s);
@@ -178,9 +189,9 @@ final class AgvnFixApply {
     }
 
     /**
-     * Back to what the import gave the game: no setting of its own besides the profile's arguments, environment and
-     * locale, and "Tự động" for Đồ họa. Its on-screen keys, HUD, cover and saves stay, and the way it reads movies
-     * ({@link AgvnMediaFoundation#keepOldSource}).
+     * Back to what the import gave the game: no setting of its own besides the profile's settings, arguments,
+     * environment and locale, and "Tự động" for Đồ họa. Its on-screen keys, HUD, cover and saves stay, and the way it
+     * reads movies ({@link AgvnMediaFoundation#keepOldSource}).
      */
     static void reset(Context ctx, Shortcut s) {
         String env = s.getExtra("envVars");
@@ -188,6 +199,7 @@ final class AgvnFixApply {
         AgvnMemorySaver.clearRamShort(s); // found again should the game run out of RAM again
         AgvnProfile p = AgvnQuality.profileOf(s);
         s.putExtra("simTouchScreen", p.isSimulatedTouchscreen() ? "1" : "0");
+        AgvnProfileSettings.apply(s, p); // they are among the keys just cleared
         File gameDir = new File(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR));
         File exe = new File(s.path.replace("\"", ""));
         String dlls = GameDllOverrides.build(GameDllOverrides.detect(exe.getParentFile()), p.dllOverrides);

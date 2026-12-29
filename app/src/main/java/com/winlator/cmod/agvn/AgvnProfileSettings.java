@@ -39,7 +39,7 @@ public final class AgvnProfileSettings {
         }
     }
 
-    /** At import, after the app's own choices for the game. */
+    /** At import, after the app's own choices for the game, and for "Về cấu hình gốc" ({@link AgvnFixApply#reset}). */
     static void apply(Shortcut shortcut, AgvnProfile p) {
         if (p.settings == null) return;
         for (String key : KEYS) if (p.settings.containsKey(key)) shortcut.putExtra(key, p.settings.get(key));

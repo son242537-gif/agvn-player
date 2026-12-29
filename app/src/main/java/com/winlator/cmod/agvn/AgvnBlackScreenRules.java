@@ -70,6 +70,12 @@ final class AgvnBlackScreenRules {
         return elapsedMs >= Math.max(waitMs, loadingMs) + WATCH_MS ? Step.STOP : Step.WAIT;
     }
 
+    /** A look after the last step was OFFER or STOP: true while the game still never showed a picture. */
+    boolean stillBlack(Look look) {
+        if (look == Look.PICTURE) shown = true;
+        return blackNow() && !shown;
+    }
+
     /** True when the last {@link #BLACK_LOOKS} looks or more found black. */
     boolean blackNow() {
         return black >= BLACK_LOOKS;
@@ -100,6 +106,14 @@ final class AgvnBlackScreenRules {
             }
         }
         return !lit ? Look.BLACK : plain ? Look.PLAIN : Look.PICTURE;
+    }
+
+    /**
+     * What the look at a window's own content ({@code held}) tells: of a game whose frames go past the app ({@code
+     * unseen}, {@link AgvnSessionTrack#unseen}) the window stays black however well it runs, so only a picture counts.
+     */
+    static Look held(Look held, boolean unseen) {
+        return unseen && held != Look.PICTURE ? Look.UNKNOWN : held;
     }
 
     /** True when Wine refused a resolution the game asked for. */

@@ -32,8 +32,9 @@ import com.winlator.cmod.core.EnvVars;
  * has the game started again without the library after half a minute, at the first such start ({@link #hung}). Two
  * starts in a row that only do not come up still bring the trial, as before.
  *
- * <p>29/12/2026: a start comes up with the game's first frame. Before, the game had to draw steadily or answer a tap,
- * so a still title screen left twice without one turned the library off for the whole phone, for good (POCO F8 Pro).
+ * <p>29/12/2026: a start comes up once Wine draws, be it its desktop, or with the game's first frame. Before, the game
+ * had to draw steadily or answer a tap, so a still title screen left twice without one turned the library off for the
+ * whole phone, for good (POCO F8 Pro).
  * {@link #LIB} was raised for it: such a phone gives the library one more start.
  */
 public final class AgvnSafeStart {
@@ -85,6 +86,12 @@ public final class AgvnSafeStart {
     /** True when a start in state {@code state} is the game's own trial without the library. */
     static boolean trial(String state) {
         return "try".equals(state) || "silent".equals(state);
+    }
+
+    /** True when a game's next start ({@code extra}: its extras) is its trial without the library: that comes alone. */
+    static boolean tries(java.util.function.Function<String, String> extra) {
+        String[] next = next(extra.apply(EXTRA_STATE), number(extra.apply(EXTRA_MISSES)), "1".equals(extra.apply(EXTRA_PENDING)));
+        return trial(next[0]) && "1".equals(next[2]);
     }
 
     /** The state after a start that hung with the library in; null once two starts without it did no better. */

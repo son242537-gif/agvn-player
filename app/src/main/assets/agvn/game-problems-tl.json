@@ -8,13 +8,17 @@
       "title": "Sira ang na-download na game: may file na kulang o sira",
       "cause": "Huminto ang game dahil may file nito na nawawala o sira. Nasa mga file ng game na na-download ang problema (hindi natapos ang download, o naputol ang pag-extract), hindi sa app o sa phone mo. Paano ayusin: burahin ang lumang folder ng game at ang archive, saka i-download ulit gamit ang Cốc Cốc o ADM (Advanced Download Manager). Habang nagda-download, huwag magpalipat-lipat ng tab o app, at panatilihing bukas ang screen para hindi maputol ang download. Pagkatapos, i-extract ito at idagdag ulit ang game."
     },
+    "rtp-missing": {
+      "title": "Kulang ang RTP package ng RPG Maker",
+      "cause": "Ginagamit ng game ang pinagsasaluhang larawan at musika ng RPG Maker (RTP package) at sinasabi nitong hindi ito makita. Kung wala pa ito sa phone, kayang i-download ng app mula sa site ng gumawa: pindutin ang button sa ibaba. Kung walang button para mag-download, ibang package ang kailangan ng game: magtanong kung saan mo nakuha ang game."
+    },
     "light-script-error": {
       "title": "May error ang game sa Magaang Takbo",
       "cause": "May error ang game: {error}. Kung huminto o mali ang takbo ng game, kadalasang gumagana ang Windows na bersyon nito."
     },
     "light-page-crash": {
       "title": "Nagsara ang page ng game habang naglalaro",
-      "cause": "Nagsara ang bahaging nagpapatakbo ng HTML game (WebView ng Android) habang naglalaro, kadalasan dahil naubos ang RAM ng phone."
+      "cause": "Nagsara ang bahaging nagpapatakbo ng HTML game (WebView ng Android) habang naglalaro, kadalasan dahil naubos ang RAM ng phone. Isara muna ang ibang app, saka buksan ulit ang game. Nandiyan pa rin ang na-save mo sa game. Mas maraming RAM ang kailangan kapag pinatakbo sa Windows: subukan lang ito kung nangyayari pa rin kahit nakasara na ang ibang app."
     },
     "light-frozen": {
       "title": "Nag-hang ang game sa Magaang Takbo",
@@ -98,7 +102,7 @@
     },
     "swapchain-frozen": {
       "title": "Nag-freeze ang game pagkatapos magpalit ng display mode",
-      "cause": "Kakapalit lang ng game ng resolution o kaka-on lang ng vsync (binuo ulit ng DXVK ang swapchain, kadalasan pagpasok sa menu), saka hindi na gumuhit ng bagong frame at tumigil: hinihintay nito ang abiso ng screen na lumabas na ang naunang frame, pero hindi dumarating ang abisong iyon. Kapag naka-off ang Present Wait, hindi na hihintayin ng game ang abisong ito. Kung hindi pa rin gumana, ipinaghihintay ng \"Frame sync\" ang game sa bawat frame sa ibang paraan."
+      "cause": "Kakapalit lang ng game ng resolution o kaka-on lang ng vsync, kadalasan pagpasok sa menu, saka hindi na gumuhit ng bagong frame at tumigil. Karaniwan ito sa mga larong Unity: habang naglilinis ng memory, walang hanggang hinihintay ng game ang isang thread na hindi sumasagot. May mga larong nakakapasok na kapag ni-restart. Kung palagi itong tumitigil nang ganito, subukang pigilan ang game na maglinis ng memory (mas maraming RAM), saka ang \"Huwag hintaying maipakita ng screen ang bawat frame (Present Wait)\" at \"Frame sync\"."
     },
     "froze-loading": {
       "title": "Hindi naka-freeze ang game: napakabagal lang nitong mag-load ng data",
@@ -110,7 +114,7 @@
     },
     "froze-waiting": {
       "title": "Nag-freeze ang laro: naghihintayan nang walang hanggan ang mga thread nito",
-      "cause": "Tumigil sa pagguhit ang laro at nakatigil lang habang halos hindi gumagana ang CPU: wala nang nilo-load ang laro, naghihintayan ang mga thread nito at walang isa man ang nagpapatuloy (madalas habang naglo-load ng eksena o pagkasimula ng laro). Hindi ito problema sa data ng laro: nasa paraan ng pagpapatakbo ng CPU emulator o ng Wine sa mga thread ng laro sa telepono ang problema. Hindi nakakatulong ang pagbaba ng Graphics. Ang mga ayos sa CPU emulator o sa Wine ay nagpapabagal nang kaunti sa laro, kaya inaalok lang ang mga ito ng app kapag ganito nag-freeze ang laro."
+      "cause": "Tumigil sa pagguhit ang laro at nakatigil lang habang halos hindi gumagana ang CPU: wala nang nilo-load ang laro, naghihintayan ang mga thread nito at walang isa man ang nagpapatuloy (madalas habang naglo-load ng eksena o pagkasimula ng laro). May mga larong paminsan-minsan lang ganito: kapag ni-restart, kadalasan ay nakakapasok na. Sa mga larong Unity, madalas itong mangyari habang naglilinis ng memory ang laro. Hindi ito problema sa data ng laro: nasa paraan ng pagpapatakbo ng CPU emulator o ng Wine sa mga thread ng laro sa telepono ang problema. Hindi nakakatulong ang pagbaba ng Graphics. Ang mga ayos sa CPU emulator o sa Wine ay nagpapabagal nang kaunti sa laro, kaya inaalok lang ang mga ito ng app kapag ganito nag-freeze ang laro."
     },
     "dxvk-map-32": {
       "title": "Hindi magamit ng 32-bit na bersyon ng game ang graphics memory",
@@ -272,6 +276,14 @@
       "title": "Nagsara ang game pagkabukas",
       "cause": "Nagsara ang game bago lumabas ang larawan at walang iniwang error na mababasa ng app."
     },
+    "parts-changed": {
+      "title": "Walang lumalabas sa game mula nang i-update ang app",
+      "cause": "Maayos na tumatakbo dati ang game sa nakaraang bersyon ng app. Mula nang i-update, dalawang sunod na bukas na walang lumabas, at iba na ang ilang bahaging nagpapatakbo sa game. Ginagamit ng \"Patakbuhin gaya ng dati\" ang mga lumang bahaging nasa phone pa. Kung hindi makatulong, pakipadala ang logs."
+    },
+    "opengl-switched": {
+      "title": "Pinalitan ng app ang paraan ng pagguhit sa phone na ito",
+      "cause": "Nagsara ang game dahil hindi gumagana sa graphics chip ng phone na ito ang paraan ng app sa pagguhit ng OpenGL. Lumipat na ang app sa ibang paraan para sa lahat ng game, kaya puwedeng gumana na ito sa susunod. Pakibuksan ulit ang game."
+    },
     "gpu-tiler": {
       "title": "Naubusan ng rendering memory ang GPU",
       "cause": "Ilang beses nang sinabi ng GPU driver na naubusan ito ng rendering memory (Mali: TILER_HEAP_OOM). Sa bawat pagkakataon, kailangang iguhit ng GPU ang frame nang paisa-isang bahagi, kaya natitigilan ang game nang ilang segundo, minsan itim ang screen. Simula sa susunod na pagbukas, gagamitin ng app ang pinakatipid sa RAM na antas para sa game na ito. Nakakatulong din ang pagbaba ng Graphics (mas maliit na screen ng game) o ng kalidad ng larawan sa game."
@@ -310,7 +322,7 @@
     },
     "report-slow": {
       "title": "Mabagal, putol-putol, nagla-lag ang game",
-      "cause": "Bumabagal ang game kapag hindi makahabol ang GPU o CPU ng phone. Binabawasan ng pagbaba ng Graphics ang trabaho ng GPU; binabawasan naman ng DXVK na direktang tumatakbo sa ARM chip at ng mas mabilis na CPU emulation ang trabaho ng CPU."
+      "cause": "Bumabagal ang game kapag hindi makahabol ang GPU o CPU ng phone. Binabawasan ng pagbaba ng Graphics ang trabaho ng GPU; binabawasan naman ng mas magaang pagguhit (DXVK) at ng mas mabilis na paraan ng pagpapatakbo ng game ang trabaho ng CPU."
     },
     "report-freeze": {
       "title": "Nag-freeze, nag-hang ang game",
@@ -342,7 +354,7 @@
     },
     "report-other": {
       "title": "Ibang error",
-      "cause": "Susubukan ng app ang mga pangkalahatang paraan: gamitin ulit ang config na gumana, ibalik sa orihinal na config, mas stable na CPU emulation, palitan ang DXVK at driver."
+      "cause": "Susubukan ng app ang mga pangkalahatang paraan: gamitin ulit ang config na gumana, ibalik sa orihinal na config, patakbuhin ang game sa mas siguradong paraan, palitan ang DXVK at driver."
     }
   }
 }

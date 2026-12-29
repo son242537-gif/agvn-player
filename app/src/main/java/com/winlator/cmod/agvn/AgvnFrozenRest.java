@@ -62,7 +62,7 @@ final class AgvnFrozenRest {
         return most;
     }
 
-    private static boolean still(AgvnSlowWatch.Sample s) {
+    static boolean still(AgvnSlowWatch.Sample s) {
         return s.fps >= 0 && s.fps < 1;
     }
 }

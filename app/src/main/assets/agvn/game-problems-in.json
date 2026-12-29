@@ -8,13 +8,17 @@
       "title": "Game yang diunduh rusak: ada file yang hilang atau rusak",
       "cause": "Game berhenti karena salah satu filenya hilang atau rusak. Masalahnya ada pada file game yang diunduh (unduhan belum selesai, atau ekstrak terputus), bukan pada aplikasi atau ponsel Anda. Cara memperbaiki: hapus folder game dan file arsip lama, lalu unduh ulang dengan Cốc Cốc atau ADM (Advanced Download Manager). Selama mengunduh, jangan berpindah-pindah tab atau aplikasi lain, dan biarkan layar tetap menyala agar unduhan tidak terputus. Setelah selesai, ekstrak lalu tambahkan game lagi."
     },
+    "rtp-missing": {
+      "title": "Paket RTP dari RPG Maker tidak ada",
+      "cause": "Game memakai gambar dan musik bersama RPG Maker (paket RTP) dan melaporkan tidak menemukannya. Jika belum ada di ponsel, aplikasi bisa mengunduhnya dari situs pembuatnya: ketuk tombol unduh di bawah. Jika tidak ada tombol unduh, game membutuhkan paket lain: tanyakan ke tempat Anda mengunduh game."
+    },
     "light-script-error": {
       "title": "Game error saat Mode Ringan",
       "cause": "Game melaporkan error: {error}. Jika game berhenti atau berjalan tidak benar, versi Windows game biasanya bisa berjalan."
     },
     "light-page-crash": {
       "title": "Halaman game tertutup di tengah jalan",
-      "cause": "Bagian yang menjalankan game HTML (WebView Android) tertutup saat bermain, biasanya karena RAM ponsel habis."
+      "cause": "Bagian yang menjalankan game HTML (WebView Android) tertutup saat bermain, biasanya karena RAM ponsel habis. Tutup aplikasi lain dulu, lalu buka lagi game-nya. Yang sudah disimpan di game tetap ada. Menjalankan dengan Windows butuh RAM lebih banyak: coba hanya jika ini masih terjadi walau aplikasi lain sudah ditutup."
     },
     "light-frozen": {
       "title": "Game macet saat Mode Ringan",
@@ -98,7 +102,7 @@
     },
     "swapchain-frozen": {
       "title": "Game membeku tepat setelah mengganti mode gambar",
-      "cause": "Game baru saja mengganti resolusi atau mengaktifkan vsync (DXVK membangun ulang swapchain, biasanya saat masuk menu), lalu tidak menggambar frame lagi dan diam: game menunggu layar memberi tahu bahwa frame sebelumnya sudah tampil, tetapi pemberitahuan itu tidak pernah datang. Dengan Present Wait dimatikan, game tidak menunggu pemberitahuan ini lagi. Jika belum berhasil, \"Sinkron frame\" membuat game menunggu tiap frame dengan cara lain."
+      "cause": "Game baru saja mengganti resolusi atau mengaktifkan vsync, biasanya saat masuk menu, lalu tidak menggambar frame lagi dan diam. Ini sering terjadi pada game Unity: saat membersihkan memori, game menunggu terus thread yang tidak menjawab. Ada game yang bisa masuk setelah dibuka ulang. Jika selalu macet seperti ini, coba cegah game membersihkan memori (butuh RAM lebih banyak), lalu \"Tidak menunggu layar menampilkan tiap frame (Present Wait)\" dan \"Sinkron frame\"."
     },
     "froze-loading": {
       "title": "Game tidak macet: sedang memuat data dengan sangat lambat",
@@ -110,7 +114,7 @@
     },
     "froze-waiting": {
       "title": "Game macet: thread game saling menunggu tanpa akhir",
-      "cause": "Game berhenti menggambar dan diam saja sementara CPU hampir tidak bekerja: game tidak lagi memuat apa pun, thread-nya saling menunggu dan tidak ada yang berjalan lagi (sering saat memuat adegan atau tepat setelah game mulai). Ini bukan masalah data game: masalahnya ada pada cara emulator CPU atau Wine menjalankan thread game di ponsel. Menurunkan Grafis tidak membantu. Perbaikan pada emulator CPU atau Wine membuat game sedikit lebih lambat, jadi aplikasi hanya menawarkannya saat game macet seperti ini."
+      "cause": "Game berhenti menggambar dan diam saja sementara CPU hampir tidak bekerja: game tidak lagi memuat apa pun, thread-nya saling menunggu dan tidak ada yang berjalan lagi (sering saat memuat adegan atau tepat setelah game mulai). Ada game yang hanya kadang-kadang begini: setelah dibuka ulang biasanya bisa masuk. Pada game Unity, ini sering terjadi saat game membersihkan memorinya. Ini bukan masalah data game: masalahnya ada pada cara emulator CPU atau Wine menjalankan thread game di ponsel. Menurunkan Grafis tidak membantu. Perbaikan pada emulator CPU atau Wine membuat game sedikit lebih lambat, jadi aplikasi hanya menawarkannya saat game macet seperti ini."
     },
     "dxvk-map-32": {
       "title": "Versi 32-bit game tidak bisa memakai memori grafis",
@@ -272,6 +276,14 @@
       "title": "Game langsung tertutup setelah dibuka",
       "cause": "Game tertutup sebelum tampil dan tidak meninggalkan error yang bisa dibaca aplikasi."
     },
+    "parts-changed": {
+      "title": "Game tidak tampil sejak aplikasi diperbarui",
+      "cause": "Game ini dulu berjalan baik dengan versi aplikasi sebelumnya. Sejak diperbarui, dua kali dibuka berturut-turut game tidak tampil, dan beberapa bagian untuk menjalankan game sudah berbeda. \"Jalankan seperti dulu\" memakai lagi bagian lama yang masih ada di ponsel. Jika tidak membantu, silakan kirim log."
+    },
+    "opengl-switched": {
+      "title": "Aplikasi baru saja mengganti cara menggambar di ponsel ini",
+      "cause": "Game tertutup karena cara aplikasi menggambar OpenGL tidak berjalan di chip grafis ponsel ini. Aplikasi sudah beralih ke cara lain untuk semua game, jadi game mungkin bisa dibuka setelah ini. Silakan buka lagi game-nya."
+    },
     "gpu-tiler": {
       "title": "GPU kehabisan memori render",
       "cause": "Driver GPU berkali-kali melaporkan memori render habis (Mali: TILER_HEAP_OOM). Setiap kali itu terjadi, GPU harus menggambar frame dalam beberapa bagian, jadi game tersendat beberapa detik, kadang layar hitam. Mulai pembukaan berikutnya, aplikasi memakai tingkat hemat RAM tertinggi untuk game ini. Menurunkan Grafis (layar game lebih kecil) atau menurunkan kualitas gambar di dalam game juga membantu."
@@ -310,7 +322,7 @@
     },
     "report-slow": {
       "title": "Game lambat, tersendat, lag",
-      "cause": "Game lambat saat GPU atau CPU ponsel tidak sanggup mengikuti. Menurunkan Grafis meringankan kerja GPU; DXVK yang berjalan langsung di chip ARM dan emulator CPU yang lebih cepat meringankan kerja CPU."
+      "cause": "Game lambat saat GPU atau CPU ponsel tidak sanggup mengikuti. Menurunkan Grafis meringankan kerja GPU; gambar dengan beban lebih ringan (DXVK) dan menjalankan game dengan cara lebih cepat meringankan kerja CPU."
     },
     "report-freeze": {
       "title": "Game membeku, macet",
@@ -342,7 +354,7 @@
     },
     "report-other": {
       "title": "Masalah lain",
-      "cause": "Aplikasi mencoba cara umum: pakai lagi konfigurasi yang pernah berjalan, kembali ke konfigurasi asli, emulator CPU yang lebih stabil, ganti DXVK dan driver."
+      "cause": "Aplikasi mencoba cara umum: pakai lagi konfigurasi yang pernah berjalan, kembali ke konfigurasi asli, menjalankan game dengan cara lebih aman, ganti DXVK dan driver."
     }
   }
 }
