@@ -587,9 +587,7 @@ public class ContainerDetailFragment extends Fragment implements DXVKConfigDialo
         btHelpExclusiveXInput.setOnClickListener(v -> AppUtils.showHelpBox(context, v, R.string.help_exclusive_xinput));
 
         final EditText etLC_ALL = view.findViewById(R.id.ETlcall);
-        Locale systemLocal = Locale.getDefault();
-        etLC_ALL.setText(isEditMode() ? container.getLC_ALL()
-                : systemLocal.getLanguage() + '_' + systemLocal.getCountry() + ".UTF-8");
+        etLC_ALL.setText(isEditMode() ? container.getLC_ALL() : com.winlator.cmod.agvn.AgvnLocale.forPhone(Locale.getDefault()));
 
         final View btShowLCALL = view.findViewById(R.id.BTShowLCALL);
         btShowLCALL.setOnClickListener(v -> {
