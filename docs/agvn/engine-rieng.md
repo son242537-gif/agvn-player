@@ -776,12 +776,12 @@ Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B4), 
   4. Nút Quay lại: thử từng mục của menu. "Chạy bằng Windows": game mở bằng Wine và thấy save vừa lưu.
   5. Game tiếng Nhật: chữ hiện đúng, không thành ô vuông hay ký tự lạ.
   6. Bấm Home rồi quay lại game: game chạy tiếp, có tiếng.
-  7. Một game 2000 và một game 2003 thêm bằng bản trước 0.1.118, rồi cập nhật app: mở game thì vào "Chạy nhẹ", không
-     thấy màn khởi động của Wine, và nạp được save của bản Windows. Menu → "Chạy bằng Windows": game về Windows, mở lại
-     vẫn ở Windows. Vào "Cách chạy" đổi sang "Chạy nhẹ": mở bằng EasyRPG. Game cũ có phim (`Movie/*.avi`, `*.mpg`) thì
-     vẫn mở bằng Windows như trước; xem phim có hiện ở đó không.
+  7. Một game 2000 và một game 2003 thêm bằng bản trước 0.1.118, rồi cập nhật app: mở game thì vẫn chạy bằng Windows như
+     trước. Vào "Cách chạy" đổi sang "Chạy nhẹ": mở bằng EasyRPG, không thấy màn khởi động của Wine, và nạp được save
+     của bản Windows. Menu → "Chạy bằng Windows": game về Windows, mở lại vẫn ở Windows. Game có phim (`Movie/*.avi`,
+     `*.mpg`): xem phim có hiện khi chạy bằng Windows không.
   8. Game cần RTP mà máy chưa có: từ bản 0.1.119 app hỏi tải RTP trước khi mở (các bước thử ở
-     `tai-rtp-rpg-maker.md`), cả với game cũ ở bước 7. Chọn "Chơi không cần RTP": game vẫn vào, thiếu vài hình hoặc
+     `tai-rtp-rpg-maker.md`), cả với game cũ ở bước 7 sau khi đổi sang "Chạy nhẹ". Chọn "Chơi không cần RTP": game vẫn vào, thiếu vài hình hoặc
      nhạc. Tự chép RTP vào `AGVN-Player/RTP/2000` (hoặc `2003`) rồi mở lại: đủ hình và nhạc, app không hỏi nữa.
   9. "Gửi nhật ký" sau một lần chơi: gói có `easyrpg/easyrpg-player.log`.
   10. Hồi quy: một game RPG Maker XP/VX/VX Ace, một game Ren'Py 8 và một game Windows vẫn chạy như cũ. Màn "Giấy phép
