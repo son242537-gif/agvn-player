@@ -902,7 +902,9 @@ mỗi game có chỗ đặt phím ảo và chỗ tải: "set - lưu - tải".
     - **Đổi tên:** trùng thì thêm số. File giữ nguyên ngày giờ, nếu không thì game "Chạy nhẹ" có phím riêng làm từ bộ đó
       sẽ tưởng bộ vừa được sửa và cất phím riêng đi (`AgvnLightPick.ownIsNewest`).
     - **Xóa:** hỏi trước, không xóa bộ mà game đang mở dùng. Game khác đang dùng bộ đã xóa thì lần mở sau dùng bộ AGVN
-      theo loại game (`AgvnKeySetFiles.gone`); trước đây game Windows như vậy mở lên không có phím nào.
+      theo loại game (`AgvnKeySetFiles.gone`); trước đây game Windows như vậy mở lên không có phím nào. Game nhớ bộ phím
+      bằng số, nên số của bộ đã xóa (ở đây hay ở "Điều khiển") không cấp lại cho bộ mới nào: app ghi số cao nhất đã xóa
+      vào `files/agvn-key-sets.properties` (`AgvnKeySetFiles.nextId`). Trước đây game khác mở lên bằng phím của bộ mới.
 - **Game Windows:**
   - Chọn bộ ở menu bên trái giờ được nhớ cho game (`AgvnControlsSets.sidebarPicked`). Chọn "Tắt" ở đó thì như 👁 Ẩn: bộ
     của game vẫn giữ.
@@ -937,7 +939,7 @@ mỗi game có chỗ đặt phím ảo và chỗ tải: "set - lưu - tải".
        đủ phím. Nút này ở màn "Điều khiển" gửi bộ đang chọn;
      - "Đổi tên": danh sách và menu bên đổi theo; ✎ sửa một nút của bộ đó rồi mở lại 🗂 vẫn là tên mới;
      - "Xóa" bộ đang dùng: app bảo tải bộ khác trước. Xóa một bộ khác: mất khỏi danh sách; game Windows từng chọn bộ đó mở
-       lên có phím của AGVN.
+       lên có phím của AGVN, kể cả khi vừa lưu thêm một bộ mới sau lúc xóa.
   8. Hồi quy: game chưa chọn gì vẫn dùng bộ AGVN theo loại game. 👁 Ẩn vẫn giữ ẩn ở lần mở sau. ✎ rồi Xong mà không đổi
      gì thì không có bộ mới.
 

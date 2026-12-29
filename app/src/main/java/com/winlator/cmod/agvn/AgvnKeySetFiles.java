@@ -7,6 +7,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.Properties;
 import java.util.Set;
 
 /**
@@ -15,6 +16,9 @@ import java.util.Set;
  * "Điều khiển" takes a friend's file in as one more set. AGVN's own layouts are never touched. Pure Java, files only.
  */
 public final class AgvnKeySetFiles {
+    /** Beside the sets, whose folder holds nothing else: the highest number a deleted set had. */
+    private static final String NUMBERS = "agvn-key-sets.properties", GONE = "gone";
+
     private AgvnKeySetFiles() {}
 
     private static File file(File dir, int id) {
@@ -37,7 +41,31 @@ public final class AgvnKeySetFiles {
     }
 
     static void delete(File dir, int id) {
-        if (!AgvnControlsFork.isReservedId(id)) file(dir, id).delete();
+        if (AgvnControlsFork.isReservedId(id)) return;
+        goes(dir, id);
+        file(dir, id).delete();
+    }
+
+    /**
+     * The number of a new set, never one that a deleted set had. A game knows its set by the number alone, so every
+     * game that used the deleted one would start with the new set's keys, and [✎] would change them for both games.
+     */
+    public static int nextId(File dir) {
+        Set<Integer> ids = AgvnControlsFork.idsOf(dir.list());
+        ids.add(lastGone(dir));
+        return AgvnControlsFork.nextForkId(ids);
+    }
+
+    /** Set {@code id} is about to be deleted: {@link #nextId} goes on from it. */
+    public static void goes(File dir, int id) {
+        if (AgvnControlsFork.isReservedId(id) || id <= lastGone(dir)) return;
+        Properties numbers = new Properties();
+        numbers.setProperty(GONE, String.valueOf(id));
+        AgvnPropsFile.store(numbers, new File(dir.getParentFile(), NUMBERS), "AGVN Player: key sets");
+    }
+
+    private static int lastGone(File dir) {
+        return AgvnControlsFork.parseId(AgvnPropsFile.load(new File(dir.getParentFile(), NUMBERS)).getProperty(GONE));
     }
 
     /** Whether the set a game was given ({@code controlsProfile}) is no longer there: the game would start without keys. */

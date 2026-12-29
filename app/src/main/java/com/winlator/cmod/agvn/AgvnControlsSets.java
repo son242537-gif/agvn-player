@@ -109,11 +109,6 @@ public final class AgvnControlsSets implements AgvnKeySetDialog.Host {
         InputControlsManager manager = activity.agvnControlsManager();
         ControlsProfile now = manager != null ? manager.getProfile(id) : null, shown = activity.getInputControlsView().getProfile();
         if (now != null && shown != null && shown.id == id) shown.setName(now.getName()); // the key editor writes it with the keys
-        Shortcut game = activity.agvnShortcut();
-        if (game != null && AgvnKeySetFiles.gone(InputControlsManager.getProfilesDir(activity), game.getExtra(AgvnControlsFork.EXTRA_OWN, null))) {
-            game.putExtra(AgvnControlsFork.EXTRA_OWN, null); // deleted: another game's next set may get its number
-            game.saveData();
-        }
     }
 
     /** The sidebar's list changed to {@code profile} (null: "Tắt") by the player: kept for the game, as "Tải" keeps it. */

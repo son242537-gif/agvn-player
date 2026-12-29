@@ -3,6 +3,7 @@ package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -148,5 +149,32 @@ public class AgvnKeySetFilesTest {
         AgvnKeySetFiles.delete(sets, 9001);
         assertFalse("AGVN's layouts stay", AgvnKeySetFiles.gone(sets, "9001"));
         for (String none : new String[]{null, "", "0", "x"}) assertFalse("nothing was picked", AgvnKeySetFiles.gone(sets, none));
+    }
+
+    /** A game knows its set by the number alone: a new set with it would be that game's keys, to change for both. */
+    @Test
+    public void theNumberOfADeletedSetIsNeverGivenAgain() throws Exception {
+        int gameB = AgvnKeySets.save(sets, MINE, "Game B", -1);
+        AgvnKeySetFiles.delete(sets, gameB); // [⋮] in game A
+        int gameA = AgvnKeySets.save(sets, MINE, "Game A", -1);
+        assertNotEquals(gameB, gameA);
+        assertTrue("game B is given AGVN's keys", AgvnKeySetFiles.gone(sets, String.valueOf(gameB)));
+
+        AgvnKeySetFiles.delete(sets, gameA);
+        AgvnKeySetFiles.delete(sets, 12); // an older one: the highest number stays the one to go on from
+        assertEquals(gameA + 1, AgvnKeySetFiles.nextId(sets));
+        AgvnKeySetFiles.goes(sets, 9001); // "Điều khiển" deletes AGVN's layouts too: they come back as they were
+        assertEquals(gameA + 1, AgvnKeySetFiles.nextId(sets));
+        for (String file : sets.list()) assertTrue("the app reads every file here as a set: " + file, file.startsWith("controls-"));
+    }
+
+    /** "Điều khiển", [✎] and a game that brings its own keys: a number from anywhere else could be a deleted set's. */
+    @Test
+    public void everyNewSetAsksForItsNumber() throws Exception {
+        String app = "src/main/java/com/winlator/cmod/", manager = text(new File(app + "inputcontrols/InputControlsManager.java"));
+        assertFalse("Winlator's own count forgets the deleted ones", manager.contains("maxProfileId"));
+        assertTrue(manager.contains("AgvnKeySetFiles.nextId(") && manager.contains("AgvnKeySetFiles.goes("));
+        for (String maker : new String[]{"AgvnControlsFork", "AgvnProfileControls", "AgvnKeySets"})
+            assertTrue(maker, text(new File(app + "agvn/" + maker + ".java")).contains("AgvnKeySetFiles.nextId("));
     }
 }

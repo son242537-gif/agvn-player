@@ -78,7 +78,7 @@ final class AgvnKeySets {
         try {
             Set<Integer> ids = AgvnControlsFork.idsOf(dir.list());
             boolean in = over > 0 && !AgvnControlsFork.isReservedId(over) && ids.contains(over);
-            int id = in ? over : AgvnControlsFork.nextForkId(ids);
+            int id = in ? over : AgvnKeySetFiles.nextId(dir);
             Set<String> taken = new HashSet<>();
             for (Entry set : list(dir)) if (set.id != id) taken.add(set.name);
             String profile = profileJson(json, id, in ? name : AgvnControlsFork.uniqueName(name, taken));

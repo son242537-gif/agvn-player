@@ -29,7 +29,6 @@ import java.util.Collections;
 public class InputControlsManager {
     private final Context context;
     private ArrayList<ControlsProfile> profiles;
-    private int maxProfileId;
     private boolean profilesLoaded = false;
 
     public InputControlsManager(Context context) {
@@ -73,7 +72,6 @@ public class InputControlsManager {
             for (File file : files) {
                 ControlsProfile profile = loadProfile(context, file);
                 if (!(ignoreTemplates && profile.isTemplate())) profiles.add(profile);
-                if (!com.winlator.cmod.agvn.AgvnControlsFork.inLayoutRange(profile.id)) maxProfileId = Math.max(maxProfileId, profile.id); // AGVN: new profiles stay out of the reserved ids 9000-9099
             }
         }
 
@@ -82,8 +80,13 @@ public class InputControlsManager {
         profilesLoaded = true;
     }
 
+    /** AGVN: the id of a new profile: outside 9000-9099, and never that of a deleted one, which games may still name. */
+    private int nextId() {
+        return com.winlator.cmod.agvn.AgvnKeySetFiles.nextId(getProfilesDir(context));
+    }
+
     public ControlsProfile createProfile(String name) {
-        ControlsProfile profile = new ControlsProfile(context, ++maxProfileId);
+        ControlsProfile profile = new ControlsProfile(context, nextId());
         profile.setName(name);
         profile.save();
         profiles.add(profile);
@@ -104,7 +107,7 @@ public class InputControlsManager {
             if (!found) break;
         }
 
-        int newId = ++maxProfileId;
+        int newId = nextId();
         File newFile = ControlsProfile.getProfileFile(context, newId);
 
         try {
@@ -123,6 +126,7 @@ public class InputControlsManager {
 
     public void removeProfile(ControlsProfile profile) {
         File file = ControlsProfile.getProfileFile(context, profile.id);
+        com.winlator.cmod.agvn.AgvnKeySetFiles.goes(getProfilesDir(context), profile.id); // AGVN: see nextId
         if (file.isFile() && file.delete()) profiles.remove(profile);
     }
 
@@ -132,7 +136,7 @@ public class InputControlsManager {
             // a name of its own. Read before it is written: a broken one would stop every later list of profiles.
             ArrayList<String> names = new ArrayList<>();
             for (ControlsProfile profile : profiles) names.add(profile.getName());
-            int newId = ++maxProfileId;
+            int newId = nextId();
             String json = com.winlator.cmod.agvn.AgvnKeySetFiles.received(data.toString(), newId, names);
             if (json == null) return null;
             ControlsProfile newProfile = loadProfile(context, new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8)));
