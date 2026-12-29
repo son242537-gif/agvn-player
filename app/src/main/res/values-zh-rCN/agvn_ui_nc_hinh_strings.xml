@@ -15,5 +15,7 @@
     <string name="agvn_nc_bcn_astc">重新压缩游戏图片（可能减少内存占用）</string>
     <string name="agvn_nc_dxvk_sarek">改用 %1$s（只需下载一次，%2$s）</string>
     <string name="agvn_nc_dxvk_sarek_failed">下载的组件未能安装。游戏仍按原来的方式运行。</string>
+    <string name="agvn_nc_fix_turnip_hint">让 GPU 设置与手机驱动一致（状态栏不再闪烁）</string>
+    <string name="agvn_nc_help_hint">只适合玩游戏时状态栏或导航栏闪烁的手机。如果手机没有闪烁，这个方法可能让画面出错。遇到这种情况请点“还有问题”，应用会恢复原样。</string>
     <string name="agvn_nc_try_60">这部手机性能较强，可以试试 60 FPS，会更流畅。手机会更热、更耗电。如果游戏变慢，请调回原来的数值。</string>
 </resources>

@@ -15,5 +15,7 @@
     <string name="agvn_nc_bcn_astc">Repack the game\'s images (may use less RAM)</string>
     <string name="agvn_nc_dxvk_sarek">Switch to %1$s (one download, %2$s)</string>
     <string name="agvn_nc_dxvk_sarek_failed">The downloaded part could not be installed. The game runs as before.</string>
+    <string name="agvn_nc_fix_turnip_hint">Set the GPU the way the phone\'s driver does (stops the bars flickering)</string>
+    <string name="agvn_nc_help_hint">Only for a phone whose status bar or navigation bar flickers while you play. On a phone without that flicker it may break the picture. If so, tap \"Still broken\" and the app puts it back.</string>
     <string name="agvn_nc_try_60">This is a strong phone: try 60 FPS for smoother play. It gets warmer and uses more battery. If the game slows down, set it back.</string>
 </resources>

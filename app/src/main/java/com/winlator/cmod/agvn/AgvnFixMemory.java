@@ -27,7 +27,7 @@ final class AgvnFixMemory {
      * exe, "Chạy nhẹ", settings that ran well), nor the slow ones: a game that a cheap fix mends would stay slow.
      */
     static final List<String> OF_THE_PHONE = Arrays.asList("dxvk-other", "dxvk-old", "dxvk-arm64ec", "driver-other",
-            "render-sysmem", "render-gmem", "render-auto", "turnip-nolrz", "turnip-noubwc", AgvnTurnipChips.EARLY, "async-off",
+            "render-sysmem", "render-gmem", "render-auto", "turnip-nolrz", "turnip-noubwc", AgvnTurnipChips.EARLY, AgvnTurnipChips.HINT, "async-off",
             "present-sync", AgvnPresentSync.FIX_NO_WAIT, "bcn-full", "wrapper-constants", "wrapper-clip", AgvnGpuAlloc.FIX,
             AgvnMemoryType.FIX_OPAQUE, AgvnMemoryType.FIX_AHB, AgvnBcnLayer.FIX, "bcn-cpu", "audio-other");
 

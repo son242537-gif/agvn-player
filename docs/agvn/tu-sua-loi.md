@@ -497,6 +497,11 @@ Các cách sửa mới (`AgvnRepairFixes`), mỗi cách đổi một cấu hình
   - **Adreno 725, 730, 750** (`turnip-flush`, chưa thử máy): hình vỡ thoáng qua từng khung chỉ hết với `TU_DEBUG=flushall`
     (Mesa issue 15792), nhưng game đang 60 FPS còn 15–18. Nên gần cuối danh sách, và nút nói rõ game chậm đi nhiều. App
     không bao giờ tự bật cách này. Chip khác không thấy hai cách trên.
+  - **Adreno 740** (Snapdragon 8 Gen 2; `turnip-ubwchint`, chưa thử máy): thanh giờ, pin hay thanh nút của máy nháy khi
+    game chạy, vì Turnip và driver của máy đặt khác nhau một bit của GPU (`TP_UBWC_FLAG_HINT`). Riêng chip này có thêm
+    mục "Thanh giờ, pin hoặc thanh nút của máy nhấp nháy khi chơi" trong "Game đang bị gì?"; cách 1 đặt
+    `FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=1`, chỉ với Turnip kèm app (Turnip không biết tên đó sẽ tắt game). App
+    không tự bật: không có gì cho biết máy nào cần, và bật nhầm thì hình có thể lỗi. Chưa khách nào báo.
   - Thử máy (Adreno 710 thật): game có sọc hay ô vỡ, "Tự sửa lỗi" → "Hình có đốm đen, mảng đen, sọc hoặc sai màu": cách 1
     là "Vẽ cả khung hình một lần". So hình và FPS trước và sau; "Vẫn còn lỗi" trả lại như cũ.
 - **Tắt DXVK async** (`async=0`): DXVK dựng xong pipeline rồi mới vẽ, nên không có vật thể nhấp nháy hay hiện thiếu.

@@ -15,5 +15,7 @@
     <string name="agvn_nc_bcn_astc">I-compress ulit ang mga larawan ng game (posibleng mas kaunting RAM)</string>
     <string name="agvn_nc_dxvk_sarek">Lumipat sa %1$s (isang beses lang ida-download, %2$s)</string>
     <string name="agvn_nc_dxvk_sarek_failed">Hindi na-install ang na-download na bahagi. Tatakbo pa rin ang game gaya ng dati.</string>
+    <string name="agvn_nc_fix_turnip_hint">I-set ang GPU gaya ng driver ng phone (hindi na kukurap ang mga bar)</string>
+    <string name="agvn_nc_help_hint">Para lang sa phone na kumukurap ang status bar o navigation bar habang naglalaro. Kung hindi naman kumukurap, maaaring masira ang larawan. Kapag nangyari iyon, i-tap ang \"May error pa rin\" at ibabalik ito ng app.</string>
     <string name="agvn_nc_try_60">Malakas ang phone na ito: subukan ang 60 FPS para mas smooth. Mas iinit ito at mas mabilis maubos ang battery. Kung bumagal ang game, ibalik sa dati.</string>
 </resources>

@@ -42,11 +42,12 @@ public final class AgvnRepairDialog {
         if (!AgvnRepair.trying(state).isEmpty()) status(a, s, state, null);
     }
 
-    /** The problems a player can report, in the catalog's order. */
+    /** The problems a player can report, in the catalog's order: one chip's own only on a phone with it. */
     static List<AgvnProblemCatalog.Problem> reported(Activity a) {
         List<AgvnProblemCatalog.Problem> out = new ArrayList<>();
         for (AgvnProblemCatalog.Problem p : AgvnDoctor.catalog(a).all()) {
-            if (p.when != null && p.when.contains("reported")) out.add(p);
+            if (p.when == null || !p.when.contains("reported")) continue;
+            if (!AgvnTurnipChips.BARS.equals(p.id) || AgvnTurnipChips.on(AgvnTurnipChips.HINT, AgvnDeviceFacts.gpu(a))) out.add(p);
         }
         return out;
     }

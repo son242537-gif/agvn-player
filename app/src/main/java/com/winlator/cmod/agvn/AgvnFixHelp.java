@@ -35,6 +35,8 @@ final class AgvnFixHelp {
                 return R.string.agvn_nc_help_drawing;
             case "turnip-nolrz": case "turnip-noubwc": case AgvnTurnipChips.EARLY:
                 return R.string.agvn_nc_help_shortcut;
+            case AgvnTurnipChips.HINT:
+                return R.string.agvn_nc_help_hint;
             case AgvnTurnipChips.FLUSH:
                 return R.string.agvn_nc_help_flush;
             case "async-off":

@@ -15,5 +15,7 @@
     <string name="agvn_nc_bcn_astc">Kompres ulang gambar game (bisa menghemat RAM)</string>
     <string name="agvn_nc_dxvk_sarek">Ganti ke %1$s (unduh satu kali, %2$s)</string>
     <string name="agvn_nc_dxvk_sarek_failed">Bagian yang diunduh belum bisa dipasang. Game tetap berjalan seperti sebelumnya.</string>
+    <string name="agvn_nc_fix_turnip_hint">Atur GPU sama seperti driver ponsel (bilah tidak berkedip lagi)</string>
+    <string name="agvn_nc_help_hint">Hanya untuk ponsel yang bilah status atau navigasinya berkedip saat bermain. Di ponsel yang tidak berkedip, cara ini bisa merusak gambar. Jika begitu, ketuk \"Masih bermasalah\" dan app akan mengembalikannya.</string>
     <string name="agvn_nc_try_60">Ponsel ini kuat: coba 60 FPS agar lebih mulus. Ponsel jadi lebih hangat dan lebih boros baterai. Jika game melambat, kembalikan ke semula.</string>
 </resources>
