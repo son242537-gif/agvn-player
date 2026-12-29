@@ -22,7 +22,8 @@ import java.util.regex.Pattern;
  * (Python 2) run in Wine, unless the player tries them on "Chạy nhẹ" ({@link AgvnRenpyPy2}; for a new one,
  * {@link AgvnRenpy7Default}). The game's files are read where they are; nothing in the game folder is changed except
  * what Ren'Py itself writes there on a PC (saves, cache, log) and, on the lower "Đồ họa" steps, the image cache cap
- * that Wine writes too ({@link AgvnRenpyCache}). Pure Java (JVM-testable) except start().
+ * that Wine writes too ({@link AgvnRenpyCache}). A game made with a later Ren'Py than that: {@link AgvnRenpy86}. Pure
+ * Java (JVM-testable) except start().
  */
 public final class AgvnRenpyGame {
     /** game/script_version.txt, which Ren'Py's build writes: "(8, 3, 7)", the Ren'Py the game was made with. */
@@ -160,7 +161,8 @@ public final class AgvnRenpyGame {
         if (!canRun(gameDir) && !AgvnRenpyPy2.canTry(gameDir)) return false;
         AgvnMemorySaver.applyRenpyLight(activity, gameDir, extras.get(AgvnQuality.EXTRA_QUALITY),
                 "1".equals(extras.get(AgvnMemorySaver.EXTRA_RAM_SHORT)));
-        Intent intent = new Intent(activity, onRenpy7(activity, gameDir) ? AgvnRenpy7Activity.class : AgvnRenpyActivity.class);
+        Intent intent = new Intent(activity, onRenpy7(activity, gameDir) ? AgvnRenpy7Activity.class
+                : AgvnRenpy86.asks(gameDir) ? AgvnRenpy86Gate.class : AgvnRenpyActivity.class);
         if (from.getExtras() != null) intent.putExtras(from.getExtras());
         intent.putExtra(AgvnRenpyActivity.EXTRA_GAME_DIR, gameDir.getPath());
         AgvnRenpyVolume.take(activity, from, extras, intent); // "Đặt lại âm lượng của game", once

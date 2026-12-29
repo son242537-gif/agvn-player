@@ -130,7 +130,7 @@ public final class AgvnKeepAlive {
         start(context, Godot.class, game);
     }
 
-    private static void start(Context context, Class<?> service, String game) {
+    static void start(Context context, Class<?> service, String game) {
         try {
             Intent intent = new Intent(context, service);
             if (game != null && !game.isEmpty()) intent.putExtra(EXTRA_GAME, game);

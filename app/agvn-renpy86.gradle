@@ -1,0 +1,200 @@
+// Copyright (c) 2026 agvn.io — MIT License (see LICENSE).
+//
+// AGVN: Ren'Py 8.6.2, for games made with a later Ren'Py than agvn-renpy.gradle's 8.5.3 (agvn/AgvnRenpy86.java,
+// docs/agvn/engine-rieng.md). Its library and engine are never in the APK: the app downloads them as one part, from
+// this repository's release "thanh-phan-1" (agvn/AgvnParts.java, RENPY86), for the first game that needs them.
+//
+// packRenpy86 makes that part, agvn-downloads/renpy-8.6.2-arm64.zip, for the maintainer to put on the release; no build
+// depends on it. It fetches Ren'Py's own Android build (RAPT) and SDK, checked against scripts/agvn/pins.txt, and copies
+// out of them, running nothing downloaded:
+//   librenpython.so                     Python 3.12, Ren'Py's C modules and SDL 3, built by Ren'Py (names: below)
+//   renpy.py, renpy/, lib/python3.12/   the engine, by the rules of agvn-renpy.gradle
+//   LICENSE.txt                         Ren'Py's license and the list of libraries in librenpython.so
+// The start files (main.py, agvn_*.py) are not in it: the app puts in its own, from assets/agvn/renpy8.zip.
+// It then says the two lines that switch the engine on, in pins.txt (renpy86_part_sha256) and in AgvnParts.RENPY86;
+// AgvnRenpy86Test compares them. From then on a build has what is below, made in build/generated/agvn/renpy86/java:
+//   org/libsd3/app           SDL 3's Java classes, from the RAPT. They have the names of SDL 2's (org.libsdl.app), which
+//                            the app has for its other engines, and one APK cannot hold both: here they are in a
+//                            package of the same length, so that packRenpy86 can write its name into the library, in
+//                            the place of SDL's (SDL finds its classes by these names alone, SDL_android.c JNI_OnLoad)
+//   org/renpy/sdl3,          AGVN's PythonSDLActivity, AgvnRenpyActivity and AgvnRenpyHost on those classes, written
+//   AgvnRenpySdl3*.java      from the ones of src/main/java, which stay the only ones to keep
+// with src/renpy86: the screen AgvnRenpy86Activity, and its lines of the manifest.
+// Applied from build.gradle, which provides agvnPinnedAsset, after agvn-renpy.gradle.
+
+import java.nio.charset.StandardCharsets
+import java.security.MessageDigest
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+
+def renpy86Version = "8.6.2"
+// Bump when the rules below change what goes into the Java classes.
+def renpy86Rules = "1"
+def renpy86Pinned = project.ext.agvnPinnedAsset
+def renpy86EnginePath = project.ext.agvnRenpyEnginePath
+def renpy86Archives = project.ext.agvnRenpyArchives
+def renpy86Rapt = new File(projectDir, "agvn-downloads/renpy-${renpy86Version}-rapt.zip")
+def renpy86Sdk = new File(projectDir, "agvn-downloads/renpy-${renpy86Version}-sdk.zip")
+def renpy86Part = new File(projectDir, "agvn-downloads/renpy-${renpy86Version}-arm64.zip")
+def renpy86Prototype = "rapt/prototype/renpyandroid/src/main/"
+def renpy86Pins = new Properties()
+rootProject.file("scripts/agvn/pins.txt").withInputStream { renpy86Pins.load(it) }
+
+def renpy86Fetch = { File archive, String pin ->
+    renpy86Pinned(archive, pin) { File target ->
+        target.parentFile.mkdirs()
+        new URL("https://www.renpy.org/dl/${renpy86Version}/${target.name}").withInputStream { input ->
+            target.withOutputStream { output -> output << input }
+        }
+    }
+}
+
+def renpy86Bytes = { FileVisitDetails d ->
+    ByteArrayOutputStream data = new ByteArrayOutputStream()
+    d.copyTo(data)
+    return data.toByteArray()
+}
+
+// Every class made below says so first (SDL's license asks that of a changed one).
+def renpy86Made = "// Changed by app/agvn-renpy86.gradle: SDL 3's classes in org.libsd3.app, not org.libsdl.app\n"
+
+// The text with each of the changes made; one that finds nothing to change stops the build.
+def renpy86Rewrite = { String name, String text, Map<String, String> changes ->
+    changes.each { String from, String to ->
+        if (!text.contains(from))
+            throw new GradleException("${name} has changed: \"${from}\" not found (app/agvn-renpy86.gradle)")
+        text = text.replace(from, to)
+    }
+    return text
+}
+
+tasks.register("packRenpy86") {
+    doLast {
+        renpy86Fetch(renpy86Rapt, "renpy86_rapt_sha256")
+        renpy86Fetch(renpy86Sdk, "renpy86_sdk_sha256")
+        Map<String, byte[]> files = new TreeMap<>()
+        renpy86Archives.zipTree(renpy86Rapt).matching {
+            include renpy86Prototype + "jniLibs/arm64-v8a/librenpython.so"
+        }.visit { FileVisitDetails d ->
+            if (d.directory) return
+            // one character for each byte, and back: only the names in it change
+            Map<String, String> names = [:]
+            ["SDLActivity", "SDLInputConnection", "SDLAudioManager", "SDLControllerManager", "HIDDeviceManager"].each {
+                names.put("org/libsdl/app/" + it, "org/libsd3/app/" + it)
+            }
+            String library = renpy86Rewrite(d.name, new String(renpy86Bytes(d), StandardCharsets.ISO_8859_1), names)
+            if (library.contains("org/libsdl/app/")) throw new GradleException("${d.name}: it names more of SDL's classes")
+            files.put(d.name, library.getBytes(StandardCharsets.ISO_8859_1))
+        }
+        String sdkRoot = "renpy-${renpy86Version}-sdk/"
+        renpy86Archives.zipTree(renpy86Sdk).matching {
+            include sdkRoot + "renpy.py", sdkRoot + "LICENSE.txt", sdkRoot + "renpy/**", sdkRoot + "lib/python3.12/**"
+        }.visit { FileVisitDetails d ->
+            if (d.directory) return
+            String path = d.relativePath.pathString.substring(sdkRoot.length())
+            String target = path == "LICENSE.txt" ? path : renpy86EnginePath(path)
+            if (target != null) files.put(target, renpy86Bytes(d))
+        }
+        ["librenpython.so", "LICENSE.txt", "renpy.py", "renpy/bootstrap.pyc", "lib/python3.12/os.pyc"].each {
+            if (!files.containsKey(it))
+                throw new GradleException("Ren'Py ${renpy86Version}: ${it} not found in its archives")
+        }
+        renpy86Part.withOutputStream { stream ->
+            ZipOutputStream zip = new ZipOutputStream(stream)
+            zip.level = 9
+            files.each { String name, byte[] data ->
+                ZipEntry entry = new ZipEntry(name)
+                entry.time = 0L
+                zip.putNextEntry(entry)
+                zip.write(data)
+                zip.closeEntry()
+            }
+            zip.finish()
+        }
+        String sha = MessageDigest.getInstance("SHA-256").digest(renpy86Part.bytes).encodeHex()
+        println("Ren'Py ${renpy86Version}: ${files.size()} files, ${files.values()*.length.sum()} bytes: ${renpy86Part}")
+        println("Once it is on the release \"thanh-phan-1\", these two lines switch it on:")
+        println("  scripts/agvn/pins.txt:            renpy86_part_sha256=${sha}")
+        println("  agvn/AgvnParts.java, RENPY86:     ${renpy86Part.length()}L, \"${sha}\"")
+    }
+}
+
+if (renpy86Pins.getProperty("renpy86_part_sha256") != null) {
+    def renpy86Out = layout.buildDirectory.dir("generated/agvn/renpy86").get().asFile
+    def renpy86Main = new File(projectDir, "src/main/java")
+    def renpy86Agvn = "com/winlator/cmod/agvn/"
+    // The classes written from the app's own: file, its name here, what changes in it
+    def renpy86Own = [
+            ["org/renpy/android/PythonSDLActivity.java", "org/renpy/sdl3/PythonSDLActivity.java", [
+                    "package org.renpy.android;": "package org.renpy.sdl3;",
+                    "org.libsdl.app."           : "org.libsd3.app.",
+                    // the library has this under Ren'Py's own name of the class; it only sets the variable
+                    "public native void nativeSetEnv(String variable, String value);":
+                            "public void nativeSetEnv(String variable, String value) {\n        try {\n" +
+                            "            android.system.Os.setenv(variable, value, true);\n" +
+                            "        } catch (android.system.ErrnoException e) {\n" +
+                            "            throw new IllegalStateException(e);\n        }\n    }"]],
+            [renpy86Agvn + "AgvnRenpyActivity.java", renpy86Agvn + "AgvnRenpySdl3Activity.java", [
+                    "org.renpy.android.": "org.renpy.sdl3.",
+                    "AgvnRenpyActivity" : "AgvnRenpySdl3Activity",
+                    "AgvnRenpyHost"     : "AgvnRenpySdl3Host"]],
+            [renpy86Agvn + "AgvnRenpyHost.java", renpy86Agvn + "AgvnRenpySdl3Host.java", [
+                    "org.libsdl.app."   : "org.libsd3.app.",
+                    "AgvnRenpyActivity" : "AgvnRenpySdl3Activity",
+                    "AgvnRenpyHost"     : "AgvnRenpySdl3Host",
+                    // SDL 3 is told what is typed, too: text
+                    "showTextInput(0, 0, 1, 1)":
+                            "showTextInput(android.text.InputType.TYPE_CLASS_TEXT, 0, 0, 1, 1)"]]]
+
+    tasks.register("prepareRenpy86") {
+        dependsOn "prepareRenpy"
+        doLast {
+            renpy86Fetch(renpy86Rapt, "renpy86_rapt_sha256")
+            MessageDigest sources = MessageDigest.getInstance("SHA-256")
+            renpy86Own.each { own -> sources.update(new File(renpy86Main, own[0]).bytes) }
+            String stamp = "rapt=${renpy86Pins.getProperty("renpy86_rapt_sha256")} rules=${renpy86Rules} " +
+                    "sources=${sources.digest().encodeHex()}"
+            File stampFile = new File(renpy86Out, "stamp.txt")
+            if (stampFile.isFile() && stampFile.text == stamp) return
+            renpy86Out.deleteDir()
+            String jnius = null
+            renpy86Archives.zipTree(renpy86Rapt).matching {
+                include renpy86Prototype + "java/org/libsdl/app/*.java"
+                include renpy86Prototype + "java/org/jnius/NativeInvocationHandler.java"
+            }.visit { FileVisitDetails d ->
+                if (d.directory) return
+                String text = new String(renpy86Bytes(d), StandardCharsets.UTF_8)
+                if (d.name == "NativeInvocationHandler.java") {
+                    jnius = text
+                    return
+                }
+                File target = new File(renpy86Out, "java/org/libsd3/app/" + d.name)
+                target.parentFile.mkdirs()
+                text = renpy86Made + renpy86Rewrite(d.name, text, ["org.libsdl.app": "org.libsd3.app"])
+                target.setText(text, "UTF-8")
+            }
+            if (!new File(renpy86Out, "java/org/libsd3/app/SDLActivity.java").isFile())
+                throw new GradleException("Ren'Py ${renpy86Version} RAPT: the SDL classes not found")
+            // pyjnius's one class is the app's already, for Ren'Py 8.5.3
+            File had = new File(renpy86Out, "../renpy/java/org/jnius/NativeInvocationHandler.java")
+            if (jnius?.normalize() != had.getText("UTF-8").normalize())
+                throw new GradleException("Ren'Py ${renpy86Version} RAPT: NativeInvocationHandler.java is not 8.5.3's")
+            renpy86Own.each { own ->
+                File target = new File(renpy86Out, "java/" + own[1])
+                target.parentFile.mkdirs()
+                String text = new File(renpy86Main, own[0]).getText("UTF-8")
+                target.setText(renpy86Made + renpy86Rewrite(own[0], text, own[2]), "UTF-8")
+            }
+            stampFile.text = stamp
+            println("Ren'Py ${renpy86Version}: SDL 3's classes, and the app's on them")
+        }
+    }
+
+    android.sourceSets {
+        main.java.srcDirs(new File(renpy86Out, "java"), 'src/renpy86/java')
+        // src/main has the app's manifest; a build type adds one more
+        debug.manifest.srcFile 'src/renpy86/AndroidManifest.xml'
+        release.manifest.srcFile 'src/renpy86/AndroidManifest.xml'
+    }
+    preBuild.dependsOn("prepareRenpy86")
+}

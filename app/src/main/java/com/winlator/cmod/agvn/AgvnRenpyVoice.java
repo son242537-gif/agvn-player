@@ -8,8 +8,6 @@ import android.widget.Toast;
 
 import com.winlator.cmod.R;
 
-import org.renpy.android.PythonSDLActivity;
-
 import java.util.Locale;
 
 /**
@@ -21,20 +19,28 @@ import java.util.Locale;
  * service starts with the first text read, not with every game.
  */
 public final class AgvnRenpyVoice {
+    /** The game's screen ({@link AgvnRenpyActivity}), set as its engine starts. */
+    static Activity screen;
     private static TextToSpeech speech;
     /** {@link #failed}: the phone's speech service did not start; asked again at the next text. */
     private static boolean ready, failed, told;
     /** The text to read, until it is; the translation it comes from; the last text's language; the voice set now. */
     private static String waiting, translation, language, voice;
+    /** How fast the text is to be read, and how fast the last one was: 1 is the speed set on the phone. */
+    private static float speed, spoken = 1;
 
     private AgvnRenpyVoice() {}
 
-    /** Reads {@code text} instead of what is being read; {@code code}: the game's translation ("vi"), "" for none. */
-    public static synchronized void speak(String text, String code) {
-        Activity activity = PythonSDLActivity.mActivity;
+    /**
+     * Reads {@code text} instead of what is being read; {@code code}: the game's translation ("vi"), "" for none;
+     * {@code rate}: the speed picked in Ren'Py 8.6's own screen, 1 for the phone's.
+     */
+    public static synchronized void speak(String text, String code, float rate) {
+        Activity activity = screen;
         if (activity == null) return;
         waiting = text;
         translation = code != null ? code : "";
+        speed = rate;
         if (speech == null || failed) {
             failed = false;
             speech = new TextToSpeech(activity.getApplicationContext(), status -> started(activity, status == TextToSpeech.SUCCESS));
@@ -46,6 +52,11 @@ public final class AgvnRenpyVoice {
     public static synchronized void stop() {
         waiting = null;
         if (ready) speech.stop();
+    }
+
+    /** True while a text is read: Ren'Py 8.6 waits for its end before the game goes on by itself. */
+    public static synchronized boolean speaking() {
+        return ready && speech.isSpeaking();
     }
 
     /** The phone's speech service is up, or there is none. */
@@ -66,6 +77,7 @@ public final class AgvnRenpyVoice {
             Log.i("AGVN", "reading aloud: " + language + (has ? "" : ", no voice for it on this phone"));
             if (!has) noVoice(activity, language);
         }
+        if (speed != spoken) speech.setSpeechRate(spoken = speed); // else the speed set on the phone stays
         speech.speak(waiting, TextToSpeech.QUEUE_FLUSH, null, "agvn");
         waiting = null;
     }

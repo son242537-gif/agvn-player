@@ -61,8 +61,8 @@ class Aloud(WithEngine):
     def setUp(self):
         WithEngine.setUp(self)
         self.said = []
-        app = types.SimpleNamespace(speak=lambda text, code: self.said.append((text, code)),
-                                    stop=lambda: self.said.append("stop"))
+        app = types.SimpleNamespace(speak=lambda text, code, speed: self.said.append((text, code, speed)),
+                                    stop=lambda: self.said.append("stop"), speaking=lambda: self.said == ["reading"])
         jnius = types.ModuleType("jnius")
         jnius.autoclass = {"com.winlator.cmod.agvn.AgvnRenpyVoice": app}.__getitem__
         saved = sys.modules.get("jnius")
@@ -76,14 +76,23 @@ class Aloud(WithEngine):
         self.voice.speak(u"Xin chào.")
         self.renpy.game.preferences.language = "klingon"
         self.voice.speak(u"nuqneH")
-        self.assertEqual([(u"Hello.", ""), (u"Xin chào.", "vi"), (u"nuqneH", "")], self.said)
+        self.assertEqual([(u"Hello.", "", 1.0), (u"Xin chào.", "vi", 1.0), (u"nuqneH", "", 1.0)], self.said)
+
+    def test_what_renpy_8_6_asks_of_its_speaker(self):
+        self.renpy.game.preferences.tts_speed = 1.5
+        self.voice.speak(u"Hello.")
+        self.assertEqual([(u"Hello.", "", 1.5)], self.said)
+        self.assertFalse(self.voice.is_speaking(), "asked while text goes on by itself, reading aloud or not")
+        self.said[:] = ["reading"]
+        self.assertTrue(self.voice.is_speaking())
+        self.assertEqual([], self.voice.get_tts_voices(), "the voice follows the text: nothing to pick")
 
     def test_renpys_english_words_are_not_read(self):
         self.voice.speak(u"Self-voicing enabled. Xin chào.")
         self.voice.speak(u"Self-voicing enabled. ")
         self.voice.speak(u"Self-voicing disabled.")
         self.voice.stop()
-        self.assertEqual([(u"Xin chào.", ""), "stop", "stop", "stop"], self.said)
+        self.assertEqual([(u"Xin chào.", "", 1.0), "stop", "stop", "stop"], self.said)
 
 
 class InRenpysPlace(WithEngine):

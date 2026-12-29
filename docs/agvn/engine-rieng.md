@@ -162,8 +162,8 @@ Anh Sơn quyết định ngày 02/10/2026:
     - Game đã đặt Chạy nhẹ từ trước tự sang Windows ở lần mở tiếp theo, câu giải thích hiện một lần.
     - Bản không có `.exe` vẫn thêm được; hộp "Game chưa mở được" nói lý do.
     - Đã thử trên PC với gói do chính Ren'Py 8.6.2 dựng (có `.rpy`, bỏ `.rpy`, script trong `.rpa`), mở bằng 8.5.3.
-    - Khi app có Ren'Py 8.6: đổi `AgvnRenpyNewer.NEWEST` cùng `renpyVersion` (`AgvnRenpyNewerTest` nhắc). Các game đó
-      tự về Chạy nhẹ ở lần mở sau.
+    - Khi phần Ren'Py 8.6.2 được bật (mục dưới), các game đó tự về Chạy nhẹ ở lần mở sau. Game của bản mới hơn nữa
+      (8.7) vẫn theo cách trên.
   - **Save:** nằm trong `game/saves` của thư mục game, đúng chỗ bản PC và "Chạy bằng Windows" dùng. Đổi cách chạy vẫn
     còn save, và xuất/nhập save ở menu ⋮ dùng được như cũ.
   - **Nhật ký:** `log.txt`, `traceback.txt` ở `AGVN-Player/renpy/<tên thư mục game>/`; logcat thẻ `python`.
@@ -212,6 +212,48 @@ Anh Sơn quyết định ngày 02/10/2026:
      - "Cài đặt khác (tiếng Anh)": màn của Ren'Py mở ra, đóng được bằng nút "Return" của nó;
      - thoát game rồi mở lại: cỡ chữ, phông, ngôn ngữ, giọng đọc còn nguyên. "Trả chữ về như cũ": chữ như bản gốc.
   11. Một game đã chơi từ trước bằng tiếng Anh, có bản dịch tiếng Việt: mở lên vẫn là tiếng Anh.
+
+### Ren'Py 8.6.2, phần tải khi cần (29/12/2026, chưa bật)
+
+Mã đã xong và nằm sẵn trong app, nhưng chưa chạy tới lúc nào phần tải chưa lên Releases: khi đó mọi game chạy như trước.
+
+- **Game nào** (`AgvnRenpy86`, `AgvnRenpy86Gate`), theo `game/script_version.txt`:
+  - Dưới 8.6: vẫn Ren'Py 8.5.3 trong APK, không hỏi gì.
+  - Từ 8.6: Ren'Py 8.6.2. Lần đầu app hỏi tải khoảng 26 MB, giải nén ra khoảng 60 MB, như Proton 11.
+  - Từ 8.6 mà kèm đủ `.rpy`, lần chơi gần nhất trên 8.5.3 không lỗi: ở lại 8.5.3, không hỏi tải.
+  - "Để sau", tải hỏng hoặc máy không có OpenGL ES 3.0 (Ren'Py 8.6 bắt buộc): như khi chưa có phần này, tức là 8.5.3
+    nếu đọc được, không thì Windows. App nhớ Windows cho game đó và nói chỗ quay lại ("Cách chạy").
+- **Phần tải `renpy-8.6.2-arm64.zip`** (`app/agvn-renpy86.gradle`, task `packRenpy86`): `librenpython.so` trong RAPT
+  8.6.2, engine và `lib/python3.12/` trong SDK, `LICENSE.txt`. `main.py` và `agvn_*.py` không nằm trong đó: app lấy từ
+  `renpy8.zip` của APK, nên bản cập nhật app sửa chúng cho cả hai Ren'Py.
+- **SDL 3:** Ren'Py 8.6 dùng SDL 3, mã Java trùng tên với SDL 2 (`org.libsdl.app`) mà các engine khác của app đang
+  dùng. Hai bộ không nằm chung một APK được, nên bộ của SDL 3 đổi sang gói `org.libsd3.app`. Tên mới dài bằng tên cũ:
+  `packRenpy86` ghi thẳng nó vào năm chỗ `librenpython.so` tìm lớp Java. Mã Python của Ren'Py gọi các lớp đó theo tên
+  cũ, `agvn_sdl3.py` đổi hộ.
+  - `AgvnRenpyActivity`, `AgvnRenpyHost`, `PythonSDLActivity` cho SDL 3 được viết ra lúc dựng từ chính ba tệp đang
+    dùng, nên chỉ phải giữ một bản. Chúng và phần khai báo màn chơi (`app/src/renpy86`) chỉ vào APK khi phần tải đã bật.
+- **Những chỗ app gắn vào Ren'Py**, đã đối chiếu với mã 8.6.2:
+  - `.rpyc` (`agvn_rpyc.py`): 8.6.2 dùng dấu `_2026-08-05`, và nhận cả `.rpyc` của 8.5.3 trở về trước.
+  - Giọng đọc (`agvn_reading.py`): 8.6 đưa thêm tốc độ đọc và hỏi máy đã đọc xong chưa.
+  - Live2D: 8.6 báo thiếu thư viện bằng lỗi thay vì trả về False; câu giải thích của app vẫn hiện.
+- **Đã thử trên PC** (bản Windows trong SDK, `scripts/agvn/renpy/test-main-sdk.py`), trên cả 8.5.3 và 8.6.2: `main.py`
+  chạy hết mã init với game thường, toàn màn hình, Live2D và đọc thoại; script do 8.3.4 và 8.5.3 biên dịch (có và không
+  có `.rpy`) chạy trên 8.6.2; save của hai bản đó mở được. Phần Android chưa chạy lần nào.
+- **Các bước bật** (anh Sơn):
+  1. `.\gradlew :app:packRenpy86`: tải RAPT và SDK 8.6.2 từ renpy.org, kiểm theo `pins.txt`, làm ra
+     `app\agvn-downloads\renpy-8.6.2-arm64.zip`, in ra dung lượng và SHA-256.
+  2. `gh release upload thanh-phan-1 app\agvn-downloads\renpy-8.6.2-arm64.zip --repo son242537-gif/agvn-player`
+  3. Chép hai dòng vừa in vào `scripts/agvn/pins.txt` và `AgvnParts.RENPY86`. `AgvnRenpy86Test` so hai chỗ.
+  4. Dựng bản thử, thử máy theo mục dưới. Script phát hành dừng nếu `thanh-phan-1` chưa có tệp.
+- **Thử máy:**
+  1. Game dựng bằng Ren'Py 8.6.2, bỏ `.rpy`: "Cách chạy: Chạy nhẹ"; bấm Chơi, app hỏi tải "Ren'Py 8.6.2". Bấm "Tải":
+     tải, chuẩn bị, vào game. Mở lại: không hỏi nữa. `log.txt` ghi `Ren'Py 8.6.2`.
+  2. Trong game đó: có tiếng và nhạc, bàn phím hiện khi nhập tên, "Chữ và giọng đọc", nút Quay lại, thoát và chơi tiếp
+     bằng save, "Chạy bằng Windows" thấy save đó.
+  3. Cũng game đó, cài mới, bấm "Để sau": vào Windows, có dòng chỉ "Cách chạy"; mở lại không hỏi; đổi về "Chạy nhẹ" thì
+     hỏi tải lại.
+  4. Game 8.6.2 kèm đủ `.rpy` đã chơi được trên 8.5.3 ở bản app trước: mở lên không hỏi gì, `log.txt` vẫn ghi 8.5.3.
+  5. Game 8.3 và 8.5 có save cũ: mở như trước, `log.txt` ghi 8.5.3.
 
   Nhật ký khi lỗi: `adb logcat -s python AGVN SDL`.
 
@@ -1102,8 +1144,8 @@ tới menu chính.
 - **Test:**
   - `python3 scripts/agvn/renpy/test-main.py`: bản `renpy` giả giờ có bước sao lưu và khôi phục như Ren'Py
     (`Backup`, `name_blacklist`). Với `main.py` của 0.1.56, bộ kiểm báo lỗi.
-  - `python3 scripts/agvn/renpy/test-main-sdk.py <thư mục SDK>`: chạy `main.py` trên Ren'Py 8.5.3 bản Linux (từ SDK đã
-    ghim), lệnh `lint`, với ba game nhỏ.
+  - `python3 scripts/agvn/renpy/test-main-sdk.py <thư mục SDK>`: chạy `main.py` trên Ren'Py của SDK đó (từ 29/12/2026
+    cả bản Windows, và cả 8.6.2), lệnh `lint`, với các game nhỏ.
     - Game thường: chạy hết mã init.
     - Game thường khi bật "Toàn màn hình cho mọi game": cũng vậy, và `config.adjust_view_size` là của app.
     - Game có `Live2D(…)` lúc init: `has_live2d()` là False, mô hình bị từ chối kèm câu tiếng Việt.

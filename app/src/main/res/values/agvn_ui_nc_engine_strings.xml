@@ -14,6 +14,7 @@
     <string name="agvn_nc_light_fail_logs">Nếu vẫn chưa được, hãy bấm \"Gửi nhật ký cho AGVN\" để được giúp.</string>
     <string name="agvn_nc_light_fail_raw">Lỗi gốc của game: %1$s</string>
     <string name="agvn_nc_renpy_newer">Game được làm bằng bản công cụ mới mà Chạy nhẹ chưa hỗ trợ, nên app chạy game bằng Windows.</string>
+    <string name="agvn_nc_renpy_part_later">App chạy game này bằng Windows. Muốn tải phần cần cho Chạy nhẹ: Thư viện → giữ vào game → \"Cách chạy\".</string>
     <string name="agvn_nc_films_skipped">Game này có phim. Chạy nhẹ chưa chiếu được phim nên sẽ bỏ qua các đoạn đó, phần còn lại vẫn chơi được.</string>
     <string name="agvn_nc_films_windows">Chạy bằng Windows có thể xem được phim, nhưng nặng và nóng máy hơn.\n\nMuốn đổi sau này: Thư viện → giữ vào game → \"Cách chạy\".</string>
     <string name="agvn_nc_films_light">Chạy nhẹ</string>

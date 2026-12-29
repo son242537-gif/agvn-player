@@ -57,6 +57,10 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - Ren'Py 7.8.7 ("Chạy nhẹ" cho game Ren'Py 6 và 7, từ 02/12/2026): MIT, cùng nguồn và cùng bộ thư viện như trên, với
     Python 2.7.18 (PSF). `librenpython7.so` là tệp `librenpython.so` trong gói RAPT 7.8.7 chính thức, chỉ đổi tên tệp.
     `LICENSE.txt` của bản 7.8.7 cũng được hiện nguyên văn ở màn giấy phép, dưới dòng "Ren'Py 7.8.7 (Python 2.7)".
+  - Ren'Py 8.6.2 (phần tải khi cần, cho game làm bằng Ren'Py 8.6; chưa phát hành): MIT, cùng nguồn và cùng bộ thư viện như
+    8.5.3, với SDL3 (zlib) thay SDL2. `librenpython.so` lấy trong gói RAPT 8.6.2 chính thức, **có sửa**: tên gói của năm
+    lớp Java SDL ghi trong đó, `org/libsdl/app` thành `org/libsd3/app`; mã Java SDL3 trong RAPT đổi tên gói theo
+    (`app/agvn-renpy86.gradle`). `LICENSE.txt` của bản này nằm trong phần tải, và hiện ở màn giấy phép khi đã tải.
   - Godot Engine 4.7.2 ("Chạy nhẹ" cho game Godot 4): MIT. Phần Java là thư viện Android của chính Godot
     (`org.godotengine:godot`); `libgodot_android.so` được AGVN dựng lại từ mã nguồn chính thức (`disable_path_overrides=no`,
     thêm các bản vá trong `scripts/agvn/godot/patches`) và chứa thêm FreeType, HarfBuzz, ICU, mbedTLS, Swappy (Apache 2.0)

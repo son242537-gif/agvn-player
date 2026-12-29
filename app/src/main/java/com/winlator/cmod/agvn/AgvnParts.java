@@ -64,7 +64,13 @@ final class AgvnParts {
      */
     static final Part MONO = new Part("Wine Mono " + AgvnWineMono.VERSION, AgvnWineMono.ASSET, 43_896_120L,
             "32eff652b96390f04fb52ee695fc3a6d197b1bb616ed2df7e25119fe5700c950", true);
-    static final Part[] ALL = {PROTON10, PROTON11, MONO};
+    /**
+     * Never bundled either: Ren'Py 8.6.2, for games made with a later Ren'Py than the APK's ({@link AgvnRenpy86}).
+     * Size 0 and no SHA-256 while it is not published, as in pins.txt (renpy86_part_sha256); app/agvn-renpy86.gradle
+     * makes the file and says both.
+     */
+    static final Part RENPY86 = new Part("Ren'Py 8.6.2", "agvn/renpy-8.6.2-arm64.zip", 0L, "", false);
+    static final Part[] ALL = {PROTON10, PROTON11, MONO, RENPY86};
     /** A download not gone on with for this long gives its room back. */
     static final long STALE_MS = 7L * 24 * 60 * 60 * 1000;
 

@@ -149,6 +149,7 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         readingFile().delete(); // asked for the game before, which closed first
         nativeSetEnv("AGVN_RENPY_READING", readingFile().getPath());
         nativeSetEnv("AGVN_RENPY_LANGUAGE", AgvnLanguage.textLanguage(this));
+        AgvnRenpyVoice.screen = this;
         Log.i(TAG, "Ren'Py game " + gameDir + ", logs in " + publicDir);
     }
 
@@ -251,7 +252,8 @@ public class AgvnRenpyActivity extends PythonSDLActivity {
         // the dialog offers the fixes: nothing for the doctor to ask again
         AgvnLightSession.shown(this, error != null ? error : "Ren'Py stopped before its first screen");
         Runnable windows = AgvnHtmlGame.hasWindowsExe(this) ? this::switchToWindows : null;
-        AgvnLightFailure.Reason why = AgvnRenpyNewer.tooNew(gameDir) ? AgvnLightFailure.Reason.NEWER // no Windows copy here
+        int[] own = engine() == AgvnRenpy86.ENGINE ? AgvnRenpy86.NEWEST : AgvnRenpyNewer.NEWEST; // the Ren'Py that stopped
+        AgvnLightFailure.Reason why = AgvnRenpyNewer.tooNew(gameDir, own) ? AgvnLightFailure.Reason.NEWER // no Windows copy here
                 : AgvnLightFailure.reason(error);
         runOnUiThread(() -> AgvnLightFailure.ask(this, why, error != null ? error : "", gameDir, windows, this::end));
     }

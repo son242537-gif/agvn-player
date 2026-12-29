@@ -14,6 +14,7 @@
     <string name="agvn_nc_light_fail_logs">Kung hindi pa rin gumana, pindutin ang \"Ipadala ang logs sa AGVN\" para matulungan ka.</string>
     <string name="agvn_nc_light_fail_raw">Ang mismong error ng game: %1$s</string>
     <string name="agvn_nc_renpy_newer">Ginawa ang game gamit ang bagong bersyon ng tool na hindi pa suportado ng Magaang Takbo, kaya sa Windows ito pinapatakbo ng app.</string>
+    <string name="agvn_nc_renpy_part_later">Sa Windows pinapatakbo ng app ang game na ito. Para i-download ang bahaging kailangan ng Magaang Takbo: Library → pindutin nang matagal ang game → \"Paraan ng pagtakbo\".</string>
     <string name="agvn_nc_films_skipped">May mga video ang game na ito. Hindi pa kayang i-play ng Magaang Takbo ang video, kaya nilalaktawan ang mga iyon. Malalaro pa rin ang natitirang bahagi.</string>
     <string name="agvn_nc_films_windows">Sa Windows, posibleng ma-play ang mga video, pero mas mabigat ito at mas umiinit ang phone.\n\nPara palitan ito mamaya: Library → pindutin nang matagal ang game → \"Paraan ng pagtakbo\".</string>
     <string name="agvn_nc_films_light">Magaang Takbo</string>

@@ -48,10 +48,22 @@ class Voice(object):
         # "indonesian" is "id": letters do not tell the languages of the Latin alphabet apart, the translation does
         chosen = renpy.game.preferences.language
         codes = [code for code, name in renpy.translation.locales.items() if name == chosen]
-        self.app.speak(s, min(codes, key=len) if codes else "")
+        # Ren'Py 8.6 has a speed of its own, in its own screen
+        speed = getattr(renpy.game.preferences, "tts_speed", 1.0)
+        self.app.speak(s, min(codes, key=len) if codes else "", speed)
 
     def stop(self):
         self.app.stop()
+
+    def is_speaking(self):
+        """Ren'Py 8.6 asks this while text goes on by itself, reading aloud or not."""
+
+        return self.app.speaking()
+
+    def get_tts_voices(self):
+        """The voices Ren'Py 8.6 lists in its own screen: none, the voice follows the text."""
+
+        return []
 
 
 def dejavusans(font):

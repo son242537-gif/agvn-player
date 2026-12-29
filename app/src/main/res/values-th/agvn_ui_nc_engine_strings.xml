@@ -14,6 +14,7 @@
     <string name="agvn_nc_light_fail_logs">ถ้ายังไม่ได้ กด \"ส่งล็อกให้ AGVN\" เพื่อขอความช่วยเหลือ</string>
     <string name="agvn_nc_light_fail_raw">ข้อผิดพลาดเดิมของเกม: %1$s</string>
     <string name="agvn_nc_renpy_newer">เกมนี้สร้างด้วยเครื่องมือเวอร์ชันใหม่ที่โหมดเบายังไม่รองรับ แอปจึงรันเกมด้วย Windows</string>
+    <string name="agvn_nc_renpy_part_later">แอปรันเกมนี้ด้วย Windows ถ้าจะดาวน์โหลดส่วนที่โหมดเบาต้องใช้: คลัง → กดค้างที่เกม → \"วิธีรัน\"</string>
     <string name="agvn_nc_films_skipped">เกมนี้มีวิดีโอ โหมดเบายังเล่นวิดีโอไม่ได้ จึงข้ามช่วงนั้นไป ส่วนที่เหลือยังเล่นได้</string>
     <string name="agvn_nc_films_windows">ถ้ารันด้วย Windows อาจดูวิดีโอได้ แต่หนักกว่าและเครื่องร้อนกว่า\n\nถ้าจะเปลี่ยนภายหลัง: คลัง → กดค้างที่เกม → \"วิธีรัน\"</string>
     <string name="agvn_nc_films_light">โหมดเบา</string>

@@ -43,6 +43,7 @@ Bỏ hai tệp này khỏi APK thì APK và mỗi lần cập nhật nhẹ đi 1
     bấm lại thì app hỏi tải lại.
   - Wine Mono: game vẫn mở, và báo thiếu .NET như khi chưa cài. Lần mở sau app hỏi lại, vì game .NET không chạy được
     khi thiếu nó.
+  - Ren'Py 8.6.2: game chạy bằng Ren'Py có sẵn trong app nếu bản đó đọc được, không thì bằng Windows, và không hỏi lại.
 - **Tệp tải dở** không ai tải tiếp trong 7 ngày thì app xóa lúc khởi động, trả chỗ cho máy.
 
 Tám điểm trên do một lượt soát mã độc lập ngày 03/12/2026 tìm ra trước khi bật công tắc (bản đầu tải xong mới báo
@@ -53,6 +54,10 @@ hết chỗ, hỏi tải lại mãi sau "Để sau", và tải lặp vô hạn k
 
 **Từ 02/12/2026 có thêm Proton 11**, một thành phần không bao giờ gói trong APK ([`proton-11.md`](./proton-11.md)).
 Lệnh trong tệp đó tạo `thanh-phan-1` với cả ba tệp; chạy lệnh đó thì bỏ qua bước 1 dưới đây.
+
+**Từ 29/12/2026 có thêm Ren'Py 8.6.2** (khoảng 26 MB, giải nén ra khoảng 60 MB), cũng không bao giờ gói trong APK. Mã đã
+có sẵn, phần tải **chưa lên** Releases nên app chưa hỏi tải nó: các bước bật ở [`engine-rieng.md`](./engine-rieng.md),
+mục "Ren'Py 8.6.2, phần tải khi cần".
 
 1. **Đưa hai tệp lên Releases, một lần.** Sau một lần dựng bản trên PC, hai tệp đã nằm trong thư mục mã nguồn:
 
