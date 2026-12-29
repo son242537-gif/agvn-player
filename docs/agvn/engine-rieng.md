@@ -970,6 +970,24 @@ game đã hiện câu thoại đầu tiên, nên game không nói được câu 
   4. "Xoay dọc" cùng khung đọc: khung nằm ngay dưới hình game. Xoay lại màn ngang: khung về phía trên.
   5. Tắt bằng "✕", đóng rồi mở lại game: khung vẫn tắt. Bật lại, đóng, mở: khung có từ câu đầu tiên.
 
+## WOLF RPG bằng wolf-web (29/12/2026, đang tắt)
+
+Game WOLF RPG Editor 2.x và 3.x có thể chạy ở "Chạy nhẹ" bằng wolf-web 0.9.5 (MPL 2.0), một engine viết lại bằng WebAssembly, trong
+cùng WebView với game HTML. Windows vẫn là cách chạy mặc định: người chơi tự đổi ở "Cách chạy", app và "Tự sửa lỗi" không bao giờ tự
+đổi. Engine là thành phần tải khi cần; `AgvnWolfWeb.PART` còn dung lượng 0 thì không gì đổi. Các bước bật:
+[`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md).
+
+- **Nhận game** (`AgvnWolfGame`): engine WOLF RPG, có `Data` hoặc `Data.wolf` cạnh exe.
+- **Chạy:** trang `assets/agvn/wolf.html`. Engine xin danh sách tệp của game, rồi đọc từng đoạn khi cần (mỗi lần tối đa 4 MB), nên tệp
+  `.wolf` lớn không bị đọc cả vào RAM. Mọi câu trả lời kèm `Document-Isolation-Policy`, điều kiện để có bộ nhớ chung giữa các luồng.
+- **Phím:** bộ phím RPG. Nút chuột trên màn hình được đổi thành con trỏ mà engine nghe được.
+- **Save** (`AgvnWolfSaves`): engine giao save trong vòng một giây sau khi game lưu, app ghi thành tệp ở `Save/agvn-chay-nhe` trong thư mục
+  game. Có trong "Xuất save" và bản sao của app. Save của Windows không bị ghi đè và không mang sang; "Cách chạy" nói rõ điều đó.
+- **Nhạc MIDI:** bộ tiếng của app, hoặc bộ tiếng lớn mà người chơi đã tải.
+- **Giới hạn của wolf-web 0.9.5:** bỏ qua phim WMV; tài liệu không nhắc tới bảng mã 1258, nên bản Việt hoá game 2.x có thể sai chữ.
+- **Đã thử trên máy tính:** trang chạy trong trình duyệt thật với một engine giả (`wolf_cases.js`): bộ nhớ chung, đọc tệp, phím, save.
+  **Chưa thử với engine thật.**
+
 ## Game Flash bằng Ruffle (29/12/2026, đang tắt)
 
 Game là tệp `.swf` chạy ở "Chạy nhẹ" bằng Ruffle 0.8.0, gói web tự đặt của dự án đó, trong cùng WebView với game HTML. Ruffle

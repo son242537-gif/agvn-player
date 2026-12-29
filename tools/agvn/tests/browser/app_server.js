@@ -1,13 +1,13 @@
 /* A page game answered as "Chạy nhẹ" answers its WebView, over http on this computer. Copyright (c) 2026 agvn.io -
  * MIT License. The rules of AgvnHtmlActivity.intercept, AgvnHtmlFiles, AgvnHtmlStandIn, AgvnHtmlWrongKey, AgvnHtmlPages
- * AgvnHtmlFs and AgvnFlashGame (its Ruffle is the game's own folder ruffle/) for a game in a folder, written again here, in page_text.js what the app does to a page's text, and in
- * file_list.js AgvnHtmlStamp: a rule changed there is changed here too. Types, pairs of formats, headers and the list of
+ * AgvnHtmlFs and AgvnFlashGame (its Ruffle is the game's own folder ruffle/) for a game in a folder, written again here, in
+ * page_text.js what the app does to a page's text, in wolf_server.js AgvnWolfGame, and in file_list.js AgvnHtmlStamp: a rule changed there is changed here too. Types, pairs of formats, headers and the list of
  * scripts are read from the Java, so they cannot differ. Not here: a game packed in app.asar, and requests to other
  * hosts (AgvnHtmlOutside).
  * A game by hand, in any browser: node tools/agvn/tests/browser/app_server.js <folder of its page> [port] */
 const fs = require('fs'), http = require('http'), path = require('path');
 const { crc32 } = require('./samples.js'), { charsetOf, screenWide, withCompat } = require('./page_text.js');
-const { listFor } = require('./file_list.js');
+const { listFor } = require('./file_list.js'), wolf = require('./wolf_server.js');
 const MAIN = path.join(__dirname, '..', '..', '..', '..', 'app', 'src', 'main');
 const asset = name => fs.readFileSync(path.join(MAIN, 'assets', name), 'utf8');
 
@@ -57,6 +57,8 @@ const onLoaded = () => [asset('agvn/html-keyboard.js'), frame(), constant('AgvnH
 function game(root, { entry = 'index.html', without = [] } = {}) {
   const movie = walk(root, entry) ? null : fs.readdirSync(root).find(n => ends(n, '.swf'));
   if (movie) entry = FLASH;
+  const wolfGame = !movie && !walk(root, entry) && walk(root, 'Game.exe');
+  if (wolfGame) entry = wolf.PAGE;
   const resolve = p => (p = decode(p), (!p || p.endsWith('/')) && walk(root, p + '/index.html') || walk(root, p));
   const text = p => resolve(p) ? fs.readFileSync(resolve(p), 'utf8') : '';
   const rpg = !!(resolve('/js/rpg_core.js') || resolve('/js/rmmz_core.js'));
@@ -151,6 +153,9 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
       const part = walk(root, 'ruffle/' + decode(p.slice(RUFFLE.length)));
       return part ? answer(200, mimeType(part), fs.readFileSync(part)) : answer(403, 'text/plain', '');
     }
+    const own = wolfGame && wolf.answer(root, p, { walk, mimeType,
+      page: () => withCompat(Buffer.from(asset('agvn/wolf.html')), 'UTF-8', COMPAT) });
+    if (own) return own;
     if (p.startsWith(FS)) return fsAnswer(p);
     const file = fileFor(p), name = decode(p).split('/').pop();
     if (method === 'HEAD') return file && !shortSound(p, file) || plainFor(p, file) ? answer(200, mimeType(p)) : answer(404, 'text/plain');
@@ -175,7 +180,7 @@ function start(root, options, port = 0) {
     if (p === '/favicon.ico') return res.writeHead(404).end(); // the browser's own question, which WebView does not ask
     const a = g.intercept(req.method, p, req.headers), from = /^bytes=(\d+)-$/.exec(req.headers.range);
     asked.push(req.method + ' ' + decode(p) + ' ' + a.status);
-    res.writeHead(a.status, { ...HEADERS, 'Content-Type': a.type + (a.charset ? '; charset=' + a.charset : '') });
+    res.writeHead(a.status, { ...HEADERS, ...a.headers, 'Content-Type': a.type + (a.charset ? '; charset=' + a.charset : '') });
     if (req.method === 'HEAD') res.end();
     else res.end(from && req.headers['sec-fetch-dest'] === 'empty' ? a.body.subarray(+from[1]) : a.body); // WebView skips, still 200
   });

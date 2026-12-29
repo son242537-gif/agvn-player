@@ -115,14 +115,6 @@ final class AgvnFlashGame {
     static WebResourceResponse serve(String path, String page, File ruffle) {
         if (path == null) return null;
         if (path.equals("/" + PAGE)) return AgvnHtmlResponse.text("text/html", page.getBytes(StandardCharsets.UTF_8), true);
-        if (!path.startsWith(RUFFLE)) return null;
-        File file = AgvnHtmlFiles.resolve(ruffle, path.substring(RUFFLE.length() - 1));
-        if (file == null) return AgvnHtmlFiles.blocked();
-        String mime = AgvnHtmlFiles.mimeType(file.getName());
-        try {
-            return AgvnHtmlResponse.file(mime, AgvnHtmlFiles.isText(mime) ? "UTF-8" : null, new FileInputStream(file));
-        } catch (IOException e) {
-            return AgvnHtmlFiles.blocked();
-        }
+        return path.startsWith(RUFFLE) ? AgvnWebPart.serve(ruffle, path.substring(RUFFLE.length() - 1)) : null;
     }
 }

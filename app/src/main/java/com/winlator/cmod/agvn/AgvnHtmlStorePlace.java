@@ -20,11 +20,12 @@ final class AgvnHtmlStorePlace {
 
     private AgvnHtmlStorePlace() {}
 
-    /** The first page of {@code s}'s game, or null: no page game, or an RPG Maker one, which has a save folder. */
+    /** The first page of {@code s}'s game, or null: no page game, or one with a save folder, RPG Maker's or WOLF RPG's. */
     static File pageOf(Shortcut s) {
         String page = s.getExtra(AgvnHtmlGame.EXTRA_INDEX);
         boolean rpgMaker = GameExeResolver.Engine.RPGMAKER_MV.name().equals(s.getExtra(AgvnGameImporter.EXTRA_ENGINE));
-        return page.isEmpty() || rpgMaker ? null : new File(page);
+        File index = new File(page);
+        return page.isEmpty() || rpgMaker || AgvnWolfGame.isExe(index) ? null : index; // WOLF RPG: AgvnWolfSaves
     }
 
     /** True for a page AgvnHtmlActivity runs as RPG Maker's, in an Electron game too: its saves are files already. */

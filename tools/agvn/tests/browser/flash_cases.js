@@ -31,7 +31,7 @@ const FILES = { 'Trò chơi 1.swf': 'FWS12345', 'data/level 1.txt': 'level', 'ru
 module.exports = [{
   name: 'a Flash game starts, reads its files, hears the keys and keeps its saves', without: 'html-store.js', files: FILES,
   async run(p, server) {
-    await p.until('window.__agvnFlash.shown && document.activeElement.localName === "ruffle-player"');
+    await p.until('window.__agvnPlayer.shown && document.activeElement.localName === "ruffle-player"');
     assert.deepStrictEqual(await p.eval('[core, bytes, beside, save]'), [true, 8, 'level', null]);
     const key = `document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', bubbles: true })); heard`;
     assert.deepStrictEqual(await p.eval(key), ['Space']);
@@ -45,7 +45,7 @@ module.exports = [{
   name: 'a Flash game without its movie says so', files: { 'a.swf': 'FWS12345', 'ruffle/ruffle.js': RUFFLE.replace('options.url)', '"/none.swf")'),
     'ruffle/core.wasm': FILES['ruffle/core.wasm'] },
   async run(p) {
-    await p.until('window.__agvnFlash.shown');
+    await p.until('window.__agvnPlayer.shown');
     assert(p.log.some(l => l.includes('Flash: no movie')), p.log.join('\n'));
   },
 }];

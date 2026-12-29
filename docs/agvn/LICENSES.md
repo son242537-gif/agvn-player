@@ -192,6 +192,10 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   **chưa phát hành**): MIT hoặc Apache 2.0, tùy chọn; đi được cùng app GPL 3. App dùng nguyên gói web của dự án, không
   lấy dòng mã nào vào APK. `LICENSE.md` của bản 0.8.0 ghi các thư viện bên trong: phần lớn MIT, Apache 2.0, BSD; `wgpu` và
   `symphonia` là MPL 2.0. Khi tải gói về phải xem trong zip có kèm giấy phép không; thiếu thì đưa thêm vào màn giấy phép.
+- **wolf-web 0.9.5**, engine WOLF RPG (https://github.com/retrom-project/wolf-web; phần tải khi người chơi bấm, **chưa phát hành**):
+  MPL 2.0, đi được cùng app GPL 3. Zip của app giữ nguyên các tệp dựng sẵn, `LICENSE`, `THIRD-PARTY-NOTICES.md` và mã nguồn
+  (`wolf-source.tar.gz`) của dự án. Trong đó có phông Noto Sans CJK SC (OFL 1.1, kèm `FONT-OFL.txt`). Bộ tiếng TimGM6mb (GPL 2.0) của gói
+  gốc bị bỏ ra: app dùng bộ tiếng của mình.
 - **Xét từng món** (quyết định của anh Sơn, 01/12/2026): thư viện hoặc dữ liệu có bản quyền riêng nhưng nhà làm cho
   phát lại miễn phí, ví dụ Live2D Cubism Core và gói RTP của RPG Maker.
   - Trước khi gói vào APK hay cho app tải về, đọc giấy phép của món đó và ghi vào tệp này: tên, phiên bản, nguồn chính

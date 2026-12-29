@@ -254,6 +254,37 @@ Thử trên POCO:
 - [ ] Một game có chữ tiếng Việt hoặc tiếng Nhật; một game gọi thêm tệp `.swf` hay `.xml` bên cạnh.
 - [ ] Game có cả exe và `.swf`: vẫn mở bằng Windows; "Cách chạy" có "Chạy nhẹ".
 
+### wolf-web 0.9.5 (WOLF RPG)
+
+Cho game WOLF RPG 2.x và 3.x ở "Chạy nhẹ" ([`engine-rieng.md`](./engine-rieng.md), mục "WOLF RPG bằng wolf-web"). Công tắc là
+dung lượng trong `AgvnWolfWeb.PART`: còn 0 thì "Cách chạy" không có "Chạy nhẹ" cho game này.
+
+1. **App cần thêm một thư viện trước.** wolf-web dùng bộ nhớ chung giữa các luồng; WebView chỉ cho khi app xin. Thêm
+   `implementation 'androidx.webkit:webkit:1.18.0'` vào `app/build.gradle`, rồi trong `AgvnHtmlActivity.onCreate`, ngay trước
+   `webView.loadUrl(first)`:
+
+   ```java
+   if (wolf && WebViewFeature.isFeatureSupported(WebViewFeature.CROSS_ORIGIN_ISOLATED_ALLOWLIST))
+       WebViewCompat.getProfile(webView).setCrossOriginIsolatedAllowlist(Collections.singleton("https://" + host));
+   ```
+
+   Thiếu bước này, hoặc máy có WebView quá cũ, thì game dừng với thanh lỗi `WOLF_ISOLATION_REQUIRED` và nút "Chạy bằng Windows".
+2. Tải `wolf-web.tar.gz` (22,9 MB) ở https://github.com/retrom-project/wolf-web/releases/tag/v0.9.5.
+3. `python scripts/agvn/wolf/make-wolf-part.py <wolf-web.tar.gz>` kiểm SHA-256 của tệp đó (`wolf_web_tar_sha256` trong `pins.txt`), bỏ
+   bộ tiếng MIDI đi kèm (GPL 2.0, app đã có bộ tiếng riêng) rồi làm `app/agvn-downloads/wolf-web-0.9.5.zip`.
+4. Điền số byte và SHA-256 mà lệnh in ra vào `AgvnWolfWeb.PART`. Thêm dòng "wolf-web 0.9.5, MPL 2.0; phông Noto Sans CJK SC, OFL
+   1.1" vào sáu tệp `assets/agvn/licenses*.html`.
+5. Đưa lên trước khi phát hành bản có hai số đó:
+   `gh release upload thanh-phan-1 app/agvn-downloads/wolf-web-0.9.5.zip --repo son242537-gif/agvn-player`.
+
+Thử trên POCO và một máy Mali, với hai game 3.x (một game bản Pro) và một game 2.x:
+
+- [ ] Game vẫn mở bằng Windows như cũ. "Cách chạy" có "Chạy nhẹ", hỏi về file lưu, mở thì hỏi tải rồi tự chạy.
+- [ ] Hình đúng tỉ lệ, có nhạc và tiếng, phím và chạm ăn. Chữ của bản Việt hoá đúng dấu.
+- [ ] Lưu trong game, đóng hẳn app, mở lại: save còn. "Xuất save" có thư mục `Save/agvn-chay-nhe`. Save của Windows còn nguyên.
+- [ ] Đọ với Windows cùng một cảnh: fps, RAM, độ nóng sau 10 phút. Không hơn thì để tắt.
+- [ ] Game có phim `.wmv`: phim bị bỏ qua mà game đi tiếp.
+
 ## Việc anh Sơn cần làm trước khi bật
 
 **Từ 02/12/2026 có thêm Proton 11**, một thành phần không bao giờ gói trong APK ([`proton-11.md`](./proton-11.md)).

@@ -33,10 +33,15 @@ public final class AgvnRunMode {
 
     private AgvnRunMode() {}
 
+    /** True when saves of "Chạy nhẹ" on {@code index} and of Windows stay apart: a WOLF RPG game's ({@link AgvnWolfSaves}). */
+    static boolean savesApart(String index) {
+        return index != null && AgvnWolfGame.isExe(new File(index));
+    }
+
     /**
      * The "Chạy nhẹ" of the game in {@code gameDir}, in the importer's order, then the ones "Tự sửa lỗi" or "Cách chạy"
-     * also know (a Ren'Py 6 or 7 game on trial, an Electron game's page, a KiriKiri game the app's engine can read); null
-     * when it has none or its profile says Windows.
+     * also know (a Ren'Py 6 or 7 game on trial, an Electron game's page, a WOLF RPG game, a KiriKiri game the app's
+     * engine can read); null when it has none or its profile says Windows.
      */
     static Light lightFor(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe) {
         if (gameDir == null || !gameDir.isDirectory()) return null;
@@ -46,6 +51,7 @@ public final class AgvnRunMode {
         if (engine == GameExeResolver.Engine.RENPY && AgvnRenpyPy2.canTry(gameDir))
             return new Light(AgvnHtmlGame.RUNNER_RENPY, null);
         File page = AgvnElectronGame.pageOf(gameDir);
+        if (page == null) page = AgvnWolfGame.exe(engine, gameDir, exe); // the player's choice too
         if (page != null) return new Light(AgvnHtmlGame.RUNNER_HTML, page.getPath());
         // a KiriKiri game none of whose archives is locked: the player's choice in "Cách chạy", never the importer's
         boolean krkr2 = engine == GameExeResolver.Engine.KIRIKIRI && AgvnKrkr2Game.canRun(gameDir);

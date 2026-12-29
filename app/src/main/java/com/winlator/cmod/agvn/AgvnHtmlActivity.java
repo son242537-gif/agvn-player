@@ -28,6 +28,7 @@ import com.winlator.cmod.R;
 
 import java.io.File;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 /**
  * Plays an HTML game ({@link AgvnHtmlGame}) full screen in a WebView. Offline: only the game's own files load. The
@@ -50,8 +51,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     /** The page the game starts on, which gets html-compat.js; its other pages: {@link #pages}. */
     private String entry;
     private AgvnHtmlPages pages;
-    /** The app's page a Flash game is played on ({@link AgvnFlashGame}); null for another game. */
-    private String flashPage;
+    /** The app's own answers for a game played on a page of the app's: Flash, WOLF RPG; null for a web game. */
+    private Function<String, WebResourceResponse> ownPage;
     /** assets/agvn/html-compat.js; null when unreadable (the game then runs without it). */
     private String compatJs;
     /** The saves of a page that is no RPG Maker game's, also in a file; null for one that is. */
@@ -86,9 +87,10 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             return;
         }
         root = index.getParentFile();
-        boolean flash = AgvnFlashGame.isMovie(index);
-        if (flash && !AgvnRuffle.unpacked(this)) { // comes back here once it is there
-            AgvnRuffle.bring(this);
+        boolean flash = AgvnFlashGame.isMovie(index), wolf = AgvnWolfGame.isExe(index);
+        AgvnWebPart engine = flash ? AgvnRuffle.WEB : wolf ? AgvnWolfWeb.WEB : null;
+        if (engine != null && !engine.unpacked(this)) { // comes back here once it is there
+            engine.bring(this);
             return;
         }
         host = AgvnHtmlGame.hostFor(new File(com.winlator.cmod.SettingsFragment.DEFAULT_WINLATOR_PATH), index);
@@ -101,9 +103,14 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         // an NW.js page game (AgvnNwjsGame) gets the stand-ins for require, process and nw too; Tyrano runs as before
         boolean electron = AgvnElectronGame.gameDirOf(index) != null; // and an Electron one, for require('electron') too
         boolean nwjs = !rpgMaker && !electron && !new File(root, "tyrano").isDirectory() && AgvnNwjsGame.index(root) != null;
-        entry = flash ? AgvnFlashGame.PAGE : index.getName();
-        if (flash) flashPage = AgvnFlashGame.page(
-                com.winlator.cmod.core.FileUtils.readString(this, "agvn/flash.html"), index.getName());
+        entry = flash ? AgvnFlashGame.PAGE : wolf ? AgvnWolfGame.PAGE : index.getName();
+        if (engine != null) {
+            String page = com.winlator.cmod.core.FileUtils.readString(this, flash ? "agvn/flash.html" : "agvn/wolf.html");
+            String own = flash ? AgvnFlashGame.page(page, index.getName()) : page;
+            File dir = engine.dir(this);
+            ownPage = path -> flash ? AgvnFlashGame.serve(path, own, dir)
+                    : AgvnWolfGame.serve(path, root, own, dir, () -> AgvnWolfWeb.soundFont(this));
+        }
         pages = new AgvnHtmlPages(root, asar, !rpgMaker);
         if (rpgMaker || nwjs || electron) compatJs = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-compat.js");
         compatJs = AgvnHtmlNode.before(this, compatJs); // Node's Buffer and crypto for require
@@ -165,6 +172,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host, new File(root, AgvnHtmlSaves.FOLDER));
         if (rpgMaker) webView.addJavascriptInterface(new AgvnHtmlSaves(root), AgvnHtmlSaves.NAME); // saves as on a PC
         else webView.addJavascriptInterface(store, AgvnHtmlStore.NAME);
+        if (wolf) webView.addJavascriptInterface(new AgvnWolfSaves(root), AgvnWolfSaves.NAME);
         webView.addJavascriptInterface(new AgvnHtmlLines(this), AgvnHtmlLines.NAME); // "Khung đọc"
         webView.addJavascriptInterface(new AgvnPageKeyboard(this, webView), AgvnPageKeyboard.NAME); // a field's keyboard
         keyboardJs = AgvnPageKeyboard.script(this);
@@ -174,7 +182,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         loading = new AgvnHtmlLoading(this, webView, first); // under the keys and the menu, which come after it
         loading.start();
         webView.loadUrl(first);
-        String keys = rpgMaker ? AgvnLayouts.RPG : flash ? AgvnLayouts.TWO_D : AgvnLayouts.VN;
+        String keys = rpgMaker || wolf ? AgvnLayouts.RPG : flash ? AgvnLayouts.TWO_D : AgvnLayouts.VN;
         tools = AgvnLightTools.attach(this, keys, getIntent().getStringExtra("shortcut_name"),
                 AgvnLightGame.folderOf(index), new AgvnHtmlHost(this, webView, root));
         AgvnHtmlStop.watch(this, webView, AgvnLightGame.folderOf(index), rpgMaker, electron); // an error that stops it
@@ -225,8 +233,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             return AgvnHtmlFiles.serve(root, entry, local, compatJs, standIns, missing);
         }
         String path = url.getEncodedPath();
-        WebResourceResponse flash = flashPage != null ? AgvnFlashGame.serve(path, flashPage, AgvnRuffle.dir(this)) : null;
-        if (flash != null) return flash;
+        WebResourceResponse own = ownPage != null ? ownPage.apply(path) : null;
+        if (own != null) return own;
         if (AgvnHtmlFs.handles(path)) return asar != null ? asar.fs(path) : AgvnHtmlFs.serve(root, path); // readdirSync, statSync
         // a HEAD only asks whether a file is there (fs.existsSync of html-compat.js): a missing one is 404, no
         // stand-in, and its absence is no problem to report

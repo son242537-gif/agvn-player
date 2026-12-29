@@ -75,4 +75,5 @@
     <string name="agvn_nc_lines_off">Tắt khung đọc</string>
     <string name="agvn_nc_lines_off_note">Muốn mở lại: nút Quay lại → \"Khung đọc\".</string>
     <string name="agvn_nc_lines_hint">Chạm vào một câu để nghe, giữ để chép.</string>
+    <string name="agvn_nc_saves_apart">File lưu ở Chạy nhẹ và ở bản Windows của game này là hai bên riêng, không dùng chung được. Đổi qua lại thì file lưu của mỗi bên vẫn còn nguyên.</string>
 </resources>
