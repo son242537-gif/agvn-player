@@ -19,6 +19,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Properties;
 
 /** The graphics drivers a phone may download: which phone gets which, the way back, and what a start does without one. */
 public class AgvnDriverPartsTest {
@@ -108,14 +109,29 @@ public class AgvnDriverPartsTest {
         List<AgvnFixes.Fix> fixes = new ArrayList<>();
         for (String id : Arrays.asList("turnip-nolrz", "driver-other", "send-logs"))
             fixes.add(new AgvnFixes.Fix(id, id, "x"));
-        AgvnDriverFix.backFirst(fixes, new AgvnFixes.Fix("driver-other", "back", "System"));
+        AgvnDriverFix.backFirst(fixes, new AgvnFixes.Fix("driver-other", "back", "System"), Collections.emptySet());
         assertEquals("driver-other turnip-nolrz send-logs", ids(fixes));
         assertEquals("System", fixes.get(0).to);
-        AgvnDriverFix.backFirst(fixes, null); // no other driver opens this GPU
+        AgvnDriverFix.backFirst(fixes, null, Collections.emptySet()); // no other driver opens this GPU
         assertEquals(3, fixes.size());
-        fixes.remove(0); // tried already: still there for a game on a downloaded driver
-        AgvnDriverFix.backFirst(fixes, new AgvnFixes.Fix("driver-other", "back", "System"));
-        assertEquals("driver-other turnip-nolrz send-logs", ids(fixes));
+    }
+
+    /** "Vẫn còn lỗi" puts the game back on its downloaded driver each time: the way back was then tried for ever. */
+    @Test
+    public void everyFixGetsItsTurnOnADownloadedDriver() {
+        Properties state = new Properties();
+        AgvnRepair.begin(state, "report-flicker", Collections.emptyMap());
+        StringBuilder order = new StringBuilder();
+        for (int answers = 0; answers < 5; answers++) {
+            List<AgvnFixes.Fix> left = new ArrayList<>(); // as AgvnFixes.applicable makes it for AgvnRepair.left
+            for (String id : Arrays.asList("turnip-nolrz", "driver-other", "present-sync"))
+                if (!AgvnRepair.tried(state).contains(id)) left.add(new AgvnFixes.Fix(id, id, "x"));
+            AgvnDriverFix.backFirst(left, new AgvnFixes.Fix("driver-other", "back", "System"), AgvnRepair.tried(state));
+            if (left.isEmpty()) break; // "đã thử hết cách"
+            AgvnRepair.trying(state, left.get(0));
+            order.append(left.get(0).id).append(' ');
+        }
+        assertEquals("driver-other turnip-nolrz present-sync ", order.toString());
     }
 
     private static String ids(List<AgvnFixes.Fix> fixes) {

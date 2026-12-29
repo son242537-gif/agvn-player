@@ -36,7 +36,7 @@ public final class AgvnDriverFix {
             List<AgvnFixes.Fix> fixes) {
         if (!finding.fixes().contains(OTHER)) return;
         if (on(a, s) != null) {
-            backFirst(fixes, back(a, s));
+            backFirst(fixes, back(a, s), tried);
             return;
         }
         String gpu = AgvnDeviceFacts.gpu(a);
@@ -49,9 +49,9 @@ public final class AgvnDriverFix {
                 new AgvnFixes.Fix(ID, a.getString(R.string.agvn_nc_fix_driver_part, d.part.name(a), size), d.id));
     }
 
-    /** Pure: {@code back} at the head of {@code fixes}, once. */
-    static void backFirst(List<AgvnFixes.Fix> fixes, AgvnFixes.Fix back) {
-        if (back == null) return;
+    /** Pure: {@code back} at the head of {@code fixes}, once; not again when it was tried, or no other fix gets a turn. */
+    static void backFirst(List<AgvnFixes.Fix> fixes, AgvnFixes.Fix back, Set<String> tried) {
+        if (back == null || tried.contains(back.id)) return;
         fixes.removeIf(fix -> fix.id.equals(back.id));
         fixes.add(0, back);
     }

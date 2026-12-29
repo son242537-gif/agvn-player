@@ -61,7 +61,7 @@ public final class AgvnDxvk3 {
         if (!finding.fixes().contains(OTHER) || !AgvnFixes.dxvk(s)) return;
         if (DXVK.equals(AgvnFixes.dxvkVersion(s))) {
             String label = a.getString(R.string.agvn_fix_dxvk, AgvnDxvkPick.NEW);
-            AgvnDriverFix.backFirst(fixes, new AgvnFixes.Fix(OTHER, label, AgvnDxvkPick.NEW));
+            AgvnDriverFix.backFirst(fixes, new AgvnFixes.Fix(OTHER, label, AgvnDxvkPick.NEW), tried);
             return;
         }
         if (tried.contains(ID) || !AgvnParts.DXVK3.published() || !AgvnParts.VKD3D3.published()
