@@ -3,6 +3,7 @@ package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 import org.w3c.dom.Element;
@@ -43,5 +44,14 @@ public class AgvnSmallWindowTest {
             if ("true".equals(screen.getAttribute("android:supportsPictureInPicture"))) may.add(name.substring(name.lastIndexOf('.') + 1));
         }
         assertEquals("[AgvnHtmlActivity, AgvnRenpy7Activity, AgvnRenpyActivity, XServerDisplayActivity]", may.toString());
+    }
+
+    /** The menu it is chosen from still closed as the window shrank, and stood over a third of it (POCO, 30/12/2026). */
+    @Test
+    public void theMenuIsClosedBeforeTheWindowShrinks() throws Exception {
+        String screen = new String(java.nio.file.Files.readAllBytes(new File(
+                "src/main/java/com/winlator/cmod/XServerDisplayActivity.java").toPath()), java.nio.charset.StandardCharsets.UTF_8);
+        int closed = screen.indexOf("closeDrawer(GravityCompat.START, false)");
+        assertTrue(closed > 0 && closed < screen.indexOf("AgvnSmallWindow.enter(this"));
     }
 }
