@@ -92,6 +92,7 @@ object LibraryComposeHost {
     const val ACTION_SAVE_EXPORT = "save_export"
     const val ACTION_SEND_LOGS = "send_logs"
     const val ACTION_SHARE_CONFIG = "share_config" // AGVN: "Chia sẻ cấu hình"
+    const val ACTION_TAKE_CONFIG = "take_config" // AGVN: "Nhận cấu hình"
     const val ACTION_REPAIR = "repair"
 
     @JvmStatic

@@ -147,7 +147,7 @@ public final class AgvnWholeMake {
     }
 
     /** The keys the player arranged on the screen of the light game {@code s}, as far as it shows them; or null. */
-    private static String ownKeys(AgvnLightPrefs light, Shortcut s) {
+    static String ownKeys(AgvnLightPrefs light, Shortcut s) {
         File dir = AgvnEngineLogs.gameDir(s);
         String game = dir != null ? dir.getAbsolutePath() : s.name;
         int pick = AgvnLightPick.picked(s.getExtra(AgvnLayouts.EXTRA_PROFILE), s.getExtra(AgvnLayouts.EXTRA_AUTO));

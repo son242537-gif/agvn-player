@@ -10,7 +10,10 @@ import android.widget.Toast;
 import com.winlator.cmod.R;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.Shortcut;
+import com.winlator.cmod.core.FileUtils;
+import com.winlator.cmod.inputcontrols.InputControlsManager;
 
+import java.io.File;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -20,10 +23,16 @@ import java.util.Map;
  * belong to (GameHub shares settings this way: docs/agvn/hoc-tu-app-khac.md, A11). The text holds the game's own
  * settings ({@link AgvnReimport#PLAYER}), what its container gives where the game sets nothing, and the phone's
  * facts ({@link AgvnDeviceReport}). No folder of the phone is in it. Nothing is sent: the player picks where it goes.
+ * A key set of the player's own goes with it, as its number says nothing on another phone; the text is then a file, too
+ * long for a chat's message. {@link AgvnConfigTake} takes it in again on the friend's phone.
  * {@link #compose} is pure.
  */
 public final class AgvnConfigShare {
     private static final String TAG = "AGVN";
+    /** What {@link AgvnConfigRead} knows the text by, so none of it is translated. */
+    static final String HEAD = "AGVN Player: cấu hình game", GAME = "Game: ", ENGINE = "Engine: ", RUNNER = "Chạy bằng: ",
+            GPU = "GPU: ", OWN = "[Cài đặt riêng của game]", KEYS = "[Bộ phím riêng của game]", PHONE = "[Máy]",
+            CONTAINER = "[Cài đặt của container, dùng khi game không đặt riêng]";
 
     private AgvnConfigShare() {}
 
@@ -31,24 +40,48 @@ public final class AgvnConfigShare {
     public static void share(Activity activity, Shortcut shortcut) {
         new Thread(() -> {
             String text;
+            File file = null;
             try {
-                text = text(activity, shortcut);
+                String keys = keys(activity, shortcut);
+                text = text(activity, shortcut, keys);
+                if (keys != null) file = file(activity, shortcut.name, text);
             } catch (RuntimeException e) {
                 Log.w(TAG, "configuration not put together", e);
                 text = null;
             }
             String made = text;
-            activity.runOnUiThread(() -> send(activity, shortcut.name, made));
+            File whole = file;
+            activity.runOnUiThread(() -> send(activity, shortcut.name, made, whole));
         }, "AgvnConfigShare").start();
     }
 
-    static String text(Context ctx, Shortcut s) {
+    /** The key set of the player's own the game has, or null: the app's layouts are on every phone. */
+    private static String keys(Context ctx, Shortcut s) {
+        String own = AgvnRunMode.isLight(s) ? AgvnWholeMake.ownKeys(new AgvnLightPrefs(ctx.getFilesDir()), s) : null;
+        if (own != null) return own;
+        int pick = AgvnLightPick.picked(s.getExtra(AgvnLayouts.EXTRA_PROFILE), s.getExtra(AgvnLayouts.EXTRA_AUTO));
+        return pick <= 0 || AgvnControlsFork.isReservedId(pick) ? null
+                : AgvnKeySets.json(InputControlsManager.getProfilesDir(ctx), pick);
+    }
+
+    private static File file(Context ctx, String name, String text) {
+        File out = new File(ctx.getCacheDir(), "key-sets/" + AgvnLogFolders.safeName("cau-hinh-" + name) + ".txt"); // res/xml/file_paths
+        out.getParentFile().mkdirs();
+        return FileUtils.writeString(out, text) ? out : null;
+    }
+
+    static String text(Context ctx, Shortcut s, String keys) {
         Map<String, String> extras = AgvnReimport.extras(s.file), game = new LinkedHashMap<>();
         for (String key : AgvnReimport.PLAYER) {
             String value = extras.get(key);
             if (value != null && !value.isEmpty()) game.put(key, value);
         }
-        Container c = s.container;
+        return compose(s.name, extras.get(AgvnGameImporter.EXTRA_ENGINE), extras.get(AgvnHtmlGame.EXTRA_RUNNER), game,
+                environment(s.container), keys, AgvnDeviceReport.text(ctx));
+    }
+
+    /** What {@code c} gives a game that sets nothing of its own. */
+    static Map<String, String> environment(Container c) {
         Map<String, String> container = new LinkedHashMap<>();
         container.put("wineVersion", c.getWineVersion());
         container.put("screenSize", c.getScreenSize());
@@ -64,27 +97,30 @@ public final class AgvnConfigShare {
         container.put("fexcorePreset", c.getFEXCorePreset());
         container.put("wincomponents", c.getWinComponents());
         container.put("envVars", c.getEnvVars());
-        return compose(s.name, extras.get(AgvnGameImporter.EXTRA_ENGINE), extras.get(AgvnHtmlGame.EXTRA_RUNNER), game,
-                container, AgvnDeviceReport.text(ctx));
+        return container;
     }
 
-    /** The text: the game, its own settings, its container's, the phone. */
+    /** The text: the game, its own settings, its container's, its key set (null: none of its own), the phone. */
     static String compose(String name, String engine, String runner, Map<String, String> game,
-            Map<String, String> container, String device) {
-        StringBuilder sb = new StringBuilder("AGVN Player: cấu hình game\n");
-        sb.append("Game: ").append(name).append('\n');
-        if (engine != null && !engine.isEmpty()) sb.append("Engine: ").append(engine).append('\n');
-        sb.append("Chạy bằng: ").append(runner == null || runner.isEmpty() ? AgvnHtmlGame.RUNNER_WINE : runner);
-        sb.append("\n\n[Cài đặt riêng của game]\n");
+            Map<String, String> container, String keys, String device) {
+        StringBuilder sb = new StringBuilder(HEAD).append('\n');
+        sb.append(GAME).append(name).append('\n');
+        if (engine != null && !engine.isEmpty()) sb.append(ENGINE).append(engine).append('\n');
+        sb.append(RUNNER).append(runner == null || runner.isEmpty() ? AgvnHtmlGame.RUNNER_WINE : runner);
+        sb.append("\nĐể dùng: trong thư viện AGVN Player, chạm ⋮ ở đúng game này rồi chọn \"Nhận cấu hình\".\n\n").append(OWN).append('\n');
         if (game.isEmpty()) sb.append("(không có: game dùng cài đặt của container)\n");
         for (Map.Entry<String, String> e : game.entrySet()) line(sb, e.getKey(), e.getValue());
-        sb.append("\n[Cài đặt của container, dùng khi game không đặt riêng]\n");
+        sb.append('\n').append(CONTAINER).append('\n');
         for (Map.Entry<String, String> e : container.entrySet()) {
             if (e.getValue() != null && !e.getValue().isEmpty() && !game.containsKey(e.getKey())) {
                 line(sb, e.getKey(), e.getValue());
             }
         }
-        return sb.append("\n[Máy]\n").append(device == null ? "" : device.trim()).append('\n').toString();
+        if (keys != null) {
+            sb.append('\n').append(KEYS).append('\n');
+            line(sb, AgvnLayouts.EXTRA_PROFILE, keys);
+        }
+        return sb.append('\n').append(PHONE).append('\n').append(device == null ? "" : device.trim()).append('\n').toString();
     }
 
     /** One setting on one line, whatever its value holds. */
@@ -92,10 +128,14 @@ public final class AgvnConfigShare {
         sb.append(key).append('=').append(value.replace('\r', ' ').replace('\n', ' ')).append('\n');
     }
 
-    private static void send(Activity activity, String name, String text) {
+    private static void send(Activity activity, String name, String text, File file) {
         if (activity.isFinishing() || activity.isDestroyed()) return;
         if (text == null) {
             Toast.makeText(activity, R.string.agvn_ui_library_share_config_failed, Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (file != null) {
+            AgvnLogShare.send(activity, file, "text/plain");
             return;
         }
         try {

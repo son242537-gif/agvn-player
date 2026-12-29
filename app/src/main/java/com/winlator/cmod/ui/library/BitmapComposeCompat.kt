@@ -38,6 +38,7 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.FolderZip
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Favorite
@@ -679,6 +680,7 @@ private fun libraryMenuGroups(item: LibraryItem, cb: LibraryCallbacks, selection
         R.string.agvn_nc_lib_menu_settings to listOf(
             tile(Icons.Outlined.Settings, R.string.agvn_ui_library_configure, LibraryComposeHost.ACTION_SETTINGS),
             tile(Icons.Outlined.Share, R.string.agvn_ui_library_share_config, LibraryComposeHost.ACTION_SHARE_CONFIG),
+            tile(Icons.Outlined.ContentPaste, R.string.agvn_nc_cfg_take, LibraryComposeHost.ACTION_TAKE_CONFIG),
             tile(Icons.Outlined.FileDownload, R.string.agvn_ui_library_save_import, LibraryComposeHost.ACTION_SAVE_IMPORT),
             tile(Icons.Outlined.Save, R.string.agvn_ui_library_save_export, LibraryComposeHost.ACTION_SAVE_EXPORT)
         ),
