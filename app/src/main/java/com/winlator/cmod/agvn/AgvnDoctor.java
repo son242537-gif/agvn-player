@@ -18,6 +18,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.stream.Collectors;
 
 /**
  * "Tự sửa lỗi": when a Windows game ends badly, finds what went wrong ({@link AgvnProblemCatalog}) and leaves it for
@@ -109,6 +110,9 @@ public final class AgvnDoctor {
             diagnose(ctx, s, ev, ranWith, true);
         } catch (RuntimeException e) {
             Log.w(TAG, "doctor: game end not read", e);
+            // the session's log goes with a report; some phones show nothing the app writes to Android's (HyperOS)
+            AgvnSessionLog.event("Tự sửa lỗi không đọc được lần chơi này: " + e + " ở " + Arrays.stream(e.getStackTrace())
+                    .limit(4).map(StackTraceElement::toString).collect(Collectors.joining(" < ")));
         }
     }
 
