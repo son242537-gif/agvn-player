@@ -59,6 +59,14 @@ $bad = @($BanLoi -split '[\s,;]+' | Where-Object { $_ })
 if ($bad -notmatch '^\d+\.\d+\.\d+(-thu\d+)?$') {
     Stop-With "-BanLoi ghi tên bản đúng như trong app, ví dụ 0.1.149 hoặc 0.1.150-thu165."
 }
+# The packages no APK holds that this build offers (AgvnParts.TAG): a newer one that is turned on, named after its switch in
+# AgvnNewParts, and one that has its size in AgvnParts (0: not published, and the app does not offer it)
+$offered = @(foreach ($place in @("AgvnNewParts", 'static final boolean \w+ = true; // (\S+)'),
+        @("AgvnParts", 'new Part\("[^"]+", "(?:[^"]*/)?([^"/]+)",\s*[1-9][\d_]*L?,')) {
+    $java = Get-Content -Encoding UTF8 -Raw "app\src\main\java\com\winlator\cmod\agvn\$($place[0]).java" -ErrorAction SilentlyContinue
+    if (-not $java) { Stop-With "Không đọc được $($place[0]).java, nên không biết bản này mời người chơi tải những gói nào." }
+    [regex]::Matches($java, $place[1]) | ForEach-Object { $_.Groups[1].Value }
+})
 # Without git the checks below would fail silently and the release would have no commit to point at
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Stop-With "PowerShell này không thấy Git: winget install --id Git.Git -e, rồi mở PowerShell mới." }
 if (-not $DryRun) {
@@ -127,12 +135,10 @@ if (-not $DryRun) {
     # Proton 11 is never in the APK: the app downloads it from the thanh-phan-1 release when a game needs it
     # (AgvnWine11.ASSET). A build that offers it to players must find it there: see docs/agvn/proton-11.md
     $parts = "$(gh release view thanh-phan-1 --repo $Repo --json assets 2>$null)"
-    # So does a newer part that is turned on: AgvnNewParts names the file after its switch
-    foreach ($line in Get-Content -Encoding UTF8 app\src\main\java\com\winlator\cmod\agvn\AgvnNewParts.java) {
-        if ($line -notmatch 'static final boolean \w+ = true; // (\S+)') { continue }
-        $part = $Matches[1]
+    # So does every other package that is in no APK
+    foreach ($part in $offered) {
         if ($parts -notmatch [regex]::Escape($part)) {
-            Stop-With "Release thanh-phan-1 chưa có tệp $part, mà bản này mời người chơi tải nó (AgvnNewParts.java). Làm theo mục Bản mới hơn, chưa bật trong docs\agvn\thanh-phan-tai-khi-can.md, rồi chạy lại script."
+            Stop-With "Release thanh-phan-1 chưa có tệp $part, mà bản này mời người chơi tải nó (AgvnNewParts.java, AgvnParts.java). Cách đưa lên: docs\agvn\thanh-phan-tai-khi-can.md. Xong thì chạy lại script."
         }
     }
     if ($parts -notmatch 'proton-11\.0-3-arm64ec\.wcp') {
@@ -188,8 +194,18 @@ $more = $(if ($before) { [math]::Ceiling(($size - $before.Size) / 1MB) } else { 
 if ($more -gt $TangToiDa) { Stop-With "APK nặng hơn bản $($before.Name) đang đăng $more MB, quá mức $TangToiDa MB. Xem trong APK có gì mới. Nếu đúng là cần thì chạy lại, thêm: -TangToiDa $more" }
 # What players download is scanned before it goes out: the APK, and the packages the app fetches later (thanh-phan-1)
 $goods = @($apk)
-foreach ($part in "app\src\main\assets\agvn\proton-10.0-4-arm64ec.wcp", "app\src\main\assets\wine-mono-9.3.1-x86.tar.xz",
-    "app\agvn-downloads\proton-11.0-3-arm64ec.wcp", "app\src\main\assets\proton-9.0-x86_64_container_pattern.tzst") {
+$later = @(foreach ($part in $offered) {
+    $file = "app\agvn-downloads\$part"
+    # made or fetched on this PC before it went up; on another PC it comes from the release, as a phone gets it
+    if (-not (Test-Path $file)) {
+        New-Item -ItemType Directory -Force app\agvn-downloads | Out-Null
+        $wrong = Get-Public "download/thanh-phan-1/$part" "$Source\$file"
+        if ($wrong) { Write-Host "Không tải được $part từ release thanh-phan-1: $wrong" -ForegroundColor Yellow }
+    }
+    $file
+})
+foreach ($part in $later + @("app\src\main\assets\agvn\proton-10.0-4-arm64ec.wcp", "app\src\main\assets\wine-mono-9.3.1-x86.tar.xz",
+    "app\agvn-downloads\proton-11.0-3-arm64ec.wcp", "app\src\main\assets\proton-9.0-x86_64_container_pattern.tzst")) {
     if (Test-Path $part) { $goods += $part }
     else { Stop-With "Không quét virus được gói $(Split-Path $part -Leaf), chưa đăng gì: không có tệp $part. Gói vừa đổi tên hay đổi chỗ thì sửa danh sách gói trong dang-ban-cap-nhat.ps1, rồi chạy lại." }
 }

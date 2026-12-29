@@ -189,7 +189,8 @@ Script làm những việc sau:
 4. Kiểm APK vừa dựng: ký đúng khoá ghi ở `release_cert_sha256` trong `scripts/agvn/pins.txt`, đúng tên gói và mã phiên
    bản, không nặng hơn bản đang đăng quá 15 MB. Bản nào cần nặng hơn thật thì thêm `-TangToiDa <số MB>`.
 5. Quét virus bằng Windows Defender: APK và bốn gói app tải thêm khi cần (Proton 10, Proton 11, Wine Mono, gói khởi tạo
-   Proton 9 x86_64), khoảng năm phút. PC chưa có gói Proton 11 thì lượt dựng ở bước 3 tải về (117 MB). Có cảnh báo thì
+   Proton 9 x86_64), cùng mọi gói mới vừa bật để mời khách tải, khoảng năm phút. PC chưa có gói Proton 11 thì lượt dựng ở
+   bước 3 tải về (117 MB), chưa có gói mới bật thì script lấy ở `thanh-phan-1`. Có cảnh báo thì
    dừng, nói tên cảnh báo và tệp nào bị báo. Thiếu một gói, hoặc quét không được, cũng dừng, không coi là sạch: trước
    mỗi lần quét, script thử máy quét bằng một tệp mẫu vô hại. Các tệp được chép tạm sang `C:\Users\Public` để quét, vì
    tệp nằm trong `C:\_gamesafe_work` (Dev Drive) thì Defender báo sạch mà không xem. Kiểm kỹ rồi và chắc là báo nhầm thì

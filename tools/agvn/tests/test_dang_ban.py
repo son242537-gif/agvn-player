@@ -138,6 +138,30 @@ class Publishing(unittest.TestCase):
             self.assertIn("Release thanh-phan-1 chưa có tệp " + gone, said)
             self.assertNotIn("Dựng AGVN Player", said)
 
+    def test_a_package_the_app_has_begun_to_offer_must_be_there_and_clean(self):
+        """DXVK Sarek once AgvnParts has its size, a newer part once its switch is on: neither is in ban_gia.PARTS."""
+        for name, off, on in (("AgvnParts", 'sarek-1.15.0.wcp", 0,', 'sarek-1.15.0.wcp", 10_234_567L,'),
+                              ("AgvnNewParts", "FEX = false; //", "FEX = true; //")):
+            self.assertIn(off, ban_gia.offers_nothing(name), "the app's own lines are what the script reads")
+            self.world.file(ban_gia.JAVA % name, ban_gia.offers_nothing(name).replace(off, on))
+        self.world.commit()
+        self.world.git("push", "-q", "origin", "main")
+        there = list(ban_gia.PARTS)
+        for package in "FEXCore-2611-gn-14.wcp", "dxvk-sarek-1.15.0.wcp":
+            code, said = self.world.run("dang-ban-cap-nhat.ps1")
+            self.assertEqual(1, code, said)
+            self.assertIn("Release thanh-phan-1 chưa có tệp " + package, said)
+            self.assertNotIn("Dựng AGVN Player", said)
+            there.append(package)
+            self.world.attach("thanh-phan-1", there)
+        # this PC holds neither: what is scanned is what the release gives a phone
+        ban_gia.write(os.path.join(self.world.page, "download", "thanh-phan-1", package), cong_cu_gia.SUSPECT)
+        code, said = self.world.run("dang-ban-cap-nhat.ps1")
+        self.assertEqual(1, code, said)
+        self.assertIn("Quét virus 7 tệp", said)
+        self.assertIn("- Trojan:Thu/Nghiem!x: dxvk-sarek-1.15.0.wcp\n", said)
+        self.assertEqual("v0.1.148", self.world.latest(), "nothing went out")
+
     def test_a_version_to_go_back_to_older_than_a_month_is_said(self):
         words = "bản dự phòng agvn/backup-0.1.%d đã cũ"
         for code, name, backup, days in (165, "0.1.150", 100, 40), (166, "0.1.151", 148, 3):

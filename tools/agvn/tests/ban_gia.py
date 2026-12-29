@@ -5,6 +5,7 @@ folder instead of GitHub, and the GitHub CLI they find is the one of cong_cu_gia
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -12,12 +13,14 @@ import tempfile
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))  # the app's own source, beside the made-up one
 sys.path.insert(0, HERE)
 import cong_cu_gia  # noqa: E402
 
 POWERSHELL = os.path.join(os.environ.get("SystemRoot", "C:\\Windows"), "System32", "WindowsPowerShell", "v1.0",
                           "powershell.exe")
 READY = os.path.exists(POWERSHELL) and shutil.which("git") is not None
+JAVA = "app/src/main/java/com/winlator/cmod/agvn/%s.java"
 RELEASES = "https://github.com/son242537-gif/agvn-player/releases"
 KEY, OTHER_KEY = "ab" * 32, "cd" * 32
 PARTS = ["proton-11.0-3-arm64ec.wcp", "proton-10.0-4-arm64ec.wcp", "wine-mono-9.3.1-x86.tar.xz", "default_music.mp3",
@@ -42,6 +45,14 @@ def make_apk(path, code, name, key=KEY, megabytes=0, holds=""):
         z.comment = json.dumps({"code": code, "name": name, "key": key, "package": "com.agvn.player"}).encode()
 
 
+def offers_nothing(name):
+    """The app's own AgvnParts or AgvnNewParts, offering no package beside the PARTS, whatever it offers today."""
+    with open(os.path.join(SOURCE, *(JAVA % name).split("/")), encoding="utf-8") as f:
+        java = f.read()
+    java = re.sub(r"(static final boolean \w+ = )true;", r"\1false;", java)
+    return re.sub(r'(new Part\("[^"]+", "agvn/[^"]+", )[1-9][\d_]*L?,', r"\g<1>0,", java)
+
+
 class World:
     def __init__(self, code=164, name="0.1.149"):
         self.folder = tempfile.TemporaryDirectory(prefix="agvn-ban-", ignore_cleanup_errors=True)
@@ -55,6 +66,8 @@ class World:
         self.version(code, name)
         self.file("scripts/agvn/pins.txt", "release_cert_sha256=%s\n" % KEY)
         self.file("app/App.java", "class App {}\n")
+        for name in "AgvnParts", "AgvnNewParts":
+            self.file(JAVA % name, offers_nothing(name))
         for part in ("agvn/proton-10.0-4-arm64ec.wcp", "wine-mono-9.3.1-x86.tar.xz",  # there after any build
                      "proton-9.0-x86_64_container_pattern.tzst"):  # one of the sources
             self.file("app/src/main/assets/" + part, "x")
