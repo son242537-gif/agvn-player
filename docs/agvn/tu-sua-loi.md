@@ -1031,6 +1031,19 @@ khác): engine giải ra rác rồi game dừng ở "Failed to load", trên PC c
 - **Đo (chỉ đọc):** 42.800 ảnh mã hoá của 9 game trên máy tính, không ảnh nào đang đúng khoá bị coi là sai.
 - **Test:** `AgvnHtmlWrongKeyTest`, `tools/agvn/tests/html_browser.js`.
 
+Game RPG Maker dùng plugin **DKTools** (thường kèm `DKTools_Localization`, chữ nằm trong `locales/`) mà không có
+`data/Stamp.json`: game chạy trên PC nhưng "Chạy nhẹ" dừng ở "Localization file does not exist: locales/vi.json"
+(RPG Maker MV 1.6.1, 11/12/2026). Ngoài NW.js, plugin tra một tệp hay thư mục có tồn tại không bằng `data/Stamp.json`,
+bảng kê mà nó chỉ tự tạo khi chạy thử trong trình soạn, nên game phát hành thường không có. Từ 29/12/2026 app trả lời
+thay bằng bảng kê các tệp đang có trong thư mục game (`AgvnHtmlStamp`), theo đúng dạng của MV (lz-string, base64) hay
+MZ (zlib):
+
+- Không ghi gì vào thư mục game. Game có sẵn `Stamp.json` thì vẫn dùng tệp của nó.
+- Bảng kê không có `node_modules/` (plugin cũng bỏ ra) và `save/` (tệp lưu do app đưa cho game).
+- Tham số "File System → Mode" của plugin phải là 0 (mặc định). Đang là 1 ("Nwjs") thì plugin không tra bảng kê nào,
+  và app chưa giúp được.
+- **Test:** `AgvnHtmlStampTest`, `tools/agvn/tests/html_browser.js`.
+
 Game HTML (RPG Maker MV/MZ, Tyrano): một thông báo của trang lặp lại chỉ được ghi vào logcat lần đầu, rồi lần thứ 10,
 100, 1000… kèm số lần (`AgvnHtmlConsole.repeat`, bản 0.1.28). Lý do: nhật ký Train45 gửi ngày 07/10/2026 có `logcat.txt`
 toàn một dòng của một game RPG Maker khác chạy trước đó ("The provided value 'undefined' is not a valid enum value of
@@ -2321,6 +2334,10 @@ trên điện thoại thì không.
   - `require("child_process")` ném lỗi mà plugin bắt được.
   - Mô-đun app chưa có (như `zlib`) vẫn là đối tượng rỗng như trước, nhưng console ghi "app chưa hỗ trợ mô-đun Node:
     zlib", và lỗi làm dừng game (`__agvnFatal`, "Tự sửa lỗi" đọc) ghi kèm tên mô-đun đó.
+  - Từ 29/12/2026, `require` một tệp của chính game thì được nạp và chạy như Node (`html-node-files.js`): tệp `.js`,
+    `.cjs`, `.json` theo đường dẫn (`./js/libs/x`, `/data/x.json`), hay gói trong `node_modules`. Trước đó plugin nhận
+    đối tượng rỗng, nên mất chức năng hoặc làm dừng game. Tệp gặp lỗi khi nạp vẫn cho đối tượng rỗng như trước, và
+    console ghi tên tệp, câu lỗi, số dòng. Tệp `.node` (mã máy của Windows) vẫn rỗng.
   - Lỗi khi nạp script được ghi ra console kèm ngăn xếp, nên có trong logcat và nhật ký phiên. Trước đây main.js của MZ
     chỉ hiện lỗi đó trên màn hình game.
 - `AgvnHtmlNode.before` đặt các tệp này trước `html-compat.js`, chỉ cho game RPG Maker MV/MZ và game trang NW.js.

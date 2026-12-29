@@ -94,6 +94,7 @@ public final class AgvnHtmlFiles {
             return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", CORS, empty());
         }
         byte[] clear = file == null ? AgvnHtmlStandIn.decryptedFor(root, urlPath) : null; // its encrypted file, made plain
+        if (file == null && clear == null) clear = AgvnHtmlStamp.bytesFor(root, urlPath); // a plugin's list of the game's files
         if (clear != null) return new WebResourceResponse(mimeType(urlPath), null, 200, "OK", CORS, new ByteArrayInputStream(clear));
         if (file == null) {
             String why = AgvnHtmlStandIn.why(root, urlPath, null);

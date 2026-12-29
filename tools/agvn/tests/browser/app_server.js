@@ -1,11 +1,13 @@
 /* A page game answered as "Chạy nhẹ" answers its WebView, over http on this computer. Copyright (c) 2026 agvn.io -
  * MIT License. The rules of AgvnHtmlActivity.intercept, AgvnHtmlFiles, AgvnHtmlStandIn, AgvnHtmlWrongKey, AgvnHtmlPages
- * and AgvnHtmlFs for a game in a folder, written again here, and in page_text.js what the app does to a page's text: a
- * rule changed there is changed here too. Types, pairs of formats, headers and the list of scripts are read from the
- * Java, so they cannot differ. Not here: a game packed in app.asar, and requests to other hosts (AgvnHtmlOutside).
+ * and AgvnHtmlFs for a game in a folder, written again here, in page_text.js what the app does to a page's text, and in
+ * file_list.js AgvnHtmlStamp: a rule changed there is changed here too. Types, pairs of formats, headers and the list of
+ * scripts are read from the Java, so they cannot differ. Not here: a game packed in app.asar, and requests to other
+ * hosts (AgvnHtmlOutside).
  * A game by hand, in any browser: node tools/agvn/tests/browser/app_server.js <folder of its page> [port] */
 const fs = require('fs'), http = require('http'), path = require('path');
 const { crc32 } = require('./samples.js'), { charsetOf, screenWide, withCompat } = require('./page_text.js');
+const { listFor } = require('./file_list.js');
 const MAIN = path.join(__dirname, '..', '..', '..', '..', 'app', 'src', 'main');
 const asset = name => fs.readFileSync(path.join(MAIN, 'assets', name), 'utf8');
 
@@ -116,7 +118,7 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
     if (plain) return answer(200, 'application/octet-stream', plain);
     if (isPicture(p) && !whole(file) && key)
       return shownEmpty('application/octet-stream', Buffer.concat([HEADER, xor(EMPTY)]), p, tried);
-    const clear = file ? null : decryptedFor(p);
+    const clear = file ? null : decryptedFor(p) || listFor(root, p, resolve);
     if (clear) return answer(200, mimeType(p), clear);
     if (!file && ends(p, '.png')) return shownEmpty('image/png', EMPTY, p, tried);
     if (!file || shortSound(p, file)) { told.missing.push(decode(p)); return none(); }

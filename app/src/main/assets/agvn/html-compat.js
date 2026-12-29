@@ -40,6 +40,7 @@
  * 13. Node's Buffer and require('crypto') (html-node-*.js, loaded first) for a plugin that decrypts its settings, and
  *     require('child_process') as an error it can catch. A module the app has not is an empty object, as before, but
  *     the console names it and so does the error that stops the game (5); so is an error in a script as it loads.
+ *     A script or a list the game ships itself, require('./js/libs/x'), is loaded as Node does (html-node-files.js).
  * 14. An Electron game's page (the app sets __agvnElectron first, AgvnElectronGame) gets require('electron') from
  *     html-electron.js, and every page game greenworks and steamworks.js (Steam) from html-steam.js, loaded before this.
  * 15. fs as a game scanning its folder needs it (an RPG Maker MV game's mod loader, 0.1.77, 06/11/2026): existsSync is
@@ -511,7 +512,7 @@
 
     if (typeof window.require !== 'function') {
         window.__agvnMissingModules = [];
-        window.require = function (name) {
+        var find = window.require = function (name, dir) {
             name = String(name).replace(/^node:/, '');
             if (modules[name]) return modules[name];
             // 14: an Electron game's own (html-electron.js), and Steam's for every game (html-steam.js), by name or by a
@@ -522,6 +523,9 @@
                 var own = tables[t];
                 if (own && (own[name] || own[base])) return own[name] || own[base];
             }
+            // 13: a file of the game's own; one it runs asks here too, with its folder
+            var file = window.__agvnNodeFiles && window.__agvnNodeFiles(name, typeof dir === 'string' ? dir : '', find);
+            if (file) return file.exports;
             // 13: an empty stand-in, so a plugin that only looks goes on; the one that stops the game names it (5)
             if (window.__agvnMissingModules.indexOf(name) < 0) window.__agvnMissingModules.push(name);
             console.error('[AGVN] app chưa hỗ trợ mô-đun Node: ' + name + ' (require("' + name + '"))');

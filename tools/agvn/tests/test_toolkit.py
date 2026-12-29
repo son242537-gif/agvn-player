@@ -453,6 +453,12 @@ class HtmlCompatTest(unittest.TestCase):
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
 
     @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_games_own_files_load_by_require(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_node_files_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True)
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
     def test_a_file_that_is_no_text_is_read_as_its_bytes(self):
         sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_fs_bytes_sim.js")
         out = subprocess.run(["node", sim], capture_output=True, text=True)
