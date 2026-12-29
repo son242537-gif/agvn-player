@@ -1,8 +1,10 @@
 # AGVN Player — Changelog
 
-## v0.1.0 (versionCode 2) — release candidate, chưa phát hành
-Prepared 2026-09-27 on `agvn/main`. Release after the RC test report (`docs/agvn/rc-test-report.md`) passes,
-then tag `v0.1.0`.
+Later versions are not listed here. What changed in each is in its player notes,
+`docs/agvn/release/ghi-chu-phat-hanh-v<version>.txt`; [`agvn/ROADMAP.md`](./agvn/ROADMAP.md) sums them up by period.
+
+## v0.1.0 (versionCode 2) — release candidate, never published
+Prepared 2026-09-27 on `agvn/main`. The first version on GitHub Releases is 0.1.4 (2026-10-01).
 
 - App identity `com.agvn.player`, data folder `/sdcard/AGVN-Player`, pinned asset downloads, release signing (#1)
 - Driver fallback + denylist, crash recorder, one-tap diagnostics export (#2)

@@ -67,7 +67,7 @@ public final class AgvnUpdateJob extends JobService {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ctx);
         if (!prefs.getBoolean(AgvnUpdateDialogs.PREF_AUTO, true)) return;
         try {
-            AgvnUpdateInfo info = AgvnUpdater.fetch(ctx); // the test build too, for a player who asked for it
+            AgvnUpdateInfo info = AgvnUpdateTurn.fetch(ctx); // the test build too, for a player who asked for it
             AgvnUpdateBadge.found(ctx, info);
             if (info == null || !info.isNewerThan(AgvnUpdater.installedCode(ctx))) return;
             if (prefs.getInt(PREF_NOTIFIED, 0) >= info.versionCode) return; // told once per version
@@ -90,7 +90,8 @@ public final class AgvnUpdateJob extends JobService {
         nm.notify(NOTIFICATION_ID, new Notification.Builder(ctx, CHANNEL)
                 .setSmallIcon(R.drawable.winlator_mark)
                 .setContentTitle(ctx.getString(R.string.agvn_update_available_title, info.versionName))
-                .setContentText(ctx.getString(R.string.agvn_update_notify_text))
+                .setContentText(ctx.getString(info.isBad(AgvnUpdater.installedName(ctx))
+                        ? R.string.agvn_nc_update_bad : R.string.agvn_update_notify_text))
                 .setContentIntent(tap)
                 .setAutoCancel(true)
                 .build());

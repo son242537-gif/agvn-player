@@ -2,11 +2,12 @@
 """
 Tests agvn-winhandler.exe 7's /key as another app on the phone would try it, and as the app does. In Wine:
 python3 -I key-test.py wine64 <agvn-winhandler.exe>; on Windows: python -I key-test.py <agvn-winhandler.exe> (a copy
-that leaves the PC's own mouse settings alone). No mouse or key press is sent, no process of the PC is ended.
+that leaves the PC's own mouse settings alone). No mouse or key press is sent, no process but the helper is ended.
 """
 import os, secrets, socket, struct, subprocess, sys, tempfile, time
 
 LIST, PROCESS, EXIT = 4, 5, 0  # RC_LIST_PROCESSES, RC_GET_PROCESS, RC_EXIT (winhandler.c)
+EXEC, KILL = 2, 3  # RC_EXEC, RC_KILL_PROCESS
 command, exe = sys.argv[1:-1], os.path.abspath(sys.argv[-1])
 if os.name == 'nt':
     with open(exe, 'rb') as f: code = f.read()
@@ -34,6 +35,8 @@ def check(what, ok):
     if not ok: failed.append(what)
 
 
+name = os.path.basename(exe).encode()
+itself = struct.pack('<i', len(name)) + name  # RC_KILL_PROCESS's request: the program to end
 failed = []
 stranger = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)  # its port says nothing to the helper: the key does
 for key in (secrets.token_bytes(8), None):
@@ -51,10 +54,14 @@ for key in (secrets.token_bytes(8), None):
             answers(bytes([EXIT]), wait=0.5)
             check('RC_EXIT without the key: it goes on', helper.poll() is None)
             check('the key: it answers', answers(listing, key) > 0)
+            answers(bytes([EXEC]) + itself, key, wait=0.5)
+            check('RC_EXEC ends no program', helper.poll() is None)
+            answers(bytes([EXIT]), key, wait=0.1)
+            check('RC_EXIT: it ends', helper.wait(10) == 0)
         else:
             check('started without /key: it answers, as before', answers(listing) > 0)
-        answers(bytes([EXIT]), key or b'', wait=0.1)
-        check('RC_EXIT: it ends', helper.wait(10) == 0)
+            answers(bytes([KILL]) + itself, wait=0.1)
+            check('RC_KILL_PROCESS: the program it names ends', helper.wait(10) == 1)
     finally:
         if helper.poll() is None: helper.kill()
 sys.exit(1 if failed else 0)

@@ -8,8 +8,11 @@ cần bấm "Cập nhật", rồi bấm "Cập nhật" thêm một lần trên h
 - **Tự kiểm tra:**
   - Mỗi ngày một lần, khi mở app, app xem có bản mới không.
   - Nếu có, app hiện "Có bản mới x.y.z" kèm ghi chú và dung lượng. Người chơi chọn "Cập nhật" hoặc "Để sau".
+  - Bản ra từng đợt thì máy chưa tới lượt không thấy gì. Máy đang ở một bản biết là lỗi thì được báo ngay, kèm câu "Bản
+    bạn đang dùng có lỗi, nên cập nhật."
   - Tắt được trong Cài đặt → Cập nhật ứng dụng.
-- **Kiểm tra bằng tay:** Cài đặt → **Cập nhật ứng dụng** → **Kiểm tra cập nhật**.
+- **Kiểm tra bằng tay:** Cài đặt → **Cập nhật ứng dụng** → **Kiểm tra cập nhật**. Luôn thấy bản mới nhất, không phải
+  chờ tới lượt.
 - **Chấm đỏ:** khi có bản mới, nút "Cài đặt" (thanh dưới, thanh bên khi xoay ngang, biểu tượng ở thư viện) và mục
   "Cập nhật ứng dụng" có chấm đỏ. Chấm mất khi máy đã lên bản đó.
 - **Thông báo của Android:** mỗi ngày một lần, app kiểm tra ngầm (cần mạng), kể cả khi người chơi không mở app. Có bản
@@ -24,7 +27,22 @@ cần bấm "Cập nhật", rồi bấm "Cập nhật" thêm một lần trên h
   khi cài. Nếu Android từ chối, app nói lý do của Android (thiếu bộ nhớ, tệp không hợp lệ...). Cách nào đã cài được bản
   mới thì lần sau app dùng cách đó trước. App không xét hãng máy; máy cài được bằng trình cài của máy thì không thấy gì
   khác.
+- **Máy chặn cài** (Tự động chặn của Samsung, Play Protect, Google xác minh nhà phát triển): trang "Máy chặn cài app"
+  trong Hướng dẫn nói từng trường hợp phải làm gì, và app có an toàn không. Nút "Xem hướng dẫn" mở trang đó có ở câu hỏi
+  "Bản mới chưa được cài" (trình cài của máy không cho app biết lý do), ở câu hỏi đã bật "Cho phép từ nguồn này" chưa (Tự
+  động chặn không cho bật), và ở lời báo khi phiên cài đặt của Android nói ai chặn (`AgvnInstallBlock`).
 - **Sau khi cập nhật:** game, save và cài đặt vẫn giữ nguyên, vì đây là cài đè cùng chữ ký, không phải gỡ ra cài lại.
+- **Gỡ app** (Android 11 trở lên): máy hỏi có "Giữ lại … dữ liệu ứng dụng" không, ô này không đánh dấu sẵn. Đánh dấu
+  thì cài lại app là còn thư viện, cài đặt và save nằm trong app. Không đánh dấu thì mất hết như trước. Thư mục game và
+  `AGVN-Player/Saves` trên bộ nhớ máy còn trong cả hai trường hợp. Giữ lại có cái giá của nó:
+  - Dữ liệu giữ lại chiếm vài GB bộ nhớ dù app không còn trên máy.
+  - Cài đặt đang hỏng cũng được giữ. App lỗi, gỡ ra để cài lại cho sạch thì đừng giữ.
+  - Máy từ chối bản có mã thấp hơn, hoặc ký bằng khoá khác, cho tới khi xoá dữ liệu đã giữ: cài lại app, gỡ lần nữa và
+    không đánh dấu.
+  - Có máy Xiaomi không hiện câu hỏi (có người ghi nhận trên Android 10). Gỡ bằng adb hay chợ ứng dụng cũng không hỏi.
+    Không hỏi là mất hết.
+  - Android 10 đã có câu hỏi này nhưng app không bật: máy có thẻ nhớ thì trình gỡ của Android 10 tự đóng ngay lúc tính
+    dung lượng, và không gỡ được app nữa (`hasFragileUserData` trong `AndroidManifest.xml`, `values-v30/agvn_bools.xml`).
 - **Không cài được không cần hỏi:** app giữ mức Android 9 (targetSdk 28) như Winlator, nên Android luôn bắt bấm
   xác nhận.
 - **Không ép cập nhật** (luật của anh Sơn, 09/10/2026): người chơi tự chọn "Cập nhật" hay "Để sau", tắt được "Tự
@@ -52,26 +70,86 @@ Quyết định của anh Sơn ngày 01/12/2026, thay cho "một kênh, không c
 powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -BanThu
 ```
 
+## Ra bản từng đợt
+
+Bản cho mọi máy có thể báo cho một phần số máy trước, để một bản lỗi không tới mọi máy cùng lúc:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -TiLe 20         # đăng, báo cho 20% số máy
+powershell -ExecutionPolicy Bypass -File .\tools\agvn\doi-ti-le.ps1 -Ban 0.1.149 -TiLe 100   # sau đó báo cho mọi máy
+```
+
+- **Giữa hai lệnh chờ một hai ngày**, xem nhật ký khách gửi. Lệnh thứ hai chỉ sửa một dòng trong tệp phiên bản, không
+  dựng lại gì. Có lỗi nặng thì rút bản đó (mục dưới), đừng hạ tỉ lệ. Không ghi `-TiLe` thì mọi máy được báo ngay.
+- **Máy nào được báo trước:** mỗi máy tự bốc một số từ 0 tới 99 rồi giữ lại (`AgvnUpdateTurn`). Kiểm tra cập nhật không
+  gửi số đó đi; nó chỉ có trong nhật ký mà người chơi tự gửi (`agvn_update_draw`). Mỗi bản bắt đầu từ những số khác, để
+  không phải lúc nào cũng cùng một nhóm máy gặp lỗi trước. Tăng tỉ lệ thì máy đã được báo vẫn được báo.
+- **Không phải chờ tới lượt:** ai tự bấm "Kiểm tra cập nhật", máy bật "Nhận bản thử", và máy đang ở một bản biết là lỗi.
+  Link tải chung cũng ra bản mới ngay.
+- **Bản biết là lỗi:** script đăng bản tự ghi mọi bản đã rút bằng `rut-ban.ps1`. Bản lỗi mà không rút thì ghi thêm lúc
+  đăng bản sửa: `-BanLoi 0.1.149`. Những bản sau đó tự ghi tiếp.
+- Trong `agvn-update.txt`, đó là hai dòng `share=20` và `bad=0.1.149,0.1.150-thu165`. Thiếu dòng `share=` hoặc ghi sai
+  số thì app coi như 100.
+- **Máy ở bản mang mã 162 trở về trước** không hiểu hai dòng này nên vẫn được báo ngay. Vì vậy bản đầu tiên có tính năng
+  này còn tới mọi máy cùng lúc, từ bản kế tiếp mới ra từng đợt được.
+
 ## Quay về bản cũ khi bản mới lỗi
+
+**Việc đầu tiên: rút bản lỗi**, để không máy nào nhận thêm nó. Khoảng một phút, không phải dựng gì (thêm `-DryRun` để
+xem trước sẽ làm gì):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\agvn\rut-ban.ps1 -Ban 0.1.149          # bản cho mọi máy
+powershell -ExecutionPolicy Bypass -File .\tools\agvn\rut-ban.ps1 -Ban 0.1.149-thu163   # bản thử
+```
+
+- **Bản cho mọi máy:** bản liền trước trở lại làm "Latest". Máy chưa cập nhật thôi được mời bản lỗi, link tải chung ra
+  lại bản trước. Chấm đỏ mất ở lần kiểm tra kế tiếp của máy, trong vòng một ngày.
+- **Bản thử:** `agvn-update.txt` của nó không còn dòng `apk=`, nên máy bật "Nhận bản thử" chỉ thấy bản cho mọi máy.
+- **Không cứu được máy đã lên bản lỗi**, và máy đang tải dở nó ngay lúc đó: Android không cho lùi. Những máy này chỉ
+  hết lỗi khi có bản mới mang mã cao hơn bản bị rút. Script đăng bản tự đòi mã như vậy, và ghi bản đã rút vào tệp phiên
+  bản để các máy này được báo ngay, kể cả khi bản mới ra từng đợt.
+- Không xoá APK nào: bản bị rút vẫn ở trang Releases, tên có thêm "(đã rút)".
 
 Android không cài đè bản có mã thấp hơn, nên "quay về" nghĩa là **phát hành lại mã nguồn cũ với mã phiên bản cao hơn**.
 
-- **Bản dự phòng hiện tại:** 0.1.115 (mã 117), commit `952b1794`.
-  - Nhánh giữ mã nguồn: `agvn/backup-0.1.115` (cũng là thẻ `v0.1.115`).
+- **Bản dự phòng hiện tại:** 0.1.147 (mã 161), commit `c3e5e3df`, chọn ngày 29/12/2026. Mọi máy nhận nó từ 19/12, hơn
+  4.400 lượt tải trong chín ngày, và tới 25/12 chưa ca hỗ trợ nào cho thấy app hỏng với mọi game.
+  - Nhánh giữ mã nguồn: `agvn/backup-0.1.147` (cũng là thẻ `v0.1.147`).
   - APK đã ký, đường dẫn cố định, không đổi khi có bản mới:
-    `https://github.com/son242537-gif/agvn-player/releases/download/v0.1.115/AGVN-Player.apk`
+    `https://github.com/son242537-gif/agvn-player/releases/download/v0.1.147/AGVN-Player.apk`
+    (SHA-256 `71fb55ddea6724ca99a088f6a3d3b11d1a5a50f82db76d5b616ea2426005b8b4`).
+  - Bản dự phòng trước đó vẫn còn: 0.1.115 (mã 117), nhánh `agvn/backup-0.1.115`, APK ở trang của thẻ `v0.1.115`
     (SHA-256 `5094fa791f335b0b9cb029538e41d722fe364384b9e0e66b4e09bd3dcf92bd1c`).
-- **Một máy muốn quay về ngay:** gỡ app rồi cài APK ở đường dẫn trên. Gỡ app thì mất cài đặt và thư viện trong app;
-  thư mục game trên bộ nhớ máy vẫn còn, thêm lại là được. Không gỡ thì Android từ chối cài bản mã thấp hơn.
+- **Một máy muốn quay về ngay:** gỡ app rồi cài APK ở đường dẫn trên. Máy hỏi "Giữ lại … dữ liệu ứng dụng" thì đừng
+  đánh dấu: còn dữ liệu của bản mới, cũng như khi không gỡ, Android từ chối cài bản mã thấp hơn. Vì vậy cài đặt, thư viện
+  và save nằm trong app sẽ mất, nên sao lưu save trước; thư mục game trên bộ nhớ máy vẫn còn, thêm lại là được.
 - **Mọi máy quay về, không ai phải gỡ app:**
-  1. Phiên cloud tạo commit trên nhánh `agvn/backup-0.1.115`: chỉ tăng `AGVN_VERSION_CODE` lên cao hơn mọi bản đã
-     đăng (cả bản thử) và đặt `AGVN_VERSION_NAME` mới, kèm ghi chú phát hành.
-  2. Trên PC: `git fetch origin`, `git checkout agvn/backup-0.1.115`, `git pull`, rồi chạy script như thường.
+  1. Phiên cloud tạo commit trên nhánh `agvn/backup-0.1.147`: chỉ tăng `AGVN_VERSION_CODE` lên cao hơn mọi bản đã
+     đăng (cả bản thử, cả bản đã rút) và đặt `AGVN_VERSION_NAME` mới, kèm ghi chú phát hành. Nhánh này mang script và cách
+     dựng của lúc đó: thiếu nhiều bước kiểm, và trên PC dừng ở "'glslangValidator' is not recognized". Nên lấy thêm vào
+     cùng commit:
+
+     ```
+     git checkout 3d5fb5d6 -- "tools/agvn/*.ps1" tools/agvn/chay-thu-nhe.py
+     git checkout 3d5fb5d6 -- tools/agvn/tests/test_renpy7_start.py app/src/main/cpp/CMakeLists.txt
+     ```
+
+     Lấy đúng ở commit đó, đừng lấy ở nhánh phát hành: ở đó các tệp này đổi theo mã mới, bài thử của 0.1.147 hỏng và
+     script dừng. Đã thử trên PC với 0.1.147: mọi bài thử nhẹ đạt, hai bài thử Java đọc script đạt, phần C++ dựng được. Cả
+     APK thì chưa dựng, chờ lần thử ở cuối mục này. Bản dự phòng chọn sau này có sẵn các tệp đó thì bỏ hai lệnh trên.
+  2. Trên PC: `git fetch origin`, `git checkout agvn/backup-0.1.147`, `git pull origin agvn/backup-0.1.147`, rồi chạy
+     script như thường, thêm `-TangToiDa 200`: 0.1.147 nặng hơn các bản sau 0.1.148 từ 48 MB trở lên, không thêm thì script
+     dựng xong mới dừng.
   3. Máy nào cũng nhận nó như một bản cập nhật bình thường. Cài đặt và game của người chơi giữ nguyên.
 - **Bản vá gấp trong lúc nhánh chính đang có việc lớn chưa thử:** cũng làm trên nhánh dự phòng, chỉ lấy đúng commit
   cần vá, rồi phát hành từ đó.
-- Khi một bản mới đã chạy ổn trên mọi máy, bản đó thành bản dự phòng mới: tạo nhánh `agvn/backup-<phiên bản>` tại
-  commit của nó và sửa ba dòng ở mục "Bản dự phòng hiện tại".
+- **Xem lại mỗi tháng:** bản nào đã chạy ổn vài ngày trên mọi máy, không ai báo lỗi nặng, thì thành bản dự phòng mới.
+  Đừng chọn bản vừa ra, vì có lỗi vài ngày sau mới lộ. Tạo nhánh tại đúng commit của nó bằng
+  `git push origin v<phiên bản>:refs/heads/agvn/backup-<phiên bản>`, rồi sửa mục "Bản dự phòng hiện tại" ở trên và dòng
+  "Going back" trong `CLAUDE.md`. Script đăng bản nhắc việc này khi bản dự phòng đã cũ hơn một tháng.
+- **Chọn xong thì thử một lần:** làm bước 1 và 2 ở trên nhưng đăng bằng `-BanThu`. Trên một máy đã bật "Nhận bản thử", có
+  game và save, cập nhật ngay trong app, rồi mở lại game và nạp save cũ. Như vậy lúc cần mới chắc là quay về được.
 
 ## Đăng bản mới (trên PC của anh Sơn)
 
@@ -104,16 +182,132 @@ Script làm những việc sau:
 
 1. Đọc phiên bản trong `gradle.properties`. Mã phải lớn hơn bản đang đăng, vì Android chỉ cài đè bản có mã lớn hơn.
    Nếu chưa tăng, script dừng và báo.
-2. Chạy bài kiểm tra và dựng APK ký bằng khoá phát hành (`-PagvnRequireReleaseSigning=true`).
-3. Tạo `build\agvn-update\AGVN-Player.apk` và `agvn-update.txt` (mã, tên, đường tải, dung lượng,
-   SHA-256, ghi chú).
-4. Đăng release `v<phiên bản>`. Release được tạo ở dạng nháp, tải đủ hai file lên rồi mới công bố. Nhờ vậy điện
+2. Dừng nếu còn tệp chưa commit, vì APK phải đúng là mã của commit mà release trỏ tới. Tệp mới nằm ngoài `app/` (ghi
+   chú, nhật ký) thì không sao.
+3. Chạy mọi bài thử: game web, Ren'Py, bộ công cụ, bản dịch (`tools/agvn/chay-thu-nhe.py`, khoảng một phút, cần
+   Python và node), rồi bài thử Java cùng lượt dựng APK ký bằng khoá phát hành (`-PagvnRequireReleaseSigning=true`).
+4. Kiểm APK vừa dựng: ký đúng khoá ghi ở `release_cert_sha256` trong `scripts/agvn/pins.txt`, đúng tên gói và mã phiên
+   bản, không nặng hơn bản đang đăng quá 15 MB. Bản nào cần nặng hơn thật thì thêm `-TangToiDa <số MB>`.
+5. Quét virus bằng Windows Defender: APK và bốn gói app tải thêm khi cần (Proton 10, Proton 11, Wine Mono, gói khởi tạo
+   Proton 9 x86_64), khoảng năm phút. PC chưa có gói Proton 11 thì lượt dựng ở bước 3 tải về (117 MB). Có cảnh báo thì
+   dừng, nói tên cảnh báo và tệp nào bị báo. Thiếu một gói, hoặc quét không được, cũng dừng, không coi là sạch: trước
+   mỗi lần quét, script thử máy quét bằng một tệp mẫu vô hại. Các tệp được chép tạm sang `C:\Users\Public` để quét, vì
+   tệp nằm trong `C:\_gamesafe_work` (Dev Drive) thì Defender báo sạch mà không xem. Kiểm kỹ rồi và chắc là báo nhầm thì
+   chạy lại, thêm `-ChoQuaQuet "<tên cảnh báo>"`; cảnh báo tên khác vẫn làm script dừng.
+6. Tạo `build\agvn-update\AGVN-Player.apk` và `agvn-update.txt` (mã, tên, đường tải, dung lượng,
+   SHA-256, ghi chú, thêm tỉ lệ số máy và các bản lỗi nếu có).
+7. Đăng release `v<phiên bản>`. Release được tạo ở dạng nháp, tải đủ hai file lên rồi mới công bố. Nhờ vậy điện
    thoại không bao giờ thấy thông tin trỏ tới một APK chưa có.
+8. Kiểm lại như một điện thoại (`kiem-ban-dang.ps1`): đọc `agvn-update.txt` ở địa chỉ công khai, tải APK nó chỉ, so
+   dung lượng, SHA-256, khoá ký, mã phiên bản, và link tải chung. Hỏng thì script nói hỏng gì và lệnh rút bản đó.
+
+Bước nào từ 1 tới 6 hỏng thì script dừng ngay, chưa có gì lên GitHub. `-DryRun` cũng qua đủ các bước đó.
+
+**Chạy thử trên điện thoại trước khi đăng.** Chạy script trên với `-DryRun`, cắm điện thoại có sẵn game, rồi:
+
+```powershell
+python .\tools\agvn\thu-tren-may.py --cai build\agvn-update\AGVN-Player.apk "@C:\AGVN\game-thu.txt"
+```
+
+- Nó cài đè bản mới, mở thư viện, rồi mở lần lượt từng game trong danh sách, chờ từ nửa phút tới hai phút rưỡi, chụp
+  hình và in ĐẠT hoặc HỎNG kèm lý do (văng, app báo lỗi, màn hình một màu, chạy nhầm cách). Có game HỎNG thì chưa đăng.
+- Danh sách mỗi dòng một `cách=tên thẻ` (`windows=...`, `html=...`, `renpy=...`; `-h` in ra đủ tám cách), mỗi cách chạy
+  ít nhất một game. Tệp này để ngoài kho mã vì có tên game.
+- ĐẠT chỉ có nghĩa là game lên và có hình, nên vẫn phải xem lại hình trong `build\thu-tren-may`.
+- Điện thoại đang có người dùng (khoá của phiên khác, game đang mở) thì nó không đụng vào, chỉ báo BẬN.
+- Một máy không nói thay cho chip khác, nhất là Mali: bản đổi phần đồ hoạ vẫn đi bản thử trước.
 
 Muốn cài bằng cáp thì dùng đúng APK trong `build\agvn-update`. Bản dựng tay bằng `gradlew` cũng dùng mã trong
 `gradle.properties`, nhưng chỉ ký khoá phát hành khi tìm thấy `keystore.properties`. Không có thì nó ký khoá debug,
 và Android báo `INSTALL_FAILED_UPDATE_INCOMPATIBLE` khi cài đè. Chạy một lần
 `setx AGVN_KEYSTORE_PROPS "C:\AGVN\Keys\keystore.properties"` rồi mở cửa sổ PowerShell mới để bản dựng tay cũng ký đúng khoá.
+
+## Mỗi tuần: ca hỗ trợ trên 1.000 lượt tải
+
+Để thấy bản mới có làm khách đỡ hỏng hay không. Xuất sổ ca hỗ trợ ra tệp CSV có ba cột "ngày", "bản", "nhóm" (thêm "xong"
+cũng được), để ngoài kho mã vì đó là chuyện của khách. Excel thì lưu kiểu "CSV UTF-8". Rồi chạy:
+
+```powershell
+python .\tools\agvn\bang-do.py C:\AGVN\ca-ho-tro.csv
+```
+
+Script đọc lượt tải công khai trên GitHub (máy mới cài và máy cập nhật đều tính) rồi in bảng theo bản, theo nhóm lỗi, theo
+tuần. GitHub chỉ cho tổng số tới lúc đó, nên bảng theo tuần có từ lần chạy thứ hai: chạy mỗi tuần một lần, cùng một ngày
+trong tuần. Giữ nguyên tên nhóm (kẹt lúc mở, màn đen hoặc văng, lỗi script, chạm và phím, hình và phim, cài và cập nhật,
+chậm và nóng) thì bốn tuần liền mới so được trước và sau một đợt sửa.
+
+## Gói nền: làm nhẹ, và giữ bản của mình
+
+APK gói sẵn hai gói lớn mà mọi game Windows cần: bộ hệ thống (`imagefs.tar.zst`) và Proton 9. Bản dựng tải chúng từ kho
+của người khác, và phân nửa bộ hệ thống là phần gỡ lỗi mà chỉ người viết các thư viện đó cần.
+
+`scripts/agvn/goi-nen/lam-goi-nen.py` làm hai gói nhẹ hơn từ hai gói gốc, trên PC, không tải và không đăng gì. Đo ngày
+29/12/2026:
+
+| Gói | Trong APK | Trên máy, sau khi bung | Phần gỡ lỗi |
+|---|---|---|---|
+| `imagefs.tar.zst` | 193,4 → 103,4 MB | 893 → 438 MB | 428,3 → 0 MB |
+| `proton-9.0-arm64ec.tar.zst` | 73,6 → 68,4 MB | 516 → 496 MB | 24,6 → 5,0 MB |
+
+- Phần Android nạp vào bộ nhớ của mỗi thư viện y nguyên từng byte, và mọi tên hàm còn đủ, vì nhật ký văng của Wine ghi
+  "mô-đun!tên hàm". Script tự so lại từng tệp sau khi nén, hỏng một tệp là dừng.
+- `win32u.so` của Proton 9 để nguyên: app sửa nó lúc chạy và nhận ra nó bằng SHA-256. Sau này sửa thêm một tệp của Wine
+  theo cách đó thì ghi cả hai mã, vì máy cài từ trước giữ tệp gốc.
+- MangoHud và một lớp Vulkan không ai mở được thì bỏ hẳn.
+
+**Chốt trước: 18 phông của Microsoft trong `imagefs`** (`usr/share/fonts/truetype/ms`). Đưa nguyên gói lên kho của mình là
+chính mình phát lại phông của họ. Thêm `--bo-phong-microsoft` thì script bỏ chúng ra (gói còn 80,5 MB, trên máy còn 386 MB),
+nhưng chưa có phông nào thay: đó là phông tiếng Hàn (`malgun.ttf`), Nhật (`YuGothR.ttc`), Trung (`simsun.ttc`), Thái
+(`LeelawUI.ttf`)..., và môi trường Windows không có bản thứ hai. Nên chọn phông mở để thay rồi hãy bỏ.
+
+**Việc của anh, một lần:**
+
+1. Làm hai gói, khoảng mười phút. Gói mới nằm trong `app\agvn-downloads\goi-nen`, gói gốc được giữ ở `goc` trong đó, đừng xoá:
+
+   ```powershell
+   cd C:\AGVN\ap
+   python -m pip install zstandard
+   python .\scripts\agvn\goi-nen\lam-goi-nen.py
+   ```
+
+2. Chép hai gói mới đè lên `app\src\main\assets`. Trên một nhánh thử, sửa `scripts/agvn/pins.txt` và `AgvnSystemSetup` đúng
+   như những dòng script in ở cuối, rồi commit, **chưa push**. Đừng tăng `ImageFsInstaller.LATEST_VERSION`: tăng thì mọi máy
+   phải bung lại từ đầu mà không được gì. Máy đã cài giữ bộ hệ thống cũ, chỉ lợi phần APK nhẹ.
+3. Dựng bằng `dang-ban-cap-nhat.ps1 -DryRun`, cài trên một máy **chưa có app** (hoặc đã xoá dữ liệu app). Mở mỗi loại một
+   game: Unity, Unreal, RPG Maker chạy bằng Windows, game có phim, game 32-bit, game OpenGL. Game nào văng thì xem nhật ký
+   còn tên hàm.
+4. Ổn thì đưa hai gói lên kho, rồi mới push commit đó. Push trước thì PC khác không tìm đâu ra gói đúng mã:
+
+   ```powershell
+   gh release create goi-nen-1 `
+     app\agvn-downloads\goi-nen\imagefs.tar.zst `
+     app\agvn-downloads\goi-nen\proton-9.0-arm64ec.tar.zst `
+     --repo son242537-gif/agvn-player --prerelease `
+     --title "AGVN Player: gói nền để dựng app (1)" `
+     --notes "Bộ hệ thống và Proton 9 của https://github.com/stevenmx2/winlator-imagefs-v2, đã bỏ phần gỡ lỗi bằng scripts/agvn/goi-nen. Giấy phép: docs/agvn/LICENSES.md. Chỉ dùng khi dựng app, không cài bằng tay."
+   ```
+
+5. Thử như một PC mới: đổi tên hai gói trong `app\src\main\assets`, rồi chạy
+   `.\gradlew.bat downloadImageFS downloadProton "-PagvnAssetCache=C:\AGVN\thu-tai"`. Hai gói phải về đủ, không có dòng lỗi nào.
+
+**Vì sao cần bản của mình:** tài khoản giữ hai gói đã đổi tên một lần; kho đó mất thì PC mới không dựng được app. Từ sau
+bản 0.1.148, bản dựng hỏi `goi-nen-1` trước, và hỏi `thanh-phan-1` cho Proton 10, Proton 11, Wine Mono. Chưa có tệp, hoặc tệp
+không đúng `pins.txt`, thì nó lấy ở chỗ cũ như trước. Đổi gói lần nữa thì mở `goi-nen-2` và sửa tên trong
+`app/build.gradle`; đừng đè tệp lên release cũ. Chỉ muốn có bản dự phòng, chưa đổi gói: làm bước 4 với hai tệp trong `goc`.
+
+**Các bản Proton người chơi tự tải thêm** (danh sách trong `ProtonPackageManager`) cũng nằm ở tài khoản đó. App hỏi
+`thanh-phan-1` trước, theo đúng tên tệp, không có mới lấy ở chỗ cũ. Đưa bản của mình lên lúc nào cũng được, không cần ra
+bản mới; so SHA-256 với danh sách trước, vì app không nhận tệp sai:
+
+```powershell
+$d = "C:\AGVN\proton-them"
+gh release download c --repo stevenmx2/winlator-imagefs-v2 --dir $d -p proton-9.0-x86_64.tar.zst
+gh release download d --repo stevenmx2/winlator-imagefs-v2 --dir $d -p proton-wine-10.0-5-arm64ec.tar.zst `
+  -p proton-10.0-5-x86_64.wcp -p proton-wine-11.0-1-arm64ec.wcp.xz
+gh release download protons-zst-latest --repo stevenmx2/winlator-imagefs --dir $d -p "proton-10-arm64ec.tar.zst.*"
+Get-FileHash $d\* | Format-List Path, Hash
+gh release upload thanh-phan-1 (Get-ChildItem $d).FullName --repo son242537-gif/agvn-player
+```
 
 ## Link tải cho người chơi
 
@@ -125,8 +319,26 @@ Link chạy được vì mọi release đều có file tên đúng `AGVN-Player.
 
 - Dùng làm nút "Tải AGVN Player" trên agvn.io, hoặc cho một địa chỉ ngắn như `agvn.io/tai` chuyển hướng về đây.
   Ra bản mới không phải đổi link.
-- Chrome hỏi "Tệp này có thể gây hại": chọn "Vẫn tải xuống". Mọi file APK tải từ web đều bị hỏi như vậy.
-- Mở link trong Facebook, Messenger hay Zalo mà không tải: bấm ⋮ → "Mở bằng trình duyệt", rồi bấm lại link.
+- Dung lượng ghi bằng tay ở hai chỗ, đoạn dưới đây và `release/HUONG-DAN-CAI-AGVN-PLAYER.txt`, rồi ở trang web. APK
+  lệch quá 20 MB so với số đó thì script đăng bản nhắc sửa. Sửa cả ba đúng lúc đăng bản chính, kể cả khi ra từng đợt, vì
+  link trên đổi sang bản mới ngay lúc đó. Đừng sửa trước; đăng bản thử thì link không đổi nên cũng chưa sửa.
+- **Bản kế tiếp phải sửa:** nó chỉ còn chừng 593 MB (máy đếm kiểu 1024 ghi 565), và nhẹ hơn nữa nếu đã đổi gói nền. Để
+  số cũ thì người chơi tưởng tệp tải dở, xoá đi tải lại mãi. Lấy đúng số script in ra.
+
+Chữ đặt cạnh nút tải trên agvn.io, chép nguyên sang trang đó. Phần lớn ca cài hỏng là do tệp tải dở từ trình duyệt:
+
+> - **Nặng khoảng 640 MB** (có máy ghi 613 MB, vẫn là đủ). Nên dùng Wi-Fi, để màn hình sáng, chờ trình duyệt báo tải
+>   xong rồi mới mở.
+> - **Máy cài được:** Android 9 trở lên, bản 64-bit, còn trống ít nhất 4 GB cộng dung lượng game. RAM từ 6 GB và chip
+>   Snapdragon là tốt nhất.
+> - **Máy không cài được:** Android 8 trở xuống, và máy chạy Android 32-bit (thường là máy giá rẻ ít RAM, có khi vẫn
+>   còn mới). Máy 32-bit thì lúc cài báo "không tương thích với điện thoại", tải lại cũng không cài được.
+> - **Chrome hỏi "Tệp này có thể gây hại":** chọn "Vẫn tải xuống". Mọi file APK tải từ web đều bị hỏi như vậy.
+> - **Bấm mà không tải** (đang mở trong Facebook, Messenger hay Zalo): bấm ⋮ → "Mở bằng trình duyệt", rồi bấm lại.
+> - **Cài mà báo "gói có vẻ không hợp lệ" hoặc "sự cố khi phân tích cú pháp gói":** thường là file tải dở. Xem dung
+>   lượng của nó, nhẹ hơn hẳn số ở trên là tải dở. Xoá file đó, rồi tải lại từ đầu bằng Chrome.
+> - **Đã có app rồi** thì không cần tải ở đây: trong app, vào Cài đặt → "Cập nhật ứng dụng". Đứt mạng thì app tải tiếp
+>   phần còn lại, và tự kiểm file trước khi cài.
 
 ## An toàn
 
@@ -141,19 +353,25 @@ Khoá ký chỉ nằm trên PC của anh Sơn. Kẻ xấu có sửa được fil
 thoại không cài.
 
 App không gửi gì về máy điện thoại, chỉ tải hai file công khai. Đây là ngoại lệ đã được anh Sơn đồng ý, ghi ở quy
-định 3 trong `CLAUDE.md`. Lần kiểm tra ngầm mỗi ngày (`AgvnUpdateJob`) cũng chỉ đọc `agvn-update.txt` như vậy.
+định 3 trong `CLAUDE.md`. Lần kiểm tra ngầm mỗi ngày (`AgvnUpdateJob`) cũng chỉ đọc `agvn-update.txt` như vậy. Bản ra
+từng đợt thì máy tự xét đã tới lượt mình chưa, không hỏi ai.
 
 ## Mã nguồn
 
 - `app/src/main/java/com/winlator/cmod/agvn/`:
   - `AgvnUpdateInfo`: đọc `agvn-update.txt`;
+  - `AgvnUpdateTurn`: bản ra từng đợt đã tới lượt máy này chưa;
   - `AgvnUpdater`: tải, tải tiếp, kiểm tra, dọn file;
   - `AgvnUpdateDialogs`: mục Cài đặt và kiểm tra mỗi ngày;
   - `AgvnUpdateInstall`: tải có thanh tiến độ và mở trình cài của Android;
+  - `AgvnInstallBlock`: ai chặn một phiên cài đặt, đọc từ mã Android trả về;
   - `AgvnUpdateBadge` và `AgvnUpdateDot.kt`: chấm đỏ;
   - `AgvnUpdateJob`: kiểm tra ngầm mỗi ngày (JobScheduler) và thông báo.
 - Quyền `REQUEST_INSTALL_PACKAGES` và `cache-path` `updates/` trong `res/xml/file_paths.xml` (FileProvider có sẵn).
-- `tools/agvn/dang-ban-cap-nhat.ps1`: script đăng bản.
+- `tools/agvn/dang-ban-cap-nhat.ps1`: script đăng bản. `kiem-ban-dang.ps1` kiểm bản đang đăng (chỉ đọc, chạy lúc nào
+  cũng được), `doi-ti-le.ps1` đổi tỉ lệ số máy được báo, `rut-ban.ps1` rút bản lỗi, `ham-chung.ps1` là phần dùng chung.
+  Bài thử `test_dang_ban.py`, `test_doi_ti_le.py` và `test_rut_ban.py` chạy chúng với một thư mục đóng vai trang
+  Releases, không đụng tới GitHub.
 
 ## Khi có lỗi
 
@@ -161,6 +379,11 @@ App không gửi gì về máy điện thoại, chỉ tải hai file công khai.
   adb một lần, từ đó cập nhật trong app được.
 - **"Chưa có bản cập nhật nào được đăng":** chưa có release nào có `agvn-update.txt`.
 - **HyperOS/MIUI** có thể hiện thêm màn hình quét an toàn của Xiaomi trước khi cài. Chỉ cần bấm tiếp.
+- **Google xác minh nhà phát triển:** từ tháng 1/2027, Google mở dần ra mọi nước, cho mọi cách cài. App của người chưa
+  đăng ký thì máy không cho cài lẫn cập nhật, trừ khi người chơi tự bật một mục trong Tuỳ chọn cho nhà phát triển, chờ
+  24 giờ, rồi mở lại mục đó để xác nhận và chọn 7 ngày hoặc vô thời hạn. Hết hẳn chỉ khi anh Sơn đăng ký tên gói
+  `com.agvn.player` và khoá ký với Google (Android Developer Console: xác minh danh tính, 25 USD). Đăng ký rồi thì bỏ hai
+  bước về việc này ở `agvn_guide_install_steps`.
 - **"App not installed as package appears to be invalid" hoặc "APK contains no signature files" khi cài từ file:**
   - Thường do file APK trên máy hỏng hoặc chưa tải đủ: tải bằng app tăng tốc, mạng chập chờn, hoặc chép qua Zalo, Drive,
     thẻ nhớ. Trình cài vẫn đọc được tên và biểu tượng app, nhưng khi kiểm chữ ký trên cả file thì sai.

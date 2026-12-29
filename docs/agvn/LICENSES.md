@@ -21,18 +21,22 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - Proton 10.0-4 arm64ec (Wine thứ hai, cho game có phim WMV3 mà Proton 9 không phát được): LGPL 2.1.
     App giữ nguyên gói `proton-10.0-4-arm64ec.wcp` của bản phát hành `build-bionic-layers-20260930-v9` tại
     https://github.com/The412Banner/proton-wine (SHA-256 ghim trong `scripts/agvn/pins.txt`); mã nguồn đúng bản này là
-    nhánh `proton_10.0` của kho đó, dựng từ Proton 10 của Valve (https://github.com/ValveSoftware/wine).
+    nhánh `proton_10.0` của kho đó, dựng từ Proton 10 của Valve (https://github.com/ValveSoftware/wine). Bản dựng 21 của
+    cùng kho (`build-bionic-layers-20261222-v21`, commit 472879871) đã chuẩn bị, chưa bật
+    ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)).
   - Proton 11.0-3 arm64ec (Wine thứ ba, từ 02/12/2026, cho game mà Proton 10 vẫn không phát được phim hay nhạc):
     LGPL 2.1. Không nằm trong APK: app tải khi game cần, từ bản phát hành `thanh-phan-1` của kho này, nơi anh Sơn đặt
     nguyên gói `proton-11.0-3-arm64ec.wcp` của bản phát hành `build-bionic-layers-20261124-v18` tại
     https://github.com/The412Banner/proton-wine (SHA-256 ghim trong `scripts/agvn/pins.txt`). Mã nguồn đúng bản này
-    là nhánh `proton_11.0-3` của kho đó, dựng từ Proton 11 của Valve. Xem [`proton-11.md`](./proton-11.md).
+    là nhánh `proton_11.0-3` của kho đó, dựng từ Proton 11 của Valve. Xem [`proton-11.md`](./proton-11.md). Bản dựng 21
+    (`build-bionic-layers-20261222-v21`, commit b89448be0) đã chuẩn bị, chưa bật.
   - Wine Mono 9.3.1 (bộ chạy .NET cho Wine, chỉ giải nén cho game cần .NET): nhiều giấy phép, theo `COPYING` của nó.
     Phần Mono là MIT X11 hoặc LGPL; FNA là MS-PL và MIT; FAudio, SDL2 và các thư viện đi kèm FNA là zlib; WinForms và
     WPF là MIT; SharpZipLib là GPL có ngoại lệ. Wine Mono chạy riêng trong Wine, không liên kết vào app. App giữ
     nguyên file phát hành gốc `wine-mono-9.3.1-x86.tar.xz`. Mã nguồn đúng bản này là `wine-mono-9.3.1-src.tar.xz`
     trên trang phát hành https://github.com/wine-mono/wine-mono/releases/tag/wine-mono-9.3.1; kho mã:
-    https://gitlab.winehq.org/mono/wine-mono.
+    https://gitlab.winehq.org/mono/wine-mono. Bản 10.4.1 cho Proton 10 và 11 đã chuẩn bị, chưa bật: cùng nơi phát hành, thẻ
+    `wine-mono-10.4.1`, mã nguồn `wine-mono-10.4.1-src.tar.xz`.
   - Phông DejaVu (có trong imagefs): giấy phép Bitstream Vera, phần DejaVu là public domain. Từ bản 0.1.40 app tạo
     trên máy bản đổi tên "Tahoma" và "Segoe UI" của DejaVu Sans cho chữ DirectWrite (`AgvnDwriteFonts`). Giấy phép cho
     sửa phông khi tên mới không chứa "Bitstream" hay "Vera"; dòng bản quyền và nguyên văn giấy phép trong phông được
@@ -42,7 +46,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     `app/src/main/assets/agvn/html-rmmv-gfx.js`, được sửa từ `app/src/main/assets/html5/shims/packs/rmmv.js` của họ
     (commit 4129f19, 14/12/2026): shader bản đồ MV/MZ dựng highp, blur cường độ 0 một lượt, băng lỗi không nhận chạm.
     Tệp đó mang giấy phép GPL 3 (không phải MIT như các tệp AGVN khác), ghi công ở đầu tệp và ở màn giấy phép trong
-    app. Các thứ khác học từ GameNative (`html-audio-compat.js`, `AgvnHtmlFiles.decode`) là viết lại, vẫn MIT.
+    app. Các thứ khác học từ GameNative (`html-audio-compat.js`, `AgvnHtmlFiles.decode`, thứ tự bộ giải mã WMA ở
+    `AgvnWine10.WMA_RANKS`) là viết lại, vẫn MIT.
   - Winlator-Ludashi (https://github.com/StevenMXZ/Winlator-Ludashi, GPL 3 từ 11/11/2026; phần app dùng làm gốc là bản
     trước ngày đó, MIT): các đoạn lấy **sau** ngày đó giữ GPL 3, tên commit ghi ở chú thích cạnh mã:
     - `387e33c4` (24/12/2026): cò L2/R2 của tay cầm gửi bằng phím (`ExternalController`), bộ đệm của `FakeInputWriter`.
@@ -55,6 +60,9 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - DXVK, D8VK, dxwrapper: zlib. DXVK-Sarek (phần tải thêm, `github.com/pythonlover02/DXVK-Sarek`): zlib. Với game
     Unreal phát phim bằng Electra, app đổi vài byte trong bản `d3d11.dll` của DXVK ở container (`AgvnDxvkKeyedMutex`).
   - Box64, FEX, Mesa, cnc-ddraw: MIT.
+    - FEX 2611 đã chuẩn bị, chưa bật ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)): gói `gn-14` của
+      https://github.com/GameNative/FEX, giữ nguyên tệp. Mã nguồn: FEX-2611.1 của https://github.com/FEX-Emu/FEX cùng
+      các bản vá ở nhánh `gamenative` của kho đó (commit `a893e7fe`).
   - libadrenotools và liblinkernsbypass: BSD-2-Clause. Bản vá cho Android 17 (trong `app/src/main/cpp/agvn/adrenotools.cmake`)
     là của Henrik Rydgård: https://github.com/bylaws/liblinkernsbypass/pull/6 (commit `6b345182`) và
     https://github.com/hrydgard/libadrenotools (commit `8e71ddf1`), cùng giấy phép.
@@ -97,6 +105,9 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - Hai file của Ruby 3.1.3 cho `String#unicode_normalize` (`assets/agvn/mkxp-z/ruby/unicode_normalize/normalize.rb` và
     `tables.rb`, từ bản 0.1.53): giấy phép Ruby, như Ruby trong `libmkxp-z.so`; nguyên văn giấy phép có trong
     `mkxp-z-license.txt`. Xem `scripts/agvn/mkxp-z/README.md`.
+  - Material Icons của Google (Copyright The Android Open Source Project, Apache 2.0): 54 biểu tượng, đường vẽ chép
+    nguyên từ `androidx.compose.material:material-icons-extended` 1.7.8 vào
+    `app/src/main/java/androidx/compose/material/icons` (cả thư viện có 11.400 lớp, app không cần).
   - Zip4j 2.11.5 (`net.lingala.zip4j:zip4j`, cho "Thêm từ tệp nén": đọc ZIP có mật khẩu và ZIP chia nhiều phần):
     Apache 2.0. Tệp 7z do Apache Commons Compress 1.20 (Apache 2.0) và XZ for Java đọc, hai thư viện app đã có sẵn.
     Mã nguồn: https://github.com/srikanth-lingala/zip4j.

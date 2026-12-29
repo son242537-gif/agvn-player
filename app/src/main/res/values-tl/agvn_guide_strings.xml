@@ -8,14 +8,26 @@
     <string name="agvn_guide_close">Isara</string>
 
     <string name="agvn_guide_add_title">Magdagdag ng game</string>
-    <string name="agvn_guide_add_summary">Kopyahin ang folder ng game sa phone, pindutin ang + at kusang hahanapin ito ng app</string>
+    <string name="agvn_guide_add_summary">Piliin ang na-download na archive, ie-extract ito ng app at idadagdag ang game</string>
     <string-array name="agvn_guide_add_steps">
-        <item>Kopyahin ang buong folder ng game (na-extract na, may .exe file) mula sa computer papunta sa phone, halimbawa: Internal storage/AGVN/Pangalan ng game. Huwag kopyahin ang .zip file o installer (setup).</item>
-        <item>Mas mabuting ilagay ang game sa AGVN o Download folder (sa internal storage o SD card). Huwag sa Documents folder dahil hindi naghahanap doon ang app.</item>
-        <item>Pindutin ang + sa library (o \"Magdagdag ng game\" sa Settings). Kusang hahanapin ng app ang mga game at ipapakita ang listahan: nasa itaas ang \"Hindi pa naidagdag\", nasa ibaba ang mga nasa library na (may tsek). Mag-type ng ilang letra sa \"Hanapin ang game\" para mabilis na mag-filter, kahit walang tuldik.</item>
-        <item>I-tap ang pangalan ng game at pindutin ang \"I-import\" (kung nasa library na, \"I-update\" ang button). Kusang pipili ang app ng on-screen keys at Graphics na bagay sa game at sa phone mo.</item>
+        <item>Kung ZIP, RAR o 7z ang na-download na game, hindi mo kailangang i-extract ito. Pindutin ang + sa library, piliin ang \"Magdagdag mula sa archive\", saka i-tap ang file (kadalasan ay nasa Download). Kung bubuksan mo ang app pagkatapos mismo ng download, itatanong nito kung ie-extract na ang file.</item>
+        <item>Kung humingi ng password ang app, ilagay ang password na nakasulat sa download page ng game. Kung hati sa ilang bahagi ang archive, i-download muna ang lahat ng bahagi sa iisang folder.</item>
+        <item>Pagkatapos ma-extract, ipapakita ng app ang settings ng game. Pindutin ang \"I-import\" at papasok ang game sa library, na may on-screen keys at Graphics na bagay sa phone mo.</item>
+        <item>Na-extract na ang game (folder na may .exe ng game, hindi setup installer)? Ilagay ang buong folder sa AGVN o Download, sa internal storage o SD card. Huwag sa Documents dahil hindi naghahanap doon ang app.</item>
+        <item>Saka pindutin ang +, kusang hahanapin ng app ang game (kung may dalawang pagpipilian, piliin ang \"Magdagdag ng game na nasa phone na\"). I-tap ang game sa ilalim ng \"Hindi pa naidagdag\", saka pindutin ang \"I-import\".</item>
         <item>Nasa ibang lugar ang game? Pindutin ang \"Pumili ng ibang folder\", pumunta sa folder na may game at pindutin ang \"I-scan ang folder na ito\". Tatandaan ng app ang folder na iyon sa susunod.</item>
         <item>Kung sabi ng app na wala pa itong permisong basahin ang storage: pindutin ang \"Magbigay ng permiso\", saka i-on ang Payagan ang pamamahala sa lahat ng file (Android 11 pataas) o pumunta sa Mga Pahintulot → Storage → Payagan (Android 9, 10).</item>
+    </string-array>
+
+    <string name="agvn_guide_pc_title">Kopyahin ang game mula sa computer</string>
+    <string name="agvn_guide_pc_summary">Sa Wi-Fi gamit ang Quick Share, o gamit ang cable</string>
+    <string-array name="agvn_guide_pc_steps">
+        <item>Ipadala lang nang buo ang archive (ZIP, RAR, 7z), hindi na kailangang i-extract sa computer. Mas mabilis kopyahin ang isang file kaysa libu-libong maliliit, at kaya itong i-extract ng app.</item>
+        <item>Walang cable: sa computer na may Windows 10 o 11 (64-bit), i-install ang Quick Share ng Google at buksan ito. I-on ang Bluetooth sa computer at sa phone, at ikonekta ang dalawa sa iisang Wi-Fi.</item>
+        <item>Sa phone, mag-swipe pababa mula sa itaas, buksan ang Quick Share at payagang magpadala sa iyo ang lahat ng nasa malapit.</item>
+        <item>Sa computer, i-drag ang file sa window ng Quick Share at piliin ang phone mo, saka tanggapin sa phone.</item>
+        <item>Nasa Download ang natanggap na file, sa Quick Share folder. Sa app, pindutin ang +, piliin ang \"Magdagdag mula sa archive\", buksan ang Quick Share folder, saka i-tap ang file.</item>
+        <item>Gamit ang cable: ikabit ang phone sa computer, piliin ang File transfer sa phone, saka kopyahin ang file sa Download folder ng phone.</item>
     </string-array>
 
     <string name="agvn_guide_play_title">Maglaro at lumabas sa game</string>
@@ -23,8 +35,9 @@
     <string-array name="agvn_guide_play_steps">
         <item>Sa library, pindutin ang ▶ sa cover ng game (o i-tap ang cover at pindutin ang \"Laruin\"). Medyo matagal ang unang pagbukas ng game.</item>
         <item>Sa loob ng game, pindutin ang Back button ng phone para buksan ang menu sa kaliwa. Binubuksan din ito ng ☰ sa maliit na bar sa itaas, at ng sabay na pag-tap ng 4 na daliri.</item>
-        <item>Para lumabas sa game: i-save muna ang game, buksan ang menu at pindutin ang pulang power button sa pinakaibaba. Agad magsasara ang game, walang tanong.</item>
+        <item>Para lumabas sa game: i-save muna ang game, buksan ang menu, pindutin ang pulang exit button sa pinakaibaba, saka piliin ang \"Lumabas sa game\".</item>
         <item>Ihihinto ng pause button sa menu ang game: didilim ang screen at lalabas ang \"Naka-pause\". Para ituloy, i-tap ang screen.</item>
+        <item>Nakalimutan kung paano habang naglalaro? Buksan ang menu, mag-scroll hanggang sa dulo at pindutin ang \"Gabay\" para makita ulit ang page na ito.</item>
     </string-array>
 
     <string name="agvn_guide_graphics_title">I-adjust ang Graphics (mainit ang phone, nagla-lag ang game)</string>
@@ -54,21 +67,36 @@
         <item>Right click: i-tap muna ng 1 daliri ang lugar na ika-click, saka mag-tap ng 2 daliri nang sabay = right click sa lugar na iyon.</item>
         <item>Pindutin nang matagal at i-drag = hawakan ang left click at i-drag (mag-drag ng item, gumawa ng selection box…).</item>
         <item>Mag-swipe pataas o pababa gamit ang 2 daliri para mag-scroll.</item>
+        <item>Sa 3D game na iniikot ng mouse ang view: i-drag ang 1 daliri para umikot, mabilis na tap para sa left click.</item>
     </string-array>
 
     <string name="agvn_guide_trouble_title">May error o hindi mabuksan ang game</string>
-    <string name="agvn_guide_trouble_summary">Ibaba ang Graphics, isara ang ibang app, ipadala ang error logs</string>
+    <string name="agvn_guide_trouble_summary">Hayaang ayusin ng app, ibaba ang Graphics, palitan ang paraan ng pagtakbo, ipadala ang logs</string>
     <string-array name="agvn_guide_trouble_steps">
-        <item>Ibaba ang Graphics sa \"Napakagaan\" (⋮ sa game, \"I-adjust ang Graphics\") at buksan ulit ang game.</item>
-        <item>Isara ang ibang app na tumatakbo para may sapat na RAM ang game.</item>
-        <item>Tingnan kung kumpleto ang nakopyang folder ng game, walang kulang na file.</item>
-        <item>May error pa rin: pumunta sa Settings, pindutin ang \"I-export ang error logs\". Nasa Download folder ang logs file; ipadala ito sa AGVN para matulungan ka.</item>
+        <item>Sa library, pindutin ang ⋮ sa game, piliin ang \"Kusang Ayos\", saka piliin ang problema ng game. Isa-isang susubukan ng app ang mga paraan: bubukas ulit ang game, susubukan mo itong laruin, saka sasagutin kung may problema pa. Ibabalik sa dati ang paraang hindi nakatulong.</item>
+        <item>Mainit ang phone, nagla-lag o kusang nagsasara ang game: pindutin ang ⋮ sa game, piliin ang \"I-adjust ang Graphics\", saka i-drag sa \"Napakagaan\". Isara ang ibang app para may sapat na RAM ang game.</item>
+        <item>May problema ang game na naka-\"Magaang Takbo\": pindutin ang ⋮ sa game, piliin ang \"Paraan ng pagtakbo\", saka piliin ang Windows. Kung naglalaro, buksan ang menu at pindutin ang \"May error ang game? Patakbuhin sa Windows\".</item>
+        <item>Kulang ang larawan o tunog, o may mensaheng may nawawalang file: baka hindi kumpleto ang download o ang kopya. I-download ulit ang archive, o kopyahin ulit ang buong folder ng game.</item>
+        <item>May problema pa rin: pindutin ang ⋮ sa game, piliin ang \"Ipadala ang logs\", pindutin ang \"Ipadala sa AGVN\" at isulat kung ano ang problema ng game.</item>
+        <item>Kailangan pa ng tulong? Pumunta sa agvn.io: may mga gabay at paraan para ma-message ang support.</item>
+    </string-array>
+
+    <string name="agvn_guide_install_title">Hinaharang ng phone ang pag-install</string>
+    <string name="agvn_guide_install_summary">Bakit, paano magpatuloy, at kung ligtas ang app</string>
+    <string-array name="agvn_guide_install_steps">
+        <item>Ligtas ba ang app? Walang ads ang AGVN Player, hindi kailangan ng account, at hindi nito binabasa ang mga larawan o mensahe mo. Nagbababala ang phone dahil wala ang app sa Google Play.</item>
+        <item>Sa agvn.io lang i-download ang app, huwag sa ibang site. Ang update na dina-download sa loob ng app ay sinusuri muna kung sa AGVN talaga ito bago ka tanungin kung i-install.</item>
+        <item>Binabanggit ng Samsung phone ang Auto Blocker, o hindi mo ma-on ang pahintulot na mag-install: pumunta sa Settings ng phone → Security and privacy → Auto Blocker at i-off ito. Kapag na-install na ang app, i-on ulit ito para protektado pa rin ang phone. Ganito rin ang gawin sa susunod na update.</item>
+        <item>Sinasabi ng Play Protect na ginawa ang app para sa lumang bersyon ng Android: tama iyon, dahil kung hindi, hindi nito mapapatakbo ang mga Windows game. I-tap para makita ang higit pang detalye, saka piliin ang I-install pa rin. Kung nag-aalok ang Play Protect na i-scan ang app, hayaan ito, saka ituloy ang pag-install.</item>
+        <item>Sinasabi ng phone na hindi na-verify ang developer (sinusuri ito ng Google simula 2027): buksan ang impormasyon ng phone sa Settings ng phone at i-tap ang Numero ng build nang 7 beses. Pagkatapos, pumunta sa System → Mga opsyon ng developer at i-on ang Payagan ang mga app mula sa mga hindi na-verify na developer.</item>
+        <item>Pagkatapos nito, 24 na oras kang paghihintayin ng phone, sa unang beses lang. Kapag tapos na, buksan ulit ang opsyong iyon, kumpirmahin gamit ang fingerprint o PIN, saka piliin ang 7 araw o walang katapusan. Pagkatapos, i-install ulit ang app at piliin ang I-install pa rin. Gawin lang ito sa mga app na pinagkakatiwalaan mo.</item>
+        <item>Para ituloy ang update: buksan ang Settings sa AGVN Player, pindutin ang \"I-update ang app\", saka ang \"Tingnan kung may update\". Hindi na ida-download ulit ang na-download na, at nandiyan pa rin ang mga game at save mo.</item>
     </string-array>
 
     <string name="agvn_guide_expert_title">Para sa may alam</string>
     <string name="agvn_guide_expert_summary">Mag-download ng iba pang Wine, driver, detalyadong settings</string>
     <string-array name="agvn_guide_expert_steps">
-        <item>Naka-install na sa app ang lahat ng kailangan para maglaro, hindi mo na kailangang mag-download ng iba.</item>
+        <item>Nasa app na ang lahat ng kailangan para maglaro. May ilang game na nangangailangan ng dagdag na bahagi: magtatanong muna ang app bago ito i-download.</item>
         <item>Kung may alam ka sa Wine/driver: pumunta sa Settings, buksan ang \"Advanced (para sa may alam)\" para mag-download ng iba pang Wine, Proton, DXVK, graphics driver at pamahalaan ang mga environment.</item>
         <item>Para i-adjust nang detalyado ang isang game: pindutin ang ⋮ sa game at piliin ang \"Config\".</item>
     </string-array>

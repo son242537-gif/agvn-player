@@ -240,12 +240,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
     private SensorManager sensorManager;
 
-    private long startTime;
-    private SharedPreferences playtimePrefs;
-    private String shortcutName;
     private Handler handler;
-    private Runnable savePlaytimeRunnable;
-    private static final long SAVE_INTERVAL_MS = 1000;
 
     private Handler timeoutHandler = new Handler(Looper.getMainLooper());
     private Runnable hideControlsRunnable;
@@ -329,6 +324,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
         }
         // AGVN: RPG Maker MV/MZ and Tyrano games set to "Chạy nhẹ" open in a WebView instead of Wine
         if (com.winlator.cmod.agvn.AgvnHtmlGame.redirect(this)) {
+            com.winlator.cmod.agvn.AgvnPlayTime.startedLight(this); // AGVN: played last now, from wherever it was started
+            finish();
+            return;
+        }
+        // AGVN: a card that is gone or names no program: the player is told, instead of a crash in getWineStartCommand
+        if (com.winlator.cmod.agvn.AgvnStartCard.stop(this)) {
             finish();
             return;
         }
@@ -359,17 +360,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         boolean xinputDisabledFromShortcut = false;
 
-        startTime = System.currentTimeMillis();
-
         handler = new Handler(Looper.getMainLooper());
-        savePlaytimeRunnable = new Runnable() {
-            @Override
-            public void run() {
-                savePlaytimeData();
-                handler.postDelayed(this, SAVE_INTERVAL_MS);
-            }
-        };
-        handler.postDelayed(savePlaytimeRunnable, SAVE_INTERVAL_MS);
 
         hideControlsRunnable = () -> {
             if (DISABLE_TOUCHSCREEN_AUTO_HIDE) {
@@ -448,20 +439,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
             containerId = parseContainerIdFromDesktopFile(shortcutFile);
             Log.d("XServerDisplayActivity", "Parsed Container ID from .desktop file: " + containerId);
         }
-
-        playtimePrefs = getSharedPreferences("playtime_stats", MODE_PRIVATE);
-        shortcutName = getIntent().getStringExtra("shortcut_name");
-
-        if (shortcutPath != null && !shortcutPath.isEmpty()) {
-            if (shortcutName == null || shortcutName.isEmpty()) {
-                shortcutName = parseShortcutNameFromDesktopFile(new File(shortcutPath));
-                Log.d("XServerDisplayActivity", "Parsed Shortcut Name from .desktop file: " + shortcutName);
-            }
-        } else {
-            Log.d("XServerDisplayActivity", "No shortcut path provided, skipping shortcut parsing.");
-        }
-
-        incrementPlayCount();
 
         Log.d("XServerDisplayActivity", "Final Container ID: " + containerId);
 
@@ -555,6 +532,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (shortcut != null) {
             shortcut.putExtra("lastRunAt", String.valueOf(System.currentTimeMillis()));
             shortcut.saveData();
+            com.winlator.cmod.agvn.AgvnPlayTime.started(this, shortcut); // AGVN: counted by the game's id, as a light game
             com.winlator.cmod.agvn.AgvnEngineRecheck.atLaunch(shortcut); // AGVN: an Electron game once taken for KiriKiri
             com.winlator.cmod.agvn.AgvnProfileEnv.atLaunch(shortcut); // AGVN: env of agvn-profile.json edited since
 
@@ -766,7 +744,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExeRedirect.effectivePath(shortcut.path, container); // AGVN
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExe64.apply(agvnEffectiveExePath, shortcut, container); // AGVN: <Name>.exe for <Name>-32.exe
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExeMain.apply(agvnEffectiveExePath, shortcut, container); // AGVN: the game's exe for its .NET launcher
-                if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnPathLink.apply(agvnEffectiveExePath, container); // AGVN: "Game " folder
+                if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnPathLink.apply(this, agvnEffectiveExePath, shortcut, container, lc_all); // AGVN: "Game " folder, or one an old game cannot read
                 com.winlator.cmod.agvn.AgvnGodotGame.recognize(shortcut); // AGVN: a Godot game in one exe gets Godot's settings
                 com.winlator.cmod.agvn.AgvnKirikiri.recognize(shortcut); // AGVN: a KiriKiri game's size, for the black-screen bar
                 com.winlator.cmod.agvn.AgvnMemorySaver.applyGameSettings(this, shortcut); // AGVN: Ren'Py/Unity RAM per step
@@ -914,8 +892,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
             xServerView.onResume();
             environment.onResume();
         }
-        startTime = System.currentTimeMillis();
-        handler.postDelayed(savePlaytimeRunnable, SAVE_INTERVAL_MS);
         if (agvnSessionGuard == null) agvnSessionGuard = new com.winlator.cmod.agvn.GameSessionGuard(this);
         agvnSessionGuard.start();
         if (agvnMemoryWatch == null) agvnMemoryWatch = new com.winlator.cmod.agvn.AgvnMemoryWatch(this, this::agvnExit);
@@ -965,9 +941,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 if (!ending) agvnRest(true);
             }
         }
-
-        savePlaytimeData();
-        handler.removeCallbacks(savePlaytimeRunnable);
     }
 
     private void enterPipMode() {
@@ -1002,32 +975,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
         }
     }
 
-    private void savePlaytimeData() {
-        long endTime = System.currentTimeMillis();
-        long playtime = endTime - startTime;
-
-        if (playtime < 0) {
-            playtime = 0;
-        }
-
-        SharedPreferences.Editor editor = playtimePrefs.edit();
-        String playtimeKey = shortcutName + "_playtime";
-
-        long totalPlaytime = playtimePrefs.getLong(playtimeKey, 0) + playtime;
-        editor.putLong(playtimeKey, totalPlaytime);
-        editor.apply();
-
-        startTime = System.currentTimeMillis();
-    }
-
-    private void incrementPlayCount() {
-        SharedPreferences.Editor editor = playtimePrefs.edit();
-        String playCountKey = shortcutName + "_play_count";
-        int playCount = playtimePrefs.getInt(playCountKey, 0) + 1;
-        editor.putInt(playCountKey, playCount);
-        editor.apply();
-    }
-
     private void exit() {
         if (!exiting.compareAndSet(false, true)) return;
         com.winlator.cmod.agvn.AgvnSessionTrack.exitStarted(); // AGVN: the player, unless Wine ended first
@@ -1045,9 +992,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
             xServerView.forceCleanup();
         }
 
-        savePlaytimeData();
-        handler.removeCallbacks(savePlaytimeRunnable);
-
         if (midiHandler != null)
             midiHandler.stop();
 
@@ -1059,6 +1003,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             wineRequestHandler.stop();
 
         Executors.newSingleThreadExecutor().execute(() -> {
+            com.winlator.cmod.agvn.AgvnPlayClock.stop(this); // AGVN: the app starts anew below, and what waits is lost
 
             ProcessHelper.terminateAllWineProcesses();
 
@@ -1110,13 +1055,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (agvnSlowWatch != null) agvnSlowWatch.stop();
         if (agvnLoadingHint != null) agvnLoadingHint.stop(); // AGVN
         super.onDestroy();
-    }
-
-    @Override
-    protected void onStop() {
-        super.onStop();
-        savePlaytimeData();
-        handler.removeCallbacks(savePlaytimeRunnable);
     }
 
     @Override
@@ -1298,6 +1236,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             if (shortcut != null) {
                 envVars.putAll(shortcut.getExtra("envVars"));
                 com.winlator.cmod.agvn.AgvnMlangFix.atLaunch(this, shortcut, agvnExePath(), container); // AGVN: .NET's Vietnamese text
+                com.winlator.cmod.agvn.AgvnFexNew.atLaunch(this, shortcut); // AGVN: FEX 2611 not on this phone
                 com.winlator.cmod.agvn.GameDllOverrides.applyAtLaunch(envVars, agvnExePath(), container); // AGVN
             }
             if (dxwrapper.contains("dxvk")) com.winlator.cmod.agvn.AgvnMemorySaver.applyDxvk(this, shortcut, envVars); // AGVN
@@ -1312,7 +1251,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             if (!envVars.has("WINEESYNC")) {
                 envVars.put("WINEESYNC", "1");
             }
-            if (!envVars.has("WINE_FAST_YIELD")) {
+            // AGVN: not on Proton 11, whose own way for a thread that yields it would replace (docs/agvn/proton-11.md)
+            if (!envVars.has("WINE_FAST_YIELD") && !com.winlator.cmod.agvn.AgvnWine11.runs(container)) {
                 envVars.put("WINE_FAST_YIELD", "1");
             }
             com.winlator.cmod.agvn.AgvnSafeStart.atLaunch(this, shortcut, envVars); // AGVN: a game that did not come up twice
@@ -1593,24 +1533,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     editInputControlsCallback = null;
                 }
             });
-
-    private String parseShortcutNameFromDesktopFile(File desktopFile) {
-        String shortcutName = "";
-        if (desktopFile.exists()) {
-            try (BufferedReader reader = new BufferedReader(new FileReader(desktopFile))) {
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    if (line.startsWith("Name=")) {
-                        shortcutName = line.split("=")[1].trim();
-                        break;
-                    }
-                }
-            } catch (IOException e) {
-                Log.e("XServerDisplayActivity", "Error reading shortcut name from .desktop file", e);
-            }
-        }
-        return shortcutName;
-    }
 
     private void setTextColorForDialog(ViewGroup viewGroup, int color) {
         for (int i = 0; i < viewGroup.getChildCount(); i++) {
@@ -2771,12 +2693,13 @@ public class XServerDisplayActivity extends AppCompatActivity {
             Log.d("XServerDisplayActivity", "Installing paired Pipetto wrapper and common graphics runtime");
             boolean whole = TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "graphics_driver/wrapper" + ".tzst",
                     rootDir);
-            whole &= TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "layers" + ".tzst", rootDir);
             whole &= TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "graphics_driver/extra_libs" + ".tzst",
                     rootDir);
             if (whole) FileUtils.writeString(graphicsRuntimeMarker, // AGVN: cut short on a full phone, it is done again
-                    "wrapper=ecafa6d7;extra_libs=1b3b4f12;layers=9d57736d;opengl=split-v1");
+                    "wrapper=ecafa6d7;extra_libs=1b3b4f12;opengl=split-v1");
         }
+        // AGVN: 22 MB that versions up to 0.1.148 unpacked and nothing ever loaded
+        new File(rootDir, "usr/lib/libVkLayer_khronos_validation.so").delete();
 
         extractOpenGLDriver(rootDir);
 
@@ -3044,9 +2967,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 Log.d(TAG, "No DDRaw wrapper has been selected, restoring original ddraw files");
                 restoreOriginalDllFiles(new String[] { "ddraw.dll", "d3dimm.dll" });
             } else {
-                if (ddrawrapper.equals("cnc-ddraw"))
-                    envVars.put("CNC_DDRAW_CONFIG_FILE", "C:\\windows\\syswow64\\ddraw.ini");
-
+                // AGVN: no CNC_DDRAW_CONFIG_FILE, which only a start that unpacks got: cnc-ddraw reads the ddraw.ini next to
+                // its DLL without it, and one that came with the game keeps its own settings
                 Log.d(TAG, "Extracting ddrawrapper " + ddrawrapper);
                 TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "ddrawrapper/" + ddrawrapper + ".tzst",
                         windowsDir, onExtractFileListener);

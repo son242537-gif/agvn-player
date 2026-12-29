@@ -4,6 +4,7 @@ package com.winlator.cmod.agvn;
 import android.content.Context;
 import android.util.Log;
 
+import com.winlator.cmod.R;
 import com.winlator.cmod.core.OnExtractFileListener;
 import com.winlator.cmod.core.TarCompressorUtils;
 
@@ -19,17 +20,20 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * them out; the app then downloads one when a game needs it and the player says yes ({@link AgvnPartDialog}), only
  * from this repository's GitHub Releases (the pre-release {@link #TAG}), and checks its size and SHA-256 before
  * anything is unpacked. A build that bundles them (the default) never asks and never downloads. A phone that
- * unpacked a part before keeps it: nothing here is asked of it.
+ * unpacked a part before keeps it: nothing here is asked of it. Two files few players need, 17 MB, are parts too:
+ * {@link AgvnSmallParts}.
  */
 final class AgvnParts {
     private static final String TAG_LOG = "AGVN";
-    /** The pre-release of this repository that holds the files; a part that changes gets a new tag. */
+    /** The pre-release of this repository that holds the files; a part that changes gets a new file name there. */
     static final String TAG = "thanh-phan-1";
     static final String FOLDER = "agvn-parts";
 
     static final class Part {
-        /** The name the player reads. */
-        final String name;
+        /** The name the player reads: the same in every language, or null and {@link #label} is its string. */
+        private final String name;
+        /** 0 for a part a game asks for. */
+        final int label;
         /** Where it is in the APK's assets when bundled, and its name on Releases and on the phone. */
         final String asset, file;
         final long size;
@@ -38,7 +42,16 @@ final class AgvnParts {
         final boolean kept;
 
         Part(String name, String asset, long size, String sha256, boolean kept) {
+            this(name, 0, asset, size, sha256, kept);
+        }
+
+        Part(int label, String asset, long size, String sha256) {
+            this(null, label, asset, size, sha256, true);
+        }
+
+        private Part(String name, int label, String asset, long size, String sha256, boolean kept) {
             this.name = name;
+            this.label = label;
             this.asset = asset;
             this.file = asset.substring(asset.lastIndexOf('/') + 1);
             this.size = size;
@@ -46,14 +59,22 @@ final class AgvnParts {
             this.kept = kept;
         }
 
-        String url() {
-            return AgvnUpdateInfo.RELEASES + "download/" + TAG + "/" + file;
+        String name(Context ctx) {
+            return label == 0 ? name : ctx.getString(label);
         }
 
         /** False for a part {@link #TAG} does not hold yet (no size here): nothing may offer it. */
         boolean published() {
             return size > 0;
         }
+
+        String url() {
+            return address(file);
+        }
+    }
+
+    static String address(String file) {
+        return AgvnUpdateInfo.RELEASES + "download/" + TAG + "/" + file;
     }
 
     /** Sizes and SHA-256 as scripts/agvn/pins.txt pins them for the build (proton10_wcp_sha256, wine_mono_sha256). */
@@ -69,12 +90,19 @@ final class AgvnParts {
      */
     static final Part MONO = new Part("Wine Mono " + AgvnWineMono.VERSION, AgvnWineMono.ASSET, 43_896_120L,
             "32eff652b96390f04fb52ee695fc3a6d197b1bb616ed2df7e25119fe5700c950", true);
+    /** Both kept: the music is played from its file, the other is unpacked for every new environment. */
+    static final Part MUSIC = new Part(R.string.agvn_nc_part_music, "default_music.mp3", 7_920_325L,
+            "b7c80dbf809f814c24f89c9b9fff3754b0f547f9fe569df39931672121b0ee92");
+    static final Part PREFIX_X86_64 = new Part(R.string.agvn_nc_part_prefix,
+            "proton-9.0-x86_64_container_pattern.tzst", 8_698_674L,
+            "fa25987a3ba4f1b951bd1161f9a65a9450f0b72b87583fd3d9971d92c63a9608");
     /**
      * Never bundled, and not published yet: scripts/agvn/dxvk/make-dxvk-part.py makes it and prints the two values
      * missing here, to be written once {@link #TAG} holds the file (docs/agvn/hieu-nang-moi-may.md).
      */
     static final Part SAREK = new Part("DXVK Sarek 1.15", "agvn/dxvk-sarek-1.15.0.wcp", 0, "", false);
-    static final Part[] ALL = {PROTON10, PROTON11, MONO, SAREK};
+    static final Part[] ALL = {PROTON10, PROTON11, MONO, MUSIC, PREFIX_X86_64, SAREK, AgvnNewParts.PROTON10_21,
+            AgvnNewParts.PROTON11_21, AgvnNewParts.MONO_10_4_1, AgvnNewParts.FEXCORE_2611};
     /** A download not gone on with for this long gives its room back. */
     static final long STALE_MS = 7L * 24 * 60 * 60 * 1000;
 

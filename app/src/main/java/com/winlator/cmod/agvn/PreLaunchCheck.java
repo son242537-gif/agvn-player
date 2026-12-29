@@ -15,8 +15,8 @@ import com.winlator.cmod.xenvironment.ImageFs;
 import java.io.File;
 
 /**
- * Runs right before a library game starts: unpacks Proton 10 for a game "Tự sửa lỗi" moves there
- * ({@link AgvnWine10Fix}), refreshes the Unreal Engine.ini overrides, asks about battery saver
+ * Runs right before a library game starts: looks at its card ({@link AgvnStartCard}), unpacks Proton 10 for a game "Tự
+ * sửa lỗi" moves there ({@link AgvnWine10Fix}), refreshes the Unreal Engine.ini overrides, asks about battery saver
  * ({@link AgvnPowerSave}), warns about game files that were copied only partly ({@link AgvnGameFilesCheck}) and
  * checks that enough RAM is free. When RAM is short the
  * player is asked to close other apps and re-check, or to play anyway.
@@ -29,6 +29,7 @@ public final class PreLaunchCheck {
     private PreLaunchCheck() {}
 
     public static void run(Activity activity, Shortcut shortcut, Runnable launch) {
+        if (!AgvnStartCard.ready(activity, shortcut)) return; // its card is gone, or names no program to start
         Runnable checks = () -> {
             // what this very start runs it on; the game's file may hold no runner until then (AgvnLightRecheck)
             String runner = AgvnLightRecheck.runner(shortcut);
@@ -37,7 +38,7 @@ public final class PreLaunchCheck {
             AgvnEasyRpgRtp.prepare(activity, shortcut, runner, () -> checks(activity, shortcut, runner, start));
         };
         AgvnWine10Fix.prepare(activity, shortcut, () -> AgvnWine11Fix.prepare(activity, shortcut,
-                () -> AgvnSarek.prepare(activity, shortcut, checks)));
+                () -> AgvnFexNew.prepare(activity, shortcut, () -> AgvnSarek.prepare(activity, shortcut, checks))));
     }
 
     private static void checks(Activity activity, Shortcut shortcut, String runner, Runnable launch) {

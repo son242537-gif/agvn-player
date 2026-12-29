@@ -18,7 +18,8 @@ import com.winlator.cmod.R;
 
 /**
  * Where Android tells how an update session went ({@link AgvnSessionInstall}). It shows nothing of its own: it opens
- * Android's confirmation when Android asks for the player's yes, says why when Android refused, and closes.
+ * Android's confirmation when Android asks for the player's yes, says why when Android or a check on the phone refused
+ * ({@link AgvnInstallBlock}), with the guide's page about it, and closes.
  */
 public final class AgvnUpdateStatusActivity extends AppCompatActivity {
     @Override
@@ -60,17 +61,21 @@ public final class AgvnUpdateStatusActivity extends AppCompatActivity {
             finish();
             return;
         }
-        if (status == PackageInstaller.STATUS_SUCCESS || status == PackageInstaller.STATUS_FAILURE_ABORTED) {
+        String message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
+        AgvnInstallBlock block = AgvnInstallBlock.of(status, intent.getIntExtra(AgvnInstallBlock.EXTRA_DEVELOPER, -1), message);
+        if (block == AgvnInstallBlock.NONE) {
             finish(); // installed, or the player said no
             return;
         }
-        String message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
-        Log.w(TAG, "update session failed: " + status + " " + message);
+        Log.w(TAG, "update session failed: " + status + " " + block + " " + message);
         AgvnUpdateRetry.sessionFailed(this);
-        new AlertDialog.Builder(this)
-                .setMessage(getString(R.string.agvn_update_failed, AgvnSessionInstall.reason(this, status, message)))
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this)
+                .setMessage(getString(R.string.agvn_update_failed, block.words != 0 ? getString(block.words)
+                        : AgvnSessionInstall.reason(this, status, message)))
                 .setPositiveButton(android.R.string.ok, null)
-                .setOnDismissListener(d -> finish())
-                .show();
+                .setOnDismissListener(d -> finish());
+        if (block.guide) dialog.setNeutralButton(R.string.agvn_ui_library_view_guide,
+                (d, w) -> AgvnGuideActivity.open(this, AgvnGuideContent.INSTALL));
+        dialog.show();
     }
 }

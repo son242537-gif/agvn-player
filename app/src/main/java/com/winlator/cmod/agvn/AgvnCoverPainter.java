@@ -10,8 +10,6 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
 
-import java.util.List;
-
 /** Draws full-bleed library artwork (portrait cover or landscape banner) from a game image or the exe icon. */
 final class AgvnCoverPainter {
     private static final Paint FILTER = new Paint(Paint.FILTER_BITMAP_FLAG);
@@ -36,7 +34,10 @@ final class AgvnCoverPainter {
         return out;
     }
 
-    /** No game image: blurred icon as background, the icon large, and the game name. */
+    /**
+     * No game image: the icon, large, on a blurred copy of itself. The name is not on it: a card and the game's page
+     * print it over the picture. A cover without an icon has the name's first letter, so one still differs from the next.
+     */
     static Bitmap drawn(String name, Bitmap icon, int w, int h) {
         Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
@@ -51,23 +52,15 @@ final class AgvnCoverPainter {
         }
         boolean portrait = h > w;
         int size = portrait ? (int) (w * 0.72f) : (int) (h * 0.62f);
-        int left = portrait ? (w - size) / 2 : (int) (w * 0.07f);
-        int top = portrait ? (int) (h * 0.14f) : (h - size) / 2;
+        int left = (w - size) / 2, top = (int) (h * 0.14f);
         if (icon != null) c.drawBitmap(icon, null, new Rect(left, top, left + size, top + size), FILTER);
-
-        Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
-        text.setColor(0xFFFFFFFF);
-        text.setTypeface(Typeface.DEFAULT_BOLD);
-        text.setShadowLayer(8, 0, 3, 0xCC000000);
-        text.setTextSize(portrait ? w * 0.095f : h * 0.085f);
-        text.setTextAlign(portrait || icon == null ? Paint.Align.CENTER : Paint.Align.LEFT);
-        float x = portrait || icon == null ? w / 2f : left + size + w * 0.05f;
-        List<String> lines = AgvnCovers.wrap(name, portrait ? 14 : 20, 3);
-        float lineH = text.getTextSize() * 1.2f;
-        float y = portrait ? (icon != null ? top + size + lineH * 1.3f : h * 0.42f) : h / 2f - lineH * (lines.size() - 1) / 2f + lineH * 0.35f;
-        for (String line : lines) {
-            c.drawText(line, x, y, text);
-            y += lineH;
+        else if (portrait) {
+            Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
+            text.setColor(0x66FFFFFF);
+            text.setTypeface(Typeface.DEFAULT_BOLD);
+            text.setTextSize(size * 0.7f);
+            text.setTextAlign(Paint.Align.CENTER);
+            c.drawText(AgvnCovers.letter(name), w / 2f, top + size / 2f - (text.ascent() + text.descent()) / 2, text);
         }
         Paint accent = new Paint(Paint.ANTI_ALIAS_FLAG);
         accent.setColor(0xFFFFD97A);

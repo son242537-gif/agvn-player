@@ -75,6 +75,14 @@ public class AgvnHelperKeyTest {
         assertNull(AgvnHelperKey.hidden(null));
     }
 
+    /** The exe itself: scripts/agvn/winhandler/test/key-test.py. */
+    @Test
+    public void openingAFileDoesNotGoOnToEndAProgram() throws Exception {
+        String source = new String(Files.readAllBytes(new File("src/main/cpp/winlator/winhandler.c").toPath()),
+                StandardCharsets.UTF_8);
+        assertTrue(Pattern.compile("handleExec\\(buffer \\+ 5, len - 5\\);\\s+break;").matcher(source).find());
+    }
+
     /** The exe in the assets is built apart from the app: an older one would take /key for the game and start nothing. */
     @Test
     public void theShippedHelperKnowsTheKey() throws Exception {

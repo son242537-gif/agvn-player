@@ -38,7 +38,7 @@ public final class AgvnSessionTrack {
     private static volatile boolean bigSeen, wineEnded, playerQuit, exiting;
     private static volatile long firstFrameMs, stretchMs, lastFrameMs, endMs, stoppedAtStartNs;
     private static final AtomicInteger pressesSinceFrame = new AtomicInteger(), framesSeen = new AtomicInteger();
-    private static final AtomicInteger pressesInStretch = new AtomicInteger();
+    private static final AtomicInteger pressesInStretch = new AtomicInteger(), presses = new AtomicInteger();
     private static long lowRamAtMs, lowRamFreeMb = -1;
     /** The RAM bar's level, and the level under which free RAM is all but gone ({@link AgvnMemoryRules#floorMb}). */
     private static long lowRamLevelMb, lowRamFloorMb;
@@ -128,6 +128,7 @@ public final class AgvnSessionTrack {
     static void onPress() {
         pressesSinceFrame.incrementAndGet();
         pressesInStretch.incrementAndGet();
+        presses.incrementAndGet();
     }
 
     static boolean big(int width, int height, int screenWidth, int screenHeight) {
@@ -224,6 +225,11 @@ public final class AgvnSessionTrack {
     /** Presses since the game's last frame. */
     static int pressesWithoutFrame() {
         return pressesSinceFrame.get();
+    }
+
+    /** Presses so far, this game and those before it. */
+    static int presses() {
+        return presses.get();
     }
 
     /** A memory sample while the game plays: {@code freeMb} under {@code lowFreeMb}, the RAM bar's level, is kept. */

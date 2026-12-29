@@ -82,8 +82,8 @@ public final class AgvnImportDialog {
      * Settings preview for one game ({@code variant}: its exe when the folder holds several games or it was picked by
      * hand, else null); {@code onImported} runs after a successful import.
      */
-    private static void preview(MainActivity activity, File gameDir, String variant, DeviceTier tier,
-                                AgvnLibraryIndex.Existing existing, Runnable onImported) {
+    static void preview(MainActivity activity, File gameDir, String variant, DeviceTier tier,
+                        AgvnLibraryIndex.Existing existing, Runnable onImported) {
         AgvnGameImporter.Candidate candidate;
         try {
             candidate = AgvnGameImporter.load(gameDir, AgvnProfileCatalog.get(activity), variant);
@@ -117,7 +117,7 @@ public final class AgvnImportDialog {
         }
         if (!candidate.wrong.isEmpty())
             msg.append('\n').append(activity.getString(R.string.agvn_nc_profile_wrong, String.join(", ", candidate.wrong))).append('\n');
-        new AlertDialog.Builder(activity)
+        AlertDialog shown = new AlertDialog.Builder(activity)
                 .setTitle(p.name)
                 .setMessage(msg.toString().trim())
                 .setPositiveButton(existing != null ? R.string.agvn_import_update : R.string.agvn_import_confirm,
@@ -128,6 +128,8 @@ public final class AgvnImportDialog {
                                 chosen -> preview(activity, gameDir, variant, chosen != null ? chosen : DeviceTierManager.detect(activity), existing, onImported)))
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();
+        // a guess whether the phone can run it; a player who has the game already knows better
+        if (existing == null) AgvnGameFit.tell(activity, candidate, shown, msg.toString().trim());
     }
 
     /**
@@ -156,10 +158,9 @@ public final class AgvnImportDialog {
                 if (container == null) throw new IllegalStateException(activity.getString(R.string.agvn_import_no_container));
                 FileManagerFragment.ensureExternalStorageMapped(container, exe); // a memory card's game: its drive letter
                 File made = AgvnGameImporter.importGame(activity, container, candidate, tier);
-                if (older != null) {
-                    AgvnGameVersions.copyFolderSaves(activity, older, new com.winlator.cmod.container.Shortcut(container, made));
-                    olderName = older.name;
-                }
+                // "both use the same saves" is said only when it is so
+                if (older != null && AgvnGameVersions.copyFolderSaves(activity, older,
+                        new com.winlator.cmod.container.Shortcut(container, made))) olderName = older.name;
             } catch (Exception e) {
                 error = e;
             }

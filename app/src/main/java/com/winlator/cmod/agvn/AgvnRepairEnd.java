@@ -120,11 +120,12 @@ final class AgvnRepairEnd {
         return before;
     }
 
-    /** The extras fix {@code trying} left on the game besides its settings: the move to Proton 10 not done yet. */
+    /**
+     * The extras fix {@code trying} left on the game besides its settings: the move to Proton 10 or 11 not done yet. Not
+     * where the game came from: once it did move, that is its way back.
+     */
     static List<String> moveExtras(String trying) {
-        if (AgvnWine11Fix.ID.equals(trying)) {
-            return Arrays.asList(AgvnGameMove.EXTRA_TO, AgvnWine11Fix.EXTRA_WANTED, AgvnWine11.EXTRA_FROM);
-        }
+        if (AgvnWine11Fix.ID.equals(trying)) return Arrays.asList(AgvnGameMove.EXTRA_TO, AgvnWine11Fix.EXTRA_WANTED);
         return AgvnWine10Fix.ID.equals(trying) ? Arrays.asList(AgvnGameMove.EXTRA_TO, AgvnWine10Fix.EXTRA_WANTED)
                 : Collections.emptyList();
     }

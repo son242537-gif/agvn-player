@@ -73,6 +73,7 @@ public class FEXCorePresetManager {
             }
         }
 
+        com.winlator.cmod.agvn.AgvnMemorySaver.keepFexTable(envVars); // AGVN: a table that shrinks may run old code
         return envVars;
     }
 

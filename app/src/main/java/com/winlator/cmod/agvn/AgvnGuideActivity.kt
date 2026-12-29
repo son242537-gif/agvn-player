@@ -6,10 +6,14 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
+import com.winlator.cmod.MainActivity
 import com.winlator.cmod.ui.applyAppFullscreen
 import com.winlator.cmod.ui.theme.WinZTheme
 
-/** "Hướng dẫn": simple how-to cards for players (add a game, play, graphics, on-screen keys, mouse, problems). */
+/**
+ * "Hướng dẫn": simple how-to cards for players (add a game, play, graphics, on-screen keys, mouse, problems). Opened from the
+ * library and from the menu of a running game, which rests behind it as behind any other screen.
+ */
 class AgvnGuideActivity : AppCompatActivity() {
     override fun attachBaseContext(base: android.content.Context) {
         super.attachBaseContext(com.winlator.cmod.agvn.AgvnLanguage.wrap(base)) // AGVN: the app's language
@@ -19,11 +23,22 @@ class AgvnGuideActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         applyAppFullscreen(this)
         val topic = intent.getStringExtra(EXTRA_TOPIC)
-        setContent { WinZTheme { AgvnGuideScreen(topic) { finish() } } }
+        // the buttons open screens of the library: none over a game
+        val onAction: ((AgvnGuideAction) -> Unit)? = if (intent.getBooleanExtra(EXTRA_LIBRARY, false)) ::leaveFor else null
+        setContent { WinZTheme { AgvnGuideScreen(topic, onAction) { finish() } } }
+    }
+
+    private fun leaveFor(action: AgvnGuideAction) {
+        pending = action
+        finish()
     }
 
     companion object {
         const val EXTRA_TOPIC = "agvn_guide_topic"
+        private const val EXTRA_LIBRARY = "agvn_guide_library"
+        /** The button tapped, until the library is on screen again. */
+        private var pending: AgvnGuideAction? = null
+
         /** Bump the suffix to show the guide once more after an update that changes it a lot. */
         const val PREF_SHOWN = "agvn_guide_shown_v1"
 
@@ -42,8 +57,17 @@ class AgvnGuideActivity : AppCompatActivity() {
         fun open(context: Context, topic: String? = null) {
             val intent = Intent(context, AgvnGuideActivity::class.java)
             if (topic != null) intent.putExtra(EXTRA_TOPIC, topic)
+            intent.putExtra(EXTRA_LIBRARY, context is MainActivity)
             if (context !is android.app.Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             context.startActivity(intent)
+        }
+
+        /** The library is on screen: opens what a button of the guide was tapped for. */
+        @JvmStatic
+        fun onResume(activity: MainActivity) {
+            val action = pending ?: return
+            pending = null
+            if (!activity.isFinishing) action.open(activity)
         }
     }
 }

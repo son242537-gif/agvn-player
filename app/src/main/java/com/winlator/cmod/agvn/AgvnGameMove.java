@@ -34,7 +34,7 @@ import java.util.function.Supplier;
 public final class AgvnGameMove {
     private static final String TAG = "AGVN", PROFILE = "profile/";
     static final String EXTRA_TO = "agvnMoveTo";
-    /** "1": the game failed on Proton 10 and went back, so Proton 10 is not offered to it again. */
+    /** The game failed on Proton 10 and went back, so that build ({@link AgvnWineBuild#failedOn}) is not offered again. */
     static final String EXTRA_NOT_TEN = "agvnNotWine10";
 
     private AgvnGameMove() {}
@@ -86,21 +86,11 @@ public final class AgvnGameMove {
         try {
             Container target = new ContainerManager(ctx).getContainerById(Integer.parseInt(to.trim()));
             if (target == null || target.id == s.container.id) return null;
-            File[] kept = {null};
             try {
-                moved = move(s, target, () -> kept[0] = AgvnSaveDialogs.newZip(s, "truoc-khi-chuyen"));
+                moved = move(ctx, s, target, told);
             } catch (IOException e) {
                 stays(ctx, s, target, e);
                 told.add(ctx.getString(R.string.agvn_nc_luu_not_moved));
-            }
-            if (moved != null) AgvnGoodConfig.moved(ctx, s, moved); // "Tự sửa lỗi"'s state of it, a fix on trial too
-            if (moved != null && kept[0] != null) { // newer is not always further: they may be the player's real progress
-                note("Đã chuyển game sang Wine khác và thay save cũ hơn ở đó, bản cũ cất trong " + kept[0].getName());
-                told.add(ctx.getString(R.string.agvn_nc_luu_moved_kept));
-            }
-            if (moved != null && AgvnSaveDialogs.prefsUnknown(s)) { // the other Wine has its registry still
-                note("Đã chuyển game sang Wine khác, trừ PlayerPrefs: không đọc được tên hãng và tên game (app.info)");
-                told.add(ctx.getString(R.string.agvn_nc_luu_prefs_left));
             }
         } catch (RuntimeException e) {
             Log.w(TAG, "game not moved", e);
@@ -131,7 +121,8 @@ public final class AgvnGameMove {
     private static void stays(Context ctx, Shortcut s, Container target, IOException why) {
         Log.w(TAG, "game not moved: its saves cannot be copied", why);
         note("Chưa chuyển game sang Wine khác: không chép được save (" + why.getMessage() + ")");
-        String fix = AgvnWine11.runs(target) ? AgvnWine11Fix.ID : AgvnWine10.newer(s.container) ? "wine-old" : AgvnWine10Fix.ID;
+        String fix = AgvnWine11.current(target) ? AgvnWine11Fix.ID
+                : AgvnWine10.current(target) && !AgvnWine11.runs(s.container) ? AgvnWine10Fix.ID : "wine-old";
         Properties state = AgvnGoodConfig.load(ctx, s);
         if (fix.equals(AgvnRepair.trying(state))) AgvnRepairCheck.letGo(state);
         Set<String> tried = AgvnGoodConfig.tried(state);
@@ -146,6 +137,23 @@ public final class AgvnGameMove {
      */
     static Shortcut move(Shortcut s, Container target) throws IOException {
         return move(s, target, () -> AgvnSaveDialogs.newZip(s, "truoc-khi-chuyen"));
+    }
+
+    /** As above, with "Tự sửa lỗi"'s state of the game; {@code told} gets what the player is to know of its saves. */
+    static Shortcut move(Context ctx, Shortcut s, Container target, List<String> told) throws IOException {
+        File[] kept = {null};
+        Shortcut moved = move(s, target, () -> kept[0] = AgvnSaveDialogs.newZip(s, "truoc-khi-chuyen"));
+        if (moved == null) return null;
+        AgvnGoodConfig.moved(ctx, s, moved); // a fix on trial too
+        if (kept[0] != null) { // newer is not always further: they may be the player's real progress
+            note("Đã chuyển " + s.name + " sang Wine khác và thay save cũ hơn ở đó, bản cũ cất trong " + kept[0].getName());
+            told.add(ctx.getString(R.string.agvn_nc_luu_moved_kept));
+        }
+        if (AgvnSaveDialogs.prefsUnknown(s)) { // the other Wine has its registry still
+            note("Đã chuyển " + s.name + " sang Wine khác, trừ PlayerPrefs: không đọc được tên hãng và tên game (app.info)");
+            told.add(ctx.getString(R.string.agvn_nc_luu_prefs_left));
+        }
+        return moved;
     }
 
     /** As above; {@code keep} is asked for a file only when saves there are replaced. */

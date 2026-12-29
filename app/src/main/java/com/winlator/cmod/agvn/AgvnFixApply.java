@@ -87,6 +87,7 @@ final class AgvnFixApply {
                 s.putExtra("dxwrapper", fix.to);
                 break;
             case "ue-wait":
+            case "unity-gfx-direct":
                 s.putExtra("execArgs", AgvnFixEdits.withArgs(s.getExtra("execArgs"), fix.to));
                 break;
             case "godot-renderer":
@@ -113,6 +114,9 @@ final class AgvnFixApply {
             case "wine-mono":
                 s.putExtra(AgvnWineMono.EXTRA, fix.to); // the next start unpacks it (AgvnWineMono.prepare)
                 break;
+            case AgvnFexNew.FIX: // the next start from the library downloads and installs it first (AgvnFexNew.prepare)
+                AgvnFexNew.apply(s, fix);
+                break;
             case AgvnWine10Fix.ID: // to Proton 10 at the next start, unpacked first if it is not yet
                 AgvnWine10Fix.apply(a, s);
                 break;
@@ -125,7 +129,8 @@ final class AgvnFixApply {
                 boolean eleven = AgvnWine11.runs(s.container);
                 AgvnGameMove.request(s, old); // the next start moves it back to the Wine it had
                 // and the Wine it failed on is not offered to it again
-                s.putExtra(eleven ? AgvnWine11.EXTRA_NOT : AgvnGameMove.EXTRA_NOT_TEN, "1");
+                s.putExtra(eleven ? AgvnWine11.EXTRA_NOT : AgvnGameMove.EXTRA_NOT_TEN,
+                        (eleven ? AgvnWine11.BUILDS : AgvnWine10.BUILDS).failedOn(s.container.getWineVersion()));
                 break;
             }
             case "run-windows": // for a problem the game has on "Chạy nhẹ", which is then not offered back to it
@@ -189,7 +194,8 @@ final class AgvnFixApply {
         String args = AgvnProfileArgs.given(p);
         s.putExtra("execArgs", args);
         s.putExtra(AgvnProfileArgs.EXTRA, AgvnProfileArgs.record(args));
-        s.putExtra("envVars", AgvnMediaFoundation.keepOldSource(env, AgvnGameImporter.buildEnvVars(p.env, dlls)));
+        String fresh = AgvnDotNetCore.env(AgvnGameImporter.buildEnvVars(p.env, dlls), exe);
+        s.putExtra("envVars", AgvnMediaFoundation.keepOldSource(env, fresh));
         String given = AgvnProfileEnv.given(p);
         s.putExtra(AgvnProfileEnv.EXTRA, given.isEmpty() ? null : given);
         String prefix = gameDir.getPath() + "/", path = exe.getPath();

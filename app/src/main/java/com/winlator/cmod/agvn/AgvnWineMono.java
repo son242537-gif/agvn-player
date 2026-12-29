@@ -27,12 +27,19 @@ import java.util.function.IntConsumer;
  * asks for, and unpacks it (235 MB) where Proton's own build puts it, share/wine/mono/wine-mono-VERSION in the Wine
  * folder (mscoree.dll finds it through WINEDATADIR): once per Wine, and only for a game whose exe is a .NET program
  * ({@link #isDotNet}) or whose player chose the doctor's fix ({@link #EXTRA}, for a launcher that starts one).
+ *
+ * <p>Proton 10 and 11 ask for a newer version, a package of its own ({@link #part}). Until the app offers it
+ * (AgvnNewParts.MONO), a game that needs .NET does not run on them and is not moved there ({@link #staysOnNine}).
  */
 public final class AgvnWineMono {
     private static final String TAG = "AGVN";
-    static final String VERSION = "9.3.1";
+    /** What Proton 9's mscoree.dll asks for, and what Proton 10's and 11's do. */
+    static final String VERSION = "9.3.1", NEWER = "10.4.1";
     static final String ASSET = "wine-mono-" + VERSION + "-x86.tar.xz";
-    /** Bytes of the archive's files, for the progress; unpacking needs that much free space, and the margin. */
+    /**
+     * Bytes of the archive's files, for the progress; unpacking needs that much free space, and the margin. The newer
+     * archive is the smaller one (40 MB, not 44) and is counted the same.
+     */
     static final long UNPACKED_BYTES = 234_887_961L, MARGIN_BYTES = 64L << 20;
     /** Shortcut extra "1": the player chose the fix for "Wine Mono is not installed", so the next start unpacks it. */
     static final String EXTRA = "agvnWineMono";
@@ -41,6 +48,8 @@ public final class AgvnWineMono {
     private static final String[] MSCOREE = {"aarch64-windows", "x86_64-windows", "i386-windows"};
     /** What the last start did about Wine Mono, for its session log ({@link #takeNote}); null when nothing. */
     private static volatile String note;
+    /** Whether the game that started last needs .NET ({@link #prepare}). */
+    private static volatile boolean needed;
 
     private AgvnWineMono() {}
 
@@ -50,50 +59,76 @@ public final class AgvnWineMono {
      */
     public static void prepare(Activity a, Shortcut s, String winePath, String exePath, Consumer<String> status) {
         note = null;
+        needed = false;
         if (s == null || winePath == null || winePath.isEmpty()) return;
         try {
             String unix = AgvnExeRedirect.toUnixPath(exePath, s.container);
-            if (!"1".equals(s.getExtra(EXTRA)) && (unix == null || !isDotNet(new File(unix)))) return;
-            File wine = new File(winePath), dir = dir(wine);
-            note = isInstalled(dir) ? "Game cần .NET: đã có Wine Mono " + VERSION : install(a, wine, dir, status);
+            needed = needs(s, unix != null ? new File(unix) : null);
+            if (!needed) return;
+            File wine = new File(winePath);
+            String version = wantedVersion(wine);
+            File dir = dir(wine, version);
+            note = isInstalled(dir) ? "Game cần .NET: đã có Wine Mono " + version : install(a, wine, dir, version, status);
             Log.i(TAG, "Wine Mono: " + note + " (" + dir + ")");
         } catch (RuntimeException e) {
             Log.w(TAG, "Wine Mono not prepared", e);
         }
     }
 
-    /** Unpacks Wine Mono into {@code dir} when the Wine wants this version and there is room; returns its log note. */
-    private static String install(Activity a, File wine, File dir, Consumer<String> status) {
-        String wanted = wantedVersion(wine);
-        if (!VERSION.equals(wanted)) {
-            String other = wanted.isEmpty() ? "khác" : wanted;
-            return "Game cần .NET: bản Wine này cần Wine Mono " + other + ", app chỉ có " + VERSION;
+    /** Unpacks the Wine Mono the Wine asks for into {@code dir} when the app has it and there is room; its log note. */
+    private static String install(Activity a, File wine, File dir, String version, Consumer<String> status) {
+        AgvnParts.Part part = part(version);
+        if (part == null) {
+            String other = version.isEmpty() ? "khác" : version, has = VERSION + (AgvnNewParts.MONO ? ", " + NEWER : "");
+            return "Game cần .NET: bản Wine này cần Wine Mono " + other + ", app chỉ có " + has;
         }
         // a build without Wine Mono asks to download it; the game starts either way
-        if (!AgvnPartDialog.await(a, AgvnParts.MONO, UNPACKED_BYTES)) {
-            return "Game cần .NET: chưa tải Wine Mono " + VERSION;
+        if (!AgvnPartDialog.await(a, part, UNPACKED_BYTES)) {
+            return "Game cần .NET: chưa tải Wine Mono " + version;
         }
         long freeMb = wine.getUsableSpace() >> 20, neededMb = (UNPACKED_BYTES + MARGIN_BYTES) >> 20;
         if (freeMb < neededMb) {
             toast(a, a.getString(R.string.agvn_wine_mono_no_space, neededMb, freeMb));
-            return "Không cài được Wine Mono " + VERSION + ": máy còn trống " + freeMb + " MB, cần " + neededMb + " MB";
+            return "Không cài được Wine Mono " + version + ": máy còn trống " + freeMb + " MB, cần " + neededMb + " MB";
         }
         long start = System.currentTimeMillis();
-        boolean ok = unpack(a, dir, p -> status.accept(a.getString(R.string.agvn_wine_mono_installing, p)));
+        boolean ok = unpack(a, part, dir, p -> status.accept(a.getString(R.string.agvn_wine_mono_installing, p)));
         status.accept(null);
         long seconds = (System.currentTimeMillis() - start) / 1000;
         if (!ok) toast(a, a.getString(R.string.agvn_wine_mono_failed));
-        return (ok ? "Đã cài" : "Không cài được") + " Wine Mono " + VERSION + " cho game cần .NET (" + seconds + " s)";
+        return (ok ? "Đã cài" : "Không cài được") + " Wine Mono " + version + " cho game cần .NET (" + seconds + " s)";
+    }
+
+    /** The package with the Wine Mono {@code version} a Wine asks for, or null when the app has none. */
+    static AgvnParts.Part part(String version) {
+        if (VERSION.equals(version)) return AgvnParts.MONO;
+        return AgvnNewParts.MONO && NEWER.equals(version) ? AgvnNewParts.MONO_10_4_1 : null;
+    }
+
+    /** True when {@code s} needs .NET: its {@code exe} is a .NET program, or its player chose the fix. */
+    private static boolean needs(Shortcut s, File exe) {
+        return "1".equals(s.getExtra(EXTRA)) || exe != null && isDotNet(exe);
+    }
+
+    /** True when Proton 10 and 11 would not run {@code s}: it needs .NET, and theirs is not offered. Reads its exe. */
+    static boolean staysOnNine(Shortcut s) {
+        return !AgvnNewParts.MONO && needs(s, AgvnEngineLogs.exe(s));
+    }
+
+    /** The same for the game on screen, as its start found it: nothing is read, so for the UI thread too. */
+    static boolean staysOnNine() {
+        return !AgvnNewParts.MONO && needed;
     }
 
     /**
-     * True when the doctor can offer to install it for {@code s}: the game's Wine asks for the version the app has, and
-     * it is not there yet.
+     * True when the doctor can offer to install it for {@code s}: the game's Wine asks for a version the app has, and it
+     * is not there yet.
      */
     static boolean offered(Context ctx, Shortcut s) {
         try {
             File wine = wineDir(ctx, s);
-            return wine != null && !isInstalled(dir(wine)) && VERSION.equals(wantedVersion(wine));
+            String version = wine != null ? wantedVersion(wine) : "";
+            return part(version) != null && !isInstalled(dir(wine, version));
         } catch (RuntimeException e) {
             Log.w(TAG, "Wine Mono: no Wine folder for " + s.name, e);
             return false;
@@ -108,8 +143,8 @@ public final class AgvnWineMono {
     }
 
     /** Where Wine Mono goes for the Wine in {@code wine}: its data folder, as Proton's own build does. */
-    static File dir(File wine) {
-        return new File(wine, "share/wine/mono/wine-mono-" + VERSION);
+    static File dir(File wine, String version) {
+        return new File(wine, "share/wine/mono/wine-mono-" + version);
     }
 
     /** True when {@code dir} holds Wine Mono's runtime for 32-bit and for 64-bit programs. */
@@ -170,13 +205,13 @@ public final class AgvnWineMono {
     }
 
     /** Unpacks the archive beside {@code dir} first, so a cut-short unpack (storage full) never looks installed. */
-    private static boolean unpack(Context ctx, File dir, IntConsumer percent) {
+    private static boolean unpack(Context ctx, AgvnParts.Part from, File dir, IntConsumer percent) {
         File part = new File(dir.getParentFile(), "." + dir.getName() + ".part");
         FileUtils.delete(part);
         if (!part.mkdirs()) return false;
         long[] done = {0};
         int[] shown = {-1};
-        boolean ok = AgvnParts.extract(ctx, AgvnParts.MONO, TarCompressorUtils.Type.XZ, part, (file, size) -> {
+        boolean ok = AgvnParts.extract(ctx, from, TarCompressorUtils.Type.XZ, part, (file, size) -> {
             done[0] += Math.max(size, 0);
             int p = (int) Math.min(99, done[0] * 100 / UNPACKED_BYTES);
             if (p != shown[0]) percent.accept(shown[0] = p);
@@ -186,7 +221,7 @@ public final class AgvnWineMono {
         if (ok && isInstalled(top)) FileUtils.delete(dir); // what a half copy may have left
         ok = ok && isInstalled(top) && top.renameTo(dir);
         FileUtils.delete(part);
-        if (ok) AgvnParts.unpacked(ctx, AgvnParts.MONO);
+        if (ok) AgvnParts.unpacked(ctx, from);
         return ok;
     }
 

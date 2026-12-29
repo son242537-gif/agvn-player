@@ -74,6 +74,20 @@ app ghi được từ bên ngoài game cho phần này.
     ⏸) không tính là đứng hình: nhật ký ghi "Rời app…" và "Game chạy tiếp sau N giây dừng…" (`AgvnGamePause`). Bản
     0.1.21 trở về trước tính cả lúc đó vào "Đứng hình".
   - Trong game, người chơi nâng, hạ hoặc tắt được. Khi tắt, game và menu cheat tự chỉnh FPS.
+  - "Tự hạ FPS khi nóng" (`AgvnHeatFps`, sau bản 0.1.148, chưa thử máy) là công tắc ngay dưới "Giới hạn FPS", dùng chung
+    cho mọi game, tắt sẵn:
+    - Máy nóng thì game đang chạy hạ một nấc, còn 60, 45, 30 hoặc 20 FPS: nấc đầu tiên thấp hơn mức game đang đạt ít
+      nhất 15%. App không hạ thêm nấc nữa. Nóng là lúc thanh báo nóng hiện (CPU bị hạ xung khi máy nóng, hoặc Android
+      báo sắp hạ xung), hoặc pin từ 45 °C.
+    - Máy nguội suốt 1 phút (pin dưới 40 °C, headroom dưới 0,70) thì game trở lại mức của người chơi. Mỗi lần phải hạ
+      lại, app chờ máy nguội lâu gấp đôi rồi mới trả, tới 16 phút.
+    - Mức lưu cho game không đổi. Người chơi tự đổi "Giới hạn FPS" lúc đang hạ, kể cả chọn đúng mức app đang giữ, thì app
+      để yên tới hết lần chơi. Đổi thứ khác ở đó ("Khớp nhịp màn hình") thì game vẫn chạy ở mức đã hạ.
+    - Game chạy mỗi khung hình một bước (`AgvnFrameLock`: GameMaker, Wolf RPG, RPG Maker tới VX Ace, SRPG Studio) không
+      có công tắc này và không bao giờ bị hạ, vì cả game sẽ chậm lại.
+    - `su-kien.txt` ghi mỗi lần hạ và mỗi lần trả lại, kèm nhiệt độ. **Test:** `AgvnHeatStepTest`, `AgvnHeatRulesTest`.
+    - App hỏi Android còn bao nhiêu phần nhiệt (headroom) 10 giây một lần, như Android khuyên (`ThermalMonitor`). Trước
+      đây app hỏi 2 giây một lần, và máy nào chỉ trả lời khi được hỏi thưa thì không bao giờ cho số.
   - AGVN không còn ghi `DXVK_FRAME_RATE`: DXVK khoá cứng mức này, trong game không nâng lên được. Game cũ có biến này
     được chuyển sang "Giới hạn FPS" khi mở (`AgvnQuality.upgrade`).
   - Cách này cần bật "Dùng tiện ích DRI3".
@@ -118,13 +132,16 @@ app ghi được từ bên ngoài game cho phần này.
     game. App đang kèm FEX 2601 và chỉ bật khi game đã hết RAM thật (`AgvnMemorySaver.applyFex`).
   - Bảng thứ nhất chỉ lớn lên, không nhỏ lại (`FEX_DYNAMICL1CACHEDECREASECOUNTHEURISTIC=0`). Ở FEX 2601, bảng nhỏ lại
     rồi thì game có thể chạy nhầm mã cũ mà nó đã sửa (Unity Mono, .NET). FEX sửa lỗi này ngày 26/08/2026.
+    "Preset FEXCore" nào bật bảng lớn dần ("Hiệu năng", hoặc preset người chơi tự tạo) cũng được đặt như vậy, cho mọi
+    game (`AgvnMemorySaver.keepFexTable`): trước đây các preset này để bảng nhỏ lại.
   - Biến đã đặt trong biến môi trường của container, của game hoặc trong hồ sơ của game thì giữ nguyên. Giá trị trong
     "Preset FEXCore" thì không, kể cả preset người chơi tự tạo: preset tự tạo luôn ghi cả hai mục này, bằng 0 khi người
     chơi không chạm tới, nên app không biết đó có phải là ý của người chơi. Bỏ chọn "Tiết kiệm RAM tối đa" trong "Đồ
     họa" cũng tắt phần này. Game bị đánh dấu vì GPU hết bộ nhớ dựng hình (`gpu-tiler`) không dùng phần này: máy không
     thiếu RAM.
   - Nguồn: `FEXCore/Source/Interface/Core/LookupCache.h` và `Config.json.in` của bản FEX-2601.
-  - **Test:** `AgvnMemorySaverTest.aGameThatRanOutOfRamGetsFexsSmallerTables`, `aGpuShortOfTilerMemoryIsNotAPhoneShortOfRam`.
+  - **Test:** `AgvnMemorySaverTest.aGameThatRanOutOfRamGetsFexsSmallerTables`, `aFexPresetsTableThatGrowsNeverShrinks`,
+    `aGpuShortOfTilerMemoryIsNotAPhoneShortOfRam`.
   - **Thử máy (chưa đo):** mở một game có ô "Tiết kiệm RAM tối đa" trong "Đồ họa": `moi-truong.txt` có ba biến trên.
     Game khác thì không có. Rồi đặt `FEX_DISABLEL2CACHE=0` và `FEX_DYNAMICL1CACHE=0` trong biến môi trường của game đó,
     chơi lại cùng cảnh, so `ram.txt` và FPS. Làm với một game Unity và một game 32-bit.

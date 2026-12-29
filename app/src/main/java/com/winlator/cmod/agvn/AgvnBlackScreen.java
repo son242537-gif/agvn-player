@@ -17,6 +17,7 @@ import com.winlator.cmod.xserver.XServer;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.List;
+import java.util.zip.CRC32;
 
 /**
  * A Windows game that stays black, as a KiriKiri game does on a screen smaller than itself: Wine lists display modes
@@ -106,6 +107,29 @@ public final class AgvnBlackScreen {
         }
     }
 
+    /**
+     * A mark of the picture the running game shows, the same for as long as {@link #FINE_ROWS} rows of it are: of its last
+     * Vulkan or OpenGL frame, and of what its window holds, as a game that draws with GDI leaves a movie's last frame
+     * behind. 0 when there is none, or the CPU cannot read one. Any thread.
+     */
+    static long picture() {
+        AgvnBlackScreen screen = current;
+        XServer xServer = screen == null ? null : screen.activity.getXServer();
+        if (xServer == null) return 0;
+        CRC32 mark = new CRC32();
+        try (XLock lock = xServer.lock(XServer.Lockable.WINDOW_MANAGER, XServer.Lockable.DRAWABLE_MANAGER)) {
+            Drawable frame = directFrame;
+            Window game = AgvnGameWindow.find(xServer.windowManager.rootWindow);
+            if (game == null || frame != null && xServer.drawableManager.getDrawable(frame.id) != frame) return 0;
+            ByteBuffer[] presented = frame == null ? new ByteBuffer[0] : rows(frame, FINE_ROWS);
+            ByteBuffer[] held = rows(game.getContent(), FINE_ROWS);
+            if (presented == null || held == null) return 0;
+            for (ByteBuffer row : presented) mark.update(row);
+            for (ByteBuffer row : held) mark.update(row);
+        }
+        return mark.getValue() + 1;
+    }
+
     private AgvnBlackScreenRules.Look look(int count) {
         XServer xServer = activity.getXServer();
         if (xServer == null) return AgvnBlackScreenRules.Look.UNKNOWN;
@@ -128,18 +152,21 @@ public final class AgvnBlackScreen {
         return new int[]{w.getRootX(), w.getRootY(), w.getWidth(), w.getHeight()};
     }
 
-    /**
-     * {@code count} rows across the image ({@link AgvnBlackScreenRules#look}): unknown when one cannot be read or its
-     * pixels are not 4 bytes (RGBA, RGBX, BGRA, RGBA 10:10:10:2).
-     */
+    /** {@code count} rows across the image ({@link AgvnBlackScreenRules#look}): unknown when {@link #rows} has none. */
     private static AgvnBlackScreenRules.Look look(Drawable image, int count) {
-        if (image == null || !FOUR_BYTES.contains(image.format)) return AgvnBlackScreenRules.Look.UNKNOWN;
+        ByteBuffer[] rows = rows(image, count);
+        return rows == null ? AgvnBlackScreenRules.Look.UNKNOWN : AgvnBlackScreenRules.look(rows, image.width);
+    }
+
+    /** Null when a row cannot be read or the image's pixels are not 4 bytes (RGBA, RGBX, BGRA, RGBA 10:10:10:2). */
+    private static ByteBuffer[] rows(Drawable image, int count) {
+        if (image == null || !FOUR_BYTES.contains(image.format)) return null;
         ByteBuffer[] rows = new ByteBuffer[count];
         for (int i = 1; i <= count; i++) {
             rows[i - 1] = image.agvnReadRow(image.height * i / (count + 1));
-            if (rows[i - 1] == null) return AgvnBlackScreenRules.Look.UNKNOWN;
+            if (rows[i - 1] == null) return null;
         }
-        return AgvnBlackScreenRules.look(rows, image.width);
+        return rows;
     }
 
     /** {@link #offer}, once the game's "Chạy nhẹ" was looked up in its folder: that is off the UI thread. */
@@ -194,12 +221,12 @@ public final class AgvnBlackScreen {
                 : renpy != null ? ": hỏi cho Ren'Py vẽ bằng " + renpy.to
                 : light != null ? ": hỏi chạy bằng \"Chạy nhẹ\" (" + light.id + ")"
                 : sync != null ? ": hỏi bật đồng bộ khung hình"
-                : wineOld != null ? ": hỏi chạy bằng Wine cũ (Proton 9)" : ": không hỏi")
+                : wineOld != null ? ": hỏi \"" + wineOld.label + "\"" : ": không hỏi")
                 + (ask || old && wineOld == null ? ""
                 : " (không hiện thanh: game đã chọn \"Để vậy, không hỏi lại\")"));
         Log.i(TAG, "black screen after " + seconds + " s on " + screen + ", window " + frame
                 + (refused ? ", mode refused" : "") + ", offer " + (sync != null ? "frame sync" : bigger != null ? bigger
-                : renpy != null ? renpy.to : light != null ? light.id : wineOld != null ? "Proton 9" : null)
+                : renpy != null ? renpy.to : light != null ? light.id : wineOld != null ? wineOld.label : null)
                 + (ask ? "" : ", not asked"));
         if (!ask) return; // "Để vậy, không hỏi lại"
         if (bigger != null) offerScreen(s, bigger, screen, seconds, refused);
@@ -210,11 +237,12 @@ public final class AgvnBlackScreen {
     }
 
     /**
-     * Black on Proton 10 with frame sync on: the game back on Proton 9, its saves with it (AgvnGameMove). A fix "Tự sửa
-     * lỗi" was trying, black too, goes back first (AgvnRepairEnd).
+     * Black on Proton 10 with frame sync on: the game back on Proton 9, or the Wine it came from (AgvnWineBuild), its saves
+     * with it (AgvnGameMove). A fix "Tự sửa lỗi" was trying, black too, goes back first (AgvnRepairEnd).
      */
     private void offerWineOld(Shortcut s, AgvnFixes.Fix fix, long seconds) {
-        String detail = activity.getString(R.string.agvn_black_wine_old_detail, seconds)
+        boolean nine = fix.label.equals(activity.getString(R.string.agvn_fix_wine_old));
+        String detail = activity.getString(nine ? R.string.agvn_black_wine_old_detail : R.string.agvn_nc_black_wine_before, seconds)
                 + "\n" + activity.getString(R.string.agvn_doctor_lead);
         show(s, detail, new AgvnWarningBar.Choice(fix.label, () -> {
             java.util.Properties state = AgvnGoodConfig.load(activity, s);

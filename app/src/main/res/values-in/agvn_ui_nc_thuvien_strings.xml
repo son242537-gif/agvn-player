@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the library: a game's card, its name, removing it, its environment. -->
+<resources>
+    <string name="agvn_nc_lib_gone">Game ini sudah tidak ada di pustaka. Mungkin sudah dihapus atau namanya diganti.</string>
+    <string name="agvn_nc_lib_no_program_start">Game ini belum punya file untuk dijalankan. Ketuk game di pustaka untuk memilihnya lagi.</string>
+    <string name="agvn_nc_lib_no_program">Aplikasi tidak tahu lagi file mana yang menjalankan game ini. Cari folder game, lalu ketuk file yang menjalankannya (biasanya file .exe). Save game tetap ada.</string>
+    <string name="agvn_nc_lib_pick_program">Pilih lagi file game</string>
+    <string name="agvn_nc_lib_copy_failed">Game gagal digandakan. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.</string>
+    <string name="agvn_nc_lib_installed_there">Game ini terpasang di drive C: lingkungan “%1$s”, jadi hanya bisa berjalan di sana.</string>
+    <string name="agvn_nc_lib_move_taken">Lingkungan “%1$s” sudah punya game bernama “%2$s”. Ganti nama salah satu game, lalu pindahkan lagi.</string>
+    <string name="agvn_nc_lib_moving">Memindahkan game dan save…</string>
+    <string name="agvn_nc_lib_move_failed">Game gagal dipindahkan. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi. Game dan save tetap di tempat semula.</string>
+    <string name="agvn_nc_lib_rename_taken">Pustaka sudah punya game bernama “%1$s”, jadi game ini tetap bernama “%2$s”. Pilih nama lain.</string>
+    <string name="agvn_nc_lib_rename_failed">Nama game gagal diganti. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.</string>
+    <string name="agvn_nc_lib_env_games">Lingkungan “%1$s” berisi %2$d game. Jika dihapus, game-game ini hilang dari pustaka, beserta pengaturan yang Anda ubah dan save di drive C:-nya.</string>
+    <string name="agvn_nc_lib_env_saves">%3$d game menyimpan save di sana, atau aplikasi tidak tahu tempatnya. Cadangkan save dulu.</string>
+    <string name="agvn_nc_lib_env_files_stay">File game tetap ada di ponsel, jadi Anda bisa menambahkannya lagi.</string>
+    <string name="agvn_nc_lib_env_installed">%4$d game terpasang di drive C: lingkungan ini, jadi file gamenya ikut hilang. File game lainnya tetap ada di ponsel.</string>
+    <string name="agvn_nc_lib_env_installed_all">File game juga ikut hilang, karena gamenya terpasang di drive C: lingkungan ini. Untuk bermain lagi, Anda harus memasang gamenya kembali.</string>
+    <string name="agvn_nc_lib_env_move">Untuk mempertahankan game beserta save dan pengaturannya, pindahkan dulu ke lingkungan lain: buka Konfigurasi pada game, lalu pilih Lingkungan.</string>
+    <string name="agvn_nc_lib_env_keep">Cadangkan save</string>
+    <string name="agvn_nc_lib_env_kept">Save dari %5$d game sudah dicadangkan. Saat menambahkan game lagi, beri nama yang sama, lalu buka Save untuk memulihkannya.</string>
+    <string name="agvn_nc_lib_env_not_kept">Save game ini gagal dicadangkan: %6$s. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.</string>
+    <string name="agvn_nc_lib_env_last">“%1$s” adalah satu-satunya lingkungan yang masih berisi game, jadi aplikasi tidak menghapusnya. Pindahkan game ke lingkungan lain, atau hapus dulu dari pustaka.</string>
+    <string name="agvn_nc_lib_env_removing">Menghapus lingkungan…</string>
+    <string name="agvn_nc_lib_env_failed">Lingkungan ini tidak terhapus sepenuhnya. Keluar dari game yang sedang berjalan, lalu coba lagi.</string>
+    <string name="agvn_nc_lib_move_saves_unknown">Game sudah dipindahkan ke “%1$s”. Aplikasi tidak tahu tempat game ini menyimpan save, jadi save mungkin masih ada di “%2$s”. Jika save tidak muncul saat game dibuka, pindahkan game kembali ke sana.</string>
+    <string name="agvn_nc_lib_move_shared">“%2$s” di lingkungan “%1$s” menyimpan save di tempat yang sama dengan game ini. Jika game ini dipindahkan ke sana, keduanya memakai save yang sama, dan save game ini bisa menggantikan save “%2$s”. Agar save tetap terpisah, pilih lingkungan lain.</string>
+    <string name="agvn_nc_lib_move_anyway">Tetap pindahkan</string>
+    <string name="agvn_nc_lib_mode_light">Mode Ringan</string>
+    <string name="agvn_nc_lib_mode_windows">Dijalankan dengan Windows</string>
+    <string name="agvn_nc_lib_played_never">Belum dimainkan</string>
+    <string name="agvn_nc_lib_played_today">Dimainkan hari ini</string>
+    <string name="agvn_nc_lib_played_yesterday">Dimainkan kemarin</string>
+    <string name="agvn_nc_lib_played_days">Dimainkan %1$d hari lalu</string>
+    <string name="agvn_nc_lib_played_on">Dimainkan pada %1$s</string>
+    <string name="agvn_nc_lib_total_minutes">total %1$d menit</string>
+    <string name="agvn_nc_lib_total_hours">total %1$d jam</string>
+    <string name="agvn_nc_lib_total_hours_minutes">total %1$d jam %2$d menit</string>
+    <string name="agvn_nc_lib_menu_trouble">Saat game bermasalah atau lambat</string>
+    <string name="agvn_nc_lib_menu_settings">Pengaturan dan save</string>
+    <string name="agvn_nc_lib_menu_library">Di pustaka</string>
+    <string name="agvn_nc_lib_sort">Urutkan game</string>
+    <string name="agvn_nc_lib_sort_name">Menurut nama</string>
+    <string name="agvn_nc_lib_sort_played">Terakhir dimainkan dulu</string>
+    <string name="agvn_nc_lib_sort_added">Terakhir ditambahkan dulu</string>
+    <string name="agvn_nc_install_hint">Ponsel memblokir pemasangan (seperti Pemblokir Otomatis Samsung, Play Protect)? Ketuk \"Lihat panduan\" untuk cara melanjutkannya.</string>
+    <string name="agvn_nc_install_not_checked">ponsel tidak bisa memeriksa siapa pembuat aplikasi, aktifkan jaringan lalu pasang lagi</string>
+    <string name="agvn_nc_install_developer">Google belum memverifikasi pembuat aplikasi, jadi ponsel tidak memasangnya</string>
+    <string name="agvn_nc_install_scanner">pemindaian keamanan ponsel (Play Protect) tidak mengizinkannya</string>
+    <string name="agvn_nc_fit_good">Ponsel ini mungkin bisa menjalankan game ini dengan lancar.</string>
+    <string name="agvn_nc_fit_lower">Ponsel ini mungkin bisa menjalankan game ini. Jika tersendat atau tertutup sendiri, turunkan \"Grafis\" satu tingkat.</string>
+    <string name="agvn_nc_fit_heavy">Game ini mungkin berat untuk ponsel ini: bisa tersendat, atau tertutup sendiri karena kehabisan RAM. Sebaiknya pakai \"Grafis\" tingkat rendah.</string>
+    <string name="agvn_nc_fit_no_driver">Ponsel ini mungkin tidak bisa menjalankan game ini: chip grafisnya tidak punya kemampuan yang dibutuhkan game. Anda tetap bisa menambahkan dan mencobanya.</string>
+    <string name="agvn_nc_fit_no_32bit">Ponsel ini mungkin tidak bisa menjalankan versi 32-bit game ini. Jika game punya versi 64-bit, pakai versi itu. Anda tetap bisa menambahkan dan mencobanya.</string>
+</resources>

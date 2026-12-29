@@ -157,6 +157,22 @@ Turnip dùng freedreno, vốn đã đặt 3.3.
 - **Bộ đệm ảnh Ren'Py**: "Chạy nhẹ" giờ cũng giới hạn như trong Wine (`AgvnMemorySaver.applyRenpyLight`). Siêu nhẹ là
   128 MB, Thấp 192 MB, Trung bình 256 MB; Cao và Rất cao để game tự chọn (xem `giam-ram.md`).
 
+### Nói trước máy có chơi được không (`AgvnGameFit`)
+
+Người chơi hay hỏi máy mình có chơi được game này không. Khi thêm game mới, cuối hộp xem trước có thêm một câu: có lẽ
+chạy tốt, có lẽ chạy được (bị giật hoặc tự tắt thì hạ "Đồ họa"), có lẽ nặng, hoặc có lẽ không chạy được. Câu này hiện sau
+một lát, vì app phải đọc file game. Đây là câu đoán, không chặn việc thêm game. Game đã có trong thư viện thì không có.
+
+- App xét engine, cách chạy, mức máy, GPU, Vulkan và RAM của máy. Với game Unity, app xét thêm cỡ thư mục `<tên>_Data`,
+  không tính phim và âm thanh.
+- "Có lẽ không chạy được" chỉ có hai trường hợp, đều kể ở `tu-sua-loi.md`: game Unity, Unreal trên PowerVR thiếu tính năng
+  DirectX 10/11 cần, và game 32-bit dùng DirectX trên Mali có Vulkan dưới 1.2.
+- Chưa biết game nào giống vậy chạy ra sao thì app không nói gì. Ví dụ: Adreno 5xx, 845 và 850, Xclipse, Maleoon, game
+  web và Godot trên máy yếu, engine lạ.
+- Luật rút ra từ các game đã biết kết quả, liệt kê trong `AgvnGameFitTest`. Có kết quả mới, nhất là khi app đoán sai, thì
+  thêm vào đó trước, rồi sửa `AgvnGameFit.of` cho tới khi mọi game đều khớp. Turnip mới mở được thêm GPU nào thì thêm GPU
+  đó vào `AgvnGameFit.TURNIP`.
+
 ### Tiết kiệm pin (`AgvnPowerSave`)
 
 Tiết kiệm pin hạ xung CPU trên hầu hết máy, game giả lập chậm thấy rõ. Nếu nó đang bật lúc mở game (Windows hay
@@ -229,6 +245,8 @@ Game chậm đều dưới 20 FPS thì app tự hỏi người chơi ngay trên 
 6. **Mức Mạnh cho Mali/Immortalis đời mới** (Dimensity 9300–9500): chỉ nâng khi đã đo được 30 FPS ổn định.
 
 ## Thử trên máy
+
+Kết quả ghi ở [`phieu-thu-may.md`](./phieu-thu-may.md), nơi gộp các ô này với những phần khác chưa thử.
 
 - [ ] POCO F8 Pro: `thiet-bi.txt` ghi `Mức máy: FLAGSHIP`, đúng GPU, xung CPU và tần số quét; game Windows vẫn như cũ.
 - [ ] Ren'Py "Chạy nhẹ" trên màn 120 Hz: lệnh `adb shell dumpsys SurfaceFlinger | grep -i "refresh"` cho thấy 60 Hz

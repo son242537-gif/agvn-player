@@ -47,7 +47,7 @@ public final class AgvnSarek {
                 AgvnDxvkPick.systemVulkan(a));
         if (!AgvnFixes.dxvk(s) || !offered(starts, AgvnParts.SAREK)) return null;
         String size = Formatter.formatShortFileSize(a, AgvnParts.SAREK.size);
-        return new AgvnFixes.Fix(ID, a.getString(R.string.agvn_nc_dxvk_sarek, AgvnParts.SAREK.name, size), VERSION);
+        return new AgvnFixes.Fix(ID, a.getString(R.string.agvn_nc_dxvk_sarek, AgvnParts.SAREK.name(a), size), VERSION);
     }
 
     /**

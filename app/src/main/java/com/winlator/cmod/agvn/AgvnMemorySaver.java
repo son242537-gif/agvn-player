@@ -198,6 +198,15 @@ public final class AgvnMemorySaver {
     }
 
     /**
+     * A FEX preset whose first table grows ("Hiệu năng", or one the player made) must not let it shrink again either:
+     * see {@link #FEX_SMALL_TABLES}. The table then takes at most what the other presets give it from the start.
+     */
+    public static void keepFexTable(EnvVars preset) {
+        String[] grows = FEX_SMALL_TABLES[1], stays = FEX_SMALL_TABLES[2];
+        if (grows[1].equals(preset.get(grows[0])) && !preset.has(stays[0])) preset.put(stays[0], stays[1]);
+    }
+
+    /**
      * At launch, before Wine starts: writes or removes the Ren'Py and Unity settings of an imported game. Never
      * throws: a failure must not block the launch.
      */

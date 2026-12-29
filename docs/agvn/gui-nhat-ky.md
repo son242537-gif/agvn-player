@@ -6,7 +6,8 @@ rồi họ phải tự tìm tệp và tự chọn app để gửi. Nhiều ngư�
 
 ## Người chơi thấy gì
 
-1. Bấm "Gửi nhật ký" (menu ⋮ của game, menu bên khi đang chơi, menu "Chạy nhẹ", hoặc hộp "Tự sửa lỗi").
+1. Bấm "Gửi nhật ký" (menu ⋮ của game, trang của game, menu bên khi đang chơi, menu "Chạy nhẹ", hoặc hộp "Tự sửa
+   lỗi").
 2. Hộp "Đã lưu nhật ký của game vào…" có ba nút: OK, "Gửi cho AGVN", "Chia sẻ".
    Tên tệp chỉ có ngày giờ (`AGVN-nhat-ky-20261229-101500.zip`): người khác mượn máy không thấy tên game. Tên game nằm
    ở dòng đầu của `app/thiet-bi.txt` trong gói.

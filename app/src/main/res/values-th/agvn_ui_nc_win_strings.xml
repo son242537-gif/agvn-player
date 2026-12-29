@@ -4,4 +4,14 @@
     <string name="agvn_nc_exit_slow_title">เกมยังไม่ปิด</string>
     <string name="agvn_nc_exit_slow_detail">แอปจะรออีกไม่กี่วินาทีเพื่อให้เกมเซฟทัน ถ้าเกมค้าง ให้แตะ \"ปิดเลย\"</string>
     <string name="agvn_nc_exit_now">ปิดเลย</string>
+    <string name="agvn_nc_fix_unity_one_thread">ให้เกม Unity วาดภาพด้วยเธรดเดียว (ปิดเองหรือค้างน้อยลง แต่เกมหนักจะช้าลง)</string>
+    <string name="agvn_nc_heat_fps">ลด FPS เองเมื่อเครื่องร้อน</string>
+    <string name="agvn_nc_heat_fps_hint">เมื่อเครื่องร้อน จำกัด FPS จะลดลงหนึ่งขั้นเพื่อให้เกมกระตุกน้อยลง พอเครื่องเย็นก็กลับมาเท่าเดิม ใช้กับทุกเกม</string>
+    <string name="agvn_nc_heat_fps_held">เครื่องกำลังร้อน แอปจึงให้เกมวิ่งที่ %1$d FPS ไว้ก่อน พอเครื่องเย็นก็กลับมาเท่าเดิม</string>
+    <string name="agvn_nc_movie_over_title">วิดีโอจบแล้วแต่เกมยังรออยู่</string>
+    <string name="agvn_nc_movie_over_detail">วิดีโอในเกมหยุดเล่นแล้ว แต่คุณกดแล้วภาพยังนิ่งอยู่ ดูเหมือนเกมยังรอวิดีโอนั้นอยู่</string>
+    <string name="agvn_nc_movie_over_wine10">Wine ใหม่ของแอป (Proton 10) อาจผ่านจุดนี้ไปได้ เลือก \"รันอีกครั้งด้วย Wine ใหม่\": เกมจะเปิดใหม่บน Wine ใหม่ เซฟจะตามไปด้วย (ครั้งแรกแอปต้องติดตั้ง Wine ใหม่ ประมาณ 1 นาที)</string>
+    <string name="agvn_nc_fix_wine_newer">รันด้วย %1$s รุ่นที่ใหม่กว่า (ต้องดาวน์โหลดเพิ่ม)</string>
+    <string name="agvn_nc_fix_emulator_newer">ใช้ตัวจำลอง CPU รุ่นที่ใหม่กว่า (ต้องดาวน์โหลดเพิ่ม)</string>
+    <string name="agvn_nc_black_wine_before">เกมรันมา %1$d วินาทีแล้วแต่ยังไม่ขึ้นภาพ บางเกมขึ้นภาพได้เฉพาะกับ Wine ตัวก่อนหน้า เซฟในโฟลเดอร์ Windows ของเกมจะถูกคัดลอกไปด้วย</string>
 </resources>
