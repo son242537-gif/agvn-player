@@ -3,6 +3,7 @@ package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 import org.w3c.dom.Element;
@@ -29,6 +30,15 @@ public class AgvnSmallWindowTest {
         assertArrayEquals(new int[]{239, 100}, AgvnSmallWindow.shape(3000, 1000));
         assertArrayEquals(new int[]{100, 239}, AgvnSmallWindow.shape(400, 1000));
         assertArrayEquals(new int[]{16, 9}, AgvnSmallWindow.shape(0, 0));
+    }
+
+    /** The film lies over the page, and the page alone is shown: the small window was black. */
+    @Test
+    public void aFilmOverTheScreenGoesBackIntoThePageFirst() throws Exception {
+        String screen = new String(java.nio.file.Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/AgvnHtmlActivity.java").toPath()), "UTF-8");
+        int close = screen.indexOf("if (in && picks != null) picks.close();");
+        assertTrue(close > 0 && close < screen.indexOf("AgvnSmallWindow.changed(this, in);"));
+        assertTrue("Back on a locked screen shows the way out, and the film stays", screen.contains("if (!AgvnTouchLock.on(this) && picks != null && picks.close()) return;"));
     }
 
     /** Android throws at a screen that asks for the window without this. */

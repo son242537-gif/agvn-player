@@ -375,7 +375,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
-        if (picks != null && picks.close()) return; // a film over the whole screen
+        if (!AgvnTouchLock.on(this) && picks != null && picks.close()) return; // a film over the whole screen
         if (tools != null) tools.onBack();
         else finish();
     }
@@ -436,6 +436,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     @Override
     public void onPictureInPictureModeChanged(boolean in, android.content.res.Configuration now) {
         super.onPictureInPictureModeChanged(in, now);
+        if (in && picks != null) picks.close(); // the film goes on in the page, all the small window shows
         AgvnSmallWindow.changed(this, in);
     }
 
