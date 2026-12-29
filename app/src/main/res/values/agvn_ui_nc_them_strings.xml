@@ -77,13 +77,13 @@
     <string name="agvn_nc_add_file_unread">App chưa mở được tệp \"%1$s\": tệp bị khóa, bị hỏng, hoặc thuộc loại app chưa đọc được. Hãy tìm bản game đầy đủ cho Windows (có tệp .exe) rồi chạm vào tệp .exe để thêm.</string>
     <string name="agvn_nc_ver_new">Đây là bản mới</string>
     <string name="agvn_nc_ver_had">Bản đã có của \"%1$s\": tệp chạy %2$s, chơi lần cuối: %3$s.</string>
-    <string name="agvn_nc_ver_hint">Nếu bạn đang thêm bản mới của game này, hãy bấm \"Đây là bản mới\": cài đặt, phím bấm, ảnh bìa, giờ chơi và save app tìm thấy của bản cũ được chép sang bản mới. Bản cũ vẫn còn nguyên.</string>
+    <string name="agvn_nc_ver_hint">Nếu bạn đang thêm bản mới của game này, hãy bấm \"Đây là bản mới\": cài đặt, phím bấm, ảnh bìa, giờ chơi của bản cũ, cùng save mà app tìm thấy, được chép sang bản mới. Bản cũ vẫn còn nguyên.</string>
     <string name="agvn_nc_ver_hint_gone">Nếu bạn đang thêm bản mới của game này, hãy bấm \"Đây là bản mới\": cài đặt, phím bấm, ảnh bìa và giờ chơi của bản cũ được chép sang bản mới. App không còn thấy thư mục cũ, nên save nằm trong đó thì không chép được.</string>
     <string name="agvn_nc_ver_taken">Cài đặt, phím bấm, ảnh bìa và giờ chơi của bản cũ cũng đã sang bản này. Bản cũ vẫn còn trong thư viện. Khi bản mới chạy tốt, app sẽ hỏi bạn có muốn xóa bản cũ không.</string>
     <string name="agvn_nc_ver_no_saves">App không tìm thấy save nào của bản cũ để chép sang. Hãy mở bản mới xem save có đủ không, và đừng xóa bản cũ khi chưa chắc.</string>
     <string name="agvn_nc_ver_title">Xóa bản cũ?</string>
     <string name="agvn_nc_ver_ask">Bản mới \"%1$s\" đã chạy tốt. Bản cũ \"%2$s\" vẫn nằm ở:\n%3$s\n(chiếm %4$s)\n\nXóa bản cũ là xóa luôn thư mục này và không lấy lại được. Hãy chắc rằng bản mới đã có đủ save của bạn rồi hãy xóa.</string>
-    <string name="agvn_nc_ver_ask_kept">Save app tìm thấy trong thư mục này sẽ được cất riêng trước khi xóa.</string>
+    <string name="agvn_nc_ver_ask_kept">Save mà app tìm thấy trong thư mục này sẽ được cất riêng trước khi xóa.</string>
     <string name="agvn_nc_ver_ask_none">App không thấy save nào trong thư mục này. Nếu game có cất save ở đó, xóa là mất.</string>
     <string name="agvn_nc_ver_card">Bản mới \"%1$s\" đã chạy tốt. Bạn có muốn bỏ bản cũ \"%2$s\" khỏi thư viện không? App chỉ bỏ mục đó, không xóa tệp nào của game trong máy.</string>
     <string name="agvn_nc_ver_delete">Xóa bản cũ</string>

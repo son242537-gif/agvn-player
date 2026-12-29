@@ -3,7 +3,7 @@
 <resources>
     <string name="agvn_nc_update_bad">เวอร์ชันที่คุณใช้อยู่มีปัญหา ควรอัปเดต</string>
     <!-- %1$s: one of the two names below; %2$s: its size -->
-    <string name="agvn_nc_part_ask">%1$s ไม่ได้อยู่ในแอป เพื่อให้แอปมีขนาดเล็กลง แอปจะดาวน์โหลด (%2$s) หนึ่งครั้งจากหน้ารีลีสของ AGVN Player บน GitHub</string>
+    <string name="agvn_nc_part_ask">%1$s ไม่ได้อยู่ในแอป เพื่อให้แอปมีขนาดเล็กลง แอปจะดาวน์โหลด (%2$s) หนึ่งครั้งจากหน้าดาวน์โหลดของ AGVN Player บน GitHub</string>
     <string name="agvn_nc_part_music">เพลงของ Big Picture</string>
     <string name="agvn_nc_part_prefix">แพ็กเกจเริ่มต้นของ Proton 9 x86_64</string>
     <!-- The download of an update (agvn/AgvnUpdateBox, AgvnUpdateEnd) -->

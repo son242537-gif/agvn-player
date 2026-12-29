@@ -10,7 +10,7 @@
     },
     "rtp-missing": {
       "title": "Kulang ang RTP package ng RPG Maker",
-      "cause": "Ginagamit ng game ang pinagsasaluhang larawan at musika ng RPG Maker (RTP package) at sinasabi nitong hindi ito makita. Kung wala pa ito sa phone, kayang i-download ng app mula sa site ng gumawa: pindutin ang button sa ibaba. Kung walang button para mag-download, ibang package ang kailangan ng game: magtanong kung saan mo nakuha ang game."
+      "cause": "Ginagamit ng game ang pinagsasaluhang larawan at musika ng RPG Maker (RTP package) at sinasabi nitong hindi ito makita. Kung wala pa ito sa phone, kayang i-download ng app mula sa site ng gumawa: pindutin ang button sa ibaba. Kung walang button para mag-download, ibang package ang kailangan ng game: magtanong sa pinagkuhanan mo ng game."
     },
     "light-script-error": {
       "title": "May error ang game sa Magaang Takbo",
@@ -286,7 +286,7 @@
     },
     "parts-changed": {
       "title": "Walang lumalabas sa game mula nang i-update ang app",
-      "cause": "Maayos na tumatakbo dati ang game sa nakaraang bersyon ng app. Mula nang i-update, dalawang sunod na bukas na walang lumabas, at iba na ang ilang bahaging nagpapatakbo sa game. Ginagamit ng \"Patakbuhin gaya ng dati\" ang mga lumang bahaging nasa phone pa. Kung hindi makatulong, pakipadala ang logs."
+      "cause": "Maayos na tumatakbo dati ang game sa nakaraang bersyon ng app. Mula nang i-update ang app, dalawang magkasunod na beses na binuksan ang game pero walang lumabas, at iba na ang ilang bahaging nagpapatakbo sa game. Ginagamit ng \"Patakbuhin gaya ng dati\" ang mga lumang bahaging nasa phone pa. Kung hindi makatulong, pakipadala ang logs."
     },
     "opengl-switched": {
       "title": "Pinalitan ng app ang paraan ng pagguhit sa phone na ito",

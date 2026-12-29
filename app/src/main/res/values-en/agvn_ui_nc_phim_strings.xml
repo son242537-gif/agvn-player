@@ -27,8 +27,8 @@
     <string name="agvn_nc_use_crouch">crouch</string>
     <string name="agvn_nc_use_jump">jump</string>
     <string name="agvn_nc_use_take">pick up, open doors, talk</string>
-    <string name="agvn_nc_use_cheat">open the cheat table</string>
-    <string name="agvn_nc_pad_keys_away">You are playing with a controller, so the on-screen keys are hidden for now. Tap 👁 to show them again.</string>
+    <string name="agvn_nc_use_cheat">open the cheat menu</string>
+    <string name="agvn_nc_pad_keys_away">You are playing with a gamepad, so the on-screen keys are hidden for now. Tap 👁 to show them again.</string>
     <string name="agvn_nc_touch_row">Touch mode: %1$s</string>
     <string name="agvn_nc_touch_title">Touch mode</string>
     <string name="agvn_nc_touch_note">Works right away, for this game only.</string>

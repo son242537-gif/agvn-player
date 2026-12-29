@@ -22,8 +22,8 @@
     <string name="agvn_nc_profile_new_title">New settings for your games</string>
     <string name="agvn_nc_profile_new">Update the settings for %1$s? What you changed yourself stays the same.</string>
     <string name="agvn_nc_profile_keep">Keep as is</string>
-    <string name="agvn_nc_profile_done">Settings updated for %1$s. If a game runs worse, you can go back here, or later in \"%2$s\".</string>
-    <string name="agvn_nc_profile_undo">Go back</string>
+    <string name="agvn_nc_profile_done">Settings updated for %1$s. If a game runs worse, you can undo the update here, or later in \"%2$s\".</string>
+    <string name="agvn_nc_profile_undo">Undo update</string>
     <string name="agvn_nc_profile_undone">The settings of %1$s are back to what they were before the update.</string>
     <string name="agvn_nc_fix_undo_profile">Go back to the settings from before the update</string>
     <string name="agvn_nc_setup_no_space">Not enough free space: the app needs %1$s free to install, but the phone only has %2$s. Delete photos, videos or apps you don\'t use, then tap \"Try again\".</string>
@@ -34,7 +34,7 @@
     <string name="agvn_nc_setup_half">Windows games can\'t open until this is done. If you choose \"Later\", the app carries on the next time you open it.</string>
     <string name="agvn_nc_saves_copied">Added \"%1$s\". It is a new version of \"%2$s\": the app copied the old version\'s saves over. From now on each version keeps its own saves.</string>
     <string name="agvn_nc_saves_left">Added \"%1$s\". It is a new version of \"%2$s\", but the old saves were not copied, because the new version already has saves of its own or keeps them somewhere else. The old saves are all still in the old version, so don\'t delete it yet.\n\nTo go on with the old saves: tap ⋮ on the old version, pick \"Export saves\", then use \"Import saves\" on the new one.</string>
-    <string name="agvn_nc_place_card_out">The memory card or USB drive with this game is not plugged in.</string>
+    <string name="agvn_nc_place_card_out">The SD card or USB drive with this game is not plugged in.</string>
     <string name="agvn_nc_place_card_out_do">Plug it back in, then tap \"Play\". If you copied the game somewhere else, tap \"Find the folder again\".</string>
     <string name="agvn_nc_place_folder">The folder of this game is no longer there. It may have been moved, renamed or deleted.</string>
     <string name="agvn_nc_place_folder_do">It was in: %1$s\n\nIf the game is still on the phone, tap \"Find the folder again\" and choose where it is now. You do not have to add the game again, and its settings stay.</string>
@@ -46,7 +46,7 @@
     <string name="agvn_nc_place_same">Yes, this game</string>
     <string name="agvn_nc_place_done">\"%1$s\" is now in:\n%2$s</string>
     <string name="agvn_nc_place_failed">The folder could not be changed. The phone may be full: delete something, then try again. The saves and settings of the game are as they were.</string>
-    <string name="agvn_nc_place_page_saves">The folder was changed. On Lite Run this game keeps its saves by the name of its folder. If you do not see your old saves in the game, rename the folder back to \"%1$s\" and find it once more.</string>
+    <string name="agvn_nc_place_page_saves">The folder was changed. This game uses Lite Run, which finds its saves by the name of the game folder. If you do not see your old saves in the game, rename the folder back to \"%1$s\" and use \"Find the folder again\" once more.</string>
     <string name="agvn_nc_place_twin">The library already has \"%1$s\", which was stored in:\n%2$s\n(the app does not find the game there now)\n\nThe copy you are adding is in:\n%3$s\n\nIf it is still that game, tap \"Use the old entry\": its keys, graphics and all you set stay. If it is another game, tap \"Keep both\".</string>
     <string name="agvn_nc_place_reuse">Use the old entry</string>
     <string name="agvn_nc_exe_label">Game file</string>

@@ -8,7 +8,7 @@
     <string name="agvn_settings_fullscreen_all_summary">I-stretch ang larawan ng game para mapuno ang screen, walang itim na gilid</string>
     <string name="agvn_settings_saves">SAVES NG GAME</string>
     <string name="agvn_settings_saves_all">I-back up ang saves ng lahat ng game</string>
-    <string name="agvn_settings_saves_all_summary">Pagkatapos ng bawat laro, i-back up ang save ng game kung nagbago</string>
+    <string name="agvn_settings_saves_all_summary">Pagkatapos ng bawat laro, kusang bina-back up ng app ang save ng game kung nagbago</string>
     <string name="agvn_settings_about_section">TUNGKOL</string>
     <string name="agvn_settings_about">Tungkol</string>
     <string name="agvn_settings_advanced_section">Advanced (para sa may alam)</string>

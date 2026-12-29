@@ -106,7 +106,7 @@
     },
     "swapchain-frozen": {
       "title": "Game membeku tepat setelah mengganti mode gambar",
-      "cause": "Game baru saja mengganti resolusi atau mengaktifkan vsync, biasanya saat masuk menu, lalu tidak menggambar frame lagi dan diam. Ini sering terjadi pada game Unity: saat membersihkan memori, game menunggu terus thread yang tidak menjawab. Ada game yang bisa masuk setelah dibuka ulang. Jika selalu macet seperti ini, coba cegah game membersihkan memori (butuh RAM lebih banyak), lalu \"Tidak menunggu layar menampilkan tiap frame (Present Wait)\" dan \"Sinkron frame\"."
+      "cause": "Game baru saja mengganti resolusi atau mengaktifkan vsync, biasanya saat masuk menu, lalu tidak menggambar frame lagi dan diam. Ini sering terjadi pada game Unity: saat membersihkan memori, game menunggu terus thread yang tidak menjawab. Ada game yang bisa dimasuki setelah dibuka ulang. Jika selalu macet seperti ini, coba cegah game membersihkan memori (butuh RAM lebih banyak), lalu \"Tidak menunggu layar menampilkan tiap frame (Present Wait)\" dan \"Sinkron frame\"."
     },
     "froze-loading": {
       "title": "Game tidak macet: sedang memuat data dengan sangat lambat",
@@ -118,7 +118,7 @@
     },
     "froze-waiting": {
       "title": "Game macet: thread game saling menunggu tanpa akhir",
-      "cause": "Game berhenti menggambar dan diam saja sementara CPU hampir tidak bekerja: game tidak lagi memuat apa pun, thread-nya saling menunggu dan tidak ada yang berjalan lagi (sering saat memuat adegan atau tepat setelah game mulai). Ada game yang hanya kadang-kadang begini: setelah dibuka ulang biasanya bisa masuk. Pada game Unity, ini sering terjadi saat game membersihkan memorinya. Ini bukan masalah data game: masalahnya ada pada cara emulator CPU atau Wine menjalankan thread game di ponsel. Menurunkan Grafis tidak membantu. Perbaikan pada emulator CPU atau Wine membuat game sedikit lebih lambat, jadi aplikasi hanya menawarkannya saat game macet seperti ini."
+      "cause": "Game berhenti menggambar dan diam saja sementara CPU hampir tidak bekerja: game tidak lagi memuat apa pun, thread-nya saling menunggu dan tidak ada yang berjalan lagi (sering saat memuat adegan atau tepat setelah game mulai). Ada game yang hanya kadang-kadang begini: setelah dibuka ulang biasanya bisa dimasuki. Pada game Unity, ini sering terjadi saat game membersihkan memorinya. Ini bukan masalah data game: masalahnya ada pada cara emulator CPU atau Wine menjalankan thread game di ponsel. Menurunkan Grafis tidak membantu. Perbaikan pada emulator CPU atau Wine membuat game sedikit lebih lambat, jadi aplikasi hanya menawarkannya saat game macet seperti ini."
     },
     "dxvk-map-32": {
       "title": "Versi 32-bit game tidak bisa memakai memori grafis",
@@ -334,7 +334,7 @@
     },
     "report-slow": {
       "title": "Game lambat, tersendat, lag",
-      "cause": "Game lambat saat GPU atau CPU ponsel tidak sanggup mengikuti. Menurunkan Grafis meringankan kerja GPU; gambar dengan beban lebih ringan (DXVK) dan menjalankan game dengan cara lebih cepat meringankan kerja CPU."
+      "cause": "Game lambat saat GPU atau CPU ponsel tidak sanggup mengikuti. Menurunkan Grafis meringankan kerja GPU; menggambar dengan beban lebih ringan (DXVK) dan menjalankan game dengan cara lebih cepat meringankan kerja CPU."
     },
     "report-freeze": {
       "title": "Game membeku, macet",

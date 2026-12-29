@@ -547,7 +547,7 @@
     <string name="agvn_open_title">Buksan ang archive gamit ang AGVN Player</string>
     <string name="agvn_open_not_ready">Hindi pa tapos ang setup ng AGVN Player. Buksan ang AGVN Player, hintaying matapos ang unang setup, saka buksan ulit ang archive na ito.</string>
     <string name="agvn_open_busy">May bukas na laro o ibang screen ang AGVN Player. Lumabas sa laro, bumalik sa library, saka buksan ulit ang archive na ito.</string>
-    <string name="agvn_open_no_path">Hindi sinasabi ng kabilang app kung nasaan ang \"%1$s\", kaya hindi ito mabuksan nang direkta ng AGVN Player.\n\nBuksan ang AGVN Player, i-tap ang \"Magdagdag ng laro\", piliin ang \"Magdagdag mula sa archive\" at piliin doon ang file (kadalasang nasa Download).</string>
+    <string name="agvn_open_no_path">Hindi sinasabi ng kabilang app kung nasaan ang \"%1$s\", kaya hindi ito mabuksan nang direkta ng AGVN Player.\n\nBuksan ang AGVN Player, i-tap ang \"Magdagdag ng game\", piliin ang \"Magdagdag mula sa archive\" at piliin doon ang file (kadalasang nasa Download).</string>
     <string name="agvn_open_app">Buksan ang AGVN Player</string>
     <string name="agvn_unpacked_apk_title">Ito ang bersyong Android (APK)</string>
     <string name="agvn_unpacked_apk">Ang archive na ito ay may bersyong Android ng laro (APK file), hindi ang bersyong Windows. I-install ito nang direkta gaya ng karaniwang app; hindi ito idinadagdag sa AGVN Player.\n\nNasa %1$s ang mga na-unpack na file.</string>

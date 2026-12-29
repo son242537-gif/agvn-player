@@ -23,7 +23,7 @@
     <string name="agvn_nc_resume_no">Skip</string>
     <string name="agvn_nc_resume_failed">Could not go back to where you were. Please load your own save.</string>
     <string name="agvn_nc_page">Game page</string>
-    <string name="agvn_nc_page_layer">Load the game again when its picture is lost, tell when an error stops it</string>
+    <string name="agvn_nc_page_layer">Reload the game when its picture is lost, and tell you when an error stops it</string>
     <string name="agvn_nc_page_reloaded">The phone took back the game\'s graphics memory, so the game was loaded again.</string>
     <string name="agvn_nc_page_window">Lay the page out in its PC window (%1$d × %2$d). For text that overlaps or runs off the screen.</string>
     <string name="agvn_nc_file_saved">Saved \"%1$s\" to the folder %2$s</string>
@@ -43,7 +43,7 @@
     <string name="agvn_nc_move_done">The saves came along.</string>
     <string name="agvn_nc_move_part">Some of the game\'s files could not come along. Each side keeps using its own.</string>
     <string name="agvn_nc_move_failed">The saves could not be moved. The old saves are untouched.</string>
-    <string name="agvn_nc_move_nowhere">The Windows version has never been opened, so it cannot take the saves yet. Open the game with Windows once, then change how it runs again.</string>
+    <string name="agvn_nc_move_nowhere">The Windows version has never been opened, so it cannot take the saves yet. Open the game with Windows once, then change the run mode again.</string>
     <string name="agvn_nc_move_shared">The saves were not brought along: on Windows, another game in the library keeps its saves in the same place, and the two could get mixed up.</string>
     <string name="agvn_nc_plugins">Game add-ons (plugins)</string>
     <string name="agvn_nc_plugins_fix">Try turning off a game add-on (plugin)</string>

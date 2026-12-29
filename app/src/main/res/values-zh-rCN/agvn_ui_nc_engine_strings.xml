@@ -73,7 +73,7 @@
     <string name="agvn_nc_lines_all">查看之前的句子</string>
     <string name="agvn_nc_lines_less">收起列表</string>
     <string name="agvn_nc_lines_off">关闭阅读框</string>
-    <string name="agvn_nc_lines_off_note">想再次打开：返回键 → \"阅读框\"。</string>
+    <string name="agvn_nc_lines_off_note">想再次打开：返回键 → “阅读框”。</string>
     <string name="agvn_nc_lines_hint">点一下句子可以听，按住可以复制。</string>
     <string name="agvn_nc_saves_apart">此游戏在轻量运行和 Windows 版中的存档是分开的，不能共用。来回切换时，两边的存档都保持不变。</string>
     <string name="agvn_nc_krkr2_menu_bar">游戏的菜单栏</string>

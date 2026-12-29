@@ -63,7 +63,7 @@
     <string name="agvn_nc_help_wait">绘制时间过长时，这个游戏会自行停止，而手机只是比电脑慢。这个方法让游戏继续等待。</string>
     <string name="agvn_nc_help_skip">手机较慢时，游戏会少显示一些画面来保持速度：音乐和走动不会变慢，但画面没那么流畅。</string>
     <string name="agvn_nc_fix_turnip_noearly">跳过驱动中这款芯片容易出错的一个准备步骤（修复画面错误、卡死）</string>
-    <string name="agvn_nc_fix_turnip_flush">让驱动逐步完成绘制（修复画面瞬间破碎，游戏会慢很多）</string>
+    <string name="agvn_nc_fix_turnip_flush">让驱动画完一步再画下一步（修复画面瞬间破碎，游戏会慢很多）</string>
     <string name="agvn_nc_help_flush">驱动完成每一步后才做下一步，所以画面不会破碎。但游戏会慢很多，有时只剩三分之一的速度。只有其他方法都没用时才保留。</string>
     <string name="agvn_nc_fix_smc_off">不监视游戏修改自身指令（不会变慢，但游戏可能出错）</string>
     <string name="agvn_nc_fix_smc_full">每次运行都检查游戏指令（非常慢）</string>

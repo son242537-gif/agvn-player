@@ -38,7 +38,7 @@
     <string name="agvn_fix_godot_light">Chạy nhẹ: chạy game thẳng trên Android, không qua Windows (mượt hơn nhiều)</string>
     <string name="agvn_fix_media_old">Mở phim trong game bằng cách cũ (cho phim chưa mở được)</string>
     <string name="agvn_fix_large_address">Cho game này dùng nhiều bộ nhớ hơn (tới 4 GB)</string>
-    <string name="agvn_fix_page_light">Chạy nhẹ: chạy game thẳng trên Android, không qua Windows (mượt hơn nhiều); file lưu riêng, không lấy từ bản Windows</string>
+    <string name="agvn_fix_page_light">Chạy nhẹ: chạy game thẳng trên Android, không qua Windows (mượt hơn nhiều); save riêng, không lấy từ bản Windows</string>
     <string name="agvn_fix_rgss_light">Chạy nhẹ: chạy game thẳng trên Android, không qua Windows (mượt hơn nhiều)</string>
     <string name="agvn_fix_godot_light_gl">Đổi cách vẽ hình của game (OpenGL)</string>
     <string name="agvn_fix_godot_light_vulkan">Đổi cách vẽ hình của game (Vulkan)</string>
@@ -48,7 +48,7 @@
     <string name="agvn_fix_raw_mouse_off">Gửi cú chạm như trước (như các game khác)</string>
     <string name="agvn_fix_exe64">Chạy bản 64-bit của game (%1$s) thay cho bản 32-bit</string>
     <string name="agvn_fix_exe_main">Chạy file game chính (%1$s) thay cho chương trình mở game (.NET)</string>
-    <string name="agvn_fix_renpy_light">Thử \"Chạy nhẹ\" cho game Ren\'Py 6/7 (bằng Ren\'Py 7 của app); file lưu riêng, chép từ bản Windows</string>
+    <string name="agvn_fix_renpy_light">Thử \"Chạy nhẹ\" cho game Ren\'Py 6/7 (bằng Ren\'Py 7 của app); save riêng, chép từ bản Windows</string>
     <string name="agvn_fix_renpy_angle">Đổi cách vẽ hình của game (ANGLE)</string>
     <string name="agvn_fix_gdiplus_text">Sửa lỗi vẽ chữ Việt của .NET (app thêm một file nhỏ cạnh game)</string>
 </resources>

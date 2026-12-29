@@ -172,7 +172,7 @@
     <string name="agvn_nc_cfg_other_phone">朋友的手机使用不同的图形芯片（%1$s），所以应用会跳过只适合那台手机的设置。</string>
     <string name="agvn_nc_cfg_versions">你的手机上没有：%1$s。应用会保留你现在使用的版本。</string>
     <string name="agvn_nc_cfg_runner">朋友用另一种方式运行这个游戏。想完全一致，请在游戏菜单中更改“%1$s”。</string>
-    <string name="agvn_nc_cfg_wine">朋友使用另一个 Windows 运行环境（%1$s）。应用不会更改这一项。</string>
+    <string name="agvn_nc_cfg_wine">朋友使用另一个版本的 Wine（%1$s）。应用不会更改这一项。</string>
     <string name="agvn_nc_cfg_left">应用跳过了 %1$d 项不认识或可能不安全的内容。</string>
     <string name="agvn_nc_cfg_same">你的游戏已经是这些设置，没有需要更改的内容。</string>
     <string name="agvn_nc_cfg_failed">没能保存设置。手机存储可能已满，请清理一些空间后再试。</string>

@@ -6,7 +6,7 @@
     <string name="agvn_nc_light_fail_newer">The game was made with a newer tool version that Lite Run doesn\'t support yet.</string>
     <string name="agvn_nc_light_fail_part">The game needs a part that only its Windows version has.</string>
     <string name="agvn_nc_light_fail_files">A file of the game is missing or damaged, usually because it wasn\'t fully downloaded or extracted.</string>
-    <string name="agvn_nc_light_fail_graphics">The phone couldn\'t start the way of drawing the game needs.</string>
+    <string name="agvn_nc_light_fail_graphics">The phone couldn\'t start the graphics mode this game needs.</string>
     <string name="agvn_nc_light_fail_script">The game hit an error while opening and stopped before showing anything.</string>
     <string name="agvn_nc_light_fail_unknown">The game stopped before showing anything and didn\'t say why.</string>
     <string name="agvn_nc_light_fail_windows">Its Windows version usually still works: tap \"Run with Windows\".</string>
@@ -38,7 +38,7 @@
     <string name="agvn_nc_reading_font_dyslexic">for dyslexia</string>
     <string name="agvn_nc_reading_voice">Read the text aloud</string>
     <string name="agvn_nc_reading_voice_pick">Choose the phone\'s voice</string>
-    <string name="agvn_nc_reading_voice_missing">This phone has no voice for %1$s yet. Open \"Choose the phone\'s voice\" to get one. Until then the game is read in the voice it has.</string>
+    <string name="agvn_nc_reading_voice_missing">This phone has no voice for %1$s yet. Open \"Choose the phone\'s voice\" to get one. Until then the game is read in a voice the phone already has.</string>
     <string name="agvn_nc_reading_language">Game language</string>
     <string name="agvn_nc_reading_language_own">the original</string>
     <string name="agvn_nc_reading_reset">Put the text back as it was</string>

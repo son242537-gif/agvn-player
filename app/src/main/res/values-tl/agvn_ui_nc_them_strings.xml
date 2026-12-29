@@ -34,7 +34,7 @@
     <string name="agvn_nc_setup_half">Hindi pa mabubuksan ang mga Windows game hangga\'t hindi ito tapos. Kung pipiliin mo ang \"Mamaya na\", itutuloy ito ng app sa susunod na buksan mo.</string>
     <string name="agvn_nc_saves_copied">Naidagdag ang \"%1$s\". Bagong bersyon ito ng \"%2$s\": kinopya na ng app dito ang mga save ng luma. Mula ngayon, may sariling save ang bawat bersyon.</string>
     <string name="agvn_nc_saves_left">Naidagdag ang \"%1$s\". Bagong bersyon ito ng \"%2$s\", pero hindi kinopya ang mga lumang save, dahil may sarili nang save ang bagong bersyon o iba ang lugar ng mga save nito. Buo pa ang mga lumang save sa lumang bersyon, kaya huwag muna itong burahin.\n\nPara ituloy ang mga lumang save: pindutin ang ⋮ sa lumang bersyon, piliin ang \"I-export ang save\", saka gamitin ang \"I-import ang save\" sa bagong bersyon.</string>
-    <string name="agvn_nc_place_card_out">Hindi nakakabit ang memory card o USB drive na may larong ito.</string>
+    <string name="agvn_nc_place_card_out">Hindi nakakabit ang SD card o USB drive na may larong ito.</string>
     <string name="agvn_nc_place_card_out_do">Ikabit ito ulit, saka i-tap ang \"Laruin\". Kung kinopya mo ang laro sa ibang lugar, i-tap ang \"Ituro ulit ang folder\".</string>
     <string name="agvn_nc_place_folder">Wala na ang folder ng larong ito. Baka inilipat, pinalitan ng pangalan o binura ito.</string>
     <string name="agvn_nc_place_folder_do">Dating lugar: %1$s\n\nKung nasa phone pa ang laro, i-tap ang \"Ituro ulit ang folder\" at piliin ang bagong lugar. Hindi mo na kailangang idagdag ulit ang laro, at mananatili ang mga setting nito.</string>
@@ -87,7 +87,7 @@
     <string name="agvn_nc_ver_ask_none">Walang nahanap ang app na save sa folder na ito. Kung dito talaga nagse-save ang game, mawawala ang mga iyon kapag binura.</string>
     <string name="agvn_nc_ver_card">Tumakbo nang maayos ang bagong bersyong \"%1$s\". Gusto mo bang alisin sa library ang lumang bersyong \"%2$s\"? Ang entry lang ang aalisin ng app, walang buburahing file ng laro sa phone.</string>
     <string name="agvn_nc_ver_delete">Burahin ang luma</string>
-    <string name="agvn_nc_ver_keep">Itago</string>
+    <string name="agvn_nc_ver_keep">Panatilihin</string>
     <string name="agvn_nc_ver_deleting">Binubura ang lumang bersyon…</string>
     <string name="agvn_nc_ver_done">Nabura na ang lumang bersyong \"%1$s\".</string>
     <string name="agvn_nc_ver_left">Naalis na sa library ang \"%1$s\", pero hindi nabura nang buo ang folder nito:\n%2$s\nPakibura ang natira gamit ang file manager.</string>

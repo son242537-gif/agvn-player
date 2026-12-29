@@ -449,7 +449,7 @@ Chỉnh thế nào: Default: naka-off (tamang ratio). Ang game na may sariling p
 [Sao lưu bản lưu cho mọi game]
 Là gì: Kapag naka-on, pagkatapos ng bawat laro, kusang bina-back up ng app ang save ng game kapag nagbago ito. Nasa folder na AGVN-Player/Saves/<pangalan ng game>/ sa storage ng phone ang mga backup.
 Vì sao chỉnh: Mas mabuting naka-on para hindi mawala ang progress kapag nasira ang save, nabura ang data o in-install ulit ang app.
-Chỉnh thế nào: Default: naka-on. 3 pinakabagong auto backup ang itinatago sa bawat game; para magtago ng higit pa, pindutin ang “I-back up ngayon” sa Mga save ng game. Doon mo rin ito mai-o-on o mai-o-off para sa isang game lang.
+Chỉnh thế nào: Default: naka-on. 3 pinakabagong auto backup ang itinatabi sa bawat game; para magtabi ng higit pa, pindutin ang “I-back up ngayon” sa Mga save ng game. Doon mo rin ito mai-o-on o mai-o-off para sa isang game lang.
 
 [Shader Async]
 Là gì: Pinapagawa sa DXVK ang shader (maliit na program na gumagawa ng visual effect) sa background para hindi tumigil at maghintay ang game. May epekto lang sa DXVK na may async o gplasync sa pangalan.

@@ -12,11 +12,11 @@
     <string name="agvn_nc_light_fail_windows">เกมเวอร์ชัน Windows มักยังเล่นได้: กด \"รันด้วย Windows\"</string>
     <string name="agvn_nc_light_fail_no_exe">โฟลเดอร์เกมนี้ไม่มีเวอร์ชัน Windows (ไฟล์ .exe) ถ้าคุณมีเวอร์ชัน Windows ของเกม ให้เพิ่มเวอร์ชันนั้น</string>
     <string name="agvn_nc_light_fail_logs">ถ้ายังไม่ได้ กด \"ส่งล็อกให้ AGVN\" เพื่อขอความช่วยเหลือ</string>
-    <string name="agvn_nc_light_fail_raw">ข้อผิดพลาดเดิมของเกม: %1$s</string>
+    <string name="agvn_nc_light_fail_raw">ข้อความผิดพลาดจากตัวเกม: %1$s</string>
     <string name="agvn_nc_renpy_newer">เกมนี้สร้างด้วยเครื่องมือเวอร์ชันใหม่ที่โหมดเบายังไม่รองรับ แอปจึงรันเกมด้วย Windows</string>
-    <string name="agvn_nc_renpy_part_later">แอปรันเกมนี้ด้วย Windows ถ้าจะดาวน์โหลดส่วนที่โหมดเบาต้องใช้: คลัง → กดค้างที่เกม → \"วิธีรัน\"</string>
+    <string name="agvn_nc_renpy_part_later">แอปรันเกมนี้ด้วย Windows ถ้าจะดาวน์โหลดส่วนที่โหมดเบาต้องใช้: คลังเกม → กดค้างที่เกม → \"วิธีรัน\"</string>
     <string name="agvn_nc_films_skipped">เกมนี้มีวิดีโอ โหมดเบายังเล่นวิดีโอไม่ได้ จึงข้ามช่วงนั้นไป ส่วนที่เหลือยังเล่นได้</string>
-    <string name="agvn_nc_films_windows">ถ้ารันด้วย Windows อาจดูวิดีโอได้ แต่หนักกว่าและเครื่องร้อนกว่า\n\nถ้าจะเปลี่ยนภายหลัง: คลัง → กดค้างที่เกม → \"วิธีรัน\"</string>
+    <string name="agvn_nc_films_windows">ถ้ารันด้วย Windows อาจดูวิดีโอได้ แต่หนักกว่าและเครื่องร้อนกว่า\n\nถ้าจะเปลี่ยนภายหลัง: คลังเกม → กดค้างที่เกม → \"วิธีรัน\"</string>
     <string name="agvn_nc_films_light">โหมดเบา</string>
     <string name="agvn_nc_godot_no_data">แอปอ่านไฟล์ข้อมูลของเกมนี้ไม่ได้</string>
     <string name="agvn_nc_godot_older">เกมนี้สร้างด้วยเครื่องมือเวอร์ชันเก่าที่โหมดเบาไม่รองรับ</string>
@@ -43,9 +43,9 @@
     <string name="agvn_nc_reading_language_own">ต้นฉบับของเกม</string>
     <string name="agvn_nc_reading_reset">คืนตัวอักษรเป็นแบบเดิม</string>
     <string name="agvn_nc_reading_own_screen">การตั้งค่าอื่น (ภาษาอังกฤษ)</string>
-    <string name="agvn_nc_reading_busy">เกมกำลังทำงานอยู่ รอสักครู่แล้วลองใหม่</string>
+    <string name="agvn_nc_reading_busy">เกมยังไม่ว่าง รอสักครู่แล้วลองใหม่</string>
     <string name="agvn_nc_frame_preview">ความละเอียด: %1$s (ใหญ่พอให้เห็นเกมได้ครบทั้งกรอบ)</string>
-    <string name="agvn_nc_frame_detail">กรอบเกม %1$s ใหญ่กว่าหน้าจอ %2$s จึงถูกตัดไปบางส่วน ตั้งแต่การเปิดครั้งถัดไป แอปจะให้เกมใช้หน้าจอ %3$s เพื่อให้เห็นครบทั้งกรอบ\nถ้าจะเปลี่ยนภายหลัง: คลัง → กดค้างที่เกม → \"การตั้งค่า\" → \"ภาพ\" → \"ความละเอียด\"</string>
+    <string name="agvn_nc_frame_detail">กรอบเกม %1$s ใหญ่กว่าหน้าจอ %2$s จึงถูกตัดไปบางส่วน ตั้งแต่การเปิดครั้งถัดไป แอปจะให้เกมใช้หน้าจอ %3$s เพื่อให้เห็นครบทั้งกรอบ\nถ้าจะเปลี่ยนภายหลัง: คลังเกม → กดค้างที่เกม → \"การตั้งค่า\" → \"ภาพ\" → \"ความละเอียด\"</string>
     <string name="agvn_nc_scaling_title">วิธีขยายภาพ</string>
     <string name="agvn_nc_scaling_soft">นุ่ม (ค่าเริ่มต้น)\nเบาเครื่อง ภาพเบลอเล็กน้อย</string>
     <string name="agvn_nc_scaling_sharp">คม\nชัดกว่าแบบนุ่ม หนักเครื่องขึ้นเล็กน้อย</string>

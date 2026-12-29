@@ -33,7 +33,7 @@
     <string name="agvn_nc_help_vram">Có game tự chọn mức đồ họa theo bộ nhớ hình của máy. Điện thoại báo số này rất lớn nên game có thể tự chọn mức Cao. Cách này báo số nhỏ hơn để game chọn nhẹ hơn. Nếu game đã nhớ mức cũ, vào phần cài đặt trong game chọn lại đồ họa mặc định. Game báo thiếu bộ nhớ hình thì trả lại như cũ.</string>
     <string name="agvn_nc_fix_audio_direct">Phát tiếng thẳng ra Android, bỏ bước trung gian của app (thử nghiệm)</string>
     <string name="agvn_nc_fix_heap">Cho game dùng bộ nhớ theo cách dễ tính hơn (khi hay văng bất chợt)</string>
-    <string name="agvn_nc_help_heap">Có game đọc lại phần bộ nhớ nó đã trả, hoặc đọc phần nó chưa ghi gì. Windows thường bỏ qua, Wine thì game có thể văng bất chợt. Cách này giữ bộ nhớ đã trả lâu hơn một chút và xóa sạch bộ nhớ trước khi đưa cho game. Game có thể tốn thêm ít RAM và chậm hơn một chút.</string>
+    <string name="agvn_nc_help_heap">Có game đọc lại phần bộ nhớ nó đã trả, hoặc đọc phần nó chưa ghi gì. Windows thường bỏ qua lỗi này, còn trên Wine thì game có thể văng bất chợt. Cách này giữ bộ nhớ đã trả lâu hơn một chút và xóa sạch bộ nhớ trước khi đưa cho game. Game có thể tốn thêm ít RAM và chậm hơn một chút.</string>
     <string name="agvn_nc_fix_ue_dx11">Cho game Unreal vẽ bằng DirectX 11</string>
     <string name="agvn_nc_help_ue_dx11">Game đã thử dùng DirectX 12 rồi tắt sớm. Nhiều game Unreal vẽ được cả bằng DirectX 11, nhẹ hơn với điện thoại. Vài game chỉ có DirectX 12 thì sẽ báo lỗi: khi đó trả lại như cũ.</string>
     <string name="agvn_nc_fix_kirikiri_movie">Vẽ phim của game KiriKiri trong khung hình của game</string>

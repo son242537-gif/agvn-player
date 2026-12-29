@@ -14,9 +14,9 @@
     <string name="agvn_nc_light_fail_logs">Nếu vẫn chưa được, hãy bấm \"Gửi nhật ký cho AGVN\" để được giúp.</string>
     <string name="agvn_nc_light_fail_raw">Lỗi gốc của game: %1$s</string>
     <string name="agvn_nc_renpy_newer">Game được làm bằng bản công cụ mới mà Chạy nhẹ chưa hỗ trợ, nên app chạy game bằng Windows.</string>
-    <string name="agvn_nc_renpy_part_later">App chạy game này bằng Windows. Muốn tải phần cần cho Chạy nhẹ: Thư viện → giữ vào game → \"Cách chạy\".</string>
+    <string name="agvn_nc_renpy_part_later">App chạy game này bằng Windows. Muốn tải phần cần cho Chạy nhẹ: Thư viện → bấm ⋮ trên game → \"Cách chạy\".</string>
     <string name="agvn_nc_films_skipped">Game này có phim. Chạy nhẹ chưa chiếu được phim nên sẽ bỏ qua các đoạn đó, phần còn lại vẫn chơi được.</string>
-    <string name="agvn_nc_films_windows">Chạy bằng Windows có thể xem được phim, nhưng nặng và nóng máy hơn.\n\nMuốn đổi sau này: Thư viện → giữ vào game → \"Cách chạy\".</string>
+    <string name="agvn_nc_films_windows">Chạy bằng Windows có thể xem được phim, nhưng nặng và nóng máy hơn.\n\nMuốn đổi sau này: Thư viện → bấm ⋮ trên game → \"Cách chạy\".</string>
     <string name="agvn_nc_films_light">Chạy nhẹ</string>
     <string name="agvn_nc_godot_no_data">App không đọc được tệp dữ liệu của game.</string>
     <string name="agvn_nc_godot_older">Game được làm bằng bản công cụ cũ mà Chạy nhẹ không hỗ trợ.</string>
@@ -25,7 +25,7 @@
     <string name="agvn_nc_godot_animations">Hình động của game được làm bằng bản công cụ mà Chạy nhẹ chưa đọc được.</string>
     <string name="agvn_nc_godot_language">Game được viết bằng ngôn ngữ lập trình mà Chạy nhẹ chưa hỗ trợ.</string>
     <string name="agvn_nc_godot_on_windows">App chạy game này bằng Windows. %1$s</string>
-    <string name="agvn_nc_black_light_detail">Game đã chạy %1$d giây mà chưa hiện hình. Game này dùng được Chạy nhẹ, không cần Windows. Bạn bỏ được trong \"Tự sửa lỗi\" nếu không đỡ.</string>
+    <string name="agvn_nc_black_light_detail">Game đã chạy %1$d giây mà chưa hiện hình. Game này dùng được Chạy nhẹ, không cần Windows. Nếu không đỡ, bạn bỏ cách này trong \"Tự sửa lỗi\".</string>
     <string name="agvn_nc_reading_title">Chữ và giọng đọc</string>
     <string name="agvn_nc_reading_hint">Đổi ở đây là game đổi theo ngay.</string>
     <string name="agvn_nc_reading_size">Cỡ chữ</string>
@@ -45,12 +45,12 @@
     <string name="agvn_nc_reading_own_screen">Cài đặt khác (tiếng Anh)</string>
     <string name="agvn_nc_reading_busy">Game đang bận. Hãy đợi một lát rồi thử lại.</string>
     <string name="agvn_nc_frame_preview">Độ phân giải: %1$s (đủ lớn để thấy trọn khung game)</string>
-    <string name="agvn_nc_frame_detail">Khung game %1$s lớn hơn màn hình %2$s nên bị cắt mất một phần. Từ lần mở sau, app cho game màn hình %3$s để thấy trọn khung.\nMuốn đổi sau này: Thư viện → giữ vào game → \"Cấu hình\" → \"Hình ảnh\" → \"Độ phân giải\".</string>
+    <string name="agvn_nc_frame_detail">Khung game %1$s lớn hơn màn hình %2$s nên bị cắt mất một phần. Từ lần mở sau, app cho game màn hình %3$s để thấy trọn khung.\nMuốn đổi sau này: Thư viện → bấm ⋮ trên game → \"Cấu hình\" → \"Hình ảnh\" → \"Độ phân giải\".</string>
     <string name="agvn_nc_scaling_title">Kiểu phóng to hình</string>
     <string name="agvn_nc_scaling_soft">Mềm (mặc định)\nNhẹ máy, hình hơi mờ.</string>
     <string name="agvn_nc_scaling_sharp">Nét\nRõ hơn kiểu Mềm, nặng máy hơn một chút.</string>
     <string name="agvn_nc_scaling_sharper">Nét hơn\nRõ thêm một chút nữa, nặng máy hơn. Game chậm đi thì chọn lại Mềm.</string>
-    <string name="agvn_nc_scaling_outlines">Viền trơn\nHợp hình vẽ từng điểm ảnh: nét vẽ liền, không răng cưa. Nặng máy hơn.</string>
+    <string name="agvn_nc_scaling_outlines">Viền trơn\nHợp với hình vẽ từng điểm ảnh: nét vẽ liền, không răng cưa. Nặng máy hơn.</string>
     <string name="agvn_nc_scaling_squares">Ô vuông\nThấy rõ từng điểm ảnh của hình gốc. Nhẹ máy.</string>
     <string name="agvn_nc_easyrpg_settings">Cài đặt của game (tiếng Anh)</string>
     <string name="agvn_nc_easyrpg_settings_hint">Muốn giữ thay đổi, hãy chọn &lt;Save Settings&gt; trước khi đóng.</string>
@@ -75,6 +75,6 @@
     <string name="agvn_nc_lines_off">Tắt khung đọc</string>
     <string name="agvn_nc_lines_off_note">Muốn mở lại: nút Quay lại → \"Khung đọc\".</string>
     <string name="agvn_nc_lines_hint">Chạm vào một câu để nghe, giữ để chép.</string>
-    <string name="agvn_nc_saves_apart">File lưu ở Chạy nhẹ và ở bản Windows của game này là hai bên riêng, không dùng chung được. Đổi qua lại thì file lưu của mỗi bên vẫn còn nguyên.</string>
+    <string name="agvn_nc_saves_apart">Save ở Chạy nhẹ và ở bản Windows của game này là hai bên riêng, không dùng chung được. Đổi qua lại thì save của mỗi bên vẫn còn nguyên.</string>
     <string name="agvn_nc_krkr2_menu_bar">Thanh menu của game</string>
 </resources>

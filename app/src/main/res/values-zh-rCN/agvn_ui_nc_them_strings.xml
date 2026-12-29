@@ -76,7 +76,7 @@
     <string name="agvn_nc_add_tap_file">这个文件夹里有文件“%1$s”，但应用不确定它是不是游戏。如果是，请点“选择其他文件夹”，打开这个文件夹，再点该文件。</string>
     <string name="agvn_nc_add_file_unread">应用暂时打不开文件“%1$s”：文件已加密、已损坏，或属于应用还读不了的类型。请找到完整的 Windows 版游戏（带 .exe 文件），再点 .exe 文件添加。</string>
     <string name="agvn_nc_ver_new">这是新版本</string>
-    <string name="agvn_nc_ver_had">已有的“%1$s”：程序 %2$s，上次游玩：%3$s。</string>
+    <string name="agvn_nc_ver_had">已有的“%1$s”：启动文件 %2$s，上次游玩：%3$s。</string>
     <string name="agvn_nc_ver_hint">如果你正在添加这个游戏的新版本，请点“这是新版本”：旧版的设置、按键、封面、游玩时间，以及应用找到的存档都会复制到新版。旧版保持原样。</string>
     <string name="agvn_nc_ver_hint_gone">如果你正在添加这个游戏的新版本，请点“这是新版本”：旧版的设置、按键、封面和游玩时间都会复制到新版。应用已找不到旧文件夹，所以放在里面的存档无法复制。</string>
     <string name="agvn_nc_ver_taken">旧版的设置、按键、封面和游玩时间也已带过来。旧版仍在游戏库里。等新版运行正常后，应用会问你是否删除旧版。</string>

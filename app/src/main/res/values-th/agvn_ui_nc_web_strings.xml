@@ -30,7 +30,7 @@
     <string name="agvn_nc_file_not_saved">บันทึก \"%1$s\" ไม่ได้ ตรวจสอบพื้นที่ว่างของเครื่องแล้วลองอีกครั้ง</string>
     <string name="agvn_nc_main_on">เปิดใช้และโหลดใหม่</string>
     <string name="agvn_nc_main_off">เกมนี้ต้องใช้ส่วนหนึ่งของเวอร์ชันคอมพิวเตอร์ที่แอปยังไม่ได้เปิดใช้ ลองเปิดใช้ดู เกมจะโหลดใหม่ตั้งแต่ต้น</string>
-    <string name="agvn_nc_main_lacks">เกมนี้ต้องใช้ส่วนหนึ่งของเวอร์ชันคอมพิวเตอร์ที่แอปยังเปิดไม่ได้ ส่งบันทึกให้ AGVN ช่วยดูได้</string>
+    <string name="agvn_nc_main_lacks">เกมนี้ต้องใช้ส่วนหนึ่งของเวอร์ชันคอมพิวเตอร์ที่แอปยังเปิดไม่ได้ โปรดส่งล็อกให้ AGVN ช่วยดู</string>
     <string name="agvn_nc_main_save_title">เกมอาจยังไม่ได้บันทึก</string>
     <string name="agvn_nc_main_save">เกมบันทึกผ่านส่วนหนึ่งของเวอร์ชันคอมพิวเตอร์ ซึ่งแอปยังไม่ได้เปิดใช้ ถ้าเปิดใช้ เกมจะโหลดใหม่ตั้งแต่ต้น และส่วนที่เล่นโดยยังไม่ได้บันทึกจะหายไป</string>
     <string name="agvn_nc_page_main">เปิดใช้ส่วนของเวอร์ชันคอมพิวเตอร์ด้วย (กำลังทดลอง) เลือกเมื่อเกมเปิดไม่ได้หรือบันทึกไม่ได้</string>
@@ -57,7 +57,7 @@
     <string name="agvn_nc_words">ข้อความและปลั๊กอินของเกม</string>
     <string name="agvn_nc_words_wrap">ขึ้นบรรทัดใหม่เองเมื่อบทพูดล้นกรอบ</string>
     <string name="agvn_nc_words_size">ตัวอักษรในกรอบบทพูดใหญ่ขึ้น</string>
-    <string name="agvn_nc_words_font">ใช้แบบอักษรของเครื่อง เลือกเมื่อตัวอักษรหายหรืออ่านยาก</string>
+    <string name="agvn_nc_words_font">ใช้ฟอนต์ของเครื่อง เลือกเมื่อตัวอักษรหายหรืออ่านยาก</string>
     <string name="agvn_nc_words_music">เพลงพื้นหลังเริ่มเร็วขึ้น เลือกเมื่อเปลี่ยนเพลงแล้วต้องรอนานกว่าจะมีเสียง</string>
     <string name="agvn_nc_camera_edge">หมุนต่อเมื่อลากถึงขอบจอ เปิดเมื่อมุมมองหยุดที่ขอบ</string>
 </resources>

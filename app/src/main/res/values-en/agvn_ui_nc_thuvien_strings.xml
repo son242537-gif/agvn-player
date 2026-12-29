@@ -62,7 +62,7 @@
     <string name="agvn_nc_set_count">Settings that differ from what AGVN recommends: %1$d. You or \"Auto Fix\" changed them.</string>
     <string name="agvn_nc_set_back">Back to AGVN\'s recommendation</string>
     <string name="agvn_nc_set_back_ask">The settings go back to what they were when the game was added, including those \"Auto Fix\" changed. Saves, on-screen keys, HUD, name and cover stay as they are.</string>
-    <string name="agvn_nc_set_back_yes">Go back</string>
+    <string name="agvn_nc_set_back_yes">Use recommended</string>
     <string name="agvn_nc_set_back_done">Back to AGVN\'s recommendation.</string>
     <string name="agvn_nc_theme_phone">Same as phone</string>
     <string name="agvn_nc_theme_phone_desc">White while the phone is in light mode, Black in dark mode</string>
@@ -121,7 +121,7 @@
     <string name="agvn_nc_dung_none">There are no games in the library yet.</string>
     <string name="agvn_nc_dung_no_folder">No folder of its own, or its folder was not found</string>
     <string name="agvn_nc_dung_looking">Looking at the game\'s folder and saves…</string>
-    <string name="agvn_nc_dung_gone">This game\'s folder was not found on the phone. If the game is on a memory card, put the card in and look again. If its files were already deleted, you can remove the game from the library.</string>
+    <string name="agvn_nc_dung_gone">This game\'s folder was not found on the phone. If the game is on an SD card, put the card in and look again. If its files were already deleted, you can remove the game from the library.</string>
     <string name="agvn_nc_dung_shared">This game\'s files are in a folder shared with other things, or the app is not sure where they are, so it deletes nothing. Delete them yourself in the file manager, then remove the game from the library.</string>
     <string name="agvn_nc_dung_other">This game\'s folder also holds another game (%1$s), so the app does not delete the files. To delete the whole folder, first remove the other game from the library or move it elsewhere.</string>
     <string name="agvn_nc_dung_ask_title">Delete \"%1$s\" and its files?</string>
@@ -172,7 +172,7 @@
     <string name="agvn_nc_cfg_other_phone">Your friend\'s phone has another graphics chip (%1$s), so the app leaves out the settings that only suit that phone.</string>
     <string name="agvn_nc_cfg_versions">Your phone does not have: %1$s. The app keeps the versions you use now.</string>
     <string name="agvn_nc_cfg_runner">Your friend runs the game in another way. To match it fully, change \"%1$s\" in the game\'s menu.</string>
-    <string name="agvn_nc_cfg_wine">Your friend uses another Windows runtime (%1$s). The app does not change that.</string>
+    <string name="agvn_nc_cfg_wine">Your friend uses another version of Wine (%1$s). The app does not change that.</string>
     <string name="agvn_nc_cfg_left">The app left out %1$d items it does not know or that may not be safe.</string>
     <string name="agvn_nc_cfg_same">Your game already has these settings. There is nothing to change.</string>
     <string name="agvn_nc_cfg_failed">The settings could not be saved. Your phone\'s storage may be full: free some space and try again.</string>

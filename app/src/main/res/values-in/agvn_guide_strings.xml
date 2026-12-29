@@ -58,7 +58,7 @@
         <item>\"+ Tombol\" menampilkan seluruh keyboard dan mouse, ketuk tombol yang Anda mau. \"+ Area putar\" menambah area usap untuk memutar kamera di game 3D.</item>
         <item>Centang kotak \"Tahan\" saat memilih fungsi jika ingin tombol itu ditekan sekali untuk menahan, ditekan lagi untuk melepas (misalnya menahan mouse untuk seret lepas).</item>
         <item>Ketuk \"Selesai\" untuk menyimpan. Set tombol disimpan terpisah untuk tiap game.</item>
-        <item>Dengan gamepad, perpustakaan bisa dipakai tanpa menyentuh layar: tombol panah atau stik kiri untuk pindah ke game lain, A untuk membuka, B untuk kembali, START untuk langsung main, X untuk membuka menu game yang dipilih.</item>
+        <item>Dengan kontroler, pustaka bisa dipakai tanpa menyentuh layar: tombol panah atau stik kiri untuk pindah ke game lain, A untuk membuka, B untuk kembali, START untuk langsung main, X untuk membuka menu game yang dipilih.</item>
     </string-array>
 
     <string name="agvn_guide_mouse_title">Memakai mouse dengan jari</string>

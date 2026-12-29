@@ -361,7 +361,7 @@
     <string name="agvn_logs_share">Chia sẻ</string>
     <string name="agvn_logs_to_agvn">Gửi cho AGVN</string>
     <string name="agvn_logs_to_agvn_title">Gửi nhật ký cho AGVN</string>
-    <string name="agvn_logs_to_agvn_message">Gói nhật ký %1$s sẽ được gửi tới AGVN qua agvn.io.\n\nTrong gói chỉ có tệp nhật ký: tên máy, bản Android, GPU, RAM; tên và thư mục game; nhật ký của app và của game. Không có ảnh, danh bạ, tin nhắn hay tệp riêng nào của bạn.\n\nGói này, vài dòng tóm tắt lấy từ gói và ghi chú của bạn vào kênh nhận nhật ký của nhóm hỗ trợ AGVN trên Discord, nhóm đọc ở đó để tìm lỗi. Muốn xóa gói đã gửi, bạn nhắn cho AGVN mã nhật ký mà app hiện sau khi gửi.\n\nCác tệp trong gói:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_message">Gói nhật ký %1$s sẽ được gửi tới AGVN qua agvn.io.\n\nTrong gói chỉ có tệp nhật ký: tên máy, bản Android, GPU, RAM; tên và thư mục game; nhật ký của app và của game. Không có ảnh, danh bạ, tin nhắn hay tệp riêng nào của bạn.\n\nGói này, vài dòng tóm tắt lấy từ gói và ghi chú của bạn sẽ được đưa vào kênh nhận nhật ký của nhóm hỗ trợ AGVN trên Discord. Nhóm đọc ở đó để tìm lỗi. Muốn xóa gói đã gửi, bạn nhắn cho AGVN mã nhật ký mà app hiện sau khi gửi.\n\nCác tệp trong gói:\n%2$s</string>
     <string name="agvn_logs_to_agvn_more">… và %1$d tệp khác</string>
     <string name="agvn_logs_to_agvn_note">Ghi chú (không bắt buộc): game lỗi gì, liên lạc với bạn qua đâu</string>
     <string name="agvn_logs_to_agvn_sending">Đang gửi nhật ký…</string>
@@ -498,7 +498,7 @@
     <string name="agvn_camera_done">Xong</string>
     <string name="agvn_camera_on_drag">Xoay camera khi kéo</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
-    <string name="agvn_profile_save_action">Lưu hồ sơ game</string>
+    <string name="agvn_profile_save_action">Lưu cấu hình game</string>
     <string name="agvn_profile_saved">Đã lưu cấu hình của game vào %1$s. Thêm lại game trên máy này thì giữ nguyên toàn bộ cấu hình đã chỉnh. Chép thư mục game sang máy khác thì game nhận phần cấu hình dùng được cho mọi máy (DXVK, thư viện Windows, âm thanh, giả lập, biến môi trường, tham số chạy).</string>
     <string name="agvn_profile_save_failed">Không ghi được agvn-profile.json vào thư mục game.</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->
@@ -509,8 +509,8 @@
     <string name="agvn_runner_only_windows">Game này chỉ chạy được bằng Windows, chưa có Chạy nhẹ.</string>
     <string name="agvn_runner_now_light">Lần mở sau game chạy bằng Chạy nhẹ.</string>
     <string name="agvn_runner_now_windows">Lần mở sau game chạy bằng Windows.</string>
-    <string name="agvn_runner_confirm_windows">Chuyển game này sang chạy bằng Windows? Windows nặng và nóng máy hơn Chạy nhẹ.\n\nMuốn quay lại: Thư viện → giữ vào game → \"Cách chạy\".</string>
-    <string name="agvn_runner_renpy7_saves">File lưu tạo ở Chạy nhẹ không dùng được ở bản Windows của game này (game Ren\'Py 6/7). File lưu Windows cũ của bạn vẫn còn nguyên, và file lưu Chạy nhẹ vẫn còn khi bạn quay lại Chạy nhẹ.</string>
+    <string name="agvn_runner_confirm_windows">Chuyển game này sang chạy bằng Windows? Windows nặng và nóng máy hơn Chạy nhẹ.\n\nMuốn quay lại: Thư viện → bấm ⋮ trên game → \"Cách chạy\".</string>
+    <string name="agvn_runner_renpy7_saves">Save tạo ở Chạy nhẹ không dùng được ở bản Windows của game này (game Ren\'Py 6/7). Save Windows cũ của bạn vẫn còn nguyên, và save Chạy nhẹ vẫn còn khi bạn quay lại Chạy nhẹ.</string>
     <string name="agvn_runner_confirm_yes">Chạy bằng Windows</string>
 
     <!-- "Thêm từ tệp nén": unpacks a downloaded ZIP, RAR, 7z or TAR into internal storage/AGVN and adds the game -->

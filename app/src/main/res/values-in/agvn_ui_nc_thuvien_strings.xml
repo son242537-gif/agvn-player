@@ -19,7 +19,7 @@
     <string name="agvn_nc_lib_env_installed_all">File game juga ikut hilang, karena gamenya terpasang di drive C: lingkungan ini. Untuk bermain lagi, Anda harus memasang gamenya kembali.</string>
     <string name="agvn_nc_lib_env_move">Untuk mempertahankan game beserta save dan pengaturannya, pindahkan dulu ke lingkungan lain: buka Konfigurasi pada game, lalu pilih Lingkungan.</string>
     <string name="agvn_nc_lib_env_keep">Cadangkan save</string>
-    <string name="agvn_nc_lib_env_kept">Save dari %5$d game sudah dicadangkan. Saat menambahkan game lagi, beri nama yang sama, lalu buka Save untuk memulihkannya.</string>
+    <string name="agvn_nc_lib_env_kept">Save dari %5$d game sudah dicadangkan. Saat menambahkan game lagi, beri nama yang sama, lalu buka \"Save\" untuk memulihkannya.</string>
     <string name="agvn_nc_lib_env_not_kept">Save game ini gagal dicadangkan: %6$s. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.</string>
     <string name="agvn_nc_lib_env_last">“%1$s” adalah satu-satunya lingkungan yang masih berisi game, jadi aplikasi tidak menghapusnya. Pindahkan game ke lingkungan lain, atau hapus dulu dari pustaka.</string>
     <string name="agvn_nc_lib_env_removing">Menghapus lingkungan…</string>
@@ -71,12 +71,12 @@
     <string name="agvn_nc_lib_continue">Lanjut main</string>
     <string name="agvn_nc_privacy_title">PRIVASI</string>
     <string name="agvn_nc_privacy_recents">Sembunyikan tampilan aplikasi di daftar aplikasi terbaru</string>
-    <string name="agvn_nc_privacy_recents_note">Orang lain yang membuka daftar aplikasi terbaru tidak melihat game atau perpustakaanmu.</string>
-    <string name="agvn_nc_privacy_recents_no_shots">Orang lain yang membuka daftar aplikasi terbaru tidak melihat game atau perpustakaanmu. Saat aktif, kamu juga tidak bisa mengambil tangkapan layar atau merekam aplikasi ini, termasuk untuk dikirim saat butuh bantuan.</string>
+    <string name="agvn_nc_privacy_recents_note">Orang lain yang membuka daftar aplikasi terbaru tidak melihat game atau pustaka Anda.</string>
+    <string name="agvn_nc_privacy_recents_no_shots">Orang lain yang membuka daftar aplikasi terbaru tidak melihat game atau pustaka Anda. Saat aktif, Anda juga tidak bisa mengambil tangkapan layar atau merekam aplikasi ini, termasuk untuk dikirim saat butuh bantuan.</string>
     <string name="agvn_nc_privacy_icon">Sembunyikan game saat ikon aplikasi ditekan lama</string>
-    <string name="agvn_nc_privacy_icon_note">Nama dan sampul game tidak lagi muncul di sana. Ikon game yang kamu taruh di layar utama tetap ada.</string>
+    <string name="agvn_nc_privacy_icon_note">Nama dan sampul game tidak lagi muncul di sana. Ikon game yang Anda taruh di layar utama tetap ada.</string>
     <string name="agvn_nc_privacy_lock">Kunci aplikasi</string>
-    <string name="agvn_nc_privacy_lock_note">Membuka aplikasi, atau game dari layar utama, perlu sidik jari atau kode kunci layar ponsel. Jika kamu pergi kurang dari satu menit, tidak ditanya lagi.</string>
+    <string name="agvn_nc_privacy_lock_note">Membuka aplikasi, atau game dari layar utama, perlu sidik jari atau kode kunci layar ponsel. Jika Anda meninggalkan aplikasi kurang dari satu menit, tidak ditanya lagi.</string>
     <string name="agvn_nc_privacy_lock_none">Ponsel ini belum punya kunci layar. Atur dulu sidik jari atau kode kunci di Setelan ponsel.</string>
     <string name="agvn_nc_lock_locked">AGVN Player terkunci</string>
     <string name="agvn_nc_lock_open">Buka kunci</string>
@@ -106,13 +106,13 @@
         <item>install|tidak bisa instal aplikasi, tidak bisa update, apakah aman, virus</item>
         <item>trouble|kirim log, kontak, bantuan, lapor masalah</item>
     </string-array>
-    <string name="agvn_nc_search_hint">Cari masalah, setelan, atau cara, misal: tidak ada suara</string>
+    <string name="agvn_nc_search_hint">Cari masalah, pengaturan, atau cara, misal: tidak ada suara</string>
     <string name="agvn_nc_search_open">Cari di panduan</string>
     <string name="agvn_nc_search_clear">Hapus pencarian</string>
     <string name="agvn_nc_search_none">Tidak ditemukan. Coba lebih sedikit kata, misalnya: layar hitam, lag, tombol layar.</string>
     <string name="agvn_nc_search_problem">Masalah game</string>
-    <string name="agvn_nc_search_setting">Setelan</string>
-    <string name="agvn_nc_search_fix">Cara memperbaiki: di perpustakaan, ketuk ⋮ pada game, pilih \"Perbaikan Otomatis\", lalu \"%1$s\". Aplikasi mencoba satu cara demi satu cara dan bertanya apakah masalahnya masih ada.</string>
+    <string name="agvn_nc_search_setting">Pengaturan</string>
+    <string name="agvn_nc_search_fix">Cara memperbaiki: di pustaka, ketuk ⋮ pada game, pilih \"Perbaikan Otomatis\", lalu \"%1$s\". Aplikasi mencoba cara satu per satu dan bertanya apakah masalahnya masih ada.</string>
     <string name="agvn_nc_search_told">Aplikasi mengenali masalah ini sendiri saat game berhenti atau berjalan lambat, lalu menampilkan tombol perbaikan.</string>
     <string name="agvn_nc_dung_title">Penyimpanan</string>
     <string name="agvn_nc_dung_summary">Lihat game mana yang besar, hapus game beserta filenya, bersihkan cache</string>
@@ -121,7 +121,7 @@
     <string name="agvn_nc_dung_none">Belum ada game di pustaka.</string>
     <string name="agvn_nc_dung_no_folder">Tidak punya folder sendiri, atau foldernya tidak ditemukan</string>
     <string name="agvn_nc_dung_looking">Memeriksa folder dan save game…</string>
-    <string name="agvn_nc_dung_gone">Folder game ini tidak ditemukan di ponsel. Jika game ada di kartu memori, pasang kartunya lalu periksa lagi. Jika filenya sudah dihapus, Anda bisa menghapus game dari pustaka.</string>
+    <string name="agvn_nc_dung_gone">Folder game ini tidak ditemukan di ponsel. Jika game ada di kartu SD, pasang kartunya lalu periksa lagi. Jika filenya sudah dihapus, Anda bisa menghapus game dari pustaka.</string>
     <string name="agvn_nc_dung_shared">File game ini ada di folder yang dipakai bersama hal lain, atau aplikasi tidak yakin letaknya, jadi tidak ada yang dihapus. Hapus sendiri lewat pengelola file, lalu hapus game dari pustaka.</string>
     <string name="agvn_nc_dung_other">Folder game ini juga berisi game lain (%1$s), jadi aplikasi tidak menghapus filenya. Untuk menghapus seluruh folder, hapus dulu game lain itu dari pustaka atau pindahkan ke tempat lain.</string>
     <string name="agvn_nc_dung_ask_title">Hapus \"%1$s\" beserta filenya?</string>
@@ -152,7 +152,7 @@
     <string name="agvn_nc_say_less">Kurangi</string>
     <string name="agvn_nc_say_more">Tambah</string>
     <string name="agvn_nc_point_play">Ketuk ▶ untuk memainkan game ini.</string>
-    <string name="agvn_nc_point_menu">Game bermasalah, lambat, atau ingin mengatur setelan dan save? Ketuk ⋮ di sini.</string>
+    <string name="agvn_nc_point_menu">Game bermasalah, lambat, atau ingin mengubah pengaturan dan save? Ketuk ⋮ di sini.</string>
     <string name="agvn_nc_point_add">Untuk menambah game lain, ketuk tanda + ini.</string>
     <string name="agvn_nc_point_next">Ketuk untuk lanjut (%1$d/%2$d)</string>
     <string name="agvn_nc_point_end">Ketuk untuk menutup (%1$d/%2$d)</string>
@@ -172,7 +172,7 @@
     <string name="agvn_nc_cfg_other_phone">Ponsel teman memakai chip grafis lain (%1$s), jadi aplikasi melewati pengaturan yang hanya cocok untuk ponsel itu.</string>
     <string name="agvn_nc_cfg_versions">Ponsel Anda belum punya: %1$s. Aplikasi tetap memakai versi yang sekarang.</string>
     <string name="agvn_nc_cfg_runner">Teman menjalankan game dengan cara lain. Agar sama persis, ubah \"%1$s\" di menu game.</string>
-    <string name="agvn_nc_cfg_wine">Teman memakai runtime Windows lain (%1$s). Aplikasi tidak mengubah bagian ini.</string>
+    <string name="agvn_nc_cfg_wine">Teman memakai versi Wine lain (%1$s). Aplikasi tidak mengubah bagian ini.</string>
     <string name="agvn_nc_cfg_left">Aplikasi melewati %1$d hal yang tidak dikenal atau mungkin tidak aman.</string>
     <string name="agvn_nc_cfg_same">Game Anda sudah sama dengan pengaturan ini. Tidak ada yang perlu diubah.</string>
     <string name="agvn_nc_cfg_failed">Pengaturan gagal disimpan. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.</string>

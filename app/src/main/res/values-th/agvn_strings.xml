@@ -419,7 +419,7 @@
     <string name="agvn_fix_wrapper_constants">ปิดขั้นตอนแก้ภาพหนึ่งขั้นสำหรับชิป Mali (วิธีที่ 1)</string>
     <string name="agvn_fix_wrapper_clip">ปิดขั้นตอนแก้ภาพหนึ่งขั้นสำหรับชิป Mali (วิธีที่ 2)</string>
     <string name="agvn_fix_render_auto">ให้ไดรเวอร์เลือกวิธีวาดภาพเอง</string>
-    <string name="agvn_fix_emulator_stable">รันเกมแบบมั่นคงกว่า (อาจช้าลง)</string>
+    <string name="agvn_fix_emulator_stable">รันเกมแบบเสถียรกว่า (อาจช้าลง)</string>
     <string name="agvn_fix_emulator_fast">รันเกมแบบเร็วกว่า (อาจเสถียรน้อยกว่า)</string>
     <string name="agvn_fix_emulator_order">อ่านเขียนหน่วยความจำตามลำดับให้ถูกต้อง (ช้าลงเล็กน้อย)</string>
     <string name="agvn_fix_esync_off">ให้ส่วนต่างๆ ของเกมรอกันด้วยวิธีเก่า (ช้าลงเล็กน้อย)</string>
@@ -439,7 +439,7 @@
     <string name="agvn_wine_mono_installing">กำลังติดตั้ง .NET ให้เกม เฉพาะครั้งแรก: %1$d%%</string>
     <string name="agvn_wine_mono_no_space">ยังติดตั้ง .NET ให้เกมไม่ได้: ต้องมีพื้นที่ว่าง %1$d MB แต่เครื่องเหลือแค่ %2$d MB โปรดลบไฟล์บางส่วนแล้วเปิดเกมใหม่</string>
     <string name="agvn_wine_mono_failed">ยังติดตั้ง .NET ให้เกมไม่ได้ โปรดเปิดเกมใหม่ ถ้ายังมีปัญหาให้ส่งล็อกให้ AGVN</string>
-    <string name="agvn_part_ask">เกมนี้ต้องใช้ %1$s ส่วนนี้ไม่ได้อยู่ในแอป เพื่อให้แอปมีขนาดเล็กลง แอปจะดาวน์โหลด (%2$s) หนึ่งครั้งจากหน้ารีลีสของ AGVN Player บน GitHub</string>
+    <string name="agvn_part_ask">เกมนี้ต้องใช้ %1$s ส่วนนี้ไม่ได้อยู่ในแอป เพื่อให้แอปมีขนาดเล็กลง แอปจะดาวน์โหลด (%2$s) หนึ่งครั้งจากหน้าดาวน์โหลดของ AGVN Player บน GitHub</string>
     <string name="agvn_part_metered">เครื่องกำลังใช้เน็ตมือถือ</string>
     <string name="agvn_part_download">ดาวน์โหลด</string>
     <string name="agvn_part_progress">ดาวน์โหลดแล้ว %1$s จาก %2$s</string>
@@ -509,7 +509,7 @@
     <string name="agvn_runner_only_windows">เกมนี้รันได้ด้วย Windows เท่านั้น ยังไม่มีโหมดเบา</string>
     <string name="agvn_runner_now_light">ครั้งถัดไปเกมจะรันด้วยโหมดเบา</string>
     <string name="agvn_runner_now_windows">ครั้งถัดไปเกมจะรันด้วย Windows</string>
-    <string name="agvn_runner_confirm_windows">ย้ายเกมนี้ไปรันด้วย Windows ไหม Windows หนักและร้อนกว่าโหมดเบา\n\nถ้าจะกลับ: คลัง → กดค้างที่เกม → \"วิธีรัน\"</string>
+    <string name="agvn_runner_confirm_windows">ย้ายเกมนี้ไปรันด้วย Windows ไหม Windows หนักและร้อนกว่าโหมดเบา\n\nถ้าจะกลับ: คลังเกม → กดค้างที่เกม → \"วิธีรัน\"</string>
     <string name="agvn_runner_renpy7_saves">เซฟที่สร้างในโหมดเบาใช้กับเวอร์ชัน Windows ของเกมนี้ไม่ได้ (เกม Ren\'Py 6/7) เซฟ Windows เดิมของคุณยังอยู่ครบ และเซฟของโหมดเบายังอยู่เมื่อคุณกลับมาโหมดเบา</string>
     <string name="agvn_runner_confirm_yes">รันด้วย Windows</string>
 

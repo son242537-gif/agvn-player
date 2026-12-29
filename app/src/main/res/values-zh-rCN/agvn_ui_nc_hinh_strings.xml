@@ -24,8 +24,8 @@
     <string name="agvn_nc_driver_test_wrong">驱动绘制的示例图片有误，问题可能由它引起。如果列表中有，请尝试更换驱动或一次绘制整帧画面。</string>
     <string name="agvn_nc_driver_test_ended">驱动在绘制示例图片时卡死或崩溃，问题可能由它引起。如果列表中有，请尝试更换驱动。</string>
     <string name="agvn_nc_driver_test_unknown">无法测试此驱动。请依次尝试列表中的方法。</string>
-    <string name="agvn_nc_fix_driver_part">试用 %1$s 显卡驱动（只需下载一次，%2$s）</string>
-    <string name="agvn_nc_fix_driver_back">换回之前的显卡驱动</string>
+    <string name="agvn_nc_fix_driver_part">试用 %1$s 图形驱动（只需下载一次，%2$s）</string>
+    <string name="agvn_nc_fix_driver_back">换回之前的图形驱动</string>
     <string name="agvn_nc_driver_part_failed">下载的驱动无法在本机运行，游戏将使用之前的驱动。</string>
     <string name="agvn_nc_help_driver_part">此驱动不随应用提供，需要下载一次。它可能解决当前驱动的画面错误或闪退，但有些游戏会运行得更差。最初几分钟游戏可能比平时更卡。只有这个游戏使用它，点一下即可换回之前的驱动。</string>
     <string name="agvn_nc_tune">让应用逐个尝试并测速</string>

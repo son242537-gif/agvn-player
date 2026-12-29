@@ -46,7 +46,7 @@
     <string name="agvn_nc_nen_patch_ask">复制到 %1$s？</string>
     <string name="agvn_nc_nen_patch_where">复制到：%1$s</string>
     <string name="agvn_nc_nen_patch_replaced">替换游戏的 %1$d 个文件：</string>
-    <string name="agvn_nc_nen_patch_none_same">游戏中没有与它同名的文件。请确认这个翻译或补丁确实属于此游戏。</string>
+    <string name="agvn_nc_nen_patch_none_same">游戏里没有与这个压缩包内文件同名的文件。请确认这个翻译或补丁确实属于此游戏。</string>
     <string name="agvn_nc_nen_patch_added">新增 %1$d 个文件：</string>
     <string name="agvn_nc_nen_patch_keeps">应用会保留旧文件。想让游戏恢复原样，请再次点“复制翻译或补丁”，然后选“撤销最近一个”。</string>
     <string name="agvn_nc_nen_patch_copy">复制到游戏</string>

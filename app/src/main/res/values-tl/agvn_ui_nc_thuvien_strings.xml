@@ -121,7 +121,7 @@
     <string name="agvn_nc_dung_none">Wala pang game sa library.</string>
     <string name="agvn_nc_dung_no_folder">Walang sariling folder, o hindi makita ang folder</string>
     <string name="agvn_nc_dung_looking">Tinitingnan ang folder at mga save ng game…</string>
-    <string name="agvn_nc_dung_gone">Hindi makita sa phone ang folder ng game na ito. Kung nasa memory card ang game, ikabit ang card at tingnan ulit. Kung nabura na ang mga file nito, puwede mong alisin ang game sa library.</string>
+    <string name="agvn_nc_dung_gone">Hindi makita sa phone ang folder ng game na ito. Kung nasa SD card ang game, ikabit ang card at tingnan ulit. Kung nabura na ang mga file nito, puwede mong alisin ang game sa library.</string>
     <string name="agvn_nc_dung_shared">Nasa folder na may iba pang laman ang mga file ng game na ito, o hindi sigurado ang app kung nasaan ang mga ito, kaya wala itong buburahin. Ikaw na ang magbura sa file manager, saka alisin ang game sa library.</string>
     <string name="agvn_nc_dung_other">May iba pang game sa folder ng game na ito (%1$s), kaya hindi binubura ng app ang mga file. Para burahin ang buong folder, alisin muna sa library ang isa pang game o ilipat ito sa iba.</string>
     <string name="agvn_nc_dung_ask_title">Burahin ang \"%1$s\" kasama ang mga file nito?</string>
@@ -161,7 +161,7 @@
     <string name="agvn_nc_cfg_file">Buksan ang file na ipinadala ng kaibigan</string>
     <string name="agvn_nc_cfg_back">Ibalik ang dating settings</string>
     <string name="agvn_nc_cfg_empty">Wala pang nakopyang text. Buksan ang message ng kaibigan, kopyahin ang buong text na ipinadala gamit ang \"%1$s\", saka bumalik dito.</string>
-    <string name="agvn_nc_cfg_not_one">Hindi ito settings ng game mula sa AGVN Player, o kulang ang simula nito. Ipapadala ulit sa kaibigan gamit ang \"%1$s\" sa ⋮ menu ng game.</string>
+    <string name="agvn_nc_cfg_not_one">Hindi ito settings ng game mula sa AGVN Player, o kulang ang simula nito. Hilingin sa kaibigan na ipadala ulit ito gamit ang \"%1$s\" sa ⋮ menu ng game.</string>
     <string name="agvn_nc_cfg_use">Gamitin ang settings na ito</string>
     <string name="agvn_nc_cfg_of">Settings ng game: %1$s</string>
     <string name="agvn_nc_cfg_other_game">Iba ang uri ng game na ito sa pinili mo, kaya baka hindi bagay ang settings.</string>
@@ -176,12 +176,12 @@
     <string name="agvn_nc_cfg_left">Nilaktawan ng app ang %1$d item na hindi nito kilala o baka hindi ligtas.</string>
     <string name="agvn_nc_cfg_same">Ganito na ang settings ng game mo. Walang kailangang baguhin.</string>
     <string name="agvn_nc_cfg_failed">Hindi na-save ang settings. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit.</string>
-    <string name="agvn_nc_cfg_unread">Hindi mabuksan ang settings na ito. Ipadala ulit sa kaibigan mo, saka subukan ulit.</string>
+    <string name="agvn_nc_cfg_unread">Hindi mabuksan ang settings na ito. Hilingin sa kaibigan mo na ipadala ito ulit, saka subukan ulit.</string>
     <string name="agvn_nc_cfg_working">Pinoproseso ang settings…</string>
     <string name="agvn_nc_cfg_done">Gamit na ang settings ng kaibigan. Kung lumala ang takbo ng game, buksan ulit ang \"%1$s\" at piliin ang \"%2$s\".</string>
     <string name="agvn_nc_cfg_undone">Naibalik na ang dating settings. Mananatili ang mga binago mo pagkatapos noon.</string>
     <string name="agvn_nc_cfg_driver">Graphics driver</string>
-    <string name="agvn_nc_cfg_directx">Paraan ng pag-drawing ng Windows game</string>
+    <string name="agvn_nc_cfg_directx">Paraan ng pagguhit ng Windows game</string>
     <string name="agvn_nc_sys_title">Kulang ang mga file para sa Windows games</string>
     <string name="agvn_nc_sys_missing">Dalawang beses binuksan ang \"%1$s\" pero walang lumabas, dahil kulang sa phone na ito ang ilang file na kailangan ng app para sa Windows games.\n\nI-install lang ulit ang mga ito, ilang minuto lang. Mananatili ang mga game, save at settings mo.</string>
     <string name="agvn_nc_sys_again">I-install ulit ngayon</string>

@@ -13,9 +13,9 @@
     <string name="agvn_nc_reload_title">Muat ulang game?</string>
     <string name="agvn_nc_reload_detail">Game dibuka lagi dari awal. Permainan yang belum disimpan akan hilang.</string>
     <string name="agvn_nc_reload_yes">Muat ulang</string>
-    <string name="agvn_nc_cool">30 FPS, HP lebih dingin</string>
+    <string name="agvn_nc_cool">30 FPS, ponsel lebih dingin</string>
     <string name="agvn_nc_cool_no">Game ini hanya berjalan dengan kecepatan yang benar di 60 FPS, jadi tetap 60 FPS.</string>
-    <string name="agvn_nc_cool_heat">Pilih \"30 FPS, HP lebih dingin\" agar HP lebih dingin: kecepatan game tetap sama, hanya kurang mulus.</string>
+    <string name="agvn_nc_cool_heat">Pilih \"30 FPS, ponsel lebih dingin\" agar ponsel lebih dingin: kecepatan game tetap sama, hanya kurang mulus.</string>
     <string name="agvn_nc_ram_free">RAM kosong tinggal %1$s.</string>
     <string name="agvn_nc_resume_title">Lanjutkan dari tempat terakhir?</string>
     <string name="agvn_nc_resume_detail">Aplikasi menyimpan posisi bermain Anda pada %1$s. File save Anda tidak berubah.</string>
@@ -27,7 +27,7 @@
     <string name="agvn_nc_page_reloaded">Ponsel mengambil kembali memori grafis game, jadi game dimuat ulang.</string>
     <string name="agvn_nc_page_window">Tata halaman seperti jendela PC (%1$d × %2$d). Untuk teks yang bertumpuk atau keluar layar.</string>
     <string name="agvn_nc_file_saved">\"%1$s\" disimpan di folder %2$s</string>
-    <string name="agvn_nc_file_not_saved">\"%1$s\" tidak bisa disimpan. Periksa ruang kosong HP Anda lalu coba lagi.</string>
+    <string name="agvn_nc_file_not_saved">\"%1$s\" tidak bisa disimpan. Periksa ruang kosong ponsel Anda lalu coba lagi.</string>
     <string name="agvn_nc_main_on">Aktifkan dan muat ulang</string>
     <string name="agvn_nc_main_off">Game ini memerlukan bagian dari versi PC yang belum diaktifkan aplikasi. Coba aktifkan; game akan dimuat ulang dari awal.</string>
     <string name="agvn_nc_main_lacks">Game ini memerlukan bagian dari versi PC yang belum bisa dijalankan aplikasi. Kirim log agar AGVN bisa memeriksanya.</string>
@@ -57,7 +57,7 @@
     <string name="agvn_nc_words">Teks dan plugin game</string>
     <string name="agvn_nc_words_wrap">Pindah baris otomatis saat dialog melewati kotak</string>
     <string name="agvn_nc_words_size">Teks lebih besar di kotak dialog</string>
-    <string name="agvn_nc_words_font">Pakai font HP. Pilih jika huruf hilang atau sulit dibaca</string>
+    <string name="agvn_nc_words_font">Pakai font ponsel. Pilih jika huruf hilang atau sulit dibaca</string>
     <string name="agvn_nc_words_music">Musik latar mulai lebih cepat. Pilih jika musik baru lama terdengar</string>
     <string name="agvn_nc_camera_edge">Tetap berputar saat seretan sampai di tepi layar. Nyalakan jika sudut pandang berhenti di tepi</string>
 </resources>

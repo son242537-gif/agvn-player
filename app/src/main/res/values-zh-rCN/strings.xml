@@ -8,7 +8,7 @@
     <string name="add">添加</string>
     <string name="shortcuts">游戏</string>
     <string name="containers">运行环境</string>
-    <string name="input_controls">操控</string>
+    <string name="input_controls">控制</string>
     <string name="no_items_to_display">暂无内容</string>
     <string name="new_container">新建运行环境</string>
     <string name="edit_container">编辑运行环境</string>

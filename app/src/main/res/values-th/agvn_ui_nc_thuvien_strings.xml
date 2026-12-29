@@ -4,7 +4,7 @@
     <string name="agvn_nc_lib_gone">ไม่พบเกมนี้ในคลังเกมแล้ว อาจถูกลบหรือเปลี่ยนชื่อไปแล้ว</string>
     <string name="agvn_nc_lib_no_program_start">เกมนี้ยังไม่มีไฟล์สำหรับเปิดเกม แตะเกมในคลังเกมเพื่อเลือกไฟล์ใหม่</string>
     <string name="agvn_nc_lib_no_program">แอปไม่รู้แล้วว่าต้องเปิดไฟล์ไหนเพื่อเล่นเกมนี้ หาโฟลเดอร์ของเกม แล้วแตะไฟล์ที่ใช้เปิดเกม (มักเป็นไฟล์ .exe) เซฟของเกมยังอยู่ครบ</string>
-    <string name="agvn_nc_lib_pick_program">เลือกไฟล์เปิดเกมใหม่</string>
+    <string name="agvn_nc_lib_pick_program">เลือกไฟล์รันใหม่</string>
     <string name="agvn_nc_lib_copy_failed">ทำสำเนาเกมไม่สำเร็จ ที่เก็บข้อมูลของเครื่องอาจเต็ม ลองลบบางอย่างออกแล้วลองใหม่</string>
     <string name="agvn_nc_lib_installed_there">เกมนี้ติดตั้งอยู่ในไดรฟ์ C: ของสภาพแวดล้อม “%1$s” จึงเล่นได้เฉพาะที่นั่น</string>
     <string name="agvn_nc_lib_move_taken">สภาพแวดล้อม “%1$s” มีเกมชื่อ “%2$s” อยู่แล้ว เปลี่ยนชื่อเกมใดเกมหนึ่ง แล้วค่อยย้ายอีกครั้ง</string>
@@ -15,11 +15,11 @@
     <string name="agvn_nc_lib_env_games">สภาพแวดล้อม “%1$s” มี %2$d เกม หากลบ เกมเหล่านี้จะหายไปจากคลังเกม พร้อมการตั้งค่าที่คุณปรับไว้และเซฟในไดรฟ์ C: ของมัน</string>
     <string name="agvn_nc_lib_env_saves">มี %3$d เกมที่เก็บเซฟไว้ที่นั่น หรือแอปไม่ทราบว่าเก็บไว้ที่ไหน โปรดสำรองเซฟก่อน</string>
     <string name="agvn_nc_lib_env_files_stay">ไฟล์เกมยังอยู่ในเครื่อง คุณเพิ่มเกมกลับเข้ามาได้</string>
-    <string name="agvn_nc_lib_env_installed">%4$d เกมติดตั้งอยู่ในไดรฟ์ C: ของสภาพแวดล้อมนี้ ไฟล์เกมจึงหายไปด้วย ไฟล์ของเกมอื่นยังอยู่ในเครื่อง</string>
+    <string name="agvn_nc_lib_env_installed">%4$d เกมติดตั้งอยู่ในไดรฟ์ C: ของสภาพแวดล้อมนี้ ไฟล์เกมจึงจะหายไปด้วย ไฟล์ของเกมอื่นยังอยู่ในเครื่อง</string>
     <string name="agvn_nc_lib_env_installed_all">ไฟล์เกมจะหายไปด้วย เพราะเกมติดตั้งอยู่ในไดรฟ์ C: ของสภาพแวดล้อมนี้ หากต้องการเล่นอีก คุณต้องติดตั้งเกมใหม่</string>
     <string name="agvn_nc_lib_env_move">หากต้องการเก็บเกมพร้อมเซฟและการตั้งค่า ให้ย้ายเกมไปยังสภาพแวดล้อมอื่นก่อน: เปิดการตั้งค่าของเกม แล้วเลือกสภาพแวดล้อม</string>
     <string name="agvn_nc_lib_env_keep">สำรองเซฟ</string>
-    <string name="agvn_nc_lib_env_kept">สำรองเซฟของ %5$d เกมแล้ว เมื่อเพิ่มเกมอีกครั้ง ให้ใช้ชื่อเดิม แล้วเปิดไฟล์เซฟเพื่อกู้คืน</string>
+    <string name="agvn_nc_lib_env_kept">สำรองเซฟของ %5$d เกมแล้ว เมื่อเพิ่มเกมอีกครั้ง ให้ใช้ชื่อเดิม แล้วเปิด \"ไฟล์เซฟ\" เพื่อกู้คืน</string>
     <string name="agvn_nc_lib_env_not_kept">สำรองเซฟของเกมเหล่านี้ไม่สำเร็จ: %6$s ที่เก็บข้อมูลของเครื่องอาจเต็ม ลองลบบางอย่างออกแล้วลองใหม่</string>
     <string name="agvn_nc_lib_env_last">“%1$s” เป็นสภาพแวดล้อมเดียวที่ยังมีเกมอยู่ แอปจึงไม่ลบ ย้ายเกมไปยังสภาพแวดล้อมอื่น หรือลบเกมออกจากคลังเกมก่อน</string>
     <string name="agvn_nc_lib_env_removing">กำลังลบสภาพแวดล้อม…</string>
@@ -107,7 +107,7 @@
         <item>trouble|ส่ง log, ติดต่อ, ช่วยเหลือ, แจ้งปัญหา</item>
     </string-array>
     <string name="agvn_nc_search_hint">ค้นหาปัญหา การตั้งค่า หรือวิธีทำ เช่น ไม่มีเสียง</string>
-    <string name="agvn_nc_search_open">ค้นหาในคำแนะนำ</string>
+    <string name="agvn_nc_search_open">ค้นหาในวิธีใช้</string>
     <string name="agvn_nc_search_clear">ล้างคำค้นหา</string>
     <string name="agvn_nc_search_none">ไม่พบ ลองใช้คำให้น้อยลง เช่น จอดำ กระตุก ปุ่มบนจอ</string>
     <string name="agvn_nc_search_problem">ปัญหาเกม</string>
@@ -121,7 +121,7 @@
     <string name="agvn_nc_dung_none">ยังไม่มีเกมในคลังเกม</string>
     <string name="agvn_nc_dung_no_folder">ไม่มีโฟลเดอร์ของตัวเอง หรือหาโฟลเดอร์ไม่พบ</string>
     <string name="agvn_nc_dung_looking">กำลังดูโฟลเดอร์และเซฟของเกม…</string>
-    <string name="agvn_nc_dung_gone">ไม่พบโฟลเดอร์ของเกมนี้ในเครื่อง ถ้าเกมอยู่ในการ์ดหน่วยความจำ ให้ใส่การ์ดแล้วดูใหม่ ถ้าไฟล์เกมถูกลบไปแล้ว คุณลบเกมออกจากคลังเกมได้</string>
+    <string name="agvn_nc_dung_gone">ไม่พบโฟลเดอร์ของเกมนี้ในเครื่อง ถ้าเกมอยู่ในการ์ด SD ให้ใส่การ์ดแล้วดูใหม่ ถ้าไฟล์เกมถูกลบไปแล้ว คุณลบเกมออกจากคลังเกมได้</string>
     <string name="agvn_nc_dung_shared">ไฟล์ของเกมนี้อยู่ในโฟลเดอร์ที่ใช้ร่วมกับอย่างอื่น หรือแอปไม่แน่ใจว่าอยู่ที่ไหน แอปจึงไม่ลบ ให้คุณลบเองในตัวจัดการไฟล์ แล้วลบเกมออกจากคลังเกม</string>
     <string name="agvn_nc_dung_other">โฟลเดอร์ของเกมนี้มีเกมอื่นอยู่ด้วย (%1$s) แอปจึงไม่ลบไฟล์ ถ้าจะลบทั้งโฟลเดอร์ ให้ลบเกมนั้นออกจากคลังเกมหรือย้ายไปที่อื่นก่อน</string>
     <string name="agvn_nc_dung_ask_title">ลบ \"%1$s\" พร้อมไฟล์เกม?</string>

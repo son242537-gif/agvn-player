@@ -72,9 +72,9 @@
     <string name="agvn_ui_library_folder_no_png">Walang PNG file sa folder na ito!</string>
     <string name="agvn_ui_library_saves_title">Mga save ng game</string>
     <string name="agvn_ui_library_close">Isara</string>
-    <string name="agvn_ui_library_auto_backup">Auto back up</string>
-    <string name="agvn_ui_library_backup_folder">Folder ng back up</string>
-    <string name="agvn_ui_library_no_backup">Wala pang back up</string>
+    <string name="agvn_ui_library_auto_backup">Auto backup</string>
+    <string name="agvn_ui_library_backup_folder">Folder ng backup</string>
+    <string name="agvn_ui_library_no_backup">Wala pang backup</string>
     <string name="agvn_ui_library_backup_now">I-back up ngayon</string>
     <string name="agvn_ui_library_restored">Naibalik ang %1$d file.</string>
     <string name="agvn_ui_library_restore_failed">Hindi naibalik: %1$s</string>

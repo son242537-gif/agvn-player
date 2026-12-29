@@ -21,7 +21,7 @@
     <string name="agvn_nc_update_ready_tap">Version %1$s is downloaded. Tap to install it.</string>
     <string name="agvn_nc_update_install">Install now</string>
     <string name="agvn_nc_update_again">Try again</string>
-    <string name="agvn_nc_update_cut">the network broke off or GitHub could not be reached. What was downloaded is kept, and the app goes on from there next time.</string>
+    <string name="agvn_nc_update_cut">the connection was lost or GitHub could not be reached. What was downloaded is kept, and the app goes on from there next time.</string>
     <string name="agvn_nc_update_no_wifi">there was no Wi-Fi for too long. What was downloaded is kept, and the app goes on from there next time.</string>
     <string name="agvn_nc_update_no_write">the app could not write to the phone\'s storage. Please check how much space is free.</string>
     <!-- An update that downloads only what changed (agvn/AgvnUpdatePatch) -->

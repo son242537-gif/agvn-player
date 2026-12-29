@@ -2,7 +2,7 @@
 <!-- AGVN Player (agvn.io): what "Tự sửa lỗi", the watch over a game's start and the sending of a log say. -->
 <resources>
     <string name="agvn_nc_silent_start_again">Game bị treo lúc mở. App đang tự mở lại theo cách khác, bạn chờ một chút.</string>
-    <string name="agvn_nc_silent_start_leave">Game bị treo lúc mở (%1$s). Bạn thoát ra rồi bấm Chơi lại, app sẽ mở theo cách khác.</string>
+    <string name="agvn_nc_silent_start_leave">Game bị treo lúc mở (%1$s). Bạn thoát ra rồi bấm \"Chơi\" lần nữa, app sẽ mở theo cách khác.</string>
     <string name="agvn_nc_logs_left_out">Gói quá lớn để gửi nên app bỏ bớt những tệp cũ nhất, lớn nhất dưới đây. Gói đầy đủ vẫn nằm trong máy bạn.\n%1$s</string>
     <string name="agvn_nc_log_code">Mã nhật ký: %1$s</string>
     <string name="agvn_nc_log_code_use">Khi nhờ hỗ trợ, bạn đưa mã này để người giúp tìm ra đúng nhật ký vừa gửi. Muốn xem lại mã, bạn bấm \"Gửi nhật ký\".</string>
@@ -14,7 +14,7 @@
     <string name="agvn_nc_log_deleted">Đã xóa tệp nhật ký.</string>
     <string name="agvn_nc_log_help">Cần giúp thêm, bạn vào agvn.io: có hướng dẫn và chỗ nhắn hỗ trợ.</string>
     <string name="agvn_nc_fix_emulator_fexcore">Đổi bộ chạy phần 32-bit của game (sang FEXCore)</string>
-    <string name="agvn_nc_black_fexcore_detail">Game đã chạy %1$d giây mà chưa hiện hình. Có thể game đã gặp lỗi mà không tự tắt được. Đổi cách giả lập 32-bit có thể giúp game chạy. Bạn bỏ được trong \"Tự sửa lỗi\" nếu không đỡ.</string>
+    <string name="agvn_nc_black_fexcore_detail">Game đã chạy %1$d giây mà chưa hiện hình. Có thể game đã gặp lỗi mà không tự tắt được. Đổi cách giả lập 32-bit có thể giúp game chạy. Nếu không đỡ, bạn bỏ cách này trong \"Tự sửa lỗi\".</string>
     <string name="agvn_nc_auto_off">Tắt tự thử</string>
     <string name="agvn_nc_auto_on">Bật tự thử</string>
     <string name="agvn_nc_auto_is_off">Đã tắt: app sẽ không tự mở lại game này hay tự thử cách sửa nữa.</string>
@@ -49,14 +49,14 @@
     <string name="agvn_nc_help_emulator">Game viết cho máy tính, nên app phải dịch lệnh của game cho chip điện thoại. Dịch kỹ thì ít lỗi nhưng chậm hơn; dịch nhanh thì mượt hơn nhưng dễ lỗi hơn.</string>
     <string name="agvn_nc_help_emulator32">App có hai bộ dịch lệnh cho phần 32-bit của game. Game đứng hay tắt với bộ này có thể chạy được với bộ kia.</string>
     <string name="agvn_nc_help_esync">Các phần của game chạy cùng lúc và phải chờ nhau. Cách chờ nhanh đôi khi làm game đứng mãi. Cách cũ chậm hơn một chút nhưng chắc hơn.</string>
-    <string name="agvn_nc_help_wine">Wine là phần giúp game Windows chạy trên điện thoại. Mỗi bản hợp với những game khác nhau. File lưu trong thư mục Windows của game được chép sang.</string>
+    <string name="agvn_nc_help_wine">Wine là phần giúp game Windows chạy trên điện thoại. Mỗi bản hợp với những game khác nhau. Save trong thư mục Windows của game được chép sang.</string>
     <string name="agvn_nc_help_quality">Đồ họa thấp thì hình kém nét hơn, nhưng game nhẹ và đỡ tốn bộ nhớ. Đồ họa cao thì ngược lại. Bạn đổi lại được trong cài đặt game.</string>
-    <string name="agvn_nc_help_mods">Mod, cheat hay file thêm vào có thể làm game không chạy được trên điện thoại. Cách này bỏ qua phần đó khi chạy. App không xoá hay sửa file của game.</string>
+    <string name="agvn_nc_help_mods">Mod, cheat hay file thêm vào có thể làm game không chạy được trên điện thoại. Cách này bỏ qua phần đó khi chạy. App không xóa hay sửa file của game.</string>
     <string name="agvn_nc_help_renderer">Game này có vài cách vẽ hình. Máy không chạy được cách này có thể chạy được cách kia. File của game giữ nguyên.</string>
     <string name="agvn_nc_help_settings">App nhớ cài đặt riêng của từng game. Cách này đưa game về một bộ cài đặt khác mà app đã có. File của game giữ nguyên.</string>
     <string name="agvn_nc_help_exe">Trong thư mục game có nhiều file chạy. Cách này mở game bằng file khác. File của game giữ nguyên.</string>
     <string name="agvn_nc_help_touch">Có game chỉ nhận chuột thật nên chạm vào không ăn. Cách này đổi kiểu gửi cú chạm cho game. Bạn vẫn chạm như thường.</string>
-    <string name="agvn_nc_help_light">\"Chạy nhẹ\" chạy game thẳng trên điện thoại, không qua Windows, nên mượt hơn và ít tốn máy hơn. Có game chỉ chạy đúng khi qua Windows. File lưu của hai cách có thể để riêng.</string>
+    <string name="agvn_nc_help_light">\"Chạy nhẹ\" chạy game thẳng trên điện thoại, không qua Windows, nên mượt hơn và ít tốn máy hơn. Có game chỉ chạy đúng khi qua Windows. Save của hai cách có thể để riêng.</string>
     <string name="agvn_nc_help_language">Game tiếng Nhật hay tiếng Trung đời cũ cần Windows chạy đúng tiếng đó thì chữ mới hiện đúng. Cách này không dịch game, chỉ sửa chữ bị lỗi.</string>
     <string name="agvn_nc_help_sound">Cách này đổi đường phát tiếng hoặc mức âm lượng của game. Hữu ích khi game mất tiếng, rè hay tiếng đến trễ.</string>
     <string name="agvn_nc_help_parts">Game cần một phần của Windows mà app chưa bật hoặc chạy chưa đúng. Cách này bật hoặc thay phần đó cho riêng game này.</string>
@@ -74,7 +74,7 @@
     <!-- an RPG Maker game on Windows without its RTP -->
     <string name="agvn_nc_help_rtp">Tải bộ hình và nhạc dùng chung mà game cần từ trang của hãng làm ra RPG Maker. Bạn đọc và đồng ý giấy phép trước, rồi app mới tải. Tải xong game tự mở lại. Chỉ cần tải một lần cho mọi game cùng loại.</string>
     <!-- black screen: the GPU is lost -->
-    <string name="agvn_nc_black_gpu_lost_detail">Game đã chạy %1$d giây mà chưa hiện hình, vì phần vẽ hình của máy đã dừng. Trên loại máy này, phần đồ họa DirectX bản cũ hơn có thể giúp game lên hình. Bạn bỏ được trong \"Tự sửa lỗi\" nếu không đỡ.</string>
+    <string name="agvn_nc_black_gpu_lost_detail">Game đã chạy %1$d giây mà chưa hiện hình, vì phần vẽ hình của máy đã dừng. Trên loại máy này, phần đồ họa DirectX bản cũ hơn có thể giúp game lên hình. Nếu không đỡ, bạn bỏ cách này trong \"Tự sửa lỗi\".</string>
     <!-- a 32-bit game kept at the 2 GB of addresses Windows gives it -->
     <string name="agvn_nc_fix_address_2gb">Giới hạn bộ nhớ của game ở 2 GB như trên Windows</string>
     <string name="agvn_nc_help_address_2gb">Windows chỉ cho game cũ dùng 2 GB bộ nhớ, còn app cho tới 4 GB. Vài game cũ bị lỗi khi được nhiều như vậy. Đổi lại, game nhiều hình có thể hết bộ nhớ sớm hơn.</string>

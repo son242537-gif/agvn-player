@@ -16,7 +16,7 @@
     <string name="agvn_nc_card_tap">แตะเร็ว ๆ: เมาส์ซ้าย (ยิง ตี เลือก)</string>
     <string name="agvn_nc_card_note">แต่ละเกมอาจต่างกันเล็กน้อย ดูอีกครั้งได้ในเมนูของแอป (☰)</string>
     <string name="agvn_nc_card_3d">เกม 3D: ใช้ชุดปุ่ม \"%1$s\"</string>
-    <string name="agvn_nc_cheat_open">เปิดเมนูโกง (%1$s)</string>
+    <string name="agvn_nc_cheat_open">เปิดเมนูสูตรโกง (%1$s)</string>
     <string name="agvn_nc_use_move">เดิน เลือกรายการ</string>
     <string name="agvn_nc_use_walk">เดิน</string>
     <string name="agvn_nc_use_back">เปิดเมนู ย้อนกลับ</string>
@@ -27,7 +27,7 @@
     <string name="agvn_nc_use_crouch">ย่อตัว</string>
     <string name="agvn_nc_use_jump">กระโดด</string>
     <string name="agvn_nc_use_take">หยิบของ เปิดประตู พูดคุย</string>
-    <string name="agvn_nc_use_cheat">เปิดเมนูโกง</string>
+    <string name="agvn_nc_use_cheat">เปิดเมนูสูตรโกง</string>
     <string name="agvn_nc_pad_keys_away">กำลังเล่นด้วยจอย จึงซ่อนปุ่มบนจอไว้ก่อน กด 👁 เพื่อแสดงอีกครั้ง</string>
     <string name="agvn_nc_touch_row">วิธีแตะ: %1$s</string>
     <string name="agvn_nc_touch_title">วิธีแตะ</string>
@@ -53,7 +53,7 @@
     <string name="agvn_nc_bar_flip">ย้ายปุ่มไปอีกฝั่งของจอ</string>
     <string name="agvn_nc_read_no_save">ช่วงนี้ยังบันทึกไม่ได้</string>
     <string name="agvn_nc_read_no_load">ช่วงนี้ยังโหลดไม่ได้</string>
-    <string name="agvn_nc_read_none">ยังไม่มีเซฟด่วนให้โหลด</string>
+    <string name="agvn_nc_read_none">ยังไม่มีบันทึกด่วนให้โหลด</string>
     <string name="agvn_nc_light_paused">โหมดเบา · เกมหยุดชั่วคราว</string>
     <string name="agvn_nc_quality_restart">ต้องเปิดเกมใหม่เพื่อใช้กราฟิกใหม่</string>
     <string name="agvn_nc_quality_save_first">เซฟเกมก่อน แล้วแตะ \"%1$s\" ส่วนที่ยังไม่เซฟจะหายไป</string>

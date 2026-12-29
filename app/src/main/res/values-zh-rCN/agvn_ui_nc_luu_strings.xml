@@ -55,11 +55,11 @@
     <string name="agvn_nc_luu_reset_yes">删除存档</string>
     <string name="agvn_nc_luu_reset_done">存档已删除。打开游戏即可从头开始。\n\n想取回原来的存档，请在“删除存档前保留”那一份旁边点“恢复”。</string>
     <string name="agvn_nc_luu_whole_title">备份整个游戏库</string>
-    <string name="agvn_nc_luu_whole_summary">把所有游戏的存档、封面、设置和按键方案放进一个文件，换手机或重装应用时用</string>
+    <string name="agvn_nc_luu_whole_summary">把所有游戏的存档、封面、设置和按键布局放进一个文件，换手机或重装应用时用</string>
     <string name="agvn_nc_luu_whole_back_title">恢复整个游戏库</string>
     <string name="agvn_nc_luu_whole_back_summary">打开由“备份整个游戏库”生成的文件</string>
     <string name="agvn_nc_luu_whole_none">游戏库里还没有可以备份的游戏。</string>
-    <string name="agvn_nc_luu_whole_ask">应用会把游戏库里 %1$d 个游戏的存档、封面、设置和按键方案放进一个 .zip 文件。里面没有游戏本身：游戏文件夹要你自己复制到新手机。\n\n请选择文件的保存位置。</string>
+    <string name="agvn_nc_luu_whole_ask">应用会把游戏库里 %1$d 个游戏的存档、封面、设置和按键布局放进一个 .zip 文件。里面没有游戏本身：游戏文件夹要你自己复制到新手机。\n\n请选择文件的保存位置。</string>
     <string name="agvn_nc_luu_whole_pick">选择位置</string>
     <string name="agvn_nc_luu_whole_done">已把 %1$d 个游戏备份到一个文件（%2$s）。\n\n卸载应用或换手机之前，请把这个文件复制到电脑、存储卡或新手机。在新手机上：先复制游戏文件夹，再到 设置 →“恢复整个游戏库”。</string>
     <string name="agvn_nc_luu_whole_web">这些游戏有一部分数据在应用的浏览器里，暂时没能带上：%1$s</string>
@@ -75,7 +75,7 @@
     <string name="agvn_nc_luu_whole_not_here">手机上还没有这个文件里的任何游戏：%1$s\n\n请把游戏文件夹复制到手机，例如 AGVN 文件夹，再重新打开文件。</string>
     <string name="agvn_nc_luu_whole_back_ask">这个文件里有 %1$d 个游戏。手机上找到 %2$d 个：%3$s</string>
     <string name="agvn_nc_luu_whole_missing">这台手机上还没有：%1$s。复制好游戏文件夹后，请重新打开这个文件。</string>
-    <string name="agvn_nc_luu_whole_back_how">应用会把还没有的游戏加入游戏库，并恢复文件里的存档、封面、设置和按键方案。如果你在这台手机上玩过某个游戏，而且这里的存档更新，应用会保持不变。被替换的存档会保留在“存档”里。</string>
+    <string name="agvn_nc_luu_whole_back_how">应用会把还没有的游戏加入游戏库，并恢复文件里的存档、封面、设置和按键布局。如果你在这台手机上玩过某个游戏，而且这里的存档更新，应用会保持不变。被替换的存档会保留在“存档”里。</string>
     <string name="agvn_nc_luu_whole_other_phone">这个文件是在另一台手机上生成的，所以那台手机的画面、FPS 和驱动设置不会带过来。</string>
     <string name="agvn_nc_luu_whole_back_done">已恢复 %1$d 个游戏。</string>
     <string name="agvn_nc_luu_whole_newer">这台手机上的存档比文件里的新，所以保持不变：%1$s。文件里的存档已作为一份备份放在“存档”里，想用的话在那里点“恢复”。</string>

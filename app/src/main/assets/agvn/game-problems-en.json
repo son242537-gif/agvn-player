@@ -286,7 +286,7 @@
     },
     "parts-changed": {
       "title": "The game shows nothing since the app was updated",
-      "cause": "The game used to run well with the previous version of the app. Since the update it has shown nothing in two starts in a row, and some of the parts that run the game are different now. \"Run as before\" uses the old parts that are still on the phone. If that doesn't help, please send the logs."
+      "cause": "The game used to run well with the previous version of the app. Since the update it has shown nothing in two starts in a row, and some of the parts that run the game are different now. \"Run as before the app update\" uses the old parts that are still on the phone. If that doesn't help, please send the logs."
     },
     "opengl-switched": {
       "title": "The app just changed how this phone draws",

@@ -15,7 +15,7 @@
     <string name="agvn_nc_card_turn_all">在屏幕上拖动：转视角</string>
     <string name="agvn_nc_card_tap">快速点按：鼠标左键（射击、攻击、选择）</string>
     <string name="agvn_nc_card_note">每个游戏可能略有不同。可在应用菜单（☰）里再看。</string>
-    <string name="agvn_nc_card_3d">3D 游戏：使用“%1$s”按键</string>
+    <string name="agvn_nc_card_3d">3D 游戏：使用“%1$s”按键布局</string>
     <string name="agvn_nc_cheat_open">打开作弊（%1$s）</string>
     <string name="agvn_nc_use_move">移动、选择</string>
     <string name="agvn_nc_use_walk">行走</string>
@@ -118,7 +118,7 @@
     <string name="agvn_nc_record_plain">普通画面（720p），每分钟约 %1$d MB</string>
     <string name="agvn_nc_record_sharp">更清晰的画面（1080p），每分钟约 %1$d MB。性能弱的手机可能会卡顿</string>
     <string name="agvn_nc_tv">在电视上显示游戏</string>
-    <string name="agvn_nc_tv_pad">游戏正在电视上显示\n\n滑动移动指针，轻点即点击\n按住不动再拖，可拖动游戏里的东西\n双指轻点是右键，双指滑动是滚轮</string>
+    <string name="agvn_nc_tv_pad">游戏正在电视上显示\n\n滑动移动光标，轻点即点击\n按住不动再拖，可拖动游戏里的东西\n双指轻点是右键，双指滑动是滚轮</string>
     <string name="agvn_nc_tv_failed">无法在这台电视上显示游戏，游戏仍在手机上。</string>
     <string name="agvn_nc_tv_lost">电视已断开，游戏画面回到手机。</string>
     <string name="agvn_nc_tv_typing">游戏正在等你输入文字，画面先回到手机。输入完会自动回到电视。</string>

@@ -17,7 +17,7 @@
     <string name="agvn_nc_luu_undo_title">Get the earlier saves back?</string>
     <string name="agvn_nc_luu_undo_ask">Earlier saves, last saved: %1$s\nCurrent saves: %2$s\n\nThe game\'s saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.</string>
     <string name="agvn_nc_luu_undo_older">\n\nNote: the current saves are newer than the earlier ones.</string>
-    <string name="agvn_nc_luu_undo_yes">Get back</string>
+    <string name="agvn_nc_luu_undo_yes">Get them back</string>
     <string name="agvn_nc_luu_unchanged">\n\nThe current saves are unchanged. If the phone is full, free up some space and try again.</string>
     <string name="agvn_nc_luu_import_zip">\n\nIf you have a .zip made by \"Back up now\" or \"Export saves\", you can pick it right away.</string>
     <string name="agvn_nc_luu_light_only">Saves made in Lite Run open only in Lite Run, and \"%1$s\" now runs with Windows. To go on with them: Library → hold the game → \"Run mode\", then pick Lite Run.</string>
@@ -61,7 +61,7 @@
     <string name="agvn_nc_luu_whole_none">There are no games in the library to back up yet.</string>
     <string name="agvn_nc_luu_whole_ask">The app will put the saves, covers, settings and key sets of the %1$d games in the library in one .zip file. The games themselves are not in it: you copy the game folders to the new phone yourself.\n\nChoose where to save the file.</string>
     <string name="agvn_nc_luu_whole_pick">Choose where</string>
-    <string name="agvn_nc_luu_whole_done">%1$d games backed up in one file (%2$s).\n\nBefore you uninstall the app or change phones, copy this file to a computer, a memory card or the new phone. On the new phone: copy the game folders there first, then go to Settings → \"Restore the whole library\".</string>
+    <string name="agvn_nc_luu_whole_done">%1$d games backed up in one file (%2$s).\n\nBefore you uninstall the app or change phones, copy this file to a computer, an SD card or the new phone. On the new phone: copy the game folders there first, then go to Settings → \"Restore the whole library\".</string>
     <string name="agvn_nc_luu_whole_web">These games also keep some data in the app\'s browser, which could not be included: %1$s</string>
     <string name="agvn_nc_luu_whole_left">The app does not know where these games keep their saves, or could not read them, so the file has no saves of: %1$s</string>
     <string name="agvn_nc_luu_whole_cut">The file was not written completely, maybe because there is no free space there. The app removed it. Choose another place and try again.</string>
