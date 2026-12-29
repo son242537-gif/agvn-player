@@ -125,6 +125,8 @@ class Win32API
     @string = args[1].to_s.match?(/\Ap/i) # what the script says it returns
     unless System.is_windows? && NATIVE_ON_WINDOWS
       impl = AgvnWin32.impl(dll, func)
+      # agvn_images_trgssx.rb has only part of that DLL: a script with a way of its own for all of it keeps that way
+      AgvnWin32.unloadable(dll, func, caller_locations(1, 1)&.first) if AgvnWin32.const_name(dll).casecmp?('TRGSSX')
       begin
         @mkxp_wrap_impl = impl.new if impl
       rescue StandardError

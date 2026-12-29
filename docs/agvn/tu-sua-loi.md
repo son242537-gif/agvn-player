@@ -4290,7 +4290,7 @@ Báo cáo ngày 08/11/2026 (POCO, app 0.1.85). Game có các script "解像度�
 | 10 | `GetWindowLong`, `MultiByteToWideChar` trả 0 | Bản giả: kiểu cửa sổ có thanh tiêu đề; đổi chữ giữa bảng mã (0 và 932 là Shift_JIS, 65001 là UTF-8) và UTF-16 (`agvn_win32_text.rb`). |
 
 - **Chưa làm:**
-  - `tktk_bitmap` (`ClipMask`, `blur`, `mosaic`): DLL của game sửa ảnh trong bộ nhớ, vẫn trả 0.
+  - `tktk_bitmap` (`ClipMask`, `blur`, `mosaic`): làm ngày 29/12/2026 (`agvn_images.rb`, xem `engine-rieng.md`, đợt 3).
   - Lỗi 9: app chuyển sang Wine sau khi mkxp-z văng, rồi kẹt vì `No access to memory location` (`RGSS301.dll` trong bộ
     nhớ chung, mục `dll-no-access`). Sửa được các lỗi 1–8 thì game không văng tới bước đó.
   - Lỗi 11: chạm bằng `adb input tap`. Lệnh này nhấn và nhả gần như cùng lúc, nên cần thử bằng tay.

@@ -528,6 +528,16 @@ Anh Sơn chốt ngày 02/10/2026:
       đó là một phần của tên tệp, nên game vẫn đọc lại được nhưng bản Windows không thấy.
     - Script tự xoay xở khi thiếu biến (để dữ liệu trong thư mục game) thì từ bản này để ở `AppData` như trên PC.
     - `ENV['USERNAME']` là `xuser`, `ENV['COMPUTERNAME']` là `LOCALHOST`, như Wine đặt.
+  - **DLL xử lý ảnh** (`agvn_images.rb`, `agvn_images_tktk.rb`, `agvn_images_trgssx.rb`, 29/12/2026): nhiều script mang
+    theo `tktk_bitmap`, `bado_bmp` hay `TRGSSX` để cắt mảng, làm mờ, ghép, xoay, vẽ đa giác. Điện thoại không nạp được DLL
+    Windows, trước đó hàm nào cũng trả 0 nên hình không đổi. Nay app làm thay bằng Ruby, cho cả ba bản Ruby.
+    - Việc nào mkxp-z làm được trên GPU thì để GPU làm (ghép thường, kéo giãn, nghiêng, làm mờ). Việc tính từng điểm ảnh
+      thì chậm: đo trên PC (Ruby 1.9.2, hình 640x480) đảo màu 0,04 giây, `ClipMask` 0,15, `Mosaic` 0,2, ghép cộng màu
+      0,55. Điện thoại chậm hơn, chưa đo.
+    - Script gọi ở mọi khung hình thì game sẽ giật. Hàm nào ăn hơn nửa thời gian trong khi game vẫn vẽ thì app thôi làm từ
+      đó tới lúc thoát, game chạy như trước; `tim-tep.txt` có dòng `(RuntimeError: too slow at every frame, left alone)`.
+    - Chưa có: hàm vẽ và đo chữ, `ClipBlt` của TRGSSX; `GetAddress`, `ChangeSize` của tktk_bitmap; Mode7 và KGL2 (nền
+      nghiêng, ánh sáng). Script tự xoay xở khi thiếu TRGSSX (`rescue`) thì vẫn dùng cách của nó, vì cách đó có cả chữ.
   - **Nút Quay lại:** cùng menu với Ren'Py: mở menu game (nút B), ẩn/hiện phím ảo, thoát game, "Chạy bằng Windows".
   - **Game dừng vì lỗi:** app hiện lỗi gốc của game, gợi ý "Chạy bằng Windows". Nếu lỗi là thiếu file và máy chưa có RTP
     game cần, app chỉ chỗ chép RTP.
@@ -610,6 +620,10 @@ Anh Sơn chốt ngày 02/10/2026:
       - ở mỗi kiểu, mở menu game, một hộp thoại và một cảnh có màu phủ (đêm, chớp sáng): chữ và hình không vỡ, không
         lệch, nhất là kiểu Viền trơn;
       - thoát, mở lại: game giữ kiểu đã chọn, game khác vẫn là Mềm.
+  16. Rei and the Floating City (nhật ký 08/11/2026 gọi `tktk_bitmap!ClipMask`), so với "Chạy bằng Windows": hình có cắt
+      mảng giống nhau, menu và chuyển cảnh không giật hơn trước. "Gửi nhật ký": `tim-tep.txt` không còn dòng
+      `Win32API giả: System/tktk_bitmap!ClipMask`; có dòng `too slow at every frame` thì báo lại. Thêm một game dùng
+      `bado_bmp` hoặc `TRGSSX` nếu có.
 
 ## Đợt 4: Godot 4
 

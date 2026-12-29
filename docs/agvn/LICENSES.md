@@ -98,6 +98,10 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     các thư viện khác. Danh sách và giấy phép đầy đủ: `app/src/main/assets/agvn/mkxp-z-license.txt`, tạo bởi
     `scripts/agvn/mkxp-z/licenses.sh`. Mã nguồn: https://github.com/mkxp-z/mkxp-z; bản vá và script dựng cho Android:
     `scripts/agvn/mkxp-z`.
+  - Bản thay cho các DLL xử lý ảnh của script RPG Maker (`assets/agvn/mkxp-z/agvn_images.rb`, `agvn_images_tktk.rb`,
+    `agvn_images_trgssx.rb`, từ 29/12/2026): **GPL 2 hoặc mới hơn**, không phải MIT. Viết lại bằng Ruby theo cách tính của
+    mkxp-z cho PS Vita (https://github.com/Asukate/mkxp-z-vita, `binding/bitmap-dll.cpp` và
+    `src/util/bitmap-dll-ops.h`, bản ngày 16/12/2026; của Asukate và các tác giả mkxp-z). Ghi công ở đầu tệp.
   - Ruby 1.9.3-p551 và Ruby 1.8.7-p374 (trong `libmkxp-z-19.so` và `libmkxp-z-18.so`, từ 02/12/2026: cùng mkxp-z và
     cùng các thư viện của `libmkxp-z.so`, với Ruby của đời RPG Maker cũ, cho game có script không chạy được trên Ruby
     3.1). Ruby 1.9.3: Ruby License hoặc BSD-2-Clause. Ruby 1.8.7: Ruby License hoặc GPL 2; app dùng theo Ruby License,
