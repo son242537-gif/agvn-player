@@ -7,6 +7,7 @@ import com.winlator.cmod.agvn.AgvnUnpackException.Reason;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -23,6 +24,11 @@ public final class AgvnUnpack {
     static final long SPARE_BYTES = 32L << 20;
     /** Stops the phone's Gallery from listing the game's pictures and videos. */
     static final String NOMEDIA = ".nomedia";
+    /**
+     * The kinds 7-Zip's program unpacks before Java's readers try. None: it works on a 7z with several cores where Java
+     * has one, but no phone has shown yet that it is done sooner. Once docs/agvn/phieu-thu-may.md, 14 has, add SEVEN_Z.
+     */
+    private static final Set<AgvnArchiveKind.Type> PROGRAM_FIRST = EnumSet.noneOf(AgvnArchiveKind.Type.class);
 
     public interface Listener {
         /** {@code name}: the file being written. Called from the working thread, often. */
@@ -85,7 +91,7 @@ public final class AgvnUnpack {
         AgvnUnpackException wrong = null;
         for (String attempt : tries) {
             try {
-                Result result = route(volumes, attempt, gamesRoot, sevenZip, listener, freeBytes);
+                Result result = route(volumes, attempt, gamesRoot, sevenZip, listener, freeBytes, PROGRAM_FIRST.contains(volumes.type));
                 result.archiveFiles = volumes.files;
                 return result;
             } catch (AgvnUnpackException e) {
@@ -96,11 +102,20 @@ public final class AgvnUnpack {
         throw wrong;
     }
 
-    /** Java's readers first for ZIP and 7z; 7-Zip's program for the rest and for what they cannot read. */
-    private static Result route(AgvnArchiveKind.Volumes volumes, String password, File gamesRoot, File sevenZip, Listener listener,
-                                long freeBytes) throws AgvnUnpackException {
+    /**
+     * Java's readers first for ZIP and 7z; 7-Zip's program for the rest and for what they cannot read. With
+     * {@code programFirst} the program for those two as well, and Java where it cannot be started.
+     */
+    static Result route(AgvnArchiveKind.Volumes volumes, String password, File gamesRoot, File sevenZip, Listener listener,
+                        long freeBytes, boolean programFirst) throws AgvnUnpackException {
         boolean java = volumes.type == AgvnArchiveKind.Type.ZIP || volumes.type == AgvnArchiveKind.Type.SEVEN_Z;
-        if (!java) return AgvnUnpack7zz.extract(sevenZip, volumes, password, gamesRoot, listener, freeBytes);
+        if (!java || programFirst) {
+            try {
+                return AgvnUnpack7zz.extract(sevenZip, volumes, password, gamesRoot, listener, freeBytes);
+            } catch (AgvnUnpackException e) {
+                if (!java || e.reason != Reason.UNSUPPORTED_METHOD) throw e;
+            }
+        }
         boolean[] opened = {false};
         try {
             return extractOnce(volumes, password, gamesRoot, listener, freeBytes, opened);
@@ -121,13 +136,34 @@ public final class AgvnUnpack {
         }
     }
 
+    private static AgvnArchiveReader open(AgvnArchiveKind.Volumes volumes, char[] key) throws AgvnUnpackException {
+        return volumes.type == AgvnArchiveKind.Type.ZIP ? new AgvnUnpackZip(volumes.first, key)
+                : new AgvnUnpack7z(volumes.parts.isEmpty() ? Collections.singletonList(volumes.first) : volumes.parts, key);
+    }
+
+    /**
+     * The size of all that is in an archive, by its own list, with none of it unpacked. 0 when that cannot be read
+     * (locked, damaged): unpacking it then says why.
+     */
+    static long contentBytes(AgvnArchiveKind.Volumes volumes, String password, File sevenZip, Listener listener) {
+        String key = AgvnArchiveNames.trimPassword(password);
+        if (volumes.type != AgvnArchiveKind.Type.ZIP && volumes.type != AgvnArchiveKind.Type.SEVEN_Z)
+            return AgvnUnpack7zz.contentBytes(sevenZip, volumes, key, listener);
+        try (AgvnArchiveReader reader = open(volumes, key != null ? key.toCharArray() : null)) {
+            long total = 0;
+            for (Item item : reader.items()) total += item.size;
+            return total;
+        } catch (AgvnUnpackException e) {
+            return 0;
+        }
+    }
+
     private static Result extractOnce(AgvnArchiveKind.Volumes volumes, String password, File gamesRoot, Listener listener,
                                       long freeBytes, boolean[] opened) throws AgvnUnpackException {
         char[] key = password != null ? password.toCharArray() : null;
         AgvnArchiveReader reader;
         try {
-            reader = volumes.type == AgvnArchiveKind.Type.ZIP ? new AgvnUnpackZip(volumes.first, key)
-                    : new AgvnUnpack7z(volumes.parts.isEmpty() ? Collections.singletonList(volumes.first) : volumes.parts, key);
+            reader = open(volumes, key);
             opened[0] = true;
         } catch (AgvnUnpackException e) {
             // the end of a ZIP or 7z lists its files: a set whose last part is not there cannot be opened
@@ -147,11 +183,11 @@ public final class AgvnUnpack {
                 locked |= item.encrypted;
             }
             if (locked && key == null) throw new AgvnUnpackException(Reason.NEED_PASSWORD);
-            AgvnUnpackFiles.checkRoom(total, gamesRoot, freeBytes);
 
             String top = AgvnArchiveNames.singleTop(paths);
             String name = AgvnArchiveNames.folderName(top != null ? top : volumes.baseName);
-            partial = AgvnUnpackFiles.begin(gamesRoot, name);
+            partial = AgvnUnpackFiles.begin(gamesRoot, name); // what a stopped run left of this game is gone, its room counts
+            AgvnUnpackFiles.checkRoom(total, gamesRoot, freeBytes);
 
             long done = 0;
             int files = 0, rejected = 0;

@@ -56,7 +56,6 @@
     <string name="agvn_ui_app_fm_success">Thành công!</string>
     <string name="agvn_ui_app_fm_cancelled">Đã hủy</string>
     <string name="agvn_ui_app_fm_paste_error">Lỗi: %1$s. File gốc vẫn được giữ.</string>
-    <string name="agvn_ui_app_fm_calculating">Đang tính...</string>
     <string name="agvn_ui_app_fm_rename_failed">Đổi tên thất bại</string>
     <string name="agvn_ui_app_fm_run_open">Chạy / Mở</string>
     <string name="agvn_ui_app_fm_add_this_game">Thêm game này</string>

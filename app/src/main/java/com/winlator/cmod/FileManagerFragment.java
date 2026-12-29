@@ -34,11 +34,14 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.winlator.cmod.agvn.AgvnDirectRun;
 import com.winlator.cmod.agvn.AgvnDriveZ;
+import com.winlator.cmod.agvn.AgvnFileMove;
 import com.winlator.cmod.agvn.AgvnFilePaste;
 import com.winlator.cmod.agvn.AgvnImportDialog;
 import com.winlator.cmod.container.Container;
@@ -51,7 +54,6 @@ import com.winlator.cmod.ui.theme.WinlatorLegacyTheme;
 import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.text.SimpleDateFormat;
@@ -82,11 +84,7 @@ public class FileManagerFragment extends Fragment {
     private FloatingActionButton fabPaste;
     private File clipboardFile = null;
     private boolean isCutOperation = false;
-    private AlertDialog progressDialog;
-    private ProgressBar progressBar;
-    private TextView progressText;
-    private TextView progressPercent;
-    private volatile boolean isOperationCancelled = false;
+    private PopupMenu fileOptions;
 
     private interface ContainerAction {
         void onContainerSelected(Container container);
@@ -169,6 +167,7 @@ public class FileManagerFragment extends Fragment {
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         if (!isAdded() || currentDir == null) return;
+        if (fileOptions != null) fileOptions.dismiss(); // AGVN: it stayed open, and its choices need this screen's context
 
         Bundle args = new Bundle();
         args.putString(ARG_START_PATH, currentDir.getAbsolutePath());
@@ -176,6 +175,8 @@ public class FileManagerFragment extends Fragment {
 
         FileManagerFragment replacement = new FileManagerFragment();
         replacement.setArguments(args);
+        replacement.clipboardFile = clipboardFile; // AGVN: what was copied or cut is still to be pasted
+        replacement.isCutOperation = isCutOperation;
         getParentFragmentManager().beginTransaction()
                 .setReorderingAllowed(true)
                 .replace(R.id.FLFragmentContainer, replacement)
@@ -515,7 +516,9 @@ public class FileManagerFragment extends Fragment {
             for (int i = 0; i < containers.size(); i++) names[i] = containers.get(i).getName();
             new AlertDialog.Builder(getContext())
                     .setTitle(R.string.agvn_ui_app_fm_pick_drive_c)
-                    .setItems(names, (dialog, which) -> navigateToContainerDriveC(containers.get(which)))
+                    .setItems(names, (dialog, which) -> {
+                        if (isAdded()) navigateToContainerDriveC(containers.get(which)); // else the phone was turned since
+                    })
                     .show();
         }
     }
@@ -617,7 +620,9 @@ public class FileManagerFragment extends Fragment {
             for (int i = 0; i < containers.size(); i++) names[i] = containers.get(i).getName();
             new AlertDialog.Builder(getContext())
                     .setTitle(R.string.agvn_ui_app_fm_pick_environment)
-                    .setItems(names, (dialog, which) -> action.onContainerSelected(containers.get(which)))
+                    .setItems(names, (dialog, which) -> {
+                        if (isAdded()) action.onContainerSelected(containers.get(which)); // else the phone was turned since
+                    })
                     .show();
         }
     }
@@ -801,25 +806,15 @@ public class FileManagerFragment extends Fragment {
                 return;
             }
 
-            File tempShortcut = new File(requireContext().getCacheDir(), "temp_run.desktop");
-            String winePrefix = getContainerWineHome(container) + "/.wine";
-
-            try (PrintWriter writer = new PrintWriter(new FileWriter(tempShortcut))) {
-                writer.println("[Desktop Entry]");
-                writer.println("Name=" + file.getName());
-                writer.println("Exec=env WINEPREFIX=\"" + winePrefix + "\" wine \"" + file.getAbsolutePath() + "\"");
-                writer.println("Type=Application");
-                writer.println("container_id:" + container.id);
-                // AGVN: touch = mouse click at the touched spot by default (see docs/agvn/device-findings.md)
-                writer.println();
-                writer.println("[Extra Data]");
-                writer.println("simTouchScreen=1");
-            }
+            // AGVN: a card named after the file, which the app then calls the program by
+            File card = AgvnDirectRun.card(requireContext().getCacheDir(), file, container.id,
+                    getContainerWineHome(container) + "/.wine");
 
             Intent intent = new Intent();
             intent.setClassName(requireContext().getPackageName(), "com.winlator.cmod.XServerDisplayActivity");
             intent.putExtra("container_id", container.id);
-            intent.putExtra("shortcut_path", tempShortcut.getAbsolutePath());
+            intent.putExtra("shortcut_path", card.getAbsolutePath());
+            intent.putExtra("shortcut_name", file.getName());
             startActivity(intent);
         } catch (Exception e) {
             Toast.makeText(getContext(), getString(R.string.agvn_ui_app_fm_run_error, e.getMessage()), Toast.LENGTH_LONG).show();
@@ -891,72 +886,21 @@ public class FileManagerFragment extends Fragment {
 
     private void executePaste(File source, File dest) {
         if (!isAdded()) return; // asked before the phone was turned: another file manager is on screen now
-        if (isCutOperation && source.renameTo(dest)) {
-            Toast.makeText(getContext(), R.string.agvn_ui_app_fm_move_done, Toast.LENGTH_SHORT).show();
-            finishPaste(true);
-            return;
-        }
-
-        showProgressDialog(getString(isCutOperation ? R.string.agvn_ui_app_fm_moving : R.string.agvn_ui_app_fm_copying));
-        isOperationCancelled = false;
-        final Activity activity = requireActivity();
-        new Thread(() -> {
-            boolean pasted = false;
-            Exception failure = null;
-            try {
-                pasted = AgvnFilePaste.run(source, dest, isCutOperation, new AgvnFilePaste.Listener() {
-                    private long shownMb;
-
-                    @Override
-                    public void onProgress(long doneBytes, long totalBytes) {
-                        if (doneBytes >> 20 == shownMb) return;
-                        shownMb = doneBytes >> 20;
-                        updateProgress(doneBytes, totalBytes);
-                    }
-
-                    @Override
-                    public boolean cancelled() {
-                        return isOperationCancelled;
-                    }
-                });
-            } catch (Exception e) {
-                failure = e;
-            }
-            final boolean done = pasted;
-            final Exception error = failure;
-            new Handler(Looper.getMainLooper()).post(() -> {
-                if (activity.isDestroyed()) return;
-                dismissProgressDialog();
-                if (error instanceof AgvnFilePaste.NoRoom) {
-                    say(activity, activity.getString(R.string.agvn_unpack_err_no_space,
-                            Formatter.formatShortFileSize(activity, ((AgvnFilePaste.NoRoom) error).missing)));
-                } else if (error != null) {
-                    Toast.makeText(activity, activity.getString(R.string.agvn_ui_app_fm_paste_error, error.getMessage()), Toast.LENGTH_LONG).show();
-                } else {
-                    Toast.makeText(activity, done ? R.string.agvn_ui_app_fm_success : R.string.agvn_ui_app_fm_cancelled, Toast.LENGTH_SHORT).show();
-                }
-                if (isAdded()) finishPaste(done && isCutOperation);
-            });
-        }).start();
+        FragmentManager screens = getParentFragmentManager();
+        boolean move = isCutOperation;
+        AgvnFileMove.paste((MainActivity) requireActivity(), source, dest, move, done -> showResult(screens, done && move));
     }
 
-    /** AGVN: off the main thread, a game has thousands of files; a link goes alone, what it leads to stays. */
     private void executeDelete(File file) {
         if (!isAdded()) return; // asked before the phone was turned
-        showProgressDialog(getString(R.string.agvn_nc_fm_deleting));
-        progressPercent.setVisibility(View.GONE);
-        progressBar.setIndeterminate(true);
-        progressText.setText(file.getName());
-        isOperationCancelled = false;
-        final Activity activity = requireActivity();
-        new Thread(() -> {
-            AgvnFilePaste.delete(file, () -> isOperationCancelled);
-            new Handler(Looper.getMainLooper()).post(() -> {
-                if (activity.isDestroyed()) return;
-                dismissProgressDialog();
-                if (isAdded()) loadDirectory(currentDir);
-            });
-        }).start();
+        FragmentManager screens = getParentFragmentManager();
+        AgvnFileMove.delete((MainActivity) requireActivity(), file, () -> showResult(screens, false));
+    }
+
+    /** AGVN: in the file manager on screen now: turning the phone puts a new one there while the work goes on. */
+    private static void showResult(FragmentManager screens, boolean clearClipboard) {
+        Fragment shown = screens.findFragmentById(R.id.FLFragmentContainer);
+        if (shown instanceof FileManagerFragment && shown.getView() != null) ((FileManagerFragment) shown).finishPaste(clearClipboard);
     }
 
     /** AGVN: the app's own system files are shown, not changed; the player is told so. */
@@ -978,53 +922,10 @@ public class FileManagerFragment extends Fragment {
         loadDirectory(currentDir);
     }
 
-    private void showProgressDialog(String title) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
-        builder.setTitle(title);
-        builder.setCancelable(false);
-
-        LinearLayout layout = new LinearLayout(getContext());
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(50, 40, 50, 20);
-
-        progressPercent = new TextView(getContext());
-        progressPercent.setText("0%");
-        progressPercent.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-        progressPercent.setTextSize(18);
-        layout.addView(progressPercent);
-
-        progressBar = new ProgressBar(getContext(), null, android.R.attr.progressBarStyleHorizontal);
-        progressBar.setIndeterminate(false);
-        progressBar.setMax(100);
-        layout.addView(progressBar);
-
-        progressText = new TextView(getContext());
-        progressText.setText(R.string.agvn_ui_app_fm_calculating);
-        progressText.setPadding(0, 20, 0, 0);
-        layout.addView(progressText);
-
-        builder.setView(layout);
-        builder.setNegativeButton(R.string.cancel, (d, w) -> isOperationCancelled = true);
-        progressDialog = builder.create();
-        progressDialog.show();
-    }
-
-    private void dismissProgressDialog() {
-        if (progressDialog != null && progressDialog.isShowing()) progressDialog.dismiss();
-    }
-
-    private void updateProgress(long current, long total) {
-        int percent = total > 0 ? (int) ((current * 100) / total) : 0;
-        final String status = formatSize(current) + " / " + formatSize(total);
-        new Handler(Looper.getMainLooper()).post(() -> {
-            if (progressBar != null) progressBar.setProgress(percent);
-            if (progressPercent != null) progressPercent.setText(percent + "%");
-            if (progressText != null) progressText.setText(status);
-        });
-    }
-
     private void renameFile(File file) {
         if (refusedInDriveZ(file)) return;
+        final Activity activity = requireActivity();
+        final FragmentManager screens = getParentFragmentManager();
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
         builder.setTitle(R.string.agvn_ui_app_rename);
         final EditText input = new EditText(getContext());
@@ -1032,9 +933,8 @@ public class FileManagerFragment extends Fragment {
         builder.setView(input);
         builder.setPositiveButton("OK", (dialog, which) -> {
             String newName = input.getText().toString();
-            File newFile = new File(file.getParent(), newName);
-            if (file.renameTo(newFile)) loadDirectory(currentDir);
-            else Toast.makeText(getContext(), R.string.agvn_ui_app_fm_rename_failed, Toast.LENGTH_SHORT).show();
+            // AGVN: turning the phone puts a new file manager on screen while the question stays; this one has no context then
+            if (AgvnFileMove.rename(activity, file, newName)) showResult(screens, false);
         });
         builder.setNegativeButton(R.string.cancel, null);
         builder.show();
@@ -1046,7 +946,7 @@ public class FileManagerFragment extends Fragment {
     }
 
     private void showFileOptions(File file, View anchor) {
-        PopupMenu popup = new PopupMenu(getContext(), anchor);
+        PopupMenu popup = fileOptions = new PopupMenu(getContext(), anchor);
         if (isExecutable(file)) {
             popup.getMenu().add(R.string.agvn_ui_app_fm_run_open).setOnMenuItemClickListener(item -> {
                 performContainerAction(file, container -> runFileDirectly(file, container));

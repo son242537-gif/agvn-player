@@ -103,6 +103,31 @@ public class AgvnUnpack7zzTest {
         assertGame(unpack(names, "secret"));
     }
 
+    /** The one line that puts the program first for a 7z ({@link AgvnUnpack#route}) changes nothing but who unpacks it. */
+    @Test
+    public void theProgramFirstGivesTheSameGame() throws Exception {
+        File plain = pack("Hoa.7z"), locked = pack("Hoa-khoa.7z", "-pbí mật 1", "-mhe=on");
+        for (boolean programFirst : new boolean[]{false, true}) {
+            AgvnUnpackFixtures.Quiet seen = new AgvnUnpackFixtures.Quiet();
+            assertGame(route(plain, null, program, programFirst, seen));
+            assertEquals("the progress ends full", seen.total, seen.done);
+            assertGame(route(locked, "bí mật 1", program, programFirst, seen));
+            for (String password : new String[]{null, "sai"}) {
+                try {
+                    route(locked, password, program, programFirst, seen);
+                    fail("unpacked");
+                } catch (AgvnUnpackException e) {
+                    assertEquals(password == null ? Reason.NEED_PASSWORD : Reason.WRONG_PASSWORD, e.reason);
+                }
+            }
+        }
+    }
+
+    private AgvnUnpack.Result route(File archive, String password, File program, boolean programFirst, AgvnUnpack.Listener listener)
+            throws AgvnUnpackException {
+        return AgvnUnpack.route(AgvnArchiveKind.resolve(archive), password, games, program, listener, -1, programFirst);
+    }
+
     @Test
     public void zipMethodsJavaCannotRead() throws Exception {
         assertGame(unpack(pack("deflate64.zip", "-mm=Deflate64"), null));

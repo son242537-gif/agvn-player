@@ -28,9 +28,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Settings
@@ -73,6 +75,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnCardText
+import com.winlator.cmod.agvn.AgvnCheckFiles
+import com.winlator.cmod.agvn.AgvnPatchGame
 import com.winlator.cmod.container.Shortcut
 import com.winlator.cmod.ui.KeepLandscapeChromeHidden
 import com.winlator.cmod.ui.applyAppFullscreen
@@ -265,6 +269,8 @@ private fun DetailActions(columns: Int, textColor: Color, callbacks: GameDetailC
         if (advanced) {
             Text(environment, color = textColor, style = MaterialTheme.typography.bodyMedium)
             DetailAction(Icons.Outlined.PlayArrow, stringResource(R.string.agvn_ui_library_open_environment), Modifier.fillMaxWidth(), callbacks::onArguments)
+            DetailAction(Icons.Outlined.Extension, stringResource(R.string.agvn_nc_nen_patch_action), Modifier.fillMaxWidth(), { AgvnPatchGame.start(context, callbacks.shortcut()) })
+            DetailAction(Icons.Outlined.Checklist, stringResource(R.string.agvn_nc_nen_check_action), Modifier.fillMaxWidth(), { AgvnCheckFiles.start(context, callbacks.shortcut()) })
         }
         DetailAction(Icons.Outlined.DeleteOutline, stringResource(R.string.agvn_ui_library_remove), Modifier.fillMaxWidth(), callbacks::onRemove, true)
     }

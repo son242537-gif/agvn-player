@@ -179,8 +179,8 @@ public final class AgvnHtmlGame {
 
     /**
      * Web origin host for a game, from its folder's name so each game keeps its own saves (localStorage) even when the
-     * folder moves between internal storage and the SD card; a game added beside another of that name has one of its own
-     * ({@link AgvnGameIds}, in {@code agvnPlayerDir}). MV's "www" folder is skipped: every MV game has one; so is an
+     * folder moves between internal storage and the SD card, or is renamed in the file manager ({@link AgvnPageName}); a
+     * game added beside another of that name has one of its own ({@link AgvnGameIds}, in {@code agvnPlayerDir}). MV's "www" folder is skipped: every MV game has one; so is an
      * Electron game's resources/app(.asar), the folder above it naming the game.
      */
     static String hostFor(File agvnPlayerDir, File index) {
