@@ -2441,7 +2441,10 @@ WebView của Android, như đã làm với game NW.js (`AgvnNwjsGame`, Love My 
   - Lần đầu trang cần tiến trình chính, console ghi lại (`[AGVN] Electron: ipcRenderer.invoke("…") không chạy…`).
     Dòng đó có trong "Gửi nhật ký".
 - **Mỗi game một chỗ lưu:** host của trang (`AgvnHtmlGame.hostFor`) và thư mục game (`AgvnLightGame.folderOf`) tính từ
-  thư mục trên `resources/`, không phải `app` hay `app.asar`, vì game Electron nào cũng có thư mục đó.
+  thư mục trên `resources/`, không phải `app` hay `app.asar`, vì game Electron nào cũng có thư mục đó. Từ 29/12/2026
+  game thêm mới khi đã có thư mục khác cùng tên (`game`, `win-unpacked`) nhận tên riêng, ghi trong `agvn-id.txt` của thư
+  mục game và `AGVN-Player/game-ids.txt` (`AgvnGameIds`), nên không đè save của game kia. Gỡ khỏi thư viện rồi thêm lại
+  vẫn đúng tên cũ; game có trong thư viện từ trước không đổi gì.
 - **Khi nào đề nghị (Tự sửa lỗi):** app không tự chuyển game Electron sang Chạy nhẹ, vì trang có thể cần tiến trình
   chính của game.
   - `chromium-frozen`: game Windows có Chromium (Electron hoặc NW.js, điều kiện `chromium`) mà đứng hình ở cuối lượt

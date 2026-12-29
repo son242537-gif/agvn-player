@@ -77,7 +77,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             return;
         }
         root = index.getParentFile();
-        host = AgvnHtmlGame.hostFor(index);
+        host = AgvnHtmlGame.hostFor(new File(com.winlator.cmod.SettingsFragment.DEFAULT_WINLATOR_PATH), index);
         AgvnKeepAlive.start(this, getIntent().getStringExtra("shortcut_name")); // the game keeps running in the background
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_HTML, AgvnLightGame.folderOf(index)); // "Tự sửa lỗi" reads its end
         standIns = AgvnHtmlPictureNotice.around(this, // a system picture shown empty is also told on the game screen

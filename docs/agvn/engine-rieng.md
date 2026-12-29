@@ -82,7 +82,8 @@ Anh Sơn quyết định ngày 02/10/2026:
     khi game còn chạy thử trên Ren'Py 8. Bản Windows không đọc được các save này, nên trong file .zip chúng nằm riêng
     (`renpy7/`, `renpy8/`). "Nhập save" chép vào chỗ game đang đọc; file .zip xuất từ bản Windows được chép thêm vào đó.
     Nhập save Chạy nhẹ cho game đang chạy bằng Windows thì app nhắc chọn lại Chạy nhẹ. Thêm bản mới của game cũng mang
-    save này theo; bản mới làm bằng Ren'Py 8 nhận nó vào `game/saves`.
+    save này theo; bản mới làm bằng Ren'Py 8 nhận nó vào `game/saves`. Game thêm sau một game khác có thư mục cùng tên
+    dùng `renpy/<thư mục game>-<8 ký tự>` (`AgvnGameIds`), nên hai game không đè save của nhau.
   - Godot: `AppData/Roaming/Godot/app_userdata/<tên dự án>` (hoặc thư mục riêng dự án chọn) trong container Wine. Tên dự
     án đọc trong `project.binary` của gói game (`AgvnGodotUserDir`), như Godot cho Windows tự đặt.
   - RPG Maker MV/MZ: thư mục `save` cạnh `index.html` (MV bản PC: `www/save`), file `file1.rpgsave`, `global.rpgsave`

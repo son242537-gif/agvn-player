@@ -174,6 +174,7 @@ public final class AgvnGameImporter {
         AgvnProfile was = AgvnReimport.profile(old.get(EXTRA_PROFILE_PATH));
         Map<String, String> gave = was != null ? AgvnReimport.given(old, was, DeviceTierManager.getRules(ctx)) : Collections.emptyMap();
         if (old.isEmpty()) old = AgvnSavedConfig.load(AgvnSavedConfig.root(), c.gameDir, c.exe); // "Lưu hồ sơ game"
+        AgvnGameIds.added(ctx, c.gameDir, c.engine); // a second folder of one name: its saves apart from the first's
         File profileDir = new File(getProfilesRoot(), name);
         profileDir.mkdirs();
         File profileCopy = new File(profileDir, AgvnProfile.FILE_NAME);

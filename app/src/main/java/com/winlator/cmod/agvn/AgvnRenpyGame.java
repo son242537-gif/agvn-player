@@ -106,9 +106,12 @@ public final class AgvnRenpyGame {
         return "main";
     }
 
-    /** Where Ren'Py writes this game's log.txt and traceback.txt on "Chạy nhẹ": AGVN-Player/renpy/<game folder>. */
+    /**
+     * Where Ren'Py writes this game's log.txt and traceback.txt on "Chạy nhẹ", and a Ren'Py 6 or 7 game its saves:
+     * AGVN-Player/renpy/<game folder>, or the game's own name beside another folder of that one ({@link AgvnGameIds}).
+     */
     static File publicDir(File agvnPlayerDir, File gameDir) {
-        return new File(agvnPlayerDir, "renpy/" + (gameDir != null ? gameDir.getName() : "_"));
+        return new File(agvnPlayerDir, "renpy/" + (gameDir != null ? AgvnGameIds.of(agvnPlayerDir, gameDir) : "_"));
     }
 
     /**

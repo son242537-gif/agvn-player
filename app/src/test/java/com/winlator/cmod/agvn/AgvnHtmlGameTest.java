@@ -69,9 +69,10 @@ public class AgvnHtmlGameTest {
         File a = file(tmp.getRoot(), "Game A/www/index.html", "");
         File b = file(tmp.getRoot(), "Game B/www/index.html", "");
         File a2 = file(tmp.getRoot(), "sd/Game A/www/index.html", "");
-        assertNotEquals(AgvnHtmlGame.hostFor(a), AgvnHtmlGame.hostFor(b));
-        assertEquals(AgvnHtmlGame.hostFor(a), AgvnHtmlGame.hostFor(a2)); // moved folder keeps its saves
-        assertTrue(AgvnHtmlGame.hostFor(a).matches("g[0-9a-f]+\\.agvn\\.game"));
+        String host = AgvnHtmlGame.hostFor(tmp.getRoot(), a);
+        assertNotEquals(host, AgvnHtmlGame.hostFor(tmp.getRoot(), b));
+        assertEquals(host, AgvnHtmlGame.hostFor(tmp.getRoot(), a2)); // moved folder keeps its saves
+        assertEquals("what it was before AgvnGameIds", "g" + Integer.toHexString("game a".hashCode()) + ".agvn.game", host);
     }
 
     @Test

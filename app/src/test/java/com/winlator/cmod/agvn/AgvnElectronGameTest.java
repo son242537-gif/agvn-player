@@ -216,8 +216,8 @@ public class AgvnElectronGameTest {
         assertEquals("web-desktop/index.html", served.find("/Index%2Ehtml"));
         assertNull("not above the page's folder", served.find("/../package.json"));
         assertNull(AgvnHtmlAsar.forPage(new File(game, "resources/app.asar/nope.html")));
-        assertEquals("one host per game, not per app.asar", AgvnHtmlGame.hostFor(new File(game, "x.html")),
-                AgvnHtmlGame.hostFor(page));
+        assertEquals("one host per game, not per app.asar", AgvnHtmlGame.hostFor(tmp.getRoot(), new File(game, "x.html")),
+                AgvnHtmlGame.hostFor(tmp.getRoot(), page));
     }
 
     @Test
