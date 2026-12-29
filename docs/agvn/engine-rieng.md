@@ -923,6 +923,27 @@ người chơi đang đứng (`html-resume.js`, `AgvnHtmlResume`).
 - **Thử máy:** vào game MV, đi vài bước trên bản đồ, về màn hình chính, vuốt AGVN khỏi danh sách app gần đây. Mở lại game:
   ở màn tiêu đề có câu hỏi, "Chơi tiếp" về đúng chỗ, nhạc và giờ chơi đúng. Màn "Tải" không có thêm ô nào.
 
+### Lưu nhanh, Tải nhanh (29/12/2026)
+
+Menu của nút Quay lại có hai dòng "Lưu nhanh" và "Tải nhanh", ở game mà engine có cách lưu an toàn của nó:
+
+- **RPG Maker MV/MZ** (`AgvnHtmlQuick`, `html-resume.js`): lưu đúng những thứ màn "Lưu" của game lưu, vào một chỗ riêng của
+  app (`files/agvn/html-quick/<mã game>`), mỗi game một chỗ. Màn "Tải" của game không thấy nó, save của người chơi không bị
+  ghi đè. Chỉ lưu khi game đang yên trên bản đồ và cho phép lưu, như phần giữ chỗ đang dở ở trên; lúc khác app báo "Đoạn này
+  chưa lưu được". Tải được khi đang ở bản đồ hoặc màn tiêu đề; app hỏi trước vì phần chơi sau đó sẽ mất.
+- **Ren'Py:** là lưu nhanh, tải nhanh có sẵn của Ren'Py, như hai phím Lưu và Tải (`agvn_reading.py`), cho người chơi dùng bộ
+  phím không có hai phím đó.
+- **Engine khác chưa có:** RPG Maker XP/VX/VX Ace, 2000/2003, Godot, KiriKiri. App không biết chắc lúc nào lưu là an toàn, lưu
+  sai lúc có thể hỏng cảnh.
+- **Đã thử trên máy tính:** engine MV 1.6.1 và 1.6.2 trong trình duyệt: về đúng bản đồ, chỗ đứng, tiền, biến, từ bản đồ và từ
+  màn tiêu đề. MZ chỉ mới thử bằng giả lập (`html_resume_sim.js`).
+- **Thử máy:**
+  1. Game MV rồi game MZ: đứng trên bản đồ, nút Quay lại → "Lưu nhanh": báo "Đã lưu nhanh". Đi sang bản đồ khác, nhặt đồ, rồi
+     "Tải nhanh" → "Tải": về đúng bản đồ, chỗ đứng, tiền, đồ, nhạc. Màn "Tải" của game không có thêm ô nào.
+  2. Đang có thoại, đang trong trận, trong menu của game: "Lưu nhanh" báo chưa lưu được, game chơi tiếp bình thường.
+  3. Thoát hẳn, mở lại game, ở màn tiêu đề "Tải nhanh": về đúng chỗ. Game chưa lưu nhanh lần nào: báo chưa có bản lưu nhanh.
+  4. Game Ren'Py: "Lưu nhanh" lúc đang thoại, đọc tiếp vài câu, "Tải nhanh": Ren'Py hỏi rồi về đúng câu.
+
 ## Dữ liệu riêng của plugin MV/MZ (09/10/2026)
 
 Anh Sơn báo ngày 09/10/2026: game RPG Maker MV chơi bình thường, tới lúc mở một thành tựu thì dừng ở màn lỗi "Error:

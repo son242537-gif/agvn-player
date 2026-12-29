@@ -6,6 +6,8 @@
  * unless the player has saved since.
  * Only where the game itself could be saved: on the map, saving allowed, no event, message, transfer or battle. Not in a
  * game that saves by itself (MZ's autosave, a plugin named for it).
+ * window.__agvnQuick: "Lưu nhanh" and "Tải nhanh" in the app's menu, the same state in another place of the app's own
+ * (window.AgvnQuick, AgvnHtmlQuick), when the player asks. Each answers "ok", or "no" where it cannot be done now.
  */
 (function () {
     'use strict';
@@ -36,14 +38,17 @@
             && !window.$gameMessage.isBusy() && !window.$gameMap.isEventRunning() && window.$gamePlayer.canMove();
     }
 
+    function state() {
+        var system = window.$gameSystem, count = system._saveCount, text;
+        system.onBeforeSave(); // the play time and the music
+        system._saveCount = count; // which the game may show or count on: this is no save of the player's
+        text = window.JsonEx.stringify(window.DataManager.makeSaveContents());
+        return JSON.stringify({ slot: window.DataManager._lastAccessedId }) + '\n' + text;
+    }
+
     function save() {
         try {
-            if (offered === 'map' || !quiet() || saves()) return false;
-            var system = window.$gameSystem, count = system._saveCount, text;
-            system.onBeforeSave(); // the play time and the music
-            system._saveCount = count; // which the game may show or count on: this is no save of the player's
-            text = window.JsonEx.stringify(window.DataManager.makeSaveContents());
-            return app.write(JSON.stringify({ slot: window.DataManager._lastAccessedId }) + '\n' + text);
+            return !(offered === 'map' || !quiet() || saves()) && app.write(state());
         } catch (e) {
             console.warn('[AGVN] the place in the game could not be kept: ' + e);
             return false;
@@ -51,7 +56,7 @@
     }
 
     // the scene that brings the state back; the engine and the plugins take it for the load screen
-    function scene(slot, contents) {
+    function scene(slot, contents, from) {
         function Resume() { this.initialize.apply(this, arguments); }
         var Base = window.Scene_Base.prototype;
         Resume.prototype = Object.create(Base);
@@ -69,7 +74,7 @@
                 window.SceneManager.goto(window.Scene_Map);
             } catch (e) {
                 console.error(e);
-                app.failed();
+                from.failed();
                 data.createGameObjects();
                 window.SceneManager.goto(window.Scene_Title);
             }
@@ -88,12 +93,16 @@
 
     function load() {
         answered();
-        var text = String(app.read()), end = text.indexOf('\n'), SM = window.SceneManager, now = SM._scene, next;
+        bring(app);
+    }
+
+    function bring(from) {
+        var text = String(from.read()), end = text.indexOf('\n'), SM = window.SceneManager, now = SM._scene, next;
         try {
-            next = scene(JSON.parse(text.slice(0, end)).slot, window.JsonEx.parse(text.slice(end + 1)));
+            next = scene(JSON.parse(text.slice(0, end)).slot, window.JsonEx.parse(text.slice(end + 1)), from);
         } catch (e) {
             console.error(e);
-            return app.failed();
+            return from.failed();
         }
         if (now && now._commandWindow && now._commandWindow.deactivate) now._commandWindow.deactivate();
         if (now && now.fadeOutAll) now.fadeOutAll();
@@ -135,6 +144,26 @@
         soon: function () {
             clearInterval(waiting);
             if (!save()) waiting = setInterval(function () { if (save()) clearInterval(waiting); }, 1000);
+        }
+    };
+    window.__agvnQuick = {
+        save: function () {
+            try {
+                return quiet() && window.AgvnQuick.write(state()) ? 'ok' : 'no';
+            } catch (e) {
+                console.warn('[AGVN] no quick save: ' + e);
+                return 'no';
+            }
+        },
+        load: function () {
+            var SM = window.SceneManager, title = window.Scene_Title && SM && SM._scene instanceof window.Scene_Title;
+            if (!SM || SM.isSceneChanging() || !(title ? started(SM._scene) : onMap())) return 'no';
+            if (offered) { // the player goes on with this instead
+                answered();
+                app.over();
+            }
+            bring(window.AgvnQuick);
+            return 'ok';
         }
     };
     document.addEventListener('visibilitychange', function () {

@@ -103,6 +103,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         /** One of those keys was tapped; {@link AgvnReadingKeys#said} takes the answer. */
         default void read(String key) {}
 
+        /** "Lưu nhanh", or "Tải nhanh" for {@code load}; null for an engine without a safe way of its own. */
+        default Runnable quick(boolean load) {
+            return null;
+        }
+
         /**
          * True for an engine that can wait without stopping, and does while the player is in the menu or changes the
          * keys ({@link AgvnLightTools#waiting}). The others would have to stop as when the app is left, which costs

@@ -59,4 +59,8 @@
     <string name="agvn_nc_midi_next">Tapos na. Sa susunod na pagbukas ng game, gagamitin ng MIDI na musika ang bagong tunog.</string>
     <string name="agvn_nc_midi_remove">Ginagamit ng app ang malaking set ng tunog para sa MIDI. Kapag inalis ito, madaragdagan ng %1$s ang bakanteng espasyo, at sa susunod na pagbukas ng game, babalik ang musika sa tunog na kasama sa app.</string>
     <string name="agvn_nc_midi_remove_yes">Alisin</string>
+    <string name="agvn_nc_quick_save">Quick save</string>
+    <string name="agvn_nc_quick_load">Quick load</string>
+    <string name="agvn_nc_quick_saved">Na-quick save na</string>
+    <string name="agvn_nc_quick_load_ask">Bumalik sa quick save mo noong %1$s? Mawawala ang nilaro mo pagkatapos noon na hindi mo na-save.</string>
 </resources>

@@ -59,4 +59,8 @@
     <string name="agvn_nc_midi_next">Done. From the next time you open a game, MIDI music uses the new sounds.</string>
     <string name="agvn_nc_midi_remove">The app is using the large MIDI sound set. Removing it frees %1$s, and from the next time you open a game the music uses the built-in sounds again.</string>
     <string name="agvn_nc_midi_remove_yes">Remove</string>
+    <string name="agvn_nc_quick_save">Quick save</string>
+    <string name="agvn_nc_quick_load">Quick load</string>
+    <string name="agvn_nc_quick_saved">Quick save done</string>
+    <string name="agvn_nc_quick_load_ask">Go back to your quick save from %1$s? Anything you played after that and did not save will be lost.</string>
 </resources>

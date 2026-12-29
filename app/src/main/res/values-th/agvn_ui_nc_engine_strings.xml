@@ -59,4 +59,8 @@
     <string name="agvn_nc_midi_next">เสร็จแล้ว ตั้งแต่เปิดเกมครั้งถัดไป เพลง MIDI จะใช้เสียงชุดใหม่</string>
     <string name="agvn_nc_midi_remove">แอปกำลังใช้ชุดเสียงเพลง MIDI ขนาดใหญ่ หากลบออก เครื่องจะมีพื้นที่ว่างเพิ่ม %1$s และตั้งแต่เปิดเกมครั้งถัดไป เพลงจะกลับไปใช้เสียงที่มีมาในแอป</string>
     <string name="agvn_nc_midi_remove_yes">ลบออก</string>
+    <string name="agvn_nc_quick_save">บันทึกด่วน</string>
+    <string name="agvn_nc_quick_load">โหลดด่วน</string>
+    <string name="agvn_nc_quick_saved">บันทึกด่วนแล้ว</string>
+    <string name="agvn_nc_quick_load_ask">กลับไปจุดที่บันทึกด่วนไว้เมื่อ %1$s ไหม ส่วนที่เล่นหลังจากนั้นและยังไม่ได้บันทึกจะหายไป</string>
 </resources>

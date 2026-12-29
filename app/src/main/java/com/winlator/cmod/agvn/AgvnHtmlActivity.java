@@ -61,6 +61,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     AgvnHtmlLoading loading;
     /** Where the player was as they left an RPG Maker MV/MZ game; null for another. */
     private AgvnHtmlResume resume;
+    AgvnHtmlQuick quick; // null but for an RPG Maker game
     /** Requests to other hosts: a file of the game folder, else blocked ({@link AgvnHtmlOutside}). */
     private final AgvnHtmlOutside outside = new AgvnHtmlOutside();
     /** assets/agvn/html-keyboard.js, run on each page once loaded ({@link AgvnPageKeyboard}). */
@@ -150,6 +151,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         }
         webView.setWebChromeClient(new AgvnHtmlConsole(logs,
                 AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED)));
+        if (rpgMaker) quick = new AgvnHtmlQuick(this, webView, host);
         if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host, new File(root, AgvnHtmlSaves.FOLDER));
         if (rpgMaker) webView.addJavascriptInterface(new AgvnHtmlSaves(root), AgvnHtmlSaves.NAME); // saves as on a PC
         else webView.addJavascriptInterface(store, AgvnHtmlStore.NAME);

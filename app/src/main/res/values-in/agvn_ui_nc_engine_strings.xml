@@ -59,4 +59,8 @@
     <string name="agvn_nc_midi_next">Selesai. Mulai saat game dibuka lagi, musik MIDI memakai suara yang baru.</string>
     <string name="agvn_nc_midi_remove">Aplikasi sedang memakai kumpulan suara MIDI besar. Jika dihapus, ruang %1$s kembali kosong, dan mulai saat game dibuka lagi musik memakai suara bawaan.</string>
     <string name="agvn_nc_midi_remove_yes">Hapus</string>
+    <string name="agvn_nc_quick_save">Simpan cepat</string>
+    <string name="agvn_nc_quick_load">Muat cepat</string>
+    <string name="agvn_nc_quick_saved">Simpan cepat selesai</string>
+    <string name="agvn_nc_quick_load_ask">Kembali ke simpanan cepat pada %1$s? Permainan setelah itu yang belum disimpan akan hilang.</string>
 </resources>

@@ -69,6 +69,12 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
         AgvnRenpyKeys.press(activity.readingFile(), key);
     }
 
+    /** Ren'Py's own quick save and load, for a player whose keys have none. */
+    @Override
+    public Runnable quick(boolean load) {
+        return () -> read(load ? AgvnReadingKeys.LOAD : AgvnReadingKeys.SAVE);
+    }
+
     @Override
     public void openGameMenu() {
         SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_ESCAPE); // Ren'Py's game menu key

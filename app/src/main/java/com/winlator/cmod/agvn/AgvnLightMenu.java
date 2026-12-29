@@ -67,6 +67,8 @@ final class AgvnLightMenu {
         row("▶", R.string.agvn_html_keep_playing, TEXT, this::close);
         row("☰", R.string.agvn_html_menu, TEXT, () -> after(tools.host::openGameMenu));
         row("⌨", R.string.agvn_bar_keyboard, TEXT, () -> after(tools.host::showKeyboard));
+        if (tools.host.quick(false) != null) row("💾", R.string.agvn_nc_quick_save, TEXT, () -> after(tools.host.quick(false)));
+        if (tools.host.quick(true) != null) row("📂", R.string.agvn_nc_quick_load, TEXT, () -> after(tools.host.quick(true)));
         if (tools.host.settingsLabel() != 0) row("⚙", tools.host.settingsLabel(), TEXT, () -> after(tools.host::openSettings));
         AgvnLightKeyCard.attach(tools, rowLayout("💡", R.string.agvn_nc_card_title, TEXT), rowLayout("★", R.string.agvn_nc_cheat_open, TEXT), this::after);
         text(a.getString(R.string.agvn_light_keys_section), 12, MUTED, true, px(12), 0);

@@ -59,4 +59,8 @@
     <string name="agvn_nc_midi_next">已完成。下次打开游戏时，MIDI 音乐会使用新的音色。</string>
     <string name="agvn_nc_midi_remove">应用正在使用大型 MIDI 音色库。移除后可释放 %1$s 空间，下次打开游戏时音乐会恢复使用自带的音色。</string>
     <string name="agvn_nc_midi_remove_yes">移除</string>
+    <string name="agvn_nc_quick_save">快速保存</string>
+    <string name="agvn_nc_quick_load">快速读取</string>
+    <string name="agvn_nc_quick_saved">已快速保存</string>
+    <string name="agvn_nc_quick_load_ask">要回到 %1$s 的快速存档吗？之后玩过但没有保存的内容会丢失。</string>
 </resources>
