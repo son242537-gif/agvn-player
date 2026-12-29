@@ -18,7 +18,8 @@ import java.util.regex.Pattern;
  * The list of a game's files that came with it: a .sha256 as sha256sum writes it, "<hash>  <path>" or "<hash> *<path>"
  * on a line. It lies beside the game's folder and is called as that is ("Hoa.sha256" next to "Hoa"), or names that
  * folder in its paths ("Hoa/Game.exe"), or lies in the folder itself. Any other list is another game's: games of one
- * engine have files of the same names. Pure Java (JVM-testable).
+ * engine have files of the same names. One called as a file beside it ("Hoa.zip.sha256") is of that file alone. Pure
+ * Java (JVM-testable).
  */
 final class AgvnFileList {
     static final String EXTENSION = ".sha256";
@@ -47,7 +48,8 @@ final class AgvnFileList {
     static AgvnFileList find(File game) {
         File top = game, at = game;
         for (int above = 0; above <= ABOVE && at != null; above++) {
-            File[] lists = at.listFiles((d, name) -> name.toLowerCase(Locale.ROOT).endsWith(EXTENSION));
+            File[] lists = at.listFiles((d, name) -> name.toLowerCase(Locale.ROOT).endsWith(EXTENSION)
+                    && !new File(d, name.substring(0, name.length() - EXTENSION.length())).isFile());
             AgvnFileList best = null;
             if (lists != null) {
                 Arrays.sort(lists);

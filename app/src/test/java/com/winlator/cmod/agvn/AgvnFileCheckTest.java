@@ -108,6 +108,14 @@ public class AgvnFileCheckTest {
     }
 
     @Test
+    public void aListOfOneFileDoesNotStandForTheGame() throws Exception {
+        list(hoa, "Game.exe.sha256", line("MZ", " *", "Game.exe"));
+        assertEquals("called as the file beside it: it says nothing of the others", 0, check().files);
+        list(games, "Hoa.sha256", listed("Hoa/"));
+        assertEquals("nor does it hide the game's own list", 3, check().files);
+    }
+
+    @Test
     public void aListIsReadAsItIsWritten() throws Exception {
         String unicode = AgvnUnpackFixtures.name("Truyện/đầu.txt", "Truyen/dau.txt"), hash = line("x", "", "").trim();
         File list = list(games, "a.sha256", "\uFEFF" + hash.toUpperCase(Locale.ROOT) + " *Hoa\\data\\b.bin\r\n# a remark\n\n"
