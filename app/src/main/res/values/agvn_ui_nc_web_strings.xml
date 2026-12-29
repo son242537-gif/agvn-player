@@ -28,4 +28,10 @@
     <string name="agvn_nc_page_window">Dàn trang theo cỡ cửa sổ máy tính (%1$d × %2$d). Chọn khi chữ đè lên nhau hoặc tràn ra ngoài màn hình.</string>
     <string name="agvn_nc_file_saved">Đã lưu \"%1$s\" vào thư mục %2$s</string>
     <string name="agvn_nc_file_not_saved">Không lưu được \"%1$s\". Kiểm tra chỗ trống của máy rồi thử lại.</string>
+    <string name="agvn_nc_main_on">Bật và nạp lại</string>
+    <string name="agvn_nc_main_off">Game này cần một phần của bản máy tính mà app chưa bật. Hãy thử bật phần đó, game sẽ nạp lại từ đầu.</string>
+    <string name="agvn_nc_main_lacks">Game này cần một phần của bản máy tính mà app chưa chạy được. Hãy gửi nhật ký để AGVN xem giúp.</string>
+    <string name="agvn_nc_main_save_title">Game có thể chưa lưu được</string>
+    <string name="agvn_nc_main_save">Game nhờ một phần của bản máy tính để lưu, mà app chưa bật phần đó. Bật lên thì game nạp lại từ đầu, đoạn chơi chưa lưu sẽ mất.</string>
+    <string name="agvn_nc_page_main">Chạy thêm phần của bản máy tính (đang thử). Chọn khi game không mở được hoặc không lưu được.</string>
 </resources>

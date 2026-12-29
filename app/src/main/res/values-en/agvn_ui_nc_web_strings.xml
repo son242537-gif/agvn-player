@@ -28,4 +28,10 @@
     <string name="agvn_nc_page_window">Lay the page out in its PC window (%1$d × %2$d). For text that overlaps or runs off the screen.</string>
     <string name="agvn_nc_file_saved">Saved \"%1$s\" to the folder %2$s</string>
     <string name="agvn_nc_file_not_saved">Could not save \"%1$s\". Check the free space on your phone and try again.</string>
+    <string name="agvn_nc_main_on">Turn on and reload</string>
+    <string name="agvn_nc_main_off">This game needs a part of its PC version that the app has not turned on. Try turning it on; the game then reloads from the start.</string>
+    <string name="agvn_nc_main_lacks">This game needs a part of its PC version that the app cannot run yet. Send the logs so AGVN can take a look.</string>
+    <string name="agvn_nc_main_save_title">The game may not be saving</string>
+    <string name="agvn_nc_main_save">The game saves with a part of its PC version, and the app has not turned that part on. Turning it on reloads the game from the start, and unsaved progress is lost.</string>
+    <string name="agvn_nc_page_main">Also run the PC part of the game (still being tested). Choose this when the game does not open or does not save.</string>
 </resources>

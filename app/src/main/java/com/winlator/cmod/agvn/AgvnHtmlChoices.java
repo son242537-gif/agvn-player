@@ -29,11 +29,14 @@ import java.util.function.Consumer;
  *
  * <p>{@link #WINDOW}, a page made for a window of a PC ({@link AgvnHtmlPcWindow}): laid out in that window and shown
  * smaller. Only for a game whose player turns it on: see {@link #WINDOW_ADDED}.
+ *
+ * <p>{@link #MAIN}, an Electron game whose main script serves its page ({@link AgvnHtmlMainPart}): that script runs too.
+ * Only for a game whose player turns it on: no phone has run one yet.
  */
 final class AgvnHtmlChoices {
     /** In the extras of a game added since these choices are there: they start turned on for it. */
     static final String EXTRA = "agvnWebPage", NEW = "1";
-    static final String LAYER = "layer", WINDOW = "window";
+    static final String LAYER = "layer", WINDOW = "window", MAIN = "main";
     /** WINDOW starts turned on for a game added from now on. Not before a phone has shown the sample page right. */
     private static final boolean WINDOW_ADDED = false;
     private static final String FILE = "agvn_web_page";
@@ -44,14 +47,18 @@ final class AgvnHtmlChoices {
     private final boolean tyrano;
     /** {@link AgvnHtmlPcWindow#of}, looked for in the background: only a page that uses it, or the menu, waits for it. */
     private final Future<int[]> size;
+    /** What an Electron game has beside its page; null for another game. */
+    final AgvnHtmlMainPart part;
     private WebView web;
     private float width, height;
 
     /**
      * {@code tyrano}: a TyranoBuilder game in a folder, which gets nothing else of html-compat.js; {@code page}: looks for
-     * the window of a PC its page was made for, null for a game that has none.
+     * the window of a PC its page was made for, null for a game that has none; {@code electron}: the folder of an Electron
+     * game, or null.
      */
-    AgvnHtmlChoices(AgvnHtmlActivity activity, String host, boolean tyrano, Callable<int[]> page) {
+    AgvnHtmlChoices(AgvnHtmlActivity activity, String host, boolean tyrano, Callable<int[]> page, File electron) {
+        part = electron != null ? new AgvnHtmlMainPart(activity, electron) : null;
         size = page != null ? AgvnPlayTime.DISK.submit(page) : null;
         this.activity = activity;
         this.host = host;
@@ -61,7 +68,7 @@ final class AgvnHtmlChoices {
 
     private boolean on(String what) {
         String key = what + "." + host;
-        return kept.contains(key) ? kept.getBoolean(key, false) : (!what.equals(WINDOW) || WINDOW_ADDED) && added();
+        return kept.contains(key) ? kept.getBoolean(key, false) : (what.equals(LAYER) || what.equals(WINDOW) && WINDOW_ADDED) && added();
     }
 
     /** True for a game added since {@link #EXTRA}. */
@@ -76,6 +83,30 @@ final class AgvnHtmlChoices {
         String recover = FileUtils.readString(activity, "agvn/html-recover.js"), stop = FileUtils.readString(activity, "agvn/html-stop.js");
         return texts + "window.__agvnStory = true;\nwindow.__agvnText.glReloaded = "
                 + AgvnHtmlKeys.js(activity.getString(R.string.agvn_nc_page_reloaded)) + ";\n" + recover + "\n" + stop + "\n";
+    }
+
+    /** {@code compatJs} with the main script of an Electron game, when that is turned on. */
+    String withPart(String compatJs) {
+        return part != null && on(MAIN) ? part.with(compatJs) : compatJs;
+    }
+
+    /** True when the game has a main script for its page, and it is turned on ({@code on}), or off. */
+    boolean part(boolean on) {
+        return part != null && on(MAIN) == on && part.there();
+    }
+
+    /** Turned on, and the game starts again with it. */
+    void partOn() {
+        kept.edit().putBoolean(MAIN + "." + host, true).apply();
+        activity.recreate();
+    }
+
+    /** True the first time the page of this game asks for its main script, while that is off. */
+    boolean partFirstAsked() {
+        String key = "asked." + host;
+        if (on(MAIN) || kept.contains(key)) return false;
+        kept.edit().putBoolean(key, true).apply();
+        return true;
     }
 
     private int[] size() {
@@ -128,7 +159,7 @@ final class AgvnHtmlChoices {
 
     /** The menu's row, or 0 when there is nothing to choose. */
     int label() {
-        return tyrano || size() != null ? R.string.agvn_nc_page : 0;
+        return tyrano || size() != null || part != null && part.there() ? R.string.agvn_nc_page : 0;
     }
 
     void open() {
@@ -141,6 +172,10 @@ final class AgvnHtmlChoices {
         if (pc != null) {
             names.add(activity.getString(R.string.agvn_nc_page_window, pc[0], pc[1]));
             keys.add(WINDOW);
+        }
+        if (part != null && part.there()) {
+            names.add(activity.getString(R.string.agvn_nc_page_main));
+            keys.add(MAIN);
         }
         boolean[] now = new boolean[keys.size()];
         for (int i = 0; i < now.length; i++) now[i] = on(keys.get(i));

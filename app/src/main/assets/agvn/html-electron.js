@@ -1,22 +1,29 @@
 /* AGVN Player - Electron's side of an Electron game whose page runs in "Chạy nhẹ" (AgvnElectronGame). Copyright (c)
  * 2026 agvn.io - MIT License. Loaded before html-compat.js, whose require() gives these by name, or by the last part of
- * a path (require('./lib/greenworks')). The game's main script does not run on the phone, so:
+ * a path (require('./lib/greenworks')). The game's main script does not run, unless the player has turned that on
+ * (html-electron-main.js, which then takes the place of the messages, the window and the app below), so:
  *  - require('electron') and '@electron/remote': ipcRenderer's messages go nowhere (invoke() resolves to undefined);
  *    the window, app, dialog, screen, shell (nothing leaves the phone), webFrame, clipboard and contextBridge answer as
  *    for one full-screen window. A method they do not have does nothing.
  *  - greenworks and steamworks.js (Steam) come from html-steam.js, which every page game gets.
- * The console names the first call of each kind that would have needed the main script, for "Gửi nhật ký".
+ * The console names the first call of each kind that would have needed the main script, for "Gửi nhật ký"; the app hears
+ * of one that has to do with saves, and may tell the player (AgvnHtmlMainPart).
  */
 (function () {
     'use strict';
     if (!window.__agvnElectron) return;
     var noop = function () {};
-    var told = {};
+    var told = {}, SAVES = /sav|load|stor|writ|persist|progress|slot/i;
 
     function tell(what) {
-        if (told[what]) return;
+        if (told[what] || window.__agvnMain) return;
         told[what] = true;
         console.warn('[AGVN] Electron: ' + what + ' không chạy khi chạy nhẹ (không có tiến trình chính của game)');
+    }
+
+    function asked(how, ch) {
+        tell('ipcRenderer.' + how + '("' + ch + '")');
+        if (window.AgvnMainPart && SAVES.test(ch)) window.AgvnMainPart.asked(String(ch));
     }
 
     // unknown methods do nothing; never a thenable, so that `await` on one goes on
@@ -46,9 +53,9 @@
     function bounds() { return { x: 0, y: 0, width: window.innerWidth, height: window.innerHeight }; }
 
     var ipcRenderer = emitter({
-        send: function (ch) { tell('ipcRenderer.send("' + ch + '")'); },
-        sendSync: function (ch) { tell('ipcRenderer.sendSync("' + ch + '")'); },
-        invoke: function (ch) { tell('ipcRenderer.invoke("' + ch + '")'); return Promise.resolve(undefined); },
+        send: function (ch) { asked('send', ch); },
+        sendSync: function (ch) { asked('sendSync', ch); },
+        invoke: function (ch) { asked('invoke', ch); return Promise.resolve(undefined); },
         sendTo: noop, sendToHost: noop, postMessage: noop
     }, 'ipcRenderer');
 

@@ -119,7 +119,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
                 AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED));
         if (compatJs != null && again) compatJs = "window.__agvnTextureCap = " + AgvnHtmlReload.CAP + ";\n" + compatJs;
         choices = new AgvnHtmlChoices(this, host, !rpgMaker && !electron && new File(root, "tyrano").isDirectory(),
-                !rpgMaker && (nwjs || electron) ? () -> AgvnHtmlPcWindow.of(index, asar) : null);
+                !rpgMaker && (nwjs || electron) ? () -> AgvnHtmlPcWindow.of(index, asar) : null, AgvnElectronGame.gameDirOf(index));
+        if (compatJs != null) compatJs = choices.withPart(compatJs); // an Electron game's main script
         if (compatJs == null) compatJs = choices.scripts(pageTexts()); // a Tyrano game's: two of its scripts, no Node
         String frame = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-frame.js");
         if (frame != null) frameJs = "window.__agvnMaxFps = " + AgvnRefreshCap.pageFps(this) + ";\n" + frame;
@@ -176,6 +177,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host, new File(root, AgvnHtmlSaves.FOLDER));
         if (rpgMaker) webView.addJavascriptInterface(new AgvnHtmlSaves(root), AgvnHtmlSaves.NAME); // saves as on a PC
         else webView.addJavascriptInterface(store, AgvnHtmlStore.NAME);
+        if (choices.part != null) webView.addJavascriptInterface(choices.part, AgvnHtmlMainPart.NAME);
         webView.addJavascriptInterface(new AgvnPageKeyboard(this, webView), AgvnPageKeyboard.NAME); // a field's keyboard
         keyboardJs = AgvnPageKeyboard.script(this);
         setContentView(webView);
@@ -238,6 +240,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             return AgvnHtmlFiles.serve(root, entry, local, compatJs, standIns, missing);
         }
         String path = url.getEncodedPath();
+        if (choices.part != null && AgvnElectronFiles.handles(path)) return choices.part.files.serve(request.getMethod(), path);
         if (AgvnHtmlFs.handles(path)) return asar != null ? asar.fs(path) : AgvnHtmlFs.serve(root, path); // readdirSync, statSync
         // a HEAD only asks whether a file is there (fs.existsSync of html-compat.js): a missing one is 404, no
         // stand-in, and its absence is no problem to report

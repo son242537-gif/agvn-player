@@ -28,4 +28,10 @@
     <string name="agvn_nc_page_window">Iayos ang page sa laki ng PC window (%1$d × %2$d). Para sa text na nagpapatong o lumalampas sa screen.</string>
     <string name="agvn_nc_file_saved">Na-save ang \"%1$s\" sa folder na %2$s</string>
     <string name="agvn_nc_file_not_saved">Hindi ma-save ang \"%1$s\". Tingnan ang libreng space ng phone at subukan ulit.</string>
+    <string name="agvn_nc_main_on">I-on at i-reload</string>
+    <string name="agvn_nc_main_off">Kailangan ng larong ito ang isang bahagi ng bersyon nito sa PC na hindi pa naka-on sa app. Subukang i-on; magre-reload ang laro mula sa simula.</string>
+    <string name="agvn_nc_main_lacks">Kailangan ng larong ito ang isang bahagi ng bersyon nito sa PC na hindi pa kayang patakbuhin ng app. Ipadala ang log para matingnan ng AGVN.</string>
+    <string name="agvn_nc_main_save_title">Baka hindi nagse-save ang laro</string>
+    <string name="agvn_nc_main_save">Nagse-save ang laro gamit ang isang bahagi ng bersyon nito sa PC, at hindi pa iyon naka-on sa app. Kapag in-on, magre-reload ang laro mula sa simula at mawawala ang hindi pa na-save.</string>
+    <string name="agvn_nc_page_main">Patakbuhin din ang bahaging pang-PC ng laro (sinusubukan pa). Piliin kapag hindi mabuksan o hindi makapag-save ang laro.</string>
 </resources>

@@ -59,17 +59,28 @@ public final class AgvnElectronGame {
         return null;
     }
 
-    /** The main script of {@code gameDir}'s Electron app; null when it cannot be read. */
-    static String mainScript(File gameDir) {
+    /** The main script of {@code gameDir}'s Electron app, as a file (inside its app.asar for a packed one); null for none. */
+    static File main(File gameDir) {
         File resources = child(gameDir, "resources"), app = resources != null ? child(resources, "app") : null;
-        if (app != null && app.isDirectory()) {
-            String json = read(child(app, "package.json"), AgvnNwjsGame.MAX_PACKAGE);
-            return json == null ? null : read(AgvnHtmlFiles.resolve(app, "/" + AgvnElectronMain.mainOf(json)), MAX_SCRIPT);
-        }
-        File packed = resources != null ? child(resources, "app.asar") : null;
+        boolean folder = app != null && app.isDirectory();
+        File packed = resources != null && !folder ? child(resources, "app.asar") : null;
         AgvnAsar asar = packed != null && packed.isFile() ? AgvnAsar.of(packed) : null;
-        String json = asar != null ? asar.text("package.json", AgvnNwjsGame.MAX_PACKAGE) : null;
-        return json == null ? null : asar.text(AgvnElectronMain.mainOf(json), MAX_SCRIPT);
+        String json = folder ? read(child(app, "package.json"), AgvnNwjsGame.MAX_PACKAGE)
+                : asar != null ? asar.text("package.json", AgvnNwjsGame.MAX_PACKAGE) : null;
+        if (json == null) return null;
+        String main = AgvnElectronMain.mainOf(json);
+        for (String name : new String[]{main, main + ".js", main + "/index.js"}) { // as Node looks for it
+            File f = folder ? AgvnHtmlFiles.resolve(app, "/" + name.replace("%", "%25")) : null;
+            String real = asar != null ? asar.find(name) : null;
+            if (f != null || real != null) return f != null ? f : new File(packed, real);
+        }
+        return null;
+    }
+
+    /** The text of {@link #main}; null when it cannot be read. */
+    static String mainScript(File gameDir) {
+        File main = main(gameDir), archive = main != null ? AgvnAsar.archiveOf(main) : null;
+        return archive != null ? AgvnAsar.of(archive).text(AgvnAsar.pathIn(archive, main), MAX_SCRIPT) : read(main, MAX_SCRIPT);
     }
 
     /** The page {@code gameDir} plays in "Chạy nhẹ": its Electron app's, else its NW.js one's ({@link AgvnNwjsGame}). */

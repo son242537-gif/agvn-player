@@ -2,8 +2,8 @@
  * Nothing is downloaded and nothing goes out: a profile folder of its own, every host name but 127.0.0.1 unknown, no
  * updates, no sync, no port open. It runs below normal priority and is ended by its own process id; should the test be
  * killed first, the pipe breaks and the browser goes by itself. A page is shown as on a phone: 837x385 at 3x, touch,
- * Android's user agent, and the app's objects (AgvnPageKeyboard, AgvnPageFiles, AgvnSaves, AgvnPageStore), which keep what
- * they are told in window.__bench. */
+ * Android's user agent, and the app's objects (AgvnPageKeyboard, AgvnPageFiles, AgvnSaves, AgvnMainPart, AgvnPageStore), which
+ * keep what they are told in window.__bench. */
 const { execFileSync, spawn } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
 const wait = ms => new Promise(done => setTimeout(done, ms));
 /** {promise}, but no longer than {ms}: then the error {why}. Its clock does not keep the test running. */
@@ -36,6 +36,8 @@ window.AgvnSaves = { any: function () { return Object.keys(__bench.saves).length
   exists: function (n) { return n in __bench.saves; }, remove: function (n) { delete __bench.saves[n]; },
   read: function (n) { return n in __bench.saves ? __bench.saves[n] : null; },
   write: function (n, text) { __bench.saves[n] = String(text); return true; } };
+window.AgvnMainPart = { asked: function (ch) { (__bench.part = __bench.part || []).push('asked: ' + ch); },
+  failed: function (why) { (__bench.part = __bench.part || []).push('failed: ' + why); } };
 window.AgvnPageStore = { read: function (empty) { return empty ? this.file : undefined; }, taken: function () {},
   begin: function () { this.all = {}; }, put: function (k, v) { this.all[k] = v; },
   done: function () { var all = this.all; __bench.file = '{"data":{' + Object.keys(all)

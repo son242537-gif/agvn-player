@@ -1,7 +1,7 @@
 /* A page game answered as "Chạy nhẹ" answers its WebView, over http on this computer. Copyright (c) 2026 agvn.io -
  * MIT License. The rules of AgvnHtmlActivity.intercept, AgvnHtmlFiles, AgvnHtmlStandIn, AgvnHtmlWrongKey, AgvnHtmlPages
  * and AgvnHtmlFs for a game in a folder, written again here, in page_text.js what the app does to a page's text, and in
- * file_list.js AgvnHtmlStamp, in true_head.js AgvnHtmlTrueHead, here too AgvnHtmlGzip and AgvnHtmlThreads: a rule changed there is changed here too. Types, pairs of
+ * file_list.js AgvnHtmlStamp, in true_head.js AgvnHtmlTrueHead, here too AgvnHtmlGzip, AgvnHtmlThreads and AgvnElectronFiles: a rule changed there is changed here too. Types, pairs of
  * formats, headers and the list of scripts are read from the Java, so they cannot differ. Not here: a game packed in
  * app.asar, and requests to other hosts (AgvnHtmlOutside).
  * A game by hand, in any browser: node tools/agvn/tests/browser/app_server.js <folder of its page> [port] */
@@ -22,7 +22,7 @@ const pairs = list => list.filter((x, i) => i % 2 === 0).map((x, i) => [x, list[
 const MIME = Object.fromEntries(pairs(constant('AgvnHtmlFiles', 'types')));
 const SIBLINGS = pairs(constant('AgvnHtmlFiles', 'SIBLINGS')), PLAIN = pairs(constant('AgvnHtmlStandIn', 'PLAIN'));
 const EMPTY = Buffer.from(constant('AgvnHtmlFiles', 'TRANSPARENT_PNG')[0], 'base64');
-const COMPAT = constant('AgvnHtmlFiles', 'COMPAT_PATH')[0], FS = constant('AgvnHtmlFs', 'PREFIX')[0];
+const PC = constant('AgvnElectronFiles', 'PREFIX')[0], COMPAT = constant('AgvnHtmlFiles', 'COMPAT_PATH')[0], FS = constant('AgvnHtmlFs', 'PREFIX')[0];
 const TRIED = constant('AgvnHtmlStandIn', 'TRIED')[0].toLowerCase();
 const HEADERS = { 'Access-Control-Allow-Origin': '*', 'Content-Security-Policy': constant('AgvnHtmlResponse', 'CSP')[0] };
 const TO_FOLDER = constant('AgvnHtmlPages', 'TO_FOLDER').join('');
@@ -53,15 +53,17 @@ const onLoaded = () => [asset('agvn/html-keyboard.js'), frame(), constant('AgvnH
 
 /**
  * The game whose first page is {entry} in {root}; {without}: scripts of the app left out, to see the fault they cure;
- * {pcWindow}: the size of the window of a PC the page is laid out in, with AgvnHtmlChoices.WINDOW turned on.
+ * {pcWindow}: the size of the window of a PC the page is laid out in, with AgvnHtmlChoices.WINDOW turned on; {main}: the
+ * main script of an Electron game ("main.js" in resources/app), with AgvnHtmlChoices.MAIN turned on.
  */
-function game(root, { entry = 'index.html', without = [], pcWindow = null } = {}) {
+function game(root, { entry = 'index.html', without = [], pcWindow = null, main = null } = {}) {
+  const [, pc] = /^(.*)[\\/]resources[\\/]app(?:[\\/]|$)/.exec(root) || [], electron = !!pc;
   const resolve = p => (p = decode(p), (!p || p.endsWith('/')) && walk(root, p + '/index.html') || walk(root, p));
   const text = p => resolve(p) ? fs.readFileSync(resolve(p), 'utf8') : '';
   const rpg = !!(resolve('/js/rpg_core.js') || resolve('/js/rmmz_core.js'));
   const every = !rpg && !walk(root, 'tyrano', true); // AgvnHtmlPages: each of its pages gets the app's scripts
-  const node = every && /"main"\s*:\s*"[^"/]+\.html?"/.test(text('/package.json'));
-  const compat = rpg || node; // a plain web page gets html-store.js and html-offline.js alone
+  const node = every && !electron && /"main"\s*:\s*"[^"/]+\.html?"/.test(text('/package.json'));
+  const compat = rpg || node || electron; // a plain web page gets html-store.js and html-offline.js alone
   const story = !rpg && !!walk(root, 'tyrano', true); // a Tyrano game two more, with AgvnHtmlChoices.LAYER on
   const app = !fs.existsSync(path.join(root, 'package.json')) && fs.existsSync(path.join(root, '../package.json'));
   const told = { standIns: [], missing: [] }; // what "Gửi nhật ký" would have
@@ -150,7 +152,7 @@ function game(root, { entry = 'index.html', without = [], pcWindow = null } = {}
 
   function fsAnswer(p) { // AgvnHtmlFs
     const [, op, rest] = /^([^/]*)(.*)$/s.exec(p.slice(FS.length)), at = decode(rest || '/').replace(/\\/g, '/');
-    const found = walk(root, at, true) || inRoot(at) && walk(root, inRoot(at), true) || app && walk(path.dirname(root), at, true);
+    const found = electron && (at + '/').startsWith(PC + '/') ? walk(pc, at.slice(PC.length), true) : walk(root, at, true) || inRoot(at) && walk(root, inRoot(at), true) || app && walk(path.dirname(root), at, true);
     const s = found && fs.statSync(found);
     if (!s || op !== 'stat' && (op !== 'list' || !s.isDirectory())) return none();
     const json = op === 'stat' ? { dir: s.isDirectory(), size: s.isDirectory() ? 0 : s.size, mtime: Math.floor(s.mtimeMs) }
@@ -160,6 +162,10 @@ function game(root, { entry = 'index.html', without = [], pcWindow = null } = {}
 
   function intercept(method, p, headers) { // AgvnHtmlActivity.intercept
     if (p.startsWith(FS)) return fsAnswer(p);
+    if (electron && p.startsWith(PC + '/')) { // AgvnElectronFiles
+      const f = walk(pc, decode(p).slice(PC.length));
+      return f ? answer(200, mimeType(f), fs.readFileSync(f)) : none();
+    }
     const file = fileFor(p), name = decode(p).split('/').pop();
     if (method === 'HEAD') return file && !shortSound(p, file) || plainFor(p, file) ? answer(200, mimeType(p)) : answer(404, 'text/plain');
     const opens = /application\/xhtml\+xml/.test(headers.accept || ''); // a page being opened, not a script's request
@@ -172,8 +178,11 @@ function game(root, { entry = 'index.html', without = [], pcWindow = null } = {}
   const script = () => [rpg ? '' : 'window.__agvnFilms = true;', ...scripts(['agvn/html-files.js']), ...(!pcWindow ? [] : ['window.__agvnPcWindow = ' + JSON.stringify(pcWindow) + ';', ...scripts(['agvn/html-window.js'])]),
     ...scripts((rpg ? [] : ['agvn/html-store.js']).concat('agvn/html-offline.js')),
     ...(!story ? [] : [frame(), 'window.__agvnStory = true;', ...scripts(['agvn/html-recover.js', 'agvn/html-stop.js'])]), ...(!compat ? [] : [frame(),
+    main ? 'window.__agvnMain = ' + JSON.stringify(PC + '/resources/app/' + main) + ';' : '',
     "window.__agvnExe = 'Game.exe';", node ? 'window.__agvnNwjs = true;' : '',
-    ...scripts(constant('AgvnHtmlNode', 'SCRIPTS').concat('agvn/html-compat.js'))])].join('\n');
+    ...(!electron ? [] : ['window.__agvnElectron = true;', ...scripts(['agvn/html-electron.js'])]),
+    ...scripts(constant('AgvnHtmlNode', 'SCRIPTS').concat('agvn/html-compat.js')),
+    ...(main ? scripts(constant('AgvnHtmlMainPart', 'SCRIPTS')) : [])])].join('\n');
   // AgvnHtmlThreads
   const threads = new RegExp(constant('AgvnHtmlThreads', 'NEEDS').join('')).test(text('/' + entry));
   const headers = !threads ? HEADERS : { ...HEADERS, [constant('AgvnHtmlThreads', 'HEADER')[0]]: constant('AgvnHtmlThreads', 'VALUE')[0] };

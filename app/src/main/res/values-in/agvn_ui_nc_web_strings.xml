@@ -28,4 +28,10 @@
     <string name="agvn_nc_page_window">Tata halaman seperti jendela PC (%1$d × %2$d). Untuk teks yang bertumpuk atau keluar layar.</string>
     <string name="agvn_nc_file_saved">\"%1$s\" disimpan di folder %2$s</string>
     <string name="agvn_nc_file_not_saved">\"%1$s\" tidak bisa disimpan. Periksa ruang kosong HP Anda lalu coba lagi.</string>
+    <string name="agvn_nc_main_on">Aktifkan dan muat ulang</string>
+    <string name="agvn_nc_main_off">Game ini memerlukan bagian dari versi PC yang belum diaktifkan aplikasi. Coba aktifkan; game akan dimuat ulang dari awal.</string>
+    <string name="agvn_nc_main_lacks">Game ini memerlukan bagian dari versi PC yang belum bisa dijalankan aplikasi. Kirim log agar AGVN bisa memeriksanya.</string>
+    <string name="agvn_nc_main_save_title">Game mungkin belum tersimpan</string>
+    <string name="agvn_nc_main_save">Game menyimpan lewat bagian dari versi PC, dan aplikasi belum mengaktifkannya. Jika diaktifkan, game dimuat ulang dari awal dan progres yang belum disimpan akan hilang.</string>
+    <string name="agvn_nc_page_main">Jalankan juga bagian versi PC (masih dicoba). Pilih jika game tidak bisa dibuka atau tidak bisa menyimpan.</string>
 </resources>

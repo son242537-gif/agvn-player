@@ -9,7 +9,7 @@ const HERE = path.join(__dirname, 'browser'), BUILD = path.join(__dirname, '..',
 
 /** Runs {c} as the game in {root}; null when it went well, else the error. */
 async function run(browser, c, root, options) {
-  const server = await app.start(root, options);
+  const server = await app.start(path.join(root, options.folder || ''), options);
   let page = null;
   try {
     page = await browser.open(server.url, app.onLoaded());

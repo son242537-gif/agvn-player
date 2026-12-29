@@ -2884,7 +2884,7 @@ WebView của Android, như đã làm với game NW.js (`AgvnNwjsGame`, Love My 
   `engine-rieng.md`, mục "Game NW.js dạng trang chạy nhẹ". Trang mở đầu lớn hơn 16 MB (game để cả hình trong một trang)
   được đưa đủ, có lớp vá, không nạp cả trang vào bộ nhớ; trước đây trang bị cắt ở 16 MB.
 - **Phần Electron mà trang hay gọi (`html-electron.js`, nạp trước `html-compat.js`):** script chính của game không chạy
-  trên điện thoại, nên:
+  trên điện thoại, trừ khi người chơi bật (mục ngay dưới), nên:
   - `require('electron')` và `@electron/remote`: `ipcRenderer` không gửi đi đâu (`invoke()` trả về `undefined`).
     Cửa sổ, `app`, `dialog`, `screen`, `shell` (không mở gì ra ngoài), `webFrame` và `clipboard` trả lời như một cửa
     sổ toàn màn hình. Hàm nào không có thì không làm gì.
@@ -2893,6 +2893,23 @@ WebView của Android, như đã làm với game NW.js (`AgvnNwjsGame`, Love My 
   - `require('./lib/greenworks')` cũng nhận ra, theo phần cuối của đường dẫn.
   - Lần đầu trang cần tiến trình chính, console ghi lại (`[AGVN] Electron: ipcRenderer.invoke("…") không chạy…`).
     Dòng đó có trong "Gửi nhật ký".
+- **Script chính và preload chạy trong trang (sau bản 0.1.148, `AgvnHtmlMainPart`, `html-electron-main.js`), đang tắt
+  sẵn cho mọi game:** nhiều game để dữ liệu và phần lưu trong script chính (`ipcMain.handle`), đưa cho trang qua preload
+  (`contextBridge`). Không có hai phần đó thì game chết ngay lúc mở, hoặc chơi được mà không lưu.
+  - Chỉ game có script chính trả lời trang (`AgvnElectronMain.serves`) mới thấy phần này. Nơi bật:
+    - thanh báo khi game dừng: "Bật và nạp lại" đứng đầu, "Chạy bằng Windows" đứng cuối;
+    - thanh "Game có thể chưa lưu được", hiện một lần cho mỗi game, khi trang gọi script chính bằng một tên thuộc về lưu;
+    - menu ☰ → "Trang game". Bỏ chọn ở đó là đường lùi.
+  - Bật rồi mà game vẫn dừng thì thanh báo nói game cần một phần app chưa chạy được, kèm nút gửi nhật ký.
+  - Script chạy thật, với Electron giả: `ipcMain` và `ipcRenderer` nối thẳng với nhau, một cửa sổ là chính trang đó, menu,
+    khay, giao thức riêng thì gọi được mà không làm gì. Viết bằng `import`/`export` cũng chạy (`html-node-esm.js`).
+  - Thư mục game (có `app.asar` như một thư mục) nằm ở `/__agvn/pc` của trang, chỉ đọc (`AgvnElectronFiles`).
+    `app.getPath('userData')` là `/AppData/Roaming/<tên app>`.
+  - Chưa được: module biên dịch sẵn (`.node`, như better-sqlite3), trang do giao thức riêng dựng ra, và game chuyển sang
+    trang khác thì script chính chạy lại từ đầu.
+  - Test: `AgvnElectronFilesTest`, `AgvnHtmlStopTest`, `tools/agvn/tests/html_electron_sim.js`,
+    `tools/agvn/tests/browser/electron_cases.js`. Thử máy: mở một game loại này ở "Chạy nhẹ", bấm "Bật và nạp lại", lưu,
+    thoát hẳn, mở lại, nạp save.
 - **Mỗi game một chỗ lưu:** host của trang (`AgvnHtmlGame.hostFor`) và thư mục game (`AgvnLightGame.folderOf`) tính từ
   thư mục trên `resources/`, không phải `app` hay `app.asar`, vì game Electron nào cũng có thư mục đó. Từ 29/12/2026
   game thêm mới khi đã có thư mục khác cùng tên (`game`, `win-unpacked`) nhận tên riêng, ghi trong `agvn-id.txt` của thư
