@@ -220,4 +220,74 @@ public class AgvnPatchTest {
         place = AgvnPatchPlace.find(game, unpacked("a.pak=a"), "Mods");
         assertEquals(Collections.singleton("mods/a.pak"), place.files.keySet());
     }
+
+    /** A Ren'Py game with its scripts beside each other ({@code loose}), or in an archive. */
+    private void renpy(boolean loose) throws IOException {
+        game = tmp.newFolder("Lan" + loose);
+        put(game, "Lan.exe", "exe");
+        put(game, "renpy/common/00start.rpy", "renpy");
+        put(game, "game/images/a.png", "a");
+        if (!loose) put(game, "game/scripts.rpa", "goc");
+        else for (String name : new String[]{"script", "options", "screens"}) {
+            put(game, "game/" + name + ".rpy", "goc");
+            put(game, "game/" + name + ".rpyc", "goc");
+        }
+    }
+
+    @Test
+    public void aRenpyTranslationIsNoneOfTheGamesScripts() throws Exception {
+        String[] names = {"script.rpy=vi", "options.rpy=vi", "screens.rpy=vi", "common.rpy=vi"};
+        // the folders its files are in, in the archive without its one top folder, and that folder
+        String[][] packed = {{"game/tl/vietnamese/", null}, {"game/tl/vietnamese/", "Viet hoa"}, {"vietnamese/", "tl"},
+                {"tl/vietnamese/", "Viet hoa"}, {"Ban Viet hoa/game/tl/vietnamese/", null}, {"Viet/game/tl/vietnamese/", "Goi"}};
+        for (boolean loose : new boolean[]{true, false}) {
+            renpy(loose);
+            for (String[] in : packed) for (boolean note : new boolean[]{true, false}) {
+                String what = in[0] + " of " + in[1] + (note ? " and a readme" : "") + (loose ? "" : ", scripts in an archive");
+                String[] files = java.util.Arrays.stream(names).map(name -> in[0] + name).toArray(String[]::new);
+                File patch = unpacked(files);
+                if (note) put(patch, "doc.txt", "doc");
+                AgvnPatchPlace place = AgvnPatchPlace.find(game, patch, in[1]);
+                assertEquals(what, Collections.emptySet(), place.replaced);
+                for (String name : names) assertTrue(what + ": " + place.files.keySet(),
+                        place.files.containsKey("game/tl/vietnamese/" + name.substring(0, name.indexOf('='))));
+                AgvnPatch.clear(game);
+            }
+        }
+    }
+
+    @Test
+    public void changedScriptsOfARenpyGameReplaceItsOwn() throws Exception {
+        renpy(true);
+        AgvnPatchPlace place = AgvnPatchPlace.find(game, unpacked("doc.txt=doc", "Viet hoa/script.rpy=vi", "Viet hoa/zz.rpy=vi"), null);
+        assertEquals("game", place.into);
+        assertEquals(Collections.singleton("game/script.rpy"), place.replaced);
+        AgvnPatch.clear(game);
+    }
+
+    @Test
+    public void whatRenpyMadeOfAPatchIsUndoneWithIt() throws Exception {
+        game = tmp.newFolder("Mai");
+        put(game, "game/script.rpyc", "goc");
+        put(game, "game/lib_ren.py", "goc");
+        assertTrue(new File(game, "game/script.rpyc").setLastModified(1_000_000_000_000L));
+        Map<String, String> before = all(game);
+        AgvnPatch patch = apply("viet.zip", unpacked("game/script.rpy=vi", "game/zz.rpy=vi", "game/m.rpym=vi", "game/lib_ren.py=vi",
+                "game/tl/vi/a.rpy=vi", "game/tl/vi/a.rpyc=vi"));
+        assertEquals("the game still has its own until Ren'Py writes a new one", "goc", all(game).get("game/script.rpyc"));
+        assertEquals("a newer one could pass for one of the patch", 1_000_000_000_000L, new File(game, "game/script.rpyc").lastModified());
+        assertEquals("vi", all(game).get("game/tl/vi/a.rpyc"));
+        for (String made : new String[]{"script.rpyc", "zz.rpyc", "m.rpymc", "lib.rpyc", "tl/vi/a.rpyc"}) put(game, "game/" + made, "cua ban va");
+        patch.undo();
+        assertEquals(before, all(game));
+
+        // stopped by the player after some of it, or by the phone before the copy was made
+        AgvnPatchPlace place = AgvnPatchPlace.find(game, unpacked("game/script.rpy=vi", "game/zz.rpy=vi"), null);
+        assertNull(AgvnPatch.apply(game, "viet.zip", place, listener(2)));
+        assertEquals(before, all(game));
+        apply("viet.zip", unpacked("game/script.rpy=vi"));
+        assertTrue(new File(game, "game/script.rpyc").delete());
+        AgvnPatch.applied(game).get(0).undo();
+        assertEquals(before, all(game));
+    }
 }

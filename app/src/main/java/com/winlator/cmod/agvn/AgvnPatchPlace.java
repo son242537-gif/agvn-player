@@ -18,8 +18,9 @@ import java.util.TreeSet;
 
 /**
  * Where the files of an unpacked patch go in a game's folder. Patches are packed in every way: as the game's folder, as
- * the one folder in it they change, in a folder of their own beside a readme. The files of the same name tell; names
- * differ in case only as on Windows are the same name. Pure Java (JVM-testable); slow, off the main thread.
+ * the one folder in it they change, in a folder of their own beside a readme. The files of the same name tell, then the
+ * folders the game has; names that differ in case only are the same name, as on Windows. Pure Java
+ * (JVM-testable); slow, off the main thread.
  */
 final class AgvnPatchPlace {
     /** Folders of the game looked into, and how deep: "Game_Data/StreamingAssets/aa" is the deepest seen. */
@@ -46,14 +47,34 @@ final class AgvnPatchPlace {
         while (true) {
             AgvnPatchPlace found = in(names, from, name);
             if (found != null) return found;
+            // its folders are the game's: no deeper, where a translation's script.rpy would pass for the game's own
+            String home = home(names, from, name);
+            if (home != null) return at(names, from, home);
             File only = onlyFolder(from);
             if (only == null) break;
             from = only;
             name = only.getName();
         }
         // nothing of it is in the game: all of it is new
-        String folder = top != null ? names.actual("", top) : null;
-        return at(names, patch, folder != null ? folder : "");
+        return at(names, patch, "");
+    }
+
+    /** The folder of the game that {@code from} is, or whose folders it has: its own, or game/ of Ren'Py; null for none. */
+    private static String home(Names names, File from, String name) {
+        for (String base : new String[]{"", names.folder("", "game")}) {
+            if (base == null) break;
+            String own = name != null ? names.folder(base, name) : null;
+            int here = shared(names, from, base);
+            if (own != null && shared(names, from, own) >= here) return own;
+            if (here > 0) return base;
+        }
+        return null;
+    }
+
+    /** How many folders of {@code from} the game has in {@code dir}. */
+    private static int shared(Names names, File from, String dir) {
+        File[] folders = from.listFiles(f -> f.isDirectory() && !AgvnFilePaste.isLink(f) && names.folder(dir, f.getName()) != null);
+        return folders != null ? folders.length : 0;
     }
 
     /** The folder of the game that has files of {@code from}; null for none. */
@@ -150,6 +171,13 @@ final class AgvnPatchPlace {
             });
             String there = names.get(name.toLowerCase(Locale.ROOT));
             return there != null ? join(dir, there) : null;
+        }
+
+        /** As {@link #actual}, for a folder. Ren'Py's translations go to game/tl, also when the game had none so far. */
+        String folder(String dir, String name) {
+            String there = actual(dir, name);
+            if (there != null) return new File(game, there).isDirectory() ? there : null;
+            return dir.equalsIgnoreCase("game") && name.equalsIgnoreCase("tl") ? join(dir, "tl") : null;
         }
 
         /** The folders in {@code dir}, but for hidden ones and links. */

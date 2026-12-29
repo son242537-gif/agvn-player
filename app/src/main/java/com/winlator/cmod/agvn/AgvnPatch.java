@@ -13,8 +13,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * A translation or patch copied into a game's folder, and taken out of it again. Each has a numbered folder in the
@@ -78,12 +80,16 @@ final class AgvnPatch {
     static AgvnPatch apply(File game, String name, AgvnPatchPlace place, AgvnUnpack.Listener listener) throws IOException {
         List<String> files = new ArrayList<>(), lines = new ArrayList<>();
         Set<String> folders = new LinkedHashSet<>();
+        Set<String> known = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        known.addAll(place.files.keySet());
         long total = 0, done = 0;
         for (Map.Entry<String, File> e : place.files.entrySet()) {
             String path = e.getKey();
             File to = target(game, path);
             if (to.isDirectory()) throw new IOException(path);
             files.add((there(to) ? REPLACED : ADDED) + path);
+            String made = compiled(path);
+            if (made != null && known.add(made)) files.add((there(target(game, made)) ? REPLACED : ADDED) + made);
             for (int i = path.indexOf('/'); i > 0; i = path.indexOf('/', i + 1))
                 if (!new File(game, path.substring(0, i)).exists()) folders.add(FOLDER + path.substring(0, i));
             total += e.getValue().length();
@@ -106,9 +112,13 @@ final class AgvnPatch {
                     return null;
                 }
                 String path = line.substring(REPLACED.length());
-                File from = place.files.get(path), to = new File(game, path);
+                File from = place.files.get(path), to = new File(game, path), old = new File(new File(dir, OLD), path);
+                if (line.startsWith(REPLACED)) move(to, old);
+                if (from == null) { // not of the patch: the game goes on with a copy of its own
+                    if (line.startsWith(REPLACED)) Files.copy(old.toPath(), to.toPath(), StandardCopyOption.COPY_ATTRIBUTES);
+                    continue;
+                }
                 long size = from.length();
-                if (line.startsWith(REPLACED)) move(to, new File(new File(dir, OLD), path));
                 move(from, to);
                 listener.onProgress(done += size, total, path);
             }
@@ -117,6 +127,16 @@ final class AgvnPatch {
             patch.undo();
             throw e;
         }
+    }
+
+    /**
+     * What Ren'Py makes of the script {@code path} when the game starts, in place of the one the game came with; null
+     * for other files. It would go on with the patch after an undo.
+     */
+    private static String compiled(String path) {
+        String name = path.toLowerCase(Locale.ROOT);
+        if (name.endsWith("_ren.py")) return path.substring(0, path.length() - 7) + ".rpyc";
+        return name.endsWith(".rpy") || name.endsWith(".rpym") ? path + "c" : null;
     }
 
     /** The game's files as they were before it. What fails can be tried again: the rest of it is still known. */
