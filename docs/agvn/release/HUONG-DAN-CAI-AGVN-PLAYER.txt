@@ -50,9 +50,9 @@ rẻ ít RAM, có khi vẫn còn mới).
   + "Thêm từ tệp nén (ZIP, RAR, 7z)": game còn là file nén. Chọn file, ứng dụng tự giải nén.
 - Nếu ứng dụng báo chưa được phép đọc bộ nhớ: bấm "Cấp quyền" → bật "Cho phép quản lý tất
   cả tệp" → quay lại.
-- Chọn game → xem thông tin → bấm "Nhập". Game hiện trong Thư viện. Bấm "Chơi".
+- Chọn game → xem thông tin → bấm "Thêm". Game hiện trong Thư viện. Bấm "Chơi".
 - Ứng dụng tự chọn cấu hình theo sức máy (Mạnh / Trung bình / Yếu).
-  Muốn đổi: bấm "Đổi mức" trước khi Nhập, hoặc Cài đặt → "Chế độ thiết bị".
+  Muốn đổi: bấm "Chi tiết" → "Đổi mức" trước khi Thêm, hoặc Cài đặt → "Chế độ thiết bị".
   Game đã thêm rồi: bấm ⋮ trên game → "Chỉnh đồ họa".
 - Lần chạy đầu một game có thể mất 30–60 giây trước khi hiện hình.
 
