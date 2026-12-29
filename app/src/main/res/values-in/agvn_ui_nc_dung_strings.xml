@@ -22,4 +22,8 @@
     <string name="agvn_nc_update_again">Coba lagi</string>
     <string name="agvn_nc_update_cut">jaringan terputus atau GitHub tidak bisa dihubungi. Bagian yang sudah diunduh disimpan, lain kali aplikasi melanjutkannya.</string>
     <string name="agvn_nc_update_no_write">aplikasi tidak bisa menulis ke penyimpanan ponsel. Periksa sisa ruang yang kosong.</string>
+    <!-- The notes of the installed version, again (agvn/AgvnReleaseNotes) -->
+    <string name="agvn_nc_update_notes">Yang baru di versi ini</string>
+    <string name="agvn_nc_update_notes_title">Yang baru di versi %1$s</string>
+    <string name="agvn_nc_update_notes_none">Belum ada catatan untuk versi ini.</string>
 </resources>

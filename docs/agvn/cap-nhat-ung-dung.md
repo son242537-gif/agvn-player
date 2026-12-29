@@ -13,6 +13,8 @@ cần bấm "Cập nhật", rồi bấm "Cập nhật" thêm một lần trên h
   - Tắt được trong Cài đặt → Cập nhật ứng dụng.
 - **Kiểm tra bằng tay:** Cài đặt → **Cập nhật ứng dụng** → **Kiểm tra cập nhật**. Luôn thấy bản mới nhất, không phải
   chờ tới lượt.
+- **Đọc lại ghi chú:** Cài đặt → Cập nhật ứng dụng → **Bản này có gì mới**. Ghi chú nằm sẵn trong APK, không cần mạng, máy cài
+  bằng tay cũng có.
 - **Chấm đỏ:** khi có bản mới, nút "Cài đặt" (thanh dưới, thanh bên khi xoay ngang, biểu tượng ở thư viện) và mục
   "Cập nhật ứng dụng" có chấm đỏ. Chấm mất khi máy đã lên bản đó.
 - **Thông báo của Android:** mỗi ngày một lần, app kiểm tra ngầm (cần mạng), kể cả khi người chơi không mở app. Có bản
@@ -175,6 +177,11 @@ Android không cài đè bản có mã thấp hơn, nên "quay về" nghĩa là 
      cùng tên đuôi `.en.txt`. Có người dịch thì thêm `.th.txt`, `.in.txt`, `.tl.txt`, `.zh.txt`. App hiện đúng tiếng khách
      đang chọn, không có thì tiếng Anh, không có nữa thì tiếng Việt. Thiếu tệp nào script vẫn đăng, chỉ nhắc khi thiếu bản
      tiếng Anh. App từ bản mã 162 trở về trước luôn hiện tiếng Việt.
+   - Bản này sửa được lỗi mà khách đã gửi nhật ký thì ghi mã nhật ký vào cuối dòng nói về lỗi đó, trong mọi tệp ghi chú,
+     ví dụ: `- Game Unity đứng ở màn tải trên máy Mali. Đã sửa lỗi của nhật ký K7M2QX, P4XD9T.` Khách có mã đó thì biết lỗi của
+     mình đã được đọc và đã sửa. Chỉ ghi mã, đừng ghi tên game hay tên khách.
+   - Ghi chú trong các tệp này cũng được gói vào APK (`app/agvn-notes.gradle`), nên viết xong rồi mới dựng. `-Notes` và
+     `-NotesFile` chỉ đổi chữ ở hộp mời cập nhật.
 2. Trong `C:\AGVN\ap`, sau khi đã `git fetch` và checkout đúng nhánh (commit phải có trên GitHub), chạy:
 
 ```powershell
@@ -376,6 +383,7 @@ từng đợt thì máy tự xét đã tới lượt mình chưa, không hỏi a
   - `AgvnUpdateDialogs`: mục Cài đặt và kiểm tra mỗi ngày;
   - `AgvnUpdateBox`: hộp tải; `AgvnUpdateEnd`: tải xong hay hỏng thì nói ở đâu;
   - `AgvnUpdateInstall`: hỏi trước khi dùng mạng di động, và mở trình cài của Android;
+  - `AgvnReleaseNotes`: ghi chú của bản đang cài;
   - `AgvnInstallBlock`: ai chặn một phiên cài đặt, đọc từ mã Android trả về;
   - `AgvnUpdateBadge` và `AgvnUpdateDot.kt`: chấm đỏ;
   - `AgvnUpdateJob`: kiểm tra ngầm mỗi ngày (JobScheduler) và thông báo.

@@ -54,6 +54,7 @@ public final class AgvnUpdateDialogs {
                 .setView(box)
                 .setPositiveButton(R.string.agvn_update_check, (d, w) -> check(activity, true))
                 .setNegativeButton(R.string.agvn_update_close, null)
+                .setNeutralButton(R.string.agvn_nc_update_notes, (d, w) -> AgvnReleaseNotes.show(activity))
                 .show();
     }
 

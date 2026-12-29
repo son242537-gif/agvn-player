@@ -331,3 +331,5 @@ apply from: "agvn-godot.gradle"
 apply from: "agvn-wine.gradle"
 // AGVN: the KiriKiri runner (libkrkr2yuri.so is checked; the Java classes it calls are in src/krkr2/java)
 apply from: "agvn-krkr2.gradle"
+// AGVN: this version's own notes, which the app shows again ("Bản này có gì mới")
+apply from: "agvn-notes.gradle"

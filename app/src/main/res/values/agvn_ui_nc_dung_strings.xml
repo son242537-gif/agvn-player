@@ -22,4 +22,8 @@
     <string name="agvn_nc_update_again">Thử lại</string>
     <string name="agvn_nc_update_cut">mạng bị đứt hoặc không tới được GitHub. Phần đã tải được giữ lại, lần sau app tải tiếp.</string>
     <string name="agvn_nc_update_no_write">app không ghi được vào bộ nhớ máy. Hãy xem máy còn trống bao nhiêu.</string>
+    <!-- The notes of the installed version, again (agvn/AgvnReleaseNotes) -->
+    <string name="agvn_nc_update_notes">Bản này có gì mới</string>
+    <string name="agvn_nc_update_notes_title">Bản %1$s có gì mới</string>
+    <string name="agvn_nc_update_notes_none">Bản này chưa có ghi chú.</string>
 </resources>

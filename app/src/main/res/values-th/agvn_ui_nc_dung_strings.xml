@@ -22,4 +22,8 @@
     <string name="agvn_nc_update_again">ลองอีกครั้ง</string>
     <string name="agvn_nc_update_cut">เน็ตหลุดหรือเข้า GitHub ไม่ได้ ส่วนที่ดาวน์โหลดแล้วยังเก็บไว้ ครั้งหน้าแอปจะดาวน์โหลดต่อ</string>
     <string name="agvn_nc_update_no_write">แอปเขียนลงพื้นที่เก็บข้อมูลของเครื่องไม่ได้ กรุณาดูว่าเครื่องเหลือพื้นที่เท่าไร</string>
+    <!-- The notes of the installed version, again (agvn/AgvnReleaseNotes) -->
+    <string name="agvn_nc_update_notes">มีอะไรใหม่</string>
+    <string name="agvn_nc_update_notes_title">มีอะไรใหม่ในเวอร์ชัน %1$s</string>
+    <string name="agvn_nc_update_notes_none">เวอร์ชันนี้ยังไม่มีบันทึกการเปลี่ยนแปลง</string>
 </resources>

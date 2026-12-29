@@ -22,4 +22,8 @@
     <string name="agvn_nc_update_again">重试</string>
     <string name="agvn_nc_update_cut">网络中断或无法连接 GitHub。已下载的部分会保留，下次应用会接着下载。</string>
     <string name="agvn_nc_update_no_write">应用无法写入手机存储。请检查剩余空间。</string>
+    <!-- The notes of the installed version, again (agvn/AgvnReleaseNotes) -->
+    <string name="agvn_nc_update_notes">本版本的新内容</string>
+    <string name="agvn_nc_update_notes_title">版本 %1$s 的新内容</string>
+    <string name="agvn_nc_update_notes_none">此版本还没有更新说明。</string>
 </resources>
