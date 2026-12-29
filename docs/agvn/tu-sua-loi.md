@@ -2932,7 +2932,8 @@ tưởng game đang tải. RAM trống thấp nhất 5,5 GB.
   liệu bắt đầu ở `8 + uint32@4`, đúng như báo cáo). Thêm:
   - trang mở bằng giao thức riêng của game (`win.loadURL('app://game/main.html')`, cả dạng `${…}://game/main.html`)
     được nhận là `main.html` trong gói;
-  - tệp có trong `resources/patch/` (cùng đường dẫn) thắng tệp trong `app.asar`.
+  - tệp có trong `resources/patch/` (cùng đường dẫn) thắng tệp trong `app.asar`, kể cả khi trang hỏi bằng
+    `fs.statSync` (cỡ và ngày của tệp đã vá) hay `fs.readdirSync` (thấy cả tệp chỉ có trong `resources/patch/`).
 - **Chưa làm:**
   - Trang nạp tài nguyên bằng URL tuyệt đối `app://…` trong mã JS sẽ không tải được, vì WebView chỉ phục vụ địa chỉ
     riêng của game. Cần nhật ký "Chạy nhẹ" của game đó để biết có cần không.
