@@ -59,6 +59,19 @@ public final class AgvnElectronGame {
         return null;
     }
 
+    /** The main script of {@code gameDir}'s Electron app; null when it cannot be read. */
+    static String mainScript(File gameDir) {
+        File resources = child(gameDir, "resources"), app = resources != null ? child(resources, "app") : null;
+        if (app != null && app.isDirectory()) {
+            String json = read(child(app, "package.json"), AgvnNwjsGame.MAX_PACKAGE);
+            return json == null ? null : read(AgvnHtmlFiles.resolve(app, "/" + AgvnElectronMain.mainOf(json)), MAX_SCRIPT);
+        }
+        File packed = resources != null ? child(resources, "app.asar") : null;
+        AgvnAsar asar = packed != null && packed.isFile() ? AgvnAsar.of(packed) : null;
+        String json = asar != null ? asar.text("package.json", AgvnNwjsGame.MAX_PACKAGE) : null;
+        return json == null ? null : asar.text(AgvnElectronMain.mainOf(json), MAX_SCRIPT);
+    }
+
     /** The page {@code gameDir} plays in "Chạy nhẹ": its Electron app's, else its NW.js one's ({@link AgvnNwjsGame}). */
     static File pageOf(File gameDir) {
         if (gameDir == null) return null;

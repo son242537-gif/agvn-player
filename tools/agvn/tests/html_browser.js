@@ -37,8 +37,8 @@ async function main() {
         fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
         fs.writeFileSync(path.join(root, name), data);
       }
-      let wrong = await run(browser, c, root, {});
-      if (!wrong && c.without && !await run(browser, c, root, { without: [c.without] })) wrong = new Error('passes without ' + c.without + ' too');
+      let wrong = await run(browser, c, root, { ...c.options });
+      if (!wrong && c.without && !await run(browser, c, root, { ...c.options, without: [c.without] })) wrong = new Error('passes without ' + c.without + ' too');
       console.log((wrong ? 'FAILED ' : 'ok ') + c.name + ' (' + (Date.now() - from) + ' ms)' + (wrong ? '\n' + wrong.stack : ''));
       if (wrong) process.exitCode = 1;
     }

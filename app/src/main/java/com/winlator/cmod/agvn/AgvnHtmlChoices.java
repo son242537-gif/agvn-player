@@ -3,6 +3,7 @@ package com.winlator.cmod.agvn;
 
 import android.app.AlertDialog;
 import android.content.SharedPreferences;
+import android.webkit.WebView;
 import android.widget.TextView;
 
 import com.winlator.cmod.R;
@@ -11,6 +12,9 @@ import com.winlator.cmod.core.FileUtils;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
 import java.util.function.Consumer;
 
 /**
@@ -22,20 +26,33 @@ import java.util.function.Consumer;
  * html-stop.js (an error that stopped it is told). For a game added from now on, and for one whose page has reported an
  * error nobody caught, from its next start. Never the stand-ins for NW.js: with a require there, one such game took
  * jQuery for a module and lost it (03/11/2026).
+ *
+ * <p>{@link #WINDOW}, a page made for a window of a PC ({@link AgvnHtmlPcWindow}): laid out in that window and shown
+ * smaller. Only for a game whose player turns it on: see {@link #WINDOW_ADDED}.
  */
 final class AgvnHtmlChoices {
     /** In the extras of a game added since these choices are there: they start turned on for it. */
     static final String EXTRA = "agvnWebPage", NEW = "1";
-    static final String LAYER = "layer";
+    static final String LAYER = "layer", WINDOW = "window";
+    /** WINDOW starts turned on for a game added from now on. Not before a phone has shown the sample page right. */
+    private static final boolean WINDOW_ADDED = false;
     private static final String FILE = "agvn_web_page";
 
     private final AgvnHtmlActivity activity;
     private final SharedPreferences kept;
     private final String host;
     private final boolean tyrano;
+    /** {@link AgvnHtmlPcWindow#of}, looked for in the background: only a page that uses it, or the menu, waits for it. */
+    private final Future<int[]> size;
+    private WebView web;
+    private float width, height;
 
-    /** {@code tyrano}: a TyranoBuilder game in a folder, which gets nothing else of html-compat.js. */
-    AgvnHtmlChoices(AgvnHtmlActivity activity, String host, boolean tyrano) {
+    /**
+     * {@code tyrano}: a TyranoBuilder game in a folder, which gets nothing else of html-compat.js; {@code page}: looks for
+     * the window of a PC its page was made for, null for a game that has none.
+     */
+    AgvnHtmlChoices(AgvnHtmlActivity activity, String host, boolean tyrano, Callable<int[]> page) {
+        size = page != null ? AgvnPlayTime.DISK.submit(page) : null;
         this.activity = activity;
         this.host = host;
         this.tyrano = tyrano;
@@ -44,7 +61,7 @@ final class AgvnHtmlChoices {
 
     private boolean on(String what) {
         String key = what + "." + host;
-        return kept.contains(key) ? kept.getBoolean(key, false) : added();
+        return kept.contains(key) ? kept.getBoolean(key, false) : (!what.equals(WINDOW) || WINDOW_ADDED) && added();
     }
 
     /** True for a game added since {@link #EXTRA}. */
@@ -59,6 +76,40 @@ final class AgvnHtmlChoices {
         String recover = FileUtils.readString(activity, "agvn/html-recover.js"), stop = FileUtils.readString(activity, "agvn/html-stop.js");
         return texts + "window.__agvnStory = true;\nwindow.__agvnText.glReloaded = "
                 + AgvnHtmlKeys.js(activity.getString(R.string.agvn_nc_page_reloaded)) + ";\n" + recover + "\n" + stop + "\n";
+    }
+
+    private int[] size() {
+        try {
+            return size != null ? size.get() : null;
+        } catch (ExecutionException | InterruptedException e) {
+            return null;
+        }
+    }
+
+    /** The script that lays the page out in its window of a PC, before every other; "" for a page that is not to be. */
+    String window(WebView web) {
+        int[] pc = size != null && on(WINDOW) ? size() : null;
+        String js = pc != null ? FileUtils.readString(activity, AgvnHtmlPcWindow.SCRIPT) : null;
+        if (js == null) return "";
+        this.web = web;
+        web.getSettings().setUseWideViewPort(true); // its scale below 1, as in Chrome
+        web.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> fit(r - l, b - t));
+        return "window.__agvnPcWindow = [" + pc[0] + ", " + pc[1] + "];\n" + js + "\n";
+    }
+
+    /** The page's place on the screen: told when it changes, but not when only the keyboard takes a part of its height. */
+    private void fit(int w, int h) {
+        if (w == width && h <= height) return;
+        width = w;
+        height = h;
+        loaded();
+    }
+
+    /** As the page has loaded: it began with the size of the whole screen. */
+    void loaded() {
+        if (web == null || width == 0) return;
+        float density = activity.getResources().getDisplayMetrics().density;
+        web.evaluateJavascript("window.__agvnFit&&__agvnFit(" + width / density + "," + height / density + ")", null);
     }
 
     /** {@code problems} with an ear for an error the game's page did not catch. */
@@ -77,7 +128,7 @@ final class AgvnHtmlChoices {
 
     /** The menu's row, or 0 when there is nothing to choose. */
     int label() {
-        return tyrano ? R.string.agvn_nc_page : 0;
+        return tyrano || size() != null ? R.string.agvn_nc_page : 0;
     }
 
     void open() {
@@ -85,6 +136,11 @@ final class AgvnHtmlChoices {
         if (tyrano) {
             names.add(activity.getString(R.string.agvn_nc_page_layer));
             keys.add(LAYER);
+        }
+        int[] pc = size();
+        if (pc != null) {
+            names.add(activity.getString(R.string.agvn_nc_page_window, pc[0], pc[1]));
+            keys.add(WINDOW);
         }
         boolean[] now = new boolean[keys.size()];
         for (int i = 0; i < now.length; i++) now[i] = on(keys.get(i));

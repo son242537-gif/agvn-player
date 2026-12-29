@@ -51,8 +51,11 @@ const frame = () => 'window.__agvnMaxFps = 60;\n' + asset('agvn/html-frame.js');
 /** What the app runs on each page once it has loaded (AgvnHtmlActivity.onPageFinished). */
 const onLoaded = () => [asset('agvn/html-keyboard.js'), frame(), constant('AgvnHtmlKeys', 'TRACK').join('')].join('\n;');
 
-/** The game whose first page is {entry} in {root}; {without}: scripts of the app left out, to see the fault they cure. */
-function game(root, { entry = 'index.html', without = [] } = {}) {
+/**
+ * The game whose first page is {entry} in {root}; {without}: scripts of the app left out, to see the fault they cure;
+ * {pcWindow}: the size of the window of a PC the page is laid out in, with AgvnHtmlChoices.WINDOW turned on.
+ */
+function game(root, { entry = 'index.html', without = [], pcWindow = null } = {}) {
   const resolve = p => (p = decode(p), (!p || p.endsWith('/')) && walk(root, p + '/index.html') || walk(root, p));
   const text = p => resolve(p) ? fs.readFileSync(resolve(p), 'utf8') : '';
   const rpg = !!(resolve('/js/rpg_core.js') || resolve('/js/rmmz_core.js'));
@@ -166,7 +169,8 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
 
   /** /__agvn/compat.js, as AgvnHtmlActivity.onCreate and AgvnHtmlNode put it together. */
   const scripts = names => names.filter(f => !without.includes(path.basename(f))).map(asset);
-  const script = () => [...scripts((rpg ? [] : ['agvn/html-store.js']).concat('agvn/html-offline.js')),
+  const script = () => [...(!pcWindow ? [] : ['window.__agvnPcWindow = ' + JSON.stringify(pcWindow) + ';', ...scripts(['agvn/html-window.js'])]),
+    ...scripts((rpg ? [] : ['agvn/html-store.js']).concat('agvn/html-offline.js')),
     ...(!story ? [] : [frame(), 'window.__agvnStory = true;', ...scripts(['agvn/html-recover.js', 'agvn/html-stop.js'])]), ...(!compat ? [] : [frame(),
     "window.__agvnExe = 'Game.exe';", node ? 'window.__agvnNwjs = true;' : '',
     ...scripts(constant('AgvnHtmlNode', 'SCRIPTS').concat('agvn/html-compat.js'))])].join('\n');

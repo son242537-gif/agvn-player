@@ -25,4 +25,5 @@
     <string name="agvn_nc_page">Halaman game</string>
     <string name="agvn_nc_page_layer">Muat ulang game saat gambarnya hilang, beri tahu saat game berhenti karena error</string>
     <string name="agvn_nc_page_reloaded">Ponsel mengambil kembali memori grafis game, jadi game dimuat ulang.</string>
+    <string name="agvn_nc_page_window">Tata halaman seperti jendela PC (%1$d × %2$d). Untuk teks yang bertumpuk atau keluar layar.</string>
 </resources>

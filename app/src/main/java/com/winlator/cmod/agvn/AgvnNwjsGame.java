@@ -104,7 +104,7 @@ final class AgvnNwjsGame {
     }
 
     /** The start of {@code f} as text (UTF-8, a byte order mark dropped), or null when it cannot be read. */
-    private static String read(File f) {
+    static String read(File f) {
         try (RandomAccessFile in = new RandomAccessFile(f, "r")) {
             byte[] buf = new byte[(int) Math.min(in.length(), MAX_PACKAGE)];
             in.readFully(buf);

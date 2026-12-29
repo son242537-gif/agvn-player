@@ -116,7 +116,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         boolean again = AgvnHtmlReload.begins(this,
                 AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED));
         if (compatJs != null && again) compatJs = "window.__agvnTextureCap = " + AgvnHtmlReload.CAP + ";\n" + compatJs;
-        choices = new AgvnHtmlChoices(this, host, !rpgMaker && !electron && new File(root, "tyrano").isDirectory());
+        choices = new AgvnHtmlChoices(this, host, !rpgMaker && !electron && new File(root, "tyrano").isDirectory(),
+                !rpgMaker && (nwjs || electron) ? () -> AgvnHtmlPcWindow.of(index, asar) : null);
         if (compatJs == null) compatJs = choices.scripts(pageTexts()); // a Tyrano game's: two of its scripts, no Node
         String frame = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-frame.js");
         if (frame != null) frameJs = "window.__agvnMaxFps = " + AgvnRefreshCap.pageFps(this) + ";\n" + frame;
@@ -154,6 +155,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         s.setAllowContentAccess(false);
         s.setTextZoom(100);
         if (asar == null && AgvnHtmlViewport.zoomsOut(index)) s.setUseWideViewPort(true); // its scale below 1, as in Chrome
+        compatJs = choices.window(webView) + compatJs;
         webView.setWebViewClient(new GameClient());
         serving = this;
         try { // a service worker's requests are answered as the page's are, not by the network
@@ -277,6 +279,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             if (!keyboardJs.isEmpty()) view.evaluateJavascript(keyboardJs, null); // the keyboard for a field a script focuses
             if (!frameJs.isEmpty()) view.evaluateJavascript(frameJs, null); // a page without html-compat.js: its frame cap
             view.evaluateJavascript(AgvnHtmlKeys.TRACK, null); // where the mouse buttons go
+            choices.loaded();
             if (tools != null && tools.cool != null && tools.cool.on()) tools.cool.loaded();
         }
 

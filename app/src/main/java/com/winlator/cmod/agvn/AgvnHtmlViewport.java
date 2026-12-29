@@ -86,15 +86,31 @@ final class AgvnHtmlViewport {
         return at < 0 ? html : (page.substring(0, at) + line + page.substring(at)).getBytes(StandardCharsets.ISO_8859_1);
     }
 
+    /** True when {@code html} says how wide it is, or how large it is shown. */
+    static boolean sized(String html) {
+        Matcher tag = TAG.matcher(html);
+        while (tag.find()) {
+            if (tag.group().startsWith("<!") || !VIEWPORT.matcher(tag.group()).find()) continue;
+            Matcher content = CONTENT.matcher(tag.group());
+            if (content.find() && SIZED.matcher(content.group(1)).find()) return true;
+        }
+        return false;
+    }
+
     private static String head(File index) {
         if (index == null || !index.isFile()) return null;
-        byte[] buf = new byte[HEAD];
         try (InputStream in = new FileInputStream(index)) {
-            int n = 0, r;
-            while (n < buf.length && (r = in.read(buf, n, buf.length - n)) > 0) n += r;
-            return new String(buf, 0, n, StandardCharsets.UTF_8);
+            return head(in);
         } catch (IOException e) {
             return null;
         }
+    }
+
+    /** The start of a page, as far as {@link #HEAD}. */
+    static String head(InputStream in) throws IOException {
+        byte[] buf = new byte[HEAD];
+        int n = 0, r;
+        while (n < buf.length && (r = in.read(buf, n, buf.length - n)) > 0) n += r;
+        return new String(buf, 0, n, StandardCharsets.UTF_8);
     }
 }

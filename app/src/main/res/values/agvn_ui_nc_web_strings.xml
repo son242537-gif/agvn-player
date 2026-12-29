@@ -25,4 +25,5 @@
     <string name="agvn_nc_page">Trang game</string>
     <string name="agvn_nc_page_layer">Tự nạp lại khi game mất hình, báo khi game dừng vì lỗi</string>
     <string name="agvn_nc_page_reloaded">Máy vừa thu hồi bộ nhớ đồ họa của game nên game được nạp lại.</string>
+    <string name="agvn_nc_page_window">Dàn trang theo cỡ cửa sổ máy tính (%1$d × %2$d). Chọn khi chữ đè lên nhau hoặc tràn ra ngoài màn hình.</string>
 </resources>

@@ -7,7 +7,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
@@ -53,11 +52,10 @@ final class AgvnHtmlThreads {
     /** Read from the game's first page at its first request, on the page's thread. */
     synchronized boolean needed() {
         if (needed != null) return needed;
-        byte[] start = new byte[AgvnHtmlViewport.HEAD];
-        int n = 0;
         try (InputStream in = asar != null ? asar.open("/" + index.getName().replace("%", "%25")) : new FileInputStream(index)) {
-            for (int r; n < start.length && (r = in.read(start, n, start.length - n)) > 0; ) n += r;
-        } catch (IOException e) { /* the page then fails by itself */ }
-        return needed = needed(new String(start, 0, n, StandardCharsets.UTF_8));
+            return needed = needed(AgvnHtmlViewport.head(in));
+        } catch (IOException e) { // the page then fails by itself
+            return needed = false;
+        }
     }
 }

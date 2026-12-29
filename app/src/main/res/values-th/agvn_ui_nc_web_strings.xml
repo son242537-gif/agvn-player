@@ -25,4 +25,5 @@
     <string name="agvn_nc_page">หน้าเกม</string>
     <string name="agvn_nc_page_layer">โหลดเกมใหม่เมื่อภาพหาย และแจ้งเมื่อเกมหยุดเพราะข้อผิดพลาด</string>
     <string name="agvn_nc_page_reloaded">เครื่องเรียกคืนหน่วยความจำกราฟิกของเกม เกมจึงถูกโหลดใหม่</string>
+    <string name="agvn_nc_page_window">จัดหน้าตามขนาดหน้าต่างบนพีซี (%1$d × %2$d) เลือกเมื่อข้อความทับกันหรือล้นจอ</string>
 </resources>
