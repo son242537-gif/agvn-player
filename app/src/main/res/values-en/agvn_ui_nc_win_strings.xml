@@ -38,6 +38,7 @@
     <string name="agvn_nc_help_ue_dx11">The game tried DirectX 12 and then closed early. Many Unreal games can also draw with DirectX 11, which is lighter for a phone. A few only have DirectX 12 and will show an error: go back to how it was then.</string>
     <string name="agvn_nc_fix_kirikiri_movie">Draw a KiriKiri game\'s movies inside the game\'s own picture</string>
     <string name="agvn_nc_help_kirikiri_movie">Movies in KiriKiri games usually play in a window on top of the game, so they may stay blank, crackle or hang when they end. This fix lets the game draw the movie in its own picture. The movie may be less smooth. Some games do not read this setting, and then nothing changes.</string>
+    <string name="agvn_nc_guarded">Note: this game has an anti-tamper layer the app can\'t run yet, so it will most likely stay on a black screen. You can still add it to try.</string>
     <string name="agvn_nc_wine_links">Environment about 400 MB smaller (experimental)</string>
     <string name="agvn_nc_no_network">Block this game\'s network (experimental)</string>
 </resources>

@@ -108,6 +108,9 @@ Cần một game DirectX đang chạy tốt.
 6. "Cho game dùng bộ nhớ theo cách dễ tính hơn": một game Windows đang chạy tốt và một game hay văng bất chợt. Báo "Game tự tắt, văng ra",
    thử tới cách đó, mở lại. `moi-truong.txt` có `WINE_HEAP_DELAY_FREE=1` và `WINE_HEAP_ZERO_MEMORY=1`. Ghi FPS và RAM ở cùng một chỗ, trước
    và sau, rồi chơi game hay văng 30 phút: còn văng không.
+7. Game có lớp bảo vệ (`gpShell.dll` cạnh file chạy): "Thêm game" có dòng "Lưu ý: game này có lớp bảo vệ…". Mở, đợi màn đen 20 giây,
+   "Thoát game": thư viện nói "Game có lớp bảo vệ mà app chưa chạy được", chỉ có "Gửi nhật ký". Rồi thử chính game đó ở môi trường
+   Proton 10 và Proton 11 (chưa ai thử): lên được hình ở bản nào thì ghi lại và gửi nhật ký, để bỏ lời báo cho bản đó.
 
 ## 4. RPG Maker MV, MZ ("Chạy nhẹ")
 

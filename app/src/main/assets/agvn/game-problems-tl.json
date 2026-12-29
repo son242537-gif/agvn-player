@@ -44,6 +44,10 @@
       "title": "Kulang ng function ang file na {1}",
       "cause": "Huminto ang game dahil may program na tumawag ng function sa {1} na wala sa bersyon ng {1} na gamit ngayon. Kung katabi ng executable ng game ang {1}, kadalasang file ito ng cheat table o mod na nagpapasa lang ng ilang function na tinatawag ng game, pero kailangan ng Wine ng iba pang function. Kapag ginamit ang {1} ng Wine, tatakbo ang game, pero hindi gagana ang cheat o mod sa file na iyon."
     },
+    "guarded": {
+      "title": "May protection layer ang game na hindi pa kayang patakbuhin ng app",
+      "cause": "Binubuksan muna ng executable ng game ang {layer}, isang protection layer laban sa pakikialam. Direkta itong tumatawag sa core ng Windows sa paraang hindi pa kayang patakbuhin ng emulator sa phone, kaya nananatiling itim ang game o nagsasara bago magpakita ng kahit ano. Hindi sira ang data ng game, at hindi makakatulong ang pagpapalit ng settings sa app. Kung may bersyon ang publisher na walang ganitong proteksyon, baka gumana iyon."
+    },
     "dotnet": {
       "title": "Kailangan ng .NET ang game",
       "cause": "Gawa sa .NET (C#) ang executable ng game, o ang program na binubuksan nito. Kailangan ng Wine ng .NET runtime (Wine Mono) para buksan ito, at wala pa nito ang bersyon ng Wine na gamit ng game. Kung launcher lang ang file na iyon at may pangunahing executable pa ng game sa folder, direktang bubuksan ng button na \"Patakbuhin ang pangunahing file ng game\" ang file na iyon, hindi na kailangan ng .NET. Kung walang ganoong button, puwede mo ring idagdag ulit ang game gamit ang pangunahing executable: \"Magdagdag ng game\" → \"Pumili ng ibang folder\", buksan ang folder ng game at i-tap ang file na iyon."

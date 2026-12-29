@@ -38,6 +38,7 @@
     <string name="agvn_nc_help_ue_dx11">Game đã thử dùng DirectX 12 rồi tắt sớm. Nhiều game Unreal vẽ được cả bằng DirectX 11, nhẹ hơn với điện thoại. Vài game chỉ có DirectX 12 thì sẽ báo lỗi: khi đó trả lại như cũ.</string>
     <string name="agvn_nc_fix_kirikiri_movie">Vẽ phim của game KiriKiri trong khung hình của game</string>
     <string name="agvn_nc_help_kirikiri_movie">Phim trong game KiriKiri thường hiện ở một cửa sổ đè lên game, nên có thể mất hình, rè tiếng hay đứng khi hết phim. Cách này cho game tự vẽ phim trong khung hình của nó. Phim có thể kém mượt hơn. Có game không đọc cài đặt này, khi đó không có gì đổi.</string>
+    <string name="agvn_nc_guarded">Lưu ý: game này có lớp bảo vệ chống can thiệp mà app chưa chạy được, nên nhiều khả năng sẽ đen màn hình khi mở. Bạn vẫn có thể thêm để thử.</string>
     <string name="agvn_nc_wine_links">Môi trường nhẹ hơn khoảng 400 MB (thử nghiệm)</string>
     <string name="agvn_nc_no_network">Chặn mạng của game (thử nghiệm)</string>
 </resources>

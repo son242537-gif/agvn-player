@@ -38,6 +38,7 @@
     <string name="agvn_nc_help_ue_dx11">游戏尝试使用 DirectX 12 后很快就关闭了。很多 Unreal 游戏也能用 DirectX 11 绘图，对手机更轻。少数游戏只有 DirectX 12，会提示错误：这时请改回原样。</string>
     <string name="agvn_nc_fix_kirikiri_movie">在游戏画面内绘制 KiriKiri 游戏的视频</string>
     <string name="agvn_nc_help_kirikiri_movie">KiriKiri 游戏的视频通常在盖住游戏的窗口里播放，可能没有画面、声音破裂，或播放结束后卡住。这个方法让游戏把视频画在自己的画面里。视频可能没那么流畅。有些游戏不读取这个设置，那就不会有任何变化。</string>
+    <string name="agvn_nc_guarded">注意：这个游戏带有应用还无法运行的防篡改保护层，打开后很可能一直黑屏。你仍然可以添加它试试。</string>
     <string name="agvn_nc_wine_links">运行环境约小 400 MB（试验功能）</string>
     <string name="agvn_nc_no_network">阻止此游戏联网（试验功能）</string>
 </resources>

@@ -265,6 +265,7 @@ public final class AgvnDoctor {
         String helper = AgvnExeMain.helperName(s); // UnityCrashHandler64.exe started, no game beside it
         ev.helperExe = helper != null;
         if (helper != null) ev.params.put("exe", helper);
+        AgvnGuarded.into(ev, s);
         ev.newMediaSource = AgvnMediaFoundation.canReadOldWay(s); // as the game is now: the bar may have switched it already
         AgvnMlangFix.evidence(ev, s, AgvnGameEnd.crashCode()); // a .NET game that ended with a crash code
         ev.exitKnown = AgvnGameEnd.known();

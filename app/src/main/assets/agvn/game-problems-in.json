@@ -44,6 +44,10 @@
       "title": "File {1} kekurangan fungsi",
       "cause": "Game berhenti karena ada program yang memanggil fungsi di {1} yang tidak ada di versi {1} yang sedang dipakai. Jika {1} ada di samping file exe game, biasanya itu file dari tabel cheat atau mod, yang hanya meneruskan beberapa fungsi yang dipanggil game, sedangkan Wine butuh fungsi lain. Dengan {1} dari Wine game bisa berjalan, tetapi cheat atau mod di file itu tidak akan jalan."
     },
+    "guarded": {
+      "title": "Game punya lapisan perlindungan yang belum bisa dijalankan aplikasi",
+      "cause": "File exe game lebih dulu membuka {layer}, lapisan perlindungan terhadap modifikasi. Lapisan ini memanggil inti Windows secara langsung dengan cara yang belum bisa dijalankan emulator di ponsel, jadi layar game tetap hitam atau game tertutup sebelum menampilkan apa pun. Data game tidak rusak, dan mengubah pengaturan di aplikasi tidak membantu. Kalau penerbit punya versi tanpa perlindungan ini, versi itu mungkin bisa berjalan."
+    },
     "dotnet": {
       "title": "Game butuh .NET",
       "cause": "File exe game, atau program yang dibukanya, ditulis dengan .NET (C#). Wine butuh runtime .NET (Wine Mono) untuk membukanya, dan versi Wine yang dipakai game belum memilikinya. Jika file itu hanya peluncur game dan folder masih berisi file exe utama game, tombol \"Jalankan file utama game\" langsung membuka file itu, tanpa .NET. Jika tidak ada tombol itu, Anda juga bisa menambahkan ulang game dengan file exe utamanya: \"Tambah game\" → \"Pilih folder lain\", buka folder game lalu ketuk file itu."

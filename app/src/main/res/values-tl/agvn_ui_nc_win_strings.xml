@@ -38,6 +38,7 @@
     <string name="agvn_nc_help_ue_dx11">Sinubukan ng game ang DirectX 12 at maaga itong nagsara. Maraming Unreal game ang kaya ring gumuhit gamit ang DirectX 11, na mas magaan sa telepono. May ilang DirectX 12 lang ang mayroon at magpapakita ng error: ibalik sa dati kapag ganoon.</string>
     <string name="agvn_nc_fix_kirikiri_movie">Iguhit ang mga video ng KiriKiri game sa loob mismo ng larawan ng game</string>
     <string name="agvn_nc_help_kirikiri_movie">Karaniwang nasa window sa ibabaw ng game ang mga video ng KiriKiri game, kaya puwedeng walang larawan, basag ang tunog, o tumigil ito pagkatapos ng video. Sa ayos na ito, ang game mismo ang guguhit ng video sa loob ng larawan nito. Puwedeng hindi gaanong makinis ang video. May mga game na hindi binabasa ang setting na ito, at walang magbabago sa mga iyon.</string>
+    <string name="agvn_nc_guarded">Paalala: may protection layer ang game na ito na hindi pa kayang patakbuhin ng app, kaya malamang na itim lang ang screen pagbukas. Puwede mo pa rin itong idagdag para subukan.</string>
     <string name="agvn_nc_wine_links">Environment na mas maliit nang mga 400 MB (sinusubukan pa)</string>
     <string name="agvn_nc_no_network">I-block ang network ng game na ito (sinusubukan pa)</string>
 </resources>
