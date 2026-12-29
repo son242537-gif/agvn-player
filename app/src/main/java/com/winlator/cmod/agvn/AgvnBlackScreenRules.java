@@ -118,14 +118,14 @@ final class AgvnBlackScreenRules {
     /**
      * A screen larger than {@code screen} to offer: the game's own size when the screen is smaller ({@link AgvnKirikiri}),
      * else the window's ({x, y, width, height}, or null) when the screen cuts it off ({@link AgvnFitMath#cutOff}; one
-     * that holds the game when Wine cut the window too, {@link AgvnGameFrame#holding}), else the next of {@link #SCREENS} when Wine refused the game's resolution. Black without one of these is a game still
-     * loading, or one whose frames do not reach the screen, and a larger screen lights neither: Legend Cleaner opened
-     * 711x400 on 854x480 while it loaded, and Support Pregnancy School stayed black full screen (1280x720) on a
-     * Mali-G615 until "Đồng bộ khung hình" and "Tắt Present Wait" were on ({@link AgvnPresentSync}, which the bar then
-     * offers a DirectX game). {@code window} is null for one that followed its screen ({@link AgvnScreenGrowth}). A
-     * KiriKiri game whose size could not be read ({@link AgvnKirikiri#UNKNOWN}) and stays black has gone full screen,
-     * so it is no smaller than the screen: it gets one larger ({@link AgvnKirikiriScreen#larger}). Null when there is
-     * none.
+     * that holds the game when Wine cut the window too, {@link AgvnGameFrame#holding}), else the next of
+     * {@link #SCREENS} when Wine refused the game's resolution. Black without one of these is a game still loading, or
+     * one whose frames do not reach the screen, and a larger screen lights neither: Legend Cleaner opened 711x400 on
+     * 854x480 while it loaded, and Support Pregnancy School stayed black full screen (1280x720) on a Mali-G615 until
+     * "Đồng bộ khung hình" and "Tắt Present Wait" were on ({@link AgvnPresentSync}, which the bar then offers a DirectX
+     * game). {@code window} is null for one that followed its screen ({@link AgvnScreenGrowth}). A KiriKiri game whose
+     * size could not be read ({@link AgvnKirikiri#UNKNOWN}) and stays black has gone full screen, so it is no smaller
+     * than the screen: it gets one larger ({@link AgvnKirikiriScreen#larger}). Null when there is none.
      */
     static String bigger(String screen, String gameSize, int[] window, boolean refused) {
         int[] now = size(screen);
