@@ -72,4 +72,6 @@
     <string name="agvn_nc_help_smc">App phải biết khi game tự đổi lệnh của nó lúc đang chạy. Cách theo dõi thường dùng đôi khi làm game tắt nhầm. Bỏ theo dõi thì nhanh, nhưng vài game sẽ chạy sai. Kiểm lại mỗi lần thì đúng, nhưng rất chậm.</string>
     <!-- an RPG Maker game on Windows without its RTP -->
     <string name="agvn_nc_help_rtp">Tải bộ hình và nhạc dùng chung mà game cần từ trang của hãng làm ra RPG Maker. Bạn đọc và đồng ý giấy phép trước, rồi app mới tải. Tải xong game tự mở lại. Chỉ cần tải một lần cho mọi game cùng loại.</string>
+    <!-- black screen: the GPU is lost -->
+    <string name="agvn_nc_black_gpu_lost_detail">Game đã chạy %1$d giây mà chưa hiện hình, vì phần vẽ hình của máy đã dừng. Trên loại máy này, phần đồ họa DirectX bản cũ hơn có thể giúp game lên hình. Bạn bỏ được trong \"Tự sửa lỗi\" nếu không đỡ.</string>
 </resources>

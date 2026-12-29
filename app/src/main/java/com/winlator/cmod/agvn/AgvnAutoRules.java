@@ -45,7 +45,7 @@ final class AgvnAutoRules {
     /** The game failed as it started: not one the player or the app stopped, nor one that still took in its data. */
     static boolean atStart(AgvnEvidence ev) {
         if (ev.stopped || ev.killedReason >= 0) return false;
-        if (ev.noStart()) return true;
+        if (ev.noStart() || AgvnGpuLost.atStart(ev)) return true;
         if (ev.endedEarly()) return ev.calmMs >= AgvnEvidence.CALM_MS || !ev.windowSeen;
         return (ev.frozeAtEnd() || ev.loadingOnly()) && !ev.stillLoading()
                 && ev.seconds - ev.frozenS < AgvnEvidence.GOOD_AFTER_S;

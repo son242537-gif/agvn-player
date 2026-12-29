@@ -48,6 +48,8 @@ public final class AgvnBlackScreen {
     private int[] window;
     /** Wine refused the game's resolution, or it showed a message box, since the start (the tail keeps 300 lines). */
     private boolean refused, box;
+    /** DXVK said that the GPU is lost ({@link AgvnGpuLost}). */
+    private boolean lost;
 
     /** A Vulkan or OpenGL frame presented into {@code window} (X server thread, every frame: kept cheap). */
     public static void onDirectFrame(Window window, Drawable frame) {
@@ -81,6 +83,12 @@ public final class AgvnBlackScreen {
         }
     }
 
+    /** The last game was black when last looked at and never showed a picture. */
+    static boolean stayedBlack() {
+        AgvnBlackScreen screen = current;
+        return screen != null && screen.rules.blackNow() && !screen.rules.shown();
+    }
+
     private void poll() {
         if (activity.isFinishing() || activity.isDestroyed()) return;
         try {
@@ -94,6 +102,7 @@ public final class AgvnBlackScreen {
             List<String> lines = AgvnWineTail.get().lines();
             refused |= AgvnBlackScreenRules.refused(lines);
             box |= AgvnBlackScreenRules.boxShown(lines);
+            lost |= AgvnGpuLost.said(lines);
             // memory that grows, data read, or files opened one after another (a Wolf RPG game's 2,000 icons): loading
             boolean loading = AgvnStillLoading.now(System.currentTimeMillis())
                     || AgvnFileLoad.loadingNow(SystemClock.uptimeMillis(), AgvnBlackScreenRules.LOADING_SAMPLE_MS);
@@ -179,6 +188,13 @@ public final class AgvnBlackScreen {
         java.util.Properties state = AgvnGoodConfig.load(activity, s);
         if (bigger != null && AgvnFailedFix.failed(state, AgvnFailedFix.screen(bigger),
                 AgvnUpdater.installedCode(activity))) bigger = null; // the app saw the game end on that screen
+        AgvnFixes.Fix older = refused ? null : AgvnGpuLost.blackFix(activity, s, state, lost);
+        if (older != null) { // nothing below brings back a GPU that is lost
+            AgvnSessionLog.event("Màn hình đen sau " + elapsedMs / 1000 + " giây, driver báo mất GPU: hỏi đổi sang DXVK "
+                    + older.to + (ask ? "" : " (không hiện thanh: game đã chọn \"Để vậy, không hỏi lại\")"));
+            if (ask) offerTrial(s, older, R.string.agvn_nc_black_gpu_lost_detail, elapsedMs / 1000);
+            return;
+        }
         AgvnFixes.Fix fex = bigger == null ? AgvnBox64Spin.blackFix(activity, s, state) : null;
         if (fex != null) { // a thread of its 32-bit code spins: the offers below go by no such sign
             AgvnSessionLog.event("Màn hình đen sau " + elapsedMs / 1000 + " giây, một luồng của game bận hết một nhân trong "
@@ -198,7 +214,7 @@ public final class AgvnBlackScreen {
         long seconds = elapsedMs / 1000;
         String frame = window != null ? window[2] + "x" + window[3] : "?";
         AgvnSessionLog.event("Màn hình đen sau " + seconds + " giây, màn hình " + screen + ", khung game " + frame
-                + (refused ? ", Wine từ chối độ phân giải game xin" : "")
+                + (refused ? ", Wine từ chối độ phân giải game xin" : "") + (lost ? ", driver báo mất GPU" : "")
                 + (bigger != null ? ": hỏi đổi sang " + bigger
                 : renpy != null ? ": hỏi cho Ren'Py vẽ bằng " + renpy.to
                 : light != null ? ": hỏi chạy bằng \"Chạy nhẹ\" (" + light.id + ")"

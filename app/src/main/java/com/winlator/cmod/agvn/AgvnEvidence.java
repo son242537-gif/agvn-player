@@ -46,6 +46,8 @@ final class AgvnEvidence {
     boolean windowSeen;
     /** The app does not see the game's frames: whether it showed anything is not known ({@link AgvnSessionTrack#unseen}). */
     boolean unseen;
+    /** Every look at the screen found black, never a picture ({@link AgvnBlackScreen#stayedBlack}). */
+    boolean stayedBlack;
     /** A Godot game started with the renderer a fix picked (AgvnFixEdits.godotSwitched). */
     boolean godotSwitched;
     /** The app stopped the game's processes during the session: the player left the app, or ⏸ (AgvnGamePause). */
@@ -134,6 +136,7 @@ final class AgvnEvidence {
             case "module-code": return crashed && AgvnEmulatorNoExec.moduleCode(lines);
             case "closed-on-start": return closedOnStart();
             case "ended": return crashed || endedByGame;
+            case "gpu-stopped": return AgvnGpuLost.stopped(this);
             case "ended-early": return endedEarly();
             case "godot-switched": return godotSwitched;
             case "changed": return changed;

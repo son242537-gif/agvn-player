@@ -269,6 +269,7 @@ public final class AgvnDoctor {
         ev.movieEndMs = AgvnMovieEnd.msBefore(AgvnSessionTrack.endMs()); // a game that ended as its movie began
         if (ev.lowRamFreeMb >= 0) ev.params.put("free", String.valueOf(ev.lowRamFreeMb));
         AgvnStartStep.into(ev, AgvnSessionTrack.desktopSeen());
+        AgvnGpuLost.into(ev, AgvnBlackScreen.stayedBlack());
         return ev;
     }
 

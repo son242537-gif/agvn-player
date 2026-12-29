@@ -78,7 +78,7 @@ final class AgvnFixes {
     static List<Fix> applicable(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Set<String> tried,
             Properties state) {
         List<Fix> fixes = new ArrayList<>();
-        for (String id : AgvnTurnipTiles.order(a, s, finding)) {
+        for (String id : AgvnGpuLost.order(a, s, finding, AgvnTurnipTiles.order(a, s, finding))) {
             if (tried.contains(id) && !ALWAYS.contains(id)) continue;
             Fix fix = make(a, s, finding, state, id);
             if (fix != null) fixes.add(fix);
@@ -146,7 +146,7 @@ final class AgvnFixes {
                 || !WINE_ONLY.contains(id) && (!id.startsWith("quality-") || AgvnHtmlGame.RUNNER_RENPY.equals(runner));
     }
 
-    private static Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Properties state, String id) {
+    static Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Properties state, String id) {
         String runner = s.getExtra(AgvnHtmlGame.EXTRA_RUNNER);
         boolean light = AgvnHtmlGame.isLight(runner);
         if (!fits(id, runner)) return null;
