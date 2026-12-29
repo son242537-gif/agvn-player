@@ -303,12 +303,12 @@
     <string name="agvn_import_update">อัปเดต</string>
     <!-- in-app folder picker for "Chọn thư mục khác" -->
     <string name="agvn_folder_title">เลือกโฟลเดอร์ที่มีเกม</string>
-    <string name="agvn_folder_hint">เปิดไปยังโฟลเดอร์ที่มีเกม (หรือโฟลเดอร์ที่มีหลายเกม) แล้วกด \"สแกนโฟลเดอร์นี้\" หรือแตะไฟล์ .exe, index.html หรือ Game.ini ของเกมเพื่อเพิ่มเกมนั้นโดยตรง</string>
+    <string name="agvn_folder_hint">เปิดไปยังโฟลเดอร์ที่มีเกม (หรือโฟลเดอร์ที่มีหลายเกม) แล้วกด \"สแกนโฟลเดอร์นี้\" หรือแตะไฟล์หลักของเกม (.exe, .html, Game.ini, .pck หรือ .xp3) เพื่อเพิ่มเกมนั้นโดยตรง</string>
     <string name="agvn_no_windows_exe">เกมนี้ไม่มีไฟล์ .exe (เวอร์ชันมือถือ) จึงเล่นได้เฉพาะในโหมดเบา รันด้วย Windows ไม่ได้</string>
     <string name="agvn_folder_drives">เลือกที่เก็บเกม</string>
     <string name="agvn_folder_up">ขึ้นไปด้านบน</string>
     <string name="agvn_folder_scan">สแกนโฟลเดอร์นี้</string>
-    <string name="agvn_folder_empty">โฟลเดอร์นี้ไม่มีโฟลเดอร์ย่อยหรือไฟล์ .exe</string>
+    <string name="agvn_folder_empty">โฟลเดอร์นี้ไม่มีโฟลเดอร์ย่อยหรือไฟล์เกม</string>
     <string name="agvn_folder_sd">การ์ด SD (%1$s)</string>
     <string name="agvn_save_import">นำเข้าเซฟ</string>
     <string name="agvn_save_export">ส่งออกเซฟ</string>

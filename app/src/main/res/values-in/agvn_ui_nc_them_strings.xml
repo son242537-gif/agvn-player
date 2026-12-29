@@ -71,4 +71,6 @@
     <string name="agvn_nc_installer_title">Ini penginstal, belum game</string>
     <string name="agvn_nc_installer_row">Penginstal, belum game</string>
     <string name="agvn_nc_installer">\"%1$s\" adalah penginstal untuk PC. Game masih ada di dalamnya, jadi belum bisa dimainkan. Ada dua cara:\n\n1. Jalankan penginstal di PC, lalu salin seluruh folder game yang sudah terpasang ke ponsel dan tambahkan ke aplikasi.\n\n2. Unduh versi game yang sudah terpasang: setelah diekstrak langsung ada folder game, bukan penginstal.</string>
+    <string name="agvn_nc_add_tap_file">Folder ini berisi file \"%1$s\", tetapi aplikasi belum yakin itu game. Jika memang game, ketuk \"Pilih folder lain\", buka folder ini, lalu ketuk file itu.</string>
+    <string name="agvn_nc_add_file_unread">Aplikasi belum bisa membuka file \"%1$s\": file terkunci, rusak, atau dari jenis yang belum bisa dibaca aplikasi. Cari versi lengkap game untuk Windows (ada file .exe), lalu ketuk file .exe untuk menambahkannya.</string>
 </resources>

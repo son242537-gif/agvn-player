@@ -96,13 +96,19 @@ public final class AgvnLibraryIndex {
         return null;
     }
 
-    /** Android path of the exe in a shortcut's Exec line ("/storage/…/Game.exe"), or null for Wine drive paths. */
+    /**
+     * Android path of the exe in a shortcut's Exec line ("/storage/…/Game.exe"), or of the page or pack that is the game
+     * ({@link AgvnFileGame}); null for Wine drive paths.
+     */
     static String unixExe(String path) {
         if (path == null) return null;
         String p = path.trim(), lower = p.toLowerCase(java.util.Locale.ROOT);
         int end = lower.lastIndexOf(".exe");
         if (end < 0) end = Math.max(lower.lastIndexOf(".bat"), lower.lastIndexOf(".msi"));
-        if (end < 0) return null;
+        if (end < 0) {
+            String file = AgvnExeRedirect.splitArgs(p.replace("\"", ""))[0];
+            return file.startsWith("/") && AgvnFileGame.is(file) ? file : null;
+        }
         p = p.substring(0, end + 4);
         if (p.startsWith("\"")) p = p.substring(1);
         return p.startsWith("/") ? p : null;

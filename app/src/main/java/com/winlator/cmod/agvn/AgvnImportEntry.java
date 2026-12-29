@@ -93,13 +93,13 @@ public final class AgvnImportEntry {
      * The row for a file picked in "Chọn thư mục khác" (slow: off the main thread). An exe: the folder's game or one of
      * its games when it is one of them, else a game of its own named after the exe; so is a .bat or .msi, which the file
      * manager offers too. index.html, Game.ini or an RPG Maker archive: the game of that folder (MV's www/ counts as the
-     * folder above it), also a phone copy without an exe.
+     * folder above it), also a phone copy without an exe; in a folder that holds none, the file itself ({@link AgvnFileGame}).
      */
     public static AgvnImportEntry forFile(Context ctx, File file) {
         AgvnLibraryIndex library = new AgvnLibraryIndex(new ContainerManager(ctx).loadShortcuts());
         boolean program = !AgvnLightGame.isGameFile(file.getName());
         File dir = program ? folderOf(file) : AgvnLightGame.folderOf(file);
-        String picked = program ? AgvnProfileSettings.relative(dir, file) : null;
+        String picked = program ? AgvnProfileSettings.relative(dir, file) : AgvnFileGame.of(dir, file);
         return build(ctx, dir, library, AgvnProfileCatalog.get(ctx), picked).get(0);
     }
 
@@ -137,6 +137,7 @@ public final class AgvnImportEntry {
         AgvnProfile p = AgvnGameImporter.profileFor(dir, catalog, new HashMap<>()); // what is wrong in it: the preview says
         boolean hasProfile = p != null;
         GameExeResolver.Engine engine = GameExeResolver.detectEngine(dir);
+        if (picked != null) engine = AgvnFileGame.engine(picked, engine);
         String title = hasProfile ? p.name.trim() : AgvnGameTitle.pretty(AgvnGameTitle.folderName(dir));
         String exe = hasProfile && p.exe != null && !p.exe.trim().isEmpty() ? p.exe.trim() : null;
         if (exe == null) exe = GameExeResolver.resolveExe(dir, engine);

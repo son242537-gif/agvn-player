@@ -88,7 +88,11 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
                 // downloads still packed: offered to be unpacked here rather than with another app
                 val packed = withContext(Dispatchers.IO) { AgvnArchiveKind.pickable(folder.list()) }
                 if (packed.isEmpty()) {
-                    Toast.makeText(activity, R.string.agvn_add_folder_nothing, Toast.LENGTH_LONG).show()
+                    // a page or a pack without its .exe is no game to the scan: the player can say it is one
+                    val file = withContext(Dispatchers.IO) { folder.list()?.sorted()?.firstOrNull { AgvnFileGame.offered(it) } }
+                    val text = if (file == null) activity.getString(R.string.agvn_add_folder_nothing)
+                    else activity.getString(R.string.agvn_nc_add_tap_file, file)
+                    Toast.makeText(activity, text, Toast.LENGTH_LONG).show()
                 } else {
                     AgvnUnpackFlow.offer(activity, packed) {
                         if (packed.size == 1) {

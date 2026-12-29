@@ -5,6 +5,7 @@ import android.content.Context;
 import android.os.Environment;
 import android.util.Log;
 
+import com.winlator.cmod.R;
 import com.winlator.cmod.SettingsFragment;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.Shortcut;
@@ -149,7 +150,9 @@ public final class AgvnGameImporter {
         String asked = variant != null ? variant : profile.chosen;
         try {
             String exe = AgvnProfileValidator.validate(profile, gameDir);
-            GameExeResolver.Engine engine = GameExeResolver.detectEngine(gameDir);
+            GameExeResolver.Engine engine = AgvnFileGame.engine(exe, GameExeResolver.detectEngine(gameDir));
+            if (AgvnFileGame.is(exe) && AgvnFileGame.light(gameDir, new File(gameDir, exe)) == null)
+                throw new AgvnProfileException("\"Chạy nhẹ\" không mở được: " + exe, R.string.agvn_nc_add_file_unread, exe);
             profile.beside = asked != null && AgvnExeChoice.beside(gameDir, engine, asked);
             return new Candidate(gameDir, profile, exe, engine, variant, wrong.keySet());
         } catch (AgvnProfileException e) {

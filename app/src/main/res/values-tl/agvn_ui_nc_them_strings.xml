@@ -71,4 +71,6 @@
     <string name="agvn_nc_installer_title">Installer ito, hindi pa ang game</string>
     <string name="agvn_nc_installer_row">Installer, hindi pa ang game</string>
     <string name="agvn_nc_installer">Installer para sa PC ang \"%1$s\". Nasa loob pa nito ang game kaya hindi pa malalaro. May dalawang paraan:\n\n1. Patakbuhin ang installer sa PC, saka kopyahin sa phone ang buong folder ng na-install na game at idagdag sa app.\n\n2. I-download ang bersyon ng game na naka-install na: pag na-extract, folder na agad ng game ang lalabas, hindi installer.</string>
+    <string name="agvn_nc_add_tap_file">May file na \"%1$s\" sa folder na ito, pero hindi sigurado ang app kung laro ito. Kung laro nga, i-tap ang \"Pumili ng ibang folder\", buksan ang folder na ito at i-tap ang file na iyon.</string>
+    <string name="agvn_nc_add_file_unread">Hindi pa mabuksan ng app ang file na \"%1$s\": naka-lock ito, sira, o uri na hindi pa nababasa ng app. Hanapin ang kumpletong bersyon ng laro para sa Windows (may .exe file), saka i-tap ang .exe para idagdag.</string>
 </resources>

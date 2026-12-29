@@ -70,6 +70,7 @@ public final class AgvnRunMode {
      * has already, null or "" for a new game.
      */
     static Light atImport(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe, String now) {
+        if (AgvnFileGame.is(exe.getName())) return AgvnFileGame.light(gameDir, exe); // a page or a pack, no program
         return keepsWindows(profile, exe, now) ? null : own(profile, engine, gameDir, exe);
     }
 

@@ -303,12 +303,12 @@
     <string name="agvn_import_update">Update</string>
     <!-- in-app folder picker for "Pick another folder" -->
     <string name="agvn_folder_title">Pick the folder with the game</string>
-    <string name="agvn_folder_hint">Open the folder that holds the game (or a folder with many games), then tap \"Scan this folder\". Or tap the game\'s .exe, index.html or Game.ini to add just that game.</string>
+    <string name="agvn_folder_hint">Open the folder that holds the game (or a folder with many games), then tap \"Scan this folder\". Or tap the game\'s main file (.exe, .html, Game.ini, .pck or .xp3) to add just that game.</string>
     <string name="agvn_no_windows_exe">This game has no .exe (phone version), so it only runs with Lite Run, not with Windows.</string>
     <string name="agvn_folder_drives">Pick where your games are</string>
     <string name="agvn_folder_up">Up</string>
     <string name="agvn_folder_scan">Scan this folder</string>
-    <string name="agvn_folder_empty">This folder has no subfolders or .exe files</string>
+    <string name="agvn_folder_empty">This folder has no subfolders or game files</string>
     <string name="agvn_folder_sd">SD card (%1$s)</string>
     <string name="agvn_save_import">Import saves</string>
     <string name="agvn_save_export">Export saves</string>

@@ -56,7 +56,8 @@ import java.io.File
 /**
  * Folder picker for "Chọn thư mục khác": storage list, then folders and the game files of the open folder. "Quét thư mục
  * này" scans the open folder. Tapping an .exe adds that very exe (any game, even one the scan does not pick); tapping
- * index.html, Game.ini or an RPG Maker archive adds the game of that folder, also a phone copy without an .exe.
+ * index.html, Game.ini or an RPG Maker archive adds the game of that folder, also a phone copy without an .exe; a page or
+ * a pack in a folder that holds no game is one by itself ([AgvnFileGame]).
  * With [archives] it is the picker of "Thêm từ tệp nén": it opens at [start] and lists downloaded archives instead, one
  * row per split archive ([AgvnArchiveKind.pickable]); there is nothing to scan.
  */

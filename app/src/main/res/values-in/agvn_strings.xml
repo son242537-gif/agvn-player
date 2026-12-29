@@ -303,12 +303,12 @@
     <string name="agvn_import_update">Perbarui</string>
     <!-- in-app folder picker for "Chọn thư mục khác" (Pilih folder lain) -->
     <string name="agvn_folder_title">Pilih folder berisi game</string>
-    <string name="agvn_folder_hint">Buka folder yang berisi game (atau folder berisi banyak game) lalu ketuk \"Pindai folder ini\". Atau ketuk file .exe, index.html, atau Game.ini dari game untuk menambahkan game itu saja.</string>
+    <string name="agvn_folder_hint">Buka folder yang berisi game (atau folder berisi banyak game) lalu ketuk \"Pindai folder ini\". Atau ketuk file utama game (.exe, .html, Game.ini, .pck, atau .xp3) untuk menambahkan game itu saja.</string>
     <string name="agvn_no_windows_exe">Game ini tidak punya file .exe (versi ponsel), jadi hanya bisa dijalankan dengan Mode Ringan, tidak dengan Windows.</string>
     <string name="agvn_folder_drives">Pilih lokasi game</string>
     <string name="agvn_folder_up">Naik</string>
     <string name="agvn_folder_scan">Pindai folder ini</string>
-    <string name="agvn_folder_empty">Folder ini tidak berisi subfolder atau file .exe</string>
+    <string name="agvn_folder_empty">Folder ini tidak berisi subfolder atau file game</string>
     <string name="agvn_folder_sd">Kartu SD (%1$s)</string>
     <string name="agvn_save_import">Impor save</string>
     <string name="agvn_save_export">Ekspor save</string>

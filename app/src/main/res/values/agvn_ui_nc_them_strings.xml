@@ -71,4 +71,6 @@
     <string name="agvn_nc_installer_title">Đây là bộ cài, chưa phải game</string>
     <string name="agvn_nc_installer_row">Bộ cài, chưa phải game</string>
     <string name="agvn_nc_installer">\"%1$s\" là bộ cài dành cho máy tính. Game còn nằm trong đó nên chưa chơi được. Có hai cách:\n\n1. Chạy bộ cài trên máy tính, rồi chép cả thư mục game đã cài sang điện thoại và thêm vào app.\n\n2. Tải bản đã cài sẵn của game: giải nén ra là có ngay thư mục game, không phải bộ cài.</string>
+    <string name="agvn_nc_add_tap_file">Trong thư mục này có tệp \"%1$s\" nhưng app chưa chắc đó là game. Nếu đúng, hãy bấm \"Chọn thư mục khác\", mở thư mục này rồi chạm vào tệp đó.</string>
+    <string name="agvn_nc_add_file_unread">App chưa mở được tệp \"%1$s\": tệp bị khóa, bị hỏng, hoặc thuộc loại app chưa đọc được. Hãy tìm bản game đầy đủ cho Windows (có tệp .exe) rồi chạm vào tệp .exe để thêm.</string>
 </resources>

@@ -303,12 +303,12 @@
     <string name="agvn_import_update">更新</string>
     <!-- in-app folder picker for "Chọn thư mục khác" -->
     <string name="agvn_folder_title">选择游戏所在文件夹</string>
-    <string name="agvn_folder_hint">打开游戏所在的文件夹（或存放多个游戏的文件夹），然后点“扫描此文件夹”。也可以点游戏的 .exe、index.html 或 Game.ini 文件，只添加这个游戏。</string>
+    <string name="agvn_folder_hint">打开游戏所在的文件夹（或存放多个游戏的文件夹），然后点“扫描此文件夹”。也可以点游戏的主文件（.exe、.html、Game.ini、.pck 或 .xp3），只添加这个游戏。</string>
     <string name="agvn_no_windows_exe">这个游戏没有 .exe 文件（手机版），所以只能用轻量运行，无法用 Windows 运行。</string>
     <string name="agvn_folder_drives">选择游戏存放位置</string>
     <string name="agvn_folder_up">上一级</string>
     <string name="agvn_folder_scan">扫描此文件夹</string>
-    <string name="agvn_folder_empty">这个文件夹中没有子文件夹或 .exe 文件</string>
+    <string name="agvn_folder_empty">这个文件夹中没有子文件夹或游戏文件</string>
     <string name="agvn_folder_sd">存储卡（%1$s）</string>
     <string name="agvn_save_import">导入存档</string>
     <string name="agvn_save_export">导出存档</string>

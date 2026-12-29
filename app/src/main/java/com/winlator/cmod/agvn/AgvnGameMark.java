@@ -60,7 +60,8 @@ final class AgvnGameMark {
         if (!program) return Match.OTHER;
         // no file of data in either: the program tells, unless many games have one of that name
         String name = exe.substring(exe.lastIndexOf('/') + 1).toLowerCase(Locale.ROOT);
-        return was.equals(now) && !AgvnProfileCatalog.GENERIC.contains(name) ? Match.SAME : Match.UNSURE;
+        boolean common = AgvnProfileCatalog.GENERIC.contains(name) || AgvnFileGame.unnamed(name);
+        return was.equals(now) && !common ? Match.SAME : Match.UNSURE;
     }
 
     /** In the folder, those in it, and those in its www and Data, where RPG Maker MV and Wolf RPG keep theirs. */

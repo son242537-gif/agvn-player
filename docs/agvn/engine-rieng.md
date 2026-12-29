@@ -297,7 +297,8 @@ Anh Sơn chốt ngày 02/10/2026:
     trước bản này vẫn chạy Windows; nhập lại (Cập nhật) để chuyển.
   - **Bản cho điện thoại (không có `.exe`, kiểu gói JoiPlay):** quét tự động và "Chọn thư mục khác" đều nhận được game
     RPG Maker XP/VX/VX Ace, MV/MZ, Tyrano và Ren'Py 8 không có `.exe`. Trong "Chọn thư mục khác", chạm vào
-    `index.html`, `Game.ini` hoặc file `.rgss*a` để thêm đúng game đó. Những game này chỉ chạy bằng Chạy nhẹ, nên menu
+    `index.html`, `Game.ini` hoặc file `.rgss*a` để thêm đúng game đó; trang lẻ, `.pck` và `.xp3` không kèm `.exe` cũng
+    thêm được (`AgvnFileGame`, xem [`tu-sua-loi.md`](./tu-sua-loi.md)). Những game này chỉ chạy bằng Chạy nhẹ, nên menu
     và hộp thoại lỗi không có mục "Chạy bằng Windows".
   - **Quét sâu hơn:** gốc bộ nhớ quét 3 tầng (`RPG/Việt hoá/Game`), AGVN, Download, Games và thư mục tự chọn 4 tầng.
   - **Máy yếu và trung bình:** bật bỏ khung hình (`frameSkip`): khi máy chậm hơn trọn một khung hình, mkxp-z bỏ vẽ khung

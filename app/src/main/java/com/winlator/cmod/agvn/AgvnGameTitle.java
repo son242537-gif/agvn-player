@@ -63,10 +63,11 @@ public final class AgvnGameTitle {
 
     /**
      * The name of the game {@code exe} starts in {@code dir}, titled {@code name}, when it is not the folder's own game:
-     * "Collection - game2", but the exe's alone in a folder like Download, which is no game's.
+     * "Collection - game2", but the exe's alone in a folder like Download, which is no game's. Not after an index.html or
+     * a data.xp3, which says nothing of the game.
      */
     static String ofExe(File dir, String name, String exe) {
-        if (!AgvnNoMedia.shared(dir)) return AgvnProfile.variantName(name, exe);
+        if (!AgvnNoMedia.shared(dir)) return AgvnFileGame.unnamed(exe) ? name : AgvnProfile.variantName(name, exe);
         String file = exe.substring(exe.lastIndexOf('/') + 1);
         int dot = file.lastIndexOf('.');
         return pretty(dot > 0 ? file.substring(0, dot) : file);

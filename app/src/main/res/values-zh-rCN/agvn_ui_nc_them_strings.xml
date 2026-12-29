@@ -71,4 +71,6 @@
     <string name="agvn_nc_installer_title">这是安装程序，还不是游戏</string>
     <string name="agvn_nc_installer_row">安装程序，还不是游戏</string>
     <string name="agvn_nc_installer">“%1$s”是电脑用的安装程序。游戏还打包在里面，所以现在不能玩。有两种办法：\n\n1. 在电脑上运行安装程序，然后把安装好的整个游戏文件夹复制到手机，再添加到应用。\n\n2. 下载已经安装好的游戏版本：解压后直接就是游戏文件夹，而不是安装程序。</string>
+    <string name="agvn_nc_add_tap_file">这个文件夹里有文件“%1$s”，但应用不确定它是不是游戏。如果是，请点“选择其他文件夹”，打开这个文件夹，再点该文件。</string>
+    <string name="agvn_nc_add_file_unread">应用暂时打不开文件“%1$s”：文件已加密、已损坏，或属于应用还读不了的类型。请找到完整的 Windows 版游戏（带 .exe 文件），再点 .exe 文件添加。</string>
 </resources>

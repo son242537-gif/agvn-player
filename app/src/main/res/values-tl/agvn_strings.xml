@@ -298,12 +298,12 @@
     <string name="agvn_add_folder_nothing">Walang nakitang game sa folder na ito</string>
     <string name="agvn_import_update">I-update</string>
     <string name="agvn_folder_title">Piliin ang folder na may game</string>
-    <string name="agvn_folder_hint">Pumunta sa folder ng game (o folder na may maraming game) at pindutin ang \"I-scan ang folder na ito\". O i-tap ang .exe file, index.html o Game.ini ng game para idagdag mismo ang game na iyon.</string>
+    <string name="agvn_folder_hint">Pumunta sa folder ng game (o folder na may maraming game) at pindutin ang \"I-scan ang folder na ito\". O i-tap ang pangunahing file ng game (.exe, .html, Game.ini, .pck o .xp3) para idagdag mismo ang game na iyon.</string>
     <string name="agvn_no_windows_exe">Walang .exe file ang game na ito (bersyon para sa phone), kaya sa Magaang Takbo lang ito tatakbo, hindi sa Windows.</string>
     <string name="agvn_folder_drives">Piliin kung saan nakalagay ang game</string>
     <string name="agvn_folder_up">Umakyat</string>
     <string name="agvn_folder_scan">I-scan ang folder na ito</string>
-    <string name="agvn_folder_empty">Walang subfolder o .exe file sa folder na ito</string>
+    <string name="agvn_folder_empty">Walang subfolder o file ng game sa folder na ito</string>
     <string name="agvn_folder_sd">SD card (%1$s)</string>
     <string name="agvn_save_import">I-import ang save</string>
     <string name="agvn_save_export">I-export ang save</string>

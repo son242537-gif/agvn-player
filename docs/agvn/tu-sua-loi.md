@@ -3240,7 +3240,11 @@ Báo cáo ngày 03/11/2026 (POCO F8 Pro, app 0.1.74).
     - Game được thêm với exe giữ chỗ `Game.exe`, không bao giờ chạy, và không có "Chạy bằng Windows".
     - "Thêm game" tìm thấy thư mục này dù không có hồ sơ (`AgvnGameScanner.isGameDir`).
     - Danh sách ghi loại "HTML" (`AgvnImportEntry.engineLabel`).
-  - Thư mục chỉ có `index.html` (không có `package.json`) vẫn không phải game, như trước.
+  - Thư mục chỉ có `index.html` (không có `package.json`): quét tự động vẫn không coi là game, vì có thể chỉ là một trang
+    hướng dẫn. Từ 29/12/2026, người chơi tự chạm vào tệp trong "Chọn thư mục khác" thì thêm được: trang `.html` (truyện
+    Twine tên gì cũng được), gói Godot `.pck`, `.xp3` của KiriKiri không kèm `.exe` (`AgvnFileGame`). Mục trong thư viện
+    mở đúng tệp đó và chỉ có "Chạy nhẹ"; tệp bị khoá hay loại app chưa đọc được thì app nói rõ và không thêm. Thư mục có
+    game thì chạm vào `index.html`, `.pck`, `.xp3` vẫn là game của thư mục đó, trừ thư mục chung như Download.
   - Người báo lỗi đang vá tạm phía game bằng một file `Game.exe` giữ chỗ cộng `"exe": "Game.exe"`. Cách đó vẫn chạy,
     nhưng từ bản này không cần nữa.
 - **Tên game có ký tự không đặt được trong tên file:**
