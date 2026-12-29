@@ -16,7 +16,8 @@ import java.util.Set;
  * after the fix is put on: the player picks another DirectX or driver in "Cấu hình", or a screen that read the game
  * before saves over it (AgvnShortcutReload). A start without the fix tells nothing about it, so the fix is neither
  * asked about nor counted as tried: Support Pregnancy School ran DXVK while "Dùng WineD3D" was asked about (Galaxy
- * M34, 09/10/2026). The fixes that set one switch are checked; the others count as on.
+ * M34, 09/10/2026). The fixes that set one switch are checked, and every fix by what runs the game ({@link #onEngine});
+ * the others count as on.
  */
 final class AgvnRepairCheck {
     private AgvnRepairCheck() {}
@@ -54,10 +55,12 @@ final class AgvnRepairCheck {
 
     /**
      * True when settings {@code ran} have fix {@code id} set to {@code to} ("" when not known: a trial begun before
-     * 0.1.34). A setting the game does not have of its own is its environment's ({@code env...}).
+     * 0.1.34). A setting the game does not have of its own is its environment's ({@code env...}); a Windows session's
+     * settings name no runner.
      */
     static boolean on(String id, String to, Map<String, String> ran, String envDx, String envDxConfig,
             String envDriver) {
+        if (!onEngine(id, to, value(ran, AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_WINE))) return false;
         String dx = value(ran, "dxwrapper", envDx);
         switch (id) {
             case "wined3d":
@@ -75,6 +78,31 @@ final class AgvnRepairCheck {
             }
             default:
                 return true;
+        }
+    }
+
+    /**
+     * Pure: {@code runner} runs the game, and fix {@code id} is one for it. "Chạy nhẹ" has an engine of its own for each
+     * kind of game: a fix that puts the game on one ({@code to}) is on with that one alone, a fix of one engine only
+     * there, and Wine's settings and "Chạy bằng Windows" only on Windows. "Cách chạy" moves the game while a fix is on
+     * trial, and a "Chạy nhẹ" that could not start leaves it to Windows: each of these fixes was then asked about, and
+     * counted, as if the game had run with it.
+     */
+    static boolean onEngine(String id, String to, String runner) {
+        switch (id) {
+            case "page-light": // its target is the page, not the engine
+                return AgvnHtmlGame.RUNNER_HTML.equals(runner);
+            case "rgss-frameskip":
+                return AgvnHtmlGame.RUNNER_RGSS.equals(runner);
+            case "godot-light-renderer":
+                return AgvnHtmlGame.RUNNER_GODOT.equals(runner);
+            case AgvnRenpyVolume.FIX:
+                return AgvnHtmlGame.RUNNER_RENPY.equals(runner);
+            case "run-windows":
+                return !AgvnHtmlGame.isLight(runner);
+            default:
+                return AgvnFixes.TO_LIGHT.contains(id) ? to.isEmpty() ? AgvnHtmlGame.isLight(runner) : to.equals(runner)
+                        : AgvnFixes.fits(id, runner);
         }
     }
 

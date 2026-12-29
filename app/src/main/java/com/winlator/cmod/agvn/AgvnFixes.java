@@ -40,7 +40,7 @@ final class AgvnFixes {
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
             AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX);
     /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
-    private static final List<String> TO_LIGHT = Arrays.asList(
+    static final List<String> TO_LIGHT = Arrays.asList(
             "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);
     static final String SYSTEM = "System";
 
@@ -133,10 +133,16 @@ final class AgvnFixes {
         return null;
     }
 
+    /** Pure: fix {@code id} can change a game that runs with {@code runner}: "Chạy nhẹ" reads no setting of Wine's. */
+    static boolean fits(String id, String runner) {
+        return !AgvnHtmlGame.isLight(runner)
+                || !WINE_ONLY.contains(id) && (!id.startsWith("quality-") || AgvnHtmlGame.RUNNER_RENPY.equals(runner));
+    }
+
     private static Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Properties state, String id) {
         String runner = s.getExtra(AgvnHtmlGame.EXTRA_RUNNER);
         boolean light = AgvnHtmlGame.isLight(runner);
-        if (light && (WINE_ONLY.contains(id) || id.startsWith("quality-") && !AgvnHtmlGame.RUNNER_RENPY.equals(runner))) return null;
+        if (!fits(id, runner)) return null;
         if (TO_LIGHT.contains(id) && (light || AgvnRunMode.saysWindows(AgvnRenpyWine.profile(s)))) return null;
         if (TO_LIGHT.contains(id) && AgvnRunMode.lightFailed(a, s)) return null; // it left there over an error
         switch (id) {

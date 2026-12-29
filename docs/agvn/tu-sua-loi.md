@@ -330,6 +330,10 @@ vuốt tắt) bị ghi đè khi bấm tim, chỉnh "Cấu hình", hay bấm "Ch�
   hỏi về cách đó và không tính là đã thử. `su-kien.txt` có "Tự sửa lỗi: game chạy không có …", và thanh "Chưa thử được:
   …" mời thử cách còn lại đầu tiên (thường chính là cách đó). Ở thư viện, bấm "Tự sửa lỗi" thì app báo như vậy rồi
   hiện lại danh sách cách còn lại.
+- Từ 29/12/2026 app cũng xem game chạy bằng gì (`AgvnRepairCheck.onEngine`). Mỗi cách "Chạy nhẹ" chỉ tính là có bật khi
+  game chạy đúng engine của cách đó (RPG Maker XP/VX, RPG Maker 2000/2003, Ren'Py, Godot, trang web); "Chạy bằng bản
+  Windows" và mọi cách đổi cài đặt của Wine chỉ khi game chạy Windows. Trước đó mọi cách này đều được trả lời là có bật,
+  nên người chơi đổi "Cách chạy" giữa lúc thử vẫn bị hỏi "Còn lỗi không?" về một engine mà game không chạy.
 
 Cách đang thử mà game tự tắt (hay crash) trước một phút thì app không chờ hỏi nữa (bản 0.1.45, `AgvnRepairEnd`). Thanh
 chỉ hỏi sau 45 giây chơi, nên trước đây một cách làm game tắt sớm hơn thì không bao giờ được hỏi và cứ ở lại trên game:

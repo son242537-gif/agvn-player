@@ -123,6 +123,13 @@ public class AgvnRepairTest {
         assertTrue(state.isEmpty());
     }
 
+    /** Whether a game that ran with {@code runner} (null: a Windows session) had fix {@code id} on. */
+    private static boolean ran(String id, String to, String runner) {
+        Map<String, String> ran = new LinkedHashMap<>();
+        if (runner != null) ran.put(AgvnHtmlGame.EXTRA_RUNNER, runner);
+        return AgvnRepairCheck.on(id, to, ran, "dxvk", "version=1.10.3", "version=");
+    }
+
     @Test
     public void aFixTheGameDidNotStartWithIsNotCounted() {
         // Support Pregnancy School, Galaxy M34, 09/10/2026: "Dùng WineD3D" on trial, the game started with DXVK
@@ -152,6 +159,23 @@ public class AgvnRepairTest {
         assertFalse(AgvnRepairCheck.on("driver-other", AgvnFixes.SYSTEM, turnip, dx, dxConfig, driver));
         assertTrue(AgvnRepairCheck.on("driver-other", "turnip26.2.0", turnip, dx, dxConfig, driver));
         assertTrue("the others count as on", AgvnRepairCheck.on("reset", "", before, dx, dxConfig, driver));
+
+        // "Chạy nhẹ": each fix with the engine it is for; a Windows session's settings name none
+        assertFalse("the game ran on Windows", ran("rgss-light", "rgss", null));
+        assertFalse(ran("rgss-light", "rgss", "wine"));
+        assertTrue(ran("rgss-light", "rgss", "rgss"));
+        assertFalse("another engine", ran("rgss-light", "rgss", "easyrpg"));
+        assertTrue(ran("easyrpg-light", "easyrpg", "easyrpg"));
+        assertTrue(ran(AgvnRenpyWine.LIGHT, "renpy", "renpy"));
+        assertFalse(ran("godot-light", "godot", "renpy"));
+        assertTrue("its target is the page", ran("page-light", "/sdcard/G/www/index.html", "html"));
+        assertFalse(ran("page-light", "/sdcard/G/www/index.html", null));
+        assertTrue(ran("run-windows", "wine", null) && ran("run-windows", "wine", "wine"));
+        assertFalse(ran("run-windows", "wine", "html"));
+        assertTrue(ran("rgss-frameskip", "1", "rgss") && ran("godot-light-renderer", "gl", "godot"));
+        assertFalse(ran("rgss-frameskip", "1", null) || ran("godot-light-renderer", "gl", null));
+        assertFalse("no engine of \"Chạy nhẹ\" reads a setting of Wine's", ran("audio-other", "alsa", "rgss"));
+        assertTrue(ran("audio-other", "alsa", null) && ran("quality-down", "LOW", "renpy"));
 
         // let go: no fix on trial, that one not counted as tried; the report goes on from the same settings before
         Properties state = new Properties();
