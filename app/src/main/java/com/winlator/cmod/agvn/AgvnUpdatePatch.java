@@ -66,8 +66,8 @@ final class AgvnUpdatePatch {
 
     /**
      * Downloads the patch and makes {@code apk} whole with it. When the patch does not do, it says so to {@code steps}
-     * and leaves {@code apk} as it was. Throws when the player stopped it, and without a network or room, which the
-     * whole APK would lack too.
+     * and leaves {@code apk} as it was. Throws when the player stopped it, without a network or room, which the
+     * whole APK would lack too, and when the host has a fault of the moment.
      */
     static void build(File installed, AgvnUpdateInfo.Patch patch, AgvnUpdateInfo info, File apk, AgvnUpdateFetch fetch,
             Steps steps) throws IOException {
@@ -79,6 +79,8 @@ final class AgvnUpdatePatch {
                 throw new AgvnPartFetch.Refused(0);
             }
         } catch (AgvnPartFetch.Refused e) {
+            // the host is busy or out of order for now: that says nothing against the patch, and the player may try again
+            if (e.status == 429 || e.status >= 500) throw e;
             failed = info.versionCode;
             steps.wholeInstead(e);
             return;

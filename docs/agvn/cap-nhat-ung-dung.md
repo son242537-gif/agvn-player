@@ -122,7 +122,8 @@ Hai bản liền nhau giống nhau gần hết: bộ hệ thống, Proton, engin
   lần. Đăng xong, script giữ APK vừa đăng ở đó và bỏ những bản không dùng nữa. `-DryRun` cũng làm tệp vá.
 - **Không làm được thì không sao:** script nhắc, vẫn đăng, máy ở bản đó tải trọn gói. Tệp vá nặng quá nửa APK cũng bỏ.
 - **Trên máy** (`AgvnUpdatePatch`): đúng mã, đúng cỡ APK đang cài và còn đủ chỗ mới dùng tệp vá. APK ghép xong phải đúng
-  SHA-256 ghi trong `agvn-update.txt`, nếu không thì bỏ và tải trọn gói. Chỗ trống cần lúc cập nhật vẫn khoảng hai lần cỡ APK.
+  SHA-256 ghi trong `agvn-update.txt`, nếu không thì bỏ và tải trọn gói. GitHub bận hay lỗi tạm thời (429, 5xx) thì app báo,
+  "Thử lại" vẫn tải tệp vá. Chỗ trống cần lúc cập nhật vẫn khoảng hai lần cỡ APK.
 - **Từ bản nào:** app mang mã 162 trở về trước không biết tệp vá. Bản đầu tiên có tính năng này vẫn phải tải trọn, từ bản kế
   tiếp mới nhẹ.
 - **Đổi gói nền** (imagefs, Proton) hay một engine thì tệp vá lớn thêm bằng cỡ gói đó.

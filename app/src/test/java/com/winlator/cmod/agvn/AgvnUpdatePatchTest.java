@@ -1,6 +1,11 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import static com.winlator.cmod.agvn.AgvnPatchSample.INSTALLED;
+import static com.winlator.cmod.agvn.AgvnPatchSample.NEW_SHA;
+import static com.winlator.cmod.agvn.AgvnPatchSample.NEW_SIZE;
+import static com.winlator.cmod.agvn.AgvnPatchSample.PATCH;
+
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -18,27 +23,11 @@ import org.junit.rules.TemporaryFolder;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.util.Base64;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 
-/** The APK of an update made of the installed one and a patch, with a patch tools/agvn/ban-va.py made of two small zips. */
+/** The APK of an update made of the installed one and a patch, from {@link AgvnPatchSample}. */
 public class AgvnUpdatePatchTest {
-    private static final byte[] INSTALLED = Base64.getDecoder().decode(""
-            + "UEsDBBQAAAAAAAAAnV3LUhAoHgAAAB4AAAALAAAAY2xhc3Nlcy5kZXhtYSBjdSBtYSBjdSBtYSBjdSBtYSBjdSBtYSBjdSBQSwME"
-            + "FAAAAAAAAACdXRuHp6ksAQAALAEAAAgAAABsaWIvYS5zbwAAAAAAAAEBAgIDAwQFBgcICQoLDA0PEBITFRYYGhweICIkJigqLS8y"
-            + "NDc5PD9CRUhLTlFUV1teYmVpbHB0eHyAhIiMkJSZnaKmq6+0ub7DyM3S19zh5+zy9/0CCA4UGiAmLDI4PkVLUlhfZWxzeoGIj5ad"
-            + "pKuzusLJ0djg6PD4AAgQGCAoMTlCSlNbZG12f4iRmqOstb/I0tvl7vgCDBYgKjQ+SFJdZ3J8h5Gcp7K9yNPe6fT/CxYiLTlEUFxo"
-            + "dICMmKSwvMnV4u77BxQhLjtIVWJvfImXpLK/zdro9gQSIC48SlhmdYOSoK+9zNvq+QgXJjVEU2NygpGhsMDQ4PAAECAwQFBhcYKS"
-            + "o7PE1eb3CBkqO0xdb4CSo7XG2Or8DiAyRFZoeo2fssTX6VBLAQIUABQAAAAAAAAAnV3LUhAoHgAAAB4AAAALAAAAAAAAAAAAAACA"
-            + "AQAAAABjbGFzc2VzLmRleFBLAQIUABQAAAAAAAAAnV0bh6epLAEAACwBAAAIAAAAAAAAAAAAAACAAUcAAABsaWIvYS5zb1BLBQYA"
-            + "AAAAAgACAG8AAACZAQAAAgBjdQ==");
-    private static final byte[] PATCH = Base64.getDecoder().decode(""
-            + "QUdWTlZBMQr9N3pYWgAABObWtEYCACEBFgAAAHQv5aPgAQIAgF0AAIA9uCtKJJvs6GYnSsY+a7HIVvcng93i+UF09F7svjzJVDjv"
-            + "vJCRv9OBPFxaKXuNg7DyYmF6uB+vQY7C1dYORL22L/jRFxqe1Jy5l0BEE+NxQy7lIEOxUjxmXyJTD7uhjIx9UweA9Iqh3whANdWR"
-            + "Q+wwcaCD8dLZgktMQ+l7YwAAu7kO8DQb4zEAAZwBgwIAAO7m+WixxGf7AgAAAAAEWVo=");
-    private static final int NEW_SIZE = 570;
-    private static final String NEW_SHA = "9440a2f28728bdcbea588676eb1a7eff68ba7a323c6260a55a0e46cbbd5b2d55";
     /** Another one for each test: the app remembers a version whose patch did not do. */
     private static int code = 100;
 
@@ -50,7 +39,7 @@ public class AgvnUpdatePatchTest {
     private AgvnUpdateInfo info;
     private AgvnUpdateInfo.Patch patch;
     private File installed, apk;
-    private String said = "";
+    private AgvnPatchSample.Player player;
     private long waitBefore, patienceBefore, lookBefore;
 
     @Before
@@ -81,26 +70,9 @@ public class AgvnUpdatePatchTest {
         host.close();
     }
 
-    /** Runs it; {@link #said} is what the player would see. */
     private void build() throws IOException {
-        said = "";
-        AgvnUpdatePatch.build(installed, patch, info, apk, fetch, new AgvnUpdatePatch.Steps() {
-            @Override
-            public void at(long have, long size) {
-                if (!said.endsWith("d")) said += "d";
-            }
-
-            @Override
-            public void building(long done, long size) {
-                assertEquals(NEW_SIZE, size);
-                if (!said.endsWith("b")) said += "b";
-            }
-
-            @Override
-            public void wholeInstead(IOException why) {
-                said += "w";
-            }
-        });
+        player = new AgvnPatchSample.Player();
+        AgvnUpdatePatch.build(installed, patch, info, apk, fetch, player);
         assertFalse("the half-made APK takes no room", AgvnUpdatePatch.built(apk).exists());
     }
 
@@ -115,7 +87,7 @@ public class AgvnUpdatePatchTest {
         host.cutAfter = 90;
         host.cuts = 1;
         build();
-        assertEquals("db", said);
+        assertEquals("db", player.saw);
         assertEquals("it goes on after a break", "[GET /ban-va-tu-ma-4.bin, GET /ban-va-tu-ma-4.bin Range=bytes=90-]",
                 host.asked.toString());
         assertEquals(NEW_SIZE, apk.length());
@@ -144,7 +116,7 @@ public class AgvnUpdatePatchTest {
         Files.write(installed.toPath(), other);
         Files.write(apk.toPath(), new byte[100]);
         build();
-        assertEquals("dbw", said);
+        assertEquals("dbw", player.saw);
         assertArrayEquals(new byte[100], Files.readAllBytes(apk.toPath()));
         assertNull("not tried again", choice(4));
     }
@@ -153,13 +125,32 @@ public class AgvnUpdatePatchTest {
     public void aPatchThatIsNotThereOrDamagedLeadsToTheWholeApk() throws Exception {
         host.refuse = 404;
         build();
-        assertEquals("w", said);
+        assertEquals("w", player.saw);
         host.refuse = 0;
         host.file[150] ^= 1;
         build();
-        assertEquals("dw", said);
+        assertEquals("dw", player.saw);
         assertFalse(AgvnUpdatePatch.file(apk).exists());
         assertFalse(apk.exists());
+    }
+
+    /** The host has a fault of the moment: no word against the patch, which "Thử lại" asks for again. */
+    @Test
+    public void aBusyHostIsNoReasonForTheWholeApk() throws Exception {
+        for (int status : new int[]{429, 500, 503}) {
+            host.refuse = status;
+            try {
+                build();
+                fail();
+            } catch (AgvnPartFetch.Refused e) {
+                assertEquals(status, e.status);
+            }
+            assertEquals("", player.saw);
+            assertNotNull(choice(4));
+        }
+        host.refuse = 0;
+        build();
+        assertEquals("db", player.saw);
     }
 
     /** Without a network the whole APK would not come either: the player is told, and what came of the patch stays. */
@@ -174,7 +165,7 @@ public class AgvnUpdatePatchTest {
         } catch (AgvnPartFetch.Refused | AgvnPartFetch.Stopped e) {
             throw e;
         } catch (IOException expected) {
-            assertEquals("d", said);
+            assertEquals("d", player.saw);
         }
         assertEquals(90, AgvnUpdatePatch.file(apk).length());
         assertNotNull(choice(4));
@@ -185,18 +176,10 @@ public class AgvnUpdatePatchTest {
         Files.write(AgvnUpdatePatch.file(apk).toPath(), PATCH);
         AgvnUpdateFetch one = new AgvnUpdateFetch(() -> true);
         try {
-            AgvnUpdatePatch.build(installed, patch, info, apk, one, new AgvnUpdatePatch.Steps() {
-                @Override
-                public void at(long have, long size) {}
-
+            AgvnUpdatePatch.build(installed, patch, info, apk, one, new AgvnPatchSample.Player() {
                 @Override
                 public void building(long done, long size) {
                     one.cancel();
-                }
-
-                @Override
-                public void wholeInstead(IOException why) {
-                    fail();
                 }
             });
             fail();
