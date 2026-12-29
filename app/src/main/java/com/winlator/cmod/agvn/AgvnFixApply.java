@@ -46,6 +46,10 @@ final class AgvnFixApply {
             case "app-settings":
                 open(a, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", a.getPackageName(), null)));
                 return false;
+            case AgvnStartHang.FIX: // no setting changes: the game only starts again, once until it has run well
+                AgvnGoodConfig.addTried(state, fix.id);
+                AgvnGoodConfig.save(a, s, state);
+                return true;
             case AgvnOldEntry.FIX: // the preview of "Thêm game": the player updates the entry there
                 AgvnOldEntry.open(a, fix);
                 return false;

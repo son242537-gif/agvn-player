@@ -183,7 +183,7 @@ final class AgvnRepair {
         Set<String> tried = finding.id().equals(symptom(state)) ? tried(state) : Collections.emptySet();
         List<AgvnFixes.Fix> left = new ArrayList<>();
         for (AgvnFixes.Fix fix : AgvnFixes.applicable(a, s, finding, tried, state)) {
-            if (fix.changesGame()) left.add(fix);
+            if (fix.changesGame() && !fix.id.equals(AgvnStartHang.FIX)) left.add(fix); // a new start alone changes nothing
         }
         return left;
     }

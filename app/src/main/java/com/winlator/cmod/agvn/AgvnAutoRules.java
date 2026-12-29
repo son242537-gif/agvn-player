@@ -36,9 +36,9 @@ final class AgvnAutoRules {
             "render-auto", "godot-renderer", "godot-angle", "godot-undo", "wrapper-constants", "wrapper-clip",
             AgvnEmulatorNoExec.FIX, AgvnBox64Spin.FIX, "wincomponent", AgvnMediaFoundation.FIX, AgvnGpuAlloc.FIX,
             AgvnPresentSync.FIX_NO_WAIT, "ue-wait", AgvnLargeAddress.FIX);
-    /** The same, but they cost speed: not for a game that has run well with the very settings it now fails with. */
+    /** The same, but they cost speed or RAM: not for a game that has run well with the very settings it now fails with. */
     static final List<String> SLOWER = Arrays.asList("emulator-stable", AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, "wined3d",
-            "present-sync", "unity-quality-own", "quality-up");
+            "present-sync", "unity-quality-own", "quality-up", AgvnUnityGc.FIX);
 
     private AgvnAutoRules() {}
 

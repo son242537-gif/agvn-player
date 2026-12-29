@@ -35,7 +35,7 @@ public class AgvnAutoFixTest {
             SETS.put(id, "graphicsDriverConfig");
         for (String id : Arrays.asList("ue-wait", "godot-renderer", "godot-angle", "godot-undo")) SETS.put(id, "execArgs");
         for (String id : Arrays.asList("render-auto", "wrapper-constants", "wrapper-clip", AgvnMediaFoundation.FIX,
-                AgvnLargeAddress.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC)) SETS.put(id, "envVars");
+                AgvnLargeAddress.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnUnityGc.FIX)) SETS.put(id, "envVars");
         for (String id : Arrays.asList(AgvnEmulatorNoExec.FIX, AgvnBox64Spin.FIX)) SETS.put(id, "emulator");
         SETS.put("emulator-stable", "fexcorePreset");
         SETS.put("wincomponent", "wincomponents");
@@ -64,14 +64,14 @@ public class AgvnAutoFixTest {
     public void theSecondFailureOfAKindHasTheNextStartTryAFixAndItStaysWhenTheGameRuns() {
         assertNull("once: only the buttons, as before", fails("froze-waiting", froze(5)));
         assertEquals("an ordinary start", 0, tap());
-        assertEquals("the first of its fixes that the app may try", AgvnLockFixes.ORDER, fails("froze-waiting", froze(5)));
+        assertEquals("the first of its fixes that the app may try", AgvnUnityGc.FIX, fails("froze-waiting", froze(5)));
         assertEquals("nothing on the game before the player taps Chơi", "WINEDEBUG=-all", game.get("envVars"));
 
         assertEquals(1, tap());
-        assertEquals(AgvnLockFixes.ORDER, game.get("envVars"));
-        assertEquals(AgvnLockFixes.ORDER, AgvnRepair.label(state)); // the line on the screen names it
+        assertEquals(AgvnUnityGc.FIX, game.get("envVars"));
+        assertEquals(AgvnUnityGc.FIX, AgvnRepair.label(state)); // the line on the screen names it
         assertEquals("a minute of play", 1, ends(good(300), false));
-        assertEquals("the fix stays", AgvnLockFixes.ORDER, game.get("envVars"));
+        assertEquals("the fix stays", AgvnUnityGc.FIX, game.get("envVars"));
         assertTrue("and nothing of the trial is left", AgvnRepair.trying(state).isEmpty() && AgvnRepair.before(state).isEmpty());
         AgvnGoodConfig.setGood(state, AgvnGoodConfig.snapshot(this::extra));
         assertEquals(0, AgvnAutoRules.times(state));
@@ -92,7 +92,8 @@ public class AgvnAutoFixTest {
             assertEquals("all as before", before, game);
             assertTrue(AgvnRepair.trying(state).isEmpty());
         }
-        assertEquals(Arrays.asList(AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, "emulator-stable", AgvnPresentSync.FIX_NO_WAIT), tried);
+        assertEquals(Arrays.asList(AgvnUnityGc.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, "emulator-stable",
+                AgvnPresentSync.FIX_NO_WAIT), tried);
         assertEquals("only the buttons are left", 0, tap());
         assertNull("and it does not begin anew", fails("froze-waiting", froze(5)));
     }

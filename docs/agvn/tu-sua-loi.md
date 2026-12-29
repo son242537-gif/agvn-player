@@ -16,6 +16,7 @@ là một nút. Bấm nút là app đổi cấu hình của riêng game đó r�
 | Game Windows vừa hiện khung | Thanh trên game | Khung game nhỏ hơn màn hình: app phóng cho vừa luôn. Khung game lớn hơn màn hình: app đề nghị đổi màn hình game. Xem "Vừa màn hình" bên dưới. |
 | Bất cứ lúc nào, người chơi thấy lỗi | Nút "Tự sửa lỗi" trong menu ⋮ của game ở thư viện, nút "🩺 Tự sửa" trên thanh trong game | Hình chập chờn, đốm đen, chữ lỗi, không có tiếng: những lỗi app không tự thấy được. Người chơi chọn lỗi, app thử lần lượt từng cách. Xem "Người chơi báo lỗi" bên dưới. |
 | Game Windows vẫn đen màn hình | Thanh trên game | Khoảng 20 giây sau khi mở (lâu hơn nếu game thường mở chậm), game vẫn chưa hiện hình, và có dấu hiệu màn hình chưa đủ lớn cho game (khổ game KiriKiri, game KiriKiri chưa đọc được khổ, khung game bị cắt, Wine từ chối độ phân giải game xin): app đề nghị màn hình lớn hơn. Không có dấu hiệu đó: app mời "Chạy nhẹ" nếu game có, không thì game DirectX được đề nghị "Bật Đồng bộ khung hình". Xem "Màn hình đen" bên dưới. |
+| Game Windows đứng hẳn lúc nạp | Thanh trên game | 40 giây game không vẽ gì và luồng chính không chạy chút nào: app mời "Mở lại game". Xem "Game đứng hẳn lúc nạp" bên dưới. |
 
 Mỗi lỗi chỉ hỏi một lần. Cách sửa đã thử mà vẫn lỗi thì lần sau không hiện lại, cho đến khi game chạy tốt một
 lần. Lần chơi mà game đứng hình ít nhất 10 giây trước khi tắt, dù người chơi bấm ít nhất 5 lần, không tính là chạy tốt
@@ -62,8 +63,8 @@ App nhận ra phần lớn lỗi nhưng chỉ hiện nút. Người chơi không
 App được tự làm (`AgvnAutoRules.FIXES`): dùng lại cấu hình đã chạy được, đổi bản DXVK, đổi driver, về DXVK, để Turnip tự
 chọn, cách vẽ khác của Godot, tắt một bước sửa shader, WOWBox64 hay FEXCore cho phần 32-bit, bật thư viện Windows, cách đọc
 phim cũ, tắt bộ nhớ đồ họa chia sẻ, tắt Present Wait, cho Unreal chờ lâu hơn, 4 GB địa chỉ cho game 32-bit. Những cách làm
-game chậm hơn (`SLOWER`: giả lập CPU ổn định, giữ thứ tự bộ nhớ, tắt Esync, WineD3D, Đồng bộ khung hình, chất lượng của
-riêng game Unity, nâng Đồ họa) chỉ khi game chưa từng chạy tốt với đúng cài đặt này. **Không bao giờ tự làm:** về cấu hình
+game chậm hơn hay tốn thêm RAM (`SLOWER`: giả lập CPU ổn định, giữ thứ tự bộ nhớ, tắt Esync, WineD3D, Đồng bộ khung hình,
+chất lượng của riêng game Unity, nâng Đồ họa, không cho game Unity dọn bộ nhớ) chỉ khi game chưa từng chạy tốt với đúng cài đặt này. **Không bao giờ tự làm:** về cấu hình
 gốc, chuyển Wine, "Chạy nhẹ" hay "Chạy bằng Windows" (save đi theo), tắt mod, đổi file chạy, hạ Đồ họa, tải thêm phần, ghi
 file vào thư mục game. Cách mới không có tên trong hai danh sách đó thì chỉ là nút.
 
@@ -781,6 +782,28 @@ màn hình app đặt (`agvnFitTo`) và khung thò ra bao nhiêu (`agvnFitPast`)
 về màn hình cũ từ lần mở sau (`agvnFit`: 0), và báo một lần "Khung game lớn theo màn hình". Cách này đúng với mọi game,
 mọi máy, khung đặt ở đâu cũng được. Game có khung cỡ riêng (như Monster Black Market, 1288×746 trên 1280×720) thì vừa
 màn hình mới, nên không bị trả về.
+
+## Game đứng hẳn lúc nạp (game Windows, từ 29/12/2026, `AgvnStartHang`)
+
+Một game Unity 6000.3 (Mono) đứng mãi ở logo 1 trên 13 lần mở, các lần khác vào bình thường. Một game Unity 2022.3 (IL2CPP)
+đứng 5/5 lần. Cả hai đứng ở bộ dọn bộ nhớ của Unity: nó dừng các luồng khác của game, và có luồng không bao giờ trả lời.
+
+- **Dấu hiệu:** 8 lần đo liền nhau (40 giây) không có khung nào, luồng chính của game dùng dưới 0,5% một nhân, không luồng
+  nào khác bận, không nạp thêm gì. Game nạp chậm vẫn chạy trên luồng chính (Kameko đứng 3,5 phút: 10% một nhân) nên không
+  bị hỏi. Chỉ tính lúc game mới mở: chưa hiện gì, hoặc game Unity mới có hình chưa được một phút.
+- **Không hỏi** khi đã có lý do khác: hộp thông báo, game crash, Wine từ chối độ phân giải, app đang tạm dừng game.
+- **Hỏi, không tự làm:** thanh có "Mở lại game", "Chờ thêm" và "Để vậy, không hỏi lại". Mỗi lần chơi hỏi một lần. Bấm thì app
+  đóng game ngay và mở lại; cài đặt của game không đổi.
+- **Mở lại mà vẫn đứng** (game chưa chạy tốt lần nào ở giữa): thanh mời cách kế tiếp của `froze-waiting`, thử như mọi cách
+  khác của "Tự sửa lỗi" (không đỡ thì trả lại).
+- **"Không cho game dọn bộ nhớ lúc chơi" (`unity-gc-off`, `AgvnUnityGc`):** biến `GC_DONT_GC=1`. Tốn thêm khoảng 200 MB RAM
+  sau 5 phút và còn tăng, nên chỉ mời khi game Unity đã đứng, và không mời game từng hết RAM. Chỉ có với game IL2CPP và game
+  Mono của Unity 2019 đến 2021.1. Mono của Unity 2021.3 trở lên vẫn dọn dù có biến này rồi đứng ở chỗ khác: với game đó
+  chỉ có "Mở lại game".
+- Game Unity đang đứng hẳn thì thanh "Màn hình đen" nhường cho thanh này: cách sửa của nó đi kèm một lần mở lại, mà chỉ mở
+  lại thôi cũng thường đỡ, nên cách đó sẽ bị giữ oan.
+- Lần chơi đứng hẳn lúc nạp không tính là chạy tốt, dù người chơi không bấm gì.
+- **Test:** `AgvnStartHangTest`, `AgvnUnityGcTest`. **Chưa đo trên máy:** `GC_DONT_GC` với game IL2CPP (đọc từ DLL của game).
 
 ## Màn hình đen (game Windows)
 
@@ -3108,7 +3131,8 @@ gốc của bản phát hành cũng y như vậy. Game không văng, chạm khô
     độ phân giải cho menu). Sau khối "Presenter: Actual swap chain properties" thứ hai, DXVK không ghi thêm dòng nào.
   - Một DLL chẩn đoán của người báo lỗi cho thấy luồng chính dừng hẳn sau lúc đó: không còn lượt Update nào, không có
     khung hình mới.
-- **Vì sao (giả thuyết, chưa đo trên máy):** DXVK 2.x chờ từng lần trình chiếu bằng `VK_KHR_present_wait`. Một luồng
+- **Vì sao:** bộ dọn bộ nhớ của Unity đứng (tắt nó thì game vào được menu; xem "Game đứng hẳn lúc nạp"). Giả thuyết đầu
+  tiên, đã bị loại khi thử trên máy: DXVK 2.x chờ từng lần trình chiếu bằng `VK_KHR_present_wait`. Một luồng
   của nó gọi `vkWaitForPresentKHR`, và luồng chính chờ luồng đó trước khi trình chiếu khung tiếp theo. Nếu Wrapper
   không bao giờ báo xong cho swapchain vừa dựng lại, luồng chính chờ mãi với 0% CPU. `WRAPPER_DISABLE_PRESENT_WAIT=1`
   giấu tiện ích này khỏi DXVK, nên DXVK không chờ kiểu đó nữa. DXVK 1.10.3 không dùng tiện ích này.
@@ -3121,8 +3145,8 @@ gốc của bản phát hành cũng y như vậy. Game không văng, chạm khô
     Wine và ghi chú của app thì không.
   - **"Game đứng hình ngay sau khi đổi chế độ hình" (`swapchain-frozen`):** khi game đứng hình (`froze`) và có dấu hiệu
     trên. Mục này đứng sau "Game bị khoá chết" (`deadlock`), vì một khoá app đã thấy là nguyên nhân rõ hơn.
-    - Thứ tự cách sửa: "Tắt Present Wait", rồi "Đồng bộ khung hình" (bật cả hai), rồi "Chạy nhẹ" nếu game có (từ
-      29/12/2026), giả lập ổn định, DXVK khác, driver khác, gửi nhật ký.
+    - Thứ tự cách sửa: từ 29/12/2026 "Mở lại game" và "Không cho game dọn bộ nhớ lúc chơi" trước tiên, rồi "Tắt Present
+      Wait", "Đồng bộ khung hình" (bật cả hai), "Chạy nhẹ" nếu game có, giả lập ổn định, DXVK khác, driver khác, gửi nhật ký.
   - **"Tắt Present Wait" (`present-wait-off`, `AgvnPresentSync.noWaitOfferable`):**
     - Chỉ bật `disablePresentWait` cho riêng game đó. Khác "Đồng bộ khung hình", nó không bắt mỗi lần trình chiếu phải
       chờ.
@@ -3134,8 +3158,8 @@ gốc của bản phát hành cũng y như vậy. Game không văng, chạm khô
 - **Test:** `AgvnSwapchainStuckTest` (đoạn cuối `wine-cuoi.txt` của báo cáo) và `AgvnDoctorTest`.
 - **Thử máy:**
   1. Game của báo cáo: đen sau logo, thoát game. "Tự sửa lỗi" hiện "Game đứng hình ngay sau khi đổi chế độ hình", nút
-     đầu là "Tắt Present Wait".
-  2. Bấm nút đó: game qua logo vào được menu, chạm ăn. `wine-cuoi.txt` vẫn có khối swapchain `FIFO`, và `Player.log`
+     đầu là "Mở lại game", kế đó "Không cho game dọn bộ nhớ lúc chơi".
+  2. Bấm nút thứ hai: game qua logo vào được menu, chạm ăn. `wine-cuoi.txt` vẫn có khối swapchain `FIFO`, và `Player.log`
      ghi tiếp sau đó.
   3. Nếu vẫn đen: thử "Đồng bộ khung hình", rồi gửi nhật ký.
   4. Hồi quy: vài game Unity D3D11 đã chạy được vẫn như cũ. Không game nào khác bị đổi cài đặt.
@@ -5440,8 +5464,8 @@ Snapdragon 8 Elite (SM8735), Adreno 825, Android 16, Proton 9 arm64ec, FEX 2601,
       báo như cũ.
   - **Mục mới `froze-waiting`** ("Game đứng hình: các luồng của game chờ nhau mãi"): khi `froze`, `windows` và
     `at-rest`. Đứng sau `deadlock` và `swapchain-frozen`.
-    - Thứ tự cách sửa: "Chạy nhẹ" nếu game có (từ 29/12/2026: nó không qua giả lập CPU hay Wine), giả lập CPU giữ đúng
-      thứ tự bộ nhớ (`emulator-order`), tắt Esync (`esync-off`), giả lập ổn định, "Tắt Present Wait", Wine cũ, tắt mod,
+    - Thứ tự cách sửa: "Mở lại game" rồi "Không cho game dọn bộ nhớ lúc chơi" (game Unity; cả hai từ 29/12/2026), "Chạy
+      nhẹ" nếu game có (từ 29/12/2026: nó không qua giả lập CPU hay Wine), giả lập CPU giữ đúng thứ tự bộ nhớ (`emulator-order`), tắt Esync (`esync-off`), giả lập ổn định, "Tắt Present Wait", Wine cũ, tắt mod,
       gửi nhật ký.
     - Mỗi cách chỉ hiện khi đổi được gì cho game, và không hiện lại khi đã thử từ lần chạy tốt gần nhất.
   - Có đủ 6 ngôn ngữ.
@@ -5451,11 +5475,11 @@ Snapdragon 8 Elite (SM8735), Adreno 825, Android 16, Proton 9 arm64ec, FEX 2601,
   `wine-cuoi.txt` của game), `AgvnDoctorTest`.
 - **Thử máy:**
   1. Mở game, chờ nó đứng hình, bấm vài lần rồi thoát. "Tự sửa lỗi" hiện "Game đứng hình: các luồng của game chờ nhau
-     mãi", nút đầu là "Giả lập CPU giữ đúng thứ tự bộ nhớ (chậm hơn một chút)".
-  2. Bấm nút đó: `moi-truong.txt` của lần sau có `FEX_HALFBARRIERTSOENABLED=0`. Ghi lại game có qua chỗ đứng không.
+     mãi", nút đầu là "Mở lại game", kế đó "Giả lập CPU giữ đúng thứ tự bộ nhớ (chậm hơn một chút)".
+  2. Bấm nút thứ hai: `moi-truong.txt` của lần sau có `FEX_HALFBARRIERTSOENABLED=0`. Ghi lại game có qua chỗ đứng không.
   3. Nếu vẫn đứng: thoát, thử nút kế tiếp ("Tắt Esync: Wine đồng bộ các luồng theo cách cũ"), rồi gửi nhật ký.
   4. Hồi quy: một game Unity D3D11 chạy được vẫn như cũ; game đứng ngay sau khi đổi độ phân giải vẫn được đề nghị
-     "Tắt Present Wait".
+     "Tắt Present Wait" (sau hai cách mới).
 
 ## Game Unity đứng vài phút vì Mono dò một DLL không có: tra tệp nhanh trên bộ nhớ máy (bản 0.1.114)
 

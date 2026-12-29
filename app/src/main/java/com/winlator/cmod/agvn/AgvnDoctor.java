@@ -248,6 +248,7 @@ public final class AgvnDoctor {
         ev.stretchS = AgvnSessionTrack.lastStretchSecondsAtEnd();
         ev.stretchPresses = AgvnSessionTrack.pressesInLastStretch();
         ev.frozenPresses = AgvnSessionTrack.pressesWithoutFrame();
+        ev.hung = AgvnStartHang.hung();
         AgvnStillLoading.into(ev, AgvnSessionTrack.endMs()); // what it still took in then
         ev.calmMs = AgvnMemoryWatch.sincePlayerInput(AgvnSessionTrack.endMs());
         ev.tilerOoms = AgvnWineTail.get().tilerOoms();

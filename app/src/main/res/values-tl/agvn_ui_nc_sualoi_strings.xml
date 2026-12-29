@@ -22,4 +22,10 @@
     <string name="agvn_nc_auto_trying">Kusang sinusubukan ng app: %1$s. Kung gumana ang game, mananatili ito; kung hindi, ibabalik sa dati.</string>
     <string name="agvn_nc_auto_undone">Kusang sinubukan ng app: %1$s, pero hindi pa rin gumana ang game. Naibalik na ang dating settings.</string>
     <string name="agvn_nc_auto_not_here">Huwag kusang sumubok sa game na ito</string>
+    <string name="agvn_nc_start_again">I-restart ang game</string>
+    <string name="agvn_nc_hang_title">Nakatigil ang game habang naglo-load</string>
+    <string name="agvn_nc_hang_detail">%1$d segundo nang walang iginuguhit ang game at wala na ring nilo-load. Karaniwang hindi nakakatulong ang maghintay pa. Kapag ni-restart, kadalasan ay nakakapasok na.</string>
+    <string name="agvn_nc_hang_again_title">Nakatigil na naman ang game habang naglo-load</string>
+    <string name="agvn_nc_hang_again_detail">Ni-restart na ang game pero nakatigil pa rin. Puwede mong subukan ang paraan sa ibaba: babaguhin ng app ang settings ng game at ire-restart ito. Kung hindi makatulong, ibabalik ito ng app sa dati.</string>
+    <string name="agvn_nc_fix_unity_gc_off">Pigilan ang game na maglinis ng memory habang tumatakbo (mas maraming RAM)</string>
 </resources>

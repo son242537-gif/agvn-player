@@ -125,6 +125,11 @@ public final class AgvnOwnWindow {
         presses.incrementAndGet();
     }
 
+    /** The game drew with Vulkan or OpenGL, as no start window or message box does. */
+    static boolean framed() {
+        return presents.get() > 0;
+    }
+
     /** The game showed something of its own, however small: a window drew, or it presented a frame. */
     static boolean seen() {
         return updates.get() > 0 || presents.get() > 0;

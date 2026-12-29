@@ -33,7 +33,8 @@ public class AgvnDoctorTest {
             "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "godot-light",
             "godot-light-renderer", "mods-off", "raw-mouse", "ue-wait", "exe-64", "exe-main", "dll-wine", "emulator-order",
             "esync-off", "emulator-wowbox64", "page-light", "media-old", "wine-new", "wine-11", "vk-no-shared",
-            "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address"));
+            "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address", AgvnStartHang.FIX,
+            AgvnUnityGc.FIX));
     private static final Set<String> CONDITIONS = new HashSet<>(Arrays.asList("failed", "no-start", "crash", "ended",
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",
@@ -490,7 +491,9 @@ public class AgvnDoctorTest {
         ev.frozenPresses = 9;
         ev.lines.addAll(AgvnSwapchainStuckTest.REPORT);
         assertEquals("swapchain-frozen", found(ev));
-        assertEquals(Arrays.asList("present-wait-off", "present-sync"), catalog.byId("swapchain-frozen").fixes.subList(0, 2));
+        // it was not the wait on a frame but Unity's garbage collector (AgvnSwapchainStuck): those two go first
+        assertEquals(Arrays.asList(AgvnStartHang.FIX, AgvnUnityGc.FIX, "present-wait-off", "present-sync"),
+                catalog.byId("swapchain-frozen").fixes.subList(0, 4));
         ev.lines.add(AgvnLockWatch.NOTE + " luồng chính chờ khoá");
         assertEquals("a lock the app saw is the cause first", "deadlock", found(ev));
         ev.lines.remove(ev.lines.size() - 1);
@@ -513,9 +516,10 @@ public class AgvnDoctorTest {
         ev.frozenCpu = 0.01;
         ev.lines.addAll(AgvnSwapchainStuckTest.FUCK_EVERYTHING);
         assertEquals("froze-waiting", found(ev));
-        // "Chạy nhẹ" before them, for the games that have one: it has neither the CPU emulator nor Wine
-        assertEquals(Arrays.asList("rgss-light", "easyrpg-light", "renpy-light", "page-light", "emulator-order",
-                "esync-off"), catalog.byId("froze-waiting").fixes.subList(0, 6));
+        // a new start, then Unity's collector; "Chạy nhẹ" before the others, for the games that have one: it has neither
+        // the CPU emulator nor Wine
+        assertEquals(Arrays.asList(AgvnStartHang.FIX, AgvnUnityGc.FIX, "rgss-light", "easyrpg-light", "renpy-light",
+                "page-light", "emulator-order", "esync-off"), catalog.byId("froze-waiting").fixes.subList(0, 8));
         ev.frozenCpu = 0.67;
         assertNull("frozen while a thread works: loading or a loop, not threads waiting", found(ev));
         ev.frozenCpu = -1;

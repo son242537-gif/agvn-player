@@ -22,4 +22,10 @@
     <string name="agvn_nc_auto_trying">应用正在自动尝试：%1$s。能运行就保留，不能就恢复原样。</string>
     <string name="agvn_nc_auto_undone">应用已自动尝试：%1$s，但游戏还是无法运行。原来的设置已恢复。</string>
     <string name="agvn_nc_auto_not_here">不要对这个游戏自动尝试</string>
+    <string name="agvn_nc_start_again">重新打开游戏</string>
+    <string name="agvn_nc_hang_title">游戏加载时完全卡住</string>
+    <string name="agvn_nc_hang_detail">游戏已经 %1$d 秒没有画面，也没有再加载任何内容。继续等通常没有用，重新打开多半就能进去。</string>
+    <string name="agvn_nc_hang_again_title">游戏加载时又卡住了</string>
+    <string name="agvn_nc_hang_again_detail">重新打开后游戏还是卡住。你可以试试下面的方法：应用会更改游戏设置，然后重新打开游戏。如果没用，应用会恢复原样。</string>
+    <string name="agvn_nc_fix_unity_gc_off">不让游戏在运行时清理内存（占用更多内存）</string>
 </resources>

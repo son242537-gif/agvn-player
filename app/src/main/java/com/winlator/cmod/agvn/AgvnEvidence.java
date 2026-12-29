@@ -94,6 +94,8 @@ final class AgvnEvidence {
     int tilerOoms;
     /** The busiest thread's share of a core while the game showed nothing at its end ({@link AgvnFrozenRest}); -1. */
     double frozenCpu = -1;
+    /** The game stood still as it started, its main thread doing nothing at all ({@link AgvnStartHang}). */
+    boolean hung;
 
     /**
      * The game never showed itself and then closed, or the player gave up on it. Not an old game that draws only when it
@@ -224,9 +226,12 @@ final class AgvnEvidence {
                 && !dotNet && lowRamFreeMb < 0 && !helperExe && !chromium && !closedOnStart();
     }
 
-    /** The game stopped showing frames before it ended, though the player kept pressing ({@link #FROZEN_S}). */
+    /**
+     * The game stopped showing frames before it ended, though the player kept pressing ({@link #FROZEN_S}), or it was
+     * {@link #hung}: then nobody need have pressed anything.
+     */
     boolean frozeAtEnd() {
-        return frozenS >= FROZEN_S && frozenPresses >= FROZEN_PRESSES;
+        return hung || frozenS >= FROZEN_S && frozenPresses >= FROZEN_PRESSES;
     }
 
     /**

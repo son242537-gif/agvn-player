@@ -22,4 +22,10 @@
     <string name="agvn_nc_auto_trying">The app is trying this on its own: %1$s. If the game runs, the change stays; if not, it is undone.</string>
     <string name="agvn_nc_auto_undone">The app tried this on its own: %1$s, but the game still did not run. The old settings are back.</string>
     <string name="agvn_nc_auto_not_here">Don\'t try on its own with this game</string>
+    <string name="agvn_nc_start_again">Restart the game</string>
+    <string name="agvn_nc_hang_title">The game is stuck while loading</string>
+    <string name="agvn_nc_hang_detail">For %1$d seconds the game has drawn nothing and loaded nothing more. Waiting rarely helps. Restarting usually gets you in.</string>
+    <string name="agvn_nc_hang_again_title">The game is stuck while loading again</string>
+    <string name="agvn_nc_hang_again_detail">The game was restarted and is still stuck. You can try the way below: the app changes the game\'s settings and restarts it. If that doesn\'t help, the app changes them back.</string>
+    <string name="agvn_nc_fix_unity_gc_off">Stop the game cleaning up memory while it runs (uses more RAM)</string>
 </resources>

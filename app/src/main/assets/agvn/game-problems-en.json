@@ -98,7 +98,7 @@
     },
     "swapchain-frozen": {
       "title": "The game froze right after changing display mode",
-      "cause": "The game just changed resolution or turned on vsync (DXVK rebuilds the swapchain, often when entering a menu), then drew no more frames and froze: it is waiting for the screen to report that the last frame was shown, and that report never comes. With Present Wait off, the game stops waiting for it. If that doesn't work, \"Frame sync\" makes the game wait for each frame another way."
+      "cause": "The game just changed resolution or turned on vsync, often when entering a menu, then drew no more frames and stands still. This is common in Unity games: while cleaning up its memory, the game waits forever for a thread that doesn't answer. Some games get in after a restart. If it stops like this every time, try stopping the game from cleaning up memory (uses more RAM), then \"Disable Present Wait\" and \"Frame sync\"."
     },
     "froze-loading": {
       "title": "The game isn't frozen: it is loading its data very slowly",
@@ -110,7 +110,7 @@
     },
     "froze-waiting": {
       "title": "The game froze: its threads wait for each other forever",
-      "cause": "The game stopped drawing and stands still while the CPU barely runs: the game is no longer loading anything, its threads are waiting for each other and none of them goes on (often while loading a scene or right after the game starts up). This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. Lowering Graphics doesn't help. The fixes to the CPU emulator or Wine make the game a bit slower, so the app only offers them when the game freezes like this."
+      "cause": "The game stopped drawing and stands still while the CPU barely runs: the game is no longer loading anything, its threads are waiting for each other and none of them goes on (often while loading a scene or right after the game starts up). Some games do this only now and then: restarting usually gets you in. In Unity games it often happens while the game cleans up its memory. This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. Lowering Graphics doesn't help. The fixes to the CPU emulator or Wine make the game a bit slower, so the app only offers them when the game freezes like this."
     },
     "dxvk-map-32": {
       "title": "The game's 32-bit version can't use graphics memory",

@@ -74,6 +74,7 @@ public final class AgvnSessionTrack {
         engineCrash = null;
         AgvnOwnWindow.reset();
         AgvnBox64Spin.reset();
+        AgvnStartHang.reset();
         AgvnGameEnd.reset();
         AgvnMovieEnd.reset();
         AgvnUnrealBox.reset();

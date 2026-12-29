@@ -98,6 +98,7 @@ public final class AgvnBlackScreen {
             boolean loading = AgvnStillLoading.now(System.currentTimeMillis())
                     || AgvnFileLoad.loadingNow(SystemClock.uptimeMillis(), AgvnBlackScreenRules.LOADING_SAMPLE_MS);
             AgvnBlackScreenRules.Step step = rules.next(AgvnBox64Spin.look(look(ROWS)), elapsed, refused, box, loading);
+            if (step == AgvnBlackScreenRules.Step.OFFER && AgvnStartHang.goesFirst()) step = AgvnBlackScreenRules.Step.WAIT;
             if (step == AgvnBlackScreenRules.Step.OFFER) findLight(elapsed, refused);
             else if (step == AgvnBlackScreenRules.Step.WAIT) handler.postDelayed(poll, AgvnBlackScreenRules.POLL_MS);
             else if (rules.blackNow()) notAsked(elapsed);
