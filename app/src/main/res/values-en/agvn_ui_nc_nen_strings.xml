@@ -4,6 +4,8 @@
     <string name="agvn_nc_nen_left_title">An extraction was cut short</string>
     <string name="agvn_nc_nen_left_ask">Extracting \"%1$s\" was stopped midway last time. What is left takes %2$s and cannot be played.\n\nExtract again, or delete it to free up space?</string>
     <string name="agvn_nc_nen_left_ask_gone">Extracting \"%1$s\" was stopped midway last time. What is left takes %2$s and cannot be played.\n\nDelete it to free up space?</string>
+    <string name="agvn_nc_nen_left_copy_title">A copy was cut short</string>
+    <string name="agvn_nc_nen_left_copy_ask">Copying \"%1$s\" was stopped midway last time. What is left takes %2$s and cannot be used.\n\nDelete it to free up space?</string>
     <string name="agvn_nc_nen_left_again">Extract again</string>
     <string name="agvn_nc_nen_left_delete">Delete</string>
     <string name="agvn_nc_nen_left_deleted">Deleted. %1$s is free again.</string>

@@ -6,6 +6,9 @@
     <string name="agvn_nc_nen_left_ask">Lần trước giải nén \"%1$s\" bị dừng giữa chừng. Phần dở đang chiếm %2$s mà không chơi được.\n\nGiải nén lại, hay xóa cho trống máy?</string>
     <!-- the archive is no longer on the phone -->
     <string name="agvn_nc_nen_left_ask_gone">Lần trước giải nén \"%1$s\" bị dừng giữa chừng. Phần dở đang chiếm %2$s mà không chơi được.\n\nXóa cho trống máy?</string>
+    <!-- a copy of the file manager, or of a patch -->
+    <string name="agvn_nc_nen_left_copy_title">Có phần chép dở</string>
+    <string name="agvn_nc_nen_left_copy_ask">Lần trước chép \"%1$s\" bị dừng giữa chừng. Phần dở đang chiếm %2$s mà không dùng được.\n\nXóa cho trống máy?</string>
     <string name="agvn_nc_nen_left_again">Giải nén lại</string>
     <string name="agvn_nc_nen_left_delete">Xóa</string>
     <string name="agvn_nc_nen_left_deleted">Đã xóa phần dở, máy trống thêm %1$s.</string>

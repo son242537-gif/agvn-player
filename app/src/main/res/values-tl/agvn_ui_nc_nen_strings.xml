@@ -4,6 +4,8 @@
     <string name="agvn_nc_nen_left_title">May naiwang hindi natapos na extract</string>
     <string name="agvn_nc_nen_left_ask">Naputol sa gitna ang pag-extract ng \"%1$s\" noong nakaraan. Kumukuha ng %2$s ang naiwan at hindi ito malalaro.\n\nI-extract ulit, o burahin para magkaroon ng espasyo?</string>
     <string name="agvn_nc_nen_left_ask_gone">Naputol sa gitna ang pag-extract ng \"%1$s\" noong nakaraan. Kumukuha ng %2$s ang naiwan at hindi ito malalaro.\n\nBurahin para magkaroon ng espasyo?</string>
+    <string name="agvn_nc_nen_left_copy_title">May naiwang hindi natapos na kopya</string>
+    <string name="agvn_nc_nen_left_copy_ask">Naputol sa gitna ang pagkopya ng \"%1$s\" noong nakaraan. Kumukuha ng %2$s ang naiwan at hindi ito magagamit.\n\nBurahin para magkaroon ng espasyo?</string>
     <string name="agvn_nc_nen_left_again">I-extract ulit</string>
     <string name="agvn_nc_nen_left_delete">Burahin</string>
     <string name="agvn_nc_nen_left_deleted">Nabura na ang naiwan. Nadagdagan ng %1$s ang bakanteng espasyo.</string>

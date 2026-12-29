@@ -46,11 +46,15 @@ public final class AgvnFileMove {
         AgvnFileWork.start(a, a.getString(move ? R.string.agvn_ui_app_fm_moving : R.string.agvn_ui_app_fm_copying),
                 move ? R.string.agvn_nc_nen_move_progress : R.string.agvn_nc_nen_copy_progress, name, listener -> {
             End end = new End();
+            File work = new File(dest.getAbsoluteFile().getParentFile(), AgvnFilePaste.PARTIAL);
+            AgvnUnpackStopped.copying(app, work, name);
             try {
                 if (!AgvnFilePaste.run(source, dest, move, at(listener, name))) return null;
             } catch (Exception e) {
                 Log.w(TAG, "not pasted: " + source, e);
                 end.error = e;
+            } finally {
+                AgvnUnpackStopped.copied(app, work);
             }
             if (move && end.error == null) end.games = follow(app, source, dest);
             return end;

@@ -4,6 +4,8 @@
     <string name="agvn_nc_nen_left_title">มีไฟล์ที่แตกค้างไว้</string>
     <string name="agvn_nc_nen_left_ask">ครั้งก่อนการแตกไฟล์ \"%1$s\" หยุดกลางคัน ส่วนที่ค้างอยู่ใช้พื้นที่ %2$s และเล่นไม่ได้\n\nจะแตกไฟล์ใหม่ หรือลบเพื่อเพิ่มพื้นที่ว่าง</string>
     <string name="agvn_nc_nen_left_ask_gone">ครั้งก่อนการแตกไฟล์ \"%1$s\" หยุดกลางคัน ส่วนที่ค้างอยู่ใช้พื้นที่ %2$s และเล่นไม่ได้\n\nลบเพื่อเพิ่มพื้นที่ว่างไหม</string>
+    <string name="agvn_nc_nen_left_copy_title">มีไฟล์ที่คัดลอกค้างไว้</string>
+    <string name="agvn_nc_nen_left_copy_ask">ครั้งก่อนการคัดลอก \"%1$s\" หยุดกลางคัน ส่วนที่ค้างอยู่ใช้พื้นที่ %2$s และใช้งานไม่ได้\n\nลบเพื่อเพิ่มพื้นที่ว่างไหม</string>
     <string name="agvn_nc_nen_left_again">แตกไฟล์ใหม่</string>
     <string name="agvn_nc_nen_left_delete">ลบ</string>
     <string name="agvn_nc_nen_left_deleted">ลบส่วนที่ค้างแล้ว ได้พื้นที่ว่างเพิ่ม %1$s</string>

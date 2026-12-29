@@ -20,7 +20,8 @@ lại AGVN Player, app thấy tệp nén mới trong thư mục Download và m�
 - "Thêm từ tệp nén" xếp tệp mới nhất lên đầu, trên các thư mục, kèm dung lượng và ngày.
 - Cách cũ vẫn còn: bấm vào tệp đã tải (hoặc thông báo của trình duyệt) rồi chọn AGVN Player.
 - Đang giải nén mà app bị tắt (vuốt tắt, hết pin): lần mở app sau hiện hộp "Có phần giải nén dở" kèm dung lượng, có nút
-  "Giải nén lại" (khi tệp nén còn trong máy) và "Xóa". Đóng hộp thì app không hỏi lại về phần đó.
+  "Giải nén lại" (khi tệp nén còn trong máy) và "Xóa". Đóng hộp thì app không hỏi lại về phần đó. Đang dán trong Quản lý
+  tệp, hay đang chép bản vá, mà app bị tắt cũng vậy: hộp "Có phần chép dở", chỉ có "Xóa".
 
 ## Luật của phần này
 
@@ -39,7 +40,8 @@ Mã: `AgvnNewArchives` (chọn tệp nào để mời, xếp thứ tự, Java th
 - Không mời khi chưa cài đặt xong lần đầu, hoặc khi app chưa có quyền truy cập tệp.
 - Phần giải nén dở là thư mục ẩn `.<tên>.agvn-dang-giai-nen` trong Bộ nhớ trong/AGVN. App tìm một lần mỗi khi mở, ngoài
   luồng giao diện, và chỉ xóa đúng thư mục kiểu đó khi người chơi bấm (`AgvnUnpackLeftover`, `AgvnUnpackStopped`; test:
-  `AgvnUnpackLeftoverTest`).
+  `AgvnUnpackLeftoverTest`). Phần chép dở nằm ở nơi đang dán (`.agvn-dang-dan`) hoặc trong thư mục game
+  (`.agvn-ban-va/moi`): app ghi lại chỗ khi bắt đầu, và chỉ xem những chỗ đã ghi.
 
 ## Thử máy
 

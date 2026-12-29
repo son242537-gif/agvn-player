@@ -15,15 +15,21 @@ import com.winlator.cmod.R;
 
 import java.io.File;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /**
  * When the app starts: what a stopped unpacking left ({@link AgvnUnpackLeftover}) is shown once, with its size and
- * "Giải nén lại", while the archive is still there, or "Xóa". Nothing is deleted before the player says so.
+ * "Giải nén lại", while the archive is still there, or "Xóa"; of a stopped copy, "Xóa" only. Nothing is deleted before
+ * the player says so.
  */
 final class AgvnUnpackStopped {
     /** The archive unpacked last, and the leftovers the player closed the question about. */
     private static final String PREF_ARCHIVE = "agvn_unpack_archive", PREF_LEFT = "agvn_unpack_left_known";
+    /** The copies that run, or were stopped ({@link AgvnUnpackLeftover#copying}). */
+    private static final String PREF_COPIES = "agvn_copies_running";
+    /** Where this run of the app copies: no leftover. */
+    private static final Set<String> COPYING = new HashSet<>();
     /** Less than this is not worth a question. */
     private static final long MIN_BYTES = 1L << 20;
     /** Looked for once in a start of the app: what stops an unpacking ends the app too. */
@@ -44,15 +50,44 @@ final class AgvnUnpackStopped {
         prefs(ctx).edit().putString(PREF_ARCHIVE, AgvnUnpackLeftover.note(archive, System.currentTimeMillis())).apply();
     }
 
+    /** {@code name} is being copied by way of the hidden {@code work}: noted, to be found when the app is ended before the end. */
+    static void copying(Context ctx, File work, String name) {
+        note(ctx, work, AgvnUnpackLeftover.copying(work, name, System.currentTimeMillis()));
+    }
+
+    /** That copy has ended, however it did. */
+    static void copied(Context ctx, File work) {
+        note(ctx, work, null);
+    }
+
+    private static void note(Context ctx, File work, String note) {
+        synchronized (COPYING) {
+            String path = work.getAbsolutePath();
+            Set<String> notes = new HashSet<>(prefs(ctx).getStringSet(PREF_COPIES, new HashSet<>()));
+            notes.removeIf(old -> old.contains("\n" + path + "\n"));
+            if (note != null) notes.add(note);
+            prefs(ctx).edit().putStringSet(PREF_COPIES, notes).apply();
+            if (note != null) COPYING.add(path);
+            else COPYING.remove(path);
+        }
+    }
+
     /** What to ask about; null for nothing. Slow: off the main thread. */
     static AgvnUnpackStopped look(Context ctx) {
         if (looked || AgvnUnpackService.running()) return null;
         looked = true;
         SharedPreferences prefs = prefs(ctx);
         Set<String> known = prefs.getStringSet(PREF_LEFT, new HashSet<>());
-        for (AgvnUnpackLeftover left : AgvnUnpackLeftover.find(AgvnGameImporter.getGamesRoot())) {
+        List<AgvnUnpackLeftover> found = AgvnUnpackLeftover.find(AgvnGameImporter.getGamesRoot());
+        synchronized (COPYING) {
+            for (String note : prefs.getStringSet(PREF_COPIES, new HashSet<>())) {
+                AgvnUnpackLeftover left = AgvnUnpackLeftover.ofCopy(note);
+                if (left != null && !COPYING.contains(left.dir.getPath())) found.add(left);
+            }
+        }
+        for (AgvnUnpackLeftover left : found) {
             long bytes = known.contains(left.key()) ? 0 : left.bytes();
-            if (bytes >= MIN_BYTES) return new AgvnUnpackStopped(left, bytes, left.archive(prefs.getString(PREF_ARCHIVE, null)));
+            if (bytes >= MIN_BYTES) return new AgvnUnpackStopped(left, bytes, left.copy ? null : left.archive(prefs.getString(PREF_ARCHIVE, null)));
         }
         return null;
     }
@@ -65,9 +100,11 @@ final class AgvnUnpackStopped {
             return false;
         }
         String size = Formatter.formatShortFileSize(a, bytes);
+        int ask = left.copy ? R.string.agvn_nc_nen_left_copy_ask
+                : archive != null ? R.string.agvn_nc_nen_left_ask : R.string.agvn_nc_nen_left_ask_gone;
         AlertDialog.Builder dialog = new AlertDialog.Builder(a)
-                .setTitle(R.string.agvn_nc_nen_left_title)
-                .setMessage(a.getString(archive != null ? R.string.agvn_nc_nen_left_ask : R.string.agvn_nc_nen_left_ask_gone, left.name(), size))
+                .setTitle(left.copy ? R.string.agvn_nc_nen_left_copy_title : R.string.agvn_nc_nen_left_title)
+                .setMessage(a.getString(ask, left.name(), size))
                 .setOnCancelListener(d -> keep(a))
                 .setOnDismissListener(d -> closed.run());
         if (archive != null) {
@@ -98,6 +135,7 @@ final class AgvnUnpackStopped {
     private void delete(MainActivity a, String size) {
         AgvnUnpackDialog.WORK.execute(() -> {
             boolean gone = left.delete();
+            if (gone && left.copy) copied(a, left.dir);
             a.runOnUiThread(() -> Toast.makeText(a, gone ? a.getString(R.string.agvn_nc_nen_left_deleted, size)
                     : a.getString(R.string.agvn_nc_nen_left_not_deleted), Toast.LENGTH_LONG).show());
         });

@@ -98,4 +98,33 @@ public class AgvnUnpackLeftoverTest {
         assertTrue(archive.delete());
         assertNull("deleted since", left.archive(note));
     }
+
+    @Test
+    public void aStoppedCopyIsFoundWhereItWasNoted() throws Exception {
+        File download = tmp.newFolder("Download"), work = new File(download, AgvnFilePaste.PARTIAL);
+        String note = AgvnUnpackLeftover.copying(work, "Hoa", 1_700_000_000_000L);
+        assertNull("it ended", AgvnUnpackLeftover.ofCopy(note));
+        AgvnUnpackFixtures.write(new File(work, "www/a.bin"), new byte[1000]);
+        AgvnUnpackLeftover left = AgvnUnpackLeftover.ofCopy(note);
+        assertEquals("Hoa", left.name());
+        assertEquals(1000, left.bytes());
+        assertFalse("a later one there is asked about on its own", left.key().equals(AgvnUnpackLeftover.ofCopy(AgvnUnpackLeftover.copying(work, "Hoa", 5)).key()));
+        assertTrue(left.delete());
+        assertFalse(work.exists());
+
+        // of a patch only what was not copied yet: what it replaced is the game's
+        File game = new File(games, "Hoa"), staging = AgvnPatch.staging(game), old = new File(staging.getParentFile(), "1/cu");
+        AgvnUnpackFixtures.write(new File(staging, "ban va/a.dll"), new byte[10]);
+        AgvnUnpackFixtures.write(new File(old, "a.dll"), new byte[10]);
+        assertTrue(AgvnUnpackLeftover.ofCopy(AgvnUnpackLeftover.copying(staging, "viet.zip", 1)).delete());
+        assertTrue(new File(old, "a.dll").isFile());
+
+        // nothing else is taken for one, whatever a note says
+        for (File other : new File[]{old, old.getParentFile(), staging.getParentFile(), game, download})
+            assertNull(other.getPath(), AgvnUnpackLeftover.ofCopy(AgvnUnpackLeftover.copying(other, "x", 1)));
+        assertNull(AgvnUnpackLeftover.ofCopy("?\n" + work + "\nx"));
+        assertNull(AgvnUnpackLeftover.ofCopy(""));
+        AgvnFilePasteTest.link(work, game);
+        assertNull("a link", AgvnUnpackLeftover.ofCopy(note));
+    }
 }

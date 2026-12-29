@@ -49,7 +49,7 @@ public final class AgvnPatchGame {
 
     private void open() {
         AgvnUnpackDialog.WORK.execute(() -> {
-            AgvnPatch.clear(dir); // left by a run the phone stopped
+            clearNow(); // left by a run the phone stopped
             List<AgvnPatch> applied = AgvnPatch.applied(dir);
             onScreen(() -> {
                 if (applied.isEmpty()) {
@@ -69,11 +69,14 @@ public final class AgvnPatchGame {
     }
 
     private void pick() {
-        AgvnPatchPickHost.show(a, archive -> AgvnUnpackDialog.start(a, archive, AgvnPatch.staging(dir), (result, password) ->
-                AgvnUnpackDialog.WORK.execute(() -> {
-                    AgvnPatchPlace place = AgvnPatchPlace.find(dir, result.dir, result.top);
-                    onScreen(() -> ask(archive.getName(), place));
-                })));
+        AgvnPatchPickHost.show(a, archive -> {
+            AgvnUnpackStopped.copying(a, AgvnPatch.staging(dir), archive.getName());
+            AgvnUnpackDialog.start(a, archive, AgvnPatch.staging(dir), (result, password) ->
+                    AgvnUnpackDialog.WORK.execute(() -> {
+                        AgvnPatchPlace place = AgvnPatchPlace.find(dir, result.dir, result.top);
+                        onScreen(() -> ask(archive.getName(), place));
+                    }));
+        });
     }
 
     /** Where it goes and what it replaces; nothing of the game has changed yet. */
@@ -95,7 +98,12 @@ public final class AgvnPatchGame {
     }
 
     private void clear() {
-        AgvnUnpackDialog.WORK.execute(() -> AgvnPatch.clear(dir));
+        AgvnUnpackDialog.WORK.execute(this::clearNow);
+    }
+
+    private void clearNow() {
+        AgvnPatch.clear(dir);
+        AgvnUnpackStopped.copied(a, AgvnPatch.staging(dir));
     }
 
     private void copy(String name, AgvnPatchPlace place) {
@@ -106,7 +114,7 @@ public final class AgvnPatchGame {
                 before[0] = AgvnPatch.applied(dir).size();
                 done = AgvnPatch.apply(dir, name, place, listener) != null;
             } finally {
-                AgvnPatch.clear(dir);
+                clearNow();
             }
             return done ? a.getString(R.string.agvn_nc_nen_patch_done, name, title) : null;
         }, () -> AgvnPatch.applied(dir).size() > before[0] ? R.string.agvn_nc_nen_patch_undo_failed : R.string.agvn_nc_nen_patch_failed);

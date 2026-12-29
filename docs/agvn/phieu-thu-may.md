@@ -163,9 +163,12 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 8. Quản lý tệp: chép một thư mục game vài GB, khóa màn hình ba phút rồi mở lại: thông báo vẫn chạy phần trăm, chép xong đủ.
    Chép lần nữa, xoay máy giữa chừng: xong thì danh sách tự hiện thư mục mới. Cắt một game đã có trong thư viện sang thẻ nhớ
    rồi dán, sau đó đổi tên thư mục của nó: "Thư viện đã nhận chỗ mới của game", bìa còn, bấm Chơi vẫn vào, save còn.
+   Đổi tên cả thư mục một game web không phải RPG Maker (TyranoBuilder): save cũng còn. Đang chép thì buộc dừng app, rồi
+   mở lại: "Có phần chép dở" kèm dung lượng, bấm "Xóa" thì máy trống thêm chừng đó.
 9. Chạm bìa game → "Nâng cao" → "Chép bản dịch, bản vá", chọn một tệp nén có vài tệp trùng tên với game: hộp hỏi nêu đúng nơi
    chép và các tệp sẽ bị thay. Chép, vào game thấy đổi. Chép thêm một bản nữa đè lên, rồi "Hoàn tác bản gần nhất" hai lần:
-   game trở lại như lúc đầu.
+   game trở lại như lúc đầu. Thử thêm một game Ren'Py với bản dịch chỉ có `game/tl/<tên>/`: nơi chép đúng là `game/tl`, không
+   thay tệp nào của game; vào chơi, thoát, hoàn tác, vào lại: game là bản gốc.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

@@ -4,9 +4,11 @@
     <string name="agvn_nc_nen_left_title">Ada sisa ekstraksi</string>
     <string name="agvn_nc_nen_left_ask">Terakhir kali, ekstraksi \"%1$s\" berhenti di tengah jalan. Sisanya memakan %2$s dan tidak bisa dimainkan.\n\nEkstrak lagi, atau hapus untuk mengosongkan ruang?</string>
     <string name="agvn_nc_nen_left_ask_gone">Terakhir kali, ekstraksi \"%1$s\" berhenti di tengah jalan. Sisanya memakan %2$s dan tidak bisa dimainkan.\n\nHapus untuk mengosongkan ruang?</string>
+    <string name="agvn_nc_nen_left_copy_title">Ada sisa salinan</string>
+    <string name="agvn_nc_nen_left_copy_ask">Terakhir kali, penyalinan \"%1$s\" berhenti di tengah jalan. Sisanya memakan %2$s dan tidak bisa dipakai.\n\nHapus untuk mengosongkan ruang?</string>
     <string name="agvn_nc_nen_left_again">Ekstrak lagi</string>
     <string name="agvn_nc_nen_left_delete">Hapus</string>
-    <string name="agvn_nc_nen_left_deleted">Sisa ekstraksi dihapus, ruang kosong bertambah %1$s.</string>
+    <string name="agvn_nc_nen_left_deleted">Sisanya dihapus, ruang kosong bertambah %1$s.</string>
     <string name="agvn_nc_nen_left_not_deleted">Sisanya belum terhapus semua. Aplikasi akan bertanya lagi saat dibuka berikutnya.</string>
     <string name="agvn_nc_nen_busy">Aplikasi sedang mengekstrak, menyalin, menghapus, atau memeriksa file lain. Tunggu sampai selesai, lalu ketuk lagi.</string>
     <string name="agvn_nc_nen_keep_open">Anda boleh pindah ke aplikasi lain, proses ini tetap berjalan (lihat notifikasi). Jangan tutup AGVN Player dengan menggesernya.</string>

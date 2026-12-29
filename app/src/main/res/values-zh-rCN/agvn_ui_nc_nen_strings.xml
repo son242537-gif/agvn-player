@@ -4,6 +4,8 @@
     <string name="agvn_nc_nen_left_title">有未完成的解压</string>
     <string name="agvn_nc_nen_left_ask">上次解压“%1$s”时中途停止了。留下的部分占用 %2$s，无法游玩。\n\n要重新解压，还是删除以释放空间？</string>
     <string name="agvn_nc_nen_left_ask_gone">上次解压“%1$s”时中途停止了。留下的部分占用 %2$s，无法游玩。\n\n删除以释放空间吗？</string>
+    <string name="agvn_nc_nen_left_copy_title">有未完成的复制</string>
+    <string name="agvn_nc_nen_left_copy_ask">上次复制“%1$s”时中途停止了。留下的部分占用 %2$s，无法使用。\n\n删除以释放空间吗？</string>
     <string name="agvn_nc_nen_left_again">重新解压</string>
     <string name="agvn_nc_nen_left_delete">删除</string>
     <string name="agvn_nc_nen_left_deleted">已删除未完成的部分，释放了 %1$s。</string>
