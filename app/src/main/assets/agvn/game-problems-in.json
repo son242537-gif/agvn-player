@@ -170,7 +170,7 @@
     },
     "file-not-found": {
       "title": "File game tidak ditemukan",
-      "cause": "Wine melaporkan \"File not found.\": file exe game, atau file yang dibutuhkan game, sudah tidak ada di tempat semula. Jika Anda baru saja mengganti nama, memindahkan, atau menghapus folder game, salin lagi folder itu lalu tambahkan ulang game ke pustaka."
+      "cause": "Wine melaporkan \"File not found.\": file exe game, atau file yang dibutuhkan game, sudah tidak ada di tempat semula. Jika Anda baru saja mengganti nama atau memindahkan folder game, buka halaman detail game, pilih \"Lanjutan\", lalu \"Tunjukkan lagi foldernya\". Jika folder itu terhapus atau ada file yang hilang, salin lagi game ke tempat semula."
     },
     "dll-no-access": {
       "title": "Game tidak bisa membuka pustaka DLL-nya",

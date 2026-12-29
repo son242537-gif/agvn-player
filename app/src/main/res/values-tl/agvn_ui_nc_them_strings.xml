@@ -34,4 +34,19 @@
     <string name="agvn_nc_setup_half">Hindi pa mabubuksan ang mga Windows game hangga\'t hindi ito tapos. Kung pipiliin mo ang \"Mamaya na\", itutuloy ito ng app sa susunod na buksan mo.</string>
     <string name="agvn_nc_saves_copied">Naidagdag ang \"%1$s\". Bagong bersyon ito ng \"%2$s\": kinopya na ng app dito ang mga save ng luma. Mula ngayon, may sariling save ang bawat bersyon.</string>
     <string name="agvn_nc_saves_left">Naidagdag ang \"%1$s\". Bagong bersyon ito ng \"%2$s\", pero hindi kinopya ang mga lumang save, dahil may sarili nang save ang bagong bersyon o iba ang lugar ng mga save nito. Buo pa ang mga lumang save sa lumang bersyon, kaya huwag muna itong burahin.\n\nPara ituloy ang mga lumang save: pindutin ang ⋮ sa lumang bersyon, piliin ang \"I-export ang save\", saka gamitin ang \"I-import ang save\" sa bagong bersyon.</string>
+    <string name="agvn_nc_place_card_out">Hindi nakakabit ang memory card o USB drive na may larong ito.</string>
+    <string name="agvn_nc_place_card_out_do">Ikabit ito ulit, saka i-tap ang \"Laruin\". Kung kinopya mo ang laro sa ibang lugar, i-tap ang \"Ituro ulit ang folder\".</string>
+    <string name="agvn_nc_place_folder">Wala na ang folder ng larong ito. Baka inilipat, pinalitan ng pangalan o binura ito.</string>
+    <string name="agvn_nc_place_folder_do">Dating lugar: %1$s\n\nKung nasa phone pa ang laro, i-tap ang \"Ituro ulit ang folder\" at piliin ang bagong lugar. Hindi mo na kailangang idagdag ulit ang laro, at mananatili ang mga setting nito.</string>
+    <string name="agvn_nc_place_program">Wala ang file na \"%1$s\" na nagpapatakbo ng laro sa folder nito.</string>
+    <string name="agvn_nc_place_program_do">Baka pinalitan ng pangalan o binura ang file, o hindi kumpleto ang pagkopya. Kopyahin ulit ang laro. Kung napalitan lang ang pangalan, i-tap ang \"Piliin ulit ang file\".</string>
+    <string name="agvn_nc_place_point">Ituro ulit ang folder</string>
+    <string name="agvn_nc_place_not_here">Wala roon ang larong ito. Buksan ang folder na may file nitong \"%1$s\", saka subukan ulit. Kung ibang laro iyon, gamitin ang \"Magdagdag ng game\".</string>
+    <string name="agvn_nc_place_unsure">Nakita sa:\n%1$s\n\nHindi sigurado ang app kung ito nga ang \"%2$s\". Kung ibang laro ito, maghahalo ang mga save at setting ng dalawang laro.</string>
+    <string name="agvn_nc_place_same">Oo, ito nga</string>
+    <string name="agvn_nc_place_done">Nasa bagong lugar na ang \"%1$s\":\n%2$s</string>
+    <string name="agvn_nc_place_failed">Hindi napalitan ang folder. Baka puno na ang phone: magbura ng ilang file, saka subukan ulit. Walang nagbago sa mga save at setting ng laro.</string>
+    <string name="agvn_nc_place_page_saves">Napalitan na ang folder. Sa Magaang Takbo, iniuugnay ng larong ito ang mga save sa pangalan ng folder. Kung hindi mo makita ang mga lumang save sa laro, ibalik sa \"%1$s\" ang pangalan ng folder, saka ituro ito ulit.</string>
+    <string name="agvn_nc_place_twin">Mayroon nang \"%1$s\" sa library, na dating nasa:\n%2$s\n(hindi na ito makita ng app doon)\n\nAng kopyang idinadagdag mo ay nasa:\n%3$s\n\nKung ito pa rin ang larong iyon, i-tap ang \"Gamitin ang lumang entry\": mananatili ang mga key, graphics at lahat ng inayos mo. Kung ibang laro ito, i-tap ang \"Itago ang dalawa\".</string>
+    <string name="agvn_nc_place_reuse">Gamitin ang lumang entry</string>
 </resources>

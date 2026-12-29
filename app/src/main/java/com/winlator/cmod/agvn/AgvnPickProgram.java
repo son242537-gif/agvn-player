@@ -23,12 +23,15 @@ final class AgvnPickProgram {
         new AlertDialog.Builder(a)
                 .setTitle(s.name)
                 .setMessage(R.string.agvn_nc_lib_no_program)
-                .setPositiveButton(R.string.agvn_nc_lib_pick_program, (d, w) -> {
-                    if (AgvnGameImporter.storageBlocked()) AgvnImportDialog.show(a); // the permission question first
-                    else AgvnPickProgramHost.show(a, s);
-                })
+                .setPositiveButton(R.string.agvn_nc_lib_pick_program, (d, w) -> choose(a, s))
                 .setNegativeButton(R.string.agvn_close, null)
                 .show();
+    }
+
+    /** The folder picker, opened at the game's folder when that is there. */
+    static void choose(MainActivity a, Shortcut s) {
+        if (AgvnGameImporter.storageBlocked()) AgvnImportDialog.show(a); // the permission question first
+        else AgvnPickProgramHost.show(a, new File(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR)), (file, close) -> picked(a, s, file, close));
     }
 
     /** {@code file}: the game file tapped, or the game's folder. {@code onImported} runs once the card has its program. */
