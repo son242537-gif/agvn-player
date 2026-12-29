@@ -111,6 +111,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         com.winlator.cmod.agvn.AgvnDoctorDialog.checkAsync(this); // AGVN: ask about the last game's problem ("Tự sửa lỗi")
         com.winlator.cmod.agvn.AgvnUpdateBadge.refresh(this); // AGVN: a red dot on "Cài đặt" while a newer version is out
         com.winlator.cmod.agvn.AgvnUpdateRetry.onResume(this); // AGVN: the other way to install, when one did not
+        com.winlator.cmod.agvn.AgvnUpdateEnd.onResume(this); // AGVN: the update's download, or how it ended meanwhile
         com.winlator.cmod.agvn.AgvnOpenArchiveActivity.onResume(this); // AGVN: an archive opened with the app from another app
         com.winlator.cmod.agvn.AgvnGuideActivity.onResume(this); // AGVN: a button of "Hướng dẫn" opens its screen here
         com.winlator.cmod.agvn.AgvnNewArchive.onResume(this); // AGVN: a game archive that has just arrived in Download

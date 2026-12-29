@@ -27,6 +27,7 @@ thử trên máy thì thêm một dòng vào lượt hợp với nó.
 | 13 | Bàn phím, chuột, tay cầm thật | | | | |
 | 14 | Bản mới của game, mod, tệp nén, gói tải thêm | | | | |
 | 15 | Máy Mali, PowerVR, máy yếu | | | | |
+| 16 | Chế độ máy bay, trước mỗi bản | | | | |
 
 **Đã thấy chạy trên POCO ngày 29/12/2026**, khi thử bản kế tiếp, nên không có trong phiếu: RPG Maker 2000 bằng EasyRPG và
 Ruby 1.8.7 với game tự dựng, thanh "Thoát game?", nút tạm dừng, khung game nhỏ được phóng to, game MV/MZ thiếu tệp.
@@ -169,6 +170,17 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    chép và các tệp sẽ bị thay. Chép, vào game thấy đổi. Chép thêm một bản nữa đè lên, rồi "Hoàn tác bản gần nhất" hai lần:
    game trở lại như lúc đầu. Thử thêm một game Ren'Py với bản dịch chỉ có `game/tl/<tên>/`: nơi chép đúng là `game/tl`, không
    thay tệp nào của game; vào chơi, thoát, hoàn tác, vào lại: game là bản gốc.
+10. Cập nhật app bằng Wi-Fi: hộp tải ghi số MB. Khoá màn hình một phút, mở lại: số MB đã tăng. Tắt Wi-Fi 30 giây (tắt cả dữ liệu
+    di động) rồi bật: tải tiếp, không về 0. Bấm "Tải ở nền", mở một game, chờ tải xong: chỉ có thông báo, không gì đè lên game; về
+    thư viện thì app hỏi "Cài ngay". Làm lại, lần này thoát một game Windows khi chưa tải xong: về thư viện, app báo tải tiếp ở nền,
+    số MB đi tiếp từ chỗ dở.
+11. Làm lại khi chỉ có dữ liệu di động: app hỏi trước khi tải. Đang tải bằng Wi-Fi mà tắt Wi-Fi: hộp ghi đang chờ Wi-Fi, bấm "Dùng
+    mạng di động" thì tải tiếp. Đang tải bằng Wi-Fi mà bật VPN: vẫn tải, không ghi mất Wi-Fi. Vừa giải nén game vừa tải:
+    hai thông báo, "Hủy" cái nào dừng cái đó.
+12. Cập nhật xong: Cài đặt → "Cập nhật ứng dụng" → "Bản này có gì mới" có ghi chú. Đổi app sang tiếng Anh: ghi chú tiếng Anh.
+13. Máy đang ở bản liền trước (mã trên 162): hộp mời ghi "Chỉ cần tải khoảng … MB". Bấm "Cập nhật": tải vài chục MB, hộp ghi "Đang
+    ghép bản mới" dưới một phút, rồi trình cài hiện như thường, cài được. Làm lại trên máy 4 GB RAM: app không văng. Bấm "Hủy" lúc
+    đang ghép, rồi "Cập nhật" lần nữa: ghép lại từ đầu, cài được.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 
@@ -179,6 +191,20 @@ Nhờ hai, ba người chơi có máy Mali hoặc Adreno 6xx, 4-8 GB RAM: chơi 
 2. Hộp "Assertion failed!", bấm OK: "Driver đồ họa bị lỗi khi game vẽ hình", thử nút đầu.
 3. Godot tự tắt khi vẽ hình: app mời Vulkan, rồi Direct3D 11 (ANGLE).
 4. Game nặng: "GPU hết bộ nhớ dựng hình" có nút hạ "Đồ họa".
+
+## 16. Chế độ máy bay, trước mỗi bản
+
+Trang tải ghi "Chơi không cần mạng", nên bản nào cũng phải thử lại điều đó. Cần mỗi cách chạy một game đã chơi được: Windows,
+RPG Maker MV hoặc MZ, Ren'Py, RPG Maker XP/VX/VX Ace, RPG Maker 2000/2003, KiriKiri, Godot, Electron.
+
+1. Cài bản mới, bật chế độ máy bay, tắt cả Wi-Fi, rồi vuốt tắt app và mở lại: thư viện hiện như thường, không hộp báo lỗi nào.
+2. Mở lần lượt từng game, chơi một phút, lưu, thoát, mở lại: save còn, không game nào chờ lâu hơn lúc có mạng hay đòi mạng.
+   Làm nhanh bằng cáp: `adb shell cmd connectivity airplane-mode enable` (Android 11 trở lên), chạy `thu-tren-may.py` với danh
+   sách game thường dùng, rồi `adb shell cmd connectivity airplane-mode disable`.
+3. Thêm một game mới từ tệp nén: giải nén, thêm, mở được.
+4. Game cần phần tải thêm mà máy chưa có (Proton 10, Proton 11, .NET, RTP): app nói không có mạng, không văng, không đứng.
+5. "Kiểm tra cập nhật": app nói không kết nối được, app vẫn dùng bình thường.
+6. Bản nào cũng thử thêm một máy vừa xoá dữ liệu app: cài bộ chạy game và mở game đầu tiên không cần mạng.
 
 ## Hai tuần một lần: thử trước WebView sắp ra
 

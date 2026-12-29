@@ -342,7 +342,6 @@
     <string name="agvn_update_available">Bản mới: %1$s (%2$s)\nBản đang dùng: %3$s\n\n%4$sGame, save và cài đặt vẫn giữ nguyên. Tệp khá nặng, nên dùng Wi-Fi.</string>
     <string name="agvn_update_now">Cập nhật</string>
     <string name="agvn_update_later">Để sau</string>
-    <string name="agvn_update_downloading">Đang tải… %1$d%%</string>
     <string name="agvn_update_verifying">Đang kiểm tra tệp tải về…</string>
     <string name="agvn_update_paused">Đã dừng tải. Lần sau bấm Cập nhật sẽ tải tiếp.</string>
     <string name="agvn_update_failed">Không cập nhật được: %1$s</string>

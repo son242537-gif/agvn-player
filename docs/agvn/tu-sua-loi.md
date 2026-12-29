@@ -4555,7 +4555,7 @@ Anh Sơn yêu cầu ngày 08/11/2026: thêm tiếng Anh, Thái, Indonesia, Filip
 - **Kiểm:**
   - `python3 tools/agvn/check_translations.py`: tên chuỗi, `%1$s`, dấu `\'`, số mục của mảng, `{placeholder}`.
   - `AgvnLanguageTest`: mỗi ngôn ngữ dịch đủ 78 mục "Tự sửa lỗi" và giữ đúng chỗ điền.
-  - Bản dịch do máy làm, chưa có người bản ngữ đọc lại.
+  - Bản dịch do máy làm, chưa có người bản ngữ đọc lại. 100 câu cần đọc trước: [`cau-quan-trong`](./cau-quan-trong/README.md).
 - **Chữ trong mã, đã tách ra file chuỗi và dịch:** `values*/agvn_ui_<vùng>_strings.xml`.
   - `library`: thư viện, chi tiết game, sửa lối tắt, sao lưu save.
   - `container`: môi trường chạy.

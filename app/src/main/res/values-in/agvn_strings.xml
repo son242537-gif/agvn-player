@@ -342,7 +342,6 @@
     <string name="agvn_update_available">Versi baru: %1$s (%2$s)\nVersi saat ini: %3$s\n\n%4$sGame, save, dan pengaturan tetap aman. File cukup besar, sebaiknya pakai Wi-Fi.</string>
     <string name="agvn_update_now">Perbarui</string>
     <string name="agvn_update_later">Nanti saja</string>
-    <string name="agvn_update_downloading">Mengunduh… %1$d%%</string>
     <string name="agvn_update_verifying">Memeriksa file unduhan…</string>
     <string name="agvn_update_paused">Unduhan dihentikan. Ketuk Perbarui lain kali untuk melanjutkan.</string>
     <string name="agvn_update_failed">Gagal memperbarui: %1$s</string>

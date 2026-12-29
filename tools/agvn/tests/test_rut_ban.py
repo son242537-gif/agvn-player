@@ -100,6 +100,20 @@ class TakenBack(unittest.TestCase):
         code, said = self.world.run("kiem-ban-dang.ps1", "-BanThu")
         self.assertEqual(1, code, said)
 
+    def test_phones_on_a_test_build_taken_back_get_the_next_version_as_a_patch(self):
+        engine = os.urandom(200_000)
+        self.world.publish(165, "0.1.150-thu165", "ban-thu", engine)
+        code, said = self.world.run("rut-ban.ps1", "-Ban", "0.1.150-thu165")
+        self.assertEqual(0, code, said)
+        self.world.version(166, "0.1.150")
+        self.world.commit()
+        ban_gia.make_apk(self.world.apk, 166, "0.1.150", engine=engine)
+        code, said = self.world.run("dang-ban-cap-nhat.ps1", "-DryRun")
+        self.assertEqual(0, code, said)
+        with open(os.path.join(self.world.source, "build", "agvn-update", "agvn-update.txt"), encoding="utf-8") as f:
+            self.assertIn("\npatch=165 ", f.read())
+        self.assertIn("ĐẠT   máy ở mã 165 chỉ phải tải 1 MB", said)
+
     def test_the_page_is_read_over_the_network_as_a_phone_reads_it(self):
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(
             LikeGitHub, directory=self.world.page))

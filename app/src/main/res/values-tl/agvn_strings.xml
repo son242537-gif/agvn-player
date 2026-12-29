@@ -336,7 +336,6 @@
     <string name="agvn_update_available">Bagong bersyon: %1$s (%2$s)\nKasalukuyang bersyon: %3$s\n\n%4$sMananatili ang mga game, save at settings. Malaki ang file, mas mabuting gumamit ng Wi-Fi.</string>
     <string name="agvn_update_now">I-update</string>
     <string name="agvn_update_later">Mamaya na</string>
-    <string name="agvn_update_downloading">Dina-download… %1$d%%</string>
     <string name="agvn_update_verifying">Sinusuri ang na-download na file…</string>
     <string name="agvn_update_paused">Huminto ang pag-download. Sa susunod na pindutin ang I-update, itutuloy ito.</string>
     <string name="agvn_update_failed">Hindi ma-update: %1$s</string>
