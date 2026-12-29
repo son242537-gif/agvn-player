@@ -46,7 +46,7 @@
     <string name="agvn_ui_library_remove">Alisin</string>
     <string name="agvn_ui_library_picked">Napili</string>
     <string name="agvn_ui_library_not_picked">Hindi napili</string>
-    <string name="agvn_ui_library_remove_many_question">Alisin sa library ang %1$d napiling game?\nMananatili sa phone ang mga file ng game at ang mga save. Ang mawawala lang ay ang mga setting na binago mo para sa mga game na ito.</string>
+    <string name="agvn_ui_library_remove_many_question">Alisin sa library ang %1$d napiling game?\nMananatili sa phone ang mga file ng game at ang mga save. Ang mawawala lang ay ang mga setting na binago mo para sa mga game na ito.\nPara burahin din ang mga file ng game: Settings → Storage.</string>
     <string name="agvn_ui_library_removed_many">Naalis sa library ang %1$d game.</string>
     <string name="agvn_ui_library_shortcut_removed">Naalis ang game.</string>
     <string name="agvn_ui_library_pick_environment">Pumili ng environment</string>

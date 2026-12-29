@@ -172,6 +172,14 @@
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
             android:exported="false" />
 
+        <!-- AGVN: "Dung lượng" in Cài đặt: each game's size, a game removed with its files -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnStorageActivity"
+            android:theme="@style/AppThemeFullscreen.Dark"
+            android:screenOrientation="fullUser"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
+            android:exported="false" />
+
         <activity
             android:name="com.winlator.cmod.agvn.AgvnHtmlActivity"
             android:theme="@style/AppThemeFullscreen.Dark"

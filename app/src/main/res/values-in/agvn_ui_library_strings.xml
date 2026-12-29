@@ -46,7 +46,7 @@
     <string name="agvn_ui_library_remove">Hapus</string>
     <string name="agvn_ui_library_picked">Dipilih</string>
     <string name="agvn_ui_library_not_picked">Belum dipilih</string>
-    <string name="agvn_ui_library_remove_many_question">Hapus %1$d game yang dipilih dari pustaka?\nFile game dan save tetap ada di ponsel. Yang hilang hanya pengaturan yang Anda ubah untuk game-game ini.</string>
+    <string name="agvn_ui_library_remove_many_question">Hapus %1$d game yang dipilih dari pustaka?\nFile game dan save tetap ada di ponsel. Yang hilang hanya pengaturan yang Anda ubah untuk game-game ini.\nUntuk menghapus file game juga: Pengaturan → Penyimpanan.</string>
     <string name="agvn_ui_library_removed_many">%1$d game dihapus dari pustaka.</string>
     <string name="agvn_ui_library_shortcut_removed">Game dihapus.</string>
     <string name="agvn_ui_library_pick_environment">Pilih lingkungan</string>

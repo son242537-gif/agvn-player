@@ -226,6 +226,11 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
                     activity?.let { com.winlator.cmod.agvn.AgvnImportDialog.show(it) }
                 }
             }
+            item("agvn-storage") {
+                NavigationRow(Icons.Outlined.Storage, stringResource(R.string.agvn_nc_dung_title), stringResource(R.string.agvn_nc_dung_summary)) {
+                    com.winlator.cmod.agvn.AgvnStorageActivity.open(context)
+                }
+            }
             if (passwords.value) item("agvn-passwords") {
                 NavigationRow(Icons.Outlined.Key, stringResource(R.string.agvn_nc_passwords_title), stringResource(R.string.agvn_nc_passwords_summary)) {
                     com.winlator.cmod.agvn.askToForgetAgvnPasswords(context, passwords)

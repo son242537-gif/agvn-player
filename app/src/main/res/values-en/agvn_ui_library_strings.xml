@@ -46,7 +46,7 @@
     <string name="agvn_ui_library_remove">Remove</string>
     <string name="agvn_ui_library_picked">Selected</string>
     <string name="agvn_ui_library_not_picked">Not selected</string>
-    <string name="agvn_ui_library_remove_many_question">Remove %1$d selected game(s) from the library?\nThe game files and your saves stay on your phone. Only the settings you changed for these games are lost.</string>
+    <string name="agvn_ui_library_remove_many_question">Remove %1$d selected game(s) from the library?\nThe game files and your saves stay on your phone. Only the settings you changed for these games are lost.\nTo delete the game files too: Settings → Storage.</string>
     <string name="agvn_ui_library_removed_many">Removed %1$d game(s) from the library.</string>
     <string name="agvn_ui_library_shortcut_removed">Game removed.</string>
     <string name="agvn_ui_library_pick_environment">Choose an environment</string>

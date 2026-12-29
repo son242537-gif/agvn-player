@@ -49,7 +49,7 @@
     <string name="agvn_ui_library_remove">Xóa</string>
     <string name="agvn_ui_library_picked">Đã chọn</string>
     <string name="agvn_ui_library_not_picked">Chưa chọn</string>
-    <string name="agvn_ui_library_remove_many_question">Xóa %1$d game đã chọn khỏi thư viện?\nTệp game và save vẫn còn trong máy. Chỉ mất cài đặt bạn đã chỉnh cho các game này.</string>
+    <string name="agvn_ui_library_remove_many_question">Xóa %1$d game đã chọn khỏi thư viện?\nTệp game và save vẫn còn trong máy. Chỉ mất cài đặt bạn đã chỉnh cho các game này.\nMuốn xóa cả tệp game: Cài đặt → Dung lượng.</string>
     <string name="agvn_ui_library_removed_many">Đã xóa %1$d game khỏi thư viện.</string>
     <string name="agvn_ui_library_shortcut_removed">Đã xóa game khỏi thư viện.</string>
     <string name="agvn_ui_library_pick_environment">Chọn môi trường chạy</string>

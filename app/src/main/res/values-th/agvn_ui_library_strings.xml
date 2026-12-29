@@ -46,7 +46,7 @@
     <string name="agvn_ui_library_remove">ลบ</string>
     <string name="agvn_ui_library_picked">เลือกแล้ว</string>
     <string name="agvn_ui_library_not_picked">ยังไม่ได้เลือก</string>
-    <string name="agvn_ui_library_remove_many_question">ลบ %1$d เกมที่เลือกออกจากคลังเกม?\nไฟล์เกมและเซฟยังอยู่ในเครื่อง จะหายไปเฉพาะการตั้งค่าที่คุณปรับไว้สำหรับเกมเหล่านี้</string>
+    <string name="agvn_ui_library_remove_many_question">ลบ %1$d เกมที่เลือกออกจากคลังเกม?\nไฟล์เกมและเซฟยังอยู่ในเครื่อง จะหายไปเฉพาะการตั้งค่าที่คุณปรับไว้สำหรับเกมเหล่านี้\nถ้าจะลบไฟล์เกมด้วย: ตั้งค่า → พื้นที่จัดเก็บ</string>
     <string name="agvn_ui_library_removed_many">ลบ %1$d เกมออกจากคลังเกมแล้ว</string>
     <string name="agvn_ui_library_shortcut_removed">ลบเกมแล้ว</string>
     <string name="agvn_ui_library_pick_environment">เลือกสภาพแวดล้อม</string>
