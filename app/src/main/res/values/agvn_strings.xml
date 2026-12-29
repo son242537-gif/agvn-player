@@ -176,7 +176,7 @@
     <string name="agvn_light_subtitle">Chạy nhẹ · game vẫn chạy phía sau</string>
     <string name="agvn_light_keys_section">Phím ảo</string>
     <string name="agvn_light_opacity">Độ mờ phím</string>
-    <string name="agvn_light_edit">Sửa phím: đổi, thêm, xoá</string>
+    <string name="agvn_light_edit">Sửa phím: đổi, thêm, xóa</string>
     <string name="agvn_light_other_section">Khác</string>
     <string name="agvn_light_hud">HUD: RAM, pin, nhiệt độ</string>
     <string name="agvn_light_reset">Mặc định</string>
