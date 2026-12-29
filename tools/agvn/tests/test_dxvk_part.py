@@ -61,8 +61,15 @@ class DxvkPart(unittest.TestCase):
         out = os.path.join(self.script.OUT, name)
         with open(out, "rb") as f:
             self.assertIn(hashlib.sha256(f.read()).hexdigest(), said.getvalue())
+        files, folders = {}, {""}  # core/TarCompressorUtils.java stops at a file whose folder had no entry before it
         with tarfile.open(out, "r:xz") as tar:
-            return {m.name: tar.extractfile(m).read() for m in tar.getmembers()}, name
+            for m in tar.getmembers():
+                if m.isdir():
+                    folders.add(m.name)
+                else:
+                    self.assertIn(os.path.dirname(m.name), folders)
+                    files[m.name] = tar.extractfile(m).read()
+        return files, name
 
     def check(self, files, version):
         # contents/ContentsManager.java: the keys it reads, every file there, only DLLs a DXVK package may replace

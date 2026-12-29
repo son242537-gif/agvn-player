@@ -59,6 +59,10 @@ def package(archive, build):
 
 def write(files, out):
     with tarfile.open(out, "w:xz") as tar:
+        for name in FOLDERS.values():  # the app makes no folder that has no entry (core/TarCompressorUtils.java)
+            info = tarfile.TarInfo(name)
+            info.type, info.mode = tarfile.DIRTYPE, 0o755
+            tar.addfile(info)
         for name, data in files.items():
             info = tarfile.TarInfo(name)  # no time and no owner: the same package each time
             info.size = len(data)

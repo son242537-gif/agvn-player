@@ -127,8 +127,11 @@ tải hay chưa cài được thì game chạy 1.10.3 như cũ và app không h�
    `app/agvn-downloads/dxvk-sarek-1.15.0.wcp`, rồi in dung lượng và SHA-256 của gói.
 2. Quét gói, rồi giải nén nó ra một thư mục trống và quét cả thư mục đó:
    `& "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File <đường dẫn>`. Có báo thì **không đăng**.
-3. `gh release upload thanh-phan-1 app\agvn-downloads\dxvk-sarek-1.15.0.wcp --repo son242537-gif/agvn-player`
-4. Ghi dung lượng và SHA-256 của gói vào `AgvnParts.SAREK`. Test `AgvnSarekTest` so hai số đó với gói vừa làm.
+3. Cài thử gói trong app, máy nào cũng được: Cài đặt → "Nâng cao (cho người rành)" → "Tải thêm Wine / Proton / DXVK /
+   driver" → "Gói trên máy". Mục DXVK phải có thêm `1.15.0-sarek`; không có thì **không đăng**. Giải nén được trên PC
+   chưa đủ: app chỉ tạo thư mục nào có mục riêng trong gói. Thử xong bấm "Xóa", kẻo máy đó không hỏi tải khi thử nút.
+4. `gh release upload thanh-phan-1 app\agvn-downloads\dxvk-sarek-1.15.0.wcp --repo son242537-gif/agvn-player`
+5. Ghi dung lượng và SHA-256 của gói vào `AgvnParts.SAREK`. Test `AgvnSarekTest` so hai số đó với gói vừa làm.
 
 Đo trên một máy Mali trước khi nghĩ tới việc đặt sẵn cho game mới thêm: cùng một game Unity 64-bit, cùng một cảnh, chơi một
 giờ với 1.10.3 rồi một giờ với Sarek, mỗi 10 phút ghi RAM của game (`ram.txt` trong "Gửi nhật ký") và FPS; làm thêm một game
