@@ -110,10 +110,21 @@ Android không cài đè bản có mã thấp hơn, nên "quay về" nghĩa là 
   thư mục game trên bộ nhớ máy vẫn còn, thêm lại là được. Không gỡ thì Android từ chối cài bản mã thấp hơn.
 - **Mọi máy quay về, không ai phải gỡ app:**
   1. Phiên cloud tạo commit trên nhánh `agvn/backup-0.1.147`: chỉ tăng `AGVN_VERSION_CODE` lên cao hơn mọi bản đã
-     đăng (cả bản thử, cả bản đã rút) và đặt `AGVN_VERSION_NAME` mới, kèm ghi chú phát hành. Nhánh này mang script đăng
-     bản của lúc đó. Muốn có đủ các bước kiểm hiện nay thì lấy bộ mới vào cùng commit (đã thử: mọi bài thử nhẹ đạt):
-     `git checkout origin/<nhánh phát hành> -- "tools/agvn/*.ps1" tools/agvn/chay-thu-nhe.py tools/agvn/tests/test_renpy7_start.py`
-  2. Trên PC: `git fetch origin`, `git checkout agvn/backup-0.1.147`, `git pull`, rồi chạy script như thường.
+     đăng (cả bản thử, cả bản đã rút) và đặt `AGVN_VERSION_NAME` mới, kèm ghi chú phát hành. Nhánh này mang script và cách
+     dựng của lúc đó: thiếu nhiều bước kiểm, và trên PC dừng ở "'glslangValidator' is not recognized". Nên lấy thêm vào
+     cùng commit:
+
+     ```
+     git checkout 3d5fb5d6 -- "tools/agvn/*.ps1" tools/agvn/chay-thu-nhe.py
+     git checkout 3d5fb5d6 -- tools/agvn/tests/test_renpy7_start.py app/src/main/cpp/CMakeLists.txt
+     ```
+
+     Lấy đúng ở commit đó, đừng lấy ở nhánh phát hành: ở đó các tệp này đổi theo mã mới, bài thử của 0.1.147 hỏng và
+     script dừng. Đã thử trên PC với 0.1.147: mọi bài thử nhẹ đạt, hai bài thử Java đọc script đạt, phần C++ dựng được. Cả
+     APK thì chưa dựng, chờ lần thử ở cuối mục này. Bản dự phòng chọn sau này có sẵn các tệp đó thì bỏ hai lệnh trên.
+  2. Trên PC: `git fetch origin`, `git checkout agvn/backup-0.1.147`, `git pull origin agvn/backup-0.1.147`, rồi chạy
+     script như thường, thêm `-TangToiDa 200`: 0.1.147 nặng hơn các bản sau 0.1.148 từ 48 MB trở lên, không thêm thì script
+     dựng xong mới dừng.
   3. Máy nào cũng nhận nó như một bản cập nhật bình thường. Cài đặt và game của người chơi giữ nguyên.
 - **Bản vá gấp trong lúc nhánh chính đang có việc lớn chưa thử:** cũng làm trên nhánh dự phòng, chỉ lấy đúng commit
   cần vá, rồi phát hành từ đó.
