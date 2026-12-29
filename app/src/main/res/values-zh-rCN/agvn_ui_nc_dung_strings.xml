@@ -6,4 +6,20 @@
     <string name="agvn_nc_part_ask">为了让应用更小，%1$s没有包含在应用内。应用将从 AGVN Player 在 GitHub 上的发布页下载它（%2$s），只需一次。</string>
     <string name="agvn_nc_part_music">Big Picture 的音乐</string>
     <string name="agvn_nc_part_prefix">Proton 9 x86_64 初始包</string>
+    <!-- The download of an update (agvn/AgvnUpdateBox, AgvnUpdateEnd) -->
+    <string name="agvn_nc_update_getting">正在下载新版本 %1$s</string>
+    <string name="agvn_nc_update_hide">后台下载</string>
+    <string name="agvn_nc_update_hidden">应用会在后台继续下载，完成后会通知你。</string>
+    <string name="agvn_nc_update_note">你可以离开应用或关闭屏幕，下载会继续。请不要从最近任务中划掉 AGVN Player。</string>
+    <string name="agvn_nc_update_use_mobile">使用移动数据</string>
+    <string name="agvn_nc_update_metered">手机正在使用移动数据。新版本还需下载约 %1$s。如果流量有限，建议等有 Wi-Fi 时再下载。</string>
+    <string name="agvn_nc_update_wait_wifi">Wi-Fi 已断开。应用正在等待 Wi-Fi，以免消耗移动数据。</string>
+    <string name="agvn_nc_update_wait_network">没有网络。网络恢复后应用会继续下载。</string>
+    <string name="agvn_nc_update_ready">新版本 %1$s 已下载完成</string>
+    <string name="agvn_nc_update_ready_ask">现在安装吗？游戏、存档和设置都会保留。</string>
+    <string name="agvn_nc_update_ready_tap">新版本 %1$s 已下载完成，点按即可安装。</string>
+    <string name="agvn_nc_update_install">立即安装</string>
+    <string name="agvn_nc_update_again">重试</string>
+    <string name="agvn_nc_update_cut">网络中断或无法连接 GitHub。已下载的部分会保留，下次应用会接着下载。</string>
+    <string name="agvn_nc_update_no_write">应用无法写入手机存储。请检查剩余空间。</string>
 </resources>

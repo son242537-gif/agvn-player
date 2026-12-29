@@ -342,7 +342,6 @@
     <string name="agvn_update_available">New version: %1$s (%2$s)\nCurrent version: %3$s\n\n%4$sYour games, saves and settings stay as they are. The file is large, so Wi-Fi is best.</string>
     <string name="agvn_update_now">Update</string>
     <string name="agvn_update_later">Later</string>
-    <string name="agvn_update_downloading">Downloading… %1$d%%</string>
     <string name="agvn_update_verifying">Checking the downloaded file…</string>
     <string name="agvn_update_paused">Download paused. Tap Update next time to continue.</string>
     <string name="agvn_update_failed">Could not update: %1$s</string>

@@ -31,7 +31,8 @@ public final class AgvnUpdateJob extends JobService {
     private static final String TAG = "AGVN";
     private static final int JOB_ID = 0x4A6E;
     private static final int NOTIFICATION_ID = 0x4A6F;
-    private static final String CHANNEL = "agvn_update", PREF_NOTIFIED = "agvn_update_notified_code";
+    static final String CHANNEL = "agvn_update";
+    private static final String PREF_NOTIFIED = "agvn_update_notified_code";
     /** On the app's start intent from the notification: offer the update at once. */
     static final String EXTRA_OFFER = "agvn_update_offer";
 

@@ -98,6 +98,7 @@ public final class AgvnUpdateDialogs {
                 AgvnUpdateBadge.refresh(activity);
                 if (games > 0) AgvnProfileUpdate.look(activity); // the library's games the new list knows better
                 if (found != null && found.isNewerThan(AgvnUpdater.installedCode(activity))) {
+                    if (!manual && (AgvnUpdateDownload.running() != null || AgvnUpdateEnd.told(found))) return;
                     offer(activity, found);
                     if (list != null) Toast.makeText(activity, list, Toast.LENGTH_LONG).show();
                     return;

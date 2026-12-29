@@ -6,4 +6,20 @@
     <string name="agvn_nc_part_ask">%1$s tidak ada di dalam aplikasi, agar aplikasi lebih kecil. Aplikasi akan mengunduhnya (%2$s) satu kali dari halaman rilis AGVN Player di GitHub.</string>
     <string name="agvn_nc_part_music">Musik Big Picture</string>
     <string name="agvn_nc_part_prefix">Paket awal Proton 9 x86_64</string>
+    <!-- The download of an update (agvn/AgvnUpdateBox, AgvnUpdateEnd) -->
+    <string name="agvn_nc_update_getting">Mengunduh versi %1$s</string>
+    <string name="agvn_nc_update_hide">Unduh di latar belakang</string>
+    <string name="agvn_nc_update_hidden">Aplikasi terus mengunduh di latar belakang dan memberi tahu Anda jika sudah selesai.</string>
+    <string name="agvn_nc_update_note">Anda boleh meninggalkan aplikasi atau mematikan layar, unduhan tetap berjalan. Jangan geser AGVN Player untuk menutupnya.</string>
+    <string name="agvn_nc_update_use_mobile">Pakai data seluler</string>
+    <string name="agvn_nc_update_metered">Ponsel Anda memakai data seluler. Versi baru masih harus diunduh sekitar %1$s. Jika kuota Anda terbatas, sebaiknya tunggu Wi-Fi.</string>
+    <string name="agvn_nc_update_wait_wifi">Wi-Fi terputus. Aplikasi menunggu Wi-Fi agar tidak memakai data seluler.</string>
+    <string name="agvn_nc_update_wait_network">Tidak ada jaringan. Unduhan berlanjut saat jaringan kembali.</string>
+    <string name="agvn_nc_update_ready">Versi %1$s sudah diunduh</string>
+    <string name="agvn_nc_update_ready_ask">Pasang sekarang? Game, save, dan pengaturan Anda tetap ada.</string>
+    <string name="agvn_nc_update_ready_tap">Versi %1$s sudah diunduh. Ketuk untuk memasang.</string>
+    <string name="agvn_nc_update_install">Pasang sekarang</string>
+    <string name="agvn_nc_update_again">Coba lagi</string>
+    <string name="agvn_nc_update_cut">jaringan terputus atau GitHub tidak bisa dihubungi. Bagian yang sudah diunduh disimpan, lain kali aplikasi melanjutkannya.</string>
+    <string name="agvn_nc_update_no_write">aplikasi tidak bisa menulis ke penyimpanan ponsel. Periksa sisa ruang yang kosong.</string>
 </resources>

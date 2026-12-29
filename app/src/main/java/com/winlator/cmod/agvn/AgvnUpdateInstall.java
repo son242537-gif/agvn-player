@@ -5,7 +5,6 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.text.format.Formatter;
 import android.util.Log;
-import android.view.WindowManager;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -13,11 +12,11 @@ import androidx.appcompat.app.AlertDialog;
 import com.winlator.cmod.R;
 
 import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Downloads the update with a progress dialog (a cut-off download resumes next time), then opens Android's
- * installer, or writes it into an install session where that installed the last update ({@link AgvnUpdateRetry}).
+ * Downloads the update ({@link AgvnUpdateDownload}) with a progress dialog the player may leave ({@link AgvnUpdateBox}),
+ * then opens Android's installer, or writes it into an install session where that installed the last update
+ * ({@link AgvnUpdateRetry}).
  * Android asks once for "Cài ứng dụng không rõ nguồn gốc" and always asks the player to confirm.
  */
 final class AgvnUpdateInstall {
@@ -28,52 +27,35 @@ final class AgvnUpdateInstall {
     private AgvnUpdateInstall() {}
 
     static void start(Activity activity, AgvnUpdateInfo info) {
+        if (AgvnUpdateDownload.running() != null) {
+            AgvnUpdateBox.show(activity);
+            return;
+        }
         File apk = AgvnUpdater.apkFile(activity, info);
         AgvnUpdater.cleanupExcept(activity, apk);
-        long need = (info.size - Math.min(apk.length(), info.size)) + info.size + SPARE_BYTES;
+        long left = info.size - Math.min(apk.length(), info.size);
+        long need = left + info.size + SPARE_BYTES;
         long free = activity.getCacheDir().getUsableSpace();
         if (free < need) {
             AgvnUpdateDialogs.message(activity, activity.getString(R.string.agvn_update_no_space,
                     Formatter.formatShortFileSize(activity, free), Formatter.formatShortFileSize(activity, need)));
             return;
         }
-
-        AtomicBoolean cancel = new AtomicBoolean();
-        AlertDialog dialog = new AlertDialog.Builder(activity)
+        if (left == 0 || !AgvnPartDialog.metered(activity)) {
+            begin(activity, info, apk, false);
+            return;
+        }
+        new AlertDialog.Builder(activity)
                 .setTitle(activity.getString(R.string.agvn_update_available_title, info.versionName))
-                .setMessage(apk.length() >= info.size ? activity.getString(R.string.agvn_update_verifying)
-                        : activity.getString(R.string.agvn_update_downloading, (int) (apk.length() * 100 / info.size)))
-                .setNegativeButton(R.string.agvn_cancel, (d, w) -> cancel.set(true))
-                .setCancelable(false)
+                .setMessage(activity.getString(R.string.agvn_nc_update_metered, Formatter.formatShortFileSize(activity, left)))
+                .setPositiveButton(R.string.agvn_nc_update_use_mobile, (d, w) -> begin(activity, info, apk, true))
+                .setNegativeButton(R.string.agvn_update_later, null)
                 .show();
-        activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        int[] shown = {0};
-        new Thread(() -> {
-            Exception error = null;
-            try {
-                AgvnUpdater.download(activity, info, apk, (done, total) -> {
-                    int percent = (int) (done * 100 / Math.max(1, total));
-                    if (percent == shown[0]) return;
-                    shown[0] = percent;
-                    activity.runOnUiThread(() -> dialog.setMessage(percent >= 100
-                            ? activity.getString(R.string.agvn_update_verifying)
-                            : activity.getString(R.string.agvn_update_downloading, percent)));
-                }, cancel);
-            } catch (Exception e) {
-                Log.w(TAG, "update download failed", e);
-                error = e;
-            }
-            Exception failed = error;
-            activity.runOnUiThread(() -> {
-                if (activity.isFinishing() || activity.isDestroyed()) return;
-                activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-                if (dialog.isShowing()) dialog.dismiss();
-                if (cancel.get()) Toast.makeText(activity, R.string.agvn_update_paused, Toast.LENGTH_LONG).show();
-                else if (failed != null) AgvnUpdateDialogs.message(activity,
-                        activity.getString(R.string.agvn_update_failed, AgvnUpdateDialogs.reason(activity, failed)));
-                else install(activity, apk, info.versionCode, AgvnUpdateRetry.preferSession(activity));
-            });
-        }, "AgvnUpdateDownload").start();
+    }
+
+    private static void begin(Activity activity, AgvnUpdateInfo info, File apk, boolean mobileAgreed) {
+        if (AgvnUpdateDownload.running() == null) AgvnUpdateDownload.begin(activity, info, apk, mobileAgreed);
+        AgvnUpdateBox.show(activity);
     }
 
     /**

@@ -20,7 +20,13 @@ cần bấm "Cập nhật", rồi bấm "Cập nhật" thêm một lần trên h
   Tắt "Tự kiểm tra" thì không kiểm tra ngầm nữa.
 - **Lần đầu cập nhật:** Android hỏi quyền "Cài ứng dụng không rõ nguồn gốc" cho AGVN Player (chỉ một lần). App mở
   sẵn đúng màn hình đó. Bật xong, quay lại bấm "Cài tiếp".
-- **Mất mạng giữa chừng hay bấm Hủy:** phần đã tải được giữ lại, lần sau tải tiếp.
+- **Trong lúc tải:** hộp tải ghi số MB đã tải và tổng số MB. Bấm "Tải ở nền", rời app hay tắt màn hình thì vẫn tải tiếp;
+  thanh thông báo có số MB và nút "Hủy". Tải xong lúc người chơi không nhìn hộp đó thì app báo bằng thông báo, và hỏi "Cài
+  ngay" khi thư viện hiện lên, không tự mở trình cài đè lên game hay app khác. Vuốt tắt app thì việc tải dừng.
+- **Mạng di động:** máy đang dùng dữ liệu di động thì app nói còn phải tải bao nhiêu và hỏi trước. Đang tải mà mất Wi-Fi thì
+  app chờ Wi-Fi, trong hộp có nút "Dùng mạng di động".
+- **Mất mạng giữa chừng:** app chờ tới mười phút, có mạng lại thì tự tải tiếp. Lâu hơn, hoặc bấm "Hủy", thì phần đã tải
+  được giữ lại, lần sau tải tiếp.
 - **Trình cài của máy không cài được** (từ bản 0.1.38, `AgvnUpdateRetry`): người chơi quay lại AGVN trong 30 phút mà
   máy vẫn là bản cũ thì app hỏi một lần "Bản mới chưa được cài" với nút "Cài cách khác". Cách khác là phiên cài đặt của
   Android (`AgvnSessionInstall`, PackageInstaller): app tự đưa tệp đã kiểm vào Android, Android vẫn hỏi người chơi trước
@@ -362,9 +368,11 @@ từng đợt thì máy tự xét đã tới lượt mình chưa, không hỏi a
 - `app/src/main/java/com/winlator/cmod/agvn/`:
   - `AgvnUpdateInfo`: đọc `agvn-update.txt`;
   - `AgvnUpdateTurn`: bản ra từng đợt đã tới lượt máy này chưa;
-  - `AgvnUpdater`: tải, tải tiếp, kiểm tra, dọn file;
+  - `AgvnUpdater`: đọc bản mới, kiểm APK, dọn file;
+  - `AgvnUpdateDownload`, `AgvnUpdateFetch`, `AgvnUpdateService`: tải ở nền, chờ mạng, tải tiếp (bằng `AgvnPartFetch`);
   - `AgvnUpdateDialogs`: mục Cài đặt và kiểm tra mỗi ngày;
-  - `AgvnUpdateInstall`: tải có thanh tiến độ và mở trình cài của Android;
+  - `AgvnUpdateBox`: hộp tải; `AgvnUpdateEnd`: tải xong hay hỏng thì nói ở đâu;
+  - `AgvnUpdateInstall`: hỏi trước khi dùng mạng di động, và mở trình cài của Android;
   - `AgvnInstallBlock`: ai chặn một phiên cài đặt, đọc từ mã Android trả về;
   - `AgvnUpdateBadge` và `AgvnUpdateDot.kt`: chấm đỏ;
   - `AgvnUpdateJob`: kiểm tra ngầm mỗi ngày (JobScheduler) và thông báo.

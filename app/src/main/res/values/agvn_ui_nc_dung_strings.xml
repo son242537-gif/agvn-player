@@ -6,4 +6,20 @@
     <string name="agvn_nc_part_ask">%1$s không nằm sẵn trong app, để app nhẹ hơn. App sẽ tải nó (%2$s) một lần từ trang phát hành của AGVN Player trên GitHub.</string>
     <string name="agvn_nc_part_music">Nhạc nền Big Picture</string>
     <string name="agvn_nc_part_prefix">Gói khởi tạo Proton 9 x86_64</string>
+    <!-- The download of an update (agvn/AgvnUpdateBox, AgvnUpdateEnd) -->
+    <string name="agvn_nc_update_getting">Đang tải bản mới %1$s</string>
+    <string name="agvn_nc_update_hide">Tải ở nền</string>
+    <string name="agvn_nc_update_hidden">App tải tiếp ở nền. Tải xong app sẽ báo.</string>
+    <string name="agvn_nc_update_note">Bạn có thể rời app hoặc tắt màn hình, app vẫn tải tiếp. Đừng vuốt tắt AGVN Player.</string>
+    <string name="agvn_nc_update_use_mobile">Dùng mạng di động</string>
+    <string name="agvn_nc_update_metered">Máy đang dùng dữ liệu di động. Bản mới còn phải tải khoảng %1$s. Gói mạng có hạn thì bạn nên chờ có Wi-Fi.</string>
+    <string name="agvn_nc_update_wait_wifi">Mất Wi-Fi. App đang chờ Wi-Fi để khỏi tốn dữ liệu di động.</string>
+    <string name="agvn_nc_update_wait_network">Mất mạng. Có mạng lại là app tải tiếp.</string>
+    <string name="agvn_nc_update_ready">Bản mới %1$s đã tải xong</string>
+    <string name="agvn_nc_update_ready_ask">Cài ngay bây giờ? Game, save và cài đặt vẫn giữ nguyên.</string>
+    <string name="agvn_nc_update_ready_tap">Bản mới %1$s đã tải xong. Chạm để cài.</string>
+    <string name="agvn_nc_update_install">Cài ngay</string>
+    <string name="agvn_nc_update_again">Thử lại</string>
+    <string name="agvn_nc_update_cut">mạng bị đứt hoặc không tới được GitHub. Phần đã tải được giữ lại, lần sau app tải tiếp.</string>
+    <string name="agvn_nc_update_no_write">app không ghi được vào bộ nhớ máy. Hãy xem máy còn trống bao nhiêu.</string>
 </resources>

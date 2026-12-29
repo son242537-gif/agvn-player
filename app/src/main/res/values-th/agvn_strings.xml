@@ -342,7 +342,6 @@
     <string name="agvn_update_available">เวอร์ชันใหม่: %1$s (%2$s)\nเวอร์ชันที่ใช้อยู่: %3$s\n\n%4$sเกม เซฟ และการตั้งค่าจะยังอยู่ครบ ไฟล์ค่อนข้างใหญ่ ควรใช้ Wi-Fi</string>
     <string name="agvn_update_now">อัปเดต</string>
     <string name="agvn_update_later">ไว้ทีหลัง</string>
-    <string name="agvn_update_downloading">กำลังดาวน์โหลด… %1$d%%</string>
     <string name="agvn_update_verifying">กำลังตรวจสอบไฟล์ที่ดาวน์โหลด…</string>
     <string name="agvn_update_paused">หยุดดาวน์โหลดแล้ว ครั้งหน้ากดอัปเดตจะดาวน์โหลดต่อ</string>
     <string name="agvn_update_failed">อัปเดตไม่สำเร็จ: %1$s</string>

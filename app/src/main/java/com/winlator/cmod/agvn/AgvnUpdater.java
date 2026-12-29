@@ -16,16 +16,13 @@ import com.winlator.cmod.R;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Downloads and checks AGVN Player updates from this repository's GitHub releases. Nothing about the phone is sent:
@@ -35,10 +32,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class AgvnUpdater {
     static final String DIR = "updates";
     private static final int TIMEOUT_MS = 20_000;
-
-    public interface Progress {
-        void onProgress(long done, long total);
-    }
 
     private AgvnUpdater() {}
 
@@ -111,33 +104,25 @@ public final class AgvnUpdater {
         for (File f : files) if (!f.equals(keep)) f.delete();
     }
 
-    /** Downloads (resuming a cut-off download) and checks the APK. Throws with a message for the player. */
-    public static void download(Context context, AgvnUpdateInfo info, File apk, Progress progress, AtomicBoolean cancel) throws IOException {
+    /**
+     * Downloads (resuming a cut-off download) and checks the APK. Throws with a message for the player, or
+     * {@link AgvnPartFetch.Stopped} when the player cancelled it.
+     */
+    static void download(Context context, AgvnUpdateInfo info, File apk, AgvnUpdateFetch fetch,
+            AgvnPartFetch.Progress progress) throws IOException {
         apk.getParentFile().mkdirs();
-        if (apk.length() > info.size) apk.delete();
-        if (apk.length() < info.size) {
-            HttpURLConnection c = open(info.apkUrl);
-            long have = apk.length();
-            if (have > 0) c.setRequestProperty("Range", "bytes=" + have + "-");
-            int status = c.getResponseCode();
-            if (status == 416) apk.delete(); // the part we have no longer fits the file: start over next time
-            if (status != HttpURLConnection.HTTP_OK && status != HttpURLConnection.HTTP_PARTIAL)
-                throw new IOException(context.getString(R.string.agvn_ui_agvn2_update_server_error, status));
-            boolean append = status == HttpURLConnection.HTTP_PARTIAL;
-            if (!append) have = 0;
-            try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(apk, append)) {
-                byte[] buf = new byte[256 * 1024];
-                for (int n; (n = in.read(buf)) != -1; ) {
-                    if (cancel.get()) throw new IOException("đã hủy");
-                    out.write(buf, 0, n);
-                    have += n;
-                    progress.onProgress(have, info.size);
-                }
-            } finally {
-                c.disconnect();
-            }
+        try {
+            fetch.download(info.apkUrl, info.size, apk, progress);
+        } catch (AgvnPartFetch.Stopped e) {
+            throw e;
+        } catch (AgvnPartFetch.Refused e) {
+            throw new IOException(e.status == 0 ? context.getString(R.string.agvn_ui_agvn2_update_damaged)
+                    : context.getString(R.string.agvn_ui_agvn2_update_server_error, e.status), e);
+        } catch (IOException e) {
+            throw new IOException(context.getString(AgvnPartDialog.why(e) == R.string.agvn_part_write
+                    ? R.string.agvn_nc_update_no_write : R.string.agvn_nc_update_cut), e);
         }
-        if (apk.length() != info.size || !info.sha256.equals(sha256(apk))) {
+        if (!fetch.verify(apk, info.size, info.sha256)) {
             apk.delete();
             throw new IOException(context.getString(R.string.agvn_ui_agvn2_update_damaged));
         }
