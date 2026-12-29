@@ -55,4 +55,6 @@
     <string name="agvn_nc_read_no_load">Belum bisa memuat di sini</string>
     <string name="agvn_nc_read_none">Belum ada simpanan cepat untuk dimuat</string>
     <string name="agvn_nc_light_paused">Mode Ringan · game sedang dijeda</string>
+    <string name="agvn_nc_quality_restart">Grafis baru perlu memulai ulang game</string>
+    <string name="agvn_nc_quality_save_first">Simpan game dulu, lalu ketuk \"%1$s\". Permainan yang belum disimpan akan hilang.</string>
 </resources>

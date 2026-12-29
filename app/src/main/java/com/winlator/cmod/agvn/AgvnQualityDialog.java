@@ -16,8 +16,9 @@ import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.core.AppUtils;
 
 /**
- * Library action "Chỉnh đồ họa": a 5-step slider (6 on a flagship phone: Full HD) from "Mát máy" to "Đẹp hơn" that says in plain words what each step
- * does, marks the step suggested for this phone, and has "Về mức gợi ý" to go back to automatic.
+ * Library action "Chỉnh đồ họa", and "Đồ họa" in a game's menu ({@link AgvnQualityRow}): a 5-step slider (6 on a
+ * flagship phone: Full HD) from "Mát máy" to "Đẹp hơn" that says in plain words what each step does, marks the step
+ * suggested for this phone, and has "Về mức gợi ý" to go back to automatic.
  */
 public final class AgvnQualityDialog {
     private AgvnQualityDialog() {}
@@ -115,10 +116,12 @@ public final class AgvnQualityDialog {
         if (ramSaved) root.addView(ramSaver);
         root.addView(note);
         refresh.run();
+        android.widget.ScrollView scroll = new android.widget.ScrollView(activity); // a phone on its side is too low for it
+        scroll.addView(root);
 
         AlertDialog dialog = new AlertDialog.Builder(activity)
                 .setTitle(activity.getString(R.string.agvn_quality_title, shortcut.name))
-                .setView(root)
+                .setView(scroll)
                 .setPositiveButton(R.string.agvn_quality_save, (d, w) -> {
                     AgvnQuality.Level level = auto[0] ? AgvnQuality.Level.AUTO : AgvnQuality.Level.atStep(slider.getProgress());
                     if (sharpTouched[0] && sharp.isChecked() != sharpWas) // a choice only when the player made one

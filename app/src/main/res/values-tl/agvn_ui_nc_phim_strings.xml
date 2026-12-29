@@ -55,4 +55,6 @@
     <string name="agvn_nc_read_no_load">Hindi pa puwedeng mag-load dito</string>
     <string name="agvn_nc_read_none">Wala pang quick save na ilo-load</string>
     <string name="agvn_nc_light_paused">Magaang Takbo · naka-pause ang game</string>
+    <string name="agvn_nc_quality_restart">Kailangang i-restart ang game para sa bagong graphics</string>
+    <string name="agvn_nc_quality_save_first">I-save muna ang game, saka i-tap ang \"%1$s\". Mawawala ang hindi pa nase-save.</string>
 </resources>

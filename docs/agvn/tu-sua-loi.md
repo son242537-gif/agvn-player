@@ -4755,6 +4755,10 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   "0" tắt, trống = chưa chọn). Lựa chọn của người chơi cho game đứng trước mặc định theo hạng máy và trước cấu hình lưu
   từ thanh bên; chỉ ghi khi người chơi thật sự đổi ô. Máy hạng Trung bình và Yếu cũng bật được (tự chọn, tốn thêm GPU).
   Game "Chạy nhẹ" không có ô này (không qua trình vẽ của app).
+- **Sau bản 0.1.148 ("Đồ họa" ngay trong game, `AgvnQualityRow`):** menu bên trái → Hình ảnh → "Đồ họa: Cao" mở đúng hộp
+  "Chỉnh đồ họa" của thư viện. Mức mới có từ lần mở game sau, nên lưu xong app nhắc lưu game rồi hỏi "Mở lại game ngay".
+  Chọn lại đúng mức game đang chạy thì không hỏi gì. Hộp này cuộn được: máy nằm ngang không đủ cao cho cả hộp. Game "Chạy
+  nhẹ" không có mục này, vì mức đồ họa đặt cỡ màn hình của game Windows.
 - **Sexy Beach Premium Resort (hướng dẫn của maintainer, 20/11/2026):** người chơi phải tự gõ
   `-screen-width 1280 -screen-height 720 -screen-fullscreen 0` trước lần mở đầu. Thêm mục `sexy-beach-premium-resort`
   vào `assets/agvn/game-profiles.json` (khớp `SexyBeachPR_64.exe`): app chọn đúng tệp chạy, đặt tham số và màn hình
@@ -4768,6 +4772,8 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
 - **Thử máy:**
   1. Máy Flagship, "Chỉnh đồ họa": ô "Làm nét hình" đang bật; bỏ chọn, Lưu, mở game: hình mềm như 0.1.99 và công tắc
      trong thanh bên tắt. Bật lại: nét.
+     Sau bản 0.1.148: làm lại từ trong game, menu bên trái → Hình ảnh → "Đồ họa": kéo xuống Thấp, Lưu, lưu game, "Mở lại
+     game ngay": game tự mở lại ở mức Thấp, ván đã lưu còn. Mở hộp rồi Lưu mà không đổi gì: không bị hỏi.
   2. Sexy Beach Premium Resort: xoá khỏi thư viện, thêm lại, không gõ tham số: game hiện hình ở cửa sổ 1280×720.
 
 ## "Mở bằng AGVN Player", bộ part1/part2 rời, kiểm tra sau giải nén, cảnh báo trùng game (bản 0.1.102)

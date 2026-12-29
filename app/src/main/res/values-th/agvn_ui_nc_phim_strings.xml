@@ -55,4 +55,6 @@
     <string name="agvn_nc_read_no_load">ช่วงนี้ยังโหลดไม่ได้</string>
     <string name="agvn_nc_read_none">ยังไม่มีเซฟด่วนให้โหลด</string>
     <string name="agvn_nc_light_paused">โหมดเบา · เกมหยุดชั่วคราว</string>
+    <string name="agvn_nc_quality_restart">ต้องเปิดเกมใหม่เพื่อใช้กราฟิกใหม่</string>
+    <string name="agvn_nc_quality_save_first">เซฟเกมก่อน แล้วแตะ \"%1$s\" ส่วนที่ยังไม่เซฟจะหายไป</string>
 </resources>

@@ -55,4 +55,6 @@
     <string name="agvn_nc_read_no_load">Đoạn này chưa tải được</string>
     <string name="agvn_nc_read_none">Chưa có bản lưu nhanh để tải</string>
     <string name="agvn_nc_light_paused">Chạy nhẹ · game đang tạm dừng</string>
+    <string name="agvn_nc_quality_restart">Đồ họa mới cần mở lại game</string>
+    <string name="agvn_nc_quality_save_first">Lưu game trước, rồi bấm \"%1$s\". Phần chơi chưa lưu sẽ mất.</string>
 </resources>

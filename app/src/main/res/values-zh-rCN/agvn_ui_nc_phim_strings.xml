@@ -55,4 +55,6 @@
     <string name="agvn_nc_read_no_load">这里还不能读取</string>
     <string name="agvn_nc_read_none">还没有可读取的快速存档</string>
     <string name="agvn_nc_light_paused">轻量运行 · 游戏已暂停</string>
+    <string name="agvn_nc_quality_restart">新画质需要重启游戏</string>
+    <string name="agvn_nc_quality_save_first">请先存档，再点“%1$s”。未存档的进度会丢失。</string>
 </resources>

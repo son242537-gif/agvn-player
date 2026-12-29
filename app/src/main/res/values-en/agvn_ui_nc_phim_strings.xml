@@ -55,4 +55,6 @@
     <string name="agvn_nc_read_no_load">You can\'t load here</string>
     <string name="agvn_nc_read_none">There is no quick save to load yet</string>
     <string name="agvn_nc_light_paused">Lite Run · the game is paused</string>
+    <string name="agvn_nc_quality_restart">The new graphics need a game restart</string>
+    <string name="agvn_nc_quality_save_first">Save your game first, then tap \"%1$s\". Anything not saved will be lost.</string>
 </resources>
