@@ -7,4 +7,10 @@
     <string name="agvn_nc_stop_files">Một tệp của game bị thiếu hoặc hỏng, thường do tải về chưa trọn vẹn. Khi bạn thoát game, app sẽ chỉ cách sửa.</string>
     <string name="agvn_nc_stop_webview_old">%1$s của máy đã cũ (bản %2$d) nên có thể không chạy được game này.</string>
     <string name="agvn_nc_stop_webview_update">Hãy cập nhật rồi mở lại game.</string>
+    <string name="agvn_nc_load">Đang nạp game…</string>
+    <string name="agvn_nc_load_long">Đang nạp game… Game nặng có thể lâu hơn. Chờ lâu quá thì mở menu ☰, chọn \"Nạp lại game\".</string>
+    <string name="agvn_nc_reload">Nạp lại game</string>
+    <string name="agvn_nc_reload_title">Nạp lại game?</string>
+    <string name="agvn_nc_reload_detail">Game mở lại từ đầu. Đoạn chơi chưa lưu sẽ mất.</string>
+    <string name="agvn_nc_reload_yes">Nạp lại</string>
 </resources>

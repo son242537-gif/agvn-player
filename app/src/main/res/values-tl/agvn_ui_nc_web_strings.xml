@@ -7,4 +7,10 @@
     <string name="agvn_nc_stop_files">May isang file ng game na kulang o sira, kadalasan dahil hindi natapos ang download. Paglabas mo sa game, ipapakita ng app kung paano ito ayusin.</string>
     <string name="agvn_nc_stop_webview_old">Luma na ang %1$s ng phone (version %2$d), kaya baka hindi nito mapatakbo ang game na ito.</string>
     <string name="agvn_nc_stop_webview_update">I-update ito, saka buksan ulit ang game.</string>
+    <string name="agvn_nc_load">Nilo-load ang laro…</string>
+    <string name="agvn_nc_load_long">Nilo-load ang laro… Mas matagal ang mabigat na laro. Kung sobrang tagal na, buksan ang menu na ☰ at piliin ang \"I-load ulit ang laro\".</string>
+    <string name="agvn_nc_reload">I-load ulit ang laro</string>
+    <string name="agvn_nc_reload_title">I-load ulit ang laro?</string>
+    <string name="agvn_nc_reload_detail">Magbubukas ulit ang laro mula sa simula. Mawawala ang hindi mo pa nai-save.</string>
+    <string name="agvn_nc_reload_yes">I-load ulit</string>
 </resources>

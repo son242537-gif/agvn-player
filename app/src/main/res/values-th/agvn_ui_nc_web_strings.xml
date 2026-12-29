@@ -7,4 +7,10 @@
     <string name="agvn_nc_stop_files">ไฟล์หนึ่งของเกมหายไปหรือเสียหาย มักเป็นเพราะดาวน์โหลดไม่ครบ เมื่อคุณออกจากเกม แอปจะบอกวิธีแก้</string>
     <string name="agvn_nc_stop_webview_old">%1$s ในเครื่องเก่าแล้ว (เวอร์ชัน %2$d) จึงอาจรันเกมนี้ไม่ได้</string>
     <string name="agvn_nc_stop_webview_update">โปรดอัปเดตแล้วเปิดเกมอีกครั้ง</string>
+    <string name="agvn_nc_load">กำลังโหลดเกม…</string>
+    <string name="agvn_nc_load_long">กำลังโหลดเกม… เกมหนักอาจใช้เวลานานกว่า หากรอนานเกินไป ให้เปิดเมนู ☰ แล้วเลือก \"โหลดเกมใหม่\"</string>
+    <string name="agvn_nc_reload">โหลดเกมใหม่</string>
+    <string name="agvn_nc_reload_title">โหลดเกมใหม่ไหม</string>
+    <string name="agvn_nc_reload_detail">เกมจะเปิดใหม่ตั้งแต่ต้น ส่วนที่ยังไม่ได้เซฟจะหายไป</string>
+    <string name="agvn_nc_reload_yes">โหลดใหม่</string>
 </resources>

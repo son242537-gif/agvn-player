@@ -57,6 +57,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     /** "Chạy bằng Windows" was picked: the Wine game now owns the keep-alive notification. */
     private boolean toWindows;
     AgvnLightTools tools;
+    /** "Đang nạp game…" until the game shows something, and "Nạp lại game". */
+    AgvnHtmlLoading loading;
     /** Requests to other hosts: a file of the game folder, else blocked ({@link AgvnHtmlOutside}). */
     private final AgvnHtmlOutside outside = new AgvnHtmlOutside();
     /** assets/agvn/html-keyboard.js, run on each page once loaded ({@link AgvnPageKeyboard}). */
@@ -152,7 +154,10 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         keyboardJs = AgvnPageKeyboard.script(this);
         setContentView(webView);
         hideSystemUi();
-        webView.loadUrl("https://" + host + "/" + Uri.encode(index.getName()));
+        String first = "https://" + host + "/" + Uri.encode(index.getName());
+        loading = new AgvnHtmlLoading(this, webView, first); // under the keys and the menu, which come after it
+        loading.start();
+        webView.loadUrl(first);
         tools = AgvnLightTools.attach(this, rpgMaker ? AgvnLayouts.RPG : AgvnLayouts.VN, getIntent().getStringExtra("shortcut_name"),
                 AgvnLightGame.folderOf(index), new AgvnHtmlHost(this, webView, root));
         AgvnHtmlStop.watch(this, webView, AgvnLightGame.folderOf(index), rpgMaker, electron); // an error that stops it
@@ -229,6 +234,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         @Override
         public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
             if (tools != null && tools.fast != null) tools.fast.stop(); // a page loaded anew runs at its own speed
+            loading.start();
         }
 
         @Override

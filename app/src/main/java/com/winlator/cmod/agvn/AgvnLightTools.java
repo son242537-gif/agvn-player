@@ -48,6 +48,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         /** "Chạy bằng Windows", or null for a game without a Windows version. */
         Runnable windows();
 
+        /** "Nạp lại game": asks, then starts the game anew where it is; null for a runner that cannot. */
+        default Runnable reload() {
+            return null;
+        }
+
         /** Frames per second the game draws now; -1 when it cannot be measured. */
         int fps();
 

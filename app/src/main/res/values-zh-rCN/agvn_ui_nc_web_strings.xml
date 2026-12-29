@@ -7,4 +7,10 @@
     <string name="agvn_nc_stop_files">游戏有一个文件缺失或损坏，通常是因为下载不完整。退出游戏后，应用会告诉你怎么修复。</string>
     <string name="agvn_nc_stop_webview_old">手机的 %1$s 太旧了（版本 %2$d），可能运行不了这个游戏。</string>
     <string name="agvn_nc_stop_webview_update">请更新后重新打开游戏。</string>
+    <string name="agvn_nc_load">正在加载游戏…</string>
+    <string name="agvn_nc_load_long">正在加载游戏… 大型游戏可能需要更久。如果等太久，请打开 ☰ 菜单，选择“重新加载游戏”。</string>
+    <string name="agvn_nc_reload">重新加载游戏</string>
+    <string name="agvn_nc_reload_title">重新加载游戏？</string>
+    <string name="agvn_nc_reload_detail">游戏会从头重新打开，未存档的进度会丢失。</string>
+    <string name="agvn_nc_reload_yes">重新加载</string>
 </resources>

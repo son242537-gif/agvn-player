@@ -82,6 +82,11 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
         return AgvnHtmlGame.hasWindowsExe(activity) ? activity::switchToWindows : null;
     }
 
+    @Override
+    public Runnable reload() {
+        return activity.loading::again;
+    }
+
     /** The last reading; asks the page for the next one (the HUD calls this off the UI thread). */
     @Override
     public int fps() {

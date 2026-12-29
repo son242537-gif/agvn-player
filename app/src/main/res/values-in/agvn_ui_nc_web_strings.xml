@@ -7,4 +7,10 @@
     <string name="agvn_nc_stop_files">Salah satu file game hilang atau rusak, biasanya karena unduhan tidak lengkap. Saat Anda keluar dari game, aplikasi akan menunjukkan cara memperbaikinya.</string>
     <string name="agvn_nc_stop_webview_old">%1$s di ponsel ini sudah lama (versi %2$d), jadi mungkin tidak bisa menjalankan game ini.</string>
     <string name="agvn_nc_stop_webview_update">Perbarui dulu, lalu buka game lagi.</string>
+    <string name="agvn_nc_load">Memuat game…</string>
+    <string name="agvn_nc_load_long">Memuat game… Game berat bisa lebih lama. Kalau terlalu lama, buka menu ☰ lalu pilih \"Muat ulang game\".</string>
+    <string name="agvn_nc_reload">Muat ulang game</string>
+    <string name="agvn_nc_reload_title">Muat ulang game?</string>
+    <string name="agvn_nc_reload_detail">Game dibuka lagi dari awal. Permainan yang belum disimpan akan hilang.</string>
+    <string name="agvn_nc_reload_yes">Muat ulang</string>
 </resources>
