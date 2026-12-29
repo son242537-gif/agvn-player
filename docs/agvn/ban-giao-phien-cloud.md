@@ -167,6 +167,7 @@ export ANDROID_HOME=/opt/android-sdk
 (cd tools/agvn/tests && for t in test_*.py; do python3 $t; done)
 for t in scripts/agvn/mkxp-z/test-agvn-*.rb; do ruby $t; done
 node tools/agvn/tests/html_node_sim.js             # mỗi tệp html_*_sim.js mất khoảng 60 giây
+node tools/agvn/tests/html_browser.js              # lỗi đã biết của Chạy nhẹ, chạy trong Chrome ẩn; không có Chrome thì bỏ qua
 ```
 
 - `mergeReleaseNativeLibs` không chạy được trên máy cloud (thiếu phần CMake). Để kiểm đóng gói, dùng

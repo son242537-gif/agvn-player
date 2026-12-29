@@ -548,6 +548,14 @@ class HtmlCompatTest(unittest.TestCase):
         out = subprocess.run(["node", sim], capture_output=True, text=True)
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
 
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_known_faults_in_a_real_browser(self):
+        bench = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_browser.js")
+        out = subprocess.run(["node", bench], capture_output=True, text=True)
+        if out.stdout.startswith("SKIPPED"):
+            self.skipTest("no Chrome or Edge here")
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
