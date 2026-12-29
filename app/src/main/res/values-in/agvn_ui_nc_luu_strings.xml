@@ -47,9 +47,11 @@
     <string name="agvn_nc_luu_reset_title">Hapus save dan main dari awal?</string>
     <string name="agvn_nc_luu_reset_ask">%1$s\n\nSemua save game ini akan dihapus. Pengaturan di dalam game dan yang sudah terbuka juga bisa kembali ke awal.\n\nAplikasi mencadangkan save dulu, baru menghapusnya, jadi masih bisa diambil lagi dengan tombol \"Pulihkan\".</string>
     <string name="agvn_nc_luu_reset_shared">Perhatian: entri pustaka ini memakai save yang sama, jadi juga akan mulai dari awal: %1$s</string>
+    <string name="agvn_nc_luu_reset_told">File di tempat yang Anda tunjukkan juga akan dihapus. Periksa apakah ini memang save:\n%1$s</string>
     <string name="agvn_nc_luu_reset_left">Aplikasi tidak yakin save di sini milik game ini, jadi dibiarkan:\n%1$s</string>
     <string name="agvn_nc_luu_reset_prefs">Perhatian: game ini mungkin menyimpan sebagian progres di tempat yang tidak ditemukan aplikasi, jadi bagian itu tidak dihapus.</string>
     <string name="agvn_nc_luu_reset_running">Ada game yang sedang berjalan. Keluar dari game, lalu coba lagi.</string>
+    <string name="agvn_nc_luu_reset_cut">Cadangan tidak lengkap, jadi aplikasi belum menghapus apa pun.</string>
     <string name="agvn_nc_luu_reset_yes">Hapus save</string>
     <string name="agvn_nc_luu_reset_done">Save sudah dihapus. Buka game untuk main dari awal.\n\nUntuk mengambilnya lagi, ketuk \"Pulihkan\" di samping \"Disimpan sebelum save dihapus\".</string>
     <string name="agvn_nc_luu_whole_title">Cadangkan seluruh pustaka</string>
@@ -93,5 +95,5 @@
     <string name="agvn_nc_luu_find_in_game">Di folder game</string>
     <string name="agvn_nc_luu_find_in_windows">Di folder pengguna Windows (Documents, AppData, Saved Games)</string>
     <string name="agvn_nc_luu_find_this">Pakai folder ini</string>
-    <string name="agvn_nc_luu_find_not_saves">Folder ini berisi file program game atau terlalu besar, jadi bukan folder save. Pilih folder yang hanya berisi save.</string>
+    <string name="agvn_nc_luu_find_not_saves">Folder ini berisi file game itu sendiri atau terlalu besar, jadi bukan folder save. Pilih folder yang hanya berisi save.</string>
 </resources>

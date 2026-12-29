@@ -43,7 +43,7 @@ public class AgvnSaveResetTest {
     }
 
     private void erase(List<AgvnSaveLocations.Location> places, String prefsKey) throws Exception {
-        AgvnSaveReset.erase(set(places, prefsKey), zip, () -> set(places, prefsKey), userReg, prefsKey);
+        assertTrue(AgvnSaveReset.erase(set(places, prefsKey), zip, () -> set(places, prefsKey), userReg, prefsKey));
     }
 
     private int restore(List<AgvnSaveLocations.Location> places, String prefsKey) throws Exception {
@@ -159,7 +159,7 @@ public class AgvnSaveResetTest {
         write(two, "60%");
         write(userReg, REG + GOLD);
         List<AgvnSaveLocations.Location> places = AgvnSaveLocations.inGameFolder(game, "RPGMAKER");
-        assertThrows(IOException.class, () -> AgvnSaveReset.erase(set(places, KEY), zip, () -> {
+        assertFalse(AgvnSaveReset.erase(set(places, KEY), zip, () -> {
             write(two, "61%");
             return set(places, KEY);
         }, userReg, KEY));

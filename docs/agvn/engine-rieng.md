@@ -140,8 +140,8 @@ Anh Sơn quyết định ngày 02/10/2026:
   - Game của engine app chưa biết chỗ save: chơi xong một lần, cùng lúc với "Tự động sao lưu", `AgvnSaveFind` tìm file game đã ghi
     trong thư mục game và trong thư mục Windows (giờ sửa từ lúc mở game trở đi; không đọc nội dung), bỏ nhật ký, bộ đệm, file chạy
     và file của game khác. Màn "Save của game" hiện các chỗ đó và hỏi chỗ nào là save; người chơi chưa trả lời thì chưa chỗ nào
-    được tính. "Chỉ thư mục save" (`AgvnSavePickDir`) để chọn tay một thư mục trong hai nơi đó; thư mục có file chạy hoặc quá
-    200 MB thì app không nhận.
+    được tính. "Chỉ thư mục save" (`AgvnSavePickDir`) để chọn tay một thư mục trong hai nơi đó; thư mục có file của chính
+    game (file chạy, script, dữ liệu của engine) hoặc quá 200 MB thì app không nhận. "Xóa save" nêu các file ở chỗ đã chỉ trước khi xóa.
     - Chỗ đã chỉ nằm ở `agvnSavePlaces` trên thẻ game (`AgvnSaveSpots`), ghi kiểu đường dẫn trong file .zip: `game/data/save`,
       hoặc `game/*save#.dat` khi file save nằm lẫn với file game (`#` là số bất kỳ). Từ đó mọi nút save chạy như với engine
       app biết. Chỗ này đi theo khi thêm lại game, thêm bản mới của game và trong file "Sao lưu cả thư viện".

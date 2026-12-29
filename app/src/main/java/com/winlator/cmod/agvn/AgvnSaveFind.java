@@ -130,6 +130,14 @@ public final class AgvnSaveFind {
         s.saveData();
     }
 
+    /** The places the player told that have files, each as {@link #row} shows it. */
+    static List<String> toldRows(Shortcut s) {
+        List<String> rows = new ArrayList<>();
+        for (AgvnSaveLocations.Location place : place(s, s.getExtra(AgvnSaveSpots.EXTRA)))
+            if (!files(place).isEmpty()) rows.add(row(place));
+        return rows;
+    }
+
     /** True when the player has said where the saves are. */
     static boolean told(Shortcut s) {
         return !s.getExtra(AgvnSaveSpots.EXTRA).isEmpty();

@@ -47,9 +47,11 @@
     <string name="agvn_nc_luu_reset_title">ลบเซฟแล้วเริ่มเล่นใหม่หรือไม่</string>
     <string name="agvn_nc_luu_reset_ask">%1$s\n\nเซฟทั้งหมดของเกมจะถูกลบ การตั้งค่าในเกมและสิ่งที่ปลดล็อกแล้วอาจกลับไปเป็นค่าเริ่มต้นด้วย\n\nแอปจะสำรองเซฟก่อนแล้วจึงลบ คุณจึงยังเอากลับมาได้ด้วยปุ่ม \"กู้คืน\"</string>
     <string name="agvn_nc_luu_reset_shared">โปรดทราบ: รายการนี้ในคลังเกมใช้เซฟชุดเดียวกัน จึงจะเริ่มเล่นใหม่ด้วย: %1$s</string>
+    <string name="agvn_nc_luu_reset_told">ไฟล์ในที่ที่คุณระบุไว้จะถูกลบด้วย ตรวจดูว่าเป็นเซฟจริงหรือไม่:\n%1$s</string>
     <string name="agvn_nc_luu_reset_left">แอปไม่แน่ใจว่าเซฟตรงนี้เป็นของเกมนี้ จึงไม่ลบ:\n%1$s</string>
     <string name="agvn_nc_luu_reset_prefs">โปรดทราบ: เกมนี้อาจเก็บความคืบหน้าบางส่วนไว้ในที่ที่แอปหาไม่พบ ส่วนนั้นจึงไม่ถูกลบ</string>
     <string name="agvn_nc_luu_reset_running">มีเกมกำลังทำงานอยู่ ออกจากเกมแล้วลองอีกครั้ง</string>
+    <string name="agvn_nc_luu_reset_cut">ข้อมูลสำรองไม่ครบ แอปจึงยังไม่ได้ลบอะไร</string>
     <string name="agvn_nc_luu_reset_yes">ลบเซฟ</string>
     <string name="agvn_nc_luu_reset_done">ลบเซฟแล้ว เปิดเกมเพื่อเริ่มเล่นใหม่\n\nหากต้องการเซฟเดิมกลับมา กด \"กู้คืน\" ข้าง \"เก็บไว้ก่อนลบเซฟ\"</string>
     <string name="agvn_nc_luu_whole_title">สำรองทั้งคลังเกม</string>
@@ -93,5 +95,5 @@
     <string name="agvn_nc_luu_find_in_game">ในโฟลเดอร์เกม</string>
     <string name="agvn_nc_luu_find_in_windows">ในโฟลเดอร์ผู้ใช้ Windows (Documents, AppData, Saved Games)</string>
     <string name="agvn_nc_luu_find_this">ใช้โฟลเดอร์นี้</string>
-    <string name="agvn_nc_luu_find_not_saves">โฟลเดอร์นี้มีไฟล์โปรแกรมของเกมหรือใหญ่เกินไป จึงไม่ใช่โฟลเดอร์เซฟ เลือกโฟลเดอร์ที่มีแต่เซฟ</string>
+    <string name="agvn_nc_luu_find_not_saves">โฟลเดอร์นี้มีไฟล์ของตัวเกมเองหรือใหญ่เกินไป จึงไม่ใช่โฟลเดอร์เซฟ เลือกโฟลเดอร์ที่มีแต่เซฟ</string>
 </resources>

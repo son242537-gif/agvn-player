@@ -48,9 +48,11 @@
     <string name="agvn_nc_luu_reset_title">Xóa save, chơi lại từ đầu?</string>
     <string name="agvn_nc_luu_reset_ask">%1$s\n\nMọi save của game sẽ bị xóa. Cài đặt trong game và những gì đã mở khóa cũng có thể trở về ban đầu.\n\nApp sao lưu save trước rồi mới xóa, nên bạn vẫn lấy lại được bằng nút \"Khôi phục\".</string>
     <string name="agvn_nc_luu_reset_shared">Chú ý: mục này trong thư viện dùng chung save, nên cũng sẽ chơi lại từ đầu: %1$s</string>
+    <string name="agvn_nc_luu_reset_told">Các file ở chỗ bạn đã chỉ cũng bị xóa. Hãy xem đây có đúng là save không:\n%1$s</string>
     <string name="agvn_nc_luu_reset_left">App không chắc save ở đây là của game này nên để nguyên:\n%1$s</string>
     <string name="agvn_nc_luu_reset_prefs">Chú ý: game này có thể cất một phần tiến độ ở chỗ app không tìm được, nên phần đó không bị xóa.</string>
     <string name="agvn_nc_luu_reset_running">Đang có game chạy. Hãy thoát game rồi thử lại.</string>
+    <string name="agvn_nc_luu_reset_cut">Bản sao lưu bị thiếu nên app chưa xóa gì.</string>
     <string name="agvn_nc_luu_reset_yes">Xóa save</string>
     <string name="agvn_nc_luu_reset_done">Đã xóa save. Mở game là chơi lại từ đầu.\n\nMuốn lấy lại save cũ, bấm \"Khôi phục\" ở bản \"Giữ lại trước khi xóa save\".</string>
     <string name="agvn_nc_luu_whole_title">Sao lưu cả thư viện</string>
@@ -94,5 +96,5 @@
     <string name="agvn_nc_luu_find_in_game">Trong thư mục game</string>
     <string name="agvn_nc_luu_find_in_windows">Trong thư mục người dùng Windows (Documents, AppData, Saved Games)</string>
     <string name="agvn_nc_luu_find_this">Chọn thư mục này</string>
-    <string name="agvn_nc_luu_find_not_saves">Thư mục này có file chạy của game hoặc quá lớn, nên không phải thư mục save. Hãy chọn đúng thư mục chỉ chứa save.</string>
+    <string name="agvn_nc_luu_find_not_saves">Thư mục này có file của chính game hoặc quá lớn, nên không phải thư mục save. Hãy chọn đúng thư mục chỉ chứa save.</string>
 </resources>

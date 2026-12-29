@@ -32,7 +32,9 @@ final class AgvnSaveSpots {
             + "(?:[^a-z].*|data.*|games?.*|files?.*)?|user_?data|.*(?:セーブ|存档|存檔).*");
     /** What is no save whenever it is written. */
     private static final Pattern NOT_A_SAVE = Pattern.compile("(?i).*\\.(?:exe|dll|lnk|tmp)|agvn-profile\\.json|desktop\\.ini");
-    private static final Pattern PROGRAM = Pattern.compile("(?i).*\\.(?:exe|dll)");
+    /** In a folder of the game itself, whichever engine it has: its program, its scripts, its data. */
+    private static final Pattern GAME_FILE = Pattern.compile("(?i).*\\.(?:exe|dll|rpa|rpyc?|xp3|wolf|pck|assets|rgss(?:ad|2a|3a))"
+            + "|system\\.(?:json|rxdata|rvdata2?)|globalgamemanagers");
     /** So many kinds of files in one folder, or so many folders, are no saves: something was unpacked or cached there. */
     private static final int MOST_KINDS = 8, MOST = 12;
     /** Files looked at in one of the two folders at most. */
@@ -179,7 +181,7 @@ final class AgvnSaveSpots {
         return null;
     }
 
-    /** False for a folder that is the game and not its saves: a program is in it, or more than saves ever take. */
+    /** False for a folder that is the game and not its saves: a file of the game is in it, or more than saves ever take. */
     static boolean mayBeSaves(File dir) {
         return size(dir) <= LARGEST;
     }
@@ -189,7 +191,7 @@ final class AgvnSaveSpots {
         File[] inside = dir.listFiles();
         if (inside != null) for (File f : inside) {
             if (Files.isSymbolicLink(f.toPath())) continue;
-            if (!f.isDirectory() && PROGRAM.matcher(f.getName()).matches()) return LARGEST + 1;
+            if (!f.isDirectory() && GAME_FILE.matcher(f.getName()).matches()) return LARGEST + 1;
             size += f.isDirectory() ? size(f) : f.length();
             if (size > LARGEST) return size;
         }

@@ -47,9 +47,11 @@
     <string name="agvn_nc_luu_reset_title">删除存档，从头开始？</string>
     <string name="agvn_nc_luu_reset_ask">%1$s\n\n游戏的所有存档都会被删除。游戏内的设置和已解锁的内容也可能恢复到最初状态。\n\n应用会先备份存档再删除，之后仍可以用“恢复”取回。</string>
     <string name="agvn_nc_luu_reset_shared">注意：游戏库里的这一项共用同一份存档，也会从头开始：%1$s</string>
+    <string name="agvn_nc_luu_reset_told">你指定的位置里的文件也会被删除。请确认这些确实是存档：\n%1$s</string>
     <string name="agvn_nc_luu_reset_left">应用不确定这里的存档是否属于这个游戏，所以保持不动：\n%1$s</string>
     <string name="agvn_nc_luu_reset_prefs">注意：这个游戏可能把一部分进度放在应用找不到的地方，那部分不会被删除。</string>
     <string name="agvn_nc_luu_reset_running">有游戏正在运行。请退出游戏后再试。</string>
+    <string name="agvn_nc_luu_reset_cut">备份不完整，所以应用没有删除任何东西。</string>
     <string name="agvn_nc_luu_reset_yes">删除存档</string>
     <string name="agvn_nc_luu_reset_done">存档已删除。打开游戏即可从头开始。\n\n想取回原来的存档，请在“删除存档前保留”那一份旁边点“恢复”。</string>
     <string name="agvn_nc_luu_whole_title">备份整个游戏库</string>
@@ -93,5 +95,5 @@
     <string name="agvn_nc_luu_find_in_game">在游戏文件夹里</string>
     <string name="agvn_nc_luu_find_in_windows">在 Windows 用户文件夹里（Documents、AppData、Saved Games）</string>
     <string name="agvn_nc_luu_find_this">用这个文件夹</string>
-    <string name="agvn_nc_luu_find_not_saves">这个文件夹里有游戏的程序文件，或者太大，所以不是存档文件夹。请选择只放存档的文件夹。</string>
+    <string name="agvn_nc_luu_find_not_saves">这个文件夹里有游戏本身的文件，或者太大，所以不是存档文件夹。请选择只放存档的文件夹。</string>
 </resources>

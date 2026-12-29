@@ -47,6 +47,8 @@ public final class AgvnSaveReset {
             if (!any[0]) return saves.isEmpty() ? AgvnSaveDialogs.none(activity, shortcut, saves.placed) : left.trim();
             String text = activity.getString(R.string.agvn_nc_luu_reset_ask, activity.getString(R.string.agvn_nc_luu_last,
                     AgvnSaveRestore.date(saves.last()), Formatter.formatShortFileSize(activity, saves.size())));
+            List<String> told = AgvnSaveFind.toldRows(shortcut); // it may be a folder of the game itself
+            if (!told.isEmpty()) text += "\n\n" + activity.getString(R.string.agvn_nc_luu_reset_told, String.join("\n", told));
             String others = others(activity, shortcut, saves.places);
             return (others.isEmpty() ? text : text + "\n\n" + activity.getString(R.string.agvn_nc_luu_reset_shared, others)) + left;
         }, text -> {
@@ -71,7 +73,8 @@ public final class AgvnSaveReset {
             File kept = AgvnSaveDialogs.newZip(shortcut, "truoc-khi-xoa");
             AgvnSaveSet saves = saves(shortcut);
             try {
-                erase(saves, kept, () -> saves(shortcut), AgvnSaveDialogs.userReg(shortcut), AgvnSaveDialogs.prefsKey(shortcut));
+                if (!erase(saves, kept, () -> saves(shortcut), AgvnSaveDialogs.userReg(shortcut), AgvnSaveDialogs.prefsKey(shortcut)))
+                    throw new IOException(activity.getString(R.string.agvn_nc_luu_reset_cut));
             } catch (IOException e) { // a full phone, a folder that cannot be written
                 throw new IOException(e.getMessage() + AgvnSaveDialogs.before(activity, kept), e);
             }
@@ -124,14 +127,14 @@ public final class AgvnSaveReset {
 
     /**
      * Copies {@code saves} to the new {@code zip}, then deletes them. {@code now} reads them again: they go only when the copy
-     * has each one as it is then. When one cannot be deleted all of them stay.
+     * has each one as it is then, else false. When one cannot be deleted all of them stay.
      */
-    static void erase(AgvnSaveSet saves, File zip, Callable<AgvnSaveSet> now, File userReg, String prefsKey) throws Exception {
+    static boolean erase(AgvnSaveSet saves, File zip, Callable<AgvnSaveSet> now, File userReg, String prefsKey) throws Exception {
         List<File> files = sure(saves.places);
         saves.write(zip);
         if (!now.call().in(zip, true)) {
             zip.delete();
-            throw new IOException("the copy is not whole");
+            return false;
         }
         Map<File, File> aside = new LinkedHashMap<>();
         boolean all = false;
@@ -151,6 +154,7 @@ public final class AgvnSaveReset {
                 else if (!e.getKey().renameTo(e.getValue())) Log.w("AGVN", "only in " + zip + ": " + e.getValue());
             }
         }
+        return true;
     }
 
     /** What stays, as the app does not know that it is this game's, or where it is; begins with an empty line, or "". */

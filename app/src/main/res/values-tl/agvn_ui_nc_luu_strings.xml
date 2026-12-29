@@ -47,9 +47,11 @@
     <string name="agvn_nc_luu_reset_title">Burahin ang save at magsimula ulit?</string>
     <string name="agvn_nc_luu_reset_ask">%1$s\n\nBuburahin ang lahat ng save ng game. Puwede ring bumalik sa simula ang settings sa loob ng game at ang mga na-unlock mo.\n\nIba-back up muna ng app ang mga save bago burahin, kaya makukuha mo pa rin ang mga ito gamit ang \"Ibalik\".</string>
     <string name="agvn_nc_luu_reset_shared">Paalala: pareho ang save na gamit nito sa library, kaya magsisimula rin ito ulit: %1$s</string>
+    <string name="agvn_nc_luu_reset_told">Buburahin din ang mga file sa lugar na itinuro mo. Tingnan kung save nga ang mga ito:\n%1$s</string>
     <string name="agvn_nc_luu_reset_left">Hindi sigurado ang app kung sa game na ito ang mga save dito, kaya hindi gagalawin:\n%1$s</string>
     <string name="agvn_nc_luu_reset_prefs">Paalala: maaaring nasa lugar na hindi mahanap ng app ang ilang progress ng game, kaya hindi mabubura ang bahaging iyon.</string>
     <string name="agvn_nc_luu_reset_running">May tumatakbong game. Lumabas muna sa game, saka subukan ulit.</string>
+    <string name="agvn_nc_luu_reset_cut">Hindi buo ang back up, kaya wala pang binura ang app.</string>
     <string name="agvn_nc_luu_reset_yes">Burahin</string>
     <string name="agvn_nc_luu_reset_done">Nabura na ang mga save. Buksan ang game para magsimula ulit.\n\nPara makuha ulit ang mga ito, pindutin ang \"Ibalik\" sa tabi ng \"Itinabi bago burahin ang save\".</string>
     <string name="agvn_nc_luu_whole_title">I-back up ang buong library</string>
@@ -93,5 +95,5 @@
     <string name="agvn_nc_luu_find_in_game">Sa folder ng game</string>
     <string name="agvn_nc_luu_find_in_windows">Sa Windows user folder (Documents, AppData, Saved Games)</string>
     <string name="agvn_nc_luu_find_this">Gamitin ang folder na ito</string>
-    <string name="agvn_nc_luu_find_not_saves">May program file ng game ang folder na ito o masyado itong malaki, kaya hindi ito folder ng save. Piliin ang folder na save lang ang laman.</string>
+    <string name="agvn_nc_luu_find_not_saves">May file ng mismong game ang folder na ito o masyado itong malaki, kaya hindi ito folder ng save. Piliin ang folder na save lang ang laman.</string>
 </resources>

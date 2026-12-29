@@ -47,9 +47,11 @@
     <string name="agvn_nc_luu_reset_title">Delete saves and start over?</string>
     <string name="agvn_nc_luu_reset_ask">%1$s\n\nAll saves of the game will be deleted. The game\'s own settings and what you unlocked may also be reset.\n\nThe app backs the saves up first, then deletes them, so you can still get them back with \"Restore\".</string>
     <string name="agvn_nc_luu_reset_shared">Note: this library entry uses the same saves, so it will start over too: %1$s</string>
+    <string name="agvn_nc_luu_reset_told">The files in the place you pointed to will be deleted too. Check that these really are saves:\n%1$s</string>
     <string name="agvn_nc_luu_reset_left">The app is not sure that the saves here belong to this game, so it leaves them:\n%1$s</string>
     <string name="agvn_nc_luu_reset_prefs">Note: this game may keep part of its progress where the app cannot find it, so that part is not deleted.</string>
     <string name="agvn_nc_luu_reset_running">A game is running. Quit it, then try again.</string>
+    <string name="agvn_nc_luu_reset_cut">The backup was not complete, so the app has not deleted anything.</string>
     <string name="agvn_nc_luu_reset_yes">Delete saves</string>
     <string name="agvn_nc_luu_reset_done">The saves are deleted. Open the game to start over.\n\nTo get them back, tap \"Restore\" beside \"Kept before the saves were deleted\".</string>
     <string name="agvn_nc_luu_whole_title">Back up the whole library</string>
@@ -93,5 +95,5 @@
     <string name="agvn_nc_luu_find_in_game">In the game folder</string>
     <string name="agvn_nc_luu_find_in_windows">In the Windows user folder (Documents, AppData, Saved Games)</string>
     <string name="agvn_nc_luu_find_this">Use this folder</string>
-    <string name="agvn_nc_luu_find_not_saves">This folder has the game\'s program files or is too large, so it is not a save folder. Choose the folder that holds only the saves.</string>
+    <string name="agvn_nc_luu_find_not_saves">This folder has files of the game itself or is too large, so it is not a save folder. Choose the folder that holds only the saves.</string>
 </resources>

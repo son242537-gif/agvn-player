@@ -117,6 +117,20 @@ public class AgvnSaveSpotsTest {
         assertFalse(AgvnSaveSpots.mayBeSaves(new File(game, "bin")));
     }
 
+    /** "Xóa save" takes all of a folder picked by hand: the data of an engine the app knows is refused. */
+    @Test
+    public void aFolderOfTheGameItselfIsNotTaken() throws Exception {
+        for (String own : new String[]{"www/data/System.json", "Data/System.rvdata2", "game/script.rpyc", "Toeha_Data/resources.assets",
+                "Toeha_Data2/globalgamemanagers", "pack/data.xp3", "wolf/Data.wolf"}) {
+            write(game, own, START);
+            assertFalse(own, AgvnSaveSpots.mayBeSaves(new File(game, own).getParentFile()));
+        }
+        assertFalse("a folder above it", AgvnSaveSpots.mayBeSaves(new File(game, "www")));
+        for (String save : new String[]{"file1.rpgsave", "global.json", "data0.ksd", "1-1-LT1.save", "slot1.png", "system.sav"})
+            write(game, "mine/" + save, START);
+        assertTrue(AgvnSaveSpots.mayBeSaves(new File(game, "mine")));
+    }
+
     private static List<String> added(List<AgvnSaveLocations.Location> known, List<AgvnSaveLocations.Location> told) {
         List<AgvnSaveLocations.Location> all = new ArrayList<>(known);
         AgvnSaveSpots.add(all, told);
