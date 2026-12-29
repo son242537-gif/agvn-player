@@ -75,6 +75,13 @@ public final class AgvnGameImporter {
         return new File(Environment.getExternalStorageDirectory(), "AGVN");
     }
 
+    /** {@link #getGamesRoot} and the folder of that name on each memory card, there or not. */
+    static List<File> gamesRoots() {
+        List<File> roots = new ArrayList<>();
+        for (File volume : storageVolumes()) roots.add(new File(volume, "AGVN"));
+        return roots;
+    }
+
     public static File getProfilesRoot() {
         return new File(SettingsFragment.DEFAULT_WINLATOR_PATH, "profiles");
     }
@@ -104,16 +111,7 @@ public final class AgvnGameImporter {
 
     /** Internal storage first, then removable volumes mounted under /storage. */
     public static List<File> storageVolumes() {
-        List<File> volumes = new ArrayList<>();
-        volumes.add(Environment.getExternalStorageDirectory());
-        File[] mounted = new File("/storage").listFiles();
-        if (mounted != null) {
-            for (File f : mounted) {
-                String n = f.getName();
-                if (!n.equals("emulated") && !n.equals("self") && f.isDirectory() && f.canRead()) volumes.add(f);
-            }
-        }
-        return volumes;
+        return AgvnStorageVolumes.all();
     }
 
     /** True when the app cannot list shared storage (missing "all files" / storage permission). */

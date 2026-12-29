@@ -26,6 +26,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <!-- AGVN: "Thêm từ tệp nén" keeps unpacking while the player is in another app (agvn/AgvnUnpackService) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <!-- Android 16 shows the progress of an extraction on the lock screen and in the status bar (AgvnLiveProgress) -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS"/>
     <!-- AGVN: "Quay video" (agvn/AgvnRecordService): Android's screen capture, and the app's own sound, never the microphone -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
@@ -44,6 +46,8 @@
         android:allowAudioPlaybackCapture="true"
         android:hardwareAccelerated="true"
         android:supportsRtl="true"
+        android:appComponentFactory="com.winlator.cmod.agvn.AgvnGodotEngine$Loader"
+        tools:replace="android:appComponentFactory"
         tools:ignore="DataExtractionRules,GoogleAppIndexingWarning">
 
         <service
@@ -86,10 +90,22 @@
             android:foregroundServiceType="specialUse"
             android:exported="false" />
 
+        <!-- AGVN: and in the NScripter process -->
+        <service
+            android:name="com.winlator.cmod.agvn.AgvnKeepAlive$Ons"
+            android:process=":onscripter"
+            android:foregroundServiceType="specialUse"
+            android:exported="false" />
+
         <!-- AGVN: and in the Godot process -->
         <service
             android:name="com.winlator.cmod.agvn.AgvnKeepAlive$Godot"
             android:process=":godot"
+            android:foregroundServiceType="specialUse"
+            android:exported="false" />
+        <service
+            android:name="com.winlator.cmod.agvn.AgvnKeepAlive$Godot48"
+            android:process=":godot48"
             android:foregroundServiceType="specialUse"
             android:exported="false" />
 
@@ -135,14 +151,14 @@
         <activity
             android:name="com.winlator.cmod.OnboardingActivity"
             android:theme="@style/AppThemeFullscreen.Dark"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
             android:exported="false" />
 
         <activity
             android:name="com.winlator.cmod.ui.settings.ContainersSettingsActivity"
             android:theme="@style/AppThemeFullscreen.Dark"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
             android:windowSoftInputMode="adjustResize"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
             android:exported="false" />
@@ -150,7 +166,7 @@
         <activity
             android:name="com.winlator.cmod.MainActivity"
             android:theme="@style/AppTheme.Dark"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
             android:exported="true"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation" />
 
@@ -162,7 +178,7 @@
         <activity
             android:name="com.winlator.cmod.agvn.SplashActivity"
             android:theme="@style/AppThemeFullscreen.Dark"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -173,28 +189,38 @@
         <activity
             android:name="com.winlator.cmod.agvn.AgvnSetupActivity"
             android:theme="@style/AppThemeFullscreen.Dark"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
             android:exported="false" />
 
         <activity
             android:name="com.winlator.cmod.agvn.AgvnGuideActivity"
             android:theme="@style/AppThemeFullscreen.Dark"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
+            android:exported="false" />
+
+        <!-- AGVN: "Dung lượng" in Cài đặt: each game's size, a game removed with its files -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnStorageActivity"
+            android:theme="@style/AppThemeFullscreen.Dark"
+            android:screenOrientation="fullUser"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
             android:exported="false" />
 
         <activity
             android:name="com.winlator.cmod.agvn.AgvnHtmlActivity"
+            android:supportsPictureInPicture="true"
             android:theme="@style/AppThemeFullscreen.Dark"
             android:screenOrientation="sensorLandscape"
             android:hardwareAccelerated="true"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation|uiMode"
             android:exported="false" />
 
         <!-- AGVN: Ren'Py 8 games on "Chạy nhẹ" (agvn/AgvnRenpyActivity), in their own process, which Ren'Py ends on quit -->
         <activity
             android:name="com.winlator.cmod.agvn.AgvnRenpyActivity"
+            android:supportsPictureInPicture="true"
             android:process=":renpy"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
             android:screenOrientation="sensorLandscape"
@@ -206,6 +232,7 @@
              so another process than Ren'Py 8's -->
         <activity
             android:name="com.winlator.cmod.agvn.AgvnRenpy7Activity"
+            android:supportsPictureInPicture="true"
             android:process=":renpy7"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
             android:screenOrientation="sensorLandscape"
@@ -234,6 +261,23 @@
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
             android:exported="false" />
 
+        <!-- AGVN: NScripter visual novels on "Chạy nhẹ" with OnscripterYuri (agvn/AgvnOnsActivity), in their own process; the
+             screen before it asks for the engine, a part the app downloads (agvn/AgvnOnsGate) -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnOnsGate"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnOnsActivity"
+            android:process=":onscripter"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:launchMode="singleTop"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+
         <!-- AGVN: KiriKiri visual novels on "Chạy nhẹ" with the Kirikiroid2 engine (agvn/AgvnKrkr2Activity), in their
              own process -->
         <activity
@@ -251,6 +295,22 @@
         <activity
             android:name="com.winlator.cmod.agvn.AgvnGodotActivity"
             android:process=":godot"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:launchMode="singleTop"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+        <!-- AGVN: and games of Godot 4.8, an engine the app downloads (agvn/AgvnGodotEngine): the screen that asks for it, and
+             the game in a process of its own -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnGodotGate"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|uiMode|density|fontScale"
+            android:exported="false" />
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnGodot48Activity"
+            android:process=":godot48"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
             android:screenOrientation="sensorLandscape"
             android:launchMode="singleTop"
@@ -412,14 +472,28 @@
             android:launchMode="singleTask"
             android:supportsPictureInPicture="true"
             android:screenOrientation="sensorLandscape"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation|uiMode"
             android:exported="true" />
+
+        <!-- AGVN: "Khóa app" (agvn/AgvnAppLock) -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnLockActivity"
+            android:theme="@style/AppThemeFullscreen.Dark"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation|uiMode"
+            android:exported="false" />
 
         <!-- AGVN: another app opens a game through XServerDisplayActivity: the player is asked once (agvn/AgvnOutsideStart) -->
         <activity
             android:name="com.winlator.cmod.agvn.AgvnAskStartActivity"
             android:theme="@style/AgvnTranslucent"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
+            android:exported="false" />
+
+        <!-- AGVN: the checks before a game that was not started from the library (agvn/PreLaunchCheck) -->
+        <activity
+            android:name="com.winlator.cmod.agvn.AgvnStartCheckActivity"
+            android:theme="@style/AgvnTranslucent"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation|uiMode"
             android:exported="false" />
 
         <!-- AGVN: a game started by its home-screen icon or Big Picture moves to its new Wine before its screen opens (agvn/AgvnGameMove) -->
@@ -454,7 +528,7 @@
         <activity
             android:name="com.winlator.cmod.ExternalControllerBindingsActivity"
             android:theme="@style/AppTheme"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
             android:exported="false" />
 
         <!-- AGVN: Godot's library brings the same provider as ${applicationId}.fileprovider; the app keeps its own -->

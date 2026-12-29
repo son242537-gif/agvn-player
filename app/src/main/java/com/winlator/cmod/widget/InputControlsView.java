@@ -50,6 +50,7 @@ public class InputControlsView extends View {
     private static final byte MOUSE_WHEEL_DELTA = 120;
     private static final boolean AUTO_HIDE_CONTROLS = false;
     private boolean editMode = false;
+    public Runnable agvnMoved; // AGVN: the finger that moved a control in edit mode lifted
     private boolean overlayEditStyle = false; // AGVN: in-game editor keeps the game visible under a light grid
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Path path = new Path();
@@ -74,6 +75,7 @@ public class InputControlsView extends View {
     private boolean showTouchscreenControls = true;
     // AGVN: takes the keys off the screen while a gamepad plays (agvn/AgvnPadPlay); null where no game runs
     public com.winlator.cmod.agvn.AgvnPadPlay agvnPad;
+    public com.winlator.cmod.agvn.AgvnKeysFade agvnFade; // AGVN: "Tự ẩn phím ảo khi không chạm"; null where no game runs
     private int activeTouchPointerCount = 0;
 
     private Handler timeoutHandler; // Reference to the activity's timeout handler
@@ -536,9 +538,9 @@ public class InputControlsView extends View {
             }
             return;
         }
-        if (xServer == null || profile == null || mouseMoveTimer != null) return;
+        if (xServer == null || mouseMoveTimer != null) return;
         {
-            final float cursorSpeed = profile.getCursorSpeed();
+            final float cursorSpeed = profile != null ? profile.getCursorSpeed() : 1; // AGVN: a gamepad may move it with no keys on the screen
             mouseMoveTimer = new Timer();
             mouseMoveTimer.schedule(new TimerTask() {
                 @Override
@@ -653,6 +655,7 @@ public class InputControlsView extends View {
     @Override
     public boolean onTouchEvent(MotionEvent event) {
         if (agvnPadPlays()) return false; // AGVN
+        if (agvnFade != null && agvnFade.takes(event, this)) return true; // AGVN: it landed on a button nobody saw
 
         boolean hapticsEnabled = preferences.getBoolean("touchscreen_haptics_enabled", true);
 
@@ -688,6 +691,7 @@ public class InputControlsView extends View {
                 }
                 case MotionEvent.ACTION_UP: {
                     if (selectedElement != null && profile != null) profile.save();
+                    if (agvnMoved != null) agvnMoved.run(); // AGVN
                     if (moveCursor) cursor.set((int)Mathf.roundTo(event.getX(), snappingSize), (int)Mathf.roundTo(event.getY(), snappingSize));
                     invalidate();
                     break;

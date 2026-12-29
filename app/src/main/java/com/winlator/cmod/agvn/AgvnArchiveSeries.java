@@ -21,8 +21,14 @@ final class AgvnArchiveSeries {
     final List<File> archives = new ArrayList<>();
     /** The name of the first number that is not there, or null. */
     String missing;
+    /** Their numbers, in the same order. */
+    final List<Integer> numbers = new ArrayList<>();
+    /** The numbers up to the highest that are not there, with the names they would have. */
+    final TreeMap<Integer, String> gone = new TreeMap<>();
     /** The name without ".partN.zip": the game folder is named after it. */
     String baseName;
+    /** "zip", "7z" or "rar", as in the name. */
+    String kind;
 
     private AgvnArchiveSeries() {}
 
@@ -51,12 +57,31 @@ final class AgvnArchiveSeries {
         if (byNumber.size() == 1 && last == first) return null; // one archive, whatever its name
         AgvnArchiveSeries series = new AgvnArchiveSeries();
         series.baseName = m.group(1);
+        series.kind = m.group(3);
         for (int i = first; i <= last; i++) {
             String part = byNumber.get(i);
-            if (part != null) series.archives.add(new File(dir, part));
-            else if (series.missing == null) series.missing = AgvnArchiveRarSet.partName(name, m, i);
+            if (part != null) {
+                series.archives.add(new File(dir, part));
+                series.numbers.add(i);
+            } else {
+                series.gone.put(i, AgvnArchiveRarSet.partName(name, m, i));
+            }
         }
+        if (!series.gone.isEmpty()) series.missing = series.gone.firstEntry().getValue();
         return series;
+    }
+
+    /** The set has {@code count} archives: those after the last one here are gone too. */
+    void upTo(int count) {
+        String name = archives.get(0).getName();
+        Matcher m = AgvnArchiveKind.PART_N.matcher(name);
+        if (m.matches()) for (int i = numbers.get(numbers.size() - 1) + 1; i <= count; i++) gone.put(i, AgvnArchiveRarSet.partName(name, m, i));
+    }
+
+    /** The last archive of the series {@code picked} is one of: the one {@link AgvnUnpackSpent} never deletes. Else {@code picked}. */
+    static File last(File picked) {
+        AgvnArchiveSeries series = find(picked);
+        return series != null ? series.archives.get(series.archives.size() - 1) : picked;
     }
 
     /** One archive of a series as {@link AgvnUnpack} reads it: this file alone, no parts looked for beside it. */

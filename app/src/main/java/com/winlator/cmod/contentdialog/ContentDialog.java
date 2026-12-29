@@ -2,7 +2,6 @@ package com.winlator.cmod.contentdialog;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.util.SparseBooleanArray;
@@ -17,9 +16,10 @@ import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.preference.PreferenceManager;
+import androidx.core.content.ContextCompat;
 
 import com.winlator.cmod.R;
+import com.winlator.cmod.agvn.AgvnNight;
 import com.winlator.cmod.core.AppUtils;
 import com.winlator.cmod.core.Callback;
 import com.winlator.cmod.core.UnitUtils;
@@ -40,18 +40,17 @@ public class ContentDialog extends Dialog {
     private View inflatedLayout;
 
     private static int getDialogStyle(Context context) {
-        return PreferenceManager.getDefaultSharedPreferences(context).getBoolean("dark_mode", true) ? R.style.ContentDialog_Dark : R.style.ContentDialog;
+        return !AgvnNight.isLight(context) ? R.style.ContentDialog_Dark : R.style.ContentDialog;
     }
 
     public ContentDialog(@NonNull Context context, int layoutResId) {
         super(context, getDialogStyle(context));
+        isDarkMode = layoutResId > 0 || !AgvnNight.isLight(context); // AGVN: the layouts put into it are drawn for dark
+        if (isDarkMode) context = AgvnNight.dark(context);
         contentView = LayoutInflater.from(context).inflate(R.layout.content_dialog, null);
+        if (!isDarkMode) ((TextView) contentView.findViewById(R.id.TVTitle)).setTextColor(ContextCompat.getColor(context, R.color.agvn_light_text));
 
-
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
-        isDarkMode = sharedPreferences.getBoolean("dark_mode", true);
-
-        contentView.setBackgroundResource(isDarkMode ? R.drawable.dialog_background_dark_blue : R.drawable.content_dialog_background);
+        contentView.setBackgroundResource(isDarkMode ? R.drawable.dialog_background_dark_blue : R.drawable.agvn_light_card);
 
         if (getWindow() != null) getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
 
@@ -184,9 +183,7 @@ public class ContentDialog extends Dialog {
 
         final EditText editText = dialog.findViewById(R.id.EditText);
 
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
-        boolean isDarkMode = sharedPreferences.getBoolean("dark_mode", true);
-        applyDarkThemeToEditText(editText, isDarkMode);
+        applyDarkThemeToEditText(editText, dialog.isDarkMode);
 
         editText.setHint(R.string.untitled);
         if (defaultText != null) editText.setText(defaultText);
@@ -245,7 +242,7 @@ public class ContentDialog extends Dialog {
         layoutParams.height = (int)UnitUtils.dpToPx(Math.min(items.length, 5) * 48);
         layoutParams.weight = 0;
         listView.setChoiceMode(ListView.CHOICE_MODE_NONE);
-        listView.setAdapter(new ArrayAdapter<>(context, R.layout.dialog_list_item_amoled, items));
+        listView.setAdapter(new ArrayAdapter<>(context, dialog.isDarkMode ? R.layout.dialog_list_item_amoled : android.R.layout.simple_list_item_1, items));
         listView.setVisibility(View.VISIBLE);
         listView.setOnItemClickListener((parent, view, position, id) -> {
             callback.call(position);

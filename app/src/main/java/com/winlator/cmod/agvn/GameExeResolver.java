@@ -72,7 +72,8 @@ public final class GameExeResolver {
         if (isDir(top.get("renpy")) || anyFile(renpyGame, "", ".rpa", ".rpyc")) return Engine.RENPY;
         if (anyFile(children, "", ".pck") || embedsGodot(children)) return Engine.GODOT;
         if (isFile(top.get("data.win"))) return Engine.GAMEMAKER;
-        return Engine.UNKNOWN;
+        File unpacked = AgvnWebPack.folder(gameDir); // on phones only: the engine of the pages that were packed
+        return unpacked != null ? detectEngine(unpacked) : Engine.UNKNOWN;
     }
 
     /** Electron's or NW.js's own files in {@code gameDir}: a stray .xp3 or .nsa there is no KiriKiri or NScripter game. */

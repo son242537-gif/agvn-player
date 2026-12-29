@@ -52,11 +52,17 @@ public final class AgvnUnpackDialog {
 
     private final MainActivity a;
     private final File archive;
-    /** The folder it is unpacked in; null: the games folder, as a game. */
+    /** The folder it is unpacked in; null: a games folder, as a game. */
     private final File place;
+    /** That games folder; null until it is known: the phone's, or where an earlier run of a set left a part. */
+    private volatile File root;
     private final Done done;
     /** How many passwords the player typed that did not open the archive. */
     private int wrong;
+    /** The player agreed: each archive of the set goes once it is unpacked. */
+    private boolean deletes;
+    /** What is read: of a set the last archive, as the others may be deleted by a run that then asks for a password. */
+    private volatile File source;
 
     private AgvnUnpackDialog(MainActivity a, File archive, File place, Done done) {
         this.a = a;
@@ -65,9 +71,14 @@ public final class AgvnUnpackDialog {
         this.done = done;
     }
 
-    /** {@code password}: tried first (the outer archive's, for one found inside it), or null. */
-    static void start(MainActivity activity, File archive, String password, Done done) {
-        new AgvnUnpackDialog(activity, archive, null, done).run(password, true);
+    /**
+     * {@code password}: tried first (the outer archive's, for one found inside it), or null. {@code root}: the games
+     * folder (that of the outer archive's files), or null.
+     */
+    static void start(MainActivity activity, File archive, String password, File root, Done done) {
+        AgvnUnpackDialog dialog = new AgvnUnpackDialog(activity, archive, null, done);
+        dialog.root = root;
+        dialog.run(password, true);
     }
 
     /** Into a folder of {@code place}, for what is no game of its own ({@link AgvnPatchGame}). */
@@ -138,6 +149,11 @@ public final class AgvnUnpackDialog {
             public boolean cancelled() {
                 return cancel.get();
             }
+
+            @Override
+            public boolean deletesArchives() {
+                return deletes;
+            }
         };
         // said in the note, which stays: the first line tells the percent, of a try with a wrong password too
         IntConsumer trying = text -> note.setText(a.getString(text) + "\n" + a.getString(R.string.agvn_unpack_keep_open));
@@ -157,7 +173,10 @@ public final class AgvnUnpackDialog {
             }
         };
         WORK.execute(() -> {
-            AgvnUnpackKeys keys = new AgvnUnpackKeys(key -> AgvnUnpack.extract(archive, key, place != null ? place : AgvnGameImporter.getGamesRoot(), sevenZip, listener),
+            if (source == null) source = AgvnArchiveSeries.last(archive);
+            if (root == null) root = AgvnUnpackSpent.root(source, AgvnGameImporter.gamesRoots());
+            if (root == null) root = AgvnGameImporter.getGamesRoot();
+            AgvnUnpackKeys keys = new AgvnUnpackKeys(key -> AgvnUnpack.extract(source, key, place != null ? place : root, sevenZip, listener),
                     AgvnPasswords.of(app));
             AgvnUnpack.Result result = null;
             AgvnUnpackException error = null;
@@ -170,6 +189,8 @@ public final class AgvnUnpackDialog {
                 error = new AgvnUnpackException(Reason.DAMAGED, null, 0, t);
             }
             if (result != null) AgvnNewArchive.unpacked(app, archive);
+            boolean room = error != null && error.total > 0 && !error.kept && place == null; // more of it could be had
+            AgvnMemoryCard card = room ? AgvnMemoryCard.find() : null, other = card != null && !card.holds(root) ? card : null;
             AgvnUnpack.Result unpacked = result;
             AgvnUnpackException failure = error;
             main.post(() -> {
@@ -179,13 +200,15 @@ public final class AgvnUnpackDialog {
                 AgvnUnpackService.end(app, cancel, watching ? null : AgvnUnpackPassword.notice(a, archive.getName(), failure));
                 if (gone) return; // the folder is in AGVN: "Thêm game" finds it
                 dialog.dismiss();
-                if (unpacked == null) failed(guessed ? null : password, failure);
+                if (unpacked == null) failed(password, guessed, failure, room, other);
                 else done.onUnpacked(unpacked, keys.opened);
             });
         });
     }
 
-    private void failed(String password, AgvnUnpackException e) {
+    /** {@code room}: only that was lacking, before anything was unpacked. {@code card}: where the game may go instead. */
+    private void failed(String given, boolean guessed, AgvnUnpackException e, boolean room, AgvnMemoryCard card) {
+        String password = guessed ? null : given;
         android.util.Log.w("AGVN", "unpack " + archive.getName() + ": " + e.getMessage(), e.getCause());
         switch (e.reason) {
             case NEED_PASSWORD:
@@ -195,9 +218,24 @@ public final class AgvnUnpackDialog {
                 AgvnUnpackPassword.ask(a, archive.getName(), typed ? password : null, wrong, again -> run(again, false));
                 break;
             case CANCELLED:
+                if (e.kept) {
+                    new AlertDialog.Builder(a)
+                            .setTitle(R.string.agvn_nc_nen_stopped_title)
+                            .setMessage(R.string.agvn_nc_nen_kept)
+                            .setPositiveButton(R.string.agvn_close, null)
+                            .show();
+                    break;
+                }
                 Toast.makeText(a, R.string.agvn_unpack_cancelled, Toast.LENGTH_SHORT).show();
                 break;
             default:
+                if (room && AgvnUnpackRoom.offer(a, e, card, () -> {
+                    root = card.games();
+                    run(given, guessed);
+                }, () -> {
+                    deletes = true;
+                    run(given, guessed);
+                })) break;
                 new AlertDialog.Builder(a)
                         .setTitle(R.string.agvn_unpack_failed_title)
                         .setMessage(AgvnUnpackPassword.message(a, e))

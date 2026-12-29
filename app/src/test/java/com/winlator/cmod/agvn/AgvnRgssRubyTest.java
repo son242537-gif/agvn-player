@@ -78,7 +78,7 @@ public class AgvnRgssRubyTest {
         File assets = new File("src/main/assets/agvn/mkxp-z");
         for (String name : AgvnRgssFiles.PRELOAD) assertTrue(name, new File(assets, name).isFile());
         List<String> shared = Arrays.asList("agvn_fast.rb", "agvn_screen.rb", "agvn_scaling.rb", "agvn_env.rb",
-                "mkxp_wrap.rb", "win32_wrap.rb");
+                "mkxp_wrap.rb", "win32_wrap.rb", "agvn_images.rb", "agvn_images_tktk.rb", "agvn_images_trgssx.rb");
         assertTrue("left out of a list", Arrays.asList(AgvnRgssFiles.PRELOAD).containsAll(shared)
                 && Arrays.asList(AgvnRgssFiles.PRELOAD_OLD).containsAll(shared));
         for (String name : AgvnRgssFiles.PRELOAD_OLD) {

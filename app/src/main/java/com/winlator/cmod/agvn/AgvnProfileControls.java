@@ -79,6 +79,17 @@ public final class AgvnProfileControls {
         return profile.toString();
     }
 
+    /**
+     * The .icp the game in {@code gameDir} came with, as the app's copy of its profile ({@code profileCopy}) names it;
+     * null for none. Not by {@link #SOURCE}: a set the player changed no longer has it, or adding the game again would
+     * write over it.
+     */
+    static String keysOf(String gameDir, String profileCopy) {
+        AgvnProfile p = AgvnReimport.profile(profileCopy);
+        if (p == null || !isFile(p.controls) || problem(new File(gameDir), p.controls) != null) return null;
+        return FileUtils.readString(new File(gameDir, p.controls.trim().replace('\\', '/')));
+    }
+
     /** The source a profile's JSON names, or null. */
     static String sourceOf(String json) {
         return field(json, SOURCE);

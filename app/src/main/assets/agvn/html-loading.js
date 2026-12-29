@@ -3,12 +3,14 @@
  * the first true: a game that unpacks a hundred plugins or decrypts its data is black for a long while, and was taken for
  * one that hangs. It changes nothing on the page.
  * RPG Maker MV/MZ draws from the first scene after Scene_Boot on. Another page: a word, a picture, a movie, a canvas its
- * script draws on, or the like in a frame of it. An error that stopped the game has a bar of its own (AgvnHtmlStop).
+ * script draws on, or the like in a frame of it; a page of the app's own (flash.html, wolf.html) says so itself. An
+ * error that stopped the game has a bar of its own (AgvnHtmlStop).
  */
 (function () {
     'use strict';
     if (window.__agvnLeaving) return false; // still the page that is about to be loaded again
     if (window.__agvnFatal) return true;
+    if (window.__agvnPlayer) return window.__agvnPlayer.shown;
 
     function engine() {
         var SM = window.SceneManager, scene = SM && SM._scene;

@@ -125,6 +125,20 @@ public class AgvnFileGameTest {
         assertFalse(AgvnHtmlGame.exeExists(desktop));
     }
 
+    /** Whatever exe or other movie lies beside it; nothing of it before Ruffle is published. */
+    @Test
+    public void theFlashMovieThatWasTapped() throws Exception {
+        org.junit.Assume.assumeTrue(AgvnRuffle.PART.published());
+        byte[] flash = "CWS1".getBytes(StandardCharsets.UTF_8);
+        File movie = write("Download/Red Room.swf", flash), other = write("Games/Two/b.swf", flash), main = write("Games/Two/main.swf", flash);
+        assertEquals("Red Room.swf", tapped(movie).exe);
+        write("Download/setup.exe");
+        assertEquals("Red Room", tapped(movie).profile.name);
+        assertEquals(movie.getAbsolutePath(), light(tapped(movie)).index);
+        assertEquals("b.swf", tapped(other).exe);
+        assertNull("the folder's game", AgvnFileGame.of(main.getParentFile(), main));
+    }
+
     @Test
     public void whatIsOffered() {
         for (String name : new String[]{"index.html", "Truyện.HTM", "game.pck", "data.xp3"}) assertTrue(name, AgvnLightGame.isGameFile(name));

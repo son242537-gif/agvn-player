@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.os.SystemClock;
 import android.view.KeyEvent;
 
 import org.godotengine.godot.Godot;
@@ -19,6 +20,19 @@ final class AgvnGodotHost implements AgvnLightTools.Host {
     @Override
     public void binding(String binding, boolean down) {
         AgvnGodotInput.send(activity.getGodot(), AgvnLightActions.of(binding), down, activity.touchX, activity.touchY);
+    }
+
+    @Override
+    public boolean canWheel() {
+        return true;
+    }
+
+    @Override
+    public void mouse(int action, float x, float y) {
+        AgvnGodotInput.send(activity.getGodot(), action, true, x, y);
+        if (action != AgvnLightActions.RIGHT_CLICK) return;
+        activity.getWindow().getDecorView().postDelayed(
+                () -> AgvnGodotInput.send(activity.getGodot(), action, false, x, y), AgvnTouchMouse.HOLD);
     }
 
     @Override
@@ -54,7 +68,7 @@ final class AgvnGodotHost implements AgvnLightTools.Host {
 
     @Override
     public int fps() {
-        return -1; // Godot draws on its own thread, whose frames Android does not count for the app
+        return activity.frames.now(SystemClock.uptimeMillis());
     }
 
     @Override
@@ -69,6 +83,6 @@ final class AgvnGodotHost implements AgvnLightTools.Host {
 
     @Override
     public int targetFps() {
-        return -1;
+        return AgvnGodotLight.targetFps(activity.getIntent().getStringArrayExtra(AgvnGodotActivity.EXTRA_COMMAND_LINE));
     }
 }

@@ -54,7 +54,7 @@
     <string name="agvn_guide_controls_summary">Tambah, pindahkan, ganti tombol langsung di dalam game</string>
     <string-array name="agvn_guide_controls_steps">
         <item>Di dalam game ada bilah kecil di tengah atas: \"✎ Ubah\" untuk mengatur tombol, \"👁 Sembunyi\" untuk menyembunyikan atau menampilkan set tombol, \"⌨\" untuk membuka keyboard, \"☰\" untuk membuka menu. Bilah ini sembunyi sendiri setelah 3 detik agar tidak menutupi game, hanya tersisa garis samar di tepi atas: ketuk garis itu untuk menampilkannya lagi.</item>
-        <item>Ketuk \"✎ Ubah\": seret tombol untuk memindahkan. Ketuk sebuah tombol untuk memilih, lalu pakai \"Fungsi…\" untuk mengganti fungsinya, \"－\" / \"＋\" untuk memperkecil atau memperbesar, \"Gaya…\" untuk mengubah bentuk (bulat, persegi, persegi panjang, sudut bulat) dan transparansi, \"Hapus\" untuk membuang tombol.</item>
+        <item>Ketuk \"✎ Ubah\": seret tombol untuk memindahkan. Ketuk sebuah tombol untuk memilih, lalu pakai \"Fungsi…\" untuk mengganti fungsinya, \"－\" / \"＋\" untuk memperkecil atau memperbesar, \"Gaya…\" untuk mengubah bentuk (bulat, persegi, persegi panjang, sudut bulat) dan transparansi, \"Hapus\" untuk membuang tombol, \"Urungkan\" untuk mundur satu langkah, \"Bawaan\" untuk kembali ke tombol semula.</item>
         <item>\"+ Tombol\" menampilkan seluruh keyboard dan mouse, ketuk tombol yang Anda mau. \"+ Area putar\" menambah area usap untuk memutar kamera di game 3D.</item>
         <item>Centang kotak \"Tahan\" saat memilih fungsi jika ingin tombol itu ditekan sekali untuk menahan, ditekan lagi untuk melepas (misalnya menahan mouse untuk seret lepas).</item>
         <item>Ketuk \"Selesai\" untuk menyimpan. Set tombol disimpan terpisah untuk tiap game.</item>
@@ -99,7 +99,7 @@
     <string-array name="agvn_guide_expert_steps">
         <item>Aplikasi sudah berisi semua yang dibutuhkan untuk main. Beberapa game perlu bagian tambahan, aplikasi akan bertanya dulu sebelum mengunduhnya.</item>
         <item>Jika Anda paham Wine/driver: buka Pengaturan, buka \"Lanjutan (untuk yang paham)\" untuk mengunduh Wine, Proton, DXVK, driver grafis lain dan mengelola lingkungan.</item>
-        <item>Ingin mengatur detail satu game: ketuk ⋮ pada game lalu pilih \"Konfigurasi\".</item>
+        <item>Ingin mengatur detail satu game: ketuk ⋮ pada game lalu pilih \"Konfigurasi\". Ketuk \"Lanjutan\" di sana untuk melihat semua pengaturan; jika salah mengubah, ketuk \"Kembali ke rekomendasi AGVN\".</item>
     </string-array>
 
     <!-- Layar pemasangan pertama -->

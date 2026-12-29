@@ -53,4 +53,92 @@
     <string name="agvn_nc_fit_heavy">Game ini mungkin berat untuk ponsel ini: bisa tersendat, atau tertutup sendiri karena kehabisan RAM. Sebaiknya pakai \"Grafis\" tingkat rendah.</string>
     <string name="agvn_nc_fit_no_driver">Ponsel ini mungkin tidak bisa menjalankan game ini: chip grafisnya tidak punya kemampuan yang dibutuhkan game. Anda tetap bisa menambahkan dan mencobanya.</string>
     <string name="agvn_nc_fit_no_32bit">Ponsel ini mungkin tidak bisa menjalankan versi 32-bit game ini. Jika game punya versi 64-bit, pakai versi itu. Anda tetap bisa menambahkan dan mencobanya.</string>
+    <string name="agvn_nc_set_simple">Sederhana</string>
+    <string name="agvn_nc_set_all">Lanjutan</string>
+    <string name="agvn_nc_set_tab_other">Lainnya</string>
+    <string name="agvn_nc_set_light">Game ini memakai Mode Ringan, jadi hanya pengaturan yang berpengaruh yang ada di sini. Sisanya muncul saat game dijalankan dengan Windows.</string>
+    <string name="agvn_nc_set_differs">Berbeda dari rekomendasi</string>
+    <string name="agvn_nc_set_same">Game memakai pengaturan yang disarankan AGVN.</string>
+    <string name="agvn_nc_set_count">Pengaturan yang berbeda dari rekomendasi AGVN: %1$d. Diubah oleh Anda atau \"Perbaikan Otomatis\".</string>
+    <string name="agvn_nc_set_back">Kembali ke rekomendasi AGVN</string>
+    <string name="agvn_nc_set_back_ask">Pengaturan kembali seperti saat game baru ditambahkan, termasuk yang diubah \"Perbaikan Otomatis\". Save, tombol layar, HUD, nama, dan sampul tetap.</string>
+    <string name="agvn_nc_set_back_yes">Kembalikan</string>
+    <string name="agvn_nc_set_back_done">Sudah kembali ke rekomendasi AGVN.</string>
+    <string name="agvn_nc_theme_phone">Ikuti ponsel</string>
+    <string name="agvn_nc_theme_phone_desc">Putih saat ponsel dalam mode terang, Hitam saat mode gelap</string>
+    <string name="agvn_nc_cover_other">Pilih gambar lain</string>
+    <string name="agvn_nc_cover_auto">Pakai lagi sampul otomatis</string>
+    <string name="agvn_nc_lib_continue">Lanjut main</string>
+    <string name="agvn_nc_privacy_title">PRIVASI</string>
+    <string name="agvn_nc_privacy_recents">Sembunyikan tampilan aplikasi di daftar aplikasi terbaru</string>
+    <string name="agvn_nc_privacy_recents_note">Orang lain yang membuka daftar aplikasi terbaru tidak melihat game atau perpustakaanmu.</string>
+    <string name="agvn_nc_privacy_recents_no_shots">Orang lain yang membuka daftar aplikasi terbaru tidak melihat game atau perpustakaanmu. Saat aktif, kamu juga tidak bisa mengambil tangkapan layar atau merekam aplikasi ini, termasuk untuk dikirim saat butuh bantuan.</string>
+    <string name="agvn_nc_privacy_icon">Sembunyikan game saat ikon aplikasi ditekan lama</string>
+    <string name="agvn_nc_privacy_icon_note">Nama dan sampul game tidak lagi muncul di sana. Ikon game yang kamu taruh di layar utama tetap ada.</string>
+    <string name="agvn_nc_privacy_lock">Kunci aplikasi</string>
+    <string name="agvn_nc_privacy_lock_note">Membuka aplikasi, atau game dari layar utama, perlu sidik jari atau kode kunci layar ponsel. Jika kamu pergi kurang dari satu menit, tidak ditanya lagi.</string>
+    <string name="agvn_nc_privacy_lock_none">Ponsel ini belum punya kunci layar. Atur dulu sidik jari atau kode kunci di Setelan ponsel.</string>
+    <string name="agvn_nc_lock_locked">AGVN Player terkunci</string>
+    <string name="agvn_nc_lock_open">Buka kunci</string>
+    <string name="agvn_nc_lock_why">Buka kunci untuk masuk ke aplikasi</string>
+    <!-- For the search in the guide, never shown: how players say a problem or a topic (its id first); after "-", words to pass over. -->
+    <string-array name="agvn_nc_search_words">
+        <item>-|kenapa, bagaimana, cara, apa, saya, ini, itu, tolong, kok, ya, min, nya</item>
+        <item>report-sound|suara hilang, bisu, tidak ada musik, suara putus</item>
+        <item>report-slow|ngelag, patah-patah, fps rendah, fps turun, lemot</item>
+        <item>report-freeze|hang, nge-freeze, stuck, berhenti merespons, loading terus</item>
+        <item>report-crash|force close, crash, keluar sendiri, mental keluar</item>
+        <item>report-black|layar gelap, blank hitam, tidak ada gambar</item>
+        <item>report-text|font rusak, teks hilang, tanda tanya, kotak kotak</item>
+        <item>report-blurry|tidak tajam, layar kecil, gambar pecah</item>
+        <item>report-touch|sentuh tidak berfungsi, tidak bisa klik, tidak bisa ditekan</item>
+        <item>report-flicker|kedip, layar berkedip</item>
+        <item>report-artifacts|gambar robek, glitch, karakter hilang</item>
+        <item>report-animation|video tidak jalan, film tidak diputar</item>
+        <item>memory|ram habis, ram penuh, kurang ram</item>
+        <item>no-start|game tidak bisa dibuka, tidak bisa masuk game, langsung tertutup</item>
+        <item>graphics|hp panas, panas, boros baterai, naikkan fps, grafis lebih bagus</item>
+        <item>add|pasang game, impor game, cari game, zip, rar, 7z, ekstrak, kata sandi</item>
+        <item>pc|salin dari pc, laptop, usb</item>
+        <item>play|keluar dari game, buka menu, jeda</item>
+        <item>controls|tombol virtual, ubah tombol, keyboard, sembunyikan tombol</item>
+        <item>mouse|klik kanan, scroll</item>
+        <item>install|tidak bisa instal aplikasi, tidak bisa update, apakah aman, virus</item>
+        <item>trouble|kirim log, kontak, bantuan, lapor masalah</item>
+    </string-array>
+    <string name="agvn_nc_search_hint">Cari masalah, setelan, atau cara, misal: tidak ada suara</string>
+    <string name="agvn_nc_search_open">Cari di panduan</string>
+    <string name="agvn_nc_search_clear">Hapus pencarian</string>
+    <string name="agvn_nc_search_none">Tidak ditemukan. Coba lebih sedikit kata, misalnya: layar hitam, lag, tombol layar.</string>
+    <string name="agvn_nc_search_problem">Masalah game</string>
+    <string name="agvn_nc_search_setting">Setelan</string>
+    <string name="agvn_nc_search_fix">Cara memperbaiki: di perpustakaan, ketuk ⋮ pada game, pilih \"Perbaikan Otomatis\", lalu \"%1$s\". Aplikasi mencoba satu cara demi satu cara dan bertanya apakah masalahnya masih ada.</string>
+    <string name="agvn_nc_search_told">Aplikasi mengenali masalah ini sendiri saat game berhenti atau berjalan lambat, lalu menampilkan tombol perbaikan.</string>
+    <string name="agvn_nc_dung_title">Penyimpanan</string>
+    <string name="agvn_nc_dung_summary">Lihat game mana yang besar, hapus game beserta filenya, bersihkan cache</string>
+    <string name="agvn_nc_dung_free">Ruang kosong di ponsel: %1$s</string>
+    <string name="agvn_nc_dung_hint">Ketuk sebuah game untuk menghapusnya beserta filenya. Aplikasi selalu bertanya sebelum menghapus.</string>
+    <string name="agvn_nc_dung_none">Belum ada game di pustaka.</string>
+    <string name="agvn_nc_dung_no_folder">Tidak punya folder sendiri, atau foldernya tidak ditemukan</string>
+    <string name="agvn_nc_dung_looking">Memeriksa folder dan save game…</string>
+    <string name="agvn_nc_dung_gone">Folder game ini tidak ditemukan di ponsel. Jika game ada di kartu memori, pasang kartunya lalu periksa lagi. Jika filenya sudah dihapus, Anda bisa menghapus game dari pustaka.</string>
+    <string name="agvn_nc_dung_shared">File game ini ada di folder yang dipakai bersama hal lain, atau aplikasi tidak yakin letaknya, jadi tidak ada yang dihapus. Hapus sendiri lewat pengelola file, lalu hapus game dari pustaka.</string>
+    <string name="agvn_nc_dung_other">Folder game ini juga berisi game lain (%1$s), jadi aplikasi tidak menghapus filenya. Untuk menghapus seluruh folder, hapus dulu game lain itu dari pustaka atau pindahkan ke tempat lain.</string>
+    <string name="agvn_nc_dung_ask_title">Hapus \"%1$s\" beserta filenya?</string>
+    <string name="agvn_nc_dung_ask">Folder ini dan semua isinya dihapus permanen dari ponsel:\n%1$s\n(%2$s)\n\nGame juga hilang dari pustaka.</string>
+    <string name="agvn_nc_dung_ask_saves">Aplikasi menyimpan salinan save di ponsel sebelum menghapus.</string>
+    <string name="agvn_nc_dung_ask_no_saves">Aplikasi tidak menemukan save game ini. Jika game menyimpannya di folder di atas, save itu juga hilang.</string>
+    <string name="agvn_nc_dung_ask_unsure">Aplikasi tidak yakin di mana game ini menyimpan save. Save yang ada di folder di atas akan hilang dan tidak ada di salinan.</string>
+    <string name="agvn_nc_dung_remove">Hapus game dan file</string>
+    <string name="agvn_nc_dung_removing">Menghapus game…</string>
+    <string name="agvn_nc_dung_no_copy_title">Save belum bisa disalin</string>
+    <string name="agvn_nc_dung_no_copy">Belum ada yang dihapus. Mungkin penyimpanan ponsel penuh: hapus hal lain lalu coba lagi. Jika save game ini tidak diperlukan lagi, Anda bisa tetap menghapusnya.</string>
+    <string name="agvn_nc_dung_no_copy_yes">Hapus, save hilang</string>
+    <string name="agvn_nc_dung_left">Tidak semua file game bisa dihapus di:\n%1$s\n\nGame masih ada di pustaka. Jika game sedang berjalan, tutup dulu lalu coba lagi.</string>
+    <string name="agvn_nc_dung_removed">%1$s dihapus, %2$s dikosongkan.</string>
+    <string name="agvn_nc_dung_removed_saves">%1$s dihapus, %2$s dikosongkan.\n\nSave disimpan di:\n%3$s\n\nJika nanti menambahkan game lagi, ketuk ⋮ pada game, pilih \"Impor save\", lalu pilih file itu.</string>
+    <string name="agvn_nc_dung_cache">Cache gambar</string>
+    <string name="agvn_nc_dung_cache_note">Dipakai bersama semua game yang berjalan dengan Windows agar lebih lancar. Ketuk untuk membersihkan.</string>
+    <string name="agvn_nc_dung_cache_ask">Bersihkan cache gambar semua game? Saat bermain berikutnya, game mungkin lama dimuat dan tersendat di awal, lalu kembali seperti biasa. Game dan save tidak hilang.</string>
+    <string name="agvn_nc_dung_cache_clear">Bersihkan cache</string>
 </resources>

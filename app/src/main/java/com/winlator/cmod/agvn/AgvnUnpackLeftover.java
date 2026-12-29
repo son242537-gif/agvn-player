@@ -21,6 +21,8 @@ final class AgvnUnpackLeftover {
     final long began;
     /** Of a copy, not of an unpacked game. */
     final boolean copy;
+    /** Some of it is nowhere else: the set's archives were being deleted one by one. Null for any other. */
+    final AgvnUnpackSpent spent;
     private final String name;
 
     private AgvnUnpackLeftover(File dir, long began, String name, boolean copy) {
@@ -28,6 +30,7 @@ final class AgvnUnpackLeftover {
         this.began = began;
         this.name = name;
         this.copy = copy;
+        this.spent = copy ? null : AgvnUnpackSpent.of(dir);
     }
 
     /** Those of the games folder, the latest first. Slow: off the main thread. */
@@ -58,18 +61,24 @@ final class AgvnUnpackLeftover {
     /** What the copy {@code note} tells of has left; null for nothing. */
     static AgvnUnpackLeftover ofCopy(String note) {
         String[] lines = note.split("\n", 3);
-        if (lines.length < 3 || !isCopy(new File(lines[1]))) return null;
+        File work = lines.length < 3 ? null : new File(lines[1]), game = work != null ? work.getParentFile() : null;
+        if (game != null && work.equals(AgvnWebPackPlace.work(game))) { // whole pages are none
+            AgvnWebPackPlace.mend(game);
+            AgvnWebPackPlace.clear(game);
+        }
+        if (work == null || !isCopy(work)) return null;
         try {
-            return new AgvnUnpackLeftover(new File(lines[1]), Long.parseLong(lines[0]), lines[2], true);
+            return new AgvnUnpackLeftover(work, Long.parseLong(lines[0]), lines[2], true);
         } catch (NumberFormatException e) {
             return null;
         }
     }
 
-    /** What {@link AgvnFilePaste} or {@link AgvnPatch} works in, no link. */
+    /** What {@link AgvnFilePaste}, {@link AgvnPatch} or {@link AgvnWebPack} works in, no link. */
     private static boolean isCopy(File file) {
         File parent = file.getParentFile();
         boolean named = file.getName().equals(AgvnFilePaste.PARTIAL)
+                || parent != null && file.equals(AgvnWebPackPlace.work(parent))
                 || parent != null && parent.getName().equals(AgvnPatch.DIR) && file.equals(AgvnPatch.staging(parent.getParentFile()));
         return named && file.exists() && !AgvnFilePaste.isLink(file);
     }
@@ -116,6 +125,7 @@ final class AgvnUnpackLeftover {
 
     /** The archive this is a part of; null when {@code note} tells of an unpacking after this one, or the archive is gone. */
     File archive(String note) {
+        if (spent != null) return spent.archive();
         int bar = note != null ? note.indexOf('|') : -1;
         if (bar < 0) return null;
         try {

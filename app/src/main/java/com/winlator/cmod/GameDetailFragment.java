@@ -163,7 +163,7 @@ public class GameDetailFragment extends Fragment {
             intent.putExtra("shortcut_name", shortcut.name);
             intent.putExtra("disableXinput", shortcut.getExtra("disableXinput", "0"));
             intent.putExtra("native_rendering", shortcut.getRendererNative());
-            com.winlator.cmod.agvn.PreLaunchCheck.run(activity, shortcut, () -> activity.startActivity(intent));
+            com.winlator.cmod.agvn.PreLaunchCheck.start(activity, shortcut, intent);
         } else {
             XrActivity.openIntent(activity, shortcut.container.id, shortcut.file.getPath());
         }
@@ -202,9 +202,8 @@ public class GameDetailFragment extends Fragment {
 
     @Override
     public void onPause() {
-        if (!isLandscape() && getActivity() instanceof MainActivity) {
-            ((MainActivity) getActivity()).setDetailMode(false);
-        }
+        // AGVN: held sideways too, or the hidden bar keeps the arrow for the library, where a tap on it asks for the language
+        if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).setDetailMode(false);
         super.onPause();
     }
 }

@@ -335,8 +335,8 @@ Game chậm đều dưới 20 FPS thì app tự hỏi người chơi ngay trên 
 
 ## Còn lại, theo thứ tự nên làm
 
-1. **Nhiệt cho game "Chạy nhẹ":** có cảnh báo RAM và nhiệt từ 29/12/2026 (xem 'Game "Chạy nhẹ"' ở trên). Còn thiếu: game
-   KiriKiri, vì màn của nó không dùng bộ công cụ chung; và "30 FPS, mát máy" cho game không phải RPG Maker MV/MZ.
+1. **Nhiệt cho game "Chạy nhẹ":** có cảnh báo RAM và nhiệt từ 29/12/2026 (xem 'Game "Chạy nhẹ"' ở trên). Còn thiếu:
+   "30 FPS, mát máy" cho game không phải RPG Maker MV/MZ.
 2. **Ưu tiên nhân CPU mạnh:** nhánh `agvn/p44-game-cpu` dùng ADPF và `nice -2`, đo trên POCO thấy có lợi. Nên gộp vào
    sau khi thử thêm một máy Mediatek, vì HyperOS bỏ việc ghim nhân.
 3. **Máy RAM 3–4 GB:** mức "Siêu nhẹ" tự động cho máy dưới 4,5 GB RAM. Cần đo trước trên một máy 4 GB: chữ ở

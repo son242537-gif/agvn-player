@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 # AGVN Player (agvn.io) - MIT License (see LICENSE).
 # Checks the scripts mkxp-z loads before a game on Ruby 1.8.7 and 1.9.3 (app/src/main/assets/agvn/mkxp-z/old, with
-# mkxp-z's own win32_wrap.rb and mkxp_wrap.rb and the shared agvn_fast.rb, agvn_screen.rb, agvn_scaling.rb and
-# agvn_env.rb), in the order AgvnRgssFiles gives them.
+# mkxp-z's own win32_wrap.rb and mkxp_wrap.rb and the shared agvn_fast.rb, agvn_screen.rb, agvn_scaling.rb,
+# agvn_env.rb and agvn_images*.rb), in the order AgvnRgssFiles gives them.
 # Run by build-old-ruby.sh with the Android build of each Ruby under qemu; by hand with any Ruby 1.8.7 or 1.9.3:
 #   build/agvn-mkxp-z/ruby-host-1.8/miniruby scripts/agvn/mkxp-z/old-ruby/test-old-preload.rb
 # Win32API here is mkxp-z's on a phone (MiniFFI): no DLL loads. Graphics, Input and System answer as mkxp-z on a
@@ -12,8 +12,8 @@ ASSETS = File.expand_path('../../../../app/src/main/assets/agvn/mkxp-z', HERE)
 ORDER = %w[old/agvn_old.rb old/agvn_regexp.rb agvn_fast.rb agvn_screen.rb agvn_scaling.rb agvn_env.rb
            mkxp_wrap.rb win32_wrap.rb
            old/agvn_win32.rb old/agvn_win32_screen.rb old/agvn_win32_ini.rb old/agvn_win32_text.rb
-           old/agvn_win32_input.rb old/agvn_win32_mouse.rb old/agvn_dl.rb old/agvn_dl_cfunc.rb old/agvn_text_files.rb
-           old/agvn_fps.rb]
+           old/agvn_win32_input.rb old/agvn_win32_mouse.rb old/agvn_dl.rb old/agvn_dl_cfunc.rb
+           agvn_images.rb agvn_images_tktk.rb agvn_images_trgssx.rb old/agvn_text_files.rb old/agvn_fps.rb]
 THIS_RUBY = RUBY_VERSION # agvn_old.rb gives RGSS's number
 TMP = File.join(ENV['TMPDIR'] || '/tmp', "agvn-old-preload-#{$$}")
 Dir.mkdir(TMP)

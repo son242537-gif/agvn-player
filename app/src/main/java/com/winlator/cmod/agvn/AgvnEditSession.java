@@ -6,6 +6,7 @@ import android.util.Log;
 
 import com.winlator.cmod.XServerDisplayActivity;
 import com.winlator.cmod.container.Shortcut;
+import com.winlator.cmod.core.FileUtils;
 import com.winlator.cmod.inputcontrols.ControlElement;
 import com.winlator.cmod.inputcontrols.ControlsProfile;
 import com.winlator.cmod.inputcontrols.InputControlsManager;
@@ -28,6 +29,7 @@ final class AgvnEditSession {
     private final int baseId;
     private final String[] extrasBefore;
     private String controlsBefore;
+    private final AgvnEditUndo undo = new AgvnEditUndo();
 
     private AgvnEditSession(ControlsProfile profile, int baseId, String[] extrasBefore) {
         this.profile = profile;
@@ -48,6 +50,37 @@ final class AgvnEditSession {
     /** Remembers the controls before editing; call once the profile is on screen. */
     void snapshot(InputControlsView view) {
         controlsBefore = controls(view, profile);
+        undo.start(controlsBefore);
+    }
+
+    /** A control was changed, moved, added or deleted. */
+    void changed(InputControlsView view) {
+        undo.changed(controls(view, profile));
+    }
+
+    /** "Hoàn tác"; false when no change is left to take back. */
+    boolean undo(InputControlsView view) {
+        String before = undo.back();
+        return before != null && put(view, before);
+    }
+
+    /** "Mặc định": a step as any other, which "Hoàn tác" takes back. */
+    void reset(XServerDisplayActivity activity, InputControlsView view) {
+        if (put(view, AgvnControlsFork.defaults(activity))) changed(view);
+    }
+
+    /** The controls of {@code keys} instead of those being edited; the rest of the set stays. */
+    private boolean put(InputControlsView view, String keys) {
+        String json = AgvnKeySets.withKeys(FileUtils.readString(file(view)), keys);
+        if (json == null || view.getProfile() != profile || !AgvnKeySetFiles.write(file(view), json)) return false;
+        view.clearSelection(); // the control picked is gone
+        profile.loadElements(view);
+        view.invalidate();
+        return true;
+    }
+
+    private File file(InputControlsView view) {
+        return ControlsProfile.getProfileFile(view.getContext(), profile.id);
     }
 
     /** Saves the edits and returns true; or, when no control changed, undoes what [✎] did and returns false. */
@@ -82,8 +115,8 @@ final class AgvnEditSession {
         if (!view.isLayoutReady()) return null;
         if (!p.isElementsLoaded()) p.loadElements(view);
         StringBuilder text = new StringBuilder();
-        for (ControlElement element : p.getElements()) text.append(element.toJSONObject()).append('\n');
-        return text.toString();
+        for (ControlElement element : p.getElements()) text.append(text.length() > 0 ? "," : "").append(element.toJSONObject());
+        return "{\"elements\":[" + text + "]}";
     }
 
     /**

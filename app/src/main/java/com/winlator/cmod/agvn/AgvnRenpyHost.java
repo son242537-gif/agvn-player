@@ -36,8 +36,22 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
 
     private void mouse(int action) {
         View screen = AgvnShot.game(activity.getWindow().getDecorView()); // upright it is not the whole screen
-        if (screen == null) return;
-        float x = screen.getWidth() / 2f, y = screen.getHeight() / 2f;
+        if (screen != null) press(screen, action, screen.getWidth() / 2f, screen.getHeight() / 2f);
+    }
+
+    @Override
+    public boolean canWheel() {
+        return true;
+    }
+
+    /** The wheel turns what the mouse is on (the history, a list of saves), else it is rollback: the mouse goes there first. */
+    @Override
+    public void mouse(int action, float x, float y) {
+        SDLActivity.onNativeMouse(0, MotionEvent.ACTION_HOVER_MOVE, x, y, false);
+        press(activity.getWindow().getDecorView(), action, x, y);
+    }
+
+    private static void press(View screen, int action, float x, float y) {
         if (action == AgvnLightActions.SCROLL_UP || action == AgvnLightActions.SCROLL_DOWN) {
             SDLActivity.onNativeMouse(0, MotionEvent.ACTION_SCROLL, 0, action == AgvnLightActions.SCROLL_UP ? 1 : -1, false);
             return;
@@ -50,6 +64,11 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
 
     @Override
     public boolean canTurn() {
+        return true;
+    }
+
+    @Override
+    public boolean canFloat() {
         return true;
     }
 
@@ -67,6 +86,12 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
     @Override
     public void read(String key) {
         AgvnRenpyKeys.press(activity.readingFile(), key);
+    }
+
+    /** Ren'Py's own quick save and load, for a player whose keys have none. */
+    @Override
+    public Runnable quick(boolean load) {
+        return () -> read(load ? AgvnReadingKeys.LOAD : AgvnReadingKeys.SAVE);
     }
 
     @Override
@@ -107,7 +132,7 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
 
     @Override
     public int fps() {
-        return -1;
+        return AgvnRenpyFps.now();
     }
 
     @Override

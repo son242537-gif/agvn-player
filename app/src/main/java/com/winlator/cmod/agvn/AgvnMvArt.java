@@ -24,13 +24,13 @@ final class AgvnMvArt {
 
     static void addCovers(File gameDir, List<AgvnArt> out) {
         if (gameDir == null) return;
-        File www = new File(gameDir, "www");
-        File root = www.isDirectory() ? www : gameDir;
-        File[] files = new File(root, "img/titles1").listFiles(File::isFile);
-        if (files == null) return;
+        File files = AgvnWebPack.filesOf(gameDir), www = new File(files, "www");
+        File root = www.isDirectory() ? www : files;
+        File[] titles = new File(root, "img/titles1").listFiles(File::isFile);
+        if (titles == null) return;
         String title = titleName(new File(root, "data/System.json"));
         List<AgvnArt> pictures = new ArrayList<>();
-        for (File f : files) {
+        for (File f : titles) {
             String base = baseName(f.getName());
             if (base == null) continue;
             if (base.equals(title)) AgvnCoverSources.add(out, AgvnArt.file(f));

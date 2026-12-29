@@ -68,8 +68,6 @@ import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -135,6 +133,7 @@ public class ShortcutsFragment extends Fragment {
     private ContainerManager manager;
     private SharedPreferences preferences;
     private LibraryComposeController libraryController;
+    private com.winlator.cmod.agvn.AgvnLibraryList libraryList; // AGVN: the search stays while a game's page lies over it
     
     private boolean isGridView = false;
     private final ArrayList<Shortcut> allShortcuts = new ArrayList<>();
@@ -213,9 +212,11 @@ public class ShortcutsFragment extends Fragment {
             isGridView = preferences.getBoolean("shortcuts_grid_view", false);
         }
 
+        if (libraryList == null) libraryList = new com.winlator.cmod.agvn.AgvnLibraryList(requireContext());
         LibraryComposeBinding binding = LibraryComposeHost.create(
                 requireContext(),
                 isGridView,
+                libraryList,
                 new LibraryCallbacks() {
                     @Override
                     public void onOpen(@NonNull String shortcutPath) {
@@ -513,6 +514,7 @@ public class ShortcutsFragment extends Fragment {
             File banner = new File(getBannerDir(), baseName + ".png");
             if (artworkChecked.add(baseName)) { // AGVN: redraw artwork made by an older AGVN version
                 File exe = resolveExeFile(shortcut);
+                com.winlator.cmod.agvn.AgvnCoverPick.shrinkAsync(userIcon);
                 com.winlator.cmod.agvn.AgvnCovers.dropIfOutdated(cover, shortcut.getExtra("agvnGameDir"), exe);
                 com.winlator.cmod.agvn.AgvnCovers.dropIfOutdated(banner, shortcut.getExtra("agvnGameDir"), exe);
                 // AGVN: a Ren'Py/RPG Maker game imported earlier gets its icon from its own art instead of the engine's
@@ -622,34 +624,23 @@ public class ShortcutsFragment extends Fragment {
     }
 
     private void updateShortcutIcon(Uri sourceUri, Shortcut shortcut) {
-        try {
-            File targetDir = getImagesDir(false);
-            String baseName = FileUtils.getBasename(shortcut.file.getPath());
-            File destFile = new File(targetDir, baseName + ".user.png");
-
-            try (InputStream is = getContext().getContentResolver().openInputStream(sourceUri);
-                 OutputStream os = new FileOutputStream(destFile)) {
-                byte[] buffer = new byte[1024];
-                int length;
-                while ((length = is.read(buffer)) > 0) os.write(buffer, 0, length);
+        com.winlator.cmod.agvn.AgvnCoverPick.save(requireActivity(), sourceUri, userPicture(shortcut), selectedIcon -> { // AGVN: made smaller
+            if (!isAdded()) return;
+            Toast.makeText(getContext(), selectedIcon != null ? R.string.agvn_ui_library_icon_updated
+                    : R.string.agvn_ui_library_icon_save_error, Toast.LENGTH_SHORT).show();
+            if (selectedIcon == null) return;
+            shortcut.icon = selectedIcon;
+            String uuid = shortcut.getExtra("uuid");
+            if (!uuid.isEmpty()) {
+                updateShortcutOnScreen(shortcut.name, shortcut.name, shortcut.container.id,
+                        shortcut.file.getPath(), Icon.createWithBitmap(selectedIcon), uuid);
             }
-
-            Bitmap selectedIcon = BitmapFactory.decodeFile(destFile.getPath());
-            if (selectedIcon != null) {
-                shortcut.icon = selectedIcon;
-                String uuid = shortcut.getExtra("uuid");
-                if (!uuid.isEmpty()) {
-                    updateShortcutOnScreen(shortcut.name, shortcut.name, shortcut.container.id,
-                            shortcut.file.getPath(), Icon.createWithBitmap(selectedIcon), uuid);
-                }
-            }
-
-            Toast.makeText(getContext(), R.string.agvn_ui_library_icon_updated, Toast.LENGTH_SHORT).show();
             loadShortcutsList();
+        });
+    }
 
-        } catch (Exception e) {
-            Toast.makeText(getContext(), R.string.agvn_ui_library_icon_save_error, Toast.LENGTH_SHORT).show();
-        }
+    private File userPicture(Shortcut shortcut) {
+        return new File(getImagesDir(false), FileUtils.getBasename(shortcut.file.getPath()) + ".user.png");
     }
 
     
@@ -719,7 +710,7 @@ public class ShortcutsFragment extends Fragment {
             intent.putExtra("shortcut_name", shortcut.name);
             intent.putExtra("disableXinput", shortcut.getExtra("disableXinput", "0"));
             intent.putExtra("native_rendering", shortcut.getRendererNative());
-            com.winlator.cmod.agvn.PreLaunchCheck.run(activity, shortcut, () -> activity.startActivity(intent));
+            com.winlator.cmod.agvn.PreLaunchCheck.start(activity, shortcut, intent);
         } else {
             XrActivity.openIntent(activity, shortcut.container.id, shortcut.file.getPath());
         }
@@ -772,7 +763,11 @@ public class ShortcutsFragment extends Fragment {
         }
         else if (LibraryComposeHost.ACTION_ICON.equals(action)) {
             shortcutForIconUpdate = shortcut;
-            iconPickerLauncher.launch("image/*");
+            com.winlator.cmod.agvn.AgvnCoverPick.ask(requireActivity(), userPicture(shortcut),
+                    () -> iconPickerLauncher.launch("image/*"), () -> { // AGVN: "Dùng lại bìa tự động"
+                        loadShortcutsList();
+                        refreshArtworkAndLauncherShortcuts(findShortcut(shortcut.file.getPath()));
+                    });
         }
         else if (LibraryComposeHost.ACTION_REMOVE.equals(action)) {
             ContentDialog.confirm(context, R.string.do_you_want_to_remove_this_shortcut, () -> {
@@ -1004,6 +999,20 @@ public class ShortcutsFragment extends Fragment {
         return Bitmap.createScaledBitmap(bitmap, width, height, true);
     }
 
+    /** AGVN: no game in the menu of the app's icon any more; the library puts them back once it may. */
+    public static void clearIconMenu(Context context) {
+        ShortcutManager shortcutManager = context.getApplicationContext().getSystemService(ShortcutManager.class);
+        DYNAMIC_SHORTCUT_SYNC_GENERATION.incrementAndGet();
+        DYNAMIC_SHORTCUT_EXECUTOR.execute(() -> {
+            try {
+                shortcutManager.removeAllDynamicShortcuts();
+                lastDynamicShortcutSignature = "";
+            } catch (Exception e) {
+                Log.w(TAG, "Unable to clear dynamic app shortcuts", e);
+            }
+        });
+    }
+
     private void syncDynamicAppShortcuts() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N_MR1) return;
 
@@ -1011,7 +1020,8 @@ public class ShortcutsFragment extends Fragment {
         if (context == null) return;
 
         Context appContext = context.getApplicationContext();
-        ArrayList<DynamicShortcutEntry> snapshot = snapshotDynamicShortcuts();
+        ArrayList<DynamicShortcutEntry> snapshot = com.winlator.cmod.agvn.AgvnPrivacy.hidesIconGames(context)
+                ? new ArrayList<>() : snapshotDynamicShortcuts(); // AGVN: "Riêng tư"
         int generation = DYNAMIC_SHORTCUT_SYNC_GENERATION.incrementAndGet();
 
         DYNAMIC_SHORTCUT_EXECUTOR.execute(() -> {

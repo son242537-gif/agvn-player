@@ -3,6 +3,7 @@ package com.winlator.cmod.agvn;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.util.Log;
 
 import androidx.appcompat.app.AlertDialog;
@@ -15,7 +16,7 @@ import com.winlator.cmod.xenvironment.ImageFs;
 import java.io.File;
 
 /**
- * Runs right before a library game starts: looks at its card ({@link AgvnStartCard}), unpacks Proton 10 for a game "Tự
+ * Runs right before a game starts, from the library or elsewhere ({@link AgvnStartCheckActivity}): looks at its card ({@link AgvnStartCard}), unpacks Proton 10 for a game "Tự
  * sửa lỗi" moves there ({@link AgvnWine10Fix}), refreshes the Unreal Engine.ini overrides, asks about battery saver
  * ({@link AgvnPowerSave}), warns about game files that were copied only partly ({@link AgvnGameFilesCheck}) and
  * checks that enough RAM is free. When RAM is short the
@@ -28,8 +29,17 @@ public final class PreLaunchCheck {
 
     private PreLaunchCheck() {}
 
-    public static void run(Activity activity, Shortcut shortcut, Runnable launch) {
-        if (!AgvnStartCard.ready(activity, shortcut)) return; // its card is gone, or names no program to start
+    /** A start from the library: the checks, then {@code game}, the start of its screen, which makes none of its own. */
+    public static void start(Activity activity, Shortcut shortcut, Intent game) {
+        run(activity, shortcut, () -> activity.startActivity(AgvnStartCheckActivity.passed(game)));
+    }
+
+    /** A question answered with no ends in {@link AgvnStartCheckActivity#over}, not in {@code launch}. */
+    static void run(Activity activity, Shortcut shortcut, Runnable launch) {
+        if (!AgvnStartCard.ready(activity, shortcut)) { // its card is gone, or names no program to start
+            AgvnStartCheckActivity.over(activity);
+            return;
+        }
         Runnable checks = () -> {
             // what this very start runs it on; the game's file may hold no runner until then (AgvnLightRecheck)
             String runner = AgvnLightRecheck.runner(shortcut);
@@ -58,13 +68,14 @@ public final class PreLaunchCheck {
             return;
         }
         Log.w(TAG, "pre-launch: " + available + " MB free, " + requiredMb + " MB wanted");
-        new AlertDialog.Builder(activity)
+        AgvnWholeButtons.show(new AlertDialog.Builder(activity)
                 .setTitle(R.string.agvn_prelaunch_title)
                 .setMessage(activity.getString(R.string.agvn_prelaunch_message, requiredMb, available))
                 .setPositiveButton(R.string.agvn_prelaunch_recheck, (d, w) -> check(activity, shortcut, requiredMb, launch))
                 .setNeutralButton(R.string.agvn_prelaunch_play_anyway, (d, w) -> launch.run())
-                .setNegativeButton(R.string.agvn_cancel, null)
-                .show();
+                .setNegativeButton(R.string.agvn_cancel, (d, w) -> AgvnStartCheckActivity.over(activity))
+                .setOnCancelListener(d -> AgvnStartCheckActivity.over(activity))
+                .create());
     }
 
     /**
@@ -85,7 +96,8 @@ public final class PreLaunchCheck {
                 .setTitle(R.string.agvn_nc_ram_limit_title)
                 .setMessage(activity.getString(R.string.agvn_nc_ram_limit_message, requiredMb, left))
                 .setPositiveButton(R.string.agvn_prelaunch_play_anyway, (d, w) -> launch.run())
-                .setNegativeButton(R.string.agvn_cancel, null)
+                .setNegativeButton(R.string.agvn_cancel, (d, w) -> AgvnStartCheckActivity.over(activity))
+                .setOnCancelListener(d -> AgvnStartCheckActivity.over(activity))
                 .show();
     }
 

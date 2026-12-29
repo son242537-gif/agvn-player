@@ -65,12 +65,15 @@ if ($bad -notmatch '^\d+\.\d+\.\d+(-thu\d+)?$') {
     Stop-With "-BanLoi ghi tên bản đúng như trong app, ví dụ 0.1.149 hoặc 0.1.150-thu165."
 }
 # The packages no APK holds that this build offers (AgvnParts.TAG): a newer one that is turned on, named after its switch in
-# AgvnNewParts, and one that has its size in AgvnParts (0: not published, and the app does not offer it)
+# AgvnNewParts, one that has its size in AgvnParts (0: not published, and the app does not offer it), and an engine or a
+# sound bank that has its size in a class of its own (AgvnOnsGame, AgvnMidiSound...)
 $offered = @(foreach ($place in @("AgvnNewParts", 'static final boolean \w+ = true; // (\S+)'),
         @("AgvnParts", 'new Part\("[^"]+", "(?:[^"]*/)?([^"/]+)",\s*[1-9][\d_]*L?,')) {
     $java = Get-Content -Encoding UTF8 -Raw "app\src\main\java\com\winlator\cmod\agvn\$($place[0]).java" -ErrorAction SilentlyContinue
     if (-not $java) { Stop-With "Không đọc được $($place[0]).java, nên không biết bản này mời người chơi tải những gói nào." }
     [regex]::Matches($java, $place[1]) | ForEach-Object { $_.Groups[1].Value }
+}) + @(foreach ($java in Get-ChildItem app\src\main\java\com\winlator\cmod\agvn\Agvn*.java -Exclude AgvnNewParts.java) {
+    foreach ($m in [regex]::Matches((Get-Content -Encoding UTF8 -Raw $java.FullName), 'new AgvnParts\.Part\([^;]*?"(?:[^"/;]*/)?([^"/; ]+\.\w+)",\s*[1-9][\d_]*L?,')) { $m.Groups[1].Value }
 })
 # Without git the checks below would fail silently and the release would have no commit to point at
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Stop-With "PowerShell này không thấy Git: winget install --id Git.Git -e, rồi mở PowerShell mới." }
@@ -143,7 +146,7 @@ if (-not $DryRun) {
     # So does every other package that is in no APK
     foreach ($part in $offered) {
         if ($parts -notmatch [regex]::Escape($part)) {
-            Stop-With "Release thanh-phan-1 chưa có tệp $part, mà bản này mời người chơi tải nó (AgvnNewParts.java, AgvnParts.java). Cách đưa lên: docs\agvn\thanh-phan-tai-khi-can.md. Xong thì chạy lại script."
+            Stop-With "Release thanh-phan-1 chưa có tệp $part, mà bản này mời người chơi tải nó (AgvnNewParts.java, AgvnParts.java, hay lớp của engine đó). Cách đưa lên: docs\agvn\thanh-phan-tai-khi-can.md. Xong thì chạy lại script."
         }
     }
     if ($parts -notmatch 'proton-11\.0-3-arm64ec\.wcp') {

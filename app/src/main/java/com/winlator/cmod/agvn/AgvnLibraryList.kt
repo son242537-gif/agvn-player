@@ -3,6 +3,7 @@ package com.winlator.cmod.agvn
 
 import android.content.Context
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.outlined.Check
@@ -29,8 +30,9 @@ import androidx.compose.ui.res.stringResource
 import com.winlator.cmod.R
 
 /**
- * What the library shows of its games, the same whichever way the phone is held: the words searched for, and the order,
- * which is kept for the next time.
+ * What the library shows of its games, the same whichever way the phone is held: the words searched for, where the list
+ * stands, and the order, which is kept for the next time. The library keeps it while a game's page lies over it: made
+ * anew with the view, the search was gone after Back.
  */
 @Stable
 class AgvnLibraryList(context: Context) {
@@ -42,6 +44,18 @@ class AgvnLibraryList(context: Context) {
     var query by mutableStateOf("")
     var order by mutableStateOf(AgvnLibrarySort.order(preferences.getString("order", null)))
         private set
+
+    private var shown = ""
+    private var place = LazyGridState()
+
+    /** Where the list of [games] (a filter and an order) was left; another list starts at its top. */
+    internal fun place(games: String): LazyGridState {
+        if (games != shown) {
+            shown = games
+            place = LazyGridState()
+        }
+        return place
+    }
 
     fun search(open: Boolean) {
         searching = open

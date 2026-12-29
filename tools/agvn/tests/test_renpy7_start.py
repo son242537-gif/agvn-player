@@ -18,6 +18,7 @@ RENPY7 = os.path.join(MAIN, "renpy7")
 sys.path[:0] = [RENPY7, os.path.join(MAIN, "renpy")]
 import agvn7  # noqa: E402
 import agvn_live2d  # noqa: E402
+import agvn_reading  # noqa: E402
 import agvn_volume  # noqa: E402
 
 # The files librenpython7.so's Python 2.7 reads: the start files, and those shared with Ren'Py 8
@@ -35,8 +36,12 @@ class Python2Reads(unittest.TestCase):
             if any(b > 127 for b in bytearray(raw)):
                 self.assertIn(b"coding: utf-8", raw.split(b"\n", 2)[0] + raw.split(b"\n", 2)[1], path)
             tree = ast.parse(raw.decode("utf-8"), path)
+            # f(a, *args) is Python 2 as well, when nothing but names comes after it
+            passed_on = [node.args[-1] for node in ast.walk(tree) if isinstance(node, ast.Call) and node.args]
             for node in ast.walk(tree):
                 name = type(node).__name__
+                if name == "Starred" and node in passed_on:
+                    continue
                 self.assertNotIn(name, ("JoinedStr", "AnnAssign", "Nonlocal", "YieldFrom", "AsyncFunctionDef",
                                         "Await", "NamedExpr", "MatMult", "Starred", "Match", "TryStar"),
                                  "%s line %s" % (path, getattr(node, "lineno", "?")))
@@ -148,9 +153,10 @@ class Start(unittest.TestCase):
             raise ValueError("a Ren'Py this does not know")
         self.assertIs(agvn7.WhenImported({name: broken}).load_module(name), module, "Ren'Py goes on as it is")
 
-    def test_live2d_and_the_sound_levels_have_their_modules(self):
+    def test_live2d_the_sound_levels_and_the_sentences_have_their_modules(self):
         self.assertEqual(agvn7.import_hooks(), {"renpy.gl2.live2d": agvn_live2d.install,
-                                                "renpy.persistent": agvn_volume.install})
+                                                "renpy.persistent": agvn_volume.install,
+                                                "renpy.character": agvn_reading.hear})
 
 
 class Live2D(unittest.TestCase):

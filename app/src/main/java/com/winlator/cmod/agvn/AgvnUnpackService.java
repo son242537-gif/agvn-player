@@ -131,7 +131,7 @@ public final class AgvnUnpackService extends Service {
     private static Notification progressNotification(Context context, String archive, int permille) {
         PendingIntent stop = PendingIntent.getService(context, 1, new Intent(context, AgvnUnpackService.class).setAction(ACTION_CANCEL),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        return new NotificationCompat.Builder(context, MainActivity.NOTIFICATION_CHANNEL_ID)
+        return AgvnLiveProgress.of(context, new NotificationCompat.Builder(context, MainActivity.NOTIFICATION_CHANNEL_ID)
                 .setSmallIcon(R.drawable.winlator_mark)
                 .setContentTitle(context.getString(R.string.app_name))
                 .setContentText(context.getString(progressText, archive, permille / 10))
@@ -142,7 +142,7 @@ public final class AgvnUnpackService extends Service {
                 .setContentIntent(openApp(context))
                 .addAction(0, context.getString(R.string.agvn_cancel), stop)
                 .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-                .build();
+                .build(), permille);
     }
 
     @Override

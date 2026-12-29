@@ -84,6 +84,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnAppLock
+import com.winlator.cmod.agvn.AgvnPrivacy
 import com.winlator.cmod.ui.LandscapeMainNavigation
 import com.winlator.cmod.ui.theme.WinZTheme
 import com.winlator.cmod.ui.theme.WinlatorThemePreferenceCard
@@ -226,6 +228,11 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
                     activity?.let { com.winlator.cmod.agvn.AgvnImportDialog.show(it) }
                 }
             }
+            item("agvn-storage") {
+                NavigationRow(Icons.Outlined.Storage, stringResource(R.string.agvn_nc_dung_title), stringResource(R.string.agvn_nc_dung_summary)) {
+                    com.winlator.cmod.agvn.AgvnStorageActivity.open(context)
+                }
+            }
             if (passwords.value) item("agvn-passwords") {
                 NavigationRow(Icons.Outlined.Key, stringResource(R.string.agvn_nc_passwords_title), stringResource(R.string.agvn_nc_passwords_summary)) {
                     com.winlator.cmod.agvn.askToForgetAgvnPasswords(context, passwords)
@@ -268,6 +275,9 @@ private fun SettingsScreen(model: SettingsModel, callbacks: SettingsCallbacks) {
             item("library-back") {
                 NavigationRow(Icons.Outlined.Refresh, stringResource(R.string.agvn_nc_luu_whole_back_title), stringResource(R.string.agvn_nc_luu_whole_back_summary), wholeBack)
             }
+
+            item("privacy-title") { SectionTitle(stringResource(R.string.agvn_nc_privacy_title)) }
+            item("privacy") { GroupCard { PrivacyRows(activity) } }
 
             item("about-title") { SectionTitle(stringResource(R.string.agvn_settings_about_section)) }
             item("about") {
@@ -485,6 +495,36 @@ private fun ToggleRow(
         }
         SettingHelpButton(title)
         Switch(checked = checked, onCheckedChange = onChecked)
+    }
+}
+
+/** AGVN: "Riêng tư" (agvn/AgvnPrivacy, AgvnAppLock). */
+@Composable
+private fun PrivacyRows(activity: MainActivity?) {
+    if (activity == null) return
+    var recents by remember { mutableStateOf(AgvnPrivacy.hidesRecents(activity)) }
+    var icon by remember { mutableStateOf(AgvnPrivacy.hidesIconGames(activity)) }
+    var lock by remember { mutableStateOf(AgvnAppLock.on(activity)) }
+    ToggleRow(
+        stringResource(R.string.agvn_nc_privacy_recents), recents,
+        stringResource(if (AgvnPrivacy.stopsScreenshots()) R.string.agvn_nc_privacy_recents_no_shots else R.string.agvn_nc_privacy_recents_note)
+    ) {
+        AgvnPrivacy.hideRecents(activity, it)
+        recents = it
+    }
+    GroupDivider()
+    ToggleRow(stringResource(R.string.agvn_nc_privacy_icon), icon, stringResource(R.string.agvn_nc_privacy_icon_note)) {
+        AgvnPrivacy.hideIconGames(activity, it)
+        icon = it
+    }
+    GroupDivider()
+    ToggleRow(stringResource(R.string.agvn_nc_privacy_lock), lock, stringResource(R.string.agvn_nc_privacy_lock_note)) {
+        if (it && !AgvnAppLock.possible(activity)) {
+            android.widget.Toast.makeText(activity, R.string.agvn_nc_privacy_lock_none, android.widget.Toast.LENGTH_LONG).show()
+        } else {
+            AgvnAppLock.turn(activity, it)
+            lock = it
+        }
     }
 }
 

@@ -1,13 +1,13 @@
 /* A page game answered as "Chạy nhẹ" answers its WebView, over http on this computer. Copyright (c) 2026 agvn.io -
  * MIT License. The rules of AgvnHtmlActivity.intercept, AgvnHtmlFiles, AgvnHtmlStandIn, AgvnHtmlWrongKey, AgvnHtmlPages
- * and AgvnHtmlFs for a game in a folder, written again here, in page_text.js what the app does to a page's text, and in
- * file_list.js AgvnHtmlStamp: a rule changed there is changed here too. Types, pairs of formats, headers and the list of
+ * AgvnHtmlFs and AgvnFlashGame (its Ruffle is the game's own folder ruffle/) for a game in a folder, written again here, in
+ * page_text.js what the app does to a page's text, in wolf_server.js AgvnWolfGame, and in file_list.js AgvnHtmlStamp: a rule changed there is changed here too. Types, pairs of formats, headers and the list of
  * scripts are read from the Java, so they cannot differ. Not here: a game packed in app.asar, and requests to other
  * hosts (AgvnHtmlOutside).
  * A game by hand, in any browser: node tools/agvn/tests/browser/app_server.js <folder of its page> [port] */
 const fs = require('fs'), http = require('http'), path = require('path');
 const { crc32 } = require('./samples.js'), { charsetOf, screenWide, withCompat } = require('./page_text.js');
-const { listFor } = require('./file_list.js');
+const { listFor } = require('./file_list.js'), wolf = require('./wolf_server.js');
 const MAIN = path.join(__dirname, '..', '..', '..', '..', 'app', 'src', 'main');
 const asset = name => fs.readFileSync(path.join(MAIN, 'assets', name), 'utf8');
 
@@ -25,6 +25,7 @@ const EMPTY = Buffer.from(constant('AgvnHtmlFiles', 'TRANSPARENT_PNG')[0], 'base
 const COMPAT = constant('AgvnHtmlFiles', 'COMPAT_PATH')[0], FS = constant('AgvnHtmlFs', 'PREFIX')[0];
 const TRIED = constant('AgvnHtmlStandIn', 'TRIED')[0].toLowerCase();
 const HEADERS = { 'Access-Control-Allow-Origin': '*', 'Content-Security-Policy': constant('AgvnHtmlResponse', 'CSP')[0] };
+const FLASH = constant('AgvnFlashGame', 'PAGE')[0], RUFFLE = constant('AgvnFlashGame', 'RUFFLE')[0];
 const TO_FOLDER = constant('AgvnHtmlPages', 'TO_FOLDER').join('');
 const HEADER = Buffer.from('5250474d560000000003010000000000', 'hex'), SHORTEST = 32, MAX_CHECKED = 4 << 20;
 const PNG = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex'); // the first 16 bytes of every PNG
@@ -54,12 +55,16 @@ const onLoaded = () => [asset('agvn/html-keyboard.js'), frame(), constant('AgvnH
 
 /** The game whose first page is {entry} in {root}; {without}: scripts of the app left out, to see the fault they cure. */
 function game(root, { entry = 'index.html', without = [] } = {}) {
+  const movie = walk(root, entry) ? null : fs.readdirSync(root).find(n => ends(n, '.swf'));
+  if (movie) entry = FLASH;
+  const wolfGame = !movie && !walk(root, entry) && walk(root, 'Game.exe');
+  if (wolfGame) entry = wolf.PAGE;
   const resolve = p => (p = decode(p), (!p || p.endsWith('/')) && walk(root, p + '/index.html') || walk(root, p));
   const text = p => resolve(p) ? fs.readFileSync(resolve(p), 'utf8') : '';
   const rpg = !!(resolve('/js/rpg_core.js') || resolve('/js/rmmz_core.js'));
   const every = !rpg && !walk(root, 'tyrano', true); // AgvnHtmlPages: each of its pages gets the app's scripts
   const node = every && /"main"\s*:\s*"[^"/]+\.html?"/.test(text('/package.json'));
-  const compat = rpg || node; // a plain web page and a Tyrano game get html-store.js and html-offline.js alone
+  const compat = rpg || node; // a plain web page and a Tyrano game get html-store.js, html-offline.js and html-lines.js alone
   const app = !fs.existsSync(path.join(root, 'package.json')) && fs.existsSync(path.join(root, '../package.json'));
   const told = { standIns: [], missing: [] }; // what "Gửi nhật ký" would have
   const inRoot = p => { // AgvnHtmlFiles.withoutRootName
@@ -142,6 +147,15 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
   }
 
   function intercept(method, p, headers) { // AgvnHtmlActivity.intercept
+    if (movie && p === '/' + FLASH) return answer(200, 'text/html', withCompat(
+      Buffer.from(asset('agvn/flash.html').replace('AGVN_MOVIE', JSON.stringify(movie))), 'UTF-8', COMPAT), 'UTF-8');
+    if (movie && p.startsWith(RUFFLE)) {
+      const part = walk(root, 'ruffle/' + decode(p.slice(RUFFLE.length)));
+      return part ? answer(200, mimeType(part), fs.readFileSync(part)) : answer(403, 'text/plain', '');
+    }
+    const own = wolfGame && wolf.answer(root, p, { walk, mimeType,
+      page: () => withCompat(Buffer.from(asset('agvn/wolf.html')), 'UTF-8', COMPAT) });
+    if (own) return own;
     if (p.startsWith(FS)) return fsAnswer(p);
     const file = fileFor(p), name = decode(p).split('/').pop();
     if (method === 'HEAD') return file && !shortSound(p, file) || plainFor(p, file) ? answer(200, mimeType(p)) : answer(404, 'text/plain');
@@ -152,7 +166,7 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
 
   /** /__agvn/compat.js, as AgvnHtmlActivity.onCreate and AgvnHtmlNode put it together. */
   const scripts = names => names.filter(f => !without.includes(path.basename(f))).map(asset);
-  const script = () => [...scripts((rpg ? [] : ['agvn/html-store.js']).concat('agvn/html-offline.js')), ...(!compat ? [] : [frame(),
+  const script = () => [...scripts((rpg ? [] : ['agvn/html-store.js']).concat('agvn/html-offline.js', 'agvn/html-lines.js')), ...(!compat ? [] : [frame(),
     "window.__agvnExe = 'Game.exe';", node ? 'window.__agvnNwjs = true;' : '',
     ...scripts(constant('AgvnHtmlNode', 'SCRIPTS').concat('agvn/html-compat.js'))])].join('\n');
   return { intercept, told, entry };
@@ -166,7 +180,7 @@ function start(root, options, port = 0) {
     if (p === '/favicon.ico') return res.writeHead(404).end(); // the browser's own question, which WebView does not ask
     const a = g.intercept(req.method, p, req.headers), from = /^bytes=(\d+)-$/.exec(req.headers.range);
     asked.push(req.method + ' ' + decode(p) + ' ' + a.status);
-    res.writeHead(a.status, { ...HEADERS, 'Content-Type': a.type + (a.charset ? '; charset=' + a.charset : '') });
+    res.writeHead(a.status, { ...HEADERS, ...a.headers, 'Content-Type': a.type + (a.charset ? '; charset=' + a.charset : '') });
     if (req.method === 'HEAD') res.end();
     else res.end(from && req.headers['sec-fetch-dest'] === 'empty' ? a.body.subarray(+from[1]) : a.body); // WebView skips, still 200
   });

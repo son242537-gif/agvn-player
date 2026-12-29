@@ -33,7 +33,7 @@ internal fun OnboardingThemeScreen(
     onContinue: () -> Unit
 ) {
     val context = LocalContext.current
-    val current = WinlatorThemeManager.currentTheme()
+    val current = WinlatorThemeManager.pickedTheme()
     val configuration = LocalConfiguration.current
     val landscape = configuration.screenWidthDp > configuration.screenHeightDp
 

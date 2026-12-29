@@ -219,6 +219,7 @@ private fun PresetEditorScreen(
                 sheetState = sheetState,
                 containerColor = MaterialTheme.colorScheme.surface
             ) {
+                com.winlator.cmod.ui.KeepSystemBarsHidden() // AGVN
                 Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 20.dp)) {
                     Text(
                         variable.name,

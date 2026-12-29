@@ -67,6 +67,7 @@ public final class AgvnGameScanner {
     }
 
     public static boolean isGameDir(File dir) {
+        if (AgvnWebPack.folder(dir) != null) return true; // the pages in it are no second game
         if (new File(dir, AgvnProfile.FILE_NAME).isFile()) return true;
         GameExeResolver.Engine engine = AgvnNovelEngine.of(dir);
         // copies made for phones often have no .exe; "Chạy nhẹ" runs them anyway

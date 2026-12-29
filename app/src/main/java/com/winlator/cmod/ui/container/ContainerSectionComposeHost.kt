@@ -701,6 +701,7 @@ private fun ChoiceSetting(
             containerColor = MaterialTheme.colorScheme.surface,
             tonalElevation = 0.dp
         ) {
+            com.winlator.cmod.ui.KeepSystemBarsHidden() // AGVN
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 20.dp)
             ) {

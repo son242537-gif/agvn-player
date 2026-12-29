@@ -27,9 +27,13 @@ public final class AgvnUnpackFlow {
 
     /**
      * Unpacks {@code archive} (any part of it) behind its dialog, looks at what came out ({@link AgvnUnpackCheck}) and
-     * goes on to the settings preview of the game. {@code onImported}: after the game was added (may be null).
+     * goes on to the settings preview of the game; an Android game in parts is installed instead. {@code onImported}: after the game was added (may be null).
      */
     public static void run(MainActivity a, File archive, Runnable onImported, After after) {
+        if (AgvnApkSet.isPackage(archive.getName())) {
+            AgvnApkInstall.offer(a, archive);
+            return;
+        }
         AgvnNewArchive.seen(a, archive); // unpacked by the player's own choice: not offered as "new in Download"
         AgvnUnpackCheck.start(a, archive, onImported, after);
     }
@@ -51,7 +55,7 @@ public final class AgvnUnpackFlow {
     /** One game: its settings preview. Several: they are in the list, the player taps one. None: said, with the folder. */
     public static void unpacked(MainActivity a, File dir, List<AgvnImportEntry> found, Runnable onImported) {
         if (a.isFinishing() || a.isDestroyed()) return;
-        String place = place(dir);
+        String place = place(a, dir);
         if (found.size() == 1) {
             AgvnImportEntry entry = found.get(0);
             Toast.makeText(a, a.getString(R.string.agvn_unpack_done, place), Toast.LENGTH_SHORT).show();
@@ -67,10 +71,11 @@ public final class AgvnUnpackFlow {
         }
     }
 
-    /** "AGVN/Hoa": a folder in the games folder, as the player finds it. */
-    static String place(File dir) {
-        File root = AgvnGameImporter.getGamesRoot();
-        return root.getName() + dir.getPath().substring(root.getPath().length());
+    /** "AGVN/Hoa": a folder in the games folder, as the player finds it; "Thẻ nhớ/AGVN/Hoa" on a memory card. */
+    static String place(Context ctx, File dir) {
+        String root = AgvnGameImporter.getGamesRoot().getParent() + "/", path = dir.getPath();
+        return path.startsWith(root) ? path.substring(root.length())
+                : ctx.getString(R.string.agvn_add_sd_card) + path.replaceFirst("^/storage/[^/]+", "");
     }
 
     /**
@@ -85,7 +90,7 @@ public final class AgvnUnpackFlow {
             then.run();
             return;
         }
-        String place = place(dir), size = Formatter.formatShortFileSize(a, bytes), name = files.get(0).getName();
+        String place = place(a, dir), size = Formatter.formatShortFileSize(a, bytes), name = files.get(0).getName();
         new AlertDialog.Builder(a)
                 .setTitle(R.string.agvn_unpack_delete_title)
                 .setMessage(files.size() == 1 ? a.getString(R.string.agvn_unpack_delete_message, place, name, size)

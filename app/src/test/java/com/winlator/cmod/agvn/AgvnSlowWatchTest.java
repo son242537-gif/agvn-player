@@ -81,9 +81,39 @@ public class AgvnSlowWatchTest {
         // RPG Maker XP runs 40 frames a second: 28 is slow there, a Windows game at 28 is not
         assertEquals("slow-cpu", AgvnSlowWatch.verdict(steady(28, -1, 0.95), 0, 40 * AgvnLightSlow.SLOW_SHARE));
         assertNull(AgvnSlowWatch.verdict(steady(28, -1, 0.95), 0, AgvnSlowWatch.SLOW_FPS));
-        // Ren'Py has no frame rate: only a thread busy all the time counts
+        // Ren'Py has no frame rate while nothing moves: only a thread busy all the time counts
         assertEquals("slow-cpu", AgvnSlowWatch.verdict(steady(-1, -1, 0.97), 0, AgvnSlowWatch.SLOW_FPS));
         assertNull(AgvnSlowWatch.verdict(steady(-1, 90, 0.6), 0, AgvnSlowWatch.SLOW_FPS));
+        List<AgvnSlowWatch.Sample> moving = steady(-1, 97, 0.4);
+        for (int i = 0; i < 5; i++) moving.set(i, new AgvnSlowWatch.Sample(9, 97, 0.4));
+        assertNull("slow at times", AgvnLightSlow.verdict(moving, -1));
+        moving.set(8, new AgvnSlowWatch.Sample(11, 97, 0.4));
+        assertEquals("slow whenever something moves", "slow-gpu", AgvnLightSlow.verdict(moving, -1));
+    }
+
+    @Test
+    public void aGodotGameTellsItsFrames() {
+        AgvnFrameRate rate = new AgvnFrameRate();
+        assertEquals("not known yet", -1, rate.now(0));
+        long now = 10_000;
+        for (int i = 0; i < 100; i++) rate.drew(now += 80);
+        assertEquals(13, rate.now(now));
+        for (int i = 0; i < 100; i++) rate.drew(now += 16);
+        assertEquals(63, rate.now(now + 500));
+        assertEquals("paused", 0, rate.now(now + 60_000));
+        rate.drew(now += 60_000);
+        for (int i = 0; i < 100; i++) rate.drew(now += 20);
+        assertEquals("the pause is not one long frame", 50, rate.now(now));
+        // the weak GPU nothing told of before, and a phone so slow that the picture nearly stands
+        assertEquals("slow-gpu", AgvnLightSlow.verdict(steady(12, 98, 0.4), -1));
+        assertEquals("slow-cpu", AgvnLightSlow.verdict(steady(3, 40, 0.98), -1));
+        assertNull("a scene that waits", AgvnLightSlow.verdict(steady(1, 5, 0.1), -1));
+        assertNull("30 frames a second of its own", AgvnLightSlow.verdict(steady(30, 98, 0.98), -1));
+        assertEquals(24, AgvnGodotLight.targetFps(new String[]{"--main-pack", "a.pck", "--max-fps", "24"}));
+        assertNull("kept to the player's cap", AgvnLightSlow.verdict(steady(19, 98, 0.4), 24));
+        assertEquals("a cap says nothing of a game's own rate", -1, AgvnGodotLight.targetFps(new String[]{"--max-fps", "60"}));
+        assertEquals(-1, AgvnGodotLight.targetFps(new String[]{"--fullscreen"}));
+        assertEquals(-1, AgvnGodotLight.targetFps(null));
     }
 
     @Test

@@ -19,7 +19,7 @@ final class AgvnLightGame {
         switch (engine) {
             case RPGMAKER_MV:
             case TYRANO:
-            case UNKNOWN: // an NW.js page game: its page beside package.json
+            case UNKNOWN: // an NW.js page game: its page beside package.json; or a Flash game
                 return AgvnHtmlGame.indexFor(dir, engine) != null;
             case RENPY:
                 return AgvnRenpyGame.canRun(dir);
@@ -49,8 +49,9 @@ final class AgvnLightGame {
         File electron = AgvnElectronGame.gameDirOf(picked); // an Electron game's page, in its resources/app(.asar)
         if (electron != null) return electron;
         File dir = picked.getParentFile();
-        if (dir != null && dir.getName().equalsIgnoreCase("www") && dir.getParentFile() != null) return dir.getParentFile();
-        return dir;
+        if (dir != null && dir.getName().equalsIgnoreCase("www") && dir.getParentFile() != null) dir = dir.getParentFile();
+        // the pages the app unpacked (AgvnWebPack): the game's folder is above, and names its saves
+        return dir != null && dir.getName().equals(AgvnWebPack.FOLDER) && dir.getParentFile() != null ? dir.getParentFile() : dir;
     }
 
     /**

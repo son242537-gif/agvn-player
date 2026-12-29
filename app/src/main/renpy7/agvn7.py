@@ -196,8 +196,10 @@ def import_hooks():
         hooks["renpy.gl2.live2d"] = agvn_live2d.install
         import agvn_volume
         hooks["renpy.persistent"] = agvn_volume.install
+        import agvn_reading
+        hooks["renpy.character"] = agvn_reading.hear
     except Exception as e:
-        print("AGVN: Live2D, sound levels: %s" % (e,))
+        print("AGVN: Live2D, sound levels, sentences: %s" % (e,))
 
     return hooks
 

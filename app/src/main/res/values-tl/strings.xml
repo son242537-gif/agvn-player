@@ -48,7 +48,7 @@
     <string name="do_you_want_to_duplicate_this_preset">I-duplicate ang preset na ito?</string>
     <string name="do_you_want_to_remove_this_container">Alisin ang environment na ito?</string>
     <string name="do_you_want_to_duplicate_this_container">I-duplicate ang environment na ito?</string>
-    <string name="do_you_want_to_remove_this_shortcut">Alisin ang game na ito sa library?\nMananatili sa phone ang mga file ng game at ang mga save. Ang mawawala lang ay ang mga setting na binago mo para sa game na ito.</string>
+    <string name="do_you_want_to_remove_this_shortcut">Alisin ang game na ito sa library?\nMananatili sa phone ang mga file ng game at ang mga save. Ang mawawala lang ay ang mga setting na binago mo para sa game na ito.\nPara burahin din ang mga file ng game: Settings → Storage.</string>
     <string name="do_you_want_to_remove_this_controller">Alisin ang controller na ito?</string>
     <string name="do_you_want_to_remove_this_wine_version">Gusto mo bang alisin ang bersyon ng Wine na ito?</string>
     <string name="do_you_want_to_remove_this_preset">Alisin ang preset na ito?</string>

@@ -153,10 +153,7 @@ private class ContainerEditorStateV2(
     )
     var locale by mutableStateOf(
         editing?.getLC_ALL().orEmpty().ifBlank {
-            if (editing == null) {
-                val system = Locale.getDefault()
-                normalizeLocaleValue("${system.language}_${system.country}")
-            } else ""
+            if (editing == null) com.winlator.cmod.agvn.AgvnLocale.forPhone(Locale.getDefault()) else ""
         }
     )
     var soundFont by mutableStateOf(editing?.getMIDISoundFont().orEmpty())
