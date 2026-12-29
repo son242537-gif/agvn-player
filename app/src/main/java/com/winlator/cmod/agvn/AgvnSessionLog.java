@@ -78,7 +78,7 @@ public final class AgvnSessionLog {
                     AgvnProfileEnv.takeNote(), AgvnHeapPad.takeNote(), AgvnMlangFix.takeNote(), AgvnRuntimeFiles.takeNote(), AgvnFontConfig.takeNote(),
                     AgvnMedia32.takeNote(), AgvnVkd3d.takeNote(), AgvnRenpyWine.why(shortcut), AgvnGameTwin.takeNote(),
                     AgvnFastDir.takeNote(), AgvnMidiBank.takeNote(), AgvnGameMove.takeNote(), AgvnWinePointer.takeNote(),
-                    AgvnWineClip.takeNote(), AgvnWineLinks.takeNote(), AgvnNoNetwork.takeNote()};
+                    AgvnWineClip.takeNote()};
             for (String note : notes) if (note != null) event(note);
             if (AgvnSessionTrack.unseen()) event("Khung hình của game không đi qua app (DisplayX, \"Bỏ qua X11\"):"
                     + " app không xét game đen màn hình, đứng hình hay chậm");
@@ -111,6 +111,11 @@ public final class AgvnSessionLog {
         if (dir == null) return;
         String time = new SimpleDateFormat("HH:mm:ss", Locale.ROOT).format(new Date());
         write(new File(dir, EVENTS), "[" + time + "] " + text + "\n", true);
+    }
+
+    /** What is known only as Wine is about to start, after {@link #start}: the libraries it is started with. */
+    public static void preloaded() {
+        for (String note : new String[]{AgvnWineLinks.takeNote(), AgvnNoNetwork.takeNote()}) if (note != null) event(note);
     }
 
     /** Wine's own log ("Bật debug Wine"): moved into the session folder when the session ends. */
