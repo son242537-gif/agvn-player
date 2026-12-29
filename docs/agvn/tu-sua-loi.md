@@ -499,6 +499,9 @@ Từ bản 0.1.37 (`AgvnStarter`). Ngày 10/10/2026, game "GAMEHUB" (Lifeguard H
   - **Chỉ khi đủ ba điều:** một thư mục trên đường tới file chạy có chữ ngoài bảng mã của game; file chạy là chương trình
     đời cũ, xét theo các hàm nó gọi (hỏi thư mục bằng hàm cũ, không có cửa sổ Unicode); game chưa lần nào chạy tốt từ
     đường dẫn thật. Đã đi qua liên kết thì các lần sau cũng vậy (`pathLink` trong tệp cấu hình chạy tốt của game).
+    Lần chạy tốt với bảng mã ghi được đường dẫn không tính, và lần mở đó app cũng ghi `pathLink`: game Nhật trong thư mục
+    `ゲーム` chạy tốt ở Proton 9 (932), rồi sang Proton 10 bản 9 (mọi game đều là 1252) thì đi qua liên kết. Riêng game
+    chạy tốt từ bản app trước mà sang Proton 10 khi chưa mở lại lần nào ở Proton 9 thì vẫn mở từ đường dẫn thật.
   - Đọc thử 926 file chạy trên máy dựng: 22 file được nhận là đời cũ (ba game Nhật, còn lại là bộ cài và công cụ), không
     có file nào của Unity, Unreal, Godot, GameMaker, Ren'Py hay NW.js. File chạy bị đóng gói (UPX…) giấu các hàm nó gọi
     nên mở như trước; khi đó đổi tên thư mục sang chữ không dấu.

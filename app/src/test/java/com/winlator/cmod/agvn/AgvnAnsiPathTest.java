@@ -52,11 +52,26 @@ public class AgvnAnsiPathTest {
     public void aGameThatRanWellKeepsItsPath() {
         Properties fresh = new Properties(), ran = new Properties();
         ran.setProperty(AgvnGoodConfig.HAS_GOOD, "1");
-        assertFalse("from its own path until now", AgvnAnsiPath.linked(ran));
+        assertFalse("from its own path until now", AgvnAnsiPath.linked(ran, false));
         assertEquals("and nothing is noted", 1, ran.size());
-        assertTrue(AgvnAnsiPath.linked(fresh));
+        assertTrue(AgvnAnsiPath.linked(fresh, false));
         AgvnGoodConfig.setGood(fresh, Collections.singletonMap("screenSize", "1280x720"));
-        assertTrue("a good run through the link says nothing of the game's own path", AgvnAnsiPath.linked(fresh));
+        assertTrue("a good run through the link says nothing of the game's own path", AgvnAnsiPath.linked(fresh, false));
+    }
+
+    /** Proton 9 runs a Japanese game in Shift-JIS, Proton 10 build 9 in 1252, where its own folder is "???". */
+    @Test
+    public void aGoodRunCountsInItsOwnCodePageOnly() {
+        String folder = "/storage/emulated/0/ゲーム";
+        boolean onNine = AgvnAnsiPath.codePage("ja_JP.UTF-8").newEncoder().canEncode(folder);
+        boolean onTen = AgvnAnsiPath.codePage("").newEncoder().canEncode(folder);
+        Properties state = new Properties();
+        state.setProperty(AgvnGoodConfig.HAS_GOOD, "1"); // played there before the app had the link
+        assertFalse("its own path, which it can read", AgvnAnsiPath.linked(state, onNine));
+        AgvnGoodConfig.setGood(state, Collections.singletonMap("screenSize", "1280x720"));
+        assertFalse(AgvnAnsiPath.linked(state, onNine));
+        assertTrue("moved to Proton 10", AgvnAnsiPath.linked(state, onTen));
+        assertFalse("and back", AgvnAnsiPath.linked(state, onNine));
     }
 
     @Test

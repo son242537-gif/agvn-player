@@ -26,10 +26,13 @@ import java.util.Set;
  *
  * <p>Only where its own path would break: the program is an old one by what it imports ({@link #old}; a packed one
  * hides that, and starts as before), and a folder on its way has a letter outside the code page of the game's LC_ALL.
- * A game that has run well from its own path keeps it ({@link #linked}).
+ * A game that has run well from such a path keeps it ({@link #linked}).
  */
 final class AgvnAnsiPath {
-    /** Kept with the settings that ran well (AgvnGoodConfig): the game goes through the link, its good runs too. */
+    /**
+     * Kept with the settings that ran well (AgvnGoodConfig): its good runs are no sign that the game can do with a path
+     * its code page cannot write. They went through the link, or ran in a code page that can write it.
+     */
     static final String LINKED = "pathLink";
     /** The languages of the app's list (some_lc_all) with a code page of their own; the others, and none, have 1252. */
     private static final String[][] PAGES = {{"ja", "932"}, {"ko", "949"}, {"zh_tw", "950"}, {"zh_hk", "950"},
@@ -52,13 +55,13 @@ final class AgvnAnsiPath {
      */
     static Charset codePage(Context ctx, Shortcut s, String exe, String locale) {
         Charset page = exe != null ? codePage(locale) : null;
-        if (page == null || page.newEncoder().canEncode(new File(exe).getParent())) return null;
+        if (page == null || StandardCharsets.US_ASCII.newEncoder().canEncode(new File(exe).getParent())) return null;
         if (!old(functions(new File(exe)))) return null;
         Properties state = AgvnGoodConfig.load(ctx, s);
         boolean noted = state.containsKey(LINKED);
-        if (!linked(state)) return null;
-        if (!noted) AgvnGoodConfig.save(ctx, s, state);
-        return page;
+        boolean link = linked(state, page.newEncoder().canEncode(new File(exe).getParent()));
+        if (!noted && state.containsKey(LINKED)) AgvnGoodConfig.save(ctx, s, state);
+        return link ? page : null;
     }
 
     /** The code page of a program in {@code locale} ("ja_JP.UTF-8": Shift-JIS); null for one this phone does not have. */
@@ -91,13 +94,15 @@ final class AgvnAnsiPath {
     }
 
     /**
-     * True when the game goes through the link, noted in {@code state}: from then on a good run says nothing of its own
-     * path. False for one that ran well before: its own path does.
+     * True when the game goes through the link at this start; {@code readable}: its code page can write its own path, so
+     * it starts from that. Either is noted in {@code state} ({@link #LINKED}): Proton 10 runs a Japanese game in 1252
+     * ({@link AgvnWine10#ignoresLanguage}), and its good runs on Proton 9, in Shift-JIS, do not keep it off the link
+     * there. False, and nothing noted, for one that ran well before from a path it cannot read: it can do with that.
      */
-    static boolean linked(Properties state) {
-        if (!state.containsKey(LINKED) && AgvnGoodConfig.hasGood(state)) return false;
+    static boolean linked(Properties state, boolean readable) {
+        if (!readable && !state.containsKey(LINKED) && AgvnGoodConfig.hasGood(state)) return false;
         state.setProperty(LINKED, "1");
-        return true;
+        return !readable;
     }
 
     /** The functions {@code exe} imports by name; none for a file that is no program or cannot be read. */
