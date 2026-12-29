@@ -157,7 +157,7 @@ public class ShortcutsFragment extends Fragment {
 
         savePickerLauncher = registerForActivityResult(new com.winlator.cmod.agvn.AgvnPickSaves(), uris -> {
             if (uris != null && !uris.isEmpty() && shortcutForSaveImport != null && getActivity() != null)
-                com.winlator.cmod.agvn.AgvnSaveDialogs.importPicked(getActivity(), shortcutForSaveImport, uris);
+                com.winlator.cmod.agvn.AgvnSaveDialogs.importPicked(getActivity(), shortcutForSaveImport, uris, () -> {});
         });
         iconPickerLauncher = registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
             if (uri != null && shortcutForIconUpdate != null) {

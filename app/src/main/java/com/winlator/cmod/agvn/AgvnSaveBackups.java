@@ -6,25 +6,28 @@ import com.winlator.cmod.core.GameSaveManager;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The zips of a game in AGVN-Player/Saves, and the layout of those "Sao lưu" writes (GameSaveManager.backup): paths in the
- * Windows user folder ("AppData/Roaming/..."), without a marker. "Xuất save" and "Nhập save" put theirs in the same
- * folder with another layout (AgvnSaveTransfer), and "Khôi phục" unpacked the newest one, whichever it was, as its own:
- * a "profile" and a "game" folder in the Windows user folder, "restored", and the game saw nothing.
+ * The zips of a game in AGVN-Player/Saves, and the layout of those "Sao lưu" wrote until 12/2026: paths in the Windows
+ * user folder ("AppData/Roaming/..."), without a marker. "Xuất save" and "Nhập save" put theirs in the same folder with
+ * another layout (AgvnSaveTransfer), and "Khôi phục" unpacked the newest one, whichever it was, as its own: a "profile" and
+ * a "game" folder in the Windows user folder, "restored", and the game saw nothing. All copies have that other layout now.
  */
 public final class AgvnSaveBackups {
-    /** What "Khôi phục" may offer: auto-latest.zip and {@code <game>_<time in ms>.zip}, and an exported save. */
-    private static final Pattern OFFERED = Pattern.compile("auto-latest\\.zip|.*_\\d{13}\\.zip|.*_save_\\d{8}-\\d{6}\\.zip");
-    /** Saves zipped before others took their place: only the way back offers them, or a restore would undo an import. */
-    private static final Pattern KEPT = Pattern.compile(".*_truoc-khi-[a-z-]+_\\d{8}-\\d{6}\\.zip");
+    /** The old backups: the one made as a game closed, and those the player asked for, {@code <game>_<time in ms>.zip}. */
+    private static final String AUTO_LATEST = "auto-latest.zip";
+    private static final Pattern OLD = Pattern.compile("auto-latest\\.zip|.*_\\d{13}\\.zip");
+    /** What was copied since: by the player, by the app itself, and saves before others took their place. */
+    private static final Pattern COPY = Pattern.compile(".*_(save|" + AgvnSaveKeeper.KIND + "|truoc-khi-[a-z-]+)_\\d{8}-\\d{6}\\.zip");
     /** A backup's name, also as a file manager renames a second copy ("... (1).zip"); not that of an exported save. */
-    private static final Pattern BACKUP = Pattern.compile(
-            "(?i)(?!.*_(?:save|truoc-khi-[a-z-]+)_\\d{8}-\\d{6})(?:auto-latest|.*_\\d{13}(?!\\d)).*\\.zip");
+    private static final Pattern BACKUP = Pattern.compile("(?i)(?!.*_(?:save|" + AgvnSaveKeeper.KIND
+            + "|truoc-khi-[a-z-]+)_\\d{8}-\\d{6})(?:auto-latest|.*_\\d{13}(?!\\d)).*\\.zip");
     /** The parts of the Windows user folder where most games save: they tell a backup from a zip of the player's own. */
     private static final Pattern SAVES = Pattern.compile("(?i)(?:AppData/(?:Roaming|Local|LocalLow)|Documents|Saved Games)/.+");
     /** Windows' own files, rubbish and the library's entries in that folder: a backup of all of it holds them too. */
@@ -37,9 +40,14 @@ public final class AgvnSaveBackups {
      */
     private static final Pattern STRAYS = Pattern.compile("agvn-save\\.txt|(?:game|profile|registry|renpy[78])/.*");
 
-    /** As many of the {@link #KEPT} ones stay, and all of the last week: by then a wrong import has been seen. */
+    /** As many of the {@link #kept} ones stay, and all of the last week: by then a wrong import has been seen. */
     private static final int KEPT_STAY = 5;
-    private static final long WEEK_MS = 7 * 24 * 3_600_000L;
+    /** Of the copies the app makes by itself, as many stay, and no more bytes of them; the newest one always. */
+    private static final int AUTO_STAY = 3;
+    private static final long AUTO_BYTES = 200L << 20;
+    private static final long HOUR_MS = 3_600_000L, WEEK_MS = 7 * 24 * HOUR_MS;
+
+    static final Comparator<File> NEWEST = Comparator.comparingLong(File::lastModified).reversed();
 
     /** What is known to lie in that folder, for names that a backup made on Android 9 or 10 cut short ({@link #path}). */
     private static final String[] TOPS = {"AppData/", "Documents/", "Saved Games/", "Desktop/", "Temp/", "game/", "profile/",
@@ -47,14 +55,24 @@ public final class AgvnSaveBackups {
 
     private AgvnSaveBackups() {}
 
-    /** The newest zip "Khôi phục" may put back, or null. Other zips the player put in the folder are not the app's. */
-    public static File latest(File dir) {
-        return newest(dir, OFFERED);
+    /** The copies in {@code dir}, the newest first. Other zips the player put in the folder are not the app's. */
+    static List<File> list(File dir) {
+        File[] zips = dir.listFiles((d, name) -> OLD.matcher(name).matches() || COPY.matcher(name).matches());
+        List<File> list = new ArrayList<>();
+        if (zips != null) list.addAll(Arrays.asList(zips));
+        list.sort(NEWEST);
+        return list;
     }
 
-    /** The newest copy of saves that an import or a restore replaced, or null. */
-    static File latestKept(File dir) {
-        return newest(dir, KEPT);
+    /** By whom the copy {@code zipName} was made: "save" by the player, {@link AgvnSaveKeeper#KIND}, or before what. */
+    static String kind(String zipName) {
+        Matcher copy = COPY.matcher(zipName);
+        return copy.matches() ? copy.group(1) : zipName.equals(AUTO_LATEST) ? AgvnSaveKeeper.KIND : "save";
+    }
+
+    /** True for saves that were zipped before others took their place. */
+    static boolean kept(String zipName) {
+        return kind(zipName).startsWith("truoc-khi-");
     }
 
     /**
@@ -68,19 +86,25 @@ public final class AgvnSaveBackups {
 
     /** Deletes the oldest saves that were kept as others took their place; there was no end to them. */
     static void tidy(File dir) {
-        File[] kept = dir.listFiles((d, name) -> KEPT.matcher(name).matches());
-        if (kept == null) return;
-        Arrays.sort(kept, Comparator.comparingLong(File::lastModified).reversed());
-        for (int i = KEPT_STAY; i < kept.length; i++)
-            if (System.currentTimeMillis() - kept[i].lastModified() > WEEK_MS) kept[i].delete();
+        int count = 0;
+        for (File zip : list(dir)) if (kept(zip.getName()) && ++count > KEPT_STAY && age(zip) > WEEK_MS) zip.delete();
     }
 
-    private static File newest(File dir, Pattern names) {
-        File newest = null;
-        File[] files = dir.listFiles((d, name) -> names.matcher(name).matches());
-        if (files != null)
-            for (File f : files) if (newest == null || f.lastModified() > newest.lastModified()) newest = f;
-        return newest;
+    /** Deletes the oldest of the copies the app made by itself, and what it had not written to the end when it was closed. */
+    static void prune(File dir) {
+        int count = 0;
+        long bytes = 0;
+        for (File zip : list(dir)) {
+            if (!kind(zip.getName()).equals(AgvnSaveKeeper.KIND) || zip.getName().equals(AUTO_LATEST)) continue;
+            bytes += zip.length();
+            if (++count > AUTO_STAY || count > 1 && bytes > AUTO_BYTES) zip.delete();
+        }
+        File[] parts = dir.listFiles((d, name) -> name.endsWith(".zip" + AgvnSaveCopy.PART));
+        if (parts != null) for (File part : parts) if (age(part) > HOUR_MS) part.delete();
+    }
+
+    private static long age(File file) {
+        return System.currentTimeMillis() - file.lastModified();
     }
 
     /** True for the name of a backup, which tells for sure in the game's own folder of them. */

@@ -60,7 +60,7 @@
     <!-- A game's page -->
     <string name="agvn_ui_library_back">Quay lại</string>
     <string name="agvn_ui_library_open_environment">Mở môi trường chạy</string>
-    <string name="agvn_ui_library_saves">Bản lưu</string>
+    <string name="agvn_ui_library_saves">Save của game</string>
 
     <!-- Big Picture -->
     <string name="agvn_ui_library_mp3_reset">Đã đặt lại MP3 mặc định</string>
@@ -80,31 +80,11 @@
     <string name="agvn_ui_library_folder_no_png">Không có file PNG trong thư mục này!</string>
 
     <!-- Game saves -->
-    <string name="agvn_ui_library_saves_title">Bản lưu game</string>
+    <string name="agvn_ui_library_saves_title">Save của game</string>
     <string name="agvn_ui_library_close">Đóng</string>
-    <string name="agvn_ui_library_game_saves">Lưu game</string>
-    <string name="agvn_ui_library_saves_global_on">Đang bật chung trong Cài đặt. Mọi game được sao lưu khi thoát.</string>
     <string name="agvn_ui_library_auto_backup">Tự động sao lưu</string>
-    <string name="agvn_ui_library_auto_backup_short">Tự sao lưu</string>
-    <string name="agvn_ui_library_auto_backup_global">Đang bật chung trong Cài đặt</string>
-    <string name="agvn_ui_library_auto_backup_summary">Ghi đè auto-latest.zip khi thoát game</string>
     <string name="agvn_ui_library_backup_folder">Thư mục sao lưu</string>
-    <string name="agvn_ui_library_latest_backup">Bản sao lưu mới nhất</string>
     <string name="agvn_ui_library_no_backup">Chưa có bản sao lưu</string>
-    <string name="agvn_ui_library_save_locations">Vị trí lưu</string>
-    <string name="agvn_ui_library_game_save_locations">Vị trí lưu game</string>
-    <string name="agvn_ui_library_detecting">Đang dò tìm…</string>
-    <string name="agvn_ui_library_no_specific_folder">Chưa tìm thấy thư mục cụ thể.</string>
-    <string name="agvn_ui_library_no_own_folder">Không tìm thấy thư mục lưu riêng.</string>
-    <string name="agvn_ui_library_no_own_folder_game">Không tìm thấy thư mục lưu riêng của game.</string>
-    <string name="agvn_ui_library_no_own_folder_whole">Chưa tìm thấy thư mục lưu riêng của game. \"Sao lưu ngay\" sẽ chép những file mà game có thể đã ghi.</string>
-    <string name="agvn_ui_library_scanning_common">Đang quét các vị trí lưu phổ biến…</string>
-    <string name="agvn_ui_library_scanning_game">Đang quét vị trí lưu game…</string>
-    <string name="agvn_ui_library_saves_found">Tìm thấy %1$d vị trí lưu game.</string>
-    <string name="agvn_ui_library_rescan">Quét lại vị trí lưu</string>
-    <string name="agvn_ui_library_rescan_game">Quét lại vị trí lưu game</string>
-    <string name="agvn_ui_library_backing_up">Đang sao lưu…</string>
-    <string name="agvn_ui_library_backup_failed">Sao lưu thất bại: %1$s</string>
     <string name="agvn_ui_library_backup_now">Sao lưu ngay</string>
     <string name="agvn_ui_library_restored">Đã khôi phục %1$d file.</string>
     <string name="agvn_ui_library_restore_failed">Khôi phục thất bại: %1$s</string>

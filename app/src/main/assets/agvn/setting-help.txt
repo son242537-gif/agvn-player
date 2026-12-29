@@ -336,10 +336,10 @@ Là gì: Cách driver xin vùng bộ nhớ mà CPU và GPU cùng đọc ghi. aut
 Vì sao chỉnh: Chỉ đổi khi game của bạn tự tắt lúc mở hoặc lúc tải, hoặc báo lỗi bộ nhớ đồ họa.
 Chỉnh thế nào: Bạn nên để auto (mặc định). Nếu game lỗi như trên, thử lần lượt dmabuf, ahb, opaque; không đỡ thì trả về auto.
 
-[Lưu game]
-Là gì: Bật sao lưu bản lưu (tiến trình chơi) cho riêng game này. App tìm save của game và cất bản sao vào thư mục AGVN-Player/Saves.
-Vì sao chỉnh: Nên bật trước khi xóa game, cài lại app, đổi môi trường chạy hoặc thử cài đặt lạ, để không mất tiến trình chơi.
-Chỉnh thế nào: Bấm “Sao lưu ngay” để lưu. Bấm “Khôi phục” để quay về bản sao lưu mới nhất: app hỏi trước và giữ lại save đang có, nên bạn vẫn đổi lại được.
+[Save của game]
+Là gì: Nơi xem save (tiến trình chơi) của riêng game này và các bản sao lưu theo ngày giờ. Bản sao lưu nằm trong thư mục AGVN-Player/Saves.
+Vì sao chỉnh: Dùng khi save bị hỏng hoặc lỡ lưu đè, để quay về một bản cũ hơn. Cũng nên sao lưu trước khi xóa game, cài lại app hoặc đổi môi trường chạy.
+Chỉnh thế nào: Bấm “Mở”. Bấm “Sao lưu ngay” để giữ thêm một bản. Bấm “Khôi phục” ở bản bạn muốn quay về: app hỏi trước và giữ lại save đang có, nên bạn vẫn đổi lại được.
 
 [Lọc texture]
 Là gì: Cách phóng hình game cho vừa màn hình điện thoại. Không đổi chất lượng ảnh bề mặt (texture) trong game. Bộ dựng hình EGL chỉ có Bilinear và Điểm gần nhất.
@@ -437,9 +437,9 @@ Vì sao chỉnh: Bật khi muốn hình game to hết màn hình. Màn điện t
 Chỉnh thế nào: Mặc định tắt (giữ đúng tỷ lệ). Game nào đã chọn riêng "Kéo giãn toàn màn hình" trong cài đặt game thì theo lựa chọn của game đó. Áp dụng từ lần mở game sau.
 
 [Sao lưu bản lưu cho mọi game]
-Là gì: Khi bật, mỗi lần game đóng lại, app tự tìm và nén bản lưu của game vào thư mục AGVN-Player/Saves/<tên game>/ trong bộ nhớ máy.
-Vì sao chỉnh: Bật để đỡ mất tiến trình chơi khi game lỗi, lỡ xóa dữ liệu hoặc cài lại app.
-Chỉnh thế nào: Mặc định: tắt. Chỉ sao lưu được game mà app tìm ra thư mục lưu riêng. Mỗi game giữ một bản tự động mới nhất; muốn giữ thêm thì bấm “Sao lưu ngay” trong Bản lưu game.
+Là gì: Khi bật, sau mỗi lần chơi, app tự sao lưu save của game nếu save có thay đổi. Bản sao lưu nằm trong thư mục AGVN-Player/Saves/<tên game>/ trong bộ nhớ máy.
+Vì sao chỉnh: Nên để bật để đỡ mất tiến trình chơi khi save bị hỏng, lỡ xóa dữ liệu hoặc cài lại app.
+Chỉnh thế nào: Mặc định: bật. Mỗi game giữ 3 bản tự động mới nhất; muốn giữ thêm thì bấm “Sao lưu ngay” trong “Save của game”. Ở đó cũng bật hoặc tắt được cho riêng từng game.
 
 [Shader Async]
 Là gì: Cho DXVK dựng shader (đoạn chương trình tạo hiệu ứng hình) ở chế độ nền để game không phải dừng chờ. Chỉ có tác dụng với bản DXVK có chữ async hoặc gplasync.
@@ -502,9 +502,9 @@ Vì sao chỉnh: Dành cho lúc tay cầm (tay cầm thật hoặc nút tay cầ
 Chỉnh thế nào: Để tắt (mặc định). Chỉ muốn tắt cho một game thì dùng mục Tắt XInput trong cài đặt của game đó. Đổi xong mở lại game.
 
 [Tự động sao lưu]
-Là gì: Mỗi khi game đóng, app tự sao lưu thư mục bản lưu của game. Bản tự động mới luôn thay bản tự động cũ, không đụng tới các bản bạn tự sao lưu.
-Vì sao chỉnh: Bật để khỏi phải nhớ bấm sao lưu, phòng khi bản lưu bị hỏng hoặc bạn lỡ xóa game.
-Chỉnh thế nào: Chỉ chạy khi app đã tìm ra thư mục bản lưu riêng (xem “Vị trí lưu game”). Thoát bằng nút nguồn trong menu game, đừng vuốt tắt app. Bật “Sao lưu bản lưu cho mọi game” thì mục này luôn bật.
+Là gì: Sau mỗi lần chơi, app tự sao lưu save của game nếu save có thay đổi, kể cả khi game bị tắt ngang. App giữ 3 bản tự động mới nhất, không đụng tới các bản bạn tự sao lưu.
+Vì sao chỉnh: Nên để bật, phòng khi save bị hỏng, lỡ lưu đè hoặc lỡ xóa game. Tắt nếu bạn cần tiết kiệm chỗ trống.
+Chỉnh thế nào: Mặc định: bật. Công tắc này chỉ dùng cho game đang xem; muốn đổi cho mọi game thì vào Cài đặt → “Sao lưu bản lưu cho mọi game”. Save quá lớn thì app không tự sao lưu, hãy bấm “Sao lưu ngay”.
 
 [Visual C++ 2010]
 Là gì: Bộ thư viện chạy Visual C++ 2010 (msvcp100, msvcr100) mà nhiều game và công cụ cần để mở được.

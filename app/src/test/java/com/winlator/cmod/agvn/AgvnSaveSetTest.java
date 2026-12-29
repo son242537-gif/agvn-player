@@ -170,11 +170,10 @@ public class AgvnSaveSetTest {
 
     @Test
     public void everyCopyIsMadeThisWay() throws Exception {
-        for (String file : new String[]{"ui/library/GameSavesComposeDialog.kt", "ui/shortcut/ShortcutEditorV2.kt"}) {
-            String text = source(file);
-            assertTrue(file, text.contains("AgvnSaveDialogs.backUp(context, "));
-            assertFalse(file, text.contains("GameSaveManager.backup("));
-        }
+        for (String file : new String[]{"GameDetailFragment.java", "ui/shortcut/ShortcutEditorV2.kt"}) // one screen for the saves
+            assertTrue(file, source(file).contains("GameSavesComposeDialog.show("));
+        assertTrue(source("ui/library/GameSavesComposeDialog.kt").contains("AgvnGameSaves(shortcut, "));
+        assertTrue(source("ui/library/AgvnGameSaves.kt").contains("AgvnSaveDialogs.backUp(activity, shortcut, done)"));
         assertTrue(source("agvn/AgvnSaveDialogs.java").contains("AgvnSaveSet saves = AgvnSaveSet.of(shortcut);"));
         assertTrue(source("agvn/AgvnRemoveEnvironment.java").contains("AgvnSaveSet.of(s).write("));
     }

@@ -14,7 +14,6 @@ import com.winlator.cmod.XServerDisplayActivity;
 import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.contentdialog.ContentDialog;
 import com.winlator.cmod.core.Callback;
-import com.winlator.cmod.core.GameSaveManager;
 
 import java.io.File;
 import java.util.Collections;
@@ -94,7 +93,7 @@ public final class AgvnRename {
         Shortcut now = new Shortcut(s.container, card);
         now.genUUID();
         AgvnPlayTime.takeOver(ctx, now.getExtra("uuid"), s.name, both); // counted under the old name up to 0.1.148
-        AgvnNamedFiles.folder(GameSaveManager.getGameDir(s), GameSaveManager.getGameDir(now), both);
+        AgvnSaveFolder.of(s).rename(name, both);
         File profile = AgvnNamedFiles.profile(root, name);
         if (!now.getExtra(AgvnGameImporter.EXTRA_PROFILE_PATH).isEmpty() && profile.isFile()) {
             now.putExtra(AgvnGameImporter.EXTRA_PROFILE_PATH, profile.getAbsolutePath());

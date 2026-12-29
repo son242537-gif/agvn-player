@@ -149,7 +149,7 @@ public final class AgvnRemoveEnvironment {
         tried = true;
     }
 
-    /** The saves of {@code s} as "Xuất save" zips them, in the folder where "Bản lưu" of a game with its name looks. */
+    /** The saves of {@code s} as "Xuất save" zips them, in the folder where "Save của game" of one with its name looks. */
     private static boolean copied(Shortcut s) {
         try {
             return AgvnSaveSet.of(s).write(AgvnSaveDialogs.newZip(s, "save")) > 0;

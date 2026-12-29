@@ -1353,6 +1353,7 @@ public class BigPictureActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         com.winlator.cmod.agvn.AgvnDoctorDialog.checkAsync(this); // AGVN: ask about the last game's problem ("Tự sửa lỗi")
+        com.winlator.cmod.agvn.AgvnSaveKeeper.onResume(this); // AGVN: copies the saves of the games played since
         showPlayed();
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
         boolean isBgMusicEnabled = preferences.getBoolean("bg_music_enabled", true);

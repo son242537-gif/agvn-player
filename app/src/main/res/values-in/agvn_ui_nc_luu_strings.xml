@@ -2,7 +2,7 @@
 <resources>
     <string name="agvn_nc_luu_version_failed">Save dari \"%1$s\" tidak bisa disalin ke versi baru, mungkin karena penyimpanan ponsel penuh. Semua save masih utuh di versi lama.\n\nKosongkan ruang, ketuk ⋮ pada versi lama lalu pilih \"Ekspor save\", kemudian pakai \"Impor save\" di versi baru.</string>
     <string name="agvn_nc_luu_not_moved">Save tidak bisa disalin, jadi game belum dipindahkan ke Wine lain. Game berjalan seperti biasa dan save tidak hilang. Kosongkan ruang di ponsel lalu coba lagi.</string>
-    <string name="agvn_nc_luu_moved_kept">Game sudah pindah ke Wine lain. Di sana ada save dari sebelumnya: aplikasi menggantinya dengan save yang lebih baru dan menyimpan save lamanya.\n\nUntuk mengambil save lama: Pustaka → ketuk sampul game → \"Save\" → \"Pulihkan\" → \"Ambil save yang diganti\".</string>
+    <string name="agvn_nc_luu_moved_kept">Game sudah pindah ke Wine lain. Di sana ada save dari sebelumnya: aplikasi menggantinya dengan save yang lebih baru dan menyimpan save lamanya.\n\nUntuk mengambil save lama: Pustaka → ketuk sampul game → \"Save\", lalu ketuk \"Pulihkan\" di samping \"Disimpan sebelum pindah ke Wine lain\".</string>
     <string name="agvn_nc_luu_restore_title">Pulihkan save?</string>
     <string name="agvn_nc_luu_restore_ask">Cadangan: %1$s\nSave sekarang: %2$s\n\n%3$s\n\nAplikasi menyimpan dulu save yang sekarang sebelum menggantinya, jadi masih bisa diambil lagi.</string>
     <string name="agvn_nc_luu_restore_back">Save game akan kembali seperti di cadangan.</string>
@@ -11,10 +11,9 @@
     <string name="agvn_nc_luu_restore_strangers">\n\nSave game lain di lingkungan yang sama mungkin ikut kembali seperti saat itu.</string>
     <string name="agvn_nc_luu_unsure">Aplikasi tidak yakin cadangan ini berisi save game ini, jadi save di game mungkin tetap seperti sekarang.</string>
     <string name="agvn_nc_luu_unsure_folder">\n\nGame ini menyimpan save di foldernya sendiri, dan cadangan ini tidak punya folder itu.</string>
-    <string name="agvn_nc_luu_restore_kept">\n\nSave yang diganti sudah disimpan. Untuk mengambilnya lagi, ketuk \"Pulihkan\" lalu pilih \"Ambil save yang diganti\".</string>
+    <string name="agvn_nc_luu_restore_kept">\n\nSave yang diganti sudah disimpan, ada di urutan pertama daftar cadangan.</string>
     <string name="agvn_nc_luu_restore_none">Cadangan ini tidak berisi save game ini, jadi tidak ada yang diubah.</string>
     <string name="agvn_nc_luu_same">Save di dalamnya sama persis dengan yang ada sekarang, jadi tidak ada yang diubah.</string>
-    <string name="agvn_nc_luu_undo">Ambil save yang diganti</string>
     <string name="agvn_nc_luu_undo_title">Ambil save yang diganti?</string>
     <string name="agvn_nc_luu_undo_ask">Save yang diganti, terakhir disimpan: %1$s\nSave sekarang: %2$s\n\nSave game akan kembali seperti saat itu. Aplikasi menyimpan dulu save yang sekarang sebelum menggantinya, jadi masih bisa ditukar lagi.</string>
     <string name="agvn_nc_luu_undo_older">\n\nPerhatian: save yang sekarang lebih baru daripada save yang diganti.</string>
@@ -25,4 +24,22 @@
     <string name="agvn_nc_luu_prefs_left">Catatan: game ini mungkin menyimpan sebagian progres di pengaturan Windows. Aplikasi tidak menemukan bagian itu, jadi tidak ikut dibawa.</string>
     <string name="agvn_nc_luu_copied">Save sudah dicadangkan (%1$s).</string>
     <string name="agvn_nc_luu_guess">\n\nCatatan: aplikasi belum tahu di mana game ini menyimpan save, jadi file yang mungkin ditulis game ini yang disalin.</string>
+    <string name="agvn_nc_luu_now">Save sekarang</string>
+    <string name="agvn_nc_luu_last">Terakhir disimpan: %1$s (%2$s)</string>
+    <string name="agvn_nc_luu_held">Sudah ada di cadangan.</string>
+    <string name="agvn_nc_luu_not_held">Belum ada di cadangan mana pun.</string>
+    <string name="agvn_nc_luu_auto_how">Setiap selesai bermain, jika save berubah. Aplikasi menyimpan 3 yang terbaru.</string>
+    <string name="agvn_nc_luu_auto_unknown">Aplikasi belum bisa mencadangkan sendiri karena belum tahu di mana game menyimpan save. Selesai bermain, ketuk \"Cadangkan sekarang\".</string>
+    <string name="agvn_nc_luu_auto_large">Save game ini besar (%1$s), jadi aplikasi tidak mencadangkannya sendiri. Ketuk \"Cadangkan sekarang\" bila perlu.</string>
+    <string name="agvn_nc_luu_auto_full">Penyimpanan ponsel hampir penuh, jadi cadangan otomatis dihentikan dulu. Kosongkan ruang.</string>
+    <string name="agvn_nc_luu_copies">Daftar cadangan</string>
+    <string name="agvn_nc_luu_kind_auto">Dibuat aplikasi</string>
+    <string name="agvn_nc_luu_kind_own">Anda buat sendiri</string>
+    <string name="agvn_nc_luu_kind_import">Disimpan sebelum impor save</string>
+    <string name="agvn_nc_luu_kind_restore">Disimpan sebelum memulihkan cadangan</string>
+    <string name="agvn_nc_luu_kind_wine">Disimpan sebelum pindah ke Wine lain</string>
+    <string name="agvn_nc_luu_shared">Mungkin ini save game lain yang namanya sama.</string>
+    <string name="agvn_nc_luu_other_phone">Untuk lanjut bermain di ponsel lain: salin file .zip terbaru di folder ini ke ponsel itu, lalu ketuk \"Impor save\" di sana.</string>
+    <string name="agvn_nc_luu_places">Tempat game menyimpan save</string>
+    <string name="agvn_nc_luu_open">Buka</string>
 </resources>

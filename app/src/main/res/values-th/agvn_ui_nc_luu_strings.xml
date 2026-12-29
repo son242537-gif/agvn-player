@@ -2,7 +2,7 @@
 <resources>
     <string name="agvn_nc_luu_version_failed">คัดลอกเซฟของ \"%1$s\" ไปเวอร์ชันใหม่ไม่ได้ อาจเพราะพื้นที่ในเครื่องเต็ม เซฟยังอยู่ครบในเวอร์ชันเก่า\n\nโปรดลบข้อมูลบางส่วน กด ⋮ บนเวอร์ชันเก่าแล้วเลือก \"ส่งออกเซฟ\" จากนั้นใช้ \"นำเข้าเซฟ\" ที่เวอร์ชันใหม่</string>
     <string name="agvn_nc_luu_not_moved">คัดลอกเซฟไม่ได้ จึงยังไม่ได้ย้ายเกมไปใช้ Wine ตัวอื่น เกมยังรันเหมือนเดิมและเซฟไม่หาย โปรดลบข้อมูลบางส่วนให้เครื่องมีที่ว่างเพิ่มแล้วลองอีกครั้ง</string>
-    <string name="agvn_nc_luu_moved_kept">ย้ายเกมไปใช้ Wine ตัวอื่นแล้ว ที่นั่นมีเซฟเดิมของเกมอยู่ แอปจึงแทนที่ด้วยเซฟที่ใหม่กว่าและเก็บเซฟเดิมไว้ให้\n\nถ้าต้องการเซฟเดิมกลับมา: คลังเกม → แตะปกเกม → \"ไฟล์เซฟ\" → \"กู้คืน\" → \"เอาเซฟที่ถูกแทนที่กลับมา\"</string>
+    <string name="agvn_nc_luu_moved_kept">ย้ายเกมไปใช้ Wine ตัวอื่นแล้ว ที่นั่นมีเซฟเดิมของเกมอยู่ แอปจึงแทนที่ด้วยเซฟที่ใหม่กว่าและเก็บเซฟเดิมไว้ให้\n\nถ้าต้องการเซฟเดิมกลับมา: คลังเกม → แตะปกเกม → \"ไฟล์เซฟ\" แล้วกด \"กู้คืน\" ที่ \"เก็บไว้ก่อนย้ายไปใช้ Wine ตัวอื่น\"</string>
     <string name="agvn_nc_luu_restore_title">กู้คืนเซฟหรือไม่</string>
     <string name="agvn_nc_luu_restore_ask">ข้อมูลสำรอง: %1$s\nเซฟปัจจุบัน: %2$s\n\n%3$s\n\nแอปจะเก็บเซฟปัจจุบันไว้ก่อนแทนที่ คุณจึงยังเอากลับมาได้</string>
     <string name="agvn_nc_luu_restore_back">เซฟของเกมจะกลับไปเหมือนในข้อมูลสำรอง</string>
@@ -11,10 +11,9 @@
     <string name="agvn_nc_luu_restore_strangers">\n\nเซฟของเกมอื่นในสภาพแวดล้อมเดียวกันอาจกลับไปเหมือนตอนนั้นด้วย</string>
     <string name="agvn_nc_luu_unsure">แอปไม่แน่ใจว่าข้อมูลสำรองนี้มีเซฟของเกมนี้หรือไม่ เซฟในเกมจึงอาจยังเหมือนเดิม</string>
     <string name="agvn_nc_luu_unsure_folder">\n\nเกมนี้เก็บเซฟไว้ในโฟลเดอร์ของตัวเอง แต่ข้อมูลสำรองนี้ไม่มีโฟลเดอร์นั้น</string>
-    <string name="agvn_nc_luu_restore_kept">\n\nเซฟที่ถูกแทนที่ถูกเก็บไว้แล้ว ถ้าต้องการเอากลับมา กด \"กู้คืน\" แล้วเลือก \"เอาเซฟที่ถูกแทนที่กลับมา\"</string>
+    <string name="agvn_nc_luu_restore_kept">\n\nเซฟที่ถูกแทนที่ถูกเก็บไว้แล้ว อยู่บนสุดในรายการข้อมูลสำรอง</string>
     <string name="agvn_nc_luu_restore_none">ข้อมูลสำรองนี้ไม่มีเซฟของเกมนี้ จึงไม่มีอะไรเปลี่ยนแปลง</string>
     <string name="agvn_nc_luu_same">เซฟในนั้นเหมือนกับเซฟปัจจุบันทุกอย่าง จึงไม่มีอะไรเปลี่ยนแปลง</string>
-    <string name="agvn_nc_luu_undo">เอาเซฟที่ถูกแทนที่กลับมา</string>
     <string name="agvn_nc_luu_undo_title">เอาเซฟที่ถูกแทนที่กลับมาหรือไม่</string>
     <string name="agvn_nc_luu_undo_ask">เซฟที่ถูกแทนที่ เซฟล่าสุดเมื่อ: %1$s\nเซฟปัจจุบัน: %2$s\n\nเซฟของเกมจะกลับไปเหมือนตอนนั้น แอปจะเก็บเซฟปัจจุบันไว้ก่อนแทนที่ คุณจึงยังสลับกลับได้</string>
     <string name="agvn_nc_luu_undo_older">\n\nโปรดทราบ: เซฟปัจจุบันใหม่กว่าเซฟที่ถูกแทนที่</string>
@@ -25,4 +24,22 @@
     <string name="agvn_nc_luu_prefs_left">โปรดทราบ: เกมนี้อาจเก็บความคืบหน้าบางส่วนไว้ในการตั้งค่าของ Windows แอปหาส่วนนั้นไม่พบ จึงไม่ได้นำไปด้วย</string>
     <string name="agvn_nc_luu_copied">สำรองเซฟแล้ว (%1$s)</string>
     <string name="agvn_nc_luu_guess">\n\nหมายเหตุ: แอปยังไม่รู้ว่าเกมนี้เก็บเซฟไว้ที่ไหน จึงคัดลอกไฟล์ที่เกมอาจเขียนไว้</string>
+    <string name="agvn_nc_luu_now">เซฟปัจจุบัน</string>
+    <string name="agvn_nc_luu_last">เซฟล่าสุดเมื่อ: %1$s (%2$s)</string>
+    <string name="agvn_nc_luu_held">มีในข้อมูลสำรองแล้ว</string>
+    <string name="agvn_nc_luu_not_held">ยังไม่มีในข้อมูลสำรองใดเลย</string>
+    <string name="agvn_nc_luu_auto_how">หลังเล่นทุกครั้ง เมื่อเซฟมีการเปลี่ยนแปลง แอปเก็บ 3 ชุดล่าสุดไว้</string>
+    <string name="agvn_nc_luu_auto_unknown">แอปยังสำรองให้เองไม่ได้ เพราะยังไม่รู้ว่าเกมเก็บเซฟไว้ที่ไหน เล่นเสร็จแล้วให้กด \"สำรองตอนนี้\"</string>
+    <string name="agvn_nc_luu_auto_large">เซฟของเกมนี้มีขนาดใหญ่ (%1$s) แอปจึงไม่สำรองให้เอง เมื่อต้องการให้กด \"สำรองตอนนี้\"</string>
+    <string name="agvn_nc_luu_auto_full">พื้นที่ในเครื่องใกล้เต็ม แอปจึงหยุดสำรองให้เองไว้ก่อน โปรดลบข้อมูลบางส่วน</string>
+    <string name="agvn_nc_luu_copies">รายการข้อมูลสำรอง</string>
+    <string name="agvn_nc_luu_kind_auto">แอปสำรองให้เอง</string>
+    <string name="agvn_nc_luu_kind_own">คุณสำรองเอง</string>
+    <string name="agvn_nc_luu_kind_import">เก็บไว้ก่อนนำเข้าเซฟ</string>
+    <string name="agvn_nc_luu_kind_restore">เก็บไว้ก่อนกู้คืน</string>
+    <string name="agvn_nc_luu_kind_wine">เก็บไว้ก่อนย้ายไปใช้ Wine ตัวอื่น</string>
+    <string name="agvn_nc_luu_shared">อาจเป็นเซฟของเกมอื่นที่ชื่อเดียวกัน</string>
+    <string name="agvn_nc_luu_other_phone">ถ้าต้องการเล่นต่อในเครื่องอื่น ให้คัดลอกไฟล์ .zip ล่าสุดในโฟลเดอร์นี้ไปเครื่องนั้น แล้วกด \"นำเข้าเซฟ\" ที่นั่น</string>
+    <string name="agvn_nc_luu_places">ที่ที่เกมเก็บเซฟ</string>
+    <string name="agvn_nc_luu_open">เปิด</string>
 </resources>

@@ -336,10 +336,10 @@ Là gì: Cara driver meminta area memori yang dibaca dan ditulis bersama oleh CP
 Vì sao chỉnh: Ganti hanya saat game Anda tertutup sendiri saat dibuka atau memuat, atau melaporkan error memori grafis.
 Chỉnh thế nào: Sebaiknya biarkan auto (default). Jika game error seperti di atas, coba berurutan dmabuf, ahb, opaque; jika tidak membaik, kembalikan ke auto.
 
-[Lưu game]
-Là gì: Mengaktifkan cadangan save (progres game) khusus untuk game ini. Aplikasi mencari save game dan menyimpan salinannya di folder AGVN-Player/Saves.
-Vì sao chỉnh: Sebaiknya aktifkan sebelum menghapus game, memasang ulang aplikasi, mengganti lingkungan, atau mencoba pengaturan aneh, agar progres tidak hilang.
-Chỉnh thế nào: Ketuk “Cadangkan sekarang” untuk menyimpan. Ketuk “Pulihkan” untuk kembali ke cadangan terbaru: aplikasi bertanya dulu dan menyimpan save yang sekarang, jadi masih bisa ditukar lagi.
+[Save của game]
+Là gì: Menampilkan save (progres) game ini dan cadangannya menurut tanggal dan jam. Cadangan disimpan di folder AGVN-Player/Saves.
+Vì sao chỉnh: Gunakan saat save rusak atau tidak sengaja tertimpa, untuk kembali ke yang lebih lama. Cadangkan juga sebelum menghapus game, memasang ulang aplikasi, atau mengganti lingkungan.
+Chỉnh thế nào: Ketuk “Buka”. Ketuk “Cadangkan sekarang” untuk menambah satu cadangan. Ketuk “Pulihkan” di samping cadangan yang Anda mau: aplikasi bertanya dulu dan menyimpan save yang sekarang, jadi masih bisa ditukar lagi.
 
 [Lọc texture]
 Là gì: Cara memperbesar gambar game agar pas di layar ponsel. Tidak mengubah kualitas gambar permukaan (texture) di dalam game. Perender EGL hanya punya Bilinear dan Titik terdekat.
@@ -437,9 +437,9 @@ Vì sao chỉnh: Aktifkan jika ingin gambar game sebesar layar. Layar ponsel leb
 Chỉnh thế nào: Default mati (rasio tetap). Game yang sudah memilih sendiri "Regangkan ke layar penuh" di Pengaturan game akan mengikuti pilihannya. Berlaku mulai game dibuka berikutnya.
 
 [Sao lưu bản lưu cho mọi game]
-Là gì: Jika aktif, setiap kali game ditutup, aplikasi otomatis mencari dan mengompres save game ke folder AGVN-Player/Saves/<nama game>/ di memori ponsel.
-Vì sao chỉnh: Aktifkan agar progres tidak hilang saat game error, data terhapus tanpa sengaja, atau aplikasi dipasang ulang.
-Chỉnh thế nào: Default: mati. Hanya bisa mencadangkan game yang folder save-nya ditemukan aplikasi. Tiap game menyimpan satu cadangan otomatis terbaru; untuk menyimpan lebih banyak, ketuk “Cadangkan sekarang” di Save game.
+Là gì: Jika aktif, setiap selesai bermain, aplikasi otomatis mencadangkan save game jika berubah. Cadangan ada di folder AGVN-Player/Saves/<nama game>/ di memori ponsel.
+Vì sao chỉnh: Sebaiknya biarkan aktif agar progres tidak hilang saat save rusak, data terhapus tanpa sengaja, atau aplikasi dipasang ulang.
+Chỉnh thế nào: Default: aktif. Tiap game menyimpan 3 cadangan otomatis terbaru; untuk menyimpan lebih banyak, ketuk “Cadangkan sekarang” di Save game. Di sana juga bisa diaktifkan atau dimatikan untuk satu game saja.
 
 [Shader Async]
 Là gì: Membuat DXVK membangun shader (potongan program pembuat efek gambar) di latar belakang agar game tidak perlu berhenti menunggu. Hanya berlaku untuk versi DXVK bernama async atau gplasync.
@@ -502,9 +502,9 @@ Vì sao chỉnh: Untuk saat kontroler (kontroler asli atau tombol kontroler di t
 Chỉnh thế nào: Biarkan mati (default). Jika hanya ingin mematikan untuk satu game, pakai Matikan XInput di pengaturan game itu. Setelah mengganti, buka ulang game.
 
 [Tự động sao lưu]
-Là gì: Setiap kali game ditutup, aplikasi otomatis mencadangkan folder save game. Cadangan otomatis baru selalu menggantikan cadangan otomatis lama, tanpa menyentuh cadangan yang Anda buat sendiri.
-Vì sao chỉnh: Aktifkan agar tidak perlu ingat mencadangkan, berjaga-jaga jika save rusak atau Anda tak sengaja menghapus game.
-Chỉnh thế nào: Hanya berjalan jika aplikasi sudah menemukan folder save game (lihat “Lokasi save game”). Keluar dengan tombol daya di menu game, jangan usap untuk menutup aplikasi. Jika “Cadangkan save semua game” aktif, ini selalu aktif.
+Là gì: Setiap selesai bermain, aplikasi otomatis mencadangkan save game jika berubah, juga saat game mati mendadak. Aplikasi menyimpan 3 cadangan otomatis terbaru, tanpa menyentuh cadangan yang Anda buat sendiri.
+Vì sao chỉnh: Sebaiknya biarkan aktif, berjaga-jaga jika save rusak, tertimpa, atau game tak sengaja terhapus. Matikan jika Anda butuh ruang.
+Chỉnh thế nào: Default: aktif. Sakelar ini hanya untuk game ini; untuk semua game, buka Pengaturan → “Cadangkan save semua game”. Save yang sangat besar tidak dicadangkan otomatis: ketuk “Cadangkan sekarang”.
 
 [Visual C++ 2010]
 Là gì: Komponen runtime Visual C++ 2010 (msvcp100, msvcr100) yang dibutuhkan banyak game dan alat agar bisa dibuka.

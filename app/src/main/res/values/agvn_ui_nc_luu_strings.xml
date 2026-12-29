@@ -3,7 +3,7 @@
 <resources>
     <string name="agvn_nc_luu_version_failed">Chưa chép được save của \"%1$s\" sang bản mới, có thể vì máy hết chỗ trống. Save vẫn còn nguyên ở bản cũ.\n\nHãy xóa bớt dữ liệu, bấm ⋮ trên bản cũ rồi chọn \"Xuất save\", sau đó dùng \"Nhập save\" ở bản mới.</string>
     <string name="agvn_nc_luu_not_moved">Không chép được save nên game chưa chuyển sang Wine khác. Game vẫn chạy như cũ, save không mất. Hãy xóa bớt dữ liệu cho máy trống thêm rồi thử lại.</string>
-    <string name="agvn_nc_luu_moved_kept">Game đã chuyển sang Wine khác. Ở đó game có save từ trước, app đã thay bằng save mới hơn và giữ lại bản cũ.\n\nMuốn lấy lại save cũ: Thư viện → chạm bìa game → \"Bản lưu\" → \"Khôi phục\" → \"Lấy lại save đã thay\".</string>
+    <string name="agvn_nc_luu_moved_kept">Game đã chuyển sang Wine khác. Ở đó game có save từ trước, app đã thay bằng save mới hơn và giữ lại bản cũ.\n\nMuốn lấy lại save cũ: Thư viện → chạm bìa game → \"Save của game\", rồi bấm \"Khôi phục\" ở bản \"Giữ lại trước khi chuyển sang Wine khác\".</string>
     <string name="agvn_nc_luu_restore_title">Khôi phục save?</string>
     <string name="agvn_nc_luu_restore_ask">Bản sao lưu: %1$s\nSave đang có: %2$s\n\n%3$s\n\nApp giữ lại save đang có trước khi thay, nên bạn vẫn lấy lại được.</string>
     <string name="agvn_nc_luu_restore_back">Save trong game sẽ trở về như bản sao lưu.</string>
@@ -12,10 +12,9 @@
     <string name="agvn_nc_luu_restore_strangers">\n\nSave của game khác trong cùng môi trường chạy cũng có thể trở về như lúc đó.</string>
     <string name="agvn_nc_luu_unsure">App không chắc bản sao lưu này có save của game, nên save trong game có thể vẫn như cũ.</string>
     <string name="agvn_nc_luu_unsure_folder">\n\nGame này lưu save trong thư mục của nó, mà bản sao lưu này không có thư mục đó.</string>
-    <string name="agvn_nc_luu_restore_kept">\n\nSave vừa bị thay đã được giữ lại. Muốn lấy lại, bấm \"Khôi phục\" rồi chọn \"Lấy lại save đã thay\".</string>
+    <string name="agvn_nc_luu_restore_kept">\n\nSave vừa bị thay đã được giữ lại, nằm đầu danh sách các bản sao lưu.</string>
     <string name="agvn_nc_luu_restore_none">Bản sao lưu này không có save nào của game, nên app không thay gì.</string>
     <string name="agvn_nc_luu_same">Save trong đó giống hệt save đang có, nên app không thay gì.</string>
-    <string name="agvn_nc_luu_undo">Lấy lại save đã thay</string>
     <string name="agvn_nc_luu_undo_title">Lấy lại save đã thay?</string>
     <string name="agvn_nc_luu_undo_ask">Save đã thay, lưu lần cuối: %1$s\nSave đang có: %2$s\n\nSave trong game sẽ trở về như lúc đó. App giữ lại save đang có trước khi thay, nên bạn vẫn đổi lại được.</string>
     <string name="agvn_nc_luu_undo_older">\n\nChú ý: save đang có mới hơn save đã thay.</string>
@@ -26,4 +25,22 @@
     <string name="agvn_nc_luu_prefs_left">Chú ý: game này có thể cất một phần tiến độ trong cài đặt của Windows. App không tìm được phần đó nên chưa mang theo.</string>
     <string name="agvn_nc_luu_copied">Đã sao lưu save (%1$s).</string>
     <string name="agvn_nc_luu_guess">\n\nChú ý: app chưa biết game này lưu save ở đâu, nên đã chép những file mà game có thể đã ghi.</string>
+    <string name="agvn_nc_luu_now">Save đang có</string>
+    <string name="agvn_nc_luu_last">Lưu lần cuối: %1$s (%2$s)</string>
+    <string name="agvn_nc_luu_held">Đã có trong bản sao lưu.</string>
+    <string name="agvn_nc_luu_not_held">Chưa có trong bản sao lưu nào.</string>
+    <string name="agvn_nc_luu_auto_how">Sau mỗi lần chơi, khi save có thay đổi. App giữ 3 bản mới nhất.</string>
+    <string name="agvn_nc_luu_auto_unknown">App chưa tự sao lưu được vì chưa biết game lưu save ở đâu. Chơi xong, hãy bấm \"Sao lưu ngay\".</string>
+    <string name="agvn_nc_luu_auto_large">Save của game này lớn (%1$s) nên app không tự sao lưu. Khi cần, hãy bấm \"Sao lưu ngay\".</string>
+    <string name="agvn_nc_luu_auto_full">Máy sắp hết chỗ trống nên app tạm không tự sao lưu. Hãy xóa bớt dữ liệu.</string>
+    <string name="agvn_nc_luu_copies">Các bản sao lưu</string>
+    <string name="agvn_nc_luu_kind_auto">App tự sao lưu</string>
+    <string name="agvn_nc_luu_kind_own">Bạn sao lưu</string>
+    <string name="agvn_nc_luu_kind_import">Giữ lại trước khi nhập save</string>
+    <string name="agvn_nc_luu_kind_restore">Giữ lại trước khi khôi phục</string>
+    <string name="agvn_nc_luu_kind_wine">Giữ lại trước khi chuyển sang Wine khác</string>
+    <string name="agvn_nc_luu_shared">Có thể là save của game khác cùng tên.</string>
+    <string name="agvn_nc_luu_other_phone">Muốn chơi tiếp trên máy khác: chép file .zip mới nhất trong thư mục này sang máy đó, rồi bấm \"Nhập save\" ở đó.</string>
+    <string name="agvn_nc_luu_places">Nơi game lưu save</string>
+    <string name="agvn_nc_luu_open">Mở</string>
 </resources>

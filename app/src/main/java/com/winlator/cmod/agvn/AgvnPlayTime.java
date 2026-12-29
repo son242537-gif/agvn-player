@@ -42,18 +42,19 @@ public final class AgvnPlayTime {
         now.put("lastRunAt", String.valueOf(System.currentTimeMillis()));
         if (id == null || id.isEmpty()) now.put("uuid", id = UUID.randomUUID().toString()); // a card made from a .lnk
         AgvnDesktopExtras.put(card, now);
-        count(a, id, FileUtils.getBasename(card.getPath()));
+        count(a, id, card);
     }
 
     /** The Windows game {@code s} starts in {@code a}, which has put the last play on its card. */
     public static void started(Activity a, Shortcut s) {
         s.genUUID();
-        count(a, s.getExtra("uuid"), s.name);
+        count(a, s.getExtra("uuid"), s.file);
         AgvnPlayClock.follow(a);
     }
 
-    private static void count(Context ctx, String id, String name) {
+    private static void count(Context ctx, String id, File card) {
         Context app = ctx.getApplicationContext();
+        String name = FileUtils.getBasename(card.getPath());
         DISK.execute(() -> {
             try {
                 if (AgvnPlayRecord.read(dir(app), id) == null) takeOver(app, id, name, shared(app, name));
@@ -61,6 +62,7 @@ public final class AgvnPlayTime {
                 Log.w("AGVN", "old play time not taken over: " + name, e);
             }
             AgvnPlayRecord.add(dir(app), id, 0, 1);
+            AgvnSaveKeeper.starts(app, id, card);
         });
     }
 

@@ -94,12 +94,26 @@ Anh Sơn quyết định ngày 02/10/2026:
   - RPG Maker MV/MZ, dữ liệu riêng của plugin (thành tựu, thư viện CG, mở khoá chung mọi ván): nằm ở file bản PC ghi,
     cạnh save, như `mydata.rpgsave` hay `fileMy Plugin Data.rpgsave`. Xem "Dữ liệu riêng của plugin MV/MZ" bên dưới.
   - Game HTML khác (Tyrano) vẫn để save trong trình duyệt: hai nút báo chưa làm được.
-  - "Khôi phục" (Bản lưu game, và thẻ "Lưu game" trong "Cấu hình") lấy bản mới nhất của "Sao lưu ngay" hay "Xuất save", bỏ qua
-    file .zip khác trong thư mục. Nút hỏi lại kèm ngày giờ hai bản, giữ save đang có trước khi thay
-    (`<game>_truoc-khi-khoi-phuc_<giờ>.zip`), và "Lấy lại save đã thay" trả nó về (`AgvnSaveRestore`). Save trong file giống
-    hệt save đang có thì app không thay và không giữ thêm bản nào, để nút đó vẫn đưa đúng save đã thay. Bản sao
-    lưu không có gì ở chỗ game đọc save (bản của app trước 12/2026 không lấy thư mục game) thì hộp hỏi và kết quả đều nói ra.
-  - Các file `<game>_truoc-khi-*.zip` app giữ 5 bản mới nhất, và mọi bản trong 7 ngày (`AgvnSaveBackups.tidy`).
+  - Màn "Save của game" (mở từ trang của game, và từ "Cấu hình"; `AgvnGameSaves`, `AgvnSaveScreen`) là chỗ duy nhất cho save
+    của một game, dù game chạy cách nào: save đang có, đã có bản sao lưu nào giống nó chưa, công tắc "Tự động sao lưu",
+    "Sao lưu ngay", "Nhập save", và mọi bản sao lưu theo ngày giờ. File .zip khác trong thư mục không hiện.
+  - "Khôi phục" ở một bản hỏi lại kèm ngày giờ hai bên và giữ save đang có trước khi thay
+    (`<game>_truoc-khi-khoi-phuc_<giờ>.zip`, `AgvnSaveRestore`). Bản giữ lại nằm ngay đầu danh sách, nên đổi lại cũng bằng
+    nút đó. Save trong file giống hệt save đang có thì app không thay và không giữ thêm bản nào. Bản sao lưu không có gì ở
+    chỗ game đọc save (bản của app trước 12/2026 không lấy thư mục game) thì hộp hỏi và kết quả đều nói ra.
+  - "Tự động sao lưu" (`AgvnSaveKeeper`) bật sẵn cho mọi game. Lúc game mở, app ghi một dấu trong `files/agvn/saves`. Khi
+    thư viện hay Big Picture hiện lại, 3 giây sau, một luồng ưu tiên thấp chép save của các game có dấu, nếu chưa bản sao lưu
+    nào giống nó (so cỡ và giờ của file, rồi mã kiểm CRC). Vì vậy game bị văng, bị Android tắt hay app bị vuốt tắt vẫn có bản
+    sao. Đang có game chạy thì app không chép. Game mở lại trước khi kịp chép thì app chép song song lúc mở, và chỉ khi save
+    không quá 20 MB. Save đổi trong lúc chép thì app bỏ bản đó, lần sau chép lại.
+    - Giữ 3 bản `<game>_tu-dong_<giờ>.zip` mới nhất, tổng không quá 200 MB. `auto-latest.zip` của app cũ vẫn để nguyên.
+    - Không tự chép: save trên 100 MB, máy còn dưới 500 MB trống, game chưa biết lưu ở đâu. Màn "Save của game" nói lý do.
+    - Trước 12/2026 chỉ game chạy bằng Windows có, khi người chơi đã bật và thoát game bằng menu.
+  - Thư mục bản sao lưu (`AgvnSaveFolder`) là `AGVN-Player/Saves/<tên game>`; file `.agvn-game` trong đó ghi mã (uuid) của
+    game. Hai game trùng tên ở hai môi trường thì game sau dùng thư mục `<tên>-<8 ký tự đầu của mã>`. Bản sao lưu từ trước đó
+    hiện ở cả hai, kèm câu "Có thể là save của game khác cùng tên". Thêm lại game đúng tên cũ thì thấy lại các bản cũ.
+  - Các file `<game>_truoc-khi-*.zip` app giữ 5 bản mới nhất, và mọi bản trong 7 ngày (`AgvnSaveBackups.tidy`). Bản người
+    chơi tự sao lưu app không bao giờ xóa.
   - "Sao lưu ngay" và "Xuất save" ghi cùng một kiểu file .zip (`AgvnSaveSet`): save trong thư mục game (RPG Maker, Wolf,
     KiriKiri, Ren'Py...), save trong thư mục Windows và PlayerPrefs của Unity. Bộ đệm và báo cáo lỗi không lấy
     (`AgvnSaveNoise`). App không chắc game lưu ở đâu thì lấy mọi file game có thể đã ghi trong thư mục Windows, trừ file của

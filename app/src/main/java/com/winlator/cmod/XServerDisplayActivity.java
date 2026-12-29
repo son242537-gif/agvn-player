@@ -70,7 +70,6 @@ import com.winlator.cmod.core.AppUtils;
 import com.winlator.cmod.core.DefaultVersion;
 import com.winlator.cmod.core.EnvVars;
 import com.winlator.cmod.core.FileUtils;
-import com.winlator.cmod.core.GameSaveManager;
 import com.winlator.cmod.core.GPUInformation;
 import com.winlator.cmod.core.KeyValueSet;
 import com.winlator.cmod.core.OnExtractFileListener;
@@ -1035,14 +1034,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
             if (debugDialog != null) debugDialog.flush();
             if (shortcut != null) com.winlator.cmod.agvn.AgvnDoctor.afterGame(this, shortcut); // AGVN: what went wrong, if anything
             if (shortcut != null) com.winlator.cmod.agvn.AgvnSessionLog.finish(this, com.winlator.cmod.agvn.AgvnSessionLog.closedText());
-            if (shortcut != null && GameSaveManager.shouldAutoBackup(this, shortcut)) {
-                GameSaveManager.BackupResult saveResult = GameSaveManager.backup(shortcut, true);
-                if (saveResult.ok) {
-                    Log.i("GameSaveManager", "Auto backup completed: " + saveResult.fileCount + " files");
-                } else {
-                    Log.w("GameSaveManager", "Auto backup skipped/failed: " + saveResult.error);
-                }
-            }
 
             preloaderDialog.closeOnUiThread();
             runOnUiThread(() -> AppUtils.restartApplication(getApplicationContext()));

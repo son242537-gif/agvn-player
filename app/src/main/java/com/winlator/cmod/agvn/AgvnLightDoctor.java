@@ -36,10 +36,9 @@ public final class AgvnLightDoctor {
     public static synchronized void check(Context ctx) {
         try {
             Properties p = AgvnLightSession.read(ctx);
-            if (p.isEmpty()) return;
+            if (p.isEmpty() || playing(ctx, p)) return;
             boolean ended = "1".equals(p.getProperty(AgvnLightSession.ENDED));
             int pid = (int) number(p.getProperty(AgvnLightSession.PID));
-            if (!ended && alive(ctx, pid, p.getProperty(AgvnLightSession.PROCESS, ""))) return; // still playing
             AgvnLightSession.clear(ctx);
             long start = number(p.getProperty(AgvnLightSession.START));
             String renpyError = renpyError(p, start);
@@ -57,6 +56,16 @@ public final class AgvnLightDoctor {
         } catch (RuntimeException e) {
             Log.w(TAG, "doctor: light game end not read", e);
         }
+    }
+
+    /** True while a light game is played. */
+    static boolean playing(Context ctx) {
+        return playing(ctx, AgvnLightSession.read(ctx));
+    }
+
+    private static boolean playing(Context ctx, Properties p) {
+        return !"1".equals(p.getProperty(AgvnLightSession.ENDED))
+                && alive(ctx, (int) number(p.getProperty(AgvnLightSession.PID)), p.getProperty(AgvnLightSession.PROCESS, ""));
     }
 
     /** The game of session {@code p} in the library, or null when it is not there. */

@@ -2,7 +2,7 @@
 <resources>
     <string name="agvn_nc_luu_version_failed">Hindi nakopya ang mga save ng \"%1$s\" sa bagong bersyon, baka puno na ang storage ng phone. Nasa lumang bersyon pa rin ang lahat ng save.\n\nMagbakante ng espasyo, pindutin ang ⋮ sa lumang bersyon at piliin ang \"I-export ang save\", saka gamitin ang \"I-import ang save\" sa bagong bersyon.</string>
     <string name="agvn_nc_luu_not_moved">Hindi nakopya ang save kaya hindi nailipat ang game sa ibang Wine. Tatakbo pa rin ang game tulad ng dati at walang nawalang save. Magbakante ng espasyo sa phone at subukan ulit.</string>
-    <string name="agvn_nc_luu_moved_kept">Nailipat na ang game sa ibang Wine. May dati itong save doon: pinalitan iyon ng app ng mas bagong save at itinabi ang luma.\n\nPara mabawi ang lumang save: Library → i-tap ang cover ng game → \"Saves\" → \"Ibalik\" → \"Bawiin ang napalitang save\".</string>
+    <string name="agvn_nc_luu_moved_kept">Nailipat na ang game sa ibang Wine. May dati itong save doon: pinalitan iyon ng app ng mas bagong save at itinabi ang luma.\n\nPara mabawi ang lumang save: Library → i-tap ang cover ng game → \"Saves\", saka pindutin ang \"Ibalik\" sa tabi ng \"Itinabi bago lumipat sa ibang Wine\".</string>
     <string name="agvn_nc_luu_restore_title">Ibalik ang save?</string>
     <string name="agvn_nc_luu_restore_ask">Back up: %1$s\nKasalukuyang save: %2$s\n\n%3$s\n\nItatabi muna ng app ang kasalukuyang save bago ito palitan, kaya mababawi mo pa rin ito.</string>
     <string name="agvn_nc_luu_restore_back">Babalik ang save ng game sa nasa back up.</string>
@@ -11,10 +11,9 @@
     <string name="agvn_nc_luu_restore_strangers">\n\nPuwede ring bumalik sa dati noon ang save ng ibang game sa parehong environment.</string>
     <string name="agvn_nc_luu_unsure">Hindi sigurado ang app kung may save ng game na ito sa back up, kaya baka hindi magbago ang save sa game.</string>
     <string name="agvn_nc_luu_unsure_folder">\n\nSa sariling folder nito nagse-save ang game na ito, at wala ang folder na iyon sa back up na ito.</string>
-    <string name="agvn_nc_luu_restore_kept">\n\nItinabi ang napalitang save. Para mabawi ito, pindutin ang \"Ibalik\" at piliin ang \"Bawiin ang napalitang save\".</string>
+    <string name="agvn_nc_luu_restore_kept">\n\nItinabi ang napalitang save: nasa unahan ito ng listahan ng mga back up.</string>
     <string name="agvn_nc_luu_restore_none">Walang save ng game na ito sa back up, kaya walang binago.</string>
     <string name="agvn_nc_luu_same">Kaparehong-kapareho ng kasalukuyang save ang nasa loob nito, kaya walang binago.</string>
-    <string name="agvn_nc_luu_undo">Bawiin ang napalitang save</string>
     <string name="agvn_nc_luu_undo_title">Bawiin ang napalitang save?</string>
     <string name="agvn_nc_luu_undo_ask">Napalitang save, huling na-save: %1$s\nKasalukuyang save: %2$s\n\nBabalik ang save ng game sa dati nito noon. Itatabi muna ng app ang kasalukuyang save bago ito palitan, kaya maibabalik mo pa rin ito.</string>
     <string name="agvn_nc_luu_undo_older">\n\nPaalala: mas bago ang kasalukuyang save kaysa sa napalitang save.</string>
@@ -25,4 +24,22 @@
     <string name="agvn_nc_luu_prefs_left">Paalala: maaaring nasa settings ng Windows ang bahagi ng progress ng game na ito. Hindi iyon nahanap ng app kaya hindi naisama.</string>
     <string name="agvn_nc_luu_copied">Na-back up na ang save (%1$s).</string>
     <string name="agvn_nc_luu_guess">\n\nPaalala: hindi pa alam ng app kung saan nagse-save ang game na ito, kaya kinopya nito ang mga file na maaaring isinulat ng game.</string>
+    <string name="agvn_nc_luu_now">Kasalukuyang save</string>
+    <string name="agvn_nc_luu_last">Huling na-save: %1$s (%2$s)</string>
+    <string name="agvn_nc_luu_held">Nasa back up na.</string>
+    <string name="agvn_nc_luu_not_held">Wala pa sa anumang back up.</string>
+    <string name="agvn_nc_luu_auto_how">Pagkatapos ng bawat laro, kapag nagbago ang save. Itinatabi ng app ang 3 pinakabago.</string>
+    <string name="agvn_nc_luu_auto_unknown">Hindi pa kaya ng app na kusang mag-back up dahil hindi pa nito alam kung saan nagse-save ang game. Pagkatapos maglaro, pindutin ang \"I-back up ngayon\".</string>
+    <string name="agvn_nc_luu_auto_large">Malaki ang save ng game na ito (%1$s), kaya hindi ito kusang bina-back up ng app. Pindutin ang \"I-back up ngayon\" kapag kailangan.</string>
+    <string name="agvn_nc_luu_auto_full">Halos puno na ang storage ng phone, kaya itinigil muna ng app ang kusang pag-back up. Magbakante ng espasyo.</string>
+    <string name="agvn_nc_luu_copies">Mga back up</string>
+    <string name="agvn_nc_luu_kind_auto">Gawa ng app</string>
+    <string name="agvn_nc_luu_kind_own">Gawa mo</string>
+    <string name="agvn_nc_luu_kind_import">Itinabi bago mag-import ng save</string>
+    <string name="agvn_nc_luu_kind_restore">Itinabi bago ibalik ang back up</string>
+    <string name="agvn_nc_luu_kind_wine">Itinabi bago lumipat sa ibang Wine</string>
+    <string name="agvn_nc_luu_shared">Maaaring save ito ng ibang game na pareho ang pangalan.</string>
+    <string name="agvn_nc_luu_other_phone">Para ituloy ang laro sa ibang phone: kopyahin ang pinakabagong .zip sa folder na ito papunta sa phone na iyon, saka pindutin doon ang \"I-import ang save\".</string>
+    <string name="agvn_nc_luu_places">Kung saan nagse-save ang game</string>
+    <string name="agvn_nc_luu_open">Buksan</string>
 </resources>
