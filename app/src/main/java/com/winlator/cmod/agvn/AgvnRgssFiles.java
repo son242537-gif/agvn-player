@@ -42,21 +42,22 @@ final class AgvnRgssFiles {
      * Windows; agvn_ruby19_cvars.rb, which lets a top-level "class << X" use @@ as Ruby 1.9 did; and agvn_fps.rb,
      * which reports the frames the game runs per second (the HUD, "Tự sửa lỗi"). agvn_fast.rb ("Tua nhanh",
      * {@link AgvnFastForward}) comes before every script that wraps Graphics.update, so theirs still run each step.
-     * agvn_screen.rb gives the picture and the mouse of a game that sets its own size the whole screen.
+     * agvn_screen.rb gives the picture and the mouse of a game that sets its own size the whole screen, and
+     * agvn_scaling.rb enlarges the picture the way the player picks while the game runs ({@link AgvnRgssScaling}).
      */
     static final String[] PRELOAD = {"ruby_classic_wrap.rb", "agvn_ruby19.rb", "agvn_ruby19_cvars.rb", "agvn_fast.rb",
-            "agvn_screen.rb", "agvn_env.rb", "mkxp_wrap.rb",
+            "agvn_screen.rb", "agvn_scaling.rb", "agvn_env.rb", "mkxp_wrap.rb",
             "win32_wrap.rb", "agvn_win32.rb", "agvn_win32_screen.rb", "agvn_win32_ini.rb", "agvn_win32_text.rb",
             "agvn_win32_rescue.rb", "agvn_win32_input.rb", "agvn_win32_mouse.rb", "agvn_dl.rb", "agvn_dl_cfunc.rb",
             "agvn_text_files.rb", "agvn_names.rb", "agvn_files.rb", "agvn_bools.rb", "agvn_fps.rb"};
     /**
      * The preload scripts for the mkxp-z with Ruby 1.8.7 or 1.9.3 ({@link AgvnRgssRuby}): Ruby 3 syntax does not load
      * there, so AGVN's are the ones in old/, written in the Ruby both read. mkxp-z's two, agvn_fast.rb,
-     * agvn_screen.rb and agvn_env.rb are shared; what makes Ruby 3 behave like an old Ruby is left out.
+     * agvn_screen.rb, agvn_scaling.rb and agvn_env.rb are shared; what makes Ruby 3 like an old Ruby is left out.
      * scripts/agvn/mkxp-z/old-ruby/test-old-preload.rb has the same list.
      */
     static final String[] PRELOAD_OLD = {"old/agvn_old.rb", "old/agvn_regexp.rb", "agvn_fast.rb", "agvn_screen.rb",
-            "agvn_env.rb", "mkxp_wrap.rb", "win32_wrap.rb",
+            "agvn_scaling.rb", "agvn_env.rb", "mkxp_wrap.rb", "win32_wrap.rb",
             "old/agvn_win32.rb", "old/agvn_win32_screen.rb", "old/agvn_win32_ini.rb", "old/agvn_win32_text.rb",
             "old/agvn_win32_input.rb", "old/agvn_win32_mouse.rb", "old/agvn_dl.rb", "old/agvn_dl_cfunc.rb",
             "old/agvn_text_files.rb", "old/agvn_fps.rb"};
@@ -128,6 +129,7 @@ final class AgvnRgssFiles {
             File soundFont = copyAsset(context, SOUND_FONT, new File(runDir, new File(SOUND_FONT).getName()), true);
             AgvnRgssConfig config = new AgvnRgssConfig(gameDir, new File(SettingsFragment.DEFAULT_WINLATOR_PATH), driveC);
             config.stretch = stretch;
+            config.scaling = new AgvnLightPrefs(context.getFilesDir()).scaling(gameDir.getAbsolutePath());
             if (oldRuby) config.ruby = AgvnRgssRuby.version(config.rgss);
             config.filesLog = new File(runDir, FILES_LOG);
             Files.write(config.filesLog.toPath(), AgvnRgssConfig.filesHeader(gameDir).getBytes(StandardCharsets.UTF_8));

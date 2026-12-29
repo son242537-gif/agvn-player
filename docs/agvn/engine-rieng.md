@@ -54,7 +54,8 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, "Bấm gì ở game này", "Mở cheat" (game
     có cheat của nhóm), hiện phím ảo, độ mờ phím, sửa phím, tốc độ tua (game RPG Maker), HUD, "Gửi nhật ký", "Chạy bằng
     Windows" (nếu có `.exe`), thoát game. Game vẫn chạy phía sau. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có
-    của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Cài đặt của game (tiếng Anh)" (RPG Maker 2000/2003, đợt 5).
+    của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Kiểu phóng to hình" (RPG Maker XP/VX/VX Ace, đợt 3), "Cài đặt
+    của game (tiếng Anh)" (RPG Maker 2000/2003, đợt 5).
   - **Sửa phím** (anh Sơn yêu cầu 03/10/2026: đổi, thêm, xoá phím như JoiPlay; `AgvnLightEditor`). Thanh công cụ giống
     hệt khi sửa phím game Windows:
     - kéo phím để dời; chạm một phím để chọn;
@@ -315,6 +316,22 @@ Anh Sơn chốt ngày 02/10/2026:
   - **Game tự đặt cỡ hình** (`Graphics.resize_screen`, `agvn_screen.rb`, 29/12/2026): mkxp-z tính lại khung hình và
     tỉ lệ chuột theo cỡ mới. Cửa sổ trên điện thoại không đổi cỡ theo game, nên trước đó khung hình vẫn theo 544x416:
     hình hẹp và chạm lệch chỗ, trừ khi mở app lúc máy đang đứng rồi mới xoay ngang.
+  - **Kiểu phóng to hình** (menu của nút Quay lại, `AgvnRgssScaling`, `agvn_scaling.rb`, 29/12/2026): mỗi game chọn một
+    kiểu, hình đổi ngay lúc đang chơi và giữ cho các lần sau. Chưa chọn thì vẫn là Mềm như trước; app không tự đổi.
+    Các bộ lọc có sẵn trong cả ba `libmkxp-z*.so`, và mkxp-z biên dịch chúng mỗi lần mở game, nên không phải dựng lại
+    thư viện. Các bộ chạy khác chưa có ô chọn này.
+
+    | Kiểu | `smoothScaling` | Số điểm của hình gốc đọc cho một điểm trên màn | Độ nét đo được |
+    |---|---|---|---|
+    | Mềm (mặc định) | 1, bilinear | 4 | 6,1 |
+    | Nét | 2, bicubic | 16 | 6,6 |
+    | Nét hơn | 3, Lanczos | 36 | 6,8 |
+    | Viền trơn | 4, xBRZ | 14 đến 30 | 9,8 |
+    | Ô vuông | 0, nearest | 1 | 10,6 |
+
+    - Độ nét là chênh lệch độ sáng giữa hai điểm cạnh nhau (RMS), đo trên PC bằng chính các shader trong
+      `libmkxp-z.so`: một cảnh có chữ và hình vẽ, 544x416 phóng lên 1412x1079. Cùng cảnh đó vẽ thẳng ở cỡ lớn là 10,7.
+    - Đọc càng nhiều điểm càng tốn GPU. Thời gian mỗi khung trên điện thoại chưa đo.
   - **Script hỏi thư mục của Windows** (`ENV['APPDATA']`, `ENV['CommonProgramFiles']`…, `agvn_env.rb`, 29/12/2026):
     app cho sẵn các biến đó, trỏ vào ổ C Wine của game, đúng chỗ khi "Chạy bằng Windows". Trước đó các biến này
     trống, và một game XP dừng ngay lúc mở vì script âm thanh ghép chúng với tên thư mục (POCO, 16/12/2026).
@@ -377,6 +394,12 @@ Anh Sơn chốt ngày 02/10/2026:
       - giữ ▲ bằng một ngón, chạm vào hình bằng ngón khác: cả hai đều ăn; ✎ sửa phím: kéo phím không động tới game.
   14. Game XP có script âm thanh "Audio Extra", bản chưa vá: không còn dừng ở `Audio Extra (fixed) line 919` lúc mở.
       `tim-tep.txt` trong nhật ký có `Win32API giả: …!RGSSGetPathWithRTP`.
+  15. "Kiểu phóng to hình", ở một game VX Ace, HUD đang bật:
+      - nút Quay lại → "Kiểu phóng to hình" → chọn lần lượt năm kiểu: hình đổi ngay, game chạy tiếp, chữ rõ dần từ Mềm
+        đến Nét hơn; ghi FPS và mức GPU của từng kiểu;
+      - ở mỗi kiểu, mở menu game, một hộp thoại và một cảnh có màu phủ (đêm, chớp sáng): chữ và hình không vỡ, không
+        lệch, nhất là kiểu Viền trơn;
+      - thoát, mở lại: game giữ kiểu đã chọn, game khác vẫn là Mềm.
 
 ## Đợt 4: Godot 4
 

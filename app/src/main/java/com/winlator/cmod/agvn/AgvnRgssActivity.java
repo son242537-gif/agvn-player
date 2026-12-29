@@ -10,6 +10,7 @@ import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 
+import com.winlator.cmod.R;
 import com.winlator.cmod.agvn.sdl.SDLActivity;
 import com.winlator.cmod.agvn.sdl.SDLSurface;
 import com.winlator.cmod.core.FileUtils;
@@ -44,6 +45,8 @@ public class AgvnRgssActivity extends SDLActivity {
     private File fpsFile;
     /** There while "Tua nhanh" is on, as many bytes long as the speed: agvn_fast.rb looks at it. */
     private File fastFile;
+    /** The way to enlarge the picture that was picked since the game started: agvn_scaling.rb looks at it. */
+    private File scalingFile;
     private AgvnLightTools tools;
     private boolean failed;
 
@@ -70,6 +73,8 @@ public class AgvnRgssActivity extends SDLActivity {
         fpsFile.delete();
         fastFile = new File(runDir, "fast");
         fastFile.delete();
+        scalingFile = new File(runDir, "scaling");
+        scalingFile.delete();
         oldRuby = getIntent().getBooleanExtra(EXTRA_OLD_RUBY, false);
         if (dir != null) config = AgvnRgssFiles.prepare(this, new File(dir), driveC != null ? new File(driveC) : null, runDir,
                 getIntent().getBooleanExtra(EXTRA_FRAME_SKIP, false),
@@ -85,6 +90,7 @@ public class AgvnRgssActivity extends SDLActivity {
         nativeSetenv("AGVN_MKXPZ_ERROR_FILE", errorFile.getPath());
         nativeSetenv("AGVN_RGSS_FPS_FILE", fpsFile.getPath());
         nativeSetenv("AGVN_RGSS_FAST_FILE", fastFile.getPath()); // agvn_fast.rb
+        nativeSetenv(AgvnRgssScaling.ENV, scalingFile.getPath()); // agvn_scaling.rb
         nativeSetenv("AGVN_RGSS_FILES_LOG", config.filesLog.getPath()); // agvn_files.rb
         if (driveC != null) nativeSetenv("AGVN_RGSS_DRIVE_C", driveC); // agvn_env.rb
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_RGSS, config.gameDir); // "Tự sửa lỗi" reads how it ends
@@ -151,6 +157,16 @@ public class AgvnRgssActivity extends SDLActivity {
         public void openGameMenu() {
             onNativeKeyDown(KeyEvent.KEYCODE_X); // RGSS's B button: opens the menu, or cancels
             mLayout.postDelayed(() -> onNativeKeyUp(KeyEvent.KEYCODE_X), 100); // held for a few frames, so RGSS sees it
+        }
+
+        @Override
+        public int settingsLabel() {
+            return R.string.agvn_nc_scaling_title;
+        }
+
+        @Override
+        public void openSettings() {
+            AgvnRgssScaling.choose(AgvnRgssActivity.this, tools.prefs, tools.game, scalingFile);
         }
 
         @Override

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AGVN Player (agvn.io): the "Chạy nhẹ" engines' new texts: why a game stopped before its first screen, why one goes to Windows, text and voice; a game larger than its screen. -->
+<!-- AGVN Player (agvn.io): the "Chạy nhẹ" engines' new texts: why a game stopped before its first screen, why one goes to Windows, text and voice; a game larger than its screen; how a picture is enlarged. -->
 <resources>
     <string name="agvn_nc_light_fail_storage">Bộ nhớ máy đã đầy nên game không ghi được tệp. Hãy xóa bớt tệp rồi mở lại game.</string>
     <string name="agvn_nc_light_fail_memory">Máy hết RAM khi đang mở game. Hãy đóng bớt app khác rồi mở lại game.</string>
@@ -45,6 +45,12 @@
     <string name="agvn_nc_reading_busy">Game đang bận. Hãy đợi một lát rồi thử lại.</string>
     <string name="agvn_nc_frame_preview">Độ phân giải: %1$s (đủ lớn để thấy trọn khung game)</string>
     <string name="agvn_nc_frame_detail">Khung game %1$s lớn hơn màn hình %2$s nên bị cắt mất một phần. Từ lần mở sau, app cho game màn hình %3$s để thấy trọn khung.\nMuốn đổi sau này: Thư viện → giữ vào game → \"Cấu hình\" → \"Hình ảnh\" → \"Độ phân giải\".</string>
+    <string name="agvn_nc_scaling_title">Kiểu phóng to hình</string>
+    <string name="agvn_nc_scaling_soft">Mềm (mặc định)\nNhẹ máy nhất, hình hơi mờ.</string>
+    <string name="agvn_nc_scaling_sharp">Nét\nRõ hơn kiểu Mềm, nặng máy hơn một chút.</string>
+    <string name="agvn_nc_scaling_sharper">Nét hơn\nRõ thêm một chút nữa, nặng máy hơn. Game chậm đi thì chọn lại Mềm.</string>
+    <string name="agvn_nc_scaling_outlines">Viền trơn\nHợp hình vẽ từng điểm ảnh: nét vẽ liền, không răng cưa. Nặng máy hơn.</string>
+    <string name="agvn_nc_scaling_squares">Ô vuông\nThấy rõ từng điểm ảnh của hình gốc. Nhẹ máy.</string>
     <string name="agvn_nc_easyrpg_settings">Cài đặt của game (tiếng Anh)</string>
     <string name="agvn_nc_easyrpg_settings_hint">Muốn giữ thay đổi, hãy chọn &lt;Save Settings&gt; trước khi đóng.</string>
 </resources>

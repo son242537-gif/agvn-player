@@ -6,9 +6,10 @@ import java.util.Properties;
 
 /**
  * The "Chạy nhẹ" toolkit's settings, in files/agvn-light.properties: keys hidden per game, the keys' opacity, the
- * HUD, each game's own key set and the key profile it was made from, its speed of "Tua nhanh", and the profile picked
- * for each game when it last ran ({@link AgvnLightPick}). A file rather than SharedPreferences, because the Ren'Py and RPG Maker games run
- * in processes of their own and SharedPreferences keeps each process's first read. Pure Java.
+ * HUD, each game's own key set and the key profile it was made from, its speed of "Tua nhanh", how its picture is
+ * enlarged, and the profile picked for each game when it last ran ({@link AgvnLightPick}). A file rather than
+ * SharedPreferences, because the Ren'Py and RPG Maker games run in processes of their own and SharedPreferences keeps
+ * each process's first read. Pure Java.
  */
 final class AgvnLightPrefs {
     /** As the Windows controls start (InputControlsView.DEFAULT_OVERLAY_OPACITY). */
@@ -61,6 +62,16 @@ final class AgvnLightPrefs {
 
     void setFastSpeed(String game, int speed) {
         props.setProperty("fastSpeed." + game, String.valueOf(speed));
+        save();
+    }
+
+    /** How mkxp-z enlarges this game's picture ({@link AgvnRgssScaling}). */
+    int scaling(String game) {
+        return AgvnRgssScaling.of(props.getProperty("scaling." + game));
+    }
+
+    void setScaling(String game, int mode) {
+        props.setProperty("scaling." + game, String.valueOf(mode));
         save();
     }
 

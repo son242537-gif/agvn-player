@@ -1,15 +1,16 @@
 # -*- coding: utf-8 -*-
 # AGVN Player (agvn.io) - MIT License (see LICENSE).
 # Checks the scripts mkxp-z loads before a game on Ruby 1.8.7 and 1.9.3 (app/src/main/assets/agvn/mkxp-z/old, with
-# mkxp-z's own win32_wrap.rb and mkxp_wrap.rb and the shared agvn_fast.rb, agvn_screen.rb and agvn_env.rb), in the
-# order AgvnRgssFiles gives them.
+# mkxp-z's own win32_wrap.rb and mkxp_wrap.rb and the shared agvn_fast.rb, agvn_screen.rb, agvn_scaling.rb and
+# agvn_env.rb), in the order AgvnRgssFiles gives them.
 # Run by build-old-ruby.sh with the Android build of each Ruby under qemu; by hand with any Ruby 1.8.7 or 1.9.3:
 #   build/agvn-mkxp-z/ruby-host-1.8/miniruby scripts/agvn/mkxp-z/old-ruby/test-old-preload.rb
 # Win32API here is mkxp-z's on a phone (MiniFFI): no DLL loads. Graphics, Input and System answer as mkxp-z on a
 # 2400x1080 phone with a 544x416 game. Written for Ruby 1.8: no syntax newer than that.
 HERE = File.dirname(File.expand_path(__FILE__))
 ASSETS = File.expand_path('../../../../app/src/main/assets/agvn/mkxp-z', HERE)
-ORDER = %w[old/agvn_old.rb old/agvn_regexp.rb agvn_fast.rb agvn_screen.rb agvn_env.rb mkxp_wrap.rb win32_wrap.rb
+ORDER = %w[old/agvn_old.rb old/agvn_regexp.rb agvn_fast.rb agvn_screen.rb agvn_scaling.rb agvn_env.rb
+           mkxp_wrap.rb win32_wrap.rb
            old/agvn_win32.rb old/agvn_win32_screen.rb old/agvn_win32_ini.rb old/agvn_win32_text.rb
            old/agvn_win32_input.rb old/agvn_win32_mouse.rb old/agvn_dl.rb old/agvn_dl_cfunc.rb old/agvn_text_files.rb
            old/agvn_fps.rb]
@@ -20,6 +21,7 @@ at_exit { (Dir.entries(TMP) - %w[. ..]).each { |f| File.delete(File.join(TMP, f)
 ENV['AGVN_RGSS_FILES_LOG'] = File.join(TMP, 'tim-tep.txt')
 ENV['AGVN_RGSS_FPS_FILE'] = File.join(TMP, 'fps.txt')
 ENV['AGVN_RGSS_FAST_FILE'] = File.join(TMP, 'fast')
+ENV['AGVN_RGSS_SCALING_FILE'] = File.join(TMP, 'scaling')
 %w[APPDATA USERNAME COMPUTERNAME].each { |name| ENV.delete(name) } # a phone has none of Windows' variables
 $failures = 0
 $stdout.sync = true
@@ -39,7 +41,7 @@ end
 
 module Graphics
   class << self
-    attr_accessor :frame_count, :drawn, :show_cursor, :box
+    attr_accessor :frame_count, :drawn, :show_cursor, :box, :smooth_scaling
     def update; @drawn = (@drawn || 0) + 1; @frame_count += 1; end
     def width; 544; end
     def height; 416; end
@@ -219,6 +221,9 @@ drawn, counted = Graphics.drawn, Graphics.frame_count
 30.times { Graphics.update }
 check 'fast-forward draws one frame in three, and counts each',
       [Graphics.drawn - drawn, Graphics.frame_count - counted], [10, 30]
+spit('scaling', "\0" * 4) # one byte more than the number of the way to enlarge the picture
+AgvnScaling::EVERY.times { Graphics.update }
+check 'the way picked to enlarge the picture shows', Graphics.smooth_scaling, 3
 
 puts($failures == 0 ? "test-old-preload: ok on Ruby #{THIS_RUBY}" : "test-old-preload: #{$failures} failed")
 exit($failures == 0 ? 0 : 1)

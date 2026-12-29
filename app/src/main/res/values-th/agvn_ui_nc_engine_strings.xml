@@ -45,6 +45,12 @@
     <string name="agvn_nc_reading_busy">เกมกำลังทำงานอยู่ รอสักครู่แล้วลองใหม่</string>
     <string name="agvn_nc_frame_preview">ความละเอียด: %1$s (ใหญ่พอให้เห็นเกมได้ครบทั้งกรอบ)</string>
     <string name="agvn_nc_frame_detail">กรอบเกม %1$s ใหญ่กว่าหน้าจอ %2$s จึงถูกตัดไปบางส่วน ตั้งแต่การเปิดครั้งถัดไป แอปจะให้เกมใช้หน้าจอ %3$s เพื่อให้เห็นครบทั้งกรอบ\nถ้าจะเปลี่ยนภายหลัง: คลัง → กดค้างที่เกม → \"การตั้งค่า\" → \"ภาพ\" → \"ความละเอียด\"</string>
+    <string name="agvn_nc_scaling_title">วิธีขยายภาพ</string>
+    <string name="agvn_nc_scaling_soft">นุ่ม (ค่าเริ่มต้น)\nเบาเครื่องที่สุด ภาพเบลอเล็กน้อย</string>
+    <string name="agvn_nc_scaling_sharp">คม\nชัดกว่าแบบนุ่ม หนักเครื่องขึ้นเล็กน้อย</string>
+    <string name="agvn_nc_scaling_sharper">คมกว่า\nชัดขึ้นอีกเล็กน้อย หนักเครื่องกว่า ถ้าเกมช้าลงให้กลับไปใช้แบบนุ่ม</string>
+    <string name="agvn_nc_scaling_outlines">เส้นเรียบ\nเหมาะกับภาพแบบพิกเซล เส้นสะอาดไม่เป็นรอยหยัก หนักเครื่องกว่า</string>
+    <string name="agvn_nc_scaling_squares">สี่เหลี่ยม\nเห็นทุกพิกเซลของภาพต้นฉบับชัดเจน เบาเครื่อง</string>
     <string name="agvn_nc_easyrpg_settings">การตั้งค่าของเกม (ภาษาอังกฤษ)</string>
     <string name="agvn_nc_easyrpg_settings_hint">ถ้าต้องการเก็บการเปลี่ยนแปลง ให้เลือก &lt;Save Settings&gt; ก่อนปิด</string>
 </resources>

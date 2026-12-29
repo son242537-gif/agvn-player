@@ -45,6 +45,12 @@
     <string name="agvn_nc_reading_busy">Game sedang sibuk. Tunggu sebentar, lalu coba lagi.</string>
     <string name="agvn_nc_frame_preview">Resolusi: %1$s (cukup besar untuk menampilkan seluruh game)</string>
     <string name="agvn_nc_frame_detail">Bingkai game %1$s lebih besar dari layar %2$s sehingga sebagian terpotong. Mulai pembukaan berikutnya, aplikasi memberi game layar %3$s agar terlihat seluruhnya.\nUntuk mengubahnya nanti: Pustaka → tahan game → \"Konfigurasi\" → \"Gambar\" → \"Resolusi\".</string>
+    <string name="agvn_nc_scaling_title">Cara memperbesar gambar</string>
+    <string name="agvn_nc_scaling_soft">Lembut (bawaan)\nPaling ringan untuk ponsel, gambar agak buram.</string>
+    <string name="agvn_nc_scaling_sharp">Tajam\nLebih jelas dari Lembut, sedikit lebih berat untuk ponsel.</string>
+    <string name="agvn_nc_scaling_sharper">Lebih tajam\nSedikit lebih jelas lagi, lebih berat untuk ponsel. Jika game melambat, kembali ke Lembut.</string>
+    <string name="agvn_nc_scaling_outlines">Garis halus\nCocok untuk gambar piksel: garis bersih tanpa tepi bergerigi. Lebih berat untuk ponsel.</string>
+    <string name="agvn_nc_scaling_squares">Kotak\nSetiap piksel gambar asli terlihat jelas. Ringan untuk ponsel.</string>
     <string name="agvn_nc_easyrpg_settings">Pengaturan game (bahasa Inggris)</string>
     <string name="agvn_nc_easyrpg_settings_hint">Agar perubahan tersimpan, pilih &lt;Save Settings&gt; sebelum menutup.</string>
 </resources>
