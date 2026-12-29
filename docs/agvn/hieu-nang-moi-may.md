@@ -104,6 +104,39 @@ giữ nguyên. Việc còn lại lúc đó:
   `ContentsManager`. Lúc mở game, `AgvnDxvkPick.forLaunch` phải đổi về 2.3.1 khi driver thiếu `VK_KHR_maintenance5`, cũng
   như nó đang đổi về 1.10.3 khi Vulkan dưới 1.3.
 
+#### DXVK-Sarek cho máy Mali: cách sửa tải thêm, chờ đăng gói
+
+DXVK 1.10.3 (máy Mali, và máy có Vulkan dưới 1.3) không có bản mới nào từ 2022. DXVK-Sarek
+(`github.com/pythonlover02/DXVK-Sarek`, giấy phép zlib, bản 1.15.0 ngày 13/12/2026) làm tiếp dòng này. Theo ghi chú phát
+hành và mã nguồn của nó, so với 1.10.3:
+
+- **Bộ nhớ (1.13, 1.14):** không xin sẵn khối cố định 128 MB nữa mà dùng cách chia bộ nhớ của DXVK 2.x. Tác giả ghi là hết
+  tăng RAM dần khi chơi lâu.
+- **Mali (1.10.7, 1.12):** chỉ khai những tính năng shader mà driver có, và sửa một lỗi đen màn riêng của Mali.
+- Vẫn chỉ cần Vulkan 1.1, và vẫn chép texture bằng lệnh cũ, nên hai bộ giải BCn của app vẫn dùng được với nó.
+- Tác giả không nhận báo lỗi từ máy Mali. AGVN **chưa đo trên máy Mali nào**.
+
+Trong app, đây là cách sửa `dxvk-sarek` (`AgvnSarek`, `AgvnParts.SAREK`) cho game Windows đang mở bằng DXVK 1.10.3, khi máy
+hết RAM, driver không cấp bộ nhớ đồ họa, driver lỗi lúc vẽ, hoặc người chơi báo đen màn. Không game nào tự đổi sang. Chưa
+tải hay chưa cài được thì game chạy 1.10.3 như cũ và app không hỏi lại ở mỗi lần mở.
+
+**Nút này còn ẩn vì gói chưa đăng.** App từng gói sẵn bản 1.11.1 và phải bỏ, vì Windows Defender báo nhầm. Để mở nút:
+
+1. `python scripts/agvn/dxvk/make-dxvk-part.py sarek`: tải bản chính thức (10 MB), so SHA-256 với `pins.txt`
+   (`dxvk_sarek_tar_sha256`, là số GitHub ghi cho tệp đó; tệp chưa được tải về để so), ra
+   `app/agvn-downloads/dxvk-sarek-1.15.0.wcp`, rồi in dung lượng và SHA-256 của gói.
+2. Quét gói, rồi giải nén nó ra một thư mục trống và quét cả thư mục đó:
+   `& "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File <đường dẫn>`. Có báo thì **không đăng**.
+3. `gh release upload thanh-phan-1 app\agvn-downloads\dxvk-sarek-1.15.0.wcp --repo son242537-gif/agvn-player`
+4. Ghi dung lượng và SHA-256 của gói vào `AgvnParts.SAREK`. Test `AgvnSarekTest` so hai số đó với gói vừa làm.
+
+Đo trên một máy Mali trước khi nghĩ tới việc đặt sẵn cho game mới thêm: cùng một game Unity 64-bit, cùng một cảnh, chơi một
+giờ với 1.10.3 rồi một giờ với Sarek, mỗi 10 phút ghi RAM của game (`ram.txt` trong "Gửi nhật ký") và FPS; làm thêm một game
+Unreal và một game DirectX 9, nhìn màu và nhấp nháy. README của Sarek khuyên `DXVK_FRAME_RATE_PACING=sliced` khi chạy qua
+Box64 hay FEX: thử sau cùng, một mình nó. Sarek hơn rõ về RAM mà không game nào hỏng thì mới đặt sẵn.
+
+- **Test:** `AgvnSarekTest`, `tools/agvn/tests/test_dxvk_part.py`.
+
 ### OpenGL cho game Godot (`AgvnGlDriver.forGodot`)
 
 Game Godot 4 dùng "Compatibility" và Godot 3 dùng GLES3 đều đòi OpenGL 3.3. Nếu không có, game dừng với hộp

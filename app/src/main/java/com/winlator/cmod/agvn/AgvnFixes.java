@@ -39,7 +39,7 @@ final class AgvnFixes {
             AgvnExe64.FIX, AgvnExeMain.FIX, AgvnDllProxy.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
             AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX, AgvnMemoryType.FIX_OPAQUE,
-            AgvnMemoryType.FIX_AHB);
+            AgvnMemoryType.FIX_AHB, AgvnSarek.ID);
     /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
     private static final List<String> TO_LIGHT = Arrays.asList(
             "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);
@@ -207,6 +207,8 @@ final class AgvnFixes {
                 String to = dxvk(s) && s.container.getWineVersion().contains("arm64ec") ? AgvnFixEdits.arm64ecDxvk(dxvkVersion(s)) : null;
                 return to == null ? null : fix(a, id, R.string.agvn_fix_dxvk_arm64ec, to);
             }
+            case AgvnSarek.ID: // DXVK 1.10.3's own line, kept up by others: a part to download
+                return AgvnSarek.make(a, s);
             case "driver-other": {
                 String to = turnip(a, s) ? SYSTEM : DefaultVersion.WRAPPER_ADRENO;
                 if (!DriverSafety.isUsable(a, to)) return null;

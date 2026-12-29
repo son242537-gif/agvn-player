@@ -12,4 +12,6 @@
     <string name="agvn_nc_ram_limit_message">Game butuh sekitar %1$d MB RAM, tetapi ponsel ini hanya mengizinkan aplikasi memakai sekitar %2$d MB lagi, walau RAM ponsel masih kosong. Aplikasi tidak bisa menaikkan batas ini, dan menutup aplikasi lain juga tidak membantu.\n\nJika tetap main, game bisa lambat atau tertutup di tengah jalan. Sering-seringlah menyimpan game, atau turunkan \"Grafis\" game agar RAM yang dibutuhkan lebih sedikit.</string>
     <string name="agvn_nc_memory_type">Ganti jenis memori grafis (pilihan %1$d)</string>
     <string name="agvn_nc_bcn_cpu">Ubah cara dekompres gambar (bisa menghemat RAM, game dimuat lebih lama)</string>
+    <string name="agvn_nc_dxvk_sarek">Ganti ke %1$s (unduh satu kali, %2$s)</string>
+    <string name="agvn_nc_dxvk_sarek_failed">Bagian yang diunduh belum bisa dipasang. Game tetap berjalan seperti sebelumnya.</string>
 </resources>

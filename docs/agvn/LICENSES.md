@@ -48,7 +48,7 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     - `387e33c4` (24/12/2026): cò L2/R2 của tay cầm gửi bằng phím (`ExternalController`), bộ đệm của `FakeInputWriter`.
     - `88d28ea` (13/12/2026): xin giữ chuột ngoài lại khi máy từ chối lần đầu (`AgvnMouseHold`, cả tệp theo GPL 3).
   - proot: GPL 2.
-  - DXVK, D8VK, dxwrapper: zlib.
+  - DXVK, D8VK, dxwrapper: zlib. DXVK-Sarek (phần tải thêm, `github.com/pythonlover02/DXVK-Sarek`): zlib.
   - Box64, FEX, Mesa, cnc-ddraw: MIT.
   - libadrenotools và liblinkernsbypass: BSD-2-Clause. Bản vá cho Android 17 (trong `app/src/main/cpp/agvn/adrenotools.cmake`)
     là của Henrik Rydgård: https://github.com/bylaws/liblinkernsbypass/pull/6 (commit `6b345182`) và

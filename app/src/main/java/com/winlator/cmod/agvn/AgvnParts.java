@@ -49,6 +49,11 @@ final class AgvnParts {
         String url() {
             return AgvnUpdateInfo.RELEASES + "download/" + TAG + "/" + file;
         }
+
+        /** False for a part {@link #TAG} does not hold yet (no size here): nothing may offer it. */
+        boolean published() {
+            return size > 0;
+        }
     }
 
     /** Sizes and SHA-256 as scripts/agvn/pins.txt pins them for the build (proton10_wcp_sha256, wine_mono_sha256). */
@@ -64,7 +69,12 @@ final class AgvnParts {
      */
     static final Part MONO = new Part("Wine Mono " + AgvnWineMono.VERSION, AgvnWineMono.ASSET, 43_896_120L,
             "32eff652b96390f04fb52ee695fc3a6d197b1bb616ed2df7e25119fe5700c950", true);
-    static final Part[] ALL = {PROTON10, PROTON11, MONO};
+    /**
+     * Never bundled, and not published yet: scripts/agvn/dxvk/make-dxvk-part.py makes it and prints the two values
+     * missing here, to be written once {@link #TAG} holds the file (docs/agvn/hieu-nang-moi-may.md).
+     */
+    static final Part SAREK = new Part("DXVK Sarek 1.15", "agvn/dxvk-sarek-1.15.0.wcp", 0, "", false);
+    static final Part[] ALL = {PROTON10, PROTON11, MONO, SAREK};
     /** A download not gone on with for this long gives its room back. */
     static final long STALE_MS = 7L * 24 * 60 * 60 * 1000;
 

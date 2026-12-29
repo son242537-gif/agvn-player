@@ -68,6 +68,7 @@ final class AgvnFixApply {
             case "dxvk-other":
             case "dxvk-old":
             case "dxvk-arm64ec":
+            case AgvnSarek.ID: // the start from the library downloads and installs it first (AgvnSarek.prepare)
                 s.putExtra("dxwrapperConfig", AgvnFixEdits.withConfigValue(AgvnFixes.dxvkConfig(s), "version", fix.to, ','));
                 break;
             case "driver-other":
