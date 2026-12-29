@@ -97,7 +97,10 @@ final class AgvnSaveLocations {
             case "KIRIKIRI":
             case "SIGLUS": folder(out, gameDir, "savedata"); break;
             case "RPGMAKER": out.add(new Location(gameDir, "game", RPGMAKER_SAVES)); break;
-            case "NSCRIPTER": out.add(new Location(gameDir, "game", NSCRIPTER_SAVES)); break;
+            case "NSCRIPTER":
+                out.add(new Location(gameDir, "game", NSCRIPTER_SAVES));
+                folder(out, gameDir, AgvnOnsGame.SAVES); // of "Chạy nhẹ"
+                break;
             default: break;
         }
         return out;

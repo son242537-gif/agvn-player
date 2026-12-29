@@ -50,7 +50,8 @@ public final class AgvnRunModeDialog {
             };
             // a Ren'Py 6 or 7 game back to Windows: its "Chạy nhẹ" saves do not go with it (AgvnRenpy7)
             int apart = which == 1 && AgvnRenpyPy2.canTry(AgvnEngineLogs.gameDir(shortcut)) ? R.string.agvn_runner_renpy7_saves
-                    : AgvnRunMode.savesApart(which == 1 ? shortcut.getExtra(AgvnHtmlGame.EXTRA_INDEX) : light.index)
+                    : AgvnRunMode.savesApart(which == 1 ? shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER) : light.runner,
+                            which == 1 ? shortcut.getExtra(AgvnHtmlGame.EXTRA_INDEX) : light.index)
                     ? R.string.agvn_nc_saves_apart : 0;
             if (apart != 0) savesStay(activity, apart, which == 1, change);
             else change.run();
@@ -71,7 +72,8 @@ public final class AgvnRunModeDialog {
         boolean renpy7 = activity instanceof AgvnRenpyActivity && ((AgvnRenpyActivity) activity).keepsOwnSaves();
         String text = activity.getString(R.string.agvn_runner_confirm_windows);
         if (renpy7) text = activity.getString(R.string.agvn_runner_renpy7_saves) + "\n\n" + text;
-        if (AgvnRunMode.savesApart(activity.getIntent().getStringExtra(AgvnHtmlActivity.EXTRA_INDEX_PATH)))
+        if (AgvnRunMode.savesApart(activity instanceof AgvnOnsActivity ? AgvnHtmlGame.RUNNER_ONS : null,
+                activity.getIntent().getStringExtra(AgvnHtmlActivity.EXTRA_INDEX_PATH)))
             text = activity.getString(R.string.agvn_nc_saves_apart) + "\n\n" + text;
         new AlertDialog.Builder(activity)
                 .setMessage(text)

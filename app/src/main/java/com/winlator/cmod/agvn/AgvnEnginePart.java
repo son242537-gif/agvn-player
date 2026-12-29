@@ -15,18 +15,19 @@ import java.io.IOException;
 import java.io.InputStream;
 
 /**
- * An engine that runs in the light web runner ({@link AgvnHtmlActivity}) on a page of the app's own: a zip the app
- * downloads ({@link AgvnParts}) as the first game that needs it starts, once the player says yes, and unpacks into a
- * folder of the app's files. The page asks for its files at an address of the app's ({@link #serve}). Ruffle for Flash
- * ({@link AgvnRuffle}), wolf-web for WOLF RPG ({@link AgvnWolfWeb}).
+ * An engine of "Chạy nhẹ" that is not in the APK: a zip the app downloads ({@link AgvnParts}) as the first game that
+ * needs it starts, once the player says yes, and unpacks into a folder of the app's files. Ruffle for Flash
+ * ({@link AgvnRuffle}) and wolf-web for WOLF RPG ({@link AgvnWolfWeb}) run in the web runner ({@link AgvnHtmlActivity}) on
+ * a page of the app's own, which asks for their files at an address of the app's ({@link #serve}); OnscripterYuri for
+ * NScripter ({@link AgvnOnsGame}) is a library.
  */
-final class AgvnWebPart {
+final class AgvnEnginePart {
     final AgvnParts.Part part;
     private final String folder;
     /** Bytes of its files, with some room. */
     private final long unpackedBytes;
 
-    AgvnWebPart(AgvnParts.Part part, String folder, long unpackedBytes) {
+    AgvnEnginePart(AgvnParts.Part part, String folder, long unpackedBytes) {
         this.part = part;
         this.folder = folder;
         this.unpackedBytes = unpackedBytes;

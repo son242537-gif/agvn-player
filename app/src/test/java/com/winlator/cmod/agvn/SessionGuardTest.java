@@ -71,7 +71,7 @@ public class SessionGuardTest {
     @Test
     public void aLightGameIsNotAskedForWinesRam() {
         // no engine is held under the one figure taken on a phone (Ren'Py, 906 MB) before it has one of its own
-        for (String runner : new String[]{"html", "renpy", "godot", "krkr2", "rgss", "easyrpg"}) {
+        for (String runner : new String[]{"html", "renpy", "godot", "krkr2", "rgss", "easyrpg", "onscripter"}) {
             assertEquals(runner, 1024, RamGuard.getRequiredRamMb(runner, 0));
             assertEquals(runner, false, RamGuard.needsCleanup(1100, RamGuard.getRequiredRamMb(runner, 0)));
         }

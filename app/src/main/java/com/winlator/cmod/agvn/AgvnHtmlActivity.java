@@ -88,7 +88,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         }
         root = index.getParentFile();
         boolean flash = AgvnFlashGame.isMovie(index), wolf = AgvnWolfGame.isExe(index);
-        AgvnWebPart engine = flash ? AgvnRuffle.WEB : wolf ? AgvnWolfWeb.WEB : null;
+        AgvnEnginePart engine = flash ? AgvnRuffle.WEB : wolf ? AgvnWolfWeb.WEB : null;
         if (engine != null && !engine.unpacked(this)) { // comes back here once it is there
             engine.bring(this);
             return;

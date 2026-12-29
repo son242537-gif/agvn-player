@@ -970,6 +970,22 @@ game đã hiện câu thoại đầu tiên, nên game không nói được câu 
   4. "Xoay dọc" cùng khung đọc: khung nằm ngay dưới hình game. Xoay lại màn ngang: khung về phía trên.
   5. Tắt bằng "✕", đóng rồi mở lại game: khung vẫn tắt. Bật lại, đóng, mở: khung có từ câu đầu tiên.
 
+## NScripter bằng OnscripterYuri (29/12/2026, đang tắt)
+
+Game NScripter có thể chạy ở "Chạy nhẹ" bằng OnscripterYuri 0.7.7beta (GPL 2 hoặc mới hơn), trong tiến trình riêng `:onscripter`, cùng bộ lớp
+SDL với EasyRPG Player. Windows vẫn là cách chạy mặc định; người chơi tự đổi ở "Cách chạy". Engine là thành phần tải khi cần;
+`AgvnOnsGame.PART` còn dung lượng 0 thì không gì đổi. Cách dựng: `scripts/agvn/onscripter/README.md`. Các bước bật:
+[`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md). Tới ngày viết, nhóm chưa gặp game NScripter nào.
+
+- **Nhận game** (`AgvnOnsGame`): engine NScripter và có một tệp kịch bản mà OnscripterYuri đọc được (`0.txt`, `nscript.dat`, `nscr_sec.dat`,
+  `onscript.nt2`...).
+- **Bảng mã:** app đọc kịch bản để biết chữ là tiếng Nhật (Shift-JIS), tiếng Trung (GBK) hay UTF-8 rồi báo cho engine. Game có tệp `ons_args`
+  ghi sẵn thì theo tệp đó. Game không kèm `default.ttf` thì dùng phông của app.
+- **Phím:** engine trên Android không nghe chuột, nên nút chuột phải là Esc (menu của game), lăn là xem lại chữ. Chạm ba ngón cũng là chuột phải.
+- **Save:** ở `agvn-chay-nhe` trong thư mục game, có trong "Xuất save". Tách với save của Windows vì trùng tên tệp.
+- **Giới hạn:** bản dịch làm bằng cách sửa exe thì engine không thấy chữ dịch; không có phim, không có nhạc MIDI.
+- **Chưa có thư viện thật nên chưa chạy lần nào.** Trên máy tính đã thử: nhận game, bảng mã, dòng lệnh, bước ghép thư viện với mã giả.
+
 ## WOLF RPG bằng wolf-web (29/12/2026, đang tắt)
 
 Game WOLF RPG Editor 2.x và 3.x có thể chạy ở "Chạy nhẹ" bằng wolf-web 0.9.5 (MPL 2.0), một engine viết lại bằng WebAssembly, trong

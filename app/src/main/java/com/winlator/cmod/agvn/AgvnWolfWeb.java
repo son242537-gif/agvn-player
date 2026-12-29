@@ -9,7 +9,7 @@ import java.io.IOException;
 
 /**
  * wolf-web 0.9.5 (MPL 2.0, https://github.com/retrom-project/wolf-web), WOLF RPG Editor's games in WebAssembly, for
- * {@link AgvnWolfGame} ({@link AgvnWebPart}). The zip is the project's own archive packed anew, with its source and
+ * {@link AgvnWolfGame} ({@link AgvnEnginePart}). The zip is the project's own archive packed anew, with its source and
  * licences in it, by scripts/agvn/wolf/make-wolf-part.py; but without its MIDI sound font: the app has one.
  */
 final class AgvnWolfWeb {
@@ -18,7 +18,7 @@ final class AgvnWolfWeb {
      * the two values missing here are written. Size 0 keeps every WOLF RPG game on Windows, as it was.
      */
     static final AgvnParts.Part PART = new AgvnParts.Part("wolf-web 0.9.5", "wolf-web-0.9.5.zip", 0, "", false);
-    static final AgvnWebPart WEB = new AgvnWebPart(PART, "wolf-web", 96L << 20);
+    static final AgvnEnginePart WEB = new AgvnEnginePart(PART, "wolf-web", 96L << 20);
 
     private AgvnWolfWeb() {}
 

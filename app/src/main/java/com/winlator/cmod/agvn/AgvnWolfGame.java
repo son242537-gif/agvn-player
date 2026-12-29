@@ -72,10 +72,10 @@ final class AgvnWolfGame {
 
     private static WebResourceResponse answer(String path, File root, String page, File engine, Supplier<File> soundFont) {
         if (path.equals("/" + PAGE)) return AgvnHtmlResponse.text("text/html", page.getBytes(StandardCharsets.UTF_8), true);
-        if (path.startsWith(ENGINE)) return AgvnWebPart.serve(engine, path.substring(ENGINE.length() - 1));
+        if (path.startsWith(ENGINE)) return AgvnEnginePart.serve(engine, path.substring(ENGINE.length() - 1));
         if (path.equals(SOUND_FONT)) {
             File font = soundFont.get();
-            return AgvnWebPart.serve(font.getParentFile(), "/" + font.getName());
+            return AgvnEnginePart.serve(font.getParentFile(), "/" + font.getName());
         }
         if (path.equals(FILES)) return AgvnHtmlFs.json(files(root));
         byte[] part = path.startsWith(READ) ? read(root, path.substring(READ.length())) : null;

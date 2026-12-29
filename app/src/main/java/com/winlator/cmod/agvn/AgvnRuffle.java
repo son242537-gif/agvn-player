@@ -3,7 +3,7 @@ package com.winlator.cmod.agvn;
 
 /**
  * Ruffle 0.8.0 (MIT or Apache 2.0, https://ruffle.rs), a Flash player in WebAssembly, for {@link AgvnFlashGame}: the web
- * package its project publishes, as it is ({@link AgvnWebPart}).
+ * package its project publishes, as it is ({@link AgvnEnginePart}).
  */
 final class AgvnRuffle {
     /**
@@ -11,7 +11,7 @@ final class AgvnRuffle {
      * are written once {@link AgvnParts#TAG} holds it. Size 0 keeps every Flash game as it was.
      */
     static final AgvnParts.Part PART = new AgvnParts.Part("Ruffle 0.8.0", "ruffle-0.8.0-web-selfhosted.zip", 0, "", false);
-    static final AgvnWebPart WEB = new AgvnWebPart(PART, "ruffle", 48L << 20);
+    static final AgvnEnginePart WEB = new AgvnEnginePart(PART, "ruffle", 48L << 20);
 
     private AgvnRuffle() {}
 }

@@ -60,9 +60,9 @@ public class AgvnWolfGameTest {
         assertEquals("Cách chạy", on, light != null);
         if (on) assertEquals(exe.getPath(), light.index);
         assertNull("never the importer's", AgvnHtmlGame.indexFor(dir, WOLF));
-        assertTrue("its saves stay apart, and the player is told", AgvnRunMode.savesApart(exe.getPath()));
-        assertFalse(AgvnRunMode.savesApart(null));
-        assertFalse(AgvnRunMode.savesApart("/game/www/index.html"));
+        assertTrue("its saves stay apart, and the player is told", AgvnRunMode.savesApart("html", exe.getPath()));
+        assertFalse(AgvnRunMode.savesApart(null, null));
+        assertFalse(AgvnRunMode.savesApart("html", "/game/www/index.html"));
     }
 
     @Test

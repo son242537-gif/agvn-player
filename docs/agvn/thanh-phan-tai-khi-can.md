@@ -285,6 +285,26 @@ Thử trên POCO và một máy Mali, với hai game 3.x (một game bản Pro) 
 - [ ] Đọ với Windows cùng một cảnh: fps, RAM, độ nóng sau 10 phút. Không hơn thì để tắt.
 - [ ] Game có phim `.wmv`: phim bị bỏ qua mà game đi tiếp.
 
+### OnscripterYuri 0.7.7beta (NScripter)
+
+Cho game NScripter ở "Chạy nhẹ" ([`engine-rieng.md`](./engine-rieng.md), mục "NScripter bằng OnscripterYuri"). Công tắc là dung lượng
+trong `AgvnOnsGame.PART`: còn 0 thì "Cách chạy" không có "Chạy nhẹ" cho game này. Chỉ nên làm khi đã có game NScripter thật để thử.
+
+1. Dựng: `scripts/agvn/onscripter/build-onsyuri.sh` (Linux, WSL hoặc Git Bash; script tự tải mã nguồn đã ghim). Lần đầu có
+   thể phải sửa script, xem `README.md` cạnh đó. Ra `app/agvn-downloads/onsyuri-0.7.7beta-arm64.zip`.
+2. Điền số byte và SHA-256 mà script in ra vào `AgvnOnsGame.PART`. Thêm dòng "OnscripterYuri 0.7.7beta, GPL 2 hoặc mới hơn" vào sáu tệp
+   `assets/agvn/licenses*.html`; toàn văn giấy phép nằm trong zip.
+3. Đưa lên trước khi phát hành bản có hai số đó:
+   `gh release upload thanh-phan-1 app/agvn-downloads/onsyuri-0.7.7beta-arm64.zip --repo son242537-gif/agvn-player`.
+
+Thử trên POCO, một máy Android 17 (dự án có báo lỗi trắng màn trên Android 17 chưa ai trả lời) và một máy Mali:
+
+- [ ] Game vẫn mở bằng Windows như cũ. "Cách chạy" có "Chạy nhẹ", hỏi về file lưu, mở thì hỏi tải rồi tự chạy.
+- [ ] Chữ Nhật đúng, không ô vuông. Một game tiếng Trung hoặc bản dịch UTF-8 nếu có.
+- [ ] Chạm để sang câu, giữ Ctrl để tua, nút chuột phải mở menu của game, lăn lên xem lại câu trước. Có nhạc và giọng đọc.
+- [ ] Lưu trong game, đóng hẳn app, mở lại: save còn, nằm trong `agvn-chay-nhe` của thư mục game. Save của Windows còn nguyên.
+- [ ] Tắt màn hình rồi mở lại giữa game; mở menu của app rồi "Thoát".
+
 ## Việc anh Sơn cần làm trước khi bật
 
 **Từ 02/12/2026 có thêm Proton 11**, một thành phần không bao giờ gói trong APK ([`proton-11.md`](./proton-11.md)).

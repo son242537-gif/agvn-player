@@ -73,6 +73,14 @@ public final class AgvnKeepAlive {
         }
     }
 
+    /** The same service in the NScripter process (":onscripter"); 7 is Ren'Py 8.6's (src/renpy86). */
+    public static final class Ons extends NotificationService {
+        @Override
+        protected int notificationId() {
+            return MainActivity.NOTIFICATION_ID + 8;
+        }
+    }
+
     /** The same service in the Godot process (":godot"). */
     public static final class Godot extends NotificationService {
         @Override

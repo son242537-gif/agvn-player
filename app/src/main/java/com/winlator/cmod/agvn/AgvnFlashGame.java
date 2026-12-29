@@ -115,6 +115,6 @@ final class AgvnFlashGame {
     static WebResourceResponse serve(String path, String page, File ruffle) {
         if (path == null) return null;
         if (path.equals("/" + PAGE)) return AgvnHtmlResponse.text("text/html", page.getBytes(StandardCharsets.UTF_8), true);
-        return path.startsWith(RUFFLE) ? AgvnWebPart.serve(ruffle, path.substring(RUFFLE.length() - 1)) : null;
+        return path.startsWith(RUFFLE) ? AgvnEnginePart.serve(ruffle, path.substring(RUFFLE.length() - 1)) : null;
     }
 }

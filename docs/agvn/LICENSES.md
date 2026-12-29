@@ -196,6 +196,9 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   MPL 2.0, đi được cùng app GPL 3. Zip của app giữ nguyên các tệp dựng sẵn, `LICENSE`, `THIRD-PARTY-NOTICES.md` và mã nguồn
   (`wolf-source.tar.gz`) của dự án. Trong đó có phông Noto Sans CJK SC (OFL 1.1, kèm `FONT-OFL.txt`). Bộ tiếng TimGM6mb (GPL 2.0) của gói
   gốc bị bỏ ra: app dùng bộ tiếng của mình.
+- **OnscripterYuri 0.7.7beta**, engine NScripter (https://github.com/YuriSizuku/OnscripterYuri; phần tải khi người chơi bấm, **chưa phát
+  hành**): đầu các tệp mã ghi "GPL 2 hoặc mới hơn", đi được cùng app GPL 3. Thư viện còn có SDL, SDL_image, SDL_ttf, SDL_mixer (zlib),
+  FreeType (FTL), libjpeg-turbo (IJG, BSD), bzip2, Lua (MIT). `scripts/agvn/onscripter` giữ nguồn ghim và ghi `LICENSE.txt` vào zip.
 - **Xét từng món** (quyết định của anh Sơn, 01/12/2026): thư viện hoặc dữ liệu có bản quyền riêng nhưng nhà làm cho
   phát lại miễn phí, ví dụ Live2D Cubism Core và gói RTP của RPG Maker.
   - Trước khi gói vào APK hay cho app tải về, đọc giấy phép của món đó và ghi vào tệp này: tên, phiên bản, nguồn chính
