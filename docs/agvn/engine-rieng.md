@@ -523,7 +523,7 @@ trên máy thật nào.**
   Giấy phép đầy đủ nằm cuối màn "Giấy phép mã nguồn mở".
 - **Dựng:** `scripts/agvn/easyrpg/build-easyrpg.sh` ra `app/src/main/jniLibs/arm64-v8a/libeasyrpg.so` (9 MB, căn trang
   16 KB). SHA-256 ghi ở `easyrpg_so_sha256` trong `scripts/agvn/pins.txt`; bản dựng của app kiểm lại
-  (`app/agvn-easyrpg.gradle`). APK nặng thêm khoảng 9 MB.
+  (`app/agvn-easyrpg.gradle`). APK nặng thêm khoảng 9 MB. Dựng được trên Linux và trên Windows (Git Bash).
 - **Trong app:**
   - **Nhận diện** (`AgvnEasyRpgGame`): thư mục có `RPG_RT.ldb` và `RPG_RT.lmt` (hoa thường thế nào cũng được). Game
     không kèm `RPG_RT.exe` (bản chép cho điện thoại) vẫn thêm được; khi đó không có "Chạy bằng Windows".

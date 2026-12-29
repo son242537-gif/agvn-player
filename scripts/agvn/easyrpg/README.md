@@ -64,12 +64,25 @@ của một câu tiếng Nhật. Sai một bước là script dừng.
 Engine gọi đúng một hàm Java: `getRtpPath()` của màn chạy game (`filefinder_rtp.cpp`, mã gốc). `AgvnEasyRpgActivity`
 trả về `AGVN-Player/RTP`; engine tìm RTP ở `AGVN-Player/RTP/2000` và `AGVN-Player/RTP/2003`.
 
-## Cách chạy (Linux x86_64: máy cloud hoặc WSL)
+## Cách chạy
+
+Linux x86_64 (máy cloud hoặc WSL):
 
 ```bash
-apt-get install -y git python3-venv ninja-build cmake pkgconf patch make curl binutils g++
+apt-get install -y git python3-venv ninja-build cmake patch make curl g++
 ./gradlew :app:downloadRgssSdl --no-daemon   # nếu chưa có app/agvn-downloads/SDL2-2.28.1.tar.gz
 bash scripts/agvn/easyrpg/build-easyrpg.sh   # khoảng 15 phút với 4 nhân, cần khoảng 3 GB đĩa (build/agvn-easyrpg)
+```
+
+Windows, trong Git Bash (từ 29/12/2026): cần Android SDK có NDK ghim ở `sources.lock` và gói `cmake;3.22.1` (có sẵn
+Ninja), Python 3, và Zig 0.13.0 làm trình biên dịch cho phần ICU chạy trên máy dựng (Windows không có sẵn trình biên
+dịch). Không cần cài gì vào hệ thống:
+
+```bash
+export ANDROID_HOME=<thư mục Android SDK, dạng C:/...>
+export PYTHON=<đường dẫn python.exe> ZIG=<đường dẫn zig.exe>   # khi hai lệnh python3, zig không có sẵn
+./gradlew :app:downloadRgssSdl --no-daemon   # nếu chưa có app/agvn-downloads/SDL2-2.28.1.tar.gz
+bash scripts/agvn/easyrpg/build-easyrpg.sh
 ```
 
 Trước khi thay tệp, script tự kiểm:

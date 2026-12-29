@@ -14,29 +14,44 @@ ICU_KEEP="
     euc-jp-2007 ibm-878_P100-1996 ibm-920_P100-1995"
 ICU_ARGS=(--enable-static --disable-shared --enable-strict=no --disable-tests --disable-samples --disable-dyload
     --disable-extras --disable-icuio --disable-layoutex --with-data-packaging=static --enable-draft=no)
+# for this computer: its compiler (nothing set: the one ICU's configure finds), and the names of ICU's libraries
+HOST_CXX=(c++) HOST_ENV=() HOST_LIBS=(lib/libicui18n.a lib/libicuuc.a stubdata/libicudata.a -lpthread -ldl)
+ICU_MAKE=(make -j "$JOBS") HOST_MAKE=()
+if [ -n "$EXE" ]; then
+    # Windows has no compiler of its own: Zig brings one. ICU's rules for it build static libraries (libsicu...) but
+    # name the shared ones when they link the tools; make's own shell has a space in its path
+    ZIG="${ZIG:-zig}"; command -v "$ZIG" > /dev/null || fail "thiếu Zig (đặt ZIG=<đường dẫn zig.exe>, xem README.md)"
+    export ZIG_LOCAL_CACHE_DIR="$WORK/zig" ZIG_GLOBAL_CACHE_DIR="$WORK/zig"
+    HOST_CXX=("$ZIG" c++) HOST_ENV=("CC=$ZIG cc" "CXX=$ZIG c++" "AR=$ZIG ar" "RANLIB=$ZIG ranlib")
+    HOST_LIBS=(lib/libsicuin.a lib/libsicuuc.a stubdata/libsicudt.a)
+    ICU_MAKE+=("SHELL=$(cygpath -ms /usr/bin/sh.exe)")
+    HOST_MAKE=(ICULIBS_DT=-lsicudt ICULIBS_UC=-lsicuuc ICULIBS_I18N=-lsicuin ICULIBS_TOOLUTIL=-lsicutu)
+fi
 if [ ! -f "$STAMPS/icu" ]; then
     log "dựng ICU cho máy này (để có công cụ của nó)"
     rm -rf "$B/icu-host" "$B/icu" && mkdir -p "$B/icu-host" "$B/icu"
-    (cd "$B/icu-host" && env -u CC -u CXX -u CFLAGS -u CXXFLAGS -u LDFLAGS "$SRC/icu/source/configure" "${ICU_ARGS[@]}" \
-        > "$B/icu-host.log" 2>&1 && make -j "$JOBS" >> "$B/icu-host.log" 2>&1) || fail "ICU cho máy này (xem $B/icu-host.log)"
+    (cd "$B/icu-host" && env -u CC -u CXX -u CFLAGS -u CXXFLAGS -u LDFLAGS "${HOST_ENV[@]}" \
+        ../../src/icu/source/configure "${ICU_ARGS[@]}" > "$B/icu-host.log" 2>&1 \
+        && "${ICU_MAKE[@]}" "${HOST_MAKE[@]}" >> "$B/icu-host.log" 2>&1) || fail "ICU cho máy này (xem $B/icu-host.log)"
     dat=$(ls "$SRC"/icu/source/data/in/icudt*l.dat)
     full="$WORK/icu-full/$(basename "$dat")" # icupkg takes the package's name from the file's
     [ -f "$full" ] || { mkdir -p "$WORK/icu-full" && cp "$dat" "$full"; }
-    "$B/icu-host/bin/icupkg" -l "$full" > "$B/icu-items.txt"
+    "$B/icu-host/bin/icupkg" -l "$full" | tr -d '\r' > "$B/icu-items.txt"
     grep -Ev "^(($(tr -s ' \n' '|' <<< "$ICU_KEEP" | sed 's/^|//; s/|$//'))\.cnv|cnvalias\.icu|nfkc\.nrm)$" \
         "$B/icu-items.txt" > "$B/icu-remove.txt"
     "$B/icu-host/bin/icupkg" -r "$B/icu-remove.txt" "$full" "$dat"
     log "dữ liệu ICU: $(du -h "$full" | cut -f1) còn $(du -h "$dat" | cut -f1), $(grep -c . "$B/icu-items.txt") mục còn $(
         "$B/icu-host/bin/icupkg" -l "$dat" | grep -c .)"
-    c++ -std=c++17 -O1 -DU_STATIC_IMPLEMENTATION "-I$SRC/icu/source/common" "-I$SRC/icu/source/i18n" \
-        "$HERE/icu-check.cpp" "$B/icu-host/lib/libicui18n.a" "$B/icu-host/lib/libicuuc.a" \
-        "$B/icu-host/stubdata/libicudata.a" -lpthread -ldl -o "$B/icu-check" || fail "không dựng được icu-check"
+    (cd "$B/icu-host" && "${HOST_CXX[@]}" -std=c++17 -O1 -DU_STATIC_IMPLEMENTATION "-I$SRC/icu/source/common" \
+        "-I$SRC/icu/source/i18n" "$HERE/icu-check.cpp" "${HOST_LIBS[@]}" -o "$B/icu-check$EXE") \
+        || fail "không dựng được icu-check"
     "$B/icu-check" "$dat" || fail "dữ liệu ICU đã cắt thiếu thứ liblcf cần (icu-check.cpp)"
     log "dựng ICU cho Android"
-    (cd "$B/icu" && CC="$TC/bin/aarch64-linux-android$API-clang" CXX="$TC/bin/aarch64-linux-android$API-clang++" \
-        AR="$TC/bin/llvm-ar" RANLIB="$TC/bin/llvm-ranlib" CFLAGS="-O2 -fPIC" CXXFLAGS="-O2 -fPIC" \
-        "$SRC/icu/source/configure" "${ICU_ARGS[@]}" --host=aarch64-linux-android "--with-cross-build=$B/icu-host" \
-        --disable-tools "--prefix=$PREFIX" > "$B/icu.log" 2>&1 \
-        && make -j "$JOBS" >> "$B/icu.log" 2>&1 && make install >> "$B/icu.log" 2>&1) || fail "ICU cho Android (xem $B/icu.log)"
+    target="--target=aarch64-linux-android$API"
+    (cd "$B/icu" && CC="$TC/bin/clang$EXE $target" CXX="$TC/bin/clang++$EXE $target" \
+        AR="$TC/bin/llvm-ar$EXE" RANLIB="$TC/bin/llvm-ranlib$EXE" CFLAGS="-O2 -fPIC $SAME" CXXFLAGS="-O2 -fPIC $SAME" \
+        ../../src/icu/source/configure "${ICU_ARGS[@]}" --host=aarch64-linux-android "--with-cross-build=$B/icu-host" \
+        --disable-tools "--prefix=$PREFIX" > "$B/icu.log" 2>&1 && "${ICU_MAKE[@]}" >> "$B/icu.log" 2>&1 \
+        && "${ICU_MAKE[@]}" install >> "$B/icu.log" 2>&1) || fail "ICU cho Android (xem $B/icu.log)"
     touch "$STAMPS/icu"
 fi

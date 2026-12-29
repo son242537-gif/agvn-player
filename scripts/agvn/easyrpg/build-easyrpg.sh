@@ -3,7 +3,8 @@
 # Output: app/src/main/jniLibs/arm64-v8a/libeasyrpg.so (stripped) and app/src/main/assets/agvn/easyrpg-license.txt (the
 # licenses of everything inside the library).
 # Inputs are pinned in scripts/agvn/easyrpg/sources.lock: git sources by commit, release files by SHA-256. AGVN's changes
-# are scripts/agvn/easyrpg/patches. Linux x86_64 only (the cloud container or WSL). See scripts/agvn/easyrpg/README.md.
+# are scripts/agvn/easyrpg/patches. Linux x86_64 (the cloud container or WSL), or Windows in Git Bash. See
+# scripts/agvn/easyrpg/README.md.
 # Copyright (c) 2026 agvn.io - MIT License.
 set -euo pipefail
 
@@ -20,19 +21,25 @@ lock() { awk -v k="$1" '$1 == k { print $2; exit }' "$LOCK"; }
 
 NDK_VERSION=$(lock ndk); API=$(lock api); MESON_VERSION=$(lock meson)
 NDK="${ANDROID_HOME:-/opt/android-sdk}/ndk/$NDK_VERSION"
-TC="$NDK/toolchains/llvm/prebuilt/linux-x86_64"
+HOST=linux-x86_64 EXE="" VENV_BIN=bin
+case "$(uname -s)" in MINGW*|MSYS*) # Git Bash: the CMake and Ninja of the Android SDK, the make of the NDK
+    HOST=windows-x86_64 EXE=.exe VENV_BIN=Scripts NDK=$(cygpath -m "$NDK")
+    PATH="$(cygpath "$ANDROID_HOME")/cmake/3.22.1/bin:$PATH:$(cygpath "$NDK")/prebuilt/$HOST/bin";;
+esac
+TC="$NDK/toolchains/llvm/prebuilt/$HOST"
 JOBS=$(nproc)
+PYTHON="${PYTHON:-python3}"
 
 # --- 0. tools ------------------------------------------------------------------------------------------------------
-for t in git python3 ninja cmake pkg-config patch make curl sha256sum tar strings; do
-    command -v "$t" > /dev/null || fail "thiếu $t. Cài: apt-get install -y git python3-venv ninja-build cmake pkgconf patch make curl binutils"
+for t in git "$PYTHON" ninja cmake patch make curl sha256sum tar; do
+    command -v "$t" > /dev/null || fail "thiếu $t. Cài: apt-get install -y git python3-venv ninja-build cmake patch make curl"
 done
-[ -x "$TC/bin/clang" ] || fail "không thấy NDK $NDK_VERSION (chạy scripts/agvn/cloud-setup.sh)"
+[ -x "$TC/bin/clang$EXE" ] || fail "không thấy NDK $NDK_VERSION (chạy scripts/agvn/cloud-setup.sh)"
 mkdir -p "$SRC" "$DL" "$B" "$PREFIX" "$STAMPS"
-if [ "$("$WORK/venv/bin/meson" --version 2> /dev/null)" != "$MESON_VERSION" ]; then
-    python3 -m venv "$WORK/venv" && "$WORK/venv/bin/pip" install -q "meson==$MESON_VERSION"
+MESON="$WORK/venv/$VENV_BIN/meson"
+if [ "$("$MESON" --version 2> /dev/null | tr -d '\r')" != "$MESON_VERSION" ]; then
+    "$PYTHON" -m venv "$WORK/venv" && "$WORK/venv/$VENV_BIN/pip" install -q "meson==$MESON_VERSION"
 fi
-export PATH="$WORK/venv/bin:$PATH"
 
 # --- 1. sources at their pins --------------------------------------------------------------------------------------
 while read -r kind name where pin _; do
@@ -43,6 +50,7 @@ while read -r kind name where pin _; do
                 git -C "$SRC/$name" fetch -q --depth 1 origin "$pin"
                 rm -f "$STAMPS/$name"
             fi
+            git -C "$SRC/$name" config core.autocrlf input # on Windows too, the files as their authors have them
             git -C "$SRC/$name" checkout -q --force "$pin"
             git -C "$SRC/$name" clean -qfdx;;
         url)
@@ -51,7 +59,8 @@ while read -r kind name where pin _; do
             [ "$(sha256sum "$file" | cut -c1-64)" = "$pin" ] || fail "$(basename "$file") không khớp SHA-256 trong sources.lock"
             if [ ! -f "$STAMPS/unpacked-$name-$pin" ]; then
                 rm -rf "$SRC/$name" && mkdir -p "$SRC/$name"
-                tar -xf "$file" -C "$SRC/$name" --strip-components=1
+                # --force-local: "C:" is no other computer; without pixman's CI files: links, which Windows refuses
+                tar --force-local --exclude=.gitlab-ci.d -xf "$file" -C "$SRC/$name" --strip-components=1
                 rm -f "$STAMPS/$name" "$STAMPS"/unpacked-"$name"-* && touch "$STAMPS/unpacked-$name-$pin"
             fi;;
     esac
@@ -61,7 +70,7 @@ SDL_PIN=$(sed -n 's/^mkxpz_sdl2_sha256=//p' "$ROOT/scripts/agvn/pins.txt")
 [ -s "$SDL_TGZ" ] || fail "thiếu $SDL_TGZ (chạy ./gradlew :app:downloadRgssSdl hoặc một lần dựng app)"
 [ "$(sha256sum "$SDL_TGZ" | cut -c1-64)" = "$SDL_PIN" ] || fail "SDL2-2.28.1.tar.gz không khớp mkxpz_sdl2_sha256"
 if [ ! -f "$STAMPS/unpacked-sdl2-$SDL_PIN" ]; then
-    rm -rf "$SRC/sdl2" && mkdir -p "$SRC/sdl2" && tar -xf "$SDL_TGZ" -C "$SRC/sdl2" --strip-components=1
+    rm -rf "$SRC/sdl2" && mkdir -p "$SRC/sdl2" && tar --force-local -xf "$SDL_TGZ" -C "$SRC/sdl2" --strip-components=1
     patch -d "$SRC/sdl2" -p1 --forward --fuzz=0 --no-backup-if-mismatch -s < "$HERE/sdl2-java-package.patch" \
         || fail "không áp được sdl2-java-package.patch"
     rm -f "$STAMPS/sdl2" && touch "$STAMPS/unpacked-sdl2-$SDL_PIN"
@@ -72,7 +81,10 @@ for p in "$HERE"/patches/*.patch; do
 done
 
 # --- 2. the libraries, static, into $PREFIX ------------------------------------------------------------------------
-CM=(-G Ninja "-DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a
+# no word in the library of the folder or the computer that built it: the same inputs give the same file
+SAME="-ffile-prefix-map=$WORK=/agvn-easyrpg -fno-ident"
+CM=(-G Ninja "-DCMAKE_C_FLAGS=$SAME" "-DCMAKE_CXX_FLAGS=$SAME"
+    "-DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a
     "-DANDROID_PLATFORM=android-$API" -DCMAKE_BUILD_TYPE=Release "-DCMAKE_INSTALL_PREFIX=$PREFIX"
     "-DCMAKE_PREFIX_PATH=$PREFIX" "-DCMAKE_FIND_ROOT_PATH=$PREFIX" -DBUILD_SHARED_LIBS=OFF
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_INSTALL_LIBDIR=lib)
@@ -103,13 +115,15 @@ if [ ! -f "$STAMPS/pixman" ]; then
     log "dựng pixman"
     cat > "$WORK/android-aarch64.ini" << EOF
 [binaries]
-c = '$TC/bin/aarch64-linux-android$API-clang'
-cpp = '$TC/bin/aarch64-linux-android$API-clang++'
-ar = '$TC/bin/llvm-ar'
-nm = '$TC/bin/llvm-nm'
-ranlib = '$TC/bin/llvm-ranlib'
-strip = '$TC/bin/llvm-strip'
-pkg-config = 'pkg-config'
+c = ['$TC/bin/clang$EXE', '--target=aarch64-linux-android$API']
+cpp = ['$TC/bin/clang++$EXE', '--target=aarch64-linux-android$API']
+ar = '$TC/bin/llvm-ar$EXE'
+nm = '$TC/bin/llvm-nm$EXE'
+ranlib = '$TC/bin/llvm-ranlib$EXE'
+strip = '$TC/bin/llvm-strip$EXE'
+
+[built-in options]
+c_args = ['-ffile-prefix-map=$WORK=/agvn-easyrpg', '-fno-ident']
 
 [properties]
 sys_root = '$TC/sysroot'
@@ -122,7 +136,7 @@ cpu = 'aarch64'
 endian = 'little'
 EOF
     rm -rf "$B/pixman"
-    meson setup "$B/pixman" "$SRC/pixman" --cross-file "$WORK/android-aarch64.ini" --buildtype release \
+    "$MESON" setup "$B/pixman" "$SRC/pixman" --cross-file "$WORK/android-aarch64.ini" --buildtype release \
         --prefix "$PREFIX" --libdir lib --default-library static -Db_staticpic=true \
         -Dtests=disabled -Ddemos=disabled -Dlibpng=disabled -Dgtk=disabled -Dopenmp=disabled > "$B/pixman.log" 2>&1 \
         || fail "meson pixman (xem $B/pixman.log)"

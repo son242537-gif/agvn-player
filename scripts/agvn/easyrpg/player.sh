@@ -24,7 +24,7 @@ LIB="$B/player/libeasyrpg.so"
 # outputs go to variables first: with pipefail, "cmd | grep -q" fails when grep stops reading early
 dynamic=$("$TC/bin/llvm-readelf" -d "$LIB")
 exports=$("$TC/bin/llvm-nm" -D --defined-only "$LIB" | awk '{print $3}')
-texts=$(strings -n 6 "$LIB")
+texts=$("$TC/bin/llvm-strings" -n 6 "$LIB")
 for need in $(sed -n 's/.*Shared library: \[\(.*\)\]/\1/p' <<< "$dynamic"); do
     case "$need" in libc.so|libm.so|libdl.so|liblog.so|libandroid.so|libz.so|libGLESv1_CM.so|libGLESv2.so|libOpenSLES.so) ;;
         *) fail "libeasyrpg.so cần $need, không phải thư viện có sẵn trên Android";; esac
