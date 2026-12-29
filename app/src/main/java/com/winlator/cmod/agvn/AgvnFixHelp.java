@@ -31,6 +31,8 @@ final class AgvnFixHelp {
                 return R.string.agvn_nc_help_wined3d;
             case "driver-other":
                 return R.string.agvn_nc_help_driver;
+            case AgvnDriverFix.ID:
+                return R.string.agvn_nc_help_driver_part;
             case "render-sysmem": case "render-gmem": case "render-auto":
                 return R.string.agvn_nc_help_drawing;
             case "turnip-nolrz": case "turnip-noubwc": case AgvnTurnipChips.EARLY:

@@ -73,7 +73,8 @@ final class AgvnRepairCheck {
             case AgvnSarek.ID:
                 return dx.contains("dxvk") && (to.isEmpty() || to.equals(
                         AgvnFixEdits.configValue(value(ran, "dxwrapperConfig", envDxConfig), "version", ',')));
-            case "driver-other": {
+            case "driver-other":
+            case AgvnDriverFix.ID: {
                 String driver = AgvnFixEdits.configValue(value(ran, "graphicsDriverConfig", envDriver), "version", ';');
                 return to.isEmpty() || to.equals(driver.isEmpty() ? AgvnFixes.SYSTEM : driver);
             }

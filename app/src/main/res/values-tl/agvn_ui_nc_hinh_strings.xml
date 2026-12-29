@@ -24,4 +24,8 @@
     <string name="agvn_nc_driver_test_wrong">Mali ang pagguhit ng driver sa mga halimbawang larawan, kaya maaaring ito ang sanhi. Subukang palitan ang driver o iguhit ang buong frame nang isahan, kung nasa listahan.</string>
     <string name="agvn_nc_driver_test_ended">Nag-hang o nagsara ang driver habang iginuguhit ang mga halimbawang larawan, kaya maaaring ito ang sanhi. Subukang palitan ang driver, kung nasa listahan.</string>
     <string name="agvn_nc_driver_test_unknown">Hindi masubukan ang driver na ito. Subukan isa-isa ang mga paraan sa listahan.</string>
+    <string name="agvn_nc_fix_driver_part">Subukan ang graphics driver na %1$s (isang download, %2$s)</string>
+    <string name="agvn_nc_fix_driver_back">Bumalik sa dating graphics driver</string>
+    <string name="agvn_nc_driver_part_failed">Hindi gumagana sa phone na ito ang na-download na driver. Gagamitin ng laro ang dating driver.</string>
+    <string name="agvn_nc_help_driver_part">Wala sa app ang driver na ito kaya kailangan itong i-download nang isang beses. Maaari nitong ayusin ang sirang larawan o pag-crash sa kasalukuyang driver, pero may mga larong mas hihina ang takbo. Maaaring mas maputol-putol ang laro sa unang ilang minuto. Ang larong ito lang ang gagamit nito, at isang tap lang para bumalik sa dating driver.</string>
 </resources>

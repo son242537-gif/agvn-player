@@ -1,0 +1,18 @@
+# Pinned inputs of scripts/agvn/turnip/build-turnip.sh (checked before use; any mismatch stops the build).
+# Copyright (c) 2026 agvn.io - MIT License.
+#
+# mesa <tag> <tag-object-sha> <commit-sha> <git-url>   Mesa's release calendar has 26.3.4 on 30/12/2026. "-" until the
+#       tag is there: the script then prints the two values it finds and stops. Compare them with the same tag on
+#       https://gitlab.freedesktop.org/mesa/mesa before writing them here.
+mesa mesa-26.3.4 - - https://github.com/chaotic-cx/mesa-mirror
+# ndk <version> (installed by scripts/agvn/cloud-setup.sh); api = Android API level of the build (the app's minSdk)
+ndk 29.0.14206865
+api 28
+#
+# pick <commit-sha> <subject>   commits of Mesa's main branch that 26.3 may lack (MIT). One it has is left out.
+# The two of merge request 47662 mend torn tiles on Adreno 710, 720 and 722; the others add chips to 26.3's table.
+pick 65dba12a48e7d33740f4801dc29bc1b40892ab02 tu: Skip the BV bin preamble on A710, A720 and A722
+pick b374f8b63e04633fcc0a5001c92dd766639e2cda freedreno: Use 32x16 GMEM tile alignment on A710, A720 and A722
+pick 955dffdd67d2560087898e9bd7279c9ce1b24f1f freedreno: Add Adreno 825
+pick ce19b2e1875bd70e1f2c335d3806ca71200609c2 freedreno: Add chip-id support for Adreno 812
+pick a4239c5bd99b821a111a0e06a9d2f40af9e6b73e freedreno: Add chip-id support for Adreno 831

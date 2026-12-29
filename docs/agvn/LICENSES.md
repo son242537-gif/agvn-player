@@ -66,6 +66,9 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     - FEX 2611 đã chuẩn bị, chưa bật ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)): gói `gn-14` của
       https://github.com/GameNative/FEX, giữ nguyên tệp. Mã nguồn: FEX-2611.1 của https://github.com/FEX-Emu/FEX cùng
       các bản vá ở nhánh `gamenative` của kho đó (commit `a893e7fe`).
+    - Turnip 26.3.4 đã chuẩn bị, chưa đăng ([`hieu-nang-moi-may.md`](./hieu-nang-moi-may.md), "Driver đồ họa tải thêm"): Mesa của
+      https://gitlab.freedesktop.org/mesa/mesa cùng năm commit của nhánh chính ghi trong `scripts/agvn/turnip/sources.lock`,
+      MIT; gói có tệp `NOTICE.txt`.
   - libadrenotools và liblinkernsbypass: BSD-2-Clause. Bản vá cho Android 17 (trong `app/src/main/cpp/agvn/adrenotools.cmake`)
     là của Henrik Rydgård: https://github.com/bylaws/liblinkernsbypass/pull/6 (commit `6b345182`) và
     https://github.com/hrydgard/libadrenotools (commit `8e71ddf1`), cùng giấy phép.

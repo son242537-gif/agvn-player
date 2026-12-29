@@ -24,4 +24,8 @@
     <string name="agvn_nc_driver_test_wrong">Driver vẽ sai ảnh mẫu, nên lỗi hình có thể do driver. Bạn nên thử cách đổi driver hoặc cách vẽ cả khung hình một lần, nếu danh sách có.</string>
     <string name="agvn_nc_driver_test_ended">Driver bị treo hoặc tự tắt khi vẽ ảnh mẫu, nên lỗi có thể do driver. Bạn nên thử cách đổi driver, nếu danh sách có.</string>
     <string name="agvn_nc_driver_test_unknown">Chưa thử được driver này. Bạn cứ thử lần lượt các cách trong danh sách.</string>
+    <string name="agvn_nc_fix_driver_part">Thử driver đồ họa %1$s (tải thêm một lần, %2$s)</string>
+    <string name="agvn_nc_fix_driver_back">Quay về driver đồ họa trước</string>
+    <string name="agvn_nc_driver_part_failed">Driver vừa tải không chạy được trên máy này. Game dùng lại driver trước.</string>
+    <string name="agvn_nc_help_driver_part">Driver này không nằm sẵn trong app nên phải tải một lần. Nó có thể chữa lỗi hình hoặc lỗi văng mà driver hiện tại gặp, nhưng cũng có game chạy kém hơn. Vài phút đầu game có thể khựng nhiều hơn bình thường. Chỉ game này dùng driver mới, và bạn có thể quay về driver trước bằng một lần bấm.</string>
 </resources>

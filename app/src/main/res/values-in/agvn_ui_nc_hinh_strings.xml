@@ -24,4 +24,8 @@
     <string name="agvn_nc_driver_test_wrong">Driver salah menggambar gambar contoh, jadi mungkin itu penyebabnya. Coba ganti driver atau gambar satu frame sekaligus, jika ada di daftar.</string>
     <string name="agvn_nc_driver_test_ended">Driver macet atau tertutup saat menggambar gambar contoh, jadi mungkin itu penyebabnya. Coba ganti driver, jika ada di daftar.</string>
     <string name="agvn_nc_driver_test_unknown">Driver ini tidak bisa diuji. Coba cara di daftar satu per satu.</string>
+    <string name="agvn_nc_fix_driver_part">Coba driver grafis %1$s (sekali unduh, %2$s)</string>
+    <string name="agvn_nc_fix_driver_back">Kembali ke driver grafis sebelumnya</string>
+    <string name="agvn_nc_driver_part_failed">Driver yang diunduh tidak berfungsi di HP ini. Game memakai driver sebelumnya.</string>
+    <string name="agvn_nc_help_driver_part">Driver ini tidak ada di dalam app, jadi perlu diunduh sekali. Driver ini bisa memperbaiki gambar rusak atau game yang menutup sendiri, tetapi ada game yang berjalan lebih buruk. Beberapa menit pertama game bisa lebih tersendat. Hanya game ini yang memakainya, dan satu ketukan mengembalikan driver sebelumnya.</string>
 </resources>

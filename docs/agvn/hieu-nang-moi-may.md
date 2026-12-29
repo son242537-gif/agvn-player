@@ -141,6 +141,54 @@ Box64 hay FEX: thử sau cùng, một mình nó. Sarek hơn rõ về RAM mà kh�
 
 - **Test:** `AgvnSarekTest`, `tools/agvn/tests/test_dxvk_part.py`.
 
+#### Driver đồ họa tải thêm (`AgvnDriverParts`, `AgvnDriverFix`): chờ đăng gói
+
+Driver mới hơn hoặc khác loại không vào APK và không thay driver đang dùng. Khi một game gặp lỗi mà driver khác có thể chữa,
+"Tự sửa lỗi" có thêm "Thử driver đồ họa …" (`driver-part`), sau các cách không phải tải gì. Mỗi máy được mời nhiều nhất một
+driver, theo chip. Chỉ game đó đổi driver. Từ lúc đó, game mà gặp lỗi thì cách đầu tiên là "Quay về driver đồ họa trước", một
+lần bấm. Driver không tải được, hoặc không mở được GPU, thì game tự về driver trước. Gói nào chưa có dung lượng trong
+`AgvnParts` thì app không mời.
+
+**Turnip 26.3.4** (`AgvnParts.TURNIP_26_3`, máy Snapdragon). Turnip trong app là 26.2.0-devel. Bản mới thêm:
+
+- mở được Adreno 722, 812, 831 và loại 840 thứ hai, những chip bản trong app không biết;
+- vẽ đúng trên Adreno 710, 720 và 722 (hai sửa đổi của Mesa: `65dba12a`, `b374f8b6`), nên game đang ở driver này không bị
+  bắt thử "Vẽ cả khung hình một lần" trước;
+- đọc đúng ảnh nén UBWC trên máy đời mới có bộ cấp bộ nhớ khác. Mesa gốc chưa gộp phần này (yêu cầu gộp 44464).
+
+26.3 của Mesa thiếu Adreno 812, 825 và 831, nên script thêm ba chip đó từ nhánh chính. Adreno 845 và 850 chưa có ở đâu trong
+Mesa (yêu cầu gộp 45384 còn mở), app không mời máy có hai chip này.
+
+Làm gói (PC này không có Linux nên **chưa dựng được**; cần máy Linux hoặc WSL có NDK, meson, bison, flex, mako):
+
+1. Mesa ra thẻ `mesa-26.3.4` (lịch: 30/12/2026). Chạy `scripts/agvn/turnip/build-turnip.sh`: lần đầu nó in hai mã của thẻ rồi
+   dừng. So với cùng thẻ trên `gitlab.freedesktop.org/mesa/mesa`, ghi vào `scripts/agvn/turnip/sources.lock`, chạy lại.
+2. Nó ra `app/agvn-downloads/turnip-26.3.4.zip` cùng dung lượng và SHA-256. Gói thiếu một chip app sẽ mời thì nó dừng.
+3. Trước khi đăng, cài gói trên máy thử: cấu hình game → driver đồ họa → cài từ tệp. Chạy bảng dưới.
+4. `gh release upload thanh-phan-1 app\agvn-downloads\turnip-26.3.4.zip --repo son242537-gif/agvn-player`, rồi ghi hai số vào
+   `AgvnParts.TURNIP_26_3`. Từ lúc đó app mời tải, và script đăng bản dừng nếu `thanh-phan-1` chưa có gói.
+
+So với Turnip trong app, mỗi game cùng một cảnh, trên ba đời chip (một máy Adreno 6xx, một 7xx, một 8xx; có máy 710, 720 hoặc
+722 thì thêm). Ghi: hình đúng không, FPS trung bình và thấp nhất trong 5 phút, RAM cao nhất, số lần văng hay đứng trong 30
+phút. Chạy lần hai mới ghi FPS, vì lần đầu driver mới phải làm lại bộ đệm shader.
+
+| # | Loại game | # | Loại game |
+|---|---|---|---|
+| 1 | Unity 64-bit, 3D nặng, URP hoặc HDRP | 11 | RPG Maker VX Ace trên Windows |
+| 2 | Unity 64-bit, IL2CPP, 2D | 12 | RPG Maker MZ trên Windows (Electron, NW.js) |
+| 3 | Unity 32-bit, Mono | 13 | Ren'Py trên Windows, vẽ bằng ANGLE |
+| 4 | Unity có phim | 14 | KiriKiri 32-bit, DirectX 9 |
+| 5 | Unreal Engine 4, DirectX 11 | 15 | KiriKiri Z, DirectX 11 |
+| 6 | Unreal Engine 5, DirectX 11 | 16 | GameMaker |
+| 7 | Unreal có phim Electra | 17 | Game .NET (Bakin, XNA) |
+| 8 | Godot 4, Vulkan | 18 | Game DirectX 9 3D đời cũ |
+| 9 | Godot 4, OpenGL | 19 | Game chỉ có DirectX 12 |
+| 10 | Godot 3, OpenGL | 20 | Game đổi cỡ màn hình, thu nhỏ rồi mở lại |
+
+Đổi driver mặc định trong app chỉ khi cả ba đời chip không game nào hỏng mà bản cũ không hỏng, và không game nào chậm hơn 5%.
+
+- **Test:** `AgvnDriverPartsTest`, `tools/agvn/tests/test_driver_part.py`.
+
 ### OpenGL cho game Godot (`AgvnGlDriver.forGodot`)
 
 Game Godot 4 dùng "Compatibility" và Godot 3 dùng GLES3 đều đòi OpenGL 3.3. Nếu không có, game dừng với hộp

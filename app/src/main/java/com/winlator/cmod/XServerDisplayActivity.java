@@ -542,6 +542,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
             graphicsDriver = shortcut.getExtra("graphicsDriver", container.getGraphicsDriver());
             graphicsDriverConfig = shortcut.getExtra("graphicsDriverConfig", container.getGraphicsDriverConfig());
+            graphicsDriverConfig = com.winlator.cmod.agvn.AgvnDriverFix.atLaunch(this, shortcut, graphicsDriverConfig); // AGVN: its downloaded driver is gone
             audioDriver = Container.normalizeAudioDriver(shortcut.getExtra("audioDriver", container.getAudioDriver()));
             emulator = shortcut.getExtra("emulator", container.getEmulator());
             dxwrapper = shortcut.getExtra("dxwrapper", container.getDXWrapper());

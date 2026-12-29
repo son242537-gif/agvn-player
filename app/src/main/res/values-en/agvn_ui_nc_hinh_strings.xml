@@ -24,4 +24,8 @@
     <string name="agvn_nc_driver_test_wrong">The driver drew the sample pictures wrong, so it may be the cause. Try switching the driver or drawing the whole frame at once, if the list has them.</string>
     <string name="agvn_nc_driver_test_ended">The driver hung or crashed while drawing the sample pictures, so it may be the cause. Try switching the driver, if the list has it.</string>
     <string name="agvn_nc_driver_test_unknown">This driver could not be tested. Try the fixes in the list one by one.</string>
+    <string name="agvn_nc_fix_driver_part">Try the %1$s graphics driver (one download, %2$s)</string>
+    <string name="agvn_nc_fix_driver_back">Go back to the graphics driver from before</string>
+    <string name="agvn_nc_driver_part_failed">The downloaded driver does not work on this phone. The game uses the driver from before.</string>
+    <string name="agvn_nc_help_driver_part">This driver does not come with the app, so it is downloaded once. It may cure wrong pictures or crashes that the present driver has, but some games run worse with it. The game may stutter more than usual for the first few minutes. Only this game uses it, and one tap brings the driver from before back.</string>
 </resources>

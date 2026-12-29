@@ -86,6 +86,9 @@ final class AgvnFixApply {
             case "driver-other":
                 s.putExtra("graphicsDriverConfig", AgvnFixEdits.withConfigValue(AgvnFixes.driverConfig(s), "version", fix.to, ';'));
                 break;
+            case AgvnDriverFix.ID: // the start from the library downloads and installs it first (AgvnDriverFix.prepare)
+                AgvnDriverFix.apply(s, fix);
+                break;
             case AgvnGpuAlloc.FIX:
                 s.putExtra("graphicsDriverConfig", AgvnGpuAlloc.withHidden(AgvnFixes.driverConfig(s)));
                 break;

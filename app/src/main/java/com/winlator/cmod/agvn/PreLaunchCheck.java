@@ -35,7 +35,8 @@ public final class PreLaunchCheck {
             String runner = AgvnLightRecheck.runner(shortcut);
             Runnable start = () -> AgvnGameMove.prepare(activity, shortcut, launch); // last: a start given up leaves the game where it is
             // a game on EasyRPG Player that asks for an RTP the phone lacks is offered the download first
-            AgvnEasyRpgRtp.prepare(activity, shortcut, runner, () -> checks(activity, shortcut, runner, start));
+            AgvnDriverFix.prepare(activity, shortcut, () -> // a graphics driver "Tự sửa lỗi" chose, once downloaded
+                    AgvnEasyRpgRtp.prepare(activity, shortcut, runner, () -> checks(activity, shortcut, runner, start)));
         };
         AgvnWine10Fix.prepare(activity, shortcut, () -> AgvnWine11Fix.prepare(activity, shortcut,
                 () -> AgvnFexNew.prepare(activity, shortcut, () -> AgvnSarek.prepare(activity, shortcut, checks))));
