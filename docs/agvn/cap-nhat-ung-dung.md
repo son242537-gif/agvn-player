@@ -194,36 +194,64 @@ Muốn cài bằng cáp thì dùng đúng APK trong `build\agvn-update`. Bản d
 và Android báo `INSTALL_FAILED_UPDATE_INCOMPATIBLE` khi cài đè. Chạy một lần
 `setx AGVN_KEYSTORE_PROPS "C:\AGVN\Keys\keystore.properties"` rồi mở cửa sổ PowerShell mới để bản dựng tay cũng ký đúng khoá.
 
-## Gói nền: giữ bản của mình
+## Gói nền: làm nhẹ, và giữ bản của mình
 
 APK gói sẵn hai gói lớn mà mọi game Windows cần: bộ hệ thống (`imagefs.tar.zst`) và Proton 9. Bản dựng tải chúng từ kho
-của người khác. Tài khoản đó đã đổi tên một lần; kho mất thì PC mới không dựng được app.
+của người khác, và phân nửa bộ hệ thống là phần gỡ lỗi mà chỉ người viết các thư viện đó cần.
 
-Từ sau bản 0.1.148, bản dựng hỏi release `goi-nen-1` của mình trước, và hỏi `thanh-phan-1` cho Proton 10, Proton 11,
-Wine Mono. Chưa có tệp, hoặc tệp không đúng `scripts/agvn/pins.txt`, thì nó lấy ở chỗ cũ như trước.
+`scripts/agvn/goi-nen/lam-goi-nen.py` làm hai gói nhẹ hơn từ hai gói gốc, trên PC, không tải và không đăng gì. Đo ngày
+29/12/2026:
+
+| Gói | Trong APK | Trên máy, sau khi bung | Phần gỡ lỗi |
+|---|---|---|---|
+| `imagefs.tar.zst` | 193,4 → 103,4 MB | 893 → 438 MB | 428,3 → 0 MB |
+| `proton-9.0-arm64ec.tar.zst` | 73,6 → 68,4 MB | 516 → 496 MB | 24,6 → 5,0 MB |
+
+- Phần Android nạp vào bộ nhớ của mỗi thư viện y nguyên từng byte, và mọi tên hàm còn đủ, vì nhật ký văng của Wine ghi
+  "mô-đun!tên hàm". Script tự so lại từng tệp sau khi nén, hỏng một tệp là dừng.
+- `win32u.so` của Proton 9 để nguyên: app sửa nó lúc chạy và nhận ra nó bằng SHA-256. Sau này sửa thêm một tệp của Wine
+  theo cách đó thì ghi cả hai mã, vì máy cài từ trước giữ tệp gốc.
+- MangoHud và một lớp Vulkan không ai mở được thì bỏ hẳn.
 
 **Chốt trước: 18 phông của Microsoft trong `imagefs`** (`usr/share/fonts/truetype/ms`). Đưa nguyên gói lên kho của mình là
-chính mình phát lại phông của họ. Bỏ chúng thì phải có phông mở thay trước: đó là phông tiếng Hàn (`malgun.ttf`), Nhật
-(`YuGothR.ttc`), Trung (`simsun.ttc`), Thái (`LeelawUI.ttf`)..., và môi trường Windows không có bản thứ hai.
+chính mình phát lại phông của họ. Thêm `--bo-phong-microsoft` thì script bỏ chúng ra (gói còn 80,5 MB, trên máy còn 386 MB),
+nhưng chưa có phông nào thay: đó là phông tiếng Hàn (`malgun.ttf`), Nhật (`YuGothR.ttc`), Trung (`simsun.ttc`), Thái
+(`LeelawUI.ttf`)..., và môi trường Windows không có bản thứ hai. Nên chọn phông mở để thay rồi hãy bỏ.
 
-**Việc của anh, một lần (chưa làm, `goi-nen-1` chưa có):**
+**Việc của anh, một lần:**
 
-1. Đưa hai gói lên kho:
+1. Làm hai gói, khoảng mười phút. Gói mới nằm trong `app\agvn-downloads\goi-nen`, gói gốc được giữ ở `goc` trong đó, đừng xoá:
 
    ```powershell
    cd C:\AGVN\ap
-   gh release create goi-nen-1 `
-     app\src\main\assets\imagefs.tar.zst `
-     app\src\main\assets\proton-9.0-arm64ec.tar.zst `
-     --repo son242537-gif/agvn-player --prerelease `
-     --title "AGVN Player: gói nền để dựng app (1)" `
-     --notes "Bộ hệ thống và Proton 9 của https://github.com/stevenmx2/winlator-imagefs-v2. Giấy phép: docs/agvn/LICENSES.md. Chỉ dùng khi dựng app, không cài bằng tay."
+   python -m pip install zstandard
+   python .\scripts\agvn\goi-nen\lam-goi-nen.py
    ```
 
-2. Thử như một PC mới: đổi tên hai gói trong `app\src\main\assets`, rồi chạy
+2. Chép hai gói mới đè lên `app\src\main\assets`. Trên một nhánh thử, sửa `scripts/agvn/pins.txt` và `AgvnSystemSetup` đúng
+   như những dòng script in ở cuối, rồi commit, **chưa push**. Đừng tăng `ImageFsInstaller.LATEST_VERSION`: tăng thì mọi máy
+   phải bung lại từ đầu mà không được gì. Máy đã cài giữ bộ hệ thống cũ, chỉ lợi phần APK nhẹ.
+3. Dựng bằng `dang-ban-cap-nhat.ps1 -DryRun`, cài trên một máy **chưa có app** (hoặc đã xoá dữ liệu app). Mở mỗi loại một
+   game: Unity, Unreal, RPG Maker chạy bằng Windows, game có phim, game 32-bit, game OpenGL. Game nào văng thì xem nhật ký
+   còn tên hàm.
+4. Ổn thì đưa hai gói lên kho, rồi mới push commit đó. Push trước thì PC khác không tìm đâu ra gói đúng mã:
+
+   ```powershell
+   gh release create goi-nen-1 `
+     app\agvn-downloads\goi-nen\imagefs.tar.zst `
+     app\agvn-downloads\goi-nen\proton-9.0-arm64ec.tar.zst `
+     --repo son242537-gif/agvn-player --prerelease `
+     --title "AGVN Player: gói nền để dựng app (1)" `
+     --notes "Bộ hệ thống và Proton 9 của https://github.com/stevenmx2/winlator-imagefs-v2, đã bỏ phần gỡ lỗi bằng scripts/agvn/goi-nen. Giấy phép: docs/agvn/LICENSES.md. Chỉ dùng khi dựng app, không cài bằng tay."
+   ```
+
+5. Thử như một PC mới: đổi tên hai gói trong `app\src\main\assets`, rồi chạy
    `.\gradlew.bat downloadImageFS downloadProton "-PagvnAssetCache=C:\AGVN\thu-tai"`. Hai gói phải về đủ, không có dòng lỗi nào.
 
-Đổi gói lần nữa thì mở `goi-nen-2` và sửa tên trong `app/build.gradle`; đừng đè tệp lên release cũ.
+**Vì sao cần bản của mình:** tài khoản giữ hai gói đã đổi tên một lần; kho đó mất thì PC mới không dựng được app. Từ sau
+bản 0.1.148, bản dựng hỏi `goi-nen-1` trước, và hỏi `thanh-phan-1` cho Proton 10, Proton 11, Wine Mono. Chưa có tệp, hoặc tệp
+không đúng `pins.txt`, thì nó lấy ở chỗ cũ như trước. Đổi gói lần nữa thì mở `goi-nen-2` và sửa tên trong
+`app/build.gradle`; đừng đè tệp lên release cũ. Chỉ muốn có bản dự phòng, chưa đổi gói: làm bước 4 với hai tệp trong `goc`.
 
 **Các bản Proton người chơi tự tải thêm** (danh sách trong `ProtonPackageManager`) cũng nằm ở tài khoản đó. App hỏi
 `thanh-phan-1` trước, theo đúng tên tệp, không có mới lấy ở chỗ cũ. Đưa bản của mình lên lúc nào cũng được, không cần ra
