@@ -15,8 +15,10 @@ import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 import java.io.File;
+import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.channels.FileLock;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.HashSet;
@@ -79,6 +81,18 @@ public class AgvnKrkr2KeysTest {
         assertTrue(file.setLastModified(1_000_000_000_000L));
         AgvnKrkr2Keys.prepare(dir); // the next start: nothing to add, so nothing is written
         assertEquals(1_000_000_000_000L, file.lastModified());
+    }
+
+    /** Where a lock keeps others from reading (Windows; Linux reads on), and then with nothing to add. */
+    @Test
+    public void aFileThatCannotBeReadIsLeftAlone() throws Exception {
+        File dir = tmp.newFolder("Game"), file = new File(dir, AgvnKrkr2Keys.FILE);
+        String own = AgvnKrkr2Keys.with("").replace(line(0x1C0, 13), line(0x1C0, 32));
+        Files.write(file.toPath(), own.getBytes(StandardCharsets.UTF_8));
+        try (RandomAccessFile other = new RandomAccessFile(file, "rw"); FileLock lock = other.getChannel().lock(0, 1, false)) {
+            AgvnKrkr2Keys.prepare(dir);
+        }
+        assertEquals(own, new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
     }
 
     @Test

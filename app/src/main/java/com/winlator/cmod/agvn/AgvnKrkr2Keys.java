@@ -7,6 +7,9 @@ import android.view.KeyEvent;
 import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -71,8 +74,14 @@ final class AgvnKrkr2Keys {
     /** Before the engine starts: its settings for the game in {@code gameDir} say what the buttons are. */
     static void prepare(File gameDir) {
         File file = new File(gameDir, FILE);
-        String now = file.isFile() ? FileUtils.readString(file) : "";
-        String with = now != null ? with(now) : null;
+        String now;
+        try { // FileUtils reads what it cannot read as empty: writing that would take the player's settings
+            now = file.isFile() ? new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8) : "";
+        } catch (IOException e) {
+            Log.w("AGVN", "KiriKiri keys not read: " + file, e);
+            return;
+        }
+        String with = with(now);
         if (with == null || with.equals(now)) return;
         if (!FileUtils.writeString(file, with)) Log.w("AGVN", "KiriKiri keys not written: " + file);
     }
