@@ -29,4 +29,5 @@
     <string name="agvn_nc_hang_again_detail">The game was restarted and is still stuck. You can try the way below: the app changes the game\'s settings and restarts it. If that doesn\'t help, the app changes them back.</string>
     <string name="agvn_nc_fix_unity_gc_off">Stop the game cleaning up memory while it runs (uses more RAM)</string>
     <string name="agvn_nc_html_again">The game page just closed, usually for lack of RAM. The app loaded the game again with large pictures shrunk. Closing other apps helps.</string>
+    <string name="agvn_nc_fix_as_before">Run as before the app update</string>
 </resources>

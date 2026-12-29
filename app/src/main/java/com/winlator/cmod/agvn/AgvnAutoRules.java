@@ -32,8 +32,8 @@ final class AgvnAutoRules {
      * it), its mods or another exe, a lower Đồ họa step, a part to download or a file in the game's folder: a fix not
      * named here is only ever a button.
      */
-    static final List<String> FIXES = Arrays.asList("restore-good", "dxvk-other", "dxvk-old", "dxvk-back", "driver-other",
-            "render-auto", "godot-renderer", "godot-angle", "godot-undo", "wrapper-constants", "wrapper-clip",
+    static final List<String> FIXES = Arrays.asList("restore-good", AgvnGoodParts.FIX, "dxvk-other", "dxvk-old", "dxvk-back",
+            "driver-other", "render-auto", "godot-renderer", "godot-angle", "godot-undo", "wrapper-constants", "wrapper-clip",
             AgvnEmulatorNoExec.FIX, AgvnBox64Spin.FIX, "wincomponent", AgvnMediaFoundation.FIX, AgvnGpuAlloc.FIX,
             AgvnPresentSync.FIX_NO_WAIT, "ue-wait", AgvnLargeAddress.FIX);
     /** The same, but they cost speed or RAM: not for a game that has run well with the very settings it now fails with. */

@@ -121,6 +121,8 @@ Android không cài đè bản có mã thấp hơn, nên "quay về" nghĩa là 
     (SHA-256 `71fb55ddea6724ca99a088f6a3d3b11d1a5a50f82db76d5b616ea2426005b8b4`).
   - Bản dự phòng trước đó vẫn còn: 0.1.115 (mã 117), nhánh `agvn/backup-0.1.115`, APK ở trang của thẻ `v0.1.115`
     (SHA-256 `5094fa791f335b0b9cb029538e41d722fe364384b9e0e66b4e09bd3dcf92bd1c`).
+- **Một game không lên hình từ khi cập nhật:** app tự nhận ra sau hai lần mở và mời "Chạy như trước khi cập nhật app" nếu
+  driver, DXVK, FEXCore hay Box64 của lần chạy tốt còn trong máy (xem `tu-sua-loi.md`, "App biết gì về từng game").
 - **Một máy muốn quay về ngay:** gỡ app rồi cài APK ở đường dẫn trên. Máy hỏi "Giữ lại … dữ liệu ứng dụng" thì đừng
   đánh dấu: còn dữ liệu của bản mới, cũng như khi không gỡ, Android từ chối cài bản mã thấp hơn. Vì vậy cài đặt, thư viện
   và save nằm trong app sẽ mất, nên sao lưu save trước; thư mục game trên bộ nhớ máy vẫn còn, thêm lại là được.

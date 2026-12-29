@@ -764,6 +764,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
                         com.winlator.cmod.agvn.AgvnElectra.noLock());
                 com.winlator.cmod.agvn.AgvnLaunchSteps.done("registry, phông"); // AGVN
                 extractGraphicsDriverFiles();
+                com.winlator.cmod.agvn.AgvnGoodParts.launched(this, shortcut, this.graphicsDriverConfig.get("version"), // AGVN: what it runs with
+                        dxwrapper.contains("dxvk") ? this.dxwrapperConfig.get("version") : "");
                 com.winlator.cmod.agvn.AgvnLaunchSteps.done("driver đồ họa"); // AGVN
                 changeWineAudioDriver();
                 applyGameRefreshRateUnlock();

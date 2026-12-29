@@ -60,7 +60,7 @@ App nhận ra phần lớn lỗi nhưng chỉ hiện nút. Người chơi không
    - Không biết được gì (người chơi thoát ngay): thử tiếp ở lần mở sau. Lần thử không lên hình mà app bị vuốt tắt: trả về.
 4. Người chơi tự đổi cài đặt của game thì app bỏ dự định, không ghi đè.
 
-App được tự làm (`AgvnAutoRules.FIXES`): dùng lại cấu hình đã chạy được, đổi bản DXVK, đổi driver, về DXVK, để Turnip tự
+App được tự làm (`AgvnAutoRules.FIXES`): dùng lại cấu hình đã chạy được, chạy như trước khi cập nhật app, đổi bản DXVK, đổi driver, về DXVK, để Turnip tự
 chọn, cách vẽ khác của Godot, tắt một bước sửa shader, WOWBox64 hay FEXCore cho phần 32-bit, bật thư viện Windows, cách đọc
 phim cũ, tắt bộ nhớ đồ họa chia sẻ, tắt Present Wait, cho Unreal chờ lâu hơn, 4 GB địa chỉ cho game 32-bit. Những cách làm
 game chậm hơn hay tốn thêm RAM (`SLOWER`: giả lập CPU ổn định, giữ thứ tự bộ nhớ, tắt Esync, WineD3D, Đồng bộ khung hình,
@@ -681,6 +681,17 @@ có `create_local_cached_stream Failed to open … C:\windows\fonts\tahoma.ttf` 
     DXVK hay bộ âm thanh riêng thì mất). Phím ảo, HUD, ảnh bìa và save giữ nguyên.
   - Thêm mục mới vào màn Cấu hình thì thêm vào cuối `AgvnGoodConfig.KEYS`, vào `AgvnGoodConfig.asRun` (giá trị của môi
     trường) và vào `AgvnReimport.PLAYER`: `AgvnSettingsKeptTest` đọc mã của màn đó và báo hỏng khi thiếu.
+- **Các phần của lần chạy tốt gần nhất** (`AgvnGoodParts`, khóa `parts.*`, từ 29/12/2026): driver và DXVK lần đó thật sự
+  dùng (sau khi app đã đổi cho hợp máy), bản FEXCore, bản Box64, và mã bản app.
+  - Từ khi cập nhật app, hai lần mở liền không lên hình, và có phần khác lần đó mà bản cũ còn trong máy: "Tự sửa lỗi" đưa
+    nút "Chạy như trước khi cập nhật app" lên đầu, cho lỗi nào cũng vậy. Không nhận ra lỗi nào khác (kể cả khi người chơi
+    vuốt tắt app) thì hỏi bằng mục `parts-changed`. Cách này là một lần thử như mọi cách khác, lần mở đó không thử kèm
+    việc tắt "Tra tệp nhanh".
+  - Phần nằm trong app thì không lùi được: driver, DXVK, FEXCore, Box64 của bản app cũ chỉ còn khi app mới vẫn mang theo,
+    khi người chơi tự cài, hay khi driver đã giải nén ra máy. Lỗi OPPO/OnePlus giữa tháng 12 (`libagvnfastdir.so`) thuộc
+    loại này: vẫn cần một bản app mới.
+  - `su-kien.txt` ghi "Lần mở thứ … từ khi cập nhật app… Lần cuối chạy tốt: …. Lần này: …" từ lần thứ hai, cả khi không có
+    gì để lùi. Test: `AgvnGoodPartsTest`.
 - **Cách sửa đã thử** từ lần chạy tốt gần nhất.
 - **Lỗi làm hỏng mấy lần mở liền nhau**, với cài đặt nào, và cách app sẽ tự thử (các khóa `auto.*`, từ 29/12/2026): xem
   "Hỏng giống nhau hai lần: lần sau app tự thử một cách". Game chạy tốt một lần thì quên hết.
@@ -799,7 +810,7 @@ Một game Unity 6000.3 (Mono) đứng mãi ở logo 1 trên 13 lần mở, các
   bị hỏi. Chỉ tính lúc game mới mở: chưa hiện gì, hoặc game Unity mới có hình chưa được một phút.
 - **Không hỏi** khi đã có lý do khác: hộp thông báo, game crash, Wine từ chối độ phân giải, app đang tạm dừng game.
 - **Hỏi, không tự làm:** thanh có "Mở lại game", "Chờ thêm" và "Để vậy, không hỏi lại". Mỗi lần chơi hỏi một lần. Bấm thì app
-  đóng game ngay và mở lại; cài đặt của game không đổi.
+  đóng game (chờ nhiều nhất 5 giây) rồi mở lại; cài đặt của game không đổi.
 - **Mở lại mà vẫn đứng** (game chưa chạy tốt lần nào ở giữa): thanh mời cách kế tiếp của `froze-waiting`, thử như mọi cách
   khác của "Tự sửa lỗi" (không đỡ thì trả lại).
 - **"Không cho game dọn bộ nhớ lúc chơi" (`unity-gc-off`, `AgvnUnityGc`):** biến `GC_DONT_GC=1`. Tốn thêm khoảng 200 MB RAM

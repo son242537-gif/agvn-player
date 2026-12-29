@@ -128,9 +128,11 @@ public final class AgvnDoctor {
             String crash = AgvnUnityCrashFiles.inLogs(AgvnSessionNotes.engineLogs(notes, start), start);
             AgvnExitReason.Exit exit = AgvnSessionNotes.removedByPlayer(notes) ? null : AgvnExitReason.exit(ctx, start);
             List<String> wine = AgvnWineTail.saved(dir);
-            Shortcut s = exit == null && crash == null && wine.isEmpty() ? null : AgvnRelaunch.find(ctx,
+            Shortcut s = AgvnRelaunch.find(ctx,
                     (int) AgvnSessionNotes.value(notes, "container", -1), AgvnSessionNotes.text(notes, "shortcut"));
             if (s == null) return;
+            if (exit == null && crash == null && wine.isEmpty() // nothing told, as on the phones an update stopped
+                    && AgvnGoodParts.finding(ctx, s, AgvnGoodConfig.load(ctx, s)) == null) return;
             AgvnEvidence ev = new AgvnEvidence();
             ev.engine = s.getExtra(AgvnGameImporter.EXTRA_ENGINE);
             ev.ramSaved = AgvnMemorySaver.ranOut(s);
@@ -166,6 +168,7 @@ public final class AgvnDoctor {
         AgvnProblemCatalog.Finding f = catalog(ctx).find(ev);
         if (timed && AgvnFailedFix.ended(state, now, AgvnRepairEnd.endedTooSoon(ev, f != null), AgvnUpdater.installedCode(ctx)))
             AgvnGoodConfig.save(ctx, s, state);
+        if (f == null) f = AgvnGoodParts.finding(ctx, s, state); // only that it shows nothing since the app's update
         if (f == null) {
             if (timed && ev.endedByGame && ev.seconds < AgvnEvidence.GOOD_AFTER_S)
                 AgvnSessionLog.event(AgvnOwnWindow.closedSoon(ev.seconds, AgvnGameEnd.told())); // what a report can tell

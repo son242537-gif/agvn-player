@@ -264,6 +264,10 @@
       "title": "Nagsara ang game pagkabukas",
       "cause": "Nagsara ang game bago lumabas ang larawan at walang iniwang error na mababasa ng app."
     },
+    "parts-changed": {
+      "title": "Walang lumalabas sa game mula nang i-update ang app",
+      "cause": "Maayos na tumatakbo dati ang game sa nakaraang bersyon ng app. Mula nang i-update, dalawang sunod na bukas na walang lumabas, at iba na ang ilang bahaging nagpapatakbo sa game. Ginagamit ng \"Patakbuhin gaya ng dati\" ang mga lumang bahaging nasa phone pa. Kung hindi makatulong, pakipadala ang logs."
+    },
     "gpu-tiler": {
       "title": "Naubusan ng rendering memory ang GPU",
       "cause": "Ilang beses nang sinabi ng GPU driver na naubusan ito ng rendering memory (Mali: TILER_HEAP_OOM). Sa bawat pagkakataon, kailangang iguhit ng GPU ang frame nang paisa-isang bahagi, kaya natitigilan ang game nang ilang segundo, minsan itim ang screen. Simula sa susunod na pagbukas, gagamitin ng app ang pinakatipid sa RAM na antas para sa game na ito. Nakakatulong din ang pagbaba ng Graphics (mas maliit na screen ng game) o ng kalidad ng larawan sa game."

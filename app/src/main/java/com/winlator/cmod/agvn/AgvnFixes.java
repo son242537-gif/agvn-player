@@ -33,7 +33,7 @@ final class AgvnFixes {
     /** Fixes of Wine's settings: none of them changes a "Chạy nhẹ" game. */
     private static final List<String> WINE_ONLY = Arrays.asList("restore-good", "reset", "dxvk-other", "dxvk-old", "dxvk-arm64ec",
             "driver-other", "wined3d", "godot-renderer", "godot-angle", "godot-undo", "render-gmem", "render-auto",
-            AgvnUnityGc.FIX,
+            AgvnUnityGc.FIX, AgvnGoodParts.FIX,
             "emulator-stable", "emulator-fast", AgvnBox64Spin.FIX, "wincomponent", "wrapper-constants", "wrapper-clip", "wine-mono",
             "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
             "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", "ue-wait",
@@ -95,6 +95,10 @@ final class AgvnFixes {
         // has run well with the new ones: a problem that comes later is not theirs
         Fix undo = changesSettings(finding.fixes()) ? AgvnProfileUpdate.fix(a, state) : null;
         if (undo != null) fixes.add(AgvnProfileSwitch.ranWell(state) ? end(fixes) : 0, undo);
+        // the app was updated since the game ran well: the parts from before it first (AgvnGoodParts), whatever it shows
+        Fix parts = windows && !tried.contains(AgvnGoodParts.FIX) && changesSettings(finding.fixes())
+                && !finding.fixes().contains(AgvnGoodParts.FIX) ? AgvnGoodParts.fix(a, s, state) : null;
+        if (parts != null) fixes.add(0, parts);
         return fixes;
     }
 
@@ -190,6 +194,8 @@ final class AgvnFixes {
                         AgvnGoodConfig.asRun(now, s.container)).isEmpty()
                         ? new Fix(id, a.getString(R.string.agvn_fix_restore_good), null) : null;
             }
+            case AgvnGoodParts.FIX:
+                return AgvnGoodParts.fix(a, s, state);
             case "reset":
                 return s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR).isEmpty() ? null : new Fix(id, a.getString(R.string.agvn_fix_reset), null);
             case "quality-down":

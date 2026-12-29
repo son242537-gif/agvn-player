@@ -264,6 +264,10 @@
       "title": "Game langsung tertutup setelah dibuka",
       "cause": "Game tertutup sebelum tampil dan tidak meninggalkan error yang bisa dibaca aplikasi."
     },
+    "parts-changed": {
+      "title": "Game tidak tampil sejak aplikasi diperbarui",
+      "cause": "Game ini dulu berjalan baik dengan versi aplikasi sebelumnya. Sejak diperbarui, dua kali dibuka berturut-turut game tidak tampil, dan beberapa bagian untuk menjalankan game sudah berbeda. \"Jalankan seperti dulu\" memakai lagi bagian lama yang masih ada di ponsel. Jika tidak membantu, silakan kirim log."
+    },
     "gpu-tiler": {
       "title": "GPU kehabisan memori render",
       "cause": "Driver GPU berkali-kali melaporkan memori render habis (Mali: TILER_HEAP_OOM). Setiap kali itu terjadi, GPU harus menggambar frame dalam beberapa bagian, jadi game tersendat beberapa detik, kadang layar hitam. Mulai pembukaan berikutnya, aplikasi memakai tingkat hemat RAM tertinggi untuk game ini. Menurunkan Grafis (layar game lebih kecil) atau menurunkan kualitas gambar di dalam game juga membantu."

@@ -29,4 +29,5 @@
     <string name="agvn_nc_hang_again_detail">重新打开后游戏还是卡住。你可以试试下面的方法：应用会更改游戏设置，然后重新打开游戏。如果没用，应用会恢复原样。</string>
     <string name="agvn_nc_fix_unity_gc_off">不让游戏在运行时清理内存（占用更多内存）</string>
     <string name="agvn_nc_html_again">游戏页面刚被关闭，通常是因为内存不足。应用已重新载入游戏，并缩小了大图片。建议关闭其他应用。</string>
+    <string name="agvn_nc_fix_as_before">像更新应用前那样运行</string>
 </resources>

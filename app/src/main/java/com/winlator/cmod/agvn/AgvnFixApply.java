@@ -60,6 +60,9 @@ final class AgvnFixApply {
             case "restore-good":
                 AgvnGoodConfig.restore(s, AgvnGoodConfig.restored(AgvnGoodConfig.good(state), was));
                 break;
+            case AgvnGoodParts.FIX:
+                AgvnGoodParts.apply(s, fix);
+                break;
             case "reset":
                 reset(a, s);
                 break;

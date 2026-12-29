@@ -31,7 +31,8 @@ public class AgvnAutoFixTest {
     static {
         for (String id : Arrays.asList("dxvk-other", "dxvk-old")) SETS.put(id, "dxwrapperConfig");
         for (String id : Arrays.asList("wined3d", "dxvk-back")) SETS.put(id, "dxwrapper");
-        for (String id : Arrays.asList("driver-other", AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT, "present-sync"))
+        for (String id : Arrays.asList("driver-other", AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT, "present-sync",
+                AgvnGoodParts.FIX))
             SETS.put(id, "graphicsDriverConfig");
         for (String id : Arrays.asList("ue-wait", "godot-renderer", "godot-angle", "godot-undo")) SETS.put(id, "execArgs");
         for (String id : Arrays.asList("render-auto", "wrapper-constants", "wrapper-clip", AgvnMediaFoundation.FIX,

@@ -153,6 +153,7 @@ public final class AgvnGoodConfig {
         state.setProperty(HAS_GOOD, "1");
         state.remove(TRIED);
         AgvnAutoRules.forget(state);
+        AgvnGoodParts.good(state);
         if (AgvnProfileSwitch.canGoBack(state)) state.setProperty(AgvnProfileSwitch.WELL, "1");
     }
 
