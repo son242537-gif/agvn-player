@@ -26,6 +26,35 @@ bản 0.1.17 tính lần dài 88 giây là chạy tốt, nên quên các cách v
 
 Thư viện và Big Picture đều hỏi, tùy màn hình nào đang mở: hộp hỏi chỉ hiện ở màn hình đang ở trên cùng.
 
+### Game dừng ở bước nào, và mỗi nút làm gì (từ 29/12/2026)
+
+- **Bước dừng** (`AgvnStartStep`): game Windows hỏng lúc mở thì hộp hỏi có thêm một dòng: Windows chưa chạy lên được;
+  Windows đã chạy nhưng game chưa hiện cửa sổ nào; game có cửa sổ nhưng chưa vào được; hay game đã lên hình rồi mới tắt,
+  sau mấy giây. `su-kien.txt` ghi cùng bước đó và thời gian từng bước (`AgvnLaunchSteps.reached`) ngay sau tên lỗi. Không
+  nói gì khi app không thấy được hình của game, khi Android tắt app, hay khi game đã chơi được một phút.
+- **Tên nút bằng lời thường:** nút không còn nói "LRZ", "UBWC", "shader", "Esync"... Bản DXVK, Gmem, WineD3D, FEXCore, Present
+  Wait vẫn ở trong ngoặc. Dòng "Tự sửa lỗi" trong `su-kien.txt` ghi thêm mã của cách sửa (`turnip-nolrz`), nên đọc nhật ký
+  thì tra theo mã, không theo tên nút. Những chỗ dưới đây kể lại phiên chơi cũ vẫn giữ tên nút lúc đó:
+
+| Mã | Tên cũ | Tên bây giờ |
+|---|---|---|
+| `dxvk-other`, `dxvk-old` | Đổi DXVK sang bản … | Vẽ hình bằng bản khác (DXVK …) |
+| `dxvk-arm64ec` | Dùng DXVK chạy thẳng trên chip ARM | Vẽ hình nhẹ máy hơn (DXVK …) |
+| `wined3d`, `dxvk-back` | Dùng WineD3D thay DXVK; Dùng lại DXVK | Vẽ hình bằng cách cũ (WineD3D); Quay lại cách vẽ hình nhanh (DXVK) |
+| `render-sysmem`, `render-gmem`, `render-auto` | …trong bộ nhớ (sysmem); chế độ dựng hình Gmem; để Turnip tự chọn | Vẽ cả khung hình một lần; Vẽ hình theo từng mảnh nhỏ (Gmem); Để driver tự chọn cách vẽ hình |
+| `turnip-nolrz`, `turnip-noubwc` | Tắt LRZ; Tắt nén hình UBWC | Bỏ một bước vẽ tắt của driver; Tắt nén hình của driver |
+| `async-off`, `bcn-full` | Tắt DXVK async; Giải nén mọi texture BCn | Chờ dựng xong hình mới hiện; App tự mở hình nén của game |
+| `present-wait-off` | Tắt Present Wait | Không chờ màn hình hiện xong từng khung (Present Wait) |
+| `emulator-stable`, `emulator-fast`, `emulator-order` | Dùng giả lập CPU ổn định hơn; nhanh hơn; giữ đúng thứ tự bộ nhớ | Chạy game kiểu chắc chắn hơn; kiểu nhanh hơn; Giữ đúng thứ tự đọc ghi bộ nhớ |
+| `emulator-wowbox64`, `emulator-fexcore` | Chạy phần 32-bit của game bằng … thay … | Đổi bộ chạy phần 32-bit của game (sang …) |
+| `esync-off` | Tắt Esync | Cho các phần của game chờ nhau theo cách cũ |
+| `godot-*`, `renpy-angle` | Cho game Godot chạy bằng …; Ren'Py vẽ bằng ANGLE | Đổi cách vẽ hình của game (…) |
+| `media-old`, `vk-no-shared`, `large-address` | Đọc phim bằng cách cũ của Wine; Tắt bộ nhớ đồ họa chia sẻ; …dùng tới 4 GB bộ nhớ | Mở phim trong game bằng cách cũ; Cho game dùng loại bộ nhớ hình thông thường; Cho game này dùng nhiều bộ nhớ hơn (tới 4 GB) |
+
+- **Nút "?"** cạnh mỗi cách sửa (`AgvnFixHelp`): nói cách đó làm gì và đổi lại là gì, bằng vài câu. Ở "Tự sửa lỗi" có một nút
+  "?" cạnh "Thử cách 1", nói về mọi cách trong danh sách. Cách sửa mới trong `game-problems.json` phải có lời giải thích:
+  `AgvnFixHelpTest` hỏng nếu thiếu.
+
 ## Khi nào app tự làm, không hỏi (từ 29/12/2026, `AgvnAutoStart`)
 
 Vài chỗ trong app tự mở lại game Windows, hoặc tự thử một cách sửa, khi game không lên. Mỗi chỗ tự quyết thì game có thể
@@ -437,7 +466,7 @@ Các cách sửa mới (`AgvnRepairFixes`), mỗi cách đổi một cấu hình
     chơi tự chọn Gmem hay Autotuner ở "Chế độ dựng hình" thì giữ thứ tự thường. Khi Turnip của app đã có bản sửa thì bỏ
     lớp này.
   - Thử máy (Adreno 710 thật): game có sọc hay ô vỡ, "Tự sửa lỗi" → "Hình có đốm đen, mảng đen, sọc hoặc sai màu": cách 1
-    là "Cho Turnip vẽ cả khung hình trong bộ nhớ (sysmem)". So hình và FPS trước và sau; "Vẫn còn lỗi" trả lại như cũ.
+    là "Vẽ cả khung hình một lần". So hình và FPS trước và sau; "Vẫn còn lỗi" trả lại như cũ.
 - **Tắt DXVK async** (`async=0`): DXVK dựng xong pipeline rồi mới vẽ, nên không có vật thể nhấp nháy hay hiện thiếu.
   Lúc đầu game có thể giật hơn. Chỉ có khi async đang bật.
 - **Giải nén mọi texture BCn** (`bcnEmulation=full`): cho driver không đọc được texture nén (không phải Turnip).
@@ -866,7 +895,7 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
     giây, và thanh này đề nghị 1600×900. Game vào được khi người chơi bật "Đồng bộ khung hình" và "Tắt Present Wait",
     không nhờ màn hình lớn hơn.
 - Game 32-bit chạy bằng WOWBox64 mà không hiện gì, trong khi một luồng của nó bận hết một nhân 10 giây liền: thanh đề
-  nghị "Chạy phần 32-bit của game bằng FEXCore thay WOWBox64" trước các cách dưới đây (`AgvnBox64Spin`, từ 29/12/2026).
+  nghị "Đổi bộ chạy phần 32-bit của game (sang FEXCore)" trước các cách dưới đây (`AgvnBox64Spin`, từ 29/12/2026).
   Đo trên POCO: chương trình 32-bit gặp lỗi truy cập bộ nhớ mà không tự bắt thì WOWBox64 0.4.2 không tắt được nó. Một
   luồng quay ở 99% một nhân, màn hình đen mãi, với cả mười cách đặt đã thử (bốn preset, WAIT, SAFEFLAGS, STRONGMEM,
   X87DOUBLE, FORWARD). FEXCore tắt chương trình đó với mã 0xC0000005, và "Tự sửa lỗi" đọc được mã này. Game như vậy chưa

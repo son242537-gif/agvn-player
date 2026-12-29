@@ -188,7 +188,8 @@ public final class AgvnDoctor {
             AgvnGoodConfig.save(ctx, s, state);
         }
         if (AgvnOpenGlCheck.keepShort(ctx, s, state, f.id(), now)) AgvnGoodConfig.save(ctx, s, state); // no more WineD3D
-        AgvnSessionLog.event("Tự sửa lỗi: " + f.id() + " – " + f.title());
+        AgvnSessionLog.event("Tự sửa lỗi: " + f.id() + " – " + f.title()
+                + AgvnStartStep.note(f.params, AgvnLaunchSteps.reached(AgvnSessionTrack.firstFrameMs())));
         Log.i(TAG, "doctor: " + f.id() + " for " + s.name);
         if (AgvnMemorySaver.ranOutOfRam(f.id())) { // its next starts save the most RAM
             String basis = ev.ramBasis(timed ? AgvnGameEnd.told() : null);
@@ -266,6 +267,7 @@ public final class AgvnDoctor {
         ev.lowRamFloorMb = AgvnSessionTrack.lowRamFloorMb();
         ev.movieEndMs = AgvnMovieEnd.msBefore(AgvnSessionTrack.endMs()); // a game that ended as its movie began
         if (ev.lowRamFreeMb >= 0) ev.params.put("free", String.valueOf(ev.lowRamFreeMb));
+        AgvnStartStep.into(ev, AgvnSessionTrack.desktopSeen());
         return ev;
     }
 

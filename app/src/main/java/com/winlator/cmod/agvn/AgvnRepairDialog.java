@@ -91,9 +91,10 @@ public final class AgvnRepairDialog {
         AlertDialog dialog = dialog(a, f.title(), box);
         if (!left.isEmpty()) {
             AgvnFixes.Fix first = left.get(0);
-            box.addView(button(a, a.getString(R.string.agvn_repair_start, first.label), dialog, () -> {
+            Button start = button(a, a.getString(R.string.agvn_repair_start, first.label), dialog, () -> {
                 if (AgvnRepair.start(a, s, f, first)) restart(a, s, first, restartGame);
-            }));
+            });
+            box.addView(AgvnFixHelp.beside(a, start, left)); // what each of the fixes above does
         }
         for (AgvnFixes.Fix other : AgvnFixes.applicable(a, s, f, Collections.emptySet(), state)) {
             if (other.changesGame()) continue; // "Gửi nhật ký", Android's settings: right away, no new start

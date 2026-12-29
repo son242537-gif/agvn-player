@@ -17,6 +17,7 @@ import androidx.lifecycle.LifecycleOwner;
 import com.winlator.cmod.R;
 import com.winlator.cmod.container.Shortcut;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Properties;
 
@@ -76,6 +77,8 @@ public final class AgvnDoctorDialog {
         TextView game = text(a, a.getString(R.string.agvn_doctor_game, s.name), 13, false);
         game.setAlpha(0.7f);
         box.addView(game);
+        int step = AgvnStartStep.text(f.params); // how far the start came
+        if (step != 0) box.addView(text(a, a.getString(step, f.params.get(AgvnStartStep.SECONDS)), 15, false));
         box.addView(text(a, f.cause(), 15, false));
         String auto = AgvnAutoFix.plan(a, s, f, fixes, state); // what the app tried by itself, what the next "Chơi" tries
         if (!auto.isEmpty()) box.addView(text(a, auto, 15, true));
@@ -100,7 +103,7 @@ public final class AgvnDoctorDialog {
                     AgvnRelaunch.start(a, s);
                 }
             });
-            box.addView(b);
+            box.addView(AgvnFixHelp.beside(a, b, Collections.singletonList(fix)));
             restarts |= fix.changesGame();
         }
         if (restarts) {

@@ -102,6 +102,11 @@ public final class AgvnSessionTrack {
         return unseen;
     }
 
+    /** Wine's desktop drew: Windows is up, if not the game. */
+    static boolean desktopSeen() {
+        return desktopSeen;
+    }
+
     /** When this game first showed a frame (wall clock), 0 before that. */
     static long firstFrameMs() {
         return firstFrameMs;

@@ -200,14 +200,14 @@ final class AgvnRepair {
         if (!AgvnFixApply.apply(a, s, fix, state)) return false;
         trying(state, fix);
         AgvnGoodConfig.save(a, s, state);
-        AgvnSessionLog.event("Tự sửa lỗi: người chơi báo \"" + finding.title() + "\", thử: " + fix.label);
+        AgvnSessionLog.event("Tự sửa lỗi: người chơi báo \"" + finding.title() + "\", thử: " + fix.id + " – " + fix.label);
         return true;
     }
 
     /** The player says the problem is gone: the fix stays, and the game's settings are its good ones. */
     static void fixed(Context a, Shortcut s) {
         Properties state = AgvnGoodConfig.load(a, s);
-        AgvnSessionLog.event("Tự sửa lỗi: hết lỗi nhờ " + label(state));
+        AgvnSessionLog.event("Tự sửa lỗi: hết lỗi nhờ " + trying(state) + " – " + label(state));
         clear(state);
         AgvnGoodConfig.setGood(state, AgvnGoodConfig.snapshot(s));
         AgvnGoodConfig.save(a, s, state);
@@ -219,7 +219,8 @@ final class AgvnRepair {
      */
     static AgvnFixes.Fix next(Activity a, Shortcut s) {
         Properties state = AgvnGoodConfig.load(a, s);
-        AgvnSessionLog.event("Tự sửa lỗi: vẫn còn lỗi với " + label(state) + ", trả cấu hình về như trước");
+        AgvnSessionLog.event("Tự sửa lỗi: vẫn còn lỗi với " + trying(state) + " – " + label(state)
+                + ", trả cấu hình về như trước");
         AgvnRepairEnd.goBack(s, state);
         s.saveData();
         AgvnProblemCatalog.Finding f = AgvnDoctor.catalog(a).finding(symptom(state), AgvnGodotGame.params(s));
@@ -227,7 +228,7 @@ final class AgvnRepair {
             if (!AgvnFixApply.apply(a, s, fix, state)) continue;
             trying(state, fix);
             AgvnGoodConfig.save(a, s, state);
-            AgvnSessionLog.event("Tự sửa lỗi: thử tiếp " + fix.label);
+            AgvnSessionLog.event("Tự sửa lỗi: thử tiếp " + fix.id + " – " + fix.label);
             return fix;
         }
         clear(state);
