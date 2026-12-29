@@ -8,7 +8,7 @@
     <string name="agvn_nc_nen_left_delete">Hapus</string>
     <string name="agvn_nc_nen_left_deleted">Sisa ekstraksi dihapus, ruang kosong bertambah %1$s.</string>
     <string name="agvn_nc_nen_left_not_deleted">Sisanya belum terhapus semua. Aplikasi akan bertanya lagi saat dibuka berikutnya.</string>
-    <string name="agvn_nc_nen_busy">Aplikasi sedang mengekstrak atau memeriksa file lain. Tunggu sampai selesai, lalu ketuk lagi.</string>
+    <string name="agvn_nc_nen_busy">Aplikasi sedang mengekstrak, menyalin, menghapus, atau memeriksa file lain. Tunggu sampai selesai, lalu ketuk lagi.</string>
     <string name="agvn_nc_nen_keep_open">Anda boleh pindah ke aplikasi lain, proses ini tetap berjalan (lihat notifikasi). Jangan tutup AGVN Player dengan menggesernya.</string>
     <string name="agvn_nc_nen_check_action">Periksa file game</string>
     <string name="agvn_nc_nen_check_title">Memeriksa file %1$s</string>
@@ -26,4 +26,12 @@
     <string name="agvn_nc_nen_check_told_good">Pemeriksaan selesai: file %1$s lengkap dan sama dengan aslinya.</string>
     <string name="agvn_nc_nen_check_told_bad">Pemeriksaan selesai: %1$s punya %2$d file yang hilang atau berbeda. Ketuk untuk membuka AGVN Player.</string>
     <string name="agvn_nc_nen_waiting">Arsip yang belum diekstrak</string>
+    <string name="agvn_nc_nen_copy_progress">Menyalin %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_move_progress">Memindahkan %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_copied">%1$s selesai disalin.</string>
+    <string name="agvn_nc_nen_moved">%1$s selesai dipindahkan.</string>
+    <string name="agvn_nc_nen_moved_games">Pustaka sudah memakai tempat baru game ini.</string>
+    <string name="agvn_nc_nen_deleted">%1$s sudah dihapus.</string>
+    <string name="agvn_nc_nen_not_deleted">%1$s belum terhapus semua. Coba hapus lagi.</string>
+    <string name="agvn_nc_nen_rename_taken">\"%1$s\" sudah ada di sini. Pilih nama lain.</string>
 </resources>

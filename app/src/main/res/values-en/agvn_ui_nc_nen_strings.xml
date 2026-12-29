@@ -8,7 +8,7 @@
     <string name="agvn_nc_nen_left_delete">Delete</string>
     <string name="agvn_nc_nen_left_deleted">Deleted. %1$s is free again.</string>
     <string name="agvn_nc_nen_left_not_deleted">Not all of it could be deleted. The app will ask again next time.</string>
-    <string name="agvn_nc_nen_busy">The app is busy extracting or checking other files. Wait until it is done, then tap again.</string>
+    <string name="agvn_nc_nen_busy">The app is busy extracting, copying, deleting or checking other files. Wait until it is done, then tap again.</string>
     <string name="agvn_nc_nen_keep_open">You can switch to another app; this keeps running (see the notification). Do not swipe AGVN Player away.</string>
     <string name="agvn_nc_nen_check_action">Check game files</string>
     <string name="agvn_nc_nen_check_title">Checking the files of %1$s</string>
@@ -26,4 +26,12 @@
     <string name="agvn_nc_nen_check_told_good">Check finished: the files of %1$s are complete and match.</string>
     <string name="agvn_nc_nen_check_told_bad">Check finished: %1$s has %2$d missing or different files. Tap to open AGVN Player.</string>
     <string name="agvn_nc_nen_waiting">Archives not extracted yet</string>
+    <string name="agvn_nc_nen_copy_progress">Copying %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_move_progress">Moving %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_copied">%1$s was copied.</string>
+    <string name="agvn_nc_nen_moved">%1$s was moved.</string>
+    <string name="agvn_nc_nen_moved_games">The library now uses the game\'s new place.</string>
+    <string name="agvn_nc_nen_deleted">%1$s was deleted.</string>
+    <string name="agvn_nc_nen_not_deleted">Not all of %1$s could be deleted. Try deleting it again.</string>
+    <string name="agvn_nc_nen_rename_taken">\"%1$s\" is already here. Choose another name.</string>
 </resources>

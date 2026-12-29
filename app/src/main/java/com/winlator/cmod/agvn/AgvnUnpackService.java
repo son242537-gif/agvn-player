@@ -135,7 +135,7 @@ public final class AgvnUnpackService extends Service {
                 .setSmallIcon(R.drawable.winlator_mark)
                 .setContentTitle(context.getString(R.string.app_name))
                 .setContentText(context.getString(progressText, archive, permille / 10))
-                .setProgress(1000, permille, false)
+                .setProgress(1000, permille, permille == 0) // still opening, or work that has no percent
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .setOnlyAlertOnce(true)
                 .setOngoing(true)

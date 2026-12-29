@@ -8,7 +8,7 @@
     <string name="agvn_nc_nen_left_delete">删除</string>
     <string name="agvn_nc_nen_left_deleted">已删除未完成的部分，释放了 %1$s。</string>
     <string name="agvn_nc_nen_left_not_deleted">未能全部删除。下次打开应用时会再次询问。</string>
-    <string name="agvn_nc_nen_busy">应用正在解压或检查其他文件。请等完成后再点。</string>
+    <string name="agvn_nc_nen_busy">应用正在解压、复制、删除或检查其他文件。请等完成后再点。</string>
     <string name="agvn_nc_nen_keep_open">可以切换到其他应用，这项工作会继续进行（见通知栏）。请不要划掉 AGVN Player。</string>
     <string name="agvn_nc_nen_check_action">检查游戏文件</string>
     <string name="agvn_nc_nen_check_title">正在检查 %1$s 的文件</string>
@@ -26,4 +26,12 @@
     <string name="agvn_nc_nen_check_told_good">检查完成：%1$s 的文件完整，与原版一致。</string>
     <string name="agvn_nc_nen_check_told_bad">检查完成：%1$s 有 %2$d 个文件缺失或与原版不同。点按打开 AGVN Player。</string>
     <string name="agvn_nc_nen_waiting">尚未解压的压缩包</string>
+    <string name="agvn_nc_nen_copy_progress">正在复制 %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_move_progress">正在移动 %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_copied">%1$s 已复制完成。</string>
+    <string name="agvn_nc_nen_moved">%1$s 已移动完成。</string>
+    <string name="agvn_nc_nen_moved_games">游戏库已改用游戏的新位置。</string>
+    <string name="agvn_nc_nen_deleted">%1$s 已删除。</string>
+    <string name="agvn_nc_nen_not_deleted">%1$s 未能全部删除，请再删一次。</string>
+    <string name="agvn_nc_nen_rename_taken">这里已有“%1$s”，请换一个名称。</string>
 </resources>

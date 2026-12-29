@@ -55,7 +55,6 @@
     <string name="agvn_ui_app_fm_success">成功！</string>
     <string name="agvn_ui_app_fm_cancelled">已取消</string>
     <string name="agvn_ui_app_fm_paste_error">出错：%1$s。原文件已保留。</string>
-    <string name="agvn_ui_app_fm_calculating">正在计算...</string>
     <string name="agvn_ui_app_fm_rename_failed">重命名失败</string>
     <string name="agvn_ui_app_fm_run_open">运行 / 打开</string>
     <string name="agvn_ui_app_fm_add_this_game">添加这个游戏</string>

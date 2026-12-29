@@ -55,7 +55,6 @@
     <string name="agvn_ui_app_fm_success">Tagumpay!</string>
     <string name="agvn_ui_app_fm_cancelled">Kinansela</string>
     <string name="agvn_ui_app_fm_paste_error">Error: %1$s. Nanatili ang orihinal na file.</string>
-    <string name="agvn_ui_app_fm_calculating">Kinakalkula...</string>
     <string name="agvn_ui_app_fm_rename_failed">Nabigo ang pagpapalit ng pangalan</string>
     <string name="agvn_ui_app_fm_run_open">Patakbuhin / Buksan</string>
     <string name="agvn_ui_app_fm_add_this_game">Idagdag ang game na ito</string>

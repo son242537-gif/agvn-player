@@ -55,7 +55,6 @@
     <string name="agvn_ui_app_fm_success">Berhasil!</string>
     <string name="agvn_ui_app_fm_cancelled">Dibatalkan</string>
     <string name="agvn_ui_app_fm_paste_error">Error: %1$s. File asli tetap disimpan.</string>
-    <string name="agvn_ui_app_fm_calculating">Menghitung...</string>
     <string name="agvn_ui_app_fm_rename_failed">Gagal mengganti nama</string>
     <string name="agvn_ui_app_fm_run_open">Jalankan / Buka</string>
     <string name="agvn_ui_app_fm_add_this_game">Tambah game ini</string>

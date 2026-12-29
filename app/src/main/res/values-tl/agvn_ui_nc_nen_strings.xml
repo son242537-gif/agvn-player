@@ -8,7 +8,7 @@
     <string name="agvn_nc_nen_left_delete">Burahin</string>
     <string name="agvn_nc_nen_left_deleted">Nabura na ang naiwan. Nadagdagan ng %1$s ang bakanteng espasyo.</string>
     <string name="agvn_nc_nen_left_not_deleted">Hindi nabura ang lahat ng naiwan. Magtatanong ulit ang app sa susunod na pagbukas.</string>
-    <string name="agvn_nc_nen_busy">Abala ang app sa pag-extract o pag-check ng ibang file. Hintaying matapos, saka pindutin ulit.</string>
+    <string name="agvn_nc_nen_busy">Abala ang app sa pag-extract, pagkopya, pagbura o pag-check ng ibang file. Hintaying matapos, saka pindutin ulit.</string>
     <string name="agvn_nc_nen_keep_open">Puwede kang lumipat sa ibang app; tuloy pa rin ito (tingnan sa notification). Huwag i-swipe pasara ang AGVN Player.</string>
     <string name="agvn_nc_nen_check_action">I-check ang mga file ng game</string>
     <string name="agvn_nc_nen_check_title">Chine-check ang mga file ng %1$s</string>
@@ -26,4 +26,12 @@
     <string name="agvn_nc_nen_check_told_good">Tapos na ang pag-check: kumpleto at tugma ang mga file ng %1$s.</string>
     <string name="agvn_nc_nen_check_told_bad">Tapos na ang pag-check: may %2$d kulang o naiibang file ang %1$s. I-tap para buksan ang AGVN Player.</string>
     <string name="agvn_nc_nen_waiting">Mga archive na hindi pa na-extract</string>
+    <string name="agvn_nc_nen_copy_progress">Kinokopya ang %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_move_progress">Inililipat ang %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_copied">Nakopya na ang %1$s.</string>
+    <string name="agvn_nc_nen_moved">Nailipat na ang %1$s.</string>
+    <string name="agvn_nc_nen_moved_games">Ginagamit na ng library ang bagong lugar ng game.</string>
+    <string name="agvn_nc_nen_deleted">Nabura na ang %1$s.</string>
+    <string name="agvn_nc_nen_not_deleted">Hindi nabura ang lahat ng %1$s. Subukang burahin ulit.</string>
+    <string name="agvn_nc_nen_rename_taken">Mayroon nang \"%1$s\" dito. Pumili ng ibang pangalan.</string>
 </resources>

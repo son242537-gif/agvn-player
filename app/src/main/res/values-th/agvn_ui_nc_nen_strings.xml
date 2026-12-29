@@ -8,7 +8,7 @@
     <string name="agvn_nc_nen_left_delete">ลบ</string>
     <string name="agvn_nc_nen_left_deleted">ลบส่วนที่ค้างแล้ว ได้พื้นที่ว่างเพิ่ม %1$s</string>
     <string name="agvn_nc_nen_left_not_deleted">ยังลบส่วนที่ค้างได้ไม่หมด แอปจะถามอีกครั้งเมื่อเปิดครั้งหน้า</string>
-    <string name="agvn_nc_nen_busy">แอปกำลังแตกไฟล์หรือตรวจไฟล์อื่นอยู่ รอให้เสร็จแล้วกดอีกครั้ง</string>
+    <string name="agvn_nc_nen_busy">แอปกำลังแตกไฟล์ คัดลอก ลบ หรือตรวจไฟล์อื่นอยู่ รอให้เสร็จแล้วกดอีกครั้ง</string>
     <string name="agvn_nc_nen_keep_open">สลับไปใช้แอปอื่นได้ งานนี้ยังทำงานต่อ (ดูที่การแจ้งเตือน) อย่าปัดปิด AGVN Player</string>
     <string name="agvn_nc_nen_check_action">ตรวจไฟล์เกม</string>
     <string name="agvn_nc_nen_check_title">กำลังตรวจไฟล์ของ %1$s</string>
@@ -26,4 +26,12 @@
     <string name="agvn_nc_nen_check_told_good">ตรวจเสร็จแล้ว ไฟล์ของ %1$s ครบและตรงกับต้นฉบับ</string>
     <string name="agvn_nc_nen_check_told_bad">ตรวจเสร็จแล้ว %1$s มีไฟล์ที่ขาดหรือไม่ตรงกับต้นฉบับ %2$d ไฟล์ แตะเพื่อเปิด AGVN Player</string>
     <string name="agvn_nc_nen_waiting">ไฟล์บีบอัดที่ยังไม่ได้แตก</string>
+    <string name="agvn_nc_nen_copy_progress">กำลังคัดลอก %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_move_progress">กำลังย้าย %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_copied">คัดลอก %1$s เสร็จแล้ว</string>
+    <string name="agvn_nc_nen_moved">ย้าย %1$s เสร็จแล้ว</string>
+    <string name="agvn_nc_nen_moved_games">คลังเกมใช้ที่อยู่ใหม่ของเกมแล้ว</string>
+    <string name="agvn_nc_nen_deleted">ลบ %1$s แล้ว</string>
+    <string name="agvn_nc_nen_not_deleted">ยังลบ %1$s ได้ไม่หมด ลองลบอีกครั้ง</string>
+    <string name="agvn_nc_nen_rename_taken">มี \"%1$s\" อยู่ที่นี่แล้ว โปรดตั้งชื่ออื่น</string>
 </resources>

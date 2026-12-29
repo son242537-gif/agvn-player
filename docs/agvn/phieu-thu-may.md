@@ -160,6 +160,9 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
      `find . -type f ! -name .nomedia -print0 | sort -z | xargs -0 sha256sum | sha256sum`.
    - Làm hai lần, lần sau đảo thứ tự. 7-Zip nhanh hơn rõ trên cả hai máy, hai mã giống nhau, máy 4 GB không tắt app nào:
      thêm `SEVEN_Z` vào `PROGRAM_FIRST` trong `AgvnUnpack.java` (một dòng). Không thì để như cũ.
+8. Quản lý tệp: chép một thư mục game vài GB, khóa màn hình ba phút rồi mở lại: thông báo vẫn chạy phần trăm, chép xong đủ.
+   Chép lần nữa, xoay máy giữa chừng: xong thì danh sách tự hiện thư mục mới. Cắt một game đã có trong thư viện sang thẻ nhớ
+   rồi dán, sau đó đổi tên thư mục của nó: "Thư viện đã nhận chỗ mới của game", bìa còn, bấm Chơi vẫn vào, save còn.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

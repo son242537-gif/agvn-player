@@ -10,7 +10,7 @@
     <string name="agvn_nc_nen_left_delete">Xóa</string>
     <string name="agvn_nc_nen_left_deleted">Đã xóa phần dở, máy trống thêm %1$s.</string>
     <string name="agvn_nc_nen_left_not_deleted">Chưa xóa hết được phần dở. Lần sau mở app sẽ hỏi lại.</string>
-    <string name="agvn_nc_nen_busy">App đang bận giải nén hoặc kiểm tra tệp khác. Chờ xong rồi bấm lại.</string>
+    <string name="agvn_nc_nen_busy">App đang bận giải nén, chép, xóa hoặc kiểm tra tệp khác. Chờ xong rồi bấm lại.</string>
     <string name="agvn_nc_nen_keep_open">Bạn có thể chuyển sang app khác, việc này vẫn chạy tiếp (xem ở thanh thông báo). Đừng vuốt tắt AGVN Player.</string>
     <!-- a button on the game's page -->
     <string name="agvn_nc_nen_check_action">Kiểm tra tệp của game</string>
@@ -34,4 +34,14 @@
     <string name="agvn_nc_nen_check_told_bad">Đã kiểm tra xong: %1$s có %2$d tệp thiếu hoặc khác bản gốc. Chạm để mở AGVN Player.</string>
     <!-- above the archives in Download that were offered and skipped, in "Thêm game" -->
     <string name="agvn_nc_nen_waiting">Tệp nén chưa giải nén</string>
+    <!-- the file manager; %1$s: a file or folder. The first two: the notification, with the percent done -->
+    <string name="agvn_nc_nen_copy_progress">Đang chép %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_move_progress">Đang chuyển %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_copied">Đã chép xong %1$s.</string>
+    <string name="agvn_nc_nen_moved">Đã chuyển xong %1$s.</string>
+    <!-- a game that is in the library was moved or renamed -->
+    <string name="agvn_nc_nen_moved_games">Thư viện đã nhận chỗ mới của game.</string>
+    <string name="agvn_nc_nen_deleted">Đã xóa %1$s.</string>
+    <string name="agvn_nc_nen_not_deleted">Chưa xóa hết được %1$s. Hãy thử xóa lại.</string>
+    <string name="agvn_nc_nen_rename_taken">Ở đây đã có \"%1$s\". Hãy chọn tên khác.</string>
 </resources>
