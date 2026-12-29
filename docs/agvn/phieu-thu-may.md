@@ -246,7 +246,11 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
     trang của game: vẫn chạy, và với exe Enigma thì còn save của "Chạy nhẹ" (cùng nằm ở `www/save` cạnh exe). Thêm lại game
     đó và chọn "Chạy bằng Windows": như trước đây. Máy gần đầy: app nói thiếu bao nhiêu, không để lại tệp nào. Thay
     `package.nw` bằng bản khác rồi thêm lại game, hoặc chép bằng "Chép bản dịch, bản vá": app hỏi "Bung lại", xong thì chơi
-    bản mới, save vẫn còn. Đang bung mà tắt app: lần mở sau có hộp "Có phần chép dở".
+    bản mới, save vẫn còn. Exe của bản mới tên khác (`Game 1.1.exe` thay `Game.exe`): app cũng hỏi. Đã chép một bản dịch rồi
+    mới "Bung lại": "Gỡ" bản dịch đó không đụng tới bản mới. Đang bung mà tắt app: lần mở sau có hộp "Có phần chép dở"; tắt
+    đúng lúc gần xong 100%: không có hộp đó, hoặc vẫn chơi được bản cũ hay bản mới, không lúc nào game mất trang.
+23. Game web đóng gói đã có trong thư viện và đang chạy bằng Windows: đổi tên thư mục game trong Quản lý tệp của máy, "Thêm
+    game" ở chỗ mới, chọn bung, rồi "Dùng lại mục cũ". Game vào "Chạy nhẹ"; lưu, rồi "Sao lưu" và "Xuất save" thấy save đó.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

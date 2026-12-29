@@ -45,22 +45,34 @@ final class AgvnWebPackOffer {
         return true;
     }
 
+    /** What is asked about for a game of {@code engine} whose exe is {@code exe}: pages never unpacked, or replaced since. */
+    static boolean due(File dir, File exe, GameExeResolver.Engine engine, AgvnProfile profile) {
+        boolean unpacked = AgvnWebPack.folder(dir) != null;
+        if (!unpacked && engine != GameExeResolver.Engine.UNKNOWN || AgvnRunMode.saysWindows(profile)) return false;
+        try (AgvnWebPack pack = AgvnWebPack.find(dir, exe)) {
+            return pack != null;
+        }
+    }
+
     /** Files of the game in {@code dir} were replaced: asks when its pages came from one of them. */
     static void replaced(MainActivity a, File dir, String title) {
         look(a, dir, null, title, false, () -> {});
     }
 
     /** {@code added}: to be asked about pages never unpacked too. {@code go}: what comes after, whatever the answer. */
-    private static void look(MainActivity a, File dir, File exe, String title, boolean added, Runnable go) {
+    private static void look(MainActivity a, File dir, File known, String title, boolean added, Runnable go) {
         new Thread(() -> {
+            String name = known == null ? GameExeResolver.resolveExe(dir, GameExeResolver.detectEngine(dir)) : null;
+            File exe = name != null ? new File(dir, name) : known;
             long found = 0;
             boolean changed = false;
             try {
                 if ((added || AgvnWebPack.folder(dir) != null)
                         && !AgvnRunMode.saysWindows(AgvnGameImporter.profileFor(dir, AgvnProfileCatalog.get(a), new HashMap<>()))) {
-                    changed = AgvnWebPackMark.changed(dir) != null;
                     try (AgvnWebPack pack = AgvnWebPack.find(dir, exe)) {
                         if (pack != null) found = pack.bytes;
+                        File other = AgvnWebPackMark.changed(dir, exe);
+                        changed = other != null && (pack != null || AgvnWebPackMark.had(dir, other));
                     }
                 }
             } catch (RuntimeException e) {
@@ -89,12 +101,14 @@ final class AgvnWebPackOffer {
 
     private static void unpack(MainActivity a, File dir, File exe, String title, boolean old, Runnable go) {
         AgvnUnpackException[] error = {null};
+        boolean[] card = {false};
         AgvnFileWork.<Boolean>start(a, a.getString(R.string.agvn_nc_nen_web_title, title), R.string.agvn_nc_nen_web_progress, title, listener -> {
             File work = AgvnWebPackPlace.work(dir);
             AgvnUnpackStopped.copying(a, work, title);
             try (AgvnWebPack pack = AgvnWebPack.find(dir, exe)) {
                 if (pack == null) throw new AgvnUnpackException(AgvnUnpackException.Reason.DAMAGED);
                 pack.unpack(dir, listener, -1);
+                card[0] = old && AgvnWebPackCard.follow(a, dir);
                 return true;
             } catch (AgvnUnpackException e) {
                 if (e.reason == AgvnUnpackException.Reason.CANCELLED) return null;
@@ -111,6 +125,7 @@ final class AgvnWebPackOffer {
                 failed(a, title, old, error[0], go);
                 return;
             }
+            if (card[0]) AgvnProfileUpdate.reload(a); // the library shows the card as it was
             if (old) Toast.makeText(a, a.getString(R.string.agvn_nc_nen_web_again_done, title), Toast.LENGTH_LONG).show();
             go.run();
         });

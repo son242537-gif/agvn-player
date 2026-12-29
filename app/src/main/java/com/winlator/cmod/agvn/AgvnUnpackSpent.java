@@ -140,7 +140,8 @@ final class AgvnUnpackSpent {
         }
     }
 
-    private static void sync(File dir) throws IOException {
+    /** All files in {@code dir} are on the storage for good. */
+    static void sync(File dir) throws IOException {
         File[] files = dir.listFiles();
         if (files == null) throw new IOException(dir.getPath());
         for (File f : files) {

@@ -61,9 +61,14 @@ final class AgvnUnpackLeftover {
     /** What the copy {@code note} tells of has left; null for nothing. */
     static AgvnUnpackLeftover ofCopy(String note) {
         String[] lines = note.split("\n", 3);
-        if (lines.length < 3 || !isCopy(new File(lines[1]))) return null;
+        File work = lines.length < 3 ? null : new File(lines[1]), game = work != null ? work.getParentFile() : null;
+        if (game != null && work.equals(AgvnWebPackPlace.work(game))) { // whole pages are none
+            AgvnWebPackPlace.mend(game);
+            AgvnWebPackPlace.clear(game);
+        }
+        if (work == null || !isCopy(work)) return null;
         try {
-            return new AgvnUnpackLeftover(new File(lines[1]), Long.parseLong(lines[0]), lines[2], true);
+            return new AgvnUnpackLeftover(work, Long.parseLong(lines[0]), lines[2], true);
         } catch (NumberFormatException e) {
             return null;
         }

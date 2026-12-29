@@ -98,6 +98,7 @@ public final class AgvnHtmlGame {
         if (godot) return AgvnGodotLight.start(activity, from, extras);
         // an NW.js page game imported before Chạy nhẹ took such games gets it now (AgvnNwjsLight)
         String index = RUNNER_HTML.equals(runner) ? extras.get(EXTRA_INDEX) : AgvnNwjsLight.take(activity, from, extras);
+        if (index != null && !AgvnElectronGame.exists(new File(index))) AgvnWebPackPlace.mend(AgvnLightGame.folderOf(new File(index)));
         if (index == null || !AgvnElectronGame.exists(new File(index))) return false; // a page may lie in an app.asar
         Intent intent = new Intent(activity, AgvnHtmlActivity.class);
         if (from.getExtras() != null) intent.putExtras(from.getExtras());

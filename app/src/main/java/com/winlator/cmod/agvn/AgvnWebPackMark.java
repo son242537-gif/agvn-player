@@ -24,34 +24,58 @@ final class AgvnWebPackMark {
 
     private AgvnWebPackMark() {}
 
-    /** The pages in {@code gameDir} are what its files hold now. {@code exe}: the game's, or null. */
-    static void note(File gameDir, File exe) {
-        String name = exe != null ? gameDir.toPath().relativize(exe.toPath()).toString() : "";
-        String text = name + "\n" + mark(packed(gameDir, exe));
-        try (FileOutputStream out = new FileOutputStream(new File(AgvnWebPack.folder(gameDir), FILE))) {
+    /** All of {@code pages} is there, and is what {@code gameDir}'s package.nw, or else its {@code exe}, holds now. */
+    static void note(File pages, File gameDir, File exe) {
+        File nw = new File(gameDir, NW), packed = nw.isFile() ? nw : exe;
+        String text = gameDir.toPath().relativize(packed.toPath()) + "\n" + mark(packed);
+        try (FileOutputStream out = new FileOutputStream(new File(pages, FILE))) {
             out.write(text.getBytes(StandardCharsets.UTF_8));
         } catch (IOException e) {
             // the pages are good all the same: a new version is not told then
         }
     }
 
-    /** The exe {@link #note} was told of, or null. */
-    static File exe(File gameDir) {
-        String[] noted = read(gameDir);
-        return noted == null || noted[0].isEmpty() ? null : new File(gameDir, noted[0]);
+    /** True when {@link #note} was the last thing done to {@code pages}: none of them is missing. */
+    static boolean on(File pages) {
+        return new File(pages, FILE).isFile();
     }
 
-    /** The file that holds other pages than the unpacked ones; null when they are of now, or there are none. */
-    static File changed(File gameDir) {
+    static void remove(File pages) {
+        new File(pages, FILE).delete();
+    }
+
+    /** Tells the pages {@code gameDir} has now from other ones; "" when nothing is known of them. */
+    static String of(File gameDir) {
         String[] noted = read(gameDir);
-        File packed = noted != null ? packed(gameDir, exe(gameDir)) : null;
+        return noted != null ? noted[1] : "";
+    }
+
+    /**
+     * The file that may hold other pages than the unpacked ones; null when they are of now, or there are none. The one they came
+     * from, once it was replaced, else package.nw or the game's {@code exe} of now (or null): a new version may have another name.
+     */
+    static File changed(File gameDir, File exe) {
+        if (AgvnWebPack.folder(gameDir) == null) return null;
+        File from = from(gameDir), nw = new File(gameDir, NW);
+        if (other(from, gameDir)) return from;
+        File now = nw.isFile() ? nw : exe;
+        return other(now, gameDir) ? now : null;
+    }
+
+    private static boolean other(File packed, File gameDir) {
         String mark = mark(packed);
-        return mark == null || mark.equals(noted[1]) ? null : packed;
+        return mark != null && !mark.equals(of(gameDir));
     }
 
-    private static File packed(File gameDir, File exe) {
-        File nw = new File(gameDir, NW);
-        return nw.isFile() ? nw : exe;
+    /** True when {@code file} surely had pages: with none in it now, something is wrong with it. An exe may be one that never had. */
+    static boolean had(File gameDir, File file) {
+        return file.equals(from(gameDir)) || file.getName().equals(NW);
+    }
+
+    /** The file the pages came from, or null. */
+    private static File from(File gameDir) {
+        String[] noted = read(gameDir);
+        return noted != null ? new File(gameDir, noted[0]) : null;
     }
 
     private static String[] read(File gameDir) {

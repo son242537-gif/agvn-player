@@ -42,6 +42,8 @@ final class AgvnWebPack implements AgvnArchiveReader {
     private final List<Integer> at = new ArrayList<>();
     /** What they take. */
     final long bytes;
+    /** The game they are unpacked for. */
+    private File gameDir;
 
     private AgvnWebPack(AgvnArchiveReader packed, String root, File exe) {
         this.packed = packed;
@@ -83,11 +85,14 @@ final class AgvnWebPack implements AgvnArchiveReader {
 
     /**
      * The pages packed in {@code gameDir} or in its {@code exe}, when "Chạy nhẹ" can run them; else null, as when they
-     * are unpacked already and no others have come since. To be closed.
+     * are unpacked already and no others have come since. To be closed. Slow: off the main thread.
      */
     static AgvnWebPack find(File gameDir, File exe) {
-        File nw = new File(gameDir, AgvnWebPackMark.NW), from = folder(gameDir) != null ? AgvnWebPackMark.exe(gameDir) : exe;
-        if (folder(gameDir) != null && AgvnWebPackMark.changed(gameDir) == null) return null;
+        AgvnWebPackPlace.mend(gameDir);
+        AgvnWebPackPlace.clear(gameDir);
+        boolean older = folder(gameDir) != null;
+        File nw = new File(gameDir, AgvnWebPackMark.NW), from = older ? AgvnWebPackMark.changed(gameDir, exe) : exe;
+        if (older && from == null) return null;
         AgvnWebPack found = nw.isFile() ? of(() -> AgvnWebPackZip.open(nw), from) : null;
         if (found == null && from != null && from.isFile()) found = of(() -> AgvnWebPackZip.open(from), from);
         return found != null || from == null ? found : of(() -> AgvnWebPackEnigma.open(from), from);
@@ -164,7 +169,17 @@ final class AgvnWebPack implements AgvnArchiveReader {
     File unpack(File gameDir, AgvnUnpack.Listener listener, long freeBytes) throws AgvnUnpackException {
         AgvnArchiveKind.Volumes named = new AgvnArchiveKind.Volumes();
         named.baseName = FOLDER;
-        return AgvnWebPackPlace.settle(gameDir, AgvnUnpack.write(this, named, false, gameDir, listener, freeBytes).dir, exe);
+        this.gameDir = gameDir;
+        try {
+            return AgvnWebPackPlace.settle(gameDir, AgvnUnpack.write(this, named, false, gameDir, listener, freeBytes).dir);
+        } finally {
+            AgvnWebPackPlace.mend(gameDir);
+        }
+    }
+
+    @Override
+    public void finish() throws AgvnUnpackException {
+        AgvnWebPackPlace.ready(gameDir, exe);
     }
 
     @Override

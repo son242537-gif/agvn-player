@@ -21,25 +21,28 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 public class AgvnWebPackTest {
     @Rule public final TemporaryFolder tmp = new TemporaryFolder();
     private static final AgvnUnpackFixtures.Quiet QUIET = new AgvnUnpackFixtures.Quiet();
-    private static final String[] MV = {"package.json", "www/index.html", "www/js/rpg_core.js", "www/data/System.json", "www/img/絵.png",
+    static final String[] MV = {"package.json", "www/index.html", "www/js/rpg_core.js", "www/data/System.json", "www/img/絵.png",
             "nw.dll", "locales/en-US.pak", "nw_100_percent.pak", "icudtl.dat"};
 
     private static byte[] content(String name) {
         return AgvnUnpackFixtures.bytes(name.equals("package.json") ? "{\"name\":\"\",\"main\":\"www/index.html\"}" : name + " and what it holds");
     }
 
-    private static byte[] zip(String... names) throws IOException {
+    static byte[] zip(String... names) throws IOException {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (ZipOutputStream out = new ZipOutputStream(bytes)) {
             for (String name : names) {
@@ -204,13 +207,13 @@ public class AgvnWebPackTest {
             byte[] exe = packed.equals("Game.exe") ? AgvnUnpackFixtures.bytes("MZ the whole of NW.js") : new byte[0];
             File dir = game("new " + packed, packed, join(exe, zip(MV))), file = new File(dir, packed), pages = unpacked(dir);
             assertTrue(file.setLastModified(1_000_000_000_000L));
-            assertNull("moved to the card: another time, the same file", AgvnWebPackMark.changed(dir));
+            assertNull("moved to the card: another time, the same file", AgvnWebPackMark.changed(dir, null));
 
             byte[] broken = zip(MV);
             broken[new String(broken, StandardCharsets.ISO_8859_1).indexOf("www/data/System.json") + 25] ^= 0x55;
             AgvnUnpackFixtures.write(file, join(exe, broken));
             // the list at the end tells nothing of it, the bytes do
-            assertEquals(file, AgvnWebPackMark.changed(dir));
+            assertEquals(file, AgvnWebPackMark.changed(dir, null));
             try (AgvnWebPack pack = AgvnWebPack.find(dir, null)) {
                 pack.unpack(dir, QUIET, -1);
                 fail();
@@ -221,15 +224,110 @@ public class AgvnWebPackTest {
             String[] names = MV.clone();
             names[4] = "www/img/new.png";
             AgvnUnpackFixtures.write(file, join(exe, zip(names)));
-            assertEquals(file, AgvnWebPackMark.changed(dir));
+            assertEquals(file, AgvnWebPackMark.changed(dir, null));
             assertEquals(pages, AgvnWebPack.find(dir, null).unpack(dir, QUIET, -1));
             assertTrue(new File(pages, "www/img/new.png").isFile());
             assertFalse("nothing of the old ones", new File(pages, "www/img/絵.png").exists());
-            assertNull(AgvnWebPackMark.changed(dir));
+            assertNull(AgvnWebPackMark.changed(dir, null));
             assertNull(AgvnWebPack.find(dir, new File(dir, "Game.exe")));
             String[] left = dir.list((d, name) -> name.contains("agvn"));
             assertArrayEquals("no second folder, nothing hidden", new String[]{"agvn-web"}, left);
         }
+    }
+
+    /** {@code dir} as the phone has it when the app is ended now, in another folder. */
+    private File ended(File dir, String name) throws IOException {
+        File copy = new File(tmp.getRoot(), name);
+        try (Stream<Path> all = Files.walk(dir.toPath())) {
+            for (Path from : (Iterable<Path>) all::iterator) Files.copy(from, copy.toPath().resolve(dir.toPath().relativize(from).toString()));
+        }
+        return copy;
+    }
+
+    @Test
+    public void anAppEndedWhileThePagesChangeLeavesTheGameWholeOnes() throws Exception {
+        File dir = game("ended", "package.nw", zip(MV)), first = new File(tmp.getRoot(), "first");
+        AgvnUnpack.Listener stops = new AgvnUnpackFixtures.Quiet() {
+            @Override
+            public void onProgress(long done, long total, String name) {
+                if (name.isEmpty()) try { // all of it is there, and gets its name next
+                    ended(dir, first.exists() ? "second" : "first");
+                } catch (IOException e) {
+                    throw new AssertionError(e);
+                }
+            }
+        };
+        File pages = AgvnWebPack.find(dir, new File(dir, "Game.exe")).unpack(dir, stops, -1);
+        AgvnWebPackPlace.mend(first);
+        assertTrue(new File(first, "agvn-web/www/img/絵.png").isFile());
+        assertNull("known, so a later version is told of", AgvnWebPackMark.changed(first, null));
+
+        String[] names = MV.clone();
+        names[4] = "www/img/new.png";
+        AgvnUnpackFixtures.write(new File(dir, "package.nw"), zip(names));
+        AgvnWebPack.find(dir, null).unpack(dir, stops, -1);
+        File second = new File(tmp.getRoot(), "second"), work = AgvnWebPackPlace.work(second), third = ended(second, "third");
+        assertFalse(AgvnWebPack.folder(second) != null);
+        assertNull("no half of a copy to delete", AgvnUnpackLeftover.ofCopy(AgvnUnpackLeftover.copying(work, "Hoa", 1)));
+        assertTrue(new File(second, "agvn-web/www/img/new.png").isFile());
+        assertArrayEquals("the old ones are gone", new String[]{"agvn-web"}, second.list((d, name) -> name.contains("agvn")));
+        // the new ones are not whole: those of before are the game's again
+        assertTrue(new File(AgvnWebPackPlace.work(third), ".agvn-nguon").delete());
+        AgvnWebPackPlace.mend(third);
+        assertTrue(new File(third, "agvn-web/www/img/絵.png").isFile());
+        assertEquals(new File(third, "package.nw"), AgvnWebPackMark.changed(third, null));
+
+        AgvnUnpackFixtures.write(new File(dir, "package.nw"), zip(MV));
+        try {
+            AgvnWebPack.find(dir, null).unpack(dir, new AgvnUnpackFixtures.Quiet() {
+                @Override
+                public void onProgress(long done, long total, String name) {
+                    if (name.isEmpty()) throw new IllegalStateException();
+                }
+            }, -1);
+            fail();
+        } catch (IllegalStateException e) {
+            assertTrue("the pages of before are back", new File(pages, "www/img/new.png").isFile());
+        }
+        assertArrayEquals(new String[]{"agvn-web"}, dir.list((d, name) -> name.contains("agvn")));
+    }
+
+    @Test
+    public void aNewVersionMayHaveAnotherName() throws Exception {
+        byte[] program = AgvnUnpackFixtures.bytes("MZ the whole of NW.js");
+        File dir = game("named", "Game.exe", join(program, zip(MV))), old = new File(dir, "Game.exe"), now = new File(dir, "Game 1.1.exe"), pages = unpacked(dir);
+        AgvnUnpackFixtures.write(now, AgvnUnpackFixtures.readBytes(old));
+        assertNull("the same game, renamed", AgvnWebPackMark.changed(dir, now));
+        AgvnUnpackFixtures.write(now, program);
+        assertNull("another program", AgvnWebPack.find(dir, now));
+        assertFalse("of which there is nothing to say", AgvnWebPackMark.had(dir, now));
+        String[] names = MV.clone();
+        names[4] = "www/img/new.png";
+        AgvnUnpackFixtures.write(now, join(program, zip(names)));
+        assertNull("the game is still the old one", AgvnWebPackMark.changed(dir, old));
+        assertEquals(now, AgvnWebPackMark.changed(dir, now));
+        assertTrue(old.delete());
+        assertEquals(now, AgvnWebPackMark.changed(dir, now));
+        AgvnWebPack.find(dir, now).unpack(dir, QUIET, -1);
+        assertTrue(new File(pages, "www/img/new.png").isFile());
+        assertNull(AgvnWebPack.find(dir, now));
+
+        assertTrue(new File(pages, ".agvn-nguon").delete()); // nothing is known of the pages: they may be old
+        try (AgvnWebPack pack = AgvnWebPack.find(dir, now)) {
+            assertNotNull(pack);
+        }
+    }
+
+    @Test
+    public void thePlayersSavesAreWhereTheNewVersionLooks() throws Exception {
+        File dir = game("moves", "package.nw", zip(MV));
+        unpacked(dir);
+        assertTrue(new AgvnHtmlSaves(new File(dir, "agvn-web/www")).write("file1.rpgsave", "the player's"));
+        AgvnUnpackFixtures.write(new File(dir, "package.nw"), zip("package.json", "index.html", "js/rpg_core.js", "save/file1.rpgsave"));
+        AgvnWebPack.find(dir, null).unpack(dir, QUIET, -1);
+        assertEquals("the player's", new AgvnHtmlSaves(AgvnHtmlGame.indexFor(dir, Engine.RPGMAKER_MV).getParentFile()).read("file1.rpgsave"));
+        assertEquals("game/save", AgvnSaveLocations.inGameFolder(dir, "RPGMAKER_MV").get(0).zipPath);
+        assertTrue(new File(dir, "save/file1.rpgsave").isFile());
     }
 
     @Test
