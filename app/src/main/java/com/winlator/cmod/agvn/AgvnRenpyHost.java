@@ -107,7 +107,7 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
 
     @Override
     public int fps() {
-        return -1;
+        return AgvnRenpyFps.now();
     }
 
     @Override

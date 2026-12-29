@@ -129,7 +129,8 @@ Anh Sơn quyết định ngày 02/10/2026:
   - Bộ phím riêng nằm trong `files/agvn-light.properties` (`layout.<thư mục game>`, màn dọc là
     `layout.upright.<thư mục game>`, dạng `.icp`), vì Ren'Py và RPG Maker chạy ở tiến trình riêng. Game chưa có bộ phím
     riêng dùng bộ phím của loại game, với vị trí phím bản 0.1.6–0.1.8 đã lưu cho cả loại game (`keys.<loại>`).
-  - **HUD** (góc trên bên trái): RAM của game (Ren'Py, RPG Maker), RAM trống, pin, nhiệt độ; FPS chỉ đo được ở game HTML.
+  - **HUD** (góc trên bên trái): RAM của game (Ren'Py, RPG Maker), RAM trống, pin, nhiệt độ; FPS. Game
+    Ren'Py chỉ hiện FPS lúc hình đang chuyển động, vì đứng yên thì nó không vẽ gì; game KiriKiri không có FPS.
   - **Bàn phím ở game HTML:** chữ gõ được gửi vào trang thành phím bấm, cho game đọc phím (plugin nhập tên của MV).
 - **Gửi nhật ký khi đang chơi:** "Gửi nhật ký" (menu ⋮ của game, menu Chạy nhẹ, hay mục dưới "Xem log" ở menu bên của
   game Windows) gom luôn phiên đang chạy: log engine và log Wine tới lúc đó, logcat của app (mkxp-z, SDL, Ren'Py,
@@ -576,7 +577,7 @@ Anh Sơn chốt ngày 02/10/2026:
       - ✎ "+ Nút" chọn phím A, "Phím…" đổi "Chạy" sang phím khác, "Xóa" một phím, "Xong": các phím mới bấm được
         trong game, mở lại game vẫn còn; game khác cùng loại vẫn giữ bộ phím của nó; "Mặc định" trả về như cũ;
       - game RPG Maker XP: phím OK vẫn xác nhận; thêm phím Z thì Z không phải Enter; bàn phím vẽ sẵn không có cột chuột;
-      - nút Quay lại mở menu bên trái; thử từng mục; HUD hiện RAM, pin, nhiệt độ (FPS ở game MV);
+      - nút Quay lại mở menu bên trái; thử từng mục; HUD hiện RAM, pin, nhiệt độ, FPS;
       - "Chụp ảnh game", cả ở một game Windows: lần đầu hỏi nơi lưu; ảnh chỉ có hình game, không có phím, thanh trên cùng,
         HUD; chọn "Thư mục của app" thì Thư viện ảnh không thấy ảnh đó;
       - "Phóng to bằng hai ngón", cả ở một game Windows (thử cả bộ vẽ DisplayX): chụm phóng to được và game không nhận cú
@@ -684,6 +685,8 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
     Từ Android 11, khi app chỉ có quyền tệp kiểu cũ thì Godot không mở được tệp `.log` ở đó ("Failed to open log file for
     writing"). Khi đó Godot ghi vào thư mục riêng của app, app chép ra lúc game đóng và trước khi gửi nhật ký
     (`AgvnGodotLog`, 29/12/2026).
+  - **FPS và nhắc game chậm** (29/12/2026): app đếm từng khung Godot vẽ (`AgvnGodotFrames`), không dùng `--print-fps` của
+    Godot vì mỗi giây nó thêm một dòng vào nhật ký. HUD hiện FPS; dưới 20 FPS suốt một phút thì app nhắc như ở game khác.
 - **Thử máy:** Party Me trên máy Mali-G615, thêm một game Godot 4.5–4.7 khác nếu có.
   1. Cài đè bản đang dùng. Mở Party Me đã nhập từ trước: game chạy "Chạy nhẹ". Có dòng `Godot 4.6.x game ... on Chạy
      nhẹ` trong `adb logcat -s AGVN`.
@@ -700,7 +703,9 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
       Thư viện Godot cần AndroidX Fragment 1.8.6 (trước là 1.4.0) và Kotlin stdlib 2.1.21, nên cả app dùng bản mới này.
   12. Thêm một game Godot 3, C# hay có GodotSteam: khung xem trước có câu "App chạy game này bằng Windows." kèm lý do;
       thêm xong, giữ vào game → "Cách chạy" nói cùng lý do đó.
-  13. Android 11 trở lên, tắt quyền "Truy cập mọi tệp" của app (còn quyền Bộ nhớ): chơi rồi thoát một game Godot,
+  13. Bật HUD ở một game Godot: có FPS, đúng mức game đang vẽ. Một game nặng trên máy yếu, dưới 20 FPS hơn một phút: thanh
+      "Game đang chạy chậm (… FPS)" hiện một lần; game chạy tốt thì không có thanh nào.
+  14. Android 11 trở lên, tắt quyền "Truy cập mọi tệp" của app (còn quyền Bộ nhớ): chơi rồi thoát một game Godot,
       `AGVN-Player/godot/<thư mục game>/godot.log` là của lần chơi đó.
 
 ## Đợt 5: RPG Maker 2000/2003 (EasyRPG Player)

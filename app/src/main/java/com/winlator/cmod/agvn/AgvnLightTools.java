@@ -59,7 +59,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
             return null;
         }
 
-        /** Frames per second the game draws now; -1 when it cannot be measured. */
+        /** Frames per second the game draws now; -1 when it cannot be measured, or nothing moves in a Ren'Py game. */
         int fps();
 
         /** The game's own memory in MB; -1 when it cannot be measured (an HTML game runs in WebView's process). */

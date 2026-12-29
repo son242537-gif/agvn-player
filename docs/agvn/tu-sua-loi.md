@@ -281,7 +281,11 @@ FPS" người chơi tự đặt không tính.
 - **RPG Maker XP/VX/VX Ace:** dưới 3/4 tốc độ của game, tức dưới 30 với XP, dưới 45 với VX. FPS lấy từ
   `agvn_fps.rb`, một script nhỏ mkxp-z nạp trước game. HUD giờ cũng hiện FPS của game RPG Maker.
 - **Game HTML:** dưới 45 FPS.
-- **Ren'Py:** chỉ vẽ khi có gì chuyển động nên không đo FPS. Chỉ tính khi một nhân CPU bận suốt.
+- **Godot:** dưới 20 FPS (từ 29/12/2026; trước đó app không đếm được khung hình của Godot).
+- **Ren'Py:** chỉ vẽ khi có gì chuyển động, nên app chỉ đo FPS lúc đó (`Motion` trong `agvn_mobile.py`, 29/12/2026; phim
+  không tính). Dưới 20 FPS mỗi khi hình chuyển động, trong ít nhất nửa phút, là chậm. Không đo được thì chỉ tính khi một
+  nhân CPU bận suốt.
+- **Mọi game "Chạy nhẹ":** gần như đứng hình (dưới 5 FPS) suốt một phút mà một nhân CPU vẫn bận suốt cũng là chậm.
 
 Cách sửa nào không đổi được gì thì không hiện. Ví dụ:
 - không có nút đổi driver khi máy chỉ có một driver dùng được;
@@ -1268,6 +1272,8 @@ Từ 29/12/2026 kết quả ghi ở [`phieu-thu-may.md`](./phieu-thu-may.md), ph
       Chạy nhẹ" kèm câu lỗi và nút "Chạy bằng Windows".
 - [ ] Game MV "Chạy nhẹ" hiện màn hình lỗi hoặc báo thiếu file, thoát game: thư viện hỏi như trên.
 - [ ] Game RPG Maker XP "Chạy nhẹ": HUD hiện FPS (khoảng 40).
+- [ ] Game Ren'Py 8 và Ren'Py 6/7 "Chạy nhẹ": HUD hiện FPS (khoảng 60 trên máy khoẻ) lúc cảnh đang chuyển động, và không có
+      FPS sau vài giây đứng yên. Cảnh có phim, đồng hồ hay dấu nhấp nháy: không có thanh "Game đang chạy chậm".
 - [ ] Game RPG Maker XP hoặc Ren'Py "Chạy nhẹ" chậm: bấm cách sửa trên thanh, rồi "Mở lại game ngay". Game đóng, về
       thư viện vài giây rồi tự mở lại và chơi được (không tắt ngay sau khi mở).
 - [ ] Bật Big Picture rồi để một game gặp lỗi: hộp hỏi hiện trong Big Picture.

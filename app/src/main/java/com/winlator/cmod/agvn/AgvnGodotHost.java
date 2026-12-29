@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.os.SystemClock;
 import android.view.KeyEvent;
 
 import org.godotengine.godot.Godot;
@@ -54,7 +55,7 @@ final class AgvnGodotHost implements AgvnLightTools.Host {
 
     @Override
     public int fps() {
-        return -1; // Godot draws on its own thread, whose frames Android does not count for the app
+        return activity.frames.now(SystemClock.uptimeMillis());
     }
 
     @Override
@@ -69,6 +70,6 @@ final class AgvnGodotHost implements AgvnLightTools.Host {
 
     @Override
     public int targetFps() {
-        return -1;
+        return AgvnGodotLight.targetFps(activity.getIntent().getStringArrayExtra(AgvnGodotActivity.EXTRA_COMMAND_LINE));
     }
 }

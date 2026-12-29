@@ -19,9 +19,10 @@ import java.util.concurrent.TimeUnit;
 /**
  * The slow-game check of a "Chạy nhẹ" game, as {@link AgvnSlowWatch} does it for Windows games. Every 5 s:
  * <ul>
- *   <li>the game's FPS: an HTML page's, or the frames mkxp-z runs (AGVN's preload script agvn_fps.rb); Ren'Py draws
- *   only when something moves, so it has none and only a thread busy all the time counts;</li>
- *   <li>the GPU's load, and the runner's busiest thread (Ren'Py, mkxp-z; an HTML page runs in WebView's own process).</li>
+ *   <li>the game's FPS: an HTML page's, the frames mkxp-z runs (AGVN's preload script agvn_fps.rb), Godot's
+ *   ({@link AgvnGodotFrames}). Ren'Py draws only when something moves, so it has one only then
+ *   ({@link AgvnRenpyFps}); without it only a thread busy all the time counts;</li>
+ *   <li>the GPU's load, and the runner's busiest thread (an HTML page runs in WebView's own process).</li>
  * </ul>
  * Under 3/4 of the game's own frame rate for a minute shows the same bar ({@link AgvnSlowBar}); "Mở lại game ngay"
  * quits the game and the library starts it again.
@@ -68,8 +69,7 @@ final class AgvnLightSlow {
                 window = new ArrayList<>(samples);
             }
             if (asked || now - createdMs < AgvnSlowWatch.WARMUP_S * 1000) return;
-            int target = host.targetFps();
-            String id = AgvnSlowWatch.verdict(window, 0, target > 0 ? target * SLOW_SHARE : AgvnSlowWatch.SLOW_FPS);
+            String id = verdict(window, host.targetFps());
             if (id == null || game() == null) return;
             asked = true;
             stop();
@@ -78,6 +78,18 @@ final class AgvnLightSlow {
         } catch (RuntimeException e) {
             Log.w(TAG, "light slow check failed", e);
         }
+    }
+
+    /**
+     * {@link AgvnSlowWatch#verdict} against the frame rate the game is made for ({@code target}, -1 when it has none).
+     * These engines draw on through a scene that stands still, or tell no frame rate of one (Ren'Py): a minute under
+     * {@link AgvnSlowWatch#STILL_FPS} with a thread that never rests is a phone that cannot keep up.
+     */
+    static String verdict(List<AgvnSlowWatch.Sample> window, int target) {
+        String id = AgvnSlowWatch.verdict(window, 0, target > 0 ? target * SLOW_SHARE : AgvnSlowWatch.SLOW_FPS);
+        double fps = AgvnSlowWatch.median(window, 'f');
+        return id == null && window.size() >= AgvnSlowWatch.WINDOW && fps >= 0 && fps < AgvnSlowWatch.STILL_FPS
+                && AgvnSlowWatch.median(window, 'c') >= AgvnSlowWatch.CPU_BUSY_ALONE ? "slow-cpu" : id;
     }
 
     /** The game's shortcut, from the launch intent (looked up once, off the UI thread); null when it is gone. */

@@ -15,6 +15,7 @@ import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -121,6 +122,17 @@ public final class AgvnGodotLight {
         }
         args.add("--fullscreen");
         return args;
+    }
+
+    /**
+     * What the slow-game check measures the game against: a cap of {@link #commandLine} so low that the game under it
+     * looked slow, else -1. Godot tells no frame rate of the game's own, and one that draws 30 under a cap of 60 is
+     * not slow.
+     */
+    static int targetFps(String[] commandLine) {
+        int at = commandLine != null ? Arrays.asList(commandLine).indexOf("--max-fps") : -1;
+        int cap = at >= 0 && at + 1 < commandLine.length ? parse(commandLine[at + 1]) : 0;
+        return cap > 0 && cap * AgvnLightSlow.SLOW_SHARE < AgvnSlowWatch.SLOW_FPS ? cap : -1;
     }
 
     /** The game's key set: the controls kind chosen at import (AgvnLayouts.EXTRA_KIND), else Godot games' 2D pad. */
