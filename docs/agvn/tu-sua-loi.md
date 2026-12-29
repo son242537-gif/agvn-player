@@ -670,7 +670,8 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
   gian chờ là lần mở trước cộng 10 giây (`AgvnStartTimes`). App chỉ canh trong 1 phút sau thời gian chờ.
 - Game còn đang nạp dữ liệu thì lần đọc đen không tính, và 1 phút canh tính từ lúc game nạp xong: RAM của app và game
   tăng, hoặc game đọc bộ nhớ máy, từ 20 MB trở lên trong 15 giây gần nhất (`AgvnStillLoading`), hay game mở từ 5 tệp mỗi
-  giây (`AgvnFileLoad`). Quá 10 phút thì app hỏi, dù game còn nạp. Ví dụ ngày 05/10: Lg Light (Unity) trên máy
+  giây (`AgvnFileLoad`). Nạp lúc hình đang hiện (game sang cảnh mới) thì không làm thời gian canh dài thêm.
+  Quá 10 phút thì app hỏi, dù game còn nạp. Ví dụ ngày 05/10: Lg Light (Unity) trên máy
   Mali-G925 đen trong lúc RAM tăng 150–300 MB mỗi 10 giây, rồi bị tắt vì hết RAM. Bản 0.1.17 đề nghị nó màn hình
   1920×1080 lúc 22 giây, mà màn hình lớn hơn chỉ tốn RAM hơn.
 - Game đã hiện hình rồi mới đen (cảnh mờ dần, cảnh tối) thì app không hỏi. Game đã hiện một hộp thông báo

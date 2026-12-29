@@ -42,7 +42,7 @@ final class AgvnBlackScreenRules {
     private final long waitMs;
     private boolean shown;
     private int black;
-    /** When the game was last seen loading, from its start. */
+    /** When the game was last seen loading with no picture up, from its start. */
     private long loadingMs;
 
     /** {@code lastStartMs}: how long the game's last slow start took, 0 for none ({@link AgvnStartTimes}). */
@@ -57,12 +57,13 @@ final class AgvnBlackScreenRules {
     /**
      * {@code refused}: Wine refused the game's resolution ({@link #refused}); {@code box}: it showed a message box;
      * {@code loading}: it still takes in its data, believed up to {@link AgvnStillLoading#MOST_MS}. The watch lasts
-     * {@link #WATCH_MS} past the wait, or past the game's loading when that ends later.
+     * {@link #WATCH_MS} past the wait, or past the game's loading when that ends later: not loading under a picture, as
+     * a game that runs well takes in a new scene now and then, and was watched for up to 11 minutes.
      */
     Step next(Look look, long elapsedMs, boolean refused, boolean box, boolean loading) {
         loading &= elapsedMs < AgvnStillLoading.MOST_MS;
         if (look == Look.PICTURE) shown = true;
-        if (loading) loadingMs = elapsedMs;
+        if (loading && look != Look.PICTURE) loadingMs = elapsedMs;
         black = !loading && (look == Look.BLACK || look == Look.NO_WINDOW && refused) ? black + 1 : 0;
         if (elapsedMs < waitMs) return Step.WAIT;
         if (black >= BLACK_LOOKS && (refused || !shown && !box)) return Step.OFFER;
