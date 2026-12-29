@@ -36,7 +36,7 @@ internal fun SettingHelpButton(label: String) {
     val context = LocalContext.current
     val help = remember(label) { AgvnSettingHelp.get(context, label) } ?: return
     var open by remember { mutableStateOf(false) }
-    IconButton(onClick = { open = true }, modifier = Modifier.size(36.dp)) {
+    IconButton(onClick = { open = true }, modifier = Modifier.size(48.dp)) {
         Icon(
             Icons.Outlined.HelpOutline,
             contentDescription = stringResource(R.string.agvn_help_explain, label),

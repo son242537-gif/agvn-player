@@ -87,6 +87,7 @@ import com.winlator.cmod.agvn.AgvnHelpSearchButton
 import com.winlator.cmod.agvn.AgvnRecommended
 import com.winlator.cmod.agvn.AgvnSaveRestore
 import com.winlator.cmod.agvn.AgvnScreenSize
+import com.winlator.cmod.agvn.agvnTickRow
 import com.winlator.cmod.box64.Box64PresetManager
 import com.winlator.cmod.container.Container
 import com.winlator.cmod.container.ContainerManager
@@ -556,7 +557,7 @@ internal fun ShortcutEditorV2(fragment: Fragment, shortcut: Shortcut, close: () 
         topBar = {
             TopAppBar(
                 title = { Text(state.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = { IconButton(onClick = close) { Icon(Icons.Outlined.ArrowBack, null) } },
+                navigationIcon = { IconButton(onClick = close) { Icon(Icons.Outlined.ArrowBack, stringResource(R.string.agvn_ui_library_back)) } },
                 actions = { AgvnHelpSearchButton() }
             )
         }
@@ -1102,12 +1103,14 @@ private fun ShortcutVulkanExtensionsV2(context: Context, driver: String, blackli
             text = {
                 LazyColumn(Modifier.heightIn(max = 460.dp)) {
                     items(extensions) { extension ->
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Checkbox(
-                                checked = extension in selected,
-                                onCheckedChange = { checked -> if (checked) { if (extension !in selected) selected.add(extension) } else selected.remove(extension) }
-                            )
-                            Text(extension, modifier = Modifier.weight(1f).padding(vertical = 10.dp))
+                        Row(
+                            Modifier.fillMaxWidth().agvnTickRow(extension in selected) { checked ->
+                                if (checked) { if (extension !in selected) selected.add(extension) } else selected.remove(extension)
+                            },
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Checkbox(checked = extension in selected, onCheckedChange = null)
+                            Text(extension, modifier = Modifier.weight(1f).padding(start = 12.dp, top = 10.dp, bottom = 10.dp))
                         }
                     }
                 }

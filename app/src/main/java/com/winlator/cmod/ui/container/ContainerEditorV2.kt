@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -63,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnMoreList
 import com.winlator.cmod.agvn.AgvnScreenSize
+import com.winlator.cmod.agvn.agvnTickRow
 import com.winlator.cmod.box64.Box64Preset
 import com.winlator.cmod.box64.Box64PresetManager
 import com.winlator.cmod.container.Container
@@ -592,7 +592,7 @@ internal fun ContainerEditorV2(editId: Int?, onBack: () -> Unit, onCreated: () -
         topBar = {
             TopAppBar(
                 title = { Text(if (editing == null) stringResource(R.string.agvn_ui_container_new) else state.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Outlined.ArrowBack, null) } }
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Outlined.ArrowBack, stringResource(R.string.agvn_ui_app_back)) } }
             )
         },
         bottomBar = {
@@ -604,7 +604,7 @@ internal fun ContainerEditorV2(editId: Int?, onBack: () -> Unit, onCreated: () -
                     Button(
                         onClick = ::createContainer,
                         enabled = state.runtime.isNotBlank() && !creating,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp).height(50.dp),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp).heightIn(min = 50.dp),
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Text(if (creating) stringResource(R.string.agvn_ui_container_creating) else stringResource(R.string.agvn_ui_container_create), fontWeight = FontWeight.SemiBold)
@@ -1131,14 +1131,14 @@ private fun ContainerVulkanExtensionsV2(
             text = {
                 LazyColumn(Modifier.heightIn(max = 460.dp)) {
                     items(extensions) { extension ->
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Checkbox(
-                                checked = extension in selected,
-                                onCheckedChange = { checked ->
-                                    if (checked) { if (extension !in selected) selected.add(extension) } else selected.remove(extension)
-                                }
-                            )
-                            Text(extension, modifier = Modifier.weight(1f).padding(vertical = 10.dp))
+                        Row(
+                            Modifier.fillMaxWidth().agvnTickRow(extension in selected) { checked ->
+                                if (checked) { if (extension !in selected) selected.add(extension) } else selected.remove(extension)
+                            },
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Checkbox(checked = extension in selected, onCheckedChange = null)
+                            Text(extension, modifier = Modifier.weight(1f).padding(start = 12.dp, top = 10.dp, bottom = 10.dp))
                         }
                     }
                 }

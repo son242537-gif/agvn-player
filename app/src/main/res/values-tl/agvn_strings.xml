@@ -68,7 +68,7 @@
     <string name="agvn_startup_last">noong nakaraan %1$s</string>
     <string name="agvn_import_empty">Wala pang nakitang game.\n\nKopyahin ang folder ng game sa Internal storage (halimbawa Internal storage/AGVN/Pangalan ng game), sa Download folder o sa SD card, saka buksan ulit ito. Hinahanap din ng app sa mga subfolder.</string>
     <string name="agvn_import_scanning">Hinahanap ang mga game sa phone…</string>
-    <string name="agvn_import_no_permission">Wala pang permiso ang AGVN Player na basahin ang storage kaya hindi nito makita ang mga game.\n\nPindutin ang "Magbigay ng permiso" at i-on ang "Payagan ang pamamahala sa lahat ng file" para sa AGVN Player, saka bumalik.</string>
+    <string name="agvn_import_no_permission">Wala pang permiso ang AGVN Player na basahin ang storage kaya hindi nito makita ang mga game.\n\nPindutin ang "Magbigay ng permiso" at i-on ang "Payagan ang pamamahala sa lahat ng file" para sa AGVN Player, saka bumalik. Kung wala nito ang phone mo, piliin ang Payagan kapag nagtanong ang phone tungkol sa storage, o pumunta sa Mga Pahintulot → Storage → Payagan.</string>
     <string name="agvn_import_grant">Magbigay ng permiso</string>
     <string name="agvn_internal_storage">Internal storage</string>
     <string name="agvn_import_preview_controls">Key layout: %1$s</string>

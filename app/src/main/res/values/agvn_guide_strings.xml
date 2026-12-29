@@ -58,6 +58,7 @@
         <item>\"+ Nút\" hiện đủ bàn phím và chuột, chạm vào phím bạn muốn. \"+ Vùng xoay\" thêm vùng vuốt để xoay camera trong game 3D.</item>
         <item>Tick ô \"Giữ\" khi chọn phím nếu muốn nút đó bấm một lần là giữ, bấm lần nữa là thả (ví dụ giữ chuột để kéo thả).</item>
         <item>Bấm \"Xong\" để lưu. Bộ phím được lưu riêng cho từng game.</item>
+        <item>Có tay cầm thì đi lại trong thư viện được, không cần chạm màn hình: nút mũi tên hoặc cần trái để chuyển sang game khác, A để mở, B để quay lại, START để chơi luôn, X để mở menu của game đang chọn.</item>
     </string-array>
 
     <string name="agvn_guide_mouse_title">Dùng chuột bằng tay</string>

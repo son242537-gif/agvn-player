@@ -138,6 +138,11 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   game, cài đặt của container và thông tin máy (tên máy, GPU, RAM, bản app) thành văn bản rồi mở bảng chia sẻ của
   Android. Không có đường dẫn thư mục nào của máy trong văn bản, và app không tự gửi đi đâu.
   - Thử máy: ⋮ → "Chia sẻ cấu hình" → chọn Zalo hoặc ghi chú: văn bản có tên game, các dòng `tên=giá trị`, và tên GPU.
+    Game có bộ phím riêng thì gửi thành một tệp `.txt`, vì ứng dụng nhắn tin cắt bớt đoạn chữ dài.
+  - Chiều nhận (`AgvnConfigTake`, `AgvnConfigRead`, `AgvnConfigRules`): menu ⋮ → "Nhận cấu hình" → dán đoạn chữ hoặc mở
+    tệp. App cho xem sẽ đổi gì rồi mới dùng; vào lại mục này có "Trả lại như trước khi nhận", chỉ trả những mục chưa ai
+    chỉnh lại. Chỉ nhận cài đặt và giá trị mà app biết, bỏ phần còn lại và báo số mục đã bỏ. Máy khác GPU thì bỏ những
+    cài đặt chỉ hợp với máy gửi (`AgvnWholeGame.PHONE`). Không tự đổi Wine hay cách chạy, chỉ nói là khác.
 
 ## B. Việc lớn: thêm runtime mã mở
 

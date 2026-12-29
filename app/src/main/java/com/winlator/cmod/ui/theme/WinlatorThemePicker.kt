@@ -66,6 +66,7 @@ private fun ThemeChoiceRow(
 ) {
     val preview = winlatorThemePreview(theme)
     Surface(
+        selected = selected,
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),

@@ -69,7 +69,7 @@
     <string name="agvn_startup_last">lần trước %1$s</string>
     <string name="agvn_import_empty">Chưa tìm thấy game nào.\n\nHãy chép thư mục game vào Bộ nhớ trong (ví dụ Bộ nhớ trong/AGVN/Tên game), thư mục Download hoặc thẻ nhớ, rồi mở lại mục này. App tự tìm cả trong các thư mục con.</string>
     <string name="agvn_import_scanning">Đang tìm game trong máy…</string>
-    <string name="agvn_import_no_permission">AGVN Player chưa được phép đọc bộ nhớ nên không thấy game.\n\nBấm "Cấp quyền" rồi bật "Cho phép quản lý tất cả tệp" cho AGVN Player, sau đó quay lại.</string>
+    <string name="agvn_import_no_permission">AGVN Player chưa được phép đọc bộ nhớ nên không thấy game.\n\nBấm "Cấp quyền" rồi bật "Cho phép quản lý tất cả tệp" cho AGVN Player, sau đó quay lại. Nếu máy không có mục đó, hãy chọn Cho phép khi máy hỏi quyền bộ nhớ, hoặc vào Quyền → Bộ nhớ → Cho phép.</string>
     <string name="agvn_import_grant">Cấp quyền</string>
     <string name="agvn_internal_storage">Bộ nhớ trong</string>
     <string name="agvn_import_preview_controls">Bộ phím: %1$s</string>

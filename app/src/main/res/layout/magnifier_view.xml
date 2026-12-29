@@ -11,12 +11,14 @@
     <ImageButton
         style="@style/ListMenuButton"
         android:id="@+id/BTMove"
+        android:contentDescription="@string/agvn_nc_say_lens_move"
         android:src="@drawable/icon_move"
         android:layout_marginBottom="4dp" />
 
     <ImageButton
         style="@style/ListMenuButton"
         android:id="@+id/BTHide"
+        android:contentDescription="@string/agvn_nc_say_lens_hide"
         android:src="@drawable/icon_hide" />
 
     <View style="@style/HorizontalLine" />
@@ -24,6 +26,7 @@
     <ImageButton
         style="@style/ListMenuButton"
         android:id="@+id/BTZoomPlus"
+        android:contentDescription="@string/agvn_nc_say_larger"
         android:src="@drawable/icon_zoom_plus"
         android:layout_marginBottom="4dp" />
 
@@ -36,5 +39,6 @@
     <ImageButton
         style="@style/ListMenuButton"
         android:id="@+id/BTZoomMinus"
+        android:contentDescription="@string/agvn_nc_say_smaller"
         android:src="@drawable/icon_zoom_minus" />
 </LinearLayout>
