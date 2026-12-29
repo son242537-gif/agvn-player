@@ -384,7 +384,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     void switchToWindows() {
         Intent intent = AgvnHtmlGame.toWindows(this, EXTRA_INDEX_PATH);
         toWindows = intent != null;
-        if (intent == null || store == null) leaveFor(intent);
+        if (intent == null || store == null || AgvnRunMode.savesApart(null, index().getPath())) leaveFor(intent);
         else AgvnPageSaveMove.leaving(this, new File(getIntent().getStringExtra(EXTRA_INDEX_PATH)), store, () -> leaveFor(intent));
     }
 

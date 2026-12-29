@@ -35,10 +35,10 @@ public final class AgvnRunMode {
 
     /**
      * True when the saves of {@code runner} on {@code index} (null for none) and of Windows stay apart: an NScripter
-     * game's ({@link AgvnOnsGame#SAVES}), a WOLF RPG game's ({@link AgvnWolfSaves}).
+     * game's ({@link AgvnOnsGame#SAVES}), a WOLF RPG game's ({@link AgvnWolfSaves}), a Flash game's (Ruffle keeps them in the page).
      */
     static boolean savesApart(String runner, String index) {
-        return AgvnHtmlGame.RUNNER_ONS.equals(runner) || index != null && AgvnWolfGame.isExe(new File(index));
+        return AgvnHtmlGame.RUNNER_ONS.equals(runner) || index != null && (AgvnWolfGame.isExe(new File(index)) || AgvnFlashGame.isMovie(index));
     }
 
     /**
