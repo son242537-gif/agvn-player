@@ -91,6 +91,14 @@ module.exports = [{
     assert.match((await p.eval('__bench.part')).join(), /^failed: /);
   },
 }, {
+  name: 'a page finds its own files by __dirname, as with Node on a PC', without: 'html-electron.js',
+  options: { folder: 'resources/app/dist' },
+  files: { ...game('electron/main.js', `const fs = require('fs'), path = require('path');
+    var read = fs.readFileSync(path.join(__dirname, 'data', 'a.txt'), 'utf8');`), 'resources/app/dist/data/a.txt': 'words' },
+  async run(p) {
+    assert.deepStrictEqual(await p.eval('[window.read, __filename]'), ['words', '/index.html']);
+  },
+}, {
   name: 'without its main script the app hears that a game asks it for a save, and of nothing else',
   options: { folder: 'resources/app/dist' },
   files: game('electron/main.js', `const { ipcRenderer } = require('electron'); ipcRenderer.send('set-title', 'x');

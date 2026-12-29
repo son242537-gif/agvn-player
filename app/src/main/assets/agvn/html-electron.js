@@ -141,5 +141,10 @@
     var electron = soft({ ipcRenderer: ipcRenderer, remote: remote, shell: shell, webFrame: webFrame, clipboard: clipboard,
         contextBridge: { exposeInMainWorld: function (key, api) { window[key] = api; } } }, 'electron');
 
+    // a page with Node has these on a PC, and a game finds its files by them: path.join(__dirname, 'data'). Here they
+    // name the page as fs does, whose root is the page's folder (html-compat.js)
+    try { window.__filename = decodeURIComponent(location.pathname); } catch (e) { window.__filename = location.pathname; }
+    window.__dirname = window.__filename.replace(/\/[^\/]*$/, '') || '/';
+
     window.__agvnModules = { electron: electron, '@electron/remote': remote }; // Steam: html-steam.js, for every game
 })();

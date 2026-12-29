@@ -1462,6 +1462,11 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   - Phóng to phim (`AgvnHtmlVideo`): phim phủ kín màn hình, nằm dưới các phím ảo, bấm Back để đóng. Game xin phóng to cả
     trang thì vẫn bị từ chối như trước, vì trang đã đầy màn hình sẵn. Game RPG Maker không có phần này.
   - Test: `AgvnHtmlDownloadsTest`, `tools/agvn/tests/browser/files_cases.js`.
+- **Trang không khai màu nền (sau bản 0.1.148, `AgvnHtmlPaper`, `html-paper.js`):** trên máy tính là giấy trắng chữ đen, ở đây
+  nền đen nên không thấy chữ. App chỉ đổi nền sau trang sang trắng khi thấy chữ gần đen không có màu, hình hay canvas nào
+  phía sau; trang của game giữ nguyên. Test: `tools/agvn/tests/browser/paper_cases.js`.
+- **`__dirname`, `__filename` trong trang của game Electron (sau bản 0.1.148, `html-electron.js`):** chỉ thư mục của trang, như
+  `fs` hiểu, để `path.join(__dirname, 'data')` tìm ra tệp của game.
 - **Trang dàn cho cửa sổ máy tính (sau bản 0.1.148, `AgvnHtmlPcWindow`, `html-window.js`):** game NW.js hay Electron có
   ghi cỡ cửa sổ (`"window"` trong `package.json`, hoặc `new BrowserWindow({width: 1280, height: 720})`) mà trang không
   ghi bề rộng thì bị dàn theo màn điện thoại, chữ đè nhau hoặc tràn. Menu ☰ → "Trang game" có mục dàn trang ở đúng cỡ
