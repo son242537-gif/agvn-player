@@ -321,15 +321,18 @@ private fun LibraryLandscapeHeader(
                 fontWeight = FontWeight.Medium
             )
             Spacer(Modifier.weight(1f))
-            LibraryTopIcon(Icons.Outlined.Search, false, label = stringResource(R.string.agvn_ui_library_search)) { list.search(true) }
+            LibraryTopIcon(Icons.Outlined.Search, false, stringResource(R.string.agvn_ui_library_search)) { list.search(true) }
         }
-        LibraryTopIcon(if (grid) Icons.Outlined.ViewList else Icons.Outlined.GridView, false) {
+        LibraryTopIcon(
+            if (grid) Icons.Outlined.ViewList else Icons.Outlined.GridView, false,
+            stringResource(if (grid) R.string.agvn_ui_library_view_list else R.string.agvn_ui_library_view_grid)
+        ) {
             onGridViewChanged(!grid)
         }
         // AGVN: "+" names both ways to add a game; unpacking an archive was only at the bottom of "Thêm game"
         var addMenu by remember { mutableStateOf(false) }
         Box {
-            LibraryTopIcon(Icons.Outlined.Add, false) { addMenu = true }
+            LibraryTopIcon(Icons.Outlined.Add, false, stringResource(R.string.agvn_ui_library_add_game)) { addMenu = true }
             DropdownMenu(expanded = addMenu, onDismissRequest = { addMenu = false }) {
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.agvn_add_from_phone)) },
@@ -343,10 +346,10 @@ private fun LibraryLandscapeHeader(
                 )
             }
         }
-        LibraryTopIcon(Icons.Outlined.HelpOutline, false) { activity?.let { com.winlator.cmod.agvn.AgvnGuideActivity.open(it) } }
-        LibraryTopIcon(Icons.Outlined.Home, true) {}
-        LibraryTopIcon(Icons.Outlined.SportsEsports, false) { activity?.navigateToMainDestination(R.id.main_menu_input_controls) }
-        LibraryTopIcon(Icons.Outlined.Settings, false, rememberAgvnUpdateDot()) { activity?.navigateToMainDestination(R.id.main_menu_settings) }
+        LibraryTopIcon(Icons.Outlined.HelpOutline, false, stringResource(R.string.agvn_ui_library_guide)) { activity?.let { com.winlator.cmod.agvn.AgvnGuideActivity.open(it) } }
+        LibraryTopIcon(Icons.Outlined.Home, true, stringResource(R.string.agvn_nav_library)) {}
+        LibraryTopIcon(Icons.Outlined.SportsEsports, false, stringResource(R.string.agvn_nav_controls)) { activity?.navigateToMainDestination(R.id.main_menu_input_controls) }
+        LibraryTopIcon(Icons.Outlined.Settings, false, stringResource(R.string.settings), rememberAgvnUpdateDot()) { activity?.navigateToMainDestination(R.id.main_menu_settings) }
         LibraryOrientationMenu(activity)
     }
 }
@@ -364,7 +367,7 @@ private fun LibraryOrientationMenu(activity: MainActivity?) {
     }
 
     Box {
-        LibraryTopIcon(Icons.Outlined.MoreVert, false) { expanded = true }
+        LibraryTopIcon(Icons.Outlined.MoreVert, false, stringResource(R.string.agvn_ui_library_more)) { expanded = true }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             OrientationToggleMenuItem(stringResource(R.string.agvn_ui_library_lock_orientation), orientationState.first) {
                 activity?.toggleOrientationLock()
@@ -392,7 +395,7 @@ private fun OrientationToggleMenuItem(label: String, checked: Boolean, onClick: 
 }
 
 @Composable
-private fun LibraryTopIcon(icon: ImageVector, selected: Boolean, dot: Boolean = false, label: String? = null, click: () -> Unit) {
+private fun LibraryTopIcon(icon: ImageVector, selected: Boolean, label: String, dot: Boolean = false, click: () -> Unit) {
     val whiteTheme = MaterialTheme.colorScheme.background.luminance() > .65f
     val background = if (whiteTheme) Color.Black.copy(if (selected) .90f else .78f)
     else if (selected) Color.White.copy(.16f) else Color.Transparent
@@ -584,6 +587,7 @@ internal fun LibraryItemMenuCompat(item: LibraryItem, cb: LibraryCallbacks, clos
             ) {}
         }
     ) {
+        com.winlator.cmod.ui.KeepSystemBarsHidden() // AGVN
         Column(
             Modifier
                 .fillMaxWidth()

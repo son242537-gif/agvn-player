@@ -169,6 +169,7 @@ fun WinlatorThemePreferenceCard(modifier: Modifier = Modifier) {
             containerColor = MaterialTheme.colorScheme.background,
             tonalElevation = 0.dp
         ) {
+            com.winlator.cmod.ui.KeepSystemBarsHidden() // AGVN
             Column(
                 Modifier
                     .fillMaxWidth()

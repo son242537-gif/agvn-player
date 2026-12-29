@@ -202,9 +202,8 @@ public class GameDetailFragment extends Fragment {
 
     @Override
     public void onPause() {
-        if (!isLandscape() && getActivity() instanceof MainActivity) {
-            ((MainActivity) getActivity()).setDetailMode(false);
-        }
+        // AGVN: held sideways too, or the hidden bar keeps the arrow for the library, where a tap on it asks for the language
+        if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).setDetailMode(false);
         super.onPause();
     }
 }
