@@ -60,7 +60,7 @@ Thư viện và Big Picture đều hỏi, tùy màn hình nào đang mở: hộp
 | Game không mở được thư viện DLL của nó (bản 0.1.42) | Hộp "No access to memory location." của Wine (dòng `MSGBOX_OnInit`, có cả khi tắt nhật ký Wine). Ca đầu, 14/10/2026: game RPG Maker VX Ace ở `Download`, Proton 10 + FEX. `DllMain` của `RGSS301.dll` gặp lỗi truy cập bộ nhớ, ngay sau dòng `noexec filesystem, mapped … without PROT_EXEC`. Xem "DLL ở bộ nhớ chung" bên dưới | Chạy nhẹ (game RPG Maker XP/VX/VX Ace), chạy phần 32-bit bằng WOWBox64, chạy bằng Wine cũ (Proton 9), gửi nhật ký |
 | File chạy của game không đúng định dạng | Hộp "Bad EXE format" của Wine: file được mở không phải chương trình Windows mà Wine chạy được (file hỏng hoặc chép chưa xong, chương trình 16-bit hay DOS, không phải file chạy của game). Trước đây app chỉ báo "Game tắt ngay sau khi mở" | Gửi nhật ký (cần chép lại game, hoặc thêm lại game bằng đúng file chạy) |
 | Game Unity crash rồi đứng hình | Unity tự bắt crash nên Wine không thấy gì: nhật ký Unity (`Player.log`) có `Crash!!!` và "A crash has been intercepted by the crash handler". App đọc nhật ký này cả lúc game đang chạy (xem ví dụ Become A Vtuber bên dưới) | Giả lập CPU ổn định hơn, Wine cũ (Proton 9), đổi DXVK, đổi driver, về cấu hình gốc, gửi nhật ký |
-| Game crash | Wine in báo cáo crash | Chạy nhẹ (game RPG Maker XP/VX/VX Ace đang chạy Windows), đổi DXVK, giả lập CPU ổn định hơn, đổi driver, về cấu hình gốc |
+| Game crash | Wine in báo cáo crash, hoặc game tự tắt trong phút đầu với mã lỗi của Windows (0xC…) | Chạy nhẹ (game RPG Maker XP/VX/VX Ace đang chạy Windows), đổi DXVK, giả lập CPU ổn định hơn, đổi driver, về cấu hình gốc |
 | Game tự tắt lúc máy gần hết RAM | Game tự đóng, không crash, không câu lỗi, trong khi 30 giây trước đó RAM trống đã xuống dưới mức của thanh cảnh báo RAM (một phần mười RAM của máy, từ 600 MB đến 1,2 GB), kể cả khi game chưa kịp hiện hình | Dùng lại cấu hình đã chạy được, hạ Đồ họa, gửi nhật ký. Từ lần mở sau, game tự tiết kiệm RAM như Siêu nhẹ. Game đã tiết kiệm như vậy mà vẫn hết RAM: không đề nghị hạ Đồ họa nữa |
 | Game không chịu độ phân giải nhỏ ("The current resolution is too low") | Game tắt trước khi hiện hình, màn hình dưới 480 dòng | Nâng Đồ họa (thường là Thấp 854×480), dùng lại cấu hình đã chạy được |
 | Game không chạy với cấu hình mới | Lần trước chạy được, đổi cấu hình xong thì tắt trước khi hiện hình | Dùng lại cấu hình đã chạy được, về cấu hình gốc |
@@ -2994,6 +2994,11 @@ tưởng game đang tải. RAM trống thấp nhất 5,5 GB.
   - Màn desktop của container (`wfm.exe`) không đổi.
   - `su-kien.txt` ghi "Game và mọi tiến trình của game đã tắt, mã thoát …"; mã văng của Windows có kèm lời giải thích,
     ví dụ `0xC0000005 (lỗi truy cập bộ nhớ)`.
+  - Từ 29/12/2026 mã văng đó là đủ để "Tự sửa lỗi" hiện "Game bị lỗi và tự tắt" kèm mã, cả khi nhật ký Wine tắt nên không
+    có báo cáo crash (`AgvnEvidence.crashCode`). Nhiều game chơi tốt mà lần nào đóng cũng văng, nên chỉ tính khi game tự
+    tắt trong phút đầu và 15 giây cuối người chơi không chạm, không bấm gì (app biết game tắt chậm khoảng 5 giây). Game
+    chưa hiện gì thì chạm vào màn hình đen không tính. Không tính khi app có lúc dừng game. Game .NET, Electron, máy sắp
+    hết RAM, game tắt ngay khi vừa lên hình vẫn được hỏi bằng mục riêng như trước.
   - Thử trên PC (Wine 9.0): game tắt ở giây 2 thì Wine tắt ở giây 7. Launcher mở game con chạy 10 giây rồi tự thoát
     thì Wine tắt ở giây 14. App nhận đúng mã thoát (7, 0).
 - **Game Electron hay NW.js (`chromium-closed`):** tự tắt trong phút đầu thì "Tự sửa lỗi" hiện "Game tự tắt khi vừa

@@ -243,6 +243,7 @@ public final class AgvnDoctor {
         ev.stretchPresses = AgvnSessionTrack.pressesInLastStretch();
         ev.frozenPresses = AgvnSessionTrack.pressesWithoutFrame();
         AgvnStillLoading.into(ev, AgvnSessionTrack.endMs()); // what it still took in then
+        ev.calmMs = AgvnMemoryWatch.sincePlayerInput(AgvnSessionTrack.endMs());
         ev.tilerOoms = AgvnWineTail.get().tilerOoms();
         ev.chromium = GameExeResolver.chromiumShell(AgvnEngineLogs.gameDir(s)); // Electron, NW.js: "Chạy nhẹ" may take its page
         String helper = AgvnExeMain.helperName(s); // UnityCrashHandler64.exe started, no game beside it

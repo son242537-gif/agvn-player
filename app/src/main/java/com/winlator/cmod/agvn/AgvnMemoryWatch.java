@@ -53,6 +53,16 @@ public final class AgvnMemoryWatch {
         return playerInputMs;
     }
 
+    /** Milliseconds from the player's last input to {@code endMs} (wall clock); Long.MAX_VALUE without one. */
+    static long sincePlayerInput(long endMs) {
+        return sinceInput(playerInputMs, SystemClock.uptimeMillis(), System.currentTimeMillis() - endMs);
+    }
+
+    /** {@link #sincePlayerInput}: an input at {@code inputMs}, an end {@code sinceEndMs} before {@code nowMs}. Pure Java. */
+    static long sinceInput(long inputMs, long nowMs, long sinceEndMs) {
+        return inputMs == 0 ? Long.MAX_VALUE : nowMs - sinceEndMs - inputMs;
+    }
+
     public synchronized void start() {
         if (poller != null) return;
         AgvnSessionTrack.ramFloor(AgvnMemoryRules.floorMb(rules.lowFreeMb, androidKillMb()));

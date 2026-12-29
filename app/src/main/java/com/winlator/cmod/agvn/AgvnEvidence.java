@@ -25,6 +25,11 @@ final class AgvnEvidence {
     static final long FROZEN_S = 10;
     static final int FROZEN_PRESSES = 5;
     /**
+     * A game that crashed this soon after the player's last input may have been asked to close. The app hears of an end
+     * about 5 s late: agvn-winhandler.exe waits for the game's other processes, then Wine closes.
+     */
+    static final long CALM_MS = 15_000;
+    /**
      * Mali's tiler heap ran out this often ({@link AgvnWineTail#TILER_OOM}): the GPU draws each frame in parts, so the
      * game stalls for seconds. Thanh Âm Mùa Hạ (Unreal, Mali-G925, 07/10/2026): 30 to 80 in a minute, 1-5 s stalls.
      */
@@ -55,6 +60,8 @@ final class AgvnEvidence {
     boolean dotNet, exitCrash;
     /** agvn-winhandler.exe told the game's exit code ({@link AgvnGameEnd#known}). */
     boolean exitKnown;
+    /** Milliseconds from the player's last touch, key or controller input to the game's end ({@link AgvnMemoryWatch}). */
+    long calmMs = Long.MAX_VALUE;
     /** Milliseconds from Wine's last line on a movie to the game's end ({@link AgvnMovieEnd}); -1: none. */
     long movieEndMs = -1;
     long seconds;
@@ -88,14 +95,15 @@ final class AgvnEvidence {
 
     /**
      * The game never showed itself and then closed, or the player gave up on it. Not an old game that draws only when it
-     * has something new: its large window was there and it left with exit code 0, as from its own menu, or a window of
-     * its own (no message box) was there for a minute. Nor one the player left while it showed such a window, or while a
-     * thread of it was at work: it was loading.
+     * has something new: its large window was there and it left with exit code 0, as from its own menu, or just after the
+     * player pressed something, or a window of its own (no message box) was there for a minute. Nor one the player left
+     * while it showed such a window, or while a thread of it was at work: it was loading.
      */
     boolean noStart() {
         if (crashed || started || killedReason >= 0) return false;
         boolean window = bigWindowSeen || windowSeen && !AgvnBlackScreenRules.boxShown(lines);
-        if (endedByGame) return !(bigWindowSeen && exitClean || window && seconds >= GOOD_AFTER_S);
+        if (endedByGame)
+            return !(bigWindowSeen && (exitClean || calmMs < CALM_MS) || window && seconds >= GOOD_AFTER_S);
         return playerQuit && !window && seconds >= QUIT_AFTER_S && frozenCpu < AgvnFrozenRest.REST;
     }
 
@@ -106,9 +114,9 @@ final class AgvnEvidence {
 
     boolean holds(String condition) {
         switch (condition) {
-            case "failed": return crashed || noStart();
+            case "failed": return crashed || crashCode() || noStart();
             case "no-start": return noStart();
-            case "crash": return crashed;
+            case "crash": return crashed || crashCode();
             case "module-code": return crashed && AgvnEmulatorNoExec.moduleCode(lines);
             case "closed-on-start": return closedOnStart();
             case "ended": return crashed || endedByGame;
@@ -189,6 +197,19 @@ final class AgvnEvidence {
     boolean movieEnd() {
         return movieEndMs >= 0 && movieEndMs <= AgvnMovieEnd.WITHIN_MS && !playerQuit && killedReason < 0
                 && (crashed || exitCrash || endedByGame && !exitKnown);
+    }
+
+    /**
+     * The game ended by itself in its first minute with a crash code ({@link #exitCrash}) and no crash in Wine's log,
+     * which is mostly off: samples that crashed 4 to 6 s into a start on a POCO brought the player back to the library
+     * without a word (29/12/2026). Many games crash only while they close, after good play, so it is one only that soon,
+     * with nothing asked of the game for {@link #CALM_MS} (one that showed nothing had no "Exit" to press), and when the
+     * app did not stop it. Nor is it one where the list knows better: a .NET program, a phone short of RAM, a program
+     * that is no game, Chromium, a game that failed as it came up.
+     */
+    boolean crashCode() {
+        return exitCrash && endedByGame && !stopped && seconds < GOOD_AFTER_S && (calmMs >= CALM_MS || !windowSeen)
+                && !dotNet && lowRamFreeMb < 0 && !helperExe && !chromium && !closedOnStart();
     }
 
     /** The game stopped showing frames before it ended, though the player kept pressing ({@link #FROZEN_S}). */
