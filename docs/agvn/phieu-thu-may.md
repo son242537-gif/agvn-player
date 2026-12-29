@@ -99,6 +99,12 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 2. Phim vẫn lỗi → "Chạy lại bằng Proton 11", rồi các bước ở `proton-11.md`. Chưa có kết quả máy nào.
 3. Game đen hoặc tự tắt ở Proton 10 → "Chạy bằng Wine cũ (Proton 9)": game về Proton 9, save còn.
 4. Game .NET: lần đầu "Đang cài .NET cho game", lần sau không cài lại. Nhạc MIDI: các bước ở `nhac-midi.md`.
+5. Môi trường dùng chung tệp của Wine (`AgvnWineLinks`), đang tắt. Tạo hai môi trường Proton 9, một cái bật "Môi trường nhẹ
+   hơn khoảng 400 MB". So "Dung lượng" của hai cái, và chỗ trống của máy trước và sau: cái bật nhẹ hơn chừng 450 MB.
+   Nhân bản 5 game vào cái bật (DirectX 9, 11, 12, game 32-bit, game DirectDraw), mỗi game chơi vài phút rồi đổi qua lại
+   DXVK 1.10.3, 2.x, WineD3D và DDraw, mỗi lần mở lại. Rồi chạy `vcredist_x86.exe`, `vcredist_x64.exe` trong cái bật.
+   Sau mỗi lần, `su-kien.txt` phải ghi `File của Wine đổi từ khi có môi trường: 0/…`, và game ở môi trường cũ vẫn chạy. Làm
+   lại với Proton 10. Đạt hết thì đổi `AgvnWineLinks.EVERY` thành `true`.
 
 ## 8. Hết RAM, nóng, hết pin
 

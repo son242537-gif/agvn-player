@@ -13,6 +13,8 @@ import android.system.ErrnoException;
 import android.system.Os;
 import android.util.Log;
 
+import com.winlator.cmod.agvn.AgvnWineLinks;
+
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
@@ -82,6 +84,7 @@ public abstract class FileUtils {
     }
 
     public static boolean write(File file, byte[] data) {
+        AgvnWineLinks.free(file); // AGVN: never through a link to Wine's own file
         try (OutputStream os = new FileOutputStream(file)) {
             os.write(data, 0, data.length);
             return true;
@@ -171,6 +174,7 @@ public abstract class FileUtils {
         } else {
             File parent = dstFile.getParentFile();
             if (!srcFile.exists() || (parent != null && !parent.exists() && !parent.mkdirs())) return false;
+            if (AgvnWineLinks.leave(srcFile, dstFile)) return true; // AGVN: never through a link to Wine's own file
 
             try (FileChannel inChannel = (new FileInputStream(srcFile)).getChannel();
                  FileChannel outChannel = (new FileOutputStream(dstFile)).getChannel()) {
@@ -206,6 +210,7 @@ public abstract class FileUtils {
             } else {
                 File parent = dstFile.getParentFile();
                 if (!sourceFile.exists() || (parent != null && !parent.exists() && !parent.mkdirs())) return false;
+                if (AgvnWineLinks.leave(sourceFile, dstFile)) return true; // AGVN: as above
 
                 try (FileChannel inChannel = (new FileInputStream(sourceFile)).getChannel();
                      FileChannel outChannel = (new FileOutputStream(dstFile)).getChannel()) {
@@ -412,7 +417,7 @@ public abstract class FileUtils {
                 if (f.isDirectory()) {
                     stack.push(f);
                 }
-                else {
+                else if (!AgvnWineLinks.is(f)) { // AGVN: Wine's own file, not this folder's
                     long length = f.length();
                     if (length > 0) callback.call(length);
                 }

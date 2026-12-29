@@ -327,6 +327,11 @@ Là gì: How BCn textures (PC-style compressed surface images) are decoded when 
 Vì sao chỉnh: Change it when the game loads slowly, stutters when entering a new level, or textures are broken.
 Chỉnh thế nào: Keep compute (default). On Snapdragon phones (Adreno GPU) the app doesn't use compute, so this setting has no effect. Mali phones: if textures break or the game closes by itself, try software.
 
+[Môi trường nhẹ hơn khoảng 400 MB (thử nghiệm)]
+Là gì: The new environment shares the Windows files that come with the app and makes no copy of its own. When a game replaces a file, this environment gets its own copy of that file.
+Vì sao chỉnh: Turn it on when the phone is almost full and you need one more environment.
+Chỉnh thế nào: Off by default, still being tested. You can only choose it while creating an environment, not later. If a game has problems in this environment, move it to another one, or create a new one with this off.
+
 [Kéo giãn toàn màn hình]
 Là gì: Stretches the game picture to fill the phone screen, removing the black bars on the sides.
 Vì sao chỉnh: Turn it on for a picture that fills the whole screen. If the resolution's aspect ratio differs from the screen's, the picture will look wide or distorted.

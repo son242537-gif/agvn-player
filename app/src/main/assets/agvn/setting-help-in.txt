@@ -326,6 +326,11 @@ Là gì: Cara mendekompres texture BCn (gambar permukaan terkompresi ala PC) saa
 Vì sao chỉnh: Ganti saat game lambat memuat, tersendat saat masuk level baru, atau texture rusak.
 Chỉnh thế nào: Sebaiknya biarkan compute (default). Di ponsel Snapdragon (GPU Adreno) aplikasi tidak memakai compute jadi ini tidak berpengaruh. Ponsel Mali: jika texture rusak atau game tertutup sendiri, coba software.
 
+[Môi trường nhẹ hơn khoảng 400 MB (thử nghiệm)]
+Là gì: Lingkungan baru memakai bersama file Windows bawaan app, tanpa salinan sendiri. Jika game mengganti sebuah file, lingkungan ini mendapat salinan file itu sendiri.
+Vì sao chỉnh: Aktifkan jika memori ponsel hampir penuh dan kamu perlu satu lingkungan lagi.
+Chỉnh thế nào: Default mati, masih diuji. Hanya bisa dipilih saat membuat lingkungan, tidak bisa diubah nanti. Jika game bermasalah di lingkungan ini, pindahkan game ke lingkungan lain, atau buat yang baru dengan pilihan ini mati.
+
 [Kéo giãn toàn màn hình]
 Là gì: Merentangkan gambar game hingga memenuhi layar ponsel, tanpa garis hitam di kedua sisi.
 Vì sao chỉnh: Aktifkan jika ingin gambar sebesar layar. Jika rasio resolusi berbeda dengan rasio layar, gambar akan melebar atau melar.

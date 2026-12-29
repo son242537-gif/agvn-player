@@ -93,6 +93,7 @@ public final class AgvnDxvkKeyedMutex {
         }
         if (off) mark.createNewFile(); // first: a start that is cut off here is still put back
         if (!writes.isEmpty()) {
+            AgvnWineLinks.own(dll); // not in Wine's own file, should it ever name the extension
             try (RandomAccessFile file = new RandomAccessFile(dll, "rw")) {
                 for (Map.Entry<Integer, byte[]> w : writes.entrySet()) {
                     file.seek(w.getKey());
