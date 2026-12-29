@@ -1,0 +1,26 @@
+AGVN Player v0.1.149 - agvn.io
+
+New:
+- Library: each card shows how the game runs, when you last played it and for how long in all. "Continue" takes you back to your last game.
+- Adding a game: the app tells you beforehand whether this phone can run it. It also opens .iso files, archives inside archives, and archives with Japanese names.
+- While playing: screenshot, video recording, zoom, floating window, touch lock, upright view, picture on a TV (depending on the kind of game).
+- Story games: a reading frame with large text, earlier lines and copying; new Save, Load and Auto keys.
+- RPG Maker MV, MZ and Ren'Py games: quick save and quick load in the menu.
+- On-screen keys: a wrong change can be undone. Gamepad: every button can be changed.
+- The menu shows what each key does in the game you are playing.
+- The guide is rewritten and can be searched.
+
+Safer saves:
+- The app backs up your saves after you leave a game. You can look at them, restore them, or delete them to start over.
+- Web games take their saves along when you switch between light mode and Windows.
+- When the phone is nearly full the app tells you, and no save is left half written.
+
+Fixed:
+- The repair tool recognises more faults: missing libraries, games that need DirectX 12, old games with a black screen.
+- Movies in Unreal games no longer show stripes.
+- Dragging no longer drops half way. Fast taps on the on-screen keys are no longer missed.
+- A web game that hits an error shows what to do instead of standing still.
+- The "Stable" preset no longer gives 32-bit games a black screen.
+- Later updates download only what changed.
+
+Feedback and bug reports: send the log through agvn.io.

@@ -1,0 +1,26 @@
+AGVN Player v0.1.149 - agvn.io
+
+Mới:
+- Thư viện: thẻ game ghi rõ chạy kiểu gì, chơi lần cuối khi nào, tổng bao lâu. Tìm game không cần gõ dấu. Có dòng "Chơi tiếp" để vào lại game vừa chơi.
+- Thêm game: app nói trước máy này chơi được không. Giải được thêm file .iso, gói nén lồng nhau, tên tiếng Nhật.
+- Trong lúc chơi: chụp ảnh, quay video, phóng to, cửa sổ nổi, khóa chạm, xoay dọc, đưa hình ra TV (tùy loại game).
+- Game đọc truyện: "Khung đọc" cho chữ to, xem lại câu cũ, chép câu; thêm phím Lưu, Tải, Tự chạy.
+- Game RPG Maker MV, MZ, Ren'Py: "Lưu nhanh", "Tải nhanh" ngay trong menu.
+- Phím ảo: sửa nhầm thì bấm "Hoàn tác". Tay cầm: đổi được từng nút.
+- "Bấm gì ở game này" chỉ từng phím của game đang chơi.
+- "Hướng dẫn" viết lại, gõ vài chữ là tìm ra.
+
+Save an toàn hơn:
+- App tự sao lưu save sau khi bạn thoát game. "Save của game" cho xem, khôi phục, xóa để chơi lại từ đầu.
+- Đổi giữa "Chạy nhẹ" và Windows: game web mang được save theo.
+- Máy gần đầy thì app báo, không để save dở dang.
+
+Sửa lỗi:
+- "Tự sửa lỗi" nhận ra nhiều lỗi hơn: thiếu thư viện, game đòi DirectX 12, game cũ đen màn hình.
+- Phim trong game Unreal hết bị sọc.
+- Kéo thả không còn rơi giữa chừng. Bấm phím ảo nhanh không còn hụt.
+- Game web gặp lỗi thì hiện cách xử lý, không còn đứng im.
+- Preset "Ổn định" không còn làm game 32-bit đen màn hình.
+- Bản cập nhật sau này chỉ tải phần thay đổi, nhẹ hơn nhiều.
+
+Góp ý và báo lỗi: gửi nhật ký qua agvn.io.
