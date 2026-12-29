@@ -9,12 +9,10 @@ import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.StatFs;
-import android.provider.Settings;
 import android.text.Html;
 import android.text.format.Formatter;
 import android.text.SpannableString;
@@ -254,11 +252,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         new AlertDialog.Builder(this)
                 .setTitle(R.string.agvn_all_files_title)
                 .setMessage(R.string.agvn_all_files_message)
-                .setPositiveButton(R.string.agvn_all_files_ok, (dialog, which) -> {
-                    Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
-                    intent.setData(Uri.parse("package:" + getPackageName()));
-                    startActivity(intent);
-                })
+                .setPositiveButton(R.string.agvn_all_files_ok, (dialog, which) -> com.winlator.cmod.agvn.AgvnStorageAccess.ask(this))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
@@ -547,6 +541,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        com.winlator.cmod.agvn.AgvnStorageAccess.returned(this, requestCode); // AGVN: a phone without the all-files page
         if (requestCode == OPEN_IMAGE_REQUEST_CODE && resultCode == RESULT_OK) {
             Bitmap bitmap = ImageUtils.getBitmapFromUri(this, data.getData(), 1280);
             if (bitmap == null) return;

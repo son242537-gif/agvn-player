@@ -5,10 +5,8 @@ import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.provider.Settings;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -32,8 +30,6 @@ public class AgvnSetupActivity extends AppCompatActivity implements AgvnFirstRun
         super.attachBaseContext(com.winlator.cmod.agvn.AgvnLanguage.wrap(base)); // AGVN: the app's language
     }
 
-    private static final int REQUEST_ALL_FILES = 931;
-    private static final int REQUEST_STORAGE = 932;
     private static final int REQUEST_NOTIFICATIONS = 933;
     /** Same key OnboardingActivity uses for the runtime of the first environment. */
     private static final String PREF_INITIAL_WINE = "winz_initial_wine_version";
@@ -51,7 +47,7 @@ public class AgvnSetupActivity extends AppCompatActivity implements AgvnFirstRun
             state.setAccessSkipped(savedInstanceState.getBoolean(STATE_SKIPPED));
             state.setAccessAsked(savedInstanceState.getBoolean(STATE_ASKED));
         }
-        state.setAccessDone(AgvnFirstContainer.hasStorageAccess(this));
+        state.setAccessDone(AgvnStorageAccess.allowed(this));
         AgvnSetupHost.attach(this, state, this);
         AgvnFirstRun.setListener(this);
         advance();
@@ -125,17 +121,7 @@ public class AgvnSetupActivity extends AppCompatActivity implements AgvnFirstRun
     @Override
     public void onAllowAccess() {
         state.setAccessAsked(true);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            try {
-                startActivityForResult(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
-                        Uri.parse("package:" + getPackageName())), REQUEST_ALL_FILES);
-            } catch (Exception e) {
-                startActivityForResult(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION), REQUEST_ALL_FILES);
-            }
-        } else {
-            ActivityCompat.requestPermissions(this, new String[]{
-                    Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQUEST_STORAGE);
-        }
+        AgvnStorageAccess.ask(this);
     }
 
     @Override
@@ -160,19 +146,19 @@ public class AgvnSetupActivity extends AppCompatActivity implements AgvnFirstRun
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_ALL_FILES) refreshAccess();
+        AgvnStorageAccess.returned(this, requestCode); // onResume reads it again
     }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] results) {
         super.onRequestPermissionsResult(requestCode, permissions, results);
-        if (requestCode == REQUEST_STORAGE) refreshAccess();
+        if (requestCode == AgvnStorageAccess.REQUEST) refreshAccess();
     }
 
     /** Re-reads the storage permission; once granted, asks for notifications (Android 13+) without waiting. */
     private void refreshAccess() {
         boolean had = state.getAccessDone();
-        state.setAccessDone(AgvnFirstContainer.hasStorageAccess(this));
+        state.setAccessDone(AgvnStorageAccess.allowed(this));
         if (!had && state.getAccessDone() && Build.VERSION.SDK_INT >= 33
                 && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_NOTIFICATIONS);
