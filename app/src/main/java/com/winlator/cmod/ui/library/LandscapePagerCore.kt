@@ -36,7 +36,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,6 +62,8 @@ import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnCardText
 import com.winlator.cmod.agvn.agvnArtwork
+import com.winlator.cmod.agvn.agvnFocusFirst
+import com.winlator.cmod.agvn.agvnPadKeys
 import com.winlator.cmod.ui.KeepLandscapeChromeHidden
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.absoluteValue
@@ -70,12 +75,14 @@ internal fun LandscapePagerCore(
     selectedShortcutPath: MutableState<String?>,
     callbacks: LibraryCallbacks,
     header: @Composable () -> Unit,
+    onMenu: (LibraryItem) -> Unit,
     footerActions: @Composable (LibraryItem) -> Unit
 ) {
     val initialPage = remember(items, selectedShortcutPath.value) {
         items.indexOfFirst { it.shortcutPath == selectedShortcutPath.value }
             .takeIf { it >= 0 } ?: 0
     }
+    var padStart by remember { mutableIntStateOf(initialPage) } // AGVN: where a gamepad starts, once
     val pager = rememberPagerState(initialPage = initialPage, pageCount = { items.size })
     val item = items[pager.currentPage.coerceIn(items.indices)]
     val activity = LocalContext.current as? MainActivity
@@ -156,6 +163,8 @@ internal fun LandscapePagerCore(
                                 onClick = { callbacks.onOpen(candidate.shortcutPath) },
                                 modifier = Modifier
                                     .semantics { contentDescription = candidate.name } // AGVN: the card is only a picture
+                                    .agvnFocusFirst(page == padStart) { padStart = -1 }
+                                    .agvnPadKeys({ callbacks.onRun(candidate.shortcutPath) }) { onMenu(candidate) }
                                     .size(206.dp, 322.dp)
                                     .scale(cardScale),
                                 shape = RoundedCornerShape(16.dp),

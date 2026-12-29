@@ -58,6 +58,7 @@
         <item>\"+ Button\" shows the full keyboard and mouse: tap the key you want. \"+ Look area\" adds a swipe area to turn the camera in 3D games.</item>
         <item>Tick \"Hold\" when picking a key if you want the button to hold on one tap and release on the next (for example, holding the mouse to drag and drop).</item>
         <item>Tap \"Done\" to save. Keys are saved separately for each game.</item>
+        <item>With a gamepad you can use the library without touching the screen: the arrows or the left stick move to another game, A opens it, B goes back, START plays it right away, and X opens the menu of the selected game.</item>
     </string-array>
 
     <string name="agvn_guide_mouse_title">Using the mouse by touch</string>

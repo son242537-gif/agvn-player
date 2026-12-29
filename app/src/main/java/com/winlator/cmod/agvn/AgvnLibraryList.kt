@@ -45,6 +45,9 @@ class AgvnLibraryList(context: Context) {
     var order by mutableStateOf(AgvnLibrarySort.order(preferences.getString("order", null)))
         private set
 
+    /** The card of the game opened or played last: a gamepad goes on from there when the library is back. */
+    var opened: String? = null
+
     private var shown = ""
     private var place = LazyGridState()
 

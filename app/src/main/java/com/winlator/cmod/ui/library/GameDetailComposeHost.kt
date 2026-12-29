@@ -77,6 +77,7 @@ import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnCardText
 import com.winlator.cmod.agvn.AgvnCheckFiles
 import com.winlator.cmod.agvn.AgvnPatchGame
+import com.winlator.cmod.agvn.agvnFocusFirst
 import com.winlator.cmod.container.Shortcut
 import com.winlator.cmod.ui.KeepLandscapeChromeHidden
 import com.winlator.cmod.ui.applyAppFullscreen
@@ -195,7 +196,7 @@ private fun LandscapeDetail(title: String, subtitle: String, artwork: Bitmap?, f
                     Spacer(Modifier.height(20.dp))
                     Button(
                         onClick = callbacks::onPlay,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                        modifier = Modifier.fillMaxWidth().agvnFocusFirst(true).heightIn(min = 52.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black)
                     ) {
@@ -229,7 +230,7 @@ private fun PortraitDetail(title: String, subtitle: String, artwork: Bitmap?, fa
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(
                 onClick = callbacks::onPlay,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
+                modifier = Modifier.fillMaxWidth().agvnFocusFirst(true).heightIn(min = 54.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
             ) { Icon(Icons.Outlined.PlayArrow, null); Spacer(Modifier.size(8.dp)); Text(stringResource(R.string.agvn_ui_library_play), fontWeight = FontWeight.Bold) }

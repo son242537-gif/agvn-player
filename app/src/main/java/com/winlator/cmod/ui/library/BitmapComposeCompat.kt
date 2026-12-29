@@ -113,6 +113,8 @@ import com.winlator.cmod.agvn.AgvnLibrarySort
 import com.winlator.cmod.agvn.AgvnLibrarySortMenu
 import com.winlator.cmod.agvn.AgvnRedDot
 import com.winlator.cmod.agvn.agvnArtwork
+import com.winlator.cmod.agvn.agvnFocusFirst
+import com.winlator.cmod.agvn.agvnPadKeys
 import com.winlator.cmod.agvn.rememberAgvnUpdateDot
 
 internal fun Bitmap.asImageBitmap(): ImageBitmap = this.composeAsImageBitmap()
@@ -187,6 +189,7 @@ private fun LibraryRootBody(
                     Spacer(Modifier.height(7.dp))
                     LibraryFilterRow(filter, list, Color.White, Modifier, fromTheFirst, last?.let { { LibraryContinueButton(it, cb) } }) { filterName = it.name }
                 },
+                onMenu = { menu = it },
                 footerActions = { item ->
                     IconButton(onClick = { menu = item }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.agvn_ui_library_more_options), tint = Color.White) }
                 }
@@ -245,6 +248,8 @@ private fun LibraryRootBody(
             }
         } else key(filter, list.order) { // AGVN: from the top again: the list went along with the game that stood there
             val place = remember { list.place(filter.name + list.order) }
+            // AGVN: where a gamepad starts, once: the card comes and goes as the list is scrolled
+            var padStart by remember { mutableStateOf<String?>((visible.firstOrNull { it.shortcutPath == list.opened } ?: visible[0]).shortcutPath) }
             // "Chơi tiếp" comes in over the first game: a list at its top goes along, else it would stand out of sight
             LaunchedEffect(last != null) {
                 if (last != null && place.firstVisibleItemIndex <= 1 && place.firstVisibleItemScrollOffset == 0) place.scrollToItem(0)
@@ -261,7 +266,8 @@ private fun LibraryRootBody(
                     LibraryContinueCard(last, cb) { ArtworkCompat(userArtworkPath(last) ?: last.coverPath ?: last.bannerPath ?: last.iconPath, last.fallbackIcon, it, 48.dp, 48.dp) }
                 }
                 items(visible, key = { it.id }) { item ->
-                    if (grid) CoverArtworkCard(item, cb) else CompactArtworkCard(item, cb)
+                    val pad = Modifier.agvnFocusFirst(item.shortcutPath == padStart && !list.searching) { padStart = null }
+                    if (grid) CoverArtworkCard(item, cb, pad) else CompactArtworkCard(item, cb, pad)
                 }
             }
         }
@@ -431,14 +437,14 @@ private fun LibraryFilterChip(label: String, selected: Boolean, click: () -> Uni
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
+internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks, modifier: Modifier = Modifier) {
     RequestArtworkCompat(item, cb)
     var longPressMenu by remember { mutableStateOf(false) } // AGVN: long-press shows the simple menu
     if (longPressMenu) LibraryItemMenuCompat(item, cb) { longPressMenu = false }
     val selection = LocalLibrarySelection.current
     val picking = selection?.active == true
     Surface(
-        modifier = Modifier.fillMaxWidth().combinedClickable(
+        modifier = modifier.fillMaxWidth().agvnPadKeys({ if (!picking) cb.onRun(item.shortcutPath) }) { longPressMenu = !picking }.combinedClickable(
             onClick = { if (picking) selection?.toggle(item.shortcutPath) else cb.onOpen(item.shortcutPath) },
             onLongClick = { if (picking) selection?.toggle(item.shortcutPath) else longPressMenu = true }
         ),
@@ -493,14 +499,14 @@ internal fun CompactArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun CoverArtworkCard(item: LibraryItem, cb: LibraryCallbacks) {
+internal fun CoverArtworkCard(item: LibraryItem, cb: LibraryCallbacks, modifier: Modifier = Modifier) {
     RequestArtworkCompat(item, cb)
     var longPressMenu by remember { mutableStateOf(false) } // AGVN: long-press shows the simple menu
     if (longPressMenu) LibraryItemMenuCompat(item, cb) { longPressMenu = false }
     val selection = LocalLibrarySelection.current
     val picking = selection?.active == true
     Surface(
-        modifier = Modifier.fillMaxWidth().combinedClickable(
+        modifier = modifier.fillMaxWidth().agvnPadKeys({ if (!picking) cb.onRun(item.shortcutPath) }) { longPressMenu = !picking }.combinedClickable(
             onClick = { if (picking) selection?.toggle(item.shortcutPath) else cb.onOpen(item.shortcutPath) },
             onLongClick = { if (picking) selection?.toggle(item.shortcutPath) else longPressMenu = true }
         ),

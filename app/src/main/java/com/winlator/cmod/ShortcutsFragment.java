@@ -217,12 +217,14 @@ public class ShortcutsFragment extends Fragment {
                 new LibraryCallbacks() {
                     @Override
                     public void onOpen(@NonNull String shortcutPath) {
+                        libraryList.setOpened(shortcutPath);
                         Shortcut shortcut = findShortcut(shortcutPath);
                         if (shortcut != null) openGameDetails(shortcut);
                     }
 
                     @Override
                     public void onRun(@NonNull String shortcutPath) {
+                        libraryList.setOpened(shortcutPath);
                         Shortcut shortcut = currentShortcut(shortcutPath);
                         if (shortcut != null) runFromShortcut(shortcut);
                     }
