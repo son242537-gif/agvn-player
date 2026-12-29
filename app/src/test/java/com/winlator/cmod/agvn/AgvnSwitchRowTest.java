@@ -33,6 +33,15 @@ public class AgvnSwitchRowTest {
         }
     }
 
+    @Test
+    public void aNumberIsChangedWithAFinger() throws IOException {
+        Matcher button = Pattern.compile("<ImageButton[^>]*>").matcher(read(new File(MAIN, "res/layout/number_picker.xml")));
+        for (int i = 0; i < 2; i++) {
+            assertTrue(button.find());
+            assertTrue(button.group(), button.group().contains("layout_width=\"48dp\"") && button.group().contains("layout_height=\"48dp\""));
+        }
+    }
+
     /** A switch that only its own few pixels turn: the row it is in must be the switch. */
     @Test
     public void aRowTurnsItsSwitch() throws IOException {
