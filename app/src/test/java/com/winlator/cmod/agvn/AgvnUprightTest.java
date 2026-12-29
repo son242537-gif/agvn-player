@@ -120,6 +120,14 @@ public class AgvnUprightTest {
         }
     }
 
+    /** What SDL asks of the screen as a window opens (setOrientation() in the log): SDL's own answer needs a running screen. */
+    @Test
+    public void sdlTurnsNoGameByItself() {
+        new AgvnRgssActivity().setOrientationBis(640, 480, true, "");
+        new AgvnEasyRpgActivity().setOrientationBis(640, 480, true, "");
+        new AgvnRenpyActivity().setOrientationBis(1280, 720, true, "");
+    }
+
     @Test
     public void itIsOffUntilPickedForThatGameAndItsKeysLeaveTheOthersAlone() {
         AgvnLightPrefs prefs = new AgvnLightPrefs(folder.getRoot());

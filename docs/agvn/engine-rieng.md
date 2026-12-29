@@ -84,8 +84,10 @@ Anh Sơn quyết định ngày 02/10/2026:
       của game: gặp khung đứng của điện thoại, một trang làm cho PC tự bày lại hoặc thu nhỏ hình. Tỉ lệ thì hỏi trang
       (`AgvnHtmlKeys.PICTURE`: RPG Maker, Tyrano, rồi tới khung vẽ lớn nhất), trang không cho biết thì là 16:9. Ren'Py và
       RPG Maker XP–VX Ace, 2000/2003 nhận khung 4:3 (hình rộng hơn vẫn đủ bề ngang), Godot nhận khung 16:9.
-    - Engine tự xin hướng màn hình khi mở cửa sổ game (SDL của RPG Maker, Godot): lúc đang bật thì màn chơi không theo.
-      App xin `USER_PORTRAIT` chứ không xin `PORTRAIT`: gặp `PORTRAIT`, SDL coi khung rộng hơn cao là chưa sẵn sàng.
+    - Engine tự xin hướng màn hình khi mở cửa sổ game. SDL của RPG Maker XP–VX Ace, 2000/2003 xin mọi hướng, nên trước đây
+      cầm máy đứng thì game tự xoay đứng, phím màn ngang nhỏ xíu đè lên hình (POCO, 29/12/2026): màn chơi nay không theo,
+      như Ren'Py. Godot xin hướng ghi trong game: chỉ lúc đang bật mới không theo.
+    - App xin `USER_PORTRAIT` chứ không xin `PORTRAIT`: gặp `PORTRAIT`, SDL coi khung rộng hơn cao là chưa sẵn sàng.
     - Bật rồi thì game phải chạy tiếp 10 giây, hoặc được rời đi bình thường, app mới nhớ. Game nào văng lúc xoay thì lần mở
       sau nằm ngang, không bị kẹt.
     - Màn dọc có bộ phím riêng. Lúc đầu là bộ của màn ngang dồn xuống đáy, phím to và cách mép như cũ; ✎ và ⇄ khi đang đứng
@@ -431,6 +433,8 @@ Anh Sơn chốt ngày 02/10/2026:
         nằm dưới lỗ camera, phím ở dưới to như lúc nằm ngang và không đè lên hình; chạm vào hình trúng chỗ; menu, thanh trên
         cùng và HUD đủ chỗ. ✎ dời một phím rồi "Xong", mở lại game: vẫn đứng, phím ở chỗ mới. Tắt đi: nằm ngang với phím
         cũ. Game khác vẫn nằm ngang;
+      - chưa bật "Xoay dọc", mở một game RPG Maker XP hoặc VX Ace và một game 2000/2003 lúc cầm máy đứng: game nằm ngang, và
+        xoay máy kiểu nào cũng vẫn nằm ngang;
       - "Xoay dọc", ở một game Ren'Py 8, một game Ren'Py 6/7, một game RPG Maker XP hoặc VX Ace, một game 2000/2003 và một
         game Godot: như trên; hình không đen, không méo, nhạc không ngừng, cả khi bấm Home rồi quay lại và khi mở lại game.
         Ren'Py: "Chữ và giọng đọc" mở bảng ở dưới hình. Godot: chạm vào hình rồi bấm phím "Chuột phải" thì trúng chỗ vừa chạm;

@@ -130,10 +130,12 @@ public class AgvnRgssActivity extends SDLActivity {
         return true;
     }
 
-    /** SDL asks for an orientation as the game's window opens: "Xoay dọc" ({@link AgvnUpright}) goes before it. */
+    /**
+     * Keeps the orientation the manifest sets, or "Xoay dọc" ({@link AgvnUpright}), as Ren'Py's screen does. SDL asks for
+     * any as the game's window opens: held upright the phone turned the game, with the wide screen's keys tiny over it.
+     */
     @Override
     public void setOrientationBis(int w, int h, boolean resizable, String hint) {
-        if (tools == null || !tools.upright.on()) super.setOrientationBis(w, h, resizable, hint);
     }
 
     /** mkxp-z's own box, in English and with only an OK: an error it has written down is told by {@link #finish}. */
