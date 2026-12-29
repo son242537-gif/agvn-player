@@ -230,6 +230,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         hud.stop();
         slow.stop();
         pad.watch(activity, false);
+        if (upright != null) upright.keep();
         if (activity.isFinishing()) AgvnLightSession.ended(activity); // before the library comes back and reads it
     }
 

@@ -41,15 +41,24 @@ public class AgvnUprightTest {
 
     @Test
     public void everyKeyIsBelowThePictureAndTouchesNoOther() throws IOException {
-        for (String kind : new String[]{AgvnLayouts.VN, AgvnLayouts.RPG}) {
+        everyKeyIsBelow(816 / 624f, AgvnLayouts.VN, AgvnLayouts.RPG); // RPG Maker's own, the highest of the usual ones
+    }
+
+    @Test
+    public void soIsEveryKeyOfAGodotGameWhateverItsKind() throws IOException {
+        everyKeyIsBelow(0, AgvnLayouts.PC, AgvnLayouts.VN, AgvnLayouts.RPG, AgvnLayouts.TWO_D, AgvnLayouts.ACTION, AgvnLayouts.MOUSE);
+    }
+
+    private static void everyKeyIsBelow(float shape, String... kinds) throws IOException {
+        for (String kind : kinds) {
             for (int[] screen : SCREENS) {
                 int w = screen[0], h = screen[1];
                 AgvnLightLayout keys = keys(kind);
                 for (AgvnLightLayout.Element key : keys.elements) AgvnUpright.turn(key, (float) w / h);
-                int[] picture = AgvnUpright.place(w, h, 816 / 624f); // RPG Maker's own, the highest of the usual ones
+                int[] picture = AgvnUpright.place(w, h, shape);
                 for (int i = 0; i < keys.elements.size(); i++) {
                     float[] a = box(keys.elements.get(i), w, h);
-                    String name = keys.elements.get(i).text + " on " + w + "x" + h;
+                    String name = kind + " " + keys.elements.get(i).text + " on " + w + "x" + h;
                     assertTrue(name, a[0] >= 0 && a[2] <= w && a[3] <= h);
                     assertTrue(name + " covers the picture", a[1] >= picture[0] + picture[1]);
                     for (int j = 0; j < i; j++) {

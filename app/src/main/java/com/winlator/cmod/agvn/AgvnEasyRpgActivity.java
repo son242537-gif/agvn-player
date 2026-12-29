@@ -118,6 +118,12 @@ public class AgvnEasyRpgActivity extends SDLActivity {
         return true;
     }
 
+    /** SDL asks for an orientation as the game's window opens: "Xoay dọc" ({@link AgvnUpright}) goes before it. */
+    @Override
+    public void setOrientationBis(int w, int h, boolean resizable, String hint) {
+        if (tools == null || !tools.upright.on()) super.setOrientationBis(w, h, resizable, hint);
+    }
+
     /** "Chạy bằng Windows": the shortcut remembers Wine and the game starts there; this process ends. */
     void switchToWindows() {
         Intent intent = AgvnHtmlGame.toWindows(this, EXTRA_GAME_DIR);

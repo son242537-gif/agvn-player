@@ -64,9 +64,9 @@ Anh Sơn quyết định ngày 02/10/2026:
     trái. HUD về lại góc trên bên trái.
   - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, "Bấm gì ở game này", "Mở cheat" (game
     có cheat của nhóm), hiện phím ảo, độ mờ phím, "Rung khi chạm màn hình" (chung một công tắc với game Windows,
-    `AgvnKeyVibration`), sửa phím, tốc độ tua (game RPG Maker), "Phóng to bằng hai ngón", "Xoay dọc" (game web), HUD,
-    "Chụp ảnh game", "Quay video", "Gửi nhật ký", "Chạy bằng Windows" (nếu có `.exe`), thoát game. Từ 29/12/2026, dưới
-    "Bàn phím" có thêm cài đặt sẵn có của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Cài đặt của game (tiếng Anh)"
+    `AgvnKeyVibration`), sửa phím, tốc độ tua (game RPG Maker), "Phóng to bằng hai ngón", "Xoay dọc", HUD, "Chụp ảnh
+    game", "Quay video", "Gửi nhật ký", "Chạy bằng Windows" (nếu có `.exe`), thoát game. Từ 29/12/2026, dưới "Bàn
+    phím" có thêm cài đặt sẵn có của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Cài đặt của game (tiếng Anh)"
     (RPG Maker 2000/2003, đợt 5).
   - **"Phóng to bằng hai ngón"** (sau bản 0.1.148, cả ở menu bên của game Windows, dưới "Kính lúp"; `AgvnZoomView`,
     `AgvnZoom`): để đọc chữ nhỏ của game PC. Mỗi lần mở game là tắt.
@@ -78,16 +78,21 @@ Anh Sơn quyết định ngày 02/10/2026:
       cú bấm mỗi khi chụm. Chạm nhanh hai ngón vẫn là chuột phải; lăn chuột bằng hai ngón thì tắt mục này mới có.
     - Game Windows để "Bàn di chuột": lúc bật thì chạm đâu bấm đó, vì con trỏ có thể nằm ngoài phần đang thấy.
     - Chưa có ở KiriKiri (màn chơi đó không có menu của app).
-  - **"Xoay dọc"** (sau bản 0.1.148, chỉ game web: MV/MZ, Tyrano, game dạng trang; `AgvnUpright`): cầm máy đứng, hình ở
-    trên, phím ở dưới, để đọc truyện bằng một tay. Nhớ theo từng game; chưa bật thì game vẫn nằm ngang.
+  - **"Xoay dọc"** (sau bản 0.1.148, mọi game "Chạy nhẹ" trừ KiriKiri; `AgvnUpright`): cầm máy đứng, hình ở trên, phím ở
+    dưới, để đọc truyện bằng một tay. Nhớ theo từng game; chưa bật thì game vẫn nằm ngang.
     - Hình rộng bằng màn hình, nằm dưới lỗ camera, giữa phần mà phím chừa ra. Trang chỉ nhận một khung có đúng tỉ lệ hình
       của game: gặp khung đứng của điện thoại, một trang làm cho PC tự bày lại hoặc thu nhỏ hình. Tỉ lệ thì hỏi trang
-      (`AgvnHtmlKeys.PICTURE`: RPG Maker, Tyrano, rồi tới khung vẽ lớn nhất), trang không cho biết thì là 16:9.
+      (`AgvnHtmlKeys.PICTURE`: RPG Maker, Tyrano, rồi tới khung vẽ lớn nhất), trang không cho biết thì là 16:9. Ren'Py và
+      RPG Maker XP–VX Ace, 2000/2003 nhận khung 4:3 (hình rộng hơn vẫn đủ bề ngang), Godot nhận khung 16:9.
+    - Engine tự xin hướng màn hình khi mở cửa sổ game (SDL của RPG Maker, Godot): lúc đang bật thì màn chơi không theo.
+      App xin `USER_PORTRAIT` chứ không xin `PORTRAIT`: gặp `PORTRAIT`, SDL coi khung rộng hơn cao là chưa sẵn sàng.
+    - Bật rồi thì game phải chạy tiếp 10 giây, hoặc được rời đi bình thường, app mới nhớ. Game nào văng lúc xoay thì lần mở
+      sau nằm ngang, không bị kẹt.
     - Màn dọc có bộ phím riêng. Lúc đầu là bộ của màn ngang dồn xuống đáy, phím to và cách mép như cũ; ✎ và ⇄ khi đang đứng
       chỉ đổi bộ này, "Mặc định" trả về như lúc đầu. 🗂 chỉ có khi nằm ngang, vì các bộ đã lưu là của màn ngang.
     - App xét theo hình dạng thật của màn: máy tính bảng không chịu xoay thì vẫn là phím màn ngang.
-    - Chưa có ở Ren'Py, RPG Maker XP–VX Ace, 2000/2003, Godot, KiriKiri và game Windows: các engine này tự xin hướng màn
-      hình, tự vẽ lại theo cỡ màn, nên phải thử từng engine trên máy.
+    - Chưa có ở KiriKiri (màn chơi đó không có menu của app) và game Windows (phím ảo của Wine là bộ khác). Engine nào thử
+      trên máy thấy hỏng thì cho `canTurn()` trong Host của engine đó trả về `false`.
   - **"Chụp ảnh game"** (sau bản 0.1.148, cả ở menu bên của game Windows; `AgvnShot`): lưu riêng hình của game, không có
     phím ảo, thanh trên cùng, HUD và viền đen. Lần đầu app hỏi lưu vào Thư viện ảnh (`Pictures/AGVN-Player`) hay thư mục
     của app (`AGVN-Player/screenshots`, Thư viện ảnh không thấy); nhấn giữ mục này để chọn lại. Chưa có ở KiriKiri (màn
@@ -426,6 +431,9 @@ Anh Sơn chốt ngày 02/10/2026:
         nằm dưới lỗ camera, phím ở dưới to như lúc nằm ngang và không đè lên hình; chạm vào hình trúng chỗ; menu, thanh trên
         cùng và HUD đủ chỗ. ✎ dời một phím rồi "Xong", mở lại game: vẫn đứng, phím ở chỗ mới. Tắt đi: nằm ngang với phím
         cũ. Game khác vẫn nằm ngang;
+      - "Xoay dọc", ở một game Ren'Py 8, một game Ren'Py 6/7, một game RPG Maker XP hoặc VX Ace, một game 2000/2003 và một
+        game Godot: như trên; hình không đen, không méo, nhạc không ngừng, cả khi bấm Home rồi quay lại và khi mở lại game.
+        Ren'Py: "Chữ và giọng đọc" mở bảng ở dưới hình. Godot: chạm vào hình rồi bấm phím "Chuột phải" thì trúng chỗ vừa chạm;
       - game MV và game RPG Maker 2000/2003: lúc nhân vật hay quái đang đi thì mở menu, hình đứng yên (không đen), nhạc
         ngừng; bấm Home rồi quay lại lúc menu còn mở, game vẫn đứng; đóng menu thì chạy tiếp, nhạc trở lại. ✎ sửa phím
         cũng vậy, tới lúc bấm "Xong".

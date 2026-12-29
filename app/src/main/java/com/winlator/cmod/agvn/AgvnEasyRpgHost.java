@@ -9,6 +9,8 @@ import android.widget.Toast;
 import com.winlator.cmod.R;
 import com.winlator.cmod.agvn.sdl.SDLActivity;
 
+import java.util.function.Consumer;
+
 /**
  * What the "Chạy nhẹ" toolkit ({@link AgvnLightTools}) asks of EasyRPG Player: keys through SDL, its cancel key for
  * the game's menu, its own "fast forward" keys for "Tua nhanh", its own pause, SDL's quit event to close.
@@ -60,6 +62,17 @@ final class AgvnEasyRpgHost implements AgvnLightTools.Host {
     @Override
     public void quit() {
         SDLActivity.nativeSendQuit(); // as when a PC window is closed
+    }
+
+    @Override
+    public boolean canTurn() {
+        return true;
+    }
+
+    /** RPG Maker's 4:3. */
+    @Override
+    public void askPicture(Consumer<Float> told) {
+        told.accept(4 / 3f);
     }
 
     @Override
