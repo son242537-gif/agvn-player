@@ -79,6 +79,7 @@ target_link_libraries(agvnfastdir
         dl
 )
 
+include(agvn/no-network.cmake) # AGVN: libagvnnonetwork.so, for a game the player keeps off the network
 include(agvn/wine-links.cmake) # AGVN: libagvnwinelinks.so, for an environment that links to Wine's own files
 
 include(agvn/bcn/bcn.cmake) # AGVN: libagvnbcn.so, BCn textures for GPUs that cannot read them

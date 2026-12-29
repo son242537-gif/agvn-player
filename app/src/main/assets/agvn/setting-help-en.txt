@@ -332,6 +332,11 @@ Là gì: The new environment shares the Windows files that come with the app and
 Vì sao chỉnh: Turn it on when the phone is almost full and you need one more environment.
 Chỉnh thế nào: Off by default, still being tested. You can only choose it while creating an environment, not later. If a game has problems in this environment, move it to another one, or create a new one with this off.
 
+[Chặn mạng của game (thử nghiệm)]
+Là gì: This Windows game can't reach the Internet or other devices on your network.
+Vì sao chỉnh: Turn it on when you play alone and don't want the game to send anything out. The game can still read the phone's storage, so this doesn't protect you from a game with malware.
+Chỉnh thế nào: Off by default. A game that needs a connection to sign in, play with others or download more won't work with it on. It only applies when the game runs on Windows, not with “Lite Run”. Open the game again after changing it.
+
 [Kéo giãn toàn màn hình]
 Là gì: Stretches the game picture to fill the phone screen, removing the black bars on the sides.
 Vì sao chỉnh: Turn it on for a picture that fills the whole screen. If the resolution's aspect ratio differs from the screen's, the picture will look wide or distorted.

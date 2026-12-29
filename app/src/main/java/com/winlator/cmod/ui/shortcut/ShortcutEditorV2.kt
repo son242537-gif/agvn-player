@@ -227,6 +227,7 @@ private class ShortcutEditorStateV2(val shortcut: Shortcut) {
 
     var controlsProfile by mutableStateOf(shortcut.getExtra("controlsProfile", "")) // AGVN: missing = automatic layout, "0" = off
     // AGVN: no choice of its own = the environment's or "Toàn màn hình cho mọi game"; the toggle then stores "1" or "0"
+    var noNetwork by mutableStateOf(shortcut.getExtra(com.winlator.cmod.agvn.AgvnNoNetwork.EXTRA) == "1") // AGVN
     var fullscreen by mutableStateOf(shortcut.getExtra("fullscreenStretched",
         com.winlator.cmod.agvn.AgvnFullscreen.inherited(container.manager.context, container)) == "1")
     private var inputType by mutableIntStateOf(shortcut.getExtra("inputType", container.getInputType().toString()).toIntOrNull() ?: container.getInputType())
@@ -719,6 +720,10 @@ private fun ShortcutCategoryV2(
                 SettingsDivider()
                 SettingToggle(stringResource(R.string.agvn_ui_library_stretch_fullscreen), s.fullscreen) {
                     s.fullscreen = it; s.extra("fullscreenStretched", if (it) "1" else "0")
+                }
+                SettingsDivider()
+                SettingToggle(stringResource(R.string.agvn_nc_no_network), s.noNetwork) { // AGVN
+                    s.noNetwork = it; s.extra(com.winlator.cmod.agvn.AgvnNoNetwork.EXTRA, if (it) "1" else "0")
                 }
             }
             SettingsCard {

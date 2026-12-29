@@ -331,6 +331,11 @@ Là gì: Môi trường mới dùng chung các tệp Windows có sẵn trong app
 Vì sao chỉnh: Bật khi máy sắp đầy bộ nhớ mà bạn cần thêm một môi trường.
 Chỉnh thế nào: Mặc định tắt vì còn đang thử. Chỉ chọn được lúc tạo môi trường, không đổi được về sau. Game chạy lỗi trong môi trường này thì chuyển game sang môi trường khác, hoặc tạo môi trường mới mà không bật mục này.
 
+[Chặn mạng của game (thử nghiệm)]
+Là gì: Game Windows này không kết nối được ra Internet hay máy khác trong nhà.
+Vì sao chỉnh: Bật khi chơi một mình và không muốn game gửi gì ra ngoài. Game vẫn đọc được bộ nhớ máy, nên đây không phải lớp bảo vệ trước game có mã độc.
+Chỉnh thế nào: Mặc định tắt. Game cần mạng để đăng nhập, chơi nhiều người hay tải thêm sẽ không chạy được khi bật. Chỉ có tác dụng khi game chạy bằng Windows, không có tác dụng với “Chạy nhẹ”. Đổi xong thì mở lại game.
+
 [Kéo giãn toàn màn hình]
 Là gì: Kéo hình game phủ kín màn hình điện thoại, bỏ viền đen hai bên.
 Vì sao chỉnh: Bật khi muốn hình to hết màn hình. Nếu tỷ lệ độ phân giải khác tỷ lệ màn hình, hình sẽ bị bè hoặc méo.

@@ -78,7 +78,7 @@ public final class AgvnSessionLog {
                     AgvnProfileEnv.takeNote(), AgvnHeapPad.takeNote(), AgvnMlangFix.takeNote(), AgvnRuntimeFiles.takeNote(), AgvnFontConfig.takeNote(),
                     AgvnMedia32.takeNote(), AgvnVkd3d.takeNote(), AgvnRenpyWine.why(shortcut), AgvnGameTwin.takeNote(),
                     AgvnFastDir.takeNote(), AgvnMidiBank.takeNote(), AgvnGameMove.takeNote(), AgvnWinePointer.takeNote(),
-                    AgvnWineClip.takeNote(), AgvnWineLinks.takeNote()};
+                    AgvnWineClip.takeNote(), AgvnWineLinks.takeNote(), AgvnNoNetwork.takeNote()};
             for (String note : notes) if (note != null) event(note);
             if (AgvnSessionTrack.unseen()) event("Khung hình của game không đi qua app (DisplayX, \"Bỏ qua X11\"):"
                     + " app không xét game đen màn hình, đứng hình hay chậm");

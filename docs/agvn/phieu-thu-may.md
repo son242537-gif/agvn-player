@@ -105,6 +105,10 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    DXVK 1.10.3, 2.x, WineD3D và DDraw, mỗi lần mở lại. Rồi chạy `vcredist_x86.exe`, `vcredist_x64.exe` trong cái bật.
    Sau mỗi lần, `su-kien.txt` phải ghi `File của Wine đổi từ khi có môi trường: 0/…`, và game ở môi trường cũ vẫn chạy. Làm
    lại với Proton 10. Đạt hết thì đổi `AgvnWineLinks.EVERY` thành `true`.
+6. "Chặn mạng của game" (`AgvnNoNetwork`): một game Windows có màn đăng nhập, bảng tin hay bảng xếp hạng. Tắt: game vào mạng
+   như cũ. Bật, mở lại: game báo mất mạng ngay, không treo; chuột, bàn phím ảo, tay cầm, tiếng, phim vẫn chạy;
+   `su-kien.txt` ghi `Chặn mạng của game (libagvnnonetwork.so)`, nhật ký Wine không có dòng `without the kernel's filter`.
+   Bấm một nút mở trang web trong game: trình duyệt của máy không mở. Thử một máy Android 10 hay 11 (Linux cũ hơn 5.7).
 
 ## 8. Hết RAM, nóng, hết pin
 
