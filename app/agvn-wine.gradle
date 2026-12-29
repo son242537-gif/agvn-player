@@ -9,12 +9,13 @@
 // machine. Applied from build.gradle, which provides agvnPinnedAsset.
 
 def wine10Pinned = project.ext.agvnPinnedAsset
+def wine10OwnCopy = project.ext.agvnOwnCopy
 def wine10Wcp = new File(projectDir, "src/main/assets/agvn/proton-10.0-4-arm64ec.wcp")
 def wine10Url = "https://github.com/The412Banner/proton-wine/releases/download/build-bionic-layers-20260930-v9/proton-10.0-4-arm64ec.wcp"
 
 tasks.register("downloadWine10") {
     doLast {
-        wine10Pinned(wine10Wcp, "proton10_wcp_sha256") { File target ->
+        wine10Pinned(wine10Wcp, "proton10_wcp_sha256", wine10OwnCopy("thanh-phan-1")) { File target ->
             target.parentFile.mkdirs()
             new URL(wine10Url).withInputStream { input ->
                 target.withOutputStream { output -> output << input }
@@ -34,7 +35,7 @@ def wine11Url = "https://github.com/The412Banner/proton-wine/releases/download/b
 
 tasks.register("downloadWine11") {
     doLast {
-        wine10Pinned(wine11Wcp, "proton11_wcp_sha256") { File target ->
+        wine10Pinned(wine11Wcp, "proton11_wcp_sha256", wine10OwnCopy("thanh-phan-1")) { File target ->
             target.parentFile.mkdirs()
             new URL(wine11Url).withInputStream { input ->
                 target.withOutputStream { output -> output << input }

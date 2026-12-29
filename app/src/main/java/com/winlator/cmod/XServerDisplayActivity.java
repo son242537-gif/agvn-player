@@ -2695,12 +2695,13 @@ public class XServerDisplayActivity extends AppCompatActivity {
             Log.d("XServerDisplayActivity", "Installing paired Pipetto wrapper and common graphics runtime");
             boolean whole = TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "graphics_driver/wrapper" + ".tzst",
                     rootDir);
-            whole &= TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "layers" + ".tzst", rootDir);
             whole &= TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "graphics_driver/extra_libs" + ".tzst",
                     rootDir);
             if (whole) FileUtils.writeString(graphicsRuntimeMarker, // AGVN: cut short on a full phone, it is done again
-                    "wrapper=ecafa6d7;extra_libs=1b3b4f12;layers=9d57736d;opengl=split-v1");
+                    "wrapper=ecafa6d7;extra_libs=1b3b4f12;opengl=split-v1");
         }
+        // AGVN: 22 MB that versions up to 0.1.148 unpacked and nothing ever loaded
+        new File(rootDir, "usr/lib/libVkLayer_khronos_validation.so").delete();
 
         extractOpenGLDriver(rootDir);
 

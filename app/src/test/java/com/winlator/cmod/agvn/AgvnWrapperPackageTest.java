@@ -37,7 +37,7 @@ public class AgvnWrapperPackageTest {
         String wrapper = gitName("graphics_driver/wrapper.tzst"), libs = gitName("graphics_driver/extra_libs.tzst");
         assertTrue("a new package needs its name in the marker: " + wrapper + " " + libs,
                 activity.contains("usr/lib/.winlator-graphics-runtime-" + wrapper + "-" + libs + "-"));
-        assertTrue(activity.contains("wrapper=" + wrapper + ";extra_libs=" + libs + ";layers=" + gitName("layers.tzst")));
+        assertTrue(activity.contains("wrapper=" + wrapper + ";extra_libs=" + libs + ";"));
     }
 
     @Test

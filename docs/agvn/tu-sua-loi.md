@@ -1071,6 +1071,9 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
 
 ## Thử trên máy
 
+Từ 29/12/2026 kết quả ghi ở [`phieu-thu-may.md`](./phieu-thu-may.md), phiếu gộp các ô dưới đây theo từng lượt cầm máy. Các ô
+ở đây giữ lại để tra chi tiết.
+
 - [ ] Đặt Đồ họa Siêu nhẹ cho game báo "The current resolution is too low", mở game, bấm OK. Về thư viện thì có hộp
       "Game không chạy ở độ phân giải 640×360" kèm nút "Đổi Đồ họa sang Thấp (854×480)". Bấm nút, game mở lại và chạy.
       Mở hộp Đồ họa, kéo về Siêu nhẹ: có dòng ⚠.

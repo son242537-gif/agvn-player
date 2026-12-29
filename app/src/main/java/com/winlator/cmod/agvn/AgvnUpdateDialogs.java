@@ -79,7 +79,7 @@ public final class AgvnUpdateDialogs {
             AgvnUpdateInfo info = null;
             Exception error = null;
             try {
-                info = AgvnUpdater.fetch(activity);
+                info = manual ? AgvnUpdater.fetch(activity) : AgvnUpdateTurn.fetch(activity);
                 prefs.edit().putLong(PREF_LAST_CHECK, System.currentTimeMillis()).apply();
                 AgvnUpdateBadge.found(activity, info);
             } catch (Exception e) {
@@ -124,6 +124,8 @@ public final class AgvnUpdateDialogs {
 
     private static void offer(Activity activity, AgvnUpdateInfo info) {
         String notes = info.notes.isEmpty() ? "" : info.notes + "\n\n";
+        if (info.isBad(AgvnUpdater.installedName(activity)))
+            notes = activity.getString(R.string.agvn_nc_update_bad) + "\n\n" + notes;
         new AlertDialog.Builder(activity)
                 .setTitle(activity.getString(R.string.agvn_update_available_title, info.versionName))
                 .setMessage(activity.getString(R.string.agvn_update_available, info.versionName, info.sizeText(),

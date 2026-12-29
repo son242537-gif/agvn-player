@@ -5,7 +5,6 @@ import android.animation.AnimatorListenerAdapter;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.res.AssetFileDescriptor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -373,6 +372,9 @@ public class BigPictureActivity extends AppCompatActivity {
 
             if (newBgMusicState) {
                 onResume(); // Restart music based on the current selection (MP3 or YouTube)
+                // AGVN: onResume leaves out the default music, which this button turns on too
+                if (preferences.getString("selected_mp3_path", null) == null
+                        && "mp3".equals(preferences.getString("music_source", "mp3"))) playDefaultMp3FromAssets();
             } else {
                 stopBackgroundMusic(); // Stop both YouTube and MP3
             }
@@ -1408,12 +1410,11 @@ public class BigPictureActivity extends AppCompatActivity {
 
         mediaPlayer = new MediaPlayer();
         try {
-            AssetFileDescriptor afd = getAssets().openFd("default_music.mp3"); // Ensure the MP3 file is named "default_music.mp3" in assets
-            mediaPlayer.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
+            // AGVN: from the APK or from its download; asked for when the phone has neither
+            if (!com.winlator.cmod.agvn.AgvnSmallParts.music(this, mediaPlayer, this::playDefaultMp3FromAssets)) return;
             mediaPlayer.setLooping(true); // Loop the music
             mediaPlayer.prepare();
             mediaPlayer.start();
-            afd.close();
         } catch (IOException e) {
             e.printStackTrace();
         }

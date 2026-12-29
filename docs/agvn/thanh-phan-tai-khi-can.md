@@ -17,12 +17,25 @@ APK nặng 718 MB, và mỗi lần cập nhật người chơi tải lại cả 
 Bỏ hai tệp này khỏi APK thì APK và mỗi lần cập nhật nhẹ đi 151 MB (đã đo trên bản dựng: phần assets từ 625 MB còn
 474 MB). Máy nào cần thì tải riêng thành phần đó, một lần.
 
+**Sau bản 0.1.148 có thêm hai tệp nhỏ** (`AgvnSmallParts`), cùng công tắc, cùng cách tải:
+
+| Tệp | Dung lượng trong APK | Khi nào cần |
+|---|---|---|
+| `default_music.mp3` | 7,9 MB | Nhạc nền của Big Picture, màn hình này mặc định tắt |
+| `proton-9.0-x86_64_container_pattern.tzst` | 8,7 MB | Tạo môi trường chạy mới bằng Proton 9 x86_64, bản Wine mà người chơi tự tải thêm |
+
+- Mở Big Picture khi nhạc đang bật mà máy chưa có tệp: app hỏi tải một lần. Bấm "Để sau" thì nhạc nền tắt; bấm "Bật nhạc
+  nền" thì app hỏi lại. Ai đã chọn MP3 riêng thì không bị hỏi.
+- Tạo môi trường Proton 9 x86_64: app hỏi tải trước khi tạo. Bấm "Để sau" thì app báo không tạo được môi trường. Môi
+  trường đã có từ trước không cần tệp này.
+- Cả hai tệp tải về được giữ lại trên máy.
+
 ## Cách chạy
 
 - **Công tắc:** `AGVN_OPTIONAL_PARTS` trong `gradle.properties`.
-  - `bundled`: APK gói sẵn hai tệp. App không hỏi, không tải gì. Chạy y như các bản tới 0.1.118.
-  - `download` (đang dùng từ 0.1.119): bản dựng vẫn tải và kiểm hai tệp theo `pins.txt`, nhưng không đưa vào APK.
-    Script phát hành dừng nếu `thanh-phan-1` thiếu một trong hai tệp.
+  - `bundled`: APK gói sẵn cả bốn tệp. App không hỏi, không tải gì. Chạy y như các bản tới 0.1.118.
+  - `download` (đang dùng từ 0.1.119): bản dựng vẫn có đủ bốn tệp (hai tệp lớn tải về và kiểm theo `pins.txt`, hai tệp
+    nhỏ nằm trong kho mã), nhưng không đưa vào APK. Script phát hành dừng nếu `thanh-phan-1` thiếu một trong bốn tệp.
 - **Khi APK không có thành phần mà game cần** (`AgvnParts`, `AgvnPartDialog`, `AgvnPartFetch`):
   1. App kiểm chỗ trống **trước khi hỏi**: đủ cho tệp tải về và cho cả việc giải nén (Proton 10 khoảng 1 GB, Wine
      Mono khoảng 330 MB). Thiếu thì báo ngay, không tải gì.
@@ -70,6 +83,17 @@ Lệnh trong tệp đó tạo `thanh-phan-1` với cả ba tệp; chạy lệnh 
 2. **Báo em bật công tắc** cho một bản thử (`AGVN_OPTIONAL_PARTS=download`), rồi thử theo mục dưới. Ổn thì mới bật cho bản
    phát hành.
 
+**Hai tệp nhỏ: chưa đưa lên.** Bản kế tiếp sau 0.1.148 chỉ đăng được sau khi anh chạy lệnh này một lần (hai tệp có sẵn
+trong kho mã, đừng đổi tên):
+
+```powershell
+cd C:\AGVN\ap
+gh release upload thanh-phan-1 `
+  app\src\main\assets\default_music.mp3 `
+  app\src\main\assets\proton-9.0-x86_64_container_pattern.tzst `
+  --repo son242537-gif/agvn-player
+```
+
 Đổi phiên bản của một thành phần sau này: đưa tệp mới lên một tag mới (`thanh-phan-2`), sửa `AgvnParts.TAG`, dung
 lượng và SHA-256. Test `thePartsAreTheOnesTheBuildPins` so các số đó với `pins.txt` và với tệp thật.
 
@@ -92,15 +116,23 @@ lượng và SHA-256. Test `thePartsAreTheOnesTheBuildPins` so các số đó v�
     không có câu hỏi "lỗi còn không" về Wine mới. Mở lại game: **không** bị hỏi tải nữa. Vào "Tự sửa lỗi" với cùng lỗi:
     "Chạy bằng Wine mới" vẫn còn trong danh sách.
 11. Tắt mạng, bấm "Tải": hộp báo không có mạng hiện và **ở lại** tới khi bấm OK, rồi game mới mở.
+12. Bật "Mở chế độ Big Picture khi khởi động", mở lại app: app hỏi tải "Nhạc nền Big Picture" (khoảng 8 MB). Bấm "Tải":
+    nhạc phát. Đóng rồi mở lại: nhạc phát ngay, không hỏi. Xóa dữ liệu app, làm lại và bấm "Để sau": im lặng, nút trong
+    phần cài đặt của Big Picture ghi "Bật nhạc nền"; bấm nút đó thì app hỏi lại.
+13. Tạo môi trường mới, chọn và tải "Proton 9 x86_64", bấm tạo: app hỏi tải "Gói khởi tạo Proton 9 x86_64" (khoảng 9 MB),
+    tải xong thì môi trường được tạo và mở được. Tạo cái thứ hai: không hỏi nữa.
 
 ## Mã
 
-- `AgvnParts`: hai thành phần (tên, tệp, dung lượng, SHA-256, địa chỉ), kiểm APK có gói không, giải nén từ APK hoặc từ
-  tệp đã tải.
+- `AgvnParts`: các thành phần (tên, tệp, dung lượng, SHA-256, địa chỉ), kiểm APK có gói không, giải nén từ APK hoặc từ
+  tệp đã tải. `AgvnSmallParts`: hai tệp nhỏ.
 - `AgvnPartFetch`: tải có nối tiếp và thử lại, kiểm SHA-256 (Java thuần). Test `AgvnPartFetchTest` với máy chủ giả
   `AgvnPartHost`: cắt mạng, từ chối, tệp sai.
 - `AgvnPartDialog`: hộp hỏi, hộp tiến độ, lý do lỗi.
-- Chỗ nối: `AgvnWine10.fetched` (gọi từ `AgvnMovieWatch` và `AgvnWine10Fix`), `AgvnWineMono.install`.
+- `AgvnOwnCopy`: các bản Proton người chơi tự tải thêm cũng được hỏi ở `thanh-phan-1` trước, không có mới lấy ở kho cũ
+  ([`cap-nhat-ung-dung.md`](./cap-nhat-ung-dung.md), mục "Gói nền").
+- Chỗ nối: `AgvnWine10.fetched` (gọi từ `AgvnMovieWatch` và `AgvnWine10Fix`), `AgvnWineMono.install`,
+  `BigPictureActivity.playDefaultMp3FromAssets`, `ContainerManager.extractContainerPatternFile`.
 - `app/build.gradle`: `ignoreAssetsPattern` khi `AGVN_OPTIONAL_PARTS=download`.
 
 ## Thành phần tiếp theo có thể tách
