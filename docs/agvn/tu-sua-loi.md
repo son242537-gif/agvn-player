@@ -877,6 +877,8 @@ nằm bên trong cửa sổ màn nền; app tìm ở mọi tầng. Khi có khung
 - Nút ⛶ trên thanh ⌨ ✎ 👁 bật hoặc tắt "Vừa màn hình" bất cứ lúc nào. Khung lớn hơn màn hình thì ⛶ mở thanh đổi màn
   hình.
 - Lựa chọn lưu theo game (`agvnFit` trong lối tắt: 1 bật, 0 tắt và không hỏi lại), nên lần sau game mở là vừa luôn.
+  Đang bật mà khung lại lớn hơn màn hình (người chơi hạ "Đồ họa" xuống 854×480) thì app bỏ lựa chọn đó và xét lại từ
+  đầu: trước đó chỉ góc trên bên trái của game có hình, còn lại đen (POCO, 29/12/2026).
 - "Vào môi trường chạy" (mở container không kèm game): app không tự phóng cửa sổ nào (`AgvnFitMath.settled`). Trước đây
   trình quản lý file của Wine (1024×576) bị coi là khung game nhỏ, phóng lên thì che mất thanh tác vụ và nút Start. Nút ⛶
   vẫn dùng được ở đó.
