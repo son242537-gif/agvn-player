@@ -56,6 +56,18 @@ public class AgvnLeanApkTest {
         assertEquals("in the APK, but no code opens it", "[]", unused.toString());
     }
 
+    /** The other way round: unpacking a file that is gone fails, and the start of a game then counts as cut short. */
+    @Test
+    public void everyPackageTheCodeUnpacksByNameIsThere() throws Exception {
+        Matcher m = Pattern.compile("TarCompressorUtils\\.extract\\(\\s*TarCompressorUtils\\.Type\\.\\w+,\\s*[\\w.()]+,"
+                + "\\s*\"([^\"]+)\"(?:\\s*\\+\\s*\"([^\"]+)\")?\\s*,").matcher(allCode());
+        List<String> names = new ArrayList<>();
+        while (m.find()) names.add(m.group(1) + (m.group(2) == null ? "" : m.group(2)));
+        assertTrue(names.toString(), names.contains("graphics_driver/extra_libs.tzst"));
+        names.removeIf(name -> new File("src/main/assets", name).isFile());
+        assertEquals("[]", names.toString());
+    }
+
     @Test
     public void theLibraryWithEveryIconStaysOut() throws Exception {
         String build = source("build.gradle");
