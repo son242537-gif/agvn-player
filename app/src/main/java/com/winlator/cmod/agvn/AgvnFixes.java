@@ -42,7 +42,7 @@ final class AgvnFixes {
             AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX, AgvnLargeAddress.LESS,
             AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH, AgvnSmcFix.OFF, AgvnSmcFix.FULL,
             "unity-gfx-direct", AgvnFexNew.FIX, AgvnMemoryType.FIX_OPAQUE, AgvnMemoryType.FIX_AHB, AgvnSarek.ID,
-            AgvnDx12.FIX, AgvnDirectDraw.CNC, AgvnDirectDraw.D7VK);
+            AgvnDx12.FIX, AgvnDirectDraw.CNC, AgvnDirectDraw.D7VK, "runtime-mfc", "runtime-openal", "runtime-physx");
     /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
     static final List<String> TO_LIGHT = Arrays.asList(
             "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);
@@ -160,6 +160,8 @@ final class AgvnFixes {
                 return AgvnDllProxy.fix(a, s, finding);
             case AgvnDx12.FIX: // the game loaded DirectX 12 as it started
                 return AgvnDx12.fix(a, s, finding);
+            case "runtime-mfc": case "runtime-openal": case "runtime-physx": // from an installer in the game's folder
+                return AgvnRuntimeFiles.fix(a, finding, id);
             case "run-windows":
                 return light && AgvnHtmlGame.exeExists(s.file) ? new Fix(id, a.getString(R.string.agvn_html_use_windows), AgvnHtmlGame.RUNNER_WINE) : null;
             case "rgss-frameskip":

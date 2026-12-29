@@ -45,7 +45,7 @@
       "lines": ["Library (\\S+?\\.dll) \\(which is needed by .*\\) not found"],
       "title": "Game thiếu file {1}",
       "cause": "Game cần file {1} nhưng không tìm thấy. Thường do thư mục game chép chưa đủ, hoặc game cần một thư viện Windows chưa bật.",
-      "fixes": ["wincomponent", "send-logs"] },
+      "fixes": ["wincomponent", "runtime-mfc", "runtime-openal", "runtime-physx", "send-logs"] },
     { "id": "bad-dll",
       "lines": ["Loading library (\\S+?\\.dll) \\(which is needed by .*failed \\(error c000007b\\)"],
       "title": "File {1} của game không dùng được",

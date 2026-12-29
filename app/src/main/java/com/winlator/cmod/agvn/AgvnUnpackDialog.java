@@ -43,7 +43,7 @@ public final class AgvnUnpackDialog {
     private static final long REDRAW_MS = 120;
 
     /** 7-Zip's console program in the app's nativeLibraryDir (scripts/agvn/7zip/build-7zz.sh). */
-    private static final String SEVEN_ZIP = "libagvn7zz.so";
+    static final String SEVEN_ZIP = "libagvn7zz.so";
 
     public interface Done {
         /** {@code result.dir}: the new folder, complete. {@code password}: the one that opened the archive, or null. */

@@ -23,4 +23,6 @@
     <string name="agvn_nc_fix_ddraw_2d">Vẽ game 2D cũ bằng cách khác (cnc-ddraw)</string>
     <string name="agvn_nc_fix_ddraw_3d">Vẽ game 3D cũ bằng cách khác (D7VK)</string>
     <string name="agvn_nc_help_ddraw">Game đời cũ dùng DirectDraw, cách vẽ có trước DirectX 8. App có sẵn hai phần vẽ thay cho nó: một hợp với game 2D, một hợp với game 3D. Đổi thử có thể hết đen màn hay sai hình; không đỡ thì trả lại như cũ.</string>
+    <string name="agvn_nc_fix_runtime">Lấy %1$s từ bộ cài có sẵn trong thư mục game</string>
+    <string name="agvn_nc_help_runtime">Game cần một thư viện mà app không có, nhưng bộ cài của nó nằm ngay trong thư mục game. App lấy thư viện đó ra và đặt cạnh file chạy của game, không thay file nào của game và không tải gì. Lần mở đầu lâu hơn vài giây.</string>
 </resources>

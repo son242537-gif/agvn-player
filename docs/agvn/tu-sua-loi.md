@@ -114,7 +114,7 @@ thì cách này ở lại. Test: `AgvnAutoFixTest` (thử, giữ, trả lại, v
 | Lỗi | App nhận ra nhờ | Cách sửa (theo thứ tự) |
 |---|---|---|
 | Game cần Steam | Wine báo thiếu `steam_api.dll` | Gửi nhật ký |
-| Thiếu file `.dll` | Wine: `Library X.dll (which is needed by …) not found` | Bật thư viện Windows chứa file đó (DirectX, XAudio, VC++ 2010), gửi nhật ký |
+| Thiếu file `.dll` | Wine: `Library X.dll (which is needed by …) not found` | Bật thư viện Windows chứa file đó (DirectX, XAudio, VC++ 2010); thiếu MFC, OpenAL hay PhysX mà trong thư mục game có bộ cài của nó: lấy thư viện từ bộ cài đó đặt cạnh file chạy, không chạy bộ cài, không thay file nào của game (`AgvnRuntimeFiles`, sau bản 0.1.148); gửi nhật ký |
 | File `.dll` hỏng hoặc sai 32/64-bit | Wine: lỗi `c000007b` | Gửi nhật ký |
 | Game cần .NET | Wine: `Wine Mono is not installed`: file chạy của game, hoặc chương trình nó mở, viết bằng .NET (C#) mà Wine chưa có Wine Mono. Xem "Game .NET (Wine Mono)" bên dưới | Cài .NET cho game (Wine Mono); game ở Proton 10 hay 11: chạy bằng Wine cũ (Proton 9); gửi nhật ký. Hộp hỏi cũng gợi ý thêm lại game bằng file chạy chính nếu thư mục còn file `.exe` khác |
 | Wine chưa chạy được phần .NET của game | Wine: `Could not load Mono into this process` hoặc `mscoree.dll not found, IL-only binary`: có Wine Mono rồi mà Wine không nạp được | Gửi nhật ký, kèm gợi ý file chạy như trên |

@@ -200,6 +200,7 @@ public final class AgvnDoctor {
             AgvnSessionLog.event("Căn cứ kết luận hết RAM: " + basis);
             AgvnMemorySaver.markRamShort(s, f.id() + ": " + basis);
         }
+        AgvnRuntimeFiles.into(f, s, ev.lines); // the DLL it lacks: is its installer in the game's folder?
         AgvnAutoFix.failed(s, state, f, ev, now, timed); // twice the same: the next start tries a fix by itself
         AgvnGoodConfig.save(ctx, s, state);
         AgvnDoctorStore.ask(ctx, s, f);

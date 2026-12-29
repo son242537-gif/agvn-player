@@ -75,7 +75,7 @@ public final class AgvnSessionLog {
                     AgvnStarter.takeNote(), AgvnInputDevices.sessionStart(), AgvnDwriteFonts.takeNote(),
                     AgvnExe64.takeNote(), AgvnPathLink.takeNote(), AgvnFrameLock.takeNote(), AgvnAutoStart.takeNote(),
                     AgvnExeMain.takeNote(), AgvnSafeStart.takeNote(), AgvnElectra.takeNote(), AgvnEngineRecheck.takeNote(), AgvnDxvkSet.takeNote(),
-                    AgvnProfileEnv.takeNote(), AgvnHeapPad.takeNote(), AgvnMlangFix.takeNote(),
+                    AgvnProfileEnv.takeNote(), AgvnHeapPad.takeNote(), AgvnMlangFix.takeNote(), AgvnRuntimeFiles.takeNote(),
                     AgvnMedia32.takeNote(), AgvnVkd3d.takeNote(), AgvnRenpyWine.why(shortcut), AgvnGameTwin.takeNote(),
                     AgvnFastDir.takeNote(), AgvnMidiBank.takeNote(), AgvnGameMove.takeNote(), AgvnWinePointer.takeNote(),
                     AgvnWineClip.takeNote()};

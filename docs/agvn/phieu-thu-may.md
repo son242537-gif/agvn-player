@@ -62,6 +62,10 @@ Cần một game DirectX đang chạy tốt.
 2. Đổi đuôi một tệp ảnh thành `.exe`, thêm vào rồi mở: "File chạy của game không đúng định dạng".
 3. Game Unity văng mà đứng hình: "Game bị lỗi và đã dừng", 10 giây sau tự đóng; về thư viện có cách sửa, thử một cách.
 4. Game báo "The current resolution is too low" ở Siêu nhẹ: thư viện có nút đổi "Đồ họa" sang Thấp, bấm thì game chạy.
+5. Thiếu MFC, OpenAL, PhysX: cần một game 32-bit dùng MFC (exe nạp `mfc100.dll`...) và chép `vcredist_x86.exe` cùng đời vào
+   thư mục game. Mở: tắt, thư viện nói "Game thiếu file mfc100.dll" có nút "Lấy mfc100.dll từ bộ cài…". Bấm: game chạy,
+   `su-kien.txt` có dòng `Thư viện lấy từ bộ cài`, cạnh exe có `mfc100.dll`. Làm lại với `oalinst.exe` và một bộ cài PhysX:
+   hai loại này chưa có bộ cài nào để thử trên PC.
 
 ## 4. RPG Maker MV, MZ ("Chạy nhẹ")
 

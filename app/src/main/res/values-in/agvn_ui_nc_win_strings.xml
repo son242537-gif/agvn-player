@@ -23,4 +23,6 @@
     <string name="agvn_nc_fix_ddraw_2d">Gambar game 2D lama dengan cara lain (cnc-ddraw)</string>
     <string name="agvn_nc_fix_ddraw_3d">Gambar game 3D lama dengan cara lain (D7VK)</string>
     <string name="agvn_nc_help_ddraw">Game lama memakai DirectDraw, cara menggambar sebelum DirectX 8. Aplikasi punya dua bagian penggantinya: satu cocok untuk game 2D, satu untuk game 3D. Mencobanya bisa mengatasi layar hitam atau gambar salah; kalau tidak membantu, kembalikan seperti semula.</string>
+    <string name="agvn_nc_fix_runtime">Ambil %1$s dari penginstal di folder game</string>
+    <string name="agvn_nc_help_runtime">Game butuh pustaka yang tidak ada di aplikasi, tetapi penginstalnya ada di folder game. Aplikasi mengambil pustaka itu dan menaruhnya di samping file program game. Tidak ada file game yang diganti dan tidak ada yang diunduh. Start pertama lebih lama beberapa detik.</string>
 </resources>

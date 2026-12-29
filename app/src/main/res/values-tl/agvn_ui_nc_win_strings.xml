@@ -23,4 +23,6 @@
     <string name="agvn_nc_fix_ddraw_2d">Iguhit sa ibang paraan ang lumang 2D game (cnc-ddraw)</string>
     <string name="agvn_nc_fix_ddraw_3d">Iguhit sa ibang paraan ang lumang 3D game (D7VK)</string>
     <string name="agvn_nc_help_ddraw">Gumagamit ang mga lumang game ng DirectDraw, paraan ng pagguhit bago pa ang DirectX 8. May dalawang bahagi ang app na puwedeng gumuhit kapalit nito: isa para sa 2D game, isa para sa 3D game. Maaaring maayos nito ang itim na screen o maling larawan; kung hindi nakatulong, ibalik sa dati.</string>
+    <string name="agvn_nc_fix_runtime">Kunin ang %1$s mula sa installer sa folder ng game</string>
+    <string name="agvn_nc_help_runtime">May library na kailangan ng game na wala sa app, pero nasa folder ng game ang installer nito. Kinukuha ng app ang library at inilalagay sa tabi ng program file ng game. Walang file ng game na pinapalitan at walang dina-download. Mas matagal nang ilang segundo ang unang pagbukas.</string>
 </resources>

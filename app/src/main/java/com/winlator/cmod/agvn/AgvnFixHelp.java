@@ -83,6 +83,8 @@ final class AgvnFixHelp {
                 return R.string.agvn_nc_help_language;
             case "audio-other": case AgvnRenpyVolume.FIX:
                 return R.string.agvn_nc_help_sound;
+            case "runtime-mfc": case "runtime-openal": case "runtime-physx":
+                return R.string.agvn_nc_help_runtime;
             case "wincomponent": case "wine-mono": case AgvnMediaFoundation.FIX: case AgvnMlangFix.FIX:
                 return R.string.agvn_nc_help_parts;
             case AgvnLargeAddress.FIX: case AgvnUnityGc.FIX:

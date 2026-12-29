@@ -190,6 +190,9 @@ final class AgvnRepairFixes {
             case AgvnDirectDraw.D7VK:
                 s.putExtra("dxwrapperConfig", AgvnDirectDraw.apply(AgvnFixes.dxvkConfig(s), fix.to));
                 return true;
+            case "runtime-mfc": case "runtime-openal": case "runtime-physx": // the next start unpacks it
+                s.putExtra(AgvnRuntimeFiles.EXTRA, AgvnRuntimeFiles.with(s.getExtra(AgvnRuntimeFiles.EXTRA), fix.to));
+                return true;
             case AgvnDx12.FIX:
                 s.putExtra("dxwrapperConfig", AgvnDx12.apply(AgvnFixes.dxvkConfig(s), fix.to));
                 return true;
