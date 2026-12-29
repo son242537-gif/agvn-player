@@ -40,9 +40,9 @@ public final class AgvnFullscreen {
         return environment || all;
     }
 
-    /** False for a game whose {@code runner} never reads {@link #INTENT}, so its editor has no such switch: KiriKiri. */
+    /** False for a game whose {@code runner} never reads {@link #INTENT}, so its editor has no such switch: KiriKiri, NScripter. */
     public static boolean canStretch(String runner) {
-        return !AgvnHtmlGame.RUNNER_KRKR2.equals(runner);
+        return !AgvnHtmlGame.RUNNER_KRKR2.equals(runner) && !AgvnHtmlGame.RUNNER_ONS.equals(runner);
     }
 
     /** What a game's editor shows for it before it has a choice of its own. */

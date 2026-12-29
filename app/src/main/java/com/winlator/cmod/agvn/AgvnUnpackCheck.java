@@ -38,6 +38,9 @@ final class AgvnUnpackCheck {
     /** Every file of the archive the player chose; not of those found inside it. */
     private List<File> original = Collections.emptyList();
 
+    /** The games folder it was unpacked in, the phone's or the memory card's: those found inside go there too. */
+    private volatile File root;
+
     private AgvnUnpackCheck(MainActivity a, Runnable onImported, AgvnUnpackFlow.After after) {
         this.a = a;
         this.onImported = onImported;
@@ -82,9 +85,10 @@ final class AgvnUnpackCheck {
 
     /** {@code from}: what {@code archive} was picked from; null for the one the player chose. */
     private void step(File archive, String password, Offer from) {
-        AgvnUnpackDialog.start(a, archive, password, (result, used) -> IO.execute(() -> {
+        AgvnUnpackDialog.start(a, archive, password, root, (result, used) -> IO.execute(() -> {
             if (from == null) original = result.archiveFiles;
-            File dir = from != null ? settle(from.outer, result.archiveFiles, result.dir, AgvnGameImporter.getGamesRoot()) : result.dir;
+            root = result.dir.getParentFile();
+            File dir = from != null ? settle(from.outer, result.archiveFiles, result.dir, root) : result.dir;
             List<AgvnImportEntry> games = Collections.emptyList();
             AgvnUnpackedKind kind = null;
             try {
@@ -111,19 +115,23 @@ final class AgvnUnpackCheck {
 
     /** Says what a folder without a game holds, then {@code next}; false when there is nothing beyond "no game found". */
     private boolean tell(File dir, AgvnUnpackedKind what, String password, Offer next) {
-        String place = AgvnUnpackFlow.place(dir);
+        String place = AgvnUnpackFlow.place(a, dir);
         AlertDialog.Builder dialog = new AlertDialog.Builder(a).setNegativeButton(R.string.agvn_close, null);
         switch (what != null ? what.kind : AgvnUnpackedKind.Kind.NOTHING) {
             case ANDROID:
-                dialog.setTitle(R.string.agvn_unpacked_apk_title).setMessage(a.getString(R.string.agvn_unpacked_apk, place));
+                dialog.setTitle(R.string.agvn_unpacked_apk_title).setMessage(a.getString(R.string.agvn_unpacked_apk, place)
+                        + (what.apks != null ? AgvnApkInstall.data(a, what.apks) : ""));
                 // Android's own installer, which asks the player; only for the one .apk of the folder
                 if (what.file != null) dialog.setPositiveButton(R.string.agvn_unpacked_apk_install, (d, w) -> {
                     try {
                         a.startActivity(AgvnUpdater.installIntent(a, what.file));
                     } catch (RuntimeException e) { // a place the app cannot share from (an SD card), no installer
                         Log.w(TAG, "installer not opened for " + what.file, e);
+                        if (what.apks != null) AgvnApkInstall.start(a, what.apks, what.file.getName());
                     }
                 });
+                else if (what.apks != null) dialog.setPositiveButton(R.string.agvn_unpacked_apk_install,
+                        (d, w) -> AgvnApkInstall.start(a, what.apks, dir.getName()));
                 break;
             case OTHER_OS:
                 dialog.setTitle(R.string.agvn_unpacked_other_os_title).setMessage(a.getString(R.string.agvn_unpacked_other_os, what.system, place));

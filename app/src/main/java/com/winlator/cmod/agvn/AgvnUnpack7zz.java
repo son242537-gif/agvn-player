@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * An archive unpacked by 7-Zip's own program, run as a separate process ({@link AgvnUnpack7zzProcess}): RAR and RAR5
- * (locked ones and sets too), TAR and .tar.gz/.xz/.zst/.bz2, and the ZIPs and 7z the Java readers cannot read
+ * (locked ones and sets too), TAR and .tar.gz/.xz/.zst/.bz2, ISO, and the ZIPs and 7z the Java readers cannot read
  * (Deflate64, LZMA, zstd, PPMd, BCJ2). The same rules as {@link AgvnUnpack}: the list is read first, entries that
  * would leave the folder and links are left out, the work is done in the hidden folder and gets its name when complete.
  * Pure Java (JVM-testable with a 7zz of the build machine).
@@ -47,8 +47,13 @@ final class AgvnUnpack7zz {
             if (!AgvnUnpack7zzErrors.ok(run.exit, run.errors) && (entries.isEmpty() || !run.errors.trim().isEmpty()))
                 throw failure(run, password, null, volumes, gamesRoot);
 
+            List<String> names = volumes.type == AgvnArchiveKind.Type.ZIP ? AgvnZipNames.read(volumes, entries) : null;
+            if (names != null) // in an old charset 7-Zip does not know
+                return AgvnUnpack.write(new AgvnUnpack7zzPipe(exe, volumes, password, entries, names, gamesRoot, listener), volumes,
+                        password != null, gamesRoot, listener, freeBytes);
+
             List<String> paths = new ArrayList<>(entries.size()), skipped = new ArrayList<>();
-            long total = 0;
+            long total = 0, largest = 0;
             boolean locked = false;
             for (Entry e : entries) {
                 String path = e.link ? null : AgvnArchiveNames.clean(e.path);
@@ -58,13 +63,14 @@ final class AgvnUnpack7zz {
                 }
                 paths.add(path);
                 total += e.size;
+                largest = Math.max(largest, e.size);
                 locked |= e.encrypted;
             }
             if (locked && password == null) throw new AgvnUnpackException(Reason.NEED_PASSWORD);
             String top = AgvnArchiveNames.singleTop(paths);
             String name = AgvnArchiveNames.folderName(top != null ? top : volumes.baseName);
             partial = AgvnUnpackFiles.begin(gamesRoot, name); // what a stopped run left of this game is gone, its room counts
-            AgvnUnpackFiles.checkRoom(total, gamesRoot, freeBytes);
+            AgvnUnpackFiles.checkRoom(total, largest, gamesRoot, freeBytes);
 
             // -snl- -snh-: no symbolic links, no hard-link bookkeeping; -y: never asks
             List<String> unpack = new ArrayList<>(Arrays.asList(exe, "x", "-y", wrapped ? "-bsp0" : "-bsp1", "-bso0", "-sccUTF-8",
@@ -107,18 +113,23 @@ final class AgvnUnpack7zz {
     }
 
     /** {@link AgvnUnpack#contentBytes} of a RAR or a TAR; 0 for a packed TAR too, whose list needs all of it unpacked. */
-    static long contentBytes(File program, AgvnArchiveKind.Volumes volumes, String password, AgvnUnpack.Listener listener) {
-        if (program == null || !program.isFile() || volumes.tarWrapped) return 0;
+    static long[] contentBytes(File program, AgvnArchiveKind.Volumes volumes, String password, AgvnUnpack.Listener listener) {
+        if (program == null || !program.isFile() || volumes.tarWrapped) return new long[2];
         AtomicReference<List<Entry>> listed = new AtomicReference<>();
         try {
-            AgvnUnpack7zzProcess.run(Arrays.asList(program.getAbsolutePath(), "l", "-slt", "-ba", "-sccUTF-8", "-p" + (password != null ? password : ""),
+            AgvnUnpack7zzProcess.Outcome run = AgvnUnpack7zzProcess.run(Arrays.asList(program.getAbsolutePath(), "l", "-slt", "-ba", "-sccUTF-8", "-p" + (password != null ? password : ""),
                     "--", volumes.first.getAbsolutePath()), null, in -> listed.set(AgvnUnpack7zzList.parse(in)), null, null, listener);
+            if (listed.get() == null || !AgvnUnpack7zzErrors.ok(run.exit, run.errors)) return new long[2];
         } catch (IOException e) { // the program could not be started
-            return 0;
+            return new long[2];
         }
-        long total = 0;
-        if (listed.get() != null) for (Entry e : listed.get()) if (!e.link) total += e.size;
-        return total;
+        long total = 0, largest = 0;
+        for (Entry e : listed.get()) {
+            if (e.link) continue;
+            total += e.size;
+            largest = Math.max(largest, e.size);
+        }
+        return new long[]{total, largest};
     }
 
     /** The entries 7-Zip is to leave out, one stored path per line (it reads them as its -x list). */
@@ -130,7 +141,7 @@ final class AgvnUnpack7zz {
         return file;
     }
 
-    private static AgvnUnpackException failure(AgvnUnpack7zzProcess.Outcome run, String password, List<Entry> entries,
+    static AgvnUnpackException failure(AgvnUnpack7zzProcess.Outcome run, String password, List<Entry> entries,
                                                AgvnArchiveKind.Volumes volumes, File gamesRoot) {
         AgvnUnpackException e = AgvnUnpack7zzErrors.classify(run.errors, run.exit, password != null, entries, volumes.files.size() > 1);
         switch (e.reason) {

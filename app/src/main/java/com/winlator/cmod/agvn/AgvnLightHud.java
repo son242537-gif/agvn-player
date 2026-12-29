@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.BooleanSupplier;
 
 /**
- * The HUD of a "Chạy nhẹ" game, at the top left: FPS where it can be measured (HTML games), the game's memory where
+ * The HUD of a "Chạy nhẹ" game, at the top left: FPS where it can be measured (a Ren'Py game: while something moves), the game's memory where
  * it runs in a process of its own, the phone's free RAM, the battery and its temperature, every
  * {@value #EVERY_MS} ms. The player can drag it to another place ({@link AgvnLightHudDrag}).
  */

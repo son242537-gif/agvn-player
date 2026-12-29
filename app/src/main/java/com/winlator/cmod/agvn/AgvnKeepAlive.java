@@ -60,8 +60,8 @@ public final class AgvnKeepAlive {
         }
 
         /**
-         * "Quay video" on the notification: the engine draws its own menu, which the app cannot add a row to, and
-         * has no "Chạy nhẹ" menu yet (maintainer's word, 15/12/2026: KiriKiri games record too).
+         * "Quay video" on the notification too, from before this engine had the "Chạy nhẹ" menu (maintainer's word,
+         * 15/12/2026: KiriKiri games record too).
          */
         @Override
         protected void agvnActions(androidx.core.app.NotificationCompat.Builder builder) {
@@ -73,11 +73,27 @@ public final class AgvnKeepAlive {
         }
     }
 
+    /** The same service in the NScripter process (":onscripter"); 7 is Ren'Py 8.6's (src/renpy86). */
+    public static final class Ons extends NotificationService {
+        @Override
+        protected int notificationId() {
+            return MainActivity.NOTIFICATION_ID + 8;
+        }
+    }
+
     /** The same service in the Godot process (":godot"). */
     public static final class Godot extends NotificationService {
         @Override
         protected int notificationId() {
             return MainActivity.NOTIFICATION_ID + 3;
+        }
+    }
+
+    /** The same service in the process of Godot 4.8 (":godot48"). */
+    public static final class Godot48 extends NotificationService {
+        @Override
+        protected int notificationId() {
+            return MainActivity.NOTIFICATION_ID + 9;
         }
     }
 
@@ -125,9 +141,9 @@ public final class AgvnKeepAlive {
         start(context, EasyRpg.class, game);
     }
 
-    /** A Godot game starts in the Godot process. */
-    static void startGodot(Context context, String game) {
-        start(context, Godot.class, game);
+    /** A Godot game starts in the Godot process, or in the one of Godot 4.8. */
+    static void startGodot(Context context, String game, boolean godot48) {
+        start(context, godot48 ? Godot48.class : Godot.class, game);
     }
 
     static void start(Context context, Class<?> service, String game) {

@@ -42,7 +42,7 @@ class TriedOnAPhone(OnAPhone):
         self.assertEqual(0, code, said)
         self.assertEqual(3, len(re.findall("(?m)^ĐẠT ", said)), said)
         self.assertIn("Thử AGVN Player 0.1.147 (148)", said)
-        self.assertIn("Chưa thử cách chạy: renpy7, rgss, easyrpg, krkr2, godot", said)
+        self.assertIn("Chưa thử cách chạy: renpy7, rgss, easyrpg, krkr2, godot, godot48, onscripter", said)
         self.assertEqual((HOME, 70), (self.phone.top, self.phone.volume), "closed, and as loud as before")
         self.assertIn("volume --stream 3 --set 0 ", self.touched()[0], "silent before the first game")
         self.assertEqual("shell -T am force-stop " + APP, self.touched()[-2])

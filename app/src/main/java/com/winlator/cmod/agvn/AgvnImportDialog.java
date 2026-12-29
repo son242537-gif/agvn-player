@@ -84,6 +84,7 @@ public final class AgvnImportDialog {
 
     /** The preview of {@code entry}, at its own strength when the library has it ({@link AgvnReimport#tier}). */
     static void preview(MainActivity activity, AgvnImportEntry entry, Runnable onImported) {
+        if (AgvnWebPackOffer.asks(activity, entry, () -> preview(activity, entry, onImported))) return;
         DeviceTier tier = AgvnReimport.tier(entry.existing, DeviceTierManager.current(activity));
         preview(activity, entry.dir, entry.variant, entry.chosen, tier, entry.existing, onImported);
     }

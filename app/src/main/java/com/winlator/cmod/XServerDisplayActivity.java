@@ -1544,7 +1544,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
             }
         }
 
-        AppUtils.observeSoftKeyboardVisibility(drawerLayout, renderer::setScreenOffsetYRelativeToCursor);
+        AppUtils.observeSoftKeyboardVisibility(drawerLayout, up -> {
+            android.graphics.Rect seen = new android.graphics.Rect(); // AGVN: moved by the keyboard's height
+            drawerLayout.getWindowVisibleDisplayFrame(seen);
+            renderer.agvnShift.covers(1 - (float) seen.bottom / Math.max(1, drawerLayout.getRootView().getHeight()));
+            renderer.setScreenOffsetYRelativeToCursor(up);
+        });
 
         setupSidebarHudControls();
         setupSidebarGraphicsControls();

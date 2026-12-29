@@ -1,5 +1,5 @@
-"""Tests for app/src/main/renpy/agvn_mobile.py: Ren'Py waits for the app to be in front instead of closing, and
-empties its image cache when Android says the phone is short of memory.
+"""Tests for app/src/main/renpy/agvn_mobile.py: Ren'Py waits for the app to be in front instead of closing, empties its
+image cache when Android says the phone is short of memory, and tells the app how fast it draws what moves.
 
 Run: python -m unittest discover -s tools/agvn/tests
 """
@@ -49,6 +49,66 @@ class LowMemory(unittest.TestCase):
 
     def test_a_pygame_without_the_event(self):
         self.assertFalse(agvn_mobile.free_on_low_memory(None, None, self.fail, 1000.0, self.fail, [0.0]))
+
+
+class FramesASecond(unittest.TestCase):
+    """measure() around a stand-in for Interface.draw_screen, on a clock of its own."""
+
+    def setUp(self):
+        self.now, self.said = [100.0], []
+        test = self
+
+        class Interface:
+            def draw_screen(self, root_widget, fullscreen_video, draw):
+                test.now[0] += draw
+                return "renpy's answer"
+
+        agvn_mobile.measure(Interface, self.said.append, lambda: self.now[0])
+        self.interface = Interface()
+
+    def play(self, seconds, draw, wait, root="scene"):
+        end = self.now[0] + seconds
+        while self.now[0] < end:
+            self.assertEqual(self.interface.draw_screen(root, False, draw), "renpy's answer")
+            self.now[0] += wait
+
+    def test_a_scene_that_moves(self):
+        self.play(10, 0.015, 0.0017)  # the phone keeps up
+        self.assertEqual(set(self.said), {60})
+        self.said.clear()
+        self.play(10, 0.1, 0.01)
+        self.assertEqual(self.said[-1], 9)
+
+    def test_a_picture_that_waits_a_clock_a_movie(self):
+        self.play(20, 0.03, 3600)
+        self.play(20, 0.03, 0.97)  # a clock that ticks once a second
+        self.play(20, 0.01, 0.056)  # a movie of 15 frames a second
+        self.assertEqual(self.said, [])
+
+    def test_text_skipped_draws_each_line_once(self):
+        for line in range(100):
+            self.play(0.1, 0.2, 0.01, root=line)
+        self.assertEqual(self.said, [])
+
+    def test_a_short_move_after_a_long_wait_says_nothing_old(self):
+        self.play(1.5, 0.1, 0.01)
+        self.now[0] += 60
+        self.play(1.0, 0.1, 0.01)
+        self.assertEqual(self.said, [])
+
+    def test_a_failure_never_reaches_the_game(self):
+        def broken(fps):
+            raise RuntimeError("no such class")
+
+        class Interface:
+            def draw_screen(self, root_widget, fullscreen_video, draw):
+                return "renpy's answer"
+
+        agvn_mobile.measure(Interface, broken, lambda: self.now[0])
+        self.interface = Interface()
+        for _ in range(100):
+            self.now[0] += 0.1
+            self.assertEqual(self.interface.draw_screen("scene", False, True), "renpy's answer")
 
 
 class Install(unittest.TestCase):

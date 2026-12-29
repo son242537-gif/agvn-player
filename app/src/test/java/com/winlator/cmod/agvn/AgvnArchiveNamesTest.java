@@ -40,6 +40,37 @@ public class AgvnArchiveNamesTest {
         assertEquals("plain.txt", decoded("plain.txt", "US-ASCII"));
     }
 
+    private static String together(String storedAs, String... names) {
+        List<byte[]> raw = new ArrayList<>();
+        for (String name : names) raw.add(name.getBytes(Charset.forName(storedAs)));
+        Charset guess = AgvnArchiveNames.charsetFor(raw);
+        List<String> read = new ArrayList<>();
+        for (byte[] name : raw) read.add(new String(name, guess));
+        return read.toString();
+    }
+
+    @Test
+    public void koreanAndTraditionalChineseAreToldByTheirWords() {
+        Assume.assumeTrue(Charset.isSupported("windows-949") && Charset.isSupported("windows-950") && Charset.isSupported("GBK"));
+        String[] korean = {"게임/실행 파일.exe", "게임/설명서를 읽어 주세요.txt"};
+        String[] taiwan = {"遊戲/使用說明.txt", "遊戲/存檔/設定.ini"};
+        assertEquals(Arrays.toString(korean), together("windows-949", korean));
+        assertEquals(Arrays.toString(taiwan), together("windows-950", taiwan));
+    }
+
+    /** What was read right before stays so: names short and long, of games packed in China, and with few common words. */
+    @Test
+    public void namesReadRightBeforeStayAsTheyWere() {
+        Assume.assumeTrue(Charset.isSupported("windows-31j") && Charset.isSupported("GBK") && Charset.isSupported("windows-949"));
+        String[][] chinese = {{"游戏.exe"}, {"花.png"}, {"立绘/女主角_微笑.png", "背景/教室_夜.png"}, {"启动器.exe", "补丁/汉化说明.txt"},
+                {"音乐/雨夜琴声.ogg"}, {"悲しい.ogg", "キャンセル.ogg"}, {"セーブデータ", "ゲーム.exe"}, {"福利", "ミニゲーム"},
+                {"01_ここのやついれる.png"}, {"XPスタイルスキン.rb"}, {"遊戲/說明.txt", "圖片/背景.png"}};
+        for (String[] names : chinese) assertEquals(Arrays.toString(names), together("GBK", names));
+        String[][] japanese = {{"ゲーム.exe"}, {"立ち絵/主人公_笑顔.png"}, {"背景/教室.png", "音楽/夜.ogg"}, {"説明書.txt"}, {"花.png"}};
+        for (String[] names : japanese) assertEquals(Arrays.toString(names), together("windows-31j", names));
+        assertEquals("[Pokémon/café.txt, Ärger über Öl.txt]", together("IBM437", "Pokémon/café.txt", "Ärger über Öl.txt"));
+    }
+
     @Test
     public void entryPathsAreCleaned() {
         assertEquals("Game/www/index.html", AgvnArchiveNames.clean("Game\\www\\index.html"));

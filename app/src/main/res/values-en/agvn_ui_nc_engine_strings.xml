@@ -54,4 +54,27 @@
     <string name="agvn_nc_scaling_squares">Squares\nShows every pixel of the original picture. Light on the phone.</string>
     <string name="agvn_nc_easyrpg_settings">Game settings (in English)</string>
     <string name="agvn_nc_easyrpg_settings_hint">To keep your changes, choose &lt;Save Settings&gt; before closing.</string>
+    <string name="agvn_nc_midi_title">Better MIDI music</string>
+    <string name="agvn_nc_midi_part">The large MIDI sound set</string>
+    <string name="agvn_nc_midi_next">Done. From the next time you open a game, MIDI music uses the new sounds.</string>
+    <string name="agvn_nc_midi_remove">The app is using the large MIDI sound set. Removing it frees %1$s, and from the next time you open a game the music uses the built-in sounds again.</string>
+    <string name="agvn_nc_midi_remove_yes">Remove</string>
+    <string name="agvn_nc_quick_save">Quick save</string>
+    <string name="agvn_nc_quick_load">Quick load</string>
+    <string name="agvn_nc_quick_saved">Quick save done</string>
+    <string name="agvn_nc_quick_load_ask">Go back to your quick save from %1$s? Anything you played after that and did not save will be lost.</string>
+    <string name="agvn_nc_lines_title">Reading frame</string>
+    <string name="agvn_nc_lines_smaller">Smaller text</string>
+    <string name="agvn_nc_lines_larger">Larger text</string>
+    <string name="agvn_nc_lines_aloud">Read each line aloud</string>
+    <string name="agvn_nc_lines_aloud_stop">Stop reading aloud</string>
+    <string name="agvn_nc_lines_copy">Copy this line</string>
+    <string name="agvn_nc_lines_copied">Copied</string>
+    <string name="agvn_nc_lines_all">Look back at earlier lines</string>
+    <string name="agvn_nc_lines_less">Close the list</string>
+    <string name="agvn_nc_lines_off">Turn off the reading frame</string>
+    <string name="agvn_nc_lines_off_note">To bring it back: Back button → \"Reading frame\".</string>
+    <string name="agvn_nc_lines_hint">Tap a line to hear it, hold it to copy it.</string>
+    <string name="agvn_nc_saves_apart">This game\'s Lite Run saves and Windows saves are separate and cannot be shared. Both stay untouched when you switch between the two.</string>
+    <string name="agvn_nc_krkr2_menu_bar">The game\'s menu bar</string>
 </resources>

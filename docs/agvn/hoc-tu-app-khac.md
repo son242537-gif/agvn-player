@@ -153,7 +153,7 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
 | B3 | mkxp-z với Ruby 1.9.3 và 1.8.7 | GPL 2+, BSD | Script XP/VX chạy đúng đời Ruby |
 | B4 | EasyRPG Player cho RPG Maker 2000/2003 | GPL 3+ | Khỏi qua Wine |
 | B5 | KiriKiri bản địa từ Kirikiroid2Yuri | Cần xét | Lớn nhất cho visual novel Nhật |
-| B6 | Tự viết bản thay cho TRGSSX, tktk_bitmap, Mode7, KGL2 | Của mình | Game RGSS dùng các DLL này |
+| B6 | Bản thay cho tktk_bitmap, bado_bmp, TRGSSX (làm 29/12/2026, trừ hàm vẽ chữ); còn Mode7, KGL2 | GPL 2+ | Game RGSS dùng các DLL này |
 | B7 | Vá Wine: quartz, winegstreamer, dmsynth, dmime | LGPL | Phim và MIDI trong KiriKiri, Wolf |
 | B8 | Chơi thẳng từ tệp ZIP | Của mình | Đỡ tốn chỗ, đỡ bước giải nén |
 | B9 | Giả lập Steam cho game Ren'Py | Của mình | Game gọi Steam API khỏi lỗi |

@@ -35,6 +35,11 @@ public final class AgvnUnpack {
         void onProgress(long doneBytes, long totalBytes, String name);
 
         boolean cancelled();
+
+        /** The player agreed: each archive of a set is deleted once it is unpacked ({@link AgvnUnpackSpent}). */
+        default boolean deletesArchives() {
+            return false;
+        }
     }
 
     public static final class Result {
@@ -142,19 +147,22 @@ public final class AgvnUnpack {
     }
 
     /**
-     * The size of all that is in an archive, by its own list, with none of it unpacked. 0 when that cannot be read
-     * (locked, damaged): unpacking it then says why.
+     * The size of all that is in an archive and of its biggest file, by its own list, with none of it unpacked. 0 when
+     * that cannot be read (locked, damaged): unpacking it then says why.
      */
-    static long contentBytes(AgvnArchiveKind.Volumes volumes, String password, File sevenZip, Listener listener) {
+    static long[] contentBytes(AgvnArchiveKind.Volumes volumes, String password, File sevenZip, Listener listener) {
         String key = AgvnArchiveNames.trimPassword(password);
         if (volumes.type != AgvnArchiveKind.Type.ZIP && volumes.type != AgvnArchiveKind.Type.SEVEN_Z)
             return AgvnUnpack7zz.contentBytes(sevenZip, volumes, key, listener);
         try (AgvnArchiveReader reader = open(volumes, key != null ? key.toCharArray() : null)) {
-            long total = 0;
-            for (Item item : reader.items()) total += item.size;
-            return total;
+            long total = 0, largest = 0;
+            for (Item item : reader.items()) {
+                total += item.size;
+                largest = Math.max(largest, item.size);
+            }
+            return new long[]{total, largest};
         } catch (AgvnUnpackException e) {
-            return 0;
+            return e.reason == Reason.UNSUPPORTED_METHOD ? AgvnUnpack7zz.contentBytes(sevenZip, volumes, key, listener) : new long[2];
         }
     }
 
@@ -171,23 +179,30 @@ public final class AgvnUnpack {
             if (next != null) throw new AgvnUnpackException(Reason.MISSING_PART, next, 0, e);
             throw e;
         }
+        return write(reader, volumes, key != null, gamesRoot, listener, freeBytes);
+    }
+
+    /** Unpacks the opened archive, and closes it. {@code unlocked}: a password was given. */
+    static Result write(AgvnArchiveReader reader, AgvnArchiveKind.Volumes volumes, boolean unlocked, File gamesRoot,
+                        Listener listener, long freeBytes) throws AgvnUnpackException {
         File partial = null;
         try {
             List<Item> items = reader.items();
             List<String> paths = new ArrayList<>(items.size());
-            long total = 0;
+            long total = 0, largest = 0;
             boolean locked = false;
             for (Item item : items) {
                 paths.add(AgvnArchiveNames.clean(item.path));
                 total += item.size;
+                largest = Math.max(largest, item.size);
                 locked |= item.encrypted;
             }
-            if (locked && key == null) throw new AgvnUnpackException(Reason.NEED_PASSWORD);
+            if (locked && !unlocked) throw new AgvnUnpackException(Reason.NEED_PASSWORD);
 
             String top = AgvnArchiveNames.singleTop(paths);
             String name = AgvnArchiveNames.folderName(top != null ? top : volumes.baseName);
             partial = AgvnUnpackFiles.begin(gamesRoot, name); // what a stopped run left of this game is gone, its room counts
-            AgvnUnpackFiles.checkRoom(total, gamesRoot, freeBytes);
+            AgvnUnpackFiles.checkRoom(total, largest, gamesRoot, freeBytes);
 
             long done = 0;
             int files = 0, rejected = 0;
@@ -215,6 +230,7 @@ public final class AgvnUnpack {
                 verified |= item.encrypted && item.size > 0; // an empty file fits any password that passes a ZIP's one byte
                 files++;
             }
+            reader.finish();
             listener.onProgress(total, total, "");
             reader.close();
             File dir = AgvnArchiveNames.freeFolder(gamesRoot, name);

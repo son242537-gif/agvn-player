@@ -33,16 +33,24 @@ public final class AgvnHtmlGame {
     public static final String RUNNER_EASYRPG = "easyrpg";
     /** KiriKiri visual novels on AGVN's build of Kirikiroid2 ({@link AgvnKrkr2Game}). */
     public static final String RUNNER_KRKR2 = "krkr2";
+    /** NScripter visual novels on OnscripterYuri ({@link AgvnOnsGame}). */
+    public static final String RUNNER_ONS = "onscripter";
     public static final String RUNNER_WINE = "wine";
 
     private AgvnHtmlGame() {}
 
     /**
-     * index.html of a web-engine game, or the page an NW.js game starts on ({@link AgvnNwjsGame}); null for other
-     * engines, or files packed into package.nw / the exe.
+     * index.html of a web-engine game, the page an NW.js game starts on ({@link AgvnNwjsGame}), or the movie of a Flash
+     * game without an exe ({@link AgvnFlashGame}); null for other engines, or files packed into package.nw / the exe that
+     * were not unpacked ({@link AgvnWebPack}).
      */
     public static File indexFor(File gameDir, GameExeResolver.Engine engine) {
-        if (engine == GameExeResolver.Engine.UNKNOWN) return AgvnNwjsGame.index(gameDir);
+        File unpacked = AgvnWebPack.folder(gameDir);
+        if (unpacked != null) return indexFor(unpacked, GameExeResolver.detectEngine(unpacked));
+        if (engine == GameExeResolver.Engine.UNKNOWN) {
+            File page = AgvnNwjsGame.index(gameDir);
+            return page != null ? page : AgvnFlashGame.movieAlone(gameDir);
+        }
         if (engine == GameExeResolver.Engine.RPGMAKER_MV) {
             File www = findIndex(new File(gameDir, "www"));
             return www != null ? www : findIndex(gameDir);
@@ -63,13 +71,14 @@ public final class AgvnHtmlGame {
     public static boolean isValidRunner(String runner) {
         return runner == null || RUNNER_HTML.equals(runner) || RUNNER_RENPY.equals(runner) || RUNNER_RGSS.equals(runner)
                 || RUNNER_GODOT.equals(runner) || RUNNER_EASYRPG.equals(runner) || RUNNER_KRKR2.equals(runner)
-                || RUNNER_WINE.equals(runner);
+                || RUNNER_ONS.equals(runner) || RUNNER_WINE.equals(runner);
     }
 
-    /** True for "Chạy nhẹ" (HTML, Ren'Py, RGSS, Godot, EasyRPG, KiriKiri): the game runs on Android itself, no Wine. */
+    /** True for "Chạy nhẹ" (HTML, Ren'Py, RGSS, Godot, EasyRPG, KiriKiri, NScripter): the game runs on Android itself, no Wine. */
     public static boolean isLight(String runner) {
         return RUNNER_HTML.equals(runner) || RUNNER_RENPY.equals(runner) || RUNNER_RGSS.equals(runner)
-                || RUNNER_GODOT.equals(runner) || RUNNER_EASYRPG.equals(runner) || RUNNER_KRKR2.equals(runner);
+                || RUNNER_GODOT.equals(runner) || RUNNER_EASYRPG.equals(runner) || RUNNER_KRKR2.equals(runner)
+                || RUNNER_ONS.equals(runner);
     }
 
     /**
@@ -90,12 +99,14 @@ public final class AgvnHtmlGame {
         if (RUNNER_RGSS.equals(extras.get(EXTRA_RUNNER))) return AgvnRgssFiles.start(activity, from, extras);
         if (RUNNER_EASYRPG.equals(extras.get(EXTRA_RUNNER))) return AgvnEasyRpgFiles.start(activity, from, extras);
         if (RUNNER_KRKR2.equals(extras.get(EXTRA_RUNNER))) return AgvnKrkr2Activity.start(activity, from, extras);
+        if (RUNNER_ONS.equals(extras.get(EXTRA_RUNNER))) return AgvnOnsGame.start(activity, from, extras);
         String runner = extras.get(EXTRA_RUNNER);
         boolean godot = RUNNER_GODOT.equals(runner) || ((runner == null || runner.isEmpty())
                 && GameExeResolver.Engine.GODOT.name().equals(extras.get(AgvnGameImporter.EXTRA_ENGINE)));
         if (godot) return AgvnGodotLight.start(activity, from, extras);
         // an NW.js page game imported before Chạy nhẹ took such games gets it now (AgvnNwjsLight)
         String index = RUNNER_HTML.equals(runner) ? extras.get(EXTRA_INDEX) : AgvnNwjsLight.take(activity, from, extras);
+        if (index != null && !AgvnElectronGame.exists(new File(index))) AgvnWebPackPlace.mend(AgvnLightGame.folderOf(new File(index)));
         if (index == null || !AgvnElectronGame.exists(new File(index))) return false; // a page may lie in an app.asar
         Intent intent = new Intent(activity, AgvnHtmlActivity.class);
         if (from.getExtras() != null) intent.putExtras(from.getExtras());

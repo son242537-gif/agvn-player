@@ -126,6 +126,7 @@ public final class AgvnLightDoctor {
             case AgvnHtmlGame.RUNNER_GODOT: return "Godot";
             case AgvnHtmlGame.RUNNER_EASYRPG: return "EasyRPG Player (RPG Maker 2000/2003)";
             case AgvnHtmlGame.RUNNER_KRKR2: return "Kirikiroid2 (KiriKiri)";
+            case AgvnHtmlGame.RUNNER_ONS: return "OnscripterYuri (NScripter)";
             case AgvnHtmlGame.RUNNER_HTML: return "WebView (HTML)";
             default: return runner;
         }

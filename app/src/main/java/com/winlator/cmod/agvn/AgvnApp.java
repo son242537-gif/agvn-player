@@ -13,6 +13,7 @@ public class AgvnApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        AgvnStorageVolumes.init(this);
         CrashRecorder.install(this);
         AgvnNight.apply(this);
         AgvnLanguage.sync(this); // Android 13+: Android's language for the app is the one picked

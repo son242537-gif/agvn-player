@@ -74,13 +74,15 @@ final class AgvnLiveLogs {
         if (fault.length() > 0) files.add(fault);
         File renpy = new File(into, RENPY);
         if (renpy.mkdirs()) AgvnEngineLogs.copy(files, renpy, 0);
-        File godotLog = new File(AgvnGodotLight.publicDir(AgvnSessionLog.root().getParentFile(), gameDir), "godot.log");
+        AgvnGodotLog.publish(context, gameDir); // a game still running, or one that crashed
+        File godotLog = AgvnGodotLog.shared(gameDir);
         File godot = new File(into, GODOT);
         if (godotLog.isFile() && godot.mkdirs()) AgvnEngineLogs.copy(Collections.singletonList(godotLog), godot, 0);
         File easyRpgLog = AgvnEasyRpgFiles.playerLog(gameDir); // EasyRPG Player's own log of the last run
         File easyRpg = new File(into, AgvnEasyRpgFiles.RUN_DIR);
         if (easyRpgLog.isFile() && easyRpg.mkdirs())
             AgvnEngineLogs.copy(Collections.singletonList(easyRpgLog), easyRpg, 0);
+        AgvnKrkr2Log.copy(gameDir, new File(into, AgvnKrkr2Log.FOLDER), 0); // a KiriKiri game's own log of its last error
         List<File> own = AgvnGameDirLogs.beside(gameDir);
         long since = lastIsThis ? startOf(last) : 0;
         File game = new File(into, GAME);

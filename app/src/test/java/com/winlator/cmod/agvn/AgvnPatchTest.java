@@ -256,6 +256,51 @@ public class AgvnPatchTest {
         }
     }
 
+    /** The pages of a web game, as unpacked from its exe of version {@code version}. */
+    private void pages(String version, String... files) throws IOException {
+        put(game, "Hoa.exe", "exe " + version);
+        File pages = new File(game, AgvnWebPack.FOLDER);
+        AgvnFilePaste.delete(pages, () -> false);
+        for (String file : files) put(pages, file, version);
+        AgvnWebPackMark.note(pages, game, new File(game, "Hoa.exe"));
+    }
+
+    @Test
+    public void pagesUnpackedAfterAPatchStayWhenItIsUndone() throws Exception {
+        pages("1.0", "www/index.html", "www/data/Map001.json");
+        Map<String, String> before = all(game);
+        String[] files = {"www/data/Map001.json=vi", "www/data/Map002.json=vi"};
+        AgvnPatchPlace place = AgvnPatchPlace.find(game, unpacked(files), null);
+        assertEquals(Collections.singleton("agvn-web/www/data/Map001.json"), place.replaced);
+        apply("viet.zip", unpacked(files)).undo();
+        assertEquals("the same pages: as they were", before, all(game));
+
+        apply("viet.zip", unpacked(files));
+        pages("1.1", "www/index.html", "www/data/Map001.json", "www/data/Map002.json");
+        Map<String, String> now = all(game);
+        AgvnPatch.applied(game).get(0).undo();
+        assertEquals("nothing of 1.0 among them", now, all(game));
+        assertTrue(AgvnPatch.applied(game).isEmpty());
+    }
+
+    @Test
+    public void aPatchThatBringsASaveGoesToThePagesAllTheSame() throws Exception {
+        pages("1.0", "www/index.html", "www/data/Map001.json", "www/save/config.rpgsave");
+        put(game, "www/save/config.rpgsave", "the player's");
+        for (String top : new String[]{"", "Viet hoa/"}) {
+            AgvnPatchPlace place = AgvnPatchPlace.find(game, unpacked(top + "www/data/Map001.json=vi", top + "www/data/Map002.json=vi", top + "www/save/config.rpgsave=vi"), null);
+            assertTrue(top + place.files.keySet(), place.files.containsKey("agvn-web/www/data/Map002.json"));
+            assertFalse("the player's stays", place.replaced.contains("www/save/config.rpgsave"));
+            AgvnPatch.clear(game);
+        }
+        AgvnPatchPlace saves = AgvnPatchPlace.find(game, unpacked("www/save/config.rpgsave=all", "www/save/file1.rpgsave=all"), null);
+        assertEquals("saves alone go where the game reads them", Collections.singleton("www/save/config.rpgsave"), saves.replaced);
+        AgvnPatch.clear(game);
+        AgvnPatchPlace exe = AgvnPatchPlace.find(game, unpacked("Hoa.exe=1.1", "www/data/Map001.json=1.1"), null);
+        assertTrue("a new version's exe is the game's", exe.replaced.contains("Hoa.exe"));
+        AgvnPatch.clear(game);
+    }
+
     @Test
     public void changedScriptsOfARenpyGameReplaceItsOwn() throws Exception {
         renpy(true);

@@ -133,10 +133,27 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 
 ## 10. KiriKiri
 
-1. "Cách chạy" → "Chạy nhẹ", rồi các bước ở `kirikiri.md`. Chưa có kết quả máy nào.
-2. Chạy bằng Windows, thêm mới một game 1280×720: hộp xem trước, phần "Chi tiết", ghi "Độ phân giải: 1280x1024", hình được phóng vừa màn hình.
-3. Game đen mãi lúc mở: chừng 30 giây sau có "Đổi màn hình game thành 1280×1024". Bấm, mở lại: có hình.
-4. Phim không phát: "Phim trong game không phát được" có "Bỏ qua phim" và "Chạy lại bằng Wine mới", thử cả hai.
+Cần ba game không khoá đang chạy tốt bằng Windows: một game thường, một game có phim mở đầu, một game có bản dịch tiếng
+Việt. Chưa có kết quả máy nào.
+
+1. Từng game: "Cách chạy" → "Chạy nhẹ", rồi các bước ở `kirikiri.md`, mục "Thử máy". Bước 11 (từng phím) trước tiên: phần
+   phím làm theo mã nguồn và bảng phím trong thư viện, chưa nghe game nào trả lời.
+2. **So với krkr2 2.0.0** (cài APK arm64 của dự án đó làm app riêng, chỉ trên máy thử; chưa đưa gì vào AGVN Player). Mỗi game
+   chơi cùng một đoạn 10 phút ở cả hai, chép thư mục game làm hai bản để save không lẫn. Ghi:
+
+   | Game | Bản | Vào tới menu (giây) | Chữ, dấu tiếng Việt, ngắt giữa từ | Phim | Nhạc, tiếng | Lưu, nạp | FPS, máy nóng | Lỗi |
+   |---|---|---|---|---|---|---|---|---|
+   | thường | đang có | | | | | | | |
+   | thường | 2.0.0 | | | | | | | |
+   | có phim | đang có | | | | | | | |
+   | có phim | 2.0.0 | | | | | | | |
+   | tiếng Việt | đang có | | | | | | | |
+   | tiếng Việt | 2.0.0 | | | | | | | |
+
+   Khi nào thì đổi engine: `kirikiri.md`, mục "So với krkr2 2.0".
+3. Chạy bằng Windows, thêm mới một game 1280×720: hộp xem trước, phần "Chi tiết", ghi "Độ phân giải: 1280x1024", hình được phóng vừa màn hình.
+4. Game đen mãi lúc mở: chừng 30 giây sau có "Đổi màn hình game thành 1280×1024". Bấm, mở lại: có hình.
+5. Phim không phát: "Phim trong game không phát được" có "Bỏ qua phim" và "Chạy lại bằng Wine mới", thử cả hai.
 
 ## 11. Unreal, Godot
 
@@ -219,6 +236,38 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 13. Máy đang ở bản liền trước (mã trên 162): hộp mời ghi "Chỉ cần tải khoảng … MB". Bấm "Cập nhật": tải vài chục MB, hộp ghi "Đang
     ghép bản mới" dưới một phút, rồi trình cài hiện như thường, cài được. Làm lại trên máy 4 GB RAM: app không văng. Bấm "Hủy" lúc
     đang ghép, rồi "Cập nhật" lần nữa: ghép lại từ đầu, cài được.
+14. Một ZIP tên tiếng Nhật kiểu cũ mà chỉ 7-Zip đọc được. Trên PC (7-Zip cho Windows):
+    `7z a -tzip -mm=Deflate64 -mcp=932 thu.zip <thư mục có tên tiếng Nhật>`. Giải nén trong app: tên tệp đúng tiếng Nhật.
+15. Một ảnh đĩa `.iso` của game Nhật cũ trong Download: mở app thì không bị hỏi; "Thêm từ tệp nén" có liệt kê, chạm vào thì
+    giải ra đủ tệp, tên đúng. Trên đĩa là bộ cài: app nói đó là bộ cài và hai cách làm.
+16. Một bộ `Game.part1.zip` + part2 + part3 (mỗi tệp chừng 1 GB), máy trống ít hơn cỡ game nhưng nhiều hơn hai phần ba: app
+    hỏi "Không đủ chỗ cho cả bộ". "Hủy": không tệp nào mất. Đồng ý, rồi khi part1 đã biến khỏi Download thì buộc dừng app (lần
+    nữa: tắt nguồn). Mở lại: "Có phần giải nén dở" với "Giải nén tiếp"; bấm thì chạy tiếp từ phần còn lại, game đủ tệp và vào
+    được, part3 còn nguyên tới lúc app hỏi xóa.
+17. Máy Android 11 trở lên có thẻ nhớ: "Thêm game" và "Chọn thư mục khác" thấy thẻ và game trên thẻ. Máy gần đầy, giải nén
+    một game: app mời "Giải nén vào thẻ nhớ"; đồng ý thì game nằm ở `AGVN` trên thẻ, thêm được, chơi được. Thẻ FAT32 với game
+    có tệp trên 4 GB: app nói vì sao không được. Cắm USB thay thẻ: không mời.
+18. Trang của game → "Nâng cao" → "Chuyển sang thẻ nhớ hoặc bộ nhớ máy" (máy không có thẻ: không có nút). Chuyển sang thẻ rồi
+    chuyển về: mỗi lần đều vào được game, còn save, còn bìa. Máy Android 9 hoặc 10 có thẻ: app nói cần Android 11.
+19. Máy Android 16 trở lên: giải nén một tệp từ 2 GB, về màn hình chính rồi khóa máy. Thanh trạng thái có số phần trăm,
+    chạm vào ra thông báo có thanh tiến độ và "Hủy"; màn hình khóa cũng có. Xong thì mất. Máy của hãng không cho (hay người
+    chơi đã tắt "Cập nhật trực tiếp" của app): vẫn là thông báo như cũ. Chép game trong Quản lý tệp cũng vậy.
+20. "Thêm từ tệp nén", chọn một game `.xapk` hoặc `.apks`: app hỏi "Cài game", chạy phần trăm, Android hỏi cài, xong có
+    "Đã cài xong". Game có ở màn hình chính, mở vào được. Làm lại với gói có `.obb`: hộp hỏi nói trước là Android không cho
+    chép phần dữ liệu. Bấm "Hủy" giữa chừng, và bấm "Hủy" ở hộp hỏi của Android: không cài gì, không báo lỗi. Đang chuẩn bị
+    mà sang app khác: có thông báo, quay lại thì app hỏi rồi mới cài. Gói tải dở: "Không đọc được gói này".
+21. Một tệp nén có đúng một `.apk`, giải nén vào thẻ nhớ: "Cài đặt" vẫn ra hộp hỏi của Android.
+22. "Thêm game" một game web đóng gói, mỗi kiểu một game: `package.nw` cạnh exe; cả game nằm trong exe của NW.js; exe
+    đóng bằng Enigma Virtual Box. App hỏi "Bung ra để chạy nhẹ" với số chỗ cần. Bung: hộp thêm game ghi "Chạy nhẹ", vào
+    game đủ hình, tiếng, lưu rồi mở lại còn save; thư mục game có thêm `agvn-web`, tệp exe không đổi. Đổi sang Windows ở
+    trang của game: vẫn chạy, và với exe Enigma thì còn save của "Chạy nhẹ" (cùng nằm ở `www/save` cạnh exe). Thêm lại game
+    đó và chọn "Chạy bằng Windows": như trước đây. Máy gần đầy: app nói thiếu bao nhiêu, không để lại tệp nào. Thay
+    `package.nw` bằng bản khác rồi thêm lại game, hoặc chép bằng "Chép bản dịch, bản vá": app hỏi "Bung lại", xong thì chơi
+    bản mới, save vẫn còn. Exe của bản mới tên khác (`Game 1.1.exe` thay `Game.exe`): app cũng hỏi. Đã chép một bản dịch rồi
+    mới "Bung lại": "Gỡ" bản dịch đó không đụng tới bản mới. Đang bung mà tắt app: lần mở sau có hộp "Có phần chép dở"; tắt
+    đúng lúc gần xong 100%: không có hộp đó, hoặc vẫn chơi được bản cũ hay bản mới, không lúc nào game mất trang.
+23. Game web đóng gói đã có trong thư viện và đang chạy bằng Windows: đổi tên thư mục game trong Quản lý tệp của máy, "Thêm
+    game" ở chỗ mới, chọn bung, rồi "Dùng lại mục cũ". Game vào "Chạy nhẹ"; lưu, rồi "Sao lưu" và "Xuất save" thấy save đó.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

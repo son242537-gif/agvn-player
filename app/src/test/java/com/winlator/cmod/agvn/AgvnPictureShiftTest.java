@@ -140,6 +140,17 @@ public class AgvnPictureShiftTest {
         }
     }
 
+    @Test
+    public void aKeyboardOverMoreThanHalfTheScreen() {
+        typeAt(700, 618);
+        shift.covers(0.64f);
+        assertEquals("the field and the button below it show", 438, shift.up(618, H), 0.01f);
+        assertEquals("never past the picture's end", 0.64f * H, shift.up(719, H), 0.01f);
+        assertEquals(438, shift.centred(bars, 1, true, W, H)[1], 0.01f);
+        shift.covers(0.3f);
+        assertEquals("as before", H / 2f, shift.up(618, H), 0.01f);
+    }
+
     private void take(float[] at) {
         ox = at[0];
         oy = at[1];

@@ -54,4 +54,27 @@
     <string name="agvn_nc_scaling_squares">Parisukat\nKita ang bawat pixel ng orihinal na larawan. Magaan sa phone.</string>
     <string name="agvn_nc_easyrpg_settings">Settings ng game (Ingles)</string>
     <string name="agvn_nc_easyrpg_settings_hint">Para manatili ang mga binago, piliin ang &lt;Save Settings&gt; bago isara.</string>
+    <string name="agvn_nc_midi_title">Mas magandang MIDI na musika</string>
+    <string name="agvn_nc_midi_part">Malaking set ng tunog para sa MIDI</string>
+    <string name="agvn_nc_midi_next">Tapos na. Sa susunod na pagbukas ng game, gagamitin ng MIDI na musika ang bagong tunog.</string>
+    <string name="agvn_nc_midi_remove">Ginagamit ng app ang malaking set ng tunog para sa MIDI. Kapag inalis ito, madaragdagan ng %1$s ang bakanteng espasyo, at sa susunod na pagbukas ng game, babalik ang musika sa tunog na kasama sa app.</string>
+    <string name="agvn_nc_midi_remove_yes">Alisin</string>
+    <string name="agvn_nc_quick_save">Quick save</string>
+    <string name="agvn_nc_quick_load">Quick load</string>
+    <string name="agvn_nc_quick_saved">Na-quick save na</string>
+    <string name="agvn_nc_quick_load_ask">Bumalik sa quick save mo noong %1$s? Mawawala ang nilaro mo pagkatapos noon na hindi mo na-save.</string>
+    <string name="agvn_nc_lines_title">Reading frame</string>
+    <string name="agvn_nc_lines_smaller">Mas maliit na titik</string>
+    <string name="agvn_nc_lines_larger">Mas malaking titik</string>
+    <string name="agvn_nc_lines_aloud">Basahin nang malakas ang bawat linya</string>
+    <string name="agvn_nc_lines_aloud_stop">Itigil ang pagbasa nang malakas</string>
+    <string name="agvn_nc_lines_copy">Kopyahin ang linyang ito</string>
+    <string name="agvn_nc_lines_copied">Nakopya na</string>
+    <string name="agvn_nc_lines_all">Balikan ang mga naunang linya</string>
+    <string name="agvn_nc_lines_less">Isara ang listahan</string>
+    <string name="agvn_nc_lines_off">Isara ang reading frame</string>
+    <string name="agvn_nc_lines_off_note">Para buksan ulit: Back button → \"Reading frame\".</string>
+    <string name="agvn_nc_lines_hint">I-tap ang linya para marinig, diinan nang matagal para kopyahin.</string>
+    <string name="agvn_nc_saves_apart">Magkahiwalay ang saves ng Magaang Takbo at ng Windows na bersyon ng game na ito, at hindi puwedeng pagsaluhan. Buo pa rin ang dalawa kapag nagpalipat-lipat ka.</string>
+    <string name="agvn_nc_krkr2_menu_bar">Menu bar ng laro</string>
 </resources>
