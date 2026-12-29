@@ -21,6 +21,7 @@ class AgvnGuideActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AgvnOrientation.start(this, !intent.getBooleanExtra(EXTRA_LIBRARY, false))
         applyAppFullscreen(this)
         val topic = intent.getStringExtra(EXTRA_TOPIC)
         // the buttons open screens of the library: none over a game

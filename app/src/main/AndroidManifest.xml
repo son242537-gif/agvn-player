@@ -123,14 +123,14 @@
         <activity
             android:name="com.winlator.cmod.OnboardingActivity"
             android:theme="@style/AppThemeFullscreen.Dark"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
             android:exported="false" />
 
         <activity
             android:name="com.winlator.cmod.ui.settings.ContainersSettingsActivity"
             android:theme="@style/AppThemeFullscreen.Dark"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
             android:windowSoftInputMode="adjustResize"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
             android:exported="false" />
@@ -138,7 +138,7 @@
         <activity
             android:name="com.winlator.cmod.MainActivity"
             android:theme="@style/AppTheme.Dark"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
             android:exported="true"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation" />
 
@@ -150,7 +150,7 @@
         <activity
             android:name="com.winlator.cmod.agvn.SplashActivity"
             android:theme="@style/AppThemeFullscreen.Dark"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -161,14 +161,14 @@
         <activity
             android:name="com.winlator.cmod.agvn.AgvnSetupActivity"
             android:theme="@style/AppThemeFullscreen.Dark"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
             android:exported="false" />
 
         <activity
             android:name="com.winlator.cmod.agvn.AgvnGuideActivity"
             android:theme="@style/AppThemeFullscreen.Dark"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
             android:exported="false" />
 
@@ -435,7 +435,7 @@
         <activity
             android:name="com.winlator.cmod.ExternalControllerBindingsActivity"
             android:theme="@style/AppTheme"
-            android:screenOrientation="sensor"
+            android:screenOrientation="fullUser"
             android:exported="false" />
 
         <!-- AGVN: Godot's library brings the same provider as ${applicationId}.fileprovider; the app keeps its own -->

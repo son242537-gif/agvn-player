@@ -4,7 +4,6 @@ import android.Manifest;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
@@ -47,6 +46,7 @@ import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.winlator.cmod.FileManagerFragment;
 import com.winlator.cmod.R;
+import com.winlator.cmod.agvn.AgvnOrientation;
 import com.winlator.cmod.contentdialog.ContentDialog;
 import com.winlator.cmod.core.Callback;
 import com.winlator.cmod.core.ImageUtils;
@@ -77,9 +77,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     public static final byte OPEN_IMAGE_REQUEST_CODE = 5;
     public static final String NOTIFICATION_CHANNEL_ID = "Winlator";
     public static final int NOTIFICATION_ID = 100;
-    private static final String ORIENTATION_MODE_AUTO = "auto";
-    private static final String ORIENTATION_MODE_VERTICAL = "vertical";
-    private static final String ORIENTATION_MODE_HORIZONTAL = "horizontal";
     private DrawerLayout drawerLayout;
     private NavigationView navigationView;
     private BottomNavigationView bottomNavigation;
@@ -91,8 +88,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     private ContainerManager containerManager;
     private boolean isDarkMode;
     private boolean syncingBottomNavigation;
-    private boolean orientationLocked;
-    private String orientationMode = ORIENTATION_MODE_AUTO;
 
     private void createNotificationChannel() {
         String name = getString(R.string.app_name);
@@ -136,6 +131,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         }
 
         super.onCreate(savedInstanceState);
+        com.winlator.cmod.agvn.AgvnOrientation.start(this, getIntent().getBooleanExtra("edit_input_controls", false)); // AGVN
         applyImmersiveMode();
 
         if (!sharedPreferences.getBoolean(OnboardingActivity.PREF_ONBOARDING_COMPLETE, false)) {
@@ -300,6 +296,10 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             super.onBackPressed();
             return;
         }
+        if (navigationView != null && !(fragmentManager.findFragmentById(R.id.FLFragmentContainer) instanceof ShortcutsFragment)) {
+            navigateToMainDestination(R.id.main_menu_shortcuts); // AGVN: "Cài đặt" or "Điều khiển": to the library, not out of the app
+            return;
+        }
         finish();
     }
 
@@ -334,49 +334,34 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     }
 
     public boolean isOrientationLocked() {
-        return orientationLocked;
+        return AgvnOrientation.locked(this);
     }
 
     public boolean isVerticalModeEnabled() {
-        return ORIENTATION_MODE_VERTICAL.equals(orientationMode);
+        return AgvnOrientation.VERTICAL.equals(AgvnOrientation.mode(this));
     }
 
     public boolean isHorizontalModeEnabled() {
-        return ORIENTATION_MODE_HORIZONTAL.equals(orientationMode);
+        return AgvnOrientation.HORIZONTAL.equals(AgvnOrientation.mode(this));
     }
 
     public boolean toggleOrientationLock() {
-        orientationLocked = !orientationLocked;
-        applyOrientationMode();
-        return orientationLocked;
+        chooseOrientation(AgvnOrientation.mode(this), !isOrientationLocked());
+        return isOrientationLocked();
     }
 
     public boolean toggleVerticalMode() {
-        orientationMode = isVerticalModeEnabled() ? ORIENTATION_MODE_AUTO : ORIENTATION_MODE_VERTICAL;
-        applyOrientationMode();
+        chooseOrientation(isVerticalModeEnabled() ? AgvnOrientation.AUTO : AgvnOrientation.VERTICAL, isOrientationLocked());
         return isVerticalModeEnabled();
     }
 
     public boolean toggleHorizontalMode() {
-        orientationMode = isHorizontalModeEnabled() ? ORIENTATION_MODE_AUTO : ORIENTATION_MODE_HORIZONTAL;
-        applyOrientationMode();
+        chooseOrientation(isHorizontalModeEnabled() ? AgvnOrientation.AUTO : AgvnOrientation.HORIZONTAL, isOrientationLocked());
         return isHorizontalModeEnabled();
     }
 
-    private void applyOrientationMode() {
-        switch (orientationMode) {
-            case ORIENTATION_MODE_VERTICAL:
-                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-                break;
-            case ORIENTATION_MODE_HORIZONTAL:
-                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
-                break;
-            default:
-                setRequestedOrientation(orientationLocked
-                        ? ActivityInfo.SCREEN_ORIENTATION_LOCKED
-                        : ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR);
-                break;
-        }
+    private void chooseOrientation(String mode, boolean locked) {
+        AgvnOrientation.choose(this, mode, locked);
         invalidateOptionsMenu();
     }
 
