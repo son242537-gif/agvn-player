@@ -75,6 +75,7 @@ public class InputControlsView extends View {
     private boolean showTouchscreenControls = true;
     // AGVN: takes the keys off the screen while a gamepad plays (agvn/AgvnPadPlay); null where no game runs
     public com.winlator.cmod.agvn.AgvnPadPlay agvnPad;
+    public com.winlator.cmod.agvn.AgvnKeysFade agvnFade; // AGVN: "Tự ẩn phím ảo khi không chạm"; null where no game runs
     private int activeTouchPointerCount = 0;
 
     private Handler timeoutHandler; // Reference to the activity's timeout handler
@@ -654,6 +655,7 @@ public class InputControlsView extends View {
     @Override
     public boolean onTouchEvent(MotionEvent event) {
         if (agvnPadPlays()) return false; // AGVN
+        if (agvnFade != null && agvnFade.takes(event, this)) return true; // AGVN: it landed on a button nobody saw
 
         boolean hapticsEnabled = preferences.getBoolean("touchscreen_haptics_enabled", true);
 

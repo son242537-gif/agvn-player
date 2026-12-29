@@ -66,6 +66,16 @@ public class AgvnLightPrefsTest {
     }
 
     @Test
+    public void theKeysStayUntilThePlayerWantsThemToFade() {
+        AgvnLightPrefs prefs = new AgvnLightPrefs(dir);
+        assertFalse(prefs.fade());
+        prefs.setFade(true);
+        assertTrue(new AgvnLightPrefs(dir).fade());
+        prefs.setFade(false);
+        assertFalse(new AgvnLightPrefs(dir).fade());
+    }
+
+    @Test
     public void aFileThatIsGoneIsWrittenAnewFromWhatWasRead() {
         AgvnLightPrefs prefs = new AgvnLightPrefs(dir);
         prefs.setFastSpeed("A", 4);

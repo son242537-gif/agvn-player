@@ -139,6 +139,16 @@ final class AgvnLightPrefs {
         save();
     }
 
+    /** "Tự ẩn phím ảo khi không chạm" in every "Chạy nhẹ" game ({@link AgvnKeysFade}). */
+    boolean fade() {
+        return "1".equals(props.getProperty("fade"));
+    }
+
+    void setFade(boolean on) {
+        put("fade", on ? "1" : null);
+        save();
+    }
+
     boolean hud() {
         return "1".equals(props.getProperty("hud"));
     }

@@ -145,6 +145,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     AgvnLightPick pick;
     final AgvnLightLayout layout;
     final AgvnLightKeys keys;
+    /** "Tự ẩn phím ảo khi không chạm". */
+    final AgvnKeysFade fade;
     /** "Tua nhanh"; null for a runner without it. */
     final AgvnFastKey fast;
     /** "30 FPS, mát máy"; null for a runner without it. */
@@ -216,6 +218,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         keys.setAlpha(prefs.opacity());
         keys.setVisibility(pick.id == AgvnLightPick.OFF || prefs.keysHidden(game) ? View.GONE : View.VISIBLE);
         activity.addContentView(keys, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        fade = new AgvnKeysFade(keys, prefs::opacity, editor::active, prefs.fade());
         split = new AgvnTouchSplit(keys, layout);
         zoom = new AgvnZoomView(activity, true, this::waiting);
         hud = new AgvnLightHud(activity, host);
@@ -249,7 +252,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     boolean dispatchTouch(MotionEvent event, AgvnTouchSplit.Rest rest) {
         AgvnMemoryWatch.touched();
         if (AgvnTouchLock.on(activity)) return rest.dispatch(event); // all to its cover, none to the keys
-        return split.dispatch(event, e -> zoom.dispatch(e, rest::dispatch), keysShown() && !editor.active());
+        if (!editor.active()) fade.on(event);
+        return split.dispatch(event, e -> zoom.dispatch(e, rest::dispatch), keysShown() && !editor.active(), fade.woke());
     }
 
     /** Back: says how to unlock a locked screen, ends editing, else closes the menu, else opens it. Always handled. */
@@ -306,6 +310,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     void setKeysShown(boolean shown) {
         if (!shown) keys.releaseAll();
         keys.setVisibility(shown ? View.VISIBLE : View.GONE);
+        fade.show();
         prefs.setKeysHidden(game, !shown);
         pad.picked(shown);
         bar.update(shown);
@@ -320,6 +325,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     public void away(boolean away, int device) {
         if (away) keys.releaseAll();
         keys.setVisibility(away ? View.GONE : View.VISIBLE);
+        fade.show();
         bar.update(!away);
         if (away && !menu.isOpen()) bar.reveal(); // the player is told of [👁]
     }
@@ -361,6 +367,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         keys.vibrates = on;
     }
 
+    void setFade(boolean on) {
+        prefs.setFade(on);
+        fade.set(on);
+    }
+
     void setHud(boolean on) {
         prefs.setHud(on);
         if (on) hud.start();
@@ -392,7 +403,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     /** The editor is done: the keys show again at the player's opacity, with the bar. */
     void editEnded() {
         host.pause(false);
-        keys.setAlpha(prefs.opacity());
+        fade.show();
         prefs.setKeysHidden(game, false);
         bar.update(true);
         bar.reveal();

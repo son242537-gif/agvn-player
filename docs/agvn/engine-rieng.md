@@ -77,6 +77,9 @@ Anh Sơn quyết định ngày 02/10/2026:
       tiếp trong ô nhỏ của Android, chỉ còn hình game, không vẽ phím, thanh, HUD. Chỉ vào khi người chơi bấm. Đóng ô nhỏ
       hay tắt màn hình thì game dừng, cả game Windows. Ô nhỏ còn mở mà mở game khác: app đưa game trước ra lại và báo một
       dòng, vì mỗi engine chỉ chạy được một game một lúc.
+    - "Tự ẩn phím ảo khi không chạm" (`AgvnKeysFade`, mặc định tắt, một công tắc cho mọi game Chạy nhẹ; game Windows có
+      công tắc riêng): 5 giây không chạm thì phím mờ hẳn đi, chạm lại thì hiện. Ngón chạm trúng một nút đang ẩn chỉ làm
+      phím hiện lại, không bấm nút đó và không tới game; chạm chỗ khác vẫn tới game như thường.
   - **"Đang nạp game…" và "Nạp lại game"** (game HTML, 29/12/2026; `AgvnHtmlLoading`, `html-loading.js`): game nặng màn
     hình đen rất lâu, người chơi tưởng treo. Quá 1,2 giây mà game chưa hiện gì thì cuối màn hình có dòng "Đang nạp
     game…", quá 20 giây thì dòng đó chỉ thêm nút "Nạp lại game". Dòng tự mất khi game hiện hình đầu tiên (MV/MZ: cảnh

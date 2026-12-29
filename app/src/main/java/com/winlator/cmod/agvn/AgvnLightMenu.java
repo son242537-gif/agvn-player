@@ -21,8 +21,8 @@ import com.winlator.cmod.R;
 
 /**
  * The menu Back (or [☰]) opens on a "Chạy nhẹ" game: a panel on the left, dark as the Windows games' sidebar, with
- * the game's own menu, the keyboard, the on-screen keys (show, opacity, vibration, move, key sets, the speed of "Tua
- * nhanh"), the zoom, "Xoay dọc", the HUD, the time, "Khóa chạm", a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and
+ * the game's own menu, the keyboard, the on-screen keys (show, opacity, vibration, fading, move, key sets, the speed of "Tua
+ * nhanh"), the zoom, "Xoay dọc", the HUD, the time, "Khóa chạm", the small window, a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and
  * quitting. The game waits behind it, or keeps running when its engine cannot wait ({@link AgvnLightTools.Host#canPause});
  * Back or a tap beside the panel closes it.
  */
@@ -39,7 +39,7 @@ final class AgvnLightMenu {
     private final ScrollView scroll;
     private final LinearLayout panel, sets;
     /** {@link #upright} and {@link #cool} are null for a runner without them. */
-    private final Switch keys, vibrates, zoom, upright, hud, clock, cool;
+    private final Switch keys, vibrates, zoom, upright, hud, clock, cool, fade;
     private final SeekBar opacity;
     /** True while {@link #open} sets the switches, so their listeners do nothing. */
     private boolean filling, open;
@@ -73,6 +73,7 @@ final class AgvnLightMenu {
         keys = switchRow("👁", R.string.agvn_rgss_show_keys, (b, on) -> { if (!filling) tools.setKeysShown(on); });
         opacity = seekRow();
         vibrates = switchRow("📳", R.string.enable_touchscreen_haptics, (b, on) -> { if (!filling) tools.setVibrates(on); });
+        fade = switchRow("⏳", R.string.enable_touchscreen_timeout, (b, on) -> { if (!filling) tools.setFade(on); });
         row("✎", R.string.agvn_light_edit, TEXT, tools::edit);
         sets = row("🗂", R.string.agvn_light_sets, TEXT, tools::openSets);
         if (tools.fast != null) tools.fast.speedRow(rowLayout("⏩", R.string.agvn_nc_fast_speed, TEXT));
@@ -121,6 +122,7 @@ final class AgvnLightMenu {
         filling = true;
         keys.setChecked(keysShown);
         vibrates.setChecked(tools.keys.vibrates);
+        fade.setChecked(tools.fade.on());
         zoom.setChecked(tools.zoom.on());
         if (upright != null) upright.setChecked(tools.upright.on());
         hud.setChecked(hudOn);

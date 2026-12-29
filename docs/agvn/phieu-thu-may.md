@@ -46,6 +46,8 @@ Cần một game Unity đã chơi được, có phim, có thanh trượt (âm l�
    mở lại: HUD vẫn hiện.
 9. "Cửa sổ nổi": ô nhỏ chỉ có hình game, không phím, không HUD, tiếng vẫn chạy. Tắt rồi mở màn hình: game chạy tiếp. Đóng
    ô nhỏ: hết tiếng. Phóng to lại: phím và HUD về đủ.
+10. Bật "Tự ẩn phím ảo khi không chạm", để yên 5 giây rồi chạm đúng chỗ một nút: phím hiện lại, game không nhận nút đó.
+    Chạm lần nữa: nút ăn.
 
 ## 2. "Tự sửa lỗi" từ đầu tới cuối
 
@@ -90,6 +92,8 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 5. Game chậm: bấm cách sửa trên thanh, "Mở lại game ngay": game tự mở lại và chơi được.
 6. "Cửa sổ nổi" ở một game Ren'Py 8 và một game Ren'Py 7, các bước như bước 6 của lượt 4. Phóng to lại: chữ và hình nét như
    cũ. Sau đó "Chạy bằng Windows": game mở bằng Windows, không bị báo "Game trước vẫn đang chạy".
+7. Bật "Tự ẩn phím ảo khi không chạm", đọc 5 phút: phím ẩn sau 5 giây. Chạm giữa màn hình: qua câu, phím hiện. Phím ẩn rồi
+   chạm đúng chỗ "Tua" hay "Menu": chỉ hiện phím, câu chuyện đứng yên.
 
 ## 6. RPG Maker XP, VX, VX Ace, 2000, 2003 ("Chạy nhẹ")
 
