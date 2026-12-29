@@ -127,6 +127,14 @@ if (-not $DryRun) {
     # Proton 11 is never in the APK: the app downloads it from the thanh-phan-1 release when a game needs it
     # (AgvnWine11.ASSET). A build that offers it to players must find it there: see docs/agvn/proton-11.md
     $parts = "$(gh release view thanh-phan-1 --repo $Repo --json assets 2>$null)"
+    # So does a newer part that is turned on: AgvnNewParts names the file after its switch
+    foreach ($line in Get-Content -Encoding UTF8 app\src\main\java\com\winlator\cmod\agvn\AgvnNewParts.java) {
+        if ($line -notmatch 'static final boolean \w+ = true; // (\S+)') { continue }
+        $part = $Matches[1]
+        if ($parts -notmatch [regex]::Escape($part)) {
+            Stop-With "Release thanh-phan-1 chưa có tệp $part, mà bản này mời người chơi tải nó (AgvnNewParts.java). Làm theo mục Bản mới hơn, chưa bật trong docs\agvn\thanh-phan-tai-khi-can.md, rồi chạy lại script."
+        }
+    }
     if ($parts -notmatch 'proton-11\.0-3-arm64ec\.wcp') {
         Stop-With "Release thanh-phan-1 chưa có tệp proton-11.0-3-arm64ec.wcp, mà bản này mời người chơi tải Proton 11 từ đó. Làm theo mục Việc anh Sơn cần làm trong docs\agvn\proton-11.md, rồi chạy lại script."
     }

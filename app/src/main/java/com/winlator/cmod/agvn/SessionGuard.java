@@ -3,7 +3,7 @@ package com.winlator.cmod.agvn;
 
 /**
  * Pure decision logic for the in-game guard. A warning fires only after several consecutive bad samples
- * (thermal: 3 x 2 s, RAM: 2 x 2 s) and then stays quiet for a cooldown so it never nags.
+ * (thermal: 3, RAM: 2, 10 s apart) and then stays quiet for a cooldown so it never nags.
  * Thermal uses the OS throttling signals and battery temperature, not raw CPU/GPU zones: the device findings
  * show CPU 50-53 °C / GPU 45-47 °C as the normal steady state on a healthy flagship.
  */

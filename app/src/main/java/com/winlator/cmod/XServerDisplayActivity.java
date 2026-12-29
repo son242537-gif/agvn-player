@@ -748,7 +748,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExeRedirect.effectivePath(shortcut.path, container); // AGVN
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExe64.apply(agvnEffectiveExePath, shortcut, container); // AGVN: <Name>.exe for <Name>-32.exe
                 if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnExeMain.apply(agvnEffectiveExePath, shortcut, container); // AGVN: the game's exe for its .NET launcher
-                if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnPathLink.apply(agvnEffectiveExePath, container); // AGVN: "Game " folder
+                if (shortcut != null) agvnEffectiveExePath = com.winlator.cmod.agvn.AgvnPathLink.apply(this, agvnEffectiveExePath, shortcut, container, lc_all); // AGVN: "Game " folder, or one an old game cannot read
                 com.winlator.cmod.agvn.AgvnGodotGame.recognize(shortcut); // AGVN: a Godot game in one exe gets Godot's settings
                 com.winlator.cmod.agvn.AgvnKirikiri.recognize(shortcut); // AGVN: a KiriKiri game's size, for the black-screen bar
                 com.winlator.cmod.agvn.AgvnMemorySaver.applyGameSettings(this, shortcut); // AGVN: Ren'Py/Unity RAM per step
@@ -1240,6 +1240,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             if (shortcut != null) {
                 envVars.putAll(shortcut.getExtra("envVars"));
                 com.winlator.cmod.agvn.AgvnMlangFix.atLaunch(this, shortcut, agvnExePath(), container); // AGVN: .NET's Vietnamese text
+                com.winlator.cmod.agvn.AgvnFexNew.atLaunch(this, shortcut); // AGVN: FEX 2611 not on this phone
                 com.winlator.cmod.agvn.GameDllOverrides.applyAtLaunch(envVars, agvnExePath(), container); // AGVN
             }
             if (dxwrapper.contains("dxvk")) com.winlator.cmod.agvn.AgvnMemorySaver.applyDxvk(this, shortcut, envVars); // AGVN
@@ -1254,7 +1255,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             if (!envVars.has("WINEESYNC")) {
                 envVars.put("WINEESYNC", "1");
             }
-            if (!envVars.has("WINE_FAST_YIELD")) {
+            // AGVN: not on Proton 11, whose own way for a thread that yields it would replace (docs/agvn/proton-11.md)
+            if (!envVars.has("WINE_FAST_YIELD") && !com.winlator.cmod.agvn.AgvnWine11.runs(container)) {
                 envVars.put("WINE_FAST_YIELD", "1");
             }
             com.winlator.cmod.agvn.AgvnSafeStart.atLaunch(this, shortcut, envVars); // AGVN: a game that did not come up twice
@@ -2967,9 +2969,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 Log.d(TAG, "No DDRaw wrapper has been selected, restoring original ddraw files");
                 restoreOriginalDllFiles(new String[] { "ddraw.dll", "d3dimm.dll" });
             } else {
-                if (ddrawrapper.equals("cnc-ddraw"))
-                    envVars.put("CNC_DDRAW_CONFIG_FILE", "C:\\windows\\syswow64\\ddraw.ini");
-
+                // AGVN: no CNC_DDRAW_CONFIG_FILE, which only a start that unpacks got: cnc-ddraw reads the ddraw.ini next to
+                // its DLL without it, and one that came with the game keeps its own settings
                 Log.d(TAG, "Extracting ddrawrapper " + ddrawrapper);
                 TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "ddrawrapper/" + ddrawrapper + ".tzst",
                         windowsDir, onExtractFileListener);

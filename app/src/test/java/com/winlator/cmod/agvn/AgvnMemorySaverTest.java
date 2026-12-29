@@ -9,6 +9,8 @@ import static org.junit.Assert.assertTrue;
 import com.winlator.cmod.agvn.AgvnQuality.Level;
 import com.winlator.cmod.core.EnvVars;
 import com.winlator.cmod.core.WineRegistryEditor;
+import com.winlator.cmod.fexcore.FEXCorePreset;
+import com.winlator.cmod.fexcore.FEXCorePresetManager;
 
 import org.junit.Assume;
 import org.junit.Rule;
@@ -73,6 +75,23 @@ public class AgvnMemorySaverTest {
         AgvnMemorySaver.smallFexTables(env);
         assertEquals("0", env.get("FEX_DISABLEL2CACHE"));
         assertEquals("1", env.get("FEX_DYNAMICL1CACHE"));
+    }
+
+    @Test
+    public void aFexPresetsTableThatGrowsNeverShrinks() {
+        String shrinks = "FEX_DYNAMICL1CACHEDECREASECOUNTHEURISTIC";
+        EnvVars env = FEXCorePresetManager.getEnvVars(null, FEXCorePreset.PERFORMANCE);
+        assertEquals("1", env.get("FEX_DYNAMICL1CACHE"));
+        assertEquals("FEX 2601 would run code the game has changed since", "0", env.get(shrinks));
+        for (String id : Arrays.asList(FEXCorePreset.STABILITY, FEXCorePreset.COMPATIBILITY, FEXCorePreset.INTERMEDIATE))
+            assertFalse(id, FEXCorePresetManager.getEnvVars(null, id).has(shrinks));
+
+        env = new EnvVars("FEX_DISABLEL2CACHE=0 FEX_DYNAMICL1CACHE=1"); // a preset the player made holds no such setting
+        AgvnMemorySaver.keepFexTable(env);
+        assertEquals("FEX_DISABLEL2CACHE=0 FEX_DYNAMICL1CACHE=1 " + shrinks + "=0", env.toString());
+        env = new EnvVars("FEX_DISABLEL2CACHE=0 FEX_DYNAMICL1CACHE=0");
+        AgvnMemorySaver.keepFexTable(env);
+        assertFalse("the whole table from the start", env.has(shrinks));
     }
 
     @Test

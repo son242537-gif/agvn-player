@@ -21,6 +21,8 @@ app/src/main/assets/imagefs.tar.zst
 app/src/main/assets/proton-*.tar.zst
 app/src/main/assets/wine-mono-*.tar.xz
 app/src/main/assets/agvn/proton-*.wcp
+app/src/main/assets/agvn/wine-mono-*.tar.xz
+app/src/main/assets/agvn/FEXCore-*.wcp
 app/agvn-downloads/
 __pycache__/
 *.pyc

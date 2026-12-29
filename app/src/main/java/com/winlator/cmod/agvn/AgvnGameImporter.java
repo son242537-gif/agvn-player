@@ -265,7 +265,8 @@ public final class AgvnGameImporter {
         shortcut.putExtra(AgvnProfileArgs.EXTRA, AgvnProfileArgs.record(args)); // a later edit replaces these
         File exeDir = new File(c.gameDir, c.exe).getParentFile();
         String dlls = GameDllOverrides.build(GameDllOverrides.detect(exeDir), p.dllOverrides);
-        shortcut.putExtra("envVars", buildEnvVars(p.env, dlls));
+        // the app's own for a game of .NET 5 or newer, so not in the profile's record below
+        shortcut.putExtra("envVars", AgvnDotNetCore.env(buildEnvVars(p.env, dlls), new File(c.gameDir, c.exe)));
         String given = AgvnProfileEnv.given(p); // what a later edit of the profile replaces (AgvnProfileEnv)
         shortcut.putExtra(AgvnProfileEnv.EXTRA, given.isEmpty() ? null : given);
         AgvnQuality.setStartFps(shortcut, AgvnFrameLock.fps(c.engine.name(), eff.fps));

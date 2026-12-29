@@ -32,7 +32,7 @@ import java.util.Properties;
  * </ul>
  * [⛶] on the top bar turns it on or off ({@link #toggle}). The game keeps the choice (extra agvnFit: 1 on, 0 off and
  * not asked again). The other renderer (the game's "native rendering") cannot redraw a part of the screen: there a
- * small frame gets the screen change too. UI thread.
+ * small frame gets the screen change too. A container opened without a game is left as it is, but for [⛶]. UI thread.
  */
 public final class AgvnScreenFit {
     static final String EXTRA_FIT = "agvnFit", EXTRA_WINDOW = "agvnFitWindow"; // the window the choice was made for
@@ -51,9 +51,9 @@ public final class AgvnScreenFit {
     AgvnScreenFit(XServerDisplayActivity activity) {
         this.activity = activity;
         Shortcut s = activity.agvnShortcut();
-        String saved = s != null ? s.getExtra(EXTRA_FIT) : "";
+        String saved = s != null ? s.getExtra(EXTRA_FIT) : null;
         on = "1".equals(saved);
-        asked = !saved.isEmpty();
+        asked = AgvnFitMath.settled(saved);
         refused = "0".equals(saved) ? s.getExtra(EXTRA_WINDOW) : null;
         handler.postDelayed(poll, POLL_MS);
     }

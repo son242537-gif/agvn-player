@@ -48,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnFexNew
 import com.winlator.cmod.agvn.AgvnGithubFile
 import com.winlator.cmod.agvn.AgvnMoreItem
 import com.winlator.cmod.agvn.AgvnMoreList
@@ -96,12 +97,12 @@ internal data class SettingsCatalog(
     val rendererDrivers: Map<String, String>
 )
 
-/** AGVN: what is on the phone, and what the player asked for with "Tải thêm"; nobody is asked here. */
+/** AGVN: what is on the phone, the app's FEX 2611, what the player asked for with "Tải thêm"; nobody is asked here. */
 private suspend fun syncRemoteContents(manager: ContentsManager) {
     withContext(Dispatchers.IO) {
         runCatching {
             manager.syncContents()
-            AgvnMoreList.VERSIONS.found?.let(manager::setRemoteProfiles)
+            AgvnFexNew.versions(AgvnMoreList.VERSIONS.found)?.let(manager::setRemoteProfiles)
         }
     }
 }

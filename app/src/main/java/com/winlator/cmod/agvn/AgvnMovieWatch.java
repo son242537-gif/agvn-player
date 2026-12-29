@@ -21,6 +21,7 @@ import com.winlator.cmod.xserver.XServer;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 
 /**
  * A movie the game waits on that Wine cannot decode ({@link AgvnMovieRules}). su-kien.txt says so, the startup line
@@ -34,6 +35,9 @@ import java.util.List;
  * the bar says so once a session, with the kind of stream Wine could not decode ("âm thanh MP3"), and offers to start
  * the game again reading movies the old way, which plays it (Tenants of the Dead, black at a scene change, 26/10/2026).
  * The same for a movie the new media source got no data of ({@link AgvnMedia32#NO_DATA}).
+ * <p>
+ * A movie that is over while the game still waits for it ({@link AgvnMovieOver}): the same bar, "Bỏ qua phim" first, as
+ * another Wine may wait just as long.
  */
 public final class AgvnMovieWatch implements Callback<String> {
     private static final String TAG = "AGVN", EXTRA_SKIP = "agvnMovieSkip";
@@ -48,9 +52,13 @@ public final class AgvnMovieWatch implements Callback<String> {
     /** The last caps Wine could not decode (Wine's output thread); whether the bar told of a movie not opened (UI). */
     private volatile String undecoded;
     private boolean notOpenedTold;
+    private final AgvnMovieOver over;
+    /** The bar told of a movie Wine cannot decode: the game that waits on it is not told of again (UI). */
+    private boolean undecodedTold;
 
     private AgvnMovieWatch(XServerDisplayActivity activity) {
         this.activity = activity;
+        over = new AgvnMovieOver(activity, () -> handler.post(() -> found(true)));
     }
 
     /** Reads Wine's output from now on (ProcessHelper's callbacks: every game's output is read, logs on or off). */
@@ -61,8 +69,9 @@ public final class AgvnMovieWatch implements Callback<String> {
     @Override
     public void call(String line) {
         if (line == null) return;
-        AgvnMovieEnd.line(line, System.currentTimeMillis()); // a game that ends as its movie begins
-        if (rules.add(line, SystemClock.uptimeMillis())) handler.post(this::found);
+        // a game that ends as its movie begins, or waits when it is over
+        if (AgvnMovieEnd.line(line, System.currentTimeMillis())) over.opened();
+        if (rules.add(line, SystemClock.uptimeMillis())) handler.post(() -> found(false));
         int caps = line.indexOf(CANNOT_DECODE);
         if (caps >= 0) undecoded = line.substring(caps + CANNOT_DECODE.length());
         if (line.contains(AgvnMediaFoundation.NO_TRANSCODER)) handler.post(() -> notOpened(false));
@@ -106,31 +115,41 @@ public final class AgvnMovieWatch implements Callback<String> {
         activity.agvnExit();
     }
 
-    private void found() {
-        if (activity.isFinishing() || activity.isDestroyed()) return;
+    /** Wine cannot decode the movie or, {@code ended}, it is over and the game still waits for it. */
+    private void found(boolean ended) {
+        if (activity.isFinishing() || activity.isDestroyed() || ended && undecodedTold) return;
         String movie = rules.movie() != null ? rules.movie() : "?";
-        AgvnSessionLog.event("Phim trong game không phát được: " + movie + ", bộ giải mã của Wine từ chối định dạng này");
-        Log.i(TAG, "movie not decoded: " + movie);
-        AgvnStartupProgress.problem(R.string.agvn_movie_progress);
+        if (ended) {
+            AgvnSessionLog.event("Phim trong game đã hết mà game vẫn chờ: người chơi bấm mà hình không đổi, các luồng phát"
+                    + " phim không làm gì nữa");
+        } else {
+            undecodedTold = true;
+            AgvnSessionLog.event("Phim trong game không phát được: " + movie + ", bộ giải mã của Wine từ chối định dạng này");
+            AgvnStartupProgress.problem(R.string.agvn_movie_progress);
+        }
+        Log.i(TAG, (ended ? "movie over, the game waits: " : "movie not decoded: ") + movie);
         Shortcut s = activity.agvnShortcut();
         boolean skip = s == null || !"0".equals(s.getExtra(EXTRA_SKIP));
-        boolean wine = s != null && !AgvnWine10.newer(s.container)
-                && !"1".equals(s.getExtra(AgvnGameMove.EXTRA_NOT_TEN));
+        boolean moves = s != null && !AgvnWineMono.staysOnNine(); // a .NET game would not run on another Wine
+        boolean wine = moves && !AgvnWine10.newer(s.container) && !AgvnWine10.failed(s);
         // on Proton 10 already: Proton 11's movie code is newer still (AgvnWine11), unless the game came back from it
-        boolean eleven = s != null && AgvnWine10.runs(s.container) && !"1".equals(s.getExtra(AgvnWine11.EXTRA_NOT));
-        String detail = activity.getString(R.string.agvn_movie_detail,
-                rules.movie() != null ? movie : activity.getString(R.string.agvn_ui_agvn2_movie_unnamed))
-                + (wine ? "\n" + activity.getString(R.string.agvn_movie_wine10) : "")
+        boolean eleven = moves && AgvnWine10.runs(s.container) && !AgvnWine11.failed(s);
+        int ten = ended ? R.string.agvn_nc_movie_over_wine10 : R.string.agvn_movie_wine10;
+        String detail = (ended ? activity.getString(R.string.agvn_nc_movie_over_detail)
+                : activity.getString(R.string.agvn_movie_detail,
+                        rules.movie() != null ? movie : activity.getString(R.string.agvn_ui_agvn2_movie_unnamed)))
+                + (wine ? "\n" + activity.getString(ten) : "")
                 + (eleven ? "\n" + activity.getString(R.string.agvn_movie_wine11) : "") + "\n"
                 + activity.getString(skip || wine || eleven ? R.string.agvn_doctor_lead : R.string.agvn_movie_no_skip);
         List<AgvnWarningBar.Choice> choices = new ArrayList<>();
+        if (ended && skip) choices.add(new AgvnWarningBar.Choice(R.string.agvn_movie_skip, () -> skip(s, over::stillWaits)));
         if (wine) choices.add(new AgvnWarningBar.Choice(R.string.agvn_wine10_move, () -> toWine10(s)));
         if (eleven) choices.add(new AgvnWarningBar.Choice(R.string.agvn_wine11_move, () -> toWine11(s)));
-        if (skip) choices.add(new AgvnWarningBar.Choice(R.string.agvn_movie_skip, () -> skip(s)));
+        if (!ended && skip) choices.add(new AgvnWarningBar.Choice(R.string.agvn_movie_skip, () -> skip(s, this::stuck)));
         boolean more = skip || wine || eleven;
         choices.add(new AgvnWarningBar.Choice(more ? R.string.agvn_black_wait : R.string.agvn_movie_ok, null));
-        AgvnWarningBar.show(activity, activity.getString(R.string.agvn_movie_title), detail,
-                choices.toArray(new AgvnWarningBar.Choice[0]));
+        String title = activity.getString(ended ? R.string.agvn_nc_movie_over_title : R.string.agvn_movie_title);
+        AgvnWarningBar.show(activity, title, detail, choices.toArray(new AgvnWarningBar.Choice[0]));
     }
 
     /** Proton 10 (installed once, about a minute, said on the status line), then the game starts again on it. */
@@ -154,7 +173,7 @@ public final class AgvnMovieWatch implements Callback<String> {
                     Toast.makeText(activity, R.string.agvn_wine10_failed, Toast.LENGTH_LONG).show();
                     return;
                 }
-                AgvnGameMove.request(s, ten);
+                AgvnWine10Fix.request(s, ten);
                 AgvnSessionLog.event("Game chuyển sang Wine mới (Proton 10) khi mở lại");
                 AgvnDoctor.requestRelaunch(activity, s);
                 activity.agvnExit();
@@ -184,17 +203,17 @@ public final class AgvnMovieWatch implements Callback<String> {
         });
     }
 
-    /** A click in the middle of the game's window; Esc if the movie is still stuck; then what came of it. */
-    private void skip(Shortcut s) {
+    /** A click in the middle of the game's window; Esc if the movie is still {@code stuck}; then what came of it. */
+    private void skip(Shortcut s, BooleanSupplier stuck) {
         click();
         handler.postDelayed(() -> {
-            if (!stuck()) {
+            if (!stuck.getAsBoolean()) {
                 skipped("nhấp chuột");
                 return;
             }
             press(XKeycode.KEY_ESC);
             handler.postDelayed(() -> {
-                if (stuck()) notSkipped(s);
+                if (stuck.getAsBoolean()) notSkipped(s);
                 else skipped("phím Esc");
             }, STEP_MS);
         }, STEP_MS);

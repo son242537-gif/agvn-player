@@ -3,6 +3,8 @@ package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeTrue;
 
@@ -92,7 +94,7 @@ public class AgvnWineMonoTest {
     @Test
     public void itGoesWhereProtonPutsIt() throws IOException {
         File wine = tmp.newFolder("proton-9.0-arm64ec");
-        File dir = AgvnWineMono.dir(wine);
+        File dir = AgvnWineMono.dir(wine, AgvnWineMono.VERSION);
         assertEquals(new File(wine, "share/wine/mono/wine-mono-9.3.1"), dir);
         assertFalse(AgvnWineMono.isInstalled(dir));
         File bin = new File(dir, "bin");
@@ -101,6 +103,36 @@ public class AgvnWineMonoTest {
         assertFalse("the 64-bit runtime is missing", AgvnWineMono.isInstalled(dir));
         assertTrue(new File(bin, "libmono-2.0-x86_64.dll").createNewFile());
         assertTrue(AgvnWineMono.isInstalled(dir));
+        assertFalse("another version is not that one", AgvnWineMono.isInstalled(AgvnWineMono.dir(wine, AgvnWineMono.NEWER)));
+    }
+
+    /** Each Wine gets the version its mscoree.dll asks for; one the app does not have is not offered. */
+    @Test
+    public void eachWineGetsItsOwnVersion() {
+        assertSame(AgvnParts.MONO, AgvnWineMono.part("9.3.1"));
+        assertSame(AgvnNewParts.MONO ? AgvnNewParts.MONO_10_4_1 : null, AgvnWineMono.part("10.4.1"));
+        assertNull(AgvnWineMono.part("9.4.0"));
+        assertNull("its mscoree.dll could not be read", AgvnWineMono.part(""));
+        assertTrue("unpacked into each Wine", AgvnParts.MONO.kept && AgvnNewParts.MONO_10_4_1.kept);
+    }
+
+    /** A .NET game closes at once on a Wine without its Wine Mono: whatever offers another Wine asks first. */
+    @Test
+    public void noOfferMovesADotNetGameWhereItCannotRun() throws IOException {
+        for (String offer : new String[] {"AgvnWine10Fix", "AgvnWine11Fix", "AgvnWineBuild"}) {
+            assertTrue(offer, source(offer).contains("|| AgvnWineMono.staysOnNine(s)) return"));
+        }
+        String bar = source("AgvnMovieWatch");
+        assertTrue("on the UI thread: no file is read", bar.contains("boolean moves = s != null && !AgvnWineMono.staysOnNine();"));
+        assertTrue(bar.contains("boolean wine = moves && ") && bar.contains("boolean eleven = moves && "));
+        // the game on screen is the one the last start looked at
+        String mono = source("AgvnWineMono");
+        assertTrue(mono.indexOf("needed = false;") < mono.indexOf("if (s == null || winePath == null"));
+    }
+
+    private static String source(String name) throws IOException {
+        File file = new File("src/main/java/com/winlator/cmod/agvn/" + name + ".java");
+        return new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
     }
 
     @Test
@@ -109,17 +141,24 @@ public class AgvnWineMonoTest {
         assertTrue(gradle.contains("/wine-mono-" + AgvnWineMono.VERSION + "/" + AgvnWineMono.ASSET + "\""));
         File asset = new File("src/main/assets/" + AgvnWineMono.ASSET); // downloaded and checked by the build
         assumeTrue(asset.isFile());
+        assertEquals("the progress counts these", AgvnWineMono.UNPACKED_BYTES, unpacked(asset, AgvnWineMono.VERSION));
+    }
+
+    /** The bytes the files of Wine Mono's {@code archive} take; its layout must be the one AgvnWineMono unpacks. */
+    static long unpacked(File archive, String version) throws IOException {
         long bytes = 0;
-        Set<String> tops = new HashSet<>();
-        try (InputStream in = new XZCompressorInputStream(new BufferedInputStream(Files.newInputStream(asset.toPath())));
+        Set<String> tops = new HashSet<>(), runtimes = new HashSet<>();
+        try (InputStream in = new XZCompressorInputStream(new BufferedInputStream(Files.newInputStream(archive.toPath())));
              TarArchiveInputStream tar = new TarArchiveInputStream(in)) {
             for (TarArchiveEntry e; (e = tar.getNextTarEntry()) != null; ) {
                 tops.add(e.getName().split("/")[0]);
+                if (e.getName().contains("/bin/libmono-2.0-x86")) runtimes.add(e.getName().replaceFirst(".*/", ""));
                 bytes += e.getSize();
                 assertFalse(e.getName(), e.isSymbolicLink() || e.isLink());
             }
         }
-        assertEquals("one folder, the one AgvnWineMono renames", Set.of("wine-mono-" + AgvnWineMono.VERSION), tops);
-        assertEquals("the progress counts these", AgvnWineMono.UNPACKED_BYTES, bytes);
+        assertEquals("one folder, the one AgvnWineMono renames", Set.of("wine-mono-" + version), tops);
+        assertTrue(runtimes.toString(), runtimes.containsAll(Set.of("libmono-2.0-x86.dll", "libmono-2.0-x86_64.dll")));
+        return bytes;
     }
 }

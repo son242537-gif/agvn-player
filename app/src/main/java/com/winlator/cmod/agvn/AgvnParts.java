@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 final class AgvnParts {
     private static final String TAG_LOG = "AGVN";
-    /** The pre-release of this repository that holds the files; a part that changes gets a new tag. */
+    /** The pre-release of this repository that holds the files; a part that changes gets a new file name there. */
     static final String TAG = "thanh-phan-1";
     static final String FOLDER = "agvn-parts";
 
@@ -91,7 +91,8 @@ final class AgvnParts {
     static final Part PREFIX_X86_64 = new Part(R.string.agvn_nc_part_prefix,
             "proton-9.0-x86_64_container_pattern.tzst", 8_698_674L,
             "fa25987a3ba4f1b951bd1161f9a65a9450f0b72b87583fd3d9971d92c63a9608");
-    static final Part[] ALL = {PROTON10, PROTON11, MONO, MUSIC, PREFIX_X86_64};
+    static final Part[] ALL = {PROTON10, PROTON11, MONO, MUSIC, PREFIX_X86_64, AgvnNewParts.PROTON10_21,
+            AgvnNewParts.PROTON11_21, AgvnNewParts.MONO_10_4_1, AgvnNewParts.FEXCORE_2611};
     /** A download not gone on with for this long gives its room back. */
     static final long STALE_MS = 7L * 24 * 60 * 60 * 1000;
 
