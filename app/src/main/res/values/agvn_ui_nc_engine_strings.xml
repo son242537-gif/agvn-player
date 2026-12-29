@@ -46,7 +46,7 @@
     <string name="agvn_nc_frame_preview">Độ phân giải: %1$s (đủ lớn để thấy trọn khung game)</string>
     <string name="agvn_nc_frame_detail">Khung game %1$s lớn hơn màn hình %2$s nên bị cắt mất một phần. Từ lần mở sau, app cho game màn hình %3$s để thấy trọn khung.\nMuốn đổi sau này: Thư viện → giữ vào game → \"Cấu hình\" → \"Hình ảnh\" → \"Độ phân giải\".</string>
     <string name="agvn_nc_scaling_title">Kiểu phóng to hình</string>
-    <string name="agvn_nc_scaling_soft">Mềm (mặc định)\nNhẹ máy nhất, hình hơi mờ.</string>
+    <string name="agvn_nc_scaling_soft">Mềm (mặc định)\nNhẹ máy, hình hơi mờ.</string>
     <string name="agvn_nc_scaling_sharp">Nét\nRõ hơn kiểu Mềm, nặng máy hơn một chút.</string>
     <string name="agvn_nc_scaling_sharper">Nét hơn\nRõ thêm một chút nữa, nặng máy hơn. Game chậm đi thì chọn lại Mềm.</string>
     <string name="agvn_nc_scaling_outlines">Viền trơn\nHợp hình vẽ từng điểm ảnh: nét vẽ liền, không răng cưa. Nặng máy hơn.</string>

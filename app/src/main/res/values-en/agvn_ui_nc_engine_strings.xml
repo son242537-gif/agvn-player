@@ -46,7 +46,7 @@
     <string name="agvn_nc_frame_preview">Resolution: %1$s (large enough to show the whole game)</string>
     <string name="agvn_nc_frame_detail">The game is %1$s, larger than the %2$s screen, so part of it is cut off. From the next start, the app gives it a %3$s screen that shows all of it.\nTo change it later: Library → hold the game → \"Configure\" → \"Video\" → \"Resolution\".</string>
     <string name="agvn_nc_scaling_title">How the picture is enlarged</string>
-    <string name="agvn_nc_scaling_soft">Soft (default)\nLightest on the phone, a little blurry.</string>
+    <string name="agvn_nc_scaling_soft">Soft (default)\nLight on the phone, a little blurry.</string>
     <string name="agvn_nc_scaling_sharp">Sharp\nClearer than Soft, a little heavier on the phone.</string>
     <string name="agvn_nc_scaling_sharper">Sharper\nA little clearer still, heavier on the phone. If the game slows down, go back to Soft.</string>
     <string name="agvn_nc_scaling_outlines">Smooth outlines\nFor pixel art: clean lines without jagged edges. Heavier on the phone.</string>

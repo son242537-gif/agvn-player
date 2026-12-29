@@ -46,7 +46,7 @@
     <string name="agvn_nc_frame_preview">Resolution: %1$s (sapat ang laki para makita ang buong game)</string>
     <string name="agvn_nc_frame_detail">Mas malaki ang game na %1$s kaysa sa screen na %2$s kaya naputol ang isang bahagi. Simula sa susunod na pagbukas, bibigyan ito ng app ng screen na %3$s para makita ang buong game.\nPara palitan ito mamaya: Library → pindutin nang matagal ang game → \"Config\" → \"Video\" → \"Resolution\".</string>
     <string name="agvn_nc_scaling_title">Paraan ng pagpapalaki ng larawan</string>
-    <string name="agvn_nc_scaling_soft">Malambot (default)\nPinakamagaan sa phone, medyo malabo ang larawan.</string>
+    <string name="agvn_nc_scaling_soft">Malambot (default)\nMagaan sa phone, medyo malabo ang larawan.</string>
     <string name="agvn_nc_scaling_sharp">Malinaw\nMas malinaw kaysa sa Malambot, medyo mas mabigat sa phone.</string>
     <string name="agvn_nc_scaling_sharper">Mas malinaw pa\nMas malinaw pa nang kaunti, mas mabigat sa phone. Kung bumagal ang game, ibalik sa Malambot.</string>
     <string name="agvn_nc_scaling_outlines">Makinis na linya\nBagay sa pixel art: malinis ang mga linya, walang ngipin ang gilid. Mas mabigat sa phone.</string>

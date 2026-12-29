@@ -46,7 +46,7 @@
     <string name="agvn_nc_frame_preview">分辨率：%1$s（足够大，能完整显示游戏画面）</string>
     <string name="agvn_nc_frame_detail">游戏画面 %1$s 大于屏幕 %2$s，因此被裁掉了一部分。下次打开起，应用会给游戏 %3$s 的屏幕，以显示完整画面。\n以后想改：游戏库 → 长按游戏 → “配置” → “画面” → “分辨率”。</string>
     <string name="agvn_nc_scaling_title">画面放大方式</string>
-    <string name="agvn_nc_scaling_soft">柔和（默认）\n最省性能，画面略微模糊。</string>
+    <string name="agvn_nc_scaling_soft">柔和（默认）\n不吃性能，画面略微模糊。</string>
     <string name="agvn_nc_scaling_sharp">清晰\n比“柔和”更清楚，稍微更吃性能。</string>
     <string name="agvn_nc_scaling_sharper">更清晰\n再清楚一点，更吃性能。游戏变慢时请改回“柔和”。</string>
     <string name="agvn_nc_scaling_outlines">平滑线条\n适合像素画：线条干净，没有锯齿。更吃性能。</string>
