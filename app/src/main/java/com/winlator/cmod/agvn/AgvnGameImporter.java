@@ -140,7 +140,9 @@ public final class AgvnGameImporter {
         }
         try {
             String exe = AgvnProfileValidator.validate(profile, gameDir);
-            return new Candidate(gameDir, profile, exe, GameExeResolver.detectEngine(gameDir), variant, wrong.keySet());
+            GameExeResolver.Engine engine = GameExeResolver.detectEngine(gameDir);
+            profile.beside = variant != null && AgvnExeChoice.beside(gameDir, engine, variant);
+            return new Candidate(gameDir, profile, exe, engine, variant, wrong.keySet());
         } catch (AgvnProfileException e) {
             // no exe to start: the one the profile names, not copied yet, was left out of it as wrong
             if (wrong.isEmpty()) throw e;
@@ -305,6 +307,7 @@ public final class AgvnGameImporter {
         shortcut.putExtra("simTouchScreen", p.isSimulatedTouchscreen() ? "1" : "0");
         shortcut.putExtra(EXTRA_PROFILE_PATH, profileCopy.getAbsolutePath());
         shortcut.putExtra(EXTRA_GAME_DIR, c.gameDir.getAbsolutePath());
+        shortcut.putExtra(AgvnExeChoice.EXTRA_BESIDE, p.beside ? "1" : null);
         boolean unreal = c.engine == GameExeResolver.Engine.UNREAL;
         shortcut.putExtra(EXTRA_TEXTURE_POOL, String.valueOf(unreal ? eff.texturePool : 0));
         shortcut.putExtra(EXTRA_ENGINE, c.engine.name());

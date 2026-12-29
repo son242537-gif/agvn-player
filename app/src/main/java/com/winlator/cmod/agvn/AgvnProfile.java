@@ -41,6 +41,8 @@ public final class AgvnProfile {
     public String exe;
     /** {@link #exe} is what the player picked, which may be a .bat or .msi: a profile itself names an .exe only. */
     transient boolean picked;
+    /** {@link #exe} was picked beside the folder's own game ({@link AgvnExeChoice#beside}): it runs itself, on Windows. */
+    transient boolean beside;
     public List<String> args = new ArrayList<>();
     public Map<String, String> env = new LinkedHashMap<>();
     public String resolution;

@@ -93,6 +93,29 @@ public class AgvnRunModeTest {
         assertTrue("and the next start does not look at the folder again", AgvnRunMode.keepsWindows(picked.profile, bat, null));
     }
 
+    /** Another .exe picked by hand in such a folder still became "Chạy nhẹ": the folder's game ran, not what was picked. */
+    @Test
+    public void anotherExePickedByHandRunsItselfOnWindows() throws Exception {
+        File ace = game("Ace", "Game.exe", "MZ", "Config.exe", "MZ", "Game.ini", "[Game]\nLibrary=System\\RGSS301.dll\n", "Game.rgss3a", "");
+        assertEquals(AgvnHtmlGame.RUNNER_RGSS, added(ace, null));
+        AgvnGameImporter.Candidate config = AgvnGameImporter.load(ace, AgvnProfileCatalog.EMPTY, "Config.exe");
+        File exe = new File(ace, "Config.exe");
+        assertTrue(config.profile.beside);
+        assertNull(AgvnRunMode.atImport(config.profile, config.engine, ace, exe, null));
+        assertTrue("and the next start does not look at the folder again", AgvnRunMode.keepsWindows(config.profile, exe, ""));
+        assertEquals("one in the library stays as it runs", AgvnHtmlGame.RUNNER_RGSS,
+                AgvnRunMode.atImport(config.profile, config.engine, ace, exe, AgvnHtmlGame.RUNNER_RGSS).runner);
+
+        AgvnGameImporter.Candidate game = AgvnGameImporter.load(ace, AgvnProfileCatalog.EMPTY, "Game.exe"); // as from Download
+        assertEquals("the folder's own game, picked", AgvnHtmlGame.RUNNER_RGSS,
+                AgvnRunMode.atImport(game.profile, game.engine, ace, new File(ace, "Game.exe"), null).runner);
+
+        File renpy = game("Rpy", "Rpy.exe", "MZ", "Rpy Save Editor.exe", "MZ", "renpy/x", "", "game/script.rpyc", "");
+        assertTrue(AgvnGameImporter.load(renpy, AgvnProfileCatalog.EMPTY, "Rpy Save Editor.exe").profile.beside);
+        File two = game("Two", "one.exe", "MZ", "two.exe", "MZ");
+        assertEquals("each a game of the collection", false, AgvnGameImporter.load(two, AgvnProfileCatalog.EMPTY, "two.exe").profile.beside);
+    }
+
     @Test
     public void anUnknownEngineNameIsNoEngine() {
         assertEquals(GameExeResolver.Engine.UNKNOWN, AgvnRunMode.engine(""));

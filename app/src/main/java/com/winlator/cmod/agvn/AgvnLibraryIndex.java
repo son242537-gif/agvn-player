@@ -23,6 +23,8 @@ public final class AgvnLibraryIndex {
         final String runner;
         /** The strength it was set up for ({@link AgvnGameImporter#EXTRA_TIER}): the phone's, or one picked for this game. */
         final String tier;
+        /** The card of an exe picked beside its folder's own game ({@link AgvnExeChoice#EXTRA_BESIDE}): not that game's. */
+        boolean beside;
         /** The player picked a game for this very card ({@link AgvnPickProgram}): it is written over, whatever it says now. */
         boolean over;
 
@@ -34,7 +36,9 @@ public final class AgvnLibraryIndex {
         }
 
         static Existing of(Shortcut s) {
-            return new Existing(s.container, s.name, s.getExtra(AgvnHtmlGame.EXTRA_RUNNER), s.getExtra(AgvnGameImporter.EXTRA_TIER));
+            Existing e = new Existing(s.container, s.name, s.getExtra(AgvnHtmlGame.EXTRA_RUNNER), s.getExtra(AgvnGameImporter.EXTRA_TIER));
+            e.beside = !s.getExtra(AgvnExeChoice.EXTRA_BESIDE).isEmpty();
+            return e;
         }
     }
 
@@ -48,11 +52,12 @@ public final class AgvnLibraryIndex {
 
     /**
      * One shortcut: its AGVN game folder ("" for one made by hand) and the path of its Exec line. A .bat or .msi picked by
-     * hand is an entry of its own, not the folder's game: that one, added too, would be written over it.
+     * hand, or another exe than the game's, is an entry of its own, not the folder's game: that one, added too, would be
+     * written over it.
      */
     void add(String gameDir, String execPath, Existing e) {
         String exe = unixExe(execPath);
-        if (!gameDir.isEmpty() && (exe == null || GameExeResolver.isExe(exe)))
+        if (!gameDir.isEmpty() && !e.beside && (exe == null || GameExeResolver.isExe(exe)))
             byGameDir.putIfAbsent(AgvnGameScanner.canonical(new File(gameDir)), e); // X before its copy "X (2)"
         if (exe != null) {
             exePaths.add(AgvnGameScanner.canonical(new File(exe)));
@@ -67,7 +72,8 @@ public final class AgvnLibraryIndex {
         if (e != null) return e;
         String prefix = key + File.separator;
         for (int i = 0; i < exePaths.size(); i++)
-            if (exePaths.get(i).startsWith(prefix) && GameExeResolver.isExe(exePaths.get(i))) return exeOwners.get(i);
+            if (exePaths.get(i).startsWith(prefix) && GameExeResolver.isExe(exePaths.get(i)) && !exeOwners.get(i).beside)
+                return exeOwners.get(i);
         return null;
     }
 

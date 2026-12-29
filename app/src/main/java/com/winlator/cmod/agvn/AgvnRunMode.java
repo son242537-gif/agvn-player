@@ -75,11 +75,11 @@ public final class AgvnRunMode {
 
     /**
      * True for a game the player set to "Chạy bằng Windows": added again it stays so, unless the profile decides (a
-     * game without an .exe cannot have picked Windows). Also for a .bat or .msi the player picked: only Windows runs it,
-     * "Chạy nhẹ" would run the folder's game in its place.
+     * game without an .exe cannot have picked Windows). Also for a .bat or .msi the player picked, or another exe than the
+     * folder's game: only Windows runs it, "Chạy nhẹ" would run that game in its place. An entry already on it stays.
      */
     static boolean keepsWindows(AgvnProfile profile, File exe, String now) {
-        if (!GameExeResolver.isExe(exe.getName())) return true;
+        if (!GameExeResolver.isExe(exe.getName()) || profile.beside && !AgvnHtmlGame.isLight(now)) return true;
         return profile.runner == null && AgvnHtmlGame.RUNNER_WINE.equals(now) && exe.isFile();
     }
 
