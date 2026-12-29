@@ -46,6 +46,11 @@ public final class AgvnUnpackService extends Service {
     private static volatile AgvnUnpackService live;
     private PowerManager.WakeLock awake;
 
+    /** An archive is being unpacked, on the screen or behind it. */
+    static boolean running() {
+        return cancel != null;
+    }
+
     /** Unpacking begins (called while the app is on screen). */
     static synchronized void begin(Context context, String archive, AtomicBoolean cancelFlag) {
         cancel = cancelFlag;

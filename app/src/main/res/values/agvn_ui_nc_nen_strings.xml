@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left. -->
+<resources>
+    <string name="agvn_nc_nen_left_title">Có phần giải nén dở</string>
+    <!-- %1$s: the game's folder; %2$s: a size -->
+    <string name="agvn_nc_nen_left_ask">Lần trước giải nén \"%1$s\" bị dừng giữa chừng. Phần dở đang chiếm %2$s mà không chơi được.\n\nGiải nén lại, hay xóa cho trống máy?</string>
+    <!-- the archive is no longer on the phone -->
+    <string name="agvn_nc_nen_left_ask_gone">Lần trước giải nén \"%1$s\" bị dừng giữa chừng. Phần dở đang chiếm %2$s mà không chơi được.\n\nXóa cho trống máy?</string>
+    <string name="agvn_nc_nen_left_again">Giải nén lại</string>
+    <string name="agvn_nc_nen_left_delete">Xóa</string>
+    <string name="agvn_nc_nen_left_deleted">Đã xóa phần dở, máy trống thêm %1$s.</string>
+    <string name="agvn_nc_nen_left_not_deleted">Chưa xóa hết được phần dở. Lần sau mở app sẽ hỏi lại.</string>
+</resources>

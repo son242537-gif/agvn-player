@@ -61,10 +61,10 @@ final class AgvnUnpack7zz {
                 locked |= e.encrypted;
             }
             if (locked && password == null) throw new AgvnUnpackException(Reason.NEED_PASSWORD);
-            AgvnUnpackFiles.checkRoom(total, gamesRoot, freeBytes);
             String top = AgvnArchiveNames.singleTop(paths);
             String name = AgvnArchiveNames.folderName(top != null ? top : volumes.baseName);
-            partial = AgvnUnpackFiles.begin(gamesRoot, name);
+            partial = AgvnUnpackFiles.begin(gamesRoot, name); // what a stopped run left of this game is gone, its room counts
+            AgvnUnpackFiles.checkRoom(total, gamesRoot, freeBytes);
 
             // -snl- -snh-: no symbolic links, no hard-link bookkeeping; -y: never asks
             List<String> unpack = new ArrayList<>(Arrays.asList(exe, "x", "-y", wrapped ? "-bsp0" : "-bsp1", "-bso0", "-sccUTF-8",

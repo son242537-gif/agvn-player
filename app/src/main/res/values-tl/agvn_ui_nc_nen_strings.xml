@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left. -->
+<resources>
+    <string name="agvn_nc_nen_left_title">May naiwang hindi natapos na extract</string>
+    <string name="agvn_nc_nen_left_ask">Naputol sa gitna ang pag-extract ng \"%1$s\" noong nakaraan. Kumukuha ng %2$s ang naiwan at hindi ito malalaro.\n\nI-extract ulit, o burahin para magkaroon ng espasyo?</string>
+    <string name="agvn_nc_nen_left_ask_gone">Naputol sa gitna ang pag-extract ng \"%1$s\" noong nakaraan. Kumukuha ng %2$s ang naiwan at hindi ito malalaro.\n\nBurahin para magkaroon ng espasyo?</string>
+    <string name="agvn_nc_nen_left_again">I-extract ulit</string>
+    <string name="agvn_nc_nen_left_delete">Burahin</string>
+    <string name="agvn_nc_nen_left_deleted">Nabura na ang naiwan. Nadagdagan ng %1$s ang bakanteng espasyo.</string>
+    <string name="agvn_nc_nen_left_not_deleted">Hindi nabura ang lahat ng naiwan. Magtatanong ulit ang app sa susunod na pagbukas.</string>
+</resources>

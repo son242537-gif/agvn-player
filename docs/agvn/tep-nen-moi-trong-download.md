@@ -18,6 +18,8 @@ lại AGVN Player, app thấy tệp nén mới trong thư mục Download và m�
   không đúng mới hỏi; thấy game rồi mới hỏi có xóa tệp nén không). "Bỏ qua" thì app không hỏi lại về tệp đó; lúc khác vẫn
   giải nén được ở "Thêm game" → "Thêm từ tệp nén".
 - Cách cũ vẫn còn: bấm vào tệp đã tải (hoặc thông báo của trình duyệt) rồi chọn AGVN Player.
+- Đang giải nén mà app bị tắt (vuốt tắt, hết pin): lần mở app sau hiện hộp "Có phần giải nén dở" kèm dung lượng, có nút
+  "Giải nén lại" (khi tệp nén còn trong máy) và "Xóa". Đóng hộp thì app không hỏi lại về phần đó.
 
 ## Luật của phần này
 
@@ -33,6 +35,9 @@ Mã: `AgvnNewArchives` (chọn tệp nào để mời, Java thuần), `AgvnNewAr
   ngày thì mời, vì người mới thường tải game trước rồi mới mở app. Người đang dùng app mà vừa giải nén một tệp trong
   ngày sẽ bị hỏi lại đúng một lần về tệp đó sau khi cập nhật.
 - Không mời khi chưa cài đặt xong lần đầu, hoặc khi app chưa có quyền truy cập tệp.
+- Phần giải nén dở là thư mục ẩn `.<tên>.agvn-dang-giai-nen` trong Bộ nhớ trong/AGVN. App tìm một lần mỗi khi mở, ngoài
+  luồng giao diện, và chỉ xóa đúng thư mục kiểu đó khi người chơi bấm (`AgvnUnpackLeftover`, `AgvnUnpackStopped`; test:
+  `AgvnUnpackLeftoverTest`).
 
 ## Thử máy
 

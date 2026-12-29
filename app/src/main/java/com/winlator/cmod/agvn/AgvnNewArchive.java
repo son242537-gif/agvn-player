@@ -51,15 +51,19 @@ public final class AgvnNewArchive {
         Context app = a.getApplicationContext();
         new Thread(() -> {
             AgvnNewArchives.Entry found = null;
+            AgvnUnpackStopped left = null;
             try {
-                found = look(app, folder(), System.currentTimeMillis());
+                left = AgvnUnpackStopped.look(app); // first: what an unpacking left that was stopped midway
+                if (left == null) found = look(app, folder(), System.currentTimeMillis());
             } catch (RuntimeException e) {
                 Log.w(TAG, "Download not looked at", e);
             } finally {
                 LOOKING.set(false);
             }
             AgvnNewArchives.Entry offer = found;
-            if (offer != null) a.runOnUiThread(() -> ask(a, offer));
+            AgvnUnpackStopped stopped = left;
+            if (stopped != null) a.runOnUiThread(() -> asking = stopped.ask(a, () -> asking = false));
+            else if (offer != null) a.runOnUiThread(() -> ask(a, offer));
         }, "AgvnNewArchive").start();
     }
 

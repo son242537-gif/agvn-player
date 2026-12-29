@@ -38,7 +38,7 @@ import java.util.function.Supplier;
  */
 public final class AgvnUnpackDialog {
     /** One archive at a time. */
-    private static final ExecutorService WORK = Executors.newSingleThreadExecutor();
+    static final ExecutorService WORK = Executors.newSingleThreadExecutor();
     /** The dialog is redrawn this often at most; the worker reports after every block it writes. */
     private static final long REDRAW_MS = 120;
 
@@ -105,6 +105,7 @@ public final class AgvnUnpackDialog {
         Context app = a.getApplicationContext();
         File sevenZip = new File(a.getApplicationInfo().nativeLibraryDir, SEVEN_ZIP);
         AgvnUnpackService.begin(app, archive.getName(), cancel);
+        AgvnUnpackStopped.began(app, archive);
         AgvnUnpack.Listener listener = new AgvnUnpack.Listener() {
             long drawn;
 

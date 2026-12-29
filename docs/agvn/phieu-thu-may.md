@@ -25,7 +25,7 @@ thử trên máy thì thêm một dòng vào lượt hợp với nó.
 | 11 | Unreal, Godot | | | | |
 | 12 | Quay video, Big Picture | | | | |
 | 13 | Bàn phím, chuột, tay cầm thật | | | | |
-| 14 | Bản mới của game, mod, gói tải thêm | | | | |
+| 14 | Bản mới của game, mod, tệp nén, gói tải thêm | | | | |
 | 15 | Máy Mali, PowerVR, máy yếu | | | | |
 
 **Đã thấy chạy trên POCO ngày 29/12/2026**, khi thử bản kế tiếp, nên không có trong phiếu: RPG Maker 2000 bằng EasyRPG và
@@ -140,11 +140,13 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 2. Chuột: con trỏ đi theo, bấm trái, phải, lăn được, kể cả sau khi mở rồi đóng menu bên. Chạm màn hình thì con trỏ ẩn.
 3. Tay cầm: nút, D-pad, cần gạt đều ăn. Đang gán phím mà tắt tay cầm rồi xoay máy: app không văng.
 
-## 14. Bản mới của game, mod, gói tải thêm
+## 14. Bản mới của game, mod, tệp nén, gói tải thêm
 
 1. Thêm bản mới của một game đã chơi, ở thư mục khác (một game Unity, một game MV): "Đây là bản mới của", vào thấy save cũ.
 2. Game có BepInEx: "Game đứng hình, treo" có "Chạy game không có mod". Thử, rồi "Vẫn còn lỗi": mod chạy lại.
 3. Cài lại một bản DXVK, VKD3D hay Box64 đã có, rồi một tệp hỏng: app báo, không văng.
+4. Đang giải nén một tệp từ 2 GB trở lên thì buộc dừng app, rồi mở lại: "Có phần giải nén dở" kèm dung lượng. "Giải nén
+   lại": ra đủ game. Làm lại rồi bấm "Xóa": máy trống thêm đúng chừng đó. Làm lại rồi bấm Back: lần mở sau không hỏi nữa.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

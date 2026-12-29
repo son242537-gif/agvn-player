@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left. -->
+<resources>
+    <string name="agvn_nc_nen_left_title">มีไฟล์ที่แตกค้างไว้</string>
+    <string name="agvn_nc_nen_left_ask">ครั้งก่อนการแตกไฟล์ \"%1$s\" หยุดกลางคัน ส่วนที่ค้างอยู่ใช้พื้นที่ %2$s และเล่นไม่ได้\n\nจะแตกไฟล์ใหม่ หรือลบเพื่อเพิ่มพื้นที่ว่าง</string>
+    <string name="agvn_nc_nen_left_ask_gone">ครั้งก่อนการแตกไฟล์ \"%1$s\" หยุดกลางคัน ส่วนที่ค้างอยู่ใช้พื้นที่ %2$s และเล่นไม่ได้\n\nลบเพื่อเพิ่มพื้นที่ว่างไหม</string>
+    <string name="agvn_nc_nen_left_again">แตกไฟล์ใหม่</string>
+    <string name="agvn_nc_nen_left_delete">ลบ</string>
+    <string name="agvn_nc_nen_left_deleted">ลบส่วนที่ค้างแล้ว ได้พื้นที่ว่างเพิ่ม %1$s</string>
+    <string name="agvn_nc_nen_left_not_deleted">ยังลบส่วนที่ค้างได้ไม่หมด แอปจะถามอีกครั้งเมื่อเปิดครั้งหน้า</string>
+</resources>

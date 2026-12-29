@@ -147,11 +147,11 @@ public final class AgvnUnpack {
                 locked |= item.encrypted;
             }
             if (locked && key == null) throw new AgvnUnpackException(Reason.NEED_PASSWORD);
-            AgvnUnpackFiles.checkRoom(total, gamesRoot, freeBytes);
 
             String top = AgvnArchiveNames.singleTop(paths);
             String name = AgvnArchiveNames.folderName(top != null ? top : volumes.baseName);
-            partial = AgvnUnpackFiles.begin(gamesRoot, name);
+            partial = AgvnUnpackFiles.begin(gamesRoot, name); // what a stopped run left of this game is gone, its room counts
+            AgvnUnpackFiles.checkRoom(total, gamesRoot, freeBytes);
 
             long done = 0;
             int files = 0, rejected = 0;

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): archives and the files of a game: what a stopped extraction left. -->
+<resources>
+    <string name="agvn_nc_nen_left_title">Ada sisa ekstraksi</string>
+    <string name="agvn_nc_nen_left_ask">Terakhir kali, ekstraksi \"%1$s\" berhenti di tengah jalan. Sisanya memakan %2$s dan tidak bisa dimainkan.\n\nEkstrak lagi, atau hapus untuk mengosongkan ruang?</string>
+    <string name="agvn_nc_nen_left_ask_gone">Terakhir kali, ekstraksi \"%1$s\" berhenti di tengah jalan. Sisanya memakan %2$s dan tidak bisa dimainkan.\n\nHapus untuk mengosongkan ruang?</string>
+    <string name="agvn_nc_nen_left_again">Ekstrak lagi</string>
+    <string name="agvn_nc_nen_left_delete">Hapus</string>
+    <string name="agvn_nc_nen_left_deleted">Sisa ekstraksi dihapus, ruang kosong bertambah %1$s.</string>
+    <string name="agvn_nc_nen_left_not_deleted">Sisanya belum terhapus semua. Aplikasi akan bertanya lagi saat dibuka berikutnya.</string>
+</resources>
