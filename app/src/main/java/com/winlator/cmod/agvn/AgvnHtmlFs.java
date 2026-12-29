@@ -58,12 +58,15 @@ final class AgvnHtmlFs {
 
     /**
      * The file or folder of game path {@code urlPath} under {@code root} (the root itself for "/"), or null; also with
-     * a first folder named as the root left out ({@link AgvnHtmlFiles#withoutRootName}).
+     * a first folder named as the root left out ({@link AgvnHtmlFiles#withoutRootName}), and in the folder the game runs
+     * in when that is above the page's ({@link AgvnNwjsGame#appDir}), as {@link AgvnHtmlFiles#fileFor} finds its files.
      */
     static File find(File root, String urlPath) {
         File found = walk(root, urlPath);
         String inRoot = found == null ? AgvnHtmlFiles.withoutRootName(root, urlPath) : null;
-        return inRoot != null ? walk(root, inRoot) : found;
+        if (inRoot != null) found = walk(root, inRoot);
+        File app = found == null ? AgvnNwjsGame.appDir(root) : null;
+        return app != null ? walk(app, urlPath) : found;
     }
 
     /** As {@link #find}, with the root's own name taken as any other. */

@@ -134,7 +134,8 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
 
   function fsAnswer(p) { // AgvnHtmlFs
     const [, op, rest] = /^([^/]*)(.*)$/s.exec(p.slice(FS.length)), at = decode(rest || '/').replace(/\\/g, '/');
-    const found = walk(root, at, true) || inRoot(at) && walk(root, inRoot(at), true), s = found && fs.statSync(found);
+    const found = walk(root, at, true) || inRoot(at) && walk(root, inRoot(at), true) || app && walk(path.dirname(root), at, true);
+    const s = found && fs.statSync(found);
     if (!s || op !== 'stat' && (op !== 'list' || !s.isDirectory())) return none();
     const json = op === 'stat' ? { dir: s.isDirectory(), size: s.isDirectory() ? 0 : s.size, mtime: Math.floor(s.mtimeMs) }
       : fs.readdirSync(found, { withFileTypes: true }).map(e => ({ name: e.name, dir: e.isDirectory() }));
