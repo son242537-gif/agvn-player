@@ -22,7 +22,7 @@ import com.winlator.cmod.R;
 /**
  * The menu Back (or [☰]) opens on a "Chạy nhẹ" game: a panel on the left, dark as the Windows games' sidebar, with
  * the game's own menu, the keyboard, the on-screen keys (show, opacity, vibration, fading, move, key sets, the speed of "Tua
- * nhanh"), the zoom, "Xoay dọc", the HUD, the time, "Khóa chạm", the small window, a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and
+ * nhanh"), a gamepad's buttons, the zoom, "Xoay dọc", the HUD, the time, "Khóa chạm", the small window, a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and
  * quitting. The game waits behind it, or keeps running when its engine cannot wait ({@link AgvnLightTools.Host#canPause});
  * Back or a tap beside the panel closes it.
  */
@@ -75,6 +75,7 @@ final class AgvnLightMenu {
         vibrates = switchRow("📳", R.string.enable_touchscreen_haptics, (b, on) -> { if (!filling) tools.setVibrates(on); });
         fade = switchRow("⏳", R.string.enable_touchscreen_timeout, (b, on) -> { if (!filling) tools.setFade(on); });
         row("✎", R.string.agvn_light_edit, TEXT, tools::edit);
+        row("🎮", R.string.agvn_nc_pad_title, TEXT, () -> after(() -> AgvnPadDialog.show(a, tools.padInput)));
         sets = row("🗂", R.string.agvn_light_sets, TEXT, tools::openSets);
         if (tools.fast != null) tools.fast.speedRow(rowLayout("⏩", R.string.agvn_nc_fast_speed, TEXT));
         if (tools.fast != null) text(a.getString(R.string.agvn_nc_fast_hint, a.getString(R.string.agvn_light_fast_forward)), 12, MUTED, false, px(4), 0);

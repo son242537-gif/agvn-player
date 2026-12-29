@@ -97,4 +97,20 @@
     <string name="agvn_nc_lock_off">Đã mở khóa chạm</string>
     <string name="agvn_nc_float_no">Máy không cho mở cửa sổ nổi. Bạn vào Cài đặt của máy, tìm AGVN Player, cho phép \"Hình trong hình\" rồi thử lại.</string>
     <string name="agvn_nc_float_busy">Game trước vẫn đang chạy. Bạn thoát game đó rồi mở game này.</string>
+    <string name="agvn_nc_pad_title">Tay cầm</string>
+    <string name="agvn_nc_pad_how">Bấm thử một nút trên tay cầm: dòng của nút đó sáng lên. Chạm vào một dòng để đổi nút đó, chỉ cho game này.</string>
+    <string name="agvn_nc_pad_dead">Vùng chết của cần: %1$d%%</string>
+    <string name="agvn_nc_pad_dead_note">Không chạm cần mà nhân vật vẫn tự đi thì kéo lên. Dùng cho mọi game.</string>
+    <string name="agvn_nc_pad_flip">Cần phải: đảo lên xuống</string>
+    <string name="agvn_nc_pad_left">Cần trái</string>
+    <string name="agvn_nc_pad_right">Cần phải</string>
+    <string name="agvn_nc_pad_dpad">Phím hướng</string>
+    <string name="agvn_nc_pad_l3">L3 (nhấn cần trái)</string>
+    <string name="agvn_nc_pad_r3">R3 (nhấn cần phải)</string>
+    <string name="agvn_nc_pad_mouse">Di chuột</string>
+    <string name="agvn_nc_pad_same">Để như cũ</string>
+    <string name="agvn_nc_pad_nothing">Không làm gì</string>
+    <string name="agvn_nc_pad_to_key">Thành phím bàn phím hoặc chuột</string>
+    <string name="agvn_nc_pad_to_button">Thành nút khác của tay cầm</string>
+    <string name="agvn_nc_camera_flip">Đảo chiều lên xuống</string>
 </resources>

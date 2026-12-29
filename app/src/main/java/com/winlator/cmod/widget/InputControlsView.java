@@ -538,9 +538,9 @@ public class InputControlsView extends View {
             }
             return;
         }
-        if (xServer == null || profile == null || mouseMoveTimer != null) return;
+        if (xServer == null || mouseMoveTimer != null) return;
         {
-            final float cursorSpeed = profile.getCursorSpeed();
+            final float cursorSpeed = profile != null ? profile.getCursorSpeed() : 1; // AGVN: a gamepad may move it with no keys on the screen
             mouseMoveTimer = new Timer();
             mouseMoveTimer.schedule(new TimerTask() {
                 @Override

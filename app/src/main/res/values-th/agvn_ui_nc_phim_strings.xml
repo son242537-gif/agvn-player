@@ -97,4 +97,20 @@
     <string name="agvn_nc_lock_off">ปลดล็อกการสัมผัสแล้ว</string>
     <string name="agvn_nc_float_no">โทรศัพท์ไม่อนุญาตให้เปิดหน้าต่างลอย เข้าการตั้งค่าของโทรศัพท์ หา AGVN Player อนุญาต \"การแสดงภาพซ้อนภาพ\" แล้วลองอีกครั้ง</string>
     <string name="agvn_nc_float_busy">เกมก่อนหน้ายังทำงานอยู่ ออกจากเกมนั้นก่อน แล้วค่อยเปิดเกมนี้</string>
+    <string name="agvn_nc_pad_title">จอยเกม</string>
+    <string name="agvn_nc_pad_how">ลองกดปุ่มบนจอย: บรรทัดของปุ่มนั้นจะสว่างขึ้น แตะบรรทัดเพื่อเปลี่ยนปุ่มนั้น เฉพาะเกมนี้</string>
+    <string name="agvn_nc_pad_dead">ระยะไม่ตอบสนองของก้านจอย: %1$d%%</string>
+    <string name="agvn_nc_pad_dead_note">ถ้าตัวละครเดินเองทั้งที่ไม่ได้แตะก้านจอย ให้เลื่อนขึ้น ใช้กับทุกเกม</string>
+    <string name="agvn_nc_pad_flip">ก้านขวา: สลับขึ้นลง</string>
+    <string name="agvn_nc_pad_left">ก้านซ้าย</string>
+    <string name="agvn_nc_pad_right">ก้านขวา</string>
+    <string name="agvn_nc_pad_dpad">ปุ่มทิศทาง</string>
+    <string name="agvn_nc_pad_l3">L3 (กดก้านซ้าย)</string>
+    <string name="agvn_nc_pad_r3">R3 (กดก้านขวา)</string>
+    <string name="agvn_nc_pad_mouse">เลื่อนเมาส์</string>
+    <string name="agvn_nc_pad_same">เหมือนเดิม</string>
+    <string name="agvn_nc_pad_nothing">ไม่ทำอะไร</string>
+    <string name="agvn_nc_pad_to_key">ปุ่มคีย์บอร์ดหรือเมาส์</string>
+    <string name="agvn_nc_pad_to_button">ปุ่มอื่นของจอย</string>
+    <string name="agvn_nc_camera_flip">สลับขึ้นลง</string>
 </resources>

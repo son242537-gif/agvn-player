@@ -677,6 +677,12 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
         }
     }
 
+    /** AGVN: a gamepad as the player set it for this game (agvn/AgvnPadInput). */
+    public void agvnSendPad(int deviceId, GamepadState state) {
+        int slot = xinputDisabled ? -1 : assignSlot(deviceId);
+        if (slot >= 0 && writers[slot] != null) writers[slot].writeGamepadState(state);
+    }
+
     /** AGVN: a gamepad takes over from the on-screen one: the game keeps its first gamepad, and this one is it. */
     public void agvnTakeSlot(int deviceId) {
         Integer slot = deviceToSlot.get(OSC_DEVICE_ID);

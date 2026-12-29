@@ -97,4 +97,20 @@
     <string name="agvn_nc_lock_off">Touch is unlocked</string>
     <string name="agvn_nc_float_no">Your phone did not allow the floating window. In your phone\'s Settings, find AGVN Player, allow \"Picture-in-picture\", then try again.</string>
     <string name="agvn_nc_float_busy">Your last game is still running. Quit it, then open this one.</string>
+    <string name="agvn_nc_pad_title">Gamepad</string>
+    <string name="agvn_nc_pad_how">Press a button on the gamepad: its line lights up. Tap a line to change that button, for this game only.</string>
+    <string name="agvn_nc_pad_dead">Stick dead zone: %1$d%%</string>
+    <string name="agvn_nc_pad_dead_note">If the character walks while nobody touches the stick, raise this. It applies to every game.</string>
+    <string name="agvn_nc_pad_flip">Right stick: swap up and down</string>
+    <string name="agvn_nc_pad_left">Left stick</string>
+    <string name="agvn_nc_pad_right">Right stick</string>
+    <string name="agvn_nc_pad_dpad">D-pad</string>
+    <string name="agvn_nc_pad_l3">L3 (press the left stick)</string>
+    <string name="agvn_nc_pad_r3">R3 (press the right stick)</string>
+    <string name="agvn_nc_pad_mouse">Move the mouse</string>
+    <string name="agvn_nc_pad_same">As it was</string>
+    <string name="agvn_nc_pad_nothing">Does nothing</string>
+    <string name="agvn_nc_pad_to_key">A keyboard key or a mouse button</string>
+    <string name="agvn_nc_pad_to_button">Another gamepad button</string>
+    <string name="agvn_nc_camera_flip">Swap up and down</string>
 </resources>

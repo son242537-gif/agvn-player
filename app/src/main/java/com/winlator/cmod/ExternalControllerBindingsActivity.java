@@ -6,6 +6,8 @@ import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import androidx.appcompat.app.AppCompatActivity;
+import com.winlator.cmod.agvn.AgvnBindingLabels;
+import com.winlator.cmod.agvn.AgvnPadNames;
 import com.winlator.cmod.inputcontrols.Binding;
 import com.winlator.cmod.inputcontrols.ControlsProfile;
 import com.winlator.cmod.inputcontrols.ExternalController;
@@ -55,9 +57,9 @@ public class ExternalControllerBindingsActivity extends AppCompatActivity {
 
         refreshBindings();
         List<List<String>> labels = Arrays.asList(
-                Arrays.asList(Binding.keyboardBindingLabels()),
-                Arrays.asList(Binding.mouseBindingLabels()),
-                Arrays.asList(Binding.gamepadBindingLabels()));
+                AgvnBindingLabels.labels(this, Binding.keyboardBindingValues()), // AGVN: in the app's language
+                AgvnBindingLabels.labels(this, Binding.mouseBindingValues()),
+                AgvnBindingLabels.labels(this, Binding.gamepadBindingValues()));
         setContentView(ExternalControllerBindingsComposeHost.create(
                 this, controller.getName(), screenState, labels,
                 new ExternalControllerBindingsCallbacks() {
@@ -103,7 +105,7 @@ public class ExternalControllerBindingsActivity extends AppCompatActivity {
             Binding binding = item.getBinding();
             int type = binding.isMouse() ? 1 : binding.isGamepad() ? 2 : 0;
             items.add(new ExternalControllerBindingItem(
-                    item.getKeyCode(), item.toString(), type, binding.toString()));
+                    item.getKeyCode(), AgvnPadNames.of(this, item), type, AgvnBindingLabels.label(this, binding)));
         }
         screenState.update(items);
     }

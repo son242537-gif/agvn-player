@@ -50,6 +50,30 @@ final class AgvnLightPrefs {
         save();
     }
 
+    /** What the player made of a gamepad's buttons in this game ({@link AgvnPadMap#format}), or null. */
+    String pad(String game) {
+        return props.getProperty("pad." + game);
+    }
+
+    void setPad(String game, String map) {
+        put("pad." + game, map.isEmpty() ? null : map);
+        save();
+    }
+
+    /** The dead zone of a gamepad's sticks in every game, Windows ones too; {@link AgvnPadMap#DEAD} until one is set. */
+    float padDead() {
+        try {
+            return AgvnLightLayout.clamp(Float.parseFloat(props.getProperty("padDead", "")), AgvnPadMap.DEAD, AgvnPadMap.MOST_DEAD);
+        } catch (NumberFormatException e) {
+            return AgvnPadMap.DEAD;
+        }
+    }
+
+    void setPadDead(float dead) {
+        put("padDead", dead > AgvnPadMap.DEAD ? String.valueOf(dead) : null);
+        save();
+    }
+
     /** True once "Tua nhanh" was added to this game's keys, or offered to keys the player arranged. */
     boolean fastOffered(String game) {
         return "1".equals(props.getProperty("fast." + game));

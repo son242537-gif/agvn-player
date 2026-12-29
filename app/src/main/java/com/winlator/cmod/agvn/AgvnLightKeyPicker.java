@@ -57,13 +57,7 @@ final class AgvnLightKeyPicker {
             if (dialog[0] != null) dialog[0].dismiss();
             picked.key(b.name(), AgvnBindingLabels.faceText(a, b), hold.isChecked());
         });
-        DisplayMetrics screen = a.getResources().getDisplayMetrics();
-        // an upright phone is too narrow for a keyboard whose keys a finger can hit: there it slides sideways
-        if (screen.heightPixels > screen.widthPixels) board.setMinimumWidth(Math.round(UPRIGHT_BOARD_DP * screen.density));
-        HorizontalScrollView across = new HorizontalScrollView(a);
-        across.setFillViewport(true);
-        across.addView(board);
-        root.addView(across);
+        root.addView(across(a, board));
         root.addView(hold);
         ScrollView scroll = new ScrollView(a);
         scroll.addView(root);
@@ -76,6 +70,16 @@ final class AgvnLightKeyPicker {
             dialog[0].getWindow().setLayout(Math.round(a.getResources().getDisplayMetrics().widthPixels * 0.96f),
                     ViewGroup.LayoutParams.WRAP_CONTENT);
         }
+    }
+
+    /** An upright phone is too narrow for a keyboard whose keys a finger can hit: there {@code board} slides sideways. */
+    static HorizontalScrollView across(Activity a, LinearLayout board) {
+        DisplayMetrics screen = a.getResources().getDisplayMetrics();
+        if (screen.heightPixels > screen.widthPixels) board.setMinimumWidth(Math.round(UPRIGHT_BOARD_DP * screen.density));
+        HorizontalScrollView across = new HorizontalScrollView(a);
+        across.setFillViewport(true);
+        across.addView(board);
+        return across;
     }
 
     /**

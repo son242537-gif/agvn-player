@@ -97,4 +97,20 @@
     <string name="agvn_nc_lock_off">Naka-unlock na ang pagpindot</string>
     <string name="agvn_nc_float_no">Hindi pinayagan ng phone ang floating window. Sa Settings ng phone, hanapin ang AGVN Player, payagan ang \"Picture-in-picture\", tapos subukan ulit.</string>
     <string name="agvn_nc_float_busy">Tumatakbo pa ang nakaraang laro. Lumabas muna doon, tapos buksan ang larong ito.</string>
+    <string name="agvn_nc_pad_title">Controller</string>
+    <string name="agvn_nc_pad_how">Pindutin ang isang button sa controller: iilaw ang linya nito. I-tap ang isang linya para palitan ang button na iyon, para sa larong ito lang.</string>
+    <string name="agvn_nc_pad_dead">Dead zone ng stick: %1$d%%</string>
+    <string name="agvn_nc_pad_dead_note">Kung kusang lumalakad ang karakter kahit walang humahawak sa stick, itaas ito. Para sa lahat ng laro.</string>
+    <string name="agvn_nc_pad_flip">Kanang stick: baligtarin ang taas at baba</string>
+    <string name="agvn_nc_pad_left">Kaliwang stick</string>
+    <string name="agvn_nc_pad_right">Kanang stick</string>
+    <string name="agvn_nc_pad_dpad">D-pad</string>
+    <string name="agvn_nc_pad_l3">L3 (pindutin ang kaliwang stick)</string>
+    <string name="agvn_nc_pad_r3">R3 (pindutin ang kanang stick)</string>
+    <string name="agvn_nc_pad_mouse">Igalaw ang mouse</string>
+    <string name="agvn_nc_pad_same">Gaya ng dati</string>
+    <string name="agvn_nc_pad_nothing">Walang gagawin</string>
+    <string name="agvn_nc_pad_to_key">Key ng keyboard o button ng mouse</string>
+    <string name="agvn_nc_pad_to_button">Ibang button ng controller</string>
+    <string name="agvn_nc_camera_flip">Baligtarin ang taas at baba</string>
 </resources>

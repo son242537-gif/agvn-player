@@ -286,8 +286,13 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     }
 
     @Override
+    public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        return tools != null ? tools.padInput.motion(event, super::dispatchGenericMotionEvent) : super.dispatchGenericMotionEvent(event);
+    }
+
+    @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
-        if (tools != null) tools.pad.on(event, this); // a gamepad's first button takes the on-screen keys away
+        if (tools != null && tools.dispatchKey(event)) return true; // a gamepad's
         return super.dispatchKeyEvent(event);
     }
 

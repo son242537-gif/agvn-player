@@ -2,6 +2,7 @@
 package com.winlator.cmod.agvn;
 
 import android.app.Activity;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -155,6 +156,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     final AgvnReadingKeys reading;
     /** Takes the keys off the screen while a gamepad plays. */
     final AgvnPadPlay pad;
+    /** "Tay cầm". */
+    final AgvnPadInput padInput;
     private final AgvnLightHud hud;
     /** "Hiện giờ". */
     final AgvnClock clock;
@@ -232,6 +235,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         upright = host.canTurn() ? new AgvnUpright(this) : null;
         pad = new AgvnPadPlay(this, prefs.padKeys(game));
         pad.watch(activity, true);
+        padInput = AgvnLightPad.attach(this);
         slow = new AgvnLightSlow(activity, host, keys::gameFps); // "Tự sửa lỗi": a game slow for a minute says why
         slow.start();
         guards = new AgvnLightGuards(this);
@@ -254,6 +258,12 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         if (AgvnTouchLock.on(activity)) return rest.dispatch(event); // all to its cover, none to the keys
         if (!editor.active()) fade.on(event);
         return split.dispatch(event, e -> zoom.dispatch(e, rest::dispatch), keysShown() && !editor.active(), fade.woke());
+    }
+
+    /** A key event of the game's screen: true when it was a gamepad's, and is dealt with. */
+    boolean dispatchKey(KeyEvent event) {
+        pad.on(event, activity); // a gamepad's first button takes the on-screen keys away
+        return padInput.key(event);
     }
 
     /** Back: says how to unlock a locked screen, ends editing, else closes the menu, else opens it. Always handled. */

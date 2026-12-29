@@ -154,6 +154,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     public static int NOTIFICATION_ID = -1;
     private XServerRendererView xServerView;
     private com.winlator.cmod.agvn.AgvnMouseCursor agvnMouseCursor; // AGVN: a mouse's pointer in touch play
+    private com.winlator.cmod.agvn.AgvnWinPad agvnWinPad; // AGVN: a gamepad's buttons as the player set them ("Tay cầm")
     private com.winlator.cmod.agvn.AgvnMouseHold agvnMouseHold; // AGVN: a real mouse held for the game ("cursor_lock")
     private InputControlsView inputControlsView;
     private TouchpadView touchpadView;
@@ -740,6 +741,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             com.winlator.cmod.agvn.AgvnRecordRow.attach(this); // AGVN: "Quay video"
             com.winlator.cmod.agvn.AgvnCameraDialog.attach(this); // AGVN: the game's camera speed, gyroscope, "Camera 3D"
             com.winlator.cmod.agvn.AgvnTouchDialog.attach(this); // AGVN: "Cách chạm"
+            agvnWinPad = com.winlator.cmod.agvn.AgvnWinPad.attach(this); // AGVN: "Tay cầm"
             com.winlator.cmod.agvn.AgvnZoomView.attach(this); // AGVN: "Phóng to bằng hai ngón"
             com.winlator.cmod.agvn.AgvnQualityRow.attach(this); // AGVN: "Đồ họa"
             com.winlator.cmod.agvn.AgvnPowerSave.warn(this); // AGVN: battery saver slows the game
@@ -2817,6 +2819,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (xServer != null) com.winlator.cmod.agvn.AgvnInputDevices.click(event, false, xServer.isMouseDisabled());
         if (agvnMouseCursor != null) agvnMouseCursor.on(event); // AGVN: a mouse moving shows the pointer in touch play
         if (agvnMouseHold != null) agvnMouseHold.on(event); // AGVN: a mouse the game should hold comes in as a pointer
+        if (agvnWinPad != null && agvnWinPad.motion(event)) return true; // AGVN
         boolean handledByWinHandler = false;
         boolean handledByTouchpadView = false;
 
@@ -2847,6 +2850,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         com.winlator.cmod.agvn.AgvnMemoryWatch.touched();
+        if (agvnWinPad != null && agvnWinPad.key(event)) return true; // AGVN
 
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
             if (event.getKeyCode() == KeyEvent.KEYCODE_BUTTON_MODE || event.getKeyCode() == KeyEvent.KEYCODE_HOME

@@ -60,6 +60,16 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Chơi bằng tay cầm** (sau bản 0.1.148, cả game Windows; `AgvnPadPlay`): bấm nút đầu tiên trên tay cầm thật thì
     phím ảo tạm ẩn và app báo một dòng, rút tay cầm thì phím hiện lại. Phím đã ẩn bằng 👁 thì vẫn ẩn. Bấm 👁 Hiện
     lúc tay cầm đang nối thì từ đó phím ở lại trên màn hình trong game này, tới khi bấm 👁 Ẩn.
+  - **"Tay cầm" trong menu** (29/12/2026, cả ở menu bên của game Windows, dưới "Rung"; `AgvnPadDialog`, `AgvnPadMap`): bấm
+    một nút thật thì dòng của nút đó sáng lên, hai cần và L2/R2 hiện theo tay. Chạm vào một dòng để đổi nút đó, chỉ cho
+    game này.
+    - Nút đổi thành phím bàn phím hoặc nút chuột; cần và phím hướng đổi cả cụm bốn hướng (mũi tên, W A S D). Game Windows
+      còn đổi được thành nút khác của tay cầm và thành di chuột. "Cần phải: đảo lên xuống" cũng theo từng game.
+    - "Vùng chết của cần" (15 đến 60%) dùng cho mọi game, cho tay cầm cũ bị trôi cần. Không thấp hơn 15% được, vì
+      `ExternalController` và phím ảo đã bỏ phần đó.
+    - Chưa đổi gì thì sự kiện của tay cầm đi như trước, không qua lớp này. Game "Chạy nhẹ" tự đọc tay cầm: nút nào đổi thì
+      game không nhận nút đó nữa mà nhận phím. Nút đã gán trong "Điều khiển" vẫn dùng khi game chưa có gì trong "Tay cầm".
+    - "Camera 3D" có thêm "Đảo chiều lên xuống" cho ngón tay và cần xoay, không tính con quay.
   - **Không còn cây viết ✎ ở góc trên bên trái** (có từ 03/10/2026; anh Sơn bỏ ngày 31/10/2026 vì khi chơi game hành
     động, ngón cái hay chạm nhầm vào nó). Sửa phím ngay trên game bằng nút ✎ của thanh trên cùng, hoặc trong menu bên
     trái. HUD về lại góc trên bên trái.

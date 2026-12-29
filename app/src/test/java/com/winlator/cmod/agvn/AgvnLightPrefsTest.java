@@ -76,6 +76,23 @@ public class AgvnLightPrefsTest {
     }
 
     @Test
+    public void aGamepadsButtonsAreTheGamesAndItsDeadZoneIsForAll() {
+        AgvnLightPrefs prefs = new AgvnLightPrefs(dir);
+        assertNull(prefs.pad("/a"));
+        assertEquals(AgvnPadMap.DEAD, prefs.padDead(), 0);
+        prefs.setPad("/a", "GAMEPAD_BUTTON_A=KEY_X;");
+        prefs.setPadDead(0.3f);
+        AgvnLightPrefs next = new AgvnLightPrefs(dir);
+        assertEquals("GAMEPAD_BUTTON_A=KEY_X;", next.pad("/a"));
+        assertNull(next.pad("/b"));
+        assertEquals(0.3f, next.padDead(), 0);
+        next.setPad("/a", "");
+        next.setPadDead(AgvnPadMap.DEAD);
+        assertNull(new AgvnLightPrefs(dir).pad("/a"));
+        assertEquals(AgvnPadMap.DEAD, new AgvnLightPrefs(dir).padDead(), 0);
+    }
+
+    @Test
     public void aFileThatIsGoneIsWrittenAnewFromWhatWasRead() {
         AgvnLightPrefs prefs = new AgvnLightPrefs(dir);
         prefs.setFastSpeed("A", 4);

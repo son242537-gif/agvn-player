@@ -481,14 +481,15 @@ public class ControlsEditorActivity extends AppCompatActivity implements View.On
         final Spinner sBinding = view.findViewById(R.id.SBinding);
 
         Runnable update = () -> {
-            String[] bindingEntries = null;
+            Binding[] bindingEntries = {};
             switch (sBindingType.getSelectedItemPosition()) {
-                case 0: bindingEntries = Binding.keyboardBindingLabels(); break;
-                case 1: bindingEntries = Binding.mouseBindingLabels(); break;
-                case 2: bindingEntries = Binding.gamepadBindingLabels(); break;
+                case 0: bindingEntries = Binding.keyboardBindingValues(); break;
+                case 1: bindingEntries = Binding.mouseBindingValues(); break;
+                case 2: bindingEntries = Binding.gamepadBindingValues(); break;
             }
-            sBinding.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, bindingEntries));
-            AppUtils.setSpinnerSelectionFromValue(sBinding, element.getBindingAt(index).toString());
+            sBinding.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
+                    com.winlator.cmod.agvn.AgvnBindingLabels.labels(this, bindingEntries))); // AGVN: in the app's language
+            sBinding.setSelection(Math.max(0, java.util.Arrays.asList(bindingEntries).indexOf(element.getBindingAt(index))), false);
         };
 
         sBindingType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {

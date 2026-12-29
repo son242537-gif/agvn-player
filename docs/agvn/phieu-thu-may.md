@@ -156,6 +156,10 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 1. Bàn phím: chữ, mũi tên, Enter, Esc tới game; nhật ký ghi `Bàn phím "…": phím tới game`.
 2. Chuột: con trỏ đi theo, bấm trái, phải, lăn được, kể cả sau khi mở rồi đóng menu bên. Chạm màn hình thì con trỏ ẩn.
 3. Tay cầm: nút, D-pad, cần gạt đều ăn. Đang gán phím mà tắt tay cầm rồi xoay máy: app không văng.
+4. "Tay cầm" trong menu, một game Windows, một game web, một game Ren'Py và một game Godot: bấm từng nút, dòng của nút đó
+   sáng lên. Đổi A thành một phím, cần trái thành W A S D: game nhận phím, không nhận nút cũ. Giữ nút rồi mở menu: phím
+   không bị kẹt. Thoát, mở lại: vẫn như đã đổi. "Mặc định": tay cầm chạy như trước.
+5. Game Windows: đổi A và B cho nhau, cần phải thành di chuột, đảo lên xuống, kéo vùng chết lên 40%.
 
 ## 14. Bản mới của game, mod, tệp nén, gói tải thêm
 

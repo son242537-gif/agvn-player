@@ -97,4 +97,20 @@
     <string name="agvn_nc_lock_off">Kunci sentuhan dibuka</string>
     <string name="agvn_nc_float_no">Ponsel tidak mengizinkan jendela mengambang. Buka Setelan ponsel, cari AGVN Player, izinkan \"Picture-in-picture\", lalu coba lagi.</string>
     <string name="agvn_nc_float_busy">Game sebelumnya masih berjalan. Keluar dari game itu, lalu buka game ini.</string>
+    <string name="agvn_nc_pad_title">Kontroler</string>
+    <string name="agvn_nc_pad_how">Tekan satu tombol di kontroler: barisnya menyala. Ketuk satu baris untuk mengubah tombol itu, hanya untuk game ini.</string>
+    <string name="agvn_nc_pad_dead">Zona mati stik: %1$d%%</string>
+    <string name="agvn_nc_pad_dead_note">Kalau tokoh berjalan sendiri padahal stik tidak disentuh, naikkan ini. Berlaku untuk semua game.</string>
+    <string name="agvn_nc_pad_flip">Stik kanan: balik atas-bawah</string>
+    <string name="agvn_nc_pad_left">Stik kiri</string>
+    <string name="agvn_nc_pad_right">Stik kanan</string>
+    <string name="agvn_nc_pad_dpad">Tombol arah</string>
+    <string name="agvn_nc_pad_l3">L3 (tekan stik kiri)</string>
+    <string name="agvn_nc_pad_r3">R3 (tekan stik kanan)</string>
+    <string name="agvn_nc_pad_mouse">Gerakkan mouse</string>
+    <string name="agvn_nc_pad_same">Seperti semula</string>
+    <string name="agvn_nc_pad_nothing">Tidak melakukan apa-apa</string>
+    <string name="agvn_nc_pad_to_key">Tombol keyboard atau mouse</string>
+    <string name="agvn_nc_pad_to_button">Tombol kontroler lain</string>
+    <string name="agvn_nc_camera_flip">Balik atas-bawah</string>
 </resources>

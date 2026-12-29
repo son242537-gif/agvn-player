@@ -38,6 +38,15 @@ public class AgvnCameraSettingsTest {
     }
 
     @Test
+    public void upAndDownCanBeSwapped() {
+        AgvnCameraSettings s = AgvnCameraSettings.parse("vertical=0.8;flip=1");
+        assertEquals(-0.8f, s.upDown(), 0f);
+        assertEquals("vertical=0.8;flip=1", s.format());
+        assertTrue(s.describe().contains("đảo chiều"));
+        assertEquals(1f, AgvnCameraSettings.parse(null).upDown(), 0f);
+    }
+
+    @Test
     public void anythingOddGivesTheDefaultOrTheNearestLimit() {
         AgvnCameraSettings s = AgvnCameraSettings.parse("speed=abc;vertical=9;gyro=yes;gyroSpeed=0.01;x=1;=2;speed");
         assertEquals(1f, s.speed, 0f);
