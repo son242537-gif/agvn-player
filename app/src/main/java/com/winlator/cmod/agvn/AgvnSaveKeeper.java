@@ -113,7 +113,7 @@ public final class AgvnSaveKeeper {
     }
 
     /** True while a game runs: a Windows or web one here, another light one or a headset's in a process of its own. */
-    private static boolean playing(Context app) {
+    static boolean playing(Context app) {
         if (AgvnPlayClock.runs() || AgvnLightDoctor.playing(app)) return true;
         List<ActivityManager.RunningAppProcessInfo> running = app.getSystemService(ActivityManager.class).getRunningAppProcesses();
         if (running != null) for (ActivityManager.RunningAppProcessInfo info : running)

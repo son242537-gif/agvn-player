@@ -89,6 +89,7 @@ public final class AgvnSaveScreen {
             case AgvnSaveKeeper.KIND: return R.string.agvn_nc_luu_kind_auto;
             case "truoc-khi-nhap": return R.string.agvn_nc_luu_kind_import;
             case "truoc-khi-khoi-phuc": return R.string.agvn_nc_luu_kind_restore;
+            case "truoc-khi-xoa": return R.string.agvn_nc_luu_kind_reset;
             case "truoc-khi-chuyen": return R.string.agvn_nc_luu_kind_wine;
             default: return R.string.agvn_nc_luu_kind_own;
         }

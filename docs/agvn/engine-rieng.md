@@ -112,8 +112,16 @@ Anh Sơn quyết định ngày 02/10/2026:
   - Thư mục bản sao lưu (`AgvnSaveFolder`) là `AGVN-Player/Saves/<tên game>`; file `.agvn-game` trong đó ghi mã (uuid) của
     game. Hai game trùng tên ở hai môi trường thì game sau dùng thư mục `<tên>-<8 ký tự đầu của mã>`. Bản sao lưu từ trước đó
     hiện ở cả hai, kèm câu "Có thể là save của game khác cùng tên". Thêm lại game đúng tên cũ thì thấy lại các bản cũ.
+  - "Xóa save, chơi lại từ đầu" (cuối màn đó, `AgvnSaveReset`): chép save ra `<game>_truoc-khi-xoa_<giờ>.zip`, đọc lại bản
+    đó từng byte, đúng hết mới xóa. "Khôi phục" ở bản đó lấy lại được.
+    - Chỉ xóa file save ở chỗ chắc chắn là của game (`Location.sure`) và PlayerPrefs của game. Thư mục chỉ có tên gần giống thì
+      để nguyên và nói ra; nhật ký, cỡ màn hình và mức hình của Unity cũng để nguyên. Có file không xóa được thì trả lại hết.
+    - Ren'Py chạy bằng Windows ghi mỗi save ở hai nơi: thư mục trong `AppData/Roaming/RenPy` có save giống hệt save trong
+      `game/saves` cũng bị xóa, nếu không game chơi tiếp bằng save ở đó.
+    - RPG Maker MV/MZ: file `browser.agvn-part` trong thư mục save báo rằng thư mục trống là do người chơi muốn, để save cũ
+      trong trình duyệt không bị chép ra lại (`AgvnHtmlSaves.any`).
   - Các file `<game>_truoc-khi-*.zip` app giữ 5 bản mới nhất, và mọi bản trong 7 ngày (`AgvnSaveBackups.tidy`). Bản người
-    chơi tự sao lưu app không bao giờ xóa.
+    chơi tự sao lưu và bản `truoc-khi-xoa` app không bao giờ xóa.
   - "Sao lưu ngay" và "Xuất save" ghi cùng một kiểu file .zip (`AgvnSaveSet`): save trong thư mục game (RPG Maker, Wolf,
     KiriKiri, Ren'Py...), save trong thư mục Windows và PlayerPrefs của Unity. Bộ đệm và báo cáo lỗi không lấy
     (`AgvnSaveNoise`). App không chắc game lưu ở đâu thì lấy mọi file game có thể đã ghi trong thư mục Windows, trừ file của

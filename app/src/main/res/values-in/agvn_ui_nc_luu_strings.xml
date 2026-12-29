@@ -14,9 +14,9 @@
     <string name="agvn_nc_luu_restore_kept">\n\nSave yang diganti sudah disimpan, ada di urutan pertama daftar cadangan.</string>
     <string name="agvn_nc_luu_restore_none">Cadangan ini tidak berisi save game ini, jadi tidak ada yang diubah.</string>
     <string name="agvn_nc_luu_same">Save di dalamnya sama persis dengan yang ada sekarang, jadi tidak ada yang diubah.</string>
-    <string name="agvn_nc_luu_undo_title">Ambil save yang diganti?</string>
-    <string name="agvn_nc_luu_undo_ask">Save yang diganti, terakhir disimpan: %1$s\nSave sekarang: %2$s\n\nSave game akan kembali seperti saat itu. Aplikasi menyimpan dulu save yang sekarang sebelum menggantinya, jadi masih bisa ditukar lagi.</string>
-    <string name="agvn_nc_luu_undo_older">\n\nPerhatian: save yang sekarang lebih baru daripada save yang diganti.</string>
+    <string name="agvn_nc_luu_undo_title">Ambil save sebelumnya?</string>
+    <string name="agvn_nc_luu_undo_ask">Save sebelumnya, terakhir disimpan: %1$s\nSave sekarang: %2$s\n\nSave game akan kembali seperti saat itu. Aplikasi menyimpan dulu save yang sekarang sebelum menggantinya, jadi masih bisa ditukar lagi.</string>
+    <string name="agvn_nc_luu_undo_older">\n\nPerhatian: save yang sekarang lebih baru daripada save sebelumnya.</string>
     <string name="agvn_nc_luu_undo_yes">Ambil</string>
     <string name="agvn_nc_luu_unchanged">\n\nSave yang ada tidak berubah. Jika penyimpanan ponsel penuh, kosongkan ruang lalu coba lagi.</string>
     <string name="agvn_nc_luu_import_zip">\n\nJika ada file .zip dari \"Cadangkan sekarang\" atau \"Ekspor save\", file itu bisa langsung dipilih.</string>
@@ -42,4 +42,14 @@
     <string name="agvn_nc_luu_other_phone">Untuk lanjut bermain di ponsel lain: salin file .zip terbaru di folder ini ke ponsel itu, lalu ketuk \"Impor save\" di sana.</string>
     <string name="agvn_nc_luu_places">Tempat game menyimpan save</string>
     <string name="agvn_nc_luu_open">Buka</string>
+    <string name="agvn_nc_luu_kind_reset">Disimpan sebelum save dihapus</string>
+    <string name="agvn_nc_luu_reset">Hapus save, main dari awal</string>
+    <string name="agvn_nc_luu_reset_title">Hapus save dan main dari awal?</string>
+    <string name="agvn_nc_luu_reset_ask">%1$s\n\nSemua save game ini akan dihapus. Pengaturan di dalam game dan yang sudah terbuka juga bisa kembali ke awal.\n\nAplikasi mencadangkan save dulu, baru menghapusnya, jadi masih bisa diambil lagi dengan tombol \"Pulihkan\".</string>
+    <string name="agvn_nc_luu_reset_shared">Perhatian: entri pustaka ini memakai save yang sama, jadi juga akan mulai dari awal: %1$s</string>
+    <string name="agvn_nc_luu_reset_left">Aplikasi tidak yakin save di sini milik game ini, jadi dibiarkan:\n%1$s</string>
+    <string name="agvn_nc_luu_reset_prefs">Perhatian: game ini mungkin menyimpan sebagian progres di tempat yang tidak ditemukan aplikasi, jadi bagian itu tidak dihapus.</string>
+    <string name="agvn_nc_luu_reset_running">Ada game yang sedang berjalan. Keluar dari game, lalu coba lagi.</string>
+    <string name="agvn_nc_luu_reset_yes">Hapus save</string>
+    <string name="agvn_nc_luu_reset_done">Save sudah dihapus. Buka game untuk main dari awal.\n\nUntuk mengambilnya lagi, ketuk \"Pulihkan\" di samping \"Disimpan sebelum save dihapus\".</string>
 </resources>

@@ -9,10 +9,12 @@ import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.Predicate;
 
 /**
  * Unity PlayerPrefs, where many Unity games keep their progress: the values under
@@ -95,6 +97,29 @@ final class AgvnSavePrefs {
         }
         replace(userReg, String.join("\n", reg));
         return written;
+    }
+
+    /** Deletes the values of {@code key} that {@code which} takes, as {@link #read} returns them; returns how many. */
+    static int remove(File userReg, String key, Predicate<String> which) throws IOException {
+        List<String> reg = lines(userReg, key);
+        if (!reg.get(0).startsWith("WINE REGISTRY")) return 0; // no game to delete for, a broken file
+        List<Integer> found = find(reg, key);
+        Collections.reverse(found); // from the last one, so that the lines of the others stay where they are
+        int gone = 0;
+        for (int at : found) {
+            List<String> now = new ArrayList<>(), old = reg.subList(at, end(reg, at));
+            for (int i = 0, next; i < old.size(); i = next) {
+                for (next = i + 1; next < old.size() && old.get(next - 1).endsWith("\\"); ) next++;
+                String line = utf8(old.get(i));
+                if (name(line) != null && which.test(line)) gone++;
+                else if (line.startsWith("#time=")) now.add(AgvnRegText.time(System.currentTimeMillis()));
+                else now.addAll(old.subList(i, next));
+            }
+            old.clear();
+            reg.addAll(at, now);
+        }
+        if (gone > 0) replace(userReg, String.join("\n", reg));
+        return gone;
     }
 
     private static void replace(File userReg, String text) throws IOException {

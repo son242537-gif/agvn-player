@@ -14,9 +14,9 @@
     <string name="agvn_nc_luu_restore_kept">\n\nเซฟที่ถูกแทนที่ถูกเก็บไว้แล้ว อยู่บนสุดในรายการข้อมูลสำรอง</string>
     <string name="agvn_nc_luu_restore_none">ข้อมูลสำรองนี้ไม่มีเซฟของเกมนี้ จึงไม่มีอะไรเปลี่ยนแปลง</string>
     <string name="agvn_nc_luu_same">เซฟในนั้นเหมือนกับเซฟปัจจุบันทุกอย่าง จึงไม่มีอะไรเปลี่ยนแปลง</string>
-    <string name="agvn_nc_luu_undo_title">เอาเซฟที่ถูกแทนที่กลับมาหรือไม่</string>
-    <string name="agvn_nc_luu_undo_ask">เซฟที่ถูกแทนที่ เซฟล่าสุดเมื่อ: %1$s\nเซฟปัจจุบัน: %2$s\n\nเซฟของเกมจะกลับไปเหมือนตอนนั้น แอปจะเก็บเซฟปัจจุบันไว้ก่อนแทนที่ คุณจึงยังสลับกลับได้</string>
-    <string name="agvn_nc_luu_undo_older">\n\nโปรดทราบ: เซฟปัจจุบันใหม่กว่าเซฟที่ถูกแทนที่</string>
+    <string name="agvn_nc_luu_undo_title">เอาเซฟก่อนหน้านั้นกลับมาหรือไม่</string>
+    <string name="agvn_nc_luu_undo_ask">เซฟก่อนหน้านั้น เซฟล่าสุดเมื่อ: %1$s\nเซฟปัจจุบัน: %2$s\n\nเซฟของเกมจะกลับไปเหมือนตอนนั้น แอปจะเก็บเซฟปัจจุบันไว้ก่อนแทนที่ คุณจึงยังสลับกลับได้</string>
+    <string name="agvn_nc_luu_undo_older">\n\nโปรดทราบ: เซฟปัจจุบันใหม่กว่าเซฟก่อนหน้านั้น</string>
     <string name="agvn_nc_luu_undo_yes">เอากลับมา</string>
     <string name="agvn_nc_luu_unchanged">\n\nเซฟที่มีอยู่ไม่เปลี่ยนแปลง ถ้าพื้นที่ในเครื่องเต็ม โปรดลบข้อมูลบางส่วนแล้วลองอีกครั้ง</string>
     <string name="agvn_nc_luu_import_zip">\n\nถ้ามีไฟล์ .zip จาก \"สำรองตอนนี้\" หรือ \"ส่งออกเซฟ\" เลือกได้เลย</string>
@@ -42,4 +42,14 @@
     <string name="agvn_nc_luu_other_phone">ถ้าต้องการเล่นต่อในเครื่องอื่น ให้คัดลอกไฟล์ .zip ล่าสุดในโฟลเดอร์นี้ไปเครื่องนั้น แล้วกด \"นำเข้าเซฟ\" ที่นั่น</string>
     <string name="agvn_nc_luu_places">ที่ที่เกมเก็บเซฟ</string>
     <string name="agvn_nc_luu_open">เปิด</string>
+    <string name="agvn_nc_luu_kind_reset">เก็บไว้ก่อนลบเซฟ</string>
+    <string name="agvn_nc_luu_reset">ลบเซฟแล้วเริ่มเล่นใหม่</string>
+    <string name="agvn_nc_luu_reset_title">ลบเซฟแล้วเริ่มเล่นใหม่หรือไม่</string>
+    <string name="agvn_nc_luu_reset_ask">%1$s\n\nเซฟทั้งหมดของเกมจะถูกลบ การตั้งค่าในเกมและสิ่งที่ปลดล็อกแล้วอาจกลับไปเป็นค่าเริ่มต้นด้วย\n\nแอปจะสำรองเซฟก่อนแล้วจึงลบ คุณจึงยังเอากลับมาได้ด้วยปุ่ม \"กู้คืน\"</string>
+    <string name="agvn_nc_luu_reset_shared">โปรดทราบ: รายการนี้ในคลังเกมใช้เซฟชุดเดียวกัน จึงจะเริ่มเล่นใหม่ด้วย: %1$s</string>
+    <string name="agvn_nc_luu_reset_left">แอปไม่แน่ใจว่าเซฟตรงนี้เป็นของเกมนี้ จึงไม่ลบ:\n%1$s</string>
+    <string name="agvn_nc_luu_reset_prefs">โปรดทราบ: เกมนี้อาจเก็บความคืบหน้าบางส่วนไว้ในที่ที่แอปหาไม่พบ ส่วนนั้นจึงไม่ถูกลบ</string>
+    <string name="agvn_nc_luu_reset_running">มีเกมกำลังทำงานอยู่ ออกจากเกมแล้วลองอีกครั้ง</string>
+    <string name="agvn_nc_luu_reset_yes">ลบเซฟ</string>
+    <string name="agvn_nc_luu_reset_done">ลบเซฟแล้ว เปิดเกมเพื่อเริ่มเล่นใหม่\n\nหากต้องการเซฟเดิมกลับมา กด \"กู้คืน\" ข้าง \"เก็บไว้ก่อนลบเซฟ\"</string>
 </resources>

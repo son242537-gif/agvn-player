@@ -339,7 +339,7 @@ Chỉnh thế nào: Bạn nên để auto (mặc định). Nếu game lỗi như
 [Save của game]
 Là gì: Nơi xem save (tiến trình chơi) của riêng game này và các bản sao lưu theo ngày giờ. Bản sao lưu nằm trong thư mục AGVN-Player/Saves.
 Vì sao chỉnh: Dùng khi save bị hỏng hoặc lỡ lưu đè, để quay về một bản cũ hơn. Cũng nên sao lưu trước khi xóa game, cài lại app hoặc đổi môi trường chạy.
-Chỉnh thế nào: Bấm “Mở”. Bấm “Sao lưu ngay” để giữ thêm một bản. Bấm “Khôi phục” ở bản bạn muốn quay về: app hỏi trước và giữ lại save đang có, nên bạn vẫn đổi lại được.
+Chỉnh thế nào: Bấm “Mở”. Bấm “Sao lưu ngay” để giữ thêm một bản. Bấm “Khôi phục” ở bản bạn muốn quay về: app hỏi trước và giữ lại save đang có, nên bạn vẫn đổi lại được. Muốn chơi lại từ đầu: bấm “Xóa save, chơi lại từ đầu” ở cuối màn hình, app cũng sao lưu trước rồi mới xóa.
 
 [Lọc texture]
 Là gì: Cách phóng hình game cho vừa màn hình điện thoại. Không đổi chất lượng ảnh bề mặt (texture) trong game. Bộ dựng hình EGL chỉ có Bilinear và Điểm gần nhất.

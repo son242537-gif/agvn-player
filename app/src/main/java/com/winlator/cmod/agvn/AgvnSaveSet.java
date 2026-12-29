@@ -126,6 +126,11 @@ final class AgvnSaveSet {
     boolean anyIn(File root) {
         for (File f : files.keySet())
             if (!AgvnSaveNoise.file(f.getName()) && (root == null || AgvnProfileValidator.isInside(f, root))) return true;
+        return values();
+    }
+
+    /** True when it has PlayerPrefs that are saves. */
+    boolean values() {
         for (String line : prefs) if (!AgvnSaveNoise.value(line)) return true;
         return false;
     }

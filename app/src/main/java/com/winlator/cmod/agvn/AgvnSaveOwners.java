@@ -27,8 +27,9 @@ public final class AgvnSaveOwners {
     /** A game of the library, as far as the folders of its saves go. */
     static final class Game {
         private final Set<String> titles, programs;
-        private final File exe, dir;
-        private final String engine;
+        private final File exe;
+        final File dir;
+        final String engine;
         private String place;
 
         Game(String title, File exe, File dir, String engine) {

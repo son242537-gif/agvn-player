@@ -15,9 +15,9 @@
     <string name="agvn_nc_luu_restore_kept">\n\nSave vừa bị thay đã được giữ lại, nằm đầu danh sách các bản sao lưu.</string>
     <string name="agvn_nc_luu_restore_none">Bản sao lưu này không có save nào của game, nên app không thay gì.</string>
     <string name="agvn_nc_luu_same">Save trong đó giống hệt save đang có, nên app không thay gì.</string>
-    <string name="agvn_nc_luu_undo_title">Lấy lại save đã thay?</string>
-    <string name="agvn_nc_luu_undo_ask">Save đã thay, lưu lần cuối: %1$s\nSave đang có: %2$s\n\nSave trong game sẽ trở về như lúc đó. App giữ lại save đang có trước khi thay, nên bạn vẫn đổi lại được.</string>
-    <string name="agvn_nc_luu_undo_older">\n\nChú ý: save đang có mới hơn save đã thay.</string>
+    <string name="agvn_nc_luu_undo_title">Lấy lại save trước đó?</string>
+    <string name="agvn_nc_luu_undo_ask">Save trước đó, lưu lần cuối: %1$s\nSave đang có: %2$s\n\nSave trong game sẽ trở về như lúc đó. App giữ lại save đang có trước khi thay, nên bạn vẫn đổi lại được.</string>
+    <string name="agvn_nc_luu_undo_older">\n\nChú ý: save đang có mới hơn save trước đó.</string>
     <string name="agvn_nc_luu_undo_yes">Lấy lại</string>
     <string name="agvn_nc_luu_unchanged">\n\nSave đang có vẫn giữ nguyên. Nếu máy hết chỗ trống, hãy xóa bớt dữ liệu rồi thử lại.</string>
     <string name="agvn_nc_luu_import_zip">\n\nNếu bạn có file .zip do \"Sao lưu ngay\" hoặc \"Xuất save\" tạo ra thì chọn được ngay.</string>
@@ -43,4 +43,14 @@
     <string name="agvn_nc_luu_other_phone">Muốn chơi tiếp trên máy khác: chép file .zip mới nhất trong thư mục này sang máy đó, rồi bấm \"Nhập save\" ở đó.</string>
     <string name="agvn_nc_luu_places">Nơi game lưu save</string>
     <string name="agvn_nc_luu_open">Mở</string>
+    <string name="agvn_nc_luu_kind_reset">Giữ lại trước khi xóa save</string>
+    <string name="agvn_nc_luu_reset">Xóa save, chơi lại từ đầu</string>
+    <string name="agvn_nc_luu_reset_title">Xóa save, chơi lại từ đầu?</string>
+    <string name="agvn_nc_luu_reset_ask">%1$s\n\nMọi save của game sẽ bị xóa. Cài đặt trong game và những gì đã mở khóa cũng có thể trở về ban đầu.\n\nApp sao lưu save trước rồi mới xóa, nên bạn vẫn lấy lại được bằng nút \"Khôi phục\".</string>
+    <string name="agvn_nc_luu_reset_shared">Chú ý: mục này trong thư viện dùng chung save, nên cũng sẽ chơi lại từ đầu: %1$s</string>
+    <string name="agvn_nc_luu_reset_left">App không chắc save ở đây là của game này nên để nguyên:\n%1$s</string>
+    <string name="agvn_nc_luu_reset_prefs">Chú ý: game này có thể cất một phần tiến độ ở chỗ app không tìm được, nên phần đó không bị xóa.</string>
+    <string name="agvn_nc_luu_reset_running">Đang có game chạy. Hãy thoát game rồi thử lại.</string>
+    <string name="agvn_nc_luu_reset_yes">Xóa save</string>
+    <string name="agvn_nc_luu_reset_done">Đã xóa save. Mở game là chơi lại từ đầu.\n\nMuốn lấy lại save cũ, bấm \"Khôi phục\" ở bản \"Giữ lại trước khi xóa save\".</string>
 </resources>

@@ -84,10 +84,16 @@ public final class AgvnSaveBackups {
         return last > (kept.getName().contains("_truoc-khi-chuyen_") ? saved + 2_000 : kept.lastModified() + 60_000);
     }
 
-    /** Deletes the oldest saves that were kept as others took their place; there was no end to them. */
+    /**
+     * Deletes the oldest saves that were kept as others took their place; there was no end to them. Not those the player
+     * deleted ({@link AgvnSaveReset}): nothing took their place, and there may be no other copy of that playthrough.
+     */
     static void tidy(File dir) {
         int count = 0;
-        for (File zip : list(dir)) if (kept(zip.getName()) && ++count > KEPT_STAY && age(zip) > WEEK_MS) zip.delete();
+        for (File zip : list(dir)) {
+            if (!kept(zip.getName()) || kind(zip.getName()).equals("truoc-khi-xoa")) continue;
+            if (++count > KEPT_STAY && age(zip) > WEEK_MS) zip.delete();
+        }
     }
 
     /** Deletes the oldest of the copies the app made by itself, and what it had not written to the end when it was closed. */

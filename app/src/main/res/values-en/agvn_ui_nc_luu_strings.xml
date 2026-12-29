@@ -14,9 +14,9 @@
     <string name="agvn_nc_luu_restore_kept">\n\nThe saves it replaced were kept: they are first in the list of backups.</string>
     <string name="agvn_nc_luu_restore_none">This backup has no saves of this game, so nothing was changed.</string>
     <string name="agvn_nc_luu_same">The saves in it are exactly the ones you have now, so nothing was changed.</string>
-    <string name="agvn_nc_luu_undo_title">Get the replaced saves back?</string>
-    <string name="agvn_nc_luu_undo_ask">Replaced saves, last saved: %1$s\nCurrent saves: %2$s\n\nThe game\'s saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.</string>
-    <string name="agvn_nc_luu_undo_older">\n\nNote: the current saves are newer than the replaced ones.</string>
+    <string name="agvn_nc_luu_undo_title">Get the earlier saves back?</string>
+    <string name="agvn_nc_luu_undo_ask">Earlier saves, last saved: %1$s\nCurrent saves: %2$s\n\nThe game\'s saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.</string>
+    <string name="agvn_nc_luu_undo_older">\n\nNote: the current saves are newer than the earlier ones.</string>
     <string name="agvn_nc_luu_undo_yes">Get back</string>
     <string name="agvn_nc_luu_unchanged">\n\nThe current saves are unchanged. If the phone is full, free up some space and try again.</string>
     <string name="agvn_nc_luu_import_zip">\n\nIf you have a .zip made by \"Back up now\" or \"Export saves\", you can pick it right away.</string>
@@ -42,4 +42,14 @@
     <string name="agvn_nc_luu_other_phone">To go on playing on another phone: copy the newest .zip in this folder to that phone, then tap \"Import saves\" there.</string>
     <string name="agvn_nc_luu_places">Where the game keeps its saves</string>
     <string name="agvn_nc_luu_open">Open</string>
+    <string name="agvn_nc_luu_kind_reset">Kept before the saves were deleted</string>
+    <string name="agvn_nc_luu_reset">Delete saves and start over</string>
+    <string name="agvn_nc_luu_reset_title">Delete saves and start over?</string>
+    <string name="agvn_nc_luu_reset_ask">%1$s\n\nAll saves of the game will be deleted. The game\'s own settings and what you unlocked may also be reset.\n\nThe app backs the saves up first, then deletes them, so you can still get them back with \"Restore\".</string>
+    <string name="agvn_nc_luu_reset_shared">Note: this library entry uses the same saves, so it will start over too: %1$s</string>
+    <string name="agvn_nc_luu_reset_left">The app is not sure that the saves here belong to this game, so it leaves them:\n%1$s</string>
+    <string name="agvn_nc_luu_reset_prefs">Note: this game may keep part of its progress where the app cannot find it, so that part is not deleted.</string>
+    <string name="agvn_nc_luu_reset_running">A game is running. Quit it, then try again.</string>
+    <string name="agvn_nc_luu_reset_yes">Delete saves</string>
+    <string name="agvn_nc_luu_reset_done">The saves are deleted. Open the game to start over.\n\nTo get them back, tap \"Restore\" beside \"Kept before the saves were deleted\".</string>
 </resources>

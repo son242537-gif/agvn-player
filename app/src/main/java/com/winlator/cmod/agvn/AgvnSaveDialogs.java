@@ -224,7 +224,7 @@ public final class AgvnSaveDialogs {
                 && prefsKey(shortcut) == null;
     }
 
-    private static File userReg(Shortcut shortcut) {
+    static File userReg(Shortcut shortcut) {
         return new File(shortcut.container.getRootDir(), ".wine/user.reg");
     }
 

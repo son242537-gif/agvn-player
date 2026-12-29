@@ -154,16 +154,18 @@ public class AgvnSaveSetTest {
             assertTrue(kept.setLastModified(now - age * day + 60_000));
             if (age <= 7) stay.add(kept.getName());
         }
-        File own = new File(saves, "Toeha_save_20250101-120000.zip");
-        put(saves, own.getName());
-        assertTrue(own.setLastModified(now - 400 * day));
-        stay.add(own.getName()); // the player's own never goes
+        for (String kind : new String[]{"save", "truoc-khi-xoa"}) { // the player's own never go, nor saves the player deleted
+            File own = new File(saves, "Toeha_" + kind + "_20250101-120000.zip");
+            put(saves, own.getName());
+            assertTrue(own.setLastModified(now - 400 * day));
+            stay.add(own.getName());
+        }
         AgvnSaveBackups.tidy(saves);
         assertEquals(new TreeSet<>(stay), new TreeSet<>(Arrays.asList(saves.list())));
 
         for (File f : saves.listFiles()) assertTrue(f.setLastModified(now - 300 * day - (f.getName().contains("nhap") ? f.getName().hashCode() % 1000 : 0)));
         AgvnSaveBackups.tidy(saves);
-        assertEquals("a year later: five of them and the player's own", 6, saves.list().length);
+        assertEquals("a year later: five of them and the player's two", 7, saves.list().length);
         assertNull(new File(tmp.getRoot(), "none").listFiles());
         AgvnSaveBackups.tidy(new File(tmp.getRoot(), "none"));
     }

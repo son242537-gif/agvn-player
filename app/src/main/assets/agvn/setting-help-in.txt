@@ -339,7 +339,7 @@ Chỉnh thế nào: Sebaiknya biarkan auto (default). Jika game error seperti di
 [Save của game]
 Là gì: Menampilkan save (progres) game ini dan cadangannya menurut tanggal dan jam. Cadangan disimpan di folder AGVN-Player/Saves.
 Vì sao chỉnh: Gunakan saat save rusak atau tidak sengaja tertimpa, untuk kembali ke yang lebih lama. Cadangkan juga sebelum menghapus game, memasang ulang aplikasi, atau mengganti lingkungan.
-Chỉnh thế nào: Ketuk “Buka”. Ketuk “Cadangkan sekarang” untuk menambah satu cadangan. Ketuk “Pulihkan” di samping cadangan yang Anda mau: aplikasi bertanya dulu dan menyimpan save yang sekarang, jadi masih bisa ditukar lagi.
+Chỉnh thế nào: Ketuk “Buka”. Ketuk “Cadangkan sekarang” untuk menambah satu cadangan. Ketuk “Pulihkan” di samping cadangan yang Anda mau: aplikasi bertanya dulu dan menyimpan save yang sekarang, jadi masih bisa ditukar lagi. Untuk main dari awal, ketuk “Hapus save, main dari awal” di bagian bawah: aplikasi juga mencadangkan dulu.
 
 [Lọc texture]
 Là gì: Cara memperbesar gambar game agar pas di layar ponsel. Tidak mengubah kualitas gambar permukaan (texture) di dalam game. Perender EGL hanya punya Bilinear dan Titik terdekat.

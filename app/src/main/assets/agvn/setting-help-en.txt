@@ -340,7 +340,7 @@ Chỉnh thế nào: Keep auto (default). If the game has the problems above, try
 [Save của game]
 Là gì: Shows this game's saves (your progress) and its backups by date and time. Backups are kept in the AGVN-Player/Saves folder.
 Vì sao chỉnh: Use it when a save is broken or was overwritten by mistake, to go back to an older one. Also back up before you delete the game, reinstall the app or change environments.
-Chỉnh thế nào: Tap “Open”. Tap “Back up now” to keep one more backup. Tap “Restore” beside the one you want: the app asks first and keeps your current saves, so you can still switch back.
+Chỉnh thế nào: Tap “Open”. Tap “Back up now” to keep one more backup. Tap “Restore” beside the one you want: the app asks first and keeps your current saves, so you can still switch back. To play from the beginning, tap “Delete saves and start over” at the bottom: the app backs up first here too.
 
 [Lọc texture]
 Là gì: How the game picture is scaled to fit your phone screen. It doesn't change texture quality inside the game. The EGL renderer only has Bilinear and Nearest neighbor.

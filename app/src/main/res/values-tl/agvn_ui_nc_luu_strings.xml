@@ -14,9 +14,9 @@
     <string name="agvn_nc_luu_restore_kept">\n\nItinabi ang napalitang save: nasa unahan ito ng listahan ng mga back up.</string>
     <string name="agvn_nc_luu_restore_none">Walang save ng game na ito sa back up, kaya walang binago.</string>
     <string name="agvn_nc_luu_same">Kaparehong-kapareho ng kasalukuyang save ang nasa loob nito, kaya walang binago.</string>
-    <string name="agvn_nc_luu_undo_title">Bawiin ang napalitang save?</string>
-    <string name="agvn_nc_luu_undo_ask">Napalitang save, huling na-save: %1$s\nKasalukuyang save: %2$s\n\nBabalik ang save ng game sa dati nito noon. Itatabi muna ng app ang kasalukuyang save bago ito palitan, kaya maibabalik mo pa rin ito.</string>
-    <string name="agvn_nc_luu_undo_older">\n\nPaalala: mas bago ang kasalukuyang save kaysa sa napalitang save.</string>
+    <string name="agvn_nc_luu_undo_title">Bawiin ang dating save?</string>
+    <string name="agvn_nc_luu_undo_ask">Dating save, huling na-save: %1$s\nKasalukuyang save: %2$s\n\nBabalik ang save ng game sa dati nito noon. Itatabi muna ng app ang kasalukuyang save bago ito palitan, kaya maibabalik mo pa rin ito.</string>
+    <string name="agvn_nc_luu_undo_older">\n\nPaalala: mas bago ang kasalukuyang save kaysa sa dating save.</string>
     <string name="agvn_nc_luu_undo_yes">Bawiin</string>
     <string name="agvn_nc_luu_unchanged">\n\nWalang nagbago sa kasalukuyang save. Kung puno na ang storage ng phone, magbakante ng espasyo at subukan ulit.</string>
     <string name="agvn_nc_luu_import_zip">\n\nKung may .zip file ka mula sa \"I-back up ngayon\" o \"I-export ang save\", puwede mo na itong piliin.</string>
@@ -42,4 +42,14 @@
     <string name="agvn_nc_luu_other_phone">Para ituloy ang laro sa ibang phone: kopyahin ang pinakabagong .zip sa folder na ito papunta sa phone na iyon, saka pindutin doon ang \"I-import ang save\".</string>
     <string name="agvn_nc_luu_places">Kung saan nagse-save ang game</string>
     <string name="agvn_nc_luu_open">Buksan</string>
+    <string name="agvn_nc_luu_kind_reset">Itinabi bago burahin ang save</string>
+    <string name="agvn_nc_luu_reset">Burahin ang save, magsimula ulit</string>
+    <string name="agvn_nc_luu_reset_title">Burahin ang save at magsimula ulit?</string>
+    <string name="agvn_nc_luu_reset_ask">%1$s\n\nBuburahin ang lahat ng save ng game. Puwede ring bumalik sa simula ang settings sa loob ng game at ang mga na-unlock mo.\n\nIba-back up muna ng app ang mga save bago burahin, kaya makukuha mo pa rin ang mga ito gamit ang \"Ibalik\".</string>
+    <string name="agvn_nc_luu_reset_shared">Paalala: pareho ang save na gamit nito sa library, kaya magsisimula rin ito ulit: %1$s</string>
+    <string name="agvn_nc_luu_reset_left">Hindi sigurado ang app kung sa game na ito ang mga save dito, kaya hindi gagalawin:\n%1$s</string>
+    <string name="agvn_nc_luu_reset_prefs">Paalala: maaaring nasa lugar na hindi mahanap ng app ang ilang progress ng game, kaya hindi mabubura ang bahaging iyon.</string>
+    <string name="agvn_nc_luu_reset_running">May tumatakbong game. Lumabas muna sa game, saka subukan ulit.</string>
+    <string name="agvn_nc_luu_reset_yes">Burahin</string>
+    <string name="agvn_nc_luu_reset_done">Nabura na ang mga save. Buksan ang game para magsimula ulit.\n\nPara makuha ulit ang mga ito, pindutin ang \"Ibalik\" sa tabi ng \"Itinabi bago burahin ang save\".</string>
 </resources>

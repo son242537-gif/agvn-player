@@ -14,9 +14,9 @@
     <string name="agvn_nc_luu_restore_kept">\n\n被替换的存档已保留，在备份列表的最上面。</string>
     <string name="agvn_nc_luu_restore_none">这个备份里没有本游戏的存档，所以没有做任何更改。</string>
     <string name="agvn_nc_luu_same">里面的存档与当前存档完全相同，所以没有做任何更改。</string>
-    <string name="agvn_nc_luu_undo_title">取回被替换的存档？</string>
-    <string name="agvn_nc_luu_undo_ask">被替换的存档，最后保存于：%1$s\n当前存档：%2$s\n\n游戏存档将回到当时的状态。应用会先保留当前存档再替换，之后仍可以换回来。</string>
-    <string name="agvn_nc_luu_undo_older">\n\n注意：当前存档比被替换的存档更新。</string>
+    <string name="agvn_nc_luu_undo_title">取回之前的存档？</string>
+    <string name="agvn_nc_luu_undo_ask">之前的存档，最后保存于：%1$s\n当前存档：%2$s\n\n游戏存档将回到当时的状态。应用会先保留当前存档再替换，之后仍可以换回来。</string>
+    <string name="agvn_nc_luu_undo_older">\n\n注意：当前存档比之前的存档更新。</string>
     <string name="agvn_nc_luu_undo_yes">取回</string>
     <string name="agvn_nc_luu_unchanged">\n\n当前存档没有变化。如果手机空间不足，请清理后重试。</string>
     <string name="agvn_nc_luu_import_zip">\n\n如果有“立即备份”或“导出存档”生成的 .zip 文件，可以直接选择。</string>
@@ -42,4 +42,14 @@
     <string name="agvn_nc_luu_other_phone">要在另一台手机上接着玩：把这个文件夹里最新的 .zip 文件复制到那台手机，再在那里点“导入存档”。</string>
     <string name="agvn_nc_luu_places">游戏的存档位置</string>
     <string name="agvn_nc_luu_open">打开</string>
+    <string name="agvn_nc_luu_kind_reset">删除存档前保留</string>
+    <string name="agvn_nc_luu_reset">删除存档，从头开始</string>
+    <string name="agvn_nc_luu_reset_title">删除存档，从头开始？</string>
+    <string name="agvn_nc_luu_reset_ask">%1$s\n\n游戏的所有存档都会被删除。游戏内的设置和已解锁的内容也可能恢复到最初状态。\n\n应用会先备份存档再删除，之后仍可以用“恢复”取回。</string>
+    <string name="agvn_nc_luu_reset_shared">注意：游戏库里的这一项共用同一份存档，也会从头开始：%1$s</string>
+    <string name="agvn_nc_luu_reset_left">应用不确定这里的存档是否属于这个游戏，所以保持不动：\n%1$s</string>
+    <string name="agvn_nc_luu_reset_prefs">注意：这个游戏可能把一部分进度放在应用找不到的地方，那部分不会被删除。</string>
+    <string name="agvn_nc_luu_reset_running">有游戏正在运行。请退出游戏后再试。</string>
+    <string name="agvn_nc_luu_reset_yes">删除存档</string>
+    <string name="agvn_nc_luu_reset_done">存档已删除。打开游戏即可从头开始。\n\n想取回原来的存档，请在“删除存档前保留”那一份旁边点“恢复”。</string>
 </resources>

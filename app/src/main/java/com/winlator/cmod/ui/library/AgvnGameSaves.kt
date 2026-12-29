@@ -41,6 +41,7 @@ import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnPickSaves
 import com.winlator.cmod.agvn.AgvnSaveDialogs
 import com.winlator.cmod.agvn.AgvnSaveKeeper
+import com.winlator.cmod.agvn.AgvnSaveReset
 import com.winlator.cmod.agvn.AgvnSaveRestore
 import com.winlator.cmod.agvn.AgvnSaveScreen
 import com.winlator.cmod.container.Shortcut
@@ -120,6 +121,13 @@ internal fun AgvnGameSaves(shortcut: Shortcut, onClose: () -> Unit) {
                 Part(R.string.agvn_ui_library_backup_folder, now.folder)
                 if (now.reachable) Small(stringResource(R.string.agvn_nc_luu_other_phone))
                 if (now.places.isNotEmpty()) Part(R.string.agvn_nc_luu_places, now.places)
+                if (now.reachable) TextButton(
+                    onClick = {
+                        busy = true
+                        AgvnSaveReset.ask(activity, shortcut, done)
+                    },
+                    enabled = !busy
+                ) { Text(stringResource(R.string.agvn_nc_luu_reset), color = MaterialTheme.colorScheme.error) }
             }
         }
     }

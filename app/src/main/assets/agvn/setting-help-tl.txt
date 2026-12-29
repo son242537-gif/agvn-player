@@ -339,7 +339,7 @@ Chỉnh thế nào: Hayaan sa auto (default). Kung may error na gaya ng nasa ita
 [Save của game]
 Là gì: Dito makikita ang save (progress) ng game na ito at ang mga backup nito ayon sa petsa at oras. Nasa folder na AGVN-Player/Saves ang mga backup.
 Vì sao chỉnh: Gamitin kapag nasira ang save o napatungan nang hindi sinasadya, para bumalik sa mas luma. Mag-back up din bago burahin ang game, i-install ulit ang app o palitan ang environment.
-Chỉnh thế nào: Pindutin ang “Buksan”. Pindutin ang “I-back up ngayon” para magtabi ng isa pa. Pindutin ang “Ibalik” sa tabi ng gusto mo: magtatanong muna ang app at itatabi ang kasalukuyang save, kaya maibabalik mo pa rin ito.
+Chỉnh thế nào: Pindutin ang “Buksan”. Pindutin ang “I-back up ngayon” para magtabi ng isa pa. Pindutin ang “Ibalik” sa tabi ng gusto mo: magtatanong muna ang app at itatabi ang kasalukuyang save, kaya maibabalik mo pa rin ito. Para maglaro mula sa simula, pindutin ang “Burahin ang save, magsimula ulit” sa ibaba: magba-back up din muna ang app.
 
 [Lọc texture]
 Là gì: Paano pinapalaki ang larawan ng game para magkasya sa screen ng phone. Hindi nito binabago ang kalidad ng texture sa game. Bilinear at Pinakamalapit na punto lang ang nasa EGL na Renderer ng display.
