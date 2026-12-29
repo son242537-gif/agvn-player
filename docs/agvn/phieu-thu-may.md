@@ -209,6 +209,22 @@ Nhờ hai, ba người chơi có máy Mali hoặc Adreno 6xx, 4-8 GB RAM: chơi 
    Rồi DXVK 1.10.3 với `compute`, sau đó `astc`: so RAM, FPS, thời gian nạp, chữ nhỏ, ảnh trong suốt; 30 phút mỗi kiểu
    không treo. `wine-cuoi.txt` có dòng `AGVN BCn: …`.
 
+**Làm nét hình trên máy tầm trung: đo trước, mặc định chưa đổi.** Máy mạnh mở game với bước làm nét SGSR bật sẵn, máy khác
+thì người chơi tự bật ở "Chỉnh đồ họa". Đo trên hai máy hạng Trung bình (một Snapdragon như 7s Gen 3 hay 870, một Mali), game
+Windows, "Bộ dựng hình" Vulkan, "Đồ họa" Trung bình, "Giới hạn FPS" tắt, máy nguội, HUD hiện FPS và GPU:
+
+1. Ba game: một game 3D làm GPU chạy trên 90%, một game 3D nhẹ, một visual novel nhiều chữ.
+2. Mỗi game đứng ở một cảnh 3 phút khi tắt "Làm nét hình", 3 phút khi bật, rồi đổi thứ tự và làm lại: ghi FPS và % GPU.
+3. Chụp cùng một cảnh lúc tắt và lúc bật: chữ có rõ hơn không, có viền trắng quanh chữ không.
+4. Chơi game nặng 20 phút mỗi kiểu: ghi nhiệt độ và FPS lúc cuối.
+
+| Ngày | Máy, GPU | Game | FPS tắt / bật | GPU % tắt / bật | Nhiệt tắt / bật | Chữ rõ hơn? |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+Cả hai máy mất dưới 3% FPS ở game nặng và chữ rõ hơn thật thì mới bật sẵn, chỉ cho game mới thêm, ở mức Trung bình
+(`AgvnSharpScreen.startMode`). Mất từ 3% trở lên ở một máy thì giữ như bây giờ.
+
 ## 16. Chế độ máy bay, trước mỗi bản
 
 Trang tải ghi "Chơi không cần mạng", nên bản nào cũng phải thử lại điều đó. Cần mỗi cách chạy một game đã chơi được: Windows,
