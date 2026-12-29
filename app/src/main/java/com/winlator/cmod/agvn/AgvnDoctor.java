@@ -107,6 +107,7 @@ public final class AgvnDoctor {
                     + "bấm " + ev.frozenPresses + " lần mà hình không đổi): không tính là lần chạy tốt");
             if (ev.movieEnd()) AgvnSessionLog.event("Game tắt " + ev.movieEndMs / 1000.0
                     + " giây sau khi Wine bắt đầu mở phim: không tính là lần chạy tốt");
+            if (AgvnDirectRun.done(s.file, ev)) return; // an installer or a tool opened in the file manager, its work done
             diagnose(ctx, s, ev, ranWith, true);
         } catch (RuntimeException e) {
             Log.w(TAG, "doctor: game end not read", e);

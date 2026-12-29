@@ -39,6 +39,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.winlator.cmod.agvn.AgvnDirectRun;
 import com.winlator.cmod.agvn.AgvnDriveZ;
 import com.winlator.cmod.agvn.AgvnFilePaste;
 import com.winlator.cmod.agvn.AgvnImportDialog;
@@ -52,7 +53,6 @@ import com.winlator.cmod.ui.theme.WinlatorLegacyTheme;
 import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.text.SimpleDateFormat;
@@ -808,25 +808,15 @@ public class FileManagerFragment extends Fragment {
                 return;
             }
 
-            File tempShortcut = new File(requireContext().getCacheDir(), "temp_run.desktop");
-            String winePrefix = getContainerWineHome(container) + "/.wine";
-
-            try (PrintWriter writer = new PrintWriter(new FileWriter(tempShortcut))) {
-                writer.println("[Desktop Entry]");
-                writer.println("Name=" + file.getName());
-                writer.println("Exec=env WINEPREFIX=\"" + winePrefix + "\" wine \"" + file.getAbsolutePath() + "\"");
-                writer.println("Type=Application");
-                writer.println("container_id:" + container.id);
-                // AGVN: touch = mouse click at the touched spot by default (see docs/agvn/device-findings.md)
-                writer.println();
-                writer.println("[Extra Data]");
-                writer.println("simTouchScreen=1");
-            }
+            // AGVN: a card named after the file, which the app then calls the program by
+            File card = AgvnDirectRun.card(requireContext().getCacheDir(), file, container.id,
+                    getContainerWineHome(container) + "/.wine");
 
             Intent intent = new Intent();
             intent.setClassName(requireContext().getPackageName(), "com.winlator.cmod.XServerDisplayActivity");
             intent.putExtra("container_id", container.id);
-            intent.putExtra("shortcut_path", tempShortcut.getAbsolutePath());
+            intent.putExtra("shortcut_path", card.getAbsolutePath());
+            intent.putExtra("shortcut_name", file.getName());
             startActivity(intent);
         } catch (Exception e) {
             Toast.makeText(getContext(), getString(R.string.agvn_ui_app_fm_run_error, e.getMessage()), Toast.LENGTH_LONG).show();
@@ -1022,8 +1012,6 @@ public class FileManagerFragment extends Fragment {
 
     private void updateProgress(long current, long total) {
         int percent = total > 0 ? (int) ((current * 100) / total) : 0;
-        final Activity activity = requireActivity();
-        final FragmentManager screens = getParentFragmentManager();
         final String status = formatSize(current) + " / " + formatSize(total);
         new Handler(Looper.getMainLooper()).post(() -> {
             if (progressBar != null) progressBar.setProgress(percent);
@@ -1034,6 +1022,8 @@ public class FileManagerFragment extends Fragment {
 
     private void renameFile(File file) {
         if (refusedInDriveZ(file)) return;
+        final Activity activity = requireActivity();
+        final FragmentManager screens = getParentFragmentManager();
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
         builder.setTitle(R.string.agvn_ui_app_rename);
         final EditText input = new EditText(getContext());
