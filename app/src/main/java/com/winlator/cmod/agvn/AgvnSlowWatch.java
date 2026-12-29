@@ -63,6 +63,7 @@ public final class AgvnSlowWatch {
     private ScheduledExecutorService poller;
     private volatile long lastMs;
     private volatile boolean asked;
+    private static volatile double minuteFps = -1;
 
     /** {@code exitGame}: closes the game, for "Mở lại game ngay" after a fix. */
     public AgvnSlowWatch(XServerDisplayActivity activity, Shortcut shortcut, Runnable exitGame) {
@@ -75,6 +76,7 @@ public final class AgvnSlowWatch {
         if (poller != null || shortcut == null) return;
         AgvnSessionTrack.takeFrames(); // frames drawn while paused are not this minute's
         samples.clear();
+        minuteFps = -1;
         lastMs = SystemClock.uptimeMillis();
         poller = Executors.newSingleThreadScheduledExecutor();
         poller.scheduleWithFixedDelay(this::poll, POLL_S, POLL_S, TimeUnit.SECONDS);
@@ -114,6 +116,7 @@ public final class AgvnSlowWatch {
                 while (samples.size() > WINDOW) samples.removeFirst();
                 window = new ArrayList<>(samples);
             }
+            minuteFps = median(window, 'f');
             if (!asked && AgvnWineTail.get().tilerOoms() >= AgvnEvidence.TILER_OOM_MANY) {
                 asked = true; // a GPU short of tiler memory stalls the game: asked at once, RAM saved from next start
                 AgvnSessionLog.event(TILER_EVENT + AgvnWineTail.get().tilerOoms() + " lần");
@@ -171,6 +174,11 @@ public final class AgvnSlowWatch {
             if (kept >= window.size() - 3) return true;
         }
         return false;
+    }
+
+    /** The running game's frame rate over its last minute (median), -1 when not known ({@link AgvnHeatFps}). */
+    static double minuteFps() {
+        return minuteFps;
     }
 
     /** Median FPS ('f'), GPU ('g') or CPU ('c') of the known values; -1 when none is known. */

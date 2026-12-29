@@ -297,8 +297,10 @@ dependencies {
     implementation 'androidx.preference:preference:1.2.1'
     implementation 'com.google.android.material:material:1.4.0'
     implementation 'com.github.luben:zstd-jni:1.5.2-3@aar'
-    implementation 'org.tukaani:xz:1.7'
-    implementation 'org.apache.commons:commons-compress:1.20'
+    // AGVN: these two go together. 1.21 and 1.26 mended what a made-up archive did to 1.20 (it read on without end);
+    // 1.28 needs xz 1.10, and would write .zst only with a newer zstd-jni (see TarCompressorUtils)
+    implementation 'org.tukaani:xz:1.10'
+    implementation 'org.apache.commons:commons-compress:1.28.0'
     // AGVN: "Thêm từ tệp nén" reads password-protected and split ZIPs with it (Apache-2.0); 7z is read by commons-compress
     implementation 'net.lingala.zip4j:zip4j:2.11.5'
     implementation 'androidx.activity:activity-ktx:1.4.0'
@@ -319,6 +321,8 @@ dependencies {
 apply from: "agvn-renpy.gradle"
 // AGVN: Ren'Py 7 runner for Ren'Py 6 and 7 games (librenpython7.so and its engine zip), see agvn-renpy7.gradle
 apply from: "agvn-renpy7.gradle"
+// AGVN: Ren'Py 8.6.2, a part the app downloads for games of a later Ren'Py, once it is published: agvn-renpy86.gradle
+apply from: "agvn-renpy86.gradle"
 // AGVN: RPG Maker XP/VX/VX Ace runner (libmkxp-z.so is checked, SDL's Java classes are generated), see agvn-rgss.gradle
 apply from: "agvn-rgss.gradle"
 // AGVN: RPG Maker 2000/2003 runner (libeasyrpg.so is checked; it shares SDL's Java classes), see agvn-easyrpg.gradle

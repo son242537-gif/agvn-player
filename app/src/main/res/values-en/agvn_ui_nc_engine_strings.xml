@@ -14,6 +14,17 @@
     <string name="agvn_nc_light_fail_logs">If it still doesn\'t work, tap \"Send logs to AGVN\" to get help.</string>
     <string name="agvn_nc_light_fail_raw">The game\'s own error: %1$s</string>
     <string name="agvn_nc_renpy_newer">The game was made with a newer tool version that Lite Run doesn\'t support yet, so the app runs it with Windows.</string>
+    <string name="agvn_nc_renpy_part_later">The app runs this game with Windows. To download the part Lite Run needs: Library → hold the game → \"Run mode\".</string>
+    <string name="agvn_nc_films_skipped">This game has movies in it. Lite Run can\'t play movies yet, so it skips them. The rest of the game still plays.</string>
+    <string name="agvn_nc_films_windows">With Windows the movies may play, but it is heavier and makes the phone hotter.\n\nTo change it later: Library → hold the game → \"Run mode\".</string>
+    <string name="agvn_nc_films_light">Lite Run</string>
+    <string name="agvn_nc_godot_no_data">The app can\'t read the game\'s data file.</string>
+    <string name="agvn_nc_godot_older">The game was made with an old tool version that Lite Run doesn\'t support.</string>
+    <string name="agvn_nc_godot_locked">The game\'s data is locked, and only its Windows version can open it.</string>
+    <string name="agvn_nc_godot_scripts">The game\'s code is saved in a form that Lite Run can\'t read yet.</string>
+    <string name="agvn_nc_godot_animations">The game\'s animations were made with a tool version that Lite Run can\'t read yet.</string>
+    <string name="agvn_nc_godot_language">The game is written in a programming language that Lite Run doesn\'t support yet.</string>
+    <string name="agvn_nc_godot_on_windows">The app runs this game with Windows. %1$s</string>
     <string name="agvn_nc_black_light_detail">The game has run for %1$d seconds without showing anything. This game can use Lite Run, which doesn\'t need Windows. You can undo this in \"Auto Fix\" if it doesn\'t help.</string>
     <string name="agvn_nc_reading_title">Text and voice</string>
     <string name="agvn_nc_reading_hint">Changes show in the game right away.</string>
@@ -33,6 +44,14 @@
     <string name="agvn_nc_reading_reset">Put the text back as it was</string>
     <string name="agvn_nc_reading_own_screen">Other settings (in English)</string>
     <string name="agvn_nc_reading_busy">The game is busy. Wait a moment, then try again.</string>
+    <string name="agvn_nc_frame_preview">Resolution: %1$s (large enough to show the whole game)</string>
+    <string name="agvn_nc_frame_detail">The game is %1$s, larger than the %2$s screen, so part of it is cut off. From the next start, the app gives it a %3$s screen that shows all of it.\nTo change it later: Library → hold the game → \"Configure\" → \"Video\" → \"Resolution\".</string>
+    <string name="agvn_nc_scaling_title">How the picture is enlarged</string>
+    <string name="agvn_nc_scaling_soft">Soft (default)\nLight on the phone, a little blurry.</string>
+    <string name="agvn_nc_scaling_sharp">Sharp\nClearer than Soft, a little heavier on the phone.</string>
+    <string name="agvn_nc_scaling_sharper">Sharper\nA little clearer still, heavier on the phone. If the game slows down, go back to Soft.</string>
+    <string name="agvn_nc_scaling_outlines">Smooth outlines\nFor pixel art: clean lines without jagged edges. Heavier on the phone.</string>
+    <string name="agvn_nc_scaling_squares">Squares\nShows every pixel of the original picture. Light on the phone.</string>
     <string name="agvn_nc_easyrpg_settings">Game settings (in English)</string>
     <string name="agvn_nc_easyrpg_settings_hint">To keep your changes, choose &lt;Save Settings&gt; before closing.</string>
 </resources>

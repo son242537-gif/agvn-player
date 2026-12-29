@@ -31,6 +31,11 @@ import com.winlator.cmod.core.EnvVars;
  * <p>A start in which Wine writes nothing at all, as on those phones, is no longer waited out: {@link AgvnSilentStart}
  * has the game started again without the library after half a minute, at the first such start ({@link #hung}). Two
  * starts in a row that only do not come up still bring the trial, as before.
+ *
+ * <p>29/12/2026: a start comes up once Wine draws, be it its desktop, or with the game's first frame. Before, the game
+ * had to draw steadily or answer a tap, so a still title screen left twice without one turned the library off for the
+ * whole phone, for good (POCO F8 Pro).
+ * {@link #LIB} was raised for it: such a phone gives the library one more start.
  */
 public final class AgvnSafeStart {
     /** "1" from a launch until the game shows frames: still there at the next launch, that start did not come up. */
@@ -46,9 +51,9 @@ public final class AgvnSafeStart {
     static final int MISSES = 2;
     /** App preference, true once a trial came up on this phone: every game starts without the library. */
     public static final String PREF_PHONE = "agvn_fastdir_off_phone";
-    /** The library as it is built now; raised when it changes in a way that earns another start on those phones. */
-    static final int LIB = 2;
-    /** App preference: "" (not tried), "try:2" (this start is the new library's), "ok:2", "bad:2". */
+    /** Raised when the library, or how it is judged (3), changes in a way that earns another start on those phones. */
+    static final int LIB = 3;
+    /** App preference: "" (not tried), "try:3" (this start is the new library's), "ok:3", "bad:3". */
     public static final String PREF_RETEST = "agvn_fastdir_retest";
     private static volatile String note;
     /** This start is the new library's one start ({@link #retest}). */
@@ -192,7 +197,7 @@ public final class AgvnSafeStart {
         try {
             android.content.SharedPreferences prefs = context == null ? null
                     : androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
-            boolean retested = prefs != null && retesting; // not by the preference: a trial may start while it is "try:2"
+            boolean retested = prefs != null && retesting; // not by the preference: a trial may start while it is "try:3"
             boolean trial = !retested && trial(s.getExtra(EXTRA_STATE));
             // a trial that came up was against the library as it is now: it gets no second start here
             if (trial && prefs != null) {

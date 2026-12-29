@@ -60,7 +60,8 @@ public class AgvnStartupProgressTest {
         assertTrue("only with a picture of its own", source.contains("AgvnOwnWindow.seen() && !AgvnGamePause.isPaused()")
                 && source.contains("&& !AgvnBlackScreen.blank();"));
         assertTrue("Wine's desktop tells the safe start alone that Wine came up", source.contains(
-                "wineTicks = drawing(drew + desktop, shown - presented)") && source.contains("if (!wineUp && (up || wineTicks >= 2))"));
+                "wineTicks = drawing(drew + desktop, shown - presented)") && source.contains(
+                "if (!wineUp && (up || wineTicks >= 2 || showed(AgvnSessionTrack.firstFrameMs(), startMs)))"));
     }
 
     @Test

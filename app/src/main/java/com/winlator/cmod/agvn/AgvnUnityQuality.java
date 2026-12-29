@@ -23,6 +23,7 @@ final class AgvnUnityQuality {
     private static final String TAG = "AGVN";
     /** "UnityGraphicsQuality" plus "_h" and its djb2-xor hash, as Unity names PlayerPrefs registry values. */
     static final String VALUE = "UnityGraphicsQuality_h1669003810";
+    /** Set while the value is written ({@link #mark}). */
     static final String EXTRA_WRITTEN = "agvnUnityQuality";
     /** "1": the game keeps its own quality on every Đồ họa step ("Tự sửa lỗi": unity-quality-own). */
     static final String EXTRA_OWN = "agvnUnityOwnQuality";
@@ -63,17 +64,25 @@ final class AgvnUnityQuality {
     /** True when AGVN set the game's lowest quality (Đồ họa Thấp or Siêu nhẹ) and the game may take its own back. */
     static boolean forced(Shortcut shortcut) {
         return "UNITY".equals(shortcut.getExtra(AgvnGameImporter.EXTRA_ENGINE))
-                && "1".equals(shortcut.getExtra(EXTRA_WRITTEN)) && !own(shortcut);
+                && !shortcut.getExtra(EXTRA_WRITTEN).isEmpty() && !own(shortcut);
+    }
+
+    /**
+     * What a game's file remembers of the value: "2" for a name Wine writes with escapes, "1" for any other. An older app
+     * wrote "1" for both, but put the value where the game's own won: such a game gets it once more.
+     */
+    static String mark(String key) {
+        return AgvnRegText.key(key).equals(key.replace("\\", "\\\\")) ? "1" : "2";
     }
 
     static void apply(Shortcut shortcut, File userReg, boolean lowest) throws IOException {
-        boolean written = "1".equals(shortcut.getExtra(EXTRA_WRITTEN));
-        if (lowest == written || !userReg.isFile()) return;
-        File appInfo = findAppInfo(new File(shortcut.path.replace("\"", "")));
+        String written = shortcut.getExtra(EXTRA_WRITTEN);
+        if (!lowest && written.isEmpty() || !userReg.isFile()) return;
+        File appInfo = findAppInfo(AgvnGameVersions.exeOf(shortcut));
         String key = appInfo != null ? prefsKey(appInfo) : null;
-        if (key == null) return;
+        if (key == null || lowest && written.equals(mark(key))) return;
         set(userReg, key, lowest);
-        shortcut.putExtra(EXTRA_WRITTEN, lowest ? "1" : null);
+        shortcut.putExtra(EXTRA_WRITTEN, lowest ? mark(key) : null);
         shortcut.saveData();
         Log.i(TAG, "Unity quality " + (lowest ? "set to the lowest level" : "back to the game's own") + ": " + key);
     }

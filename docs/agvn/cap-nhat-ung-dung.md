@@ -125,7 +125,8 @@ Android không cài đè bản có mã thấp hơn, nên "quay về" nghĩa là 
   driver, DXVK, FEXCore hay Box64 của lần chạy tốt còn trong máy (xem `tu-sua-loi.md`, "App biết gì về từng game").
 - **Một máy muốn quay về ngay:** gỡ app rồi cài APK ở đường dẫn trên. Máy hỏi "Giữ lại … dữ liệu ứng dụng" thì đừng
   đánh dấu: còn dữ liệu của bản mới, cũng như khi không gỡ, Android từ chối cài bản mã thấp hơn. Vì vậy cài đặt, thư viện
-  và save nằm trong app sẽ mất, nên sao lưu save trước; thư mục game trên bộ nhớ máy vẫn còn, thêm lại là được.
+  và save nằm trong app sẽ mất, nên sao lưu trước (Cài đặt →
+  "Sao lưu cả thư viện"; bản chưa có nút đó thì sao lưu save từng game); thư mục game trên bộ nhớ máy vẫn còn, thêm lại là được.
 - **Mọi máy quay về, không ai phải gỡ app:**
   1. Phiên cloud tạo commit trên nhánh `agvn/backup-0.1.147`: chỉ tăng `AGVN_VERSION_CODE` lên cao hơn mọi bản đã
      đăng (cả bản thử, cả bản đã rút) và đặt `AGVN_VERSION_NAME` mới, kèm ghi chú phát hành. Nhánh này mang script và cách

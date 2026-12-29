@@ -25,6 +25,15 @@ public final class AgvnFitMath {
     private AgvnFitMath() {}
 
     /**
+     * True when no window is fitted by itself: the player has chosen (the game's extra agvnFit, {@code saved}), or there
+     * is no game ({@code null}). A container's desktop shows Wine's file manager, a small window next to the taskbar:
+     * drawn over the whole view it hid the taskbar and Start.
+     */
+    static boolean settled(String saved) {
+        return saved == null || !saved.isEmpty();
+    }
+
+    /**
      * True when a w x h window is another window than the one of size {@code refused} ("1280x720"): over a tenth off
      * either way. A fit refused for a maker's start menu says nothing about the game's window that follows it.
      */
@@ -33,6 +42,11 @@ public final class AgvnFitMath {
         if (wh.length != 2 || !wh[0].matches("\\d{1,5}") || !wh[1].matches("\\d{1,5}")) return false;
         int rw = Integer.parseInt(wh[0]), rh = Integer.parseInt(wh[1]);
         return Math.abs(w - rw) > Math.max(rw, w) * 0.1f || Math.abs(h - rh) > Math.max(rh, h) * 0.1f;
+    }
+
+    /** True when a w x h window is the one of size {@code refused}, within that tenth. */
+    static boolean sameWindow(String refused, float w, float h) {
+        return refused != null && refused.matches("\\d{1,5}x\\d{1,5}") && !otherWindow(refused, w, h);
     }
 
     /** {@link #SMALL}, {@link #OVERFLOW}, or null when a w x h window at x, y suits an sw x sh screen. */

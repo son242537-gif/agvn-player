@@ -117,6 +117,7 @@ public class InputControlsFragment extends Fragment {
             ControlsProfile importedProfile = manager.importProfile(
                     new JSONObject(FileUtils.readString(requireContext(), data.getData()))
             );
+            if (importedProfile == null) throw new JSONException("no key set in it"); // AGVN: the player is told
             if (importProfileCallback != null) importProfileCallback.call(importedProfile);
         }
         catch (Exception e) {
@@ -209,6 +210,12 @@ public class InputControlsFragment extends Fragment {
             @Override
             public void onExportProfile() {
                 exportCurrentProfile();
+            }
+
+            @Override
+            public void onSendProfile() { // AGVN
+                if (currentProfile == null) showNoProfileToast();
+                else com.winlator.cmod.agvn.AgvnKeySetMenu.send(requireActivity(), currentProfile.id);
             }
 
             @Override

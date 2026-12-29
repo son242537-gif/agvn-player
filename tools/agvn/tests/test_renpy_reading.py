@@ -11,7 +11,7 @@ import tempfile
 import types
 import unittest
 
-from renpy_stand_in import WithEngine, agvn_language, agvn_reading, engine
+from renpy_stand_in import Restart, WithEngine, agvn_language, agvn_reading, engine
 
 
 class Asked(WithEngine):
@@ -57,17 +57,122 @@ class Asked(WithEngine):
         self.assertFalse(os.path.exists(path))
 
 
-class Aloud(WithEngine):
-    def setUp(self):
-        WithEngine.setUp(self)
-        self.said = []
-        app = types.SimpleNamespace(speak=lambda text, code: self.said.append((text, code)),
-                                    stop=lambda: self.said.append("stop"))
+class WithApp(WithEngine):
+    def app(self, name, **methods):
+        """A class of the app, as jnius finds it."""
+
         jnius = types.ModuleType("jnius")
-        jnius.autoclass = {"com.winlator.cmod.agvn.AgvnRenpyVoice": app}.__getitem__
+        jnius.autoclass = {"com.winlator.cmod.agvn." + name: types.SimpleNamespace(**methods)}.__getitem__
         saved = sys.modules.get("jnius")
         sys.modules["jnius"] = jnius
         self.addCleanup(lambda: sys.modules.pop("jnius") if saved is None else sys.modules.update(jnius=saved))
+
+
+class Keys(WithApp):
+    """The app's "Lưu", "Tải" and "Tự chạy": Ren'Py's quick save, quick load and auto-forward."""
+
+    def setUp(self):
+        WithApp.setUp(self)
+        self.said = []
+        self.app("AgvnRenpyKeys", said=lambda key, word: self.said.append((key, word)))
+        self.path = os.path.join(tempfile.mkdtemp(), "reading")
+        self.sensitive = True
+        self.renpy.store.QuickSave = lambda: self.action("quick save")
+        self.renpy.store.QuickLoad = lambda: self.action("quick load")
+        self.renpy.exports.is_sensitive = lambda action: self.sensitive
+
+    def action(self, name, error=None):
+        def act():
+            self.renpy.done.append(name)
+            if error:
+                raise error
+            return "a value that would end the interaction"
+        return act
+
+    def tap(self, *keys):
+        """The app's side (AgvnRenpyKeys.press), one look of this side, and what waits for Ren'Py's own thread."""
+
+        for key in keys:
+            open(self.path + "." + key, "w").close()
+        agvn_reading.look(self.path)
+        self.assertEqual([], os.listdir(os.path.dirname(self.path)), "each tap is taken once")
+        return self.frame()
+
+    def frame(self):
+        done, self.renpy.done[:] = [i for i in self.renpy.done if i[0] == "later"], []
+        for _, run, args in done:
+            self.assertIsNone(run(*args), "a value would end the game's interaction")
+        done, self.renpy.done[:] = list(self.renpy.done), []
+        return done
+
+    def test_save_and_load_are_the_games_own(self):
+        self.assertEqual([], self.tap())
+        self.assertEqual(["quick save"], self.tap("AGVN_SAVE"))
+        self.assertEqual(["quick load"], self.tap("AGVN_LOAD"))
+        self.assertEqual(["quick save", "quick load"], self.tap("AGVN_LOAD", "AGVN_SAVE"), "both in one look: saved first")
+        self.assertEqual([], self.said)
+
+    def test_the_app_is_told_when_the_game_cannot(self):
+        self.sensitive = False
+        self.assertEqual([], self.tap("AGVN_SAVE", "AGVN_LOAD"))
+        self.assertEqual([("AGVN_SAVE", "no"), ("AGVN_LOAD", "none")], self.said)
+        self.sensitive, self.said[:] = True, []
+        self.renpy.store.QuickSave = lambda: self.action("quick save", ValueError("cannot pickle"))
+        self.assertEqual(["quick save"], self.tap("AGVN_SAVE"))
+        self.assertEqual([("AGVN_SAVE", "no")], self.said, "a game that cannot be saved goes on")
+
+    def test_a_save_loaded_from_the_main_menu_goes_there(self):
+        self.renpy.store.QuickLoad = lambda: self.action("quick load", Restart())
+        self.assertRaises(Restart, self.tap, "AGVN_LOAD")
+        self.assertEqual([], self.said)
+
+    def test_auto_forward_on_and_off(self):
+        prefs = self.renpy.game.preferences
+        self.assertEqual(["restart"], self.tap("AGVN_AUTO"))
+        self.assertEqual((True, 15), (prefs.afm_enable, prefs.afm_time), "a game that never set a time")
+        self.tap()
+        self.tap()
+        self.assertEqual([("AGVN_AUTO", "on")], self.said, "said once")
+        prefs.afm_time = 8  # the game's own slider
+        prefs.afm_enable = False  # a tap on the game ends it, in Ren'Py
+        self.tap()
+        self.assertEqual([("AGVN_AUTO", "on"), ("AGVN_AUTO", "off")], self.said)
+        self.tap("AGVN_AUTO")
+        self.assertEqual((True, 8), (prefs.afm_enable, prefs.afm_time), "the player's own time stays")
+        self.tap("AGVN_AUTO")
+        self.assertEqual((False, 8), (prefs.afm_enable, prefs.afm_time))
+
+    def test_auto_forward_of_an_old_game_goes_by_its_time(self):
+        """Ren'Py turns afm_enable on at each start of one: left on, the time would start the next game by itself."""
+
+        prefs = self.renpy.game.preferences
+        self.renpy.config.default_afm_enable, prefs.afm_enable = None, True
+        self.tap()
+        self.assertEqual([], self.said)
+        self.tap("AGVN_AUTO")
+        self.assertEqual((True, 15), (prefs.afm_enable, prefs.afm_time))
+        self.tap("AGVN_AUTO")
+        self.assertEqual((True, 0), (prefs.afm_enable, prefs.afm_time))
+        self.tap()
+        self.assertEqual([("AGVN_AUTO", "on"), ("AGVN_AUTO", "off")], self.said)
+
+    def test_nothing_while_the_games_scripts_start(self):
+        self.renpy.game.preferences.afm_enable, self.renpy.game.preferences.afm_time = True, 15
+        for contexts in ([], [types.SimpleNamespace(init_phase=True)]):
+            self.renpy.game.contexts = contexts
+            self.tap()
+            self.assertEqual([], self.said)
+        self.renpy.game.contexts = [types.SimpleNamespace(init_phase=False)]
+        self.tap()
+        self.assertEqual([("AGVN_AUTO", "on")], self.said, "left on when the game was last closed")
+
+
+class Aloud(WithApp):
+    def setUp(self):
+        WithApp.setUp(self)
+        self.said = []
+        self.app("AgvnRenpyVoice", speak=lambda text, code, speed: self.said.append((text, code, speed)),
+                 stop=lambda: self.said.append("stop"), speaking=lambda: self.said == ["reading"])
         self.voice = agvn_reading.Voice()
 
     def test_the_text_goes_with_its_translation(self):
@@ -76,14 +181,23 @@ class Aloud(WithEngine):
         self.voice.speak(u"Xin chào.")
         self.renpy.game.preferences.language = "klingon"
         self.voice.speak(u"nuqneH")
-        self.assertEqual([(u"Hello.", ""), (u"Xin chào.", "vi"), (u"nuqneH", "")], self.said)
+        self.assertEqual([(u"Hello.", "", 1.0), (u"Xin chào.", "vi", 1.0), (u"nuqneH", "", 1.0)], self.said)
+
+    def test_what_renpy_8_6_asks_of_its_speaker(self):
+        self.renpy.game.preferences.tts_speed = 1.5
+        self.voice.speak(u"Hello.")
+        self.assertEqual([(u"Hello.", "", 1.5)], self.said)
+        self.assertFalse(self.voice.is_speaking(), "asked while text goes on by itself, reading aloud or not")
+        self.said[:] = ["reading"]
+        self.assertTrue(self.voice.is_speaking())
+        self.assertEqual([], self.voice.get_tts_voices(), "the voice follows the text: nothing to pick")
 
     def test_renpys_english_words_are_not_read(self):
         self.voice.speak(u"Self-voicing enabled. Xin chào.")
         self.voice.speak(u"Self-voicing enabled. ")
         self.voice.speak(u"Self-voicing disabled.")
         self.voice.stop()
-        self.assertEqual([(u"Xin chào.", ""), "stop", "stop", "stop"], self.said)
+        self.assertEqual([(u"Xin chào.", "", 1.0), "stop", "stop", "stop"], self.said)
 
 
 class InRenpysPlace(WithEngine):

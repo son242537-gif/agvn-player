@@ -36,11 +36,12 @@ final class AgvnFixes {
             AgvnUnityGc.FIX, AgvnGoodParts.FIX,
             "emulator-stable", "emulator-fast", AgvnBox64Spin.FIX, "wincomponent", "wrapper-constants", "wrapper-clip", "wine-mono",
             AgvnWineRtp.FIX, "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
-            "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", "ue-wait",
+            "bcn-full", AgvnBcnLayer.FIX, "bcn-cpu", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", "ue-wait",
             AgvnExe64.FIX, AgvnExeMain.FIX, AgvnDllProxy.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
             AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX, AgvnLargeAddress.LESS,
-            AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH, AgvnSmcFix.OFF, AgvnSmcFix.FULL);
+            AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH, AgvnSmcFix.OFF, AgvnSmcFix.FULL,
+            "unity-gfx-direct", AgvnFexNew.FIX, AgvnMemoryType.FIX_OPAQUE, AgvnMemoryType.FIX_AHB, AgvnSarek.ID);
     /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
     static final List<String> TO_LIGHT = Arrays.asList(
             "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);
@@ -87,6 +88,7 @@ final class AgvnFixes {
         // the settings of the same game's other entry (AgvnGameTwin), for a problem settings may fix: first when that
         // entry ran well with them, else before "send-logs"
         boolean windows = !AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER));
+        if (windows) AgvnWineBuild.offer(a, s, finding, fixes); // a newer build of the Proton 10 or 11 it runs on
         Fix twin = windows && !fixes.isEmpty() && !tried.contains(AgvnGameTwin.FIX) && changesSettings(finding.fixes())
                 ? AgvnGameTwin.fix(a, s) : null;
         if (twin != null) fixes.add(AgvnGameTwin.ranWell(a, twin.twin) ? 0 : end(fixes), twin);
@@ -120,7 +122,7 @@ final class AgvnFixes {
     }
 
     /**
-     * "Chạy bằng Wine cũ (Proton 9)" for a game on Proton 10 that has not tried it yet, or null: the black-screen bar
+     * The way back to an older Wine for a game on Proton 10 or 11 that has not tried it yet, or null: the black-screen bar
      * offers it once "Đồng bộ khung hình" did not help ({@link AgvnBlackScreen}).
      */
     static Fix wineOld(Activity a, Shortcut s, Properties state) {
@@ -168,6 +170,9 @@ final class AgvnFixes {
                 return AgvnGpuAlloc.fix(a, s);
             case AgvnWineRtp.FIX: // an RPG Maker game whose RTP the phone lacks: from its maker
                 return AgvnWineRtp.fix(a, s);
+            case AgvnMemoryType.FIX_OPAQUE: // a 32-bit game's memory, asked of the driver in another way
+            case AgvnMemoryType.FIX_AHB:
+                return AgvnMemoryType.fix(a, s, finding, id);
             case "page-light": { // a web game on Windows, its page in Android's own browser (AgvnElectronGame)
                 GameExeResolver.Engine engine = AgvnRunMode.engine(s.getExtra(AgvnGameImporter.EXTRA_ENGINE));
                 File page = AgvnElectronGame.pageOf(AgvnEngineLogs.gameDir(s), engine);
@@ -186,7 +191,7 @@ final class AgvnFixes {
                 return !light && !dir.isEmpty() && AgvnEasyRpgGame.canRun(new File(dir))
                         ? new Fix(id, a.getString(R.string.agvn_fix_rgss_light), AgvnHtmlGame.RUNNER_EASYRPG) : null;
             }
-            case AgvnRenpyVolume.FIX: // a Ren'Py 8 game in "Chạy nhẹ" silent from the sound levels it keeps
+            case AgvnRenpyVolume.FIX: // a Ren'Py game in "Chạy nhẹ" silent from the sound levels it keeps
                 return AgvnRenpyVolume.fix(a, s);
             case AgvnRenpyWine.LIGHT: // a Ren'Py 6 or 7 game tried on "Chạy nhẹ" (AgvnRenpyPy2)
             case AgvnRenpyWine.ANGLE: // Ren'Py through ANGLE for a black game
@@ -220,6 +225,8 @@ final class AgvnFixes {
                 String to = dxvk(s) && s.container.getWineVersion().contains("arm64ec") ? AgvnFixEdits.arm64ecDxvk(dxvkVersion(s)) : null;
                 return to == null ? null : fix(a, id, R.string.agvn_fix_dxvk_arm64ec, to);
             }
+            case AgvnSarek.ID: // DXVK 1.10.3's own line, kept up by others: a part to download
+                return AgvnSarek.make(a, s);
             case "driver-other": {
                 String to = turnip(a, s) ? SYSTEM : DefaultVersion.WRAPPER_ADRENO;
                 if (!DriverSafety.isUsable(a, to)) return null;
@@ -235,6 +242,9 @@ final class AgvnFixes {
             case "ue-wait":
                 return s.getExtra("execArgs").contains(AgvnFixEdits.UE_NO_TIMEOUT)
                         ? null : new Fix(id, a.getString(R.string.agvn_fix_ue_wait), AgvnFixEdits.UE_NO_TIMEOUT);
+            case "unity-gfx-direct":
+                return AgvnFixEdits.unityDrawsBeside(s.getExtra(AgvnGameImporter.EXTRA_ENGINE), s.getExtra("execArgs"))
+                        ? new Fix(id, a.getString(R.string.agvn_nc_fix_unity_one_thread), AgvnFixEdits.UNITY_ONE_THREAD) : null;
             case "godot-renderer":
             case "godot-angle":
             case "godot-undo":
@@ -263,19 +273,19 @@ final class AgvnFixes {
             }
             case "wine-mono":
                 return AgvnWineMono.offered(a, s) ? new Fix(id, a.getString(R.string.agvn_fix_wine_mono), "1") : null;
+            case AgvnFexNew.FIX: // a newer FEX for the game's x86 code: a part to download
+                return AgvnFexNew.fix(a, s);
             case AgvnWine10Fix.ID: // an Electron or NW.js game that froze on Proton 9, or Wine that did not start
                 return AgvnWine10Fix.make(a, s, finding);
             case AgvnWine11Fix.ID: // Proton 10 did not cure it, or the player reports the game's sound
                 return AgvnWine11Fix.make(a, s, finding);
-            case "wine-old": { // a game that fails on Proton 10 goes back to Proton 9's container (AgvnWine10)
-                if (AgvnWine11.runs(s.container)) { // and one that fails on Proton 11, to where it came from
-                    Container before = AgvnWine11.back(new ContainerManager(a).getContainers(),
-                            s.getExtra(AgvnWine11.EXTRA_FROM));
-                    if (before == null) return null;
-                    return new Fix(id, a.getString(R.string.agvn_fix_wine_before), String.valueOf(before.id));
-                }
-                Container old = AgvnWine10.runs(s.container) ? AgvnWine10.find(new ContainerManager(a).getContainers(), false) : null;
-                return old != null ? new Fix(id, a.getString(R.string.agvn_fix_wine_old), String.valueOf(old.id)) : null;
+            case "wine-old": { // a game that fails on Proton 10 or 11 goes back to where it came from (AgvnWineBuild)
+                if (!AgvnWine10.newer(s.container)) return null;
+                boolean eleven = AgvnWine11.runs(s.container);
+                Container old = (eleven ? AgvnWine11.BUILDS : AgvnWine10.BUILDS).back(new ContainerManager(a).getContainers(),
+                        s.getExtra(eleven ? AgvnWine11.EXTRA_FROM : AgvnWine10.EXTRA_FROM), s.container);
+                int label = eleven || AgvnWine10.runs(old) ? R.string.agvn_fix_wine_before : R.string.agvn_fix_wine_old;
+                return old != null ? new Fix(id, a.getString(label), String.valueOf(old.id)) : null;
             }
             case "power-save-settings":
                 return AgvnPowerSave.on(a) ? new Fix(id, a.getString(R.string.agvn_fix_power_save), null) : null;

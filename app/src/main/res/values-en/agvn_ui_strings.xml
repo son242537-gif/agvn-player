@@ -8,7 +8,7 @@
     <string name="agvn_settings_fullscreen_all_summary">Stretch the game to fill the screen, with no black bars at the sides</string>
     <string name="agvn_settings_saves">GAME SAVES</string>
     <string name="agvn_settings_saves_all">Back up saves for every game</string>
-    <string name="agvn_settings_saves_all_summary">Find and back up saves each time you quit a game</string>
+    <string name="agvn_settings_saves_all_summary">After each time you play, back up the game\'s saves if they changed</string>
     <string name="agvn_settings_about_section">ABOUT</string>
     <string name="agvn_settings_about">About</string>
     <string name="agvn_settings_advanced_section">Advanced (for experts)</string>

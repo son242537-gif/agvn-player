@@ -20,6 +20,7 @@ import java.util.function.Consumer;
  * (31/10/2026).
  */
 final class AgvnHtmlAsar {
+    /** A page up to this size is read whole; a larger one gets its script as it goes ({@link AgvnHtmlResponse#largePage}). */
     static final int MAX_PAGE = 16 << 20;
     private static final Map<String, String> CORS = AgvnHtmlResponse.HEADERS; // with the page's limit on connections
 
@@ -76,18 +77,34 @@ final class AgvnHtmlAsar {
         return patched(urlPath) != null || find(urlPath) != null ? AgvnHtmlFs.json("") : AgvnHtmlFs.missing();
     }
 
-    /** As {@link AgvnHtmlFs#serve}, from the page's folder in the archive. */
+    /** As {@link AgvnHtmlFs#serve}, from the page's folder in the archive and in resources/patch/. */
     WebResourceResponse fs(String urlPath) {
-        String op = AgvnHtmlFs.op(urlPath), path = AgvnHtmlFiles.decode(AgvnHtmlFs.path(urlPath));
-        String inner = (root + path.replaceAll("^/+", "")).replaceAll("/+$", "");
+        String json = fsJson(urlPath);
+        return json != null ? AgvnHtmlFs.json(json) : AgvnHtmlFs.missing();
+    }
+
+    /**
+     * The answer of {@link #fs}, or null when neither has such a file or folder. It tells what {@link #serve} gives: of
+     * a patched file its own size (it was the archive's, 12/2026), and in a folder the files resources/patch/ adds.
+     */
+    String fsJson(String urlPath) {
+        String op = AgvnHtmlFs.op(urlPath), path = AgvnHtmlFs.path(urlPath);
+        String inner = (root + AgvnHtmlFiles.decode(path).replaceAll("^/+", "")).replaceAll("/+$", "");
+        File own = patch != null ? AgvnHtmlFs.walk(patch, "/" + root + path) : null;
         if (op.equals("stat")) {
+            if (own != null && own.isFile()) return AgvnHtmlFs.stat(false, own.length(), own.lastModified());
             String real = asar.find(inner);
-            if (real != null) return AgvnHtmlFs.json(AgvnHtmlFs.stat(false, asar.size(real), asar.file.lastModified()));
+            if (real != null) return AgvnHtmlFs.stat(false, asar.size(real), asar.file.lastModified());
         }
         java.util.Set<String> dirs = new java.util.HashSet<>();
         java.util.List<String> names = op.isEmpty() ? null : asar.children(inner, dirs);
-        if (names == null) return AgvnHtmlFs.missing();
-        return AgvnHtmlFs.json(op.equals("stat") ? AgvnHtmlFs.stat(true, 0, asar.file.lastModified()) : AgvnHtmlFs.list(names, dirs));
+        File[] added = op.isEmpty() || own == null ? null : own.listFiles();
+        if (names == null && added == null) return null;
+        if (op.equals("stat")) return AgvnHtmlFs.stat(true, 0, asar.file.lastModified());
+        java.util.Set<String> all = new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER); // a name in both once
+        if (names != null) all.addAll(names);
+        if (added != null) for (File f : added) if (all.add(f.getName()) && f.isDirectory()) dirs.add(f.getName());
+        return AgvnHtmlFs.list(all, dirs);
     }
 
     /**
@@ -106,12 +123,14 @@ final class AgvnHtmlAsar {
         String name = real.substring(real.lastIndexOf('/') + 1), mime = AgvnHtmlFiles.mimeType(name);
         boolean page = compatJs != null && (name.equalsIgnoreCase("index.html") || name.equalsIgnoreCase(entry));
         long length = asar.length(real);
-        if (page || AgvnHtmlResponse.checked(mime, length)) { // read whole: UTF-8 or not, and the page's script
+        boolean large = page && length > MAX_PAGE;
+        if (!large && (page || AgvnHtmlResponse.checked(mime, length))) { // read whole: UTF-8 or not, the page's script
             byte[] bytes = asar.bytes(real, MAX_PAGE);
             if (bytes != null) return AgvnHtmlResponse.text(mime, bytes, page);
         }
         try {
             InputStream in = asar.open(real);
+            if (large) return AgvnHtmlResponse.largePage(mime, in);
             return AgvnHtmlResponse.file(mime, AgvnHtmlFiles.isText(mime) ? "UTF-8" : null, in);
         } catch (IOException e) {
             return AgvnHtmlFiles.blocked();

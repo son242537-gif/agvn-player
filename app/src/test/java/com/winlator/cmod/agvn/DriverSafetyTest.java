@@ -6,8 +6,12 @@ import static org.junit.Assert.assertTrue;
 
 import android.content.SharedPreferences;
 
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
+import java.io.File;
+import java.io.IOException;
 import java.lang.reflect.Proxy;
 import java.util.HashMap;
 import java.util.Map;
@@ -15,6 +19,8 @@ import java.util.Map;
 public class DriverSafetyTest {
     private static final String DENYLIST =
             "[{\"gpu\": \"Adreno \\\\(TM\\\\) 8\\\\d\\\\d\", \"hide\": [\"System\", \"v863\"]}]";
+    @Rule
+    public final TemporaryFolder tmp = new TemporaryFolder();
 
     @Test
     public void parseVulkanPatch() {
@@ -66,6 +72,38 @@ public class DriverSafetyTest {
         assertTrue(DriverSafety.hides(true, "v863", () -> false));
         int[] asked = {0};
         assertTrue(DriverSafety.hides(true, "system", () -> asked[0]++ == 1)); // one failed probe is not an answer
+    }
+
+    @Test
+    public void aDriverWhoseFilesAreGoneIsNotUsable() throws IOException {
+        File drivers = tmp.newFolder("adrenotools");
+        assertTrue("the phone's own needs no files", DriverSafety.onPhone(drivers, "System"));
+        assertFalse("never installed here", DriverSafety.onPhone(drivers, "Turnip 27"));
+        File driver = new File(drivers, "Turnip 27"), meta = new File(driver, "meta.json");
+        assertTrue(driver.mkdir());
+        assertFalse("an empty folder is no driver", DriverSafety.onPhone(drivers, "Turnip 27"));
+        assertTrue(meta.createNewFile());
+        assertTrue(DriverSafety.onPhone(drivers, "Turnip 27"));
+        assertTrue(meta.delete() && driver.delete());
+        assertFalse("removed again", DriverSafety.onPhone(drivers, "Turnip 27"));
+        assertFalse("no folder of drivers at all", DriverSafety.onPhone(new File(drivers, "gone"), "Turnip 27"));
+    }
+
+    /**
+     * The native probe hands adrenotools the driver's paths only when it has them all, and never the phone's own driver
+     * in a missing one's place: it would then pass for usable, and start on System where System draws nothing.
+     */
+    @Test
+    public void theNativeProbeOpensNoDriverThatIsNotThere() throws IOException {
+        String c = new String(java.nio.file.Files.readAllBytes(new File("src/main/cpp/winlator/vulkan.c").toPath()),
+                java.nio.charset.StandardCharsets.UTF_8);
+        int from = c.indexOf("static void init_vulkan("), open = c.indexOf("adrenotools_open_libvulkan(", from);
+        String before = c.substring(from, open);
+        for (String unset : new String[]{"char *tmpdir;", "char *library_name;", "char *native_library_dir;"})
+            assertFalse(unset, before.contains(unset));
+        assertTrue(before.contains("vulkan_handle = NULL;"));
+        assertTrue(before.contains("if (!tmpdir || !native_library_dir || !library_name || !library_name[0])"));
+        assertFalse(before.contains("init_original_vulkan"));
     }
 
     /** Preferences that keep strings in {@code kept}. */

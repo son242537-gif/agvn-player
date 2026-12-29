@@ -38,7 +38,7 @@ import java.util.function.Supplier;
  */
 public final class AgvnUnpackDialog {
     /** One archive at a time. */
-    private static final ExecutorService WORK = Executors.newSingleThreadExecutor();
+    static final ExecutorService WORK = Executors.newSingleThreadExecutor();
     /** The dialog is redrawn this often at most; the worker reports after every block it writes. */
     private static final long REDRAW_MS = 120;
 
@@ -52,19 +52,27 @@ public final class AgvnUnpackDialog {
 
     private final MainActivity a;
     private final File archive;
+    /** The folder it is unpacked in; null: the games folder, as a game. */
+    private final File place;
     private final Done done;
     /** How many passwords the player typed that did not open the archive. */
     private int wrong;
 
-    private AgvnUnpackDialog(MainActivity a, File archive, Done done) {
+    private AgvnUnpackDialog(MainActivity a, File archive, File place, Done done) {
         this.a = a;
         this.archive = archive;
+        this.place = place;
         this.done = done;
     }
 
     /** {@code password}: tried first (the outer archive's, for one found inside it), or null. */
     static void start(MainActivity activity, File archive, String password, Done done) {
-        new AgvnUnpackDialog(activity, archive, done).run(password, true);
+        new AgvnUnpackDialog(activity, archive, null, done).run(password, true);
+    }
+
+    /** Into a folder of {@code place}, for what is no game of its own ({@link AgvnPatchGame}). */
+    static void start(MainActivity activity, File archive, File place, Done done) {
+        new AgvnUnpackDialog(activity, archive, place, done).run(null, true);
     }
 
     /** {@code guessed}: not typed by the player: others are tried too, then it is asked for as if none was given. */
@@ -105,6 +113,7 @@ public final class AgvnUnpackDialog {
         Context app = a.getApplicationContext();
         File sevenZip = new File(a.getApplicationInfo().nativeLibraryDir, SEVEN_ZIP);
         AgvnUnpackService.begin(app, archive.getName(), cancel);
+        if (place == null) AgvnUnpackStopped.began(app, archive);
         AgvnUnpack.Listener listener = new AgvnUnpack.Listener() {
             long drawn;
 
@@ -114,7 +123,7 @@ public final class AgvnUnpackDialog {
                 if (now - drawn < REDRAW_MS && doneBytes < totalBytes) return;
                 drawn = now;
                 int permille = totalBytes > 0 ? (int) (doneBytes * 1000 / totalBytes) : 1000;
-                AgvnUnpackService.progress(app, permille);
+                AgvnUnpackService.progress(app, cancel, permille);
                 main.post(() -> {
                     if (finished.get()) return;
                     bar.setIndeterminate(false);
@@ -148,7 +157,7 @@ public final class AgvnUnpackDialog {
             }
         };
         WORK.execute(() -> {
-            AgvnUnpackKeys keys = new AgvnUnpackKeys(key -> AgvnUnpack.extract(archive, key, AgvnGameImporter.getGamesRoot(), sevenZip, listener),
+            AgvnUnpackKeys keys = new AgvnUnpackKeys(key -> AgvnUnpack.extract(archive, key, place != null ? place : AgvnGameImporter.getGamesRoot(), sevenZip, listener),
                     AgvnPasswords.of(app));
             AgvnUnpack.Result result = null;
             AgvnUnpackException error = null;
@@ -160,13 +169,14 @@ public final class AgvnUnpackDialog {
             } catch (Throwable t) { // never leaves the dialog up
                 error = new AgvnUnpackException(Reason.DAMAGED, null, 0, t);
             }
+            if (result != null) AgvnNewArchive.unpacked(app, archive);
             AgvnUnpack.Result unpacked = result;
             AgvnUnpackException failure = error;
             main.post(() -> {
                 finished.set(true);
                 boolean gone = a.isFinishing() || a.isDestroyed();
                 boolean watching = !gone && a.getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED);
-                AgvnUnpackService.end(app, watching ? null : AgvnUnpackPassword.notice(a, archive.getName(), failure));
+                AgvnUnpackService.end(app, cancel, watching ? null : AgvnUnpackPassword.notice(a, archive.getName(), failure));
                 if (gone) return; // the folder is in AGVN: "Thêm game" finds it
                 dialog.dismiss();
                 if (unpacked == null) failed(guessed ? null : password, failure);

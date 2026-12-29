@@ -62,6 +62,52 @@ public class AgvnHeatRulesTest {
         assertEquals(AgvnHeatRules.Reason.NEAR_THROTTLING, rules.feed(10_000, NAN, 0.88f, 40f));
     }
 
+    /** "Tự hạ FPS khi nóng" goes on after the one warning, both ways. */
+    @Test
+    public void hotAndCoolGoOnAfterTheWarning() {
+        AgvnHeatRules rules = new AgvnHeatRules();
+        assertFalse("nothing read yet", rules.hot() || rules.cool());
+        rules.feed(0, NAN, 0.9f, 41f);
+        assertFalse("one reading alone", rules.hot() || rules.cool());
+        rules.feed(10_000, NAN, 0.9f, 41f);
+        assertTrue(rules.hot());
+        assertEquals(NONE, rules.feed(20_000, NAN, 0.9f, 41f));
+        assertTrue("told once, hot still", rules.hot());
+        rules.feed(30_000, NAN, 0.74f, 39f);
+        assertFalse("neither: near what counts as hot", rules.hot() || rules.cool());
+        rules.feed(40_000, NAN, NAN, 39f);
+        assertFalse("no answer from Android: the last one holds", rules.cool());
+        rules.feed(50_000, NAN, 0.65f, 39f);
+        assertTrue(rules.cool());
+        rules.feed(60_000, NAN, 0.65f, 40f);
+        assertFalse("the battery is still warm", rules.cool());
+    }
+
+    @Test
+    public void aPhoneThatGivesNoHeadroomIsJudgedByItsBattery() {
+        AgvnHeatRules rules = new AgvnHeatRules();
+        rules.feed(0, NAN, NAN, 45f);
+        assertTrue(rules.hot());
+        rules.feed(10_000, NAN, NAN, 38f);
+        assertTrue(rules.cool());
+        rules.feed(20_000, 0.71f, NAN, 38f);
+        rules.feed(30_000, 0.71f, NAN, 38f);
+        assertTrue("a cap on a cool phone is power saving", rules.cool() && !rules.hot());
+        rules.feed(40_000, NAN, NAN, NAN);
+        assertFalse("no temperature at all", rules.hot() || rules.cool());
+    }
+
+    /** Android's thermal guide: not more than once in 10 seconds. Each guard then has a new reading every time. */
+    @Test
+    public void androidIsAskedForTheHeadroomSeldom() {
+        assertTrue("never asked yet", ThermalMonitor.mayAsk(Long.MIN_VALUE / 2, 5));
+        assertFalse(ThermalMonitor.mayAsk(1_000, 1_000));
+        assertFalse("nor after a NaN", ThermalMonitor.mayAsk(1_000, 10_999));
+        assertTrue(ThermalMonitor.mayAsk(1_000, 11_000));
+        assertTrue(GameSessionGuard.POLL_MS >= ThermalMonitor.HEADROOM_EVERY_MS);
+        assertTrue(AgvnHeatWatch.POLL_S * 1000 >= ThermalMonitor.HEADROOM_EVERY_MS);
+    }
+
     @Test
     public void readsTheFastestClusterCap() throws Exception {
         File cpufreq = tmp.newFolder("cpufreq");

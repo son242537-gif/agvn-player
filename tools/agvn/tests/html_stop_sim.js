@@ -51,11 +51,15 @@ assert.strictEqual(game.__agvnFatal, '');
 function page(elements, text) {
   let look = null, loop = [], files = 1;
   const listeners = {}, body = { innerText: text || '' };
+  const box = e => Object.assign(e, { // the element itself: which one it is counts for a canvas
+    getBoundingClientRect: () => ({ left: 0, top: 0, right: e.w || 0, bottom: e.h || 0, width: e.w || 0, height: e.h || 0 }) });
+  function HTMLCanvasElement() {}
+  HTMLCanvasElement.prototype.getContext = kind => kind === '2d' ? { kind } : null; // null: a kind the phone has not
+  HTMLCanvasElement.prototype.transferControlToOffscreen = () => ({});
   const ctx = {
-    console: { error: () => {} }, Map, innerWidth: 800, innerHeight: 400, location: { origin: 'https://g1.agvn.game' },
+    console: { error: () => {} }, Map, WeakSet, HTMLCanvasElement, innerWidth: 800, innerHeight: 400, location: { origin: 'https://g1.agvn.game' },
     document: { readyState: 'complete', visibilityState: 'visible', body,
-      getElementsByTagName: () => [{ tagName: 'BODY', w: 800, h: 0 }].concat(elements).map(e => Object.assign({
-        getBoundingClientRect: () => ({ left: 0, top: 0, right: e.w || 0, bottom: e.h || 0, width: e.w || 0, height: e.h || 0 }) }, e)) },
+      getElementsByTagName: () => [{ tagName: 'BODY', w: 800, h: 0 }].concat(elements).map(box) },
     getComputedStyle: e => ({ backgroundImage: e.background || 'none' }),
     performance: { getEntriesByType: () => ({ length: files }) },
     setInterval: f => { look = f; return 7; }, clearInterval: () => { look = null; }, setTimeout: () => 0,
@@ -71,6 +75,7 @@ function page(elements, text) {
     fail: error => listeners.error({ error, message: 'Uncaught ' + error, filename: 'https://g1.agvn.game/js/main.js', lineno: 3 }),
     reject: reason => listeners.unhandledrejection({ reason }),
     lost: src => listeners.error({ target: { tagName: 'SCRIPT', src } }),
+    asks: (method, kind) => HTMLCanvasElement.prototype[method].call(elements[0], kind), // of its canvas, as a game does
     frame: () => loop.splice(0).forEach(f => f(0)),
     arrives: () => files++,
     watched: () => look !== null,
@@ -103,8 +108,11 @@ for (const [what, elements, text] of [
   ['text', [root], 'Bắt đầu'], ['a picture', [{ tagName: 'IMG', w: 300, h: 200 }]],
   ['a background', [{ tagName: 'DIV', w: 800, h: 400, background: 'url(a.png)' }]],
   ['a game in a frame', [{ tagName: 'IFRAME', w: 800, h: 400 }]], ['its own element', [{ tagName: 'game-root', w: 800, h: 400 }]],
-  ['a still canvas', [canvas]]]) {
+  ['a loading picture behind a canvas', [{ tagName: 'CANVAS', w: 800, h: 400, background: 'url(load.png)' }]],
+  ['a still canvas', [canvas]], ['a canvas a worker draws', [canvas]]]) {
   p = page(elements, text);
+  if (/still/.test(what)) assert.strictEqual(p.asks('getContext', '2d').kind, '2d', 'the game gets its context');
+  if (/worker/.test(what)) p.asks('transferControlToOffscreen');
   p.fail(bad);
   assert.strictEqual(p.wait(60), '', what + ' on the screen');
 }
@@ -118,12 +126,26 @@ assert.strictEqual(p.wait(60), '', 'not while the game is in the background');
 p = page([canvas]);
 assert.strictEqual(p.watched(), false, 'a game without an error is not looked at');
 
+// a canvas of the page's markup whose script failed before it asked for a context: as blank as an empty window
+p = page([canvas]);
+p.fail(bad);
+assert.strictEqual(p.wait(14), '');
+assert.strictEqual(p.wait(2), told, 'a canvas nobody draws on is nothing to see');
+p.asks('getContext', '2d');
+assert.strictEqual(p.wait(2), '', 'it is drawn on after all: taken back');
+p = page([canvas]);
+assert.strictEqual(p.asks('getContext', 'webgl2'), null);
+p.fail(bad);
+assert.strictEqual(p.wait(16), told, 'nor is one the phone gave no context for');
+
 // a canvas game: stopped when its own loop ends in the error, not when it goes on after one
 p = page([canvas]);
+p.asks('getContext', '2d');
 vm.runInContext('requestAnimationFrame(function draw() { requestAnimationFrame(draw); if (bad) throw new Error("one enemy"); })',
   Object.assign(p.ctx, { bad: true }));
 for (let i = 0; i < 40; i++) { p.frame(); assert.strictEqual(p.wait(2), '', 'the next frame is asked for before the error'); }
 p = page([canvas]);
+p.asks('getContext', '2d');
 p.fail(new Error('an old one'));
 vm.runInContext('var n = 0; requestAnimationFrame(function draw() { if (++n === 5) null.hp; requestAnimationFrame(draw); })', p.ctx);
 for (let i = 0; i < 4; i++) { p.frame(); assert.strictEqual(p.wait(2), ''); }

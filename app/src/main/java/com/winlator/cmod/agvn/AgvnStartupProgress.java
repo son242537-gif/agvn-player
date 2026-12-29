@@ -141,7 +141,8 @@ public final class AgvnStartupProgress {
             if (answers(AgvnMemoryWatch.playerInputMs(), AgvnInputHold.lastFrameMs(), startUptimeMs)) answered = true;
             String tail = tail(log());
             boolean up = drawingTicks >= 2 || answered || ready(tail) || restTicks >= REST_TICKS;
-            if (!wineUp && (up || wineTicks >= 2)) { // Wine did not hang, however long the game now takes
+            // Wine did not hang, however long the game now takes; nor in one whose still title the player leaves
+            if (!wineUp && (up || wineTicks >= 2 || showed(AgvnSessionTrack.firstFrameMs(), startMs))) {
                 wineUp = true;
                 if (activity instanceof com.winlator.cmod.XServerDisplayActivity) AgvnSafeStart.up(activity, ((com.winlator.cmod.XServerDisplayActivity) activity).agvnShortcut());
             }
@@ -234,6 +235,11 @@ public final class AgvnStartupProgress {
     /** True when all of Wine used so little over a span that nothing loads ({@link AgvnFrozenRest#REST} of a core). */
     static boolean rests(long ticks, long ms, long clockTicksPerSecond) {
         return ticks >= 0 && share(ticks, ms, clockTicksPerSecond) < AgvnFrozenRest.REST;
+    }
+
+    /** True when the game showed its first frame at {@code firstFrameMs} (0: none yet) in the start made at {@code startMs}. */
+    static boolean showed(long firstFrameMs, long startMs) {
+        return firstFrameMs != 0 && firstFrameMs >= startMs;
     }
 
     static boolean ready(String tail) {

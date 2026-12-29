@@ -7,6 +7,7 @@ import android.util.Log;
 
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
+import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.contents.ContentProfile;
 import com.winlator.cmod.contents.ContentsManager;
 import com.winlator.cmod.core.TarCompressorUtils;
@@ -32,19 +33,34 @@ import java.util.function.IntConsumer;
 public final class AgvnWine11 {
     private static final String TAG = "AGVN";
     static final String ASSET = "agvn/proton-11.0-3-arm64ec.wcp";
+    static final AgvnWineBuild BUILDS = new AgvnWineBuild("Proton-11.0-3-arm64ec-", 18, AgvnNewParts.PROTON11 ? 21 : 18);
+    static final AgvnParts.Part PART = AgvnNewParts.PROTON11 ? AgvnNewParts.PROTON11_21 : AgvnParts.PROTON11;
     /** ContentsManager's name for it, a container's wineVersion: type, versionName and versionCode of its profile. */
-    public static final String IDENTIFIER = "Proton-11.0-3-arm64ec-18";
-    static final String CONTAINER_NAME = "AGVN Proton 11";
-    /** Bytes of the files kept (for the progress), and the free space it needs with a container made from it. */
-    static final long UNPACKED_BYTES = 746L << 20, NEEDED_BYTES = 1300L << 20;
-    /** Shortcut extras: the id of the container the game came from, and "1" once it failed here and went back. */
+    public static final String IDENTIFIER = BUILDS.identifier();
+    static final String CONTAINER_NAME = "AGVN Proton 11" + (AgvnNewParts.PROTON11 ? " (" + BUILDS.now + ")" : "");
+    /**
+     * Bytes of the files kept (for the progress; build 21's are worked out from its maker's numbers, not measured), and
+     * the free space it needs with a container made from it.
+     */
+    static final long UNPACKED_BYTES = (AgvnNewParts.PROTON11 ? 456L : 746L) << 20, NEEDED_BYTES = 1300L << 20;
+    /** Shortcut extras: the id of the container the game came from, and the build it failed on and went back from. */
     static final String EXTRA_FROM = "agvnWine11From", EXTRA_NOT = "agvnNotWine11";
 
     private AgvnWine11() {}
 
-    /** True when {@code c} runs Proton 11. */
+    /** True when {@code c} runs Proton 11, whichever build. */
     public static boolean runs(Container c) {
-        return c != null && IDENTIFIER.equals(c.getWineVersion());
+        return c != null && BUILDS.of(c.getWineVersion()) > 0;
+    }
+
+    /** True when {@code c} runs the build of Proton 11 a game moves to now ({@link AgvnWineBuild}). */
+    static boolean current(Container c) {
+        return runs(c) && BUILDS.of(c.getWineVersion()) >= BUILDS.now;
+    }
+
+    /** True when {@code s} went back from Proton 11: it is not offered that build again. */
+    static boolean failed(Shortcut s) {
+        return BUILDS.failed(s.getExtra(EXTRA_NOT));
     }
 
     static boolean installed(Context ctx) {
@@ -70,7 +86,7 @@ public final class AgvnWine11 {
         AtomicInteger said = new AtomicInteger(-1);
         // the same layout as Proton 10's package, so the same files are left out (AgvnWine10.skip)
         TarCompressorUtils.Type zstd = TarCompressorUtils.Type.ZSTD;
-        boolean unpacked = AgvnParts.extract(ctx, AgvnParts.PROTON11, zstd, tmp, (file, size) -> {
+        boolean unpacked = AgvnParts.extract(ctx, PART, zstd, tmp, (file, size) -> {
             String path = file.getPath();
             if (AgvnWine10.skip(path.startsWith(root) ? path.substring(root.length()) : path)) return null;
             int now = (int) Math.min(99, done.addAndGet(Math.max(0, size)) * 100 / UNPACKED_BYTES);
@@ -98,7 +114,7 @@ public final class AgvnWine11 {
         });
         if (percent != null) percent.accept(100);
         boolean there = installed(ctx);
-        if (there) AgvnParts.unpacked(ctx, AgvnParts.PROTON11);
+        if (there) AgvnParts.unpacked(ctx, PART);
         return there;
     }
 
@@ -109,7 +125,7 @@ public final class AgvnWine11 {
      */
     static boolean fetched(android.app.Activity asker) {
         return find(new ContainerManager(asker).getContainers()) != null || installed(asker)
-                || AgvnPartDialog.await(asker, AgvnParts.PROTON11, NEEDED_BYTES);
+                || AgvnPartDialog.await(asker, PART, NEEDED_BYTES);
     }
 
     /** Proton 11's container: the one made before, else a new one like the first container; null when it cannot be. */
@@ -132,20 +148,9 @@ public final class AgvnWine11 {
         }
     }
 
-    /** The first container that runs Proton 11, or null. */
+    /** The first container with the Proton 11 a game moves to, or null. */
     static Container find(List<Container> containers) {
-        for (Container c : containers) if (runs(c)) return c;
+        for (Container c : containers) if (current(c)) return c;
         return null;
-    }
-
-    /**
-     * Where a game on Proton 11 goes back to: the container it came from ({@link #EXTRA_FROM}) when that is still
-     * there and is not Proton 11's, else Proton 9's; null when there is neither.
-     */
-    static Container back(List<Container> containers, String from) {
-        for (Container c : containers) {
-            if (!runs(c) && String.valueOf(c.id).equals(from)) return c;
-        }
-        return AgvnWine10.find(containers, false);
     }
 }

@@ -5,8 +5,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import com.winlator.cmod.core.GameSaveManager;
-
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -47,7 +45,7 @@ public class AgvnSaveRestoreTest {
     /** "Sao lưu ngay" of a game whose folder is not known. */
     private File backup() throws Exception {
         File zip = new File(saves, "Game_1700000000000.zip");
-        GameSaveManager.writeZip(profile, null, zip);
+        AgvnOldBackup.write(profile, null, zip);
         return zip;
     }
 
@@ -134,7 +132,7 @@ public class AgvnSaveRestoreTest {
         assertTrue(asked(game("RENPY", places), one).found);
         write(user("AppData/Roaming/RenPy/Other-2/1-1-LT1.save"), "20%");
         File two = new File(saves, "Game_1700000000001.zip");
-        GameSaveManager.writeZip(profile, null, two);
+        AgvnOldBackup.write(profile, null, two);
         for (File zip : Arrays.asList(one, two)) {
             AgvnSavePutBack light = game("RENPY", places);
             light.light = true;
@@ -176,7 +174,7 @@ public class AgvnSaveRestoreTest {
         AgvnSavePutBack again = game("UNITY", places);
         assertEquals(0, again.restore(backup, kept(2)));
         assertTrue(again.same);
-        assertEquals(kept(1), AgvnSaveBackups.latestKept(saves)); // the only one that is offered back
+        assertEquals(kept(1), AgvnOldBackup.latestKept(saves)); // the only one that is offered back
         // but a save made since, which "Continue" opens, does not stay the newest
         assertTrue(write(user(dir + "/2.sav"), "new").setLastModified(System.currentTimeMillis() + 60_000));
         assertEquals(2, game("UNITY", places).restore(backup, kept(2)));

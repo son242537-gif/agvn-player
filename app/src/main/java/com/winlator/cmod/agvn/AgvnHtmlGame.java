@@ -178,15 +178,14 @@ public final class AgvnHtmlGame {
     }
 
     /**
-     * Web origin host for a game, one per game folder name so each game keeps its own saves (localStorage) even when the
-     * folder moves between internal storage and the SD card. MV's "www" folder is skipped: every MV game has one; so is an
+     * Web origin host for a game, from its folder's name so each game keeps its own saves (localStorage) even when the
+     * folder moves between internal storage and the SD card, or is renamed in the file manager ({@link AgvnPageName}); a
+     * game added beside another of that name has one of its own ({@link AgvnGameIds}, in {@code agvnPlayerDir}). MV's "www" folder is skipped: every MV game has one; so is an
      * Electron game's resources/app(.asar), the folder above it naming the game.
      */
-    static String hostFor(File index) {
-        File root = index.getParentFile(), electron = AgvnElectronGame.gameDirOf(index); // not its resources/app(.asar)
-        if (electron != null) root = electron;
-        else if (root != null && root.getName().equalsIgnoreCase("www") && root.getParentFile() != null) root = root.getParentFile();
-        String key = root != null ? root.getName().toLowerCase(Locale.ROOT) : "";
+    static String hostFor(File agvnPlayerDir, File index) {
+        File root = AgvnLightGame.folderOf(index);
+        String key = root != null ? AgvnGameIds.of(agvnPlayerDir, root).toLowerCase(Locale.ROOT) : "";
         return "g" + Integer.toHexString(key.hashCode()) + ".agvn.game";
     }
 

@@ -2,6 +2,7 @@
 package com.winlator.cmod.agvn;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 
 import com.winlator.cmod.SettingsFragment;
@@ -18,10 +19,11 @@ import java.util.regex.Pattern;
 /**
  * "Chạy nhẹ" for Ren'Py: a Ren'Py 8 game (Python 3) runs on Ren'Py 8.5.3 built for Android ({@link AgvnRenpyActivity},
  * app/agvn-renpy.gradle) instead of Wine: far lighter, cooler and kinder to the battery. Ren'Py 6 and 7 games
- * (Python 2) run in Wine, unless the player tries them on "Chạy nhẹ" ({@link AgvnRenpyPy2}). The game's files are read
- * where they are; nothing in the game folder is changed except
+ * (Python 2) run in Wine, unless the player tries them on "Chạy nhẹ" ({@link AgvnRenpyPy2}; for a new one,
+ * {@link AgvnRenpy7Default}). The game's files are read where they are; nothing in the game folder is changed except
  * what Ren'Py itself writes there on a PC (saves, cache, log) and, on the lower "Đồ họa" steps, the image cache cap
- * that Wine writes too ({@link AgvnRenpyCache}). Pure Java (JVM-testable) except start().
+ * that Wine writes too ({@link AgvnRenpyCache}). A game made with a later Ren'Py than that: {@link AgvnRenpy86}. Pure
+ * Java (JVM-testable) except start().
  */
 public final class AgvnRenpyGame {
     /** game/script_version.txt, which Ren'Py's build writes: "(8, 3, 7)", the Ren'Py the game was made with. */
@@ -106,9 +108,12 @@ public final class AgvnRenpyGame {
         return "main";
     }
 
-    /** Where Ren'Py writes this game's log.txt and traceback.txt on "Chạy nhẹ": AGVN-Player/renpy/<game folder>. */
+    /**
+     * Where Ren'Py writes this game's log.txt and traceback.txt on "Chạy nhẹ", and a Ren'Py 6 or 7 game its saves:
+     * AGVN-Player/renpy/<game folder>, or the game's own name beside another folder of that one ({@link AgvnGameIds}).
+     */
     static File publicDir(File agvnPlayerDir, File gameDir) {
-        return new File(agvnPlayerDir, "renpy/" + (gameDir != null ? gameDir.getName() : "_"));
+        return new File(agvnPlayerDir, "renpy/" + (gameDir != null ? AgvnGameIds.of(agvnPlayerDir, gameDir) : "_"));
     }
 
     /**
@@ -159,16 +164,19 @@ public final class AgvnRenpyGame {
         if (!canRun(gameDir) && !AgvnRenpyPy2.canTry(gameDir)) return false;
         AgvnMemorySaver.applyRenpyLight(activity, gameDir, extras.get(AgvnQuality.EXTRA_QUALITY),
                 extras.get(AgvnGameImporter.EXTRA_TIER_RULES), "1".equals(extras.get(AgvnMemorySaver.EXTRA_RAM_SHORT)));
-        // a Ren'Py 6/7 game runs on Ren'Py 7 itself, unless its trial on Ren'Py 8 has saves Ren'Py 7 cannot read
-        File trialSaves = AgvnRenpyPy2.savesDir(publicDir(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), gameDir));
-        boolean seven = AgvnRenpy7.wanted(AgvnRenpyFiles.bundled(activity, 7), pythonOf(gameDir),
-                AgvnRenpy7.hasFiles(trialSaves));
-        Intent intent = new Intent(activity, seven ? AgvnRenpy7Activity.class : AgvnRenpyActivity.class);
+        Intent intent = new Intent(activity, onRenpy7(activity, gameDir) ? AgvnRenpy7Activity.class
+                : AgvnRenpy86.asks(gameDir) ? AgvnRenpy86Gate.class : AgvnRenpyActivity.class);
         if (from.getExtras() != null) intent.putExtras(from.getExtras());
         intent.putExtra(AgvnRenpyActivity.EXTRA_GAME_DIR, gameDir.getPath());
-        if (!seven) AgvnRenpyVolume.take(activity, from, extras, intent); // "Đặt lại âm lượng của game", once
+        AgvnRenpyVolume.take(activity, from, extras, intent); // "Đặt lại âm lượng của game", once
         activity.startActivity(intent);
         return true;
+    }
+
+    /** A Ren'Py 6/7 game runs on Ren'Py 7 itself, unless its trial on Ren'Py 8 has saves, which Ren'Py 7 cannot read. */
+    static boolean onRenpy7(Context ctx, File gameDir) {
+        File trialSaves = AgvnRenpyPy2.savesDir(publicDir(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), gameDir));
+        return AgvnRenpy7.wanted(AgvnRenpyFiles.bundled(ctx, 7), pythonOf(gameDir), AgvnRenpy7.hasFiles(trialSaves));
     }
 
     private static File[] list(File dir) {

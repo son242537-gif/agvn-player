@@ -47,9 +47,26 @@ public class AgvnHtmlRightButtonTest {
 
     @Test
     public void theRightButtonIsHeldAsLongAsItsKey() {
-        String down = AgvnHtmlKeys.rightButton(true), up = AgvnHtmlKeys.rightButton(false);
+        String down = AgvnHtmlKeys.rightButton(true, false), up = AgvnHtmlKeys.rightButton(false, false);
         assertTrue(down.contains("m('mousedown',2,2)") && !down.contains("mouseup"));
         assertTrue(up.contains("m('mouseup',2,0)") && up.contains("contextmenu") && !up.contains("mousedown"));
-        assertTrue("where the player last touched, on an RPG Maker page", down.contains("window.TouchInput&&window.__agvnPointer"));
+    }
+
+    /** The left and middle buttons and the wheel stayed at the centre, and so did the right one but on RPG Maker pages. */
+    @Test
+    public void everyMouseKeyActsWhereThePlayerLastTouchedButTheReadingKeysMenu() throws Exception {
+        for (int action : new int[]{AgvnLightActions.LEFT_CLICK, AgvnLightActions.MIDDLE_CLICK, AgvnLightActions.SCROLL_UP, AgvnLightActions.SCROLL_DOWN}) {
+            assertTrue(AgvnHtmlKeys.mouse(action).contains("p=window.__agvnPointer,"));
+        }
+        AgvnLightLayout vn = layout(AgvnLayouts.VN), rpg = layout(AgvnLayouts.RPG);
+        AgvnHtmlRightButton.add(rpg, "Chuột phải");
+        assertTrue(AgvnHtmlRightButton.menu(vn));
+        assertTrue(AgvnHtmlKeys.rightButton(true, true).contains("p=window.TouchInput&&window.__agvnPointer,"));
+        for (AgvnLightLayout keys : new AgvnLightLayout[]{rpg, layout(AgvnLayouts.MOUSE), layout(AgvnLayouts.ACTION)}) {
+            assertFalse(keys.kind, AgvnHtmlRightButton.menu(keys));
+        }
+        assertTrue(AgvnHtmlKeys.rightButton(true, false).contains("p=window.__agvnPointer,"));
+        vn.elements.get(0).bindings = new String[0]; // a key set of another app can have a key without any
+        assertTrue(AgvnHtmlRightButton.menu(vn));
     }
 }

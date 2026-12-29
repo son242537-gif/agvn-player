@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 final class AgvnParts {
     private static final String TAG_LOG = "AGVN";
-    /** The pre-release of this repository that holds the files; a part that changes gets a new tag. */
+    /** The pre-release of this repository that holds the files; a part that changes gets a new file name there. */
     static final String TAG = "thanh-phan-1";
     static final String FOLDER = "agvn-parts";
 
@@ -63,6 +63,11 @@ final class AgvnParts {
             return label == 0 ? name : ctx.getString(label);
         }
 
+        /** False for a part {@link #TAG} does not hold yet (no size here): nothing may offer it. */
+        boolean published() {
+            return size > 0;
+        }
+
         String url() {
             return address(file);
         }
@@ -85,13 +90,25 @@ final class AgvnParts {
      */
     static final Part MONO = new Part("Wine Mono " + AgvnWineMono.VERSION, AgvnWineMono.ASSET, 43_896_120L,
             "32eff652b96390f04fb52ee695fc3a6d197b1bb616ed2df7e25119fe5700c950", true);
+    /**
+     * Never bundled either: Ren'Py 8.6.2, for games made with a later Ren'Py than the APK's ({@link AgvnRenpy86}).
+     * Size 0 and no SHA-256 while it is not published, as in pins.txt (renpy86_part_sha256); app/agvn-renpy86.gradle
+     * makes the file and says both.
+     */
+    static final Part RENPY86 = new Part("Ren'Py 8.6.2", "agvn/renpy-8.6.2-arm64.zip", 0L, "", false);
     /** Both kept: the music is played from its file, the other is unpacked for every new environment. */
     static final Part MUSIC = new Part(R.string.agvn_nc_part_music, "default_music.mp3", 7_920_325L,
             "b7c80dbf809f814c24f89c9b9fff3754b0f547f9fe569df39931672121b0ee92");
     static final Part PREFIX_X86_64 = new Part(R.string.agvn_nc_part_prefix,
             "proton-9.0-x86_64_container_pattern.tzst", 8_698_674L,
             "fa25987a3ba4f1b951bd1161f9a65a9450f0b72b87583fd3d9971d92c63a9608");
-    static final Part[] ALL = {PROTON10, PROTON11, MONO, MUSIC, PREFIX_X86_64};
+    /**
+     * Never bundled, and not published yet: scripts/agvn/dxvk/make-dxvk-part.py makes it and prints the two values
+     * missing here, to be written once {@link #TAG} holds the file (docs/agvn/hieu-nang-moi-may.md).
+     */
+    static final Part SAREK = new Part("DXVK Sarek 1.15", "agvn/dxvk-sarek-1.15.0.wcp", 0, "", false);
+    static final Part[] ALL = {PROTON10, PROTON11, MONO, MUSIC, PREFIX_X86_64, SAREK, RENPY86, AgvnNewParts.PROTON10_21,
+            AgvnNewParts.PROTON11_21, AgvnNewParts.MONO_10_4_1, AgvnNewParts.FEXCORE_2611};
     /** A download not gone on with for this long gives its room back. */
     static final long STALE_MS = 7L * 24 * 60 * 60 * 1000;
 

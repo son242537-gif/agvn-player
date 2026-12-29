@@ -315,9 +315,9 @@
     <string name="agvn_save_imported">Na-import ang %1$d save file sa:\n%2$s</string>
     <string name="agvn_save_imported_backup">\n\nNa-backup ang lumang save sa:\n%1$s</string>
     <string name="agvn_save_exported">Na-export ang %1$d save file sa:\n%2$s\n\nKopyahin ang .zip file na ito sa ibang phone at gamitin ang \"I-import ang save\" para ituloy ang laro.</string>
-    <string name="agvn_save_export_empty">Wala pang save na mae-export. Maglaro at mag-save muna.</string>
+    <string name="agvn_save_export_empty">Wala pang nakitang save ng game na ito. Maglaro at mag-save muna.</string>
     <string name="agvn_save_export_empty_html">Wala pang save file sa folder ng game. Ang saves mula sa AGVN na mas luma sa 0.1.24 ay nasa browser pa ng app: buksan ang game nang isang beses para kopyahin ng app ang mga ito sa save folder ng game, saka i-export ulit.</string>
-    <string name="agvn_save_html_note">Tumatakbo ang game na ito sa browser na kasama ng app, at nasa memory ng browser na iyon ang save. Sa ngayon, saves ng RPG Maker MV/MZ game lang ang kayang i-import/i-export ng AGVN, hindi pa ang ganitong game.</string>
+    <string name="agvn_save_html_note">May data rin ang game na ito sa ibang bahagi ng browser ng app na hindi pa kayang i-export o i-import ng app, kaya baka may save pa roon. Huwag burahin ang data ng app para hindi mawala ang mga iyon.</string>
     <string name="agvn_save_error">Hindi maproseso ang save: %1$s</string>
     <string name="agvn_update_title">I-update ang app</string>
     <string name="agvn_update_summary">Gamit ang bersyon %1$s</string>
@@ -531,10 +531,10 @@
     <string name="agvn_unpack_done">Na-extract sa %1$s</string>
     <string name="agvn_unpack_done_many">Na-extract sa %1$s. I-tap ang game sa listahan para idagdag.</string>
     <string name="agvn_unpack_no_game_title">Walang nakitang game sa archive</string>
-    <string name="agvn_unpack_no_game">Na-extract sa %1$s, pero walang nakitang game ang app doon. Kung patch o add-on ito, kopyahin ito sa folder ng game.</string>
+    <string name="agvn_unpack_no_game">Na-extract sa %1$s, pero walang nakitang game ang app doon. Kung salin o patch ito, buksan ang page ng game sa library, pindutin ang \"Advanced\", saka ang \"Kopyahin ang salin o patch\".</string>
     <string name="agvn_unpack_offer">Wala pang na-extract na game sa folder na ito, pero may mga archive: %1$s.\n\nI-extract sa Internal storage/AGVN at idagdag ang game?</string>
     <string name="agvn_new_archive_title">Bagong archive sa Download</string>
-    <string name="agvn_new_archive_message">Kararating lang ng %1$s (%2$s) sa folder na Download.\n\nI-extract sa Internal storage/AGVN at idagdag ang game?\n\nKapag nilaktawan, mae-extract mo pa rin ito mamaya sa \"Magdagdag ng game\" → \"Magdagdag mula sa archive\".</string>
+    <string name="agvn_new_archive_message">Kararating lang ng %1$s (%2$s) sa folder na Download.\n\nI-extract sa Internal storage/AGVN at idagdag ang game?\n\nKapag nilaktawan, makikita mo pa rin ito sa \"Magdagdag ng game\".</string>
     <string name="agvn_unpack_delete_title">Burahin ang archive para makatipid ng space?</string>
     <string name="agvn_unpack_delete_message">Na-extract na ang game sa %1$s. Hindi na kailangan ang archive na \"%2$s\"; kapag binura, mababawi ang %3$s.</string>
     <string name="agvn_unpack_delete_message_set">Na-extract na ang game sa %1$s. Hindi na kailangan ang set ng archive na \"%2$s\" (%3$d bahagi); kapag binura, mababawi ang %4$s.</string>

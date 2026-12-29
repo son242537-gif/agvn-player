@@ -60,6 +60,86 @@ Container đã có giữ nguyên cài đặt. Lúc mở game, nếu game đặt 
 1.3, lần chạy đó dùng 1.10.3 (`AgvnDxvkPick.fitLaunch`). Nếu không, DXVK 2.x không tạo được DirectX và game báo
 thiếu DirectX 11. Turnip và driver tự cài thì giữ nguyên lựa chọn.
 
+#### DXVK 2.7.1 và bản arm64ec: đo trước, mặc định chưa đổi
+
+Hai bản dưới đây có thể tốt hơn 2.3.1 trên máy Snapdragon chạy Turnip, nhưng chưa đo trên máy nào, nên app chưa đặt sẵn
+bản nào (soát ngày 29/12/2026). Đo từng bản riêng:
+
+| Bản | Chọn ở "Phiên bản DXVK" của game | Khác 2.3.1 đang dùng ở đâu |
+|---|---|---|
+| 2.3.1 arm64ec | `2.3.1-arm64ec-gplasync`, có sẵn trong app. Cũng là cách sửa `dxvk-arm64ec` khi game chậm vì CPU | DXVK của game 64-bit chạy thẳng trên chip ARM, không qua giả lập. Game 32-bit không lợi gì, vì phần 32-bit của gói vẫn là mã x86 |
+| 2.7.1 | "Tải thêm" rồi `2.7.1-gplasync`, đủ để đo. Gói từ bản chính thức: `scripts/agvn/dxvk/make-dxvk-part.py` | Xem dưới |
+
+DXVK 2.7.1 so với 2.3.1, theo ghi chú phát hành và mã nguồn của DXVK:
+
+- **Có thể tốt hơn:** quản lý bộ nhớ viết lại, ít phân mảnh và tự trả phần không dùng (2.5); ảnh save của vài visual novel
+  hết đen (2.5); có bản sửa lỗi văng cho game AdvHD và cho game chạy ngôn ngữ tiếng Nhật (2.6); tự bật cách vẽ cho GPU di
+  động (`dxvk.tilerMode`, từ 2.6: Turnip, Qualcomm, Mali).
+- **Có thể kém đi:** không còn `dxvk.maxChunkSize` (từ 2.4.1, DXVK tự chọn cỡ khối), một trong hai phần tiết kiệm RAM mà
+  app đặt cho DXVK; `dxvk.trackPipelineLifetime` vẫn còn. Vài game nặng CPU chậm hơn từ 2.5. Bộ đệm trạng thái
+  (`DXVK_STATE_CACHE_PATH`) bị bỏ từ 2.7.
+- **Cần thêm:** driver có `VK_KHR_maintenance5` (từ 2.7). Turnip 26.2.0 và v863 trong app có; driver của máy ("System") thì
+  tùy máy. Thiếu thì DXVK báo "No adapters found", và "Tự sửa lỗi" đề nghị đổi về 1.10.3 (`dxvk-no-adapter`).
+
+Cách đo, trên một máy Snapdragon mạnh và một máy yếu, đều chạy Turnip:
+
+1. Chọn 10 game đủ kiểu: Unity 64-bit và 32-bit, Unreal 4 và 5, DirectX 9 (WOLF RPG), Direct3D 10 (SRPG Studio), visual
+   novel có ảnh save, game có phim.
+2. Mỗi game chạy lần lượt 2.3.1, 2.3.1 arm64ec, 2.7.1. Chỉ đổi "Phiên bản DXVK", rồi tắt "Async" và "Bộ đệm Async" (app
+   tự bật chúng khi chọn bản có chữ `gplasync`). Tắt "Giới hạn FPS". Mỗi bản mở hai lần và lấy số của lần sau, vì lần đầu
+   DXVK còn dựng shader.
+3. Đứng ở cùng một cảnh 3 phút rồi ghi: FPS, GPU, CPU (HUD của game); RAM trống thấp nhất và RAM cao nhất của game
+   (`tom-tat.txt` trong "Gửi nhật ký"); thời gian từ lúc bấm tới lúc có hình.
+4. Nhìn hình: màu, nhấp nháy, ảnh save, phim.
+5. Chạy lại 2–3 game ở Đồ họa Thấp để biết 2.7.1 tốn thêm bao nhiêu RAM. App chỉ đặt `dxvk.maxChunkSize` từ mức Trung
+   bình trở xuống.
+
+Bản nào hơn rõ về FPS hoặc RAM mà không game nào trong 10 game hỏng hay chậm đi thì đặt sẵn cho game mới thêm; game đã có
+giữ nguyên. Việc còn lại lúc đó:
+
+- **arm64ec:** lúc thêm game, `AgvnGameImporter` ghi bản này vào `dxwrapperConfig` của game mới (chỗ `old.isEmpty()`),
+  khi container dùng Turnip và Wine arm64ec. Không phải tải gì.
+- **2.7.1:** chạy `python scripts/agvn/dxvk/make-dxvk-part.py` (tải bản chính thức 10 MB, so SHA-256 với `pins.txt`, ra
+  `app/agvn-downloads/dxvk-2.7.1.wcp`); đưa tệp lên `thanh-phan-1`; thêm nó vào `AgvnParts` như Proton 11, cài bằng
+  `ContentsManager`. Lúc mở game, `AgvnDxvkPick.forLaunch` phải đổi về 2.3.1 khi driver thiếu `VK_KHR_maintenance5`, cũng
+  như nó đang đổi về 1.10.3 khi Vulkan dưới 1.3.
+
+#### DXVK-Sarek cho máy Mali: cách sửa tải thêm, chờ đăng gói
+
+DXVK 1.10.3 (máy Mali, và máy có Vulkan dưới 1.3) không có bản mới nào từ 2022. DXVK-Sarek
+(`github.com/pythonlover02/DXVK-Sarek`, giấy phép zlib, bản 1.15.0 ngày 13/12/2026) làm tiếp dòng này. Theo ghi chú phát
+hành và mã nguồn của nó, so với 1.10.3:
+
+- **Bộ nhớ (1.13, 1.14):** không xin sẵn khối cố định 128 MB nữa mà dùng cách chia bộ nhớ của DXVK 2.x. Tác giả ghi là hết
+  tăng RAM dần khi chơi lâu.
+- **Mali (1.10.7, 1.12):** chỉ khai những tính năng shader mà driver có, và sửa một lỗi đen màn riêng của Mali.
+- Vẫn chỉ cần Vulkan 1.1, và vẫn chép texture bằng lệnh cũ, nên hai bộ giải BCn của app vẫn dùng được với nó.
+- Tác giả không nhận báo lỗi từ máy Mali. AGVN **chưa đo trên máy Mali nào**.
+
+Trong app, đây là cách sửa `dxvk-sarek` (`AgvnSarek`, `AgvnParts.SAREK`) cho game Windows đang mở bằng DXVK 1.10.3, khi máy
+hết RAM, driver không cấp bộ nhớ đồ họa, driver lỗi lúc vẽ, hoặc người chơi báo đen màn. Không game nào tự đổi sang. Chưa
+tải hay chưa cài được thì game chạy 1.10.3 như cũ và app không hỏi lại ở mỗi lần mở.
+
+**Nút này còn ẩn vì gói chưa đăng.** App từng gói sẵn bản 1.11.1 và phải bỏ, vì Windows Defender báo nhầm. Để mở nút:
+
+1. `python scripts/agvn/dxvk/make-dxvk-part.py sarek`: tải bản chính thức (10 MB), so SHA-256 với `pins.txt`
+   (`dxvk_sarek_tar_sha256`, là số GitHub ghi cho tệp đó; tệp chưa được tải về để so), ra
+   `app/agvn-downloads/dxvk-sarek-1.15.0.wcp`, rồi in dung lượng và SHA-256 của gói.
+2. Quét gói, rồi giải nén nó ra một thư mục trống và quét cả thư mục đó:
+   `& "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File <đường dẫn>`. Có báo thì **không đăng**.
+3. Cài thử gói trong app, máy nào cũng được: Cài đặt → "Nâng cao (cho người rành)" → "Tải thêm Wine / Proton / DXVK /
+   driver" → "Gói trên máy". Mục DXVK phải có thêm `1.15.0-sarek`; không có thì **không đăng**. Giải nén được trên PC
+   chưa đủ: app chỉ tạo thư mục nào có mục riêng trong gói. Thử xong bấm "Xóa", kẻo máy đó không hỏi tải khi thử nút.
+4. `gh release upload thanh-phan-1 app\agvn-downloads\dxvk-sarek-1.15.0.wcp --repo son242537-gif/agvn-player`
+5. Ghi dung lượng và SHA-256 của gói vào `AgvnParts.SAREK`. Test `AgvnSarekTest` so hai số đó với gói vừa làm.
+
+Đo trên một máy Mali trước khi nghĩ tới việc đặt sẵn cho game mới thêm: cùng một game Unity 64-bit, cùng một cảnh, chơi một
+giờ với 1.10.3 rồi một giờ với Sarek, mỗi 10 phút ghi RAM của game (`ram.txt` trong "Gửi nhật ký") và FPS; làm thêm một game
+Unreal và một game DirectX 9, nhìn màu và nhấp nháy. README của Sarek khuyên `DXVK_FRAME_RATE_PACING=sliced` khi chạy qua
+Box64 hay FEX: thử sau cùng, một mình nó. Sarek hơn rõ về RAM mà không game nào hỏng thì mới đặt sẵn.
+
+- **Test:** `AgvnSarekTest`, `tools/agvn/tests/test_dxvk_part.py`.
+
 ### OpenGL cho game Godot (`AgvnGlDriver.forGodot`)
 
 Game Godot 4 dùng "Compatibility" và Godot 3 dùng GLES3 đều đòi OpenGL 3.3. Nếu không có, game dừng với hộp
@@ -76,6 +156,19 @@ Turnip dùng freedreno, vốn đã đặt 3.3.
   Cài đặt thì app không đổi màn hình.
 - **Bộ đệm ảnh Ren'Py**: "Chạy nhẹ" giờ cũng giới hạn như trong Wine (`AgvnMemorySaver.applyRenpyLight`). Siêu nhẹ là
   128 MB, Thấp 192 MB, Trung bình 256 MB; Cao và Rất cao để game tự chọn (xem `giam-ram.md`).
+
+- **Canh nóng máy và thiếu RAM** (29/12/2026, `AgvnLightGuards`): mọi game "Chạy nhẹ" dùng bộ công cụ chung có thanh
+  "Game đang dùng quá nhiều RAM" như game Windows (`AgvnMemoryWatch`), và một thanh báo nóng theo cùng luật
+  (`AgvnHeatRules`, `SessionGuard`). Thanh báo nóng hiện một lần mỗi phiên, đo 10 giây một lần, chỉ khi game đang trên
+  màn hình; "Máy bố, bố biết" tắt nó 24 giờ. Không dùng hộp thoại, vì hộp thoại làm vài engine dừng. Game HTML chạy
+  trong tiến trình của WebView mà app không đo được, nên thanh RAM của nó chỉ nói RAM trống. Số đo lúc nóng nằm trong
+  `app/chay-nhe.txt`.
+- **"30 FPS, mát máy"** (29/12/2026, `AgvnLightCool`, `html-cool.js`): công tắc trong menu của game RPG Maker MV/MZ, mặc
+  định tắt, nhớ theo từng game; thanh báo nóng cũng mời bật. Trang vẽ 30 khung một giây thay vì 60, còn game vẫn chạy
+  đúng tốc độ: hai engine này tính theo đồng hồ nên mỗi khung chạy hai bước. MV đếm giờ chơi theo số khung vẽ, nên app
+  cộng bù. MV đời đầu và game có plugin thay vòng lặp chính chỉ chạy một bước mỗi khung, sẽ chậm một nửa: app đếm số
+  bước, thấy vậy thì trả về 60 khung và nói cho người chơi. Không có cho RPG Maker XP/VX/2000, Ren'Py, Godot, và game
+  HTML khác: chúng đếm giờ theo khung, hoặc chỉ vẽ khi có gì đổi.
 
 ### Nói trước máy có chơi được không (`AgvnGameFit`)
 
@@ -148,8 +241,8 @@ Game chậm đều dưới 20 FPS thì app tự hỏi người chơi ngay trên 
 
 ## Còn lại, theo thứ tự nên làm
 
-1. **Nhiệt cho game "Chạy nhẹ":** chưa có cảnh báo RAM và nhiệt như game Windows. Nên thêm cảnh báo và hạ FPS khi
-   máy nóng; mkxp-z có sẵn giới hạn FPS.
+1. **Nhiệt cho game "Chạy nhẹ":** có cảnh báo RAM và nhiệt từ 29/12/2026 (xem 'Game "Chạy nhẹ"' ở trên). Còn thiếu: game
+   KiriKiri, vì màn của nó không dùng bộ công cụ chung; và "30 FPS, mát máy" cho game không phải RPG Maker MV/MZ.
 2. **Ưu tiên nhân CPU mạnh:** nhánh `agvn/p44-game-cpu` dùng ADPF và `nice -2`, đo trên POCO thấy có lợi. Nên gộp vào
    sau khi thử thêm một máy Mediatek, vì HyperOS bỏ việc ghim nhân.
 3. **Máy RAM 3–4 GB:** mức "Siêu nhẹ" tự động cho máy dưới 4,5 GB RAM. Cần đo trước trên một máy 4 GB: chữ ở
@@ -180,3 +273,83 @@ Kết quả ghi ở [`phieu-thu-may.md`](./phieu-thu-may.md), nơi gộp các ô
       Game cũ để "Tự động" thì thanh "Đồ họa" vẫn gợi ý Thấp, và `moi-truong.txt` của game DirectX vẫn có
       `dxvk.trackPipelineLifetime=True`. Thêm một game mới: bảng xem trước ghi "Trung bình".
 - [ ] Máy khác (nếu có người thử): gửi `thiet-bi.txt` để chỉnh `device-tiers.json`.
+
+## Mỗi mốc Android mới: phiếu thử sớm
+
+Làm mỗi khi Android ra một bản beta hay bản chính thức, và khi có máy đời mới trong tay. Lỗi thấy ở đây thì sửa trước
+khi khách lên bản đó. `targetSdk` giữ 28: từ 29 trở lên, Android không cho app chạy chương trình nằm trong thư mục dữ
+liệu của app, tức là Wine và Box64.
+
+### A. Lớp vẽ ANGLE
+
+ANGLE vẽ OpenGL ES bằng Vulkan, thay cho driver OpenGL ES của hãng. Android 15 trở lên có thể có sẵn nó. Theo Google, từ
+2026 phần lớn máy mới chạy đa số app OpenGL ES qua ANGLE, từ 2028 là mọi app
+(<https://developer.android.com/games/develop/vulkan/overview>). Thử được ngay trên máy đang có, qua cáp:
+
+1. **Máy có ANGLE không:** `adb shell "find /system/lib64 -name 'lib*_angle.so'; pm list packages | grep -i angle"`.
+   Không ra dòng nào thì **đừng bật**: Android 16 tắt app ngay lúc nó mở OpenGL ES (`Failed to load ANGLE.`).
+2. **Bật cho riêng app** (hai lệnh đầu), rồi đóng hẳn app để lần mở sau dùng ANGLE:
+
+   ```
+   adb shell settings put global angle_gl_driver_selection_pkgs com.agvn.player
+   adb shell settings put global angle_gl_driver_selection_values angle
+   adb shell am force-stop com.agvn.player
+   ```
+
+3. **Chắc là đã bật:** `adb logcat -d -s GraphicsEnvironment`, hoặc `app/logcat.txt` trong "Gửi nhật ký", có
+   `ANGLE Developer option for 'com.agvn.player' set to: 'angle'`. Chưa bật thì là `com.agvn.player is not listed in
+   per-application setting`.
+4. **Tắt khi thử xong** (cài đặt này còn cả sau khi khởi động lại máy), rồi đóng hẳn app như trên:
+
+   ```
+   adb shell settings delete global angle_gl_driver_selection_pkgs
+   adb shell settings delete global angle_gl_driver_selection_values
+   ```
+
+Mỗi engine chơi 5 phút, một lần tắt và một lần bật ANGLE, cùng một game, cùng một cảnh:
+
+| Engine | Vẽ bằng | Nhìn kỹ | Tên driver ghi ở đâu |
+|---|---|---|---|
+| Ren'Py 8, Ren'Py 7 | OpenGL ES | chữ, chuyển cảnh, làm mờ, phim, tua nhanh | `log.txt`: `Renderer:` |
+| RPG Maker XP/VX/VX Ace | OpenGL ES | đổi tông màu, chớp màn hình, trận đánh, chữ nhỏ | logcat: `GL Renderer` |
+| RPG Maker 2000/2003 | OpenGL ES (SDL) | bản đồ, hộp thoại, chuyển cảnh | không ghi, xem bước 3 |
+| KiriKiri | OpenGL ES | nhân vật chồng lớp, chuyển cảnh, phim | không ghi, xem bước 3 |
+| Godot 4 | Vulkan; OpenGL ES khi game chọn "Compatibility" | ánh sáng, hạt, chữ; chọn một game "Compatibility" | `godot.log`: `Using Device` |
+| Game web (MV/MZ, Tyrano, Electron) | WebView, vẽ trong tiến trình của app | bản đồ, hiệu ứng, phim, ảnh rất lớn | không ghi, xem bước 3 |
+| Game Windows | Vulkan; OpenGL ES chỉ khi "Bộ dựng hình" là EGL hoặc DisplayX | không cần thử, trừ hai kiểu đó | `logcat.txt`: `Winlator_Renderer: GPU` |
+
+Ở mọi engine: hình đúng màu, không sọc, không ô đen; mượt như khi tắt ANGLE; Home rồi quay lại vẫn còn hình; xoay máy;
+lưu và tải. Hỏng khi bật ANGLE mà tắt thì không: gửi nhật ký, ghi vào bảng ở mục C.
+
+### B. Android mới
+
+**Trên máy ảo của PC:** chỉ thử phần mở app và game "Chạy nhẹ"; game Windows cần máy thật. Lấy ảnh Google APIs x86_64
+của bản beta trong SDK Manager. App chỉ có mã arm64, nên `adb shell getprop ro.product.cpu.abilist` phải có `arm64-v8a`.
+
+1. `adb shell getprop ro.build.version.min_supported_target_sdk` ra `28` (Android 16 và 17 đều là 28). **Số lớn hơn 28
+   thì mỗi lần mở app, Android báo app được làm cho Android đời cũ:** phải tính cách trước khi khách lên bản đó.
+2. Cài được, cả cài mới lẫn cài đè. `INSTALL_FAILED_DEPRECATED_SDK_VERSION` là Android không còn cho cài targetSdk 28
+   (Android 15 đến 17 chỉ chặn dưới 24).
+3. Mở lần đầu: cài xong phần hệ thống, xin quyền tệp, vào thư viện. Cài đè: game, save và cài đặt còn nguyên.
+4. Thêm một game Ren'Py, một game RPG Maker XP/VX/VX Ace, một game web, chạy "Chạy nhẹ" mỗi game một phút, thoát.
+5. "Gửi nhật ký" được; `app/logcat.txt` không có dòng `denied` nào của `hiddenapi`, không có `UnsatisfiedLinkError`.
+
+**Trên máy thật,** thêm các bước:
+
+6. Ba game Windows: DirectX 11, 32-bit, có phim. Vào được, hình và tiếng đúng, FPS như máy thử trước đó.
+7. Đang chơi thì Home, mở app khác 10 phút, quay lại: game còn, không khựng lâu. Android 18 siết RAM của app chạy nền
+   có dịch vụ loại `specialUse`, là loại của app này; `adb shell am memory-limiter status` cho biết máy có bật chưa.
+   Game bị tắt thì "Tự sửa lỗi" phải nói đúng lý do ("Game dùng quá mức RAM máy cho phép").
+8. Làm mục A, bắt đầu từ bước 1: máy mới có thể đã dùng ANGLE sẵn (`adb shell getprop ro.hardware.egl` ra `angle`).
+
+### C. Kết quả
+
+Mỗi lượt một dòng. Ô ghi "đạt", hoặc lỗi gì và tên thư mục nhật ký. Lượt nào chưa có ngày là **chưa thử**.
+
+| Ngày | Máy, Android, bản app | ANGLE | Mở app (B1–B5) | Ren'Py 8 / 7 | RPG Maker XP/VX/Ace | RPG Maker 2000/2003 | KiriKiri | Godot | Game web | Game Windows |
+|---|---|---|---|---|---|---|---|---|---|---|
+| | POCO F8 Pro, Android 16 | tắt | | | | | | | | |
+| | POCO F8 Pro, Android 16 | bật | | | | | | | | không cần |
+| | Máy ảo, Android 18 Beta 2 (17/12/2026) | tắt | | | | | | | | không chạy ở đây |
+| | Máy thật, Android 18 | tắt | | | | | | | | |
+| | Máy thật, Android 18 | bật | | | | | | | | không cần |

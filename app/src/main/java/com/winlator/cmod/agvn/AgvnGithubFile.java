@@ -59,8 +59,12 @@ public final class AgvnGithubFile {
     /**
      * Asks GitHub about the file at {@code url}: one small request, not on the main thread. Never null; nothing is known
      * of a file on another host, or when GitHub does not answer (it takes 60 questions an hour from one network).
+     * A file of the app's own parts is compared with its pin, and nobody is asked.
      */
     public static AgvnGithubFile ask(String url) {
+        for (AgvnParts.Part part : AgvnParts.ALL) {
+            if (part.url().equals(url)) return ofRelease(part.size, SHA256 + part.sha256);
+        }
         String api = api(url);
         if (api == null) return UNKNOWN;
         try {

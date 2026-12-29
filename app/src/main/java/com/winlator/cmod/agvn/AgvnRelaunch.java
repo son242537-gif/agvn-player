@@ -31,6 +31,16 @@ final class AgvnRelaunch {
         PreLaunchCheck.run(a, s, () -> a.startActivity(intent));
     }
 
+    /**
+     * The game of {@code card}, a file on an environment's desktop, or null. By where it lies: most cards, those of "Thêm
+     * game" too, have no container_id line ({@link AgvnHtmlGame#containerIdIn}).
+     */
+    static Shortcut find(Context ctx, File card) {
+        for (Container c : new ContainerManager(ctx).getContainers())
+            if (c.getDesktopDir().equals(card.getParentFile())) return find(ctx, c.id, card.getPath());
+        return null;
+    }
+
     /** The game {@code path} names in container {@code containerId}, or null when either is gone. */
     static Shortcut find(Context ctx, int containerId, String path) {
         try {

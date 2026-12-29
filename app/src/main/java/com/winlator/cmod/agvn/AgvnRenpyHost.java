@@ -9,6 +9,8 @@ import com.winlator.cmod.R;
 
 import org.libsdl.app.SDLActivity;
 
+import java.util.function.Consumer;
+
 /**
  * What the "Chạy nhẹ" toolkit asks of Ren'Py ({@link AgvnRenpyActivity}): keys through SDL; the Windows layout's mouse
  * keys as a mouse at the screen's centre (right click: the game menu, wheel up: rollback, as on a PC); Esc for the
@@ -33,7 +35,8 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
     }
 
     private void mouse(int action) {
-        View screen = activity.getWindow().getDecorView();
+        View screen = AgvnShot.game(activity.getWindow().getDecorView()); // upright it is not the whole screen
+        if (screen == null) return;
         float x = screen.getWidth() / 2f, y = screen.getHeight() / 2f;
         if (action == AgvnLightActions.SCROLL_UP || action == AgvnLightActions.SCROLL_DOWN) {
             SDLActivity.onNativeMouse(0, MotionEvent.ACTION_SCROLL, 0, action == AgvnLightActions.SCROLL_UP ? 1 : -1, false);
@@ -43,6 +46,27 @@ final class AgvnRenpyHost implements AgvnLightTools.Host {
                 : action == AgvnLightActions.MIDDLE_CLICK ? MotionEvent.BUTTON_TERTIARY : MotionEvent.BUTTON_PRIMARY;
         SDLActivity.onNativeMouse(button, MotionEvent.ACTION_DOWN, x, y, false);
         screen.postDelayed(() -> SDLActivity.onNativeMouse(0, MotionEvent.ACTION_UP, x, y, false), 60);
+    }
+
+    @Override
+    public boolean canTurn() {
+        return true;
+    }
+
+    /** 4:3, the highest a game has: a wider one has all of the width in it too. One stretched over it gets a PC's 16:9. */
+    @Override
+    public void askPicture(Consumer<Float> told) {
+        if (!activity.getIntent().getBooleanExtra(AgvnFullscreen.INTENT, false)) told.accept(4 / 3f);
+    }
+
+    @Override
+    public boolean canRead() {
+        return true;
+    }
+
+    @Override
+    public void read(String key) {
+        AgvnRenpyKeys.press(activity.readingFile(), key);
     }
 
     @Override

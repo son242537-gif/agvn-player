@@ -87,6 +87,20 @@ final class AgvnNewArchives {
         return out;
     }
 
+    /** {@link #archives}, the one that came last first. */
+    static List<Entry> newestFirst(List<Entry> files) {
+        List<Entry> out = archives(files);
+        out.sort((a, b) -> a.latest != b.latest ? Long.compare(b.latest, a.latest) : a.name.compareToIgnoreCase(b.name));
+        return out;
+    }
+
+    /** Those of the folder whose keys are in {@code offered}, the one that came last first. */
+    static List<Entry> waiting(List<Entry> files, Set<String> offered) {
+        List<Entry> out = newestFirst(files);
+        out.removeIf(e -> !offered.contains(key(e.name, e.size)));
+        return out;
+    }
+
     /**
      * {@code known}: the keys from earlier looks and of archives the player unpacked. At the {@code first} look the
      * archives of more than a day ago become known too and are never offered (an update of the app must not ask

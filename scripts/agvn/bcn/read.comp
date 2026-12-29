@@ -1,0 +1,13 @@
+#version 450
+// AGVN Player (agvn.io) - MIT License (see LICENSE).
+// compare.cpp: every texel of one mip of an image, into a buffer of floats.
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(binding = 0) uniform sampler2DArray image;
+layout(binding = 1) writeonly buffer Out { vec4 texels[]; };
+layout(push_constant) uniform Mip { uvec3 size; uint mip; uint first; };
+
+void main() {
+    uvec3 at = gl_GlobalInvocationID;
+    if (any(greaterThanEqual(at, size))) return;
+    texels[first + (at.z * size.y + at.y) * size.x + at.x] = texelFetch(image, ivec3(at), int(mip));
+}

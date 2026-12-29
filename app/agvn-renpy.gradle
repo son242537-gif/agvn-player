@@ -12,6 +12,8 @@
 //                                       agvn_volume.py (AGVN: the game's sound levels logged, reset on request),
 //                                       agvn_reading.py and agvn_language.py (AGVN: text size, font, reading aloud
 //                                       from the app's menu; a new game starts in the app's language),
+//                                       agvn_sdl3.py (AGVN: only for Ren'Py 8.6, which takes these files of the
+//                                       app from this zip too: agvn-renpy86.gradle),
 //                                       renpy.py, renpy/ (compiled modules and common/) and lib/python3.12/
 //   assets/agvn/renpy8.txt              the version of that zip, so the app unpacks it again only when it changes
 //   assets/agvn/renpy-license.txt       Ren'Py's license and the list of libraries in librenpython.so
@@ -45,6 +47,7 @@ def renpyRpyc = new File(projectDir, "src/main/renpy/agvn_rpyc.py")
 def renpyVolume = new File(projectDir, "src/main/renpy/agvn_volume.py")
 def renpyReading = new File(projectDir, "src/main/renpy/agvn_reading.py")
 def renpyLanguage = new File(projectDir, "src/main/renpy/agvn_language.py")
+def renpySdl3 = new File(projectDir, "src/main/renpy/agvn_sdl3.py")
 def renpyOut = layout.buildDirectory.dir("generated/agvn/renpy").get().asFile
 def renpyPins = new Properties()
 rootProject.file("scripts/agvn/pins.txt").withInputStream { renpyPins.load(it) }
@@ -63,6 +66,9 @@ def renpyEnginePath = { String path ->
     def compiled = path =~ /^(renpy\/(?:.*\/)?)__pycache__\/([^\/.]+)\.cpython-312\.pyc$/
     return compiled.matches() ? compiled.group(1) + compiled.group(2) + ".pyc" : null
 }
+// for agvn-renpy86.gradle
+ext.agvnRenpyEnginePath = renpyEnginePath
+ext.agvnRenpyArchives = renpyArchives
 
 tasks.register("downloadRenpy") {
     doLast {
@@ -86,7 +92,7 @@ tasks.register("prepareRenpy") {
                 "py2=${renpySha256(renpyPy2.bytes)} ways=${renpySha256(renpyPy2Ways.bytes)} syntax=${renpySha256(renpySyntax.bytes)}" +
                 " mobile=${renpySha256(renpyMobile.bytes)} rpyc=${renpySha256(renpyRpyc.bytes)}" +
                 " volume=${renpySha256(renpyVolume.bytes)} reading=${renpySha256(renpyReading.bytes)}" +
-                " language=${renpySha256(renpyLanguage.bytes)}"
+                " language=${renpySha256(renpyLanguage.bytes)} sdl3=${renpySha256(renpySdl3.bytes)}"
         File stampFile = new File(renpyOut, "stamp.txt")
         if (stampFile.isFile() && stampFile.text == stamp) return
         println("Preparing Ren'Py ${renpyVersion} for the app...")
@@ -121,6 +127,7 @@ tasks.register("prepareRenpy") {
         files.put("agvn_volume.py", renpyVolume.bytes)
         files.put("agvn_reading.py", renpyReading.bytes)
         files.put("agvn_language.py", renpyLanguage.bytes)
+        files.put("agvn_sdl3.py", renpySdl3.bytes)
         renpyArchives.tarTree(renpyArchives.bzip2(renpySdk)).matching {
             include sdkRoot + "renpy.py", sdkRoot + "LICENSE.txt", sdkRoot + "renpy/**", sdkRoot + "lib/python3.12/**"
         }.visit { FileVisitDetails d ->

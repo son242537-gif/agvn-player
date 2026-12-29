@@ -5,7 +5,7 @@
 #   renpy/__init__.py     the backup of the renpy modules (renpy.Backup): every value pickled once they are
 #                         imported, but the names in name_blacklist; a reload restores them from it
 #   renpy/gl2/live2d.py   onetime_init() drops the error of a failed load (live2d.py, lines 82-89), init() calls it,
-#                         has_live2d() says True unless init() raises
+#                         has_live2d() says True unless init() raises; Ren'Py 8.6.2's raises it again (LATER)
 #   renpy/gl2/live2dmodel load() sets did_load first, so its second call says True (live2dcsm.pxi, load)
 # and a stand-in renpy.py that plays the game: the backup, has_live2d(), a Live2D model, then a reload. No phone, no
 # Ren'Py: test-main-sdk.py runs main.py on Ren'Py's own Linux build.
@@ -74,6 +74,7 @@ def onetime_init():
             raise Exception("Could not load Live2D. {} was not found.".format(dll))
     except Exception as e:
         e.add_note("Live2D Cubism 5.3 or later is required.")
+        # LATER
     did_onetime_init = True
 
 def init():
@@ -122,14 +123,15 @@ except Exception as e:
 '''
 
 
-def run(core):
+def run(core, later=False):
     with tempfile.TemporaryDirectory() as tmp:
         engine = os.path.join(tmp, "engine")
         public = os.path.join(tmp, "public")
         os.makedirs(os.path.join(engine, "renpy", "gl2"))
         os.makedirs(public)
+        live2d = LIVE2D.replace("# LATER", "raise") if later else LIVE2D
         files = {"renpy/__init__.py": RENPY_INIT, "renpy/gl2/__init__.py": "", "renpy/gl2/live2dmodel.py": LIVE2DMODEL,
-                 "renpy/gl2/live2d.py": LIVE2D, "renpy.py": RENPY_PY}
+                 "renpy/gl2/live2d.py": live2d, "renpy.py": RENPY_PY}
         for name, text in files.items():
             with open(os.path.join(engine, name), "w", encoding="utf-8") as f:
                 f.write(text)
@@ -138,8 +140,8 @@ def run(core):
         env = {"PATH": os.environ.get("PATH", ""), "ANDROID_PUBLIC": public, "PYTHONIOENCODING": "utf-8"}
         if core:
             env["FAKE_CORE"] = "1"
-        out = subprocess.run([sys.executable, "-I", os.path.join(engine, "main.py")], env=env, capture_output=True,
-                             text=True, encoding="utf-8", timeout=60)
+        out = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(engine, "main.py")], env=env,
+                             capture_output=True, text=True, encoding="utf-8", timeout=60)
         fault = os.path.join(public, "faulthandler.txt")
         size = os.path.getsize(fault) if os.path.isfile(fault) else -1
         return out.returncode, out.stdout, out.stderr, size
@@ -155,22 +157,25 @@ def check(name, ok):
         failures += 1
 
 
-code, out, err, fault = run(core=False)
-lines = out.splitlines()
-check("Ren'Py backs up its modules, as every game needs to start", code == 0 and "backup made" in lines and not err.strip())
-check("has_live2d() says False", "has_live2d False" in lines)
-check("a Live2D model is refused, with the reason", lines.count("model refused: Game cần Live2D, mà bản Chạy nhẹ của "
-      "AGVN Player không có thư viện Live2D Cubism Core (libLive2DCubismCore.so). Bản Windows của game có thư viện "
-      "này: chọn \"Chạy bằng Windows\".") == 2)
-check("also after a reload", "restored" in lines and "model made" not in lines)
-check("faulthandler.txt is there, empty", fault == 0)
+for version, later in (("8.5.3", False), ("8.6.2", True)):
+    print("Ren'Py " + version)
+    code, out, err, fault = run(core=False, later=later)
+    lines = out.splitlines()
+    check("Ren'Py backs up its modules, as every game needs to start",
+          code == 0 and "backup made" in lines and not err.strip())
+    check("has_live2d() says False", "has_live2d False" in lines)
+    check("a Live2D model is refused, with the reason", lines.count("model refused: Game cần Live2D, mà bản Chạy nhẹ "
+          "của AGVN Player không có thư viện Live2D Cubism Core (libLive2DCubismCore.so). Bản Windows của game có "
+          "thư viện này: chọn \"Chạy bằng Windows\".") == 2)
+    check("also after a reload", "restored" in lines and "model made" not in lines)
+    check("faulthandler.txt is there, empty", fault == 0)
 
-code, out, err, fault = run(core=True)
-lines = out.splitlines()
-check("with the library: has_live2d() says True", code == 0 and "backup made" in lines and "has_live2d True" in lines)
-check("with the library: models are made", lines.count("model made") == 2)
+    code, out, err, fault = run(core=True, later=later)
+    lines = out.splitlines()
+    check("with the library: has_live2d() says True", code == 0 and "backup made" in lines and "has_live2d True" in lines)
+    check("with the library: models are made", lines.count("model made") == 2)
 
-if failures:
-    print(out, err)
-    sys.exit(1)
+    if failures:
+        print(out, err)
+        sys.exit(1)
 print("all checks passed")

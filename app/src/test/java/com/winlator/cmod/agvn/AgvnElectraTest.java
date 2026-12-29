@@ -132,10 +132,10 @@ public class AgvnElectraTest {
         assertFalse(new String(Files.readAllBytes(activity.toPath()), StandardCharsets.UTF_8).contains("noubwc"));
     }
 
-    /** Lines still there with Unreal's own output (0.1.130): the decoder tells its frames' layout, log on only. */
+    /** The lines {@link AgvnMovieFacts} reads, log on only, and not each step of each frame: they cut the log. */
     @Test
     public void theDecoderTellsItsFramesOnlyWithTheDetailedLogOn() throws Exception {
-        assertTrue(AgvnElectra.DECODER_LOG.contains("WINE:7") && AgvnElectra.DECODER_LOG.contains("videopool:6"));
+        assertTrue(AgvnElectra.DECODER_LOG.contains("WINE:4") && AgvnElectra.DECODER_LOG.contains("videodecoder:5"));
         File activity = new File("src/main/java/com/winlator/cmod/XServerDisplayActivity.java");
         String start = new String(Files.readAllBytes(activity.toPath()), StandardCharsets.UTF_8);
         int gate = start.indexOf("if (enableWineDebug && com.winlator.cmod.agvn.AgvnElectra.noLock())");

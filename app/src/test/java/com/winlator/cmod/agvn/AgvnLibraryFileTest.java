@@ -6,8 +6,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import com.winlator.cmod.core.GameSaveManager;
-
 import org.json.JSONException;
 import org.junit.Rule;
 import org.junit.Test;
@@ -153,9 +151,12 @@ public class AgvnLibraryFileTest {
         Arrays.sort(there);
         assertArrayEquals(new String[]{AgvnLibraryFile.COPIES, "A.desktop", "B.desktop"}, there);
         put(new File(desktop, "notes.txt"), new byte[1]);
-        File zip = new File(tmp.getRoot(), "all.zip"); // a backup of the whole Windows user folder has no game's entry
-        GameSaveManager.writeZip(desktop.getParentFile(), null, zip);
-        assertEquals(Collections.singletonList("Desktop/notes.txt"), AgvnSaveTransfer.names(AgvnSaveTransfer.file(zip)));
+        // a copy of all that may be saves in the Windows user folder, of a game that is not known, has no game's entry
+        put(new File(desktop.getParentFile(), "Documents/Studio/1.sav"), new byte[1]);
+        File zip = new File(tmp.getRoot(), "all.zip");
+        AgvnSaveOwners owners = new AgvnSaveOwners(new AgvnSaveOwners.Game("A", new File("A.exe"), null, ""), Collections.emptyList());
+        assertEquals(1, new AgvnSaveSet("A", Collections.emptyList(), desktop.getParentFile(), () -> owners, new File("none"), null).write(zip));
+        assertEquals(Arrays.asList(AgvnSaveTransfer.MARKER, "profile/Documents/Studio/1.sav"), AgvnSaveTransfer.names(AgvnSaveTransfer.file(zip)));
 
         // A is deleted, and another game gets its name: the copy of the first one does not answer for that
         assertTrue(a.delete());

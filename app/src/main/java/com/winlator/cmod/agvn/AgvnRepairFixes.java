@@ -22,6 +22,9 @@ import java.util.Map;
  *   <li>present-sync: "Đồng bộ khung hình" and "Tắt Present Wait" ({@link AgvnPresentSync}); present-wait-off: the
  *   second alone, for a game that froze right after DXVK made its swap chain again ({@link AgvnSwapchainStuck});</li>
  *   <li>bcn-full: the wrapper unpacks every BCn texture, for a driver that reads none (Turnip reads them);</li>
+ *   <li>bcn-astc: the textures packed again as a Mali reads them, in less RAM ({@link AgvnBcnLayer});</li>
+ *   <li>bcn-cpu: they are unpacked on the CPU, for a game a Mali phone ran out of RAM with
+ *   ({@link AgvnBcn#cpuHelps});</li>
  *   <li>unity-quality-own: a Unity game keeps its own quality where Đồ họa Thấp or Siêu nhẹ set its lowest
  *   ({@link AgvnUnityQuality});</li>
  *   <li>audio-other: PulseAudio or ALSA;</li>
@@ -41,8 +44,9 @@ import java.util.Map;
  */
 final class AgvnRepairFixes {
     static final List<String> IDS = Arrays.asList("render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off",
-            "present-sync", AgvnPresentSync.FIX_NO_WAIT, "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off",
-            "raw-mouse", AgvnExe64.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
+            "present-sync", AgvnPresentSync.FIX_NO_WAIT, "bcn-full", AgvnBcnLayer.FIX, "bcn-cpu", "unity-quality-own",
+            "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", AgvnExe64.FIX, AgvnLockFixes.ORDER,
+            AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnExeMain.FIX, AgvnMlangFix.FIX, AgvnBox64Spin.FIX);
     static final String CHINESE = "zh_CN.UTF-8", PULSE = "pulse-audio-gn", ALSA = "alsa";
 
@@ -70,6 +74,14 @@ final class AgvnRepairFixes {
                 return AgvnFixes.dxvk(s) && !AgvnFixes.turnip(a, s)
                         && !"full".equals(AgvnFixEdits.configValue(AgvnFixes.driverConfig(s), "bcnEmulation", ';'))
                         ? fix(a, id, R.string.agvn_fix_bcn_full, "full") : null;
+            case AgvnBcnLayer.FIX:
+                return AgvnFixes.dxvk(s) && AgvnBcnLayer.helps(AgvnFixes.driverConfig(s), AgvnDeviceFacts.gpu(a))
+                        ? fix(a, id, R.string.agvn_nc_bcn_astc, AgvnBcnLayer.PACK) : null;
+            case "bcn-cpu":
+                return AgvnFixes.dxvk(s) && AgvnBcn.cpuHelps(AgvnFixes.driverConfig(s), AgvnDeviceFacts.gpu(a),
+                        AgvnDxvkPick.forLaunch(AgvnFixes.dxvkVersion(s), AgvnOpenGlCheck.driver(a, s),
+                                AgvnDxvkPick.systemVulkan(a)))
+                        ? fix(a, id, R.string.agvn_nc_bcn_cpu, "software") : null;
             case "unity-quality-own":
                 return AgvnUnityQuality.forced(s) ? fix(a, id, R.string.agvn_fix_unity_quality_own, "1") : null;
             case "audio-other": {
@@ -80,6 +92,7 @@ final class AgvnRepairFixes {
             case "locale-ja":
             case "locale-zh": {
                 String to = id.equals("locale-ja") ? AgvnLocale.JAPANESE : CHINESE;
+                if (AgvnWine10.ignoresLanguage(s.container.getWineVersion())) return null; // it would change nothing
                 return to.equals(s.getExtra("lc_all")) ? null : fix(a, id, label(id), to);
             }
             case "mods-off": {
@@ -133,6 +146,11 @@ final class AgvnRepairFixes {
             case "bcn-full":
                 s.putExtra("graphicsDriverConfig",
                         AgvnFixEdits.withConfigValue(AgvnFixes.driverConfig(s), "bcnEmulation", fix.to, ';'));
+                return true;
+            case AgvnBcnLayer.FIX:
+            case "bcn-cpu":
+                s.putExtra("graphicsDriverConfig",
+                        AgvnFixEdits.withConfigValue(AgvnFixes.driverConfig(s), "bcnEmulationType", fix.to, ';'));
                 return true;
             case "unity-quality-own":
                 s.putExtra(AgvnUnityQuality.EXTRA_OWN, fix.to);

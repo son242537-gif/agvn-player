@@ -29,7 +29,7 @@ final class AgvnFixMemory {
     static final List<String> OF_THE_PHONE = Arrays.asList("dxvk-other", "dxvk-old", "dxvk-arm64ec", "driver-other",
             "render-sysmem", "render-gmem", "render-auto", "turnip-nolrz", "turnip-noubwc", AgvnTurnipChips.EARLY, "async-off",
             "present-sync", AgvnPresentSync.FIX_NO_WAIT, "bcn-full", "wrapper-constants", "wrapper-clip", AgvnGpuAlloc.FIX,
-            "audio-other");
+            AgvnMemoryType.FIX_OPAQUE, AgvnMemoryType.FIX_AHB, AgvnBcnLayer.FIX, "bcn-cpu", "audio-other");
 
     private AgvnFixMemory() {}
 

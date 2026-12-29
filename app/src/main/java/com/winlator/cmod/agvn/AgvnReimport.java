@@ -37,9 +37,9 @@ final class AgvnReimport {
             "autoSaveBackup", AgvnAutoStart.EXTRA,
             AgvnQuality.EXTRA_QUALITY, AgvnGameImporter.EXTRA_TIER, AgvnGameImporter.EXTRA_TEXTURE_POOL,
             AgvnGameImporter.EXTRA_TIER_RULES, // not a choice: goes with the tier (DeviceTierManager.forGame)
-            "agvnCamera", "agvnControls", "agvnControlsAuto", "agvnControlsOwn", "agvnControlsHidden", AgvnPadPlay.EXTRA, "agvnFit",
+            "agvnCamera", "agvnControls", "agvnControlsAuto", "agvnControlsOwn", "agvnControlsHidden", AgvnPadPlay.EXTRA, AgvnSaveSpots.EXTRA, "agvnFit",
             "agvnFitWindow", "agvnSharp", "agvnUnityOwnQuality", "agvnRgssFrameSkip", "agvnFrameLockFps",
-            AgvnMenuChoices.SOFT_STRETCH,
+            AgvnMenuChoices.SOFT_STRETCH, AgvnTouchMode.EXTRA_POINT, AgvnTouchMode.EXTRA_HOLD,
             AgvnProfileArgs.EXTRA, AgvnProfileEnv.EXTRA, AgvnProfileLocale.EXTRA);
 
     private AgvnReimport() {}
@@ -97,7 +97,7 @@ final class AgvnReimport {
         if (tier == null || AgvnQuality.Level.of(extras.get(AgvnQuality.EXTRA_QUALITY)) != AgvnQuality.Level.AUTO) return out;
         LaunchPresetResolver.Effective eff = LaunchPresetResolver.resolve(p, tier, rules.preset(tier));
         out.put(AgvnGameImporter.EXTRA_TIER, tier.name());
-        String screen = AgvnKirikiriScreen.larger(eff.resolution, extras.get(AgvnKirikiri.EXTRA_GAME_SIZE));
+        String screen = AgvnGameFrame.screen(engine, eff.resolution, extras.get(AgvnKirikiri.EXTRA_GAME_SIZE));
         if (screen != null) out.put("screenSize", screen);
         if (!extras.containsKey(FpsLimiterControl.EXTRA_ENABLED) && !extras.containsKey("graphicsFpsPreset")) // set in game
             out.put(FpsLimiterControl.EXTRA_LIMIT, String.valueOf(Math.max(0, AgvnFrameLock.fps(engine, eff.fps))));

@@ -7,7 +7,8 @@
  *  - a script threw an error or a promise failed with nobody to catch it, or one of the game's scripts did not load;
  *  - nothing moves: the page asks for no frame, and gets no new element and no new file;
  *  - there is nothing to see but canvases; and with a canvas, the last frame asked for is one that ended in an error
- *    (html-frame.js), so that no other follows. A picture that merely stands still is no stop.
+ *    (html-frame.js), so that no other follows. A picture that merely stands still is no stop. A canvas nobody got a
+ *    context from is blank, and counts as nothing: one in the page's markup, whose script failed as it loaded.
  * When the page moves or shows something after all, the error is taken back.
  */
 (function () {
@@ -16,6 +17,19 @@
     window.__agvnStop = true;
     var LOOK_MS = 2000, LOOKS = 7, MANY = 3000; // MANY: a page of this many elements has something on it
     var first = '', latest = '', before = '', still = 0, mine = '', timer = null;
+
+    // the canvases the game got a context from, or handed to a worker. Only noted as it does so: the app never asks for
+    // one itself, as the first one asked for settles what the canvas can be
+    var drawn = new WeakSet(), Canvas = window.HTMLCanvasElement && window.HTMLCanvasElement.prototype;
+    ['getContext', 'transferControlToOffscreen'].forEach(function (name) {
+        var ask = Canvas && Canvas[name];
+        if (typeof ask !== 'function') return;
+        Canvas[name] = function () {
+            var got = ask.apply(this, arguments);
+            if (got) drawn.add(this);
+            return got;
+        };
+    });
 
     function caught(text) {
         latest = text.slice(0, 300);
@@ -59,7 +73,7 @@
         return before !== was;
     }
 
-    // what the window shows: '' for nothing, 'canvas' for canvases alone, else 'page'
+    // what the window shows: '' for nothing (blank canvases too), 'canvas' for canvases alone, else 'page'
     function shown() {
         var body = document.body, all = document.getElementsByTagName('*'), found = '';
         if (body && String(body.innerText || '').trim() || all.length > MANY) return 'page';
@@ -67,7 +81,7 @@
             var tag = String(all[i].tagName).toUpperCase(), r = all[i].getBoundingClientRect();
             if (r.width < 2 || r.height < 2 || r.right <= 0 || r.bottom <= 0
                 || r.left >= window.innerWidth || r.top >= window.innerHeight) continue; // not on the screen
-            if (tag === 'CANVAS') found = 'canvas';
+            if (tag === 'CANVAS' && drawn.has(all[i])) found = 'canvas';
             else if (/^(IMG|SVG|VIDEO|OBJECT|EMBED|I?FRAME|INPUT|BUTTON|SELECT|TEXTAREA)$|-/.test(tag) // "-": its own
                 || window.getComputedStyle(all[i]).backgroundImage !== 'none') return 'page';
         }

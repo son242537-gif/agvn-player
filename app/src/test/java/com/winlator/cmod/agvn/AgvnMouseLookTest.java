@@ -66,6 +66,28 @@ public class AgvnMouseLookTest {
         assertFalse("hidden again but no warp yet: a tap goes where the finger is", look.locked());
     }
 
+    /** Wine's driver says it the moment the game clips its cursor to a point, agvn-winhandler.exe at its next look. */
+    @Test
+    public void heldFromTheMomentWineClipsTheCursorUntilItLetsGo() {
+        long[] now = {1000};
+        AgvnMouseLook look = new AgvnMouseLook(() -> false, () -> now[0]);
+        com.winlator.cmod.xserver.Pointer.Button left = com.winlator.cmod.xserver.Pointer.Button.BUTTON_LEFT;
+        assertFalse("a touch goes where the finger is", look.move(500, 300));
+        look.clipped(640, 360);
+        assertTrue(look.locked());
+        assertTrue("a finger's movement goes to the game", look.move(500, 300));
+        assertTrue("a press waits: a drag turns the camera", look.pressLater(left));
+        now[0] += 60_000;
+        assertTrue("for as long as Wine holds it", look.locked());
+        look.unclipped(); // a menu
+        assertFalse(look.locked());
+        assertFalse(look.move(500, 300));
+        look.reported(AgvnMouseLook.LOCKED);
+        look.clipped(640, 360);
+        look.unclipped();
+        assertTrue("agvn-winhandler.exe has the last word", look.locked());
+    }
+
     @Test
     public void whileTheCursorIsHeldADragClicksNothingAndATapClicks() {
         AgvnMouseLook look = new AgvnMouseLook(() -> true, () -> 0L);

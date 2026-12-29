@@ -7,4 +7,19 @@
     <string name="agvn_nc_stop_files">Một tệp của game bị thiếu hoặc hỏng, thường do tải về chưa trọn vẹn. Khi bạn thoát game, app sẽ chỉ cách sửa.</string>
     <string name="agvn_nc_stop_webview_old">%1$s của máy đã cũ (bản %2$d) nên có thể không chạy được game này.</string>
     <string name="agvn_nc_stop_webview_update">Hãy cập nhật rồi mở lại game.</string>
+    <string name="agvn_nc_load">Đang nạp game…</string>
+    <string name="agvn_nc_load_long">Đang nạp game… Game nặng có thể lâu hơn. Chờ lâu quá thì mở menu ☰, chọn \"Nạp lại game\".</string>
+    <string name="agvn_nc_reload">Nạp lại game</string>
+    <string name="agvn_nc_reload_title">Nạp lại game?</string>
+    <string name="agvn_nc_reload_detail">Game mở lại từ đầu. Đoạn chơi chưa lưu sẽ mất.</string>
+    <string name="agvn_nc_reload_yes">Nạp lại</string>
+    <string name="agvn_nc_cool">30 FPS, mát máy</string>
+    <string name="agvn_nc_cool_no">Game này chỉ chạy đúng tốc độ ở 60 FPS, nên giữ nguyên 60 FPS.</string>
+    <string name="agvn_nc_cool_heat">Chọn \"30 FPS, mát máy\" thì máy mát hơn, game vẫn chạy đúng tốc độ, chỉ kém mượt.</string>
+    <string name="agvn_nc_ram_free">RAM trống còn %1$s.</string>
+    <string name="agvn_nc_resume_title">Chơi tiếp chỗ đang dở?</string>
+    <string name="agvn_nc_resume_detail">App đã giữ lại chỗ bạn đang chơi lúc %1$s. Các file save của bạn vẫn còn nguyên.</string>
+    <string name="agvn_nc_resume_yes">Chơi tiếp</string>
+    <string name="agvn_nc_resume_no">Bỏ qua</string>
+    <string name="agvn_nc_resume_failed">Không mở lại được chỗ đang dở. Hãy vào game bằng save của bạn.</string>
 </resources>

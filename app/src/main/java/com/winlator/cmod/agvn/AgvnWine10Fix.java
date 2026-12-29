@@ -45,19 +45,29 @@ final class AgvnWine10Fix {
      * ended as its movie began ({@link #MOVIE_CRASH}), a movie Proton 10 may read.
      */
     static AgvnFixes.Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding) {
-        if (AgvnWine10.newer(s.container) || "1".equals(s.getExtra(AgvnGameMove.EXTRA_NOT_TEN))) return null;
+        if (AgvnWine10.newer(s.container) || AgvnWine10.failed(s) || AgvnWineMono.staysOnNine(s)) return null;
         boolean any = finding != null && (WINE_GONE.equals(finding.id()) || MOVIE_CRASH.equals(finding.id()));
-        // an Unreal game with Electra's movies too: on Proton 9 they show with lines across them, and no way led it
-        // to Proton 10 to see whether its newer sharing of textures plays them (POCO F8 Pro, 13/12/2026)
-        if (!any && !AgvnElectra.found(s) && !GameExeResolver.chromiumShell(AgvnEngineLogs.gameDir(s))) return null;
+        if (!any && !GameExeResolver.chromiumShell(AgvnEngineLogs.gameDir(s))) return null;
         return new AgvnFixes.Fix(ID, a.getString(R.string.agvn_fix_wine_new), null);
     }
 
     /** The move when Proton 10's container is there, else the mark {@link #prepare} acts on; the caller saves. */
     static void apply(Context ctx, Shortcut s) {
         Container ten = AgvnWine10.find(new ContainerManager(ctx).getContainers(), true);
-        if (ten != null) s.putExtra(AgvnGameMove.EXTRA_TO, String.valueOf(ten.id));
+        if (ten != null) to(s, ten);
         else s.putExtra(EXTRA_WANTED, "1");
+    }
+
+    /** Marks the move to {@code ten}, and where the game comes from; the caller saves. */
+    private static void to(Shortcut s, Container ten) {
+        s.putExtra(AgvnWine10.EXTRA_FROM, String.valueOf(s.container.id));
+        s.putExtra(AgvnGameMove.EXTRA_TO, String.valueOf(ten.id));
+    }
+
+    /** From a running game (the movie bar): the move asked for, saved; the caller starts the game again. */
+    static void request(Shortcut s, Container ten) {
+        to(s, ten);
+        s.saveData();
     }
 
     /** Before a library start (PreLaunchCheck): Proton 10 unpacked for a game that wants it, then {@code next}. */
@@ -87,11 +97,11 @@ final class AgvnWine10Fix {
                     // its screen is gone already
                 }
                 s.putExtra(EXTRA_WANTED, null);
-                if (ten != null) s.putExtra(AgvnGameMove.EXTRA_TO, String.valueOf(ten.id));
+                if (ten != null) to(s, ten);
                 else if (fetched) Toast.makeText(a, R.string.agvn_wine10_failed, Toast.LENGTH_LONG).show();
                 s.saveData();
                 if (ten == null) AgvnRepairCheck.notFetched(a, s, ID);
-                if (!a.isFinishing() && !a.isDestroyed()) next.run(); // on Proton 9 as before when it could not
+                if (!a.isFinishing() && !a.isDestroyed()) next.run(); // on the Wine it had when it could not
             });
         }, "AgvnWine10").start();
     }

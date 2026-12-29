@@ -7,8 +7,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import com.winlator.cmod.core.GameSaveManager;
-
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -125,7 +123,7 @@ public class AgvnRenpySavesTest {
     public void aBackupOfTheWindowsUserFolderReachesAGameOnChayNhe() throws Exception {
         write(new File(profile, APPDATA + "/" + SLOT), "backed up");
         File backup = new File(saves, "Vn_1700000000000.zip");
-        GameSaveManager.writeZip(profile, Collections.singletonList(APPDATA), backup);
+        AgvnOldBackup.write(profile, Collections.singletonList(APPDATA), backup);
         AgvnRenpyPhone b = renpy7("b", true), windows = renpy7("w", false);
         write(b.own("9-9-LT1.save"), "shipped with the game");
         b.start();
@@ -141,7 +139,7 @@ public class AgvnRenpySavesTest {
         // two games in one backup: whose saves these are is not known
         write(new File(profile, "AppData/Roaming/RenPy/Other-2/" + SLOT), "of another game");
         File both = new File(saves, "Vn_1700000000001.zip");
-        GameSaveManager.writeZip(profile, null, both);
+        AgvnOldBackup.write(profile, null, both);
         write(b.seven(SLOT), "mine");
         b.take(both);
         assertEquals("mine", read(b.seven(SLOT)));

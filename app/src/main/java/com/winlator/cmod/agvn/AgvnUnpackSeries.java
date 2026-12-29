@@ -28,6 +28,11 @@ final class AgvnUnpackSeries {
         String name = AgvnArchiveNames.folderName(series.baseName);
         File staging = AgvnUnpackFiles.begin(gamesRoot, name);
         try {
+            // room for all of it, before any is unpacked: the last archive told that it is short after minutes of work
+            long content = 0;
+            for (File archive : series.archives)
+                content += AgvnUnpack.contentBytes(AgvnArchiveSeries.single(archive, series.baseName), password, sevenZip, listener);
+            AgvnUnpackFiles.checkRoom(content, gamesRoot, freeBytes);
             List<File> dirs = new ArrayList<>();
             List<String> tops = new ArrayList<>();
             int files = 0, rejected = 0;

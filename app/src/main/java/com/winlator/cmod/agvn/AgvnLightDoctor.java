@@ -36,10 +36,9 @@ public final class AgvnLightDoctor {
     public static synchronized void check(Context ctx) {
         try {
             Properties p = AgvnLightSession.read(ctx);
-            if (p.isEmpty()) return;
+            if (p.isEmpty() || playing(ctx, p)) return;
             boolean ended = "1".equals(p.getProperty(AgvnLightSession.ENDED));
             int pid = (int) number(p.getProperty(AgvnLightSession.PID));
-            if (!ended && alive(ctx, pid, p.getProperty(AgvnLightSession.PROCESS, ""))) return; // still playing
             AgvnLightSession.clear(ctx);
             long start = number(p.getProperty(AgvnLightSession.START));
             String renpyError = renpyError(p, start);
@@ -57,6 +56,16 @@ public final class AgvnLightDoctor {
         } catch (RuntimeException e) {
             Log.w(TAG, "doctor: light game end not read", e);
         }
+    }
+
+    /** True while a light game is played. */
+    static boolean playing(Context ctx) {
+        return playing(ctx, AgvnLightSession.read(ctx));
+    }
+
+    private static boolean playing(Context ctx, Properties p) {
+        return !"1".equals(p.getProperty(AgvnLightSession.ENDED))
+                && alive(ctx, (int) number(p.getProperty(AgvnLightSession.PID)), p.getProperty(AgvnLightSession.PROCESS, ""));
     }
 
     /** The game of session {@code p} in the library, or null when it is not there. */
@@ -79,7 +88,7 @@ public final class AgvnLightDoctor {
             ev.lines.addAll(java.util.Arrays.asList(error.split("\\r?\\n"))); // a file it lacks: "corrupt-files"
         }
         if (exit != null) {
-            ev.killedReason = exit.reason;
+            ev.killedReason = exit.cause();
             ev.killedImportance = exit.importance;
             ev.crashed = exit.reason == REASON_CRASH || exit.reason == REASON_CRASH_NATIVE;
             ev.frozen = exit.reason == REASON_ANR;
@@ -94,7 +103,7 @@ public final class AgvnLightDoctor {
      */
     private static void saveEnd(File dir, AgvnExitReason.Exit exit) {
         boolean crash = exit.reason == REASON_CRASH || exit.reason == REASON_CRASH_NATIVE;
-        String how = AgvnExitReason.describe(exit.reason);
+        String how = AgvnExitReason.describe(exit.cause());
         AgvnLightLog.add(dir, "end=" + (crash ? "crash: " : "") + how + " (" + exit.description + ")\n"
                 + (exit.tombstone != null ? "tombstone=" + CRASH_FILE + "\n" : ""));
         if (exit.tombstone != null) FileUtils.writeString(new File(dir, CRASH_FILE), exit.tombstone + "\n");

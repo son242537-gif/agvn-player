@@ -5,10 +5,12 @@ import java.io.File;
 import java.util.Properties;
 
 /**
- * The "Chạy nhẹ" toolkit's settings, in files/agvn-light.properties: keys hidden per game, the keys' opacity, the
- * HUD, each game's own key set and the key profile it was made from, its speed of "Tua nhanh", and the profile picked
- * for each game when it last ran ({@link AgvnLightPick}). A file rather than SharedPreferences, because the Ren'Py and RPG Maker games run
- * in processes of their own and SharedPreferences keeps each process's first read. Pure Java.
+ * The "Chạy nhẹ" toolkit's settings, in files/agvn-light.properties: keys hidden per game, the keys' opacity and
+ * vibration, the HUD, each game's own key set and the key profile it was made from, its speed of "Tua nhanh", how its
+ * picture is enlarged, whether it is played upright, and the profile picked for each game when it last ran
+ * ({@link AgvnLightPick}). A file rather than
+ * SharedPreferences, because the Ren'Py and RPG Maker games run in processes of their own and SharedPreferences keeps
+ * each process's first read. Pure Java.
  */
 final class AgvnLightPrefs {
     /** As the Windows controls start (InputControlsView.DEFAULT_OVERLAY_OPACITY). */
@@ -54,6 +56,16 @@ final class AgvnLightPrefs {
         save();
     }
 
+    /** As {@link #fastOffered}, for "Lưu", "Tải" and "Tự chạy" ({@link AgvnReadingKeys}). */
+    boolean readingOffered(String game) {
+        return "1".equals(props.getProperty("reading." + game));
+    }
+
+    void setReadingOffered(String game) {
+        props.setProperty("reading." + game, "1");
+        save();
+    }
+
     /** How many times as fast "Tua nhanh" runs this game ({@link AgvnFastForward#speed}); 0: not picked yet. */
     int fastSpeed(String game) {
         return number(props.getProperty("fastSpeed." + game));
@@ -61,6 +73,39 @@ final class AgvnLightPrefs {
 
     void setFastSpeed(String game, int speed) {
         props.setProperty("fastSpeed." + game, String.valueOf(speed));
+        save();
+    }
+
+    /** "30 FPS, mát máy" ({@link AgvnLightCool}). */
+    boolean cool(String game) {
+        return "1".equals(props.getProperty("cool." + game));
+    }
+
+    void setCool(String game, boolean on) {
+        if (on) props.setProperty("cool." + game, "1");
+        else props.remove("cool." + game);
+        save();
+    }
+
+    /** How mkxp-z enlarges this game's picture ({@link AgvnRgssScaling}). */
+    int scaling(String game) {
+        return AgvnRgssScaling.of(props.getProperty("scaling." + game));
+    }
+
+    void setScaling(String game, int mode) {
+        props.setProperty("scaling." + game, String.valueOf(mode));
+        save();
+    }
+
+    /** "Xoay dọc" ({@link AgvnUpright}). */
+    boolean upright(String game) {
+        return "1".equals(props.getProperty("upright." + game));
+    }
+
+    void setUpright(String game, boolean on) {
+        if (on == upright(game)) return; // told at every pause: what another game's process kept since would be lost
+        if (on) props.setProperty("upright." + game, "1");
+        else props.remove("upright." + game);
         save();
     }
 
@@ -74,6 +119,19 @@ final class AgvnLightPrefs {
 
     void setOpacity(float opacity) {
         props.setProperty("opacity", String.valueOf(AgvnLightLayout.clamp(opacity, MIN_OPACITY, 1f)));
+        save();
+    }
+
+    /** "Rung khi chạm màn hình" as last set in a "Chạy nhẹ" game; null: as in Windows games ({@link AgvnKeyVibration}). */
+    Boolean vibrates() {
+        String set = props.getProperty("vibrates");
+        return set != null ? set.equals("1") : null;
+    }
+
+    /** {@code on} null: the Windows games have it now. */
+    void setVibrates(Boolean on) {
+        if (on != null) props.setProperty("vibrates", on ? "1" : "0");
+        else props.remove("vibrates");
         save();
     }
 
