@@ -70,4 +70,47 @@
     <string name="agvn_nc_nen_patch_undoing">Đang hoàn tác %1$s · %2$d%%</string>
     <string name="agvn_nc_nen_patch_undone">Đã hoàn tác %1$s. Các tệp của game đã như trước khi chép.</string>
     <string name="agvn_nc_nen_patch_undo_failed">Chưa hoàn tác được hết %1$s (lỗi: %2$s). Hãy bấm lại \"Chép bản dịch, bản vá\" rồi hoàn tác lần nữa.</string>
+    <string name="agvn_nc_nen_left_spent">Lần trước giải nén \"%1$s\" bị dừng giữa chừng. App đã giữ lại phần giải nén xong (%2$s), vì tệp nén của phần đó đã xóa.\n\nGiải nén tiếp phần còn lại nhé? Nếu xóa thì phải tải lại từ đầu.</string>
+    <string name="agvn_nc_nen_left_go_on">Giải nén tiếp</string>
+    <string name="agvn_nc_nen_kept">App đã giữ lại phần giải nén xong, vì tệp nén của phần đó đã xóa. Để làm tiếp, hãy chọn lại một tệp còn lại của bộ này trong \"Thêm từ tệp nén\".</string>
+    <string name="agvn_nc_nen_stopped_title">Đã dừng giải nén</string>
+    <string name="agvn_nc_nen_deleting_title">Không đủ chỗ cho cả bộ</string>
+    <string name="agvn_nc_nen_deleting_ask">Còn thiếu khoảng %1$s để vừa giữ các tệp nén vừa giải nén game.\n\nApp có thể giải nén xong tệp nào thì xóa luôn tệp đó để lấy chỗ. Các tệp đã xóa không lấy lại được: nếu một tệp sau bị hỏng, bạn chỉ cần tải lại tệp hỏng đó.\n\nApp thấy bộ này có %2$d tệp, tệp cuối là \"%3$s\". Nếu bộ còn tệp khác, hãy tải đủ trước đã.\n\nBạn có đồng ý không?</string>
+    <string name="agvn_nc_nen_deleting_yes">Giải nén và xóa dần</string>
+    <string name="agvn_nc_nen_card_title">Máy không đủ chỗ</string>
+    <string name="agvn_nc_nen_card_ask">Bộ nhớ máy còn thiếu khoảng %1$s để giải nén game này. Thẻ nhớ còn trống %2$s.\n\nGiải nén vào thẻ nhớ nhé? Game nằm trên thẻ sẽ mở và tải cảnh chậm hơn.</string>
+    <string name="agvn_nc_nen_card_yes">Giải nén vào thẻ nhớ</string>
+    <string name="agvn_nc_nen_card_old_android">Thẻ nhớ còn đủ chỗ, nhưng Android trên máy này không cho app ghi vào thẻ. Việc này cần Android 11 trở lên.</string>
+    <string name="agvn_nc_nen_card_big_file">Thẻ nhớ còn đủ chỗ, nhưng thẻ đang dùng kiểu FAT32, không chứa được tệp lớn hơn 4 GB như trong game này. Muốn dùng, hãy chép hết dữ liệu trên thẻ ra máy tính rồi định dạng lại thẻ kiểu exFAT.</string>
+    <string name="agvn_nc_nen_place_action">Chuyển sang thẻ nhớ hoặc bộ nhớ máy</string>
+    <string name="agvn_nc_nen_place_no_card">App không thấy thẻ nhớ nào trong máy.</string>
+    <string name="agvn_nc_nen_place_shared">Thư mục của game này còn chứa thứ khác nên app không tự chuyển. Hãy để game trong một thư mục riêng rồi thêm lại.</string>
+    <string name="agvn_nc_nen_place_unknown">App không tìm được thư mục riêng của game này nên không chuyển được. Hãy thêm lại game từ thư mục của nó rồi thử lại.</string>
+    <string name="agvn_nc_nen_place_no_room">Nơi chuyển tới còn thiếu khoảng %1$s chỗ trống.</string>
+    <string name="agvn_nc_nen_place_to_card">Chuyển cả thư mục game (%1$s) sang thẻ nhớ?\n\nBộ nhớ máy sẽ trống thêm, nhưng game sẽ mở và tải cảnh chậm hơn. Khi tháo thẻ thì không chơi được game này. Save vẫn còn.</string>
+    <string name="agvn_nc_nen_place_to_phone">Chuyển cả thư mục game (%1$s) từ thẻ nhớ về bộ nhớ máy?\n\nGame sẽ mở và tải cảnh nhanh hơn. Save vẫn còn.</string>
+    <string name="agvn_nc_nen_place_yes">Chuyển</string>
+    <!-- an Android game that comes in parts (.xapk, .apks); %1$s: the file or the game -->
+    <string name="agvn_nc_nen_apk_ask">\"%1$s\" là bản Android của game, không phải bản Windows. App cài giúp bạn được, như một ứng dụng thường. Game sẽ không nằm trong thư viện của AGVN Player.</string>
+    <!-- added to the text before, for a game with .obb files -->
+    <string name="agvn_nc_nen_apk_data">Gói này còn có phần dữ liệu riêng. Android không cho app khác chép phần đó vào game, nên cài xong game có thể đòi tải thêm hoặc không vào được.</string>
+    <string name="agvn_nc_nen_apk_install">Cài game</string>
+    <string name="agvn_nc_nen_apk_unread">Không đọc được gói này, thường do tải về chưa trọn vẹn. Hãy tải lại rồi thử lần nữa.</string>
+    <string name="agvn_nc_nen_apk_title">Đang chuẩn bị cài %1$s</string>
+    <string name="agvn_nc_nen_apk_progress">Đang chuẩn bị cài %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_apk_ready">%1$s đã sẵn sàng để cài.</string>
+    <string name="agvn_nc_nen_apk_done">Đã cài xong %1$s. Mở game ở màn hình chính của máy.</string>
+    <!-- %2$s: why, from Android -->
+    <string name="agvn_nc_nen_apk_failed">Chưa cài được %1$s: %2$s.</string>
+    <!-- a web game packed into one file, before it is added; %1$s: the room it takes, %2$s: the room there is -->
+    <string name="agvn_nc_nen_web_ask">Game này được đóng gói trong một tệp nên hiện chỉ chạy được bằng Windows.\n\nApp có thể bung game ra một lần để \"Chạy nhẹ\", thường mượt hơn và đỡ nóng máy. Cần thêm %1$s chỗ trống, máy còn %2$s. Các tệp gốc vẫn giữ nguyên.\n\nNếu \"Chạy nhẹ\" bị lỗi, bạn vẫn đổi sang Windows được.</string>
+    <string name="agvn_nc_nen_web_yes">Bung ra để chạy nhẹ</string>
+    <string name="agvn_nc_nen_web_title">Đang bung %1$s</string>
+    <string name="agvn_nc_nen_web_progress">Đang bung %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_web_done">Đã bung xong %1$s. Chạm để thêm game vào thư viện.</string>
+    <string name="agvn_nc_nen_web_failed">Chưa bung được game này. Bạn vẫn thêm và chạy được bằng Windows.</string>
+    <string name="agvn_nc_nen_web_again_ask">Game này đã có bản khác, nhưng \"Chạy nhẹ\" vẫn dùng bản đã bung lần trước.\n\nBung lại để chơi bản mới nhé? Cần thêm %1$s chỗ trống, máy còn %2$s. Save vẫn còn. Nếu trước đây bạn đã chép thêm bản dịch, bản vá cho game này thì có thể phải chép lại.</string>
+    <string name="agvn_nc_nen_web_again_yes">Bung lại</string>
+    <string name="agvn_nc_nen_web_again_done">Đã bung lại xong %1$s.</string>
+    <string name="agvn_nc_nen_web_again_failed">Game này đã có bản khác nhưng app chưa bung lại được, nên \"Chạy nhẹ\" vẫn chơi bản cũ. Muốn chơi bản mới, hãy đổi game sang chạy bằng Windows.</string>
 </resources>

@@ -156,7 +156,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         }
         webView.setWebChromeClient(new AgvnHtmlConsole(logs,
                 AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED)));
-        if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host, new File(root, AgvnHtmlSaves.FOLDER));
+        if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host, AgvnHtmlSaves.folder(root));
         if (rpgMaker) webView.addJavascriptInterface(new AgvnHtmlSaves(root), AgvnHtmlSaves.NAME); // saves as on a PC
         else webView.addJavascriptInterface(store, AgvnHtmlStore.NAME);
         webView.addJavascriptInterface(new AgvnPageKeyboard(this, webView), AgvnPageKeyboard.NAME); // a field's keyboard

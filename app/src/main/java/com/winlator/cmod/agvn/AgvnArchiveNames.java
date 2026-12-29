@@ -34,19 +34,18 @@ public final class AgvnArchiveNames {
      * The charset of the names a ZIP stores without the UTF-8 flag, decided for all of them together ({@code names}:
      * their raw bytes). Valid UTF-8 is UTF-8; else Shift-JIS (CP932) or GBK when the bytes are valid there (Shift-JIS
      * unless it would give half-width katakana, the sign of Chinese text read as Japanese); else CP437, ZIP's own.
+     * Korean and Traditional Chinese, valid GBK too as a rule, are told by {@link AgvnNameLanguage}.
      */
     public static Charset charsetFor(List<byte[]> names) {
         if (allDecode(names, StandardCharsets.UTF_8)) return StandardCharsets.UTF_8;
         Charset sjis = charset("windows-31j", "Shift_JIS"), gbk = charset("GBK", "GB2312");
         boolean japanese = sjis != null && allDecode(names, sjis), chinese = gbk != null && allDecode(names, gbk);
-        if (japanese && chinese && halfWidthKana(names, sjis)) return gbk;
-        if (japanese) return sjis;
-        if (chinese) return gbk;
-        Charset dos = charset("IBM437", "Cp437");
-        return dos != null ? dos : StandardCharsets.ISO_8859_1;
+        if (japanese && !halfWidthKana(names, sjis)) return sjis;
+        Charset dos = charset("IBM437", "Cp437"), guess = chinese ? gbk : japanese ? sjis : dos;
+        return AgvnNameLanguage.better(names, guess != null ? guess : StandardCharsets.ISO_8859_1);
     }
 
-    private static Charset charset(String... tries) {
+    static Charset charset(String... tries) {
         for (String name : tries) {
             try {
                 return Charset.forName(name);
@@ -62,7 +61,7 @@ public final class AgvnArchiveNames {
         return true;
     }
 
-    private static String strict(byte[] bytes, Charset cs) {
+    static String strict(byte[] bytes, Charset cs) {
         try {
             return cs.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
                     .decode(ByteBuffer.wrap(bytes)).toString();

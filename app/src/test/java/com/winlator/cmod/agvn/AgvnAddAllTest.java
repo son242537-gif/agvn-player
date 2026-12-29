@@ -92,9 +92,12 @@ public class AgvnAddAllTest {
         game("Collection", "one.exe", "two.exe", "x.dll");
         file("AGVN/Sai/agvn-profile.json", "{\"schemaVersion\":1,\"name\":\"Sai\",\"env\":{\"A B\":\"1\"}}");
         game("Sai", "Sai.exe", "x.dll");
+        file("AGVN/Goi/agvn-profile.json", "{\"schemaVersion\":1,\"name\":\"Goi\",\"exe\":\"Goi.exe\"}");
+        game("Goi", "Goi.exe", "x.dll"); // its pages are packed: "Thêm game" asks whether to unpack them
+        Files.write(new File(tmp.getRoot(), "AGVN/Goi/package.nw").toPath(), AgvnWebPackTest.zip(AgvnWebPackTest.MV));
         file("AGVN/Thieu/agvn-profile.json", "{\"schemaVersion\":1,\"name\":\"Thieu\",\"exe\":\"None.exe\"}");
         List<AgvnImportEntry> rows = listed();
-        assertEquals("a row for each, two for the collection", 11, rows.size());
+        assertEquals("a row for each, two for the collection", 12, rows.size());
         List<AgvnAddAll.Game> library = Collections.singletonList(new AgvnAddAll.Game("Duong Ve 1.0", new File("/x/Game.exe")));
         assertEquals(Collections.singletonList("Tot"), names(AgvnAddAll.plain(rows, NONE, library)));
 

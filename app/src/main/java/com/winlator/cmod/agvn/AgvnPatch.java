@@ -31,6 +31,8 @@ final class AgvnPatch {
     private static final String LIST = "danh-sach.txt", OLD = "cu", NEW = "moi";
     /** The lines of the list, after the name: a file it replaced, a file and a folder that were not there. */
     private static final String REPLACED = "R|", ADDED = "N|", FOLDER = "D|";
+    /** And the pages the game had unpacked then ({@link AgvnWebPackMark#of}). */
+    private static final String PAGES = "W|";
 
     private final File game, dir;
     private final List<String> lines;
@@ -95,6 +97,7 @@ final class AgvnPatch {
             total += e.getValue().length();
         }
         lines.add(name.replace('\n', ' '));
+        if (AgvnWebPack.folder(game) != null) lines.add(PAGES + AgvnWebPackMark.of(game));
         lines.addAll(folders);
         lines.addAll(files);
         int[] taken = numbers(game);
@@ -139,10 +142,16 @@ final class AgvnPatch {
         return name.endsWith(".rpy") || name.endsWith(".rpym") ? path + "c" : null;
     }
 
-    /** The game's files as they were before it. What fails can be tried again: the rest of it is still known. */
+    /**
+     * The game's files as they were before it. What fails can be tried again: the rest of it is still known. Pages unpacked
+     * since ({@link AgvnWebPack}) have nothing of the patch, and stay: its files are of an older version.
+     */
     void undo() throws IOException {
+        String now = PAGES + AgvnWebPackMark.of(game);
+        boolean others = lines.stream().skip(1).anyMatch(line -> line.startsWith(PAGES) && !line.equals(now));
         for (int i = lines.size() - 1; i > 0; i--) {
             String line = lines.get(i), path = line.substring(Math.min(line.length(), REPLACED.length()));
+            if (line.startsWith(PAGES) || others && path.startsWith(AgvnWebPack.FOLDER + "/")) continue;
             File at = target(game, path);
             if (line.startsWith(REPLACED)) {
                 File old = target(new File(dir, OLD), path);
