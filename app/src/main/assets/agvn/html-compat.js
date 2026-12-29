@@ -18,7 +18,7 @@
  *     the app (window.AgvnSaves): "Nhập save" / "Xuất save" and the Windows version reach them. Saves the browser kept
  *     before are carried over while the folder holds none. A plugin's own data (achievements, a gallery) is the file
  *     its PC version writes, never the game's settings; when the folder will not take it, it stays in the browser and
- *     the game goes on.
+ *     the game goes on. All of it works from the first plugin on, which may read its data as it loads, as on a PC.
  *  7. The page counts as the picked window while it shows (document.hasFocus): RPG Maker MZ moves its scenes only
  *     then, and WebView can leave the page without the focus, so every MZ game stood still on its first scene.
  *  8. Other NW.js games made of pages (the app sets __agvnNwjs first, AgvnNwjsGame) also get `nw` as NW.js has it,
@@ -602,6 +602,34 @@
         } else if (typeof SM.saveToForage === 'function') mzSaves(SM, saves, fromBrowser);
     }
 
+    // MZ, while its plugins load. On a PC a save is a file, and one that is not there an error. A browser's save has the
+    // game's id in its key, from data/System.json, which comes after the plugins: one that read its own data as it loaded
+    // (StorageManager.loadObject) stopped the game at start, "Cannot read properties of null (reading 'advanced')"
+    // (12/2026). The id is read for that question alone: $dataSystem stays null, as on a PC. Looked at after each script,
+    // for a plugin that brings its own of the two functions
+    var systemFile;
+    function savesBeforeData(SM) {
+        var key = SM && SM.forageKey, load = SM && SM.loadFromForage;
+        if (typeof key !== 'function' || typeof load !== 'function') return;
+        if (!key.__agvnEarly) SM.forageKey = function () {
+            if (window.$dataSystem) return key.apply(this, arguments);
+            if (systemFile === undefined) {
+                try { systemFile = JSON.parse(httpGet('/data/System.json').responseText); } catch (e) { systemFile = null; }
+            }
+            window.$dataSystem = systemFile;
+            try { return key.apply(this, arguments); } finally { window.$dataSystem = null; }
+        };
+        if (!load.__agvnEarly) SM.loadFromForage = function () {
+            var self = this, args = arguments;
+            if (window.$dataSystem) return load.apply(self, args);
+            return new Promise(function (done) { done(load.apply(self, args)); }).then(function (zip) {
+                if (!zip) throw new Error('Savefile not found'); // the engine's own words on a PC
+                return zip;
+            });
+        };
+        SM.forageKey.__agvnEarly = SM.loadFromForage.__agvnEarly = true;
+    }
+
     // MV with its saves as files: a slot is this game's when the global file lists it with this game's id, as NW.js
     // takes it on a PC. A browser's rule also wants the slot's title to be the game's title, which a plugin naming each
     // slot after its map or chapter changes (DataManager.makeSavefileInfo: AutoSaveTitle...): every save was "another
@@ -1057,6 +1085,10 @@
     if (typeof document.addEventListener === 'function') {
         document.addEventListener('load', function scripts() {
             if (formTaps()) document.removeEventListener('load', scripts, true);
+        }, true);
+        document.addEventListener('load', function () { // 6: before the next script, which may be the first plugin
+            filesForSaves(window.StorageManager);
+            savesBeforeData(window.StorageManager);
         }, true);
         document.addEventListener('focusin', function (ev) { fitSoon(ev.target); }, true);
         window.addEventListener('resize', function () { fitSoon(document.activeElement); });

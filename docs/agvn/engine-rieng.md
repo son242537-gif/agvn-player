@@ -624,6 +624,10 @@ Cannot write save/fileMy Plugin Data.rpgsave". Lỗi có từ bản 0.1.24 (mã 
       app cho nó file riêng `file<mã>.rpgsave` (`file-15.rpgsave`), và khoá riêng khi phải vào bộ nhớ trình duyệt.
     - Dữ liệu plugin bản cũ đã ghi vào `config.rpgsave` vẫn đọc được, và được chép ra file riêng ngay lần đọc đầu. Chỉ
       nhận khi file đó không phải cài đặt: cài đặt của MV luôn có `alwaysDash` và `bgmVolume`.
+  - **Plugin đọc dữ liệu riêng ngay lúc các plugin đang nạp (29/12/2026):** trên PC đó chỉ là đọc một file. Trong trình
+    duyệt, khoá save của MZ có mã game lấy từ `data/System.json`, tệp chỉ có sau khi plugin nạp xong, nên game dừng ngay
+    lúc mở: "Cannot read properties of null (reading 'advanced')". Nay save ra file có hiệu lực trước plugin đầu tiên (cả
+    MV), mã game được đọc riêng cho câu hỏi đó, và chưa có save thì plugin nhận lỗi "Savefile not found" như trên PC.
   - Không đổi `path.join` cho giữ dấu `/` cuối như Node. Plugin tự ghi file bằng `fs` đang để dữ liệu trong trình duyệt
     theo đường cũ (`/savemydata.json`); đổi thì dữ liệu đó không đọc lại được.
 - **Thử máy:**
