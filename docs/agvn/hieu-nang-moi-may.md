@@ -244,8 +244,14 @@ Game chậm đều dưới 20 FPS thì app tự hỏi người chơi ngay trên 
 
 1. **Nhiệt cho game "Chạy nhẹ":** có cảnh báo RAM và nhiệt từ 29/12/2026 (xem 'Game "Chạy nhẹ"' ở trên). Còn thiếu: game
    KiriKiri, vì màn của nó không dùng bộ công cụ chung; và "30 FPS, mát máy" cho game không phải RPG Maker MV/MZ.
-2. **Ưu tiên nhân CPU mạnh:** nhánh `agvn/p44-game-cpu` dùng ADPF và `nice -2`, đo trên POCO thấy có lợi. Nên gộp vào
-   sau khi thử thêm một máy Mediatek, vì HyperOS bỏ việc ghim nhân.
+2. **Ưu tiên nhân CPU mạnh:** có từ sau bản 0.1.148, tắt sẵn (`AgvnMainFirst`): ô "Ưu tiên luồng chính của game (thử
+   nghiệm)" dưới "Giới hạn FPS", lưu riêng từng game, đặt luồng chính của game ở `nice -2`.
+   - Trước đây tệp này viết nhánh `agvn/p44-game-cpu` "đo trên POCO thấy có lợi": không đúng, nhánh đó chưa có số FPS
+     trước và sau. Số nó có: app khác để luồng chính ở `nice -2` thì luồng nằm trên nhân 6-7 trong 35/40 lần xem, còn AGVN ở
+     `nice 0` thì ở nhân 5.
+   - Hai phần kia của nhánh không lấy: ADPF một mình không đổi gì, và HyperOS gỡ việc ghim nhân hơn 600 lần mỗi phút.
+   - `su-kien.txt` ghi một dòng cho mỗi quãng chơi bật và tắt: FPS, luồng chính bận bao nhiêu, chạy trên nhân nào. Phiếu
+     đo A/B ở lượt 1 của `phieu-thu-may.md`, cần POCO và một máy MediaTek. Cả hai máy không hơn ít nhất 5% FPS thì bỏ ô này.
 3. **Máy RAM 3–4 GB:** mức "Siêu nhẹ" tự động cho máy dưới 4,5 GB RAM. Cần đo trước trên một máy 4 GB: chữ ở
    640×360 có thể khó đọc.
 4. **Mali/PowerVR:**

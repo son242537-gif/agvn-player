@@ -59,6 +59,7 @@ public final class AgvnSlowWatch {
     private final Shortcut shortcut;
     private final Runnable exitGame;
     private final AgvnLoadProbe probe = new AgvnLoadProbe(AgvnLoadProbe.Threads.WINE);
+    private final AgvnMainFirst mainFirst;
     private final ArrayDeque<Sample> samples = new ArrayDeque<>();
     private ScheduledExecutorService poller;
     private volatile long lastMs;
@@ -70,6 +71,7 @@ public final class AgvnSlowWatch {
         this.activity = activity;
         this.shortcut = shortcut;
         this.exitGame = exitGame;
+        mainFirst = new AgvnMainFirst(shortcut);
     }
 
     public synchronized void start() {
@@ -96,6 +98,7 @@ public final class AgvnSlowWatch {
         stop();
         if (!polling || SystemClock.uptimeMillis() - lastMs > 3 * POLL_S * 1000) return;
         AgvnFrozenRest.ended(new ArrayList<>(samples)); // for "Tự sửa lỗi": did a game that froze wait or work?
+        mainFirst.ended();
         String last = lastMinute(new ArrayList<>(samples));
         if (last != null) AgvnSessionLog.event(last);
         int tilerOoms = AgvnWineTail.get().tilerOoms();
@@ -110,6 +113,7 @@ public final class AgvnSlowWatch {
             List<Sample> window;
             synchronized (this) {
                 samples.addLast(new Sample(fps, probe.gpuPercent(now), probe.busiestThread(now), probe.mainThread()));
+                mainFirst.sampled(probe.game(), samples.getLast()); // the strong cores for its main thread, when switched on
                 AgvnWineGone.seen(probe.processes(), now); // which of Wine's processes went
                 AgvnFileLoad.sample(now); // files opened, for a game black at its end (AgvnDoctor)
                 AgvnStillLoading.read(probe.readMb()); // and data read

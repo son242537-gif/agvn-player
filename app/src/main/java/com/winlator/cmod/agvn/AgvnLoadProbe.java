@@ -37,6 +37,7 @@ final class AgvnLoadProbe {
     private List<String> pids = Collections.emptyList();
     private long lastMs;
     private double main = -1;
+    private String game;
 
     AgvnLoadProbe(Threads threads) {
         this.threads = threads;
@@ -56,6 +57,7 @@ final class AgvnLoadProbe {
         long ticksPerSecond = Os.sysconf(OsConstants._SC_CLK_TCK);
         double busiest = busiest(lastTicks, ticks, nowMs - lastMs, ticksPerSecond);
         main = mainThread(lastTicks, ticks, nowMs - lastMs, ticksPerSecond);
+        game = game(ticks);
         lastTicks.clear();
         lastTicks.putAll(ticks);
         lastMs = nowMs;
@@ -65,6 +67,11 @@ final class AgvnLoadProbe {
     /** The processes {@link #busiestThread} last looked at. */
     List<String> processes() {
         return pids;
+    }
+
+    /** The game's process at the last {@link #busiestThread}, or null. */
+    String game() {
+        return game;
     }
 
     /** The share of one core the game's main thread used up to the last {@link #busiestThread}; -1 when unknown. */
@@ -98,16 +105,19 @@ final class AgvnLoadProbe {
         return most * 1000.0 / ticksPerSecond / ms;
     }
 
-    /**
-     * The game is the process whose threads have worked the most so far. Wine runs a program's main thread in the
-     * thread with its process's own number.
-     */
-    static double mainThread(Map<String, Long> before, Map<String, Long> after, long ms, long ticksPerSecond) {
+    /** The process whose threads have worked the most so far, or null without any. */
+    static String game(Map<String, Long> ticks) {
         Map<String, Long> worked = new HashMap<>();
-        for (Map.Entry<String, Long> e : after.entrySet())
+        for (Map.Entry<String, Long> e : ticks.entrySet())
             worked.merge(e.getKey().substring(0, e.getKey().indexOf('/')), e.getValue(), Long::sum);
         String game = null;
         for (String pid : worked.keySet()) if (game == null || worked.get(pid) > worked.get(game)) game = pid;
+        return game;
+    }
+
+    /** Of {@link #game}. Wine runs a program's main thread in the thread with its process's own number. */
+    static double mainThread(Map<String, Long> before, Map<String, Long> after, long ms, long ticksPerSecond) {
+        String game = game(after);
         Long was = before.get(game + "/" + game), now = after.get(game + "/" + game);
         return was == null || now == null || ms <= 0 || ticksPerSecond <= 0 ? -1 : (now - was) * 1000.0 / ticksPerSecond / ms;
     }

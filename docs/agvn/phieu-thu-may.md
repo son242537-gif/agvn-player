@@ -42,6 +42,19 @@ Cần một game Unity đã chơi được, có phim, có thanh trượt (âm l�
 5. Lưu, bấm "Thoát game" rồi bấm Home ngay. Mở lại: save còn, nhật ký ghi `Thoát: game tự đóng sau … ms`.
 6. Đang chơi thì vuốt tắt app rồi mở lại: không bị hỏi gì, nhật ký ghi `Người chơi vuốt tắt AGVN`.
 7. Bật "Toàn màn hình cho mọi game", mở mỗi loại một game: kín màn hình, nút ở mép phải và mép dưới vẫn trúng.
+8. "Ưu tiên luồng chính của game", trên POCO và trên một máy MediaTek. Chọn game chậm vì CPU (HUD báo GPU dưới 85%), "Giới hạn
+   FPS" để Tắt, rút sạc, máy nguội. Đứng một chỗ trong cảnh đông vật nhất: **tắt 3 phút, bật 3 phút, tắt 3 phút, bật 3 phút**,
+   không thoát game, rồi tắt ô đó và "Gửi nhật ký". `su-kien.txt` có bốn dòng `Ưu tiên luồng chính của game …`, chép vào bảng.
+   Nhân nào mạnh thì xem xung từng cụm trong `thiet-bi.txt`.
+
+   | Máy, game | Quãng | FPS | Luồng chính (% một nhân) | Chạy trên nhân | Mức ưu tiên cao | Nhiệt pin |
+   |---|---|---|---|---|---|---|
+   | | tắt 1 | | | | | |
+   | | bật 1 | | | | | |
+   | | tắt 2 | | | | | |
+   | | bật 2 | | | | | |
+
+   Cả hai lần bật đều hơn hai lần tắt từ 5% FPS, trên cả hai máy: giữ ô này. "Mức ưu tiên cao" gần 0 khi bật là máy không cho.
 
 ## 2. "Tự sửa lỗi" từ đầu tới cuối
 

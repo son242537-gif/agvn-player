@@ -139,6 +139,7 @@ public class FpsLimiterControl extends LinearLayout {
         pacingHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         sliderGroup.addView(pacingHint, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
         addView(new com.winlator.cmod.agvn.AgvnHeatFps.Row(context, primary, onSurface, onSurfaceVariant)); // AGVN
+        addView(new com.winlator.cmod.agvn.AgvnMainFirst.Row(context, primary, onSurface, onSurfaceVariant)); // AGVN
         pacing.setOnCheckedChangeListener((button, checked) -> {
             updateLimitUi();
             if (!initializing) saveAndApply();
