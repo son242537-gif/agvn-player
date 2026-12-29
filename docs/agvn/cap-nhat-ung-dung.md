@@ -293,7 +293,10 @@ Link chạy được vì mọi release đều có file tên đúng `AGVN-Player.
 - Dùng làm nút "Tải AGVN Player" trên agvn.io, hoặc cho một địa chỉ ngắn như `agvn.io/tai` chuyển hướng về đây.
   Ra bản mới không phải đổi link.
 - Dung lượng ghi bằng tay ở hai chỗ, đoạn dưới đây và `release/HUONG-DAN-CAI-AGVN-PLAYER.txt`, rồi ở trang web. APK
-  lệch quá 20 MB so với số đó thì script đăng bản nhắc sửa.
+  lệch quá 20 MB so với số đó thì script đăng bản nhắc sửa. Sửa cả ba đúng lúc đăng bản chính, kể cả khi ra từng đợt, vì
+  link trên đổi sang bản mới ngay lúc đó. Đừng sửa trước; đăng bản thử thì link không đổi nên cũng chưa sửa.
+- **Bản kế tiếp phải sửa:** nó chỉ còn chừng 593 MB (máy đếm kiểu 1024 ghi 565), và nhẹ hơn nữa nếu đã đổi gói nền. Để
+  số cũ thì người chơi tưởng tệp tải dở, xoá đi tải lại mãi. Lấy đúng số script in ra.
 
 Chữ đặt cạnh nút tải trên agvn.io, chép nguyên sang trang đó. Phần lớn ca cài hỏng là do tệp tải dở từ trình duyệt:
 

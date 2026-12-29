@@ -35,7 +35,7 @@ phải tệp này.
 | Nhánh phát hành, chỉ một (PC của anh đang theo nhánh này) | `claude/determined-heisenberg-b3f8co` |
 | Bản đã phát hành cho mọi máy | 0.1.147 (mã 161), tag `v0.1.147`, anh đăng ngày 19/12/2026 |
 | Bản thử đang trên GitHub | 0.1.148 (mã 162), tag `ban-thu`, anh đăng ngày 22/12/2026 |
-| Bản đã chuẩn bị mà anh chưa đăng | không có; bản kế tiếp mang mã từ 163 trở lên |
+| Bản đã chuẩn bị mà anh chưa đăng | không có; bản kế tiếp mang mã từ 163 trở lên, và nhẹ hơn khoảng 50 MB: đăng nó làm bản chính thì cùng lúc phải đổi dung lượng ghi ở hướng dẫn cài và trang tải, xem `cap-nhat-ung-dung.md`, mục "Link tải cho người chơi" |
 | Bản phát hành `thanh-phan-1` | có ba tệp: Proton 11.0-3, Proton 10.0-4, Wine Mono 9.3.1. Bản kế tiếp cần thêm hai tệp nhỏ, lệnh ở `thanh-phan-tai-khi-can.md` |
 | Bản phát hành `goi-nen-1` (hai gói nền để dựng app) | chưa có; cách làm ở `cap-nhat-ung-dung.md`, mục "Gói nền" |
 | Bản phát hành `ho-so-game` (danh sách cấu hình game, C2) | chưa có; anh tạo khi muốn đưa danh sách mới tới người chơi |

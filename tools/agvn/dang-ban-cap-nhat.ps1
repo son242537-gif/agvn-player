@@ -208,8 +208,9 @@ $guide = "docs\agvn\release\HUONG-DAN-CAI-AGVN-PLAYER.txt"
 if ((Test-Path $guide) -and (Get-Content -Encoding UTF8 -Raw $guide) -match 'khoảng (\d+) MB \(có máy ghi' -and
     [math]::Abs($size / 1e6 - [int]$Matches[1]) -gt 20) {
     Write-Host ("Nhắc: hướng dẫn cài và trang tải ghi khoảng $($Matches[1]) MB, còn APK này nặng khoảng " +
-        "$([math]::Round($size / 1e6)) MB (có máy ghi $([math]::Round($size / 1MB)) MB). Sửa ở $guide, ở mục " +
-        "'Link tải cho người chơi' trong docs\agvn\cap-nhat-ung-dung.md, và trên agvn.io.") -ForegroundColor Yellow
+        "$([math]::Round($size / 1e6)) MB (có máy ghi $([math]::Round($size / 1MB)) MB). Đúng lúc đăng bản chính " +
+        "(bản thử thì chưa) hãy sửa ở $guide, ở mục 'Link tải cho người chơi' trong " +
+        "docs\agvn\cap-nhat-ung-dung.md, và trên agvn.io.") -ForegroundColor Yellow
 }
 if ($DryRun) {
     # The check that follows a release, rehearsed on a folder laid out like the releases page

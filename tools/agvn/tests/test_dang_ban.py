@@ -75,7 +75,8 @@ class Gates(unittest.TestCase):
             self.world.commit()
             code, said = self.rehearse()
             self.assertEqual(0, code, said)
-            self.assertEqual(right, "Nhắc: hướng dẫn cài và trang tải ghi khoảng" not in said, said)
+            for words in "Nhắc: hướng dẫn cài và trang tải ghi khoảng", "Đúng lúc đăng bản chính (bản thử thì chưa) hãy sửa":
+                self.assertEqual(right, words not in said, said)
 
     def test_a_virus_in_the_apk_stops_it_until_that_alarm_is_known_to_be_false(self):
         ban_gia.make_apk(self.world.apk, 164, "0.1.149", holds=cong_cu_gia.SUSPECT)
