@@ -134,7 +134,7 @@ public final class AgvnWholeBack {
         return names;
     }
 
-    private String put() {
+    private String put(java.util.function.Consumer<String> at) {
         List<String> newer = new ArrayList<>(), over = new ArrayList<>(), out = new ArrayList<>(), failed = new ArrayList<>();
         int done = 0;
         AgvnWholePut to;
@@ -142,6 +142,7 @@ public final class AgvnWholeBack {
             to = new AgvnWholePut(a, copy);
             to.keySets();
             for (AgvnWholeMatch m : games) if (m.place != null) try {
+                at.accept(AgvnSaveDialogs.counted(games.indexOf(m) + 1, games.size(), m.game.name));
                 AgvnWholePut.Saves saves = to.put(m);
                 done++;
                 if (saves == AgvnWholePut.Saves.NEWER) newer.add(m.game.name);

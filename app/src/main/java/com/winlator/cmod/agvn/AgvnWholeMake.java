@@ -62,10 +62,10 @@ public final class AgvnWholeMake {
 
     /** Writes the file {@code to}, which the player has just made. */
     public static void start(Activity a, Uri to) {
-        AgvnSaveDialogs.run(a, () -> {
+        AgvnSaveDialogs.run(a, at -> {
             String done = null;
             try {
-                return done = make(a, to);
+                return done = make(a, to, at);
             } finally {
                 if (done == null) drop(a, to); // an empty one, or a part, is no copy
             }
@@ -85,7 +85,7 @@ public final class AgvnWholeMake {
         return Build.MANUFACTURER + " " + Build.MODEL;
     }
 
-    private static String make(Context ctx, Uri to) throws IOException {
+    private static String make(Context ctx, Uri to, Consumer<String> at) throws IOException {
         List<String> web = new ArrayList<>(), left = new ArrayList<>();
         File side = new File(ctx.getCacheDir(), "agvn-whole/" + AgvnWholeCopy.SAVES);
         side.getParentFile().mkdirs();
@@ -94,7 +94,9 @@ public final class AgvnWholeMake {
             File sets = InputControlsManager.getProfilesDir(ctx);
             for (Map.Entry<String, String> set : AgvnWholeKeys.of(sets).entrySet()) copy.keys(set.getKey(), set.getValue());
             AgvnLightPrefs light = new AgvnLightPrefs(ctx.getFilesDir());
-            for (Shortcut s : new ContainerManager(ctx).loadShortcuts()) {
+            List<Shortcut> all = new ContainerManager(ctx).loadShortcuts();
+            for (Shortcut s : all) {
+                at.accept(AgvnSaveDialogs.counted(copy.games + 1, all.size(), s.name));
                 AgvnWholeGame game = game(s);
                 String own = AgvnRunMode.isLight(s) ? ownKeys(light, s) : null;
                 if (own != null) copy.keys(game.keys = AgvnWholeKeys.OWN + copy.games, own);

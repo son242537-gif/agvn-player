@@ -152,10 +152,30 @@ public final class AgvnSaveDialogs {
 
     /** The same for what is no save: {@code wait} is shown meanwhile, {@code error} when it fails. */
     static void run(Activity activity, int wait, int error, Callable<String> job, Runnable done) {
+        run(activity, wait, error, at -> job.call(), done);
+    }
+
+    /** Work on many games: {@code job} is given what shows how far it is, for {@link #counted}. */
+    static void run(Activity activity, Counting job, Runnable done) {
+        run(activity, R.string.agvn_save_working, R.string.agvn_save_error, job, done);
+    }
+
+    interface Counting {
+        String call(Consumer<String> at) throws Exception;
+    }
+
+    /** "12/91 · name", the {@code n}th of {@code all}. */
+    static String counted(int n, int all, String name) {
+        return n + "/" + all + " · " + name;
+    }
+
+    private static void run(Activity activity, int wait, int error, Counting job, Runnable done) {
         AlertDialog working = new AlertDialog.Builder(activity).setMessage(wait).setCancelable(false).show();
+        // minutes, with many games: a phone that falls asleep may stop the app at its work
+        working.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         read(activity, () -> {
             try {
-                return job.call();
+                return job.call(at -> activity.runOnUiThread(() -> working.setMessage(activity.getString(wait) + "\n" + at)));
             } catch (Exception e) {
                 Log.w(TAG, "save transfer failed", e);
                 return activity.getString(error, String.valueOf(e.getMessage()));
