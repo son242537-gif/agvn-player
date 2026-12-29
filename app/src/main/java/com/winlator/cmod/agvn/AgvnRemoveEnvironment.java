@@ -95,12 +95,12 @@ public final class AgvnRemoveEnvironment {
         for (int line : lines(games.size(), saves.size(), installed, kept, tried))
             text.add(a.getString(line, c.getName(), games.size(), saves.size(), installed, kept, names));
         AlertDialog.Builder question = new AlertDialog.Builder(a).setTitle(R.string.agvn_ui_app_env_remove_title)
-                .setMessage(String.join("\n\n", text)).setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(R.string.agvn_ui_app_delete,
-                        (d, w) -> work(R.string.agvn_nc_lib_env_removing, this::remove, this::removed));
-        if (!saves.isEmpty()) question.setNeutralButton(R.string.agvn_nc_lib_env_keep,
-                (d, w) -> work(R.string.agvn_save_working, this::keep, this::question));
-        question.show();
+                .setMessage(String.join("\n\n", text)).setNegativeButton(android.R.string.cancel, null);
+        Runnable delete = () -> work(R.string.agvn_nc_lib_env_removing, this::remove, this::removed);
+        if (saves.isEmpty()) question.setPositiveButton(R.string.agvn_ui_app_delete, (d, w) -> delete.run()).show();
+        else question.setNeutralButton(R.string.agvn_ui_app_delete, (d, w) -> delete.run()) // a small phone shows only the first
+                .setPositiveButton(R.string.agvn_nc_lib_env_keep, (d, w) -> work(R.string.agvn_save_working, this::keep, this::question))
+                .show();
     }
 
     /**
