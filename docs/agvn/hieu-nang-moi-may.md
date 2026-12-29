@@ -260,8 +260,25 @@ Game chậm đều dưới 20 FPS thì app tự hỏi người chơi ngay trên 
    - nên nhớ lần chuyển driver để khỏi báo mỗi lần mở game;
    - nên cảnh báo khi chọn DXVK 2.x hoặc VKD3D.
    Mọi việc ở đây cần một máy Mali để thử.
-5. **Chế độ game của Android:** khai báo `game_mode_config` để màn hình chế độ game của máy (Game Turbo, Game
-   Booster…) chỉnh được mức FPS và độ phân giải cho AGVN.
+5. **Chế độ game của Android: chờ anh chốt (29/12/2026), chưa khai báo gì.** Hai ghi chú của mình ngược nhau: chỗ này
+   từng muốn khai báo `game_mode_config` để Game Turbo, Game Booster chỉnh được FPS và độ phân giải; danh sách nâng cấp
+   (X20) muốn khai báo để máy đừng tự chỉnh. Ghi chú cũ hiểu sai: **không cần khai báo thì máy đã chỉnh được rồi**.
+   - Theo tài liệu Android (Game Mode interventions; Android 13 trở lên, vài máy Android 12): app là game mà không khai
+     báo gì thì hãng máy được tự hạ độ phân giải và khoá FPS của app. App đã nhận là game (`appCategory`, `isGame`).
+   - Tệp `game_mode_config` chỉ dùng để **từ chối**: `allowGameDownscaling="false"`, `allowGameFpsOverride="false"`. Khai
+     `supportsPerformanceGameMode`, `supportsBatteryGameMode` cũng làm máy thôi chỉnh, nhưng là hứa app tự lo hai chế độ
+     đó, mà app chưa có gì cho chúng.
+   - Tệp này không chặn được bộ tăng tốc riêng của hãng, nên đừng hứa với khách là "hết bị khoá FPS".
+
+   | | A. Để như bây giờ | B. Từ chối |
+   |---|---|---|
+   | Được | Máy yếu có thể nhanh hơn nhờ hãng hạ hình | Hình và FPS chỉ theo "Đồ họa" và "Giới hạn FPS" của app |
+   | Mất | Hình mờ, FPS bị khoá mà app không biết; hạ hình lần hai sau "Đồ họa" | Máy yếu mất phần nhanh hơn đó |
+
+   Đề nghị: **giữ A cho tới khi đo**, rồi chọn B nếu có máy thật sự bị hãng hạ hình hay khoá FPS lúc chơi. Chưa thấy máy
+   nào như vậy, và khách chưa báo. Cách đo ở lượt 1 của `phieu-thu-may.md`. Chọn B thì thêm hai chỗ: tệp
+   `res/xml/game_mode_config.xml` có hai dòng `false` ở trên, và thẻ `<meta-data android:name="android.game_mode_config"
+   android:resource="@xml/game_mode_config" />` trong `<application>` của `AndroidManifest.xml`.
 6. **Mức Mạnh cho Mali/Immortalis đời mới** (Dimensity 9300–9500): chỉ nâng khi đã đo được 30 FPS ổn định.
 
 ## Thử trên máy

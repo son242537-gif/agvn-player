@@ -66,6 +66,21 @@ Cần một game Unity đã chơi được, có phim, có thanh trượt (âm l�
    Sau đó chơi 30 phút với ô bật, "Gửi nhật ký". Dòng `Đứng hình` nào ghi `có thể do giới hạn FPS giữ game`, hoặc `game đứng
    chờ, gần như không chạy`, là lỗi của ô này: để tắt và gửi tệp. Không dòng nào như vậy, và "đúng nhịp" khi bật trên 97% mà
    hơn hẳn khi tắt ở cả ba tần số, thì có thể bật sẵn (`AgvnFramePacing.enabled`).
+10. Hãng máy có tự hạ hình, khoá FPS của AGVN không (mục 5 ở cuối `hieu-nang-moi-may.md`). Hai, ba hãng máy, Android 13 trở lên.
+    - Hãng đã đặt gì: `adb shell device_config get game_overlay com.agvn.player` (chép lại kết quả, `null` là không đặt gì).
+      Chế độ đang dùng: dòng `chế độ game Android` trong `thiet-bi.txt`, và chỗ AGVN trong Game Turbo hay Game Booster của máy.
+    - Chơi một game Windows, HUD bật, "Giới hạn FPS" Tắt. Mỗi chế độ của Game Turbo 3 phút ở cùng một cảnh, thoát game rồi
+      mở lại sau mỗi lần đổi: ghi FPS và chụp màn hình, phóng to xem chữ có mờ đi không.
+    - Muốn thấy cảnh "bị hạ" trông thế nào: `adb shell device_config put game_overlay com.agvn.player
+      mode=2,downscaleFactor=0.7:mode=3,downscaleFactor=0.5` (một dòng), `adb shell cmd game mode performance com.agvn.player`,
+      mở lại app. **Xong phải trả lại:** `adb shell cmd game mode standard com.agvn.player`, rồi `device_config put` đúng giá
+      trị đã chép, hoặc `adb shell device_config delete game_overlay com.agvn.player` nếu lúc đầu là `null`.
+
+    | Máy, Android | Hãng đặt sẵn | FPS và hình ở từng chế độ | Bị hạ hình hay khoá FPS? |
+    |---|---|---|---|
+    | | | | |
+
+    Có máy bị: chọn B (từ chối). Không máy nào: để như bây giờ.
 
 ## 2. "Tự sửa lỗi" từ đầu tới cuối
 
