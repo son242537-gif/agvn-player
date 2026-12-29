@@ -42,6 +42,9 @@ Cần một game Unity đã chơi được, có phim, có thanh trượt (âm l�
 5. Lưu, bấm "Thoát game" rồi bấm Home ngay. Mở lại: save còn, nhật ký ghi `Thoát: game tự đóng sau … ms`.
 6. Đang chơi thì vuốt tắt app rồi mở lại: không bị hỏi gì, nhật ký ghi `Người chơi vuốt tắt AGVN`.
 7. Bật "Toàn màn hình cho mọi game", mở mỗi loại một game: kín màn hình, nút ở mép phải và mép dưới vẫn trúng.
+8. Game 3D quay góc nhìn khi giữ chuột (chạy bằng Windows): "Camera 3D" → "Kéo ngón tay để xoay", chọn đúng nút, kéo một mạch
+   từ giữa tới mép. Góc nhìn dừng ở mép thì bật "Kéo tới mép màn hình vẫn xoay tiếp" và kéo lại: xoay tiếp sau một nhịp
+   khựng ngắn, không lần nào giật ngược, không bấm nhầm vật ở giữa màn hình. Nhật ký ghi `con trỏ tới mép màn hình`.
 
 ## 2. "Tự sửa lỗi" từ đầu tới cuối
 

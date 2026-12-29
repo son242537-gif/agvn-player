@@ -57,4 +57,5 @@
     <string name="agvn_nc_words_size">ตัวอักษรในกรอบบทพูดใหญ่ขึ้น</string>
     <string name="agvn_nc_words_font">ใช้แบบอักษรของเครื่อง เลือกเมื่อตัวอักษรหายหรืออ่านยาก</string>
     <string name="agvn_nc_words_music">เพลงพื้นหลังเริ่มเร็วขึ้น เลือกเมื่อเปลี่ยนเพลงแล้วต้องรอนานกว่าจะมีเสียง</string>
+    <string name="agvn_nc_camera_edge">หมุนต่อเมื่อลากถึงขอบจอ เปิดเมื่อมุมมองหยุดที่ขอบ</string>
 </resources>

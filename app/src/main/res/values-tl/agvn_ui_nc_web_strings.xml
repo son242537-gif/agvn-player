@@ -57,4 +57,5 @@
     <string name="agvn_nc_words_size">Mas malaking teksto sa kahon ng usapan</string>
     <string name="agvn_nc_words_font">Gamitin ang font ng telepono. Piliin kapag may kulang na letra o mahirap basahin</string>
     <string name="agvn_nc_words_music">Mas maagang tumugtog ang background music. Piliin kapag matagal bago marinig ang bagong tugtog</string>
+    <string name="agvn_nc_camera_edge">Tuloy ang pag-ikot kahit umabot sa gilid ng screen ang pag-drag. I-on kapag humihinto ang view sa gilid</string>
 </resources>

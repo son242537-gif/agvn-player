@@ -6151,11 +6151,14 @@ với `TypeError: mCrypto.scryptSync is not a function`.
     không đổi (chúng nhấn phím của riêng chúng).
 - **Vì sao là lựa chọn, không tự bật:** app không phân biệt được kéo để xoay camera với kéo thanh trượt hay kéo vật
   phẩm; bật cho mọi game sẽ làm hỏng game đang chạy tốt. Mặc định tắt.
-- **Giới hạn:** game tính góc xoay từ **vị trí** con trỏ (không dùng raw input/DirectInput) vẫn dừng khi con trỏ chạm
-  mép màn hình trong một lần kéo; nhấc lên kéo tiếp thì xoay tiếp. Vuốt cực nhanh (dưới 80 ms) vẫn tính là chạm. Game
+- **Giới hạn:** game tính góc xoay từ **vị trí** con trỏ (không dùng raw input/DirectInput) dừng khi con trỏ chạm
+  mép màn hình trong một lần kéo; nhấc lên kéo tiếp thì xoay tiếp. Sau bản 0.1.148 có thêm công tắc "Kéo tới mép màn hình
+  vẫn xoay tiếp" (`edge=1`, `AgvnDragEdge`, mặc định tắt): tới mép thì nhả nút, đưa con trỏ về giữa, giữ lại rồi xoay nốt
+  phần ngón tay đã kéo. Mỗi bước chờ game vẽ hai khung, vì con trỏ nhảy lúc game còn thấy nút giữ thì góc nhìn giật ngược;
+  mỗi lần về giữa khựng chừng 0,2 giây. Vuốt cực nhanh (dưới 80 ms) vẫn tính là chạm. Game
   quay camera theo chuột mà không cần giữ nút và không giữ chuột: dùng vùng xoay camera, cú chạm ngoài vùng vẫn làm
   con trỏ nhảy.
-- **Test:** `AgvnOrbitDragTest`.
+- **Test:** `AgvnOrbitDragTest`, `AgvnDragEdgeTest`.
 - **Thử máy (chưa thử trên điện thoại):**
   1. Game 3D quay camera bằng giữ chuột trái/phải rồi kéo (ví dụ Sexy Beach Premium Resort): thanh bên → Camera 3D →
      chọn đúng nút. Kéo ngang nhiều lần liên tiếp: camera quay tiếp mỗi lần, đủ một vòng, không giật về.

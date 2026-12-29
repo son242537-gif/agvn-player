@@ -57,4 +57,5 @@
     <string name="agvn_nc_words_size">Teks lebih besar di kotak dialog</string>
     <string name="agvn_nc_words_font">Pakai font HP. Pilih jika huruf hilang atau sulit dibaca</string>
     <string name="agvn_nc_words_music">Musik latar mulai lebih cepat. Pilih jika musik baru lama terdengar</string>
+    <string name="agvn_nc_camera_edge">Tetap berputar saat seretan sampai di tepi layar. Nyalakan jika sudut pandang berhenti di tepi</string>
 </resources>
