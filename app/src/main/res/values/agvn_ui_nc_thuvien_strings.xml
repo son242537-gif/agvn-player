@@ -68,4 +68,5 @@
     <string name="agvn_nc_theme_phone_desc">Trắng khi máy ở chế độ sáng, Đen khi máy ở chế độ tối</string>
     <string name="agvn_nc_cover_other">Chọn ảnh khác</string>
     <string name="agvn_nc_cover_auto">Dùng lại bìa tự động</string>
+    <string name="agvn_nc_lib_continue">Chơi tiếp</string>
 </resources>

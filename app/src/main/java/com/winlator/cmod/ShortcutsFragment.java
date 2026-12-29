@@ -133,6 +133,7 @@ public class ShortcutsFragment extends Fragment {
     private ContainerManager manager;
     private SharedPreferences preferences;
     private LibraryComposeController libraryController;
+    private com.winlator.cmod.agvn.AgvnLibraryList libraryList; // AGVN: the search stays while a game's page lies over it
     
     private boolean isGridView = false;
     private final ArrayList<Shortcut> allShortcuts = new ArrayList<>();
@@ -211,9 +212,11 @@ public class ShortcutsFragment extends Fragment {
             isGridView = preferences.getBoolean("shortcuts_grid_view", false);
         }
 
+        if (libraryList == null) libraryList = new com.winlator.cmod.agvn.AgvnLibraryList(requireContext());
         LibraryComposeBinding binding = LibraryComposeHost.create(
                 requireContext(),
                 isGridView,
+                libraryList,
                 new LibraryCallbacks() {
                     @Override
                     public void onOpen(@NonNull String shortcutPath) {

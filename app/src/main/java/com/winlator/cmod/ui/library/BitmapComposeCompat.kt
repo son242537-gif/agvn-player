@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
@@ -149,6 +150,11 @@ private fun LibraryRootBody(
             (filter != LibraryFilter.Favorites || it.favorite) && AgvnGameTitle.matches(it.name, list.query)
         }
     }
+    // AGVN: "Chơi tiếp", over all the games only: not while the player looks for one or picks some
+    val last = remember(items, filter, list.searching, selection.active) {
+        if (filter != LibraryFilter.All || list.searching || selection.active) null
+        else AgvnLibrarySort.toContinue(items) { it.lastRunAt }
+    }
     val configuration = LocalConfiguration.current
     val landscape = configuration.screenWidthDp > configuration.screenHeightDp
     val activity = LocalContext.current as? MainActivity
@@ -179,7 +185,7 @@ private fun LibraryRootBody(
                         onGridViewChanged = cb::onGridViewChanged
                     )
                     Spacer(Modifier.height(7.dp))
-                    LibraryFilterRow(filter, list, Color.White, Modifier, fromTheFirst) { filterName = it.name }
+                    LibraryFilterRow(filter, list, Color.White, Modifier, fromTheFirst, last?.let { { LibraryContinueButton(it, cb) } }) { filterName = it.name }
                 },
                 footerActions = { item ->
                     IconButton(onClick = { menu = item }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.agvn_ui_library_more_options), tint = Color.White) }
@@ -238,13 +244,22 @@ private fun LibraryRootBody(
                 }
             }
         } else key(filter, list.order) { // AGVN: from the top again: the list went along with the game that stood there
+            val place = remember { list.place(filter.name + list.order) }
+            // "Chơi tiếp" comes in over the first game: a list at its top goes along, else it would stand out of sight
+            LaunchedEffect(last != null) {
+                if (last != null && place.firstVisibleItemIndex <= 1 && place.firstVisibleItemScrollOffset == 0) place.scrollToItem(0)
+            }
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(if (grid) 172.dp else 360.dp),
+                state = place,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 112.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                if (last != null) item(key = "agvn-continue", span = { GridItemSpan(maxLineSpan) }) {
+                    LibraryContinueCard(last, cb) { ArtworkCompat(userArtworkPath(last) ?: last.coverPath ?: last.bannerPath ?: last.iconPath, last.fallbackIcon, it) }
+                }
                 items(visible, key = { it.id }) { item ->
                     if (grid) CoverArtworkCard(item, cb) else CompactArtworkCard(item, cb)
                 }
@@ -257,7 +272,7 @@ private fun LibraryRootBody(
 private fun orderOf(filter: LibraryFilter, list: AgvnLibraryList): AgvnLibrarySort.Order =
     if (filter == LibraryFilter.Recent) AgvnLibrarySort.Order.PLAYED else list.order
 
-/** The filters, and at the end (AGVN) the order of the games; [changed] runs before either changes. */
+/** The filters, [beside] them "Chơi tiếp" when it has no card, and at the end (AGVN) the order of the games; [changed] runs before either changes. */
 @Composable
 private fun LibraryFilterRow(
     filter: LibraryFilter,
@@ -265,6 +280,7 @@ private fun LibraryFilterRow(
     sortTint: Color,
     modifier: Modifier,
     changed: () -> Unit = {},
+    beside: (@Composable () -> Unit)? = null,
     onFilter: (LibraryFilter) -> Unit
 ) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
@@ -278,6 +294,7 @@ private fun LibraryFilterRow(
                 }
             }
         }
+        beside?.invoke()
         AgvnLibrarySortMenu(orderOf(filter, list), sortTint) { order ->
             changed()
             if (filter == LibraryFilter.Recent) onFilter(LibraryFilter.All)
