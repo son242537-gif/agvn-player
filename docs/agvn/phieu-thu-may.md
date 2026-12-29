@@ -151,6 +151,15 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    game còn đủ". Xóa một tệp, sửa một tệp rồi kiểm lại: nêu đúng hai tệp đó. Đang kiểm mà sang app khác: có thông báo phần
    trăm, rồi kết quả.
 6. Tệp nén mới, tệp đã bỏ qua, trình chọn tệp nén: mục "Thử máy" ở `tep-nen-moi-trong-download.md`.
+7. Đo xem 7-Zip giải `.7z` nhanh hơn bao nhiêu, trên một máy mạnh và một máy 4 GB RAM. Cần một tệp `.7z` không mật khẩu
+   từ 2 GB trở lên trong Download; máy nguội, màn hình sáng.
+   - Trong app: "Thêm từ tệp nén", bấm giờ từ lúc chọn tệp tới lúc hộp giải nén đóng.
+   - Từ PC: `adb shell pm path com.agvn.player` ra đường dẫn của `base.apk`; thay `base.apk` bằng `lib/arm64/libagvn7zz.so`:
+     `adb shell "time <đường dẫn đó> x -y -p -o/sdcard/Download/thu7z /sdcard/Download/<tệp>.7z"`.
+   - Chạy trong từng thư mục game vừa ra, hai mã phải giống nhau:
+     `find . -type f ! -name .nomedia -print0 | sort -z | xargs -0 sha256sum | sha256sum`.
+   - Làm hai lần, lần sau đảo thứ tự. 7-Zip nhanh hơn rõ trên cả hai máy, hai mã giống nhau, máy 4 GB không tắt app nào:
+     thêm `SEVEN_Z` vào `PROGRAM_FIRST` trong `AgvnUnpack.java` (một dòng). Không thì để như cũ.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

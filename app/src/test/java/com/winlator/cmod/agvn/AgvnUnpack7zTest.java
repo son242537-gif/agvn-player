@@ -65,6 +65,19 @@ public class AgvnUnpack7zTest {
         assertFalse(new File(r.dir, "My Game").exists());
     }
 
+    /** With 7-Zip's program put first ({@link AgvnUnpack#route}), a phone where it is missing or does not start loses nothing. */
+    @Test
+    public void javaUnpacksWhereTheProgramCannotRun() throws Exception {
+        File z = AgvnUnpackFixtures.sevenZ(new File(downloads, "Hoa.7z"), "Hoa/Game.exe", "MZ", "Hoa/data/a.txt", "a");
+        File broken = AgvnUnpackFixtures.write(new File(downloads, "libagvn7zz.so"), AgvnUnpackFixtures.bytes("no program"));
+        for (File program : new File[]{null, broken}) {
+            AgvnUnpack.Result r = AgvnUnpack.route(AgvnArchiveKind.resolve(z), null, games, program, new AgvnUnpackFixtures.Quiet(), -1, true);
+            assertEquals(new File(games, "Hoa"), r.dir);
+            assertEquals("a", AgvnUnpackFixtures.read(new File(r.dir, "data/a.txt")));
+            AgvnUnpackFixtures.delete(r.dir);
+        }
+    }
+
     @Test
     public void partsAreReadAsOneArchive() throws Exception {
         File z = AgvnUnpackFixtures.sevenZ(new File(downloads, "Game.7z"), "Game.exe", "MZ", "data/a.dat", "0123456789abcdefghij0123456789", "data/b.dat", "bbb");
