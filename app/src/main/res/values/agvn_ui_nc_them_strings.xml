@@ -32,4 +32,6 @@
     <string name="agvn_nc_setup_resumed">Lần trước app bị tắt khi chưa cài xong, nên app đang cài tiếp. Bạn hãy để màn hình này mở đến khi xong.</string>
     <string name="agvn_nc_setup_failed_title">Chưa cài xong bộ chạy game</string>
     <string name="agvn_nc_setup_half">Chưa cài xong thì game Windows chưa mở được. Nếu bạn chọn \"Để sau\", lần mở app tới sẽ cài tiếp.</string>
+    <string name="agvn_nc_saves_copied">Đã thêm \"%1$s\". Đây là bản mới của \"%2$s\": app đã chép save của bản cũ sang. Từ giờ mỗi bản giữ save riêng.</string>
+    <string name="agvn_nc_saves_left">Đã thêm \"%1$s\". Đây là bản mới của \"%2$s\", nhưng app không chép save cũ sang, vì bản mới đã có save riêng hoặc để save ở chỗ khác. Save cũ vẫn còn nguyên ở bản cũ, đừng xóa bản cũ vội.\n\nMuốn chơi tiếp save cũ: bấm ⋮ trên bản cũ, chọn \"Xuất save\", rồi dùng \"Nhập save\" ở bản mới.</string>
 </resources>

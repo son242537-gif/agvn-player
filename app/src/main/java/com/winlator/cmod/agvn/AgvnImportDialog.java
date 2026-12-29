@@ -142,13 +142,16 @@ public final class AgvnImportDialog {
             showError(activity, activity.getString(R.string.agvn_import_no_container));
             return;
         }
-        if (existing != null) candidate.profile.name = existing.name;
+        if (existing != null) {
+            candidate.profile.name = existing.name;
+            candidate.over = existing.over;
+        }
         Container known = existing != null ? existing.container : null;
         File exe = new File(candidate.gameDir, candidate.exe);
         // writing the shortcut and reading the exe icon touch storage: off the main thread
         IO.execute(() -> {
             Exception error = null;
-            String olderName = null;
+            String saves = null;
             try {
                 Container own = known != null ? known : holding(activity, exe);
                 // AGVN: another version of a game in the library joins its container, where its saves are
@@ -158,24 +161,21 @@ public final class AgvnImportDialog {
                 if (container == null) throw new IllegalStateException(activity.getString(R.string.agvn_import_no_container));
                 FileManagerFragment.ensureExternalStorageMapped(container, exe); // a memory card's game: its drive letter
                 File made = AgvnGameImporter.importGame(activity, container, candidate, tier);
-                // "both use the same saves" is said only when it is so
-                if (older != null && AgvnGameVersions.copyFolderSaves(activity, older,
-                        new com.winlator.cmod.container.Shortcut(container, made))) olderName = older.name;
+                if (older != null) saves = AgvnGameVersions.copyFolderSaves(activity, older,
+                        new com.winlator.cmod.container.Shortcut(container, made));
             } catch (Exception e) {
                 error = e;
             }
             Exception failure = error;
-            String sharedWith = olderName;
+            String ofSaves = saves;
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 if (failure != null) {
                     showError(activity, activity.getString(R.string.agvn_import_failed, String.valueOf(failure.getMessage())));
                     return;
                 }
-                String done = sharedWith != null
-                        ? activity.getString(R.string.agvn_import_new_version, candidate.profile.name, sharedWith)
-                        : activity.getString(R.string.agvn_import_done, candidate.profile.name);
-                Toast.makeText(activity, done, Toast.LENGTH_LONG).show();
+                if (ofSaves != null) AgvnSaveDialogs.message(activity, ofSaves); // more than one reads in a toast
+                else Toast.makeText(activity, activity.getString(R.string.agvn_import_done, candidate.profile.name), Toast.LENGTH_LONG).show();
                 if (onImported != null) onImported.run();
                 activity.navigateToMainDestination(R.id.main_menu_shortcuts);
             });

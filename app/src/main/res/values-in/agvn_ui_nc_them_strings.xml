@@ -32,4 +32,6 @@
     <string name="agvn_nc_setup_resumed">Terakhir kali aplikasi tertutup sebelum pemasangan selesai, jadi sekarang dilanjutkan. Biarkan layar ini terbuka sampai selesai.</string>
     <string name="agvn_nc_setup_failed_title">Komponen inti belum selesai dipasang</string>
     <string name="agvn_nc_setup_half">Game Windows belum bisa dibuka sebelum ini selesai. Kalau Anda memilih \"Nanti saja\", aplikasi akan melanjutkannya saat dibuka lagi.</string>
+    <string name="agvn_nc_saves_copied">\"%1$s\" ditambahkan. Ini versi baru dari \"%2$s\": aplikasi sudah menyalin save versi lama ke sini. Mulai sekarang setiap versi menyimpan save-nya sendiri.</string>
+    <string name="agvn_nc_saves_left">\"%1$s\" ditambahkan. Ini versi baru dari \"%2$s\", tetapi save lama tidak disalin, karena versi baru sudah punya save sendiri atau menyimpannya di tempat lain. Save lama masih utuh di versi lama, jadi jangan hapus dulu versi lama.\n\nUntuk melanjutkan save lama: ketuk ⋮ pada versi lama, pilih \"Ekspor save\", lalu pakai \"Impor save\" di versi baru.</string>
 </resources>

@@ -950,8 +950,9 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
   - Cách sửa: khi thêm game, nếu thư viện có bản khác của cùng game thì bản mới vào đúng container của bản cũ. Save
     ở đó dùng chung luôn, như cài bản mới trên PC. Save nằm trong thư mục game cũ (RPG Maker, Ren'Py, KiriKiri...) và
     save Ren'Py 6/7 Chạy nhẹ trong thư mục của app được chép sang chỗ của bản mới, nhưng chỉ khi chỗ đó ở bản mới
-    chưa có save nào; save của bản mới không bao giờ bị ghi đè. Thông báo sau khi thêm: "Đây là bản mới của …: game
-    dùng chung save với bản cũ." Save được chép bằng `AgvnSaveCopy`: so đủ dung lượng từng file, giữ ngày giờ của nó
+    chưa có save nào; save của bản mới không bao giờ bị ghi đè. Thêm xong, app nói đúng chuyện đã xảy ra với save: hai
+    bản dùng chung, đã chép sang, hay còn nằm ở bản cũ (bản mới có sẵn save riêng) kèm cách chuyển, để người chơi không
+    xóa bản cũ rồi mất save. Save được chép bằng `AgvnSaveCopy`: so đủ dung lượng từng file, giữ ngày giờ của nó
     (nhiều game mở "Chơi tiếp" theo file mới nhất), và chép không đủ thì không để lại file nào ở bản mới, app báo để
     người chơi chuyển lại bằng "Xuất save".
   - Cùng game: trùng tên file exe, và với Unity thì trùng hãng và tên game trong `app.info` (Unity lưu save theo hai tên

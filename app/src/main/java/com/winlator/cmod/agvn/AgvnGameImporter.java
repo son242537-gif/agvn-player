@@ -45,6 +45,8 @@ public final class AgvnGameImporter {
         public final String gameSize;
         /** What was wrong in the folder's own profile and is not used ("env.A B"), empty when all of it was right. */
         final Collection<String> wrong;
+        /** It goes into the card of its profile's name, whatever that one starts now ({@link AgvnLibraryIndex.Existing#over}). */
+        boolean over;
 
         Candidate(File gameDir, AgvnProfile profile, String exe, GameExeResolver.Engine engine, String variant,
                   Collection<String> wrong) {
@@ -164,7 +166,7 @@ public final class AgvnGameImporter {
         File desktopDir = container.getDesktopDir();
         desktopDir.mkdirs();
         File exeFile = new File(c.gameDir, c.exe);
-        String name = freeName(container, desktopDir, c.profile.name.trim(), c.gameDir, exeFile);
+        String name = c.over ? c.profile.name : freeName(container, desktopDir, c.profile.name.trim(), c.gameDir, exeFile);
         c.profile.name = name;
         // by the entry's name, one per entry: by the folder's name, two games unpacked into folders both called
         // "Windows" shared one copy, and one ran with the other's env and args (AgvnProfileEnv)
@@ -230,14 +232,19 @@ public final class AgvnGameImporter {
      * folder (made by the file manager before it added games as "Thêm game" does, or by an installer) is this game's when
      * its exe is in the folder: any such entry was taken for it, and another game of the same name was written over it.
      * A .bat or .msi picked by hand has an entry of its own beside that of the folder's game. {@code entryExe} null: a card
-     * that lost its program has only its folder, which {@link AgvnPickProgram} gives it before it is written anew.
+     * that lost its program has only its folder. One folder has several paths (/sdcard, /storage/emulated/0): told apart by
+     * them, "Cập nhật", which {@link AgvnLibraryIndex} offers for either, made a "name (2)".
      */
     static boolean sameGame(String entryDir, File entryExe, File gameDir, File exe) {
-        if (entryExe == null) return entryDir != null && !entryDir.isEmpty() && new File(entryDir).equals(gameDir.getAbsoluteFile());
-        if (entryExe.equals(exe.getAbsoluteFile())) return true;
+        boolean noDir = entryDir == null || entryDir.isEmpty();
+        if (entryExe == null) return !noDir && samePlace(new File(entryDir), gameDir);
+        if (samePlace(entryExe, exe)) return true;
         if (!GameExeResolver.isExe(entryExe.getName()) || !GameExeResolver.isExe(exe.getName())) return false;
-        if (entryDir == null || entryDir.isEmpty()) return AgvnProfileValidator.isInside(entryExe, gameDir);
-        return new File(entryDir).equals(gameDir.getAbsoluteFile());
+        return noDir ? AgvnProfileValidator.isInside(entryExe, gameDir) : samePlace(new File(entryDir), gameDir);
+    }
+
+    private static boolean samePlace(File a, File b) {
+        return AgvnGameScanner.canonical(a).equals(AgvnGameScanner.canonical(b));
     }
 
     /**

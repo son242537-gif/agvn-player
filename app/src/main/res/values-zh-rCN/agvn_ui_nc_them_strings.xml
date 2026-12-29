@@ -32,4 +32,6 @@
     <string name="agvn_nc_setup_resumed">上次应用在安装完成前被关闭，现在正在继续安装。请保持此页面打开，直到完成。</string>
     <string name="agvn_nc_setup_failed_title">游戏运行组件还没安装完</string>
     <string name="agvn_nc_setup_half">安装完成之前无法打开 Windows 游戏。如果选择“以后再说”，下次打开应用时会继续安装。</string>
+    <string name="agvn_nc_saves_copied">已添加“%1$s”。这是“%2$s”的新版本：应用已把旧版的存档复制过来。从现在起，两个版本各用各的存档。</string>
+    <string name="agvn_nc_saves_left">已添加“%1$s”。这是“%2$s”的新版本，但没有复制旧存档，因为新版本已有自己的存档，或者把存档放在别处。旧存档仍完整保留在旧版本中，请先不要删除旧版本。\n\n想接着玩旧存档：点旧版本上的 ⋮，选择“导出存档”，然后在新版本中使用“导入存档”。</string>
 </resources>

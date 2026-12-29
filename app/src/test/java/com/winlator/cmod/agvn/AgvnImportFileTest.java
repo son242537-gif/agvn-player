@@ -133,9 +133,39 @@ public class AgvnImportFileTest {
         assertTrue(AgvnGameImporter.sameGame(dir.getAbsolutePath(), null, dir, exe));
         assertFalse("another folder's card", AgvnGameImporter.sameGame(other.getAbsolutePath(), null, dir, exe));
         assertFalse("it says nothing at all", AgvnGameImporter.sameGame("", null, dir, exe));
-        String code = new String(java.nio.file.Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/AgvnGameImporter.java")
-                .toPath()), java.nio.charset.StandardCharsets.UTF_8);
-        assertTrue("the card in the library is asked the same", code.contains("program ? AgvnGameVersions.exeOf(entry) : null, gameDir, exe)"));
+        assertTrue("the card in the library is asked the same",
+                read("AgvnGameImporter").contains("program ? AgvnGameVersions.exeOf(entry) : null, gameDir, exe)"));
+    }
+
+    private static String read(String name) throws IOException {
+        return new String(java.nio.file.Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/" + name + ".java").toPath()),
+                java.nio.charset.StandardCharsets.UTF_8);
+    }
+
+    /** The library finds a card by its folder on either path of it, so "Cập nhật" must write that very card. */
+    @Test
+    public void oneFolderHasMoreThanOnePath() throws Exception {
+        File dir = game("Thu", "Thu.exe", "other.exe"), exe = new File(dir, "Thu.exe");
+        String link = new File(dir, "../Thu").getPath();
+        AgvnLibraryIndex library = new AgvnLibraryIndex(java.util.Collections.emptyList());
+        library.add(link, new File(link, "Thu.exe").getPath(), new AgvnLibraryIndex.Existing(null, "Thu", "", ""));
+        assertEquals("Thu", library.find(dir).name);
+        assertTrue(AgvnGameImporter.sameGame(link, new File(link, "Thu.exe"), dir, exe));
+        assertTrue("its other exe", AgvnGameImporter.sameGame(link, new File(link, "other.exe"), dir, exe));
+        assertTrue("no program left", AgvnGameImporter.sameGame(link, null, dir, exe));
+        assertTrue("made by hand", AgvnGameImporter.sameGame("", new File(link, "Thu.exe"), dir, exe));
+    }
+
+    /**
+     * "Chọn lại tệp chạy" wrote the folder picked into the card before its preview was answered. After "Hủy" that folder's
+     * game counted as added, and "Thêm game" on it wrote it over this card.
+     */
+    @Test
+    public void aCardIsNotTiedToAFolderBeforeThePlayerAgrees() throws Exception {
+        assertFalse(read("AgvnPickProgram").contains("saveData"));
+        assertTrue(read("AgvnPickProgram").contains("own.over = true;"));
+        assertTrue(read("AgvnImportDialog").contains("candidate.over = existing.over;"));
+        assertTrue("the card is written over by its name", read("AgvnGameImporter").contains("String name = c.over ? c.profile.name : freeName("));
     }
 
     /** 0.1.147 added an Unreal game picked by hand by its exe's folder, as "Win64"; "Cập nhật" then made a "Win64 (2)". */

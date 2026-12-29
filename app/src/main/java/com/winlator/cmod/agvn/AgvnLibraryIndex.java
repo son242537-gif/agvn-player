@@ -23,12 +23,18 @@ public final class AgvnLibraryIndex {
         final String runner;
         /** The strength it was set up for ({@link AgvnGameImporter#EXTRA_TIER}): the phone's, or one picked for this game. */
         final String tier;
+        /** The player picked a game for this very card ({@link AgvnPickProgram}): it is written over, whatever it says now. */
+        boolean over;
 
         Existing(Container container, String name, String runner, String tier) {
             this.container = container;
             this.name = name;
             this.runner = runner;
             this.tier = tier;
+        }
+
+        static Existing of(Shortcut s) {
+            return new Existing(s.container, s.name, s.getExtra(AgvnHtmlGame.EXTRA_RUNNER), s.getExtra(AgvnGameImporter.EXTRA_TIER));
         }
     }
 
@@ -37,8 +43,7 @@ public final class AgvnLibraryIndex {
     private final List<Existing> exeOwners = new ArrayList<>();
 
     public AgvnLibraryIndex(List<Shortcut> shortcuts) {
-        for (Shortcut s : shortcuts) add(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR), s.path, new Existing(s.container,
-                s.name, s.getExtra(AgvnHtmlGame.EXTRA_RUNNER), s.getExtra(AgvnGameImporter.EXTRA_TIER)));
+        for (Shortcut s : shortcuts) add(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR), s.path, Existing.of(s));
     }
 
     /**

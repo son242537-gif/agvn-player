@@ -77,6 +77,26 @@ public class AgvnGameVersionsTest {
         assertEquals("new", new String(Files.readAllBytes(kept.toPath()), StandardCharsets.UTF_8));
     }
 
+    /** "Both use the same saves" was said of all four: a player then deletes the old version, and his saves with it. */
+    @Test
+    public void whatBecameOfTheOldSavesIsSaidAsItIs() throws Exception {
+        List<AgvnSaveLocations.Location> from = places("old", "RPGMAKER_MV"), to = places("new", "RPGMAKER_MV");
+        assertEquals("never played", AgvnGameVersions.Saves.NONE, AgvnGameVersions.saves(from, to, 0));
+        write("old/save/file1.rpgsave", "a");
+        assertEquals(AgvnGameVersions.Saves.COPIED, AgvnGameVersions.saves(from, to, AgvnGameVersions.copyFolderSaves(from, to)));
+
+        write("own/save/config.rpgsave", "in the archive"); // the new version came with one
+        List<AgvnSaveLocations.Location> own = places("own", "RPGMAKER_MV");
+        assertEquals(AgvnGameVersions.Saves.LEFT, AgvnGameVersions.saves(from, own, AgvnGameVersions.copyFolderSaves(from, own)));
+        assertEquals("kept elsewhere", AgvnGameVersions.Saves.LEFT, AgvnGameVersions.saves(from, places("new", "UNITY"), 0));
+
+        write("c/LocalLow/a/b/save.dat", "in the container");
+        AgvnSaveLocations.Location both = new AgvnSaveLocations.Location(new File(tmp.getRoot(), "c/LocalLow/a/b"),
+                "profile/AppData/LocalLow/a/b", null);
+        assertEquals(AgvnGameVersions.Saves.SHARED, AgvnGameVersions.saves(Collections.singletonList(both),
+                Collections.singletonList(both), 0));
+    }
+
     @Test
     public void savesThatCannotAllBeCopiedAreSaid() throws Exception {
         write("old/www/save/file1.rpgsave", "a");

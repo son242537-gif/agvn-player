@@ -32,4 +32,6 @@
     <string name="agvn_nc_setup_resumed">Nagsara ang app noong huling beses bago matapos ang pag-install, kaya itinutuloy na ito ngayon. Panatilihing bukas ang screen na ito hanggang matapos.</string>
     <string name="agvn_nc_setup_failed_title">Hindi pa tapos ang pag-install ng game runner</string>
     <string name="agvn_nc_setup_half">Hindi pa mabubuksan ang mga Windows game hangga\'t hindi ito tapos. Kung pipiliin mo ang \"Mamaya na\", itutuloy ito ng app sa susunod na buksan mo.</string>
+    <string name="agvn_nc_saves_copied">Naidagdag ang \"%1$s\". Bagong bersyon ito ng \"%2$s\": kinopya na ng app dito ang mga save ng luma. Mula ngayon, may sariling save ang bawat bersyon.</string>
+    <string name="agvn_nc_saves_left">Naidagdag ang \"%1$s\". Bagong bersyon ito ng \"%2$s\", pero hindi kinopya ang mga lumang save, dahil may sarili nang save ang bagong bersyon o iba ang lugar ng mga save nito. Buo pa ang mga lumang save sa lumang bersyon, kaya huwag muna itong burahin.\n\nPara ituloy ang mga lumang save: pindutin ang ⋮ sa lumang bersyon, piliin ang \"I-export ang save\", saka gamitin ang \"I-import ang save\" sa bagong bersyon.</string>
 </resources>

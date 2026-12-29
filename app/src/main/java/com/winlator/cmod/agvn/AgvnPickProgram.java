@@ -10,7 +10,6 @@ import com.winlator.cmod.R;
 import com.winlator.cmod.container.Shortcut;
 
 import java.io.File;
-import java.util.Collections;
 
 /**
  * "Chọn lại tệp chạy", for a card that names no program ({@link AgvnStartCard}): the player finds the game in the folder
@@ -39,11 +38,10 @@ final class AgvnPickProgram {
                 AgvnImportEntry entry = file.isDirectory() ? null : AgvnImportEntry.forFile(a, file);
                 File dir = entry != null ? entry.dir : file;
                 String variant = entry != null ? entry.variant : null;
-                Shortcut card = AgvnShortcutReload.of(s);
-                // the folder's own card from now on: the import updates it, and does not add "name (2)" beside it
-                card.putExtra(AgvnGameImporter.EXTRA_GAME_DIR, dir.getAbsolutePath());
-                card.saveData();
-                AgvnLibraryIndex.Existing own = new AgvnLibraryIndex(Collections.singletonList(card)).find(dir);
+                // This card is updated, not a "name (2)" made beside it. The folder is written into it with the rest, once the
+                // player agrees: kept from a preview that was cancelled, "Thêm game" on that folder wrote its game over this card
+                AgvnLibraryIndex.Existing own = AgvnLibraryIndex.Existing.of(AgvnShortcutReload.of(s));
+                own.over = true;
                 a.runOnUiThread(() -> {
                     if (a.isFinishing() || a.isDestroyed()) return;
                     AgvnImportDialog.preview(a, dir, variant, AgvnReimport.tier(own, DeviceTierManager.current(a)), own, onImported);

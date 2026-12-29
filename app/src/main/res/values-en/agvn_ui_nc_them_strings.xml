@@ -32,4 +32,6 @@
     <string name="agvn_nc_setup_resumed">The app was closed before setup finished last time, so it is carrying on from there. Keep this screen open until it\'s done.</string>
     <string name="agvn_nc_setup_failed_title">The game runtime isn\'t installed yet</string>
     <string name="agvn_nc_setup_half">Windows games can\'t open until this is done. If you choose \"Later\", the app carries on the next time you open it.</string>
+    <string name="agvn_nc_saves_copied">Added \"%1$s\". It is a new version of \"%2$s\": the app copied the old version\'s saves over. From now on each version keeps its own saves.</string>
+    <string name="agvn_nc_saves_left">Added \"%1$s\". It is a new version of \"%2$s\", but the old saves were not copied, because the new version already has saves of its own or keeps them somewhere else. The old saves are all still in the old version, so don\'t delete it yet.\n\nTo go on with the old saves: tap ⋮ on the old version, pick \"Export saves\", then use \"Import saves\" on the new one.</string>
 </resources>
