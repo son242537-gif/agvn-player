@@ -196,4 +196,18 @@ public class AgvnNewVersionTest {
         assertTrue(code.contains("keepSaves(AgvnOldFolder.places("));
         assertTrue("said when none was copied", AgvnGamePlaceTest.read("AgvnNewVersion").contains("R.string.agvn_nc_ver_no_saves"));
     }
+
+    /** "Trang game" and the plugins turned off are kept by the address of the page, which a new folder changes. */
+    @Test
+    public void theChoicesOfThePageGoOn() {
+        Map<String, Object> kept = new HashMap<>();
+        kept.put("wrap.gold.agvn.game", true);
+        kept.put("files.gold.agvn.game", false);
+        kept.put("plugins.gold.agvn.game", Collections.singleton("A"));
+        kept.put("main.gother.agvn.game", true);
+        kept.put("files.gnew.agvn.game", true);
+        Map<String, Object> more = AgvnNewVersion.choices(kept, "gold.agvn.game", "gnew.agvn.game");
+        assertEquals("{plugins.gnew.agvn.game=[A], wrap.gnew.agvn.game=true}", new java.util.TreeMap<>(more).toString());
+        assertTrue("one address", AgvnNewVersion.choices(kept, "gold.agvn.game", "gold.agvn.game").isEmpty());
+    }
 }

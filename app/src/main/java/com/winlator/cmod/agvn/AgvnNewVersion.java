@@ -2,6 +2,7 @@
 package com.winlator.cmod.agvn;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.util.Log;
 
 import com.winlator.cmod.R;
@@ -13,6 +14,7 @@ import java.io.File;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * "Đây là bản mới" ({@link AgvnImportTwin}): the card of a version just added goes on where the old one's was. A new version
@@ -44,6 +46,7 @@ final class AgvnNewVersion {
                 to.putExtra(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_WINE);
             to.saveData();
             new AgvnLightPrefs(ctx.getFilesDir()).carry(AgvnImportTwin.folderOf(from).getPath(), AgvnImportTwin.folderOf(to).getPath());
+            choices(ctx, AgvnImportTwin.folderOf(from), AgvnImportTwin.folderOf(to));
             AgvnPlayRecord played = AgvnPlayTime.of(ctx, old.get("uuid"), from.name);
             to.genUUID();
             AgvnPlayRecord.add(AgvnPlayTime.dir(ctx), to.getExtra("uuid"), played.time, played.starts);
@@ -64,6 +67,31 @@ final class AgvnNewVersion {
         Map<String, String> out = new LinkedHashMap<>(AgvnReimport.kept(old, gave));
         out.remove(AgvnControlsFork.EXTRA_OWN);
         for (String key : OWN) out.put(key, old.getOrDefault(key, ""));
+        return out;
+    }
+
+    /** What was picked in "Trang game" and of the plugins ({@link AgvnHtmlChoices}), kept by the address of the game's page. */
+    @SuppressWarnings("unchecked")
+    private static void choices(Context ctx, File from, File to) {
+        File root = new File(SettingsFragment.DEFAULT_WINLATOR_PATH);
+        SharedPreferences kept = ctx.getSharedPreferences(AgvnHtmlChoices.FILE, 0);
+        SharedPreferences.Editor edit = kept.edit();
+        for (Map.Entry<String, Object> e : choices(kept.getAll(), AgvnHtmlGame.hostFor(root, new File(from, "index.html")),
+                AgvnHtmlGame.hostFor(root, new File(to, "index.html"))).entrySet()) {
+            if (e.getValue() instanceof Boolean) edit.putBoolean(e.getKey(), (Boolean) e.getValue());
+            else if (e.getValue() instanceof Set) edit.putStringSet(e.getKey(), (Set<String>) e.getValue());
+        }
+        edit.apply();
+    }
+
+    /** Those of {@code kept} for the page at {@code from}, for the one at {@code to}, but where that has its own. */
+    static Map<String, Object> choices(Map<String, ?> kept, String from, String to) {
+        Map<String, Object> out = new LinkedHashMap<>();
+        for (Map.Entry<String, ?> e : kept.entrySet()) {
+            if (!e.getKey().endsWith("." + from)) continue;
+            String there = e.getKey().substring(0, e.getKey().length() - from.length()) + to;
+            if (!kept.containsKey(there)) out.put(there, e.getValue());
+        }
         return out;
     }
 
