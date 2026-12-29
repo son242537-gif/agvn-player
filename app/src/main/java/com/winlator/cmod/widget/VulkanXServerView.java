@@ -54,7 +54,6 @@ public class VulkanXServerView extends XServerRendererView implements SurfaceHol
     private String driverPath = null;
     private ExecutorService initExecutor = null;
     private volatile boolean initComplete = false;
-    private volatile boolean inPipMode = false;
     private String driverLibraryName = null;
     private String nativeLibDir = null;
     private boolean validationEnabled = false;
@@ -241,7 +240,6 @@ public class VulkanXServerView extends XServerRendererView implements SurfaceHol
     }
 
     public void onSurfaceChanged(int width, int height) {
-        if (inPipMode) return;
         surfaceWidth = width; surfaceHeight = height;
         viewTransformation.update(width, height, xServer.screenInfo.width, xServer.screenInfo.height);
         synchronized (lock) {
@@ -747,7 +745,7 @@ public class VulkanXServerView extends XServerRendererView implements SurfaceHol
         synchronized (lock) { if (nativeHandle != 0) nativeRequestPacedFrame(nativeHandle, desiredPresentNs); }
     }
 
-    public void setPipMode(boolean pip) { inPipMode = pip; }
+    public void setPipMode(boolean pip) {} // AGVN: the small window has a size of its own; upstream kept the whole screen's, and a third of the picture was black
     public int getSurfaceWidth() { return surfaceWidth; }
     public int getSurfaceHeight() { return surfaceHeight; }
     public void requestRender() {}

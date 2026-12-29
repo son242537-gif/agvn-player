@@ -990,7 +990,6 @@ public class XServerDisplayActivity extends AppCompatActivity {
     }
 
     private void enterPipMode() {
-        drawerLayout.closeDrawer(GravityCompat.START, false); // AGVN: at once: half closed, it hid the left of the small picture
         com.winlator.cmod.agvn.AgvnSmallWindow.enter(this, xServerView, xServer.screenInfo.width, xServer.screenInfo.height); // AGVN
     }
 

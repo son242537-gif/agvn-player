@@ -55,12 +55,12 @@ public class AgvnSmallWindowTest {
         assertEquals("[AgvnHtmlActivity, AgvnRenpy7Activity, AgvnRenpyActivity, XServerDisplayActivity]", may.toString());
     }
 
-    /** The menu it is chosen from still closed as the window shrank, and stood over a third of it (POCO, 30/12/2026). */
+    /** The Vulkan view kept the whole screen's size: a third of the small picture was black (POCO, 30/12/2026). */
     @Test
-    public void theMenuIsClosedBeforeTheWindowShrinks() throws Exception {
-        String screen = new String(java.nio.file.Files.readAllBytes(new File(
-                "src/main/java/com/winlator/cmod/XServerDisplayActivity.java").toPath()), java.nio.charset.StandardCharsets.UTF_8);
-        int closed = screen.indexOf("closeDrawer(GravityCompat.START, false)");
-        assertTrue(closed > 0 && closed < screen.indexOf("AgvnSmallWindow.enter(this"));
+    public void thePictureTakesTheSmallWindowsSize() throws Exception {
+        String view = new String(java.nio.file.Files.readAllBytes(new File(
+                "src/main/java/com/winlator/cmod/widget/VulkanXServerView.java").toPath()), java.nio.charset.StandardCharsets.UTF_8);
+        String resized = view.substring(view.indexOf("public void onSurfaceChanged(int width, int height)"));
+        assertEquals("surfaceWidth = width; surfaceHeight = height;", resized.split("\\R")[1].trim());
     }
 }
