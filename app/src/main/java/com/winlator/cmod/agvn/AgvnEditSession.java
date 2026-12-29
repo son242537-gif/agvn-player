@@ -66,7 +66,7 @@ final class AgvnEditSession {
 
     /** "Mặc định": a step as any other, which "Hoàn tác" takes back. */
     void reset(XServerDisplayActivity activity, InputControlsView view) {
-        if (put(view, AgvnControlsFork.defaults(activity, FileUtils.readString(file(view))))) changed(view);
+        if (put(view, AgvnControlsFork.defaults(activity))) changed(view);
     }
 
     /** The controls of {@code keys} instead of those being edited; the rest of the set stays. */

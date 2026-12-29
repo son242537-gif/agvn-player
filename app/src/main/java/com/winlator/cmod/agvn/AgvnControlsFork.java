@@ -179,12 +179,12 @@ public final class AgvnControlsFork {
                 AgvnExeRedirect.toUnixPath(shortcut.path, shortcut.container));
     }
 
-    /** The keys the game had before the player changed {@code json}: those it came with, else AGVN's of its kind. */
-    static String defaults(XServerDisplayActivity activity, String json) {
-        String source = AgvnProfileControls.sourceOf(json);
-        String own = source != null && new File(source).isFile() ? FileUtils.readString(new File(source)) : null;
-        return own != null && AgvnProfileControls.elementsOf(own) ? own
-                : FileUtils.readString(activity, AgvnLayouts.assetFor(kind(activity.agvnShortcut())));
+    /** The keys the game had before the player changed them: those it came with, else AGVN's of its kind. */
+    static String defaults(XServerDisplayActivity activity) {
+        Shortcut shortcut = activity.agvnShortcut();
+        String own = shortcut != null ? AgvnProfileControls.keysOf(shortcut.getExtra(AgvnGameImporter.EXTRA_GAME_DIR),
+                shortcut.getExtra(AgvnGameImporter.EXTRA_PROFILE_PATH)) : null;
+        return own != null ? own : FileUtils.readString(activity, AgvnLayouts.assetFor(kind(shortcut)));
     }
 
     /** Remembers that the player shows {@code profile} in this game (controls back on, not hidden). */
