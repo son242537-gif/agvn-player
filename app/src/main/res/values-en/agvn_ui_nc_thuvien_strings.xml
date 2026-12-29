@@ -188,4 +188,5 @@
     <string name="agvn_nc_lib_card_small">Small covers</string>
     <string name="agvn_nc_lib_card_medium">Medium covers</string>
     <string name="agvn_nc_lib_card_large">Large covers</string>
+    <string name="agvn_nc_setup_access_both">Not allowed yet. Tap \"Allow\" again and turn on \"Allow access to manage all files\". If your phone doesn\'t have it, pick Allow when it asks about storage, or go to phone Settings → Apps → AGVN Player → Permissions → Storage → Allow. You can also tap \"Later\".</string>
 </resources>

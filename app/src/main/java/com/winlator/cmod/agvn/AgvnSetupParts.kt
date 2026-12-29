@@ -94,8 +94,9 @@ internal fun AgvnSetupSteps(state: AgvnSetupState, actions: AgvnSetupActions) {
                 if (state.accessAsked) {
                     Text(
                         stringResource(
-                            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R && !state.accessQuestioned) R.string.agvn_setup_access_denied
-                            else R.string.agvn_setup_access_denied_legacy
+                            if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) R.string.agvn_setup_access_denied_legacy
+                            else if (state.accessQuestioned) R.string.agvn_nc_setup_access_both
+                            else R.string.agvn_setup_access_denied
                         ),
                         color = Color(0xFFFFB74D),
                         style = MaterialTheme.typography.bodySmall,

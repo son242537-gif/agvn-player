@@ -188,4 +188,5 @@
     <string name="agvn_nc_lib_card_small">Ô nhỏ</string>
     <string name="agvn_nc_lib_card_medium">Ô vừa</string>
     <string name="agvn_nc_lib_card_large">Ô lớn</string>
+    <string name="agvn_nc_setup_access_both">Chưa được cho phép. Bấm \"Cho phép\" lần nữa rồi bật \"Cho phép quản lý tất cả tệp\". Nếu máy không có mục đó, hãy chọn Cho phép khi máy hỏi quyền bộ nhớ, hoặc vào Cài đặt điện thoại → Ứng dụng → AGVN Player → Quyền → Bộ nhớ → Cho phép. Bạn cũng có thể bấm \"Để sau\".</string>
 </resources>

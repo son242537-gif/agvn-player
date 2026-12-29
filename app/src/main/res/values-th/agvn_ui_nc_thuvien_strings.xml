@@ -188,4 +188,5 @@
     <string name="agvn_nc_lib_card_small">ปกเล็ก</string>
     <string name="agvn_nc_lib_card_medium">ปกกลาง</string>
     <string name="agvn_nc_lib_card_large">ปกใหญ่</string>
+    <string name="agvn_nc_setup_access_both">ยังไม่ได้รับอนุญาต กด \"อนุญาต\" อีกครั้งแล้วเปิด \"อนุญาตให้เข้าถึงเพื่อจัดการไฟล์ทั้งหมด\" ถ้าโทรศัพท์ไม่มีตัวเลือกนี้ ให้เลือก อนุญาต เมื่อโทรศัพท์ถามสิทธิ์ที่เก็บข้อมูล หรือไปที่ การตั้งค่าโทรศัพท์ → แอป → AGVN Player → สิทธิ์ → ที่เก็บข้อมูล → อนุญาต หรือจะกด \"ไว้ทีหลัง\" ก็ได้</string>
 </resources>

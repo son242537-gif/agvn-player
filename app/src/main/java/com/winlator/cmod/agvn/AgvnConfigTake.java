@@ -112,7 +112,10 @@ public final class AgvnConfigTake {
         List<String> out = new ArrayList<>();
         out.add(a.getString(R.string.agvn_nc_cfg_of, read.game));
         String engine = extras.getOrDefault(AgvnGameImporter.EXTRA_ENGINE, "");
-        if (!read.engine.isEmpty() && !engine.isEmpty() && !read.engine.equals(engine)) out.add(a.getString(R.string.agvn_nc_cfg_other_game));
+        // a web game packed in one file is of no known engine until its pages are unpacked, on one phone and not the other
+        String unknown = GameExeResolver.Engine.UNKNOWN.name();
+        boolean told = !Arrays.asList("", unknown).contains(read.engine) && !Arrays.asList("", unknown).contains(engine);
+        if (told && !read.engine.equals(engine)) out.add(a.getString(R.string.agvn_nc_cfg_other_game));
         if (changes.settings.isEmpty() && read.keys == null) out.add(a.getString(R.string.agvn_nc_cfg_same));
         else out.add(a.getString(R.string.agvn_nc_cfg_will) + AgvnConfigLabels.lines(a, changes.settings, extras, here, MOST)
                 + (read.keys == null ? "" : "\n• " + a.getString(R.string.agvn_nc_cfg_keys, name(read, s))));

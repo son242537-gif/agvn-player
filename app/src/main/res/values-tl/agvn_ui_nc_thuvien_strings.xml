@@ -188,4 +188,5 @@
     <string name="agvn_nc_lib_card_small">Maliit na cover</string>
     <string name="agvn_nc_lib_card_medium">Katamtamang cover</string>
     <string name="agvn_nc_lib_card_large">Malaking cover</string>
+    <string name="agvn_nc_setup_access_both">Hindi pa pinapayagan. Pindutin ulit ang \"Payagan\" at i-on ang \"Payagan ang pamamahala sa lahat ng file\". Kung wala nito ang phone mo, piliin ang Payagan kapag nagtanong ang phone tungkol sa storage, o pumunta sa Settings ng phone → Apps → AGVN Player → Mga Pahintulot → Storage → Payagan. Puwede mo ring pindutin ang \"Mamaya na\".</string>
 </resources>

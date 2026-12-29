@@ -188,4 +188,5 @@
     <string name="agvn_nc_lib_card_small">小封面</string>
     <string name="agvn_nc_lib_card_medium">中等封面</string>
     <string name="agvn_nc_lib_card_large">大封面</string>
+    <string name="agvn_nc_setup_access_both">还没有获得权限。请再点一次“允许”，然后开启“允许管理所有文件”。如果手机没有这个选项，请在手机询问存储权限时选择“允许”，或进入 手机设置 → 应用 → AGVN Player → 权限 → 存储 → 允许。你也可以点“以后再说”。</string>
 </resources>

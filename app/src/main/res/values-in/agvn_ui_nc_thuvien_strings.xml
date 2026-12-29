@@ -188,4 +188,5 @@
     <string name="agvn_nc_lib_card_small">Sampul kecil</string>
     <string name="agvn_nc_lib_card_medium">Sampul sedang</string>
     <string name="agvn_nc_lib_card_large">Sampul besar</string>
+    <string name="agvn_nc_setup_access_both">Belum diizinkan. Ketuk \"Izinkan\" sekali lagi lalu aktifkan \"Izinkan akses untuk mengelola semua file\". Jika ponsel tidak punya pilihan itu, pilih Izinkan saat ponsel meminta izin penyimpanan, atau buka Setelan ponsel → Aplikasi → AGVN Player → Izin → Penyimpanan → Izinkan. Anda juga bisa ketuk \"Nanti saja\".</string>
 </resources>

@@ -24,12 +24,6 @@ final class AgvnConfigRules {
             VARIABLES = new HashMap<>();
     /** The Windows parts of "Thành phần Windows": from Wine, or the real ones. */
     private static final Pattern COMPONENTS = Pattern.compile("(?:(?:direct3d|directsound|directmusic|directshow|directplay|xaudio|vcrun2010)=[01](?:,|$))+");
-    /** What engines are told on their command line, as the app's lists and fixes do, or as players commonly do. */
-    private static final Pattern ARGUMENT = Pattern.compile("(?i)--?force-(?:gfx-direct|d3d11-singlethreaded|dx9|d3d9|d3d11|d3d12|glcore|vulkan)"
-            + "|/d3d9|-popupwindow|-screen-(?:width|height) \\d{3,4}|-screen-fullscreen [01]|-window-mode (?:exclusive|borderless|windowed)"
-            + "|-nothreadtimeout|-(?:dx|d3d)(?:9|11|12)|-vulkan|-opengl|-sm[45]|-windowed|-fullscreen|-res[xy]=\\d{3,4}"
-            + "|--rendering-method (?:mobile|forward_plus|gl_compatibility)"
-            + "|--rendering-driver (?:vulkan|d3d12|opengl3|opengl3_angle|opengl3_es)|--video-driver GLES[23]");
     /** Of the GPU the text was made on: nothing for another one. */
     private static final Pattern GPU_VARIABLE = Pattern.compile("(?:TU|FD|IR3)_.*");
     /** The player's own taste, or found again from the game's folder: neither taken nor replaced. */
@@ -125,7 +119,7 @@ final class AgvnConfigRules {
             case "graphicsDriverConfig": return config(DRIVER, value, now, ';', left);
             case "dxwrapperConfig": return config(DIRECTX, value, now, ',', left);
             case "envVars": return variables(value, now, sameGpu, left);
-            case "execArgs": return arguments(value, now, left);
+            case "execArgs": return AgvnConfigArguments.merge(value, now, sameGpu, left);
             default:
                 Pattern rule = key.equals("wincomponents") ? COMPONENTS : SETTINGS.get(key);
                 if (rule != null && rule.matcher(value).matches()) return value;
@@ -171,30 +165,5 @@ final class AgvnConfigRules {
 
     private static boolean taken(String name, boolean sameGpu) {
         return VARIABLES.containsKey(name) && (sameGpu || !GPU_VARIABLE.matcher(name).matches());
-    }
-
-    /**
-     * The known arguments of {@code args} in place of those of {@code now}, whose others (the game's own, of its profile)
-     * stay where they are; null when none is known.
-     */
-    private static String arguments(String args, String now, List<String> left) {
-        List<String> theirs = split(args), out = new ArrayList<>();
-        for (String each : split(now)) if (!ARGUMENT.matcher(each).matches() || theirs.contains(each)) out.add(each);
-        for (String each : theirs) // what the game here has too is not left out
-            if (!out.contains(each)) (ARGUMENT.matcher(each).matches() ? out : left).add(each);
-        return theirs.stream().anyMatch(each -> ARGUMENT.matcher(each).matches()) ? String.join(" ", out) : null;
-    }
-
-    /** The arguments of {@code args}, in their order; a known one with its value is one. */
-    private static List<String> split(String args) {
-        List<String> out = new ArrayList<>();
-        String[] words = args.trim().split("\\s+");
-        for (int i = 0; i < words.length; i++) {
-            String two = i + 1 < words.length ? words[i] + " " + words[i + 1] : "";
-            boolean pair = ARGUMENT.matcher(two).matches();
-            if (pair) i++;
-            if (!words[i].isEmpty()) out.add(pair ? two : words[i]);
-        }
-        return out;
     }
 }

@@ -119,6 +119,12 @@ public class AgvnConfigReadTest {
         changes = got(true);
         assertFalse("nothing the app knows", changes.settings.containsKey("execArgs"));
         assertEquals(Collections.singletonList("-lang=en"), changes.left);
+        mine.put("execArgs", "-lang=en -force-vulkan");
+        assertEquals("what was added here goes", "-lang=en", got(true).settings.get("execArgs"));
+        theirs.put("execArgs", "-lang=en -force-d3d11 -screen-width 1920 -popupwindow");
+        changes = got(false);
+        assertEquals("how another phone draws is its own", "-lang=en -force-vulkan -popupwindow", changes.settings.get("execArgs"));
+        assertTrue(changes.left.toString(), changes.left.isEmpty());
     }
 
     @Test
