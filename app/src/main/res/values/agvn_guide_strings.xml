@@ -37,7 +37,7 @@
         <item>Trong game, bấm nút Quay lại của điện thoại để mở menu bên trái. Nút ☰ trên thanh nhỏ ở mép trên cũng mở menu này, chạm 4 ngón cùng lúc cũng được.</item>
         <item>Để thoát game: lưu game trước, mở menu, bấm nút thoát màu đỏ ở dưới cùng rồi chọn \"Thoát game\".</item>
         <item>Nút tạm dừng trong menu sẽ dừng game lại, màn hình tối đi và ghi \"Đang tạm dừng\". Muốn chơi tiếp: chạm vào màn hình.</item>
-        <item>Quên cách làm khi đang chơi? Mở menu rồi bấm \"Hướng dẫn\" để xem lại trang này.</item>
+        <item>Quên cách làm khi đang chơi? Mở menu, kéo xuống cuối rồi bấm \"Hướng dẫn\" để xem lại trang này.</item>
     </string-array>
 
     <string name="agvn_guide_graphics_title">Chỉnh đồ họa (máy nóng, game giật)</string>

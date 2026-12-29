@@ -92,6 +92,18 @@ public class AgvnGuideStringsTest {
         assertTrue(read(new File(JAVA, "com/winlator/cmod/MainActivity.java")).contains("AgvnGuideActivity.onResume(this)"));
     }
 
+    /** The menu of a running Windows game opens with the panel used last: the guide says to look at its end. */
+    @Test
+    public void everyPanelOfTheMenuEndsWithIt() throws Exception {
+        String sidebar = read(new File(AGVN, "AgvnSidebarLogs.java"));
+        NodeList panels = parse(new File("src/main/res/layout/left_sidebar_original.xml")).getElementsByTagName("ScrollView");
+        assertTrue(panels.getLength() > 1);
+        for (int i = 0; i < panels.getLength(); i++) {
+            String id = ((Element) panels.item(i)).getAttribute("android:id").replace("@+id/", "R.id.");
+            assertTrue(id, sidebar.contains(id));
+        }
+    }
+
     @Test
     public void itHasNoLinks() throws IOException { // the site's name is plain text here: CLAUDE.md, hard rule 3
         for (String language : LANGUAGES) assertFalse(language, read(new File("src/main/res/" + language, GUIDE)).contains("://"));

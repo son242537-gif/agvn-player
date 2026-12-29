@@ -37,7 +37,7 @@
         <item>Di dalam game, tekan tombol Kembali ponsel untuk membuka menu di kiri. Tombol ☰ di bilah kecil di tepi atas juga membukanya, begitu juga ketukan 4 jari sekaligus.</item>
         <item>Untuk keluar game: simpan game dulu, buka menu, ketuk tombol keluar merah di paling bawah, lalu pilih \"Keluar game\".</item>
         <item>Tombol jeda di menu menghentikan game sementara: layar meredup dan bertuliskan \"Game dijeda\". Untuk lanjut main, ketuk layar.</item>
-        <item>Lupa caranya saat sedang main? Buka menu lalu ketuk \"Panduan\" untuk melihat halaman ini lagi.</item>
+        <item>Lupa caranya saat sedang main? Buka menu, gulir ke paling bawah, lalu ketuk \"Panduan\" untuk melihat halaman ini lagi.</item>
     </string-array>
 
     <string name="agvn_guide_graphics_title">Atur grafis (ponsel panas, game tersendat)</string>

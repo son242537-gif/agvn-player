@@ -17,10 +17,13 @@ import com.winlator.cmod.container.Shortcut;
 
 /**
  * "Gửi nhật ký" in a Windows game's sidebar, under "Xem log" (HUD panel), with or without the log settings on: the
- * game's logs as they are now, while it keeps running ({@link AgvnLogShare}). Under it "Hướng dẫn": how to play, on the
- * spot ({@link AgvnGuideActivity}). Styled as the sidebar's own buttons.
+ * game's logs as they are now, while it keeps running ({@link AgvnLogShare}). At the end of every panel "Hướng dẫn": how
+ * to play, on the spot ({@link AgvnGuideActivity}); the sidebar opens with the panel used last. Styled as its own buttons.
  */
 public final class AgvnSidebarLogs {
+    private static final int[] PANELS =
+            {R.id.LLSubGraphics, R.id.LLSubScreen, R.id.LLSubInput, R.id.LLSubFPS, R.id.LLSubTaskManager};
+
     private AgvnSidebarLogs() {}
 
     /** Called once after the sidebar is set up. */
@@ -28,8 +31,12 @@ public final class AgvnSidebarLogs {
         View logs = activity.findViewById(R.id.BTItemLogs);
         if (logs == null || !(logs.getParent() instanceof ViewGroup)) return;
         Shortcut shortcut = activity.agvnShortcut();
-        add(activity, logs, R.drawable.ui_ic_help, R.string.agvn_guide_title, () -> AgvnGuideActivity.open(activity, AgvnGuideContent.PLAY));
         if (shortcut != null) add(activity, logs, R.drawable.ic_sidebar_logs, R.string.agvn_logs_send, () -> AgvnLogShare.share(activity, shortcut));
+        for (int id : PANELS) {
+            ViewGroup panel = activity.findViewById(id), rows = (ViewGroup) panel.getChildAt(0); // a ScrollView around them
+            add(activity, rows.getChildAt(rows.getChildCount() - 1), R.drawable.ui_ic_help, R.string.agvn_guide_title,
+                    () -> AgvnGuideActivity.open(activity, AgvnGuideContent.PLAY));
+        }
     }
 
     /** A button right under {@code above}; it closes the sidebar, then does {@code action}. */

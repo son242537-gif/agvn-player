@@ -37,7 +37,7 @@
         <item>In game, press the phone\'s Back button to open the menu on the left. The ☰ button on the small bar at the top opens it too, and so does a tap with 4 fingers at once.</item>
         <item>To exit a game: save first, open the menu, tap the red exit button at the bottom, then pick \"Exit game\".</item>
         <item>The pause button in the menu stops the game: the screen dims and says \"Paused\". To keep playing, tap the screen.</item>
-        <item>Forgot how to do something while playing? Open the menu and tap \"Guide\" to see this page again.</item>
+        <item>Forgot how to do something while playing? Open the menu, scroll to the bottom and tap \"Guide\" to see this page again.</item>
     </string-array>
 
     <string name="agvn_guide_graphics_title">Adjust Graphics (hot phone, laggy game)</string>
