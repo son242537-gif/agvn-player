@@ -90,7 +90,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         boolean electron = AgvnElectronGame.gameDirOf(index) != null; // and an Electron one, for require('electron') too
         boolean nwjs = !rpgMaker && !electron && !new File(root, "tyrano").isDirectory() && AgvnNwjsGame.index(root) != null;
         entry = index.getName();
-        pages = new AgvnHtmlPages(root, asar, nwjs || electron);
+        pages = new AgvnHtmlPages(root, asar, !rpgMaker);
         if (rpgMaker || nwjs || electron) compatJs = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-compat.js");
         compatJs = AgvnHtmlNode.before(this, compatJs); // Node's Buffer and crypto for require
         if (compatJs != null && nwjs) compatJs = "window.__agvnNwjs = true;\n" + compatJs;
@@ -104,9 +104,10 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         String frame = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-frame.js");
         if (frame != null) frameJs = "window.__agvnMaxFps = " + AgvnRefreshCap.pageFps(this) + ";\n" + frame;
         if (compatJs != null && !frameJs.isEmpty()) compatJs = frameJs + "\n" + compatJs; // before the engine's scripts
+        compatJs = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-offline.js") + (compatJs != null ? compatJs : "");
         if (!rpgMaker) { // first of all; a Tyrano page gets it too, as it changes nothing there
             store = AgvnHtmlStore.of(this, index);
-            compatJs = com.winlator.cmod.core.FileUtils.readString(this, AgvnHtmlStore.SCRIPT) + (compatJs != null ? compatJs : "");
+            compatJs = com.winlator.cmod.core.FileUtils.readString(this, AgvnHtmlStore.SCRIPT) + compatJs;
         }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         AgvnRefreshCap.apply(this); // 60 Hz: the page draws every refresh, the games move 60 times a second

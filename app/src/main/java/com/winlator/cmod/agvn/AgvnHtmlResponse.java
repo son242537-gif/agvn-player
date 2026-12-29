@@ -29,10 +29,11 @@ final class AgvnHtmlResponse {
     /**
      * WebView asks the app (shouldInterceptRequest) about every http(s) request, and the app answers from the game folder
      * or refuses; it does not ask about a WebSocket, which went straight to the network. This lets the page connect only
-     * where the app is asked: http(s) addresses, the page's own data, and its own host. Nothing else is restricted
-     * (inline scripts, eval, pictures and sound from anywhere stay as they were).
+     * where the app is asked: http(s) addresses, its own host's too, and the page's own data. No 'self', which would allow
+     * a WebSocket to that host. Nothing else is restricted (inline scripts, eval, pictures and sound from anywhere stay as
+     * they were). What no such rule reaches: assets/agvn/html-offline.js.
      */
-    static final String CSP = "connect-src 'self' data: blob: http: https:";
+    static final String CSP = "connect-src data: blob: http: https:";
     /** On every answer: a script may be run as a worker, whose connections follow its own headers, not the page's. */
     static final Map<String, String> HEADERS;
     /** A page, script or style sheet up to this size is read whole to see whether it is UTF-8. */

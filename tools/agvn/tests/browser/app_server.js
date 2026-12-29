@@ -57,8 +57,9 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
   const resolve = p => (p = decode(p), (!p || p.endsWith('/')) && walk(root, p + '/index.html') || walk(root, p));
   const text = p => resolve(p) ? fs.readFileSync(resolve(p), 'utf8') : '';
   const rpg = !!(resolve('/js/rpg_core.js') || resolve('/js/rmmz_core.js'));
-  const node = !rpg && !walk(root, 'tyrano', true) && /"main"\s*:\s*"[^"/]+\.html?"/.test(text('/package.json'));
-  const compat = rpg || node; // of the app's scripts a plain web page and a Tyrano game get html-store.js alone
+  const every = !rpg && !walk(root, 'tyrano', true); // AgvnHtmlPages: each of its pages gets the app's scripts
+  const node = every && /"main"\s*:\s*"[^"/]+\.html?"/.test(text('/package.json'));
+  const compat = rpg || node; // a plain web page and a Tyrano game get html-store.js and html-offline.js alone
   const app = !fs.existsSync(path.join(root, 'package.json')) && fs.existsSync(path.join(root, '../package.json'));
   const told = { standIns: [], missing: [] }; // what "Gửi nhật ký" would have
   const inRoot = p => { // AgvnHtmlFiles.withoutRootName
@@ -146,12 +147,12 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
     if (method === 'HEAD') return file && !shortSound(p, file) || plainFor(p, file) ? answer(200, mimeType(p)) : answer(404, 'text/plain');
     const opens = /application\/xhtml\+xml/.test(headers.accept || ''); // a page being opened, not a script's request
     if (opens && !p.endsWith('/') && !file && fileFor(p + '/')) return answer(200, 'text/html', Buffer.from(TO_FOLDER), 'UTF-8');
-    return serve(p, opens && node && mimeType(name) === 'text/html' ? name : entry, TRIED in headers);
+    return serve(p, opens && every && mimeType(name) === 'text/html' ? name : entry, TRIED in headers);
   }
 
   /** /__agvn/compat.js, as AgvnHtmlActivity.onCreate and AgvnHtmlNode put it together. */
   const scripts = names => names.filter(f => !without.includes(path.basename(f))).map(asset);
-  const script = () => [...(rpg ? [] : scripts(['agvn/html-store.js'])), ...(!compat ? [] : [frame(),
+  const script = () => [...scripts((rpg ? [] : ['agvn/html-store.js']).concat('agvn/html-offline.js')), ...(!compat ? [] : [frame(),
     "window.__agvnExe = 'Game.exe';", node ? 'window.__agvnNwjs = true;' : '',
     ...scripts(constant('AgvnHtmlNode', 'SCRIPTS').concat('agvn/html-compat.js'))])].join('\n');
   return { intercept, told, entry };

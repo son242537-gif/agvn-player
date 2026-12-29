@@ -1,7 +1,7 @@
 /* Faults of page games (NW.js) that a simulation cannot show: what the browser itself makes of letters, sounds, shaders,
  * addresses and connections. Copyright (c) 2026 agvn.io - MIT License. A case: {files} the sample game, {run} what a
  * player's phone has to do; {without}: the script of the app that cures it, without which {run} has to fail. */
-const assert = require('assert'), net = require('net');
+const assert = require('assert'), dgram = require('dgram'), net = require('net');
 const { NWJS, page, png, wav } = require('./samples.js');
 
 const letters = Buffer.from('8351815b8380', 'hex'); // "ゲーム" in Shift_JIS
@@ -34,16 +34,42 @@ module.exports = [{
       a.oncanplaythrough = () => done(a.duration); a.onerror = () => done(a.error.message); })`), 0.5);
   },
 }, {
-  name: 'a WebSocket to another place never leaves the page',
-  files: { 'package.json': NWJS, 'index.html': page('') },
-  async run(p) {
-    let knocks = 0;
-    const other = net.createServer(s => { knocks++; s.destroy(); });
+  name: 'nothing leaves the page but what the app is asked for', without: 'html-offline.js',
+  files: { 'package.json': NWJS, 'index.html': page(''), 'worker.js': `try { new WebSocket('ws://' + location.host).onerror =
+    () => postMessage('refused'); } catch (e) { postMessage('refused'); }` },
+  async run(p, server) {
+    let knocks = 0; // of a WebSocket at another place, and packets of WebRTC and WebTransport
+    const other = net.createServer(s => { knocks++; s.destroy(); }), udp = dgram.createSocket('udp4').on('message', () => knocks++);
     await new Promise(done => other.listen(0, '127.0.0.1', done));
-    const why = await p.eval(`new Promise(done => { addEventListener('securitypolicyviolation', e => done(e.violatedDirective));
-      new WebSocket('ws://127.0.0.1:${other.address().port}/').onerror = () => setTimeout(done, 300, 'refused by the other side'); })`);
-    other.close();
-    assert.deepStrictEqual([why, knocks], ['connect-src', 0]);
+    await new Promise(done => udp.bind(0, '127.0.0.1', done));
+    try {
+      for (const host of [`'127.0.0.1:${other.address().port}'`, 'location.host'])
+        assert.strictEqual(await p.eval(`new Promise(done => { addEventListener('securitypolicyviolation', e => done(e.violatedDirective));
+          new WebSocket('ws://' + ${host}).onerror = () => setTimeout(done, 300, 'refused by the other side'); })`), 'connect-src');
+      assert.strictEqual(await p.eval('new Promise(done => { new Worker("worker.js").onmessage = e => done(e.data); })'), 'refused');
+      await p.eval(`['RTCPeerConnection', 'webkitRTCPeerConnection'].filter(name => window[name]).forEach(name => {
+          var c = new window[name]({ iceServers: [{ urls: 'stun:127.0.0.1:${udp.address().port}' }] });
+          c.createDataChannel('x'); c.createOffer().then(o => c.setLocalDescription(o)); });
+        if (window.WebTransport) new WebTransport('https://127.0.0.1:${udp.address().port}/').ready.catch(() => {});
+        new Promise(done => setTimeout(done, 700))`);
+      assert.strictEqual(knocks, 0);
+      assert.deepStrictEqual(server.asked.filter(q => /^GET \/ /.test(q)), []); // nor one at the page's own host
+      assert.strictEqual(await p.eval('fetch("package.json").then(r => r.status)'), 200); // the game's files as before
+      assert.strictEqual(await p.eval('fetch(location.origin + "/package.json").then(r => r.status)'), 200);
+    } finally {
+      other.close();
+      udp.close();
+    }
+  },
+}, {
+  name: "a plain web game's second page keeps its saves too, and has no way out", without: 'html-offline.js',
+  files: { 'index.html': page('<script>location.href = "game.html";</script>'), 'game.html': page('<title>game</title>') },
+  async run(p) {
+    await p.until('document.title === "game" && document.readyState === "complete"');
+    await p.eval('localStorage.slot = "lưu"; 0');
+    await p.until('(__bench.file || "").includes("lưu")');
+    assert.deepStrictEqual(await p.eval('[typeof RTCPeerConnection, typeof webkitRTCPeerConnection, typeof WebTransport, typeof require]'),
+      ['undefined', 'undefined', 'undefined', 'undefined']);
   },
 }, {
   name: "a folder's address opens its page, which has Node's stand-ins too",

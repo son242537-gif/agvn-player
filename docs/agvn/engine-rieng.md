@@ -903,6 +903,7 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   - Trước đây chỉ trang mở đầu và các trang tên `index.html` có `html-compat.js`: game chuyển sang `game.html` thì từ đó
     `require`, `process`, `nw` không còn, trong khi trên PC trang nào cũng có. Nay mọi trang `.html` của game NW.js và
     Electron đều có, kể cả trang trong `<iframe>`. Game RPG Maker và Tyrano (cả bản đóng bằng Electron) giữ như cũ.
+    Trang của game web thường không có lớp này, chỉ có `html-store.js` (save) và `html-offline.js` (không đường ra mạng).
   - Chỉ tính lúc trang được mở. Script đọc một trang như văn bản (`fs`, `fetch`, `XMLHttpRequest`) vẫn nhận đúng nội
     dung của game. Trang trên 16 MB (trừ trang mở đầu) được đưa nguyên như trước, không có lớp vá.
   - Địa chỉ thư mục, cho mọi game chạy trong WebView: `/x/` là `x/index.html`, như máy chủ web. `/x` (không có `/` ở

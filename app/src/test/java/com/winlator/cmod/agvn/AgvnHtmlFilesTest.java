@@ -90,10 +90,11 @@ public class AgvnHtmlFilesTest {
 
     @Test
     public void thePageConnectsOnlyWhereTheAppIsAsked() {
-        // WebView shows the app http(s) requests (shouldInterceptRequest) and not WebSockets: ws: and wss: to another host
-        // are not in the list, and nothing but connections is limited (no default-src, script-src, img-src, media-src)
+        // WebView shows the app http(s) requests (shouldInterceptRequest) and not WebSockets: ws: and wss: are not in the
+        // list, nor is 'self', which would allow one to the page's own host, and nothing but connections is limited (no
+        // default-src, script-src, img-src, media-src)
         String csp = AgvnHtmlResponse.HEADERS.get("Content-Security-Policy");
-        assertEquals("connect-src 'self' data: blob: http: https:", csp);
+        assertEquals("connect-src data: blob: http: https:", csp);
         assertFalse(csp.contains("ws:") || csp.contains("wss:") || csp.contains("*"));
         assertEquals(1, csp.split(";").length);
         assertEquals("*", AgvnHtmlResponse.HEADERS.get("Access-Control-Allow-Origin"));
