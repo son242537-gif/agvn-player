@@ -94,6 +94,8 @@ class ContainersSettingsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        com.winlator.cmod.agvn.AgvnNight.start(this)
+        com.winlator.cmod.agvn.AgvnOrientation.start(this, false)
         applyAppFullscreen(this)
         root = FrameLayout(this).apply { id = View.generateViewId() }
         setContentView(root)

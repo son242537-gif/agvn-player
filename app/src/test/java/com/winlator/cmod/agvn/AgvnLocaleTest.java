@@ -7,6 +7,8 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.Locale;
+
 public class AgvnLocaleTest {
     private static AgvnProfile profile(String locale) {
         AgvnProfile p = AgvnProfile.defaultFor("Game");
@@ -21,6 +23,13 @@ public class AgvnLocaleTest {
             assertEquals(AgvnLocale.JAPANESE, AgvnLocale.forGame(profile(null), e, "Game", "Game.exe"));
         assertNull(AgvnLocale.forGame(profile(null), GameExeResolver.Engine.UNITY, "Game", "Game.exe"));
         assertNull(AgvnLocale.forGame(null, GameExeResolver.Engine.RPGMAKER, "Viet hoa", "Game.exe"));
+    }
+
+    @Test
+    public void aNewEnvironmentTakesThePhonesLocaleOnlyWithACountry() {
+        assertEquals("ja_JP.UTF-8", AgvnLocale.forPhone(new Locale("ja", "JP")));
+        assertEquals("vi_VN.UTF-8", AgvnLocale.forPhone(new Locale("vi", "VN")));
+        assertEquals("the language picked in the app has no country, and Wine knows no vi_", "", AgvnLocale.forPhone(new Locale("vi")));
     }
 
     @Test

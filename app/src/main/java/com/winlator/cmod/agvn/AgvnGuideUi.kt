@@ -13,11 +13,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -35,6 +37,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -46,13 +50,23 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-/** Full guide screen: every topic as a card that opens to its numbered steps. [onAction]: a topic's button; null: none are shown. */
+/**
+ * Full guide screen: every topic as a card that opens to its numbered steps, under a search over the topics, the
+ * problems and the settings ([AgvnHelpSearch]). [initialTopic] may be [AgvnGuideContent.SEARCH]. [onAction]: a topic's button; null: none are shown.
+ */
 @Composable
 fun AgvnGuideScreen(initialTopic: String?, onAction: ((AgvnGuideAction) -> Unit)?, onClose: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(initialTopic ?: AgvnGuideContent.ADD) }
+    var query by rememberSaveable { mutableStateOf("") }
+    val search by rememberHelpSearch()
+    val found by produceState<List<AgvnHelpSearch.Entry>?>(null, search, query) {
+        value = if (query.isBlank()) null else withContext(Dispatchers.Default) { search?.find(query) }
+    }
     val list = rememberLazyListState(AgvnGuideContent.ALL.indexOfFirst { it.id == open }.coerceAtLeast(0))
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).imePadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 6.dp, top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.agvn_guide_title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -60,14 +74,17 @@ fun AgvnGuideScreen(initialTopic: String?, onAction: ((AgvnGuideAction) -> Unit)
             }
             IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, stringResource(R.string.agvn_guide_close)) }
         }
+        AgvnHelpSearchField(query, focused = initialTopic == AgvnGuideContent.SEARCH) { query = it }
         LazyColumn(
             Modifier.fillMaxWidth().weight(1f),
-            state = list,
+            state = if (found == null) list else remember(found) { LazyListState() },
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            items(AgvnGuideContent.ALL, key = { it.id }) { topic ->
+            val results = found
+            if (results != null) agvnHelpResults(results, open, onAction) { open = if (open == it) "" else it }
+            else items(AgvnGuideContent.ALL, key = { it.id }) { topic ->
                 AgvnGuideCard(topic, expanded = open == topic.id, modifier = Modifier.widthIn(max = 720.dp), onAction = onAction) {
                     open = if (open == topic.id) "" else topic.id
                 }

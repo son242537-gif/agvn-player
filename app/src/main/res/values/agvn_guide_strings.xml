@@ -99,7 +99,7 @@
     <string-array name="agvn_guide_expert_steps">
         <item>App có sẵn mọi thứ để chơi. Vài game cần thêm một phần phụ, app sẽ hỏi bạn trước khi tải.</item>
         <item>Nếu bạn rành về Wine/driver: vào Cài đặt, mở \"Nâng cao (cho người rành)\" để tải thêm Wine, Proton, DXVK, driver đồ họa và quản lý môi trường chạy.</item>
-        <item>Muốn chỉnh chi tiết một game: bấm ⋮ trên game rồi chọn \"Cấu hình\".</item>
+        <item>Muốn chỉnh chi tiết một game: bấm ⋮ trên game rồi chọn \"Cấu hình\". Bấm \"Nâng cao\" ở đó để thấy mọi mục; lỡ chỉnh hỏng thì bấm \"Về khuyến nghị của AGVN\".</item>
     </string-array>
 
     <!-- Màn cài đặt đầu tiên -->

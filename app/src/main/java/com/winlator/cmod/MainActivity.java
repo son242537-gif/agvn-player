@@ -4,7 +4,6 @@ import android.Manifest;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
@@ -34,7 +33,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.GravityCompat;
@@ -47,6 +45,7 @@ import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.winlator.cmod.FileManagerFragment;
 import com.winlator.cmod.R;
+import com.winlator.cmod.agvn.AgvnOrientation;
 import com.winlator.cmod.contentdialog.ContentDialog;
 import com.winlator.cmod.core.Callback;
 import com.winlator.cmod.core.ImageUtils;
@@ -64,23 +63,20 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     protected void attachBaseContext(android.content.Context base) {
         // AGVN: before the screen takes light or dark from the phone. Set in onCreate alone, a phone in light mode made this
         // screen anew at its first return in a process, so after every game, and the box just opened over it was gone
-        AppCompatDelegate.setDefaultNightMode(PreferenceManager.getDefaultSharedPreferences(base).getBoolean("dark_mode", true)
-                ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
+        com.winlator.cmod.agvn.AgvnNight.apply(base);
         super.attachBaseContext(com.winlator.cmod.agvn.AgvnLanguage.wrap(base)); // AGVN: the app's language
     }
 
     public static final @IntRange(from = 1, to = 19) byte CONTAINER_PATTERN_COMPRESSION_LEVEL = 9;
     public static final int PERMISSION_WRITE_EXTERNAL_STORAGE_REQUEST_CODE = 500;
     public static final int PERMISSION_POST_NOTIFICATIONS_REQUEST_CODE = 501;
+    private static final String STATE_MENU = "agvn_menu";
     public static final byte OPEN_FILE_REQUEST_CODE = 2;
     public static final byte EDIT_INPUT_CONTROLS_REQUEST_CODE = 3;
     public static final byte OPEN_DIRECTORY_REQUEST_CODE = 4;
     public static final byte OPEN_IMAGE_REQUEST_CODE = 5;
     public static final String NOTIFICATION_CHANNEL_ID = "Winlator";
     public static final int NOTIFICATION_ID = 100;
-    private static final String ORIENTATION_MODE_AUTO = "auto";
-    private static final String ORIENTATION_MODE_VERTICAL = "vertical";
-    private static final String ORIENTATION_MODE_HORIZONTAL = "horizontal";
     private DrawerLayout drawerLayout;
     private NavigationView navigationView;
     private BottomNavigationView bottomNavigation;
@@ -90,10 +86,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     private int selectedProfileId;
     private SharedPreferences sharedPreferences;
     private ContainerManager containerManager;
-    private boolean isDarkMode;
     private boolean syncingBottomNavigation;
-    private boolean orientationLocked;
-    private String orientationMode = ORIENTATION_MODE_AUTO;
 
     private void createNotificationChannel() {
         String name = getString(R.string.app_name);
@@ -122,23 +115,11 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     protected void onCreate(Bundle savedInstanceState) {
         sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
 
-        // Persist the default value on first run so all other components
-        // (dialogs, fragments) read the correct value instead of their own default
-        if (!sharedPreferences.contains("dark_mode")) {
-            sharedPreferences.edit().putBoolean("dark_mode", true).apply();
-        }
-
-        isDarkMode = sharedPreferences.getBoolean("dark_mode", true);
-
-        if (isDarkMode) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-            setTheme(R.style.AppTheme_Dark);
-        } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-            setTheme(R.style.AppTheme);
-        }
+        setTheme(R.style.AppTheme_Dark);
+        com.winlator.cmod.agvn.AgvnNight.start(this); // AGVN: the white theme over it when picked
 
         super.onCreate(savedInstanceState);
+        com.winlator.cmod.agvn.AgvnOrientation.start(this, getIntent().getBooleanExtra("edit_input_controls", false)); // AGVN
         applyImmersiveMode();
 
         if (!sharedPreferences.getBoolean(OnboardingActivity.PREF_ONBOARDING_COMPLETE, false)) {
@@ -220,7 +201,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         } else {
             int selectedMenuItemId = intent.getIntExtra("selected_menu_item_id", 0);
             int menuItemId;
-            if (selectedMenuItemId > 0) {
+            if (savedInstanceState != null && savedInstanceState.getInt(STATE_MENU) != 0) {
+                menuItemId = savedInstanceState.getInt(STATE_MENU); // AGVN: made anew by a new theme: the tab it was on
+            } else if (selectedMenuItemId > 0) {
                 menuItemId = selectedMenuItemId;
             } else {
                 menuItemId = R.id.main_menu_shortcuts; // AGVN: the library is home, also when it is empty
@@ -242,6 +225,13 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                     com.winlator.cmod.agvn.AgvnUpdateDialogs.checkDaily(this);
             }
         }
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        MenuItem shown = navigationView == null ? null : navigationView.getCheckedItem();
+        if (shown != null) outState.putInt(STATE_MENU, shown.getItemId());
     }
 
     private void updateStorageFooter() {
@@ -303,6 +293,10 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             super.onBackPressed();
             return;
         }
+        if (navigationView != null && !(fragmentManager.findFragmentById(R.id.FLFragmentContainer) instanceof ShortcutsFragment)) {
+            navigateToMainDestination(R.id.main_menu_shortcuts); // AGVN: "Cài đặt" or "Điều khiển": to the library, not out of the app
+            return;
+        }
         finish();
     }
 
@@ -337,49 +331,34 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     }
 
     public boolean isOrientationLocked() {
-        return orientationLocked;
+        return AgvnOrientation.locked(this);
     }
 
     public boolean isVerticalModeEnabled() {
-        return ORIENTATION_MODE_VERTICAL.equals(orientationMode);
+        return AgvnOrientation.VERTICAL.equals(AgvnOrientation.mode(this));
     }
 
     public boolean isHorizontalModeEnabled() {
-        return ORIENTATION_MODE_HORIZONTAL.equals(orientationMode);
+        return AgvnOrientation.HORIZONTAL.equals(AgvnOrientation.mode(this));
     }
 
     public boolean toggleOrientationLock() {
-        orientationLocked = !orientationLocked;
-        applyOrientationMode();
-        return orientationLocked;
+        chooseOrientation(AgvnOrientation.mode(this), !isOrientationLocked());
+        return isOrientationLocked();
     }
 
     public boolean toggleVerticalMode() {
-        orientationMode = isVerticalModeEnabled() ? ORIENTATION_MODE_AUTO : ORIENTATION_MODE_VERTICAL;
-        applyOrientationMode();
+        chooseOrientation(isVerticalModeEnabled() ? AgvnOrientation.AUTO : AgvnOrientation.VERTICAL, isOrientationLocked());
         return isVerticalModeEnabled();
     }
 
     public boolean toggleHorizontalMode() {
-        orientationMode = isHorizontalModeEnabled() ? ORIENTATION_MODE_AUTO : ORIENTATION_MODE_HORIZONTAL;
-        applyOrientationMode();
+        chooseOrientation(isHorizontalModeEnabled() ? AgvnOrientation.AUTO : AgvnOrientation.HORIZONTAL, isOrientationLocked());
         return isHorizontalModeEnabled();
     }
 
-    private void applyOrientationMode() {
-        switch (orientationMode) {
-            case ORIENTATION_MODE_VERTICAL:
-                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-                break;
-            case ORIENTATION_MODE_HORIZONTAL:
-                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
-                break;
-            default:
-                setRequestedOrientation(orientationLocked
-                        ? ActivityInfo.SCREEN_ORIENTATION_LOCKED
-                        : ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR);
-                break;
-        }
+    private void chooseOrientation(String mode, boolean locked) {
+        AgvnOrientation.choose(this, mode, locked);
         invalidateOptionsMenu();
     }
 

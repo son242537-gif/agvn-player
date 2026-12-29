@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 /**
@@ -38,6 +39,15 @@ public final class AgvnLocale {
         if (AgvnNovelEngine.is(engine)) return language.isEmpty() || language.equals(AgvnExeLanguage.JAPANESE) ? JAPANESE : null;
         if (engine == GameExeResolver.Engine.UNKNOWN && language.equals(AgvnExeLanguage.JAPANESE)) return JAPANESE;
         return null;
+    }
+
+    /**
+     * LC_ALL for a new environment on a phone in {@code phone}; "" (Wine's own) for a language without a country, as the
+     * one picked in the app is: Wine knows no "vi_".
+     */
+    public static String forPhone(Locale phone) {
+        String country = phone.getCountry();
+        return country.isEmpty() ? "" : phone.getLanguage() + "_" + country + ".UTF-8";
     }
 
     static boolean isJapaneseEngine(GameExeResolver.Engine engine) {

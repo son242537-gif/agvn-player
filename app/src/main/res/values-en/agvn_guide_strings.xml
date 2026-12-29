@@ -99,7 +99,7 @@
     <string-array name="agvn_guide_expert_steps">
         <item>The app comes with everything needed to play. A few games need an extra part: the app asks you before it downloads one.</item>
         <item>If you know Wine/drivers: go to Settings, open \"Advanced (for experts)\" to get more Wine, Proton, DXVK and graphics drivers, and to manage environments.</item>
-        <item>To fine-tune one game: tap ⋮ on the game, then pick \"Configure\".</item>
+        <item>To fine-tune one game: tap ⋮ on the game, then pick \"Configure\". Tap \"Advanced\" there to see every setting; if a change made things worse, tap \"Back to AGVN\'s recommendation\".</item>
     </string-array>
 
     <!-- First setup screen -->

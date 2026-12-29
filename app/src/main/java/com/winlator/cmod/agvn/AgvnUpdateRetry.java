@@ -64,7 +64,7 @@ public final class AgvnUpdateRetry {
         edit.apply();
         File apk = AgvnUpdater.apkFile(activity, code);
         if (!offer(code, installed, at, System.currentTimeMillis(), apk.isFile())) return;
-        new AlertDialog.Builder(activity)
+        AgvnWholeButtons.show(new AlertDialog.Builder(activity)
                 .setTitle(R.string.agvn_update_retry_title)
                 .setMessage(activity.getString(session ? R.string.agvn_update_retry_installer : R.string.agvn_update_retry_session)
                         + "\n\n" + activity.getString(R.string.agvn_nc_install_hint))
@@ -72,7 +72,7 @@ public final class AgvnUpdateRetry {
                         (d, w) -> AgvnUpdateInstall.install(activity, apk, code, !session))
                 .setNegativeButton(R.string.agvn_update_later, null)
                 .setNeutralButton(R.string.agvn_ui_library_view_guide, (d, w) -> AgvnGuideActivity.open(activity, AgvnGuideContent.INSTALL))
-                .show();
+                .create());
     }
 
     /** Whether to offer the other way: update {@code tried} not installed, its file there, and the try recent. */

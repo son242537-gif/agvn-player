@@ -320,6 +320,14 @@ public class XServerDisplayActivity extends AppCompatActivity {
             finish();
             return;
         }
+        if (com.winlator.cmod.agvn.AgvnAppLock.stop(this)) { // AGVN: "Khóa app": a game's icon is no way round it
+            finish();
+            return;
+        }
+        if (com.winlator.cmod.agvn.AgvnStartCheckActivity.stop(this)) { // AGVN: an icon's start is checked as the library's
+            finish();
+            return;
+        }
         // AGVN: RPG Maker MV/MZ and Tyrano games set to "Chạy nhẹ" open in a WebView instead of Wine
         if (com.winlator.cmod.agvn.AgvnHtmlGame.redirect(this)) {
             com.winlator.cmod.agvn.AgvnPlayTime.startedLight(this); // AGVN: played last now, from wherever it was started
@@ -355,7 +363,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         cursorLock = preferences.getBoolean("cursor_lock", true);
 
-        isDarkMode = preferences.getBoolean("dark_mode", false);
+        isDarkMode = true; // AGVN: a dialog over a game is dark at any theme, as ContentDialog is
 
         boolean isOpenWithAndroidBrowser = preferences.getBoolean("open_with_android_browser", false);
         boolean isShareAndroidClipboard = preferences.getBoolean("share_android_clipboard", false);

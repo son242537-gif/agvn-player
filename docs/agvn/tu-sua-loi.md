@@ -15,6 +15,7 @@ là một nút. Bấm nút là app đổi cấu hình của riêng game đó r�
 | Android đã tắt game | Hộp hỏi khi về thư viện (trong 24 giờ) | Máy hết RAM; app dùng quá mức RAM máy cho phép (Android 17); HyperOS tắt game khi chuyển sang app khác. |
 | Game Windows vừa hiện khung | Thanh trên game | Khung game nhỏ hơn màn hình: app phóng cho vừa luôn. Khung game lớn hơn màn hình: app đề nghị đổi màn hình game. Xem "Vừa màn hình" bên dưới. |
 | Bất cứ lúc nào, người chơi thấy lỗi | Nút "Tự sửa lỗi" trong menu ⋮ của game ở thư viện, nút "🩺 Tự sửa" trên thanh trong game | Hình chập chờn, đốm đen, chữ lỗi, không có tiếng: những lỗi app không tự thấy được. Người chơi chọn lỗi, app thử lần lượt từng cách. Xem "Người chơi báo lỗi" bên dưới. |
+| Bất cứ lúc nào, người chơi gõ lỗi để tìm | Ô tìm ở đầu Hướng dẫn; nút kính lúp trong cài đặt của game mở ô đó | "khong co tieng" → "Không có tiếng, tiếng rè hoặc lắp" và cách mở "Tự sửa lỗi" cho lỗi đó. Tìm trong tên và lời giải thích của mọi lỗi, mọi mục có dấu "?" và các bài hướng dẫn (`AgvnHelpSearch`), không cần mạng. Cách khách hay gọi một lỗi ("lag", "văng") ở mảng `agvn_nc_search_words`. |
 | Game Windows vẫn đen màn hình | Thanh trên game | Khoảng 20 giây sau khi mở (lâu hơn nếu game thường mở chậm), game vẫn chưa hiện hình, và có dấu hiệu màn hình chưa đủ lớn cho game (khổ game KiriKiri, game KiriKiri chưa đọc được khổ, khung game bị cắt, Wine từ chối độ phân giải game xin): app đề nghị màn hình lớn hơn. Không có dấu hiệu đó: app mời "Chạy nhẹ" nếu game có, không thì game DirectX được đề nghị "Bật Đồng bộ khung hình". Xem "Màn hình đen" bên dưới. |
 | Game Windows đứng hẳn lúc nạp | Thanh trên game | 40 giây game không vẽ gì và luồng chính không chạy chút nào: app mời "Mở lại game". Xem "Game đứng hẳn lúc nạp" bên dưới. |
 
@@ -774,7 +775,9 @@ có `create_local_cached_stream Failed to open … C:\windows\fonts\tahoma.ttf` 
     `agvn-profile.json` của game (trước đó chỉ có tham số, biến và ngôn ngữ của hồ sơ được đặt lại, nên game cần một bản
     DXVK hay bộ âm thanh riêng thì mất). Phím ảo, HUD, ảnh bìa và save giữ nguyên.
   - Thêm mục mới vào màn Cấu hình thì thêm vào cuối `AgvnGoodConfig.KEYS`, vào `AgvnGoodConfig.asRun` (giá trị của môi
-    trường) và vào `AgvnReimport.PLAYER`: `AgvnSettingsKeptTest` đọc mã của màn đó và báo hỏng khi thiếu.
+    trường) và vào `AgvnReimport.PLAYER`: `AgvnSettingsKeptTest` đọc mã của màn đó và báo hỏng khi thiếu. Mục đó cũng phải
+    có trong `AgvnSettingLevels.TABS` (thẻ nào, mức "Đơn giản" hay "Nâng cao") và trong `settingValues` của
+    `AgvnSettingChanges.kt` (dấu "Khác khuyến nghị"): `AgvnSettingLevelsTest` báo hỏng khi thiếu.
 - **Các phần của lần chạy tốt gần nhất** (`AgvnGoodParts`, khóa `parts.*`, từ 29/12/2026): driver và DXVK lần đó thật sự
   dùng (sau khi app đã đổi cho hợp máy), bản FEXCore, bản Box64, và mã bản app.
   - Từ khi cập nhật app, hai lần mở liền không lên hình, và có phần khác lần đó mà bản cũ còn trong máy: "Tự sửa lỗi" đưa
@@ -1145,9 +1148,10 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
   app chuyển lối tắt sang container kia: file lối tắt, biểu tượng, save trong thư mục Windows (`AgvnSaveLocations`,
   phần `profile/`) và PlayerPrefs của Unity (`AgvnSavePrefs`). Thư mục game không đổi, save nằm trong đó giữ nguyên. Chuyển
   lúc mở chứ không lúc đang chơi, vì game đang chạy ghi lại cài đặt vào file của nó khi tắt. App chuyển ở luồng nền, có hộp
-  "Đang xử lý save…", xong mới mở màn chơi: mở từ thư viện thì đó là bước cuối của `PreLaunchCheck` (`AgvnGameMove.prepare`),
-  mở từ biểu tượng ngoài màn hình chính hay Big Picture thì màn chơi nhường cho `AgvnMoveActivity` trước. `Engine.ini` của
-  game Unreal được ghi sau khi chuyển, ở container game sẽ chạy. `agvnMoveTo` chỉ được xóa
+  "Đang xử lý save…", xong mới mở màn chơi (`AgvnGameMove.prepare`, bước cuối của `PreLaunchCheck`). Mở từ biểu tượng ngoài
+  màn hình chính hay Big Picture cũng vậy: màn chơi gọi `AgvnStartCheckActivity` trước khi mở gì khác, nên biểu tượng ghim
+  từ trước cũng được kiểm như mở từ thư viện, mỗi lần mở một lượt. `Engine.ini` của game Unreal được ghi sau khi chuyển, ở
+  container game sẽ chạy. `agvnMoveTo` chỉ được xóa
   khi chuyển xong, nên app bị tắt giữa chừng thì lần mở sau làm lại. Save không chép được đủ (máy hết chỗ trống) thì không
   chuyển: game chạy tiếp ở chỗ cũ, app báo, và cách sửa đó không tính là đã thử. Bên kia đã có save của game thì save nào
   mới hơn được giữ, và trước khi thay save cũ hơn app cất tất cả vào file `<game>_truoc-khi-chuyen_<giờ>.zip`. Mới hơn
@@ -3202,7 +3206,7 @@ Báo cáo ngày 27/10/2026 (Xiaomi 2510DPC44G và POCO F8 Pro, Snapdragon 8 Elit
   - Đứng trước "Chạy nhẹ": Proton 10 chạy cả tiến trình chính của Electron (Steam, lưu game), còn "Chạy nhẹ" chỉ chạy
     trang.
   - Proton 10 đã cài thì game chuyển sang container của nó ở lần mở sau (`AgvnGameMove`).
-  - Proton 10 chưa cài (khoảng một phút, cần trống khoảng 900 MB) thì lần mở sau từ thư viện cài trước
+  - Proton 10 chưa cài (khoảng một phút, cần trống khoảng 900 MB) thì lần mở sau cài trước
     (`PreLaunchCheck`), có hộp ghi phần trăm, rồi mới chuyển.
   - Cài không được thì báo "Không cài được Wine mới…" và game mở bằng Proton 9 như trước.
 - **Mở game theo container đang giữ file của game (`AgvnStartContainer`):**

@@ -124,6 +124,7 @@ public final class AgvnHtmlGame {
         Intent intent = new Intent(activity, XServerDisplayActivity.class);
         if (from.getExtras() != null) intent.putExtras(from.getExtras());
         intent.removeExtra(ownExtra);
+        intent.removeExtra(AgvnStartCheckActivity.EXTRA_DONE); // what Windows needs (files, RAM) was not looked at
         return intent;
     }
 
