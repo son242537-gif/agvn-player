@@ -179,17 +179,19 @@ public class Drawable extends XResource {
     }
 
     /**
-     * AGVN: row {@code y} of the image, 4 bytes a pixel, or null when the CPU cannot read this buffer (copyArea2 then
-     * copies nothing, and getImage's zeros would read as black).
+     * AGVN: {@code count} rows spread over the image, 4 bytes a pixel, read under one lock of the buffer, or null when the
+     * CPU cannot read it.
      */
-    public ByteBuffer agvnReadRow(int y) {
+    public ByteBuffer[] agvnReadRows(int count) {
         if (backingAHB == 0 || width <= 0 || height <= 0) return null;
-        final byte unread = (byte) 0xa5;
-        ByteBuffer row = ByteBuffer.allocateDirect(width * 4).order(ByteOrder.LITTLE_ENDIAN);
-        for (int i = 0; i < width * 4; i++) row.put(i, unread);
-        copyArea2((short) 0, (short) Mathf.clamp(y, 0, height - 1), (short) 0, (short) 0, width, (short) 1, getStride(), width, backingAHB, row);
-        for (int i = 0; i < width * 4; i++) if (row.get(i) != unread) return row;
-        return null;
+        ByteBuffer all = ByteBuffer.allocateDirect(width * 4 * count);
+        if (!agvnCopyRows(backingAHB, getStride(), width, height, count, all)) return null;
+        ByteBuffer[] rows = new ByteBuffer[count];
+        for (int i = 0; i < count; i++) {
+            all.limit(width * 4 * (i + 1)).position(width * 4 * i);
+            rows[i] = all.slice();
+        }
+        return rows;
     }
 
     public void copyArea(short srcX, short srcY, short dstX, short dstY, short width, short height, Drawable drawable) {
@@ -268,6 +270,8 @@ public class Drawable extends XResource {
     
     private static native void copyArea2(short srcX, short srcY, short dstX, short dstY, short width, short height, short srcStride, short dstStride, long srcAHB, ByteBuffer dstData);
     
+    private static native boolean agvnCopyRows(long srcAHB, int stride, int width, int height, int count, ByteBuffer dstData);
+
     private static native void copyArea3(short srcX, short srcY, short dstX, short dstY, short width, short height, short srcStride, short dstStride, long srcAHB, long dstAHB);
 
     private static native void copyAreaOp(short srcX, short srcY, short dstX, short dstY, short width, short height, short srcStride, short dstStride, long srcAHB, long dstAHB, int gcFunction);

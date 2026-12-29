@@ -4,10 +4,15 @@ package com.winlator.cmod.agvn;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 
 import com.winlator.cmod.xserver.Window;
 
 import org.junit.Test;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 public class AgvnGameWindowTest {
     private final Window root = window(1, 0, null, 1280, 720), desktop = window(2, 2, "explorer.exe", 1280, 720);
@@ -72,5 +77,24 @@ public class AgvnGameWindowTest {
         assertEquals("what it owns is not counted", 1, AgvnGameWindow.count(root));
         assertSame(owned, AgvnGameWindow.topLevel(owned)); // it draws there
         assertNull("Wine's desktop", AgvnGameWindow.topLevel(desktop));
+    }
+
+    /** Every frame a game presents waits for the lock the picture is read under. */
+    @Test
+    public void aPictureIsReadUnderOneLockOfItsBuffer() throws Exception {
+        String screen = read("java/com/winlator/cmod/agvn/AgvnBlackScreen.java");
+        int locked = screen.indexOf("ByteBuffer[] presented, held;");
+        assertTrue(locked > 0 && screen.indexOf("} // every frame the game presents waits for this lock", locked)
+                < screen.indexOf("mark.update(", locked));
+        assertTrue(screen.contains("null : image.agvnReadRows(count);"));
+        String code = read("cpp/winlator/drawable.c");
+        String rows = code.substring(code.indexOf("Drawable_agvnCopyRows("), code.indexOf("Drawable_copyArea3("));
+        assertEquals("one lock, then every row", 2, rows.split("AHardwareBuffer_lock\\(").length);
+        assertTrue(rows.indexOf("AHardwareBuffer_lock(") < rows.indexOf("for (int i = 1; i <= count; i++)"));
+        assertTrue(rows.indexOf("memcpy(") < rows.indexOf("AHardwareBuffer_unlock("));
+    }
+
+    private static String read(String path) throws Exception {
+        return new String(Files.readAllBytes(Paths.get("src/main/" + path)), StandardCharsets.UTF_8);
     }
 }

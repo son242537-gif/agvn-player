@@ -168,6 +168,25 @@ Java_com_winlator_cmod_xserver_Drawable_copyArea2(JNIEnv *env, jclass obj, jshor
     AHardwareBuffer_unlock(hardwareBuffer, NULL);
 }
 
+// AGVN: rows height * i / (count + 1), i from 1 to count, one after another into dstData; false when the CPU cannot read
+JNIEXPORT jboolean JNICALL
+Java_com_winlator_cmod_xserver_Drawable_agvnCopyRows(JNIEnv *env, jclass obj, jlong srcAHB, jint stride, jint width,
+                                                    jint height, jint count, jobject dstData) {
+    AHardwareBuffer *hardwareBuffer = (AHardwareBuffer *)srcAHB;
+    uint8_t *dstDataAddr = (*env)->GetDirectBufferAddress(env, dstData);
+    uint8_t *srcDataAddr = NULL;
+    if (!dstDataAddr || AHardwareBuffer_lock(hardwareBuffer, AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN, -1, NULL, (void **)&srcDataAddr) != 0)
+        return JNI_FALSE;
+
+    size_t row = (size_t)width * 4;
+    if (srcDataAddr) {
+        for (int i = 1; i <= count; i++)
+            memcpy(dstDataAddr + (i - 1) * row, srcDataAddr + (size_t)(height * i / (count + 1)) * stride * 4, row);
+    }
+    AHardwareBuffer_unlock(hardwareBuffer, NULL);
+    return srcDataAddr != NULL;
+}
+
 JNIEXPORT void JNICALL
 Java_com_winlator_cmod_xserver_Drawable_copyArea3(JNIEnv *env, jclass obj, jshort srcX,
                                             jshort srcY, jshort dstX, jshort dstY,
