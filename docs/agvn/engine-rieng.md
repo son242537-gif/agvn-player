@@ -50,7 +50,8 @@ Anh Sơn quyết định ngày 02/10/2026:
       Enter.
     - Phím có đánh dấu "Giữ" ("Tua", hoặc phím người chơi tự đánh dấu) chạm một lần là nằm xuống, chạm lần nữa là nhả,
       như ở game Windows. Giữ tay lâu hơn nửa giây thì thả tay là nhả, như trước. Rời app, mở menu, ẩn phím hay sửa phím
-      thì phím đang nằm tự nhả.
+      thì phím đang nằm tự nhả. Phím riêng của game lưu từ bản 0.1.148 trở về trước chưa ghi "Giữ": app lấy theo bộ phím
+      mà nó được sửa ra (`AgvnLightLayout.load`).
     - Game Godot và game web không phải RPG Maker: đặt ngón giữa hai mũi tên thì đi chéo (8 hướng). RPG Maker chỉ đi 4
       hướng nên giữ nguyên.
   - **Thanh trên cùng:** ⌨ bàn phím Android, ✎ sửa phím, 👁 ẩn/hiện phím (nhớ theo từng game), ⇄ đổi cột phím đọc

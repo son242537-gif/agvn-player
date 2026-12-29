@@ -98,8 +98,8 @@ final class AgvnKeySets {
 
     /**
      * {@code json} as an .icp every game reads: id, name, cursor speed, no AGVN layout version or template flag, and
-     * each control with what the Windows controls need to load it (a "Chạy nhẹ" key set has no iconId, and toggleSwitch
-     * only on a key that has it).
+     * each control with what the Windows controls need to load it (a "Chạy nhẹ" key set has no iconId, and one kept by
+     * 0.1.148 or older no toggleSwitch).
      * Null when it has no controls list.
      */
     static String profileJson(String json, int id, String name) {

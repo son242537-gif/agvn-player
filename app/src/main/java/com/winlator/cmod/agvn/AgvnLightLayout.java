@@ -7,6 +7,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -97,10 +98,17 @@ final class AgvnLightLayout {
         reset();
     }
 
-    /** The game's own key set ({@link #toJson}) instead; false, the keys unchanged, when it cannot be read. */
+    /**
+     * The game's own key set ({@link #toJson}) instead; false, the keys unchanged, when it cannot be read. One kept by
+     * 0.1.148 or older does not say which keys stay down ("Giữ"): those that do in the .icp it was made from.
+     */
     boolean load(String json) {
         List<Element> read = json == null || json.isEmpty() ? null : read(json, null);
         if (read == null) return false;
+        if (!json.contains("\"toggleSwitch\"")) {
+            for (Element from : new AgvnLightLayout(kind, defaults, runner).elements)
+                for (Element e : read) if (from.toggle && Arrays.equals(from.bindings, e.bindings)) e.toggle = true;
+        }
         elements.clear();
         elements.addAll(read);
         return true;
@@ -120,7 +128,7 @@ final class AgvnLightLayout {
             o.addProperty("x", e.x);
             o.addProperty("y", e.y);
             o.addProperty("scale", e.scale);
-            if (e.toggle) o.addProperty("toggleSwitch", true);
+            o.addProperty("toggleSwitch", e.toggle);
             if (e.fourWay) o.addProperty(FOUR_WAY, true);
             all.add(o);
         }

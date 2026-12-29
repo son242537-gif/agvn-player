@@ -12,6 +12,9 @@ import org.junit.Test;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /** A "Chạy nhẹ" game's own key set: keys changed, added and deleted, kept and read back, and what each game gets. */
 public class AgvnLightKeySetTest {
@@ -101,6 +104,41 @@ public class AgvnLightKeySetTest {
         String saved = AgvnKeySets.profileJson(again.toJson(), 12, "Của tôi");
         assertEquals("for the Windows controls, on every key", again.elements.size(), saved.split("\"toggleSwitch\":").length - 1);
         assertEquals(1, saved.split("\"toggleSwitch\":true").length - 1);
+    }
+
+    /** What a version up to 0.1.148 kept of these keys: it knew nothing of "Giữ". */
+    private static String old(AgvnLightLayout keys) {
+        return keys.toJson().replaceAll(",\"toggleSwitch\":(true|false)", "");
+    }
+
+    private static List<String> stay(AgvnLightLayout keys) {
+        List<String> found = new ArrayList<>();
+        for (AgvnLightLayout.Element e : keys.elements) if (e.toggle) found.add(e.text);
+        return found;
+    }
+
+    /** "Tua" stayed down with AGVN's keys, and no more in a game whose player had moved one of them before. */
+    @Test
+    public void keysKeptByAnOlderVersionStayDownToo() throws Exception {
+        AgvnLightLayout vn = layout(AgvnLayouts.VN), action = layout(AgvnLayouts.ACTION), now = layout(AgvnLayouts.VN);
+        vn.elements.get(0).x = 0.4f;
+        assertTrue(now.load(old(vn)));
+        assertEquals(Arrays.asList("Tua"), stay(now));
+        assertEquals("they say so from now on, also as a set of the player's", vn.toJson(), now.toJson());
+        assertTrue(new String(Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/AgvnLightTools.java").toPath()),
+                StandardCharsets.UTF_8).contains("if (own && !layout.toJson().equals(prefs.layout(game))) prefs.setLayout("));
+        now.use(icp(AgvnLayouts.ACTION)); // a set loaded with [🗂], then changed
+        assertTrue(now.load(old(action)));
+        assertEquals(Arrays.asList("Chạy"), stay(now));
+
+        now = layout(AgvnLayouts.VN);
+        vn.elements.get(4).bindings = new String[]{"KEY_A"}; // "Tua" was made another key
+        assertTrue(now.load(old(vn)));
+        assertEquals(Arrays.asList(), stay(now));
+        vn = layout(AgvnLayouts.VN);
+        vn.elements.get(4).toggle = false; // the player took "Giữ" away, in this version
+        assertTrue(now.load(vn.toJson()));
+        assertEquals(Arrays.asList(), stay(now));
     }
 
     /** The way back for a game that walks aslant badly: this pad keeps to four directions, here and in a saved set. */

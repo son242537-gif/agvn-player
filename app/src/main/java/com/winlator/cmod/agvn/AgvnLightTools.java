@@ -152,6 +152,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         layout = AgvnLightLayout.parse(kind, json != null ? json : "{}", host.runner());
         boolean made = prefs.layoutBase(game) == pick.id && AgvnLightPick.ownIsNewest(prefs.layoutAt(game), pick.editedMs);
         boolean own = made && layout.load(prefs.layout(game)); // made from this pick, which was not saved again since
+        if (own && !layout.toJson().equals(prefs.layout(game))) prefs.setLayout(game, layout.toJson(), pick.id); // of 0.1.148: "Giữ" too
         if (!made && pick.id != AgvnLightPick.OFF) AgvnLightSets.keep(activity, prefs, game, this.gameName); // not lost
         if (!own && pick.json == null) layout.apply(prefs.positions(kind)); // else the places of AGVN 0.1.6-0.1.8
         if (!own) host.addKeys(layout); // an HTML game's right mouse button
