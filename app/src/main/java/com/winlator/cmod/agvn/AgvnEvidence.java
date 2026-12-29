@@ -98,15 +98,25 @@ final class AgvnEvidence {
     /**
      * The game never showed itself and then closed, or the player gave up on it. Not an old game that draws only when it
      * has something new: its large window was there and it left with exit code 0, as from its own menu, or just after the
-     * player pressed something, or a window of its own (no message box) was there for a minute. Nor one the player left
-     * while it showed such a window, or while a thread of it was at work: it was loading.
+     * player pressed something, or a window of its own (no message box) was there for a minute. Nor one closed from its
+     * small start window ({@link #leftSmallWindow}), or one the player left while it showed such a window, or while a
+     * thread of it was at work: it was loading.
      */
     boolean noStart() {
         if (crashed || started || unseen || killedReason >= 0) return false;
         boolean window = bigWindowSeen || windowSeen && !AgvnBlackScreenRules.boxShown(lines);
         if (endedByGame)
-            return !(bigWindowSeen && (exitClean || calmMs < CALM_MS) || window && seconds >= GOOD_AFTER_S);
+            return !(bigWindowSeen && (exitClean || calmMs < CALM_MS) || leftSmallWindow()
+                    || window && seconds >= GOOD_AFTER_S);
         return playerQuit && !window && seconds >= QUIT_AFTER_S && frozenCpu < AgvnFrozenRest.REST;
+    }
+
+    /**
+     * The game ended with exit code 0 just after the player pressed something, and had shown a window of its own but no
+     * message box: "Quit" in an old Unity game's resolution window or a visual novel's launcher.
+     */
+    boolean leftSmallWindow() {
+        return windowSeen && exitClean && calmMs < CALM_MS && !AgvnBlackScreenRules.boxShown(lines);
     }
 
     /** The game failed within a minute: it crashed or closed by itself, or never showed its window. */

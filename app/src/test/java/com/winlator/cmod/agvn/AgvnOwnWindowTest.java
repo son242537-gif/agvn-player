@@ -116,6 +116,45 @@ public class AgvnOwnWindowTest {
     }
 
     @Test
+    public void aSmallStartWindowThePlayerClosedIsNoFailedStart() {
+        // an old Unity game's resolution window, a visual novel's launcher: "Quit" pressed in it
+        desktop(31);
+        game(400, 480, 6);
+        AgvnSessionTrack.onPress();
+        AgvnGameEnd.ended(0);
+        AgvnEvidence ev = ended(12);
+        ev.calmMs = 6_000;
+        assertFalse(ev.bigWindowSeen);
+        assertNull(found(ev));
+        assertFalse("nor is a fix on trial put back for it", AgvnRepairEnd.endedTooSoon(ev, false));
+        ev.lines.add("0024:trace:msgbox:MSGBOX_OnInit L\"Something new\"");
+        assertEquals("a message box says why the game does not open", "no-start", found(ev));
+        assertTrue(AgvnRepairEnd.endedTooSoon(ev, true));
+        ev.lines.clear();
+        ev.calmMs = Long.MAX_VALUE;
+        assertEquals("nobody pressed anything", "no-start", found(ev));
+        assertTrue(AgvnRepairEnd.endedTooSoon(ev, true));
+        ev.calmMs = 6_000;
+        ev.exitClean = false; // "Play!" pressed, and the game did not come up
+        assertEquals("no-start", found(ev));
+        ev.exitClean = true;
+        ev.windowSeen = false;
+        assertEquals("it had nothing to press", "no-start", found(ev));
+        assertTrue(AgvnRepairEnd.endedTooSoon(ev, true));
+    }
+
+    @Test
+    public void aGameMayBeCalledStartExe() {
+        assertTrue("told as never opened after hours of play", AgvnOwnWindow.game("Start.exe"));
+        assertTrue(AgvnOwnWindow.game("start.exe\0start.exe\0"));
+        assertTrue(AgvnOwnWindow.game("GameStart.exe"));
+        assertTrue(AgvnOwnWindow.game("Game.exe"));
+        assertFalse(AgvnOwnWindow.game("explorer.exe\0explorer.exe\0"));
+        assertFalse(AgvnOwnWindow.game("winhandler.exe"));
+        assertFalse(AgvnOwnWindow.game(AgvnRawMouse.EXE));
+    }
+
+    @Test
     public void withDisplayXEveryApplicationWindowCountsAsBefore() throws IOException {
         for (int i = 0; i < 31; i++) AgvnOwnWindow.drew(true, true, 1280, 720, 1280, 720, null);
         assertTrue("its frames do not pass through the app", AgvnSessionTrack.started());

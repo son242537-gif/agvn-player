@@ -5,6 +5,7 @@ import com.winlator.cmod.xserver.Window;
 import com.winlator.cmod.xserver.XServer;
 
 import java.lang.ref.WeakReference;
+import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -81,10 +82,18 @@ public final class AgvnOwnWindow {
         if (last == null || last.window.get() != w) { // not by its id: a program that ended leaves its ids to the next
             String name = w.getClassName();
             if (name.isEmpty()) return false;
-            last = new Known(w, !AgvnGameWindow.starter(name));
+            last = new Known(w, game(name));
             known = last;
         }
         return last.game;
+    }
+
+    /**
+     * True for a window of class {@code name} that no program which opens games made. Wine's start.exe is one of those,
+     * but it shows nothing besides a message box, and there are games whose own exe has that name.
+     */
+    static boolean game(String name) {
+        return !AgvnGameWindow.starter(name.toLowerCase(Locale.ROOT).replace("start.exe", ""));
     }
 
     /** The game presented a frame (AgvnSessionTrack.onPresent). */

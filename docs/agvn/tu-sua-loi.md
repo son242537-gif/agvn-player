@@ -647,6 +647,8 @@ khung hình Vulkan, OpenGL. Hộp lỗi nhỏ của game không tính; cửa s�
 chưa hiện hình nghĩa là game không mở được, kể cả khi người chơi bấm thoát sau 15 giây mà chỉ thấy một hộp lỗi. Không
 hỏi như vậy khi:
 - game cũ ít vẽ: cửa sổ lớn của nó đã hiện và nó tự thoát với mã 0, hoặc cửa sổ của nó đã mở được một phút;
+- người chơi bấm Thoát ngay trong cửa sổ nhỏ mở đầu game (bảng chọn độ phân giải của Unity cũ, launcher): game vừa được
+  bấm rồi tự thoát với mã 0, không có hộp thông báo nào;
 - người chơi thoát lúc một luồng của game còn làm việc (`AgvnFrozenRest`): game đang tải.
 
 Màn nền của Wine không phải cửa sổ game (`AgvnOwnWindow`, từ 29/12/2026). Nó lớn bằng cả màn hình và vẽ 15–31 lần lúc
