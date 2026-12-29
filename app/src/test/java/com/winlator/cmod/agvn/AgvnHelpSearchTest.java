@@ -57,7 +57,7 @@ public class AgvnHelpSearchTest {
                 {"chuột phải", "topic:mouse"},
                 {"giới hạn fps", "setting:Giới hạn FPS"},
                 {"độ phân giải", "setting:Độ phân giải"},
-                {"sao lưu save", "setting:Tự động sao lưu"},
+                {"sao lưu save", "setting:Tự sao lưu save cho mọi game"},
         });
     }
 
