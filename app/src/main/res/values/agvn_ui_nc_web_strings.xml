@@ -13,4 +13,8 @@
     <string name="agvn_nc_reload_title">Nạp lại game?</string>
     <string name="agvn_nc_reload_detail">Game mở lại từ đầu. Đoạn chơi chưa lưu sẽ mất.</string>
     <string name="agvn_nc_reload_yes">Nạp lại</string>
+    <string name="agvn_nc_cool">30 FPS, mát máy</string>
+    <string name="agvn_nc_cool_no">Game này chỉ chạy đúng tốc độ ở 60 FPS, nên giữ nguyên 60 FPS.</string>
+    <string name="agvn_nc_cool_heat">Chọn \"30 FPS, mát máy\" thì máy mát hơn, game vẫn chạy đúng tốc độ, chỉ kém mượt.</string>
+    <string name="agvn_nc_ram_free">RAM trống còn %1$s.</string>
 </resources>

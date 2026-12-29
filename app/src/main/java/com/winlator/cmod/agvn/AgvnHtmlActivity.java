@@ -243,6 +243,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             if (!keyboardJs.isEmpty()) view.evaluateJavascript(keyboardJs, null); // the keyboard for a field a script focuses
             if (!frameJs.isEmpty()) view.evaluateJavascript(frameJs, null); // a page without html-compat.js: its frame cap
             view.evaluateJavascript(AgvnHtmlKeys.TRACK, null); // where the mouse buttons go
+            if (tools != null && tools.cool != null && tools.cool.on()) tools.cool.loaded();
         }
 
         @Override

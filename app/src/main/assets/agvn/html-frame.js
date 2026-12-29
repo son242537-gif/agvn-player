@@ -60,6 +60,12 @@
     else if (nativeCancel) nativeCancel(id);
   };
 
+  /** At most {fps} frames a second from now on, under the cap above; 0: that cap alone ("30 FPS, mát máy", html-cool.js). */
+  state.pace = function (fps) {
+    interval = fps > 0 && !(max > 0 && max < fps) ? 1000 / fps : max > 0 ? 1000 / max : 0;
+    due = -1;
+  };
+
   if (window.webkitRequestAnimationFrame) window.webkitRequestAnimationFrame = window.requestAnimationFrame;
   if (window.webkitCancelAnimationFrame) window.webkitCancelAnimationFrame = window.cancelAnimationFrame;
 })();

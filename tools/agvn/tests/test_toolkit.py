@@ -567,6 +567,12 @@ class HtmlCompatTest(unittest.TestCase):
         self.assertEqual(0, out.returncode, out.stdout + out.stderr)
 
     @unittest.skipIf(shutil.which("node") is None, "node is not installed")
+    def test_a_web_game_keeps_its_speed_at_30_fps(self):
+        sim = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_cool_sim.js")
+        out = subprocess.run(["node", sim], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(0, out.returncode, out.stdout + out.stderr)
+
+    @unittest.skipIf(shutil.which("node") is None, "node is not installed")
     def test_known_faults_in_a_real_browser(self):
         bench = os.path.join(os.path.dirname(os.path.abspath(__file__)), "html_browser.js")
         out = subprocess.run(["node", bench], capture_output=True, text=True)

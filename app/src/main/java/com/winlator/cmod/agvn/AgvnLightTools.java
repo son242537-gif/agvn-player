@@ -80,6 +80,14 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
         /** "Tua nhanh": the game runs {@code speed} times as fast from now on; 1 is its own speed. */
         default void fastForward(int speed) {}
+
+        /** True for a runner that can draw its game 30 times a second at its full speed ({@link AgvnLightCool}). */
+        default boolean canCool() {
+            return false;
+        }
+
+        /** "30 FPS, mát máy" on or off; {@code can} hears whether this game keeps its speed with it. */
+        default void cool(boolean on, java.util.function.Consumer<Boolean> can) {}
     }
 
     final Activity activity;
@@ -95,12 +103,16 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     final AgvnLightKeys keys;
     /** "Tua nhanh"; null for a runner without it. */
     final AgvnFastKey fast;
+    /** "30 FPS, mát máy"; null for a runner without it. */
+    final AgvnLightCool cool;
     /** Takes the keys off the screen while a gamepad plays. */
     final AgvnPadPlay pad;
     private final AgvnLightHud hud;
     private final AgvnLightBar bar;
     private final AgvnLightMenu menu;
     final AgvnLightSlow slow;
+    /** Heat and free RAM. */
+    private final AgvnLightGuards guards;
     private final AgvnTouchSplit split;
     private final AgvnLightEditor editor = new AgvnLightEditor(this);
     private final AgvnLightSets sets = new AgvnLightSets(this);
@@ -140,6 +152,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         split = new AgvnTouchSplit(keys, layout);
         hud = new AgvnLightHud(activity, host);
         bar = new AgvnLightBar(this);
+        cool = host.canCool() ? new AgvnLightCool(this) : null;
         menu = new AgvnLightMenu(this, this.gameName);
         if (prefs.hud()) hud.start();
         bar.update(keysShown());
@@ -147,6 +160,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         pad.watch(activity, true);
         slow = new AgvnLightSlow(activity, host); // "Tự sửa lỗi": a game slow for a minute says why
         slow.start();
+        guards = new AgvnLightGuards(this);
+        guards.start();
     }
 
     /** Puts the toolkit on the game screen: {@code kind} is the game type of {@link AgvnLayouts} (VN or RPG). */
@@ -157,6 +172,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
     /** A touch of the game's screen: each finger to the keys or to the game, as it landed ({@link AgvnTouchSplit}). */
     boolean dispatchTouch(MotionEvent event, AgvnTouchSplit.Rest rest) {
+        AgvnMemoryWatch.touched();
         return split.dispatch(event, rest, keysShown() && !editor.active());
     }
 
@@ -174,6 +190,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         if (fast != null) fast.stop();
         hud.stop();
         slow.stop();
+        guards.stop();
         pad.watch(activity, false);
         if (activity.isFinishing()) AgvnLightSession.ended(activity); // before the library comes back and reads it
     }
@@ -181,6 +198,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     void onResume() {
         if (prefs.hud()) hud.start();
         slow.start();
+        guards.start();
         pad.watch(activity, true);
     }
 

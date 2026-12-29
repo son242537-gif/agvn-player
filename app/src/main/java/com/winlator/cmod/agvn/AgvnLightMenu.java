@@ -36,7 +36,7 @@ final class AgvnLightMenu {
     private final FrameLayout root;
     private final ScrollView scroll;
     private final LinearLayout panel;
-    private final Switch keys, hud;
+    private final Switch keys, hud, cool;
     private final SeekBar opacity;
     /** True while {@link #open} sets the switches, so their listeners do nothing. */
     private boolean filling, open;
@@ -75,6 +75,7 @@ final class AgvnLightMenu {
         if (tools.fast != null) text(a.getString(R.string.agvn_nc_fast_hint, a.getString(R.string.agvn_light_fast_forward)), 12, MUTED, false, px(4), 0);
         text(a.getString(R.string.agvn_light_other_section), 12, MUTED, true, px(12), 0);
         hud = switchRow("📊", R.string.agvn_light_hud, (b, on) -> { if (!filling) tools.setHud(on); });
+        cool = tools.cool == null ? null : switchRow("❄", R.string.agvn_nc_cool, (b, on) -> { if (!filling) tools.cool.set(on); });
         row("⏺", R.string.agvn_record_toggle, TEXT, () -> after(() -> AgvnRecordActivity.toggle(tools.activity)));
         row("📋", R.string.agvn_logs_send, TEXT, () -> after(tools::sendLogs));
         Runnable reload = tools.host.reload();
@@ -100,6 +101,7 @@ final class AgvnLightMenu {
         filling = true;
         keys.setChecked(keysShown);
         hud.setChecked(hudOn);
+        if (cool != null) cool.setChecked(tools.cool.on());
         opacity.setProgress(Math.round(keyOpacity * 100) - Math.round(AgvnLightPrefs.MIN_OPACITY * 100));
         filling = false;
         open = true;

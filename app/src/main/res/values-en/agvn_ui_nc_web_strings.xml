@@ -13,4 +13,8 @@
     <string name="agvn_nc_reload_title">Reload the game?</string>
     <string name="agvn_nc_reload_detail">The game starts over from its first screen. Anything you haven\'t saved is lost.</string>
     <string name="agvn_nc_reload_yes">Reload</string>
+    <string name="agvn_nc_cool">30 FPS, cooler phone</string>
+    <string name="agvn_nc_cool_no">This game only runs at its right speed at 60 FPS, so it stays at 60 FPS.</string>
+    <string name="agvn_nc_cool_heat">Choose \"30 FPS, cooler phone\" to cool the phone down: the game keeps its speed and is only less smooth.</string>
+    <string name="agvn_nc_ram_free">%1$s of RAM is free.</string>
 </resources>

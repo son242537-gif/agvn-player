@@ -13,4 +13,8 @@
     <string name="agvn_nc_reload_title">โหลดเกมใหม่ไหม</string>
     <string name="agvn_nc_reload_detail">เกมจะเปิดใหม่ตั้งแต่ต้น ส่วนที่ยังไม่ได้เซฟจะหายไป</string>
     <string name="agvn_nc_reload_yes">โหลดใหม่</string>
+    <string name="agvn_nc_cool">30 FPS เครื่องเย็นลง</string>
+    <string name="agvn_nc_cool_no">เกมนี้วิ่งด้วยความเร็วที่ถูกต้องเฉพาะที่ 60 FPS จึงคงไว้ที่ 60 FPS</string>
+    <string name="agvn_nc_cool_heat">เลือก \"30 FPS เครื่องเย็นลง\" เพื่อให้เครื่องเย็นลง เกมยังวิ่งเร็วเท่าเดิม แค่ลื่นน้อยลง</string>
+    <string name="agvn_nc_ram_free">เหลือ RAM ว่าง %1$s</string>
 </resources>

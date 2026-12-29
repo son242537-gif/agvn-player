@@ -17,6 +17,7 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
     private final AgvnHtmlActivity activity;
     private final WebView web;
     private final AgvnHtmlTyping typing;
+    private final AgvnHtmlCool cool;
     private final File root;
     private volatile int fps = -1;
 
@@ -25,6 +26,7 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
         this.web = web;
         this.root = root;
         typing = new AgvnHtmlTyping(activity, web);
+        cool = new AgvnHtmlCool(activity, web);
     }
 
     @Override
@@ -51,6 +53,17 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
     @Override
     public void fastForward(int speed) {
         web.evaluateJavascript("window.__agvnFast&&window.__agvnFast(" + speed + ")", null);
+    }
+
+    /** RPG Maker MV/MZ goes by the clock (html-cool.js finds the MV games that do not); other pages have loops of their own. */
+    @Override
+    public boolean canCool() {
+        return canFastForward();
+    }
+
+    @Override
+    public void cool(boolean on, java.util.function.Consumer<Boolean> can) {
+        cool.set(on, can);
     }
 
     /** A game whose plugins give the right mouse button a key gets a key for it ({@link AgvnHtmlRightButton}). */
@@ -108,6 +121,8 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
 
     @Override
     public int targetFps() {
+        AgvnLightTools tools = activity.tools;
+        if (tools != null && tools.cool != null && tools.cool.on()) return AgvnLightCool.FPS; // no slow game
         return 60; // RPG Maker MV/MZ and Tyrano move 60 times a second
     }
 

@@ -77,6 +77,19 @@ Turnip dùng freedreno, vốn đã đặt 3.3.
 - **Bộ đệm ảnh Ren'Py**: "Chạy nhẹ" giờ cũng giới hạn như trong Wine (`AgvnMemorySaver.applyRenpyLight`). Siêu nhẹ là
   128 MB, Thấp 192 MB, Trung bình 256 MB; Cao và Rất cao để game tự chọn (xem `giam-ram.md`).
 
+- **Canh nóng máy và thiếu RAM** (29/12/2026, `AgvnLightGuards`): mọi game "Chạy nhẹ" dùng bộ công cụ chung có thanh
+  "Game đang dùng quá nhiều RAM" như game Windows (`AgvnMemoryWatch`), và một thanh báo nóng theo cùng luật
+  (`AgvnHeatRules`, `SessionGuard`). Thanh báo nóng hiện một lần mỗi phiên, đo 10 giây một lần, chỉ khi game đang trên
+  màn hình; "Máy bố, bố biết" tắt nó 24 giờ. Không dùng hộp thoại, vì hộp thoại làm vài engine dừng. Game HTML chạy
+  trong tiến trình của WebView mà app không đo được, nên thanh RAM của nó chỉ nói RAM trống. Số đo lúc nóng nằm trong
+  `app/chay-nhe.txt`.
+- **"30 FPS, mát máy"** (29/12/2026, `AgvnLightCool`, `html-cool.js`): công tắc trong menu của game RPG Maker MV/MZ, mặc
+  định tắt, nhớ theo từng game; thanh báo nóng cũng mời bật. Trang vẽ 30 khung một giây thay vì 60, còn game vẫn chạy
+  đúng tốc độ: hai engine này tính theo đồng hồ nên mỗi khung chạy hai bước. MV đếm giờ chơi theo số khung vẽ, nên app
+  cộng bù. MV đời đầu và game có plugin thay vòng lặp chính chỉ chạy một bước mỗi khung, sẽ chậm một nửa: app đếm số
+  bước, thấy vậy thì trả về 60 khung và nói cho người chơi. Không có cho RPG Maker XP/VX/2000, Ren'Py, Godot, và game
+  HTML khác: chúng đếm giờ theo khung, hoặc chỉ vẽ khi có gì đổi.
+
 ### Tiết kiệm pin (`AgvnPowerSave`)
 
 Tiết kiệm pin hạ xung CPU trên hầu hết máy, game giả lập chậm thấy rõ. Nếu nó đang bật lúc mở game (Windows hay
@@ -132,8 +145,8 @@ Game chậm đều dưới 20 FPS thì app tự hỏi người chơi ngay trên 
 
 ## Còn lại, theo thứ tự nên làm
 
-1. **Nhiệt cho game "Chạy nhẹ":** chưa có cảnh báo RAM và nhiệt như game Windows. Nên thêm cảnh báo và hạ FPS khi
-   máy nóng; mkxp-z có sẵn giới hạn FPS.
+1. **Nhiệt cho game "Chạy nhẹ":** có cảnh báo RAM và nhiệt từ 29/12/2026 (xem 'Game "Chạy nhẹ"' ở trên). Còn thiếu: game
+   KiriKiri, vì màn của nó không dùng bộ công cụ chung; và "30 FPS, mát máy" cho game không phải RPG Maker MV/MZ.
 2. **Ưu tiên nhân CPU mạnh:** nhánh `agvn/p44-game-cpu` dùng ADPF và `nice -2`, đo trên POCO thấy có lợi. Nên gộp vào
    sau khi thử thêm một máy Mediatek, vì HyperOS bỏ việc ghim nhân.
 3. **Máy RAM 3–4 GB:** mức "Siêu nhẹ" tự động cho máy dưới 4,5 GB RAM. Cần đo trước trên một máy 4 GB: chữ ở

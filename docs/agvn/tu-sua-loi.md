@@ -5030,7 +5030,7 @@ màn tiêu đề, vỏ máy lên 51°C, CPU 84°C.
     to bằng màn. Áp cho mọi game "Chạy nhẹ".
   - `tools/agvn/tests/html_frame_sim.js` chạy thử ở màn 60, 90, 120 và 144 Hz.
 - **Không đổi:** game vẫn chạy 60 khung như nó được làm ra; tốc độ game không đổi. Màn 60 Hz không khác gì.
-- **Chưa làm:** tuỳ chọn "Giới hạn 30 FPS" cho game HTML (báo cáo đề nghị). Đó là giảm khung, nên chỉ thêm khi anh muốn.
+- **Tuỳ chọn 30 khung:** có từ 29/12/2026 cho RPG Maker MV/MZ, mặc định tắt: "30 FPS, mát máy" (`hieu-nang-moi-may.md`).
 - **Thử máy (BLACKBOOK80, để yên ở màn tiêu đề 10 giây):**
   1. HUD hiện khoảng 60 FPS, không phải 120.
   2. `dumpsys display | grep mActiveRenderFrameRate`: 60 nếu HyperOS nghe theo. Nếu vẫn 120, số đo luồng vẫn phải giảm:

@@ -13,4 +13,8 @@
     <string name="agvn_nc_reload_title">重新加载游戏？</string>
     <string name="agvn_nc_reload_detail">游戏会从头重新打开，未存档的进度会丢失。</string>
     <string name="agvn_nc_reload_yes">重新加载</string>
+    <string name="agvn_nc_cool">30 FPS，手机更凉</string>
+    <string name="agvn_nc_cool_no">这个游戏只有在 60 FPS 下速度才正常，所以保持 60 FPS。</string>
+    <string name="agvn_nc_cool_heat">选择“30 FPS，手机更凉”可以让手机降温：游戏速度不变，只是没那么流畅。</string>
+    <string name="agvn_nc_ram_free">可用内存只剩 %1$s。</string>
 </resources>

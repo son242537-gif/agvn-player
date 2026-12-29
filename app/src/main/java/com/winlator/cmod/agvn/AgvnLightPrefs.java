@@ -64,6 +64,17 @@ final class AgvnLightPrefs {
         save();
     }
 
+    /** "30 FPS, mát máy" ({@link AgvnLightCool}). */
+    boolean cool(String game) {
+        return "1".equals(props.getProperty("cool." + game));
+    }
+
+    void setCool(String game, boolean on) {
+        if (on) props.setProperty("cool." + game, "1");
+        else props.remove("cool." + game);
+        save();
+    }
+
     float opacity() {
         try {
             return AgvnLightLayout.clamp(Float.parseFloat(props.getProperty("opacity", "")), MIN_OPACITY, 1f);
