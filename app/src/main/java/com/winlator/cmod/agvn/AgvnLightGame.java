@@ -56,13 +56,11 @@ final class AgvnLightGame {
 
     /**
      * True for the non-exe files the folder browser offers: index.html, Game.ini, RPG Maker archives, the database
-     * of an RPG Maker 2000/2003 game, those that may be a game by themselves ({@link AgvnFileGame}), and a Flash movie
-     * once Ruffle is published.
+     * of an RPG Maker 2000/2003 game, and those that may be a game by themselves ({@link AgvnFileGame}).
      */
     static boolean isGameFile(String name) {
         String n = name.toLowerCase(java.util.Locale.ROOT);
         return AgvnFileGame.offered(name) || n.equals("game.ini") || n.endsWith(".rgssad") || n.endsWith(".rgss2a")
-                || n.endsWith(".rgss3a") || n.equalsIgnoreCase(AgvnEasyRpgGame.DATABASE)
-                || AgvnRuffle.PART.published() && AgvnFlashGame.isMovie(n);
+                || n.endsWith(".rgss3a") || n.equalsIgnoreCase(AgvnEasyRpgGame.DATABASE);
     }
 }

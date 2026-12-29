@@ -63,7 +63,8 @@ public class AgvnSettingLevelsTest {
     public void aLightGameHasTheSwitchItsRunnerReads() throws IOException {
         assertTrue(AgvnSettingLevels.shown("fullscreen", true, false, NONE));
         String[][] runners = {{AgvnHtmlGame.RUNNER_HTML, "Html"}, {AgvnHtmlGame.RUNNER_RENPY, "Renpy"}, {AgvnHtmlGame.RUNNER_RGSS, "Rgss"},
-                {AgvnHtmlGame.RUNNER_GODOT, "Godot"}, {AgvnHtmlGame.RUNNER_EASYRPG, "EasyRpg"}, {AgvnHtmlGame.RUNNER_KRKR2, "Krkr2"}};
+                {AgvnHtmlGame.RUNNER_GODOT, "Godot"}, {AgvnHtmlGame.RUNNER_EASYRPG, "EasyRpg"}, {AgvnHtmlGame.RUNNER_KRKR2, "Krkr2"},
+                {AgvnHtmlGame.RUNNER_ONS, "Ons"}};
         for (String[] runner : runners) {
             String code = new String(Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/Agvn" + runner[1]
                     + "Activity.java").toPath()), StandardCharsets.UTF_8);
