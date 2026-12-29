@@ -57,6 +57,7 @@ Sau bản 0.1.148 app nhận được bản cũ và bản mới của một thà
 | Công tắc (`AgvnNewParts`) | Tệp trên `thanh-phan-1` | Dung lượng | Lấy ở đâu |
 |---|---|---|---|
 | `PROTON10` | `proton-10.0-4-arm64ec-21.wcp` | 94 825 553 byte | `The412Banner/proton-wine`, bản phát hành `build-bionic-layers-20261222-v21`, tệp `proton-10.0-4-arm64ec.wcp` |
+| `PROTON11` | `proton-11.0-3-arm64ec-21.wcp` | 101 776 046 byte | cùng bản phát hành đó, tệp `proton-11.0-3-arm64ec.wcp` |
 
 Địa chỉ đầy đủ nằm trong `app/agvn-wine.gradle` (`newParts`), SHA-256 trong `scripts/agvn/pins.txt` và `AgvnNewParts`. SHA-256
 lấy từ ghi chú phát hành và từ số GitHub tính cho tệp; hai nơi khớp nhau.
@@ -97,6 +98,23 @@ Thử trên POCO, bản 21 rồi bản 19 nếu cần (`winever=` trong `tom-tat
       không thấp hơn, cửa sổ và thanh tiêu đề bình thường (bản 19 trở đi vẽ kiểu Windows 10).
 - [ ] Game ở bản 21 gặp lỗi: "Quay về Wine trước đó" đưa về bản 9 cùng save, và bản 21 không được mời lại cho game đó.
 - [ ] Game đang ở bản 9 mà không bị lỗi: mở như cũ, không có câu hỏi nào.
+
+### Proton 11, bản dựng 21
+
+Bản đang dùng là bản 18 (24/11/2026), chưa chạy trên máy nào của mình. Theo ghi chú của người dựng, bản 21 tải về 102 MB thay
+vì 117 MB, giải nén ra nhẹ hơn khoảng 290 MB (app ước chừng 456 MB thay vì 746 MB; `AgvnNewPartsTest` đo khi có tệp), và cũng
+có cách sửa save mã hóa không có IV. Game ở bản 18 được mời bản 21 và quay về như với Proton 10 ở trên. Nên bật cùng lúc với
+`PROTON10`: cùng nguồn, cùng một buổi thử.
+
+Bản 19 của gói này: `build-bionic-layers-20261129-v19`, 117 664 240 byte, SHA-256
+`bebf3122330d0df9ab98da3b9c79a9a5ac6af186e3e34f2fbc6e9f68eb4b0e04`.
+
+Thử trên POCO, thêm vào danh sách trong [`proton-11.md`](./proton-11.md):
+
+- [ ] Một game DirectX 11 (3D) hiện hình. Người dựng báo gói DroidDeck-Proton cùng bản 21 đen màn trong một game khi vẽ qua X11,
+      là cách app mình vẽ; gói Proton 11.0-3 thì chưa ai thử.
+- [ ] Máy có trang nhớ 4 KB (gần như mọi máy hiện nay) và, nếu mượn được, máy trang nhớ 16 KB: game vào được.
+- [ ] FPS khi có và không có `WINE_FAST_YIELD=1` (xem [`proton-11.md`](./proton-11.md)).
 
 ## Việc anh Sơn cần làm trước khi bật
 

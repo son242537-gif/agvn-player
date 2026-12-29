@@ -28,7 +28,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     LGPL 2.1. Không nằm trong APK: app tải khi game cần, từ bản phát hành `thanh-phan-1` của kho này, nơi anh Sơn đặt
     nguyên gói `proton-11.0-3-arm64ec.wcp` của bản phát hành `build-bionic-layers-20261124-v18` tại
     https://github.com/The412Banner/proton-wine (SHA-256 ghim trong `scripts/agvn/pins.txt`). Mã nguồn đúng bản này
-    là nhánh `proton_11.0-3` của kho đó, dựng từ Proton 11 của Valve. Xem [`proton-11.md`](./proton-11.md).
+    là nhánh `proton_11.0-3` của kho đó, dựng từ Proton 11 của Valve. Xem [`proton-11.md`](./proton-11.md). Bản dựng 21
+    (`build-bionic-layers-20261222-v21`, commit b89448be0) đã chuẩn bị, chưa bật.
   - Wine Mono 9.3.1 (bộ chạy .NET cho Wine, chỉ giải nén cho game cần .NET): nhiều giấy phép, theo `COPYING` của nó.
     Phần Mono là MIT X11 hoặc LGPL; FNA là MS-PL và MIT; FAudio, SDL2 và các thư viện đi kèm FNA là zlib; WinForms và
     WPF là MIT; SharpZipLib là GPL có ngoại lệ. Wine Mono chạy riêng trong Wine, không liên kết vào app. App giữ

@@ -12,6 +12,7 @@ package com.winlator.cmod.agvn;
  */
 final class AgvnNewParts {
     static final boolean PROTON10 = false; // proton-10.0-4-arm64ec-21.wcp
+    static final boolean PROTON11 = false; // proton-11.0-3-arm64ec-21.wcp
 
     /**
      * Proton 10.0-4, build 21 (22/12/2026) from the maker of build 9. By its notes, since then a game runs in the language
@@ -20,6 +21,12 @@ final class AgvnNewParts {
      */
     static final AgvnParts.Part PROTON10_21 = new AgvnParts.Part("Proton 10 (21)", "agvn/proton-10.0-4-arm64ec-21.wcp",
             94_825_553L, "686a46f1134e113ffd7a1c3fe9927e09297a819ba555065f22ef105708ba5a6d", false);
+    /**
+     * Proton 11.0-3, build 21 (22/12/2026) from the maker of build 18: by its notes, about 290 MB less once unpacked, and
+     * the same save opens.
+     */
+    static final AgvnParts.Part PROTON11_21 = new AgvnParts.Part("Proton 11 (21)", "agvn/proton-11.0-3-arm64ec-21.wcp",
+            101_776_046L, "8100c42d418667a03b95887b3a79b05bc11420e8f0256f5e8fb37c4e30078041", false);
 
     private AgvnNewParts() {}
 }

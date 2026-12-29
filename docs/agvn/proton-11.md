@@ -44,11 +44,26 @@ test (`AgvnWine11Test`).
 
 ## Điều chưa biết, phải thử máy
 
+- Bản dựng 21 (22/12/2026) đã chuẩn bị sẵn, chưa bật: "Bản mới hơn, chưa bật" trong
+  [`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md).
 - Gói v18 mới hơn gói Proton 10 app đang dùng (v9) hai tháng, và người dựng nó thử trên app khác (Bannerlator,
   GameNative). Em không chạy được nó ở đây. Nếu nó cần thứ gì app mình chưa có (ví dụ bản FEX mới hơn), game sẽ
   không khởi động trên Proton 11; khi đó "Quay về Wine trước đó" đưa game về, và nhật ký cho em biết thiếu gì.
 - Proton 11 có chữa được phim và nhạc của game KiriKiri, Wolf hay không: mới là suy ra từ việc MTool dùng nó. Chưa đo
   trên game nào.
+
+## `WINE_FAST_YIELD` không đặt cho Proton 11 (sau bản 0.1.148, chưa thử máy)
+
+App đặt `WINE_FAST_YIELD=1` cho mọi game. Có biến này thì mỗi lần game bảo một luồng nhường CPU (`Sleep(0)`,
+`SwitchToThread`), Wine cho luồng đó ngủ một chút (`usleep(0)`, trên Linux thường khoảng 50 micro giây), kể cả khi nó chỉ chờ
+một khóa sắp mở. Từ bản dựng 17, Proton 11 có cách riêng: nhường thật (`sched_yield`), và chỉ khi một luồng đã nhường 50.000 lần
+liền mà không ai nhận thì mỗi lần sau mới ngủ 0,25 ms, để nó không chiếm trọn một nhân (`sleep0_throttle` trong
+`dlls/ntdll/unix/sync.c`, từ GameNative #119). Biến kia trả về trước chỗ đó nên thay mất cách này. Vì vậy app không đặt biến cho
+game ở Proton 11 nữa. Proton 10 không có cách riêng này nên vẫn cần biến; Proton 9 không đọc biến.
+
+Đây là suy ra từ mã nguồn, chưa đo. Để đo: một game nặng CPU ở Proton 11, chạy hai lần cùng một cảnh, một lần thêm
+`WINE_FAST_YIELD=1` vào biến môi trường của game. Biến người chơi tự đặt vẫn tới Wine, nên đó cũng là đường lui cho một game chạy
+kém hơn khi không có nó.
 
 ## `winedmo` của gói này chưa nạp được (29/12/2026)
 

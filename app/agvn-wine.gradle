@@ -51,6 +51,9 @@ def newParts = [
         // Proton 10.0-4 for Android from the same builder, branch proton_10.0 at 472879871
         "proton-10.0-4-arm64ec-21.wcp": ["proton10_21_wcp_sha256",
                 "https://github.com/The412Banner/proton-wine/releases/download/build-bionic-layers-20261222-v21/proton-10.0-4-arm64ec.wcp"],
+        // Proton 11.0-3, branch proton_11.0-3 at b89448be0
+        "proton-11.0-3-arm64ec-21.wcp": ["proton11_21_wcp_sha256",
+                "https://github.com/The412Banner/proton-wine/releases/download/build-bionic-layers-20261222-v21/proton-11.0-3-arm64ec.wcp"],
 ]
 
 tasks.register("downloadNewParts") {

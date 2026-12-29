@@ -1316,7 +1316,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             if (!envVars.has("WINEESYNC")) {
                 envVars.put("WINEESYNC", "1");
             }
-            if (!envVars.has("WINE_FAST_YIELD")) {
+            // AGVN: not on Proton 11, whose own way for a thread that yields it would replace (docs/agvn/proton-11.md)
+            if (!envVars.has("WINE_FAST_YIELD") && !com.winlator.cmod.agvn.AgvnWine11.runs(container)) {
                 envVars.put("WINE_FAST_YIELD", "1");
             }
             com.winlator.cmod.agvn.AgvnSafeStart.atLaunch(this, shortcut, envVars); // AGVN: a game that did not come up twice

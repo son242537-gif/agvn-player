@@ -28,8 +28,11 @@ import java.util.regex.Pattern;
  */
 public class AgvnNewPartsTest {
     /** Each switch of AgvnNewParts, and the part it offers. */
-    private static final Map<String, AgvnParts.Part> SWITCHES =
-            Collections.singletonMap("PROTON10", AgvnNewParts.PROTON10_21);
+    private static final Map<String, AgvnParts.Part> SWITCHES = new LinkedHashMap<>();
+    static {
+        SWITCHES.put("PROTON10", AgvnNewParts.PROTON10_21);
+        SWITCHES.put("PROTON11", AgvnNewParts.PROTON11_21);
+    }
     private static final Pattern SWITCH = Pattern.compile("static final boolean (\\w+) = (?:true|false); // (\\S+)");
     @Rule public TemporaryFolder tmp = new TemporaryFolder();
 
@@ -85,6 +88,13 @@ public class AgvnNewPartsTest {
         assertEquals(AgvnNewParts.PROTON10 ? AgvnNewParts.PROTON10_21 : AgvnParts.PROTON10, AgvnWine10.PART);
         assertEquals(AgvnNewParts.PROTON10 ? 21 : 9, AgvnWine10.BUILDS.now);
         wine(AgvnNewParts.PROTON10_21, "Proton-10.0-4-arm64ec-21", AgvnWine10.UNPACKED_BYTES, AgvnWine10.NEEDED_BYTES);
+    }
+
+    @Test
+    public void protonElevenIsTheBuildTheAppLooksFor() throws Exception {
+        assertEquals(AgvnNewParts.PROTON11 ? AgvnNewParts.PROTON11_21 : AgvnParts.PROTON11, AgvnWine11.PART);
+        assertEquals(AgvnNewParts.PROTON11 ? 21 : 18, AgvnWine11.BUILDS.now);
+        wine(AgvnNewParts.PROTON11_21, "Proton-11.0-3-arm64ec-21", 456L << 20, AgvnWine11.NEEDED_BYTES);
     }
 
     /** Looks into {@code part}'s package, when it is on this PC: its name, and the room its files take. */

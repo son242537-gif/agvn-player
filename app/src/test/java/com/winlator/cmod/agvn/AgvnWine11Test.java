@@ -22,7 +22,7 @@ public class AgvnWine11Test {
     @Test
     public void theNameTheAppKnowsItBy() {
         // ContentsManager.getEntryName: type, versionName and versionCode of the package's profile.json
-        assertEquals("Proton-11.0-3-arm64ec-18", AgvnWine11.IDENTIFIER);
+        assertEquals(AgvnNewParts.PROTON11 ? "Proton-11.0-3-arm64ec-21" : "Proton-11.0-3-arm64ec-18", AgvnWine11.IDENTIFIER);
         // WineInfo.fromIdentifier takes "-<versionCode>" off and reads proton-<version>-<arch>
         String wine = AgvnWine11.IDENTIFIER.replaceFirst("-\\d+$", "").toLowerCase(java.util.Locale.ROOT);
         assertEquals("proton-11.0-3-arm64ec", wine);
@@ -113,6 +113,21 @@ public class AgvnWine11Test {
         assertTrue(script.contains("$parts -notmatch '" + file.replace(".", "\\.") + "'"));
         assertTrue(script.contains(AgvnParts.TAG + " chưa có tệp " + file));
         assertTrue(source("../docs/agvn/proton-11.md").contains("gh release create " + AgvnParts.TAG));
+    }
+
+    /**
+     * WINE_FAST_YIELD=1 makes every yield a short sleep, and returns before Proton 11's own way (since build 17): a real
+     * yield, and a rest only for a thread that has yielded 50,000 times in a row (sleep0_throttle in ntdll's sync.c). The
+     * older ones have no such rest and keep the variable; a player's own value still goes to Wine.
+     */
+    @Test
+    public void protonElevenKeepsItsOwnWayForAThreadThatYields() throws Exception {
+        String start = source("src/main/java/com/winlator/cmod/XServerDisplayActivity.java");
+        String only = "if (!envVars.has(\"WINE_FAST_YIELD\") && !com.winlator.cmod.agvn.AgvnWine11.runs(container)) {";
+        int at = start.indexOf(only);
+        assertTrue(at > 0);
+        assertEquals("set in one place", at, start.lastIndexOf("envVars.has(\"WINE_FAST_YIELD\")") - "if (!".length());
+        assertTrue("after the container's and the game's own", at > start.indexOf("envVars.putAll(shortcut.getExtra(\"envVars\"))"));
     }
 
     @Test
