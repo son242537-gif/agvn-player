@@ -34,6 +34,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -87,6 +88,7 @@ public class FileManagerFragment extends Fragment {
     private TextView progressText;
     private TextView progressPercent;
     private volatile boolean isOperationCancelled = false;
+    private PopupMenu fileOptions;
 
     private interface ContainerAction {
         void onContainerSelected(Container container);
@@ -169,6 +171,7 @@ public class FileManagerFragment extends Fragment {
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         if (!isAdded() || currentDir == null) return;
+        if (fileOptions != null) fileOptions.dismiss(); // AGVN: it stayed open, and its choices need this screen's context
 
         Bundle args = new Bundle();
         args.putString(ARG_START_PATH, currentDir.getAbsolutePath());
@@ -515,7 +518,9 @@ public class FileManagerFragment extends Fragment {
             for (int i = 0; i < containers.size(); i++) names[i] = containers.get(i).getName();
             new AlertDialog.Builder(getContext())
                     .setTitle(R.string.agvn_ui_app_fm_pick_drive_c)
-                    .setItems(names, (dialog, which) -> navigateToContainerDriveC(containers.get(which)))
+                    .setItems(names, (dialog, which) -> {
+                        if (isAdded()) navigateToContainerDriveC(containers.get(which)); // else the phone was turned since
+                    })
                     .show();
         }
     }
@@ -617,7 +622,9 @@ public class FileManagerFragment extends Fragment {
             for (int i = 0; i < containers.size(); i++) names[i] = containers.get(i).getName();
             new AlertDialog.Builder(getContext())
                     .setTitle(R.string.agvn_ui_app_fm_pick_environment)
-                    .setItems(names, (dialog, which) -> action.onContainerSelected(containers.get(which)))
+                    .setItems(names, (dialog, which) -> {
+                        if (isAdded()) action.onContainerSelected(containers.get(which)); // else the phone was turned since
+                    })
                     .show();
         }
     }
@@ -1015,6 +1022,8 @@ public class FileManagerFragment extends Fragment {
 
     private void updateProgress(long current, long total) {
         int percent = total > 0 ? (int) ((current * 100) / total) : 0;
+        final Activity activity = requireActivity();
+        final FragmentManager screens = getParentFragmentManager();
         final String status = formatSize(current) + " / " + formatSize(total);
         new Handler(Looper.getMainLooper()).post(() -> {
             if (progressBar != null) progressBar.setProgress(percent);
@@ -1033,8 +1042,13 @@ public class FileManagerFragment extends Fragment {
         builder.setPositiveButton("OK", (dialog, which) -> {
             String newName = input.getText().toString();
             File newFile = new File(file.getParent(), newName);
-            if (file.renameTo(newFile)) loadDirectory(currentDir);
-            else Toast.makeText(getContext(), R.string.agvn_ui_app_fm_rename_failed, Toast.LENGTH_SHORT).show();
+            if (!file.renameTo(newFile)) {
+                Toast.makeText(activity, R.string.agvn_ui_app_fm_rename_failed, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            // AGVN: turning the phone puts a new file manager on screen while the question stays; this one has no context then
+            Fragment shown = screens.findFragmentById(R.id.FLFragmentContainer);
+            if (shown instanceof FileManagerFragment) ((FileManagerFragment) shown).loadDirectory(((FileManagerFragment) shown).currentDir);
         });
         builder.setNegativeButton(R.string.cancel, null);
         builder.show();
@@ -1046,7 +1060,7 @@ public class FileManagerFragment extends Fragment {
     }
 
     private void showFileOptions(File file, View anchor) {
-        PopupMenu popup = new PopupMenu(getContext(), anchor);
+        PopupMenu popup = fileOptions = new PopupMenu(getContext(), anchor);
         if (isExecutable(file)) {
             popup.getMenu().add(R.string.agvn_ui_app_fm_run_open).setOnMenuItemClickListener(item -> {
                 performContainerAction(file, container -> runFileDirectly(file, container));
