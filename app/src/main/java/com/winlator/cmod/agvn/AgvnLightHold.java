@@ -16,7 +16,7 @@ import java.util.function.LongSupplier;
  * pressed once and let go once, however many fingers hold it, and down long enough for the game to see it. EasyRPG
  * Player, mkxp-z and RPG Maker's page read the keys once a frame: one pressed and let go between two readings was never
  * there (an adb tap in EasyRPG Player, 29/12/2026; at 20 frames a second a quick tap of a finger). A finger that lifts
- * lets its key go {@link #HOLD} ms after the press at the earliest; a finger that slides on a pad changes the direction
+ * lets its key go {@link #HOLD} ms after the press at the earliest, later in a slower game ({@link #fps}); a finger that slides on a pad changes the direction
  * at once. A key with "Giữ" ({@link AgvnLightLayout.Element#toggle}) stays down after a tap until the next one, as the
  * Windows controls do ({@link #latch}). Pure Java, on the UI thread.
  */
@@ -28,6 +28,8 @@ final class AgvnLightHold {
      * the finger does. These keys knew nothing else before 12/2026: a reader who holds "Tua" still stops with the finger.
      */
     static final int TAP = 500;
+    /** A release waits no longer than for a Windows game: a longer press could read as one held. */
+    static final int LONGEST = (int) AgvnInputHold.MAX_HOLD_MS;
     private static final String[] NOTHING = new String[0];
 
     /** Does {@code action} in {@code ms} milliseconds, on the UI thread. */
@@ -38,6 +40,8 @@ final class AgvnLightHold {
     private final AgvnLightKeys.Sink game;
     private final Later later;
     private final LongSupplier clock;
+    /** How long a key stays down now: {@link #HOLD}, or more in a game slower than that ({@link #fps}). */
+    private volatile long hold = HOLD;
     private final Map<String, Integer> fingers = new HashMap<>();
     private final Map<String, Long> pressedAt = new HashMap<>();
     /** The releases still to come. */
@@ -49,6 +53,14 @@ final class AgvnLightHold {
         this.game = game;
         this.later = later;
         this.clock = clock;
+    }
+
+    /**
+     * The game draws {@code fps} frames a second; 0 or less when that is not known, or its page stands still. One under
+     * 20 gets two of its own frames to see a tap: a web game of 10 may read the keys once in 100 ms. From any thread.
+     */
+    void fps(int fps) {
+        hold = fps <= 0 ? HOLD : Math.max(HOLD, Math.min(LONGEST, 2000 / fps));
     }
 
     /** A finger held the bindings {@code before} and holds {@code after} now; {@code lifted}: it left the screen. */
@@ -96,7 +108,7 @@ final class AgvnLightHold {
     }
 
     private void release(String binding, boolean lifted) {
-        long left = HOLD - (clock.getAsLong() - pressedAt.get(binding));
+        long left = hold - (clock.getAsLong() - pressedAt.get(binding));
         if (!lifted || left <= 0) {
             game.press(binding, false);
             return;

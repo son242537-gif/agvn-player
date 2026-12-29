@@ -15,7 +15,8 @@ import com.winlator.cmod.widget.InputControlsView;
 /**
  * Edits the on-screen controls on the game screen, GameHub style: the game stays visible and running, the player drags
  * controls to move them and uses a toolbar to add a button / arrow pad / WASD stick, change keys, resize, restyle
- * (shape, opacity: {@link AgvnStyleDialog}) or delete the selected control. Edits go to the game's own copy of the profile ({@link AgvnControlsFork}) and are saved at
+ * (shape, opacity: {@link AgvnStyleDialog}) or delete the selected control, to take back what he did and to have the
+ * game's first keys again. Edits go to the game's own copy of the profile ({@link AgvnControlsFork}) and are saved at
  * once; leaving without a change undoes the copy ({@link AgvnEditSession}). All calls on the UI thread.
  */
 final class AgvnControlsEditor {
@@ -72,6 +73,7 @@ final class AgvnControlsEditor {
         view.setEditMode(true);
         view.clearSelection();
         session.snapshot(view);
+        view.agvnMoved = () -> session.changed(view);
         this.barArea = barArea;
         toolbar().setVisible(true);
         AppUtils.showToast(activity, R.string.agvn_edit_hint);
@@ -85,6 +87,7 @@ final class AgvnControlsEditor {
         session = null;
         toolbar.setVisible(false);
         InputControlsView view = activity.getInputControlsView();
+        view.agvnMoved = null;
         view.setEditMode(false);
         view.setOverlayEditStyle(false);
         view.clearSelection();
@@ -107,8 +110,8 @@ final class AgvnControlsEditor {
         element.setShape(shape);
         element.setScale(scale);
         element.setOpacity(OPACITY);
-        saveAndRedraw(view);
-        if (type == ControlElement.Type.BUTTON) AgvnBindingPicker.pick(activity, element, changed -> {
+        if (type != ControlElement.Type.BUTTON) saveAndRedraw(view);
+        else AgvnBindingPicker.pick(activity, element, changed -> {
             if (changed) saveAndRedraw(view);
             else if (view.getSelectedElement() == element) view.removeElement(); // cancelled: no key, no button
         });
@@ -137,15 +140,31 @@ final class AgvnControlsEditor {
         if (element != null && view.getProfile() != null) AgvnStyleDialog.show(activity, view, element, () -> saveAndRedraw(view));
     }
 
-    private static void saveAndRedraw(InputControlsView view) {
+    private void saveAndRedraw(InputControlsView view) {
         ControlsProfile profile = view.getProfile();
         if (profile != null && view.isLayoutReady()) profile.save();
         view.invalidate();
+        if (session != null) session.changed(view);
+    }
+
+    private void delete() {
+        if (selected() != null && activity.getInputControlsView().removeElement()) session.changed(activity.getInputControlsView());
+    }
+
+    private void undo() {
+        if (!session.undo(activity.getInputControlsView())) AppUtils.showToast(activity, R.string.agvn_nc_edit_undo_none);
+    }
+
+    private void reset() {
+        AgvnLightKeyPicker.confirmReset(activity, () -> {
+            if (session != null) session.reset(activity, activity.getInputControlsView());
+        });
     }
 
     private AgvnEditToolbar toolbar() {
         if (toolbar != null) return toolbar;
         toolbar = new AgvnEditToolbar(activity, R.string.agvn_edit_done, v -> finish())
+                .tool(R.string.agvn_nc_edit_undo, 0, v -> undo())
                 .tool(R.string.agvn_edit_add_button, 0, v -> add(ControlElement.Type.BUTTON, null, ControlElement.Shape.ROUND_RECT, BUTTON_SCALE))
                 .tool(R.string.agvn_edit_add_dpad, 0, v -> add(ControlElement.Type.D_PAD, ARROWS, ControlElement.Shape.CIRCLE, PAD_SCALE))
                 .tool(R.string.agvn_edit_add_stick, 0, v -> add(ControlElement.Type.STICK, WASD, ControlElement.Shape.CIRCLE, STICK_SCALE))
@@ -155,9 +174,8 @@ final class AgvnControlsEditor {
                 .tool(R.string.agvn_edit_smaller, R.string.agvn_edit_smaller_desc, v -> resize(selected(), -1))
                 .tool(R.string.agvn_edit_bigger, R.string.agvn_edit_bigger_desc, v -> resize(selected(), 1))
                 .tool(R.string.agvn_edit_style, R.string.agvn_edit_style_desc, v -> style(selected()))
-                .tool(R.string.agvn_edit_delete, 0, v -> {
-                    if (selected() != null) activity.getInputControlsView().removeElement();
-                });
+                .tool(R.string.agvn_edit_delete, 0, v -> delete())
+                .tool(R.string.agvn_light_reset, R.string.agvn_light_reset_desc, v -> reset());
         toolbar.tool(R.string.agvn_edit_move_bar, R.string.agvn_edit_move_bar_desc, v -> toolbar.flip());
         return toolbar;
     }

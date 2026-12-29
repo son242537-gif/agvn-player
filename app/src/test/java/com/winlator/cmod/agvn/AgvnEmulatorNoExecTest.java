@@ -53,13 +53,13 @@ public class AgvnEmulatorNoExecTest {
         assertTrue(f.cause(), f.cause().contains("page fault chạy mã ở 0x79811e80 trong msvcr100+0x1e80"));
         // and after them the settings it ran well with: the player may have picked that emulator's version since
         assertEquals(Arrays.asList("dll-wine", "emulator-wowbox64", "emulator-stable", "fex-new", "restore-good",
-                "send-logs"), f.fixes());
+                AgvnSmcFix.OFF, AgvnSmcFix.FULL, "send-logs"), f.fixes());
 
         List<String> own = report("execute", "wow64 32-bit", "=>0 0x79811e80 in sqlite3 (+0x1e80) (0x0012fbb8)");
         f = AgvnDoctorTest.catalog.find(crash(own));
         assertEquals("a DLL Wine has no copy of", "emulator-noexec", f.id());
-        assertEquals(Arrays.asList("emulator-wowbox64", "emulator-stable", "fex-new", "restore-good", "send-logs"),
-                f.fixes());
+        assertEquals(Arrays.asList("emulator-wowbox64", "emulator-stable", "fex-new", "restore-good",
+                AgvnSmcFix.OFF, AgvnSmcFix.FULL, "send-logs"), f.fixes());
 
         File exeDir = Files.createTempDirectory("agvn-noexec").toFile();
         Files.write(new File(exeDir, "msvcr100.dll").toPath(), new byte[1]);

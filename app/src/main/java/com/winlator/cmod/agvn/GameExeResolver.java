@@ -20,7 +20,7 @@ public final class GameExeResolver {
     /** Stored by name in the shortcut extra "agvnEngine": never rename or remove a value. */
     public enum Engine {
         UNREAL, UNITY, GODOT, GAMEMAKER, RENPY, KIRIKIRI, TYRANO, SIGLUS, NSCRIPTER, RPGMAKER, RPGMAKER_MV, WOLFRPG,
-        SRPG_STUDIO, MAGINE, UNKNOWN
+        SRPG_STUDIO, MAGINE, BGI, CATSYSTEM2, YURIS, MAJIRO, ARTEMIS, REALLIVE, ALICESOFT, LIVEMAKER, UNKNOWN
     }
 
     private static final List<String> IGNORED = Arrays.asList(
@@ -41,7 +41,8 @@ public final class GameExeResolver {
 
     /**
      * Cheap fingerprint of the folder top level (plus a few fixed sub-paths). Order matters: Siglus ships Scene.pck, so it
-     * must win over the generic *.pck (Godot) rule. Mirrored by tools/agvn/agvn_profile_lib.py detect_engine.
+     * must win over the generic *.pck (Godot) rule. Mirrored by tools/agvn/agvn_profile_lib.py detect_engine. UNKNOWN for
+     * the games of {@link AgvnNovelEngine}, which only one being added is asked for.
      */
     public static Engine detectEngine(File gameDir) {
         if (findShipping(gameDir) != null || new File(gameDir, "Engine/Binaries").isDirectory()) return Engine.UNREAL;

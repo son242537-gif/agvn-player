@@ -512,7 +512,7 @@ public class ContainerDetailFragment extends Fragment implements DXVKConfigDialo
         Spinner sHudMode = view.findViewById(R.id.SHudMode);
         ArrayAdapter<String> hudAdapter = new ArrayAdapter<>(context,
                 android.R.layout.simple_spinner_item,
-                new String[]{"Off", "Classic", "Modern"});
+                new String[]{getString(R.string.agvn_ui_library_off), getString(R.string.agvn_ui_library_hud_classic), getString(R.string.agvn_ui_library_hud_modern)});
         hudAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         sHudMode.setAdapter(hudAdapter);
 
@@ -587,9 +587,7 @@ public class ContainerDetailFragment extends Fragment implements DXVKConfigDialo
         btHelpExclusiveXInput.setOnClickListener(v -> AppUtils.showHelpBox(context, v, R.string.help_exclusive_xinput));
 
         final EditText etLC_ALL = view.findViewById(R.id.ETlcall);
-        Locale systemLocal = Locale.getDefault();
-        etLC_ALL.setText(isEditMode() ? container.getLC_ALL()
-                : systemLocal.getLanguage() + '_' + systemLocal.getCountry() + ".UTF-8");
+        etLC_ALL.setText(isEditMode() ? container.getLC_ALL() : com.winlator.cmod.agvn.AgvnLocale.forPhone(Locale.getDefault()));
 
         final View btShowLCALL = view.findViewById(R.id.BTShowLCALL);
         btShowLCALL.setOnClickListener(v -> {

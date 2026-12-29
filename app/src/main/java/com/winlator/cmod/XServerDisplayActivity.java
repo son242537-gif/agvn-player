@@ -8,11 +8,8 @@ import android.app.Activity;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
-import android.app.PictureInPictureParams;
-import android.graphics.Rect;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
-import android.util.Rational;
 import android.util.TypedValue;
 import android.content.Context;
 import android.content.Intent;
@@ -157,6 +154,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     public static int NOTIFICATION_ID = -1;
     private XServerRendererView xServerView;
     private com.winlator.cmod.agvn.AgvnMouseCursor agvnMouseCursor; // AGVN: a mouse's pointer in touch play
+    private com.winlator.cmod.agvn.AgvnWinPad agvnWinPad; // AGVN: a gamepad's buttons as the player set them ("Tay cầm")
     private com.winlator.cmod.agvn.AgvnMouseHold agvnMouseHold; // AGVN: a real mouse held for the game ("cursor_lock")
     private InputControlsView inputControlsView;
     private TouchpadView touchpadView;
@@ -205,6 +203,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     private short taskAffinityMaskWoW64 = 0;
     private String wineCpuTopologyValue = "";
     private int frameRatingWindowId = -1;
+    private final com.winlator.cmod.agvn.AgvnPlainFrames agvnPlainFrames = new com.winlator.cmod.agvn.AgvnPlainFrames();
 
     private int activeRendererWindowId = -1;
     private String lastRendererName = null;
@@ -321,6 +320,14 @@ public class XServerDisplayActivity extends AppCompatActivity {
             finish();
             return;
         }
+        if (com.winlator.cmod.agvn.AgvnAppLock.stop(this)) { // AGVN: "Khóa app": a game's icon is no way round it
+            finish();
+            return;
+        }
+        if (com.winlator.cmod.agvn.AgvnStartCheckActivity.stop(this)) { // AGVN: an icon's start is checked as the library's
+            finish();
+            return;
+        }
         // AGVN: RPG Maker MV/MZ and Tyrano games set to "Chạy nhẹ" open in a WebView instead of Wine
         if (com.winlator.cmod.agvn.AgvnHtmlGame.redirect(this)) {
             com.winlator.cmod.agvn.AgvnPlayTime.startedLight(this); // AGVN: played last now, from wherever it was started
@@ -356,7 +363,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
         cursorLock = preferences.getBoolean("cursor_lock", true);
 
-        isDarkMode = preferences.getBoolean("dark_mode", false);
+        isDarkMode = true; // AGVN: a dialog over a game is dark at any theme, as ContentDialog is
 
         boolean isOpenWithAndroidBrowser = preferences.getBoolean("open_with_android_browser", false);
         boolean isShareAndroidClipboard = preferences.getBoolean("share_android_clipboard", false);
@@ -471,6 +478,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         }
         com.winlator.cmod.agvn.AgvnControls.applyDefault(this, shortcut);
         com.winlator.cmod.agvn.AgvnQuality.upgrade(shortcut);
+        com.winlator.cmod.agvn.AgvnAutoStart.atLaunch(this, shortcut); // AGVN: what the app starts or tries by itself
 
         taskAffinityMask = (short) ProcessHelper.getAffinityMask(container.getCPUList(true));
         taskAffinityMaskWoW64 = (short) ProcessHelper.getAffinityMask(container.getCPUListWoW64(true));
@@ -625,16 +633,13 @@ public class XServerDisplayActivity extends AppCompatActivity {
         xServer.windowManager.addOnWindowModificationListener(new WindowManager.OnWindowModificationListener() {
             @Override
             public void onUpdateWindowContent(Window window) {
-                if (agvnStartup != null && window.isApplicationWindow()) agvnStartup.onWindowUpdate(); // AGVN: the game draws
-                com.winlator.cmod.agvn.AgvnSessionTrack.onWindowUpdate(window.getWidth(), window.getHeight(), // AGVN: its own window?
-                        xServer.screenInfo.width, xServer.screenInfo.height, window.isApplicationWindow());
+                com.winlator.cmod.agvn.AgvnOwnWindow.drew(window, xServer, agvnStartup); // AGVN: the game draws, or Wine's desktop
                 if (!winStarted[0] && window.isApplicationWindow()) {
                     if (!simulateTouchScreen) {
                         xServerView.setCursorVisible(true);
                     }
                     preloaderDialog.closeOnUiThread();
                     winStarted[0] = true;
-                    com.winlator.cmod.agvn.AgvnLaunchSteps.window(); // AGVN
                 }
 
                 if (frameRatingWindowId == window.id) {
@@ -648,6 +653,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     frameRatingWindowId = window.id;
                     activeRendererWindowId = window.id;
                     if (xServerView != null) xServerView.setFpsWindowId(window.id);
+                    if (classicHud != null) classicHud.update();
+                    if (modernHud != null) modernHud.onFrame();
+                } else if (frameRatingWindowId == -1 && lastRendererName == null // AGVN: a game without Vulkan and OpenGL
+                        && (classicHud != null || modernHud != null) && agvnPlainFrames.drew(window, xServer.screenInfo)) {
                     if (classicHud != null) classicHud.update();
                     if (modernHud != null) modernHud.onFrame();
                 }
@@ -738,6 +747,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             com.winlator.cmod.agvn.AgvnRecordRow.attach(this); // AGVN: "Quay video"
             com.winlator.cmod.agvn.AgvnCameraDialog.attach(this); // AGVN: the game's camera speed, gyroscope, "Camera 3D"
             com.winlator.cmod.agvn.AgvnTouchDialog.attach(this); // AGVN: "Cách chạm"
+            agvnWinPad = com.winlator.cmod.agvn.AgvnWinPad.attach(this); // AGVN: "Tay cầm"
             com.winlator.cmod.agvn.AgvnZoomView.attach(this); // AGVN: "Phóng to bằng hai ngón"
             com.winlator.cmod.agvn.AgvnQualityRow.attach(this); // AGVN: "Đồ họa"
             com.winlator.cmod.agvn.AgvnPowerSave.warn(this); // AGVN: battery saver slows the game
@@ -768,6 +778,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
                         com.winlator.cmod.agvn.AgvnElectra.noLock());
                 com.winlator.cmod.agvn.AgvnLaunchSteps.done("registry, phông"); // AGVN
                 extractGraphicsDriverFiles();
+                com.winlator.cmod.agvn.AgvnGoodParts.launched(this, shortcut, this.graphicsDriverConfig.get("version"), // AGVN: what it runs with
+                        dxwrapper.contains("dxvk") ? this.dxwrapperConfig.get("version") : "");
                 com.winlator.cmod.agvn.AgvnLaunchSteps.done("driver đồ họa"); // AGVN
                 changeWineAudioDriver();
                 applyGameRefreshRateUnlock();
@@ -910,15 +922,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 () -> agvnStartup != null && agvnStartup.starting()); // AGVN
         agvnLoadingHint.start();
         if (agvnStatus != null) agvnStatus.followDebugSetting(preferences.getBoolean("enable_wine_debug", false)); // AGVN
-        if (!isInPictureInPictureMode()) {
-            agvnAway = false; // AGVN: a game that loaded on while away (agvn/AgvnLoadAway) has nothing to stop
-            com.winlator.cmod.agvn.AgvnLoadAway.back();
-            agvnRest(false);
-            if (!isPaused) { // AGVN: a game the player stopped with ⏸ stays stopped until ⏸ again, as its button says
-                com.winlator.cmod.agvn.AgvnGamePause.resumed(); // AGVN: the time away is not the game's
-                ProcessHelper.resumeAllWineProcesses();
-            }
-        }
+        if (!isInPictureInPictureMode()) agvnReturn();
     }
 
     @Override
@@ -931,44 +935,66 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (agvnLoadingHint != null) agvnLoadingHint.stop(); // AGVN
         super.onPause();
 
-        if (!isInPictureInPictureMode()) {
-            // AGVN: a game asked to close goes on until it has (agvn/AgvnGracefulExit): stopped, it could not save
-            boolean ending = isFinishing() || exiting.get(), closing = agvnClosing && !ending;
-            if (environment != null) {
-                if (!closing) environment.onPause();
-                xServerView.onPause();
-            }
+        if (!isInPictureInPictureMode()) agvnLeave();
+    }
 
-            agvnAway = true; // AGVN: a game still starting loads on, and stops once it is up (agvn/AgvnLoadAway)
-            if (ending || !closing && !com.winlator.cmod.agvn.AgvnLoadAway.keepLoading(
-                    agvnStartup != null && agvnStartup.starting(), () -> runOnUiThread(this::agvnPauseAway))) {
-                if (!ending) com.winlator.cmod.agvn.AgvnGamePause.paused(true); // AGVN
-                ProcessHelper.pauseAllWineProcesses();
-                if (!ending) agvnRest(true);
-            }
+    /** AGVN: the small window was closed, or the screen went off with it: the game ran on unseen, with its sound. */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (!agvnAway) agvnLeave();
+    }
+
+    /** AGVN: the screen is on again and the game still in the small window: no onResume comes. */
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (!agvnAway || !isInPictureInPictureMode()) return;
+        if (environment != null) {
+            xServerView.onResume();
+            environment.onResume();
+        }
+        agvnReturn();
+    }
+
+    /** AGVN: the game leaves the screen: it stops. */
+    private void agvnLeave() {
+        // AGVN: a game asked to close goes on until it has (agvn/AgvnGracefulExit): stopped, it could not save
+        boolean ending = isFinishing() || exiting.get(), closing = agvnClosing && !ending;
+        if (environment != null) {
+            if (!closing) environment.onPause();
+            xServerView.onPause();
+        }
+
+        agvnAway = true; // AGVN: a game still starting loads on, and stops once it is up (agvn/AgvnLoadAway)
+        if (ending || !closing && !com.winlator.cmod.agvn.AgvnLoadAway.keepLoading(
+                agvnStartup != null && agvnStartup.starting(), () -> runOnUiThread(this::agvnPauseAway))) {
+            if (!ending) com.winlator.cmod.agvn.AgvnGamePause.paused(true); // AGVN
+            ProcessHelper.pauseAllWineProcesses();
+            if (!ending) agvnRest(true);
+        }
+    }
+
+    /** AGVN: the game is on the screen again and goes on. */
+    private void agvnReturn() {
+        agvnAway = false; // AGVN: a game that loaded on while away (agvn/AgvnLoadAway) has nothing to stop
+        com.winlator.cmod.agvn.AgvnLoadAway.back();
+        agvnRest(false);
+        if (!isPaused) { // AGVN: a game the player stopped with ⏸ stays stopped until ⏸ again, as its button says
+            com.winlator.cmod.agvn.AgvnGamePause.resumed(); // AGVN: the time away is not the game's
+            ProcessHelper.resumeAllWineProcesses();
         }
     }
 
     private void enterPipMode() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
-        int w = xServer.screenInfo.width;
-        int h = xServer.screenInfo.height;
-        PictureInPictureParams.Builder builder = new PictureInPictureParams.Builder()
-                .setAspectRatio(new Rational(w, h));
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && xServerView != null) {
-            int[] loc = new int[2];
-            xServerView.getLocationOnScreen(loc);
-            Rect hint = new Rect(loc[0], loc[1],
-                    loc[0] + xServerView.getWidth(), loc[1] + xServerView.getHeight());
-            builder.setSourceRectHint(hint);
-        }
-        enterPictureInPictureMode(builder.build());
+        com.winlator.cmod.agvn.AgvnSmallWindow.enter(this, xServerView, xServer.screenInfo.width, xServer.screenInfo.height); // AGVN
     }
 
     @Override
     public void onPictureInPictureModeChanged(boolean isInPictureInPictureMode,
             Configuration newConfig) {
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig);
+        com.winlator.cmod.agvn.AgvnSmallWindow.changed(this, isInPictureInPictureMode); // AGVN: the game's picture alone
         if (xServerView == null) return;
         xServerView.setPipMode(isInPictureInPictureMode);
         if (!isInPictureInPictureMode) {
@@ -1057,6 +1083,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
+        if (com.winlator.cmod.agvn.AgvnTouchLock.back(this)) return; // AGVN: "Khóa chạm" says how to unlock
         if (environment != null) {
             if (!drawerLayout.isDrawerOpen(GravityCompat.START)) {
                 drawerLayout.openDrawer(GravityCompat.START);
@@ -1181,6 +1208,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 wineInfo.path != null ? new File(wineInfo.path, "share/wine/fonts") : null, imageFs.getRootDir());
         if (com.winlator.cmod.agvn.AgvnMidiBank.apply(this, container, imageFs.getRootDir())) // AGVN: instruments for
             containerDataChanged = true; // DirectMusic's MIDI music
+        com.winlator.cmod.agvn.AgvnWineRtp.apply(container, shortcut); // AGVN: RPG Maker finds the RTP the phone has
 
         if (shortcut != null)
             startupSelection = shortcut.getExtra("startupSelection", String.valueOf(container.getStartupSelection()));
@@ -1476,6 +1504,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 classicHud = new FrameRating(this, graphicsDriverConfig);
                 classicHud.setVisibility(View.GONE);
                 rootView.addView(classicHud);
+                classicHud.enableByUser(); // AGVN: as the other style below; it counts and shows nothing before that
                 renderer.setFrameRating(classicHud);
             } else if (hudMode == 2) {
 
@@ -1515,7 +1544,12 @@ public class XServerDisplayActivity extends AppCompatActivity {
             }
         }
 
-        AppUtils.observeSoftKeyboardVisibility(drawerLayout, renderer::setScreenOffsetYRelativeToCursor);
+        AppUtils.observeSoftKeyboardVisibility(drawerLayout, up -> {
+            android.graphics.Rect seen = new android.graphics.Rect(); // AGVN: moved by the keyboard's height
+            drawerLayout.getWindowVisibleDisplayFrame(seen);
+            renderer.agvnShift.covers(1 - (float) seen.bottom / Math.max(1, drawerLayout.getRootView().getHeight()));
+            renderer.setScreenOffsetYRelativeToCursor(up);
+        });
 
         setupSidebarHudControls();
         setupSidebarGraphicsControls();
@@ -1855,7 +1889,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         boolean isModern = currentMode == 2;
 
         if (spHudStyle != null) {
-            ArrayAdapter<String> styleAdapter = createSidebarSpinnerAdapter(new String[]{"Classic", "Modern"});
+            ArrayAdapter<String> styleAdapter = createSidebarSpinnerAdapter(new String[]{getString(R.string.agvn_ui_library_hud_classic), getString(R.string.agvn_ui_library_hud_modern)});
             styleAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
             spHudStyle.setAdapter(styleAdapter);
             spHudStyle.setSelection(isModern ? 1 : 0, false);
@@ -2061,7 +2095,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         }
 
         final int[]    fpsValues = {0, 30, 60, 90, 120};
-        final String[] fpsLabels = {"Off", "30 FPS", "60 FPS", "90 FPS", "120 FPS"};
+        final String[] fpsLabels = {getString(R.string.agvn_ui_library_off), "30 FPS", "60 FPS", "90 FPS", "120 FPS"};
 
         if (spNativeFPS != null) {
             ArrayAdapter<String> a = createSidebarSpinnerAdapter(fpsLabels);
@@ -2162,7 +2196,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             });
         }
 
-        final String[] pfxLabels = {"None", "DLS", "CRT", "HDR", "Natural"};
+        final String[] pfxLabels = {getString(R.string.agvn_ui_library_off), getString(R.string.agvn_nc_look_sharp), getString(R.string.agvn_nc_look_crt),
+                getString(R.string.agvn_nc_look_vivid), getString(R.string.agvn_nc_look_natural)};
         if (spPostFXMode != null) {
             ArrayAdapter<String> a = createSidebarSpinnerAdapter(pfxLabels);
             a.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -2432,7 +2467,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
     /** AGVN: the game that loaded on while the player was away is up, and the player is still away: it stops now. */
     private void agvnPauseAway() {
-        if (!agvnAway || isFinishing() || exiting.get() || isInPictureInPictureMode()) return;
+        if (!agvnAway || isFinishing() || exiting.get()) return;
         com.winlator.cmod.agvn.AgvnGamePause.paused(true);
         ProcessHelper.pauseAllWineProcesses();
         agvnRest(true);
@@ -2798,6 +2833,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         if (xServer != null) com.winlator.cmod.agvn.AgvnInputDevices.click(event, false, xServer.isMouseDisabled());
         if (agvnMouseCursor != null) agvnMouseCursor.on(event); // AGVN: a mouse moving shows the pointer in touch play
         if (agvnMouseHold != null) agvnMouseHold.on(event); // AGVN: a mouse the game should hold comes in as a pointer
+        if (agvnWinPad != null && agvnWinPad.motion(event)) return true; // AGVN
         boolean handledByWinHandler = false;
         boolean handledByTouchpadView = false;
 
@@ -2828,6 +2864,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         com.winlator.cmod.agvn.AgvnMemoryWatch.touched();
+        if (agvnWinPad != null && agvnWinPad.key(event)) return true; // AGVN
 
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
             if (event.getKeyCode() == KeyEvent.KEYCODE_BUTTON_MODE || event.getKeyCode() == KeyEvent.KEYCODE_HOME

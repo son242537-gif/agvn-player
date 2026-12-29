@@ -443,6 +443,7 @@
                             android:inputType="text"
                             android:hint="Nhập link YouTube"
                             android:background="@android:drawable/edit_text"
+                            android:textColorHint="#616161"
                             android:textColor="@android:color/black" />
 
                         <Button

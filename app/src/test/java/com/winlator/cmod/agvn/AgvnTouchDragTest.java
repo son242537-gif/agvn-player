@@ -47,8 +47,8 @@ public class AgvnTouchDragTest {
     public void aTouchNearAFingerThatHoldsSomethingIsNoScroll() {
         AgvnTouchDrag drag = new AgvnTouchDrag();
         Object first = new Object(), second = new Object();
-        drag.landed(null);
-        drag.landed(first);
+        drag.landed(null, 1);
+        drag.landed(first, 2);
         assertFalse("both are down: they may scroll yet", drag.goesOn(first, 2));
         assertTrue("the second one lifted", drag.goesOn(first, 1));
         assertFalse("the first one lifted: its item does not jump to the second", drag.goesOn(second, 1));
@@ -58,10 +58,30 @@ public class AgvnTouchDragTest {
     public void afterAScrollThePointerStaysWhereItIs() {
         AgvnTouchDrag drag = new AgvnTouchDrag();
         Object first = new Object();
-        drag.landed(first);
+        drag.landed(first, 2);
         drag.scrolled();
         assertFalse(drag.goesOn(first, 1));
-        drag.landed(first);
+        drag.landed(first, 2);
         assertTrue("another touch near it, no scroll this time", drag.goesOn(first, 1));
+    }
+
+    /** On the phone, 29/12/2026: the tap of four fingers that opens the app's menu also clicked right in the game. */
+    @Test
+    public void theTapOfFourFingersClicksNothingAsItsLastOnesLift() {
+        AgvnTouchDrag touch = new AgvnTouchDrag();
+        Object finger = new Object();
+        touch.landed(null, 1);
+        assertTrue("one finger is a tap", touch.clicks());
+        touch.landed(finger, 2);
+        assertTrue("two are the right click", touch.clicks());
+        touch.landed(finger, 3);
+        touch.landed(finger, 4);
+        assertFalse(touch.clicks());
+        touch.landed(finger, 3); // two lifted, one is back: the hand is still there
+        assertFalse(touch.clicks());
+        touch.landed(null, 1);
+        assertTrue("the next touch starts anew", touch.clicks());
+        touch.landed(finger, 2);
+        assertTrue(touch.clicks());
     }
 }

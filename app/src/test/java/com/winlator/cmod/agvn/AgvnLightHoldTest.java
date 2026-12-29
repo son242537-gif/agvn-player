@@ -46,6 +46,25 @@ public class AgvnLightHoldTest extends AgvnLightHoldFixture {
         }
     }
 
+    /** A web game of 8 to 19 frames a second: two readings of its own find a tap; none is held longer than 250 ms. */
+    @Test
+    public void aSlowerGameGetsTwoFramesOfItsOwn() {
+        for (int fps = 8; fps < 20; fps++) assertEquals(fps + " FPS", 2000 / fps, heldAt(fps));
+        for (int fps : new int[]{1, 7}) assertEquals(250, heldAt(fps));
+        for (int fps : new int[]{-1, 0, 20, 60, 300}) assertEquals("unknown, still, or fast enough", 100, heldAt(fps));
+    }
+
+    private int heldAt(int fps) {
+        keys.fps(fps);
+        game.clear();
+        now = 0;
+        keys.change(NONE, Z, false);
+        at(5);
+        keys.change(Z, NONE, true);
+        at(1000);
+        return Integer.parseInt(game.get(1).split(" ")[0]);
+    }
+
     @Test
     public void twoQuickTapsAreTwoPresses() {
         keys.change(NONE, Z, false);

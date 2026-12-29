@@ -484,6 +484,33 @@
                     android:textColor="#FFFFFF"
                     android:textSize="15sp" />
                 <Switch
+                    android:id="@+id/SWClock"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/sidebar_card"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="@string/agvn_nc_clock"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/BTItemTouchLock"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/sidebar_card"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:text="@string/agvn_nc_lock"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
+                <Switch
                     android:id="@+id/BTItemSoftStretch"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"

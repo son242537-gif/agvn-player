@@ -20,8 +20,8 @@ import java.util.Map;
  * How busy the GPU ({@link AgvnGpuLoad}) and the game's busiest thread are, for the slow-game checks. The threads are
  * Wine's processes (the game's main thread, DXVK's, the emulator's) for a Windows game, or this process for a "Chạy
  * nhẹ" runner (Ren'Py, mkxp-z). An HTML game runs in WebView's own process, which the app cannot read: no threads.
- * Also how much those processes have read ({@link AgvnStillLoading}). {@link #busiest} and {@link #fileBytes} are pure
- * Java (JVM-testable).
+ * Also how much those processes have read ({@link AgvnStillLoading}). {@link #busiest}, {@link #mainThread(Map, Map,
+ * long, long)} and {@link #fileBytes} are pure Java (JVM-testable).
  */
 final class AgvnLoadProbe {
     enum Threads { WINE, SELF, NONE }
@@ -36,6 +36,7 @@ final class AgvnLoadProbe {
     private final Map<String, Long> lastTicks = new HashMap<>();
     private List<String> pids = Collections.emptyList();
     private long lastMs;
+    private double main = -1;
 
     AgvnLoadProbe(Threads threads) {
         this.threads = threads;
@@ -52,11 +53,18 @@ final class AgvnLoadProbe {
         pids = threads == Threads.WINE
                 ? ProcessHelper.listRunningWineProcesses() : Collections.singletonList(String.valueOf(Process.myPid()));
         Map<String, Long> ticks = threadTicks(pids);
-        double busiest = busiest(lastTicks, ticks, nowMs - lastMs, Os.sysconf(OsConstants._SC_CLK_TCK));
+        long ticksPerSecond = Os.sysconf(OsConstants._SC_CLK_TCK);
+        double busiest = busiest(lastTicks, ticks, nowMs - lastMs, ticksPerSecond);
+        main = mainThread(lastTicks, ticks, nowMs - lastMs, ticksPerSecond);
         lastTicks.clear();
         lastTicks.putAll(ticks);
         lastMs = nowMs;
         return busiest;
+    }
+
+    /** The share of one core the game's main thread used up to the last {@link #busiestThread}; -1 when unknown. */
+    double mainThread() {
+        return main;
     }
 
     /** MB the processes {@link #busiestThread} last looked at have read from files so far, or {@link #UNKNOWN}. */
@@ -83,6 +91,20 @@ final class AgvnLoadProbe {
             if (was != null) most = Math.max(most, e.getValue() - was);
         }
         return most * 1000.0 / ticksPerSecond / ms;
+    }
+
+    /**
+     * The game is the process whose threads have worked the most so far. Wine runs a program's main thread in the
+     * thread with its process's own number.
+     */
+    static double mainThread(Map<String, Long> before, Map<String, Long> after, long ms, long ticksPerSecond) {
+        Map<String, Long> worked = new HashMap<>();
+        for (Map.Entry<String, Long> e : after.entrySet())
+            worked.merge(e.getKey().substring(0, e.getKey().indexOf('/')), e.getValue(), Long::sum);
+        String game = null;
+        for (String pid : worked.keySet()) if (game == null || worked.get(pid) > worked.get(game)) game = pid;
+        Long was = before.get(game + "/" + game), now = after.get(game + "/" + game);
+        return was == null || now == null || ms <= 0 || ticksPerSecond <= 0 ? -1 : (now - was) * 1000.0 / ticksPerSecond / ms;
     }
 
     /** utime + stime of each thread of {@code pids}, by "pid/tid". */

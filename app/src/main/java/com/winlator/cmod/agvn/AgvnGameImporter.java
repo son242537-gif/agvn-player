@@ -5,6 +5,7 @@ import android.content.Context;
 import android.os.Environment;
 import android.util.Log;
 
+import com.winlator.cmod.R;
 import com.winlator.cmod.SettingsFragment;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.Shortcut;
@@ -45,10 +46,16 @@ public final class AgvnGameImporter {
         public final String gameSize;
         /** What was wrong in the folder's own profile and is not used ("env.A B"), empty when all of it was right. */
         final Collection<String> wrong;
+        /** It goes into the card of its profile's name, whatever that one starts now ({@link AgvnLibraryIndex.Existing#over}). */
+        boolean over;
+        /** The library's card of the old version, once the player said this is a new one of it ({@link AgvnNewVersion}). */
+        Shortcut newOf;
         /** The player chose "Chạy bằng Windows" as the game was added ({@link AgvnImportFilms}). */
         boolean onWindows;
         /** A new Ren'Py 6 or 7 game that goes to "Chạy nhẹ" by itself ({@link AgvnRenpy7Default}). */
         boolean onRenpy7;
+        /** As its preview found it: it goes to Windows, and the player is asked which way because of its movies ({@link AgvnImportFilms}). */
+        boolean toWindows, askFilms;
 
         Candidate(File gameDir, AgvnProfile profile, String exe, GameExeResolver.Engine engine, String variant,
                   Collection<String> wrong) {
@@ -124,11 +131,16 @@ public final class AgvnGameImporter {
         return load(gameDir, catalog, null);
     }
 
+    public static Candidate load(File gameDir, AgvnProfileCatalog catalog, String variant) throws AgvnProfileException {
+        return load(gameDir, catalog, variant, null);
+    }
+
     /**
      * The folder's own agvn-profile.json, else a matching bundled profile, else auto settings. {@code variant}: the exe
      * to start instead (one game of several, or picked by hand); its name gets the exe's ("Collection - game2").
+     * {@code chosen}: what the player has the folder's own game start with; null, or one that is gone: the app's choice.
      */
-    public static Candidate load(File gameDir, AgvnProfileCatalog catalog, String variant) throws AgvnProfileException {
+    static Candidate load(File gameDir, AgvnProfileCatalog catalog, String variant, String chosen) throws AgvnProfileException {
         Map<String, String> wrong = new LinkedHashMap<>();
         AgvnProfile profile = profileFor(gameDir, catalog, wrong);
         if (profile == null) profile = AgvnProfile.defaultFor(AgvnGameTitle.folderName(gameDir));
@@ -136,15 +148,23 @@ public final class AgvnGameImporter {
         if (variant != null) {
             profile.exe = variant;
             profile.picked = true;
-            profile.name = AgvnGameTitle.ofExe(gameDir, profile.name, variant);
+            String name = AgvnGameTitle.ofExe(gameDir, profile.name, variant);
+            profile.name = name.length() > 80 ? name.substring(0, 80).trim() : name; // the longest the rules take: it was refused
+        } else if (chosen != null && new File(gameDir, chosen).isFile()) {
+            profile.exe = profile.chosen = chosen;
         }
+        String asked = variant != null ? variant : profile.chosen;
         try {
             String exe = AgvnProfileValidator.validate(profile, gameDir);
-            return new Candidate(gameDir, profile, exe, GameExeResolver.detectEngine(gameDir), variant, wrong.keySet());
+            GameExeResolver.Engine engine = AgvnFileGame.engine(exe, AgvnNovelEngine.of(gameDir));
+            if (AgvnFileGame.is(exe) && AgvnFileGame.light(gameDir, new File(gameDir, exe)) == null)
+                throw new AgvnProfileException("\"Chạy nhẹ\" không mở được: " + exe, R.string.agvn_nc_add_file_unread, exe);
+            profile.beside = asked != null && AgvnExeChoice.beside(gameDir, engine, asked);
+            return new Candidate(gameDir, profile, exe, engine, variant, wrong.keySet());
         } catch (AgvnProfileException e) {
             // no exe to start: the one the profile names, not copied yet, was left out of it as wrong
             if (wrong.isEmpty()) throw e;
-            throw new AgvnProfileException(e.getMessage() + "\n\n" + String.join("\n", wrong.values()));
+            throw new AgvnProfileException(e.getMessage() + "\n\n" + String.join("\n", wrong.values()), e.words, e.name);
         }
     }
 
@@ -166,7 +186,7 @@ public final class AgvnGameImporter {
         File desktopDir = container.getDesktopDir();
         desktopDir.mkdirs();
         File exeFile = new File(c.gameDir, c.exe);
-        String name = freeName(container, desktopDir, c.profile.name.trim(), c.gameDir, exeFile);
+        String name = c.over ? c.profile.name : freeName(container, desktopDir, c.profile.name.trim(), c.gameDir, exeFile);
         c.profile.name = name;
         // by the entry's name, one per entry: by the folder's name, two games unpacked into folders both called
         // "Windows" shared one copy, and one ran with the other's env and args (AgvnProfileEnv)
@@ -175,18 +195,19 @@ public final class AgvnGameImporter {
         Map<String, String> old = AgvnReimport.extras(desktopFile);
         AgvnProfile was = AgvnReimport.profile(old.get(EXTRA_PROFILE_PATH));
         Map<String, String> gave = was != null ? AgvnReimport.given(old, was, DeviceTierManager.getRules(ctx)) : Collections.emptyMap();
+        Map<String, String> former = old;
         if (old.isEmpty()) old = AgvnSavedConfig.load(AgvnSavedConfig.root(), c.gameDir, c.exe); // "Lưu hồ sơ game"
         AgvnGameIds.added(ctx, c.gameDir, c.engine); // a second folder of one name: its saves apart from the first's
         File profileDir = new File(getProfilesRoot(), name);
         profileDir.mkdirs();
         File profileCopy = new File(profileDir, AgvnProfile.FILE_NAME);
-        if (!FileUtils.writeString(profileCopy, c.profile.toJson()))
-            throw new IOException("cannot write profile to " + profileCopy);
+        if (!put(profileCopy, c.profile.toJson())) throw new IOException("cannot write profile to " + profileCopy);
 
-        Map<String, String> kept = keptExtras(container, desktopFile);
+        Map<String, String> kept = keptExtras(container, desktopFile, c.profile.chosen);
         if (c.onWindows) kept.put(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_WINE);
         if (c.onRenpy7 && !desktopFile.isFile()) kept.put(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_RENPY);
         if (AgvnEasyRpgGame.addedNow(desktopFile, c.gameDir)) kept.put(AgvnEasyRpgGame.EXTRA_OWN_BATTLES, "1");
+        String before = desktopFile.isFile() ? AgvnLibraryFile.read(desktopFile) : null;
         String entry = "[Desktop Entry]\nName=" + name + "\nExec=env WINEPREFIX=\"" + wineHome(ctx, container) + "/.wine\" wine \""
                 + exeFile.getAbsolutePath() + "\"\nType=Application\nIcon=" + name + "\n";
         if (!AgvnLibraryFile.write(desktopFile, entry)) throw new IOException("cannot write " + desktopFile);
@@ -195,18 +216,39 @@ public final class AgvnGameImporter {
         Shortcut shortcut = new Shortcut(container, desktopFile);
         LaunchPresetResolver.Effective eff = LaunchPresetResolver.resolve(c.profile, tier, DeviceTierManager.getRules(ctx).preset(tier));
         for (Map.Entry<String, String> e : kept.entrySet()) shortcut.putExtra(e.getKey(), e.getValue());
-        applyProfile(shortcut, c, profileCopy, eff);
+        applyProfile(shortcut, c, profileCopy, eff, former);
         AgvnProfileControls.apply(ctx, shortcut, c.gameDir, c.profile); // the game's own .icp, when it names one
         shortcut.putExtra(EXTRA_TIER, tier.name());
         AgvnReimport.keep(shortcut, old, gave); // the player's settings, over the profile's and the tier's
         if (old.isEmpty()) shortcut.putExtra(AgvnKeyCard.EXTRA, AgvnKeyCard.NEW); // its first play says what to press
         if (old.isEmpty()) shortcut.putExtra(EXTRA_TIER_RULES, String.valueOf(DeviceTierManager.getRules(ctx).newest()));
         shortcut.saveData();
+        if (AgvnReimport.extras(desktopFile).isEmpty()) { // room for the program's name, none for the settings after it
+            if (before != null) AgvnLibraryFile.write(desktopFile, before);
+            else desktopFile.delete();
+            throw new IOException("cannot write the settings of " + desktopFile);
+        }
         AgvnLibrarySort.added(shortcut, old); // its id, and the day it came to the library
         PreLaunchCheck.applyUeConfig(ctx, shortcut);
         AgvnGameIcons.write(container, c.gameDir, c.engine, exeFile, name);
         AgvnNoMedia.mark(ctx, c.gameDir); // its pictures stay out of the phone's Gallery
+        AgvnGameMark.note(ctx, shortcut); // to know it by, once its folder is moved
         return desktopFile;
+    }
+
+    /** Writes {@code file} beside its place first: with no room left, the one a game in the library has was emptied. */
+    static boolean put(File file, String text) {
+        File part = new File(file.getPath() + AgvnSaveCopy.PART);
+        try {
+            if (FileUtils.writeString(part, text)) {
+                AgvnSaveCopy.replace(part, file);
+                return true;
+            }
+        } catch (IOException e) {
+            Log.w("AGVN", "not written: " + file, e);
+        }
+        part.delete();
+        return false;
     }
 
     /**
@@ -236,14 +278,19 @@ public final class AgvnGameImporter {
      * folder (made by the file manager before it added games as "Thêm game" does, or by an installer) is this game's when
      * its exe is in the folder: any such entry was taken for it, and another game of the same name was written over it.
      * A .bat or .msi picked by hand has an entry of its own beside that of the folder's game. {@code entryExe} null: a card
-     * that lost its program has only its folder, which {@link AgvnPickProgram} gives it before it is written anew.
+     * that lost its program has only its folder. One folder has several paths (/sdcard, /storage/emulated/0): told apart by
+     * them, "Cập nhật", which {@link AgvnLibraryIndex} offers for either, made a "name (2)".
      */
     static boolean sameGame(String entryDir, File entryExe, File gameDir, File exe) {
-        if (entryExe == null) return entryDir != null && !entryDir.isEmpty() && new File(entryDir).equals(gameDir.getAbsoluteFile());
-        if (entryExe.equals(exe.getAbsoluteFile())) return true;
+        boolean noDir = entryDir == null || entryDir.isEmpty();
+        if (entryExe == null) return !noDir && samePlace(new File(entryDir), gameDir);
+        if (samePlace(entryExe, exe)) return true;
         if (!GameExeResolver.isExe(entryExe.getName()) || !GameExeResolver.isExe(exe.getName())) return false;
-        if (entryDir == null || entryDir.isEmpty()) return AgvnProfileValidator.isInside(entryExe, gameDir);
-        return new File(entryDir).equals(gameDir.getAbsoluteFile());
+        return noDir ? AgvnProfileValidator.isInside(entryExe, gameDir) : samePlace(new File(entryDir), gameDir);
+    }
+
+    private static boolean samePlace(File a, File b) {
+        return AgvnGameScanner.canonical(a).equals(AgvnGameScanner.canonical(b));
     }
 
     /**
@@ -255,7 +302,8 @@ public final class AgvnGameImporter {
             AgvnHtmlGame.EXTRA_RUNNER, AgvnEasyRpgRtp.EXTRA_DECLINED, AgvnKeyCard.EXTRA,
             AgvnEasyRpgGame.EXTRA_OWN_BATTLES};
 
-    private static Map<String, String> keptExtras(Container container, File desktopFile) {
+    /** {@code chosen}: the exe the entry starts now by the player's choice, or null ({@link AgvnExeChoice#EXTRA_CHOSEN}). */
+    private static Map<String, String> keptExtras(Container container, File desktopFile, String chosen) {
         Map<String, String> kept = new java.util.HashMap<>();
         if (!desktopFile.isFile()) return kept;
         Shortcut old = new Shortcut(container, desktopFile);
@@ -263,10 +311,14 @@ public final class AgvnGameImporter {
             String value = old.getExtra(key);
             if (!value.isEmpty()) kept.put(key, value);
         }
+        // how it ran was for the exe it had: back on the app's own choice, a game goes back to "Chạy nhẹ" too
+        if (!AgvnExeChoice.same(old.getExtra(AgvnExeChoice.EXTRA_CHOSEN), chosen)) kept.remove(AgvnHtmlGame.EXTRA_RUNNER);
         return kept;
     }
 
-    static void applyProfile(Shortcut shortcut, Candidate c, File profileCopy, LaunchPresetResolver.Effective eff) {
+    /** {@code former}: the extras of the card written over, empty for a new game. */
+    static void applyProfile(Shortcut shortcut, Candidate c, File profileCopy, LaunchPresetResolver.Effective eff, Map<String, String> former) {
+        boolean known = !former.isEmpty();
         AgvnProfile p = c.profile;
         String args = AgvnProfileArgs.given(p);
         shortcut.putExtra("execArgs", args);
@@ -278,7 +330,7 @@ public final class AgvnGameImporter {
         String given = AgvnProfileEnv.given(p); // what a later edit of the profile replaces (AgvnProfileEnv)
         shortcut.putExtra(AgvnProfileEnv.EXTRA, given.isEmpty() ? null : given);
         AgvnQuality.setStartFps(shortcut, AgvnFrameLock.fps(c.engine.name(), eff.fps));
-        AgvnLayouts.applyImport(shortcut, AgvnLayouts.kindFor(p, c.engine));
+        AgvnLayouts.applyImport(shortcut, AgvnLayouts.kindFor(p, AgvnReimport.keysOf(known ? former.getOrDefault(EXTRA_ENGINE, "") : null, c.engine)));
         AgvnProfileSettings.apply(shortcut, p); // the profile's "settings", over the app's own choices
         String screen = AgvnGameFrame.screen(c.engine.name(), eff.resolution, c.gameSize); // its whole window shows
         if (screen != null) shortcut.putExtra("screenSize", screen);
@@ -286,10 +338,14 @@ public final class AgvnGameImporter {
         shortcut.putExtra("simTouchScreen", p.isSimulatedTouchscreen() ? "1" : "0");
         shortcut.putExtra(EXTRA_PROFILE_PATH, profileCopy.getAbsolutePath());
         shortcut.putExtra(EXTRA_GAME_DIR, c.gameDir.getAbsolutePath());
+        shortcut.putExtra(AgvnExeChoice.EXTRA_BESIDE, p.beside && c.variant != null ? "1" : null);
+        shortcut.putExtra(AgvnExeChoice.EXTRA_CHOSEN, p.chosen);
         boolean unreal = c.engine == GameExeResolver.Engine.UNREAL;
         shortcut.putExtra(EXTRA_TEXTURE_POOL, String.valueOf(unreal ? eff.texturePool : 0));
         shortcut.putExtra(EXTRA_ENGINE, c.engine.name());
-        shortcut.putExtra("lc_all", AgvnLocale.forGame(p, c.engine, c.gameDir.getName(), c.exe));
+        String language = AgvnExeLanguage.of(new File(c.gameDir, c.exe));
+        shortcut.putExtra(AgvnExeLanguage.EXTRA, language.isEmpty() ? null : language);
+        shortcut.putExtra("lc_all", AgvnReimport.locale(known ? former.getOrDefault("lc_all", "") : null, p, c.engine, c.gameDir.getName(), c.exe, language));
         shortcut.putExtra(AgvnProfileLocale.EXTRA, AgvnProfileLocale.record(p.locale)); // followed when edited later
         String now = shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER);
         File exe = new File(c.gameDir, c.exe);

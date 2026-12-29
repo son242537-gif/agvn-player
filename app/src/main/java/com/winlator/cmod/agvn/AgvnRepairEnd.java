@@ -41,9 +41,9 @@ final class AgvnRepairEnd {
         return ev.crashed || ev.endedByGame && (problem || !cleanExit(ev));
     }
 
-    /** The game drew its window and ended with an exit code agvn-winhandler.exe told, not a crash's (AgvnGameEnd). */
+    /** The game showed itself and ended with an exit code agvn-winhandler.exe told, not a crash's (AgvnGameEnd). */
     static boolean cleanExit(AgvnEvidence ev) {
-        return ev.started && ev.exitKnown && !ev.exitCrash;
+        return (ev.started || ev.bigWindowSeen || ev.leftSmallWindow()) && ev.exitKnown && !ev.exitCrash;
     }
 
     /** True when a fix is on trial, it was put on before this start, and the game ran with it ({@code ran}). */
@@ -66,7 +66,9 @@ final class AgvnRepairEnd {
      */
     static boolean afterGame(Context ctx, Shortcut s, AgvnEvidence ev, Map<String, String> ran) {
         Properties state = AgvnGoodConfig.load(ctx, s);
+        if (AgvnAutoRules.on(state)) return false; // the app's own: AgvnAutoFix.ended
         if (!ranWithTrial(s, state, ran) || !endedTooSoon(ev, AgvnDoctor.catalog(ctx).find(ev) != null)) return false;
+        AgvnFixMemory.trial(ctx, state, false);
         String label = putBack(s, state);
         AgvnFailedFix.ended(state, ran, true, AgvnUpdater.installedCode(ctx));
         AgvnGoodConfig.save(ctx, s, state);
@@ -85,6 +87,7 @@ final class AgvnRepairEnd {
      */
     static void beforeMove(Context ctx, Shortcut s, Properties state, Map<String, String> ran) {
         if (!ranWithTrial(s, state, ran)) return;
+        AgvnFixMemory.trial(ctx, state, false);
         String label = putBack(s, state);
         AgvnGoodConfig.save(ctx, s, state);
         AgvnSessionLog.event("Tự sửa lỗi: màn hình vẫn đen khi đang thử " + label

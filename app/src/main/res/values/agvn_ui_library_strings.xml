@@ -49,7 +49,7 @@
     <string name="agvn_ui_library_remove">Xóa</string>
     <string name="agvn_ui_library_picked">Đã chọn</string>
     <string name="agvn_ui_library_not_picked">Chưa chọn</string>
-    <string name="agvn_ui_library_remove_many_question">Xóa %1$d game đã chọn khỏi thư viện?\nTệp game và save vẫn còn trong máy. Chỉ mất cài đặt bạn đã chỉnh cho các game này.</string>
+    <string name="agvn_ui_library_remove_many_question">Xóa %1$d game đã chọn khỏi thư viện?\nTệp game và save vẫn còn trong máy. Chỉ mất cài đặt bạn đã chỉnh cho các game này.\nMuốn xóa cả tệp game: Cài đặt → Dung lượng.</string>
     <string name="agvn_ui_library_removed_many">Đã xóa %1$d game khỏi thư viện.</string>
     <string name="agvn_ui_library_shortcut_removed">Đã xóa game khỏi thư viện.</string>
     <string name="agvn_ui_library_pick_environment">Chọn môi trường chạy</string>
@@ -71,7 +71,6 @@
     <string name="agvn_ui_library_cover_remove">Xóa ảnh bìa tùy chỉnh</string>
     <string name="agvn_ui_library_cover_upload">Tải ảnh bìa mới</string>
     <string name="agvn_ui_library_play_count">Số lần chơi: %1$d</string>
-    <string name="agvn_ui_library_playtime">Thời gian chơi: %1$s</string>
     <string name="agvn_ui_library_not_set">Chưa đặt</string>
     <string name="agvn_ui_library_cover_not_found">Không tìm thấy ảnh bìa phù hợp cho %1$s. Chạm vào ảnh để tải ảnh bìa tùy chỉnh hoặc đổi tên lối tắt để SteamGrid nhận ra.</string>
     <string name="agvn_ui_library_display_style">Chọn kiểu hiển thị</string>

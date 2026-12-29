@@ -84,6 +84,12 @@ public class AgvnImportFileTest {
         assertEquals("My Game", picked(new File(tmp.getRoot(), "My Game/bin/Game.exe")).profile.name);
         assertEquals("My Game", AgvnGameImporter.load(new File(tmp.getRoot(), "My Game/bin")).profile.name);
         assertEquals("release", AgvnGameTitle.folderName(new File(tmp.getRoot(), "Games/release")));
+        // the folder most archives have in them: five games in the library were all called "Game"
+        assertEquals("Ten Game v1.2", AgvnGameImporter.load(game("AGVN/TEN-GAME-V1.2/game", "Game.exe", "x.dll")).profile.name);
+        assertEquals("a Ren'Py game's own game/ is no game", "Rpy", AgvnGameImporter.load(
+                game("AGVN/Rpy/game", "Rpy.exe", "renpy/x", "game/script.rpy")).profile.name);
+        assertEquals("nothing above it says more", "Game", AgvnGameImporter.load(game("AGVN/game", "Game.exe", "x.dll")).profile.name);
+        assertEquals("Game", picked(new File(game("Download/game", "Game.exe", "x.dll"), "Game.exe")).profile.name);
         game("Old Unreal/Binaries/Win32", "OldGame.exe", "x.dll"); // Unreal 3, or a build without its -Shipping.exe
         assertEquals("Old Unreal", picked(new File(tmp.getRoot(), "Old Unreal/Binaries/Win32/OldGame.exe")).profile.name);
     }
@@ -133,9 +139,55 @@ public class AgvnImportFileTest {
         assertTrue(AgvnGameImporter.sameGame(dir.getAbsolutePath(), null, dir, exe));
         assertFalse("another folder's card", AgvnGameImporter.sameGame(other.getAbsolutePath(), null, dir, exe));
         assertFalse("it says nothing at all", AgvnGameImporter.sameGame("", null, dir, exe));
-        String code = new String(java.nio.file.Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/AgvnGameImporter.java")
-                .toPath()), java.nio.charset.StandardCharsets.UTF_8);
-        assertTrue("the card in the library is asked the same", code.contains("program ? AgvnGameVersions.exeOf(entry) : null, gameDir, exe)"));
+        assertTrue("the card in the library is asked the same",
+                read("AgvnGameImporter").contains("program ? AgvnGameVersions.exeOf(entry) : null, gameDir, exe)"));
+    }
+
+    private static String read(String name) throws IOException {
+        return new String(java.nio.file.Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/" + name + ".java").toPath()),
+                java.nio.charset.StandardCharsets.UTF_8);
+    }
+
+    /** The library finds a card by its folder on either path of it, so "Cập nhật" must write that very card. */
+    @Test
+    public void oneFolderHasMoreThanOnePath() throws Exception {
+        File dir = game("Thu", "Thu.exe", "other.exe"), exe = new File(dir, "Thu.exe");
+        String link = new File(dir, "../Thu").getPath();
+        AgvnLibraryIndex library = new AgvnLibraryIndex(java.util.Collections.emptyList());
+        library.add(link, new File(link, "Thu.exe").getPath(), new AgvnLibraryIndex.Existing(null, "Thu", "", ""));
+        assertEquals("Thu", library.find(dir).name);
+        assertTrue(AgvnGameImporter.sameGame(link, new File(link, "Thu.exe"), dir, exe));
+        assertTrue("its other exe", AgvnGameImporter.sameGame(link, new File(link, "other.exe"), dir, exe));
+        assertTrue("no program left", AgvnGameImporter.sameGame(link, null, dir, exe));
+        assertTrue("made by hand", AgvnGameImporter.sameGame("", new File(link, "Thu.exe"), dir, exe));
+    }
+
+    /**
+     * "Chọn lại tệp chạy" wrote the folder picked into the card before its preview was answered. After "Hủy" that folder's
+     * game counted as added, and "Thêm game" on it wrote it over this card.
+     */
+    @Test
+    public void aCardIsNotTiedToAFolderBeforeThePlayerAgrees() throws Exception {
+        assertFalse(read("AgvnPickProgram").contains("saveData"));
+        assertTrue(read("AgvnPickProgram").contains("own.over = true;"));
+        assertTrue(read("AgvnImportDialog").contains("candidate.over = existing.over;"));
+        assertTrue("the card is written over by its name", read("AgvnGameImporter").contains("String name = c.over ? c.profile.name : freeName("));
+    }
+
+    /** On a full phone "Nhập" ended in "Profile game không hợp lệ", with "cannot write /data/user/0/…desktop" (29/12/2026). */
+    @Test
+    public void aFullPhoneIsSaidInPlainWordsAndTheGameStaysAsItWas() throws Exception {
+        File copy = new File(tmp.newFolder("profiles"), "agvn-profile.json");
+        assertTrue(AgvnGameImporter.put(copy, "{\"name\":\"old\"}"));
+        assertTrue(new File(copy.getPath() + AgvnSaveCopy.PART, "x").mkdirs()); // nothing can be written beside it
+        assertFalse(AgvnGameImporter.put(copy, "{\"name\":\"new\"}"));
+        assertEquals("it was emptied", "{\"name\":\"old\"}", com.winlator.cmod.core.FileUtils.readString(copy));
+        String dialog = read("AgvnImportDialog"), importer = read("AgvnGameImporter");
+        assertEquals("only a profile that really is wrong is called so", 2, dialog.split("agvn_import_error_title", -1).length);
+        assertFalse("what could not be written is for the log", dialog.contains("failure.getMessage()"));
+        int saved = importer.indexOf("shortcut.saveData();"), none = importer.indexOf("AgvnReimport.extras(desktopFile).isEmpty()", saved);
+        assertTrue("a card without its settings is not \"added\"", saved > 0 && none > saved
+                && none < importer.indexOf("AgvnLibrarySort.added(shortcut, old);"));
     }
 
     /** 0.1.147 added an Unreal game picked by hand by its exe's folder, as "Win64"; "Cập nhật" then made a "Win64 (2)". */

@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -26,7 +27,10 @@ final class AgvnLightPainter {
     private final Path arrow = new Path();
     private final RectF rect = new RectF();
 
-    AgvnLightPainter() {
+    private final Context context;
+
+    AgvnLightPainter(Context context) {
+        this.context = context;
         line.setStyle(Paint.Style.STROKE);
         text.setTextAlign(Paint.Align.CENTER);
         text.setFakeBoldText(true);
@@ -53,7 +57,7 @@ final class AgvnLightPainter {
                 canvas.drawRoundRect(rect, hh * 0.9f, hh * 0.9f, line);
             }
             if (e.pad) arrows(canvas, e, cx, cy, hw, down);
-            else label(canvas, e.text, cx, cy, hw * 1.6f, unit * 2.1f * e.scale);
+            else label(canvas, AgvnKeyLabels.shown(context, e.text), cx, cy, hw * 1.6f, unit * 2.1f * e.scale);
         }
     }
 

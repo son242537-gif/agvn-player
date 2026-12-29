@@ -1,6 +1,10 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
+import com.winlator.cmod.core.FileUtils;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -37,6 +41,24 @@ public final class AgvnKeySetFiles {
         long edited = file(dir, id).lastModified();
         if (AgvnKeySets.save(dir, AgvnKeySets.json(dir, id), AgvnControlsFork.uniqueName(name, taken), id) != id) return false;
         file(dir, id).setLastModified(edited);
+        return true;
+    }
+
+    /**
+     * Writes a set as "Điều khiển" saves it. When only its name or its gamepads changed, not the keys on the screen, the
+     * file keeps its time, for the reason above.
+     */
+    public static boolean write(File file, String json) {
+        long edited = file.lastModified();
+        boolean same = false;
+        try {
+            JsonElement keys = JsonParser.parseString(json).getAsJsonObject().get("elements");
+            same = keys != null && keys.equals(JsonParser.parseString(FileUtils.readString(file)).getAsJsonObject().get("elements"));
+        } catch (RuntimeException e) {
+            // a new set, or a file that was none
+        }
+        if (!FileUtils.writeString(file, json)) return false;
+        if (same && edited > 0) file.setLastModified(edited);
         return true;
     }
 

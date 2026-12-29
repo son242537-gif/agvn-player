@@ -844,13 +844,16 @@ public class BigPictureActivity extends AppCompatActivity {
             recyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
             recyclerView.setAdapter(adapter);
 
-            loadShortcutData(shortcuts.get(0));
+            int place = com.winlator.cmod.agvn.AgvnBigPicture.place(this, shortcuts); // AGVN: the game chosen last
+            loadShortcutData(shortcuts.get(place));
+            com.winlator.cmod.agvn.AgvnBigPicture.show(recyclerView, place);
         }
     }
 
 
     public void loadShortcutData(Shortcut shortcut) {
         currentShortcut = shortcut;
+        com.winlator.cmod.agvn.AgvnBigPicture.chosen(this, shortcut); // AGVN
 
         Log.d("BigPictureActivity", "Loaded cover art path: " + shortcut.getCustomCoverArtPath());
 
@@ -862,7 +865,7 @@ public class BigPictureActivity extends AppCompatActivity {
         String graphicsDriver = shortcut.getExtra("graphicsDriver");
         
         setTextOrPlaceholder(graphicsDriverView, graphicsDriver, container.getGraphicsDriver());
-        setTextOrPlaceholder(graphicsDriverVersionView, shortcut.getExtra("graphicsDroverConfig"), container.getGraphicsDriverConfig());
+        setTextOrPlaceholder(graphicsDriverVersionView, com.winlator.cmod.agvn.AgvnBigPicture.driverVersion(shortcut), ""); // AGVN: not all its settings
         setTextOrPlaceholder(dxWrapperView, shortcut.getExtra("dxwrapper"), container.getDXWrapper());
         setTextOrPlaceholder(dxWrapperConfigView, shortcut.getExtra("dxwrapperConfig"), container.getDXWrapperConfig());
         setTextOrPlaceholder(audioDriverView, shortcut.getExtra("audioDriver"), container.getAudioDriver());
@@ -901,7 +904,7 @@ public class BigPictureActivity extends AppCompatActivity {
         com.winlator.cmod.agvn.AgvnPlayTime.read(this, shown, played -> {
             if (currentShortcut != shown) return;
             playCountView.setText(getString(R.string.agvn_ui_library_play_count, played.starts));
-            playtimeView.setText(getString(R.string.agvn_ui_library_playtime, formatPlaytime(played.time)));
+            playtimeView.setText(com.winlator.cmod.agvn.AgvnBigPicture.played(this, played.time));
         });
     }
 
@@ -1143,8 +1146,7 @@ public class BigPictureActivity extends AppCompatActivity {
         } else if (requestCode == REQUEST_CODE_UPLOAD_CUSTOM_COVER && data.getData() != null) {
             Uri selectedImageUri = data.getData();
             try {
-                InputStream inputStream = getContentResolver().openInputStream(selectedImageUri);
-                Bitmap customCoverArt = BitmapFactory.decodeStream(inputStream);
+                Bitmap customCoverArt = com.winlator.cmod.agvn.AgvnCoverPick.read(getContentResolver(), selectedImageUri); // AGVN: at a cover's size
 
                 if (currentShortcut != null) {
                     currentShortcut.saveCustomCoverArt(customCoverArt);  // Save custom cover art
@@ -1254,15 +1256,6 @@ public class BigPictureActivity extends AppCompatActivity {
 
 
 
-
-    private String formatPlaytime(long playtimeInMillis) {
-        long seconds = (playtimeInMillis / 1000) % 60;
-        long minutes = (playtimeInMillis / (1000 * 60)) % 60;
-        long hours = (playtimeInMillis / (1000 * 60 * 60)) % 24;
-        long days = (playtimeInMillis / (1000 * 60 * 60 * 24));
-
-        return String.format("%dd %02dh %02dm %02ds", days, hours, minutes, seconds);
-    }
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {

@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -61,16 +62,18 @@ public final class AgvnGameScanner {
          * may itself be the game ({@link Root#includeSelf}), nor a folder above a game.
          */
         public final List<File> unsure = new ArrayList<>();
+        /** Folders that hold no game but an installer of one ({@link AgvnInstaller#in}), each with it. */
+        final Map<File, File> installers = new LinkedHashMap<>();
     }
 
     public static boolean isGameDir(File dir) {
         if (AgvnWebPack.folder(dir) != null) return true; // the pages in it are no second game
         if (new File(dir, AgvnProfile.FILE_NAME).isFile()) return true;
-        GameExeResolver.Engine engine = GameExeResolver.detectEngine(dir);
+        GameExeResolver.Engine engine = AgvnNovelEngine.of(dir);
         // copies made for phones often have no .exe; "Chạy nhẹ" runs them anyway
         if (GameExeResolver.resolveExe(dir, engine) == null) return AgvnLightGame.canRun(dir, engine);
         // unknown engine: a lone installer in Download is not a game; real games ship DLLs next to the exe
-        return engine != GameExeResolver.Engine.UNKNOWN || hasDll(dir);
+        return engine != GameExeResolver.Engine.UNKNOWN || hasDll(dir) && AgvnInstaller.in(dir) == null;
     }
 
     private static boolean hasDll(File dir) {
@@ -110,6 +113,7 @@ public final class AgvnGameScanner {
         for (File game : w.found.games) {
             String inside = canonical(game) + File.separator;
             w.found.unsure.removeIf(dir -> inside.startsWith(canonical(dir) + File.separator));
+            w.found.installers.keySet().removeIf(dir -> inside.startsWith(canonical(dir) + File.separator));
         }
         return w.found;
     }
@@ -136,7 +140,9 @@ public final class AgvnGameScanner {
                 w.budget.put(key, Integer.MAX_VALUE);
                 return;
             }
-            if (!w.roots.contains(key) && unsure(dir)) w.found.unsure.add(dir); // and folders below it are searched
+            File installer = w.roots.contains(key) ? null : AgvnInstaller.in(dir);
+            if (installer != null) w.found.installers.put(dir, installer);
+            else if (!w.roots.contains(key) && unsure(dir)) w.found.unsure.add(dir); // and folders below it are searched
         }
         if (depthLeft <= 0) {
             // a download unpacked into a folder of its own name: the wrapper costs no depth (a few in a row at most)

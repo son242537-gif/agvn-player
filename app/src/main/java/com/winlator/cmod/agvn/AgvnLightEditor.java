@@ -10,7 +10,7 @@ import com.winlator.cmod.core.AppUtils;
  * Edits the keys of a "Chạy nhẹ" game on its screen, with the toolbar of the Windows games' editor
  * ({@link AgvnControlsEditor}): a drag moves a key; [+ Nút] adds a key picked on a drawn keyboard, [+ Mũi tên] an
  * arrow pad; [Phím…] gives the selected key another key, "Giữ" or another text (arrows or W A S D for a pad); [－] [＋]
- * resize it and [Xóa] deletes it; [Mặc định] brings back AGVN's keys of this game type. [Xong] (or Back) keeps the keys
+ * resize it and [Xóa] deletes it; [Hoàn tác] takes back the last change; [Mặc định] brings back AGVN's keys of this game type. [Xong] (or Back) keeps the keys
  * as this game's own key set, as a Windows game keeps its own. Only keys the runner's game gets are offered
  * ({@link AgvnLightActions#sendable}). All calls on the UI thread.
  */
@@ -18,6 +18,9 @@ final class AgvnLightEditor {
     private final AgvnLightTools tools;
     private AgvnEditToolbar toolbar;
     private boolean active;
+    private final AgvnEditUndo undo = new AgvnEditUndo();
+    /** The keys being edited are those of the upright screen ({@link AgvnUpright}). */
+    private boolean upright;
 
     AgvnLightEditor(AgvnLightTools tools) {
         this.tools = tools;
@@ -34,8 +37,26 @@ final class AgvnLightEditor {
         tools.keys.setVisibility(View.VISIBLE);
         tools.keys.setAlpha(1f);
         tools.keys.setEditing(true);
+        begin();
+        tools.keys.edited = () -> undo.changed(tools.layout.toJson());
         toolbar().setVisible(true);
         AppUtils.showToast(tools.activity, R.string.agvn_edit_hint);
+    }
+
+    private void begin() {
+        upright = tools.isUpright();
+        undo.start(tools.layout.toJson());
+    }
+
+    private void undo() {
+        if (upright != tools.isUpright()) begin(); // the phone was turned: other keys, whose steps are not these
+        String before = undo.back();
+        if (before == null) {
+            AppUtils.showToast(tools.activity, R.string.agvn_nc_edit_undo_none);
+            return;
+        }
+        tools.layout.load(before);
+        tools.keys.restored(!undo.atStart());
     }
 
     /** "Xong": a changed key set becomes this game's own. */
@@ -113,6 +134,7 @@ final class AgvnLightEditor {
     private AgvnEditToolbar toolbar() {
         if (toolbar != null) return toolbar;
         toolbar = new AgvnEditToolbar(tools.activity, R.string.agvn_edit_done, v -> finish())
+                .tool(R.string.agvn_nc_edit_undo, 0, v -> undo())
                 .tool(R.string.agvn_edit_add_button, 0, v -> addKey())
                 .tool(R.string.agvn_edit_add_dpad, 0, v -> add(AgvnLightLayout.Element.pad(AgvnLightKeyPicker.ARROWS)))
                 .tool(R.string.agvn_edit_keys, 0, v -> rekey())

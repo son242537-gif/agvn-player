@@ -84,6 +84,7 @@ public final class AgvnHtmlGame {
         Intent from = activity.getIntent();
         String path = from != null ? from.getStringExtra("shortcut_path") : null;
         if (path == null || path.isEmpty()) return false;
+        if (AgvnSmallWindow.busy(activity)) return true;
         Map<String, String> extras = readExtras(new File(path));
         AgvnLightRecheck.atStart(activity, from, extras); // a Ren'Py 8 or RPG Maker game that suits Chạy nhẹ only now
         AgvnFullscreen.forLight(activity, from, extras); // each runner's intent copies it from "from"
@@ -125,6 +126,7 @@ public final class AgvnHtmlGame {
         Intent intent = new Intent(activity, XServerDisplayActivity.class);
         if (from.getExtras() != null) intent.putExtras(from.getExtras());
         intent.removeExtra(ownExtra);
+        intent.removeExtra(AgvnStartCheckActivity.EXTRA_DONE); // what Windows needs (files, RAM) was not looked at
         return intent;
     }
 
@@ -134,10 +136,13 @@ public final class AgvnHtmlGame {
         return path == null || exeExists(new File(path));
     }
 
-    /** True when the exe in the .desktop file's Exec line exists, or when the line cannot be read (nothing to hide then). */
+    /**
+     * True when the exe in the .desktop file's Exec line exists, or when the line cannot be read (nothing to hide then).
+     * A page or a pack that is a game by itself is no exe.
+     */
     static boolean exeExists(File desktopFile) {
         File exe = exeIn(desktopFile);
-        return exe == null || exe.isFile();
+        return exe == null || exe.isFile() && !AgvnFileGame.is(exe.getName());
     }
 
     /** The exe in the .desktop file's Exec line (its last quoted path), or null when there is none to read. */

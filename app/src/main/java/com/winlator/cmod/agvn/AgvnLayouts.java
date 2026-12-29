@@ -41,6 +41,7 @@ public final class AgvnLayouts {
 
     public static String kindFor(GameExeResolver.Engine engine) {
         if (engine == null) return PC;
+        if (AgvnNovelEngine.is(engine)) return VN;
         switch (engine) {
             case RENPY: case KIRIKIRI: case TYRANO: case SIGLUS: case NSCRIPTER:
                 return VN;

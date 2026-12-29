@@ -34,7 +34,8 @@ final class AgvnReimport {
             "displayXPrecisePresentation", "rendererPresentMode", "rendererDriverId", "rendererFilterMode",
             "rendererSwapRB", "graphicsColorMode", "graphicsFilterMode", "graphicsFpsPreset", "graphicsPostFXMode",
             "graphicsSharpness", "nativeFpsLimiterEnabled", "nativeFpsLimit", "agvnVsyncPacing", "gameSavesEnabled",
-            "autoSaveBackup", AgvnQuality.EXTRA_QUALITY, AgvnGameImporter.EXTRA_TIER, AgvnGameImporter.EXTRA_TEXTURE_POOL,
+            "autoSaveBackup", AgvnAutoStart.EXTRA,
+            AgvnQuality.EXTRA_QUALITY, AgvnGameImporter.EXTRA_TIER, AgvnGameImporter.EXTRA_TEXTURE_POOL,
             AgvnGameImporter.EXTRA_TIER_RULES, // not a choice: goes with the tier (DeviceTierManager.forGame)
             "agvnCamera", "agvnControls", "agvnControlsAuto", "agvnControlsOwn", "agvnControlsHidden", AgvnPadPlay.EXTRA, AgvnSaveSpots.EXTRA, "agvnFit",
             "agvnFitWindow", "agvnSharp", "agvnUnityOwnQuality", "agvnRgssFrameSkip", "agvnFrameLockFps",
@@ -73,6 +74,24 @@ final class AgvnReimport {
      */
     static DeviceTier tier(AgvnLibraryIndex.Existing existing, DeviceTier phone) {
         return existing != null ? DeviceTier.fromName(existing.tier, phone) : phone;
+    }
+
+    /**
+     * The engine whose keys a game added now gets: {@code now}, but what its card was added with ({@code was}, "" for
+     * none; null for a new game) when only {@link AgvnNovelEngine} tells them apart. "Đổi file chạy" and "Cập nhật" on a
+     * game that ran well gave it other keys, and {@link #locale} another language, which nobody had asked for.
+     */
+    static GameExeResolver.Engine keysOf(String was, GameExeResolver.Engine now) {
+        return was != null && AgvnNovelEngine.is(now) && !AgvnNovelEngine.is(was) ? AgvnRunMode.engine(was) : now;
+    }
+
+    /**
+     * {@link AgvnLocale#forGame} for a game added now; {@code had}: the LC_ALL of its card, "" for none, null for a new game.
+     * One that runs without gets none for what its archives or its exe say: that is for games added since the app reads them.
+     */
+    static String locale(String had, AgvnProfile p, GameExeResolver.Engine engine, String folderName, String exe, String language) {
+        if (had == null || !had.isEmpty()) return AgvnLocale.forGame(p, engine, folderName, exe, language);
+        return AgvnLocale.forGame(p, AgvnNovelEngine.is(engine) ? GameExeResolver.Engine.UNKNOWN : engine, folderName, exe);
     }
 
     /**

@@ -71,6 +71,7 @@ public class InputControlsManager {
         if (files != null) {
             for (File file : files) {
                 ControlsProfile profile = loadProfile(context, file);
+                if (profile == null) continue; // AGVN: one file it cannot read closed the app at every list of the sets
                 if (!(ignoreTemplates && profile.isTemplate())) profiles.add(profile);
             }
         }
@@ -208,13 +209,14 @@ public class InputControlsManager {
                 }
             }
 
+            if (profileName == null) return null; // AGVN: no key set
             ControlsProfile profile = new ControlsProfile(context, profileId);
             profile.setName(profileName);
             profile.setCursorSpeed(cursorSpeed);
             profile.setThemeColor(themeColor);
             return profile;
         }
-        catch (IOException e) {
+        catch (IOException | RuntimeException e) { // AGVN: also a number where a name should be
             return null;
         }
     }
