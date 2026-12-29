@@ -21,6 +21,8 @@ public class AgvnPadFocusTest {
         String pager = read("java/com/winlator/cmod/ui/library/LandscapePagerCore.kt");
         assertEquals(1, count(pager, ".agvnPadKeys("));
         assertEquals(1, count(pager, ".agvnFocusFirst("));
+        assertEquals("a card that comes into view later does not take the focus", 1, count(cards, "AgvnFocusFirstEnds("));
+        assertEquals(1, count(pager, "AgvnFocusFirstEnds("));
         assertTrue("where one is, is seen on every screen", read("java/com/winlator/cmod/ui/theme/WinZTheme.kt").contains(".agvnFocusFrame()"));
     }
 

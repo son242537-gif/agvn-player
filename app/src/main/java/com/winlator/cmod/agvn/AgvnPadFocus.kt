@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
@@ -71,6 +72,18 @@ fun Modifier.agvnFocusFirst(here: Boolean, done: () -> Unit = {}): Modifier {
         if (runCatching { focus.requestFocus() }.isSuccess) done()
     }
     return focusRequester(focus)
+}
+
+/**
+ * For the cards of a list, once the gamepad is in use [here]: the one to start at has the focus by now, or was not in view
+ * and must not take it from another when it comes into view later.
+ */
+@Composable
+fun AgvnFocusFirstEnds(here: Boolean, end: () -> Unit) {
+    if (here && padInUse()) LaunchedEffect(Unit) {
+        repeat(2) { withFrameNanos {} } // the cards of a list are made in the first frame, after this
+        end()
+    }
 }
 
 /** On a game: START plays it and X opens its menu, whose two buttons on the card the arrows cannot reach. */

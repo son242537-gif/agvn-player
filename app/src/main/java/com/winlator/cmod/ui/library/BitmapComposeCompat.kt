@@ -119,6 +119,7 @@ import com.winlator.cmod.agvn.AgvnPointsAt
 import com.winlator.cmod.agvn.AgvnPointsOver
 import com.winlator.cmod.agvn.AgvnRedDot
 import com.winlator.cmod.agvn.agvnArtwork
+import com.winlator.cmod.agvn.AgvnFocusFirstEnds
 import com.winlator.cmod.agvn.agvnFocusFirst
 import com.winlator.cmod.agvn.agvnPadKeys
 import com.winlator.cmod.agvn.agvnPoint
@@ -260,6 +261,7 @@ private fun LibraryRootBody(
             val place = remember { list.place(filter.name + list.order) }
             // AGVN: where a gamepad starts, once: the card comes and goes as the list is scrolled
             var padStart by remember { mutableStateOf<String?>((visible.firstOrNull { it.shortcutPath == list.opened } ?: visible[0]).shortcutPath) }
+            AgvnFocusFirstEnds(!list.searching) { padStart = null }
             // "Chơi tiếp" comes in over the first game: a list at its top goes along, else it would stand out of sight
             LaunchedEffect(last != null) {
                 if (last != null && place.firstVisibleItemIndex <= 1 && place.firstVisibleItemScrollOffset == 0) place.scrollToItem(0)

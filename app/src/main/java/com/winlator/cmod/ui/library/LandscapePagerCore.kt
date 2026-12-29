@@ -63,6 +63,7 @@ import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnCardText
 import com.winlator.cmod.agvn.AgvnPoint
 import com.winlator.cmod.agvn.agvnArtwork
+import com.winlator.cmod.agvn.AgvnFocusFirstEnds
 import com.winlator.cmod.agvn.agvnFocusFirst
 import com.winlator.cmod.agvn.agvnPadKeys
 import com.winlator.cmod.agvn.agvnPoint
@@ -85,6 +86,7 @@ internal fun LandscapePagerCore(
             .takeIf { it >= 0 } ?: 0
     }
     var padStart by remember { mutableIntStateOf(initialPage) } // AGVN: where a gamepad starts, once
+    AgvnFocusFirstEnds(true) { padStart = -1 }
     val pager = rememberPagerState(initialPage = initialPage, pageCount = { items.size })
     val item = items[pager.currentPage.coerceIn(items.indices)]
     val activity = LocalContext.current as? MainActivity
