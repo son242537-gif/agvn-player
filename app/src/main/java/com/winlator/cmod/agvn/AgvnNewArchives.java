@@ -118,6 +118,7 @@ final class AgvnNewArchives {
         if (downloading(files, now)) return found;
         for (Entry a : archives) {
             boolean whole = now - a.latest >= SETTLE_MS || a.latest > now;
+            if (AgvnArchiveKind.isDiscName(a.name)) continue; // as often one of a console's games: only when it is picked
             if (a.total < MIN_BYTES || !whole || found.known.contains(key(a.name, a.size))) continue;
             if (found.offer == null || a.latest > found.offer.latest) found.offer = a;
         }

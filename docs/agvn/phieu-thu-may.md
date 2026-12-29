@@ -171,6 +171,8 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    thay tệp nào của game; vào chơi, thoát, hoàn tác, vào lại: game là bản gốc.
 10. Một ZIP tên tiếng Nhật kiểu cũ mà chỉ 7-Zip đọc được. Trên PC (7-Zip cho Windows):
     `7z a -tzip -mm=Deflate64 -mcp=932 thu.zip <thư mục có tên tiếng Nhật>`. Giải nén trong app: tên tệp đúng tiếng Nhật.
+11. Một ảnh đĩa `.iso` của game Nhật cũ trong Download: mở app thì không bị hỏi; "Thêm từ tệp nén" có liệt kê, chạm vào thì
+    giải ra đủ tệp, tên đúng. Trên đĩa là bộ cài: app nói đó là bộ cài và hai cách làm.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

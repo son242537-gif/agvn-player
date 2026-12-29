@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * An archive unpacked by 7-Zip's own program, run as a separate process ({@link AgvnUnpack7zzProcess}): RAR and RAR5
- * (locked ones and sets too), TAR and .tar.gz/.xz/.zst/.bz2, and the ZIPs and 7z the Java readers cannot read
+ * (locked ones and sets too), TAR and .tar.gz/.xz/.zst/.bz2, ISO, and the ZIPs and 7z the Java readers cannot read
  * (Deflate64, LZMA, zstd, PPMd, BCJ2). The same rules as {@link AgvnUnpack}: the list is read first, entries that
  * would leave the folder and links are left out, the work is done in the hidden folder and gets its name when complete.
  * Pure Java (JVM-testable with a 7zz of the build machine).

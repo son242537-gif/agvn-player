@@ -15,7 +15,7 @@ public final class AgvnUnpackException extends Exception {
         DAMAGED,
         /** Packed in a way neither Java's readers nor 7-Zip can read, or needing more memory than the phone gives. */
         UNSUPPORTED_METHOD,
-        /** Not a ZIP, 7z, RAR or TAR at all. */
+        /** Not a ZIP, 7z, RAR, TAR or ISO at all. */
         NOT_ARCHIVE,
         /** The game folder could not be written; {@link #detail}: the file or folder. */
         CANNOT_WRITE,

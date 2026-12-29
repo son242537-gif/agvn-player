@@ -5062,7 +5062,7 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   nằm ở `jniLibs/arm64-v8a/libagvn7zz.so` và được chạy như một tiến trình riêng (`AgvnUnpack7zz*`). ZIP vẫn qua zip4j,
   7z qua commons-compress; gặp kiểu nén không đọc được (Deflate64, LZMA, PPMd, BCJ2…) thì chuyển sang 7zz. RAR/RAR5 (có
   mật khẩu, mã hoá tên, `.partN.rar`, `.rar + .r00`) và `.tar`, `.tar.gz`, `.tar.xz`, `.tar.bz2`, `.tar.zst` đi thẳng
-  qua 7zz. An toàn như cũ: thư mục tạm ẩn, bỏ mục thoát ra ngoài, xoá symlink/hard link sau khi giải, `.nomedia`,
+  qua 7zz; ảnh đĩa `.iso` (ISO 9660, UDF) cũng vậy từ 29/12/2026, còn `.mdf`/`.mds` thì 7-Zip không đọc được. An toàn như cũ: thư mục tạm ẩn, bỏ mục thoát ra ngoài, xoá symlink/hard link sau khi giải, `.nomedia`,
   không ghi đè game đang có. Dòng lệnh và mật khẩu không ghi vào log.
 - **Chạy nền:** `AgvnUnpackService` (foreground service kiểu `dataSync`, thông báo tiến độ có nút Hủy, giữ máy thức tối
   đa 3 giờ); không có quyền thông báo vẫn chạy. Xong thì hỏi một lần "Xóa tệp nén cho đỡ tốn chỗ?", mặc định giữ lại.

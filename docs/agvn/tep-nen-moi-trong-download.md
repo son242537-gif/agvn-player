@@ -30,6 +30,7 @@ Mã: `AgvnNewArchives` (chọn tệp nào để mời, xếp thứ tự, Java th
 
 - App chỉ đọc tên, dung lượng và giờ sửa của các tệp trong thư mục Download. Không dùng mạng.
 - Chỉ mời tệp nén (ZIP, RAR, 7z, tar) từ 16 MB trở lên; bộ nhiều phần tính là một, cộng dung lượng các phần.
+  Ảnh đĩa `.iso` không mời, vì cũng hay là game của máy khác (PSP, PS2): người chơi tự chọn ở "Thêm từ tệp nén".
 - Mỗi tệp chỉ mời một lần. Tệp người chơi đã tự giải nén (bấm vào tệp, hoặc "Thêm từ tệp nén") thì không mời.
 - Màn "Thêm game" chỉ hiện tệp đã mời mà chưa giải nén, hai tệp mới nhất (xoay ngang: một).
 - Chưa mời khi tệp vừa được ghi trong 5 giây qua, hoặc khi trình duyệt còn đang tải dở một tệp khác trong Download
