@@ -92,7 +92,10 @@ public final class AgvnSilentStart {
         AgvnSessionLog.event("Wine bị treo lúc mở: " + HANGS_MS / 1000 + " giây không ghi dòng nào. "
                 + (again ? "App tự mở lại game," : "Lần sau app mở game") + " không có \"Tra tệp nhanh\""
                 + " (libagvnfastdir.so). Tiến trình Wine: " + String.join("; ", processes));
-        if (!again) return false;
+        if (!again) { // the wait goes on for good: the player has to leave it
+            AgvnStartupProgress.problem(R.string.agvn_nc_silent_start_leave);
+            return false;
+        }
         activity.runOnUiThread(() -> {
             Toast.makeText(activity, R.string.agvn_nc_silent_start_again, Toast.LENGTH_LONG).show();
             activity.agvnExit(); // at once: there is no game window to ask

@@ -155,6 +155,8 @@ public final class AgvnDoctor {
             boolean again = AgvnAutoStart.again(ctx, s); // at once, now with Zink
             AgvnSessionLog.event("Driver OpenGL freedreno không mở được GPU của máy này: từ giờ OpenGL chạy qua Vulkan"
                     + " (Zink)" + (again ? ", và game được mở lại ngay" : ""));
+            AgvnProblemCatalog.Finding switched = catalog(ctx).finding(AgvnOpenGlCheck.SWITCHED, Collections.emptyMap());
+            if (!again && switched != null) AgvnDoctorStore.ask(ctx, s, switched); // else the game closed without a word
             return;
         }
         if (timed && AgvnAutoFix.ended(ctx, s, ev, now)) return; // the fix the app tried by itself went back

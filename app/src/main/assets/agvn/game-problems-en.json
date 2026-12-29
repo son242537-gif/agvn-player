@@ -272,6 +272,10 @@
       "title": "The game shows nothing since the app was updated",
       "cause": "The game used to run well with the previous version of the app. Since the update it has shown nothing in two starts in a row, and some of the parts that run the game are different now. \"Run as before\" uses the old parts that are still on the phone. If that doesn't help, please send the logs."
     },
+    "opengl-switched": {
+      "title": "The app just changed how this phone draws",
+      "cause": "The game closed because the way the app drew OpenGL doesn't work with this phone's graphics chip. The app has switched to another way for every game, so the game may open next time. Please open it again."
+    },
     "gpu-tiler": {
       "title": "The GPU ran out of rendering memory",
       "cause": "The GPU driver reported running out of rendering memory many times (Mali: TILER_HEAP_OOM). Each time, the GPU has to draw the frame in several parts, so the game stalls for a few seconds, sometimes with a black screen. From the next start, the app uses the highest RAM saving for this game. Lowering Graphics (a smaller game screen) or the in-game picture quality also helps."

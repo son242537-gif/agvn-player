@@ -2,6 +2,7 @@
 <!-- AGVN Player (agvn.io): what "Tự sửa lỗi", the watch over a game's start and the sending of a log say. -->
 <resources>
     <string name="agvn_nc_silent_start_again">Game bị treo lúc mở. App đang tự mở lại theo cách khác, bạn chờ một chút.</string>
+    <string name="agvn_nc_silent_start_leave">Game bị treo lúc mở (%1$s). Bạn thoát ra rồi bấm Chơi lại, app sẽ mở theo cách khác.</string>
     <string name="agvn_nc_logs_left_out">Gói quá lớn để gửi nên app bỏ bớt những tệp cũ nhất, lớn nhất dưới đây. Gói đầy đủ vẫn nằm trong máy bạn.\n%1$s</string>
     <string name="agvn_nc_log_code">Mã nhật ký: %1$s</string>
     <string name="agvn_nc_log_code_use">Khi nhờ hỗ trợ, bạn đưa mã này để người giúp tìm ra đúng nhật ký vừa gửi. Muốn xem lại mã, bạn bấm \"Gửi nhật ký\".</string>

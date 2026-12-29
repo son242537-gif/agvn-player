@@ -2,6 +2,7 @@
 <!-- AGVN Player (agvn.io): what "Tự sửa lỗi", the watch over a game's start and the sending of a log say. -->
 <resources>
     <string name="agvn_nc_silent_start_again">Na-stuck ang game habang nagbubukas. Binubuksan ulit ito ng app sa ibang paraan, sandali lang.</string>
+    <string name="agvn_nc_silent_start_leave">Na-stuck ang game habang nagbubukas (%1$s). Lumabas at i-tap ulit ang Laruin: bubuksan ito ng app sa ibang paraan.</string>
     <string name="agvn_nc_logs_left_out">Masyadong malaki ang package para ipadala, kaya hindi isinama ng app ang mga pinakaluma at pinakamalaking file sa ibaba. Nasa phone mo pa rin ang buong package.\n%1$s</string>
     <string name="agvn_nc_log_code">Code ng log: %1$s</string>
     <string name="agvn_nc_log_code_use">Kapag humihingi ng tulong, ibigay ang code na ito para mahanap agad ang log na kakapadala mo lang. Para makita ulit ang code, i-tap ang \"Ipadala ang logs\".</string>

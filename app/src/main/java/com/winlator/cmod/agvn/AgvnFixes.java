@@ -115,7 +115,7 @@ final class AgvnFixes {
      * a broken file: "Gửi nhật ký" alone, or "Chạy nhẹ") is not one another entry's settings fix (audit of 20/11/2026).
      */
     static boolean changesSettings(List<String> ids) {
-        for (String id : ids) if (!ALWAYS.contains(id) && !TO_LIGHT.contains(id)) return true;
+        for (String id : ids) if (!ALWAYS.contains(id) && !TO_LIGHT.contains(id) && !id.equals(AgvnStartHang.FIX)) return true;
         return false;
     }
 

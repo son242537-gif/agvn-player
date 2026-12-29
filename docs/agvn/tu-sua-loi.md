@@ -67,7 +67,9 @@ bị đóng mở mãi, hoặc một lần mở đổi hai thứ và không ai bi
   sau hai lần không lên hình (`AgvnSafeStart`, lần thứ ba), không thì cách sửa đầu tiên cho lỗi đã gặp hai lần
   (`AgvnAutoFix`, bên dưới). Lần mở do app tự làm không thử thêm gì mới.
 - **Ghi lại trước khi đóng game:** lần mở sau đổi gì thì app ghi trước, nên dù app không được tự mở lại, lần bấm "Chơi" kế
-  tiếp vẫn chạy theo cách mới.
+  tiếp vẫn chạy theo cách mới. Khi không được tự mở lại thì app nói ra: Wine treo thì dòng ở góc màn hình bảo thoát rồi bấm
+  "Chơi" lại; driver OpenGL thì thư viện hiện hộp "App vừa đổi cách vẽ hình của máy này" (`opengl-switched`) kèm nút "Mở
+  lại game".
 - **Tắt được cho từng game:** "Tự sửa lỗi" của game (menu ⋮ ở thư viện, hay "🩺 Tự sửa" trong game) có nút "Tắt tự thử".
   Tắt rồi thì nút đó thành "Bật tự thử" (extra `agvnAutoStart=0` của game; thêm lại game vẫn giữ).
 

@@ -12,6 +12,7 @@ import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -87,11 +88,26 @@ public class AgvnAutoStartTest {
         int hung = silent.indexOf("AgvnSafeStart.hung(activity, s)"), asked = silent.indexOf("again = AgvnAutoStart.again(activity, s);");
         assertTrue("written down for the next start before the app asks whether it may make it", hung > 0 && hung < asked);
         assertFalse(silent.contains("requestRelaunch"));
+        int leave = silent.indexOf("AgvnStartupProgress.problem(R.string.agvn_nc_silent_start_leave);");
+        assertTrue("it may not: the wait says to leave and tap again", leave > asked
+                && silent.substring(asked, leave).contains("if (!again) {"));
+        int told = doctor.indexOf("if (!again && switched != null) AgvnDoctorStore.ask(ctx, s, switched);");
+        assertTrue("and the library says it of the driver", told > doctor.indexOf("boolean again = AgvnAutoStart.again(ctx, s);"));
         String activity = read(new File("src/main/java/com/winlator/cmod/XServerDisplayActivity.java"));
         int launch = activity.indexOf("AgvnAutoStart.atLaunch(this, shortcut);");
         assertTrue("before any setting of the game is read, and saved with the time of this start",
                 launch > 0 && launch < activity.indexOf("shortcut.getExtra(\"cpuList\"")
                         && launch < activity.indexOf("shortcut.putExtra(\"lastRunAt\""));
+    }
+
+    /** The box that says so offers one tap, and no other settings: nothing of the game's is wrong. */
+    @Test
+    public void theLibrarySaysThatTheDriverWasChanged() throws Exception {
+        AgvnDoctorTest.load();
+        AgvnProblemCatalog.Problem told = AgvnDoctorTest.catalog.byId(AgvnOpenGlCheck.SWITCHED);
+        assertEquals(Collections.singletonList(AgvnStartHang.FIX), told.fixes);
+        assertFalse(AgvnFixes.changesSettings(told.fixes));
+        assertEquals("never found by a game's end", Collections.singletonList("live"), told.when);
     }
 
     private boolean begins(long nowMs) {

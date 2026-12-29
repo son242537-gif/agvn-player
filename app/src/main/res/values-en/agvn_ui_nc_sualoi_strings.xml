@@ -2,6 +2,7 @@
 <!-- AGVN Player (agvn.io): what "Tự sửa lỗi", the watch over a game's start and the sending of a log say. -->
 <resources>
     <string name="agvn_nc_silent_start_again">The game got stuck while starting. The app is opening it again in another way, just a moment.</string>
+    <string name="agvn_nc_silent_start_leave">The game got stuck while starting (%1$s). Exit and tap Play again: the app will open it in another way.</string>
     <string name="agvn_nc_logs_left_out">The package is too large to send, so the app leaves out the oldest and biggest files below. The full package stays on your phone.\n%1$s</string>
     <string name="agvn_nc_log_code">Log code: %1$s</string>
     <string name="agvn_nc_log_code_use">When you ask for help, give this code so that support finds the very log you just sent. To see the code again, tap \"Send logs\".</string>
