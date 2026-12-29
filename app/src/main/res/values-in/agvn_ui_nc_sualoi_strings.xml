@@ -12,4 +12,6 @@
     <string name="agvn_nc_log_delete">Hapus file</string>
     <string name="agvn_nc_log_deleted">File log sudah dihapus.</string>
     <string name="agvn_nc_log_help">Butuh bantuan lagi? Buka agvn.io: ada panduan dan cara menghubungi tim dukungan.</string>
+    <string name="agvn_nc_fix_emulator_fexcore">Jalankan bagian 32-bit game dengan FEXCore, bukan WOWBox64</string>
+    <string name="agvn_nc_black_fexcore_detail">Game sudah berjalan %1$d detik tetapi belum tampil. Mungkin game mengalami error tetapi tidak bisa menutup sendiri. Mengganti cara emulasi 32-bit bisa membuat game berjalan. Anda bisa membatalkannya di \"Perbaikan Otomatis\" jika tidak membantu.</string>
 </resources>

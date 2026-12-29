@@ -117,6 +117,7 @@ public final class AgvnSlowWatch {
                 AgvnSlowBar.ask(activity, shortcut, TILER_PROBLEM, params(window), exitGame);
                 return;
             }
+            AgvnBox64Spin.sampled(shortcut, window); // for the black-screen bar
             if (asked || !AgvnSessionTrack.started() || AgvnSessionTrack.seconds(System.currentTimeMillis()) < WARMUP_S) return;
             XServerRendererView view = activity.getXServerView();
             String id = verdict(window, view != null ? view.getFpsLimit() : 0, SLOW_FPS);

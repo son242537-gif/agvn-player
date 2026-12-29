@@ -73,6 +73,7 @@ public final class AgvnSessionTrack {
         read.clear();
         engineCrash = null;
         AgvnOwnWindow.reset();
+        AgvnBox64Spin.reset();
         AgvnGameEnd.reset();
         AgvnMovieEnd.reset();
         AgvnUnrealBox.reset();

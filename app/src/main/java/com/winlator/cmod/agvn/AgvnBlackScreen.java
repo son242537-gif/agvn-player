@@ -97,7 +97,7 @@ public final class AgvnBlackScreen {
             // memory that grows, data read, or files opened one after another (a Wolf RPG game's 2,000 icons): loading
             boolean loading = AgvnStillLoading.now(System.currentTimeMillis())
                     || AgvnFileLoad.loadingNow(SystemClock.uptimeMillis(), AgvnBlackScreenRules.LOADING_SAMPLE_MS);
-            AgvnBlackScreenRules.Step step = rules.next(look(ROWS), elapsed, refused, box, loading);
+            AgvnBlackScreenRules.Step step = rules.next(AgvnBox64Spin.look(look(ROWS)), elapsed, refused, box, loading);
             if (step == AgvnBlackScreenRules.Step.OFFER) findLight(elapsed, refused);
             else if (step == AgvnBlackScreenRules.Step.WAIT) handler.postDelayed(poll, AgvnBlackScreenRules.POLL_MS);
             else if (rules.blackNow()) notAsked(elapsed);
@@ -178,6 +178,14 @@ public final class AgvnBlackScreen {
         java.util.Properties state = AgvnGoodConfig.load(activity, s);
         if (bigger != null && AgvnFailedFix.failed(state, AgvnFailedFix.screen(bigger),
                 AgvnUpdater.installedCode(activity))) bigger = null; // the app saw the game end on that screen
+        AgvnFixes.Fix fex = bigger == null ? AgvnBox64Spin.blackFix(activity, s, state) : null;
+        if (fex != null) { // a thread of its 32-bit code spins: the offers below go by no such sign
+            AgvnSessionLog.event("Màn hình đen sau " + elapsedMs / 1000 + " giây, một luồng của game bận hết một nhân trong "
+                    + AgvnBox64Spin.POLLS * AgvnSlowWatch.POLL_S + " giây cuối: hỏi chạy phần 32-bit bằng FEXCore"
+                    + (ask ? "" : " (không hiện thanh: game đã chọn \"Để vậy, không hỏi lại\")"));
+            if (ask) offerTrial(s, fex, R.string.agvn_nc_black_fexcore_detail, elapsedMs / 1000);
+            return;
+        }
         // a Ren'Py game black with OpenGL: ANGLE first (AgvnRenpyWine)
         AgvnFixes.Fix renpy = bigger == null ? AgvnRenpyWine.blackFix(activity, s, state) : null;
         AgvnFixes.Fix light = bigger == null && renpy == null ? itsLight : null;
@@ -243,8 +251,8 @@ public final class AgvnBlackScreen {
     }
 
     /**
-     * ANGLE, "Chạy nhẹ" or frame sync (what got Support Pregnancy School to show), as "Tự sửa lỗi" tries it: the player
-     * is asked whether it helped, and it is not offered again when it did not.
+     * FEXCore, ANGLE, "Chạy nhẹ" or frame sync (what got Support Pregnancy School to show), as "Tự sửa lỗi" tries it: the
+     * player is asked whether it helped, and it is not offered again when it did not.
      */
     private void offerTrial(Shortcut s, AgvnFixes.Fix fix, int why, long seconds) {
         String detail = activity.getString(why, seconds) + "\n" + activity.getString(R.string.agvn_doctor_lead);

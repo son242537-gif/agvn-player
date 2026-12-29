@@ -12,4 +12,6 @@
     <string name="agvn_nc_log_delete">ลบไฟล์</string>
     <string name="agvn_nc_log_deleted">ลบไฟล์ล็อกแล้ว</string>
     <string name="agvn_nc_log_help">หากต้องการความช่วยเหลือเพิ่ม เข้าไปที่ agvn.io มีคู่มือและช่องทางติดต่อทีมช่วยเหลือ</string>
+    <string name="agvn_nc_fix_emulator_fexcore">รันส่วน 32-bit ของเกมด้วย FEXCore แทน WOWBox64</string>
+    <string name="agvn_nc_black_fexcore_detail">เกมรันมา %1$d วินาทีแล้วแต่ยังไม่ขึ้นภาพ เกมอาจเกิดข้อผิดพลาดแต่ปิดตัวเองไม่ได้ การเปลี่ยนวิธีจำลอง 32-bit อาจทำให้เกมรันได้ ถ้าไม่ช่วย คุณยกเลิกได้ใน \"แก้ปัญหาอัตโนมัติ\"</string>
 </resources>

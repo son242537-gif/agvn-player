@@ -12,4 +12,6 @@
     <string name="agvn_nc_log_delete">Delete the file</string>
     <string name="agvn_nc_log_deleted">The log file was deleted.</string>
     <string name="agvn_nc_log_help">Need more help? Go to agvn.io: it has guides and a way to message support.</string>
+    <string name="agvn_nc_fix_emulator_fexcore">Run the game\'s 32-bit part with FEXCore instead of WOWBox64</string>
+    <string name="agvn_nc_black_fexcore_detail">The game has run for %1$d seconds without showing anything. It may have crashed without being able to close. Emulating its 32-bit part in another way may get it running. You can undo this in \"Auto Fix\" if it doesn\'t help.</string>
 </resources>

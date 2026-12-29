@@ -12,4 +12,6 @@
     <string name="agvn_nc_log_delete">删除文件</string>
     <string name="agvn_nc_log_deleted">日志文件已删除。</string>
     <string name="agvn_nc_log_help">还需要帮助？请访问 agvn.io，那里有教程和联系支持的方式。</string>
+    <string name="agvn_nc_fix_emulator_fexcore">用 FEXCore 代替 WOWBox64 运行游戏的 32 位部分</string>
+    <string name="agvn_nc_black_fexcore_detail">游戏已运行 %1$d 秒，但还没有显示画面。游戏可能已经出错，却无法自行关闭。换一种方式模拟 32 位部分，也许能让游戏运行起来。如果没有帮助，可以在“自动修复”中撤销。</string>
 </resources>

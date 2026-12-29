@@ -31,7 +31,8 @@ import java.util.Map;
  *   that has them so ({@link AgvnRawMouse});</li>
  *   <li>exe-64: the game's 64-bit exe instead of its 32-bit one ({@link AgvnExe64});</li>
  *   <li>emulator-order, esync-off: for a game stuck on a lock ({@link AgvnLockFixes});</li>
- *   <li>emulator-wowbox64: WOWBox64 instead of FEX for the 32-bit code ({@link AgvnEmulatorNoExec});</li>
+ *   <li>emulator-wowbox64: WOWBox64 instead of FEX for the 32-bit code ({@link AgvnEmulatorNoExec}); emulator-fexcore:
+ *   the other way round ({@link AgvnBox64Spin});</li>
  *   <li>exe-main: the engine's own exe instead of a .NET launcher beside it ({@link AgvnExeMain});</li>
  *   <li>gdiplus-text: AGVN's mlang.dll beside a .NET game's exe, for Vietnamese text GDI+ crashed on
  *   ({@link AgvnMlangFix}).</li>
@@ -42,7 +43,7 @@ final class AgvnRepairFixes {
     static final List<String> IDS = Arrays.asList("render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off",
             "present-sync", AgvnPresentSync.FIX_NO_WAIT, "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off",
             "raw-mouse", AgvnExe64.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
-            AgvnExeMain.FIX, AgvnMlangFix.FIX);
+            AgvnExeMain.FIX, AgvnMlangFix.FIX, AgvnBox64Spin.FIX);
     static final String CHINESE = "zh_CN.UTF-8", PULSE = "pulse-audio-gn", ALSA = "alsa";
 
     private AgvnRepairFixes() {}
@@ -101,6 +102,8 @@ final class AgvnRepairFixes {
                 return AgvnMlangFix.fix(a, s);
             case AgvnEmulatorNoExec.FIX:
                 return AgvnEmulatorNoExec.fix(a, s);
+            case AgvnBox64Spin.FIX:
+                return AgvnBox64Spin.fix(a, s);
             default:
                 return AgvnLockFixes.make(a, s, id); // a game stuck on a lock: FEX's order, esync
         }
@@ -158,6 +161,7 @@ final class AgvnRepairFixes {
                 s.putExtra(AgvnMlangFix.EXTRA, fix.to);
                 return true;
             case AgvnEmulatorNoExec.FIX:
+            case AgvnBox64Spin.FIX: // both set the 32-bit emulator
                 s.putExtra("emulator", fix.to);
                 return true;
             default:

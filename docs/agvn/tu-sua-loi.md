@@ -766,6 +766,13 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
   - Cũng ngày 05/10: Support Pregnancy School (Unreal) trên máy Mali-G615 (bản 0.1.17) đen cả màn hình 1280×720 sau 32
     giây, và thanh này đề nghị 1600×900. Game vào được khi người chơi bật "Đồng bộ khung hình" và "Tắt Present Wait",
     không nhờ màn hình lớn hơn.
+- Game 32-bit chạy bằng WOWBox64 mà không hiện gì, trong khi một luồng của nó bận hết một nhân 10 giây liền: thanh đề
+  nghị "Chạy phần 32-bit của game bằng FEXCore thay WOWBox64" trước các cách dưới đây (`AgvnBox64Spin`, từ 29/12/2026).
+  Đo trên POCO: chương trình 32-bit gặp lỗi truy cập bộ nhớ mà không tự bắt thì WOWBox64 0.4.2 không tắt được nó. Một
+  luồng quay ở 99% một nhân, màn hình đen mãi, với cả mười cách đặt đã thử (bốn preset, WAIT, SAFEFLAGS, STRONGMEM,
+  X87DOUBLE, FORWARD). FEXCore tắt chương trình đó với mã 0xC0000005, và "Tự sửa lỗi" đọc được mã này. Game như vậy chưa
+  có cửa sổ nào cũng được hỏi. Thanh không mời cách này khi nó đã thử mà không giúp, hay khi WOWBox64 vừa được thử vì
+  game lỗi trên FEXCore. Người chơi tự báo "Màn hình đen dù game vẫn chạy" thì cách này đứng sau "bản 64-bit của game".
 - Game DirectX (DXVK) đen mà không có màn hình nào để đề nghị, và chưa bật cả hai mục trên: thanh đề nghị "Bật Đồng bộ
   khung hình" (`AgvnPresentSync`). Bấm thì cài đặt đồ họa của game có `syncFrame=1` và `disablePresentWait=1`, rồi "Mở
   lại game ngay". Người chơi tắt lại được trong cài đặt game. Bản 0.1.18 tự bật hai mục này cho mọi game DirectX trên
