@@ -48,6 +48,8 @@ public final class AgvnGameImporter {
         final Collection<String> wrong;
         /** It goes into the card of its profile's name, whatever that one starts now ({@link AgvnLibraryIndex.Existing#over}). */
         boolean over;
+        /** The library's card of the old version, once the player said this is a new one of it ({@link AgvnNewVersion}). */
+        Shortcut newOf;
 
         Candidate(File gameDir, AgvnProfile profile, String exe, GameExeResolver.Engine engine, String variant,
                   Collection<String> wrong) {

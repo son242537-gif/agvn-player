@@ -574,9 +574,6 @@
     <string name="agvn_dup_message">Thư viện đã có mục \"%1$s\", nằm ở:\n%2$s\n\nBản bạn đang thêm nằm ở thư mục khác:\n%3$s\n\nThêm cả hai thì thư viện có hai mục cho cùng một game, mỗi mục có cấu hình riêng.</string>
     <string name="agvn_dup_message_gone">Thư viện đã có mục \"%1$s\", trước đây nằm ở:\n%2$s\n(thư mục này không còn trên máy)\n\nBản bạn đang thêm nằm ở:\n%3$s\n\nThêm cả hai thì thư viện có hai mục cho cùng một game. Mục cũ không còn chạy được, bạn có thể xóa nó trong thư viện.</string>
     <string name="agvn_dup_keep_both">Thêm cả hai</string>
-    <string name="agvn_dup_show">Xem bản đã có</string>
-    <string name="agvn_dup_info">Thư mục: %1$s\nFile chạy: %2$s\nChơi lần cuối: %3$s</string>
-    <string name="agvn_dup_info_gone">Thư mục này không còn trên máy: mục này không chạy được nữa.</string>
     <string name="agvn_dup_never_played">chưa chơi</string>
     <string name="agvn_sharp_switch">Làm nét hình khi phóng lên màn hình (tốn thêm một chút GPU)</string>
     <string name="agvn_add_from_phone">Thêm game có sẵn trong máy</string>

@@ -4946,9 +4946,22 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   Android (APK/OBB; có đúng một APK thì có nút "Cài APK" mở trình cài của Android), tệp nén lồng bên trong (đề nghị
   giải tiếp, thử mật khẩu ngoài trước, xoá thư mục ngoài khi xong), bản macOS/Linux, còn lại là hộp "Không thấy game".
 - **Trùng game** (`AgvnImportTwin`): bấm "Thêm" mà cùng game đã có ở thư mục khác (`AgvnGameVersions`) thì hỏi một
-  lần: Thêm cả hai / Xem bản đã có / Hủy. Thêm lại đúng thư mục cũ không hỏi. Có thể nhận nhầm hai game khác nhau
+  lần: Đây là bản mới / Thêm cả hai / Hủy. Thêm lại đúng thư mục cũ không hỏi. Có thể nhận nhầm hai game khác nhau
   cùng tên thư mục và tên exe, nên lời hỏi là "Có vẻ…" và nêu cả hai đường dẫn. Game của mục cũ không còn ở chỗ đã ghi thì
   nút đầu là "Dùng lại mục cũ": mục đó trỏ sang thư mục đang thêm (`AgvnMovedGame`), không thêm mục mới.
+- **"Đây là bản mới"** (`AgvnNewVersion`): chỉ khi người chơi bấm. Ngoài save như trước, mục mới nhận của mục cũ: cài đặt
+  người chơi đã chỉnh (theo luật của `AgvnReimport`, thứ hồ sơ cũ cho thì theo hồ sơ mới), bộ phím, phím "Chạy nhẹ" (nhớ theo
+  thư mục), ảnh bìa và biểu tượng người chơi tự đặt, dấu yêu thích, giờ chơi, và "Chạy bằng Windows" nếu bản cũ đang để vậy.
+  Hồ sơ, biểu tượng lấy từ exe và ảnh app tự làm là của bản mới. Mục cũ giữ nguyên.
+  - Khi bản mới đã chạy tốt (Windows: có cấu hình tốt trong `AgvnGoodConfig`; "Chạy nhẹ": phiên cuối thoát bình thường, không
+    lỗi, đã chơi từ 2 phút), về thư viện app hỏi **một lần** có xóa bản cũ không (`AgvnOldVersion`, chờ trong
+    `files/agvn/new-versions.properties`).
+  - Chỉ đề nghị xóa thư mục khi trong đó chỉ có game này (`AgvnOldFolder.alone`): không phải Download, Games hay gốc bộ nhớ,
+    không có ảnh riêng của người chơi, không chứa hoặc nằm trong thư mục của mục khác. Còn lại chỉ đề nghị bỏ mục khỏi thư viện.
+    Save nằm trong thư mục được nén ra `AGVN-Player/Saves` trước; nén không được thì không xóa gì.
+  - Game lưu trong trình duyệt của app: save theo sang khi nhánh "web" (save trang thành tệp) đã gộp.
+  - **Test:** `AgvnNewVersionTest`. **Thử máy:** hai bản của một game mẫu, bản cũ đã đổi độ phân giải, phím, ảnh bìa và có save;
+    thêm bản mới → "Đây là bản mới" → đủ các thứ trên và save; chơi rồi thoát → hộp "Xóa bản cũ?" hiện một lần.
 - **Test:** `AgvnUriPathTest`, `AgvnUnpackSeriesTest`, `AgvnUnpackSeriesRarTest`, `AgvnUnpackedKindTest` (771 bài, 2
   bỏ qua). Chưa kiểm: các intent filter và việc đổi địa chỉ trên máy thật, hộp thoại, nút "Cài APK".
 - **Thử máy:**

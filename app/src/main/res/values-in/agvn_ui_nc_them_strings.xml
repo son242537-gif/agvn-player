@@ -73,4 +73,18 @@
     <string name="agvn_nc_installer">\"%1$s\" adalah penginstal untuk PC. Game masih ada di dalamnya, jadi belum bisa dimainkan. Ada dua cara:\n\n1. Jalankan penginstal di PC, lalu salin seluruh folder game yang sudah terpasang ke ponsel dan tambahkan ke aplikasi.\n\n2. Unduh versi game yang sudah terpasang: setelah diekstrak langsung ada folder game, bukan penginstal.</string>
     <string name="agvn_nc_add_tap_file">Folder ini berisi file \"%1$s\", tetapi aplikasi belum yakin itu game. Jika memang game, ketuk \"Pilih folder lain\", buka folder ini, lalu ketuk file itu.</string>
     <string name="agvn_nc_add_file_unread">Aplikasi belum bisa membuka file \"%1$s\": file terkunci, rusak, atau dari jenis yang belum bisa dibaca aplikasi. Cari versi lengkap game untuk Windows (ada file .exe), lalu ketuk file .exe untuk menambahkannya.</string>
+    <string name="agvn_nc_ver_new">Ini versi baru</string>
+    <string name="agvn_nc_ver_had">Salinan \"%1$s\" yang sudah ada: program %2$s, terakhir dimainkan: %3$s.</string>
+    <string name="agvn_nc_ver_hint">Jika Anda menambahkan versi baru dari game ini, ketuk \"Ini versi baru\": pengaturan, tombol, sampul, waktu bermain, dan save versi lama disalin ke versi baru. Versi lama tetap seperti semula.</string>
+    <string name="agvn_nc_ver_taken">Pengaturan, tombol, sampul, dan waktu bermain versi lama juga sudah ikut. Versi lama masih ada di pustaka. Setelah versi baru berjalan baik, aplikasi akan bertanya apakah versi lama mau dihapus.</string>
+    <string name="agvn_nc_ver_title">Hapus versi lama?</string>
+    <string name="agvn_nc_ver_ask">Versi baru \"%1$s\" sudah berjalan baik. Versi lama \"%2$s\" masih ada di:\n%3$s\n(memakai %4$s)\n\nMenghapus versi lama berarti menghapus seluruh folder ini dan tidak bisa dikembalikan. Pastikan dulu versi baru sudah punya semua save Anda.</string>
+    <string name="agvn_nc_ver_card">Versi baru \"%1$s\" sudah berjalan baik. Mau mengeluarkan versi lama \"%2$s\" dari pustaka? Aplikasi hanya menghapus entri itu, tidak menghapus file game apa pun di ponsel.</string>
+    <string name="agvn_nc_ver_delete">Hapus versi lama</string>
+    <string name="agvn_nc_ver_keep">Simpan</string>
+    <string name="agvn_nc_ver_deleting">Menghapus versi lama…</string>
+    <string name="agvn_nc_ver_done">Versi lama \"%1$s\" sudah dihapus.</string>
+    <string name="agvn_nc_ver_left">\"%1$s\" sudah dikeluarkan dari pustaka, tetapi foldernya belum terhapus semua:\n%2$s\nHapus sisanya dengan aplikasi pengelola file.</string>
+    <string name="agvn_nc_ver_saves">Save versi lama disimpan di:\n%1$s</string>
+    <string name="agvn_nc_ver_failed">Tidak ada yang dihapus, karena save di versi lama belum bisa disalin keluar. Mungkin penyimpanan ponsel penuh: kosongkan sedikit, lalu hapus sendiri versi lama.</string>
 </resources>

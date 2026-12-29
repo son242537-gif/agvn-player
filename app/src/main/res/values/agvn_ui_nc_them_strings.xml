@@ -73,4 +73,18 @@
     <string name="agvn_nc_installer">\"%1$s\" là bộ cài dành cho máy tính. Game còn nằm trong đó nên chưa chơi được. Có hai cách:\n\n1. Chạy bộ cài trên máy tính, rồi chép cả thư mục game đã cài sang điện thoại và thêm vào app.\n\n2. Tải bản đã cài sẵn của game: giải nén ra là có ngay thư mục game, không phải bộ cài.</string>
     <string name="agvn_nc_add_tap_file">Trong thư mục này có tệp \"%1$s\" nhưng app chưa chắc đó là game. Nếu đúng, hãy bấm \"Chọn thư mục khác\", mở thư mục này rồi chạm vào tệp đó.</string>
     <string name="agvn_nc_add_file_unread">App chưa mở được tệp \"%1$s\": tệp bị khóa, bị hỏng, hoặc thuộc loại app chưa đọc được. Hãy tìm bản game đầy đủ cho Windows (có tệp .exe) rồi chạm vào tệp .exe để thêm.</string>
+    <string name="agvn_nc_ver_new">Đây là bản mới</string>
+    <string name="agvn_nc_ver_had">Bản đã có của \"%1$s\": tệp chạy %2$s, chơi lần cuối: %3$s.</string>
+    <string name="agvn_nc_ver_hint">Nếu bạn đang thêm bản mới của game này, hãy bấm \"Đây là bản mới\": cài đặt, phím bấm, ảnh bìa, giờ chơi và save của bản cũ được chép sang bản mới. Bản cũ vẫn còn nguyên.</string>
+    <string name="agvn_nc_ver_taken">Cài đặt, phím bấm, ảnh bìa và giờ chơi của bản cũ cũng đã sang bản này. Bản cũ vẫn còn trong thư viện. Khi bản mới chạy tốt, app sẽ hỏi bạn có muốn xóa bản cũ không.</string>
+    <string name="agvn_nc_ver_title">Xóa bản cũ?</string>
+    <string name="agvn_nc_ver_ask">Bản mới \"%1$s\" đã chạy tốt. Bản cũ \"%2$s\" vẫn nằm ở:\n%3$s\n(chiếm %4$s)\n\nXóa bản cũ là xóa luôn thư mục này và không lấy lại được. Hãy chắc rằng bản mới đã có đủ save của bạn rồi hãy xóa.</string>
+    <string name="agvn_nc_ver_card">Bản mới \"%1$s\" đã chạy tốt. Bạn có muốn bỏ bản cũ \"%2$s\" khỏi thư viện không? App chỉ bỏ mục đó, không xóa tệp nào của game trong máy.</string>
+    <string name="agvn_nc_ver_delete">Xóa bản cũ</string>
+    <string name="agvn_nc_ver_keep">Giữ lại</string>
+    <string name="agvn_nc_ver_deleting">Đang xóa bản cũ…</string>
+    <string name="agvn_nc_ver_done">Đã xóa bản cũ \"%1$s\".</string>
+    <string name="agvn_nc_ver_left">Đã bỏ \"%1$s\" khỏi thư viện, nhưng chưa xóa hết được thư mục:\n%2$s\nHãy xóa nốt bằng ứng dụng quản lý tệp.</string>
+    <string name="agvn_nc_ver_saves">Save của bản cũ được cất ở:\n%1$s</string>
+    <string name="agvn_nc_ver_failed">App chưa xóa gì, vì chưa chép được save trong bản cũ ra ngoài. Có thể bộ nhớ máy đã đầy, hãy xóa bớt rồi tự xóa bản cũ sau.</string>
 </resources>

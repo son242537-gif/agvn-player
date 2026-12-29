@@ -561,9 +561,6 @@
     <string name="agvn_dup_message">Mayroon nang \"%1$s\" sa library, na nasa:\n%2$s\n\nNasa ibang folder ang kopyang idinadagdag mo:\n%3$s\n\nKapag itinago ang dalawa, dalawang entry ng iisang laro ang nasa library, bawat isa may sariling settings.</string>
     <string name="agvn_dup_message_gone">Mayroon nang \"%1$s\" sa library, na dating nasa:\n%2$s\n(wala na sa phone ang folder na iyon)\n\nAng kopyang idinadagdag mo ay nasa:\n%3$s\n\nKapag itinago ang dalawa, dalawang entry ng iisang laro ang nasa library. Hindi na tatakbo ang lumang entry; puwede mo itong alisin sa library.</string>
     <string name="agvn_dup_keep_both">Itago ang dalawa</string>
-    <string name="agvn_dup_show">Tingnan ang kopyang naroon na</string>
-    <string name="agvn_dup_info">Folder: %1$s\nProgram: %2$s\nHuling nilaro: %3$s</string>
-    <string name="agvn_dup_info_gone">Wala na sa phone ang folder na ito: hindi na tatakbo ang entry na ito.</string>
     <string name="agvn_dup_never_played">hindi pa</string>
     <string name="agvn_sharp_switch">Patalasin ang larawan kapag pinalaki sa screen (kaunting dagdag na gamit ng GPU)</string>
     <string name="agvn_add_from_phone">Magdagdag ng game na nasa phone na</string>

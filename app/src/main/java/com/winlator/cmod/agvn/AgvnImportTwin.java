@@ -23,7 +23,8 @@ import java.util.concurrent.Executors;
  * Unity's company and product or the title without its version): asked once before it is added, saying where the copy
  * in the library is. A player who downloaded or unpacked a game twice got two entries, each with its own settings, and
  * fixed one while playing the other ({@link AgvnGameTwin}). Nothing is refused: "Thêm cả hai" adds it exactly as
- * before (a new version still joins the old one's container and saves). The same folder added again is no second copy
+ * before (a new version still joins the old one's container and saves), and "Đây là bản mới" gives it the old one's
+ * settings, keys, cover and play time too ({@link AgvnNewVersion}). The same folder added again is no second copy
  * and is not asked about. When the copy in the library is not where its card says, it most likely is this very one, moved:
  * "Dùng lại mục cũ" gives its card this folder ({@link AgvnMovedGame#point}), with all the player set.
  */
@@ -76,34 +77,30 @@ final class AgvnImportTwin {
     }
 
     private static void show(MainActivity a, AgvnGameImporter.Candidate c, Shortcut twin, File dir, boolean there, Runnable proceed) {
-        String old = where(a, dir), now = where(a, c.gameDir);
+        String message = a.getString(there ? R.string.agvn_dup_message : R.string.agvn_dup_message_gone, twin.name, where(a, dir), where(a, c.gameDir));
         new AlertDialog.Builder(a)
                 .setTitle(R.string.agvn_dup_title)
-                .setMessage(a.getString(there ? R.string.agvn_dup_message : R.string.agvn_dup_message_gone, twin.name, old, now))
-                .setPositiveButton(R.string.agvn_dup_keep_both, (d, w) -> proceed.run())
-                .setNeutralButton(R.string.agvn_dup_show, (d, w) -> info(a, twin, dir, there, old, proceed))
+                .setMessage(message + "\n\n" + a.getString(R.string.agvn_nc_ver_had, twin.name, AgvnGameVersions.exeOf(twin).getName(), played(a, twin))
+                        + "\n\n" + a.getString(R.string.agvn_nc_ver_hint))
+                .setPositiveButton(R.string.agvn_nc_ver_new, (d, w) -> {
+                    c.newOf = twin;
+                    proceed.run();
+                })
+                .setNeutralButton(R.string.agvn_dup_keep_both, (d, w) -> proceed.run())
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();
     }
 
-    /** The copy in the library: its folder, its exe, when it was last played. */
-    private static void info(MainActivity a, Shortcut twin, File dir, boolean there, String old, Runnable proceed) {
+    /** The day {@code twin} was last played, in words. */
+    private static String played(MainActivity a, Shortcut twin) {
         long last = 0;
         try {
             last = Long.parseLong(twin.getExtra("lastRunAt"));
         } catch (NumberFormatException e) {
             // never played
         }
-        String played = last > 0 ? DateUtils.formatDateTime(a, last, DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR)
+        return last > 0 ? DateUtils.formatDateTime(a, last, DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR)
                 : a.getString(R.string.agvn_dup_never_played);
-        String message = a.getString(R.string.agvn_dup_info, old, AgvnGameVersions.exeOf(twin).getName(), played);
-        if (!there) message += "\n\n" + a.getString(R.string.agvn_dup_info_gone);
-        new AlertDialog.Builder(a)
-                .setTitle(twin.name)
-                .setMessage(message)
-                .setPositiveButton(R.string.agvn_dup_keep_both, (d, w) -> proceed.run())
-                .setNegativeButton(R.string.agvn_cancel, null)
-                .show();
     }
 
     /** The game folder of a library entry: the one it was added from, else its exe's. */

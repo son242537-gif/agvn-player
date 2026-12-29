@@ -574,9 +574,6 @@
     <string name="agvn_dup_message">The library already has \"%1$s\", stored in:\n%2$s\n\nThe copy you are adding is in another folder:\n%3$s\n\nIf you keep both, the library has two entries for the same game, each with its own settings.</string>
     <string name="agvn_dup_message_gone">The library already has \"%1$s\", which was stored in:\n%2$s\n(that folder is no longer on the phone)\n\nThe copy you are adding is in:\n%3$s\n\nIf you keep both, the library has two entries for the same game. The old entry can no longer run; you can remove it in the library.</string>
     <string name="agvn_dup_keep_both">Keep both</string>
-    <string name="agvn_dup_show">See the existing copy</string>
-    <string name="agvn_dup_info">Folder: %1$s\nProgram: %2$s\nLast played: %3$s</string>
-    <string name="agvn_dup_info_gone">This folder is no longer on the phone: this entry can no longer run.</string>
     <string name="agvn_dup_never_played">never</string>
     <string name="agvn_sharp_switch">Sharpen the picture when it is stretched to the screen (uses a little more GPU)</string>
     <string name="agvn_add_from_phone">Add a game already on the phone</string>

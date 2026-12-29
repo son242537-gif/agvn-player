@@ -198,12 +198,15 @@ public final class AgvnImportDialog {
         File exe = new File(candidate.gameDir, candidate.exe);
         Container own = known != null ? known : holding(ctx, exe);
         // AGVN: another version of a game in the library joins its container, where its saves are
-        Shortcut older = own != null ? null : AgvnGameVersions.older(library, candidate.profile.name, exe);
+        Shortcut older = candidate.newOf != null ? candidate.newOf
+                : own != null ? null : AgvnGameVersions.older(library, candidate.profile.name, exe);
         Container container = own != null ? own : older != null ? older.container : AgvnWine10.forImport(ctx);
         if (container == null) throw new IllegalStateException("no container");
         FileManagerFragment.ensureExternalStorageMapped(container, exe); // a memory card's game: its drive letter
         Shortcut game = new Shortcut(container, AgvnGameImporter.importGame(ctx, container, candidate, tier));
-        return new AgvnAdded(game, older != null ? AgvnGameVersions.copyFolderSaves(ctx, older, game) : null);
+        boolean taken = candidate.newOf != null && AgvnNewVersion.take(ctx, older, game); // first: where it saves goes by how it runs
+        String saves = older != null ? AgvnGameVersions.copyFolderSaves(ctx, older, game) : null;
+        return new AgvnAdded(game, taken ? AgvnNewVersion.told(ctx, game, saves) : saves);
     }
 
     /** The container on whose drive C the game is (an installer put it there), or null: it runs in that one only. */

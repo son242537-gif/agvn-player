@@ -73,4 +73,18 @@
     <string name="agvn_nc_installer">Installer para sa PC ang \"%1$s\". Nasa loob pa nito ang game kaya hindi pa malalaro. May dalawang paraan:\n\n1. Patakbuhin ang installer sa PC, saka kopyahin sa phone ang buong folder ng na-install na game at idagdag sa app.\n\n2. I-download ang bersyon ng game na naka-install na: pag na-extract, folder na agad ng game ang lalabas, hindi installer.</string>
     <string name="agvn_nc_add_tap_file">May file na \"%1$s\" sa folder na ito, pero hindi sigurado ang app kung laro ito. Kung laro nga, i-tap ang \"Pumili ng ibang folder\", buksan ang folder na ito at i-tap ang file na iyon.</string>
     <string name="agvn_nc_add_file_unread">Hindi pa mabuksan ng app ang file na \"%1$s\": naka-lock ito, sira, o uri na hindi pa nababasa ng app. Hanapin ang kumpletong bersyon ng laro para sa Windows (may .exe file), saka i-tap ang .exe para idagdag.</string>
+    <string name="agvn_nc_ver_new">Bagong bersyon ito</string>
+    <string name="agvn_nc_ver_had">Ang kopya mo ng \"%1$s\": program na %2$s, huling nilaro: %3$s.</string>
+    <string name="agvn_nc_ver_hint">Kung bagong bersyon ng larong ito ang idinadagdag mo, i-tap ang \"Bagong bersyon ito\": kokopyahin sa bago ang settings, mga key, cover, oras ng paglalaro at mga save ng luma. Mananatili ang lumang bersyon.</string>
+    <string name="agvn_nc_ver_taken">Dala na rin dito ang settings, mga key, cover at oras ng paglalaro ng luma. Nasa library pa ang lumang bersyon. Kapag tumakbo nang maayos ang bago, tatanungin ka ng app kung buburahin ang luma.</string>
+    <string name="agvn_nc_ver_title">Burahin ang lumang bersyon?</string>
+    <string name="agvn_nc_ver_ask">Tumakbo nang maayos ang bagong bersyong \"%1$s\". Ang lumang bersyong \"%2$s\" ay nasa:\n%3$s\n(%4$s ang laki)\n\nKapag binura ang luma, mabubura ang buong folder na ito at hindi na maibabalik. Tiyakin munang nasa bagong bersyon na ang lahat ng save mo.</string>
+    <string name="agvn_nc_ver_card">Tumakbo nang maayos ang bagong bersyong \"%1$s\". Gusto mo bang alisin sa library ang lumang bersyong \"%2$s\"? Ang entry lang ang aalisin ng app, walang buburahing file ng laro sa phone.</string>
+    <string name="agvn_nc_ver_delete">Burahin ang luma</string>
+    <string name="agvn_nc_ver_keep">Itago</string>
+    <string name="agvn_nc_ver_deleting">Binubura ang lumang bersyon…</string>
+    <string name="agvn_nc_ver_done">Nabura na ang lumang bersyong \"%1$s\".</string>
+    <string name="agvn_nc_ver_left">Naalis na sa library ang \"%1$s\", pero hindi nabura nang buo ang folder nito:\n%2$s\nPakibura ang natira gamit ang file manager.</string>
+    <string name="agvn_nc_ver_saves">Itinabi ang mga save ng lumang bersyon sa:\n%1$s</string>
+    <string name="agvn_nc_ver_failed">Walang binura ang app, dahil hindi makopya palabas ang mga save na nasa lumang bersyon. Baka puno na ang phone: magbakante muna, saka mo burahin ang luma.</string>
 </resources>

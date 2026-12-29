@@ -14,6 +14,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
 
+import com.winlator.cmod.MainActivity;
 import com.winlator.cmod.R;
 import com.winlator.cmod.container.Shortcut;
 
@@ -37,7 +38,9 @@ public final class AgvnDoctorDialog {
             AgvnSessionLog.finishPending(app);
             AgvnDoctorStore.awaitRelaunch(app);
             AgvnLightDoctor.check(app);
+            AgvnOldVersion old = AgvnOldVersion.ready(a); // the version a new one replaced, once that ran well
             a.runOnUiThread(() -> showIfPending(a));
+            if (old != null) a.runOnUiThread(() -> old.ask((MainActivity) a));
         }, "AgvnDoctor").start();
     }
 

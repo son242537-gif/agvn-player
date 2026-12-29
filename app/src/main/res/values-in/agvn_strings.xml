@@ -574,9 +574,6 @@
     <string name="agvn_dup_message">Pustaka sudah punya \"%1$s\", tersimpan di:\n%2$s\n\nSalinan yang sedang ditambahkan ada di folder lain:\n%3$s\n\nJika keduanya disimpan, pustaka punya dua entri untuk game yang sama, masing-masing dengan pengaturannya sendiri.</string>
     <string name="agvn_dup_message_gone">Pustaka sudah punya \"%1$s\", yang dulu tersimpan di:\n%2$s\n(folder itu sudah tidak ada di ponsel)\n\nSalinan yang sedang ditambahkan ada di:\n%3$s\n\nJika keduanya disimpan, pustaka punya dua entri untuk game yang sama. Entri lama tidak bisa dijalankan lagi; Anda bisa menghapusnya di pustaka.</string>
     <string name="agvn_dup_keep_both">Simpan keduanya</string>
-    <string name="agvn_dup_show">Lihat salinan yang ada</string>
-    <string name="agvn_dup_info">Folder: %1$s\nProgram: %2$s\nTerakhir dimainkan: %3$s</string>
-    <string name="agvn_dup_info_gone">Folder ini sudah tidak ada di ponsel: entri ini tidak bisa dijalankan lagi.</string>
     <string name="agvn_dup_never_played">belum pernah</string>
     <string name="agvn_sharp_switch">Pertajam gambar saat diperbesar ke layar (memakai sedikit lebih banyak GPU)</string>
     <string name="agvn_add_from_phone">Tambah game yang sudah ada di ponsel</string>

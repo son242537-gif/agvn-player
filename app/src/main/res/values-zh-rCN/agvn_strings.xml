@@ -574,9 +574,6 @@
     <string name="agvn_dup_message">游戏库里已有“%1$s”，位于：\n%2$s\n\n你正在添加的这份在另一个文件夹：\n%3$s\n\n两份都保留的话，游戏库里会有同一个游戏的两个条目，各有各的设置。</string>
     <string name="agvn_dup_message_gone">游戏库里已有“%1$s”，原先位于：\n%2$s\n（该文件夹已不在手机上）\n\n你正在添加的这份位于：\n%3$s\n\n两份都保留的话，游戏库里会有同一个游戏的两个条目。旧条目已无法运行，可以在游戏库里删除。</string>
     <string name="agvn_dup_keep_both">两份都保留</string>
-    <string name="agvn_dup_show">查看已有的那份</string>
-    <string name="agvn_dup_info">文件夹：%1$s\n程序：%2$s\n上次游玩：%3$s</string>
-    <string name="agvn_dup_info_gone">该文件夹已不在手机上：这个条目已无法运行。</string>
     <string name="agvn_dup_never_played">从未玩过</string>
     <string name="agvn_sharp_switch">拉伸到屏幕时锐化画面（多占用一点 GPU）</string>
     <string name="agvn_add_from_phone">添加手机里已有的游戏</string>
