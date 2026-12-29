@@ -42,7 +42,7 @@ final class AgvnProfileSwitch {
         Map<String, String> changes = AgvnReimport.changes(extras, given(extras, old, rules, s), given(extras, p, rules, s));
         File copy = new File(s.getExtra(AgvnGameImporter.EXTRA_PROFILE_PATH));
         remember(state, extras, changes, copy.isFile() ? FileUtils.readString(copy) : null);
-        put(s, changes);
+        put(s, moved(changes, extras));
         p.name = s.name;
         if (old.exe != null && !old.exe.trim().isEmpty()) p.exe = old.exe; // the exe this entry was added for
         copy.getParentFile().mkdirs();
@@ -58,6 +58,18 @@ final class AgvnProfileSwitch {
         if (light != null) out.put(AgvnHtmlGame.EXTRA_RUNNER, light.runner);
         if (light != null && light.index != null) out.put(AgvnHtmlGame.EXTRA_INDEX, light.index);
         return out;
+    }
+
+    /**
+     * {@code changes} of a game with {@code extras}, and its page's saves go with it when they change the way it runs
+     * ({@link AgvnPageSaveMove}): the page they are found by stays, also where only Windows is left.
+     */
+    static Map<String, String> moved(Map<String, String> changes, Map<String, String> extras) {
+        if ("".equals(changes.get(AgvnHtmlGame.EXTRA_INDEX))) changes.remove(AgvnHtmlGame.EXTRA_INDEX);
+        String was = extras.getOrDefault(AgvnHtmlGame.EXTRA_RUNNER, ""), is = changes.getOrDefault(AgvnHtmlGame.EXTRA_RUNNER, was);
+        String mark = AgvnRepairEnd.wayBack(extras.getOrDefault(AgvnPageSaveMove.EXTRA, ""), was, is);
+        changes.put(AgvnPageSaveMove.EXTRA, mark != null ? mark : "");
+        return changes;
     }
 
     private static void put(Shortcut s, Map<String, String> extras) {
@@ -101,7 +113,8 @@ final class AgvnProfileSwitch {
     /** {@code s} back on its former profile, once; the caller saves {@code state}. */
     static void back(Shortcut s, Properties state) {
         String copy = state.getProperty(COPY, "");
-        put(s, back(state, AgvnReimport.extras(s.file)));
+        Map<String, String> extras = AgvnReimport.extras(s.file);
+        put(s, moved(back(state, extras), extras));
         if (!copy.isEmpty()) FileUtils.writeString(new File(s.getExtra(AgvnGameImporter.EXTRA_PROFILE_PATH)), copy);
         forget(state);
     }

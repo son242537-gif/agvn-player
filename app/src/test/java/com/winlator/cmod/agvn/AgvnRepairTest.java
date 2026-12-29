@@ -366,5 +366,7 @@ public class AgvnRepairTest {
         assertNull("it has not started since: they are there", AgvnRepairEnd.wayBack("1", "wine", "html"));
         assertNull(AgvnRepairEnd.wayBack("", "html", "html"));
         assertEquals("not asked yet", "1", AgvnRepairEnd.wayBack("1", "html", "html"));
+        assertNull("both are Windows", AgvnRepairEnd.wayBack("", "", "wine"));
+        assertEquals("1", AgvnRepairEnd.wayBack("", "", "html"));
     }
 }

@@ -120,7 +120,8 @@ final class AgvnRepairEnd {
      * that has not started since the fix has its saves where it goes back to.
      */
     static String wayBack(String mark, String was, String is) {
-        return mark.isEmpty() == was.equals(is) ? null : "1";
+        boolean same = was.equals(is) || !AgvnHtmlGame.isLight(was) && !AgvnHtmlGame.isLight(is); // "" is Windows too
+        return mark.isEmpty() == same ? null : "1";
     }
 
     /**
