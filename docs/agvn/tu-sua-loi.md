@@ -5862,7 +5862,10 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - Lần mở lại lên hình: cả máy mở game không có thư viện từ đó (`agvn_fastdir_off_phone`, mục 0.1.139 bên dưới). Chưa
     lên hình thì chưa nhớ gì cho máy; lần mở kế vẫn không có thư viện, phòng khi người chơi thoát sớm
     (`agvnSafeStart=silent`).
-  - Hai lần không có thư viện đều không lên: thư viện không phải thủ phạm. Bật lại, và app không tự mở lại game đó nữa.
+  - Hai lần không có thư viện đều không lên: thư viện không phải thủ phạm. Bật lại, và app không tự mở lại game đó nữa
+    (`agvnSafeStart=no:2`).
+  - Game mang dấu `no` (một lần thử không lên, có khi chỉ vì người chơi thoát sớm) cũng được mở lại như vậy khi Wine
+    treo. Bản 0.1.147 trở về trước coi `no` là xong, nên game đó treo mãi, kể cả trên máy đã biết là kẹt vì thư viện.
   - Phiên bị tắt như vậy không tính cho game hay cho cách sửa đang thử: "Tự sửa lỗi" bỏ qua, `tom-tat.txt` ghi "Wine bị
     treo lúc mở: app tự tắt để mở lại game".
   - `su-kien.txt`: "Wine bị treo lúc mở: 30 giây không ghi dòng nào…" kèm các tiến trình Wine; phiên sau có "Ở lần mở trước

@@ -27,6 +27,7 @@ public class AgvnSafeStartTest {
         assertArrayEquals(new String[]{"no", "3", "0"}, AgvnSafeStart.next("try", 2, true));
         assertArrayEquals(new String[]{"no", "9", "0"}, AgvnSafeStart.next("no", 8, true));
         assertArrayEquals(new String[]{"no", "0", "0"}, AgvnSafeStart.next("no", 4, false));
+        assertArrayEquals(new String[]{"no:2", "9", "0"}, AgvnSafeStart.next("no:2", 8, true));
     }
 
     @Test
@@ -98,12 +99,31 @@ public class AgvnSafeStartTest {
         assertFalse("nothing is kept for the phone: no start without it came up", phone.off);
     }
 
+    /** Up to 0.1.147 one trial left early said "no" for good: each start hung, on a phone known for the library too. */
+    @Test
+    public void aGameAnOlderAppGaveUpOnIsStartedAgainWithoutItOnce() {
+        for (boolean known : new boolean[]{false, true}) {
+            Phone phone = new Phone(true, false);
+            phone.off = known;
+            Game game = new Game();
+            game.state = "no";
+            assertEquals("with hangs, again without up", phone.open(game));
+            assertEquals("without up", phone.open(game));
+        }
+        Phone phone = new Phone(true, true);
+        Game game = new Game();
+        game.state = "no";
+        assertEquals("with hangs, again without hangs", phone.open(game));
+        assertEquals("without hangs", phone.open(game));
+        for (int i = 0; i < 5; i++) assertEquals("now it is for good", "with hangs", phone.open(game));
+    }
+
     @Test
     public void aTrialAfterAHangMayBeLeftEarlyOnce() {
         assertArrayEquals(new String[]{"silent", "0", "1"}, AgvnSafeStart.next("silent", 0, false));
         assertArrayEquals(new String[]{"silent", "1", "1"}, AgvnSafeStart.next("silent", 0, true));
-        assertArrayEquals(new String[]{"no", "2", "0"}, AgvnSafeStart.next("silent", 1, true));
-        assertNull("without the library it did not come up either", AgvnSafeStart.afterHang("no"));
+        assertArrayEquals(new String[]{"no:2", "2", "0"}, AgvnSafeStart.next("silent", 1, true));
+        assertNull("without the library it did not come up either", AgvnSafeStart.afterHang("no:2"));
     }
 
     /** The third start came up on those phones (14/12/2026): one game's trial that came up serves the whole phone. */
@@ -116,6 +136,7 @@ public class AgvnSafeStartTest {
         // a game whose own trial did not help keeps the library, whatever the phone says
         org.junit.Assert.assertFalse(AgvnSafeStart.without(AgvnSafeStart.next("no", 0, false), true));
         org.junit.Assert.assertFalse(AgvnSafeStart.without(AgvnSafeStart.next("try", 2, true), true));
+        org.junit.Assert.assertFalse(AgvnSafeStart.without(AgvnSafeStart.next("silent", 1, true), true));
     }
 
     /** 0.1.140: the library made anew gets one start where the old one was turned off, and only one. */

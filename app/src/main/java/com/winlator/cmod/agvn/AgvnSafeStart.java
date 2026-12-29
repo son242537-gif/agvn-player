@@ -39,7 +39,8 @@ public final class AgvnSafeStart {
     static final String EXTRA_MISSES = "agvnStartMisses";
     /**
      * "" (never tried), "try" (this start is the trial), "silent" (Wine hung with the library in: the next starts are the
-     * trial), "keep" (it helped), "no" (it did not).
+     * trial), "keep" (it helped), "no" (one start without it did not come up, or the player left it early: for good up
+     * to 0.1.147, now until a hang brings "silent"), "no:2" (the two starts after a hang did not come up either).
      */
     static final String EXTRA_STATE = "agvnSafeStart";
     static final int MISSES = 2;
@@ -67,10 +68,11 @@ public final class AgvnSafeStart {
             case "try": // the trial itself did not come up (had it, up() made it "keep"): not tried again
                 return lastMissed ? new String[]{"no", String.valueOf(now), "0"} : new String[]{"try", "0", "1"};
             case "silent": // two starts, so that a player who leaves the first one early does not lose the way out
-                return now >= MISSES ? new String[]{"no", String.valueOf(now), "0"}
+                return now >= MISSES ? new String[]{"no:2", String.valueOf(now), "0"}
                         : new String[]{"silent", String.valueOf(now), "1"};
             case "no":
-                return new String[]{"no", String.valueOf(now), "0"};
+            case "no:2":
+                return new String[]{state, String.valueOf(now), "0"};
             default:
                 return now >= MISSES ? new String[]{"try", String.valueOf(now), "1"} : new String[]{"", String.valueOf(now), "0"};
         }
@@ -81,14 +83,14 @@ public final class AgvnSafeStart {
         return "try".equals(state) || "silent".equals(state);
     }
 
-    /** The state after a start in which Wine hung with the library in; null for a game that did not come up without it. */
+    /** The state after a start that hung with the library in; null once two starts without it did no better. */
     static String afterHang(String state) {
-        return "no".equals(state) ? null : "silent";
+        return "no:2".equals(state) ? null : "silent";
     }
 
     /** True when this start runs without the library: by the game's own state, or by the phone's. */
     static boolean without(String[] next, boolean phoneOff) {
-        return "1".equals(next[2]) || phoneOff && !"no".equals(next[0]);
+        return "1".equals(next[2]) || phoneOff && !next[0].startsWith("no");
     }
 
     /**
@@ -123,7 +125,7 @@ public final class AgvnSafeStart {
             s.putExtra(EXTRA_MISSES, "0".equals(next[1]) ? null : next[1]);
             s.putExtra(EXTRA_PENDING, "1");
             // not on a game's own trial start, which is there to run without the library
-            boolean affected = phoneOff && !"no".equals(next[0]) && !trial(next[0]) || "keep".equals(next[0]);
+            boolean affected = phoneOff && !next[0].startsWith("no") && !trial(next[0]) || "keep".equals(next[0]);
             String had = prefs == null ? "" : prefs.getString(PREF_RETEST, "");
             String[] again = retest(had, affected && prefs != null && !env.has(AgvnFastDir.ENV));
             if (prefs != null && !again[0].equals(had)) prefs.edit().putString(PREF_RETEST, again[0]).apply();
@@ -147,7 +149,7 @@ public final class AgvnSafeStart {
             else if (safe && !"1".equals(next[2])) note = "Trên máy này một game từng chỉ lên hình khi không có \"Tra tệp"
                     + " nhanh\" (libagvnfastdir.so): mọi game mở như vậy";
             else if (safe) note = "Game này từng chỉ lên hình khi không có \"Tra tệp nhanh\" (libagvnfastdir.so): app mở như vậy";
-            else if ("no".equals(next[0]) && trial(was)) note = "Lần mở thử không có \"Tra tệp nhanh\" cũng không"
+            else if (next[0].startsWith("no") && trial(was)) note = "Lần mở thử không có \"Tra tệp nhanh\" cũng không"
                     + " lên hình: bật lại, không thử nữa";
         } catch (RuntimeException e) {
             android.util.Log.w("AGVN", "safe start not decided", e);
