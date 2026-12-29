@@ -37,6 +37,15 @@ public class AgvnDriverTestTest {
     }
 
     @Test
+    public void withoutAnInterruptedPictureItSaysNothingOfTheDriver() {
+        String none = DRAWN.replace("interrupted=11", "interrupted=0");
+        assertEquals(AgvnDriverTest.Answer.UNKNOWN, AgvnDriverTest.answer(none + "wrong-interrupted=0\n"));
+        assertTrue("the log tells why", AgvnDriverTest.line(none + "wrong-interrupted=0\n")
+                .contains("sai 0 / 0 / 0 điểm (vẽ liền / vẽ hai lượt / bị ngắt) · 0 trên 12 ảnh bị ngắt thật"));
+        assertEquals("wrong is wrong all the same", AgvnDriverTest.Answer.WRONG, AgvnDriverTest.answer(none + "wrong-interrupted=9\n"));
+    }
+
+    @Test
     public void aTestThatNeverEndedIsTheDrivers() {
         assertEquals("process gone at once", AgvnDriverTest.Answer.ENDED, AgvnDriverTest.answer(BEGUN));
         assertEquals("turnip26.2.0 · tắt luôn app thử", AgvnDriverTest.line(BEGUN));

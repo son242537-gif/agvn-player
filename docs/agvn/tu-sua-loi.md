@@ -531,7 +531,7 @@ Các cách sửa mới (`AgvnRepairFixes`), mỗi cách đổi một cấu hình
   vẽ liền, vẽ hai lượt, rồi 12 lần trong lúc một việc gấp hơn liên tục ngắt GPU. Lỗi của Turnip trên Adreno 710, 720, 722
   chỉ ra khi GPU bị ngắt (Mesa `65dba12a`). Chạy trong tiến trình `:driver`, nên driver treo hay văng thì app vẫn còn. App chỉ
   nói kết quả, không tự đổi driver; `thiet-bi.txt` có dòng `Driver vẽ ảnh mẫu`. Vẽ đúng chưa phải là driver không có lỗi:
-  game dùng nhiều lệnh hơn ảnh mẫu. Thử phần vẽ trên PC: `scripts/agvn/drivertest/run-test.sh`.
+  game dùng nhiều lệnh hơn ảnh mẫu. Không ảnh nào bị ngắt thật thì app nói chưa thử được. Thử phần vẽ trên PC: `scripts/agvn/drivertest/run-test.sh`.
 - **"Thử driver đồ họa …"** (`driver-part`, `AgvnDriverFix`, chưa thử máy, còn ẩn vì chưa gói nào được đăng): một driver phải
   tải, cho lỗi nào có cách "Đổi driver đồ họa" (`driver-other`). Đang ở driver tải thêm thì `driver-other` đứng đầu và là đường
   về; đã thử mà vẫn lỗi thì tới các cách khác. Turnip tải thêm mang theo được OpenGL freedreno của riêng nó (`AgvnGlPair`). Gói, chip và cách bật: "Driver đồ họa tải thêm" trong [`hieu-nang-moi-may.md`](./hieu-nang-moi-may.md).

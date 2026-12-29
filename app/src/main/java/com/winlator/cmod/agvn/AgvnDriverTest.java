@@ -17,7 +17,10 @@ import java.util.Properties;
 final class AgvnDriverTest {
     static final String FILE = "agvn-driver-test.txt";
 
-    /** RIGHT: every picture as it must be. ENDED: the driver took the test's process down, or never finished a picture. */
+    /**
+     * RIGHT: every picture as it must be. ENDED: the driver took the test's process down, or never finished a picture.
+     * UNKNOWN: it could not begin, or no picture was interrupted, so the fault it looks for had no chance to show.
+     */
     enum Answer { RIGHT, WRONG, ENDED, UNKNOWN }
 
     private AgvnDriverTest() {}
@@ -39,7 +42,8 @@ final class AgvnDriverTest {
         Properties p = parse(report);
         if (report.isEmpty() || p.containsKey("error")) return Answer.UNKNOWN;
         if (p.containsKey("hung") || !p.containsKey("wrong-interrupted")) return Answer.ENDED; // it wrote its last line last
-        return number(p, "wrong-plain") + number(p, "wrong-cut") + number(p, "wrong-interrupted") > 0 ? Answer.WRONG : Answer.RIGHT;
+        if (number(p, "wrong-plain") + number(p, "wrong-cut") + number(p, "wrong-interrupted") > 0) return Answer.WRONG;
+        return number(p, "interrupted") > 0 ? Answer.RIGHT : Answer.UNKNOWN;
     }
 
     /** Pictures compared: one plain, one in two passes, and those drawn while the GPU was taken away. */
@@ -52,9 +56,8 @@ final class AgvnDriverTest {
         if (report.isEmpty()) return null;
         Properties p = parse(report);
         String head = p.getProperty("driver", "?") + (p.containsKey("gpu") ? " · " + p.getProperty("gpu") : "") + " · ";
+        if (p.containsKey("error")) return head + "không thử được (" + p.getProperty("error") + ")";
         switch (answer(report)) {
-            case UNKNOWN:
-                return head + "không thử được (" + p.getProperty("error", "?") + ")";
             case ENDED:
                 return head + (p.containsKey("hung") ? "treo (" + p.getProperty("hung") + ")" : "tắt luôn app thử");
             default:
