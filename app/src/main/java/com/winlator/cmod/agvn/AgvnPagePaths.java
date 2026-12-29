@@ -3,6 +3,8 @@ package com.winlator.cmod.agvn;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
@@ -14,7 +16,7 @@ import java.util.regex.Pattern;
  * For {@link AgvnWindowsPageSaves}.
  */
 final class AgvnPagePaths {
-    /** The Windows user folder is '/' to an Electron game's main script (html-electron-main.js); AppData is there for any page. */
+    /** The Windows user folder is '/' to a page (os.homedir()) and to an Electron game's main script, as the game's is. */
     private static final Pattern USER = Pattern.compile("/(?:Desktop|Documents|Downloads|Music|Pictures|Saved Games|Videos)/.*");
     /** In a save folder, or a save by its own name; a script or a page of the game is none. */
     private static final Pattern SAVE = Pattern.compile("(?i)(?!.*\\.(?:js|css|html?)$)/(?:(?:.*/)?(?:user)?sav[^/]*/.*|.*sav[^/]*)");
@@ -33,22 +35,50 @@ final class AgvnPagePaths {
     }
 
     /**
-     * Windows' file for {@code path}, there or not. Null for one that may not go there: in an app.asar, or in the place of a
-     * file of the game that is no save by its name or its folder.
+     * Windows' file for {@code path}, there or not. Null for one that may not go there, in the place of a file of the game
+     * that is no save by its name or its folder, and for one that may be meant for more than one place: the page knows the
+     * user folder, the exe's and its own all as '/'.
      */
     File of(String path) {
-        if ((path + "/").contains("/../")) return null;
-        if (user(path)) {
-            String[] parts = path.split("/"); // "", AppData, Roaming, the game's name; or "", Documents, the name
-            int name = path.startsWith("/AppData/") ? 3 : 2;
-            return profile != null && !(parts.length > name && taken.contains(parts[name])) ? new File(profile, path.substring(1)) : null;
+        String[] parts = path.split("/"); // "", then a folder or the file
+        if ((path + "/").contains("/../") || parts.length < 2) return null;
+        if (pc(path)) return AgvnAsar.archiveOf(new File(gameDir, in(path))) == null ? save(gameDir, in(path)) : null;
+        boolean data = path.startsWith("/AppData/"), ours = there("/" + parts[1]) != null || find(gameDir, "/" + parts[1]) != null;
+        if (data || USER.matcher(path).matches() || !ours && profile != null && new File(profile, parts[1]).exists()) {
+            if (profile == null || !data && ours) return null;
+            for (int i = 1; i < Math.min(parts.length, 4); i++) if (taken.contains(parts[i])) return null; // AppData/Roaming/<name>
+            return at(profile, path);
         }
-        if (AgvnAsar.archiveOf(new File(root(path), in(path))) != null) return null;
-        File there = there(path);
-        if (there == null) return new File(root(path), in(path).substring(1));
-        if (!there.isFile() || !SAVE.matcher(in(path)).matches()) return null;
-        // packed with the pages: on Windows the game writes beside its exe
-        return packed(there) ? new File(root(path), in(path).substring(1)) : there;
+        if (parts[1].startsWith(".")) return null; // mostly in the user folder
+        File root = AgvnWebPackPlace.savesIn(pages);
+        if (root.equals(gameDir)) return save(root, path);
+        // what Windows has already tells whether the game goes by its page's folder or by the exe's (process.cwd(), execPath)
+        for (String known : new String[]{path, "/" + parts[1]}) {
+            boolean page = there(known) != null, exe = find(gameDir, known) != null;
+            if (page != exe) return save(exe ? gameDir : root, path);
+        }
+        return electron ? null : save(root, path); // an app.asar takes none, and beside resources/app both are common
+    }
+
+    private File save(File root, String path) {
+        File there = root.equals(AgvnWebPackPlace.savesIn(pages)) ? there(path) : find(root, path);
+        // one packed with the pages: on Windows the game writes beside its exe
+        return there == null || there.isFile() && SAVE.matcher(path).matches() ? at(root, path) : null;
+    }
+
+    /** {@code path} in {@code root}, by the names of what is there in any case, as Windows finds it. */
+    private static File at(File root, String path) {
+        File out = root;
+        for (String part : path.split("/")) {
+            if (part.isEmpty() || part.equals(".")) continue;
+            File exact = new File(out, part), other = exact.exists() ? null : AgvnHtmlNames.find(out, part);
+            out = other != null ? other : exact;
+        }
+        return out;
+    }
+
+    private static File find(File root, String path) {
+        return AgvnHtmlFs.walk(root, path.replace("%", "%25"));
     }
 
     /** Those of the files the page wrote that have a place on Windows, by their paths. */
@@ -62,37 +92,34 @@ final class AgvnPagePaths {
     }
 
     /**
-     * True when one of them stays behind on the way to "Chạy nhẹ" ({@code light}) or to Windows: the other side has another
-     * file in its place, which is the game's own for all the app knows.
+     * True when one of them stays behind on the way to "Chạy nhẹ" ({@code light}) or to Windows: it may be meant for more
+     * than one place, or another file is there, which is the game's own for all the app knows.
      */
     boolean leaves(AgvnPageWritten own, boolean light) throws IOException {
         for (String path : own.paths()) {
             if (of(path) != null) continue;
-            File there = there(path);
-            if (there == null ? !light : !own.same(path, there) && (!light || own.older(path, there))) return true;
+            boolean same = false, older = false;
+            for (File there : pc(path) ? Collections.singletonList(find(gameDir, in(path)))
+                    : Arrays.asList(there(path), find(gameDir, path), profile != null ? find(profile, path) : null)) {
+                if (there == null) continue;
+                boolean one = own.same(path, there);
+                same |= one;
+                older |= !one && own.older(path, there);
+            }
+            if (light ? older : !same) return true;
         }
         return false;
     }
 
-    /** The game's own file at {@code path}, beside its exe or else among its pages; null for none. */
+    /** The game's own file or folder at {@code path} among its pages, or where those packed in its exe are on Windows. */
     private File there(String path) {
-        if (user(path)) return null;
-        String url = in(path).replace("%", "%25");
-        File found = AgvnHtmlFs.walk(root(path), url);
-        return found != null || pc(path) ? found : AgvnHtmlFs.walk(pages, url);
+        File found = find(AgvnWebPackPlace.savesIn(pages), path);
+        return found != null ? found : find(pages, path);
     }
 
-    /** True when the page finds {@code file}, Windows' for {@code path}, by itself: not in the user folder, nor behind one of its pages'. */
+    /** True when the page finds {@code file}, Windows' for {@code path}, by itself: not in another folder, nor behind one of its pages'. */
     boolean reads(String path, File file) {
-        return pc(path) || !user(path) && file.equals(AgvnHtmlFs.find(pages, path.replace("%", "%25")));
-    }
-
-    private boolean packed(File file) {
-        return !root("").equals(pages) && file.getPath().startsWith(pages.getPath() + File.separator);
-    }
-
-    private boolean user(String path) {
-        return path.startsWith("/AppData/") || electron && USER.matcher(path).matches();
+        return pc(path) || file.equals(AgvnHtmlFs.find(pages, path.replace("%", "%25")));
     }
 
     private static boolean pc(String path) {
@@ -100,10 +127,6 @@ final class AgvnPagePaths {
     }
 
     private static String in(String path) {
-        return pc(path) ? path.substring(AgvnElectronFiles.PREFIX.length()) : path;
-    }
-
-    private File root(String path) {
-        return pc(path) ? gameDir : AgvnWebPackPlace.savesIn(pages);
+        return path.substring(AgvnElectronFiles.PREFIX.length());
     }
 }

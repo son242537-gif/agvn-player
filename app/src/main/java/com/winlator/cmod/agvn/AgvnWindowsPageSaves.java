@@ -51,7 +51,7 @@ final class AgvnWindowsPageSaves {
         String in = electron ? "AppData/Roaming/" : "AppData/Local/";
         boolean there = false;
         if (profile != null) for (String name : names)
-            there |= new File(profile, in + name).isDirectory() || new File(profile, "Documents/" + name).isDirectory();
+            for (String at : new String[]{in, "Documents/", "Saved Games/", ""}) there |= new File(profile, at + name).isDirectory();
         if (there) taken.addAll(others.get());
         shared = names.removeIf(taken::contains) && names.isEmpty();
         paths = new AgvnPagePaths(gameDir, index.getParentFile(), profile, electron, taken);

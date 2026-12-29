@@ -141,7 +141,59 @@ public class AgvnPagePathsTest {
         for (String f : new String[]{"/js/save.js", "/save/index.html", "/data/actors.json", "/data", "/save/../../x"}) assertNull(f, paths.of(f));
         assertEquals(new File(game, "data/save1.json"), paths.of("/data/save1.json"));
         assertEquals("nothing is there", new File(game, "js/new.js"), paths.of("/js/new.js"));
-        assertEquals("a folder of the game's", new File(game, "Documents/a.txt"), paths.of("/Documents/a.txt"));
+    }
+
+    /** To a page of NW.js too the user folder is '/' (os.homedir()): its saves there went into the game's folder. */
+    @Test
+    public void whatThePageMeansByTheUserFolderIsThere() throws Exception {
+        AgvnPagePaths paths = new AgvnPagePaths(game, game, user, false, new TreeSet<>(Collections.singleton("other")));
+        assertEquals(new File(user, "Documents/sample/one.json"), paths.of("/Documents/sample/one.json"));
+        assertNull("another game's", paths.of("/Saved Games/other/one.json"));
+        assertNull("nobody knows", paths.of("/.sample/one.json"));
+        assertEquals("a new folder of the game's", new File(game, "sample/one.json"), paths.of("/sample/one.json"));
+        write(new File(user, "sample/two.json"), "");
+        assertEquals("the user's, who has one", new File(user, "sample/one.json"), paths.of("/sample/one.json"));
+        write(new File(game, "Documents/readme.txt"), "");
+        assertNull("the game has one of that name", paths.of("/Documents/sample/one.json"));
+        AgvnPageWritten own = new AgvnPageWritten(page("agvn_fs:/Documents/sample/one.json", "1"), written, 1_000_000);
+        assertTrue("told", paths.leaves(own, false));
+        assertFalse("nothing is there to miss", paths.leaves(own, true));
+        write(new File(user, "Documents/sample/one.json"), "2");
+        assertTrue("a newer one is", paths.leaves(own, true));
+    }
+
+    /** '/' is the page's folder and the exe's (process.cwd(), execPath), which are two for Electron. */
+    @Test
+    public void whatWindowsHasTellsWhichFolderAnElectronPageMeans() throws Exception {
+        File app = new File(game, "resources/app");
+        write(new File(app, "index.html"), "");
+        AgvnPagePaths paths = new AgvnPagePaths(game, app, user, true, Collections.emptySet());
+        assertNull("either", paths.of("/save/one.json"));
+        assertTrue("told", paths.leaves(new AgvnPageWritten(page("agvn_fs:/save/one.json", "1"), written, 0), false));
+        write(new File(game, "save/two.json"), "");
+        assertEquals(new File(game, "save/one.json"), paths.of("/save/one.json"));
+        assertFalse("the page looks in its own folder", paths.reads("/save/one.json", new File(game, "save/one.json")));
+        write(new File(app, "save/one.json"), "");
+        assertEquals(new File(app, "save/one.json"), paths.of("/save/one.json"));
+        assertNull("both have the folder", paths.of("/save/three.json"));
+
+        AgvnPagePaths packed = new AgvnPagePaths(game, new File(game, "resources/app.asar"), user, true, Collections.emptySet());
+        assertEquals("no archive is written to", new File(game, "save/one.json"), packed.of("/save/one.json"));
+        assertNull(packed.of("/other/one.json"));
+
+        AgvnPagePaths www = new AgvnPagePaths(game, new File(game, "www"), user, false, Collections.emptySet());
+        assertEquals("NW.js: the exe's, where it saved", new File(game, "save/one.json"), www.of("/save/one.json"));
+        assertEquals("else the page's", new File(game, "www/data/one.json"), www.of("/data/one.json"));
+    }
+
+    /** The phone's own storage knows "save" from "Save", Windows does not: of two folders it saw one. Tells on Linux only. */
+    @Test
+    public void aFolderIsFoundInAnyCase() throws Exception {
+        write(new File(game, "Save/Old/two.json"), "");
+        AgvnPagePaths paths = new AgvnPagePaths(game, game, user, false, Collections.emptySet());
+        assertEquals(new File(game, "Save/Old/new/one.json").getCanonicalPath(), paths.of("/save/old/new/one.json").getCanonicalPath());
+        write(new File(user, "Documents/Sample/two.json"), "");
+        assertEquals(new File(user, "Documents/Sample/one.json").getCanonicalPath(), paths.of("/Documents/sample/one.json").getCanonicalPath());
     }
 
     @Test
