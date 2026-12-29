@@ -85,7 +85,7 @@ final class AgvnPatchPlace {
             AgvnPatchPlace own = at(names, from, folder);
             if (own.known() > best.known()) best = own;
         }
-        if (best.known() > 0) return best;
+        if (best.known() > 0) return best.onlySaves() ? inPages(names, from, best) : best;
         File[] tops = from.listFiles(f -> !isNote(f.getName()) && !f.getName().equals(AgvnUnpack.NOMEDIA));
         if (tops == null || tops.length == 0) return null;
         Deque<String> open = new ArrayDeque<>(names.folders(""));
@@ -100,6 +100,13 @@ final class AgvnPatchPlace {
             if (dir.split("/").length < DEPTH) open.addAll(names.folders(dir));
         }
         return best.known() > 0 ? best : null;
+    }
+
+    /** Of {@code from} the game has only {@code saves} in its own folder: the rest may be in the pages the app unpacked ({@link AgvnWebPack}). */
+    private static AgvnPatchPlace inPages(Names names, File from, AgvnPatchPlace saves) {
+        String pages = names.folder("", AgvnWebPack.FOLDER), into = pages == null || saves.into.isEmpty() ? pages : names.folder(pages, saves.into);
+        AgvnPatchPlace place = into != null ? at(names, from, into) : saves;
+        return place.onlySaves() ? saves : place;
     }
 
     private static AgvnPatchPlace at(Names names, File from, String into) {
@@ -131,6 +138,12 @@ final class AgvnPatchPlace {
         int n = 0;
         for (String path : replaced) if (!isNote(path)) n++;
         return n;
+    }
+
+    /** The files the game has already are saves of an RPG Maker MV or MZ game, if any. */
+    private boolean onlySaves() {
+        for (String path : replaced) if (!isNote(path) && !path.matches("(?i)(" + AgvnWebPack.FOLDER + "/)?(www/)?save/.*")) return false;
+        return true;
     }
 
     /** The one folder of {@code dir}, with nothing beside it but something to read. */
