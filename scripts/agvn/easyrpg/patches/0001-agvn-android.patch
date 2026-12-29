@@ -4,12 +4,17 @@ AGVN Player: EasyRPG Player as libeasyrpg.so for the app's own screen (AgvnEasyR
 - A fatal error is written to $AGVN_EASYRPG_ERROR_FILE and the Player returns from main(), so the app shows it; the
   red page that waits for [ENTER] is not shown.
 - nativeFps for the app's HUD.
+- SDL 2, whose Java classes the app has: EasyRPG's own Android app is on SDL 3 since 0.8.2.
+- $AGVN_EASYRPG_ATB_ACTIVE: the battles of RPG Maker 2003 go on while the player chooses, as up to 0.8.1.1. Since 0.8.2
+  those of its English edition wait, as in RPG_RT.exe, unless the game or its player says otherwise.
+- A WAV file whose header states a wrong extra size plays, as up to 0.8.1.1: the bundled dr_wav refuses it since 0.14
+  (mackron/dr_libs issue 370, open on 29/12/2026).
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index a12ca82..e0e08a9 100644
+index 7e0fbc3..30d017a 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -1409,20 +1409,19 @@ else() # library
+@@ -1465,20 +1465,19 @@ else() # library
  			set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT easyrpg_libretro)
  		endif()
  	elseif(ANDROID AND ${PLAYER_TARGET_PLATFORM} MATCHES "^SDL.*$")
@@ -40,11 +45,50 @@ index a12ca82..e0e08a9 100644
  	else()
  		message(FATAL_ERROR "Unsupported library target platform ${PLAYER_TARGET_PLATFORM}")
  	endif()
+diff --git a/src/external/dr_wav.h b/src/external/dr_wav.h
+index 0c234a4..b9a6489 100644
+--- a/src/external/dr_wav.h
++++ b/src/external/dr_wav.h
+@@ -3513,8 +3513,9 @@ DRWAV_PRIVATE drwav_bool32 drwav_init__internal(drwav* pWav, drwav_chunk_proc on
+                 }
+ 
+                 /* Seek past any leftover bytes. For w64 the leftover will be defined based on the chunk size. */
++                /* AGVN: old tools wrote garbage as the extended size. Larger than the chunk: go back to the chunk's end, as dr_wav 0.13 did (dr_libs issue 370) */
+                 leftoverBytes = header.sizeInBytes - bytesReadSoFar;
+-                if (leftoverBytes > 0x7FFFFFFF) {
++                if (leftoverBytes > 0x7FFFFFFF && header.sizeInBytes > (drwav_uint64)bytesReadSoFar) {
+                     return DRWAV_FALSE;
+                 }
+ 
+diff --git a/src/filefinder_rtp.cpp b/src/filefinder_rtp.cpp
+index 73c739d..bfbca78 100644
+--- a/src/filefinder_rtp.cpp
++++ b/src/filefinder_rtp.cpp
+@@ -28,7 +28,7 @@
+ 
+ #if defined(USE_SDL) && defined(__ANDROID__)
+ #  include <jni.h>
+-#  include <SDL3/SDL_system.h>
++#  include <SDL_system.h> // AGVN Player: SDL 2, whose Java classes the app has
+ #endif
+ 
+ FileFinder_RTP::FileFinder_RTP(bool no_rtp, bool no_rtp_warnings, std::string rtp_path) {
+@@ -77,8 +77,8 @@ FileFinder_RTP::FileFinder_RTP(bool no_rtp, bool no_rtp_warnings, std::string rt
+ 	}
+ #elif defined(__ANDROID__)
+ 	// Invoke "String getRtpPath()" in EasyRPG Activity via JNI
+-	JNIEnv* env = (JNIEnv*)SDL_GetAndroidJNIEnv();
+-	jobject sdl_activity = (jobject)SDL_GetAndroidActivity();
++	JNIEnv* env = (JNIEnv*)SDL_AndroidGetJNIEnv();
++	jobject sdl_activity = (jobject)SDL_AndroidGetActivity();
+ 	jclass cls = env->GetObjectClass(sdl_activity);
+ 	jmethodID jni_getRtpPath = env->GetMethodID(cls , "getRtpPath", "()Ljava/lang/String;");
+ 	jstring return_string = (jstring)env->CallObjectMethod(sdl_activity, jni_getRtpPath);
 diff --git a/src/filesystem_root.cpp b/src/filesystem_root.cpp
-index 4cb3345..ae42fed 100644
+index 4eda56f..a6651d7 100644
 --- a/src/filesystem_root.cpp
 +++ b/src/filesystem_root.cpp
-@@ -18,19 +18,12 @@
+@@ -18,11 +18,6 @@
  #include "filesystem_root.h"
  #include "output.h"
  
@@ -53,7 +97,10 @@ index 4cb3345..ae42fed 100644
 -#  include "platform/android/filesystem_saf.h"
 -#endif
 -
- constexpr const std::string_view root_ns = "root://";
+ #ifdef USE_LIBRETRO
+ #  include "platform/libretro/filesystem_libretro.h"
+ #endif
+@@ -31,10 +26,8 @@ constexpr const std::string_view root_ns = "root://";
  
  RootFilesystem::RootFilesystem() : Filesystem("", FilesystemView()) {
  	// Add platform specific namespaces here
@@ -64,10 +111,34 @@ index 4cb3345..ae42fed 100644
 +	// AGVN Player: games are plain folders the app may read; the apk:// and content:// file systems of EasyRPG's
 +	// Android app call Java classes of that app, which AGVN Player does not have
  
- 	// IMPORTANT: This must be the last filesystem in the list, do not push anything to fs_list afterwards!
- 	fs_list.push_back(std::make_pair("file", std::make_unique<NativeFilesystem>("", FilesystemView())));
+ #ifdef USE_LIBRETRO
+ 	fs_list.push_back(std::make_pair("libretro", std::make_unique<LibretroFilesystem>("", FilesystemView())));
+diff --git a/src/game_system.h b/src/game_system.h
+index 60eaeb5..31ef0ae 100644
+--- a/src/game_system.h
++++ b/src/game_system.h
+@@ -19,6 +19,7 @@
+ #define EP_GAME_SYSTEM_H
+ 
+ // Headers
++#include <cstdlib>
+ #include <string>
+ #include <map>
+ #include <lcf/rpg/animation.h>
+@@ -577,7 +578,10 @@ inline bool Game_System::IsLoadedThisFrame() const {
+ 
+ inline Game_System::AtbMode Game_System::GetAtbMode() {
+ 	if (data.atb_mode == lcf::rpg::SaveSystem::AtbMode_atb_unspecified) {
+-		return Player::IsEnglish() ?
++		// AGVN Player: a game that was in the app before EasyRPG Player 0.8.2 keeps the battles it had there: until
++		// then no battle waited unless the game or its player said so
++		static const bool as_before = std::getenv("AGVN_EASYRPG_ATB_ACTIVE") != nullptr;
++		return Player::IsEnglish() && !as_before ?
+ 			lcf::rpg::SaveSystem::AtbMode_atb_wait :
+ 			lcf::rpg::SaveSystem::AtbMode_atb_active;
+ 	}
 diff --git a/src/output.cpp b/src/output.cpp
-index f12f569..48e9a80 100644
+index 71990d3..3a3ba8c 100644
 --- a/src/output.cpp
 +++ b/src/output.cpp
 @@ -40,6 +40,10 @@
@@ -164,11 +235,15 @@ index c133961..619fbaf 100644
  	extern std::function<void()> android_fn;
  	extern std::mutex android_mutex;
 diff --git a/src/platform/sdl/main.cpp b/src/platform/sdl/main.cpp
-index b0fc202..2474c28 100644
+index cb289d3..deb761f 100644
 --- a/src/platform/sdl/main.cpp
 +++ b/src/platform/sdl/main.cpp
-@@ -81,8 +81,19 @@ extern "C" int main(int argc, char* argv[]) {
- 	EpAndroid::env = (JNIEnv*)SDL_AndroidGetJNIEnv();
+@@ -80,11 +80,22 @@ int main(int argc, char* argv[]) {
+ #endif
+ 
+ #if defined(__ANDROID__)
+-	EpAndroid::env = (JNIEnv*)SDL_GetAndroidJNIEnv();
++	EpAndroid::env = (JNIEnv*)SDL_AndroidGetJNIEnv(); // AGVN Player: SDL 2
  #endif
  
 +#if defined(__ANDROID__)

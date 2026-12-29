@@ -512,18 +512,33 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
 
 ## Đợt 5: RPG Maker 2000/2003 (EasyRPG Player)
 
-Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B4), trên nhánh `agvn/p99-easyrpg`. **Chưa chạy
-trên máy thật nào.**
+Làm ngày 02/12/2026 ([`hoc-tu-app-khac.md`](./hoc-tu-app-khac.md), mục B4), trên nhánh `agvn/p99-easyrpg`. Bản 0.8.1.1
+đã chạy trên POCO với game tự dựng (2000 và 2003). Từ 29/12/2026 engine là bản 0.8.2, **chưa chạy trên máy thật nào**.
 
 - **Vì sao:** game RPG Maker 2000/2003 chạy bằng Windows phải qua Wine và giả lập x86, dù bản thân game rất nhẹ
   (320×240, 60 khung hình). EasyRPG Player là engine mã mở viết lại `RPG_RT.exe`, có sẵn bản Android. MTool cũng dùng
   nó (bản 0.8.1) cho loại game này.
-- **Nguồn và giấy phép:** EasyRPG Player 0.8.1.1 (GPL 3 hoặc mới hơn, hợp với app) cùng liblcf, ICU, SDL 2.28.1 và
+- **Nguồn và giấy phép:** EasyRPG Player 0.8.2 (GPL 3 hoặc mới hơn, hợp với app) cùng liblcf, ICU, SDL 2.28.1 và
   các thư viện âm thanh. Danh sách, cách ghim nguồn và bản vá: [`scripts/agvn/easyrpg/README.md`](../../scripts/agvn/easyrpg/README.md).
   Giấy phép đầy đủ nằm cuối màn "Giấy phép mã nguồn mở".
 - **Dựng:** `scripts/agvn/easyrpg/build-easyrpg.sh` ra `app/src/main/jniLibs/arm64-v8a/libeasyrpg.so` (9 MB, căn trang
   16 KB). SHA-256 ghi ở `easyrpg_so_sha256` trong `scripts/agvn/pins.txt`; bản dựng của app kiểm lại
   (`app/agvn-easyrpg.gradle`). APK nặng thêm khoảng 9 MB. Dựng được trên Linux và trên Windows (Git Bash).
+- **Nâng từ 0.8.1.1 lên 0.8.2 (29/12/2026):**
+  - Engine tự nhận thêm game đã sửa: các bản Maniac mới, vài plugin của DynRPG, PowerMode, và `RPG_RT.exe` đã đổi giới
+    hạn máu, sát thương, tiền. Máu của kẻ địch không còn bị chặn ở 99999. Game hỏng dữ liệu (nhóm quái không có, túi đồ
+    lệch) không làm engine dừng. Bản gốc 0.8.2 làm mất tiếng vài tệp WAV cũ; bản vá của app giữ các tệp đó có tiếng.
+  - **Trận đánh của RPG Maker 2003:** game làm bằng bản 2003 tiếng Anh nay tự ở kiểu "chờ" như trên Windows: kẻ địch
+    đứng yên khi người chơi chọn lệnh. Chỉ game thêm vào thư viện từ bản này mới vậy; game có sẵn giữ kiểu cũ, kẻ địch
+    vẫn đánh trong lúc chọn (`AgvnEasyRpgGame.battlesAsBefore`: thẻ không có `agvnEasyRpgOwnBattles` thì app đặt biến
+    `AGVN_EASYRPG_ATB_ACTIVE`). Muốn đổi một game có sẵn: xóa khỏi thư viện (giữ thư mục game) rồi thêm lại. Game có
+    lệnh đổi kiểu trong menu thì theo lựa chọn của người chơi.
+  - **Đã kiểm trên PC** (hai bản EasyRPG dựng cho Windows, cùng mã và bản vá, không phải thư viện Android): cùng một
+    chuỗi phím trên sáu game tự dựng (2000 và 2003, bản tiếng Nhật và tiếng Anh; đi lại, thoại, menu, trận đánh, lưu)
+    cho hình giống nhau từng điểm, trừ số phiên bản ở màn tiêu đề và dải dưới cùng của màn lưu. Chữ Nhật, Hàn, Trung,
+    Việt, Nga hiện như cũ. Save của bản này nạp được ở bản kia, cả hai chiều.
+  - **Quay lại 0.8.1.1:** hoàn tác commit đưa thư viện mới vào (thư viện, `pins.txt`, giấy phép và phần app nằm chung
+    một commit). Save của hai bản đọc được qua lại.
 - **Trong app:**
   - **Nhận diện** (`AgvnEasyRpgGame`): thư mục có `RPG_RT.ldb` và `RPG_RT.lmt` (hoa thường thế nào cũng được). Game
     không kèm `RPG_RT.exe` (bản chép cho điện thoại) vẫn thêm được; khi đó không có "Chạy bằng Windows".
@@ -532,8 +547,9 @@ trên máy thật nào.**
     "Cách chạy" của thư viện, hoặc khi "Tự sửa lỗi" mời.
   - **EasyRPG chưa làm được:** phim trong `Movie/` (nó bỏ qua đoạn đó và ghi "Movie playback is not implemented (yet)"),
     nên lúc "Thêm game" một game có phim (`.avi`, `.mpg`, `.mpeg`) app nói trước và hỏi chạy bằng cách nào
-    (`AgvnImportFilms`, 29/12/2026; game không kèm `RPG_RT.exe` thì khung xem trước chỉ có dòng báo). Nó cũng chưa
-    chạy plugin của DynRPG (`dynloader.dll`; plugin là DLL của Windows, chính EasyRPG báo game có thể chạy không đúng).
+    (`AgvnImportFilms`, 29/12/2026; game không kèm `RPG_RT.exe` thì khung xem trước chỉ có dòng báo). Plugin của
+    DynRPG (`dynloader.dll`; plugin là DLL của Windows) thì nó chỉ làm được vài cái đã tự viết lại, từ 0.8.2 có thêm hạt,
+    thông số và đồng hồ; chính EasyRPG báo game dùng plugin khác có thể chạy không đúng.
   - **"Tự sửa lỗi"** mời "Chạy nhẹ" (`easyrpg-light`; XP/VX/VX Ace: `rgss-light`) cho game đang ở Windows khi nó tắt
     ngay hoặc văng; từ 29/12/2026 cả khi nó chậm, đen màn hay treo, trước các cách đổi DXVK và driver. Hồ sơ ghi
     `"runner": "wine"` thì không mời. Game đã dừng vì lỗi ở "Chạy nhẹ" rồi sang Windows từ hộp báo lỗi cũng không được
@@ -558,7 +574,7 @@ trên máy thật nào.**
   - **Nhật ký:** engine ghi `AGVN-Player/easyrpg/<thư mục game>/easyrpg-player.log`; "Gửi nhật ký" kèm tệp này trong
     thư mục `easyrpg/`.
 - **Điều chưa biết, phải thử máy:**
-  - Thư viện chưa chạy lần nào: máy cloud không chạy được thư viện Android. Trên máy dựng em chỉ kiểm được phần liên
+  - Thư viện 0.8.2 chưa chạy lần nào trên Android: máy dựng không chạy được thư viện Android, chỉ kiểm được phần liên
     kết, các hàm JNI, và dữ liệu bảng mã của ICU.
   - Cách engine trả lỗi về app dùng ngoại lệ C++ đi từ chỗ lỗi về `main()`. Nếu một lỗi xảy ra ở chỗ ngoại lệ không
     đi qua được, tiến trình game tắt mà không có hộp thoại (app coi như game tự tắt).
@@ -589,6 +605,10 @@ trên máy thật nào.**
   13. "Thêm game" với một game chưa có trong thư viện, có tệp phim trong `Movie/`: bấm "Nhập" thì có hộp nói Chạy nhẹ
       bỏ qua phim. Chọn "Chạy bằng Windows": game mở bằng Wine, "Cách chạy" đánh dấu Windows; xem phim có hiện không.
       Xóa game, thêm lại và chọn "Chạy nhẹ": game mở bằng EasyRPG. Bấm "Cập nhật" cho game đó: không hỏi nữa.
+  14. Bản 0.8.2: cài đè lên bản app đang có 0.8.1.1, thử 5 game mẫu (2000 và 2003). Save cũ nạp được, chơi tiếp, lưu,
+      thoát, nạp lại; nhạc và tiếng như trước, kể cả game cũ có tiếng `.wav`. Với một game làm bằng RPG Maker 2003 tiếng
+      Anh có trận đánh: thẻ có sẵn từ trước thì để yên ở lượt chọn lệnh, kẻ địch vẫn đánh; xóa game khỏi thư viện (giữ
+      thư mục) rồi thêm lại thì kẻ địch đứng yên chờ.
 
 ## Đợt 6: Ruby đời cũ cho RPG Maker XP/VX/VX Ace
 

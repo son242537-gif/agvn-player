@@ -81,7 +81,7 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     riêng `regex.c` bên trong là LGPL 2.1. Bản dùng là bản phát hành chính thức ở cache.ruby-lang.org kèm bản vá của
     AGVN (công khai trong `scripts/agvn/mkxp-z/old-ruby`, đúng điều kiện "sửa thì phải công bố" của Ruby License).
     Nguyên văn giấy phép: `app/src/main/assets/agvn/mkxp-z-ruby-1.9-license.txt` và `mkxp-z-ruby-1.8-license.txt`.
-  - EasyRPG Player 0.8.1.1 ("Chạy nhẹ" cho game RPG Maker 2000/2003, từ 02/12/2026): GPL 3 hoặc mới hơn.
+  - EasyRPG Player 0.8.2 ("Chạy nhẹ" cho game RPG Maker 2000/2003, từ 02/12/2026): GPL 3 hoặc mới hơn.
     `libeasyrpg.so` còn chứa liblcf (MIT), ICU (Unicode License V3), SDL (zlib), pixman, libpng, FreeType, {fmt},
     libogg và libvorbis (BSD), mpg123 và FluidLite (LGPL 2.1), bộ đổi tần số của speexdsp (BSD), inih (BSD). Danh sách
     và giấy phép đầy đủ: `app/src/main/assets/agvn/easyrpg-license.txt`, tạo bởi `scripts/agvn/easyrpg/licenses.sh`.

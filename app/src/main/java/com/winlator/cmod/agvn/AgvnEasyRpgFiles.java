@@ -38,6 +38,7 @@ final class AgvnEasyRpgFiles {
         Intent intent = new Intent(activity, AgvnEasyRpgActivity.class);
         if (from.getExtras() != null) intent.putExtras(from.getExtras());
         intent.putExtra(AgvnEasyRpgActivity.EXTRA_GAME_DIR, gameDir.getPath());
+        intent.putExtra(AgvnEasyRpgActivity.EXTRA_OLD_BATTLES, AgvnEasyRpgGame.battlesAsBefore(extras));
         activity.startActivity(intent);
         return true;
     }

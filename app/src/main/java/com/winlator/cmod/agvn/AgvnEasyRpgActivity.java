@@ -30,6 +30,8 @@ public class AgvnEasyRpgActivity extends SDLActivity {
 
     private static final String TAG = "AGVN";
     public static final String EXTRA_GAME_DIR = "agvn_easyrpg_game_dir";
+    /** {@link AgvnEasyRpgGame#battlesAsBefore}. */
+    static final String EXTRA_OLD_BATTLES = "agvn_easyrpg_old_battles";
     private File gameDir, errorFile;
     private String[] args;
     private AgvnLightTools tools;
@@ -84,6 +86,7 @@ public class AgvnEasyRpgActivity extends SDLActivity {
             return;
         }
         nativeSetenv("AGVN_EASYRPG_ERROR_FILE", errorFile.getPath()); // a fatal error comes back through finish()
+        if (getIntent().getBooleanExtra(EXTRA_OLD_BATTLES, false)) nativeSetenv("AGVN_EASYRPG_ATB_ACTIVE", "1");
         String name = getIntent().getStringExtra("shortcut_name");
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_EASYRPG, gameDir); // "Tự sửa lỗi" reads how it ends
         tools = AgvnLightTools.attach(this, AgvnLayouts.RPG, name, gameDir, new AgvnEasyRpgHost(this));

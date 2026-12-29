@@ -4,6 +4,7 @@ package com.winlator.cmod.agvn;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Pattern;
 
 /**
@@ -17,6 +18,8 @@ public final class AgvnEasyRpgGame {
     static final String DATABASE = "RPG_RT.ldb", MAP_TREE = "RPG_RT.lmt";
     /** The log EasyRPG Player writes of a run, in {@link #publicDir}. */
     static final String PLAYER_LOG = "easyrpg-player.log";
+    /** Shortcut extra: "1" for a game added since EasyRPG Player 0.8.2 ({@link #battlesAsBefore}). */
+    static final String EXTRA_OWN_BATTLES = "agvnEasyRpgOwnBattles";
     /** What RPG_RT.exe plays as a movie, from the game's folder "Movie". */
     private static final Pattern MOVIE = Pattern.compile("(?i).+\\.(avi|mpe?g)");
 
@@ -36,6 +39,20 @@ public final class AgvnEasyRpgGame {
     public static boolean useEasyRpg(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir) {
         if (engine != GameExeResolver.Engine.RPGMAKER || !canRun(gameDir)) return false;
         return profile == null || profile.runner == null || !AgvnHtmlGame.RUNNER_WINE.equals(profile.runner);
+    }
+
+    /**
+     * True when the enemies of an RPG Maker 2003 game act while the player picks a command, as until EasyRPG Player
+     * 0.8.1.1. Since 0.8.2 they wait in games of the English RPG Maker 2003, as with their own RPG_RT.exe, until the
+     * game or its player says otherwise. A game in the library before keeps the battles it had there.
+     */
+    static boolean battlesAsBefore(Map<String, String> extras) {
+        return !"1".equals(extras.get(EXTRA_OWN_BATTLES));
+    }
+
+    /** True when {@code gameDir}'s game is added now, not again: it has no {@code card} in the library yet. */
+    static boolean addedNow(File card, File gameDir) {
+        return !card.isFile() && canRun(gameDir);
     }
 
     /**

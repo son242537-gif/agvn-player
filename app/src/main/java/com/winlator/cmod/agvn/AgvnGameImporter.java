@@ -185,6 +185,7 @@ public final class AgvnGameImporter {
         Map<String, String> kept = keptExtras(container, desktopFile);
         if (c.onWindows) kept.put(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_WINE);
         if (c.onRenpy7 && !desktopFile.isFile()) kept.put(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_RENPY);
+        if (AgvnEasyRpgGame.addedNow(desktopFile, c.gameDir)) kept.put(AgvnEasyRpgGame.EXTRA_OWN_BATTLES, "1");
         String entry = "[Desktop Entry]\nName=" + name + "\nExec=env WINEPREFIX=\"" + wineHome(ctx, container) + "/.wine\" wine \""
                 + exeFile.getAbsolutePath() + "\"\nType=Application\nIcon=" + name + "\n";
         if (!AgvnLibraryFile.write(desktopFile, entry)) throw new IOException("cannot write " + desktopFile);
@@ -242,10 +243,12 @@ public final class AgvnGameImporter {
 
     /**
      * Extras a re-import must not lose: the launcher-shortcut id, favourite flag, last run, a picked cover, the
-     * player's no to the RTP offer (an offer turned down twice is not made again), and that the game was not played yet.
+     * player's no to the RTP offer (an offer turned down twice is not made again), that the game was not played yet, and
+     * the battles an RPG Maker 2003 game was added with.
      */
     static final String[] KEPT_EXTRAS = {"uuid", "favorite", "lastRunAt", "customCoverArtPath",
-            AgvnHtmlGame.EXTRA_RUNNER, AgvnEasyRpgRtp.EXTRA_DECLINED, AgvnKeyCard.EXTRA};
+            AgvnHtmlGame.EXTRA_RUNNER, AgvnEasyRpgRtp.EXTRA_DECLINED, AgvnKeyCard.EXTRA,
+            AgvnEasyRpgGame.EXTRA_OWN_BATTLES};
 
     private static Map<String, String> keptExtras(Container container, File desktopFile) {
         Map<String, String> kept = new java.util.HashMap<>();

@@ -13,8 +13,8 @@ Mọi nguồn ghim trong `sources.lock`: nguồn git theo commit, tệp phát h�
 
 | Thành phần | Nguồn | Vai trò |
 |---|---|---|
-| EasyRPG Player 0.8.1.1 | https://github.com/EasyRPG/Player, commit `78328fa2` | engine (GPL 3 hoặc mới hơn) |
-| liblcf 0.8.1 | https://github.com/EasyRPG/liblcf, commit `92c4450a` | đọc dữ liệu game (`RPG_RT.ldb`, `.lmu`, `.lsd`) |
+| EasyRPG Player 0.8.2 | https://github.com/EasyRPG/Player, commit `49822362` | engine (GPL 3 hoặc mới hơn) |
+| liblcf 0.8.2 | https://github.com/EasyRPG/liblcf, commit `2df84eb9` | đọc dữ liệu game (`RPG_RT.ldb`, `.lmu`, `.lsd`) |
 | inih r62 | https://github.com/benhoyt/inih | đọc `RPG_RT.ini` |
 | ICU 77.1 | tệp phát hành trên GitHub của unicode-org | bảng mã của game (Nhật, Hàn, Trung, Việt, Thái, Nga…) |
 | SDL 2.28.1 | tệp mà bản dựng app đã ghim (`mkxpz_sdl2_sha256`) | cửa sổ, phím, âm thanh, OpenGL ES |
@@ -42,7 +42,7 @@ chính ICU để bỏ mọi mục trừ:
 - các bảng mà phần đoán bảng mã có thể gọi tên thêm: EUC-JP, KOI8-R, ISO-8859-9;
 - `cnvalias.icu` (tên gọi khác của bảng mã) và `nfkc.nrm`.
 
-Còn lại 0,74 MB (24 mục thay vì 4203). `icu-check.cpp` chạy ngay trên máy dựng, chỉ với tệp dữ liệu đã cắt: mở từng
+Còn lại 0,73 MB (22 mục thay vì 4203). `icu-check.cpp` chạy ngay trên máy dựng, chỉ với tệp dữ liệu đã cắt: mở từng
 bảng mã theo đúng tên liblcf dùng, chuyển thử chữ Nhật, Hàn, Trung, Việt, Nga, Thái, Tây Âu, thử NFKC và đoán bảng mã
 của một câu tiếng Nhật. Sai một bước là script dừng.
 
@@ -57,7 +57,15 @@ của một câu tiếng Nhật. Sai một bước là script dừng.
   - lỗi nghiêm trọng (`Output::Error`) được ghi vào tệp `$AGVN_EASYRPG_ERROR_FILE`, rồi engine quay về `main()` và
     trả điều khiển cho app. App hiện lỗi bằng ngôn ngữ của mình và mời "Chạy bằng Windows" hoặc "Gửi nhật ký". Bản gốc
     hiện trang đỏ chờ phím [ENTER], phím mà điện thoại không có;
-  - `nativeFps` cho HUD của app.
+  - `nativeFps` cho HUD của app;
+  - mã Android của EasyRPG 0.8.2 gọi SDL 3; bản vá đổi về tên hàm của SDL 2, bản mà app dùng chung với mkxp-z;
+  - trận đánh của RPG Maker 2003: từ 0.8.2, game làm bằng bản 2003 tiếng Anh tự ở kiểu "chờ" (kẻ địch đứng yên khi người
+    chơi chọn lệnh) như `RPG_RT.exe`, còn các bản trước không bao giờ tự chờ. App đặt biến `AGVN_EASYRPG_ATB_ACTIVE` cho
+    game có trong thư viện từ trước, và trận đánh của các game đó giữ nguyên (`AgvnEasyRpgGame.battlesAsBefore`). Kiểu đã
+    chọn trong game hay đã ghi trong save thì theo lựa chọn đó;
+  - tệp WAV ghi sai một con số ở phần đầu (do vài công cụ cũ tạo ra) vẫn có tiếng như ở 0.8.1.1. Bộ đọc dr_wav 0.14 đi
+    kèm 0.8.2 từ chối các tệp đó (`mackron/dr_libs`, lỗi số 370, còn mở ngày 29/12/2026). Khi EasyRPG đã sửa thì bỏ phần
+    này của bản vá.
 - `speexdsp/CMakeLists.txt` và `inih/CMakeLists.txt`: hai tệp dựng nhỏ của AGVN, vì bản dựng gốc của hai thư viện này
   là autotools và Meson; mỗi thư viện chỉ là một tệp C.
 
@@ -85,12 +93,18 @@ export PYTHON=<đường dẫn python.exe> ZIG=<đường dẫn zig.exe>   # khi
 bash scripts/agvn/easyrpg/build-easyrpg.sh
 ```
 
+**Cùng nguồn thì ra cùng một tệp**, dựng ở thư mục nào cũng vậy: thư viện không ghi tên thư mục, trình biên dịch hay mã
+riêng của lần dựng (`-ffile-prefix-map`, `-fno-ident`, `--build-id=none`). Muốn kiểm thư viện đang có trong app, chạy
+lại script rồi xem `git status`: `libeasyrpg.so` và `pins.txt` không đổi. Đã kiểm trên Windows ngày 29/12/2026: dựng ở
+hai thư mục ra cùng một tệp. Chưa dựng lại trên Linux để so.
+
 Trước khi thay tệp, script tự kiểm:
 - `libeasyrpg.so` chỉ cần thư viện có sẵn trên Android (libc, libm, libdl, liblog, libandroid, libz, libGLESv1_CM,
   libGLESv2, libOpenSLES), không còn RUNPATH;
 - có `SDL_main`, `JNI_OnLoad`, hàm JNI của gói `com.winlator.cmod.agvn.sdl` và `nativeFps` của `AgvnEasyRpgActivity`;
   không còn tên lớp Java của SDL gốc (`org.libsdl.app`) hay của app EasyRPG (`org.easyrpg`);
-- có bảng mã tiếng Nhật của ICU, lời gọi `getRtpPath` và tên biến `AGVN_EASYRPG_ERROR_FILE`.
+- có bảng mã tiếng Nhật của ICU, lời gọi `getRtpPath` và tên hai biến `AGVN_EASYRPG_ERROR_FILE`,
+  `AGVN_EASYRPG_ATB_ACTIVE`.
 
 Xong việc, script ghi SHA-256 của `libeasyrpg.so` vào `easyrpg_so_sha256` trong `scripts/agvn/pins.txt`. Bản dựng của
 app (`app/agvn-easyrpg.gradle`) và test `AgvnEasyRpgGameTest` kiểm SHA-256 này, nên phải commit thư viện và `pins.txt`
