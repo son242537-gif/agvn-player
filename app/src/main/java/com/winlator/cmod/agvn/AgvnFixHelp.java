@@ -50,6 +50,8 @@ final class AgvnFixHelp {
                 return R.string.agvn_nc_help_emulator;
             case AgvnEmulatorNoExec.FIX: case AgvnBox64Spin.FIX:
                 return R.string.agvn_nc_help_emulator32;
+            case AgvnSmcFix.OFF: case AgvnSmcFix.FULL:
+                return R.string.agvn_nc_help_smc;
             case AgvnLockFixes.ESYNC:
                 return R.string.agvn_nc_help_esync;
             case "wine-old": case AgvnWine10Fix.ID: case AgvnWine11Fix.ID:

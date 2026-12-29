@@ -2374,6 +2374,11 @@ Unhandled exception: page fault on execute access to 0x79811e80 in wow64 32-bit 
        bản bộ giả lập là thứ đã đổi;
     5. gửi nhật ký.
   - Module khác (`emulator-noexec`): WOWBox64, giả lập ổn định, dùng lại cấu hình đã chạy được, gửi nhật ký.
+  - Từ 29/12/2026 (`AgvnSmcFix`, chưa thử máy), cả hai lỗi có thêm hai cách cuối, ngay trước gửi nhật ký, chỉ cho game có
+    phần 32-bit chạy FEXCore: `emulator-smc-off` (`FEX_SMCCHECKS=none`: không theo dõi mã tự đổi, không chậm hơn, nhưng game
+    có tự đổi mã thì có thể chạy sai) rồi `emulator-smc-full` (`full`: kiểm mã mỗi lần chạy, rất chậm). Theo FEX issue 6197,
+    kiểu mặc định `mtrack` có thể làm một luồng thấy trang mã là "không được chạy" khi nhiều luồng cùng dùng trang đó; cả
+    hai kiểu kia đều qua. App không tự thử hai cách này.
   - Chỉ đề nghị khi lỗi này hiện, cho game đang chạy FEXCore với Wine arm64ec. Game khác không đổi gì.
   - Giới hạn: các lần chạy tắt debug Wine (12:06 cùng ngày, và 19/10 trên Snapdragon 8+ Gen 1) cũng dừng 1–2 giây sau
     `ScriptingCore Start`, nhưng không in báo cáo crash nào. Có thể `Game.exe` (nạp `dbghelp`) tự bắt lỗi. Khi đó app

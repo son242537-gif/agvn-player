@@ -25,6 +25,7 @@ import java.util.Locale;
  *   many threads spends more time waiting.</li>
  *   <li>unity-gc-off: a Unity game that stands still as it starts, without its garbage collector ({@link AgvnUnityGc}).</li>
  * </ul>
+ * Two more of FEX's, for code it would not run, are {@link AgvnSmcFix}'s.
  * And start-again, which sets nothing: the game that stood still only starts once more ({@link AgvnStartHang}).
  */
 final class AgvnLockFixes {
@@ -54,6 +55,9 @@ final class AgvnLockFixes {
             }
             case AgvnUnityGc.FIX:
                 return AgvnUnityGc.fix(a, s);
+            case AgvnSmcFix.OFF:
+            case AgvnSmcFix.FULL:
+                return AgvnSmcFix.make(a, s, id);
             case AgvnStartHang.FIX:
                 return AgvnStartHang.fix(a);
             default:
@@ -64,7 +68,8 @@ final class AgvnLockFixes {
     /** Does {@code fix} on the game's environment; false when it is not one of these. The caller saves. */
     static boolean apply(Shortcut s, AgvnFixes.Fix fix) {
         String name = ORDER.equals(fix.id) ? HALF_BARRIER : ESYNC.equals(fix.id) ? WINEESYNC
-                : AgvnUnityGc.FIX.equals(fix.id) ? AgvnUnityGc.VAR : null;
+                : AgvnUnityGc.FIX.equals(fix.id) ? AgvnUnityGc.VAR
+                : AgvnSmcFix.is(fix.id) ? AgvnSmcFix.VAR : null;
         if (name == null) return AgvnTurnipChips.apply(s, fix);
         s.putExtra("envVars", withVar(s.getExtra("envVars"), name, fix.to));
         return true;

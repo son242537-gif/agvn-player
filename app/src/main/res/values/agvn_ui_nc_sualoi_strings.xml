@@ -66,4 +66,8 @@
     <string name="agvn_nc_fix_turnip_noearly">Bỏ một bước chuẩn bị của driver mà chip này hay lỗi (sửa hình sai, đứng hình)</string>
     <string name="agvn_nc_fix_turnip_flush">Cho driver vẽ xong từng việc một (sửa hình vỡ thoáng qua, game chậm đi nhiều)</string>
     <string name="agvn_nc_help_flush">Driver làm xong hẳn việc này mới sang việc kia, nên hình không bị vỡ. Đổi lại game chậm đi nhiều, có khi chỉ còn một phần ba tốc độ. Chỉ nên giữ khi các cách khác không giúp được.</string>
+    <!-- how FEX watches code that changes itself -->
+    <string name="agvn_nc_fix_smc_off">Không theo dõi game tự đổi lệnh (không chậm hơn, game có thể chạy sai)</string>
+    <string name="agvn_nc_fix_smc_full">Kiểm lại lệnh của game mỗi lần chạy (rất chậm)</string>
+    <string name="agvn_nc_help_smc">App phải biết khi game tự đổi lệnh của nó lúc đang chạy. Cách theo dõi thường dùng đôi khi làm game tắt nhầm. Bỏ theo dõi thì nhanh, nhưng vài game sẽ chạy sai. Kiểm lại mỗi lần thì đúng, nhưng rất chậm.</string>
 </resources>

@@ -64,4 +64,7 @@
     <string name="agvn_nc_fix_turnip_noearly">Laktawan ang isang hakbang ng driver na madalas pumalya sa chip na ito (ayos sa maling larawan, paghinto)</string>
     <string name="agvn_nc_fix_turnip_flush">Hayaang tapusin ng driver ang bawat hakbang nang isa-isa (ayos sa larawang saglit na nasisira, mas mabagal nang husto)</string>
     <string name="agvn_nc_help_flush">Tinatapos ng driver ang bawat hakbang bago ang susunod, kaya hindi nasisira ang larawan. Mas mabagal nang husto ang game, minsan sangkatlo na lang ng bilis. Gamitin lang kung walang ibang nakatulong.</string>
+    <string name="agvn_nc_fix_smc_off">Huwag bantayan kung binabago ng game ang sarili nitong code (hindi babagal, pero puwedeng magkamali ang game)</string>
+    <string name="agvn_nc_fix_smc_full">Suriin ang code ng game sa bawat takbo (napakabagal)</string>
+    <string name="agvn_nc_help_smc">Kailangang mapansin ng app kapag binabago ng game ang sarili nitong code habang tumatakbo. Minsan nagsasara ang game dahil sa pagkakamali ng karaniwang paraan. Mabilis kapag walang bantay, pero may game na magkakamali. Tama kapag sinusuri palagi, pero napakabagal.</string>
 </resources>
