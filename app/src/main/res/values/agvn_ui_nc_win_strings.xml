@@ -16,4 +16,6 @@
     <string name="agvn_nc_black_wine_before">Game đã chạy %1$d giây mà chưa hiện hình. Có game chỉ hiện hình với bản Wine nó chạy trước đó. Save trong thư mục Windows của game được chép sang.</string>
     <string name="agvn_nc_net_not_there">Game này cần .NET, mà app chưa có phần đó cho Wine của môi trường “%1$s”: ở đó game tắt ngay khi mở. Nên để game ở môi trường đang dùng.</string>
     <string name="agvn_nc_net_copy_anyway">Vẫn nhân bản</string>
+    <string name="agvn_nc_page_size_title">Máy dùng trang nhớ %1$s</string>
+    <string name="agvn_nc_page_size_message">Android trên máy này chia bộ nhớ theo trang %1$s, còn phần chạy game Windows của app được làm cho trang 4 KB như hầu hết máy khác. Game có thể tắt ngay hoặc không mở được. Nếu bạn từng bật mục “Boot with 16KB page size” trong Tùy chọn cho nhà phát triển thì hãy tắt đi rồi mở lại game. Game có “Chạy nhẹ” thì nên chọn cách đó.</string>
 </resources>

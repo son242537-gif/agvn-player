@@ -16,4 +16,6 @@
     <string name="agvn_nc_black_wine_before">游戏已运行 %1$d 秒，但还没有显示画面。有些游戏只有在之前的 Wine 下才会显示画面。游戏 Windows 文件夹中的存档会一并复制过去。</string>
     <string name="agvn_nc_net_not_there">这个游戏需要 .NET，而应用还没有适用于运行环境“%1$s”中 Wine 的这一部分：在那里游戏一打开就会关闭。建议让游戏留在现在的运行环境。</string>
     <string name="agvn_nc_net_copy_anyway">仍然复制</string>
+    <string name="agvn_nc_page_size_title">这台手机使用 %1$s 内存页</string>
+    <string name="agvn_nc_page_size_message">这台手机的 Android 把内存按 %1$s 一页划分，而应用中运行 Windows 游戏的部分是为 4 KB 页制作的，和大多数手机一样。游戏可能一打开就关闭，或者打不开。如果你在开发者选项中打开过“Boot with 16KB page size”，请关闭它再打开游戏。如果游戏支持“轻量运行”，请选择那种方式。</string>
 </resources>

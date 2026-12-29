@@ -16,4 +16,6 @@
     <string name="agvn_nc_black_wine_before">Game sudah berjalan %1$d detik tetapi belum tampil. Ada game yang hanya tampil dengan Wine sebelumnya. Save di folder Windows game ikut disalin.</string>
     <string name="agvn_nc_net_not_there">Game ini perlu .NET, dan aplikasi belum punya bagian itu untuk Wine di lingkungan “%1$s”: di sana game langsung tertutup saat dibuka. Sebaiknya biarkan game di lingkungan yang sekarang.</string>
     <string name="agvn_nc_net_copy_anyway">Tetap gandakan</string>
+    <string name="agvn_nc_page_size_title">Ponsel ini memakai halaman memori %1$s</string>
+    <string name="agvn_nc_page_size_message">Android di ponsel ini membagi memori per halaman %1$s, sedangkan bagian aplikasi yang menjalankan game Windows dibuat untuk halaman 4 KB seperti di kebanyakan ponsel. Game bisa langsung tertutup atau tidak terbuka. Jika Anda pernah menyalakan “Boot with 16KB page size” di Opsi pengembang, matikan lalu buka game lagi. Jika game punya “Mode Ringan”, pilih itu.</string>
 </resources>

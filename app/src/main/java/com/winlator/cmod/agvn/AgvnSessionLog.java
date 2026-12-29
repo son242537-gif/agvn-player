@@ -233,7 +233,8 @@ public final class AgvnSessionLog {
                 + "Cách kết thúc: " + how + "\n"
                 + "App: " + AgvnUpdater.installedName(context) + " (" + AgvnUpdater.installedCode(context) + ")\n"
                 + "Wine: " + (text(notes, "winever").isEmpty() ? "?" : text(notes, "winever")) + "\n"
-                + "Máy: " + Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE + "\n"
+                + "Máy: " + Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE
+                + "; " + AgvnPageSize.line(AgvnPageSize.bytes()) + "\n"
                 + "Nhật ký engine đã chép: " + copied + " file" + (old.isEmpty() ? "" : "; bỏ qua: " + old) + "\n"
                 + "RAM: " + (new File(dir, RAM).isFile() ? read(new File(dir, RAM)).trim() : "không đo") + "\n"
                 + "Nhiệt: " + (new File(dir, HEAT).isFile() ? read(new File(dir, HEAT)).trim() : "không đo") + "\n"

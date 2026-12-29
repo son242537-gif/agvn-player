@@ -16,4 +16,6 @@
     <string name="agvn_nc_black_wine_before">%1$d segundo nang tumatakbo ang game pero wala pang lumalabas. May mga game na lumalabas lang sa dating Wine nito. Kokopyahin ang saves sa Windows folder ng game.</string>
     <string name="agvn_nc_net_not_there">Kailangan ng game na ito ang .NET, at wala pa ang app ng bahaging iyon para sa Wine ng environment na “%1$s”: doon, magsasara agad ang game pagbukas. Mas mabuting iwan ang game sa environment na gamit nito ngayon.</string>
     <string name="agvn_nc_net_copy_anyway">I-duplicate pa rin</string>
+    <string name="agvn_nc_page_size_title">Gumagamit ang phone na ito ng %1$s na memory page</string>
+    <string name="agvn_nc_page_size_message">Hinahati ng Android sa phone na ito ang memory sa mga page na %1$s, pero ang bahagi ng app na nagpapatakbo ng mga Windows game ay ginawa para sa 4 KB na page, gaya ng sa karamihan ng phone. Maaaring magsara agad ang game o hindi mabuksan. Kung binuksan mo ang “Boot with 16KB page size” sa Developer options, i-off ito at buksan ulit ang game. Kung may “Magaang Takbo” ang game, iyon ang piliin.</string>
 </resources>

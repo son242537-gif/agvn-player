@@ -49,6 +49,7 @@ final class AgvnDeviceReport {
     /** Vulkan, CPU, RAM, screen, heat and power, drivers: each line on its own, a failing one left out. */
     static List<String> hardwareLines(Context ctx) {
         List<String> lines = new ArrayList<>();
+        lines.add(AgvnPageSize.line(AgvnPageSize.bytes()));
         try {
             lines.add("Vulkan của máy: " + AgvnDxvkPick.name(AgvnDxvkPick.systemVulkan(ctx)));
         } catch (Throwable ignored) {}
