@@ -52,6 +52,16 @@ public final class AgvnDxvkPick {
     }
 
     /**
+     * False for DXVK 1.10 and older: they take the FPS limit from DXVK_FRAME_RATE, but read no DXVK_CONFIG, the only way
+     * "Độ trễ khung hình tối đa" reaches a DXVK. A Sarek build, and a name without a number, may read it.
+     */
+    public static boolean readsConfig(String version) {
+        if (version == null || isSarek(version)) return true;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(\\d{1,4})\\.\\d").matcher(version);
+        return !m.find() || Integer.parseInt(m.group(1)) >= 2;
+    }
+
+    /**
      * At a game's start: DXVK 2.x on the phone's own driver ("System") older than Vulkan 1.3 cannot create a DirectX
      * device, and the game then says DirectX 11 is missing. That start uses 1.10.3 instead. Turnip and other drivers,
      * and every other version, stay as chosen. Games set up before {@link #apply} existed keep 2.3.1 otherwise.

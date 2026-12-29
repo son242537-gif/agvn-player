@@ -85,6 +85,10 @@ public class AgvnBcnLayerTest {
         assertEquals("back with 1.10.3", "compute", AgvnBcnLayer.typeFor(config("auto", "compute2"), MALI, "1.10.3"));
         for (String type : Arrays.asList("compute", "software", "astc"))
             assertNull(type, AgvnBcnLayer.typeFor(config("auto", type), MALI, "1.10.3"));
+        assertEquals("DXVK 3 copies as 2.x does", "compute2", AgvnBcnLayer.typeFor(config("auto", "compute"), MALI, AgvnDxvk3.DXVK));
+        assertNull(AgvnBcnLayer.typeFor(config("auto", "compute2"), MALI, AgvnDxvk3.DXVK));
+        for (String sarek : Arrays.asList(AgvnSarek.VERSION, "Sarek-1.11.0-async"))
+            assertEquals(sarek, "compute", AgvnBcnLayer.typeFor(config("auto", "compute2"), MALI, sarek));
         assertNull("nothing is unpacked", AgvnBcnLayer.typeFor(config("none", "compute"), MALI, "2.3.1"));
         assertNull("an Adreno reads them", AgvnBcnLayer.typeFor(config("auto", "compute"), "Adreno (TM) 740", "2.3.1"));
         assertNull(AgvnBcnLayer.typeFor(null, null, "2.3.1"));

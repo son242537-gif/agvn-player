@@ -55,6 +55,7 @@ Bỏ hai tệp này khỏi APK thì APK và mỗi lần cập nhật nhẹ đi 1
     "Chạy bằng Wine mới" coi như chưa thử (nó chưa chạy lần nào), nên "Tự sửa lỗi" sẽ mời lại khi lỗi còn; người chơi
     bấm lại thì app hỏi tải lại.
   - DXVK Sarek: như Proton 10, game chạy tiếp trên DXVK 1.10.3.
+  - DXVK 3 và VKD3D 3: game chạy tiếp trên bản DXVK trước khi đổi.
   - Wine Mono: game vẫn mở, và báo thiếu .NET như khi chưa cài. Lần mở sau app hỏi lại, vì game .NET không chạy được
     khi thiếu nó.
   - Ren'Py 8.6.2: game chạy bằng Ren'Py có sẵn trong app nếu bản đó đọc được, không thì bằng Windows, và không hỏi lại.

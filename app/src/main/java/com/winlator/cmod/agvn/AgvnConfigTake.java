@@ -158,7 +158,10 @@ public final class AgvnConfigTake {
 
     private static String put(Activity a, Shortcut shown, Plan plan) throws IOException {
         Shortcut s = AgvnShortcutReload.of(shown);
-        Map<String, String> was = AgvnReimport.extras(s.file), settings = plan.changes.settings;
+        Map<String, String> was = AgvnReimport.extras(s.file), had = AgvnRepair.snapshot(s), settings = plan.changes.settings;
+        if (AgvnDxvk3.DXVK.equals(AgvnFixEdits.configValue(settings.get("dxwrapperConfig"), "version", ','))
+                && !AgvnDxvk3.DXVK.equals(AgvnFixEdits.configValue(AgvnFixes.dxvkConfig(s), "version", ',')))
+            AgvnDxvk3.keepBefore(s); // it may not run on this game's Proton or driver
         for (Map.Entry<String, String> e : settings.entrySet()) s.putExtra(e.getKey(), e.getValue().isEmpty() ? null : e.getValue());
         if (settings.containsKey("dxwrapperConfig")) // on a Mali: what unpacks this one's textures
             AgvnBcnLayer.follow(s, AgvnDeviceFacts.gpu(a), AgvnFixEdits.configValue(settings.get("dxwrapperConfig"), "version", ','));
@@ -173,6 +176,10 @@ public final class AgvnConfigTake {
         Map<String, String> now = AgvnReimport.extras(s.file);
         if (now.equals(was)) return a.getString(plan.read.keys != null && settings.isEmpty() ? R.string.agvn_nc_cfg_same : R.string.agvn_nc_cfg_failed);
         Properties state = AgvnGoodConfig.load(a, s);
+        if (AgvnTuneRules.on(state)) { // not measured, and only this much of the settings is the app's own change
+            AgvnTuneRules.keep(state, AgvnRepair.before(state), had);
+            AgvnRepair.clear(state);
+        }
         AgvnConfigRead.remember(state, was, now);
         AgvnGoodConfig.save(a, s, state);
         return a.getString(R.string.agvn_nc_cfg_done, a.getString(R.string.agvn_nc_cfg_take), a.getString(R.string.agvn_nc_cfg_back));

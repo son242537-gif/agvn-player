@@ -182,6 +182,18 @@ public class AgvnReimportTest {
     }
 
     @Test
+    public void aDownloadedVersionKeepsWhatItReplaced() {
+        Map<String, String> entry = new java.util.HashMap<>();
+        entry.put("dxwrapperConfig", "version=" + AgvnDxvk3.DXVK);
+        entry.put(AgvnDxvk3.EXTRA_BEFORE, "1.10.3;compute");
+        entry.put(AgvnDriverFix.EXTRA_BEFORE, "turnip25.1.0");
+        Map<String, String> kept = AgvnReimport.kept(entry, Collections.emptyMap());
+        assertEquals("1.10.3;compute", kept.get(AgvnDxvk3.EXTRA_BEFORE));
+        assertFalse("its driver is the new entry's", kept.containsKey(AgvnDriverFix.EXTRA_BEFORE));
+        assertFalse("a friend is not told", AgvnReimport.PLAYER.contains(AgvnDxvk3.EXTRA_BEFORE));
+    }
+
+    @Test
     public void aStepOfDoHoaThePlayerChoseStaysWhole() throws Exception {
         AgvnProfile old = profile(""), now = profile(",\"resolution\":\"1600x900\",\"fpsLimit\":60");
         Map<String, String> entry = imported(old);

@@ -18,9 +18,11 @@ public final class AgvnBcn {
 
     private AgvnBcn() {}
 
-    /** The bcnEmulation value to use with this Vulkan driver: "none" under Turnip, otherwise the player's setting. */
+    /** The bcnEmulation value to use with this Vulkan driver: "none" under Turnip and every driver to download, which read or
+     * unpack such textures themselves, otherwise the player's setting. */
     public static String effective(String setting, String driverId) {
-        return driverId != null && driverId.toLowerCase(Locale.ROOT).contains("turnip") ? "none" : setting;
+        return driverId != null && driverId.toLowerCase(Locale.ROOT).contains("turnip") || AgvnDriverParts.isPart(driverId)
+                ? "none" : setting;
     }
 
     /**

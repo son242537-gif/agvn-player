@@ -125,15 +125,22 @@ public final class AgvnDoctor {
     static void afterKill(Context ctx, String notes, File dir) {
         try {
             long start = AgvnSessionNotes.value(notes, "start", 0);
-            if (System.currentTimeMillis() - start > KILL_RECENT_MS) return; // too long ago to ask about
-            String crash = AgvnUnityCrashFiles.inLogs(AgvnSessionNotes.engineLogs(notes, start), start);
-            AgvnExitReason.Exit exit = AgvnSessionNotes.removedByPlayer(notes) ? null : AgvnExitReason.exit(ctx, start);
-            List<String> wine = AgvnWineTail.saved(dir);
             Shortcut s = AgvnRelaunch.find(ctx,
                     (int) AgvnSessionNotes.value(notes, "container", -1), AgvnSessionNotes.text(notes, "shortcut"));
             if (s == null) return;
+            Properties state = AgvnGoodConfig.load(ctx, s);
+            if (System.currentTimeMillis() - start > KILL_RECENT_MS) { // too long ago to ask about
+                AgvnTune.ended(ctx, s, state, false);
+                return;
+            }
+            String crash = AgvnUnityCrashFiles.inLogs(AgvnSessionNotes.engineLogs(notes, start), start);
+            AgvnExitReason.Exit exit = AgvnSessionNotes.removedByPlayer(notes) ? null : AgvnExitReason.exit(ctx, start);
+            List<String> wine = AgvnWineTail.saved(dir);
             if (exit == null && crash == null && wine.isEmpty() // nothing told, as on the phones an update stopped
-                    && AgvnGoodParts.finding(ctx, s, AgvnGoodConfig.load(ctx, s)) == null) return;
+                    && AgvnGoodParts.finding(ctx, s, state) == null) {
+                AgvnTune.ended(ctx, s, state, false);
+                return;
+            }
             AgvnEvidence ev = new AgvnEvidence();
             ev.engine = s.getExtra(AgvnGameImporter.EXTRA_ENGINE);
             ev.ramSaved = AgvnMemorySaver.ranOut(s);
@@ -153,9 +160,9 @@ public final class AgvnDoctor {
         if (AgvnOpenGlCheck.zinkFailed(ev.lines)) AgvnOpenGlCheck.failed(ctx, s); // no more WineD3D with this driver
         boolean noFreedreno = AgvnOpenGlCheck.freedrenoFailed(ev.lines) && AgvnOpenGlCheck.freedrenoFailed(ctx); // new
         if (noFreedreno && timed && ev.endedEarly()) { // the game failed for it alone: nothing else to say of it
-            boolean again = AgvnAutoStart.again(ctx, s); // at once, now with Zink
-            AgvnSessionLog.event("Driver OpenGL freedreno không mở được GPU của máy này: từ giờ OpenGL chạy qua Vulkan"
-                    + " (Zink)" + (again ? ", và game được mở lại ngay" : ""));
+            boolean again = AgvnAutoStart.again(ctx, s); // at once, now with another OpenGL driver
+            AgvnSessionLog.event("Driver OpenGL freedreno không mở được GPU của máy này: từ giờ app dùng driver OpenGL khác"
+                    + (again ? ", và game được mở lại ngay" : ""));
             AgvnProblemCatalog.Finding switched = catalog(ctx).finding(AgvnOpenGlCheck.SWITCHED, Collections.emptyMap());
             if (!again && switched != null) AgvnDoctorStore.ask(ctx, s, switched); // else the game closed without a word
             return;
@@ -178,12 +185,14 @@ public final class AgvnDoctor {
                 AgvnSessionLog.event(AgvnOwnWindow.closedSoon(ev.seconds, AgvnGameEnd.told())); // what a report can tell
             boolean again = timed && AgvnDoctorStore.relaunchAsked(ctx, s, AgvnSessionTrack.startMs());
             if (timed && !again) AgvnRepairAsk.leave(ctx, s, state); // did the fix on trial help? Left unanswered
-            if (keepsGood(ev, state, again)) {
+            if (keepsGood(ev, state, again || AgvnTuneRules.isBack(state))) {
                 AgvnGoodConfig.setGood(state, AgvnGoodConfig.asLeft(now, AgvnGoodConfig.snapshot(s)));
                 AgvnGoodConfig.save(ctx, s, state);
             }
+            AgvnTune.ended(ctx, s, state, false); // swiped away too: else its change stayed unmeasured for good
             return;
         }
+        AgvnTune.ended(ctx, s, state, true); // a change measured for a slow game goes back
         String screen = now.containsKey("screenSize") ? now.get("screenSize") : s.container.getScreenSize();
         boolean differs = AgvnGoodConfig.hasGood(state) && !changed.isEmpty();
         if (refusedScreen(asChanged(f.id(), differs), differs, changed, screen,

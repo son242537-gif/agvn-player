@@ -291,6 +291,9 @@ và máy có Vulkan dưới 1.3: khi hết RAM hay hết bộ nhớ đồ họa,
 chơi báo đen màn. Bấm nút thì lần mở đó app hỏi tải rồi cài; không tải thì game chạy 1.10.3 như cũ và nút vẫn còn. **Nút
 chưa hiện ở bản nào**, vì gói tải thêm chưa đăng: xem "DXVK-Sarek cho máy Mali" trong `hieu-nang-moi-may.md`.
 
+"Đổi sang DXVK 3.2.1" (`dxvk-3`, từ 29/12/2026, cũng chờ đăng gói) chỉ hiện cho game ở Proton 11 trên driver có Vulkan 1.4; game
+rời Proton 11, hoặc gói không tải về được, thì tự về bản DXVK trước khi đổi. Vì sao và cách đăng: "DXVK 3 và VKD3D 3 chỉ đi với Proton 11" trong `proton-11.md`.
+
 Wrapper Vulkan đi kèm app (`libvulkan_wrapper.so`, hàm `wrapper_CreateShaderModule`) chỉ sửa shader khi GPU là Mali
 (driver ARM). Nó chép shader ra rồi chạy hai bước: đổi `OpConstantComposite` thành `OpSpecConstantComposite`, và bỏ
 `ClipDistance`/`CullDistance`. Mỗi bước có một công tắc (`WRAPPER_NO_PATCH_OPCONSTCOMP`,
@@ -381,6 +384,25 @@ Cách sửa nào không đổi được gì thì không hiện. Ví dụ:
 - không có nút hạ Đồ họa xuống mức game đã từ chối;
 - không có nút "Chạy bằng Windows" cho bản game không có `.exe`;
 - game "Chạy nhẹ" không có các nút chỉnh Wine.
+
+### Để app thử từng cách và đo
+
+Thanh "Game đang chạy chậm" của game Windows có thêm nút "Để app thử từng cách và đo" (`AgvnTune`, `AgvnTuneRules`).
+Không bấm thì không có gì đổi; game không chậm thì không thấy nút này. Bấm thì:
+
+1. App đổi **một** thứ rồi mời mở lại game. Thứ tự: chế độ Gmem, DXVK arm64ec, giả lập CPU nhanh hơn, sau cùng mới hạ
+   Đồ họa một mức. Chỉ những cách hợp với chỗ đang nghẽn (GPU hay CPU), và chưa đo lần nào với game này.
+2. Lần chơi sau, từ giây thứ 90, app đọc FPS mỗi 5 giây tới khi đủ 3 phút liền, rồi lấy phút chậm nhất so với phút chậm
+   trước khi đổi. Màn hình đứng yên, lúc máy nóng, lúc app đang hạ FPS vì nóng không tính. App không biết người chơi có
+   trở lại đúng chỗ đã chậm hay không, nên thanh dặn trước điều đó.
+3. Nhanh hơn ít nhất 15% và ít nhất 2 FPS thì giữ. Không thì cấu hình về như cũ. Thanh nói cả hai số FPS, và mời thử cách
+   kế tiếp nếu còn cách mà game còn chậm.
+4. Game gặp lỗi khi đang thử, hoặc ba lần chơi liền đều quá ngắn để đo (kể cả lần app bị vuốt tắt hay bị máy tắt): cấu
+   hình về như cũ.
+
+Cách đã giữ thì trả lại được ngay trên thanh, sau này là dòng đầu trong "Tự sửa lỗi" của game. Cài đặt nào người chơi tự
+đổi sau đó thì để yên. Đang có một cách khác được thử cho lỗi người chơi báo thì không có nút này. Nhật ký ghi "Tự chỉnh khi
+chậm: …" cho từng bước. Hai mức 15% và 2 FPS là ước lượng, chưa đo trên máy nào.
 
 ## Mức bận của GPU
 
@@ -502,8 +524,22 @@ Các cách sửa mới (`AgvnRepairFixes`), mỗi cách đổi một cấu hình
   - **Adreno 725, 730, 750** (`turnip-flush`, chưa thử máy): hình vỡ thoáng qua từng khung chỉ hết với `TU_DEBUG=flushall`
     (Mesa issue 15792), nhưng game đang 60 FPS còn 15–18. Nên gần cuối danh sách, và nút nói rõ game chậm đi nhiều. App
     không bao giờ tự bật cách này. Chip khác không thấy hai cách trên.
+  - **Adreno 740** (Snapdragon 8 Gen 2; `turnip-ubwchint`, chưa thử máy): thanh giờ, pin hay thanh nút của máy nháy khi
+    game chạy, vì Turnip và driver của máy đặt khác nhau một bit của GPU (`TP_UBWC_FLAG_HINT`). Riêng chip này có thêm
+    mục "Thanh giờ, pin hoặc thanh nút của máy nhấp nháy khi chơi" trong "Game đang bị gì?"; cách 1 đặt
+    `FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=1`, chỉ với Turnip kèm app (Turnip không biết tên đó sẽ tắt game). App
+    không tự bật: không có gì cho biết máy nào cần, và bật nhầm thì hình có thể lỗi. Chưa khách nào báo.
   - Thử máy (Adreno 710 thật): game có sọc hay ô vỡ, "Tự sửa lỗi" → "Hình có đốm đen, mảng đen, sọc hoặc sai màu": cách 1
     là "Vẽ cả khung hình một lần". So hình và FPS trước và sau; "Vẫn còn lỗi" trả lại như cũ.
+- **"Thử driver bằng ảnh mẫu"** (`AgvnDriverTestDialog`, chưa thử máy): nút trong "Tự sửa lỗi" ở thư viện, cho ba lỗi hình
+  (chập chờn, đốm hay sọc, đen màn) của game Windows dùng DXVK. Driver của game vẽ một ảnh 2048×2048 biết trước từng điểm:
+  vẽ liền, vẽ hai lượt, rồi 12 lần trong lúc một việc gấp hơn liên tục ngắt GPU. Lỗi của Turnip trên Adreno 710, 720, 722
+  chỉ ra khi GPU bị ngắt (Mesa `65dba12a`). Chạy trong tiến trình `:driver`, nên driver treo hay văng thì app vẫn còn. App chỉ
+  nói kết quả, không tự đổi driver; `thiet-bi.txt` có dòng `Driver vẽ ảnh mẫu`. Vẽ đúng chưa phải là driver không có lỗi:
+  game dùng nhiều lệnh hơn ảnh mẫu. Không ảnh nào bị ngắt thật thì app nói chưa thử được. Thử phần vẽ trên PC: `scripts/agvn/drivertest/run-test.sh`.
+- **"Thử driver đồ họa …"** (`driver-part`, `AgvnDriverFix`, chưa thử máy, còn ẩn vì chưa gói nào được đăng): một driver phải
+  tải, cho lỗi nào có cách "Đổi driver đồ họa" (`driver-other`). Đang ở driver tải thêm thì `driver-other` đứng đầu và là đường
+  về; đã thử mà vẫn lỗi thì tới các cách khác. Turnip tải thêm mang theo được OpenGL freedreno của riêng nó (`AgvnGlPair`). Gói, chip và cách bật: "Driver đồ họa tải thêm" trong [`hieu-nang-moi-may.md`](./hieu-nang-moi-may.md).
 - **Tắt DXVK async** (`async=0`): DXVK dựng xong pipeline rồi mới vẽ, nên không có vật thể nhấp nháy hay hiện thiếu.
   Lúc đầu game có thể giật hơn. Chỉ có khi async đang bật.
 - **Giải nén mọi texture BCn** (`bcnEmulation=full`): cho driver không đọc được texture nén (không phải Turnip).
@@ -2501,10 +2537,18 @@ sau 7 phút ở phiên đầu, 5 phút ở phiên sau.
     - `su-kien.txt` ghi "Android không cấp bộ đệm đồ hoạ cho yêu cầu X N (cỡ, số bộ đệm đang giữ)…", tối đa một dòng
       mỗi phút (`AgvnBufferNote`).
     - Wine thường thoát game khi nhận lỗi X không lường trước. Khi đó game đóng nhưng app vẫn mở.
-  - **Còn lại:** bộ đệm của cửa sổ vẫn chưa được trả khi cửa sổ bị huỷ hoặc đổi cỡ. Bộ vẽ EGL và DisplayX còn dùng con
-    trỏ thô tới bộ đệm này trên luồng vẽ, nên cần sửa riêng. Game ít khi tạo và huỷ cửa sổ liên tục.
+  - **Cửa sổ đóng hoặc đổi cỡ (sau bản 0.1.148, chưa thử máy):** trước đây ảnh của cửa sổ, và các khung hình DXVK làm lại
+    theo cỡ mới, được giữ tới khi đóng app. Giờ chúng vào `AgvnClosedPictures`: 32 MB mới nhất được giữ lại, cũ hơn thì
+    trả Android. Game ít mở, đóng cửa sổ thì không chạm tới mức đó và chạy như trước.
+    - Bộ vẽ nào cũng giữ tham chiếu riêng tới ảnh cửa sổ nó đang vẽ. EGL và DisplayX trả trên luồng vẽ của mình
+      (`dropPictures`, `retireBuffer`); Vulkan trả khi không cửa sổ nào còn hiện ảnh đó (`forgetAHB`). Cửa sổ con đóng
+      theo cửa sổ cha thì ảnh của nó cũng được trả.
+    - Khung hình của DXVK không còn kèm một ảnh trống cùng cỡ mà không ai dùng (`Drawable.setGPUImage`).
+    - `su-kien.txt` lúc kết thúc có dòng "Hình của cửa sổ đã đóng hoặc đổi cỡ: … cái, … MB; đã trả Android … cái, … MB".
+  - **Còn lại:** với bộ vẽ EGL và DisplayX, khung hình của DXVK vẫn chưa được trả khi game đổi cỡ màn hình, vì hai bộ vẽ
+    đó dùng con trỏ thô tới chúng. Bộ vẽ mặc định là Vulkan.
 - **Test:** `AgvnBufferReleaseTest`: cách đếm của `AgvnUseCount`, và các chỗ móc trả bộ đệm trong mã nguồn (Java và
-  native). Bộ đệm là của Android nên cloud không chạy thử được.
+  native); `AgvnClosedPicturesTest`. Bộ đệm là của Android nên cloud không chạy thử được.
 - **Thử máy:**
   1. The Blood of Yidhra: chơi quá 10 phút, rê và bấm nhiều để game đổi con trỏ. App không đóng.
      `adb shell dumpsys meminfo com.agvn.player` phần DMA-BUF (hoặc dòng RAM của `tom-tat.txt`) không tăng mãi.
@@ -2512,6 +2556,8 @@ sau 7 phút ở phiên đầu, 5 phút ở phiên sau.
      như cũ.
   3. Chọn Renderer là EGL, rồi DisplayX (cài đặt game hoặc container): đổi con trỏ nhiều lần, thoát game, mở lại. App
      không văng.
+  4. Mở và đóng một cửa sổ 100 lần, đổi cỡ màn hình của game DXVK 10 lần: bước 4 của lượt 9 trong
+     [`phieu-thu-may.md`](./phieu-thu-may.md).
 
 ## Game khoá chết khi nạp cảnh (bản 0.1.63)
 

@@ -192,7 +192,7 @@ class TriedOnAPhone(OnAPhone):
             self.assertIn(text, source(file), file)
         light = re.findall(r'android:name="com\.winlator\.cmod\.agvn\.(\w+)"[^>]*?android:process=":(\w+)"',
                            source("AndroidManifest.xml"))
-        games = {name for name, process in light if process != "rec"} | {"AgvnHtmlActivity", WINDOWS}
+        games = {name for name, process in light if process not in ("rec", "driver")} | {"AgvnHtmlActivity", WINDOWS}
         self.assertEqual(games, set(tool.RUNNERS.values()), "every screen a game runs in can be tried")
 
 

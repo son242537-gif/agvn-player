@@ -312,6 +312,10 @@
       "title": "Kumikislap, kumukurap ang larawan",
       "cause": "Kadalasan, kumikislap ang larawan dahil ipinapakita ng DXVK ang larawan bago matapos ang pag-render (async), dahil hindi naka-sync ang frame sa screen, o dahil sa paraan ng Turnip sa pagguhit ng screen nang paisa-isang bahagi."
     },
+    "report-bars": {
+      "title": "Kumukurap ang status bar o navigation bar ng phone habang naglalaro",
+      "cause": "Magkaiba ang setting ng Turnip driver at ng driver ng phone sa GPU, kaya kumukurap ang mga bahagi ng screen na iginuguhit ng phone habang tumatakbo ang game. Karaniwang maayos ang larawan ng mismong game."
+    },
     "report-artifacts": {
       "title": "May itim na tuldok, itim na bahagi, guhit o maling kulay",
       "cause": "Kadalasan, may itim na tuldok at itim na bahagi dahil mali ang isang hakbang ng graphics driver sa pagguhit (ang LRZ depth buffer, ang UBWC compression o ang tile memory ng Turnip), dahil sa compressed texture na hindi mabasa ng GPU, o dahil hindi pa bagay ang bersyon ng DXVK sa driver. Puwede ring magkaroon ng guhit o punit na larawan kapag lumabas ang frame bago pa ito matapos iguhit ng GPU; ipinaghihintay ng \"Frame sync\" ang game sa bawat frame, kaya puwede itong bumagal nang kaunti."

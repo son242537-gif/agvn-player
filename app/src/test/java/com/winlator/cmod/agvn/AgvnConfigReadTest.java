@@ -156,6 +156,19 @@ public class AgvnConfigReadTest {
     }
 
     @Test
+    public void theFixOfThisPhonesBarsStays() {
+        String hint = AgvnTurnipChips.FEATURES + "=" + AgvnTurnipChips.HINT_ON;
+        mine.put("envVars", hint);
+        theirs.put("envVars", "DXVK_FRAME_RATE=30");
+        assertEquals(hint + " DXVK_FRAME_RATE=30", got(true).settings.get("envVars"));
+        mine.remove("envVars");
+        theirs.put("envVars", hint + " DXVK_FRAME_RATE=30");
+        AgvnConfigRead.Changes changes = got(true);
+        assertEquals("DXVK_FRAME_RATE=30", changes.settings.get("envVars"));
+        assertTrue("and the player is told", changes.left.contains(AgvnTurnipChips.FEATURES));
+    }
+
+    @Test
     public void aKeySetTravelsWithItsKeys() {
         String keys = "{\"id\":7,\"name\":\"Phím của Minh\",\"cursorSpeed\":1,\"elements\":[{\"type\":\"BUTTON\",\"shape\":\"CIRCLE\","
                 + "\"bindings\":[\"KEY_Z\",\"NONE\",\"NONE\",\"NONE\"],\"scale\":1,\"x\":0.5,\"y\":0.5,\"toggleSwitch\":false,\"text\":\"\",\"iconId\":0},"

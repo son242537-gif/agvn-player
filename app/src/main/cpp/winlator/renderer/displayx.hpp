@@ -119,6 +119,7 @@ class DisplayX {
         ASurfaceTransaction *windowTransaction;
         ASurfaceTransaction *cursorTransaction;
         PresentQueue presentRequests;
+        std::vector<AHardwareBuffer *> retiredBuffers; // AGVN: under presentLock
         std::queue<std::function<void()>> eventQueue;
         
         std::thread eventThread;
@@ -179,6 +180,7 @@ class DisplayX {
         
         void queueEvent(std::function<void()> func);
         void requestWindowUpdate(Window *window);
+        void retireBuffer(AHardwareBuffer *ahb); // AGVN
         void requestCursorUpdate();
         void updateCursorPosition();
         

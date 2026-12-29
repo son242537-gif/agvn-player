@@ -60,6 +60,7 @@ public final class AgvnSlowWatch {
     private final Runnable exitGame;
     private final AgvnLoadProbe probe = new AgvnLoadProbe(AgvnLoadProbe.Threads.WINE);
     private final ArrayDeque<Sample> samples = new ArrayDeque<>();
+    private final AgvnTune tune;
     private ScheduledExecutorService poller;
     private volatile long lastMs;
     private volatile boolean asked;
@@ -70,6 +71,7 @@ public final class AgvnSlowWatch {
         this.activity = activity;
         this.shortcut = shortcut;
         this.exitGame = exitGame;
+        tune = new AgvnTune(activity, shortcut, exitGame);
     }
 
     public synchronized void start() {
@@ -128,9 +130,11 @@ public final class AgvnSlowWatch {
             AgvnBox64Spin.sampled(shortcut, window); // for the black-screen bar
             AgvnStartHang.sampled(activity, shortcut, window.get(window.size() - 1)); // a start that stands still
             AgvnGoodParts.polled(activity, shortcut); // or one that shows its picture
-            if (asked || !AgvnSessionTrack.started() || AgvnSessionTrack.seconds(System.currentTimeMillis()) < WARMUP_S) return;
+            boolean warm = AgvnSessionTrack.started() && AgvnSessionTrack.seconds(System.currentTimeMillis()) >= WARMUP_S;
             XServerRendererView view = activity.getXServerView();
-            String id = verdict(window, view != null ? view.getFpsLimit() : 0, SLOW_FPS);
+            int fpsCap = view != null ? view.getFpsLimit() : 0;
+            if (tune.sample(window, warm, fpsCap) || asked || !warm) return; // a change on trial is measured, not asked about
+            String id = verdict(window, fpsCap, SLOW_FPS);
             if (id == null) return;
             asked = true;
             Map<String, String> params = params(window);

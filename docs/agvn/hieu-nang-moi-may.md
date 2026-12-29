@@ -141,6 +141,99 @@ Box64 hay FEX: thử sau cùng, một mình nó. Sarek hơn rõ về RAM mà kh�
 
 - **Test:** `AgvnSarekTest`, `tools/agvn/tests/test_dxvk_part.py`.
 
+#### Driver đồ họa tải thêm (`AgvnDriverParts`, `AgvnDriverFix`): chờ đăng gói
+
+Driver mới hơn hoặc khác loại không vào APK và không thay driver đang dùng. Khi một game gặp lỗi mà driver khác có thể chữa,
+"Tự sửa lỗi" có thêm "Thử driver đồ họa …" (`driver-part`), sau các cách không phải tải gì. Mỗi máy được mời nhiều nhất một
+driver, theo chip. Chỉ game đó đổi driver. Từ lúc đó, game mà gặp lỗi thì cách đầu tiên là "Quay về driver đồ họa trước", một
+lần bấm. Driver không tải được, hoặc không mở được GPU, thì game tự về driver trước. Gói nào chưa có dung lượng trong
+`AgvnParts` thì app không mời.
+
+**Turnip 26.3.4** (`AgvnParts.TURNIP_26_3`, máy Snapdragon). Turnip trong app là 26.2.0-devel. Bản mới thêm:
+
+- mở được Adreno 722, 812, 831 và loại 840 thứ hai, những chip bản trong app không biết;
+- vẽ đúng trên Adreno 710, 720 và 722 (hai sửa đổi của Mesa: `65dba12a`, `b374f8b6`), nên game đang ở driver này không bị
+  bắt thử "Vẽ cả khung hình một lần" trước;
+- đọc đúng ảnh nén UBWC trên máy đời mới có bộ cấp bộ nhớ khác. Mesa gốc chưa gộp phần này (yêu cầu gộp 44464).
+
+26.3 của Mesa thiếu Adreno 812, 825 và 831, nên script thêm ba chip đó từ nhánh chính. Adreno 845 và 850 chưa có ở đâu trong
+Mesa (yêu cầu gộp 45384 còn mở), app không mời máy có hai chip này.
+
+Làm gói (PC này không có Linux nên **chưa dựng được**; cần máy Linux hoặc WSL có NDK, meson, bison, flex, mako):
+
+1. Mesa ra thẻ `mesa-26.3.4` (lịch: 30/12/2026). Chạy `scripts/agvn/turnip/build-turnip.sh`: lần đầu nó in hai mã của thẻ rồi
+   dừng. So với cùng thẻ trên `gitlab.freedesktop.org/mesa/mesa`, ghi vào `scripts/agvn/turnip/sources.lock`, chạy lại.
+2. Nó ra `app/agvn-downloads/turnip-26.3.4.zip` cùng dung lượng và SHA-256. Gói thiếu một chip app sẽ mời thì nó dừng.
+3. Trước khi đăng, cài gói trên máy thử: cấu hình game → driver đồ họa → cài từ tệp. Chạy bảng dưới.
+4. `gh release upload thanh-phan-1 app\agvn-downloads\turnip-26.3.4.zip --repo son242537-gif/agvn-player`, rồi ghi hai số vào
+   `AgvnParts.TURNIP_26_3`. Từ lúc đó app mời tải, và script đăng bản dừng nếu `thanh-phan-1` chưa có gói.
+
+**OpenGL cùng một Mesa với Turnip** (`AgvnGlPair`). Trong app, Turnip và OpenGL freedreno lấy từ hai bản Mesa khác nhau, nên
+có máy mở được phần này mà không mở được phần kia: Adreno 825 chạy Turnip nhưng OpenGL phải qua Zink. Gói Turnip tải thêm
+chứa được cả `opengl_freedreno.tzst` dựng từ đúng cây Mesa đó. Game đang ở driver này thì dùng nó; không mở được GPU thì app
+nhớ lại và lần sau dùng freedreno có sẵn, rồi mới tới Zink. Game khác không bị động tới.
+
+Dựng: `build-turnip.sh`, rồi `scripts/agvn/zink/build-zink.sh`, rồi `scripts/agvn/turnip/build-opengl.sh`, cuối cùng
+`build-turnip.sh build/agvn-turnip/opengl_freedreno.tzst` để đóng chung. Mesa gốc không có phần OpenGL chạy trên nhân Android
+(KGSL). Script lấy phần đó từ một nhánh cộng đồng, viết cho Mesa 25.3, nên có thể phải sửa tay cho 26.3: nó sẽ dừng và chỉ
+đúng tệp. Không làm được phần này thì gói Turnip vẫn đăng một mình được, OpenGL chạy như bây giờ.
+
+**Zink mới hơn: chưa làm gói, đo trước.** Zink trong app là 25.1.9. Từ 25.3, Zink không mở với driver thiếu `nullDescriptor`; từ
+26.2 nó cần thêm `VK_KHR_maintenance5`. Driver của Mali và nhiều máy đời cũ thiếu, nên 25.1.9 phải ở lại cho mọi máy. Bản 26.3 chỉ
+đáng làm cho máy có Turnip mới hoặc driver mở cho Mali, và chỉ khi đo thấy hơn: cùng ba game OpenGL (Godot 3, RPG Maker XP trên
+Windows, một game WineD3D), cùng cảnh, 25.1.9 rồi 26.3, ghi FPS, RAM và hình. Đổi thẻ Mesa trong
+`scripts/agvn/zink/sources.lock` rồi dựng ở một nhánh thử; đừng thay `opengl_zink.tzst` của bản phát hành.
+
+So với Turnip trong app, mỗi game cùng một cảnh, trên ba đời chip (một máy Adreno 6xx, một 7xx, một 8xx; có máy 710, 720 hoặc
+722 thì thêm). Ghi: hình đúng không, FPS trung bình và thấp nhất trong 5 phút, RAM cao nhất, số lần văng hay đứng trong 30
+phút. Chạy lần hai mới ghi FPS, vì lần đầu driver mới phải làm lại bộ đệm shader.
+
+| # | Loại game | # | Loại game |
+|---|---|---|---|
+| 1 | Unity 64-bit, 3D nặng, URP hoặc HDRP | 11 | RPG Maker VX Ace trên Windows |
+| 2 | Unity 64-bit, IL2CPP, 2D | 12 | RPG Maker MZ trên Windows (Electron, NW.js) |
+| 3 | Unity 32-bit, Mono | 13 | Ren'Py trên Windows, vẽ bằng ANGLE |
+| 4 | Unity có phim | 14 | KiriKiri 32-bit, DirectX 9 |
+| 5 | Unreal Engine 4, DirectX 11 | 15 | KiriKiri Z, DirectX 11 |
+| 6 | Unreal Engine 5, DirectX 11 | 16 | GameMaker |
+| 7 | Unreal có phim Electra | 17 | Game .NET (Bakin, XNA) |
+| 8 | Godot 4, Vulkan | 18 | Game DirectX 9 3D đời cũ |
+| 9 | Godot 4, OpenGL | 19 | Game chỉ có DirectX 12 |
+| 10 | Godot 3, OpenGL | 20 | Game đổi cỡ màn hình, thu nhỏ rồi mở lại |
+
+Đổi driver mặc định trong app chỉ khi cả ba đời chip không game nào hỏng mà bản cũ không hỏng, và không game nào chậm hơn 5%.
+
+**PanVK cho Mali** (`AgvnParts.PANVK`, `github.com/JimVulkan/mali-panvk` 1.7.0, MIT, không cần root). Driver mã mở của Mesa chạy
+trên nhân Android của máy. App chỉ mời khi đủ cả ba:
+
+- Android 12 trở lên, và chip có trong danh sách của dự án: G31, G51, G52, G57, G68, G71, G72, G76, G77, G78, G610, G615, G710, G715,
+  G720, G925, G1-Ultra. Người làm **chưa thử G610 và G715**;
+- đọc được số phiên bản driver Mali trong nhân (`/dev/mali0`, `AgvnKbase`, `cpp/agvn/kbase.c`);
+- từ G615 trở lên, số đó phải từ 1.34. Dự án `zenithblue-oss/panvk-kbase-android` ghi nhân cũ hơn có thể làm treo GPU lúc
+  gần hết bộ nhớ trên các chip này.
+
+`thiet-bi.txt` của khách gửi có dòng "driver Mali trong nhân (kbase)", nên biết trước máy nào của khách được mời. Game ở driver này không cần app
+giải nén ảnh BCn (driver tự làm). Nút và hình của chính app vẫn vẽ bằng driver của máy, nên driver mới có lỗi thì vẫn bấm về
+được. DXVK của game giữ nguyên (Mali: 1.10.3); PanVK có Vulkan mới nên "Tự sửa lỗi" đổi sang 2.3.1 được.
+
+Làm gói: tải `mali-panvk-27.0.0-devel-r11.zip` (4 652 438 byte) ở trang phát hành v1.7.0 của dự án, rồi
+`python scripts/agvn/turnip/make-driver-part.py mali <tệp>`. Script so SHA-256 với `pins.txt`, ra `panvk-mali-1.7.0.zip`. **Thử trên
+một máy G57 và một máy G610 trước khi đăng** (`phieu-thu-may.md`, mục 15): chưa ai chứng minh
+game Windows đang đen màn sẽ mở được. Đăng như Turnip, ghi hai số vào `AgvnParts.PANVK`. Máy G610 mà hỏng thì bỏ `610` khỏi
+`AgvnDriverParts.PANVK` rồi mới đăng.
+
+**RADV cho Xclipse** (`AgvnParts.RADV`, `github.com/JimVulkan/radv-xclipse` 1.9.5, MIT, không cần root). Cho Galaxy có GPU Xclipse 530,
+540, 550, 920, 940, 950, 960 (Exynos 1480, 1580, 2200 trở lên), Android 14 trở lên. Exynos 1280 và 1380 dùng Mali, không dùng được.
+Driver đọc thẳng ảnh nén BCn nên app tắt phần giải nén ảnh, game tốn ít bộ nhớ hình hơn: hợp với máy Xclipse 960 đã báo driver
+không cấp được bộ nhớ (`tu-sua-loi.md`). Dò tia (ray tracing) làm treo GPU trên 950 và 960, nên trên hai chip này app giấu ba phần
+mở rộng của nó với game (`AgvnDriverParts.hidden`). Còn lại như PanVK.
+
+Làm gói: tải `radv-xclipse-27.0.0-devel-1fb017b.zip` (5 429 615 byte) ở trang phát hành v1.9.5 của dự án, rồi
+`python scripts/agvn/turnip/make-driver-part.py xclipse <tệp>`, ra `radv-xclipse-1.9.5.zip`. Thử trên một máy Exynos (mục 15 của
+`phieu-thu-may.md`), đăng như Turnip, ghi hai số vào `AgvnParts.RADV`.
+
+- **Test:** `AgvnDriverPartsTest`, `tools/agvn/tests/test_driver_part.py`.
+
 ### OpenGL cho game Godot (`AgvnGlDriver.forGodot`)
 
 Game Godot 4 dùng "Compatibility" và Godot 3 dùng GLES3 đều đòi OpenGL 3.3. Nếu không có, game dừng với hộp
@@ -275,82 +368,4 @@ Kết quả ghi ở [`phieu-thu-may.md`](./phieu-thu-may.md), nơi gộp các ô
       `dxvk.trackPipelineLifetime=True`. Thêm một game mới: bảng xem trước, phần "Chi tiết", ghi "Trung bình".
 - [ ] Máy khác (nếu có người thử): gửi `thiet-bi.txt` để chỉnh `device-tiers.json`.
 
-## Mỗi mốc Android mới: phiếu thử sớm
-
-Làm mỗi khi Android ra một bản beta hay bản chính thức, và khi có máy đời mới trong tay. Lỗi thấy ở đây thì sửa trước
-khi khách lên bản đó. `targetSdk` giữ 28: từ 29 trở lên, Android không cho app chạy chương trình nằm trong thư mục dữ
-liệu của app, tức là Wine và Box64.
-
-### A. Lớp vẽ ANGLE
-
-ANGLE vẽ OpenGL ES bằng Vulkan, thay cho driver OpenGL ES của hãng. Android 15 trở lên có thể có sẵn nó. Theo Google, từ
-2026 phần lớn máy mới chạy đa số app OpenGL ES qua ANGLE, từ 2028 là mọi app
-(<https://developer.android.com/games/develop/vulkan/overview>). Thử được ngay trên máy đang có, qua cáp:
-
-1. **Máy có ANGLE không:** `adb shell "find /system/lib64 -name 'lib*_angle.so'; pm list packages | grep -i angle"`.
-   Không ra dòng nào thì **đừng bật**: Android 16 tắt app ngay lúc nó mở OpenGL ES (`Failed to load ANGLE.`).
-2. **Bật cho riêng app** (hai lệnh đầu), rồi đóng hẳn app để lần mở sau dùng ANGLE:
-
-   ```
-   adb shell settings put global angle_gl_driver_selection_pkgs com.agvn.player
-   adb shell settings put global angle_gl_driver_selection_values angle
-   adb shell am force-stop com.agvn.player
-   ```
-
-3. **Chắc là đã bật:** `adb logcat -d -s GraphicsEnvironment`, hoặc `app/logcat.txt` trong "Gửi nhật ký", có
-   `ANGLE Developer option for 'com.agvn.player' set to: 'angle'`. Chưa bật thì là `com.agvn.player is not listed in
-   per-application setting`.
-4. **Tắt khi thử xong** (cài đặt này còn cả sau khi khởi động lại máy), rồi đóng hẳn app như trên:
-
-   ```
-   adb shell settings delete global angle_gl_driver_selection_pkgs
-   adb shell settings delete global angle_gl_driver_selection_values
-   ```
-
-Mỗi engine chơi 5 phút, một lần tắt và một lần bật ANGLE, cùng một game, cùng một cảnh:
-
-| Engine | Vẽ bằng | Nhìn kỹ | Tên driver ghi ở đâu |
-|---|---|---|---|
-| Ren'Py 8, Ren'Py 7 | OpenGL ES | chữ, chuyển cảnh, làm mờ, phim, tua nhanh | `log.txt`: `Renderer:` |
-| RPG Maker XP/VX/VX Ace | OpenGL ES | đổi tông màu, chớp màn hình, trận đánh, chữ nhỏ | logcat: `GL Renderer` |
-| RPG Maker 2000/2003 | OpenGL ES (SDL) | bản đồ, hộp thoại, chuyển cảnh | không ghi, xem bước 3 |
-| KiriKiri | OpenGL ES | nhân vật chồng lớp, chuyển cảnh, phim | không ghi, xem bước 3 |
-| Godot 4 | Vulkan; OpenGL ES khi game chọn "Compatibility" | ánh sáng, hạt, chữ; chọn một game "Compatibility" | `godot.log`: `Using Device` |
-| Game web (MV/MZ, Tyrano, Electron) | WebView, vẽ trong tiến trình của app | bản đồ, hiệu ứng, phim, ảnh rất lớn | không ghi, xem bước 3 |
-| Game Windows | Vulkan; OpenGL ES chỉ khi "Bộ dựng hình" là EGL hoặc DisplayX | không cần thử, trừ hai kiểu đó | `logcat.txt`: `Winlator_Renderer: GPU` |
-
-Ở mọi engine: hình đúng màu, không sọc, không ô đen; mượt như khi tắt ANGLE; Home rồi quay lại vẫn còn hình; xoay máy;
-lưu và tải. Hỏng khi bật ANGLE mà tắt thì không: gửi nhật ký, ghi vào bảng ở mục C.
-
-### B. Android mới
-
-**Trên máy ảo của PC:** chỉ thử phần mở app và game "Chạy nhẹ"; game Windows cần máy thật. Lấy ảnh Google APIs x86_64
-của bản beta trong SDK Manager. App chỉ có mã arm64, nên `adb shell getprop ro.product.cpu.abilist` phải có `arm64-v8a`.
-
-1. `adb shell getprop ro.build.version.min_supported_target_sdk` ra `28` (Android 16 và 17 đều là 28). **Số lớn hơn 28
-   thì mỗi lần mở app, Android báo app được làm cho Android đời cũ:** phải tính cách trước khi khách lên bản đó.
-2. Cài được, cả cài mới lẫn cài đè. `INSTALL_FAILED_DEPRECATED_SDK_VERSION` là Android không còn cho cài targetSdk 28
-   (Android 15 đến 17 chỉ chặn dưới 24).
-3. Mở lần đầu: cài xong phần hệ thống, xin quyền tệp, vào thư viện. Cài đè: game, save và cài đặt còn nguyên.
-4. Thêm một game Ren'Py, một game RPG Maker XP/VX/VX Ace, một game web, chạy "Chạy nhẹ" mỗi game một phút, thoát.
-5. "Gửi nhật ký" được; `app/logcat.txt` không có dòng `denied` nào của `hiddenapi`, không có `UnsatisfiedLinkError`.
-
-**Trên máy thật,** thêm các bước:
-
-6. Ba game Windows: DirectX 11, 32-bit, có phim. Vào được, hình và tiếng đúng, FPS như máy thử trước đó.
-7. Đang chơi thì Home, mở app khác 10 phút, quay lại: game còn, không khựng lâu. Android 18 siết RAM của app chạy nền
-   có dịch vụ loại `specialUse`, là loại của app này; `adb shell am memory-limiter status` cho biết máy có bật chưa.
-   Game bị tắt thì "Tự sửa lỗi" phải nói đúng lý do ("Game dùng quá mức RAM máy cho phép").
-8. Làm mục A, bắt đầu từ bước 1: máy mới có thể đã dùng ANGLE sẵn (`adb shell getprop ro.hardware.egl` ra `angle`).
-
-### C. Kết quả
-
-Mỗi lượt một dòng. Ô ghi "đạt", hoặc lỗi gì và tên thư mục nhật ký. Lượt nào chưa có ngày là **chưa thử**.
-
-| Ngày | Máy, Android, bản app | ANGLE | Mở app (B1–B5) | Ren'Py 8 / 7 | RPG Maker XP/VX/Ace | RPG Maker 2000/2003 | KiriKiri | Godot | Game web | Game Windows |
-|---|---|---|---|---|---|---|---|---|---|---|
-| | POCO F8 Pro, Android 16 | tắt | | | | | | | | |
-| | POCO F8 Pro, Android 16 | bật | | | | | | | | không cần |
-| | Máy ảo, Android 18 Beta 2 (17/12/2026) | tắt | | | | | | | | không chạy ở đây |
-| | Máy thật, Android 18 | tắt | | | | | | | | |
-| | Máy thật, Android 18 | bật | | | | | | | | không cần |
+Phiếu thử cho mỗi bản Android mới và lớp vẽ ANGLE cũng ở đó.

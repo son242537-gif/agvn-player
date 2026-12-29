@@ -62,7 +62,7 @@
     <string name="agvn_nc_quick_save">Lưu nhanh</string>
     <string name="agvn_nc_quick_load">Tải nhanh</string>
     <string name="agvn_nc_quick_saved">Đã lưu nhanh</string>
-    <string name="agvn_nc_quick_load_ask">Về chỗ bạn lưu nhanh lúc %1$s? Phần đã chơi sau lúc đó mà chưa lưu sẽ mất.</string>
+    <string name="agvn_nc_quick_load_ask">Về chỗ bạn đã lưu nhanh (%1$s)? Phần đã chơi sau đó mà chưa lưu sẽ mất.</string>
     <string name="agvn_nc_lines_title">Khung đọc</string>
     <string name="agvn_nc_lines_smaller">Chữ nhỏ hơn</string>
     <string name="agvn_nc_lines_larger">Chữ to hơn</string>

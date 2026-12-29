@@ -130,6 +130,12 @@
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout"
             android:exported="false" />
 
+        <!-- AGVN: test pictures for a graphics driver, which may take this process down -->
+        <service
+            android:name="com.winlator.cmod.agvn.AgvnDriverTestService"
+            android:process=":driver"
+            android:exported="false" />
+
         <!-- AGVN: unpacking a game archive goes on with the app in the background; dataSync: work on the phone's own files -->
         <service
             android:name="com.winlator.cmod.agvn.AgvnUnpackService"

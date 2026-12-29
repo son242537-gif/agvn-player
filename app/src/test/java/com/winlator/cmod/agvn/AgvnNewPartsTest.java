@@ -91,7 +91,8 @@ public class AgvnNewPartsTest {
         Matcher sized = Pattern.compile("\"AgvnParts\", '([^']+)'").matcher(source("../tools/agvn/dang-ban-cap-nhat.ps1"));
         assertTrue(sized.find());
         String parts = source("src/main/java/com/winlator/cmod/agvn/AgvnParts.java");
-        for (AgvnParts.Part part : new AgvnParts.Part[]{AgvnParts.SAREK, AgvnParts.RENPY86}) {
+        for (AgvnParts.Part part : new AgvnParts.Part[]{AgvnParts.SAREK, AgvnParts.RENPY86, AgvnParts.DXVK3,
+                AgvnParts.VKD3D3, AgvnParts.TURNIP_26_3, AgvnParts.PANVK, AgvnParts.RADV}) {
             Matcher line = Pattern.compile("new Part\\([^)]*" + Pattern.quote(part.file) + "[^)]*\\)").matcher(parts);
             assertTrue(part.file, line.find());
             assertEquals(part.file, part.published(), Pattern.compile(sized.group(1)).matcher(line.group()).find());

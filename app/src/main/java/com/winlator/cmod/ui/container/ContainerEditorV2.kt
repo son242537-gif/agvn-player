@@ -988,9 +988,11 @@ private fun ContainerCategoryV2(
                     SettingText(stringResource(R.string.agvn_ui_container_fps_limit), s.frameRate) {
                         s.frameRate = it.filter(Char::isDigit).take(4); s.wrapperValue("framerate", s.frameRate.ifBlank { "0" })
                     }
-                    SettingsDivider()
-                    SettingToggle(stringResource(R.string.agvn_ui_container_max_frame_latency), s.maxFrameLatency) {
-                        s.maxFrameLatency = it; s.wrapperValue("maxFrameLatency", if (it) "1" else "0")
+                    if (com.winlator.cmod.agvn.AgvnDxvkPick.readsConfig(s.dxvkVersion)) { // AGVN: 1.10.3 would not hear of it
+                        SettingsDivider()
+                        SettingToggle(stringResource(R.string.agvn_ui_container_max_frame_latency), s.maxFrameLatency) {
+                            s.maxFrameLatency = it; s.wrapperValue("maxFrameLatency", if (it) "1" else "0")
+                        }
                     }
                     val asyncMode = dxvkAsyncMode(s.dxvkVersion)
                     if (asyncMode != DxvkAsyncMode.NONE) {

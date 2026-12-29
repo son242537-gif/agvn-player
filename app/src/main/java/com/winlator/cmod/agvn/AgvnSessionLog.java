@@ -138,6 +138,8 @@ public final class AgvnSessionLog {
 
     /** End of a game: collects the logs and writes the summary; a crash or Ren'Py error found replaces {@code how}. */
     public static synchronized void finish(Context context, String how) {
+        String closed = AgvnClosedPictures.ALL.takeNote();
+        if (closed != null) event(closed);
         File dir = current;
         current = null;
         if (dir == null) return;

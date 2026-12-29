@@ -128,6 +128,7 @@ public class VulkanXServerView extends XServerRendererView implements SurfaceHol
     @FastNative private native void nativeUpdateCursorImage(long handle,
         ByteBuffer pixels, short width, short height, short stride, short hotX, short hotY);
     @FastNative private native void nativeRemoveWindow(long handle, long id);
+    @FastNative private native void nativeForgetAHB(long handle, long ahb); // AGVN
     @FastNative private native void nativeSetVerboseLog(long handle, boolean v);
     @FastNative private native void nativeSetSharpness(long handle, float sharpness);
 
@@ -511,6 +512,13 @@ public class VulkanXServerView extends XServerRendererView implements SurfaceHol
                 }
             }
         }
+    }
+
+    public boolean agvnForget(Drawable drawable) {
+        synchronized (lock) {
+            if (nativeHandle != 0 && drawable.backingAHB != 0) nativeForgetAHB(nativeHandle, drawable.backingAHB);
+        }
+        return true;
     }
 
     public void addDirectContent(int windowId, Drawable drawable, GPUImage gpuImage) {

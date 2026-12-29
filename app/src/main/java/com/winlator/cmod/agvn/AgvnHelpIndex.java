@@ -32,7 +32,10 @@ final class AgvnHelpIndex {
             topics.add(new String[]{t.getId(), ctx.getString(t.getTitle()),
                     ctx.getString(t.getSummary()) + "\n" + String.join("\n", ctx.getResources().getStringArray(t.getSteps()))});
         }
-        last = build(AgvnDoctor.catalog(ctx).all(), AgvnSettingHelp.all(ctx), topics,
+        List<AgvnProblemCatalog.Problem> problems = new ArrayList<>(AgvnDoctor.catalog(ctx).all());
+        String gpu = AgvnDeviceFacts.gpu(ctx);
+        problems.removeIf(p -> AgvnTurnipChips.BARS.equals(p.id) && !AgvnTurnipChips.reported(p, gpu)); // "Tự sửa lỗi" lacks it here
+        last = build(problems, AgvnSettingHelp.all(ctx), topics,
                 ctx.getResources().getStringArray(R.array.agvn_nc_search_words));
         language = lang;
         return last;

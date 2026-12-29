@@ -66,6 +66,13 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     - FEX 2611 đã chuẩn bị, chưa bật ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)): gói `gn-14` của
       https://github.com/GameNative/FEX, giữ nguyên tệp. Mã nguồn: FEX-2611.1 của https://github.com/FEX-Emu/FEX cùng
       các bản vá ở nhánh `gamenative` của kho đó (commit `a893e7fe`).
+    - Turnip 26.3.4 đã chuẩn bị, chưa đăng ([`hieu-nang-moi-may.md`](./hieu-nang-moi-may.md), "Driver đồ họa tải thêm"): Mesa của
+      https://gitlab.freedesktop.org/mesa/mesa cùng năm commit của nhánh chính ghi trong `scripts/agvn/turnip/sources.lock`,
+      MIT; gói có tệp `NOTICE.txt`. OpenGL freedreno đi kèm (nếu dựng) thêm phần KGSL của Lucas Fryzek, lấy từ
+      https://github.com/lfdevs/mesa-for-android-container (commit `6fb40f7c`), MIT như Mesa.
+    - PanVK cho Mali đã chuẩn bị, chưa đăng: https://github.com/JimVulkan/mali-panvk bản 1.7.0, MIT; gói giữ `NOTICE.txt` của
+      dự án. Số 1.34 của driver trong nhân lấy từ ghi chú của https://github.com/zenithblue-oss/panvk-kbase-android (không lấy mã).
+    - RADV cho Xclipse đã chuẩn bị, chưa đăng: https://github.com/JimVulkan/radv-xclipse bản 1.9.5, MIT; gói giữ `NOTICE.txt`.
   - libadrenotools và liblinkernsbypass: BSD-2-Clause. Bản vá cho Android 17 (trong `app/src/main/cpp/agvn/adrenotools.cmake`)
     là của Henrik Rydgård: https://github.com/bylaws/liblinkernsbypass/pull/6 (commit `6b345182`) và
     https://github.com/hrydgard/libadrenotools (commit `8e71ddf1`), cùng giấy phép.

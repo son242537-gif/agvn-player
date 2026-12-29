@@ -96,6 +96,7 @@ final class AgvnConfigRules {
         put(VARIABLES, "DXVK_FRAME_RATE", "\\d{1,3}");
         put(VARIABLES, "GC_INITIAL_HEAP_SIZE", "\\d{1,12}[kKmMgG]?");
         for (String name : LEFT) VARIABLES.remove(name);
+        VARIABLES.remove(AgvnTurnipChips.FEATURES); // a fix of the phone it is on, and a Turnip ends a game over a name it does not know
     }
 
     private AgvnConfigRules() {}

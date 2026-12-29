@@ -908,7 +908,8 @@ private fun ShortcutCategoryV2(
                     }
                     row("vkd3dLevel") { SettingChoice(stringResource(R.string.agvn_ui_library_vkd3d_level), s.vkd3dLevel, listOf("12_0", "12_1", "12_2", "11_1", "11_0", "10_1", "10_0", "9_3", "9_2", "9_1")) { s.vkd3dLevel = it; s.wrapperValue("vkd3dLevel", it) } }
                     row("fpsLimit") { SettingText(stringResource(R.string.agvn_ui_library_fps_limit), s.frameRate) { s.frameRate = it.filter(Char::isDigit).take(4); s.wrapperValue("framerate", s.frameRate.ifBlank { "0" }) } }
-                    row("frameLatency") { SettingToggle(stringResource(R.string.agvn_ui_library_max_frame_latency), s.maxFrameLatency) { s.maxFrameLatency = it; s.wrapperValue("maxFrameLatency", if (it) "1" else "0") } }
+                    if (com.winlator.cmod.agvn.AgvnDxvkPick.readsConfig(s.dxvkVersion)) // AGVN: 1.10.3 would not hear of it
+                        row("frameLatency") { SettingToggle(stringResource(R.string.agvn_ui_library_max_frame_latency), s.maxFrameLatency) { s.maxFrameLatency = it; s.wrapperValue("maxFrameLatency", if (it) "1" else "0") } }
                     val asyncMode = dxvkAsyncMode(s.dxvkVersion)
                     if (asyncMode != DxvkAsyncMode.NONE) {
                         row("async") { SettingToggle("Async", s.async) { s.async = it; s.wrapperValue("async", if (it) "1" else "0") } }

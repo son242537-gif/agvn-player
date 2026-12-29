@@ -549,6 +549,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
 
             graphicsDriver = shortcut.getExtra("graphicsDriver", container.getGraphicsDriver());
             graphicsDriverConfig = shortcut.getExtra("graphicsDriverConfig", container.getGraphicsDriverConfig());
+            graphicsDriverConfig = com.winlator.cmod.agvn.AgvnDriverFix.atLaunch(this, shortcut, graphicsDriverConfig); // AGVN: its downloaded driver is gone
             audioDriver = Container.normalizeAudioDriver(shortcut.getExtra("audioDriver", container.getAudioDriver()));
             emulator = shortcut.getExtra("emulator", container.getEmulator());
             dxwrapper = shortcut.getExtra("dxwrapper", container.getDXWrapper());
@@ -586,6 +587,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         this.dxwrapperConfig = DXVKConfigDialog.parseConfig(dxwrapperConfig);
         com.winlator.cmod.agvn.AgvnSarek.atLaunch(shortcut, contentsManager, this.dxwrapperConfig); // AGVN: no Sarek is bundled
         com.winlator.cmod.agvn.AgvnVkd3d.atLaunch(shortcut, dxwrapper, this.dxwrapperConfig); // AGVN: a DirectX 12-only game gets VKD3D
+        com.winlator.cmod.agvn.AgvnDxvk3.atLaunch(this, shortcut, container, contentsManager, this.dxwrapperConfig, this.graphicsDriverConfig); // AGVN: only on Proton 11
 
         if (!wineInfo.isWin64()) {
             onExtractFileListener = (file, size) -> {
@@ -1343,7 +1345,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         com.winlator.cmod.agvn.AgvnGameTwin.prepareNote(this, shortcut); // AGVN: the same game's other entry, for the log
         if (shortcut != null) com.winlator.cmod.agvn.AgvnSessionLog.start(shortcut, envVars); // AGVN: logs of this play session
         if (shortcut != null) com.winlator.cmod.agvn.AgvnVolumeHint.show(this); // AGVN: the phone's volume is at zero
-        com.winlator.cmod.agvn.AgvnOpenGlCheck.noteAtStart(this, graphicsDriver); // AGVN: why OpenGL goes through Zink
+        com.winlator.cmod.agvn.AgvnOpenGlCheck.noteAtStart(this, graphicsDriver, graphicsDriverConfig.get("version")); // AGVN: why OpenGL goes through Zink
         if (shortcut != null && debugDialog != null) com.winlator.cmod.agvn.AgvnSessionLog.addLog(debugDialog.getLogFile()); // AGVN: and Wine's own log
         if (shortcut != null) agvnStartup = com.winlator.cmod.agvn.AgvnStartupProgress.start(this, shortcut, agvnStatus); // AGVN: a slow start shows how it goes
         guestProgramLauncherComponent.setTerminationCallback((status) -> {
@@ -1423,6 +1425,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     : (container != null ? container.getRendererDriverId() : "");
             if (rendererDriverId == null || rendererDriverId.isEmpty()) {
                 rendererDriverId = graphicsDriverConfig != null ? graphicsDriverConfig.get("version") : null;
+                rendererDriverId = com.winlator.cmod.agvn.AgvnDriverParts.forDisplay(rendererDriverId); // AGVN: not a Mali phone's downloaded one
             }
             if (rendererDriverId != null && !rendererDriverId.isEmpty() && !rendererDriverId.equalsIgnoreCase("system")) {
                 try {
@@ -2613,7 +2616,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     }
 
     private String getSelectedOpenGLDriver() {
-        return com.winlator.cmod.agvn.AgvnOpenGlCheck.openGl(this, graphicsDriver); // AGVN: Zink where freedreno failed
+        return com.winlator.cmod.agvn.AgvnOpenGlCheck.openGl(this, graphicsDriver, graphicsDriverConfig.get("version")); // AGVN: Zink where freedreno failed
     }
 
     private void extractOpenGLDriver(File rootDir) {
@@ -2621,7 +2624,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
         String selectedDriver = getSelectedOpenGLDriver();
         // AGVN: the marker carries the bundled build's revision, so a new opengl_zink.tzst reaches existing containers;
         // it is beside the files, which all containers share (AgvnGlDriver)
-        String marker = com.winlator.cmod.agvn.AgvnGlDriver.marker(selectedDriver);
+        String vulkanDriver = graphicsDriverConfig.get("version");
+        File pair = com.winlator.cmod.agvn.AgvnGlPair.of(this, graphicsDriver, vulkanDriver); // AGVN: from a downloaded Turnip
+        String marker = pair != null ? com.winlator.cmod.agvn.AgvnGlPair.marker(vulkanDriver)
+                : com.winlator.cmod.agvn.AgvnGlDriver.marker(selectedDriver);
         String installedDriver = com.winlator.cmod.agvn.AgvnGlDriver.installed(rootDir);
 
         if (!firstTimeBoot && marker.equals(installedDriver))
@@ -2631,8 +2637,13 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 + " (installed: '" + installedDriver + "')");
 
         com.winlator.cmod.agvn.AgvnGlDriver.removeOldGallium(rootDir); // AGVN: drop the previous Mesa's libgallium
-        boolean extracted = TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this,
+        boolean extracted = pair != null ? TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, pair, rootDir)
+                : TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this,
                 "graphics_driver/opengl_" + selectedDriver + ".tzst", rootDir);
+        if (!extracted && com.winlator.cmod.agvn.AgvnGlPair.failed(this, marker)) { // AGVN: damaged, so the app's own
+            extractOpenGLDriver(rootDir);
+            return;
+        }
         if (!extracted) {
             Log.e("XServerDisplayActivity", "Failed to extract OpenGL driver " + selectedDriver);
             return;
@@ -2748,6 +2759,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
         envVars.put("WRAPPER_VK_VERSION", vulkanVersion);
 
         String blacklistedExtensions = graphicsDriverConfig.get("blacklistedExtensions");
+        blacklistedExtensions = com.winlator.cmod.agvn.AgvnDriverParts.hidden(adrenoToolsDriverId, // AGVN: ray tracing hangs two Xclipse
+                com.winlator.cmod.agvn.DriverSafety.getGpuRenderer(this), blacklistedExtensions);
         envVars.put("WRAPPER_EXTENSION_BLACKLIST", blacklistedExtensions);
 
         String gpuName = graphicsDriverConfig.get("gpuName");

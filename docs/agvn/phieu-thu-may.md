@@ -113,6 +113,10 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 2. Phim vẫn lỗi → "Chạy lại bằng Proton 11", rồi các bước ở `proton-11.md`. Chưa có kết quả máy nào.
 3. Game đen hoặc tự tắt ở Proton 10 → "Chạy bằng Wine cũ (Proton 9)": game về Proton 9, save còn.
 4. Game .NET: lần đầu "Đang cài .NET cho game", lần sau không cài lại. Nhạc MIDI: các bước ở `nhac-midi.md`.
+5. Phim của game Unreal đời mới trên Snapdragon: phim mở đầu và phim nền màn tiêu đề không sọc, đúng màu, không giật hơn
+   trước. `su-kien.txt` ghi `hình của phim chép từng hàng (libagvnmovie.so)` và `chờ GPU ghi xong từng khung phim`. Vẫn sọc
+   thì ghi lại dòng `Phim trong game: …`. Một phim 1920x1080 đã đạt trên POCO ngày 29/12/2026; cần thêm phim cỡ khác và một
+   máy Adreno đời 6xx hoặc 7xx.
 
 ## 8. Hết RAM, nóng, hết pin
 
@@ -122,6 +126,13 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    ký ghi `Tiết kiệm RAM như Siêu nhẹ`. Game đen lâu vì đang tải thì không bị hỏi "Màn hình game vẫn đen".
 4. Chơi tới khi máy nóng: "Máy đang nóng". "Máy bố, bố biết": 24 giờ tới không báo nữa.
 5. Game nặng trên máy yếu: chừng 2,5 phút sau có "Game đang chạy chậm" với nút hạ "Đồ họa".
+   - Bấm "Để app thử từng cách và đo", "Mở lại game ngay", vào lại đúng chỗ vừa chậm, chơi 5 phút: không có thanh "Game đang
+     chạy chậm", mà có thanh ghi hai số FPS. So số sau với HUD.
+   - Không nhanh hơn: thoát, xem "Cấu hình": như trước khi thử. Nhanh hơn: "Tự sửa lỗi" của game có dòng đầu "Trả lại như trước
+     khi app chỉnh cho game nhanh hơn", bấm thì cấu hình về như lúc đầu.
+   - Mở lại rồi thoát sau 2 phút, ba lần: lần thứ ba nhật ký ghi `Tự chỉnh khi chậm: chưa đo được`, cấu hình như cũ.
+   - Làm trên hai máy khác chip. Chơi lại cùng một chỗ hai lần mà không đổi gì, ghi FPS cả hai lần: lệch quá 15% thì mức này
+     còn thấp, phải nâng `AgvnTuneRules.BETTER`.
 6. Game "Chạy nhẹ" trên màn 120 Hz: `adb shell dumpsys SurfaceFlinger | grep -i refresh` ra 60 Hz khi chơi, thoát thì như cũ.
 
 ## 9. Chữ, khung hình, thư mục có dấu
@@ -130,6 +141,19 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 2. Game tiếng Nhật ra ô vuông: "Chữ lỗi, ô vuông, ký tự lạ" → "Chạy game bằng tiếng Nhật": chữ đúng.
 3. Game 1280×720 ở Thấp: "Game bị tràn ra ngoài màn hình", bấm đổi màn hình, mở lại: thấy đủ. Đổi rồi vẫn tràn thì lần sau
    app thôi mời đổi và trả màn hình cũ.
+4. Trả RAM của cửa sổ đã đóng, bộ vẽ Vulkan (mặc định): mở và đóng một hộp thoại của game hay của trình quản lý tệp 100 lần,
+   rồi đổi cỡ màn hình của một game DXVK 10 lần trong cài đặt của nó. `adb shell dumpsys meminfo com.agvn.player`, dòng
+   DMA-BUF (máy không có dòng đó thì `Gfx dev` và `EGL mtrack`), đo lúc đầu, sau 20 lần và sau 100 lần: từ lần 20 không tăng
+   quá 40 MB. Không ô đen, không chớp đen lúc đổi cỡ, không văng. Thoát game: `su-kien.txt` có dòng "Hình của cửa sổ đã
+   đóng hoặc đổi cỡ" với số đã trả.
+5. Làm lại bước 4 với "Bộ dựng hình" EGL rồi DisplayX, chỉ phần hộp thoại: hình đúng, không văng.
+6. Máy mạnh, một game Unity và một game Unreal: menu trong game, "Giới hạn FPS" 30 có dòng "Máy này khoẻ, bạn nên thử 60
+   FPS". Kéo lên 60: dòng đó mất, game mượt hơn. Chơi 10 phút, ghi FPS và nhiệt.
+7. Một game DXVK, ở thư viện: "Tự sửa lỗi" → "Hình có đốm đen, mảng đen, sọc hoặc sai màu" → "Thử driver bằng ảnh mẫu": dưới
+   15 giây có câu trả lời, bấm OK thì về lại danh sách cách sửa. Làm với Turnip rồi với driver của máy. "Gửi nhật ký",
+   `thiet-bi.txt` có dòng `Driver vẽ ảnh mẫu`: trên máy vẽ tốt là `sai 0 / 0 / 0 điểm`, và phần lớn trong 12 ảnh bị ngắt
+   thật. Số ảnh bị ngắt là 0 thì phép thử chưa bắt được lỗi cần bắt trên máy đó: ghi lại đời máy. Nên có một máy
+   Adreno 710, 720 hoặc 722.
 
 ## 10. KiriKiri
 
@@ -268,6 +292,14 @@ Việt. Chưa có kết quả máy nào.
     đúng lúc gần xong 100%: không có hộp đó, hoặc vẫn chơi được bản cũ hay bản mới, không lúc nào game mất trang.
 23. Game web đóng gói đã có trong thư viện và đang chạy bằng Windows: đổi tên thư mục game trong Quản lý tệp của máy, "Thêm
     game" ở chỗ mới, chọn bung, rồi "Dùng lại mục cũ". Game vào "Chạy nhẹ"; lưu, rồi "Sao lưu" và "Xuất save" thấy save đó.
+24. Driver tải thêm (chỉ khi gói đã đăng): game Windows → "Tự sửa lỗi" → "Hình có đốm đen, mảng đen, sọc hoặc sai màu", bấm "Vẫn còn lỗi" tới "Thử driver
+    đồ họa …". App hỏi tải. Bấm "Để sau": game mở bằng driver cũ, lần sau không hỏi. Chọn lại rồi bấm "Tải": game vào được;
+    `thiet-bi.txt` ghi driver mới là `ok`. Vào "Tự sửa lỗi" lần nữa: cách đầu là "Quay về driver đồ họa trước", bấm một lần là
+    game chạy driver cũ. Game khác không đổi driver. Gói có OpenGL đi kèm: một game OpenGL (Godot 3) ở driver đó, `su-kien.txt`
+    có "OpenGL: freedreno đi cùng driver …"; mở xen kẽ với một game OpenGL ở driver cũ, cả hai đều có hình. Bảng 20 loại game: "Driver đồ họa tải thêm" ở `hieu-nang-moi-may.md`.
+25. DXVK 3 (chỉ khi hai gói đã đăng, máy Snapdragon có Vulkan 1.4): game Unity ở Proton 11 → "Tự sửa lỗi" → đen màn, có
+    "Đổi sang DXVK 3.2.1", tải và cài được, game có hình. Game DirectX 12: tải thêm VKD3D 3.2. Chuyển game về Proton 9: vẫn mở
+    được, bằng DXVK 2.3.1. Cùng game đó ở Proton 9 hay 10 thì nút không hiện.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 
@@ -278,6 +310,33 @@ Nhờ hai, ba người chơi có máy Mali hoặc Adreno 6xx, 4-8 GB RAM: chơi 
 2. Hộp "Assertion failed!", bấm OK: "Driver đồ họa bị lỗi khi game vẽ hình", thử nút đầu.
 3. Godot tự tắt khi vẽ hình: app mời Vulkan, rồi Direct3D 11 (ANGLE).
 4. Game nặng: "GPU hết bộ nhớ dựng hình" có nút hạ "Đồ họa".
+5. Mali, DXVK Sarek (chỉ khi gói đã đăng): "Đổi sang DXVK Sarek" tải và cài được, game vào được, đúng màu. Rồi đo RAM một giờ
+   theo mục "DXVK-Sarek cho máy Mali" của `hieu-nang-moi-may.md`.
+6. Mali, bộ giải texture của app: đổi DXVK sang 2.3.1 và "Kiểu giả lập BCn" sang `compute2`: hình đủ, đúng màu như 1.10.3.
+   Rồi DXVK 1.10.3 với `compute`, sau đó `astc`: so RAM, FPS, thời gian nạp, chữ nhỏ, ảnh trong suốt; 30 phút mỗi kiểu
+   không treo. `wine-cuoi.txt` có dòng `AGVN BCn: …`.
+7. Mali G57 và G610, Android 12 trở lên, driver mở PanVK (trước khi đăng gói: cài `panvk-mali-1.7.0.zip` từ tệp ở cấu hình driver của
+   game): `thiet-bi.txt` trong "Gửi nhật ký" có dòng "driver Mali trong nhân (kbase)" kèm số. Một game đang đen màn, một game Unity, một game Unreal, một
+   game DirectX 9: có hình không, màu đúng không, chơi 30 phút, có lúc RAM gần hết, máy không đứng. Rồi "Tự sửa lỗi": cách đầu là
+   "Quay về driver đồ họa trước", bấm một lần thì game chạy lại như cũ.
+8. Galaxy có Xclipse, Android 14 trở lên, driver mở RADV (`radv-xclipse-1.9.5.zip`, cài từ tệp): làm như bước 7, thêm một game 3D
+   nhiều ảnh lớn. Trên 950 hoặc 960, một game DirectX 12 bật được dò tia: game báo máy không có, máy không treo.
+
+**Làm nét hình trên máy tầm trung: đo trước, mặc định chưa đổi.** Máy mạnh mở game với bước làm nét SGSR bật sẵn, máy khác
+thì người chơi tự bật ở "Chỉnh đồ họa". Đo trên hai máy hạng Trung bình (một Snapdragon như 7s Gen 3 hay 870, một Mali), game
+Windows, "Bộ dựng hình" Vulkan, "Đồ họa" Trung bình, "Giới hạn FPS" tắt, máy nguội, HUD hiện FPS và GPU:
+
+1. Ba game: một game 3D làm GPU chạy trên 90%, một game 3D nhẹ, một visual novel nhiều chữ.
+2. Mỗi game đứng ở một cảnh 3 phút khi tắt "Làm nét hình", 3 phút khi bật, rồi đổi thứ tự và làm lại: ghi FPS và % GPU.
+3. Chụp cùng một cảnh lúc tắt và lúc bật: chữ có rõ hơn không, có viền trắng quanh chữ không.
+4. Chơi game nặng 20 phút mỗi kiểu: ghi nhiệt độ và FPS lúc cuối.
+
+| Ngày | Máy, GPU | Game | FPS tắt / bật | GPU % tắt / bật | Nhiệt tắt / bật | Chữ rõ hơn? |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+Cả hai máy mất dưới 3% FPS ở game nặng và chữ rõ hơn thật thì mới bật sẵn, chỉ cho game mới thêm, ở mức Trung bình
+(`AgvnSharpScreen.startMode`). Mất từ 3% trở lên ở một máy thì giữ như bây giờ.
 
 **Phím ảo và HUD có làm chậm game không.** App chỉ vẽ lại phần phím vừa đổi, và HUD chừng ba lần một giây, nhưng chưa đo trên
 máy Mali nào. Đo trên một máy Mali và trên POCO, cùng một game 3D Windows, cùng một cảnh, máy nguội, "Giới hạn FPS" tắt, cần ảo
@@ -338,6 +397,86 @@ tới tay khách, sửa ngay.
 | Ngày | Số WebView | MV | MZ | HTML, Tyrano | Có phim hoặc 3D | Electron | Ảnh, ghi chú |
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
+
+## Mỗi mốc Android mới: phiếu thử sớm
+
+Làm mỗi khi Android ra một bản beta hay bản chính thức, và khi có máy đời mới trong tay. Lỗi thấy ở đây thì sửa trước
+khi khách lên bản đó. `targetSdk` giữ 28: từ 29 trở lên, Android không cho app chạy chương trình nằm trong thư mục dữ
+liệu của app, tức là Wine và Box64.
+
+### A. Lớp vẽ ANGLE
+
+ANGLE vẽ OpenGL ES bằng Vulkan, thay cho driver OpenGL ES của hãng. Android 15 trở lên có thể có sẵn nó. Theo Google, từ
+2026 phần lớn máy mới chạy đa số app OpenGL ES qua ANGLE, từ 2028 là mọi app
+(<https://developer.android.com/games/develop/vulkan/overview>). Thử được ngay trên máy đang có, qua cáp:
+
+1. **Máy có ANGLE không:** `adb shell "find /system/lib64 -name 'lib*_angle.so'; pm list packages | grep -i angle"`.
+   Không ra dòng nào thì **đừng bật**: Android 16 tắt app ngay lúc nó mở OpenGL ES (`Failed to load ANGLE.`).
+2. **Bật cho riêng app** (hai lệnh đầu), rồi đóng hẳn app để lần mở sau dùng ANGLE:
+
+   ```
+   adb shell settings put global angle_gl_driver_selection_pkgs com.agvn.player
+   adb shell settings put global angle_gl_driver_selection_values angle
+   adb shell am force-stop com.agvn.player
+   ```
+
+3. **Chắc là đã bật:** `adb logcat -d -s GraphicsEnvironment`, hoặc `app/logcat.txt` trong "Gửi nhật ký", có
+   `ANGLE Developer option for 'com.agvn.player' set to: 'angle'`. Chưa bật thì là `com.agvn.player is not listed in
+   per-application setting`.
+4. **Tắt khi thử xong** (cài đặt này còn cả sau khi khởi động lại máy), rồi đóng hẳn app như trên:
+
+   ```
+   adb shell settings delete global angle_gl_driver_selection_pkgs
+   adb shell settings delete global angle_gl_driver_selection_values
+   ```
+
+Mỗi engine chơi 5 phút, một lần tắt và một lần bật ANGLE, cùng một game, cùng một cảnh:
+
+| Engine | Vẽ bằng | Nhìn kỹ | Tên driver ghi ở đâu |
+|---|---|---|---|
+| Ren'Py 8, Ren'Py 7 | OpenGL ES | chữ, chuyển cảnh, làm mờ, phim, tua nhanh | `log.txt`: `Renderer:` |
+| RPG Maker XP/VX/VX Ace | OpenGL ES | đổi tông màu, chớp màn hình, trận đánh, chữ nhỏ | logcat: `GL Renderer` |
+| RPG Maker 2000/2003 | OpenGL ES (SDL) | bản đồ, hộp thoại, chuyển cảnh | không ghi, xem bước 3 |
+| KiriKiri | OpenGL ES | nhân vật chồng lớp, chuyển cảnh, phim | không ghi, xem bước 3 |
+| Godot 4 | Vulkan; OpenGL ES khi game chọn "Compatibility" | ánh sáng, hạt, chữ; chọn một game "Compatibility" | `godot.log`: `Using Device` |
+| Game web (MV/MZ, Tyrano, Electron) | WebView, vẽ trong tiến trình của app | bản đồ, hiệu ứng, phim, ảnh rất lớn | không ghi, xem bước 3 |
+| Game Windows | Vulkan; OpenGL ES chỉ khi "Bộ dựng hình" là EGL hoặc DisplayX | không cần thử, trừ hai kiểu đó | `logcat.txt`: `Winlator_Renderer: GPU` |
+
+Ở mọi engine: hình đúng màu, không sọc, không ô đen; mượt như khi tắt ANGLE; Home rồi quay lại vẫn còn hình; xoay máy;
+lưu và tải. Hỏng khi bật ANGLE mà tắt thì không: gửi nhật ký, ghi vào bảng ở mục C.
+
+### B. Android mới
+
+**Trên máy ảo của PC:** chỉ thử phần mở app và game "Chạy nhẹ"; game Windows cần máy thật. Lấy ảnh Google APIs x86_64
+của bản beta trong SDK Manager. App chỉ có mã arm64, nên `adb shell getprop ro.product.cpu.abilist` phải có `arm64-v8a`.
+
+1. `adb shell getprop ro.build.version.min_supported_target_sdk` ra `28` (Android 16 và 17 đều là 28). **Số lớn hơn 28
+   thì mỗi lần mở app, Android báo app được làm cho Android đời cũ:** phải tính cách trước khi khách lên bản đó.
+2. Cài được, cả cài mới lẫn cài đè. `INSTALL_FAILED_DEPRECATED_SDK_VERSION` là Android không còn cho cài targetSdk 28
+   (Android 15 đến 17 chỉ chặn dưới 24).
+3. Mở lần đầu: cài xong phần hệ thống, xin quyền tệp, vào thư viện. Cài đè: game, save và cài đặt còn nguyên.
+4. Thêm một game Ren'Py, một game RPG Maker XP/VX/VX Ace, một game web, chạy "Chạy nhẹ" mỗi game một phút, thoát.
+5. "Gửi nhật ký" được; `app/logcat.txt` không có dòng `denied` nào của `hiddenapi`, không có `UnsatisfiedLinkError`.
+
+**Trên máy thật,** thêm các bước:
+
+6. Ba game Windows: DirectX 11, 32-bit, có phim. Vào được, hình và tiếng đúng, FPS như máy thử trước đó.
+7. Đang chơi thì Home, mở app khác 10 phút, quay lại: game còn, không khựng lâu. Android 18 siết RAM của app chạy nền
+   có dịch vụ loại `specialUse`, là loại của app này; `adb shell am memory-limiter status` cho biết máy có bật chưa.
+   Game bị tắt thì "Tự sửa lỗi" phải nói đúng lý do ("Game dùng quá mức RAM máy cho phép").
+8. Làm mục A, bắt đầu từ bước 1: máy mới có thể đã dùng ANGLE sẵn (`adb shell getprop ro.hardware.egl` ra `angle`).
+
+### C. Kết quả
+
+Mỗi lượt một dòng. Ô ghi "đạt", hoặc lỗi gì và tên thư mục nhật ký. Lượt nào chưa có ngày là **chưa thử**.
+
+| Ngày | Máy, Android, bản app | ANGLE | Mở app (B1–B5) | Ren'Py 8 / 7 | RPG Maker XP/VX/Ace | RPG Maker 2000/2003 | KiriKiri | Godot | Game web | Game Windows |
+|---|---|---|---|---|---|---|---|---|---|---|
+| | POCO F8 Pro, Android 16 | tắt | | | | | | | | |
+| | POCO F8 Pro, Android 16 | bật | | | | | | | | không cần |
+| | Máy ảo, Android 18 Beta 2 (17/12/2026) | tắt | | | | | | | | không chạy ở đây |
+| | Máy thật, Android 18 | tắt | | | | | | | | |
+| | Máy thật, Android 18 | bật | | | | | | | | không cần |
 
 ## Ô cũ nằm ở lượt nào
 
