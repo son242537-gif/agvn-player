@@ -74,4 +74,17 @@
     <string name="agvn_nc_set_more">Ipadala, palitan ang pangalan o burahin ang key layout na %1$s</string>
     <string name="agvn_nc_set_delete_ask">Burahin ang key layout na \"%1$s\"? Gagamit ng keys ng AGVN ang mga game na gumagamit nito.</string>
     <string name="agvn_nc_set_in_use">Ginagamit ng game na ito ang key layout na iyon. Mag-load muna ng iba bago ito burahin.</string>
+    <string name="agvn_nc_face_fire">Putok</string>
+    <string name="agvn_nc_face_aim">Asinta</string>
+    <string name="agvn_nc_face_jump">Talon</string>
+    <string name="agvn_nc_face_crouch">Yuko</string>
+    <string name="agvn_nc_face_run">Takbo</string>
+    <string name="agvn_nc_face_cancel">Kansela</string>
+    <string name="agvn_nc_face_history">Nakaraan</string>
+    <string name="agvn_nc_face_next">Susunod</string>
+    <string name="agvn_nc_face_skip">Laktaw</string>
+    <string name="agvn_nc_look_sharp">Malinaw (DLS)</string>
+    <string name="agvn_nc_look_crt">Lumang TV (CRT)</string>
+    <string name="agvn_nc_look_vivid">Matingkad (HDR)</string>
+    <string name="agvn_nc_look_natural">Natural</string>
 </resources>

@@ -31,7 +31,7 @@ final class AgvnLightKeys extends View {
 
     private final AgvnLightLayout layout;
     private final AgvnLightHold presses;
-    private final AgvnLightPainter painter = new AgvnLightPainter();
+    private final AgvnLightPainter painter;
     /** Pointer id -> {element index, bindings it presses}. */
     private final SparseArray<Object[]> held = new SparseArray<>();
     /** Bindings whose keys look held with no finger on them ({@link #light}). */
@@ -44,6 +44,7 @@ final class AgvnLightKeys extends View {
 
     AgvnLightKeys(Context context, AgvnLightLayout layout, Sink sink) {
         super(context);
+        painter = new AgvnLightPainter(context);
         this.layout = layout;
         presses = new AgvnLightHold(sink, this::postDelayed, SystemClock::uptimeMillis);
     }

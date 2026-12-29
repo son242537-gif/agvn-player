@@ -74,4 +74,17 @@
     <string name="agvn_nc_set_more">发送、重命名或删除按键布局 %1$s</string>
     <string name="agvn_nc_set_delete_ask">删除按键布局“%1$s”？正在使用该布局的游戏将改用 AGVN 的按键。</string>
     <string name="agvn_nc_set_in_use">此游戏正在使用该按键布局。请先加载其他布局，再删除它。</string>
+    <string name="agvn_nc_face_fire">射击</string>
+    <string name="agvn_nc_face_aim">瞄准</string>
+    <string name="agvn_nc_face_jump">跳跃</string>
+    <string name="agvn_nc_face_crouch">蹲下</string>
+    <string name="agvn_nc_face_run">奔跑</string>
+    <string name="agvn_nc_face_cancel">取消</string>
+    <string name="agvn_nc_face_history">历史</string>
+    <string name="agvn_nc_face_next">继续</string>
+    <string name="agvn_nc_face_skip">快进</string>
+    <string name="agvn_nc_look_sharp">锐化 (DLS)</string>
+    <string name="agvn_nc_look_crt">老电视 (CRT)</string>
+    <string name="agvn_nc_look_vivid">鲜艳 (HDR)</string>
+    <string name="agvn_nc_look_natural">自然</string>
 </resources>

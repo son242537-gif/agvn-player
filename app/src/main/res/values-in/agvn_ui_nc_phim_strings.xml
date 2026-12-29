@@ -74,4 +74,17 @@
     <string name="agvn_nc_set_more">Kirim, ganti nama, atau hapus set tombol %1$s</string>
     <string name="agvn_nc_set_delete_ask">Hapus set tombol \"%1$s\"? Game yang memakai set ini akan memakai tombol AGVN.</string>
     <string name="agvn_nc_set_in_use">Game ini sedang memakai set tombol itu. Muat set lain dulu, lalu hapus.</string>
+    <string name="agvn_nc_face_fire">Tembak</string>
+    <string name="agvn_nc_face_aim">Bidik</string>
+    <string name="agvn_nc_face_jump">Lompat</string>
+    <string name="agvn_nc_face_crouch">Jongkok</string>
+    <string name="agvn_nc_face_run">Lari</string>
+    <string name="agvn_nc_face_cancel">Batal</string>
+    <string name="agvn_nc_face_history">Riwayat</string>
+    <string name="agvn_nc_face_next">Lanjut</string>
+    <string name="agvn_nc_face_skip">Lewati</string>
+    <string name="agvn_nc_look_sharp">Tajam (DLS)</string>
+    <string name="agvn_nc_look_crt">TV lama (CRT)</string>
+    <string name="agvn_nc_look_vivid">Cerah (HDR)</string>
+    <string name="agvn_nc_look_natural">Alami</string>
 </resources>

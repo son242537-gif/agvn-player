@@ -74,4 +74,17 @@
     <string name="agvn_nc_set_more">Send, rename or delete key set %1$s</string>
     <string name="agvn_nc_set_delete_ask">Delete key set \"%1$s\"? Games using it switch to AGVN\'s keys.</string>
     <string name="agvn_nc_set_in_use">This game is using that key set. Load another one, then delete it.</string>
+    <string name="agvn_nc_face_fire">Fire</string>
+    <string name="agvn_nc_face_aim">Aim</string>
+    <string name="agvn_nc_face_jump">Jump</string>
+    <string name="agvn_nc_face_crouch">Crouch</string>
+    <string name="agvn_nc_face_run">Run</string>
+    <string name="agvn_nc_face_cancel">Cancel</string>
+    <string name="agvn_nc_face_history">History</string>
+    <string name="agvn_nc_face_next">Next</string>
+    <string name="agvn_nc_face_skip">Skip</string>
+    <string name="agvn_nc_look_sharp">Sharper (DLS)</string>
+    <string name="agvn_nc_look_crt">Old TV (CRT)</string>
+    <string name="agvn_nc_look_vivid">Vivid (HDR)</string>
+    <string name="agvn_nc_look_natural">Natural</string>
 </resources>

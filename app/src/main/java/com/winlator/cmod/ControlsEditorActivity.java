@@ -299,7 +299,7 @@ public class ControlsEditorActivity extends AppCompatActivity implements View.On
         });
 
         final EditText etCustomText = view.findViewById(R.id.ETCustomText);
-        etCustomText.setText(element.getText());
+        etCustomText.setText(com.winlator.cmod.agvn.AgvnKeyLabels.shown(this, element.getText())); // AGVN
 
         final LinearLayout llIconList = view.findViewById(R.id.LLIconList);
         loadIcons(llIconList, element.getIconId(), element);
@@ -351,7 +351,7 @@ public class ControlsEditorActivity extends AppCompatActivity implements View.On
                 }
             }
 
-            element.setText(text);
+            element.setText(com.winlator.cmod.agvn.AgvnKeyLabels.kept(this, element.getText(), text)); // AGVN
             if (pathIconSelected) {
                 element.setCustomIconPath(selectedPath);
                 element.setIconId(0);

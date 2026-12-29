@@ -1855,7 +1855,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         boolean isModern = currentMode == 2;
 
         if (spHudStyle != null) {
-            ArrayAdapter<String> styleAdapter = createSidebarSpinnerAdapter(new String[]{"Classic", "Modern"});
+            ArrayAdapter<String> styleAdapter = createSidebarSpinnerAdapter(new String[]{getString(R.string.agvn_ui_library_hud_classic), getString(R.string.agvn_ui_library_hud_modern)});
             styleAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
             spHudStyle.setAdapter(styleAdapter);
             spHudStyle.setSelection(isModern ? 1 : 0, false);
@@ -2061,7 +2061,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
         }
 
         final int[]    fpsValues = {0, 30, 60, 90, 120};
-        final String[] fpsLabels = {"Off", "30 FPS", "60 FPS", "90 FPS", "120 FPS"};
+        final String[] fpsLabels = {getString(R.string.agvn_ui_library_off), "30 FPS", "60 FPS", "90 FPS", "120 FPS"};
 
         if (spNativeFPS != null) {
             ArrayAdapter<String> a = createSidebarSpinnerAdapter(fpsLabels);
@@ -2162,7 +2162,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
             });
         }
 
-        final String[] pfxLabels = {"None", "DLS", "CRT", "HDR", "Natural"};
+        final String[] pfxLabels = {getString(R.string.agvn_ui_library_off), getString(R.string.agvn_nc_look_sharp), getString(R.string.agvn_nc_look_crt),
+                getString(R.string.agvn_nc_look_vivid), getString(R.string.agvn_nc_look_natural)};
         if (spPostFXMode != null) {
             ArrayAdapter<String> a = createSidebarSpinnerAdapter(pfxLabels);
             a.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);

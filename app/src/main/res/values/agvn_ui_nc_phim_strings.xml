@@ -74,4 +74,17 @@
     <string name="agvn_nc_set_more">Gửi, đổi tên hoặc xóa bộ phím %1$s</string>
     <string name="agvn_nc_set_delete_ask">Xóa bộ phím \"%1$s\"? Game nào đang dùng bộ này sẽ dùng phím của AGVN.</string>
     <string name="agvn_nc_set_in_use">Game này đang dùng bộ phím đó. Bạn tải bộ khác rồi hãy xóa.</string>
+    <string name="agvn_nc_face_fire">Bắn</string>
+    <string name="agvn_nc_face_aim">Ngắm</string>
+    <string name="agvn_nc_face_jump">Nhảy</string>
+    <string name="agvn_nc_face_crouch">Ngồi</string>
+    <string name="agvn_nc_face_run">Chạy</string>
+    <string name="agvn_nc_face_cancel">Hủy</string>
+    <string name="agvn_nc_face_history">Lịch sử</string>
+    <string name="agvn_nc_face_next">Tiếp</string>
+    <string name="agvn_nc_face_skip">Tua</string>
+    <string name="agvn_nc_look_sharp">Làm nét (DLS)</string>
+    <string name="agvn_nc_look_crt">TV cũ (CRT)</string>
+    <string name="agvn_nc_look_vivid">Rực rỡ (HDR)</string>
+    <string name="agvn_nc_look_natural">Tự nhiên</string>
 </resources>

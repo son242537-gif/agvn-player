@@ -147,7 +147,7 @@ final class AgvnKeyCard {
         for (int res : touches) touch.add(ctx.getString(res));
         for (Line line : lines) {
             String names = names(ctx, line.key);
-            keys.add((line.key.face.isEmpty() ? names : line.key.face) + ": " + (line.use != 0 ? ctx.getString(line.use) : names));
+            keys.add((line.key.face.isEmpty() ? names : AgvnKeyLabels.shown(ctx, line.key.face)) + ": " + (line.use != 0 ? ctx.getString(line.use) : names));
         }
         if (!touch.isEmpty()) rows.add(String.join(" · ", touch));
         if (!keys.isEmpty()) rows.add(String.join(" · ", keys));

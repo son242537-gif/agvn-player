@@ -102,13 +102,13 @@ final class AgvnLightKeyPicker {
     private static void label(Activity a, String current, Consumer<String> saved) {
         EditText input = new EditText(a);
         input.setSingleLine(true);
-        input.setText(current); // before the filter, which would cut a longer text
+        input.setText(AgvnKeyLabels.shown(a, current)); // before the filter, which would cut a longer text
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(MAX_LABEL)});
         input.setSelection(input.getText().length());
         AgvnBindingPicker.show(a, new AlertDialog.Builder(a, THEME)
                 .setTitle(R.string.agvn_edit_rename_title)
                 .setView(input)
-                .setPositiveButton(R.string.agvn_edit_save, (d, w) -> saved.accept(input.getText().toString().trim()))
+                .setPositiveButton(R.string.agvn_edit_save, (d, w) -> saved.accept(AgvnKeyLabels.kept(a, current, input.getText().toString().trim())))
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .create());
     }

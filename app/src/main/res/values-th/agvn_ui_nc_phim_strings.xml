@@ -74,4 +74,17 @@
     <string name="agvn_nc_set_more">ส่ง เปลี่ยนชื่อ หรือลบชุดปุ่ม %1$s</string>
     <string name="agvn_nc_set_delete_ask">ลบชุดปุ่ม \"%1$s\"? เกมที่ใช้ชุดนี้จะใช้ปุ่มของ AGVN แทน</string>
     <string name="agvn_nc_set_in_use">เกมนี้กำลังใช้ชุดปุ่มนั้นอยู่ โหลดชุดอื่นก่อนแล้วค่อยลบ</string>
+    <string name="agvn_nc_face_fire">ยิง</string>
+    <string name="agvn_nc_face_aim">เล็ง</string>
+    <string name="agvn_nc_face_jump">กระโดด</string>
+    <string name="agvn_nc_face_crouch">ย่อตัว</string>
+    <string name="agvn_nc_face_run">วิ่ง</string>
+    <string name="agvn_nc_face_cancel">ยกเลิก</string>
+    <string name="agvn_nc_face_history">ประวัติ</string>
+    <string name="agvn_nc_face_next">ต่อไป</string>
+    <string name="agvn_nc_face_skip">ข้าม</string>
+    <string name="agvn_nc_look_sharp">คมชัด (DLS)</string>
+    <string name="agvn_nc_look_crt">ทีวีเก่า (CRT)</string>
+    <string name="agvn_nc_look_vivid">สีสด (HDR)</string>
+    <string name="agvn_nc_look_natural">ธรรมชาติ</string>
 </resources>
