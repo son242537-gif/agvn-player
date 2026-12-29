@@ -33,7 +33,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.GravityCompat;
@@ -71,6 +70,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     public static final @IntRange(from = 1, to = 19) byte CONTAINER_PATTERN_COMPRESSION_LEVEL = 9;
     public static final int PERMISSION_WRITE_EXTERNAL_STORAGE_REQUEST_CODE = 500;
     public static final int PERMISSION_POST_NOTIFICATIONS_REQUEST_CODE = 501;
+    private static final String STATE_MENU = "agvn_menu";
     public static final byte OPEN_FILE_REQUEST_CODE = 2;
     public static final byte EDIT_INPUT_CONTROLS_REQUEST_CODE = 3;
     public static final byte OPEN_DIRECTORY_REQUEST_CODE = 4;
@@ -86,7 +86,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     private int selectedProfileId;
     private SharedPreferences sharedPreferences;
     private ContainerManager containerManager;
-    private boolean isDarkMode;
     private boolean syncingBottomNavigation;
 
     private void createNotificationChannel() {
@@ -114,21 +113,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     protected void onCreate(Bundle savedInstanceState) {
         sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
 
-        // Persist the default value on first run so all other components
-        // (dialogs, fragments) read the correct value instead of their own default
-        if (!sharedPreferences.contains("dark_mode")) {
-            sharedPreferences.edit().putBoolean("dark_mode", true).apply();
-        }
-
-        isDarkMode = sharedPreferences.getBoolean("dark_mode", true);
-
-        if (isDarkMode) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-            setTheme(R.style.AppTheme_Dark);
-        } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-            setTheme(R.style.AppTheme);
-        }
+        setTheme(R.style.AppTheme_Dark);
+        com.winlator.cmod.agvn.AgvnNight.start(this); // AGVN: the white theme over it when picked
 
         super.onCreate(savedInstanceState);
         com.winlator.cmod.agvn.AgvnOrientation.start(this, getIntent().getBooleanExtra("edit_input_controls", false)); // AGVN
@@ -213,7 +199,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         } else {
             int selectedMenuItemId = intent.getIntExtra("selected_menu_item_id", 0);
             int menuItemId;
-            if (selectedMenuItemId > 0) {
+            if (savedInstanceState != null && savedInstanceState.getInt(STATE_MENU) != 0) {
+                menuItemId = savedInstanceState.getInt(STATE_MENU); // AGVN: made anew by a new theme: the tab it was on
+            } else if (selectedMenuItemId > 0) {
                 menuItemId = selectedMenuItemId;
             } else {
                 menuItemId = R.id.main_menu_shortcuts; // AGVN: the library is home, also when it is empty
@@ -235,6 +223,13 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                     com.winlator.cmod.agvn.AgvnUpdateDialogs.checkDaily(this);
             }
         }
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        MenuItem shown = navigationView == null ? null : navigationView.getCheckedItem();
+        if (shown != null) outState.putInt(STATE_MENU, shown.getItemId());
     }
 
     private void updateStorageFooter() {

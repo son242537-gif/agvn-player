@@ -64,4 +64,6 @@
     <string name="agvn_nc_set_back_ask">The settings go back to what they were when the game was added, including those \"Auto Fix\" changed. Saves, on-screen keys, HUD, name and cover stay as they are.</string>
     <string name="agvn_nc_set_back_yes">Go back</string>
     <string name="agvn_nc_set_back_done">Back to AGVN\'s recommendation.</string>
+    <string name="agvn_nc_theme_phone">Same as phone</string>
+    <string name="agvn_nc_theme_phone_desc">White while the phone is in light mode, Black in dark mode</string>
 </resources>

@@ -43,10 +43,11 @@ public final class AgvnQualityDialog {
         LinearLayout ends = new LinearLayout(activity);
         TextView cool = text(activity, 13, false);
         cool.setText(R.string.agvn_quality_cool);
-        cool.setTextColor(0xFF6EC6FF);
+        boolean light = AgvnNight.isLight(activity);
+        cool.setTextColor(light ? activity.getColor(R.color.agvn_light_blue) : 0xFF6EC6FF);
         TextView pretty = text(activity, 13, false);
         pretty.setText(R.string.agvn_quality_pretty);
-        pretty.setTextColor(0xFFFFB74D);
+        pretty.setTextColor(light ? activity.getColor(R.color.agvn_light_orange) : 0xFFFFB74D);
         pretty.setGravity(Gravity.END);
         ends.addView(cool, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         ends.addView(pretty, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
@@ -62,7 +63,7 @@ public final class AgvnQualityDialog {
 
         TextView hint = text(activity, 13, false);
         hint.setText(activity.getString(R.string.agvn_quality_recommended, name(activity, suggested)));
-        hint.setTextColor(0xFFFFD97A);
+        hint.setTextColor(light ? activity.getColor(R.color.agvn_light_yellow) : 0xFFFFD97A);
         TextView note = text(activity, 12, false);
         note.setAlpha(0.7f);
 

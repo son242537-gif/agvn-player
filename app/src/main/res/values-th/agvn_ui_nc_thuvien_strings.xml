@@ -64,4 +64,6 @@
     <string name="agvn_nc_set_back_ask">การตั้งค่าจะกลับไปเหมือนตอนเพิ่มเกม รวมถึงรายการที่ \"แก้ปัญหาอัตโนมัติ\" เปลี่ยน ส่วนเซฟ ปุ่มบนจอ HUD ชื่อ และรูปปกยังคงเดิม</string>
     <string name="agvn_nc_set_back_yes">กลับไปใช้ค่าที่แนะนำ</string>
     <string name="agvn_nc_set_back_done">กลับไปใช้ค่าที่ AGVN แนะนำแล้ว</string>
+    <string name="agvn_nc_theme_phone">ตามเครื่อง</string>
+    <string name="agvn_nc_theme_phone_desc">สีขาวเมื่อเครื่องอยู่ในโหมดสว่าง สีดำเมื่ออยู่ในโหมดมืด</string>
 </resources>

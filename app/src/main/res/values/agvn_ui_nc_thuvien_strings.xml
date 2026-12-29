@@ -64,4 +64,6 @@
     <string name="agvn_nc_set_back_ask">Các mục cài đặt sẽ về như lúc mới thêm game, kể cả những mục \"Tự sửa lỗi\" đã đổi. Save, phím ảo, HUD, tên và ảnh bìa vẫn giữ nguyên.</string>
     <string name="agvn_nc_set_back_yes">Về khuyến nghị</string>
     <string name="agvn_nc_set_back_done">Đã về khuyến nghị của AGVN.</string>
+    <string name="agvn_nc_theme_phone">Theo máy</string>
+    <string name="agvn_nc_theme_phone_desc">Trắng khi máy ở chế độ sáng, Đen khi máy ở chế độ tối</string>
 </resources>

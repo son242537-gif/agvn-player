@@ -64,4 +64,6 @@
     <string name="agvn_nc_set_back_ask">设置会回到刚添加游戏时的状态，包括“自动修复”更改过的项目。存档、虚拟按键、HUD、名称和封面保持不变。</string>
     <string name="agvn_nc_set_back_yes">恢复</string>
     <string name="agvn_nc_set_back_done">已恢复 AGVN 推荐设置。</string>
+    <string name="agvn_nc_theme_phone">跟随手机</string>
+    <string name="agvn_nc_theme_phone_desc">手机为浅色模式时用白色，深色模式时用黑色</string>
 </resources>

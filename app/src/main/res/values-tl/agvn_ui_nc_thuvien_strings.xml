@@ -64,4 +64,6 @@
     <string name="agvn_nc_set_back_ask">Babalik ang mga setting sa dati noong idinagdag ang game, pati ang binago ng \"Kusang Ayos\". Mananatili ang mga save, on-screen keys, HUD, pangalan at cover.</string>
     <string name="agvn_nc_set_back_yes">Ibalik</string>
     <string name="agvn_nc_set_back_done">Naibalik na sa rekomendasyon ng AGVN.</string>
+    <string name="agvn_nc_theme_phone">Sundan ang phone</string>
+    <string name="agvn_nc_theme_phone_desc">Puti kapag naka-light mode ang phone, Itim kapag dark mode</string>
 </resources>

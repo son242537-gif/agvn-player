@@ -129,7 +129,7 @@ private fun ThemePreview(colors: ThemePreviewColors) {
 @Composable
 fun WinlatorThemePreferenceCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val current = WinlatorThemeManager.currentTheme()
+    val current = WinlatorThemeManager.pickedTheme()
     var expanded by remember { mutableStateOf(false) }
 
     Surface(
@@ -225,5 +225,9 @@ internal fun winlatorThemePreview(theme: WinlatorThemeType): ThemePreviewColors 
     WinlatorThemeType.PURPLE -> ThemePreviewColors(
         background = Color(0xFF0E0A13), surface = Color(0xFF241C2D),
         accent = Color(0xFFD0BCFF), outline = Color(0xFF675A78)
+    )
+    WinlatorThemeType.PHONE -> ThemePreviewColors( // AGVN: half white, half black
+        background = Color(0xFFF5F6F8), surface = Color(0xFF17181E),
+        accent = Color(0xFF17181E), outline = Color(0xFF92959D)
     )
 }

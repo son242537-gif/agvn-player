@@ -19,7 +19,6 @@ import android.widget.Switch;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
-import androidx.preference.PreferenceManager;
 
 import com.winlator.cmod.R;
 import com.winlator.cmod.XServerDisplayActivity;
@@ -263,8 +262,7 @@ public class SidebarCleanupView extends View implements SharedPreferences.OnShar
     }
 
     private void tuneNeutralRail(View root) {
-        String theme = PreferenceManager.getDefaultSharedPreferences(
-                getContext().getApplicationContext()).getString("winlator_ui_theme", "black");
+        String theme = com.winlator.cmod.agvn.AgvnNight.theme(getContext());
         if (!"black".equals(theme) && !"amoled".equals(theme)) return;
 
         View rail = root.findViewById(R.id.IngameSidebarRail);

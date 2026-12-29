@@ -64,4 +64,6 @@
     <string name="agvn_nc_set_back_ask">Pengaturan kembali seperti saat game baru ditambahkan, termasuk yang diubah \"Perbaikan Otomatis\". Save, tombol layar, HUD, nama, dan sampul tetap.</string>
     <string name="agvn_nc_set_back_yes">Kembalikan</string>
     <string name="agvn_nc_set_back_done">Sudah kembali ke rekomendasi AGVN.</string>
+    <string name="agvn_nc_theme_phone">Ikuti ponsel</string>
+    <string name="agvn_nc_theme_phone_desc">Putih saat ponsel dalam mode terang, Hitam saat mode gelap</string>
 </resources>

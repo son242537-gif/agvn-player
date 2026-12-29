@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN: the white theme for the dialogs, menus and views of the app's own screens (agvn/AgvnNight), over AppTheme.Dark.
+     Every colour is given here: colors.xml has made AppCompat's own light ones black. Checked by AgvnNightTest. -->
+<resources>
+    <color name="agvn_light_surface">#FFFFFF</color>
+    <color name="agvn_light_text">#18191D</color>
+    <color name="agvn_light_text_muted">#60636B</color>
+    <color name="agvn_light_accent">#23252B</color>
+    <color name="agvn_light_button">#E1E3E8</color>
+    <color name="agvn_light_blue">#1565C0</color>
+    <color name="agvn_light_orange">#9A4B00</color>
+    <color name="agvn_light_yellow">#7A5200</color>
+
+    <style name="AgvnLight" parent="ThemeOverlay.AppCompat.Light">
+        <item name="isLightTheme">true</item>
+        <item name="colorBackgroundFloating">@color/agvn_light_surface</item>
+        <item name="android:colorBackgroundFloating">@color/agvn_light_surface</item>
+        <item name="android:colorBackground">@color/agvn_light_surface</item>
+        <item name="android:colorForeground">@color/agvn_light_text</item>
+        <item name="android:textColorPrimary">@color/agvn_light_text</item>
+        <item name="android:textColorSecondary">@color/agvn_light_text_muted</item>
+        <item name="android:textColorTertiary">@color/agvn_light_text_muted</item>
+        <item name="android:textColorHint">@color/agvn_light_text_muted</item>
+        <item name="android:textColorPrimaryDisableOnly">@color/agvn_light_text</item>
+        <item name="android:textColorAlertDialogListItem">@color/agvn_light_text</item>
+        <item name="textColorAlertDialogListItem">@color/agvn_light_text</item>
+        <item name="colorAccent">@color/agvn_light_accent</item>
+        <item name="android:colorAccent">@color/agvn_light_accent</item>
+        <item name="colorControlNormal">@color/agvn_light_text_muted</item>
+        <item name="android:colorControlNormal">@color/agvn_light_text_muted</item>
+        <item name="colorControlActivated">@color/agvn_light_accent</item>
+        <item name="android:colorControlActivated">@color/agvn_light_accent</item>
+        <item name="colorButtonNormal">@color/agvn_light_button</item>
+        <item name="android:colorButtonNormal">@color/agvn_light_button</item>
+        <item name="android:textViewStyle">@style/AgvnLightText</item>
+        <item name="android:checkboxStyle">@style/AgvnLightCheckBox</item>
+        <item name="android:listPopupWindowStyle">@style/AgvnLightListPopup</item>
+        <item name="listPopupWindowStyle">@style/AgvnLightListPopup</item>
+        <item name="android:popupMenuStyle">@style/AgvnLightPopupMenu</item>
+        <item name="popupMenuStyle">@style/AgvnLightPopupMenu</item>
+    </style>
+
+    <style name="AgvnLightText" parent="TextView">
+        <item name="android:textColor">@color/agvn_light_text</item>
+    </style>
+
+    <style name="AgvnLightCheckBox" parent="@android:style/Widget.Material.Light.CompoundButton.CheckBox">
+        <item name="android:textColor">@color/agvn_light_text</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="AgvnLightListPopup" parent="ListPopupWindow">
+        <item name="android:popupBackground">@drawable/agvn_light_card</item>
+    </style>
+
+    <style name="AgvnLightPopupMenu" parent="PopupMenu">
+        <item name="android:popupBackground">@drawable/agvn_light_card</item>
+    </style>
+</resources>

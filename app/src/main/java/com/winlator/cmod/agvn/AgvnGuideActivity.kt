@@ -21,6 +21,7 @@ class AgvnGuideActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AgvnNight.start(this)
         AgvnOrientation.start(this, !intent.getBooleanExtra(EXTRA_LIBRARY, false))
         applyAppFullscreen(this)
         val topic = intent.getStringExtra(EXTRA_TOPIC)
