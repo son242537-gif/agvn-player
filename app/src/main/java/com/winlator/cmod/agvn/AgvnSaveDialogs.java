@@ -52,16 +52,20 @@ public final class AgvnSaveDialogs {
         }, () -> {});
     }
 
-    /** Says where the saves will go, then lets {@code pickFiles} open the file picker. */
-    public static void askImport(Activity activity, Shortcut shortcut, Runnable pickFiles) {
+    /** Says where the saves will go, then lets {@code pickFiles} open the file picker in the folder it gets. */
+    public static void askImport(Activity activity, Shortcut shortcut, Consumer<File> pickFiles) {
         if (htmlRunner(activity, shortcut)) return;
-        read(activity, () -> AgvnSaveLocations.find(shortcut), places -> new AlertDialog.Builder(activity)
+        File[] zips = new File[1];
+        read(activity, () -> {
+            zips[0] = AgvnPickSaves.nearest(GameSaveManager.getGameDir(shortcut));
+            return AgvnSaveLocations.find(shortcut);
+        }, places -> new AlertDialog.Builder(activity)
                 .setTitle(R.string.agvn_save_import)
                 .setMessage(!places.isEmpty()
                         ? activity.getString(R.string.agvn_save_import_where, readable(places.get(0).dir))
                         // no save yet: a zip of the app says itself where its files go
                         : activity.getString(R.string.agvn_save_import_unknown) + activity.getString(R.string.agvn_nc_luu_import_zip))
-                .setPositiveButton(R.string.agvn_save_pick, (d, w) -> pickFiles.run())
+                .setPositiveButton(R.string.agvn_save_pick, (d, w) -> pickFiles.accept(zips[0]))
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show(), () -> {});
     }

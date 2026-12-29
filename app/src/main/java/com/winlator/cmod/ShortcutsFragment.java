@@ -144,7 +144,7 @@ public class ShortcutsFragment extends Fragment {
     private Shortcut shortcutForIconUpdate;
     private ActivityResultLauncher<String> iconPickerLauncher;
     private ActivityResultLauncher<String> contentPickerLauncher;
-    private ActivityResultLauncher<String[]> savePickerLauncher; // AGVN: "Nhập save"
+    private ActivityResultLauncher<File> savePickerLauncher; // AGVN: "Nhập save"
     private Shortcut shortcutForSaveImport;
     private com.winlator.cmod.core.Callback<Uri> pendingContentPickerCallback;
 
@@ -155,7 +155,7 @@ public class ShortcutsFragment extends Fragment {
         super.onCreate(savedInstanceState);
         setHasOptionsMenu(true);
 
-        savePickerLauncher = registerForActivityResult(new ActivityResultContracts.OpenMultipleDocuments(), uris -> {
+        savePickerLauncher = registerForActivityResult(new com.winlator.cmod.agvn.AgvnPickSaves(), uris -> {
             if (uris != null && !uris.isEmpty() && shortcutForSaveImport != null && getActivity() != null)
                 com.winlator.cmod.agvn.AgvnSaveDialogs.importPicked(getActivity(), shortcutForSaveImport, uris);
         });
@@ -765,9 +765,9 @@ public class ShortcutsFragment extends Fragment {
             com.winlator.cmod.agvn.AgvnRepairDialog.pick(requireActivity(), shortcut, null); // AGVN: "Tự sửa lỗi"
         }
         else if (LibraryComposeHost.ACTION_SAVE_IMPORT.equals(action)) {
-            com.winlator.cmod.agvn.AgvnSaveDialogs.askImport(requireActivity(), shortcut, () -> {
+            com.winlator.cmod.agvn.AgvnSaveDialogs.askImport(requireActivity(), shortcut, folder -> {
                 shortcutForSaveImport = shortcut;
-                savePickerLauncher.launch(new String[]{"*/*"});
+                savePickerLauncher.launch(folder);
             });
         }
         else if (LibraryComposeHost.ACTION_ICON.equals(action)) {
