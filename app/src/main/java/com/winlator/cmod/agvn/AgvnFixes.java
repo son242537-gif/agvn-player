@@ -39,7 +39,8 @@ final class AgvnFixes {
             "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", "ue-wait",
             AgvnExe64.FIX, AgvnExeMain.FIX, AgvnDllProxy.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
-            AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX);
+            AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX,
+            AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH);
     /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
     static final List<String> TO_LIGHT = Arrays.asList(
             "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);
@@ -82,6 +83,7 @@ final class AgvnFixes {
             Fix fix = make(a, s, finding, state, id);
             if (fix != null) fixes.add(fix);
         }
+        AgvnFixMemory.order(a, finding.id(), fixes); // what ended this problem on this phone before comes first
         // the settings of the same game's other entry (AgvnGameTwin), for a problem settings may fix: first when that
         // entry ran well with them, else before "send-logs"
         boolean windows = !AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER));

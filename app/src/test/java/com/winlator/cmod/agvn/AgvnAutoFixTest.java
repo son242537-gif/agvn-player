@@ -36,7 +36,8 @@ public class AgvnAutoFixTest {
             SETS.put(id, "graphicsDriverConfig");
         for (String id : Arrays.asList("ue-wait", "godot-renderer", "godot-angle", "godot-undo")) SETS.put(id, "execArgs");
         for (String id : Arrays.asList("render-auto", "wrapper-constants", "wrapper-clip", AgvnMediaFoundation.FIX,
-                AgvnLargeAddress.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnUnityGc.FIX)) SETS.put(id, "envVars");
+                AgvnLargeAddress.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnUnityGc.FIX,
+                AgvnTurnipChips.EARLY)) SETS.put(id, "envVars");
         for (String id : Arrays.asList(AgvnEmulatorNoExec.FIX, AgvnBox64Spin.FIX)) SETS.put(id, "emulator");
         SETS.put("emulator-stable", "fexcorePreset");
         SETS.put("wincomponent", "wincomponents");

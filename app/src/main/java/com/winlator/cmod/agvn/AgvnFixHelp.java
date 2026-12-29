@@ -33,8 +33,10 @@ final class AgvnFixHelp {
                 return R.string.agvn_nc_help_driver;
             case "render-sysmem": case "render-gmem": case "render-auto":
                 return R.string.agvn_nc_help_drawing;
-            case "turnip-nolrz": case "turnip-noubwc":
+            case "turnip-nolrz": case "turnip-noubwc": case AgvnTurnipChips.EARLY:
                 return R.string.agvn_nc_help_shortcut;
+            case AgvnTurnipChips.FLUSH:
+                return R.string.agvn_nc_help_flush;
             case "async-off":
                 return R.string.agvn_nc_help_async;
             case "present-sync": case AgvnPresentSync.FIX_NO_WAIT:

@@ -166,6 +166,7 @@ public final class AgvnDoctor {
         ev.changed = AgvnGoodConfig.hasGood(state)
                 && !Collections.disjoint(changed, AgvnGoodConfig.changedByPlayer(state, now));
         AgvnProblemCatalog.Finding f = catalog(ctx).find(ev);
+        if (timed) AgvnFixMemory.afterGame(ctx, state, now, f == null && ev.good(), f != null ? f.id() : null);
         if (timed && AgvnFailedFix.ended(state, now, AgvnRepairEnd.endedTooSoon(ev, f != null), AgvnUpdater.installedCode(ctx)))
             AgvnGoodConfig.save(ctx, s, state);
         if (f == null) f = AgvnGoodParts.finding(ctx, s, state); // only that it shows nothing since the app's update

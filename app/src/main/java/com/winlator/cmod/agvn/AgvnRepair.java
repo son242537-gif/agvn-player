@@ -207,6 +207,7 @@ final class AgvnRepair {
     /** The player says the problem is gone: the fix stays, and the game's settings are its good ones. */
     static void fixed(Context a, Shortcut s) {
         Properties state = AgvnGoodConfig.load(a, s);
+        AgvnFixMemory.trial(a, state, true);
         AgvnSessionLog.event("Tự sửa lỗi: hết lỗi nhờ " + trying(state) + " – " + label(state));
         clear(state);
         AgvnGoodConfig.setGood(state, AgvnGoodConfig.snapshot(s));
@@ -219,6 +220,7 @@ final class AgvnRepair {
      */
     static AgvnFixes.Fix next(Activity a, Shortcut s) {
         Properties state = AgvnGoodConfig.load(a, s);
+        AgvnFixMemory.trial(a, state, false);
         AgvnSessionLog.event("Tự sửa lỗi: vẫn còn lỗi với " + trying(state) + " – " + label(state)
                 + ", trả cấu hình về như trước");
         AgvnRepairEnd.goBack(s, state);

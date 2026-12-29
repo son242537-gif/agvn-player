@@ -62,4 +62,8 @@
     <string name="agvn_nc_help_memory">Cách này cho game giữ nhiều bộ nhớ hơn, nên đỡ tắt giữa chừng hay đứng yên. Máy ít RAM thì nên tắt bớt app khác.</string>
     <string name="agvn_nc_help_wait">Game này tự dừng khi chờ vẽ hình quá lâu, dù điện thoại chỉ chậm hơn máy tính. Cách này cho game chờ tiếp.</string>
     <string name="agvn_nc_help_skip">Khi máy chậm, game bỏ bớt hình để giữ đúng tốc độ: nhạc và bước đi không chậm lại, nhưng hình kém mượt hơn.</string>
+    <!-- two faults of Turnip that only some chips have -->
+    <string name="agvn_nc_fix_turnip_noearly">Bỏ một bước chuẩn bị của driver mà chip này hay lỗi (sửa hình sai, đứng hình)</string>
+    <string name="agvn_nc_fix_turnip_flush">Cho driver vẽ xong từng việc một (sửa hình vỡ thoáng qua, game chậm đi nhiều)</string>
+    <string name="agvn_nc_help_flush">Driver làm xong hẳn việc này mới sang việc kia, nên hình không bị vỡ. Đổi lại game chậm đi nhiều, có khi chỉ còn một phần ba tốc độ. Chỉ nên giữ khi các cách khác không giúp được.</string>
 </resources>

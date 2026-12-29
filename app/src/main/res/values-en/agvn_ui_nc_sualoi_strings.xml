@@ -61,4 +61,7 @@
     <string name="agvn_nc_help_memory">This lets the game keep more memory, so it is less likely to end or stand still. On a phone with little RAM, close other apps.</string>
     <string name="agvn_nc_help_wait">This game stops itself when drawing takes too long, though the phone is only slower than a computer. This fix lets it go on waiting.</string>
     <string name="agvn_nc_help_skip">When the phone is slow, the game shows fewer pictures to keep its speed: music and movement do not slow down, but it looks less smooth.</string>
+    <string name="agvn_nc_fix_turnip_noearly">Skip a preparation step of the driver that often fails on this chip (fixes wrong pictures, freezes)</string>
+    <string name="agvn_nc_fix_turnip_flush">Let the driver finish one step at a time (fixes pictures that break for a moment, much slower)</string>
+    <string name="agvn_nc_help_flush">The driver finishes each step before the next, so the picture does not break. The game gets much slower, sometimes a third of its speed. Keep it only when nothing else helps.</string>
 </resources>

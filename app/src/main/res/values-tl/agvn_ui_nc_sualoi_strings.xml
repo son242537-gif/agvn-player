@@ -61,4 +61,7 @@
     <string name="agvn_nc_help_memory">Hinahayaan nitong magtabi ng mas maraming memory ang game, kaya mas bihirang magsara o huminto. Kung kaunti ang RAM ng phone, isara ang ibang app.</string>
     <string name="agvn_nc_help_wait">Kusang humihinto ang game na ito kapag matagal ang pagguhit, kahit mas mabagal lang ang phone kaysa computer. Hinahayaan ito ng ayos na ito na maghintay pa.</string>
     <string name="agvn_nc_help_skip">Kapag mabagal ang phone, mas kaunting larawan ang ipinapakita ng game para tama pa rin ang bilis: hindi bumabagal ang musika at galaw, pero hindi gaanong smooth.</string>
+    <string name="agvn_nc_fix_turnip_noearly">Laktawan ang isang hakbang ng driver na madalas pumalya sa chip na ito (ayos sa maling larawan, paghinto)</string>
+    <string name="agvn_nc_fix_turnip_flush">Hayaang tapusin ng driver ang bawat hakbang nang isa-isa (ayos sa larawang saglit na nasisira, mas mabagal nang husto)</string>
+    <string name="agvn_nc_help_flush">Tinatapos ng driver ang bawat hakbang bago ang susunod, kaya hindi nasisira ang larawan. Mas mabagal nang husto ang game, minsan sangkatlo na lang ng bilis. Gamitin lang kung walang ibang nakatulong.</string>
 </resources>

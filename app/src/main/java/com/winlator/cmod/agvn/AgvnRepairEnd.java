@@ -68,6 +68,7 @@ final class AgvnRepairEnd {
         Properties state = AgvnGoodConfig.load(ctx, s);
         if (AgvnAutoRules.on(state)) return false; // the app's own: AgvnAutoFix.ended
         if (!ranWithTrial(s, state, ran) || !endedTooSoon(ev, AgvnDoctor.catalog(ctx).find(ev) != null)) return false;
+        AgvnFixMemory.trial(ctx, state, false);
         String label = putBack(s, state);
         AgvnFailedFix.ended(state, ran, true, AgvnUpdater.installedCode(ctx));
         AgvnGoodConfig.save(ctx, s, state);
@@ -86,6 +87,7 @@ final class AgvnRepairEnd {
      */
     static void beforeMove(Context ctx, Shortcut s, Properties state, Map<String, String> ran) {
         if (!ranWithTrial(s, state, ran)) return;
+        AgvnFixMemory.trial(ctx, state, false);
         String label = putBack(s, state);
         AgvnGoodConfig.save(ctx, s, state);
         AgvnSessionLog.event("Tự sửa lỗi: màn hình vẫn đen khi đang thử " + label

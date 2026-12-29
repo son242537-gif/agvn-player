@@ -91,6 +91,8 @@ final class AgvnAutoFix {
         if (!AgvnAutoRules.on(state) || AgvnDoctorStore.relaunchAsked(ctx, s, AgvnSessionTrack.startMs())) return false;
         String label = AgvnRepair.label(state);
         boolean problem = AgvnDoctor.catalog(ctx).find(ev) != null;
+        Properties trial = new Properties();
+        trial.putAll(state); // the verdict forgets which fix it was
         int says = 0;
         if (AgvnRepairEnd.ranWithTrial(s, state, ran) && unchanged(s, ran)) {
             says = AgvnAutoRules.end(s::putExtra, state, ev, problem, settings(s));
@@ -104,6 +106,7 @@ final class AgvnAutoFix {
         if (says != 0) AgvnSessionLog.event("Tự sửa lỗi: app tự thử \"" + label + "\", game "
                 + (says > 0 ? "chạy được " + ev.seconds + " giây: giữ cách này"
                 : "vẫn hỏng lúc mở (sau " + ev.seconds + " giây): trả cấu hình về như trước"));
+        if (says != 0) AgvnFixMemory.trial(ctx, trial, says > 0);
         if (says >= 0) return false;
         Map<String, String> params = AgvnAutoRules.params(state);
         params.put(UNDONE, label);

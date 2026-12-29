@@ -61,4 +61,7 @@
     <string name="agvn_nc_help_memory">Ini membuat game bisa memegang lebih banyak memori, jadi lebih jarang tertutup atau diam. Di ponsel dengan RAM kecil, tutup aplikasi lain.</string>
     <string name="agvn_nc_help_wait">Game ini berhenti sendiri jika menggambar terlalu lama, padahal ponsel hanya lebih lambat dari komputer. Perbaikan ini membuatnya terus menunggu.</string>
     <string name="agvn_nc_help_skip">Saat ponsel lambat, game menampilkan lebih sedikit gambar agar kecepatannya tetap: musik dan gerakan tidak melambat, tetapi gambar kurang mulus.</string>
+    <string name="agvn_nc_fix_turnip_noearly">Lewati satu langkah persiapan driver yang sering gagal di chip ini (perbaiki gambar salah, macet)</string>
+    <string name="agvn_nc_fix_turnip_flush">Driver menyelesaikan satu langkah demi satu (perbaiki gambar rusak sesaat, jauh lebih lambat)</string>
+    <string name="agvn_nc_help_flush">Driver menyelesaikan tiap langkah sebelum lanjut, jadi gambar tidak rusak. Game jadi jauh lebih lambat, kadang tinggal sepertiga. Pakai hanya jika cara lain tidak membantu.</string>
 </resources>

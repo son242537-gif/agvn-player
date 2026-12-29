@@ -398,6 +398,13 @@ app không nhìn ra chắc chắn từ hình. Với những lỗi đó, người
      trong lúc tải cảnh đầu. App hỏi ở giây 45, người chơi bấm "Vẫn còn lỗi" cho 4 cách liền, và mỗi lần mở lại cắt ngang
      lúc game đang tải.
 
+**Cách từng giúp trên máy này đứng trước** (từ 29/12/2026, `AgvnFixMemory`). Lỗi của driver thường gặp ở nhiều game, mà
+mỗi game lại phải thử lại từ đầu những cách không giúp gì trên máy đó. App nhớ, cho từng loại lỗi, cách gần nhất đã giúp
+trên máy: người chơi bấm "Hết lỗi rồi", lần app tự thử mà game chạy được, hay một nút ở hộp hỏi rồi lần chơi sau chạy tốt.
+Game khác gặp cùng lỗi thì cách đó lên đầu, chỉ sau "Mở lại game" suông. Chỉ đổi thứ tự, không tự đặt gì lên game. Chỉ nhớ
+những cách phụ thuộc máy (driver, bản DXVK, cách vẽ, đường tiếng: `OF_THE_PHONE`), không nhớ cách theo game hay cách làm game
+chậm hẳn. Không giúp được game sau thì app quên. File `files/agvn/doctor/phone.properties`, không gửi đi đâu.
+
 App chỉ hỏi về một cách khi game đã chạy lại với cách đó (bản 0.1.27; `AgvnRepair.ran`: giờ đặt cách, `report.at`, so
 với lần mở game gần nhất, `lastRunAt` của lối tắt). Trước đó, bấm lại "Tự sửa lỗi" hay "🩺 Tự sửa" thì hộp nói "game
 chưa chạy lại với cách này" và chỉ có "Mở lại game ngay" (trong game) hoặc "Chơi thử với cách này" (ở thư viện), cùng
@@ -465,6 +472,12 @@ Các cách sửa mới (`AgvnRepairFixes`), mỗi cách đổi một cấu hình
     bật sẵn, vì cách này có thể làm game chậm hơn và chưa ca nào của khách được chứng minh là do lỗi đó. Game mà người
     chơi tự chọn Gmem hay Autotuner ở "Chế độ dựng hình" thì giữ thứ tự thường. Khi Turnip của app đã có bản sửa thì bỏ
     lớp này.
+  - **Adreno 725, 730** (`turnip-noearly`, từ 29/12/2026, chưa thử máy): bước "early preamble" của Turnip làm hình sai và
+    có thể treo GPU trên hai chip này (Mesa issue 15568). `IR3_SHADER_DEBUG=noearlypreamble` bỏ bước đó, gần như không
+    chậm hơn, nên đứng **đầu tiên** cho đốm đen, sọc và cho "Driver đồ họa bị lỗi khi chạy game", sớm cho hình chập chờn.
+  - **Adreno 725, 730, 750** (`turnip-flush`, chưa thử máy): hình vỡ thoáng qua từng khung chỉ hết với `TU_DEBUG=flushall`
+    (Mesa issue 15792), nhưng game đang 60 FPS còn 15–18. Nên gần cuối danh sách, và nút nói rõ game chậm đi nhiều. App
+    không bao giờ tự bật cách này. Chip khác không thấy hai cách trên.
   - Thử máy (Adreno 710 thật): game có sọc hay ô vỡ, "Tự sửa lỗi" → "Hình có đốm đen, mảng đen, sọc hoặc sai màu": cách 1
     là "Vẽ cả khung hình một lần". So hình và FPS trước và sau; "Vẫn còn lỗi" trả lại như cũ.
 - **Tắt DXVK async** (`async=0`): DXVK dựng xong pipeline rồi mới vẽ, nên không có vật thể nhấp nháy hay hiện thiếu.

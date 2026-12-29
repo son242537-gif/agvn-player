@@ -57,7 +57,7 @@ final class AgvnLockFixes {
             case AgvnStartHang.FIX:
                 return AgvnStartHang.fix(a);
             default:
-                return null;
+                return AgvnTurnipChips.make(a, s, id); // a fault of Turnip's on some chips
         }
     }
 
@@ -65,7 +65,7 @@ final class AgvnLockFixes {
     static boolean apply(Shortcut s, AgvnFixes.Fix fix) {
         String name = ORDER.equals(fix.id) ? HALF_BARRIER : ESYNC.equals(fix.id) ? WINEESYNC
                 : AgvnUnityGc.FIX.equals(fix.id) ? AgvnUnityGc.VAR : null;
-        if (name == null) return false;
+        if (name == null) return AgvnTurnipChips.apply(s, fix);
         s.putExtra("envVars", withVar(s.getExtra("envVars"), name, fix.to));
         return true;
     }

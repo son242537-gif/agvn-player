@@ -38,7 +38,7 @@ final class AgvnAutoRules {
             AgvnPresentSync.FIX_NO_WAIT, "ue-wait", AgvnLargeAddress.FIX);
     /** The same, but they cost speed or RAM: not for a game that has run well with the very settings it now fails with. */
     static final List<String> SLOWER = Arrays.asList("emulator-stable", AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, "wined3d",
-            "present-sync", "unity-quality-own", "quality-up", AgvnUnityGc.FIX);
+            "present-sync", "unity-quality-own", "quality-up", AgvnUnityGc.FIX, AgvnTurnipChips.EARLY);
 
     private AgvnAutoRules() {}
 
