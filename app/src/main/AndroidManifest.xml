@@ -188,6 +188,7 @@
 
         <activity
             android:name="com.winlator.cmod.agvn.AgvnHtmlActivity"
+            android:supportsPictureInPicture="true"
             android:theme="@style/AppThemeFullscreen.Dark"
             android:screenOrientation="sensorLandscape"
             android:hardwareAccelerated="true"
@@ -197,6 +198,7 @@
         <!-- AGVN: Ren'Py 8 games on "Chạy nhẹ" (agvn/AgvnRenpyActivity), in their own process, which Ren'Py ends on quit -->
         <activity
             android:name="com.winlator.cmod.agvn.AgvnRenpyActivity"
+            android:supportsPictureInPicture="true"
             android:process=":renpy"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
             android:screenOrientation="sensorLandscape"
@@ -208,6 +210,7 @@
              so another process than Ren'Py 8's -->
         <activity
             android:name="com.winlator.cmod.agvn.AgvnRenpy7Activity"
+            android:supportsPictureInPicture="true"
             android:process=":renpy7"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
             android:screenOrientation="sensorLandscape"

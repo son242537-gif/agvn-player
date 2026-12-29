@@ -2,7 +2,9 @@
 package com.winlator.cmod.agvn;
 
 import java.io.File;
+import java.util.HashSet;
 import java.util.Properties;
+import java.util.Set;
 
 /**
  * The "Chạy nhẹ" toolkit's settings, in files/agvn-light.properties: keys hidden per game, the keys' opacity and
@@ -19,6 +21,8 @@ final class AgvnLightPrefs {
 
     private final File file;
     private final Properties props;
+    /** The settings changed here that the file does not have yet. */
+    private final Set<String> changed = new HashSet<>();
 
     AgvnLightPrefs(File dir) {
         file = new File(dir, FILE_NAME);
@@ -30,8 +34,8 @@ final class AgvnLightPrefs {
     }
 
     void setKeysHidden(String game, boolean hidden) {
-        if (hidden) props.setProperty("hidden." + game, "1");
-        else props.remove("hidden." + game);
+        if (hidden) put("hidden." + game, "1");
+        else put("hidden." + game, null);
         save();
     }
 
@@ -41,8 +45,42 @@ final class AgvnLightPrefs {
     }
 
     void setPadKeys(String game, boolean keep) {
-        if (keep) props.setProperty("padKeys." + game, "1");
-        else props.remove("padKeys." + game);
+        if (keep) put("padKeys." + game, "1");
+        else put("padKeys." + game, null);
+        save();
+    }
+
+    /** "Hai ngón như chuột": two fingers are the wheel and the right button in this game. */
+    boolean wheel(String game) {
+        return "1".equals(props.getProperty("wheel." + game));
+    }
+
+    void setWheel(String game, boolean on) {
+        put("wheel." + game, on ? "1" : null);
+        save();
+    }
+
+    /** What the player made of a gamepad's buttons in this game ({@link AgvnPadMap#format}), or null. */
+    String pad(String game) {
+        return props.getProperty("pad." + game);
+    }
+
+    void setPad(String game, String map) {
+        put("pad." + game, map.isEmpty() ? null : map);
+        save();
+    }
+
+    /** The dead zone of a gamepad's sticks in every game, Windows ones too; {@link AgvnPadMap#DEAD} until one is set. */
+    float padDead() {
+        try {
+            return AgvnLightLayout.clamp(Float.parseFloat(props.getProperty("padDead", "")), AgvnPadMap.DEAD, AgvnPadMap.MOST_DEAD);
+        } catch (NumberFormatException e) {
+            return AgvnPadMap.DEAD;
+        }
+    }
+
+    void setPadDead(float dead) {
+        put("padDead", dead > AgvnPadMap.DEAD ? String.valueOf(dead) : null);
         save();
     }
 
@@ -52,7 +90,7 @@ final class AgvnLightPrefs {
     }
 
     void setFastOffered(String game) {
-        props.setProperty("fast." + game, "1");
+        put("fast." + game, "1");
         save();
     }
 
@@ -62,7 +100,7 @@ final class AgvnLightPrefs {
     }
 
     void setReadingOffered(String game) {
-        props.setProperty("reading." + game, "1");
+        put("reading." + game, "1");
         save();
     }
 
@@ -72,7 +110,7 @@ final class AgvnLightPrefs {
     }
 
     void setFastSpeed(String game, int speed) {
-        props.setProperty("fastSpeed." + game, String.valueOf(speed));
+        put("fastSpeed." + game, String.valueOf(speed));
         save();
     }
 
@@ -82,8 +120,8 @@ final class AgvnLightPrefs {
     }
 
     void setCool(String game, boolean on) {
-        if (on) props.setProperty("cool." + game, "1");
-        else props.remove("cool." + game);
+        if (on) put("cool." + game, "1");
+        else put("cool." + game, null);
         save();
     }
 
@@ -93,7 +131,7 @@ final class AgvnLightPrefs {
     }
 
     void setScaling(String game, int mode) {
-        props.setProperty("scaling." + game, String.valueOf(mode));
+        put("scaling." + game, String.valueOf(mode));
         save();
     }
 
@@ -103,9 +141,9 @@ final class AgvnLightPrefs {
     }
 
     void setUpright(String game, boolean on) {
-        if (on == upright(game)) return; // told at every pause: what another game's process kept since would be lost
-        if (on) props.setProperty("upright." + game, "1");
-        else props.remove("upright." + game);
+        if (on == upright(game)) return; // told at every pause
+        if (on) put("upright." + game, "1");
+        else put("upright." + game, null);
         save();
     }
 
@@ -118,7 +156,7 @@ final class AgvnLightPrefs {
     }
 
     void setOpacity(float opacity) {
-        props.setProperty("opacity", String.valueOf(AgvnLightLayout.clamp(opacity, MIN_OPACITY, 1f)));
+        put("opacity", String.valueOf(AgvnLightLayout.clamp(opacity, MIN_OPACITY, 1f)));
         save();
     }
 
@@ -130,8 +168,18 @@ final class AgvnLightPrefs {
 
     /** {@code on} null: the Windows games have it now. */
     void setVibrates(Boolean on) {
-        if (on != null) props.setProperty("vibrates", on ? "1" : "0");
-        else props.remove("vibrates");
+        if (on != null) put("vibrates", on ? "1" : "0");
+        else put("vibrates", null);
+        save();
+    }
+
+    /** "Tự ẩn phím ảo khi không chạm" in every "Chạy nhẹ" game ({@link AgvnKeysFade}). */
+    boolean fade() {
+        return "1".equals(props.getProperty("fade"));
+    }
+
+    void setFade(boolean on) {
+        put("fade", on ? "1" : null);
         save();
     }
 
@@ -140,7 +188,27 @@ final class AgvnLightPrefs {
     }
 
     void setHud(boolean on) {
-        props.setProperty("hud", on ? "1" : "0");
+        put("hud", on ? "1" : "0");
+        save();
+    }
+
+    /** Where the player dragged the HUD ({@link AgvnLightHudDrag}), or null. */
+    String hudAt() {
+        return props.getProperty("hudAt");
+    }
+
+    void setHudAt(String place) {
+        put("hudAt", place);
+        save();
+    }
+
+    /** The time on the screen of every game, Windows ones too ({@link AgvnClock}). */
+    boolean clock() {
+        return "1".equals(props.getProperty("clock"));
+    }
+
+    void setClock(boolean on) {
+        put("clock", on ? "1" : null);
         save();
     }
 
@@ -151,17 +219,17 @@ final class AgvnLightPrefs {
 
     /** Keeps {@code json} as the game's own key set, made from the key profile {@code base} (0: AGVN's keys). */
     void setLayout(String game, String json, int base) {
-        props.setProperty("layout." + game, json);
-        props.setProperty("layoutBase." + game, String.valueOf(base));
-        props.setProperty("layoutAt." + game, String.valueOf(System.currentTimeMillis()));
+        put("layout." + game, json);
+        put("layoutBase." + game, String.valueOf(base));
+        put("layoutAt." + game, String.valueOf(System.currentTimeMillis()));
         save();
     }
 
     /** The game's own key set is a saved set now ({@link AgvnLightSets#keep}): the game's pick shows. */
     void clearLayout(String game) {
-        props.remove("layout." + game);
-        props.remove("layoutBase." + game);
-        props.remove("layoutAt." + game);
+        put("layout." + game, null);
+        put("layoutBase." + game, null);
+        put("layoutAt." + game, null);
         save();
     }
 
@@ -189,8 +257,8 @@ final class AgvnLightPrefs {
 
     /** The game now runs with {@code pick}, newly picked: its keys show even if hidden, unless "Tắt" was picked. */
     void picked(String game, int pick) {
-        props.setProperty("pick." + game, String.valueOf(pick));
-        if (pick != AgvnLightPick.OFF) props.remove("hidden." + game);
+        put("pick." + game, String.valueOf(pick));
+        if (pick != AgvnLightPick.OFF) put("hidden." + game, null);
         save();
     }
 
@@ -209,7 +277,10 @@ final class AgvnLightPrefs {
             int at = key.indexOf('.') + 1;
             String game = key.substring(at);
             if (at == 0 || !game.equals(from) && !game.startsWith(from + "/")) continue;
-            any |= props.putIfAbsent(key.substring(0, at) + to + game.substring(from.length()), props.getProperty(key)) == null;
+            String there = key.substring(0, at) + to + game.substring(from.length());
+            if (props.containsKey(there)) continue;
+            put(there, props.getProperty(key));
+            any = true;
         }
         if (any) save();
     }
@@ -222,8 +293,25 @@ final class AgvnLightPrefs {
         }
     }
 
-    /** Written whole, then moved over the old file ({@link AgvnPropsFile}): a crash never leaves half a file. */
+    /** {@code value} null: the setting goes. */
+    private void put(String key, String value) {
+        if (value != null) props.setProperty(key, value);
+        else props.remove(key);
+        changed.add(key);
+    }
+
+    /**
+     * What was changed here goes into the file as it is now: another game may run in a process of its own, and all this one
+     * read at its start, written back, took away what the other kept since. Written whole, then moved over the old file
+     * ({@link AgvnPropsFile}): a crash never leaves half a file.
+     */
     private void save() {
-        AgvnPropsFile.store(props, file, "AGVN Player: Chạy nhẹ toolkit");
+        Properties now = AgvnPropsFile.load(file);
+        if (now.isEmpty()) now.putAll(props); // gone or unreadable: what was read before is the best there is
+        for (String key : changed) {
+            if (props.containsKey(key)) now.setProperty(key, props.getProperty(key));
+            else now.remove(key);
+        }
+        if (AgvnPropsFile.store(now, file, "AGVN Player: Chạy nhẹ toolkit")) changed.clear();
     }
 }

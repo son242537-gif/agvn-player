@@ -1,7 +1,6 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
-import android.app.Activity;
 import android.content.Context;
 import android.view.inputmethod.InputMethodManager;
 import android.webkit.JavascriptInterface;
@@ -12,15 +11,15 @@ import com.winlator.cmod.core.FileUtils;
 /**
  * window.AgvnPageKeyboard of a page game: the Android keyboard when a text field of the page takes the focus, also one
  * a script focused, which WebView brings no keyboard up for (assets/agvn/html-keyboard.js), and away when no field has
- * it. The keyboard of [⌨] ({@link AgvnHtmlTyping}, its own field holds the focus then) is never put away.
+ * it; a picture on the TV is on the phone meanwhile ({@link AgvnTvScreen#typing}). The keyboard of [⌨] ({@link AgvnHtmlTyping}, its own field holds the focus then) is never put away.
  */
 final class AgvnPageKeyboard {
     static final String NAME = "AgvnPageKeyboard", SCRIPT = "agvn/html-keyboard.js";
-    private final Activity activity;
+    private final AgvnHtmlActivity activity;
     private final WebView web;
     private boolean told;
 
-    AgvnPageKeyboard(Activity activity, WebView web) {
+    AgvnPageKeyboard(AgvnHtmlActivity activity, WebView web) {
         this.activity = activity;
         this.web = web;
     }
@@ -41,8 +40,10 @@ final class AgvnPageKeyboard {
         InputMethodManager imm = (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
         if (imm == null) return;
         if (focused) {
+            boolean back = activity.tools != null && activity.tools.tv.typing(true);
             if (!web.hasFocus()) web.requestFocus();
-            imm.showSoftInput(web, 0);
+            if (back) web.postDelayed(() -> imm.showSoftInput(web, 0), 300); // once the phone's window has the page
+            else imm.showSoftInput(web, 0);
             if (!told) {
                 told = true;
                 android.util.Log.i("AGVN", "page text field focused: Android keyboard up");
@@ -50,5 +51,6 @@ final class AgvnPageKeyboard {
         } else if (activity.getCurrentFocus() == web) {
             imm.hideSoftInputFromWindow(web.getWindowToken(), 0); // not [⌨]'s: its own field has the focus then
         }
+        if (!focused && activity.tools != null) activity.tools.tv.typing(false);
     }
 }

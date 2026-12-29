@@ -62,7 +62,7 @@ final class AgvnBindingPicker {
     static void rename(Activity activity, ControlElement element, Result result) {
         EditText input = new EditText(activity);
         input.setSingleLine(true);
-        input.setText(element.getText()); // before the filter, which would cut a longer label
+        input.setText(AgvnKeyLabels.shown(activity, element.getText())); // before the filter, which would cut a longer label
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(MAX_LABEL)});
         input.setSelection(input.getText().length());
         boolean[] handled = {false};
@@ -71,7 +71,7 @@ final class AgvnBindingPicker {
                 .setView(input)
                 .setPositiveButton(R.string.agvn_edit_save, (d, w) -> {
                     handled[0] = true;
-                    element.setText(input.getText().toString().trim());
+                    element.setText(AgvnKeyLabels.kept(activity, element.getText(), input.getText().toString().trim()));
                     result.done(true);
                 })
                 .setNegativeButton(R.string.agvn_cancel, null)

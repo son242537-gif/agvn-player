@@ -168,12 +168,23 @@ public final class AgvnControlsFork {
             ControlsProfile profile = id > 0 ? manager.getProfile(id) : null;
             if (profile != null) return profile;
         }
-        String kind = AgvnLayouts.PC;
-        if (shortcut != null) kind = AgvnLayouts.launchKind(shortcut.getExtra(AgvnLayouts.EXTRA_KIND, null),
+        String chosen = AgvnControls.pick(kind(shortcut), AgvnControls.ensureProfiles(activity));
+        return chosen != null ? manager.getProfile(AgvnLayouts.idFor(chosen)) : null;
+    }
+
+    private static String kind(Shortcut shortcut) {
+        if (shortcut == null) return AgvnLayouts.PC;
+        return AgvnLayouts.launchKind(shortcut.getExtra(AgvnLayouts.EXTRA_KIND, null),
                 shortcut.getExtra(AgvnGameImporter.EXTRA_ENGINE, null), shortcut.getExtra(AgvnGameImporter.EXTRA_GAME_DIR, null),
                 AgvnExeRedirect.toUnixPath(shortcut.path, shortcut.container));
-        String chosen = AgvnControls.pick(kind, AgvnControls.ensureProfiles(activity));
-        return chosen != null ? manager.getProfile(AgvnLayouts.idFor(chosen)) : null;
+    }
+
+    /** The keys the game had before the player changed them: those it came with, else AGVN's of its kind. */
+    static String defaults(XServerDisplayActivity activity) {
+        Shortcut shortcut = activity.agvnShortcut();
+        String own = shortcut != null ? AgvnProfileControls.keysOf(shortcut.getExtra(AgvnGameImporter.EXTRA_GAME_DIR),
+                shortcut.getExtra(AgvnGameImporter.EXTRA_PROFILE_PATH)) : null;
+        return own != null ? own : FileUtils.readString(activity, AgvnLayouts.assetFor(kind(shortcut)));
     }
 
     /** Remembers that the player shows {@code profile} in this game (controls back on, not hidden). */

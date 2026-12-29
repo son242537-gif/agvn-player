@@ -16,14 +16,29 @@ import java.nio.file.Files;
 public class AgvnRecordSizeTest {
     @Test
     public void theShortSideIsAtMost720AndBothSidesEven() {
-        assertArrayEquals(new int[]{1600, 720}, AgvnRecordSize.of(2400, 1080));
-        assertArrayEquals(new int[]{720, 1600}, AgvnRecordSize.of(1080, 2400));
-        assertArrayEquals(new int[]{1280, 720}, AgvnRecordSize.of(1280, 720));
-        assertArrayEquals("a small screen is not made bigger", new int[]{960, 540}, AgvnRecordSize.of(960, 540));
-        int[] odd = AgvnRecordSize.of(2772, 1240); // POCO F8 Pro
+        assertArrayEquals(new int[]{1600, 720}, AgvnRecordSize.of(2400, 1080, false));
+        assertArrayEquals(new int[]{720, 1600}, AgvnRecordSize.of(1080, 2400, false));
+        assertArrayEquals(new int[]{1280, 720}, AgvnRecordSize.of(1280, 720, false));
+        assertArrayEquals("a small screen is not made bigger", new int[]{960, 540}, AgvnRecordSize.of(960, 540, false));
+        int[] odd = AgvnRecordSize.of(2772, 1240, false); // POCO F8 Pro
         assertEquals(720, odd[1]);
         assertEquals(0, odd[0] % 2);
-        assertArrayEquals(new int[]{2, 2}, AgvnRecordSize.of(0, 0));
+        assertArrayEquals(new int[]{2, 2}, AgvnRecordSize.of(0, 0, false));
+    }
+
+    /** The player's choice, the plain picture until then: a weak phone keeps its frames. */
+    @Test
+    public void aSharperPictureOnlyWhenThePlayerPicksIt() throws Exception {
+        assertArrayEquals(new int[]{2400, 1080}, AgvnRecordSize.of(2400, 1080, true));
+        assertArrayEquals(new int[]{1080, 2400}, AgvnRecordSize.of(1080, 2400, true));
+        assertEquals(1080, AgvnRecordSize.of(2772, 1240, true)[1]); // POCO F8 Pro
+        assertArrayEquals("a 720p screen has nothing more to give", AgvnRecordSize.of(1600, 720, false),
+                AgvnRecordSize.of(1600, 720, true));
+        assertEquals("the bits follow the points", 12_441_600, AgvnRecordSize.bitrate(2400, 1080));
+        assertEquals(5_529_600, AgvnRecordSize.bitrate(1600, 720));
+        assertEquals(42, AgvnRecordSize.minuteMb(new int[]{1600, 720}));
+        assertEquals(94, AgvnRecordSize.minuteMb(new int[]{2400, 1080}));
+        assertTrue(read("src/main/java/com/winlator/cmod/agvn/AgvnRecordActivity.java").contains("getBoolean(PREF_SHARP, false)"));
     }
 
     @Test

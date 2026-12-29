@@ -292,8 +292,13 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     }
 
     @Override
+    public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        return tools != null ? tools.padInput.motion(event, super::dispatchGenericMotionEvent) : super.dispatchGenericMotionEvent(event);
+    }
+
+    @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
-        if (tools != null) tools.pad.on(event, this); // a gamepad's first button takes the on-screen keys away
+        if (tools != null && tools.dispatchKey(event)) return true; // a gamepad's
         return super.dispatchKeyEvent(event);
     }
 
@@ -308,7 +313,10 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     void switchToWindows() {
         Intent intent = AgvnHtmlGame.toWindows(this, EXTRA_INDEX_PATH);
         toWindows = intent != null;
-        if (intent != null) startActivity(intent);
+        if (intent != null) {
+            AgvnLightSession.ended(this); // before it starts there: AgvnSmallWindow.busy
+            startActivity(intent);
+        }
         finish();
     }
 
@@ -330,7 +338,29 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         super.onPause();
         if (tools != null) tools.onPause();
         if (resume != null) resume.watch(false);
-        pause(true);
+        if (!isInPictureInPictureMode()) pause(true); // "Cửa sổ nổi" plays on
+    }
+
+    /** The small window was closed, or the screen went off with it: onPause was long before. */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (tools != null) tools.tv.shown(false);
+        if (!waits) pause(true); // the timers are those of every page here, of a game just started too
+    }
+
+    /** The screen is on again and the game still in the small window: no onResume comes. */
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (tools != null) tools.tv.shown(true);
+        if (isInPictureInPictureMode()) pause(false);
+    }
+
+    @Override
+    public void onPictureInPictureModeChanged(boolean in, android.content.res.Configuration now) {
+        super.onPictureInPictureModeChanged(in, now);
+        AgvnSmallWindow.changed(this, in);
     }
 
     @Override
@@ -348,7 +378,10 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         return game != null && game.waits;
     }
 
-    /** While the app is left and behind the menu the page waits: no frames, no timers, its last picture stays. */
+    /**
+     * While the app is left, but for the small window, and behind the menu the page waits: no frames, no timers, its
+     * last picture stays.
+     */
     void pause(boolean on) {
         if (webView == null) return;
         waits = on;
@@ -364,6 +397,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         if (resume != null) resume.close();
+        if (tools != null) tools.tv.close();
         if (webView != null) {
             webView.resumeTimers(); // left from the menu they stayed stopped, for every WebView of the app (AgvnHtmlStoreVisit)
             webView.destroy();

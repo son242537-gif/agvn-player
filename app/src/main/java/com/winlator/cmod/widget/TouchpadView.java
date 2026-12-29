@@ -408,7 +408,7 @@ public class TouchpadView extends View {
                 if (agvnDragging()) return true; // AGVN: one landing beside a finger that drags waits until it lifts
                 fingers[pointerId] = new Finger(event.getX(actionIndex), event.getY(actionIndex));
                 numFingers = countFingers();
-                agvnDrag.landed(findSecondFinger(fingers[pointerId])); // AGVN
+                agvnDrag.landed(findSecondFinger(fingers[pointerId]), numFingers); // AGVN
                 xServer.agvnLook.fingerDown(); // AGVN
                 if (simTouchScreen) {
                     // AGVN: a finger that is alone here presses, whatever its number: the others may be on the controls
@@ -641,11 +641,11 @@ public class TouchpadView extends View {
             case 1:
                 if (!simTouchScreen) agvnTouch.joined(); // AGVN: no click of it on a touchpad, whose taps are its own
                 agvnTouch.lifted(); // AGVN
-                if (!simTouchScreen && finger1.isTap()) pressPointerButtonLeft(finger1);
+                if (!simTouchScreen && finger1.isTap() && agvnDrag.clicks()) pressPointerButtonLeft(finger1); // AGVN: clicks()
                 break;
             case 2:
                 Finger finger2 = findSecondFinger(finger1);
-                if (finger2 != null && finger1.isTap()) {
+                if (finger2 != null && finger1.isTap() && agvnDrag.clicks()) { // AGVN: not the last two of a tap of four
                     // AGVN: with the simulated touchscreen the cursor is not under the fingers, so right-click between them
                     if (simTouchScreen && !xServer.agvnMouseLook.locked()) xServer.injectPointerMove((finger1.x + finger2.x) / 2, (finger1.y + finger2.y) / 2);
                     pressPointerButtonRight(finger1);
