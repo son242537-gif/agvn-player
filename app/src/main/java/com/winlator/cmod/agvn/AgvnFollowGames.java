@@ -36,7 +36,9 @@ final class AgvnFollowGames {
                 List<String> lines = AgvnLibraryFile.lines(card), now = card(lines, from, to, exe -> AgvnExeRedirect.toUnixPath(exe, c));
                 if (now == null || !AgvnLibraryFile.write(card, String.join("\n", now) + "\n")) continue;
                 games++;
-                AgvnGameMark.note(ctx, new Shortcut(c, card));
+                Shortcut game = new Shortcut(c, card);
+                AgvnGameMark.note(ctx, game);
+                AgvnRuntimeKept.moved(ctx, AgvnEngineLogs.gameDir(game), from, to);
                 String page = extra(now, AgvnHtmlGame.EXTRA_INDEX), dir = extra(now, AgvnGameImporter.EXTRA_GAME_DIR);
                 if (!page.isEmpty()) pages.add(new File(page));
                 else if (!dir.isEmpty() && AgvnGameIds.ENGINES.contains(extra(now, AgvnGameImporter.EXTRA_ENGINE)))

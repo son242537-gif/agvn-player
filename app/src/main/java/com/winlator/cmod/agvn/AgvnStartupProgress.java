@@ -139,6 +139,7 @@ public final class AgvnStartupProgress {
             wineTicks = drawing(drew + desktop, shown - presented) ? wineTicks + 1 : 0;
             presented = shown;
             if (answers(AgvnMemoryWatch.playerInputMs(), AgvnInputHold.lastFrameMs(), startUptimeMs)) answered = true;
+            AgvnDx12.look(); // did it load DirectX 12 (AgvnDoctor)
             String tail = tail(log());
             boolean up = drawingTicks >= 2 || answered || ready(tail) || restTicks >= REST_TICKS;
             // Wine did not hang, however long the game now takes; nor in one whose still title the player leaves

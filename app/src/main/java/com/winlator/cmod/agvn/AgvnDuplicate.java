@@ -50,6 +50,10 @@ public final class AgvnDuplicate {
             AgvnChangeEnvironment.message(a, a.getString(R.string.agvn_nc_lib_installed_there, s.container.getName()));
             return;
         }
+        AgvnChangeEnvironment.ifItRunsThere(a, s, target, R.string.agvn_nc_net_copy_anyway, () -> copy(a, s, target, done));
+    }
+
+    private static void copy(Activity a, Shortcut s, Container target, Runnable done) {
         new Thread(() -> {
             Shortcut copy = null;
             try {

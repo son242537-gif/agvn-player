@@ -41,8 +41,9 @@ final class AgvnFixes {
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
             AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX, AgvnLargeAddress.LESS,
             AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH, AgvnTurnipChips.HINT, AgvnSmcFix.OFF, AgvnSmcFix.FULL,
-            "unity-gfx-direct", AgvnFexNew.FIX, AgvnMemoryType.FIX_OPAQUE, AgvnMemoryType.FIX_AHB, AgvnSarek.ID, AgvnDriverFix.ID,
-            AgvnDxvk3.ID);
+            "unity-gfx-direct", AgvnFexNew.FIX, AgvnMemoryType.FIX_OPAQUE, AgvnMemoryType.FIX_AHB, AgvnSarek.ID, AgvnDriverFix.ID, AgvnDxvk3.ID,
+            AgvnDx12.FIX, AgvnDirectDraw.CNC, AgvnDirectDraw.D7VK, "runtime-mfc", "runtime-openal", "runtime-physx", AgvnFontConfig.FIX, AgvnVramTold.FIX,
+            AgvnDirectAudio.FIX, AgvnMidiFix.FIX, AgvnEngineRules.HEAP, AgvnEngineRules.UNREAL_11, AgvnEngineRules.MOVIE);
     /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
     static final List<String> TO_LIGHT = Arrays.asList(
             "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);
@@ -161,6 +162,12 @@ final class AgvnFixes {
         switch (id) {
             case AgvnDllProxy.FIX: // the game's own copy of the DLL Wine named, a cheat's or a mod's
                 return AgvnDllProxy.fix(a, s, finding);
+            case AgvnDx12.FIX: // the game loaded DirectX 12 as it started
+                return AgvnDx12.fix(a, s, finding);
+            case AgvnEngineRules.HEAP: case AgvnEngineRules.UNREAL_11: case AgvnEngineRules.MOVIE: // rules by the game's kind
+                return AgvnEngineRules.make(a, s, finding, id);
+            case "runtime-mfc": case "runtime-openal": case "runtime-physx": // from an installer in the game's folder
+                return AgvnRuntimeFiles.fix(a, finding, id);
             case "run-windows":
                 return light && AgvnHtmlGame.exeExists(s.file) ? new Fix(id, a.getString(R.string.agvn_html_use_windows), AgvnHtmlGame.RUNNER_WINE) : null;
             case "rgss-frameskip":

@@ -122,6 +122,11 @@ public class AgvnWineMonoTest {
         for (String offer : new String[] {"AgvnWine10Fix", "AgvnWine11Fix", "AgvnWineBuild"}) {
             assertTrue(offer, source(offer).contains("|| AgvnWineMono.staysOnNine(s)) return"));
         }
+        String move = source("AgvnChangeEnvironment"), look = "boolean stays = AgvnWineMono.staysOnNine(s);";
+        assertTrue("the player picks it: told, off the UI thread", move.contains("if (!AgvnWine10.newer(target)) {")
+                && move.indexOf("new Thread(") < move.indexOf(look));
+        assertTrue(move.contains("ifItRunsThere(a, s, target, R.string.agvn_nc_lib_move_anyway, () -> go("));
+        assertTrue(source("AgvnDuplicate").contains("AgvnChangeEnvironment.ifItRunsThere(a, s, target, "));
         String bar = source("AgvnMovieWatch");
         assertTrue("on the UI thread: no file is read", bar.contains("boolean moves = s != null && !AgvnWineMono.staysOnNine();"));
         assertTrue(bar.contains("boolean wine = moves && ") && bar.contains("boolean eleven = moves && "));

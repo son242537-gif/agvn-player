@@ -291,7 +291,8 @@ Người chơi báo AGVN tốn pin khi chạy nền (09/10/2026). Rời một ga
 dừng các tiến trình Wine, nhưng ba thứ vẫn chạy cho game, và dịch vụ giữ app sống làm chúng chạy mãi:
 - **Âm thanh:** PulseAudio không phải tiến trình Wine, nên không dừng theo game. Luồng AAudio của nó vẫn phát im lặng.
   Giờ app dùng `pactl` của bản PulseAudio đi kèm để tạm nghỉ âm thanh khi game dừng (`suspend-sink`), rồi mở lại khi
-  quay về (`AgvnAudioRest`). `module-aaudio-sink` dừng hẳn luồng AAudio khi nghỉ. Bản PulseAudio cũ không có `pactl`
+  quay về (`AgvnAudioRest`). `module-aaudio-sink` dừng hẳn luồng AAudio khi nghỉ. Sau
+  bản 0.1.148, nút ⏸ và đường tiếng ALSA (`ALSAClient`) cũng nghỉ như vậy. Bản PulseAudio cũ không có `pactl`
   thì vẫn như trước.
 - **Bộ giữ chuột của X server** (`CursorLocker`) chạy 60 lần mỗi giây từ lúc mở game tới khi app khởi động lại. Giờ nó
   nghỉ khi game dừng, và chạy theo khoảng nghỉ cố định nên không chạy bù một loạt khi quay lại.
@@ -337,8 +338,14 @@ Game chậm đều dưới 20 FPS thì app tự hỏi người chơi ngay trên 
 
 1. **Nhiệt cho game "Chạy nhẹ":** có cảnh báo RAM và nhiệt từ 29/12/2026 (xem 'Game "Chạy nhẹ"' ở trên). Còn thiếu:
    "30 FPS, mát máy" cho game không phải RPG Maker MV/MZ.
-2. **Ưu tiên nhân CPU mạnh:** nhánh `agvn/p44-game-cpu` dùng ADPF và `nice -2`, đo trên POCO thấy có lợi. Nên gộp vào
-   sau khi thử thêm một máy Mediatek, vì HyperOS bỏ việc ghim nhân.
+2. **Ưu tiên nhân CPU mạnh:** có từ sau bản 0.1.148, tắt sẵn (`AgvnMainFirst`): ô "Ưu tiên luồng chính của game (thử
+   nghiệm)" dưới "Giới hạn FPS", lưu riêng từng game, đặt luồng chính của game ở `nice -2`.
+   - Trước đây tệp này viết nhánh `agvn/p44-game-cpu` "đo trên POCO thấy có lợi": không đúng, nhánh đó chưa có số FPS
+     trước và sau. Số nó có: app khác để luồng chính ở `nice -2` thì luồng nằm trên nhân 6-7 trong 35/40 lần xem, còn AGVN ở
+     `nice 0` thì ở nhân 5.
+   - Hai phần kia của nhánh không lấy: ADPF một mình không đổi gì, và HyperOS gỡ việc ghim nhân hơn 600 lần mỗi phút.
+   - `su-kien.txt` ghi một dòng cho mỗi quãng chơi bật và tắt: FPS, luồng chính bận bao nhiêu, chạy trên nhân nào. Phiếu
+     đo A/B ở lượt 1 của `phieu-thu-may.md`, cần POCO và một máy MediaTek. Cả hai máy không hơn ít nhất 5% FPS thì bỏ ô này.
 3. **Máy RAM 3–4 GB:** mức "Siêu nhẹ" tự động cho máy dưới 4,5 GB RAM. Cần đo trước trên một máy 4 GB: chữ ở
    640×360 có thể khó đọc.
 4. **Mali/PowerVR:**
@@ -347,8 +354,25 @@ Game chậm đều dưới 20 FPS thì app tự hỏi người chơi ngay trên 
    - nên nhớ lần chuyển driver để khỏi báo mỗi lần mở game;
    - nên cảnh báo khi chọn DXVK 2.x hoặc VKD3D.
    Mọi việc ở đây cần một máy Mali để thử.
-5. **Chế độ game của Android:** khai báo `game_mode_config` để màn hình chế độ game của máy (Game Turbo, Game
-   Booster…) chỉnh được mức FPS và độ phân giải cho AGVN.
+5. **Chế độ game của Android: chờ anh chốt (29/12/2026), chưa khai báo gì.** Hai ghi chú của mình ngược nhau: chỗ này
+   từng muốn khai báo `game_mode_config` để Game Turbo, Game Booster chỉnh được FPS và độ phân giải; danh sách nâng cấp
+   (X20) muốn khai báo để máy đừng tự chỉnh. Ghi chú cũ hiểu sai: **không cần khai báo thì máy đã chỉnh được rồi**.
+   - Theo tài liệu Android (Game Mode interventions; Android 13 trở lên, vài máy Android 12): app là game mà không khai
+     báo gì thì hãng máy được tự hạ độ phân giải và khoá FPS của app. App đã nhận là game (`appCategory`, `isGame`).
+   - Tệp `game_mode_config` chỉ dùng để **từ chối**: `allowGameDownscaling="false"`, `allowGameFpsOverride="false"`. Khai
+     `supportsPerformanceGameMode`, `supportsBatteryGameMode` cũng làm máy thôi chỉnh, nhưng là hứa app tự lo hai chế độ
+     đó, mà app chưa có gì cho chúng.
+   - Tệp này không chặn được bộ tăng tốc riêng của hãng, nên đừng hứa với khách là "hết bị khoá FPS".
+
+   | | A. Để như bây giờ | B. Từ chối |
+   |---|---|---|
+   | Được | Máy yếu có thể nhanh hơn nhờ hãng hạ hình | Hình và FPS chỉ theo "Đồ họa" và "Giới hạn FPS" của app |
+   | Mất | Hình mờ, FPS bị khoá mà app không biết; hạ hình lần hai sau "Đồ họa" | Máy yếu mất phần nhanh hơn đó |
+
+   Đề nghị: **giữ A cho tới khi đo**, rồi chọn B nếu có máy thật sự bị hãng hạ hình hay khoá FPS lúc chơi. Chưa thấy máy
+   nào như vậy, và khách chưa báo. Cách đo ở lượt 1 của `phieu-thu-may.md`. Chọn B thì thêm hai chỗ: tệp
+   `res/xml/game_mode_config.xml` có hai dòng `false` ở trên, và thẻ `<meta-data android:name="android.game_mode_config"
+   android:resource="@xml/game_mode_config" />` trong `<application>` của `AndroidManifest.xml`.
 6. **Mức Mạnh cho Mali/Immortalis đời mới** (Dimensity 9300–9500): chỉ nâng khi đã đo được 30 FPS ổn định.
 
 ## Thử trên máy

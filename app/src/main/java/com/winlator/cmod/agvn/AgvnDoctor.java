@@ -209,6 +209,7 @@ public final class AgvnDoctor {
             AgvnSessionLog.event("Căn cứ kết luận hết RAM: " + basis);
             AgvnMemorySaver.markRamShort(s, f.id() + ": " + basis);
         }
+        AgvnRuntimeFiles.into(f, s, ev.lines); // the DLL it lacks: is its installer in the game's folder?
         AgvnAutoFix.failed(s, state, f, ev, now, timed); // twice the same: the next start tries a fix by itself
         AgvnGoodConfig.save(ctx, s, state);
         AgvnDoctorStore.ask(ctx, s, f);
@@ -273,6 +274,7 @@ public final class AgvnDoctor {
         String helper = AgvnExeMain.helperName(s); // UnityCrashHandler64.exe started, no game beside it
         ev.helperExe = helper != null;
         if (helper != null) ev.params.put("exe", helper);
+        AgvnGuarded.into(ev, s);
         ev.newMediaSource = AgvnMediaFoundation.canReadOldWay(s); // as the game is now: the bar may have switched it already
         AgvnMlangFix.evidence(ev, s, AgvnGameEnd.crashCode()); // a .NET game that ended with a crash code
         ev.exitKnown = AgvnGameEnd.known();
@@ -283,6 +285,7 @@ public final class AgvnDoctor {
         if (ev.lowRamFreeMb >= 0) ev.params.put("free", String.valueOf(ev.lowRamFreeMb));
         AgvnStartStep.into(ev, AgvnSessionTrack.desktopSeen());
         AgvnGpuLost.into(ev, AgvnBlackScreen.stayedBlack());
+        AgvnDx12.into(ev);
         return ev;
     }
 

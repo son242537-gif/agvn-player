@@ -60,6 +60,8 @@ final class AgvnEvidence {
     boolean chromium;
     /** The game starts an exe that is never a game, with no game beside it ({@link AgvnExeMain#helperName}), {exe}. */
     boolean helperExe;
+    /** The game's exe starts with a protection layer the app cannot run ({@link AgvnGuarded}), {layer}. */
+    boolean guarded;
     /** The game reads movies Proton 9's new way and can switch ({@link AgvnMediaFoundation#canReadOldWay}). */
     boolean newMediaSource;
     /** The game is a .NET program and ended with a crash code agvn-winhandler.exe reported ({@link AgvnMlangFix}). */
@@ -162,6 +164,7 @@ final class AgvnEvidence {
             case "at-rest": return frozenCpu >= 0 && frozenCpu < AgvnFrozenRest.REST && !leftAlone(); // its threads wait
             case "chromium": return chromium;
             case "helper-exe": return helperExe;
+            case "guarded": return guarded && !started; // one that drew got past its layer
             case "media-new": return newMediaSource;
             case "dotnet-crash": return dotNet && (crashed || exitCrash);
             case "movie-end": return movieEnd();

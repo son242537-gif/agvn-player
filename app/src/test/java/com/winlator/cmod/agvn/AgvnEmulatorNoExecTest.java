@@ -139,8 +139,8 @@ public class AgvnEmulatorNoExecTest {
         AgvnDoctorTest.load();
         AgvnProblemCatalog.Finding f = AgvnDoctorTest.catalog.find(ev);
         assertEquals("closed-on-start", f.id());
-        assertEquals(Arrays.asList("restore-good", "emulator-wowbox64", "emulator-stable", "fex-new", "mods-off",
-                "unity-gfx-direct", "wine-old", "send-logs"), f.fixes());
+        assertEquals(Arrays.asList("restore-good", "ue-dx11", AgvnDx12.FIX, "emulator-wowbox64", "emulator-stable", "fex-new",
+                "mods-off", "unity-gfx-direct", "heap-safe", "wine-old", "send-logs"), f.fixes());
 
         ev.stretchPresses = 1; // the player picked "Thoát" in a menu that had just come up
         assertFalse(ev.closedOnStart());

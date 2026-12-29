@@ -326,6 +326,16 @@ Là gì: Paano dine-decompress ang BCn texture (compressed na larawan ng surface
 Vì sao chỉnh: Palitan kapag mabagal mag-load ang game, nag-i-stutter pagpasok sa bagong level, o may error ang texture.
 Chỉnh thế nào: Hayaan sa compute (default). Sa Snapdragon na phone (Adreno GPU), hindi gumagamit ng compute ang app kaya walang epekto ito. Mali na phone: kapag may error ang texture o kusang nagsasara ang game, subukan ang software.
 
+[Môi trường nhẹ hơn khoảng 400 MB (thử nghiệm)]
+Là gì: Ginagamit ng bagong environment ang mga Windows file na kasama ng app at hindi gumagawa ng sariling kopya. Kapag may file na pinalitan ang game, may sariling kopya na ng file na iyon ang environment na ito.
+Vì sao chỉnh: I-on kapag halos puno na ang phone at kailangan mo ng isa pang environment.
+Chỉnh thế nào: Default: naka-off, sinusubukan pa. Mapipili lang habang ginagawa ang environment, hindi na mababago pagkatapos. Kung may problema ang game dito, ilipat ito sa ibang environment, o gumawa ng bago nang naka-off ito.
+
+[Chặn mạng của game (thử nghiệm)]
+Là gì: Hindi makaka-connect ang Windows game na ito sa Internet o sa ibang device sa network mo.
+Vì sao chỉnh: I-on kapag mag-isa kang naglalaro at ayaw mong may ipadala palabas ang game. Nababasa pa rin ng game ang storage ng phone, kaya hindi ito proteksiyon laban sa game na may malware.
+Chỉnh thế nào: Default: naka-off. Hindi gagana ang game na kailangan ng network para mag-login, makipaglaro o mag-download kapag naka-on ito. Para lang ito sa game na tumatakbo sa Windows, hindi sa “Magaang Takbo”. Buksan ulit ang game pagkatapos baguhin.
+
 [Kéo giãn toàn màn hình]
 Là gì: Ini-stretch ang larawan ng game para mapuno ang screen ng phone, walang itim na gilid.
 Vì sao chỉnh: I-on kapag gusto mong punong-puno ang screen. Kung iba ang ratio ng resolution sa ratio ng screen, lalapad o mababaluktot ang larawan.

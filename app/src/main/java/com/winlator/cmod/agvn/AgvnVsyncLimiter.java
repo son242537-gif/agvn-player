@@ -22,8 +22,8 @@ import java.util.List;
  * the newest content and asks Android to show it at a given vsync (frame timelines, Android 13+), so each frame stays
  * exactly N vsyncs. If vsyncs stop coming (screen off), a timer keeps giving the game its buffers. The thread stops
  * when the limit or "Khớp nhịp màn hình" is turned off or the game sends nothing for 5 s, and gives back every buffer
- * it held. Pauses of a second or more between game frames are logged with what the limit did meanwhile
- * ({@link AgvnFrameStalls}), whichever limiter runs.
+ * it held. Pauses of a second or more between game frames are logged with what the limit ({@link AgvnFrameStalls}) and
+ * the game ({@link AgvnStallCause}) did meanwhile, whichever limiter runs.
  */
 public final class AgvnVsyncLimiter {
     private static final String TAG = "AGVN";
@@ -33,6 +33,7 @@ public final class AgvnVsyncLimiter {
 
     private final AgvnFrameSlots slots = new AgvnFrameSlots();
     private final AgvnFrameStalls stalls = new AgvnFrameStalls();
+    private final AgvnStallCause cause = new AgvnStallCause();
     private volatile XServerRendererView view;
     private volatile long lastFrameNs;
     private Loop loop; // guarded by this
@@ -41,11 +42,14 @@ public final class AgvnVsyncLimiter {
     public void notePresent(int limit, boolean paced) {
         AgvnFrameStalls.Mode mode = limit <= 0 ? AgvnFrameStalls.Mode.NO_LIMIT
                 : paced ? AgvnFrameStalls.Mode.VSYNC : AgvnFrameStalls.Mode.TIMER;
-        long now = System.nanoTime();
-        AgvnFrameStalls.Stall stall = stalls.onFrame(now, AgvnGamePause.pausedNs(now), mode, limit, slots.heldCount());
-        if (stall == null) return;
+        long now = System.nanoTime(), stopped = AgvnGamePause.pausedNs(now);
+        AgvnFrameStalls.Stall stall = stalls.onFrame(now, stopped, mode, limit, slots.heldCount());
+        if (stall == null) {
+            cause.onFrame(now, stopped);
+            return;
+        }
         Log.w(TAG, stall.english());
-        AgvnSessionLog.event(stall.vietnamese());
+        AgvnSessionLog.event(stall.vietnamese() + cause.after(now, stopped));
     }
 
     /** A game frame came under the vsync limit; {@code release} gives its buffer back. Called on the X server thread. */

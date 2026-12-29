@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnMoreList
 import com.winlator.cmod.agvn.AgvnScreenSize
+import com.winlator.cmod.agvn.AgvnWineLinks
 import com.winlator.cmod.agvn.agvnTickRow
 import com.winlator.cmod.box64.Box64Preset
 import com.winlator.cmod.box64.Box64PresetManager
@@ -141,6 +142,7 @@ private class ContainerEditorStateV2(
     } else DefaultVersion.WRAPPER
 
     var runtime by mutableStateOf(editing?.wineVersion.orEmpty())
+    var wineLinks by mutableStateOf(false)
     var name by mutableStateOf(editing?.name ?: "Container-${manager.nextContainerId}")
     var screen by mutableStateOf(editing?.screenSize ?: Container.DEFAULT_SCREEN_SIZE)
     var audio by mutableStateOf(editing?.audioDriver ?: Container.DEFAULT_AUDIO_DRIVER)
@@ -563,6 +565,7 @@ internal fun ContainerEditorV2(editId: Int?, onBack: () -> Unit, onCreated: () -
                     .put("displayXPresentAtRefreshRate", if (state.displayXPresentAtRefreshRate) "1" else "0")
                     .put("displayXBackPressure", if (state.displayXBackPressure) "1" else "0")
                     .put("displayXPrecisePresentation", if (state.displayXPrecisePresentation) "1" else "0")
+                    .put(AgvnWineLinks.EXTRA, if (state.wineLinks) "1" else "0")
                     .put("oboeProfile", state.oboeProfile)
                     .put("oboeApi", state.oboeApi)
                     .put("oboeAdaptive", if (state.oboeAdaptive) "1" else "0")
@@ -748,6 +751,10 @@ private fun ContainerCategoryV2(
                 SettingText(stringResource(R.string.agvn_ui_container_field_name), s.name) { s.name = it }
                 SettingsDivider()
                 SettingWineRuntimeChoice("Wine / Proton", s.runtime, runtimes, installing, installWine) { s.runtime = it }
+                if (s.editing == null && AgvnWineLinks.reads(s.runtime)) { // AGVN: only while it is made
+                    SettingsDivider()
+                    SettingToggle(stringResource(R.string.agvn_nc_wine_links), s.wineLinks) { s.wineLinks = it }
+                }
             }
             SettingsCard {
                 SettingChoice(

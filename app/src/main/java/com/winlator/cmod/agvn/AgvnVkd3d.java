@@ -34,6 +34,7 @@ public final class AgvnVkd3d {
     /** A folder of more DLLs than this is read no further (a game's own runtime, not its renderer). */
     private static final int MAX_DLLS = 64;
     private static volatile String note;
+    private static volatile boolean on;
 
     private AgvnVkd3d() {}
 
@@ -42,19 +43,27 @@ public final class AgvnVkd3d {
      * game needs DirectX 12 and {@code dxwrapper} is DXVK with no VKD3D. Never throws.
      */
     public static void atLaunch(Shortcut s, String dxwrapper, KeyValueSet config) {
+        on = false;
         try {
             if (s == null || config == null || dxwrapper == null || !dxwrapper.contains("dxvk")) return;
-            if (!none(config.get(KEY))) return;
+            on = !none(config.get(KEY));
+            if (on) return;
             String engine = s.getExtra(AgvnGameImporter.EXTRA_ENGINE);
             String path = AgvnExeRedirect.toUnixPath(s.path, s.container);
             String why = why(engine, path != null ? new File(path) : null);
             if (why == null) return;
             config.put(KEY, VERSION);
+            on = true;
             note = "Game chỉ vẽ bằng DirectX 12 (" + why + "): dùng VKD3D " + VERSION + " cho lần chạy này, thay cho"
                     + " d3d12.dll của Wine";
         } catch (RuntimeException e) {
             // the game starts as its settings say
         }
+    }
+
+    /** The last start has a VKD3D: its player's, or {@link #VERSION} from here. */
+    static boolean on() {
+        return on;
     }
 
     /** True for a VKD3D setting that names none. */
@@ -80,7 +89,7 @@ public final class AgvnVkd3d {
     }
 
     /** {@code exe}, then the DLLs beside it, unless there are too many to be the game's own. */
-    private static List<File> files(File exe) {
+    static List<File> files(File exe) {
         List<File> all = new java.util.ArrayList<>();
         all.add(exe);
         File[] dlls = exe.getParentFile() != null

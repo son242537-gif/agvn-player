@@ -22,7 +22,7 @@ final class AgvnWholeGame {
             "rendererNative", "useDisplayX", "trueDisplayX", "displayXPerformanceMode", "displayXPresentAtRefreshRate",
             "displayXBackPressure", "displayXPrecisePresentation", "rendererPresentMode", "rendererDriverId",
             "rendererFilterMode", "rendererSwapRB", "graphicsFpsPreset", "nativeFpsLimiterEnabled", "nativeFpsLimit",
-            "agvnVsyncPacing", "agvnFrameLockFps", AgvnQuality.EXTRA_QUALITY, AgvnGameImporter.EXTRA_TIER,
+            "agvnVsyncPacing", AgvnMainFirst.EXTRA, "agvnFrameLockFps", AgvnQuality.EXTRA_QUALITY, AgvnGameImporter.EXTRA_TIER,
             AgvnGameImporter.EXTRA_TEXTURE_POOL, AgvnGameImporter.EXTRA_TIER_RULES));
     /** The key set of the game is {@link #keys}, as its number is another one on another phone. */
     private static final List<String> KEYS = Arrays.asList(AgvnLayouts.EXTRA_PROFILE, AgvnLayouts.EXTRA_AUTO,

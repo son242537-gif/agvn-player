@@ -139,17 +139,18 @@ public final class AgvnBlackScreen {
         AgvnBlackScreen screen = current;
         XServer xServer = screen == null ? null : screen.activity.getXServer();
         if (xServer == null) return 0;
-        CRC32 mark = new CRC32();
+        ByteBuffer[] presented, held;
         try (XLock lock = xServer.lock(XServer.Lockable.WINDOW_MANAGER, XServer.Lockable.DRAWABLE_MANAGER)) {
             Drawable frame = directFrame;
             Window game = AgvnGameWindow.find(xServer.windowManager.rootWindow);
             if (game == null || frame != null && xServer.drawableManager.getDrawable(frame.id) != frame) return 0;
-            ByteBuffer[] presented = frame == null ? new ByteBuffer[0] : rows(frame, FINE_ROWS);
-            ByteBuffer[] held = rows(game.getContent(), FINE_ROWS);
-            if (presented == null || held == null) return 0;
-            for (ByteBuffer row : presented) mark.update(row);
-            for (ByteBuffer row : held) mark.update(row);
-        }
+            presented = frame == null ? new ByteBuffer[0] : rows(frame, FINE_ROWS);
+            held = rows(game.getContent(), FINE_ROWS);
+        } // every frame the game presents waits for this lock
+        if (presented == null || held == null) return 0;
+        CRC32 mark = new CRC32();
+        for (ByteBuffer row : presented) mark.update(row);
+        for (ByteBuffer row : held) mark.update(row);
         return mark.getValue() + 1;
     }
 
@@ -183,13 +184,7 @@ public final class AgvnBlackScreen {
 
     /** Null when a row cannot be read or the image's pixels are not 4 bytes (RGBA, RGBX, BGRA, RGBA 10:10:10:2). */
     private static ByteBuffer[] rows(Drawable image, int count) {
-        if (image == null || !FOUR_BYTES.contains(image.format)) return null;
-        ByteBuffer[] rows = new ByteBuffer[count];
-        for (int i = 1; i <= count; i++) {
-            rows[i - 1] = image.agvnReadRow(image.height * i / (count + 1));
-            if (rows[i - 1] == null) return null;
-        }
-        return rows;
+        return image == null || !FOUR_BYTES.contains(image.format) ? null : image.agvnReadRows(count);
     }
 
     /** {@link #offer}, once the game's "Chạy nhẹ" was looked up in its folder: that is off the UI thread. */

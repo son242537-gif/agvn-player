@@ -34,7 +34,7 @@ final class AgvnConfigRules {
                 "disableMouse", "simTouchScreen", "syncCpuTopology", "autoMesaGlVersionOverride", "rendererNative",
                 "useDisplayX", "trueDisplayX", "displayXPerformanceMode", "displayXPresentAtRefreshRate",
                 "displayXBackPressure", "displayXPrecisePresentation", "rendererSwapRB", "nativeFpsLimiterEnabled",
-                "agvnVsyncPacing", AgvnSharpScreen.EXTRA_CHOICE, AgvnUnityQuality.EXTRA_OWN, AgvnRgssFiles.EXTRA_FRAME_SKIP,
+                "agvnVsyncPacing", AgvnMainFirst.EXTRA, AgvnSharpScreen.EXTRA_CHOICE, AgvnUnityQuality.EXTRA_OWN, AgvnRgssFiles.EXTRA_FRAME_SKIP,
                 AgvnMenuChoices.SOFT_STRETCH, AgvnTouchMode.EXTRA_POINT, AgvnTouchMode.EXTRA_HOLD)) put(SETTINGS, key, ON);
         put(SETTINGS, "screenSize", "[1-9]\\d{2,3}x[1-9]\\d{2,3}");
         put(SETTINGS, AgvnQuality.EXTRA_QUALITY, "LOWEST|LOW|MEDIUM|HIGH|HIGHEST|FULL_HD");
@@ -51,7 +51,7 @@ final class AgvnConfigRules {
         put(SETTINGS, "rendererDriverId", VERSION);
         put(SETTINGS, "graphicsDriver", "wrapper|freedreno");
         put(SETTINGS, "dxwrapper", "wined3d|dxvk|dxvk\\+vkd3d");
-        put(SETTINGS, "audioDriver", "alsa|pulseaudio|pulse-audio-gn|oboe");
+        put(SETTINGS, "audioDriver", "alsa|pulseaudio|pulse-audio-gn|oboe|" + AgvnDirectAudio.DRIVER); // the last goes back by itself on a Wine without it
         put(SETTINGS, "emulator", "(?i)fexcore|box64|wowbox64");
         put(SETTINGS, "fexcoreVersion", VERSION);
         put(SETTINGS, "box64Version", VERSION);

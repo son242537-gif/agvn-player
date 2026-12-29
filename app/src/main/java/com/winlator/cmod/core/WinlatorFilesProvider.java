@@ -147,6 +147,11 @@ public class WinlatorFilesProvider extends DocumentsProvider {
     public ParcelFileDescriptor openDocument(final String documentId, String mode, CancellationSignal signal) throws FileNotFoundException {
         final File file = getFileForDocId(documentId);
         final int accessMode = ParcelFileDescriptor.parseMode(mode);
+        if (accessMode != ParcelFileDescriptor.MODE_READ_ONLY) try { // AGVN: never through a link to Wine's own file
+            com.winlator.cmod.agvn.AgvnWineLinks.own(file);
+        } catch (java.io.IOException e) {
+            throw new FileNotFoundException(file + ": " + e);
+        }
         return ParcelFileDescriptor.open(file, accessMode);
     }
 

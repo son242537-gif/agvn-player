@@ -29,6 +29,16 @@ final class AgvnFixHelp {
                 return R.string.agvn_nc_help_dxvk;
             case "wined3d":
                 return R.string.agvn_nc_help_wined3d;
+            case AgvnDx12.FIX:
+                return R.string.agvn_nc_help_vkd3d;
+            case AgvnEngineRules.HEAP:
+                return R.string.agvn_nc_help_heap;
+            case AgvnEngineRules.UNREAL_11:
+                return R.string.agvn_nc_help_ue_dx11;
+            case AgvnEngineRules.MOVIE:
+                return R.string.agvn_nc_help_kirikiri_movie;
+            case AgvnDirectDraw.CNC: case AgvnDirectDraw.D7VK:
+                return R.string.agvn_nc_help_ddraw;
             case "driver-other":
                 return R.string.agvn_nc_help_driver;
             case AgvnDriverFix.ID:
@@ -81,8 +91,16 @@ final class AgvnFixHelp {
                 return R.string.agvn_nc_help_light;
             case "locale-ja": case "locale-zh":
                 return R.string.agvn_nc_help_language;
-            case "audio-other": case AgvnRenpyVolume.FIX:
+            case "audio-other": case AgvnDirectAudio.FIX: case AgvnRenpyVolume.FIX:
                 return R.string.agvn_nc_help_sound;
+            case AgvnMidiFix.FIX:
+                return R.string.agvn_nc_help_midi;
+            case "runtime-mfc": case "runtime-openal": case "runtime-physx":
+                return R.string.agvn_nc_help_runtime;
+            case AgvnFontConfig.FIX:
+                return R.string.agvn_nc_help_fonts;
+            case AgvnVramTold.FIX:
+                return R.string.agvn_nc_help_vram;
             case "wincomponent": case "wine-mono": case AgvnMediaFoundation.FIX: case AgvnMlangFix.FIX:
                 return R.string.agvn_nc_help_parts;
             case AgvnLargeAddress.FIX: case AgvnUnityGc.FIX:

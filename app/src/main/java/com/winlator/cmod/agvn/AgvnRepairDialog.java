@@ -81,6 +81,10 @@ public final class AgvnRepairDialog {
 
     /** What the problem may be, the fixes left in the order they are tried, and a button for the first. */
     static void plan(Activity a, Shortcut s, AgvnProblemCatalog.Finding f, Runnable restartGame) {
+        AgvnMidiFix.search(a, s, f.id(), () -> showPlan(a, s, f, restartGame));
+    }
+
+    private static void showPlan(Activity a, Shortcut s, AgvnProblemCatalog.Finding f, Runnable restartGame) {
         Properties state = AgvnGoodConfig.load(a, s);
         List<AgvnFixes.Fix> left = AgvnRepair.left(a, s, f, state);
         LinearLayout box = box(a);
@@ -150,6 +154,10 @@ public final class AgvnRepairDialog {
 
     /** Still there: the next fix, with a new start; or, none left, the settings as before and "Gửi nhật ký". */
     static void still(Activity a, Shortcut s, Runnable restartGame) {
+        AgvnMidiFix.search(a, s, AgvnRepair.symptom(AgvnGoodConfig.load(a, s)), () -> goOn(a, s, restartGame));
+    }
+
+    private static void goOn(Activity a, Shortcut s, Runnable restartGame) {
         AgvnFixes.Fix next = AgvnRepair.next(a, s);
         if (next != null) {
             restart(a, s, next, restartGame);
