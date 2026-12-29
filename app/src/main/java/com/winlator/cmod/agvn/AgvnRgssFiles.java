@@ -130,6 +130,7 @@ final class AgvnRgssFiles {
                 copyAsset(context, "agvn/mkxp-z/ruby/" + name, target, false);
             }
             File soundFont = copyAsset(context, SOUND_FONT, new File(runDir, new File(SOUND_FONT).getName()), true);
+            soundFont = AgvnMidiSound.font(context, soundFont);
             AgvnRgssConfig config = new AgvnRgssConfig(gameDir, new File(SettingsFragment.DEFAULT_WINLATOR_PATH), driveC);
             config.stretch = stretch;
             config.scaling = new AgvnLightPrefs(context.getFilesDir()).scaling(gameDir.getAbsolutePath());

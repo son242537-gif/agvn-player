@@ -54,4 +54,9 @@
     <string name="agvn_nc_scaling_squares">Parisukat\nKita ang bawat pixel ng orihinal na larawan. Magaan sa phone.</string>
     <string name="agvn_nc_easyrpg_settings">Settings ng game (Ingles)</string>
     <string name="agvn_nc_easyrpg_settings_hint">Para manatili ang mga binago, piliin ang &lt;Save Settings&gt; bago isara.</string>
+    <string name="agvn_nc_midi_title">Mas magandang MIDI na musika</string>
+    <string name="agvn_nc_midi_part">Malaking set ng tunog para sa MIDI</string>
+    <string name="agvn_nc_midi_next">Tapos na. Sa susunod na pagbukas ng game, gagamitin ng MIDI na musika ang bagong tunog.</string>
+    <string name="agvn_nc_midi_remove">Ginagamit ng app ang malaking set ng tunog para sa MIDI. Kapag inalis ito, madaragdagan ng %1$s ang bakanteng espasyo, at sa susunod na pagbukas ng game, babalik ang musika sa tunog na kasama sa app.</string>
+    <string name="agvn_nc_midi_remove_yes">Alisin</string>
 </resources>

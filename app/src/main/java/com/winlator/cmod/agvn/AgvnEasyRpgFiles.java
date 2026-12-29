@@ -55,6 +55,7 @@ final class AgvnEasyRpgFiles {
             if (!runDir.isDirectory() && !runDir.mkdirs()) throw new IOException("cannot create " + runDir);
             String font = AgvnRgssFiles.SOUND_FONT;
             File soundFont = AgvnRgssFiles.copyAsset(context, font, new File(runDir, new File(font).getName()), true);
+            soundFont = AgvnMidiSound.font(context, soundFont);
             File log = playerLog(gameDir), logDir = log.getParentFile();
             if (!logDir.isDirectory() && !logDir.mkdirs()) log = null; // the game runs without its log
             else if (log.isFile() && !log.delete()) Log.w(TAG, "the last EasyRPG log stays");

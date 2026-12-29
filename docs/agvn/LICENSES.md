@@ -178,6 +178,16 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   Attribution 3.0, nguyên văn ở `app/src/main/assets/soundfonts/wt_210k_G_LICENSE.txt`. Winlator đã gói sẵn tệp này.
   CC BY cho phép chuyển thể, miễn ghi công: AGVN chuyển nó sang DLS trên máy (`docs/agvn/nhac-midi.md`), và ghi công ở
   màn giấy phép cùng trong chính tệp DLS (mục `ICOP`).
+- **Bộ nhạc cụ MIDI GeneralUser GS 2.0.3** (S. Christian Collins, https://schristiancollins.com/generaluser; phần tải khi
+  người chơi bấm, **chưa phát hành**): giấy phép riêng của tác giả, `documentation/LICENSE.txt` trong
+  https://github.com/mrbumpy409/GeneralUser-GS. Xem ngày 29/12/2026:
+  - Dùng tự do để làm nhạc, kể cả bán; được đưa vào phần mềm và được sửa. Trang web khác thì dẫn tới trang của tác giả hoặc
+    tự giữ một bản, không trỏ thẳng vào tệp tải của tác giả. App tải từ Releases của kho này nên đúng điều này.
+  - Tác giả nói rõ mình **không chắc chắn 100% nguồn của mọi mẫu âm**. Một phần tự thu, phần còn lại lấy từ các bộ SoundFont
+    cho tải miễn phí trên mạng; theo tác giả thì không có mẫu nào từ SoundFont hay đĩa mẫu bán ra, và từ năm 2000 chưa ai
+    khiếu nại. Ai thấy mẫu có bản quyền thì báo để tác giả thay.
+  - Vì vậy có thể phải gỡ sau này. Gỡ: xóa tệp trên Releases và đưa `AgvnMidiSound.PART` về dung lượng 0; game dùng lại
+    `wt_210k_G.sf2`.
 - **Xét từng món** (quyết định của anh Sơn, 01/12/2026): thư viện hoặc dữ liệu có bản quyền riêng nhưng nhà làm cho
   phát lại miễn phí, ví dụ Live2D Cubism Core và gói RTP của RPG Maker.
   - Trước khi gói vào APK hay cho app tải về, đọc giấy phép của món đó và ghi vào tệp này: tên, phiên bản, nguồn chính

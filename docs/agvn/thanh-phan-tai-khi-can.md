@@ -211,6 +211,27 @@ Chỉ đổi mặc định khi không game nào văng hay đứng mà 2601 khôn
 máy chip đời cũ chạy được cả 10. Khi đó mới đổi `DefaultVersion.FEXCORE`, và đưa gói vào APK. Không đạt thì để nguyên là
 lựa chọn. Hộp "No access to memory location" của RPG Maker VX Ace không tính: lỗi đó có ở mọi bản FEX (#5652).
 
+### Bộ tiếng nhạc MIDI GeneralUser GS 2.0.3
+
+Cho game RPG Maker 2000 tới VX Ace ở "Chạy nhẹ" ([`nhac-midi.md`](./nhac-midi.md)). Mã đã đủ (`AgvnMidiSound`). Công tắc là
+dung lượng trong `AgvnMidiSound.PART`: còn 0 thì app không mời tải. Đọc phần giấy phép trong [`LICENSES.md`](./LICENSES.md)
+trước: tác giả không chắc nguồn của mọi mẫu âm.
+
+1. Tải `GeneralUser-GS.sf2` (32 319 396 byte) ở https://github.com/mrbumpy409/GeneralUser-GS, commit
+   `97049183643d5fc5a9322a69c5b09efb667c6c3a` (bản 2.0.3, 23/02/2026), đổi tên thành `GeneralUser-GS-2.0.3.sf2`.
+   Kiểm: `git hash-object GeneralUser-GS-2.0.3.sf2` phải ra `298b552d2e9d1307e03e5c5c99d2c046aaed9ec3`.
+2. `Get-FileHash GeneralUser-GS-2.0.3.sf2 -Algorithm SHA256`, viết thường rồi điền cùng `32_319_396L` vào `AgvnMidiSound.PART`.
+   Thêm một dòng "GeneralUser GS 2.0.3, S. Christian Collins" vào sáu tệp `assets/agvn/licenses*.html`, cạnh dòng SONiVOX.
+3. Đưa lên trước khi phát hành bản có hai số đó:
+   `gh release upload thanh-phan-1 GeneralUser-GS-2.0.3.sf2 --repo son242537-gif/agvn-player`.
+
+Thử trên POCO:
+
+- [ ] Một game RPG Maker XP và một game 2000/2003 có nhạc MIDI: nút Quay lại → "Nhạc MIDI hay hơn" → "Tải". Mở lại game: nhạc
+      đầy đặn hơn, không rè, không vấp; so độ to với tiếng động trong game. HUD: RAM của game tăng khoảng 30 MB.
+- [ ] Bấm dòng đó lần nữa → "Bỏ đi", mở lại game: nhạc như cũ.
+- [ ] Game VX Ace chỉ có nhạc `.ogg`: menu không có dòng đó.
+
 ## Việc anh Sơn cần làm trước khi bật
 
 **Từ 02/12/2026 có thêm Proton 11**, một thành phần không bao giờ gói trong APK ([`proton-11.md`](./proton-11.md)).
@@ -290,8 +311,7 @@ gh release upload thanh-phan-1 `
 
 ## Thành phần tiếp theo có thể tách
 
-Chưa làm, ghi lại để tính sau: bộ tiếng GeneralUser GS cho nhạc MIDI (32 MB, hiện chưa có trong APK, xem
-[`nhac-midi.md`](./nhac-midi.md)); engine Godot (23 MB) và Ren'Py cho người chỉ chơi game Windows. Hệ tệp gốc của Wine
+Chưa làm, ghi lại để tính sau: engine Godot (23 MB) và Ren'Py cho người chỉ chơi game Windows. Hệ tệp gốc của Wine
 (185 MB) và Proton 9 (70 MB) thì mọi game Windows đều cần.
 
 DXVK 2.7.1 cũng sẽ là một thành phần tải khi cần, nếu đo thấy hơn bản đang dùng. Script làm gói đã có, app chưa mời tải:

@@ -54,4 +54,9 @@
     <string name="agvn_nc_scaling_squares">Kotak\nSetiap piksel gambar asli terlihat jelas. Ringan untuk ponsel.</string>
     <string name="agvn_nc_easyrpg_settings">Pengaturan game (bahasa Inggris)</string>
     <string name="agvn_nc_easyrpg_settings_hint">Agar perubahan tersimpan, pilih &lt;Save Settings&gt; sebelum menutup.</string>
+    <string name="agvn_nc_midi_title">Musik MIDI lebih bagus</string>
+    <string name="agvn_nc_midi_part">Kumpulan suara MIDI besar</string>
+    <string name="agvn_nc_midi_next">Selesai. Mulai saat game dibuka lagi, musik MIDI memakai suara yang baru.</string>
+    <string name="agvn_nc_midi_remove">Aplikasi sedang memakai kumpulan suara MIDI besar. Jika dihapus, ruang %1$s kembali kosong, dan mulai saat game dibuka lagi musik memakai suara bawaan.</string>
+    <string name="agvn_nc_midi_remove_yes">Hapus</string>
 </resources>

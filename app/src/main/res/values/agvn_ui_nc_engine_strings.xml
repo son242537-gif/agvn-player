@@ -54,4 +54,9 @@
     <string name="agvn_nc_scaling_squares">Ô vuông\nThấy rõ từng điểm ảnh của hình gốc. Nhẹ máy.</string>
     <string name="agvn_nc_easyrpg_settings">Cài đặt của game (tiếng Anh)</string>
     <string name="agvn_nc_easyrpg_settings_hint">Muốn giữ thay đổi, hãy chọn &lt;Save Settings&gt; trước khi đóng.</string>
+    <string name="agvn_nc_midi_title">Nhạc MIDI hay hơn</string>
+    <string name="agvn_nc_midi_part">Bộ tiếng nhạc MIDI lớn</string>
+    <string name="agvn_nc_midi_next">Đã xong. Từ lần mở game sau, nhạc MIDI dùng bộ tiếng mới.</string>
+    <string name="agvn_nc_midi_remove">App đang dùng bộ tiếng nhạc MIDI lớn. Bỏ đi thì máy trống thêm %1$s, và từ lần mở game sau nhạc dùng lại bộ tiếng có sẵn.</string>
+    <string name="agvn_nc_midi_remove_yes">Bỏ đi</string>
 </resources>

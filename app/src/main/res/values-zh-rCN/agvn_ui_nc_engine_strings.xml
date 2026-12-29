@@ -54,4 +54,9 @@
     <string name="agvn_nc_scaling_squares">方块\n清楚显示原画面的每个像素，不吃性能。</string>
     <string name="agvn_nc_easyrpg_settings">游戏设置（英文）</string>
     <string name="agvn_nc_easyrpg_settings_hint">想保留改动，请在关闭前选择 &lt;Save Settings&gt;。</string>
+    <string name="agvn_nc_midi_title">更好听的 MIDI 音乐</string>
+    <string name="agvn_nc_midi_part">大型 MIDI 音色库</string>
+    <string name="agvn_nc_midi_next">已完成。下次打开游戏时，MIDI 音乐会使用新的音色。</string>
+    <string name="agvn_nc_midi_remove">应用正在使用大型 MIDI 音色库。移除后可释放 %1$s 空间，下次打开游戏时音乐会恢复使用自带的音色。</string>
+    <string name="agvn_nc_midi_remove_yes">移除</string>
 </resources>

@@ -54,4 +54,9 @@
     <string name="agvn_nc_scaling_squares">สี่เหลี่ยม\nเห็นทุกพิกเซลของภาพต้นฉบับชัดเจน เบาเครื่อง</string>
     <string name="agvn_nc_easyrpg_settings">การตั้งค่าของเกม (ภาษาอังกฤษ)</string>
     <string name="agvn_nc_easyrpg_settings_hint">ถ้าต้องการเก็บการเปลี่ยนแปลง ให้เลือก &lt;Save Settings&gt; ก่อนปิด</string>
+    <string name="agvn_nc_midi_title">เพลง MIDI ที่ไพเราะขึ้น</string>
+    <string name="agvn_nc_midi_part">ชุดเสียงเพลง MIDI ขนาดใหญ่</string>
+    <string name="agvn_nc_midi_next">เสร็จแล้ว ตั้งแต่เปิดเกมครั้งถัดไป เพลง MIDI จะใช้เสียงชุดใหม่</string>
+    <string name="agvn_nc_midi_remove">แอปกำลังใช้ชุดเสียงเพลง MIDI ขนาดใหญ่ หากลบออก เครื่องจะมีพื้นที่ว่างเพิ่ม %1$s และตั้งแต่เปิดเกมครั้งถัดไป เพลงจะกลับไปใช้เสียงที่มีมาในแอป</string>
+    <string name="agvn_nc_midi_remove_yes">ลบออก</string>
 </resources>

@@ -83,6 +83,7 @@ final class AgvnLightMenu {
                 : switchRow("📱", R.string.agvn_nc_upright, (b, on) -> { if (!filling) after(() -> tools.upright.set(on)); });
         hud = switchRow("📊", R.string.agvn_light_hud, (b, on) -> { if (!filling) tools.setHud(on); });
         cool = tools.cool == null ? null : switchRow("❄", R.string.agvn_nc_cool, (b, on) -> { if (!filling) tools.cool.set(on); });
+        if (AgvnMidiSound.offered(tools.host.runner(), tools.game)) row("🎵", R.string.agvn_nc_midi_title, TEXT, () -> after(() -> AgvnMidiSound.choose(a)));
         row("📷", R.string.agvn_nc_shot, TEXT, () -> after(() -> AgvnShot.take(a))).setOnLongClickListener(v -> {
             after(() -> AgvnShot.askWhere(a, null));
             return true;

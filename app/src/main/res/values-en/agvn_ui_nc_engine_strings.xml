@@ -54,4 +54,9 @@
     <string name="agvn_nc_scaling_squares">Squares\nShows every pixel of the original picture. Light on the phone.</string>
     <string name="agvn_nc_easyrpg_settings">Game settings (in English)</string>
     <string name="agvn_nc_easyrpg_settings_hint">To keep your changes, choose &lt;Save Settings&gt; before closing.</string>
+    <string name="agvn_nc_midi_title">Better MIDI music</string>
+    <string name="agvn_nc_midi_part">The large MIDI sound set</string>
+    <string name="agvn_nc_midi_next">Done. From the next time you open a game, MIDI music uses the new sounds.</string>
+    <string name="agvn_nc_midi_remove">The app is using the large MIDI sound set. Removing it frees %1$s, and from the next time you open a game the music uses the built-in sounds again.</string>
+    <string name="agvn_nc_midi_remove_yes">Remove</string>
 </resources>
