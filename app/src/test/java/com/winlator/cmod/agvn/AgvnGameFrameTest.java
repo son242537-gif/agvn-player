@@ -60,6 +60,24 @@ public class AgvnGameFrameTest {
         assertNull(AgvnGameFrame.size(GameExeResolver.Engine.WOLFRPG, new File(tmp.getRoot(), "none")));
     }
 
+    /** WOLF RPG 3 makes a 1728x972 game smaller to fit 1280x720: a 1848x1040 screen would only cost it frames. */
+    @Test
+    public void aWolf3GameFitsItselfAndKeepsThePhonesScreen() throws Exception {
+        File game = tmp.newFolder("Three"), data = new File(game, "Data/BasicData");
+        assertTrue(data.mkdirs());
+        Files.write(new File(game, "GamePro.exe").toPath(), new byte[]{'M', 'Z'});
+        Files.write(new File(game, "GuruguruSMF4.dll").toPath(), new byte[]{'M', 'Z'});
+        File dat = new File(data, "Game.dat");
+        Files.write(dat.toPath(), gameDat('U', 40, 23, 1728, 972));
+        String size = AgvnGameImporter.load(game).gameSize;
+        assertNull(size);
+        assertEquals("the phone's", "1280x720", AgvnGameFrame.screen(WOLF, "1280x720", size));
+        assertEquals("854x480", AgvnGameFrame.screen(WOLF, "854x480", size));
+        assertEquals("still known while it runs, should its window be cut", "1728x972", AgvnWolfSize.read(game));
+        Files.write(dat.toPath(), gameDat(0, 40, 23, 1728, 972)); // one of WOLF RPG 2 is cut
+        assertEquals("1728x972", AgvnGameImporter.load(game).gameSize);
+    }
+
     @Test
     public void itsScreenHoldsIt() {
         assertEquals("1824x1024", AgvnGameFrame.screen(WOLF, "1280x720", "1280x960")); // the words were cut off

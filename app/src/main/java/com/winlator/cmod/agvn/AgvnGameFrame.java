@@ -10,8 +10,9 @@ import java.io.File;
 /**
  * The screen that shows a game's whole frame. A WOLF RPG game of 1280x960 on the 1280x720 screen its phone got lost the
  * bottom of its picture, where its words are (maintainer's report, 11/12/2026). Its size is read as it is added
- * ({@link #size}), as a KiriKiri game's is, and its screen holds it ({@link #screen}). A game that cannot be read, or
- * was in the library before, is judged by its window while it runs ({@link AgvnScreenFit}). Wine cuts a window with a
+ * ({@link #size}), as a KiriKiri game's is, and its screen holds it ({@link #screen}). A WOLF RPG 3 game makes its
+ * picture smaller to fit, and a larger screen would only cost it frames: it, a game that cannot be read, and one that
+ * was in the library before are judged by their window while they run ({@link AgvnScreenFit}). Wine cuts a window with a
  * title bar to {@link #CUT} pixels more than the screen: that game's was 1288x732, a screen of that size cut it again,
  * and the game was then left as it was. So such a window gets a screen for the game's own size, or for a 4:3 picture as
  * wide as the window ({@link #holding}). A frame clearly larger than its screen ({@link #clearly}) gets the screen that
@@ -30,10 +31,10 @@ public final class AgvnGameFrame {
 
     private AgvnGameFrame() {}
 
-    /** The game's own size, "1280x960", from its files; null when they do not tell. Never throws. */
+    /** The size its screen must hold, "1280x960", from its files; null when they tell none or it fits any. */
     static String size(GameExeResolver.Engine engine, File gameDir) {
         if (engine == GameExeResolver.Engine.KIRIKIRI) return AgvnKirikiri.gameSize(gameDir);
-        return engine == GameExeResolver.Engine.WOLFRPG ? AgvnWolfSize.read(gameDir) : null;
+        return engine == GameExeResolver.Engine.WOLFRPG ? AgvnWolfSize.readFixed(gameDir) : null;
     }
 
     /**

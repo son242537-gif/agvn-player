@@ -39,7 +39,7 @@ public final class AgvnGameImporter {
         public final GameExeResolver.Engine engine;
         /** The exe of one game of a folder that holds several, or of an exe picked by hand; null for the folder's game. */
         public final String variant;
-        /** The game's own size ("1280x720") when its files tell ({@link AgvnGameFrame#size}), else null. */
+        /** The size its screen must hold ("1280x720") when its files tell ({@link AgvnGameFrame#size}), else null. */
         public final String gameSize;
         /** What was wrong in the folder's own profile and is not used ("env.A B"), empty when all of it was right. */
         final Collection<String> wrong;

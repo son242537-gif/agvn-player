@@ -20,18 +20,30 @@ import java.nio.file.Files;
  */
 final class AgvnWolfSize {
     private static final String TAG = "AGVN";
-    /** The tenth byte of the mark, not here, tells how the texts are written ('U': UTF-8, 0: Shift-JIS). */
     private static final byte[] MARK = {0, 'W', 0, 0, 'O', 'L', 0, 'F', 'M'};
+    /** The mark's tenth byte when the texts are UTF-8, as WOLF RPG 3 writes them; 0 for Shift-JIS, as before it. */
+    private static final byte UTF8 = 'U';
     private static final int MAX_FILE = 1 << 20, WIDTH = 16, HEIGHT = 17;
 
     private AgvnWolfSize() {}
 
     /** "1280x960" from the game folder's Game.dat, or null. Never throws. */
     static String read(File gameDir) {
+        return read(gameDir, false);
+    }
+
+    /** {@link #read}, but null for a game that makes its picture smaller to fit a smaller screen: WOLF RPG 3's. */
+    static String readFixed(File gameDir) {
+        return read(gameDir, true);
+    }
+
+    private static String read(File gameDir, boolean fixed) {
         File f = AgvnRgssGame.child(AgvnRgssGame.child(AgvnRgssGame.child(gameDir, "Data"), "BasicData"), "Game.dat");
         if (f == null || !f.isFile() || f.length() > MAX_FILE) return null;
         try {
-            String size = parse(Files.readAllBytes(f.toPath()));
+            byte[] data = Files.readAllBytes(f.toPath());
+            String size = parse(data);
+            if (fixed && size != null && data[MARK.length] == UTF8) return null;
             Log.i(TAG, "WOLF RPG game size " + size + " (" + f + ")");
             return size;
         } catch (IOException | RuntimeException e) {

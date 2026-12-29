@@ -25,7 +25,7 @@ public final class AgvnKirikiri {
     private static final String TAG = "AGVN";
     /**
      * The game's own size, "1280x720", read at import or at its first start; "-" when it cannot be read. A WOLF RPG
-     * game's is kept here too, from its import ({@link AgvnGameFrame}).
+     * game's is kept here too, from its import, when its screen must hold it ({@link AgvnGameFrame#size}).
      */
     public static final String EXTRA_GAME_SIZE = "agvnGameSize";
     /** {@link #EXTRA_GAME_SIZE} of a KiriKiri game whose size could not be read. */

@@ -672,6 +672,9 @@ Báo cáo 11/12/2026: game Wolf RPG 2.x 1280×960 trên màn hình 1280×720 m�
   1280×960); bằng hoặc lớn hơn thì giữ nguyên. Hộp xem trước ghi "đủ lớn để thấy trọn khung game". Tệp bị khóa hoặc nằm
   trong gói `.wolf` thì không đọc được: xét theo cửa sổ lúc chơi. Vị trí hai con số đã đối chiếu với bảy tệp thật của Wolf
   3.x; với 2.x mới chỉ theo hai dự án mã mở đọc cùng tệp (WolfTL, wolf-web).
+- **Game Wolf RPG 3.x không đổi màn hình lúc thêm** (byte thứ mười của `Game.dat` là `U`, chữ UTF-8): game tự thu cửa sổ cho
+  vừa, màn hình lớn hơn chỉ làm nó vẽ nhiều điểm ảnh hơn (1728×972 trên 1280×720 thành 1848×1040, gấp 2,1 lần). Màn hình theo
+  sức máy và theo nấc "Đồ họa" như mọi game; hình có bị cắt thật thì xét theo cửa sổ lúc chơi.
 - **Wine cắt cửa sổ có thanh tiêu đề** còn đúng màn hình + 12 điểm ảnh mỗi chiều (`SM_CXMAXTRACK`, `SM_CYMAXTRACK`). Game
   nói trên báo khung 1288×732, chỉ thò ra 12 điểm ảnh mà mất hơn 250 dòng hình. Trước đây app đề nghị màn hình 1288×732,
   lần sau lại 1288×744, rồi kết luận "khung lớn theo màn hình" và thôi. Nay cửa sổ bị cắt như vậy được đề nghị màn hình chứa
@@ -688,7 +691,8 @@ Báo cáo 11/12/2026: game Wolf RPG 2.x 1280×960 trên màn hình 1280×720 m�
 - **Thử máy:** (1) thêm một game Wolf RPG 1280×960 có `Game.dat` để rời, không có `agvn-profile.json`: hộp xem trước ghi
   màn hình lớn hơn, mở game thấy đủ khung và chữ ở đáy, không có thanh hỏi nào. (2) Thẻ cũ của game đó đang ở 1280×720: mở
   game, sau vài giây có thanh "Game bị tràn ra ngoài màn hình … Từ lần mở sau…"; bấm "Mở lại game ngay" thì thấy đủ khung.
-  (3) Làm lại (2) nhưng bấm "Trả lại như cũ": lần mở sau vẫn 1280×720 và không hỏi nữa.
+  (3) Làm lại (2) nhưng bấm "Trả lại như cũ": lần mở sau vẫn 1280×720 và không hỏi nữa. (4) Thêm một game Wolf RPG 3.x
+  1728×972 có `Game.dat` để rời: hộp xem trước ghi màn hình theo sức máy như trước, mở game thấy đủ hình.
 
 ### Khung game lớn theo màn hình
 
