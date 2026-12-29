@@ -53,4 +53,15 @@
     <string name="agvn_nc_fit_heavy">Game này có lẽ nặng so với máy này: có thể giật, hoặc tự tắt vì thiếu RAM. Nên để \"Đồ họa\" ở mức thấp.</string>
     <string name="agvn_nc_fit_no_driver">Có lẽ máy này không chạy được game này: chip đồ họa của máy thiếu tính năng game cần. Bạn vẫn có thể thêm và chơi thử.</string>
     <string name="agvn_nc_fit_no_32bit">Có lẽ máy này không chạy được bản 32-bit này của game. Nếu game có bản 64-bit, hãy dùng bản đó. Bạn vẫn có thể thêm và chơi thử.</string>
+    <string name="agvn_nc_set_simple">Đơn giản</string>
+    <string name="agvn_nc_set_all">Nâng cao</string>
+    <string name="agvn_nc_set_tab_other">Khác</string>
+    <string name="agvn_nc_set_light">Game này đang Chạy nhẹ nên ở đây chỉ có các mục có tác dụng. Khi chuyển sang chạy bằng Windows, các mục còn lại sẽ hiện ra.</string>
+    <string name="agvn_nc_set_differs">Khác khuyến nghị</string>
+    <string name="agvn_nc_set_same">Game đang dùng đúng khuyến nghị của AGVN.</string>
+    <string name="agvn_nc_set_count">Số mục đang khác khuyến nghị của AGVN: %1$d. Do bạn hoặc \"Tự sửa lỗi\" đã đổi.</string>
+    <string name="agvn_nc_set_back">Về khuyến nghị của AGVN</string>
+    <string name="agvn_nc_set_back_ask">Các mục cài đặt sẽ về như lúc mới thêm game, kể cả những mục \"Tự sửa lỗi\" đã đổi. Save, phím ảo, HUD, tên và ảnh bìa vẫn giữ nguyên.</string>
+    <string name="agvn_nc_set_back_yes">Về khuyến nghị</string>
+    <string name="agvn_nc_set_back_done">Đã về khuyến nghị của AGVN.</string>
 </resources>

@@ -53,4 +53,15 @@
     <string name="agvn_nc_fit_heavy">This game is probably heavy for this phone: it may stutter, or close by itself because RAM runs out. Keep \"Graphics\" at a low level.</string>
     <string name="agvn_nc_fit_no_driver">This phone probably can\'t run this game: its graphics chip lacks a feature the game needs. You can still add it and try.</string>
     <string name="agvn_nc_fit_no_32bit">This phone probably can\'t run this 32-bit version of the game. If the game has a 64-bit version, use that one. You can still add it and try.</string>
+    <string name="agvn_nc_set_simple">Simple</string>
+    <string name="agvn_nc_set_all">Advanced</string>
+    <string name="agvn_nc_set_tab_other">Other</string>
+    <string name="agvn_nc_set_light">This game uses Lite Run, so only the settings that affect it are here. The others appear when it runs with Windows.</string>
+    <string name="agvn_nc_set_differs">Not as recommended</string>
+    <string name="agvn_nc_set_same">The game uses the settings AGVN recommends.</string>
+    <string name="agvn_nc_set_count">Settings that differ from what AGVN recommends: %1$d. You or \"Auto Fix\" changed them.</string>
+    <string name="agvn_nc_set_back">Back to AGVN\'s recommendation</string>
+    <string name="agvn_nc_set_back_ask">The settings go back to what they were when the game was added, including those \"Auto Fix\" changed. Saves, on-screen keys, HUD, name and cover stay as they are.</string>
+    <string name="agvn_nc_set_back_yes">Go back</string>
+    <string name="agvn_nc_set_back_done">Back to AGVN\'s recommendation.</string>
 </resources>

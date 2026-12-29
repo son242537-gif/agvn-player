@@ -53,4 +53,15 @@
     <string name="agvn_nc_fit_heavy">เกมนี้น่าจะหนักสำหรับเครื่องนี้: อาจกระตุก หรือปิดเองเพราะ RAM ไม่พอ ควรตั้ง \"กราฟิก\" ไว้ที่ระดับต่ำ</string>
     <string name="agvn_nc_fit_no_driver">เครื่องนี้น่าจะเล่นเกมนี้ไม่ได้: ชิปกราฟิกของเครื่องขาดความสามารถที่เกมต้องใช้ คุณยังเพิ่มเกมแล้วลองเล่นได้</string>
     <string name="agvn_nc_fit_no_32bit">เครื่องนี้น่าจะเล่นเกมรุ่น 32 บิตนี้ไม่ได้ ถ้าเกมมีรุ่น 64 บิต ให้ใช้รุ่นนั้น คุณยังเพิ่มเกมแล้วลองเล่นได้</string>
+    <string name="agvn_nc_set_simple">แบบง่าย</string>
+    <string name="agvn_nc_set_all">ขั้นสูง</string>
+    <string name="agvn_nc_set_tab_other">อื่นๆ</string>
+    <string name="agvn_nc_set_light">เกมนี้ใช้โหมดเบา ที่นี่จึงมีเฉพาะรายการที่มีผลกับเกม รายการอื่นจะแสดงเมื่อรันด้วย Windows</string>
+    <string name="agvn_nc_set_differs">ต่างจากค่าที่แนะนำ</string>
+    <string name="agvn_nc_set_same">เกมใช้ค่าตามที่ AGVN แนะนำ</string>
+    <string name="agvn_nc_set_count">รายการที่ต่างจากค่าที่ AGVN แนะนำ: %1$d คุณหรือ \"แก้ปัญหาอัตโนมัติ\" เป็นผู้เปลี่ยน</string>
+    <string name="agvn_nc_set_back">กลับไปใช้ค่าที่ AGVN แนะนำ</string>
+    <string name="agvn_nc_set_back_ask">การตั้งค่าจะกลับไปเหมือนตอนเพิ่มเกม รวมถึงรายการที่ \"แก้ปัญหาอัตโนมัติ\" เปลี่ยน ส่วนเซฟ ปุ่มบนจอ HUD ชื่อ และรูปปกยังคงเดิม</string>
+    <string name="agvn_nc_set_back_yes">กลับไปใช้ค่าที่แนะนำ</string>
+    <string name="agvn_nc_set_back_done">กลับไปใช้ค่าที่ AGVN แนะนำแล้ว</string>
 </resources>

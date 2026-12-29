@@ -664,7 +664,9 @@ có `create_local_cached_stream Failed to open … C:\windows\fonts\tahoma.ttf` 
   - Không trả lại: hai công tắc sao lưu save. Trả về "tắt" thì mất bản sao lưu người chơi mới bật.
   - "Về cấu hình gốc của AGVN" cũng đưa các mục này về như lúc thêm game. Phím ảo, HUD, ảnh bìa và save giữ nguyên.
   - Thêm mục mới vào màn Cấu hình thì thêm vào cuối `AgvnGoodConfig.KEYS`, vào `AgvnGoodConfig.asRun` (giá trị của môi
-    trường) và vào `AgvnReimport.PLAYER`: `AgvnSettingsKeptTest` đọc mã của màn đó và báo hỏng khi thiếu.
+    trường) và vào `AgvnReimport.PLAYER`: `AgvnSettingsKeptTest` đọc mã của màn đó và báo hỏng khi thiếu. Mục đó cũng phải
+    có trong `AgvnSettingLevels.TABS` (thẻ nào, mức "Đơn giản" hay "Nâng cao") và trong `settingValues` của
+    `AgvnSettingChanges.kt` (dấu "Khác khuyến nghị"): `AgvnSettingLevelsTest` báo hỏng khi thiếu.
 - **Cách sửa đã thử** từ lần chạy tốt gần nhất.
 - **Cách sửa làm game hỏng** (`AgvnFailedFix`, từ 29/12/2026): lần trước game không tự tắt sớm, đặt cách đó xong thì game
   văng hoặc tự tắt trong chưa tới một phút. Thanh và hộp hỏi (game chậm, đứng hình, màn hình đen, văng…) không mời lại

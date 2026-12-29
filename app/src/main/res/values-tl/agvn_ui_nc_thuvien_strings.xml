@@ -53,4 +53,15 @@
     <string name="agvn_nc_fit_heavy">Malamang na mabigat ang game na ito para sa phone na ito: puwedeng mag-lag, o kusang magsara dahil kulang ang RAM. Panatilihing mababa ang \"Graphics\".</string>
     <string name="agvn_nc_fit_no_driver">Malamang na hindi tatakbo ang game na ito sa phone na ito: kulang ang graphics chip nito ng feature na kailangan ng game. Puwede mo pa rin itong idagdag at subukan.</string>
     <string name="agvn_nc_fit_no_32bit">Malamang na hindi tatakbo sa phone na ito ang 32-bit na bersyong ito ng game. Kung may 64-bit na bersyon ang game, iyon ang gamitin. Puwede mo pa rin itong idagdag at subukan.</string>
+    <string name="agvn_nc_set_simple">Simple</string>
+    <string name="agvn_nc_set_all">Advanced</string>
+    <string name="agvn_nc_set_tab_other">Iba pa</string>
+    <string name="agvn_nc_set_light">Naka-Magaang Takbo ang game na ito, kaya ang mga setting lang na may epekto ang narito. Lalabas ang iba kapag pinatakbo ito sa Windows.</string>
+    <string name="agvn_nc_set_differs">Iba sa rekomendado</string>
+    <string name="agvn_nc_set_same">Ginagamit ng game ang mga setting na inirerekomenda ng AGVN.</string>
+    <string name="agvn_nc_set_count">Mga setting na iba sa inirerekomenda ng AGVN: %1$d. Ikaw o ang \"Kusang Ayos\" ang nagbago.</string>
+    <string name="agvn_nc_set_back">Ibalik sa rekomendasyon ng AGVN</string>
+    <string name="agvn_nc_set_back_ask">Babalik ang mga setting sa dati noong idinagdag ang game, pati ang binago ng \"Kusang Ayos\". Mananatili ang mga save, on-screen keys, HUD, pangalan at cover.</string>
+    <string name="agvn_nc_set_back_yes">Ibalik</string>
+    <string name="agvn_nc_set_back_done">Naibalik na sa rekomendasyon ng AGVN.</string>
 </resources>

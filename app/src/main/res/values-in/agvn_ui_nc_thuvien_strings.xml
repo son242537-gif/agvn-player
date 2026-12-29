@@ -53,4 +53,15 @@
     <string name="agvn_nc_fit_heavy">Game ini mungkin berat untuk ponsel ini: bisa tersendat, atau tertutup sendiri karena kehabisan RAM. Sebaiknya pakai \"Grafis\" tingkat rendah.</string>
     <string name="agvn_nc_fit_no_driver">Ponsel ini mungkin tidak bisa menjalankan game ini: chip grafisnya tidak punya kemampuan yang dibutuhkan game. Anda tetap bisa menambahkan dan mencobanya.</string>
     <string name="agvn_nc_fit_no_32bit">Ponsel ini mungkin tidak bisa menjalankan versi 32-bit game ini. Jika game punya versi 64-bit, pakai versi itu. Anda tetap bisa menambahkan dan mencobanya.</string>
+    <string name="agvn_nc_set_simple">Sederhana</string>
+    <string name="agvn_nc_set_all">Lanjutan</string>
+    <string name="agvn_nc_set_tab_other">Lainnya</string>
+    <string name="agvn_nc_set_light">Game ini memakai Mode Ringan, jadi hanya pengaturan yang berpengaruh yang ada di sini. Sisanya muncul saat game dijalankan dengan Windows.</string>
+    <string name="agvn_nc_set_differs">Berbeda dari rekomendasi</string>
+    <string name="agvn_nc_set_same">Game memakai pengaturan yang disarankan AGVN.</string>
+    <string name="agvn_nc_set_count">Pengaturan yang berbeda dari rekomendasi AGVN: %1$d. Diubah oleh Anda atau \"Perbaikan Otomatis\".</string>
+    <string name="agvn_nc_set_back">Kembali ke rekomendasi AGVN</string>
+    <string name="agvn_nc_set_back_ask">Pengaturan kembali seperti saat game baru ditambahkan, termasuk yang diubah \"Perbaikan Otomatis\". Save, tombol layar, HUD, nama, dan sampul tetap.</string>
+    <string name="agvn_nc_set_back_yes">Kembalikan</string>
+    <string name="agvn_nc_set_back_done">Sudah kembali ke rekomendasi AGVN.</string>
 </resources>

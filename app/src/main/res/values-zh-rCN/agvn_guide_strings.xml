@@ -99,7 +99,7 @@
     <string-array name="agvn_guide_expert_steps">
         <item>应用自带玩游戏所需的一切。少数游戏还需要额外的组件，应用会先询问你再下载。</item>
         <item>如果你熟悉 Wine/驱动：进入设置，打开“高级（进阶用户）”，即可下载更多 Wine、Proton、DXVK、图形驱动，并管理运行环境。</item>
-        <item>想详细调整某个游戏：点游戏上的 ⋮，然后选择“配置”。</item>
+        <item>想详细调整某个游戏：点游戏上的 ⋮，然后选择“配置”。点那里的“高级”可看到所有设置；改错了就点“恢复 AGVN 推荐设置”。</item>
     </string-array>
 
     <!-- First setup screen -->

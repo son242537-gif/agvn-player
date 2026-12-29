@@ -99,7 +99,7 @@
     <string-array name="agvn_guide_expert_steps">
         <item>Nasa app na ang lahat ng kailangan para maglaro. May ilang game na nangangailangan ng dagdag na bahagi: magtatanong muna ang app bago ito i-download.</item>
         <item>Kung may alam ka sa Wine/driver: pumunta sa Settings, buksan ang \"Advanced (para sa may alam)\" para mag-download ng iba pang Wine, Proton, DXVK, graphics driver at pamahalaan ang mga environment.</item>
-        <item>Para i-adjust nang detalyado ang isang game: pindutin ang ⋮ sa game at piliin ang \"Config\".</item>
+        <item>Para i-adjust nang detalyado ang isang game: pindutin ang ⋮ sa game at piliin ang \"Config\". Pindutin doon ang \"Advanced\" para makita ang lahat ng setting; kung may mali kang nabago, pindutin ang \"Ibalik sa rekomendasyon ng AGVN\".</item>
     </string-array>
 
     <!-- Unang setup screen -->

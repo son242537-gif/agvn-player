@@ -99,7 +99,7 @@
     <string-array name="agvn_guide_expert_steps">
         <item>Aplikasi sudah berisi semua yang dibutuhkan untuk main. Beberapa game perlu bagian tambahan, aplikasi akan bertanya dulu sebelum mengunduhnya.</item>
         <item>Jika Anda paham Wine/driver: buka Pengaturan, buka \"Lanjutan (untuk yang paham)\" untuk mengunduh Wine, Proton, DXVK, driver grafis lain dan mengelola lingkungan.</item>
-        <item>Ingin mengatur detail satu game: ketuk ⋮ pada game lalu pilih \"Konfigurasi\".</item>
+        <item>Ingin mengatur detail satu game: ketuk ⋮ pada game lalu pilih \"Konfigurasi\". Ketuk \"Lanjutan\" di sana untuk melihat semua pengaturan; jika salah mengubah, ketuk \"Kembali ke rekomendasi AGVN\".</item>
     </string-array>
 
     <!-- Layar pemasangan pertama -->

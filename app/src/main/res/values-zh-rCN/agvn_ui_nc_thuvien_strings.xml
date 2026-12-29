@@ -53,4 +53,15 @@
     <string name="agvn_nc_fit_heavy">这个游戏对这台手机来说大概比较吃力：可能卡顿，或因内存不足自动关闭。建议把“画质”设为低档。</string>
     <string name="agvn_nc_fit_no_driver">这台手机大概无法运行这个游戏：手机的图形芯片缺少游戏需要的功能。你仍然可以添加并试玩。</string>
     <string name="agvn_nc_fit_no_32bit">这台手机大概无法运行这个 32 位版本的游戏。如果游戏有 64 位版本，请用 64 位版本。你仍然可以添加并试玩。</string>
+    <string name="agvn_nc_set_simple">简单</string>
+    <string name="agvn_nc_set_all">高级</string>
+    <string name="agvn_nc_set_tab_other">其他</string>
+    <string name="agvn_nc_set_light">此游戏正在轻量运行，所以这里只有对它有效的设置。改用 Windows 运行后，会显示其余设置。</string>
+    <string name="agvn_nc_set_differs">与推荐不同</string>
+    <string name="agvn_nc_set_same">游戏正在使用 AGVN 推荐的设置。</string>
+    <string name="agvn_nc_set_count">与 AGVN 推荐不同的设置：%1$d 项。由你或“自动修复”更改。</string>
+    <string name="agvn_nc_set_back">恢复 AGVN 推荐设置</string>
+    <string name="agvn_nc_set_back_ask">设置会回到刚添加游戏时的状态，包括“自动修复”更改过的项目。存档、虚拟按键、HUD、名称和封面保持不变。</string>
+    <string name="agvn_nc_set_back_yes">恢复</string>
+    <string name="agvn_nc_set_back_done">已恢复 AGVN 推荐设置。</string>
 </resources>
