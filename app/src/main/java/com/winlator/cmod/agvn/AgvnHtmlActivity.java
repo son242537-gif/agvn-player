@@ -334,6 +334,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
             if (!frameJs.isEmpty()) view.evaluateJavascript(frameJs, null); // a page without html-compat.js: its frame cap
             view.evaluateJavascript(AgvnHtmlKeys.TRACK, null); // where the mouse buttons go
             choices.loaded();
+            AgvnHtmlPaper.look(view); // black words on no background
             if (tools != null && tools.cool != null && tools.cool.on()) tools.cool.loaded();
         }
 
