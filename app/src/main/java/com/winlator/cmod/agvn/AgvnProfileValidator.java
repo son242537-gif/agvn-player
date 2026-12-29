@@ -102,7 +102,7 @@ public final class AgvnProfileValidator {
 
     /** The exe to start, for a profile that passed {@link #check}. */
     private static String resolveExe(AgvnProfile p, File gameDir) throws AgvnProfileException {
-        GameExeResolver.Engine engine = GameExeResolver.detectEngine(gameDir);
+        GameExeResolver.Engine engine = AgvnNovelEngine.of(gameDir);
         String suggested = GameExeResolver.resolveExe(gameDir, engine);
         String exe = exeOf(p);
         if (exe.isEmpty()) {

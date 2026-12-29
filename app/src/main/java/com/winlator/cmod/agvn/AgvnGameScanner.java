@@ -68,7 +68,7 @@ public final class AgvnGameScanner {
 
     public static boolean isGameDir(File dir) {
         if (new File(dir, AgvnProfile.FILE_NAME).isFile()) return true;
-        GameExeResolver.Engine engine = GameExeResolver.detectEngine(dir);
+        GameExeResolver.Engine engine = AgvnNovelEngine.of(dir);
         // copies made for phones often have no .exe; "Chạy nhẹ" runs them anyway
         if (GameExeResolver.resolveExe(dir, engine) == null) return AgvnLightGame.canRun(dir, engine);
         // unknown engine: a lone installer in Download is not a game; real games ship DLLs next to the exe

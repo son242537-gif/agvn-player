@@ -2523,6 +2523,26 @@ cách nhận engine lúc thêm game.
      còn engine KIRIKIRI. `moi-truong.txt` không còn `LC_ALL=ja_JP.UTF-8`.
   2. Hồi quy: một game KiriKiri thật vẫn ghi engine KIRIKIRI, vẫn chạy tiếng Nhật, vẫn vừa khung hình.
 
+## Game truyện Nhật của tám engine nữa: nhận ra và đặt sẵn tiếng Nhật (29/12/2026)
+
+- **Trước đó:** BGI (Ethornell), CatSystem2, YU-RIS, Majiro, Artemis, RealLive, AliceSoft và LiveMaker đều là "không rõ
+  loại". Chữ ra rác tới khi người chơi tự đặt tiếng Nhật, phím là của game PC, thư mục không có `.dll` thì "Thêm game"
+  không liệt kê.
+- **Nay (`AgvnNovelEngine`):** nhận bằng mấy byte đầu của tệp dữ liệu, không bằng tên tệp, vì `.arc`, `.int`, `.dat` thì
+  game nào cũng có thể có. Riêng RealLive cần đủ `Gameexe.ini` và `Seen.txt`; AliceSoft có thể chỉ cần `System40.ini`
+  hay `AliceStart.ini`. Game nhận ra thì có bộ phím đọc truyện, tiếng Nhật, và "Save của game" lấy thư mục `savedata`,
+  `save` hay `UserData` trong thư mục game khi có.
+- **Ngôn ngữ của exe (`AgvnExeLanguage`):** đọc trong menu, hộp thoại, bảng chữ và phần phiên bản của exe. Exe tiếng Trung
+  hay tiếng Hàn thì tám engine trên không bị đặt tiếng Nhật. Game "không rõ loại" mà exe chỉ có tiếng Nhật (và tiếng
+  Anh) thì được đặt tiếng Nhật. Engine đã biết khác (RPG Maker, Unity...) không theo mục này.
+- **Chỉ cho game mới thêm:** `GameExeResolver.detectEngine`, thứ được hỏi lại lúc mở game, vẫn trả "không rõ". Game đã có
+  trong thư viện giữ nguyên; muốn đổi thì bấm "Cập nhật". Đặt nhầm thì đường về là "Ngôn ngữ" trong cài đặt của game,
+  hoặc `"locale": ""` trong hồ sơ.
+- **Bộ công cụ PC** nhận giống app (`agvn_profile_lib.py`, `_novel_engine`), trừ ngôn ngữ của exe.
+- **Test:** `AgvnNovelEngineTest`, `test_toolkit.py`. Chưa có game thật nào của tám engine được thử.
+- **Thử máy:** mỗi engine một game thật: "Thêm game" → "Chi tiết" ghi tiếng Nhật và phím đọc truyện → chữ trong game
+  đúng, lưu rồi mở lại còn save, "Save của game" thấy save.
+
 ## Game Electron đứng hình: chạy trang của game bằng "Chạy nhẹ" (bản 0.1.69)
 
 Cùng báo cáo ngày 26/10/2026. Qua Windows, Chromium của Electron đứng ở trang đầu trên máy mạnh nhất đã thử, và chưa

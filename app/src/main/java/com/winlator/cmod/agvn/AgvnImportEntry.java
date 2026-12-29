@@ -136,7 +136,7 @@ public final class AgvnImportEntry {
                                                String picked) {
         AgvnProfile p = AgvnGameImporter.profileFor(dir, catalog, new HashMap<>()); // what is wrong in it: the preview says
         boolean hasProfile = p != null;
-        GameExeResolver.Engine engine = GameExeResolver.detectEngine(dir);
+        GameExeResolver.Engine engine = AgvnNovelEngine.of(dir);
         if (picked != null) engine = AgvnFileGame.engine(picked, engine);
         String title = hasProfile ? p.name.trim() : AgvnGameTitle.pretty(AgvnGameTitle.folderName(dir));
         String exe = hasProfile && p.exe != null && !p.exe.trim().isEmpty() ? p.exe.trim() : null;
@@ -206,6 +206,14 @@ public final class AgvnImportEntry {
             case WOLFRPG: return "Wolf RPG";
             case SRPG_STUDIO: return "SRPG Studio";
             case MAGINE: return "Magine";
+            case BGI: return "BGI";
+            case CATSYSTEM2: return "CatSystem2";
+            case YURIS: return "YU-RIS";
+            case MAJIRO: return "Majiro";
+            case ARTEMIS: return "Artemis";
+            case REALLIVE: return "RealLive";
+            case ALICESOFT: return "AliceSoft";
+            case LIVEMAKER: return "LiveMaker";
             default: return ctx.getString(R.string.agvn_add_engine_unknown);
         }
     }

@@ -6,6 +6,8 @@ import java.util.regex.Pattern;
 /**
  * Wine locale (LC_ALL) for an imported game. Japanese engines (KiriKiri, Siglus, NScripter, Wolf RPG) and games whose
  * folder or exe name has kana read Shift-JIS text and file names: without ja_JP they show garbled text or crash.
+ * So are the visual novel engines of {@link AgvnNovelEngine}, unless their exe is in another language, and an exe of no
+ * known engine that is in Japanese itself ({@link AgvnExeLanguage}).
  * Unicode text (Vietnamese fan translations) still renders under ja_JP. A profile "locale" always wins; "" = default.
  */
 public final class AgvnLocale {
@@ -19,14 +21,22 @@ public final class AgvnLocale {
         return locale == null || locale.isEmpty() || VALID.matcher(locale).matches();
     }
 
-    /** LC_ALL to store on the shortcut, or null to keep the container's. */
+    /** As below, for an exe whose language is not known. */
     public static String forGame(AgvnProfile profile, GameExeResolver.Engine engine, String folderName, String exe) {
+        return forGame(profile, engine, folderName, exe, "");
+    }
+
+    /** LC_ALL to store on the shortcut, or null to keep the container's; {@code language}: {@link AgvnExeLanguage#of} the exe. */
+    static String forGame(AgvnProfile profile, GameExeResolver.Engine engine, String folderName, String exe, String language) {
         if (profile != null && profile.locale != null) {
             String l = profile.locale.trim();
             if (l.isEmpty()) return null;
             return l.contains(".") ? l : l + ".UTF-8";
         }
         if (isJapaneseEngine(engine) || hasKana(folderName) || hasKana(exe)) return JAPANESE;
+        // translated into Chinese or Korean by its exe: it reads that country's letters
+        if (AgvnNovelEngine.is(engine)) return language.isEmpty() || language.equals(AgvnExeLanguage.JAPANESE) ? JAPANESE : null;
+        if (engine == GameExeResolver.Engine.UNKNOWN && language.equals(AgvnExeLanguage.JAPANESE)) return JAPANESE;
         return null;
     }
 

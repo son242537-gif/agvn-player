@@ -38,7 +38,7 @@ final class AgvnExeChoice {
      */
     static boolean oneGame(File dir, boolean hasProfile) {
         return hasProfile || !AgvnNoMedia.shared(dir)
-                && GameExeResolver.gameExes(dir, GameExeResolver.detectEngine(dir)).size() <= 1;
+                && GameExeResolver.gameExes(dir, AgvnNovelEngine.of(dir)).size() <= 1;
     }
 
     /**

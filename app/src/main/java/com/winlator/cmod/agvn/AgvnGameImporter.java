@@ -150,7 +150,7 @@ public final class AgvnGameImporter {
         String asked = variant != null ? variant : profile.chosen;
         try {
             String exe = AgvnProfileValidator.validate(profile, gameDir);
-            GameExeResolver.Engine engine = AgvnFileGame.engine(exe, GameExeResolver.detectEngine(gameDir));
+            GameExeResolver.Engine engine = AgvnFileGame.engine(exe, AgvnNovelEngine.of(gameDir));
             if (AgvnFileGame.is(exe) && AgvnFileGame.light(gameDir, new File(gameDir, exe)) == null)
                 throw new AgvnProfileException("\"Chạy nhẹ\" không mở được: " + exe, R.string.agvn_nc_add_file_unread, exe);
             profile.beside = asked != null && AgvnExeChoice.beside(gameDir, engine, asked);
@@ -328,7 +328,9 @@ public final class AgvnGameImporter {
         boolean unreal = c.engine == GameExeResolver.Engine.UNREAL;
         shortcut.putExtra(EXTRA_TEXTURE_POOL, String.valueOf(unreal ? eff.texturePool : 0));
         shortcut.putExtra(EXTRA_ENGINE, c.engine.name());
-        shortcut.putExtra("lc_all", AgvnLocale.forGame(p, c.engine, c.gameDir.getName(), c.exe));
+        String language = AgvnExeLanguage.of(new File(c.gameDir, c.exe));
+        shortcut.putExtra(AgvnExeLanguage.EXTRA, language.isEmpty() ? null : language);
+        shortcut.putExtra("lc_all", AgvnLocale.forGame(p, c.engine, c.gameDir.getName(), c.exe, language));
         shortcut.putExtra(AgvnProfileLocale.EXTRA, AgvnProfileLocale.record(p.locale)); // followed when edited later
         String now = shortcut.getExtra(AgvnHtmlGame.EXTRA_RUNNER);
         File exe = new File(c.gameDir, c.exe);
