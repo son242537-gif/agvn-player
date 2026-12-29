@@ -51,6 +51,19 @@ public class AgvnStartupProgressTest {
     }
 
     @Test
+    public void aGameThatWaitsWithItsPictureThereIsUp() throws java.io.IOException {
+        assertTrue("Wine used 0.1 s of a core in 2 s", AgvnStartupProgress.rests(10, 2_000, 100));
+        assertFalse("half a core: it loads", AgvnStartupProgress.rests(100, 2_000, 100));
+        assertFalse("a process ended meanwhile: not known", AgvnStartupProgress.rests(-50, 2_000, 100));
+        String source = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
+                "src/main/java/com/winlator/cmod/agvn/AgvnStartupProgress.java")), java.nio.charset.StandardCharsets.UTF_8);
+        assertTrue("only with a picture of its own", source.contains("AgvnOwnWindow.seen() && !AgvnGamePause.isPaused()")
+                && source.contains("&& !AgvnBlackScreen.blank();"));
+        assertTrue("Wine's desktop tells the safe start alone that Wine came up", source.contains(
+                "wineTicks = drawing(drew + desktop, shown - presented)") && source.contains("if (!wineUp && (up || wineTicks >= 2))"));
+    }
+
+    @Test
     public void clockReadsMinutesAndSeconds() {
         assertEquals("4:12", AgvnStartupProgress.clock(252_400));
         assertEquals("0:09", AgvnStartupProgress.clock(9_999));

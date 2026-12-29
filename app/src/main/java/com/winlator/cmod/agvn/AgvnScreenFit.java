@@ -83,7 +83,7 @@ public final class AgvnScreenFit {
         try {
             float[] rect = mainWindow();
             if (on) show(rect);
-            else if (!asked && AgvnSessionTrack.started()) settle(rect);
+            else if (!asked) settle(rect); // of the game's own window: null, and nothing done, before it is there
             else if (rect != null && AgvnFitMath.otherWindow(refused, rect[2], rect[3])) asked = false; // another window
 
         } catch (RuntimeException e) {

@@ -128,7 +128,7 @@ public final class AgvnSessionLog {
      */
     public static String closedText() {
         if (AgvnSilentStart.again()) return "Wine bị treo lúc mở: app tự tắt để mở lại game (xem su-kien.txt)";
-        return AgvnSessionTrack.endText(AgvnSessionTrack.playerQuit(), AgvnSessionTrack.showedFrames(),
+        return AgvnSessionTrack.endText(AgvnSessionTrack.playerQuit(), AgvnOwnWindow.seen(),
                 AgvnSessionTrack.frozenSecondsAtEnd(), AgvnSessionTrack.seconds(System.currentTimeMillis()));
     }
 

@@ -14,7 +14,7 @@ final class AgvnEvidence {
     /** ApplicationExitInfo's REASON_SIGNALED, REASON_LOW_MEMORY and REASON_EXCESSIVE_RESOURCE_USAGE; its importance. */
     static final int REASON_SIGNALED = 2, REASON_LOW_MEMORY = 3, REASON_TOO_MUCH = 9, IMPORTANCE_FOREGROUND = 100;
     /** A player who quits a game that showed nothing for this long, besides maybe an error box, saw it fail. */
-    static final long QUIT_AFTER_S = 10;
+    static final long QUIT_AFTER_S = 15; // by then frozenCpu mostly tells one that is slow to show anything
     /** A session that ran this long without a crash ran well, however it ended, unless it froze. */
     static final long GOOD_AFTER_S = 60;
     /**
@@ -37,6 +37,8 @@ final class AgvnEvidence {
     /** "" for a Windows game; renpy, rgss or html for a "Chạy nhẹ" game (AgvnLightDoctor). */
     String runner = "";
     boolean crashed, endedByGame, playerQuit, started, bigWindowSeen, changed, smallScreen;
+    /** The game showed something of its own, however small ({@link AgvnOwnWindow#seen}). */
+    boolean windowSeen;
     /** A Godot game started with the renderer a fix picked (AgvnFixEdits.godotSwitched). */
     boolean godotSwitched;
     /** The app stopped the game's processes during the session: the player left the app, or ⏸ (AgvnGamePause). */
@@ -84,11 +86,17 @@ final class AgvnEvidence {
     /** The busiest thread's share of a core while the game showed nothing at its end ({@link AgvnFrozenRest}); -1. */
     double frozenCpu = -1;
 
-    /** The game never drew its window and then closed, or the player gave up on it. */
+    /**
+     * The game never showed itself and then closed, or the player gave up on it. Not an old game that draws only when it
+     * has something new: its large window was there and it left with exit code 0, as from its own menu, or a window of
+     * its own (no message box) was there for a minute. Nor one the player left while it showed such a window, or while a
+     * thread of it was at work: it was loading.
+     */
     boolean noStart() {
         if (crashed || started || killedReason >= 0) return false;
-        if (endedByGame) return true;
-        return playerQuit && !bigWindowSeen && seconds >= QUIT_AFTER_S;
+        boolean window = bigWindowSeen || windowSeen && !AgvnBlackScreenRules.boxShown(lines);
+        if (endedByGame) return !(bigWindowSeen && exitClean || window && seconds >= GOOD_AFTER_S);
+        return playerQuit && !window && seconds >= QUIT_AFTER_S && frozenCpu < AgvnFrozenRest.REST;
     }
 
     /** The game failed within a minute: it crashed or closed by itself, or never showed its window. */
@@ -117,7 +125,9 @@ final class AgvnEvidence {
             case "script-error": return scriptError;
             case "page-crash": return pageCrash;
             case "frozen": return frozen;
-            case "froze": return (frozeAtEnd() || loadingOnly()) && !stillLoading();
+            case "froze": // not one that ended by itself, or waits at a message box, before it showed anything
+                return (frozeAtEnd() || loadingOnly()) && !stillLoading()
+                        && !(noStart() && (endedByGame || AgvnBlackScreenRules.boxShown(lines)));
             case "loading": return stillLoading() && playerQuit; // it only needed more time
             case "at-rest": return frozenCpu >= 0 && frozenCpu < AgvnFrozenRest.REST && !leftAlone(); // its threads wait
             case "chromium": return chromium;
@@ -200,10 +210,11 @@ final class AgvnEvidence {
      * Nobody asked anything of the game since its last frame: the player pressed nothing and quit, or it left by itself
      * with exit code 0. One that draws only when it has something new (an old Win32 program, a card game) is then as
      * still, its threads as much at rest, as one that hangs. A sample on a POCO, open for 14 s and closed with "Thoát
-     * game", was told that its threads wait for each other for ever, with fixes that make it slower (29/12/2026).
+     * game", was told that its threads wait for each other for ever, with fixes that make it slower (29/12/2026). Not
+     * one that never showed anything: it has no picture to wait with.
      */
     boolean leftAlone() {
-        return !frozeAtEnd() && (exitClean || playerQuit && frozenPresses == 0);
+        return (started || bigWindowSeen) && !frozeAtEnd() && (exitClean || playerQuit && frozenPresses == 0);
     }
 
     /**
@@ -229,10 +240,11 @@ final class AgvnEvidence {
     /**
      * The game drew its window and ran without a crash, a freeze, its GPU running out of tiler memory again and
      * again, showing only its loading screen or closing as it came up: its settings work and are kept
-     * (AgvnGoodConfig).
+     * (AgvnGoodConfig). A game that seldom draws has drawn it in a minute, if not {@link #started}.
      */
     boolean good() {
-        return started && !crashed && killedReason < 0 && !frozeAtEnd() && !loadingOnly() && !closedOnStart()
-                && !movieEnd() && tilerOoms < TILER_OOM_MANY && (playerQuit || seconds >= GOOD_AFTER_S);
+        return (started || bigWindowSeen && seconds >= GOOD_AFTER_S) && !crashed && killedReason < 0 && !frozeAtEnd()
+                && !loadingOnly() && !closedOnStart() && !movieEnd() && tilerOoms < TILER_OOM_MANY
+                && (playerQuit || seconds >= GOOD_AFTER_S);
     }
 }

@@ -626,16 +626,13 @@ public class XServerDisplayActivity extends AppCompatActivity {
         xServer.windowManager.addOnWindowModificationListener(new WindowManager.OnWindowModificationListener() {
             @Override
             public void onUpdateWindowContent(Window window) {
-                if (agvnStartup != null && window.isApplicationWindow()) agvnStartup.onWindowUpdate(); // AGVN: the game draws
-                com.winlator.cmod.agvn.AgvnSessionTrack.onWindowUpdate(window.getWidth(), window.getHeight(), // AGVN: its own window?
-                        xServer.screenInfo.width, xServer.screenInfo.height, window.isApplicationWindow());
+                com.winlator.cmod.agvn.AgvnOwnWindow.drew(window, xServer, agvnStartup); // AGVN: the game draws, or Wine's desktop
                 if (!winStarted[0] && window.isApplicationWindow()) {
                     if (!simulateTouchScreen) {
                         xServerView.setCursorVisible(true);
                     }
                     preloaderDialog.closeOnUiThread();
                     winStarted[0] = true;
-                    com.winlator.cmod.agvn.AgvnLaunchSteps.window(); // AGVN
                 }
 
                 if (frameRatingWindowId == window.id) {

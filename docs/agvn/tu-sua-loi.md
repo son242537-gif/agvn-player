@@ -639,9 +639,18 @@ trường. App ghi chúng ra một tệp phụ rồi mới thay tệp cũ, và �
 (`AgvnLibraryFile`). Tệp vẫn bị rỗng hay cụt thì app đọc bản sao, nên game không biến mất khỏi thư viện. Môi trường hỏng
 mà chưa có bản sao thì app bỏ qua, các môi trường khác vẫn đọc bình thường.
 
-"Game đã hiện hình" nghĩa là app thấy cửa sổ game (từ 1/4 màn hình trở lên) được vẽ 20 lần. Hộp lỗi nhỏ của game
-không tính. Game tắt khi chưa hiện hình nghĩa là game không mở được, kể cả khi người chơi bấm thoát sau 10 giây mà
-chỉ thấy một hộp lỗi.
+"Game đã hiện hình" nghĩa là app thấy game vẽ 20 lần vào cửa sổ của chính nó (từ 1/4 màn hình trở lên), hay đưa ra 20
+khung hình Vulkan, OpenGL. Hộp lỗi nhỏ của game không tính; cửa sổ nhỏ vẽ từ 100 lần trở lên thì là game. Game tắt khi
+chưa hiện hình nghĩa là game không mở được, kể cả khi người chơi bấm thoát sau 15 giây mà chỉ thấy một hộp lỗi. Không
+hỏi như vậy khi:
+- game cũ ít vẽ: cửa sổ lớn của nó đã hiện và nó tự thoát với mã 0, hoặc cửa sổ của nó đã mở được một phút;
+- người chơi thoát lúc một luồng của game còn làm việc (`AgvnFrozenRest`): game đang tải.
+
+Màn nền của Wine không phải cửa sổ game (`AgvnOwnWindow`, từ 29/12/2026). Nó lớn bằng cả màn hình và vẽ 15–31 lần lúc
+Wine mở, nên trước đó game nào cũng bị coi là đã hiện hình sau một giây, và một chương trình tự tắt sau 4 giây mà không
+mở cửa sổ nào thì app không hỏi gì. Với DisplayX, khung hình của game có thể không đi qua app, nên mọi cửa sổ vẫn tính
+như trước. Game tự tắt trong phút đầu mà app không nhận ra lỗi nào thì `su-kien.txt` ghi "Game tự tắt sau 4 giây mà app
+không nhận ra lỗi nào: …": cửa sổ game vẽ mấy lần, mấy khung hình đưa ra, mã thoát, người chơi bấm mấy lần.
 
 Game "Chạy nhẹ" chạy trong tiến trình riêng. Lúc game mở, tiến trình đó ghi `files/agvn/light-session.properties`:
 game nào, tiến trình nào, game đã hiện màn hình đầu chưa, đã kết thúc bình thường chưa, có lỗi gì. Khi về thư viện,
@@ -682,7 +691,7 @@ hình. Anh chọn kiểu "kéo giãn đầy màn" (hình bè ngang một chút, 
 Nhiều game mở khung cố định, ví dụ 640×480 hoặc 1280×720. Khi màn hình game (mức "Đồ họa") khác cỡ khung đó, game
 hiện thành khung nhỏ ở góc, hoặc bị cắt mất một phần. Mỗi giây, `AgvnScreenFit` tìm khung của game (`AgvnGameWindow`):
 cửa sổ ứng dụng lớn nhất, không tính màn nền của Wine (`explorer.exe`). Wine chạy trong màn nền ảo, nên cửa sổ game
-nằm bên trong cửa sổ màn nền; app tìm ở mọi tầng. Khi game đã chạy và khung đứng yên 3 giây, app xét
+nằm bên trong cửa sổ màn nền; app tìm ở mọi tầng. Khi có khung và khung đứng yên 3 giây, app xét
 (`AgvnFitMath.verdict`):
 
 | Khung game | App làm gì |
@@ -983,7 +992,7 @@ ví dụ):
   trình mở game 12 · DXVK, thành phần Windows 3 · menu Start, ổ đĩa 9 · registry, phông 140 · driver đồ họa 25 · âm thanh,
   chế độ màn hình 14 · môi trường, nhật ký 160 · X server, âm thanh 40 · giả lập x86 2 · chạy Wine 60 · cộng 950`;
 - khi game lên hình, phần của Wine và của game: `Game đã lên, tính từ lúc chạy Wine (ms): cửa sổ đầu tiên 4000 · khung hình
-  đầu tiên 9000`.
+  đầu tiên 9000`. Cả hai là của game; trước 29/12/2026 đó là màn nền của Wine, nên game nào cũng ghi dưới 1 giây.
 
 Cùng lúc đó app bỏ ba việc thừa ở mỗi lần mở: chạy `ldd` rồi chờ nó dù không ai đọc kết quả; chép lại `libfakeinput.so`
 (0,9 MB) dù không đổi (`AgvnLibCopy`); ghi lại cả `user.reg` cho từng giá trị đã có sẵn (`WineRegistryEditor`).
@@ -1001,7 +1010,9 @@ VKD3D, Godot, NW.js...). Trước bản 0.1.41 chỉ có loại đầu được 
 không vẽ khung nào". Dòng "Đang khởi động" cũng vậy: nó chỉ tắt khi game vẽ vào cửa sổ, nên game DXVK đã vào menu vẫn
 còn dòng này. Ví dụ ngày 14/10/2026: Legend Cleaner (Unreal) trên LG LM-V510N (Adreno 640) lần đầu mở mất hơn 1 phút
 ở màn hình đen, rồi menu chạy 25 FPS mà dòng vẫn ghi "Đang khởi động 3:16". Từ bản 0.1.41 cả hai đếm khung hình đưa
-ra qua Present (`AgvnInputHold.onGameFrame`).
+ra qua Present (`AgvnInputHold.onGameFrame`). Từ 29/12/2026 dòng "Đang khởi động" không tắt theo màn nền của Wine nữa
+(trước đó nó hay tắt sau 4 giây, lúc game chưa vẽ gì); nó cũng tắt khi cửa sổ game đã có hình mà cả Wine nghỉ 6 giây
+liền: game đang chờ người chơi.
 
 Lý do (bản 0.1.29): nhật ký thứ hai của Isekai NTR Inn và Rina (bản 0.1.28, cùng máy HONOR AAK-AN00, 07/10/2026) vẫn
 không cho biết game bị gì. Cả hai đều thử đủ 3 cách, mỗi cách chạy thật 1–2 phút (sửa lỗi của bản 0.1.27 đã có tác
@@ -2261,7 +2272,7 @@ kết thúc với mã 0. Không có báo cáo crash nào; các lần 08:12 và 0
   - Lần chạy dài 61 giây, game có lên hình và tự tắt, nên còn bị lưu là "chạy tốt".
 - **Sửa (`AgvnEvidence.closedOnStart`, `AgvnSessionTrack.lastStretchSecondsAtEnd`):**
   - App ghi lúc bắt đầu "đợt khung hình" cuối: khung đầu tiên sau ít nhất 10 giây không vẽ gì (game vừa nạp xong và
-    lên hình). App đếm số lần người chơi bấm trong đợt đó.
+    lên hình; khung đầu tiên của game thì tính từ lúc Wine chạy). App đếm số lần người chơi bấm trong đợt đó.
   - Game tự tắt (Wine kết thúc trước khi người chơi thoát) chưa tới 10 giây sau khi đợt đó bắt đầu, người chơi chưa bấm
     gì, và không có crash: game hỏng ngay lúc bắt đầu chạy.
     - Lần chạy đó không còn là "chạy tốt".

@@ -166,6 +166,8 @@ public final class AgvnDoctor {
         if (timed && AgvnFailedFix.ended(state, now, AgvnRepairEnd.endedTooSoon(ev, f != null), AgvnUpdater.installedCode(ctx)))
             AgvnGoodConfig.save(ctx, s, state);
         if (f == null) {
+            if (timed && ev.endedByGame && ev.seconds < AgvnEvidence.GOOD_AFTER_S)
+                AgvnSessionLog.event(AgvnOwnWindow.closedSoon(ev.seconds, AgvnGameEnd.told())); // what a report can tell
             if (keepsGood(ev, state, timed && AgvnDoctorStore.relaunchAsked(ctx, s, AgvnSessionTrack.startMs()))) {
                 AgvnGoodConfig.setGood(state, AgvnGoodConfig.asLeft(now, AgvnGoodConfig.snapshot(s)));
                 AgvnGoodConfig.save(ctx, s, state);
@@ -228,6 +230,7 @@ public final class AgvnDoctor {
         ev.playerQuit = AgvnSessionTrack.playerQuit();
         ev.started = AgvnSessionTrack.started();
         ev.bigWindowSeen = AgvnSessionTrack.bigWindowSeen();
+        ev.windowSeen = AgvnOwnWindow.seen();
         ev.seconds = AgvnSessionTrack.seconds(nowMs);
         ev.stopped = AgvnSessionTrack.stopped(System.nanoTime());
         ev.smallScreen = screenLines(screen) < SMALL_SCREEN_LINES;

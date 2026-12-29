@@ -41,9 +41,9 @@ final class AgvnRepairEnd {
         return ev.crashed || ev.endedByGame && (problem || !cleanExit(ev));
     }
 
-    /** The game drew its window and ended with an exit code agvn-winhandler.exe told, not a crash's (AgvnGameEnd). */
+    /** The game showed itself and ended with an exit code agvn-winhandler.exe told, not a crash's (AgvnGameEnd). */
     static boolean cleanExit(AgvnEvidence ev) {
-        return ev.started && ev.exitKnown && !ev.exitCrash;
+        return (ev.started || ev.bigWindowSeen) && ev.exitKnown && !ev.exitCrash;
     }
 
     /** True when a fix is on trial, it was put on before this start, and the game ran with it ({@code ran}). */

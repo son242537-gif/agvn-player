@@ -1,0 +1,116 @@
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+package com.winlator.cmod.agvn;
+
+import com.winlator.cmod.xserver.Window;
+import com.winlator.cmod.xserver.XServer;
+
+import java.lang.ref.WeakReference;
+import java.util.concurrent.atomic.AtomicInteger;
+
+/**
+ * Which of the windows that draw is the running Windows game's own, and what su-kien.txt says of a game that closed
+ * soon with no problem recognised.
+ *
+ * <p>Wine's desktop (explorer.exe) is an application window as large as the screen, and it draws 15 to 31 times while
+ * Wine starts. It counted as the game's: every game had started and shown its first frame within a second, so a program
+ * that ended at once without a window was not asked about (a sample that only returns 3, four runs on a POCO,
+ * 29/12/2026), and "Đang khởi động" could go before the game drew anything. The desktop now tells only that Wine is up
+ * and that the app sees what is drawn. With DisplayX, whose frames may not pass through the app, every application
+ * window counts, as before.
+ */
+public final class AgvnOwnWindow {
+    /** The window that drew last: its class is read once, not for each of its frames. */
+    private static final class Known {
+        final WeakReference<Window> window;
+        final boolean game;
+
+        Known(Window window, boolean game) {
+            this.window = new WeakReference<>(window);
+            this.game = game;
+        }
+    }
+
+    private static volatile Known known;
+    private static final AtomicInteger updates = new AtomicInteger(), presents = new AtomicInteger(),
+            presses = new AtomicInteger();
+    /** The game's largest window so far. */
+    private static volatile int width, height;
+
+    private AgvnOwnWindow() {}
+
+    /** A new game starts (AgvnSessionTrack.start). */
+    static void reset() {
+        known = null;
+        updates.set(0);
+        presents.set(0);
+        presses.set(0);
+        width = height = 0;
+    }
+
+    /** A window's content changed (XServerDisplayActivity; X server threads, every frame: kept cheap). */
+    public static void drew(Window w, XServer x, AgvnStartupProgress start) {
+        boolean application = w.isApplicationWindow();
+        drew(x.isDisplayX() ? application : own(w), application, w.getWidth(), w.getHeight(), x.screenInfo.width,
+                x.screenInfo.height, start);
+    }
+
+    /** {@code own}: the game's; else, with {@code application}, Wine's desktop or the program that opens the game. */
+    static void drew(boolean own, boolean application, int w, int h, int screenW, int screenH, AgvnStartupProgress start) {
+        if (own) {
+            if (updates.incrementAndGet() == 1) AgvnLaunchSteps.window();
+            if (w * h > width * height) {
+                width = w;
+                height = h;
+            }
+            if (start != null) start.onWindowUpdate();
+            AgvnSessionTrack.onWindowUpdate(w, h, screenW, screenH, true);
+        } else if (application) {
+            if (start != null) start.onDesktopUpdate();
+            if (AgvnSessionTrack.big(w, h, screenW, screenH)) AgvnSessionTrack.onDesktopUpdate();
+        }
+    }
+
+    /**
+     * True for a window of a program that does not start games ({@link AgvnGameWindow#starter}), also one that another
+     * window of the game owns, which is no application window (the forms of a Delphi program). The windows inside one
+     * have no class.
+     */
+    private static boolean own(Window w) {
+        if (!w.attributes.isMapped() || w.getWidth() <= 1 || w.getHeight() <= 1) return false;
+        Known last = known;
+        if (last == null || last.window.get() != w) { // not by its id: a program that ended leaves its ids to the next
+            String name = w.getClassName();
+            if (name.isEmpty()) return false;
+            last = new Known(w, !AgvnGameWindow.starter(name));
+            known = last;
+        }
+        return last.game;
+    }
+
+    /** The game presented a frame (AgvnSessionTrack.onPresent). */
+    static void presented() {
+        presents.incrementAndGet();
+    }
+
+    /** The player pressed something (AgvnSessionTrack.onPress). */
+    static void pressed() {
+        presses.incrementAndGet();
+    }
+
+    /** The game showed something of its own, however small: a window drew, or it presented a frame. */
+    static boolean seen() {
+        return updates.get() > 0 || presents.get() > 0;
+    }
+
+    /**
+     * What is known of a game that closed by itself after {@code seconds}, for su-kien.txt: "Tự sửa lỗi" recognised no
+     * problem. {@code exitCode} as {@link AgvnGameEnd#told} says it, or null.
+     */
+    static String closedSoon(long seconds, String exitCode) {
+        return "Game tự tắt sau " + seconds + " giây mà app không nhận ra lỗi nào: "
+                + (updates.get() > 0 ? "cửa sổ game " + width + "×" + height + " vẽ " + updates.get() + " lần"
+                : "không thấy cửa sổ nào của game")
+                + ", " + presents.get() + " khung hình đưa ra (Vulkan, OpenGL), mã thoát "
+                + (exitCode != null ? exitCode : "không rõ") + ", người chơi bấm " + presses.get() + " lần";
+    }
+}

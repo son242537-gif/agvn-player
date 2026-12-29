@@ -44,7 +44,7 @@ public final class AgvnLaunchSteps {
         return "Các bước mở game (ms): " + steps + "cộng " + (now - beganMs);
     }
 
-    /** The first window of a program drew (X server thread, holding locks: only the time is kept). */
+    /** The game's first window drew ({@link AgvnOwnWindow}; X server thread, holding locks: only the time is kept). */
     public static void window() {
         window(System.currentTimeMillis());
     }

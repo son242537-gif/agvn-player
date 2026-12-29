@@ -31,17 +31,20 @@ import java.util.concurrent.atomic.AtomicInteger;
  * on a PC, about 520 s here) while the screen shows its presplash and the FPS reads 0. Once the game has not drawn for
  * {@link #QUIET_MS}, the status line shows the time so far every {@link #TICK_MS} ("Đang khởi động 4:12"), the game's
  * last slow start ("· lần trước 1:58", {@link AgvnStartTimes}) and, with "Bật debug Wine" on, the engine log's last
- * line. It goes when the game draws steadily, into its window or as Vulkan and OpenGL frames it presents (which never
+ * line. It goes when the game draws steadily, into its own window ({@link AgvnOwnWindow}: Wine's desktop, which draws
+ * for a second or two in every start, does not count) or as Vulkan and OpenGL frames it presents (which never
  * reach the window: Legend Cleaner's menu ran at 25 FPS under "Đang khởi động 3:16", 14/10/2026), its log says the
- * interface is up, the game draws in answer to the player (a visual novel that redraws only when tapped), or after
- * {@link #MAX_MS}. A log that has not moved for {@link #STALL_MS} while Wine used under 5% of a core reads "Có thể
- * đang treo". The static helpers are pure Java.
+ * interface is up, the game draws in answer to the player (a visual novel that redraws only when tapped), it waits for
+ * the player with its picture there ({@link #REST_TICKS}), or after {@link #MAX_MS}. A log that has not moved for
+ * {@link #STALL_MS} while Wine used under 5% of a core reads "Có thể đang treo". The static helpers are pure Java.
  */
 public final class AgvnStartupProgress {
     private static final String TAG = "AGVN";
     static final long TICK_MS = 2000, QUIET_MS = 10_000, STALL_MS = 60_000, MAX_MS = 15 * 60_000;
     /** Window updates per tick, two ticks running, that mean the game draws (a presplash draws once). */
     static final int DRAWING = 4;
+    /** Ticks running in which the game shows a picture, Wine rests and takes in no data: it waits for the player. */
+    static final int REST_TICKS = 3;
     static final int TAIL_BYTES = 4096, LINE_CHARS = 80;
     /** A window update this soon after the player's input is the game answering them: it is up. */
     static final long ANSWER_MS = 1500;
@@ -56,14 +59,15 @@ public final class AgvnStartupProgress {
     private final String game;
     private final long lastStartMs;
     private final long startMs = System.currentTimeMillis(), startUptimeMs = SystemClock.uptimeMillis();
-    private final AtomicInteger updates = new AtomicInteger();
+    private final AtomicInteger updates = new AtomicInteger(), desktopUpdates = new AtomicInteger();
     private final ArrayDeque<long[]> cpu = new ArrayDeque<>(); // {time ms, Wine's CPU ticks}
     private final ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor(r -> {
         Thread t = new Thread(r, "AgvnStartupProgress");
         t.setDaemon(true);
         return t;
     });
-    private int drawingTicks;
+    private int drawingTicks, wineTicks, restTicks;
+    private boolean wineUp;
     /** Frames presented by the last tick ({@link AgvnInputHold#framesShown}). */
     private long presented = AgvnInputHold.framesShown();
     private String lastLine = "";
@@ -87,8 +91,13 @@ public final class AgvnStartupProgress {
         return p;
     }
 
-    /** A game window drew (any thread, every frame: kept cheap). */
-    public void onWindowUpdate() {
+    /** Wine's desktop drew (any thread): Wine is up, if not the game. */
+    void onDesktopUpdate() {
+        if (!done) desktopUpdates.incrementAndGet();
+    }
+
+    /** A window of the game's own drew (any thread, every frame: kept cheap). */
+    void onWindowUpdate() {
         if (done) return;
         updates.incrementAndGet();
         if (answers(AgvnMemoryWatch.playerInputMs(), SystemClock.uptimeMillis(), startUptimeMs)) answered = true;
@@ -125,15 +134,20 @@ public final class AgvnStartupProgress {
         try {
             long now = System.currentTimeMillis(), elapsed = now - startMs;
             long shown = AgvnInputHold.framesShown();
-            drawingTicks = drawing(updates.getAndSet(0), shown - presented) ? drawingTicks + 1 : 0;
+            int drew = updates.getAndSet(0), desktop = desktopUpdates.getAndSet(0);
+            drawingTicks = drawing(drew, shown - presented) ? drawingTicks + 1 : 0;
+            wineTicks = drawing(drew + desktop, shown - presented) ? wineTicks + 1 : 0;
             presented = shown;
             if (answers(AgvnMemoryWatch.playerInputMs(), AgvnInputHold.lastFrameMs(), startUptimeMs)) answered = true;
             String tail = tail(log());
-            boolean up = drawingTicks >= 2 || answered || ready(tail);
+            boolean up = drawingTicks >= 2 || answered || ready(tail) || restTicks >= REST_TICKS;
+            if (!wineUp && (up || wineTicks >= 2)) { // Wine did not hang, however long the game now takes
+                wineUp = true;
+                if (activity instanceof com.winlator.cmod.XServerDisplayActivity) AgvnSafeStart.up(activity, ((com.winlator.cmod.XServerDisplayActivity) activity).agvnShortcut());
+            }
             if (up || elapsed >= MAX_MS) {
                 if (up) AgvnStartTimes.remember(activity, game, elapsed);
                 if (up) AgvnLaunchSteps.up();
-                if (up && activity instanceof com.winlator.cmod.XServerDisplayActivity) AgvnSafeStart.up(activity, ((com.winlator.cmod.XServerDisplayActivity) activity).agvnShortcut());
                 stop();
                 AgvnLoadAway.up(up); // it loaded on while the player was away: it stops now
                 return;
@@ -148,7 +162,9 @@ public final class AgvnStartupProgress {
                 lastLine = last;
                 lastChangeMs = now;
             }
+            long[] before = cpu.peekLast();
             cpu.addLast(new long[]{now, wineCpuTicks()});
+            restTicks = before != null && waits(before, cpu.peekLast()) ? restTicks + 1 : 0;
             while (cpu.size() > 2 && cpu.peekFirst()[0] < now - STALL_MS) cpu.removeFirst();
             if (elapsed < QUIET_MS) return;
             long[] first = cpu.peekFirst(), latest = cpu.peekLast();
@@ -206,6 +222,18 @@ public final class AgvnStartupProgress {
     /** CPU used over a span, in cores (1.0 = one core busy all the time). */
     static double share(long ticks, long ms, long clockTicksPerSecond) {
         return ms <= 0 || clockTicksPerSecond <= 0 ? 1 : ticks * 1000.0 / clockTicksPerSecond / ms;
+    }
+
+    /** {@link #REST_TICKS}, from one sample of Wine's CPU ticks to the next. A window all black may be a game that hangs. */
+    private static boolean waits(long[] before, long[] now) {
+        return AgvnOwnWindow.seen() && !AgvnGamePause.isPaused() && !AgvnStillLoading.now(now[0])
+                && rests(now[1] - before[1], now[0] - before[0], Os.sysconf(OsConstants._SC_CLK_TCK))
+                && !AgvnBlackScreen.blank();
+    }
+
+    /** True when all of Wine used so little over a span that nothing loads ({@link AgvnFrozenRest#REST} of a core). */
+    static boolean rests(long ticks, long ms, long clockTicksPerSecond) {
+        return ticks >= 0 && share(ticks, ms, clockTicksPerSecond) < AgvnFrozenRest.REST;
     }
 
     static boolean ready(String tail) {

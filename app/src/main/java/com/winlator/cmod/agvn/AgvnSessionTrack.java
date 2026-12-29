@@ -9,9 +9,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * What the running Windows game did, for {@link AgvnDoctor} when it ends and {@link AgvnSlowWatch} while it runs:
  * <ul>
- *   <li>whether it drew its own window: one of at least a quarter of the screen, updated {@link #STARTED_UPDATES}
- *   times. An error box ("The current resolution is too low...") is smaller, so a game that only showed one never
- *   started;</li>
+ *   <li>whether it showed itself: a window of its own ({@link AgvnOwnWindow}) of at least a quarter of the screen drew,
+ *   or it presented frames, {@link #STARTED_UPDATES} in all. An error box ("The current resolution is too low...") is
+ *   smaller, so a game that only showed one never started;</li>
  *   <li>who ended it: Wine by itself (the game closed, crashed or showed its error and quit), or the player;</li>
  *   <li>how many frames it showed and when it last showed one (drawn or presented, Vulkan and OpenGL included),
  *   and how often the player pressed something since: a game that shows nothing while the player keeps pressing has
@@ -27,15 +27,17 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public final class AgvnSessionTrack {
     static final int STARTED_UPDATES = 20;
+    /** A smaller window of the game's that drew this often is the game itself: an error box draws a few times. */
+    static final int SMALL_UPDATES = 100;
     /** Frames that follow this long without one begin a new stretch: a game that loaded, then came up. */
     static final long STRETCH_GAP_MS = 10_000;
     static final double BIG_AREA = 0.25;
     private static final AtomicInteger frames = new AtomicInteger();
-    private static final AtomicInteger bigUpdates = new AtomicInteger();
+    private static final AtomicInteger smallUpdates = new AtomicInteger();
     private static volatile long startMs;
     private static volatile Map<String, String> settings = Collections.emptyMap();
     private static volatile String engineCrash;
-    private static volatile boolean bigSeen, wineEnded, playerQuit, exiting;
+    private static volatile boolean bigSeen, desktopSeen, wineEnded, playerQuit, exiting;
     private static volatile long firstFrameMs, stretchMs, lastFrameMs, endMs, stoppedAtStartNs;
     private static final AtomicInteger pressesSinceFrame = new AtomicInteger(), framesSeen = new AtomicInteger();
     private static final AtomicInteger pressesInStretch = new AtomicInteger();
@@ -59,8 +61,8 @@ public final class AgvnSessionTrack {
         startMs = nowMs;
         settings = Collections.emptyMap();
         frames.set(0);
-        bigUpdates.set(0);
-        bigSeen = wineEnded = playerQuit = exiting = false;
+        smallUpdates.set(0);
+        bigSeen = desktopSeen = wineEnded = playerQuit = exiting = false;
         firstFrameMs = stretchMs = lastFrameMs = endMs = 0;
         pressesSinceFrame.set(0);
         pressesInStretch.set(0);
@@ -70,6 +72,7 @@ public final class AgvnSessionTrack {
         used.clear();
         read.clear();
         engineCrash = null;
+        AgvnOwnWindow.reset();
         AgvnGameEnd.reset();
         AgvnMovieEnd.reset();
         AgvnUnrealBox.reset();
@@ -89,13 +92,23 @@ public final class AgvnSessionTrack {
         return firstFrameMs;
     }
 
-    /** A window's content changed: X server thread, every frame, so kept cheap. */
-    public static void onWindowUpdate(int width, int height, int screenWidth, int screenHeight, boolean application) {
-        if (!application || !big(width, height, screenWidth, screenHeight)) return;
+    /** A window drew, the game's when {@code own} ({@link AgvnOwnWindow}): X server thread, every frame, so kept cheap. */
+    static void onWindowUpdate(int width, int height, int screenWidth, int screenHeight, boolean own) {
+        if (!own) return;
+        if (!big(width, height, screenWidth, screenHeight) && smallUpdates.incrementAndGet() < SMALL_UPDATES) return;
         bigSeen = true;
-        if (bigUpdates.get() < STARTED_UPDATES) bigUpdates.incrementAndGet();
         frames.incrementAndGet();
         onFrame();
+    }
+
+    /**
+     * Wine's desktop drew, as it does while Wine starts. No frame of the game's, but the app sees what is drawn, so a
+     * game that shows nothing can be judged ({@link #judged}). It stays in the FPS: {@link AgvnFrozenRest} leaves out
+     * the poll it drew in, in which Wine and the game started.
+     */
+    static void onDesktopUpdate() {
+        desktopSeen = true;
+        frames.incrementAndGet();
     }
 
     /**
@@ -103,6 +116,8 @@ public final class AgvnSessionTrack {
      * content, so they count here for the FPS ({@link #takeFrames}). Kept cheap.
      */
     static void onPresent() {
+        AgvnOwnWindow.presented();
+        bigSeen = true;
         frames.incrementAndGet();
         onFrame();
     }
@@ -114,7 +129,7 @@ public final class AgvnSessionTrack {
 
     static void onFrame(long nowMs) {
         if (firstFrameMs == 0) firstFrameMs = nowMs;
-        if (lastFrameMs == 0 || nowMs - lastFrameMs >= STRETCH_GAP_MS) {
+        if (nowMs - (lastFrameMs != 0 ? lastFrameMs : startMs) >= STRETCH_GAP_MS) { // before the first: since Wine's start
             stretchMs = nowMs;
             pressesInStretch.set(0);
         }
@@ -125,6 +140,7 @@ public final class AgvnSessionTrack {
 
     /** The player pressed a key, a mouse button or the screen (AgvnInputHold.pressing). */
     static void onPress() {
+        AgvnOwnWindow.pressed();
         pressesSinceFrame.incrementAndGet();
         pressesInStretch.incrementAndGet();
     }
@@ -183,30 +199,40 @@ public final class AgvnSessionTrack {
     }
 
     /**
-     * Seconds from the game's last frame to its end; -1 before the end, or when it showed fewer than
-     * {@link #STARTED_UPDATES} frames this way (a game drawn through EGL or DisplayX is not judged).
+     * True when the frames seen can tell what the game showed: Wine's desktop drew, or {@link #STARTED_UPDATES} frames
+     * of the game's came. Not when they do not pass through the app (EGL, DisplayX), nor when the game drew only small
+     * windows, whose few updates are no frames: an error box, a launcher.
+     */
+    private static boolean judged() {
+        return (desktopSeen || framesSeen.get() >= STARTED_UPDATES) && (bigSeen || smallUpdates.get() == 0);
+    }
+
+    /**
+     * Seconds from the game's last frame to its end, from its start when it showed none; -1 before the end, or when it
+     * is not {@link #judged}.
      */
     static long frozenSecondsAtEnd() {
-        long last = lastFrameMs, end = endMs;
-        return framesSeen.get() >= STARTED_UPDATES && end >= last ? (end - last) / 1000 : -1;
+        long last = lastFrameMs != 0 ? lastFrameMs : startMs, end = endMs;
+        return judged() && end != 0 && end >= last ? (end - last) / 1000 : -1;
     }
 
     /**
      * Seconds from the game's first frame to its last, judged as {@link #frozenSecondsAtEnd}: a few for a game that
-     * showed only its loading screen, then nothing until it ended.
+     * showed only its loading screen, then nothing until it ended; 0 for one that showed nothing.
      */
     static long shownSecondsAtEnd() {
         long first = firstFrameMs, last = lastFrameMs, end = endMs;
-        return framesSeen.get() >= STARTED_UPDATES && end >= last ? (last - first) / 1000 : -1;
+        return judged() && end != 0 && end >= last ? (last - first) / 1000 : -1;
     }
 
     /**
      * Seconds from the start of the game's last stretch of frames, one that came after {@link #STRETCH_GAP_MS} without
-     * any, to its end; -1 before the end, when it showed too few frames to judge, or when it never paused that long.
+     * any (its first frames too, that long after Wine's start), to its end; -1 before the end, when it is not
+     * {@link #judged}, or when it never paused that long.
      */
     static long lastStretchSecondsAtEnd() {
-        long first = firstFrameMs, stretch = stretchMs, last = lastFrameMs, end = endMs;
-        return framesSeen.get() >= STARTED_UPDATES && end >= last && stretch > first ? (end - stretch) / 1000 : -1;
+        long stretch = stretchMs, last = lastFrameMs, end = endMs;
+        return judged() && end >= last && stretch != 0 ? (end - stretch) / 1000 : -1;
     }
 
     /** Presses since the game's last stretch of frames began. */
@@ -298,15 +324,16 @@ public final class AgvnSessionTrack {
         return engineCrash;
     }
 
+    /** The game showed {@link #STARTED_UPDATES} frames, drawn into its own window or presented (Vulkan, OpenGL). */
     static boolean started() {
-        return bigUpdates.get() >= STARTED_UPDATES;
+        return framesSeen.get() >= STARTED_UPDATES;
     }
 
-    /** The game showed {@link #STARTED_UPDATES} frames, drawn into its window or presented (Vulkan, OpenGL). */
     static boolean showedFrames() {
-        return started() || framesSeen.get() >= STARTED_UPDATES;
+        return started();
     }
 
+    /** A large window of the game's own drew, or it presented a frame. */
     static boolean bigWindowSeen() {
         return bigSeen;
     }

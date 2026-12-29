@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.Properties;
 
 /**
- * Over a game that starts with a fix "Tự sửa lỗi" is trying ({@link AgvnRepair}): once it has shown frames and played
+ * Over a game that starts with a fix "Tự sửa lỗi" is trying ({@link AgvnRepair}): once it shows frames and has played
  * {@link #ASK_AFTER_MS} (time the app kept it stopped does not count), a bar asks whether the problem the player
  * reported is gone. "Hết lỗi rồi" keeps the fix, "Vẫn còn lỗi" puts the settings back and the next fix on (then "Mở lại
  * game ngay"), "Hỏi lần sau" asks at the next start. Not over a game that crashed: the doctor asks about that. Once per
@@ -37,7 +37,7 @@ public final class AgvnRepairAsk {
     private final long startMs = SystemClock.uptimeMillis();
     private final long stoppedAtStartNs = AgvnGamePause.pausedNs(System.nanoTime());
     private boolean checked, waitNoted;
-    /** Play time (without the time the app kept the game stopped) when it last showed a frame. */
+    /** Play time (without the time the app kept the game stopped) when it last showed a frame, 0 before one. */
     private long drawnAtPlayedMs;
 
     private AgvnRepairAsk(XServerDisplayActivity activity, Shortcut shortcut) {
@@ -75,7 +75,7 @@ public final class AgvnRepairAsk {
         long played = SystemClock.uptimeMillis() - startMs - stoppedMs;
         if (AgvnSessionTrack.msSinceFrame(System.currentTimeMillis()) < STILL_MS) drawnAtPlayedMs = played;
         boolean still = waitsForFrames(played - drawnAtPlayedMs);
-        if (AgvnGamePause.isPaused() || !AgvnSessionTrack.showedFrames() || played < ASK_AFTER_MS || still) {
+        if (AgvnGamePause.isPaused() || played < ASK_AFTER_MS || still) {
             if (still && played >= ASK_AFTER_MS && !waitNoted) {
                 waitNoted = true;
                 AgvnSessionLog.event("Tự sửa lỗi: game không vẽ khung nào từ " + (played - drawnAtPlayedMs) / 1000
