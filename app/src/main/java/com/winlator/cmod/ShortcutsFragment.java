@@ -270,6 +270,13 @@ public class ShortcutsFragment extends Fragment {
         MenuItem addItem = menu.add(0, MENU_FILE_MANAGER, 2, R.string.agvn_ui_library_add_game);
         addItem.setIcon(R.drawable.ui_ic_add);
         addItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        // AGVN: the icons are drawn for dark, and the theme colours a menu only when there is one already (WinZTheme)
+        if (com.winlator.cmod.agvn.AgvnNight.isLight(requireContext())) {
+            android.content.res.ColorStateList dark =
+                    android.content.res.ColorStateList.valueOf(requireContext().getColor(R.color.agvn_light_text));
+            searchItem.setIconTintList(dark);
+            addItem.setIconTintList(dark);
+        }
 
         MainActivity activity = (MainActivity) requireActivity();
         SubMenu moreMenu = menu.addSubMenu(0, MENU_MORE, 3, R.string.agvn_ui_library_more);
