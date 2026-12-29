@@ -7,7 +7,6 @@ import android.system.ErrnoException;
 import android.system.Os;
 import android.util.Log;
 
-import com.winlator.cmod.SettingsFragment;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.container.Shortcut;
@@ -163,7 +162,7 @@ public final class AgvnGodotLight {
         }
         String dir = extras.get(AgvnGameImporter.EXTRA_GAME_DIR);
         File gameDir = dir != null && !dir.isEmpty() ? new File(dir) : exe.getParentFile();
-        File logs = publicDir(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), gameDir);
+        File log = AgvnGodotLog.engine(activity, gameDir);
         File roaming = new File(container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER + "/AppData/Roaming");
         int fps = parse(extras.get(FpsLimiterControl.EXTRA_LIMIT));
         Intent intent = new Intent(activity, AgvnGodotActivity.class);
@@ -171,8 +170,8 @@ public final class AgvnGodotLight {
         intent.putExtra(AgvnGodotActivity.EXTRA_GAME_DIR, gameDir.getPath());
         intent.putExtra(AgvnGodotActivity.EXTRA_EXE, exe.getPath());
         intent.putExtra(AgvnGodotActivity.EXTRA_APPDATA, roaming.getPath());
-        intent.putExtra(AgvnGodotActivity.EXTRA_LOG, new File(logs, "godot.log").getPath());
-        List<String> args = commandLine(pack.file, new File(logs, "godot.log"), fps, extras.get(EXTRA_RENDERER));
+        intent.putExtra(AgvnGodotActivity.EXTRA_LOG, log.getPath());
+        List<String> args = commandLine(pack.file, log, fps, extras.get(EXTRA_RENDERER));
         intent.putExtra(AgvnGodotActivity.EXTRA_COMMAND_LINE, args.toArray(new String[0]));
         Log.i(TAG, "Godot " + pack.major + "." + pack.minor + "." + pack.patch + " game " + exe + " on Chạy nhẹ: " + args);
         activity.startActivity(intent);

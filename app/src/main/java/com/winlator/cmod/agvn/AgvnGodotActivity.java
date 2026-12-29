@@ -164,6 +164,7 @@ public class AgvnGodotActivity extends GodotActivity {
 
     /** Ends this process: Godot cannot start twice in one process, and the app's screens live elsewhere. */
     private void end() {
+        AgvnGodotLog.publish(this, gameDir);
         AgvnLightSession.ended(this); // a choice of the player or the game, never a crash
         Process.killProcess(Process.myPid());
     }

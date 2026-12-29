@@ -681,6 +681,9 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
   - **Game dừng trước khi hiện hình:** cùng hộp "Game chưa mở được" với Ren'Py; câu gốc lấy trong `godot.log`.
   - **Không mở trang web:** link game mở (`OS.shell_open`, ví dụ trang Steam) bị chặn.
   - **Nhật ký:** `adb logcat -s godot AGVN`; `AGVN-Player/godot/<thư mục game>/godot.log`. "Gửi nhật ký" kèm file này.
+    Từ Android 11, khi app chỉ có quyền tệp kiểu cũ thì Godot không mở được tệp `.log` ở đó ("Failed to open log file for
+    writing"). Khi đó Godot ghi vào thư mục riêng của app, app chép ra lúc game đóng và trước khi gửi nhật ký
+    (`AgvnGodotLog`, 29/12/2026).
 - **Thử máy:** Party Me trên máy Mali-G615, thêm một game Godot 4.5–4.7 khác nếu có.
   1. Cài đè bản đang dùng. Mở Party Me đã nhập từ trước: game chạy "Chạy nhẹ". Có dòng `Godot 4.6.x game ... on Chạy
      nhẹ` trong `adb logcat -s AGVN`.
@@ -697,6 +700,8 @@ Anh Sơn quyết định ngày 05/10/2026, sau khi Party Me (Godot 4.6) đứng 
       Thư viện Godot cần AndroidX Fragment 1.8.6 (trước là 1.4.0) và Kotlin stdlib 2.1.21, nên cả app dùng bản mới này.
   12. Thêm một game Godot 3, C# hay có GodotSteam: khung xem trước có câu "App chạy game này bằng Windows." kèm lý do;
       thêm xong, giữ vào game → "Cách chạy" nói cùng lý do đó.
+  13. Android 11 trở lên, tắt quyền "Truy cập mọi tệp" của app (còn quyền Bộ nhớ): chơi rồi thoát một game Godot,
+      `AGVN-Player/godot/<thư mục game>/godot.log` là của lần chơi đó.
 
 ## Đợt 5: RPG Maker 2000/2003 (EasyRPG Player)
 
