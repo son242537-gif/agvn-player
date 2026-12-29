@@ -67,4 +67,5 @@
     <string name="agvn_nc_add_exe_gone">The game\'s program \"%1$s\" is not in the game folder. It may have been deleted, renamed or not fully copied. Copy the whole game folder again, then try once more.</string>
     <string name="agvn_nc_add_wine_path">The app cannot open a game inside \"%1$s\", because that name has the word \"wine\" followed by a space. Rename it, for example without that space, then try again.</string>
     <string name="agvn_nc_add_bad_profile">The settings file that came with the game (%1$s) has a mistake, so the app could not add the game. Delete that file from the game folder and try again: the app will choose the settings itself.</string>
+    <string name="agvn_nc_missing_files">Some files of this game seem to be missing or damaged:\n%1$s\nUsually the download, copy or extraction did not finish. You can still add it, but if the game does not open, download or extract it again.</string>
 </resources>

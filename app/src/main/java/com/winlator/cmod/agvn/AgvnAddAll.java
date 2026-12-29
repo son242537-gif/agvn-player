@@ -21,7 +21,7 @@ import java.util.List;
  * "Thêm tất cả" on "Thêm game": the games the app surely knows ({@link AgvnImportEntry#sure}), each added as by a tap on it and
  * "Nhập", after one question that names them all. What the app asks about, or has something to say of, stays in the list
  * for a tap of its own: a second copy or another version of a game, among these or in the library; a game that was moved;
- * one whose profile is wrong.
+ * one whose profile is wrong, or whose files are ({@link AgvnGameMissing}).
  */
 final class AgvnAddAll {
     private static final String TAG = "AGVN";
@@ -61,7 +61,7 @@ final class AgvnAddAll {
         }
         for (int i = 0; i < found.size(); i++) {
             Game game = games.get(i);
-            boolean alone = found.get(i).wrong.isEmpty();
+            boolean alone = found.get(i).wrong.isEmpty() && AgvnGameMissing.find(found.get(i), null).isEmpty();
             for (Game other : games) alone &= other == game || !game.twin(other);
             for (Game other : library) alone &= !game.twin(other);
             if (alone) out.add(found.get(i));

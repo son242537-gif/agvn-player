@@ -67,4 +67,5 @@
     <string name="agvn_nc_add_exe_gone">Không thấy tệp chạy \"%1$s\" trong thư mục của game. Có thể tệp đã bị xóa, đổi tên hoặc chưa chép xong. Hãy chép lại cả thư mục game rồi thử lại.</string>
     <string name="agvn_nc_add_wine_path">App không mở được game nằm trong \"%1$s\", vì tên này có chữ \"wine\" rồi tới dấu cách. Hãy đổi tên, ví dụ bỏ dấu cách đó, rồi thử lại.</string>
     <string name="agvn_nc_add_bad_profile">Tệp cấu hình đi kèm game (%1$s) bị ghi sai nên app chưa thêm được game. Hãy xóa tệp đó trong thư mục game rồi thử lại, app sẽ tự chọn cài đặt cho game.</string>
+    <string name="agvn_nc_missing_files">Game có vẻ bị thiếu hoặc hỏng tệp:\n%1$s\nThường là do tải, chép hoặc giải nén chưa xong. Bạn vẫn thêm được, nhưng nếu game không mở được, hãy tải hoặc giải nén lại.</string>
 </resources>

@@ -4991,12 +4991,18 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
 - **Màn xem trước (29/12/2026, `AgvnImportDetails`):** hình của game, tên, chỗ để, điều cần biết (máy đang ít RAM trống, máy
   có chơi được không, tệp cấu hình ghi sai) và nút "Thêm" (trước là "Nhập"). Mức máy, tệp chạy, FPS, độ phân giải, bộ phím,
   cách chạy cùng nút "Đổi mức" và "Đổi file chạy" nằm trong "Chi tiết"; đóng "Chi tiết" thì màn xem trước vẫn còn đó.
+- **Thiếu tệp, nói ngay lúc thêm (29/12/2026, `AgvnGameMissing`):** màn xem trước kể tệp thiếu, rỗng hay toàn byte 0 mà
+  engine không mở game được nếu không có: `level0` và `globalgamemanagers` của Unity, `Content` và cặp `.utoc`/`.ucas` của
+  Unreal, tệp `Scripts=` ghi trong `Game.ini`, `RPG_RT.lmt`, `first.ks` của Tyrano, các gói `.rpa .xp3 .wolf .pck .nsa`…, kèm
+  những gì app vẫn soát lúc mở game (exe và dll bị cụt, `lib/` của Ren'Py, tệp chính của RPG Maker MV/MZ). Chỉ nhắc, vẫn thêm
+  được; "Thêm tất cả" để game đó lại trong danh sách. Tệp nào engine không chắc chắn cần thì không kể.
 - **Không thêm được (29/12/2026, `AgvnProfileException.say`):** hộp "Chưa thêm được game" nói một trong bốn việc, đủ 6 thứ
   tiếng: không có tệp chạy, tệp chạy đã mất, tên thư mục có chữ "wine" rồi dấu cách, tệp `agvn-profile.json` ghi sai. Lý do
   đúng từng chữ (khoá nào, giá trị nào) chỉ vào nhật ký. Trước đó lỗi gì cũng mang tên "Profile game không hợp lệ".
-- **Test:** `AgvnAddAllTest` (10 thư mục giả; các loại để lại); `AgvnImportWordsTest`.
+- **Test:** `AgvnAddAllTest` (10 thư mục giả; các loại để lại); `AgvnImportWordsTest`; `AgvnGameMissingTest`.
 - **Thử máy:** màn xem trước của một game Unity, một game RPG Maker MV: có hình, chữ không bị cắt ở 6 thứ tiếng, cả khi cầm
-  ngang. "Chi tiết" → "Đổi mức": màn xem trước mở lại theo mức mới. "+" → hai dòng; dòng hai mở trình chọn ở Download, chọn tệp thì giải nén; Back ở trình chọn về danh
+  ngang. "Chi tiết" → "Đổi mức": màn xem trước mở lại theo mức mới. Xoá `level0` của game
+  Unity rồi thêm: có dòng "Game có vẻ bị thiếu hoặc hỏng tệp"; vài game đang chơi tốt thì không có dòng đó. "+" → hai dòng; dòng hai mở trình chọn ở Download, chọn tệp thì giải nén; Back ở trình chọn về danh
   sách "Thêm game". Thư viện trống: ba ô, ô giữa là tệp nén. Chưa cấp quyền tệp: hỏi quyền trước.
   1. Thêm một game mới: "Chơi ngay" mở game; thoát game thấy nó trong thư viện. Thêm game nữa, "Thêm game khác": danh
      sách ở nguyên chỗ, không quét lại; Back về thư viện có đủ hai game.

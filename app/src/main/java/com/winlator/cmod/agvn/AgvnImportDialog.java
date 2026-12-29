@@ -145,6 +145,7 @@ public final class AgvnImportDialog {
         AgvnImportDetails.offer(activity, candidate, shown, msg.toString().trim(), tier,
                 chosen -> preview(activity, gameDir, variant, exe, chosen, existing, onImported),
                 other -> preview(activity, gameDir, null, other, tier, existing, onImported));
+        AgvnGameMissing.tell(activity, candidate, existing != null ? existing.runner(p) : null, shown);
         // a guess whether the phone can run it; a player who has the game already knows better
         if (existing == null) AgvnGameFit.tell(activity, candidate, shown);
     }
