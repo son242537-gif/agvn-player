@@ -25,6 +25,11 @@ lại AGVN Player, app thấy tệp nén mới trong thư mục Download và m�
 - Bộ nhiều tệp nén riêng (`Game.part1.zip`, part2...) mà máy không đủ chỗ cho cả tệp nén lẫn game: khi xóa dần thì vừa, app
   hỏi đúng một câu "Không đủ chỗ cho cả bộ". Chỉ khi người chơi đồng ý, app mới giải xong tệp nào xóa tệp đó, trừ tệp cuối.
   Dừng giữa chừng thì phần đã giải được giữ lại, và hộp "Có phần giải nén dở" có nút "Giải nén tiếp".
+- Máy không đủ chỗ mà thẻ nhớ còn đủ: app mời giải nén vào `AGVN` trên thẻ. Android 9 và 10 không cho app ghi vào thẻ, và
+  thẻ FAT32 không chứa được tệp trên 4 GB: khi đó app chỉ nói lý do, không thử (`AgvnMemoryCard`, `AgvnUnpackRoom`).
+- Chuyển một game đã thêm giữa bộ nhớ máy và thẻ: chạm bìa game → "Nâng cao" → "Chuyển sang thẻ nhớ hoặc bộ nhớ máy"
+  (`AgvnCardMove`; nút chỉ hiện khi máy có thẻ). App chép, kiểm rồi mới xóa chỗ cũ, và thư viện nhận chỗ mới. Game nằm
+  chung thư mục với thứ khác (ngay trong Download, AGVN) thì app không chuyển. Test: `AgvnMemoryCardTest`.
 
 ## Luật của phần này
 
@@ -42,7 +47,7 @@ Mã: `AgvnNewArchives` (chọn tệp nào để mời, xếp thứ tự, Java th
   ngày thì mời, vì người mới thường tải game trước rồi mới mở app. Người đang dùng app mà vừa giải nén một tệp trong
   ngày sẽ bị hỏi lại đúng một lần về tệp đó sau khi cập nhật.
 - Không mời khi chưa cài đặt xong lần đầu, hoặc khi app chưa có quyền truy cập tệp.
-- Phần giải nén dở là thư mục ẩn `.<tên>.agvn-dang-giai-nen` trong Bộ nhớ trong/AGVN. App tìm một lần mỗi khi mở, ngoài
+- Phần giải nén dở là thư mục ẩn `.<tên>.agvn-dang-giai-nen` trong thư mục AGVN của bộ nhớ trong hoặc thẻ nhớ. App tìm một lần mỗi khi mở, ngoài
   luồng giao diện, và chỉ xóa đúng thư mục kiểu đó khi người chơi bấm (`AgvnUnpackLeftover`, `AgvnUnpackStopped`; test:
   `AgvnUnpackLeftoverTest`). Khi tệp nén bị xóa dần, thư mục đó có sổ `.agvn-da-xong` (`AgvnUnpackSpent`): tệp nén chỉ bị xóa
   sau khi phần của nó đã kiểm, đã ghi hẳn xuống bộ nhớ và đã vào sổ; app không tự xóa thư mục còn sổ như vậy (test:

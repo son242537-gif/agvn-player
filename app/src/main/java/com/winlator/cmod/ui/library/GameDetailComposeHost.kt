@@ -35,6 +35,7 @@ import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.SdStorage
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Star
@@ -74,8 +75,10 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnCardMove
 import com.winlator.cmod.agvn.AgvnCardText
 import com.winlator.cmod.agvn.AgvnCheckFiles
+import com.winlator.cmod.agvn.AgvnGameImporter
 import com.winlator.cmod.agvn.AgvnPatchGame
 import com.winlator.cmod.container.Shortcut
 import com.winlator.cmod.ui.KeepLandscapeChromeHidden
@@ -250,6 +253,9 @@ private fun DetailActions(columns: Int, textColor: Color, callbacks: GameDetailC
     val environment by produceState("", advanced) {
         if (advanced) value = withContext(Dispatchers.IO) { libraryEnvironmentLabel(context, callbacks.shortcut()) }
     }
+    val card by produceState(false, advanced) { // AGVN: a memory card is in the phone
+        if (advanced) value = withContext(Dispatchers.IO) { AgvnGameImporter.storageVolumes().size > 1 }
+    }
     val actions = listOf<Triple<ImageVector, Int, () -> Unit>>(
         Triple(Icons.Outlined.Build, R.string.agvn_ui_library_repair, callbacks::onRepair),
         Triple(Icons.Outlined.Speed, R.string.agvn_ui_library_quality, callbacks::onQuality),
@@ -271,6 +277,7 @@ private fun DetailActions(columns: Int, textColor: Color, callbacks: GameDetailC
             DetailAction(Icons.Outlined.PlayArrow, stringResource(R.string.agvn_ui_library_open_environment), Modifier.fillMaxWidth(), callbacks::onArguments)
             DetailAction(Icons.Outlined.Extension, stringResource(R.string.agvn_nc_nen_patch_action), Modifier.fillMaxWidth(), { AgvnPatchGame.start(context, callbacks.shortcut()) })
             DetailAction(Icons.Outlined.Checklist, stringResource(R.string.agvn_nc_nen_check_action), Modifier.fillMaxWidth(), { AgvnCheckFiles.start(context, callbacks.shortcut()) })
+            if (card) DetailAction(Icons.Outlined.SdStorage, stringResource(R.string.agvn_nc_nen_place_action), Modifier.fillMaxWidth(), { AgvnCardMove.start(context, callbacks.shortcut()) })
         }
         DetailAction(Icons.Outlined.DeleteOutline, stringResource(R.string.agvn_ui_library_remove), Modifier.fillMaxWidth(), callbacks::onRemove, true)
     }

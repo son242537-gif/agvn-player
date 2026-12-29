@@ -40,7 +40,7 @@ public final class AgvnPatchGame {
     public static void start(Context screen, Shortcut game) {
         if (!(screen instanceof MainActivity)) return;
         MainActivity a = (MainActivity) screen;
-        File dir = AgvnImportTwin.folderOf(game);
+        File dir = AgvnImportTwin.folderOf(AgvnShortcutReload.of(game));
         if (AgvnGameImporter.storageBlocked()) AgvnImportDialog.show(a); // the permission question first
         else if (AgvnUnpackService.running()) Toast.makeText(a, R.string.agvn_nc_nen_busy, Toast.LENGTH_LONG).show();
         else if (dir == null || !dir.isDirectory()) say(a, a.getString(R.string.agvn_nc_nen_patch_no_folder, game.name));

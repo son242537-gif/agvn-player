@@ -65,4 +65,17 @@
     <string name="agvn_nc_nen_deleting_title">Not enough space for the whole set</string>
     <string name="agvn_nc_nen_deleting_ask">About %1$s more is needed to keep the archives and extract the game at the same time.\n\nThe app can delete each archive as soon as it is extracted to make room. Deleted files cannot be recovered. If a later file is damaged, you only need to download that one again.\n\nDo you agree?</string>
     <string name="agvn_nc_nen_deleting_yes">Extract and delete</string>
+    <string name="agvn_nc_nen_card_title">Not enough space on the phone</string>
+    <string name="agvn_nc_nen_card_ask">The phone\'s storage needs about %1$s more to extract this game. The SD card has %2$s free.\n\nExtract to the SD card? A game on the card opens and loads more slowly.</string>
+    <string name="agvn_nc_nen_card_yes">Extract to SD card</string>
+    <string name="agvn_nc_nen_card_old_android">The SD card has enough space, but Android on this phone does not let the app write to it. This needs Android 11 or later.</string>
+    <string name="agvn_nc_nen_card_big_file">The SD card has enough space, but it uses FAT32, which cannot hold files over 4 GB like the one in this game. To use the card, copy everything on it to a PC, then format it as exFAT.</string>
+    <string name="agvn_nc_nen_place_action">Move to SD card or phone storage</string>
+    <string name="agvn_nc_nen_place_no_card">The app found no SD card in the phone.</string>
+    <string name="agvn_nc_nen_place_shared">This game\'s folder also holds other things, so the app will not move it. Put the game in a folder of its own, then add it again.</string>
+    <string name="agvn_nc_nen_place_unknown">The app could not find this game\'s own folder, so it cannot be moved. Add the game again from its folder, then try again.</string>
+    <string name="agvn_nc_nen_place_no_room">The destination needs about %1$s more free space.</string>
+    <string name="agvn_nc_nen_place_to_card">Move the whole game folder (%1$s) to the SD card?\n\nThe phone gets more free space, but the game will open and load more slowly. You cannot play it while the card is removed. Your saves are kept.</string>
+    <string name="agvn_nc_nen_place_to_phone">Move the whole game folder (%1$s) from the SD card to the phone\'s storage?\n\nThe game will open and load faster. Your saves are kept.</string>
+    <string name="agvn_nc_nen_place_yes">Move</string>
 </resources>

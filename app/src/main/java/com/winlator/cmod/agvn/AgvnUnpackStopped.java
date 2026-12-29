@@ -14,6 +14,7 @@ import com.winlator.cmod.MainActivity;
 import com.winlator.cmod.R;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -78,7 +79,8 @@ final class AgvnUnpackStopped {
         looked = true;
         SharedPreferences prefs = prefs(ctx);
         Set<String> known = prefs.getStringSet(PREF_LEFT, new HashSet<>());
-        List<AgvnUnpackLeftover> found = AgvnUnpackLeftover.find(AgvnGameImporter.getGamesRoot());
+        List<AgvnUnpackLeftover> found = new ArrayList<>();
+        for (File root : AgvnGameImporter.gamesRoots()) found.addAll(AgvnUnpackLeftover.find(root));
         synchronized (COPYING) {
             for (String note : prefs.getStringSet(PREF_COPIES, new HashSet<>())) {
                 AgvnUnpackLeftover left = AgvnUnpackLeftover.ofCopy(note);

@@ -77,4 +77,17 @@
     <string name="agvn_nc_nen_deleting_title">Không đủ chỗ cho cả bộ</string>
     <string name="agvn_nc_nen_deleting_ask">Còn thiếu khoảng %1$s để vừa giữ các tệp nén vừa giải nén game.\n\nApp có thể giải nén xong tệp nào thì xóa luôn tệp đó để lấy chỗ. Các tệp đã xóa không lấy lại được: nếu một tệp sau bị hỏng, bạn chỉ cần tải lại tệp hỏng đó.\n\nBạn có đồng ý không?</string>
     <string name="agvn_nc_nen_deleting_yes">Giải nén và xóa dần</string>
+    <string name="agvn_nc_nen_card_title">Máy không đủ chỗ</string>
+    <string name="agvn_nc_nen_card_ask">Bộ nhớ máy còn thiếu khoảng %1$s để giải nén game này. Thẻ nhớ còn trống %2$s.\n\nGiải nén vào thẻ nhớ nhé? Game nằm trên thẻ sẽ mở và tải cảnh chậm hơn.</string>
+    <string name="agvn_nc_nen_card_yes">Giải nén vào thẻ nhớ</string>
+    <string name="agvn_nc_nen_card_old_android">Thẻ nhớ còn đủ chỗ, nhưng Android trên máy này không cho app ghi vào thẻ. Việc này cần Android 11 trở lên.</string>
+    <string name="agvn_nc_nen_card_big_file">Thẻ nhớ còn đủ chỗ, nhưng thẻ đang dùng kiểu FAT32, không chứa được tệp lớn hơn 4 GB như trong game này. Muốn dùng, hãy chép hết dữ liệu trên thẻ ra máy tính rồi định dạng lại thẻ kiểu exFAT.</string>
+    <string name="agvn_nc_nen_place_action">Chuyển sang thẻ nhớ hoặc bộ nhớ máy</string>
+    <string name="agvn_nc_nen_place_no_card">App không thấy thẻ nhớ nào trong máy.</string>
+    <string name="agvn_nc_nen_place_shared">Thư mục của game này còn chứa thứ khác nên app không tự chuyển. Hãy để game trong một thư mục riêng rồi thêm lại.</string>
+    <string name="agvn_nc_nen_place_unknown">App không tìm được thư mục riêng của game này nên không chuyển được. Hãy thêm lại game từ thư mục của nó rồi thử lại.</string>
+    <string name="agvn_nc_nen_place_no_room">Nơi chuyển tới còn thiếu khoảng %1$s chỗ trống.</string>
+    <string name="agvn_nc_nen_place_to_card">Chuyển cả thư mục game (%1$s) sang thẻ nhớ?\n\nBộ nhớ máy sẽ trống thêm, nhưng game sẽ mở và tải cảnh chậm hơn. Khi tháo thẻ thì không chơi được game này. Save vẫn còn.</string>
+    <string name="agvn_nc_nen_place_to_phone">Chuyển cả thư mục game (%1$s) từ thẻ nhớ về bộ nhớ máy?\n\nGame sẽ mở và tải cảnh nhanh hơn. Save vẫn còn.</string>
+    <string name="agvn_nc_nen_place_yes">Chuyển</string>
 </resources>

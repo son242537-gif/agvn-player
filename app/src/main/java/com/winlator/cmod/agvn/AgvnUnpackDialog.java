@@ -52,8 +52,10 @@ public final class AgvnUnpackDialog {
 
     private final MainActivity a;
     private final File archive;
-    /** The folder it is unpacked in; null: the games folder, as a game. */
+    /** The folder it is unpacked in; null: a games folder, as a game. */
     private final File place;
+    /** That games folder; null until it is known: the phone's, or where an earlier run of a set left a part. */
+    private volatile File root;
     private final Done done;
     /** How many passwords the player typed that did not open the archive. */
     private int wrong;
@@ -69,9 +71,14 @@ public final class AgvnUnpackDialog {
         this.done = done;
     }
 
-    /** {@code password}: tried first (the outer archive's, for one found inside it), or null. */
-    static void start(MainActivity activity, File archive, String password, Done done) {
-        new AgvnUnpackDialog(activity, archive, null, done).run(password, true);
+    /**
+     * {@code password}: tried first (the outer archive's, for one found inside it), or null. {@code root}: the games
+     * folder (that of the outer archive's files), or null.
+     */
+    static void start(MainActivity activity, File archive, String password, File root, Done done) {
+        AgvnUnpackDialog dialog = new AgvnUnpackDialog(activity, archive, null, done);
+        dialog.root = root;
+        dialog.run(password, true);
     }
 
     /** Into a folder of {@code place}, for what is no game of its own ({@link AgvnPatchGame}). */
@@ -167,7 +174,9 @@ public final class AgvnUnpackDialog {
         };
         WORK.execute(() -> {
             if (source == null) source = AgvnArchiveSeries.last(archive);
-            AgvnUnpackKeys keys = new AgvnUnpackKeys(key -> AgvnUnpack.extract(source, key, place != null ? place : AgvnGameImporter.getGamesRoot(), sevenZip, listener),
+            if (root == null) root = AgvnUnpackSpent.root(source, AgvnGameImporter.gamesRoots());
+            if (root == null) root = AgvnGameImporter.getGamesRoot();
+            AgvnUnpackKeys keys = new AgvnUnpackKeys(key -> AgvnUnpack.extract(source, key, place != null ? place : root, sevenZip, listener),
                     AgvnPasswords.of(app));
             AgvnUnpack.Result result = null;
             AgvnUnpackException error = null;
@@ -180,6 +189,8 @@ public final class AgvnUnpackDialog {
                 error = new AgvnUnpackException(Reason.DAMAGED, null, 0, t);
             }
             if (result != null) AgvnNewArchive.unpacked(app, archive);
+            boolean room = error != null && error.total > 0 && !error.kept && place == null; // more of it could be had
+            AgvnMemoryCard card = room ? AgvnMemoryCard.find() : null, other = card != null && !card.holds(root) ? card : null;
             AgvnUnpack.Result unpacked = result;
             AgvnUnpackException failure = error;
             main.post(() -> {
@@ -189,13 +200,14 @@ public final class AgvnUnpackDialog {
                 AgvnUnpackService.end(app, cancel, watching ? null : AgvnUnpackPassword.notice(a, archive.getName(), failure));
                 if (gone) return; // the folder is in AGVN: "Thêm game" finds it
                 dialog.dismiss();
-                if (unpacked == null) failed(password, guessed, failure);
+                if (unpacked == null) failed(password, guessed, failure, room, other);
                 else done.onUnpacked(unpacked, keys.opened);
             });
         });
     }
 
-    private void failed(String given, boolean guessed, AgvnUnpackException e) {
+    /** {@code room}: only that was lacking, before anything was unpacked. {@code card}: where the game may go instead. */
+    private void failed(String given, boolean guessed, AgvnUnpackException e, boolean room, AgvnMemoryCard card) {
         String password = guessed ? null : given;
         android.util.Log.w("AGVN", "unpack " + archive.getName() + ": " + e.getMessage(), e.getCause());
         switch (e.reason) {
@@ -217,13 +229,13 @@ public final class AgvnUnpackDialog {
                 Toast.makeText(a, R.string.agvn_unpack_cancelled, Toast.LENGTH_SHORT).show();
                 break;
             default:
-                if (e.fitsDeleting && place == null) {
-                    AgvnUnpackRoom.askDeleting(a, e, () -> {
-                        deletes = true;
-                        run(given, guessed);
-                    });
-                    break;
-                }
+                if (room && AgvnUnpackRoom.offer(a, e, card, () -> {
+                    root = card.games();
+                    run(given, guessed);
+                }, () -> {
+                    deletes = true;
+                    run(given, guessed);
+                })) break;
                 new AlertDialog.Builder(a)
                         .setTitle(R.string.agvn_unpack_failed_title)
                         .setMessage(AgvnUnpackPassword.message(a, e))

@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.util.List;
 import java.util.Properties;
 import java.util.regex.Matcher;
 
@@ -59,6 +60,13 @@ final class AgvnUnpackSpent {
             if (spent != null && place.equals(spent.list.getProperty("place")) && series.baseName.equalsIgnoreCase(spent.list.getProperty("name"))
                     && series.kind.equalsIgnoreCase(spent.list.getProperty("kind"))) return spent;
         }
+        return null;
+    }
+
+    /** The one of {@code roots} that keeps something of the series {@code picked} is one of; null for none. */
+    static File root(File picked, List<File> roots) {
+        AgvnArchiveSeries series = AgvnArchiveSeries.find(picked);
+        if (series != null) for (File root : roots) if (find(series, root) != null) return root;
         return null;
     }
 

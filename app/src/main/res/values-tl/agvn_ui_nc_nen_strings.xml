@@ -65,4 +65,17 @@
     <string name="agvn_nc_nen_deleting_title">Kulang ang espasyo para sa lahat ng archive</string>
     <string name="agvn_nc_nen_deleting_ask">Mga %1$s pa ang kailangan para maitabi ang mga archive habang ine-extract ang laro.\n\nPuwedeng burahin ng app ang bawat archive pagkatapos itong ma-extract para magkaroon ng espasyo. Hindi na maibabalik ang mga nabura. Kung sira ang kasunod na file, iyon lang ang kailangan mong i-download ulit.\n\nPayag ka ba?</string>
     <string name="agvn_nc_nen_deleting_yes">I-extract at burahin</string>
+    <string name="agvn_nc_nen_card_title">Kulang ang espasyo sa phone</string>
+    <string name="agvn_nc_nen_card_ask">Kulang pa ng mga %1$s ang storage ng phone para ma-extract ang larong ito. May %2$s na bakante sa SD card.\n\nI-extract sa SD card? Mas mabagal magbukas at mag-load ang laro sa card.</string>
+    <string name="agvn_nc_nen_card_yes">I-extract sa SD card</string>
+    <string name="agvn_nc_nen_card_old_android">Sapat ang espasyo sa SD card, pero hindi pinapayagan ng Android sa phone na ito na magsulat ang app sa card. Kailangan nito ang Android 11 o mas bago.</string>
+    <string name="agvn_nc_nen_card_big_file">Sapat ang espasyo sa SD card, pero FAT32 ang card at hindi nito kaya ang file na lampas 4 GB tulad ng nasa larong ito. Para magamit, kopyahin muna sa PC ang lahat ng laman ng card, saka i-format ito bilang exFAT.</string>
+    <string name="agvn_nc_nen_place_action">Ilipat sa SD card o storage ng phone</string>
+    <string name="agvn_nc_nen_place_no_card">Walang nakitang SD card ang app sa phone.</string>
+    <string name="agvn_nc_nen_place_shared">May iba pang laman ang folder ng larong ito, kaya hindi ito ililipat ng app. Ilagay ang laro sa sarili nitong folder, saka idagdag ulit.</string>
+    <string name="agvn_nc_nen_place_unknown">Hindi nakita ng app ang sariling folder ng larong ito, kaya hindi ito mailipat. Idagdag ulit ang laro mula sa folder nito, saka subukan ulit.</string>
+    <string name="agvn_nc_nen_place_no_room">Kulang pa ng mga %1$s na bakanteng espasyo ang paglilipatan.</string>
+    <string name="agvn_nc_nen_place_to_card">Ilipat ang buong folder ng laro (%1$s) sa SD card?\n\nLuluwag ang phone, pero mas mabagal magbukas at mag-load ang laro. Hindi ito malalaro kapag tinanggal ang card. Mananatili ang mga save.</string>
+    <string name="agvn_nc_nen_place_to_phone">Ilipat ang buong folder ng laro (%1$s) mula sa SD card papunta sa storage ng phone?\n\nMas mabilis magbukas at mag-load ang laro. Mananatili ang mga save.</string>
+    <string name="agvn_nc_nen_place_yes">Ilipat</string>
 </resources>

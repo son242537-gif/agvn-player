@@ -22,6 +22,7 @@ import org.junit.rules.TemporaryFolder;
 
 import java.io.File;
 import java.nio.file.Files;
+import java.util.Arrays;
 import java.util.Random;
 import java.util.function.BooleanSupplier;
 
@@ -119,6 +120,8 @@ public class AgvnUnpackSpentTest {
         assertEquals(Reason.NO_SPACE, e.reason);
         assertTrue("the question can be asked", e.fitsDeleting);
         assertFalse(e.kept);
+        assertEquals("what a memory card must have room for", 3 * BIG + 18, e.total);
+        assertEquals(BIG, e.largest);
         for (File f : set) assertTrue("nothing is deleted without it", f.exists());
         assertEquals(0, games.list().length);
         assertFalse("not enough even so", stopped(set[0], null, new AgvnUnpackFixtures.Quiet(), AgvnUnpack.SPARE_BYTES + 1_000).fitsDeleting);
@@ -212,6 +215,10 @@ public class AgvnUnpackSpentTest {
         }
         AgvnUnpack.Result r = AgvnUnpack.extract(other, null, games, new AgvnUnpackFixtures.Quiet());
         AgvnUnpackFixtures.delete(r.dir);
+        File card = tmp.newFolder("card");
+        assertEquals("found in whichever games folder it is", games, AgvnUnpackSpent.root(set[2], Arrays.asList(card, games)));
+        assertNull(AgvnUnpackSpent.root(set[2], Arrays.asList(card, new File(card, "AGVN"))));
+        assertNull(AgvnUnpackSpent.root(other, Arrays.asList(card, games)));
         whole(AgvnUnpack.extract(set[2], null, games, null, agreed(), SHORT));
     }
 

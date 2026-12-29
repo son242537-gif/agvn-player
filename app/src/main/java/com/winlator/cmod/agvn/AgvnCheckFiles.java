@@ -28,7 +28,7 @@ public final class AgvnCheckFiles {
     public static void start(Context screen, Shortcut game) {
         if (!(screen instanceof MainActivity)) return;
         MainActivity a = (MainActivity) screen;
-        File dir = AgvnImportTwin.folderOf(game);
+        File dir = AgvnImportTwin.folderOf(AgvnShortcutReload.of(game));
         AgvnFileWork.start(a, a.getString(R.string.agvn_nc_nen_check_title, game.name), R.string.agvn_nc_nen_check_progress, game.name,
                 listener -> AgvnFileCheck.run(dir, listener), check -> told(a, game.name, check),
                 check -> show(a, (dir != null ? dir.getName() : game.name) + AgvnFileList.EXTENSION, check));

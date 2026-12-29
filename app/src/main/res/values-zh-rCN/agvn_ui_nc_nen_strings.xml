@@ -65,4 +65,17 @@
     <string name="agvn_nc_nen_deleting_title">空间不够放下整套文件</string>
     <string name="agvn_nc_nen_deleting_ask">要同时保留压缩包并解压游戏，还差约 %1$s。\n\n应用可以每解压完一个压缩包就立即删除它，以腾出空间。删除的文件无法恢复。如果后面的某个文件损坏，只需重新下载那一个。\n\n是否同意？</string>
     <string name="agvn_nc_nen_deleting_yes">边解压边删除</string>
+    <string name="agvn_nc_nen_card_title">手机空间不足</string>
+    <string name="agvn_nc_nen_card_ask">解压这个游戏，手机存储还差约 %1$s。存储卡还有 %2$s 可用空间。\n\n要解压到存储卡吗？放在卡上的游戏打开和加载会更慢。</string>
+    <string name="agvn_nc_nen_card_yes">解压到存储卡</string>
+    <string name="agvn_nc_nen_card_old_android">存储卡空间足够，但这部手机的 Android 不允许应用写入存储卡。需要 Android 11 或更高版本。</string>
+    <string name="agvn_nc_nen_card_big_file">存储卡空间足够，但卡的格式是 FAT32，放不下这个游戏里超过 4 GB 的文件。如需使用，请先把卡上的全部数据复制到电脑，再把卡格式化为 exFAT。</string>
+    <string name="agvn_nc_nen_place_action">移到存储卡或手机存储</string>
+    <string name="agvn_nc_nen_place_no_card">应用没有在手机中找到存储卡。</string>
+    <string name="agvn_nc_nen_place_shared">这个游戏的文件夹里还有其他内容，所以应用不会移动它。请把游戏放进单独的文件夹，再重新添加。</string>
+    <string name="agvn_nc_nen_place_unknown">应用找不到这个游戏自己的文件夹，无法移动。请从游戏所在的文件夹重新添加，然后再试。</string>
+    <string name="agvn_nc_nen_place_no_room">目标位置还差约 %1$s 可用空间。</string>
+    <string name="agvn_nc_nen_place_to_card">要把整个游戏文件夹（%1$s）移到存储卡吗？\n\n手机会腾出空间，但游戏打开和加载会更慢。取出存储卡后无法玩这个游戏。存档会保留。</string>
+    <string name="agvn_nc_nen_place_to_phone">要把整个游戏文件夹（%1$s）从存储卡移回手机存储吗？\n\n游戏打开和加载会更快。存档会保留。</string>
+    <string name="agvn_nc_nen_place_yes">移动</string>
 </resources>

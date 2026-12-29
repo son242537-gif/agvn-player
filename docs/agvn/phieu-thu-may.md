@@ -177,6 +177,11 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
     hỏi "Không đủ chỗ cho cả bộ". "Hủy": không tệp nào mất. Đồng ý, rồi khi part1 đã biến khỏi Download thì buộc dừng app (lần
     nữa: tắt nguồn). Mở lại: "Có phần giải nén dở" với "Giải nén tiếp"; bấm thì chạy tiếp từ phần còn lại, game đủ tệp và vào
     được, part3 còn nguyên tới lúc app hỏi xóa.
+13. Máy Android 11 trở lên có thẻ nhớ: "Thêm game" và "Chọn thư mục khác" thấy thẻ và game trên thẻ. Máy gần đầy, giải nén
+    một game: app mời "Giải nén vào thẻ nhớ"; đồng ý thì game nằm ở `AGVN` trên thẻ, thêm được, chơi được. Thẻ FAT32 với game
+    có tệp trên 4 GB: app nói vì sao không được. Cắm USB thay thẻ: không mời.
+14. Trang của game → "Nâng cao" → "Chuyển sang thẻ nhớ hoặc bộ nhớ máy" (máy không có thẻ: không có nút). Chuyển sang thẻ rồi
+    chuyển về: mỗi lần đều vào được game, còn save, còn bìa. Máy Android 9 hoặc 10 có thẻ: app nói cần Android 11.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

@@ -65,4 +65,17 @@
     <string name="agvn_nc_nen_deleting_title">พื้นที่ไม่พอสำหรับทั้งชุด</string>
     <string name="agvn_nc_nen_deleting_ask">ยังขาดอีกประมาณ %1$s หากจะเก็บไฟล์บีบอัดไว้พร้อมกับแตกไฟล์เกม\n\nแอปสามารถลบไฟล์บีบอัดแต่ละไฟล์ทันทีที่แตกเสร็จ เพื่อให้มีที่ว่าง ไฟล์ที่ลบแล้วกู้คืนไม่ได้ ถ้าไฟล์ถัดไปเสีย ให้ดาวน์โหลดเฉพาะไฟล์นั้นใหม่\n\nตกลงไหม</string>
     <string name="agvn_nc_nen_deleting_yes">แตกไฟล์แล้วลบ</string>
+    <string name="agvn_nc_nen_card_title">พื้นที่ในเครื่องไม่พอ</string>
+    <string name="agvn_nc_nen_card_ask">พื้นที่ในเครื่องยังขาดอีกประมาณ %1$s สำหรับแตกไฟล์เกมนี้ การ์ด SD มีที่ว่าง %2$s\n\nจะแตกไฟล์ลงการ์ด SD ไหม เกมที่อยู่ในการ์ดจะเปิดและโหลดช้ากว่า</string>
+    <string name="agvn_nc_nen_card_yes">แตกไฟล์ลงการ์ด SD</string>
+    <string name="agvn_nc_nen_card_old_android">การ์ด SD มีที่ว่างพอ แต่ Android ในเครื่องนี้ไม่อนุญาตให้แอปเขียนลงการ์ด ต้องใช้ Android 11 ขึ้นไป</string>
+    <string name="agvn_nc_nen_card_big_file">การ์ด SD มีที่ว่างพอ แต่การ์ดเป็นแบบ FAT32 ซึ่งเก็บไฟล์ที่ใหญ่กว่า 4 GB แบบในเกมนี้ไม่ได้ ถ้าต้องการใช้ ให้คัดลอกข้อมูลทั้งหมดในการ์ดไปที่คอมพิวเตอร์ แล้วฟอร์แมตการ์ดเป็น exFAT</string>
+    <string name="agvn_nc_nen_place_action">ย้ายไปการ์ด SD หรือที่เก็บข้อมูลในเครื่อง</string>
+    <string name="agvn_nc_nen_place_no_card">แอปไม่พบการ์ด SD ในเครื่อง</string>
+    <string name="agvn_nc_nen_place_shared">โฟลเดอร์ของเกมนี้มีอย่างอื่นอยู่ด้วย แอปจึงไม่ย้ายให้ ให้วางเกมไว้ในโฟลเดอร์ของตัวเอง แล้วเพิ่มเกมใหม่</string>
+    <string name="agvn_nc_nen_place_unknown">แอปไม่พบโฟลเดอร์ของเกมนี้โดยเฉพาะ จึงย้ายไม่ได้ ให้เพิ่มเกมใหม่จากโฟลเดอร์ของเกม แล้วลองอีกครั้ง</string>
+    <string name="agvn_nc_nen_place_no_room">ปลายทางยังขาดที่ว่างอีกประมาณ %1$s</string>
+    <string name="agvn_nc_nen_place_to_card">ย้ายทั้งโฟลเดอร์เกม (%1$s) ไปการ์ด SD ไหม\n\nเครื่องจะมีที่ว่างเพิ่ม แต่เกมจะเปิดและโหลดช้าลง ถ้าถอดการ์ดออกจะเล่นเกมนี้ไม่ได้ เซฟยังอยู่</string>
+    <string name="agvn_nc_nen_place_to_phone">ย้ายทั้งโฟลเดอร์เกม (%1$s) จากการ์ด SD กลับมาที่เครื่องไหม\n\nเกมจะเปิดและโหลดเร็วขึ้น เซฟยังอยู่</string>
+    <string name="agvn_nc_nen_place_yes">ย้าย</string>
 </resources>

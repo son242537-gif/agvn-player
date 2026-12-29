@@ -524,7 +524,7 @@
     <string name="agvn_unpack_err_no_space">Kulang ang bakanteng espasyo: mga %1$s pa ang kailangan. Magbura ng ilang app, larawan o video, saka subukan ulit.</string>
     <string name="agvn_unpack_err_method">Gumagamit ang archive na ito ng compression na hindi pa nababasa ng app. I-extract ito gamit ang ZArchiver sa Internal storage/AGVN, saka pindutin ang \"Magdagdag ng game\" gaya ng dati.</string>
     <string name="agvn_unpack_err_not_archive">Hindi ZIP, RAR, 7z, TAR o ISO ang file na ito.</string>
-    <string name="agvn_unpack_err_write">Hindi makasulat sa Internal storage/AGVN (%1$s). Tingnan ang pahintulot sa storage at bakanteng espasyo, saka subukan ulit.</string>
+    <string name="agvn_unpack_err_write">Hindi makasulat sa folder na AGVN (%1$s). Tingnan ang pahintulot sa storage at bakanteng espasyo, saka subukan ulit.</string>
     <string name="agvn_unpack_err_damaged_file">Sira ang archive sa file na \"%1$s\", kadalasan dahil hindi kumpleto ang download. Hindi mali ang password. I-download ulit ang archive, saka subukan ulit.</string>
     <string name="agvn_unpack_err_damaged">Sira ang archive o hindi natapos ang download. I-download ulit, saka subukan ulit.</string>
     <string name="agvn_redownload">Burahin ang lumang archive at i-download ulit gamit ang Cốc Cốc o ADM. Habang nagda-download, huwag magpalipat-lipat ng tab o app, at panatilihing bukas ang screen para hindi maputol ang download.</string>
