@@ -15,6 +15,7 @@
 param(
     [switch]$BanThu,
     [string]$SoVoi,   # tệp agvn-update.txt vừa đăng: trang Releases phải cho ra đúng tệp này
+    [switch]$KhongTaiApk,   # chỉ đọc tệp phiên bản, khi APK không đổi (doi-ti-le.ps1)
     [string]$MayChu   # thư mục đóng vai trang Releases khi diễn tập
 )
 $ErrorActionPreference = "Continue"
@@ -49,7 +50,10 @@ try {
     if ($wrong) { Show-Result "tệp phiên bản trên trang Releases: $wrong" }
     elseif (-not $offered) { Show-Result "tệp phiên bản không chỉ tới bản nào mà điện thoại nhận" }
     else {
-        Show-Result "" "điện thoại đọc được: bản $($version.Name), mã $($version.Code)"
+        $told = "$(if ($version.Share -lt 100) { ", app tự báo cho $($version.Share)% số máy" })" +
+            "$(if ($version.Bad) { ", ghi là bản lỗi: $($version.Bad -join ', ')" })"
+        Show-Result "" "điện thoại đọc được: bản $($version.Name), mã $($version.Code)$told"
+        if ($KhongTaiApk) { exit 0 }
         Write-Host "Tải APK như điện thoại ($([math]::Round($version.Size / 1MB)) MB)..."
         $apk = "$box\AGVN-Player.apk"
         foreach ($try in 1..3) {

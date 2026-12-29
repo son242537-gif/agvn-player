@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the app's own update. -->
+<resources>
+    <string name="agvn_nc_update_bad">Bản bạn đang dùng có lỗi, nên cập nhật.</string>
+</resources>

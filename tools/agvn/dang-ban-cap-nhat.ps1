@@ -22,6 +22,10 @@
 
   Đăng xong, script tải lại bản đó như một điện thoại để kiểm (kiem-ban-dang.ps1). Bản lỗi thì rút: rut-ban.ps1.
 
+  Ra bản từng đợt: thêm -TiLe 20 thì app chỉ tự báo bản này cho 20% số máy. Một hai ngày sau không ai báo lỗi thì báo
+  cho mọi máy bằng doi-ti-le.ps1. Ai tự bấm "Kiểm tra cập nhật" vẫn thấy bản mới ngay. Máy đang ở một bản đã rút, hoặc
+  bản kể ở -BanLoi, thì được báo ngay, không phải chờ tới lượt.
+
   Windows mặc định không cho chạy file .ps1, nên gọi qua "powershell -ExecutionPolicy Bypass -File" (chỉ cho lần chạy đó).
 
 .EXAMPLE
@@ -30,6 +34,8 @@
   powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -DryRun
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -BanThu
+.EXAMPLE
+  powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -TiLe 20
 #>
 param(
     [string]$Notes = "",
@@ -37,6 +43,8 @@ param(
     [string]$Keystore = "C:\AGVN\Keys\keystore.properties",
     [switch]$BanThu,
     [switch]$DryRun,
+    [int]$TiLe = 100,   # bao nhiêu phần trăm số máy được app tự báo có bản này (máy nhận bản thử thì luôn được báo)
+    [string]$BanLoi,   # tên bản biết là lỗi mà chưa rút, ví dụ 0.1.149; nhiều tên thì cách nhau bằng dấu phẩy
     [int]$TangToiDa = 15,
     [string]$ChoQuaQuet,   # tên cảnh báo virus đã kiểm và chắc là báo nhầm, nhiều tên thì cách nhau bằng dấu ;
     [string]$MayChu   # thư mục đóng vai trang phát hành khi diễn tập (tools\agvn\tests\test_dang_ban.py)
@@ -46,6 +54,11 @@ $ErrorActionPreference = "Continue"
 . "$PSScriptRoot\ham-chung.ps1"
 
 if (-not (Test-Path gradlew.bat)) { Stop-With "Hãy chạy script trong thư mục mã nguồn (C:\AGVN\ap)." }
+if ($TiLe -lt 0 -or $TiLe -gt 100) { Stop-With "-TiLe là một số từ 0 tới 100." }
+$bad = @($BanLoi -split '[\s,;]+' | Where-Object { $_ })
+if ($bad -notmatch '^\d+\.\d+\.\d+(-thu\d+)?$') {
+    Stop-With "-BanLoi ghi tên bản đúng như trong app, ví dụ 0.1.149 hoặc 0.1.150-thu165."
+}
 # Without git the checks below would fail silently and the release would have no commit to point at
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Stop-With "PowerShell này không thấy Git: winget install --id Git.Git -e, rồi mở PowerShell mới." }
 if (-not $DryRun) {
@@ -91,7 +104,10 @@ if (-not $DryRun) {
     if ($LASTEXITCODE -ne 0) { Stop-With "Không đọc được danh sách bản trên GitHub, nên không biết mã của bản thử. Kiểm tra mạng rồi chạy lại." }
 }
 $before = $last   # the APK the new one's size is compared with: a test build taken back names none
+# Bad versions, for the phones that are still on one: those the last file named, and all that were taken back
+$bad += @($last.Bad) + @($others | Where-Object { $_ -match '^v\d' } | ForEach-Object { $_.Substring(1) })
 foreach ($other in @($others | ForEach-Object { Read-Version "download/$_/agvn-update.txt" })) {
+    $bad += $(if ($other.Ok) { $other.Bad } else { $other.Name })
     if ($last -and $other.Code -gt $last.Code) { $last = $other }
     if ($before -and $other.Ok -and $other.Code -gt $before.Code) { $before = $other }
 }
@@ -174,6 +190,9 @@ if ($found) {
 }
 $lines = @("# AGVN Player: thông tin bản cập nhật cho mục Cập nhật ứng dụng", "versionCode=$code", "versionName=$buildName",
     "apk=$Releases/download/$tag/$apkName", "size=$size", "sha256=$hash")
+if ($TiLe -lt 100) { $lines += "share=$TiLe" }
+$bad = @($bad | Where-Object { $_ } | Select-Object -Unique)
+if ($bad) { $lines += "bad=$($bad -join ',')" }
 foreach ($line in ($Notes -split "`r?`n")) { if ($line.Trim()) { $lines += "notes=$($line.Trim())" } }
 $manifest = Join-Path $out "agvn-update.txt"
 $notesFile = Join-Path $out "ghi-chu.txt"
@@ -235,6 +254,11 @@ if ($BanThu) {
     Write-Host "Xong: bản thử $buildName đã đăng. Chỉ máy đã bật 'Nhận bản thử' (Cài đặt > Cập nhật ứng dụng) mới thấy." -ForegroundColor Green
 } else {
     Write-Host "Xong: AGVN Player $name đã đăng. Trên điện thoại: Cài đặt > Cập nhật ứng dụng > Kiểm tra cập nhật." -ForegroundColor Green
+    if ($TiLe -lt 100) {
+        Write-Host ("App chỉ tự báo bản này cho $TiLe% số máy. Một hai ngày nữa xem nhật ký khách gửi, không ai báo " +
+            "lỗi thì báo cho mọi máy: powershell -ExecutionPolicy Bypass -File .\tools\agvn\doi-ti-le.ps1 -Ban $name " +
+            "-TiLe 100") -ForegroundColor Yellow
+    }
 }
 Write-Host "Muốn cài bằng cáp thì dùng đúng APK này: adb install -r $apk"
 # The version to go back to gets old unnoticed: said here once the last one chosen is more than a month old

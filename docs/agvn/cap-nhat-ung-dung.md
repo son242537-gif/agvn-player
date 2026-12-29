@@ -8,8 +8,11 @@ cần bấm "Cập nhật", rồi bấm "Cập nhật" thêm một lần trên h
 - **Tự kiểm tra:**
   - Mỗi ngày một lần, khi mở app, app xem có bản mới không.
   - Nếu có, app hiện "Có bản mới x.y.z" kèm ghi chú và dung lượng. Người chơi chọn "Cập nhật" hoặc "Để sau".
+  - Bản ra từng đợt thì máy chưa tới lượt không thấy gì. Máy đang ở một bản biết là lỗi thì được báo ngay, kèm câu "Bản
+    bạn đang dùng có lỗi, nên cập nhật."
   - Tắt được trong Cài đặt → Cập nhật ứng dụng.
-- **Kiểm tra bằng tay:** Cài đặt → **Cập nhật ứng dụng** → **Kiểm tra cập nhật**.
+- **Kiểm tra bằng tay:** Cài đặt → **Cập nhật ứng dụng** → **Kiểm tra cập nhật**. Luôn thấy bản mới nhất, không phải
+  chờ tới lượt.
 - **Chấm đỏ:** khi có bản mới, nút "Cài đặt" (thanh dưới, thanh bên khi xoay ngang, biểu tượng ở thư viện) và mục
   "Cập nhật ứng dụng" có chấm đỏ. Chấm mất khi máy đã lên bản đó.
 - **Thông báo của Android:** mỗi ngày một lần, app kiểm tra ngầm (cần mạng), kể cả khi người chơi không mở app. Có bản
@@ -52,6 +55,29 @@ Quyết định của anh Sơn ngày 01/12/2026, thay cho "một kênh, không c
 powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -BanThu
 ```
 
+## Ra bản từng đợt
+
+Bản cho mọi máy có thể báo cho một phần số máy trước, để một bản lỗi không tới mọi máy cùng lúc:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\agvn\dang-ban-cap-nhat.ps1 -TiLe 20         # đăng, báo cho 20% số máy
+powershell -ExecutionPolicy Bypass -File .\tools\agvn\doi-ti-le.ps1 -Ban 0.1.149 -TiLe 100   # sau đó báo cho mọi máy
+```
+
+- **Giữa hai lệnh chờ một hai ngày**, xem nhật ký khách gửi. Lệnh thứ hai chỉ sửa một dòng trong tệp phiên bản, không
+  dựng lại gì. Có lỗi nặng thì rút bản đó (mục dưới), đừng hạ tỉ lệ. Không ghi `-TiLe` thì mọi máy được báo ngay.
+- **Máy nào được báo trước:** mỗi máy tự bốc một số từ 0 tới 99 rồi giữ lại (`AgvnUpdateTurn`). Kiểm tra cập nhật không
+  gửi số đó đi; nó chỉ có trong nhật ký mà người chơi tự gửi (`agvn_update_draw`). Mỗi bản bắt đầu từ những số khác, để
+  không phải lúc nào cũng cùng một nhóm máy gặp lỗi trước. Tăng tỉ lệ thì máy đã được báo vẫn được báo.
+- **Không phải chờ tới lượt:** ai tự bấm "Kiểm tra cập nhật", máy bật "Nhận bản thử", và máy đang ở một bản biết là lỗi.
+  Link tải chung cũng ra bản mới ngay.
+- **Bản biết là lỗi:** script đăng bản tự ghi mọi bản đã rút bằng `rut-ban.ps1`. Bản lỗi mà không rút thì ghi thêm lúc
+  đăng bản sửa: `-BanLoi 0.1.149`. Những bản sau đó tự ghi tiếp.
+- Trong `agvn-update.txt`, đó là hai dòng `share=20` và `bad=0.1.149,0.1.150-thu165`. Thiếu dòng `share=` hoặc ghi sai
+  số thì app coi như 100.
+- **Máy ở bản mang mã 162 trở về trước** không hiểu hai dòng này nên vẫn được báo ngay. Vì vậy bản đầu tiên có tính năng
+  này còn tới mọi máy cùng lúc, từ bản kế tiếp mới ra từng đợt được.
+
 ## Quay về bản cũ khi bản mới lỗi
 
 **Việc đầu tiên: rút bản lỗi**, để không máy nào nhận thêm nó. Khoảng một phút, không phải dựng gì (thêm `-DryRun` để
@@ -66,7 +92,8 @@ powershell -ExecutionPolicy Bypass -File .\tools\agvn\rut-ban.ps1 -Ban 0.1.149-t
   lại bản trước. Chấm đỏ mất ở lần kiểm tra kế tiếp của máy, trong vòng một ngày.
 - **Bản thử:** `agvn-update.txt` của nó không còn dòng `apk=`, nên máy bật "Nhận bản thử" chỉ thấy bản cho mọi máy.
 - **Không cứu được máy đã lên bản lỗi**, và máy đang tải dở nó ngay lúc đó: Android không cho lùi. Những máy này chỉ
-  hết lỗi khi có bản mới mang mã cao hơn bản bị rút. Script đăng bản tự đòi mã như vậy.
+  hết lỗi khi có bản mới mang mã cao hơn bản bị rút. Script đăng bản tự đòi mã như vậy, và ghi bản đã rút vào tệp phiên
+  bản để các máy này được báo ngay, kể cả khi bản mới ra từng đợt.
 - Không xoá APK nào: bản bị rút vẫn ở trang Releases, tên có thêm "(đã rút)".
 
 Android không cài đè bản có mã thấp hơn, nên "quay về" nghĩa là **phát hành lại mã nguồn cũ với mã phiên bản cao hơn**.
@@ -140,7 +167,7 @@ Script làm những việc sau:
    tệp nằm trong `C:\_gamesafe_work` (Dev Drive) thì Defender báo sạch mà không xem. Kiểm kỹ rồi và chắc là báo nhầm thì
    chạy lại, thêm `-ChoQuaQuet "<tên cảnh báo>"`; cảnh báo tên khác vẫn làm script dừng.
 6. Tạo `build\agvn-update\AGVN-Player.apk` và `agvn-update.txt` (mã, tên, đường tải, dung lượng,
-   SHA-256, ghi chú).
+   SHA-256, ghi chú, thêm tỉ lệ số máy và các bản lỗi nếu có).
 7. Đăng release `v<phiên bản>`. Release được tạo ở dạng nháp, tải đủ hai file lên rồi mới công bố. Nhờ vậy điện
    thoại không bao giờ thấy thông tin trỏ tới một APK chưa có.
 8. Kiểm lại như một điện thoại (`kiem-ban-dang.ps1`): đọc `agvn-update.txt` ở địa chỉ công khai, tải APK nó chỉ, so
@@ -208,12 +235,14 @@ Khoá ký chỉ nằm trên PC của anh Sơn. Kẻ xấu có sửa được fil
 thoại không cài.
 
 App không gửi gì về máy điện thoại, chỉ tải hai file công khai. Đây là ngoại lệ đã được anh Sơn đồng ý, ghi ở quy
-định 3 trong `CLAUDE.md`. Lần kiểm tra ngầm mỗi ngày (`AgvnUpdateJob`) cũng chỉ đọc `agvn-update.txt` như vậy.
+định 3 trong `CLAUDE.md`. Lần kiểm tra ngầm mỗi ngày (`AgvnUpdateJob`) cũng chỉ đọc `agvn-update.txt` như vậy. Bản ra
+từng đợt thì máy tự xét đã tới lượt mình chưa, không hỏi ai.
 
 ## Mã nguồn
 
 - `app/src/main/java/com/winlator/cmod/agvn/`:
   - `AgvnUpdateInfo`: đọc `agvn-update.txt`;
+  - `AgvnUpdateTurn`: bản ra từng đợt đã tới lượt máy này chưa;
   - `AgvnUpdater`: tải, tải tiếp, kiểm tra, dọn file;
   - `AgvnUpdateDialogs`: mục Cài đặt và kiểm tra mỗi ngày;
   - `AgvnUpdateInstall`: tải có thanh tiến độ và mở trình cài của Android;
@@ -221,8 +250,9 @@ App không gửi gì về máy điện thoại, chỉ tải hai file công khai.
   - `AgvnUpdateJob`: kiểm tra ngầm mỗi ngày (JobScheduler) và thông báo.
 - Quyền `REQUEST_INSTALL_PACKAGES` và `cache-path` `updates/` trong `res/xml/file_paths.xml` (FileProvider có sẵn).
 - `tools/agvn/dang-ban-cap-nhat.ps1`: script đăng bản. `kiem-ban-dang.ps1` kiểm bản đang đăng (chỉ đọc, chạy lúc nào
-  cũng được), `rut-ban.ps1` rút bản lỗi, `ham-chung.ps1` là phần dùng chung. Bài thử `test_dang_ban.py` và
-  `test_rut_ban.py` chạy cả ba với một thư mục đóng vai trang Releases, không đụng tới GitHub.
+  cũng được), `doi-ti-le.ps1` đổi tỉ lệ số máy được báo, `rut-ban.ps1` rút bản lỗi, `ham-chung.ps1` là phần dùng chung.
+  Bài thử `test_dang_ban.py`, `test_doi_ti_le.py` và `test_rut_ban.py` chạy chúng với một thư mục đóng vai trang
+  Releases, không đụng tới GitHub.
 
 ## Khi có lỗi
 

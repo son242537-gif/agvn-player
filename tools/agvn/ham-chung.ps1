@@ -31,7 +31,7 @@ function Get-PublicSize($path) {
 
 # agvn-update.txt read by the phone's rules (AgvnUpdateInfo.parse): Ok is false where a phone finds no version in it
 function ConvertTo-Version([string]$text) {
-    $v = @{ Code = 0; Name = ""; Apk = ""; Size = [long]0; Sha256 = ""; Ok = $true }
+    $v = @{ Code = 0; Name = ""; Apk = ""; Size = [long]0; Sha256 = ""; Share = 100; Bad = @(); Ok = $true }
     foreach ($line in ($text -split "`r?`n")) {
         if ($line.Trim().StartsWith("#") -or $line.Trim() -notmatch '^([^=]+?)\s*=\s*(.*)$') { continue }
         $value = $Matches[2]
@@ -41,6 +41,8 @@ function ConvertTo-Version([string]$text) {
             "apk" { $v.Apk = $value }
             "size" { if ($value -match '^\d{1,15}$') { $v.Size = [long]$value } else { $v.Ok = $false } }
             "sha256" { $v.Sha256 = $value.ToLowerInvariant() }
+            "share" { if ($value -match '^\d{1,3}$') { $v.Share = [int]$value } }
+            "bad" { $v.Bad = @($value -split '\s*,\s*' | Where-Object { $_ }) }
         }
     }
     $v.Ok = $v.Ok -and $v.Code -gt 0 -and $v.Name -ne "" -and $v.Size -gt 0 -and $v.Sha256 -match '^[0-9a-f]{64}$' -and

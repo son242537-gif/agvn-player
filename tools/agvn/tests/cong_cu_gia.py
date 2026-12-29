@@ -73,6 +73,12 @@ def gh(root, args):
         names = [{"name": name} for name in releases[tag]["files"]]
         print(str(releases[tag]["draft"]).lower() if "--jq" in given else json.dumps({"assets": names}))
         return 0
+    if action == "upload" and os.environ.get("AGVN_GIA_HONG") == "giua chung":  # the old file is gone, no new one yet
+        os.remove(os.path.join(folder, os.path.basename(plain[0])))
+        releases[tag]["files"] = sorted(os.listdir(folder))
+        save(root, state)
+        print("error connecting to uploads.github.com")
+        return 1
     if action == "delete":
         del releases[tag]
         shutil.rmtree(folder)

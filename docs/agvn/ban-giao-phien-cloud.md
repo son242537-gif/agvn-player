@@ -51,8 +51,9 @@ phải tệp này.
 - Mỗi việc lớn làm trên nhánh riêng `agvn/pNN-<tên>` rồi gộp vào nhánh phát hành bằng `--no-ff`. NN là số lớn nhất đã
   dùng cộng một: `git fetch origin`, rồi `git branch -a --list "*agvn/p*"` (29/12/2026: PC của anh đã dùng tới `p145`,
   nhiều nhánh chưa đẩy lên GitHub).
-- Lệnh anh chạy để đăng bản cho mọi máy (thêm `-BanThu` ở cuối là đăng bản thử). Script dừng và nhắc nếu
-  `thanh-phan-1` chưa có tệp Proton 11:
+- Lệnh anh chạy để đăng bản cho mọi máy (thêm `-BanThu` ở cuối là đăng bản thử, thêm `-TiLe 20` là báo cho 20% số máy
+  trước: mục "Ra bản từng đợt" trong `cap-nhat-ung-dung.md`). Script dừng và nhắc nếu `thanh-phan-1` chưa có tệp
+  Proton 11:
 
   ```powershell
   cd C:\AGVN\ap
