@@ -15,4 +15,5 @@
     <string name="agvn_nc_bcn_astc">Repack the game\'s images (may use less RAM)</string>
     <string name="agvn_nc_dxvk_sarek">Switch to %1$s (one download, %2$s)</string>
     <string name="agvn_nc_dxvk_sarek_failed">The downloaded part could not be installed. The game runs as before.</string>
+    <string name="agvn_nc_try_60">This is a strong phone: try 60 FPS for smoother play. It gets warmer and uses more battery. If the game slows down, set it back.</string>
 </resources>

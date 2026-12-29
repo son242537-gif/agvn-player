@@ -123,6 +123,8 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    quá 40 MB. Không ô đen, không chớp đen lúc đổi cỡ, không văng. Thoát game: `su-kien.txt` có dòng "Hình của cửa sổ đã
    đóng hoặc đổi cỡ" với số đã trả.
 5. Làm lại bước 4 với "Bộ dựng hình" EGL rồi DisplayX, chỉ phần hộp thoại: hình đúng, không văng.
+6. Máy mạnh, một game Unity và một game Unreal: menu trong game, "Giới hạn FPS" 30 có dòng "Máy này khoẻ, bạn nên thử 60
+   FPS". Kéo lên 60: dòng đó mất, game mượt hơn. Chơi 10 phút, ghi FPS và nhiệt.
 
 ## 10. KiriKiri
 

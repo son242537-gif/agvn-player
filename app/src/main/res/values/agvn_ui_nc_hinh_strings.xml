@@ -15,4 +15,5 @@
     <string name="agvn_nc_bcn_astc">Nén lại ảnh của game (có thể bớt RAM)</string>
     <string name="agvn_nc_dxvk_sarek">Đổi sang %1$s (tải thêm một lần, %2$s)</string>
     <string name="agvn_nc_dxvk_sarek_failed">Chưa cài được phần vừa tải. Game vẫn chạy như trước.</string>
+    <string name="agvn_nc_try_60">Máy này khoẻ, bạn nên thử 60 FPS cho mượt hơn. Máy sẽ nóng và tốn pin hơn. Game chậm lại thì đặt về mức cũ.</string>
 </resources>

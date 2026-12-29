@@ -15,4 +15,5 @@
     <string name="agvn_nc_bcn_astc">Kompres ulang gambar game (bisa menghemat RAM)</string>
     <string name="agvn_nc_dxvk_sarek">Ganti ke %1$s (unduh satu kali, %2$s)</string>
     <string name="agvn_nc_dxvk_sarek_failed">Bagian yang diunduh belum bisa dipasang. Game tetap berjalan seperti sebelumnya.</string>
+    <string name="agvn_nc_try_60">Ponsel ini kuat: coba 60 FPS agar lebih mulus. Ponsel jadi lebih hangat dan lebih boros baterai. Jika game melambat, kembalikan ke semula.</string>
 </resources>

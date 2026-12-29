@@ -15,4 +15,5 @@
     <string name="agvn_nc_bcn_astc">บีบอัดภาพของเกมใหม่ (อาจใช้ RAM น้อยลง)</string>
     <string name="agvn_nc_dxvk_sarek">เปลี่ยนไปใช้ %1$s (ดาวน์โหลดเพิ่มครั้งเดียว %2$s)</string>
     <string name="agvn_nc_dxvk_sarek_failed">ติดตั้งส่วนที่ดาวน์โหลดมาไม่สำเร็จ เกมยังทำงานเหมือนเดิม</string>
+    <string name="agvn_nc_try_60">เครื่องนี้แรง ลองตั้ง 60 FPS เพื่อให้ลื่นขึ้น เครื่องจะร้อนและใช้แบตมากขึ้น ถ้าเกมช้าลงให้ตั้งกลับค่าเดิม</string>
 </resources>

@@ -15,4 +15,5 @@
     <string name="agvn_nc_bcn_astc">I-compress ulit ang mga larawan ng game (posibleng mas kaunting RAM)</string>
     <string name="agvn_nc_dxvk_sarek">Lumipat sa %1$s (isang beses lang ida-download, %2$s)</string>
     <string name="agvn_nc_dxvk_sarek_failed">Hindi na-install ang na-download na bahagi. Tatakbo pa rin ang game gaya ng dati.</string>
+    <string name="agvn_nc_try_60">Malakas ang phone na ito: subukan ang 60 FPS para mas smooth. Mas iinit ito at mas mabilis maubos ang battery. Kung bumagal ang game, ibalik sa dati.</string>
 </resources>
