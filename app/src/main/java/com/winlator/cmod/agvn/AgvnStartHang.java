@@ -147,7 +147,7 @@ final class AgvnStartHang {
                 }));
     }
 
-    /** One tap. The game ends at once: a main thread at rest answers no request to close, and has nothing to save yet. */
+    /** One tap. The game is asked to close as by "Mở lại game ngay": one that hangs does not answer, and ends after 5 s. */
     private static void startAgain(XServerDisplayActivity a, Shortcut s, AgvnProblemCatalog.Finding f, AgvnFixes.Fix fix) {
         Properties state = AgvnGoodConfig.load(a, s);
         if (fix.id.equals(FIX)) AgvnFixApply.apply(a, s, fix, state);
@@ -155,7 +155,7 @@ final class AgvnStartHang {
             AgvnRepair.next(a, s); // the fix on trial did not help: it goes back, and this one comes
         else if (!AgvnRepair.start(a, s, f, fix)) return;
         AgvnDoctor.requestRelaunch(a, s);
-        a.agvnExitNow();
+        a.agvnExit();
     }
 
     private static void hide(Activity a) {

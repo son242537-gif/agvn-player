@@ -151,7 +151,7 @@ public class AgvnStartHangTest {
         String start = read("AgvnStartHang");
         assertTrue("kept as tried until the game runs well",
                 start.contains("if (fix.id.equals(FIX)) AgvnFixApply.apply(a, s, fix, state);"));
-        assertTrue("then the game ends at once", start.indexOf("AgvnDoctor.requestRelaunch(a, s);") < start.indexOf("a.agvnExitNow();"));
+        assertTrue("the library starts it again", start.indexOf("AgvnDoctor.requestRelaunch(a, s);") < start.indexOf("a.agvnExit();"));
         assertFalse("never without a tap", start.contains("AgvnAutoStart"));
     }
 
