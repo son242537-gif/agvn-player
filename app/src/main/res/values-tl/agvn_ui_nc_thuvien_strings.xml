@@ -176,6 +176,8 @@
     <string name="agvn_nc_cfg_left">Nilaktawan ng app ang %1$d item na hindi nito kilala o baka hindi ligtas.</string>
     <string name="agvn_nc_cfg_same">Ganito na ang settings ng game mo. Walang kailangang baguhin.</string>
     <string name="agvn_nc_cfg_failed">Hindi na-save ang settings. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit.</string>
+    <string name="agvn_nc_cfg_unread">Hindi mabuksan ang settings na ito. Ipadala ulit sa kaibigan mo, saka subukan ulit.</string>
+    <string name="agvn_nc_cfg_working">Pinoproseso ang settings…</string>
     <string name="agvn_nc_cfg_done">Gamit na ang settings ng kaibigan. Kung lumala ang takbo ng game, buksan ulit ang \"%1$s\" at piliin ang \"%2$s\".</string>
     <string name="agvn_nc_cfg_undone">Naibalik na ang dating settings. Mananatili ang mga binago mo pagkatapos noon.</string>
     <string name="agvn_nc_cfg_driver">Graphics driver</string>

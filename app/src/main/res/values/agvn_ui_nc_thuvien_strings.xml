@@ -176,6 +176,8 @@
     <string name="agvn_nc_cfg_left">App đã bỏ qua %1$d mục lạ hoặc không chắc an toàn.</string>
     <string name="agvn_nc_cfg_same">Game của bạn đã giống cấu hình này, không có gì để đổi.</string>
     <string name="agvn_nc_cfg_failed">Không lưu được cấu hình vào game. Bộ nhớ máy có thể đã đầy, bạn dọn bớt rồi thử lại.</string>
+    <string name="agvn_nc_cfg_unread">Không mở được cấu hình này. Bạn nhờ bạn bè gửi lại rồi thử lại.</string>
+    <string name="agvn_nc_cfg_working">Đang xử lý cấu hình…</string>
     <string name="agvn_nc_cfg_done">Đã dùng cấu hình của bạn bè. Nếu game chạy tệ hơn, vào lại \"%1$s\" rồi chọn \"%2$s\".</string>
     <string name="agvn_nc_cfg_undone">Đã trả lại cài đặt trước khi nhận. Những gì bạn tự chỉnh sau đó vẫn giữ nguyên.</string>
     <string name="agvn_nc_cfg_driver">Trình điều khiển đồ họa</string>

@@ -5,6 +5,7 @@ import android.content.Context;
 
 import com.winlator.cmod.R;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -38,18 +39,35 @@ final class AgvnConfigLabels {
     /** "\n• Độ phân giải: 1280x720 → 960x544" for each of {@code settings} with a name, {@code most} at most, and how many more. */
     static String lines(Context ctx, Map<String, String> settings, Map<String, String> extras, Map<String, String> here, int most) {
         StringBuilder out = new StringBuilder();
-        int named = 0;
-        for (Map.Entry<String, Integer> name : NAMES.entrySet()) {
-            String key = name.getKey(), to = settings.get(key);
-            if (to == null || named == most) continue;
-            named++;
-            out.append("\n• ").append(ctx.getString(name.getValue()));
+        List<String> rows = rows(settings, most);
+        for (String key : rows) {
+            String to = settings.get(key);
+            out.append("\n• ").append(ctx.getString(NAMES.get(key)));
             String was = extras.getOrDefault(key, here.getOrDefault(key, ""));
             if (!LONG.contains(key)) out.append(": ").append(was.isEmpty() ? "" : was + " → ").append(to);
         }
-        int more = -named; // "" goes along with another setting
-        for (String to : settings.values()) if (!to.isEmpty()) more++;
+        int more = more(settings, rows);
         if (more > 0) out.append("\n• ").append(ctx.getString(R.string.agvn_nc_cfg_more, more));
         return out.toString();
+    }
+
+    /** The settings that get a row of their own, {@code most} at most. */
+    static List<String> rows(Map<String, String> settings, int most) {
+        List<String> rows = new ArrayList<>();
+        for (String key : NAMES.keySet()) if (settings.containsKey(key) && !along(key, settings) && rows.size() < most) rows.add(key);
+        return rows;
+    }
+
+    /** How many are only counted. */
+    static int more(Map<String, String> settings, List<String> rows) {
+        int more = 0;
+        for (Map.Entry<String, String> e : settings.entrySet()) // "" goes along with another setting
+            if (!e.getValue().isEmpty() && !along(e.getKey(), settings) && !rows.contains(e.getKey())) more++;
+        return more;
+    }
+
+    /** The versions of what draws the game have the name of what draws it: one row says both. */
+    private static boolean along(String key, Map<String, String> settings) {
+        return key.equals("dxwrapperConfig") && settings.containsKey("dxwrapper");
     }
 }

@@ -107,6 +107,34 @@ public class AgvnConfigReadTest {
     }
 
     @Test
+    public void theGamesOwnArgumentsStay() {
+        mine.put("execArgs", "-popupwindow -lang=vi -screen-width 800");
+        theirs.put("execArgs", "-lang=vi -popupwindow -force-gfx-direct");
+        AgvnConfigRead.Changes changes = got(true);
+        assertEquals("-popupwindow -lang=vi -force-gfx-direct", changes.settings.get("execArgs"));
+        assertEquals("both games have it: nothing strange", Collections.emptyList(), changes.left);
+        mine.putAll(changes.settings);
+        assertFalse("in another order, but the same", got(true).settings.containsKey("execArgs"));
+        theirs.put("execArgs", "-lang=en");
+        changes = got(true);
+        assertFalse("nothing the app knows", changes.settings.containsKey("execArgs"));
+        assertEquals(Collections.singletonList("-lang=en"), changes.left);
+    }
+
+    @Test
+    public void howTheGameIsDrawnIsOneRow() {
+        Map<String, String> settings = new LinkedHashMap<>();
+        settings.put("dxwrapperConfig", "version=1.10.3");
+        assertEquals(Collections.singletonList("dxwrapperConfig"), AgvnConfigLabels.rows(settings, 8));
+        settings.put("dxwrapper", "wined3d");
+        settings.put("startupSelection", "1");
+        settings.put(AgvnScreenFit.EXTRA_FIT, "");
+        assertEquals(Collections.singletonList("dxwrapper"), AgvnConfigLabels.rows(settings, 8));
+        assertEquals("the versions go with that row", 1, AgvnConfigLabels.more(settings, Collections.singletonList("dxwrapper")));
+        assertEquals(2, AgvnConfigLabels.more(settings, AgvnConfigLabels.rows(settings, 0)));
+    }
+
+    @Test
     public void anotherGpuKeepsItsDriver() {
         theirs.put("graphicsDriverConfig", "vulkanVersion=1.3;version=turnip25.1.0");
         theirs.put("envVars", "TU_DEBUG=sysmem DXVK_FRAME_RATE=30");

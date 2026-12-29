@@ -176,6 +176,8 @@
     <string name="agvn_nc_cfg_left">The app left out %1$d items it does not know or that may not be safe.</string>
     <string name="agvn_nc_cfg_same">Your game already has these settings. There is nothing to change.</string>
     <string name="agvn_nc_cfg_failed">The settings could not be saved. Your phone\'s storage may be full: free some space and try again.</string>
+    <string name="agvn_nc_cfg_unread">These settings could not be opened. Ask your friend to send them again, then retry.</string>
+    <string name="agvn_nc_cfg_working">Working on the settings…</string>
     <string name="agvn_nc_cfg_done">Your friend\'s settings are in use. If the game runs worse, open \"%1$s\" again and pick \"%2$s\".</string>
     <string name="agvn_nc_cfg_undone">The settings from before are back. What you changed yourself since then stays.</string>
     <string name="agvn_nc_cfg_driver">Graphics driver</string>

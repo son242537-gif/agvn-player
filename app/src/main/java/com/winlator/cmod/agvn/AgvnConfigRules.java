@@ -125,7 +125,7 @@ final class AgvnConfigRules {
             case "graphicsDriverConfig": return config(DRIVER, value, now, ';', left);
             case "dxwrapperConfig": return config(DIRECTX, value, now, ',', left);
             case "envVars": return variables(value, now, sameGpu, left);
-            case "execArgs": return arguments(value, left);
+            case "execArgs": return arguments(value, now, left);
             default:
                 Pattern rule = key.equals("wincomponents") ? COMPONENTS : SETTINGS.get(key);
                 if (rule != null && rule.matcher(value).matches()) return value;
@@ -173,18 +173,28 @@ final class AgvnConfigRules {
         return VARIABLES.containsKey(name) && (sameGpu || !GPU_VARIABLE.matcher(name).matches());
     }
 
-    /** The known arguments of {@code args}, in their order; null when none is. */
-    private static String arguments(String args, List<String> left) {
+    /**
+     * The known arguments of {@code args} in place of those of {@code now}, whose others (the game's own, of its profile)
+     * stay where they are; null when none is known.
+     */
+    private static String arguments(String args, String now, List<String> left) {
+        List<String> theirs = split(args), out = new ArrayList<>();
+        for (String each : split(now)) if (!ARGUMENT.matcher(each).matches() || theirs.contains(each)) out.add(each);
+        for (String each : theirs) // what the game here has too is not left out
+            if (!out.contains(each)) (ARGUMENT.matcher(each).matches() ? out : left).add(each);
+        return theirs.stream().anyMatch(each -> ARGUMENT.matcher(each).matches()) ? String.join(" ", out) : null;
+    }
+
+    /** The arguments of {@code args}, in their order; a known one with its value is one. */
+    private static List<String> split(String args) {
         List<String> out = new ArrayList<>();
         String[] words = args.trim().split("\\s+");
         for (int i = 0; i < words.length; i++) {
             String two = i + 1 < words.length ? words[i] + " " + words[i + 1] : "";
-            if (ARGUMENT.matcher(words[i]).matches()) out.add(words[i]);
-            else if (ARGUMENT.matcher(two).matches()) {
-                out.add(two);
-                i++;
-            } else left.add(words[i]);
+            boolean pair = ARGUMENT.matcher(two).matches();
+            if (pair) i++;
+            if (!words[i].isEmpty()) out.add(pair ? two : words[i]);
         }
-        return out.isEmpty() ? null : String.join(" ", out);
+        return out;
     }
 }

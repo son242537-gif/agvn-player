@@ -176,6 +176,8 @@
     <string name="agvn_nc_cfg_left">Aplikasi melewati %1$d hal yang tidak dikenal atau mungkin tidak aman.</string>
     <string name="agvn_nc_cfg_same">Game Anda sudah sama dengan pengaturan ini. Tidak ada yang perlu diubah.</string>
     <string name="agvn_nc_cfg_failed">Pengaturan gagal disimpan. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.</string>
+    <string name="agvn_nc_cfg_unread">Pengaturan ini tidak bisa dibuka. Minta teman mengirim ulang, lalu coba lagi.</string>
+    <string name="agvn_nc_cfg_working">Memproses pengaturan…</string>
     <string name="agvn_nc_cfg_done">Pengaturan teman sudah dipakai. Jika game berjalan lebih buruk, buka lagi \"%1$s\" lalu pilih \"%2$s\".</string>
     <string name="agvn_nc_cfg_undone">Pengaturan sebelumnya sudah kembali. Yang Anda ubah sendiri setelah itu tetap ada.</string>
     <string name="agvn_nc_cfg_driver">Driver grafis</string>

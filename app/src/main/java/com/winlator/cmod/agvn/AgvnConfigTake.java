@@ -47,12 +47,12 @@ public final class AgvnConfigTake {
 
     /** {@code pickFile} asks for a file, for {@link #file}; {@code changed} runs once the game has other settings. */
     public static void open(Activity a, Shortcut s, Runnable pickFile, Runnable changed) {
-        AgvnSaveDialogs.read(a, () -> AgvnConfigRead.canGoBack(AgvnGoodConfig.load(a, s)), taken -> {
+        AgvnSaveDialogs.read(a, R.string.agvn_nc_cfg_unread, () -> AgvnConfigRead.canGoBack(AgvnGoodConfig.load(a, s)), taken -> {
             List<String> ways = new ArrayList<>(Arrays.asList(a.getString(R.string.agvn_nc_cfg_paste), a.getString(R.string.agvn_nc_cfg_file)));
             if (taken) ways.add(a.getString(R.string.agvn_nc_cfg_back));
             new AlertDialog.Builder(a).setTitle(R.string.agvn_nc_cfg_take).setItems(ways.toArray(new String[0]), (d, which) -> {
                 if (which == 1) pickFile.run();
-                else if (which == 2) AgvnSaveDialogs.run(a, () -> back(a, s), changed);
+                else if (which == 2) run(a, () -> back(a, s), changed);
                 else {
                     String text = copied(a);
                     if (text.trim().isEmpty()) AgvnSaveDialogs.message(a, a.getString(R.string.agvn_nc_cfg_empty, a.getString(R.string.agvn_ui_library_share_config)));
@@ -74,6 +74,10 @@ public final class AgvnConfigTake {
         }, changed);
     }
 
+    private static void run(Activity a, Callable<String> job, Runnable changed) {
+        AgvnSaveDialogs.run(a, R.string.agvn_nc_cfg_working, R.string.agvn_nc_cfg_failed, job, changed);
+    }
+
     private static String copied(Activity a) {
         ClipboardManager board = (ClipboardManager) a.getSystemService(Context.CLIPBOARD_SERVICE);
         ClipData clip = board != null ? board.getPrimaryClip() : null;
@@ -82,13 +86,13 @@ public final class AgvnConfigTake {
     }
 
     private static void show(Activity a, Shortcut s, Callable<String> text, Runnable changed) {
-        AgvnSaveDialogs.read(a, () -> plan(a, AgvnShortcutReload.of(s), AgvnConfigRead.of(text.call())), plan -> {
+        AgvnSaveDialogs.read(a, R.string.agvn_nc_cfg_unread, () -> plan(a, AgvnShortcutReload.of(s), AgvnConfigRead.of(text.call())), plan -> {
             if (plan.changes == null || plan.changes.settings.isEmpty() && plan.read.keys == null) {
                 AgvnSaveDialogs.message(a, plan.text);
                 return;
             }
             new AlertDialog.Builder(a).setTitle(R.string.agvn_nc_cfg_take).setMessage(plan.text)
-                    .setPositiveButton(R.string.agvn_nc_cfg_use, (d, w) -> AgvnSaveDialogs.run(a, () -> put(a, s, plan), changed))
+                    .setPositiveButton(R.string.agvn_nc_cfg_use, (d, w) -> run(a, () -> put(a, s, plan), changed))
                     .setNegativeButton(R.string.agvn_cancel, null).show();
         }, () -> {});
     }
