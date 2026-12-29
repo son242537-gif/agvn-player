@@ -1664,6 +1664,15 @@ E AndroidRuntime:   at com.winlator.cmod.widget.InputControlsView.onTouchEvent(I
     trỏ khi ngón đã nhấc nửa giây, nên bấm đúp trúng cùng một chỗ.
   - Chuột thật, cần điều khiển và "Bàn di chuột" vẫn kéo hình đi theo con trỏ như trước.
   - Bộ vẽ Vulkan không dời hình lên khi đang toàn màn hình hoặc "Vừa màn hình": ô chữ nằm thấp vẫn bị bàn phím che.
+- **Sau bản 0.1.148 (phím ảo của game Windows, `AgvnKeyZone`, `AgvnKeyTouch`):** ngón đặt lệch ra ngoài hình của phím tới
+  15% thì vẫn là bấm phím đó, bằng bên "Chạy nhẹ". Trước đó vùng nhận chạm đúng bằng hình vẽ, lệch một chút là thành chạm
+  vào game.
+  - Phần dư chỉ tính ở chỗ không có nút nào khác. Hai phím sát nhau thì phím gần ngón hơn nhận. Dải chữ cái và vùng xoay
+    camera không có phần dư.
+  - Ngón đang giữ một phím trượt sang phím khác thì phím cũ nhả, phím mới nhấn. Chỉ có giữa bốn phím mũi tên với nhau, hoặc
+    giữa các phím tròn hay vuông cùng cỡ nằm cạnh nhau (cụm OK, Hủy, Menu, Chạy). Phím "Giữ", phím xoay camera và cột phím
+    dẹt (Esc, Tab, Alt) không trượt. Không muốn hai phím trượt sang nhau thì ✎ cho chúng khác cỡ hoặc kéo ra xa.
+  - "Rung khi chạm màn hình" rung 20 ms thay vì 50 ms; công tắc vẫn tắt sẵn như trước.
 
 ## Game chỉ vẽ bằng OpenGL, và nhật ký riêng cạnh file chạy (bản 0.1.50)
 

@@ -885,8 +885,19 @@ public class ControlElement {
         }
     }
 
+    /** AGVN: finger {@code pointerId} holds this control; -1: no finger does. */
+    public boolean agvnHeldBy(int pointerId) {
+        return currentPointerId == pointerId;
+    }
+
+    /** AGVN: a plain button, down as long as the finger: one that a finger may slide off and onto (agvn/AgvnKeyTouch). */
+    public boolean agvnSlides() {
+        return type == Type.BUTTON && !toggleSwitch && !mouseMoveMode && agvnLook == null && !isKeepButtonPressedAfterMinTime();
+    }
+
+    // AGVN: the view asks agvn/AgvnKeyTouch first which controls the finger is on
     public boolean handleTouchDown(int pointerId, float x, float y) {
-        if (currentPointerId == -1 && containsPoint(x, y)) {
+        if (currentPointerId == -1) {
             currentPointerId = pointerId;
             invalidateSelf();
             if (type == Type.BUTTON) {
