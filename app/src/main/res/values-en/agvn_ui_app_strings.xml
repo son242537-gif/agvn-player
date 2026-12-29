@@ -43,7 +43,6 @@
     <string name="agvn_ui_app_fm_pick_environment">Choose an environment</string>
     <string name="agvn_ui_app_fm_no_free_drive_letter">No free drive letter left for external storage</string>
     <string name="agvn_ui_app_fm_run_error">Couldn\'t run: %1$s</string>
-    <string name="agvn_ui_app_fm_game_added">Game added to the Library!</string>
     <string name="agvn_ui_app_fm_cut_name">Cut: %1$s</string>
     <string name="agvn_ui_app_fm_copied_name">Copied: %1$s</string>
     <string name="agvn_ui_app_fm_nothing_to_paste">Nothing to paste</string>

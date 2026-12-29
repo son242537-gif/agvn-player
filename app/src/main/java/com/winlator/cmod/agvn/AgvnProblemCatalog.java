@@ -31,6 +31,13 @@ final class AgvnProblemCatalog {
          */
         List<String> linesNoStart;
         transient List<Pattern> patterns = Collections.emptyList(), noStartPatterns = Collections.emptyList();
+        /** The title in Vietnamese when {@link #localize} put the app's language in {@link #title}. */
+        transient String vietnamese;
+
+        /** The title as AGVN reads it in a log a player sent, whatever language their app speaks. */
+        String vietnameseTitle() {
+            return vietnamese != null ? vietnamese : title;
+        }
     }
 
     /** A problem found, with the values its texts fill in ({1}, {crash}, {fps}, {gpu}, {cpu}). */
@@ -98,7 +105,10 @@ final class AgvnProblemCatalog {
             for (Problem p : problems) {
                 com.google.gson.JsonObject t = texts != null ? texts.getAsJsonObject(p.id) : null;
                 if (t == null) continue;
-                if (t.has("title")) p.title = t.get("title").getAsString();
+                if (t.has("title")) {
+                    p.vietnamese = p.vietnameseTitle();
+                    p.title = t.get("title").getAsString();
+                }
                 if (t.has("cause")) p.cause = t.get("cause").getAsString();
             }
         } catch (RuntimeException e) {

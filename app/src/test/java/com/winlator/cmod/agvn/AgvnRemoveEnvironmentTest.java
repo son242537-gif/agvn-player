@@ -100,9 +100,10 @@ public class AgvnRemoveEnvironmentTest {
     @Test
     public void aGameMovedAwayFirstSaysWhenItsSavesMayHaveStayed() throws Exception {
         String move = source("agvn/AgvnChangeEnvironment.java");
-        int look = move.indexOf("boolean left = leavesSaves(s);"), go = move.indexOf("Shortcut moved = move(a, s, target);");
+        int look = move.indexOf("boolean left = leavesSaves(s);"), go = move.indexOf("Shortcut moved = move(a, s, target, told);");
         assertTrue("while its card is still there", look > 0 && look < go);
-        assertTrue(move.contains("if (moved != null && left) message(a, a.getString(R.string.agvn_nc_lib_move_saves_unknown"));
+        assertTrue(move.contains("if (moved != null && left) told.add(a.getString(R.string.agvn_nc_lib_move_saves_unknown"));
+        assertTrue("and what became of the saves there", move.contains("return AgvnGameMove.move(a, s, target, told);"));
     }
 
     private static String source(String file) throws Exception {

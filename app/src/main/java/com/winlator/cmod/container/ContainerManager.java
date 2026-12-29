@@ -56,30 +56,14 @@ public class ContainerManager {
         containers.clear();
         maxContainerId = 0;
 
-        try {
-            File[] files = homeDir.listFiles();
-            if (files != null) {
-                for (File file : files) {
-                    if (file.isDirectory()) {
-                        if (file.getName().startsWith(ImageFs.USER + "-")) {
-                            Container container = new Container(
-                                    Integer.parseInt(file.getName().replace(ImageFs.USER + "-", "")), this
-                            );
-
-                            container.setRootDir(new File(homeDir, ImageFs.USER + "-" + container.id));
-                            File configFile = container.getConfigFile();
-                            if (!configFile.isFile() || configFile.length() == 0) continue;
-                            JSONObject data = new JSONObject(FileUtils.readString(configFile));
-                            container.loadData(data);
-                            containers.add(container);
-                            maxContainerId = Math.max(maxContainerId, container.id);
-                        }
-                    }
-                }
-            }
-        } catch (JSONException | NullPointerException e) {
-            Log.e("ContainerManager", "Error loading containers", e);
-        }
+        // AGVN: each on its own, so a broken one does not hide the ones after it
+        com.winlator.cmod.agvn.AgvnLibraryFile.environments(homeDir, (id, settings) -> {
+            Container container = new Container(id, this);
+            container.setRootDir(new File(homeDir, ImageFs.USER + "-" + container.id));
+            container.loadData(new JSONObject(settings));
+            containers.add(container);
+            maxContainerId = Math.max(maxContainerId, container.id);
+        });
     }
 
 

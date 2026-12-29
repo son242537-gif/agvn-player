@@ -19,10 +19,16 @@ public final class AgvnLibraryIndex {
     public static final class Existing {
         public final Container container;
         public final String name;
+        /** How it runs now ({@link AgvnHtmlGame#EXTRA_RUNNER}). */
+        final String runner;
+        /** The strength it was set up for ({@link AgvnGameImporter#EXTRA_TIER}): the phone's, or one picked for this game. */
+        final String tier;
 
-        Existing(Container container, String name) {
+        Existing(Container container, String name, String runner, String tier) {
             this.container = container;
             this.name = name;
+            this.runner = runner;
+            this.tier = tier;
         }
     }
 
@@ -31,13 +37,18 @@ public final class AgvnLibraryIndex {
     private final List<Existing> exeOwners = new ArrayList<>();
 
     public AgvnLibraryIndex(List<Shortcut> shortcuts) {
-        for (Shortcut s : shortcuts) add(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR), s.path, new Existing(s.container, s.name));
+        for (Shortcut s : shortcuts) add(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR), s.path, new Existing(s.container,
+                s.name, s.getExtra(AgvnHtmlGame.EXTRA_RUNNER), s.getExtra(AgvnGameImporter.EXTRA_TIER)));
     }
 
-    /** One shortcut: its AGVN game folder ("" for one made by hand) and the path of its Exec line. */
+    /**
+     * One shortcut: its AGVN game folder ("" for one made by hand) and the path of its Exec line. A .bat or .msi picked by
+     * hand is an entry of its own, not the folder's game: that one, added too, would be written over it.
+     */
     void add(String gameDir, String execPath, Existing e) {
-        if (!gameDir.isEmpty()) byGameDir.putIfAbsent(AgvnGameScanner.canonical(new File(gameDir)), e); // X before its copy "X (2)"
         String exe = unixExe(execPath);
+        if (!gameDir.isEmpty() && (exe == null || GameExeResolver.isExe(exe)))
+            byGameDir.putIfAbsent(AgvnGameScanner.canonical(new File(gameDir)), e); // X before its copy "X (2)"
         if (exe != null) {
             exePaths.add(AgvnGameScanner.canonical(new File(exe)));
             exeOwners.add(e);
@@ -50,7 +61,8 @@ public final class AgvnLibraryIndex {
         Existing e = byGameDir.get(key);
         if (e != null) return e;
         String prefix = key + File.separator;
-        for (int i = 0; i < exePaths.size(); i++) if (exePaths.get(i).startsWith(prefix)) return exeOwners.get(i);
+        for (int i = 0; i < exePaths.size(); i++)
+            if (exePaths.get(i).startsWith(prefix) && GameExeResolver.isExe(exePaths.get(i))) return exeOwners.get(i);
         return null;
     }
 
@@ -68,8 +80,9 @@ public final class AgvnLibraryIndex {
     /** Android path of the exe in a shortcut's Exec line ("/storage/…/Game.exe"), or null for Wine drive paths. */
     static String unixExe(String path) {
         if (path == null) return null;
-        String p = path.trim();
-        int end = p.toLowerCase(java.util.Locale.ROOT).lastIndexOf(".exe");
+        String p = path.trim(), lower = p.toLowerCase(java.util.Locale.ROOT);
+        int end = lower.lastIndexOf(".exe");
+        if (end < 0) end = Math.max(lower.lastIndexOf(".bat"), lower.lastIndexOf(".msi"));
         if (end < 0) return null;
         p = p.substring(0, end + 4);
         if (p.startsWith("\"")) p = p.substring(1);

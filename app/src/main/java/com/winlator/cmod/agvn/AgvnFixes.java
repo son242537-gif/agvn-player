@@ -28,7 +28,8 @@ import java.util.Set;
  */
 final class AgvnFixes {
     /** Fixes that change no game setting: offered every time. */
-    private static final List<String> ALWAYS = Arrays.asList("send-logs", "power-save-settings", "app-settings");
+    private static final List<String> ALWAYS = Arrays.asList("send-logs", "power-save-settings", "app-settings",
+            AgvnOldEntry.FIX, AgvnProfileUpdate.FIX);
     /** Fixes of Wine's settings: none of them changes a "Chạy nhẹ" game. */
     private static final List<String> WINE_ONLY = Arrays.asList("restore-good", "reset", "dxvk-other", "dxvk-old", "dxvk-arm64ec",
             "driver-other", "wined3d", "godot-renderer", "godot-angle", "godot-undo", "render-gmem", "render-auto",
@@ -38,6 +39,9 @@ final class AgvnFixes {
             AgvnExe64.FIX, AgvnExeMain.FIX, AgvnDllProxy.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
             AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX);
+    /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
+    private static final List<String> TO_LIGHT = Arrays.asList(
+            "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);
     static final String SYSTEM = "System";
 
     /** A button: its fix id, its words, and what it sets ({@code to}). */
@@ -60,15 +64,19 @@ final class AgvnFixes {
 
     private AgvnFixes() {}
 
+    /** The buttons of a warning (a slow, frozen or crashed game): not one the app saw failing ({@link AgvnFailedFix}). */
     static List<Fix> applicable(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Properties state) {
-        return applicable(a, s, finding, AgvnGoodConfig.tried(state), state);
+        List<Fix> fixes = applicable(a, s, finding, AgvnGoodConfig.tried(state), state);
+        long app = AgvnUpdater.installedCode(a);
+        fixes.removeIf(fix -> AgvnFailedFix.failed(state, fix, app));
+        return fixes;
     }
 
     /** The buttons of {@code finding} but those in {@code tried}; the ones that change no setting are always there. */
     static List<Fix> applicable(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Set<String> tried,
             Properties state) {
         List<Fix> fixes = new ArrayList<>();
-        for (String id : finding.fixes()) {
+        for (String id : AgvnTurnipTiles.order(a, s, finding)) {
             if (tried.contains(id) && !ALWAYS.contains(id)) continue;
             Fix fix = make(a, s, finding, state, id);
             if (fix != null) fixes.add(fix);
@@ -78,20 +86,29 @@ final class AgvnFixes {
         boolean windows = !AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER));
         Fix twin = windows && !fixes.isEmpty() && !tried.contains(AgvnGameTwin.FIX) && changesSettings(finding.fixes())
                 ? AgvnGameTwin.fix(a, s) : null;
-        if (twin != null) {
-            int last = fixes.size() - 1;
-            boolean logsLast = fixes.get(last).id.equals("send-logs");
-            fixes.add(AgvnGameTwin.ranWell(a, twin.twin) ? 0 : logsLast ? last : last + 1, twin);
-        }
+        if (twin != null) fixes.add(AgvnGameTwin.ranWell(a, twin.twin) ? 0 : end(fixes), twin);
+        // an entry without the settings the app gives a game of its kind: these first (AgvnOldEntry)
+        Fix update = windows && changesSettings(finding.fixes()) ? AgvnOldEntry.fix(a, s) : null;
+        if (update != null) fixes.add(0, update);
+        // the list's newer profile was taken: the settings from before it (AgvnProfileUpdate), first only until the game
+        // has run well with the new ones: a problem that comes later is not theirs
+        Fix undo = changesSettings(finding.fixes()) ? AgvnProfileUpdate.fix(a, state) : null;
+        if (undo != null) fixes.add(AgvnProfileSwitch.ranWell(state) ? end(fixes) : 0, undo);
         return fixes;
+    }
+
+    /** Where a fix goes to come after the others: before "send-logs", when that is the last. */
+    static int end(List<Fix> fixes) {
+        int last = fixes.size() - 1;
+        return last >= 0 && fixes.get(last).id.equals("send-logs") ? last : last + 1;
     }
 
     /**
      * True when a problem names a fix of the game's settings among {@code ids}: one that names none (a missing Steam,
-     * a broken file: "Gửi nhật ký" alone) is not one another entry's settings fix (audit of 20/11/2026).
+     * a broken file: "Gửi nhật ký" alone, or "Chạy nhẹ") is not one another entry's settings fix (audit of 20/11/2026).
      */
     static boolean changesSettings(List<String> ids) {
-        for (String id : ids) if (!ALWAYS.contains(id)) return true;
+        for (String id : ids) if (!ALWAYS.contains(id) && !TO_LIGHT.contains(id)) return true;
         return false;
     }
 
@@ -103,10 +120,25 @@ final class AgvnFixes {
         return AgvnGoodConfig.tried(state).contains("wine-old") ? null : make(a, s, null, state, "wine-old");
     }
 
+    /**
+     * "Chạy nhẹ" for a game on Windows that has one and has not tried it yet, or null: for the black-screen bar
+     * ({@link AgvnBlackScreen}). Off the UI thread: it reads the game's folder.
+     */
+    static Fix light(Activity a, Shortcut s, Properties state) {
+        Set<String> tried = AgvnGoodConfig.tried(state);
+        for (String id : TO_LIGHT) {
+            Fix fix = tried.contains(id) ? null : make(a, s, null, state, id);
+            if (fix != null) return fix;
+        }
+        return null;
+    }
+
     private static Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding, Properties state, String id) {
         String runner = s.getExtra(AgvnHtmlGame.EXTRA_RUNNER);
         boolean light = AgvnHtmlGame.isLight(runner);
         if (light && (WINE_ONLY.contains(id) || id.startsWith("quality-") && !AgvnHtmlGame.RUNNER_RENPY.equals(runner))) return null;
+        if (TO_LIGHT.contains(id) && (light || AgvnRunMode.saysWindows(AgvnRenpyWine.profile(s)))) return null;
+        if (TO_LIGHT.contains(id) && AgvnRunMode.lightFailed(a, s)) return null; // it left there over an error
         switch (id) {
             case AgvnDllProxy.FIX: // the game's own copy of the DLL Wine named, a cheat's or a mod's
                 return AgvnDllProxy.fix(a, s, finding);
@@ -121,9 +153,13 @@ final class AgvnFixes {
                 return AgvnMediaFoundation.fix(a, s);
             case AgvnGpuAlloc.FIX: // the driver refused memory it could export: DXVK makes shared textures plain ones
                 return AgvnGpuAlloc.fix(a, s);
-            case "page-light": { // an Electron or NW.js game on Windows, its page in Android's own browser (AgvnElectronGame)
-                File page = light ? null : AgvnElectronGame.pageOf(AgvnEngineLogs.gameDir(s));
-                return page != null ? new Fix(id, a.getString(R.string.agvn_fix_page_light), page.getPath()) : null;
+            case "page-light": { // a web game on Windows, its page in Android's own browser (AgvnElectronGame)
+                GameExeResolver.Engine engine = AgvnRunMode.engine(s.getExtra(AgvnGameImporter.EXTRA_ENGINE));
+                File page = AgvnElectronGame.pageOf(AgvnEngineLogs.gameDir(s), engine);
+                // RPG Maker MV and MZ keep the same save files both ways (AgvnHtmlSaves); the other pages do not
+                int label = engine == GameExeResolver.Engine.RPGMAKER_MV
+                        ? R.string.agvn_fix_rgss_light : R.string.agvn_fix_page_light;
+                return page != null ? new Fix(id, a.getString(label), page.getPath()) : null;
             }
             case "rgss-light": { // an RPG Maker XP/VX/VX Ace game on Windows, back on mkxp-z (Chạy nhẹ needs no Wine)
                 String dir = s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR);
@@ -143,7 +179,8 @@ final class AgvnFixes {
             case "restore-good": {
                 Map<String, String> now = AgvnGoodConfig.snapshot(s);
                 return AgvnGoodConfig.hasGood(state) && !AgvnGoodConfig.changed(
-                        AgvnGoodConfig.restored(AgvnGoodConfig.good(state), now), now).isEmpty()
+                        AgvnGoodConfig.asRun(AgvnGoodConfig.restored(AgvnGoodConfig.good(state), now), s.container),
+                        AgvnGoodConfig.asRun(now, s.container)).isEmpty()
                         ? new Fix(id, a.getString(R.string.agvn_fix_restore_good), null) : null;
             }
             case "reset":
@@ -245,7 +282,7 @@ final class AgvnFixes {
     private static Fix quality(Activity a, Shortcut s, Properties state, String id) {
         AgvnQuality.Level now = AgvnQuality.current(s);
         boolean auto = now == AgvnQuality.Level.AUTO;
-        int step = (auto ? AgvnQuality.recommended(a) : now).step();
+        int step = (auto ? AgvnQuality.recommended(a, s) : now).step();
         int to = id.equals("quality-down") ? step - 1 : auto ? step : step + 1;
         if (to < 0 || to > 4) return null;
         AgvnQuality.Level level = AgvnQuality.Level.atStep(to);

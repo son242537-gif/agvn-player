@@ -61,6 +61,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnMoreList
 import com.winlator.cmod.agvn.AgvnScreenSize
 import com.winlator.cmod.box64.Box64Preset
 import com.winlator.cmod.box64.Box64PresetManager
@@ -348,7 +349,7 @@ internal fun ContainerEditorV2(editId: Int?, onBack: () -> Unit, onCreated: () -
     var installing by remember { mutableStateOf<Set<String>>(emptySet()) }
     var creating by remember { mutableStateOf(false) }
 
-    val runtimeOptions by produceState<List<WineRuntimeOption>>(emptyList(), revision) {
+    val runtimeOptions by produceState<List<WineRuntimeOption>>(emptyList(), revision, AgvnMoreList.VERSIONS.found) {
         value = loadWineRuntimeOptions(context)
     }
     LaunchedEffect(runtimeOptions, editing?.id) {
@@ -389,7 +390,8 @@ internal fun ContainerEditorV2(editId: Int?, onBack: () -> Unit, onCreated: () -
     val fexPresets = remember { FEXCorePresetManager.getPresets(context).associate { it.id to it.name } }
     val boxPresets = remember { Box64PresetManager.getPresets("box64", context).associate { it.id to it.name } }
 
-    val catalog by produceState<SettingsCatalog?>(null, arm64, revision, state.dxvkVersion, state.vkd3dVersion, state.driverVersion) {
+    val catalog by produceState<SettingsCatalog?>(null, arm64, revision, state.dxvkVersion, state.vkd3dVersion, state.driverVersion,
+        AgvnMoreList.VERSIONS.found, AgvnMoreList.DRIVERS.found) {
         value = loadSettingsCatalog(
             context, arm64, state.dxvkVersion, state.vkd3dVersion,
             state.fexVersion, state.boxVersion, state.driverVersion

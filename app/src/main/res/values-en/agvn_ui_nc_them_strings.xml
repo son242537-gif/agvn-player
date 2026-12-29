@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): adding a game and the file manager: pasting and deleting, archives with more in them, locked archives. -->
+<resources>
+    <string name="agvn_nc_fm_merge_message">There is already a folder \"%1$s\" here. Merging replaces files of the same name with the new ones and keeps all the others.</string>
+    <string name="agvn_nc_fm_merge">Merge</string>
+    <string name="agvn_nc_fm_paste_inside">The folder \"%1$s\" cannot be pasted inside itself. Open another folder, then paste.</string>
+    <string name="agvn_nc_fm_paste_here_already">\"%1$s\" is already here. Open another folder, then paste.</string>
+    <string name="agvn_nc_fm_link">\"%1$s\" is only a shortcut to another place, so it cannot be copied or moved.</string>
+    <string name="agvn_nc_fm_deleting">Deleting...</string>
+    <string name="agvn_nc_fm_drive_z_view">The app\'s own system, view only</string>
+    <string name="agvn_nc_fm_drive_z_refused">This is the app\'s own system; games cannot run without it. Here you can look and copy things out, not delete or change them.</string>
+    <string name="agvn_nc_inner_pick">There are several archives inside. Which one is the game?</string>
+    <string name="agvn_nc_unpack_maybe_damaged">If you are sure the password is right, the archive may be damaged because the download was incomplete.</string>
+    <string name="agvn_nc_unpack_trying_copied">Trying the password you just copied…</string>
+    <string name="agvn_nc_unpack_trying_saved">Trying the remembered passwords…</string>
+    <string name="agvn_nc_passwords_title">Remembered archive passwords</string>
+    <string name="agvn_nc_passwords_summary">The app tries them on the next locked archive. Kept on this phone only. Tap to delete them.</string>
+    <string name="agvn_nc_passwords_forget">Delete the remembered passwords?</string>
+    <string name="agvn_nc_passwords_forget_message">Next time an archive has a password, you will have to enter it again.</string>
+    <string name="agvn_nc_fix_update_entry">Update this game with the settings the app picks for it</string>
+    <string name="agvn_nc_profile_wrong">The settings file that came with this game has a mistake (%1$s). The app skips it and uses the rest.</string>
+    <string name="agvn_nc_profile_new_title">New settings for your games</string>
+    <string name="agvn_nc_profile_new">Update the settings for %1$s? What you changed yourself stays the same.</string>
+    <string name="agvn_nc_profile_keep">Keep as is</string>
+    <string name="agvn_nc_profile_done">Settings updated for %1$s. If a game runs worse, you can go back here, or later in \"%2$s\".</string>
+    <string name="agvn_nc_profile_undo">Go back</string>
+    <string name="agvn_nc_profile_undone">The settings of %1$s are back to what they were before the update.</string>
+    <string name="agvn_nc_fix_undo_profile">Go back to the settings from before the update</string>
+    <string name="agvn_nc_setup_no_space">Not enough free space: the app needs %1$s free to install, but the phone only has %2$s. Delete photos, videos or apps you don\'t use, then tap \"Try again\".</string>
+    <string name="agvn_nc_setup_damaged">The app\'s install package is damaged or incomplete. Download AGVN Player again and install it over this app, without uninstalling it. If it still fails, tap \"Send logs\".</string>
+    <string name="agvn_nc_setup_other">Setup didn\'t finish because the phone reported an error partway through. Restart the phone, then tap \"Try again\". If it still fails, tap \"Send logs\".</string>
+    <string name="agvn_nc_setup_resumed">The app was closed before setup finished last time, so it is carrying on from there. Keep this screen open until it\'s done.</string>
+    <string name="agvn_nc_setup_failed_title">The game runtime isn\'t installed yet</string>
+    <string name="agvn_nc_setup_half">Windows games can\'t open until this is done. If you choose \"Later\", the app carries on the next time you open it.</string>
+</resources>

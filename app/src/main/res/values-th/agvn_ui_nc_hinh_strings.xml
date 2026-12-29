@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts about drivers and downloads, and about another app that opens a game. -->
+<resources>
+    <string name="agvn_nc_more_versions">ดาวน์โหลดเพิ่ม</string>
+    <string name="agvn_nc_more_versions_failed">โหลดรายการไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต แล้วแตะ \"ดาวน์โหลดเพิ่ม\" อีกครั้ง</string>
+    <string name="agvn_nc_outside_title">ให้แอปอื่นเปิดเกมไหม</string>
+    <string name="agvn_nc_outside_question">%1$s ต้องการเปิดเกม \"%2$s\" ในคลังเกมของคุณ\n\nหากคุณอนุญาต ครั้งต่อไปที่แอปนั้นเปิดเกมจะไม่ถามอีก</string>
+    <string name="agvn_nc_outside_allow">อนุญาต</string>
+    <string name="agvn_nc_outside_unknown">แอปอื่น</string>
+    <string name="agvn_nc_outside_no_game">เกมนี้ไม่มีในคลังเกม แอปอื่นจึงเปิดไม่ได้ เพิ่มเกมลงในคลังเกม แล้วลองเปิดใหม่</string>
+</resources>

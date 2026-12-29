@@ -59,7 +59,7 @@ public class AgvnChangeEnvironmentTest {
     public void thePlayerIsAskedBeforeAnythingMoves() throws Exception {
         String code = new String(Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/AgvnChangeEnvironment.java").toPath()),
                 StandardCharsets.UTF_8);
-        int look = code.indexOf("asked ? null : sharer(s, target)"), go = code.indexOf("Shortcut moved = move(a, s, target);");
+        int look = code.indexOf("asked ? null : sharer(s, target)"), go = code.indexOf("Shortcut moved = move(a, s, target, told);");
         assertTrue(look > 0 && look < go);
         assertTrue(code.substring(look, go).contains("R.string.agvn_nc_lib_move_shared"));
     }

@@ -1,20 +1,17 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
-import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
-import org.junit.Assume;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -40,6 +37,20 @@ public class AgvnSaveTransferTest {
             @Override public String name() { return name; }
             @Override public InputStream open() { return new ByteArrayInputStream(data); }
         };
+    }
+
+    private static int restore(File zip, List<AgvnSaveLocations.Location> places, List<String> prefs) throws Exception {
+        try (AgvnSaveCopy copy = new AgvnSaveCopy()) {
+            AgvnSaveTransfer.unzip(AgvnSaveTransfer.file(zip), entry -> AgvnSaveTransfer.targetFor(places, entry), prefs, copy);
+            return copy.finish(false);
+        }
+    }
+
+    private static int copyInto(List<AgvnSaveTransfer.Source> sources, AgvnSaveLocations.Location place) throws Exception {
+        try (AgvnSaveCopy copy = new AgvnSaveCopy()) {
+            AgvnSaveTransfer.copyInto(sources, place, copy);
+            return copy.finish(false);
+        }
     }
 
     @Test
@@ -78,19 +89,33 @@ public class AgvnSaveTransferTest {
         List<AgvnSaveLocations.Location> places = new ArrayList<>(AgvnSaveLocations.inGameFolder(game, "RENPY"));
         places.add(new AgvnSaveLocations.Location(new File(profile, "AppData/Roaming/RenPy/vn"), "profile/AppData/Roaming/RenPy/vn", null));
         write(new File(profile, "AppData/Roaming/RenPy/vn/sub/x.save"), "deep");
+        assertTrue(new File(game, "game/saves/1-1-LT1.save").setLastModified(1_700_000_000_000L));
 
         File zip = tmp.newFile("out.zip");
         assertEquals(4, AgvnSaveTransfer.export(places, Collections.singletonList("\"k_h1\"=dword:00000001"), "VN", zip));
-        try (InputStream in = new FileInputStream(zip)) { assertTrue(AgvnSaveTransfer.isAgvnZip(in)); }
+        assertEquals("VN", AgvnSaveTransfer.exportedGame(AgvnSaveTransfer.file(zip)));
 
         write(new File(game, "game/saves/1-1-LT1.save"), "changed");
         new File(profile, "AppData/Roaming/RenPy/vn/sub/x.save").delete();
         List<String> prefs = new ArrayList<>();
-        try (InputStream in = new FileInputStream(zip)) { assertEquals(3, AgvnSaveTransfer.restore(in, places, prefs)); }
+        assertEquals(3, restore(zip, places, prefs));
         assertEquals("slot1", read(new File(game, "game/saves/1-1-LT1.save")));
+        assertEquals(1_700_000_000_000L, new File(game, "game/saves/1-1-LT1.save").lastModified()); // when it was played
         assertEquals("deep", read(new File(profile, "AppData/Roaming/RenPy/vn/sub/x.save")));
         assertEquals(Collections.singletonList("\"k_h1\"=dword:00000001"), prefs);
         assertEquals("not a save", read(new File(game, "game/script.rpy")));
+    }
+
+    @Test
+    public void anExportThatFailsLeavesNoZip() throws Exception {
+        File dir = tmp.newFolder("Saves"), notAFolder = tmp.newFile("save");
+        AgvnSaveLocations.Location place = new AgvnSaveLocations.Location(notAFolder, "game/save", null);
+        try {
+            AgvnSaveTransfer.export(Collections.singletonList(place), Collections.emptyList(), "VN", new File(dir, "a.zip"));
+            org.junit.Assert.fail("the saves cannot be read");
+        } catch (java.io.IOException expected) {
+            assertEquals(0, dir.list().length);
+        }
     }
 
     @Test
@@ -109,7 +134,7 @@ public class AgvnSaveTransferTest {
     public void plainFilesAndZipsGoToTheMainPlace() throws Exception {
         File game = tmp.newFolder("rpg");
         AgvnSaveLocations.Location rpg = AgvnSaveLocations.inGameFolder(game, "RPGMAKER").get(0);
-        assertEquals(1, AgvnSaveTransfer.copyInto(Arrays.asList(
+        assertEquals(1, copyInto(Arrays.asList(
                 source("Save02.rvdata2", "two".getBytes(StandardCharsets.UTF_8)),
                 source("Game.exe", "no".getBytes(StandardCharsets.UTF_8))), rpg));
         assertEquals("two", read(new File(game, "Save02.rvdata2")));
@@ -125,30 +150,23 @@ public class AgvnSaveTransferTest {
                 out.closeEntry();
             }
         }
-        assertEquals(2, AgvnSaveTransfer.copyInto(Collections.singletonList(source("pc-saves.zip", Files.readAllBytes(zip.toPath()))), saves));
+        assertEquals(2, copyInto(Collections.singletonList(source("pc-saves.zip", Files.readAllBytes(zip.toPath()))), saves));
         assertTrue(new File(vn, "game/saves/1-1-LT1.save").isFile()); // the shared "saves/" top folder is dropped
         assertEquals("", AgvnSaveTransfer.sharedTopFolder(Arrays.asList("a/x", "b/y")));
     }
 
     @Test
-    public void playerPrefsLinesSplitAndSurviveARoundTrip() throws Exception {
-        assertArrayEquals(new String[]{"a\"b", "dword:00000002"}, AgvnSavePrefs.split("\"a\\\"b\"=dword:00000002"));
-        assertArrayEquals(new String[]{null, "\"x\""}, AgvnSavePrefs.split("@=\"x\""));
-        assertNull(AgvnSavePrefs.split("#time=1"));
-        assertFalse(AgvnSavePrefs.supported("Software\\スタジオ\\Game"));
-
-        // WineRegistryEditor renames over existing files, which java.io.File cannot do on Windows.
-        Assume.assumeTrue("rename-over needs a POSIX file system", File.separatorChar == '/');
+    public void playerPrefsLinesSurviveARoundTrip() throws Exception {
         File userReg = tmp.newFile("user.reg");
         write(userReg, "WINE REGISTRY Version 2\n\n[Software\\\\Studio\\\\Game] 1700000000\n#time=1\n"
-                + "\"Level_h1\"=dword:00000007\n\"Name_h2\"=hex:41,42,\\\n  43,00\n\n[Software\\\\Other] 1\n\"x\"=dword:1\n");
+                + "@=\"x\"\n\"Level \\\"1\\\"_h1\"=dword:00000007\n\"Name_h2\"=hex:41,42,\\\n  43,00\n\n[Software\\\\Other] 1\n\"x\"=dword:1\n");
         String key = "Software\\Studio\\Game";
         List<String> lines = AgvnSavePrefs.read(userReg, key);
-        assertEquals(Arrays.asList("\"Level_h1\"=dword:00000007", "\"Name_h2\"=hex:41,42,43,00"), lines);
+        assertEquals(Arrays.asList("@=\"x\"", "\"Level \\\"1\\\"_h1\"=dword:00000007", "\"Name_h2\"=hex:41,42,43,00"), lines);
 
         File fresh = tmp.newFile("fresh.reg");
         write(fresh, "WINE REGISTRY Version 2\n\n");
-        assertEquals(2, AgvnSavePrefs.write(fresh, key, lines));
+        assertEquals(3, AgvnSavePrefs.write(fresh, key, lines));
         assertEquals(lines, AgvnSavePrefs.read(fresh, key));
     }
 }

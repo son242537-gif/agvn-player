@@ -452,7 +452,7 @@
     <string name="pip_mode">Jendela mengambang (PiP)</string>
     <string name="configure">Konfigurasi</string>
     <string name="enable_sendinput_mode">Gunakan mode SendInput Windows</string>
-    <string name="enable_touchscreen_timeout">Sembunyikan sentuh otomatis (perlu mulai ulang)</string>
+    <string name="enable_touchscreen_timeout">Sembunyikan tombol layar saat tidak disentuh</string>
     <string name="enable_touchscreen_haptics">Getar saat menyentuh layar</string>
     <string name="help_steamgrid">Kunci API SteamGrid</string>
     <string name="disable_xinput_for_shortcut">Matikan XInput (hanya mouse/keyboard)</string>

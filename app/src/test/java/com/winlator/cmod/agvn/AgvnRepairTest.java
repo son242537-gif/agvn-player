@@ -63,9 +63,10 @@ public class AgvnRepairTest {
                 catalog.byId("report-animation").fixes.subList(0, 4));
         assertEquals("godot-light", catalog.byId("report-slow").fixes.get(0));
         // a game with mods that freezes: without them second (Rina, BepInEx, 07/10/2026); before both, for an Electron
-        // or NW.js game only, Proton 10 (27/10/2026) and its page in Chạy nhẹ (26/10/2026)
-        assertEquals(Arrays.asList("wine-new", "page-light", "emulator-stable", "mods-off"),
-                catalog.byId("report-freeze").fixes.subList(0, 4));
+        // or NW.js game only, Proton 10 (27/10/2026) and its page in Chạy nhẹ (26/10/2026), then for an RPG Maker or
+        // Ren'Py game its own Chạy nhẹ (29/12/2026)
+        assertEquals(Arrays.asList("wine-new", "page-light", "rgss-light", "easyrpg-light", "renpy-light",
+                "emulator-stable", "mods-off"), catalog.byId("report-freeze").fixes.subList(0, 7));
         // taps a game takes no notice of: as a real mouse first (Open At Nine, Unity Input System, 08/10/2026)
         assertEquals("raw-mouse", catalog.byId("report-touch").fixes.get(0));
     }
@@ -295,6 +296,24 @@ public class AgvnRepairTest {
         assertEquals(edited, AgvnRepair.before(state));
         assertEquals("what was tried stays tried", Collections.singleton("async-off"), AgvnRepair.tried(state));
         assertEquals("report-flicker", AgvnRepair.symptom(state));
+    }
+
+    @Test
+    public void aTrialBegunBeforeAnUpdateLeavesWhatItDoesNotKnow() {
+        Map<String, String> before = new LinkedHashMap<>(); // of an app that did not keep the FEX version
+        before.put("dxwrapperConfig", "version=2.3.1");
+        Properties state = new Properties();
+        AgvnRepair.begin(state, "report-black", before);
+        Map<String, String> game = new LinkedHashMap<>();
+        game.put("dxwrapperConfig", "version=1.10.3");
+        game.put("fexcoreVersion", "2512");
+        game.put(AgvnRawMouse.EXTRA, "1");
+        AgvnRepair.restore((key, value) -> {
+            if (value == null) game.remove(key);
+            else game.put(key, value);
+        }, AgvnRepair.before(state));
+        before.put("fexcoreVersion", "2512");
+        assertEquals("a fix's own switch goes, the version stays", before, game);
     }
 
     @Test

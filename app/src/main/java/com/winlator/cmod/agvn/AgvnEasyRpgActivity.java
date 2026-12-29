@@ -84,8 +84,8 @@ public class AgvnEasyRpgActivity extends SDLActivity {
             return;
         }
         nativeSetenv("AGVN_EASYRPG_ERROR_FILE", errorFile.getPath()); // a fatal error comes back through finish()
-        String name = getIntent().getStringExtra("shortcut_name");
         AgvnLightSession.begin(this, AgvnHtmlGame.RUNNER_EASYRPG, gameDir); // "Tự sửa lỗi" reads how it ends
+        String name = getIntent().getStringExtra("shortcut_name");
         tools = AgvnLightTools.attach(this, AgvnLayouts.RPG, name, gameDir, new AgvnEasyRpgHost(this));
         AgvnLightSession.started(this);
         AgvnKeepAlive.startEasyRpg(this, name); // keeps running in the background
@@ -111,6 +111,7 @@ public class AgvnEasyRpgActivity extends SDLActivity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        if (tools != null) tools.pad.on(event, this); // a gamepad's first button takes the on-screen keys away
         boolean mouse = (event.getSource() & InputDevice.SOURCE_MOUSE) == InputDevice.SOURCE_MOUSE;
         if (event.getKeyCode() != KeyEvent.KEYCODE_BACK || mouse) return super.dispatchKeyEvent(event);
         if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled() && tools != null) tools.onBack();

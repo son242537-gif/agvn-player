@@ -14,6 +14,7 @@ import com.winlator.cmod.xenvironment.ImageFs;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -61,14 +62,15 @@ public final class AgvnChangeEnvironment {
                 return;
             }
             boolean left = leavesSaves(s);
-            Shortcut moved = move(a, s, target);
+            List<String> told = new ArrayList<>();
+            Shortcut moved = move(a, s, target, told);
+            if (moved != null && left) told.add(a.getString(R.string.agvn_nc_lib_move_saves_unknown, target.getName(), s.container.getName()));
             a.runOnUiThread(() -> {
                 if (a.isFinishing() || a.isDestroyed()) return;
                 wait.dismiss();
                 if (moved != null) done.call(moved);
                 else message(a, a.getString(R.string.agvn_nc_lib_move_failed));
-                if (moved != null && left) message(a, a.getString(R.string.agvn_nc_lib_move_saves_unknown,
-                        target.getName(), s.container.getName()));
+                if (moved != null && !told.isEmpty()) message(a, String.join("\n\n", told));
             });
         }, "AgvnChangeEnvironment").start();
     }
@@ -125,13 +127,11 @@ public final class AgvnChangeEnvironment {
         }
     }
 
-    private static Shortcut move(Activity a, Shortcut s, Container target) {
+    private static Shortcut move(Activity a, Shortcut s, Container target, List<String> told) {
         try {
             for (String mark : PENDING) s.putExtra(mark, null);
             s.saveData();
-            Shortcut moved = AgvnGameMove.move(s, target);
-            if (moved != null) AgvnGoodConfig.moved(a, s, moved); // "Tự sửa lỗi"'s state of it
-            return moved;
+            return AgvnGameMove.move(a, s, target, told);
         } catch (Exception e) {
             Log.w(TAG, "game not moved", e);
             return null;

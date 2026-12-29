@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory;
 import android.os.Environment;
 import android.util.Log;
 
+import com.winlator.cmod.agvn.AgvnLibraryFile;
 import com.winlator.cmod.core.FileUtils;
 import com.winlator.cmod.core.KeyValueSet;
 import com.winlator.cmod.core.StringUtils;
@@ -47,10 +48,10 @@ public class Shortcut {
         String section = "";
 
         int index;
-        for (String line : FileUtils.readLines(file)) {
+        for (String line : AgvnLibraryFile.lines(file)) { // AGVN: of its copy when the file is empty or cut short
             line = line.trim();
             if (line.isEmpty() || line.startsWith("#")) continue;
-            if (line.startsWith("[")) {
+            if (line.startsWith("[") && line.contains("]")) {
                 section = line.substring(1, line.indexOf("]"));
             }
             else {
@@ -164,7 +165,7 @@ public class Shortcut {
     public void saveData() {
         if (!file.isFile()) return; // AGVN: deleted or renamed in the library while the game ran: no second entry of it
         String content = "[Desktop Entry]\n";
-        for (String line : FileUtils.readLines(file)) {
+        for (String line : AgvnLibraryFile.lines(file)) {
             if (line.contains("[Extra Data]")) break;
             if (!line.contains("[Desktop Entry]") && !line.isEmpty()) content += line + "\n";
         }
@@ -184,7 +185,7 @@ public class Shortcut {
             return;
         }
 
-        FileUtils.writeString(file, content);
+        AgvnLibraryFile.write(file, content);
     }
 
     public void genUUID() {
@@ -226,7 +227,7 @@ public class Shortcut {
     public boolean cloneToContainer(Container newContainer) {
         try {
             File newShortcutFile = new File(newContainer.getDesktopDir(), this.file.getName());
-            ArrayList<String> lines = FileUtils.readLines(this.file);
+            ArrayList<String> lines = AgvnLibraryFile.lines(this.file);
             StringBuilder updatedContent = new StringBuilder();
             boolean containerIdFound = false;
 
@@ -243,7 +244,7 @@ public class Shortcut {
                 updatedContent.append("container_id:").append(newContainer.id).append("\n");
             }
 
-            FileUtils.writeString(newShortcutFile, updatedContent.toString());
+            if (!AgvnLibraryFile.write(newShortcutFile, updatedContent.toString())) return false;
 
             if (this.iconFile != null && this.iconFile.isFile()) {
                 File newIconFile = new File(newContainer.getIconsDir(64), this.iconFile.getName());

@@ -116,7 +116,7 @@
     <string name="agvn_setup_access_denied">还没有获得权限。请在刚打开的页面中开启“允许管理所有文件”。你也可以点“以后再说”，添加游戏时应用会再次询问。</string>
     <string name="agvn_setup_access_denied_legacy">还没有获得权限。请再点一次“允许”，并在对话框中选择“允许”。如果对话框没有出现，请进入 手机设置 → 应用 → AGVN Player → 权限 → 存储 → 允许。你也可以点“以后再说”。</string>
     <string name="agvn_setup_done">完成</string>
-    <string name="agvn_setup_failed">安装未成功。请确认手机至少有 2 GB 可用空间，然后点“重试”。</string>
+    <string name="agvn_setup_failed">无法创建游戏运行环境。请点“重试”。如果仍然失败，请点“发送日志”。</string>
     <string name="agvn_setup_retry">重试</string>
     <string name="agvn_setup_start">开始</string>
     <string name="agvn_setup_guide_header">等待期间，快速了解使用方法</string>

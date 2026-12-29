@@ -76,7 +76,7 @@ public final class AgvnSessionLog {
                     AgvnExeMain.takeNote(), AgvnSafeStart.takeNote(), AgvnElectra.takeNote(), AgvnEngineRecheck.takeNote(), AgvnDxvkSet.takeNote(),
                     AgvnProfileEnv.takeNote(), AgvnHeapPad.takeNote(), AgvnMlangFix.takeNote(),
                     AgvnMedia32.takeNote(), AgvnVkd3d.takeNote(), AgvnRenpyWine.why(shortcut), AgvnGameTwin.takeNote(),
-                    AgvnFastDir.takeNote(), AgvnMidiBank.takeNote()};
+                    AgvnFastDir.takeNote(), AgvnMidiBank.takeNote(), AgvnGameMove.takeNote(), AgvnWinePointer.takeNote()};
             for (String note : notes) if (note != null) event(note);
             String stale = staleWine();
             if (stale != null) event(stale);
@@ -127,6 +127,7 @@ public final class AgvnSessionLog {
      * nothing for 2.5 min (03/11/2026).
      */
     public static String closedText() {
+        if (AgvnSilentStart.again()) return "Wine bị treo lúc mở: app tự tắt để mở lại game (xem su-kien.txt)";
         return AgvnSessionTrack.endText(AgvnSessionTrack.playerQuit(), AgvnSessionTrack.showedFrames(),
                 AgvnSessionTrack.frozenSecondsAtEnd(), AgvnSessionTrack.seconds(System.currentTimeMillis()));
     }

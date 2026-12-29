@@ -458,7 +458,7 @@
     <string name="pip_mode">Cửa sổ nổi (PiP)</string>
     <string name="configure">Cấu hình</string>
     <string name="enable_sendinput_mode">Dùng chế độ SendInput của Windows</string>
-    <string name="enable_touchscreen_timeout">Tự ẩn cảm ứng (cần khởi động lại)</string>
+    <string name="enable_touchscreen_timeout">Tự ẩn phím ảo khi không chạm</string>
     <string name="enable_touchscreen_haptics">Rung khi chạm màn hình</string>
     <string name="help_steamgrid">Khóa API SteamGrid</string>
     <string name="disable_xinput_for_shortcut">Tắt XInput (chỉ dùng chuột/bàn phím)</string>

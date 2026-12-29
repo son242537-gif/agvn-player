@@ -42,11 +42,11 @@
     },
     "dotnet": {
       "title": "Kailangan ng .NET ang game",
-      "cause": "Gawa sa .NET (C#) ang executable ng game, o ang program na binubuksan nito. Kailangan ng Wine ng .NET runtime (Wine Mono) para buksan ito, at wala pa nito ang bersyon ng Wine na gamit ng game. Kung launcher lang ang file na iyon at may pangunahing executable pa ng game sa folder, direktang bubuksan ng button na \"Patakbuhin ang pangunahing file ng game\" ang file na iyon, hindi na kailangan ng .NET. Kung walang ganoong button, puwede mo ring idagdag ulit ang game gamit ang pangunahing executable: \"Magdagdag ng game\" → \"Pumili ng .exe file (advanced)\"."
+      "cause": "Gawa sa .NET (C#) ang executable ng game, o ang program na binubuksan nito. Kailangan ng Wine ng .NET runtime (Wine Mono) para buksan ito, at wala pa nito ang bersyon ng Wine na gamit ng game. Kung launcher lang ang file na iyon at may pangunahing executable pa ng game sa folder, direktang bubuksan ng button na \"Patakbuhin ang pangunahing file ng game\" ang file na iyon, hindi na kailangan ng .NET. Kung walang ganoong button, puwede mo ring idagdag ulit ang game gamit ang pangunahing executable: \"Magdagdag ng game\" → \"Pumili ng ibang folder\", buksan ang folder ng game at i-tap ang file na iyon."
     },
     "dotnet-load": {
       "title": "Hindi pa mapatakbo ng Wine ang .NET na bahagi ng game",
-      "cause": "Gawa sa .NET (C#) ang executable ng game, o ang program na binubuksan nito, pero hindi ma-load ng Wine ang .NET runtime (Wine Mono) para sa program na ito: hindi pa tumatakbo sa phone ang 64-bit na .NET program, kaya agad itong nagsasara nang walang ipinapakita. Kung launcher lang iyon at may pangunahing executable pa ng game sa folder, direktang bubuksan ng button na \"Patakbuhin ang pangunahing file ng game\" ang file na iyon. Kung walang ganoong button, idagdag ulit ang game gamit ang pangunahing executable: \"Magdagdag ng game\" → \"Pumili ng .exe file (advanced)\"."
+      "cause": "Gawa sa .NET (C#) ang executable ng game, o ang program na binubuksan nito, pero hindi ma-load ng Wine ang .NET runtime (Wine Mono) para sa program na ito: hindi pa tumatakbo sa phone ang 64-bit na .NET program, kaya agad itong nagsasara nang walang ipinapakita. Kung launcher lang iyon at may pangunahing executable pa ng game sa folder, direktang bubuksan ng button na \"Patakbuhin ang pangunahing file ng game\" ang file na iyon. Kung walang ganoong button, idagdag ulit ang game gamit ang pangunahing executable: \"Magdagdag ng game\" → \"Pumili ng ibang folder\", buksan ang folder ng game at i-tap ang file na iyon."
     },
     "godot-renderer-bad": {
       "title": "Hindi tumatakbo ang Godot game sa binagong paraan ng pagguhit",
@@ -94,7 +94,7 @@
     },
     "deadlock": {
       "title": "Na-deadlock ang game, naka-freeze",
-      "cause": "Naghihintayan nang walang katapusan ang mga thread ng game: may thread na may hawak na lock at hindi ito binibitawan, at naghintay ang main thread sa lock na iyon nang mahigit 1 minuto kaya nag-freeze ang game (kadalasan habang naglo-load ng eksena, itim ang screen). Hindi ito error sa data ng game: nasa paraan ng CPU emulation o ng Wine sa pagpapatakbo ng mga thread ng game sa phone ang problema. Medyo pinababagal ng bawat ayos sa ibaba ang game, kaya iminumungkahi lang ito ng app kapag na-deadlock ang game."
+      "cause": "Naghihintayan nang walang katapusan ang mga thread ng game: may thread na may hawak na lock at hindi ito binibitawan, at naghintay ang main thread sa lock na iyon nang mahigit 1 minuto kaya nag-freeze ang game (kadalasan habang naglo-load ng eksena, itim ang screen). Hindi ito error sa data ng game: nasa paraan ng CPU emulation o ng Wine sa pagpapatakbo ng mga thread ng game sa phone ang problema. Medyo pinababagal ng mga ayos sa CPU emulator o sa Wine ang game, kaya iminumungkahi lang ang mga ito ng app kapag na-deadlock ang game."
     },
     "swapchain-frozen": {
       "title": "Nag-freeze ang game pagkatapos magpalit ng display mode",
@@ -102,7 +102,7 @@
     },
     "froze-loading": {
       "title": "Hindi naka-freeze ang game: napakabagal lang nitong mag-load ng data",
-      "cause": "Wala pang ipinapakita ang game pero binubuksan pa nito ang mga data file nito, isa-isa (mga Wolf RPG at RPG Maker game na may libu-libong hiwalay na file). Mas mabagal nang husto ang bawat pagbukas ng file sa shared storage ng Android kaysa sa PC, kaya maaaring umabot ng 1-3 minuto bago lumabas ang game. Buksan ulit at maghintay nang mas matagal; kung itim pa rin pagkalipas ng 5 minuto, ipadala ang mga log sa AGVN."
+      "cause": "Wala pang ipinapakita ang game pero naglo-load pa ito ng data: patuloy itong nagbubukas ng mga file, nagbabasa sa storage ng phone, o gumagamit ng dagdag na RAM (madalas sa mga Wolf RPG at RPG Maker game na maraming data). Mas mabagal ito nang husto sa phone kaysa sa PC, kaya maaaring umabot ng 1-5 minuto bago lumabas ang game. Buksan ulit at maghintay nang mas matagal; kung itim pa rin pagkalipas ng 10 minuto, ipadala ang mga log sa AGVN."
     },
     "froze-probing": {
       "title": "Libu-libong beses hinanap ng laro ang isang file na wala",
@@ -110,7 +110,7 @@
     },
     "froze-waiting": {
       "title": "Nag-freeze ang laro: naghihintayan nang walang hanggan ang mga thread nito",
-      "cause": "Tumigil sa pagguhit ang laro at nakatigil lang habang halos hindi gumagana ang CPU: wala nang nilo-load ang laro, naghihintayan ang mga thread nito at walang isa man ang nagpapatuloy (madalas habang naglo-load ng eksena o pagkasimula ng laro). Hindi ito problema sa data ng laro: nasa paraan ng pagpapatakbo ng CPU emulator o ng Wine sa mga thread ng laro sa telepono ang problema. Hindi nakakatulong ang pagbaba ng Graphics. Bawat ayos sa ibaba ay nagpapabagal nang kaunti sa laro, kaya inaalok lang ito ng app kapag ganito nag-freeze ang laro."
+      "cause": "Tumigil sa pagguhit ang laro at nakatigil lang habang halos hindi gumagana ang CPU: wala nang nilo-load ang laro, naghihintayan ang mga thread nito at walang isa man ang nagpapatuloy (madalas habang naglo-load ng eksena o pagkasimula ng laro). Hindi ito problema sa data ng laro: nasa paraan ng pagpapatakbo ng CPU emulator o ng Wine sa mga thread ng laro sa telepono ang problema. Hindi nakakatulong ang pagbaba ng Graphics. Ang mga ayos sa CPU emulator o sa Wine ay nagpapabagal nang kaunti sa laro, kaya inaalok lang ang mga ito ng app kapag ganito nag-freeze ang laro."
     },
     "dxvk-map-32": {
       "title": "Hindi magamit ng 32-bit na bersyon ng game ang graphics memory",
@@ -178,7 +178,7 @@
     },
     "bad-exe": {
       "title": "Mali ang format ng executable ng game",
-      "cause": "Sabi ng Wine, \"Bad EXE format\": hindi Windows program na kayang patakbuhin ng Wine ang binuksang file. Maaaring sira ito o hindi natapos makopya, napakalumang program (16-bit o DOS), o hindi ito executable ng game. Kopyahin ulit ang folder ng game mula sa orihinal, o idagdag ulit ang game gamit ang tamang executable nito: \"Magdagdag ng game\" → \"Pumili ng .exe file (advanced)\"."
+      "cause": "Sabi ng Wine, \"Bad EXE format\": hindi Windows program na kayang patakbuhin ng Wine ang binuksang file. Maaaring sira ito o hindi natapos makopya, napakalumang program (16-bit o DOS), o hindi ito executable ng game. Kopyahin ulit ang folder ng game mula sa orihinal, o idagdag ulit ang game gamit ang tamang executable nito: \"Magdagdag ng game\" → \"Pumili ng ibang folder\", buksan ang folder ng game at i-tap ang file na iyon."
     },
     "killed-low-memory-saved": {
       "title": "Naubusan ng RAM ang phone kaya isinara ang game",
@@ -294,7 +294,7 @@
     },
     "report-artifacts": {
       "title": "May itim na tuldok, itim na bahagi, guhit o maling kulay",
-      "cause": "Kadalasan, may itim na tuldok at itim na bahagi dahil mali ang isang hakbang ng graphics driver sa pagguhit (ang LRZ depth buffer, ang UBWC compression o ang tile memory ng Turnip), dahil sa compressed texture na hindi mabasa ng GPU, o dahil hindi pa bagay ang bersyon ng DXVK sa driver."
+      "cause": "Kadalasan, may itim na tuldok at itim na bahagi dahil mali ang isang hakbang ng graphics driver sa pagguhit (ang LRZ depth buffer, ang UBWC compression o ang tile memory ng Turnip), dahil sa compressed texture na hindi mabasa ng GPU, o dahil hindi pa bagay ang bersyon ng DXVK sa driver. Puwede ring magkaroon ng guhit o punit na larawan kapag lumabas ang frame bago pa ito matapos iguhit ng GPU; ipinaghihintay ng \"Frame sync\" ang game sa bawat frame, kaya puwede itong bumagal nang kaunti."
     },
     "report-black": {
       "title": "Itim ang screen kahit tumatakbo ang game",

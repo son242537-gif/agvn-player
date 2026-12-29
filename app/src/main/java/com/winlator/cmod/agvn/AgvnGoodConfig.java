@@ -14,8 +14,11 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Properties;
 import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
 
 /**
  * What {@link AgvnDoctor} remembers per game, in files/agvn/doctor/: the settings of the last session that ran well
@@ -25,13 +28,21 @@ import java.util.Set;
  * took the old one's good settings and fixes tried (audit of 20/11/2026). Pure Java except what takes a Context.
  */
 public final class AgvnGoodConfig {
-    /** Shortcut extras that decide how a game runs ("nativeFpsLimit...": FpsLimiterControl's keys). */
+    /**
+     * Shortcut extras that decide how a game runs ("nativeFpsLimit...": FpsLimiterControl's keys). A new one goes last:
+     * from {@link #LATER} on, settings kept before the app knew the setting say nothing of it ({@link #knows}).
+     */
     static final List<String> KEYS = Arrays.asList("screenSize", AgvnQuality.EXTRA_QUALITY, "nativeFpsLimit",
             "nativeFpsLimiterEnabled", "graphicsDriver", "graphicsDriverConfig", "dxwrapper", "dxwrapperConfig", "emulator",
             "box64Preset", "fexcorePreset", "envVars", "execArgs", "wincomponents", "audioDriver", "lc_all", "cpuList",
             "rendererDriverId", "rendererFilterMode", "rendererNative", "rendererPresentMode", "rendererSwapRB", "surfaceFormat",
             "trueDisplayX", "useDisplayX", "displayXBackPressure", "displayXPerformanceMode", "displayXPrecisePresentation",
-            "displayXPresentAtRefreshRate", "sharpnessEffect", "sharpnessLevel", "sharpnessDenoise", "fullscreenStretched");
+            "displayXPresentAtRefreshRate", "sharpnessEffect", "sharpnessLevel", "sharpnessDenoise", "fullscreenStretched",
+            // since 29/12/2026: the rest of what the game's settings screen writes (ui/shortcut/ShortcutEditorV2.kt)
+            "fexcoreVersion", "box64Version", "startupSelection", "syncCpuTopology", "midiSoundFont",
+            "autoMesaGlVersionOverride", "inputType", "exclusiveXInput", "disableXinput", "enableRelativeMouse",
+            "disableMouse", "simTouchScreen");
+    private static final int LATER = KEYS.indexOf("fexcoreVersion");
     /**
      * What follows the Đồ họa step without deciding anything by itself: an Unreal game's texture pool (AgvnQuality).
      * Kept and put back with the good settings, where "Trả cấu hình chạy tốt" left the pool of the step the player had
@@ -39,25 +50,86 @@ public final class AgvnGoodConfig {
      * have no pool, and those games must neither read as changed nor lose the pool they have.
      */
     static final List<String> FOLLOW = Collections.singletonList(AgvnGameImporter.EXTRA_TEXTURE_POOL);
-    private static final List<String> KEPT = kept();
+    /** The game's on-screen keys: the set shown, AGVN's own pick or not, the game's edited copy, hidden or not. */
+    private static final List<String> KEY_SET = Arrays.asList(AgvnLayouts.EXTRA_PROFILE, AgvnLayouts.EXTRA_AUTO,
+            AgvnControlsFork.EXTRA_OWN, AgvnControlsFork.EXTRA_HIDDEN);
+    /**
+     * What the player changes while playing as well, and no game fails for: its keys and the HUD. Kept as the session
+     * left them ({@link #asLeft}) and put back with the good settings, but never compared: by themselves no change.
+     */
+    static final List<String> IN_GAME = join(KEY_SET, Collections.singletonList("hudMode"));
+    private static final List<String> KEPT = join(KEYS, FOLLOW, IN_GAME);
     static final String GOOD = "good.", HAS_GOOD = "hasGood", TRIED = "tried", TOO_SMALL = "tooSmall", FIXED = "fixed.";
 
     private AgvnGoodConfig() {}
 
-    /** The game's settings now; a setting it does not have is left out. */
+    /** The game's settings now; one it does not have is left out, or "" from {@link #LATER} on and {@link #IN_GAME}. */
     static Map<String, String> snapshot(Shortcut shortcut) {
+        return snapshot(shortcut::getExtra);
+    }
+
+    static Map<String, String> snapshot(Function<String, String> extra) {
         Map<String, String> now = new LinkedHashMap<>();
         for (String key : KEPT) {
-            String value = shortcut.getExtra(key);
-            if (!value.isEmpty()) now.put(key, value);
+            String value = extra.apply(key);
+            if (!value.isEmpty() || KEYS.indexOf(key) >= LATER || IN_GAME.contains(key)) now.put(key, value);
         }
         return now;
     }
 
-    private static List<String> kept() {
-        List<String> keys = new ArrayList<>(KEYS);
-        keys.addAll(FOLLOW);
+    /**
+     * False when {@code kept} is from before the app kept {@code key}: the game may have had it or not, so it is
+     * neither changed nor put back. Of the settings before {@link #LATER} one left out means the game had none.
+     */
+    static boolean knows(Map<String, String> kept, String key) {
+        int at = KEYS.indexOf(key);
+        return kept.containsKey(key) || at >= 0 && at < LATER;
+    }
+
+    /** What {@code kept} puts on a game for {@code key}: null, none of its own, for "" too. */
+    static String own(Map<String, String> kept, String key) {
+        String value = kept.get(key);
+        return value == null || value.isEmpty() ? null : value;
+    }
+
+    /**
+     * {@code kept} as the game runs with it in the environment {@code c}, for {@link #changed} between two sessions or
+     * two entries: where it has none of a setting from {@link #LATER} on, the environment's. The settings screen writes
+     * a switch on the game even when it is set back, and the next crash then read "Game bị lỗi với cấu hình mới". Not
+     * the MIDI sound font: "" is a choice there too (off).
+     */
+    static Map<String, String> asRun(Map<String, String> kept, Container c) {
+        Map<String, String> env = new LinkedHashMap<>();
+        env.put("fexcoreVersion", c.getFEXCoreVersion());
+        env.put("box64Version", c.getBox64Version());
+        env.put("startupSelection", String.valueOf(c.getStartupSelection()));
+        env.put("syncCpuTopology", c.isSyncCpuTopology() ? "1" : "0");
+        env.put("autoMesaGlVersionOverride", c.getExtra("autoMesaGlVersionOverride", "0"));
+        env.put("inputType", String.valueOf(c.getInputType()));
+        env.put("exclusiveXInput", c.isExclusiveXInput() ? "1" : "0");
+        for (String off : Arrays.asList("disableXinput", "enableRelativeMouse", "disableMouse", "simTouchScreen"))
+            env.put(off, "0"); // the game's alone: off
+        return asRun(kept, env);
+    }
+
+    static Map<String, String> asRun(Map<String, String> kept, Map<String, String> env) {
+        Map<String, String> ran = new LinkedHashMap<>(kept);
+        for (String key : env.keySet()) if ("".equals(kept.get(key))) ran.put(key, env.get(key));
+        return ran;
+    }
+
+    @SafeVarargs
+    private static List<String> join(List<String>... lists) {
+        List<String> keys = new ArrayList<>();
+        for (List<String> list : lists) keys.addAll(list);
         return keys;
+    }
+
+    /** The settings a session {@code ran} with, but {@link #IN_GAME} as they are at its end ({@code left}). */
+    static Map<String, String> asLeft(Map<String, String> ran, Map<String, String> left) {
+        Map<String, String> good = new LinkedHashMap<>(ran);
+        for (String key : IN_GAME) if (left.containsKey(key)) good.put(key, left.get(key));
+        return good;
     }
 
     static boolean hasGood(Properties state) {
@@ -80,15 +152,13 @@ public final class AgvnGoodConfig {
         for (Map.Entry<String, String> e : now.entrySet()) state.setProperty(GOOD + e.getKey(), e.getValue());
         state.setProperty(HAS_GOOD, "1");
         state.remove(TRIED);
+        if (AgvnProfileSwitch.canGoBack(state)) state.setProperty(AgvnProfileSwitch.WELL, "1");
     }
 
-    /** The settings whose value differs between the two snapshots (one may lack a setting the other has). */
+    /** The settings whose value differs between the two snapshots; not one {@code good} does not know ({@link #knows}). */
     static List<String> changed(Map<String, String> good, Map<String, String> now) {
         List<String> keys = new ArrayList<>();
-        for (String key : KEYS) {
-            String a = good.get(key), b = now.get(key);
-            if (a == null ? b != null : !a.equals(b)) keys.add(key);
-        }
+        for (String key : KEYS) if (knows(good, key) && !Objects.equals(own(good, key), own(now, key))) keys.add(key);
         return keys;
     }
 
@@ -109,20 +179,26 @@ public final class AgvnGoodConfig {
 
     /**
      * {@code good} as "Trả cấu hình chạy tốt" puts it back on a game whose settings are {@code now}: the way it reads
-     * movies is kept ({@link AgvnMediaFoundation#keepOldSource}).
+     * movies is kept ({@link AgvnMediaFoundation#keepOldSource}), and so are keys the player has edited since: they are
+     * the game's own copy ({@link AgvnControlsFork}), and players lost keys they had set up once.
      */
     static Map<String, String> restored(Map<String, String> good, Map<String, String> now) {
         Map<String, String> out = new LinkedHashMap<>(good);
         String env = AgvnMediaFoundation.keepOldSource(now.get("envVars"), good.get("envVars"));
         if (env == null || env.isEmpty()) out.remove("envVars");
         else out.put("envVars", env);
+        String keys = own(now, AgvnLayouts.EXTRA_PROFILE);
+        if (keys != null && keys.equals(now.get(AgvnControlsFork.EXTRA_OWN))) out.keySet().removeAll(KEY_SET);
         return out;
     }
 
-    /** Puts the good settings back on the game: each one it had, and none it did not; {@link #FOLLOW} when kept. */
+    /** Puts the good settings back on the game: each one it had, and none it did not; one not known stays as it is. */
     static void restore(Shortcut shortcut, Map<String, String> good) {
-        for (String key : KEYS) shortcut.putExtra(key, good.get(key));
-        for (String key : FOLLOW) if (good.containsKey(key)) shortcut.putExtra(key, good.get(key));
+        restore(shortcut::putExtra, good);
+    }
+
+    static void restore(BiConsumer<String, String> put, Map<String, String> good) {
+        for (String key : KEPT) if (knows(good, key)) put.accept(key, own(good, key));
     }
 
     static Set<String> tried(Properties state) {

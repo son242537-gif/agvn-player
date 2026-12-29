@@ -116,7 +116,7 @@
     <string name="agvn_setup_access_denied">Chưa được cho phép. Ở màn hình vừa mở, hãy bật \"Cho phép quản lý tất cả tệp\". Bạn cũng có thể bấm \"Để sau\", app sẽ hỏi lại khi thêm game.</string>
     <string name="agvn_setup_access_denied_legacy">Chưa được cho phép. Bấm \"Cho phép\" lần nữa và chọn Cho phép trong hộp thoại. Nếu hộp thoại không hiện, vào Cài đặt điện thoại → Ứng dụng → AGVN Player → Quyền → Bộ nhớ → Cho phép. Bạn cũng có thể bấm \"Để sau\".</string>
     <string name="agvn_setup_done">Xong</string>
-    <string name="agvn_setup_failed">Cài chưa thành công. Hãy kiểm tra máy còn trống ít nhất 2 GB rồi bấm \"Thử lại\".</string>
+    <string name="agvn_setup_failed">Chưa tạo được môi trường chơi game. Hãy bấm \"Thử lại\". Nếu vẫn bị, hãy bấm \"Gửi nhật ký\".</string>
     <string name="agvn_setup_retry">Thử lại</string>
     <string name="agvn_setup_start">Bắt đầu</string>
     <string name="agvn_setup_guide_header">Trong lúc chờ, xem nhanh cách dùng</string>

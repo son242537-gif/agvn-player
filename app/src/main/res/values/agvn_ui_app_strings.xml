@@ -44,7 +44,6 @@
     <string name="agvn_ui_app_fm_pick_environment">Chọn môi trường chạy</string>
     <string name="agvn_ui_app_fm_no_free_drive_letter">Hết ký tự ổ trống cho bộ nhớ ngoài</string>
     <string name="agvn_ui_app_fm_run_error">Lỗi khi chạy: %1$s</string>
-    <string name="agvn_ui_app_fm_game_added">Đã thêm game vào Thư viện!</string>
     <string name="agvn_ui_app_fm_cut_name">Đã cắt: %1$s</string>
     <string name="agvn_ui_app_fm_copied_name">Đã chép: %1$s</string>
     <string name="agvn_ui_app_fm_nothing_to_paste">Không có gì để dán</string>

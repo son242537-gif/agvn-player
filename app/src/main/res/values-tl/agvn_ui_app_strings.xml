@@ -43,7 +43,6 @@
     <string name="agvn_ui_app_fm_pick_environment">Pumili ng environment</string>
     <string name="agvn_ui_app_fm_no_free_drive_letter">Wala nang bakanteng drive letter para sa external storage</string>
     <string name="agvn_ui_app_fm_run_error">Hindi napatakbo: %1$s</string>
-    <string name="agvn_ui_app_fm_game_added">Naidagdag ang game sa Library!</string>
     <string name="agvn_ui_app_fm_cut_name">Na-cut: %1$s</string>
     <string name="agvn_ui_app_fm_copied_name">Nakopya: %1$s</string>
     <string name="agvn_ui_app_fm_nothing_to_paste">Walang mai-paste</string>

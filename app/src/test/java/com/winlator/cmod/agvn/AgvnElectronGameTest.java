@@ -233,6 +233,27 @@ public class AgvnElectronGameTest {
         assertNull("no Electron above it", AgvnElectronGame.gameDirOf(tmp.newFolder("other", "resources", "app")));
     }
 
+    /** "Tự sửa lỗi" had no page for an RPG Maker MV game the player set to Windows: its page is in www/. */
+    @Test
+    public void thePageOfAnMvOrTyranoGameSetToWindows() throws Exception {
+        File mv = tmp.newFolder("mv");
+        File page = new File(mv, "www/index.html");
+        assertTrue(page.getParentFile().mkdirs());
+        Files.write(page.toPath(), utf8("<html></html>"));
+        Files.write(new File(mv, "package.json").toPath(), utf8("{\"main\":\"www/index.html\",\"window\":{}}"));
+        assertNull("not the folder's own page", AgvnElectronGame.pageOf(mv));
+        assertEquals(page, AgvnElectronGame.pageOf(mv, GameExeResolver.Engine.RPGMAKER_MV));
+        assertNull("a Unity game's manual is no page of it", AgvnElectronGame.pageOf(mv, GameExeResolver.Engine.UNITY));
+        assertNull(AgvnElectronGame.pageOf(null, GameExeResolver.Engine.RPGMAKER_MV));
+
+        File tyrano = tmp.newFolder("tyrano");
+        File index = new File(tyrano, "index.html");
+        Files.write(index.toPath(), utf8("<html></html>"));
+        assertNull("no TyranoScript beside it", AgvnElectronGame.pageOf(tyrano, GameExeResolver.Engine.TYRANO));
+        assertTrue(new File(tyrano, "tyrano").mkdir());
+        assertEquals(index, AgvnElectronGame.pageOf(tyrano, GameExeResolver.Engine.TYRANO));
+    }
+
     @Test
     public void noPageForAWebAppOrAnotherGame() throws Exception {
         File game = electronGame("web");

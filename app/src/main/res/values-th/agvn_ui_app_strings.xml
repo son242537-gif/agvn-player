@@ -43,7 +43,6 @@
     <string name="agvn_ui_app_fm_pick_environment">เลือกสภาพแวดล้อม</string>
     <string name="agvn_ui_app_fm_no_free_drive_letter">ไม่มีอักษรไดรฟ์ว่างสำหรับที่เก็บข้อมูลภายนอก</string>
     <string name="agvn_ui_app_fm_run_error">รันไม่สำเร็จ: %1$s</string>
-    <string name="agvn_ui_app_fm_game_added">เพิ่มเกมลงในคลังเกมแล้ว!</string>
     <string name="agvn_ui_app_fm_cut_name">ตัดแล้ว: %1$s</string>
     <string name="agvn_ui_app_fm_copied_name">คัดลอกแล้ว: %1$s</string>
     <string name="agvn_ui_app_fm_nothing_to_paste">ไม่มีอะไรให้วาง</string>

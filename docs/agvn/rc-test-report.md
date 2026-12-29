@@ -29,7 +29,7 @@ Tester: ____  Date: ____  Commit: ____  APK SHA-256: ____
 | Driver fallback v863/System → Turnip, toast shown | ☐ |
 | `am crash com.agvn.player` → crash dialog → ZIP in Download | ☐ |
 | Thermal warning (battery ≥ 45 °C) and low-RAM warning (< 300 MB) | ☐ |
-| Pre-launch RAM dialog (< 1.5 GB free) with Kiểm tra lại / Vẫn chơi / Hủy | ☐ |
+| Pre-launch RAM dialog (a Windows game, < 1.5 GB free) with Kiểm tra lại / Vẫn chơi / Hủy | ☐ |
 | Tier override Yếu → new import uses 24 FPS, 854×480, pool 512 | ☐ |
 | Engine.ini has `r.Streaming.PoolSize` after launch | ☐ |
 | 10-screen Vietnamese walkthrough (phase 8 list), no text cut at 360 dp | ☐ |

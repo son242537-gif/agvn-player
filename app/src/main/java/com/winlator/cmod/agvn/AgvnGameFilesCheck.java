@@ -29,8 +29,9 @@ final class AgvnGameFilesCheck {
 
     private AgvnGameFilesCheck() {}
 
-    static void run(Activity activity, Shortcut shortcut, Runnable next) {
-        if (AgvnHtmlGame.isLight(AgvnLightRecheck.runner(shortcut))) {
+    /** {@code runner}: what this start runs the game on ({@link AgvnLightRecheck#runner(Shortcut)}). */
+    static void run(Activity activity, Shortcut shortcut, String runner, Runnable next) {
+        if (AgvnHtmlGame.isLight(runner)) {
             next.run(); // "Chạy nhẹ" runs on Android itself, not in Wine
             return;
         }

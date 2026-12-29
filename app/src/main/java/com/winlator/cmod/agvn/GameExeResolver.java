@@ -191,6 +191,11 @@ public final class GameExeResolver {
         return IGNORED.contains(n) || n.startsWith("unins");
     }
 
+    /** False for a .bat or .msi, which the file manager starts and adds too; {@code name}: its name or path. */
+    static boolean isExe(String name) {
+        return name.toLowerCase(Locale.ROOT).endsWith(".exe");
+    }
+
     static boolean isHelper(String lowerName) {
         for (String part : HELPERS) if (lowerName.contains(part)) return true;
         return false;

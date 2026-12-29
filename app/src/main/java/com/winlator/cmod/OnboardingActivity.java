@@ -21,6 +21,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceManager;
 
+import com.winlator.cmod.agvn.AgvnGithubFile;
 import com.winlator.cmod.box64.Box64Preset;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
@@ -587,7 +588,7 @@ public class OnboardingActivity extends AppCompatActivity {
                     }
                 }
             }
-            return true;
+            return AgvnGithubFile.ask(url).matches(out);
         } catch (Exception ignored) {
             return false;
         }
@@ -754,7 +755,7 @@ public class OnboardingActivity extends AppCompatActivity {
         composeController.setInstallBusy(componentId, true);
         composeController.updateInstallProgress(getString(R.string.agvn_ui_app_installing_name, driver.name), -1);
         io.execute(() -> {
-            String installed = RemoteDriverCatalog.install(this, driver.url);
+            String installed = RemoteDriverCatalog.install(this, driver.url, driver.file);
             runOnUiThread(() -> {
                 installBusy = false;
                 composeController.setInstallBusy(null, false);

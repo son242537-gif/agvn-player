@@ -122,6 +122,19 @@ public class AgvnUnpack7zTest {
     }
 
     @Test
+    public void damageIsToldFromAWrongPasswordByALockedFileList() throws Exception {
+        for (boolean lockNames : new boolean[]{true, false}) {
+            File z = AgvnUnpackFixtures.locked7z(new File(downloads, "Hong.7z"), "readme.txt", AgvnUnpackFixtures.bytes("đọc tôi"), "pw", lockNames);
+            byte[] all = AgvnUnpackFixtures.readBytes(z);
+            all[32] ^= 0x55; // the file's own bytes, right after the start of the archive
+            AgvnUnpackFixtures.write(z, all);
+            // the list opened with the password; without that a 7z has nothing to check it with, and it is asked again
+            assertEquals(lockNames ? Reason.DAMAGED : Reason.WRONG_PASSWORD, failure(z, "pw"));
+            assertEquals(Reason.WRONG_PASSWORD, failure(z, "pw2"));
+        }
+    }
+
+    @Test
     public void aBrokenArchiveIsDamagedNotAWrongPassword() throws Exception {
         File z = AgvnUnpackFixtures.sevenZ(new File(downloads, "Hong.7z"), "Game.exe", "MZ-0123456789");
         byte[] all = AgvnUnpackFixtures.readBytes(z);

@@ -46,6 +46,12 @@ final class AgvnFixApply {
             case "app-settings":
                 open(a, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", a.getPackageName(), null)));
                 return false;
+            case AgvnOldEntry.FIX: // the preview of "Thêm game": the player updates the entry there
+                AgvnOldEntry.open(a, fix);
+                return false;
+            case AgvnProfileUpdate.FIX: // the settings from before the list's newer profile
+                AgvnProfileUpdate.applyFix(a, s, state);
+                return false;
             case "restore-good":
                 AgvnGoodConfig.restore(s, AgvnGoodConfig.restored(AgvnGoodConfig.good(state), was));
                 break;
@@ -116,10 +122,13 @@ final class AgvnFixApply {
                 s.putExtra(eleven ? AgvnWine11.EXTRA_NOT : AgvnGameMove.EXTRA_NOT_TEN, "1");
                 break;
             }
-            case "run-windows":
+            case "run-windows": // for a problem the game has on "Chạy nhẹ", which is then not offered back to it
+                s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, fix.to);
+                AgvnRunMode.markLightFailed(a, s);
+                break;
             case "rgss-light":
             case "easyrpg-light":
-                s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, fix.to); // the next start is Wine's, mkxp-z's or EasyRPG's
+                s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, fix.to); // the next start is mkxp-z's or EasyRPG's
                 break;
             case AgvnLargeAddress.FIX: // WINE_LARGE_ADDRESS_AWARE=1 among the game's own variables
                 AgvnLargeAddress.apply(s);
@@ -148,8 +157,10 @@ final class AgvnFixApply {
         s.saveData();
         // Going back keeps the fixes tried (only a good run forgets them, AgvnGoodConfig.setGood): one that did not help
         // was offered again. A fix is kept with what it set: not the player's change (AgvnGoodConfig.changedByPlayer).
-        if (!fix.id.equals("restore-good") && !fix.id.equals("reset"))
+        if (!fix.id.equals("restore-good") && !fix.id.equals("reset")) {
             AgvnGoodConfig.addTried(state, fix.id, was, AgvnGoodConfig.snapshot(s));
+            AgvnFailedFix.putOn(state, fix, was, AgvnGoodConfig.snapshot(s));
+        }
         AgvnGoodConfig.save(a, s, state);
         Log.i(TAG, "fix " + fix.id + (fix.to != null ? " -> " + fix.to : "") + " for " + s.name);
         return true;
@@ -157,7 +168,7 @@ final class AgvnFixApply {
 
     /**
      * Back to what the import gave the game: no setting of its own besides the profile's arguments, environment and
-     * locale, and "Tự động" for Đồ họa. Its controls, cover and saves stay, and the way it reads movies
+     * locale, and "Tự động" for Đồ họa. Its on-screen keys, HUD, cover and saves stay, and the way it reads movies
      * ({@link AgvnMediaFoundation#keepOldSource}).
      */
     static void reset(Context ctx, Shortcut s) {
@@ -165,6 +176,7 @@ final class AgvnFixApply {
         for (String key : AgvnGoodConfig.KEYS) s.putExtra(key, null);
         AgvnMemorySaver.clearRamShort(s); // found again should the game run out of RAM again
         AgvnProfile p = AgvnQuality.profileOf(s);
+        s.putExtra("simTouchScreen", p.isSimulatedTouchscreen() ? "1" : "0");
         File gameDir = new File(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR));
         File exe = new File(s.path.replace("\"", ""));
         String dlls = GameDllOverrides.build(GameDllOverrides.detect(exe.getParentFile()), p.dllOverrides);

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): adding a game and the file manager: pasting and deleting, archives with more in them, locked archives. -->
+<resources>
+    <string name="agvn_nc_fm_merge_message">Ở đây đã có thư mục \"%1$s\". Nếu gộp vào, tệp trùng tên được thay bằng tệp mới, các tệp khác giữ nguyên.</string>
+    <string name="agvn_nc_fm_merge">Gộp vào</string>
+    <string name="agvn_nc_fm_paste_inside">Không dán được thư mục \"%1$s\" vào bên trong chính nó. Hãy mở thư mục khác rồi dán.</string>
+    <string name="agvn_nc_fm_paste_here_already">\"%1$s\" đang nằm sẵn ở đây. Hãy mở thư mục khác rồi dán.</string>
+    <string name="agvn_nc_fm_link">\"%1$s\" chỉ là lối tắt tới một chỗ khác nên không chép hay chuyển được.</string>
+    <string name="agvn_nc_fm_deleting">Đang xóa...</string>
+    <string name="agvn_nc_fm_drive_z_view">Hệ thống của app, chỉ để xem</string>
+    <string name="agvn_nc_fm_drive_z_refused">Đây là phần hệ thống của app, thiếu nó thì game không chạy được. Ở đây chỉ xem và chép ra, không xóa hay sửa được.</string>
+    <string name="agvn_nc_inner_pick">Bên trong có nhiều tệp nén. Tệp nào là game?</string>
+    <string name="agvn_nc_unpack_maybe_damaged">Nếu bạn chắc là đã nhập đúng thì có thể tệp nén bị hỏng do tải về chưa trọn vẹn.</string>
+    <string name="agvn_nc_unpack_trying_copied">Đang thử mật khẩu bạn vừa chép…</string>
+    <string name="agvn_nc_unpack_trying_saved">Đang thử mật khẩu đã nhớ…</string>
+    <string name="agvn_nc_passwords_title">Mật khẩu tệp nén đã nhớ</string>
+    <string name="agvn_nc_passwords_summary">App tự thử khi gặp tệp nén có mật khẩu. Chỉ lưu trong máy này. Chạm để xóa.</string>
+    <string name="agvn_nc_passwords_forget">Xóa mật khẩu đã nhớ?</string>
+    <string name="agvn_nc_passwords_forget_message">Lần sau gặp tệp nén có mật khẩu, bạn sẽ phải nhập lại.</string>
+    <string name="agvn_nc_fix_update_entry">Cập nhật game này theo cấu hình app chọn sẵn</string>
+    <string name="agvn_nc_profile_wrong">Tệp cấu hình đi kèm game có chỗ ghi sai (%1$s). App bỏ qua chỗ đó, phần còn lại vẫn dùng.</string>
+    <string name="agvn_nc_profile_new_title">Có cấu hình mới cho game</string>
+    <string name="agvn_nc_profile_new">Cập nhật cấu hình cho %1$s? Những gì bạn đã tự chỉnh vẫn giữ nguyên.</string>
+    <string name="agvn_nc_profile_keep">Giữ như cũ</string>
+    <string name="agvn_nc_profile_done">Đã cập nhật cấu hình cho %1$s. Nếu game chạy kém hơn, bạn có thể trả về như cũ ở đây, hoặc sau này trong \"%2$s\".</string>
+    <string name="agvn_nc_profile_undo">Trả về như cũ</string>
+    <string name="agvn_nc_profile_undone">Đã trả cấu hình của %1$s về như trước khi cập nhật.</string>
+    <string name="agvn_nc_fix_undo_profile">Dùng lại cấu hình trước lần cập nhật</string>
+    <string name="agvn_nc_setup_no_space">Máy không đủ chỗ trống: app cần %1$s trống để cài, nhưng máy chỉ còn %2$s. Hãy xóa bớt ảnh, video hoặc ứng dụng không dùng, rồi bấm \"Thử lại\".</string>
+    <string name="agvn_nc_setup_damaged">Gói cài của app bị hỏng hoặc thiếu tệp. Hãy tải lại AGVN Player rồi cài đè lên app này, đừng gỡ app. Nếu vẫn bị, hãy bấm \"Gửi nhật ký\".</string>
+    <string name="agvn_nc_setup_other">Chưa cài xong vì điện thoại báo lỗi giữa chừng. Hãy khởi động lại điện thoại rồi bấm \"Thử lại\". Nếu vẫn bị, hãy bấm \"Gửi nhật ký\".</string>
+    <string name="agvn_nc_setup_resumed">Lần trước app bị tắt khi chưa cài xong, nên app đang cài tiếp. Bạn hãy để màn hình này mở đến khi xong.</string>
+    <string name="agvn_nc_setup_failed_title">Chưa cài xong bộ chạy game</string>
+    <string name="agvn_nc_setup_half">Chưa cài xong thì game Windows chưa mở được. Nếu bạn chọn \"Để sau\", lần mở app tới sẽ cài tiếp.</string>
+</resources>

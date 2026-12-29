@@ -7,6 +7,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Process;
 
+import com.winlator.cmod.core.FileUtils;
+
 import java.io.File;
 import java.util.Arrays;
 import java.util.Collections;
@@ -22,7 +24,8 @@ import java.util.function.Consumer;
  * one light game runs at a time. An HTML game's page also leaves its first warnings and errors, and the files it asked
  * for that its folder lacks: they were only in logcat, which a HONOR phone sends encrypted, so the log of Vệ Tinh Đức
  * (RPG Maker web build, no text on screen, HONOR AAK-AN00, 16/10/2026) could not say why. Once the library has read a
- * session that is over, it stays as the last one ({@link #LAST}), so "Gửi nhật ký" after the game still has it.
+ * session that is over, it stays as the last one ({@link #LAST}), so "Gửi nhật ký" after the game still has it, and goes
+ * into the game's own logs ({@link AgvnLightLog}).
  */
 public final class AgvnLightSession {
     static final String FILE = "agvn/light-session.properties", LAST = "agvn/light-session-last.properties";
@@ -47,6 +50,10 @@ public final class AgvnLightSession {
         p.setProperty(CONTAINER, String.valueOf(container));
         p.setProperty(RUNNER, runner);
         String name = intent.getStringExtra("shortcut_name");
+        if (name == null && path != null) { // the game's icon on the home screen starts it without its name
+            name = FileUtils.getBasename(path);
+            intent.putExtra("shortcut_name", name); // the runner reads it after this: its menu's "Gửi nhật ký", its error
+        }
         if (name != null) p.setProperty(NAME, name);
         if (gameDir != null) p.setProperty(GAME_DIR, gameDir.getPath());
         p.setProperty(START, String.valueOf(System.currentTimeMillis()));
@@ -87,6 +94,14 @@ public final class AgvnLightSession {
         Properties p = read(ctx);
         if (p.isEmpty() || p.containsKey(ERROR)) return;
         p.setProperty(ERROR, cut(error));
+        store(ctx, p);
+    }
+
+    /** The game went on after all (RPG Maker's Retry button): its error is nothing to ask about. */
+    static synchronized void wentOn(Context ctx) {
+        Properties p = read(ctx);
+        if (p.remove(ERROR) == null) return;
+        p.remove(SHOWN);
         store(ctx, p);
     }
 

@@ -38,7 +38,7 @@ public class AgvnDoctorTest {
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",
             "closed-on-start", "froze", "chromium", "helper-exe", "media-new", "gpu-room",
-            "swapchain-last", "dotnet-crash", "movie-end", "windows", "at-rest", "loading-files"));
+            "swapchain-last", "dotnet-crash", "movie-end", "windows", "at-rest", "loading"));
     static AgvnProblemCatalog catalog;
 
     @BeforeClass
@@ -513,7 +513,9 @@ public class AgvnDoctorTest {
         ev.frozenCpu = 0.01;
         ev.lines.addAll(AgvnSwapchainStuckTest.FUCK_EVERYTHING);
         assertEquals("froze-waiting", found(ev));
-        assertEquals(Arrays.asList("emulator-order", "esync-off"), catalog.byId("froze-waiting").fixes.subList(0, 2));
+        // "Chạy nhẹ" before them, for the games that have one: it has neither the CPU emulator nor Wine
+        assertEquals(Arrays.asList("rgss-light", "easyrpg-light", "renpy-light", "page-light", "emulator-order",
+                "esync-off"), catalog.byId("froze-waiting").fixes.subList(0, 6));
         ev.frozenCpu = 0.67;
         assertNull("frozen while a thread works: loading or a loop, not threads waiting", found(ev));
         ev.frozenCpu = -1;

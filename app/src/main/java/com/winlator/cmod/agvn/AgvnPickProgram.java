@@ -46,7 +46,7 @@ final class AgvnPickProgram {
                 AgvnLibraryIndex.Existing own = new AgvnLibraryIndex(Collections.singletonList(card)).find(dir);
                 a.runOnUiThread(() -> {
                     if (a.isFinishing() || a.isDestroyed()) return;
-                    AgvnImportDialog.preview(a, dir, variant, DeviceTierManager.current(a), own, onImported);
+                    AgvnImportDialog.preview(a, dir, variant, AgvnReimport.tier(own, DeviceTierManager.current(a)), own, onImported);
                 });
             } catch (RuntimeException e) {
                 Log.w("AGVN", "program not picked: " + file, e);

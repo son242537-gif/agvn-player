@@ -361,6 +361,8 @@ public class FpsLimiterControl extends LinearLayout {
     }
 
     private Shortcut openShortcutStore(Container container) {
+        XServerDisplayActivity activity = findActivity();
+        if (activity != null && activity.agvnShortcut() != null) return activity.agvnShortcut(); // AGVN: as SidebarCleanupView
         if (shortcutFile == null || !shortcutFile.isFile()) return null;
         return new Shortcut(container, shortcutFile);
     }

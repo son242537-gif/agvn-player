@@ -647,7 +647,12 @@ public class ControlElement {
                 }
                 else {
                     int textColor = active ? 0xffffffff : accent;
-                    drawCenteredText(canvas, label, cx, cy, w * 0.55f, snappingSize * 2.1f * scale, textColor);
+                    // AGVN: a label may have two lines ("Menu", "(Esc)"), both in the size the longer one gets
+                    String[] lines = label.split("\n");
+                    float textSize = snappingSize * 2.1f * scale;
+                    for (String line : lines) textSize = Math.min(textSize, getTextSizeForWidth(paint, line, w * 0.55f));
+                    for (int i = 0; i < lines.length; i++)
+                        drawCenteredText(canvas, lines[i], cx, cy + (i - (lines.length - 1) * 0.5f) * textSize * 1.2f, w * 0.55f, textSize, textColor);
                 }
                 break;
             }

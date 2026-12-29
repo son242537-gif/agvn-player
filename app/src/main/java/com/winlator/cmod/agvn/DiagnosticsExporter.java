@@ -36,7 +36,8 @@ import java.util.zip.ZipOutputStream;
 
 /**
  * One-tap support bundle: /sdcard/Download/AGVN-nhat-ky-yyyyMMdd-HHmm.zip with device info, logcat,
- * the last crash, the two newest app log files, the newest game sessions ({@link #newestSessions}) and the last
+ * the last crash, the app's own install ({@link AgvnSystemSetup#LOG}), the two newest app log files,
+ * the newest game sessions ({@link #newestSessions}) and the last
  * "Chạy nhẹ" run ({@link #lightRun}): the export the crash prompt makes had no game in it, though the app had closed
  * while one played (OPPO PLE110, 16/10/2026).
  * Never includes API keys or full preference dumps.
@@ -76,7 +77,10 @@ public final class DiagnosticsExporter {
     }
 
     static File writeZip(Context ctx) throws IOException {
-        File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+        return writeZip(ctx, Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS));
+    }
+
+    static File writeZip(Context ctx, File dir) throws IOException {
         dir.mkdirs();
         String stamp = new SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(new Date());
         File zip = new File(dir, "AGVN-nhat-ky-" + stamp + ".zip");
@@ -85,6 +89,8 @@ public final class DiagnosticsExporter {
             putText(out, "logcat.txt", logcat(ctx));
             File crash = CrashRecorder.getCrashFile(ctx);
             if (crash.isFile()) putFile(out, "last-crash.txt", crash);
+            File setup = new File(ctx.getFilesDir(), AgvnSystemSetup.LOG);
+            if (setup.isFile()) putFile(out, setup.getName(), setup);
             File[] logs = new File(SettingsFragment.DEFAULT_WINLATOR_PATH, "logs").listFiles(File::isFile);
             if (logs != null) {
                 Arrays.sort(logs, (a, b) -> Long.compare(b.lastModified(), a.lastModified()));
@@ -102,8 +108,9 @@ public final class DiagnosticsExporter {
 
     /**
      * The last "Chạy nhẹ" run as {@link AgvnLightSession} keeps it ("chay-nhe.txt": runner, game, whether its first
-     * screen came up, its error) and, for Ren'Py, the logs it wrote ("renpy/"). Such a run leaves no session folder
-     * unless it crashed: Summer Time Saga's "No module named 'saga'" was only in logcat (26/11/2026).
+     * screen came up, its error) and, for Ren'Py, the logs it wrote ("renpy/"). A run has no session folder until the
+     * library has seen it end ({@link AgvnLightLog}): Summer Time Saga's "No module named 'saga'" was only in logcat
+     * (26/11/2026).
      */
     private static void lightRun(Context ctx, ZipOutputStream out) throws IOException {
         File now = new File(ctx.getFilesDir(), AgvnLightSession.FILE);

@@ -23,6 +23,7 @@ import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.zip.ZipEntry;
@@ -56,8 +57,7 @@ public final class AgvnLogShare {
         working.show();
         new Thread(() -> {
             File zip = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-                    "AGVN-nhat-ky-" + AgvnLogFolders.safeName(gameName).replace(' ', '-') + "-"
-                            + new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new Date()) + ".zip");
+                    name(new Date()));
             File live = new File(activity.getCacheDir(), "agvn-log-share");
             String error = null;
             int entries = 0;
@@ -75,17 +75,20 @@ public final class AgvnLogShare {
             }
             String failed = error;
             boolean none = entries == 0;
+            List<AgvnProblemCatalog.Problem> problems = AgvnRepairDialog.reported(activity); // "Game đang bị gì?"
+            String sent = AgvnLogCodes.recent(activity);
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 if (working.isShowing()) working.dismiss();
                 String text = failed != null ? activity.getString(R.string.agvn_logs_error, failed)
                         : none ? activity.getString(R.string.agvn_logs_none)
                         : activity.getString(R.string.agvn_logs_saved, AgvnSaveDialogs.readable(zip));
+                if (!sent.isEmpty()) text += "\n\n" + activity.getString(R.string.agvn_nc_log_codes, sent);
                 // "Gửi cho AGVN" takes over: what comes after waits until the player is done there
                 boolean[] sending = {false};
                 Runnable toAgvn = () -> {
                     sending[0] = true;
-                    AgvnLogSend.ask(activity, zip, gameName, after);
+                    AgvnLogSend.ask(activity, zip, gameName, problems, after);
                 };
                 Dialog shown = dialog(activity, text, failed == null && !none ? zip : null, true, toAgvn);
                 shown.setOnDismissListener(d -> {
@@ -94,6 +97,14 @@ public final class AgvnLogShare {
                 shown.show();
             });
         }, "AgvnLogShare").start();
+    }
+
+    /**
+     * The zip's name in Download, which anyone who borrows the phone sees: when it was made, not which game it is of
+     * (that is in it, {@link AgvnLiveLogs#collect}).
+     */
+    static String name(Date now) {
+        return "AGVN-nhat-ky-" + new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(now) + ".zip";
     }
 
     /**

@@ -1,9 +1,18 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.widget.Toast;
+
+import com.winlator.cmod.R;
+import com.winlator.cmod.XServerDisplayActivity;
+import com.winlator.cmod.container.Shortcut;
+import com.winlator.cmod.core.EnvVars;
 import com.winlator.cmod.core.ProcessHelper;
+import com.winlator.cmod.xserver.XLock;
+import com.winlator.cmod.xserver.XServer;
 
 import java.io.File;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,18 +24,92 @@ import java.util.List;
  * first check, su-kien.txt lists Wine's processes: name, state, and what the kernel says each waits in
  * (/proc/&lt;pid&gt;/wchan, and the system call from /proc/&lt;pid&gt;/syscall when the phone lets the app read it).
  * Read only, of the app's own processes. The parsing is pure Java (JVM-testable).
+ *
+ * <p>Such a start does not come up any more, and without libagvnfastdir.so ({@link AgvnFastDir}) those phones' games
+ * did. So after {@link #HANGS_MS} the app ends it and starts the game again without the library
+ * ({@link AgvnSafeStart#hung}): the player had to give up two starts by hand before.
  */
-final class AgvnSilentStart {
+public final class AgvnSilentStart {
     static final long FIRST_MS = 15_000, SECOND_MS = 60_000;
     static final int MOST = 8;
+    /** A Wine that starts writes its first line within a second or so: none for this long, and it hangs. */
+    static final long HANGS_MS = 30_000;
+    /** What the wineserver writes first with esync on, whatever WINEDEBUG says. */
+    static final String FIRST_LINE = "esync: up and running";
     private static long firstCheckMs = -1;
     private static int told;
+    /** This start's wineserver while its first line is waited for; null when there is nothing to tell or to do. */
+    private static volatile File server;
+    private static long quietMs;
+    private static volatile boolean again;
 
     private AgvnSilentStart() {}
 
     static synchronized void reset() {
         firstCheckMs = -1;
         told = 0;
+        server = null;
+        again = false;
+    }
+
+    /**
+     * Wine starts now from {@code winePath} (GuestProgramLauncherComponent). Its silence is a hang only with esync on, and
+     * the app can do something about it only when the library is in {@code preload}.
+     */
+    public static synchronized void starts(String preload, EnvVars env, String winePath) {
+        boolean known = preload.contains(AgvnFastDir.LIB) && env != null && "1".equals(env.get("WINEESYNC"));
+        server = known ? new File(winePath, "bin/wineserver") : null;
+        quietMs = 0;
+    }
+
+    /**
+     * A look at the start, {@code ms} after the one before: true, once, when Wine hangs. {@code lives}: a line or a
+     * window came, which settles it. Only time in which it {@code runs} counts, not the game stopped or the player away.
+     * A Wine whose server has no {@link #FIRST_LINE} to write (not one of Proton's) may be silent and well.
+     */
+    static synchronized boolean hangs(long ms, boolean runs, boolean lives) {
+        if (server == null) return false;
+        if (runs) quietMs += ms;
+        if (!lives && quietMs < HANGS_MS) return false;
+        File wineserver = server;
+        server = null;
+        return !lives && AgvnUnityInput.contains(wineserver, FIRST_LINE.getBytes(StandardCharsets.US_ASCII));
+    }
+
+    /**
+     * From the start watch ({@link AgvnStartupProgress}), every {@code ms}, off the UI thread: true when Wine hangs and the
+     * app ends this start and makes it again, now without the library.
+     */
+    static boolean startsAgain(XServerDisplayActivity activity, long ms) {
+        if (server == null) return false;
+        boolean runs = !AgvnGamePause.isPaused() && !AgvnLoadAway.away();
+        if (!hangs(ms, runs, AgvnWineTail.get().seen() > 0 || anyWindow(activity.getXServer()))) return false;
+        Shortcut s = activity.agvnShortcut();
+        List<String> processes = processes();
+        if (s == null || processes.isEmpty() || activity.isFinishing() || AgvnSessionTrack.endMs() != 0) return false;
+        if (!AgvnSafeStart.hung(activity, s)) return false;
+        AgvnSessionLog.event("Wine bị treo lúc mở: " + HANGS_MS / 1000 + " giây không ghi dòng nào. App tự mở lại game,"
+                + " không có \"Tra tệp nhanh\" (libagvnfastdir.so). Tiến trình Wine: " + String.join("; ", processes));
+        again = true;
+        AgvnDoctor.requestRelaunch(activity, s);
+        activity.runOnUiThread(() -> {
+            Toast.makeText(activity, R.string.agvn_nc_silent_start_again, Toast.LENGTH_LONG).show();
+            activity.agvnExit(); // at once: there is no game window to ask
+        });
+        return true;
+    }
+
+    /** True once the app ends this start to make it again: nothing in it was the game's or the player's doing. */
+    static boolean again() {
+        return again;
+    }
+
+    /** True when Wine has any window, its desktop included: it got past its own start. */
+    private static boolean anyWindow(XServer xServer) {
+        if (xServer == null) return false;
+        try (XLock lock = xServer.lock(XServer.Lockable.WINDOW_MANAGER)) {
+            return !xServer.windowManager.rootWindow.getChildren().isEmpty();
+        }
     }
 
     /** From the slow watch ({@link AgvnSessionLog#keepWineTail}); {@code linesSeen}: Wine's lines so far. */
@@ -38,13 +121,17 @@ final class AgvnSilentStart {
         }
         if (!due(nowMs - firstCheckMs, told)) return;
         told++;
+        AgvnSessionLog.event(line((nowMs - firstCheckMs) / 1000, processes()));
+    }
+
+    private static List<String> processes() {
         List<String> all = new ArrayList<>();
         for (String pid : ProcessHelper.listRunningWineProcesses()) {
             if (all.size() == MOST) break;
             String dir = "/proc/" + pid + "/";
             all.add(describe(pid, read(dir + "stat"), read(dir + "wchan"), read(dir + "syscall"), threads(dir)));
         }
-        AgvnSessionLog.event(line((nowMs - firstCheckMs) / 1000, all));
+        return all;
     }
 
     static boolean due(long sinceFirstMs, int told) {

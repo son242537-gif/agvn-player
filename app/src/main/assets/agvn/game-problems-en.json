@@ -42,11 +42,11 @@
     },
     "dotnet": {
       "title": "The game needs .NET",
-      "cause": "The game's exe, or a program it opens, is written in .NET (C#). Wine needs a .NET runtime (Wine Mono) to open it, and the Wine version this game uses doesn't have one. If that file is only a launcher and the folder still has the game's main exe, the \"Run the main game file\" button opens that file directly, without .NET. If there is no such button, you can also add the game again with its main exe: \"Add game\" → \"Pick the .exe yourself (advanced)\"."
+      "cause": "The game's exe, or a program it opens, is written in .NET (C#). Wine needs a .NET runtime (Wine Mono) to open it, and the Wine version this game uses doesn't have one. If that file is only a launcher and the folder still has the game's main exe, the \"Run the main game file\" button opens that file directly, without .NET. If there is no such button, you can also add the game again with its main exe: \"Add game\" → \"Pick another folder\", open the game's folder and tap that file."
     },
     "dotnet-load": {
       "title": "Wine can't run the game's .NET part yet",
-      "cause": "The game's exe, or a program it opens, is written in .NET (C#), but Wine can't load the .NET runtime (Wine Mono) for this program: 64-bit .NET programs don't run on phones yet, so it closes right away without showing anything. If it is only a launcher and the folder still has the game's main exe, the \"Run the main game file\" button opens that file directly. If there is no such button, add the game again with its main exe: \"Add game\" → \"Pick the .exe yourself (advanced)\"."
+      "cause": "The game's exe, or a program it opens, is written in .NET (C#), but Wine can't load the .NET runtime (Wine Mono) for this program: 64-bit .NET programs don't run on phones yet, so it closes right away without showing anything. If it is only a launcher and the folder still has the game's main exe, the \"Run the main game file\" button opens that file directly. If there is no such button, add the game again with its main exe: \"Add game\" → \"Pick another folder\", open the game's folder and tap that file."
     },
     "godot-renderer-bad": {
       "title": "The Godot game can't run with the changed renderer",
@@ -94,7 +94,7 @@
     },
     "deadlock": {
       "title": "The game is deadlocked and frozen",
-      "cause": "The game's threads wait for each other forever: one thread holds a lock and never releases it, and the main thread waits for that lock for over 1 minute, so the game freezes (often while loading a scene, on a black screen). This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. Each fix below makes the game a bit slower, so the app only offers them when the game is deadlocked."
+      "cause": "The game's threads wait for each other forever: one thread holds a lock and never releases it, and the main thread waits for that lock for over 1 minute, so the game freezes (often while loading a scene, on a black screen). This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. The fixes to the CPU emulator or Wine make the game a bit slower, so the app only offers them when the game is deadlocked."
     },
     "swapchain-frozen": {
       "title": "The game froze right after changing display mode",
@@ -102,7 +102,7 @@
     },
     "froze-loading": {
       "title": "The game isn't frozen: it is loading its data very slowly",
-      "cause": "The game hasn't drawn anything yet but is still opening its data files, one after another (Wolf RPG and RPG Maker games with thousands of loose files). Each file opened on Android's shared storage is much slower than on a PC, so the game can take 1-3 minutes before it shows. Open it again and wait longer; if it is still black after 5 minutes, send the logs to AGVN."
+      "cause": "The game hasn't drawn anything yet but is still loading its data: it keeps opening files, reading the phone's storage or taking more RAM (common with Wolf RPG and RPG Maker games that have a lot of data). This is much slower on a phone than on a PC, so the game can take 1-5 minutes before it shows. Open it again and wait longer; if it is still black after 10 minutes, send the logs to AGVN."
     },
     "froze-probing": {
       "title": "The game searched tens of thousands of times for a file that isn't there",
@@ -110,7 +110,7 @@
     },
     "froze-waiting": {
       "title": "The game froze: its threads wait for each other forever",
-      "cause": "The game stopped drawing and stands still while the CPU barely runs: the game is no longer loading anything, its threads are waiting for each other and none of them goes on (often while loading a scene or right after the game starts up). This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. Lowering Graphics doesn't help. Each fix below makes the game a bit slower, so the app only offers them when the game freezes like this."
+      "cause": "The game stopped drawing and stands still while the CPU barely runs: the game is no longer loading anything, its threads are waiting for each other and none of them goes on (often while loading a scene or right after the game starts up). This isn't a game data problem: it's in how the CPU emulator or Wine runs the game's threads on the phone. Lowering Graphics doesn't help. The fixes to the CPU emulator or Wine make the game a bit slower, so the app only offers them when the game freezes like this."
     },
     "dxvk-map-32": {
       "title": "The game's 32-bit version can't use graphics memory",
@@ -178,7 +178,7 @@
     },
     "bad-exe": {
       "title": "The game's exe has the wrong format",
-      "cause": "Wine says \"Bad EXE format\": the file being opened isn't a Windows program Wine can run. It may be broken or not fully copied, a very old program (16-bit or DOS), or not the game's exe at all. Copy the game folder again from the original, or add the game again with its correct exe: \"Add game\" → \"Pick the .exe yourself (advanced)\"."
+      "cause": "Wine says \"Bad EXE format\": the file being opened isn't a Windows program Wine can run. It may be broken or not fully copied, a very old program (16-bit or DOS), or not the game's exe at all. Copy the game folder again from the original, or add the game again with its correct exe: \"Add game\" → \"Pick another folder\", open the game's folder and tap that file."
     },
     "killed-low-memory-saved": {
       "title": "The phone ran out of RAM and closed the game",
@@ -294,7 +294,7 @@
     },
     "report-artifacts": {
       "title": "Black spots, black patches, stripes or wrong colors",
-      "cause": "Black spots and patches usually come from the graphics driver getting a step wrong (Turnip's LRZ depth buffer, UBWC compression or tile memory), from compressed textures the GPU can't read, or from a DXVK version that doesn't suit the driver."
+      "cause": "Black spots and patches usually come from the graphics driver getting a step wrong (Turnip's LRZ depth buffer, UBWC compression or tile memory), from compressed textures the GPU can't read, or from a DXVK version that doesn't suit the driver. Stripes and torn pictures can also come from a frame being shown before the GPU has finished drawing it; \"Frame sync\" makes the game wait for each frame, so it may run a bit slower."
     },
     "report-black": {
       "title": "Black screen while the game still runs",

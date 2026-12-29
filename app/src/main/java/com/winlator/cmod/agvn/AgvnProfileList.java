@@ -16,9 +16,9 @@ import java.nio.file.Files;
  * assets/agvn/game-profiles.json; the maintainer attaches a newer copy to the pre-release {@link #TAG} of this
  * repository's GitHub Releases. The app reads it there only when the player taps "Kiểm tra cập nhật": never by
  * itself (the daily check reads agvn-update.txt alone), and nothing about the phone is sent. The copy is kept only
- * when it is a whole list by the app's own rules ({@link AgvnProfileCatalog#parse}) with a higher "catalogVersion"
- * than the list the phone has; a profile from it can do no more than a game's own agvn-profile.json. A game already
- * in the library keeps its settings: the list is read when a game is added.
+ * when it is a list by the app's own rules ({@link AgvnProfileCatalog#parse}) with a higher "catalogVersion" than the
+ * list the phone has; a profile from it can do no more than a game's own agvn-profile.json. A game already in the
+ * library keeps its settings unless the player takes the new profile ({@link AgvnProfileUpdate}).
  */
 final class AgvnProfileList {
     private static final String LOG = "AGVN";
@@ -38,7 +38,7 @@ final class AgvnProfileList {
 
     /**
      * Pure: the list in {@code json} when the phone should keep it, null when it is no newer than version
-     * {@code have}. Throws for what is not a whole list: no "catalogVersion", no game, or not the app's format.
+     * {@code have}. Throws for what is no list to use: no "catalogVersion", no game, or not the app's format.
      */
     static AgvnProfileCatalog accept(String json, int have) throws AgvnProfileException {
         AgvnProfileCatalog list = AgvnProfileCatalog.parse(json);
@@ -71,7 +71,7 @@ final class AgvnProfileList {
     /**
      * On the player's "Kiểm tra cập nhật", off the main thread: reads the list on Releases and keeps it when it is
      * newer. Returns how many games the new list has; 0 when none is published or the phone's is as new. A list
-     * that is not whole is refused, and the phone goes on with its own.
+     * that cannot be read is refused, and the phone goes on with its own.
      */
     static int refresh(Context ctx) throws IOException {
         byte[] bytes = AgvnUpdater.getBytes(ctx, URL, LIMIT, true);

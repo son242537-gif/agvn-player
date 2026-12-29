@@ -64,8 +64,8 @@ final class AgvnCardFiles {
 
     /** Writes the card {@code from} as {@code to}, named after its file ({@link #text}); false, and no file, on a full phone. */
     static boolean write(File from, File to, int id, Set<String> left) {
-        String text = text(FileUtils.readLines(from), FileUtils.getBasename(to.getPath()), id, left);
-        if (!text.isEmpty() && FileUtils.writeString(to, text)) return true;
+        String text = text(AgvnLibraryFile.lines(from), FileUtils.getBasename(to.getPath()), id, left);
+        if (!text.isEmpty() && AgvnLibraryFile.write(to, text)) return true;
         to.delete();
         return false;
     }
@@ -97,7 +97,7 @@ final class AgvnCardFiles {
     static boolean hasId(List<File> desktops, String uuid) {
         for (File desktop : desktops) {
             File[] cards = desktop.listFiles((dir, name) -> name.endsWith(CARD));
-            if (cards != null) for (File card : cards) if (FileUtils.readLines(card).contains("uuid=" + uuid)) return true;
+            if (cards != null) for (File card : cards) if (AgvnLibraryFile.lines(card).contains("uuid=" + uuid)) return true;
         }
         return false;
     }

@@ -34,7 +34,7 @@
 4. **Thermal & RAM headroom**
    - Sustained CPU 50–53°C, GPU 45–47°C after ~15 min gameplay (safe range)
    - Game + emulator consume ~2.5 GB combined CPU + GPU RAM
-   - Minimum safe launch: 1.5 GB free RAM on phone; below that, risk OOM kill
+   - Minimum safe launch: 1.5 GB free RAM on phone for a game on Wine; below that, risk OOM kill ("Chạy nhẹ" games need less, see `giam-ram.md`)
 
 5. **Simulated Touchscreen mode**
    - "Simulated Touchscreen" (per-game setting) converts touch to mouse click at correct coordinates

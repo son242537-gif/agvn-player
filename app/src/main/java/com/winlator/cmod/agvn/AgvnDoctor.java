@@ -14,6 +14,7 @@ import java.io.Reader;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
@@ -82,7 +83,7 @@ public final class AgvnDoctor {
 
     /** The game ends (XServerDisplayActivity.exit), before its session log closes. Never throws. */
     public static void afterGame(Context ctx, Shortcut s) {
-        if (s == null) return;
+        if (s == null || AgvnSilentStart.again()) return; // Wine hung, and starts again: nothing to say of the game
         try {
             Map<String, String> ranWith = AgvnSessionTrack.settings();
             if (ranWith.isEmpty()) ranWith = AgvnGoodConfig.snapshot(s);
@@ -99,9 +100,8 @@ public final class AgvnDoctor {
             ev.godotSwitched = AgvnFixEdits.godotSwitched(ranWith.get("execArgs"));
             ev.frozenCpu = AgvnFrozenRest.cpu();
             ev.filesOpened = AgvnFileLoad.openedWithin(android.os.SystemClock.uptimeMillis(), AgvnEvidence.LOADING_FILES_MS);
-            if (ev.frozeAtEnd() && ev.holds("loading-files")) AgvnSessionLog.event("Game không vẽ khung nào " + ev.frozenS
-                    + " giây trước khi tắt nhưng vẫn đang mở tệp (" + ev.filesOpened + " tệp trong "
-                    + AgvnEvidence.LOADING_FILES_MS / 1000 + " giây cuối): đang nạp, chưa phải đứng hình");
+            if (ev.stillLoading()) AgvnSessionLog.event("Game không vẽ khung nào " + ev.frozenS + " giây trước khi tắt"
+                    + " nhưng vẫn đang nạp (" + AgvnStillLoading.basis(ev) + "): chưa phải đứng hình");
             else if (ev.frozeAtEnd()) AgvnSessionLog.event("Game đứng hình " + ev.frozenS + " giây trước khi tắt (người chơi "
                     + "bấm " + ev.frozenPresses + " lần mà hình không đổi): không tính là lần chạy tốt");
             if (ev.movieEnd()) AgvnSessionLog.event("Game tắt " + ev.movieEndMs / 1000.0
@@ -153,13 +153,17 @@ public final class AgvnDoctor {
         }
         if (timed && AgvnRepairEnd.afterGame(ctx, s, ev, now)) return; // the fix on trial went back: its report goes on
         Properties state = AgvnGoodConfig.load(ctx, s);
-        List<String> changed = AgvnGoodConfig.changed(AgvnGoodConfig.good(state), now);
+        List<String> changed = AgvnGoodConfig.changed(AgvnGoodConfig.asRun(AgvnGoodConfig.good(state), s.container),
+                AgvnGoodConfig.asRun(now, s.container));
         // "changed" is the player's doing: not what the doctor's own fixes tried since the last good run set
-        ev.changed = AgvnGoodConfig.hasGood(state) && !AgvnGoodConfig.changedByPlayer(state, now).isEmpty();
+        ev.changed = AgvnGoodConfig.hasGood(state)
+                && !Collections.disjoint(changed, AgvnGoodConfig.changedByPlayer(state, now));
         AgvnProblemCatalog.Finding f = catalog(ctx).find(ev);
+        if (timed && AgvnFailedFix.ended(state, now, AgvnRepairEnd.endedTooSoon(ev, f != null), AgvnUpdater.installedCode(ctx)))
+            AgvnGoodConfig.save(ctx, s, state);
         if (f == null) {
             if (keepsGood(ev, state, timed && AgvnDoctorStore.relaunchAsked(ctx, s, AgvnSessionTrack.startMs()))) {
-                AgvnGoodConfig.setGood(state, now);
+                AgvnGoodConfig.setGood(state, AgvnGoodConfig.asLeft(now, AgvnGoodConfig.snapshot(s)));
                 AgvnGoodConfig.save(ctx, s, state);
             }
             return;
@@ -231,6 +235,7 @@ public final class AgvnDoctor {
         ev.stretchS = AgvnSessionTrack.lastStretchSecondsAtEnd();
         ev.stretchPresses = AgvnSessionTrack.pressesInLastStretch();
         ev.frozenPresses = AgvnSessionTrack.pressesWithoutFrame();
+        AgvnStillLoading.into(ev, AgvnSessionTrack.endMs()); // what it still took in then
         ev.tilerOoms = AgvnWineTail.get().tilerOoms();
         ev.chromium = GameExeResolver.chromiumShell(AgvnEngineLogs.gameDir(s)); // Electron, NW.js: "Chạy nhẹ" may take its page
         String helper = AgvnExeMain.helperName(s); // UnityCrashHandler64.exe started, no game beside it

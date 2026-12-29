@@ -452,7 +452,7 @@
     <string name="pip_mode">Floating window (PiP)</string>
     <string name="configure">Configure</string>
     <string name="enable_sendinput_mode">Use Windows SendInput mode</string>
-    <string name="enable_touchscreen_timeout">Auto-hide touch controls (needs restart)</string>
+    <string name="enable_touchscreen_timeout">Hide on-screen keys when not touched</string>
     <string name="enable_touchscreen_haptics">Vibrate on touch</string>
     <string name="help_steamgrid">SteamGrid API key</string>
     <string name="disable_xinput_for_shortcut">Turn off XInput (mouse/keyboard only)</string>

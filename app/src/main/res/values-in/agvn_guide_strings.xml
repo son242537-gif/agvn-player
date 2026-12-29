@@ -116,7 +116,7 @@
     <string name="agvn_setup_access_denied">Belum diizinkan. Di layar yang baru terbuka, aktifkan \"Izinkan akses untuk mengelola semua file\". Anda juga bisa ketuk \"Nanti saja\", aplikasi akan bertanya lagi saat menambah game.</string>
     <string name="agvn_setup_access_denied_legacy">Belum diizinkan. Ketuk \"Izinkan\" sekali lagi dan pilih Izinkan di dialog. Jika dialog tidak muncul, buka Setelan ponsel → Aplikasi → AGVN Player → Izin → Penyimpanan → Izinkan. Anda juga bisa ketuk \"Nanti saja\".</string>
     <string name="agvn_setup_done">Selesai</string>
-    <string name="agvn_setup_failed">Pemasangan belum berhasil. Pastikan ponsel masih punya ruang kosong minimal 2 GB lalu ketuk \"Coba lagi\".</string>
+    <string name="agvn_setup_failed">Lingkungan main game belum bisa dibuat. Ketuk \"Coba lagi\". Kalau masih gagal, ketuk \"Kirim log\".</string>
     <string name="agvn_setup_retry">Coba lagi</string>
     <string name="agvn_setup_start">Mulai</string>
     <string name="agvn_setup_guide_header">Sambil menunggu, lihat cara pakai</string>

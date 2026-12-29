@@ -55,7 +55,7 @@
     <string name="agvn_prelaunch_message">เกมต้องใช้ RAM ว่างประมาณ %1$d MB แต่เครื่องมีอยู่ %2$d MB\n\nโปรดเปิดรายการแอปล่าสุดแล้วปิดแอปอื่นบางส่วน จากนั้นกด \"ตรวจอีกครั้ง\" ถ้ายังเล่นต่อ เกมอาจโหลดช้า (ประมาณ 30–60 วินาที) หรือถูกปิดกลางคัน</string>
     <string name="agvn_prelaunch_recheck">ตรวจอีกครั้ง</string>
     <string name="agvn_prelaunch_play_anyway">เล่นเลย</string>
-    <string name="agvn_about_message">เวอร์ชัน %1$s\n\nเล่นเกม PC บนโทรศัพท์\nagvn.io\n\nซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต GNU GPL 3 พัฒนาต่อจาก Winlator</string>
+    <string name="agvn_about_message">เวอร์ชัน %1$s\n\nเล่นเกม PC บนโทรศัพท์\nagvn.io\n\nซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต GNU GPL 3 พัฒนาต่อจาก Winlator\nซอร์สโค้ดฉบับเต็มของแต่ละรุ่นที่เผยแพร่: https://github.com/son242537-gif/agvn-player</string>
     <string name="agvn_licenses">สัญญาอนุญาตโอเพนซอร์ส</string>
     <string name="agvn_notification_running">เกมกำลังทำงาน อย่าปิดการแจ้งเตือนนี้</string>
     <string name="agvn_notification_game">กำลังรัน %1$s อย่าปิดการแจ้งเตือนนี้</string>
@@ -88,11 +88,7 @@
     <string name="agvn_renpy_unpack_failed">เตรียม Ren\'Py ไม่สำเร็จ ที่เก็บข้อมูลอาจเต็ม: โปรดเว้นพื้นที่ว่างอย่างน้อย 100 MB แล้วเปิดใหม่</string>
     <string name="agvn_renpy_no_web">AGVN Player ไม่เปิดหน้าเว็บจากในเกม</string>
     <string name="agvn_renpy_failed_title">ยังเปิดเกมไม่ได้</string>
-    <string name="agvn_renpy_failed_message">เกมนี้ยังเล่นในโหมดเบาไม่ได้ คุณรันด้วย Windows ได้\n\nล็อกข้อผิดพลาด (ส่งให้ AGVN ถ้าต้องการ): %1$s</string>
     <string name="agvn_rgss_show_keys">แสดงปุ่มบนจอ</string>
-    <string name="agvn_godot_failed_title">ยังเปิดเกมไม่ได้</string>
-    <string name="agvn_godot_failed_message">Godot หยุดก่อนเกมจะขึ้นภาพ: %1$s\n\nเกมเวอร์ชัน Windows มักยังเล่นได้: กด \"รันด้วย Windows\" ล็อกอยู่ที่ AGVN-Player/godot</string>
-    <string name="agvn_godot_failed_unknown">ไม่ทราบสาเหตุ</string>
     <string name="agvn_rgss_failed_title">เกมหยุดเพราะข้อผิดพลาด</string>
     <string name="agvn_rgss_failed_message">เกมนี้เกิดข้อผิดพลาดตอนเล่นในโหมดเบา คุณรันด้วย Windows ได้ ข้อผิดพลาดต้นฉบับของเกม:</string>
     <string name="agvn_rgss_script_failed">สคริปต์ของเกมหยุดเพราะข้อผิดพลาดด้านล่าง ถ้ารันด้วย Windows ก็มักหยุดที่จุดเดียวกัน โปรดส่งล็อกให้ AGVN ข้อผิดพลาดต้นฉบับของเกม:</string>
@@ -366,7 +362,7 @@
     <string name="agvn_logs_share">แชร์</string>
     <string name="agvn_logs_to_agvn">ส่งให้ AGVN</string>
     <string name="agvn_logs_to_agvn_title">ส่งล็อกให้ AGVN</string>
-    <string name="agvn_logs_to_agvn_message">ไฟล์ล็อก %1$s จะถูกส่งไปที่ AGVN ผ่าน agvn.io\n\nในนั้นมีแต่ไฟล์ล็อก: รุ่นเครื่อง เวอร์ชัน Android GPU และ RAM; ชื่อและโฟลเดอร์ของเกม; ล็อกของแอปและของเกม ไม่มีรูปภาพ รายชื่อติดต่อ ข้อความ หรือไฟล์ส่วนตัวของคุณ\n\nไฟล์ที่จะส่ง:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_message">ไฟล์ล็อก %1$s จะถูกส่งไปที่ AGVN ผ่าน agvn.io\n\nในนั้นมีแต่ไฟล์ล็อก: รุ่นเครื่อง เวอร์ชัน Android GPU และ RAM; ชื่อและโฟลเดอร์ของเกม; ล็อกของแอปและของเกม ไม่มีรูปภาพ รายชื่อติดต่อ ข้อความ หรือไฟล์ส่วนตัวของคุณ\n\nไฟล์นี้ สรุปสั้น ๆ จากในไฟล์ และหมายเหตุของคุณจะเข้าไปอยู่ในช่อง Discord ที่ทีมช่วยเหลือของ AGVN ใช้รับและอ่านล็อกเพื่อหาปัญหา หากต้องการให้ลบไฟล์ที่ส่งแล้ว ให้แจ้งรหัสล็อกที่แอปแสดงหลังส่งให้ AGVN ทราบ\n\nไฟล์ที่จะส่ง:\n%2$s</string>
     <string name="agvn_logs_to_agvn_more">… และอีก %1$d ไฟล์</string>
     <string name="agvn_logs_to_agvn_note">หมายเหตุ (ไม่บังคับ): เกิดปัญหาอะไร ติดต่อคุณได้ทางไหน</string>
     <string name="agvn_logs_to_agvn_sending">กำลังส่งล็อก…</string>
@@ -374,7 +370,7 @@
     <string name="agvn_logs_to_agvn_failed">ยังส่งไม่ได้: %1$s\n\nไฟล์ล็อกยังอยู่ที่:\n%2$s\n\nแตะ \"แชร์\" เพื่อส่งด้วยวิธีอื่น</string>
     <string name="agvn_logs_to_agvn_big">ไฟล์ล็อกใหญ่กว่า 9 MB</string>
     <string name="agvn_logs_to_agvn_no_network">ไม่มีเครือข่าย หรือเชื่อมต่อ agvn.io ไม่ได้</string>
-    <string name="agvn_logs_to_agvn_often">เครื่องนี้เพิ่งส่งไปหลายครั้ง ลองใหม่ในอีกหนึ่งชั่วโมง</string>
+    <string name="agvn_logs_to_agvn_often">เมื่อสักครู่มีล็อกส่งเข้ามามากเกินไป ลองใหม่ในอีกหนึ่งชั่วโมง</string>
     <string name="agvn_logs_to_agvn_refused">ตัวรับล็อกตอบกลับด้วยข้อผิดพลาด %1$d</string>
     <string name="agvn_logs_send">ส่งล็อก</string>
     <string name="agvn_logs_error">รวบรวมล็อกไม่สำเร็จ: %1$s</string>
@@ -531,7 +527,7 @@
     <string name="agvn_unpack_start">แตกไฟล์</string>
     <string name="agvn_unpack_password_title">รหัสผ่านของ %1$s</string>
     <string name="agvn_unpack_password_message">ไฟล์บีบอัดนี้มีรหัสผ่าน ใส่รหัสผ่านที่เขียนไว้ในหน้าดาวน์โหลดเกม</string>
-    <string name="agvn_unpack_password_wrong">รหัสผ่านไม่ถูกต้อง ตรวจตัวพิมพ์ใหญ่ ตัวพิมพ์เล็ก และตัวเลข แล้วใส่ใหม่ ไฟล์บีบอัดไม่ได้เสีย</string>
+    <string name="agvn_unpack_password_wrong">รหัสผ่านไม่ถูกต้อง ตรวจตัวพิมพ์ใหญ่ ตัวพิมพ์เล็ก และตัวเลข แล้วใส่ใหม่</string>
     <string name="agvn_unpack_password_hint">รหัสผ่าน</string>
     <string name="agvn_unpack_password_show">แสดงรหัสผ่าน</string>
     <string name="agvn_unpack_password_paste">วาง</string>
@@ -571,7 +567,7 @@
     <string name="agvn_unpacked_apk">ไฟล์บีบอัดนี้มีเกมเวอร์ชัน Android (ไฟล์ APK) ไม่ใช่เวอร์ชัน Windows ให้ติดตั้งโดยตรงเหมือนแอปทั่วไป ไม่ต้องเพิ่มใน AGVN Player\n\nไฟล์ที่แตกแล้วอยู่ที่ %1$s</string>
     <string name="agvn_unpacked_apk_install">ติดตั้ง APK</string>
     <string name="agvn_unpacked_inner_title">ในไฟล์บีบอัดมีไฟล์บีบอัดอีกไฟล์</string>
-    <string name="agvn_unpacked_inner">ไฟล์ที่เพิ่งแตกมีแค่ไฟล์บีบอัดอีกหนึ่งไฟล์: \"%1$s\" เกมอยู่ในไฟล์นั้น\n\nแตกไฟล์นั้นต่อเลยไหม?</string>
+    <string name="agvn_unpacked_inner">แอปยังไม่พบเกม แต่ข้างในยังมีไฟล์บีบอัดอีกหนึ่งไฟล์: \"%1$s\" ปกติเกมจะอยู่ในไฟล์นั้น\n\nแตกไฟล์นั้นต่อเลยไหม?</string>
     <string name="agvn_unpacked_other_os_title">ไม่ใช่เวอร์ชัน Windows</string>
     <string name="agvn_unpacked_other_os">ไฟล์บีบอัดนี้เป็นเกมเวอร์ชัน %1$s และไม่มีไฟล์ .exe AGVN Player เล่นเวอร์ชัน Windows (PC) ให้ดาวน์โหลดเวอร์ชัน Windows แล้วเพิ่มใหม่\n\nไฟล์ที่แตกแล้วอยู่ที่ %2$s ลบโฟลเดอร์นั้นได้</string>
     <string name="agvn_dup_title">ดูเหมือนเกมนี้มีอยู่ในคลังแล้ว</string>

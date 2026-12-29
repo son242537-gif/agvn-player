@@ -3,6 +3,7 @@ package com.winlator.cmod.contents;
 import android.content.Context;
 import android.net.Uri;
 
+import com.winlator.cmod.agvn.AgvnGithubFile;
 import com.winlator.cmod.contentdialog.DriverRepo;
 import com.winlator.cmod.contentdialog.RepositoryManagerDialog;
 
@@ -11,8 +12,10 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 
@@ -27,20 +30,33 @@ public final class RemoteDriverCatalog {
         public final String repository;
         public final String name;
         public final String url;
+        public final AgvnGithubFile file;
 
-        Entry(String repository, String name, String url) {
+        Entry(String repository, String name, String url, AgvnGithubFile file) {
             this.repository = repository;
             this.name = name;
             this.url = url;
+            this.file = file;
         }
     }
 
     public static List<Entry> load(Context context) {
+        return load(RepositoryManagerDialog.loadDriverRepos(context, 0), new ArrayList<>());
+    }
+
+    /**
+     * AGVN: {@code silent} gets the names of the repositories that did not answer and may do so later: no network, a
+     * broken server, or asked too often (GitHub: 60 times an hour from one network, then 403 or 429). One that is gone
+     * (404) has answered.
+     */
+    public static List<Entry> load(List<DriverRepo> repos, Collection<String> silent) {
         ArrayList<Entry> result = new ArrayList<>();
         OkHttpClient http = new OkHttpClient();
-        for (DriverRepo repo : RepositoryManagerDialog.loadDriverRepos(context, 0)) {
+        for (DriverRepo repo : repos) {
             if (repo.apiUrl == null || repo.apiUrl.isEmpty()) continue;
             try (Response response = http.newCall(new Request.Builder().url(repo.apiUrl).build()).execute()) {
+                int status = response.code();
+                if (status == 403 || status == 429 || status >= 500) silent.add(repo.name);
                 if (!response.isSuccessful() || response.body() == null) continue;
                 JSONArray releases = new JSONArray(response.body().string());
                 int accepted = 0;
@@ -76,17 +92,21 @@ public final class RemoteDriverCatalog {
                         }
                         if (name.isEmpty()) continue;
 
-                        result.add(new Entry(repo.name, name, url));
+                        result.add(new Entry(repo.name, name, url,
+                                AgvnGithubFile.ofRelease(asset.optLong("size", -1), asset.optString("digest"))));
                         accepted++;
                     }
                 }
+            } catch (IOException e) {
+                silent.add(repo.name);
             } catch (Exception ignored) {
             }
         }
         return result;
     }
 
-    public static String install(Context context, String url) {
+    /** AGVN: {@code file}: what GitHub says of the package at {@code url}; anything else is not installed. */
+    public static String install(Context context, String url, AgvnGithubFile file) {
         File archive = new File(context.getCacheDir(), "winz-driver-" + System.nanoTime() + ".zip");
         try (Response response = new OkHttpClient().newCall(new Request.Builder().url(url).build()).execute()) {
             if (!response.isSuccessful() || response.body() == null) return "";
@@ -95,6 +115,7 @@ public final class RemoteDriverCatalog {
                 int read;
                 while ((read = input.read(buffer)) != -1) output.write(buffer, 0, read);
             }
+            if (!file.matches(archive)) return "";
             return new AdrenotoolsManager(context).installDriver(Uri.fromFile(archive));
         } catch (Exception ignored) {
             return "";

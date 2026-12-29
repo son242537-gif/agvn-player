@@ -5,9 +5,11 @@ import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
 
+import com.winlator.cmod.R;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.container.Shortcut;
+import com.winlator.cmod.core.AppUtils;
 import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
@@ -19,16 +21,23 @@ import java.util.Map;
  * it still started in Wine, its script loading in 92 s instead of 1.5 s; only removing and adding it again changed
  * that (POCO F8 Pro, 03/11/2026). At each start a game with no runner of its own (Wine because nothing else could run
  * it when it was added, or added before "Chạy nhẹ" took such games) gets the one adding it now would give, as
- * AgvnGameImporter.applyProfile decides. A player's "Chạy bằng Windows" and a profile's runner stay. Pure Java but
- * {@link #atStart}.
+ * AgvnGameImporter.applyProfile decides. A player's "Chạy bằng Windows" and a profile's runner stay; so does an RPG
+ * Maker 2000/2003 game added before 0.1.118, on purpose: one that runs well is not changed, one that does not is
+ * offered "Chạy nhẹ" (AgvnFixes). The other way round, a Ren'Py game added on "Chạy nhẹ" that is too new for it
+ * ({@link AgvnRenpyNewer}) loses that runner and is told why; it gets it back the same way once "Chạy nhẹ" can run
+ * it. Pure Java but {@link #atStart}.
  */
 final class AgvnLightRecheck {
     private static final String TAG = "AGVN";
 
     private AgvnLightRecheck() {}
 
-    /** The runner the game starts on: {@code runner}, unless it has none and its folder now suits "Chạy nhẹ". */
+    /**
+     * The runner the game starts on: {@code runner}, unless it has none and its folder now suits "Chạy nhẹ"; null
+     * (Wine) for a Ren'Py game on "Chạy nhẹ" that is too new for it.
+     */
     static String runner(String runner, String engine, AgvnProfile profile, File gameDir) {
+        if (AgvnHtmlGame.RUNNER_RENPY.equals(runner)) return AgvnRenpyNewer.needsWindows(gameDir) ? null : runner;
         if (runner != null && !runner.isEmpty() || gameDir == null || engine == null) return runner;
         if (GameExeResolver.Engine.RENPY.name().equals(engine)
                 && AgvnRenpyGame.useRenpy(profile, GameExeResolver.Engine.RENPY, gameDir)) return AgvnHtmlGame.RUNNER_RENPY;
@@ -51,11 +60,13 @@ final class AgvnLightRecheck {
     static void atStart(Context ctx, Intent from, Map<String, String> extras) {
         try {
             String runner = extras.get(AgvnHtmlGame.EXTRA_RUNNER), dir = extras.get(AgvnGameImporter.EXTRA_GAME_DIR);
-            if (runner != null && !runner.isEmpty() || dir == null || dir.isEmpty()) return;
+            boolean renpy = AgvnHtmlGame.RUNNER_RENPY.equals(runner);
+            if (runner != null && !runner.isEmpty() && !renpy || dir == null || dir.isEmpty()) return;
             String now = runner(runner, extras.get(AgvnGameImporter.EXTRA_ENGINE),
                     profile(extras.get(AgvnGameImporter.EXTRA_PROFILE_PATH)), new File(dir));
             String path = from.getStringExtra("shortcut_path");
-            if (now == null || now.isEmpty() || path == null) return;
+            boolean light = now != null && !now.isEmpty();
+            if (light == renpy || path == null) return; // as it was
             int id = from.getIntExtra("container_id", 0);
             if (id == 0) id = AgvnHtmlGame.containerIdIn(new File(path));
             Container container = id != 0 ? new ContainerManager(ctx).getContainerById(id) : null;
@@ -64,7 +75,9 @@ final class AgvnLightRecheck {
             s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, now);
             s.saveData();
             extras.put(AgvnHtmlGame.EXTRA_RUNNER, now);
-            Log.i(TAG, s.name + ": its folder now suits Chạy nhẹ (" + now + "); it ran in Wine");
+            Log.i(TAG, s.name + (light ? ": its folder now suits Chạy nhẹ (" + now + "); it ran in Wine"
+                    : ": made with a later Ren'Py than Chạy nhẹ has; from now on in Wine"));
+            if (!light) AppUtils.showToast(ctx, R.string.agvn_nc_renpy_newer);
         } catch (RuntimeException e) {
             Log.w(TAG, "runner not rechecked", e);
         }

@@ -53,10 +53,6 @@
     <string name="agvn_ui_library_cloned">已复制为“%1$s”。</string>
     <string name="agvn_ui_library_icon_updated">图标已更新！</string>
     <string name="agvn_ui_library_icon_save_error">保存图标时出错</string>
-    <string name="agvn_ui_library_device_unsupported">抱歉，你的设备可能不受支持</string>
-    <string name="agvn_ui_library_shortcut_add_failed">无法添加快捷方式。</string>
-    <string name="agvn_ui_library_shortcut_added_pin">已添加快捷方式！</string>
-    <string name="agvn_ui_library_shortcut_added">已添加快捷方式。</string>
     <string name="agvn_ui_library_back">返回</string>
     <string name="agvn_ui_library_open_environment">打开运行环境</string>
     <string name="agvn_ui_library_saves">存档</string>
@@ -100,12 +96,11 @@
     <string name="agvn_ui_library_rescan_game">重新扫描游戏存档位置</string>
     <string name="agvn_ui_library_backing_up">正在备份…</string>
     <string name="agvn_ui_library_backup_done">备份完成：%1$d 个文件。</string>
-    <string name="agvn_ui_library_backup_done_whole">备份完成：%1$d 个文件。未找到单独的存档文件夹，所以备份了整个 Wine 配置文件。</string>
-    <string name="agvn_ui_library_backup_done_whole_game">备份完成：%1$d 个文件。因为找不到游戏自己的存档文件夹，已备份整个 Wine 配置文件。</string>
+    <string name="agvn_ui_library_backup_done_whole">备份完成：%1$d 个文件。应用不确定存档在哪个文件夹，所以备份了整个 Wine 配置文件。</string>
+    <string name="agvn_ui_library_backup_done_whole_game">备份完成：%1$d 个文件。因为应用不确定游戏存档在哪个文件夹，已备份整个 Wine 配置文件。</string>
     <string name="agvn_ui_library_backup_failed">备份失败：%1$s</string>
     <string name="agvn_ui_library_unknown_error">未知错误</string>
     <string name="agvn_ui_library_backup_now">立即备份</string>
-    <string name="agvn_ui_library_restoring">正在恢复最新备份…</string>
     <string name="agvn_ui_library_restored">已恢复 %1$d 个文件。</string>
     <string name="agvn_ui_library_restore_failed">恢复失败：%1$s</string>
     <string name="agvn_ui_library_restore">恢复</string>
