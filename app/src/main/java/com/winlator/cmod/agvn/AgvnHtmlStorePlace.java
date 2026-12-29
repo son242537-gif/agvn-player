@@ -58,6 +58,13 @@ final class AgvnHtmlStorePlace {
         return new AgvnSaveLocations.Location(new File(root, AgvnHtmlSaves.FOLDER), "game" + inGame + "/" + AgvnHtmlSaves.FOLDER, null);
     }
 
+    /** Where the files go that the page of {@code index} hands to the player ({@link AgvnHtmlDownloads}). */
+    static File exports(File index) {
+        File gameDir = AgvnLightGame.folderOf(index), at = folder(gameDir, new File(SettingsFragment.DEFAULT_WINLATOR_PATH));
+        boolean beside = at.equals(gameDir) && index.isFile() && rpgMaker(index); // where RPG Maker's saves are
+        return new File(beside ? index.getParentFile() : at, AgvnHtmlDownloads.FOLDER);
+    }
+
     /** The game's folder, or the app's for the game while nothing can be written there (a memory card on Android 9 and 10). */
     static File folder(File gameDir, File agvnPlayer) {
         File probe = new File(gameDir, ".agvn-probe");

@@ -1208,6 +1208,13 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
     cuối) mở như một trang thì tự chuyển sang `/x/`, giữ phần `?…` và `#…`. Android không cho app trả lời bằng chuyển
     hướng (mã 3xx), nên câu trả lời là một trang nhỏ tự chuyển. `fs` hỏi một thư mục thì vẫn như trước: đó không phải
     tệp.
+- **Tệp và phim của trang (sau bản 0.1.148), cho mọi game web:** trước đây bấm vào không có gì xảy ra.
+  - Chọn tệp (`AgvnHtmlPicks`): ô `<input type="file">` mở trình chọn tệp của máy. Trang chỉ nhận tệp người chơi chọn.
+  - Tải tệp về (`AgvnHtmlDownloads`, `html-files.js`): game xuất save bằng `<a download>` (`blob:`, `data:`) thì tệp nằm
+    ở `save/export` trong thư mục game, không bao giờ ghi đè, và app báo tên cùng chỗ lưu. Không lấy gì từ mạng.
+  - Phóng to phim (`AgvnHtmlVideo`): phim phủ kín màn hình, nằm dưới các phím ảo, bấm Back để đóng. Game xin phóng to cả
+    trang thì vẫn bị từ chối như trước, vì trang đã đầy màn hình sẵn. Game RPG Maker không có phần này.
+  - Test: `AgvnHtmlDownloadsTest`, `tools/agvn/tests/browser/files_cases.js`.
 - **Trang dàn cho cửa sổ máy tính (sau bản 0.1.148, `AgvnHtmlPcWindow`, `html-window.js`):** game NW.js hay Electron có
   ghi cỡ cửa sổ (`"window"` trong `package.json`, hoặc `new BrowserWindow({width: 1280, height: 720})`) mà trang không
   ghi bề rộng thì bị dàn theo màn điện thoại, chữ đè nhau hoặc tràn. Menu ☰ → "Trang game" có mục dàn trang ở đúng cỡ

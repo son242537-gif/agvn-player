@@ -26,4 +26,6 @@
     <string name="agvn_nc_page_layer">I-load ulit ang game kapag nawala ang larawan, sabihin kapag huminto ito dahil sa error</string>
     <string name="agvn_nc_page_reloaded">Binawi ng phone ang graphics memory ng game kaya ni-load ulit ang game.</string>
     <string name="agvn_nc_page_window">Iayos ang page sa laki ng PC window (%1$d × %2$d). Para sa text na nagpapatong o lumalampas sa screen.</string>
+    <string name="agvn_nc_file_saved">Na-save ang \"%1$s\" sa folder na %2$s</string>
+    <string name="agvn_nc_file_not_saved">Hindi ma-save ang \"%1$s\". Tingnan ang libreng space ng phone at subukan ulit.</string>
 </resources>

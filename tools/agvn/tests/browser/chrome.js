@@ -2,8 +2,8 @@
  * Nothing is downloaded and nothing goes out: a profile folder of its own, every host name but 127.0.0.1 unknown, no
  * updates, no sync, no port open. It runs below normal priority and is ended by its own process id; should the test be
  * killed first, the pipe breaks and the browser goes by itself. A page is shown as on a phone: 837x385 at 3x, touch,
- * Android's user agent, and the app's objects (AgvnPageKeyboard, AgvnSaves, AgvnPageStore), which keep what they are
- * told in window.__bench. */
+ * Android's user agent, and the app's objects (AgvnPageKeyboard, AgvnPageFiles, AgvnSaves, AgvnPageStore), which keep what
+ * they are told in window.__bench. */
 const { execFileSync, spawn } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
 const wait = ms => new Promise(done => setTimeout(done, ms));
 /** {promise}, but no longer than {ms}: then the error {why}. Its clock does not keep the test running. */
@@ -30,6 +30,8 @@ const PHONE = 'Mozilla/5.0 (Linux; Android 15; wv) AppleWebKit/537.36 (KHTML, li
   + ' Mobile Safari/537.36';
 const APP = `window.__bench = { fields: [], saves: {} };
 window.AgvnPageKeyboard = { field: function (on) { __bench.fields.push(on); } };
+window.AgvnPageFiles = { save: function (name, base64) { (__bench.files = __bench.files || []).push([name, atob(base64)]); },
+  failed: function (name, why) { (__bench.files = __bench.files || []).push([name, 'failed: ' + why]); } };
 window.AgvnSaves = { any: function () { return Object.keys(__bench.saves).length > 0; }, writable: function () { return true; },
   exists: function (n) { return n in __bench.saves; }, remove: function (n) { delete __bench.saves[n]; },
   read: function (n) { return n in __bench.saves ? __bench.saves[n] : null; },

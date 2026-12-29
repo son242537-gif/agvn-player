@@ -169,7 +169,7 @@ function game(root, { entry = 'index.html', without = [], pcWindow = null } = {}
 
   /** /__agvn/compat.js, as AgvnHtmlActivity.onCreate and AgvnHtmlNode put it together. */
   const scripts = names => names.filter(f => !without.includes(path.basename(f))).map(asset);
-  const script = () => [...(!pcWindow ? [] : ['window.__agvnPcWindow = ' + JSON.stringify(pcWindow) + ';', ...scripts(['agvn/html-window.js'])]),
+  const script = () => [rpg ? '' : 'window.__agvnFilms = true;', ...scripts(['agvn/html-files.js']), ...(!pcWindow ? [] : ['window.__agvnPcWindow = ' + JSON.stringify(pcWindow) + ';', ...scripts(['agvn/html-window.js'])]),
     ...scripts((rpg ? [] : ['agvn/html-store.js']).concat('agvn/html-offline.js')),
     ...(!story ? [] : [frame(), 'window.__agvnStory = true;', ...scripts(['agvn/html-recover.js', 'agvn/html-stop.js'])]), ...(!compat ? [] : [frame(),
     "window.__agvnExe = 'Game.exe';", node ? 'window.__agvnNwjs = true;' : '',

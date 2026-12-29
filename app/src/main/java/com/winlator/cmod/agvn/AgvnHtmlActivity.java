@@ -50,6 +50,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     /** The page the game starts on, which gets html-compat.js; its other pages: {@link #pages}. */
     private String entry;
     private AgvnHtmlPages pages;
+    /** The page's file picker, and its films over the whole screen. */
+    private AgvnHtmlPicks picks;
     /** What of the app's a player can turn off for this game's page. */
     AgvnHtmlChoices choices;
     /** The header of a game made for several threads. */
@@ -163,8 +165,14 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         } catch (RuntimeException e) {
             android.util.Log.w("AGVN", "no service worker client: " + e);
         }
-        webView.setWebChromeClient(new AgvnHtmlConsole(logs, choices.hears(
-                AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED))));
+        Consumer<String> problems = choices.hears(
+                AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED));
+        File saves = AgvnHtmlStorePlace.exports(index);
+        picks = rpgMaker ? new AgvnHtmlPicks(this, saves, logs, problems) : new AgvnHtmlVideo(this, webView, saves, logs, problems);
+        webView.setWebChromeClient(picks);
+        webView.addJavascriptInterface(new AgvnHtmlDownloads(this, saves), AgvnHtmlDownloads.NAME);
+        compatJs = (rpgMaker ? "" : "window.__agvnFilms = true;\n") // the page's files and films
+                + com.winlator.cmod.core.FileUtils.readString(this, AgvnHtmlDownloads.SCRIPT) + compatJs;
         if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host, new File(root, AgvnHtmlSaves.FOLDER));
         if (rpgMaker) webView.addJavascriptInterface(new AgvnHtmlSaves(root), AgvnHtmlSaves.NAME); // saves as on a PC
         else webView.addJavascriptInterface(store, AgvnHtmlStore.NAME);
@@ -286,6 +294,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         @Override
         public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
             // the game page crashed or ran out of memory: never the whole app
+            picks.close();
             if (webView != null) {
                 ((android.view.ViewGroup) webView.getParent()).removeView(webView);
                 webView.destroy();
@@ -315,6 +324,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
+        if (picks != null && picks.close()) return; // a film over the whole screen
         if (tools != null) tools.onBack();
         else finish();
     }

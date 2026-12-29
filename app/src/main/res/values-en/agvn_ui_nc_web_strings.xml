@@ -26,4 +26,6 @@
     <string name="agvn_nc_page_layer">Load the game again when its picture is lost, tell when an error stops it</string>
     <string name="agvn_nc_page_reloaded">The phone took back the game\'s graphics memory, so the game was loaded again.</string>
     <string name="agvn_nc_page_window">Lay the page out in its PC window (%1$d × %2$d). For text that overlaps or runs off the screen.</string>
+    <string name="agvn_nc_file_saved">Saved \"%1$s\" to the folder %2$s</string>
+    <string name="agvn_nc_file_not_saved">Could not save \"%1$s\". Check the free space on your phone and try again.</string>
 </resources>
