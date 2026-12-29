@@ -27,4 +27,6 @@
     <string name="agvn_nc_help_runtime">The game needs a library the app does not have, but its installer is right there in the game folder. The app takes the library out and puts it next to the game\'s program file. It replaces none of the game\'s files and downloads nothing. The first start takes a few seconds longer.</string>
     <string name="agvn_nc_fix_fonts">Let the game use the fonts in the app (when text is missing)</string>
     <string name="agvn_nc_help_fonts">The app has fonts for Chinese, Japanese, Korean and many other scripts, but the Windows inside the app does not see them yet. This fix shows them to this game only. The letters may look slightly different. The first start takes a few seconds longer.</string>
+    <string name="agvn_nc_fix_vram">Tell the game the device has %1$s MB of video memory</string>
+    <string name="agvn_nc_help_vram">Some games pick their graphics level by the video memory they are told. A phone reports a very large number, so the game may pick High by itself. This fix reports a smaller number so the game picks something lighter. If the game remembers the old level, choose the default graphics again in the game\'s own settings. If the game says there is too little video memory, go back to how it was.</string>
 </resources>

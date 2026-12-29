@@ -27,4 +27,6 @@
     <string name="agvn_nc_help_runtime">游戏需要一个应用没有的组件，但它的安装程序就在游戏文件夹里。应用会把组件取出来，放在游戏程序旁边，不替换游戏的任何文件，也不下载任何东西。第一次启动会多花几秒。</string>
     <string name="agvn_nc_fix_fonts">让游戏使用应用自带的字体（文字缺失时）</string>
     <string name="agvn_nc_help_fonts">应用自带中文、日文、韩文等多种字体，但应用里的 Windows 还看不到它们。这个方法只让这个游戏看到这些字体。文字的样子可能会有一点变化。第一次启动会多花几秒。</string>
+    <string name="agvn_nc_fix_vram">告诉游戏设备有 %1$s MB 显存</string>
+    <string name="agvn_nc_help_vram">有些游戏会按设备的显存自动选择画质。手机报告的数字很大，游戏可能会自己选“高”。这个方法报告较小的数字，让游戏选择更轻的画质。如果游戏记住了原来的画质，请在游戏自己的设置里重新选择默认画质。如果游戏提示显存不足，就改回原样。</string>
 </resources>

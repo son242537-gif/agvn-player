@@ -236,7 +236,9 @@ khi đã tiết kiệm như vậy thì "Tự sửa lỗi" không đề nghị h�
 
 - **Giới hạn VRAM báo cho game:** `WRAPPER_VMEM_MAX_SIZE`, `dxgi.maxDeviceMemory`, `VideoMemorySize` của WineD3D.
   Cách này chỉ giúp những game tự chọn chất lượng theo VRAM. Lần đo với game Unreal DX11 trong `device-findings.md`
-  không bớt được RAM. Với WineD3D, d3d8/d3d9 còn có thể báo lỗi hết bộ nhớ.
+  không bớt được RAM. Với WineD3D, d3d8/d3d9 còn có thể báo lỗi hết bộ nhớ. Sau bản 0.1.148, "Tự sửa lỗi" cho lỗi
+  "Game chậm, giật, lag" có nút đặt số này (`AgvnVramTold`); mặc định vẫn là 0. Game nào đổi mức thật thì chưa đo:
+  phiếu thử máy, lượt 8.
 - **Một số tuỳ chọn DXVK 2.3.1:**
   - `dxvk.maxMemoryBudget` chỉ dùng để gỡ lỗi.
   - `d3d9.textureMemory` không đổi lượng bộ nhớ dùng thật.

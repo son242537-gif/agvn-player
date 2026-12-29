@@ -109,6 +109,9 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 4. Chơi tới khi máy nóng: "Máy đang nóng". "Máy bố, bố biết": 24 giờ tới không báo nữa.
 5. Game nặng trên máy yếu: chừng 2,5 phút sau có "Game đang chạy chậm" với nút hạ "Đồ họa".
 6. Game "Chạy nhẹ" trên màn 120 Hz: `adb shell dumpsys SurfaceFlinger | grep -i refresh` ra 60 Hz khi chơi, thoát thì như cũ.
+10. Game tự chọn đồ họa theo bộ nhớ hình: 5 game (hai Unreal, hai Unity, một engine khác), mỗi game **xoá cài đặt đồ họa đã
+    lưu** trước mỗi lần. "Bộ nhớ thiết bị tối đa" để 0, 4096 rồi 2048: ghi mức game tự chọn, FPS và một ảnh cùng một chỗ.
+    Không game nào đổi mức thì bỏ cách "Báo cho game là máy có … MB bộ nhớ hình".
 
 ## 9. Chữ, khung hình, thư mục có dấu
 

@@ -27,4 +27,6 @@
     <string name="agvn_nc_help_runtime">May library na kailangan ng game na wala sa app, pero nasa folder ng game ang installer nito. Kinukuha ng app ang library at inilalagay sa tabi ng program file ng game. Walang file ng game na pinapalitan at walang dina-download. Mas matagal nang ilang segundo ang unang pagbukas.</string>
     <string name="agvn_nc_fix_fonts">Ipagamit sa game ang mga font na nasa app (kapag nawawala ang text)</string>
     <string name="agvn_nc_help_fonts">May mga font ang app para sa Chinese, Japanese, Korean at marami pang iba, pero hindi pa ito nakikita ng Windows sa loob ng app. Ipinapakita ito ng ayos na ito sa game na ito lang. Maaaring bahagyang mag-iba ang itsura ng mga letra. Mas matagal nang ilang segundo ang unang pagbukas.</string>
+    <string name="agvn_nc_fix_vram">Sabihin sa game na %1$s MB ang video memory ng device</string>
+    <string name="agvn_nc_help_vram">May mga game na pumipili ng antas ng graphics ayon sa video memory ng device. Napakalaki ng numerong ibinibigay ng telepono, kaya puwedeng High ang kusang piliin ng game. Mas maliit na numero ang ibinibigay ng ayos na ito para mas magaan ang piliin ng game. Kung natatandaan ng game ang dating antas, piliin ulit ang default na graphics sa settings ng game. Kung sabihin ng game na kulang ang video memory, ibalik sa dati.</string>
 </resources>

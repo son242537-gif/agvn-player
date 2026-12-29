@@ -87,6 +87,8 @@ final class AgvnFixHelp {
                 return R.string.agvn_nc_help_runtime;
             case AgvnFontConfig.FIX:
                 return R.string.agvn_nc_help_fonts;
+            case AgvnVramTold.FIX:
+                return R.string.agvn_nc_help_vram;
             case "wincomponent": case "wine-mono": case AgvnMediaFoundation.FIX: case AgvnMlangFix.FIX:
                 return R.string.agvn_nc_help_parts;
             case AgvnLargeAddress.FIX: case AgvnUnityGc.FIX:

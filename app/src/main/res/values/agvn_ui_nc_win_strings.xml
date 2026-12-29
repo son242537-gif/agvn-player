@@ -27,4 +27,6 @@
     <string name="agvn_nc_help_runtime">Game cần một thư viện mà app không có, nhưng bộ cài của nó nằm ngay trong thư mục game. App lấy thư viện đó ra và đặt cạnh file chạy của game, không thay file nào của game và không tải gì. Lần mở đầu lâu hơn vài giây.</string>
     <string name="agvn_nc_fix_fonts">Cho game dùng phông chữ có sẵn trong app (khi mất chữ)</string>
     <string name="agvn_nc_help_fonts">App có sẵn phông chữ Trung, Nhật, Hàn và nhiều chữ khác, nhưng Windows trong app chưa thấy chúng. Cách này cho riêng game này thấy các phông đó. Chữ có thể đổi nét một chút. Lần mở đầu lâu hơn vài giây.</string>
+    <string name="agvn_nc_fix_vram">Báo cho game là máy có %1$s MB bộ nhớ hình</string>
+    <string name="agvn_nc_help_vram">Có game tự chọn mức đồ họa theo bộ nhớ hình của máy. Điện thoại báo số này rất lớn nên game có thể tự chọn mức Cao. Cách này báo số nhỏ hơn để game chọn nhẹ hơn. Nếu game đã nhớ mức cũ, vào phần cài đặt trong game chọn lại đồ họa mặc định. Game báo thiếu bộ nhớ hình thì trả lại như cũ.</string>
 </resources>

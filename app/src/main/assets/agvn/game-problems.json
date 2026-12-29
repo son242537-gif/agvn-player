@@ -432,7 +432,7 @@
       "when": ["reported"],
       "title": "Game chậm, giật, lag",
       "cause": "Game chậm khi GPU hoặc CPU của máy làm không kịp. Hạ Đồ họa bớt việc cho GPU; vẽ hình nhẹ máy hơn (DXVK) và chạy game kiểu nhanh hơn bớt việc cho CPU.",
-      "fixes": ["godot-light", "renpy-light", "rgss-light", "easyrpg-light", "page-light", "quality-down", "dxvk-arm64ec", "godot-light-renderer", "render-gmem", "render-auto", "emulator-fast", "rgss-frameskip", "power-save-settings", "send-logs"] },
+      "fixes": ["godot-light", "renpy-light", "rgss-light", "easyrpg-light", "page-light", "quality-down", "dxvk-arm64ec", "godot-light-renderer", "render-gmem", "render-auto", "emulator-fast", "vram-told", "rgss-frameskip", "power-save-settings", "send-logs"] },
     { "id": "report-freeze",
       "when": ["reported"],
       "title": "Game đứng hình, treo",
