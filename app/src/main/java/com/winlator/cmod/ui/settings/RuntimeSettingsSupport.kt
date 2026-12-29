@@ -361,6 +361,7 @@ internal suspend fun installAdrenoDriver(context: Context, option: DriverOption)
     withContext(Dispatchers.IO) {
         if (option.remoteUrl != null) {
             RemoteDriverCatalog.install(context, option.remoteUrl, option.remoteFile).takeIf { it.isNotBlank() }
+                .also { if (it == null) AgvnMoreList.DRIVERS.mayBeOld() }
         } else {
             option.id.takeIf { option.installed }
         }

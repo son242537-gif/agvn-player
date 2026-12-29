@@ -12,8 +12,10 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 
@@ -39,11 +41,22 @@ public final class RemoteDriverCatalog {
     }
 
     public static List<Entry> load(Context context) {
+        return load(RepositoryManagerDialog.loadDriverRepos(context, 0), new ArrayList<>());
+    }
+
+    /**
+     * AGVN: {@code silent} gets the names of the repositories that did not answer and may do so later: no network, a
+     * broken server, or asked too often (GitHub: 60 times an hour from one network, then 403 or 429). One that is gone
+     * (404) has answered.
+     */
+    public static List<Entry> load(List<DriverRepo> repos, Collection<String> silent) {
         ArrayList<Entry> result = new ArrayList<>();
         OkHttpClient http = new OkHttpClient();
-        for (DriverRepo repo : RepositoryManagerDialog.loadDriverRepos(context, 0)) {
+        for (DriverRepo repo : repos) {
             if (repo.apiUrl == null || repo.apiUrl.isEmpty()) continue;
             try (Response response = http.newCall(new Request.Builder().url(repo.apiUrl).build()).execute()) {
+                int status = response.code();
+                if (status == 403 || status == 429 || status >= 500) silent.add(repo.name);
                 if (!response.isSuccessful() || response.body() == null) continue;
                 JSONArray releases = new JSONArray(response.body().string());
                 int accepted = 0;
@@ -84,6 +97,8 @@ public final class RemoteDriverCatalog {
                         accepted++;
                     }
                 }
+            } catch (IOException e) {
+                silent.add(repo.name);
             } catch (Exception ignored) {
             }
         }

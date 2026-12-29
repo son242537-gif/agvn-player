@@ -13,6 +13,7 @@ import android.content.SharedPreferences;
 import android.content.res.Resources;
 
 import com.winlator.cmod.R;
+import com.winlator.cmod.contentdialog.RepositoryManagerDialog;
 import com.winlator.cmod.contents.RemoteDriverCatalog;
 import com.winlator.cmod.core.ProtonPackageManager;
 import com.winlator.cmod.ui.settings.DriverOption;
@@ -126,11 +127,8 @@ public class AgvnMoreListTest {
 
     @Test
     public void whatCameIsShownWithoutAskingAgain() throws Exception {
-        Constructor<RemoteDriverCatalog.Entry> entry = RemoteDriverCatalog.Entry.class.getDeclaredConstructor(
-                String.class, String.class, String.class, AgvnGithubFile.class);
-        entry.setAccessible(true);
         AgvnGithubFile file = AgvnGithubFile.ofRelease(5, null);
-        came(AgvnMoreList.DRIVERS, Collections.singletonList(entry.newInstance("Repo", "Turnip 26.3", "https://example.org/t.zip", file)));
+        came(AgvnMoreList.DRIVERS, Collections.singletonList(driver("Repo", file)));
 
         DriverOption driver = null;
         for (DriverOption d : catalog("2.3.1").getDrivers()) if (d.getId().equals("Turnip 26.3")) driver = d;
@@ -143,11 +141,32 @@ public class AgvnMoreListTest {
         came(AgvnMoreList.VERSIONS, "[]");
         AgvnMoreList.VERSIONS.forget();
         assertNull("another address was set", AgvnMoreList.VERSIONS.getFound());
+        assertFalse(AgvnMoreList.VERSIONS.getWhole());
     }
 
-    private static void came(AgvnMoreList<?> list, Object answer) throws Exception {
+    @Test
+    public void whatARepositoryToldStaysWhenItDoesNotAnswer() throws Exception {
+        RemoteDriverCatalog.Entry kept = driver(RepositoryManagerDialog.loadDriverRepos(phone, 0).get(1).name, null);
+        came(AgvnMoreList.DRIVERS, Arrays.asList(kept, driver("Not asked any more", null)));
+        AgvnMoreList.DRIVERS.fetch(phone); // into the trap
+        assertEquals(Collections.singletonList(kept), AgvnMoreList.DRIVERS.getFound());
+        assertFalse("can be asked again", AgvnMoreList.DRIVERS.getWhole());
+    }
+
+    private static RemoteDriverCatalog.Entry driver(String repository, AgvnGithubFile file) throws Exception {
+        Constructor<RemoteDriverCatalog.Entry> entry = RemoteDriverCatalog.Entry.class.getDeclaredConstructor(
+                String.class, String.class, String.class, AgvnGithubFile.class);
+        entry.setAccessible(true);
+        return entry.newInstance(repository, "Turnip 26.3", "https://example.org/t.zip", file);
+    }
+
+    /** As if everybody had answered. */
+    static void came(AgvnMoreList<?> list, Object answer) throws Exception {
         Method set = AgvnMoreList.class.getDeclaredMethod("setFound", Object.class);
         set.setAccessible(true);
         set.invoke(list, answer);
+        set = AgvnMoreList.class.getDeclaredMethod("setWhole", boolean.class);
+        set.setAccessible(true);
+        set.invoke(list, true);
     }
 }
