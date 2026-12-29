@@ -39,7 +39,7 @@ public final class AgvnBlackScreen {
 
     private final XServerDisplayActivity activity;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Runnable poll = this::poll;
+    private final Runnable poll = this::poll, untilShown = this::untilShown;
     private final AgvnBlackScreenRules rules;
     private final long startMs = SystemClock.uptimeMillis();
     private final long stoppedAtStartNs = AgvnGamePause.pausedNs(System.nanoTime());
@@ -111,8 +111,21 @@ public final class AgvnBlackScreen {
             if (step == AgvnBlackScreenRules.Step.OFFER) findLight(elapsed, refused);
             else if (step == AgvnBlackScreenRules.Step.WAIT) handler.postDelayed(poll, AgvnBlackScreenRules.POLL_MS);
             else if (rules.blackNow()) notAsked(elapsed);
+            if (step != AgvnBlackScreenRules.Step.WAIT && stayedBlack())
+                handler.postDelayed(untilShown, AgvnBlackScreenRules.POLL_MS);
         } catch (RuntimeException e) {
             Log.w(TAG, "black screen check failed", e); // never in the game's way: no more checks
+        }
+    }
+
+    /** The question was asked, or the watch ended, on a black game: it is looked at on, so that {@link #stayedBlack} holds. */
+    private void untilShown() {
+        if (activity.isFinishing() || activity.isDestroyed()) return;
+        try {
+            if (AgvnGamePause.isPaused() || rules.stillBlack(look(ROWS)))
+                handler.postDelayed(untilShown, AgvnBlackScreenRules.POLL_MS);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "black screen check failed", e);
         }
     }
 

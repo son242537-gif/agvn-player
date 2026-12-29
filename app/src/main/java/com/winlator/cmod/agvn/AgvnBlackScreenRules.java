@@ -70,6 +70,12 @@ final class AgvnBlackScreenRules {
         return elapsedMs >= Math.max(waitMs, loadingMs) + WATCH_MS ? Step.STOP : Step.WAIT;
     }
 
+    /** A look after the last step was OFFER or STOP: true while the game still never showed a picture. */
+    boolean stillBlack(Look look) {
+        if (look == Look.PICTURE) shown = true;
+        return blackNow() && !shown;
+    }
+
     /** True when the last {@link #BLACK_LOOKS} looks or more found black. */
     boolean blackNow() {
         return black >= BLACK_LOOKS;
