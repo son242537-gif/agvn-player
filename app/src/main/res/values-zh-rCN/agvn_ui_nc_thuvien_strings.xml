@@ -151,4 +151,9 @@
     <string name="agvn_nc_say_smaller">缩小</string>
     <string name="agvn_nc_say_less">减少</string>
     <string name="agvn_nc_say_more">增加</string>
+    <string name="agvn_nc_point_play">点 ▶ 即可玩这个游戏。</string>
+    <string name="agvn_nc_point_menu">游戏出错、运行慢，或想调整设置和存档？点这里的 ⋮。</string>
+    <string name="agvn_nc_point_add">想添加其他游戏，点这个 + 号。</string>
+    <string name="agvn_nc_point_next">点击查看下一条（%1$d/%2$d）</string>
+    <string name="agvn_nc_point_end">点击关闭（%1$d/%2$d）</string>
 </resources>

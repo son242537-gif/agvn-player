@@ -151,4 +151,9 @@
     <string name="agvn_nc_say_smaller">Thu nhỏ</string>
     <string name="agvn_nc_say_less">Giảm</string>
     <string name="agvn_nc_say_more">Tăng</string>
+    <string name="agvn_nc_point_play">Chạm ▶ để chơi game này.</string>
+    <string name="agvn_nc_point_menu">Game bị lỗi, chạy chậm, hoặc muốn chỉnh cài đặt và save? Chạm ⋮ ở đây.</string>
+    <string name="agvn_nc_point_add">Muốn thêm game khác thì chạm dấu + này.</string>
+    <string name="agvn_nc_point_next">Chạm để xem tiếp (%1$d/%2$d)</string>
+    <string name="agvn_nc_point_end">Chạm để đóng (%1$d/%2$d)</string>
 </resources>

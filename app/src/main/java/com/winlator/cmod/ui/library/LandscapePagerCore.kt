@@ -61,9 +61,11 @@ import androidx.drawerlayout.widget.DrawerLayout
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnCardText
+import com.winlator.cmod.agvn.AgvnPoint
 import com.winlator.cmod.agvn.agvnArtwork
 import com.winlator.cmod.agvn.agvnFocusFirst
 import com.winlator.cmod.agvn.agvnPadKeys
+import com.winlator.cmod.agvn.agvnPoint
 import com.winlator.cmod.ui.KeepLandscapeChromeHidden
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.absoluteValue
@@ -195,7 +197,7 @@ internal fun LandscapePagerCore(
                         ) { Text(stringResource(R.string.agvn_ui_library_details), Modifier.padding(horizontal = 21.dp, vertical = 11.dp)) }
                         Surface(
                             onClick = { callbacks.onRun(item.shortcutPath) },
-                            modifier = Modifier.size(48.dp),
+                            modifier = Modifier.agvnPoint(AgvnPoint.PLAY).size(48.dp),
                             shape = CircleShape,
                             color = Color.Black.copy(.62f),
                             contentColor = Color.White

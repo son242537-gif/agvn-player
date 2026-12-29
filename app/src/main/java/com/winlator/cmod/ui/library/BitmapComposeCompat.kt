@@ -111,10 +111,14 @@ import com.winlator.cmod.agvn.AgvnLibraryList
 import com.winlator.cmod.agvn.AgvnLibrarySearchField
 import com.winlator.cmod.agvn.AgvnLibrarySort
 import com.winlator.cmod.agvn.AgvnLibrarySortMenu
+import com.winlator.cmod.agvn.AgvnPoint
+import com.winlator.cmod.agvn.AgvnPointsAt
+import com.winlator.cmod.agvn.AgvnPointsOver
 import com.winlator.cmod.agvn.AgvnRedDot
 import com.winlator.cmod.agvn.agvnArtwork
 import com.winlator.cmod.agvn.agvnFocusFirst
 import com.winlator.cmod.agvn.agvnPadKeys
+import com.winlator.cmod.agvn.agvnPoint
 import com.winlator.cmod.agvn.rememberAgvnUpdateDot
 
 internal fun Bitmap.asImageBitmap(): ImageBitmap = this.composeAsImageBitmap()
@@ -132,7 +136,9 @@ internal fun LibraryRoot(
     BackHandler(enabled = list.searching) { list.search(false) }
     BackHandler(enabled = selection.active) { selection.end() }
     CompositionLocalProvider(LocalLibrarySelection provides selection) {
-        LibraryRootBody(items, grid, list, selectedShortcutPath, cb, selection)
+        AgvnPointsOver(!list.searching && !selection.active) { // AGVN: the first time there is a game here
+            LibraryRootBody(items, grid, list, selectedShortcutPath, cb, selection)
+        }
     }
 }
 
@@ -191,7 +197,7 @@ private fun LibraryRootBody(
                 },
                 onMenu = { menu = it },
                 footerActions = { item ->
-                    IconButton(onClick = { menu = item }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.agvn_ui_library_more_options), tint = Color.White) }
+                    IconButton(onClick = { menu = item }, modifier = Modifier.agvnPoint(AgvnPoint.MENU)) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.agvn_ui_library_more_options), tint = Color.White) }
                 }
             )
         }
@@ -267,7 +273,9 @@ private fun LibraryRootBody(
                 }
                 items(visible, key = { it.id }) { item ->
                     val pad = Modifier.agvnFocusFirst(item.shortcutPath == padStart && !list.searching) { padStart = null }
-                    if (grid) CoverArtworkCard(item, cb, pad) else CompactArtworkCard(item, cb, pad)
+                    AgvnPointsAt(item === visible[0]) {
+                        if (grid) CoverArtworkCard(item, cb, pad) else CompactArtworkCard(item, cb, pad)
+                    }
                 }
             }
         }
@@ -341,7 +349,9 @@ private fun LibraryLandscapeHeader(
         // AGVN: "+" names both ways to add a game; unpacking an archive was only at the bottom of "Thêm game"
         var addMenu by remember { mutableStateOf(false) }
         Box {
-            LibraryTopIcon(Icons.Outlined.Add, false, stringResource(R.string.agvn_ui_library_add_game)) { addMenu = true }
+            Box(Modifier.agvnPoint(AgvnPoint.ADD)) {
+                LibraryTopIcon(Icons.Outlined.Add, false, stringResource(R.string.agvn_ui_library_add_game)) { addMenu = true }
+            }
             DropdownMenu(expanded = addMenu, onDismissRequest = { addMenu = false }) {
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.agvn_add_from_phone)) },
@@ -562,7 +572,7 @@ private fun ArtworkCompat(path: String?, fallback: Bitmap?, modifier: Modifier, 
 private fun PlayCompat(item: LibraryItem, cb: LibraryCallbacks, overlay: Boolean) {
     Surface(
         onClick = { cb.onRun(item.shortcutPath) },
-        modifier = Modifier.size(48.dp),
+        modifier = Modifier.agvnPoint(AgvnPoint.PLAY).size(48.dp),
         shape = CircleShape,
         color = if (overlay) Color.Black.copy(.72f) else MaterialTheme.colorScheme.surfaceVariant,
         contentColor = if (overlay) Color.White else MaterialTheme.colorScheme.onSurface
@@ -572,7 +582,7 @@ private fun PlayCompat(item: LibraryItem, cb: LibraryCallbacks, overlay: Boolean
 @Composable
 private fun MenuButtonCompat(item: LibraryItem, cb: LibraryCallbacks, light: Boolean) {
     var open by remember { mutableStateOf(false) }
-    IconButton(onClick = { open = true }) {
+    IconButton(onClick = { open = true }, modifier = Modifier.agvnPoint(AgvnPoint.MENU)) {
         Icon(Icons.Outlined.MoreVert, stringResource(R.string.agvn_ui_library_more_options), tint = if (light) Color.White else MaterialTheme.colorScheme.onSurfaceVariant)
     }
     if (open) LibraryItemMenuCompat(item, cb) { open = false }

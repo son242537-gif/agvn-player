@@ -50,6 +50,7 @@ class AgvnGuideActivity : AppCompatActivity() {
             val prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(activity)
             if (prefs.getBoolean(PREF_SHOWN, false)) return
             prefs.edit().putBoolean(PREF_SHOWN, true).apply()
+            AgvnFirstPoints.firstStart(activity, prefs)
             open(activity)
         }
 

@@ -151,4 +151,9 @@
     <string name="agvn_nc_say_smaller">Zoom out</string>
     <string name="agvn_nc_say_less">Less</string>
     <string name="agvn_nc_say_more">More</string>
+    <string name="agvn_nc_point_play">Tap ▶ to play this game.</string>
+    <string name="agvn_nc_point_menu">The game fails, runs slowly, or you want its settings and saves? Tap ⋮ here.</string>
+    <string name="agvn_nc_point_add">To add another game, tap this + sign.</string>
+    <string name="agvn_nc_point_next">Tap for the next one (%1$d/%2$d)</string>
+    <string name="agvn_nc_point_end">Tap to close (%1$d/%2$d)</string>
 </resources>

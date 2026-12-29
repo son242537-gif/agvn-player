@@ -151,4 +151,9 @@
     <string name="agvn_nc_say_smaller">Paliitin</string>
     <string name="agvn_nc_say_less">Bawasan</string>
     <string name="agvn_nc_say_more">Dagdagan</string>
+    <string name="agvn_nc_point_play">Pindutin ang ▶ para laruin ang game na ito.</string>
+    <string name="agvn_nc_point_menu">May problema ang game, mabagal, o gusto mong ayusin ang settings at save? Pindutin ang ⋮ dito.</string>
+    <string name="agvn_nc_point_add">Para magdagdag ng ibang game, pindutin ang + na ito.</string>
+    <string name="agvn_nc_point_next">Pindutin para sa susunod (%1$d/%2$d)</string>
+    <string name="agvn_nc_point_end">Pindutin para isara (%1$d/%2$d)</string>
 </resources>

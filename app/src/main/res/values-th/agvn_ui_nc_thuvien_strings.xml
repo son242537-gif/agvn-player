@@ -151,4 +151,9 @@
     <string name="agvn_nc_say_smaller">ย่อ</string>
     <string name="agvn_nc_say_less">ลด</string>
     <string name="agvn_nc_say_more">เพิ่ม</string>
+    <string name="agvn_nc_point_play">แตะ ▶ เพื่อเล่นเกมนี้</string>
+    <string name="agvn_nc_point_menu">เกมมีปัญหา ช้า หรืออยากปรับการตั้งค่าและเซฟ? แตะ ⋮ ตรงนี้</string>
+    <string name="agvn_nc_point_add">ถ้าอยากเพิ่มเกมอื่น แตะเครื่องหมาย + นี้</string>
+    <string name="agvn_nc_point_next">แตะเพื่อดูต่อ (%1$d/%2$d)</string>
+    <string name="agvn_nc_point_end">แตะเพื่อปิด (%1$d/%2$d)</string>
 </resources>
