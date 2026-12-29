@@ -126,7 +126,12 @@ def MpCmdRun(root, args):
 
 
 def gradlew(root, args):
-    target = os.path.join(root, "nguon", "app", "build", "outputs", "apk", "release")
+    app = os.path.join(root, "nguon", "app")
+    if "downloadWine11" in args:
+        os.makedirs(os.path.join(app, "agvn-downloads"), exist_ok=True)
+        shutil.copy(os.path.join(root, "tep", "thanh-phan-1", "proton-11.0-3-arm64ec.wcp"),
+                    os.path.join(app, "agvn-downloads"))
+    target = os.path.join(app, "build", "outputs", "apk", "release")
     os.makedirs(target, exist_ok=True)
     shutil.copy(os.path.join(root, "moi.apk"), os.path.join(target, "app-release.apk"))
 

@@ -85,11 +85,18 @@ class Gates(unittest.TestCase):
         self.assertEqual(0, code, said)
 
     def test_a_virus_in_a_package_the_app_downloads_later_stops_it(self):
-        self.world.file("app/agvn-downloads/proton-11.0-3-arm64ec.wcp", cong_cu_gia.SUSPECT)
+        # Proton 11 is only on its release: this PC never had it
+        ban_gia.write(os.path.join(self.world.root, "tep", "thanh-phan-1", "proton-11.0-3-arm64ec.wcp"), cong_cu_gia.SUSPECT)
         self.world.file("app/src/main/assets/wine-mono-9.3.1-x86.tar.xz", cong_cu_gia.SUSPECT)
         self.world.commit()
         self.stops("- Trojan:Thu/Nghiem!x: proton-11.0-3-arm64ec.wcp\n"
                    "- Trojan:Thu/Nghiem!x: wine-mono-9.3.1-x86.tar.xz\n", True)
+
+    def test_a_package_that_is_not_there_to_be_scanned_stops_it(self):
+        gone = "proton-9.0-x86_64_container_pattern.tzst"
+        os.remove(os.path.join(self.world.source, "app", "src", "main", "assets", gone))
+        self.world.commit()
+        self.stops("Không quét virus được gói " + gone, True)
 
     def test_a_scanner_that_does_not_scan_never_means_clean(self):
         for how in ("mu", "hong"):

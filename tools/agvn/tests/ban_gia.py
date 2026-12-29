@@ -55,7 +55,10 @@ class World:
         self.version(code, name)
         self.file("scripts/agvn/pins.txt", "release_cert_sha256=%s\n" % KEY)
         self.file("app/App.java", "class App {}\n")
-        self.file(".gitignore", "/build/\n/app/build/\n__pycache__/\n")
+        for part in ("agvn/proton-10.0-4-arm64ec.wcp", "wine-mono-9.3.1-x86.tar.xz",  # there after any build
+                     "proton-9.0-x86_64_container_pattern.tzst"):  # one of the sources
+            self.file("app/src/main/assets/" + part, "x")
+        self.file(".gitignore", "/build/\n/app/build/\n/app/agvn-downloads/\n__pycache__/\n")
         self.program(self.source, "gradlew.bat")
         self.program(os.path.join(root, "bin"), "gh.cmd")
         for tool in ("apksigner.bat", "aapt2.bat"):

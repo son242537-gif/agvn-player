@@ -156,7 +156,8 @@ Write-Host "Dựng AGVN Player $buildName (mã $code) cho release $tag..." -Fore
 $env:AGVN_VERSION_CODE = "$code"
 $env:AGVN_VERSION_NAME = $buildName
 if (-not $env:AGVN_KEYSTORE_PROPS) { $env:AGVN_KEYSTORE_PROPS = $Keystore }
-& .\gradlew.bat testReleaseUnitTest assembleRelease --no-daemon "-PagvnRequireReleaseSigning=true"
+# downloadWine11: no build brings Proton 11, and the virus scan below needs it on a PC that never had it
+& .\gradlew.bat downloadWine11 testReleaseUnitTest assembleRelease --no-daemon "-PagvnRequireReleaseSigning=true"
 if ($LASTEXITCODE -ne 0) { Stop-With "Dựng APK thất bại (xem lỗi ở trên)." }
 
 $out = "build\agvn-update"
@@ -178,7 +179,7 @@ $goods = @($apk)
 foreach ($part in "app\src\main\assets\agvn\proton-10.0-4-arm64ec.wcp", "app\src\main\assets\wine-mono-9.3.1-x86.tar.xz",
     "app\agvn-downloads\proton-11.0-3-arm64ec.wcp", "app\src\main\assets\proton-9.0-x86_64_container_pattern.tzst") {
     if (Test-Path $part) { $goods += $part }
-    else { Write-Host "Không quét được gói $(Split-Path $part -Leaf): máy này không có tệp $part" -ForegroundColor Yellow }
+    else { Stop-With "Không quét virus được gói $(Split-Path $part -Leaf), chưa đăng gì: không có tệp $part. Gói vừa đổi tên hay đổi chỗ thì sửa danh sách gói trong dang-ban-cap-nhat.ps1, rồi chạy lại." }
 }
 Write-Host "Quét virus $($goods.Count) tệp bằng Windows Defender (khoảng năm phút)..." -ForegroundColor Cyan
 $found = @(Find-Virus $goods | Where-Object { $_.Name -notin ($ChoQuaQuet -split ';') })
