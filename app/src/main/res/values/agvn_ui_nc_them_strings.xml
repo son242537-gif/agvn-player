@@ -52,4 +52,13 @@
     <string name="agvn_nc_exe_label">File chạy</string>
     <string name="agvn_nc_exe_change">Đổi file chạy</string>
     <string name="agvn_nc_exe_own">%1$s (app tự chọn)</string>
+    <string name="agvn_nc_added_play">Chơi ngay</string>
+    <string name="agvn_nc_added_more">Thêm game khác</string>
+    <string name="agvn_nc_add_all">Thêm tất cả</string>
+    <string name="agvn_nc_add_all_looking">Đang xem từng game…</string>
+    <string name="agvn_nc_add_all_ask">Thêm %1$d game này vào thư viện, theo cài đặt app chọn cho máy của bạn:</string>
+    <string name="agvn_nc_add_all_left">Để lại %1$d game trong danh sách: có hai bản giống nhau, đã có trong thư viện, hoặc app chưa chắc cách chạy. Chạm vào từng game để thêm.</string>
+    <string name="agvn_nc_add_all_progress">Đang thêm game %1$d/%2$d…\n%3$s</string>
+    <string name="agvn_nc_add_all_done">Đã thêm %1$d game vào thư viện.</string>
+    <string name="agvn_nc_add_all_failed">Chưa thêm được: %1$s.\nCó thể bộ nhớ máy đã đầy, hãy xóa bớt rồi thử lại.</string>
 </resources>

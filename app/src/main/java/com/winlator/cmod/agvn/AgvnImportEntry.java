@@ -35,6 +35,8 @@ public final class AgvnImportEntry {
     public final String key;
     /** A folder with an exe no rule recognises, listed apart ({@link AgvnGameScanner.Found#unsure}). */
     public boolean unsure;
+    /** The one game of its folder, and the app knows it: its engine, its profile, or a page "Chạy nhẹ" runs ({@link AgvnAddAll}). */
+    boolean sure;
     /** What its card starts by the player's choice ({@link AgvnExeChoice#EXTRA_CHOSEN}), for "Cập nhật" to keep; else null. */
     String chosen;
 
@@ -68,11 +70,16 @@ public final class AgvnImportEntry {
             shown.chosen = row.chosen;
             out.add(shown);
         }
-        Collections.sort(out, (a, b) -> {
+        sort(out);
+        return out;
+    }
+
+    /** "Chưa thêm" first, each group A→Z. */
+    static void sort(List<AgvnImportEntry> rows) {
+        Collections.sort(rows, (a, b) -> {
             if ((a.existing == null) != (b.existing == null)) return a.existing == null ? -1 : 1;
             return a.sortKey.compareTo(b.sortKey);
         });
-        return out;
     }
 
     /**
@@ -140,9 +147,16 @@ public final class AgvnImportEntry {
         } else if (games.size() > 1) {
             for (String game : games) rows.add(row(dir, title, detail, false, game, engine, game, library));
         } else {
-            rows.add(row(dir, title, detail, hasProfile, exe, engine, null, library));
+            AgvnImportEntry row = row(dir, title, detail, hasProfile, exe, engine, null, library);
+            row.sure = sure(dir, engine, hasProfile);
+            rows.add(row);
         }
         return rows;
+    }
+
+    /** False for a game of an engine the app does not know, listed for the DLLs beside its exe: a tool has them too. */
+    static boolean sure(File dir, GameExeResolver.Engine engine, boolean hasProfile) {
+        return hasProfile || engine != GameExeResolver.Engine.UNKNOWN || AgvnLightGame.canRun(dir, engine);
     }
 
     private static AgvnImportEntry row(File dir, String title, String detail, boolean hasProfile, String exe,

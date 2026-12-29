@@ -52,4 +52,13 @@
     <string name="agvn_nc_exe_label">启动文件</string>
     <string name="agvn_nc_exe_change">更换启动文件</string>
     <string name="agvn_nc_exe_own">%1$s（应用选择）</string>
+    <string name="agvn_nc_added_play">立即开始游戏</string>
+    <string name="agvn_nc_added_more">继续添加游戏</string>
+    <string name="agvn_nc_add_all">全部添加</string>
+    <string name="agvn_nc_add_all_looking">正在逐个查看游戏…</string>
+    <string name="agvn_nc_add_all_ask">将把这 %1$d 个游戏添加到游戏库，使用应用为你的手机选择的设置：</string>
+    <string name="agvn_nc_add_all_left">列表中留下 %1$d 个游戏：有两份相同的、游戏库里已有，或应用还不确定怎样运行。请逐个点按添加。</string>
+    <string name="agvn_nc_add_all_progress">正在添加游戏 %1$d/%2$d…\n%3$s</string>
+    <string name="agvn_nc_add_all_done">已将 %1$d 个游戏添加到游戏库。</string>
+    <string name="agvn_nc_add_all_failed">没有添加：%1$s。\n手机存储可能已满，请清理一些空间后再试。</string>
 </resources>

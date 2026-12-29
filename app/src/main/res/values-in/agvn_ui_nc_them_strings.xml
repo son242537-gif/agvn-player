@@ -52,4 +52,13 @@
     <string name="agvn_nc_exe_label">File exe</string>
     <string name="agvn_nc_exe_change">Ganti file exe</string>
     <string name="agvn_nc_exe_own">%1$s (pilihan aplikasi)</string>
+    <string name="agvn_nc_added_play">Main sekarang</string>
+    <string name="agvn_nc_added_more">Tambah game lain</string>
+    <string name="agvn_nc_add_all">Tambah semua</string>
+    <string name="agvn_nc_add_all_looking">Memeriksa setiap game…</string>
+    <string name="agvn_nc_add_all_ask">%1$d game ini akan ditambahkan ke pustaka, dengan setelan yang dipilih aplikasi untuk ponsel Anda:</string>
+    <string name="agvn_nc_add_all_left">%1$d game dibiarkan di daftar: ada dua salinan yang sama, sudah ada di pustaka, atau aplikasi belum yakin cara menjalankannya. Ketuk satu per satu untuk menambahkannya.</string>
+    <string name="agvn_nc_add_all_progress">Menambahkan game %1$d/%2$d…\n%3$s</string>
+    <string name="agvn_nc_add_all_done">%1$d game ditambahkan ke pustaka.</string>
+    <string name="agvn_nc_add_all_failed">Belum ditambahkan: %1$s.\nPenyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.</string>
 </resources>

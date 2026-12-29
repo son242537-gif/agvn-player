@@ -52,4 +52,13 @@
     <string name="agvn_nc_exe_label">Executable</string>
     <string name="agvn_nc_exe_change">Palitan ang executable</string>
     <string name="agvn_nc_exe_own">%1$s (pinili ng app)</string>
+    <string name="agvn_nc_added_play">Laruin na</string>
+    <string name="agvn_nc_added_more">Magdagdag pa ng game</string>
+    <string name="agvn_nc_add_all">Idagdag lahat</string>
+    <string name="agvn_nc_add_all_looking">Tinitingnan ang bawat game…</string>
+    <string name="agvn_nc_add_all_ask">Idadagdag sa library ang %1$d game na ito, gamit ang settings na pinili ng app para sa phone mo:</string>
+    <string name="agvn_nc_add_all_left">%1$d game ang naiwan sa listahan: may dalawang magkaparehong kopya, nasa library na, o hindi pa sigurado ang app kung paano ito patatakbuhin. I-tap ang bawat isa para idagdag.</string>
+    <string name="agvn_nc_add_all_progress">Idinadagdag ang game %1$d/%2$d…\n%3$s</string>
+    <string name="agvn_nc_add_all_done">%1$d game ang naidagdag sa library.</string>
+    <string name="agvn_nc_add_all_failed">Hindi naidagdag: %1$s.\nMaaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit.</string>
 </resources>

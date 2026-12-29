@@ -52,4 +52,13 @@
     <string name="agvn_nc_exe_label">ไฟล์รัน</string>
     <string name="agvn_nc_exe_change">เปลี่ยนไฟล์รัน</string>
     <string name="agvn_nc_exe_own">%1$s (แอปเลือกให้)</string>
+    <string name="agvn_nc_added_play">เล่นเลย</string>
+    <string name="agvn_nc_added_more">เพิ่มเกมอื่น</string>
+    <string name="agvn_nc_add_all">เพิ่มทั้งหมด</string>
+    <string name="agvn_nc_add_all_looking">กำลังตรวจดูทีละเกม…</string>
+    <string name="agvn_nc_add_all_ask">เพิ่ม %1$d เกมนี้ลงคลังเกม โดยใช้การตั้งค่าที่แอปเลือกให้เครื่องของคุณ:</string>
+    <string name="agvn_nc_add_all_left">เหลือไว้ในรายการ %1$d เกม: มีสองชุดที่เหมือนกัน มีในคลังเกมแล้ว หรือแอปยังไม่แน่ใจว่าจะรันอย่างไร แตะทีละเกมเพื่อเพิ่ม</string>
+    <string name="agvn_nc_add_all_progress">กำลังเพิ่มเกม %1$d/%2$d…\n%3$s</string>
+    <string name="agvn_nc_add_all_done">เพิ่ม %1$d เกมลงคลังเกมแล้ว</string>
+    <string name="agvn_nc_add_all_failed">ยังไม่ได้เพิ่ม: %1$s\nที่เก็บข้อมูลของเครื่องอาจเต็ม ลองลบบางอย่างออกแล้วลองใหม่</string>
 </resources>

@@ -16,8 +16,12 @@ import com.winlator.cmod.MainActivity;
 import com.winlator.cmod.R;
 import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
+import com.winlator.cmod.container.Shortcut;
 
 import java.io.File;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -80,7 +84,7 @@ public final class AgvnImportDialog {
     /**
      * Settings preview for one game ({@code variant}: its exe when the folder holds several games or it was picked by
      * hand, else null; {@code exe}: the one the player has the folder's own game start with, null for the app's choice);
-     * {@code onImported} runs after a successful import.
+     * {@code onImported} runs after a successful import; one that is an {@link AgvnAdded.Screen} can stay open for another.
      */
     static void preview(MainActivity activity, File gameDir, String variant, String exe, DeviceTier tier,
                         AgvnLibraryIndex.Existing existing, Runnable onImported) {
@@ -133,10 +137,6 @@ public final class AgvnImportDialog {
         if (existing == null) AgvnGameFit.tell(activity, candidate, shown, msg.toString().trim());
     }
 
-    /**
-     * Imports into the container the game already lives in (same name, so the shortcut is updated), else Proton 9's
-     * ({@link AgvnWine10#forImport}).
-     */
     private static void doImport(MainActivity activity, AgvnGameImporter.Candidate candidate, DeviceTier tier,
                                  AgvnLibraryIndex.Existing existing, Runnable onImported) {
         if (new ContainerManager(activity).getContainers().isEmpty()) {
@@ -148,40 +148,48 @@ public final class AgvnImportDialog {
             candidate.over = existing.over;
         }
         Container known = existing != null ? existing.container : null;
-        File exe = new File(candidate.gameDir, candidate.exe);
-        // writing the shortcut and reading the exe icon touch storage: off the main thread
         IO.execute(() -> {
-            String error = null, saves = null;
+            AgvnAdded made = null;
             try {
-                Container own = known != null ? known : holding(activity, exe);
-                // AGVN: another version of a game in the library joins its container, where its saves are
-                com.winlator.cmod.container.Shortcut older = own != null ? null : AgvnGameVersions.older(
-                        new ContainerManager(activity).loadShortcuts(), candidate.profile.name, exe);
-                Container container = own != null ? own : older != null ? older.container : AgvnWine10.forImport(activity);
-                if (container == null) throw new IllegalStateException("no container");
-                FileManagerFragment.ensureExternalStorageMapped(container, exe); // a memory card's game: its drive letter
-                File made = AgvnGameImporter.importGame(activity, container, candidate, tier);
-                if (older != null) saves = AgvnGameVersions.copyFolderSaves(activity, older,
-                        new com.winlator.cmod.container.Shortcut(container, made));
+                made = add(activity, candidate, tier, known, known != null ? Collections.emptyList() : new ContainerManager(activity).loadShortcuts());
             } catch (Exception e) {
                 // most often no room left; what could not be written ("/data/user/0/…desktop") says nothing to the player
-                Log.w("AGVN", "game not added: " + exe, e);
-                error = activity.getString(R.string.agvn_import_failed);
+                Log.w("AGVN", "game not added: " + candidate.gameDir, e);
             }
-            String failure = error;
-            String ofSaves = saves;
+            AgvnAdded added = made;
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
-                if (failure != null) {
-                    showError(activity, candidate.profile.name, failure);
+                if (added == null) {
+                    showError(activity, candidate.profile.name, activity.getString(R.string.agvn_import_failed));
                     return;
                 }
-                if (ofSaves != null) AgvnSaveDialogs.message(activity, ofSaves); // more than one reads in a toast
-                else Toast.makeText(activity, activity.getString(R.string.agvn_import_done, candidate.profile.name), Toast.LENGTH_LONG).show();
+                if (existing == null) { // "Chơi ngay", "Thêm game khác"
+                    added.tell(activity, onImported);
+                    return;
+                }
+                Toast.makeText(activity, activity.getString(R.string.agvn_import_done, added.game.name), Toast.LENGTH_LONG).show();
                 if (onImported != null) onImported.run();
                 activity.navigateToMainDestination(R.id.main_menu_shortcuts);
             });
         });
+    }
+
+    /**
+     * Imports into {@code known}, the container the game already lives in (same name, so the shortcut is updated), else
+     * Proton 9's ({@link AgvnWine10#forImport}). {@code library}: where an older version of the game may be. Writing the
+     * shortcut and reading the exe icon touch storage: off the main thread.
+     */
+    static AgvnAdded add(Context ctx, AgvnGameImporter.Candidate candidate, DeviceTier tier, Container known, List<Shortcut> library)
+            throws IOException {
+        File exe = new File(candidate.gameDir, candidate.exe);
+        Container own = known != null ? known : holding(ctx, exe);
+        // AGVN: another version of a game in the library joins its container, where its saves are
+        Shortcut older = own != null ? null : AgvnGameVersions.older(library, candidate.profile.name, exe);
+        Container container = own != null ? own : older != null ? older.container : AgvnWine10.forImport(ctx);
+        if (container == null) throw new IllegalStateException("no container");
+        FileManagerFragment.ensureExternalStorageMapped(container, exe); // a memory card's game: its drive letter
+        Shortcut game = new Shortcut(container, AgvnGameImporter.importGame(ctx, container, candidate, tier));
+        return new AgvnAdded(game, older != null ? AgvnGameVersions.copyFolderSaves(ctx, older, game) : null);
     }
 
     /** The container on whose drive C the game is (an installer put it there), or null: it runs in that one only. */

@@ -4971,7 +4971,7 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   2. Xoá mục, bỏ `exe` khỏi hồ sơ, thêm lại: màn xem trước ghi tệp chạy `hspy.exe`.
   3. Màn xem trước đó có nút "Đổi file chạy": chọn `BootStrap.exe`, thêm, mở: ra menu của hãng. Vào cài đặt của game →
      "File chạy" → "Đổi" → tệp có ghi "app tự chọn" → "Cập nhật": game mở thẳng như trước. Thử cả khi cầm ngang máy.
-  3. Bản game không có đoạn `default.tjs` tự phóng: cửa sổ game được "Vừa màn hình" phóng kín sau khoảng 3 giây.
+  4. Bản game không có đoạn `default.tjs` tự phóng: cửa sổ game được "Vừa màn hình" phóng kín sau khoảng 3 giây.
 
 ## "Thêm từ tệp nén" ngay ở thư viện (bản 0.1.103)
 
@@ -4980,8 +4980,21 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   và "Thêm từ tệp nén (ZIP, RAR, 7z)" (`AgvnImportDialog.showArchive` → `AgvnAddGameHost.show(activity, true)`: mở
   thẳng trình chọn tệp nén ở Download). Thư viện trống có thêm ô "Thêm từ tệp nén". Nút cuối màn "Thêm game" giữ nguyên.
 - **Đánh đổi:** thêm game từ thư mục giờ là hai lần bấm ("+" rồi chọn) thay vì một.
+- **Thêm xong (29/12/2026, `AgvnAdded`):** game mới có hộp "Đã thêm…" với "Chơi ngay" (mở luôn, như bấm "Chơi" ở thư
+  viện), "Thêm game khác" (màn "Thêm game" ở lại, danh sách vừa quét giữ nguyên, game vừa thêm sang "Đã có trong thư
+  viện") và "Đóng" (về thư viện như trước). "Cập nhật" game đã có thì vẫn chỉ báo một dòng rồi về thư viện.
+- **"Thêm tất cả" (29/12/2026, `AgvnAddAll`):** ở dòng "Chưa thêm" khi có từ hai game app đã nhận chắc: biết engine, có hồ
+  sơ, hoặc là game web "Chạy nhẹ" được. Hỏi một lần, kể tên từng game, rồi thêm lần lượt theo mức máy đang chọn. Để lại
+  trong danh sách, chạm từng game mới thêm: hai bản hay hai phiên bản của một game (cùng tên bỏ số phiên bản, hoặc Unity
+  cùng hãng và tên), game đã có trong thư viện hay vừa dời chỗ, hồ sơ có mục sai, thư mục nhiều game, engine lạ. Game nào
+  thêm hỏng thì bỏ qua, cuối cùng kể tên.
+- **Test:** `AgvnAddAllTest` (10 thư mục giả; các loại để lại).
 - **Thử máy:** "+" → hai dòng; dòng hai mở trình chọn ở Download, chọn tệp thì giải nén; Back ở trình chọn về danh
   sách "Thêm game". Thư viện trống: ba ô, ô giữa là tệp nén. Chưa cấp quyền tệp: hỏi quyền trước.
+  1. Thêm một game mới: "Chơi ngay" mở game; thoát game thấy nó trong thư viện. Thêm game nữa, "Thêm game khác": danh
+     sách ở nguyên chỗ, không quét lại; Back về thư viện có đủ hai game.
+  2. Ba thư mục game khác nhau và hai bản của một game: "Thêm tất cả" kể ba game, nói để lại hai. Bấm "Nhập", tắt màn hình
+     lúc đang thêm rồi mở lại: hộp kết quả còn đó, app không văng, thư viện có ba game chơi được.
 
 ## "Chạy nhẹ": video MP4 đọc lỗi, game RPG Maker MV đứng ở "Now Loading" (bản 0.1.104)
 

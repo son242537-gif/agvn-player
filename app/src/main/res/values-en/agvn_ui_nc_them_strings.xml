@@ -52,4 +52,13 @@
     <string name="agvn_nc_exe_label">Game file</string>
     <string name="agvn_nc_exe_change">Change the game file</string>
     <string name="agvn_nc_exe_own">%1$s (picked by the app)</string>
+    <string name="agvn_nc_added_play">Play now</string>
+    <string name="agvn_nc_added_more">Add another game</string>
+    <string name="agvn_nc_add_all">Add all</string>
+    <string name="agvn_nc_add_all_looking">Looking at each game…</string>
+    <string name="agvn_nc_add_all_ask">To be added to the library, with the settings the app picks for your phone (%1$d):</string>
+    <string name="agvn_nc_add_all_left">Left in the list: %1$d. There are two copies of the game, it is already in the library, or the app is not sure how to run it. Tap each one to add it.</string>
+    <string name="agvn_nc_add_all_progress">Adding game %1$d/%2$d…\n%3$s</string>
+    <string name="agvn_nc_add_all_done">Added to the library: %1$d.</string>
+    <string name="agvn_nc_add_all_failed">Not added: %1$s.\nYour phone\'s storage may be full: free some space and try again.</string>
 </resources>

@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.container.ContainerManager
 import com.winlator.cmod.ui.theme.WinZTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -56,9 +57,19 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
         mutableStateOf(if (startArchive) File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS) else null)
     }
 
+    var added by remember { mutableIntStateOf(0) } // how many times "Thêm game khác" kept this screen open
+    val screen = remember {
+        object : AgvnAdded.Screen {
+            override fun run() = onClose()
+            override fun stay() {
+                added++
+            }
+        }
+    }
+
     /** Unpacks into internal storage/AGVN, then the game inside goes to the usual settings preview. */
     fun unpack(archive: File) {
-        AgvnUnpackFlow.run(activity, archive, { onClose() }) { scanRevision++ } // the list behind shows the new folder
+        AgvnUnpackFlow.run(activity, archive, screen) { scanRevision++ } // the list behind shows the new folder
     }
 
     LaunchedEffect(scanRevision) {
@@ -93,6 +104,16 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
             pickedFolder = null
         }
     }
+    LaunchedEffect(added, entries == null) { // or once the scan that runs now is done: it may have read the library before
+        val rows = entries
+        if (added > 0 && rows != null) entries = withContext(Dispatchers.IO) {
+            try {
+                AgvnAdded.marked(rows, AgvnLibraryIndex(ContainerManager(activity).loadShortcuts()))
+            } catch (e: RuntimeException) {
+                rows
+            }
+        }
+    }
 
     if (browsing) {
         AgvnFolderBrowser(
@@ -109,7 +130,7 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
                 if (archives) {
                     browsing = false
                     unpack(file)
-                } else AgvnImportDialog.previewFile(activity, file) { onClose() }
+                } else AgvnImportDialog.previewFile(activity, file, screen)
             }
         )
     } else {
@@ -118,8 +139,9 @@ private fun AgvnAddGameFlow(activity: MainActivity, startArchive: Boolean, onClo
             onClose = onClose,
             onRescan = { scanRevision++ },
             onPick = { entry ->
-                AgvnImportDialog.preview(activity, entry) { onClose() }
+                AgvnImportDialog.preview(activity, entry, screen)
             },
+            onAddAll = { rows -> AgvnAddAll.start(activity, rows, screen) },
             onPickFolder = {
                 archives = false
                 browsing = true
