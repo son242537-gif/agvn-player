@@ -118,6 +118,14 @@ public class AgvnEasyRpgActivity extends SDLActivity {
         return true;
     }
 
+    /**
+     * Keeps the orientation the manifest sets, or "Xoay dọc" ({@link AgvnUpright}), as Ren'Py's screen does. SDL asks for
+     * any as the game's window opens: held upright the phone turned the game, with the wide screen's keys tiny over it.
+     */
+    @Override
+    public void setOrientationBis(int w, int h, boolean resizable, String hint) {
+    }
+
     /** "Chạy bằng Windows": the shortcut remembers Wine and the game starts there; this process ends. */
     void switchToWindows() {
         Intent intent = AgvnHtmlGame.toWindows(this, EXTRA_GAME_DIR);

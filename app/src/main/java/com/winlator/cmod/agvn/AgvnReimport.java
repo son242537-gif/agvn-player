@@ -38,7 +38,7 @@ final class AgvnReimport {
             AgvnGameImporter.EXTRA_TIER_RULES, // not a choice: goes with the tier (DeviceTierManager.forGame)
             "agvnCamera", "agvnControls", "agvnControlsAuto", "agvnControlsOwn", "agvnControlsHidden", AgvnPadPlay.EXTRA, "agvnFit",
             "agvnFitWindow", "agvnSharp", "agvnUnityOwnQuality", "agvnRgssFrameSkip", "agvnFrameLockFps",
-            AgvnMenuChoices.SOFT_STRETCH,
+            AgvnMenuChoices.SOFT_STRETCH, AgvnTouchMode.EXTRA_POINT, AgvnTouchMode.EXTRA_HOLD,
             AgvnProfileArgs.EXTRA, AgvnProfileEnv.EXTRA, AgvnProfileLocale.EXTRA);
 
     private AgvnReimport() {}

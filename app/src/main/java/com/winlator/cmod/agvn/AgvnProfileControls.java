@@ -119,7 +119,7 @@ public final class AgvnProfileControls {
                 if (AgvnControlsFork.inLayoutRange(existing)) continue;
                 if (source.equals(sourceOf(read(ctx, existing)))) id = existing;
             }
-            if (id < 0) id = AgvnControlsFork.nextForkId(ids);
+            if (id < 0) id = AgvnKeySetFiles.nextId(dir);
             Set<String> taken = new HashSet<>(); // pickers list profiles by name
             for (int other : ids) {
                 String name = other == id ? null : nameOf(read(ctx, other));

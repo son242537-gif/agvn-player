@@ -1384,6 +1384,11 @@ Từ 29/12/2026 kết quả ghi ở [`phieu-thu-may.md`](./phieu-thu-may.md), ph
       AGVN: ở dòng `cau chuot cham N: …` của nhật ký cheat, `sua nut` còn 0–2 (trước đây gần bằng số sự kiện). `sua vi tri`
       ở phần lớn sự kiện với `lech max` lớn là vị trí sai: gửi nhật ký. Đối chứng: đặt cho game `AGVN_WINE_POINTER=0` và
       `AGVN_TAT_SUA_VI_TRI=1` (cheat thôi tự sửa) rồi mở lại: `su-kien.txt` có `trả chỗ báo nút chuột…`, kéo lại bị rơi.
+- [ ] Sau bản 0.1.148, một game 3D giữ chuột (Unity góc nhìn thứ nhất hoặc thứ ba) chạy Proton 9, rồi một game như vậy
+      chạy Proton 10: lần mở đầu tiên `su-kien.txt` có `Wine Proton …: game giữ chuột ở một điểm thì Wine giữ thật
+      (winex11.so)…`. Kéo ngón: camera quay theo quãng ngón đi, không giật về một phía, và `su-kien.txt` có "Game giữ
+      chuột (camera xoay theo chuột)…". Chạm một cái: game nhận một cú bấm, camera không nhảy. Mở menu của game: chạm bấm
+      đúng chỗ ngón. Một game 2D: chạm, kéo thả như trước. Đối chứng: `AGVN_WINE_CLIP=0` cho game đó rồi mở lại.
 - [ ] Bản 0.1.31, game RPG Maker, Ren'Py (qua Windows), KiriKiri và Unity kiểu cũ: `su-kien.txt` không có dòng "Chạm
       gửi như chuột thật"; bấm, kéo thả, giữ chuột như trước, không bị bấm đôi.
 - [ ] Bản 0.1.31, "Tự sửa lỗi" → "Chạm, bấm không ăn" ở một game Windows bất kỳ: có "Gửi cú chạm như chuột thật";
@@ -1790,11 +1795,13 @@ E AndroidRuntime:   at com.winlator.cmod.widget.InputControlsView.onTouchEvent(I
   - lúc đặt ngón, ngón nào còn trong mảng mà không còn trên màn hình (không có trong sự kiện) thì bị bỏ, và nút chuột nó
     đang giữ được nhả (`dropFinger`);
   - số ngón được đếm lại từ mảng sau mỗi thay đổi (`countFingers`), nên không lệch được nữa;
-  - ngón số 1 so thời điểm với một ngón khác đang có trên touchpad, không đọc thẳng ngón 0;
+  - ngón số 1 so thời điểm với một ngón khác đang có trên touchpad, không đọc thẳng ngón 0 (nay là `AgvnTouchPress`, xem
+    dưới);
   - khi Android lấy lại cử chỉ (`ACTION_CANCEL`, như vuốt từ mép màn hình), nút chuột các ngón đang giữ được nhả;
   - lỗi khác lúc xử lý chạm thì ghi `touch not handled` vào `logcat -s AGVN` và một dòng `Lỗi xử lý chạm, đã bỏ qua: …`
     vào `su-kien.txt`, rồi bỏ các ngón: một lần chạm không bao giờ tắt app nữa.
-- **Test:** không có unit test (cần View và X server). Thử trên máy.
+- **Test:** `TouchpadView` không có unit test (cần View và X server); cú nhấn của chế độ màn cảm ứng có
+  `AgvnTouchPressTest`. Còn lại thử trên máy.
 - **Thử máy** (chế độ touchpad, có nút điều khiển ảo):
   1. chạm dồn dập 20 lần trong 2 giây rồi vuốt hai ngón;
   2. giữ một ngón trên nút ảo, ngón kia chạm và vuốt vùng game;
@@ -1809,6 +1816,38 @@ E AndroidRuntime:   at com.winlator.cmod.widget.InputControlsView.onTouchEvent(I
   gần rồi nhấc, chưa cuộn nấc nào, thì ngón đang giữ đồ vẫn kéo tiếp được. Hai ngón xa nhau (chế độ màn cảm ứng) thì
   ngón di chuyển là ngón kéo: lòng bàn tay đặt sẵn không chặn ngón chơi; đổi lại, ngón đang giữ yên món đồ mất món đó
   nếu ngón kia trượt quá 200 ms.
+- **Sau bản 0.1.148 (`AgvnTouchPress`, chế độ màn cảm ứng):** mỗi cú nhấn trái có chỗ nhấn và lúc nhả của riêng nó, và
+  luôn nhả trước cú nhấn sau. Trước đó mọi ngón dùng chung một cờ và một chỗ:
+  - chạm một cái rồi chạm hai ngón trong khoảng 70 ms là kẹt nút trái (1.408 trong 3.200 kiểu đã thử), Android lấy mất
+    cú chạm thì nút trái giữ tới lần chạm sau;
+  - ngón số 2, 3 không nhấn được gì (hai ngón đầu đang ở phím ảo): giờ ngón nào ở một mình trên hình cũng nhấn;
+  - lần kéo đầu bên cạnh bàn tay đặt sẵn bắt đầu ở chỗ bàn tay: giờ nút nhả ở đó, và cú kéo bắt đầu ở chỗ ngón tay đặt
+    xuống. Cú vuốt chưa quá 200 ms bên cạnh bàn tay thì vẫn không thành kéo.
+- **Sau bản 0.1.148 ("Cách chạm", `AgvnTouchMode`, `AgvnTouchDialog`):** menu bên trái → Điều khiển → "Cách chạm", có tác
+  dụng ngay trong game và nhớ theo game. Trước đó chỉ đổi được ở thư viện, và không có cách nào rê chuột bằng tay.
+  - "Chạm là bấm" và "Bàn di chuột" là công tắc "Giả lập màn hình cảm ứng" của thư viện bật và tắt (`simTouchScreen`).
+  - "Rê chuột" (thêm `agvnTouchPoint=1`): con trỏ hiện ra, đi theo ngón và không nhấn gì, để xem chú thích của game. Nhấc
+    trước nửa giây mà chưa trượt thì là nhấn trái. "Kéo để xoay" (Camera 3D) đang bật thì trượt ngón vẫn là xoay.
+  - "Nhấn giữ là chuột phải" (`agvnTouchHoldRight=1`), mặc định tắt: ngón nằm yên nửa giây thì nhấn phải tới khi nhấc. Khi
+    bật, nút trái đợi xem ngón làm gì, nên chỉ kéo được món đồ khi ngón trượt ngay.
+  - Đổi cách chạm giữa lúc ngón đang giữ thì nút chuột được nhả. Ở chế độ bàn di, chạm nhanh hai ngón chỉ còn là nhấn
+    phải: trước đó ngón nhấc sau còn nhấn trái thêm một cái.
+- **Sau bản 0.1.148 (bàn phím và kính lúp, `AgvnPictureShift`):** bàn phím Android mở thì hình dời lên, kính lúp bật thì
+  hình phóng to, và chỗ chạm giờ đọc bằng đúng các số mà bộ vẽ dùng (cả hai bộ vẽ). Trước đó chạm được đọc như hình còn ở
+  chỗ thường: gõ tên xong bấm OK thì trúng chỗ cao hơn, tới nửa màn hình, rồi hình còn nhảy theo con trỏ.
+  - Hình đứng yên dưới ngón tay và bút. Bàn phím mở thì hình ở nguyên một chỗ tới khi bàn phím đóng. Kính lúp dời tới con
+    trỏ khi ngón đã nhấc nửa giây, nên bấm đúp trúng cùng một chỗ.
+  - Chuột thật, cần điều khiển và "Bàn di chuột" vẫn kéo hình đi theo con trỏ như trước.
+  - Bộ vẽ Vulkan không dời hình lên khi đang toàn màn hình hoặc "Vừa màn hình": ô chữ nằm thấp vẫn bị bàn phím che.
+- **Sau bản 0.1.148 (phím ảo của game Windows, `AgvnKeyZone`, `AgvnKeyTouch`):** ngón đặt lệch ra ngoài hình của phím tới
+  15% thì vẫn là bấm phím đó, bằng bên "Chạy nhẹ". Trước đó vùng nhận chạm đúng bằng hình vẽ, lệch một chút là thành chạm
+  vào game.
+  - Phần dư chỉ tính ở chỗ không có nút nào khác. Hai phím sát nhau thì phím gần ngón hơn nhận. Dải chữ cái và vùng xoay
+    camera không có phần dư.
+  - Ngón đang giữ một phím trượt sang phím khác thì phím cũ nhả, phím mới nhấn. Chỉ có giữa bốn phím mũi tên với nhau, hoặc
+    giữa các phím tròn hay vuông cùng cỡ nằm cạnh nhau (cụm OK, Hủy, Menu, Chạy). Phím "Giữ", phím xoay camera và cột phím
+    dẹt (Esc, Tab, Alt) không trượt. Không muốn hai phím trượt sang nhau thì ✎ cho chúng khác cỡ hoặc kéo ra xa.
+  - "Rung khi chạm màn hình" rung 20 ms thay vì 50 ms; công tắc vẫn tắt sẵn như trước.
 
 ## Game chỉ vẽ bằng OpenGL, và nhật ký riêng cạnh file chạy (bản 0.1.50)
 
@@ -2773,7 +2812,7 @@ Input System nên cú chạm đã đi qua `agvn-winhandler.exe`, Adreno 830). S�
   quãng chuột đi được (raw input), không đọc chỗ con trỏ đứng.
 - **Vì sao camera không xoay:**
   - Cú chạm gửi chỗ ngón tay đứng: chuột được dời tới đúng điểm ảnh đó. X11 của Wine từ chối kẹp con trỏ (không có
-    XInput2), nhưng wineserver vẫn giữ vùng kẹp, nên sau mỗi lần dời con trỏ lại về (640,360).
+    XInput2) và bỏ luôn vùng kẹp của game; mỗi lần game đặt lại vùng kẹp thì con trỏ lại về (640,360).
   - Mỗi lần dời, game nhận quãng đi bằng chỗ ngón tay trừ điểm giữa màn hình, không phải quãng ngón vừa kéo. Camera
     quay mãi về một phía hoặc không theo ngón.
   - Game nhận chuột qua X server thì bị y như vậy: game liên tục đưa con trỏ X về một điểm (warp).
@@ -2786,6 +2825,19 @@ Input System nên cú chạm đã đi qua `agvn-winhandler.exe`, Adreno 830). S�
       Unity). Cú chạm ở game đó vẫn bấm đúng chỗ ngón.
     - Bit 1: có con trỏ nhập chữ (caret) của Windows trong cửa sổ đang ở trước (`GetGUIThreadInfo`), tức đang ở trong
       một ô chữ.
+  - **Vùng kẹp mất ngay sau khi game đặt (sửa sau bản 0.1.148, chưa thử máy; `AgvnWineClip`):** game chỉ kẹp con trỏ vào
+    một điểm rồi ẩn nó thì bit 0 không lên. Không có XInput2 thì `X11DRV_ClipCursor` của Wine gọi
+    `NtUserClipCursor(NULL)`: vùng kẹp mất sau vài phần nghìn giây, còn exe đọc 50 ms một lần. Cú chạm vẫn đi như chuột
+    thường, camera không theo ngón.
+    - Lúc mở game, app thay 13 lệnh trong `winex11.so` của Proton 9 và Proton 10, chỉ khi đúng là tệp app mang theo (so
+      SHA-256). Vùng kẹp nhỏ hơn 16 điểm ảnh mỗi chiều thì wineserver giữ thật, và Wine dời cửa sổ kẹp của nó tới đó:
+      X server của app nhận được yêu cầu này thì biết ngay game giữ chuột ở đâu (`AgvnMouseLook.clipped`). Game thả ra
+      thì Wine gỡ cửa sổ đó (`unclipped`). Vùng lớn hơn (cửa sổ, cả màn hình) vẫn bị bỏ như trước.
+    - Proton 11 và Wine khác vẫn như trước.
+    - `su-kien.txt` ghi một lần `Wine Proton 9: game giữ chuột ở một điểm thì Wine giữ thật (winex11.so)…`. Muốn một game
+      chạy như cũ thì đặt biến môi trường `AGVN_WINE_CLIP=0` cho game.
+    - Test: `AgvnWineClipTest`, `AgvnMouseLookTest`. Trên PC, cả hàm `X11DRV_ClipCursor` lấy từ hai tệp thật đã chạy
+      bằng trình giả lập ARM64: vùng kẹp nhỏ thì cửa sổ kẹp được dời, mọi trường hợp khác giống hệt trước khi sửa.
   - **Dời tương đối:** `RC_AGVN_POINTER` có cờ `0x40000000` thì (x, y) là quãng dời, gửi bằng một `SendInput` tương
     đối. Game nhận raw input, DirectInput và `WM_MOUSEMOVE`, còn con trỏ vẫn ở chỗ game giữ.
   - **Tắt gia tốc chuột** (`SPI_SETMOUSE {0, 0, 0}`): Wine cũng như Windows nhân đôi một bước dời lớn hơn 6.
@@ -2808,8 +2860,9 @@ Input System nên cú chạm đã đi qua `agvn-winhandler.exe`, Adreno 830). S�
       nào bị tắt vì lỗi này.
     - Test: `AgvnHelperKeyTest`; `scripts/agvn/winhandler/test/app-key-test.c` và `key-test.py` (chạy exe thật).
 - **Sửa: app (`AgvnMouseLook`):**
-  - App coi là game giữ chuột khi `agvn-winhandler.exe` báo bit 0. App cũng coi vậy khi game đưa con trỏ X về cùng một
-    điểm từ 3 lần trở lên, mỗi lần cách lần trước không quá 0,5 giây; trạng thái này còn 1 giây sau lần cuối.
+  - App coi là game giữ chuột khi `agvn-winhandler.exe` báo bit 0, hoặc khi Wine dời cửa sổ kẹp tới một điểm (sau bản
+    0.1.148, `AgvnWineClip`). App cũng coi vậy khi game đưa con trỏ X về cùng một điểm từ 3 lần trở lên, mỗi lần cách
+    lần trước không quá 0,5 giây; trạng thái này còn 1 giây sau lần cuối.
   - Khi game giữ chuột, cú kéo ngón gửi quãng ngón vừa đi, ở cả chế độ màn hình cảm ứng lẫn touchpad (cần analog đặt
     làm chuột cũng vậy).
     - Game mở bằng `agvn-winhandler.exe` 2: gửi bằng `SendInput` tương đối.
@@ -4249,7 +4302,8 @@ Anh Sơn báo ngày 08/11/2026: ở game 3D, lần bấm đầu app tính là m�
 tay. Anh cần nhấn và kéo để đổi hướng.
 
 - **Vì sao quay ngoắt:**
-  - App biết game giữ chuột (camera xoay theo chuột) theo một trong hai cách:
+  - App biết game giữ chuột (camera xoay theo chuột) theo một trong hai cách (sau bản 0.1.148 có thêm cách thứ ba: Wine
+    dời cửa sổ kẹp của nó tới điểm giữ chuột, `AgvnWineClip`):
     - `agvn-winhandler.exe` báo con trỏ bị ẩn và bị kẹp lại (Unity `CursorLockMode.Locked`).
     - Game đặt con trỏ về một điểm nhiều lần liền (`AgvnMouseLook.warped`).
   - Với cách thứ hai, game chỉ đặt lại con trỏ sau một lần chuột di chuyển. Ngón tay dừng quá 1 giây là app thôi coi
@@ -4923,6 +4977,10 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   "0" tắt, trống = chưa chọn). Lựa chọn của người chơi cho game đứng trước mặc định theo hạng máy và trước cấu hình lưu
   từ thanh bên; chỉ ghi khi người chơi thật sự đổi ô. Máy hạng Trung bình và Yếu cũng bật được (tự chọn, tốn thêm GPU).
   Game "Chạy nhẹ" không có ô này (không qua trình vẽ của app).
+- **Sau bản 0.1.148 ("Đồ họa" ngay trong game, `AgvnQualityRow`):** menu bên trái → Hình ảnh → "Đồ họa: Cao" mở đúng hộp
+  "Chỉnh đồ họa" của thư viện. Mức mới có từ lần mở game sau, nên lưu xong app nhắc lưu game rồi hỏi "Mở lại game ngay".
+  Chọn lại đúng mức game đang chạy thì không hỏi gì. Hộp này cuộn được: máy nằm ngang không đủ cao cho cả hộp. Game "Chạy
+  nhẹ" không có mục này, vì mức đồ họa đặt cỡ màn hình của game Windows.
 - **Sexy Beach Premium Resort (hướng dẫn của maintainer, 20/11/2026):** người chơi phải tự gõ
   `-screen-width 1280 -screen-height 720 -screen-fullscreen 0` trước lần mở đầu. Thêm mục `sexy-beach-premium-resort`
   vào `assets/agvn/game-profiles.json` (khớp `SexyBeachPR_64.exe`): app chọn đúng tệp chạy, đặt tham số và màn hình
@@ -4936,6 +4994,8 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
 - **Thử máy:**
   1. Máy Flagship, "Chỉnh đồ họa": ô "Làm nét hình" đang bật; bỏ chọn, Lưu, mở game: hình mềm như 0.1.99 và công tắc
      trong thanh bên tắt. Bật lại: nét.
+     Sau bản 0.1.148: làm lại từ trong game, menu bên trái → Hình ảnh → "Đồ họa": kéo xuống Thấp, Lưu, lưu game, "Mở lại
+     game ngay": game tự mở lại ở mức Thấp, ván đã lưu còn. Mở hộp rồi Lưu mà không đổi gì: không bị hỏi.
   2. Sexy Beach Premium Resort: xoá khỏi thư viện, thêm lại, không gõ tham số: game hiện hình ở cửa sổ 1280×720.
 
 ## "Mở bằng AGVN Player", bộ part1/part2 rời, kiểm tra sau giải nén, cảnh báo trùng game (bản 0.1.102)

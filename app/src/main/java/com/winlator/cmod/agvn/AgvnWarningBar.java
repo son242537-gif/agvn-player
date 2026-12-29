@@ -15,9 +15,16 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+
+import com.winlator.cmod.R;
+
 /**
  * The warning bar at the top of the game (RAM, heat): a title, a detail and buttons. A bar, not a dialog, so the game
- * keeps running under it. One at a time: a new warning replaces the one shown. Call on the UI thread.
+ * keeps running under it. One at a time: a new warning replaces the one shown. The menu of a Windows game is never under
+ * it ({@link Aside}). Call on the UI thread.
  */
 final class AgvnWarningBar {
     private static final String TAG = "agvn_warning_bar";
@@ -86,7 +93,47 @@ final class AgvnWarningBar {
                 ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
         lp.topMargin = dp(activity, 16);
         activity.addContentView(box, lp);
+        DrawerLayout menu = activity.findViewById(R.id.DrawerLayout);
+        if (menu != null) new Aside(box).watch(menu);
         return box;
+    }
+
+    /**
+     * The bar lies in the window over the whole game screen, the menu's drawer with it: the card of a game's first play
+     * hid the rows of a menu opened within its 15 seconds. A bar steps aside as soon as the menu slides in, one that comes
+     * up over an open menu too, and shows once the menu is closed.
+     */
+    static final class Aside extends DrawerLayout.SimpleDrawerListener {
+        private final View bar;
+
+        Aside(View bar) {
+            this.bar = bar;
+        }
+
+        void watch(DrawerLayout menu) {
+            onDrawerSlide(menu, menu.isDrawerVisible(GravityCompat.START) ? 1 : 0);
+            menu.addDrawerListener(this);
+            bar.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(@NonNull View v) {}
+
+                @Override
+                public void onViewDetachedFromWindow(@NonNull View v) {
+                    menu.removeDrawerListener(Aside.this);
+                }
+            });
+        }
+
+        @Override
+        public void onDrawerSlide(@NonNull View drawerView, float slideOffset) {
+            bar.setVisibility(slideOffset > 0 ? View.INVISIBLE : View.VISIBLE);
+        }
+    }
+
+    /** Puts the bar, if one is up, over what came into the window after it ({@link AgvnPausedCover}). */
+    static void toFront(Activity activity) {
+        View bar = activity.getWindow().getDecorView().findViewWithTag(TAG);
+        if (bar != null) bar.bringToFront();
     }
 
     static boolean isUp(Activity activity) {

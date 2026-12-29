@@ -14,14 +14,16 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
   - File AGVN mới ghi `Copyright (c) 2026 agvn.io — MIT License`.
 - **Thành phần bên thứ ba** giữ giấy phép riêng, danh sách ở `app/src/main/assets/agvn/licenses.html`. Ví dụ:
   - Wine, Proton, VKD3D, PulseAudio: LGPL 2.1.
-  - Proton 9.0 arm64ec (Wine chính): LGPL 2.1. Sau bản 0.1.148 app sửa một chỗ trong `win32u.so` của nó, trên máy, lúc
-    mở game (`AgvnWinePointer`): 25 lệnh trong `process_mouse_message`, làm như commit "win32u: Better handle flags for
-    mouse in pointer messages." của Paul Gofman (Wine `b94237cd3486`, https://github.com/ValveSoftware/wine
-    `a08e3a242e6c`).
+  - Proton 9.0 arm64ec (Wine chính): LGPL 2.1. Sau bản 0.1.148 app sửa hai chỗ của nó, trên máy, lúc mở game:
+    - `win32u.so` (`AgvnWinePointer`): 25 lệnh trong `process_mouse_message`, làm như commit "win32u: Better handle
+      flags for mouse in pointer messages." của Paul Gofman (Wine `b94237cd3486`,
+      https://github.com/ValveSoftware/wine `a08e3a242e6c`).
+    - `winex11.so` (`AgvnWineClip`): 13 lệnh trong `X11DRV_ClipCursor`, mã của AGVN.
   - Proton 10.0-4 arm64ec (Wine thứ hai, cho game có phim WMV3 mà Proton 9 không phát được): LGPL 2.1.
     App giữ nguyên gói `proton-10.0-4-arm64ec.wcp` của bản phát hành `build-bionic-layers-20260930-v9` tại
     https://github.com/The412Banner/proton-wine (SHA-256 ghim trong `scripts/agvn/pins.txt`); mã nguồn đúng bản này là
-    nhánh `proton_10.0` của kho đó, dựng từ Proton 10 của Valve (https://github.com/ValveSoftware/wine). Bản dựng 21 của
+    nhánh `proton_10.0` của kho đó, dựng từ Proton 10 của Valve (https://github.com/ValveSoftware/wine). Trên máy, lúc
+    mở game, app sửa 13 lệnh trong `X11DRV_ClipCursor` của `winex11.so` như ở Proton 9 (`AgvnWineClip`). Bản dựng 21 của
     cùng kho (`build-bionic-layers-20261222-v21`, commit 472879871) đã chuẩn bị, chưa bật
     ([`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md)).
   - Proton 11.0-3 arm64ec (Wine thứ ba, từ 02/12/2026, cho game mà Proton 10 vẫn không phát được phim hay nhạc):

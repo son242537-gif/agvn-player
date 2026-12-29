@@ -158,6 +158,7 @@ public abstract class WindowRequests {
         Window window = client.xServer.windowManager.getWindow(windowId);
         if (window == null) throw new BadWindow(windowId);
         client.xServer.windowManager.unmapWindow(window);
+        if (!window.isInputOutput()) client.xServer.agvnMouseLook.unclipped(); // AGVN
     }
 
     public static void changeProperty(XClient client, XInputStream inputStream, XOutputStream outputStream) throws XRequestError {
@@ -382,6 +383,7 @@ public abstract class WindowRequests {
         Bitmask valueMask = new Bitmask(inputStream.readShort());
         inputStream.skip(2);
         if (!valueMask.isEmpty()) client.xServer.windowManager.configureWindow(window, valueMask, inputStream);
+        if (!window.isInputOutput()) client.xServer.agvnMouseLook.clipped(window.getX(), window.getY()); // AGVN: Wine's clip window (agvn/AgvnWineClip)
     }
 
     public static void getGeometry(XClient client, XInputStream inputStream, XOutputStream outputStream) throws IOException, XRequestError {
