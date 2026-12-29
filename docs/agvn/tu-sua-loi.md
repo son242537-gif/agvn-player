@@ -5621,13 +5621,14 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   persistent của game, nên một kênh về 0 hay bị tắt tiếng thì mọi lần mở sau đều im; nếu kênh "main" (tổng) bị chạm
   tới thì mất cả nhạc lẫn tiếng. Đây là giả thuyết hợp với triệu chứng nhất, **chưa xác nhận** vì chưa có game.
 - **Sửa:**
-  - `app/src/main/renpy/agvn_volume.py` (gắn vào `renpy.persistent` lúc Ren'Py nạp, qua `main.py`): mỗi lần mở ghi
+  - `app/src/main/renpy/agvn_volume.py` (gắn vào `renpy.persistent` lúc Ren'Py nạp, qua `main.py`; Ren'Py 7 qua
+    `agvn7.py`): mỗi lần mở ghi
     "AGVN: sound levels kept by the game: main=… music=… (muted: …)" vào `log.txt`, để lần sau nhật ký nói rõ.
   - Với `AGVN_RENPY_RESET_VOLUME=1`: mọi kênh về 1.0, bỏ mọi tắt tiếng; Ren'Py lưu lại như thường.
   - `AgvnRenpyVolume`: cách sửa "Đặt lại âm lượng của game" (`renpy-volume`), đứng đầu "Không có tiếng…", chỉ cho game
-    Ren'Py 8 đặt "Chạy nhẹ". Chạy một lần ở lần mở sau rồi tự tắt (`agvnRenpyVolumeReset` trên mục game → intent →
+    Ren'Py đặt "Chạy nhẹ". Chạy một lần ở lần mở sau rồi tự tắt (`agvnRenpyVolumeReset` trên mục game → intent →
     biến môi trường). Save, gallery và các dữ liệu persistent khác giữ nguyên.
-  - Game Ren'Py 6/7 trên runner Ren'Py 7.8.7 chưa có (runner Python 2.7 riêng).
+  - Game Ren'Py 6/7 trên runner Ren'Py 7.8.7 (Python 2.7 riêng): có từ 29/12/2026.
 - **Test:** `tools/agvn/tests/test_renpy_volume.py`; thử với Ren'Py 8.5.3 SDK trên PC: game có `main=0` và `sfx` tắt
   tiếng → lần mở có biến → mọi kênh 1.0, không tắt tiếng; lần mở sau vẫn giữ. `AgvnDoctorTest`, `AgvnWine11Test`.
 - **Thử máy:**

@@ -5,10 +5,10 @@
 // and SDK from renpy.org, checked against scripts/agvn/pins.txt, and makes from them in build/generated/agvn/renpy7:
 //   jniLibs/arm64-v8a/librenpython7.so  Python 2.7, Ren'Py's C modules and SDL2, built by Ren'Py; its
 //                                       librenpython.so under another file name, as the APK holds one file per name
-//   assets/agvn/renpy7.zip              the engine the app unpacks on the first Ren'Py 6/7 game: main.py and agvn7.py
-//                                       (src/main/renpy7), agvn_mobile.py, agvn_reading.py and agvn_language.py
-//                                       (shared with Ren'Py 8), renpy.py, renpy/ (compiled modules and common/) and
-//                                       lib/python2.7/
+//   assets/agvn/renpy7.zip              the engine the app unpacks on the first Ren'Py 6/7 game: main.py, agvn7.py and
+//                                       agvn_live2d.py (src/main/renpy7), agvn_mobile.py, agvn_reading.py,
+//                                       agvn_language.py and agvn_volume.py (shared with Ren'Py 8), renpy.py, renpy/
+//                                       (compiled modules and common/) and lib/python2.7/
 //   assets/agvn/renpy7.txt              the version of that zip, so the app unpacks it again only when it changes
 //   assets/agvn/renpy7-license.txt      Ren'Py 7.8.7's license and the list of libraries in the library
 // No Java comes from here: Ren'Py 7.8.7's SDL2 and pyjnius classes are the ones Ren'Py 8.5.3 has (the files are the
@@ -37,9 +37,11 @@ def renpy7Sdk = new File(renpy7Downloads, "renpy-${renpy7Version}-sdk.tar.bz2")
 // The start files, by their name in the engine
 def renpy7Start = ["main.py"         : new File(projectDir, "src/main/renpy7/main.py"),
                    "agvn7.py"        : new File(projectDir, "src/main/renpy7/agvn7.py"),
+                   "agvn_live2d.py"  : new File(projectDir, "src/main/renpy7/agvn_live2d.py"),
                    "agvn_mobile.py"  : new File(projectDir, "src/main/renpy/agvn_mobile.py"),
                    "agvn_reading.py" : new File(projectDir, "src/main/renpy/agvn_reading.py"),
-                   "agvn_language.py": new File(projectDir, "src/main/renpy/agvn_language.py")]
+                   "agvn_language.py": new File(projectDir, "src/main/renpy/agvn_language.py"),
+                   "agvn_volume.py"  : new File(projectDir, "src/main/renpy/agvn_volume.py")]
 def renpy7Out = layout.buildDirectory.dir("generated/agvn/renpy7").get().asFile
 def renpy7Pins = new Properties()
 rootProject.file("scripts/agvn/pins.txt").withInputStream { renpy7Pins.load(it) }

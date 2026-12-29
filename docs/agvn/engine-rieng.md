@@ -237,8 +237,9 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Bản dựng** (`app/agvn-renpy7.gradle`): tải RAPT và SDK 7.8.7 từ renpy.org, kiểm theo `pins.txt`
     (`renpy7_rapt_sha256`, `renpy7_sdk_sha256`), rồi làm ra:
     - `librenpython7.so`: tệp `librenpython.so` của RAPT 7.8.7, chỉ đổi tên tệp (25 MB);
-    - `renpy7.zip`: `main.py` và `agvn7.py` của app, `agvn_mobile.py`, `agvn_reading.py` và `agvn_language.py` (dùng
-      chung với Ren'Py 8), `renpy.py`, `renpy/` (bản `.pyo` và `common/`) và `lib/python2.7/`: 1046 tệp, 13 MB;
+    - `renpy7.zip`: `main.py`, `agvn7.py` và `agvn_live2d.py` của app, `agvn_mobile.py`, `agvn_reading.py`,
+      `agvn_language.py` và `agvn_volume.py` (dùng chung với Ren'Py 8), `renpy.py`, `renpy/` (bản `.pyo` và `common/`)
+      và `lib/python2.7/`: 1048 tệp, 13 MB;
     - `renpy7-license.txt`, hiện ở màn giấy phép.
     APK lớn thêm khoảng 16 MB.
   - **Trong app:** `AgvnRenpy7Activity` (lớp con của `AgvnRenpyActivity`) chạy trong tiến trình riêng `:renpy7`, nạp
@@ -257,6 +258,13 @@ Anh Sơn quyết định ngày 02/10/2026:
     máy dựng (`tools/agvn/tests/test_renpy7_start.py`, kèm phép soát không có cú pháp chỉ Python 3 mới có). Chờ app trở
     lại trước màn hình và xả đệm ảnh khi RAM thấp: dùng lại `agvn_mobile.py`, vì Ren'Py 7.8.7 có đúng hai chỗ đó.
     `.rpyc` của game Ren'Py 6.99–7.x được dùng luôn, vì 7.8.7 tính mã băm theo cách cũ.
+  - **Live2D và âm lượng** (29/12/2026), như Ren'Py 8 đã có:
+    - `agvn_live2d.py`: `live2dmodel.load()` của 7.8.7 cũng báo True từ lần gọi thứ hai dù không có thư viện. Game hỏi
+      `has_live2d()` rồi dựng mô hình, hoặc dựng hai mô hình, thì văng ngay không có `traceback.txt` (chạy đúng như vậy
+      trên bản PC của 7.8.7). Giờ `has_live2d()` là False, và mô hình bị từ chối bằng câu của app.
+    - `agvn_volume.py`: `log.txt` ghi mức âm lượng ở mỗi lần mở, và "Đặt lại âm lượng của game" dùng được.
+    - Hai tệp gắn vào module của Ren'Py đúng lúc Ren'Py nạp (`agvn7.WhenImported`), trước khi Ren'Py sao lưu các module.
+    - Kiểm trên PC: `python3 scripts/agvn/renpy/test-agvn7-sdk.py <thư mục SDK 7.8.7>`.
   - **Điều chưa biết, phải thử máy:**
     - Thư viện 7.8.7 dựng bằng NDK r25c, căn trang 4 KB. Máy Android chạy trang 16 KB có thể không nạp được.
     - Hai thư viện Ren'Py nằm trong hai tiến trình riêng; em chưa chạy được trên máy nào.
@@ -273,6 +281,9 @@ Anh Sơn quyết định ngày 02/10/2026:
     7. Một game Ren'Py 8: mở như cũ.
     8. Màn "Giấy phép mã nguồn mở": cuối trang có thêm "Ren'Py 7.8.7 (Python 2.7)".
     9. "Chữ và giọng đọc" như bước 10 của đợt 1.
+    10. Kéo nhạc trong game về 0, "Thoát game". "Tự sửa lỗi" → "Không có tiếng…" → "Đặt lại âm lượng của game", mở lại:
+        có nhạc. `log.txt` có dòng `AGVN: sound levels kept by the game: …` ở mỗi lần mở.
+    11. Một game Ren'Py 7 có Live2D: không văng, hiện câu "Game cần Live2D…", bấm "Chạy bằng Windows" thì vào được.
 
 ## Đợt 3: RPG Maker XP/VX/VX Ace (mkxp-z)
 
