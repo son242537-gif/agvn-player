@@ -253,17 +253,10 @@ public final class AgvnHtmlFiles {
                 current = exact;
                 continue;
             }
-            current = ignoringCase(current, part);
+            current = AgvnHtmlNames.find(current, part);
             if (current == null) return null;
         }
         return current.isFile() ? current : null;
-    }
-
-    private static File ignoringCase(File dir, String name) {
-        File[] children = dir.listFiles();
-        if (children == null) return null;
-        for (File c : children) if (c.getName().equalsIgnoreCase(name)) return c;
-        return null;
     }
 
     /**

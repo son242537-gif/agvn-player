@@ -80,11 +80,8 @@ final class AgvnHtmlFs {
                 current = exact;
                 continue;
             }
-            File[] children = current.listFiles();
-            File found = null;
-            if (children != null) for (File c : children) if (c.getName().equalsIgnoreCase(part)) found = c;
-            if (found == null) return null;
-            current = found;
+            current = AgvnHtmlNames.find(current, part);
+            if (current == null) return null;
         }
         return current.exists() ? current : null;
     }

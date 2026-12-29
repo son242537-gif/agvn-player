@@ -131,10 +131,9 @@ final class AgvnHtmlStandIn {
             if (part.equals("..")) return "not-found (outside the game folder)";
             String where = at.isEmpty() ? "the game folder" : at;
             if (!dir.isDirectory()) return "not-found (" + where + " is a file)";
-            File[] children = dir.listFiles();
-            if (children == null) return "no-access to " + where;
-            File next = null;
-            for (File c : children) if (c.getName().equalsIgnoreCase(part) && (next == null || c.getName().equals(part))) next = c;
+            AgvnHtmlNames in = AgvnHtmlNames.of(dir, System.currentTimeMillis());
+            if (in == null) return "no-access to " + where;
+            File next = in.file(dir, part);
             if (next == null) return "not-found in " + where;
             dir = next;
             at = at.isEmpty() ? next.getName() : at + "/" + next.getName();
