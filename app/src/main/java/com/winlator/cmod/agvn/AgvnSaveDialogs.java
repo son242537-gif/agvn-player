@@ -89,6 +89,8 @@ public final class AgvnSaveDialogs {
         List<AgvnSaveTransfer.Source> sources = new ArrayList<>();
         for (Uri uri : uris) sources.add(source(activity, uri));
         run(activity, () -> {
+            for (AgvnSaveTransfer.Source source : sources)
+                if (AgvnWholeCopy.is(source)) return activity.getString(R.string.agvn_nc_luu_whole_is_one);
             AgvnSavePutBack game = game(shortcut);
             File backup = newZip(shortcut, "truoc-khi-nhap");
             int count;

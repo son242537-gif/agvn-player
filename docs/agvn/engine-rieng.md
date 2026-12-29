@@ -137,6 +137,15 @@ Anh Sơn quyết định ngày 02/10/2026:
   - Khôi phục bản sao lưu cả thư mục Windows thì trả lại mọi file, trừ file của Windows, file tạm, lối tắt của thư viện, và
     những gì "Khôi phục" của bản 0.1.147 trở về trước từng bung nhầm vào đó (`agvn-save.txt`, `game/`, `profile/`,
     `registry/`; `AgvnSaveBackups`).
+  - "Sao lưu cả thư viện" (Cài đặt, phần save; `AgvnWholeMake`) ghi một file .zip ở chỗ người chơi chọn (`AgvnWholeCopy`): save
+    của từng game (cùng kiểu "Xuất save"), bìa và biểu tượng người chơi tự đặt, cài đặt và mọi bộ phím. Không có
+    file game, driver, bộ đệm hay nhật ký. Ghi xong app đọc lại file, thiếu thì bỏ. Save trong trình duyệt (Tyrano) và save của game
+    chưa biết lưu ở đâu mà quá 50 MB thì không có trong file, app nói tên các game đó.
+  - "Khôi phục cả thư viện" (`AgvnWholeBack`, `AgvnWholePut`) tìm game của file trong thư viện và trong các thư mục "Thêm game"
+    tìm thấy (`AgvnWholeMatch`): đúng tên thư mục và đúng file chạy thì nhận. Tên thư mục nhiều game cùng có (`Game`), bản khác số
+    phiên bản, hoặc có hai nơi giống nhau thì app hỏi. Game chưa có trên máy thì để đó: chép thư mục game sang rồi mở lại file.
+    - Save trên máy mới hơn thì giữ, save trong file thành một bản sao lưu của game. Game vừa thêm trên máy khác thì lấy save của file.
+    - File làm trên máy khác thì bỏ các cài đặt tùy máy: cỡ màn hình, FPS, driver, mức chất lượng (`AgvnWholeGame.PHONE`).
 - **Nhận diện:** `GameExeResolver` đã nhận ra engine (`RENPY`, `RPGMAKER`). Cần thêm phần đọc phiên bản:
   - Ren'Py: `renpy/__init__.py` hoặc thư mục `lib/py3-*` / `lib/py2-*`.
   - RPG Maker: RGSS1, 2 hay 3, theo `Game.ini` và `RGSS*.dll`.
