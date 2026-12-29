@@ -1019,18 +1019,20 @@ cả ba lần.
 ### Game .NET 5 trở lên
 
 Game MonoGame hay FNA đời mới, Godot 4 viết bằng C#, hay game Unity có BepInEx 6 mang theo .NET của chính nó, không
-dùng Wine Mono. "Thêm game" đặt sẵn hai biến cho game mới thêm (`AgvnDotNetCore`, sau bản 0.1.148, chưa thử máy):
+dùng Wine Mono. "Thêm game" đặt sẵn một biến cho game mới thêm (`AgvnDotNetCore`, sau bản 0.1.148):
 
 - `DOTNET_SYSTEM_GLOBALIZATION_USENLS=true`: .NET 5 trở lên hỏi `icu.dll` của Windows về ngôn ngữ, và tự tắt nếu thiếu
-  một hàm. `icu.dll` của Wine chỉ trỏ tới `icuuc68.dll` và `icuin68.dll`, mà không bản Wine nào của app có hai file đó,
-  nên game tắt ngay lúc mở. Có biến này, .NET dùng hàm ngôn ngữ của chính Windows, thứ Wine có đủ. Game mang theo bộ ICU
+  một hàm. `icu.dll` của Wine chỉ trỏ tới `icuuc68.dll` và `icuin68.dll`, mà không bản Wine nào của app có hai file đó.
+  Có biến này, .NET dùng hàm ngôn ngữ của chính Windows, thứ Wine có đủ. Game mang theo bộ ICU
   riêng (`icuuc*.dll`) thì giữ bộ đó.
-- `DOTNET_EnableWriteXorExecute=0`: từ .NET 7, mỗi đoạn mã .NET tạo ra được ghi qua một vùng nhớ thứ hai. Qua Wine việc
-  đó tốn thời gian, và bộ giả lập CPU có thể không thấy mã vừa đổi.
+
+Đo trên POCO F8 Pro ngày 29/12/2026 (Proton 9, FEX 2601, chương trình mẫu .NET 8): mở và chạy đúng, có hay không có biến
+này. `DOTNET_EnableWriteXorExecute=0`, thứ nhiều nơi khuyên cho máy giả lập, thì KHÔNG đặt: .NET dịch mã chậm đi khoảng
+2,4 lần (394–436 ms so với 167–177 ms, mỗi bên ba lượt).
 
 App nhận ra game kiểu này theo dấu .NET để trong file `.exe`, hoặc theo `coreclr.dll` ở cạnh file chạy hay ở một thư mục
-con. Giá trị trong `agvn-profile.json` của game được ưu tiên. Hai biến nằm trong biến môi trường của game nên sửa hay xoá
-được. Game đã có trong thư viện giữ nguyên biến của nó; "Về cấu hình gốc" đặt hai biến này vào.
+con. Giá trị trong `agvn-profile.json` của game được ưu tiên. Biến nằm trong biến môi trường của game nên sửa hay xoá
+được. Game đã có trong thư viện giữ nguyên biến của nó; "Về cấu hình gốc" đặt biến này vào.
 
 ## Nhật ký: game gì, có mod không
 
