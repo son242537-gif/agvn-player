@@ -96,6 +96,10 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 2. Phim vẫn lỗi → "Chạy lại bằng Proton 11", rồi các bước ở `proton-11.md`. Chưa có kết quả máy nào.
 3. Game đen hoặc tự tắt ở Proton 10 → "Chạy bằng Wine cũ (Proton 9)": game về Proton 9, save còn.
 4. Game .NET: lần đầu "Đang cài .NET cho game", lần sau không cài lại. Nhạc MIDI: các bước ở `nhac-midi.md`.
+5. Phim của game Unreal đời mới trên Snapdragon: phim mở đầu và phim nền màn tiêu đề không sọc, đúng màu, không giật hơn
+   trước. `su-kien.txt` ghi `hình của phim chép từng hàng (libagvnmovie.so)` và `chờ GPU ghi xong từng khung phim`. Vẫn sọc
+   thì ghi lại dòng `Phim trong game: …`. Một phim 1920x1080 đã đạt trên POCO ngày 29/12/2026; cần thêm phim cỡ khác và một
+   máy Adreno đời 6xx hoặc 7xx.
 
 ## 8. Hết RAM, nóng, hết pin
 
@@ -113,6 +117,12 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 2. Game tiếng Nhật ra ô vuông: "Chữ lỗi, ô vuông, ký tự lạ" → "Chạy game bằng tiếng Nhật": chữ đúng.
 3. Game 1280×720 ở Thấp: "Game bị tràn ra ngoài màn hình", bấm đổi màn hình, mở lại: thấy đủ. Đổi rồi vẫn tràn thì lần sau
    app thôi mời đổi và trả màn hình cũ.
+4. Trả RAM của cửa sổ đã đóng, bộ vẽ Vulkan (mặc định): mở và đóng một hộp thoại của game hay của trình quản lý tệp 100 lần,
+   rồi đổi cỡ màn hình của một game DXVK 10 lần trong cài đặt của nó. `adb shell dumpsys meminfo com.agvn.player`, dòng
+   DMA-BUF (máy không có dòng đó thì `Gfx dev` và `EGL mtrack`), đo lúc đầu, sau 20 lần và sau 100 lần: từ lần 20 không tăng
+   quá 40 MB. Không ô đen, không chớp đen lúc đổi cỡ, không văng. Thoát game: `su-kien.txt` có dòng "Hình của cửa sổ đã
+   đóng hoặc đổi cỡ" với số đã trả.
+5. Làm lại bước 4 với "Bộ dựng hình" EGL rồi DisplayX, chỉ phần hộp thoại: hình đúng, không văng.
 
 ## 10. KiriKiri
 
@@ -191,6 +201,11 @@ Nhờ hai, ba người chơi có máy Mali hoặc Adreno 6xx, 4-8 GB RAM: chơi 
 2. Hộp "Assertion failed!", bấm OK: "Driver đồ họa bị lỗi khi game vẽ hình", thử nút đầu.
 3. Godot tự tắt khi vẽ hình: app mời Vulkan, rồi Direct3D 11 (ANGLE).
 4. Game nặng: "GPU hết bộ nhớ dựng hình" có nút hạ "Đồ họa".
+5. Mali, DXVK Sarek (chỉ khi gói đã đăng): "Đổi sang DXVK Sarek" tải và cài được, game vào được, đúng màu. Rồi đo RAM một giờ
+   theo mục "DXVK-Sarek cho máy Mali" của `hieu-nang-moi-may.md`.
+6. Mali, bộ giải texture của app: đổi DXVK sang 2.3.1 và "Kiểu giả lập BCn" sang `compute2`: hình đủ, đúng màu như 1.10.3.
+   Rồi DXVK 1.10.3 với `compute`, sau đó `astc`: so RAM, FPS, thời gian nạp, chữ nhỏ, ảnh trong suốt; 30 phút mỗi kiểu
+   không treo. `wine-cuoi.txt` có dòng `AGVN BCn: …`.
 
 ## 16. Chế độ máy bay, trước mỗi bản
 
@@ -231,6 +246,86 @@ tới tay khách, sửa ngay.
 | Ngày | Số WebView | MV | MZ | HTML, Tyrano | Có phim hoặc 3D | Electron | Ảnh, ghi chú |
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
+
+## Mỗi mốc Android mới: phiếu thử sớm
+
+Làm mỗi khi Android ra một bản beta hay bản chính thức, và khi có máy đời mới trong tay. Lỗi thấy ở đây thì sửa trước
+khi khách lên bản đó. `targetSdk` giữ 28: từ 29 trở lên, Android không cho app chạy chương trình nằm trong thư mục dữ
+liệu của app, tức là Wine và Box64.
+
+### A. Lớp vẽ ANGLE
+
+ANGLE vẽ OpenGL ES bằng Vulkan, thay cho driver OpenGL ES của hãng. Android 15 trở lên có thể có sẵn nó. Theo Google, từ
+2026 phần lớn máy mới chạy đa số app OpenGL ES qua ANGLE, từ 2028 là mọi app
+(<https://developer.android.com/games/develop/vulkan/overview>). Thử được ngay trên máy đang có, qua cáp:
+
+1. **Máy có ANGLE không:** `adb shell "find /system/lib64 -name 'lib*_angle.so'; pm list packages | grep -i angle"`.
+   Không ra dòng nào thì **đừng bật**: Android 16 tắt app ngay lúc nó mở OpenGL ES (`Failed to load ANGLE.`).
+2. **Bật cho riêng app** (hai lệnh đầu), rồi đóng hẳn app để lần mở sau dùng ANGLE:
+
+   ```
+   adb shell settings put global angle_gl_driver_selection_pkgs com.agvn.player
+   adb shell settings put global angle_gl_driver_selection_values angle
+   adb shell am force-stop com.agvn.player
+   ```
+
+3. **Chắc là đã bật:** `adb logcat -d -s GraphicsEnvironment`, hoặc `app/logcat.txt` trong "Gửi nhật ký", có
+   `ANGLE Developer option for 'com.agvn.player' set to: 'angle'`. Chưa bật thì là `com.agvn.player is not listed in
+   per-application setting`.
+4. **Tắt khi thử xong** (cài đặt này còn cả sau khi khởi động lại máy), rồi đóng hẳn app như trên:
+
+   ```
+   adb shell settings delete global angle_gl_driver_selection_pkgs
+   adb shell settings delete global angle_gl_driver_selection_values
+   ```
+
+Mỗi engine chơi 5 phút, một lần tắt và một lần bật ANGLE, cùng một game, cùng một cảnh:
+
+| Engine | Vẽ bằng | Nhìn kỹ | Tên driver ghi ở đâu |
+|---|---|---|---|
+| Ren'Py 8, Ren'Py 7 | OpenGL ES | chữ, chuyển cảnh, làm mờ, phim, tua nhanh | `log.txt`: `Renderer:` |
+| RPG Maker XP/VX/VX Ace | OpenGL ES | đổi tông màu, chớp màn hình, trận đánh, chữ nhỏ | logcat: `GL Renderer` |
+| RPG Maker 2000/2003 | OpenGL ES (SDL) | bản đồ, hộp thoại, chuyển cảnh | không ghi, xem bước 3 |
+| KiriKiri | OpenGL ES | nhân vật chồng lớp, chuyển cảnh, phim | không ghi, xem bước 3 |
+| Godot 4 | Vulkan; OpenGL ES khi game chọn "Compatibility" | ánh sáng, hạt, chữ; chọn một game "Compatibility" | `godot.log`: `Using Device` |
+| Game web (MV/MZ, Tyrano, Electron) | WebView, vẽ trong tiến trình của app | bản đồ, hiệu ứng, phim, ảnh rất lớn | không ghi, xem bước 3 |
+| Game Windows | Vulkan; OpenGL ES chỉ khi "Bộ dựng hình" là EGL hoặc DisplayX | không cần thử, trừ hai kiểu đó | `logcat.txt`: `Winlator_Renderer: GPU` |
+
+Ở mọi engine: hình đúng màu, không sọc, không ô đen; mượt như khi tắt ANGLE; Home rồi quay lại vẫn còn hình; xoay máy;
+lưu và tải. Hỏng khi bật ANGLE mà tắt thì không: gửi nhật ký, ghi vào bảng ở mục C.
+
+### B. Android mới
+
+**Trên máy ảo của PC:** chỉ thử phần mở app và game "Chạy nhẹ"; game Windows cần máy thật. Lấy ảnh Google APIs x86_64
+của bản beta trong SDK Manager. App chỉ có mã arm64, nên `adb shell getprop ro.product.cpu.abilist` phải có `arm64-v8a`.
+
+1. `adb shell getprop ro.build.version.min_supported_target_sdk` ra `28` (Android 16 và 17 đều là 28). **Số lớn hơn 28
+   thì mỗi lần mở app, Android báo app được làm cho Android đời cũ:** phải tính cách trước khi khách lên bản đó.
+2. Cài được, cả cài mới lẫn cài đè. `INSTALL_FAILED_DEPRECATED_SDK_VERSION` là Android không còn cho cài targetSdk 28
+   (Android 15 đến 17 chỉ chặn dưới 24).
+3. Mở lần đầu: cài xong phần hệ thống, xin quyền tệp, vào thư viện. Cài đè: game, save và cài đặt còn nguyên.
+4. Thêm một game Ren'Py, một game RPG Maker XP/VX/VX Ace, một game web, chạy "Chạy nhẹ" mỗi game một phút, thoát.
+5. "Gửi nhật ký" được; `app/logcat.txt` không có dòng `denied` nào của `hiddenapi`, không có `UnsatisfiedLinkError`.
+
+**Trên máy thật,** thêm các bước:
+
+6. Ba game Windows: DirectX 11, 32-bit, có phim. Vào được, hình và tiếng đúng, FPS như máy thử trước đó.
+7. Đang chơi thì Home, mở app khác 10 phút, quay lại: game còn, không khựng lâu. Android 18 siết RAM của app chạy nền
+   có dịch vụ loại `specialUse`, là loại của app này; `adb shell am memory-limiter status` cho biết máy có bật chưa.
+   Game bị tắt thì "Tự sửa lỗi" phải nói đúng lý do ("Game dùng quá mức RAM máy cho phép").
+8. Làm mục A, bắt đầu từ bước 1: máy mới có thể đã dùng ANGLE sẵn (`adb shell getprop ro.hardware.egl` ra `angle`).
+
+### C. Kết quả
+
+Mỗi lượt một dòng. Ô ghi "đạt", hoặc lỗi gì và tên thư mục nhật ký. Lượt nào chưa có ngày là **chưa thử**.
+
+| Ngày | Máy, Android, bản app | ANGLE | Mở app (B1–B5) | Ren'Py 8 / 7 | RPG Maker XP/VX/Ace | RPG Maker 2000/2003 | KiriKiri | Godot | Game web | Game Windows |
+|---|---|---|---|---|---|---|---|---|---|---|
+| | POCO F8 Pro, Android 16 | tắt | | | | | | | | |
+| | POCO F8 Pro, Android 16 | bật | | | | | | | | không cần |
+| | Máy ảo, Android 18 Beta 2 (17/12/2026) | tắt | | | | | | | | không chạy ở đây |
+| | Máy thật, Android 18 | tắt | | | | | | | | |
+| | Máy thật, Android 18 | bật | | | | | | | | không cần |
 
 ## Ô cũ nằm ở lượt nào
 

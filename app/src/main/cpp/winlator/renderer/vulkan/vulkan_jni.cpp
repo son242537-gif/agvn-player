@@ -200,6 +200,15 @@ Java_com_winlator_cmod_widget_VulkanXServerView_nativeRemoveWindow(
     if (r) r->removeWindow(id);
 }
 
+// AGVN
+extern "C" JNIEXPORT void JNICALL
+Java_com_winlator_cmod_widget_VulkanXServerView_nativeForgetAHB(
+    JNIEnv*, jobject, jlong handle, jlong ahbPtr)
+{
+    auto* r = reinterpret_cast<VulkanRendererContext*>(handle);
+    if (r && ahbPtr) r->forgetAHB(reinterpret_cast<AHardwareBuffer*>(ahbPtr));
+}
+
 extern "C" JNIEXPORT void JNICALL
 Java_com_winlator_cmod_widget_VulkanXServerView_nativeInitRootWindow(
     JNIEnv*, jobject, jlong handle, jlong rootId, jlong contentId, jint width, jint height)

@@ -103,7 +103,10 @@ public class WindowManager extends XResourceManager {
         window.sendEvent(Event.STRUCTURE_NOTIFY, new DestroyNotify(window, window));
         parent.sendEvent(Event.SUBSTRUCTURE_NOTIFY, new DestroyNotify(parent, window));
         windows.remove(window.id);
-        if (window.isInputOutput()) drawableManager.removeDrawable(window.getContent().id);
+        if (window.isInputOutput()) {
+            drawableManager.removeDrawable(window.getContent().id);
+            window.getContent().releaseClosed(); // AGVN: its buffer back to Android
+        }
         window.attributes.dropCursor(); // AGVN: a freed cursor it showed can give its image back
         triggerOnFreeResourceListener(window);
         if (window == focusedWindow) revertFocus();
@@ -220,6 +223,7 @@ public class WindowManager extends XResourceManager {
             if (wasOffscreen) newContent.setOffscreen(wasOffscreen);
             newContent.setOnDrawListener(() -> triggerOnUpdateWindowContent(window));
             window.setContent(newContent);
+            oldContent.releaseClosed(); // AGVN: its buffer back to Android
         }
 
         if (resized || window.getX() != x || window.getY() != y) {

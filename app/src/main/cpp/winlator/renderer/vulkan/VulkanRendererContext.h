@@ -166,6 +166,8 @@ public:
     void updatePointerPosition(short x, short y);
     void updateWindowContent(int64_t id, void* pixels, short w, short h, short stride, int x, int y);
     void updateWindowContentAHB(int64_t id, AHardwareBuffer* ahb, short w, short h, int x, int y);
+    // AGVN: the app has no more use for this buffer; its import goes once no window shows it
+    void forgetAHB(AHardwareBuffer* ahb);
     void updateCursorImage(void* pixels, short w, short h, short stride, short hotX, short hotY);
     void setCursorVisible(bool visible);
     void setRenderList(const int64_t* ids, const int* xs, const int* ys, int count);
@@ -303,6 +305,7 @@ public:
 
     std::unordered_map<AHardwareBuffer*, WinTex>              ahbImportCache;
     std::unordered_map<int64_t, std::vector<AHardwareBuffer*>> windowAhbs;
+    std::vector<AHardwareBuffer*>                              forgottenAhbs; // AGVN: forgetAHB, still shown
 
     std::vector<RetiredTex> deleteQueue;
     std::atomic<bool> retirePending{false};
@@ -449,6 +452,8 @@ public:
     bool  createWinTexResources(WinTex& wt, int w, int h);
     bool  importAHBToWinTex(WinTex& wt, AHardwareBuffer* ahb);
     void  cleanupAllAHBCache();
+    void  retireAHB(AHardwareBuffer* ahb); // AGVN: these two with renderMutex held
+    void  retireForgotten();
     void  flushDeleteQueue();
     void  destroyTexNow(RetiredTex& retired);
     void  destroyWinTex(WinTex& wt);

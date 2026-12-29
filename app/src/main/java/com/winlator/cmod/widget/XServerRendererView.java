@@ -63,6 +63,12 @@ public abstract class XServerRendererView extends SurfaceView {
     /** AGVN: draw the newest content now, to be shown no earlier than {@code desiredPresentNs} (0 = as soon as it can). */
     public void requestPacedFrame(long desiredPresentNs) {}
 
+    /**
+     * AGVN: {@code drawable} is gone: the renderer lets go of its picture once no window shows it. True when the renderer
+     * held a reference of its own to a game's frame, so that the app may give the frame's buffer back too.
+     */
+    public boolean agvnForget(Drawable drawable) { return false; }
+
     /** AGVN: true while "Kéo giãn mềm" is what the picture is drawn with: touches follow it (agvn/AgvnSoftStretch). */
     public boolean agvnSoftStretched() { return false; }
 
