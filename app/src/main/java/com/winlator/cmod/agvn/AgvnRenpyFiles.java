@@ -27,7 +27,7 @@ import java.util.zip.ZipInputStream;
  */
 final class AgvnRenpyFiles {
     private static final String TAG = "AGVN";
-    private static final String STAMP = ".agvn-version";
+    static final String STAMP = ".agvn-version";
 
     private AgvnRenpyFiles() {}
 
@@ -46,6 +46,7 @@ final class AgvnRenpyFiles {
 
     /** The engine folder, unpacked first when missing or from another app version. */
     static File prepare(Context ctx, int engine) throws IOException {
+        if (engine == AgvnRenpy86.ENGINE) return AgvnRenpy86.prepare(ctx); // from its part, not from the APK
         File dir = new File(ctx.getFilesDir(), dir(engine));
         String version = version(ctx, engine);
         if (ready(dir, version)) return dir;
@@ -60,6 +61,7 @@ final class AgvnRenpyFiles {
 
     /** True when the engine still has to be unpacked (the first Ren'Py game after install or update). */
     static boolean needsUnpack(Context ctx, int engine) {
+        if (engine == AgvnRenpy86.ENGINE) return false; // AgvnRenpy86Gate has seen to it
         try {
             return !ready(new File(ctx.getFilesDir(), dir(engine)), version(ctx, engine));
         } catch (IOException e) {
@@ -76,7 +78,7 @@ final class AgvnRenpyFiles {
         }
     }
 
-    private static String version(Context ctx, int engine) throws IOException {
+    static String version(Context ctx, int engine) throws IOException {
         try (InputStream in = ctx.getAssets().open(versionAsset(engine))) {
             return new String(readAll(in), StandardCharsets.UTF_8).trim();
         }
@@ -84,9 +86,12 @@ final class AgvnRenpyFiles {
 
     /** True when {@code dir} holds the engine of {@code version}. */
     static boolean ready(File dir, String version) {
-        File stamp = new File(dir, STAMP);
-        if (!stamp.isFile() || !new File(dir, "main.py").isFile()) return false;
-        try (InputStream in = new FileInputStream(stamp)) {
+        return new File(dir, "main.py").isFile() && marked(dir, STAMP, version);
+    }
+
+    /** True when the file {@code stamp} in {@code dir} says {@code version}. */
+    static boolean marked(File dir, String stamp, String version) {
+        try (InputStream in = new FileInputStream(new File(dir, stamp))) {
             return version.equals(new String(readAll(in), StandardCharsets.UTF_8).trim());
         } catch (IOException e) {
             return false;
@@ -116,11 +121,15 @@ final class AgvnRenpyFiles {
                 }
             }
         }
-        try (OutputStream out = new FileOutputStream(new File(fresh, STAMP))) {
-            out.write(version.getBytes(StandardCharsets.UTF_8));
-        }
+        mark(fresh, STAMP, version);
         delete(dir);
         if (!fresh.renameTo(dir)) throw new IOException("cannot move " + fresh + " to " + dir);
+    }
+
+    static void mark(File dir, String stamp, String version) throws IOException {
+        try (OutputStream out = new FileOutputStream(new File(dir, stamp))) {
+            out.write(version.getBytes(StandardCharsets.UTF_8));
+        }
     }
 
     private static byte[] readAll(InputStream in) throws IOException {

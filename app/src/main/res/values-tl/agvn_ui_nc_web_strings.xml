@@ -7,4 +7,19 @@
     <string name="agvn_nc_stop_files">May isang file ng game na kulang o sira, kadalasan dahil hindi natapos ang download. Paglabas mo sa game, ipapakita ng app kung paano ito ayusin.</string>
     <string name="agvn_nc_stop_webview_old">Luma na ang %1$s ng phone (version %2$d), kaya baka hindi nito mapatakbo ang game na ito.</string>
     <string name="agvn_nc_stop_webview_update">I-update ito, saka buksan ulit ang game.</string>
+    <string name="agvn_nc_load">Nilo-load ang laro…</string>
+    <string name="agvn_nc_load_long">Nilo-load ang laro… Mas matagal ang mabigat na laro. Kung sobrang tagal na, buksan ang menu na ☰ at piliin ang \"I-load ulit ang laro\".</string>
+    <string name="agvn_nc_reload">I-load ulit ang laro</string>
+    <string name="agvn_nc_reload_title">I-load ulit ang laro?</string>
+    <string name="agvn_nc_reload_detail">Magbubukas ulit ang laro mula sa simula. Mawawala ang hindi mo pa nai-save.</string>
+    <string name="agvn_nc_reload_yes">I-load ulit</string>
+    <string name="agvn_nc_cool">30 FPS, mas malamig na phone</string>
+    <string name="agvn_nc_cool_no">Tama lang ang bilis ng larong ito sa 60 FPS, kaya mananatili ito sa 60 FPS.</string>
+    <string name="agvn_nc_cool_heat">Piliin ang \"30 FPS, mas malamig na phone\" para lumamig ang phone: pareho ang bilis ng laro, hindi lang kasing-kinis.</string>
+    <string name="agvn_nc_ram_free">%1$s na lang ang libreng RAM.</string>
+    <string name="agvn_nc_resume_title">Ituloy kung saan ka huminto?</string>
+    <string name="agvn_nc_resume_detail">Itinabi ng app kung nasaan ka noong %1$s. Walang nagbago sa mga save mo.</string>
+    <string name="agvn_nc_resume_yes">Ituloy</string>
+    <string name="agvn_nc_resume_no">Laktawan</string>
+    <string name="agvn_nc_resume_failed">Hindi mabalikan kung saan ka huminto. I-load ang sarili mong save.</string>
 </resources>

@@ -62,9 +62,9 @@ public final class AgvnKirikiriScreen {
         return (n + STEP - 1) / STEP * STEP;
     }
 
-    /** The screen {@code s} gets for {@code screen}: larger than its game. */
+    /** The screen {@code s} gets for {@code screen}: larger than its KiriKiri game, holding its WOLF RPG one. */
     static String screenFor(Shortcut s, String screen) {
-        return larger(screen, s.getExtra(AgvnKirikiri.EXTRA_GAME_SIZE));
+        return AgvnGameFrame.screen(s.getExtra(AgvnGameImporter.EXTRA_ENGINE), screen, s.getExtra(AgvnKirikiri.EXTRA_GAME_SIZE));
     }
 
     /**
@@ -73,7 +73,7 @@ public final class AgvnKirikiriScreen {
      */
     public static String atLaunch(Shortcut s, String screen) {
         try {
-            String to = s != null ? screenFor(s, screen) : screen;
+            String to = s != null ? larger(screen, AgvnKirikiri.kept(s)) : screen;
             if (to == null || to.equals(screen)) return screen;
             Log.i(TAG, "KiriKiri game " + s.getExtra(AgvnKirikiri.EXTRA_GAME_SIZE) + ": screen " + screen + " -> " + to);
             s.putExtra("screenSize", to);

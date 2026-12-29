@@ -319,6 +319,8 @@ dependencies {
 apply from: "agvn-renpy.gradle"
 // AGVN: Ren'Py 7 runner for Ren'Py 6 and 7 games (librenpython7.so and its engine zip), see agvn-renpy7.gradle
 apply from: "agvn-renpy7.gradle"
+// AGVN: Ren'Py 8.6.2, a part the app downloads for games of a later Ren'Py, once it is published: agvn-renpy86.gradle
+apply from: "agvn-renpy86.gradle"
 // AGVN: RPG Maker XP/VX/VX Ace runner (libmkxp-z.so is checked, SDL's Java classes are generated), see agvn-rgss.gradle
 apply from: "agvn-rgss.gradle"
 // AGVN: RPG Maker 2000/2003 runner (libeasyrpg.so is checked; it shares SDL's Java classes), see agvn-easyrpg.gradle

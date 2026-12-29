@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.provider.Settings;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -29,6 +30,12 @@ public final class AgvnImportDialog {
     static final ExecutorService IO = Executors.newSingleThreadExecutor();
 
     private AgvnImportDialog() {}
+
+    /** Adds {@code more} to what {@code box} says, if it still shows: several looks at the game's files end after it opened. */
+    static void add(AlertDialog box, String more) {
+        TextView said = box.findViewById(android.R.id.message);
+        if (box.isShowing() && said != null) said.append(more);
+    }
 
     public static void show(MainActivity activity) {
         if (AgvnGameImporter.storageBlocked()) {
@@ -100,14 +107,19 @@ public final class AgvnImportDialog {
                 : activity.getString(R.string.agvn_import_preview_no_exe)).append('\n');
         int fps = AgvnFrameLock.fps(candidate.engine.name(), eff.fps); // as the import writes it
         msg.append(activity.getString(R.string.agvn_import_preview_fps, fps > 0 ? String.valueOf(fps) : activity.getString(R.string.agvn_unlimited))).append('\n');
-        String screen = AgvnKirikiriScreen.larger(eff.resolution, candidate.gameSize); // as the import writes it
-        msg.append(screen != null && !screen.equals(eff.resolution) ? activity.getString(R.string.agvn_import_preview_game_size, screen)
+        String screen = AgvnGameFrame.screen(candidate.engine.name(), eff.resolution, candidate.gameSize); // as the import writes it
+        int why = candidate.engine == GameExeResolver.Engine.KIRIKIRI ? R.string.agvn_import_preview_game_size : R.string.agvn_nc_frame_preview;
+        msg.append(screen != null && !screen.equals(eff.resolution) ? activity.getString(why, screen)
                 : activity.getString(R.string.agvn_import_preview_resolution, screen != null ? screen : activity.getString(R.string.agvn_default_value))).append('\n');
         msg.append(activity.getString(R.string.agvn_import_preview_controls, activity.getString(AgvnLayouts.labelRes(AgvnLayouts.kindFor(p, candidate.engine))))).append('\n');
-        if (AgvnRunMode.atImport(p, candidate.engine, gameDir, new File(gameDir, candidate.exe), existing != null ? existing.runner : null) != null)
+        String runner = existing != null ? existing.runner : null;
+        AgvnRunMode.Light light = AgvnRunMode.atImport(p, candidate.engine, gameDir, new File(gameDir, candidate.exe), runner);
+        if (light != null)
             msg.append(activity.getString(R.string.agvn_import_preview_html)).append('\n');
         else if (AgvnRenpyNewer.needsWindows(gameDir))
             msg.append(activity.getString(R.string.agvn_nc_renpy_newer)).append('\n');
+        boolean films = AgvnImportFilms.skipped(light, gameDir), choose = films && AgvnImportFilms.asks(candidate, runner);
+        if (films && !choose) msg.append(activity.getString(R.string.agvn_nc_films_skipped)).append('\n');
         if (AgvnLocale.JAPANESE.equals(AgvnLocale.forGame(p, candidate.engine, gameDir.getName(), candidate.exe)))
             msg.append(activity.getString(R.string.agvn_import_preview_japanese)).append('\n');
         if (eff.texturePool > 0 && candidate.engine == GameExeResolver.Engine.UNREAL) {
@@ -117,19 +129,22 @@ public final class AgvnImportDialog {
         }
         if (!candidate.wrong.isEmpty())
             msg.append('\n').append(activity.getString(R.string.agvn_nc_profile_wrong, String.join(", ", candidate.wrong))).append('\n');
-        AlertDialog shown = new AlertDialog.Builder(activity)
+        AlertDialog box = new AlertDialog.Builder(activity)
                 .setTitle(p.name)
                 .setMessage(msg.toString().trim())
                 .setPositiveButton(existing != null ? R.string.agvn_import_update : R.string.agvn_import_confirm,
                         // AGVN: a second copy of a game the library has is asked about first (AgvnImportTwin)
-                        (d, w) -> AgvnImportTwin.ask(activity, candidate, existing, () -> doImport(activity, candidate, tier, existing, onImported)))
+                        (d, w) -> AgvnImportTwin.ask(activity, candidate, existing, () -> AgvnImportFilms.ask(activity, candidate, choose,
+                                () -> doImport(activity, candidate, tier, existing, onImported))))
                 .setNeutralButton(activity.getString(R.string.agvn_import_change_tier, DeviceTierManager.label(activity, tier)), (d, w) ->
                         AgvnTierDialog.choose(activity, activity.getString(R.string.agvn_tier_for_game), tier.ordinal() + 1,
                                 chosen -> preview(activity, gameDir, variant, chosen != null ? chosen : DeviceTierManager.detect(activity), existing, onImported)))
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();
+        if (light == null) AgvnGodotReason.explain(activity, candidate.engine, new File(gameDir, candidate.exe), box, true);
+        AgvnRenpy7Default.look(activity, candidate, existing != null, box);
         // a guess whether the phone can run it; a player who has the game already knows better
-        if (existing == null) AgvnGameFit.tell(activity, candidate, shown, msg.toString().trim());
+        if (existing == null) AgvnGameFit.tell(activity, candidate, box);
     }
 
     /**

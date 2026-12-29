@@ -199,6 +199,8 @@ for t in scripts/agvn/mkxp-z/test-agvn-*.rb; do ruby $t; done
 - `mergeReleaseNativeLibs` không chạy được trên máy cloud (thiếu phần CMake). Để kiểm đóng gói, dùng
   `:app:mergeReleaseAssets` và `:app:mergeReleaseJniLibFolders`.
 - Kiểm thử với bộ cài RTP thật chỉ chạy khi đặt `AGVN_RTP_DOWNLOADS` (xem `tai-rtp-rpg-maker.md`).
+- `node tools/agvn/tests/html_browser.js` chạy lại các lỗi đã biết của "Chạy nhẹ" trong Chrome hoặc Edge có sẵn trên máy,
+  ẩn, khoảng 20 giây. Máy không có trình duyệt thì nó báo bỏ qua.
 
 ## Những điều đã vấp, đừng vấp lại
 

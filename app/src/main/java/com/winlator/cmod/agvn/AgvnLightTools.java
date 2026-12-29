@@ -41,6 +41,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
         void quit();
 
+        /** A bar of the app's ends the game, and not the player's own "Thoát". */
+        default void leave() {
+            quit();
+        }
+
         /** True when the engine itself asks the player before it quits, so the menu does not. */
         default boolean asksToQuit() {
             return false;
@@ -48,6 +53,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
         /** "Chạy bằng Windows", or null for a game without a Windows version. */
         Runnable windows();
+
+        /** "Nạp lại game": asks, then starts the game anew where it is; null for a runner that cannot. */
+        default Runnable reload() {
+            return null;
+        }
 
         /** Frames per second the game draws now; -1 when it cannot be measured. */
         int fps();
@@ -76,6 +86,14 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
         /** "Tua nhanh": the game runs {@code speed} times as fast from now on; 1 is its own speed. */
         default void fastForward(int speed) {}
+
+        /** True for a runner that can draw its game 30 times a second at its full speed ({@link AgvnLightCool}). */
+        default boolean canCool() {
+            return false;
+        }
+
+        /** "30 FPS, mát máy" on or off; {@code can} hears whether this game keeps its speed with it. */
+        default void cool(boolean on, java.util.function.Consumer<Boolean> can) {}
 
         /** True for an engine that saves, loads and goes on by itself at a key ({@link AgvnReadingKeys}). */
         default boolean canRead() {
@@ -124,6 +142,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     final AgvnLightKeys keys;
     /** "Tua nhanh"; null for a runner without it. */
     final AgvnFastKey fast;
+    /** "30 FPS, mát máy"; null for a runner without it. */
+    final AgvnLightCool cool;
     /** "Lưu", "Tải" and "Tự chạy"; null for a runner without them. */
     final AgvnReadingKeys reading;
     /** Takes the keys off the screen while a gamepad plays. */
@@ -132,6 +152,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     final AgvnLightBar bar;
     private final AgvnLightMenu menu;
     final AgvnLightSlow slow;
+    /** Heat and free RAM. */
+    private final AgvnLightGuards guards;
     private final AgvnTouchSplit split;
     /** "Phóng to bằng hai ngón". */
     final AgvnZoomView zoom;
@@ -191,6 +213,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         zoom = new AgvnZoomView(activity, true, this::waiting);
         hud = new AgvnLightHud(activity, host);
         bar = new AgvnLightBar(this);
+        cool = host.canCool() ? new AgvnLightCool(this) : null;
         menu = new AgvnLightMenu(this, this.gameName);
         if (prefs.hud()) hud.start();
         bar.update(keysShown());
@@ -199,6 +222,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         pad.watch(activity, true);
         slow = new AgvnLightSlow(activity, host); // "Tự sửa lỗi": a game slow for a minute says why
         slow.start();
+        guards = new AgvnLightGuards(this);
+        guards.start();
         // an engine that waits goes on by itself once a dialog or another app's window gives the focus back
         keys.getViewTreeObserver().addOnWindowFocusChangeListener(focused -> {
             if (focused) host.pause(waiting());
@@ -213,6 +238,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
     /** A touch of the game's screen: each finger to the keys or to the game, as it landed ({@link AgvnTouchSplit}). */
     boolean dispatchTouch(MotionEvent event, AgvnTouchSplit.Rest rest) {
+        AgvnMemoryWatch.touched();
         return split.dispatch(event, e -> zoom.dispatch(e, rest::dispatch), keysShown() && !editor.active());
     }
 
@@ -230,6 +256,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         if (fast != null) fast.stop();
         hud.stop();
         slow.stop();
+        guards.stop();
         pad.watch(activity, false);
         if (upright != null) upright.keep();
         if (activity.isFinishing()) AgvnLightSession.ended(activity); // before the library comes back and reads it
@@ -238,6 +265,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     void onResume() {
         if (prefs.hud()) hud.start();
         slow.start();
+        guards.start();
         pad.watch(activity, true);
     }
 

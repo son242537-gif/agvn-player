@@ -38,8 +38,8 @@ final class AgvnLightMenu {
     private final FrameLayout root;
     private final ScrollView scroll;
     private final LinearLayout panel, sets;
-    /** {@link #upright} is null for a runner without it. */
-    private final Switch keys, vibrates, zoom, upright, hud;
+    /** {@link #upright} and {@link #cool} are null for a runner without them. */
+    private final Switch keys, vibrates, zoom, upright, hud, cool;
     private final SeekBar opacity;
     /** True while {@link #open} sets the switches, so their listeners do nothing. */
     private boolean filling, open;
@@ -82,6 +82,7 @@ final class AgvnLightMenu {
         upright = !tools.host.canTurn() ? null
                 : switchRow("📱", R.string.agvn_nc_upright, (b, on) -> { if (!filling) after(() -> tools.upright.set(on)); });
         hud = switchRow("📊", R.string.agvn_light_hud, (b, on) -> { if (!filling) tools.setHud(on); });
+        cool = tools.cool == null ? null : switchRow("❄", R.string.agvn_nc_cool, (b, on) -> { if (!filling) tools.cool.set(on); });
         row("📷", R.string.agvn_nc_shot, TEXT, () -> after(() -> AgvnShot.take(a))).setOnLongClickListener(v -> {
             after(() -> AgvnShot.askWhere(a, null));
             return true;
@@ -89,6 +90,8 @@ final class AgvnLightMenu {
         row("⏺", R.string.agvn_record_toggle, TEXT, () -> after(() -> AgvnRecordActivity.toggle(tools.activity)));
         row("📋", R.string.agvn_logs_send, TEXT, () -> after(tools::sendLogs));
         row("📖", R.string.agvn_guide_title, TEXT, () -> after(() -> AgvnGuideActivity.open(a, AgvnGuideContent.PLAY)));
+        Runnable reload = tools.host.reload();
+        if (reload != null) row("🔄", R.string.agvn_nc_reload, TEXT, () -> after(reload));
         Runnable windows = tools.host.windows();
         if (windows != null) row("🖥", R.string.agvn_html_use_windows, TEXT, () -> after(() -> AgvnRunModeDialog.confirmWindows(a, windows)));
         row("✕", R.string.agvn_html_exit, DANGER, () -> after(tools.host.asksToQuit() ? tools.host::quit
@@ -117,6 +120,7 @@ final class AgvnLightMenu {
         zoom.setChecked(tools.zoom.on());
         if (upright != null) upright.setChecked(tools.upright.on());
         hud.setChecked(hudOn);
+        if (cool != null) cool.setChecked(tools.cool.on());
         opacity.setProgress(Math.round(keyOpacity * 100) - Math.round(AgvnLightPrefs.MIN_OPACITY * 100));
         filling = false;
         sets.setVisibility(tools.isUpright() ? View.GONE : View.VISIBLE);

@@ -4,7 +4,7 @@ package com.winlator.cmod.agvn;
 /**
  * JavaScript that gives an HTML game the on-screen keys ({@link AgvnLightActions}) and typed letters
  * ({@link AgvnHtmlTyping}): KeyboardEvents with keyCode forced (the constructor leaves it 0, and RPG Maker MV/MZ and
- * Tyrano read it), mouse clicks and the wheel at the screen's centre, the HUD's frame counter and the shape of the
+ * Tyrano read it), mouse clicks and the wheel where the player last touched, the HUD's frame counter and the shape of the
  * game's picture. Pure Java.
  */
 final class AgvnHtmlKeys {
@@ -18,13 +18,13 @@ final class AgvnHtmlKeys {
             + "return Math.round((f.frames-o.n)*1000/Math.max(1,now-o.t));})()";
 
     /**
-     * Where the player last touched or moved the mouse on the page (window.__agvnPointer), for the right button of an
-     * RPG Maker game, which aims at TouchInput.x/y ({@link #rightButton}). Run once the page has loaded.
+     * Where the player last touched or moved the mouse on the page (window.__agvnPointer), for the mouse buttons and
+     * the wheel ({@link #at}); the events of their keys do not count. Run once the page has loaded.
      */
     static final String TRACK = "(function(){if(window.__agvnTrack)return;window.__agvnTrack=1;"
             + "function at(x,y){window.__agvnPointer={x:x,y:y};}"
             + "function touch(e){var t=e.changedTouches&&e.changedTouches[0];if(t)at(t.clientX,t.clientY);}"
-            + "function mouse(e){at(e.clientX,e.clientY);}var o={capture:true,passive:true};"
+            + "function mouse(e){if(e.isTrusted)at(e.clientX,e.clientY);}var o={capture:true,passive:true};"
             + "document.addEventListener('touchstart',touch,o);document.addEventListener('touchmove',touch,o);"
             + "document.addEventListener('mousemove',mouse,o);document.addEventListener('mousedown',mouse,o);})();";
 
@@ -74,20 +74,15 @@ final class AgvnHtmlKeys {
 
     /**
      * The right mouse button pressed ({@code down}) or let go, held as long as its key is ({@link AgvnHtmlRightButton}).
-     * On an RPG Maker page (TouchInput) it goes where the player last touched ({@link #TRACK}), unless that is no part
-     * of the game (the page's own background); elsewhere at the centre, as the click it was. contextmenu on release.
+     * The reading keys' "Menu" ({@code menu}) asks for a game's menu, not for a place: it stays at the centre, but on
+     * an RPG Maker page (TouchInput), whose games aim with this button. contextmenu on release.
      */
-    static String rightButton(boolean down) {
-        String events = down ? "m('mousedown',2,2);" : "m('mouseup',2,0);m('contextmenu',2,0);";
-        return "(function(){var p=window.TouchInput&&window.__agvnPointer,x=innerWidth/2,y=innerHeight/2,"
-                + "t=p&&document.elementFromPoint(p.x,p.y);"
-                + "if(t&&t!==document.body&&t!==document.documentElement){x=p.x;y=p.y;}"
-                + "else t=document.elementFromPoint(x,y);t=t||document.body;"
-                + "function m(n,b,bs){t.dispatchEvent(new MouseEvent(n,{bubbles:true,cancelable:true,view:window,"
-                + "clientX:x,clientY:y,button:b,buttons:bs}));}" + events + "})();";
+    static String rightButton(boolean down, boolean menu) {
+        return at(menu ? "window.TouchInput&&window.__agvnPointer" : "window.__agvnPointer",
+                down ? "m('mousedown',2,2);" : "m('mouseup',2,0);m('contextmenu',2,0);");
     }
 
-    /** A mouse action of {@link AgvnLightActions} (click or wheel) at the centre of the page; "" for anything else. */
+    /** A mouse action of {@link AgvnLightActions}, click or wheel, where the player last touched; "" for anything else. */
     static String mouse(int action) {
         String body;
         switch (action) {
@@ -98,9 +93,21 @@ final class AgvnHtmlKeys {
             case AgvnLightActions.SCROLL_DOWN: body = wheel(120); break;
             default: return "";
         }
-        return "(function(){var x=innerWidth/2,y=innerHeight/2,t=document.elementFromPoint(x,y)||document.body;"
+        return at("window.__agvnPointer", body);
+    }
+
+    /**
+     * Mouse {@code events} at {@code place} ({@link #TRACK}), or at the centre of the page when there is none yet or no
+     * part of the game is there (the page's own background). They have x, y, the element t there, and m(type, button,
+     * buttons), which sends it one.
+     */
+    private static String at(String place, String events) {
+        return "(function(){var p=" + place + ",x=innerWidth/2,y=innerHeight/2,"
+                + "t=p&&document.elementFromPoint(p.x,p.y);"
+                + "if(t&&t!==document.body&&t!==document.documentElement){x=p.x;y=p.y;}"
+                + "else t=document.elementFromPoint(x,y);t=t||document.body;"
                 + "function m(n,b,bs){t.dispatchEvent(new MouseEvent(n,{bubbles:true,cancelable:true,view:window,"
-                + "clientX:x,clientY:y,button:b,buttons:bs}));}" + body + "})();";
+                + "clientX:x,clientY:y,button:b,buttons:bs}));}" + events + "})();";
     }
 
     private static String wheel(int deltaY) {

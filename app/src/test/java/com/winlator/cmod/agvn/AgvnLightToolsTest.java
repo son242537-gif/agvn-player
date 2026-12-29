@@ -154,10 +154,16 @@ public class AgvnLightToolsTest {
         prefs.setKeysHidden("/sdcard/Games/A", true);
         prefs.setOpacity(0.05f); // too faint: kept at the minimum
         prefs.setHud(true);
+        assertFalse(prefs.cool("/sdcard/Games/A")); // "30 FPS, mát máy": off until the player wants it
+        prefs.setCool("/sdcard/Games/A", true);
         prefs.setLayout("/sdcard/Games/A", "{\"elements\":[]}", 0);
         AgvnLightPrefs other = new AgvnLightPrefs(dir); // another process, later
         assertTrue(other.keysHidden("/sdcard/Games/A"));
         assertFalse(other.keysHidden("/sdcard/Games/B"));
+        assertTrue(other.cool("/sdcard/Games/A"));
+        assertFalse(other.cool("/sdcard/Games/B"));
+        other.setCool("/sdcard/Games/A", false);
+        assertFalse(new AgvnLightPrefs(dir).cool("/sdcard/Games/A"));
         assertEquals(AgvnLightPrefs.MIN_OPACITY, other.opacity(), 1e-6);
         assertTrue(other.hud());
         assertEquals("{\"elements\":[]}", other.layout("/sdcard/Games/A"));

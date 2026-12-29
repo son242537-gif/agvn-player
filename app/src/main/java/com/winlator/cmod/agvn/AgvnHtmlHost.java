@@ -18,6 +18,7 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
     private final AgvnHtmlActivity activity;
     private final WebView web;
     private final AgvnHtmlTyping typing;
+    private final AgvnHtmlCool cool;
     private final File root;
     private volatile int fps = -1;
 
@@ -26,6 +27,7 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
         this.web = web;
         this.root = root;
         typing = new AgvnHtmlTyping(activity, web);
+        cool = new AgvnHtmlCool(activity, web);
     }
 
     @Override
@@ -35,7 +37,8 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
             String[] dom = AgvnLightActions.dom(action);
             if (dom != null) web.evaluateJavascript(AgvnHtmlKeys.press(dom, down), null);
         } else if (action == AgvnLightActions.RIGHT_CLICK) {
-            web.evaluateJavascript(AgvnHtmlKeys.rightButton(down), null); // held as long as its key is
+            boolean menu = AgvnHtmlRightButton.menu(activity.tools.layout);
+            web.evaluateJavascript(AgvnHtmlKeys.rightButton(down, menu), null); // held as long as its key is
         } else if (down && action != AgvnLightActions.NONE) {
             web.evaluateJavascript(AgvnHtmlKeys.mouse(action), null);
         }
@@ -70,6 +73,17 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
     @Override
     public void fastForward(int speed) {
         web.evaluateJavascript("window.__agvnFast&&window.__agvnFast(" + speed + ")", null);
+    }
+
+    /** RPG Maker MV/MZ goes by the clock (html-cool.js finds the MV games that do not); other pages have loops of their own. */
+    @Override
+    public boolean canCool() {
+        return canFastForward();
+    }
+
+    @Override
+    public void cool(boolean on, java.util.function.Consumer<Boolean> can) {
+        cool.set(on, can);
     }
 
     /** An RPG Maker page: html-reading.js opens its save and load screens, and lets its messages go on. */
@@ -116,12 +130,22 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
 
     @Override
     public void quit() {
-        activity.finish();
+        activity.quit();
+    }
+
+    @Override
+    public void leave() {
+        activity.leave();
     }
 
     @Override
     public Runnable windows() {
         return AgvnHtmlGame.hasWindowsExe(activity) ? activity::switchToWindows : null;
+    }
+
+    @Override
+    public Runnable reload() {
+        return activity.loading::again;
     }
 
     /** The last reading; asks the page for the next one (the HUD calls this off the UI thread). */
@@ -145,6 +169,8 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
 
     @Override
     public int targetFps() {
+        AgvnLightTools tools = activity.tools;
+        if (tools != null && tools.cool != null && tools.cool.on()) return AgvnLightCool.FPS; // no slow game
         return 60; // RPG Maker MV/MZ and Tyrano move 60 times a second
     }
 

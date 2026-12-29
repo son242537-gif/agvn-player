@@ -42,13 +42,13 @@ public final class AgvnSaveRestore {
      * it, as a second tap while the saves are being read asked twice, and the second restore hid the saves of the first.
      */
     public static void ask(Activity activity, Shortcut shortcut, Runnable done) {
-        if (AgvnSaveDialogs.htmlRunner(activity, shortcut)) done.run();
-        else ask(activity, shortcut, false, done);
+        ask(activity, shortcut, false, done);
     }
 
     /** {@code undo}, and without a backup: the zip is the saves kept when others took their place. */
     private static void ask(Activity activity, Shortcut shortcut, boolean undo, Runnable done) {
         AgvnSaveDialogs.read(activity, () -> {
+            AgvnHtmlStoreVisit.copy(activity, shortcut); // what the page has now is to be kept too
             File dir = GameSaveManager.getGameDir(shortcut), backup = AgvnSaveBackups.latest(dir);
             Question q = new Question();
             q.kept = AgvnSaveBackups.latestKept(dir);

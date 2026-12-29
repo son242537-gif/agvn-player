@@ -108,7 +108,10 @@ final class AgvnSavePutBack {
             if (before == 0) keep.delete(); // nothing is replaced
             int values = AgvnSavePrefs.write(userReg, prefsKey, prefs);
             if (values == 0 && !prefs.isEmpty()) throw new IOException("PlayerPrefs not written");
-            return copy.finish(before > 0) - twice + values;
+            int files = copy.finish(before > 0);
+            for (AgvnSaveLocations.Location place : places) // a page game has saves of its own, and is to take these
+                if (copy.has(new File(place.dir, AgvnHtmlStoreFile.NAME))) AgvnHtmlStoreFile.changed(place.dir);
+            return files - twice + values;
         }
     }
 
@@ -132,7 +135,7 @@ final class AgvnSavePutBack {
                 File f = entry != null ? target(entry, true) : null;
                 if (f == null || !f.isFile()) continue;
                 boolean unknown = outside.containsKey(f) && owners.whose(inProfile(entry)) == 0;
-                if (!unknown || places.isEmpty()) last = Math.max(last, f.lastModified());
+                if (!unknown || !AgvnSaveLocations.known(places, light)) last = Math.max(last, f.lastModified());
                 strangers |= unknown && !owners.alone() && f.lastModified() > e.getTime() + 2_000; // a zip's times are coarse
             }
         }
@@ -147,8 +150,10 @@ final class AgvnSavePutBack {
      */
     private File target(String entry, boolean all) throws IOException {
         File to = AgvnSaveTransfer.targetFor(places, entry);
-        lightOnly |= AgvnRenpySaves.light(entry) && !light && to != null;
-        String rel = inProfile(entry), first = places.isEmpty() ? PROFILE : places.get(0).zipPath;
+        boolean page = entry.startsWith(AgvnHtmlStorePlace.ZIP + "/");
+        // without a place: an Electron game that was never on "Chạy nhẹ" here
+        lightOnly |= !light && (to != null ? page || AgvnRenpySaves.light(entry) : page && all);
+        String rel = inProfile(entry), first = AgvnSaveLocations.known(places, light) ? places.get(0).zipPath : PROFILE;
         int whose = to != null ? 1 : rel == null || !all ? -1 : owners.whose(rel);
         if (to == null && whose >= 0) {
             to = AgvnSaveBackups.target(profile, rel);

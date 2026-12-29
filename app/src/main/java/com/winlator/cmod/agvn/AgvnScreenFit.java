@@ -28,7 +28,8 @@ import java.util.Properties;
  *   <li>a small frame (a 640×480 game on a 1280×720 screen): the view draws that window over the whole screen at once
  *   (VulkanXServerView, TouchpadView), also at the next starts, and the bar can undo it;</li>
  *   <li>a window bigger than the screen (a 1280×720 game at "Thấp", 854×480) is cut off, and no pointer reaches past
- *   the screen: the bar offers a screen the window's size, then "Mở lại game ngay".</li>
+ *   the screen: the bar offers a screen that holds it ({@link AgvnGameFrame}), then "Mở lại game ngay"; one clearly
+ *   bigger gets that screen at the next start without a question.</li>
  * </ul>
  * [⛶] on the top bar turns it on or off ({@link #toggle}). The game keeps the choice (extra agvnFit: 1 on, 0 off and
  * not asked again). The other renderer (the game's "native rendering") cannot redraw a part of the screen: there a
@@ -84,12 +85,21 @@ public final class AgvnScreenFit {
             float[] rect = mainWindow();
             if (on) show(rect);
             else if (!asked && AgvnSessionTrack.started()) settle(rect);
-            else if (rect != null && AgvnFitMath.otherWindow(refused, rect[2], rect[3])) asked = false; // another window
-
+            else if (rect != null && !Arrays.equals(rect, last) // the one just asked about waits for its answer
+                    && (AgvnFitMath.otherWindow(refused, rect[2], rect[3]) || givenUp(rect))) asked = false;
         } catch (RuntimeException e) {
             Log.w(TAG, "screen fit check failed", e);
         }
         handler.postDelayed(poll, POLL_MS);
+    }
+
+    /**
+     * True for a game whose picture is cut and that AGVN put back on its former screen by itself (agvnFit 0, no window
+     * noted: {@link AgvnScreenGrowth#undo}): the screens it offered then could not hold a window Wine had cut.
+     */
+    private boolean givenUp(float[] rect) {
+        return "".equals(refused) && AgvnGameFrame.cutPicture((int) rect[2], (int) rect[3], screenW(), screenH(),
+                AgvnGameFrame.known(activity.agvnShortcut())) != null;
     }
 
     /** The game's window has stayed put for {@link #STABLE_POLLS} checks: a small frame is fitted, a big one offered. */
@@ -98,29 +108,33 @@ public final class AgvnScreenFit {
         last = rect;
         if (stable < STABLE_POLLS) return;
         String verdict = verdict(rect);
-        if (verdict == null) return; // suits the screen; a window that changes later is checked again
+        // suits the screen (a window that changes later is checked again), or the player's no was for this very window
+        if (verdict == null || AgvnFitMath.sameWindow(refused, rect[2], rect[3])) return;
         asked = true;
         if (AgvnFitMath.OVERFLOW.equals(verdict) && AgvnScreenGrowth.undoIfFollowed(activity, rect)) return;
         // where it sits too: a .NET game centred its window for a larger screen than it had (07/11/2026)
+        String own = AgvnGameFrame.known(activity.agvnShortcut());
         AgvnSessionLog.event("Khung game " + size(rect) + " tại (" + (int) rect[0] + "," + (int) rect[1] + ") trên màn hình "
-                + screenW() + "x" + screenH() + ": " + verdict);
+                + screenW() + "x" + screenH() + ": " + verdict + (own.isEmpty() ? "" : ", khổ game " + own));
         if (AgvnFitMath.SMALL.equals(verdict) && canDraw()) {
             set(true);
             AgvnWarningBar.show(activity, activity.getString(R.string.agvn_fit_small_title),
                     activity.getString(R.string.agvn_fit_small_detail, size(rect), size(screenW(), screenH())),
                     new AgvnWarningBar.Choice(R.string.agvn_fit_keep, null),
                     new AgvnWarningBar.Choice(R.string.agvn_fit_undo, () -> set(false)));
-        } else {
+        } else if (!AgvnFitMath.OVERFLOW.equals(verdict)
+                || !AgvnGameFrame.set(activity, AgvnScreenGrowth.ints(rect), () -> keep("0"))) {
             offerScreen(rect, verdict);
         }
     }
 
-    /** A screen the window's size, so all of it shows (and gets touches), at the next start. */
+    /** A screen that holds the window, so all of it shows (and gets touches), at the next start. */
     private void offerScreen(float[] rect, String verdict) {
         boolean big = AgvnFitMath.OVERFLOW.equals(verdict);
         String detail = activity.getString(big ? R.string.agvn_fit_overflow_detail : R.string.agvn_fit_small_screen_detail,
                 size(rect), size(screenW(), screenH())) + "\n" + activity.getString(R.string.agvn_doctor_lead);
-        String screen = AgvnFitMath.screenFor((int) rect[2], (int) rect[3]);
+        String screen = AgvnGameFrame.holding((int) rect[2], (int) rect[3], screenW(), screenH(),
+                AgvnGameFrame.known(activity.agvnShortcut()));
         String label = activity.getString(R.string.agvn_fit_resize, screen.replace('x', '×'));
         int[] window = AgvnScreenGrowth.ints(rect);
         AgvnWarningBar.show(activity, activity.getString(big ? R.string.agvn_fit_overflow_title : R.string.agvn_fit_small_title),

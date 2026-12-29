@@ -239,13 +239,20 @@ giữ lỗi trong `__agvnFatal`:
   game chạy tiếp thì thanh tự tắt và lỗi đó được quên đi.
 - Người chơi đã bấm một nút trên thanh thì thư viện không hỏi lại lỗi đó; riêng lỗi thiếu tệp thư viện vẫn chỉ cách tải
   lại game.
+- MV thiếu một bản đồ hay tệp dữ liệu engine chờ (`data/Map002.json`): app trả mã 404, MV coi như đã nạp nên game đứng im
+  mãi mà không báo gì. `html-rpg-files.js` cho engine biết như trên PC: engine xin lại bản đồ 3 lần, rồi hiện "Failed to
+  load" kèm nút Retry (MV 1.5.0 trở về trước không có nút), và thanh này hiện lên. Yêu cầu của plugin vẫn nhận mã 404,
+  âm thanh thiếu vẫn được bỏ qua.
+- MZ thiếu tệp hiệu ứng của một hoạt cảnh (`effects/Tên.efkefc`): game chạy tiếp, hoạt cảnh đó chỉ còn tiếng và chớp
+  màu. Trước đây engine chờ tệp đó mãi: cảnh có nạp trước nó không vào được, trận đánh dùng nó đứng im. Tên tệp nằm
+  trong `app/chay-nhe.txt` như mọi tệp thiếu.
 - WebView của máy cũ hơn bản 94 (9/2021) và có script của game nó không đọc được (`SyntaxError`, kể cả của một plugin
   lúc nạp): thanh nói rõ phần nào đã cũ, bản mấy (`AgvnOldWebView`). Máy có cửa hàng Google thì có thêm nút "Cập nhật"
   mở đúng trang của nó. Máy không có, hoặc WebView là của hãng máy, thì mời như trên. Android 8 và 9 được cập nhật tới
   bản 138, vẫn mới hơn mức này.
 - Game NW.js và Electron không có màn lỗi như RPG Maker. `html-stop.js` coi trang là đã dừng khi có lỗi không ai bắt, và
-  suốt khoảng 15 giây trang không nhúc nhích, lại không có gì để xem hoặc vòng vẽ đã chết vì lỗi. Game vẫn chạy sau lỗi
-  thì không hiện gì.
+  suốt khoảng 15 giây trang không nhúc nhích, lại không có gì để xem hoặc vòng vẽ đã chết vì lỗi. `<canvas>` có sẵn
+  trong trang mà chưa script nào vẽ lên cũng là không có gì để xem. Game vẫn chạy sau lỗi thì không hiện gì.
 
 ### Cả hai loại game
 
@@ -721,7 +728,7 @@ nằm bên trong cửa sổ màn nền; app tìm ở mọi tầng. Khi game đã
 | Khung game | App làm gì |
 |---|---|
 | Nhỏ hơn 85% màn hình cả chiều ngang lẫn chiều dọc, hoặc khung phóng lên lấp màn hình điện thoại thì to ra ít nhất 1/0,85 lần (khoảng 18%), như khung 1288×769 của game KiriKiri 1280×720 trên màn hình 1280×1024 (ngang đã kín, dọc chỉ ba phần tư) | Phóng khung game ra cả màn hình ngay, giữ đúng tỉ lệ (hoặc kéo giãn nếu game đang bật "Kéo giãn"). Chạm vào đâu trên khung là trúng chỗ đó trong game. Thanh báo có "Giữ như vậy" và "Trả lại như cũ". |
-| Lớn hơn màn hình | Phần thừa bị cắt, chuột cũng không tới được, nên không phóng nhỏ được. Thanh báo đề nghị "Đổi màn hình game thành <cỡ khung>", rồi "Mở lại game ngay". Cửa sổ phóng to thì viền của nó thò ra ngoài mỗi cạnh vài điểm ảnh (Wine: 6), hình game bên trong vẫn đủ: thò ra không quá 16 điểm ảnh mỗi cạnh thì không tính là bị cắt (`AgvnFitMath.cutOff`). Khung game lớn theo màn hình thì đổi màn hình không giúp được: xem "Khung game lớn theo màn hình" bên dưới. |
+| Lớn hơn màn hình | Phần thừa bị cắt, chuột cũng không tới được, nên không phóng nhỏ được. Thanh báo đề nghị "Đổi màn hình game thành <cỡ chứa trọn khung>", rồi "Mở lại game ngay"; khung lớn hơn hẳn màn hình thì app tự đổi từ lần mở sau (xem "Khung game lớn hơn hẳn màn hình" bên dưới). Cửa sổ phóng to thì viền của nó thò ra ngoài mỗi cạnh vài điểm ảnh (Wine: 6), hình game bên trong vẫn đủ: thò ra không quá 16 điểm ảnh mỗi cạnh thì không tính là bị cắt (`AgvnFitMath.cutOff`). Khung game lớn theo màn hình thì đổi màn hình không giúp được: xem "Khung game lớn theo màn hình" bên dưới. |
 | Vừa | Không làm gì. Khung đổi cỡ sau đó thì app xét lại. |
 
 - Nút ⛶ trên thanh ⌨ ✎ 👁 bật hoặc tắt "Vừa màn hình" bất cứ lúc nào. Khung lớn hơn màn hình thì ⛶ mở thanh đổi màn
@@ -735,6 +742,37 @@ nằm bên trong cửa sổ màn nền; app tìm ở mọi tầng. Khi game đã
 - Khung game không bao giờ là cửa sổ của chương trình mở game: `explorer.exe`, `winhandler.exe`, `start.exe`. Ngày 05/10,
   hộp "File not found." 144×106 của `winhandler.exe` (file chạy của Monster Black Market không còn ở chỗ cũ) bị phóng ra
   cả màn hình như khung game.
+
+### Khung game lớn hơn hẳn màn hình (Wolf RPG và vài game cửa sổ)
+
+Báo cáo 11/12/2026: game Wolf RPG 2.x 1280×960 trên màn hình 1280×720 mất khung thoại ở đáy. Từ 29/12/2026:
+
+- **Lúc thêm game** (`AgvnWolfSize`, `AgvnGameFrame.screen`): app đọc khổ game Wolf RPG trong `Data/BasicData/Game.dat` như
+  đọc khổ game KiriKiri. Màn hình nhỏ hơn khổ game thì lớn lên theo tỉ lệ cho đủ chỗ (1280×720 → 1824×1024 cho game
+  1280×960); bằng hoặc lớn hơn thì giữ nguyên. Hộp xem trước ghi "đủ lớn để thấy trọn khung game". Tệp bị khóa hoặc nằm
+  trong gói `.wolf` thì không đọc được: xét theo cửa sổ lúc chơi. Vị trí hai con số đã đối chiếu với bảy tệp thật của Wolf
+  3.x; với 2.x mới chỉ theo hai dự án mã mở đọc cùng tệp (WolfTL, wolf-web).
+- **Game Wolf RPG 3.x không đổi màn hình lúc thêm** (byte thứ mười của `Game.dat` là `U`, chữ UTF-8): game tự thu cửa sổ cho
+  vừa, màn hình lớn hơn chỉ làm nó vẽ nhiều điểm ảnh hơn (1728×972 trên 1280×720 thành 1848×1040, gấp 2,1 lần). Màn hình theo
+  sức máy và theo nấc "Đồ họa" như mọi game; hình có bị cắt thật thì xét theo cửa sổ lúc chơi.
+- **Wine cắt cửa sổ có thanh tiêu đề** còn đúng màn hình + 12 điểm ảnh mỗi chiều (`SM_CXMAXTRACK`, `SM_CYMAXTRACK`). Game
+  nói trên báo khung 1288×732, chỉ thò ra 12 điểm ảnh mà mất hơn 250 dòng hình. Trước đây app đề nghị màn hình 1288×732,
+  lần sau lại 1288×744, rồi kết luận "khung lớn theo màn hình" và thôi. Nay cửa sổ bị cắt như vậy được đề nghị màn hình chứa
+  khổ thật của game, không biết khổ thì chứa một khung 4:3 rộng bằng cửa sổ (`AgvnGameFrame.holding`).
+- **Tự đổi, không hỏi** (`AgvnGameFrame.set`), mỗi game một lần, khi khổ game đã biết lớn hơn màn hình và cửa sổ bị cắt, hoặc
+  cửa sổ lớn hơn màn hình quá 64 điểm ảnh và có dáng khung game (từ 5:4 tới 21:9, không quá 2560×1600). Màn hình mới dùng từ
+  lần mở sau; thanh báo có "Mở lại game ngay" và "Trả lại như cũ" (trả màn hình cũ, không hỏi lại cho cửa sổ đó). Người
+  chơi đã từng trả lời thanh "Vừa màn hình" thì app không tự đổi.
+- Thò ra vài chục điểm ảnh (thanh tiêu đề) vẫn hỏi như cũ. Game Wolf RPG 3.x tự thu cửa sổ cho vừa màn hình nên không mất
+  gì: cũng chỉ hỏi.
+- `su-kien.txt`: "Khung game … : overflow, khổ game 1280x960", rồi "Khung game 1280×960 lớn hơn hẳn màn hình: từ lần mở sau
+  màn hình 1824x1024".
+- **Test:** `AgvnGameFrameTest`, `AgvnReimportTest`, `AgvnBlackScreenTest`, `AgvnFitMathTest`.
+- **Thử máy:** (1) thêm một game Wolf RPG 1280×960 có `Game.dat` để rời, không có `agvn-profile.json`: hộp xem trước ghi
+  màn hình lớn hơn, mở game thấy đủ khung và chữ ở đáy, không có thanh hỏi nào. (2) Thẻ cũ của game đó đang ở 1280×720: mở
+  game, sau vài giây có thanh "Game bị tràn ra ngoài màn hình … Từ lần mở sau…"; bấm "Mở lại game ngay" thì thấy đủ khung.
+  (3) Làm lại (2) nhưng bấm "Trả lại như cũ": lần mở sau vẫn 1280×720 và không hỏi nữa. (4) Thêm một game Wolf RPG 3.x
+  1728×972 có `Game.dat` để rời: hộp xem trước ghi màn hình theo sức máy như trước, mở game thấy đủ hình.
 
 ### Khung game lớn theo màn hình
 
@@ -780,7 +818,7 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
   `wined3d_output_get_mode Invalid mode_idx N`) là lúc game đọc hết danh sách độ phân giải, game DirectDraw/Direct3D nào
   cũng có. Số `index 0` trong dòng là phần còn lại sau khi đếm, không phải "chế độ đầu tiên".
 - Màn hình đề nghị (`AgvnBlackScreenRules.bigger`): màn hình lớn hơn khổ game KiriKiri nếu biết khổ
-  (`AgvnKirikiriScreen.larger`); khung game nếu khung lớn hơn màn hình; game KiriKiri chưa đọc được khổ (`-`): game đã
+  (`AgvnKirikiriScreen.larger`); cỡ chứa trọn khung game nếu khung lớn hơn màn hình; game KiriKiri chưa đọc được khổ (`-`): game đã
   vào toàn màn hình nên không nhỏ hơn màn hình, app đề nghị màn hình lớn hơn chính màn hình đang dùng (1280×720 thành
   1280×1024); nếu không thì cỡ kế tiếp trong 1280×720, 1600×900, 1920×1080. Màn hình đã là 1920×1080 thì app chỉ ghi
   vào nhật ký.
@@ -954,7 +992,8 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
     còn bản cũ ở container Proton 9. Save trong thư mục Windows của container cũ (Unity `LocalLow` và PlayerPrefs, Unreal
     `SaveGames`, Ren'Py `AppData`) không có ở container mới. Container đó cũng chưa có cache shader của game.
   - Cách sửa: khi thêm game, nếu thư viện có bản khác của cùng game thì bản mới vào đúng container của bản cũ. Save
-    ở đó dùng chung luôn, như cài bản mới trên PC. Save nằm trong thư mục game cũ (RPG Maker, Ren'Py, KiriKiri...) và
+    ở đó dùng chung luôn, như cài bản mới trên PC. Save nằm trong thư mục game cũ (RPG Maker, Ren'Py, KiriKiri...,
+    `agvn-page-save.json` của game Tyrano, NW.js, Electron) và
     save Ren'Py 6/7 Chạy nhẹ trong thư mục của app được chép sang chỗ của bản mới, nhưng chỉ khi chỗ đó ở bản mới
     chưa có save nào; save của bản mới không bao giờ bị ghi đè. Thông báo sau khi thêm: "Đây là bản mới của …: game
     dùng chung save với bản cũ." Save được chép bằng `AgvnSaveCopy`: so đủ dung lượng từng file, giữ ngày giờ của nó
@@ -1130,6 +1169,33 @@ trống là ảnh thật, nên cả nhân vật không hiện (báo cáo 26/12/2
   trống.
 - **Test:** `tools/agvn/tests/html_pictures_sim.js`, `html_pictures_back_sim.js` (trong `test_toolkit.py`),
   `AgvnHtmlStandInTest`.
+
+Ảnh mã hoá có đủ trên máy nhưng **sai khoá** (gói ghép từ hai bản phát hành, hoặc công cụ dịch mã hoá lại bằng khoá
+khác): engine giải ra rác rồi game dừng ở "Failed to load", trên PC cũng vậy (hai game, 08/10 và 12/10/2026). Từ
+29/12/2026 app trả ảnh đó cho game với 16 byte đầu theo đúng khoá của game, còn tệp trên máy giữ nguyên
+(`AgvnHtmlWrongKey`):
+
+- Khoá chỉ che 16 byte đầu của ảnh, và 16 byte đó ở ảnh PNG nào cũng giống nhau. App biết bên trong là PNG nhờ mã kiểm
+  (CRC) của đoạn ghi cỡ ảnh, nằm ngay sau 16 byte đó. WebP, JPEG, GIF hay dữ liệu khác để tên mã hoá thì trả nguyên.
+- Chỉ sửa khi khoá trong `data/System.json` mở được ít nhất một ảnh của game: một game có thể ghi khoá giả ở đó để
+  chống lấy ảnh, còn khoá thật nằm trong plugin.
+- `chay-nhe.txt` ghi thư mục ở dòng `standIn=`: `/img/pictures (wrong key, repaired)`; logcat ghi từng ảnh. Người chơi
+  không thấy thông báo nào.
+- **Đo (chỉ đọc):** 42.800 ảnh mã hoá của 9 game trên máy tính, không ảnh nào đang đúng khoá bị coi là sai.
+- **Test:** `AgvnHtmlWrongKeyTest`, `tools/agvn/tests/html_browser.js`.
+
+Game RPG Maker dùng plugin **DKTools** (thường kèm `DKTools_Localization`, chữ nằm trong `locales/`) mà không có
+`data/Stamp.json`: game chạy trên PC nhưng "Chạy nhẹ" dừng ở "Localization file does not exist: locales/vi.json"
+(RPG Maker MV 1.6.1, 11/12/2026). Ngoài NW.js, plugin tra một tệp hay thư mục có tồn tại không bằng `data/Stamp.json`,
+bảng kê mà nó chỉ tự tạo khi chạy thử trong trình soạn, nên game phát hành thường không có. Từ 29/12/2026 app trả lời
+thay bằng bảng kê các tệp đang có trong thư mục game (`AgvnHtmlStamp`), theo đúng dạng của MV (lz-string, base64) hay
+MZ (zlib):
+
+- Không ghi gì vào thư mục game. Game có sẵn `Stamp.json` thì vẫn dùng tệp của nó.
+- Bảng kê không có `node_modules/` (plugin cũng bỏ ra) và `save/` (tệp lưu do app đưa cho game).
+- Tham số "File System → Mode" của plugin phải là 0 (mặc định). Đang là 1 ("Nwjs") thì plugin không tra bảng kê nào,
+  và app chưa giúp được.
+- **Test:** `AgvnHtmlStampTest`, `tools/agvn/tests/html_browser.js`.
 
 Game HTML (RPG Maker MV/MZ, Tyrano): một thông báo của trang lặp lại chỉ được ghi vào logcat lần đầu, rồi lần thứ 10,
 100, 1000… kèm số lần (`AgvnHtmlConsole.repeat`, bản 0.1.28). Lý do: nhật ký Train45 gửi ngày 07/10/2026 có `logcat.txt`
@@ -2527,6 +2593,10 @@ trên điện thoại thì không.
   - `require("child_process")` ném lỗi mà plugin bắt được.
   - Mô-đun app chưa có (như `zlib`) vẫn là đối tượng rỗng như trước, nhưng console ghi "app chưa hỗ trợ mô-đun Node:
     zlib", và lỗi làm dừng game (`__agvnFatal`, "Tự sửa lỗi" đọc) ghi kèm tên mô-đun đó.
+  - Từ 29/12/2026, `require` một tệp của chính game thì được nạp và chạy như Node (`html-node-files.js`): tệp `.js`,
+    `.cjs`, `.json` theo đường dẫn (`./js/libs/x`, `/data/x.json`), hay gói trong `node_modules`. Trước đó plugin nhận
+    đối tượng rỗng, nên mất chức năng hoặc làm dừng game. Tệp gặp lỗi khi nạp vẫn cho đối tượng rỗng như trước, và
+    console ghi tên tệp, câu lỗi, số dòng. Tệp `.node` (mã máy của Windows) vẫn rỗng.
   - Lỗi khi nạp script được ghi ra console kèm ngăn xếp, nên có trong logcat và nhật ký phiên. Trước đây main.js của MZ
     chỉ hiện lỗi đó trên màn hình game.
 - `AgvnHtmlNode.before` đặt các tệp này trước `html-compat.js`, chỉ cho game RPG Maker MV/MZ và game trang NW.js.
@@ -2617,7 +2687,8 @@ WebView của Android, như đã làm với game NW.js (`AgvnNwjsGame`, Love My 
   của file (JSON liệt kê các file và vị trí của chúng), rồi đọc từng file từ đúng vị trí. Tên file được tìm không phân
   biệt chữ hoa, chữ thường, như trên Windows. File "unpacked" được đọc từ `app.asar.unpacked/`. `AgvnHtmlAsar` phục vụ
   trang cho WebView như `AgvnHtmlFiles` phục vụ một thư mục game. Game có nhiều trang: xem "Game nhiều trang" ở
-  `engine-rieng.md`, mục "Game NW.js dạng trang chạy nhẹ".
+  `engine-rieng.md`, mục "Game NW.js dạng trang chạy nhẹ". Trang mở đầu lớn hơn 16 MB (game để cả hình trong một trang)
+  được đưa đủ, có lớp vá, không nạp cả trang vào bộ nhớ; trước đây trang bị cắt ở 16 MB.
 - **Phần Electron mà trang hay gọi (`html-electron.js`, nạp trước `html-compat.js`):** script chính của game không chạy
   trên điện thoại, nên:
   - `require('electron')` và `@electron/remote`: `ipcRenderer` không gửi đi đâu (`invoke()` trả về `undefined`).
@@ -2629,7 +2700,10 @@ WebView của Android, như đã làm với game NW.js (`AgvnNwjsGame`, Love My 
   - Lần đầu trang cần tiến trình chính, console ghi lại (`[AGVN] Electron: ipcRenderer.invoke("…") không chạy…`).
     Dòng đó có trong "Gửi nhật ký".
 - **Mỗi game một chỗ lưu:** host của trang (`AgvnHtmlGame.hostFor`) và thư mục game (`AgvnLightGame.folderOf`) tính từ
-  thư mục trên `resources/`, không phải `app` hay `app.asar`, vì game Electron nào cũng có thư mục đó.
+  thư mục trên `resources/`, không phải `app` hay `app.asar`, vì game Electron nào cũng có thư mục đó. Từ 29/12/2026
+  game thêm mới khi đã có thư mục khác cùng tên (`game`, `win-unpacked`) nhận tên riêng, ghi trong `agvn-id.txt` của thư
+  mục game và `AGVN-Player/game-ids.txt` (`AgvnGameIds`), nên không đè save của game kia. Gỡ khỏi thư viện rồi thêm lại
+  vẫn đúng tên cũ; game có trong thư viện từ trước không đổi gì.
 - **Khi nào đề nghị (Tự sửa lỗi):** app không tự chuyển game Electron sang Chạy nhẹ, vì trang có thể cần tiến trình
   chính của game.
   - `chromium-frozen`: game Windows có Chromium (Electron hoặc NW.js, điều kiện `chromium`) mà đứng hình ở cuối lượt
@@ -3183,7 +3257,8 @@ tưởng game đang tải. RAM trống thấp nhất 5,5 GB.
   liệu bắt đầu ở `8 + uint32@4`, đúng như báo cáo). Thêm:
   - trang mở bằng giao thức riêng của game (`win.loadURL('app://game/main.html')`, cả dạng `${…}://game/main.html`)
     được nhận là `main.html` trong gói;
-  - tệp có trong `resources/patch/` (cùng đường dẫn) thắng tệp trong `app.asar`.
+  - tệp có trong `resources/patch/` (cùng đường dẫn) thắng tệp trong `app.asar`, kể cả khi trang hỏi bằng
+    `fs.statSync` (cỡ và ngày của tệp đã vá) hay `fs.readdirSync` (thấy cả tệp chỉ có trong `resources/patch/`).
 - **Chưa làm:**
   - Trang nạp tài nguyên bằng URL tuyệt đối `app://…` trong mã JS sẽ không tải được, vì WebView chỉ phục vụ địa chỉ
     riêng của game. Cần nhật ký "Chạy nhẹ" của game đó để biết có cần không.
@@ -3821,7 +3896,8 @@ trong mã app.
     lỗi bắt được), `module` (`createRequire`).
   - **MV đen màn:** 15 giây sau sự kiện `load`, nếu `SceneManager._scene` vẫn chưa có mà đã có lỗi nạp script hay mô-đun
     thiếu, app hiện lỗi đó trên màn hình lỗi của game (`Graphics.printError`) và giữ cho "Tự sửa lỗi". Không có lỗi nào
-    thì không hiện gì, nên game nạp chậm không bị báo nhầm.
+    thì không hiện gì, nên game nạp chậm không bị báo nhầm. MZ đã có màn lỗi của `main.js` thì app để nguyên màn đó: in
+    thêm là hai lớp chữ đè nhau, không đọc được lớp nào.
 - **Mục 7 của báo cáo (phím ảo che danh sách lệnh):** "Chạy nhẹ" đã có nút 👁 trên thanh trên cùng để ẩn hay hiện toàn
   bộ phím ảo, nhớ theo từng game; ✎ dời hay xoá từng phím.
 - **Chưa thử:** thư viện pino thật với các mô-đun mới (người báo cũng chưa thử: bản vá của họ thay hẳn thư viện). Nếu nó
@@ -3867,7 +3943,8 @@ MV chạy bằng "Chạy nhẹ".
     - Trên trang RPG Maker (có `TouchInput`), cú bấm rơi vào chỗ người chơi chạm lần cuối trên trang
       (`AgvnHtmlKeys.TRACK`, chạy khi trang nạp xong). Nếu chỗ đó không thuộc game (nền trang), cú bấm rơi vào giữa màn
       hình.
-    - Trang khác vẫn bấm ở giữa như trước, nên nút "Menu" của game VN không đổi chỗ bấm.
+    - Trang khác vẫn bấm ở giữa như trước, nên nút "Menu" của game VN không đổi chỗ bấm. (Từ 29/12/2026 chỉ còn nút
+      "Menu" đó bấm ở giữa, xem dưới.)
   - **Tự thêm phím (`AgvnHtmlRightButton`):** game có `"mouse2"` trong `js/plugins.js` nhận phím "Chuột phải" trong bộ
     phím mặc định, ở cột phím bên phải, dưới Space.
     - Chỉ khi game chưa có bộ phím riêng, và bộ phím chưa có phím chuột phải.
@@ -3875,6 +3952,29 @@ MV chạy bằng "Chạy nhẹ".
       không tới game: lớp phím đã nhận lượt chạm đó (`AgvnLightKeys`). Hướng bắn là chỗ chạm cuối trước khi giữ; muốn
       đổi hướng thì nhả phím, chạm chỗ mới rồi giữ lại.
   - Chưa làm cử chỉ "chạm hai ngón = chuột phải": MV vốn coi chạm hai ngón là "huỷ" (`_onCancel`).
+- **Mọi phím chuột bấm đúng chỗ vừa chạm (29/12/2026):** phím chuột trái, chuột giữa và lăn trước đó luôn bấm ở giữa màn
+  hình. Giờ cả ba, và chuột phải ở mọi trang, rơi vào chỗ người chơi chạm lần cuối (`AgvnHtmlKeys.at`). Chưa chạm lần nào,
+  hay chỗ đó là nền trang, thì vẫn ở giữa.
+  - Riêng nút "Menu" của bộ phím đọc truyện vẫn bấm ở giữa, trừ trên trang RPG Maker (`AgvnHtmlRightButton.menu`): nút đó
+    mở menu của game, không chỉ vào chỗ nào.
+  - Cú bấm của chính các phím không tính là chỗ vừa chạm.
+- **Ngón tay thành chuột cho plugin RPG Maker đọc vị trí chuột (29/12/2026, `html-pointer.js`):**
+  - Engine RPG Maker huỷ mọi cú chạm trên khung game, nên trình duyệt không gửi sự kiện chuột kèm cú chạm như ở trang
+    khác. Plugin chỉ biết vị trí chuột qua `mousemove` thì không bao giờ biết ngón tay ở đâu: nút hình bấm không ăn, và một
+    game đếm chuột đứng yên bao lâu thì sau 83 giây chạm hết ăn (RPG Maker MV, 07/10/2026).
+  - Giờ mỗi cú chạm và mỗi lần kéo bằng một ngón gửi thêm một `mousemove` ở đúng chỗ đó, ngay trước khi engine nhận cú
+    chạm. Game không có plugin như vậy chơi như trước, vì những gì engine tự suy ra từ lần rê đó được trả lại như cũ:
+    - MZ: trạng thái "rê qua" (`isHovered`). Trong khung chọn, chạm một lần vẫn chỉ chọn, chạm lần nữa mới xác nhận.
+    - MV: chỗ chuột đứng của plugin trận đánh Yanfly. Plugin chọn kẻ địch nằm dưới chuột ở mọi khung hình, nên nếu để lại
+      thì phím mũi tên không đổi được mục tiêu.
+  - Sự kiện gửi thêm có dấu "từ ngón tay" như sự kiện trình duyệt tự gửi, và khi kéo thì ghi là đang giữ nút trái. Có plugin
+    thấy chuột thật rê là cất các nút dành cho màn hình cảm ứng.
+  - MZ: nút hình (`Sprite_Clickable`) nhận "chuột vào" ngay lúc được chạm. Game đánh bài chọn lá ở bước đó, nên trước đây
+    chạm lá nào cũng đánh lá đã chọn từ trước.
+  - MV: plugin nút hình gán cả sự kiện "bấm" và "rê qua" cho một hình chỉ chạy cái cuối cùng của khung hình. Cú chạm là
+    "bấm".
+  - Trang không phải RPG Maker không cần: trình duyệt tự gửi `mousemove`, `mousedown`, `mouseup`, `click` kèm cú chạm.
+  - Plugin MZ tự hỏi `TouchInput.isHovered()` vẫn không thấy ngón tay rê: nếu thấy thì một chạm vừa chọn vừa xác nhận.
 - **"Chạy bằng Windows" tự thử rồi game tắt:**
   - Đó là lượt thử của "Tự sửa lỗi" sau khi người chơi báo lỗi (hoặc sau "Game báo lỗi khi Chạy nhẹ"). Lượt thử
     chạy bằng Wine, game NW.js văng ở 22 giây (0x80000003), rồi app trả cấu hình cũ như thiết kế.
@@ -3895,11 +3995,19 @@ MV chạy bằng "Chạy nhẹ".
   - `tools/agvn/tests/html_compat_sim.js`: lớp giả `os`.
   - JS của phím chuột phải đã chạy với DOM giả: bấm theo chỗ chạm trên trang RPG Maker, ở giữa khi chạm ngoài game
     hoặc với trang khác.
+  - `tools/agvn/tests/html_pointer_sim.js` (`html-pointer.js` với cách nhận chạm của MV và MZ), và
+    `tools/agvn/tests/html_browser.js`: JS của mọi phím chuột trong trình duyệt thật.
+  - 29/12/2026, engine thật của sáu game trong Chrome, có và không có `html-pointer.js`: nút hình bấm được, đứng yên 90
+    giây rồi chạm vẫn ăn (plugin viết lại, vì game của báo cáo không có trên máy tính), chạm lá bài nào đánh lá đó;
+    khung chọn của MZ và trận đánh Yanfly như trước.
 - **Thử máy:**
   1. Game MV có QABS, bộ phím mặc định: có phím "Chuột phải". Giữ phím thì nhân vật bắn liên tục về phía chỗ vừa chạm;
      vừa giữ vừa đi bằng phím mũi tên được.
   2. Game của báo cáo: nhật ký trang không còn `os.cpus is not a function`.
   3. Hồi quy: game VN HTML (Tyrano), nút "Menu" vẫn mở menu.
+  4. Game RPG Maker MV đếm chuột đứng yên (bản chưa vá): đứng chờ 90 giây rồi chạm vẫn ăn.
+  5. Game đánh bài RPG Maker MZ: chạm lá nào đánh lá đó. Khung menu của game MV, MZ bất kỳ: chạm một lần chỉ chọn.
+  6. Thêm phím "Chuột trái" vào bộ phím: phím bấm đúng chỗ vừa chạm, không phải giữa màn hình.
 
 ## Lona RPG: nhật ký lỗi của game không ghi được trong mkxp-z (bản 0.1.84)
 
@@ -5220,7 +5328,7 @@ màn tiêu đề, vỏ máy lên 51°C, CPU 84°C.
     to bằng màn. Áp cho mọi game "Chạy nhẹ".
   - `tools/agvn/tests/html_frame_sim.js` chạy thử ở màn 60, 90, 120 và 144 Hz.
 - **Không đổi:** game vẫn chạy 60 khung như nó được làm ra; tốc độ game không đổi. Màn 60 Hz không khác gì.
-- **Chưa làm:** tuỳ chọn "Giới hạn 30 FPS" cho game HTML (báo cáo đề nghị). Đó là giảm khung, nên chỉ thêm khi anh muốn.
+- **Tuỳ chọn 30 khung:** có từ 29/12/2026 cho RPG Maker MV/MZ, mặc định tắt: "30 FPS, mát máy" (`hieu-nang-moi-may.md`).
 - **Thử máy (BLACKBOOK80, để yên ở màn tiêu đề 10 giây):**
   1. HUD hiện khoảng 60 FPS, không phải 120.
   2. `dumpsys display | grep mActiveRenderFrameRate`: 60 nếu HyperOS nghe theo. Nếu vẫn 120, số đo luồng vẫn phải giảm:
@@ -5879,13 +5987,14 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   persistent của game, nên một kênh về 0 hay bị tắt tiếng thì mọi lần mở sau đều im; nếu kênh "main" (tổng) bị chạm
   tới thì mất cả nhạc lẫn tiếng. Đây là giả thuyết hợp với triệu chứng nhất, **chưa xác nhận** vì chưa có game.
 - **Sửa:**
-  - `app/src/main/renpy/agvn_volume.py` (gắn vào `renpy.persistent` lúc Ren'Py nạp, qua `main.py`): mỗi lần mở ghi
+  - `app/src/main/renpy/agvn_volume.py` (gắn vào `renpy.persistent` lúc Ren'Py nạp, qua `main.py`; Ren'Py 7 qua
+    `agvn7.py`): mỗi lần mở ghi
     "AGVN: sound levels kept by the game: main=… music=… (muted: …)" vào `log.txt`, để lần sau nhật ký nói rõ.
   - Với `AGVN_RENPY_RESET_VOLUME=1`: mọi kênh về 1.0, bỏ mọi tắt tiếng; Ren'Py lưu lại như thường.
   - `AgvnRenpyVolume`: cách sửa "Đặt lại âm lượng của game" (`renpy-volume`), đứng đầu "Không có tiếng…", chỉ cho game
-    Ren'Py 8 đặt "Chạy nhẹ". Chạy một lần ở lần mở sau rồi tự tắt (`agvnRenpyVolumeReset` trên mục game → intent →
+    Ren'Py đặt "Chạy nhẹ". Chạy một lần ở lần mở sau rồi tự tắt (`agvnRenpyVolumeReset` trên mục game → intent →
     biến môi trường). Save, gallery và các dữ liệu persistent khác giữ nguyên.
-  - Game Ren'Py 6/7 trên runner Ren'Py 7.8.7 chưa có (runner Python 2.7 riêng).
+  - Game Ren'Py 6/7 trên runner Ren'Py 7.8.7 (Python 2.7 riêng): có từ 29/12/2026.
 - **Test:** `tools/agvn/tests/test_renpy_volume.py`; thử với Ren'Py 8.5.3 SDK trên PC: game có `main=0` và `sfx` tắt
   tiếng → lần mở có biến → mọi kênh 1.0, không tắt tiếng; lần mở sau vẫn giữ. `AgvnDoctorTest`, `AgvnWine11Test`.
 - **Thử máy:**

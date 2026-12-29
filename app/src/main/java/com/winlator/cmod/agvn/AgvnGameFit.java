@@ -112,14 +112,12 @@ final class AgvnGameFit {
     }
 
     /** Adds the line to the preview {@code shown}, a moment after it opened: the game's files are read for it. */
-    static void tell(MainActivity activity, AgvnGameImporter.Candidate game, AlertDialog shown, String message) {
+    static void tell(MainActivity activity, AgvnGameImporter.Candidate game, AlertDialog shown) {
         new Thread(() -> {
             try {
                 Fit fit = of(read(activity, game));
                 if (fit == Fit.UNKNOWN) return;
-                activity.runOnUiThread(() -> {
-                    if (shown.isShowing()) shown.setMessage(message + "\n\n" + activity.getString(fit.words));
-                });
+                activity.runOnUiThread(() -> AgvnImportDialog.add(shown, "\n\n" + activity.getString(fit.words)));
             } catch (RuntimeException e) {
                 Log.w("AGVN", "no guess how this game will run: " + game.gameDir, e);
             }
