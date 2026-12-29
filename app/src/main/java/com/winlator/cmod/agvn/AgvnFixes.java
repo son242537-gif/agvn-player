@@ -35,7 +35,7 @@ final class AgvnFixes {
             "driver-other", "wined3d", "godot-renderer", "godot-angle", "godot-undo", "render-gmem", "render-auto",
             "emulator-stable", "emulator-fast", "wincomponent", "wrapper-constants", "wrapper-clip", "wine-mono",
             "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
-            "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", "ue-wait",
+            "bcn-full", "bcn-cpu", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", "ue-wait",
             AgvnExe64.FIX, AgvnExeMain.FIX, AgvnDllProxy.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
             AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX, AgvnMemoryType.FIX_OPAQUE,

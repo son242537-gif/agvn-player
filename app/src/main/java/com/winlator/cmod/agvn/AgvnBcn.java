@@ -34,4 +34,19 @@ public final class AgvnBcn {
     static int texturePool(int poolMb, boolean unpacked) {
         return unpacked && poolMb > 0 ? Math.min(poolMb, Math.max(MIN_POOL_MB, poolMb / UNPACKED)) : poolMb;
     }
+
+    /**
+     * True when a game with the driver config {@code config} may hold less RAM on the GPU {@code gpu} with the textures
+     * unpacked by the wrapper itself, on the CPU ("software"), than by the compute layer (libbcn_layer.so): the layer
+     * makes 4 bytes a pixel of BC4 and BC5, the wrapper 1 and 2; the other formats are as big in both. No phone here
+     * has a Mali to measure it on, and the game loads slower, so it is the player's choice. {@code dxvk}: the version
+     * the game starts with. Both know only the copy command of DXVK 1.x (vkCmdCopyBufferToImage; 2.3.1 uses its
+     * successor).
+     */
+    static boolean cpuHelps(String config, String gpu, String dxvk) {
+        String mode = AgvnFixEdits.configValue(config, "bcnEmulation", ';');
+        return AgvnWrapperPasses.mali(gpu) && (mode.equals("auto") || mode.equals("full"))
+                && "compute".equals(AgvnFixEdits.configValue(config, "bcnEmulationType", ';'))
+                && dxvk != null && (dxvk.startsWith("1.") || AgvnDxvkPick.isSarek(dxvk));
+    }
 }

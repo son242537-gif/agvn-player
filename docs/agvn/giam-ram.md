@@ -214,9 +214,17 @@ khi đã tiết kiệm như vậy thì "Tự sửa lỗi" không đề nghị h�
   - Wrapper của GameNative đổi BCn sang ASTC thay vì giải nén ra RGBA8 (lớn gấp 4–8 lần). Cách này chỉ có ích với
     driver không hỗ trợ BCn, như driver Qualcomm và Mali. Turnip hỗ trợ BCn sẵn.
   - Trên Mali, bộ giải BCn bằng compute và bộ giải BCn của wrapper đang cùng bật (`ENABLE_BCN_COMPUTE` và
-    `WRAPPER_EMULATE_BCN=3`). Lớp compute giải BC4, BC5 ra RGBA8, tốn gấp đôi hoặc gấp bốn bộ giải của wrapper. Cần đo
-    trên máy Mali xem game nào nhiều BC4, BC5 (thường là normal map của game 3D) có bớt RAM khi chỉ dùng bộ giải của
-    wrapper ("Kiểu giả lập BCN: software") không, và tải chậm hơn bao nhiêu.
+    `WRAPPER_EMULATE_BCN=3`). Lớp compute giải BC4, BC5 ra RGBA8, tốn gấp đôi hoặc gấp bốn bộ giải của wrapper. Từ
+    29/12/2026, game Windows bị tắt vì hết RAM trên máy Mali có thêm nút "Đổi cách giải nén ảnh" trong "Tự sửa lỗi"
+    (`bcn-cpu`, `AgvnBcn.cpuHelps`): riêng game đó chỉ dùng bộ giải của wrapper ("Kiểu giả lập BCn: software"). Mặc định
+    vẫn là `compute`, vì chưa đo trên máy nào:
+    - Chỉ game có nhiều BC4, BC5 (thường là normal map của game 3D) mới bớt được RAM. Texture loại khác tốn bằng nhau.
+    - Lúc nạp cảnh, bộ giải của wrapper giữ thêm một vùng đệm bằng cỡ đã giải nén cho mỗi lần chép, tới khi GPU chép
+      xong. RAM lúc đó có thể cao hơn, và game nạp lâu hơn.
+    - Nút chỉ hiện khi game chạy DXVK 1.x. Cả hai bộ giải chỉ bắt lệnh `vkCmdCopyBufferToImage`, còn DXVK 2.3.1 chép
+      texture bằng `vkCmdCopyBufferToImage2`.
+    - Cần đo: cùng một game 3D, cùng một cảnh, với từng kiểu: RAM khi đã vào màn chơi, RAM cao nhất lúc nạp, thời gian
+      nạp. Bớt RAM rõ thì giữ nút; không bớt thì bỏ.
   - Cờ V8 `--optimize-for-size` cho game NW.js (RPG Maker MV/MZ, Tyrano).
   - Giảm số luồng dịch shader của DXVK.
 

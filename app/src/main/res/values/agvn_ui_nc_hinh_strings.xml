@@ -11,4 +11,5 @@
     <string name="agvn_nc_ram_limit_title">Máy giới hạn RAM của mỗi app</string>
     <string name="agvn_nc_ram_limit_message">Game cần khoảng %1$d MB RAM, nhưng máy này chỉ cho app dùng thêm khoảng %2$d MB, dù máy vẫn còn RAM trống. App không nâng được mức này, và đóng bớt app khác cũng không giúp được.\n\nNếu vẫn chơi, game có thể chậm hoặc bị tắt giữa chừng. Bạn hãy lưu game thường xuyên, hoặc hạ \"Đồ họa\" của game để game cần ít RAM hơn.</string>
     <string name="agvn_nc_memory_type">Đổi loại bộ nhớ đồ họa (kiểu %1$d)</string>
+    <string name="agvn_nc_bcn_cpu">Đổi cách giải nén ảnh (có thể bớt RAM, game nạp lâu hơn)</string>
 </resources>
