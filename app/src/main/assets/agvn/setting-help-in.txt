@@ -339,7 +339,7 @@ Chỉnh thế nào: Sebaiknya biarkan auto (default). Jika game error seperti di
 [Lưu game]
 Là gì: Mengaktifkan pencadangan save (progres main) khusus untuk game ini. Aplikasi mencari folder save di drive Windows virtual dan menyimpan salinannya ke folder AGVN-Player/Saves.
 Vì sao chỉnh: Sebaiknya aktifkan sebelum menghapus game, memasang ulang aplikasi, mengganti lingkungan, atau mencoba pengaturan aneh, agar progres tidak hilang.
-Chỉnh thế nào: Ketuk “Cadangkan sekarang” untuk menyimpan, “Pulihkan” untuk menyalin cadangan terbaru menimpa save sekarang. Game yang menyimpan save langsung di folder game (seperti banyak game RPG Maker) tidak dicadangkan oleh ini.
+Chỉnh thế nào: Ketuk “Cadangkan sekarang” untuk menyimpan. Ketuk “Pulihkan” untuk kembali ke cadangan terbaru: aplikasi bertanya dulu dan menyimpan save yang sekarang, jadi masih bisa ditukar lagi. Game yang menyimpan save langsung di folder game (seperti banyak game RPG Maker) tidak dicadangkan oleh ini.
 
 [Lọc texture]
 Là gì: Cara memperbesar gambar game agar pas di layar ponsel. Tidak mengubah kualitas gambar permukaan (texture) di dalam game. Perender EGL hanya punya Bilinear dan Titik terdekat.
@@ -354,7 +354,7 @@ Chỉnh thế nào: Game tanpa musik latar: pilih wt_210k_G.sf2 (sudah tersedia)
 [Môi trường chạy]
 Là gì: Lingkungan adalah komputer Windows virtual tersendiri, berisi versi Wine/Proton (bagian yang menjalankan game Windows), driver, dan pengaturan. Ini menunjukkan game sedang berjalan di lingkungan mana.
 Vì sao chỉnh: Ganti saat game tidak jalan atau sering error dengan versi Wine/Proton sekarang, atau saat Anda ingin pengaturan khusus untuk game ini tanpa memengaruhi game lain.
-Chỉnh thế nào: Memilih lingkungan lain akan menyalin game ke sana, salinan lama tetap ada. Save tidak ikut otomatis: cadangkan lalu pulihkan di salinan baru. Jika hanya ada satu lingkungan, ketuk + untuk membuat lagi.
+Chỉnh thế nào: Pilih lingkungan lain, lalu aplikasi memindahkan game ke sana beserta save dan pengaturannya. Jika aplikasi tidak tahu tempat game menyimpan save, Anda diberi tahu: kalau save tidak muncul, pindahkan game kembali. Jika hanya ada satu lingkungan, ketuk + untuk membuat lagi.
 
 [Mở chế độ Big Picture khi khởi động]
 Là gì: Big Picture adalah layar pilih game berukuran besar, digulir per sampul, cocok untuk TV atau kontroler. Jika aktif, setiap kali aplikasi dibuka akan langsung masuk ke layar itu.

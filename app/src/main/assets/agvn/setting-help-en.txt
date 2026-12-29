@@ -340,7 +340,7 @@ Chỉnh thế nào: Keep auto (default). If the game has the problems above, try
 [Lưu game]
 Là gì: Turns on save (game progress) backup for this game only. The app finds the save folder on the virtual Windows drive and stores a copy in the AGVN-Player/Saves folder.
 Vì sao chỉnh: Turn it on before deleting the game, reinstalling the app, changing environments or trying unusual settings, so you don't lose progress.
-Chỉnh thế nào: Tap “Back up now” to save a copy, or “Restore” to copy the newest backup over your current save. Games that keep saves inside the game folder (like many RPG Maker games) aren't backed up by this.
+Chỉnh thế nào: Tap “Back up now” to save a copy. Tap “Restore” to go back to the newest backup: the app asks first and keeps your current saves, so you can still switch back. Games that keep saves inside the game folder (like many RPG Maker games) aren't backed up by this.
 
 [Lọc texture]
 Là gì: How the game picture is scaled to fit your phone screen. It doesn't change texture quality inside the game. The EGL renderer only has Bilinear and Nearest neighbor.
@@ -355,7 +355,7 @@ Chỉnh thế nào: Game missing background music: pick wt_210k_G.sf2 (built in)
 [Môi trường chạy]
 Là gì: An environment is a separate virtual Windows PC with its own Wine/Proton version (what runs Windows games), drivers and settings. This shows which environment the game runs in.
 Vì sao chỉnh: Change it when the game won't run or keeps breaking with the current Wine/Proton version, or when you want separate settings for this game without affecting others.
-Chỉnh thế nào: Picking another environment copies the game there; the old copy stays. Saves don't move by themselves: back them up, then restore them in the new copy. If there's only one environment, tap + to create another.
+Chỉnh thế nào: Pick another environment and the app moves the game there with its saves and settings. If the app doesn't know where the game saves, it tells you: if your saves are missing, move the game back. If there's only one environment, tap + to create another.
 
 [Mở chế độ Big Picture khi khởi động]
 Là gì: Big Picture is a large game picker you browse by cover art, great for TVs or controllers. With this on, the app goes straight to it every time it opens.

@@ -339,7 +339,7 @@ Chỉnh thế nào: Bạn nên để auto (mặc định). Nếu game lỗi như
 [Lưu game]
 Là gì: Bật sao lưu bản lưu (tiến trình chơi) cho riêng game này. App tìm thư mục bản lưu trong ổ Windows ảo và cất bản sao vào thư mục AGVN-Player/Saves.
 Vì sao chỉnh: Nên bật trước khi xóa game, cài lại app, đổi môi trường chạy hoặc thử cài đặt lạ, để không mất tiến trình chơi.
-Chỉnh thế nào: Bấm “Sao lưu ngay” để lưu, “Khôi phục” để chép bản mới nhất đè lên bản lưu hiện tại. Game cất bản lưu ngay trong thư mục game (như nhiều game RPG Maker) thì mục này không sao lưu.
+Chỉnh thế nào: Bấm “Sao lưu ngay” để lưu. Bấm “Khôi phục” để quay về bản sao lưu mới nhất: app hỏi trước và giữ lại save đang có, nên bạn vẫn đổi lại được. Game cất bản lưu ngay trong thư mục game (như nhiều game RPG Maker) thì mục này không sao lưu.
 
 [Lọc texture]
 Là gì: Cách phóng hình game cho vừa màn hình điện thoại. Không đổi chất lượng ảnh bề mặt (texture) trong game. Bộ dựng hình EGL chỉ có Bilinear và Điểm gần nhất.
@@ -354,7 +354,7 @@ Chỉnh thế nào: Game thiếu nhạc nền: chọn wt_210k_G.sf2 (có sẵn).
 [Môi trường chạy]
 Là gì: Môi trường chạy là một máy Windows ảo riêng, gồm bản Wine/Proton (phần giúp chạy game Windows), driver và cài đặt. Mục này cho biết game đang chạy trong môi trường nào.
 Vì sao chỉnh: Đổi khi game không chạy hoặc hay lỗi với bản Wine/Proton hiện tại, hoặc khi bạn muốn cài đặt riêng cho game này mà không ảnh hưởng game khác.
-Chỉnh thế nào: Chọn môi trường khác sẽ chép game sang đó, bản cũ vẫn còn. Bản lưu không tự đi theo: hãy sao lưu rồi khôi phục ở bản mới. Chỉ có một môi trường thì bấm + để tạo thêm.
+Chỉnh thế nào: Chọn môi trường khác thì app chuyển game sang đó, mang theo save và cài đặt. App chưa rõ game lưu save ở đâu thì sẽ báo: mở game mà không thấy save thì chuyển game về chỗ cũ. Chỉ có một môi trường thì bấm + để tạo thêm.
 
 [Mở chế độ Big Picture khi khởi động]
 Là gì: Big Picture là màn hình chọn game cỡ lớn, lướt theo ảnh bìa, hợp với TV hoặc tay cầm. Bật mục này thì mỗi lần mở app sẽ vào thẳng màn hình đó.

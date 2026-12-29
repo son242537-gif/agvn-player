@@ -339,7 +339,7 @@ Chỉnh thế nào: Hayaan sa auto (default). Kung may error na gaya ng nasa ita
 [Lưu game]
 Là gì: Ino-on ang pag-back up ng saves (progress sa laro) para sa game na ito lang. Hinahanap ng app ang save folder sa virtual na Windows drive at itinatago ang kopya sa folder na AGVN-Player/Saves.
 Vì sao chỉnh: Magandang i-on bago burahin ang game, i-install ulit ang app, palitan ang environment o sumubok ng kakaibang setting, para hindi mawala ang progress.
-Chỉnh thế nào: Pindutin ang “I-back up ngayon” para mag-back up, “Ibalik” para ibalik ang pinakabagong backup sa ibabaw ng kasalukuyang save. Kung sa mismong folder ng game nagse-save ang game (gaya ng maraming RPG Maker game), hindi ito naba-back up dito.
+Chỉnh thế nào: Pindutin ang “I-back up ngayon” para mag-back up, “Ibalik” para bumalik sa pinakabagong backup: magtatanong muna ang app at itatabi ang kasalukuyang save, kaya maibabalik mo pa rin ito. Kung sa mismong folder ng game nagse-save ang game (gaya ng maraming RPG Maker game), hindi ito naba-back up dito.
 
 [Lọc texture]
 Là gì: Paano pinapalaki ang larawan ng game para magkasya sa screen ng phone. Hindi nito binabago ang kalidad ng texture sa game. Bilinear at Pinakamalapit na punto lang ang nasa EGL na Renderer ng display.
@@ -354,7 +354,7 @@ Chỉnh thế nào: Walang background music ang game: piliin ang wt_210k_G.sf2 (
 [Môi trường chạy]
 Là gì: Ang Environment ay sariling virtual na Windows, may Wine/Proton (tumutulong magpatakbo ng Windows game), driver at settings. Ipinapakita rito kung saang environment tumatakbo ang game.
 Vì sao chỉnh: Palitan kapag hindi tumatakbo o madalas mag-error ang game sa kasalukuyang Wine/Proton, o gusto mo ng hiwalay na settings para sa game na ito nang hindi naaapektuhan ang ibang game.
-Chỉnh thế nào: Kapag pumili ng ibang environment, kokopyahin doon ang game at maiiwan ang luma. Hindi kusang sumasama ang saves: i-back up, saka ibalik sa bago. Kung iisa lang ang environment, pindutin ang + para gumawa ng bago.
+Chỉnh thế nào: Pumili ng ibang environment at ililipat doon ng app ang game kasama ang saves at settings nito. Kung hindi alam ng app kung saan nagse-save ang game, sasabihin nito: kapag wala ang save mo, ibalik ang game. Kung iisa lang ang environment, pindutin ang + para gumawa ng bago.
 
 [Mở chế độ Big Picture khi khởi động]
 Là gì: Ang Big Picture ay malaking screen para pumili ng game, ini-scroll ayon sa cover, bagay sa TV o controller. Kapag naka-on, diretso ka roon tuwing bubuksan ang app.
