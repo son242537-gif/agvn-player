@@ -58,4 +58,11 @@
     <string name="agvn_nc_nen_patch_undoing">กำลังย้อนกลับ %1$s · %2$d%%</string>
     <string name="agvn_nc_nen_patch_undone">ย้อนกลับ %1$s แล้ว ไฟล์ของเกมเหมือนก่อนคัดลอก</string>
     <string name="agvn_nc_nen_patch_undo_failed">ย้อนกลับ %1$s ได้ไม่หมด (ข้อผิดพลาด: %2$s) กด \"คัดลอกไฟล์แปลหรือแพตช์\" แล้วย้อนกลับอีกครั้ง</string>
+    <string name="agvn_nc_nen_left_spent">ครั้งก่อนการแตกไฟล์ \"%1$s\" หยุดกลางคัน แอปเก็บส่วนที่แตกเสร็จแล้วไว้ (%2$s) เพราะไฟล์บีบอัดของส่วนนั้นถูกลบไปแล้ว\n\nจะแตกไฟล์ส่วนที่เหลือต่อไหม ถ้าลบ จะต้องดาวน์โหลดใหม่ทั้งหมด</string>
+    <string name="agvn_nc_nen_left_go_on">แตกไฟล์ต่อ</string>
+    <string name="agvn_nc_nen_kept">แอปเก็บส่วนที่แตกเสร็จแล้วไว้ เพราะไฟล์บีบอัดของส่วนนั้นถูกลบไปแล้ว หากต้องการทำต่อ ให้เลือกไฟล์ที่เหลือของชุดนี้อีกครั้งใน \"เพิ่มจากไฟล์บีบอัด\"</string>
+    <string name="agvn_nc_nen_stopped_title">หยุดแตกไฟล์แล้ว</string>
+    <string name="agvn_nc_nen_deleting_title">พื้นที่ไม่พอสำหรับทั้งชุด</string>
+    <string name="agvn_nc_nen_deleting_ask">ยังขาดอีกประมาณ %1$s หากจะเก็บไฟล์บีบอัดไว้พร้อมกับแตกไฟล์เกม\n\nแอปสามารถลบไฟล์บีบอัดแต่ละไฟล์ทันทีที่แตกเสร็จ เพื่อให้มีที่ว่าง ไฟล์ที่ลบแล้วกู้คืนไม่ได้ ถ้าไฟล์ถัดไปเสีย ให้ดาวน์โหลดเฉพาะไฟล์นั้นใหม่\n\nตกลงไหม</string>
+    <string name="agvn_nc_nen_deleting_yes">แตกไฟล์แล้วลบ</string>
 </resources>

@@ -58,4 +58,11 @@
     <string name="agvn_nc_nen_patch_undoing">Mengembalikan %1$s · %2$d%%</string>
     <string name="agvn_nc_nen_patch_undone">%1$s sudah dibatalkan. File game kembali seperti sebelumnya.</string>
     <string name="agvn_nc_nen_patch_undo_failed">%1$s belum bisa dibatalkan semua (error: %2$s). Ketuk lagi \"Salin terjemahan atau patch\" lalu batalkan sekali lagi.</string>
+    <string name="agvn_nc_nen_left_spent">Terakhir kali, ekstraksi \"%1$s\" berhenti di tengah jalan. Aplikasi menyimpan bagian yang sudah selesai (%2$s), karena arsip bagian itu sudah dihapus.\n\nLanjutkan sisanya? Kalau dihapus, kamu harus mengunduh semuanya lagi.</string>
+    <string name="agvn_nc_nen_left_go_on">Lanjutkan ekstraksi</string>
+    <string name="agvn_nc_nen_kept">Aplikasi menyimpan bagian yang sudah selesai, karena arsip bagian itu sudah dihapus. Untuk melanjutkan, pilih lagi salah satu file yang tersisa dari set ini di \"Tambah dari file arsip\".</string>
+    <string name="agvn_nc_nen_stopped_title">Ekstraksi dihentikan</string>
+    <string name="agvn_nc_nen_deleting_title">Ruang tidak cukup untuk semua arsip</string>
+    <string name="agvn_nc_nen_deleting_ask">Masih kurang sekitar %1$s untuk menyimpan arsip sekaligus mengekstrak game.\n\nAplikasi bisa langsung menghapus tiap arsip setelah selesai diekstrak supaya ada ruang. File yang dihapus tidak bisa dikembalikan. Kalau ada file berikutnya yang rusak, cukup unduh lagi file itu.\n\nKamu setuju?</string>
+    <string name="agvn_nc_nen_deleting_yes">Ekstrak dan hapus</string>
 </resources>

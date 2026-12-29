@@ -22,6 +22,9 @@ lại AGVN Player, app thấy tệp nén mới trong thư mục Download và m�
 - Đang giải nén mà app bị tắt (vuốt tắt, hết pin): lần mở app sau hiện hộp "Có phần giải nén dở" kèm dung lượng, có nút
   "Giải nén lại" (khi tệp nén còn trong máy) và "Xóa". Đóng hộp thì app không hỏi lại về phần đó. Đang dán trong Quản lý
   tệp, hay đang chép bản vá, mà app bị tắt cũng vậy: hộp "Có phần chép dở", chỉ có "Xóa".
+- Bộ nhiều tệp nén riêng (`Game.part1.zip`, part2...) mà máy không đủ chỗ cho cả tệp nén lẫn game: khi xóa dần thì vừa, app
+  hỏi đúng một câu "Không đủ chỗ cho cả bộ". Chỉ khi người chơi đồng ý, app mới giải xong tệp nào xóa tệp đó, trừ tệp cuối.
+  Dừng giữa chừng thì phần đã giải được giữ lại, và hộp "Có phần giải nén dở" có nút "Giải nén tiếp".
 
 ## Luật của phần này
 
@@ -41,7 +44,9 @@ Mã: `AgvnNewArchives` (chọn tệp nào để mời, xếp thứ tự, Java th
 - Không mời khi chưa cài đặt xong lần đầu, hoặc khi app chưa có quyền truy cập tệp.
 - Phần giải nén dở là thư mục ẩn `.<tên>.agvn-dang-giai-nen` trong Bộ nhớ trong/AGVN. App tìm một lần mỗi khi mở, ngoài
   luồng giao diện, và chỉ xóa đúng thư mục kiểu đó khi người chơi bấm (`AgvnUnpackLeftover`, `AgvnUnpackStopped`; test:
-  `AgvnUnpackLeftoverTest`). Phần chép dở nằm ở nơi đang dán (`.agvn-dang-dan`) hoặc trong thư mục game
+  `AgvnUnpackLeftoverTest`). Khi tệp nén bị xóa dần, thư mục đó có sổ `.agvn-da-xong` (`AgvnUnpackSpent`): tệp nén chỉ bị xóa
+  sau khi phần của nó đã kiểm, đã ghi hẳn xuống bộ nhớ và đã vào sổ; app không tự xóa thư mục còn sổ như vậy (test:
+  `AgvnUnpackSpentTest`, có mất điện ở từng bước). Phần chép dở nằm ở nơi đang dán (`.agvn-dang-dan`) hoặc trong thư mục game
   (`.agvn-ban-va/moi`): app ghi lại chỗ khi bắt đầu, và chỉ xem những chỗ đã ghi.
 
 ## Thử máy

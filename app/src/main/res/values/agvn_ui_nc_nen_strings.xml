@@ -70,4 +70,11 @@
     <string name="agvn_nc_nen_patch_undoing">Đang hoàn tác %1$s · %2$d%%</string>
     <string name="agvn_nc_nen_patch_undone">Đã hoàn tác %1$s. Các tệp của game đã như trước khi chép.</string>
     <string name="agvn_nc_nen_patch_undo_failed">Chưa hoàn tác được hết %1$s (lỗi: %2$s). Hãy bấm lại \"Chép bản dịch, bản vá\" rồi hoàn tác lần nữa.</string>
+    <string name="agvn_nc_nen_left_spent">Lần trước giải nén \"%1$s\" bị dừng giữa chừng. App đã giữ lại phần giải nén xong (%2$s), vì tệp nén của phần đó đã xóa.\n\nGiải nén tiếp phần còn lại nhé? Nếu xóa thì phải tải lại từ đầu.</string>
+    <string name="agvn_nc_nen_left_go_on">Giải nén tiếp</string>
+    <string name="agvn_nc_nen_kept">App đã giữ lại phần giải nén xong, vì tệp nén của phần đó đã xóa. Để làm tiếp, hãy chọn lại một tệp còn lại của bộ này trong \"Thêm từ tệp nén\".</string>
+    <string name="agvn_nc_nen_stopped_title">Đã dừng giải nén</string>
+    <string name="agvn_nc_nen_deleting_title">Không đủ chỗ cho cả bộ</string>
+    <string name="agvn_nc_nen_deleting_ask">Còn thiếu khoảng %1$s để vừa giữ các tệp nén vừa giải nén game.\n\nApp có thể giải nén xong tệp nào thì xóa luôn tệp đó để lấy chỗ. Các tệp đã xóa không lấy lại được: nếu một tệp sau bị hỏng, bạn chỉ cần tải lại tệp hỏng đó.\n\nBạn có đồng ý không?</string>
+    <string name="agvn_nc_nen_deleting_yes">Giải nén và xóa dần</string>
 </resources>

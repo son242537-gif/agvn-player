@@ -21,6 +21,8 @@ final class AgvnUnpackLeftover {
     final long began;
     /** Of a copy, not of an unpacked game. */
     final boolean copy;
+    /** Some of it is nowhere else: the set's archives were being deleted one by one. Null for any other. */
+    final AgvnUnpackSpent spent;
     private final String name;
 
     private AgvnUnpackLeftover(File dir, long began, String name, boolean copy) {
@@ -28,6 +30,7 @@ final class AgvnUnpackLeftover {
         this.began = began;
         this.name = name;
         this.copy = copy;
+        this.spent = copy ? null : AgvnUnpackSpent.of(dir);
     }
 
     /** Those of the games folder, the latest first. Slow: off the main thread. */
@@ -116,6 +119,7 @@ final class AgvnUnpackLeftover {
 
     /** The archive this is a part of; null when {@code note} tells of an unpacking after this one, or the archive is gone. */
     File archive(String note) {
+        if (spent != null) return spent.archive();
         int bar = note != null ? note.indexOf('|') : -1;
         if (bar < 0) return null;
         try {

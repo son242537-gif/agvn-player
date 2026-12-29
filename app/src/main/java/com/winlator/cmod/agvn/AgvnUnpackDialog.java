@@ -57,6 +57,10 @@ public final class AgvnUnpackDialog {
     private final Done done;
     /** How many passwords the player typed that did not open the archive. */
     private int wrong;
+    /** The player agreed: each archive of the set goes once it is unpacked. */
+    private boolean deletes;
+    /** What is read: of a set the last archive, as the others may be deleted by a run that then asks for a password. */
+    private volatile File source;
 
     private AgvnUnpackDialog(MainActivity a, File archive, File place, Done done) {
         this.a = a;
@@ -138,6 +142,11 @@ public final class AgvnUnpackDialog {
             public boolean cancelled() {
                 return cancel.get();
             }
+
+            @Override
+            public boolean deletesArchives() {
+                return deletes;
+            }
         };
         // said in the note, which stays: the first line tells the percent, of a try with a wrong password too
         IntConsumer trying = text -> note.setText(a.getString(text) + "\n" + a.getString(R.string.agvn_unpack_keep_open));
@@ -157,7 +166,8 @@ public final class AgvnUnpackDialog {
             }
         };
         WORK.execute(() -> {
-            AgvnUnpackKeys keys = new AgvnUnpackKeys(key -> AgvnUnpack.extract(archive, key, place != null ? place : AgvnGameImporter.getGamesRoot(), sevenZip, listener),
+            if (source == null) source = AgvnArchiveSeries.last(archive);
+            AgvnUnpackKeys keys = new AgvnUnpackKeys(key -> AgvnUnpack.extract(source, key, place != null ? place : AgvnGameImporter.getGamesRoot(), sevenZip, listener),
                     AgvnPasswords.of(app));
             AgvnUnpack.Result result = null;
             AgvnUnpackException error = null;
@@ -179,13 +189,14 @@ public final class AgvnUnpackDialog {
                 AgvnUnpackService.end(app, cancel, watching ? null : AgvnUnpackPassword.notice(a, archive.getName(), failure));
                 if (gone) return; // the folder is in AGVN: "Thêm game" finds it
                 dialog.dismiss();
-                if (unpacked == null) failed(guessed ? null : password, failure);
+                if (unpacked == null) failed(password, guessed, failure);
                 else done.onUnpacked(unpacked, keys.opened);
             });
         });
     }
 
-    private void failed(String password, AgvnUnpackException e) {
+    private void failed(String given, boolean guessed, AgvnUnpackException e) {
+        String password = guessed ? null : given;
         android.util.Log.w("AGVN", "unpack " + archive.getName() + ": " + e.getMessage(), e.getCause());
         switch (e.reason) {
             case NEED_PASSWORD:
@@ -195,9 +206,24 @@ public final class AgvnUnpackDialog {
                 AgvnUnpackPassword.ask(a, archive.getName(), typed ? password : null, wrong, again -> run(again, false));
                 break;
             case CANCELLED:
+                if (e.kept) {
+                    new AlertDialog.Builder(a)
+                            .setTitle(R.string.agvn_nc_nen_stopped_title)
+                            .setMessage(R.string.agvn_nc_nen_kept)
+                            .setPositiveButton(R.string.agvn_close, null)
+                            .show();
+                    break;
+                }
                 Toast.makeText(a, R.string.agvn_unpack_cancelled, Toast.LENGTH_SHORT).show();
                 break;
             default:
+                if (e.fitsDeleting && place == null) {
+                    AgvnUnpackRoom.askDeleting(a, e, () -> {
+                        deletes = true;
+                        run(given, guessed);
+                    });
+                    break;
+                }
                 new AlertDialog.Builder(a)
                         .setTitle(R.string.agvn_unpack_failed_title)
                         .setMessage(AgvnUnpackPassword.message(a, e))

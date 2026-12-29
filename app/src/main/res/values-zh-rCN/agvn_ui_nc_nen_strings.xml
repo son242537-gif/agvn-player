@@ -58,4 +58,11 @@
     <string name="agvn_nc_nen_patch_undoing">正在撤销 %1$s · %2$d%%</string>
     <string name="agvn_nc_nen_patch_undone">已撤销 %1$s。游戏文件已恢复原样。</string>
     <string name="agvn_nc_nen_patch_undo_failed">%1$s 未能全部撤销（错误：%2$s）。请再次点“复制翻译或补丁”并重新撤销。</string>
+    <string name="agvn_nc_nen_left_spent">上次解压“%1$s”时中途停止了。应用保留了已解压好的部分（%2$s），因为这部分的压缩包已经删除。\n\n要继续解压剩下的吗？如果删除，就要全部重新下载。</string>
+    <string name="agvn_nc_nen_left_go_on">继续解压</string>
+    <string name="agvn_nc_nen_kept">应用保留了已解压好的部分，因为这部分的压缩包已经删除。要继续，请在“从压缩包添加”中重新选择这一套里剩下的任意一个文件。</string>
+    <string name="agvn_nc_nen_stopped_title">已停止解压</string>
+    <string name="agvn_nc_nen_deleting_title">空间不够放下整套文件</string>
+    <string name="agvn_nc_nen_deleting_ask">要同时保留压缩包并解压游戏，还差约 %1$s。\n\n应用可以每解压完一个压缩包就立即删除它，以腾出空间。删除的文件无法恢复。如果后面的某个文件损坏，只需重新下载那一个。\n\n是否同意？</string>
+    <string name="agvn_nc_nen_deleting_yes">边解压边删除</string>
 </resources>

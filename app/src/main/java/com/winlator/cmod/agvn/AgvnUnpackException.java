@@ -25,6 +25,12 @@ public final class AgvnUnpackException extends Exception {
     public final Reason reason;
     public final String detail;
     public final long bytes;
+    /** NO_SPACE before anything was unpacked: the bytes of all files, and of the biggest one. 0: not known. */
+    long total, largest;
+    /** NO_SPACE: it fits when each archive of the set is deleted once it is unpacked ({@link AgvnUnpackSpent}). */
+    boolean fitsDeleting;
+    /** What is unpacked was kept, its archives are deleted: the next unpacking goes on from there. */
+    boolean kept;
 
     public AgvnUnpackException(Reason reason, String detail, long bytes, Throwable cause) {
         super(reason + (detail != null ? ": " + detail : ""), cause);

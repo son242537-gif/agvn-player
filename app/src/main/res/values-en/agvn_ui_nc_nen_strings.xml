@@ -58,4 +58,11 @@
     <string name="agvn_nc_nen_patch_undoing">Undoing %1$s · %2$d%%</string>
     <string name="agvn_nc_nen_patch_undone">%1$s was undone. The game\'s files are as they were before.</string>
     <string name="agvn_nc_nen_patch_undo_failed">Not all of %1$s could be undone (error: %2$s). Tap \"Copy in a translation or patch\" again and undo it once more.</string>
+    <string name="agvn_nc_nen_left_spent">Extracting \"%1$s\" was stopped midway last time. The app kept the part that was finished (%2$s), because its archives are already deleted.\n\nExtract the rest now? If you delete it, you will have to download everything again.</string>
+    <string name="agvn_nc_nen_left_go_on">Extract the rest</string>
+    <string name="agvn_nc_nen_kept">The app kept the part that was finished, because its archives are already deleted. To go on, pick one of the remaining files of this set again in \"Add from an archive\".</string>
+    <string name="agvn_nc_nen_stopped_title">Extraction stopped</string>
+    <string name="agvn_nc_nen_deleting_title">Not enough space for the whole set</string>
+    <string name="agvn_nc_nen_deleting_ask">About %1$s more is needed to keep the archives and extract the game at the same time.\n\nThe app can delete each archive as soon as it is extracted to make room. Deleted files cannot be recovered. If a later file is damaged, you only need to download that one again.\n\nDo you agree?</string>
+    <string name="agvn_nc_nen_deleting_yes">Extract and delete</string>
 </resources>

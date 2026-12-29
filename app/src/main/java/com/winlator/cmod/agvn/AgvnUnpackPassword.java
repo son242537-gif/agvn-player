@@ -119,6 +119,10 @@ final class AgvnUnpackPassword {
 
     /** Why the archive could not be unpacked and what to do, in the player's words. */
     static String message(Context ctx, AgvnUnpackException e) {
+        return why(ctx, e) + (e.kept ? "\n\n" + ctx.getString(R.string.agvn_nc_nen_kept) : "");
+    }
+
+    private static String why(Context ctx, AgvnUnpackException e) {
         switch (e.reason) {
             case MISSING_PART:
                 return (e.detail != null ? ctx.getString(R.string.agvn_unpack_err_missing_part, e.detail)
