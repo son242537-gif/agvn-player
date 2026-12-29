@@ -34,4 +34,26 @@
     <string name="agvn_nc_nen_deleted">%1$s was deleted.</string>
     <string name="agvn_nc_nen_not_deleted">Not all of %1$s could be deleted. Try deleting it again.</string>
     <string name="agvn_nc_nen_rename_taken">\"%1$s\" is already here. Choose another name.</string>
+    <string name="agvn_nc_nen_patch_action">Copy in a translation or patch</string>
+    <string name="agvn_nc_nen_patch_no_folder">The folder of %1$s was not found on this phone.</string>
+    <string name="agvn_nc_nen_patch_have">%1$d copied into this game. The latest: %2$s.</string>
+    <string name="agvn_nc_nen_patch_more">Copy another</string>
+    <string name="agvn_nc_nen_patch_undo">Undo the latest</string>
+    <string name="agvn_nc_nen_patch_pick_title">Pick the archive of the translation or patch</string>
+    <string name="agvn_nc_nen_patch_pick_hint">Open the folder that holds the downloaded archive (usually Download), then tap the file. The app first shows which files will be replaced, and only then copies.</string>
+    <string name="agvn_nc_nen_patch_ask">Copy into %1$s?</string>
+    <string name="agvn_nc_nen_patch_where">Goes to: %1$s</string>
+    <string name="agvn_nc_nen_patch_replaced">Replaces %1$d files of the game:</string>
+    <string name="agvn_nc_nen_patch_none_same">The game has no file with the same name as any of these. Check that this translation or patch is really for this game.</string>
+    <string name="agvn_nc_nen_patch_added">Adds %1$d new files:</string>
+    <string name="agvn_nc_nen_patch_keeps">The app keeps the old files. To get the game back as it was, tap \"Copy in a translation or patch\" again, then \"Undo the latest\".</string>
+    <string name="agvn_nc_nen_patch_copy">Copy into the game</string>
+    <string name="agvn_nc_nen_patch_done">%1$s was copied into %2$s.</string>
+    <string name="agvn_nc_nen_patch_failed">%1$s could not be copied (error: %2$s). The game\'s files are as they were.</string>
+    <string name="agvn_nc_nen_patch_undo_ask">Undo %1$s?</string>
+    <string name="agvn_nc_nen_patch_undo_message">The files it replaced go back to what they were before it was copied. The files it added are deleted. If it came with save files, the saves go back to that time too.</string>
+    <string name="agvn_nc_nen_patch_undo_yes">Undo</string>
+    <string name="agvn_nc_nen_patch_undoing">Undoing %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_patch_undone">%1$s was undone. The game\'s files are as they were before.</string>
+    <string name="agvn_nc_nen_patch_undo_failed">Not all of %1$s could be undone (error: %2$s). Tap \"Copy in a translation or patch\" again and undo it once more.</string>
 </resources>

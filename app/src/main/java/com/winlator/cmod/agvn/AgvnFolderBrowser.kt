@@ -62,10 +62,10 @@ import java.io.File
  * index.html, Game.ini or an RPG Maker archive adds the game of that folder, also a phone copy without an .exe.
  * With [archives] it is the picker of "Thêm từ tệp nén": it opens at [start] and lists downloaded archives instead, one
  * row per split archive ([AgvnNewArchives.archives]), the newest first and above the folders, with size and date; there
- * is nothing to scan.
+ * is nothing to scan. [patch]: the archive is one for a game of the library ([AgvnPatchGame]).
  */
 @Composable
-fun AgvnFolderBrowser(onBack: () -> Unit, onScan: (File) -> Unit, onPickFile: (File) -> Unit, archives: Boolean = false, start: File? = null) {
+fun AgvnFolderBrowser(onBack: () -> Unit, onScan: (File) -> Unit, onPickFile: (File) -> Unit, archives: Boolean = false, start: File? = null, patch: Boolean = false) {
     var path by rememberSaveable { mutableStateOf(start?.takeIf { it.isDirectory }?.absolutePath) }
     val current = path?.let { File(it) }
     val context = LocalContext.current
@@ -102,10 +102,10 @@ fun AgvnFolderBrowser(onBack: () -> Unit, onScan: (File) -> Unit, onPickFile: (F
         Column(Modifier.widthIn(max = 720.dp).fillMaxSize().padding(horizontal = 12.dp)) {
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.agvn_add_back)) }
-                Text(stringResource(if (archives) R.string.agvn_unpack_pick_title else R.string.agvn_folder_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(stringResource(if (patch) R.string.agvn_nc_nen_patch_pick_title else if (archives) R.string.agvn_unpack_pick_title else R.string.agvn_folder_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             }
             Text(
-                stringResource(if (archives) R.string.agvn_unpack_pick_hint else R.string.agvn_folder_hint),
+                stringResource(if (patch) R.string.agvn_nc_nen_patch_pick_hint else if (archives) R.string.agvn_unpack_pick_hint else R.string.agvn_folder_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 6.dp)

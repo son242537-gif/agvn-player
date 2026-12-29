@@ -34,4 +34,26 @@
     <string name="agvn_nc_nen_deleted">%1$s 已删除。</string>
     <string name="agvn_nc_nen_not_deleted">%1$s 未能全部删除，请再删一次。</string>
     <string name="agvn_nc_nen_rename_taken">这里已有“%1$s”，请换一个名称。</string>
+    <string name="agvn_nc_nen_patch_action">复制翻译或补丁</string>
+    <string name="agvn_nc_nen_patch_no_folder">在手机上找不到 %1$s 的文件夹。</string>
+    <string name="agvn_nc_nen_patch_have">已向此游戏复制 %1$d 个。最近一个：%2$s。</string>
+    <string name="agvn_nc_nen_patch_more">复制另一个</string>
+    <string name="agvn_nc_nen_patch_undo">撤销最近一个</string>
+    <string name="agvn_nc_nen_patch_pick_title">选择翻译或补丁的压缩包</string>
+    <string name="agvn_nc_nen_patch_pick_hint">打开下载的压缩包所在的文件夹（通常是 Download），然后点该文件。应用会先显示将被替换的文件，再进行复制。</string>
+    <string name="agvn_nc_nen_patch_ask">复制到 %1$s？</string>
+    <string name="agvn_nc_nen_patch_where">复制到：%1$s</string>
+    <string name="agvn_nc_nen_patch_replaced">替换游戏的 %1$d 个文件：</string>
+    <string name="agvn_nc_nen_patch_none_same">游戏中没有与它同名的文件。请确认这个翻译或补丁确实属于此游戏。</string>
+    <string name="agvn_nc_nen_patch_added">新增 %1$d 个文件：</string>
+    <string name="agvn_nc_nen_patch_keeps">应用会保留旧文件。想让游戏恢复原样，请再次点“复制翻译或补丁”，然后选“撤销最近一个”。</string>
+    <string name="agvn_nc_nen_patch_copy">复制到游戏</string>
+    <string name="agvn_nc_nen_patch_done">%1$s 已复制到 %2$s。</string>
+    <string name="agvn_nc_nen_patch_failed">未能复制 %1$s（错误：%2$s）。游戏文件保持原样。</string>
+    <string name="agvn_nc_nen_patch_undo_ask">撤销 %1$s？</string>
+    <string name="agvn_nc_nen_patch_undo_message">被它替换的文件会恢复到复制之前的样子，它新增的文件会被删除。如果其中带有存档，存档也会回到当时的状态。</string>
+    <string name="agvn_nc_nen_patch_undo_yes">撤销</string>
+    <string name="agvn_nc_nen_patch_undoing">正在撤销 %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_patch_undone">已撤销 %1$s。游戏文件已恢复原样。</string>
+    <string name="agvn_nc_nen_patch_undo_failed">%1$s 未能全部撤销（错误：%2$s）。请再次点“复制翻译或补丁”并重新撤销。</string>
 </resources>

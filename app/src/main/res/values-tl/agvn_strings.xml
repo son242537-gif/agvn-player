@@ -531,7 +531,7 @@
     <string name="agvn_unpack_done">Na-extract sa %1$s</string>
     <string name="agvn_unpack_done_many">Na-extract sa %1$s. I-tap ang game sa listahan para idagdag.</string>
     <string name="agvn_unpack_no_game_title">Walang nakitang game sa archive</string>
-    <string name="agvn_unpack_no_game">Na-extract sa %1$s, pero walang nakitang game ang app doon. Kung patch o add-on ito, kopyahin ito sa folder ng game.</string>
+    <string name="agvn_unpack_no_game">Na-extract sa %1$s, pero walang nakitang game ang app doon. Kung salin o patch ito, buksan ang page ng game sa library, pindutin ang \"Advanced\", saka ang \"Kopyahin ang salin o patch\".</string>
     <string name="agvn_unpack_offer">Wala pang na-extract na game sa folder na ito, pero may mga archive: %1$s.\n\nI-extract sa Internal storage/AGVN at idagdag ang game?</string>
     <string name="agvn_new_archive_title">Bagong archive sa Download</string>
     <string name="agvn_new_archive_message">Kararating lang ng %1$s (%2$s) sa folder na Download.\n\nI-extract sa Internal storage/AGVN at idagdag ang game?\n\nKapag nilaktawan, makikita mo pa rin ito sa \"Magdagdag ng game\".</string>

@@ -34,4 +34,26 @@
     <string name="agvn_nc_nen_deleted">ลบ %1$s แล้ว</string>
     <string name="agvn_nc_nen_not_deleted">ยังลบ %1$s ได้ไม่หมด ลองลบอีกครั้ง</string>
     <string name="agvn_nc_nen_rename_taken">มี \"%1$s\" อยู่ที่นี่แล้ว โปรดตั้งชื่ออื่น</string>
+    <string name="agvn_nc_nen_patch_action">คัดลอกไฟล์แปลหรือแพตช์</string>
+    <string name="agvn_nc_nen_patch_no_folder">ไม่พบโฟลเดอร์ของ %1$s ในเครื่องนี้</string>
+    <string name="agvn_nc_nen_patch_have">คัดลอกเข้าเกมนี้แล้ว %1$d ชุด ชุดล่าสุด: %2$s</string>
+    <string name="agvn_nc_nen_patch_more">คัดลอกชุดอื่น</string>
+    <string name="agvn_nc_nen_patch_undo">ย้อนกลับชุดล่าสุด</string>
+    <string name="agvn_nc_nen_patch_pick_title">เลือกไฟล์บีบอัดของไฟล์แปลหรือแพตช์</string>
+    <string name="agvn_nc_nen_patch_pick_hint">เปิดไปยังโฟลเดอร์ที่มีไฟล์บีบอัดที่ดาวน์โหลดไว้ (ปกติคือ Download) แล้วแตะที่ไฟล์ แอปจะแสดงไฟล์ที่จะถูกแทนที่ให้ดูก่อน แล้วจึงคัดลอก</string>
+    <string name="agvn_nc_nen_patch_ask">คัดลอกเข้า %1$s ไหม</string>
+    <string name="agvn_nc_nen_patch_where">คัดลอกไปที่: %1$s</string>
+    <string name="agvn_nc_nen_patch_replaced">แทนที่ไฟล์ของเกม %1$d ไฟล์:</string>
+    <string name="agvn_nc_nen_patch_none_same">เกมไม่มีไฟล์ชื่อเดียวกับชุดนี้เลย โปรดตรวจดูว่าเป็นไฟล์แปลหรือแพตช์ของเกมนี้จริงหรือไม่</string>
+    <string name="agvn_nc_nen_patch_added">เพิ่มไฟล์ใหม่ %1$d ไฟล์:</string>
+    <string name="agvn_nc_nen_patch_keeps">แอปเก็บไฟล์เดิมไว้ ถ้าต้องการให้เกมกลับเป็นเหมือนเดิม กด \"คัดลอกไฟล์แปลหรือแพตช์\" อีกครั้ง แล้วเลือก \"ย้อนกลับชุดล่าสุด\"</string>
+    <string name="agvn_nc_nen_patch_copy">คัดลอกเข้าเกม</string>
+    <string name="agvn_nc_nen_patch_done">คัดลอก %1$s เข้า %2$s แล้ว</string>
+    <string name="agvn_nc_nen_patch_failed">คัดลอก %1$s ไม่สำเร็จ (ข้อผิดพลาด: %2$s) ไฟล์ของเกมยังเหมือนเดิม</string>
+    <string name="agvn_nc_nen_patch_undo_ask">ย้อนกลับ %1$s ไหม</string>
+    <string name="agvn_nc_nen_patch_undo_message">ไฟล์ที่ชุดนี้แทนที่จะกลับเป็นเหมือนก่อนคัดลอก ไฟล์ที่เพิ่มเข้ามาจะถูกลบ ถ้ามีไฟล์เซฟมาด้วย เซฟก็จะกลับไปเป็นตอนนั้น</string>
+    <string name="agvn_nc_nen_patch_undo_yes">ย้อนกลับ</string>
+    <string name="agvn_nc_nen_patch_undoing">กำลังย้อนกลับ %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_patch_undone">ย้อนกลับ %1$s แล้ว ไฟล์ของเกมเหมือนก่อนคัดลอก</string>
+    <string name="agvn_nc_nen_patch_undo_failed">ย้อนกลับ %1$s ได้ไม่หมด (ข้อผิดพลาด: %2$s) กด \"คัดลอกไฟล์แปลหรือแพตช์\" แล้วย้อนกลับอีกครั้ง</string>
 </resources>

@@ -64,7 +64,7 @@ public final class AgvnCheckFiles {
     }
 
     /** "Thiếu 2 tệp:" and their names, one on a line; empty for none. */
-    private static String names(Context ctx, int heading, List<String> paths) {
+    static String names(Context ctx, int heading, List<String> paths) {
         if (paths.isEmpty()) return "";
         StringBuilder out = new StringBuilder(ctx.getString(heading, paths.size()));
         for (String path : paths.subList(0, Math.min(SHOWN, paths.size()))) out.append("\n• ").append(path);

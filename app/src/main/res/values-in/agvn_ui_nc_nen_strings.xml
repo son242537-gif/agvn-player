@@ -34,4 +34,26 @@
     <string name="agvn_nc_nen_deleted">%1$s sudah dihapus.</string>
     <string name="agvn_nc_nen_not_deleted">%1$s belum terhapus semua. Coba hapus lagi.</string>
     <string name="agvn_nc_nen_rename_taken">\"%1$s\" sudah ada di sini. Pilih nama lain.</string>
+    <string name="agvn_nc_nen_patch_action">Salin terjemahan atau patch</string>
+    <string name="agvn_nc_nen_patch_no_folder">Folder %1$s tidak ditemukan di ponsel ini.</string>
+    <string name="agvn_nc_nen_patch_have">%1$d sudah disalin ke game ini. Yang terakhir: %2$s.</string>
+    <string name="agvn_nc_nen_patch_more">Salin yang lain</string>
+    <string name="agvn_nc_nen_patch_undo">Batalkan yang terakhir</string>
+    <string name="agvn_nc_nen_patch_pick_title">Pilih file arsip terjemahan atau patch</string>
+    <string name="agvn_nc_nen_patch_pick_hint">Buka folder tempat file arsip yang diunduh (biasanya Download), lalu ketuk filenya. Aplikasi menampilkan dulu file yang akan diganti, baru menyalin.</string>
+    <string name="agvn_nc_nen_patch_ask">Salin ke %1$s?</string>
+    <string name="agvn_nc_nen_patch_where">Tujuan: %1$s</string>
+    <string name="agvn_nc_nen_patch_replaced">Mengganti %1$d file game:</string>
+    <string name="agvn_nc_nen_patch_none_same">Game tidak punya file dengan nama yang sama. Periksa lagi apakah terjemahan atau patch ini memang untuk game ini.</string>
+    <string name="agvn_nc_nen_patch_added">Menambah %1$d file baru:</string>
+    <string name="agvn_nc_nen_patch_keeps">Aplikasi menyimpan file lama. Agar game kembali seperti semula, ketuk lagi \"Salin terjemahan atau patch\" lalu \"Batalkan yang terakhir\".</string>
+    <string name="agvn_nc_nen_patch_copy">Salin ke game</string>
+    <string name="agvn_nc_nen_patch_done">%1$s sudah disalin ke %2$s.</string>
+    <string name="agvn_nc_nen_patch_failed">%1$s belum bisa disalin (error: %2$s). File game tetap seperti semula.</string>
+    <string name="agvn_nc_nen_patch_undo_ask">Batalkan %1$s?</string>
+    <string name="agvn_nc_nen_patch_undo_message">File yang digantinya kembali seperti sebelum disalin. File yang ditambahkannya dihapus. Jika ada file save di dalamnya, save juga kembali seperti saat itu.</string>
+    <string name="agvn_nc_nen_patch_undo_yes">Kembalikan</string>
+    <string name="agvn_nc_nen_patch_undoing">Mengembalikan %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_patch_undone">%1$s sudah dibatalkan. File game kembali seperti sebelumnya.</string>
+    <string name="agvn_nc_nen_patch_undo_failed">%1$s belum bisa dibatalkan semua (error: %2$s). Ketuk lagi \"Salin terjemahan atau patch\" lalu batalkan sekali lagi.</string>
 </resources>

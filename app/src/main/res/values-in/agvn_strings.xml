@@ -544,7 +544,7 @@
     <string name="agvn_unpack_done">Sudah diekstrak ke %1$s</string>
     <string name="agvn_unpack_done_many">Sudah diekstrak ke %1$s. Ketuk game di daftar untuk menambahkannya.</string>
     <string name="agvn_unpack_no_game_title">Tidak ada game di file arsip</string>
-    <string name="agvn_unpack_no_game">Sudah diekstrak ke %1$s, tetapi aplikasi tidak menemukan game di dalamnya. Jika ini patch atau tambahan, salin ke folder game.</string>
+    <string name="agvn_unpack_no_game">Sudah diekstrak ke %1$s, tetapi aplikasi tidak menemukan game di dalamnya. Jika ini terjemahan atau patch, buka halaman game di pustaka, ketuk \"Lanjutan\", lalu \"Salin terjemahan atau patch\".</string>
     <string name="agvn_unpack_offer">Folder ini belum berisi game yang sudah diekstrak, tetapi ada file arsip: %1$s.\n\nEkstrak ke Penyimpanan internal/AGVN lalu tambahkan game?</string>
     <string name="agvn_new_archive_title">Arsip baru di Download</string>
     <string name="agvn_new_archive_message">%1$s (%2$s) baru saja ada di folder Download.\n\nEkstrak ke Penyimpanan internal/AGVN lalu tambahkan game?\n\nJika dilewati, arsip ini tetap ada di layar \"Tambah game\".</string>

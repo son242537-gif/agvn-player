@@ -52,19 +52,27 @@ public final class AgvnUnpackDialog {
 
     private final MainActivity a;
     private final File archive;
+    /** The folder it is unpacked in; null: the games folder, as a game. */
+    private final File place;
     private final Done done;
     /** How many passwords the player typed that did not open the archive. */
     private int wrong;
 
-    private AgvnUnpackDialog(MainActivity a, File archive, Done done) {
+    private AgvnUnpackDialog(MainActivity a, File archive, File place, Done done) {
         this.a = a;
         this.archive = archive;
+        this.place = place;
         this.done = done;
     }
 
     /** {@code password}: tried first (the outer archive's, for one found inside it), or null. */
     static void start(MainActivity activity, File archive, String password, Done done) {
-        new AgvnUnpackDialog(activity, archive, done).run(password, true);
+        new AgvnUnpackDialog(activity, archive, null, done).run(password, true);
+    }
+
+    /** Into a folder of {@code place}, for what is no game of its own ({@link AgvnPatchGame}). */
+    static void start(MainActivity activity, File archive, File place, Done done) {
+        new AgvnUnpackDialog(activity, archive, place, done).run(null, true);
     }
 
     /** {@code guessed}: not typed by the player: others are tried too, then it is asked for as if none was given. */
@@ -105,7 +113,7 @@ public final class AgvnUnpackDialog {
         Context app = a.getApplicationContext();
         File sevenZip = new File(a.getApplicationInfo().nativeLibraryDir, SEVEN_ZIP);
         AgvnUnpackService.begin(app, archive.getName(), cancel);
-        AgvnUnpackStopped.began(app, archive);
+        if (place == null) AgvnUnpackStopped.began(app, archive);
         AgvnUnpack.Listener listener = new AgvnUnpack.Listener() {
             long drawn;
 
@@ -149,7 +157,7 @@ public final class AgvnUnpackDialog {
             }
         };
         WORK.execute(() -> {
-            AgvnUnpackKeys keys = new AgvnUnpackKeys(key -> AgvnUnpack.extract(archive, key, AgvnGameImporter.getGamesRoot(), sevenZip, listener),
+            AgvnUnpackKeys keys = new AgvnUnpackKeys(key -> AgvnUnpack.extract(archive, key, place != null ? place : AgvnGameImporter.getGamesRoot(), sevenZip, listener),
                     AgvnPasswords.of(app));
             AgvnUnpack.Result result = null;
             AgvnUnpackException error = null;

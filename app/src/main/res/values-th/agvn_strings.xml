@@ -544,7 +544,7 @@
     <string name="agvn_unpack_done">แตกไฟล์ไปที่ %1$s แล้ว</string>
     <string name="agvn_unpack_done_many">แตกไฟล์ไปที่ %1$s แล้ว แตะเกมในรายการเพื่อเพิ่ม</string>
     <string name="agvn_unpack_no_game_title">ไม่พบเกมในไฟล์บีบอัด</string>
-    <string name="agvn_unpack_no_game">แตกไฟล์ไปที่ %1$s แล้ว แต่แอปไม่พบเกมในนั้น ถ้าเป็นแพตช์หรือส่วนเสริม ให้คัดลอกไปไว้ในโฟลเดอร์ของเกม</string>
+    <string name="agvn_unpack_no_game">แตกไฟล์ไปที่ %1$s แล้ว แต่แอปไม่พบเกมในนั้น ถ้าเป็นไฟล์แปลหรือแพตช์ ให้เปิดหน้าของเกมในคลังเกม กด \"ขั้นสูง\" แล้วกด \"คัดลอกไฟล์แปลหรือแพตช์\"</string>
     <string name="agvn_unpack_offer">โฟลเดอร์นี้ยังไม่มีเกมที่แตกไฟล์แล้ว แต่มีไฟล์บีบอัด: %1$s\n\nแตกไฟล์ไปที่ ที่เก็บข้อมูลภายใน/AGVN แล้วเพิ่มเกมไหม</string>
     <string name="agvn_new_archive_title">ไฟล์บีบอัดใหม่ใน Download</string>
     <string name="agvn_new_archive_message">%1$s (%2$s) เพิ่งมาอยู่ในโฟลเดอร์ Download\n\nแตกไฟล์ไปที่ ที่เก็บข้อมูลภายใน/AGVN แล้วเพิ่มเกมไหม\n\nถ้าข้าม ไฟล์นี้จะยังรออยู่ในหน้า \"เพิ่มเกม\"</string>

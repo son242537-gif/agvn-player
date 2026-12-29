@@ -544,7 +544,7 @@
     <string name="agvn_unpack_done">Đã giải nén vào %1$s</string>
     <string name="agvn_unpack_done_many">Đã giải nén vào %1$s. Chạm vào game trong danh sách để thêm.</string>
     <string name="agvn_unpack_no_game_title">Không thấy game trong tệp nén</string>
-    <string name="agvn_unpack_no_game">Đã giải nén vào %1$s nhưng app không thấy game trong đó. Nếu đây là bản vá hay phần bổ sung, hãy chép nó vào thư mục của game.</string>
+    <string name="agvn_unpack_no_game">Đã giải nén vào %1$s nhưng app không thấy game trong đó. Nếu đây là bản dịch hay bản vá, hãy mở trang của game trong thư viện, bấm \"Nâng cao\" rồi \"Chép bản dịch, bản vá\".</string>
     <string name="agvn_unpack_offer">Thư mục này chưa có game đã giải nén, nhưng có tệp nén: %1$s.\n\nGiải nén vào Bộ nhớ trong/AGVN rồi thêm game?</string>
     <string name="agvn_new_archive_title">Tệp nén mới trong Download</string>
     <string name="agvn_new_archive_message">%1$s (%2$s) vừa có trong thư mục Download.\n\nGiải nén vào Bộ nhớ trong/AGVN rồi thêm game?\n\nBỏ qua thì tệp vẫn nằm sẵn trong màn \"Thêm game\".</string>

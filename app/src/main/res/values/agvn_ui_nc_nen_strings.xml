@@ -44,4 +44,27 @@
     <string name="agvn_nc_nen_deleted">Đã xóa %1$s.</string>
     <string name="agvn_nc_nen_not_deleted">Chưa xóa hết được %1$s. Hãy thử xóa lại.</string>
     <string name="agvn_nc_nen_rename_taken">Ở đây đã có \"%1$s\". Hãy chọn tên khác.</string>
+    <!-- a translation or patch copied into a game, on the game's page; an archive's name for the %1$s of done, failed and undo -->
+    <string name="agvn_nc_nen_patch_action">Chép bản dịch, bản vá</string>
+    <string name="agvn_nc_nen_patch_no_folder">Không thấy thư mục của %1$s trên máy.</string>
+    <string name="agvn_nc_nen_patch_have">Đã chép %1$d bản vào game này. Bản gần nhất: %2$s.</string>
+    <string name="agvn_nc_nen_patch_more">Chép bản khác</string>
+    <string name="agvn_nc_nen_patch_undo">Hoàn tác bản gần nhất</string>
+    <string name="agvn_nc_nen_patch_pick_title">Chọn tệp nén của bản dịch, bản vá</string>
+    <string name="agvn_nc_nen_patch_pick_hint">Mở tới nơi có tệp nén đã tải (thường là Download) rồi chạm vào tệp. App cho bạn xem trước các tệp sẽ bị thay, rồi mới chép.</string>
+    <string name="agvn_nc_nen_patch_ask">Chép vào %1$s?</string>
+    <string name="agvn_nc_nen_patch_where">Nơi chép: %1$s</string>
+    <string name="agvn_nc_nen_patch_replaced">Thay %1$d tệp của game:</string>
+    <string name="agvn_nc_nen_patch_none_same">Game không có tệp nào cùng tên với bản này. Hãy xem lại đây có đúng là bản dịch, bản vá của game này không.</string>
+    <string name="agvn_nc_nen_patch_added">Thêm %1$d tệp mới:</string>
+    <string name="agvn_nc_nen_patch_keeps">App giữ lại các tệp cũ. Muốn game trở lại như trước, bấm lại \"Chép bản dịch, bản vá\" rồi chọn \"Hoàn tác bản gần nhất\".</string>
+    <string name="agvn_nc_nen_patch_copy">Chép vào game</string>
+    <string name="agvn_nc_nen_patch_done">Đã chép %1$s vào %2$s.</string>
+    <string name="agvn_nc_nen_patch_failed">Chưa chép được %1$s (lỗi: %2$s). Các tệp của game vẫn như trước.</string>
+    <string name="agvn_nc_nen_patch_undo_ask">Hoàn tác %1$s?</string>
+    <string name="agvn_nc_nen_patch_undo_message">Các tệp mà bản này đã thay sẽ trở lại như trước khi chép. Các tệp nó thêm vào sẽ bị xóa. Nếu nó có kèm file save, save cũng trở lại như lúc đó.</string>
+    <string name="agvn_nc_nen_patch_undo_yes">Hoàn tác</string>
+    <string name="agvn_nc_nen_patch_undoing">Đang hoàn tác %1$s · %2$d%%</string>
+    <string name="agvn_nc_nen_patch_undone">Đã hoàn tác %1$s. Các tệp của game đã như trước khi chép.</string>
+    <string name="agvn_nc_nen_patch_undo_failed">Chưa hoàn tác được hết %1$s (lỗi: %2$s). Hãy bấm lại \"Chép bản dịch, bản vá\" rồi hoàn tác lần nữa.</string>
 </resources>
