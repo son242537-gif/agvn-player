@@ -18,6 +18,11 @@ function Get-PatchedVersions([int]$code) {
     $seen = @()
     foreach ($place in $places) {
         $old = Read-Version "$place/agvn-update.txt"
+        # A test build taken back names no APK, so that no phone is offered it, but still says which one lies there
+        if ($old -and -not $old.Apk -and $old.Size -gt 0 -and $old.Sha256 -match '^[0-9a-f]{64}$') {
+            $old.Apk = "$Releases/$place/AGVN-Player.apk"
+            $old.Ok = $true
+        }
         if (-not $old -or -not $old.Ok -or $old.Code -ge $code -or $old.Code -le $NoPatches -or $old.Code -in $seen) { continue }
         $seen += $old.Code
         $old

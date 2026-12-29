@@ -140,7 +140,8 @@ powershell -ExecutionPolicy Bypass -File .\tools\agvn\rut-ban.ps1 -Ban 0.1.149-t
 
 - **Bản cho mọi máy:** bản liền trước trở lại làm "Latest". Máy chưa cập nhật thôi được mời bản lỗi, link tải chung ra
   lại bản trước. Chấm đỏ mất ở lần kiểm tra kế tiếp của máy, trong vòng một ngày.
-- **Bản thử:** `agvn-update.txt` của nó không còn dòng `apk=`, nên máy bật "Nhận bản thử" chỉ thấy bản cho mọi máy.
+- **Bản thử:** `agvn-update.txt` của nó không còn dòng `apk=`, nên máy bật "Nhận bản thử" chỉ thấy bản cho mọi máy. Cỡ và
+  SHA-256 còn trong đó, để bản sau vẫn có tệp vá cho máy đang ở bản thử này.
 - **Không cứu được máy đã lên bản lỗi**, và máy đang tải dở nó ngay lúc đó: Android không cho lùi. Những máy này chỉ
   hết lỗi khi có bản mới mang mã cao hơn bản bị rút. Script đăng bản tự đòi mã như vậy, và ghi bản đã rút vào tệp phiên
   bản để các máy này được báo ngay, kể cả khi bản mới ra từng đợt.
