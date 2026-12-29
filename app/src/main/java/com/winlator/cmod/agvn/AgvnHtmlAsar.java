@@ -20,6 +20,7 @@ import java.util.function.Consumer;
  * (31/10/2026).
  */
 final class AgvnHtmlAsar {
+    /** A page up to this size is read whole; a larger one gets its script as it goes ({@link AgvnHtmlResponse#largePage}). */
     static final int MAX_PAGE = 16 << 20;
     private static final Map<String, String> CORS = AgvnHtmlResponse.HEADERS; // with the page's limit on connections
 
@@ -122,12 +123,14 @@ final class AgvnHtmlAsar {
         String name = real.substring(real.lastIndexOf('/') + 1), mime = AgvnHtmlFiles.mimeType(name);
         boolean page = compatJs != null && (name.equalsIgnoreCase("index.html") || name.equalsIgnoreCase(entry));
         long length = asar.length(real);
-        if (page || AgvnHtmlResponse.checked(mime, length)) { // read whole: UTF-8 or not, and the page's script
+        boolean large = page && length > MAX_PAGE;
+        if (!large && (page || AgvnHtmlResponse.checked(mime, length))) { // read whole: UTF-8 or not, the page's script
             byte[] bytes = asar.bytes(real, MAX_PAGE);
             if (bytes != null) return AgvnHtmlResponse.text(mime, bytes, page);
         }
         try {
             InputStream in = asar.open(real);
+            if (large) return AgvnHtmlResponse.largePage(mime, in);
             return AgvnHtmlResponse.file(mime, AgvnHtmlFiles.isText(mime) ? "UTF-8" : null, in);
         } catch (IOException e) {
             return AgvnHtmlFiles.blocked();

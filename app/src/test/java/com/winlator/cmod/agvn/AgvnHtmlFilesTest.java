@@ -15,6 +15,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.Collections;
 
 /** How "Chạy nhẹ" answers the page ({@link AgvnHtmlResponse}): parts of a file, charsets, its limit on connections. */
@@ -64,6 +65,27 @@ public class AgvnHtmlFilesTest {
         }
         byte[] marked = AgvnHtmlResponse.withCompat(page.getBytes(StandardCharsets.UTF_8), "UTF-8");
         assertEquals("UTF-8's own mark stays first too", served, new String(marked, StandardCharsets.UTF_8));
+    }
+
+    @Test
+    public void aPageTooLargeToBeReadWholeKeepsEveryByte() throws Exception {
+        // the opening page of an Electron game with its pictures inside it, over 16 MB, ended at the 16th (12/2026)
+        StringBuilder story = new StringBuilder("<!doctype html><html><head><meta charset=\"utf-8\"></head><body>");
+        while (story.length() < AgvnHtmlResponse.START) story.append("ゲーム");
+        int split = 0;
+        for (String shift : new String[]{"", " ", "  "}) { // the first part ends between two letters, or inside one
+            byte[] page = (shift + story + "<script>start()</script></body></html>").getBytes(StandardCharsets.UTF_8);
+            byte[] start = Arrays.copyOf(page, AgvnHtmlResponse.START);
+            if (!AgvnHtmlResponse.utf8(start)) split++;
+            InputStream rest = new ByteArrayInputStream(page, start.length, page.length - start.length);
+            InputStream served = AgvnHtmlResponse.largePage(start, rest);
+            assertEquals("WebView takes this for its length", page.length + TAG.length(), served.available());
+            assertArrayEquals("as one read whole", AgvnHtmlResponse.withCompat(page, "UTF-8"), all(served));
+        }
+        assertEquals(2, split);
+        assertEquals("UTF-8", AgvnHtmlResponse.named("<html><head><title>".getBytes(StandardCharsets.US_ASCII)));
+        assertEquals("UTF-8", AgvnHtmlResponse.named("<meta charset='UTF-8'>".getBytes(StandardCharsets.US_ASCII)));
+        assertNull("no letter of it seen yet", AgvnHtmlResponse.named("<meta charset=gbk>".getBytes(StandardCharsets.US_ASCII)));
     }
 
     @Test
