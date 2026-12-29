@@ -9,6 +9,7 @@ import android.content.ServiceConnection;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.util.Log;
 
 import androidx.appcompat.app.AlertDialog;
 
@@ -73,6 +74,7 @@ final class AgvnDriverTestDialog implements ServiceConnection {
         if (activity.isFinishing() || activity.isDestroyed()) return;
         waiting.dismiss();
         String report = AgvnDriverTest.read(AgvnDriverTest.file(app));
+        Log.i("AGVN", "driver test: " + AgvnDriverTest.line(report));
         new AlertDialog.Builder(activity).setTitle(R.string.agvn_nc_driver_test)
                 .setMessage(activity.getString(text(AgvnDriverTest.answer(report)), AgvnDriverTest.pictures(report)))
                 .setPositiveButton(R.string.agvn_movie_ok, (d, w) -> back.run())
