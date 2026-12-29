@@ -3046,9 +3046,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 Log.d(TAG, "No DDRaw wrapper has been selected, restoring original ddraw files");
                 restoreOriginalDllFiles(new String[] { "ddraw.dll", "d3dimm.dll" });
             } else {
-                if (ddrawrapper.equals("cnc-ddraw"))
-                    envVars.put("CNC_DDRAW_CONFIG_FILE", "C:\\windows\\syswow64\\ddraw.ini");
-
+                // AGVN: no CNC_DDRAW_CONFIG_FILE, which only a start that unpacks got: cnc-ddraw reads the ddraw.ini next to
+                // its DLL without it, and one that came with the game keeps its own settings
                 Log.d(TAG, "Extracting ddrawrapper " + ddrawrapper);
                 TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "ddrawrapper/" + ddrawrapper + ".tzst",
                         windowsDir, onExtractFileListener);
