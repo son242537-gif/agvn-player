@@ -36,7 +36,7 @@ public final class AgvnLibraryIndex {
 
     /** One shortcut: its AGVN game folder ("" for one made by hand) and the path of its Exec line. */
     void add(String gameDir, String execPath, Existing e) {
-        if (!gameDir.isEmpty()) byGameDir.put(AgvnGameScanner.canonical(new File(gameDir)), e);
+        if (!gameDir.isEmpty()) byGameDir.putIfAbsent(AgvnGameScanner.canonical(new File(gameDir)), e); // X before its copy "X (2)"
         String exe = unixExe(execPath);
         if (exe != null) {
             exePaths.add(AgvnGameScanner.canonical(new File(exe)));
