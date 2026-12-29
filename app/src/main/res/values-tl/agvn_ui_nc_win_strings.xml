@@ -14,4 +14,6 @@
     <string name="agvn_nc_fix_wine_newer">Patakbuhin sa mas bagong bersyon ng %1$s (kailangang i-download)</string>
     <string name="agvn_nc_fix_emulator_newer">Gumamit ng mas bagong CPU emulation (kailangang i-download)</string>
     <string name="agvn_nc_black_wine_before">%1$d segundo nang tumatakbo ang game pero wala pang lumalabas. May mga game na lumalabas lang sa dating Wine nito. Kokopyahin ang saves sa Windows folder ng game.</string>
+    <string name="agvn_nc_net_not_there">Kailangan ng game na ito ang .NET, at wala pa ang app ng bahaging iyon para sa Wine ng environment na “%1$s”: doon, magsasara agad ang game pagbukas. Mas mabuting iwan ang game sa environment na gamit nito ngayon.</string>
+    <string name="agvn_nc_net_copy_anyway">I-duplicate pa rin</string>
 </resources>

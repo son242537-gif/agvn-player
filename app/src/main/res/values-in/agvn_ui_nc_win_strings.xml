@@ -14,4 +14,6 @@
     <string name="agvn_nc_fix_wine_newer">Jalankan dengan versi %1$s yang lebih baru (perlu diunduh)</string>
     <string name="agvn_nc_fix_emulator_newer">Pakai emulator CPU yang lebih baru (perlu diunduh)</string>
     <string name="agvn_nc_black_wine_before">Game sudah berjalan %1$d detik tetapi belum tampil. Ada game yang hanya tampil dengan Wine sebelumnya. Save di folder Windows game ikut disalin.</string>
+    <string name="agvn_nc_net_not_there">Game ini perlu .NET, dan aplikasi belum punya bagian itu untuk Wine di lingkungan “%1$s”: di sana game langsung tertutup saat dibuka. Sebaiknya biarkan game di lingkungan yang sekarang.</string>
+    <string name="agvn_nc_net_copy_anyway">Tetap gandakan</string>
 </resources>

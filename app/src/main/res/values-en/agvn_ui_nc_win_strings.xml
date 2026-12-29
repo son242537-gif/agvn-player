@@ -14,4 +14,6 @@
     <string name="agvn_nc_fix_wine_newer">Run with the newer build of %1$s (a download)</string>
     <string name="agvn_nc_fix_emulator_newer">Use a newer CPU emulator (a download)</string>
     <string name="agvn_nc_black_wine_before">The game has run for %1$d seconds without showing anything. Some games only show up with the Wine they had before. Saves in the game\'s Windows folder are copied over.</string>
+    <string name="agvn_nc_net_not_there">This game needs .NET, and the app does not have that part yet for the Wine of the environment “%1$s”: there the game closes as soon as it opens. It is better to leave the game in the environment it uses now.</string>
+    <string name="agvn_nc_net_copy_anyway">Duplicate anyway</string>
 </resources>

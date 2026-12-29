@@ -14,4 +14,6 @@
     <string name="agvn_nc_fix_wine_newer">Chạy bằng bản %1$s mới hơn (phải tải thêm)</string>
     <string name="agvn_nc_fix_emulator_newer">Dùng giả lập CPU bản mới hơn (phải tải thêm)</string>
     <string name="agvn_nc_black_wine_before">Game đã chạy %1$d giây mà chưa hiện hình. Có game chỉ hiện hình với bản Wine nó chạy trước đó. Save trong thư mục Windows của game được chép sang.</string>
+    <string name="agvn_nc_net_not_there">Game này cần .NET, mà app chưa có phần đó cho Wine của môi trường “%1$s”: ở đó game tắt ngay khi mở. Nên để game ở môi trường đang dùng.</string>
+    <string name="agvn_nc_net_copy_anyway">Vẫn nhân bản</string>
 </resources>
