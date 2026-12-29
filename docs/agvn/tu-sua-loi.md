@@ -942,9 +942,14 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
 - **Đường lui:** game chạy Proton 10 mà "Game bị lỗi và tự tắt" hoặc "Game tắt ngay sau khi mở": "Tự sửa lỗi" có "Chạy
   bằng Wine cũ (Proton 9)". Bấm thì game về Proton 9 ở lần mở sau, và Proton 10 không được đề nghị cho game đó nữa
   (`agvnNotWine10`).
-- Chưa thử trên máy: Proton 10 cần FFmpeg 8 cho `winedmo` (bộ đọc AVI, WAV, MP3 mới qua Media Foundation), imagefs chỉ
-  có FFmpeg 7.1. `winedmo` không nạp được thì chỉ báo `Failed to init unixlib`, game không sập. Phim MP4 vẫn qua
-  winegstreamer như Proton 9.
+- **Tiếng WMA trên Proton 10 và 11** (của phim WMV, của game XAudio2; sau bản 0.1.148, chưa thử máy): hai bản này hỏi
+  "Proton audio converter" của Steam trước bộ giải mã của FFmpeg. Bộ đó chỉ phát thứ Steam đã chuyển mã sẵn nên không
+  khởi động được trong app, và bộ giải mã WMA của Wine (`wmadmod`) không thử bộ nào khác. Proton 9 bỏ hẳn nó nhờ
+  `PROTON_AUDIO_CONVERT=0`, hai bản mới không đọc biến này. App xếp FFmpeg lên trước (`GST_PLUGIN_FEATURE_RANK`,
+  `AgvnWine10.WMA_RANKS`); biến người chơi tự đặt vẫn được giữ.
+- **`winedmo`** (cách đọc AVI, WAV, MP3 mới của Media Foundation) không nạp được ở cả hai bản Wine mới: tệp của Proton
+  10 dựng thiếu phần FFmpeg, tệp của Proton 11 cần FFmpeg 8 mà imagefs có 7.1.1. Khi đó Wine chỉ báo `Failed to init
+  unixlib`, game không sập, phim vẫn qua winegstreamer như Proton 9. Cách thay tệp này: [`proton-11.md`](./proton-11.md).
 
 ## Game .NET (Wine Mono)
 

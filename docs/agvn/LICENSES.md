@@ -42,7 +42,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
     `app/src/main/assets/agvn/html-rmmv-gfx.js`, được sửa từ `app/src/main/assets/html5/shims/packs/rmmv.js` của họ
     (commit 4129f19, 14/12/2026): shader bản đồ MV/MZ dựng highp, blur cường độ 0 một lượt, băng lỗi không nhận chạm.
     Tệp đó mang giấy phép GPL 3 (không phải MIT như các tệp AGVN khác), ghi công ở đầu tệp và ở màn giấy phép trong
-    app. Các thứ khác học từ GameNative (`html-audio-compat.js`, `AgvnHtmlFiles.decode`) là viết lại, vẫn MIT.
+    app. Các thứ khác học từ GameNative (`html-audio-compat.js`, `AgvnHtmlFiles.decode`, thứ tự bộ giải mã WMA ở
+    `AgvnWine10.WMA_RANKS`) là viết lại, vẫn MIT.
   - Winlator-Ludashi (https://github.com/StevenMXZ/Winlator-Ludashi, GPL 3 từ 11/11/2026; phần app dùng làm gốc là bản
     trước ngày đó, MIT): các đoạn lấy **sau** ngày đó giữ GPL 3, tên commit ghi ở chú thích cạnh mã:
     - `387e33c4` (24/12/2026): cò L2/R2 của tay cầm gửi bằng phím (`ExternalController`), bộ đệm của `FakeInputWriter`.

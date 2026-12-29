@@ -39,6 +39,15 @@ public final class AgvnWine10 {
     static final long UNPACKED_BYTES = 394L << 20, NEEDED_BYTES = 900L << 20;
     /** Files of the package left out: Windows import libraries, lib/'s Wayland and Mesa libraries, their Vulkan ICDs. */
     private static final Pattern SKIP = Pattern.compile("(?:\\./)?(?:lib/wine/[^/]+/[^/]+\\.a|lib/[^/]+\\.so(?:\\.\\d+)*|share/vulkan/.*)");
+    /**
+     * FFmpeg's decoders of WMA sound (a WMV movie's, an XAudio2 game's) before any other, in GStreamer's
+     * GST_PLUGIN_FEATURE_RANK. Proton 10 and 11 ask Steam's "Proton audio converter" first, whose rank is one above
+     * theirs: it only plays what Steam has converted, so it cannot start here, and Wine's own WMA decoder (wmadmod)
+     * tries no other. Proton 9 leaves the converter out at the launcher's PROTON_AUDIO_CONVERT=0, which the newer ones
+     * do not read. GameNative found it (392edaa, 18/12/2026).
+     */
+    public static final String WMA_RANKS = "avdec_wmav1:PRIMARY,avdec_wmav2:PRIMARY,avdec_wmapro:PRIMARY,"
+            + "avdec_wmalossless:PRIMARY,avdec_wmavoice:PRIMARY";
 
     private AgvnWine10() {}
 

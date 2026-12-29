@@ -49,6 +49,30 @@ test (`AgvnWine11Test`).
 - Proton 11 có chữa được phim và nhạc của game KiriKiri, Wolf hay không: mới là suy ra từ việc MTool dùng nó. Chưa đo
   trên game nào.
 
+## `winedmo` của gói này chưa nạp được (29/12/2026)
+
+`winedmo` là cách đọc AVI, WAV, MP3 mới của Media Foundation. Không nạp được thì Wine in `Failed to init unixlib` và phim
+vẫn qua winegstreamer, nên game không hỏng thêm.
+
+- Tệp trong gói v18 gọi khoảng 40 hàm của FFmpeg 8, mỗi hàm gắn tên phiên bản (`LIBAVCODEC_62`, `LIBAVFORMAT_62`,
+  `LIBAVUTIL_60`). App có FFmpeg 7.1.1 (avcodec 61). Đổi tên thư viện của app không giúp được.
+- Tệp của Proton 10 còn thiếu hẳn phần FFmpeg (không có `__wine_unix_call_funcs`), nên bản FFmpeg nào cũng không làm nó
+  chạy; muốn có thì phải dựng lại Proton 10.
+- Từ 18/12/2026 `GameNative/proton-wine` (nhánh `proton_11.0-3`, 7f5cae2, LGPL) dựng `winedmo` với đúng FFmpeg 7.1.1.
+  Người làm chỉ thay một tệp này vào gói Proton 11 cũ hơn là phim phát được, trên một máy (Adreno 830) và một game.
+
+Cách thay, khi có người thử máy được:
+
+1. Lấy `lib/wine/aarch64-unix/winedmo.so` từ tệp `proton-11.0-3-arm64ec.wcp` ở kho đó, bản phát hành
+   `proton-11.0-3-20261218` trở đi, hoặc dựng trên Linux: `bash build-scripts/build-step-arm64ec.sh --build-ffmpeg`.
+2. Kiểm: `llvm-readelf -d winedmo.so` có `libavutil.so.59`, `libavcodec.so.61`, `libavformat.so.61`; `llvm-readelf
+   --dyn-syms winedmo.so` có `__wine_unix_call_funcs`.
+3. Giải nén gói v18, thay tệp, nén lại bằng `tar --zstd -cf <tên mới>.wcp -C <thư mục> .`. Tên phải khác tên cũ: bản app
+   đã phát hành còn tải tệp cũ và kiểm SHA-256 của nó.
+4. Sửa `AgvnWine11.ASSET`, dung lượng và SHA-256 trong `AgvnParts.PROTON11`, `proton11_wcp_sha256` trong
+   `scripts/agvn/pins.txt`, `app/agvn-wine.gradle`; đưa tệp lên `thanh-phan-1`. Máy đã cài Proton 11 thì giữ tệp cũ.
+5. Thử game có phim AVI, WMV và game tua phim. GameNative báo: tua phim DirectShow trong game 64-bit vẫn treo.
+
 ## Việc anh Sơn cần làm (một lần, trước khi đăng bản thử có B7)
 
 Đưa gói Proton 11 lên bản phát hành `thanh-phan-1`. Lệnh đầu tải gói về PC và tự kiểm SHA-256; lệnh sau đưa lên:
