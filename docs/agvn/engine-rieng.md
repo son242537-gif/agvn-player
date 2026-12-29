@@ -65,8 +65,12 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Menu bên trái** (nút Quay lại hoặc ☰): chơi tiếp, mở menu game, bàn phím, "Bấm gì ở game này", "Mở cheat" (game
     có cheat của nhóm), hiện phím ảo, độ mờ phím, "Rung khi chạm màn hình" (chung một công tắc với game Windows,
     `AgvnKeyVibration`), sửa phím, tốc độ tua (game RPG Maker), HUD, "Gửi nhật ký", "Chạy bằng Windows" (nếu có `.exe`),
-    thoát game. Game vẫn chạy phía sau. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có
+    thoát game. Từ 29/12/2026, dưới "Bàn phím" có thêm cài đặt sẵn có
     của engine: "Chữ và giọng đọc" (Ren'Py, đợt 1), "Cài đặt của game (tiếng Anh)" (RPG Maker 2000/2003, đợt 5).
+  - **Mở menu hoặc sửa phím thì game tạm dừng** (sau bản 0.1.148, `AgvnLightTools.Host.pause`) ở game web (MV/MZ, Tyrano:
+    trang đứng yên như lúc rời app) và RPG Maker 2000/2003 (cách dừng riêng của EasyRPG Player, như khi có hộp thoại che
+    game). Đóng menu là chơi tiếp. Ren'Py, RPG Maker XP/VX/VX Ace và Godot vẫn chạy phía sau: các engine này không có
+    cách dừng riêng, còn dừng hẳn như lúc rời app thì có máy mất hình hoặc mất tiếng.
   - **Sửa phím** (anh Sơn yêu cầu 03/10/2026: đổi, thêm, xoá phím như JoiPlay; `AgvnLightEditor`). Thanh công cụ giống
     hệt khi sửa phím game Windows:
     - kéo phím để dời; chạm một phím để chọn;
@@ -386,7 +390,10 @@ Anh Sơn chốt ngày 02/10/2026:
       - ✎ "+ Nút" chọn phím A, "Phím…" đổi "Chạy" sang phím khác, "Xóa" một phím, "Xong": các phím mới bấm được
         trong game, mở lại game vẫn còn; game khác cùng loại vẫn giữ bộ phím của nó; "Mặc định" trả về như cũ;
       - game RPG Maker XP: phím OK vẫn xác nhận; thêm phím Z thì Z không phải Enter; bàn phím vẽ sẵn không có cột chuột;
-      - nút Quay lại mở menu bên trái; thử từng mục; HUD hiện RAM, pin, nhiệt độ (FPS ở game MV).
+      - nút Quay lại mở menu bên trái; thử từng mục; HUD hiện RAM, pin, nhiệt độ (FPS ở game MV);
+      - game MV và game RPG Maker 2000/2003: lúc nhân vật hay quái đang đi thì mở menu, hình đứng yên (không đen), nhạc
+        ngừng; bấm Home rồi quay lại lúc menu còn mở, game vẫn đứng; đóng menu thì chạy tiếp, nhạc trở lại. ✎ sửa phím
+        cũng vậy, tới lúc bấm "Xong".
   12. Đang chơi, bấm "Gửi nhật ký" (menu bên của game, hoặc menu ⋮ ngoài thư viện): file zip có `app/logcat.txt` và
       log của phiên đang chạy.
   13. Game VX Ace có script chuột và tự đặt cỡ hình (1280x704), mở app lúc máy đang nằm ngang:

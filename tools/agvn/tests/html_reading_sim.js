@@ -7,7 +7,9 @@ const src = fs.readFileSync(path.join(__dirname, '..', '..', '..', 'app', 'src',
 
 let clock = 5000; // ms, as the page's performance.now()
 function page(names) {
-  const ctx = Object.assign({ Math, String, performance: { now: () => clock } }, names);
+  const heard = [], document = { addEventListener: (event, f) => heard.push([event, f]) };
+  const ctx = Object.assign({ Math, String, performance: { now: () => clock }, document,
+    shown: () => heard.forEach(([event, f]) => event === 'visibilitychange' && f()) }, names);
   ctx.window = ctx;
   vm.createContext(ctx);
   vm.runInContext(src, ctx, { filename: 'html-reading.js' });
@@ -70,6 +72,13 @@ function engine() {
   assert.strictEqual(game.run(60000), 5, 'off: messages wait again');
   assert.strictEqual(p.__agvnRead('AGVN_AUTO'), 'on');
   assert.strictEqual(game.run(6000), 7);
+
+  game.queue.push('mở menu rồi đọc tiếp'); // 20 letters: 2.7 seconds
+  assert.strictEqual(game.run(1500), 7);
+  clock += 60000; // the menu is open, or another app: no frames
+  p.shown();
+  assert.strictEqual(game.run(2000), 7, 'read from the moment the page shows again');
+  assert.strictEqual(game.run(1000), 8);
 }
 
 // "Lưu" where the game's own menu opens, "Tải" on the map and the title screen

@@ -54,4 +54,5 @@
     <string name="agvn_nc_read_no_save">You can\'t save here</string>
     <string name="agvn_nc_read_no_load">You can\'t load here</string>
     <string name="agvn_nc_read_none">There is no quick save to load yet</string>
+    <string name="agvn_nc_light_paused">Lite Run · the game is paused</string>
 </resources>

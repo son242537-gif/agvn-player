@@ -54,4 +54,5 @@
     <string name="agvn_nc_read_no_save">Belum bisa menyimpan di sini</string>
     <string name="agvn_nc_read_no_load">Belum bisa memuat di sini</string>
     <string name="agvn_nc_read_none">Belum ada simpanan cepat untuk dimuat</string>
+    <string name="agvn_nc_light_paused">Mode Ringan · game sedang dijeda</string>
 </resources>

@@ -9,6 +9,8 @@ import static org.junit.Assert.assertTrue;
 
 import android.view.KeyEvent;
 
+import com.winlator.cmod.R;
+
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -44,6 +46,16 @@ public class AgvnLightToolsTest {
         assertFalse(vn.elements.get(5).round); // a pill
         assertEquals("MOUSE_SCROLL_UP", vn.elements.get(1).bindings[0]);
         assertTrue(AgvnLightLayout.parse("vn", "not json").elements.isEmpty());
+    }
+
+    @Test
+    public void theMenuSaysWhetherTheGameWaitsBehindIt() {
+        AgvnLightTools.Host easyRpg = new AgvnEasyRpgHost(null), renpy = new AgvnRenpyHost(null), godot = new AgvnGodotHost(null);
+        assertEquals("EasyRPG Player has a pause of its own", R.string.agvn_nc_light_paused, AgvnLightMenu.subtitle(easyRpg));
+        for (AgvnLightTools.Host host : new AgvnLightTools.Host[]{renpy, godot}) {
+            assertEquals(host.runner(), R.string.agvn_light_subtitle, AgvnLightMenu.subtitle(host));
+            host.pause(true); // nothing, and no error
+        }
     }
 
     @Test

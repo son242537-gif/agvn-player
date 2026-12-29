@@ -84,6 +84,18 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         /** One of those keys was tapped; {@link AgvnReadingKeys#said} takes the answer. */
         default void read(String key) {}
 
+        /**
+         * True for an engine that can wait without stopping, and does while the player is in the menu or changes the
+         * keys ({@link AgvnLightTools#waiting}). The others would have to stop as when the app is left, which costs
+         * some phones the picture or the sound.
+         */
+        default boolean canPause() {
+            return false;
+        }
+
+        /** The game stands still from now on, or goes on. Also told what already is. */
+        default void pause(boolean on) {}
+
         /** True for a game that may walk aslant with two arrows down at once; RPG Maker walks in four directions. */
         default boolean eightWay() {
             return false;
@@ -171,6 +183,10 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         pad.watch(activity, true);
         slow = new AgvnLightSlow(activity, host); // "Tự sửa lỗi": a game slow for a minute says why
         slow.start();
+        // an engine that waits goes on by itself once a dialog or another app's window gives the focus back
+        keys.getViewTreeObserver().addOnWindowFocusChangeListener(focused -> {
+            if (focused) host.pause(waiting());
+        });
     }
 
     /** Puts the toolkit on the game screen: {@code kind} is the game type of {@link AgvnLayouts} (VN or RPG). */
@@ -213,11 +229,18 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         keys.releaseAll(); // also the ones a tap left down ("Giữ")
         bar.suspend();
         menu.open(keysShown(), prefs.opacity(), prefs.hud());
+        host.pause(true);
     }
 
     /** The menu closed (by a choice, Back or a tap beside it). */
     void menuClosed() {
+        host.pause(false);
         bar.reveal();
+    }
+
+    /** The player is in the menu or changes the keys, and cannot play. */
+    boolean waiting() {
+        return menu.isOpen() || editor.active();
     }
 
     boolean keysShown() {
@@ -290,6 +313,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         if (fast != null) fast.stop(); // its sign is where the editor's [Xong] is on a narrow screen
         pad.over();
         editor.start();
+        host.pause(true);
     }
 
     /** [🗂]: the game's key sets, to load one or save the keys on screen ({@link AgvnLightSets}). */
@@ -301,6 +325,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
     /** The editor is done: the keys show again at the player's opacity, with the bar. */
     void editEnded() {
+        host.pause(false);
         keys.setAlpha(prefs.opacity());
         prefs.setKeysHidden(game, false);
         bar.update(true);

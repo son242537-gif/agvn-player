@@ -54,4 +54,5 @@
     <string name="agvn_nc_read_no_save">这里还不能保存</string>
     <string name="agvn_nc_read_no_load">这里还不能读取</string>
     <string name="agvn_nc_read_none">还没有可读取的快速存档</string>
+    <string name="agvn_nc_light_paused">轻量运行 · 游戏已暂停</string>
 </resources>

@@ -54,4 +54,5 @@
     <string name="agvn_nc_read_no_save">ช่วงนี้ยังบันทึกไม่ได้</string>
     <string name="agvn_nc_read_no_load">ช่วงนี้ยังโหลดไม่ได้</string>
     <string name="agvn_nc_read_none">ยังไม่มีเซฟด่วนให้โหลด</string>
+    <string name="agvn_nc_light_paused">โหมดเบา · เกมหยุดชั่วคราว</string>
 </resources>

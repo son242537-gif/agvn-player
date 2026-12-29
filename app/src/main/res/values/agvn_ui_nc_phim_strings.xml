@@ -54,4 +54,5 @@
     <string name="agvn_nc_read_no_save">Đoạn này chưa lưu được</string>
     <string name="agvn_nc_read_no_load">Đoạn này chưa tải được</string>
     <string name="agvn_nc_read_none">Chưa có bản lưu nhanh để tải</string>
+    <string name="agvn_nc_light_paused">Chạy nhẹ · game đang tạm dừng</string>
 </resources>

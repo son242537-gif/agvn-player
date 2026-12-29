@@ -22,8 +22,8 @@ import com.winlator.cmod.R;
 /**
  * The menu Back (or [☰]) opens on a "Chạy nhẹ" game: a panel on the left, dark as the Windows games' sidebar, with
  * the game's own menu, the keyboard, the on-screen keys (show, opacity, vibration, move, key sets, the speed of "Tua
- * nhanh"), the HUD, "Gửi nhật ký", "Chạy bằng Windows" and quitting. The game keeps running behind it; Back or a tap
- * beside the panel closes it.
+ * nhanh"), the HUD, "Gửi nhật ký", "Chạy bằng Windows" and quitting. The game waits behind it, or keeps running when its
+ * engine cannot wait ({@link AgvnLightTools.Host#canPause}); Back or a tap beside the panel closes it.
  */
 final class AgvnLightMenu {
     private static final int TEXT = 0xFFDDF6FF, MUTED = 0xFF9FA5B1, ROW = 0xFF1A1A20, PANEL = 0xF2121216;
@@ -61,7 +61,7 @@ final class AgvnLightMenu {
         bg.setCornerRadius(px(22));
         panel.setBackground(bg);
         text(gameName, 16, TEXT, true, px(4), 0);
-        text(a.getString(R.string.agvn_light_subtitle), 12, MUTED, false, 0, px(8));
+        text(a.getString(subtitle(tools.host)), 12, MUTED, false, 0, px(8));
         row("▶", R.string.agvn_html_keep_playing, TEXT, this::close);
         row("☰", R.string.agvn_html_menu, TEXT, () -> after(tools.host::openGameMenu));
         row("⌨", R.string.agvn_bar_keyboard, TEXT, () -> after(tools.host::showKeyboard));
@@ -90,6 +90,11 @@ final class AgvnLightMenu {
         lp.setMargins(px(10), px(10), 0, px(10));
         root.addView(scroll, lp);
         a.addContentView(root, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    /** What the menu says the game does behind it. */
+    static int subtitle(AgvnLightTools.Host host) {
+        return host.canPause() ? R.string.agvn_nc_light_paused : R.string.agvn_light_subtitle;
     }
 
     boolean isOpen() {

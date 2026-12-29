@@ -54,4 +54,5 @@
     <string name="agvn_nc_read_no_save">Hindi pa puwedeng mag-save dito</string>
     <string name="agvn_nc_read_no_load">Hindi pa puwedeng mag-load dito</string>
     <string name="agvn_nc_read_none">Wala pang quick save na ilo-load</string>
+    <string name="agvn_nc_light_paused">Magaang Takbo · naka-pause ang game</string>
 </resources>

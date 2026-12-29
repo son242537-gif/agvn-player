@@ -291,20 +291,26 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         if (tools != null) tools.onPause();
-        if (webView != null) {
-            webView.onPause();
-            webView.pauseTimers();
-        }
+        pause(true);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (webView != null) {
+        if (tools == null || !tools.waiting()) pause(false); // else the page waits on behind the menu
+        if (tools != null) tools.onResume();
+    }
+
+    /** While the app is left and behind the menu the page waits: no frames, no timers, its last picture stays. */
+    void pause(boolean on) {
+        if (webView == null) return;
+        if (on) {
+            webView.onPause();
+            webView.pauseTimers();
+        } else {
             webView.onResume();
             webView.resumeTimers();
         }
-        if (tools != null) tools.onResume();
     }
 
     @Override

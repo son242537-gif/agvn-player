@@ -55,6 +55,9 @@
         return 'ok';
     }
 
+    // shown again after the app's menu, or another app: the message on screen is read from here on
+    document.addEventListener('visibilitychange', function () { from = performance.now(); });
+
     window.__agvnRead = function (key) {
         if (key === 'AGVN_AUTO') return turn();
         var scene = window.SceneManager && window.SceneManager._scene;

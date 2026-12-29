@@ -73,6 +73,17 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
                 answer -> activity.tools.reading.said(key, String.valueOf(answer).replace("\"", "")));
     }
 
+    @Override
+    public boolean canPause() {
+        return true;
+    }
+
+    /** As when the app is left: no frame, no timer, and RPG Maker's music fades out. */
+    @Override
+    public void pause(boolean on) {
+        activity.pause(on);
+    }
+
     /** A game whose plugins give the right mouse button a key gets a key for it ({@link AgvnHtmlRightButton}). */
     @Override
     public void addKeys(AgvnLightLayout layout) {
