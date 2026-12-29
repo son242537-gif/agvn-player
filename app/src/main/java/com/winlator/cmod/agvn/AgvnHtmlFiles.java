@@ -96,6 +96,8 @@ public final class AgvnHtmlFiles {
         byte[] clear = file == null ? AgvnHtmlStandIn.decryptedFor(root, urlPath) : null; // its encrypted file, made plain
         if (file == null && clear == null) clear = AgvnHtmlStamp.bytesFor(root, urlPath); // a plugin's list of the game's files
         if (clear != null) return new WebResourceResponse(mimeType(urlPath), null, 200, "OK", CORS, new ByteArrayInputStream(clear));
+        WebResourceResponse unpacked = AgvnHtmlGzip.serve(root, urlPath, file);
+        if (unpacked != null) return unpacked;
         if (file == null) {
             String why = AgvnHtmlStandIn.why(root, urlPath, null);
             Log.w("AGVN", "HTML game file missing: " + urlPath + " (" + why + ")");

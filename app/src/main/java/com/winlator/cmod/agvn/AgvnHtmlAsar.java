@@ -135,6 +135,8 @@ final class AgvnHtmlAsar {
         if (instead != null) return instead;
         if (patched(urlPath) != null) return AgvnHtmlFiles.serve(patch, entry, inPatch(urlPath), compatJs, null, missing);
         String real = find(urlPath);
+        WebResourceResponse unpacked = unpacked(urlPath, real);
+        if (unpacked != null) return unpacked;
         if (real == null) {
             Log.w("AGVN", "Electron game file missing: " + urlPath);
             if (missing != null) missing.accept(AgvnHtmlFiles.decode(urlPath == null ? "" : urlPath) + " (không có trong app.asar)");
@@ -154,6 +156,20 @@ final class AgvnHtmlAsar {
             return AgvnHtmlResponse.file(mime, AgvnHtmlFiles.isText(mime) ? "UTF-8" : null, in);
         } catch (IOException e) {
             return AgvnHtmlFiles.blocked();
+        }
+    }
+
+    /** As {@link AgvnHtmlGzip#serve}, for the archive's file {@code real} (null for none) of URL path {@code urlPath}. */
+    private WebResourceResponse unpacked(String urlPath, String real) {
+        String packed = real != null ? real : find(urlPath + ".gz");
+        if (packed == null || !AgvnHtmlGzip.packed(packed)) return null;
+        int name = packed.lastIndexOf('/') + 1;
+        if (real != null && !AgvnHtmlGzip.unity(real.substring(name), asar.children(real.substring(0, name), new java.util.HashSet<>())))
+            return null;
+        try {
+            return AgvnHtmlGzip.answer(packed.substring(name), asar.open(packed), real == null);
+        } catch (IOException e) {
+            return null;
         }
     }
 

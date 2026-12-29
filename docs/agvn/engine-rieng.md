@@ -1208,6 +1208,15 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
     cuối) mở như một trang thì tự chuyển sang `/x/`, giữ phần `?…` và `#…`. Android không cho app trả lời bằng chuyển
     hướng (mã 3xx), nên câu trả lời là một trang nhỏ tự chuyển. `fs` hỏi một thư mục thì vẫn như trước: đó không phải
     tệp.
+- **Game Unity, Godot xuất ra web (sau bản 0.1.148):** các game này trông vào máy chủ web, ở đây là app.
+  - Tệp nén `.gz` (`AgvnHtmlGzip`): WebView không tự giải nén thứ app trả về, nên app giải nén trước. Chỉ áp cho thư mục
+    có `*.loader.js` (Unity 2020 trở lên) và cho tệp chỉ có ở dạng `.gz` (trang xin `a.json`, game có `a.json.gz`). Tệp
+    `.gz` khác và `.unityweb` của Unity cũ được trả nguyên, vì game tự giải nén. Tệp `.br` (Brotli) chưa mở được: app
+    chưa có bộ giải nén.
+  - Bộ nhớ chung cho nhiều luồng (`AgvnHtmlThreads`): trang Godot xuất kèm luồng, hoặc trang có `coi-serviceworker`, được
+    trả thêm `Document-Isolation-Policy`. Chrome vậy là đủ; WebView còn cần app gọi `setCrossOriginIsolatedAllowlist`
+    của androidx.webkit 1.18, thư viện này chưa có trong app, nên các game đó chưa chạy được. Game khác không đổi.
+  - Test: `AgvnHtmlExportTest`, `tools/agvn/tests/browser/export_cases.js`.
 - **Test:** `AgvnNwjsGameTest`, `AgvnHtmlPagesTest`, `tools/agvn/tests/html_nwjs_sim.js`, `html_pages_sim.js`.
 - **Thử máy:**
   1. Love My Back đã có trong thư viện (bản 0.1.41 trở về trước): mở game, game chạy trong "Chạy nhẹ" (thanh ⌨ ✎ 👁 ☰,

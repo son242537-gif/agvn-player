@@ -50,6 +50,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     /** The page the game starts on, which gets html-compat.js; its other pages: {@link #pages}. */
     private String entry;
     private AgvnHtmlPages pages;
+    /** The header of a game made for several threads. */
+    private AgvnHtmlThreads threads;
     /** assets/agvn/html-compat.js; null when unreadable (the game then runs without it). */
     private String compatJs;
     /** The saves of a page that is no RPG Maker game's, also in a file; null for one that is. */
@@ -98,6 +100,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         boolean nwjs = !rpgMaker && !electron && !new File(root, "tyrano").isDirectory() && AgvnNwjsGame.index(root) != null;
         entry = index.getName();
         pages = new AgvnHtmlPages(root, asar, !rpgMaker);
+        threads = new AgvnHtmlThreads(index, asar);
         if (rpgMaker || nwjs || electron) compatJs = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-compat.js");
         compatJs = AgvnHtmlNode.before(this, compatJs); // Node's Buffer and crypto for require
         if (compatJs != null && nwjs) compatJs = "window.__agvnNwjs = true;\n" + compatJs;
@@ -209,6 +212,10 @@ public class AgvnHtmlActivity extends AppCompatActivity {
 
     /** The answer to a request of the page, or of a service worker of it: a file of the game, or nothing. */
     private WebResourceResponse intercept(WebResourceRequest request) {
+        return threads.with(answer(request));
+    }
+
+    private WebResourceResponse answer(WebResourceRequest request) {
         Uri url = request.getUrl();
         if (!host.equals(url.getHost())) { // no network: nothing leaves the phone, but the game's own file it names
             String local = asar == null ? AgvnHtmlOutside.localPath(root, url.getEncodedPath()) : null;

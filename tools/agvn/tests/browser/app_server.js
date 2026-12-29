@@ -1,11 +1,11 @@
 /* A page game answered as "Chạy nhẹ" answers its WebView, over http on this computer. Copyright (c) 2026 agvn.io -
  * MIT License. The rules of AgvnHtmlActivity.intercept, AgvnHtmlFiles, AgvnHtmlStandIn, AgvnHtmlWrongKey, AgvnHtmlPages
  * and AgvnHtmlFs for a game in a folder, written again here, in page_text.js what the app does to a page's text, and in
- * file_list.js AgvnHtmlStamp, in true_head.js AgvnHtmlTrueHead: a rule changed there is changed here too. Types, pairs of
+ * file_list.js AgvnHtmlStamp, in true_head.js AgvnHtmlTrueHead, here too AgvnHtmlGzip and AgvnHtmlThreads: a rule changed there is changed here too. Types, pairs of
  * formats, headers and the list of scripts are read from the Java, so they cannot differ. Not here: a game packed in
  * app.asar, and requests to other hosts (AgvnHtmlOutside).
  * A game by hand, in any browser: node tools/agvn/tests/browser/app_server.js <folder of its page> [port] */
-const fs = require('fs'), http = require('http'), path = require('path');
+const fs = require('fs'), http = require('http'), path = require('path'), zlib = require('zlib');
 const { charsetOf, screenWide, withCompat } = require('./page_text.js');
 const { listFor } = require('./file_list.js'), { known, trueHead } = require('./true_head.js');
 const MAIN = path.join(__dirname, '..', '..', '..', '..', 'app', 'src', 'main');
@@ -114,6 +114,15 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
     return answer(tried ? 404 : 200, type, png);
   };
 
+  function unpacked(p, file) { // AgvnHtmlGzip
+    const packed = !file ? resolve(p + '.gz')
+      : ends(file, '.gz') && fs.readdirSync(path.dirname(file)).some(n => ends(n, '.loader.js')) ? file : null;
+    const bytes = packed && fs.readFileSync(packed), gzip = bytes && bytes[0] === 0x1f && bytes[1] === 0x8b;
+    if (!packed || !gzip && !file) return null;
+    const type = mimeType(packed.slice(0, -3));
+    return answer(200, type, gzip ? zlib.gunzipSync(bytes) : bytes, /^text\/|\/(javascript|json|svg\+xml)$/.test(type) ? 'UTF-8' : null);
+  }
+
   function serve(p, page, tried) { // AgvnHtmlFiles.serve
     if (p === COMPAT) return answer(200, 'application/javascript', Buffer.from(script()), 'UTF-8');
     const file = fileFor(p), plain = plainFor(p, file);
@@ -122,6 +131,8 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
       return shownEmpty('application/octet-stream', Buffer.concat([HEADER, xor(EMPTY)]), p, tried);
     const clear = file ? null : decryptedFor(p) || listFor(root, p, resolve);
     if (clear) return answer(200, mimeType(p), clear);
+    const open = unpacked(p, file);
+    if (open) return open;
     if (!file && ends(p, '.png')) return shownEmpty('image/png', EMPTY, p, tried);
     if (!file || shortSound(p, file)) { told.missing.push(decode(p)); return none(); }
     const type = mimeType(file), name = path.basename(file).toLowerCase(), bytes = fs.readFileSync(file);
@@ -157,7 +168,10 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
   const script = () => [...scripts((rpg ? [] : ['agvn/html-store.js']).concat('agvn/html-offline.js')), ...(!compat ? [] : [frame(),
     "window.__agvnExe = 'Game.exe';", node ? 'window.__agvnNwjs = true;' : '',
     ...scripts(constant('AgvnHtmlNode', 'SCRIPTS').concat('agvn/html-compat.js'))])].join('\n');
-  return { intercept, told, entry };
+  // AgvnHtmlThreads
+  const threads = new RegExp(constant('AgvnHtmlThreads', 'NEEDS').join('')).test(text('/' + entry));
+  const headers = !threads ? HEADERS : { ...HEADERS, [constant('AgvnHtmlThreads', 'HEADER')[0]]: constant('AgvnHtmlThreads', 'VALUE')[0] };
+  return { intercept, told, entry, headers };
 }
 
 /** {url}: the game's first page; {asked}: every request as "GET /js/main.js 200"; {told}; {close}. */
@@ -168,7 +182,7 @@ function start(root, options, port = 0) {
     if (p === '/favicon.ico') return res.writeHead(404).end(); // the browser's own question, which WebView does not ask
     const a = g.intercept(req.method, p, req.headers), from = /^bytes=(\d+)-$/.exec(req.headers.range);
     asked.push(req.method + ' ' + decode(p) + ' ' + a.status);
-    res.writeHead(a.status, { ...HEADERS, 'Content-Type': a.type + (a.charset ? '; charset=' + a.charset : '') });
+    res.writeHead(a.status, { ...g.headers, 'Content-Type': a.type + (a.charset ? '; charset=' + a.charset : '') });
     if (req.method === 'HEAD') res.end();
     else res.end(from && req.headers['sec-fetch-dest'] === 'empty' ? a.body.subarray(+from[1]) : a.body); // WebView skips, still 200
   });
