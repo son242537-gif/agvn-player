@@ -18,7 +18,7 @@
     <string name="agvn_nc_cool_heat">选择“30 FPS，手机更凉”可以让手机降温：游戏速度不变，只是没那么流畅。</string>
     <string name="agvn_nc_ram_free">可用内存只剩 %1$s。</string>
     <string name="agvn_nc_resume_title">从上次离开的地方继续？</string>
-    <string name="agvn_nc_resume_detail">上次你还没退出，游戏就被关闭了。应用保留了你在 %1$s 玩到的位置。你自己的存档没有变化。</string>
+    <string name="agvn_nc_resume_detail">应用保留了你在 %1$s 玩到的位置。你自己的存档没有变化。</string>
     <string name="agvn_nc_resume_yes">继续玩</string>
     <string name="agvn_nc_resume_no">跳过</string>
     <string name="agvn_nc_resume_failed">无法回到上次的位置，请读取你自己的存档。</string>

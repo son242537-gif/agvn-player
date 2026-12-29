@@ -2,7 +2,8 @@
  * Android ends an app in the background when it needs its memory, and a phone runs out of battery: what was played since
  * the last save was gone. As the player leaves the game, and at a nearly empty battery, the state is handed to the app
  * (window.AgvnResume, AgvnHtmlResume), in the text the engine saves. It is in no save slot: the game's own load screen
- * does not show it, and no save of the player's is ever written over. At the next start the app offers once to go on.
+ * does not show it, and no save of the player's is ever written over. At the next start the app offers once to go on,
+ * unless the player has saved since.
  * Only where the game itself could be saved: on the map, saving allowed, no event, message, transfer or battle. Not in a
  * game that saves by itself (MZ's autosave, a plugin named for it).
  */
@@ -112,7 +113,7 @@
                 if (offered === 'title' && onMap()) { // the player went on without it
                     answered();
                     app.over();
-                }
+                } else app.offer(); // there again after a warning that took its place
                 return;
             }
             if (now !== last) {
@@ -128,6 +129,8 @@
     window.__agvnResume = {
         load: load,
         no: answered,
+        /** The app is about to end the game. */
+        keep: save,
         /** The battery is nearly empty: at the first quiet moment. */
         soon: function () {
             clearInterval(waiting);

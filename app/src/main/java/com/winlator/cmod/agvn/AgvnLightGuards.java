@@ -42,7 +42,7 @@ final class AgvnLightGuards {
         this.tools = tools;
         activity = tools.activity;
         // a web game's memory is WebView's own process's, which the app cannot see
-        memory = new AgvnMemoryWatch(activity, tools.host::quit, !AgvnHtmlGame.RUNNER_HTML.equals(tools.host.runner()));
+        memory = new AgvnMemoryWatch(activity, tools.host::leave, !AgvnHtmlGame.RUNNER_HTML.equals(tools.host.runner()));
         log = AgvnLightSession.keeper(activity.getApplicationContext(), "heat", 3);
     }
 

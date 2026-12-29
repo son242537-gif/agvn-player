@@ -18,7 +18,7 @@
     <string name="agvn_nc_cool_heat">Choose \"30 FPS, cooler phone\" to cool the phone down: the game keeps its speed and is only less smooth.</string>
     <string name="agvn_nc_ram_free">%1$s of RAM is free.</string>
     <string name="agvn_nc_resume_title">Continue where you left off?</string>
-    <string name="agvn_nc_resume_detail">Last time the game was closed before you quit it. The app kept the place where you were at %1$s. Your own saves are unchanged.</string>
+    <string name="agvn_nc_resume_detail">The app kept the place where you were at %1$s. Your own saves are unchanged.</string>
     <string name="agvn_nc_resume_yes">Continue</string>
     <string name="agvn_nc_resume_no">Skip</string>
     <string name="agvn_nc_resume_failed">Could not go back to where you were. Please load your own save.</string>

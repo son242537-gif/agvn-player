@@ -11,6 +11,7 @@ import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 import java.io.File;
+import java.io.IOException;
 
 /** The place kept in an RPG Maker MV/MZ game: when it stays, when it goes, and at which battery it is asked for. */
 public class AgvnHtmlResumeTest {
@@ -59,6 +60,41 @@ public class AgvnHtmlResumeTest {
         file.offered();
         file.close(true);
         assertFalse(open().exists());
+    }
+
+    @Test
+    public void goingOnWithoutItDropsWhatWasOffered() {
+        open().write("{}\na");
+        AgvnHtmlResumeFile file = open();
+        file.passed(); // another bar was up all the time, and the player never saw the question
+        assertTrue(open().exists());
+        file.offered();
+        file.passed();
+        assertFalse(open().exists());
+    }
+
+    @Test
+    public void aPlaceThePlayerSavedAfterIsNotOffered() throws IOException {
+        File saves = tmp.newFolder("save");
+        assertTrue(open().write("{}\na"));
+        long kept = open().time();
+        assertTrue(open().stands(new File(saves, "none"))); // never saved
+        for (String name : new String[] {"config.rpgsave", "global.rmmzsave", "fileMy Plugin Data.rpgsave"}) save(saves, name, kept + 60_000);
+        save(saves, "file1.rpgsave", kept - 60_000);
+        assertTrue(open().stands(saves));
+        for (String name : new String[] {"file2.rpgsave", "file12.rmmzsave"}) {
+            open().write("{}\na");
+            save(saves, name, open().time() + 60_000);
+            assertFalse(name, open().stands(saves));
+            assertFalse(name, open().exists());
+            save(saves, name, kept - 60_000);
+        }
+    }
+
+    private static void save(File dir, String name, long time) throws IOException {
+        File f = new File(dir, name);
+        f.createNewFile();
+        assertTrue(f.setLastModified(time));
     }
 
     @Test

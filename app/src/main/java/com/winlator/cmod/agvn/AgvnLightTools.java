@@ -40,6 +40,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
 
         void quit();
 
+        /** A bar of the app's ends the game, and not the player's own "Thoát". */
+        default void leave() {
+            quit();
+        }
+
         /** True when the engine itself asks the player before it quits, so the menu does not. */
         default boolean asksToQuit() {
             return false;

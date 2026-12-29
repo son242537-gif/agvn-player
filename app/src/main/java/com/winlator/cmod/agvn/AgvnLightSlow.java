@@ -74,7 +74,7 @@ final class AgvnLightSlow {
             asked = true;
             stop();
             Log.i(TAG, "light game slow (" + id + "): " + AgvnSlowWatch.params(window));
-            AgvnSlowBar.ask(activity, shortcut, id, AgvnSlowWatch.params(window), host::quit);
+            AgvnSlowBar.ask(activity, shortcut, id, AgvnSlowWatch.params(window), host::leave);
         } catch (RuntimeException e) {
             Log.w(TAG, "light slow check failed", e);
         }

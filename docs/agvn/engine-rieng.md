@@ -631,8 +631,11 @@ người chơi đang đứng (`html-resume.js`, `AgvnHtmlResume`).
 - **Để ở đâu:** `files/agvn/html-resume/<mã game>` của app, không phải một ô save. Màn "Tải" của game và "Xuất save" không
   thấy nó, save của người chơi không bao giờ bị ghi đè, số lần lưu của game không đổi.
 - **Lần mở sau:** ở màn tiêu đề app hỏi một lần "Chơi tiếp chỗ đang dở?". "Chơi tiếp" nạp lại như màn "Tải" của game;
-  "Bỏ qua" thì xóa. Vào game bằng cách khác thì câu hỏi tự mất. Người chơi thoát bằng nút "Thoát" của app thì lần sau
-  không hỏi.
+  "Bỏ qua", hoặc vào game bằng cách khác khi đã thấy câu hỏi, thì xóa. Thanh khác (thiếu RAM, máy nóng) hiện đè lên thì
+  app hỏi lại khi thanh đó đóng. Người chơi thoát bằng nút "Thoát" của app thì lần sau không hỏi; thoát bằng "Thoát game an
+  toàn" của thanh thiếu RAM thì app giữ chỗ trước rồi mới đóng game, lần sau có hỏi.
+- **Đã lưu sau đó thì không hỏi:** có ô save (`file1.rpgsave`, `file1.rmmzsave`...) mới hơn chỗ đang giữ, kể cả lưu ở bản
+  chạy bằng Windows, thì app xóa chỗ đó. Game không ghi được ra thư mục `save` thì app không so được.
 - **Game tự lưu thì app không làm:** MZ có bật tự lưu, hoặc game có plugin tên "AutoSave".
 - **Đã thử trên máy tính:** engine MV 1.6.1, 1.6.2 và MZ 1.7.0 trong trình duyệt: về đúng bản đồ, chỗ đứng, tiền, biến.
 - **Thử máy:** vào game MV, đi vài bước trên bản đồ, về màn hình chính, vuốt AGVN khỏi danh sách app gần đây. Mở lại game:

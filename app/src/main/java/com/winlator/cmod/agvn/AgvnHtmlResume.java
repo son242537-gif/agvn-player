@@ -9,6 +9,7 @@ import android.content.IntentFilter;
 import android.os.BatteryManager;
 import android.text.format.DateUtils;
 import android.util.Log;
+import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 
@@ -21,7 +22,8 @@ import java.io.File;
  * window.{@value #NAME} of an RPG Maker MV/MZ game: where the player was as they left it, kept in the app's own folder
  * ({@link AgvnHtmlResumeFile}), which no load screen, no "Xuất save" and no other game sees. assets/agvn/html-resume.js
  * hands it over when the game is left and is quiet; here it is asked for as well when the battery is nearly empty. The next
- * start offers it once. It is for a game that was ended by the phone: one the player quits, having been asked, leaves none.
+ * start offers it once. It is for a game that was ended by the phone or the app: one the player quits, having been asked,
+ * leaves none.
  */
 final class AgvnHtmlResume {
     static final String NAME = "AgvnResume";
@@ -31,6 +33,10 @@ final class AgvnHtmlResume {
     private final Activity activity;
     private final WebView web;
     private final AgvnHtmlResumeFile file;
+    private final File saves;
+    /** The question on the screen, and whether it was answered. UI thread. */
+    private View bar;
+    private boolean answered;
     private int lastPercent = 100;
     private boolean watching;
     private final BroadcastReceiver battery = new BroadcastReceiver() {
@@ -43,10 +49,11 @@ final class AgvnHtmlResume {
         }
     };
 
-    /** {@code key}: the game's own name among the web games ({@link AgvnHtmlGame#hostFor}). */
-    AgvnHtmlResume(Activity activity, WebView web, String key) {
+    /** {@code key}: the game's own name among the web games ({@link AgvnHtmlGame#hostFor}); {@code saves}: its folder of saves. */
+    AgvnHtmlResume(Activity activity, WebView web, String key, File saves) {
         this.activity = activity;
         this.web = web;
+        this.saves = saves;
         file = new AgvnHtmlResumeFile(new File(activity.getFilesDir(), "agvn/html-resume"), key);
         web.addJavascriptInterface(this, NAME);
     }
@@ -73,14 +80,25 @@ final class AgvnHtmlResume {
         file.close(true);
     }
 
+    /** The game is to end, by the app: where the player is now is kept first, when the page still answers. */
+    void keep(Runnable then) {
+        web.evaluateJavascript("window.__agvnResume&&window.__agvnResume.keep()", v -> then.run());
+        web.postDelayed(then, 1000);
+    }
+
     /** The screen is over. */
     void close() {
         file.close(false);
     }
 
+    /** Asked by each page as it loads: "Nạp lại game" too, and a question of the page before is no more. */
     @JavascriptInterface
     public boolean has() {
-        return file.exists();
+        activity.runOnUiThread(() -> {
+            hide();
+            answered = false;
+        });
+        return file.stands(saves);
     }
 
     @JavascriptInterface
@@ -93,6 +111,7 @@ final class AgvnHtmlResume {
         return file.write(text);
     }
 
+    /** Called again and again until the player has answered: a warning takes the place of the question. */
     @JavascriptInterface
     public void offer() {
         activity.runOnUiThread(this::ask);
@@ -101,7 +120,8 @@ final class AgvnHtmlResume {
     /** The player started or loaded a game instead. */
     @JavascriptInterface
     public void over() {
-        activity.runOnUiThread(() -> AgvnWarningBar.hide(activity));
+        file.passed();
+        activity.runOnUiThread(this::hide);
     }
 
     /** What was kept cannot be loaded. */
@@ -112,20 +132,26 @@ final class AgvnHtmlResume {
         activity.runOnUiThread(() -> AppUtils.showToast(activity, R.string.agvn_nc_resume_failed));
     }
 
+    /** Takes the question away, and no other bar. */
+    private void hide() {
+        if (bar != null && bar.isAttachedToWindow()) AgvnWarningBar.hide(activity);
+    }
+
     private void ask() {
-        if (activity.isFinishing() || activity.isDestroyed()) return;
-        if (AgvnWarningBar.isUp(activity)) { // after what the player has to answer first
-            web.postDelayed(this::ask, 1000);
-            return;
-        }
+        // a bar that is up: the question itself, or what the player has to answer first
+        if (answered || activity.isFinishing() || activity.isDestroyed() || AgvnWarningBar.isUp(activity)) return;
         file.offered();
         String when = DateUtils.formatDateTime(activity, file.time(), DateUtils.FORMAT_SHOW_TIME | DateUtils.FORMAT_SHOW_DATE);
-        AgvnWarningBar.show(activity, activity.getString(R.string.agvn_nc_resume_title),
+        bar = AgvnWarningBar.show(activity, activity.getString(R.string.agvn_nc_resume_title),
                 activity.getString(R.string.agvn_nc_resume_detail, when),
                 new AgvnWarningBar.Choice(R.string.agvn_nc_resume_no, () -> {
+                    answered = true;
                     file.drop();
                     web.evaluateJavascript("window.__agvnResume.no()", null);
                 }),
-                new AgvnWarningBar.Choice(R.string.agvn_nc_resume_yes, () -> web.evaluateJavascript("window.__agvnResume.load()", null)));
+                new AgvnWarningBar.Choice(R.string.agvn_nc_resume_yes, () -> {
+                    answered = true;
+                    web.evaluateJavascript("window.__agvnResume.load()", null);
+                }));
     }
 }

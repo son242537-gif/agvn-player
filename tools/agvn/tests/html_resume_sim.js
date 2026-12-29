@@ -31,8 +31,11 @@ DataManager.createGameObjects(); SceneManager.goto(Scene_Boot); SceneManager.tur
 /** The game opened with {kept} from the time before. */
 function open(kept = '', without = false) {
   let hidden, timers = new Map(), n = 0;
-  const app = { said: [], has: () => !!kept, read: () => kept, write: text => { kept = text; app.said.push('write'); return true; } };
-  for (const name of ['offer', 'over', 'failed']) app[name] = () => { app.said.push(name); };
+  // {bar}: what the app shows over the game; the offer waits for another bar to go
+  const app = { bar: '', said: [], has: () => !!kept, read: () => kept, write: text => { kept = text; app.said.push('write'); return true; } };
+  app.offer = () => { if (!app.bar) app.said.push(app.bar = 'offer'); };
+  app.over = () => { app.said.push('over'); if (app.bar === 'offer') app.bar = ''; };
+  app.failed = () => { app.said.push('failed'); };
   const ctx = { console: { warn() {}, error() {} }, Date: { now: () => ctx.clock }, clock: 0,
     document: { visibilityState: 'visible', addEventListener: (type, f) => { if (type === 'visibilitychange') hidden = f; } },
     setInterval: (f, ms) => { timers.set(++n, { f, ms, at: ctx.clock + ms, again: true }); return n; },
@@ -111,6 +114,29 @@ const KEPT = '{"slot":3}\n{"map":7,"saves":9}';
   assert.strictEqual(g.leave(), '');
   g.js('__agvnResume.no()');
   assert.strictEqual(g.leave(), 'write');
+}
+for (const at of ['Scene_Title', 'Scene_Map']) { // a warning takes the question's place: asked again once that is gone
+  const g = open(KEPT);
+  g.go(at);
+  g.wait(1000);
+  g.app.bar = 'low RAM';
+  g.wait(3000);
+  assert.strictEqual(g.app.said.join(), 'offer', at);
+  g.app.bar = '';
+  g.wait(1000);
+  assert.strictEqual(g.app.said.join(), 'offer,offer', at);
+  g.js('__agvnResume.no()');
+  g.app.bar = '';
+  g.wait(3000);
+  assert.strictEqual(g.app.said.join(), 'offer,offer', 'answered');
+}
+{ // the app ends the game, short of RAM: kept first, where it can be
+  const g = open();
+  g.go('Scene_Map');
+  assert.strictEqual(g.js('__agvnResume.keep()'), true);
+  g.js('busy = { message: true }');
+  assert.strictEqual(g.js('__agvnResume.keep()'), false);
+  assert.strictEqual(g.app.said.join(), 'write');
 }
 { // a title of the game's own: once it stays
   const g = open(KEPT);

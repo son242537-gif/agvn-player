@@ -6,12 +6,16 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.util.regex.Pattern;
 
 /**
  * The one place kept in a web game ({@link AgvnHtmlResume}): a text in a file of its own, replaced whole. Any thread.
  * Pure Java.
  */
 final class AgvnHtmlResumeFile {
+    /** The player's saves; not the options, nor what a plugin writes for itself, at each start even. */
+    private static final Pattern SLOT = Pattern.compile("file\\d+\\.(?:rpgsave|rmmzsave)");
+
     private final File file;
     /** Written or offered since the game was opened: this session's, to be gone when the player quits. */
     private boolean ours, closed;
@@ -22,6 +26,13 @@ final class AgvnHtmlResumeFile {
 
     synchronized boolean exists() {
         return file.length() > 0;
+    }
+
+    /** Something to go on with: a place the player has saved after, here or in the Windows version, is dropped. */
+    synchronized boolean stands(File saves) {
+        File[] slots = saves.listFiles((dir, name) -> SLOT.matcher(name).matches());
+        if (slots != null) for (File slot : slots) if (slot.lastModified() > time()) drop();
+        return exists();
     }
 
     long time() {
@@ -61,9 +72,14 @@ final class AgvnHtmlResumeFile {
         file.delete();
     }
 
+    /** The player went on without it. One that was not offered yet stays for the next time. */
+    synchronized void passed() {
+        if (ours) drop();
+    }
+
     /** Nothing is written from now on; after a {@code quit} of the player's there is nothing to go on with. */
     synchronized void close(boolean quit) {
         closed = true;
-        if (quit && ours) drop();
+        if (quit) passed();
     }
 }

@@ -18,7 +18,7 @@
     <string name="agvn_nc_cool_heat">เลือก \"30 FPS เครื่องเย็นลง\" เพื่อให้เครื่องเย็นลง เกมยังวิ่งเร็วเท่าเดิม แค่ลื่นน้อยลง</string>
     <string name="agvn_nc_ram_free">เหลือ RAM ว่าง %1$s</string>
     <string name="agvn_nc_resume_title">เล่นต่อจากจุดที่ค้างไว้ไหม</string>
-    <string name="agvn_nc_resume_detail">ครั้งที่แล้วเกมถูกปิดก่อนที่คุณจะออกเอง แอปเก็บจุดที่คุณเล่นอยู่เมื่อ %1$s ไว้ให้ เซฟของคุณยังอยู่ครบเหมือนเดิม</string>
+    <string name="agvn_nc_resume_detail">แอปเก็บจุดที่คุณเล่นอยู่เมื่อ %1$s ไว้ให้ เซฟของคุณยังอยู่ครบเหมือนเดิม</string>
     <string name="agvn_nc_resume_yes">เล่นต่อ</string>
     <string name="agvn_nc_resume_no">ข้าม</string>
     <string name="agvn_nc_resume_failed">กลับไปจุดที่ค้างไว้ไม่ได้ โปรดโหลดเซฟของคุณเอง</string>

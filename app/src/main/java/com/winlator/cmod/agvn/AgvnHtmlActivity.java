@@ -150,7 +150,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         }
         webView.setWebChromeClient(new AgvnHtmlConsole(logs,
                 AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED)));
-        if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host);
+        if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host, new File(root, AgvnHtmlSaves.FOLDER));
         if (rpgMaker) webView.addJavascriptInterface(new AgvnHtmlSaves(root), AgvnHtmlSaves.NAME); // saves as on a PC
         else webView.addJavascriptInterface(store, AgvnHtmlStore.NAME);
         webView.addJavascriptInterface(new AgvnPageKeyboard(this, webView), AgvnPageKeyboard.NAME); // a field's keyboard
@@ -193,6 +193,12 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     void quit() {
         if (resume != null) resume.quit();
         finish();
+    }
+
+    /** A bar of the app's ends the game (low RAM, a fix that needs a new start): the next start goes on from here. */
+    void leave() {
+        if (resume != null) resume.keep(this::finish);
+        else finish();
     }
 
     /** The answer to a request of the page, or of a service worker of it: a file of the game, or nothing. */

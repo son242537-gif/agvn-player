@@ -18,7 +18,7 @@
     <string name="agvn_nc_cool_heat">Chọn \"30 FPS, mát máy\" thì máy mát hơn, game vẫn chạy đúng tốc độ, chỉ kém mượt.</string>
     <string name="agvn_nc_ram_free">RAM trống còn %1$s.</string>
     <string name="agvn_nc_resume_title">Chơi tiếp chỗ đang dở?</string>
-    <string name="agvn_nc_resume_detail">Lần trước game bị đóng khi bạn chưa thoát. App đã giữ lại chỗ bạn đang chơi lúc %1$s. Các file save của bạn vẫn còn nguyên.</string>
+    <string name="agvn_nc_resume_detail">App đã giữ lại chỗ bạn đang chơi lúc %1$s. Các file save của bạn vẫn còn nguyên.</string>
     <string name="agvn_nc_resume_yes">Chơi tiếp</string>
     <string name="agvn_nc_resume_no">Bỏ qua</string>
     <string name="agvn_nc_resume_failed">Không mở lại được chỗ đang dở. Hãy vào game bằng save của bạn.</string>

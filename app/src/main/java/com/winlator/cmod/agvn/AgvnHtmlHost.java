@@ -91,6 +91,11 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
     }
 
     @Override
+    public void leave() {
+        activity.leave();
+    }
+
+    @Override
     public Runnable windows() {
         return AgvnHtmlGame.hasWindowsExe(activity) ? activity::switchToWindows : null;
     }
