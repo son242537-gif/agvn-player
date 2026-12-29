@@ -28,4 +28,5 @@
     <string name="agvn_nc_hang_again_title">Game macet lagi saat memuat</string>
     <string name="agvn_nc_hang_again_detail">Game sudah dibuka ulang tetapi masih macet. Anda bisa mencoba cara di bawah: aplikasi mengubah pengaturan game lalu membukanya lagi. Jika tidak membantu, aplikasi mengembalikannya seperti semula.</string>
     <string name="agvn_nc_fix_unity_gc_off">Cegah game membersihkan memori saat berjalan (butuh RAM lebih banyak)</string>
+    <string name="agvn_nc_html_again">Halaman game baru saja tertutup, biasanya karena RAM kurang. Aplikasi memuat ulang game dan memperkecil gambar besar. Sebaiknya tutup aplikasi lain.</string>
 </resources>

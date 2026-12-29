@@ -14,7 +14,7 @@
     },
     "light-page-crash": {
       "title": "Halaman game tertutup di tengah jalan",
-      "cause": "Bagian yang menjalankan game HTML (WebView Android) tertutup saat bermain, biasanya karena RAM ponsel habis."
+      "cause": "Bagian yang menjalankan game HTML (WebView Android) tertutup saat bermain, biasanya karena RAM ponsel habis. Tutup aplikasi lain dulu, lalu buka lagi game-nya. Yang sudah disimpan di game tetap ada. Menjalankan dengan Windows butuh RAM lebih banyak: coba hanya jika ini masih terjadi walau aplikasi lain sudah ditutup."
     },
     "light-frozen": {
       "title": "Game macet saat Mode Ringan",

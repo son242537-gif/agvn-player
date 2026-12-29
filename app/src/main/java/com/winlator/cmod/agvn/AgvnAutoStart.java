@@ -27,6 +27,7 @@ import java.util.function.Function;
  *   next "Chơi" too when the app may not make that start itself;</li>
  *   <li>the player can turn it off for a game, in its "Tự sửa lỗi" ({@link #set}).</li>
  * </ul>
+ * A web game's page that Android took is loaded again under the same rule ({@link AgvnHtmlReload}): once for a tap.
  * A start the player asks for ("Mở lại game ngay") is a tap of theirs and goes on as before.
  */
 public final class AgvnAutoStart {

@@ -82,7 +82,7 @@
     <string name="agvn_html_broken_message">File %1$s milik game hilang, kosong, atau rusak, sehingga game mungkin tidak berjalan. Masalahnya ada pada file game yang diunduh (unduhan tidak lengkap, atau ekstraksi terputus), bukan pada aplikasi atau ponsel. Cara memperbaiki: hapus folder game dan arsip lama, unduh lagi, ekstrak, lalu tambahkan game lagi.</string>
     <string name="agvn_html_no_webview">\"Android System WebView\" di ponsel sedang nonaktif atau sedang diperbarui, jadi game dijalankan dengan Windows.</string>
     <string name="agvn_html_no_webview_no_exe">\"Android System WebView\" di ponsel sedang nonaktif atau sedang diperbarui, jadi game ini belum bisa dibuka. Aktifkan atau perbarui WebView lalu buka lagi.</string>
-    <string name="agvn_html_crashed">Game berhenti karena kurang memori atau error. Buka lagi, jika masih error pilih \"Jalankan dengan Windows\".</string>
+    <string name="agvn_html_crashed">Game berhenti karena kurang memori atau error. Tutup aplikasi lain, lalu buka lagi game-nya.</string>
     <string name="agvn_renpy_starting">Membuka game…</string>
     <string name="agvn_renpy_first_start">Pertama kali membuka game Ren\'Py: aplikasi sedang menyiapkan Ren\'Py, butuh beberapa detik sampai setengah menit.</string>
     <string name="agvn_renpy_unpack_failed">Gagal menyiapkan Ren\'Py. Penyimpanan ponsel mungkin penuh: kosongkan minimal 100 MB lalu buka lagi.</string>

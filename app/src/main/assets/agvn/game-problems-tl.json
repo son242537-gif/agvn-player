@@ -14,7 +14,7 @@
     },
     "light-page-crash": {
       "title": "Nagsara ang page ng game habang naglalaro",
-      "cause": "Nagsara ang bahaging nagpapatakbo ng HTML game (WebView ng Android) habang naglalaro, kadalasan dahil naubos ang RAM ng phone."
+      "cause": "Nagsara ang bahaging nagpapatakbo ng HTML game (WebView ng Android) habang naglalaro, kadalasan dahil naubos ang RAM ng phone. Isara muna ang ibang app, saka buksan ulit ang game. Nandiyan pa rin ang na-save mo sa game. Mas maraming RAM ang kailangan kapag pinatakbo sa Windows: subukan lang ito kung nangyayari pa rin kahit nakasara na ang ibang app."
     },
     "light-frozen": {
       "title": "Nag-hang ang game sa Magaang Takbo",

@@ -82,7 +82,7 @@
     <string name="agvn_html_broken_message">The game\'s file %1$s is missing, empty or damaged, so the game may not run. The fault is in the downloaded game files (an incomplete download, or unpacking that was cut short), not in the app or the phone. To fix it: delete the game folder and the old archive, download again, unpack, then add the game again.</string>
     <string name="agvn_html_no_webview">\"Android System WebView\" is off or updating on this phone, so the game runs with Windows.</string>
     <string name="agvn_html_no_webview_no_exe">\"Android System WebView\" is off or updating on this phone, so this game can\'t open yet. Turn on or update WebView, then open it again.</string>
-    <string name="agvn_html_crashed">The game stopped because of low memory or an error. Open it again; if it still fails, pick \"Run with Windows\".</string>
+    <string name="agvn_html_crashed">The game stopped because of low memory or an error. Close other apps, then open it again.</string>
     <string name="agvn_renpy_starting">Opening the game…</string>
     <string name="agvn_renpy_first_start">First Ren\'Py game: the app is preparing Ren\'Py, this takes a few seconds to half a minute.</string>
     <string name="agvn_renpy_unpack_failed">Could not prepare Ren\'Py. Your storage may be full: free at least 100 MB, then open it again.</string>

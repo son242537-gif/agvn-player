@@ -264,12 +264,18 @@ nút vẫn được hỏi (`AgvnWrapperPasses.creatingShader`).
 | Lỗi | App nhận ra nhờ | Cách sửa |
 |---|---|---|
 | Game báo lỗi script | Ren'Py ghi `traceback.txt` trong lúc chơi; game MV/MZ hiện màn hình lỗi hoặc thiếu file ảnh, dữ liệu (`html-compat.js` giữ câu lỗi) | Chạy bằng Windows, gửi nhật ký |
-| Trang game HTML bị tắt | WebView của Android mất trang game (thường do hết RAM) | Chạy bằng Windows, gửi nhật ký |
+| Trang game HTML bị tắt | WebView của Android mất trang game (thường do hết RAM), lần thứ hai trong một lần chơi | Đóng app khác rồi mở lại game, gửi nhật ký, chạy bằng Windows |
 | Game bị tắt đột ngột | Android ghi tiến trình của Ren'Py hoặc mkxp-z bị lỗi (`CRASH`, `CRASH_NATIVE`). Từ bản 0.1.42, phiên đó được lưu vào `AGVN-Player/logs/<tên game>/<giờ>/`: `tom-tat.txt`, và với lỗi mã máy, `loi-ma-may.txt` (tín hiệu, địa chỉ lỗi, các dòng `#00 pc …` đọc từ tombstone của Android 12 trở lên, `AgvnTombstone`) | Chạy bằng Windows, gửi nhật ký |
 | Game bị treo | Android ghi tiến trình không phản hồi (`ANR`) | Chạy bằng Windows, gửi nhật ký |
 
 Lỗi mà bộ chạy game đã tự giải thích kèm cách sửa thì không hỏi lại ở thư viện: lỗi của mkxp-z (kể cả hướng dẫn chép
 RTP), Ren'Py hay Godot dừng trước màn hình đầu. Hộp báo lỗi đó có sẵn nút "Gửi nhật ký cho AGVN".
+
+Trang game HTML bị tắt lần đầu (từ 29/12/2026, `AgvnHtmlReload`): app nạp lại game ngay tại chỗ, một lần cho mỗi lần bấm
+"Chơi". Game về màn tiêu đề, save còn nguyên, ảnh lớn hơn 2048 px được thu nhỏ (như khi mất WebGL), và một dòng báo cho
+người chơi. Trang bị tắt lúc người chơi đang ở app khác thì chỉ nạp lại khi họ quay về. Bị tắt lần nữa thì dừng hẳn và về
+thư viện: khuyên đóng app khác trước, vì chạy bằng Windows còn tốn RAM hơn. "Tắt tự thử" của game tắt luôn việc này. Game
+Tyrano không có `html-compat.js` nên nạp lại mà không thu nhỏ ảnh. Test: `AgvnHtmlReloadTest`.
 
 Game web dừng vì lỗi thì có ngay một thanh ở mép trên màn hình game (`AgvnHtmlStop`), chậm nhất 2 giây sau khi trang
 giữ lỗi trong `__agvnFatal`:

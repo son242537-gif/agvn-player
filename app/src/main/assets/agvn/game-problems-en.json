@@ -14,7 +14,7 @@
     },
     "light-page-crash": {
       "title": "The game page closed midway",
-      "cause": "The part that runs HTML games (Android's WebView) closed while you were playing, usually because the phone ran out of RAM."
+      "cause": "The part that runs HTML games (Android's WebView) closed while you were playing, usually because the phone ran out of RAM. Close other apps first, then open the game again. What you saved in the game is still there. Running with Windows takes more RAM: try it only if this still happens with other apps closed."
     },
     "light-frozen": {
       "title": "The game froze in Lite Run",

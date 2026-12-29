@@ -82,7 +82,7 @@
     <string name="agvn_html_broken_message">File %1$s của game bị thiếu, rỗng hoặc hỏng, nên game có thể không chạy được. Lỗi này nằm ở file game đã tải về (tải chưa trọn vẹn, hoặc giải nén bị ngắt giữa chừng), không phải lỗi của app hay của máy. Cách sửa: xóa thư mục game và tệp nén cũ, tải lại, giải nén rồi thêm lại game.</string>
     <string name="agvn_html_no_webview">Máy đang tắt hoặc đang cập nhật \"Android System WebView\", nên game được chạy bằng Windows.</string>
     <string name="agvn_html_no_webview_no_exe">Máy đang tắt hoặc đang cập nhật \"Android System WebView\", nên chưa mở được game này. Hãy bật hoặc cập nhật WebView rồi mở lại.</string>
-    <string name="agvn_html_crashed">Game bị dừng vì thiếu bộ nhớ hoặc lỗi. Hãy mở lại, nếu vẫn lỗi thì chọn \"Chạy bằng Windows\".</string>
+    <string name="agvn_html_crashed">Game bị dừng vì thiếu bộ nhớ hoặc lỗi. Hãy đóng các app khác rồi mở lại game.</string>
     <string name="agvn_renpy_starting">Đang mở game…</string>
     <string name="agvn_renpy_first_start">Lần đầu mở game Ren\'Py: app đang chuẩn bị Ren\'Py, mất từ vài giây đến nửa phút.</string>
     <string name="agvn_renpy_unpack_failed">Không chuẩn bị được Ren\'Py. Bộ nhớ máy có thể đã đầy: hãy để trống ít nhất 100 MB rồi mở lại.</string>
