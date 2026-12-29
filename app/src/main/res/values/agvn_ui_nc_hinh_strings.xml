@@ -18,4 +18,10 @@
     <string name="agvn_nc_fix_turnip_hint">Đặt GPU giống driver của máy (hết nháy thanh giờ, pin)</string>
     <string name="agvn_nc_help_hint">Chỉ dành cho máy có thanh giờ, pin hoặc thanh nút bị nháy khi chơi. Nếu máy không bị nháy, cách này có thể làm hình lỗi. Lúc đó bạn bấm \"Vẫn còn lỗi\" để app trả lại như cũ.</string>
     <string name="agvn_nc_try_60">Máy này khoẻ, bạn nên thử 60 FPS cho mượt hơn. Máy sẽ nóng và tốn pin hơn. Game chậm lại thì đặt về mức cũ.</string>
+    <string name="agvn_nc_driver_test">Thử driver bằng ảnh mẫu (vài giây)</string>
+    <string name="agvn_nc_driver_test_wait">Đang cho driver của game vẽ ảnh mẫu. Bạn chờ vài giây nhé.</string>
+    <string name="agvn_nc_driver_test_right">Driver vẽ đúng cả %1$d ảnh mẫu. Lỗi hình có thể do chỗ khác, bạn cứ thử lần lượt các cách trong danh sách.</string>
+    <string name="agvn_nc_driver_test_wrong">Driver vẽ sai ảnh mẫu, nên lỗi hình có thể do driver. Bạn nên thử cách đổi driver hoặc cách vẽ cả khung hình một lần, nếu danh sách có.</string>
+    <string name="agvn_nc_driver_test_ended">Driver bị treo hoặc tự tắt khi vẽ ảnh mẫu, nên lỗi có thể do driver. Bạn nên thử cách đổi driver, nếu danh sách có.</string>
+    <string name="agvn_nc_driver_test_unknown">Chưa thử được driver này. Bạn cứ thử lần lượt các cách trong danh sách.</string>
 </resources>

@@ -504,6 +504,12 @@ Các cách sửa mới (`AgvnRepairFixes`), mỗi cách đổi một cấu hình
     không tự bật: không có gì cho biết máy nào cần, và bật nhầm thì hình có thể lỗi. Chưa khách nào báo.
   - Thử máy (Adreno 710 thật): game có sọc hay ô vỡ, "Tự sửa lỗi" → "Hình có đốm đen, mảng đen, sọc hoặc sai màu": cách 1
     là "Vẽ cả khung hình một lần". So hình và FPS trước và sau; "Vẫn còn lỗi" trả lại như cũ.
+- **"Thử driver bằng ảnh mẫu"** (`AgvnDriverTestDialog`, chưa thử máy): nút trong "Tự sửa lỗi" ở thư viện, cho ba lỗi hình
+  (chập chờn, đốm hay sọc, đen màn) của game Windows dùng DXVK. Driver của game vẽ một ảnh 2048×2048 biết trước từng điểm:
+  vẽ liền, vẽ hai lượt, rồi 12 lần trong lúc một việc gấp hơn liên tục ngắt GPU. Lỗi của Turnip trên Adreno 710, 720, 722
+  chỉ ra khi GPU bị ngắt (Mesa `65dba12a`). Chạy trong tiến trình `:driver`, nên driver treo hay văng thì app vẫn còn. App chỉ
+  nói kết quả, không tự đổi driver; `thiet-bi.txt` có dòng `Driver vẽ ảnh mẫu`. Vẽ đúng chưa phải là driver không có lỗi:
+  game dùng nhiều lệnh hơn ảnh mẫu. Thử phần vẽ trên PC: `scripts/agvn/drivertest/run-test.sh`.
 - **Tắt DXVK async** (`async=0`): DXVK dựng xong pipeline rồi mới vẽ, nên không có vật thể nhấp nháy hay hiện thiếu.
   Lúc đầu game có thể giật hơn. Chỉ có khi async đang bật.
 - **Giải nén mọi texture BCn** (`bcnEmulation=full`): cho driver không đọc được texture nén (không phải Turnip).

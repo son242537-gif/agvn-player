@@ -18,4 +18,10 @@
     <string name="agvn_nc_fix_turnip_hint">I-set ang GPU gaya ng driver ng phone (hindi na kukurap ang mga bar)</string>
     <string name="agvn_nc_help_hint">Para lang sa phone na kumukurap ang status bar o navigation bar habang naglalaro. Kung hindi naman kumukurap, maaaring masira ang larawan. Kapag nangyari iyon, i-tap ang \"May error pa rin\" at ibabalik ito ng app.</string>
     <string name="agvn_nc_try_60">Malakas ang phone na ito: subukan ang 60 FPS para mas smooth. Mas iinit ito at mas mabilis maubos ang battery. Kung bumagal ang game, ibalik sa dati.</string>
+    <string name="agvn_nc_driver_test">Subukan ang graphics driver gamit ang mga halimbawang larawan (ilang segundo)</string>
+    <string name="agvn_nc_driver_test_wait">Iginuguhit ng graphics driver ng laro ang mga halimbawang larawan. Maghintay ng ilang segundo.</string>
+    <string name="agvn_nc_driver_test_right">Tama ang pagguhit ng driver sa lahat ng %1$d halimbawang larawan. Maaaring iba ang sanhi, kaya subukan isa-isa ang mga paraan sa listahan.</string>
+    <string name="agvn_nc_driver_test_wrong">Mali ang pagguhit ng driver sa mga halimbawang larawan, kaya maaaring ito ang sanhi. Subukang palitan ang driver o iguhit ang buong frame nang isahan, kung nasa listahan.</string>
+    <string name="agvn_nc_driver_test_ended">Nag-hang o nagsara ang driver habang iginuguhit ang mga halimbawang larawan, kaya maaaring ito ang sanhi. Subukang palitan ang driver, kung nasa listahan.</string>
+    <string name="agvn_nc_driver_test_unknown">Hindi masubukan ang driver na ito. Subukan isa-isa ang mga paraan sa listahan.</string>
 </resources>

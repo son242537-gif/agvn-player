@@ -80,6 +80,7 @@ target_link_libraries(agvnfastdir
 )
 
 include(agvn/bcn/bcn.cmake) # AGVN: libagvnbcn.so, BCn textures for GPUs that cannot read them
+include(agvn/drivertest/drivertest.cmake) # AGVN: libagvndrivertest.so, test pictures for a graphics driver
 
 # AGVN: libagvnmovie.so, a Vulkan layer for games whose movies Turnip draws as stripes (agvn/movie/layer.h)
 add_library(agvnmovie SHARED agvn/movie/layer.cpp agvn/movie/copies.cpp)

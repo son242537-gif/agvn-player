@@ -97,6 +97,9 @@ public final class AgvnRepairDialog {
             });
             box.addView(AgvnFixHelp.beside(a, start, left)); // what each of the fixes above does
         }
+        if (restartGame == null && AgvnDriverTestDialog.fits(s, f.id()))
+            box.addView(button(a, a.getString(R.string.agvn_nc_driver_test), dialog,
+                    () -> AgvnDriverTestDialog.start(a, s, () -> plan(a, s, f, null))));
         for (AgvnFixes.Fix other : AgvnFixes.applicable(a, s, f, Collections.emptySet(), state)) {
             if (other.changesGame()) continue; // "Gửi nhật ký", Android's settings: right away, no new start
             box.addView(button(a, other.label, dialog, () -> AgvnFixApply.apply(a, s, other, state)));

@@ -125,6 +125,11 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 5. Làm lại bước 4 với "Bộ dựng hình" EGL rồi DisplayX, chỉ phần hộp thoại: hình đúng, không văng.
 6. Máy mạnh, một game Unity và một game Unreal: menu trong game, "Giới hạn FPS" 30 có dòng "Máy này khoẻ, bạn nên thử 60
    FPS". Kéo lên 60: dòng đó mất, game mượt hơn. Chơi 10 phút, ghi FPS và nhiệt.
+7. Một game DXVK, ở thư viện: "Tự sửa lỗi" → "Hình có đốm đen, mảng đen, sọc hoặc sai màu" → "Thử driver bằng ảnh mẫu": dưới
+   15 giây có câu trả lời, bấm OK thì về lại danh sách cách sửa. Làm với Turnip rồi với driver của máy. "Gửi nhật ký",
+   `thiet-bi.txt` có dòng `Driver vẽ ảnh mẫu`: trên máy vẽ tốt là `sai 0 / 0 / 0 điểm`, và phần lớn trong 12 ảnh bị ngắt
+   thật. Số ảnh bị ngắt là 0 thì phép thử chưa bắt được lỗi cần bắt trên máy đó: ghi lại đời máy. Nên có một máy
+   Adreno 710, 720 hoặc 722.
 
 ## 10. KiriKiri
 

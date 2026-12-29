@@ -18,4 +18,10 @@
     <string name="agvn_nc_fix_turnip_hint">Set the GPU the way the phone\'s driver does (stops the bars flickering)</string>
     <string name="agvn_nc_help_hint">Only for a phone whose status bar or navigation bar flickers while you play. On a phone without that flicker it may break the picture. If so, tap \"Still broken\" and the app puts it back.</string>
     <string name="agvn_nc_try_60">This is a strong phone: try 60 FPS for smoother play. It gets warmer and uses more battery. If the game slows down, set it back.</string>
+    <string name="agvn_nc_driver_test">Test the graphics driver with sample pictures (a few seconds)</string>
+    <string name="agvn_nc_driver_test_wait">The game\'s graphics driver is drawing sample pictures. Please wait a few seconds.</string>
+    <string name="agvn_nc_driver_test_right">The driver drew all %1$d sample pictures correctly. The problem may come from somewhere else, so try the fixes in the list one by one.</string>
+    <string name="agvn_nc_driver_test_wrong">The driver drew the sample pictures wrong, so it may be the cause. Try switching the driver or drawing the whole frame at once, if the list has them.</string>
+    <string name="agvn_nc_driver_test_ended">The driver hung or crashed while drawing the sample pictures, so it may be the cause. Try switching the driver, if the list has it.</string>
+    <string name="agvn_nc_driver_test_unknown">This driver could not be tested. Try the fixes in the list one by one.</string>
 </resources>

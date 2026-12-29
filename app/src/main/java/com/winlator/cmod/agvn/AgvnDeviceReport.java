@@ -81,6 +81,8 @@ final class AgvnDeviceReport {
         } catch (Throwable ignored) {}
         try {
             lines.add("Driver đã thử: " + AgvnDeviceFacts.drivers(ctx));
+            String pictures = AgvnDriverTest.line(AgvnDriverTest.read(AgvnDriverTest.file(ctx)));
+            if (pictures != null) lines.add("Driver vẽ ảnh mẫu: " + pictures);
         } catch (Throwable ignored) {}
         try { // "Chạy nhẹ" HTML games run in it, and phones sold in China often ship their own
             PackageInfo web = WebView.getCurrentWebViewPackage();

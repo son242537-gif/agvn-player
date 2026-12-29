@@ -18,4 +18,10 @@
     <string name="agvn_nc_fix_turnip_hint">Atur GPU sama seperti driver ponsel (bilah tidak berkedip lagi)</string>
     <string name="agvn_nc_help_hint">Hanya untuk ponsel yang bilah status atau navigasinya berkedip saat bermain. Di ponsel yang tidak berkedip, cara ini bisa merusak gambar. Jika begitu, ketuk \"Masih bermasalah\" dan app akan mengembalikannya.</string>
     <string name="agvn_nc_try_60">Ponsel ini kuat: coba 60 FPS agar lebih mulus. Ponsel jadi lebih hangat dan lebih boros baterai. Jika game melambat, kembalikan ke semula.</string>
+    <string name="agvn_nc_driver_test">Uji driver grafis dengan gambar contoh (beberapa detik)</string>
+    <string name="agvn_nc_driver_test_wait">Driver grafis game sedang menggambar gambar contoh. Tunggu beberapa detik.</string>
+    <string name="agvn_nc_driver_test_right">Driver menggambar semua %1$d gambar contoh dengan benar. Masalahnya mungkin dari hal lain, jadi coba cara di daftar satu per satu.</string>
+    <string name="agvn_nc_driver_test_wrong">Driver salah menggambar gambar contoh, jadi mungkin itu penyebabnya. Coba ganti driver atau gambar satu frame sekaligus, jika ada di daftar.</string>
+    <string name="agvn_nc_driver_test_ended">Driver macet atau tertutup saat menggambar gambar contoh, jadi mungkin itu penyebabnya. Coba ganti driver, jika ada di daftar.</string>
+    <string name="agvn_nc_driver_test_unknown">Driver ini tidak bisa diuji. Coba cara di daftar satu per satu.</string>
 </resources>
