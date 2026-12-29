@@ -167,7 +167,7 @@ public class AgvnRenpy86Test {
         Matcher m = Pattern.compile("def renpy86Version = \"((\\d+)\\.(\\d+)\\.\\d+)\"").matcher(text("agvn-renpy86.gradle"));
         assertTrue(m.find());
         assertEquals("renpy-" + m.group(1) + "-arm64.zip", part.file);
-        assertEquals("Ren'Py " + m.group(1), part.name);
+        assertEquals("Ren'Py " + m.group(1), part.name(null));
         assertEquals(m.group(2) + "." + m.group(3), PART[0] + "." + PART[1]);
         File made = new File("agvn-downloads/" + part.file);
         if (AgvnRenpy86.published() && made.isFile()) assertEquals(part.size, made.length());
