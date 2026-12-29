@@ -4,4 +4,5 @@
     <string name="agvn_nc_exit_slow_title">Game chưa tự đóng</string>
     <string name="agvn_nc_exit_slow_detail">App đợi thêm vài giây để game kịp lưu. Nếu game đang đứng hình, bấm \"Tắt ngay\".</string>
     <string name="agvn_nc_exit_now">Tắt ngay</string>
+    <string name="agvn_nc_fix_unity_one_thread">Cho game Unity vẽ hình bằng một luồng (bớt văng, bớt đứng hình; game nặng chạy chậm hơn)</string>
 </resources>

@@ -21,6 +21,11 @@ final class AgvnFixEdits {
      * 120 s (g.TimeoutForBlockOnRenderFence); with this argument it waits instead.
      */
     static final String UE_NO_TIMEOUT = "-nothreadtimeout";
+    /**
+     * Unity draws from its main thread alone, with no render thread beside it that crashes, or that it waits for forever.
+     * A heavy game gets slower, so only a game that closed or froze is offered it ("unity-gfx-direct").
+     */
+    static final String UNITY_ONE_THREAD = "-force-gfx-direct";
 
     private AgvnFixEdits() {}
 
@@ -71,6 +76,11 @@ final class AgvnFixEdits {
     static String withArgs(String args, String add) {
         String now = args == null ? "" : args.trim();
         return now.contains(add) ? now : (now + " " + add).trim();
+    }
+
+    /** A Unity game whose arguments do not ask it to draw from one thread yet. */
+    static boolean unityDrawsBeside(String engine, String args) {
+        return "UNITY".equals(engine) && (args == null || !args.contains(UNITY_ONE_THREAD));
     }
 
     /** Exec arguments without {@code remove}. */

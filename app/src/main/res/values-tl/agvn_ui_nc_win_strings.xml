@@ -4,4 +4,5 @@
     <string name="agvn_nc_exit_slow_title">Hindi pa nagsasara ang game</string>
     <string name="agvn_nc_exit_slow_detail">Maghihintay pa ang app nang ilang segundo para makapag-save ang game. Kung naka-freeze ang game, i-tap ang \"Isara na\".</string>
     <string name="agvn_nc_exit_now">Isara na</string>
+    <string name="agvn_nc_fix_unity_one_thread">Hayaang gumuhit ang Unity game gamit ang iisang thread (mas bihirang magsara o mag-freeze; babagal ang mabibigat na game)</string>
 </resources>

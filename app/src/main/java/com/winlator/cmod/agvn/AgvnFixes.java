@@ -38,7 +38,7 @@ final class AgvnFixes {
             "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", "ue-wait",
             AgvnExe64.FIX, AgvnExeMain.FIX, AgvnDllProxy.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
-            AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX);
+            AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX, "unity-gfx-direct");
     /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
     private static final List<String> TO_LIGHT = Arrays.asList(
             "rgss-light", "easyrpg-light", "page-light", "godot-light", AgvnRenpyWine.LIGHT);
@@ -218,6 +218,9 @@ final class AgvnFixes {
             case "ue-wait":
                 return s.getExtra("execArgs").contains(AgvnFixEdits.UE_NO_TIMEOUT)
                         ? null : new Fix(id, a.getString(R.string.agvn_fix_ue_wait), AgvnFixEdits.UE_NO_TIMEOUT);
+            case "unity-gfx-direct":
+                return AgvnFixEdits.unityDrawsBeside(s.getExtra(AgvnGameImporter.EXTRA_ENGINE), s.getExtra("execArgs"))
+                        ? new Fix(id, a.getString(R.string.agvn_nc_fix_unity_one_thread), AgvnFixEdits.UNITY_ONE_THREAD) : null;
             case "godot-renderer":
             case "godot-angle":
             case "godot-undo":

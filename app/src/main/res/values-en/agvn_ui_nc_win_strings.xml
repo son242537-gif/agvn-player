@@ -4,4 +4,5 @@
     <string name="agvn_nc_exit_slow_title">The game has not closed yet</string>
     <string name="agvn_nc_exit_slow_detail">The app waits a few more seconds so the game can save. If the game is frozen, tap \"Close now\".</string>
     <string name="agvn_nc_exit_now">Close now</string>
+    <string name="agvn_nc_fix_unity_one_thread">Let the Unity game draw on a single thread (fewer crashes and freezes; heavy games run slower)</string>
 </resources>

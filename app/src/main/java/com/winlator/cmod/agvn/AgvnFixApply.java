@@ -81,6 +81,7 @@ final class AgvnFixApply {
                 s.putExtra("dxwrapper", fix.to);
                 break;
             case "ue-wait":
+            case "unity-gfx-direct":
                 s.putExtra("execArgs", AgvnFixEdits.withArgs(s.getExtra("execArgs"), fix.to));
                 break;
             case "godot-renderer":
@@ -183,7 +184,8 @@ final class AgvnFixApply {
         String args = AgvnProfileArgs.given(p);
         s.putExtra("execArgs", args);
         s.putExtra(AgvnProfileArgs.EXTRA, AgvnProfileArgs.record(args));
-        s.putExtra("envVars", AgvnMediaFoundation.keepOldSource(env, AgvnGameImporter.buildEnvVars(p.env, dlls)));
+        String fresh = AgvnDotNetCore.env(AgvnGameImporter.buildEnvVars(p.env, dlls), exe);
+        s.putExtra("envVars", AgvnMediaFoundation.keepOldSource(env, fresh));
         String given = AgvnProfileEnv.given(p);
         s.putExtra(AgvnProfileEnv.EXTRA, given.isEmpty() ? null : given);
         String prefix = gameDir.getPath() + "/", path = exe.getPath();

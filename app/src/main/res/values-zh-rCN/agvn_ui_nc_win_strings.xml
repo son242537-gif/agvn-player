@@ -4,4 +4,5 @@
     <string name="agvn_nc_exit_slow_title">游戏还没有关闭</string>
     <string name="agvn_nc_exit_slow_detail">应用会再等几秒，让游戏来得及存档。如果游戏卡住了，请点“立即关闭”。</string>
     <string name="agvn_nc_exit_now">立即关闭</string>
+    <string name="agvn_nc_fix_unity_one_thread">让 Unity 游戏只用一个线程绘制（减少闪退和卡死；大型游戏会变慢）</string>
 </resources>

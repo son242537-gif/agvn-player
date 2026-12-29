@@ -4,4 +4,5 @@
     <string name="agvn_nc_exit_slow_title">Game belum tertutup</string>
     <string name="agvn_nc_exit_slow_detail">App menunggu beberapa detik lagi supaya game sempat menyimpan. Kalau game macet, ketuk \"Tutup sekarang\".</string>
     <string name="agvn_nc_exit_now">Tutup sekarang</string>
+    <string name="agvn_nc_fix_unity_one_thread">Biarkan game Unity menggambar dengan satu thread (lebih jarang tertutup sendiri atau macet; game berat jadi lebih lambat)</string>
 </resources>
