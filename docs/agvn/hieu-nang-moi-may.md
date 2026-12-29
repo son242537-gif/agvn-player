@@ -203,6 +203,25 @@ phút. Chạy lần hai mới ghi FPS, vì lần đầu driver mới phải làm
 
 Đổi driver mặc định trong app chỉ khi cả ba đời chip không game nào hỏng mà bản cũ không hỏng, và không game nào chậm hơn 5%.
 
+**PanVK cho Mali** (`AgvnParts.PANVK`, `github.com/JimVulkan/mali-panvk` 1.7.0, MIT, không cần root). Driver mã mở của Mesa chạy
+trên nhân Android của máy. App chỉ mời khi đủ cả ba:
+
+- Android 12 trở lên, và chip có trong danh sách của dự án: G31, G51, G52, G57, G68, G71, G72, G76, G77, G78, G610, G615, G710, G715,
+  G720, G925, G1-Ultra. Người làm **chưa thử G610 và G715**;
+- đọc được số phiên bản driver Mali trong nhân (`/dev/mali0`, `AgvnKbase`, `cpp/agvn/kbase.c`);
+- từ G615 trở lên, số đó phải từ 1.34. Dự án `zenithblue-oss/panvk-kbase-android` ghi nhân cũ hơn có thể làm treo GPU lúc
+  gần hết bộ nhớ trên các chip này.
+
+`thiet-bi.txt` của khách gửi có dòng "driver Mali trong nhân (kbase)", nên biết trước máy nào của khách được mời. Game ở driver này không cần app
+giải nén ảnh BCn (driver tự làm). Nút và hình của chính app vẫn vẽ bằng driver của máy, nên driver mới có lỗi thì vẫn bấm về
+được. DXVK của game giữ nguyên (Mali: 1.10.3); PanVK có Vulkan mới nên "Tự sửa lỗi" đổi sang 2.3.1 được.
+
+Làm gói: tải `mali-panvk-27.0.0-devel-r11.zip` (4 652 438 byte) ở trang phát hành v1.7.0 của dự án, rồi
+`python scripts/agvn/turnip/make-driver-part.py mali <tệp>`. Script so SHA-256 với `pins.txt`, ra `panvk-mali-1.7.0.zip`. **Thử trên
+một máy G57 và một máy G610 trước khi đăng** (`phieu-thu-may.md`, mục 15): dự án chỉ nói về app giả lập khác, chưa ai chứng minh
+game Windows đang đen màn sẽ mở được. Đăng như Turnip, ghi hai số vào `AgvnParts.PANVK`. Máy G610 mà hỏng thì bỏ `610` khỏi
+`AgvnDriverParts.PANVK` rồi mới đăng.
+
 - **Test:** `AgvnDriverPartsTest`, `tools/agvn/tests/test_driver_part.py`.
 
 ### OpenGL cho game Godot (`AgvnGlDriver.forGodot`)

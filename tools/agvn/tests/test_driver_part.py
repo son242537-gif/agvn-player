@@ -9,6 +9,7 @@ import os
 import re
 import tempfile
 import unittest
+import unittest.mock
 import zipfile
 from contextlib import redirect_stdout
 
@@ -76,6 +77,29 @@ class DriverPart(unittest.TestCase):
         for library in self.library("turnip", "Adreno (TM) 831"), self.library("turnip")[4:]:
             with self.assertRaises(SystemExit):
                 self.make("turnip", self.file("lib.so", library), notice)
+
+    def test_a_drivers_own_archive_is_packed_for_the_app(self):
+        parts = text(AGVN, "AgvnDriverParts.java")
+        for kind in (k for k, b in self.script.BUILDS.items() if "pin" in b):
+            build = self.script.BUILDS[kind]
+            archive = self.file("theirs.zip", b"")
+            with zipfile.ZipFile(archive, "w") as z:
+                z.writestr("meta.json", '{"name": "theirs"}')
+                z.writestr(build["library"], self.library(kind))
+                z.writestr("NOTICE.txt", b"MIT")
+            self.assertRegex(self.script.pin(build), "^[0-9a-f]{64}$")
+            with self.assertRaises(SystemExit):  # not the file that was looked at when its SHA-256 was written down
+                self.make(kind, archive)
+            with open(archive, "rb") as f:
+                sha = self.script.hashlib.sha256(f.read()).hexdigest()
+            with unittest.mock.patch.object(self.script, "pin", lambda _: sha):
+                name, _, files = self.make(kind, archive)
+            os.remove(os.path.join(self.script.OUT, name))
+            meta = json.loads(files["meta.json"])
+            self.assertEqual({"meta.json", "NOTICE.txt", meta["libraryName"]}, set(files))
+            android = re.search(r'new Driver\("%s", AgvnParts\.\w+, (\d+),' % re.escape(meta["name"]), parts).group(1)
+            self.assertEqual(int(android), meta["minApi"])
+            self.assertIn('"agvn/%s"' % name, text(AGVN, "AgvnParts.java"))
 
     def test_the_lock_names_whole_commits(self):
         lock = text(HERE, "sources.lock")

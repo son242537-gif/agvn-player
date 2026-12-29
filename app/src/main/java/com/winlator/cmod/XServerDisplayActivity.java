@@ -1398,6 +1398,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     : (container != null ? container.getRendererDriverId() : "");
             if (rendererDriverId == null || rendererDriverId.isEmpty()) {
                 rendererDriverId = graphicsDriverConfig != null ? graphicsDriverConfig.get("version") : null;
+                rendererDriverId = com.winlator.cmod.agvn.AgvnDriverParts.forDisplay(rendererDriverId); // AGVN: not a Mali phone's downloaded one
             }
             if (rendererDriverId != null && !rendererDriverId.isEmpty() && !rendererDriverId.equalsIgnoreCase("system")) {
                 try {

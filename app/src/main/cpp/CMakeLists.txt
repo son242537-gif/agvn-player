@@ -23,6 +23,7 @@ add_library(winlator SHARED
         winlator/xconnector_epoll.c
         winlator/alsa_client.c
         winlator/vulkan.c
+        agvn/kbase.c # AGVN: which kernel driver a Mali phone has
         winlator/renderer/egl.cpp
         winlator/renderer/renderer_jni.cpp
         winlator/renderer/shader.cpp

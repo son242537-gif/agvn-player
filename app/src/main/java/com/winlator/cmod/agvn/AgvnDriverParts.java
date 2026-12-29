@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
  * ({@link AgvnDriverFix}); no game starts with one by itself. None is offered while its part has no size (not published).
  * Pure Java.
  */
-final class AgvnDriverParts {
+public final class AgvnDriverParts {
     static final class Driver {
         /** The name in the package's meta.json, thus its folder's and the "version" of a game's driver settings. */
         final String id;
@@ -42,7 +42,14 @@ final class AgvnDriverParts {
     static final Driver TURNIP = new Driver("turnip26.3.4", AgvnParts.TURNIP_26_3, 28, 64,
             "Adreno\\D*(6\\d\\d|702|7(10|20|22|25|30|35|40|50)|8(10|12|25|29|30|31|40))");
 
-    private static final Driver[] ALL = {TURNIP};
+    /**
+     * PanVK for a Mali phone's own kernel driver (github.com/JimVulkan/mali-panvk 1.7.0, MIT, no root): the chips its page
+     * names, G610 and G715 among them that nobody tried. It unpacks BCn textures itself. The kernel's say: {@link AgvnKbase}.
+     */
+    static final Driver PANVK = new Driver("panvk-mali-1.7.0", AgvnParts.PANVK, 31, 64,
+            "Mali-G(31|51|52|57|68|71|72|76|77|78|610|615|710|715|720|925|1-Ultra)");
+
+    private static final Driver[] ALL = {TURNIP, PANVK};
 
     private AgvnDriverParts() {}
 
@@ -50,6 +57,19 @@ final class AgvnDriverParts {
     static Driver forPhone(String gpu, int sdk) {
         for (Driver d : ALL) if (d.has(gpu) && sdk >= d.android) return d;
         return null;
+    }
+
+    /** True when {@code driver} is one of these, installed or not. */
+    public static boolean isPart(String driver) {
+        return byId(driver) != null;
+    }
+
+    /**
+     * What the app's own picture is drawn with for a game on {@code driver}: the same, but the phone's own instead of a
+     * downloaded driver for another GPU than Adreno, so a bad one leaves the app's buttons on the screen.
+     */
+    public static String forDisplay(String driver) {
+        return isPart(driver) && !TURNIP.id.equals(driver) ? AgvnFixes.SYSTEM : driver;
     }
 
     /** The driver called {@code id} in a game's settings, or null: one of the app's own, the phone's or the player's. */

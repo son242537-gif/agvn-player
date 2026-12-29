@@ -3,8 +3,10 @@
 """Makes the package (.zip) the app installs a downloaded graphics driver from (agvn/AgvnDriverParts.java).
 
   turnip <libvulkan_freedreno.so> <license.rst> [<opengl_freedreno.tzst>]     what build-turnip.sh made
+  mali   <mali-panvk-27.0.0-devel-r11.zip>     from github.com/JimVulkan/mali-panvk, release v1.7.0, as published there
 
-The library is looked at, not run: a 64-bit ARM one that names its version and the chips the app offers it for.
+The library is looked at, not run: a 64-bit ARM one that names its version and the chips the app offers it for. A
+project's own .zip is used only when its SHA-256 is the one in scripts/agvn/pins.txt.
 Output: a .zip in app/agvn-downloads, the same bytes each time, with the size and the SHA-256 its entry of
 agvn/AgvnParts.java needs. Upload it to the release "thanh-phan-1" before that entry is filled in.
 """
@@ -22,6 +24,9 @@ BUILDS = {
                "version": "Mesa 26.3.4 (AGVN)", "source": "https://gitlab.freedesktop.org/mesa/mesa (MIT)",
                "says": ("26.3.4", "FD710", "FD720", "Adreno (TM) 722", "FD740", "FD750", "Adreno (TM) 812", "Adreno (TM) 825",
                         "Adreno (TM) 830", "Adreno (TM) 831", "Adreno (TM) 840")},
+    "mali": {"id": "panvk-mali-1.7.0", "file": "panvk-mali-1.7.0.zip", "library": "libvulkan_panfrost.so",
+             "version": "PanVK 27.0.0-devel r11", "source": "https://github.com/JimVulkan/mali-panvk (MIT)",
+             "says": ("PANVK_DEBUG",), "android": 31, "pin": "mali_panvk_zip_sha256"},
 }
 OPENGL = "opengl_freedreno.tzst"
 
@@ -37,7 +42,7 @@ def check(library, build):
 def meta(build):
     return json.dumps({
         "schemaVersion": 1, "name": build["id"], "description": build["source"], "author": "agvn.io",
-        "driverVersion": build["version"], "minApi": 28, "libraryName": build["library"],
+        "driverVersion": build["version"], "minApi": build.get("android", 28), "libraryName": build["library"],
     }, indent=2).encode("utf-8")
 
 
@@ -61,11 +66,25 @@ def turnip(build, library, notice, opengl=None):
     return files
 
 
+def pin(build):
+    with open(os.path.join(ROOT, "scripts", "agvn", "pins.txt"), encoding="utf-8") as f:
+        return dict(line.strip().split("=", 1) for line in f if "=" in line)[build["pin"]]
+
+
+def published(build, archive):
+    """The library and the notice of a driver its project publishes, out of that .zip."""
+    got = hashlib.sha256(read(archive)).hexdigest()
+    if got != pin(build):
+        sys.exit("make-driver-part: %s sai SHA-256: %s, pins.txt ghi %s" % (archive, got, pin(build)))
+    with zipfile.ZipFile(archive) as z:
+        return {name: z.read(name) for name in (build["library"], "NOTICE.txt")}
+
+
 def main(argv):
-    if len(argv) < 4 or argv[1] not in BUILDS:
+    if len(argv) < 3 or argv[1] not in BUILDS or ("pin" in BUILDS[argv[1]]) != (len(argv) == 3):
         sys.exit(__doc__)
     build = BUILDS[argv[1]]
-    files = turnip(build, *argv[2:])
+    files = (published if "pin" in build else turnip)(build, *argv[2:])
     check(files[build["library"]], build)
     os.makedirs(OUT, exist_ok=True)
     out = os.path.join(OUT, build["file"])

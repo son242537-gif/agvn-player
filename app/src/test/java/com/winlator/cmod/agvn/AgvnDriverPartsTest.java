@@ -22,7 +22,7 @@ import java.util.Map;
 
 /** The graphics drivers a phone may download: which phone gets which, the way back, and what a start does without one. */
 public class AgvnDriverPartsTest {
-    private static final AgvnDriverParts.Driver[] ALL = {AgvnDriverParts.TURNIP};
+    private static final AgvnDriverParts.Driver[] ALL = {AgvnDriverParts.TURNIP, AgvnDriverParts.PANVK};
 
     @Test
     public void aSnapdragonGetsTheNewTurnip() {
@@ -33,6 +33,36 @@ public class AgvnDriverPartsTest {
                 "PowerVR B-Series BXM-8-256", ""))
             assertNull(other, AgvnDriverParts.forPhone(other, 34));
         assertNull(AgvnDriverParts.forPhone(null, 34));
+    }
+
+    @Test
+    public void aMaliGetsPanvkWhenItsKernelIsNewEnough() {
+        for (String chip : Arrays.asList("G52 MC2", "G57", "G68 MC4", "G78 MP20", "G610 MC6", "G615-Immortalis MC11",
+                "G715", "G720-Immortalis MC12", "G925-Immortalis MC12", "G1-Ultra MC12"))
+            assertSame(chip, AgvnDriverParts.PANVK, AgvnDriverParts.forPhone("Mali-" + chip, 31));
+        for (String other : Arrays.asList("Mali-T860", "Mali-G310", "Mali-G1-Pro"))
+            assertNull(other, AgvnDriverParts.forPhone(other, 34));
+        assertNull("Android 11", AgvnDriverParts.forPhone("Mali-G57", 30));
+
+        int old = 1 << 16 | 33, fresh = 1 << 16 | 34, before = 11 << 16 | 38; // G57's kernel driver counts from 11.x
+        for (String chip : Arrays.asList("Mali-G615", "Mali-G715-Immortalis MC11", "Mali-G720", "Mali-G925", "Mali-G1-Ultra")) {
+            assertFalse(chip, AgvnKbase.fits(chip, old));
+            assertTrue(chip, AgvnKbase.fits(chip, fresh));
+        }
+        assertTrue(AgvnKbase.fits("Mali-G610", old));
+        assertTrue(AgvnKbase.fits("Mali-G57", before));
+        assertFalse("an app may not open it, or it did not answer", AgvnKbase.fits("Mali-G57", 0));
+        assertEquals("1.34", AgvnKbase.name(fresh));
+    }
+
+    @Test
+    public void theAppItselfStaysOnTheMaliPhonesOwnDriver() {
+        assertEquals("System", AgvnDriverParts.forDisplay(AgvnDriverParts.PANVK.id));
+        for (String same : Arrays.asList("System", DefaultVersion.WRAPPER_ADRENO, AgvnDriverParts.TURNIP.id, "v863"))
+            assertEquals(same, AgvnDriverParts.forDisplay(same));
+        assertNull(AgvnDriverParts.forDisplay(null));
+        assertEquals("it unpacks textures itself", "none", AgvnBcn.effective("auto", AgvnDriverParts.PANVK.id));
+        assertEquals("auto", AgvnBcn.effective("auto", "System"));
     }
 
     @Test

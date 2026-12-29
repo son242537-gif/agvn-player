@@ -9,7 +9,8 @@ public abstract class GPUInformation {
     }
 
     public static boolean isDriverSupported(String driverName, Context context) {
-        if (!isAdrenoGPU(context) && !driverName.equals("System"))
+        // AGVN: a driver the app downloads for this kind of GPU (Mali) is asked itself
+        if (!isAdrenoGPU(context) && !driverName.equals("System") && !com.winlator.cmod.agvn.AgvnDriverParts.isPart(driverName))
             return false;
 
         String renderer = getRenderer(driverName, context);

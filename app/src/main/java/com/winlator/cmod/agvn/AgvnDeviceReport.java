@@ -53,6 +53,10 @@ final class AgvnDeviceReport {
             lines.add("Vulkan của máy: " + AgvnDxvkPick.name(AgvnDxvkPick.systemVulkan(ctx)));
         } catch (Throwable ignored) {}
         try {
+            if (AgvnDeviceFacts.gpu(ctx).contains("Mali")) lines.add("Nhân Android: " + System.getProperty("os.version")
+                    + " · driver Mali trong nhân (kbase) " + AgvnKbase.name(AgvnKbase.read()));
+        } catch (Throwable ignored) {}
+        try {
             lines.add("CPU: " + cpu(AgvnDeviceFacts.cpuMaxKhz()));
         } catch (Throwable ignored) {}
         try {

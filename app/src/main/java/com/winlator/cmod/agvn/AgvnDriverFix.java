@@ -39,8 +39,10 @@ public final class AgvnDriverFix {
             backFirst(fixes, back(a, s));
             return;
         }
-        AgvnDriverParts.Driver d = AgvnDriverParts.forPhone(AgvnDeviceFacts.gpu(a), Build.VERSION.SDK_INT);
+        String gpu = AgvnDeviceFacts.gpu(a);
+        AgvnDriverParts.Driver d = AgvnDriverParts.forPhone(gpu, Build.VERSION.SDK_INT);
         if (tried.contains(ID) || d == null || !d.part.published()) return;
+        if (d == AgvnDriverParts.PANVK && !AgvnKbase.fits(gpu, AgvnKbase.read())) return; // its kernel driver is too old
         if (installed(a, d) && !DriverSafety.isUsable(a, d.id)) return; // here already, and it does not open the GPU
         String size = Formatter.formatShortFileSize(a, d.part.size);
         fixes.add(AgvnWineBuild.place(fixes),

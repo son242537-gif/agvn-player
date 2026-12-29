@@ -221,6 +221,10 @@ Nhờ hai, ba người chơi có máy Mali hoặc Adreno 6xx, 4-8 GB RAM: chơi 
 6. Mali, bộ giải texture của app: đổi DXVK sang 2.3.1 và "Kiểu giả lập BCn" sang `compute2`: hình đủ, đúng màu như 1.10.3.
    Rồi DXVK 1.10.3 với `compute`, sau đó `astc`: so RAM, FPS, thời gian nạp, chữ nhỏ, ảnh trong suốt; 30 phút mỗi kiểu
    không treo. `wine-cuoi.txt` có dòng `AGVN BCn: …`.
+7. Mali G57 và G610, Android 12 trở lên, driver mở PanVK (trước khi đăng gói: cài `panvk-mali-1.7.0.zip` từ tệp ở cấu hình driver của
+   game): `thiet-bi.txt` trong "Gửi nhật ký" có dòng "driver Mali trong nhân (kbase)" kèm số. Một game đang đen màn, một game Unity, một game Unreal, một
+   game DirectX 9: có hình không, màu đúng không, chơi 30 phút, có lúc RAM gần hết, máy không đứng. Rồi "Tự sửa lỗi": cách đầu là
+   "Quay về driver đồ họa trước", bấm một lần thì game chạy lại như cũ.
 
 **Làm nét hình trên máy tầm trung: đo trước, mặc định chưa đổi.** Máy mạnh mở game với bước làm nét SGSR bật sẵn, máy khác
 thì người chơi tự bật ở "Chỉnh đồ họa". Đo trên hai máy hạng Trung bình (một Snapdragon như 7s Gen 3 hay 870, một Mali), game
