@@ -68,7 +68,8 @@ Anh Sơn quyết định ngày 02/10/2026: app phát hành theo **GNU GPL phiên
       các bản vá ở nhánh `gamenative` của kho đó (commit `a893e7fe`).
     - Turnip 26.3.4 đã chuẩn bị, chưa đăng ([`hieu-nang-moi-may.md`](./hieu-nang-moi-may.md), "Driver đồ họa tải thêm"): Mesa của
       https://gitlab.freedesktop.org/mesa/mesa cùng năm commit của nhánh chính ghi trong `scripts/agvn/turnip/sources.lock`,
-      MIT; gói có tệp `NOTICE.txt`.
+      MIT; gói có tệp `NOTICE.txt`. OpenGL freedreno đi kèm (nếu dựng) thêm phần KGSL của Lucas Fryzek, lấy từ
+      https://github.com/lfdevs/mesa-for-android-container (commit `6fb40f7c`), MIT như Mesa.
   - libadrenotools và liblinkernsbypass: BSD-2-Clause. Bản vá cho Android 17 (trong `app/src/main/cpp/agvn/adrenotools.cmake`)
     là của Henrik Rydgård: https://github.com/bylaws/liblinkernsbypass/pull/6 (commit `6b345182`) và
     https://github.com/hrydgard/libadrenotools (commit `8e71ddf1`), cùng giấy phép.

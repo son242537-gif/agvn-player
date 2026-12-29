@@ -3,6 +3,7 @@ package com.winlator.cmod.agvn;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Rule;
@@ -20,6 +21,24 @@ public class AgvnGlDriverTest {
         assertNotEquals("zink", AgvnGlDriver.marker("zink")); // what containers stored for Ludashi's build
         assertEquals("zink@" + AgvnGlDriver.ZINK_REVISION, AgvnGlDriver.marker("zink"));
         assertEquals("freedreno", AgvnGlDriver.marker("freedreno"));
+        String pair = AgvnGlPair.marker(AgvnDriverParts.TURNIP.id); // a downloaded Turnip's own OpenGL
+        assertNotEquals("its files replace the app's freedreno", AgvnGlDriver.marker("freedreno"), pair);
+        assertEquals(AgvnDriverParts.TURNIP.id, AgvnGlPair.driver(pair));
+        for (String own : Arrays.asList("", "freedreno", AgvnGlDriver.marker("zink"))) assertNull(own, AgvnGlPair.driver(own));
+    }
+
+    @Test
+    public void aDownloadedTurnipBringsItsOwnOpenGl() throws Exception {
+        File drivers = tmp.newFolder("drivers");
+        String turnip = AgvnDriverParts.TURNIP.id, other = "turnip-of-the-player";
+        for (String id : Arrays.asList(turnip, other)) assertTrue(new File(drivers, id).mkdirs());
+        assertNull("a package without one", AgvnGlPair.in(drivers, turnip));
+        for (String id : Arrays.asList(turnip, other))
+            assertTrue(new File(drivers, id + "/" + AgvnGlPair.FILE).createNewFile());
+        assertEquals(new File(drivers, turnip + "/" + AgvnGlPair.FILE), AgvnGlPair.in(drivers, turnip));
+        assertNull("only from the app's own packages", AgvnGlPair.in(drivers, other));
+        assertNull(AgvnGlPair.in(drivers, "System"));
+        assertNull(AgvnGlPair.in(drivers, null));
     }
 
     @Test

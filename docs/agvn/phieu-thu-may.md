@@ -201,7 +201,8 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 14. Driver tải thêm (chỉ khi gói đã đăng): game Windows → "Tự sửa lỗi" → "Hình có đốm đen, mảng đen, sọc hoặc sai màu", bấm "Vẫn còn lỗi" tới "Thử driver
     đồ họa …". App hỏi tải. Bấm "Để sau": game mở bằng driver cũ, lần sau không hỏi. Chọn lại rồi bấm "Tải": game vào được;
     `thiet-bi.txt` ghi driver mới là `ok`. Vào "Tự sửa lỗi" lần nữa: cách đầu là "Quay về driver đồ họa trước", bấm một lần là
-    game chạy driver cũ. Game khác không đổi driver. Bảng 20 loại game: "Driver đồ họa tải thêm" ở `hieu-nang-moi-may.md`.
+    game chạy driver cũ. Game khác không đổi driver. Gói có OpenGL đi kèm: một game OpenGL (Godot 3) ở driver đó, `su-kien.txt`
+    có "OpenGL: freedreno đi cùng driver …"; mở xen kẽ với một game OpenGL ở driver cũ, cả hai đều có hình. Bảng 20 loại game: "Driver đồ họa tải thêm" ở `hieu-nang-moi-may.md`.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

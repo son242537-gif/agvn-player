@@ -153,9 +153,9 @@ public final class AgvnDoctor {
         if (AgvnOpenGlCheck.zinkFailed(ev.lines)) AgvnOpenGlCheck.failed(ctx, s); // no more WineD3D with this driver
         boolean noFreedreno = AgvnOpenGlCheck.freedrenoFailed(ev.lines) && AgvnOpenGlCheck.freedrenoFailed(ctx); // new
         if (noFreedreno && timed && ev.endedEarly()) { // the game failed for it alone: nothing else to say of it
-            boolean again = AgvnAutoStart.again(ctx, s); // at once, now with Zink
-            AgvnSessionLog.event("Driver OpenGL freedreno không mở được GPU của máy này: từ giờ OpenGL chạy qua Vulkan"
-                    + " (Zink)" + (again ? ", và game được mở lại ngay" : ""));
+            boolean again = AgvnAutoStart.again(ctx, s); // at once, now with another OpenGL driver
+            AgvnSessionLog.event("Driver OpenGL freedreno không mở được GPU của máy này: từ giờ app dùng driver OpenGL khác"
+                    + (again ? ", và game được mở lại ngay" : ""));
             AgvnProblemCatalog.Finding switched = catalog(ctx).finding(AgvnOpenGlCheck.SWITCHED, Collections.emptyMap());
             if (!again && switched != null) AgvnDoctorStore.ask(ctx, s, switched); // else the game closed without a word
             return;

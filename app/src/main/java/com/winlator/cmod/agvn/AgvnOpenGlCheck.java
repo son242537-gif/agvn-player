@@ -102,9 +102,11 @@ public final class AgvnOpenGlCheck {
 
     /** freedreno's OpenGL did not open this phone's GPU: from now on Zink. True when it was not known before. */
     static boolean freedrenoFailed(Context ctx) {
+        String installed = AgvnGlDriver.installed(ImageFs.find(ctx).getRootDir());
+        if (AgvnGlPair.failed(ctx, installed)) return true; // a downloaded driver's: says nothing of the bundled one
         if (freedrenoUnusable(ctx)) return false;
         // with another driver's files there, or none, "kgsl" fails whatever the GPU is (AgvnGlDriver)
-        if (!"freedreno".equals(AgvnGlDriver.installed(ImageFs.find(ctx).getRootDir()))) return false;
+        if (!"freedreno".equals(installed)) return false;
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                 .putBoolean(freedrenoKey(FREEDRENO_BUILD), true).apply();
         Log.i(TAG, "freedreno's OpenGL does not open this GPU: OpenGL goes through Zink from now on");
@@ -138,13 +140,22 @@ public final class AgvnOpenGlCheck {
         return failedHere(ctx) || notKnown(DriverSafety.getGpuRenderer(ctx));
     }
 
+    /** The same for a game on {@code vulkanDriver}, which may have brought a freedreno of its own ({@link AgvnGlPair}). */
+    public static String openGl(Context ctx, String graphicsDriver, String vulkanDriver) {
+        return AgvnGlPair.of(ctx, graphicsDriver, vulkanDriver) != null ? "freedreno" : openGl(ctx, graphicsDriver);
+    }
+
     /** The OpenGL driver for {@code graphicsDriver}: "freedreno" with Turnip unless it failed, else "zink". */
-    public static String openGl(Context ctx, String graphicsDriver) {
+    private static String openGl(Context ctx, String graphicsDriver) {
         return "freedreno".equalsIgnoreCase(graphicsDriver) && !freedrenoUnusable(ctx) ? "freedreno" : "zink";
     }
 
     /** At the start of a session: why a Turnip game's OpenGL goes through Zink, when it does. */
-    public static void noteAtStart(Context ctx, String graphicsDriver) {
+    public static void noteAtStart(Context ctx, String graphicsDriver, String vulkanDriver) {
+        if (AgvnGlPair.of(ctx, graphicsDriver, vulkanDriver) != null) {
+            AgvnSessionLog.event("OpenGL: freedreno đi cùng driver " + vulkanDriver);
+            return;
+        }
         if (!"freedreno".equalsIgnoreCase(graphicsDriver) || !freedrenoUnusable(ctx)) return;
         if (failedHere(ctx)) {
             AgvnSessionLog.event("OpenGL chạy qua Vulkan (Zink): driver OpenGL freedreno không mở được GPU của máy này"

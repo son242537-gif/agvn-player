@@ -66,6 +66,10 @@ class DriverPart(unittest.TestCase):
         self.assertIn('new Driver("%s", AgvnParts.TURNIP_26_3,' % meta["name"], text(AGVN, "AgvnDriverParts.java"))
         self.assertIn('"agvn/%s"' % name, text(AGVN, "AgvnParts.java"))
         self.assertEqual(data, self.make("turnip", lib, notice)[1], "the same file each time")
+        # with the OpenGL of the same Mesa, under the name the app looks for
+        opengl = self.make("turnip", lib, notice, self.file("gl.tzst", b"gl"))[2]
+        name = re.search(r'FILE = "([^"]+)"', text(AGVN, "AgvnGlPair.java")).group(1)
+        self.assertEqual(b"gl", opengl[name])
 
     def test_a_library_without_a_chip_the_app_offers_it_for_is_refused(self):
         notice = self.file("license.rst", b"MIT")
@@ -82,6 +86,7 @@ class DriverPart(unittest.TestCase):
         tag, tag_object, commit = re.search(r"^mesa (\S+) (\S+) (\S+) https://", lock, re.M).groups()
         self.assertIn(tag.replace("mesa-", ""), self.script.BUILDS["turnip"]["says"])
         self.assertEqual(tag_object == "-", commit == "-")  # both, once the tag is there
+        self.assertRegex(lock, r"(?m)^kgsl [0-9a-f]{40} https://\S+$")
 
 
 if __name__ == "__main__":

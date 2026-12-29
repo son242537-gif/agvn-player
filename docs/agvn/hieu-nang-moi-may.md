@@ -168,6 +168,22 @@ Làm gói (PC này không có Linux nên **chưa dựng được**; cần máy L
 4. `gh release upload thanh-phan-1 app\agvn-downloads\turnip-26.3.4.zip --repo son242537-gif/agvn-player`, rồi ghi hai số vào
    `AgvnParts.TURNIP_26_3`. Từ lúc đó app mời tải, và script đăng bản dừng nếu `thanh-phan-1` chưa có gói.
 
+**OpenGL cùng một Mesa với Turnip** (`AgvnGlPair`). Trong app, Turnip và OpenGL freedreno lấy từ hai bản Mesa khác nhau, nên
+có máy mở được phần này mà không mở được phần kia: Adreno 825 chạy Turnip nhưng OpenGL phải qua Zink. Gói Turnip tải thêm
+chứa được cả `opengl_freedreno.tzst` dựng từ đúng cây Mesa đó. Game đang ở driver này thì dùng nó; không mở được GPU thì app
+nhớ lại và lần sau dùng freedreno có sẵn, rồi mới tới Zink. Game khác không bị động tới.
+
+Dựng: `build-turnip.sh`, rồi `scripts/agvn/zink/build-zink.sh`, rồi `scripts/agvn/turnip/build-opengl.sh`, cuối cùng
+`build-turnip.sh build/agvn-turnip/opengl_freedreno.tzst` để đóng chung. Mesa gốc không có phần OpenGL chạy trên nhân Android
+(KGSL). Script lấy phần đó từ một nhánh cộng đồng, viết cho Mesa 25.3, nên có thể phải sửa tay cho 26.3: nó sẽ dừng và chỉ
+đúng tệp. Không làm được phần này thì gói Turnip vẫn đăng một mình được, OpenGL chạy như bây giờ.
+
+**Zink mới hơn: chưa làm gói, đo trước.** Zink trong app là 25.1.9. Từ 25.3, Zink không mở với driver thiếu `nullDescriptor`; từ
+26.2 nó cần thêm `VK_KHR_maintenance5`. Driver của Mali và nhiều máy đời cũ thiếu, nên 25.1.9 phải ở lại cho mọi máy. Bản 26.3 chỉ
+đáng làm cho máy có Turnip mới hoặc driver mở cho Mali, và chỉ khi đo thấy hơn: cùng ba game OpenGL (Godot 3, RPG Maker XP trên
+Windows, một game WineD3D), cùng cảnh, 25.1.9 rồi 26.3, ghi FPS, RAM và hình. Đổi thẻ Mesa trong
+`scripts/agvn/zink/sources.lock` rồi dựng ở một nhánh thử; đừng thay `opengl_zink.tzst` của bản phát hành.
+
 So với Turnip trong app, mỗi game cùng một cảnh, trên ba đời chip (một máy Adreno 6xx, một 7xx, một 8xx; có máy 710, 720 hoặc
 722 thì thêm). Ghi: hình đúng không, FPS trung bình và thấp nhất trong 5 phút, RAM cao nhất, số lần văng hay đứng trong 30
 phút. Chạy lần hai mới ghi FPS, vì lần đầu driver mới phải làm lại bộ đệm shader.
