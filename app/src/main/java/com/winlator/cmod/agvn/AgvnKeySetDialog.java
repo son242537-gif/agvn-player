@@ -83,6 +83,11 @@ final class AgvnKeySetDialog {
         });
         list[0] = builder.create();
         AgvnBindingPicker.show(a, list[0]);
+        android.widget.ListView view = list[0].getListView();
+        if (view == null) return;
+        // Android goes to the marked row: AGVN's layouts are last, so the player's own sets were above, out of sight
+        view.setSelection(0);
+        view.setScrollbarFadingEnabled(false);
     }
 
     private static void load(Activity a, Host host, File dir, AgvnKeySets.Entry set) {
