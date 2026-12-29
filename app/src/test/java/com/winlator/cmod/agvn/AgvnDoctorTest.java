@@ -42,7 +42,7 @@ public class AgvnDoctorTest {
     private static final Set<String> CONDITIONS = new HashSet<>(Arrays.asList("failed", "no-start", "crash", "ended",
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",
-            "closed-on-start", "froze", "chromium", "helper-exe", "guarded", "media-new", "gpu-room", "killed-ram-limit",
+            "closed-on-start", "dx12-ended", "froze", "chromium", "helper-exe", "guarded", "media-new", "gpu-room", "killed-ram-limit",
             "swapchain-last", "gpu-stopped", "dotnet-crash", "movie-end", "windows", "at-rest", "loading"));
     static AgvnProblemCatalog catalog;
 

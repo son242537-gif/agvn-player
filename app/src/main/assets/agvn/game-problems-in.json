@@ -280,6 +280,10 @@
       "title": "Game langsung tertutup setelah dibuka",
       "cause": "Game tertutup sebelum tampil dan tidak meninggalkan error yang bisa dibaca aplikasi."
     },
+    "dx12-ended": {
+      "title": "Game tertutup saat membuka DirectX 12",
+      "cause": "Game memuat DirectX 12, lalu tertutup sendiri sebelum menggambar satu frame pun. Aplikasi hanya menyalakan DirectX 12 jika Anda memilihnya, karena ada game yang berjalan lebih baik dengan DirectX 11."
+    },
     "parts-changed": {
       "title": "Game tidak tampil sejak aplikasi diperbarui",
       "cause": "Game ini dulu berjalan baik dengan versi aplikasi sebelumnya. Sejak diperbarui, dua kali dibuka berturut-turut game tidak tampil, dan beberapa bagian untuk menjalankan game sudah berbeda. \"Jalankan seperti dulu\" memakai lagi bagian lama yang masih ada di ponsel. Jika tidak membantu, silakan kirim log."

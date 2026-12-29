@@ -280,6 +280,10 @@
       "title": "The game closes right after opening",
       "cause": "The game closed before showing anything and left no error the app can read."
     },
+    "dx12-ended": {
+      "title": "The game closes when it opens DirectX 12",
+      "cause": "The game loaded DirectX 12, then closed before drawing a single frame. The app turns DirectX 12 on only when you choose to, because some games run better with DirectX 11."
+    },
     "parts-changed": {
       "title": "The game shows nothing since the app was updated",
       "cause": "The game used to run well with the previous version of the app. Since the update it has shown nothing in two starts in a row, and some of the parts that run the game are different now. \"Run as before\" uses the old parts that are still on the phone. If that doesn't help, please send the logs."

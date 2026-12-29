@@ -280,6 +280,10 @@
       "title": "Nagsara ang game pagkabukas",
       "cause": "Nagsara ang game bago lumabas ang larawan at walang iniwang error na mababasa ng app."
     },
+    "dx12-ended": {
+      "title": "Nagsasara ang game pagbukas ng DirectX 12",
+      "cause": "Ni-load ng game ang DirectX 12, tapos kusang nagsara bago makaguhit ng kahit isang frame. Bubuksan lang ng app ang DirectX 12 kapag pinili mo, dahil may mga game na mas maganda ang takbo sa DirectX 11."
+    },
     "parts-changed": {
       "title": "Walang lumalabas sa game mula nang i-update ang app",
       "cause": "Maayos na tumatakbo dati ang game sa nakaraang bersyon ng app. Mula nang i-update, dalawang sunod na bukas na walang lumabas, at iba na ang ilang bahaging nagpapatakbo sa game. Ginagamit ng \"Patakbuhin gaya ng dati\" ang mga lumang bahaging nasa phone pa. Kung hindi makatulong, pakipadala ang logs."

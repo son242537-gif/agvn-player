@@ -63,7 +63,10 @@ final class AgvnDx12 {
 
     /** For "Tự sửa lỗi": the game ended early and had loaded DirectX 12. After the rest of the evidence is in. */
     static void into(AgvnEvidence ev) {
-        if (loaded && ev.endedEarly()) ev.params.put(PARAM, "1");
+        if (!loaded || !ev.endedEarly()) return;
+        ev.params.put(PARAM, "1");
+        // "DirectX 12 is not supported", OK: its splash was no picture of the game's
+        ev.dx12Ended = ev.endedByGame && ev.exitKnown && !ev.exitClean && !ev.unseen && !AgvnOwnWindow.framed();
     }
 
     /** VKD3D for the game of {@code finding}, or null when it did not load DirectX 12 or VKD3D would not run here. */

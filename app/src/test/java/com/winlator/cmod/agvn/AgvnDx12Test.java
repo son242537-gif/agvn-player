@@ -32,6 +32,20 @@ public class AgvnDx12Test {
         assertEquals("version=2.3.1,framerate=0,vkd3dVersion=2.14.1", AgvnDx12.apply(config, AgvnVkd3d.VERSION));
     }
 
+    /** A sample that shows a splash, loads d3d12.dll and leaves with code 1: nothing was offered (30/12/2026). */
+    @Test
+    public void aGameThatLeavesAfterItsSplashIsRecognised() throws Exception {
+        AgvnDoctorTest.load();
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.endedByGame = ev.started = ev.windowSeen = ev.bigWindowSeen = ev.exitKnown = true;
+        ev.seconds = 14;
+        ev.shownS = 13;
+        assertEquals("a game that ended for another reason", null, AgvnDoctorTest.catalog.find(ev));
+        ev.dx12Ended = true;
+        assertEquals("dx12-ended", AgvnDoctorTest.catalog.find(ev).id());
+        assertTrue(AgvnDoctorTest.catalog.byId("dx12-ended").fixes.contains(AgvnDx12.FIX));
+    }
+
     /** UE 5.8 games stopped with it as they started: the player decides. */
     @Test
     public void theAppNeverTurnsItOnByItself() throws Exception {

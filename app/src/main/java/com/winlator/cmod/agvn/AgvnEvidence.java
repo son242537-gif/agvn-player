@@ -92,6 +92,8 @@ final class AgvnEvidence {
     static final long LOADING_FILES_MS = 15_000;
     /** MB the game grew by in RAM, and read, in its last seconds without a frame ({@link AgvnStillLoading#into}). */
     long ramMb, readMb;
+    /** It loaded DirectX 12 and left with an error code before a frame of its own ({@link AgvnDx12#into}). */
+    boolean dx12Ended;
     /** Seconds from the game's first frame to its last (-1: none). */
     long shownS = -1;
     /** Seconds from the start of its last stretch of frames after a long gap to its end (-1: none), presses in it. */
@@ -141,6 +143,7 @@ final class AgvnEvidence {
             case "crash": return crashed || crashCode();
             case "module-code": return crashed && AgvnEmulatorNoExec.moduleCode(lines);
             case "closed-on-start": return closedOnStart();
+            case "dx12-ended": return dx12Ended;
             case "ended": return crashed || endedByGame;
             case "gpu-stopped": return AgvnGpuLost.stopped(this);
             case "ended-early": return endedEarly();

@@ -5590,6 +5590,8 @@ POCO F8 Pro, app 0.1.102, Proton 9, DXVK 2.3.1.
   (import) của exe không có DLL đó. Từ sau bản 0.1.148, app nhìn các DLL trong tiến trình của game lúc đang mở
   (`AgvnDx12`): game đã nạp `d3d12.dll` của Wine rồi tắt trong phút đầu thì "Tự sửa lỗi" có thêm "Bật phần chạy
   DirectX 12 của app (VKD3D)". Chỉ có nút khi driver có Vulkan 1.3 và lần mở dùng DXVK 2.x. App không bao giờ tự bật.
+  Game có hiện cửa sổ chờ, nạp `d3d12.dll` rồi thoát với mã lỗi mà chưa đưa ra khung hình nào thì bảng "Game tắt khi mở
+  DirectX 12" (`dx12-ended`) tự hiện.
 
 ### Lỗi 3: engine Magine
 
