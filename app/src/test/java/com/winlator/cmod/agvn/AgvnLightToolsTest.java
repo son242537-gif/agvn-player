@@ -9,6 +9,8 @@ import static org.junit.Assert.assertTrue;
 
 import android.view.KeyEvent;
 
+import com.winlator.cmod.R;
+
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -44,6 +46,16 @@ public class AgvnLightToolsTest {
         assertFalse(vn.elements.get(5).round); // a pill
         assertEquals("MOUSE_SCROLL_UP", vn.elements.get(1).bindings[0]);
         assertTrue(AgvnLightLayout.parse("vn", "not json").elements.isEmpty());
+    }
+
+    @Test
+    public void theMenuSaysWhetherTheGameWaitsBehindIt() {
+        AgvnLightTools.Host easyRpg = new AgvnEasyRpgHost(null), renpy = new AgvnRenpyHost(null), godot = new AgvnGodotHost(null);
+        assertEquals("EasyRPG Player has a pause of its own", R.string.agvn_nc_light_paused, AgvnLightMenu.subtitle(easyRpg));
+        for (AgvnLightTools.Host host : new AgvnLightTools.Host[]{renpy, godot}) {
+            assertEquals(host.runner(), R.string.agvn_light_subtitle, AgvnLightMenu.subtitle(host));
+            host.pause(true); // nothing, and no error
+        }
     }
 
     @Test
@@ -83,6 +95,54 @@ public class AgvnLightToolsTest {
         assertEquals(-1, AgvnLightGeometry.padPart(pad, cx + 5, cy + 5, w, h)); // dead zone
         assertEquals(1, AgvnLightGeometry.padPart(pad, cx + 600, cy, w, h)); // slid past the edge, still steering
         assertArrayEquals(new float[]{0.5f, 1f}, AgvnLightGeometry.moved(1300, 5000, 100, 0, w, h), 1e-6f);
+    }
+
+    /** Aslant with two arrows at once, where the game can walk so: Godot, and web games that are not RPG Maker's. */
+    @Test
+    public void aPadHasEightDirectionsWhereTheGameHas() throws Exception {
+        AgvnLightLayout.Element pad = layout(AgvnLayouts.RPG).elements.get(0);
+        int w = 2400, h = 1080;
+        int[][] eight = {{0}, {0, 1}, {1}, {1, 2}, {2}, {2, 3}, {3}, {0, 3}}; // up, up and right, right, ...
+        int[] seen = new int[8];
+        for (int degree = 0; degree < 360; degree++) {
+            double a = Math.toRadians(degree);
+            float x = pad.x * w + (float) Math.sin(a) * 90, y = pad.y * h - (float) Math.cos(a) * 90;
+            int[] parts = AgvnLightGeometry.padParts(pad, x, y, w, h, true);
+            assertEquals("the stronger one is the same", AgvnLightGeometry.padPart(pad, x, y, w, h), parts[0]);
+            int[] sorted = parts.clone();
+            java.util.Arrays.sort(sorted);
+            int turn = Math.round(degree / 45f) % 8;
+            assertArrayEquals(degree + " degrees", eight[turn], sorted);
+            seen[turn]++;
+            assertArrayEquals("four directions as before", new int[]{parts[0]}, AgvnLightGeometry.padParts(pad, x, y, w, h, false));
+        }
+        for (int n : seen) assertTrue("an eighth of the circle each: " + n, n >= 44 && n <= 46);
+        assertEquals("the dead zone", 0, AgvnLightGeometry.padParts(pad, pad.x * w + 5, pad.y * h + 5, w, h, true).length);
+
+        assertTrue(new AgvnGodotHost(null).eightWay());
+        assertFalse(new AgvnRenpyHost(null).eightWay());
+        assertFalse(new AgvnEasyRpgHost(null).eightWay()); // RPG Maker 2000 and 2003; XP to Ace have the default too
+        for (String core : new String[]{"rpg_core.js", "rmmz_core.js"}) { // a web game: all but these
+            File game = tmp.newFolder();
+            assertTrue(new File(game, "js").mkdirs());
+            assertFalse(AgvnHtmlHost.rpgMaker(game));
+            Files.write(new File(game, "js/" + core).toPath(), new byte[1]);
+            assertTrue(core, AgvnHtmlHost.rpgMaker(game));
+        }
+    }
+
+    /** One switch with the Windows games: a choice made here waits in the file until one of them starts. */
+    @Test
+    public void vibrationIsAsTheWindowsGamesHaveItUntilItIsSet() throws Exception {
+        File dir = tmp.newFolder("vibrates");
+        AgvnLightPrefs prefs = new AgvnLightPrefs(dir);
+        assertNull(prefs.vibrates());
+        prefs.setVibrates(true);
+        assertEquals(true, new AgvnLightPrefs(dir).vibrates());
+        prefs.setVibrates(false);
+        assertEquals("turned off here, whatever the Windows games have", false, new AgvnLightPrefs(dir).vibrates());
+        prefs.setVibrates(null);
+        assertNull(new AgvnLightPrefs(dir).vibrates());
     }
 
     @Test

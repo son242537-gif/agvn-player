@@ -102,7 +102,7 @@
     },
     "froze-loading": {
       "title": "The game isn't frozen: it is loading its data very slowly",
-      "cause": "The game hasn't drawn anything yet but is still opening its data files, one after another (Wolf RPG and RPG Maker games with thousands of loose files). Each file opened on Android's shared storage is much slower than on a PC, so the game can take 1-3 minutes before it shows. Open it again and wait longer; if it is still black after 5 minutes, send the logs to AGVN."
+      "cause": "The game hasn't drawn anything yet but is still loading its data: it keeps opening files, reading the phone's storage or taking more RAM (common with Wolf RPG and RPG Maker games that have a lot of data). This is much slower on a phone than on a PC, so the game can take 1-5 minutes before it shows. Open it again and wait longer; if it is still black after 10 minutes, send the logs to AGVN."
     },
     "froze-probing": {
       "title": "The game searched tens of thousands of times for a file that isn't there",
@@ -114,7 +114,7 @@
     },
     "dxvk-map-32": {
       "title": "The game's 32-bit version can't use graphics memory",
-      "cause": "The game is running its 32-bit version. With the chosen graphics driver, DXVK (which turns DirectX into Vulkan) can't give graphics memory to 32-bit programs, so it can't create DirectX and the game draws nothing, even though its window is open. Ren'Py games too: when OpenGL doesn't work, they draw with DirectX. The game's 64-bit version, if it has one, doesn't have this limit. Changing the DXVK version won't help."
+      "cause": "The game is running its 32-bit version. With the chosen graphics driver, DXVK (which turns DirectX into Vulkan) can't give graphics memory to 32-bit programs, so it can't create DirectX and the game draws nothing, even though its window is open. Ren'Py games too: when OpenGL doesn't work, they draw with DirectX. The game's 64-bit version, if it has one, doesn't have this limit. Changing the DXVK version won't help. Changing the graphics memory type may help: the app then asks the driver for memory in another way. Try the options one at a time."
     },
     "gpu-refused": {
       "title": "The graphics driver won't give the game memory, though there's room",
@@ -179,6 +179,14 @@
     "bad-exe": {
       "title": "The game's exe has the wrong format",
       "cause": "Wine says \"Bad EXE format\": the file being opened isn't a Windows program Wine can run. It may be broken or not fully copied, a very old program (16-bit or DOS), or not the game's exe at all. Copy the game folder again from the original, or add the game again with its correct exe: \"Add game\" → \"Pick another folder\", open the game's folder and tap that file."
+    },
+    "killed-ram-limit-saved": {
+      "title": "The game used more RAM than the phone allows",
+      "cause": "Android closed the game because this phone lets each app use only a certain amount of RAM, even when RAM is free, and the game still went over it with the highest RAM saving the app can give it. The app can't raise this limit, and closing other apps won't help. When you switch to another app, the limit is even lower. Save often, above all before you switch to another app."
+    },
+    "killed-ram-limit": {
+      "title": "The game used more RAM than the phone allows",
+      "cause": "Android closed the game because this phone lets each app use only a certain amount of RAM, even when RAM is free. The app can't raise this limit, and closing other apps won't help. When you switch to another app, the limit is even lower, so save your game before you switch. From the next start, the app uses this game's highest RAM saving level."
     },
     "killed-low-memory-saved": {
       "title": "The phone ran out of RAM and closed the game",

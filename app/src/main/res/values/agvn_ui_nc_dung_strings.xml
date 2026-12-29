@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the app's own update, and of the parts it downloads when they are needed. -->
+<resources>
+    <string name="agvn_nc_update_bad">Bản bạn đang dùng có lỗi, nên cập nhật.</string>
+    <!-- %1$s: one of the two names below; %2$s: its size -->
+    <string name="agvn_nc_part_ask">%1$s không nằm sẵn trong app, để app nhẹ hơn. App sẽ tải nó (%2$s) một lần từ trang phát hành của AGVN Player trên GitHub.</string>
+    <string name="agvn_nc_part_music">Nhạc nền Big Picture</string>
+    <string name="agvn_nc_part_prefix">Gói khởi tạo Proton 9 x86_64</string>
+</resources>

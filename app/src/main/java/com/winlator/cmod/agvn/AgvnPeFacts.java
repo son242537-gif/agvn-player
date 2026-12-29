@@ -89,8 +89,8 @@ final class AgvnPeFacts {
         }
     }
 
-    /** The PE headers {@link #describe} and {@link #imports} read. */
-    private static final class Header {
+    /** The PE headers {@link #describe} and {@link #imports} read, and {@link AgvnAnsiPath}. */
+    static final class Header {
         int machine, count, flags, dirs, entries;
         byte[] opt, table;
         long base;
@@ -152,7 +152,7 @@ final class AgvnPeFacts {
     }
 
     /** The file offset of {@code rva}, through the section that holds it; -1 when none does. */
-    private static long offset(byte[] table, long rva) {
+    static long offset(byte[] table, long rva) {
         if (rva <= 0) return -1;
         for (int i = 0; i + 40 <= table.length; i += 40) {
             long va = u32(table, i + 12), span = Math.max(u32(table, i + 8), u32(table, i + 16));

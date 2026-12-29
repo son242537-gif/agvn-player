@@ -1,5 +1,5 @@
 # AGVN Player (agvn.io) - MIT License (see LICENSE).
-# Checks app/src/main/assets/agvn/mkxp-z/agvn_env.rb (Windows' folder variables on a phone) on a PC, with any Ruby:
+# Checks app/src/main/assets/agvn/mkxp-z/agvn_env.rb (Windows' variables on a phone) on a PC, with any Ruby:
 #   ruby scripts/agvn/mkxp-z/test-agvn-env.rb
 # The Windows drive here is a new one, with the folders the app's container pattern has. Written for Ruby 1.8: no
 # syntax newer than that.
@@ -8,6 +8,7 @@ SCRIPT = File.expand_path('../../../app/src/main/assets/agvn/mkxp-z/agvn_env.rb'
 NAMES = %w[ALLUSERSPROFILE APPDATA CommonProgramFiles CommonProgramFiles(x86) CommonProgramW6432 HOME HOMEDRIVE
            HOMEPATH LOCALAPPDATA ProgramData ProgramFiles ProgramFiles(x86) ProgramW6432 PUBLIC SystemDrive SystemRoot
            TEMP TMP USERPROFILE windir]
+PEOPLE = %w[USERNAME USER COMPUTERNAME]
 TMP = File.join(ENV['TMPDIR'] || '/tmp', "agvn-env-#{$$}")
 DRIVE = File.join(TMP, 'drive_c')
 NEW = ['', '/windows', '/Program Files', '/Program Files/Common Files', '/Program Files (x86)',
@@ -35,7 +36,7 @@ end
 
 Dir.mkdir(TMP)
 NEW.each { |path| Dir.mkdir(DRIVE + path) }
-NAMES.each { |name| ENV.delete(name) } # a PC with Windows has them, a phone has none
+(NAMES + PEOPLE).each { |name| ENV.delete(name) } # a PC with Windows has them, a phone has none
 check 'without them the script stops, as in the report', (rtp? rescue $!.class), TypeError
 
 ENV['TMP'] = '/data/local/tmp'
@@ -51,6 +52,7 @@ check 'the user\'s folders', %w[USERPROFILE APPDATA LOCALAPPDATA TEMP].map { |na
 check 'the home folder in two parts, the old way', ENV['HOMEDRIVE'] + ENV['HOMEPATH'], ENV['USERPROFILE']
 check 'program folders as a 32-bit program sees them', [ENV['ProgramFiles'], ENV['ProgramW6432']],
       [DRIVE + '/Program Files (x86)', DRIVE + '/Program Files']
+check 'the user and the computer as Wine names them', PEOPLE.map { |name| ENV[name] }, %w[xuser xuser LOCALHOST]
 check 'a name in any letter case', [ENV['AppData'], ENV['appdata'], ENV['COMMONPROGRAMFILES'], ENV['WinDir']],
       [ENV['APPDATA'], ENV['APPDATA'], ENV['CommonProgramFiles'], DRIVE + '/windows']
 check 'a name nothing has is nil', ENV['AGVN_NO_SUCH_NAME'], nil

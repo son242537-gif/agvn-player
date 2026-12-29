@@ -108,8 +108,9 @@ public final class DiagnosticsExporter {
 
     /**
      * The last "Chạy nhẹ" run as {@link AgvnLightSession} keeps it ("chay-nhe.txt": runner, game, whether its first
-     * screen came up, its error) and, for Ren'Py, the logs it wrote ("renpy/"). Such a run leaves no session folder
-     * unless it crashed: Summer Time Saga's "No module named 'saga'" was only in logcat (26/11/2026).
+     * screen came up, its error) and, for Ren'Py, the logs it wrote ("renpy/"). A run has no session folder until the
+     * library has seen it end ({@link AgvnLightLog}): Summer Time Saga's "No module named 'saga'" was only in logcat
+     * (26/11/2026).
      */
     private static void lightRun(Context ctx, ZipOutputStream out) throws IOException {
         File now = new File(ctx.getFilesDir(), AgvnLightSession.FILE);

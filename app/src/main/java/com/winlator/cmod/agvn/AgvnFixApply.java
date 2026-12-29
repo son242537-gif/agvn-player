@@ -68,7 +68,9 @@ final class AgvnFixApply {
             case "dxvk-other":
             case "dxvk-old":
             case "dxvk-arm64ec":
+            case AgvnSarek.ID: // the start from the library downloads and installs it first (AgvnSarek.prepare)
                 s.putExtra("dxwrapperConfig", AgvnFixEdits.withConfigValue(AgvnFixes.dxvkConfig(s), "version", fix.to, ','));
+                AgvnBcnLayer.follow(s, AgvnDeviceFacts.gpu(a), fix.to); // on a Mali: what unpacks this one's textures
                 break;
             case "driver-other":
                 s.putExtra("graphicsDriverConfig", AgvnFixEdits.withConfigValue(AgvnFixes.driverConfig(s), "version", fix.to, ';'));
@@ -76,11 +78,16 @@ final class AgvnFixApply {
             case AgvnGpuAlloc.FIX:
                 s.putExtra("graphicsDriverConfig", AgvnGpuAlloc.withHidden(AgvnFixes.driverConfig(s)));
                 break;
+            case AgvnMemoryType.FIX_OPAQUE:
+            case AgvnMemoryType.FIX_AHB:
+                s.putExtra("graphicsDriverConfig", AgvnFixEdits.withConfigValue(AgvnFixes.driverConfig(s), AgvnMemoryType.KEY, fix.to, ';'));
+                break;
             case "wined3d":
             case "dxvk-back":
                 s.putExtra("dxwrapper", fix.to);
                 break;
             case "ue-wait":
+            case "unity-gfx-direct":
                 s.putExtra("execArgs", AgvnFixEdits.withArgs(s.getExtra("execArgs"), fix.to));
                 break;
             case "godot-renderer":
@@ -107,6 +114,9 @@ final class AgvnFixApply {
             case "wine-mono":
                 s.putExtra(AgvnWineMono.EXTRA, fix.to); // the next start unpacks it (AgvnWineMono.prepare)
                 break;
+            case AgvnFexNew.FIX: // the next start from the library downloads and installs it first (AgvnFexNew.prepare)
+                AgvnFexNew.apply(s, fix);
+                break;
             case AgvnWine10Fix.ID: // to Proton 10 at the next start, unpacked first if it is not yet
                 AgvnWine10Fix.apply(a, s);
                 break;
@@ -119,7 +129,8 @@ final class AgvnFixApply {
                 boolean eleven = AgvnWine11.runs(s.container);
                 AgvnGameMove.request(s, old); // the next start moves it back to the Wine it had
                 // and the Wine it failed on is not offered to it again
-                s.putExtra(eleven ? AgvnWine11.EXTRA_NOT : AgvnGameMove.EXTRA_NOT_TEN, "1");
+                s.putExtra(eleven ? AgvnWine11.EXTRA_NOT : AgvnGameMove.EXTRA_NOT_TEN,
+                        (eleven ? AgvnWine11.BUILDS : AgvnWine10.BUILDS).failedOn(s.container.getWineVersion()));
                 break;
             }
             case "run-windows": // for a problem the game has on "Chạy nhẹ", which is then not offered back to it
@@ -157,8 +168,10 @@ final class AgvnFixApply {
         s.saveData();
         // Going back keeps the fixes tried (only a good run forgets them, AgvnGoodConfig.setGood): one that did not help
         // was offered again. A fix is kept with what it set: not the player's change (AgvnGoodConfig.changedByPlayer).
-        if (!fix.id.equals("restore-good") && !fix.id.equals("reset"))
+        if (!fix.id.equals("restore-good") && !fix.id.equals("reset")) {
             AgvnGoodConfig.addTried(state, fix.id, was, AgvnGoodConfig.snapshot(s));
+            AgvnFailedFix.putOn(state, fix, was, AgvnGoodConfig.snapshot(s));
+        }
         AgvnGoodConfig.save(a, s, state);
         Log.i(TAG, "fix " + fix.id + (fix.to != null ? " -> " + fix.to : "") + " for " + s.name);
         return true;
@@ -166,7 +179,7 @@ final class AgvnFixApply {
 
     /**
      * Back to what the import gave the game: no setting of its own besides the profile's arguments, environment and
-     * locale, and "Tự động" for Đồ họa. Its controls, cover and saves stay, and the way it reads movies
+     * locale, and "Tự động" for Đồ họa. Its on-screen keys, HUD, cover and saves stay, and the way it reads movies
      * ({@link AgvnMediaFoundation#keepOldSource}).
      */
     static void reset(Context ctx, Shortcut s) {
@@ -174,13 +187,15 @@ final class AgvnFixApply {
         for (String key : AgvnGoodConfig.KEYS) s.putExtra(key, null);
         AgvnMemorySaver.clearRamShort(s); // found again should the game run out of RAM again
         AgvnProfile p = AgvnQuality.profileOf(s);
+        s.putExtra("simTouchScreen", p.isSimulatedTouchscreen() ? "1" : "0");
         File gameDir = new File(s.getExtra(AgvnGameImporter.EXTRA_GAME_DIR));
         File exe = new File(s.path.replace("\"", ""));
         String dlls = GameDllOverrides.build(GameDllOverrides.detect(exe.getParentFile()), p.dllOverrides);
         String args = AgvnProfileArgs.given(p);
         s.putExtra("execArgs", args);
         s.putExtra(AgvnProfileArgs.EXTRA, AgvnProfileArgs.record(args));
-        s.putExtra("envVars", AgvnMediaFoundation.keepOldSource(env, AgvnGameImporter.buildEnvVars(p.env, dlls)));
+        String fresh = AgvnDotNetCore.env(AgvnGameImporter.buildEnvVars(p.env, dlls), exe);
+        s.putExtra("envVars", AgvnMediaFoundation.keepOldSource(env, fresh));
         String given = AgvnProfileEnv.given(p);
         s.putExtra(AgvnProfileEnv.EXTRA, given.isEmpty() ? null : given);
         String prefix = gameDir.getPath() + "/", path = exe.getPath();

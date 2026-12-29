@@ -9,6 +9,8 @@ import static org.junit.Assert.assertTrue;
 import com.winlator.cmod.agvn.AgvnQuality.Level;
 import com.winlator.cmod.core.EnvVars;
 import com.winlator.cmod.core.WineRegistryEditor;
+import com.winlator.cmod.fexcore.FEXCorePreset;
+import com.winlator.cmod.fexcore.FEXCorePresetManager;
 
 import org.junit.Assume;
 import org.junit.Rule;
@@ -51,12 +53,12 @@ public class AgvnMemorySaverTest {
         assertEquals(AgvnMemorySaver.dxvkOptions(Level.LOWEST), AgvnMemorySaver.dxvkOptions(ranOutHigh));
         assertEquals("", AgvnMemorySaver.dxvkOptions(AgvnMemorySaver.memoryStep(Level.HIGH, false)));
         // Unreal: Siêu nhẹ's pool after running out of RAM, then a quarter of it where BCn is unpacked
-        assertEquals(96, AgvnMemorySaver.ueTexturePool(768, true, true)); // Trung bình on the Mali phone
-        assertEquals(384, AgvnMemorySaver.ueTexturePool(1024, true, false));
-        assertEquals("a game's own pool is capped too", 96, AgvnMemorySaver.ueTexturePool(0, true, true));
-        assertEquals("its step's pool, BCn's part", 256, AgvnMemorySaver.ueTexturePool(1024, false, true));
-        assertEquals(1024, AgvnMemorySaver.ueTexturePool(1024, false, false));
-        assertEquals(0, AgvnMemorySaver.ueTexturePool(0, false, true));
+        assertEquals(96, AgvnMemorySaver.ueTexturePool(768, true, 4)); // Trung bình on the Mali phone
+        assertEquals(384, AgvnMemorySaver.ueTexturePool(1024, true, 1));
+        assertEquals("a game's own pool is capped too", 96, AgvnMemorySaver.ueTexturePool(0, true, 4));
+        assertEquals("its step's pool, BCn's part", 256, AgvnMemorySaver.ueTexturePool(1024, false, 4));
+        assertEquals(1024, AgvnMemorySaver.ueTexturePool(1024, false, 1));
+        assertEquals(0, AgvnMemorySaver.ueTexturePool(0, false, 4));
         for (String id : Arrays.asList("memory", "gpu-memory", "killed-low-memory", "low-ram-end"))
             assertTrue(id, AgvnMemorySaver.ranOutOfRam(id));
         assertFalse(AgvnMemorySaver.ranOutOfRam("crash"));
@@ -73,6 +75,23 @@ public class AgvnMemorySaverTest {
         AgvnMemorySaver.smallFexTables(env);
         assertEquals("0", env.get("FEX_DISABLEL2CACHE"));
         assertEquals("1", env.get("FEX_DYNAMICL1CACHE"));
+    }
+
+    @Test
+    public void aFexPresetsTableThatGrowsNeverShrinks() {
+        String shrinks = "FEX_DYNAMICL1CACHEDECREASECOUNTHEURISTIC";
+        EnvVars env = FEXCorePresetManager.getEnvVars(null, FEXCorePreset.PERFORMANCE);
+        assertEquals("1", env.get("FEX_DYNAMICL1CACHE"));
+        assertEquals("FEX 2601 would run code the game has changed since", "0", env.get(shrinks));
+        for (String id : Arrays.asList(FEXCorePreset.STABILITY, FEXCorePreset.COMPATIBILITY, FEXCorePreset.INTERMEDIATE))
+            assertFalse(id, FEXCorePresetManager.getEnvVars(null, id).has(shrinks));
+
+        env = new EnvVars("FEX_DISABLEL2CACHE=0 FEX_DYNAMICL1CACHE=1"); // a preset the player made holds no such setting
+        AgvnMemorySaver.keepFexTable(env);
+        assertEquals("FEX_DISABLEL2CACHE=0 FEX_DYNAMICL1CACHE=1 " + shrinks + "=0", env.toString());
+        env = new EnvVars("FEX_DISABLEL2CACHE=0 FEX_DYNAMICL1CACHE=0");
+        AgvnMemorySaver.keepFexTable(env);
+        assertFalse("the whole table from the start", env.has(shrinks));
     }
 
     @Test

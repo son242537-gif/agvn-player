@@ -13,22 +13,27 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The switch that leaves Proton 10 and Wine Mono out of the APK (AGVN_OPTIONAL_PARTS in gradle.properties): what the
- * build drops, and that no build without them is published before the release they are downloaded from holds them.
+ * The switch that leaves Proton 10, Wine Mono, Big Picture's music and the files a new Proton 9 x86_64 environment
+ * starts from out of the APK (AGVN_OPTIONAL_PARTS in gradle.properties): what the build drops, and that no build
+ * without them is published before the release they are downloaded from holds them.
  */
 public class AgvnPartsSwitchTest {
+    private static final AgvnParts.Part[] SWITCHED = {AgvnParts.PROTON10, AgvnParts.MONO, AgvnParts.MUSIC,
+            AgvnParts.PREFIX_X86_64};
+
     private static String source(String path) throws Exception {
         return new String(Files.readAllBytes(new File(path).toPath()), StandardCharsets.UTF_8);
     }
 
     @Test
-    public void theBuildLeavesOutTheTwoPartsTheAppCanDownloadAndNothingElse() throws Exception {
-        Matcher m = Pattern.compile("ignoreAssetsPattern = \"([^\"]*)\" \\+\\s*\"([^\"]*)\"")
+    public void theBuildLeavesOutThePartsTheAppCanDownloadAndNothingElse() throws Exception {
+        Matcher m = Pattern.compile("ignoreAssetsPattern = \"([^\"]*)\" \\+\\s*\"([^\"]*)\" \\+\\s*\"([^\"]*)\"")
                 .matcher(source("build.gradle"));
         assertTrue(m.find());
         // AAPT's own list first, whole: a shorter one would pack files it leaves out today, a longer one drop some
         assertEquals("!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~", m.group(1));
-        assertEquals(":!" + AgvnParts.PROTON10.file + ":!" + AgvnParts.MONO.file, m.group(2));
+        assertEquals(":!" + AgvnParts.PROTON10.file + ":!" + AgvnParts.MONO.file + ":!" + AgvnParts.MUSIC.file + ":!"
+                + AgvnParts.PREFIX_X86_64.file, m.group(2) + m.group(3));
         // Proton 11 is never in the assets, so it needs no line here
         assertTrue(source("build.gradle").contains(
                 "(project.findProperty(\"AGVN_OPTIONAL_PARTS\") ?: \"bundled\").toString() == \"download\""));
@@ -47,14 +52,16 @@ public class AgvnPartsSwitchTest {
         int asks = script.indexOf("gh release view " + AgvnParts.TAG + " --repo $Repo --json assets");
         int guard = script.indexOf("if ($props | Select-String '^AGVN_OPTIONAL_PARTS=download\\s*$') {");
         assertTrue("the release's files are read, then looked through", asks > 0 && guard > asks);
-        String list = "foreach ($part in @('" + AgvnParts.PROTON10.file + "', '" + AgvnParts.MONO.file + "')) {";
-        assertTrue(script.indexOf(list) > guard);
+        int list = script.indexOf("foreach ($part in @(", guard);
+        assertTrue(list > guard);
+        String looked = script.substring(list, script.indexOf(")) {", list));
+        for (AgvnParts.Part p : SWITCHED) assertTrue(p.file, looked.contains("'" + p.file + "'"));
         assertTrue(script.contains("if ($parts -notmatch [regex]::Escape($part)) {"));
         assertTrue(script.contains("Release " + AgvnParts.TAG + " chưa có tệp $part"));
         // before anything is built or uploaded
         assertTrue(guard < script.indexOf("gh release create $tag"));
         // the files' names on the release are the ones the app asks for
-        for (AgvnParts.Part p : new AgvnParts.Part[] {AgvnParts.PROTON10, AgvnParts.MONO}) {
+        for (AgvnParts.Part p : SWITCHED) {
             assertEquals(AgvnUpdateInfo.RELEASES + "download/" + AgvnParts.TAG + "/" + p.file, p.url());
         }
     }

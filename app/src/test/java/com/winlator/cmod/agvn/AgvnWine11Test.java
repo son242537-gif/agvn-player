@@ -22,12 +22,12 @@ public class AgvnWine11Test {
     @Test
     public void theNameTheAppKnowsItBy() {
         // ContentsManager.getEntryName: type, versionName and versionCode of the package's profile.json
-        assertEquals("Proton-11.0-3-arm64ec-18", AgvnWine11.IDENTIFIER);
+        assertEquals(AgvnNewParts.PROTON11 ? "Proton-11.0-3-arm64ec-21" : "Proton-11.0-3-arm64ec-18", AgvnWine11.IDENTIFIER);
         // WineInfo.fromIdentifier takes "-<versionCode>" off and reads proton-<version>-<arch>
         String wine = AgvnWine11.IDENTIFIER.replaceFirst("-\\d+$", "").toLowerCase(java.util.Locale.ROOT);
         assertEquals("proton-11.0-3-arm64ec", wine);
         assertTrue(wine.matches("^(wine|proton)-([0-9.]+)-?([0-9.]+)?-(x86|x86_64|arm64ec)$"));
-        // the same for Proton 10's one-digit code, as before
+        // the same for Proton 10's code
         assertEquals("proton-10.0-4-arm64ec", AgvnWine10.IDENTIFIER.replaceFirst("-\\d+$", "").toLowerCase());
     }
 
@@ -71,7 +71,8 @@ public class AgvnWine11Test {
         for (AgvnProblemCatalog.Problem p : catalog.all()) {
             int ten = p.fixes.indexOf(AgvnWine10Fix.ID), eleven = p.fixes.indexOf(AgvnWine11Fix.ID);
             if (ten >= 0) withNew++;
-            if (ten >= 0 || AgvnWine11Fix.SOUND.equals(p.id)) assertTrue(p.id + " offers Proton 11", eleven > ten);
+            boolean own = Arrays.asList(AgvnWine11Fix.SOUND, AgvnWine11Fix.TEXT).contains(p.id);
+            if (ten >= 0 || own) assertTrue(p.id + " offers Proton 11", eleven > ten);
             else assertEquals(p.id, -1, eleven);
             if (eleven < 0) continue;
             withEleven++;
@@ -80,7 +81,7 @@ public class AgvnWine11Test {
             }
         }
         assertEquals(6, withNew);
-        assertEquals(7, withEleven);
+        assertEquals(8, withEleven);
         // Ren'Py's own sound levels first: for a "Chạy nhẹ" game, which Wine's ways do not reach (AgvnRenpyVolume)
         assertEquals(Arrays.asList("renpy-volume", "audio-other", "wine-11"), catalog.byId(AgvnWine11Fix.SOUND).fixes.subList(0, 3));
     }
@@ -97,7 +98,7 @@ public class AgvnWine11Test {
         }
         String watch = source(dir + "AgvnMovieWatch.java");
         assertTrue(watch.contains("!AgvnWine10.newer(s.container)")); // Proton 10 is offered from Proton 9 only
-        assertTrue(watch.contains("AgvnWine10.runs(s.container) && !\"1\".equals(s.getExtra(AgvnWine11.EXTRA_NOT))"));
+        assertTrue(watch.contains("AgvnWine10.runs(s.container) && !AgvnWine11.failed(s)"));
     }
 
     /**
@@ -112,6 +113,21 @@ public class AgvnWine11Test {
         assertTrue(script.contains("$parts -notmatch '" + file.replace(".", "\\.") + "'"));
         assertTrue(script.contains(AgvnParts.TAG + " chưa có tệp " + file));
         assertTrue(source("../docs/agvn/proton-11.md").contains("gh release create " + AgvnParts.TAG));
+    }
+
+    /**
+     * WINE_FAST_YIELD=1 makes every yield a short sleep, and returns before Proton 11's own way (since build 17): a real
+     * yield, and a rest only for a thread that has yielded 50,000 times in a row (sleep0_throttle in ntdll's sync.c). The
+     * older ones have no such rest and keep the variable; a player's own value still goes to Wine.
+     */
+    @Test
+    public void protonElevenKeepsItsOwnWayForAThreadThatYields() throws Exception {
+        String start = source("src/main/java/com/winlator/cmod/XServerDisplayActivity.java");
+        String only = "if (!envVars.has(\"WINE_FAST_YIELD\") && !com.winlator.cmod.agvn.AgvnWine11.runs(container)) {";
+        int at = start.indexOf(only);
+        assertTrue(at > 0);
+        assertEquals("set in one place", at, start.lastIndexOf("envVars.has(\"WINE_FAST_YIELD\")") - "if (!".length());
+        assertTrue("after the container's and the game's own", at > start.indexOf("envVars.putAll(shortcut.getExtra(\"envVars\"))"));
     }
 
     @Test

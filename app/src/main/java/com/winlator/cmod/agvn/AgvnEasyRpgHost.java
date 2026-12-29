@@ -9,9 +9,11 @@ import android.widget.Toast;
 import com.winlator.cmod.R;
 import com.winlator.cmod.agvn.sdl.SDLActivity;
 
+import java.util.function.Consumer;
+
 /**
  * What the "Chạy nhẹ" toolkit ({@link AgvnLightTools}) asks of EasyRPG Player: keys through SDL, its cancel key for
- * the game's menu, its own "fast forward" keys for "Tua nhanh", SDL's quit event to close.
+ * the game's menu, its own "fast forward" keys for "Tua nhanh", its own pause, SDL's quit event to close.
  */
 final class AgvnEasyRpgHost implements AgvnLightTools.Host {
     /** RPG Maker 2000 and 2003 draw 60 frames a second. */
@@ -63,6 +65,17 @@ final class AgvnEasyRpgHost implements AgvnLightTools.Host {
     }
 
     @Override
+    public boolean canTurn() {
+        return true;
+    }
+
+    /** RPG Maker's 4:3. */
+    @Override
+    public void askPicture(Consumer<Float> told) {
+        told.accept(4 / 3f);
+    }
+
+    @Override
     public boolean canFastForward() {
         return true;
     }
@@ -78,6 +91,24 @@ final class AgvnEasyRpgHost implements AgvnLightTools.Host {
         if (fastKey != 0) SDLActivity.onNativeKeyUp(fastKey);
         fastKey = speed <= 1 ? 0 : speed == 10 ? KeyEvent.KEYCODE_G : KeyEvent.KEYCODE_F;
         if (fastKey != 0) SDLActivity.onNativeKeyDown(fastKey);
+    }
+
+    @Override
+    public boolean canPause() {
+        return true;
+    }
+
+    /**
+     * EasyRPG Player's own pause, the one a dialog over the game gives it: its window has lost the focus. It stands
+     * still, its music too, until the focus is back. It has then forgotten the keys, so a locked "Tua nhanh" is
+     * pressed again.
+     */
+    @Override
+    public void pause(boolean on) {
+        SDLActivity.nativeFocusChanged(!on);
+        if (on || fastKey == 0) return;
+        SDLActivity.onNativeKeyUp(fastKey);
+        SDLActivity.onNativeKeyDown(fastKey);
     }
 
     @Override

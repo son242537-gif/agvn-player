@@ -8,17 +8,18 @@ import android.util.Log;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Library artwork without internet: the game's own image (see {@link AgvnCoverSources}) or a full-bleed picture drawn
- * from the game's icon and name, as a 600x900 cover or a 1280x720 banner. Runs off the UI thread. Each file AGVN
+ * from the game's icon, as a 600x900 cover or a 1280x720 banner. Runs off the UI thread. Each file AGVN
  * writes gets a "<file>.agvn" note with the drawing version, so older AGVN artwork is redrawn after an update
- * (3: pictures packed in Ren'Py and RPG Maker archives, encrypted MV/MZ titles, no RPG Maker stock icon).
+ * (3: pictures packed in Ren'Py and RPG Maker archives, encrypted MV/MZ titles, no RPG Maker stock icon; 4: without
+ * the name, which stood twice on a card).
  */
 public final class AgvnCovers {
-    static final String VERSION = "3";
+    static final String VERSION = "4";
     private static final int COVER_W = 600, COVER_H = 900, BANNER_W = 1280, BANNER_H = 720;
     /** Pictures are decoded at least this large (when larger), so a cover or banner keeps its detail. */
     private static final int FULL_W = 1280, FULL_H = 720;
@@ -42,8 +43,11 @@ public final class AgvnCovers {
         });
     }
 
-    /** Deletes artwork drawn by an older AGVN version (so it is drawn again); true when it was removed. */
-    public static boolean dropIfOutdated(File target) {
+    /**
+     * Deletes artwork drawn by an older AGVN version (so it is drawn again); true when it was removed. It stays while
+     * the game's files are not there to draw it from, on a memory card taken out.
+     */
+    public static boolean dropIfOutdated(File target, String agvnGameDir, File exe) {
         File note = noteFor(target);
         boolean outdated;
         if (note.isFile()) {
@@ -55,7 +59,7 @@ public final class AgvnCovers {
             BitmapFactory.decodeFile(target.getPath(), o);
             outdated = o.outWidth == COVER_W && o.outHeight == COVER_H;
         }
-        if (!outdated) return false;
+        if (!outdated || gameDirFor(agvnGameDir, exe) == null) return false;
         note.delete();
         return target.delete();
     }
@@ -160,20 +164,10 @@ public final class AgvnCovers {
         }
     }
 
-    /** Word wrap to at most {@code maxLines} lines of about {@code width} characters. Pure Java. */
-    static List<String> wrap(String text, int width, int maxLines) {
-        List<String> lines = new ArrayList<>();
-        StringBuilder line = new StringBuilder();
-        for (String word : (text == null ? "" : text.trim()).split("\\s+")) {
-            if (line.length() > 0 && line.length() + 1 + word.length() > width) {
-                lines.add(line.toString());
-                line.setLength(0);
-                if (lines.size() == maxLines) break;
-            }
-            if (line.length() > 0) line.append(' ');
-            line.append(word);
-        }
-        if (line.length() > 0 && lines.size() < maxLines) lines.add(line.toString());
-        return lines;
+    /** The first letter or digit of a game's name, as a capital; "" without one. Pure Java. */
+    static String letter(String name) {
+        int at = 0, end = name == null ? 0 : name.length();
+        while (at < end && !Character.isLetterOrDigit(name.codePointAt(at))) at += Character.charCount(name.codePointAt(at));
+        return at < end ? new String(Character.toChars(name.codePointAt(at))).toUpperCase(Locale.ROOT) : "";
     }
 }

@@ -4,7 +4,8 @@ package com.winlator.cmod.agvn;
 /**
  * JavaScript that gives an HTML game the on-screen keys ({@link AgvnLightActions}) and typed letters
  * ({@link AgvnHtmlTyping}): KeyboardEvents with keyCode forced (the constructor leaves it 0, and RPG Maker MV/MZ and
- * Tyrano read it), mouse clicks and the wheel where the player last touched, and the HUD's frame counter. Pure Java.
+ * Tyrano read it), mouse clicks and the wheel where the player last touched, the HUD's frame counter and the shape of the
+ * game's picture. Pure Java.
  */
 final class AgvnHtmlKeys {
     /**
@@ -27,7 +28,28 @@ final class AgvnHtmlKeys {
             + "document.addEventListener('touchstart',touch,o);document.addEventListener('touchmove',touch,o);"
             + "document.addEventListener('mousemove',mouse,o);document.addEventListener('mousedown',mouse,o);})();";
 
+    /**
+     * Width by height of the game's picture, for "Xoay dọc" ({@link AgvnUpright}): RPG Maker's and Tyrano's own size, else
+     * the page's largest canvas; 0 without one, for one shaped as the window is, which would take any other shape too, and
+     * for a strip, which is an ornament.
+     */
+    static final String PICTURE = "(function(){var g=window.Graphics,k=window.TYRANO&&TYRANO.kag&&TYRANO.kag.config,w=0,h=0;"
+            + "if(g&&g.width>0&&g.height>0)return g.width/g.height;"
+            + "if(k&&k.scWidth>0&&k.scHeight>0)return k.scWidth/k.scHeight;"
+            + "[].forEach.call(document.getElementsByTagName('canvas'),function(c){"
+            + "if(c.width*c.height>w*h){w=c.width;h=c.height;}});var s=w/h;"
+            + "return w*h<320*240||Math.abs(s-innerWidth/innerHeight)<0.02||s<0.5||s>2.4?0:s;})()";
+
     private AgvnHtmlKeys() {}
+
+    /** The number a page answered; 0 for anything else. */
+    static float number(String answer) {
+        try {
+            return Float.parseFloat(answer);
+        } catch (NumberFormatException | NullPointerException e) {
+            return 0;
+        }
+    }
 
     /** keydown or keyup of {key, code, keyCode} ({@link AgvnLightActions#dom}) on the focused element; it bubbles up. */
     static String press(String[] dom, boolean down) {

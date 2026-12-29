@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -28,6 +29,7 @@ import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,13 +43,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
 
-/** Full guide screen: every topic as a card that opens to its numbered steps. */
+/** Full guide screen: every topic as a card that opens to its numbered steps. [onAction]: a topic's button; null: none are shown. */
 @Composable
-fun AgvnGuideScreen(initialTopic: String?, onClose: () -> Unit) {
+fun AgvnGuideScreen(initialTopic: String?, onAction: ((AgvnGuideAction) -> Unit)?, onClose: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(initialTopic ?: AgvnGuideContent.ADD) }
+    val list = rememberLazyListState(AgvnGuideContent.ALL.indexOfFirst { it.id == open }.coerceAtLeast(0))
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 6.dp, top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -58,12 +62,13 @@ fun AgvnGuideScreen(initialTopic: String?, onClose: () -> Unit) {
         }
         LazyColumn(
             Modifier.fillMaxWidth().weight(1f),
+            state = list,
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             items(AgvnGuideContent.ALL, key = { it.id }) { topic ->
-                AgvnGuideCard(topic, expanded = open == topic.id, modifier = Modifier.widthIn(max = 720.dp)) {
+                AgvnGuideCard(topic, expanded = open == topic.id, modifier = Modifier.widthIn(max = 720.dp), onAction = onAction) {
                     open = if (open == topic.id) "" else topic.id
                 }
             }
@@ -73,7 +78,13 @@ fun AgvnGuideScreen(initialTopic: String?, onClose: () -> Unit) {
 
 /** One topic card; tapping the header toggles the steps. With {@code onToggle} null the steps are always shown. */
 @Composable
-fun AgvnGuideCard(topic: AgvnGuideTopic, expanded: Boolean, modifier: Modifier = Modifier, onToggle: (() -> Unit)? = null) {
+fun AgvnGuideCard(
+    topic: AgvnGuideTopic,
+    expanded: Boolean,
+    modifier: Modifier = Modifier,
+    onAction: ((AgvnGuideAction) -> Unit)? = null,
+    onToggle: (() -> Unit)? = null
+) {
     val header: @Composable () -> Unit = {
         Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Surface(Modifier.size(42.dp), shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
@@ -97,13 +108,13 @@ fun AgvnGuideCard(topic: AgvnGuideTopic, expanded: Boolean, modifier: Modifier =
     ) {
         Column {
             header()
-            if (expanded || onToggle == null) AgvnGuideSteps(topic)
+            if (expanded || onToggle == null) AgvnGuideSteps(topic, onAction)
         }
     }
 }
 
 @Composable
-private fun AgvnGuideSteps(topic: AgvnGuideTopic) {
+private fun AgvnGuideSteps(topic: AgvnGuideTopic, onAction: ((AgvnGuideAction) -> Unit)?) {
     val steps = stringArrayResource(topic.steps)
     Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
         steps.forEachIndexed { index, step ->
@@ -115,6 +126,11 @@ private fun AgvnGuideSteps(topic: AgvnGuideTopic) {
                 }
                 Spacer(Modifier.width(10.dp))
                 Text(step, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).padding(top = 2.dp))
+            }
+        }
+        if (onAction != null) topic.actions.forEach { action ->
+            OutlinedButton(onClick = { onAction(action) }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(action.label), textAlign = TextAlign.Center)
             }
         }
         Spacer(Modifier.height(2.dp))

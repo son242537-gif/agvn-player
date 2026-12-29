@@ -3,8 +3,8 @@ ndk 29.0.14206865
 api 28
 meson 1.9.1
 # git <name> <repo> <commit>: fetched by commit (the commit of the release tag named after it)
-git player https://github.com/EasyRPG/Player 78328fa29f465315291e161130e6682f69410370 0.8.1.1
-git liblcf https://github.com/EasyRPG/liblcf 92c4450a1bc1acb58bd02bbb99b57e5036919cdf 0.8.1
+git player https://github.com/EasyRPG/Player 49822362ff4fa3c9cae17d52625fdd8096e83498 0.8.2
+git liblcf https://github.com/EasyRPG/liblcf 2df84eb9dc9ce239dc0627763f7e4c92e9a2aabb 0.8.2
 git fmt https://github.com/fmtlib/fmt 40626af88bd7df9a5fb80be7b25ac85b122d6c21 11.2.0
 git libpng https://github.com/pnggroup/libpng 2b978915d82377df13fcbb1fb56660195ded868a v1.6.50
 git freetype https://github.com/freetype/freetype 0a0221a1347e2f1e07c395263540026e9a0aa7c7 VER-2-14-3

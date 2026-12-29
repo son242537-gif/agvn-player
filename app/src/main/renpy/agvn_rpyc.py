@@ -17,13 +17,14 @@
 #   6.99 to 8.3.7 and 7.8.7   md5(rpy)
 #   8.4 before its release    md5(rpy + "_2025-06-10"), then md5(rpy + "_2025-06-16")
 #   8.4.0 to 8.5.3            md5(rpy + "_2025-07-06")
+#   8.6.2                     md5(rpy + "_2026-08-05") (from its SDK, 29/12/2026); it runs what 8.3 and 8.5 compiled
 # Ren'Py 6.18 and older read the .rpy as text first (line ends as "\n"); their games are compiled again as before.
 
 import hashlib
 import os
 
 # The marks older versions put after the .rpy, the most common first.
-OLDER = (b"", b"_2025-06-16", b"_2025-06-10")
+OLDER = (b"", b"_2025-07-06", b"_2025-06-16", b"_2025-06-10")
 MD5_SIZE = 16
 said = [False]
 

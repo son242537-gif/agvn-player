@@ -74,8 +74,8 @@ final class AgvnGameVersions {
         return String.join(" ", words);
     }
 
-    /** As below, off the main thread; saves that could not be copied are told to the player, who can move them. */
-    static void copyFolderSaves(Activity a, Shortcut from, Shortcut to) {
+    /** As below, off the main thread; saves that could not be copied are told to the player, who can move them: false then. */
+    static boolean copyFolderSaves(Activity a, Shortcut from, Shortcut to) {
         String text = null;
         try {
             AgvnHtmlStoreVisit.copy(a, from); // a page game's saves, from its page to their file
@@ -88,11 +88,12 @@ final class AgvnGameVersions {
             Log.w(TAG, "saves of " + from.name + " not copied", e);
             text = a.getString(R.string.agvn_nc_luu_version_failed, from.name);
         }
-        if (text == null) return;
+        if (text == null) return true;
         String told = text;
         a.runOnUiThread(() -> {
             if (!a.isFinishing() && !a.isDestroyed()) AgvnSaveDialogs.message(a, told);
         });
+        return false;
     }
 
     /**

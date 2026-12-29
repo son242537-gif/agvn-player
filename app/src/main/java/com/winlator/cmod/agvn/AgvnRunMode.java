@@ -67,10 +67,13 @@ public final class AgvnRunMode {
     /**
      * How a game runs once it is added, null for Windows: what "Thêm game" writes and what its preview says, asked here
      * by both (the preview had a list of its own, without RPG Maker 2000/2003). {@code now}: the runner the game's entry
-     * has already, null or "" for a new game.
+     * has already, null or "" for a new game. A "Chạy nhẹ" picked in "Cách chạy" for a game that gets none by itself
+     * (Ren'Py 6/7, KiriKiri, Electron) stays: "Cập nhật" sent it to Windows, where a Ren'Py game's new saves are not read.
      */
     static Light atImport(AgvnProfile profile, GameExeResolver.Engine engine, File gameDir, File exe, String now) {
-        return keepsWindows(profile, exe, now) ? null : own(profile, engine, gameDir, exe);
+        if (keepsWindows(profile, exe, now)) return null;
+        Light own = own(profile, engine, gameDir, exe);
+        return own == null && AgvnHtmlGame.isLight(now) ? lightFor(profile, engine, gameDir, exe) : own;
     }
 
     /**
@@ -129,6 +132,7 @@ public final class AgvnRunMode {
     public static void toLight(Shortcut s, Light light) {
         s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, light.runner);
         s.putExtra(AgvnHtmlGame.EXTRA_INDEX, light.index);
+        s.putExtra(AgvnRenpy86.EXTRA_LATER, null); // the player's way back to its download
         s.saveData();
     }
 

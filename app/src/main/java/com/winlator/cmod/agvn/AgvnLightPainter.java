@@ -7,6 +7,8 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 
+import java.util.Arrays;
+
 /**
  * Draws the keys of {@link AgvnLightKeys} as the Windows on-screen controls look: dark see-through shapes with a light
  * edge and a white label, the held ones brighter, the key being edited outlined in yellow.
@@ -55,7 +57,7 @@ final class AgvnLightPainter {
         }
     }
 
-    /** Four arrows, up/right/down/left as the pad's bindings; the held one bright. */
+    /** Four arrows, up/right/down/left as the pad's bindings; the held ones bright. */
     private void arrows(Canvas canvas, AgvnLightLayout.Element pad, float cx, float cy, float r, String[] down) {
         for (int b = 0; b < 4; b++) {
             double a = Math.PI / 2 * (b - 1); // up, right, down, left
@@ -65,7 +67,7 @@ final class AgvnLightPainter {
             arrow.lineTo(ax + (float) Math.cos(a + 2.2) * s, ay + (float) Math.sin(a + 2.2) * s);
             arrow.lineTo(ax + (float) Math.cos(a - 2.2) * s, ay + (float) Math.sin(a - 2.2) * s);
             arrow.close();
-            boolean on = down.length > 0 && b < pad.bindings.length && pad.bindings[b].equals(down[0]);
+            boolean on = b < pad.bindings.length && Arrays.asList(down).contains(pad.bindings[b]);
             fill.setColor(Color.argb(on ? 230 : 140, 255, 255, 255));
             canvas.drawPath(arrow, fill);
         }

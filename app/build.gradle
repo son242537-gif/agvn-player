@@ -36,7 +36,8 @@ def fileSHA256 = { File file ->
     digest.digest().collect { String.format("%02x", ((int) it) & 0xff) }.join()
 }
 
-def pinnedAsset = { File target, String pinKey, Closure download ->
+// Several downloads: the next one is tried where one brings nothing, or another file than the pinned one.
+def pinnedAsset = { File target, String pinKey, Closure... downloads ->
     String expected = agvnPins.getProperty(pinKey)
     if (!expected) throw new GradleException("Missing pin '" + pinKey + "' in scripts/agvn/pins.txt")
     def isValid = { File f -> f.isFile() && fileSHA256(f).equalsIgnoreCase(expected) }
@@ -51,22 +52,41 @@ def pinnedAsset = { File target, String pinKey, Closure download ->
     target.delete()
     if (cached != null && isValid(cached)) {
         println("Using cached ${target.name} from ${cached.parent}")
+        target.parentFile.mkdirs() // a fresh checkout has no agvn-downloads/ yet
         target.bytes = cached.bytes
         return
     }
     println("${target.name} was not present or failed validation, downloading...\n")
-    download(target)
-    if (!isValid(target)) {
+    boolean fits = downloads.any { Closure download ->
+        try {
+            download(target)
+        } catch (IOException e) {
+            println("${target.name}: ${e}")
+        }
+        isValid(target)
+    }
+    if (!fits) {
         target.delete()
-        throw new GradleException("Downloaded ${target.name} failed SHA-256 validation (pin '${pinKey}')")
+        throw new GradleException("${target.name} could not be downloaded or failed SHA-256 validation (pin '${pinKey}')")
     }
     if (cached != null) {
         cached.parentFile.mkdirs()
         cached.bytes = target.bytes
     }
 }
-// for agvn-renpy.gradle and agvn-rgss.gradle (applied at the end of this file)
+// The project's own copy of a package from another person's repository, which can go any day (the account that has
+// imagefs and Proton 9 was renamed once already): asked for first, so that a new PC can still build the app. Which
+// release has it: docs/agvn/cap-nhat-ung-dung.md, "Gói nền".
+def ownCopy = { String release ->
+    return { File target ->
+        target.parentFile.mkdirs()
+        String address = "https://github.com/son242537-gif/agvn-player/releases/download/${release}/${target.name}"
+        new URL(address).withInputStream { input -> target.withOutputStream { output -> output << input } }
+    }
+}
+// for the agvn-*.gradle files (applied at the end of this file)
 ext.agvnPinnedAsset = pinnedAsset
+ext.agvnOwnCopy = ownCopy
 
 tasks.register("downloadImageFS") {
     def assetDir = new File(project.rootDir, ["app","src","main","assets"].join(File.separator))
@@ -74,7 +94,7 @@ tasks.register("downloadImageFS") {
     int parts = 2
 
     doLast {
-        pinnedAsset(imageFS, "imagefs_sha256") { File target ->
+        pinnedAsset(imageFS, "imagefs_sha256", ownCopy("goi-nen-1")) { File target ->
             target.withOutputStream { outputStream ->
                 for (int i = 0; i < parts; i++) {
                     String partURL = String.format("https://raw.githubusercontent.com/Other-backup/winlator-imagefs-v2/main/imagefs.tar.zst.%02d", i)
@@ -93,7 +113,7 @@ tasks.register("downloadProton") {
 
     doLast {
         if (staleProtonARM64EC.exists()) staleProtonARM64EC.delete()
-        pinnedAsset(protonARM64EC, "proton_arm64ec_sha256") { File target ->
+        pinnedAsset(protonARM64EC, "proton_arm64ec_sha256", ownCopy("goi-nen-1")) { File target ->
             new URL(protonURL).withInputStream { input ->
                 target.withOutputStream { output -> output << input }
             }
@@ -109,7 +129,7 @@ tasks.register("downloadWineMono") {
     String wineMonoURL = "https://github.com/wine-mono/wine-mono/releases/download/wine-mono-9.3.1/wine-mono-9.3.1-x86.tar.xz"
 
     doLast {
-        pinnedAsset(wineMono, "wine_mono_sha256") { File target ->
+        pinnedAsset(wineMono, "wine_mono_sha256", ownCopy("thanh-phan-1")) { File target ->
             new URL(wineMonoURL).withInputStream { input ->
                 target.withOutputStream { output -> output << input }
             }
@@ -146,13 +166,14 @@ android {
     }
 
     // AGVN: AGVN_OPTIONAL_PARTS=download (gradle.properties or -P) leaves out of the APK the parts only some games
-    // need, 150 MB: the app then downloads one, with the player's yes, when a game needs it (agvn/AgvnParts.java).
-    // The build still fetches and pins both files: they are what the maintainer uploads to the release that
-    // AgvnParts.TAG names. "bundled", the default, keeps them in the APK as before.
+    // need, 150 MB, and two small ones few players meet, 17 MB: the app then downloads one, with the player's yes, when
+    // it is needed (agvn/AgvnParts.java). The build still has all four files: they are what the maintainer uploads to
+    // the release that AgvnParts.TAG names. "bundled", the default, keeps them in the APK as before.
     if ((project.findProperty("AGVN_OPTIONAL_PARTS") ?: "bundled").toString() == "download") {
         androidResources {
             ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~" +
-                    ":!proton-10.0-4-arm64ec.wcp:!wine-mono-9.3.1-x86.tar.xz"
+                    ":!proton-10.0-4-arm64ec.wcp:!wine-mono-9.3.1-x86.tar.xz" +
+                    ":!default_music.mp3:!proton-9.0-x86_64_container_pattern.tzst"
         }
     }
 
@@ -249,6 +270,9 @@ android {
 
     testOptions {
         unitTests.returnDefaultValues = true
+        // The tests also read assets, strings, scripts and docs, and Gradle does not know which: after a change in one of
+        // those alone it would hand out the result of the run before
+        unitTests.all { test -> test.outputs.upToDateWhen { false } }
     }
 
     buildFeatures {
@@ -263,7 +287,9 @@ dependencies {
     implementation 'androidx.compose.ui:ui'
     implementation 'androidx.compose.ui:ui-tooling-preview'
     implementation 'androidx.compose.material3:material3'
-    implementation 'androidx.compose.material:material-icons-extended'
+    // AGVN: the icons it lacks are in src/main/java/androidx/compose/material/icons. material-icons-extended brings
+    // 11,400 classes, and nothing takes the unused ones out (minifyEnabled false)
+    implementation 'androidx.compose.material:material-icons-core'
     debugImplementation 'androidx.compose.ui:ui-tooling'
 
     // Winlator’s dependencies
@@ -283,14 +309,7 @@ dependencies {
     implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
     implementation 'com.squareup.okhttp3:okhttp:4.9.3'
     implementation 'com.google.code.gson:gson:2.8.8'
-    implementation 'org.conscrypt:conscrypt-android:2.5.2'
-    implementation 'org.bouncycastle:bcprov-jdk15on:1.68'
-    implementation 'org.openjsse:openjsse:1.1.7'
     implementation 'androidx.core:core:1.0.1'
-    implementation 'com.github.bumptech.glide:glide:4.11.0'
-    implementation 'com.kohlschutter.junixsocket:junixsocket-common:2.6.0'
-    implementation 'com.kohlschutter.junixsocket:junixsocket-native-common:2.6.0'
-    annotationProcessor 'com.github.bumptech.glide:compiler:4.11.0'
 
     // AGVN unit tests (pure-Java logic in com.winlator.cmod.agvn)
     testImplementation 'junit:junit:4.13.2'
@@ -300,6 +319,8 @@ dependencies {
 apply from: "agvn-renpy.gradle"
 // AGVN: Ren'Py 7 runner for Ren'Py 6 and 7 games (librenpython7.so and its engine zip), see agvn-renpy7.gradle
 apply from: "agvn-renpy7.gradle"
+// AGVN: Ren'Py 8.6.2, a part the app downloads for games of a later Ren'Py, once it is published: agvn-renpy86.gradle
+apply from: "agvn-renpy86.gradle"
 // AGVN: RPG Maker XP/VX/VX Ace runner (libmkxp-z.so is checked, SDL's Java classes are generated), see agvn-rgss.gradle
 apply from: "agvn-rgss.gradle"
 // AGVN: RPG Maker 2000/2003 runner (libeasyrpg.so is checked; it shares SDL's Java classes), see agvn-easyrpg.gradle

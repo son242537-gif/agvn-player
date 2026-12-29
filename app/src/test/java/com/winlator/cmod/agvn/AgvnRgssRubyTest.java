@@ -77,8 +77,8 @@ public class AgvnRgssRubyTest {
     public void thePreloadScriptsAreThere() {
         File assets = new File("src/main/assets/agvn/mkxp-z");
         for (String name : AgvnRgssFiles.PRELOAD) assertTrue(name, new File(assets, name).isFile());
-        List<String> shared = Arrays.asList("agvn_fast.rb", "agvn_screen.rb", "agvn_env.rb", "mkxp_wrap.rb",
-                "win32_wrap.rb");
+        List<String> shared = Arrays.asList("agvn_fast.rb", "agvn_screen.rb", "agvn_scaling.rb", "agvn_env.rb",
+                "mkxp_wrap.rb", "win32_wrap.rb");
         assertTrue("left out of a list", Arrays.asList(AgvnRgssFiles.PRELOAD).containsAll(shared)
                 && Arrays.asList(AgvnRgssFiles.PRELOAD_OLD).containsAll(shared));
         for (String name : AgvnRgssFiles.PRELOAD_OLD) {
@@ -99,10 +99,11 @@ public class AgvnRgssRubyTest {
             assertFalse(name, Pattern.compile("RUBY_VERSION\\s*=[^=]|:RUBY_VERSION").matcher(script(name)).find());
     }
 
-    /** Windows' folders are looked for in the user's folder of the app's Windows drives. */
+    /** Windows' folders are looked for in the user's folder of the app's Windows drives, and the user is that one. */
     @Test
     public void windowsFoldersAreTheContainersUsers() throws Exception {
         assertTrue(script("agvn_env.rb").contains("USER = '/users/" + ImageFs.USER + "'"));
+        assertTrue(script("agvn_env.rb").contains("'USERNAME' => '" + ImageFs.USER + "'"));
     }
 
     private static String script(String name) throws Exception {

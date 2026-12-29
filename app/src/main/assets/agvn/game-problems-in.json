@@ -102,7 +102,7 @@
     },
     "froze-loading": {
       "title": "Game tidak macet: sedang memuat data dengan sangat lambat",
-      "cause": "Game belum menampilkan apa pun tetapi masih membuka file datanya satu per satu (game Wolf RPG dan RPG Maker dengan ribuan file lepas). Setiap file yang dibuka di penyimpanan bersama Android jauh lebih lambat daripada di PC, jadi game bisa butuh 1-3 menit sebelum tampil. Buka lagi dan tunggu lebih lama; jika setelah 5 menit masih hitam, kirim log ke AGVN."
+      "cause": "Game belum menampilkan apa pun tetapi masih memuat datanya: game terus membuka file, membaca penyimpanan ponsel, atau memakai lebih banyak RAM (sering terjadi pada game Wolf RPG dan RPG Maker yang datanya banyak). Di ponsel hal ini jauh lebih lambat daripada di PC, jadi game bisa butuh 1-5 menit sebelum tampil. Buka lagi dan tunggu lebih lama; jika setelah 10 menit masih hitam, kirim log ke AGVN."
     },
     "froze-probing": {
       "title": "Game mencari file yang tidak ada puluhan ribu kali",
@@ -114,7 +114,7 @@
     },
     "dxvk-map-32": {
       "title": "Versi 32-bit game tidak bisa memakai memori grafis",
-      "cause": "Game sedang menjalankan versi 32-bit. Dengan driver grafis yang dipilih, DXVK (bagian yang mengubah DirectX ke Vulkan) tidak bisa memberikan memori grafis ke program 32-bit, jadi DirectX tidak bisa dibuat dan game tidak bisa menggambar apa pun, walau jendelanya tetap terbuka. Game Ren'Py juga begitu: saat OpenGL tidak berjalan, game menggambar dengan DirectX. Versi 64-bit game, jika ada, tidak punya batasan ini. Mengganti versi DXVK tidak membantu."
+      "cause": "Game sedang menjalankan versi 32-bit. Dengan driver grafis yang dipilih, DXVK (bagian yang mengubah DirectX ke Vulkan) tidak bisa memberikan memori grafis ke program 32-bit, jadi DirectX tidak bisa dibuat dan game tidak bisa menggambar apa pun, walau jendelanya tetap terbuka. Game Ren'Py juga begitu: saat OpenGL tidak berjalan, game menggambar dengan DirectX. Versi 64-bit game, jika ada, tidak punya batasan ini. Mengganti versi DXVK tidak membantu. Mengganti jenis memori grafis mungkin membantu: aplikasi meminta memori ke driver dengan cara lain. Coba pilihannya satu per satu."
     },
     "gpu-refused": {
       "title": "Driver grafis tidak memberi memori ke game, padahal masih ada",
@@ -179,6 +179,14 @@
     "bad-exe": {
       "title": "Format file exe game salah",
       "cause": "Wine melaporkan \"Bad EXE format\": file yang dibuka bukan program Windows yang bisa dijalankan Wine. File mungkin rusak atau belum selesai disalin, program yang sangat lama (16-bit atau DOS), atau bukan file exe game. Salin ulang folder game dari versi aslinya, atau tambahkan ulang game dengan file exe yang benar: \"Tambah game\" → \"Pilih folder lain\", buka folder game lalu ketuk file itu."
+    },
+    "killed-ram-limit-saved": {
+      "title": "Game memakai RAM melebihi batas ponsel",
+      "cause": "Android menutup game karena ponsel ini hanya mengizinkan tiap aplikasi memakai RAM sampai batas tertentu, walau RAM ponsel masih kosong, dan game tetap melewati batas itu meski sudah berjalan dengan tingkat hemat RAM tertinggi yang bisa diberikan aplikasi. Aplikasi tidak bisa menaikkan batas ini, dan menutup aplikasi lain juga tidak membantu. Saat Anda berpindah ke aplikasi lain, batasnya lebih rendah lagi. Sering-seringlah menyimpan game, terutama sebelum berpindah aplikasi."
+    },
+    "killed-ram-limit": {
+      "title": "Game memakai RAM melebihi batas ponsel",
+      "cause": "Android menutup game karena ponsel ini hanya mengizinkan tiap aplikasi memakai RAM sampai batas tertentu, walau RAM ponsel masih kosong. Aplikasi tidak bisa menaikkan batas ini, dan menutup aplikasi lain juga tidak membantu. Saat Anda berpindah ke aplikasi lain, batasnya lebih rendah lagi, jadi simpan game sebelum berpindah. Mulai pembukaan berikutnya, aplikasi otomatis memakai tingkat hemat RAM tertinggi yang dimiliki game ini."
     },
     "killed-low-memory-saved": {
       "title": "RAM ponsel habis sehingga game ditutup",

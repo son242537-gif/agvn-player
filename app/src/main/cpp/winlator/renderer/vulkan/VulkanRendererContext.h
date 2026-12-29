@@ -129,7 +129,8 @@ struct WindowPushConstantsSGSR  { float ndcX0, ndcY0, ndcX1, ndcY1; int useTexAl
                                   float sharpness;
                                   float cosR = 1.f, sinR = 0.f; };
 struct WindowPushConstantsStretch { float ndcX0, ndcY0, ndcX1, ndcY1; int useTexAlpha; float strength; float profile;
-                                  float _pad[5];
+                                  float flatX0, flatX1; // AGVN
+                                  float _pad[3];
                                   float cosR = 1.f, sinR = 0.f; };
 
 struct WindowPushConstantsFSR1  { float ndcX0, ndcY0, ndcX1, ndcY1; int useTexAlpha;

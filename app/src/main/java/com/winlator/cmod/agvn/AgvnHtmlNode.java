@@ -21,7 +21,8 @@ import com.winlator.cmod.core.FileUtils;
  * Maker game that tries names of pictures hears which are missing. html-rpg-files.js: the engine hears of a map or a
  * data file the game lacks, as on a PC, and MZ goes on without a missing effect. html-node-files.js: require() of a
  * script or list the game ships itself. html-pointer.js: a touch moves the mouse too, for a plugin that reads its place.
- * html-resume.js: where the player was, for the next start ({@link AgvnHtmlResume}). And html-fast.js: "Tua nhanh".
+ * html-fast.js: "Tua nhanh". html-reading.js: "Lưu", "Tải" and "Tự chạy". And html-resume.js: where the player was, for
+ * the next start ({@link AgvnHtmlResume}).
  */
 final class AgvnHtmlNode {
     /** In the order they need each other. */
@@ -30,7 +31,7 @@ final class AgvnHtmlNode {
             "agvn/html-node-crypto.js", "agvn/html-node-modules.js", "agvn/html-node-zlib.js", "agvn/html-steam.js",
             "agvn/html-node-files.js", "agvn/html-pointer.js",
             "agvn/html-shader-precision.js", "agvn/html-rmmv-gfx.js", "agvn/html-recover.js", "agvn/html-stop.js",
-            "agvn/html-pictures.js", "agvn/html-rpg-files.js", "agvn/html-fast.js",
+            "agvn/html-pictures.js", "agvn/html-rpg-files.js", "agvn/html-fast.js", "agvn/html-reading.js",
             "agvn/html-resume.js"};
 
     private AgvnHtmlNode() {}

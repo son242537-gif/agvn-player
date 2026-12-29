@@ -63,9 +63,10 @@ final class AgvnRenpyWine {
         }
     }
 
-    /** Black on Wine: ANGLE for a Ren'Py game that has not tried it; else null (AgvnBlackScreen). */
+    /** Black on Wine: ANGLE for a Ren'Py game that has not tried it, nor failed with it; else null (AgvnBlackScreen). */
     static AgvnFixes.Fix blackFix(Context a, Shortcut s, Properties state) {
-        return AgvnGoodConfig.tried(state).contains(ANGLE) ? null : fix(a, s, ANGLE);
+        AgvnFixes.Fix fix = AgvnGoodConfig.tried(state).contains(ANGLE) ? null : fix(a, s, ANGLE);
+        return fix != null && AgvnFailedFix.failed(state, fix, AgvnUpdater.installedCode(a)) ? null : fix;
     }
 
     /** Does {@code fix} on the game's settings; false when it is none of these. The caller saves. */
@@ -116,8 +117,9 @@ final class AgvnRenpyWine {
     static String why(Shortcut s) {
         if (!GameExeResolver.Engine.RENPY.name().equals(s.getExtra(AgvnGameImporter.EXTRA_ENGINE))) return null;
         File dir = AgvnEngineLogs.gameDir(s);
-        if (AgvnRenpyNewer.needsWindows(dir)) return "Game làm bằng Ren'Py mới hơn Ren'Py " + AgvnRenpyNewer.NEWEST[0] + "."
-                + AgvnRenpyNewer.NEWEST[1] + " của Chạy nhẹ, và thiếu tệp .rpy để biên dịch lại: game chạy bằng Windows";
+        int[] newest = AgvnRenpyNewer.newest();
+        if (AgvnRenpyNewer.needsWindows(dir, newest)) return "Game làm bằng Ren'Py mới hơn Ren'Py " + newest[0] + "."
+                + newest[1] + " của Chạy nhẹ, và thiếu tệp .rpy để biên dịch lại: game chạy bằng Windows";
         if (!AgvnRenpyPy2.canTry(dir)) return null;
         return whyText(AgvnRunMode.saysWindows(profile(s)));
     }

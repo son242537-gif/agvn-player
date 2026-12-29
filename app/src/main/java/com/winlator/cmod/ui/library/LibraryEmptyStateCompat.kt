@@ -38,18 +38,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnLibraryList
 import com.winlator.cmod.ui.LandscapeMainNavigation
 
 @Composable
 internal fun LibraryRootWithoutEmptyDescription(
     items: List<LibraryItem>,
     grid: Boolean,
-    query: String,
+    list: AgvnLibraryList,
     selectedShortcutPath: MutableState<String?>,
     callbacks: LibraryCallbacks
 ) {
-    if (items.isNotEmpty() || query.isNotBlank()) {
-        LibraryRoot(items, grid, query, selectedShortcutPath, callbacks)
+    if (items.isNotEmpty() || list.searching) {
+        LibraryRoot(items, grid, list, selectedShortcutPath, callbacks)
         return
     }
 

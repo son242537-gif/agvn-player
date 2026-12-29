@@ -4,6 +4,7 @@ package com.winlator.cmod.agvn;
 import android.app.Activity;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,7 +20,7 @@ import java.util.function.Consumer;
 /**
  * What "Chữ và giọng đọc" ({@link AgvnReadingPanel}) looks like: a panel on the left of the game's own window, dark as
  * the "Chạy nhẹ" menu ({@link AgvnLightMenu}), and its rows. The game's picture beside it is not dimmed: the player
- * looks at the game's text there while changing it.
+ * looks at the game's text there while changing it. On an upright screen ({@link AgvnUpright}) the panel is below it.
  */
 final class AgvnReadingRows {
     private static final int TEXT = 0xFFDDF6FF, MUTED = 0xFF9FA5B1, ROW = 0xFF1A1A20, PANEL = 0xF2121216, OUTLINE = 0xFF454850;
@@ -42,9 +43,11 @@ final class AgvnReadingRows {
         panel.setBackground(bg);
         ScrollView scroll = new ScrollView(a);
         scroll.addView(panel);
-        int width = Math.min(px(330), (int) (a.getResources().getDisplayMetrics().widthPixels * 0.48f)); // as the menu
+        DisplayMetrics screen = a.getResources().getDisplayMetrics();
+        View game = screen.heightPixels > screen.widthPixels ? AgvnShot.game(a.findViewById(android.R.id.content)) : null;
+        int width = Math.min(px(330), (int) (screen.widthPixels * (game != null ? 0.9f : 0.48f))); // as the menu
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(width, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.START);
-        lp.setMargins(px(10), px(10), 0, px(10));
+        lp.setMargins(px(10), px(10) + (game != null ? game.getBottom() : 0), 0, px(10));
         root.addView(scroll, lp);
         a.addContentView(root, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }

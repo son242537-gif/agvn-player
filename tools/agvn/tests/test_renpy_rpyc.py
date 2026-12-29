@@ -32,6 +32,12 @@ class OlderMark(unittest.TestCase):
         self.assertEqual(agvn_rpyc.older_mark(RPY, digest(RPY, b"_2025-06-16"), NOW), b"_2025-06-16")
         self.assertEqual(agvn_rpyc.older_mark(RPY, digest(RPY, b"_2025-06-10"), NOW), b"_2025-06-10")
 
+    def test_renpy_8_6_takes_what_8_5_compiled_and_never_the_other_way_round(self):
+        later = b"_2026-08-05"
+        self.assertEqual(agvn_rpyc.older_mark(RPY, digest(RPY, NOW), later), NOW)
+        self.assertIsNone(agvn_rpyc.older_mark(RPY, digest(RPY, later), later), "its own")
+        self.assertIsNone(agvn_rpyc.older_mark(RPY, digest(RPY, later), NOW), "8.5 cannot read what 8.6 compiled")
+
     def test_a_script_changed_since_is_compiled_again(self):
         translated = RPY.replace(b"Xin", b"Hello")
         for mark in (b"", b"_2025-06-16", NOW):

@@ -20,7 +20,9 @@ public class AgvnLoadAwayTest {
     @Test
     public void aGameStillStartingStopsOnlyOnceItIsUp() {
         AtomicInteger stopped = new AtomicInteger();
+        assertFalse(AgvnLoadAway.away());
         assertTrue(AgvnLoadAway.keepLoading(true, stopped::incrementAndGet)); // Wine goes on
+        assertTrue("its silence is not looked at meanwhile (AgvnSilentStart)", AgvnLoadAway.away());
         assertEquals(0, stopped.get());
         AgvnLoadAway.up(true);
         assertEquals("up while the player is away: stopped now", 1, stopped.get());
@@ -33,6 +35,7 @@ public class AgvnLoadAwayTest {
         AtomicInteger stopped = new AtomicInteger();
         assertTrue(AgvnLoadAway.keepLoading(true, stopped::incrementAndGet));
         AgvnLoadAway.back();
+        assertFalse(AgvnLoadAway.away());
         AgvnLoadAway.up(true);
         assertEquals(0, stopped.get());
         assertTrue("away again while it still starts", AgvnLoadAway.keepLoading(true, stopped::incrementAndGet));

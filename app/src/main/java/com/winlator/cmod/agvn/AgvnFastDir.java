@@ -36,7 +36,8 @@ public final class AgvnFastDir {
 
     /**
      * The folders the library looks after, as Wine names them ({@code wineprefix}/dosdevices/d:/) and as Android does
-     * (/storage/emulated/0/Download/), '|' between them; "" when no drive is on shared storage.
+     * (/storage/emulated/0/Download/), '|' between them; "" when no drive is on shared storage. A game that starts through
+     * a link of {@link AgvnPathLink} has its files there too, and Wine names them by the link, in drive C.
      */
     static String prefixes(String wineprefix, Iterable<String[]> drives) {
         List<String> out = new ArrayList<>();
@@ -46,6 +47,7 @@ public final class AgvnFastDir {
             out.add(wineprefix + "/dosdevices/" + letter + ":/");
             out.add(path.endsWith("/") ? path : path + "/");
         }
+        if (!out.isEmpty()) out.add(wineprefix + "/dosdevices/c:/" + AgvnPathLink.LINKS + "/");
         return String.join("|", out);
     }
 

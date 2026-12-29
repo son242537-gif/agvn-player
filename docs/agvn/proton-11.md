@@ -27,6 +27,7 @@ hết:
 | Game đang ở Proton 10 mà phim vẫn không phát | thanh cảnh báo phim: nút "Chạy lại bằng Proton 11" |
 | Game đang ở Proton 10 mà vẫn tự tắt khi mở phim, Wine không khởi động, đứng ở trang đầu, đứng hình | "Tự sửa lỗi": "Chạy bằng Wine mới nhất (Proton 11, phải tải thêm)", sau mọi cách sửa không tốn gì |
 | Người chơi báo "Không có tiếng, tiếng rè hoặc lắp" (game ở Proton 9 hay 10) | "Tự sửa lỗi", sau cách sửa tiếng rẻ hơn |
+| Người chơi báo "Chữ lỗi, ô vuông, ký tự lạ" (game ở Proton 10 bản 9, bản không nhận ngôn ngữ của game) | "Tự sửa lỗi" |
 
 - Game đang chạy tốt không thấy gì mới. Game mới thêm vẫn vào Proton 9.
 - Bấm rồi: app hỏi tải (tên, dung lượng, cảnh báo dữ liệu di động), tải có nối tiếp, kiểm SHA-256, giải nén, tạo
@@ -43,11 +44,50 @@ test (`AgvnWine11Test`).
 
 ## Điều chưa biết, phải thử máy
 
+- Bản dựng 21 (22/12/2026) đã chuẩn bị sẵn, chưa bật: "Bản mới hơn, chưa bật" trong
+  [`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md).
 - Gói v18 mới hơn gói Proton 10 app đang dùng (v9) hai tháng, và người dựng nó thử trên app khác (Bannerlator,
   GameNative). Em không chạy được nó ở đây. Nếu nó cần thứ gì app mình chưa có (ví dụ bản FEX mới hơn), game sẽ
   không khởi động trên Proton 11; khi đó "Quay về Wine trước đó" đưa game về, và nhật ký cho em biết thiếu gì.
 - Proton 11 có chữa được phim và nhạc của game KiriKiri, Wolf hay không: mới là suy ra từ việc MTool dùng nó. Chưa đo
   trên game nào.
+
+## `WINE_FAST_YIELD` không đặt cho Proton 11 (sau bản 0.1.148, chưa thử máy)
+
+App đặt `WINE_FAST_YIELD=1` cho mọi game. Có biến này thì mỗi lần game bảo một luồng nhường CPU (`Sleep(0)`,
+`SwitchToThread`), Wine cho luồng đó ngủ một chút (`usleep(0)`, trên Linux thường khoảng 50 micro giây), kể cả khi nó chỉ chờ
+một khóa sắp mở. Từ bản dựng 17, Proton 11 có cách riêng: nhường thật (`sched_yield`), và chỉ khi một luồng đã nhường 50.000 lần
+liền mà không ai nhận thì mỗi lần sau mới ngủ 0,25 ms, để nó không chiếm trọn một nhân (`sleep0_throttle` trong
+`dlls/ntdll/unix/sync.c`, từ GameNative #119). Biến kia trả về trước chỗ đó nên thay mất cách này. Vì vậy app không đặt biến cho
+game ở Proton 11 nữa. Proton 10 không có cách riêng này nên vẫn cần biến; Proton 9 không đọc biến.
+
+Đây là suy ra từ mã nguồn, chưa đo. Để đo: một game nặng CPU ở Proton 11, chạy hai lần cùng một cảnh, một lần thêm
+`WINE_FAST_YIELD=1` vào biến môi trường của game. Biến người chơi tự đặt vẫn tới Wine, nên đó cũng là đường lui cho một game chạy
+kém hơn khi không có nó.
+
+## `winedmo` của gói này chưa nạp được (29/12/2026)
+
+`winedmo` là cách đọc AVI, WAV, MP3 mới của Media Foundation. Không nạp được thì Wine in `Failed to init unixlib` và phim
+vẫn qua winegstreamer, nên game không hỏng thêm.
+
+- Tệp trong gói v18 gọi khoảng 40 hàm của FFmpeg 8, mỗi hàm gắn tên phiên bản (`LIBAVCODEC_62`, `LIBAVFORMAT_62`,
+  `LIBAVUTIL_60`). App có FFmpeg 7.1.1 (avcodec 61). Đổi tên thư viện của app không giúp được.
+- Tệp của Proton 10 còn thiếu hẳn phần FFmpeg (không có `__wine_unix_call_funcs`), nên bản FFmpeg nào cũng không làm nó
+  chạy; muốn có thì phải dựng lại Proton 10.
+- Từ 18/12/2026 `GameNative/proton-wine` (nhánh `proton_11.0-3`, 7f5cae2, LGPL) dựng `winedmo` với đúng FFmpeg 7.1.1.
+  Người làm chỉ thay một tệp này vào gói Proton 11 cũ hơn là phim phát được, trên một máy (Adreno 830) và một game.
+
+Cách thay, khi có người thử máy được:
+
+1. Lấy `lib/wine/aarch64-unix/winedmo.so` từ tệp `proton-11.0-3-arm64ec.wcp` ở kho đó, bản phát hành
+   `proton-11.0-3-20261218` trở đi, hoặc dựng trên Linux: `bash build-scripts/build-step-arm64ec.sh --build-ffmpeg`.
+2. Kiểm: `llvm-readelf -d winedmo.so` có `libavutil.so.59`, `libavcodec.so.61`, `libavformat.so.61`; `llvm-readelf
+   --dyn-syms winedmo.so` có `__wine_unix_call_funcs`.
+3. Giải nén gói v18, thay tệp, nén lại bằng `tar --zstd -cf <tên mới>.wcp -C <thư mục> .`. Tên phải khác tên cũ: bản app
+   đã phát hành còn tải tệp cũ và kiểm SHA-256 của nó.
+4. Sửa `AgvnWine11.ASSET`, dung lượng và SHA-256 trong `AgvnParts.PROTON11`, `proton11_wcp_sha256` trong
+   `scripts/agvn/pins.txt`, `app/agvn-wine.gradle`; đưa tệp lên `thanh-phan-1`. Máy đã cài Proton 11 thì giữ tệp cũ.
+5. Thử game có phim AVI, WMV và game tua phim. GameNative báo: tua phim DirectShow trong game 64-bit vẫn treo.
 
 ## Việc anh Sơn cần làm (một lần, trước khi đăng bản thử có B7)
 
@@ -100,5 +140,6 @@ Cần một game đang ở Proton 10 mà phim vẫn lỗi, hoặc một game Kir
 - `AgvnWine10.newer`: các chỗ hỏi "game có ở Proton 9 không" nay tính cả Proton 11 (`AgvnMedia32`,
   `AgvnMediaFoundation`, `AgvnWine10Fix`, `AgvnMovieWatch`); `AgvnWine10.find(…, false)` chỉ trả container Proton 9.
 - `AgvnFixes`, `AgvnFixApply`: `wine-11`, và `wine-old` cho game ở Proton 11. `game-problems.json`: `wine-11` ở 5
-  lỗi có `wine-new` và ở "Không có tiếng", luôn đứng sau các cách sửa không tốn gì (test giữ thứ tự này).
+  lỗi có `wine-new`, ở "Không có tiếng" và ở "Chữ lỗi", luôn đứng sau các cách sửa không tốn gì (test giữ thứ tự này).
+- `AgvnWineBuild`: nhiều bản dựng của Proton 10 hay 11 trên một máy, nơi quay về và số bản đã thử.
 - `app/agvn-wine.gradle`: `downloadWine11` (không bản dựng nào phụ thuộc vào nó).

@@ -112,7 +112,7 @@ public class AgvnEasyRpgRtpTest {
         assertTrue(AgvnEasyRpgRtp.missed(log(fonts, "Debug: Cannot find: sound/absorb1 [3x]\r"), r));
         assertEquals("Cannot find: ", AgvnEasyRpgRtp.NOT_FOUND);
         assertEquals(". Install RTP ", AgvnEasyRpgRtp.RTP_MISSED);
-        // the words are EasyRPG Player's (0.8.1.1, src/filefinder.cpp and src/filefinder_rtp.cpp); checked against
+        // the words are EasyRPG Player's (0.8.2, src/filefinder.cpp and src/filefinder_rtp.cpp); checked against
         // its source wherever the engine has been built
         File source = new File("../build/agvn-easyrpg/src/player/src");
         org.junit.Assume.assumeTrue("EasyRPG Player's source is not here", source.isDirectory());

@@ -22,6 +22,8 @@ final class AgvnRgssConfig {
     final List<String> missingRtp = new ArrayList<>();
     /** The picture stretched over the whole screen ("Toàn màn hình cho mọi game", {@link AgvnFullscreen}). */
     boolean stretch;
+    /** How the picture is enlarged to the screen: the way kept for the game ({@link AgvnRgssScaling}). */
+    int scaling = AgvnRgssScaling.SOFT;
     /** The Ruby that runs the scripts: mkxp-z's 3.1.3, or the engine's own once the player took it (AgvnRgssRuby). */
     String ruby = "3.1.3";
     /** agvn_files.rb's log (AgvnRgssFiles.FILES_LOG), which AgvnRgssFiles.prepare starts with {@link #filesHeader}. */
@@ -53,7 +55,8 @@ final class AgvnRgssConfig {
         field(sb, "rgssVersion", String.valueOf(rgss));
         field(sb, "fullscreen", "true");
         field(sb, "fixedAspectRatio", String.valueOf(!stretch)); // "Toàn màn hình cho mọi game" (AgvnFullscreen)
-        field(sb, "smoothScaling", "1");
+        field(sb, "smoothScaling", String.valueOf(scaling));
+        field(sb, "xbrzScalingFactor", "4"); // xBRZ's only: at least how many times the picture is enlarged
         field(sb, "vsync", "true");
         field(sb, "frameSkip", String.valueOf(frameSkip));
         field(sb, "enableSettings", "false");

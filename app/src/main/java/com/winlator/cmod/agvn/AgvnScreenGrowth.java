@@ -57,6 +57,13 @@ final class AgvnScreenGrowth {
         s.putExtra(EXTRA_PAST, past(window[2], window[3], sw, sh));
     }
 
+    /** The notes go with the change they were made for; the caller saves. */
+    static void forget(Shortcut s) {
+        s.putExtra(EXTRA_FROM, null);
+        s.putExtra(EXTRA_TO, null);
+        s.putExtra(EXTRA_PAST, null);
+    }
+
     /** {@link #undo} when the game's window ({x, y, width, height}) followed its screen; true when it did. */
     static boolean undoIfFollowed(XServerDisplayActivity activity, float[] rect) {
         Shortcut s = activity.agvnShortcut();
@@ -78,9 +85,7 @@ final class AgvnScreenGrowth {
     static void undo(XServerDisplayActivity activity, Shortcut s, int w, int h, int sw, int sh) {
         String from = s.getExtra(EXTRA_FROM);
         if (!from.isEmpty()) s.putExtra("screenSize", from);
-        s.putExtra(EXTRA_FROM, null);
-        s.putExtra(EXTRA_TO, null);
-        s.putExtra(EXTRA_PAST, null);
+        forget(s);
         s.putExtra(AgvnScreenFit.EXTRA_FIT, "0");
         s.saveData();
         String back = from.isEmpty() ? sw + "x" + sh : from;

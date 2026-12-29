@@ -1,0 +1,92 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+// BC7: colour with or without alpha, in eight layouts
+#include "block.glsl"
+#include "texels.glsl"
+#include "subsets.glsl"
+
+const uint THREE[64] = uint[]( // two bits a texel
+    0xaa685050u, 0x6a5a5040u, 0x5a5a4200u, 0x5450a0a8u, 0xa5a50000u, 0xa0a05050u, 0x5555a0a0u, 0x5a5a5050u,
+    0xaa550000u, 0xaa555500u, 0xaaaa5500u, 0x90909090u, 0x94949494u, 0xa4a4a4a4u, 0xa9a59450u, 0x2a0a4250u,
+    0xa5945040u, 0x0a425054u, 0xa5a5a500u, 0x55a0a0a0u, 0xa8a85454u, 0x6a6a4040u, 0xa4a45000u, 0x1a1a0500u,
+    0x0050a4a4u, 0xaaa59090u, 0x14696914u, 0x69691400u, 0xa08585a0u, 0xaa821414u, 0x50a4a450u, 0x6a5a0200u,
+    0xa9a58000u, 0x5090a0a8u, 0xa8a09050u, 0x24242424u, 0x00aa5500u, 0x24924924u, 0x24499224u, 0x50a50a50u,
+    0x500aa550u, 0xaaaa4444u, 0x66660000u, 0xa5a0a5a0u, 0x50a050a0u, 0x69286928u, 0x44aaaa44u, 0x66666600u,
+    0xaa444444u, 0x54a854a8u, 0x95809580u, 0x96969600u, 0xa85454a8u, 0x80959580u, 0xaa141414u, 0x96960000u,
+    0xaaaa1414u, 0xa05050a0u, 0xa0a5a5a0u, 0x96000000u, 0x40804080u, 0xa9a8a9a8u, 0xaaaaaa44u, 0x2a4a5254u);
+const uint ANCHOR_1[8] = uint[](
+    0xff38ff33u, 0x33566688u, 0xa633f833u, 0xff586885u, 0xf8a653f8u, 0xffff5f3fu, 0xa58555f3u, 0x33cfd8a5u);
+const uint ANCHOR_2[8] = uint[](
+    0x83ff388fu, 0x8fffffffu, 0x8f8f3f8fu, 0x8affa6f3u, 0xa98aaf3fu, 0x8663f8f6u, 0xffffff3fu, 0x8ff3ffffu);
+
+// A digit each: subsets, bits of the pattern, of the rotation, of the index choice, of a colour, of alpha; whether an
+// end has a last bit of its own (1) or shares its subset's (2); bits of an index
+const uint LAYOUT[8] = uint[](
+    0x34004013u, 0x26006023u, 0x36005002u, 0x26007012u, 0x10215602u, 0x10207802u, 0x10007714u, 0x26005512u);
+
+uint next;
+
+uint take(uint count) {
+    uint first = next;
+    next += count;
+    return bits(first, count);
+}
+
+void main() {
+    if (any(greaterThanEqual(at, strip.size))) return;
+    readBlock(4u);
+    int mode = findLSB(block.x);
+    if (mode < 0 || mode > 7) { // not a layout: nothing, as Direct3D has it
+        for (uint i = 0u; i < 16u; i++) texel[i] = vec4(0.0);
+        writeTexels();
+        return;
+    }
+    next = uint(mode) + 1u;
+    uint digits = LAYOUT[mode];
+    uint subsets = digits >> 28, colour = digits >> 12 & 15u, alpha = digits >> 8 & 15u, last = digits >> 4 & 15u;
+    uint n = digits & 15u, m = mode == 4 ? 3u : mode == 5 ? 2u : 0u; // the bits of the indices, and of the second set
+    uint pattern = take(digits >> 24 & 15u), rotation = take(digits >> 20 & 15u);
+    bool swapped = take(digits >> 16 & 15u) == 1u;
+
+    uvec4 ends[6];
+    for (uint c = 0u; c < 4u; c++) {
+        uint size = c < 3u ? colour : alpha;
+        for (uint e = 0u; e < 2u * subsets; e++) ends[e][c] = size == 0u ? 255u : take(size);
+    }
+    uint low = 0u;
+    for (uint e = 0u; e < 2u * subsets; e++) {
+        if (last == 1u || last == 2u && (e & 1u) == 0u) low = take(1u);
+        for (uint c = 0u; c < 4u; c++) {
+            uint size = c < 3u ? colour : alpha;
+            if (size == 0u) continue;
+            uint v = ends[e][c];
+            if (last != 0u) v = v << 1u | low;
+            if (last != 0u) size++;
+            v <<= 8u - size;
+            ends[e][c] = v | v >> size;
+        }
+    }
+
+    uint anchor1 = subsets == 2u ? nibble(ANCHOR[pattern >> 3u], pattern) : subsets == 3u
+            ? nibble(ANCHOR_1[pattern >> 3u], pattern) : 0u;
+    uint anchor2 = subsets == 3u ? nibble(ANCHOR_2[pattern >> 3u], pattern) : 0u;
+    uint first[16];
+    for (uint i = 0u; i < 16u; i++)
+        first[i] = take(i == 0u || i == anchor1 || i == anchor2 ? n - 1u : n);
+    for (uint i = 0u; i < 16u; i++) {
+        uint subset = subsets == 1u ? 0u : subsets == 2u ? subsetOfTwo(pattern, i)
+                : bitfieldExtract(THREE[pattern], int(2u * i), 2);
+        int rgb = weight(first[i], n), a = rgb;
+        if (m != 0u) a = weight(take(i == 0u ? m - 1u : m), m);
+        if (swapped) {
+            int other = rgb;
+            rgb = a;
+            a = other;
+        }
+        ivec4 w = ivec4(rgb, rgb, rgb, a);
+        ivec4 v = (ivec4(ends[2u * subset]) * (64 - w) + ivec4(ends[2u * subset + 1u]) * w + 32) >> 6;
+        texel[i] = vec4(rotation == 1u ? v.agbr : rotation == 2u ? v.rabg : rotation == 3u ? v.rgab : v);
+    }
+    writeTexels();
+}

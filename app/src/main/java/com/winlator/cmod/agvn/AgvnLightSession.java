@@ -6,6 +6,9 @@ import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Process;
+import android.util.Log;
+
+import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
 import java.util.Arrays;
@@ -22,7 +25,8 @@ import java.util.function.Consumer;
  * one light game runs at a time. An HTML game's page also leaves its first warnings and errors, and the files it asked
  * for that its folder lacks: they were only in logcat, which a HONOR phone sends encrypted, so the log of Vệ Tinh Đức
  * (RPG Maker web build, no text on screen, HONOR AAK-AN00, 16/10/2026) could not say why. Once the library has read a
- * session that is over, it stays as the last one ({@link #LAST}), so "Gửi nhật ký" after the game still has it.
+ * session that is over, it stays as the last one ({@link #LAST}), so "Gửi nhật ký" after the game still has it, and goes
+ * into the game's own logs ({@link AgvnLightLog}).
  */
 public final class AgvnLightSession {
     static final String FILE = "agvn/light-session.properties", LAST = "agvn/light-session-last.properties";
@@ -47,12 +51,17 @@ public final class AgvnLightSession {
         p.setProperty(CONTAINER, String.valueOf(container));
         p.setProperty(RUNNER, runner);
         String name = intent.getStringExtra("shortcut_name");
+        if (name == null && path != null) { // the game's icon on the home screen starts it without its name
+            name = FileUtils.getBasename(path);
+            intent.putExtra("shortcut_name", name); // the runner reads it after this: its menu's "Gửi nhật ký", its error
+        }
         if (name != null) p.setProperty(NAME, name);
         if (gameDir != null) p.setProperty(GAME_DIR, gameDir.getPath());
         p.setProperty(START, String.valueOf(System.currentTimeMillis()));
         p.setProperty(PROCESS, Application.getProcessName());
         p.setProperty(PID, String.valueOf(Process.myPid()));
         store(a, p);
+        AgvnPlayClock.follow(a);
         AgvnVolumeHint.show(a);
     }
 
@@ -64,6 +73,7 @@ public final class AgvnLightSession {
     /** The game ended normally (the player quit, or the game closed itself). */
     static void ended(Context ctx) {
         set(ctx, ENDED, "1");
+        AgvnPlayClock.stop(ctx);
     }
 
     /** The player swiped AGVN away while this process ran the game: it ended as they chose. */
@@ -78,12 +88,14 @@ public final class AgvnLightSession {
         p.setProperty(SHOWN, "1");
         p.setProperty(ERROR, cut(error));
         store(ctx, p);
+        tell(error);
     }
 
     /** An error the game reported while playing (the first one counts). */
     static synchronized void error(Context ctx, String error) {
         Properties p = read(ctx);
         if (p.isEmpty() || p.containsKey(ERROR)) return;
+        tell(error);
         p.setProperty(ERROR, cut(error));
         store(ctx, p);
     }
@@ -170,6 +182,11 @@ public final class AgvnLightSession {
 
     private static File file(Context ctx) {
         return new File(ctx.getFilesDir(), FILE);
+    }
+
+    /** In logcat too, where the PC that tries a new version on a phone reads it (tools/agvn/thu-tren-may.py). */
+    private static void tell(String error) {
+        Log.w("AGVN", "Chạy nhẹ game stopped: " + cut(error));
     }
 
     private static String cut(String s) {

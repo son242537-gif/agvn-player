@@ -55,7 +55,7 @@
     <string name="agvn_prelaunch_message">游戏需要约 %1$d MB 可用内存，手机目前只有 %2$d MB。\n\n请打开最近任务列表，关闭一些其他应用，然后点“重新检查”。如果仍要玩，游戏可能加载很慢（约 30–60 秒）或中途被关闭。</string>
     <string name="agvn_prelaunch_recheck">重新检查</string>
     <string name="agvn_prelaunch_play_anyway">仍然开始</string>
-    <string name="agvn_about_message">版本 %1$s\n\n在手机上玩电脑游戏。\nagvn.io\n\n基于 Winlator 的自由软件，采用 GNU GPL 3 许可证。</string>
+    <string name="agvn_about_message">版本 %1$s\n\n在手机上玩电脑游戏。\nagvn.io\n\n基于 Winlator 的自由软件，采用 GNU GPL 3 许可证。\n每个发布版本的完整源代码：https://github.com/son242537-gif/agvn-player</string>
     <string name="agvn_licenses">开源许可证</string>
     <string name="agvn_notification_running">游戏正在运行，请勿关闭此通知</string>
     <string name="agvn_notification_game">正在运行 %1$s，请勿关闭此通知</string>
@@ -295,7 +295,7 @@
     <string name="agvn_add_engine_unsure">Windows 游戏（引擎不明）</string>
     <string name="agvn_add_sd_card">存储卡</string>
     <string name="agvn_add_empty_title">还没有找到游戏</string>
-    <string name="agvn_add_empty_body">从电脑上将完整的游戏文件夹（已解压，含 .exe 文件）复制到 内部存储/AGVN 或 Download，然后点“重新查找”。如果游戏在别处，点“选择其他文件夹”。</string>
+    <string name="agvn_add_empty_body">如果游戏还是压缩包（ZIP、RAR、7z），点“从压缩包添加”。如果已经解压（文件夹里有 .exe 文件），把整个文件夹放到 内部存储/AGVN 或 Download，然后点“重新查找”。如果游戏在别处，点“选择其他文件夹”。</string>
     <string name="agvn_add_no_match">没有与“%1$s”匹配的游戏</string>
     <string name="agvn_add_pick_folder">选择其他文件夹</string>
     <string name="agvn_add_pick_exe">手动选择 .exe 文件（高级）</string>
@@ -362,7 +362,7 @@
     <string name="agvn_logs_share">分享</string>
     <string name="agvn_logs_to_agvn">发送给 AGVN</string>
     <string name="agvn_logs_to_agvn_title">把日志发送给 AGVN</string>
-    <string name="agvn_logs_to_agvn_message">日志包 %1$s 将通过 agvn.io 发送给 AGVN。\n\n其中只有日志文件：手机型号、Android 版本、GPU 和内存；游戏的名称和文件夹；应用和游戏的日志。不包含你的照片、联系人、短信或个人文件。\n\n包内文件：\n%2$s</string>
+    <string name="agvn_logs_to_agvn_message">日志包 %1$s 将通过 agvn.io 发送给 AGVN。\n\n其中只有日志文件：手机型号、Android 版本、GPU 和内存；游戏的名称和文件夹；应用和游戏的日志。不包含你的照片、联系人、短信或个人文件。\n\n日志包、从中提取的几行摘要和你的备注会进入 AGVN 支持团队在 Discord 上接收日志的频道，由他们阅读以查找问题。如果想删除已发送的日志包，请把发送后应用显示的日志编号告诉 AGVN。\n\n包内文件：\n%2$s</string>
     <string name="agvn_logs_to_agvn_more">… 以及另外 %1$d 个文件</string>
     <string name="agvn_logs_to_agvn_note">备注（可选）：出了什么问题，如何联系你</string>
     <string name="agvn_logs_to_agvn_sending">正在发送日志…</string>
@@ -370,7 +370,7 @@
     <string name="agvn_logs_to_agvn_failed">未能发送：%1$s。\n\n日志文件仍在：\n%2$s\n\n点“分享”用其他方式发送。</string>
     <string name="agvn_logs_to_agvn_big">日志文件超过 9 MB</string>
     <string name="agvn_logs_to_agvn_no_network">没有网络，或无法连接 agvn.io</string>
-    <string name="agvn_logs_to_agvn_often">这台手机刚刚已发送多次，请一小时后再试</string>
+    <string name="agvn_logs_to_agvn_often">刚才发送的日志太多，请一小时后再试</string>
     <string name="agvn_logs_to_agvn_refused">日志接收站返回错误 %1$d</string>
     <string name="agvn_logs_send">发送日志</string>
     <string name="agvn_logs_error">无法收集日志：%1$s</string>
@@ -499,7 +499,7 @@
     <string name="agvn_camera_done">完成</string>
     <string name="agvn_camera_on_drag">拖动时转动视角</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
-    <string name="agvn_profile_save_action">保存游戏配置档 (agvn-profile.json)</string>
+    <string name="agvn_profile_save_action">保存游戏配置档</string>
     <string name="agvn_profile_saved">已把游戏设置保存到 %1$s。在这台手机上重新添加游戏，你调整过的所有设置都会保持不变。把游戏文件夹复制到另一台手机，游戏会沿用适用于任何手机的设置（DXVK、Windows 库、声音、模拟器、环境变量、启动参数）。</string>
     <string name="agvn_profile_save_failed">无法把 agvn-profile.json 写入游戏文件夹。</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->

@@ -5,6 +5,8 @@ Run: python -m unittest discover -s tools/agvn/tests
 """
 import ast
 import os
+import pickle
+import re
 import sys
 import tempfile
 import types
@@ -13,13 +15,16 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAIN = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "app", "src", "main")
 RENPY7 = os.path.join(MAIN, "renpy7")
-sys.path.insert(0, RENPY7)
+sys.path[:0] = [RENPY7, os.path.join(MAIN, "renpy")]
 import agvn7  # noqa: E402
+import agvn_live2d  # noqa: E402
+import agvn_volume  # noqa: E402
 
-# The files librenpython7.so's Python 2.7 reads: the two start files, and those shared with Ren'Py 8
+# The files librenpython7.so's Python 2.7 reads: the start files, and those shared with Ren'Py 8
 PYTHON2_FILES = [os.path.join(RENPY7, "main.py"), os.path.join(RENPY7, "agvn7.py"),
+                 os.path.join(RENPY7, "agvn_live2d.py"),
                  os.path.join(MAIN, "renpy", "agvn_mobile.py"), os.path.join(MAIN, "renpy", "agvn_reading.py"),
-                 os.path.join(MAIN, "renpy", "agvn_language.py")]
+                 os.path.join(MAIN, "renpy", "agvn_language.py"), os.path.join(MAIN, "renpy", "agvn_volume.py")]
 
 
 class Python2Reads(unittest.TestCase):
@@ -48,13 +53,20 @@ class Python2Reads(unittest.TestCase):
                 if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "super":
                     self.assertTrue(node.args, path)
 
+    def test_the_engine_holds_every_file(self):
+        """A start file that agvn-renpy7.gradle does not pack is missed without a word: agvn7.py goes on without it."""
+        with open(os.path.join(MAIN, "..", "..", "agvn-renpy7.gradle"), "rb") as f:
+            packed = re.findall(r'^ +"(\w+\.py)" *: new File|^def renpy7Start = \["(\w+\.py)"', f.read().decode("utf-8"), re.M)
+        self.assertEqual(sorted(os.path.basename(p) for p in PYTHON2_FILES), sorted(a or b for a, b in packed))
+
 
 class Start(unittest.TestCase):
     def test_the_games_folder_becomes_argv(self):
         self.assertIsNone(agvn7.game_argv({}))
         self.assertEqual(agvn7.game_argv({"AGVN_RENPY_BASEDIR": "/sd/Game", "AGVN_RENPY_NAME": "MyGame"}),
-                         ["/sd/Game/MyGame.py", "/sd/Game"])
-        self.assertEqual(agvn7.game_argv({"AGVN_RENPY_BASEDIR": "/sd/Game"}), ["/sd/Game/main.py", "/sd/Game"])
+                         [os.path.join("/sd/Game", "MyGame.py"), "/sd/Game"])
+        self.assertEqual(agvn7.game_argv({"AGVN_RENPY_BASEDIR": "/sd/Game"}),
+                         [os.path.join("/sd/Game", "main.py"), "/sd/Game"])
 
     def test_the_quit_file_asks_the_game_once(self):
         posted = []
@@ -114,6 +126,74 @@ class Start(unittest.TestCase):
         self.assertTrue(agvn7.patch_once({"renpy.display.core": core}, False, installed.append))
         self.assertTrue(agvn7.patch_once({"renpy.display.core": core}, True, installed.append))
         self.assertEqual(installed, [core])
+
+    def test_a_module_is_changed_as_it_is_imported(self):
+        name = "agvn_stand_in"
+        folder = tempfile.mkdtemp()
+        with open(os.path.join(folder, name + ".py"), "w") as f:
+            f.write("ready = True\n")
+        sys.path.insert(0, folder)
+        self.addCleanup(sys.path.remove, folder)
+        self.addCleanup(sys.modules.pop, name, None)
+        seen = []
+        finder = agvn7.WhenImported({name: lambda module: seen.append(module.ready)})
+        self.assertIsNone(finder.find_module("renpy.display"))
+        self.assertIs(finder.find_module(name), finder)
+        module = finder.load_module(name)
+        self.assertIs(module, sys.modules[name])
+        self.assertEqual(seen, [True], "whole, before the import statement goes on")
+        self.assertIsNone(finder.find_module(name), "once")
+
+        def broken(module):
+            raise ValueError("a Ren'Py this does not know")
+        self.assertIs(agvn7.WhenImported({name: broken}).load_module(name), module, "Ren'Py goes on as it is")
+
+    def test_live2d_and_the_sound_levels_have_their_modules(self):
+        self.assertEqual(agvn7.import_hooks(), {"renpy.gl2.live2d": agvn_live2d.install,
+                                                "renpy.persistent": agvn_volume.install})
+
+
+class Live2D(unittest.TestCase):
+    """Ren'Py 7.8.7's renpy.gl2.live2dmodel.load(): True from its second call on, whatever the first one said."""
+
+    def engine(self, there):
+        calls = []
+
+        def load(dll):
+            calls.append(dll)
+            if len(calls) > 1:
+                return True
+            if isinstance(there, Exception):
+                raise there
+            return there
+
+        del agvn_live2d.answers[:]
+        live2d = types.SimpleNamespace(live2dmodel=types.SimpleNamespace(load=load))
+        agvn_live2d.install(live2d)
+        agvn_live2d.install(live2d)  # Ren'Py imports it once; twice changes nothing
+        return live2d.live2dmodel, calls
+
+    def test_no_library_is_said_each_time(self):
+        for there in (False, Exception("csmGetVersion not found in Live2D dll")):
+            model, calls = self.engine(there)
+            for _ in range(3):  # has_live2d(), then each model of the game
+                with self.assertRaises(Exception) as e:
+                    model.load(b"libLive2DCubismCore.so")
+            self.assertEqual(str(e.exception), agvn_live2d.MISSING)
+            self.assertIn("Live2D", agvn_live2d.MISSING, "what the app's own box looks for (AgvnLightFailure)")
+            self.assertEqual(len(calls), 1)
+
+    def test_a_library_that_is_there_is_used(self):
+        model, calls = self.engine(True)
+        self.assertTrue(model.load(b"x") and model.load(b"x"))
+        self.assertEqual(calls, [b"x"])
+
+    def test_a_reload_brings_the_same_function_back(self):
+        model, _ = self.engine(False)
+        self.assertIs(pickle.loads(pickle.dumps(model.load, 2)), model.load, "Ren'Py's backup pickles it by name")
+
+    def test_a_renpy_without_live2d_is_left_alone(self):
+        agvn_live2d.install(types.SimpleNamespace(live2dmodel=None))
 
 
 if __name__ == "__main__":

@@ -55,7 +55,7 @@
     <string name="agvn_prelaunch_message">เกมต้องใช้ RAM ว่างประมาณ %1$d MB แต่เครื่องมีอยู่ %2$d MB\n\nโปรดเปิดรายการแอปล่าสุดแล้วปิดแอปอื่นบางส่วน จากนั้นกด \"ตรวจอีกครั้ง\" ถ้ายังเล่นต่อ เกมอาจโหลดช้า (ประมาณ 30–60 วินาที) หรือถูกปิดกลางคัน</string>
     <string name="agvn_prelaunch_recheck">ตรวจอีกครั้ง</string>
     <string name="agvn_prelaunch_play_anyway">เล่นเลย</string>
-    <string name="agvn_about_message">เวอร์ชัน %1$s\n\nเล่นเกม PC บนโทรศัพท์\nagvn.io\n\nซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต GNU GPL 3 พัฒนาต่อจาก Winlator</string>
+    <string name="agvn_about_message">เวอร์ชัน %1$s\n\nเล่นเกม PC บนโทรศัพท์\nagvn.io\n\nซอฟต์แวร์เสรีภายใต้สัญญาอนุญาต GNU GPL 3 พัฒนาต่อจาก Winlator\nซอร์สโค้ดฉบับเต็มของแต่ละรุ่นที่เผยแพร่: https://github.com/son242537-gif/agvn-player</string>
     <string name="agvn_licenses">สัญญาอนุญาตโอเพนซอร์ส</string>
     <string name="agvn_notification_running">เกมกำลังทำงาน อย่าปิดการแจ้งเตือนนี้</string>
     <string name="agvn_notification_game">กำลังรัน %1$s อย่าปิดการแจ้งเตือนนี้</string>
@@ -295,7 +295,7 @@
     <string name="agvn_add_engine_unsure">เกม Windows (ยังไม่รู้เอนจิน)</string>
     <string name="agvn_add_sd_card">การ์ด SD</string>
     <string name="agvn_add_empty_title">ยังไม่พบเกมเลย</string>
-    <string name="agvn_add_empty_body">คัดลอกโฟลเดอร์เกมทั้งโฟลเดอร์ (แตกไฟล์แล้ว มีไฟล์ .exe) จากคอมพิวเตอร์ไปที่ ที่เก็บข้อมูลภายใน/AGVN หรือ Download แล้วกด \"ค้นหาใหม่\" ถ้าเกมอยู่ที่อื่น กด \"เลือกโฟลเดอร์อื่น\"</string>
+    <string name="agvn_add_empty_body">ถ้าเกมยังเป็นไฟล์บีบอัด (ZIP, RAR, 7z) กด \"เพิ่มจากไฟล์บีบอัด\" ถ้าแตกไฟล์แล้ว (โฟลเดอร์ที่มีไฟล์ .exe) วางทั้งโฟลเดอร์ไว้ที่ ที่เก็บข้อมูลภายใน/AGVN หรือ Download แล้วกด \"ค้นหาใหม่\" ถ้าเกมอยู่ที่อื่น กด \"เลือกโฟลเดอร์อื่น\"</string>
     <string name="agvn_add_no_match">ไม่มีเกมที่ตรงกับ \"%1$s\"</string>
     <string name="agvn_add_pick_folder">เลือกโฟลเดอร์อื่น</string>
     <string name="agvn_add_pick_exe">เลือกไฟล์ .exe เอง (ขั้นสูง)</string>
@@ -362,7 +362,7 @@
     <string name="agvn_logs_share">แชร์</string>
     <string name="agvn_logs_to_agvn">ส่งให้ AGVN</string>
     <string name="agvn_logs_to_agvn_title">ส่งล็อกให้ AGVN</string>
-    <string name="agvn_logs_to_agvn_message">ไฟล์ล็อก %1$s จะถูกส่งไปที่ AGVN ผ่าน agvn.io\n\nในนั้นมีแต่ไฟล์ล็อก: รุ่นเครื่อง เวอร์ชัน Android GPU และ RAM; ชื่อและโฟลเดอร์ของเกม; ล็อกของแอปและของเกม ไม่มีรูปภาพ รายชื่อติดต่อ ข้อความ หรือไฟล์ส่วนตัวของคุณ\n\nไฟล์ที่จะส่ง:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_message">ไฟล์ล็อก %1$s จะถูกส่งไปที่ AGVN ผ่าน agvn.io\n\nในนั้นมีแต่ไฟล์ล็อก: รุ่นเครื่อง เวอร์ชัน Android GPU และ RAM; ชื่อและโฟลเดอร์ของเกม; ล็อกของแอปและของเกม ไม่มีรูปภาพ รายชื่อติดต่อ ข้อความ หรือไฟล์ส่วนตัวของคุณ\n\nไฟล์นี้ สรุปสั้น ๆ จากในไฟล์ และหมายเหตุของคุณจะเข้าไปอยู่ในช่อง Discord ที่ทีมช่วยเหลือของ AGVN ใช้รับและอ่านล็อกเพื่อหาปัญหา หากต้องการให้ลบไฟล์ที่ส่งแล้ว ให้แจ้งรหัสล็อกที่แอปแสดงหลังส่งให้ AGVN ทราบ\n\nไฟล์ที่จะส่ง:\n%2$s</string>
     <string name="agvn_logs_to_agvn_more">… และอีก %1$d ไฟล์</string>
     <string name="agvn_logs_to_agvn_note">หมายเหตุ (ไม่บังคับ): เกิดปัญหาอะไร ติดต่อคุณได้ทางไหน</string>
     <string name="agvn_logs_to_agvn_sending">กำลังส่งล็อก…</string>
@@ -370,7 +370,7 @@
     <string name="agvn_logs_to_agvn_failed">ยังส่งไม่ได้: %1$s\n\nไฟล์ล็อกยังอยู่ที่:\n%2$s\n\nแตะ \"แชร์\" เพื่อส่งด้วยวิธีอื่น</string>
     <string name="agvn_logs_to_agvn_big">ไฟล์ล็อกใหญ่กว่า 9 MB</string>
     <string name="agvn_logs_to_agvn_no_network">ไม่มีเครือข่าย หรือเชื่อมต่อ agvn.io ไม่ได้</string>
-    <string name="agvn_logs_to_agvn_often">เครื่องนี้เพิ่งส่งไปหลายครั้ง ลองใหม่ในอีกหนึ่งชั่วโมง</string>
+    <string name="agvn_logs_to_agvn_often">เมื่อสักครู่มีล็อกส่งเข้ามามากเกินไป ลองใหม่ในอีกหนึ่งชั่วโมง</string>
     <string name="agvn_logs_to_agvn_refused">ตัวรับล็อกตอบกลับด้วยข้อผิดพลาด %1$d</string>
     <string name="agvn_logs_send">ส่งล็อก</string>
     <string name="agvn_logs_error">รวบรวมล็อกไม่สำเร็จ: %1$s</string>
@@ -499,7 +499,7 @@
     <string name="agvn_camera_done">เสร็จ</string>
     <string name="agvn_camera_on_drag">หมุนกล้องเมื่อลาก</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
-    <string name="agvn_profile_save_action">บันทึกโปรไฟล์เกม (agvn-profile.json)</string>
+    <string name="agvn_profile_save_action">บันทึกโปรไฟล์เกม</string>
     <string name="agvn_profile_saved">บันทึกการตั้งค่าของเกมไว้ที่ %1$s แล้ว เพิ่มเกมอีกครั้งบนโทรศัพท์เครื่องนี้ การตั้งค่าทั้งหมดที่คุณปรับไว้จะยังคงเดิม คัดลอกโฟลเดอร์เกมไปยังโทรศัพท์เครื่องอื่น เกมจะได้รับการตั้งค่าที่ใช้ได้กับทุกเครื่อง (DXVK, ไลบรารี Windows, เสียง, ตัวจำลอง, ตัวแปร, อาร์กิวเมนต์ตอนเปิด)</string>
     <string name="agvn_profile_save_failed">เขียน agvn-profile.json ลงโฟลเดอร์เกมไม่ได้</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->

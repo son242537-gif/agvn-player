@@ -2,6 +2,8 @@
 package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -25,6 +27,20 @@ public class AgvnMovieEndTest {
         assertEquals("a line after the end", -1, AgvnMovieEnd.msBefore(39_000));
         AgvnMovieEnd.reset();
         assertEquals("a new game", -1, AgvnMovieEnd.msBefore(41_000));
+    }
+
+    /** What Wine printed on the movie an Artemis game waited for (26/12/2026): {@link AgvnMovieOver} looks from then on. */
+    @Test
+    public void aLineOnAMovieIsKnownFromTheOthers() {
+        for (String said : new String[]{"wg_parser.c:1690:src_query_cb: Unhandled query type caps.",
+                "wg_parser.c:999:sink_event_cb: Ignoring \"stream-start\" event.",
+                "wg_parser.c:999:sink_event_cb: Ignoring \"stream-group-done\" event."})
+            assertTrue(said, AgvnMovieEnd.line("0:00:05.190716092 22689 0xb400007b90e632e0 WARN                    WINE "
+                    + said, 1000));
+        assertFalse(AgvnMovieEnd.line("0:00:05.190716092 22689 0xb400007b90e632e0 WARN            videodecoder "
+                + "gstvideodecoder.c:3712:gst_video_decoder_have_frame:<dec> no data", 1000));
+        assertFalse(AgvnMovieEnd.line("info:  Presenter: Actual swap chain properties:", 1000));
+        assertFalse(AgvnMovieEnd.line(null, 1000));
     }
 
     private static long msAfter(String line, long at, long end) {

@@ -20,7 +20,7 @@
     <string name="agvn_ui_library_no_match">Không có game nào khớp</string>
     <string name="agvn_ui_library_none_here">Chưa có game nào ở mục này</string>
     <string name="agvn_ui_library_empty_title">Chưa có game nào</string>
-    <string name="agvn_ui_library_empty_body">Chép thư mục game vào máy (ví dụ Bộ nhớ trong/AGVN/Tên game), rồi bấm \"Thêm game\". App tự tìm game và tự chỉnh phím, đồ họa cho bạn.</string>
+    <string name="agvn_ui_library_empty_body">Vừa tải game về (ZIP, RAR, 7z)? Bấm \"Thêm từ tệp nén\". Game đã giải nén sẵn trong máy thì bấm \"Thêm game\". App tự tìm game và tự chỉnh phím, đồ họa cho bạn.</string>
     <string name="agvn_ui_library_empty_add_subtitle">Tự tìm game trong máy</string>
     <string name="agvn_ui_library_view_guide">Xem hướng dẫn</string>
     <string name="agvn_ui_library_empty_guide_subtitle">Thêm game, chơi game, chỉnh đồ họa và phím ảo</string>
@@ -49,11 +49,11 @@
     <string name="agvn_ui_library_remove">Xóa</string>
     <string name="agvn_ui_library_picked">Đã chọn</string>
     <string name="agvn_ui_library_not_picked">Chưa chọn</string>
-    <string name="agvn_ui_library_remove_many_question">Xóa %1$d game đã chọn khỏi thư viện?\nFile game vẫn còn trong máy.</string>
+    <string name="agvn_ui_library_remove_many_question">Xóa %1$d game đã chọn khỏi thư viện?\nTệp game và save vẫn còn trong máy. Chỉ mất cài đặt bạn đã chỉnh cho các game này.</string>
     <string name="agvn_ui_library_removed_many">Đã xóa %1$d game khỏi thư viện.</string>
-    <string name="agvn_ui_library_shortcut_removed">Đã xóa lối tắt.</string>
+    <string name="agvn_ui_library_shortcut_removed">Đã xóa game khỏi thư viện.</string>
     <string name="agvn_ui_library_pick_environment">Chọn môi trường chạy</string>
-    <string name="agvn_ui_library_cloned">Đã nhân bản xong.</string>
+    <string name="agvn_ui_library_cloned">Đã nhân bản thành “%1$s”.</string>
     <string name="agvn_ui_library_icon_updated">Đã cập nhật biểu tượng!</string>
     <string name="agvn_ui_library_icon_save_error">Lỗi khi lưu biểu tượng</string>
 
@@ -123,7 +123,7 @@
     <string name="agvn_ui_library_environment">Môi trường chạy</string>
     <string name="agvn_ui_library_cat_advanced">Nâng cao</string>
     <string name="agvn_ui_library_install_failed">Không cài được %1$s</string>
-    <string name="agvn_ui_library_copied_to">Đã chép lối tắt sang %1$s</string>
+    <string name="agvn_ui_library_moved_to">Đã chuyển game sang %1$s</string>
     <string name="agvn_ui_library_name">Tên</string>
     <string name="agvn_ui_library_create_environment">Tạo môi trường chạy</string>
     <string name="agvn_ui_library_enter_environment">Vào môi trường chạy</string>
