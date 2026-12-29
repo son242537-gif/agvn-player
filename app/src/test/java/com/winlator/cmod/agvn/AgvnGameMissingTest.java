@@ -123,6 +123,8 @@ public class AgvnGameMissingTest {
     @Test
     public void theHintBlocksNothing() throws Exception {
         String dialog = AgvnGamePlaceTest.read("AgvnImportDialog");
+        int preview = dialog.indexOf("int turn = ++asked;"), away = dialog.indexOf("IO.execute(", preview);
+        assertTrue("the game's files are not read on the main thread", preview > 0 && away > preview && away < dialog.indexOf("AgvnGameImporter.load("));
         assertTrue("after the box is open", dialog.indexOf("AgvnGameMissing.tell(") > dialog.indexOf(".show();\n        AgvnImportDetails"));
         assertTrue(AgvnGamePlaceTest.read("AgvnGameMissing").contains("AgvnImportDialog.add(shown, "));
     }

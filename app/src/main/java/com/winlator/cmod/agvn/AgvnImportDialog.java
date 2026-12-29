@@ -34,6 +34,9 @@ public final class AgvnImportDialog {
     /** One import at a time, in tap order. */
     static final ExecutorService IO = Executors.newSingleThreadExecutor();
 
+    /** The preview asked for last: a second tap while the first is read opens one box, not two. On the main thread. */
+    private static int asked;
+
     private AgvnImportDialog() {}
 
     /** Adds {@code more} to what {@code box} says, if it still shows: several looks at the game's files end after it opened. */
@@ -97,18 +100,38 @@ public final class AgvnImportDialog {
      */
     static void preview(MainActivity activity, File gameDir, String variant, String exe, DeviceTier tier,
                         AgvnLibraryIndex.Existing existing, Runnable onImported) {
-        AgvnGameImporter.Candidate candidate;
-        try {
-            candidate = AgvnGameImporter.load(gameDir, AgvnProfileCatalog.get(activity), variant, exe);
-        } catch (AgvnProfileException e) {
-            Log.w("AGVN", "game not added: " + gameDir, e);
-            showError(activity, activity.getString(R.string.agvn_import_error_title), e.say(activity));
-            return;
-        }
+        int turn = ++asked;
+        IO.execute(() -> { // the game's files are read: a slow memory card held the screen
+            AgvnGameImporter.Candidate read = null;
+            StringBuilder say = new StringBuilder(), details = new StringBuilder();
+            String title = activity.getString(R.string.agvn_import_error_title), wrong = activity.getString(R.string.agvn_import_failed);
+            try {
+                AgvnGameImporter.Candidate c = AgvnGameImporter.load(gameDir, AgvnProfileCatalog.get(activity), variant, exe);
+                describe(activity, c, tier, existing, say, details);
+                read = c;
+            } catch (AgvnProfileException e) {
+                Log.w("AGVN", "game not added: " + gameDir, e);
+                wrong = e.say(activity);
+            } catch (RuntimeException e) {
+                Log.w("AGVN", "game not looked at: " + gameDir, e);
+            }
+            AgvnGameImporter.Candidate candidate = read;
+            String error = wrong;
+            activity.runOnUiThread(() -> {
+                if (turn != asked || activity.isFinishing() || activity.isDestroyed()) return;
+                if (candidate == null) showError(activity, title, error);
+                else box(activity, candidate, variant, exe, tier, existing, onImported, say, details.toString().trim());
+            });
+        });
+    }
+
+    /** What the preview says of {@code candidate}, and what is behind its "Chi tiết" ({@code msg}). Reads the game's files. */
+    private static void describe(MainActivity activity, AgvnGameImporter.Candidate candidate, DeviceTier tier,
+                                 AgvnLibraryIndex.Existing existing, StringBuilder say, StringBuilder msg) {
+        File gameDir = candidate.gameDir;
         AgvnProfile p = candidate.profile;
         LaunchPresetResolver.Effective eff = LaunchPresetResolver.resolve(p, tier, DeviceTierManager.getRules(activity).preset(tier));
-        StringBuilder say = new StringBuilder(activity.getString(R.string.agvn_nc_preview_place, AgvnImportTwin.where(activity, gameDir)));
-        StringBuilder msg = new StringBuilder(); // "Chi tiết"
+        say.append(activity.getString(R.string.agvn_nc_preview_place, AgvnImportTwin.where(activity, gameDir)));
         msg.append(activity.getString(R.string.agvn_import_preview_tier, DeviceTierManager.label(activity, tier))).append('\n');
         boolean hasExe = new File(gameDir, candidate.exe).isFile();
         msg.append(hasExe ? activity.getString(R.string.agvn_import_preview_exe, candidate.exe)
@@ -134,6 +157,12 @@ public final class AgvnImportDialog {
         }
         if (!candidate.wrong.isEmpty())
             say.append("\n\n").append(activity.getString(R.string.agvn_nc_profile_wrong, String.join(", ", candidate.wrong)));
+    }
+
+    private static void box(MainActivity activity, AgvnGameImporter.Candidate candidate, String variant, String exe, DeviceTier tier,
+                            AgvnLibraryIndex.Existing existing, Runnable onImported, CharSequence say, String details) {
+        File gameDir = candidate.gameDir;
+        AgvnProfile p = candidate.profile;
         AlertDialog shown = new AlertDialog.Builder(activity)
                 .setTitle(p.name)
                 .setMessage(say)
@@ -144,7 +173,7 @@ public final class AgvnImportDialog {
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .show();
         AgvnImportDetails.picture(activity, candidate, shown);
-        AgvnImportDetails.offer(activity, candidate, shown, msg.toString().trim(), tier,
+        AgvnImportDetails.offer(activity, candidate, shown, details, tier,
                 chosen -> preview(activity, gameDir, variant, exe, chosen, existing, onImported),
                 other -> preview(activity, gameDir, null, other, tier, existing, onImported));
         AgvnGameMissing.tell(activity, candidate, existing != null ? existing.runner(p) : null, shown);
