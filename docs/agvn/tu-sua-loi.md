@@ -2224,6 +2224,11 @@ kết thúc với mã 0. Không có báo cáo crash nào; các lần 08:12 và 0
     dụng. Ba preset kia giữ nguyên: game đang chạy nhanh bằng chính các mặc định đó. Khi đổi sang WOWBox64 đọc đúng,
     `AgvnBox64PresetTest` nhắc xem lại ba preset này.
   - Preset người chơi tự tạo vẫn có FORWARD, nên trên WOWBox64 0.4.2 bốn giá trị đó của họ vẫn chưa có tác dụng.
+- **"Giả lập ổn định" làm game 32-bit chạy WOWBox64 văng hoặc đen màn (sửa sau bản 0.1.148):** đo trên POCO ngày
+  29/12/2026 với một chương trình DirectDraw 32-bit. Preset "Ổn định" gửi `BOX64_DYNAREC_WAIT=0` (có từ Winlator): luồng nào
+  gặp đoạn mã đang được dịch thì chạy tạm bằng bộ thông dịch của Box64. 10/10 lượt hỏng, văng 0xC0000005 sau 4 giây hoặc
+  không bao giờ vẽ, kể cả khi còn gửi FORWARD như bản 0.1.148. `WAIT=1` (mặc định của Box64, ba preset kia vẫn dùng) thì
+  5/5 lượt chạy, 30 FPS như preset "Tương thích". Preset "Ổn định" giờ gửi 1.
 - **Test:** `AgvnEmulatorNoExecTest.aGameThatClosedAsItCameUpFailedThoughWineSaidNothing`.
 - **Thử máy:**
   1. The Agnietta, debug Wine tắt: sau lần game tự tắt, Tự sửa lỗi hiện "Game tự tắt ngay khi vừa lên hình" với nút
@@ -2231,7 +2236,7 @@ kết thúc với mã 0. Không có báo cáo crash nào; các lần 08:12 và 0
   2. Hồi quy: game chơi một lúc rồi thoát bằng menu của game không bị hỏi gì.
   3. Game 32-bit chạy WOWBox64, Box64 Preset "Ổn định", bật nhật ký Wine: ngay sau "BOX64ENV: Variables overridden:" có
      `BOX64_DYNAREC_SAFEFLAGS=2`, `BOX64_DYNAREC_STRONGMEM=2`, `BOX64_DYNAREC_X87DOUBLE=1`. Với preset "Tương thích"
-     thì không có ba dòng đó, và game nhanh như trước.
+     thì không có ba dòng đó, và game nhanh như trước. Game lên hình ở cả hai preset, mở năm lần đều được.
 
 ## Launcher .NET cạnh game GameMaker, và giới hạn FPS làm game chậm (bản 0.1.66)
 
