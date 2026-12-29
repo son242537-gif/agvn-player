@@ -15,6 +15,7 @@ import androidx.preference.PreferenceManager;
 import com.winlator.cmod.R;
 import com.winlator.cmod.SettingsFragment;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.RandomAccessFile;
@@ -40,7 +41,7 @@ import java.util.zip.ZipOutputStream;
  * the newest game sessions ({@link #newestSessions}) and the last
  * "Chạy nhẹ" run ({@link #lightRun}): the export the crash prompt makes had no game in it, though the app had closed
  * while one played (OPPO PLE110, 16/10/2026).
- * Never includes API keys or full preference dumps.
+ * Never includes API keys or full preference dumps, nor what {@link AgvnLogPrivacy} takes out.
  */
 public final class DiagnosticsExporter {
     private static final long MAX_FILE_BYTES = 3L * 1024 * 1024;
@@ -196,14 +197,16 @@ public final class DiagnosticsExporter {
     }
 
     private static void putText(ZipOutputStream out, String name, String text) throws IOException {
-        out.putNextEntry(new ZipEntry(name));
-        out.write(text.getBytes(StandardCharsets.UTF_8));
-        out.closeEntry();
+        put(out, name, text.getBytes(StandardCharsets.UTF_8));
     }
 
     private static void putFile(ZipOutputStream out, String name, File file) throws IOException {
+        put(out, name, readTail(file));
+    }
+
+    static void put(ZipOutputStream out, String name, byte[] data) throws IOException {
         out.putNextEntry(new ZipEntry(name));
-        out.write(readTail(file));
+        AgvnLogPrivacy.copy(new ByteArrayInputStream(data), out);
         out.closeEntry();
     }
 }
