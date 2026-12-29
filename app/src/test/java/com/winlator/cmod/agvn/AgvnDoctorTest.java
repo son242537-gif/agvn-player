@@ -526,6 +526,27 @@ public class AgvnDoctorTest {
     }
 
     @Test
+    public void aStillGameNobodyAskedAnythingOfDidNotFreeze() {
+        // a Win32 sample that paints only when it has something new (POCO, 29/12/2026): 14 s untouched, "Thoát game"
+        AgvnEvidence ev = new AgvnEvidence();
+        ev.started = true;
+        ev.playerQuit = true;
+        ev.seconds = 17;
+        ev.shownS = 2;
+        ev.frozenS = 14;
+        ev.frozenCpu = 0.01;
+        assertNull(found(ev));
+        assertFalse("nor is it known to run well", ev.good());
+        ev.frozenPresses = 1;
+        assertEquals("a press it did not answer", "froze-waiting", found(ev));
+        ev.playerQuit = false;
+        ev.endedByGame = ev.exitKnown = ev.exitClean = true;
+        assertNull("left from its own menu, which it answered by ending", found(ev));
+        ev.frozenPresses = AgvnEvidence.FROZEN_PRESSES;
+        assertEquals("pressed again and again", "froze-waiting", found(ev));
+    }
+
+    @Test
     public void aGameFrozenWhileItSearchesForAMissingFileIsToldSo() {
         // Kameko (Unity 6000.0 Mono, POCO F8 Pro, 01/12/2026): Mono looked for UnityEditor.CoreModule 250,000 times;
         // libagvnfastdir.so says so in Wine's output from the 10,000th answer on

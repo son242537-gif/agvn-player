@@ -5341,6 +5341,11 @@ Snapdragon 8 Elite (SM8735), Adreno 825, Android 16, Proton 9 arm64ec, FEX 2601,
     không có khung nào ở cuối. Lần đo mà game đứng giữa chừng bị bỏ, vì nó còn tính lúc đang nạp.
   - **Điều kiện mới `at-rest`:** mức đó đã đo được và dưới 30% một nhân. Game đang nạp hay chạy vòng lặp thì gần trọn
     một nhân (lần 23:31 còn nạp Mono: 67%).
+    - Từ 29/12/2026 (`AgvnEvidence.leftAlone`): không tính khi từ khung hình cuối người chơi không bấm gì rồi thoát bằng
+      app, hoặc game tự thoát với mã 0. Game chỉ vẽ khi có gì mới (chương trình Win32 cũ, game bài) lúc đó cũng đứng yên
+      và CPU cũng nghỉ: một game mẫu trên POCO mở 14 giây không bấm gì rồi "Thoát game" bị báo là các luồng chờ nhau mãi.
+      Lần chơi đó cũng chưa được tính là chạy tốt. Dấu hiệu khác (trang Electron, swapchain vừa dựng lại, dò tệp) vẫn
+      báo như cũ.
   - **Mục mới `froze-waiting`** ("Game đứng hình: các luồng của game chờ nhau mãi"): khi `froze`, `windows` và
     `at-rest`. Đứng sau `deadlock` và `swapchain-frozen`.
     - Thứ tự cách sửa: "Chạy nhẹ" nếu game có (từ 29/12/2026: nó không qua giả lập CPU hay Wine), giả lập CPU giữ đúng

@@ -119,7 +119,7 @@ final class AgvnEvidence {
             case "frozen": return frozen;
             case "froze": return (frozeAtEnd() || loadingOnly()) && !stillLoading();
             case "loading": return stillLoading() && playerQuit; // it only needed more time
-            case "at-rest": return frozenCpu >= 0 && frozenCpu < AgvnFrozenRest.REST; // frozen, its threads waiting
+            case "at-rest": return frozenCpu >= 0 && frozenCpu < AgvnFrozenRest.REST && !leftAlone(); // its threads wait
             case "chromium": return chromium;
             case "helper-exe": return helperExe;
             case "media-new": return newMediaSource;
@@ -194,6 +194,16 @@ final class AgvnEvidence {
      */
     boolean loadingOnly() {
         return frozenS >= FROZEN_S && shownS >= 0 && shownS < FROZEN_S;
+    }
+
+    /**
+     * Nobody asked anything of the game since its last frame: the player pressed nothing and quit, or it left by itself
+     * with exit code 0. One that draws only when it has something new (an old Win32 program, a card game) is then as
+     * still, its threads as much at rest, as one that hangs. A sample on a POCO, open for 14 s and closed with "Thoát
+     * game", was told that its threads wait for each other for ever, with fixes that make it slower (29/12/2026).
+     */
+    boolean leftAlone() {
+        return !frozeAtEnd() && (exitClean || playerQuit && frozenPresses == 0);
     }
 
     /**
