@@ -25,9 +25,11 @@
 
             <ImageView
                 android:id="@+id/BTSettings"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
+                android:contentDescription="@string/settings"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_marginStart="8dp"
+                android:padding="10dp"
                 android:src="@drawable/icon_settings"
                 app:tint="@color/colorPrimary" />
         </LinearLayout>

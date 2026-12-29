@@ -35,6 +35,29 @@ public class AgvnTurnipChipsTest {
     }
 
     @Test
+    public void theBarsOfAnAdreno740() throws Exception {
+        assertTrue(AgvnTurnipChips.on(AgvnTurnipChips.HINT, "Adreno (TM) 740"));
+        for (String gpu : Arrays.asList("Adreno (TM) 735", "Adreno (TM) 750", "Adreno (TM) 7400", "Mali-G740", "", null))
+            assertFalse(gpu, AgvnTurnipChips.on(AgvnTurnipChips.HINT, gpu));
+        String on = "FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=1";
+        assertEquals(on, AgvnTurnipChips.withHint("", ""));
+        assertEquals("once", on, AgvnTurnipChips.withHint(on, ""));
+        assertEquals("the other features stay", "WINEESYNC=1 FD_DEV_FEATURES=storage_8bit=0:enable_tp_ubwc_flag_hint=1",
+                AgvnTurnipChips.withHint("WINEESYNC=1 FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=0:storage_8bit=0", "x=1"));
+        assertEquals("the container's", "FD_DEV_FEATURES=storage_8bit=0:enable_tp_ubwc_flag_hint=1",
+                AgvnTurnipChips.withHint("", "storage_8bit=0"));
+        AgvnDoctorTest.load();
+        for (AgvnProblemCatalog.Problem p : AgvnDoctorTest.catalog.all()) // offered for that problem alone
+            assertEquals(p.id, p.id.equals(AgvnTurnipChips.BARS), p.fixes.contains(AgvnTurnipChips.HINT));
+        assertFalse(AgvnAutoRules.FIXES.contains(AgvnTurnipChips.HINT) || AgvnAutoRules.SLOWER.contains(AgvnTurnipChips.HINT));
+        AgvnProblemCatalog.Problem bars = AgvnDoctorTest.catalog.byId(AgvnTurnipChips.BARS);
+        assertTrue(AgvnTurnipChips.reported(bars, "Adreno (TM) 740"));
+        assertFalse("not in the list, nor found in the guide", AgvnTurnipChips.reported(bars, "Adreno (TM) 830"));
+        assertTrue(AgvnTurnipChips.reported(AgvnDoctorTest.catalog.byId("report-flicker"), "Mali-G57"));
+        assertFalse("the app tells of it itself", AgvnTurnipChips.reported(AgvnDoctorTest.catalog.byId("gpu-lost"), "Adreno (TM) 740"));
+    }
+
+    @Test
     public void theCheapFixIsFirstAndTheSlowOneLast() throws Exception {
         AgvnDoctorTest.load();
         for (String id : Arrays.asList("report-artifacts", "gpu-lost"))

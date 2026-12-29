@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -50,6 +51,9 @@ class AgvnSetupState {
     var problem by mutableStateOf("")
     var accessDone by mutableStateOf(false)
     var accessAsked by mutableStateOf(false)
+
+    /** It was asked for as the ordinary storage permission, not only on Android 11's page. */
+    var accessQuestioned by mutableStateOf(false)
     var accessSkipped by mutableStateOf(false)
 
     val ready: Boolean get() = coreDone && containerDone && (accessDone || accessSkipped)
@@ -118,7 +122,7 @@ private fun SetupHeader(compact: Boolean) {
 private fun StartButton(state: AgvnSetupState, actions: AgvnSetupActions) {
     if (!state.ready) return
     Spacer(Modifier.height(14.dp))
-    Button(onClick = actions::onStartPlaying, modifier = Modifier.fillMaxWidth().height(54.dp)) {
+    Button(onClick = actions::onStartPlaying, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) {
         Text(stringResource(R.string.agvn_setup_start), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
     }
 }

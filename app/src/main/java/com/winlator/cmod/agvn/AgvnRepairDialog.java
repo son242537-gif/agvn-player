@@ -42,24 +42,31 @@ public final class AgvnRepairDialog {
         if (!AgvnRepair.trying(state).isEmpty()) status(a, s, state, null);
     }
 
-    /** The problems a player can report, in the catalog's order. */
+    /** The problems a player can report, in the catalog's order: one chip's own only on a phone with it. */
     static List<AgvnProblemCatalog.Problem> reported(Activity a) {
         List<AgvnProblemCatalog.Problem> out = new ArrayList<>();
         for (AgvnProblemCatalog.Problem p : AgvnDoctor.catalog(a).all()) {
-            if (p.when != null && p.when.contains("reported")) out.add(p);
+            if (AgvnTurnipChips.reported(p, AgvnDeviceFacts.gpu(a))) out.add(p);
         }
         return out;
     }
 
     private static void symptoms(Activity a, Shortcut s, Runnable restartGame) {
         List<AgvnProblemCatalog.Problem> problems = reported(a);
-        String[] titles = new String[problems.size()];
-        for (int i = 0; i < titles.length; i++) titles[i] = problems.get(i).title;
+        Runnable wayBack = AgvnTune.wayBack(a, s); // changes the app measured and kept for a slow game
+        int first = wayBack != null ? 1 : 0;
+        String[] titles = new String[first + problems.size()];
+        if (wayBack != null) titles[0] = a.getString(R.string.agvn_nc_tune_way_back);
+        for (int i = first; i < titles.length; i++) titles[i] = problems.get(i - first).title;
         boolean auto = AgvnAutoStart.on(s);
         new AlertDialog.Builder(a)
                 .setTitle(R.string.agvn_repair_pick)
                 .setItems(titles, (d, which) -> {
-                    String id = problems.get(which).id;
+                    if (which < first) {
+                        wayBack.run();
+                        return;
+                    }
+                    String id = problems.get(which - first).id;
                     // which window covers which, as the player saw the problem (AgvnWindowList)
                     if (a instanceof XServerDisplayActivity)
                         AgvnWindowList.note(((XServerDisplayActivity) a).getXServer());
@@ -100,6 +107,9 @@ public final class AgvnRepairDialog {
             });
             box.addView(AgvnFixHelp.beside(a, start, left)); // what each of the fixes above does
         }
+        if (restartGame == null && AgvnDriverTestDialog.fits(s, f.id()))
+            box.addView(button(a, a.getString(R.string.agvn_nc_driver_test), dialog,
+                    () -> AgvnDriverTestDialog.start(a, s, () -> plan(a, s, f, null))));
         for (AgvnFixes.Fix other : AgvnFixes.applicable(a, s, f, Collections.emptySet(), state)) {
             if (other.changesGame()) continue; // "Gửi nhật ký", Android's settings: right away, no new start
             box.addView(button(a, other.label, dialog, () -> AgvnFixApply.apply(a, s, other, state)));

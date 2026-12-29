@@ -55,6 +55,7 @@ Bỏ hai tệp này khỏi APK thì APK và mỗi lần cập nhật nhẹ đi 1
     "Chạy bằng Wine mới" coi như chưa thử (nó chưa chạy lần nào), nên "Tự sửa lỗi" sẽ mời lại khi lỗi còn; người chơi
     bấm lại thì app hỏi tải lại.
   - DXVK Sarek: như Proton 10, game chạy tiếp trên DXVK 1.10.3.
+  - DXVK 3 và VKD3D 3: game chạy tiếp trên bản DXVK trước khi đổi.
   - Wine Mono: game vẫn mở, và báo thiếu .NET như khi chưa cài. Lần mở sau app hỏi lại, vì game .NET không chạy được
     khi thiếu nó.
   - Ren'Py 8.6.2: game chạy bằng Ren'Py có sẵn trong app nếu bản đó đọc được, không thì bằng Windows, và không hỏi lại.
@@ -211,6 +212,142 @@ Chỉ đổi mặc định khi không game nào văng hay đứng mà 2601 khôn
 máy chip đời cũ chạy được cả 10. Khi đó mới đổi `DefaultVersion.FEXCORE`, và đưa gói vào APK. Không đạt thì để nguyên là
 lựa chọn. Hộp "No access to memory location" của RPG Maker VX Ace không tính: lỗi đó có ở mọi bản FEX (#5652).
 
+### Bộ tiếng nhạc MIDI GeneralUser GS 2.0.3
+
+Cho game RPG Maker 2000 tới VX Ace ở "Chạy nhẹ" ([`nhac-midi.md`](./nhac-midi.md)). Mã đã đủ (`AgvnMidiSound`). Công tắc là
+dung lượng trong `AgvnMidiSound.PART`: còn 0 thì app không mời tải. Đọc phần giấy phép trong [`LICENSES.md`](./LICENSES.md)
+trước: tác giả không chắc nguồn của mọi mẫu âm.
+
+1. Tải `GeneralUser-GS.sf2` (32 319 396 byte) ở https://github.com/mrbumpy409/GeneralUser-GS, commit
+   `97049183643d5fc5a9322a69c5b09efb667c6c3a` (bản 2.0.3, 23/02/2026), đổi tên thành `GeneralUser-GS-2.0.3.sf2`.
+   Kiểm: `git hash-object GeneralUser-GS-2.0.3.sf2` phải ra `298b552d2e9d1307e03e5c5c99d2c046aaed9ec3`.
+2. `Get-FileHash GeneralUser-GS-2.0.3.sf2 -Algorithm SHA256`, viết thường rồi điền cùng `32_319_396L` vào `AgvnMidiSound.PART`.
+   Thêm một dòng "GeneralUser GS 2.0.3, S. Christian Collins" vào sáu tệp `assets/agvn/licenses*.html`, cạnh dòng SONiVOX.
+3. Đưa lên trước khi phát hành bản có hai số đó:
+   `gh release upload thanh-phan-1 GeneralUser-GS-2.0.3.sf2 --repo son242537-gif/agvn-player`.
+
+Thử trên POCO:
+
+- [ ] Một game RPG Maker XP và một game 2000/2003 có nhạc MIDI: nút Quay lại → "Nhạc MIDI hay hơn" → "Tải". Mở lại game: nhạc
+      đầy đặn hơn, không rè, không vấp; so độ to với tiếng động trong game. HUD: RAM của game tăng khoảng 30 MB.
+- [ ] Bấm dòng đó lần nữa → "Bỏ đi", mở lại game: nhạc như cũ.
+- [ ] Game VX Ace chỉ có nhạc `.ogg`: menu không có dòng đó.
+
+### Ruffle 0.8.0 (game Flash)
+
+Cho game `.swf` ở "Chạy nhẹ" ([`engine-rieng.md`](./engine-rieng.md), mục "Game Flash bằng Ruffle"). Công tắc là dung lượng trong
+`AgvnRuffle.PART`: còn 0 thì app không nhận game Flash và không mời tải.
+
+1. Tải `ruffle-0.8.0-web-selfhosted.zip` (10,2 MB) ở https://github.com/ruffle-rs/ruffle/releases/tag/v0.8.0, giữ nguyên tên và
+   nội dung. `Get-FileHash ruffle-0.8.0-web-selfhosted.zip -Algorithm SHA256` phải trùng mã trên trang đó (xem ngày 29/12/2026:
+   `9c08a0220a79dbe410435499d576d7ce6d0f146b4691ceb1e4e4d46ed2cf0bc4`).
+2. Mở zip xem `ruffle.js` có nằm ngay ở gốc không (app tìm ở đó), và tổng dung lượng giải nén dưới 48 MB.
+3. Điền số byte và SHA-256 (viết thường) vào `AgvnRuffle.PART`. Thêm dòng "Ruffle 0.8.0, MIT hoặc Apache 2.0" vào sáu tệp
+   `assets/agvn/licenses*.html`.
+4. Đưa lên trước khi phát hành bản có hai số đó:
+   `gh release upload thanh-phan-1 ruffle-0.8.0-web-selfhosted.zip --repo son242537-gif/agvn-player`.
+
+Thử trên POCO:
+
+- [ ] Thư mục chỉ có một tệp `.swf`: "Thêm game" thấy, mở thì hỏi tải Ruffle, tải xong game tự chạy. "Để sau" thì về thư viện.
+- [ ] Phím mũi tên, Space và chạm đều ăn ngay từ đầu, cả sau khi mở và đóng menu. Hình giữ đúng tỉ lệ, có tiếng.
+- [ ] Lưu trong game, đóng hẳn app, mở lại: save còn. "Xuất save" có tệp.
+- [ ] Một game có chữ tiếng Việt hoặc tiếng Nhật; một game gọi thêm tệp `.swf` hay `.xml` bên cạnh.
+- [ ] Game có cả exe và `.swf`: vẫn mở bằng Windows; "Cách chạy" có "Chạy nhẹ".
+
+### wolf-web 0.9.5 (WOLF RPG)
+
+Cho game WOLF RPG 2.x và 3.x ở "Chạy nhẹ" ([`engine-rieng.md`](./engine-rieng.md), mục "WOLF RPG bằng wolf-web"). Công tắc là
+dung lượng trong `AgvnWolfWeb.PART`: còn 0 thì "Cách chạy" không có "Chạy nhẹ" cho game này.
+
+1. **App cần thêm một thư viện trước.** wolf-web dùng bộ nhớ chung giữa các luồng; WebView chỉ cho khi app xin. Thêm
+   `implementation 'androidx.webkit:webkit:1.18.0'` vào `app/build.gradle`, rồi trong `AgvnHtmlActivity.onCreate`, ngay trước
+   `webView.loadUrl(first)`:
+
+   ```java
+   if (wolf && WebViewFeature.isFeatureSupported(WebViewFeature.CROSS_ORIGIN_ISOLATED_ALLOWLIST))
+       WebViewCompat.getProfile(webView).setCrossOriginIsolatedAllowlist(Collections.singleton("https://" + host));
+   ```
+
+   Thiếu bước này, hoặc máy có WebView quá cũ, thì game dừng với thanh lỗi `WOLF_ISOLATION_REQUIRED` và nút "Chạy bằng Windows".
+2. Tải `wolf-web.tar.gz` (22,9 MB) ở https://github.com/retrom-project/wolf-web/releases/tag/v0.9.5.
+3. `python scripts/agvn/wolf/make-wolf-part.py <wolf-web.tar.gz>` kiểm SHA-256 của tệp đó (`wolf_web_tar_sha256` trong `pins.txt`), bỏ
+   bộ tiếng MIDI đi kèm (GPL 2.0, app đã có bộ tiếng riêng) rồi làm `app/agvn-downloads/wolf-web-0.9.5.zip`.
+4. Điền số byte và SHA-256 mà lệnh in ra vào `AgvnWolfWeb.PART`. Thêm dòng "wolf-web 0.9.5, MPL 2.0; phông Noto Sans CJK SC, OFL
+   1.1" vào sáu tệp `assets/agvn/licenses*.html`.
+5. Đưa lên trước khi phát hành bản có hai số đó:
+   `gh release upload thanh-phan-1 app/agvn-downloads/wolf-web-0.9.5.zip --repo son242537-gif/agvn-player`.
+
+Thử trên POCO và một máy Mali, với hai game 3.x (một game bản Pro) và một game 2.x:
+
+- [ ] Game vẫn mở bằng Windows như cũ. "Cách chạy" có "Chạy nhẹ", hỏi về file lưu, mở thì hỏi tải rồi tự chạy.
+- [ ] Hình đúng tỉ lệ, có nhạc và tiếng, phím và chạm ăn. Chữ của bản Việt hoá đúng dấu.
+- [ ] Lưu trong game, đóng hẳn app, mở lại: save còn. "Xuất save" có thư mục `Save/agvn-chay-nhe`. Save của Windows còn nguyên.
+- [ ] Đọ với Windows cùng một cảnh: fps, RAM, độ nóng sau 10 phút. Không hơn thì để tắt.
+- [ ] Game có phim `.wmv`: phim bị bỏ qua mà game đi tiếp.
+
+### OnscripterYuri 0.7.7beta (NScripter)
+
+Cho game NScripter ở "Chạy nhẹ" ([`engine-rieng.md`](./engine-rieng.md), mục "NScripter bằng OnscripterYuri"). Công tắc là dung lượng
+trong `AgvnOnsGame.PART`: còn 0 thì "Cách chạy" không có "Chạy nhẹ" cho game này. Chỉ nên làm khi đã có game NScripter thật để thử.
+
+1. Dựng: `scripts/agvn/onscripter/build-onsyuri.sh` (Linux, WSL hoặc Git Bash; script tự tải mã nguồn đã ghim). Lần đầu có
+   thể phải sửa script, xem `README.md` cạnh đó. Ra `app/agvn-downloads/onsyuri-0.7.7beta-arm64.zip`.
+2. Điền số byte và SHA-256 mà script in ra vào `AgvnOnsGame.PART`. Thêm dòng "OnscripterYuri 0.7.7beta, GPL 2 hoặc mới hơn" vào sáu tệp
+   `assets/agvn/licenses*.html`; toàn văn giấy phép nằm trong zip.
+3. Đưa lên trước khi phát hành bản có hai số đó:
+   `gh release upload thanh-phan-1 app/agvn-downloads/onsyuri-0.7.7beta-arm64.zip --repo son242537-gif/agvn-player`.
+
+Thử trên POCO, một máy Android 17 (dự án có báo lỗi trắng màn trên Android 17 chưa ai trả lời) và một máy Mali:
+
+- [ ] Game vẫn mở bằng Windows như cũ. "Cách chạy" có "Chạy nhẹ", hỏi về file lưu, mở thì hỏi tải rồi tự chạy.
+- [ ] Chữ Nhật đúng, không ô vuông. Một game tiếng Trung hoặc bản dịch UTF-8 nếu có.
+- [ ] Chạm để sang câu, giữ Ctrl để tua, nút chuột phải mở menu của game, lăn lên xem lại câu trước. Có nhạc và giọng đọc.
+- [ ] Lưu trong game, đóng hẳn app, mở lại: save còn, nằm trong `agvn-chay-nhe` của thư mục game. Save của Windows còn nguyên.
+- [ ] Tắt màn hình rồi mở lại giữa game; mở menu của app rồi "Thoát".
+
+### Godot 4.8
+
+Cho game Godot 4.8 ở "Chạy nhẹ", cạnh Godot 4.7.2 có sẵn trong APK ([`engine-rieng.md`](./engine-rieng.md), mục "Godot 4.8 cạnh 4.7.2").
+Công tắc là dung lượng trong `AgvnGodotEngine.PART`: còn 0 thì game 4.8 chạy bằng Windows như trước.
+
+1. Dựng trên Linux hoặc WSL (khoảng 10 phút trên 4 nhân; script tự tải mã nguồn Godot 57 MB và thư viện Android của Godot 101 MB, đã
+   ghim SHA-256 trong `scripts/agvn/godot/sources-4.8.lock`): `scripts/agvn/godot/build-godot.sh 4.8`.
+   Ra `app/agvn-downloads/godot-4.8-arm64.zip`. Bản vá Spine viết cho Godot 4.7, chưa thử với 4.8, nên có thể phải sửa thêm.
+2. Điền số byte và SHA-256 mà script in ra vào `AgvnGodotEngine.PART`. Thêm dòng "Godot 4.8" vào sáu tệp `assets/agvn/licenses*.html`; toàn
+   văn giấy phép (Godot, Swappy, Spine) nằm trong zip.
+3. Đưa lên trước khi phát hành bản có hai số đó:
+   `gh release upload thanh-phan-1 app/agvn-downloads/godot-4.8-arm64.zip --repo son242537-gif/agvn-player`.
+
+Thử trên POCO, một máy Mali và một máy Android 10 hoặc 11:
+
+- [ ] Game Godot 4.8: mở thì hỏi tải, tải xong tự chạy. `adb logcat -s godot AGVN` ghi `Godot Engine v4.8`.
+- [ ] Chạm, phím ảo, nút chuột phải, cuộn, bàn phím chữ, menu của nút Quay lại, "Chạy bằng Windows" đều ăn.
+- [ ] Save chung với bản Windows. Tắt màn hình rồi mở lại; bấm Home rồi quay lại: hình và nhạc còn.
+- [ ] Bộ game Godot 4.x cũ (Party Me, Mii Chan): vẫn chạy bằng 4.7.2, không hỏi tải gì, log ghi `Godot Engine v4.7.2`.
+- [ ] Nếu có game 4.8 dùng Spine 4.2: cảnh Spine hiện đúng.
+
+### Khung chung cho một engine tải khi cần
+
+Ruffle, wolf-web, OnscripterYuri và Godot 4.8 đều đi theo khung này. Engine sau làm đúng chừng đó việc, không thêm khung mới:
+
+1. **Tệp:** một zip dựng bằng script trong `scripts/agvn/<engine>`, nguồn ghim SHA-256, có toàn văn giấy phép bên trong.
+   `scripts/agvn/pack-part.py` làm zip lần nào cũng ra cùng mã và in số byte với SHA-256.
+2. **Khai báo:** `AgvnParts.Part PART` trong lớp của engine, thêm vào `AgvnParts.ALL`. **Dung lượng 0 là công tắc tắt**: app
+   không mời ở đâu cả. Điền số byte và SHA-256 là bật.
+3. **Tải, giải nén, xoá zip:** `AgvnEnginePart` (`unpacked`, `bring`). Engine web lấy tệp qua `AgvnEnginePart.serve`. Engine là
+   thư viện thì có một màn chờ nhỏ ở tiến trình của app như `AgvnOnsGate`, vì màn chơi SDL không đợi tải được.
+4. **Nhận game:** `offered(engine, gameDir)` hỏi `PART.published()` trước, rồi loại game, rồi xem tệp của game có đọc được không. Gọi
+   ở `AgvnRunMode.lightFor` và `AgvnHtmlGame.redirect`; không bao giờ là lựa chọn sẵn cho game mới thêm.
+5. **Màn chơi:** tiến trình riêng, `AgvnLightTools` với một `Host`, `AgvnLightSession`, tên trong `AgvnLightDoctor.runnerName`,
+   thông báo `AgvnKeepAlive`. Save để riêng nếu định dạng khác Windows (`AgvnRunMode.savesApart`).
+6. **Giấy phép:** một mục trong `LICENSES.md`, một dòng trong sáu tệp `licenses*.html`.
+
+`dang-ban-cap-nhat.ps1` không đăng bản app nào mời tải một gói mà `thanh-phan-1` chưa có. Từ 29/12/2026 nó xem cả các gói khai báo
+trong lớp của engine; trước đó chỉ xem Proton, FEX, Wine Mono và Ren'Py. `AgvnEnginePartsTest` giữ các điểm 2, 4 và script khớp nhau.
+
+Engine nào nên làm tiếp: [`engine-rieng.md`](./engine-rieng.md), mục "Game truyện Nhật khác".
+
 ## Việc anh Sơn cần làm trước khi bật
 
 **Từ 02/12/2026 có thêm Proton 11**, một thành phần không bao giờ gói trong APK ([`proton-11.md`](./proton-11.md)).
@@ -290,8 +427,7 @@ gh release upload thanh-phan-1 `
 
 ## Thành phần tiếp theo có thể tách
 
-Chưa làm, ghi lại để tính sau: bộ tiếng GeneralUser GS cho nhạc MIDI (32 MB, hiện chưa có trong APK, xem
-[`nhac-midi.md`](./nhac-midi.md)); engine Godot (23 MB) và Ren'Py cho người chỉ chơi game Windows. Hệ tệp gốc của Wine
+Chưa làm, ghi lại để tính sau: engine Godot (23 MB) và Ren'Py cho người chỉ chơi game Windows. Hệ tệp gốc của Wine
 (185 MB) và Proton 9 (70 MB) thì mọi game Windows đều cần.
 
 DXVK 2.7.1 cũng sẽ là một thành phần tải khi cần, nếu đo thấy hơn bản đang dùng. Script làm gói đã có, app chưa mời tải:
@@ -300,3 +436,54 @@ xem "DXVK 2.7.1 và bản arm64ec" trong [`hieu-nang-moi-may.md`](./hieu-nang-mo
 DXVK Sarek 1.15 (từ 29/12/2026) đã có đủ trong app: script làm gói, mục trong `AgvnParts` và cách sửa `dxvk-sarek`. App chưa
 mời tải vì gói chưa đăng: `AgvnParts.SAREK` còn để dung lượng 0. Cách đăng: xem "DXVK-Sarek cho máy Mali" trong
 [`hieu-nang-moi-may.md`](./hieu-nang-moi-may.md).
+
+## Engine của "Chạy nhẹ" thành phần tải khi cần: chuẩn bị, chưa làm
+
+Viết ngày 29/12/2026. App **chưa có** công tắc nào cho việc này: mọi engine vẫn nằm trong APK. Mục này ghi sẵn tách được
+gì, nhẹ được bao nhiêu và hỏng gì khi không có mạng, để anh Sơn quyết.
+
+Đo trên APK 0.1.148 (613 MiB). "Trong APK" là cỡ đã nén, tức phần người mới tải nhẹ đi:
+
+| Engine | Tệp | Trong APK | Giải nén | Tách? |
+|---|---|---|---|---|
+| Ruby cũ của RPG Maker XP, VX, VX Ace | `libmkxp-z-18.so`, `libmkxp-z-19.so` | 12,7 MiB | 28,5 MiB | Nên tách đầu tiên |
+| Ren'Py 7 | `librenpython7.so`, `assets/agvn/renpy7.zip` | 14,1 MiB | 36,4 MiB | Được |
+| KiriKiri | `libkrkr2yuri.so`, `assets/agvn/krkr2/` | 14,5 MiB | 33,6 MiB | Được |
+| Godot | `libgodot_android.so` | 23,3 MiB | 69,0 MiB | Được, khó nhất |
+| Ren'Py 8, mkxp-z (Ruby 3.1), EasyRPG | | 34 MiB | | Giữ trong APK: loại game hay gặp nhất, hoặc quá nhỏ |
+
+Tách cả bốn thì người mới tải nhẹ đi khoảng 65 MiB, còn chừng 548 MiB. Người đang dùng app gần như không được lợi: họ cập
+nhật bằng tệp vá, và engine không đổi thì không nằm trong tệp vá.
+
+**Hỏng gì khi không có mạng.** Trang tải hứa "Chơi không cần mạng" ([`cap-nhat-ung-dung.md`](./cap-nhat-ung-dung.md)). Tách
+engine là một **ngoại lệ** của câu đó: cài app xong, tắt mạng, chép thêm một game loại này vào thì chưa mở bằng "Chạy nhẹ"
+được cho tới khi có mạng một lần.
+
+- Ruby cũ: chỉ mất cách sửa "đổi sang Ruby cũ" khi một game báo lỗi script. Game vẫn mở bằng Ruby 3.1.
+- Ren'Py 7, KiriKiri, Godot: game có exe thì mở tạm bằng Windows, chậm hơn, và save hai bên có thể nằm ở hai chỗ. Game
+  không có exe thì không mở được.
+- Nếu làm thì phải thêm tên các engine này vào câu "phần tải thêm" của trang tải, và vào mục "Chế độ máy bay" của
+  [`phieu-thu-may.md`](./phieu-thu-may.md), cùng lúc với bản đầu tiên không gói sẵn.
+
+**Bẫy phải xử lý trước khi tách:**
+
+1. **Người đã có game loại đó trong thư viện.** Bản mới cài đè là engine trong APK mất ngay, game hôm qua còn chơi được
+   hôm nay đòi tải. Bản **trước** bản tách phải chép sẵn engine mà thư viện đang dùng ra thư mục của app, theo đúng tên và
+   SHA-256 của phần tải.
+2. **Đổi engine là tải lại trọn phần đó.** Phần tải không đi theo tệp vá. Mã Java và thư viện gọi nhau theo tên, nên app mới
+   phải đi với đúng bản thư viện: tên tệp phải mang số phiên bản, tệp cũ trên `thanh-phan-1` giữ nguyên.
+3. **Nạp thư viện từ thư mục của app** (`System.load` với đường dẫn đủ) thay cho `System.loadLibrary`. Ren'Py 8.6.2 đã
+   viết theo cách này (`AgvnRenpy86`, `app/src/renpy86`), nhưng chưa chạy trên máy nào: thử nó trước.
+   - Ruby cũ, Ren'Py 7: SDL nạp thư viện chính theo tên (`getLibraries`, `getMainSharedObject`), phải đổi cả hai chỗ.
+     `AgvnRgssRuby.available` đã biết "không có thư viện thì không mời", nên phần này ít việc nhất.
+   - KiriKiri: `AgvnKrkr2Activity` và `Cocos2dxActivity` cùng nạp theo tên, và đọc giao diện, phông từ `assets/agvn/krkr2`:
+     hoặc để `assets` lại trong APK (3 MiB), hoặc sửa chỗ đọc.
+   - Godot: thư viện Java của Godot tự nạp `godot_android` khi lớp của nó được dùng lần đầu, phải nạp trước bằng đường dẫn đủ
+     và thử xem lần nạp theo tên sau đó có chịu không.
+4. **Chỗ quyết định "Chạy nhẹ" lúc thêm game** (`AgvnRunMode.atImport`) đang coi engine lúc nào cũng có. Phải hỏi tải ở đó
+   hoặc ở lần mở đầu, với "Để sau" đưa về Windows như Ren'Py 8.6.2.
+5. **Giấy phép:** tệp giấy phép của engine ở lại trong APK. Phần tải của engine GPL cần kèm cách lấy mã nguồn như APK.
+
+**Thứ tự đề nghị:** đưa Ren'Py 8.6.2 lên trước, vì nó dùng đúng cơ chế này mà không lấy đi gì của ai. Chạy ổn trên máy thật thì
+tách Ruby cũ. Ren'Py 7, KiriKiri và Godot chỉ tách khi có số cho thấy người mới bỏ cuộc vì APK nặng: 65 MiB trên 613 MiB là
+khoảng 11%, trong khi hệ tệp gốc và Proton 9 (254 MiB) vẫn phải tải.

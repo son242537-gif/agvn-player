@@ -138,6 +138,11 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
   game, cài đặt của container và thông tin máy (tên máy, GPU, RAM, bản app) thành văn bản rồi mở bảng chia sẻ của
   Android. Không có đường dẫn thư mục nào của máy trong văn bản, và app không tự gửi đi đâu.
   - Thử máy: ⋮ → "Chia sẻ cấu hình" → chọn Zalo hoặc ghi chú: văn bản có tên game, các dòng `tên=giá trị`, và tên GPU.
+    Game có bộ phím riêng thì gửi thành một tệp `.txt`, vì ứng dụng nhắn tin cắt bớt đoạn chữ dài.
+  - Chiều nhận (`AgvnConfigTake`, `AgvnConfigRead`, `AgvnConfigRules`): menu ⋮ → "Nhận cấu hình" → dán đoạn chữ hoặc mở
+    tệp. App cho xem sẽ đổi gì rồi mới dùng; vào lại mục này có "Trả lại như trước khi nhận", chỉ trả những mục chưa ai
+    chỉnh lại. Chỉ nhận cài đặt và giá trị mà app biết, bỏ phần còn lại và báo số mục đã bỏ. Máy khác GPU thì bỏ những
+    cài đặt chỉ hợp với máy gửi (`AgvnWholeGame.PHONE`). Không tự đổi Wine hay cách chạy, chỉ nói là khác.
 
 ## B. Việc lớn: thêm runtime mã mở
 
@@ -148,7 +153,7 @@ Phần còn lại của đợt 2, làm ngày 01/12/2026, chưa thử máy (bản
 | B3 | mkxp-z với Ruby 1.9.3 và 1.8.7 | GPL 2+, BSD | Script XP/VX chạy đúng đời Ruby |
 | B4 | EasyRPG Player cho RPG Maker 2000/2003 | GPL 3+ | Khỏi qua Wine |
 | B5 | KiriKiri bản địa từ Kirikiroid2Yuri | Cần xét | Lớn nhất cho visual novel Nhật |
-| B6 | Tự viết bản thay cho TRGSSX, tktk_bitmap, Mode7, KGL2 | Của mình | Game RGSS dùng các DLL này |
+| B6 | Bản thay cho tktk_bitmap, bado_bmp, TRGSSX (làm 29/12/2026, trừ hàm vẽ chữ); còn Mode7, KGL2 | GPL 2+ | Game RGSS dùng các DLL này |
 | B7 | Vá Wine: quartz, winegstreamer, dmsynth, dmime | LGPL | Phim và MIDI trong KiriKiri, Wolf |
 | B8 | Chơi thẳng từ tệp ZIP | Của mình | Đỡ tốn chỗ, đỡ bước giải nén |
 | B9 | Giả lập Steam cho game Ren'Py | Của mình | Game gọi Steam API khỏi lỗi |
@@ -306,7 +311,8 @@ Anh Sơn đưa báo cáo của một phiên khác (dựa trên ghi chú phát h�
 - **Đã lấy sau bản 0.1.148:** cò L2/R2 của tay cầm gửi bằng phím, như Switch Pro (`387e33c4`).
 - **Chưa lấy:** D-pad của tay cầm nguồn hỗn hợp (`8fd8ec0`), phím từ thiết bị lai (`6479646`). AGVN đã có cách riêng
   (`AgvnInputDevices.gamepadKey`, `AgvnGamepadCheck`) và chưa có báo cáo nào về các lỗi này.
-- **Không cần:** kho GOG/itch/Steam, LSFG/WFG (sinh khung hình), cập nhật gia tăng, PulseAudio 17.
+- **Không cần:** kho GOG/itch/Steam, LSFG/WFG (sinh khung hình), PulseAudio 17. Cập nhật gia tăng đã làm
+  ngày 29/12/2026, sau khi đo trên APK thật: mục "Tệp vá" trong `cap-nhat-ung-dung.md` (mã viết riêng).
 - Ludashi đổi sang GPLv3 từ 11/11/2026 (`7fbbe7c`); commit trước đó vẫn MIT. Lấy mã sau mốc đó phải ghi trong
   `LICENSES.md`.
 

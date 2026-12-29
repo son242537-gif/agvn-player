@@ -94,6 +94,8 @@ class ContainersSettingsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        com.winlator.cmod.agvn.AgvnNight.start(this)
+        com.winlator.cmod.agvn.AgvnOrientation.start(this, false)
         applyAppFullscreen(this)
         root = FrameLayout(this).apply { id = View.generateViewId() }
         setContentView(root)
@@ -204,7 +206,7 @@ private fun ContainersSettingsScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.agvn_ui_app_env_title)) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Outlined.ArrowBack, null) } }
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Outlined.ArrowBack, stringResource(R.string.agvn_ui_app_back)) } }
             )
         },
         floatingActionButton = {
@@ -271,12 +273,12 @@ private fun SettingsContainerCard(
                 }
                 Surface(
                     onClick = { onRun(container.id) },
-                    modifier = Modifier.size(46.dp),
+                    modifier = Modifier.size(48.dp),
                     shape = RoundedCornerShape(13.dp),
                     color = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
                 ) {
-                    Box(contentAlignment = Alignment.Center) { Icon(Icons.Outlined.PlayArrow, null) }
+                    Box(contentAlignment = Alignment.Center) { Icon(Icons.Outlined.PlayArrow, stringResource(R.string.agvn_ui_library_open_environment)) }
                 }
             }
             Row(
@@ -310,7 +312,7 @@ private fun ActionButton(icon: ImageVector, label: String, modifier: Modifier = 
         ) {
             Icon(icon, null, modifier = Modifier.size(19.dp))
             Spacer(Modifier.width(6.dp))
-            Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(label, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }

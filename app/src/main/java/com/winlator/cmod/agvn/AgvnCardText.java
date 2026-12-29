@@ -61,7 +61,7 @@ public final class AgvnCardText {
     }
 
     /** "" for less than a minute. */
-    private static String total(Context ctx, long time) {
+    static String total(Context ctx, long time) {
         int[] parts = hoursAndMinutes(time);
         if (parts[0] == 0) return parts[1] == 0 ? "" : ctx.getString(R.string.agvn_nc_lib_total_minutes, parts[1]);
         return parts[1] == 0 ? ctx.getString(R.string.agvn_nc_lib_total_hours, parts[0])

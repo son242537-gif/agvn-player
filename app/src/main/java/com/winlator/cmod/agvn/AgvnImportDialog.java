@@ -3,9 +3,6 @@ package com.winlator.cmod.agvn;
 
 import android.app.ActivityManager;
 import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.provider.Settings;
 import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -50,7 +47,7 @@ public final class AgvnImportDialog {
             new AlertDialog.Builder(activity)
                     .setTitle(R.string.agvn_import_title)
                     .setMessage(R.string.agvn_import_no_permission)
-                    .setPositiveButton(R.string.agvn_import_grant, (d, w) -> openStoragePermission(activity))
+                    .setPositiveButton(R.string.agvn_import_grant, (d, w) -> AgvnStorageAccess.ask(activity))
                     .setNegativeButton(R.string.agvn_close, null)
                     .show();
             return;
@@ -87,6 +84,7 @@ public final class AgvnImportDialog {
 
     /** The preview of {@code entry}, at its own strength when the library has it ({@link AgvnReimport#tier}). */
     static void preview(MainActivity activity, AgvnImportEntry entry, Runnable onImported) {
+        if (AgvnWebPackOffer.asks(activity, entry, () -> preview(activity, entry, onImported))) return;
         DeviceTier tier = AgvnReimport.tier(entry.existing, DeviceTierManager.current(activity));
         preview(activity, entry.dir, entry.variant, entry.chosen, tier, entry.existing, onImported);
     }
@@ -256,17 +254,6 @@ public final class AgvnImportDialog {
         for (Container c : new ContainerManager(ctx).getContainers())
             if (AgvnProfileValidator.isInside(exe, new File(c.getRootDir(), ".wine/drive_c"))) return c;
         return null;
-    }
-
-    private static void openStoragePermission(MainActivity activity) {
-        try {
-            Intent intent = android.os.Build.VERSION.SDK_INT >= 30
-                    ? new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + activity.getPackageName()))
-                    : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + activity.getPackageName()));
-            activity.startActivity(intent);
-        } catch (Exception e) {
-            activity.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + activity.getPackageName())));
-        }
     }
 
     private static void showError(Context ctx, String title, String message) {

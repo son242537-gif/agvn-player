@@ -64,6 +64,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.agvnSwitchRow
 import com.winlator.cmod.core.DefaultVersion
 import com.winlator.cmod.ui.theme.WinZTheme
 
@@ -360,7 +361,7 @@ private fun ContainerSectionScreen(
                                 .asPaddingValues()
                                 .calculateBottomPadding()
                         )
-                        .height(50.dp),
+                        .heightIn(min = 50.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.primary,
@@ -701,6 +702,7 @@ private fun ChoiceSetting(
             containerColor = MaterialTheme.colorScheme.surface,
             tonalElevation = 0.dp
         ) {
+            com.winlator.cmod.ui.KeepSystemBarsHidden() // AGVN
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 20.dp)
             ) {
@@ -850,11 +852,11 @@ private fun RendererOptionsPanel(
             ) { value -> onFilterMode(filterEntries.indexOf(value).coerceAtLeast(0)) }
             ThinDivider()
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 7.dp),
+                modifier = Modifier.fillMaxWidth().agvnSwitchRow(swapRB, onChange = onSwapRB).padding(horizontal = 12.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(stringResource(R.string.agvn_ui_container_swap_rb), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                Switch(checked = swapRB, onCheckedChange = onSwapRB)
+                Switch(checked = swapRB, onCheckedChange = null)
             }
         }
     }
@@ -906,7 +908,7 @@ private fun GraphicsDriverOptionsPanel(
             ThinDivider()
             InlineChoice(stringResource(R.string.agvn_ui_container_present_mode), presentMode, arrayOf("mailbox", "fifo", "immediate", "relaxed"), onPresentMode)
             ThinDivider()
-            InlineChoice(stringResource(R.string.agvn_ui_container_resource_type), resourceType, arrayOf("auto", "buffer", "image"), onResourceType)
+            InlineChoice(stringResource(R.string.agvn_ui_container_resource_type), resourceType, arrayOf("auto", "dmabuf", "ahb", "opaque"), onResourceType)
             ThinDivider()
             InlineChoice(stringResource(R.string.agvn_ui_container_bcn_emulation), bcnEmulation, arrayOf("none", "partial", "full", "auto"), onBcnEmulation)
             ThinDivider()
@@ -1080,12 +1082,12 @@ private fun CompactTextField(
 @Composable
 private fun ToggleSetting(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().agvnSwitchRow(checked, onChange = onCheckedChange),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
         com.winlator.cmod.ui.settings.SettingHelpButton(label)
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 

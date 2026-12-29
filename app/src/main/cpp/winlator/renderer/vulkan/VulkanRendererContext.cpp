@@ -1557,7 +1557,40 @@ void VulkanRendererContext::updateWindowContentAHB(int64_t id, AHardwareBuffer* 
     wt.img  = src.img; wt.mem  = src.mem; wt.view = src.view; wt.ds   = src.ds;
     wt.isAHB = true; wt.ahb  = ahb; wt.w = src.w; wt.h = src.h;
     wt.needsTransition = false; // The first-use layout belongs to the cached VkImage.
+    if (!forgottenAhbs.empty()) retireForgotten(); // AGVN: the picture before this one may be a closed one
     needsRender.store(true); dirtyCV.notify_one();
+}
+
+// AGVN: the import and its reference go when the GPU is done with the last frame that drew it
+void VulkanRendererContext::retireAHB(AHardwareBuffer* ahb) {
+    auto cit = ahbImportCache.find(ahb);
+    if (cit == ahbImportCache.end()) return;
+    WinTex deferred = cit->second; deferred.isAHB = false;
+    deleteQueue.push_back({deferred, pendingFrameSerial ? pendingFrameSerial : submittedSerial, ahb});
+    retirePending.store(true, std::memory_order_release);
+    ahbImportCache.erase(cit);
+    forgottenAhbs.erase(std::remove(forgottenAhbs.begin(),forgottenAhbs.end(),ahb),forgottenAhbs.end());
+}
+
+// AGVN: a window that took another size, and a game that made its frames again for it, left the old ones here until the
+// window was hidden. One a window still shows stays until that window has its next picture.
+void VulkanRendererContext::retireForgotten() {
+    const std::vector<AHardwareBuffer*> waiting = forgottenAhbs;
+    for (AHardwareBuffer* ahb : waiting) {
+        const bool shown = std::any_of(texMap.begin(),texMap.end(),
+            [ahb](const auto& e){return e.second.isAHB && e.second.ahb==ahb;});
+        if (shown) continue;
+        retireAHB(ahb);
+        for (auto& w : windowAhbs)
+            w.second.erase(std::remove(w.second.begin(),w.second.end(),ahb),w.second.end());
+    }
+}
+
+void VulkanRendererContext::forgetAHB(AHardwareBuffer* ahb) {
+    std::lock_guard<std::mutex> lk(renderMutex);
+    if (ahbImportCache.find(ahb) == ahbImportCache.end()) return;
+    if (std::find(forgottenAhbs.begin(),forgottenAhbs.end(),ahb) == forgottenAhbs.end()) forgottenAhbs.push_back(ahb);
+    retireForgotten();
 }
 
 void VulkanRendererContext::setRenderList(const int64_t* ids, const int* xs, const int* ys, int count) {
@@ -1577,15 +1610,7 @@ void VulkanRendererContext::removeWindow(int64_t id) {
     }
     auto wit = windowAhbs.find(id);
     if (wit != windowAhbs.end()) {
-        for (AHardwareBuffer* ahb : wit->second) {
-            auto cit = ahbImportCache.find(ahb);
-            if (cit != ahbImportCache.end()) {
-                WinTex deferred = cit->second; deferred.isAHB = false;
-                deleteQueue.push_back({deferred, pendingFrameSerial ? pendingFrameSerial : submittedSerial, ahb});
-                retirePending.store(true, std::memory_order_release);
-                ahbImportCache.erase(cit);
-            }
-        }
+        for (AHardwareBuffer* ahb : wit->second) retireAHB(ahb);
         windowAhbs.erase(wit);
     }
     renderList.erase(std::remove_if(renderList.begin(),renderList.end(),
@@ -1619,22 +1644,29 @@ void VulkanRendererContext::createWindowNode(int64_t id, int64_t parentId, int64
 }
 
 void VulkanRendererContext::destroyWindowNode(int64_t id) {
-    int64_t contentIdToFree = 0;
+    std::vector<int64_t> contentIdsToFree;
     {
         std::lock_guard<std::mutex> lk(renderMutex);
         auto it = windowTree.find(id);
         if (it == windowTree.end()) return;
-        contentIdToFree = it->second.contentId;
         int64_t parentId = it->second.parentId;
         auto pit = windowTree.find(parentId);
         if (pit != windowTree.end()) {
             auto& ch = pit->second.children;
             ch.erase(std::remove(ch.begin(), ch.end(), id), ch.end());
         }
-        windowTree.erase(it);
+        // AGVN: the windows in it close with it, and Java names only the outer one: their pictures stayed here
+        std::vector<int64_t> closed{id};
+        for (size_t i = 0; i < closed.size(); i++) {
+            auto cit = windowTree.find(closed[i]);
+            if (cit == windowTree.end()) continue;
+            closed.insert(closed.end(), cit->second.children.begin(), cit->second.children.end());
+            if (cit->second.contentId != 0) contentIdsToFree.push_back(cit->second.contentId);
+            windowTree.erase(cit);
+        }
         treeDirty = true;
     }
-    if (contentIdToFree != 0) removeWindow(contentIdToFree);
+    for (int64_t contentId : contentIdsToFree) removeWindow(contentId);
 }
 
 void VulkanRendererContext::mapWindowNode(int64_t id) {
@@ -1683,6 +1715,19 @@ void VulkanRendererContext::updateWindowGeometryNode(int64_t id, int64_t content
     if (it == windowTree.end()) return;
     it->second.x = x; it->second.y = y;
     it->second.width = width; it->second.height = height;
+    const int64_t oldContentId = it->second.contentId;
+    if (oldContentId != contentId) { // AGVN: another size is another content; the game's frames go on under it
+        auto old = texMap.find(oldContentId);
+        if (old != texMap.end()) { destroyWinTex(old->second); texMap.erase(old); }
+        auto owned = windowAhbs.find(oldContentId);
+        if (owned != windowAhbs.end()) {
+            const std::vector<AHardwareBuffer*> ahbs = std::move(owned->second);
+            windowAhbs.erase(owned);
+            auto& now = windowAhbs[contentId];
+            now.insert(now.end(), ahbs.begin(), ahbs.end());
+        }
+        retireForgotten();
+    }
     it->second.contentId = contentId;
     treeDirty = true;
     needsRender.store(true); dirtyCV.notify_one();
@@ -1752,7 +1797,7 @@ void VulkanRendererContext::cleanupAllAHBCache() {
         if (wt.mem  != VK_NULL_HANDLE) vk_.FreeMemory(device, wt.mem, nullptr);
         AHardwareBuffer_release(ahb);
     }
-    ahbImportCache.clear(); windowAhbs.clear();
+    ahbImportCache.clear(); windowAhbs.clear(); forgottenAhbs.clear();
 }
 
 void VulkanRendererContext::dumpRendererInfo() {

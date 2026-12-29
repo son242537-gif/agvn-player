@@ -53,4 +53,140 @@
     <string name="agvn_nc_fit_heavy">เกมนี้น่าจะหนักสำหรับเครื่องนี้: อาจกระตุก หรือปิดเองเพราะ RAM ไม่พอ ควรตั้ง \"กราฟิก\" ไว้ที่ระดับต่ำ</string>
     <string name="agvn_nc_fit_no_driver">เครื่องนี้น่าจะเล่นเกมนี้ไม่ได้: ชิปกราฟิกของเครื่องขาดความสามารถที่เกมต้องใช้ คุณยังเพิ่มเกมแล้วลองเล่นได้</string>
     <string name="agvn_nc_fit_no_32bit">เครื่องนี้น่าจะเล่นเกมรุ่น 32 บิตนี้ไม่ได้ ถ้าเกมมีรุ่น 64 บิต ให้ใช้รุ่นนั้น คุณยังเพิ่มเกมแล้วลองเล่นได้</string>
+    <string name="agvn_nc_set_simple">แบบง่าย</string>
+    <string name="agvn_nc_set_all">ขั้นสูง</string>
+    <string name="agvn_nc_set_tab_other">อื่นๆ</string>
+    <string name="agvn_nc_set_light">เกมนี้ใช้โหมดเบา ที่นี่จึงมีเฉพาะรายการที่มีผลกับเกม รายการอื่นจะแสดงเมื่อรันด้วย Windows</string>
+    <string name="agvn_nc_set_differs">ต่างจากค่าที่แนะนำ</string>
+    <string name="agvn_nc_set_same">เกมใช้ค่าตามที่ AGVN แนะนำ</string>
+    <string name="agvn_nc_set_count">รายการที่ต่างจากค่าที่ AGVN แนะนำ: %1$d คุณหรือ \"แก้ปัญหาอัตโนมัติ\" เป็นผู้เปลี่ยน</string>
+    <string name="agvn_nc_set_back">กลับไปใช้ค่าที่ AGVN แนะนำ</string>
+    <string name="agvn_nc_set_back_ask">การตั้งค่าจะกลับไปเหมือนตอนเพิ่มเกม รวมถึงรายการที่ \"แก้ปัญหาอัตโนมัติ\" เปลี่ยน ส่วนเซฟ ปุ่มบนจอ HUD ชื่อ และรูปปกยังคงเดิม</string>
+    <string name="agvn_nc_set_back_yes">กลับไปใช้ค่าที่แนะนำ</string>
+    <string name="agvn_nc_set_back_done">กลับไปใช้ค่าที่ AGVN แนะนำแล้ว</string>
+    <string name="agvn_nc_theme_phone">ตามเครื่อง</string>
+    <string name="agvn_nc_theme_phone_desc">สีขาวเมื่อเครื่องอยู่ในโหมดสว่าง สีดำเมื่ออยู่ในโหมดมืด</string>
+    <string name="agvn_nc_cover_other">เลือกรูปอื่น</string>
+    <string name="agvn_nc_cover_auto">กลับไปใช้ปกอัตโนมัติ</string>
+    <string name="agvn_nc_lib_continue">เล่นต่อ</string>
+    <string name="agvn_nc_privacy_title">ความเป็นส่วนตัว</string>
+    <string name="agvn_nc_privacy_recents">ซ่อนภาพหน้าจอแอปในรายการแอปล่าสุด</string>
+    <string name="agvn_nc_privacy_recents_note">คนอื่นที่เปิดรายการแอปล่าสุดจะไม่เห็นภาพเกมหรือคลังเกมของคุณ</string>
+    <string name="agvn_nc_privacy_recents_no_shots">คนอื่นที่เปิดรายการแอปล่าสุดจะไม่เห็นภาพเกมหรือคลังเกมของคุณ เมื่อเปิดไว้ คุณจะจับภาพหรืออัดหน้าจอของแอปไม่ได้ด้วย แม้จะส่งเพื่อขอความช่วยเหลือ</string>
+    <string name="agvn_nc_privacy_icon">ซ่อนเกมเมื่อกดค้างที่ไอคอนแอป</string>
+    <string name="agvn_nc_privacy_icon_note">ชื่อและปกเกมจะไม่แสดงตรงนั้นอีก ไอคอนเกมที่คุณวางไว้บนหน้าจอหลักยังอยู่</string>
+    <string name="agvn_nc_privacy_lock">ล็อกแอป</string>
+    <string name="agvn_nc_privacy_lock_note">การเปิดแอปหรือเปิดเกมจากหน้าจอหลักต้องใช้ลายนิ้วมือหรือรหัสล็อกหน้าจอของเครื่อง ถ้าออกไปไม่ถึงหนึ่งนาทีจะไม่ถามอีก</string>
+    <string name="agvn_nc_privacy_lock_none">เครื่องนี้ยังไม่มีการล็อกหน้าจอ ตั้งลายนิ้วมือหรือรหัสล็อกในการตั้งค่าของโทรศัพท์ก่อน</string>
+    <string name="agvn_nc_lock_locked">AGVN Player ถูกล็อกอยู่</string>
+    <string name="agvn_nc_lock_open">ปลดล็อก</string>
+    <string name="agvn_nc_lock_why">ปลดล็อกเพื่อเข้าแอป</string>
+    <!-- For the search in the guide, never shown: how players say a problem or a topic (its id first); after "-", words to pass over. -->
+    <string-array name="agvn_nc_search_words">
+        <item>-|ครับ, ค่ะ, คะ, นะ</item>
+        <item>report-sound|เสียงหาย, เสียงไม่ออก, เงียบ, ไม่มีเพลง</item>
+        <item>report-slow|แลค, หน่วง, เฟรมตก, fps ต่ำ, อืด, ไม่ลื่น</item>
+        <item>report-freeze|ค้าง, เกมค้าง, หมุนโหลดไม่จบ, โหลดนาน</item>
+        <item>report-crash|เด้ง, เด้งหลุด, หลุดออก, แครช, ปิดตัวเอง</item>
+        <item>report-black|หน้าจอดำ, จอมืด, ไม่มีภาพ</item>
+        <item>report-text|ฟอนต์เพี้ยน, ตัวหนังสือหาย, เครื่องหมายคำถาม, ภาษาต่างดาว</item>
+        <item>report-blurry|ไม่ชัด, ภาพแตก, จอเล็ก</item>
+        <item>report-touch|กดไม่ได้, แตะไม่ได้, ทัชไม่ติด, คลิกไม่ได้</item>
+        <item>report-flicker|จอกะพริบ, จอกระพริบ</item>
+        <item>report-artifacts|ภาพฉีก, สีเพี้ยน, ตัวละครหาย</item>
+        <item>report-animation|วิดีโอไม่เล่น, ดูหนังในเกมไม่ได้</item>
+        <item>memory|แรมไม่พอ, แรมเต็ม, ram เต็ม</item>
+        <item>no-start|เปิดเกมไม่ได้, เข้าเกมไม่ได้, เปิดแล้วปิดทันที</item>
+        <item>graphics|เครื่องร้อน, กินแบต, เพิ่ม fps, ภาพสวยขึ้น</item>
+        <item>add|ลงเกม, นำเข้าเกม, หาเกม, zip, rar, 7z, แตกไฟล์, รหัสผ่าน</item>
+        <item>pc|ก็อปจากคอม, โน้ตบุ๊ก, usb</item>
+        <item>play|ออกจากเกม, เปิดเมนู, หยุดชั่วคราว</item>
+        <item>controls|ปุ่มเสมือน, แก้ปุ่ม, คีย์บอร์ด, ซ่อนปุ่ม</item>
+        <item>mouse|คลิกขวา, เลื่อนเมาส์</item>
+        <item>install|ติดตั้งแอปไม่ได้, อัปเดตไม่ได้, ปลอดภัยไหม, ไวรัส</item>
+        <item>trouble|ส่ง log, ติดต่อ, ช่วยเหลือ, แจ้งปัญหา</item>
+    </string-array>
+    <string name="agvn_nc_search_hint">ค้นหาปัญหา การตั้งค่า หรือวิธีทำ เช่น ไม่มีเสียง</string>
+    <string name="agvn_nc_search_open">ค้นหาในคำแนะนำ</string>
+    <string name="agvn_nc_search_clear">ล้างคำค้นหา</string>
+    <string name="agvn_nc_search_none">ไม่พบ ลองใช้คำให้น้อยลง เช่น จอดำ กระตุก ปุ่มบนจอ</string>
+    <string name="agvn_nc_search_problem">ปัญหาเกม</string>
+    <string name="agvn_nc_search_setting">การตั้งค่า</string>
+    <string name="agvn_nc_search_fix">วิธีแก้: ในคลังเกม แตะ ⋮ บนเกม เลือก \"แก้ปัญหาอัตโนมัติ\" แล้วเลือก \"%1$s\" แอปจะลองทีละวิธีและถามคุณว่ายังมีปัญหาอยู่ไหม</string>
+    <string name="agvn_nc_search_told">แอปจะรู้ปัญหานี้เองเมื่อเกมหยุดหรือทำงานช้า แล้วแสดงปุ่มแก้ไขให้คุณกด</string>
+    <string name="agvn_nc_dung_title">พื้นที่จัดเก็บ</string>
+    <string name="agvn_nc_dung_summary">ดูว่าเกมไหนใหญ่ ลบเกมพร้อมไฟล์ ล้างแคช</string>
+    <string name="agvn_nc_dung_free">เครื่องเหลือที่ว่าง %1$s</string>
+    <string name="agvn_nc_dung_hint">แตะเกมเพื่อลบเกมพร้อมไฟล์ของเกม แอปจะถามก่อนลบทุกครั้ง</string>
+    <string name="agvn_nc_dung_none">ยังไม่มีเกมในคลังเกม</string>
+    <string name="agvn_nc_dung_no_folder">ไม่มีโฟลเดอร์ของตัวเอง หรือหาโฟลเดอร์ไม่พบ</string>
+    <string name="agvn_nc_dung_looking">กำลังดูโฟลเดอร์และเซฟของเกม…</string>
+    <string name="agvn_nc_dung_gone">ไม่พบโฟลเดอร์ของเกมนี้ในเครื่อง ถ้าเกมอยู่ในการ์ดหน่วยความจำ ให้ใส่การ์ดแล้วดูใหม่ ถ้าไฟล์เกมถูกลบไปแล้ว คุณลบเกมออกจากคลังเกมได้</string>
+    <string name="agvn_nc_dung_shared">ไฟล์ของเกมนี้อยู่ในโฟลเดอร์ที่ใช้ร่วมกับอย่างอื่น หรือแอปไม่แน่ใจว่าอยู่ที่ไหน แอปจึงไม่ลบ ให้คุณลบเองในตัวจัดการไฟล์ แล้วลบเกมออกจากคลังเกม</string>
+    <string name="agvn_nc_dung_other">โฟลเดอร์ของเกมนี้มีเกมอื่นอยู่ด้วย (%1$s) แอปจึงไม่ลบไฟล์ ถ้าจะลบทั้งโฟลเดอร์ ให้ลบเกมนั้นออกจากคลังเกมหรือย้ายไปที่อื่นก่อน</string>
+    <string name="agvn_nc_dung_ask_title">ลบ \"%1$s\" พร้อมไฟล์เกม?</string>
+    <string name="agvn_nc_dung_ask">โฟลเดอร์นี้และทุกอย่างในโฟลเดอร์จะถูกลบออกจากเครื่องถาวร กู้คืนไม่ได้:\n%1$s\n(%2$s)\n\nเกมจะหายไปจากคลังเกมด้วย</string>
+    <string name="agvn_nc_dung_ask_saves">แอปจะเก็บสำเนาเซฟไว้ในเครื่องก่อนลบ</string>
+    <string name="agvn_nc_dung_ask_no_saves">แอปไม่พบเซฟของเกมนี้ ถ้าเกมเก็บเซฟไว้ในโฟลเดอร์ข้างบน เซฟก็จะหายไปด้วย</string>
+    <string name="agvn_nc_dung_ask_unsure">แอปไม่แน่ใจว่าเกมนี้เก็บเซฟไว้ที่ไหน เซฟที่อยู่ในโฟลเดอร์ข้างบนจะหายไปและไม่มีอยู่ในสำเนา</string>
+    <string name="agvn_nc_dung_remove">ลบเกมและไฟล์</string>
+    <string name="agvn_nc_dung_removing">กำลังลบเกม…</string>
+    <string name="agvn_nc_dung_no_copy_title">ยังเก็บเซฟไม่ได้</string>
+    <string name="agvn_nc_dung_no_copy">ยังไม่ได้ลบอะไร พื้นที่เครื่องอาจเต็ม ให้ลบอย่างอื่นก่อนแล้วลองใหม่ ถ้าไม่ต้องการเซฟของเกมนี้แล้ว จะลบเลยก็ได้</string>
+    <string name="agvn_nc_dung_no_copy_yes">ลบเลย เซฟจะหาย</string>
+    <string name="agvn_nc_dung_left">ลบไฟล์เกมได้ไม่หมดใน:\n%1$s\n\nเกมยังอยู่ในคลังเกม ถ้าเกมกำลังทำงานอยู่ ให้ปิดก่อนแล้วลองใหม่</string>
+    <string name="agvn_nc_dung_removed">ลบ %1$s แล้ว ได้พื้นที่คืน %2$s</string>
+    <string name="agvn_nc_dung_removed_saves">ลบ %1$s แล้ว ได้พื้นที่คืน %2$s\n\nเซฟเก็บไว้ที่:\n%3$s\n\nเมื่อเพิ่มเกมอีกครั้ง ให้แตะ ⋮ บนเกม เลือก \"นำเข้าเซฟ\" แล้วเลือกไฟล์นั้น</string>
+    <string name="agvn_nc_dung_cache">แคชภาพ</string>
+    <string name="agvn_nc_dung_cache_note">เกมทั้งหมดที่รันด้วย Windows ใช้ร่วมกัน ช่วยให้ภาพลื่นขึ้น แตะเพื่อล้าง</string>
+    <string name="agvn_nc_dung_cache_ask">ล้างแคชภาพของทุกเกม? ครั้งต่อไปที่เล่น เกมอาจโหลดนานและกระตุกในช่วงแรก แล้วจะกลับมาเหมือนเดิม เกมและเซฟไม่หาย</string>
+    <string name="agvn_nc_dung_cache_clear">ล้างแคช</string>
+    <string name="agvn_nc_say_key_add">เพิ่มปุ่ม</string>
+    <string name="agvn_nc_say_key_remove">ลบปุ่มที่เลือก</string>
+    <string name="agvn_nc_say_key_change">ปรับปุ่มที่เลือก</string>
+    <string name="agvn_nc_say_key_color">สีของชุดปุ่ม</string>
+    <string name="agvn_nc_say_lens_move">แตะค้างแล้วลากเพื่อย้ายแผงนี้</string>
+    <string name="agvn_nc_say_lens_hide">ปิดแว่นขยาย</string>
+    <string name="agvn_nc_say_larger">ขยาย</string>
+    <string name="agvn_nc_say_smaller">ย่อ</string>
+    <string name="agvn_nc_say_less">ลด</string>
+    <string name="agvn_nc_say_more">เพิ่ม</string>
+    <string name="agvn_nc_point_play">แตะ ▶ เพื่อเล่นเกมนี้</string>
+    <string name="agvn_nc_point_menu">เกมมีปัญหา ช้า หรืออยากปรับการตั้งค่าและเซฟ? แตะ ⋮ ตรงนี้</string>
+    <string name="agvn_nc_point_add">ถ้าอยากเพิ่มเกมอื่น แตะเครื่องหมาย + นี้</string>
+    <string name="agvn_nc_point_next">แตะเพื่อดูต่อ (%1$d/%2$d)</string>
+    <string name="agvn_nc_point_end">แตะเพื่อปิด (%1$d/%2$d)</string>
+    <string name="agvn_nc_cfg_take">ใช้การตั้งค่าของเพื่อน</string>
+    <string name="agvn_nc_cfg_paste">วางข้อความที่คัดลอกไว้</string>
+    <string name="agvn_nc_cfg_file">เปิดไฟล์ที่เพื่อนส่งมา</string>
+    <string name="agvn_nc_cfg_back">กลับไปใช้ค่าก่อนหน้านี้</string>
+    <string name="agvn_nc_cfg_empty">ยังไม่มีข้อความที่คัดลอกไว้ เปิดข้อความของเพื่อน คัดลอกข้อความทั้งหมดที่ส่งมาจาก \"%1$s\" แล้วกลับมาที่นี่</string>
+    <string name="agvn_nc_cfg_not_one">นี่ไม่ใช่การตั้งค่าเกมจาก AGVN Player หรือส่วนต้นหายไป ให้เพื่อนส่งใหม่ด้วย \"%1$s\" ในเมนู ⋮ ของเกม</string>
+    <string name="agvn_nc_cfg_use">ใช้การตั้งค่านี้</string>
+    <string name="agvn_nc_cfg_of">การตั้งค่าของเกม: %1$s</string>
+    <string name="agvn_nc_cfg_other_game">เป็นเกมคนละแบบกับเกมที่คุณเลือก จึงอาจไม่เหมาะกัน</string>
+    <string name="agvn_nc_cfg_will">สิ่งที่จะเปลี่ยน:</string>
+    <string name="agvn_nc_cfg_more">และอีก %1$d รายการ</string>
+    <string name="agvn_nc_cfg_keys">ชุดปุ่ม: %1$s</string>
+    <string name="agvn_nc_cfg_keys_missing">ชุดปุ่มของเพื่อนไม่ได้มาด้วย ปุ่มของคุณจึงคงเดิม</string>
+    <string name="agvn_nc_cfg_other_phone">เครื่องของเพื่อนใช้ชิปกราฟิกคนละตัว (%1$s) แอปจึงข้ามค่าที่เหมาะกับเครื่องนั้นเท่านั้น</string>
+    <string name="agvn_nc_cfg_versions">เครื่องของคุณยังไม่มี: %1$s แอปจะใช้รุ่นที่คุณใช้อยู่ต่อไป</string>
+    <string name="agvn_nc_cfg_runner">เพื่อนรันเกมด้วยวิธีอื่น ถ้าอยากให้เหมือนกันทั้งหมด ให้เปลี่ยนที่ \"%1$s\" ในเมนูของเกม</string>
+    <string name="agvn_nc_cfg_wine">เพื่อนใช้ตัวรัน Windows คนละรุ่น (%1$s) แอปจะไม่เปลี่ยนส่วนนี้</string>
+    <string name="agvn_nc_cfg_left">แอปข้าม %1$d รายการที่ไม่รู้จักหรืออาจไม่ปลอดภัย</string>
+    <string name="agvn_nc_cfg_same">เกมของคุณตั้งค่าแบบนี้อยู่แล้ว ไม่มีอะไรต้องเปลี่ยน</string>
+    <string name="agvn_nc_cfg_failed">บันทึกการตั้งค่าไม่สำเร็จ ที่เก็บข้อมูลของเครื่องอาจเต็ม ลองลบบางอย่างออกแล้วลองใหม่</string>
+    <string name="agvn_nc_cfg_unread">เปิดการตั้งค่านี้ไม่ได้ ให้เพื่อนส่งใหม่แล้วลองอีกครั้ง</string>
+    <string name="agvn_nc_cfg_working">กำลังจัดการการตั้งค่า…</string>
+    <string name="agvn_nc_cfg_done">ใช้การตั้งค่าของเพื่อนแล้ว ถ้าเกมแย่ลง ให้เปิด \"%1$s\" อีกครั้งแล้วเลือก \"%2$s\"</string>
+    <string name="agvn_nc_cfg_undone">กลับไปใช้ค่าก่อนหน้านี้แล้ว สิ่งที่คุณปรับเองหลังจากนั้นยังอยู่</string>
+    <string name="agvn_nc_cfg_driver">ไดรเวอร์กราฟิก</string>
+    <string name="agvn_nc_cfg_directx">วิธีวาดภาพของเกม Windows</string>
+    <string name="agvn_nc_sys_title">ไฟล์สำหรับรันเกม Windows หายไป</string>
+    <string name="agvn_nc_sys_missing">เปิดเกม \"%1$s\" สองครั้งแล้วไม่ขึ้นภาพ เพราะไฟล์บางส่วนที่แอปใช้รันเกม Windows หายไปจากเครื่องนี้\n\nติดตั้งส่วนนี้ใหม่ก็ใช้ได้ ใช้เวลาไม่กี่นาที เกม เซฟ และการตั้งค่าของคุณยังอยู่เหมือนเดิม</string>
+    <string name="agvn_nc_sys_again">ติดตั้งใหม่เลย</string>
+    <string name="agvn_nc_lib_card_small">ปกเล็ก</string>
+    <string name="agvn_nc_lib_card_medium">ปกกลาง</string>
+    <string name="agvn_nc_lib_card_large">ปกใหญ่</string>
+    <string name="agvn_nc_setup_access_both">ยังไม่ได้รับอนุญาต กด \"อนุญาต\" อีกครั้งแล้วเปิด \"อนุญาตให้เข้าถึงเพื่อจัดการไฟล์ทั้งหมด\" ถ้าโทรศัพท์ไม่มีตัวเลือกนี้ ให้เลือก อนุญาต เมื่อโทรศัพท์ถามสิทธิ์ที่เก็บข้อมูล หรือไปที่ การตั้งค่าโทรศัพท์ → แอป → AGVN Player → สิทธิ์ → ที่เก็บข้อมูล → อนุญาต หรือจะกด \"ไว้ทีหลัง\" ก็ได้</string>
 </resources>

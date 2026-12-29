@@ -57,6 +57,8 @@ public class AgvnHtmlRightButtonTest {
     public void everyMouseKeyActsWhereThePlayerLastTouchedButTheReadingKeysMenu() throws Exception {
         for (int action : new int[]{AgvnLightActions.LEFT_CLICK, AgvnLightActions.MIDDLE_CLICK, AgvnLightActions.SCROLL_UP, AgvnLightActions.SCROLL_DOWN}) {
             assertTrue(AgvnHtmlKeys.mouse(action).contains("p=window.__agvnPointer,"));
+        assertEquals("a tap of two fingers, whose place the page never heard of",
+                "window.__agvnPointer={x:innerWidth*0.5,y:innerHeight*0.25};", AgvnHtmlKeys.point(0.5f, 0.25f));
         }
         AgvnLightLayout vn = layout(AgvnLayouts.VN), rpg = layout(AgvnLayouts.RPG);
         AgvnHtmlRightButton.add(rpg, "Chuột phải");

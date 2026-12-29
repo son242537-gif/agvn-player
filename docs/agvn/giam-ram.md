@@ -159,7 +159,8 @@ app ghi được từ bên ngoài game cho phần này.
 ## RAM trống cần có trước khi chơi
 
 Trước khi mở game, app so RAM trống của máy với mức game cần. Thiếu thì hiện hộp "RAM trống chưa đủ", có nút "Vẫn chơi"
-(`PreLaunchCheck`, mức nằm trong `RamGuard`). Mức lấy theo cách chạy của chính lần mở đó, kể cả khi game vừa được
+(`PreLaunchCheck`, mức nằm trong `RamGuard`). Mở từ thư viện, từ biểu tượng ngoài màn hình chính hay từ Big Picture đều được
+kiểm (`AgvnStartCheckActivity`). Mức lấy theo cách chạy của chính lần mở đó, kể cả khi game vừa được
 chuyển sang "Chạy nhẹ" (`AgvnLightRecheck`). Trước đây mọi game dùng chung mức của Windows.
 
 | Cách chạy | Mức | Căn cứ |

@@ -52,7 +52,7 @@
     <string name="do_you_want_to_duplicate_this_preset">Nhân bản preset này?</string>
     <string name="do_you_want_to_remove_this_container">Xóa môi trường chạy này?</string>
     <string name="do_you_want_to_duplicate_this_container">Nhân bản môi trường chạy này?</string>
-    <string name="do_you_want_to_remove_this_shortcut">Xóa game này khỏi thư viện?\nTệp game và save vẫn còn trong máy. Chỉ mất cài đặt bạn đã chỉnh cho game này.</string>
+    <string name="do_you_want_to_remove_this_shortcut">Xóa game này khỏi thư viện?\nTệp game và save vẫn còn trong máy. Chỉ mất cài đặt bạn đã chỉnh cho game này.\nMuốn xóa cả tệp game: Cài đặt → Dung lượng.</string>
     <string name="do_you_want_to_remove_this_controller">Xóa tay cầm này?</string>
     <string name="do_you_want_to_remove_this_wine_version">Bạn có muốn xóa phiên bản Wine này không?</string>
     <string name="do_you_want_to_remove_this_preset">Xóa preset này?</string>

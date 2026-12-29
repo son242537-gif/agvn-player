@@ -75,14 +75,14 @@ public final class AgvnReinstall implements AgvnFirstRun.Listener {
         if (activity.isFinishing() || activity.isDestroyed()) return;
         boolean whole = !needed(activity); // it stopped before anything was touched
         String why = AgvnFirstRun.problem(activity);
-        new AlertDialog.Builder(activity)
+        AgvnWholeButtons.show(new AlertDialog.Builder(activity)
                 .setTitle(R.string.agvn_nc_setup_failed_title)
                 .setMessage(whole ? why : why + "\n\n" + activity.getString(R.string.agvn_nc_setup_half))
                 .setCancelable(false)
                 .setPositiveButton(R.string.agvn_setup_retry, (d, w) -> run(again && whole))
                 .setNeutralButton(R.string.agvn_logs_send, (d, w) -> AgvnSetupLogs.send(activity, this::ask))
                 .setNegativeButton(R.string.agvn_setup_access_later, (d, w) -> done())
-                .show();
+                .create());
     }
 
     private void done() {

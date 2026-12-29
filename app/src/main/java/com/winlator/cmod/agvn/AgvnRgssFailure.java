@@ -151,7 +151,7 @@ final class AgvnRgssFailure {
             if (windows) b.setPositiveButton(R.string.agvn_runner_confirm_yes, (d, w) -> toWindows.run());
             b.setNeutralButton(R.string.agvn_fix_send_logs, (d, w) -> logs.run());
         }
-        b.show();
+        AgvnWholeButtons.show(b.create());
     }
 
     /**

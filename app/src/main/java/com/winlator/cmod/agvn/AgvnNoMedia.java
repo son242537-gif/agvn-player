@@ -41,7 +41,7 @@ public final class AgvnNoMedia {
     private static final Set<String> PHONE = new HashSet<>(Arrays.asList("android", "dcim", "pictures", "movies", "music",
             "ringtones", "alarms", "notifications", "podcasts", "audiobooks", "recordings", "miui", "tencent", "lost.dir"));
     /** Names of folders that hold other things beside a game, wherever they are. */
-    private static final Set<String> SHARED = new HashSet<>(Arrays.asList("download", "downloads", "documents", "games",
+    static final Set<String> SHARED = new HashSet<>(Arrays.asList("download", "downloads", "documents", "games",
             "agvn", "agvn-player", "winlator", "backup", "backups", "camera", "screenshots", "photos", "images", "videos",
             "browser", "bluetooth", "quick share", "nearby share", "shareit", "telegram", "telegram documents",
             "telegram files", "telegram images", "telegram video", "zalo", "whatsapp", "messenger", "facebook", "wechat",

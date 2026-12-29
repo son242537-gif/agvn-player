@@ -17,7 +17,6 @@ import android.widget.TextView;
 
 import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.core.widget.CompoundButtonCompat;
-import androidx.preference.PreferenceManager;
 
 import com.winlator.cmod.MainActivity;
 import com.winlator.cmod.R;
@@ -161,8 +160,7 @@ public final class OrientationOverflowView extends AppCompatImageButton {
     }
 
     private void refreshPalette() {
-        String theme = PreferenceManager.getDefaultSharedPreferences(getContext().getApplicationContext())
-                .getString("winlator_ui_theme", "black");
+        String theme = com.winlator.cmod.agvn.AgvnNight.theme(getContext());
         switch (theme) {
             case "white":
                 surface = Color.rgb(255, 255, 255);

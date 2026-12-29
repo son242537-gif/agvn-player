@@ -30,14 +30,15 @@ final class AgvnMovedCard {
         AgvnNoMedia.mark(ctx, dir);
         new AgvnLightPrefs(ctx.getFilesDir()).carry(from.getPath(), dir.getPath()); // the "Chạy nhẹ" keys go by the folder
         Shortcut now = new Shortcut(s.container, s.file);
+        AgvnWebPackCard.refresh(now, dir); // its pages may have been unpacked just before
         AgvnGameMark.note(ctx, now);
         // "Lưu hồ sơ game" keeps what the player set by the folder, for when the game is added again
         File root = AgvnSavedConfig.root();
         if (AgvnSavedConfig.fileFor(root, from).isFile()) AgvnSavedConfig.save(root, now, dir, exe);
         if (index.isEmpty() && !AgvnGameIds.ENGINES.contains(engine)) return null;
         boolean kept = named(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), index.isEmpty() ? new File(from, "index.html") : new File(index), from, dir);
-        // RPG Maker's saves are files in the folder
-        return kept || !light || GameExeResolver.Engine.RPGMAKER_MV.name().equals(engine) ? null
+        // RPG Maker's saves are files in the folder, and so are WOLF RPG's
+        return kept || !light || GameExeResolver.Engine.RPGMAKER_MV.name().equals(engine) || AgvnWolfGame.isExe(new File(index)) ? null
                 : ctx.getString(R.string.agvn_nc_place_page_saves, from.getName());
     }
 

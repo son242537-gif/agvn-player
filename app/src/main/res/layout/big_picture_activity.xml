@@ -99,6 +99,7 @@
         <!-- Play Button in between title and playtime -->
         <ImageButton
             android:id="@+id/playButton"
+            android:contentDescription="@string/play"
             android:layout_width="64dp"
             android:layout_height="64dp"
             android:src="@drawable/icon_play"
@@ -315,6 +316,7 @@
                             android:inputType="text"
                             android:hint="@string/agvn_ui_layout_youtube_link_hint"
                             android:background="@android:drawable/edit_text"
+                            android:textColorHint="#616161"
                             android:textColor="@android:color/black" />
 
                         <Button
@@ -470,7 +472,7 @@
                         android:id="@+id/parallaxModeGroup"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
+                        android:orientation="vertical"
                         android:layout_marginBottom="16dp">
 
                         <RadioButton

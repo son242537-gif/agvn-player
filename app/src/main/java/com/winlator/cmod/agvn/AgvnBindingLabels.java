@@ -128,8 +128,17 @@ public final class AgvnBindingLabels {
         }
     }
 
+    /** The names of {@code bindings}, in their order. */
+    public static List<String> labels(Context ctx, Binding[] bindings) {
+        List<String> names = new ArrayList<>();
+        for (Binding b : bindings) names.add(label(ctx, b));
+        return names;
+    }
+
     /** Line shown in the picker. */
-    static String label(Context ctx, Binding b) {
+    public static String label(Context ctx, Binding b) {
+        if (b == Binding.NONE) return ctx.getString(R.string.agvn_nc_pad_nothing);
+        if (b.isGamepad() || b.isMouseMove()) return AgvnPadNames.of(ctx, b);
         int res = nameRes(b);
         return res != 0 ? ctx.getString(res) : keyName(b);
     }

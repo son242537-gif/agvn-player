@@ -34,7 +34,7 @@ public class AgvnDoctorTest {
             "godot-light-renderer", "mods-off", "raw-mouse", "ue-wait", "exe-64", "exe-main", "dll-wine", "emulator-order",
             "esync-off", "emulator-wowbox64", "page-light", "media-old", "wine-new", "wine-11", "vk-no-shared",
             "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address", AgvnStartHang.FIX,
-            AgvnUnityGc.FIX, AgvnGoodParts.FIX, AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH,
+            AgvnUnityGc.FIX, AgvnGoodParts.FIX, AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH, AgvnTurnipChips.HINT,
             AgvnSmcFix.OFF, AgvnSmcFix.FULL, AgvnWineRtp.FIX, AgvnLargeAddress.LESS, "unity-gfx-direct", "fex-new",
             "memory-opaque", "memory-ahb", "dxvk-sarek", AgvnDx12.FIX, AgvnDirectDraw.CNC, AgvnDirectDraw.D7VK,
             "runtime-mfc", "runtime-openal", "runtime-physx", AgvnFontConfig.FIX, AgvnVramTold.FIX, AgvnDirectAudio.FIX,

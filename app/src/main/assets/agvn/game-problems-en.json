@@ -316,6 +316,10 @@
       "title": "Flickering picture",
       "cause": "Flickering usually comes from DXVK showing a frame before it is fully built (async), from frames not synced with the screen, or from the way Turnip draws the screen in parts."
     },
+    "report-bars": {
+      "title": "The phone's status bar or navigation bar flickers while playing",
+      "cause": "The Turnip driver and the phone's own driver set the GPU differently, so the parts of the screen the phone draws flicker while the game runs. The picture of the game itself is usually fine."
+    },
     "report-artifacts": {
       "title": "Black spots, black patches, stripes or wrong colors",
       "cause": "Black spots and patches usually come from the graphics driver getting a step wrong (Turnip's LRZ depth buffer, UBWC compression or tile memory), from compressed textures the GPU can't read, or from a DXVK version that doesn't suit the driver. Stripes and torn pictures can also come from a frame being shown before the GPU has finished drawing it; \"Frame sync\" makes the game wait for each frame, so it may run a bit slower."

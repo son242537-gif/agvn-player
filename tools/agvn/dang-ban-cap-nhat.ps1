@@ -14,11 +14,15 @@
     tên <phiên bản>-thu<mã>. Việc lớn nên lên bản thử trước, ổn vài ngày rồi mới phát hành cho mọi máy với mã cao hơn.
   - Phiên bản lấy từ gradle.properties (AGVN_VERSION_CODE, AGVN_VERSION_NAME). Mã phải lớn hơn bản đang đăng,
     vì Android chỉ cài đè bản có mã lớn hơn.
-  - Ghi chú lấy từ docs\agvn\release\ghi-chu-phat-hanh-v<phiên bản>.txt, hoặc từ -Notes / -NotesFile.
+  - Ghi chú lấy từ docs\agvn\release\ghi-chu-phat-hanh-v<phiên bản>.txt, hoặc từ -Notes / -NotesFile. Bản dịch thì ở tệp
+    cùng tên thêm mã tiếng trước .txt (.en, .th, .in, .tl, .zh): khách nước đó đọc tiếng của mình, thiếu thì tiếng Anh.
 
   Script dừng, không đăng gì, khi còn tệp chưa commit, có bài thử hỏng (Java, game web, Python), APK không ký bằng khoá
   ghi trong scripts\agvn\pins.txt, nặng hơn bản đang đăng quá -TangToiDa MB, hoặc Windows Defender báo gì trong APK và
   các gói tải thêm. -DryRun cũng qua đủ các bước này.
+
+  Cùng APK, script đăng các tệp vá: máy đang ở bản thử hay một trong bốn bản gần nhất chỉ tải phần thay đổi. Lần đầu nó tải
+  APK của các bản đó về để so, mỗi bản khoảng 600 MB, rồi giữ lại trong app\agvn-downloads\ban-cu.
 
   Đăng xong, script tải lại bản đó như một điện thoại để kiểm (kiem-ban-dang.ps1). Bản lỗi thì rút: rut-ban.ps1.
 
@@ -52,6 +56,7 @@ param(
 # Errors are checked one by one: with "Stop", Windows PowerShell 5.1 turns any stderr line of git/gh into a failure
 $ErrorActionPreference = "Continue"
 . "$PSScriptRoot\ham-chung.ps1"
+. "$PSScriptRoot\ban-va.ps1"
 
 if (-not (Test-Path gradlew.bat)) { Stop-With "Hãy chạy script trong thư mục mã nguồn (C:\AGVN\ap)." }
 if ($TiLe -lt 0 -or $TiLe -gt 100) { Stop-With "-TiLe là một số từ 0 tới 100." }
@@ -59,6 +64,17 @@ $bad = @($BanLoi -split '[\s,;]+' | Where-Object { $_ })
 if ($bad -notmatch '^\d+\.\d+\.\d+(-thu\d+)?$') {
     Stop-With "-BanLoi ghi tên bản đúng như trong app, ví dụ 0.1.149 hoặc 0.1.150-thu165."
 }
+# The packages no APK holds that this build offers (AgvnParts.TAG): a newer one that is turned on, named after its switch in
+# AgvnNewParts, one that has its size in AgvnParts (0: not published, and the app does not offer it), and an engine or a
+# sound bank that has its size in a class of its own (AgvnOnsGame, AgvnMidiSound...)
+$offered = @(foreach ($place in @("AgvnNewParts", 'static final boolean \w+ = true; // (\S+)'),
+        @("AgvnParts", 'new Part\("[^"]+", "(?:[^"]*/)?([^"/]+)",\s*[1-9][\d_]*L?,')) {
+    $java = Get-Content -Encoding UTF8 -Raw "app\src\main\java\com\winlator\cmod\agvn\$($place[0]).java" -ErrorAction SilentlyContinue
+    if (-not $java) { Stop-With "Không đọc được $($place[0]).java, nên không biết bản này mời người chơi tải những gói nào." }
+    [regex]::Matches($java, $place[1]) | ForEach-Object { $_.Groups[1].Value }
+}) + @(foreach ($java in Get-ChildItem app\src\main\java\com\winlator\cmod\agvn\Agvn*.java -Exclude AgvnNewParts.java) {
+    foreach ($m in [regex]::Matches((Get-Content -Encoding UTF8 -Raw $java.FullName), 'new AgvnParts\.Part\([^;]*?"(?:[^"/;]*/)?([^"/; ]+\.\w+)",\s*[1-9][\d_]*L?,')) { $m.Groups[1].Value }
+})
 # Without git the checks below would fail silently and the release would have no commit to point at
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Stop-With "PowerShell này không thấy Git: winget install --id Git.Git -e, rồi mở PowerShell mới." }
 if (-not $DryRun) {
@@ -127,12 +143,10 @@ if (-not $DryRun) {
     # Proton 11 is never in the APK: the app downloads it from the thanh-phan-1 release when a game needs it
     # (AgvnWine11.ASSET). A build that offers it to players must find it there: see docs/agvn/proton-11.md
     $parts = "$(gh release view thanh-phan-1 --repo $Repo --json assets 2>$null)"
-    # So does a newer part that is turned on: AgvnNewParts names the file after its switch
-    foreach ($line in Get-Content -Encoding UTF8 app\src\main\java\com\winlator\cmod\agvn\AgvnNewParts.java) {
-        if ($line -notmatch 'static final boolean \w+ = true; // (\S+)') { continue }
-        $part = $Matches[1]
+    # So does every other package that is in no APK
+    foreach ($part in $offered) {
         if ($parts -notmatch [regex]::Escape($part)) {
-            Stop-With "Release thanh-phan-1 chưa có tệp $part, mà bản này mời người chơi tải nó (AgvnNewParts.java). Làm theo mục Bản mới hơn, chưa bật trong docs\agvn\thanh-phan-tai-khi-can.md, rồi chạy lại script."
+            Stop-With "Release thanh-phan-1 chưa có tệp $part, mà bản này mời người chơi tải nó (AgvnNewParts.java, AgvnParts.java, hay lớp của engine đó). Cách đưa lên: docs\agvn\thanh-phan-tai-khi-can.md. Xong thì chạy lại script."
         }
     }
     if ($parts -notmatch 'proton-11\.0-3-arm64ec\.wcp') {
@@ -157,6 +171,11 @@ $defaultNotes = "docs\agvn\release\ghi-chu-phat-hanh-v$name.txt"
 if ($NotesFile) { $Notes = (Get-Content -Encoding UTF8 -Raw -ErrorAction Stop $NotesFile).Trim() }
 elseif (-not $Notes -and (Test-Path $defaultNotes)) { $Notes = (Get-Content -Encoding UTF8 -Raw $defaultNotes).Trim() }
 if (-not $Notes) { $Notes = "AGVN Player $name" }
+$translated = @(foreach ($lang in "en", "th", "in", "tl", "zh") {   # AgvnUpdateInfo.notesFor
+    $file = $defaultNotes -replace '\.txt$', ".$lang.txt"
+    if (Test-Path $file) { Get-Content -Encoding UTF8 $file | Where-Object { $_.Trim() } | ForEach-Object { "notes.$lang=$($_.Trim())" } }
+    elseif ($lang -eq "en") { Write-Host "Nhắc: chưa có $file, nên khách nước ngoài thấy ghi chú tiếng Việt." -ForegroundColor Yellow }
+})
 # Gradle runs the Java tests with the build; those of the web games, Ren'Py and the toolkit come first, they are quick
 cmd /c "python --version >nul 2>&1"
 if ($LASTEXITCODE -ne 0) { Stop-With "Chưa có Python, các bài thử nhẹ cần nó: winget install Python.Python.3.13, rồi mở PowerShell mới." }
@@ -186,10 +205,21 @@ if ($wrong) { Stop-With "Không đăng được APK này: $wrong." }
 # An APK that grew this much was most likely given something by mistake: a package twice, a library with its debug data
 $more = $(if ($before) { [math]::Ceiling(($size - $before.Size) / 1MB) } else { 0 })
 if ($more -gt $TangToiDa) { Stop-With "APK nặng hơn bản $($before.Name) đang đăng $more MB, quá mức $TangToiDa MB. Xem trong APK có gì mới. Nếu đúng là cần thì chạy lại, thêm: -TangToiDa $more" }
+$patches = @(New-Patches $apk $code $out)
 # What players download is scanned before it goes out: the APK, and the packages the app fetches later (thanh-phan-1)
-$goods = @($apk)
-foreach ($part in "app\src\main\assets\agvn\proton-10.0-4-arm64ec.wcp", "app\src\main\assets\wine-mono-9.3.1-x86.tar.xz",
-    "app\agvn-downloads\proton-11.0-3-arm64ec.wcp", "app\src\main\assets\proton-9.0-x86_64_container_pattern.tzst") {
+$goods = @($apk) + @($patches | ForEach-Object { $_.File })
+$later = @(foreach ($part in $offered) {
+    $file = "app\agvn-downloads\$part"
+    # made or fetched on this PC before it went up; on another PC it comes from the release, as a phone gets it
+    if (-not (Test-Path $file)) {
+        New-Item -ItemType Directory -Force app\agvn-downloads | Out-Null
+        $wrong = Get-Public "download/thanh-phan-1/$part" "$Source\$file"
+        if ($wrong) { Write-Host "Không tải được $part từ release thanh-phan-1: $wrong" -ForegroundColor Yellow }
+    }
+    $file
+})
+foreach ($part in $later + @("app\src\main\assets\agvn\proton-10.0-4-arm64ec.wcp", "app\src\main\assets\wine-mono-9.3.1-x86.tar.xz",
+    "app\agvn-downloads\proton-11.0-3-arm64ec.wcp", "app\src\main\assets\proton-9.0-x86_64_container_pattern.tzst")) {
     if (Test-Path $part) { $goods += $part }
     else { Stop-With "Không quét virus được gói $(Split-Path $part -Leaf), chưa đăng gì: không có tệp $part. Gói vừa đổi tên hay đổi chỗ thì sửa danh sách gói trong dang-ban-cap-nhat.ps1, rồi chạy lại." }
 }
@@ -207,7 +237,9 @@ $lines = @("# AGVN Player: thông tin bản cập nhật cho mục Cập nhật 
 if ($TiLe -lt 100) { $lines += "share=$TiLe" }
 $bad = @($bad | Where-Object { $_ } | Select-Object -Unique)
 if ($bad) { $lines += "bad=$($bad -join ',')" }
+$lines += @($patches | ForEach-Object { $_.Line })
 foreach ($line in ($Notes -split "`r?`n")) { if ($line.Trim()) { $lines += "notes=$($line.Trim())" } }
+$lines += $translated
 $manifest = Join-Path $out "agvn-update.txt"
 $notesFile = Join-Path $out "ghi-chu.txt"
 $utf8 = New-Object Text.UTF8Encoding($false)
@@ -229,7 +261,7 @@ if ($DryRun) {
     $stand = Join-Path (Resolve-Path $out).Path "trang-thu"
     foreach ($folder in "$stand\latest\download", "$stand\download\$tag") {
         New-Item -ItemType Directory -Force $folder | Out-Null
-        Copy-Item $apk, $manifest $folder -Force
+        Copy-Item (@($apk, $manifest) + @($patches | ForEach-Object { $_.File })) $folder -Force
     }
     & "$PSScriptRoot\kiem-ban-dang.ps1" -BanThu:$BanThu -SoVoi $manifest -MayChu $stand
     $checked = $LASTEXITCODE
@@ -239,13 +271,14 @@ if ($DryRun) {
     exit 0
 }
 
-# A draft first, published once both files are in: phones never see agvn-update.txt pointing to a missing APK
+# A draft first, published once all files are in: phones never see agvn-update.txt pointing to a missing APK
+$files = @($apk, $manifest) + @($patches | ForEach-Object { $_.File })
 if ($BanThu) {
     # the test build before this one goes, with its tag: the tag is made again on the commit built now
     cmd /c "gh release delete $tag --repo $Repo --yes --cleanup-tag >nul 2>&1"
-    gh release create $tag $apk $manifest --repo $Repo --target $commit --title $title --notes-file $notesFile --draft --prerelease
+    gh release create $tag $files --repo $Repo --target $commit --title $title --notes-file $notesFile --draft --prerelease
 } else {
-    gh release create $tag $apk $manifest --repo $Repo --target $commit --title $title --notes-file $notesFile --draft
+    gh release create $tag $files --repo $Repo --target $commit --title $title --notes-file $notesFile --draft
 }
 if ($LASTEXITCODE -ne 0) {
     # the upload broke off: the draft this run made goes, so that the next run starts clean
@@ -261,6 +294,7 @@ foreach ($try in 1..5) {
     Start-Sleep -Seconds 6
 }
 if ($LASTEXITCODE -ne 0) { Stop-With "Đã tải lên nhưng chưa công bố được release ${tag}: mở trang Releases trên GitHub và bấm Publish." }
+Save-OldApk $apk $code $patches
 & "$PSScriptRoot\kiem-ban-dang.ps1" -BanThu:$BanThu -SoVoi $manifest -MayChu $MayChu
 if ($LASTEXITCODE -ne 0) {
     Stop-With "Bản $buildName ĐÃ ĐĂNG, nhưng tải lại để kiểm thì hỏng (xem ở trên). Nghi do mạng thì kiểm lần nữa: kiem-ban-dang.ps1$(if ($BanThu) { ' -BanThu' }). Hỏng thật thì rút nó ngay: powershell -ExecutionPolicy Bypass -File .\tools\agvn\rut-ban.ps1 -Ban $buildName"

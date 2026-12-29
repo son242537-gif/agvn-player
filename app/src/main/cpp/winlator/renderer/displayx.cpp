@@ -508,6 +508,8 @@ void DisplayX::presentThreadLoop() {
         if (vsyncId > -1) pfnASurfaceTransactionSetFrameTimeline(presentTransaction, vsyncId);
         
         if (presentRR) requestUpdate = false;
+        std::vector<AHardwareBuffer *> retired = std::move(retiredBuffers); // AGVN
+        retiredBuffers.clear();
         lock.unlock();
         
         auto completeContext = std::make_unique<OnCompleteContext>();
@@ -547,6 +549,7 @@ void DisplayX::presentThreadLoop() {
         if (perfMode && pfnASurfaceTransactionSetOnCommit) pfnASurfaceTransactionSetOnCommit(presentTransaction, this, DisplayX::onCommitCallback);
         if (!completeContext->requests.empty()) pfnASurfaceTransactionSetOnComplete(presentTransaction, completeContext.release(), DisplayX::onCompleteCallback);
         pfnASurfaceTransactionApply(presentTransaction);
+        for (auto *ahb : retired) AHardwareBuffer_release(ahb); // AGVN: no request can name them any more
     }
     
     if (isPerformanceHintAPIAvailable() && performanceHintSession) {
@@ -676,6 +679,12 @@ void DisplayX::requestWindowUpdate(Window *window) {
     
     presentRequests.push(std::move(presentRequest));
     if (!presentRR) presentLock.notify();
+}
+
+// AGVN: given back by the present thread, after the requests that may still show it
+void DisplayX::retireBuffer(AHardwareBuffer *ahb) {
+    auto lock = presentLock.lock();
+    retiredBuffers.push_back(ahb);
 }
 
 void DisplayX::requestCursorUpdate() {

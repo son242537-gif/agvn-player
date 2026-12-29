@@ -21,7 +21,8 @@ import java.util.List;
  * "Thêm tất cả" on "Thêm game": the games the app surely knows ({@link AgvnImportEntry#sure}), each added as by a tap on it and
  * "Nhập", after one question that names them all. What the app asks about, or has something to say of, stays in the list
  * for a tap of its own: a second copy or another version of a game, among these or in the library; a game that was moved;
- * one whose profile is wrong, or whose files are ({@link AgvnGameMissing}); one with movies that "Chạy nhẹ" skips.
+ * one whose profile is wrong, or whose files are ({@link AgvnGameMissing}); one with movies that "Chạy nhẹ" skips;
+ * a web game with packed pages to unpack ({@link AgvnWebPackOffer}).
  */
 final class AgvnAddAll {
     private static final String TAG = "AGVN";
@@ -62,7 +63,8 @@ final class AgvnAddAll {
         for (int i = 0; i < found.size(); i++) {
             Game game = games.get(i);
             Candidate c = found.get(i);
-            boolean alone = c.wrong.isEmpty() && AgvnGameMissing.find(c, null).isEmpty() && !films(c);
+            boolean alone = c.wrong.isEmpty() && AgvnGameMissing.find(c, null).isEmpty() && !films(c)
+                    && !AgvnWebPackOffer.due(c.gameDir, new File(c.gameDir, c.exe), c.engine, c.profile);
             for (Game other : games) alone &= other == game || !game.twin(other);
             for (Game other : library) alone &= !game.twin(other);
             if (alone) out.add(c);

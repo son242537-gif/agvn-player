@@ -34,8 +34,11 @@ final class AgvnTouchSplit {
         this.layout = layout;
     }
 
-    /** A touch of the game's screen; {@code share}: the keys show and are not being edited. */
-    boolean dispatch(MotionEvent ev, Rest rest, boolean share) {
+    /**
+     * A touch of the game's screen; {@code share}: the keys show and are not being edited; {@code woke}: the touch
+     * brought them back ({@link AgvnKeysFade}). Its first finger, on a button nobody saw, is neither side's then.
+     */
+    boolean dispatch(MotionEvent ev, Rest rest, boolean share, boolean woke) {
         int action = ev.getActionMasked();
         if (action == MotionEvent.ACTION_DOWN) {
             groups.clear();
@@ -46,7 +49,9 @@ final class AgvnTouchSplit {
         if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
             int side = onKey(ev.getX(index), ev.getY(index)) ? AgvnTouchGroups.KEYS : AgvnTouchGroups.GAME;
             if (groups.count(side) == 0) downTime[side] = ev.getEventTime();
-            groups.down(id, side);
+            boolean unseen = woke && action == MotionEvent.ACTION_DOWN && side == AgvnTouchGroups.KEYS
+                    && !layout.elements.get(hit(ev.getX(index), ev.getY(index))).pad;
+            if (!unseen) groups.down(id, side);
         }
         int[] ids = new int[ev.getPointerCount()];
         for (int i = 0; i < ids.length; i++) ids[i] = ev.getPointerId(i);
@@ -100,10 +105,7 @@ final class AgvnTouchSplit {
 
     /** A finger landing at (x, y) of the window is on a key, with no bar or menu above it there. */
     private boolean onKey(float x, float y) {
-        keys.getLocationInWindow(at);
-        if (AgvnLightGeometry.hit(layout.elements, x - at[0], y - at[1], keys.getWidth(), keys.getHeight()) < 0) {
-            return false;
-        }
+        if (hit(x, y) < 0) return false;
         ViewParent parent = keys.getParent();
         if (!(parent instanceof ViewGroup)) return true;
         ViewGroup views = (ViewGroup) parent;
@@ -111,6 +113,12 @@ final class AgvnTouchSplit {
             if (takes(views.getChildAt(i), x, y)) return false;
         }
         return true;
+    }
+
+    /** The key at (x, y) of the window, or -1. */
+    private int hit(float x, float y) {
+        keys.getLocationInWindow(at);
+        return AgvnLightGeometry.hit(layout.elements, x - at[0], y - at[1], keys.getWidth(), keys.getHeight());
     }
 
     /** Whether {@code v}, shown and at (x, y) of the window, or one of its views would take a touch there. */

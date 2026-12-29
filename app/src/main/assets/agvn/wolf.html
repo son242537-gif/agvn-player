@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- AGVN Player - the page a WOLF RPG Editor game is played on, by wolf-web 0.9.5. Copyright (c) 2026 agvn.io - MIT License.
+     AgvnWolfGame serves it in the game's folder, with the engine's own files under /__agvn/wolf/engine/. The engine asks
+     for parts of the game's files as it needs them; what it saves is handed to the app (AgvnWolfSaves) within a second. -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; object-fit: contain; outline: none; }
+</style>
+<script>window.__agvnPlayer = { shown: false }; // for html-loading.js: a worker draws, which it cannot see</script>
+</head>
+<body>
+<canvas id="game" width="640" height="480" tabindex="0"></canvas>
+<script>
+(function () {
+    'use strict';
+    var AT = '/__agvn/wolf/', ENGINE = new URL(AT + 'engine/', location.href).href, SCOPE = 'agvn';
+    var app = window.AgvnWolfSaves, canvas = document.getElementById('game'), kept = {}, busy = false, told = false;
+
+    function stopped(e) { // AgvnHtmlStop shows its bar for it, with "Chạy bằng Windows"
+        var text = String(e && e.message || e);
+        console.error('WOLF RPG: ' + text);
+        if (!window.__agvnFatal) window.__agvnFatal = text;
+    }
+
+    function answered(r) {
+        if (!r.ok) throw new Error(r.status + ' ' + r.url);
+        return r;
+    }
+
+    function read(path, offset, length) {
+        var name = path.split('/').map(encodeURIComponent).join('/');
+        return fetch(AT + 'read/' + offset + '/' + length + '/' + name).then(answered)
+            .then(function (r) { return r.arrayBuffer(); }).then(function (b) { return new Uint8Array(b); });
+    }
+
+    // what the engine has saved since the last time; it says no before the first save, and keeps what the app could not write
+    function save(session) {
+        if (busy || !session.status().changed) return;
+        busy = true;
+        session.export().then(function (now) {
+            var files = {}, written = true;
+            now.snapshot.files.forEach(function (f) {
+                files[f.path] = f.data;
+                if (kept[f.path] === f.data) return;
+                if (app.write(f.path, f.data)) kept[f.path] = f.data;
+                else written = false;
+            });
+            Object.keys(kept).forEach(function (path) {
+                if (path in files) return;
+                app.remove(path);
+                delete kept[path];
+            });
+            if (written) return session.acknowledge(now.revision);
+            if (!told) console.error('WOLF RPG: a save could not be written to the game\'s folder');
+            told = true;
+        }).catch(function () { /* nothing of the player's yet */ }).then(function () { busy = false; });
+    }
+
+    // the on-screen keys of the mouse come as mouse events (AgvnHtmlKeys); the engine hears a pointer
+    [['mousedown', 'pointerdown'], ['mouseup', 'pointerup']].forEach(function (pair) {
+        canvas.addEventListener(pair[0], function (e) {
+            if (!e.isTrusted) canvas.dispatchEvent(new PointerEvent(pair[1], { bubbles: true, cancelable: true, pointerId: 1,
+                pointerType: 'mouse', isPrimary: true, clientX: e.clientX, clientY: e.clientY, button: e.button, buttons: e.buttons }));
+        });
+    });
+
+    var saves = JSON.parse(app.all());
+    saves.forEach(function (f) { kept[f.path] = f.data; });
+    Promise.all([import(ENGINE + 'wolf.mjs'), fetch(AT + 'files.json').then(answered).then(function (r) { return r.json(); })]).then(function (got) {
+        return got[0].create({
+            canvas: canvas, files: got[1], readFile: read, identity: SCOPE, scalingMode: 'fit',
+            restore: saves.length ? { format: 'wolf-save-files', version: 1, scope: SCOPE, files: saves } : undefined,
+            fontURL: ENGINE + 'font.ttf', soundfontURL: new URL(AT + 'soundfont.sf2', location.href).href, onFailure: stopped
+        });
+    }).then(function (session) {
+        window.__agvnPlayer.shown = true;
+        canvas.focus();
+        setInterval(save, 1000, session);
+        document.addEventListener('visibilitychange', function () { if (document.hidden) save(session); });
+    }).catch(stopped);
+})();
+</script>
+</body>
+</html>

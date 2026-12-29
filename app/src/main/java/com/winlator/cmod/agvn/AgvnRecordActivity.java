@@ -17,15 +17,16 @@ import com.winlator.cmod.R;
 
 /**
  * "Quay video" as the player taps it, from any game ({@link #toggle}): a see-through screen that ends a recording
- * that runs, or shows "Thu tiếng của game" on or off as the player left it (maintainer's word, 15/12/2026) with
- * "Bắt đầu quay", then asks Android for the screen capture (Android's own question, every time) and, with the sound
+ * that runs, or shows how sharp the picture is ({@link AgvnRecordSize}: 720 points until the player picks 1080, on a phone
+ * that can) and "Thu tiếng của game" on or off, as the player left them (maintainer's word, 15/12/2026), with "Bắt đầu
+ * quay", then asks Android for the screen capture (Android's own question, every time) and, with the sound
  * on and once only, for the leave to record sound, which the app uses for the game's own sound, never the
  * microphone. Without that leave, or with the sound off, the video has no sound. Then {@link AgvnRecordService}
  * records.
  */
 public final class AgvnRecordActivity extends Activity {
     private static final int ASK_SOUND = 71, ASK_SCREEN = 72;
-    static final String PREFS = "agvn_record", PREF_SOUND = "sound";
+    static final String PREFS = "agvn_record", PREF_SOUND = "sound", PREF_SHARP = "sharp";
 
     /** From a game's sidebar or menu. */
     public static void toggle(Activity from) {
@@ -51,16 +52,49 @@ public final class AgvnRecordActivity extends Activity {
         sound.setEnabled(canHear);
         sound.setChecked(canHear && wantsSound());
         int pad = Math.round(20 * getResources().getDisplayMetrics().density);
-        android.widget.FrameLayout box = new android.widget.FrameLayout(this);
+        android.widget.LinearLayout box = new android.widget.LinearLayout(this);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
         box.setPadding(pad, pad / 2, pad, 0);
+        android.widget.RadioButton sharp = quality(box);
         box.addView(sound);
+        android.widget.ScrollView all = new android.widget.ScrollView(this); // a phone lying down is low
+        all.addView(box);
         new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(R.string.agvn_record_title)
-                .setView(box)
-                .setPositiveButton(R.string.agvn_record_begin, (d, w) -> begin(canHear && sound.isChecked()))
+                .setView(all)
+                .setPositiveButton(R.string.agvn_record_begin, (d, w) -> {
+                    getSharedPreferences(PREFS, MODE_PRIVATE).edit()
+                            .putBoolean(PREF_SHARP, sharp != null && sharp.isChecked()).apply();
+                    begin(canHear && sound.isChecked());
+                })
                 .setNegativeButton(android.R.string.cancel, (d, w) -> finish())
                 .setOnCancelListener(d -> finish())
                 .show();
+    }
+
+    /** The two pictures to choose from, in {@code box}, and the sharper one's button; null with one only on this phone. */
+    private android.widget.RadioButton quality(android.widget.LinearLayout box) {
+        android.util.DisplayMetrics m = new android.util.DisplayMetrics();
+        getWindowManager().getDefaultDisplay().getRealMetrics(m);
+        int[] plain = AgvnRecordSize.of(m.widthPixels, m.heightPixels, false), sharp = AgvnRecordSize.of(m.widthPixels, m.heightPixels, true);
+        if (java.util.Arrays.equals(plain, sharp) || !AgvnRecorder.takes(sharp)) return null;
+        android.widget.RadioGroup group = new android.widget.RadioGroup(this);
+        android.widget.RadioButton[] buttons = new android.widget.RadioButton[2];
+        int[] texts = {R.string.agvn_nc_record_plain, R.string.agvn_nc_record_sharp};
+        int[][] sizes = {plain, sharp};
+        for (int i = 0; i < 2; i++) {
+            buttons[i] = new android.widget.RadioButton(this);
+            buttons[i].setId(i + 1);
+            buttons[i].setText(getString(texts[i], AgvnRecordSize.minuteMb(sizes[i])));
+            group.addView(buttons[i]);
+        }
+        group.check(wantsSharp() ? 2 : 1);
+        box.addView(group);
+        return buttons[1];
+    }
+
+    private boolean wantsSharp() {
+        return getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean(PREF_SHARP, false);
     }
 
     private boolean wantsSound() {
@@ -103,7 +137,8 @@ public final class AgvnRecordActivity extends Activity {
                     && checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
             Intent start = new Intent(this, AgvnRecordService.class).setAction(AgvnRecordService.START)
                     .putExtra(AgvnRecordService.EXTRA_CODE, result).putExtra(AgvnRecordService.EXTRA_DATA, data)
-                    .putExtra(AgvnRecordService.EXTRA_SOUND, sound).putExtra(AgvnRecordService.EXTRA_MUTED, !wanted);
+                    .putExtra(AgvnRecordService.EXTRA_SOUND, sound).putExtra(AgvnRecordService.EXTRA_MUTED, !wanted)
+                    .putExtra(AgvnRecordService.EXTRA_SHARP, wantsSharp());
             try {
                 ContextCompat.startForegroundService(this, start);
             } catch (RuntimeException e) {

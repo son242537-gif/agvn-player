@@ -92,13 +92,19 @@ final class AgvnSaveLocations {
         List<Location> out = new ArrayList<>();
         switch (engine) {
             case "RENPY": folder(out, gameDir, "game/saves"); break;
-            case "RPGMAKER_MV": folder(out, gameDir, new File(gameDir, "www").isDirectory() ? "www/save" : "save"); break;
+            case "RPGMAKER_MV":
+                File files = AgvnWebPack.filesOf(gameDir), www = new File(files, "www");
+                out.add(AgvnHtmlSaves.place(gameDir, www.isDirectory() ? www : files));
+                break;
             case "WOLFRPG":
             case "SRPG_STUDIO": folder(out, gameDir, "Save"); break;
             case "KIRIKIRI":
             case "SIGLUS": folder(out, gameDir, "savedata"); break;
             case "RPGMAKER": out.add(new Location(gameDir, "game", RPGMAKER_SAVES)); break;
-            case "NSCRIPTER": out.add(new Location(gameDir, "game", NSCRIPTER_SAVES)); break;
+            case "NSCRIPTER":
+                out.add(new Location(gameDir, "game", NSCRIPTER_SAVES));
+                folder(out, gameDir, AgvnOnsGame.SAVES); // of "Chạy nhẹ"
+                break;
             default:
                 File own = AgvnNovelEngine.is(engine) ? AgvnNovelEngine.saves(gameDir) : null;
                 if (own != null) folder(out, gameDir, own.getName());

@@ -54,4 +54,27 @@
     <string name="agvn_nc_scaling_squares">Kotak\nSetiap piksel gambar asli terlihat jelas. Ringan untuk ponsel.</string>
     <string name="agvn_nc_easyrpg_settings">Pengaturan game (bahasa Inggris)</string>
     <string name="agvn_nc_easyrpg_settings_hint">Agar perubahan tersimpan, pilih &lt;Save Settings&gt; sebelum menutup.</string>
+    <string name="agvn_nc_midi_title">Musik MIDI lebih bagus</string>
+    <string name="agvn_nc_midi_part">Kumpulan suara MIDI besar</string>
+    <string name="agvn_nc_midi_next">Selesai. Mulai saat game dibuka lagi, musik MIDI memakai suara yang baru.</string>
+    <string name="agvn_nc_midi_remove">Aplikasi sedang memakai kumpulan suara MIDI besar. Jika dihapus, ruang %1$s kembali kosong, dan mulai saat game dibuka lagi musik memakai suara bawaan.</string>
+    <string name="agvn_nc_midi_remove_yes">Hapus</string>
+    <string name="agvn_nc_quick_save">Simpan cepat</string>
+    <string name="agvn_nc_quick_load">Muat cepat</string>
+    <string name="agvn_nc_quick_saved">Simpan cepat selesai</string>
+    <string name="agvn_nc_quick_load_ask">Kembali ke simpanan cepat pada %1$s? Permainan setelah itu yang belum disimpan akan hilang.</string>
+    <string name="agvn_nc_lines_title">Bingkai baca</string>
+    <string name="agvn_nc_lines_smaller">Huruf lebih kecil</string>
+    <string name="agvn_nc_lines_larger">Huruf lebih besar</string>
+    <string name="agvn_nc_lines_aloud">Bacakan setiap kalimat</string>
+    <string name="agvn_nc_lines_aloud_stop">Berhenti membacakan</string>
+    <string name="agvn_nc_lines_copy">Salin kalimat ini</string>
+    <string name="agvn_nc_lines_copied">Disalin</string>
+    <string name="agvn_nc_lines_all">Lihat kalimat sebelumnya</string>
+    <string name="agvn_nc_lines_less">Tutup daftar</string>
+    <string name="agvn_nc_lines_off">Matikan bingkai baca</string>
+    <string name="agvn_nc_lines_off_note">Untuk membukanya lagi: tombol Kembali → \"Bingkai baca\".</string>
+    <string name="agvn_nc_lines_hint">Ketuk kalimat untuk mendengarnya, tahan untuk menyalinnya.</string>
+    <string name="agvn_nc_saves_apart">Save Mode Ringan dan save versi Windows game ini terpisah dan tidak bisa dipakai bersama. Keduanya tetap utuh saat Anda berpindah.</string>
+    <string name="agvn_nc_krkr2_menu_bar">Bilah menu game</string>
 </resources>

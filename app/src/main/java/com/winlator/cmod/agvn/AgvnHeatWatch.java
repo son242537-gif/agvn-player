@@ -35,6 +35,8 @@ public final class AgvnHeatWatch {
     private static final File CPUFREQ = new File("/sys/devices/system/cpu/cpufreq");
     private static final Set<Object> warnedSessions = Collections.newSetFromMap(new WeakHashMap<>());
 
+    private static volatile boolean hot;
+
     private final XServerDisplayActivity activity;
     private final AgvnHeatRules rules = new AgvnHeatRules();
     private final AgvnHeatFps autoFps;
@@ -81,7 +83,8 @@ public final class AgvnHeatWatch {
             AgvnHeatRules.Reason reason = rules.feed(now, cap, headroom, battery);
             String reading = "CPU mạnh nhất tối đa " + percent(cap) + " tốc độ, headroom " + headroom + ", pin " + battery
                     + " °C, " + (charging ? "đang sạc" : "không sạc");
-            autoFps.sample(now, rules.hot(), rules.cool(), reading);
+            hot = rules.hot();
+            autoFps.sample(now, hot, rules.cool(), reading);
             if (reason == AgvnHeatRules.Reason.NONE) return;
             AgvnSessionLog.event("Cảnh báo nóng (" + reason + "): " + reading);
             if (!AgvnHeatAck.quiet(activity) && firstHeatWarning(activity))
@@ -89,6 +92,11 @@ public final class AgvnHeatWatch {
         } catch (RuntimeException e) {
             Log.w(TAG, "heat watch sample failed", e);
         }
+    }
+
+    /** The running game's phone is hot as of the last sample ({@link AgvnHeatRules#hot}). */
+    static boolean hot() {
+        return hot;
     }
 
     private void showBar(AgvnHeatRules.Reason reason, float cap, boolean charging) {

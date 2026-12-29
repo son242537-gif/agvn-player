@@ -61,7 +61,8 @@ final class AgvnPageSize {
                 .setTitle(activity.getString(R.string.agvn_nc_page_size_title, text(bytes)))
                 .setMessage(activity.getString(R.string.agvn_nc_page_size_message, text(bytes)))
                 .setPositiveButton(R.string.agvn_prelaunch_play_anyway, (d, w) -> next.run())
-                .setNegativeButton(R.string.agvn_cancel, null)
+                .setNegativeButton(R.string.agvn_cancel, (d, w) -> AgvnStartCheckActivity.over(activity))
+                .setOnCancelListener(d -> AgvnStartCheckActivity.over(activity))
                 .show();
     }
 }

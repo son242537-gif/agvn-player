@@ -46,7 +46,7 @@
     <string name="agvn_ui_library_remove">Alisin</string>
     <string name="agvn_ui_library_picked">Napili</string>
     <string name="agvn_ui_library_not_picked">Hindi napili</string>
-    <string name="agvn_ui_library_remove_many_question">Alisin sa library ang %1$d napiling game?\nMananatili sa phone ang mga file ng game at ang mga save. Ang mawawala lang ay ang mga setting na binago mo para sa mga game na ito.</string>
+    <string name="agvn_ui_library_remove_many_question">Alisin sa library ang %1$d napiling game?\nMananatili sa phone ang mga file ng game at ang mga save. Ang mawawala lang ay ang mga setting na binago mo para sa mga game na ito.\nPara burahin din ang mga file ng game: Settings → Storage.</string>
     <string name="agvn_ui_library_removed_many">Naalis sa library ang %1$d game.</string>
     <string name="agvn_ui_library_shortcut_removed">Naalis ang game.</string>
     <string name="agvn_ui_library_pick_environment">Pumili ng environment</string>
@@ -64,7 +64,6 @@
     <string name="agvn_ui_library_cover_remove">Alisin ang custom na cover art</string>
     <string name="agvn_ui_library_cover_upload">Mag-upload ng bagong cover art</string>
     <string name="agvn_ui_library_play_count">Ilang beses nilaro: %1$d</string>
-    <string name="agvn_ui_library_playtime">Oras ng paglalaro: %1$s</string>
     <string name="agvn_ui_library_not_set">Hindi pa naka-set</string>
     <string name="agvn_ui_library_cover_not_found">Walang nakitang tugmang cover art para sa %1$s. I-tap ang larawan para mag-upload ng sariling cover art, o palitan ang pangalan ng game para makilala ito ng SteamGrid.</string>
     <string name="agvn_ui_library_display_style">Pumili ng istilo ng display</string>

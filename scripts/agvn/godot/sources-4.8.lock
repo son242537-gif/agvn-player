@@ -1,0 +1,11 @@
+# AGVN Player - pinned inputs of "build-godot.sh 4.8" (AgvnGodotEngine): see sources.lock for what each line is.
+godot 4.8 https://github.com/godotengine/godot/releases/download/4.8-stable/godot-4.8-stable.tar.xz c2686fa37cee39830d25424722d9d17a2c942e062efab5792cc0faeae43303d4
+# aar <archive> <sha256>: Godot's own Android library of the same version, for its Java classes only
+aar https://repo1.maven.org/maven2/org/godotengine/godot/4.8.0.stable/godot-4.8.0.stable.aar a7e308917ebb6e39ef584d4d36b06cd7b5c8cd8b74bb42e9973eb1c079a9c6d9
+# patches: only these. 0003 and 0004 read games of Godot 4.0 to 4.4, which the app gives to Godot 4.7.2; 4.8 changed the code
+# 0004 is for
+patches 0001 0002 0005
+swappy https://github.com/godotengine/godot-swappy/releases/download/from-source-2025-01-31/godot-swappy.zip 2dd05484de29a3040106658d6f95915778fd71abc3261130eada6090ed1c153d
+spine 4.2 e7dc1435fa4a0083ab431f1b28e083c14a1f5c68 https://github.com/EsotericSoftware/spine-runtimes
+scons 4.11.1 454cef364348053422696e3d2ecb4fa593c96a624f955842eaaea64f95c8d11d
+ndk 29.0.14206865

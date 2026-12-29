@@ -40,7 +40,11 @@ public final class AgvnDoctorDialog {
             AgvnDoctorStore.awaitRelaunch(app);
             AgvnLightDoctor.check(app);
             AgvnOldVersion old = AgvnOldVersion.ready(a); // the version a new one replaced, once that ran well
-            a.runOnUiThread(() -> showIfPending(a));
+            String broken = AgvnSystemFiles.game(app); // no game of the app starts: before what is said of one
+            a.runOnUiThread(() -> {
+                if (broken != null) AgvnSystemFiles.ask(a, broken);
+                else showIfPending(a);
+            });
             if (old != null) a.runOnUiThread(() -> old.ask((MainActivity) a));
         }, "AgvnDoctor").start();
     }
@@ -50,8 +54,7 @@ public final class AgvnDoctorDialog {
      * once. Only while {@code a} is in front: Big Picture over the library asks instead. Call on the UI thread.
      */
     public static void showIfPending(Activity a) {
-        if (a == null || a.isFinishing() || a.isDestroyed()) return;
-        if (a instanceof LifecycleOwner && !((LifecycleOwner) a).getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED)) return;
+        if (!inFront(a)) return;
         AgvnDoctorStore.Entry again = AgvnDoctorStore.take(a, AgvnDoctorStore.RELAUNCH);
         Shortcut restart = again == null || System.currentTimeMillis() - again.time > AgvnDoctorStore.RELAUNCH_MS
                 ? null : AgvnRelaunch.find(a, again.container, again.shortcut);
@@ -68,6 +71,12 @@ public final class AgvnDoctorDialog {
         if (f.params.containsKey(AgvnRepairEnd.UNDONE)) AgvnRepairDialog.plan(a, s, f, null); // the player's report goes on
         else if (f.params.containsKey(AgvnRepairAsk.OPEN)) AgvnRepairDialog.onTrial(a, s); // left unanswered in the game
         else show(a, s, f);
+    }
+
+    /** False for a screen under another one: what is asked there once, nobody sees. */
+    static boolean inFront(Activity a) {
+        return a != null && !a.isFinishing() && !a.isDestroyed()
+                && (!(a instanceof LifecycleOwner) || ((LifecycleOwner) a).getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED));
     }
 
     static void show(Activity a, Shortcut s, AgvnProblemCatalog.Finding f) {

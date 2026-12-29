@@ -69,7 +69,7 @@
     <string name="agvn_startup_last">last time %1$s</string>
     <string name="agvn_import_empty">No games found yet.\n\nCopy the game folder to Internal storage (for example Internal storage/AGVN/Game name), the Download folder or the SD card, then open this again. The app looks in subfolders too.</string>
     <string name="agvn_import_scanning">Looking for games on your phone…</string>
-    <string name="agvn_import_no_permission">AGVN Player isn\'t allowed to read storage yet, so it can\'t see games.\n\nTap "Grant access", turn on "Allow access to manage all files" for AGVN Player, then come back.</string>
+    <string name="agvn_import_no_permission">AGVN Player isn\'t allowed to read storage yet, so it can\'t see games.\n\nTap "Grant access", turn on "Allow access to manage all files" for AGVN Player, then come back. If your phone doesn\'t have it, pick Allow when it asks about storage, or go to Permissions → Storage → Allow.</string>
     <string name="agvn_import_grant">Grant access</string>
     <string name="agvn_internal_storage">Internal storage</string>
     <string name="agvn_import_preview_controls">Key set: %1$s</string>
@@ -342,7 +342,6 @@
     <string name="agvn_update_available">New version: %1$s (%2$s)\nCurrent version: %3$s\n\n%4$sYour games, saves and settings stay as they are. The file is large, so Wi-Fi is best.</string>
     <string name="agvn_update_now">Update</string>
     <string name="agvn_update_later">Later</string>
-    <string name="agvn_update_downloading">Downloading… %1$d%%</string>
     <string name="agvn_update_verifying">Checking the downloaded file…</string>
     <string name="agvn_update_paused">Download paused. Tap Update next time to continue.</string>
     <string name="agvn_update_failed">Could not update: %1$s</string>
@@ -518,7 +517,7 @@
     <string name="agvn_unpack_action">Add from an archive (ZIP, RAR, 7z)</string>
     <string name="agvn_unpack_pick_title">Pick the game\'s archive</string>
     <string name="agvn_unpack_pick_hint">Open the folder that holds the downloaded archive (usually Download), then tap the file. For an archive split into parts, tap any part. The app extracts it to Internal storage/AGVN.</string>
-    <string name="agvn_unpack_pick_empty">This folder has no subfolders or ZIP, RAR, 7z, TAR archives</string>
+    <string name="agvn_unpack_pick_empty">This folder has no subfolders or ZIP, RAR, 7z, TAR, ISO files</string>
     <string name="agvn_unpack_opening">Opening the archive…</string>
     <string name="agvn_unpack_progress_title">Extracting %1$s</string>
     <string name="agvn_unpack_progress">%1$d%% · %2$s / %3$s</string>
@@ -536,8 +535,8 @@
     <string name="agvn_unpack_err_missing_any">A part of the archive is missing. Download all parts into the same folder, then try again.</string>
     <string name="agvn_unpack_err_no_space">Not enough free space: about %1$s more is needed. Delete some apps, photos or videos, then try again.</string>
     <string name="agvn_unpack_err_method">This archive uses a compression method the app cannot read yet. Extract it with ZArchiver into Internal storage/AGVN, then tap \"Add game\" as before.</string>
-    <string name="agvn_unpack_err_not_archive">This file is not a ZIP, RAR, 7z or TAR archive.</string>
-    <string name="agvn_unpack_err_write">Could not write to Internal storage/AGVN (%1$s). Check storage access and free space, then try again.</string>
+    <string name="agvn_unpack_err_not_archive">This file is not a ZIP, RAR, 7z, TAR or ISO file.</string>
+    <string name="agvn_unpack_err_write">Could not write to the AGVN folder (%1$s). Check storage access and free space, then try again.</string>
     <string name="agvn_unpack_err_damaged_file">The archive is damaged at file \"%1$s\", usually because the download was incomplete. The password is not wrong. Download the archive again, then try again.</string>
     <string name="agvn_unpack_err_damaged">The archive is damaged or the download did not finish. Download it again, then try again.</string>
     <string name="agvn_redownload">Delete the old archive and download it again with Cốc Cốc or ADM. While downloading, don\'t switch between tabs or other apps, and keep the screen on so the download isn\'t cut off.</string>

@@ -31,7 +31,7 @@ function Get-PublicSize($path) {
 
 # agvn-update.txt read by the phone's rules (AgvnUpdateInfo.parse): Ok is false where a phone finds no version in it
 function ConvertTo-Version([string]$text) {
-    $v = @{ Code = 0; Name = ""; Apk = ""; Size = [long]0; Sha256 = ""; Share = 100; Bad = @(); Ok = $true }
+    $v = @{ Code = 0; Name = ""; Apk = ""; Size = [long]0; Sha256 = ""; Share = 100; Bad = @(); Patches = @(); Ok = $true }
     foreach ($line in ($text -split "`r?`n")) {
         if ($line.Trim().StartsWith("#") -or $line.Trim() -notmatch '^([^=]+?)\s*=\s*(.*)$') { continue }
         $value = $Matches[2]
@@ -43,6 +43,11 @@ function ConvertTo-Version([string]$text) {
             "sha256" { $v.Sha256 = $value.ToLowerInvariant() }
             "share" { if ($value -match '^\d{1,3}$') { $v.Share = [int]$value } }
             "bad" { $v.Bad = @($value -split '\s*,\s*' | Where-Object { $_ }) }
+            "patch" {
+                if ($value -cmatch '^(\d{1,9}) \d{1,15} (\d{1,15}) ([0-9a-f]{64})$') {
+                    $v.Patches += [pscustomobject]@{ From = [int]$Matches[1]; Size = [long]$Matches[2]; Sha256 = $Matches[3] }
+                }
+            }
         }
     }
     $v.Ok = $v.Ok -and $v.Code -gt 0 -and $v.Name -ne "" -and $v.Size -gt 0 -and $v.Sha256 -match '^[0-9a-f]{64}$' -and

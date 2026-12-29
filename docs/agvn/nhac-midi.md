@@ -68,9 +68,21 @@ Quét cả 128 nhạc cụ General MIDI và bộ trống qua DLL của Proton 9:
   mặc định vì bộ phát đó cắt mọi nốt sau 0,1 giây không có lệnh MIDI: cần nghe thử trên máy. Từ 29/12/2026 "Tự sửa lỗi"
   có nút "Bật bộ phát nhạc MIDI của app" (`midi-on`) khi báo "Không có tiếng…" ở game có tệp `.mid`, trừ RPG Maker XP, VX.
   Tệp MIDI nằm trong gói (KiriKiri `.xp3`, RTP) thì app không thấy, nên không có nút.
-- **GeneralUser GS** (32 MB, hay hơn nhiều) chuyển được bằng cùng bộ chuyển (đã thử: 287 nhạc cụ, đúng nốt). Để thành
+- **GeneralUser GS ở game Windows** (32 MB, hay hơn nhiều; "Chạy nhẹ" đã có mã, xem mục dưới) chuyển được bằng cùng bộ chuyển (đã thử: 287 nhạc cụ, đúng nốt). Để thành
   phần tải khi cần ở đợt 3 (C1). Khi đó nên chọn lớp tiếng to nhất thay vì lớp đầu, và chuyển cả modulator.
 - Wine chưa làm "nhóm loại trừ" (hi-hat mở bị hi-hat đóng cắt).
+
+## GeneralUser GS cho "Chạy nhẹ" (29/12/2026, đang tắt)
+
+Game RPG Maker 2000 tới VX Ace ở "Chạy nhẹ" phát MIDI bằng FluidLite và FluidSynth, đọc thẳng SF2, nên không phải chuyển
+sang DLS (`AgvnMidiSound`).
+
+- Menu của nút Quay lại có dòng "Nhạc MIDI hay hơn". Bấm thì app hỏi tải bộ tiếng 32 MB từ Releases của kho này. Mọi game
+  loại đó dùng nó **từ lần mở sau**. Bấm lần nữa thì bỏ được, máy lấy lại chỗ.
+- Chỉ hiện ở game có nhạc MIDI: RPG Maker 2000, 2003, XP; VX và VX Ace thì phải có tệp `.mid` trong `Audio/BGM` hay
+  `Audio/ME`.
+- Ước chừng tốn thêm 30 MB RAM. Không chữa được game đang im hẳn nhạc.
+- Tệp **chưa đăng** nên dòng đó chưa hiện. Cách đăng: [`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md).
 
 ## Giấy phép
 

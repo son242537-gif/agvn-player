@@ -23,6 +23,7 @@ add_library(winlator SHARED
         winlator/xconnector_epoll.c
         winlator/alsa_client.c
         winlator/vulkan.c
+        agvn/kbase.c # AGVN: which kernel driver a Mali phone has
         winlator/renderer/egl.cpp
         winlator/renderer/renderer_jni.cpp
         winlator/renderer/shader.cpp
@@ -83,6 +84,7 @@ include(agvn/no-network.cmake) # AGVN: libagvnnonetwork.so, for a game the playe
 include(agvn/wine-links.cmake) # AGVN: libagvnwinelinks.so, for an environment that links to Wine's own files
 
 include(agvn/bcn/bcn.cmake) # AGVN: libagvnbcn.so, BCn textures for GPUs that cannot read them
+include(agvn/drivertest/drivertest.cmake) # AGVN: libagvndrivertest.so, test pictures for a graphics driver
 
 # AGVN: libagvnmovie.so, a Vulkan layer for games whose movies Turnip draws as stripes (agvn/movie/layer.h)
 add_library(agvnmovie SHARED agvn/movie/layer.cpp agvn/movie/copies.cpp)

@@ -3,6 +3,7 @@ package com.winlator.cmod.xserver;
 import android.graphics.Bitmap;
 
 import android.hardware.HardwareBuffer;
+import com.winlator.cmod.agvn.AgvnClosedPictures;
 import com.winlator.cmod.core.Callback;
 import com.winlator.cmod.math.Mathf;
 import com.winlator.cmod.renderer.GPUImage;
@@ -31,6 +32,8 @@ public class Drawable extends XResource {
     // AGVN: the buffer this drawable allocated itself, given back by release(); 0 once it is
     private long ownBuffer;
     private static final AtomicInteger ownBuffers = new AtomicInteger();
+    private static final AgvnClosedPictures CLOSED = AgvnClosedPictures.ALL; // AGVN
+    private boolean rendererKeepsOwn;
 
     /** AGVN: Android gave no buffer for a new drawable; the request that asked for it gets BadAlloc. */
     public static final class NoBuffer extends IllegalStateException {
@@ -50,6 +53,7 @@ public class Drawable extends XResource {
         this.visual = visual;
         this.format = format;
         this.backingAHB = allocate(width, height, format);
+        if (this.backingAHB == 0 && CLOSED.giveAllBack()) this.backingAHB = allocate(width, height, format); // AGVN
         if (this.backingAHB == 0) {
             throw new NoBuffer(width, height);
         }
@@ -64,12 +68,39 @@ public class Drawable extends XResource {
      */
     public void release() {
         synchronized (renderLock) {
+            if (rendererKeepsOwn && gpuImage != null && backingAHB != 0) { // a game's frame (DRI3): no one else frees it
+                final long image = backingAHB;
+                backingAHB = 0;
+                CLOSED.add(width, height, () -> releaseBuffer(image));
+            }
             if (ownBuffer == 0) return;
             if (backingAHB == ownBuffer) backingAHB = 0;
             releaseBuffer(ownBuffer);
             ownBuffer = 0;
             ownBuffers.decrementAndGet();
         }
+    }
+
+    /**
+     * AGVN: {@link #release} for the picture of a window that closed or took another size. Its buffer goes back a little
+     * later (AgvnClosedPictures); every renderer holds a reference of its own to what it draws.
+     */
+    public void releaseClosed() {
+        synchronized (renderLock) {
+            if (ownBuffer == 0) return;
+            final long buffer = ownBuffer;
+            if (backingAHB == ownBuffer) backingAHB = 0;
+            ownBuffer = 0;
+            CLOSED.add(width, height, () -> {
+                releaseBuffer(buffer);
+                ownBuffers.decrementAndGet();
+            });
+        }
+    }
+
+    /** AGVN: the renderer keeps its own reference to a game's frame it shows: {@link #release} may give the frame back. */
+    void setRendererKeepsOwn(boolean keeps) {
+        rendererKeepsOwn = keeps;
     }
 
     /** AGVN: the buffers drawables hold now, for the log. */
@@ -109,6 +140,7 @@ public class Drawable extends XResource {
     }
     
     public void setGPUImage(GPUImage texture) {
+        release(); // AGVN: the buffer it was made with is never drawn: a full picture for each frame of the game
         this.gpuImage = texture;
         this.backingAHB = gpuImage.hardwareBufferPtr;
         this.format = gpuImage.format;

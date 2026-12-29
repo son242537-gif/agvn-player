@@ -4,6 +4,12 @@
 (bản đã strip, nén gzip). App chạy nó từ `AgvnGodotActivity` trong tiến trình riêng `:godot` (xem
 `docs/agvn/engine-rieng.md`, đợt 4).
 
+`build-godot.sh 4.8` dựng thêm **Godot 4.8** (ghim trong `sources-4.8.lock`) thành phần tải khi cần
+`app/agvn-downloads/godot-4.8-arm64.zip`: engine, phần Java của Godot 4.8 (`godot.jar`, đổi bằng `d8`) và `LICENSE.txt`. Bản này
+không ghi vào APK, `pins.txt` hay `godot-license.txt`. Chỉ áp bản vá 0001, 0002, 0005: game cũ hơn 4.8 vẫn chạy bằng 4.7.2 nên không
+cần 0003, 0004. **Chưa chạy lần nào** (29/12/2026): đã đọc mã 4.8 và thấy các chỗ vá còn nguyên, đã thử bước đổi `godot.jar` với
+phần Java của 4.7.2; phần Spine chưa thử với 4.8.
+
 ## Vì sao phải dựng lại
 
 Godot có sẵn bản Android chính thức (`org.godotengine:godot` trên Maven Central, giấy phép MIT). Nhưng từ Godot 4.6, bản

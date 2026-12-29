@@ -44,7 +44,7 @@ public class AgvnRepairTest {
             assertTrue(p.id + " ends with Gửi nhật ký", p.fixes.get(p.fixes.size() - 1).equals("send-logs"));
             assertFalse(p.id + ": a move to another Wine cannot be put back", p.fixes.contains("wine-old"));
         }
-        assertEquals(12, reported);
+        assertEquals(13, reported);
         // a game that crashed, never started, or ran well: never one of these, whatever it printed
         AgvnEvidence ev = new AgvnEvidence();
         ev.crashed = ev.endedByGame = true;

@@ -27,6 +27,8 @@ cứng 3). Bài thử `AgvnKrkr2WiringTest` kiểm điều đó.
 - `KR2Activity`: thêm `getStartupPath()` (engine hỏi tệp khởi động của game) và `onEngineExit()` (app biết game tự
   thoát); bỏ `getDeviceId()`, phần xin quyền `READ_PHONE_STATE`, hướng dẫn thẻ SD và phần xin quyền lưu trữ lúc mở
   (AGVN Player đã xin quyền từ trước), và thư mục ghi crash. `getLocaleName()` trả `sLocaleName` khi app đã đặt:
-  menu của engine theo ngôn ngữ người chơi chọn trong AGVN Player (03/12/2026).
+  menu của engine theo ngôn ngữ người chơi chọn trong AGVN Player (03/12/2026). `onEngineMessage()` và
+  `answerMessage()`: app thay hộp báo lỗi làm game dừng; `scrollWheel()`: con lăn cho thanh công cụ (29/12/2026).
+- `Cocos2dxRenderer`: `sFrameDrawn` báo mỗi khung hình đã vẽ, để app đếm FPS (29/12/2026).
 
 Cập nhật từ nguồn: lấy lại tệp gốc ở đúng commit, rồi áp lại các chỗ có ghi chú `AGVN:`.

@@ -60,6 +60,9 @@ public class Cocos2dxRenderer implements GLSurfaceView.Renderer {
         sAnimationInterval = (long) (interval * Cocos2dxRenderer.NANOSECONDSPERSECOND);
     }
 
+    /** AGVN: told each frame on the drawing thread, for the frames a second the app shows. */
+    public static volatile Runnable sFrameDrawn;
+
     public void setScreenWidthAndHeight(final int surfaceWidth, final int surfaceHeight) {
         this.mScreenWidth = surfaceWidth;
         this.mScreenHeight = surfaceHeight;
@@ -83,6 +86,8 @@ public class Cocos2dxRenderer implements GLSurfaceView.Renderer {
 
     @Override
     public void onDrawFrame(final GL10 gl) {
+        final Runnable drawn = sFrameDrawn; // AGVN
+        if (drawn != null) drawn.run();
         /*
          * No need to use algorithm in default(60 FPS) situation,
          * since onDrawFrame() was called by system 60 times per second by default.

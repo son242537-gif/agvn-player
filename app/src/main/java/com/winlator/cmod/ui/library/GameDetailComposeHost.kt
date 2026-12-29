@@ -35,6 +35,7 @@ import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.SdStorage
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Star
@@ -74,9 +75,11 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnCardMove
 import com.winlator.cmod.agvn.AgvnCardText
 import com.winlator.cmod.agvn.AgvnCheckFiles
 import com.winlator.cmod.agvn.AgvnPatchGame
+import com.winlator.cmod.agvn.agvnFocusFirst
 import com.winlator.cmod.container.Shortcut
 import com.winlator.cmod.ui.KeepLandscapeChromeHidden
 import com.winlator.cmod.ui.applyAppFullscreen
@@ -157,7 +160,7 @@ private fun LandscapeDetail(title: String, subtitle: String, artwork: Bitmap?, f
 
         Surface(
             onClick = { activity?.onBackPressedDispatcher?.onBackPressed() },
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 16.dp).size(44.dp),
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 16.dp).size(48.dp),
             shape = RoundedCornerShape(12.dp),
             color = Color.Black.copy(.62f),
             contentColor = Color.White,
@@ -195,7 +198,7 @@ private fun LandscapeDetail(title: String, subtitle: String, artwork: Bitmap?, f
                     Spacer(Modifier.height(20.dp))
                     Button(
                         onClick = callbacks::onPlay,
-                        modifier = Modifier.fillMaxWidth().height(52.dp),
+                        modifier = Modifier.fillMaxWidth().agvnFocusFirst(true).heightIn(min = 52.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black)
                     ) {
@@ -229,7 +232,7 @@ private fun PortraitDetail(title: String, subtitle: String, artwork: Bitmap?, fa
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(
                 onClick = callbacks::onPlay,
-                modifier = Modifier.fillMaxWidth().height(54.dp),
+                modifier = Modifier.fillMaxWidth().agvnFocusFirst(true).heightIn(min = 54.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
             ) { Icon(Icons.Outlined.PlayArrow, null); Spacer(Modifier.size(8.dp)); Text(stringResource(R.string.agvn_ui_library_play), fontWeight = FontWeight.Bold) }
@@ -249,6 +252,9 @@ private fun DetailActions(columns: Int, textColor: Color, callbacks: GameDetailC
     var advanced by rememberSaveable { mutableStateOf(false) }
     val environment by produceState("", advanced) {
         if (advanced) value = withContext(Dispatchers.IO) { libraryEnvironmentLabel(context, callbacks.shortcut()) }
+    }
+    val card by produceState(false, advanced) { // AGVN: a memory card is in the phone
+        if (advanced) value = withContext(Dispatchers.IO) { AgvnCardMove.hasCard() }
     }
     val actions = listOf<Triple<ImageVector, Int, () -> Unit>>(
         Triple(Icons.Outlined.Build, R.string.agvn_ui_library_repair, callbacks::onRepair),
@@ -274,6 +280,7 @@ private fun DetailActions(columns: Int, textColor: Color, callbacks: GameDetailC
             DetailAction(Icons.Outlined.PlayArrow, stringResource(R.string.agvn_ui_library_open_environment), Modifier.fillMaxWidth(), callbacks::onArguments)
             DetailAction(Icons.Outlined.Extension, stringResource(R.string.agvn_nc_nen_patch_action), Modifier.fillMaxWidth(), { AgvnPatchGame.start(context, callbacks.shortcut()) })
             DetailAction(Icons.Outlined.Checklist, stringResource(R.string.agvn_nc_nen_check_action), Modifier.fillMaxWidth(), { AgvnCheckFiles.start(context, callbacks.shortcut()) })
+            if (card) DetailAction(Icons.Outlined.SdStorage, stringResource(R.string.agvn_nc_nen_place_action), Modifier.fillMaxWidth(), { AgvnCardMove.start(context, callbacks.shortcut()) })
         }
         DetailAction(Icons.Outlined.DeleteOutline, stringResource(R.string.agvn_ui_library_remove), Modifier.fillMaxWidth(), callbacks::onRemove, true)
     }

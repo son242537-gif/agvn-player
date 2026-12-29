@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.agvnTickRow
 
 enum class EnvValueKind { CHECKBOX, SELECT, MULTI, TEXT, NUMBER }
 
@@ -222,17 +223,14 @@ private fun MultiEnvironmentChoice(options: List<String>, value: String, onChang
                 LazyColumn(Modifier.heightIn(max = 420.dp)) {
                     items(options) { option ->
                         Row(
-                            Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                            Modifier.fillMaxWidth().agvnTickRow(option in selected) { enabled ->
+                                if (enabled) { if (option !in selected) selected.add(option) }
+                                else selected.remove(option)
+                            }.padding(vertical = 3.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Checkbox(
-                                checked = option in selected,
-                                onCheckedChange = { enabled ->
-                                    if (enabled) { if (option !in selected) selected.add(option) }
-                                    else selected.remove(option)
-                                }
-                            )
-                            Text(option, modifier = Modifier.weight(1f))
+                            Checkbox(checked = option in selected, onCheckedChange = null)
+                            Text(option, modifier = Modifier.weight(1f).padding(start = 12.dp))
                         }
                     }
                 }

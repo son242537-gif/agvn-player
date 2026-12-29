@@ -105,7 +105,7 @@ public class AgvnGoodPartsTest {
         assertEquals(Arrays.asList(AgvnGoodParts.FIX, "send-logs"), AgvnDoctorTest.catalog.byId(AgvnGoodParts.PROBLEM).fixes);
         String doctor = read("agvn/AgvnDoctor");
         assertTrue(doctor.contains("if (f == null) f = AgvnGoodParts.finding(ctx, s, state);"));
-        assertTrue(doctor.contains("&& AgvnGoodParts.finding(ctx, s, AgvnGoodConfig.load(ctx, s)) == null) return;"));
+        assertTrue(doctor.contains("&& AgvnGoodParts.finding(ctx, s, state) == null) {"));
     }
 
     @Test

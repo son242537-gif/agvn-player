@@ -52,6 +52,7 @@ import com.winlator.cmod.agvn.AgvnFexNew
 import com.winlator.cmod.agvn.AgvnGithubFile
 import com.winlator.cmod.agvn.AgvnMoreItem
 import com.winlator.cmod.agvn.AgvnMoreList
+import com.winlator.cmod.agvn.agvnSwitchRow
 import com.winlator.cmod.contents.AdrenotoolsManager
 import com.winlator.cmod.contents.ContentProfile
 import com.winlator.cmod.contents.ContentsManager
@@ -742,12 +743,12 @@ internal fun SettingToggle(
     onChanged: (Boolean) -> Unit
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 9.dp),
+        modifier = Modifier.fillMaxWidth().agvnSwitchRow(checked, enabled, onChanged).padding(horizontal = 14.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         SettingHelpButton(label)
-        Switch(checked = checked, onCheckedChange = onChanged, enabled = enabled)
+        Switch(checked = checked, onCheckedChange = null, enabled = enabled)
     }
 }
 

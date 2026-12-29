@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 /**
  * A game that is a file the player tapped in "Chọn thư mục khác", in a folder "Thêm game" takes for no game: a page
  * without package.json (a Twine story, under whatever name; a game exported for the web), a Godot pack or a KiriKiri
- * archive that came without its .exe. The lightest games there are could not be added at all. Its card starts that very
+ * archive that came without its .exe, a Flash movie once Ruffle is published. The lightest games there are could not be added at all. Its card starts that very
  * file, on "Chạy nhẹ" only: Windows has no program to run. The search itself takes none of them: a page alone may be a
  * manual, and what starts nothing here is said when it is tapped. Pure Java.
  */
@@ -20,7 +20,11 @@ final class AgvnFileGame {
 
     /** True for a card's file ({@code path}, or its name) that "Chạy nhẹ" opens and Windows does not. */
     static boolean is(String path) {
-        return PAGE.matcher(path).matches() || ends(path, ".pck") || ends(path, ".xp3");
+        return PAGE.matcher(path).matches() || ends(path, ".pck") || ends(path, ".xp3") || movie(path);
+    }
+
+    private static boolean movie(String path) {
+        return AgvnRuffle.PART.published() && AgvnFlashGame.isMovie(path);
     }
 
     /** True when the folder browser offers the file {@code name}. */
@@ -36,6 +40,8 @@ final class AgvnFileGame {
     static String of(File dir, File picked) {
         if (!is(picked.getName()) || AgvnElectronGame.gameDirOf(picked) != null) return null;
         GameExeResolver.Engine engine = GameExeResolver.detectEngine(dir);
+        if (movie(picked.getName())) // one of several, or beside another game's exe: the one that was tapped
+            return !AgvnNoMedia.shared(dir) && picked.equals(AgvnHtmlGame.indexFor(dir, engine)) ? null : AgvnProfileSettings.relative(dir, picked);
         boolean story = PAGE.matcher(picked.getName()).matches() && !index(picked.getName());
         boolean whole = AgvnLightGame.canRun(dir, engine) || GameExeResolver.resolveExe(dir, engine) != null && !AgvnNoMedia.shared(dir);
         if (story ? picked.equals(AgvnHtmlGame.indexFor(dir, engine)) : whole) return null;
@@ -45,7 +51,7 @@ final class AgvnFileGame {
 
     /** How the card of {@code file} runs; null when "Chạy nhẹ" cannot open it (a locked archive, a Godot 3 pack). */
     static AgvnRunMode.Light light(File gameDir, File file) {
-        if (PAGE.matcher(file.getName()).matches()) return new AgvnRunMode.Light(AgvnHtmlGame.RUNNER_HTML, file.getAbsolutePath());
+        if (PAGE.matcher(file.getName()).matches() || movie(file.getName())) return new AgvnRunMode.Light(AgvnHtmlGame.RUNNER_HTML, file.getAbsolutePath());
         if (ends(file.getName(), ".pck")) return AgvnGodotLight.fit(AgvnGodotPack.open(file)) == AgvnGodotLight.Fit.OK
                 ? new AgvnRunMode.Light(AgvnHtmlGame.RUNNER_GODOT, null) : null;
         return AgvnKrkr2Game.canRun(gameDir) ? new AgvnRunMode.Light(AgvnHtmlGame.RUNNER_KRKR2, null) : null;
@@ -60,7 +66,7 @@ final class AgvnFileGame {
 
     /** True when {@code file} has a name every such game's has, "index.html" or "data.xp3": the folder names the game. */
     static boolean unnamed(String file) {
-        return is(file) && (index(file) || !PAGE.matcher(file).matches());
+        return is(file) && !movie(file) && (index(file) || !PAGE.matcher(file).matches());
     }
 
     private static boolean index(String path) {

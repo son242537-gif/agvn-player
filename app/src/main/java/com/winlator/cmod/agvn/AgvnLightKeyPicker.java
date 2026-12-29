@@ -57,13 +57,7 @@ final class AgvnLightKeyPicker {
             if (dialog[0] != null) dialog[0].dismiss();
             picked.key(b.name(), AgvnBindingLabels.faceText(a, b), hold.isChecked());
         });
-        DisplayMetrics screen = a.getResources().getDisplayMetrics();
-        // an upright phone is too narrow for a keyboard whose keys a finger can hit: there it slides sideways
-        if (screen.heightPixels > screen.widthPixels) board.setMinimumWidth(Math.round(UPRIGHT_BOARD_DP * screen.density));
-        HorizontalScrollView across = new HorizontalScrollView(a);
-        across.setFillViewport(true);
-        across.addView(board);
-        root.addView(across);
+        root.addView(across(a, board));
         root.addView(hold);
         ScrollView scroll = new ScrollView(a);
         scroll.addView(root);
@@ -76,6 +70,16 @@ final class AgvnLightKeyPicker {
             dialog[0].getWindow().setLayout(Math.round(a.getResources().getDisplayMetrics().widthPixels * 0.96f),
                     ViewGroup.LayoutParams.WRAP_CONTENT);
         }
+    }
+
+    /** An upright phone is too narrow for a keyboard whose keys a finger can hit: there {@code board} slides sideways. */
+    static HorizontalScrollView across(Activity a, LinearLayout board) {
+        DisplayMetrics screen = a.getResources().getDisplayMetrics();
+        if (screen.heightPixels > screen.widthPixels) board.setMinimumWidth(Math.round(UPRIGHT_BOARD_DP * screen.density));
+        HorizontalScrollView across = new HorizontalScrollView(a);
+        across.setFillViewport(true);
+        across.addView(board);
+        return across;
     }
 
     /**
@@ -102,13 +106,13 @@ final class AgvnLightKeyPicker {
     private static void label(Activity a, String current, Consumer<String> saved) {
         EditText input = new EditText(a);
         input.setSingleLine(true);
-        input.setText(current); // before the filter, which would cut a longer text
+        input.setText(AgvnKeyLabels.shown(a, current)); // before the filter, which would cut a longer text
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(MAX_LABEL)});
         input.setSelection(input.getText().length());
         AgvnBindingPicker.show(a, new AlertDialog.Builder(a, THEME)
                 .setTitle(R.string.agvn_edit_rename_title)
                 .setView(input)
-                .setPositiveButton(R.string.agvn_edit_save, (d, w) -> saved.accept(input.getText().toString().trim()))
+                .setPositiveButton(R.string.agvn_edit_save, (d, w) -> saved.accept(AgvnKeyLabels.kept(a, current, input.getText().toString().trim())))
                 .setNegativeButton(R.string.agvn_cancel, null)
                 .create());
     }

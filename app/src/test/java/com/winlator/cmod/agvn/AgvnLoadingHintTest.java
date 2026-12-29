@@ -67,14 +67,15 @@ public class AgvnLoadingHintTest {
         container.put("screenSize", "1280x720");
         container.put("dxwrapper", "dxvk");
         container.put("audioDriver", "");
-        String text = AgvnConfigShare.compose("Wizard School", "UNITY", "", game, container,
+        String text = AgvnConfigShare.compose("Wizard School", "UNITY", "", game, container, null,
                 "AGVN Player: thông tin máy\nGPU: Adreno (TM) 830\n");
-        assertEquals("AGVN Player: cấu hình game\nGame: Wizard School\nEngine: UNITY\nChạy bằng: wine\n\n"
+        assertEquals("AGVN Player: cấu hình game\nGame: Wizard School\nEngine: UNITY\nChạy bằng: wine\n"
+                + "Để dùng: trong thư viện AGVN Player, chạm ⋮ ở đúng game này rồi chọn \"Nhận cấu hình\".\n\n"
                 + "[Cài đặt riêng của game]\nscreenSize=960x544\nenvVars=DXVK_FRAME_RATE=30 WINEDEBUG=-all\n\n"
                 + "[Cài đặt của container, dùng khi game không đặt riêng]\n"
                 + "wineVersion=proton-9.0-arm64ec\ndxwrapper=dxvk\n\n"
                 + "[Máy]\nAGVN Player: thông tin máy\nGPU: Adreno (TM) 830\n", text);
-        String plain = AgvnConfigShare.compose("Game", null, "renpy", new LinkedHashMap<>(), container, null);
+        String plain = AgvnConfigShare.compose("Game", null, "renpy", new LinkedHashMap<>(), container, null, null);
         assertTrue(plain.contains("Chạy bằng: renpy\n"));
         assertTrue(plain.contains("(không có: game dùng cài đặt của container)\n"));
         assertTrue(plain.contains("screenSize=1280x720\n"));

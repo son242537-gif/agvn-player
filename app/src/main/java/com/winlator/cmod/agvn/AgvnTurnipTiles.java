@@ -18,7 +18,8 @@ import java.util.regex.Pattern;
  * <p>"render-sysmem" draws without tiles. On these chips "Tự sửa lỗi" tries it first for such a picture, not after the
  * others, each of which costs the player a start of the game. It is not on by itself: it can cost frames, and no
  * report has been proven to be this fault.
- * <p>This class can go once the Turnip in assets/graphics_driver has that commit: 26.2.0 (70ec0ba213) is older.
+ * <p>This class can go once the Turnip in assets/graphics_driver has that commit: 26.2.0 (70ec0ba213) is older. The one
+ * to download has it ({@link AgvnDriverParts#TURNIP}): a game on that keeps the usual order.
  */
 final class AgvnTurnipTiles {
     private static final Pattern CHIPS = Pattern.compile("Adreno\\D*7(10|20|22)(?!\\d)", Pattern.CASE_INSENSITIVE);
@@ -28,7 +29,7 @@ final class AgvnTurnipTiles {
 
     /** The fixes of {@code f} in the order this phone tries them. */
     static List<String> order(Context ctx, Shortcut s, AgvnProblemCatalog.Finding f) {
-        return !PROBLEM.equals(f.id()) ? f.fixes()
+        return !PROBLEM.equals(f.id()) || AgvnDriverFix.on(ctx, s) != null ? f.fixes()
                 : order(f.fixes(), AgvnDeviceFacts.gpu(ctx), s.getExtra("envVars"), AgvnFixes.inheritedTuDebug(s));
     }
 
