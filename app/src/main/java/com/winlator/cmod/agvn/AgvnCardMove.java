@@ -3,6 +3,7 @@ package com.winlator.cmod.agvn;
 
 import android.content.Context;
 import android.text.format.Formatter;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 
@@ -22,7 +23,15 @@ public final class AgvnCardMove {
     /** Why a game stays where it is. */
     enum Not { NONE, UNKNOWN, SHARED }
 
+    /** A tap is being looked at: a big game takes a while. */
+    private static volatile boolean looking;
+
     private AgvnCardMove() {}
+
+    /** Is there a card to move to or from? Slow: off the main thread. */
+    public static boolean hasCard() {
+        return AgvnMemoryCard.find() != null;
+    }
 
     /** {@code screen}: the library's activity, whose page shows {@code game}. */
     public static void start(Context screen, Shortcut game) {
@@ -32,8 +41,17 @@ public final class AgvnCardMove {
             AgvnImportDialog.show(a);
             return;
         }
+        if (looking) return;
+        looking = true;
+        Toast.makeText(a, R.string.agvn_ui_app_env_calculating_size, Toast.LENGTH_SHORT).show();
         String path = AgvnShortcutReload.of(game).getExtra(AgvnGameImporter.EXTRA_GAME_DIR); // a program's own folder may be a part of the game
-        new Thread(() -> look(a, game.name, path.isEmpty() ? null : new File(path)), "AgvnCardMove").start();
+        new Thread(() -> {
+            try {
+                look(a, game.name, path.isEmpty() ? null : new File(path));
+            } finally {
+                looking = false;
+            }
+        }, "AgvnCardMove").start();
     }
 
     private static void look(MainActivity a, String title, File dir) {

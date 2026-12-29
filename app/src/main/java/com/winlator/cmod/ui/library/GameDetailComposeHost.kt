@@ -78,7 +78,6 @@ import com.winlator.cmod.R
 import com.winlator.cmod.agvn.AgvnCardMove
 import com.winlator.cmod.agvn.AgvnCardText
 import com.winlator.cmod.agvn.AgvnCheckFiles
-import com.winlator.cmod.agvn.AgvnGameImporter
 import com.winlator.cmod.agvn.AgvnPatchGame
 import com.winlator.cmod.container.Shortcut
 import com.winlator.cmod.ui.KeepLandscapeChromeHidden
@@ -254,7 +253,7 @@ private fun DetailActions(columns: Int, textColor: Color, callbacks: GameDetailC
         if (advanced) value = withContext(Dispatchers.IO) { libraryEnvironmentLabel(context, callbacks.shortcut()) }
     }
     val card by produceState(false, advanced) { // AGVN: a memory card is in the phone
-        if (advanced) value = withContext(Dispatchers.IO) { AgvnGameImporter.storageVolumes().size > 1 }
+        if (advanced) value = withContext(Dispatchers.IO) { AgvnCardMove.hasCard() }
     }
     val actions = listOf<Triple<ImageVector, Int, () -> Unit>>(
         Triple(Icons.Outlined.Build, R.string.agvn_ui_library_repair, callbacks::onRepair),
