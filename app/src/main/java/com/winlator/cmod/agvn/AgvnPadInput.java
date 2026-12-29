@@ -195,7 +195,6 @@ public final class AgvnPadInput implements InputManager.InputDeviceListener {
 
     @Override
     public void onInputDeviceAdded(int device) {}
-
     @Override
     public void onInputDeviceChanged(int device) {}
 }

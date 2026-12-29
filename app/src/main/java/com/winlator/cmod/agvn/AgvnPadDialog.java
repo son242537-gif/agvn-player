@@ -12,7 +12,6 @@ import android.view.Window;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
 
@@ -72,7 +71,8 @@ final class AgvnPadDialog extends Dialog {
         pad.setText(pads.isEmpty() ? activity.getString(R.string.agvn_ui_app_ic_no_controllers) : pads.get(0).getName());
         sticks = new AgvnPadView(getContext());
         left.addView(sticks, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(130)));
-        deadRow(left);
+        AgvnPadDead.add(left, text(left, "", 14), input, dead -> sticks.show(now.state, dead));
+        text(left, activity.getString(R.string.agvn_nc_pad_dead_note), 12).setAlpha(0.75f);
         Switch flip = new Switch(getContext());
         flip.setText(R.string.agvn_nc_pad_flip);
         flip.setChecked(input.map().flip);
@@ -103,36 +103,6 @@ final class AgvnPadDialog extends Dialog {
                     wide ? ViewGroup.LayoutParams.MATCH_PARENT : 0, 1));
         }
         setContentView(root);
-    }
-
-    /** "Vùng chết của cần": from {@link AgvnPadMap#DEAD} to {@link AgvnPadMap#MOST_DEAD}, 5 in 100 a step. */
-    private void deadRow(LinearLayout box) {
-        TextView title = text(box, "", 14);
-        SeekBar bar = new SeekBar(getContext());
-        bar.setMax(Math.round((AgvnPadMap.MOST_DEAD - AgvnPadMap.DEAD) * 20));
-        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar s, int step, boolean fromUser) {
-                title.setText(activity.getString(R.string.agvn_nc_pad_dead, 15 + 5 * step));
-                sticks.show(now.state, at(step));
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar s) {}
-
-            @Override
-            public void onStopTrackingTouch(SeekBar s) {
-                input.setDead(at(s.getProgress()));
-            }
-
-            private float at(int step) {
-                return step == 0 ? AgvnPadMap.DEAD : (15 + 5 * step) / 100f;
-            }
-        });
-        bar.setProgress(1); // so that 0 is a change too, and writes the title
-        bar.setProgress(Math.round((input.dead() - AgvnPadMap.DEAD) * 20));
-        box.addView(bar);
-        text(box, activity.getString(R.string.agvn_nc_pad_dead_note), 12).setAlpha(0.75f);
     }
 
     private void line(LinearLayout box, Binding... controls) {
