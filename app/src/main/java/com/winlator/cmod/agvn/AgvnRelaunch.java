@@ -16,12 +16,12 @@ import java.io.IOException;
 import java.nio.file.Files;
 
 /** Starts a library game again after a fix, the way the library starts it (ShortcutsFragment.runFromShortcut). */
-final class AgvnRelaunch {
+public final class AgvnRelaunch {
     private AgvnRelaunch() {}
 
-    static void start(Activity a, Shortcut s) {
+    public static void start(Activity a, Shortcut s) {
         if (XrActivity.isEnabled(a)) {
-            XrActivity.openIntent(a, s.container.id, s.file.getPath());
+            AgvnPageSaveMove.before(a, s, () -> XrActivity.openIntent(a, s.container.id, s.file.getPath())); // else PreLaunchCheck does
             return;
         }
         Intent intent = new Intent(a, XServerDisplayActivity.class);

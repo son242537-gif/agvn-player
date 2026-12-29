@@ -78,6 +78,9 @@
  *     update, a failed promise in MZ) is kept for "Tự sửa lỗi" (5), as the ones it catches in a scene are.
  * 23. A video that WebGL refuses as another site's (WebView's reading of a video the app serves) is read again by
  *     XHR and played from a blob: URL, so a game that draws a video as a texture shows it instead of stopping.
+ * 25. nw.Window.get().on('loaded', f) of the game's own window: f runs once the page has loaded, as on NW.js; a game that
+ *     starts itself there never did. An error in it is told in the console only: until 0.1.148 it was never called.
+ * 26. The files a game writes (1) are real ones when its player has turned that on (html-disk.js, loaded before this).
  */
 (function () {
     'use strict';
@@ -260,7 +263,7 @@
             ctime: when, birthtime: when };
     }
 
-    var fds = {}, nextFd = 3;
+    var fds = {}, nextFd = 3, disk = window.__agvnDisk; // 26
 
     var fs = {
         constants: { F_OK: 0, R_OK: 4, W_OK: 2, X_OK: 1, COPYFILE_EXCL: 1, COPYFILE_FICLONE: 2, COPYFILE_FICLONE_FORCE: 4 },
@@ -306,6 +309,7 @@
             else if (typeof data === 'string' && enc !== 'buffer' && otherThanText(enc)) // text that stands for bytes
                 value = B64 + window.Buffer.from(data, enc).toString('base64');
             else value = String(data);
+            if (disk && disk.write(norm(p), value)) return; // 26
             try {
                 localStorage.setItem(FS_PREFIX + norm(p), value);
             } catch (e) {
@@ -313,6 +317,7 @@
                 full.code = 'ENOSPC';
                 throw full;
             }
+            if (disk) disk.drop(norm(p));
         },
         unlinkSync: function (p) { try { localStorage.removeItem(FS_PREFIX + norm(p)); } catch (e) { /* ignore */ } },
         mkdirSync: function () {},
@@ -370,6 +375,7 @@
         rmSync: function (p) { fs.unlinkSync(p); },
         rmdirSync: function () {}
     };
+    if (disk) disk.over(fs, norm);
     ['readFile', 'writeFile', 'unlink', 'mkdir', 'readdir', 'stat', 'lstat', 'access', 'copyFile', 'rename', 'appendFile',
         'rm', 'rmdir', 'open', 'close', 'fsync', 'write'].forEach(function (name) {
         // 20: the callback once, after the work: called inside the try, one that threw was called again with its own
@@ -400,7 +406,14 @@
         resizeBy: noop, moveTo: noop, moveBy: noop, setPosition: noop, setAlwaysOnTop: noop, setResizable: noop,
         setMinimumSize: noop, setMaximumSize: noop, reload: function () { location.reload(); },
         isFullscreen: true, title: document.title };
-    nwWindow.on = nwWindow.once = function () { return nwWindow; };
+    nwWindow.on = nwWindow.once = function (name, f) {
+        if (name === 'loaded' && typeof f === 'function') window.addEventListener('load', function () { // 25
+            setTimeout(function () { // after the page's own: NW.js tells it then
+                try { f.call(nwWindow); } catch (e) { console.error('[AGVN] nw.Window "loaded": ' + (e && e.stack || e)); }
+            }, 0);
+        });
+        return nwWindow;
+    };
     // 18: code compiled by NW.js's nwjc for its own V8 (a .bin a game runs with nw.Window.get().evalNWBin), which no
     // other engine can run: Lovey-Dovey Lockdown's main.js waited on it (its Spine system, js/plugins/ChimakiSpine.bin)
     // before SceneManager.run, so the game stayed black and the screen named only a module it never used (14/11/2026).

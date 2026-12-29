@@ -322,6 +322,25 @@ người chơi. Trang bị tắt lúc người chơi đang ở app khác thì ch
 thư viện: khuyên đóng app khác trước, vì chạy bằng Windows còn tốn RAM hơn. "Tắt tự thử" của game tắt luôn việc này. Game
 Tyrano không có `html-compat.js` nên nạp lại mà không thu nhỏ ảnh. Test: `AgvnHtmlReloadTest`.
 
+Game Tyrano dạng thư mục (sau bản 0.1.148, `AgvnHtmlChoices`) có thêm hai phần thuần trình duyệt: `html-recover.js` (mất
+hình quá 5 giây thì nạp lại trang) và `html-stop.js` (lỗi làm game dừng thì báo). Không có `require`, `process`, `nw`: phần
+đó từng làm một game Tyrano mất jQuery.
+
+- Áp cho game thêm từ nay về sau, và cho game đã có mà trang vừa báo một lỗi không ai bắt (`Uncaught …`), từ lần mở sau.
+- Canvas bị mất nhỏ hơn nửa màn hình thì không nạp lại: chữ và ảnh của game nằm ngoài canvas, truyện vẫn đi tiếp.
+- **Đường lùi:** menu ☰ → "Trang game" → bỏ chọn, chỉ cho game đó.
+- Test: `AgvnHtmlChoicesTest`, `tools/agvn/tests/browser/tyrano_cases.js`.
+
+Tắt thử plugin của game RPG Maker MV/MZ (sau bản 0.1.148, `AgvnHtmlPlugins`, `html-plugins.js`): "Tự sửa lỗi", kể cả
+"Lỗi khác", có "Tắt thử phần mở rộng (plugin) của game" khi game báo lỗi script, bị treo, thiếu tệp, hoặc người chơi tự
+báo. Menu ☰ → "Chữ và plugin của game" cũng mở được danh sách đó.
+
+- Chọn là bật, bỏ chọn là tắt. Plugin có tên trong lỗi nằm đầu danh sách, và lúc đó thanh báo lỗi trong game có nút "Tắt thử
+  phần lỗi".
+- Chỉ tắt lúc chạy: app đổi `status` trong `$plugins` trước khi engine đọc, `js/plugins.js` của game không bị sửa.
+- **Đường lùi:** mở lại danh sách, chọn lại, hoặc "Bật lại tất cả".
+- Test: `AgvnHtmlPluginsTest`, `tools/agvn/tests/browser/plugin_cases.js`.
+
 Game web dừng vì lỗi thì có ngay một thanh ở mép trên màn hình game (`AgvnHtmlStop`), chậm nhất 2 giây sau khi trang
 giữ lỗi trong `__agvnFatal`:
 
@@ -1413,19 +1432,25 @@ trống là ảnh thật, nên cả nhân vật không hiện (báo cáo 26/12/2
 - **Test:** `tools/agvn/tests/html_pictures_sim.js`, `html_pictures_back_sim.js` (trong `test_toolkit.py`),
   `AgvnHtmlStandInTest`.
 
-Ảnh mã hoá có đủ trên máy nhưng **sai khoá** (gói ghép từ hai bản phát hành, hoặc công cụ dịch mã hoá lại bằng khoá
+Ảnh hay âm thanh mã hoá có đủ trên máy nhưng **sai khoá** (gói ghép từ hai bản phát hành, hoặc công cụ dịch mã hoá lại bằng khoá
 khác): engine giải ra rác rồi game dừng ở "Failed to load", trên PC cũng vậy (hai game, 08/10 và 12/10/2026). Từ
-29/12/2026 app trả ảnh đó cho game với 16 byte đầu theo đúng khoá của game, còn tệp trên máy giữ nguyên
+29/12/2026 app trả tệp đó cho game với 16 byte đầu theo đúng khoá của game, còn tệp trên máy giữ nguyên
 (`AgvnHtmlWrongKey`):
 
-- Khoá chỉ che 16 byte đầu của ảnh, và 16 byte đó ở ảnh PNG nào cũng giống nhau. App biết bên trong là PNG nhờ mã kiểm
-  (CRC) của đoạn ghi cỡ ảnh, nằm ngay sau 16 byte đó. WebP, JPEG, GIF hay dữ liệu khác để tên mã hoá thì trả nguyên.
-- Chỉ sửa khi khoá trong `data/System.json` mở được ít nhất một ảnh của game: một game có thể ghi khoá giả ở đó để
-  chống lấy ảnh, còn khoá thật nằm trong plugin.
+- Khoá chỉ che 16 byte đầu của tệp. App dựng lại 16 byte đó khi phần còn lại nói chắc tệp là gì (`AgvnHtmlTrueHead`):
+  - PNG: mã kiểm (CRC) của đoạn ghi cỡ ảnh. 16 byte đầu của ảnh PNG nào cũng giống nhau.
+  - Ogg: mã kiểm của trang đầu, tính với số hiệu luồng đọc ở trang thứ hai.
+  - WebP: cỡ của đoạn đầu khớp với cỡ tệp, và dấu riêng ở trong đoạn đó.
+  - JPEG kiểu JFIF: các đoạn sau phần đầu nối nhau đúng.
+  - M4A, JPEG chụp từ máy ảnh (Exif), GIF hay dữ liệu khác thì trả nguyên: không đủ chắc.
+- Chỉ sửa khi khoá trong `data/System.json` mở được ít nhất một ảnh của game (với âm thanh: ít nhất một âm thanh): một
+  game có thể ghi khoá giả ở đó để chống lấy ảnh, còn khoá thật nằm trong plugin.
 - `chay-nhe.txt` ghi thư mục ở dòng `standIn=`: `/img/pictures (wrong key, repaired)`; logcat ghi từng ảnh. Người chơi
   không thấy thông báo nào.
 - **Đo (chỉ đọc):** 42.800 ảnh mã hoá của 9 game trên máy tính, không ảnh nào đang đúng khoá bị coi là sai.
-- **Test:** `AgvnHtmlWrongKeyTest`, `tools/agvn/tests/html_browser.js`.
+- Game RPG Maker đóng trong `app.asar` (Electron) cũng được sửa như vậy, và cũng được đưa ảnh trống hay tệp ở dạng kia
+  (thường hoặc mã hoá) cho ảnh thiếu, hỏng (`AgvnHtmlAsarStandIn`). Trước đây game loại này dừng ở "Failed to load".
+- **Test:** `AgvnHtmlAsarStandInTest`, `AgvnHtmlWrongKeyTest`, `AgvnHtmlTrueHeadTest`, `tools/agvn/tests/html_browser.js`.
 
 Game RPG Maker dùng plugin **DKTools** (thường kèm `DKTools_Localization`, chữ nằm trong `locales/`) mà không có
 `data/Stamp.json`: game chạy trên PC nhưng "Chạy nhẹ" dừng ở "Localization file does not exist: locales/vi.json"
@@ -2974,7 +2999,7 @@ WebView của Android, như đã làm với game NW.js (`AgvnNwjsGame`, Love My 
   `engine-rieng.md`, mục "Game NW.js dạng trang chạy nhẹ". Trang mở đầu lớn hơn 16 MB (game để cả hình trong một trang)
   được đưa đủ, có lớp vá, không nạp cả trang vào bộ nhớ; trước đây trang bị cắt ở 16 MB.
 - **Phần Electron mà trang hay gọi (`html-electron.js`, nạp trước `html-compat.js`):** script chính của game không chạy
-  trên điện thoại, nên:
+  trên điện thoại, trừ khi người chơi bật (mục ngay dưới), nên:
   - `require('electron')` và `@electron/remote`: `ipcRenderer` không gửi đi đâu (`invoke()` trả về `undefined`).
     Cửa sổ, `app`, `dialog`, `screen`, `shell` (không mở gì ra ngoài), `webFrame` và `clipboard` trả lời như một cửa
     sổ toàn màn hình. Hàm nào không có thì không làm gì.
@@ -2983,6 +3008,25 @@ WebView của Android, như đã làm với game NW.js (`AgvnNwjsGame`, Love My 
   - `require('./lib/greenworks')` cũng nhận ra, theo phần cuối của đường dẫn.
   - Lần đầu trang cần tiến trình chính, console ghi lại (`[AGVN] Electron: ipcRenderer.invoke("…") không chạy…`).
     Dòng đó có trong "Gửi nhật ký".
+- **Script chính và preload chạy trong trang (sau bản 0.1.148, `AgvnHtmlMainPart`, `html-electron-main.js`), đang tắt
+  sẵn cho mọi game:** nhiều game để dữ liệu và phần lưu trong script chính (`ipcMain.handle`), đưa cho trang qua preload
+  (`contextBridge`). Không có hai phần đó thì game chết ngay lúc mở, hoặc chơi được mà không lưu.
+  - Chỉ game có script chính trả lời trang (`AgvnElectronMain.serves`) mới thấy phần này. Nơi bật:
+    - thanh báo khi game dừng: "Bật và nạp lại" đứng đầu, "Chạy bằng Windows" đứng cuối;
+    - thanh "Game có thể chưa lưu được", hiện một lần cho mỗi game, khi trang gọi script chính bằng một tên thuộc về lưu
+      (so cả từ: `save-game`, `loadSlot`; không phải `game-loaded`). Trang không chờ trả lời, hoặc tự lưu được gì đó trong
+      localStorage, thì chỉ tính tên có chữ "save";
+    - menu ☰ → "Trang game". Bỏ chọn ở đó là đường lùi.
+  - Bật rồi mà game vẫn dừng thì thanh báo nói game cần một phần app chưa chạy được, kèm nút gửi nhật ký.
+  - Script chạy thật, với Electron giả: `ipcMain` và `ipcRenderer` nối thẳng với nhau, một cửa sổ là chính trang đó, menu,
+    khay, giao thức riêng thì gọi được mà không làm gì. Viết bằng `import`/`export` cũng chạy (`html-node-esm.js`).
+  - Thư mục game (có `app.asar` như một thư mục) nằm ở `/__agvn/pc` của trang, chỉ đọc (`AgvnElectronFiles`).
+    `app.getPath('userData')` là `/AppData/Roaming/<tên app>`.
+  - Chưa được: module biên dịch sẵn (`.node`, như better-sqlite3), trang do giao thức riêng dựng ra, và game chuyển sang
+    trang khác thì script chính chạy lại từ đầu.
+  - Test: `AgvnElectronFilesTest`, `AgvnHtmlStopTest`, `tools/agvn/tests/html_electron_sim.js`,
+    `tools/agvn/tests/browser/electron_cases.js`. Thử máy: mở một game loại này ở "Chạy nhẹ", bấm "Bật và nạp lại", lưu,
+    thoát hẳn, mở lại, nạp save.
 - **Mỗi game một chỗ lưu:** host của trang (`AgvnHtmlGame.hostFor`) và thư mục game (`AgvnLightGame.folderOf`) tính từ
   thư mục trên `resources/`, không phải `app` hay `app.asar`, vì game Electron nào cũng có thư mục đó. Từ 29/12/2026
   game thêm mới khi đã có thư mục khác cùng tên (`game`, `win-unpacked`) nhận tên riêng, ghi trong `agvn-id.txt` của thư
@@ -5561,6 +5605,11 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   1. Thiếu Nữ Tu Tiên Truyện bằng Chạy nhẹ: qua "Now Loading", tới màn tiêu đề có video nền.
   2. Một game MV/MZ khác có phim (`movies/*.mp4` hoặc `.webm`): phim phát, tua được nếu game cho tua.
   3. Nhạc nền `.ogg`/`.m4a` dài vẫn phát và lặp như trước.
+- **Đã dựng lại trên PC (29/12/2026, `tools/agvn/thu-phim`):** trang gọi giữa tệp mà cả app lẫn WebView cùng bỏ các byte
+  đầu thì ra đúng `PIPELINE_ERROR_READ` như trên. App báo 206 nhưng đưa luồng từ byte đầu của tệp để WebView tự cắt thì phim
+  phát và nhảy được. Cách đang dùng (200, cả tệp) không nhảy tới chỗ chưa nạp được. WebView 154 tự cắt (đo trên POCO ở một app
+  khác, 26/09/2026); WebView cũ thì chưa đo trong AGVN Player. Chưa game nào được trả từng khúc: chỉ địa chỉ có
+  `?agvn-part=` của trang thử mới có (`AgvnHtmlFilm`). Bước thử máy: `phieu-thu-may.md`, lượt 7.
 
 ## Game chỉ chạy bằng DirectX 12, và engine Magine (bản 0.1.105)
 
@@ -6313,11 +6362,14 @@ với `TypeError: mCrypto.scryptSync is not a function`.
     không đổi (chúng nhấn phím của riêng chúng).
 - **Vì sao là lựa chọn, không tự bật:** app không phân biệt được kéo để xoay camera với kéo thanh trượt hay kéo vật
   phẩm; bật cho mọi game sẽ làm hỏng game đang chạy tốt. Mặc định tắt.
-- **Giới hạn:** game tính góc xoay từ **vị trí** con trỏ (không dùng raw input/DirectInput) vẫn dừng khi con trỏ chạm
-  mép màn hình trong một lần kéo; nhấc lên kéo tiếp thì xoay tiếp. Vuốt cực nhanh (dưới 80 ms) vẫn tính là chạm. Game
+- **Giới hạn:** game tính góc xoay từ **vị trí** con trỏ (không dùng raw input/DirectInput) dừng khi con trỏ chạm
+  mép màn hình trong một lần kéo; nhấc lên kéo tiếp thì xoay tiếp. Sau bản 0.1.148 có thêm công tắc "Kéo tới mép màn hình
+  vẫn xoay tiếp" (`edge=1`, `AgvnDragEdge`, mặc định tắt): tới mép thì nhả nút, đưa con trỏ về giữa, giữ lại rồi xoay nốt
+  phần ngón tay đã kéo. Mỗi bước chờ game vẽ hai khung, vì con trỏ nhảy lúc game còn thấy nút giữ thì góc nhìn giật ngược;
+  mỗi lần về giữa khựng chừng 0,2 giây. Vuốt cực nhanh (dưới 80 ms) vẫn tính là chạm. Game
   quay camera theo chuột mà không cần giữ nút và không giữ chuột: dùng vùng xoay camera, cú chạm ngoài vùng vẫn làm
   con trỏ nhảy.
-- **Test:** `AgvnOrbitDragTest`.
+- **Test:** `AgvnOrbitDragTest`, `AgvnDragEdgeTest`.
 - **Thử máy (chưa thử trên điện thoại):**
   1. Game 3D quay camera bằng giữ chuột trái/phải rồi kéo (ví dụ Sexy Beach Premium Resort): thanh bên → Camera 3D →
      chọn đúng nút. Kéo ngang nhiều lần liên tiếp: camera quay tiếp mỗi lần, đủ một vòng, không giật về.

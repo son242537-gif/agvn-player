@@ -111,6 +111,7 @@ final class AgvnSavePutBack {
             int files = copy.finish(before > 0);
             for (AgvnSaveLocations.Location place : places) // a page game has saves of its own, and is to take these
                 if (copy.has(new File(place.dir, AgvnHtmlStoreFile.NAME))) AgvnHtmlStoreFile.changed(place.dir);
+                else AgvnTyranoSav.into(place, copy);
             return files - twice + values;
         }
     }

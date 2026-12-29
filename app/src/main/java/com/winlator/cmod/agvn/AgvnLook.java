@@ -1,6 +1,10 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+
 import com.winlator.cmod.winhandler.MouseEventFlags;
 import com.winlator.cmod.winhandler.WinHandler;
 import com.winlator.cmod.xserver.Pointer;
@@ -25,6 +29,8 @@ public final class AgvnLook {
     private final AgvnCamera camera = new AgvnCamera(), cursor = new AgvnCamera();
     private volatile AgvnCameraSettings settings = new AgvnCameraSettings();
     private final AgvnOrbitDrag orbit = new AgvnOrbitDrag();
+    /** At the edge of the screen its drag goes on from the middle, when the player asked for that. */
+    private final AgvnDragEdge edge = new AgvnDragEdge(new EdgeGame());
 
     public AgvnLook(XServer xServer) {
         this.xServer = xServer;
@@ -84,6 +90,7 @@ public final class AgvnLook {
 
     /** The last finger lifted, a camera zone was let go or the touch was taken away: a drag's button comes up. */
     public void fingerUp() {
+        edge.stop();
         if (orbit.end()) xServer.injectPointerButtonRelease(orbitButton());
     }
 
@@ -94,6 +101,8 @@ public final class AgvnLook {
             xServer.agvnMouseLook.takePress(); // a drag clicks nothing
             xServer.injectPointerButtonPress(orbitButton());
             AgvnSessionLog.event("Kéo để xoay: giữ " + orbitButton() + " và gửi độ dịch chuyển của ngón tay");
+            Pointer at = xServer.pointer;
+            if (settings.edge) edge.start(at.getClampedX(), at.getClampedY(), xServer.screenInfo.width, xServer.screenInfo.height);
         }
         turn(by[0], by[1], longSide);
         return true;
@@ -142,12 +151,59 @@ public final class AgvnLook {
 
     private void send(int[] d) {
         if (d[0] == 0 && d[1] == 0) return;
+        if (!xServer.agvnMouseLook.locked() && edge.turn(d[0], d[1])) return;
+        sendNow(d);
+    }
+
+    private void sendNow(int[] d) {
         WinHandler winHandler = xServer.getWinHandler();
         // "Di chuột tương đối" with Winlator's own winhandler.exe: it moves the mouse by as much as asked
         if (winHandler != null && !winHandler.agvnRelativeReady() && xServer.isRelativeMouseMovement()) {
             winHandler.mouseEvent(MouseEventFlags.MOVE, d[0], d[1], 0);
         } else {
             xServer.agvnMouseLook.by(d[0], d[1]);
+        }
+    }
+
+    private final class EdgeGame implements AgvnDragEdge.Game {
+        private boolean told;
+
+        @Override
+        public void by(int dx, int dy) {
+            sendNow(new int[] {dx, dy});
+        }
+
+        @Override
+        public void place(int x, int y) {
+            xServer.injectPointerMove(x, y);
+        }
+
+        @Override
+        public void button(boolean down) {
+            if (down) xServer.injectPointerButtonPress(orbitButton());
+            else xServer.injectPointerButtonRelease(orbitButton());
+            if (!told) AgvnSessionLog.event("Kéo để xoay: con trỏ tới mép màn hình, nhả nút, về giữa rồi giữ lại");
+            told = true;
+        }
+
+        @Override
+        public boolean releasing() {
+            return xServer.isReleaseWaiting(orbitButton());
+        }
+
+        @Override
+        public boolean holds() {
+            return xServer.agvnMouseLook.locked();
+        }
+
+        @Override
+        public long[] now() {
+            return new long[] {SystemClock.uptimeMillis(), AgvnInputHold.framesShown(), AgvnInputHold.lastFrameMs()};
+        }
+
+        @Override
+        public void later(Runnable action, long ms) {
+            new Handler(Looper.getMainLooper()).postDelayed(action, ms);
         }
     }
 }

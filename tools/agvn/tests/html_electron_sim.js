@@ -44,6 +44,19 @@ function page(electron) {
   assert.strictEqual(run('require("electron").contextBridge.exposeInMainWorld("api", {x: 1}), api.x'), 1);
   assert.strictEqual(await run('require("electron").remote.getCurrentWebContents().executeJavaScript("1 + 2")'), 3);
 
+  // the app hears of the messages that are about saves, and of no other (AgvnHtmlMainPart shows a bar over the game)
+  let heard = [];
+  ctx.AgvnMainPart = { asked: ch => heard.push(ch) };
+  const hears = (how, names) => { heard = []; names.forEach(n => run(`require("electron").ipcRenderer.${how}(${JSON.stringify(n)})`)); return heard; };
+  const save = ['save-game', 'saveGame', 'fs:writeSave', 'SAVE_FILE', 'autosave', 'savegame', 'get-saves', 'loadSave'];
+  const weak = ['load-game', 'loadData', 'fs:loadSlot', 'write-game', 'storeData', 'loadgame'];
+  const none = ['game-loaded', 'page-loaded', 'reload', 'download', 'restore-window', 'loading-progress', 'preload', 'open-store', 'set-title'];
+  assert.deepStrictEqual(hears('invoke', [...save, ...weak, ...none]), [...save, ...weak]);
+  assert.deepStrictEqual(hears('send', [...save, ...weak, ...none]), save, 'a message nobody waits for');
+  ctx.localStorage.length = 1;
+  assert.deepStrictEqual(hears('invoke', [...save, ...weak, ...none]), save, 'a page that keeps something itself');
+  delete ctx.localStorage.length;
+
   const steam = run('require("./lib/greenworks.js")');
   assert.strictEqual(steam, run('require("greenworks")'), 'by a path too');
   assert.strictEqual(steam.init(), true);
@@ -59,5 +72,22 @@ function page(electron) {
 
   assert.deepStrictEqual(JSON.parse(JSON.stringify(run('require("zlib")'))), {}, 'a module the app has not');
   assert.deepStrictEqual(Array.from(ctx.__agvnMissingModules), ['zlib']);
+
+  // a main script written with import and export (html-node-esm.js), as html-electron-main.js runs it
+  vm.runInContext(fs.readFileSync(path.join(dir, 'html-node-esm.js'), 'utf8'), ctx);
+  const esm = code => {
+    const mods = { a: { x: 1, y: 2 }, 'b.js': Object.defineProperty({ default: 'B', z: 3 }, '__agvnEsm', { value: true }) }, exports = {};
+    const back = new Function('exports', 'require', '__filename', '__dirname', '__agvnUrl', ctx.__agvnEsm(code))(exports, n => mods[n], '/m.mjs', '/', 'file:///m.mjs');
+    return { exports, back };
+  };
+  let m = esm('#!/usr/bin/env node\nimport{x as e,y}from"a";import B,{z}from"b.js";\nimport * as all from \'a\'\nimport A, * as rest from "a";\nimport "a";\n'
+    + 'export const sum = e + y + z, __dirname = "own";\nexport { B as c };\nexport * from "a";\nexport { default as d } from "b.js";\n'
+    + 'export default [all.x, A.y, rest.default.x, import.meta.url];\nexport async function f() { return (await import("b.js")).default; }').exports;
+  assert.deepStrictEqual([m.sum, m.c, m.x, m.d, m.default], [6, 'B', 1, 'B', [1, 2, 1, 'file:///m.mjs']]);
+  assert.strictEqual(await m.f(), 'B');
+  m = esm('import { x } from "a";\nexport const later = await Promise.resolve(x + 1);\n');
+  await m.back;
+  assert.strictEqual(m.exports.later, 2, 'an await of the script itself');
+  assert.ok(ctx.__agvnEsm('const s = require("a");').endsWith('const s = require("a");'), 'any other script as it is');
   console.log('html-electron ok');
 })().catch(e => { console.error(e); process.exit(1); });

@@ -29,12 +29,15 @@ final class AgvnHtmlAsar {
     private final String root;
     /** resources/patch/ beside the archive, or null. */
     private final File patch;
+    /** What an RPG Maker game gets for a file that is missing or that its key does not open. */
+    private final AgvnHtmlAsarStandIn standIns;
 
     private AgvnHtmlAsar(AgvnAsar asar, String root) {
         this.asar = asar;
         this.root = root;
         File dir = new File(asar.file.getParentFile(), "patch");
         patch = dir.isDirectory() ? dir : null;
+        standIns = new AgvnHtmlAsarStandIn(this, asar.file.getPath() + "/" + root);
     }
 
     /** For a page inside an app.asar ({@code index}: "…/resources/app.asar/index.html"); null for any other page. */
@@ -60,6 +63,19 @@ final class AgvnHtmlAsar {
         return f != null ? f.length() : real != null ? asar.length(real) : -1;
     }
 
+    /** The file for URL path {@code urlPath}, as {@link #size} has it. */
+    InputStream open(String urlPath) throws IOException {
+        File f = patched(urlPath);
+        String real = f == null ? find(urlPath) : null;
+        if (f == null && real == null) throw new IOException("not there: " + urlPath);
+        return f != null ? new java.io.FileInputStream(f) : asar.open(real);
+    }
+
+    /** The names in folder {@code dir} ("img/system") of the page's folder in the archive, or null when there is none. */
+    java.util.List<String> names(String dir) {
+        return asar.children(root + dir, new java.util.HashSet<>());
+    }
+
     /** URL path {@code urlPath} ("/res/a%20b.png", still encoded) from resources/patch/, as the page's folder is there. */
     private String inPatch(String urlPath) {
         String path = urlPath == null || urlPath.equals("/") ? "" : urlPath.startsWith("/") ? urlPath.substring(1) : urlPath;
@@ -74,7 +90,7 @@ final class AgvnHtmlAsar {
 
     /** As {@link AgvnHtmlFiles#head}: 200 when resources/patch/ or the archive has the file, else 404. */
     WebResourceResponse head(String urlPath) {
-        return patched(urlPath) != null || find(urlPath) != null ? AgvnHtmlFs.json("") : AgvnHtmlFs.missing();
+        return patched(urlPath) != null || find(urlPath) != null || standIns.has(urlPath) ? AgvnHtmlFs.json("") : AgvnHtmlFs.missing();
     }
 
     /** As {@link AgvnHtmlFs#serve}, from the page's folder in the archive and in resources/patch/. */
@@ -109,12 +125,18 @@ final class AgvnHtmlAsar {
 
     /**
      * As {@link AgvnHtmlFiles#serve}: the file, the
-     * entry page with {@code compatJs}, or 404 told to {@code missing}.
+     * entry page with {@code compatJs}, what stands in for a picture ({@link AgvnHtmlAsarStandIn}), or 404 told to
+     * {@code missing}.
      */
-    WebResourceResponse serve(String urlPath, String entry, String compatJs, Consumer<String> missing) {
+    WebResourceResponse serve(String urlPath, String entry, String compatJs, Consumer<String> standIn, Consumer<String> missing,
+                              boolean tried) {
         if (AgvnHtmlFiles.COMPAT_PATH.equals(urlPath) && compatJs != null) return text("application/javascript", compatJs);
+        WebResourceResponse instead = standIns.serve(urlPath, standIn, missing, tried);
+        if (instead != null) return instead;
         if (patched(urlPath) != null) return AgvnHtmlFiles.serve(patch, entry, inPatch(urlPath), compatJs, null, missing);
         String real = find(urlPath);
+        WebResourceResponse unpacked = unpacked(urlPath, real);
+        if (unpacked != null) return unpacked;
         if (real == null) {
             Log.w("AGVN", "Electron game file missing: " + urlPath);
             if (missing != null) missing.accept(AgvnHtmlFiles.decode(urlPath == null ? "" : urlPath) + " (không có trong app.asar)");
@@ -134,6 +156,20 @@ final class AgvnHtmlAsar {
             return AgvnHtmlResponse.file(mime, AgvnHtmlFiles.isText(mime) ? "UTF-8" : null, in);
         } catch (IOException e) {
             return AgvnHtmlFiles.blocked();
+        }
+    }
+
+    /** As {@link AgvnHtmlGzip#serve}, for the archive's file {@code real} (null for none) of URL path {@code urlPath}. */
+    private WebResourceResponse unpacked(String urlPath, String real) {
+        String packed = real != null ? real : find(urlPath + ".gz");
+        if (packed == null || !AgvnHtmlGzip.packed(packed)) return null;
+        int name = packed.lastIndexOf('/') + 1;
+        if (real != null && !AgvnHtmlGzip.unity(real.substring(name), asar.children(real.substring(0, name), new java.util.HashSet<>())))
+            return null;
+        try {
+            return AgvnHtmlGzip.answer(packed.substring(name), asar.open(packed), real == null);
+        } catch (IOException e) {
+            return null;
         }
     }
 

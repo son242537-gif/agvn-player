@@ -48,9 +48,10 @@ public final class PreLaunchCheck {
             AgvnDriverFix.prepare(activity, shortcut, () -> // a graphics driver "Tự sửa lỗi" chose, once downloaded
                     AgvnEasyRpgRtp.prepare(activity, shortcut, runner, () -> checks(activity, shortcut, runner, start)));
         };
-        AgvnWine10Fix.prepare(activity, shortcut, () -> AgvnWine11Fix.prepare(activity, shortcut,
+        Runnable parts = () -> AgvnWine10Fix.prepare(activity, shortcut, () -> AgvnWine11Fix.prepare(activity, shortcut,
                 () -> AgvnFexNew.prepare(activity, shortcut, () -> AgvnDxvk3.prepare(activity, shortcut,
                         () -> AgvnSarek.prepare(activity, shortcut, checks)))));
+        AgvnPageSaveMove.before(activity, shortcut, parts); // of a page game whose way to run a fix changed
     }
 
     private static void checks(Activity activity, Shortcut shortcut, String runner, Runnable launch) {

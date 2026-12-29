@@ -26,6 +26,8 @@ public final class AgvnCameraSettings {
      * at the finger, as before), 1 left, 2 right, 3 middle.
      */
     public int drag;
+    /** With {@link #drag}: a drag that reaches the edge of the screen goes on turning ({@link AgvnDragEdge}). */
+    public boolean edge;
     /** "Trái đi, phải xoay" ({@link AgvnWalkPad}): on unless the player turned it off; the walking stick's size. */
     public boolean walk = true;
     public float walkSize = 1f;
@@ -45,6 +47,7 @@ public final class AgvnCameraSettings {
                 case "gyro": s.gyro = value.equals("1"); break;
                 case "flip": s.flip = value.equals("1"); break;
                 case "drag": s.drag = (int) clamp(number(value, 0f), 0, 3); break;
+                case "edge": s.edge = value.equals("1"); break;
                 case "walk": s.walk = !value.equals("0"); break;
                 case "walkSize":
                     s.walkSize = clamp(number(value, 1f), AgvnWalkPad.MIN_SIZE, AgvnWalkPad.MAX_SIZE);
@@ -64,6 +67,7 @@ public final class AgvnCameraSettings {
         if (gyroSpeed != 1f) part(sb, "gyroSpeed", decimal(gyroSpeed));
         if (flip) part(sb, "flip", "1");
         if (drag != 0) part(sb, "drag", String.valueOf(drag));
+        if (edge) part(sb, "edge", "1");
         if (!walk) part(sb, "walk", "0");
         if (walkSize != 1f) part(sb, "walkSize", decimal(walkSize));
         return sb.toString();
@@ -80,7 +84,8 @@ public final class AgvnCameraSettings {
         String form = "Camera 3D do người chơi chỉnh: độ nhạy ×%.2f, lên xuống ×%.2f%s, con quay %s%s%s";
         return String.format(Locale.ROOT, form, speed, vertical, flip ? " đảo chiều" : "",
                 gyro ? String.format(Locale.ROOT, "bật ×%.2f", gyroSpeed) : "tắt",
-                drag == 0 ? "" : ", kéo để xoay giữ chuột " + (drag == 1 ? "trái" : drag == 2 ? "phải" : "giữa"),
+                drag == 0 ? "" : ", kéo để xoay giữ chuột " + (drag == 1 ? "trái" : drag == 2 ? "phải" : "giữa")
+                        + (edge ? ", xoay tiếp ở mép" : ""),
                 !walk ? ", tắt trái đi phải xoay"
                         : String.format(Locale.ROOT, ", trái đi phải xoay (cần ×%.2f)", walkSize));
     }

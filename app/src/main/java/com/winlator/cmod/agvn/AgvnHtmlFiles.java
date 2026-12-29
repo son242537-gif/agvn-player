@@ -97,6 +97,8 @@ public final class AgvnHtmlFiles {
         byte[] clear = file == null ? AgvnHtmlStandIn.decryptedFor(root, urlPath) : null; // its encrypted file, made plain
         if (file == null && clear == null) clear = AgvnHtmlStamp.bytesFor(root, urlPath); // a plugin's list of the game's files
         if (clear != null) return new WebResourceResponse(mimeType(urlPath), null, 200, "OK", CORS, new ByteArrayInputStream(clear));
+        WebResourceResponse unpacked = AgvnHtmlGzip.serve(root, urlPath, file);
+        if (unpacked != null) return unpacked;
         if (file == null) {
             String why = AgvnHtmlStandIn.why(root, urlPath, null);
             Log.w("AGVN", "HTML game file missing: " + urlPath + " (" + why + ")");
@@ -107,11 +109,13 @@ public final class AgvnHtmlFiles {
         }
         String mime = mimeType(file.getName());
         boolean page = compatJs != null && (file.getName().equalsIgnoreCase("index.html") || file.getName().equalsIgnoreCase(entry));
-        if (page || AgvnHtmlResponse.checked(mime, file.length())) { // read whole: UTF-8 or not, and the page's script
+        boolean large = page && file.length() > AgvnHtmlAsar.MAX_PAGE; // a story kept in one file, its pictures too
+        if (!large && (page || AgvnHtmlResponse.checked(mime, file.length()))) { // read whole: UTF-8 or not, and the page's script
             byte[] bytes = FileUtils.read(file);
             if (bytes != null) return AgvnHtmlResponse.text(mime, page ? AgvnHtmlViewport.screenWide(root, bytes) : bytes, page);
         }
         try {
+            if (large) return AgvnHtmlResponse.largePage(mime, new java.io.FileInputStream(file));
             return AgvnHtmlResponse.file(mime, isText(mime) ? "UTF-8" : null, AgvnHtmlWrongKey.open(root, urlPath, file, standIn));
         } catch (IOException e) {
             return blocked();
@@ -125,7 +129,7 @@ public final class AgvnHtmlFiles {
      * status goes on with the empty one, as before. A name that is only tried is no file the game lacks, so it is not
      * told, but for a system picture, whose loss the player sees.
      */
-    private static WebResourceResponse shownEmpty(String mime, byte[] png, String item, Consumer<String> standIn, boolean tried) {
+    static WebResourceResponse shownEmpty(String mime, byte[] png, String item, Consumer<String> standIn, boolean tried) {
         if (standIn != null && (!tried || AgvnHtmlStandIn.systemPicture(item))) standIn.accept(item);
         return new WebResourceResponse(mime, null, tried ? 404 : 200, tried ? "Not Found" : "OK", CORS, new ByteArrayInputStream(png));
     }
@@ -251,17 +255,10 @@ public final class AgvnHtmlFiles {
                 current = exact;
                 continue;
             }
-            current = ignoringCase(current, part);
+            current = AgvnHtmlNames.find(current, part);
             if (current == null) return null;
         }
         return current.isFile() ? current : null;
-    }
-
-    private static File ignoringCase(File dir, String name) {
-        File[] children = dir.listFiles();
-        if (children == null) return null;
-        for (File c : children) if (c.getName().equalsIgnoreCase(name)) return c;
-        return null;
     }
 
     /**

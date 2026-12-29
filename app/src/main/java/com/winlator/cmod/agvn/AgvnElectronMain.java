@@ -20,7 +20,21 @@ final class AgvnElectronMain {
      */
     private static final Pattern OWN_SCHEME = Pattern.compile("^(?:[A-Za-z][A-Za-z0-9+.-]*)?://[^/]*");
 
+    /** A main script that answers its page's messages, or gives it a script of its own: the page needs the two to run. */
+    private static final Pattern SERVES = Pattern.compile("\\bipcMain\\b|\\bpreload\\s*:");
+
     private AgvnElectronMain() {}
+
+    /** True when the page of the game with main script {@code script} asks things of it ({@link AgvnHtmlMainPart}). */
+    static boolean serves(String script) {
+        return script != null && SERVES.matcher(script).find();
+    }
+
+    /** True when {@code script} names the message {@code channel}. */
+    static boolean hears(String script, String channel) {
+        for (char quote : new char[]{'"', '\'', '`'}) if (script.contains(quote + channel + quote)) return true;
+        return false;
+    }
 
     /** package.json's "main" (Electron's default, index.js, when it names none), without "./". */
     static String mainOf(String json) {

@@ -29,7 +29,7 @@ import java.util.Set;
 final class AgvnFixes {
     /** Fixes that change no game setting: offered every time. */
     private static final List<String> ALWAYS = Arrays.asList("send-logs", "power-save-settings", "app-settings",
-            AgvnOldEntry.FIX, AgvnProfileUpdate.FIX, AgvnWineRtp.FIX);
+            AgvnOldEntry.FIX, AgvnProfileUpdate.FIX, AgvnWineRtp.FIX, AgvnHtmlPlugins.FIX);
     /** Fixes of Wine's settings: none of them changes a "Chạy nhẹ" game. */
     private static final List<String> WINE_ONLY = Arrays.asList("restore-good", "reset", "dxvk-other", "dxvk-old", "dxvk-arm64ec",
             "driver-other", "wined3d", "godot-renderer", "godot-angle", "godot-undo", "render-gmem", "render-auto",
@@ -93,6 +93,7 @@ final class AgvnFixes {
         if (windows) AgvnDriverFix.offer(a, s, finding, tried, fixes); // a driver to download, or the way back from one
         if (windows) AgvnDxvk3.offer(a, s, finding, tried, fixes); // DXVK 3 for a game on Proton 11, or the way back from it
         if (windows) AgvnWineBuild.offer(a, s, finding, fixes); // a newer build of the Proton 10 or 11 it runs on
+        else AgvnHtmlPlugins.offer(a, s, finding, fixes); // an RPG Maker MV/MZ game without one of its plugins
         Fix twin = windows && !fixes.isEmpty() && !tried.contains(AgvnGameTwin.FIX) && changesSettings(finding.fixes())
                 ? AgvnGameTwin.fix(a, s) : null;
         if (twin != null) fixes.add(AgvnGameTwin.ranWell(a, twin.twin) ? 0 : end(fixes), twin);

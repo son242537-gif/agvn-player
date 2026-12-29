@@ -76,13 +76,16 @@ final class AgvnHtmlFs {
 
     /**
      * The file or folder of game path {@code urlPath} under {@code root} (the root itself for "/"), or null; also with
-     * a first folder named as the root left out ({@link AgvnHtmlFiles#withoutRootName}), and beside the exe of a game
-     * whose pages were unpacked ({@link AgvnWebPackPlace#beside}).
+     * a first folder named as the root left out ({@link AgvnHtmlFiles#withoutRootName}), in the folder the game runs in
+     * when that is above the page's ({@link AgvnNwjsGame#appDir}), as {@link AgvnHtmlFiles#fileFor} finds its files, and
+     * beside the exe of a game whose pages were unpacked ({@link AgvnWebPackPlace#beside}).
      */
     static File find(File root, String urlPath) {
         File found = walk(root, urlPath);
         String inRoot = found == null ? AgvnHtmlFiles.withoutRootName(root, urlPath) : null;
         if (inRoot != null) found = walk(root, inRoot);
+        File app = found == null ? AgvnNwjsGame.appDir(root) : null;
+        if (app != null) found = walk(app, urlPath);
         File loose = found == null ? AgvnWebPackPlace.beside(root) : null;
         return loose != null ? find(loose, urlPath) : found;
     }
@@ -98,11 +101,8 @@ final class AgvnHtmlFs {
                 current = exact;
                 continue;
             }
-            File[] children = current.listFiles();
-            File found = null;
-            if (children != null) for (File c : children) if (c.getName().equalsIgnoreCase(part)) found = c;
-            if (found == null) return null;
-            current = found;
+            current = AgvnHtmlNames.find(current, part);
+            if (current == null) return null;
         }
         return current.exists() ? current : null;
     }

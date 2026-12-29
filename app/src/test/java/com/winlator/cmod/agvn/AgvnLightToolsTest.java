@@ -215,7 +215,27 @@ public class AgvnLightToolsTest {
         assertTrue(AgvnHtmlKeys.mouse(AgvnLightActions.RIGHT_CLICK).contains("m('mousedown',2,2)"));
         assertTrue(AgvnHtmlKeys.mouse(AgvnLightActions.SCROLL_UP).contains("deltaY:-120"));
         assertEquals("", AgvnHtmlKeys.mouse(KeyEvent.KEYCODE_A));
-        String typed = AgvnHtmlKeys.typed("a", "KeyA", 65);
+        String typed = AgvnHtmlKeys.typed('a');
         assertTrue(typed.contains("'keypress'") && typed.contains("n=97;") && typed.contains("n=65;"));
+    }
+
+    @Test
+    public void aTypedMarkComesFromItsKeyOfAPcsKeyboard() {
+        // every mark had keyCode 0: a game that tells keys by their number heard of none
+        String[][] keys = {{".", "Period", "190"}, {"-", "Minus", "189"}, {"/", "Slash", "191"}, {"'", "Quote", "222"},
+                {"\\", "Backslash", "220"}, {"7", "Digit7", "55"}, {"z", "KeyZ", "90"}, {" ", "Space", "32"}};
+        for (String[] k : keys) assertTyped(k[0], k[1], k[2], false);
+        String[][] shifted = {{"!", "Digit1", "49"}, {")", "Digit0", "48"}, {"@", "Digit2", "50"}, {"?", "Slash", "191"},
+                {"_", "Minus", "189"}, {"\"", "Quote", "222"}, {"|", "Backslash", "220"}, {"Z", "KeyZ", "90"}};
+        for (String[] k : shifted) assertTyped(k[0], k[1], k[2], true);
+        assertTyped("\u1ebf", "", "0", false); // no key of its own
+    }
+
+    private static void assertTyped(String ch, String code, String keyCode, boolean shift) {
+        String js = AgvnHtmlKeys.typed(ch.charAt(0));
+        for (String event : new String[]{"keydown", "keypress", "keyup"})
+            assertTrue(js, js.contains("('" + event + "',{key:" + AgvnHtmlKeys.js(ch) + ",code:'" + code + "'" + (shift ? ",shiftKey:true" : "") + ",bubbles"));
+        assertEquals(js, 3, js.split("n=" + keyCode + ";", -1).length + js.split("n=" + (int) ch.charAt(0) + ";", -1).length - 2
+                - (keyCode.equals(String.valueOf((int) ch.charAt(0))) ? 3 : 0));
     }
 }

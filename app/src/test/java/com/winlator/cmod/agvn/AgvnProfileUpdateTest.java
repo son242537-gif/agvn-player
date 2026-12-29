@@ -103,4 +103,33 @@ public class AgvnProfileUpdateTest {
         assertEquals(2, AgvnFixes.end(Arrays.asList(logs, other)));
         assertEquals(0, AgvnFixes.end(Collections.emptyList()));
     }
+
+    /** The profile of a page game now says Windows: its saves stayed on "Chạy nhẹ", and the page they are found by was forgotten. */
+    @Test
+    public void aProfileThatChangesTheWayAGameRunsTakesItsSavesAlong() {
+        Map<String, String> entry = new HashMap<>();
+        entry.put(AgvnHtmlGame.EXTRA_RUNNER, "html");
+        entry.put(AgvnHtmlGame.EXTRA_INDEX, "/game/index.html");
+        Map<String, String> changes = new HashMap<>();
+        changes.put(AgvnHtmlGame.EXTRA_RUNNER, "");
+        changes.put(AgvnHtmlGame.EXTRA_INDEX, "");
+        Properties state = new Properties();
+        AgvnProfileSwitch.remember(state, entry, changes, null);
+        AgvnProfileSwitch.moved(changes, entry);
+        assertEquals("1", changes.get(AgvnPageSaveMove.EXTRA));
+        assertFalse("the page stays known", changes.containsKey(AgvnHtmlGame.EXTRA_INDEX));
+
+        entry.putAll(changes);
+        Map<String, String> back = AgvnProfileSwitch.moved(AgvnProfileSwitch.back(state, entry), entry);
+        assertEquals("html", back.get(AgvnHtmlGame.EXTRA_RUNNER));
+        assertEquals("not played since: they are there", "", back.get(AgvnPageSaveMove.EXTRA));
+        entry.put(AgvnPageSaveMove.EXTRA, ""); // played on Windows since
+        assertEquals("1", AgvnProfileSwitch.moved(AgvnProfileSwitch.back(state, entry), entry).get(AgvnPageSaveMove.EXTRA));
+
+        changes.clear();
+        changes.put("screenSize", "960x544");
+        entry.put(AgvnPageSaveMove.EXTRA, "1");
+        assertEquals("another setting: the question is still to come", "1", AgvnProfileSwitch.moved(changes, entry).get(AgvnPageSaveMove.EXTRA));
+        assertTrue("nor is it lost when the game is added again", Arrays.asList(AgvnGameImporter.KEPT_EXTRAS).contains(AgvnPageSaveMove.EXTRA));
+    }
 }

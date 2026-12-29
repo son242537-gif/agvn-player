@@ -149,13 +149,24 @@ public final class AgvnCameraDialog {
             drag.addView(choice);
         }
         drag.check(1000 + s.drag);
+        Switch edge = new Switch(a); // AgvnDragEdge
+        edge.setText(R.string.agvn_nc_camera_edge);
+        edge.setChecked(s.edge);
+        edge.setEnabled(s.drag != 0);
+        edge.setPadding(0, dp(a, 6), 0, dp(a, 4));
+        edge.setOnCheckedChangeListener((b, on) -> {
+            s.edge = on;
+            save.run();
+        });
         drag.setOnCheckedChangeListener((g, id) -> {
             if (id < 1000 || id - 1000 == s.drag) return;
             look.fingerUp(); // a button the old choice holds comes up
             s.drag = id - 1000;
+            edge.setEnabled(s.drag != 0);
             save.run();
         });
         box.addView(drag);
+        box.addView(edge);
         Button reset = new Button(a);
         reset.setAllCaps(false);
         reset.setText(R.string.agvn_camera_default);
@@ -170,6 +181,7 @@ public final class AgvnCameraDialog {
             s.walkSize = 1f;
             walk.setChecked(true);
             drag.check(1000);
+            edge.setChecked(false);
             save.run();
         });
         box.addView(reset);

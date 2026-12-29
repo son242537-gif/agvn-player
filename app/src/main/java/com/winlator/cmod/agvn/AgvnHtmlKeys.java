@@ -40,6 +40,12 @@ final class AgvnHtmlKeys {
             + "if(c.width*c.height>w*h){w=c.width;h=c.height;}});var s=w/h;"
             + "return w*h<320*240||Math.abs(s-innerWidth/innerHeight)<0.02||s<0.5||s>2.4?0:s;})()";
 
+    /** The marks of a PC's keyboard, those typed with Shift, and each pair's key: its number, and its name but for digits. */
+    private static final String MARKS = "0123456789;=,-./`[\\]'", SHIFTED = ")!@#$%^&*(:+<_>?~{|}\"";
+    private static final int[] MARK_KEYS = {186, 187, 188, 189, 190, 191, 192, 219, 220, 221, 222};
+    private static final String[] MARK_CODES = {"Semicolon", "Equal", "Comma", "Minus", "Period", "Slash", "Backquote",
+            "BracketLeft", "Backslash", "BracketRight", "Quote"};
+
     private AgvnHtmlKeys() {}
 
     /** The next mouse action is at {@code across} and {@code down} of the page as it shows, 0 to 1 ({@link #TRACK}). */
@@ -58,19 +64,32 @@ final class AgvnHtmlKeys {
 
     /** keydown or keyup of {key, code, keyCode} ({@link AgvnLightActions#dom}) on the focused element; it bubbles up. */
     static String press(String[] dom, boolean down) {
-        return event(down ? "keydown" : "keyup", dom[0], dom[1], dom[2]);
+        return event(down ? "keydown" : "keyup", dom[0], dom[1], dom[2], false);
     }
 
-    /** A typed character: keydown, keypress (keyCode = its char code) and keyup. */
-    static String typed(String ch, String code, int keyCode) {
-        int charCode = ch.codePointAt(0);
-        return event("keydown", ch, code, String.valueOf(keyCode)) + event("keypress", ch, code, String.valueOf(charCode))
-                + event("keyup", ch, code, String.valueOf(keyCode));
+    /**
+     * A typed character: keydown, keypress (keyCode = its char code) and keyup, with the key a PC's keyboard has it on. A
+     * game that tells keys by their number read 0 for every mark, as if none was pressed. 0 is left for a letter no such
+     * keyboard has ("ế").
+     */
+    static String typed(char c) {
+        String ch = String.valueOf(c), code = c == ' ' ? "Space" : "";
+        int keyCode = c == ' ' ? 32 : 0, mark = Math.max(MARKS.indexOf(c), SHIFTED.indexOf(c));
+        boolean shift = c >= 'A' && c <= 'Z' || SHIFTED.indexOf(c) >= 0;
+        if (shift && mark < 0 || c >= 'a' && c <= 'z') {
+            keyCode = Character.toUpperCase(c);
+            code = "Key" + (char) keyCode;
+        } else if (mark >= 0) {
+            keyCode = mark < 10 ? '0' + mark : MARK_KEYS[mark - 10];
+            code = mark < 10 ? "Digit" + mark : MARK_CODES[mark - 10];
+        }
+        return event("keydown", ch, code, String.valueOf(keyCode), shift) + event("keypress", ch, code, String.valueOf((int) c), shift)
+                + event("keyup", ch, code, String.valueOf(keyCode), shift);
     }
 
-    private static String event(String type, String key, String code, String keyCode) {
+    private static String event(String type, String key, String code, String keyCode, boolean shift) {
         return "(function(){var e=new KeyboardEvent('" + type + "',{key:" + js(key) + ",code:" + js(code)
-                + ",bubbles:true,cancelable:true}),n=" + Integer.parseInt(keyCode) + ";"
+                + (shift ? ",shiftKey:true" : "") + ",bubbles:true,cancelable:true}),n=" + Integer.parseInt(keyCode) + ";"
                 + "Object.defineProperty(e,'keyCode',{get:function(){return n}});"
                 + "Object.defineProperty(e,'which',{get:function(){return n}});"
                 + "Object.defineProperty(e,'charCode',{get:function(){return e.type==='keypress'?n:0}});"

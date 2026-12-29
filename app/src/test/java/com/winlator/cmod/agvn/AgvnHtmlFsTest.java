@@ -102,6 +102,22 @@ public class AgvnHtmlFsTest {
     }
 
     @Test
+    public void aFolderBesidePackageJsonIsFoundAsItsFilesAre() throws Exception {
+        // RPG Maker MV for a PC: the page is www/index.html, and what the game reads by name lies beside package.json
+        File game = tmp.newFolder("Game"), www = new File(game, "www"), mods = new File(game, "Mods");
+        assertTrue(new File(www, "data").mkdirs() && mods.mkdirs() && new File(game, "Data").mkdirs());
+        assertTrue(new File(mods, "list.txt").createNewFile());
+        assertNull("no package.json: nothing above the page's folder", AgvnHtmlFs.find(www, "/mods"));
+        assertTrue(new File(game, "package.json").createNewFile());
+        assertEquals(new File(mods, "list.txt"), AgvnHtmlFiles.fileFor(www, "/mods/list.txt"));
+        assertEquals(mods, AgvnHtmlFs.find(www, "/mods"));
+        assertEquals(new File(mods, "list.txt"), AgvnHtmlFs.find(www, "/mods/list.txt"));
+        assertEquals("the page's own folder first", new File(www, "data"), AgvnHtmlFs.find(www, "/data"));
+        assertNull(AgvnHtmlFs.find(www, "/none"));
+        assertNull(AgvnHtmlFs.find(www, "/../Mods"));
+    }
+
+    @Test
     public void aWwwPathInAGameWhoseRootIsItsWwwFolder() throws Exception {
         // SRD_PreloaderCore (0.1.93, 14/11/2026): the plugin found the game folder as "/www/" from the page's address
         File www = tmp.newFolder("Game", "www");

@@ -16,7 +16,8 @@ import java.util.regex.Pattern;
 final class AgvnHtmlStorePlace {
     /** Its folder in an exported zip ({@link AgvnSaveLocations.Location#zipPath}): saves that only "Chạy nhẹ" reads. */
     static final String ZIP = "web";
-    private static final Pattern FILE = Pattern.compile(Pattern.quote(AgvnHtmlStoreFile.NAME));
+    /** Also a Tyrano game's saves of a PC, which the page takes once they are put there ({@link AgvnTyranoSav#into}). */
+    private static final Pattern FILE = Pattern.compile(Pattern.quote(AgvnHtmlStoreFile.NAME) + "|(?i:" + AgvnTyranoSav.FILES + ")");
 
     private AgvnHtmlStorePlace() {}
 
@@ -48,6 +49,7 @@ final class AgvnHtmlStorePlace {
         AgvnRunMode.Light light = pageOf(old) != null && pageOf(next) == null ? AgvnRunMode.lightFor(next) : null;
         if (light == null || light.index == null) return;
         add(places, new File(light.index), new File(SettingsFragment.DEFAULT_WINLATOR_PATH), false);
+        AgvnHtmlDisk.add(places, light.index, new File(SettingsFragment.DEFAULT_WINLATOR_PATH), false);
     }
 
     /** Where the game whose first page is {@code index} has its saves in files. */
@@ -56,6 +58,13 @@ final class AgvnHtmlStorePlace {
         if (!rpgMaker(index)) return new AgvnSaveLocations.Location(folder(gameDir, agvnPlayer), ZIP, FILE,
                 light); // on Windows the game reads others, which the app may not know
         return AgvnHtmlSaves.place(gameDir, index.getParentFile());
+    }
+
+    /** Where the files go that the page of {@code index} hands to the player ({@link AgvnHtmlDownloads}). */
+    static File exports(File index) {
+        File gameDir = AgvnLightGame.folderOf(index), at = folder(gameDir, new File(SettingsFragment.DEFAULT_WINLATOR_PATH));
+        boolean beside = at.equals(gameDir) && index.isFile() && rpgMaker(index); // where RPG Maker's saves are
+        return new File(beside ? AgvnWebPackPlace.savesIn(index.getParentFile()) : at, AgvnHtmlDownloads.FOLDER);
     }
 
     /** The game's folder, or the app's for the game while nothing can be written there (a memory card on Android 9 and 10). */

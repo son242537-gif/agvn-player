@@ -27,6 +27,8 @@ final class AgvnHtmlStop {
     static final String WINDOWS = "run-windows", LOGS = "send-logs", FILES = "corrupt-files";
     /** Opens the page that updates the phone's WebView. */
     static final String UPDATE = "update-webview";
+    /** Turns on the main script of an Electron game ({@link AgvnHtmlMainPart}). */
+    static final String PART = "main-part";
     /** How much of a page game's error the bar shows. */
     private static final int BRIEF = 120;
     private static final ExecutorService IO = Executors.newSingleThreadExecutor();
@@ -92,10 +94,12 @@ final class AgvnHtmlStop {
             List<String> fixes = new ArrayList<>();
             if (s != null && f != null) for (AgvnFixes.Fix fix : AgvnFixes.applicable(activity, s, f, AgvnGoodConfig.load(activity, s)))
                 fixes.add(fix.id);
+            if (AgvnHtmlPlugins.suspects(session, AgvnHtmlPlugins.of(activity.index())).isEmpty()) // the error names none of them
+                fixes.remove(AgvnHtmlPlugins.FIX);
             boolean files = f != null && FILES.equals(f.id());
             AgvnOldWebView old = files ? null // else the error, or one its scripts gave before it
                     : AgvnOldWebView.behind(activity, userAgent, stop, session.getProperty(AgvnLightSession.PAGE));
-            List<String> offers = offers(fixes, electron, old != null && old.canUpdate());
+            List<String> offers = offers(fixes, electron, old != null && old.canUpdate(), !files && activity.choices.part(false));
             activity.runOnUiThread(() -> show(stop, files, old, offers, s));
         } catch (RuntimeException e) {
             Log.w("AGVN", "stopped web game: no bar", e);
@@ -103,13 +107,16 @@ final class AgvnHtmlStop {
     }
 
     /**
-     * The bar's buttons, in order: the WebView's {@code update}; Windows when it is among the library's {@code fixes}
+     * The bar's buttons, in order: the WebView's {@code update}; the {@code part} of the game that is off; its
+     * plugins, when the error names one; Windows when it is among the library's {@code fixes}
      * (the game has an exe, and Windows was not tried in vain); and always the logs, before Windows for an Electron
      * game, which often freezes there.
      */
-    static List<String> offers(List<String> fixes, boolean electron, boolean update) {
+    static List<String> offers(List<String> fixes, boolean electron, boolean update, boolean part) {
         List<String> offers = new ArrayList<>();
         if (update) offers.add(UPDATE);
+        if (part) offers.add(PART);
+        if (fixes.contains(AgvnHtmlPlugins.FIX)) offers.add(AgvnHtmlPlugins.FIX);
         if (fixes.contains(WINDOWS) && !electron) offers.add(WINDOWS);
         offers.add(LOGS);
         if (fixes.contains(WINDOWS) && electron) offers.add(WINDOWS);
@@ -122,6 +129,15 @@ final class AgvnHtmlStop {
         List<AgvnWarningBar.Choice> choices = new ArrayList<>();
         for (String offer : offers) choices.add(offer.equals(WINDOWS)
                 ? new AgvnWarningBar.Choice(R.string.agvn_runner_confirm_yes, () -> windows(stop, s))
+                : offer.equals(PART) ? new AgvnWarningBar.Choice(R.string.agvn_nc_main_on, () -> {
+                    answered(stop, files);
+                    activity.choices.partOn();
+                })
+                : offer.equals(AgvnHtmlPlugins.FIX) ? new AgvnWarningBar.Choice(R.string.agvn_nc_plugins_off, () -> {
+                    answered(stop, files);
+                    AgvnHtmlPlugins.open(activity, activity.index(), activity.getIntent().getStringExtra("shortcut_name"),
+                            activity::recreate, () -> show(stop, files, old, offers, s));
+                })
                 : offer.equals(UPDATE) ? new AgvnWarningBar.Choice(R.string.agvn_update_now, () -> {
                     answered(stop, files);
                     old.openUpdate(activity);
@@ -142,7 +158,9 @@ final class AgvnHtmlStop {
 
     private String detail(String stop, boolean files, AgvnOldWebView old, List<String> offers) {
         if (stop.equals(activity.getString(R.string.agvn_ui_agvn1_html_gl_lost_again))) return stop; // says what to do
-        int text = files ? R.string.agvn_nc_stop_files : offers.contains(UPDATE) ? R.string.agvn_nc_stop_webview_update
+        int text = files ? R.string.agvn_nc_stop_files : offers.contains(AgvnHtmlPlugins.FIX) && !offers.contains(UPDATE)
+                ? R.string.agvn_nc_stop_plugin : offers.contains(UPDATE) ? R.string.agvn_nc_stop_webview_update
+                : offers.contains(PART) ? R.string.agvn_nc_main_off : electron && activity.choices.part(true) ? R.string.agvn_nc_main_lacks
                 : !offers.contains(WINDOWS) ? R.string.agvn_nc_stop_logs
                 : offers.get(0).equals(WINDOWS) ? R.string.agvn_nc_stop_windows : R.string.agvn_nc_stop_logs_windows;
         String why = old == null ? "" : activity.getString(R.string.agvn_nc_stop_webview_old, old.name, old.version) + " ";

@@ -175,4 +175,34 @@ public class AgvnHtmlStoreTest extends AgvnHtmlStoreFixture {
         assertEquals("{\"data\":", read(new File(game, names()[0])));
         assertEquals(2, game.list().length);
     }
+
+    /** "Cách chạy" and the like go by the file: one that is behind would take the place of what the page has. */
+    @Test
+    public void onlyAFileWithAllThePageHasIsWhole() throws Exception {
+        AgvnHtmlStore store = open(game);
+        end(store);
+        assertFalse("nothing came: a page that did not start in time, or whose renderer died", store.whole());
+
+        store = open(game);
+        store.begin();
+        store.put("\"slot\"", "\"1\"");
+        end(store);
+        assertFalse("cut off", store.whole());
+
+        store = open(game);
+        store.begin();
+        store.put("\"slot\"", "\"1\"");
+        store.done(true);
+        end(store);
+        assertTrue(store.whole());
+
+        File in = new File(game, "agvn-page-save.json.agvn-part/x");
+        assertTrue(in.mkdirs()); // as good as a full phone
+        store = open(game);
+        store.begin();
+        store.put("\"slot\"", "\"2\"");
+        store.done(true);
+        end(store);
+        assertFalse("not written", store.whole());
+    }
 }

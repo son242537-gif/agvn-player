@@ -88,6 +88,21 @@ public class AgvnHtmlFilesTest {
         assertNull("no letter of it seen yet", AgvnHtmlResponse.named("<meta charset=gbk>".getBytes(StandardCharsets.US_ASCII)));
     }
 
+    /** A game that is one page of a folder, its pictures in it (a Twine story), was read whole however large, as text too. */
+    @Test
+    public void aFolderGamesLargePageIsNotReadIntoMemory() throws Exception {
+        java.io.File page = java.io.File.createTempFile("agvn-story", ".html");
+        try (java.io.RandomAccessFile file = new java.io.RandomAccessFile(page, "rw")) {
+            file.setLength(1L << 30); // more than the memory of these tests; the disk is not written
+            org.junit.Assert.assertNotNull(AgvnHtmlFiles.serve(page.getParentFile(), page.getName(), "/" + page.getName(), "compat();", null, null));
+        } finally { // nothing reads the answer to its end here, so the file is closed with it, by the garbage collector
+            for (int i = 0; i < 100 && !page.delete(); i++) {
+                System.gc();
+                Thread.sleep(50);
+            }
+        }
+    }
+
     @Test
     public void thePageConnectsOnlyWhereTheAppIsAsked() {
         // WebView shows the app http(s) requests (shouldInterceptRequest) and not WebSockets: ws: and wss: are not in the

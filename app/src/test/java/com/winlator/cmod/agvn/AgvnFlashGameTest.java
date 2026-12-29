@@ -86,4 +86,11 @@ public class AgvnFlashGameTest {
         assertEquals("Cách chạy", on, AgvnRunMode.lightFor(null, unknown, exe, new File(exe, "a.exe")) != null);
         assertNull("a game with an exe stays on Windows by itself", AgvnHtmlGame.indexFor(exe, unknown));
     }
+
+    /** With an exe too, "Mang save theo?" told the player to open Windows once, each time anew: Ruffle's saves have no way there. */
+    @Test
+    public void itsSavesStayApart() {
+        assertTrue(AgvnRunMode.savesApart("html", "/game/movie.swf"));
+        assertFalse(AgvnRunMode.savesApart("html", "/game/index.html"));
+    }
 }

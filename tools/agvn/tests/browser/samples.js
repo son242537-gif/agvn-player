@@ -46,6 +46,15 @@ function wav(seconds) {
   return Buffer.concat([head, data]);
 }
 
+/** 16x8 in one colour and a tone of 0.1 s, written by ffmpeg: what this file has no few lines for. */
+const JPEG = Buffer.from('/9j/4AAQSkZJRgABAgAAAQABAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACCgoLygvNzc3Nzc3QTxBQ0NDQUFBQUNDQ0hISFVVVUhISENDSEhQUF'
+  + 'VVXF9cV1dVV19fZGRkeHhzc4yMkaysz//EAEwAAQEAAAAAAAAAAAAAAAAAAAAGAQEBAAAAAAAAAAAAAAAAAAAGBxABAAAAAAAAAAAAAAAAAAAA'
+  + 'ABEBAAAAAAAAAAAAAAAAAAAAAP/AABEIAAgAEAMBIgACEQADEQD/2gAMAwEAAhEDEQA/AIsATX9//9k=', 'base64');
+const WEBP = Buffer.from('UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoQAAgAB0CWJaACdLoAA5gA/uUK+Cepco/+N48CvJdjoAAA', 'base64');
+const OGG = Buffer.from('T2dnUwACAAAAAAAAAABULCATAAAAAKqcQNsBE09wdXNIZWFkAQE4AYC7AAAAAABPZ2dTAAAAAAAAAAAAAFQsIBMBAAAA9bQBWQE8T3B1c1RhZ3'
+  + 'MMAAAATGF2ZjYzLjEuMTAyAQAAABwAAABlbmNvZGVyPUxhdmM2My4xLjEwMiBsaWJvcHVzT2dnUwAE+BMAAAAAAABULCATAgAAADtr1WQGDRkP'
+  + 'DRAQCINtgtAc/epJ/gE/wAinGoLrvzLO+Jy8db42uC+ALztwBrJy/LwIoTN6e2ABYW9teMhjw4AIoTYagWSgNtniuLuZCKFDJNSC4tfCBiFzuIpBXggGRCrCN68FLv85NzjS34A=', 'base64');
+
 const KEY = '00112233445566778899aabbccddeeff', SYSTEM = JSON.stringify({ hasEncryptedImages: true, encryptionKey: KEY });
 /** {plain} as RPG Maker encrypts it with {key}: a head of its own, then the file, its first 16 bytes XOR-ed. */
 function encrypted(plain, key = KEY) {
@@ -120,4 +129,4 @@ const rpg = (plugin, files, body = '') => ({
   'js/rpg_core.js': ENGINE, 'js/plugins/sample.js': plugin,
   'js/main.js': 'window.onload = function () { SceneManager.run(); };', 'data/System.json': SYSTEM, ...files });
 
-module.exports = { KEY, NWJS, crc32, encrypted, page, png, rpg, wav };
+module.exports = { JPEG, KEY, NWJS, OGG, WEBP, crc32, encrypted, page, png, rpg, wav };

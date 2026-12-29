@@ -127,11 +127,7 @@ final class AgvnHtmlTyping {
             key(KeyEvent.KEYCODE_ENTER);
             return;
         }
-        String[] dom = Character.isLetterOrDigit(c) && c < 128 ? AgvnLightActions.dom(Character.isDigit(c)
-                ? KeyEvent.KEYCODE_0 + (c - '0') : KeyEvent.KEYCODE_A + (Character.toLowerCase(c) - 'a')) : null;
-        String code = dom != null ? dom[1] : c == ' ' ? "Space" : "";
-        int keyCode = dom != null ? Integer.parseInt(dom[2]) : c == ' ' ? 32 : 0;
-        web.evaluateJavascript(AgvnHtmlKeys.typed(String.valueOf(c), code, keyCode), null);
+        web.evaluateJavascript(AgvnHtmlKeys.typed(c), null);
     }
 
     private void key(int androidKey) {

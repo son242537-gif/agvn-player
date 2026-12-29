@@ -206,10 +206,48 @@ Anh Sơn quyết định ngày 02/10/2026:
       tới lần mở sau). Ngoài ra save trong trang là bản đúng, file chỉ ghi theo. File do nơi khác chép vào được giữ lại
       thành `agvn-page-save-<ngày giờ>.json` trước khi ghi đè: muốn dùng nó thì đổi lại tên cũ rồi "Nhập save".
     - Chưa có trong file: IndexedDB (localForage, Construct 3, game Unity hay Godot xuất ra web) và cookie. Trang có
-      IndexedDB thì "Xuất save" và "Nhập save" nói ra. Save của bản PC (`.sav` của Tyrano, file game Electron tự ghi)
-      chưa được đổi sang.
+      IndexedDB thì "Xuất save" và "Nhập save" nói ra.
+    - Đổi cách chạy thì save đi theo, sau bản 0.1.148 (`AgvnPageSaveMove`, `AgvnWindowsPageSaves`), dù đổi ở "Cách chạy",
+      ở "Chạy bằng Windows" trong game hay ở "Tự sửa lỗi". Bên kia chưa có save thì app tự mang sang; đã có save khác thì
+      hỏi. File game ghi bằng `fs` trong thư mục game cũng tính là save bản Windows. Game chưa lưu gì ở Chạy nhẹ thì lần mở
+      đầu lấy save bản Windows. "Tự sửa lỗi" đổi cách chạy mà chưa mở game ngay thì lần mở sau mới hỏi, mở từ đâu cũng vậy
+      (`PreLaunchCheck`). Game Flash thì không: save Ruffle và Windows để riêng (`AgvnRunMode.savesApart`).
+      - App chưa lấy đủ save của trang, hoặc máy đầy không ghi được (`AgvnPageSaveSwitch`): hộp hỏi "Thử lại" hay để save lại.
+        Bấm Back ở hộp nào cũng là chưa trả lời: game chưa mở, lần mở sau hỏi lại (dấu `agvnPageMove` trong shortcut).
+      - Save bị thay được giữ trong thư mục game: localStorage và `.sav` ở `agvn-page-save-<ngày giờ>.json`,
+        `agvn-windows-save-<ngày giờ>.json`; file ở thư mục `agvn-light-save-<ngày giờ>/`, `agvn-windows-save-<ngày giờ>/`.
+      - Game làm bằng cùng một công cụ có khi trùng tên trong `package.json` nên chung một chỗ lưu trên Windows. Trong thư
+        viện có game khác trùng tên thì app không lấy, không ghi vào chỗ đó, và nói ra (`AgvnPageNames`). Ghi sang Windows
+        chỉ thêm hoặc đổi khóa của trang, không bao giờ xóa khóa khác. Bản cũ và bản mới của một game (cùng tên, cùng tên
+        exe) không tính là trùng (`AgvnGameVersions.otherGames`).
+      - Đọc và ghi được: localStorage của NW.js (`AppData/Local/<tên>/User Data/Default`, hoặc `--user-data-dir`) và
+        Electron (`AppData/Roaming/<tên>`), dạng LevelDB (`AgvnLevelDb`) hay SQLite của bản cũ (`AgvnOldChromeStore`);
+        `.sav` cạnh file .exe của Tyrano có `configSave=file`; file script chính của game Electron ghi ở
+        `AppData/Roaming/<tên>` (cần bật phần của bản máy tính, `AgvnHtmlMainPart`); file game ghi bằng `fs`.
+      - File `fs` nào có chỗ trên Windows thì `AgvnPagePaths` định: `AppData`, `Documents`... ở thư mục người dùng Windows;
+        game đã bung ra `agvn-web` thì cạnh file .exe. Với trang, thư mục người dùng, thư mục của exe và của trang đều là `/`:
+        đường nào có thể là hai nơi thì xem Windows đang có thư mục đó ở đâu, không rõ thì để yên và nói ra. File có
+        sẵn của game chỉ bị thay khi nằm trong thư mục `sav*` hoặc tên có `sav`; file khác thì để yên và app nói là không mang theo được.
+      - Ghi sang Windows chỉ thêm một file `.log` vào LevelDB, không sửa file nào có sẵn. Game phải từng mở bằng Windows
+        một lần thì mới có chỗ ghi; chưa thì app nói ra. `.sav` thì không cần.
+      - "Nhập save" nhận `.sav` của Tyrano (`<tên>_tyrano_data.sav`, `_sf.sav`...) chép từ máy tính.
+      - Save của JoiPlay: file nằm trong thư mục game (`save/`, `.sav`) đọc được như trên. localStorage của JoiPlay nằm
+        trong vùng riêng của app đó, Android không cho app khác đọc, nên chưa mang sang được.
+      - Test: `AgvnChromeStoreTest`, `AgvnWindowsPageSavesTest`, `AgvnPagePathsTest`. Thử máy: một game NW.js có save ở cả hai cách chạy, trong
+        game bấm "Chạy bằng Windows", rồi làm lại bằng "Tự sửa lỗi": lần nào cũng hỏi, "Mang theo" thì Windows có save của
+        Chạy nhẹ và save cũ nằm trong thư mục game.
     - Thư mục game chép về từ điện thoại có file này: bỏ nó ra trước khi đóng gói cho khách, không thì máy của khách lấy
       save của người thử.
+  - File game HTML tự ghi bằng `fs` của Node (hình một plugin lưu lại, dữ liệu riêng), sau bản 0.1.148 (`AgvnHtmlDisk`,
+    `html-disk.js`): nằm trong bộ nhớ của trang như trước, hoặc thành file thật trong `agvn-files/` của thư mục game khi
+    người chơi bật ở menu ☰ → "Trang game". File thật không bị giới hạn 5 MB và hiện được bằng `<img>`.
+    - Đọc theo thứ tự: `agvn-files/`, bộ nhớ của trang, rồi file của game. File của game không bao giờ bị sửa.
+    - Đang tắt sẵn cho mọi game, vì chưa thử trên máy thật. Thử đúng rồi thì đổi `AgvnHtmlChoices.FILES_ADDED` thành
+      `true`: game thêm từ đó về sau được bật sẵn. Tắt lại thì file đã có vẫn đọc được. Dòng này chỉ hiện sau khi game đã
+      ghi file trong lần chơi đó.
+    - "Xuất save", "Nhập save", "Chơi lại từ đầu" và bản mới của game có cả thư mục này (`web-files/` trong file .zip).
+    - Test: `AgvnHtmlDiskTest`, `tools/agvn/tests/browser/disk_cases.js`. Thử máy: game có plugin lưu hình, bật, lưu một
+      hình, thoát hẳn, mở lại, hình vẫn hiện.
   - Màn "Save của game" (mở từ trang của game, và từ "Cấu hình"; `AgvnGameSaves`, `AgvnSaveScreen`) là chỗ duy nhất cho save
     của một game, dù game chạy cách nào: save đang có, đã có bản sao lưu nào giống nó chưa, công tắc "Tự động sao lưu",
     "Sao lưu ngay", "Nhập save", và mọi bản sao lưu theo ngày giờ. File .zip khác trong thư mục không hiện.
@@ -1399,7 +1437,7 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
   với `on`, `enterFullscreen`, `setAlwaysOnTop`, `reload`..., `nw.App.manifest` đọc `package.json`, `nw.Screen`), cho
   script gọi thẳng `nw` mà không hỏi. Game MV và Tyrano không có `nw` như trước. Save: localStorage của trang, hay file
   ghi qua `fs` (cũng vào localStorage), được chép ra `agvn-page-save.json` (xem "Save, Nhập save và Xuất save" ở phần
-  chung). Save của bản Windows hay JoiPlay (`save/`, `savedata/`) chưa được chuyển sang.
+  chung, cả cách mang save của bản Windows sang). File trong `save/`, `savedata/` của thư mục game thì `fs` đọc thẳng.
 - **`nw.Window.open` (29/12/2026):** trước đây không có, game gọi tới là lỗi "is not a function". Điện thoại chỉ có một
   cửa sổ, nên trang được mở thay chỗ trang đang chạy khi game tự rời cửa sổ của mình trong 10 giây: đóng hoặc ẩn nó
   (`close`, `hide`, `window.close`), hay `package.json` để nó ẩn (`"show": false`) và nó mở trang kia ngay lúc đầu, như
@@ -1417,6 +1455,38 @@ chỉ 1/4 lần có swapchain. Cùng game đó, JoiPlay mở như một trang we
     cuối) mở như một trang thì tự chuyển sang `/x/`, giữ phần `?…` và `#…`. Android không cho app trả lời bằng chuyển
     hướng (mã 3xx), nên câu trả lời là một trang nhỏ tự chuyển. `fs` hỏi một thư mục thì vẫn như trước: đó không phải
     tệp.
+- **Tệp và phim của trang (sau bản 0.1.148), cho mọi game web:** trước đây bấm vào không có gì xảy ra.
+  - Chọn tệp (`AgvnHtmlPicks`): ô `<input type="file">` mở trình chọn tệp của máy. Trang chỉ nhận tệp người chơi chọn.
+  - Tải tệp về (`AgvnHtmlDownloads`, `html-files.js`): game xuất save bằng `<a download>` (`blob:`, `data:`) thì tệp nằm
+    ở `save/export` trong thư mục game, không bao giờ ghi đè, và app báo tên cùng chỗ lưu. Không lấy gì từ mạng.
+  - Phóng to phim (`AgvnHtmlVideo`): phim phủ kín màn hình, nằm dưới các phím ảo, bấm Back để đóng. Game xin phóng to cả
+    trang thì vẫn bị từ chối như trước, vì trang đã đầy màn hình sẵn. Game RPG Maker không có phần này.
+  - Test: `AgvnHtmlDownloadsTest`, `tools/agvn/tests/browser/files_cases.js`.
+- **Trang dàn cho cửa sổ máy tính (sau bản 0.1.148, `AgvnHtmlPcWindow`, `html-window.js`):** game NW.js hay Electron có
+  ghi cỡ cửa sổ (`"window"` trong `package.json`, hoặc `new BrowserWindow({width: 1280, height: 720})`) mà trang không
+  ghi bề rộng thì bị dàn theo màn điện thoại, chữ đè nhau hoặc tràn. Menu ☰ → "Trang game" có mục dàn trang ở đúng cỡ
+  cửa sổ đó rồi thu vừa màn. Trang có `width` hay `initial-scale` trong thẻ viewport thì không có mục này.
+  - Mục này đang tắt sẵn cho mọi game, vì chưa thử trên máy thật. Thử đúng rồi thì đổi `AgvnHtmlChoices.WINDOW_ADDED`
+    thành `true`: game thêm từ đó về sau được bật sẵn, game đã có giữ như cũ.
+  - Test: `AgvnHtmlPcWindowTest`, `tools/agvn/tests/browser/window_cases.js`.
+- **Chữ trong khung thoại của game RPG Maker MV/MZ (sau bản 0.1.148, `AgvnHtmlWriting`, `html-writing.js`):** menu ☰ →
+  "Chữ và plugin của game" có ba mục cho bản Việt hoá tràn khung, đều tắt sẵn, chỉ áp cho game đó: tự xuống dòng (câu dài
+  hơn khung thì sang dòng sau, hết khung thì sang trang; nửa câu còn lại nối với dòng sau khi dòng đó bắt đầu bằng chữ
+  thường), chữ to hơn 4 px (kèm tự xuống dòng), phông của máy (thay phông game khi thiếu dấu).
+  - Chỉ trong khung thoại: mô tả vật phẩm, lựa chọn, bảng của plugin giữ như cũ.
+  - Game có plugin tự xuống dòng (`WordWrap`, `VisuMZ_1_MessageCore`, `YEP_MessageCore`…) thì chỉ còn mục phông.
+  - Test: `tools/agvn/tests/browser/writing_cases.js`, `AgvnHtmlPluginsTest`.
+- **Nhạc nền vào sớm hơn, game RPG Maker MZ (sau bản 0.1.148, `AgvnHtmlMusic`, `html-music.js`):** mục thứ tư của menu đó,
+  tắt sẵn; cách làm và số đo ở `hoc-tu-app-khac.md` mục F5.
+- **Game Unity, Godot xuất ra web (sau bản 0.1.148):** các game này trông vào máy chủ web, ở đây là app.
+  - Tệp nén `.gz` (`AgvnHtmlGzip`): WebView không tự giải nén thứ app trả về, nên app giải nén trước. Chỉ áp cho thư mục
+    có `*.loader.js` (Unity 2020 trở lên) và cho tệp chỉ có ở dạng `.gz` (trang xin `a.json`, game có `a.json.gz`). Tệp
+    `.gz` khác và `.unityweb` của Unity cũ được trả nguyên, vì game tự giải nén. Tệp `.br` (Brotli) chưa mở được: app
+    chưa có bộ giải nén.
+  - Bộ nhớ chung cho nhiều luồng (`AgvnHtmlThreads`): trang Godot xuất kèm luồng, hoặc trang có `coi-serviceworker`, được
+    trả thêm `Document-Isolation-Policy`. Chrome vậy là đủ; WebView còn cần app gọi `setCrossOriginIsolatedAllowlist`
+    của androidx.webkit 1.18, thư viện này chưa có trong app, nên các game đó chưa chạy được. Game khác không đổi.
+  - Test: `AgvnHtmlExportTest`, `tools/agvn/tests/browser/export_cases.js`.
 - **Test:** `AgvnNwjsGameTest`, `AgvnHtmlPagesTest`, `tools/agvn/tests/html_nwjs_sim.js`, `html_pages_sim.js`.
 - **Thử máy:**
   1. Love My Back đã có trong thư viện (bản 0.1.41 trở về trước): mở game, game chạy trong "Chạy nhẹ" (thanh ⌨ ✎ 👁 ☰,

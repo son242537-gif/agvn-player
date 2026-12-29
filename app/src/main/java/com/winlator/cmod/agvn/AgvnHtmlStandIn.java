@@ -108,10 +108,7 @@ final class AgvnHtmlStandIn {
             if (key == null) continue;
             try {
                 byte[] all = Files.readAllBytes(packed.toPath());
-                byte[] out = java.util.Arrays.copyOfRange(all, HEADER.length, all.length);
-                for (int i = 0; i < key.length && i < out.length; i++) out[i] ^= key[i];
-                if (AgvnHtmlWrongKey.isPng(out, 0)) System.arraycopy(AgvnArt.PNG_HEAD, 0, out, 0, key.length); // whatever its key
-                return out;
+                return decrypt(all, key);
             } catch (IOException e) {
                 return null;
             }
@@ -134,10 +131,9 @@ final class AgvnHtmlStandIn {
             if (part.equals("..")) return "not-found (outside the game folder)";
             String where = at.isEmpty() ? "the game folder" : at;
             if (!dir.isDirectory()) return "not-found (" + where + " is a file)";
-            File[] children = dir.listFiles();
-            if (children == null) return "no-access to " + where;
-            File next = null;
-            for (File c : children) if (c.getName().equalsIgnoreCase(part) && (next == null || c.getName().equals(part))) next = c;
+            AgvnHtmlNames in = AgvnHtmlNames.of(dir, System.currentTimeMillis());
+            if (in == null) return "no-access to " + where;
+            File next = in.file(dir, part);
             if (next == null) return "not-found in " + where;
             dir = next;
             at = at.isEmpty() ? next.getName() : at + "/" + next.getName();
@@ -162,10 +158,23 @@ final class AgvnHtmlStandIn {
         if (at.equals(keyRoot)) return keyBytes;
         File system = AgvnHtmlFiles.resolve(root, "/data/System.json");
         String json = system != null ? FileUtils.readString(system) : null;
-        Matcher m = json != null ? KEY.matcher(json) : null;
         keyRoot = at;
-        keyBytes = m != null && m.find() ? hex(m.group(1)) : null;
+        keyBytes = json != null ? keyIn(json) : null;
         return keyBytes;
+    }
+
+    /** The key that {@code json}, a System.json, names; null for none. */
+    static byte[] keyIn(String json) {
+        Matcher m = KEY.matcher(json);
+        return m.find() ? hex(m.group(1)) : null;
+    }
+
+    /** {@code urlPath} with the other ending of its pairs ({@link #PLAIN}): of an encrypted name (0) or of a plain one (1). */
+    static java.util.List<String> swapped(String urlPath, int from) {
+        java.util.List<String> names = new java.util.ArrayList<>();
+        for (String[] pair : PLAIN) if (urlPath.toLowerCase(Locale.ROOT).endsWith(pair[from]))
+            names.add(urlPath.substring(0, urlPath.length() - pair[from].length()) + pair[1 - from]);
+        return names;
     }
 
     /** {@code png} as RPG Maker MV/MZ stores it: the header, then the picture, its first 16 bytes XOR-ed by the key. */
@@ -174,6 +183,15 @@ final class AgvnHtmlStandIn {
         System.arraycopy(HEADER, 0, out, 0, HEADER.length);
         System.arraycopy(png, 0, out, HEADER.length, png.length);
         for (int i = 0; i < key.length && i < png.length; i++) out[HEADER.length + i] ^= key[i];
+        return out;
+    }
+
+    /** The plain bytes of encrypted {@code file}, also when it was made with another key ({@link AgvnHtmlTrueHead}). */
+    static byte[] decrypt(byte[] file, byte[] key) {
+        byte[] out = java.util.Arrays.copyOfRange(file, HEADER.length, file.length);
+        for (int i = 0; i < key.length && i < out.length; i++) out[i] ^= key[i];
+        byte[] head = AgvnHtmlWrongKey.known(out) ? null : AgvnHtmlTrueHead.of(out, 0, out.length);
+        if (head != null) System.arraycopy(head, 0, out, 0, head.length);
         return out;
     }
 

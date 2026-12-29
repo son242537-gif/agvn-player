@@ -18,7 +18,7 @@ import java.util.function.Consumer;
  * message seen again is counted, not logged again ({@link #repeat}). The first warnings and errors also go to the
  * session ({@link AgvnLightSession#PAGE}), for a phone whose logcat cannot be read.
  */
-public final class AgvnHtmlConsole extends WebChromeClient {
+public class AgvnHtmlConsole extends WebChromeClient {
     /** Messages told apart at once: a flood of up to this many different messages is folded. */
     static final int KEYS = 32;
     private final boolean all;

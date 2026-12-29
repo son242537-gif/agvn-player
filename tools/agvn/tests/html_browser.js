@@ -9,7 +9,7 @@ const HERE = path.join(__dirname, 'browser'), BUILD = path.join(__dirname, '..',
 
 /** Runs {c} as the game in {root}; null when it went well, else the error. */
 async function run(browser, c, root, options) {
-  const server = await app.start(root, options);
+  const server = await app.start(path.join(root, options.folder || ''), options);
   let page = null;
   try {
     page = await browser.open(server.url, app.onLoaded());
@@ -37,8 +37,8 @@ async function main() {
         fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
         fs.writeFileSync(path.join(root, name), data);
       }
-      let wrong = await run(browser, c, root, {});
-      if (!wrong && c.without && !await run(browser, c, root, { without: [c.without] })) wrong = new Error('passes without ' + c.without + ' too');
+      let wrong = await run(browser, c, root, { ...c.options });
+      if (!wrong && c.without && !await run(browser, c, root, { ...c.options, without: [c.without] })) wrong = new Error('passes without ' + c.without + ' too');
       console.log((wrong ? 'FAILED ' : 'ok ') + c.name + ' (' + (Date.now() - from) + ' ms)' + (wrong ? '\n' + wrong.stack : ''));
       if (wrong) process.exitCode = 1;
     }

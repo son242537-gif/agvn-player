@@ -91,6 +91,9 @@ Cần một game Unity đã chơi được, có phim, có thanh trượt (âm l�
     | | | | |
 
     Có máy bị: chọn B (từ chối). Không máy nào: để như bây giờ.
+15. Game 3D quay góc nhìn khi giữ chuột (chạy bằng Windows): "Camera 3D" → "Kéo ngón tay để xoay", chọn đúng nút, kéo một mạch
+   từ giữa tới mép. Góc nhìn dừng ở mép thì bật "Kéo tới mép màn hình vẫn xoay tiếp" và kéo lại: xoay tiếp sau một nhịp
+   khựng ngắn, không lần nào giật ngược, không bấm nhầm vật ở giữa màn hình. Nhật ký ghi `con trỏ tới mép màn hình`.
 
 ## 2. "Tự sửa lỗi" từ đầu tới cuối
 
@@ -134,6 +137,10 @@ Cần một game MV, một game MZ. Phần vẽ bản đồ viết lại từ b�
 6. "Cửa sổ nổi": game chạy tiếp trong ô nhỏ, chỉ có hình. Tắt rồi mở màn hình: vẫn chạy. Đóng ô nhỏ: hết tiếng. Lúc còn ô
    nhỏ mà mở game khác trong app: game trước ra lại, có một dòng báo.
 7. Mở app ghi chú trong cửa sổ nổi của máy cạnh game: ghi lại game chạy tiếp hay đứng, như bước 11 của lượt 1.
+8. ☰ → "Chữ và plugin của game" → "Phần mở rộng (plugin) của game": tắt một plugin dễ thấy, "Lưu và mở game", nó không còn;
+   mở lại danh sách, "Bật lại tất cả", nó trở lại. "Tự sửa lỗi" → "Lỗi khác" của game đó cũng có mục này.
+9. Năm bản Việt hoá có câu tràn khung: bật lần lượt ba mục chữ. Câu dài sang dòng sau, không mất chữ, chữ đủ dấu, màu và biểu
+   tượng trong câu còn đúng chỗ. Tắt cả ba: khung thoại như cũ.
 
 ## 5. Ren'Py 8 và 7 ("Chạy nhẹ")
 
@@ -197,6 +204,11 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 
    Đường thẳng bớt trễ từ 40 ms trở lên hoặc hết rè, không mất tiếng ở bước nào: giữ cách sửa, và có thể thêm vào danh sách
    "Driver âm thanh". Mất tiếng hay lệch cao độ ở một bước: bỏ `audio-direct` khỏi `report-sound` trong `game-problems.json`.
+9. Nhảy tới giữa phim trong game web, trên một máy WebView mới và một máy WebView cũ nhất đang có. Trên PC:
+   `python tools\agvn\thu-phim\tao-thu-phim.py C:\AGVN\thu-phim --ffmpeg <ffmpeg.exe>`, chép thư mục đó vào máy, thêm vào app như
+   một game web, mở, đợi 3 phút, chụp bảng. Dòng "Đang dùng" HỎNG ở ba phim đầu là đúng như dự đoán. Dòng "Từng khúc, WebView
+   cắt" ĐẠT cả bốn ô trên mọi máy thì đổi `AgvnHtmlResponse.file` sang cách đó được; máy cũ HỎNG dòng này mà ĐẠT dòng "app
+   cắt" thì phải đo lúc mở game rồi mới chọn. Sau khi đổi phải thử lại một game MV có phim ở màn tiêu đề.
 
 ## 8. Hết RAM, nóng, hết pin
 
@@ -470,6 +482,15 @@ RPG Maker MV hoặc MZ, Ren'Py, RPG Maker XP/VX/VX Ace, RPG Maker 2000/2003, Kir
 4. Game cần phần tải thêm mà máy chưa có (Proton 10, Proton 11, .NET, RTP): app nói không có mạng, không văng, không đứng.
 5. "Kiểm tra cập nhật": app nói không kết nối được, app vẫn dùng bình thường.
 6. Bản nào cũng thử thêm một máy vừa xoá dữ liệu app: cài bộ chạy game và mở game đầu tiên không cần mạng.
+
+Đo nhạc của game RPG Maker MZ, trên một máy yếu (tốt nhất là Mali), cùng một game có bài nhạc dài từ 3 phút:
+
+1. Mở game, vào tới bản đồ, đổi bản đồ có nhạc khác, vào rồi ra một trận đấu. "Gửi nhật ký": dòng `nhạc nền: chờ … giây` ghi
+   chờ bao lâu, riêng giải mã bao lâu. Không có dòng nào: mọi bài đều có tiếng trong 1 giây, thôi không cần công tắc.
+2. ☰ → "Chữ và plugin của game" → bật "Nhạc nền vào sớm hơn", làm lại y hệt. So hai con số; bấm giờ thêm bằng tai.
+3. Vẫn bật: nghe một bài chạy hết rồi lặp lại (không khựng, không hai đoạn chồng nhau), nhạc sau trận đấu nối đúng chỗ, tiếng
+   động không trễ. Xem FPS và nhiệt sau 10 phút so với lúc tắt.
+4. Chờ trên 2 giây khi tắt, và khi bật còn dưới 1 giây mà FPS không kém: báo lại để app mời bật khi game chờ lâu.
 
 ## Hai tuần một lần: thử trước WebView sắp ra
 

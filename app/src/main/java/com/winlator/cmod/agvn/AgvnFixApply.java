@@ -49,6 +49,9 @@ final class AgvnFixApply {
             case AgvnWineRtp.FIX: // the game starts once it is there
                 AgvnWineRtp.download(a, s, fix);
                 return false;
+            case AgvnHtmlPlugins.FIX: // the player picks which, and the game starts
+                AgvnHtmlPlugins.open(a, new File(s.getExtra(AgvnHtmlGame.EXTRA_INDEX)), s.name, () -> AgvnRelaunch.start(a, s), null);
+                return false;
             case AgvnStartHang.FIX: // no setting changes: the game only starts again
                 if (AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER))) return true; // after closing other apps
                 AgvnGoodConfig.addTried(state, fix.id); // once, until the game has run well
@@ -151,6 +154,7 @@ final class AgvnFixApply {
             }
             case "run-windows": // for a problem the game has on "Chạy nhẹ", which is then not offered back to it
                 s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, fix.to);
+                s.putExtra(AgvnPageSaveMove.EXTRA, "1");
                 AgvnRunMode.markLightFailed(a, s);
                 break;
             case "rgss-light":
@@ -166,6 +170,7 @@ final class AgvnFixApply {
             case "page-light": // the next start is the page's, in Chạy nhẹ (AgvnElectronGame)
                 s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_HTML);
                 s.putExtra(AgvnHtmlGame.EXTRA_INDEX, fix.to);
+                s.putExtra(AgvnPageSaveMove.EXTRA, "1");
                 break;
             case "rgss-frameskip":
                 s.putExtra(AgvnRgssFiles.EXTRA_FRAME_SKIP, fix.to);

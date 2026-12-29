@@ -12,6 +12,7 @@ import java.util.TreeMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Supplier;
 
 /**
  * window.{@value #NAME} of a page game that is no RPG Maker one (Tyrano, NW.js, Electron): its saves in a file
@@ -35,6 +36,8 @@ final class AgvnHtmlStore {
     private boolean complete;
     /** The page has begun to hand over what it has; some of it is not in the file. */
     private boolean begun, changed;
+    /** The file holds {@link #entries} as they are. */
+    private boolean kept;
     /** No write before this time, in ms of {@link System#nanoTime}, but when the page is being left. */
     private long next = Long.MIN_VALUE;
 
@@ -42,9 +45,11 @@ final class AgvnHtmlStore {
         this.file = file;
     }
 
-    /** For the game whose first page is {@code index}. */
-    static AgvnHtmlStore of(Context ctx, File index) {
-        return new AgvnHtmlStore(AgvnHtmlStoreFile.of(ctx, index));
+    /** For the game whose first page is {@code index}; {@code first}: what it starts with when it has never kept anything. */
+    static AgvnHtmlStore of(Context ctx, File index, Supplier<Map<String, String>> first) {
+        AgvnHtmlStoreFile file = AgvnHtmlStoreFile.of(ctx, index);
+        file.first = first;
+        return new AgvnHtmlStore(file);
     }
 
     /** The file the page is to take, or null when it goes on with what it has; {@code empty}: it has nothing. */
@@ -68,7 +73,7 @@ final class AgvnHtmlStore {
     public void begin() {
         synchronized (entries) {
             begun = changed = true;
-            complete = false;
+            complete = kept = false;
             entries.clear();
         }
     }
@@ -78,6 +83,7 @@ final class AgvnHtmlStore {
     public void put(String key, String value) {
         synchronized (entries) {
             changed = true;
+            kept = false;
             if (value != null) entries.put(key, value);
             else entries.remove(key);
         }
@@ -107,6 +113,7 @@ final class AgvnHtmlStore {
         }
         synchronized (entries) {
             changed |= failed;
+            kept = !changed;
             next = System.nanoTime() / 1_000_000 + wait;
         }
     }
@@ -116,6 +123,13 @@ final class AgvnHtmlStore {
         synchronized (entries) {
             if (complete) done(true);
             writer.shutdown();
+        }
+    }
+
+    /** All the page has handed over is in the file. */
+    boolean whole() {
+        synchronized (entries) {
+            return complete && kept;
         }
     }
 

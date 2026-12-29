@@ -30,6 +30,10 @@ final class AgvnGameVersions {
     /** "v0.7.6", "1.044", "v2": a version; a lone "2" is a sequel's number and stays. */
     private static final Pattern VERSION = Pattern.compile("v\\d+([._]\\d+)*[a-z]?|\\d+([._]\\d+)+[a-z]?");
 
+    /** Titles from a folder that a packer or the phone named. */
+    private static final Pattern UNNAMED = Pattern.compile("new folder.*|download|"
+            + "(?:(?:win|windows|win32|win64|ia32|x86|x64|arm64|unpacked|package|app|nw|nwjs|electron|sdk)(?: |$))+");
+
     /** What a new version has of the old one's saves. */
     enum Saves {
         /** All: both keep them in one folder of the container. */
@@ -67,6 +71,31 @@ final class AgvnGameVersions {
         List<Shortcut> others = new ArrayList<>();
         for (Shortcut o : library) if (!o.file.equals(s.file)) others.add(o);
         return older(others, title(s), exeOf(s));
+    }
+
+    /** The folders of {@code library}'s games but for the one in {@code dir} and those that are surely other versions of it. */
+    static List<File> otherGames(List<Shortcut> library, File dir) {
+        String own = AgvnGameScanner.canonical(dir);
+        List<Shortcut> cards = new ArrayList<>();
+        List<File> out = new ArrayList<>();
+        for (Shortcut s : library) if (own.equals(folder(s))) cards.add(s);
+        for (Shortcut s : library) {
+            boolean same = own.equals(folder(s));
+            for (Shortcut card : cards) same = same || surelySame(title(card), exeOf(card).getName(), title(s), exeOf(s).getName());
+            if (!same) out.add(AgvnEngineLogs.gameDir(s));
+        }
+        return out;
+    }
+
+    private static String folder(Shortcut s) {
+        File dir = AgvnEngineLogs.gameDir(s);
+        return dir != null ? AgvnGameScanner.canonical(dir) : "";
+    }
+
+    /** {@link #sameGame}, for what nobody is asked about: not by a title that is a folder's any game may be in. */
+    static boolean surelySame(String title, String exe, String otherTitle, String otherExe) {
+        String key = key(title);
+        return !AgvnGameTitle.PARTS.contains(key) && !UNNAMED.matcher(key).matches() && sameGame(title, exe, null, otherTitle, otherExe, null);
     }
 
     private static String title(Shortcut s) {

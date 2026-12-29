@@ -330,7 +330,7 @@ vài bản sửa là cho đúng bản đó; AGVN dùng WebView của máy.
 | Texture lớn hơn 4096 đen | Đã có (`html_texture_sim`) |
 | `makeSavefileInfo` mất `this` | Đã có |
 | **Đường nối ô bản đồ trên Mali** (`packs/rmmv.js` dòng 437-533): shader tilemap của MV/MZ không khai precision, Mali tính bằng fp16, mép ô lấy nhầm điểm ảnh ô bên cạnh | **Chưa có.** Đáng lấy nhất cho máy Mali. Mã đụng sâu vào PIXI 4/5 (dựng lại shader, bỏ VAO); phải thử trên máy Mali trước khi cho mọi game |
-| **Nhạc MZ lên chậm** (dòng 254-326): MZ giải mã cả tệp rồi mới phát; họ cho BGM/BGS đi qua `vorbisdecoder.js` của chính engine, phát sau đoạn 5 giây đầu (máy yếu: 23 giây xuống vài giây) | **Chưa có.** Cần đo trên máy yếu |
+| **Nhạc MZ lên chậm** (dòng 254-326): MZ giải mã cả tệp rồi mới phát; họ cho BGM/BGS đi qua `vorbisdecoder.js` của chính engine, phát sau đoạn 5 giây đầu (máy yếu: 23 giây xuống vài giây) | Có công tắc, tắt sẵn (F5). Cần đo trên máy yếu |
 | `decodeAudioData` song song treo hoặc lỗi (`audio-decode-serial.js`): xếp hàng giải mã, hai làn | Chưa có; chưa có báo cáo ở AGVN; đổi cách nạp âm thanh của mọi game |
 | `latencyHint: 'playback'` (`audio-latency.js`) | Không lấy cho mọi game: thêm độ trễ tiếng |
 | BlurFilter cường độ 0 gây sọc ngang (OMORI) | Chưa có, hẹp |
@@ -368,8 +368,15 @@ Console có dòng "[AGVN] RPG Maker: shader bản đồ (MV|MZ) dựng với hig
 
 ### F5. Chưa lấy, có lý do
 
-- **Nhạc MZ phát sớm** (BGM/BGS qua `vorbisdecoder.js`): đổi đường âm thanh của mọi game MZ, giải mã bằng JS thay cho
-  bộ giải mã của máy. Lợi trên máy rất yếu, có thể tốn CPU hơn trên máy khác; phải đo trước.
+- **Nhạc MZ phát sớm** (BGM/BGS qua `vorbisdecoder.js`): đổi đường âm thanh của mọi game MZ, giải mã bằng một nhân thay cho
+  bộ giải mã của máy. Lợi trên máy rất yếu, có thể tốn CPU hơn trên máy khác; phải đo trước. Từ 29/12/2026 có trong app
+  dưới dạng công tắc theo game, tắt sẵn (`html-music.js`, viết lại): ☰ → "Chữ và plugin của game". Game MZ nào phải chờ
+  nhạc từ 1 giây trở lên cũng ghi một dòng "nhạc nền: chờ … giây" vào nhật ký, bật hay tắt.
+  - Động cơ MZ thật trong Chrome trên PC, bài 500 giây (8 MB): từ lúc gọi nhạc tới lúc có tiếng 1,8 giây còn dưới 0,2;
+    giải mã xong cả bài 1,7-2,0 giây so với 2,2-2,4.
+  - Bài không có thẻ lặp: động cơ coi phần đã giải mã là cả bài, nên đoạn đầu phát lại chồng lên giữa bài khi máy giải mã
+    chậm hơn phát. App báo trước độ dài thật (đọc ở trang Ogg cuối). Bài nối từ giữa chừng (sau trận đấu, tải save) chờ
+    giải mã tới chỗ đó. Bài ngắn hơn 512 KB, không phải Vorbis, hay bộ giải mã đó không đọc được thì trả lại máy.
 - **Xếp hàng `decodeAudioData`:** trên máy nhiều nhân, giải mã song song nhanh hơn xếp hàng; AGVN chưa có báo cáo treo.
 - **`latencyHint: playback`:** thêm độ trễ tiếng cho mọi game.
 - **Bộ đệm TextPicture, nền đen/poster video:** sửa cho Chromium 109/124 của họ; AGVN dùng WebView của máy.

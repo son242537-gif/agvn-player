@@ -358,4 +358,15 @@ public class AgvnRepairTest {
         assertTrue("a move another fix asked for stays", AgvnRepairEnd.moveExtras("dxvk-other").isEmpty());
         assertTrue(AgvnRepairEnd.moveExtras("").isEmpty());
     }
+
+    /** The saves of a page game are asked about when a fix that changed the way it runs goes back, as when it came. */
+    @Test
+    public void theWayBackMovesTheSavesToo() {
+        assertEquals("1", AgvnRepairEnd.wayBack("", "wine", "html"));
+        assertNull("it has not started since: they are there", AgvnRepairEnd.wayBack("1", "wine", "html"));
+        assertNull(AgvnRepairEnd.wayBack("", "html", "html"));
+        assertEquals("not asked yet", "1", AgvnRepairEnd.wayBack("1", "html", "html"));
+        assertNull("both are Windows", AgvnRepairEnd.wayBack("", "", "wine"));
+        assertEquals("1", AgvnRepairEnd.wayBack("", "", "html"));
+    }
 }

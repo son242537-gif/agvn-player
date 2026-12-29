@@ -10,6 +10,8 @@
  *     until the game is closed, pictures go to the GPU at 2048 px at most (html-compat.js, 12), so that it holds
  *     less. A line on the screen says what happened. A second loss within 3 minutes is not answered with another
  *     reload: the line then says the phone cannot hold this game's pictures, and "Tự sửa lỗi" hears of it.
+ *     A visual novel (window.__agvnStory, AgvnHtmlChoices) tells its story in the page itself, with a canvas for an
+ *     effect or a figure: one that covers less than half of the window is left black, as a reload would lose the place.
  */
 (function () {
     'use strict';
@@ -95,10 +97,16 @@
         timer = setTimeout(check, WAIT_MS);
     }
 
+    function small(canvas) {
+        var r = canvas.getBoundingClientRect();
+        return r.width * r.height < window.innerWidth * window.innerHeight / 2;
+    }
+
     // on the document, as they pass down to the game's canvas: one not on the page is not the game's picture
-    document.addEventListener('webglcontextlost', function () {
-        lostAt = Date.now();
+    document.addEventListener('webglcontextlost', function (ev) {
         console.warn('[AGVN] WebGL context lost');
+        if (window.__agvnStory && small(ev.target)) return;
+        lostAt = Date.now();
         arm();
     }, true);
     document.addEventListener('webglcontextrestored', function () {
