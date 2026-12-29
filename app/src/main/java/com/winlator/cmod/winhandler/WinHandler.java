@@ -663,7 +663,9 @@ public void setVibrationEnabledForSlot(int slot, boolean enabled) {
             if (profileController != null && profileController.getControllerBindingCount() > 0) {
                 int slot = assignSlot(controller.getDeviceId());
                 if (slot >= 0 && writers[slot] != null) {
-                    writers[slot].writeGamepadState(controller.remappedState);
+                    // AGVN: the profile's, not that of this class's own copy of the gamepad, which is never filled: a
+                    // button bound to another one was let go and pressed again at every move of a stick
+                    writers[slot].writeGamepadState(profileController.remappedState);
                 }
                 return;
             }
