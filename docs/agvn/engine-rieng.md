@@ -248,6 +248,8 @@ Anh Sơn quyết định ngày 02/10/2026:
   - **Game nào chạy bằng Ren'Py 7** (`AgvnRenpy7.wanted`): game Python 2 mà runner là "Chạy nhẹ" (người chơi chọn
     trong "Tự sửa lỗi", hoặc hồ sơ ghi `"runner": "renpy"`), như điều kiện của cách chạy thử trước đây. Game Ren'Py 6/7
     mặc định vẫn chạy bằng Windows.
+    - "Cập nhật" một game đang ở "Chạy nhẹ" nhờ người chơi chọn (Ren'Py 6/7, KiriKiri, Electron) thì giữ "Chạy nhẹ"
+      (`AgvnRunMode.atImport`, 29/12/2026). Trước đó game về Windows, và với Ren'Py 6/7 thì mất dấu save mới.
     - Game **đã chơi bằng cách chạy thử trên Ren'Py 8 và có save ở đó** thì giữ nguyên cách chạy thử: save đó do
       Ren'Py 8 ghi, Ren'Py 7 không đọc được.
     - Trên Ren'Py 7 thật, từ 0.1.146 save nằm riêng trong `AGVN-Player/renpy/<thư mục game>/renpy7/game/saves`
@@ -284,6 +286,8 @@ Anh Sơn quyết định ngày 02/10/2026:
     10. Kéo nhạc trong game về 0, "Thoát game". "Tự sửa lỗi" → "Không có tiếng…" → "Đặt lại âm lượng của game", mở lại:
         có nhạc. `log.txt` có dòng `AGVN: sound levels kept by the game: …` ở mỗi lần mở.
     11. Một game Ren'Py 7 có Live2D: không văng, hiện câu "Game cần Live2D…", bấm "Chạy bằng Windows" thì vào được.
+    12. Game đang đặt "Chạy nhẹ", vào "Thêm game" bấm "Cập nhật" đúng thư mục đó: bảng xem trước ghi "Cách chạy: Chạy
+        nhẹ", mở lại vẫn là Chạy nhẹ, save còn.
 
 ## Đợt 3: RPG Maker XP/VX/VX Ace (mkxp-z)
 
