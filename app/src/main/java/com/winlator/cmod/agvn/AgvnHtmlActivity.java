@@ -71,6 +71,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     private Consumer<String> standIns, missing;
     /** The game on screen, whose files a service worker's requests are answered from ({@link Workers}). */
     private static volatile AgvnHtmlActivity serving;
+    private volatile boolean waits;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -333,9 +334,16 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         if (resume != null) resume.watch(true);
     }
 
+    /** True while a game's page waits ({@link #pause}): no script runs in any WebView of the app. */
+    static boolean waits() {
+        AgvnHtmlActivity game = serving;
+        return game != null && game.waits;
+    }
+
     /** While the app is left and behind the menu the page waits: no frames, no timers, its last picture stays. */
     void pause(boolean on) {
         if (webView == null) return;
+        waits = on;
         if (on) {
             webView.onPause();
             webView.pauseTimers();
@@ -349,6 +357,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     protected void onDestroy() {
         if (resume != null) resume.close();
         if (webView != null) {
+            webView.resumeTimers(); // left from the menu they stayed stopped, for every WebView of the app (AgvnHtmlStoreVisit)
             webView.destroy();
             webView = null;
         }
