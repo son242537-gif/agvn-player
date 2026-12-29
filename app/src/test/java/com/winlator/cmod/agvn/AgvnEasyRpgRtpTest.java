@@ -163,7 +163,7 @@ public class AgvnEasyRpgRtpTest {
         assertTrue(check.contains("String runner = AgvnLightRecheck.runner(shortcut);"));
         assertTrue(check.contains("AgvnEasyRpgRtp.prepare(activity, shortcut, runner, () -> checks("));
         assertTrue(check.contains("RamGuard.getRequiredRamMb(runner, pool)"));
-        assertTrue(check.contains("AgvnGameFilesCheck.run(activity, shortcut, runner, () -> check("));
+        assertTrue(check.contains("AgvnGameFilesCheck.run(activity, shortcut, runner, () -> AgvnPageSize.ask(activity, shortcut, runner,"));
         assertTrue(source(dir + "AgvnEasyRpgRtp.java").contains("AgvnHtmlGame.RUNNER_EASYRPG.equals(runner)"));
         for (String file : new String[] {"PreLaunchCheck", "AgvnEasyRpgRtp", "AgvnGameFilesCheck"}) {
             assertFalse(file, source(dir + file + ".java").contains("getExtra(AgvnHtmlGame.EXTRA_RUNNER)"));

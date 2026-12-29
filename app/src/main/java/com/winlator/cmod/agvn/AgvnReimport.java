@@ -34,7 +34,7 @@ final class AgvnReimport {
             "displayXPrecisePresentation", "rendererPresentMode", "rendererDriverId", "rendererFilterMode",
             "rendererSwapRB", "graphicsColorMode", "graphicsFilterMode", "graphicsFpsPreset", "graphicsPostFXMode",
             "graphicsSharpness", "nativeFpsLimiterEnabled", "nativeFpsLimit", "agvnVsyncPacing", "gameSavesEnabled",
-            "autoSaveBackup", AgvnAutoStart.EXTRA,
+            "autoSaveBackup", AgvnAutoStart.EXTRA, AgvnNoNetwork.EXTRA, AgvnMainFirst.EXTRA,
             AgvnQuality.EXTRA_QUALITY, AgvnGameImporter.EXTRA_TIER, AgvnGameImporter.EXTRA_TEXTURE_POOL,
             AgvnGameImporter.EXTRA_TIER_RULES, // not a choice: goes with the tier (DeviceTierManager.forGame)
             "agvnCamera", "agvnControls", "agvnControlsAuto", "agvnControlsOwn", "agvnControlsHidden", AgvnPadPlay.EXTRA, AgvnSaveSpots.EXTRA, "agvnFit",

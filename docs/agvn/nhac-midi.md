@@ -61,10 +61,13 @@ Quét cả 128 nhạc cụ General MIDI và bộ trống qua DLL của Proton 9:
 ## Còn hở
 
 - **Game nạp tệp `.mid` làm segment** (RPG Maker XP/VX chạy bằng Wine) vẫn im trên Proton 9, vì phần phát segment của
-  Proton 9 chưa xong. Trên Proton 10 thì có nhạc. Chưa tự chuyển các game đó sang Proton 10: cần thử máy trước.
+  Proton 9 chưa xong. Trên Proton 10 thì có nhạc. App không tự chuyển các game đó, vì cần thử máy trước. Từ 29/12/2026,
+  người chơi báo "Không có tiếng…" ở game Proton 9 có tệp `.mid` thì "Tự sửa lỗi" có nút sang Proton 10 (`AgvnMidiFix`).
 - **Game dùng `midiOut` của winmm** (RPG Maker 2000/2003, KiriKiri) đi đường khác: bộ phát MIDI của Winlator. Đường
   này mặc định tắt. Người chơi bật bằng cách chọn `wt_210k_G.sf2` ở "MIDI SoundFont" trong cài đặt của game. Chưa bật
-  mặc định vì bộ phát đó cắt mọi nốt sau 0,1 giây không có lệnh MIDI: cần nghe thử trên máy.
+  mặc định vì bộ phát đó cắt mọi nốt sau 0,1 giây không có lệnh MIDI: cần nghe thử trên máy. Từ 29/12/2026 "Tự sửa lỗi"
+  có nút "Bật bộ phát nhạc MIDI của app" (`midi-on`) khi báo "Không có tiếng…" ở game có tệp `.mid`, trừ RPG Maker XP, VX.
+  Tệp MIDI nằm trong gói (KiriKiri `.xp3`, RTP) thì app không thấy, nên không có nút.
 - **GeneralUser GS ở game Windows** (32 MB, hay hơn nhiều; "Chạy nhẹ" đã có mã, xem mục dưới) chuyển được bằng cùng bộ chuyển (đã thử: 287 nhạc cụ, đúng nốt). Để thành
   phần tải khi cần ở đợt 3 (C1). Khi đó nên chọn lớp tiếng to nhất thay vì lớp đầu, và chuyển cả modulator.
 - Wine chưa làm "nhóm loại trừ" (hi-hat mở bị hi-hat đóng cắt).
@@ -105,6 +108,6 @@ Cần Wine 9 (có wine32), `i686-w64-mingw32-gcc`, JDK, `zstd`, Python có numpy
 3. Một game không dùng MIDI: mở như cũ, không chậm hơn.
 4. `Android/data/…/imagefs/usr/share/agvn/gm-1.dls` có, khoảng 1,4 MB.
 5. Một game RPG Maker XP/VX chạy bằng Wine có nhạc MIDI: vẫn im trên Proton 9 (đã biết). Đổi game sang Proton 10 rồi
-   mở lại: có nhạc không.
-6. Một game RPG Maker 2000/2003: chọn "MIDI SoundFont" là `wt_210k_G.sf2`, mở game. Có nhạc không, nốt dài có bị cắt
+   mở lại: có nhạc không. Đổi bằng "Tự sửa lỗi" → "Không có tiếng, tiếng rè hoặc lắp" → "Chạy bằng Wine mới (Proton 10)".
+6. Một game RPG Maker 2000/2003 chạy bằng Windows: "Không có tiếng…" → "Bật bộ phát nhạc MIDI của app", mở lại. Có nhạc không, nốt dài có bị cắt
    không.

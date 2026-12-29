@@ -99,7 +99,7 @@ public final class AgvnOwnWindow {
 
     /**
      * A window of the game's that drew is still there, one {@link AgvnGameWindow#find} does not take for the game's too:
-     * a form of a Delphi program, a game called Start.exe.
+     * a small one of a Delphi program, or of a game called Start.exe.
      */
     static boolean open() {
         WeakReference<Window> last = mine;

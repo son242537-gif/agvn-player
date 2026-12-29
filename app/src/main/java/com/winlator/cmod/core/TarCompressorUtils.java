@@ -7,6 +7,7 @@ import android.util.Log;
 
 import com.github.luben.zstd.ZstdOutputStream;
 import com.winlator.cmod.agvn.AgvnTarPaths;
+import com.winlator.cmod.agvn.AgvnWineLinks;
 import com.winlator.cmod.contents.D7VKManager;
 
 import org.apache.commons.compress.archivers.ArchiveInputStream;
@@ -264,6 +265,7 @@ public abstract class TarCompressorUtils {
                         FileUtils.symlink(entry.getLinkName(), file.getAbsolutePath());
                     }
                     else {
+                        AgvnWineLinks.free(file); // AGVN: never through a link to Wine's own file
                         try (OutputStream outStream = new FileOutputStream(file)) {
                             for (int count; (count = tar.read(buffer)) != -1; ) outStream.write(buffer, 0, count);
                         }
@@ -355,6 +357,7 @@ public abstract class TarCompressorUtils {
                     if (entry.isSymbolicLink()) {
                         FileUtils.symlink(entry.getLinkName(), file.getAbsolutePath());
                     } else {
+                        AgvnWineLinks.free(file); // AGVN: as in unpack
                         try (BufferedOutputStream outStream = new BufferedOutputStream(new FileOutputStream(file), StreamUtils.BUFFER_SIZE)) {
                             if (!StreamUtils.copy(tar, outStream)) return false;
                         }

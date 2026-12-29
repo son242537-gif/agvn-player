@@ -150,6 +150,7 @@ public final class DiagnosticsExporter {
         if (Build.VERSION.SDK_INT >= 31) sb.append(" / ").append(Build.SOC_MANUFACTURER).append(' ').append(Build.SOC_MODEL);
         sb.append('\n');
         sb.append("Android: ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n");
+        sb.append(AgvnPageSize.line(AgvnPageSize.bytes())).append('\n');
         sb.append("GPU: ").append(DriverSafety.getGpuRenderer(ctx)).append('\n');
         ActivityManager am = (ActivityManager) ctx.getSystemService(Context.ACTIVITY_SERVICE);
         ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();

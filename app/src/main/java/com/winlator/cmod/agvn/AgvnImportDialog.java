@@ -147,6 +147,8 @@ public final class AgvnImportDialog {
         candidate.toWindows = light == null;
         if (light != null)
             msg.append(activity.getString(R.string.agvn_import_preview_html)).append('\n');
+        else if (hasExe && AgvnGuarded.layer(new File(gameDir, candidate.exe)) != null)
+            say.append("\n\n").append(activity.getString(R.string.agvn_nc_guarded));
         else if (AgvnRenpyNewer.needsWindows(gameDir))
             msg.append(activity.getString(R.string.agvn_nc_renpy_newer)).append('\n');
         boolean films = AgvnImportFilms.skipped(light, gameDir);

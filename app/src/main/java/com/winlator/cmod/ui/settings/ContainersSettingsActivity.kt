@@ -488,7 +488,7 @@ private fun directorySize(root: File): Long {
         for (file in files) {
             if (file.isDirectory) {
                 if (!FileUtils.isSymlink(file)) stack.add(file)
-            } else {
+            } else if (!FileUtils.isSymlink(file)) { // AGVN: Wine's own file, not this folder's (AgvnWineLinks)
                 total += file.length().coerceAtLeast(0L)
             }
         }

@@ -1139,6 +1139,7 @@ public class ShortcutsFragment extends Fragment {
 
         if (fileDeleted) DYNAMIC_SHORTCUT_EXECUTOR.execute(() -> { // AGVN: not the icon of a copy that shares its id
             if (!com.winlator.cmod.agvn.AgvnDuplicate.hasTwin(context, shortcut)) disableShortcutOnScreen(context, shortcut);
+            com.winlator.cmod.agvn.AgvnRuntimeKept.forget(context, shortcut); // AGVN: the MFC, OpenAL or PhysX files kept for it
         });
         if (fileDeleted) com.winlator.cmod.agvn.AgvnGoodConfig.forget(context, shortcut); // AGVN: no "Tự sửa lỗi" state left for a game added under this name later
         return fileDeleted;

@@ -80,6 +80,8 @@ public final class AgvnSessionTrack {
         AgvnUnrealBox.reset();
         AgvnFrozenRest.reset();
         AgvnClosing.reset();
+        AgvnWineGone.reset();
+        AgvnDx12.reset();
         AgvnRamLimit.gameStarts();
         AgvnGamePause.reset(System.nanoTime());
         stoppedAtStartNs = AgvnGamePause.pausedNs(System.nanoTime());

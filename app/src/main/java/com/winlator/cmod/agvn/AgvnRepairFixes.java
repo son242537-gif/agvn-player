@@ -27,7 +27,8 @@ import java.util.Map;
  *   ({@link AgvnBcn#cpuHelps});</li>
  *   <li>unity-quality-own: a Unity game keeps its own quality where Đồ họa Thấp or Siêu nhẹ set its lowest
  *   ({@link AgvnUnityQuality});</li>
- *   <li>audio-other: PulseAudio or ALSA;</li>
+ *   <li>audio-other: PulseAudio or ALSA; audio-direct: neither, where Wine has a way of its own
+ *   ({@link AgvnDirectAudio}); midi-on: the app's MIDI player for a game with MIDI files ({@link AgvnMidiFix});</li>
  *   <li>locale-ja, locale-zh: the language Windows runs the game in, which its text needs (LC_ALL);</li>
  *   <li>mods-off: the game without its mod loader, through Wine's own copy of the loader's DLL ({@link AgvnMods});</li>
  *   <li>raw-mouse: touches as a real mouse, raw input included, or back to the X server's pointer events for a game
@@ -37,6 +38,9 @@ import java.util.Map;
  *   <li>emulator-wowbox64: WOWBox64 instead of FEX for the 32-bit code ({@link AgvnEmulatorNoExec}); emulator-fexcore:
  *   the other way round ({@link AgvnBox64Spin});</li>
  *   <li>exe-main: the engine's own exe instead of a .NET launcher beside it ({@link AgvnExeMain});</li>
+ *   <li>ddraw-cnc, ddraw-d7vk: another DirectDraw than Wine's for an old game ({@link AgvnDirectDraw});</li>
+ *   <li>font-config: the app's fonts and smoothing for a game whose text is missing ({@link AgvnFontConfig});</li>
+ *   <li>vram-told: a game that picks its graphics by video memory is told less of it ({@link AgvnVramTold});</li>
  *   <li>gdiplus-text: AGVN's mlang.dll beside a .NET game's exe, for Vietnamese text GDI+ crashed on
  *   ({@link AgvnMlangFix}).</li>
  * </ul>
@@ -47,7 +51,8 @@ final class AgvnRepairFixes {
             "present-sync", AgvnPresentSync.FIX_NO_WAIT, "bcn-full", AgvnBcnLayer.FIX, "bcn-cpu", "unity-quality-own",
             "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", AgvnExe64.FIX, AgvnLockFixes.ORDER,
             AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
-            AgvnExeMain.FIX, AgvnMlangFix.FIX, AgvnBox64Spin.FIX);
+            AgvnExeMain.FIX, AgvnMlangFix.FIX, AgvnBox64Spin.FIX, AgvnDirectDraw.CNC, AgvnDirectDraw.D7VK,
+            AgvnFontConfig.FIX, AgvnVramTold.FIX, AgvnDirectAudio.FIX, AgvnMidiFix.FIX);
     static final String CHINESE = "zh_CN.UTF-8", PULSE = "pulse-audio-gn", ALSA = "alsa";
 
     private AgvnRepairFixes() {}
@@ -117,6 +122,17 @@ final class AgvnRepairFixes {
                 return AgvnEmulatorNoExec.fix(a, s);
             case AgvnBox64Spin.FIX:
                 return AgvnBox64Spin.fix(a, s);
+            case AgvnDirectDraw.CNC:
+            case AgvnDirectDraw.D7VK:
+                return AgvnDirectDraw.fix(a, s, id);
+            case AgvnFontConfig.FIX:
+                return AgvnFontConfig.fix(a, s);
+            case AgvnVramTold.FIX:
+                return AgvnVramTold.fix(a, s);
+            case AgvnDirectAudio.FIX:
+                return AgvnDirectAudio.fix(a, s);
+            case AgvnMidiFix.FIX:
+                return AgvnMidiFix.fix(a, s);
             default:
                 return AgvnLockFixes.make(a, s, id); // a game stuck on a lock: FEX's order, esync
         }
@@ -156,7 +172,11 @@ final class AgvnRepairFixes {
                 s.putExtra(AgvnUnityQuality.EXTRA_OWN, fix.to);
                 return true;
             case "audio-other":
+            case AgvnDirectAudio.FIX:
                 s.putExtra("audioDriver", fix.to);
+                return true;
+            case AgvnMidiFix.FIX:
+                s.putExtra(AgvnMidiFix.EXTRA, fix.to);
                 return true;
             case "locale-ja":
             case "locale-zh":
@@ -181,6 +201,22 @@ final class AgvnRepairFixes {
             case AgvnEmulatorNoExec.FIX:
             case AgvnBox64Spin.FIX: // both set the 32-bit emulator
                 s.putExtra("emulator", fix.to);
+                return true;
+            case AgvnDirectDraw.CNC:
+            case AgvnDirectDraw.D7VK:
+                s.putExtra("dxwrapperConfig", AgvnDirectDraw.apply(AgvnFixes.dxvkConfig(s), fix.to));
+                return true;
+            case "runtime-mfc": case "runtime-openal": case "runtime-physx": // the next start unpacks it
+                s.putExtra(AgvnRuntimeFiles.EXTRA, AgvnRuntimeFiles.with(s.getExtra(AgvnRuntimeFiles.EXTRA), fix.to));
+                return true;
+            case AgvnFontConfig.FIX:
+                s.putExtra(AgvnFontConfig.EXTRA, fix.to);
+                return true;
+            case AgvnVramTold.FIX:
+                s.putExtra("graphicsDriverConfig", AgvnVramTold.apply(AgvnFixes.driverConfig(s), fix.to));
+                return true;
+            case AgvnDx12.FIX:
+                s.putExtra("dxwrapperConfig", AgvnDx12.apply(AgvnFixes.dxvkConfig(s), fix.to));
                 return true;
             default:
                 return AgvnLockFixes.apply(s, fix);

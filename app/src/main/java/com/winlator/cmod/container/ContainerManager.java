@@ -172,6 +172,7 @@ public class ContainerManager {
             FileUtils.delete(dstDir);
             return;
         }
+        com.winlator.cmod.agvn.AgvnWineLinks.duplicate(srcContainer.getRootDir(), dstDir); // AGVN: the copy above leaves links out
 
         Container dstContainer = new Container(id, this);
         dstContainer.setRootDir(dstDir);
@@ -263,6 +264,7 @@ public class ContainerManager {
                 dstFile = onExtractFileListener.onExtractFile(dstFile, 0);
                 if (dstFile == null) continue;
             }
+            if (com.winlator.cmod.agvn.AgvnWineLinks.link(file, containerDir, dstFile)) continue; // AGVN: a link, not a copy
             FileUtils.copy(file, dstFile);
         }
     }
@@ -280,6 +282,7 @@ public class ContainerManager {
         }
 
         if (result) {
+            com.winlator.cmod.agvn.AgvnWineLinks.begin(container, containerDir); // AGVN
             try {
                 if (wineInfo.isArm64EC())
                     extractCommonDlls(wineInfo, "aarch64-windows", "system32", containerDir, onExtractFileListener); // arm64ec only

@@ -44,6 +44,10 @@
       "title": "{1} is missing a function",
       "cause": "The game stopped because a program called a function in {1} that the {1} in use doesn't have. If {1} sits next to the game's exe, it is usually a cheat table or mod file that only passes on the few functions the game calls, while Wine needs others too. With Wine's {1} the game runs, but the cheats or mods in that file won't."
     },
+    "guarded": {
+      "title": "The game has a protection layer the app can't run yet",
+      "cause": "The game's exe first opens {layer}, a protection layer against tampering. It calls straight into the core of Windows in a way the emulator on the phone can't run yet, so the game stays black or closes before it shows anything. The game's data isn't damaged, and changing settings in the app won't help. If the publisher has a version without this protection, that version may work."
+    },
     "dotnet": {
       "title": "The game needs .NET",
       "cause": "The game's exe, or a program it opens, is written in .NET (C#). Wine needs a .NET runtime (Wine Mono) to open it, and the Wine version this game uses doesn't have one. If that file is only a launcher and the folder still has the game's main exe, the \"Run the main game file\" button opens that file directly, without .NET. If there is no such button, you can also add the game again with its main exe: \"Add game\" → \"Pick another folder\", open the game's folder and tap that file."

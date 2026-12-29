@@ -41,7 +41,7 @@ public final class AgvnGoodConfig {
             // since 29/12/2026: the rest of what the game's settings screen writes (ui/shortcut/ShortcutEditorV2.kt)
             "fexcoreVersion", "box64Version", "startupSelection", "syncCpuTopology", "midiSoundFont",
             "autoMesaGlVersionOverride", "inputType", "exclusiveXInput", "disableXinput", "enableRelativeMouse",
-            "disableMouse", "simTouchScreen");
+            "disableMouse", "simTouchScreen", AgvnNoNetwork.EXTRA);
     private static final int LATER = KEYS.indexOf("fexcoreVersion");
     /**
      * What follows the Đồ họa step without deciding anything by itself: an Unreal game's texture pool (AgvnQuality).
@@ -107,7 +107,7 @@ public final class AgvnGoodConfig {
         env.put("autoMesaGlVersionOverride", c.getExtra("autoMesaGlVersionOverride", "0"));
         env.put("inputType", String.valueOf(c.getInputType()));
         env.put("exclusiveXInput", c.isExclusiveXInput() ? "1" : "0");
-        for (String off : Arrays.asList("disableXinput", "enableRelativeMouse", "disableMouse", "simTouchScreen"))
+        for (String off : Arrays.asList("disableXinput", "enableRelativeMouse", "disableMouse", "simTouchScreen", "agvnNoNetwork"))
             env.put(off, "0"); // the game's alone: off
         return asRun(kept, env);
     }

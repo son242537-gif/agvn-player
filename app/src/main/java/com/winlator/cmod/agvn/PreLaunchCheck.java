@@ -58,7 +58,8 @@ public final class PreLaunchCheck {
         int pool = parseInt(shortcut.getExtra(AgvnGameImporter.EXTRA_TEXTURE_POOL, "0"));
         long requiredMb = RamGuard.getRequiredRamMb(runner, pool);
         AgvnPowerSave.ask(activity, () ->
-                AgvnGameFilesCheck.run(activity, shortcut, runner, () -> check(activity, shortcut, requiredMb, launch)));
+                AgvnGameFilesCheck.run(activity, shortcut, runner, () -> AgvnPageSize.ask(activity, shortcut, runner,
+                        () -> check(activity, shortcut, requiredMb, launch))));
     }
 
     private static void check(Activity activity, Shortcut shortcut, long requiredMb, Runnable launch) {

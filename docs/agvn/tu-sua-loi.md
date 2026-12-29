@@ -115,8 +115,9 @@ thì cách này ở lại. Test: `AgvnAutoFixTest` (thử, giữ, trả lại, v
 | Lỗi | App nhận ra nhờ | Cách sửa (theo thứ tự) |
 |---|---|---|
 | Game cần Steam | Wine báo thiếu `steam_api.dll` | Gửi nhật ký |
-| Thiếu file `.dll` | Wine: `Library X.dll (which is needed by …) not found` | Bật thư viện Windows chứa file đó (DirectX, XAudio, VC++ 2010), gửi nhật ký |
+| Thiếu file `.dll` | Wine: `Library X.dll (which is needed by …) not found` | Bật thư viện Windows chứa file đó (DirectX, XAudio, VC++ 2010); thiếu MFC, OpenAL hay PhysX mà trong thư mục game có bộ cài của nó: lấy thư viện từ bộ cài đó đặt cạnh file chạy, không chạy bộ cài, không thay file nào của game (`AgvnRuntimeFiles`, sau bản 0.1.148); gửi nhật ký |
 | File `.dll` hỏng hoặc sai 32/64-bit | Wine: lỗi `c000007b` | Gửi nhật ký |
+| Game có lớp bảo vệ mà app chưa chạy được (sau bản 0.1.148) | File chạy của game nạp `gpShell.dll` (`AgvnGuarded` đọc bảng import) và game tắt hay bị thoát khi chưa hiện hình. Lớp này nạp một bản `ntdll.dll` riêng rồi nhảy vào mã `syscall` x64 trong đó; Wine arm64ec với FEX không chạy được (game Unity, Snapdragon 8 Elite, 14/12/2026). Hộp xem trước khi thêm game cũng báo | Gửi nhật ký. Không cách nào trong app giúp được; muốn chạy phải dựng lại FEX và Wine |
 | Game cần .NET | Wine: `Wine Mono is not installed`: file chạy của game, hoặc chương trình nó mở, viết bằng .NET (C#) mà Wine chưa có Wine Mono. Xem "Game .NET (Wine Mono)" bên dưới | Cài .NET cho game (Wine Mono); game ở Proton 10 hay 11: chạy bằng Wine cũ (Proton 9); gửi nhật ký. Hộp hỏi cũng gợi ý thêm lại game bằng file chạy chính nếu thư mục còn file `.exe` khác |
 | Wine chưa chạy được phần .NET của game | Wine: `Could not load Mono into this process` hoặc `mscoree.dll not found, IL-only binary`: có Wine Mono rồi mà Wine không nạp được | Gửi nhật ký, kèm gợi ý file chạy như trên |
 | Driver đồ họa bị lỗi khi game vẽ hình | Hộp "Assertion failed!" của Wine nhắc `winevulkan/loader_thunks.c` và một hàm Vulkan (`vkCreateShaderModule`...): driver bị lỗi ngay trong lúc game nhờ nó dựng hình | GPU Mali, lỗi lúc tạo shader: tắt bước sửa shader "hằng số", rồi bước "cắt hình". Đổi bản DXVK, đổi sang DXVK Sarek (khi có, xem dưới bảng), đổi driver, chạy bằng Wine cũ (Proton 9) khi game đang chạy Proton 10, dùng WineD3D. Game Godot: bỏ cách vẽ đã đổi, chạy bằng Direct3D 11 (ANGLE), hai bước sửa shader, đổi driver |
@@ -494,13 +495,13 @@ lỗi: người chơi báo …, thử: …"). Trạng thái nằm cùng file c�
 | Hình chập chờn, nhấp nháy | Tắt DXVK async; bật Đồng bộ khung hình; Godot: Chạy nhẹ, cách vẽ khác; Turnip vẽ cả khung hình trong bộ nhớ (sysmem); tắt LRZ của Turnip; đổi DXVK; đổi driver; về cấu hình gốc |
 | Hình có đốm đen, mảng đen, sọc hoặc sai màu | Godot: Chạy nhẹ, cách vẽ khác; tắt LRZ của Turnip; tắt nén hình UBWC; sysmem; giải nén mọi texture BCn (GPU không phải Turnip); bật Đồng bộ khung hình; đổi DXVK; đổi driver; để game Unity tự chọn chất lượng; WineD3D; về cấu hình gốc |
 | Màn hình đen dù game vẫn chạy | Đồng bộ khung hình; Godot: Chạy nhẹ, cách vẽ khác; sysmem; nâng Đồ họa; đổi DXVK; đổi driver; WineD3D; chạy không có mod; về cấu hình gốc |
-| Game chậm, giật, lag | Godot: Chạy nhẹ; hạ Đồ họa; DXVK chạy thẳng trên chip ARM; chế độ Gmem; để Turnip tự chọn; giả lập CPU nhanh hơn; bỏ bớt khung hình (RPG Maker); mở cài đặt Tiết kiệm pin |
+| Game chậm, giật, lag | Godot: Chạy nhẹ; hạ Đồ họa; DXVK chạy thẳng trên chip ARM; chế độ Gmem; để Turnip tự chọn; giả lập CPU nhanh hơn; báo cho game bộ nhớ hình nhỏ hơn (4096 MB máy mạnh, 2048 MB máy khác; game Unreal, Unity và game chưa rõ engine, không cho game DirectX 8, 9: `AgvnVramTold`); bỏ bớt khung hình (RPG Maker); mở cài đặt Tiết kiệm pin |
 | Game đứng hình, treo | Giả lập CPU ổn định hơn; chạy không có mod; giả lập CPU giữ đúng thứ tự bộ nhớ; tắt Esync; game Unity: vẽ bằng một luồng; Godot: Chạy nhẹ; tắt DXVK async; Godot: cách vẽ khác; đổi DXVK; đổi driver; về cấu hình gốc |
-| Game tự tắt, văng ra | Giả lập CPU ổn định hơn; để game Unity tự chọn chất lượng; chạy không có mod; game Unity: vẽ bằng một luồng; Godot: Chạy nhẹ, cách vẽ khác; đổi DXVK; đổi driver; về cấu hình gốc |
-| Không có tiếng, tiếng rè hoặc lắp | Đổi giữa PulseAudio và ALSA; về cấu hình gốc |
-| Chữ lỗi, ô vuông, ký tự lạ | Chạy game bằng tiếng Nhật; bằng tiếng Trung; game ở Proton 10 (bản 9 không nhận ngôn ngữ nào): Proton 11 thay cho hai cách đó; về cấu hình gốc |
+| Game tự tắt, văng ra | Giả lập CPU ổn định hơn; để game Unity tự chọn chất lượng; chạy không có mod; game Unity: vẽ bằng một luồng; Godot: Chạy nhẹ, cách vẽ khác; đổi DXVK; đổi driver; dùng bộ nhớ dễ tính hơn; về cấu hình gốc |
+| Không có tiếng, tiếng rè hoặc lắp | Game có tệp `.mid`: bật bộ phát MIDI của app, rồi Proton 10 ở cuối (`nhac-midi.md`); đổi giữa PulseAudio và ALSA; game ở Proton 10, 11: phát thẳng ra Android; KiriKiri: vẽ phim trong khung hình; về cấu hình gốc |
+| Chữ lỗi, ô vuông, ký tự lạ | Chạy game bằng tiếng Nhật; bằng tiếng Trung; cho game thấy phông có sẵn trong app và quy tắc làm mịn chữ (`AgvnFontConfig`, chỉ khi bấm vì chữ có thể đổi nét); game ở Proton 10 (bản 9 không nhận ngôn ngữ nào): Proton 11 thay cho hai cách đó; về cấu hình gốc |
 | Hình mờ, vỡ hoặc quá nhỏ | Nâng Đồ họa; Godot: Chạy nhẹ; để game Unity tự chọn chất lượng |
-| Hoạt ảnh, video hoặc hiệu ứng không chạy (bản 0.1.28) | Godot: Chạy nhẹ, cách vẽ khác; tắt DXVK async; nâng Đồ họa; để game Unity tự chọn chất lượng; đổi DXVK; đổi driver; WineD3D; về cấu hình gốc |
+| Hoạt ảnh, video hoặc hiệu ứng không chạy (bản 0.1.28) | Godot: Chạy nhẹ, cách vẽ khác; KiriKiri: vẽ phim trong khung hình; tắt DXVK async; nâng Đồ họa; để game Unity tự chọn chất lượng; đổi DXVK; đổi driver; WineD3D; về cấu hình gốc |
 | Chạm, bấm không ăn (bản 0.1.31) | Gửi cú chạm như chuột thật, hoặc như trước với game đang bật cách đó; chạy bằng bản Windows (game Chạy nhẹ); về cấu hình gốc |
 | Lỗi khác | Dùng lại cấu hình đã chạy được; về cấu hình gốc; giả lập CPU ổn định hơn; Godot: Chạy nhẹ, cách vẽ khác; đổi DXVK; đổi driver; chạy không có mod |
 
@@ -557,6 +558,23 @@ Các cách sửa mới (`AgvnRepairFixes`), mỗi cách đổi một cấu hình
   của nó" của RPG Maker VX Ace: lỗi đó có ở mọi bản FEX. Gói, cách bật và những gì phải đo: "FEX 2611" trong
   [`thanh-phan-tai-khi-can.md`](./thanh-phan-tai-khi-can.md).
 - **Đổi cách phát tiếng:** PulseAudio ↔ ALSA.
+- **Phát tiếng thẳng ra Android** (`audio-direct`, `AgvnDirectAudio`, sau bản 0.1.148, **chưa thử máy**): dùng
+  `winedirectaudio.drv` có sẵn trong gói Proton 10 (bản 9) và Proton 11 (bản 18), không tải gì. Wine đưa tiếng thẳng cho AAudio
+  ngay trong tiến trình của game, không qua PulseAudio hay ALSA của app. Có thể bớt trễ và bớt rè trên máy yếu, chưa có số đo;
+  phần trễ của tai nghe Bluetooth thì vẫn còn. Game ở Proton 9 không có cách này, và game quay về Proton 9 thì tự dùng lại
+  PulseAudio. Không phải lựa chọn trong "Cấu hình" cho tới khi đo xong (lượt 7 của `phieu-thu-may.md`).
+- **Luật theo loại game, học từ danh sách công khai của người chơi Linux** (`AgvnEngineRules`, sau bản 0.1.148, **chưa thử máy**).
+  Đọc ngày 29/12/2026: umu-protonfixes (BSD-2, chừng 370 tệp, mỗi tệp cho một game) và script của Proton. Chỉ lấy cách lặp lại ở
+  nhiều game và app chưa có; không chép mã, không lấy bản sửa riêng của game nào. Cả ba chỉ là nút bấm, app không tự bật:
+  - **Dùng bộ nhớ dễ tính hơn** (`heap-safe`: `WINE_HEAP_DELAY_FREE=1`, `WINE_HEAP_ZERO_MEMORY=1`; Proton đặt cho 8 và 3 game):
+    game văng bất chợt vì đọc bộ nhớ đã trả hay chưa ghi. Có ở crash, crash của Unity, tắt ngay, "Game tự tắt, văng ra". `ntdll.dll`
+    của Proton 9, 10, 11 trong app đều có hai biến này (đọc chuỗi trong tệp).
+  - **Unreal vẽ bằng DirectX 11** (`ue-dx11`: `-dx11`): khi game đã nạp DirectX 12 rồi tắt sớm, trước khi thử VKD3D. Danh sách không có
+    luật này; đây là tham số của chính Unreal, thêm vì UE5 tự chọn DirectX 12 khi thấy nó.
+  - **Phim KiriKiri vẽ trong khung hình của game** (`kirikiri-movie`: `-vomstyle=layer`): có khi tắt lúc mở phim, "Không có tiếng…" và
+    "Hoạt ảnh, video…". Script của một số game KiriKiri Z đọc tham số này (đã đọc thấy trong một game thật); game khác bỏ qua.
+  - Đã có sẵn từ trước nên không thêm: `d3dcompiler_47`, `xactengine`/`xaudio`, bộ DirectMusic, ngôn ngữ, mod qua `winhttp.dll`, đổi
+    file chạy. Giới hạn số nhân CPU (Proton đặt cho 18 game) đã có ở "Cấu hình", chưa thành cách sửa. `hidewineexports` chỉ Proton 11 đọc.
 - **Tiếng Nhật, tiếng Trung** (`LC_ALL` = `ja_JP.UTF-8`, `zh_CN.UTF-8`).
 - **Game Godot** (bản 0.1.28, sau nhật ký Train45 ngày 07/10/2026: game Godot 4.5 chạy qua Wine, khựng 1–10 giây,
   người chơi báo cảnh có hoạt ảnh bị đứng):
@@ -4050,6 +4068,9 @@ Báo cáo thứ hai của game SRPG Studio, ngày 05–06/11/2026 (POCO, app 0.1
     - `ddraw.dll` cũng vậy (sau bản 0.1.148): mục "DDraw Wrapper" (cnc-ddraw, dd7to9, D7VK) là một phần của bộ. Cài đặt
       ghi "none" hay "wined3d", còn lúc mở game app tìm chữ "None", nên game DirectDraw không dùng wrapper mở sau một
       game có wrapper vẫn chạy `ddraw.dll` của game kia.
+    - Game 32-bit chỉ vẽ bằng DirectDraw (nạp `ddraw`, không nạp Direct3D 8 trở lên hay OpenGL, không có `ddraw.dll`
+      riêng) mà người chơi báo đen màn, sai hình hay nhấp nháy: "Tự sửa lỗi" cho thử cnc-ddraw rồi D7VK
+      (`AgvnDirectDraw`, sau bản 0.1.148).
     - cnc-ddraw đọc `ddraw.ini` cạnh DLL của nó (bản của app: `C:\windows\syswow64\ddraw.ini`; game có cnc-ddraw riêng:
       tệp của game). App không đặt `CNC_DDRAW_CONFIG_FILE` nữa: trước đây biến này chỉ có ở lần mở phải giải nén bộ.
     - Container đã có bộ DXVK từ bản cũ được giải nén lại một lần ở lần mở game đầu tiên trên bản này.
@@ -5561,12 +5582,14 @@ POCO F8 Pro, app 0.1.102, Proton 9, DXVK 2.3.1.
     - Exe, hoặc một DLL cạnh nó, nạp `d3d12.dll`, và không tệp nào nạp `d3d11`, `d3d10`, `d3d9`, `d3d8`, `ddraw` hay
       `opengl32`.
   - Game vẽ được cả DirectX 11 thì để nguyên. Unreal Engine 5 tự chọn DirectX 12 khi có, và từng làm game UE 5.8 chết
-    lúc mở.
+    lúc mở. Nếu game đó tắt sớm, "Tự sửa lỗi" có nút bật VKD3D (xem "Giới hạn").
   - Người chơi đã chọn một bản VKD3D cho game thì app giữ nguyên lựa chọn đó.
   - Chỉ áp khi game dùng DXVK. VKD3D nằm trong bộ DXVK của app; WineD3D không dùng được VKD3D.
   - `su-kien.txt`: "Game chỉ vẽ bằng DirectX 12 (engine Magine): dùng VKD3D 2.14.1 cho lần chạy này…".
 - **Giới hạn:** game nạp `d3d12.dll` lúc chạy (như SDL3 tự nạp) và không phải Magine thì app chưa nhận ra. Bảng nạp
-  (import) của exe không có DLL đó. Game như vậy chọn VKD3D trong cài đặt DXVK của game.
+  (import) của exe không có DLL đó. Từ sau bản 0.1.148, app nhìn các DLL trong tiến trình của game lúc đang mở
+  (`AgvnDx12`): game đã nạp `d3d12.dll` của Wine rồi tắt trong phút đầu thì "Tự sửa lỗi" có thêm "Bật phần chạy
+  DirectX 12 của app (VKD3D)". Chỉ có nút khi driver có Vulkan 1.3 và lần mở dùng DXVK 2.x. App không bao giờ tự bật.
 
 ### Lỗi 3: engine Magine
 
@@ -5930,6 +5953,27 @@ Báo cáo ngày 27/11/2026 (phiếu KiriKiri 2.30 bản Trung): thêm `"locale":
 - Hộp lỗi là `Application->ShowException` của VCL (tiêu đề là tên exe) với một ngoại lệ không có lời. Chưa biết ngoại lệ
   nào. Cần nhật ký Wine có kênh `seh`, `loaddll`, `file`: bật "Bật debug Wine" trong Cài đặt, đặt
   `"env": {"WINEDEBUG": "+seh,+loaddll,+file,+msgbox"}` trong hồ sơ, mở game một lần rồi "Gửi nhật ký".
+- Xem lại ngày 29/12/2026: exe đó không còn trên PC và chưa có nhật ký mới, nên vẫn chưa sửa.
+
+### KiriKiri Z văng trong plugin Delphi/VCL (phiếu 06/10/2026): chưa tìm ra, thiếu dữ liệu
+
+- Engine ghi `C0000005`, đọc địa chỉ 0, ở `<plugin nhập chữ>.dll+0x2FF1`. Plugin tạo cửa sổ `TFormMain` của Delphi. Tệp `.dmp`
+  của phiếu không còn trên PC (tìm ngày 29/12/2026), nên không biết hàm Windows nào trả rỗng cho plugin.
+- **Cần:** đúng game đó, `"env": {"WINEDEBUG": "+seh,+module"}` trong hồ sơ, chơi mới tới bước nhập tên cho tới khi văng, "Gửi nhật ký",
+  kèm tệp `savedata\Kirikiri1.4.0.8-….dmp` và chính plugin. Trong lúc chờ có thể thử "Cho game dùng bộ nhớ theo cách dễ tính hơn".
+
+### Godot "Chạy nhẹ" văng SIGSEGV khi đổi cảnh (phiếu 01/12/2026): đã rõ vì sao, chờ dựng lại engine
+
+- Tombstone: địa chỉ `0x438`, `#00 pc 024ed6bc`, `#01 pc 015e96f4`. BuildId trùng thư viện đang nằm trong app, nên giải được bằng chính
+  nó: `#00` là `Viewport::set_input_as_handled` với đối tượng rỗng, `#01` là máy chạy GDScript, dưới đó là Godot đang phát một phím bấm
+  cho game (`_unhandled_key_input`, `_push_unhandled_input_internal`, `push_input`).
+- Vậy script của game hoặc của bảng cheat gọi `get_viewport().set_input_as_handled()` **sau khi** phím đó đã đổi cảnh:
+  `change_scene_to_…` gỡ cảnh cũ khỏi cây ngay, nên `get_viewport()` trả rỗng. Bản Godot để phát hành không kiểm điều đó, trên PC cũng vậy.
+  Không phải lỗi khởi tạo OpenGL như phiếu nghi.
+- **Tránh ở phía game:** trong `_input`, `_unhandled_input`, `_unhandled_key_input`, gọi `set_input_as_handled()` trước khi đổi cảnh, hoặc
+  `if is_inside_tree():` rồi mới gọi.
+- **Sửa ở engine:** một chỗ kiểm trong máy chạy GDScript, xem "Còn nợ" trong
+  [`scripts/agvn/godot/README.md`](../../scripts/agvn/godot/README.md). Phải dựng lại trên Linux.
 
 ## Game tải về bị thiếu hoặc hỏng file: nói thẳng với người chơi (bản 0.1.112)
 

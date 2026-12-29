@@ -21,8 +21,8 @@ public final class AgvnSettingLevels {
     static final Map<String, List<String>> TABS = new LinkedHashMap<>();
 
     static {
-        TABS.put("Chung", Arrays.asList("name", "environment", "openEnvironment", "audio", "fullscreen", "hud", "dxvkHud",
-                "locale", "midi", "saves"));
+        TABS.put("Chung", Arrays.asList("name", "environment", "openEnvironment", "audio", "fullscreen", "noNetwork", "hud",
+                "dxvkHud", "locale", "midi", "saves"));
         TABS.put("Hình ảnh", Arrays.asList("screen", "customScreen", "renderer", "surfaceFormat", "trueDisplayX",
                 "displayXPerformance", "displayXRefresh", "displayXBuffers", "displayXPrecise", "presentMode", "rendererDriver", "filter",
                 "graphicsDriver", "driverVersion", "extensions", "renderingMode", "vulkanVersion", "gpuName", "maxMemory",

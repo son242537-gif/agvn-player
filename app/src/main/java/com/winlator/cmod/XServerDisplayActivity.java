@@ -551,6 +551,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             graphicsDriverConfig = shortcut.getExtra("graphicsDriverConfig", container.getGraphicsDriverConfig());
             graphicsDriverConfig = com.winlator.cmod.agvn.AgvnDriverFix.atLaunch(this, shortcut, graphicsDriverConfig); // AGVN: its downloaded driver is gone
             audioDriver = Container.normalizeAudioDriver(shortcut.getExtra("audioDriver", container.getAudioDriver()));
+            audioDriver = com.winlator.cmod.agvn.AgvnDirectAudio.atLaunch(audioDriver, wineInfo.path, container.getRootDir()); // AGVN
             emulator = shortcut.getExtra("emulator", container.getEmulator());
             dxwrapper = shortcut.getExtra("dxwrapper", container.getDXWrapper());
             dxwrapperConfig = shortcut.getExtra("dxwrapperConfig", container.getDXWrapperConfig());
@@ -981,7 +982,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     private void agvnReturn() {
         agvnAway = false; // AGVN: a game that loaded on while away (agvn/AgvnLoadAway) has nothing to stop
         com.winlator.cmod.agvn.AgvnLoadAway.back();
-        agvnRest(false);
+        agvnRest(isPaused);
         if (!isPaused) { // AGVN: a game the player stopped with ⏸ stays stopped until ⏸ again, as its button says
             com.winlator.cmod.agvn.AgvnGamePause.resumed(); // AGVN: the time away is not the game's
             ProcessHelper.resumeAllWineProcesses();
@@ -1264,6 +1265,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             if (shortcut != null) {
                 envVars.putAll(shortcut.getExtra("envVars"));
                 com.winlator.cmod.agvn.AgvnMlangFix.atLaunch(this, shortcut, agvnExePath(), container); // AGVN: .NET's Vietnamese text
+                com.winlator.cmod.agvn.AgvnRuntimeFiles.atLaunch(this, shortcut, agvnExePath(), container); // AGVN: MFC, OpenAL, PhysX
                 com.winlator.cmod.agvn.AgvnFexNew.atLaunch(this, shortcut); // AGVN: FEX 2611 not on this phone
                 com.winlator.cmod.agvn.GameDllOverrides.applyAtLaunch(envVars, agvnExePath(), container); // AGVN
             }
@@ -1284,6 +1286,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                 envVars.put("WINE_FAST_YIELD", "1");
             }
             com.winlator.cmod.agvn.AgvnSafeStart.atLaunch(this, shortcut, envVars); // AGVN: a game that did not come up twice
+            com.winlator.cmod.agvn.AgvnFontConfig.apply(envVars, shortcut, imageFs.getRootDir()); // AGVN: a game without its text
             // AGVN: lookups of missing files on shared storage, from each folder's list (libagvnfastdir.so)
             com.winlator.cmod.agvn.AgvnFastDir.apply(envVars, imageFs.wineprefix, container.drivesIterator(), imageFs.getTmpDir());
 
@@ -1617,6 +1620,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     if (pauseIcon != null) pauseIcon.setImageResource(R.drawable.icon_play);
                 }
                 isPaused = !isPaused;
+                agvnRest(isPaused); // AGVN
                 agvnPausedCover.setPaused(isPaused); // AGVN
                 com.winlator.cmod.agvn.AgvnMenuRail.paused(btItemPause, isPaused); // AGVN
                 drawerLayout.closeDrawers();
@@ -2477,7 +2481,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
     }
 
     /**
-     * AGVN: while the game is stopped (the player left the app, the screen went off) what still ran for it rests: the
+     * AGVN: while the game is stopped (the player left the app, the screen went off, ⏸) what still ran for it rests: the
      * sound output (agvn/AgvnAudioRest) and the X server's cursor check, 60 times a second until the app restarted.
      * Players found AGVN costly on battery in the background (09/10/2026).
      */
@@ -2951,6 +2955,7 @@ public class XServerDisplayActivity extends AppCompatActivity {
             com.winlator.cmod.agvn.AgvnGamePause.resumed();
             ProcessHelper.resumeAllWineProcesses();
             isPaused = false;
+            agvnRest(false);
             agvnPausedCover.setPaused(false);
         }
         preloaderDialog.showOnUiThread(R.string.shutdown);
@@ -3263,6 +3268,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
                     registryEditor.setStringValue("Software\\Wine\\Drivers", "Audio", "alsa");
                 } else if (audioDriver.equals("pulseaudio") || audioDriver.equals("pulse-audio-gn")) {
                     registryEditor.setStringValue("Software\\Wine\\Drivers", "Audio", "pulse");
+                } else if (audioDriver.equals(com.winlator.cmod.agvn.AgvnDirectAudio.DRIVER)) { // AGVN: no server of the app's
+                    registryEditor.setStringValue("Software\\Wine\\Drivers", "Audio", audioDriver);
                 }
             }
             container.putExtra("audioDriver", audioDriver);

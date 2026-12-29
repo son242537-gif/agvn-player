@@ -54,7 +54,7 @@ public class AgvnSwitchNamesTest {
     };
     /** Sent, and not for a package: the system's own, the app's own code, and Ren'Py's start on Android. */
     private static final Set<String> ELSEWHERE = Set.of("HOME", "USER", "PATH", "PREFIX", "TMPDIR", "DISPLAY", "LC_ALL",
-            "LD_LIBRARY_PATH", "LD_PRELOAD", "SteamGameId", "FAKE_EVDEV_DIR", "FAKE_EVDEV_VIBRATION",
+            "LD_LIBRARY_PATH", "LD_PRELOAD", "ANDROID_DNS_MODE", "SteamGameId", "FAKE_EVDEV_DIR", "FAKE_EVDEV_VIBRATION",
             "ANDROID_APK", "ANDROID_PRIVATE", "ANDROID_PUBLIC", "ANDROID_OLD_PUBLIC");
     /** Names a package does not know, and why. A line that is no longer true fails the test too. */
     private static final String[][] KNOWN = {

@@ -287,7 +287,8 @@ Ba mục nhóm C chưa làm được ngay dù luật đã cho:
 - MTool có chạy được KiriKiri 2.30 bản Trung đang lỗi ở AGVN: app của họ ghi "chưa hỗ trợ các bản KiriKiri 2 cũ".
 - Runtime RGSS, Godot, Unity của GVNVH; mọi phiên bản thành phần của GameHub.
 - Tốc độ và độ tương thích thật của cả ba app: không có số đo nào.
-- Các biến heap của Proton mà GameHub đặt (`WINE_HEAP_DELAY_FREE`...): Wine của AGVN chưa chắc đọc.
+- Các biến heap của Proton mà GameHub đặt (`WINE_HEAP_DELAY_FREE`...): Wine của AGVN có đọc (29/12/2026, `ntdll.dll` của cả ba
+  Proton), nay là cách sửa `heap-safe`. Còn chưa biết: nó làm game chậm đi bao nhiêu trên máy.
 
 ## F. Winlator-Ludashi (bản gốc) và GameNative, đọc mã nguồn 15/12/2026
 

@@ -138,6 +138,10 @@ public final class AgvnRepairAsk {
     private void notOn(Properties state) {
         String label = AgvnRepair.label(state);
         AgvnRepairCheck.untry(activity, shortcut, state);
+        AgvnMidiFix.search(activity, shortcut, AgvnRepair.symptom(state), () -> offerFirst(state, label));
+    }
+
+    private void offerFirst(Properties state, String label) {
         AgvnProblemCatalog.Finding f =
                 AgvnDoctor.catalog(activity).finding(AgvnRepair.symptom(state), AgvnGodotGame.params(shortcut));
         List<AgvnFixes.Fix> left = f != null ? AgvnRepair.left(activity, shortcut, f, state) : Collections.emptyList();

@@ -52,6 +52,45 @@ Cần một game Unity đã chơi được, có phim, có thanh trượt (âm l�
 11. Mở app ghi chú trong cửa sổ nổi của máy (không phải của app) cạnh game Windows, gõ vài chữ: ghi lại game chạy tiếp, đứng
     hay văng, và `adb shell dumpsys activity activities | grep -i resumed` lúc đó. Chạm lại vào game: phím ảo vẫn ăn. Chạy
     tốt thì mới thêm một dòng vào Hướng dẫn.
+12. "Ưu tiên luồng chính của game", trên POCO và trên một máy MediaTek. Chọn game chậm vì CPU (HUD báo GPU dưới 85%), "Giới hạn
+   FPS" để Tắt, rút sạc, máy nguội. Đứng một chỗ trong cảnh đông vật nhất: **tắt 3 phút, bật 3 phút, tắt 3 phút, bật 3 phút**,
+   không thoát game, rồi tắt ô đó và "Gửi nhật ký". `su-kien.txt` có bốn dòng `Ưu tiên luồng chính của game …`, chép vào bảng.
+   Nhân nào mạnh thì xem xung từng cụm trong `thiet-bi.txt`.
+
+   | Máy, game | Quãng | FPS | Luồng chính (% một nhân) | Chạy trên nhân | Mức ưu tiên cao | Nhiệt pin |
+   |---|---|---|---|---|---|---|
+   | | tắt 1 | | | | | |
+   | | bật 1 | | | | | |
+   | | tắt 2 | | | | | |
+   | | bật 2 | | | | | |
+
+   Cả hai lần bật đều hơn hai lần tắt từ 5% FPS, trên cả hai máy: giữ ô này. "Mức ưu tiên cao" gần 0 khi bật là máy không cho.
+13. "Khớp nhịp màn hình": một game Windows giữ được trên 40 FPS, "Giới hạn FPS" 30. Đứng ở một cảnh có chuyển động, chạy
+   `python .\tools\agvn\do-nhip-khung.py 300` hai lần: ô đó tắt, rồi bật. Làm ở màn 60, 90 và 120 Hz (chọn trong Cài đặt của
+   máy), rồi một lần 60 FPS trên màn 60 Hz. Chép hai số "đúng nhịp" và "đứng lâu hơn" vào bảng.
+
+   | Máy, game, màn | Tắt: đúng nhịp / lâu hơn | Bật: đúng nhịp / lâu hơn | Dòng `Đứng hình` lúc bật |
+   |---|---|---|---|
+   | | | | |
+
+   Sau đó chơi 30 phút với ô bật, "Gửi nhật ký". Dòng `Đứng hình` nào ghi `có thể do giới hạn FPS giữ game`, hoặc `game đứng
+   chờ, gần như không chạy`, là lỗi của ô này: để tắt và gửi tệp. Không dòng nào như vậy, và "đúng nhịp" khi bật trên 97% mà
+   hơn hẳn khi tắt ở cả ba tần số, thì có thể bật sẵn (`AgvnFramePacing.enabled`).
+14. Hãng máy có tự hạ hình, khoá FPS của AGVN không (mục 5 ở cuối `hieu-nang-moi-may.md`). Hai, ba hãng máy, Android 13 trở lên.
+    - Hãng đã đặt gì: `adb shell device_config get game_overlay com.agvn.player` (chép lại kết quả, `null` là không đặt gì).
+      Chế độ đang dùng: dòng `chế độ game Android` trong `thiet-bi.txt`, và chỗ AGVN trong Game Turbo hay Game Booster của máy.
+    - Chơi một game Windows, HUD bật, "Giới hạn FPS" Tắt. Mỗi chế độ của Game Turbo 3 phút ở cùng một cảnh, thoát game rồi
+      mở lại sau mỗi lần đổi: ghi FPS và chụp màn hình, phóng to xem chữ có mờ đi không.
+    - Muốn thấy cảnh "bị hạ" trông thế nào: `adb shell device_config put game_overlay com.agvn.player
+      mode=2,downscaleFactor=0.7:mode=3,downscaleFactor=0.5` (một dòng), `adb shell cmd game mode performance com.agvn.player`,
+      mở lại app. **Xong phải trả lại:** `adb shell cmd game mode standard com.agvn.player`, rồi `device_config put` đúng giá
+      trị đã chép, hoặc `adb shell device_config delete game_overlay com.agvn.player` nếu lúc đầu là `null`.
+
+    | Máy, Android | Hãng đặt sẵn | FPS và hình ở từng chế độ | Bị hạ hình hay khoá FPS? |
+    |---|---|---|---|
+    | | | | |
+
+    Có máy bị: chọn B (từ chối). Không máy nào: để như bây giờ.
 
 ## 2. "Tự sửa lỗi" từ đầu tới cuối
 
@@ -72,6 +111,16 @@ Cần một game DirectX đang chạy tốt.
 2. Đổi đuôi một tệp ảnh thành `.exe`, thêm vào rồi mở: "File chạy của game không đúng định dạng".
 3. Game Unity văng mà đứng hình: "Game bị lỗi và đã dừng", 10 giây sau tự đóng; về thư viện có cách sửa, thử một cách.
 4. Game báo "The current resolution is too low" ở Siêu nhẹ: thư viện có nút đổi "Đồ họa" sang Thấp, bấm thì game chạy.
+5. Thiếu MFC, OpenAL, PhysX: cần một game 32-bit dùng MFC (exe nạp `mfc100.dll`...) và chép `vcredist_x86.exe` cùng đời vào
+   thư mục game. Mở: tắt, thư viện nói "Game thiếu file mfc100.dll" có nút "Lấy mfc100.dll từ bộ cài…". Bấm: game chạy,
+   `su-kien.txt` có dòng `Thư viện lấy từ bộ cài`, cạnh exe có `mfc100.dll`. Làm lại với `oalinst.exe` và một bộ cài PhysX:
+   hai loại này chưa có bộ cài nào để thử trên PC.
+6. "Cho game dùng bộ nhớ theo cách dễ tính hơn": một game Windows đang chạy tốt và một game hay văng bất chợt. Báo "Game tự tắt, văng ra",
+   thử tới cách đó, mở lại. `moi-truong.txt` có `WINE_HEAP_DELAY_FREE=1` và `WINE_HEAP_ZERO_MEMORY=1`. Ghi FPS và RAM ở cùng một chỗ, trước
+   và sau, rồi chơi game hay văng 30 phút: còn văng không.
+7. Game có lớp bảo vệ (`gpShell.dll` cạnh file chạy): "Thêm game" có dòng "Lưu ý: game này có lớp bảo vệ…". Mở, đợi màn đen 20 giây,
+   "Thoát game": thư viện nói "Game có lớp bảo vệ mà app chưa chạy được", chỉ có "Gửi nhật ký". Rồi thử chính game đó ở môi trường
+   Proton 10 và Proton 11 (chưa ai thử): lên được hình ở bản nào thì ghi lại và gửi nhật ký, để bỏ lời báo cho bản đó.
 
 ## 4. RPG Maker MV, MZ ("Chạy nhẹ")
 
@@ -117,6 +166,37 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    trước. `su-kien.txt` ghi `hình của phim chép từng hàng (libagvnmovie.so)` và `chờ GPU ghi xong từng khung phim`. Vẫn sọc
    thì ghi lại dòng `Phim trong game: …`. Một phim 1920x1080 đã đạt trên POCO ngày 29/12/2026; cần thêm phim cỡ khác và một
    máy Adreno đời 6xx hoặc 7xx.
+6. Môi trường dùng chung tệp của Wine (`AgvnWineLinks`), đang tắt. Tạo hai môi trường Proton 9, một cái bật "Môi trường nhẹ
+   hơn khoảng 400 MB". So "Dung lượng" của hai cái, và chỗ trống của máy trước và sau: cái bật nhẹ hơn chừng 450 MB.
+   Nhân bản 5 game vào cái bật (DirectX 9, 11, 12, game 32-bit, game DirectDraw), mỗi game chơi vài phút rồi đổi qua lại
+   DXVK 1.10.3, 2.x, WineD3D và DDraw, mỗi lần mở lại. Rồi chạy `vcredist_x86.exe`, `vcredist_x64.exe` trong cái bật.
+   Sau mỗi lần, `su-kien.txt` phải ghi `File của Wine đổi từ khi có môi trường: 0/…`, và game ở môi trường cũ vẫn chạy. Làm
+   lại với Proton 10. Đạt hết thì đổi `AgvnWineLinks.EVERY` thành `true`.
+7. "Chặn mạng của game" (`AgvnNoNetwork`): một game Windows có màn đăng nhập, bảng tin hay bảng xếp hạng. Tắt: game vào mạng
+   như cũ. Bật, mở lại: game báo mất mạng ngay, không treo; chuột, bàn phím ảo, tay cầm, tiếng, phim vẫn chạy;
+   `su-kien.txt` ghi `Chặn mạng của game (libagvnnonetwork.so)`, nhật ký Wine không có dòng `without the kernel's filter`.
+   Bấm một nút mở trang web trong game: trình duyệt của máy không mở. Thử một máy Android 10 hay 11 (Linux cũ hơn 5.7).
+8. Tiếng trễ và tiếng rè theo từng đường tiếng. Chưa khách nào báo trễ qua Bluetooth, nên đo trước rồi mới sửa tiếp. Cần một tai
+   nghe Bluetooth thật, một máy thứ hai quay chậm 240 hình/giây, và một game Windows ở Proton 10 có tiếng ngay khi bấm
+   (nút menu, tiếng súng).
+   - Đổi đường tiếng: PulseAudio-GN và ALSA trong "Cấu hình". Đường thẳng: "Tự sửa lỗi" → "Không có tiếng, tiếng rè hoặc lắp" →
+     "Phát tiếng thẳng ra Android". Mở lại game sau mỗi lần đổi. Đúng đường thì
+     `adb shell dumpsys media.audio_flinger` có luồng của app lúc có tiếng.
+   - Độ trễ: máy thứ hai quay cả ngón tay lẫn tiếng (loa máy; với tai nghe thì để một bên sát micro). Đếm số hình từ lúc nút
+     đổi hình tới lúc sóng tiếng bật lên, chia 240. Đo 5 lần, lấy số giữa. Làm thêm một app khác (YouTube, một game Android) với
+     cùng tai nghe: phần đó là của tai nghe, app không bớt được.
+   - Rè: chơi cảnh nặng 5 phút trên một máy yếu, đếm số lần rè hay khựng tiếng.
+   - Mỗi đường tiếng, lúc đang có nhạc: cắm rồi tháo tai nghe, bấm ⏸ 10 giây, sang app khác 1 phút, gọi vào máy. Sau mỗi lần
+     tiếng phải còn, đúng cao độ (không nhanh, không chậm). Thử một game 32-bit và một máy Mali.
+
+   | Máy, game | Đường tiếng | Trễ loa (ms) | Trễ Bluetooth (ms) | Số lần rè / 5 phút | Mất tiếng ở bước nào |
+   |---|---|---|---|---|---|
+   | | PulseAudio-GN | | | | |
+   | | ALSA | | | | |
+   | | Thẳng ra Android | | | | |
+
+   Đường thẳng bớt trễ từ 40 ms trở lên hoặc hết rè, không mất tiếng ở bước nào: giữ cách sửa, và có thể thêm vào danh sách
+   "Driver âm thanh". Mất tiếng hay lệch cao độ ở một bước: bỏ `audio-direct` khỏi `report-sound` trong `game-problems.json`.
 
 ## 8. Hết RAM, nóng, hết pin
 
@@ -134,6 +214,18 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    - Làm trên hai máy khác chip. Chơi lại cùng một chỗ hai lần mà không đổi gì, ghi FPS cả hai lần: lệch quá 15% thì mức này
      còn thấp, phải nâng `AgvnTuneRules.BETTER`.
 6. Game "Chạy nhẹ" trên màn 120 Hz: `adb shell dumpsys SurfaceFlinger | grep -i refresh` ra 60 Hz khi chơi, thoát thì như cũ.
+7. Nghe điện thoại giữa game, một game Windows để PulseAudio rồi để ALSA: gọi vào máy, nghe 1 phút, cúp, quay lại game. Game
+   chạy tiếp và **còn tiếng**. Làm lại: đang chơi thì cắm rồi rút tai nghe. Máy tự tắt game lúc đang gọi thì gửi nhật ký.
+8. Nút tạm dừng ⏸: `adb shell dumpsys media.audio_flinger | grep -i -A3 standby` lúc đang chơi rồi sau khi bấm ⏸ 5 giây: đường tiếng
+   của app nghỉ (`Standby: yes`), cả PulseAudio lẫn ALSA. Bấm ⏸ lần nữa: có tiếng lại ngay. Bấm ⏸, sang app khác, quay lại:
+   game vẫn dừng, tiếng vẫn nghỉ. Bấm ⏸ rồi "Thoát game": thoát bình thường.
+9. Pin qua đêm: sạc 100%, rút dây, tắt Wi-Fi. Đêm 1: mở game Windows, tắt màn hình, 8 giờ. Đêm 2: bấm ⏸ rồi tắt màn hình. Đêm 3:
+   không mở app. Trước mỗi đêm `adb shell dumpsys batterystats --reset`, sáng ghi % pin và
+   `adb shell dumpsys batterystats com.agvn.player`. Hai đêm đầu hơn đêm 3 từ 5% trở lên thì gửi các tệp đó. Sáng dậy game
+   còn đó hay đã bị máy tắt cũng ghi lại.
+10. Game tự chọn đồ họa theo bộ nhớ hình: 5 game (hai Unreal, hai Unity, một engine khác), mỗi game **xoá cài đặt đồ họa đã
+    lưu** trước mỗi lần. "Bộ nhớ thiết bị tối đa" để 0, 4096 rồi 2048: ghi mức game tự chọn, FPS và một ảnh cùng một chỗ.
+    Không game nào đổi mức thì bỏ cách "Báo cho game là máy có … MB bộ nhớ hình".
 
 ## 9. Chữ, khung hình, thư mục có dấu
 
@@ -154,6 +246,9 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    `thiet-bi.txt` có dòng `Driver vẽ ảnh mẫu`: trên máy vẽ tốt là `sai 0 / 0 / 0 điểm`, và phần lớn trong 12 ảnh bị ngắt
    thật. Số ảnh bị ngắt là 0 thì phép thử chưa bắt được lỗi cần bắt trên máy đó: ghi lại đời máy. Nên có một máy
    Adreno 710, 720 hoặc 722.
+8. Phông của app: 5 game Windows chữ đang đúng (một game cũ vẽ chữ kiểu Windows, một game Nhật, một game Trung, một game Việt hóa,
+   một game Unity). "Chữ lỗi, ô vuông, ký tự lạ" → tới cách "Cho game dùng phông chữ có sẵn trong app". Chụp cùng một màn trước
+   và sau: ghi game nào chữ đổi nét, mất dấu hay lệch dòng, và lần mở lâu thêm mấy giây. "Vẫn còn lỗi": chữ về như cũ.
 
 ## 10. KiriKiri
 
@@ -178,11 +273,15 @@ Việt. Chưa có kết quả máy nào.
 3. Chạy bằng Windows, thêm mới một game 1280×720: hộp xem trước, phần "Chi tiết", ghi "Độ phân giải: 1280x1024", hình được phóng vừa màn hình.
 4. Game đen mãi lúc mở: chừng 30 giây sau có "Đổi màn hình game thành 1280×1024". Bấm, mở lại: có hình.
 5. Phim không phát: "Phim trong game không phát được" có "Bỏ qua phim" và "Chạy lại bằng Wine mới", thử cả hai.
+6. "Vẽ phim của game KiriKiri trong khung hình của game": một game KiriKiri Z có phim mở đầu phát được. Báo "Hoạt ảnh, video hoặc hiệu
+   ứng không chạy", chọn cách đó, mở lại: phim nằm trong hình game, có tiếng, hết phim vào menu. Ghi phim mượt hơn hay kém hơn.
 
 ## 11. Unreal, Godot
 
 1. Thêm một game Unreal: app chọn đúng tệp `…-Shipping.exe`, vào chơi được; FPS, RAM, nhiệt không kém bản trước.
 2. Unreal báo "Feature Level 11.0" hoặc "GameThread timed out", bấm OK: thư viện nói đúng lỗi, thử nút đầu.
+   Unreal 5 tắt sớm và `su-kien.txt` ghi `Game nạp d3d12.dll của Wine`: nút "Cho game Unreal vẽ bằng DirectX 11" đứng trước nút VKD3D.
+   Bấm, mở lại: game vào menu. Game báo không có DirectX 11 thì "Vẫn còn lỗi" bỏ tham số `-dx11`.
 3. Godot chạy bằng Windows: "Game chậm, giật, lag" → cách đầu là "Chạy nhẹ". Save còn; "Vẫn còn lỗi" thì về Windows.
 4. Godot "Chạy nhẹ" có đốm đen: cách đầu là đổi giữa Vulkan và OpenGL. Game có Spine: nhân vật Spine cử động.
 

@@ -36,11 +36,13 @@ public class AgvnDoctorTest {
             "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address", AgvnStartHang.FIX,
             AgvnUnityGc.FIX, AgvnGoodParts.FIX, AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH, AgvnTurnipChips.HINT,
             AgvnSmcFix.OFF, AgvnSmcFix.FULL, AgvnWineRtp.FIX, AgvnLargeAddress.LESS, "unity-gfx-direct", "fex-new",
-            "memory-opaque", "memory-ahb", "dxvk-sarek"));
+            "memory-opaque", "memory-ahb", "dxvk-sarek", AgvnDx12.FIX, AgvnDirectDraw.CNC, AgvnDirectDraw.D7VK,
+            "runtime-mfc", "runtime-openal", "runtime-physx", AgvnFontConfig.FIX, AgvnVramTold.FIX, AgvnDirectAudio.FIX,
+            AgvnMidiFix.FIX, AgvnEngineRules.HEAP, AgvnEngineRules.UNREAL_11, AgvnEngineRules.MOVIE));
     private static final Set<String> CONDITIONS = new HashSet<>(Arrays.asList("failed", "no-start", "crash", "ended",
             "ended-early", "godot-switched", "changed", "small-screen", "killed-low-memory", "killed-background", "low-ram",
             "ram-saved", "live", "light", "script-error", "page-crash", "frozen", "reported", "module-code",
-            "closed-on-start", "froze", "chromium", "helper-exe", "media-new", "gpu-room", "killed-ram-limit",
+            "closed-on-start", "froze", "chromium", "helper-exe", "guarded", "media-new", "gpu-room", "killed-ram-limit",
             "swapchain-last", "gpu-stopped", "dotnet-crash", "movie-end", "windows", "at-rest", "loading"));
     static AgvnProblemCatalog catalog;
 
@@ -415,7 +417,7 @@ public class AgvnDoctorTest {
                 "0:00:00.124088125 22712 0xb40000773b2cc9e0 WARN                    WINE wg_parser.c:1466:pad_removed_cb: No pin matching pad \"src_0\" found.",
                 "0:00:00.145314219 22712 0xb40000773b2cf500 WARN                    WINE wg_parser.c:999:sink_event_cb: Ignoring \"stream-start\" event."));
         assertEquals("movie-crash", found(ev));
-        assertEquals(Arrays.asList("wine-new", "emulator-stable", "wine-11", "wine-old", "send-logs"),
+        assertEquals(Arrays.asList("wine-new", "emulator-stable", "kirikiri-movie", "wine-11", "wine-old", "send-logs"),
                 catalog.byId("movie-crash").fixes);
         assertFalse("not a good run", ev.good());
         ev.exitKnown = true;

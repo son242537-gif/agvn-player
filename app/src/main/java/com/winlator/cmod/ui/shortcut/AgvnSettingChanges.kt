@@ -22,7 +22,8 @@ import kotlinx.coroutines.withContext
  * khuyến nghị" leaves alone. By the ids of [AgvnSettingLevels].
  */
 private val settingValues: Map<String, (ShortcutEditorStateV2) -> Any?> = mapOf(
-    "audio" to { it.audio }, "fullscreen" to { it.fullscreen }, "dxvkHud" to { it.dxvkHud }, "locale" to { it.lcAll },
+    "audio" to { it.audio }, "fullscreen" to { it.fullscreen }, "noNetwork" to { it.noNetwork },
+    "dxvkHud" to { it.dxvkHud }, "locale" to { it.lcAll },
     "midi" to { it.midiSoundFont }, "screen" to { it.screen.lowercase() }, "renderer" to { it.renderer },
     "surfaceFormat" to { it.surfaceFormat }, "trueDisplayX" to { it.trueDisplayX },
     "displayXPerformance" to { it.displayXPerformanceMode }, "displayXRefresh" to { it.displayXPresentAtRefreshRate },

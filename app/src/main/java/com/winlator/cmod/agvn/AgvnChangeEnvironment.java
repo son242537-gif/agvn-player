@@ -23,7 +23,8 @@ import java.util.List;
  * "Môi trường chạy" in a game's settings: the game goes to the environment picked, at once and with its saves
  * ({@link AgvnGameMove}). It was copied there and stayed here too: the library showed it twice under one name, and the
  * one in the new environment had none of its saves. Where another game has its saves in the same place, the player is
- * asked first: these may be replaced.
+ * asked first: these may be replaced. So is the player of a .NET game that would not open there
+ * ({@link AgvnWineMono#staysOnNine}).
  */
 public final class AgvnChangeEnvironment {
     private static final String TAG = "AGVN", PROFILE = "profile/";
@@ -43,7 +44,31 @@ public final class AgvnChangeEnvironment {
             message(a, a.getString(R.string.agvn_nc_lib_move_taken, target.getName(), s.name));
             return;
         }
-        go(a, s, target, done, false);
+        ifItRunsThere(a, s, target, R.string.agvn_nc_lib_move_anyway, () -> go(a, s, target, done, false));
+    }
+
+    /**
+     * {@code go}, also for a game that needs .NET when the player wants it in {@code target} although it does not run on
+     * the Wine there; {@code anyway} names that choice. UI thread.
+     */
+    static void ifItRunsThere(Activity a, Shortcut s, Container target, int anyway, Runnable go) {
+        if (!AgvnWine10.newer(target)) {
+            go.run();
+            return;
+        }
+        new Thread(() -> {
+            boolean stays = AgvnWineMono.staysOnNine(s); // reads its exe
+            a.runOnUiThread(() -> {
+                if (a.isFinishing() || a.isDestroyed()) return;
+                if (!stays) {
+                    go.run();
+                    return;
+                }
+                new AlertDialog.Builder(a).setMessage(a.getString(R.string.agvn_nc_net_not_there, target.getName()))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .setPositiveButton(anyway, (d, w) -> go.run()).show();
+            });
+        }, "AgvnChangeEnvironment").start();
     }
 
     /** {@code asked}: the player knows of the game there that saves in the same place, and wants the move. */
