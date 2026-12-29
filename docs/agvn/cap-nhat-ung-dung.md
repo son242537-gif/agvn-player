@@ -194,6 +194,20 @@ Muốn cài bằng cáp thì dùng đúng APK trong `build\agvn-update`. Bản d
 và Android báo `INSTALL_FAILED_UPDATE_INCOMPATIBLE` khi cài đè. Chạy một lần
 `setx AGVN_KEYSTORE_PROPS "C:\AGVN\Keys\keystore.properties"` rồi mở cửa sổ PowerShell mới để bản dựng tay cũng ký đúng khoá.
 
+## Mỗi tuần: ca hỗ trợ trên 1.000 lượt tải
+
+Để thấy bản mới có làm khách đỡ hỏng hay không. Xuất sổ ca hỗ trợ ra tệp CSV có ba cột "ngày", "bản", "nhóm" (thêm "xong"
+cũng được), để ngoài kho mã vì đó là chuyện của khách, rồi chạy:
+
+```powershell
+python .\tools\agvn\bang-do.py C:\AGVN\ca-ho-tro.csv
+```
+
+Script đọc lượt tải công khai trên GitHub (máy mới cài và máy cập nhật đều tính) rồi in bảng theo bản, theo nhóm lỗi, theo
+tuần. GitHub chỉ cho tổng số tới lúc đó, nên bảng theo tuần có từ lần chạy thứ hai: chạy mỗi tuần một lần, cùng một ngày
+trong tuần. Giữ nguyên tên nhóm (kẹt lúc mở, màn đen hoặc văng, lỗi script, chạm và phím, hình và phim, cài và cập nhật,
+chậm và nóng) thì bốn tuần liền mới so được trước và sau một đợt sửa.
+
 ## Gói nền: làm nhẹ, và giữ bản của mình
 
 APK gói sẵn hai gói lớn mà mọi game Windows cần: bộ hệ thống (`imagefs.tar.zst`) và Proton 9. Bản dựng tải chúng từ kho
