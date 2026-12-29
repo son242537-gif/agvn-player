@@ -69,8 +69,11 @@ final class AgvnAddAll {
         return out;
     }
 
+    /** Null while there is no environment to add a game to. */
     private static List<Candidate> look(Context ctx, List<AgvnImportEntry> rows) {
-        List<Shortcut> library = new ContainerManager(ctx).loadShortcuts();
+        ContainerManager manager = new ContainerManager(ctx);
+        if (manager.getContainers().isEmpty()) return null;
+        List<Shortcut> library = manager.loadShortcuts();
         List<Game> has = new ArrayList<>();
         for (Shortcut s : library) has.add(new Game(AgvnGameVersions.title(s.name, AgvnImportTwin.folderOf(s)), AgvnGameVersions.exeOf(s)));
         List<Candidate> games = plain(rows, AgvnProfileCatalog.get(ctx), has);
@@ -80,10 +83,6 @@ final class AgvnAddAll {
 
     /** {@code rows}: the list "Chưa thêm" as the player sees it. */
     static void start(MainActivity a, List<AgvnImportEntry> rows, AgvnAdded.Screen screen) {
-        if (new ContainerManager(a).getContainers().isEmpty()) {
-            AgvnSaveDialogs.message(a, a.getString(R.string.agvn_import_no_container));
-            return;
-        }
         AlertDialog wait = busy(a);
         AgvnImportDialog.IO.execute(() -> {
             List<Candidate> found = Collections.emptyList();
@@ -96,7 +95,8 @@ final class AgvnAddAll {
             a.runOnUiThread(() -> {
                 if (a.isFinishing() || a.isDestroyed()) return;
                 wait.dismiss();
-                ask(a, games, rows.size() - games.size(), screen);
+                if (games == null) AgvnSaveDialogs.message(a, a.getString(R.string.agvn_import_no_container));
+                else ask(a, games, rows.size() - games.size(), screen);
             });
         });
     }
