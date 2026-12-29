@@ -85,7 +85,7 @@ public class AgvnWebPackTest {
         File index = AgvnHtmlGame.indexFor(dir, Engine.RPGMAKER_MV);
         assertEquals(new File(pages, "www/index.html"), index);
         assertEquals("its saves go by the game's folder", dir, AgvnLightGame.folderOf(index));
-        assertEquals(new File(pages, "www/save"), AgvnSaveLocations.inGameFolder(dir, "RPGMAKER_MV").get(0).dir);
+        assertEquals("where the exe has them", new File(dir, "www/save"), AgvnSaveLocations.inGameFolder(dir, "RPGMAKER_MV").get(0).dir);
         assertEquals("the exe still starts it on Windows", "Game.exe", GameExeResolver.resolveExe(dir, Engine.RPGMAKER_MV));
         List<File> games = AgvnGameScanner.find(Collections.singletonList(new AgvnGameScanner.Root(dir.getParentFile(), 4))).games;
         assertTrue(games.contains(dir));
@@ -161,6 +161,83 @@ public class AgvnWebPackTest {
         for (String name : MV) files.put(name, content(name));
         File dir = game("enigma", "Game.exe", enigma(files, 0));
         isMv(dir, unpacked(dir));
+    }
+
+    @Test
+    public void whatLiesBesideTheExeIsTheGamesToo() throws Exception {
+        Map<String, byte[]> files = new LinkedHashMap<>();
+        for (String name : MV) files.put(name, content(name));
+        File dir = game("loose", "Game.exe", enigma(files, 0)), song = new File(dir, "www/audio/bgm/a.ogg"), save = new File(dir, "www/save/file1.rpgsave");
+        for (File file : new File[]{song, save, new File(dir, "lng.txt"), new File(dir, "www/data/Map001.json"), new File(dir, "www/data/System.json")})
+            AgvnUnpackFixtures.write(file, AgvnUnpackFixtures.bytes("loose"));
+        File www = new File(unpacked(dir), "www");
+        assertEquals(song, AgvnHtmlFiles.fileFor(www, "/audio/bgm/a.ogg"));
+        assertEquals("in its other format", song, AgvnHtmlFiles.fileFor(www, "/audio/bgm/a.m4a"));
+        assertEquals("above www", new File(dir, "lng.txt"), AgvnHtmlFiles.fileFor(www, "/lng.txt"));
+        assertEquals("the packed one first", new File(www, "data/System.json"), AgvnHtmlFiles.fileFor(www, "/data/System.json"));
+        assertNull(AgvnHtmlFiles.fileFor(www, "/audio/bgm/b.ogg"));
+        assertNull("not above the game", AgvnHtmlFiles.resolve(www, "/../../../loose/lng.txt"));
+        assertEquals(song.getParentFile(), AgvnHtmlFs.find(www, "/audio/bgm"));
+        assertEquals("loose", new AgvnHtmlSaves(AgvnWebPackPlace.savesIn(www)).read("file1.rpgsave"));
+        assertEquals(save.getParentFile(), AgvnSaveLocations.inGameFolder(dir, "RPGMAKER_MV").get(0).dir);
+        assertEquals("another game has its saves by its page", dir, AgvnWebPackPlace.savesIn(dir));
+    }
+
+    @Test
+    public void savesThatCamePackedAreTheFirstOnes() throws Exception {
+        String[] names = Arrays.copyOf(MV, MV.length + 1);
+        names[MV.length] = "www/save/config.rpgsave";
+        File dir = game("saves", "package.nw", zip(names)), save = new File(dir, "www/save/config.rpgsave");
+        isMv(dir, unpacked(dir));
+        assertArrayEquals(content(names[MV.length]), AgvnUnpackFixtures.readBytes(save));
+
+        AgvnUnpackFixtures.write(save, AgvnUnpackFixtures.bytes("the player's"));
+        names[0] = "Package.json";
+        AgvnUnpackFixtures.write(new File(dir, "package.nw"), zip(names));
+        AgvnWebPack.find(dir, null).unpack(dir, QUIET, -1);
+        assertArrayEquals(AgvnUnpackFixtures.bytes("the player's"), AgvnUnpackFixtures.readBytes(save));
+    }
+
+    @Test
+    public void aNewVersionIsUnpackedInPlaceOfTheOldPages() throws Exception {
+        for (String packed : new String[]{"package.nw", "Game.exe"}) {
+            byte[] exe = packed.equals("Game.exe") ? AgvnUnpackFixtures.bytes("MZ the whole of NW.js") : new byte[0];
+            File dir = game("new " + packed, packed, join(exe, zip(MV))), file = new File(dir, packed), pages = unpacked(dir);
+            assertTrue(file.setLastModified(1_000_000_000_000L));
+            assertNull("moved to the card: another time, the same file", AgvnWebPackMark.changed(dir));
+
+            byte[] broken = zip(MV);
+            broken[new String(broken, StandardCharsets.ISO_8859_1).indexOf("www/data/System.json") + 25] ^= 0x55;
+            AgvnUnpackFixtures.write(file, join(exe, broken));
+            // the list at the end tells nothing of it, the bytes do
+            assertEquals(file, AgvnWebPackMark.changed(dir));
+            try (AgvnWebPack pack = AgvnWebPack.find(dir, null)) {
+                pack.unpack(dir, QUIET, -1);
+                fail();
+            } catch (AgvnUnpackException e) {
+                assertTrue("the pages of before stay", new File(pages, "www/img/絵.png").isFile());
+            }
+
+            String[] names = MV.clone();
+            names[4] = "www/img/new.png";
+            AgvnUnpackFixtures.write(file, join(exe, zip(names)));
+            assertEquals(file, AgvnWebPackMark.changed(dir));
+            assertEquals(pages, AgvnWebPack.find(dir, null).unpack(dir, QUIET, -1));
+            assertTrue(new File(pages, "www/img/new.png").isFile());
+            assertFalse("nothing of the old ones", new File(pages, "www/img/絵.png").exists());
+            assertNull(AgvnWebPackMark.changed(dir));
+            assertNull(AgvnWebPack.find(dir, new File(dir, "Game.exe")));
+            String[] left = dir.list((d, name) -> name.contains("agvn"));
+            assertArrayEquals("no second folder, nothing hidden", new String[]{"agvn-web"}, left);
+        }
+    }
+
+    @Test
+    public void onlyNwjsOwnFilesAreLeftOut() throws Exception {
+        String[] names = {"package.json", "index.html", "js/rmmz_core.js", "credits.html", "locales/en.json", "locales/vi/translation.json",
+                "locales/vi.pak", "locales/vi.pak.info"};
+        File pages = unpacked(game("texts", "package.nw", zip(names)));
+        for (int i = 0; i < names.length; i++) assertEquals(names[i], i < 6, new File(pages, names[i]).exists());
     }
 
     @Test

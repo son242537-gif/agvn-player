@@ -93,4 +93,8 @@
     <string name="agvn_nc_nen_web_progress">Membongkar %1$s · %2$d%%</string>
     <string name="agvn_nc_nen_web_done">%1$s selesai dibongkar. Ketuk untuk menambahkan game ke perpustakaan.</string>
     <string name="agvn_nc_nen_web_failed">Game ini belum bisa dibongkar. Kamu tetap bisa menambahkannya dan menjalankannya dengan Windows.</string>
+    <string name="agvn_nc_nen_web_again_ask">Game ini sekarang punya versi lain, tapi Mode Ringan masih memakai versi yang dibongkar sebelumnya.\n\nBongkar lagi untuk memainkan versi baru? Perlu ruang %1$s lagi, HP masih punya %2$s. Save tetap ada. Kalau dulu kamu menambahkan terjemahan atau patch ke game ini, mungkin perlu ditambahkan lagi.</string>
+    <string name="agvn_nc_nen_web_again_yes">Bongkar lagi</string>
+    <string name="agvn_nc_nen_web_again_done">%1$s selesai dibongkar lagi.</string>
+    <string name="agvn_nc_nen_web_again_failed">Game ini sekarang punya versi lain, tapi aplikasi belum bisa membongkarnya lagi, jadi Mode Ringan masih memainkan versi lama. Untuk memainkan versi baru, pindahkan game ke Windows.</string>
 </resources>

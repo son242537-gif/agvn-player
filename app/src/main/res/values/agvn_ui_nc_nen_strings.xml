@@ -109,4 +109,8 @@
     <string name="agvn_nc_nen_web_progress">Đang bung %1$s · %2$d%%</string>
     <string name="agvn_nc_nen_web_done">Đã bung xong %1$s. Chạm để thêm game vào thư viện.</string>
     <string name="agvn_nc_nen_web_failed">Chưa bung được game này. Bạn vẫn thêm và chạy được bằng Windows.</string>
+    <string name="agvn_nc_nen_web_again_ask">Game này đã có bản khác, nhưng \"Chạy nhẹ\" vẫn dùng bản đã bung lần trước.\n\nBung lại để chơi bản mới nhé? Cần thêm %1$s chỗ trống, máy còn %2$s. Save vẫn còn. Nếu trước đây bạn đã chép thêm bản dịch, bản vá cho game này thì có thể phải chép lại.</string>
+    <string name="agvn_nc_nen_web_again_yes">Bung lại</string>
+    <string name="agvn_nc_nen_web_again_done">Đã bung lại xong %1$s.</string>
+    <string name="agvn_nc_nen_web_again_failed">Game này đã có bản khác nhưng app chưa bung lại được, nên \"Chạy nhẹ\" vẫn chơi bản cũ. Muốn chơi bản mới, hãy đổi game sang chạy bằng Windows.</string>
 </resources>

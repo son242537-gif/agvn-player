@@ -21,7 +21,7 @@ lại AGVN Player, app thấy tệp nén mới trong thư mục Download và m�
 - Cách cũ vẫn còn: bấm vào tệp đã tải (hoặc thông báo của trình duyệt) rồi chọn AGVN Player.
 - Đang giải nén mà app bị tắt (vuốt tắt, hết pin): lần mở app sau hiện hộp "Có phần giải nén dở" kèm dung lượng, có nút
   "Giải nén lại" (khi tệp nén còn trong máy) và "Xóa". Đóng hộp thì app không hỏi lại về phần đó. Đang dán trong Quản lý
-  tệp, hay đang chép bản vá, mà app bị tắt cũng vậy: hộp "Có phần chép dở", chỉ có "Xóa".
+  tệp, đang chép bản vá, hay đang bung game web để "Chạy nhẹ", mà app bị tắt cũng vậy: hộp "Có phần chép dở", chỉ có "Xóa".
 - Bộ nhiều tệp nén riêng (`Game.part1.zip`, part2...) mà máy không đủ chỗ cho cả tệp nén lẫn game: khi xóa dần thì vừa, app
   hỏi đúng một câu "Không đủ chỗ cho cả bộ", nói rõ thấy mấy tệp và tệp cuối là tệp nào. Chỉ khi người chơi đồng ý, app mới giải xong tệp nào xóa tệp đó, trừ tệp cuối.
   Dừng giữa chừng thì phần đã giải được giữ lại, và hộp "Có phần giải nén dở" có nút "Giải nén tiếp".

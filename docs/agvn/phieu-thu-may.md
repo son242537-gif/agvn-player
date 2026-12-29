@@ -193,8 +193,10 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 18. "Thêm game" một game web đóng gói, mỗi kiểu một game: `package.nw` cạnh exe; cả game nằm trong exe của NW.js; exe
     đóng bằng Enigma Virtual Box. App hỏi "Bung ra để chạy nhẹ" với số chỗ cần. Bung: hộp thêm game ghi "Chạy nhẹ", vào
     game đủ hình, tiếng, lưu rồi mở lại còn save; thư mục game có thêm `agvn-web`, tệp exe không đổi. Đổi sang Windows ở
-    trang của game: vẫn chạy. Thêm lại game đó và chọn "Chạy bằng Windows": như trước đây. Máy gần đầy: app nói thiếu bao
-    nhiêu, không để lại tệp nào.
+    trang của game: vẫn chạy, và với exe Enigma thì còn save của "Chạy nhẹ" (cùng nằm ở `www/save` cạnh exe). Thêm lại game
+    đó và chọn "Chạy bằng Windows": như trước đây. Máy gần đầy: app nói thiếu bao nhiêu, không để lại tệp nào. Thay
+    `package.nw` bằng bản khác rồi thêm lại game, hoặc chép bằng "Chép bản dịch, bản vá": app hỏi "Bung lại", xong thì chơi
+    bản mới, save vẫn còn. Đang bung mà tắt app: lần mở sau có hộp "Có phần chép dở".
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

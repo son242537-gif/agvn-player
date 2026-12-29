@@ -8,7 +8,10 @@ import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * fs.readdirSync and fs.statSync of html-compat.js, which a page game written for NW.js calls to scan a folder (a mod
@@ -52,18 +55,28 @@ final class AgvnHtmlFs {
         File[] children = f.listFiles();
         if (children == null) return missing();
         StringBuilder sb = new StringBuilder("[");
-        for (File c : children) entry(sb, c.getName(), c.isDirectory());
+        Set<String> names = new HashSet<>();
+        for (File c : children) {
+            entry(sb, c.getName(), c.isDirectory());
+            names.add(c.getName().toLowerCase(Locale.ROOT));
+        }
+        File loose = AgvnWebPackPlace.beside(root), same = loose != null ? walk(loose, path(urlPath)) : null;
+        File[] more = same != null ? same.listFiles() : null; // the exe reads both as one folder
+        if (more != null) for (File c : more) if (names.add(c.getName().toLowerCase(Locale.ROOT))) entry(sb, c.getName(), c.isDirectory());
         return json(sb.append(']').toString());
     }
 
     /**
      * The file or folder of game path {@code urlPath} under {@code root} (the root itself for "/"), or null; also with
-     * a first folder named as the root left out ({@link AgvnHtmlFiles#withoutRootName}).
+     * a first folder named as the root left out ({@link AgvnHtmlFiles#withoutRootName}), and beside the exe of a game
+     * whose pages were unpacked ({@link AgvnWebPackPlace#beside}).
      */
     static File find(File root, String urlPath) {
         File found = walk(root, urlPath);
         String inRoot = found == null ? AgvnHtmlFiles.withoutRootName(root, urlPath) : null;
-        return inRoot != null ? walk(root, inRoot) : found;
+        if (inRoot != null) found = walk(root, inRoot);
+        File loose = found == null ? AgvnWebPackPlace.beside(root) : null;
+        return loose != null ? find(loose, urlPath) : found;
     }
 
     /** As {@link #find}, with the root's own name taken as any other. */

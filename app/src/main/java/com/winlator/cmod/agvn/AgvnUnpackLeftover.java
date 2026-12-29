@@ -69,10 +69,11 @@ final class AgvnUnpackLeftover {
         }
     }
 
-    /** What {@link AgvnFilePaste} or {@link AgvnPatch} works in, no link. */
+    /** What {@link AgvnFilePaste}, {@link AgvnPatch} or {@link AgvnWebPack} works in, no link. */
     private static boolean isCopy(File file) {
         File parent = file.getParentFile();
         boolean named = file.getName().equals(AgvnFilePaste.PARTIAL)
+                || parent != null && file.equals(AgvnWebPackPlace.work(parent))
                 || parent != null && parent.getName().equals(AgvnPatch.DIR) && file.equals(AgvnPatch.staging(parent.getParentFile()));
         return named && file.exists() && !AgvnFilePaste.isLink(file);
     }

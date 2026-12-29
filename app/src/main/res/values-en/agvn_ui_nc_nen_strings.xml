@@ -93,4 +93,8 @@
     <string name="agvn_nc_nen_web_progress">Unpacking %1$s · %2$d%%</string>
     <string name="agvn_nc_nen_web_done">%1$s is unpacked. Tap to add the game to your library.</string>
     <string name="agvn_nc_nen_web_failed">This game could not be unpacked. You can still add it and run it with Windows.</string>
+    <string name="agvn_nc_nen_web_again_ask">This game now has a different version, but Lite Run still uses the one unpacked before.\n\nUnpack it again to play the new version? This needs %1$s more space; the phone has %2$s free. Your saves stay. If you added a translation or patch to this game before, you may have to add it again.</string>
+    <string name="agvn_nc_nen_web_again_yes">Unpack again</string>
+    <string name="agvn_nc_nen_web_again_done">%1$s is unpacked again.</string>
+    <string name="agvn_nc_nen_web_again_failed">This game now has a different version, but the app could not unpack it again, so Lite Run still plays the old one. To play the new version, switch the game to Windows.</string>
 </resources>

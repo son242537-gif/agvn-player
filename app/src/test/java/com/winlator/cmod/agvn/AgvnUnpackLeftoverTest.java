@@ -119,6 +119,14 @@ public class AgvnUnpackLeftoverTest {
         assertTrue(AgvnUnpackLeftover.ofCopy(AgvnUnpackLeftover.copying(staging, "viet.zip", 1)).delete());
         assertTrue(new File(old, "a.dll").isFile());
 
+        // of a web game only the pages that were not all unpacked
+        File pages = new File(games, "Hoa/agvn-web"), half = AgvnWebPackPlace.work(new File(games, "Hoa"));
+        AgvnUnpackFixtures.write(new File(pages, "index.html"), new byte[10]);
+        AgvnUnpackFixtures.write(new File(half, "www/a.bin"), new byte[10]);
+        assertNull(AgvnUnpackLeftover.ofCopy(AgvnUnpackLeftover.copying(pages, "Hoa", 1)));
+        assertTrue(AgvnUnpackLeftover.ofCopy(AgvnUnpackLeftover.copying(half, "Hoa", 1)).delete());
+        assertTrue(new File(pages, "index.html").isFile());
+
         // nothing else is taken for one, whatever a note says
         for (File other : new File[]{old, old.getParentFile(), staging.getParentFile(), game, download})
             assertNull(other.getPath(), AgvnUnpackLeftover.ofCopy(AgvnUnpackLeftover.copying(other, "x", 1)));

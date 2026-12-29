@@ -92,8 +92,7 @@ final class AgvnSaveLocations {
         switch (engine) {
             case "RENPY": folder(out, gameDir, "game/saves"); break;
             case "RPGMAKER_MV":
-                String pages = AgvnWebPack.folder(gameDir) != null ? AgvnWebPack.FOLDER + "/" : "";
-                folder(out, gameDir, pages + (new File(gameDir, pages + "www").isDirectory() ? "www/save" : "save"));
+                folder(out, gameDir, new File(AgvnWebPack.filesOf(gameDir), "www").isDirectory() ? "www/save" : "save");
                 break;
             case "WOLFRPG":
             case "SRPG_STUDIO": folder(out, gameDir, "Save"); break;

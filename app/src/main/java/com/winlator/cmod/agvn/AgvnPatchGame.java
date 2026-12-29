@@ -148,7 +148,7 @@ public final class AgvnPatchGame {
             }
         }, told -> told, told -> {
             if (told == null) Toast.makeText(a, R.string.agvn_ui_app_fm_cancelled, Toast.LENGTH_SHORT).show();
-            else say(a, told);
+            else say(a, told).setOnDismissListener(d -> AgvnWebPackOffer.replaced(a, dir, title));
         });
     }
 
@@ -158,7 +158,7 @@ public final class AgvnPatchGame {
         });
     }
 
-    private static void say(MainActivity a, String text) {
-        new AlertDialog.Builder(a).setMessage(text).setPositiveButton(R.string.agvn_close, null).show();
+    private static AlertDialog say(MainActivity a, String text) {
+        return new AlertDialog.Builder(a).setMessage(text).setPositiveButton(R.string.agvn_close, null).show();
     }
 }

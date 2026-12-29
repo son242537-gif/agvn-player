@@ -2,7 +2,6 @@
 package com.winlator.cmod.agvn;
 
 import com.winlator.cmod.agvn.AgvnArchiveReader.Item;
-import com.winlator.cmod.agvn.AgvnUnpackException.Reason;
 
 import java.io.File;
 import java.io.IOException;
@@ -14,13 +13,16 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * A web game whose pages are packed: in a package.nw beside the exe or in the exe itself, as NW.js takes them
  * ({@link AgvnWebPackZip}), or in an exe of Enigma Virtual Box ({@link AgvnWebPackEnigma}). "Chạy nhẹ" reads files, so
- * such a game ran on Windows only. Its pages are unpacked once, into {@link #FOLDER} in the game's folder, without the
- * parts of NW.js; from then on the game is known by them ({@link GameExeResolver#detectEngine}) and runs as any other.
- * The files it came with are never written to: Windows still runs them. Pure Java (JVM-testable); reads the storage.
+ * such a game ran on Windows only. Its pages are unpacked, into {@link #FOLDER} in the game's folder, without the parts
+ * of NW.js; from then on the game is known by them ({@link GameExeResolver#detectEngine}) and runs as any other. What
+ * lies loose beside the exe and the saves stay there, where Windows has them too ({@link AgvnWebPackPlace}). The files
+ * the game came with are never written to: Windows still runs them. When they are replaced, the pages are old
+ * ({@link AgvnWebPackMark}). Pure Java (JVM-testable); reads the storage.
  */
 final class AgvnWebPack implements AgvnArchiveReader {
     /** In the game's folder; never renamed: games in the library start from there. */
@@ -28,18 +30,22 @@ final class AgvnWebPack implements AgvnArchiveReader {
     /** NW.js itself, beside the pages when a whole game is packed. */
     private static final List<String> RUNTIME_ENDS = Arrays.asList(".dll", ".exe", ".pak");
     private static final List<String> RUNTIME = Arrays.asList("icudtl.dat", "natives_blob.bin", "snapshot_blob.bin",
-            "v8_context_snapshot.bin", "credits.html", "debug.log");
-    private static final List<String> RUNTIME_FOLDERS = Arrays.asList("locales/", "swiftshader/", "pnacl/");
+            "v8_context_snapshot.bin", "debug.log");
+    private static final List<String> RUNTIME_FOLDERS = Arrays.asList("swiftshader/", "pnacl/");
+    /** NW.js's own texts: a game may keep its languages in a folder of that name too. */
+    private static final Pattern RUNTIME_TEXTS = Pattern.compile("locales/[^/]+\\.pak(\\.info)?");
 
     private final AgvnArchiveReader packed;
+    private final File exe;
     /** The files that are unpacked, and where each is in {@link #packed}. */
     private final List<Item> items = new ArrayList<>();
     private final List<Integer> at = new ArrayList<>();
     /** What they take. */
     final long bytes;
 
-    private AgvnWebPack(AgvnArchiveReader packed, String root) {
+    private AgvnWebPack(AgvnArchiveReader packed, String root, File exe) {
         this.packed = packed;
+        this.exe = exe;
         long sum = 0;
         List<Item> all = packed.items();
         for (int i = 0; i < all.size(); i++) {
@@ -57,6 +63,7 @@ final class AgvnWebPack implements AgvnArchiveReader {
 
     private static boolean runtime(String path) {
         for (String folder : RUNTIME_FOLDERS) if (path.startsWith(folder)) return true;
+        if (RUNTIME_TEXTS.matcher(path).matches()) return true;
         if (path.contains("/")) return false;
         for (String end : RUNTIME_ENDS) if (path.endsWith(end)) return true;
         return RUNTIME.contains(path);
@@ -74,13 +81,16 @@ final class AgvnWebPack implements AgvnArchiveReader {
         return dir != null ? dir : gameDir;
     }
 
-    /** The pages packed in {@code gameDir} or in its {@code exe}, when "Chạy nhẹ" can run them; else null. To be closed. */
+    /**
+     * The pages packed in {@code gameDir} or in its {@code exe}, when "Chạy nhẹ" can run them; else null, as when they
+     * are unpacked already and no others have come since. To be closed.
+     */
     static AgvnWebPack find(File gameDir, File exe) {
-        if (folder(gameDir) != null) return null;
-        File nw = new File(gameDir, "package.nw");
-        AgvnWebPack found = nw.isFile() ? of(() -> AgvnWebPackZip.open(nw)) : null;
-        if (found == null && exe != null && exe.isFile()) found = of(() -> AgvnWebPackZip.open(exe));
-        return found != null || exe == null ? found : of(() -> AgvnWebPackEnigma.open(exe));
+        File nw = new File(gameDir, AgvnWebPackMark.NW), from = folder(gameDir) != null ? AgvnWebPackMark.exe(gameDir) : exe;
+        if (folder(gameDir) != null && AgvnWebPackMark.changed(gameDir) == null) return null;
+        AgvnWebPack found = nw.isFile() ? of(() -> AgvnWebPackZip.open(nw), from) : null;
+        if (found == null && from != null && from.isFile()) found = of(() -> AgvnWebPackZip.open(from), from);
+        return found != null || from == null ? found : of(() -> AgvnWebPackEnigma.open(from), from);
     }
 
     private interface Opener {
@@ -88,14 +98,14 @@ final class AgvnWebPack implements AgvnArchiveReader {
         AgvnArchiveReader open() throws IOException;
     }
 
-    private static AgvnWebPack of(Opener opener) {
+    private static AgvnWebPack of(Opener opener, File exe) {
         AgvnArchiveReader packed = null;
         AgvnWebPack found = null;
         try {
             packed = opener.open();
             String root = packed != null ? root(packed.items()) : null;
             if (root != null) {
-                AgvnWebPack pack = new AgvnWebPack(packed, root);
+                AgvnWebPack pack = new AgvnWebPack(packed, root, exe);
                 if (pack.runs()) found = pack;
             }
         } catch (IOException | AgvnUnpackException | RuntimeException e) {
@@ -148,16 +158,13 @@ final class AgvnWebPack implements AgvnArchiveReader {
     }
 
     /**
-     * Unpacks them into {@link #FOLDER}, which is there only once all of it is, and closes the pack. {@code freeBytes}:
-     * the room to count on, -1 to ask the storage (tests).
+     * Unpacks them into {@link #FOLDER}, which is there only once all of it is, and closes the pack. The pages unpacked
+     * from an older one are gone then, not before. {@code freeBytes}: the room to count on, -1 to ask the storage (tests).
      */
     File unpack(File gameDir, AgvnUnpack.Listener listener, long freeBytes) throws AgvnUnpackException {
         AgvnArchiveKind.Volumes named = new AgvnArchiveKind.Volumes();
         named.baseName = FOLDER;
-        File dir = AgvnUnpack.write(this, named, false, gameDir, listener, freeBytes).dir;
-        if (dir.equals(folder(gameDir)) && AgvnHtmlGame.indexFor(gameDir, GameExeResolver.detectEngine(gameDir)) != null) return dir;
-        AgvnUnpackFiles.delete(dir); // no game after all: it would only take room
-        throw new AgvnUnpackException(Reason.DAMAGED);
+        return AgvnWebPackPlace.settle(gameDir, AgvnUnpack.write(this, named, false, gameDir, listener, freeBytes).dir, exe);
     }
 
     @Override

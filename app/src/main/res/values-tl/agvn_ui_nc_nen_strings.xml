@@ -93,4 +93,8 @@
     <string name="agvn_nc_nen_web_progress">Ina-unpack ang %1$s · %2$d%%</string>
     <string name="agvn_nc_nen_web_done">Na-unpack na ang %1$s. I-tap para idagdag ang laro sa library.</string>
     <string name="agvn_nc_nen_web_failed">Hindi na-unpack ang larong ito. Puwede mo pa rin itong idagdag at patakbuhin sa Windows.</string>
+    <string name="agvn_nc_nen_web_again_ask">May ibang bersyon na ang larong ito, pero ang dating na-unpack pa rin ang gamit ng Magaang Takbo.\n\nI-unpack ulit para malaro ang bagong bersyon? Kailangan ng %1$s pang espasyo; %2$s pa ang libre sa phone. Mananatili ang mga save. Kung naglagay ka dati ng salin o patch sa larong ito, baka kailangan mo itong ilagay ulit.</string>
+    <string name="agvn_nc_nen_web_again_yes">I-unpack ulit</string>
+    <string name="agvn_nc_nen_web_again_done">Na-unpack na ulit ang %1$s.</string>
+    <string name="agvn_nc_nen_web_again_failed">May ibang bersyon na ang larong ito, pero hindi ito na-unpack ulit ng app, kaya ang luma pa rin ang nilalaro sa Magaang Takbo. Para malaro ang bagong bersyon, ilipat ang laro sa Windows.</string>
 </resources>
