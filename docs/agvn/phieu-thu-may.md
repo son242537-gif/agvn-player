@@ -48,6 +48,9 @@ Cần một game Unity đã chơi được, có phim, có thanh trượt (âm l�
    ô nhỏ: hết tiếng. Phóng to lại: phím và HUD về đủ.
 10. Bật "Tự ẩn phím ảo khi không chạm", để yên 5 giây rồi chạm đúng chỗ một nút: phím hiện lại, game không nhận nút đó.
     Chạm lần nữa: nút ăn.
+11. Mở app ghi chú trong cửa sổ nổi của máy (không phải của app) cạnh game Windows, gõ vài chữ: ghi lại game chạy tiếp, đứng
+    hay văng, và `adb shell dumpsys activity activities | grep -i resumed` lúc đó. Chạm lại vào game: phím ảo vẫn ăn. Chạy
+    tốt thì mới thêm một dòng vào Hướng dẫn.
 
 ## 2. "Tự sửa lỗi" từ đầu tới cuối
 
@@ -80,6 +83,7 @@ Cần một game MV, một game MZ. Phần vẽ bản đồ viết lại từ b�
 5. Bật HUD, kéo sang góc khác, thoát, mở lại: HUD ở góc đó, xoay dọc cũng vậy. Chạm nhanh vào HUD: game nhận cú chạm.
 6. "Cửa sổ nổi": game chạy tiếp trong ô nhỏ, chỉ có hình. Tắt rồi mở màn hình: vẫn chạy. Đóng ô nhỏ: hết tiếng. Lúc còn ô
    nhỏ mà mở game khác trong app: game trước ra lại, có một dòng báo.
+7. Mở app ghi chú trong cửa sổ nổi của máy cạnh game: ghi lại game chạy tiếp hay đứng, như bước 11 của lượt 1.
 
 ## 5. Ren'Py 8 và 7 ("Chạy nhẹ")
 
