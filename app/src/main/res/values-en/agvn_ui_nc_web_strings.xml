@@ -43,6 +43,7 @@
     <string name="agvn_nc_move_done">The saves came along.</string>
     <string name="agvn_nc_move_failed">The saves could not be moved. The old saves are untouched.</string>
     <string name="agvn_nc_move_nowhere">The Windows version has never been opened, so it cannot take the saves yet. Open the game with Windows once, then change how it runs again.</string>
+    <string name="agvn_nc_move_shared">The saves were not brought along: on Windows, another game in the library keeps its saves in the same place, and the two could get mixed up.</string>
     <string name="agvn_nc_plugins">Game add-ons (plugins)</string>
     <string name="agvn_nc_plugins_fix">Try turning off a game add-on (plugin)</string>
     <string name="agvn_nc_plugins_off">Turn off the faulty part</string>

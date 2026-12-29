@@ -43,6 +43,7 @@
     <string name="agvn_nc_move_done">Đã mang save theo.</string>
     <string name="agvn_nc_move_failed">Chưa mang được save. Save cũ vẫn còn nguyên.</string>
     <string name="agvn_nc_move_nowhere">Bản Windows chưa mở lần nào nên chưa nhận được save. Mở game bằng Windows một lần, rồi đổi cách chạy lại từ đầu.</string>
+    <string name="agvn_nc_move_shared">Không mang save theo: ở bản Windows, một game khác trong thư viện lưu chung chỗ với game này, mang theo có thể làm lẫn save của hai game.</string>
     <string name="agvn_nc_plugins">Phần mở rộng (plugin) của game</string>
     <string name="agvn_nc_plugins_fix">Tắt thử phần mở rộng (plugin) của game</string>
     <string name="agvn_nc_plugins_off">Tắt thử phần lỗi</string>

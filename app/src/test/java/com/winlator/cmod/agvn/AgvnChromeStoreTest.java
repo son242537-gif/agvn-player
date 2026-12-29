@@ -65,19 +65,20 @@ public class AgvnChromeStoreTest {
         File dir = sample(new File(tmp.getRoot(), "leveldb"));
         AgvnChromeStore store = AgvnChromeStore.open(dir);
         Map<String, String> values = store.values();
-        values.remove("last");
+        String last = values.remove("last");
         values.put("game_sf", "ba");
         char[] large = new char[70_000]; // over three blocks of the log
         Arrays.fill(large, 'ữ');
         values.put("new", new String(large));
         values.put("none", "");
         byte[] table = Files.readAllBytes(new File(dir, "000005.ldb").toPath());
-        store.replace(values);
+        store.put(values);
+        values.put("last", last); // another game made with the same tool may have it
         assertEquals(values, AgvnChromeStore.open(dir).values());
         assertEquals(6, dir.list().length);
         assertEquals(true, new File(dir, "000010.log").isFile());
         assertArrayEquals(table, Files.readAllBytes(new File(dir, "000005.ldb").toPath()));
-        store.replace(values);
+        store.put(values);
         assertEquals("nothing new, nothing written", 6, dir.list().length);
     }
 

@@ -32,6 +32,11 @@ final class AgvnTyranoSav {
         return m.find();
     }
 
+    /** True for a key of the page that is such a save. */
+    static boolean is(String key) {
+        return FILE.matcher(key + ".sav").matches();
+    }
+
     /** The saves in {@code dir}, by the page's keys. */
     static Map<String, String> read(File dir) throws IOException {
         Map<String, String> out = new TreeMap<>();
@@ -43,7 +48,7 @@ final class AgvnTyranoSav {
 
     /** Those of {@code values} that are such saves, as files in {@code dir}. */
     static void write(Map<String, String> values, File dir, AgvnSaveCopy copy) throws IOException {
-        for (Map.Entry<String, String> e : values.entrySet()) if (FILE.matcher(e.getKey() + ".sav").matches())
+        for (Map.Entry<String, String> e : values.entrySet()) if (is(e.getKey()))
             copy.add(new ByteArrayInputStream(e.getValue().getBytes(StandardCharsets.UTF_8)), new File(dir, e.getKey() + ".sav"),
                     System.currentTimeMillis());
     }

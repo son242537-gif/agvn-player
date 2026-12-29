@@ -49,11 +49,13 @@ final class AgvnChromeStore {
         return out;
     }
 
-    /** The page has {@code values} and nothing else, from the game's next start on Windows. */
-    void replace(Map<String, String> values) throws IOException {
+    /**
+     * The page has {@code values} too, from the game's next start on Windows. What else is there stays: games made with one
+     * tool can share this storage, and it may be another one's saves ({@link AgvnPageNames}).
+     */
+    void put(Map<String, String> values) throws IOException {
         Map<String, byte[]> changes = new TreeMap<>();
         Map<String, String> had = values();
-        for (String key : had.keySet()) if (!values.containsKey(key)) changes.put(start + AgvnLevelBytes.text(bytes(key)), null);
         for (Map.Entry<String, String> e : values.entrySet())
             if (!e.getValue().equals(had.get(e.getKey()))) changes.put(start + AgvnLevelBytes.text(bytes(e.getKey())), bytes(e.getValue()));
         db.add(changes);

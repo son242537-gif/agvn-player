@@ -43,6 +43,7 @@
     <string name="agvn_nc_move_done">Save sudah dibawa.</string>
     <string name="agvn_nc_move_failed">Save belum bisa dibawa. Save lama tetap utuh.</string>
     <string name="agvn_nc_move_nowhere">Versi Windows belum pernah dibuka, jadi belum bisa menerima save. Buka game dengan Windows sekali, lalu ubah lagi cara menjalankannya dari awal.</string>
+    <string name="agvn_nc_move_shared">Save tidak dibawa: di versi Windows, game lain di pustaka menyimpan di tempat yang sama dengan game ini, jadi save keduanya bisa tercampur.</string>
     <string name="agvn_nc_plugins">Tambahan game (plugin)</string>
     <string name="agvn_nc_plugins_fix">Coba matikan tambahan game (plugin)</string>
     <string name="agvn_nc_plugins_off">Matikan bagian yang error</string>

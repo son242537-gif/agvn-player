@@ -18,6 +18,7 @@ final class AgvnRelaunch {
     private AgvnRelaunch() {}
 
     static void start(Activity a, Shortcut s) {
+        if (AgvnPageSaveMove.before(a, s, () -> start(a, s))) return; // the fix changed the way a page game runs
         if (XrActivity.isEnabled(a)) {
             XrActivity.openIntent(a, s.container.id, s.file.getPath());
             return;

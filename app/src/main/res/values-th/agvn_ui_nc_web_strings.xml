@@ -43,6 +43,7 @@
     <string name="agvn_nc_move_done">นำเซฟมาแล้ว</string>
     <string name="agvn_nc_move_failed">ยังนำเซฟไปไม่ได้ เซฟเดิมยังอยู่ครบ</string>
     <string name="agvn_nc_move_nowhere">ยังไม่เคยเปิดเวอร์ชัน Windows จึงยังรับเซฟไม่ได้ เปิดเกมด้วย Windows หนึ่งครั้ง แล้วเปลี่ยนวิธีรันใหม่ตั้งแต่ต้น</string>
+    <string name="agvn_nc_move_shared">ไม่ได้นำเซฟไปด้วย เพราะในเวอร์ชัน Windows มีอีกเกมในคลังเกมเก็บเซฟไว้ที่เดียวกับเกมนี้ เซฟของสองเกมอาจปนกัน</string>
     <string name="agvn_nc_plugins">ส่วนเสริมของเกม (ปลั๊กอิน)</string>
     <string name="agvn_nc_plugins_fix">ลองปิดส่วนเสริมของเกม (ปลั๊กอิน)</string>
     <string name="agvn_nc_plugins_off">ปิดส่วนที่ผิดพลาด</string>

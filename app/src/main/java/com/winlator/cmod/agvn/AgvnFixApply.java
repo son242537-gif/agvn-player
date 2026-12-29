@@ -149,6 +149,7 @@ final class AgvnFixApply {
             }
             case "run-windows": // for a problem the game has on "Chạy nhẹ", which is then not offered back to it
                 s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, fix.to);
+                s.putExtra(AgvnPageSaveMove.EXTRA, "1");
                 AgvnRunMode.markLightFailed(a, s);
                 break;
             case "rgss-light":
@@ -164,6 +165,7 @@ final class AgvnFixApply {
             case "page-light": // the next start is the page's, in Chạy nhẹ (AgvnElectronGame)
                 s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, AgvnHtmlGame.RUNNER_HTML);
                 s.putExtra(AgvnHtmlGame.EXTRA_INDEX, fix.to);
+                s.putExtra(AgvnPageSaveMove.EXTRA, "1");
                 break;
             case "rgss-frameskip":
                 s.putExtra(AgvnRgssFiles.EXTRA_FRAME_SKIP, fix.to);

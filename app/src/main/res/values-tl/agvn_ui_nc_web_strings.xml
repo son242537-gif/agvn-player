@@ -43,6 +43,7 @@
     <string name="agvn_nc_move_done">Nadala na ang mga save.</string>
     <string name="agvn_nc_move_failed">Hindi nadala ang mga save. Buo pa rin ang mga dating save.</string>
     <string name="agvn_nc_move_nowhere">Hindi pa nabubuksan ang bersyong Windows kaya hindi pa ito makatanggap ng save. Buksan ang laro gamit ang Windows nang isang beses, saka palitan ulit ang paraan ng pagtakbo mula sa simula.</string>
+    <string name="agvn_nc_move_shared">Hindi dinala ang mga save: sa bersyong Windows, may ibang laro sa library na nagse-save sa parehong lugar, kaya maaaring magkahalo ang mga save ng dalawa.</string>
     <string name="agvn_nc_plugins">Mga dagdag ng laro (plugin)</string>
     <string name="agvn_nc_plugins_fix">Subukang patayin ang dagdag ng laro (plugin)</string>
     <string name="agvn_nc_plugins_off">Patayin ang may sira</string>

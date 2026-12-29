@@ -41,17 +41,16 @@ final class AgvnOldChromeStore {
         }
     }
 
-    /** The page has {@code values} and nothing else, from the game's next start on Windows. */
-    static void replace(File file, Map<String, String> values) throws IOException {
+    /** The page has {@code values} too, from the game's next start on Windows ({@link AgvnChromeStore#put}). */
+    static void put(File file, Map<String, String> values) throws IOException {
         try (SQLiteDatabase db = SQLiteDatabase.openDatabase(file.getPath(), null, SQLiteDatabase.OPEN_READWRITE)) {
             db.beginTransaction();
             try {
-                db.delete("ItemTable", null, null);
                 for (Map.Entry<String, String> e : values.entrySet()) {
                     ContentValues row = new ContentValues();
                     row.put("key", e.getKey());
                     row.put("value", e.getValue().getBytes(StandardCharsets.UTF_16LE));
-                    db.insertOrThrow("ItemTable", null, row);
+                    if (db.insertWithOnConflict("ItemTable", null, row, SQLiteDatabase.CONFLICT_REPLACE) < 0) throw new SQLiteException(e.getKey());
                 }
                 db.setTransactionSuccessful();
             } finally {
