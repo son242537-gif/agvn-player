@@ -92,6 +92,32 @@ public final class AgvnGoodConfig {
         return value == null || value.isEmpty() ? null : value;
     }
 
+    /**
+     * {@code kept} as the game runs with it in the environment {@code c}, for {@link #changed} between two sessions or
+     * two entries: where it has none of a setting from {@link #LATER} on, the environment's. The settings screen writes
+     * a switch on the game even when it is set back, and the next crash then read "Game bị lỗi với cấu hình mới". Not
+     * the MIDI sound font: "" is a choice there too (off).
+     */
+    static Map<String, String> asRun(Map<String, String> kept, Container c) {
+        Map<String, String> env = new LinkedHashMap<>();
+        env.put("fexcoreVersion", c.getFEXCoreVersion());
+        env.put("box64Version", c.getBox64Version());
+        env.put("startupSelection", String.valueOf(c.getStartupSelection()));
+        env.put("syncCpuTopology", c.isSyncCpuTopology() ? "1" : "0");
+        env.put("autoMesaGlVersionOverride", c.getExtra("autoMesaGlVersionOverride", "0"));
+        env.put("inputType", String.valueOf(c.getInputType()));
+        env.put("exclusiveXInput", c.isExclusiveXInput() ? "1" : "0");
+        for (String off : Arrays.asList("disableXinput", "enableRelativeMouse", "disableMouse", "simTouchScreen"))
+            env.put(off, "0"); // the game's alone: off
+        return asRun(kept, env);
+    }
+
+    static Map<String, String> asRun(Map<String, String> kept, Map<String, String> env) {
+        Map<String, String> ran = new LinkedHashMap<>(kept);
+        for (String key : env.keySet()) if ("".equals(kept.get(key))) ran.put(key, env.get(key));
+        return ran;
+    }
+
     @SafeVarargs
     private static List<String> join(List<String>... lists) {
         List<String> keys = new ArrayList<>();

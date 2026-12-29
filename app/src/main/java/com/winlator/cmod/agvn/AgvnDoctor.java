@@ -14,6 +14,7 @@ import java.io.Reader;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
@@ -152,9 +153,11 @@ public final class AgvnDoctor {
         }
         if (timed && AgvnRepairEnd.afterGame(ctx, s, ev, now)) return; // the fix on trial went back: its report goes on
         Properties state = AgvnGoodConfig.load(ctx, s);
-        List<String> changed = AgvnGoodConfig.changed(AgvnGoodConfig.good(state), now);
+        List<String> changed = AgvnGoodConfig.changed(AgvnGoodConfig.asRun(AgvnGoodConfig.good(state), s.container),
+                AgvnGoodConfig.asRun(now, s.container));
         // "changed" is the player's doing: not what the doctor's own fixes tried since the last good run set
-        ev.changed = AgvnGoodConfig.hasGood(state) && !AgvnGoodConfig.changedByPlayer(state, now).isEmpty();
+        ev.changed = AgvnGoodConfig.hasGood(state)
+                && !Collections.disjoint(changed, AgvnGoodConfig.changedByPlayer(state, now));
         AgvnProblemCatalog.Finding f = catalog(ctx).find(ev);
         if (timed && AgvnFailedFix.ended(state, now, AgvnRepairEnd.endedTooSoon(ev, f != null), AgvnUpdater.installedCode(ctx)))
             AgvnGoodConfig.save(ctx, s, state);

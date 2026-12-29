@@ -105,6 +105,46 @@ public class AgvnSettingsKeptTest {
         }
     }
 
+    /** DInput tried and XInput picked again: the screen wrote both on the game, though it runs as it did before. */
+    @Test
+    public void aSwitchSetBackIsNoChange() {
+        Map<String, String> env = settings("inputType", "4", "exclusiveXInput", "1", "syncCpuTopology", "0");
+        Map<String, String> game = settings("screenSize", "854x480");
+        Properties state = new Properties(), old = new Properties();
+        AgvnGoodConfig.setGood(old, new LinkedHashMap<>(game)); // as an app without these settings kept it
+        AgvnGoodConfig.setGood(state, snapshot(game));
+        game.putAll(env);
+        assertEquals(Collections.emptyList(), changedAsRun(state, game, env));
+        game.put("inputType", "8"); // DInput left on
+        assertEquals(Collections.singletonList("inputType"), changedAsRun(state, game, env));
+        assertEquals("not known", Collections.emptyList(), changedAsRun(old, game, env));
+
+        // it ran well with DInput: XInput is a change, the environment's as well as the game's own
+        AgvnGoodConfig.setGood(state, snapshot(game));
+        for (String xinput : new String[]{"", "4"}) {
+            game.put("inputType", xinput);
+            assertEquals(Collections.singletonList("inputType"), changedAsRun(state, game, env));
+        }
+    }
+
+    private static List<String> changedAsRun(Properties state, Map<String, String> game, Map<String, String> env) {
+        return AgvnGoodConfig.changed(AgvnGoodConfig.asRun(AgvnGoodConfig.good(state), env),
+                AgvnGoodConfig.asRun(snapshot(game), env));
+    }
+
+    @Test
+    public void whatAGameRunsWithWithoutItsOwnSettingIsKnown() throws Exception {
+        String config = read("agvn/AgvnGoodConfig.java");
+        Set<String> given = find(config.substring(config.indexOf("asRun(Map<String, String> kept, Container c)"),
+                config.indexOf("return asRun(kept, env);")), "\"([a-z]\\w+)\"");
+        given.add("midiSoundFont"); // "" there is a choice of the player's: off
+        List<String> keys = AgvnGoodConfig.KEYS;
+        assertEquals("new on the settings screen: its environment's value in AgvnGoodConfig.asRun",
+                new TreeSet<>(keys.subList(keys.indexOf("fexcoreVersion"), keys.size())), given);
+        for (String user : new String[]{"AgvnDoctor", "AgvnFixes", "AgvnGameTwin"})
+            assertTrue(user, read("agvn/" + user + ".java").contains("AgvnGoodConfig.asRun("));
+    }
+
     @Test
     public void theKeysAndTheHudAreNoChangeAndGoBackWithTheRest() throws Exception {
         Map<String, String> game = settings("screenSize", "854x480", "controlsProfile", "9001", "agvnControlsAuto", "1");

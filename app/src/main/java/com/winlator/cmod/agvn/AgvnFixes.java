@@ -157,7 +157,8 @@ final class AgvnFixes {
             case "restore-good": {
                 Map<String, String> now = AgvnGoodConfig.snapshot(s);
                 return AgvnGoodConfig.hasGood(state) && !AgvnGoodConfig.changed(
-                        AgvnGoodConfig.restored(AgvnGoodConfig.good(state), now), now).isEmpty()
+                        AgvnGoodConfig.asRun(AgvnGoodConfig.restored(AgvnGoodConfig.good(state), now), s.container),
+                        AgvnGoodConfig.asRun(now, s.container)).isEmpty()
                         ? new Fix(id, a.getString(R.string.agvn_fix_restore_good), null) : null;
             }
             case "reset":

@@ -563,13 +563,15 @@ có `create_local_cached_stream Failed to open … C:\windows\fonts\tahoma.ttf` 
   mọi mục của màn Cấu hình game: thêm phiên bản FEXCore và Box64, chế độ khởi động, đồng bộ cấu trúc CPU, MIDI
   SoundFont, tay cầm (XInput, DInput), chuột và giả lập màn hình cảm ứng.
   - Cấu hình nhớ từ trước đó chưa có các mục này: app để nguyên trên game, không coi là đã đổi.
+  - Mục nào trong số này game không đặt riêng thì app so bằng giá trị của môi trường, tức là thứ game thật sự chạy: bật
+    DInput rồi tắt lại không tính là đổi cấu hình, dù màn đó vẫn ghi mục ấy vào game.
   - Phím ảo và HUD: người chơi đổi cả trong lúc chơi, nên app nhớ như lúc lần chơi đó kết thúc và trả lại cùng các mục
     khác, nhưng chỉ đổi phím hay HUD thì không tính là đổi cấu hình. Bộ phím người chơi đã sửa thì ở lại trên game.
     Phím và HUD đổi trong lúc đang thử một cách sửa cũng ở lại khi app trả cấu hình về như trước.
   - Không trả lại: hai công tắc sao lưu save. Trả về "tắt" thì mất bản sao lưu người chơi mới bật.
   - "Về cấu hình gốc của AGVN" cũng đưa các mục này về như lúc thêm game. Phím ảo, HUD, ảnh bìa và save giữ nguyên.
-  - Thêm mục mới vào màn Cấu hình thì thêm vào cuối `AgvnGoodConfig.KEYS` và vào `AgvnReimport.PLAYER`:
-    `AgvnSettingsKeptTest` đọc mã của màn đó và báo hỏng khi thiếu.
+  - Thêm mục mới vào màn Cấu hình thì thêm vào cuối `AgvnGoodConfig.KEYS`, vào `AgvnGoodConfig.asRun` (giá trị của môi
+    trường) và vào `AgvnReimport.PLAYER`: `AgvnSettingsKeptTest` đọc mã của màn đó và báo hỏng khi thiếu.
 - **Cách sửa đã thử** từ lần chạy tốt gần nhất.
 - **Cách sửa làm game hỏng** (`AgvnFailedFix`, từ 29/12/2026): lần trước game không tự tắt sớm, đặt cách đó xong thì game
   văng hoặc tự tắt trong chưa tới một phút. Thanh và hộp hỏi (game chậm, đứng hình, màn hình đen, văng…) không mời lại
@@ -976,6 +978,9 @@ Cách sửa mới (một nút mới) thì cần thêm code ở `AgvnFixes` và `
       "Game không chạy ở độ phân giải 640×360" kèm nút "Đổi Đồ họa sang Thấp (854×480)". Bấm nút, game mở lại và chạy.
       Mở hộp Đồ họa, kéo về Siêu nhẹ: có dòng ⚠.
 - [ ] Đổi DXVK của một game đang chạy tốt sang bản game không chạy được. Hộp hỏi có "Dùng lại cấu hình đã chạy được".
+- [ ] Một game văng được ở chỗ biết trước, đã có một lần chơi tốt: trong Cấu hình bật DInput rồi tắt lại, mở game cho
+      văng. Hộp hỏi "Game bị lỗi và tự tắt", không phải "Game bị lỗi với cấu hình mới". Để DInput bật thì hộp hỏi câu
+      sau, có "Dùng lại cấu hình đã chạy được".
 - [ ] Game nặng trên máy yếu (GPU 100%): sau khoảng 2,5 phút, thanh "Game đang chạy chậm" hiện với nút hạ Đồ họa và
       nút Gmem. Bấm một nút: thanh "Đã lưu…" hỏi "Mở lại game ngay"; bấm thì game đóng rồi tự mở lại với cấu hình mới.
       Lần khác bấm "Để vậy, không hỏi lại": lần sau không hiện.

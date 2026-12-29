@@ -46,8 +46,9 @@ public final class AgvnGameTwin {
             for (Shortcut o : new ContainerManager(ctx).loadShortcuts()) {
                 if (runsOnWine(o.getExtra(AgvnHtmlGame.EXTRA_RUNNER))) library.add(o);
             }
-            Shortcut twin = AgvnGameVersions.twin(library, s);
-            return twin != null && differ(AgvnGoodConfig.snapshot(twin), AgvnGoodConfig.snapshot(s)) ? twin : null;
+            Shortcut twin = AgvnGameVersions.twin(library, s); // its settings as they would run here, once taken
+            return twin != null && differ(AgvnGoodConfig.asRun(AgvnGoodConfig.snapshot(twin), s.container),
+                    AgvnGoodConfig.asRun(AgvnGoodConfig.snapshot(s), s.container)) ? twin : null;
         } catch (RuntimeException e) {
             Log.w(TAG, "same game's other entry not looked for", e);
             return null;
@@ -75,7 +76,8 @@ public final class AgvnGameTwin {
     /** True when the other entry has run well with the settings it has now: its fix then goes first. */
     static boolean ranWell(Context ctx, Shortcut twin) {
         Properties state = AgvnGoodConfig.load(ctx, twin);
-        return ranWell(AgvnGoodConfig.hasGood(state), AgvnGoodConfig.good(state), AgvnGoodConfig.snapshot(twin));
+        return ranWell(AgvnGoodConfig.hasGood(state), AgvnGoodConfig.asRun(AgvnGoodConfig.good(state), twin.container),
+                AgvnGoodConfig.asRun(AgvnGoodConfig.snapshot(twin), twin.container));
     }
 
     static boolean ranWell(boolean hasGood, Map<String, String> good, Map<String, String> now) {
