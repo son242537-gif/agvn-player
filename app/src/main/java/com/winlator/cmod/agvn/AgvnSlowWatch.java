@@ -114,6 +114,7 @@ public final class AgvnSlowWatch {
             synchronized (this) {
                 samples.addLast(new Sample(fps, probe.gpuPercent(now), probe.busiestThread(now), probe.mainThread()));
                 mainFirst.sampled(probe.game(), samples.getLast()); // the strong cores for its main thread, when switched on
+                AgvnStallCause.game = probe.game(); // whose work a pause between frames is measured by
                 AgvnWineGone.seen(probe.processes(), now); // which of Wine's processes went
                 AgvnFileLoad.sample(now); // files opened, for a game black at its end (AgvnDoctor)
                 AgvnStillLoading.read(probe.readMb()); // and data read

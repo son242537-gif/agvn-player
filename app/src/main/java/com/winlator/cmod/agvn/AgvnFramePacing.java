@@ -45,7 +45,9 @@ public final class AgvnFramePacing {
 
     /**
      * True when the player switched on "Khớp nhịp màn hình" for this game. Off, the FPS limit is upstream's timer: on
-     * 01/10 one game froze 5-9 s twice in 30 s at 35-48 FPS with the vsync limit on, so it stays a choice per game.
+     * 01/10 one game froze 5-9 s twice in 30 s at 35-48 FPS with the vsync limit on. The first build of the limiter did
+     * lose buffers (the 5 s: AgvnFramePacingTest), mended since; the rest was most likely its own work, which froze it under
+     * the timer too ({@link AgvnStallCause}). It stays a choice until a phone shows it more even (phieu-thu-may.md).
      */
     public static boolean enabled(XServerRendererView view) {
         return view != null && view.isVsyncPacing();

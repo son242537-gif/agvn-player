@@ -55,6 +55,17 @@ Cần một game Unity đã chơi được, có phim, có thanh trượt (âm l�
    | | bật 2 | | | | | |
 
    Cả hai lần bật đều hơn hai lần tắt từ 5% FPS, trên cả hai máy: giữ ô này. "Mức ưu tiên cao" gần 0 khi bật là máy không cho.
+9. "Khớp nhịp màn hình": một game Windows giữ được trên 40 FPS, "Giới hạn FPS" 30. Đứng ở một cảnh có chuyển động, chạy
+   `python .\tools\agvn\do-nhip-khung.py 300` hai lần: ô đó tắt, rồi bật. Làm ở màn 60, 90 và 120 Hz (chọn trong Cài đặt của
+   máy), rồi một lần 60 FPS trên màn 60 Hz. Chép hai số "đúng nhịp" và "đứng lâu hơn" vào bảng.
+
+   | Máy, game, màn | Tắt: đúng nhịp / lâu hơn | Bật: đúng nhịp / lâu hơn | Dòng `Đứng hình` lúc bật |
+   |---|---|---|---|
+   | | | | |
+
+   Sau đó chơi 30 phút với ô bật, "Gửi nhật ký". Dòng `Đứng hình` nào ghi `có thể do giới hạn FPS giữ game`, hoặc `game đứng
+   chờ, gần như không chạy`, là lỗi của ô này: để tắt và gửi tệp. Không dòng nào như vậy, và "đúng nhịp" khi bật trên 97% mà
+   hơn hẳn khi tắt ở cả ba tần số, thì có thể bật sẵn (`AgvnFramePacing.enabled`).
 
 ## 2. "Tự sửa lỗi" từ đầu tới cuối
 

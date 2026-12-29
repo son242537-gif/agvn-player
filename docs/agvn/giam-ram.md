@@ -67,11 +67,19 @@ app ghi được từ bên ngoài game cho phần này.
     trả buffer ngay lúc khung trước lên màn. Khi đó FPS thật chỉ là ước số của tần số màn: màn 60 Hz chạy 60, 30 hoặc
     20; màn 120 Hz thêm 40 và 24. Mức không chia đều được làm tròn về ước số gần nhất, không vượt quá mức đã chọn hơn
     10% (24 và 27 trên màn 60 Hz thành 20), và ô "Giới hạn FPS" hiện cả hai số, ví dụ "25 → 20 FPS".
-  - Ô này còn thử nghiệm: ngày 01/10 một game đứng hình 5–9 giây, hai lần trong 30 giây, khi bật. Mỗi lần game ngừng gửi
-    khung hình từ 1 giây trở lên, nhật ký của lần chơi (và logcat, thẻ `AGVN`) có một dòng "Đứng hình …" ghi giới hạn FPS
-    đang chạy theo cách nào. Với khớp nhịp, dòng đó còn cho biết app có giữ bộ đệm nào của game không, tức đứng hình do
-    app hay do game (`AgvnFrameStalls`). Lúc app dừng game (người chơi rời app hoặc tắt màn hình, hay bấm nút tạm dừng
-    ⏸) không tính là đứng hình: nhật ký ghi "Rời app…" và "Game chạy tiếp sau N giây dừng…" (`AgvnGamePause`). Bản
+  - Ô này còn thử nghiệm: ngày 01/10 một game đứng hình 5–9 giây, hai lần trong 30 giây, khi bật. Có hai nguyên nhân:
+    - Đứng 5 giây rồi chạy lại, lặp mãi: lỗi của bản đầu, đánh rơi bộ đệm khi một khung chậm rồi tới một khung nhanh, game
+      hết bộ đệm và chờ tới lúc bộ giới hạn tự dừng. Đã sửa ở `e8d0ded1`, có bài thử `AgvnFramePacingTest`.
+    - Phần còn lại, có cả lần 9 giây (app đã trả hết bộ đệm ở giây thứ 5 mà gần 4 giây sau mới có khung), nhiều khả năng là
+      game tự nạp: đo lại cũng trong ngày 01/10 thì luồng chính của chính game đó bận khoảng 95% một nhân trong cả năm lần đứng, và
+      lúc dùng bộ hẹn giờ cũng đứng. Không rõ lần 9 giây là bản app trước hay sau khi sửa.
+    - Muốn bật sẵn thì phải đo trước: bật và tắt, 30 FPS trên màn 60, 90, 120 Hz, bằng `tools/agvn/do-nhip-khung.py` (lượt 1
+      của `phieu-thu-may.md`). Chỉ gợi ý tần số quét cho Android (`setFrameRate`) thì không đủ, app đã làm việc đó khi bật.
+  - Mỗi lần game ngừng gửi khung hình từ 1 giây trở lên, nhật ký của lần chơi (và logcat, thẻ `AGVN`) có một dòng
+    "Đứng hình …" ghi giới hạn FPS đang chạy theo cách nào. Với khớp nhịp, dòng đó còn cho biết app có giữ bộ đệm nào của game không, tức đứng hình do
+    app hay do game (`AgvnFrameStalls`). Cuối dòng là lúc đó game làm gì (`AgvnStallCause`, game Windows): luồng chính bận
+    thì game đang nạp hay tính, giới hạn FPS không gây ra được. Lúc app dừng game (người chơi rời app hoặc tắt màn hình,
+    hay bấm nút tạm dừng ⏸) không tính là đứng hình: nhật ký ghi "Rời app…" và "Game chạy tiếp sau N giây dừng…" (`AgvnGamePause`). Bản
     0.1.21 trở về trước tính cả lúc đó vào "Đứng hình".
   - Trong game, người chơi nâng, hạ hoặc tắt được. Khi tắt, game và menu cheat tự chỉnh FPS.
   - "Tự hạ FPS khi nóng" (`AgvnHeatFps`, sau bản 0.1.148, chưa thử máy) là công tắc ngay dưới "Giới hạn FPS", dùng chung
