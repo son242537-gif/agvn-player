@@ -1,17 +1,14 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
-import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.webkit.WebView;
-import android.widget.TextView;
 
 import com.winlator.cmod.R;
 import com.winlator.cmod.SettingsFragment;
 import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
@@ -20,8 +17,8 @@ import java.util.function.Consumer;
 
 /**
  * What the app adds to a web game's page that games ran without until now, so that it can be turned off for one game:
- * "Trang game" in the menu, on a page where one of these applies. What the player picked is kept by the game's address;
- * until then it depends on the day the game came to the library ({@link #EXTRA}).
+ * "Trang game" in the menu ({@link AgvnHtmlChoicesDialog}), on a page where one of these applies. What the player picked is
+ * kept by the game's address; until then it depends on the day the game came to the library ({@link #EXTRA}).
  *
  * <p>{@link #LAYER}, a TyranoBuilder game: html-recover.js (its picture lost for good: the page is loaded again) and
  * html-stop.js (an error that stopped it is told). For a game added from now on, and for one whose page has reported an
@@ -49,16 +46,16 @@ final class AgvnHtmlChoices {
     private static final boolean FILES_ADDED = false;
     static final String FILE = "agvn_web_page";
 
-    private final AgvnHtmlActivity activity;
-    private final SharedPreferences kept;
-    private final String host;
-    private final boolean tyrano;
+    final AgvnHtmlActivity activity;
+    final SharedPreferences kept;
+    final String host;
+    final boolean tyrano;
     /** {@link AgvnHtmlPcWindow#of}, looked for in the background: only a page that uses it, or the menu, waits for it. */
     private final Future<int[]> size;
     /** The plugins of an RPG Maker game ({@link AgvnHtmlPlugins#of}), read in the background; null for another. */
-    private final Future<List<String>> plugins;
+    final Future<List<String>> plugins;
     /** The page has written a file, or has some in the folder for them. */
-    private volatile boolean writes;
+    volatile boolean writes;
     /** What an Electron game has beside its page; null for another game. */
     final AgvnHtmlMainPart part;
     private WebView web;
@@ -80,7 +77,7 @@ final class AgvnHtmlChoices {
         kept = activity.getSharedPreferences(FILE, 0);
     }
 
-    private boolean on(String what) {
+    boolean on(String what) {
         String key = what + "." + host;
         return kept.contains(key) ? kept.getBoolean(key, false) : (what.equals(LAYER) || what.equals(WINDOW) && WINDOW_ADDED || what.equals(FILES) && FILES_ADDED) && added();
     }
@@ -135,11 +132,11 @@ final class AgvnHtmlChoices {
         return plugins == null ? "" : AgvnHtmlMusic.script(this::on) + AgvnHtmlWriting.script(this::on, asset -> FileUtils.readString(activity, asset));
     }
 
-    private int[] size() {
+    int[] size() {
         return got(size);
     }
 
-    private static <T> T got(Future<T> read) {
+    static <T> T got(Future<T> read) {
         try {
             return read != null ? read.get() : null;
         } catch (ExecutionException | InterruptedException e) {
@@ -185,61 +182,5 @@ final class AgvnHtmlChoices {
     /** True for an error of the game's scripts; a sound stopped before it began is none. */
     static boolean error(String problem) {
         return problem.startsWith("Uncaught") && !problem.contains("AbortError");
-    }
-
-    /** The menu's row, or 0 when there is nothing to choose. */
-    int label() {
-        if (plugins != null) return R.string.agvn_nc_words;
-        return tyrano || size() != null || part != null && part.there() || writes ? R.string.agvn_nc_page : 0;
-    }
-
-    void open() {
-        List<String> names = new ArrayList<>(), keys = new ArrayList<>();
-        if (tyrano) {
-            names.add(activity.getString(R.string.agvn_nc_page_layer));
-            keys.add(LAYER);
-        }
-        int[] pc = size();
-        if (pc != null) {
-            names.add(activity.getString(R.string.agvn_nc_page_window, pc[0], pc[1]));
-            keys.add(WINDOW);
-        }
-        if (part != null && part.there()) {
-            names.add(activity.getString(R.string.agvn_nc_page_main));
-            keys.add(MAIN);
-        }
-        if (writes) {
-            names.add(activity.getString(R.string.agvn_nc_page_files));
-            keys.add(FILES);
-        }
-        List<String> its = got(plugins);
-        if (its != null) {
-            List<Integer> words = new ArrayList<>();
-            AgvnHtmlWriting.rows(its, keys, words);
-            for (int word : words) names.add(activity.getString(word));
-            if (AgvnHtmlMusic.fits(activity.index())) {
-                names.add(activity.getString(R.string.agvn_nc_words_music));
-                keys.add(AgvnHtmlMusic.EARLY);
-            }
-        }
-        boolean[] now = new boolean[keys.size()];
-        for (int i = 0; i < now.length; i++) now[i] = on(keys.get(i));
-        TextView lost = new TextView(activity);
-        lost.setText(R.string.agvn_nc_reload_detail);
-        int space = Math.round(24 * activity.getResources().getDisplayMetrics().density);
-        lost.setPadding(space, space / 2, space, 0);
-        AlertDialog.Builder box = new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert);
-        if (its != null && !its.isEmpty()) box.setNeutralButton(R.string.agvn_nc_plugins, (d, w) -> AgvnHtmlPlugins.open(activity,
-                activity.index(), activity.getIntent().getStringExtra("shortcut_name"), activity::recreate, null));
-        box.setTitle(label())
-                .setMultiChoiceItems(names.toArray(new String[0]), now, (d, i, on) -> now[i] = on)
-                .setView(lost)
-                .setNegativeButton(R.string.agvn_cancel, null)
-                .setPositiveButton(R.string.agvn_nc_reload_yes, (d, w) -> {
-                    SharedPreferences.Editor edit = kept.edit();
-                    for (int i = 0; i < now.length; i++) edit.putBoolean(keys.get(i) + "." + host, now[i]);
-                    edit.apply();
-                    activity.recreate();
-                }).show();
     }
 }
