@@ -60,6 +60,50 @@ Container đã có giữ nguyên cài đặt. Lúc mở game, nếu game đặt 
 1.3, lần chạy đó dùng 1.10.3 (`AgvnDxvkPick.fitLaunch`). Nếu không, DXVK 2.x không tạo được DirectX và game báo
 thiếu DirectX 11. Turnip và driver tự cài thì giữ nguyên lựa chọn.
 
+#### DXVK 2.7.1 và bản arm64ec: đo trước, mặc định chưa đổi
+
+Hai bản dưới đây có thể tốt hơn 2.3.1 trên máy Snapdragon chạy Turnip, nhưng chưa đo trên máy nào, nên app chưa đặt sẵn
+bản nào (soát ngày 29/12/2026). Đo từng bản riêng:
+
+| Bản | Chọn ở "Phiên bản DXVK" của game | Khác 2.3.1 đang dùng ở đâu |
+|---|---|---|
+| 2.3.1 arm64ec | `2.3.1-arm64ec-gplasync`, có sẵn trong app. Cũng là cách sửa `dxvk-arm64ec` khi game chậm vì CPU | DXVK của game 64-bit chạy thẳng trên chip ARM, không qua giả lập. Game 32-bit không lợi gì, vì phần 32-bit của gói vẫn là mã x86 |
+| 2.7.1 | "Tải thêm" rồi `2.7.1-gplasync`, đủ để đo. Gói từ bản chính thức: `scripts/agvn/dxvk/make-dxvk-part.py` | Xem dưới |
+
+DXVK 2.7.1 so với 2.3.1, theo ghi chú phát hành và mã nguồn của DXVK:
+
+- **Có thể tốt hơn:** quản lý bộ nhớ viết lại, ít phân mảnh và tự trả phần không dùng (2.5); ảnh save của vài visual novel
+  hết đen (2.5); có bản sửa lỗi văng cho game AdvHD và cho game chạy ngôn ngữ tiếng Nhật (2.6); tự bật cách vẽ cho GPU di
+  động (`dxvk.tilerMode`, từ 2.6: Turnip, Qualcomm, Mali).
+- **Có thể kém đi:** không còn `dxvk.maxChunkSize` (từ 2.4.1, DXVK tự chọn cỡ khối), một trong hai phần tiết kiệm RAM mà
+  app đặt cho DXVK; `dxvk.trackPipelineLifetime` vẫn còn. Vài game nặng CPU chậm hơn từ 2.5. Bộ đệm trạng thái
+  (`DXVK_STATE_CACHE_PATH`) bị bỏ từ 2.7.
+- **Cần thêm:** driver có `VK_KHR_maintenance5` (từ 2.7). Turnip 26.2.0 và v863 trong app có; driver của máy ("System") thì
+  tùy máy. Thiếu thì DXVK báo "No adapters found", và "Tự sửa lỗi" đề nghị đổi về 1.10.3 (`dxvk-no-adapter`).
+
+Cách đo, trên một máy Snapdragon mạnh và một máy yếu, đều chạy Turnip:
+
+1. Chọn 10 game đủ kiểu: Unity 64-bit và 32-bit, Unreal 4 và 5, DirectX 9 (WOLF RPG), Direct3D 10 (SRPG Studio), visual
+   novel có ảnh save, game có phim.
+2. Mỗi game chạy lần lượt 2.3.1, 2.3.1 arm64ec, 2.7.1. Chỉ đổi "Phiên bản DXVK", rồi tắt "Async" và "Bộ đệm Async" (app
+   tự bật chúng khi chọn bản có chữ `gplasync`). Tắt "Giới hạn FPS". Mỗi bản mở hai lần và lấy số của lần sau, vì lần đầu
+   DXVK còn dựng shader.
+3. Đứng ở cùng một cảnh 3 phút rồi ghi: FPS, GPU, CPU (HUD của game); RAM trống thấp nhất và RAM cao nhất của game
+   (`tom-tat.txt` trong "Gửi nhật ký"); thời gian từ lúc bấm tới lúc có hình.
+4. Nhìn hình: màu, nhấp nháy, ảnh save, phim.
+5. Chạy lại 2–3 game ở Đồ họa Thấp để biết 2.7.1 tốn thêm bao nhiêu RAM. App chỉ đặt `dxvk.maxChunkSize` từ mức Trung
+   bình trở xuống.
+
+Bản nào hơn rõ về FPS hoặc RAM mà không game nào trong 10 game hỏng hay chậm đi thì đặt sẵn cho game mới thêm; game đã có
+giữ nguyên. Việc còn lại lúc đó:
+
+- **arm64ec:** lúc thêm game, `AgvnGameImporter` ghi bản này vào `dxwrapperConfig` của game mới (chỗ `old.isEmpty()`),
+  khi container dùng Turnip và Wine arm64ec. Không phải tải gì.
+- **2.7.1:** chạy `python scripts/agvn/dxvk/make-dxvk-part.py` (tải bản chính thức 10 MB, so SHA-256 với `pins.txt`, ra
+  `app/agvn-downloads/dxvk-2.7.1.wcp`); đưa tệp lên `thanh-phan-1`; thêm nó vào `AgvnParts` như Proton 11, cài bằng
+  `ContentsManager`. Lúc mở game, `AgvnDxvkPick.forLaunch` phải đổi về 2.3.1 khi driver thiếu `VK_KHR_maintenance5`, cũng
+  như nó đang đổi về 1.10.3 khi Vulkan dưới 1.3.
+
 ### OpenGL cho game Godot (`AgvnGlDriver.forGodot`)
 
 Game Godot 4 dùng "Compatibility" và Godot 3 dùng GLES3 đều đòi OpenGL 3.3. Nếu không có, game dừng với hộp

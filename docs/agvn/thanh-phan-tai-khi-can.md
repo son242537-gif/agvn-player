@@ -108,3 +108,6 @@ lượng và SHA-256. Test `thePartsAreTheOnesTheBuildPins` so các số đó v�
 Chưa làm, ghi lại để tính sau: bộ tiếng GeneralUser GS cho nhạc MIDI (32 MB, hiện chưa có trong APK, xem
 [`nhac-midi.md`](./nhac-midi.md)); engine Godot (23 MB) và Ren'Py cho người chỉ chơi game Windows. Hệ tệp gốc của Wine
 (185 MB) và Proton 9 (70 MB) thì mọi game Windows đều cần.
+
+DXVK 2.7.1 cũng sẽ là một thành phần tải khi cần, nếu đo thấy hơn bản đang dùng. Script làm gói đã có, app chưa mời tải:
+xem "DXVK 2.7.1 và bản arm64ec" trong [`hieu-nang-moi-may.md`](./hieu-nang-moi-may.md).
