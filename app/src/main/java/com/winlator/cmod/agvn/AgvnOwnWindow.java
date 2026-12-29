@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public final class AgvnOwnWindow {
     /** The window that drew last: its class is read once, not for each of its frames. */
-    private static final class Known {
+    static final class Known {
         final WeakReference<Window> window;
         final boolean game;
 
@@ -32,6 +32,8 @@ public final class AgvnOwnWindow {
     }
 
     private static volatile Known known;
+    /** The game's window that drew last. */
+    private static volatile WeakReference<Window> mine;
     private static final AtomicInteger updates = new AtomicInteger(), presents = new AtomicInteger(),
             presses = new AtomicInteger();
     /** The game's largest window so far. */
@@ -42,6 +44,7 @@ public final class AgvnOwnWindow {
     /** A new game starts (AgvnSessionTrack.start). */
     static void reset() {
         known = null;
+        mine = null;
         updates.set(0);
         presents.set(0);
         presses.set(0);
@@ -82,10 +85,26 @@ public final class AgvnOwnWindow {
         if (last == null || last.window.get() != w) { // not by its id: a program that ended leaves its ids to the next
             String name = w.getClassName();
             if (name.isEmpty()) return false;
-            last = new Known(w, game(name));
-            known = last;
+            last = know(w, game(name));
         }
         return last.game;
+    }
+
+    static Known know(Window w, boolean game) {
+        Known now = new Known(w, game);
+        known = now;
+        if (game) mine = now.window;
+        return now;
+    }
+
+    /**
+     * A window of the game's that drew is still there, one {@link AgvnGameWindow#find} does not take for the game's too:
+     * a form of a Delphi program, a game called Start.exe.
+     */
+    static boolean open() {
+        WeakReference<Window> last = mine;
+        Window w = last != null ? last.get() : null;
+        return w != null && w.attributes.isMapped();
     }
 
     /**

@@ -5,6 +5,8 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import com.winlator.cmod.xserver.Window;
+
 import org.junit.Test;
 
 import java.io.IOException;
@@ -58,6 +60,9 @@ public class AgvnBox64SpinTest {
         AgvnBox64Spin.reset();
         assertEquals("a game that has not come up is not asked, as before", NO_WINDOW, AgvnBox64Spin.look(NO_WINDOW));
         assertEquals(PICTURE, AgvnBox64Spin.look(PICTURE));
+        assertEquals("the screen is black", BLACK, AgvnBox64Spin.look(NO_WINDOW, true, false));
+        assertEquals("its window is one the app does not find", NO_WINDOW, AgvnBox64Spin.look(NO_WINDOW, true, true));
+        assertEquals(PICTURE, AgvnBox64Spin.look(PICTURE, true, false));
         AgvnBlackScreenRules rules = new AgvnBlackScreenRules(0);
         for (long t = 2000; t <= 78_000; t += AgvnBlackScreenRules.POLL_MS)
             assertEquals(AgvnBlackScreenRules.Step.WAIT, rules.next(NO_WINDOW, t, false, false, false));
@@ -66,6 +71,21 @@ public class AgvnBox64SpinTest {
         assertEquals(AgvnBlackScreenRules.Step.WAIT, rules.next(BLACK, 20_000, false, false, false));
         assertEquals(AgvnBlackScreenRules.Step.WAIT, rules.next(BLACK, 22_000, false, false, false));
         assertEquals(AgvnBlackScreenRules.Step.OFFER, rules.next(BLACK, 24_000, false, false, false));
+    }
+
+    @Test
+    public void aWindowOfTheGamesThatIsStillThere() {
+        AgvnOwnWindow.reset();
+        assertFalse(AgvnOwnWindow.open());
+        Window form = new Window(1, null, 0, 0, 640, 480, null), desktop = new Window(2, null, 0, 0, 1280, 720, null);
+        form.attributes.setMapped(true);
+        desktop.attributes.setMapped(true);
+        AgvnOwnWindow.know(form, true);
+        AgvnOwnWindow.know(desktop, false);
+        assertTrue("Wine's desktop drew after it", AgvnOwnWindow.open());
+        form.attributes.setMapped(false);
+        assertFalse("it closed", AgvnOwnWindow.open());
+        AgvnOwnWindow.reset();
     }
 
     @Test

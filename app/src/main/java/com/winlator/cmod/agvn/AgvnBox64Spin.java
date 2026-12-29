@@ -47,7 +47,12 @@ final class AgvnBox64Spin {
 
     /** What the bar goes by: a game stuck so without a window leaves the screen as black as one with a black window. */
     static AgvnBlackScreenRules.Look look(AgvnBlackScreenRules.Look seen) {
-        return stuck && seen == AgvnBlackScreenRules.Look.NO_WINDOW ? AgvnBlackScreenRules.Look.BLACK : seen;
+        return look(seen, stuck, AgvnOwnWindow.open());
+    }
+
+    /** {@code open}: a window of the game's is there after all ({@link AgvnOwnWindow#open}), maybe with a still picture. */
+    static AgvnBlackScreenRules.Look look(AgvnBlackScreenRules.Look seen, boolean stuck, boolean open) {
+        return stuck && !open && seen == AgvnBlackScreenRules.Look.NO_WINDOW ? AgvnBlackScreenRules.Look.BLACK : seen;
     }
 
     /**
