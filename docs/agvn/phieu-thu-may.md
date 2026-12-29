@@ -218,6 +218,26 @@ Nhờ hai, ba người chơi có máy Mali hoặc Adreno 6xx, 4-8 GB RAM: chơi 
 3. Godot tự tắt khi vẽ hình: app mời Vulkan, rồi Direct3D 11 (ANGLE).
 4. Game nặng: "GPU hết bộ nhớ dựng hình" có nút hạ "Đồ họa".
 
+**Phím ảo và HUD có làm chậm game không.** App chỉ vẽ lại phần phím vừa đổi, và HUD chừng ba lần một giây, nhưng chưa đo trên
+máy Mali nào. Đo trên một máy Mali và trên POCO, cùng một game 3D Windows, cùng một cảnh, máy nguội, "Giới hạn FPS" tắt, cần ảo
+bật. Game phải chạy dưới số Hz của màn hình, nếu không thì chậm đi cũng không thấy.
+
+1. Người chơi tự đo được, không cần PC: bật HUD, đứng yên 60 giây, đọc FPS; rồi đặt ngón lên cần ảo và xoay nhẹ liên tục 60 giây
+   (nhân vật quay tại chỗ), đọc FPS. Làm hai lượt, lượt sau đổi thứ tự.
+2. Tách nguyên nhân: ẩn phím bằng 👁, xoay ngón y như vậy 60 giây ở nửa phải màn hình (cảnh quay theo), đọc FPS vào cột "Chỉ
+   chạm". Cũng tụt như lúc giữ cần thì là do cú chạm và cảnh động, không phải do vẽ phím.
+3. Có PC thì lấy số của Android, đúng hơn HUD và đo được cả lúc tắt HUD. Mỗi lần đo:
+   `adb shell "dumpsys SurfaceFlinger --timestats -clear -enable; sleep 60; dumpsys SurfaceFlinger --timestats -dump" > do.txt`,
+   rồi đọc `averageFPS` của lớp SurfaceView thuộc `com.agvn.player`. Đo năm lần: ẩn phím bằng 👁 và tắt HUD; chỉ hiện phím; chỉ
+   bật HUD; giữ cần; giữ cần và bật HUD. Xong thì `adb shell dumpsys SurfaceFlinger --timestats -disable`.
+
+| Ngày | Máy, GPU | Game | Tắt hết | Chỉ phím | Chỉ HUD | Giữ cần | Giữ cần + HUD | Chỉ chạm |
+|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | |
+
+Giữ cần kém "chỉ phím" từ 10% trở lên ở cả hai lượt, mà "chỉ chạm" không kém, thì mới đáng đổi cách vẽ phím
+(`InputControlsView.onDraw`). Kém dưới 5% thì đóng mục này.
+
 ## Hai tuần một lần: thử trước WebView sắp ra
 
 Game MV, MZ, HTML và Electron "Chạy nhẹ" trong WebView của máy, do Google tự cập nhật. Từ 08/09/2026 (bản 153) cứ hai tuần
