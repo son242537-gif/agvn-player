@@ -38,6 +38,8 @@ final class AgvnRenpy86 {
     /** Ren'Py's Python code looks for SDL's functions in a file of this name, in the engine's folder. */
     static final String LIBRARY = "librenpython.so";
     private static final String START_STAMP = ".agvn-start";
+    /** Shortcut extra: the {@link #answer} "Để sau" was said to. */
+    static final String EXTRA_LATER = "agvnRenpy86Later";
 
     private AgvnRenpy86() {}
 
@@ -58,6 +60,16 @@ final class AgvnRenpy86 {
      */
     static boolean wanted(File gameDir, File publicDir) {
         return AgvnRenpyNewer.tooNew(gameDir, AgvnRenpyNewer.NEWEST) || !ranWell(publicDir);
+    }
+
+    /**
+     * What "Để sau" to the download is kept as, so that a game 8.5.3 can run is not asked at each start after an error
+     * in it: this version of the app and this build of the game (each has a script_version.txt of its own).
+     * Another one of either is asked again. Null for a game 8.5.3 cannot read: that one goes to Windows, and stays there.
+     */
+    static String answer(File gameDir, long app) {
+        if (AgvnRenpyNewer.tooNew(gameDir, AgvnRenpyNewer.NEWEST)) return null;
+        return app + "/" + new File(gameDir, "game/script_version.txt").lastModified();
     }
 
     /** By log.txt, made anew at each run: "2026-12-29 07:08:13 UTC", the phone, "Ren'Py 8.5.3.26051504". */

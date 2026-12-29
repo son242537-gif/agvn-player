@@ -63,7 +63,7 @@ public final class AgvnRenpyVolume {
     }
 
     /** The shortcut the intent started, as AgvnHtmlGame.toWindows finds it; null when it is gone. */
-    private static Shortcut shortcutOf(Context ctx, Intent from) {
+    static Shortcut shortcutOf(Context ctx, Intent from) {
         String path = from.getStringExtra("shortcut_path");
         if (path == null) return null;
         int id = from.getIntExtra("container_id", 0);

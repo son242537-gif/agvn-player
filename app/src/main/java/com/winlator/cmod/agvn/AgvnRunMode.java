@@ -132,6 +132,7 @@ public final class AgvnRunMode {
     public static void toLight(Shortcut s, Light light) {
         s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, light.runner);
         s.putExtra(AgvnHtmlGame.EXTRA_INDEX, light.index);
+        s.putExtra(AgvnRenpy86.EXTRA_LATER, null); // the player's way back to its download
         s.saveData();
     }
 

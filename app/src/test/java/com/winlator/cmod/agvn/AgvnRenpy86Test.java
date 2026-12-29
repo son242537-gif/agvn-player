@@ -3,6 +3,8 @@ package com.winlator.cmod.agvn;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Rule;
@@ -93,6 +95,26 @@ public class AgvnRenpy86Test {
         assertTrue(new File(dir, "game/script.rpy").delete());
         assertTrue("an update of the game that 8.5.3 cannot read", AgvnRenpy86.wanted(dir, said));
         assertTrue("no folder yet", AgvnRenpy86.wanted(dir, new File(said, "none")));
+    }
+
+    /** A game with an error the player skips at each run asked for the download at each start, "Để sau" or not. */
+    @Test
+    public void laterIsAskedAgainOnlyForAnotherAppOrGame() throws Exception {
+        File dir = game("(8, 6, 2)", "game/script.rpy", "game/script.rpyc");
+        File version = new File(dir, "game/script_version.txt");
+        assertTrue(version.setLastModified(1_790_000_000_000L));
+        String said = AgvnRenpy86.answer(dir, 145);
+        write(dir, "game/script.rpyc", "compiled again by 8.5.3");
+        write(dir, "game/saves/1-1-LT1.save", "");
+        assertEquals("playing changes nothing", said, AgvnRenpy86.answer(dir, 145));
+        assertNotEquals("a later app", said, AgvnRenpy86.answer(dir, 146));
+        assertTrue(version.setLastModified(1_790_000_600_000L));
+        assertNotEquals("the game's next build", said, AgvnRenpy86.answer(dir, 145));
+        assertTrue(new File(dir, "game/script.rpy").delete());
+        assertNull("8.5.3 cannot read it: Windows, or the question", AgvnRenpy86.answer(dir, 145));
+        String gate = text("src/main/java/com/winlator/cmod/agvn/AgvnRenpy86Gate.java");
+        int kept = gate.indexOf("answer.equals(s.getExtra(AgvnRenpy86.EXTRA_LATER))) return false;");
+        assertTrue(kept > 0 && kept < gate.indexOf("AgvnPartDialog.await("));
     }
 
     /** Its entry would say that "Chạy nhẹ" failed when the light game before it had stopped on an error. */

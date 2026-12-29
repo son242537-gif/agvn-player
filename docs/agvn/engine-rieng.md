@@ -223,6 +223,8 @@ Mã đã xong và nằm sẵn trong app, nhưng chưa chạy tới lúc nào ph�
   - Từ 8.6 mà kèm đủ `.rpy`, lần chơi gần nhất trên 8.5.3 không lỗi: ở lại 8.5.3, không hỏi tải.
   - "Để sau", tải hỏng hoặc máy không có OpenGL ES 3.0 (Ren'Py 8.6 bắt buộc): như khi chưa có phần này, tức là 8.5.3
     nếu đọc được, không thì Windows. App nhớ Windows cho game đó và nói chỗ quay lại ("Cách chạy").
+  - "Để sau" ở game mà 8.5.3 cũng chạy được (có đủ `.rpy`, nhưng lần chơi trước có lỗi): app nhớ câu trả lời, không hỏi
+    lại mỗi lần mở. Chỉ hỏi lại khi app hoặc game lên bản mới, hoặc sau khi chọn lại "Chạy nhẹ" ở "Cách chạy".
 - **Phần tải `renpy-8.6.2-arm64.zip`** (`app/agvn-renpy86.gradle`, task `packRenpy86`): `librenpython.so` trong RAPT
   8.6.2, engine và `lib/python3.12/` trong SDK, `LICENSE.txt`. `main.py` và `agvn_*.py` không nằm trong đó: app lấy từ
   `renpy8.zip` của APK, nên bản cập nhật app sửa chúng cho cả hai Ren'Py.
@@ -254,6 +256,8 @@ Mã đã xong và nằm sẵn trong app, nhưng chưa chạy tới lúc nào ph�
      hỏi tải lại.
   4. Game 8.6.2 kèm đủ `.rpy` đã chơi được trên 8.5.3 ở bản app trước: mở lên không hỏi gì, `log.txt` vẫn ghi 8.5.3.
   5. Game 8.3 và 8.5 có save cũ: mở như trước, `log.txt` ghi 8.5.3.
+  6. Game 8.6.2 kèm đủ `.rpy`, máy chưa có phần tải: bấm "Để sau", game vào bằng 8.5.3. Mở lại: không hỏi nữa, kể cả khi
+     lần trước có lỗi đã bấm bỏ qua ("Ignore").
 
   Nhật ký khi lỗi: `adb logcat -s python AGVN SDL`.
 

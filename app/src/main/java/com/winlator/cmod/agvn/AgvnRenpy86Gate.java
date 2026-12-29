@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import com.winlator.cmod.R;
 import com.winlator.cmod.SettingsFragment;
+import com.winlator.cmod.container.Shortcut;
 
 import java.io.File;
 import java.io.IOException;
@@ -21,8 +22,9 @@ import java.io.IOException;
  * Between the library and a game made with a later Ren'Py than the APK's ({@link AgvnRenpy86}): it finds which Ren'Py
  * the game runs on, asks for the part of 8.6 when it is not on the phone, unpacks it, and starts the game. When the
  * player says later, or the part does not come, the game starts as in an app without it: on 8.5.3 when that can read
- * it, else on Windows, which its entry in the library remembers. In the app's own process, before any Ren'Py is up:
- * a screen of SDL's could not wait. Declared only in a build with the part (app/src/renpy86/AndroidManifest.xml).
+ * it, else on Windows; its entry in the library remembers that, or the "later". In the app's own process, before any
+ * Ren'Py is up: a screen of SDL's could not wait. Declared only in a build with the part
+ * (app/src/renpy86/AndroidManifest.xml).
  */
 public final class AgvnRenpy86Gate extends Activity {
     /** The screen of Ren'Py 8.6, by name: a build without the part does not have it. */
@@ -67,7 +69,7 @@ public final class AgvnRenpy86Gate extends Activity {
     private Intent next(File gameDir) {
         File publicDir = AgvnRenpyGame.publicDir(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), gameDir);
         boolean wanted = AgvnRenpy86.wanted(gameDir, publicDir), graphics = wanted && AgvnRenpy86.hasGraphics(this);
-        if (graphics && ready()) return new Intent().setClassName(this, SCREEN).putExtras(getIntent());
+        if (graphics && ready(gameDir)) return new Intent().setClassName(this, SCREEN).putExtras(getIntent());
         if (isFinishing() || isDestroyed()) return null; // the player went back: nothing is changed
         if (!AgvnRenpyNewer.needsWindows(gameDir, AgvnRenpyNewer.NEWEST)) { // its box says why, when it cannot read it
             return new Intent(this, AgvnRenpyActivity.class).putExtras(getIntent());
@@ -77,9 +79,13 @@ public final class AgvnRenpy86Gate extends Activity {
         return AgvnHtmlGame.toWindows(this, AgvnRenpyActivity.EXTRA_GAME_DIR);
     }
 
-    private boolean ready() {
+    private boolean ready(File gameDir) {
         if (!AgvnRenpy86.unpacked(this)) {
-            if (!AgvnPartDialog.await(this, AgvnParts.RENPY86, AgvnRenpy86.UNPACKED_BYTES)) return false;
+            String answer = AgvnRenpy86.answer(gameDir, AgvnUpdater.installedCode(this));
+            Shortcut s = answer != null ? AgvnRenpyVolume.shortcutOf(this, getIntent()) : null;
+            if (s != null && answer.equals(s.getExtra(AgvnRenpy86.EXTRA_LATER))) return false; // "Để sau" before
+            Runnable later = () -> later(answer);
+            if (!AgvnPartDialog.await(this, AgvnParts.RENPY86, AgvnRenpy86.UNPACKED_BYTES, later)) return false;
             runOnUiThread(() -> say(R.string.agvn_renpy_first_start));
         }
         try {
@@ -90,6 +96,14 @@ public final class AgvnRenpy86Gate extends Activity {
             toast(R.string.agvn_renpy_unpack_failed);
             return false;
         }
+    }
+
+    /** "Để sau" of a game that runs on 8.5.3 too: its entry keeps the {@code answer}, null for another game. */
+    private void later(String answer) {
+        Shortcut s = answer != null ? AgvnRenpyVolume.shortcutOf(this, getIntent()) : null;
+        if (s == null) return;
+        s.putExtra(AgvnRenpy86.EXTRA_LATER, answer);
+        s.saveData();
     }
 
     private void toast(int what) {
