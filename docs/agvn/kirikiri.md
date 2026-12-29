@@ -78,7 +78,8 @@ Không đoán theo tên game, và không chạy thử rồi mới biết.
   tự thoát). Hộp của chính game và hộp có hai nút giữ như cũ.
 - **Nhật ký:** lỗi vào thư mục nhật ký của game (`loi-game.txt`), kèm `krkr.console.txt`, là `krkr.console.log` của engine
   đổi từ UTF-16 sang UTF-8. "Gửi nhật ký" có thêm thư mục `krkr2/`.
-- **FPS** trong thanh thông số: số khung engine vẽ. App không tự báo "game chậm" cho engine này.
+- **FPS** trong thanh thông số: số khung engine vẽ. Dưới 20 suốt một phút thì app báo "game chậm" như các game "Chạy
+  nhẹ" khác.
 - **"✕ Thoát"** đóng ngay như vuốt tắt app, sau khi app nhắc lưu. Muốn game tự làm nốt việc lúc đóng (có game nhớ đoạn đã
   đọc ở lúc này) thì thoát trong menu của game.
 
@@ -116,8 +117,8 @@ Cần hai, ba game KiriKiri: một game miễn phí hoặc bản dịch không k
 1. Game không khoá, đang chạy bằng Windows: giữ lâu vào game → "Cách chạy" → có "Chạy nhẹ". Chọn, mở game: vào thẳng
    game, không qua màn chọn thư mục của Kirikiroid2.
 2. Chữ, ảnh, nhạc, tiếng, phim mở đầu. Ghi lại thứ nào thiếu hoặc sai. Nếu màn hình đen hoặc app thoát: gửi nhật ký.
-3. Lưu và nạp lại; thoát (Back → "Thoát game") rồi mở lại vẫn còn save, đoạn đã đọc vẫn tua được. Save của bản Windows có dùng
-   chung được không: ghi lại.
+3. Lưu và nạp lại; thoát (Back → "Thoát game") rồi mở lại vẫn còn save. Thoát bằng menu của chính game rồi mở lại: đoạn đã đọc
+   vẫn tua được. Save của bản Windows có dùng chung được không: ghi lại.
 4. Chuyển sang app khác rồi quay lại: game còn đó (có thông báo "đang chạy" của AGVN Player).
 5. Đổi lại "Chạy bằng Windows" trong "Cách chạy": game chạy như trước.
 6. Game có khoá: "Cách chạy" **không** có "Chạy nhẹ". Game chạy bằng Windows như trước.
