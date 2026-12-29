@@ -83,6 +83,7 @@ import com.winlator.cmod.R
 import com.winlator.cmod.ShortcutsFragment
 import com.winlator.cmod.XrActivity
 import com.winlator.cmod.XServerDisplayActivity
+import com.winlator.cmod.agvn.AgvnHelpSearchButton
 import com.winlator.cmod.agvn.AgvnRecommended
 import com.winlator.cmod.agvn.AgvnSaveRestore
 import com.winlator.cmod.agvn.AgvnScreenSize
@@ -560,7 +561,8 @@ internal fun ShortcutEditorV2(fragment: Fragment, shortcut: Shortcut, close: () 
         topBar = {
             TopAppBar(
                 title = { Text(state.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = { IconButton(onClick = close) { Icon(Icons.Outlined.ArrowBack, null) } }
+                navigationIcon = { IconButton(onClick = close) { Icon(Icons.Outlined.ArrowBack, null) } },
+                actions = { AgvnHelpSearchButton() }
             )
         }
     ) { padding ->

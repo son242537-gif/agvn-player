@@ -59,7 +59,8 @@ class AgvnGuideActivity : AppCompatActivity() {
         fun open(context: Context, topic: String? = null) {
             val intent = Intent(context, AgvnGuideActivity::class.java)
             if (topic != null) intent.putExtra(EXTRA_TOPIC, topic)
-            intent.putExtra(EXTRA_LIBRARY, context is MainActivity)
+            // searched from a game's settings, those are open over the library
+            intent.putExtra(EXTRA_LIBRARY, context is MainActivity && topic != AgvnGuideContent.SEARCH)
             if (context !is android.app.Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             context.startActivity(intent)
         }

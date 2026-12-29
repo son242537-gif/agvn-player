@@ -81,4 +81,37 @@
     <string name="agvn_nc_lock_locked">AGVN Player đang khóa</string>
     <string name="agvn_nc_lock_open">Mở khóa</string>
     <string name="agvn_nc_lock_why">Mở khóa để vào app</string>
+    <!-- For the search in the guide, never shown: how players say a problem or a topic (its id first); after "-", words to pass over. -->
+    <string-array name="agvn_nc_search_words">
+        <item>-|sao game, tại sao, vì sao, vậy, gì, kiểu, thế, nào, với, ạ, ơi, hỏi, mình, em, anh, shop, ad, giúp, quá</item>
+        <item>report-sound|mất tiếng, mất âm thanh, không nghe gì, im re, câm, mất nhạc, tiếng rẹt rẹt</item>
+        <item>report-slow|lag, game chạy chậm, giật lag, ì ạch, tụt fps, fps thấp, chạy rùa, không mượt</item>
+        <item>report-freeze|đơ, đứng im, treo máy, treo game, kẹt, load mãi, tải mãi không vào</item>
+        <item>report-crash|văng game, bị văng, bị out, crash, sập, tự thoát, tự đóng, thoát ra ngoài</item>
+        <item>report-black|đen màn hình, đen thui, đen màn, không lên hình, không hiện hình</item>
+        <item>report-text|lỗi font, lỗi phông, mất chữ, chữ ô vuông, chữ dấu hỏi, chữ tiếng Nhật bị lỗi</item>
+        <item>report-blurry|hình nhòe, không nét, vỡ hình, màn hình nhỏ</item>
+        <item>report-touch|không bấm được, không chạm được, cảm ứng không ăn, liệt cảm ứng, click không ăn</item>
+        <item>report-flicker|nháy màn hình, chớp chớp, chớp tắt</item>
+        <item>report-artifacts|loang màu, vỡ màu, rách hình, mất hình nhân vật</item>
+        <item>report-animation|không xem được phim, không chạy video, không có hoạt cảnh</item>
+        <item>memory|hết ram, tràn ram, thiếu ram, đầy ram</item>
+        <item>no-start|không mở được game, không vào được game, mở lên là tắt, bấm chơi không vào</item>
+        <item>graphics|nóng máy, máy nóng, hao pin, tốn pin, tăng fps, đồ họa đẹp hơn</item>
+        <item>add|cách thêm game, cài game, nhập game, tìm game, tải game xong làm sao, zip, rar, 7z, giải nén, mật khẩu</item>
+        <item>pc|chép game, chép từ máy tính, laptop, usb</item>
+        <item>play|thoát game, mở menu, tạm dừng</item>
+        <item>controls|nút ảo, chỉnh nút, thêm nút, bàn phím, che màn hình</item>
+        <item>mouse|click phải, chuột phải, lăn chuột</item>
+        <item>install|không cài được app, không cập nhật được, có virus không, có an toàn không</item>
+        <item>trouble|gửi log, liên hệ, hỗ trợ, báo lỗi</item>
+    </string-array>
+    <string name="agvn_nc_search_hint">Tìm lỗi, cài đặt, cách làm. Ví dụ: không có tiếng</string>
+    <string name="agvn_nc_search_open">Tìm trong hướng dẫn</string>
+    <string name="agvn_nc_search_clear">Xóa chữ đang tìm</string>
+    <string name="agvn_nc_search_none">Không tìm thấy. Bạn thử ít chữ hơn, ví dụ: đen màn hình, giật, phím ảo.</string>
+    <string name="agvn_nc_search_problem">Lỗi game</string>
+    <string name="agvn_nc_search_setting">Cài đặt</string>
+    <string name="agvn_nc_search_fix">Cách sửa: ở thư viện, bấm ⋮ trên game, chọn \"Tự sửa lỗi\" rồi chọn \"%1$s\". App thử từng cách và hỏi bạn còn lỗi không.</string>
+    <string name="agvn_nc_search_told">App tự nhận ra lỗi này khi game dừng hoặc chạy chậm, rồi hiện nút sửa cho bạn bấm.</string>
 </resources>

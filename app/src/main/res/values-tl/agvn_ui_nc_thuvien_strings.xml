@@ -81,4 +81,37 @@
     <string name="agvn_nc_lock_locked">Naka-lock ang AGVN Player</string>
     <string name="agvn_nc_lock_open">I-unlock</string>
     <string name="agvn_nc_lock_why">I-unlock para mabuksan ang app</string>
+    <!-- For the search in the guide, never shown: how players say a problem or a topic (its id first); after "-", words to pass over. -->
+    <string-array name="agvn_nc_search_words">
+        <item>-|bakit, paano, ano, ang, ng, sa, ko, po, ba, yung, tulong</item>
+        <item>report-sound|nawala ang tunog, walang audio, walang music, tahimik</item>
+        <item>report-slow|lag, lagging, mababang fps, hindi smooth, bumabagal</item>
+        <item>report-freeze|frozen, na-stuck, ayaw gumalaw, laging loading</item>
+        <item>report-crash|crash, lumalabas mag-isa, nagko-close, napapalabas</item>
+        <item>report-black|black screen, walang larawan, madilim ang screen</item>
+        <item>report-text|sirang font, nawawalang text, tandang pananong, puro kahon</item>
+        <item>report-blurry|blurred, hindi malinaw, maliit ang screen</item>
+        <item>report-touch|ayaw ng touch, hindi mapindot, hindi ma-click</item>
+        <item>report-flicker|kumukurap ang screen, flicker</item>
+        <item>report-artifacts|punit ang larawan, glitch, nawawalang character</item>
+        <item>report-animation|ayaw mag-play ng video, walang movie</item>
+        <item>memory|kulang sa ram, puno ang ram, ubos ang ram</item>
+        <item>no-start|hindi mabuksan ang game, hindi makapasok sa game, sara agad</item>
+        <item>graphics|umiinit ang phone, malakas sa battery, taasan ang fps, mas magandang graphics</item>
+        <item>add|mag-install ng game, i-import, hanapin ang game, zip, rar, 7z, extract, password</item>
+        <item>pc|kopya mula sa pc, laptop, usb</item>
+        <item>play|lumabas sa game, buksan ang menu, pause</item>
+        <item>controls|virtual buttons, baguhin ang button, keyboard, itago ang button</item>
+        <item>mouse|right click, scroll</item>
+        <item>install|hindi ma-install ang app, hindi ma-update, ligtas ba, virus</item>
+        <item>trouble|ipadala ang log, contact, support, mag-report</item>
+    </string-array>
+    <string name="agvn_nc_search_hint">Hanapin ang problema, setting o paraan, hal.: walang tunog</string>
+    <string name="agvn_nc_search_open">Maghanap sa gabay</string>
+    <string name="agvn_nc_search_clear">Burahin ang hinahanap</string>
+    <string name="agvn_nc_search_none">Walang nahanap. Subukan ang mas kaunting salita, halimbawa: itim na screen, lag, on-screen keys.</string>
+    <string name="agvn_nc_search_problem">Problema ng game</string>
+    <string name="agvn_nc_search_setting">Setting</string>
+    <string name="agvn_nc_search_fix">Paano ayusin: sa library, i-tap ang ⋮ sa game, piliin ang \"Kusang Ayos\", saka \"%1$s\". Isa-isang susubukan ng app ang mga paraan at tatanungin ka kung may problema pa.</string>
+    <string name="agvn_nc_search_told">Kusang napapansin ito ng app kapag huminto o bumagal ang game, at magpapakita ito ng mga button para ayusin.</string>
 </resources>

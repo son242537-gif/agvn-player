@@ -81,4 +81,37 @@
     <string name="agvn_nc_lock_locked">AGVN Player is locked</string>
     <string name="agvn_nc_lock_open">Unlock</string>
     <string name="agvn_nc_lock_why">Unlock to open the app</string>
+    <!-- For the search in the guide, never shown: how players say a problem or a topic (its id first); after "-", words to pass over. -->
+    <string-array name="agvn_nc_search_words">
+        <item>-|why, how, do, does, i, to, a, the, my, is, are, it, what, when, please, help, keeps, can</item>
+        <item>report-sound|audio gone, muted, silent, no music, sound cuts out</item>
+        <item>report-slow|lagging, stutter, low fps, fps drop, runs slowly, not smooth</item>
+        <item>report-freeze|frozen, stuck, hung, endless loading, not responding</item>
+        <item>report-crash|crashed, crashing, closes by itself, kicked out, quits</item>
+        <item>report-black|screen is black, no picture, nothing shows</item>
+        <item>report-text|broken font, missing text, question marks, squares, garbled text</item>
+        <item>report-blurry|blur, not sharp, small screen</item>
+        <item>report-touch|touch not working, cannot tap, cannot click</item>
+        <item>report-flicker|blinking, flashing screen</item>
+        <item>report-artifacts|torn picture, glitches, missing characters</item>
+        <item>report-animation|video not playing, cutscene not playing, movie</item>
+        <item>memory|out of memory, not enough ram, ram full</item>
+        <item>no-start|game will not open, cannot open game, closes right after opening</item>
+        <item>graphics|phone gets hot, overheating, battery drain, more fps, better graphics</item>
+        <item>add|install a game, import game, find game, zip, rar, 7z, extract, password</item>
+        <item>pc|copy from pc, laptop, usb</item>
+        <item>play|quit game, open menu, pause</item>
+        <item>controls|virtual buttons, edit buttons, keyboard, hide buttons</item>
+        <item>mouse|right click, scroll wheel</item>
+        <item>install|cannot install the app, cannot update, is it safe, virus</item>
+        <item>trouble|send log, contact, support, report a problem</item>
+    </string-array>
+    <string name="agvn_nc_search_hint">Find a problem, setting or how-to, e.g. no sound</string>
+    <string name="agvn_nc_search_open">Search the guide</string>
+    <string name="agvn_nc_search_clear">Clear the search</string>
+    <string name="agvn_nc_search_none">Nothing found. Try fewer words, for example: black screen, lag, on-screen keys.</string>
+    <string name="agvn_nc_search_problem">Game problem</string>
+    <string name="agvn_nc_search_setting">Setting</string>
+    <string name="agvn_nc_search_fix">To fix it: in the library, tap ⋮ on the game, choose \"Auto Fix\", then \"%1$s\". The app tries one fix at a time and asks you if the problem is gone.</string>
+    <string name="agvn_nc_search_told">The app notices this by itself when the game stops or runs slowly, and shows you buttons to fix it.</string>
 </resources>

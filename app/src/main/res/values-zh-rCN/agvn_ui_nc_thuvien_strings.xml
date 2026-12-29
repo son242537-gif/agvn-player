@@ -81,4 +81,37 @@
     <string name="agvn_nc_lock_locked">AGVN Player 已锁定</string>
     <string name="agvn_nc_lock_open">解锁</string>
     <string name="agvn_nc_lock_why">解锁后进入应用</string>
+    <!-- For the search in the guide, never shown: how players say a problem or a topic (its id first); after "-", words to pass over. -->
+    <string-array name="agvn_nc_search_words">
+        <item>-|吗, 呢, 啊, 请问</item>
+        <item>report-sound|没声音, 无声, 静音, 没有音乐, 声音没了</item>
+        <item>report-slow|卡, 很卡, 掉帧, 帧数低, 不流畅, fps低</item>
+        <item>report-freeze|卡死, 定住, 一直加载, 没有响应</item>
+        <item>report-crash|崩溃, 自己退出, 被踢出, 闪退</item>
+        <item>report-black|黑屏, 没有画面, 屏幕全黑</item>
+        <item>report-text|字体错误, 文字不见, 问号, 乱码</item>
+        <item>report-blurry|不清晰, 画面小, 糊</item>
+        <item>report-touch|点不了, 触摸没反应, 触屏失灵, 按不动</item>
+        <item>report-flicker|闪屏, 屏幕一闪一闪</item>
+        <item>report-artifacts|画面撕裂, 花屏, 人物不见</item>
+        <item>report-animation|视频放不了, 不能播放动画, 过场动画</item>
+        <item>memory|内存不够, 内存满了, 爆内存</item>
+        <item>no-start|打不开游戏, 进不去游戏, 一打开就关闭</item>
+        <item>graphics|手机发烫, 太热, 耗电, 提高帧数, 画面更好</item>
+        <item>add|安装游戏, 导入游戏, 找游戏, zip, rar, 7z, 解压, 密码</item>
+        <item>pc|从电脑复制, 笔记本, usb</item>
+        <item>play|退出游戏, 打开菜单, 暂停</item>
+        <item>controls|虚拟按钮, 修改按键, 键盘, 隐藏按键</item>
+        <item>mouse|右键, 滚轮</item>
+        <item>install|装不了应用, 无法更新, 安全吗, 病毒</item>
+        <item>trouble|发送日志, 联系, 客服, 反馈问题</item>
+    </string-array>
+    <string name="agvn_nc_search_hint">查找问题、设置或方法，例如：没有声音</string>
+    <string name="agvn_nc_search_open">在指南中查找</string>
+    <string name="agvn_nc_search_clear">清除搜索内容</string>
+    <string name="agvn_nc_search_none">没有找到。请试试更少的字，例如：黑屏、卡顿、虚拟按键。</string>
+    <string name="agvn_nc_search_problem">游戏问题</string>
+    <string name="agvn_nc_search_setting">设置</string>
+    <string name="agvn_nc_search_fix">修复方法：在游戏库中点按游戏上的 ⋮，选择“自动修复”，再选择“%1$s”。应用会逐一尝试各种方法，并询问你问题是否还在。</string>
+    <string name="agvn_nc_search_told">游戏停止或运行缓慢时，应用会自动发现这个问题，并显示修复按钮。</string>
 </resources>

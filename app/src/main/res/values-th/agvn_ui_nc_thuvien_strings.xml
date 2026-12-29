@@ -81,4 +81,37 @@
     <string name="agvn_nc_lock_locked">AGVN Player ถูกล็อกอยู่</string>
     <string name="agvn_nc_lock_open">ปลดล็อก</string>
     <string name="agvn_nc_lock_why">ปลดล็อกเพื่อเข้าแอป</string>
+    <!-- For the search in the guide, never shown: how players say a problem or a topic (its id first); after "-", words to pass over. -->
+    <string-array name="agvn_nc_search_words">
+        <item>-|ครับ, ค่ะ, คะ, นะ</item>
+        <item>report-sound|เสียงหาย, เสียงไม่ออก, เงียบ, ไม่มีเพลง</item>
+        <item>report-slow|แลค, หน่วง, เฟรมตก, fps ต่ำ, อืด, ไม่ลื่น</item>
+        <item>report-freeze|ค้าง, เกมค้าง, หมุนโหลดไม่จบ, โหลดนาน</item>
+        <item>report-crash|เด้ง, เด้งหลุด, หลุดออก, แครช, ปิดตัวเอง</item>
+        <item>report-black|หน้าจอดำ, จอมืด, ไม่มีภาพ</item>
+        <item>report-text|ฟอนต์เพี้ยน, ตัวหนังสือหาย, เครื่องหมายคำถาม, ภาษาต่างดาว</item>
+        <item>report-blurry|ไม่ชัด, ภาพแตก, จอเล็ก</item>
+        <item>report-touch|กดไม่ได้, แตะไม่ได้, ทัชไม่ติด, คลิกไม่ได้</item>
+        <item>report-flicker|จอกะพริบ, จอกระพริบ</item>
+        <item>report-artifacts|ภาพฉีก, สีเพี้ยน, ตัวละครหาย</item>
+        <item>report-animation|วิดีโอไม่เล่น, ดูหนังในเกมไม่ได้</item>
+        <item>memory|แรมไม่พอ, แรมเต็ม, ram เต็ม</item>
+        <item>no-start|เปิดเกมไม่ได้, เข้าเกมไม่ได้, เปิดแล้วปิดทันที</item>
+        <item>graphics|เครื่องร้อน, กินแบต, เพิ่ม fps, ภาพสวยขึ้น</item>
+        <item>add|ลงเกม, นำเข้าเกม, หาเกม, zip, rar, 7z, แตกไฟล์, รหัสผ่าน</item>
+        <item>pc|ก็อปจากคอม, โน้ตบุ๊ก, usb</item>
+        <item>play|ออกจากเกม, เปิดเมนู, หยุดชั่วคราว</item>
+        <item>controls|ปุ่มเสมือน, แก้ปุ่ม, คีย์บอร์ด, ซ่อนปุ่ม</item>
+        <item>mouse|คลิกขวา, เลื่อนเมาส์</item>
+        <item>install|ติดตั้งแอปไม่ได้, อัปเดตไม่ได้, ปลอดภัยไหม, ไวรัส</item>
+        <item>trouble|ส่ง log, ติดต่อ, ช่วยเหลือ, แจ้งปัญหา</item>
+    </string-array>
+    <string name="agvn_nc_search_hint">ค้นหาปัญหา การตั้งค่า หรือวิธีทำ เช่น ไม่มีเสียง</string>
+    <string name="agvn_nc_search_open">ค้นหาในคำแนะนำ</string>
+    <string name="agvn_nc_search_clear">ล้างคำค้นหา</string>
+    <string name="agvn_nc_search_none">ไม่พบ ลองใช้คำให้น้อยลง เช่น จอดำ กระตุก ปุ่มบนจอ</string>
+    <string name="agvn_nc_search_problem">ปัญหาเกม</string>
+    <string name="agvn_nc_search_setting">การตั้งค่า</string>
+    <string name="agvn_nc_search_fix">วิธีแก้: ในคลังเกม แตะ ⋮ บนเกม เลือก \"แก้ปัญหาอัตโนมัติ\" แล้วเลือก \"%1$s\" แอปจะลองทีละวิธีและถามคุณว่ายังมีปัญหาอยู่ไหม</string>
+    <string name="agvn_nc_search_told">แอปจะรู้ปัญหานี้เองเมื่อเกมหยุดหรือทำงานช้า แล้วแสดงปุ่มแก้ไขให้คุณกด</string>
 </resources>

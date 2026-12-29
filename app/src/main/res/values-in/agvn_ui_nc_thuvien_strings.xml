@@ -81,4 +81,37 @@
     <string name="agvn_nc_lock_locked">AGVN Player terkunci</string>
     <string name="agvn_nc_lock_open">Buka kunci</string>
     <string name="agvn_nc_lock_why">Buka kunci untuk masuk ke aplikasi</string>
+    <!-- For the search in the guide, never shown: how players say a problem or a topic (its id first); after "-", words to pass over. -->
+    <string-array name="agvn_nc_search_words">
+        <item>-|kenapa, bagaimana, cara, apa, saya, ini, itu, tolong, kok, ya, min, nya</item>
+        <item>report-sound|suara hilang, bisu, tidak ada musik, suara putus</item>
+        <item>report-slow|ngelag, patah-patah, fps rendah, fps turun, lemot</item>
+        <item>report-freeze|hang, nge-freeze, stuck, berhenti merespons, loading terus</item>
+        <item>report-crash|force close, crash, keluar sendiri, mental keluar</item>
+        <item>report-black|layar gelap, blank hitam, tidak ada gambar</item>
+        <item>report-text|font rusak, teks hilang, tanda tanya, kotak kotak</item>
+        <item>report-blurry|tidak tajam, layar kecil, gambar pecah</item>
+        <item>report-touch|sentuh tidak berfungsi, tidak bisa klik, tidak bisa ditekan</item>
+        <item>report-flicker|kedip, layar berkedip</item>
+        <item>report-artifacts|gambar robek, glitch, karakter hilang</item>
+        <item>report-animation|video tidak jalan, film tidak diputar</item>
+        <item>memory|ram habis, ram penuh, kurang ram</item>
+        <item>no-start|game tidak bisa dibuka, tidak bisa masuk game, langsung tertutup</item>
+        <item>graphics|hp panas, panas, boros baterai, naikkan fps, grafis lebih bagus</item>
+        <item>add|pasang game, impor game, cari game, zip, rar, 7z, ekstrak, kata sandi</item>
+        <item>pc|salin dari pc, laptop, usb</item>
+        <item>play|keluar dari game, buka menu, jeda</item>
+        <item>controls|tombol virtual, ubah tombol, keyboard, sembunyikan tombol</item>
+        <item>mouse|klik kanan, scroll</item>
+        <item>install|tidak bisa instal aplikasi, tidak bisa update, apakah aman, virus</item>
+        <item>trouble|kirim log, kontak, bantuan, lapor masalah</item>
+    </string-array>
+    <string name="agvn_nc_search_hint">Cari masalah, setelan, atau cara, misal: tidak ada suara</string>
+    <string name="agvn_nc_search_open">Cari di panduan</string>
+    <string name="agvn_nc_search_clear">Hapus pencarian</string>
+    <string name="agvn_nc_search_none">Tidak ditemukan. Coba lebih sedikit kata, misalnya: layar hitam, lag, tombol layar.</string>
+    <string name="agvn_nc_search_problem">Masalah game</string>
+    <string name="agvn_nc_search_setting">Setelan</string>
+    <string name="agvn_nc_search_fix">Cara memperbaiki: di perpustakaan, ketuk ⋮ pada game, pilih \"Perbaikan Otomatis\", lalu \"%1$s\". Aplikasi mencoba satu cara demi satu cara dan bertanya apakah masalahnya masih ada.</string>
+    <string name="agvn_nc_search_told">Aplikasi mengenali masalah ini sendiri saat game berhenti atau berjalan lambat, lalu menampilkan tombol perbaikan.</string>
 </resources>
