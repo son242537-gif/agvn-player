@@ -34,4 +34,5 @@
     <string name="agvn_nc_main_save_title">Game mungkin belum tersimpan</string>
     <string name="agvn_nc_main_save">Game menyimpan lewat bagian dari versi PC, dan aplikasi belum mengaktifkannya. Jika diaktifkan, game dimuat ulang dari awal dan progres yang belum disimpan akan hilang.</string>
     <string name="agvn_nc_page_main">Jalankan juga bagian versi PC (masih dicoba). Pilih jika game tidak bisa dibuka atau tidak bisa menyimpan.</string>
+    <string name="agvn_nc_page_files">Simpan file yang ditulis game sebagai file asli (masih dicoba). Pilih jika game tidak bisa menyimpan atau tidak menampilkan gambar yang sudah disimpannya.</string>
 </resources>

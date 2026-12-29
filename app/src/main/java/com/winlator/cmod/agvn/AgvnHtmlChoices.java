@@ -7,6 +7,7 @@ import android.webkit.WebView;
 import android.widget.TextView;
 
 import com.winlator.cmod.R;
+import com.winlator.cmod.SettingsFragment;
 import com.winlator.cmod.core.FileUtils;
 
 import java.io.File;
@@ -32,13 +33,17 @@ import java.util.function.Consumer;
  *
  * <p>{@link #MAIN}, an Electron game whose main script serves its page ({@link AgvnHtmlMainPart}): that script runs too.
  * Only for a game whose player turns it on: no phone has run one yet.
+ *
+ * <p>{@link #FILES}, a game that writes files with Node's fs ({@link AgvnHtmlDisk}): real files. See {@link #FILES_ADDED}.
  */
 final class AgvnHtmlChoices {
     /** In the extras of a game added since these choices are there: they start turned on for it. */
     static final String EXTRA = "agvnWebPage", NEW = "1";
-    static final String LAYER = "layer", WINDOW = "window", MAIN = "main";
+    static final String LAYER = "layer", WINDOW = "window", MAIN = "main", FILES = "files";
     /** WINDOW starts turned on for a game added from now on. Not before a phone has shown the sample page right. */
     private static final boolean WINDOW_ADDED = false;
+    /** FILES too: not before a phone has kept a picture a plugin saved, after the game was left and opened again. */
+    private static final boolean FILES_ADDED = false;
     private static final String FILE = "agvn_web_page";
 
     private final AgvnHtmlActivity activity;
@@ -47,6 +52,8 @@ final class AgvnHtmlChoices {
     private final boolean tyrano;
     /** {@link AgvnHtmlPcWindow#of}, looked for in the background: only a page that uses it, or the menu, waits for it. */
     private final Future<int[]> size;
+    /** The page has written a file, or has some in the folder for them. */
+    private volatile boolean writes;
     /** What an Electron game has beside its page; null for another game. */
     final AgvnHtmlMainPart part;
     private WebView web;
@@ -68,7 +75,7 @@ final class AgvnHtmlChoices {
 
     private boolean on(String what) {
         String key = what + "." + host;
-        return kept.contains(key) ? kept.getBoolean(key, false) : (what.equals(LAYER) || what.equals(WINDOW) && WINDOW_ADDED) && added();
+        return kept.contains(key) ? kept.getBoolean(key, false) : (what.equals(LAYER) || what.equals(WINDOW) && WINDOW_ADDED || what.equals(FILES) && FILES_ADDED) && added();
     }
 
     /** True for a game added since {@link #EXTRA}. */
@@ -107,6 +114,13 @@ final class AgvnHtmlChoices {
         if (on(MAIN) || kept.contains(key)) return false;
         kept.edit().putBoolean(key, true).apply();
         return true;
+    }
+
+    /** The files the page in {@code root}, first page {@code index}, writes. */
+    AgvnHtmlDisk disk(File root, File index) {
+        writes = on(FILES);
+        return new AgvnHtmlDisk(root, () -> AgvnHtmlStorePlace.folder(AgvnLightGame.folderOf(index),
+                new File(SettingsFragment.DEFAULT_WINLATOR_PATH)), writes, () -> writes = true);
     }
 
     private int[] size() {
@@ -159,7 +173,7 @@ final class AgvnHtmlChoices {
 
     /** The menu's row, or 0 when there is nothing to choose. */
     int label() {
-        return tyrano || size() != null || part != null && part.there() ? R.string.agvn_nc_page : 0;
+        return tyrano || size() != null || part != null && part.there() || writes ? R.string.agvn_nc_page : 0;
     }
 
     void open() {
@@ -176,6 +190,10 @@ final class AgvnHtmlChoices {
         if (part != null && part.there()) {
             names.add(activity.getString(R.string.agvn_nc_page_main));
             keys.add(MAIN);
+        }
+        if (writes) {
+            names.add(activity.getString(R.string.agvn_nc_page_files));
+            keys.add(FILES);
         }
         boolean[] now = new boolean[keys.size()];
         for (int i = 0; i < now.length; i++) now[i] = on(keys.get(i));

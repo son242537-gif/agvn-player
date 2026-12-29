@@ -1,13 +1,13 @@
 /* A page game answered as "Chạy nhẹ" answers its WebView, over http on this computer. Copyright (c) 2026 agvn.io -
  * MIT License. The rules of AgvnHtmlActivity.intercept, AgvnHtmlFiles, AgvnHtmlStandIn, AgvnHtmlWrongKey, AgvnHtmlPages
  * and AgvnHtmlFs for a game in a folder, written again here, in page_text.js what the app does to a page's text, and in
- * file_list.js AgvnHtmlStamp, in true_head.js AgvnHtmlTrueHead, here too AgvnHtmlGzip, AgvnHtmlThreads and AgvnElectronFiles: a rule changed there is changed here too. Types, pairs of
+ * file_list.js AgvnHtmlStamp, in true_head.js AgvnHtmlTrueHead, in disk.js AgvnHtmlDisk, here too AgvnHtmlGzip, AgvnHtmlThreads and AgvnElectronFiles: a rule changed there is changed here too. Types, pairs of
  * formats, headers and the list of scripts are read from the Java, so they cannot differ. Not here: a game packed in
  * app.asar, and requests to other hosts (AgvnHtmlOutside).
  * A game by hand, in any browser: node tools/agvn/tests/browser/app_server.js <folder of its page> [port] */
 const fs = require('fs'), http = require('http'), path = require('path'), zlib = require('zlib');
 const { charsetOf, screenWide, withCompat } = require('./page_text.js');
-const { listFor } = require('./file_list.js'), { known, trueHead } = require('./true_head.js');
+const diskOf = require('./disk.js'), { listFor } = require('./file_list.js'), { known, trueHead } = require('./true_head.js');
 const MAIN = path.join(__dirname, '..', '..', '..', '..', 'app', 'src', 'main');
 const asset = name => fs.readFileSync(path.join(MAIN, 'assets', name), 'utf8');
 
@@ -54,9 +54,10 @@ const onLoaded = () => [asset('agvn/html-keyboard.js'), frame(), constant('AgvnH
 /**
  * The game whose first page is {entry} in {root}; {without}: scripts of the app left out, to see the fault they cure;
  * {pcWindow}: the size of the window of a PC the page is laid out in, with AgvnHtmlChoices.WINDOW turned on; {main}: the
- * main script of an Electron game ("main.js" in resources/app), with AgvnHtmlChoices.MAIN turned on.
+ * main script of an Electron game ("main.js" in resources/app), with AgvnHtmlChoices.MAIN turned on; {disk}: with
+ * AgvnHtmlChoices.FILES turned on.
  */
-function game(root, { entry = 'index.html', without = [], pcWindow = null, main = null } = {}) {
+function game(root, { entry = 'index.html', without = [], pcWindow = null, main = null, disk = false } = {}) {
   const [, pc] = /^(.*)[\\/]resources[\\/]app(?:[\\/]|$)/.exec(root) || [], electron = !!pc;
   const resolve = p => (p = decode(p), (!p || p.endsWith('/')) && walk(root, p + '/index.html') || walk(root, p));
   const text = p => resolve(p) ? fs.readFileSync(resolve(p), 'utf8') : '';
@@ -160,7 +161,13 @@ function game(root, { entry = 'index.html', without = [], pcWindow = null, main 
     return answer(200, 'application/json', Buffer.from(JSON.stringify(json)), 'UTF-8');
   }
 
+  const written = diskOf(root, { on: disk });
+
   function intercept(method, p, headers) { // AgvnHtmlActivity.intercept
+    const opened = /application\/xhtml\+xml/.test(headers.accept || ''); // not the page itself
+    const info = p.startsWith(FS) && (/^(stat|list)(?=\/)/.exec(p.slice(FS.length)) || [''])[0];
+    const game = info && fsAnswer(p), mine = !opened && written.answer(decode(info ? p.slice(FS.length + 4) : p), info, game && game.status === 200 && String(game.body));
+    if (mine) return answer(200, info ? 'application/json' : mimeType(p), mine, info ? 'UTF-8' : null);
     if (p.startsWith(FS)) return fsAnswer(p);
     if (electron && p.startsWith(PC + '/')) { // AgvnElectronFiles
       const f = walk(pc, decode(p).slice(PC.length));
@@ -186,7 +193,7 @@ function game(root, { entry = 'index.html', without = [], pcWindow = null, main 
   // AgvnHtmlThreads
   const threads = new RegExp(constant('AgvnHtmlThreads', 'NEEDS').join('')).test(text('/' + entry));
   const headers = !threads ? HEADERS : { ...HEADERS, [constant('AgvnHtmlThreads', 'HEADER')[0]]: constant('AgvnHtmlThreads', 'VALUE')[0] };
-  return { intercept, told, entry, headers };
+  return { intercept, told, entry, headers, asked: written.asked };
 }
 
 /** {url}: the game's first page; {asked}: every request as "GET /js/main.js 200"; {told}; {close}. */
@@ -195,6 +202,8 @@ function start(root, options, port = 0) {
   const server = http.createServer((req, res) => {
     const p = req.url.replace(/[?#].*$/s, '');
     if (p === '/favicon.ico') return res.writeHead(404).end(); // the browser's own question, which WebView does not ask
+    const bench = /^\/__bench\/(\w+)(\/.*)/.exec(p), sent = [];
+    if (bench) return req.on('data', d => sent.push(d)).on('end', () => res.end(String(g.asked(bench[1], decode(bench[2]), Buffer.concat(sent)))));
     const a = g.intercept(req.method, p, req.headers), from = /^bytes=(\d+)-$/.exec(req.headers.range);
     asked.push(req.method + ' ' + decode(p) + ' ' + a.status);
     res.writeHead(a.status, { ...g.headers, 'Content-Type': a.type + (a.charset ? '; charset=' + a.charset : '') });

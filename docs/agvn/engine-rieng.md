@@ -170,6 +170,16 @@ Anh Sơn quyết định ngày 02/10/2026:
       chưa được đổi sang.
     - Thư mục game chép về từ điện thoại có file này: bỏ nó ra trước khi đóng gói cho khách, không thì máy của khách lấy
       save của người thử.
+  - File game HTML tự ghi bằng `fs` của Node (hình một plugin lưu lại, dữ liệu riêng), sau bản 0.1.148 (`AgvnHtmlDisk`,
+    `html-disk.js`): nằm trong bộ nhớ của trang như trước, hoặc thành file thật trong `agvn-files/` của thư mục game khi
+    người chơi bật ở menu ☰ → "Trang game". File thật không bị giới hạn 5 MB và hiện được bằng `<img>`.
+    - Đọc theo thứ tự: `agvn-files/`, bộ nhớ của trang, rồi file của game. File của game không bao giờ bị sửa.
+    - Đang tắt sẵn cho mọi game, vì chưa thử trên máy thật. Thử đúng rồi thì đổi `AgvnHtmlChoices.FILES_ADDED` thành
+      `true`: game thêm từ đó về sau được bật sẵn. Tắt lại thì file đã có vẫn đọc được. Dòng này chỉ hiện sau khi game đã
+      ghi file trong lần chơi đó.
+    - "Xuất save", "Nhập save", "Chơi lại từ đầu" và bản mới của game có cả thư mục này (`web-files/` trong file .zip).
+    - Test: `AgvnHtmlDiskTest`, `tools/agvn/tests/browser/disk_cases.js`. Thử máy: game có plugin lưu hình, bật, lưu một
+      hình, thoát hẳn, mở lại, hình vẫn hiện.
   - Màn "Save của game" (mở từ trang của game, và từ "Cấu hình"; `AgvnGameSaves`, `AgvnSaveScreen`) là chỗ duy nhất cho save
     của một game, dù game chạy cách nào: save đang có, đã có bản sao lưu nào giống nó chưa, công tắc "Tự động sao lưu",
     "Sao lưu ngay", "Nhập save", và mọi bản sao lưu theo ngày giờ. File .zip khác trong thư mục không hiện.

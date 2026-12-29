@@ -47,6 +47,7 @@ final class AgvnHtmlStorePlace {
         AgvnRunMode.Light light = pageOf(old) != null && pageOf(next) == null ? AgvnRunMode.lightFor(next) : null;
         if (light == null || light.index == null) return;
         add(places, new File(light.index), new File(SettingsFragment.DEFAULT_WINLATOR_PATH), false);
+        AgvnHtmlDisk.add(places, light.index, new File(SettingsFragment.DEFAULT_WINLATOR_PATH), false);
     }
 
     /** Where the game whose first page is {@code index} has its saves in files. */

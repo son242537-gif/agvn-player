@@ -34,4 +34,5 @@
     <string name="agvn_nc_main_save_title">Baka hindi nagse-save ang laro</string>
     <string name="agvn_nc_main_save">Nagse-save ang laro gamit ang isang bahagi ng bersyon nito sa PC, at hindi pa iyon naka-on sa app. Kapag in-on, magre-reload ang laro mula sa simula at mawawala ang hindi pa na-save.</string>
     <string name="agvn_nc_page_main">Patakbuhin din ang bahaging pang-PC ng laro (sinusubukan pa). Piliin kapag hindi mabuksan o hindi makapag-save ang laro.</string>
+    <string name="agvn_nc_page_files">Itago bilang totoong file ang mga file na isinusulat ng laro (sinusubukan pa). Piliin kapag hindi makapag-save ang laro o hindi nito maipakita ang larawang na-save nito.</string>
 </resources>

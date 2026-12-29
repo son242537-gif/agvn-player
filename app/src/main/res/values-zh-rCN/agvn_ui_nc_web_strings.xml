@@ -34,4 +34,5 @@
     <string name="agvn_nc_main_save_title">游戏可能没有存档</string>
     <string name="agvn_nc_main_save">游戏靠电脑版的一个部分来存档，而应用还没有开启它。开启后游戏会从头重新加载，未存档的进度会丢失。</string>
     <string name="agvn_nc_page_main">同时运行电脑版的部分（测试中）。游戏打不开或无法存档时选择。</string>
+    <string name="agvn_nc_page_files">把游戏写出的文件存成真实文件（测试中）。游戏无法存档或不显示自己保存的图片时选择。</string>
 </resources>

@@ -60,6 +60,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     private String compatJs;
     /** The saves of a page that is no RPG Maker game's, also in a file; null for one that is. */
     private AgvnHtmlStore store;
+    private AgvnHtmlDisk disk;
     /** "Chạy bằng Windows" was picked: the Wine game now owns the keep-alive notification. */
     private boolean toWindows;
     AgvnLightTools tools;
@@ -120,6 +121,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         if (compatJs != null && again) compatJs = "window.__agvnTextureCap = " + AgvnHtmlReload.CAP + ";\n" + compatJs;
         choices = new AgvnHtmlChoices(this, host, !rpgMaker && !electron && new File(root, "tyrano").isDirectory(),
                 !rpgMaker && (nwjs || electron) ? () -> AgvnHtmlPcWindow.of(index, asar) : null, AgvnElectronGame.gameDirOf(index));
+        disk = choices.disk(root, index); // the files the page writes
         if (compatJs != null) compatJs = choices.withPart(compatJs); // an Electron game's main script
         if (compatJs == null) compatJs = choices.scripts(pageTexts()); // a Tyrano game's: two of its scripts, no Node
         String frame = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-frame.js");
@@ -177,6 +179,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         if (rpgMaker) resume = new AgvnHtmlResume(this, webView, host, new File(root, AgvnHtmlSaves.FOLDER));
         if (rpgMaker) webView.addJavascriptInterface(new AgvnHtmlSaves(root), AgvnHtmlSaves.NAME); // saves as on a PC
         else webView.addJavascriptInterface(store, AgvnHtmlStore.NAME);
+        webView.addJavascriptInterface(disk, AgvnHtmlDisk.NAME);
         if (choices.part != null) webView.addJavascriptInterface(choices.part, AgvnHtmlMainPart.NAME);
         webView.addJavascriptInterface(new AgvnPageKeyboard(this, webView), AgvnPageKeyboard.NAME); // a field's keyboard
         keyboardJs = AgvnPageKeyboard.script(this);
@@ -232,6 +235,13 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     }
 
     private WebResourceResponse answer(WebResourceRequest request) {
+        String path = request.getUrl().getEncodedPath(); // a file the page wrote first, but never as the page itself
+        return host.equals(request.getUrl().getHost()) && !AgvnHtmlPages.opens(request.isForMainFrame(), request.getRequestHeaders())
+                ? disk.answer(request.getMethod(), path, () -> game(request)) : game(request);
+    }
+
+    /** The answer from the game's own files. */
+    private WebResourceResponse game(WebResourceRequest request) {
         Uri url = request.getUrl();
         if (!host.equals(url.getHost())) { // no network: nothing leaves the phone, but the game's own file it names
             String local = asar == null ? AgvnHtmlOutside.localPath(root, url.getEncodedPath()) : null;

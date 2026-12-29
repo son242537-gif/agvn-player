@@ -77,6 +77,8 @@ final class AgvnSaveLocations {
             out.add(new Location(new File(profile, rel), "profile/" + rel, null, !found.contains(rel) || sure.contains(rel)));
         AgvnHtmlStorePlace.add(out, AgvnHtmlStorePlace.pageOf(shortcut), new File(SettingsFragment.DEFAULT_WINLATOR_PATH),
                 AgvnRunMode.isLight(shortcut));
+        AgvnHtmlDisk.add(out, shortcut.getExtra(AgvnHtmlGame.EXTRA_INDEX), new File(SettingsFragment.DEFAULT_WINLATOR_PATH),
+                AgvnRunMode.isLight(shortcut)); // what a page game writes itself
         AgvnSaveSpots.add(out, AgvnSaveSpots.places(shortcut.getExtra(AgvnSaveSpots.EXTRA), gameDir, profile)); // the player knows
         return out;
     }

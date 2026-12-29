@@ -34,4 +34,5 @@
     <string name="agvn_nc_main_save_title">Game có thể chưa lưu được</string>
     <string name="agvn_nc_main_save">Game nhờ một phần của bản máy tính để lưu, mà app chưa bật phần đó. Bật lên thì game nạp lại từ đầu, đoạn chơi chưa lưu sẽ mất.</string>
     <string name="agvn_nc_page_main">Chạy thêm phần của bản máy tính (đang thử). Chọn khi game không mở được hoặc không lưu được.</string>
+    <string name="agvn_nc_page_files">Lưu file game ghi ra thành file thật (đang thử). Chọn khi game không lưu được hoặc không hiện hình nó đã lưu.</string>
 </resources>
