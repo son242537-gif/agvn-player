@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import android.app.Activity;
 import android.content.Context;
 
 import com.winlator.cmod.R;
@@ -8,7 +9,9 @@ import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.midi.MidiManager;
 
 import java.io.File;
+import java.util.AbstractMap;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * A Windows game with MIDI files is silent where its music goes a way that ends nowhere (docs/agvn/nhac-midi.md).
@@ -25,20 +28,49 @@ final class AgvnMidiFix {
     static final String FIX = "midi-on", EXTRA = "midiSoundFont";
     /** Music lies in "Music", "Audio/BGM", "data/bgm": this deep and no deeper, and not in a folder of thousands. */
     private static final int DEPTH = 3, MOST = 5000;
+    /** The folder searched last, and whether it has MIDI files. */
+    private static volatile Map.Entry<File, Boolean> searched;
 
     private AgvnMidiFix() {}
 
-    /** The app's MIDI player for a game that has MIDI files and does not use it; else null. Reads the game's folder. */
+    /**
+     * On the UI thread, before the fixes for {@code symptom} are asked for: the game's folder is searched on another
+     * thread when they depend on it, then {@code then} runs on the UI thread; at once for any other problem.
+     */
+    static void search(Activity a, Shortcut s, String symptom, Runnable then) {
+        if (!AgvnWine11Fix.SOUND.equals(symptom) || AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER))) {
+            then.run();
+            return;
+        }
+        new Thread(() -> {
+            search(AgvnEngineLogs.gameDir(s));
+            a.runOnUiThread(() -> {
+                if (!a.isFinishing() && !a.isDestroyed()) then.run();
+            });
+        }, "AgvnMidiFix").start();
+    }
+
+    /** Thousands of files on a phone's shared storage: off the UI thread. The answer stands until the next search. */
+    static void search(File gameDir) {
+        searched = new AbstractMap.SimpleImmutableEntry<>(gameDir, hasMidi(gameDir));
+    }
+
+    private static boolean midi(File gameDir) {
+        Map.Entry<File, Boolean> last = searched;
+        return last != null && gameDir != null && gameDir.equals(last.getKey()) ? last.getValue() : hasMidi(gameDir);
+    }
+
+    /** The app's MIDI player for a game that has MIDI files and does not use it; else null. After {@link #search}. */
     static AgvnFixes.Fix fix(Context a, Shortcut s) {
         if (!s.getExtra(EXTRA, s.container.getMIDISoundFont()).isEmpty()) return null;
         File dir = AgvnEngineLogs.gameDir(s);
-        return AgvnRgssGame.canRun(dir) || !hasMidi(dir) ? null
+        return AgvnRgssGame.canRun(dir) || !midi(dir) ? null
                 : new AgvnFixes.Fix(FIX, a.getString(R.string.agvn_nc_fix_midi), MidiManager.DEFAULT_SF2_FILE);
     }
 
     /** The game's MIDI files may go to DirectMusic, which plays them from Proton 10 on. */
     static boolean needsNewerWine(File gameDir) {
-        return !AgvnEasyRpgGame.canRun(gameDir) && hasMidi(gameDir);
+        return !AgvnEasyRpgGame.canRun(gameDir) && midi(gameDir);
     }
 
     static boolean hasMidi(File gameDir) {

@@ -45,6 +45,29 @@ public class AgvnMidiFixTest {
     }
 
     @Test
+    public void theFolderIsSearchedOnceForAllItsFixes() throws Exception {
+        File dir = game("Game.exe", "Audio/BGM/a.mid");
+        AgvnMidiFix.search(dir);
+        assertTrue(new File(dir, "Audio/BGM/a.mid").delete());
+        assertTrue("not searched again on the UI thread", AgvnMidiFix.needsNewerWine(dir));
+        assertFalse("another game", AgvnMidiFix.needsNewerWine(game("Game.exe")));
+        AgvnMidiFix.search(dir);
+        assertFalse(AgvnMidiFix.needsNewerWine(dir));
+    }
+
+    @Test
+    public void protonTenForTheSoundOnlyWithMidi() throws Exception {
+        File electron = game("Game.exe", "resources/app.asar"), old = game("Game.exe", "Audio/BGM/a.mid"), none = game("Game.exe");
+        assertFalse(AgvnWine10Fix.helps(AgvnWine11Fix.SOUND, electron));
+        assertTrue(AgvnWine10Fix.helps(AgvnWine11Fix.SOUND, old));
+        assertTrue("as before", AgvnWine10Fix.helps("report-frozen", electron));
+        assertFalse(AgvnWine10Fix.helps("report-frozen", old));
+        assertTrue(AgvnWine10Fix.helps(AgvnWine10Fix.WINE_GONE, none));
+        assertTrue(AgvnWine10Fix.helps(AgvnWine10Fix.MOVIE_CRASH, none));
+        assertFalse(AgvnWine10Fix.helps("", none));
+    }
+
+    @Test
     public void onlyOverSoundThePlayerReports() throws Exception {
         AgvnDoctorTest.load();
         for (AgvnProblemCatalog.Problem p : AgvnDoctorTest.catalog.all())

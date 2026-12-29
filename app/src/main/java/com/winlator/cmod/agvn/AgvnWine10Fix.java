@@ -13,6 +13,8 @@ import com.winlator.cmod.container.Container;
 import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.container.Shortcut;
 
+import java.io.File;
+
 /**
  * "Chạy bằng Wine mới (Proton 10)" in "Tự sửa lỗi", for an Electron or NW.js game that froze on Proton 9. An Electron
  * 18.3 game (Chromium 100, Cocos Creator 2.4, Steam through greenworks) stayed on its first page on Proton 9 at every
@@ -42,15 +44,19 @@ final class AgvnWine10Fix {
     /**
      * The button for {@code s}, or null: a game on Proton 9 that did not come back from 10, and a Chromium one (Electron,
      * NW.js), unless Wine itself did not start ({@link #WINE_GONE}): then Proton 10's own container may; or the game
-     * ended as its movie began ({@link #MOVIE_CRASH}), a movie Proton 10 may read; or the player hears nothing of a game
-     * with MIDI files, which Proton 9 may not play ({@link AgvnMidiFix}).
+     * ended as its movie began ({@link #MOVIE_CRASH}), a movie Proton 10 may read. For the game's sound, only one with
+     * MIDI files, which Proton 9 may not play ({@link AgvnMidiFix}).
      */
     static AgvnFixes.Fix make(Activity a, Shortcut s, AgvnProblemCatalog.Finding finding) {
         if (AgvnWine10.newer(s.container) || AgvnWine10.failed(s) || AgvnWineMono.staysOnNine(s)) return null;
-        boolean any = finding != null && (WINE_GONE.equals(finding.id()) || MOVIE_CRASH.equals(finding.id())
-                || AgvnWine11Fix.SOUND.equals(finding.id()) && AgvnMidiFix.needsNewerWine(AgvnEngineLogs.gameDir(s)));
-        if (!any && !GameExeResolver.chromiumShell(AgvnEngineLogs.gameDir(s))) return null;
+        if (!helps(finding != null ? finding.id() : "", AgvnEngineLogs.gameDir(s))) return null;
         return new AgvnFixes.Fix(ID, a.getString(R.string.agvn_fix_wine_new), null);
+    }
+
+    /** Pure: Proton 10 may cure {@code problem} for the game in {@code gameDir}. */
+    static boolean helps(String problem, File gameDir) {
+        if (AgvnWine11Fix.SOUND.equals(problem)) return AgvnMidiFix.needsNewerWine(gameDir);
+        return WINE_GONE.equals(problem) || MOVIE_CRASH.equals(problem) || GameExeResolver.chromiumShell(gameDir);
     }
 
     /** The move when Proton 10's container is there, else the mark {@link #prepare} acts on; the caller saves. */
