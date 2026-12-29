@@ -2089,6 +2089,8 @@ E AndroidRuntime:   at com.winlator.cmod.widget.InputControlsView.onTouchEvent(I
   - Chuột thật, cần điều khiển và "Bàn di chuột" vẫn kéo hình đi theo con trỏ như trước.
   - Đang toàn màn hình hoặc "Vừa màn hình" cũng vậy (`AgvnPictureShift.fitted`). Trước đó bộ vẽ Vulkan để hình nằm yên: ô chữ
     ở thấp bị bàn phím che, và kính lúp không làm gì khi "Vừa màn hình".
+  - Hình dời lên tới đúng chiều cao bàn phím (nửa hình tới ba phần tư): bàn phím máy cầm ngang che tới 64% màn hình, dời
+    nửa hình thì ô chữ mới ló ra một phần và nút OK bên dưới vẫn bị che.
 - **Sau bản 0.1.148 (phím ảo của game Windows, `AgvnKeyZone`, `AgvnKeyTouch`):** ngón đặt lệch ra ngoài hình của phím tới
   15% thì vẫn là bấm phím đó, bằng bên "Chạy nhẹ". Trước đó vùng nhận chạm đúng bằng hình vẽ, lệch một chút là thành chạm
   vào game.

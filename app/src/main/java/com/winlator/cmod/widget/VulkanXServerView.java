@@ -314,10 +314,7 @@ public class VulkanXServerView extends XServerRendererView implements SurfaceHol
 
         final float ox, oy, sx, sy;
         float py = 0;
-        if (screenOffsetYRelativeToCursor) {
-            short halfH = (short)(xServer.screenInfo.height / 2);
-            py = Math.max(0, Math.min(agvnShift.typingY() - halfH / 2.0f, halfH)); // AGVN
-        }
+        if (screenOffsetYRelativeToCursor) py = agvnShift.up(agvnShift.typingY(), xServer.screenInfo.height); // AGVN
         if (fullscreen) {
             viewTransformation.update(surfaceWidth, surfaceHeight,
                 xServer.screenInfo.width, xServer.screenInfo.height);
