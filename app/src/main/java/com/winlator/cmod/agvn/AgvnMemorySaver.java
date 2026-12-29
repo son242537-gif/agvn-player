@@ -15,8 +15,9 @@ import java.util.List;
  * Lower "Đồ họa" steps also cut RAM, each where the game spends it. Phones share RAM with the GPU, so texture and
  * buffer memory count in full. Per step:
  * <ul>
- *   <li>DXVK (DirectX 8–11): smaller memory chunks (16 MB instead of 64 MB per memory type) from Trung bình down;
- *       pipeline libraries freed once unused on Thấp and Siêu nhẹ;</li>
+ *   <li>DXVK 2.3.1 (DirectX 8–11): smaller memory chunks (16 MB instead of 64 MB per memory type) from Trung bình
+ *       down; pipeline libraries freed once unused on Thấp and Siêu nhẹ. DXVK 1.10.3, which a Mali phone's games run
+ *       on, saves nothing: it reads no DXVK_CONFIG and has neither option (docs/agvn/giam-ram.md);</li>
  *   <li>Ren'Py: image cache capped at 256 / 192 / 128 MB (the engine default is 300–400 MB, games may raise it), in
  *       Wine and on "Chạy nhẹ";</li>
  *   <li>Unity: the game starts at its lowest quality level on Thấp and Siêu nhẹ;</li>
@@ -171,7 +172,7 @@ public final class AgvnMemorySaver {
         return trimmed + (trimmed.endsWith(";") ? "" : ";") + options;
     }
 
-    /** At launch, after the DXVK settings: adds this step's DXVK memory options to DXVK_CONFIG. */
+    /** At launch, after the DXVK settings: adds this step's DXVK memory options to DXVK_CONFIG (1.10.3 ignores it). */
     public static void applyDxvk(Context ctx, Shortcut shortcut, EnvVars envVars) {
         boolean tight = ranOut(shortcut);
         if (tight) noteTight(shortcut);

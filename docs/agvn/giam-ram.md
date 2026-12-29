@@ -10,12 +10,15 @@ giữ lại. Tài liệu này ghi lại AGVN làm gì ở từng mức và vì s
 | Thành phần | Siêu nhẹ | Thấp | Trung bình | Cao, Rất cao |
 |---|---|---|---|---|
 | FPS lúc vào game (mọi loại game; chỉnh lại được trong game) | 20 | 24 | 30 | Cao: 30. Rất cao: không giới hạn |
-| DXVK: khối bộ nhớ 16 MB (`dxvk.maxChunkSize=16`) | có | có | có | không |
-| DXVK: giải phóng pipeline library không dùng (`dxvk.trackPipelineLifetime=True`) | có | có | không | không |
+| DXVK 2.3.1 (*): khối bộ nhớ 16 MB (`dxvk.maxChunkSize=16`) | có | có | có | không |
+| DXVK 2.3.1 (*): giải phóng pipeline library không dùng (`dxvk.trackPipelineLifetime=True`) | có | có | không | không |
 | Ren'Py: bộ đệm ảnh (`config.image_cache_size_mb`), trong Wine và "Chạy nhẹ" | 128 MB | 192 MB | 256 MB | để game tự chọn |
 | Unity: mức chất lượng thấp nhất của game | có | có | không | không |
 | Unreal: texture pool (`r.Streaming.PoolSize`); với driver của máy (Mali, Qualcomm) là một phần tư, ít nhất 64 MB | 384 MB | 512 MB | 768 MB | Cao: 1024 MB. Rất cao: 1536 MB |
 | Zink (OpenGL): vùng đệm bộ đệm GPU đã dùng xong | 256 MB | 256 MB | 256 MB | 256 MB |
+
+(*) Hai dòng này không có tác dụng với DXVK 1.10.3, tức trên máy Mali và máy có Vulkan dưới 1.3: xem "DXVK 1.10.3" ở mục
+"Chi tiết".
 
 Mức "Tự động" dùng mức gợi ý cho máy: máy yếu là Thấp, máy tầm trung là Trung bình, máy flagship là Cao. Khi app nâng mức
 một dòng máy, game có từ trước vẫn theo mức cũ (xem `hieu-nang-moi-may.md`).
@@ -35,7 +38,7 @@ hy sinh game khác để sửa lỗi riêng của một máy.
 
 | Engine | Phần giảm |
 |---|---|
-| DXVK (mọi game DirectX 8–11: Unity, Unreal, game khác) | Khối bộ nhớ 16 MB, giải phóng pipeline library không dùng |
+| DXVK 2.3.1 (game DirectX 8–11: Unity, Unreal, game khác). Máy Mali chạy 1.10.3 thì không có phần này | Khối bộ nhớ 16 MB, giải phóng pipeline library không dùng |
 | Unity | Mức chất lượng thấp nhất của game |
 | Unreal | Texture pool của Siêu nhẹ (384 MB), trên driver của máy là một phần tư: 96 MB |
 | Ren'Py (Wine và "Chạy nhẹ") | Bộ đệm ảnh 128 MB, chỉ khi game từng hết RAM (ảnh Ren'Py không phải BCn) |
@@ -80,6 +83,17 @@ app ghi được từ bên ngoài game cho phần này.
   - Theo mặc định, DXVK chỉ giải phóng pipeline library cho game 32-bit. Ở Siêu nhẹ và Thấp, nó làm vậy cho mọi game.
     Đổi lại, game có thể khựng nhẹ khi gặp lại shader cũ.
   - Nguồn: `dxvk.conf` và `src/dxvk/dxvk_memory.cpp` của bản v2.3.1.
+- **DXVK 1.10.3 (máy Mali, máy có Vulkan dưới 1.3): không bớt được gì ở lớp này.**
+  - Bản này không đọc `DXVK_CONFIG` (chỉ đọc tệp `DXVK_CONFIG_FILE` chỉ tới, hoặc `dxvk.conf` cạnh game). Ghi ra tệp cũng
+    vô ích: nó chưa có `dxvk.maxChunkSize` và `dxvk.trackPipelineLifetime`. Sáu mục `dxvk.*` của nó không mục nào bớt
+    được bộ nhớ trên điện thoại (`src/dxvk/dxvk_options.cpp`). Cỡ khối ghi cứng trong mã: 128 MB, hoặc 64 MB cho phần CPU cũng đọc được (game
+    32-bit: 16 MB), và giữ lại một khối trống mỗi loại.
+  - Còn hai mục bớt được bộ nhớ thật, app cố ý không dùng. `d3d11.disableMsaa` bỏ khử răng cưa, hình xấu đi, và chỉ game
+    có bật khử răng cưa mới bớt. `d3d9.evictManagedOnUnlock` bỏ bản sao texture ở RAM, rồi chép ngược từ GPU về khi game
+    cần lại: trên Mali, texture nén đã được giải ra lớn gấp 4–8 lần mà hai bộ giải của app chỉ lo chiều chép lên, nên chép
+    ngược sẽ ghi tràn ra ngoài vùng nhớ của game.
+  - Trên máy Mali, phần bớt RAM còn lại là của engine (Unity, Unreal, Ren'Py) và của FEX. Muốn bớt ở lớp DirectX thì phải
+    đổi DXVK: DXVK-Sarek có cách chia bộ nhớ mới, đang chờ đăng (`hieu-nang-moi-may.md`).
 - **Ren'Py:**
   - AGVN ghi file `game/zz_agvn_mem.rpy`, chạy ở `init 999`, tức sau code của game. Ở mức Cao, AGVN xoá file này cùng
     với `.rpyc` mà Ren'Py dịch ra.
@@ -205,7 +219,7 @@ khi đã tiết kiệm như vậy thì "Tự sửa lỗi" không đề nghị h�
 - **Giới hạn VRAM báo cho game:** `WRAPPER_VMEM_MAX_SIZE`, `dxgi.maxDeviceMemory`, `VideoMemorySize` của WineD3D.
   Cách này chỉ giúp những game tự chọn chất lượng theo VRAM. Lần đo với game Unreal DX11 trong `device-findings.md`
   không bớt được RAM. Với WineD3D, d3d8/d3d9 còn có thể báo lỗi hết bộ nhớ.
-- **Một số tuỳ chọn DXVK:**
+- **Một số tuỳ chọn DXVK 2.3.1:**
   - `dxvk.maxMemoryBudget` chỉ dùng để gỡ lỗi.
   - `d3d9.textureMemory` không đổi lượng bộ nhớ dùng thật.
   - `samplerLodBias` vẫn giữ nguyên texture đầy đủ trong bộ nhớ.
