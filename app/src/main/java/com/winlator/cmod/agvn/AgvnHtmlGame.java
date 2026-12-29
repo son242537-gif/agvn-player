@@ -133,10 +133,13 @@ public final class AgvnHtmlGame {
         return path == null || exeExists(new File(path));
     }
 
-    /** True when the exe in the .desktop file's Exec line exists, or when the line cannot be read (nothing to hide then). */
+    /**
+     * True when the exe in the .desktop file's Exec line exists, or when the line cannot be read (nothing to hide then).
+     * A page or a pack that is a game by itself is no exe.
+     */
     static boolean exeExists(File desktopFile) {
         File exe = exeIn(desktopFile);
-        return exe == null || exe.isFile();
+        return exe == null || exe.isFile() && !AgvnFileGame.is(exe.getName());
     }
 
     /** The exe in the .desktop file's Exec line (its last quoted path), or null when there is none to read. */

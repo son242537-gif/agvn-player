@@ -59,7 +59,9 @@ final class AgvnHtmlStoreVisit {
             Thread.currentThread().interrupt();
         }
         main.post(() -> {
-            if (visit.web != null) visit.web.destroy();
+            if (visit.web == null) return;
+            if (AgvnHtmlActivity.waits()) visit.web.pauseTimers(); // as they were
+            visit.web.destroy();
         });
         return visit.more ? "\n\n" + ctx.getString(R.string.agvn_save_html_note) : "";
     }
@@ -89,6 +91,7 @@ final class AgvnHtmlStoreVisit {
         });
         web.addJavascriptInterface(store, AgvnHtmlStore.NAME);
         web.addJavascriptInterface(this, NAME);
+        web.resumeTimers(); // stopped for the whole app while a page game waits: this page's script would never run
         // given, not asked for: a service worker of the game would answer a request at its address
         web.loadDataWithBaseURL(address, page, "text/html", "UTF-8", null);
     }

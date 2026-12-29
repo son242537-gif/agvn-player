@@ -44,7 +44,7 @@ public final class AgvnLaunchSteps {
         return "Các bước mở game (ms): " + steps + "cộng " + (now - beganMs);
     }
 
-    /** The first window of a program drew (X server thread, holding locks: only the time is kept). */
+    /** The game's first window drew ({@link AgvnOwnWindow}; X server thread, holding locks: only the time is kept). */
     public static void window() {
         window(System.currentTimeMillis());
     }
@@ -60,8 +60,20 @@ public final class AgvnLaunchSteps {
 
     /** {@code firstFrameMs}: when the game first drew into a large window or presented a frame, 0 when it is not known. */
     static synchronized String up(long firstFrameMs) {
-        String parts = (windowMs != 0 ? " · cửa sổ đầu tiên " + (windowMs - wineMs) : "")
-                + (firstFrameMs != 0 ? " · khung hình đầu tiên " + (firstFrameMs - wineMs) : "");
+        String parts = parts(firstFrameMs);
         return "Game đã lên, tính từ lúc chạy Wine (ms): " + (parts.isEmpty() ? "không rõ" : parts.substring(3));
+    }
+
+    private static String parts(long firstFrameMs) {
+        return (windowMs != 0 ? " · cửa sổ đầu tiên " + (windowMs - wineMs) : "")
+                + (firstFrameMs != 0 ? " · khung hình đầu tiên " + (firstFrameMs - wineMs) : "");
+    }
+
+    /** How far the start came, for the line of a game that failed ({@link AgvnStartStep#note}). */
+    static synchronized String reached(long firstFrameMs) {
+        if (wineMs == 0) return "chưa chạy tới Wine";
+        String parts = parts(firstFrameMs);
+        return "app chuẩn bị " + (wineMs - beganMs) + " ms, tính từ lúc chạy Wine (ms): "
+                + (parts.isEmpty() ? "chưa có cửa sổ, chưa có khung hình" : parts.substring(3));
     }
 }

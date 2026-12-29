@@ -8,14 +8,21 @@ import static org.junit.Assert.assertTrue;
 
 import com.winlator.cmod.R;
 
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
 import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** When "Tự động sao lưu" is on, where the app calls it, and what the list says of its copies. */
 public class AgvnSaveKeeperCallsTest {
+    @Rule
+    public TemporaryFolder folder = new TemporaryFolder();
+
     @Test
     public void itIsOnUntilThePlayerTurnsItOff() {
         assertTrue(AgvnSaveKeeper.on("", null));
@@ -38,6 +45,18 @@ public class AgvnSaveKeeperCallsTest {
         assertTrue(start.contains("AgvnPlayTime.startedLight(this);") && start.contains("AgvnPlayTime.started(this, shortcut);"));
         assertFalse(start.contains("ackup("));
         assertTrue(read(new File(src + "SettingsFragment.java")).contains("getBoolean(\"game_saves_all_shortcuts\", true)"));
+    }
+
+    /** A card that "Thêm game" made names no environment: its game was taken for one that is gone, and never copied. */
+    @Test
+    public void theGameIsFoundByWhereItsCardLies() throws Exception {
+        assertFalse(read(new File("src/main/java/com/winlator/cmod/agvn/AgvnSaveKeeper.java")).contains("containerIdIn"));
+        File desktop = folder.newFolder("xuser-2", "Desktop"), card = new File(desktop, "Kana.desktop");
+        Files.write(card.toPath(), "[Desktop Entry]\nExec=wine x\n\n[Extra Data]\nuuid=a\n".getBytes(StandardCharsets.UTF_8));
+        assertEquals(0, AgvnHtmlGame.containerIdIn(card));
+        assertEquals(1, AgvnStartContainer.owner(new File[]{folder.newFolder("xuser-1", "Desktop"), desktop}, card));
+        assertTrue("a link on the way", AgvnRelaunch.sameFolder(desktop, new File(folder.getRoot(), "xuser-1/../xuser-2/Desktop")));
+        assertFalse(AgvnRelaunch.sameFolder(desktop, new File(folder.getRoot(), "xuser-1/Desktop")));
     }
 
     @Test

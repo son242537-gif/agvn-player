@@ -129,6 +129,11 @@ public class AgvnCollectionImportTest {
         library.add("", "\"" + folder + "/setup.msi\"", new AgvnLibraryIndex.Existing(null, "setup", "", ""));
         assertSame("picked again: its own entry", bat, library.find(dir, "start.bat"));
         assertNull("the game, added now, was written over that entry", library.find(dir, null));
+        AgvnLibraryIndex.Existing config = new AgvnLibraryIndex.Existing(null, "My Game - Config", "wine", "");
+        config.beside = true;
+        library.add(folder, "\"" + folder + "/Config.exe\"", config);
+        assertSame(config, library.find(dir, "Config.exe"));
+        assertNull("nor is another exe picked beside it", library.find(dir, null));
         AgvnLibraryIndex.Existing game = new AgvnLibraryIndex.Existing(null, "My Game", "", "");
         library.add(folder, "\"" + folder + "/Game.exe\"", game);
         assertSame(game, library.find(dir, null));

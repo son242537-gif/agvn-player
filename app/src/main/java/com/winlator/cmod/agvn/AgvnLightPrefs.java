@@ -267,6 +267,24 @@ final class AgvnLightPrefs {
         return props.getProperty("keys." + kind);
     }
 
+    /**
+     * What is kept for the game in the folder {@code from} (or for one below it) is kept for the one in {@code to} too, but
+     * where that has its own: a new version of it, or the game itself moved.
+     */
+    void carry(String from, String to) {
+        boolean any = false;
+        for (String key : props.stringPropertyNames()) { // "layout./storage/emulated/0/Download/Game"
+            int at = key.indexOf('.') + 1;
+            String game = key.substring(at);
+            if (at == 0 || !game.equals(from) && !game.startsWith(from + "/")) continue;
+            String there = key.substring(0, at) + to + game.substring(from.length());
+            if (props.containsKey(there)) continue;
+            put(there, props.getProperty(key));
+            any = true;
+        }
+        if (any) save();
+    }
+
     private static int number(String value) {
         try {
             return value != null ? Integer.parseInt(value.trim()) : 0;

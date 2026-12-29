@@ -268,6 +268,9 @@ private fun DetailActions(columns: Int, textColor: Color, callbacks: GameDetailC
         }
         if (advanced) {
             Text(environment, color = textColor, style = MaterialTheme.typography.bodyMedium)
+            DetailAction(Icons.Outlined.Folder, stringResource(R.string.agvn_nc_place_point), Modifier.fillMaxWidth(), { // AGVN
+                com.winlator.cmod.agvn.AgvnMovedGame.pick(context as MainActivity, callbacks.shortcut())
+            })
             DetailAction(Icons.Outlined.PlayArrow, stringResource(R.string.agvn_ui_library_open_environment), Modifier.fillMaxWidth(), callbacks::onArguments)
             DetailAction(Icons.Outlined.Extension, stringResource(R.string.agvn_nc_nen_patch_action), Modifier.fillMaxWidth(), { AgvnPatchGame.start(context, callbacks.shortcut()) })
             DetailAction(Icons.Outlined.Checklist, stringResource(R.string.agvn_nc_nen_check_action), Modifier.fillMaxWidth(), { AgvnCheckFiles.start(context, callbacks.shortcut()) })

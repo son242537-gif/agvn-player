@@ -12,6 +12,8 @@ import com.winlator.cmod.container.ContainerManager;
 import com.winlator.cmod.container.Shortcut;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 
 /** Starts a library game again after a fix, the way the library starts it (ShortcutsFragment.runFromShortcut). */
 final class AgvnRelaunch {
@@ -29,6 +31,28 @@ final class AgvnRelaunch {
         intent.putExtra("disableXinput", s.getExtra("disableXinput", "0"));
         intent.putExtra("native_rendering", s.getRendererNative());
         PreLaunchCheck.run(a, s, () -> a.startActivity(intent));
+    }
+
+    /**
+     * The game of {@code card}, a file on an environment's desktop, or null. By where it lies: most cards, those of "Thêm
+     * game" too, have no container_id line ({@link AgvnHtmlGame#containerIdIn}).
+     */
+    static Shortcut find(Context ctx, File card) {
+        for (Container c : new ContainerManager(ctx).getContainers())
+            if (sameFolder(c.getDesktopDir(), card.getParentFile())) return find(ctx, c.id, new File(c.getDesktopDir(), card.getName()).getPath());
+        return null;
+    }
+
+    /**
+     * Another app that starts a game may name the app's own files by /data/data, which is /data/user/0 under another name:
+     * mounted there, not a link, since Android 11, so that no path tells it.
+     */
+    static boolean sameFolder(File a, File b) {
+        try {
+            return a.equals(b) || b != null && Files.isSameFile(a.toPath(), b.toPath());
+        } catch (IOException e) { // one of them is gone
+            return false;
+        }
     }
 
     /** The game {@code path} names in container {@code containerId}, or null when either is gone. */

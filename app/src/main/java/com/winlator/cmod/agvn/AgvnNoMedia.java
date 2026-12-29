@@ -125,7 +125,7 @@ public final class AgvnNoMedia {
     }
 
     /** True when a picture or a film in {@code dir}, or {@code levels} folders below it, is named as the player's own. */
-    private static boolean personal(File dir, int levels) {
+    static boolean personal(File dir, int levels) {
         File[] files = dir.listFiles();
         if (files == null) return false;
         for (File f : files) if (isPersonal(f.getName())) return true;

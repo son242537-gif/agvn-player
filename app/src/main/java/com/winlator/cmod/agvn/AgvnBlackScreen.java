@@ -40,7 +40,7 @@ public final class AgvnBlackScreen {
 
     private final XServerDisplayActivity activity;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Runnable poll = this::poll;
+    private final Runnable poll = this::poll, untilShown = this::untilShown;
     private final AgvnBlackScreenRules rules;
     private final long startMs = SystemClock.uptimeMillis();
     private final long stoppedAtStartNs = AgvnGamePause.pausedNs(System.nanoTime());
@@ -49,6 +49,8 @@ public final class AgvnBlackScreen {
     private int[] window;
     /** Wine refused the game's resolution, or it showed a message box, since the start (the tail keeps 300 lines). */
     private boolean refused, box;
+    /** DXVK said that the GPU is lost ({@link AgvnGpuLost}). */
+    private boolean lost;
 
     /** A Vulkan or OpenGL frame presented into {@code window} (X server thread, every frame: kept cheap). */
     public static void onDirectFrame(Window window, Drawable frame) {
@@ -82,6 +84,12 @@ public final class AgvnBlackScreen {
         }
     }
 
+    /** The last game was black when last looked at and never showed a picture. */
+    static boolean stayedBlack() {
+        AgvnBlackScreen screen = current;
+        return screen != null && screen.rules.blackNow() && !screen.rules.shown();
+    }
+
     private void poll() {
         if (activity.isFinishing() || activity.isDestroyed()) return;
         try {
@@ -95,15 +103,30 @@ public final class AgvnBlackScreen {
             List<String> lines = AgvnWineTail.get().lines();
             refused |= AgvnBlackScreenRules.refused(lines);
             box |= AgvnBlackScreenRules.boxShown(lines);
+            lost |= AgvnGpuLost.said(lines);
             // memory that grows, data read, or files opened one after another (a Wolf RPG game's 2,000 icons): loading
             boolean loading = AgvnStillLoading.now(System.currentTimeMillis())
                     || AgvnFileLoad.loadingNow(SystemClock.uptimeMillis(), AgvnBlackScreenRules.LOADING_SAMPLE_MS);
-            AgvnBlackScreenRules.Step step = rules.next(look(ROWS), elapsed, refused, box, loading);
+            AgvnBlackScreenRules.Step step = rules.next(AgvnBox64Spin.look(look(ROWS)), elapsed, refused, box, loading);
+            if (step == AgvnBlackScreenRules.Step.OFFER && AgvnStartHang.goesFirst()) step = AgvnBlackScreenRules.Step.WAIT;
             if (step == AgvnBlackScreenRules.Step.OFFER) findLight(elapsed, refused);
             else if (step == AgvnBlackScreenRules.Step.WAIT) handler.postDelayed(poll, AgvnBlackScreenRules.POLL_MS);
             else if (rules.blackNow()) notAsked(elapsed);
+            if (step != AgvnBlackScreenRules.Step.WAIT && stayedBlack())
+                handler.postDelayed(untilShown, AgvnBlackScreenRules.POLL_MS);
         } catch (RuntimeException e) {
             Log.w(TAG, "black screen check failed", e); // never in the game's way: no more checks
+        }
+    }
+
+    /** The question was asked, or the watch ended, on a black game: it is looked at on, so that {@link #stayedBlack} holds. */
+    private void untilShown() {
+        if (activity.isFinishing() || activity.isDestroyed()) return;
+        try {
+            if (AgvnGamePause.isPaused() || rules.stillBlack(look(ROWS)))
+                handler.postDelayed(untilShown, AgvnBlackScreenRules.POLL_MS);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "black screen check failed", e);
         }
     }
 
@@ -144,7 +167,7 @@ public final class AgvnBlackScreen {
             game = AgvnGameWindow.find(xServer.windowManager.rootWindow);
             if (game == null) return AgvnBlackScreenRules.Look.NO_WINDOW;
             window = rect(game);
-            return look(game.getContent(), count); // GDI: what the window holds
+            return AgvnBlackScreenRules.held(look(game.getContent(), count), AgvnSessionTrack.unseen()); // GDI
         }
     }
 
@@ -205,6 +228,21 @@ public final class AgvnBlackScreen {
         java.util.Properties state = AgvnGoodConfig.load(activity, s);
         if (bigger != null && AgvnFailedFix.failed(state, AgvnFailedFix.screen(bigger),
                 AgvnUpdater.installedCode(activity))) bigger = null; // the app saw the game end on that screen
+        AgvnFixes.Fix older = refused ? null : AgvnGpuLost.blackFix(activity, s, state, lost);
+        if (older != null) { // nothing below brings back a GPU that is lost
+            AgvnSessionLog.event("Màn hình đen sau " + elapsedMs / 1000 + " giây, driver báo mất GPU: hỏi đổi sang DXVK "
+                    + older.to + (ask ? "" : " (không hiện thanh: game đã chọn \"Để vậy, không hỏi lại\")"));
+            if (ask) offerTrial(s, older, R.string.agvn_nc_black_gpu_lost_detail, elapsedMs / 1000);
+            return;
+        }
+        AgvnFixes.Fix fex = bigger == null ? AgvnBox64Spin.blackFix(activity, s, state) : null;
+        if (fex != null) { // a thread of its 32-bit code spins: the offers below go by no such sign
+            AgvnSessionLog.event("Màn hình đen sau " + elapsedMs / 1000 + " giây, một luồng của game bận hết một nhân trong "
+                    + AgvnBox64Spin.POLLS * AgvnSlowWatch.POLL_S + " giây cuối: hỏi chạy phần 32-bit bằng FEXCore"
+                    + (ask ? "" : " (không hiện thanh: game đã chọn \"Để vậy, không hỏi lại\")"));
+            if (ask) offerTrial(s, fex, R.string.agvn_nc_black_fexcore_detail, elapsedMs / 1000);
+            return;
+        }
         // a Ren'Py game black with OpenGL: ANGLE first (AgvnRenpyWine)
         AgvnFixes.Fix renpy = bigger == null ? AgvnRenpyWine.blackFix(activity, s, state) : null;
         AgvnFixes.Fix light = bigger == null && renpy == null ? itsLight : null;
@@ -216,7 +254,7 @@ public final class AgvnBlackScreen {
         long seconds = elapsedMs / 1000;
         String frame = window != null ? window[2] + "x" + window[3] : "?";
         AgvnSessionLog.event("Màn hình đen sau " + seconds + " giây, màn hình " + screen + ", khung game " + frame
-                + (refused ? ", Wine từ chối độ phân giải game xin" : "")
+                + (refused ? ", Wine từ chối độ phân giải game xin" : "") + (lost ? ", driver báo mất GPU" : "")
                 + (bigger != null ? ": hỏi đổi sang " + bigger
                 : renpy != null ? ": hỏi cho Ren'Py vẽ bằng " + renpy.to
                 : light != null ? ": hỏi chạy bằng \"Chạy nhẹ\" (" + light.id + ")"
@@ -271,8 +309,8 @@ public final class AgvnBlackScreen {
     }
 
     /**
-     * ANGLE, "Chạy nhẹ" or frame sync (what got Support Pregnancy School to show), as "Tự sửa lỗi" tries it: the player
-     * is asked whether it helped, and it is not offered again when it did not.
+     * FEXCore, ANGLE, "Chạy nhẹ" or frame sync (what got Support Pregnancy School to show), as "Tự sửa lỗi" tries it: the
+     * player is asked whether it helped, and it is not offered again when it did not.
      */
     private void offerTrial(Shortcut s, AgvnFixes.Fix fix, int why, long seconds) {
         String detail = activity.getString(why, seconds) + "\n" + activity.getString(R.string.agvn_doctor_lead);

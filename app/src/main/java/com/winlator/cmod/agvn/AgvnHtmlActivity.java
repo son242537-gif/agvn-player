@@ -56,8 +56,6 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     private AgvnHtmlStore store;
     /** "Chạy bằng Windows" was picked: the Wine game now owns the keep-alive notification. */
     private boolean toWindows;
-    /** The page waits ({@link #pause}). */
-    private boolean paused;
     AgvnLightTools tools;
     /** "Đang nạp game…" until the game shows something, and "Nạp lại game". */
     AgvnHtmlLoading loading;
@@ -71,8 +69,11 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     private String frameJs = "";
     /** For "Gửi nhật ký" ({@link AgvnLightSession#keeper}): the pictures shown empty, the files the page did not find. */
     private Consumer<String> standIns, missing;
+    /** Loads the game once more when Android takes its page. */
+    private final AgvnHtmlReload reload = new AgvnHtmlReload(this);
     /** The game on screen, whose files a service worker's requests are answered from ({@link Workers}). */
     private static volatile AgvnHtmlActivity serving;
+    private volatile boolean waits;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -107,6 +108,9 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         if (compatJs != null && getIntent().getBooleanExtra(AgvnFullscreen.INTENT, false))
             compatJs = "window.__agvnStretch = true;\n" + compatJs; // "Toàn màn hình cho mọi game"
         if (compatJs != null) compatJs = pageTexts() + compatJs; // its error box in the app's language
+        boolean again = AgvnHtmlReload.begins(this,
+                AgvnLightSession.keeper(getApplicationContext(), AgvnLightSession.PAGE, AgvnLightSession.LISTED));
+        if (compatJs != null && again) compatJs = "window.__agvnTextureCap = " + AgvnHtmlReload.CAP + ";\n" + compatJs;
         String frame = com.winlator.cmod.core.FileUtils.readString(this, "agvn/html-frame.js");
         if (frame != null) frameJs = "window.__agvnMaxFps = " + AgvnRefreshCap.pageFps(this) + ";\n" + frame;
         if (compatJs != null && !frameJs.isEmpty()) compatJs = frameJs + "\n" + compatJs; // before the engine's scripts
@@ -266,15 +270,17 @@ public class AgvnHtmlActivity extends AppCompatActivity {
 
         @Override
         public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
-            // the game page crashed or ran out of memory: close the game, never the whole app
-            AgvnLightSession.pageCrashed(AgvnHtmlActivity.this); // the library then says why and offers Windows
-            Toast.makeText(AgvnHtmlActivity.this, R.string.agvn_html_crashed, Toast.LENGTH_LONG).show();
+            // the game page crashed or ran out of memory: never the whole app
             if (webView != null) {
                 ((android.view.ViewGroup) webView.getParent()).removeView(webView);
                 webView.destroy();
                 webView = null;
             }
-            finish();
+            reload.gone(detail.didCrash(), () -> { // not loaded again: close the game
+                AgvnLightSession.pageCrashed(AgvnHtmlActivity.this); // the library then says why
+                Toast.makeText(AgvnHtmlActivity.this, R.string.agvn_html_crashed, Toast.LENGTH_LONG).show();
+                finish();
+            });
             return true;
         }
     }
@@ -340,7 +346,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     protected void onStop() {
         super.onStop();
         if (tools != null) tools.tv.shown(false);
-        if (!paused) pause(true); // the timers are those of every page here, of a game just started too
+        if (!waits) pause(true); // the timers are those of every page here, of a game just started too
     }
 
     /** The screen is on again and the game still in the small window: no onResume comes. */
@@ -360,9 +366,16 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        reload.resumed();
         if (tools == null || !tools.waiting()) pause(false); // else the page waits on behind the menu
         if (tools != null) tools.onResume();
         if (resume != null) resume.watch(true);
+    }
+
+    /** True while a game's page waits ({@link #pause}): no script runs in any WebView of the app. */
+    static boolean waits() {
+        AgvnHtmlActivity game = serving;
+        return game != null && game.waits;
     }
 
     /**
@@ -371,7 +384,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
      */
     void pause(boolean on) {
         if (webView == null) return;
-        paused = on;
+        waits = on;
         if (on) {
             webView.onPause();
             webView.pauseTimers();
@@ -386,6 +399,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         if (resume != null) resume.close();
         if (tools != null) tools.tv.close();
         if (webView != null) {
+            webView.resumeTimers(); // left from the menu they stayed stopped, for every WebView of the app (AgvnHtmlStoreVisit)
             webView.destroy();
             webView = null;
         }

@@ -32,8 +32,14 @@ public final class AgvnRepairDialog {
     public static void pick(Activity a, Shortcut s, Runnable restartGame) {
         if (a == null || s == null || a.isFinishing() || a.isDestroyed()) return;
         Properties state = AgvnGoodConfig.load(a, s);
-        if (!AgvnRepair.trying(state).isEmpty()) status(a, s, state, restartGame);
-        else symptoms(a, s, restartGame);
+        if (!AgvnRepair.trying(state).isEmpty() && !AgvnAutoRules.on(state)) status(a, s, state, restartGame);
+        else symptoms(a, s, restartGame); // the app judges a fix it tries by itself, and the player reported nothing yet
+    }
+
+    /** At the library: did the fix on trial help? Nothing when there is none any more. */
+    static void onTrial(Activity a, Shortcut s) {
+        Properties state = AgvnGoodConfig.load(a, s);
+        if (!AgvnRepair.trying(state).isEmpty()) status(a, s, state, null);
     }
 
     /** The problems a player can report, in the catalog's order. */
@@ -49,6 +55,7 @@ public final class AgvnRepairDialog {
         List<AgvnProblemCatalog.Problem> problems = reported(a);
         String[] titles = new String[problems.size()];
         for (int i = 0; i < titles.length; i++) titles[i] = problems.get(i).title;
+        boolean auto = AgvnAutoStart.on(s);
         new AlertDialog.Builder(a)
                 .setTitle(R.string.agvn_repair_pick)
                 .setItems(titles, (d, which) -> {
@@ -59,6 +66,8 @@ public final class AgvnRepairDialog {
                     AgvnProblemCatalog.Finding f = AgvnDoctor.catalog(a).finding(id, AgvnGodotGame.params(s));
                     if (f != null) plan(a, s, f, restartGame);
                 })
+                .setNeutralButton(auto ? R.string.agvn_nc_auto_off : R.string.agvn_nc_auto_on,
+                        (d, w) -> AgvnAutoStart.set(a, s, !auto))
                 .setNegativeButton(R.string.agvn_doctor_later, null)
                 .show();
     }
@@ -82,9 +91,10 @@ public final class AgvnRepairDialog {
         AlertDialog dialog = dialog(a, f.title(), box);
         if (!left.isEmpty()) {
             AgvnFixes.Fix first = left.get(0);
-            box.addView(button(a, a.getString(R.string.agvn_repair_start, first.label), dialog, () -> {
+            Button start = button(a, a.getString(R.string.agvn_repair_start, first.label), dialog, () -> {
                 if (AgvnRepair.start(a, s, f, first)) restart(a, s, first, restartGame);
-            }));
+            });
+            box.addView(AgvnFixHelp.beside(a, start, left)); // what each of the fixes above does
         }
         for (AgvnFixes.Fix other : AgvnFixes.applicable(a, s, f, Collections.emptySet(), state)) {
             if (other.changesGame()) continue; // "Gửi nhật ký", Android's settings: right away, no new start

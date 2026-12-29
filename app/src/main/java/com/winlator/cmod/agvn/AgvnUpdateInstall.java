@@ -5,7 +5,6 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.text.format.Formatter;
 import android.util.Log;
-import android.view.WindowManager;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -13,11 +12,11 @@ import androidx.appcompat.app.AlertDialog;
 import com.winlator.cmod.R;
 
 import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Downloads the update with a progress dialog (a cut-off download resumes next time), then opens Android's
- * installer, or writes it into an install session where that installed the last update ({@link AgvnUpdateRetry}).
+ * Downloads the update ({@link AgvnUpdateDownload}) with a progress dialog the player may leave ({@link AgvnUpdateBox}),
+ * then opens Android's installer, or writes it into an install session where that installed the last update
+ * ({@link AgvnUpdateRetry}).
  * Android asks once for "Cài ứng dụng không rõ nguồn gốc" and always asks the player to confirm.
  */
 final class AgvnUpdateInstall {
@@ -28,52 +27,53 @@ final class AgvnUpdateInstall {
     private AgvnUpdateInstall() {}
 
     static void start(Activity activity, AgvnUpdateInfo info) {
+        start(activity, info, false);
+    }
+
+    /** {@code hidden}: as after "Tải ở nền", without the dialog over what the player is doing. */
+    static void start(Activity activity, AgvnUpdateInfo info, boolean hidden) {
+        if (AgvnUpdateDownload.running() != null) {
+            AgvnUpdateBox.show(activity);
+            return;
+        }
         File apk = AgvnUpdater.apkFile(activity, info);
         AgvnUpdater.cleanupExcept(activity, apk);
-        long need = (info.size - Math.min(apk.length(), info.size)) + info.size + SPARE_BYTES;
+        AgvnUpdateInfo.Patch patch = patchFor(activity, info);
+        long left = patch != null ? AgvnUpdatePatch.left(AgvnUpdatePatch.file(apk), patch.size) : AgvnUpdatePatch.left(apk, info.size);
+        long need = left + (patch != null ? info.size : 0) + info.size + SPARE_BYTES;
         long free = activity.getCacheDir().getUsableSpace();
         if (free < need) {
             AgvnUpdateDialogs.message(activity, activity.getString(R.string.agvn_update_no_space,
                     Formatter.formatShortFileSize(activity, free), Formatter.formatShortFileSize(activity, need)));
             return;
         }
-
-        AtomicBoolean cancel = new AtomicBoolean();
-        AlertDialog dialog = new AlertDialog.Builder(activity)
+        if (left == 0 || !AgvnPartDialog.metered(activity)) {
+            begin(activity, info, patch, apk, false, hidden);
+            return;
+        }
+        boolean mobile = AgvnUpdateDownload.onMobile(activity);
+        new AlertDialog.Builder(activity)
                 .setTitle(activity.getString(R.string.agvn_update_available_title, info.versionName))
-                .setMessage(apk.length() >= info.size ? activity.getString(R.string.agvn_update_verifying)
-                        : activity.getString(R.string.agvn_update_downloading, (int) (apk.length() * 100 / info.size)))
-                .setNegativeButton(R.string.agvn_cancel, (d, w) -> cancel.set(true))
-                .setCancelable(false)
+                .setMessage(activity.getString(mobile ? R.string.agvn_nc_update_metered : R.string.agvn_nc_update_metered_wifi,
+                        Formatter.formatShortFileSize(activity, left)))
+                .setPositiveButton(mobile ? R.string.agvn_nc_update_use_mobile : R.string.agvn_part_download,
+                        (d, w) -> begin(activity, info, patch, apk, mobile, hidden))
+                .setNegativeButton(R.string.agvn_update_later, null)
                 .show();
-        activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        int[] shown = {0};
-        new Thread(() -> {
-            Exception error = null;
-            try {
-                AgvnUpdater.download(activity, info, apk, (done, total) -> {
-                    int percent = (int) (done * 100 / Math.max(1, total));
-                    if (percent == shown[0]) return;
-                    shown[0] = percent;
-                    activity.runOnUiThread(() -> dialog.setMessage(percent >= 100
-                            ? activity.getString(R.string.agvn_update_verifying)
-                            : activity.getString(R.string.agvn_update_downloading, percent)));
-                }, cancel);
-            } catch (Exception e) {
-                Log.w(TAG, "update download failed", e);
-                error = e;
-            }
-            Exception failed = error;
-            activity.runOnUiThread(() -> {
-                if (activity.isFinishing() || activity.isDestroyed()) return;
-                activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-                if (dialog.isShowing()) dialog.dismiss();
-                if (cancel.get()) Toast.makeText(activity, R.string.agvn_update_paused, Toast.LENGTH_LONG).show();
-                else if (failed != null) AgvnUpdateDialogs.message(activity,
-                        activity.getString(R.string.agvn_update_failed, AgvnUpdateDialogs.reason(activity, failed)));
-                else install(activity, apk, info.versionCode, AgvnUpdateRetry.preferSession(activity));
-            });
-        }, "AgvnUpdateDownload").start();
+    }
+
+    /** The patch that spares this phone most of the download, or null: the whole APK, also when only that has room. */
+    static AgvnUpdateInfo.Patch patchFor(Activity activity, AgvnUpdateInfo info) {
+        AgvnUpdateInfo.Patch patch = AgvnUpdatePatch.choose(info, AgvnUpdater.installedCode(activity),
+                AgvnUpdater.installedApk(activity), AgvnUpdater.apkFile(activity, info));
+        return patch != null && activity.getCacheDir().getUsableSpace() > patch.size + 2 * info.size + SPARE_BYTES ? patch : null;
+    }
+
+    private static void begin(Activity activity, AgvnUpdateInfo info, AgvnUpdateInfo.Patch patch, File apk, boolean mobileAgreed,
+            boolean hidden) {
+        if (AgvnUpdateDownload.running() == null) AgvnUpdateDownload.begin(activity, info, patch, apk, mobileAgreed);
+        if (hidden) AgvnUpdateBox.hide(activity);
+        else AgvnUpdateBox.show(activity);
     }
 
     /**

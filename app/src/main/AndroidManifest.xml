@@ -120,6 +120,12 @@
             android:foregroundServiceType="dataSync"
             android:exported="false" />
 
+        <!-- AGVN: an update the player asked for goes on downloading with the app in the background or the screen off -->
+        <service
+            android:name="com.winlator.cmod.agvn.AgvnUpdateService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+
         <activity
             android:name="com.winlator.cmod.OnboardingActivity"
             android:theme="@style/AppThemeFullscreen.Dark"

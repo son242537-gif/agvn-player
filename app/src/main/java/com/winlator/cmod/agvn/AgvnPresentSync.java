@@ -14,7 +14,7 @@ import java.util.Properties;
  * (Unreal) stayed black on the defaults and started with both on. The black-screen bar ({@link AgvnBlackScreen}) offers
  * them to a DirectX game that stays black, on any phone, and a game they help keeps them as its own settings. 0.1.18
  * turned them on for every DirectX game on a phone short of RAM without Turnip: games that show anyway paid for another
- * game's fix. "Tắt Present Wait" alone ({@link #noWaitOfferable}) is the first try for a game that froze right after
+ * game's fix. "Tắt Present Wait" alone ({@link #noWaitOfferable}) comes before it for a game that froze right after
  * DXVK made its swap chain again ({@link AgvnSwapchainStuck}): it changes less than "Đồng bộ khung hình", which makes
  * each present wait. Pure Java except {@link #blackFix}.
  */

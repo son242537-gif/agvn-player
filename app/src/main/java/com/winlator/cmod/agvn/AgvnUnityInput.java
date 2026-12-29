@@ -61,7 +61,7 @@ final class AgvnUnityInput {
         return false;
     }
 
-    private static int indexOf(byte[] buf, int end, byte[] needle) {
+    static int indexOf(byte[] buf, int end, byte[] needle) {
         outer:
         for (int i = 0; i + needle.length <= end; i++) {
             for (int j = 0; j < needle.length; j++) if (buf[i + j] != needle[j]) continue outer;

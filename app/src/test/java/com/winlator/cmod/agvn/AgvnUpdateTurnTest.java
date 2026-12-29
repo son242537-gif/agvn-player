@@ -103,7 +103,7 @@ public class AgvnUpdateTurnTest {
     }
 
     /** Preferences that keep in {@code kept} what is put into them. */
-    private static SharedPreferences prefs(Map<String, Object> kept) {
+    static SharedPreferences prefs(Map<String, Object> kept) {
         ClassLoader loader = AgvnUpdateTurnTest.class.getClassLoader();
         Object editor = Proxy.newProxyInstance(loader, new Class<?>[]{SharedPreferences.Editor.class}, (self, m, a) -> {
             if (m.getName().startsWith("put")) kept.put((String) a[0], a[1]);

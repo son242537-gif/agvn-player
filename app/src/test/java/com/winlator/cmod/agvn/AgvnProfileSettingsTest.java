@@ -12,6 +12,8 @@ import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -91,6 +93,18 @@ public class AgvnProfileSettingsTest {
         AgvnProfile back = AgvnProfile.parse(p.toPrettyJson());
         assertEquals("bin/Game.exe", AgvnProfileValidator.validate(back, dir));
         assertEquals("dxvk", back.settings.get("dxwrapper"));
+    }
+
+    /** "Về cấu hình gốc" took them all off and gave back only the profile's arguments, variables and language. */
+    @Test
+    public void goingBackToWhatTheImportGaveKeepsTheProfilesSettings() throws Exception {
+        assertTrue("each of them is taken off", AgvnGoodConfig.KEYS.containsAll(AgvnProfileSettings.KEYS));
+        String java = new String(Files.readAllBytes(new File("src/main/java/com/winlator/cmod/agvn/AgvnFixApply.java")
+                .toPath()), StandardCharsets.UTF_8);
+        String reset = java.substring(java.indexOf("static void reset("));
+        int off = reset.indexOf("for (String key : AgvnGoodConfig.KEYS) s.putExtra(key, null);");
+        int given = reset.indexOf("AgvnProfileSettings.apply(s, p);");
+        assertTrue("then written as at import", off > 0 && given > off && given < reset.indexOf("AgvnQuality.apply("));
     }
 
     @Test

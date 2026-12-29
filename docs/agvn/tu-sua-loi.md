@@ -16,6 +16,7 @@ là một nút. Bấm nút là app đổi cấu hình của riêng game đó r�
 | Game Windows vừa hiện khung | Thanh trên game | Khung game nhỏ hơn màn hình: app phóng cho vừa luôn. Khung game lớn hơn màn hình: app đề nghị đổi màn hình game. Xem "Vừa màn hình" bên dưới. |
 | Bất cứ lúc nào, người chơi thấy lỗi | Nút "Tự sửa lỗi" trong menu ⋮ của game ở thư viện, nút "🩺 Tự sửa" trên thanh trong game | Hình chập chờn, đốm đen, chữ lỗi, không có tiếng: những lỗi app không tự thấy được. Người chơi chọn lỗi, app thử lần lượt từng cách. Xem "Người chơi báo lỗi" bên dưới. |
 | Game Windows vẫn đen màn hình | Thanh trên game | Khoảng 20 giây sau khi mở (lâu hơn nếu game thường mở chậm), game vẫn chưa hiện hình, và có dấu hiệu màn hình chưa đủ lớn cho game (khổ game KiriKiri, game KiriKiri chưa đọc được khổ, khung game bị cắt, Wine từ chối độ phân giải game xin): app đề nghị màn hình lớn hơn. Không có dấu hiệu đó: app mời "Chạy nhẹ" nếu game có, không thì game DirectX được đề nghị "Bật Đồng bộ khung hình". Xem "Màn hình đen" bên dưới. |
+| Game Windows đứng hẳn lúc nạp | Thanh trên game | 40 giây game không vẽ gì và luồng chính không chạy chút nào: app mời "Mở lại game". Xem "Game đứng hẳn lúc nạp" bên dưới. |
 
 Mỗi lỗi chỉ hỏi một lần. Cách sửa đã thử mà vẫn lỗi thì lần sau không hiện lại, cho đến khi game chạy tốt một
 lần. Lần chơi mà game đứng hình ít nhất 10 giây trước khi tắt, dù người chơi bấm ít nhất 5 lần, không tính là chạy tốt
@@ -24,6 +25,87 @@ bản 0.1.17 tính lần dài 88 giây là chạy tốt, nên quên các cách v
 đứng hình … giây trước khi tắt". Thanh game chậm có nút "Để vậy, không hỏi lại" cho riêng game đó.
 
 Thư viện và Big Picture đều hỏi, tùy màn hình nào đang mở: hộp hỏi chỉ hiện ở màn hình đang ở trên cùng.
+
+### Game dừng ở bước nào, và mỗi nút làm gì (từ 29/12/2026)
+
+- **Bước dừng** (`AgvnStartStep`): game Windows hỏng lúc mở thì hộp hỏi có thêm một dòng: Windows chưa chạy lên được;
+  Windows đã chạy nhưng game chưa hiện cửa sổ nào; game có cửa sổ nhưng chưa vào được; hay game đã lên hình rồi mới tắt,
+  sau mấy giây. `su-kien.txt` ghi cùng bước đó và thời gian từng bước (`AgvnLaunchSteps.reached`) ngay sau tên lỗi. Không
+  nói gì khi app không thấy được hình của game, khi Android tắt app, hay khi game đã chơi được một phút.
+- **Tên nút bằng lời thường:** nút không còn nói "LRZ", "UBWC", "shader", "Esync"... Bản DXVK, Gmem, WineD3D, FEXCore, Present
+  Wait vẫn ở trong ngoặc. Dòng "Tự sửa lỗi" trong `su-kien.txt` ghi thêm mã của cách sửa (`turnip-nolrz`), nên đọc nhật ký
+  thì tra theo mã, không theo tên nút. Những chỗ dưới đây kể lại phiên chơi cũ vẫn giữ tên nút lúc đó:
+
+| Mã | Tên cũ | Tên bây giờ |
+|---|---|---|
+| `dxvk-other`, `dxvk-old` | Đổi DXVK sang bản … | Vẽ hình bằng bản khác (DXVK …) |
+| `dxvk-arm64ec` | Dùng DXVK chạy thẳng trên chip ARM | Vẽ hình nhẹ máy hơn (DXVK …) |
+| `wined3d`, `dxvk-back` | Dùng WineD3D thay DXVK; Dùng lại DXVK | Vẽ hình bằng cách cũ (WineD3D); Quay lại cách vẽ hình nhanh (DXVK) |
+| `render-sysmem`, `render-gmem`, `render-auto` | …trong bộ nhớ (sysmem); chế độ dựng hình Gmem; để Turnip tự chọn | Vẽ cả khung hình một lần; Vẽ hình theo từng mảnh nhỏ (Gmem); Để driver tự chọn cách vẽ hình |
+| `turnip-nolrz`, `turnip-noubwc` | Tắt LRZ; Tắt nén hình UBWC | Bỏ một bước vẽ tắt của driver; Tắt nén hình của driver |
+| `async-off`, `bcn-full` | Tắt DXVK async; Giải nén mọi texture BCn | Chờ dựng xong hình mới hiện; App tự mở hình nén của game |
+| `present-wait-off` | Tắt Present Wait | Không chờ màn hình hiện xong từng khung (Present Wait) |
+| `emulator-stable`, `emulator-fast`, `emulator-order` | Dùng giả lập CPU ổn định hơn; nhanh hơn; giữ đúng thứ tự bộ nhớ | Chạy game kiểu chắc chắn hơn; kiểu nhanh hơn; Giữ đúng thứ tự đọc ghi bộ nhớ |
+| `emulator-wowbox64`, `emulator-fexcore` | Chạy phần 32-bit của game bằng … thay … | Đổi bộ chạy phần 32-bit của game (sang …) |
+| `esync-off` | Tắt Esync | Cho các phần của game chờ nhau theo cách cũ |
+| `godot-*`, `renpy-angle` | Cho game Godot chạy bằng …; Ren'Py vẽ bằng ANGLE | Đổi cách vẽ hình của game (…) |
+| `media-old`, `vk-no-shared`, `large-address` | Đọc phim bằng cách cũ của Wine; Tắt bộ nhớ đồ họa chia sẻ; …dùng tới 4 GB bộ nhớ | Mở phim trong game bằng cách cũ; Cho game dùng loại bộ nhớ hình thông thường; Cho game này dùng nhiều bộ nhớ hơn (tới 4 GB) |
+
+- **Nút "?"** cạnh mỗi cách sửa (`AgvnFixHelp`): nói cách đó làm gì và đổi lại là gì, bằng vài câu. Ở "Tự sửa lỗi" có một nút
+  "?" cạnh "Thử cách 1", nói về mọi cách trong danh sách. Cách sửa mới trong `game-problems.json` phải có lời giải thích:
+  `AgvnFixHelpTest` hỏng nếu thiếu. Đổi tên một nút thì sửa cả lời giải thích của lỗi nhắc tên nút đó, đủ sáu tiếng.
+
+## Khi nào app tự làm, không hỏi (từ 29/12/2026, `AgvnAutoStart`)
+
+Vài chỗ trong app tự mở lại game Windows, hoặc tự thử một cách sửa, khi game không lên. Mỗi chỗ tự quyết thì game có thể
+bị đóng mở mãi, hoặc một lần mở đổi hai thứ và không ai biết thứ nào giúp. Nên tất cả đi qua một cửa, theo một luật:
+
+- **Mỗi lần bấm "Chơi", app tự mở lại nhiều nhất một lần.** Lần mở do app tự làm mà vẫn hỏng thì app dừng ở đó, để người
+  chơi quyết. "Mở lại game ngay" là người chơi bấm, tính như một lần bấm "Chơi".
+- **Thứ tự cố định.** Tự mở lại: Wine treo lúc mở (`AgvnSilentStart`: mở lại không có "Tra tệp nhanh"), rồi driver OpenGL
+  không mở được GPU (`AgvnOpenGlCheck`: mở lại qua Vulkan). Lần người chơi bấm "Chơi" thì thử một thứ: tắt "Tra tệp nhanh"
+  sau hai lần không lên hình (`AgvnSafeStart`, lần thứ ba), không thì cách sửa đầu tiên cho lỗi đã gặp hai lần
+  (`AgvnAutoFix`, bên dưới). Lần mở do app tự làm không thử thêm gì mới.
+- **Ghi lại trước khi đóng game:** lần mở sau đổi gì thì app ghi trước, nên dù app không được tự mở lại, lần bấm "Chơi" kế
+  tiếp vẫn chạy theo cách mới. Khi không được tự mở lại thì app nói ra: Wine treo thì dòng ở góc màn hình bảo thoát rồi bấm
+  "Chơi" lại; driver OpenGL thì thư viện hiện hộp "App vừa đổi cách vẽ hình của máy này" (`opengl-switched`) kèm nút "Mở
+  lại game".
+- **Tắt được cho từng game:** "Tự sửa lỗi" của game (menu ⋮ ở thư viện, hay "🩺 Tự sửa" trong game) có nút "Tắt tự thử".
+  Tắt rồi thì nút đó thành "Bật tự thử" (extra `agvnAutoStart=0` của game; thêm lại game vẫn giữ).
+
+`su-kien.txt` của lần mở do app tự làm có dòng "Lần mở này do app tự mở lại, không phải người chơi bấm". Test:
+`AgvnAutoStartTest`.
+
+### Hỏng giống nhau hai lần: lần sau app tự thử một cách (`AgvnAutoFix`, `AgvnAutoRules`)
+
+App nhận ra phần lớn lỗi nhưng chỉ hiện nút. Người chơi không bấm nút nào thì lần nào cũng gặp đúng lỗi cũ.
+
+1. Cùng một lỗi làm hỏng cùng một game Windows ở hai lần mở liền nhau, cài đặt của game không đổi. Chỉ tính lần game hỏng
+   lúc mở: không lên, tự tắt trong phút đầu, hay đứng hình khi chưa chơi được một phút. Không tính: người chơi vừa bấm gì
+   đó rồi game mới tắt, app đang dừng game, Android tắt app, game còn đang tải, game đã có hình rồi đứng yên mà người chơi
+   mới bấm 1 đến 4 lần đã thoát (`surelyAtStart`): game chỉ vẽ khi có gì mới, như game bài, trông cũng y như vậy. Lần đó
+   app vẫn hỏi, nhưng không tự đổi cài đặt.
+2. Hộp hỏi ở thư viện vẫn hiện các nút như trước, thêm một dòng "Bấm Chơi lần nữa, app sẽ tự thử: …" và nút "Đừng tự thử
+   với game này" (tắt luôn như "Tắt tự thử"). Người chơi bấm một nút sửa trong hộp, kể cả "Mở lại game", thì lần mở đó
+   chỉ làm đúng nút đó, app không tự thử kèm.
+3. Lần bấm "Chơi" sau, app đặt cách đầu tiên trong danh sách của lỗi mà app được tự làm, và hiện một dòng nói rõ.
+   - Game chạy được một phút: giữ cách đó.
+   - Game lại hỏng lúc mở: trả mọi cài đặt về như trước, hộp hỏi nói "App đã tự thử: …" và cách tiếp theo.
+   - Không biết được gì (người chơi thoát ngay): thử tiếp ở lần mở sau. Lần thử không lên hình mà app bị vuốt tắt: trả về.
+4. Người chơi tự đổi cài đặt của game thì app bỏ dự định, không ghi đè.
+
+App được tự làm (`AgvnAutoRules.FIXES`): dùng lại cấu hình đã chạy được, chạy như trước khi cập nhật app, đổi bản DXVK, đổi driver, về DXVK, để Turnip tự
+chọn, cách vẽ khác của Godot, tắt một bước sửa shader, WOWBox64 hay FEXCore cho phần 32-bit, bật thư viện Windows, cách đọc
+phim cũ, tắt bộ nhớ đồ họa chia sẻ, tắt Present Wait, cho Unreal chờ lâu hơn, trả lại 4 GB địa chỉ cho game 32-bit đang bị giữ ở 2 GB. Những cách làm
+game chậm hơn hay tốn thêm RAM (`SLOWER`: giả lập CPU ổn định, giữ thứ tự bộ nhớ, tắt Esync, WineD3D, Đồng bộ khung hình,
+chất lượng của riêng game Unity, nâng Đồ họa, không cho game Unity dọn bộ nhớ) chỉ khi game chưa từng chạy tốt với đúng cài đặt này. **Không bao giờ tự làm:** về cấu hình
+gốc, chuyển Wine, "Chạy nhẹ" hay "Chạy bằng Windows" (save đi theo), tắt mod, đổi file chạy, hạ Đồ họa, tải thêm phần, ghi
+file vào thư mục game. Cách mới không có tên trong hai danh sách đó thì chỉ là nút.
+
+Lần thử này nằm ở `report.*` như lần thử của lỗi người chơi báo, có thêm `report.auto`: thanh trong game không hỏi "Còn lỗi
+không?", và "Tự sửa lỗi" vẫn mở danh sách lỗi như thường. Người chơi báo một lỗi khác lúc game đang chạy được nhờ cách này
+thì cách này ở lại. Test: `AgvnAutoFixTest` (thử, giữ, trả lại, và năm game hay hỏng), `AgvnAutoRulesTest`
+(lần nào được đếm, cách nào app được tự làm).
 
 ## Lỗi app nhận ra (`assets/agvn/game-problems.json`)
 
@@ -52,15 +134,15 @@ Thư viện và Big Picture đều hỏi, tùy màn hình nào đang mở: hộp
 | Không tạo được DirectX / thiếu DirectX 11 | Câu lỗi của DXVK, Unity (`InitializeEngineGraphics failed`) | Đổi bản DXVK, đổi driver (Turnip ↔ System), dùng WineD3D. "Đổi bản DXVK" chỉ hiện khi bản kia chạy được: DXVK 2.x cần Vulkan 1.3, nên với driver của máy (System) thấp hơn, lúc mở game vẫn chạy 1.10.3 và nút đó không hiện (`AgvnDxvkPick.sameAtStart`) |
 | DXVK không đọc được texture nén (bản 0.1.45) | DXVK: `D3D11: Cannot create shader resource view`, rồi game tự tắt (game Unreal hiện hộp "LowLevelFatalError … CreateShaderResourceView … failed with error E_INVALIDARG"). Ca đầu, 15/10/2026: Av Director Life, Mali-G925, DXVK 2.3.1. Xem "Texture nén BCn với DXVK 2.x" bên dưới | Đổi DXVK về 1.10.3 (fix `dxvk-old`, có cả khi "Đổi DXVK" đã thử), nén lại ảnh của game (`bcn-astc`, máy Mali, từ 29/12/2026), đổi driver (Turnip tự đọc được BCn), gửi nhật ký |
 | Game Unreal báo lỗi rồi tự tắt (bản 0.1.46) | Hộp "The UE-… Game has crashed and will close" của Unreal. Hộp này không phải hộp thông báo của Windows nên Wine không ghi; app đọc tiêu đề của nó từ cửa sổ X (`AgvnUnrealBox`, `WM_NAME`), ghi vào `su-kien.txt` và vào dòng cuối của Wine (`[AGVN] Unreal crash box: …`). Câu lỗi trong hộp thì app chưa đọc được. Dòng của DXVK (`dxvk-view`…) nói rõ hơn thì app báo lỗi đó trước | Đổi DXVK, đổi driver, giả lập CPU ổn định hơn, chạy bằng Wine cũ (Proton 9), về cấu hình gốc, gửi nhật ký |
-| Driver đồ họa lỗi giữa chừng | `VK_ERROR_DEVICE_LOST` | Để Turnip tự chọn chế độ dựng hình, đổi driver, đổi DXVK, hạ Đồ họa |
+| Driver đồ họa lỗi giữa chừng | `VK_ERROR_DEVICE_LOST`, khi game tự tắt; từ 29/12/2026 cả khi game đứng mà không tắt (đen từ đầu, chưa vẽ gì, hoặc không có khung hình mới từ 10 giây) rồi người chơi thoát (`AgvnGpuLost`) | Bỏ một bước vẽ sớm (Adreno 725/730), để Turnip tự chọn chế độ dựng hình, đổi driver, đổi DXVK, hạ Đồ họa. Máy Adreno 6xx mà game chưa vẽ được gì trên DXVK 2.x: đổi DXVK lên đầu, và thanh màn hình đen cũng hỏi cách đó trước; đỡ hay không thì hỏi lại như mọi cách. Chưa thử máy |
 | Hết bộ nhớ đồ họa / hết RAM | DXVK, Unity, Unreal báo hết bộ nhớ; DXVK không gắn được bộ nhớ cho texture (`Failed to bind device memory`, xem ví dụ Boxman bên dưới) | Hạ Đồ họa. Hết bộ nhớ đồ họa trên máy Mali còn có "Nén lại ảnh của game" (`bcn-astc`), "Đổi cách giải nén ảnh" (`bcn-cpu`) và đổi sang DXVK Sarek (khi có). Từ lần mở sau, game tự tiết kiệm RAM như Siêu nhẹ (`giam-ram.md`) |
 | GPU hết bộ nhớ dựng hình (bản 0.1.30) | Driver Mali báo `GROUP_ERROR_TILER_HEAP_OOM` từ 20 lần trong một phiên, khi game đang chạy (xem ví dụ Thanh Âm Mùa Hạ bên dưới) | Hỏi ngay trên thanh trong game: hạ Đồ họa. Từ lần mở sau, game tự tiết kiệm RAM như Siêu nhẹ. Phiên đó không được tính là chạy tốt |
 | File game hỏng | Unity: `is corrupted` | Gửi nhật ký (cần chép lại game) |
-| Không tìm thấy file của game | Hộp "File not found." của Wine: file chạy của game, hoặc file game cần, không còn ở chỗ cũ (thư mục game bị đổi tên, chuyển hay xoá) | Gửi nhật ký (cần chép lại thư mục game, thêm lại game) |
+| Không tìm thấy file của game | Hộp "File not found." của Wine: file chạy của game, hoặc file game cần, không còn ở chỗ cũ. File chạy không còn thì từ 29/12/2026 app báo ngay lúc bấm "Chơi", chưa mở Wine (`AgvnGamePlace`) | Gửi nhật ký (cần chép lại game, hoặc "Trỏ lại thư mục" nếu thư mục game đã được đổi tên hay dời) |
 | Game không mở được thư viện DLL của nó (bản 0.1.42) | Hộp "No access to memory location." của Wine (dòng `MSGBOX_OnInit`, có cả khi tắt nhật ký Wine). Ca đầu, 14/10/2026: game RPG Maker VX Ace ở `Download`, Proton 10 + FEX. `DllMain` của `RGSS301.dll` gặp lỗi truy cập bộ nhớ, ngay sau dòng `noexec filesystem, mapped … without PROT_EXEC`. Xem "DLL ở bộ nhớ chung" bên dưới | Chạy nhẹ (game RPG Maker XP/VX/VX Ace), chạy phần 32-bit bằng WOWBox64, chạy bằng Wine cũ (Proton 9), gửi nhật ký |
 | File chạy của game không đúng định dạng | Hộp "Bad EXE format" của Wine: file được mở không phải chương trình Windows mà Wine chạy được (file hỏng hoặc chép chưa xong, chương trình 16-bit hay DOS, không phải file chạy của game). Trước đây app chỉ báo "Game tắt ngay sau khi mở" | Gửi nhật ký (cần chép lại game, hoặc thêm lại game bằng đúng file chạy) |
 | Game Unity crash rồi đứng hình | Unity tự bắt crash nên Wine không thấy gì: nhật ký Unity (`Player.log`) có `Crash!!!` và "A crash has been intercepted by the crash handler". App đọc nhật ký này cả lúc game đang chạy (xem ví dụ Become A Vtuber bên dưới) | Giả lập CPU ổn định hơn, vẽ bằng một luồng, Wine cũ (Proton 9), đổi DXVK, đổi driver, về cấu hình gốc, gửi nhật ký |
-| Game crash | Wine in báo cáo crash | Chạy nhẹ (game RPG Maker XP/VX/VX Ace đang chạy Windows), đổi DXVK, giả lập CPU ổn định hơn, vẽ bằng một luồng (game Unity), đổi driver, về cấu hình gốc |
+| Game crash | Wine in báo cáo crash, hoặc game tự tắt trong phút đầu với mã lỗi của Windows (0xC…) | Chạy nhẹ (game RPG Maker XP/VX/VX Ace đang chạy Windows), đổi DXVK, giả lập CPU ổn định hơn, vẽ bằng một luồng (game Unity), đổi driver, về cấu hình gốc |
 | Game tự tắt lúc máy gần hết RAM | Game tự đóng, không crash, không câu lỗi, trong khi 30 giây trước đó RAM trống đã xuống dưới mức của thanh cảnh báo RAM (một phần mười RAM của máy, từ 600 MB đến 1,2 GB), kể cả khi game chưa kịp hiện hình | Dùng lại cấu hình đã chạy được, hạ Đồ họa, nén lại ảnh hoặc đổi cách giải nén ảnh (chỉ máy Mali), đổi sang DXVK Sarek (khi có), gửi nhật ký. Từ lần mở sau, game tự tiết kiệm RAM như Siêu nhẹ. Game đã tiết kiệm như vậy mà vẫn hết RAM: không đề nghị hạ Đồ họa nữa |
 | Game không chịu độ phân giải nhỏ ("The current resolution is too low") | Game tắt trước khi hiện hình, màn hình dưới 480 dòng | Nâng Đồ họa (thường là Thấp 854×480), dùng lại cấu hình đã chạy được |
 | Game không chạy với cấu hình mới | Lần trước chạy được, đổi cấu hình xong thì tắt trước khi hiện hình | Dùng lại cấu hình đã chạy được, về cấu hình gốc |
@@ -222,12 +304,18 @@ nút vẫn được hỏi (`AgvnWrapperPasses.creatingShader`).
 | Lỗi | App nhận ra nhờ | Cách sửa |
 |---|---|---|
 | Game báo lỗi script | Ren'Py ghi `traceback.txt` trong lúc chơi; game MV/MZ hiện màn hình lỗi hoặc thiếu file ảnh, dữ liệu (`html-compat.js` giữ câu lỗi) | Chạy bằng Windows, gửi nhật ký |
-| Trang game HTML bị tắt | WebView của Android mất trang game (thường do hết RAM) | Chạy bằng Windows, gửi nhật ký |
+| Trang game HTML bị tắt | WebView của Android mất trang game (thường do hết RAM), lần thứ hai trong một lần chơi | Đóng app khác rồi mở lại game, gửi nhật ký, chạy bằng Windows |
 | Game bị tắt đột ngột | Android ghi tiến trình của Ren'Py hoặc mkxp-z bị lỗi (`CRASH`, `CRASH_NATIVE`). Từ bản 0.1.42, phiên đó được lưu vào `AGVN-Player/logs/<tên game>/<giờ>/`: `tom-tat.txt`, và với lỗi mã máy, `loi-ma-may.txt` (tín hiệu, địa chỉ lỗi, các dòng `#00 pc …` đọc từ tombstone của Android 12 trở lên, `AgvnTombstone`) | Chạy bằng Windows, gửi nhật ký |
 | Game bị treo | Android ghi tiến trình không phản hồi (`ANR`) | Chạy bằng Windows, gửi nhật ký |
 
 Lỗi mà bộ chạy game đã tự giải thích kèm cách sửa thì không hỏi lại ở thư viện: lỗi của mkxp-z (kể cả hướng dẫn chép
 RTP), Ren'Py hay Godot dừng trước màn hình đầu. Hộp báo lỗi đó có sẵn nút "Gửi nhật ký cho AGVN".
+
+Trang game HTML bị tắt lần đầu (từ 29/12/2026, `AgvnHtmlReload`): app nạp lại game ngay tại chỗ, một lần cho mỗi lần bấm
+"Chơi". Game về màn tiêu đề, save còn nguyên, ảnh lớn hơn 2048 px được thu nhỏ (như khi mất WebGL), và một dòng báo cho
+người chơi. Trang bị tắt lúc người chơi đang ở app khác thì chỉ nạp lại khi họ quay về. Bị tắt lần nữa thì dừng hẳn và về
+thư viện: khuyên đóng app khác trước, vì chạy bằng Windows còn tốn RAM hơn. "Tắt tự thử" của game tắt luôn việc này. Game
+Tyrano không có `html-compat.js` nên nạp lại mà không thu nhỏ ảnh. Test: `AgvnHtmlReloadTest`.
 
 Game web dừng vì lỗi thì có ngay một thanh ở mép trên màn hình game (`AgvnHtmlStop`), chậm nhất 2 giây sau khi trang
 giữ lỗi trong `__agvnFatal`:
@@ -319,12 +407,22 @@ app không nhìn ra chắc chắn từ hình. Với những lỗi đó, người
    - **Vẫn còn lỗi:** app trả mọi cấu hình về như trước khi thử cách đầu tiên, rồi đặt cách tiếp theo và hỏi "Mở lại
      game ngay". Hết cách: cấu hình về như cũ, app mời "Gửi nhật ký".
    - **Hỏi lần sau:** lần mở game sau app hỏi lại.
+   - **Thoát game mà chưa trả lời** (từ 29/12/2026, `AgvnRepairAsk.leave`): về thư viện app hỏi đúng câu đó, một lần cho
+     mỗi cách. Bấm "Để sau" thì lần mở game sau thanh hỏi lại. Trước đó thư viện không hỏi gì, mà game còn hỏng thì người
+     chơi có thể không mở lại nữa. Lần chơi đó để lại lỗi app nhận ra được thì app hỏi về lỗi đó, chưa hỏi câu này.
    - **Game đang không vẽ gì thì chưa hỏi (bản 0.1.50):** tới lúc hỏi mà 5 giây qua game không vẽ khung nào, có thể game
      đang tải. App chờ game vẽ lại rồi mới hỏi. Game đứng yên 3 phút liền thì app hỏi luôn (`AgvnRepairAsk.waitsForFrames`;
      thời gian app dừng game không tính). `su-kien.txt` ghi một dòng "Tự sửa lỗi: game không vẽ khung nào từ … giây (có
      thể đang tải)…". Nhật ký Immoral Bathhouse (Unity, Adreno 725, 17/10/2026): game vẽ logo, rồi không vẽ gì 2–2,5 phút
      trong lúc tải cảnh đầu. App hỏi ở giây 45, người chơi bấm "Vẫn còn lỗi" cho 4 cách liền, và mỗi lần mở lại cắt ngang
      lúc game đang tải.
+
+**Cách từng giúp trên máy này đứng trước** (từ 29/12/2026, `AgvnFixMemory`). Lỗi của driver thường gặp ở nhiều game, mà
+mỗi game lại phải thử lại từ đầu những cách không giúp gì trên máy đó. App nhớ, cho từng loại lỗi, cách gần nhất đã giúp
+trên máy: người chơi bấm "Hết lỗi rồi", lần app tự thử mà game chạy được, hay một nút ở hộp hỏi rồi lần chơi sau chạy tốt.
+Game khác gặp cùng lỗi thì cách đó lên đầu, chỉ sau "Mở lại game" suông. Chỉ đổi thứ tự, không tự đặt gì lên game. Chỉ nhớ
+những cách phụ thuộc máy (driver, bản DXVK, cách vẽ, đường tiếng: `OF_THE_PHONE`), không nhớ cách theo game hay cách làm game
+chậm hẳn. Không giúp được game sau thì app quên. File `files/agvn/doctor/phone.properties`, không gửi đi đâu.
 
 App chỉ hỏi về một cách khi game đã chạy lại với cách đó (bản 0.1.27; `AgvnRepair.ran`: giờ đặt cách, `report.at`, so
 với lần mở game gần nhất, `lastRunAt` của lối tắt). Trước đó, bấm lại "Tự sửa lỗi" hay "🩺 Tự sửa" thì hộp nói "game
@@ -343,6 +441,10 @@ vuốt tắt) bị ghi đè khi bấm tim, chỉnh "Cấu hình", hay bấm "Ch�
   hỏi về cách đó và không tính là đã thử. `su-kien.txt` có "Tự sửa lỗi: game chạy không có …", và thanh "Chưa thử được:
   …" mời thử cách còn lại đầu tiên (thường chính là cách đó). Ở thư viện, bấm "Tự sửa lỗi" thì app báo như vậy rồi
   hiện lại danh sách cách còn lại.
+- Từ 29/12/2026 app cũng xem game chạy bằng gì (`AgvnRepairCheck.onEngine`). Mỗi cách "Chạy nhẹ" chỉ tính là có bật khi
+  game chạy đúng engine của cách đó (RPG Maker XP/VX, RPG Maker 2000/2003, Ren'Py, Godot, trang web); "Chạy bằng bản
+  Windows" và mọi cách đổi cài đặt của Wine chỉ khi game chạy Windows. Trước đó mọi cách này đều được trả lời là có bật,
+  nên người chơi đổi "Cách chạy" giữa lúc thử vẫn bị hỏi "Còn lỗi không?" về một engine mà game không chạy.
 
 Cách đang thử mà game tự tắt (hay crash) trước một phút thì app không chờ hỏi nữa (bản 0.1.45, `AgvnRepairEnd`). Thanh
 chỉ hỏi sau 45 giây chơi, nên trước đây một cách làm game tắt sớm hơn thì không bao giờ được hỏi và cứ ở lại trên game:
@@ -389,8 +491,14 @@ Các cách sửa mới (`AgvnRepairFixes`), mỗi cách đổi một cấu hình
     bật sẵn, vì cách này có thể làm game chậm hơn và chưa ca nào của khách được chứng minh là do lỗi đó. Game mà người
     chơi tự chọn Gmem hay Autotuner ở "Chế độ dựng hình" thì giữ thứ tự thường. Khi Turnip của app đã có bản sửa thì bỏ
     lớp này.
+  - **Adreno 725, 730** (`turnip-noearly`, từ 29/12/2026, chưa thử máy): bước "early preamble" của Turnip làm hình sai và
+    có thể treo GPU trên hai chip này (Mesa issue 15568). `IR3_SHADER_DEBUG=noearlypreamble` bỏ bước đó, gần như không
+    chậm hơn, nên đứng **đầu tiên** cho đốm đen, sọc và cho "Driver đồ họa bị lỗi khi chạy game", sớm cho hình chập chờn.
+  - **Adreno 725, 730, 750** (`turnip-flush`, chưa thử máy): hình vỡ thoáng qua từng khung chỉ hết với `TU_DEBUG=flushall`
+    (Mesa issue 15792), nhưng game đang 60 FPS còn 15–18. Nên gần cuối danh sách, và nút nói rõ game chậm đi nhiều. App
+    không bao giờ tự bật cách này. Chip khác không thấy hai cách trên.
   - Thử máy (Adreno 710 thật): game có sọc hay ô vỡ, "Tự sửa lỗi" → "Hình có đốm đen, mảng đen, sọc hoặc sai màu": cách 1
-    là "Cho Turnip vẽ cả khung hình trong bộ nhớ (sysmem)". So hình và FPS trước và sau; "Vẫn còn lỗi" trả lại như cũ.
+    là "Vẽ cả khung hình một lần". So hình và FPS trước và sau; "Vẫn còn lỗi" trả lại như cũ.
 - **Tắt DXVK async** (`async=0`): DXVK dựng xong pipeline rồi mới vẽ, nên không có vật thể nhấp nháy hay hiện thiếu.
   Lúc đầu game có thể giật hơn. Chỉ có khi async đang bật.
 - **Giải nén mọi texture BCn** (`bcnEmulation=full`): cho driver không đọc được texture nén (không phải Turnip).
@@ -662,10 +770,25 @@ có `create_local_cached_stream Failed to open … C:\windows\fonts\tahoma.ttf` 
     khác, nhưng chỉ đổi phím hay HUD thì không tính là đổi cấu hình. Bộ phím người chơi đã sửa thì ở lại trên game.
     Phím và HUD đổi trong lúc đang thử một cách sửa cũng ở lại khi app trả cấu hình về như trước.
   - Không trả lại: công tắc "Tự động sao lưu" trong "Save của game". Trả về thì mất lựa chọn người chơi vừa đổi.
-  - "Về cấu hình gốc của AGVN" cũng đưa các mục này về như lúc thêm game. Phím ảo, HUD, ảnh bìa và save giữ nguyên.
+  - "Về cấu hình gốc của AGVN" cũng đưa các mục này về như lúc thêm game, gồm cả mục "settings" trong
+    `agvn-profile.json` của game (trước đó chỉ có tham số, biến và ngôn ngữ của hồ sơ được đặt lại, nên game cần một bản
+    DXVK hay bộ âm thanh riêng thì mất). Phím ảo, HUD, ảnh bìa và save giữ nguyên.
   - Thêm mục mới vào màn Cấu hình thì thêm vào cuối `AgvnGoodConfig.KEYS`, vào `AgvnGoodConfig.asRun` (giá trị của môi
     trường) và vào `AgvnReimport.PLAYER`: `AgvnSettingsKeptTest` đọc mã của màn đó và báo hỏng khi thiếu.
+- **Các phần của lần chạy tốt gần nhất** (`AgvnGoodParts`, khóa `parts.*`, từ 29/12/2026): driver và DXVK lần đó thật sự
+  dùng (sau khi app đã đổi cho hợp máy), bản FEXCore, bản Box64, và mã bản app.
+  - Từ khi cập nhật app, hai lần mở liền không lên hình, và có phần khác lần đó mà bản cũ còn trong máy: "Tự sửa lỗi" đưa
+    nút "Chạy như trước khi cập nhật app" lên đầu, cho lỗi nào cũng vậy. Không nhận ra lỗi nào khác (kể cả khi người chơi
+    vuốt tắt app) thì hỏi bằng mục `parts-changed`. Cách này là một lần thử như mọi cách khác, lần mở đó không thử kèm
+    việc tắt "Tra tệp nhanh".
+  - Phần nằm trong app thì không lùi được: driver, DXVK, FEXCore, Box64 của bản app cũ chỉ còn khi app mới vẫn mang theo,
+    khi người chơi tự cài, hay khi driver đã giải nén ra máy. Lỗi OPPO/OnePlus giữa tháng 12 (`libagvnfastdir.so`) thuộc
+    loại này: vẫn cần một bản app mới.
+  - `su-kien.txt` ghi "Lần mở thứ … từ khi cập nhật app… Lần cuối chạy tốt: …. Lần này: …" từ lần thứ hai, cả khi không có
+    gì để lùi. Test: `AgvnGoodPartsTest`.
 - **Cách sửa đã thử** từ lần chạy tốt gần nhất.
+- **Lỗi làm hỏng mấy lần mở liền nhau**, với cài đặt nào, và cách app sẽ tự thử (các khóa `auto.*`, từ 29/12/2026): xem
+  "Hỏng giống nhau hai lần: lần sau app tự thử một cách". Game chạy tốt một lần thì quên hết.
 - **Cách sửa làm game hỏng** (`AgvnFailedFix`, từ 29/12/2026): lần trước game không tự tắt sớm, đặt cách đó xong thì game
   văng hoặc tự tắt trong chưa tới một phút. Thanh và hộp hỏi (game chậm, đứng hình, màn hình đen, văng…) không mời lại
   cách đó, kể cả khi game đã chạy tốt lại, cho tới khi app lên bản mới. "Tự sửa lỗi" trong menu ⋮ của game vẫn thử được.
@@ -679,9 +802,26 @@ trường. App ghi chúng ra một tệp phụ rồi mới thay tệp cũ, và �
 (`AgvnLibraryFile`). Tệp vẫn bị rỗng hay cụt thì app đọc bản sao, nên game không biến mất khỏi thư viện. Môi trường hỏng
 mà chưa có bản sao thì app bỏ qua, các môi trường khác vẫn đọc bình thường.
 
-"Game đã hiện hình" nghĩa là app thấy cửa sổ game (từ 1/4 màn hình trở lên) được vẽ 20 lần. Hộp lỗi nhỏ của game
-không tính. Game tắt khi chưa hiện hình nghĩa là game không mở được, kể cả khi người chơi bấm thoát sau 10 giây mà
-chỉ thấy một hộp lỗi.
+"Game đã hiện hình" nghĩa là app thấy game vẽ 20 lần vào cửa sổ của chính nó (từ 1/4 màn hình trở lên), hay đưa ra 20
+khung hình Vulkan, OpenGL. Hộp lỗi nhỏ của game không tính; cửa sổ nhỏ vẽ từ 100 lần trở lên thì là game. Game tắt khi
+chưa hiện hình nghĩa là game không mở được, kể cả khi người chơi bấm thoát sau 15 giây mà chỉ thấy một hộp lỗi. Không
+hỏi như vậy khi:
+- game cũ ít vẽ: cửa sổ lớn của nó đã hiện và nó tự thoát với mã 0, hoặc cửa sổ của nó đã mở được một phút;
+- người chơi bấm Thoát ngay trong cửa sổ nhỏ mở đầu game (bảng chọn độ phân giải của Unity cũ, launcher): game vừa được
+  bấm rồi tự thoát với mã 0, không có hộp thông báo nào;
+- người chơi thoát lúc một luồng của game còn làm việc (`AgvnFrozenRest`): game đang tải.
+
+Màn nền của Wine không phải cửa sổ game (`AgvnOwnWindow`, từ 29/12/2026). Nó lớn bằng cả màn hình và vẽ 15–31 lần lúc
+Wine mở, nên trước đó game nào cũng bị coi là đã hiện hình sau một giây, và một chương trình tự tắt sau 4 giây mà không
+mở cửa sổ nào thì app không hỏi gì. Với DisplayX thì mọi cửa sổ vẫn tính như trước. Game tự tắt trong phút đầu mà app
+không nhận ra lỗi nào thì `su-kien.txt` ghi "Game tự tắt sau 4 giây mà app không nhận ra lỗi nào: …": cửa sổ game vẽ
+mấy lần, mấy khung hình đưa ra, mã thoát, người chơi bấm mấy lần.
+
+Game chọn DisplayX và bật "Bỏ qua X11" thì khung hình của game không đi qua app (`AgvnSessionTrack.unseen`, từ
+29/12/2026). App không biết game có hình hay không, nên không xét game đen màn hình, đứng hình, chậm hay chưa hiện hình;
+`su-kien.txt` ghi "Khung hình của game không đi qua app". Trước đó game chạy tốt cũng gặp thanh "Màn hình game vẫn đen",
+và chơi lâu rồi thoát thì bị coi là đứng hình. Game báo lỗi, tự tắt với mã lỗi hay hết RAM thì app vẫn hỏi. Cấu hình chỉ
+được giữ làm cấu hình tốt khi game đã chạy một phút mà không lỗi.
 
 Game "Chạy nhẹ" chạy trong tiến trình riêng. Lúc game mở, tiến trình đó ghi `files/agvn/light-session.properties`:
 game nào, tiến trình nào, game đã hiện màn hình đầu chưa, đã kết thúc bình thường chưa, có lỗi gì. Khi về thư viện,
@@ -722,7 +862,7 @@ hình. Anh chọn kiểu "kéo giãn đầy màn" (hình bè ngang một chút, 
 Nhiều game mở khung cố định, ví dụ 640×480 hoặc 1280×720. Khi màn hình game (mức "Đồ họa") khác cỡ khung đó, game
 hiện thành khung nhỏ ở góc, hoặc bị cắt mất một phần. Mỗi giây, `AgvnScreenFit` tìm khung của game (`AgvnGameWindow`):
 cửa sổ ứng dụng lớn nhất, không tính màn nền của Wine (`explorer.exe`). Wine chạy trong màn nền ảo, nên cửa sổ game
-nằm bên trong cửa sổ màn nền; app tìm ở mọi tầng. Khi game đã chạy và khung đứng yên 3 giây, app xét
+nằm bên trong cửa sổ màn nền; app tìm ở mọi tầng. Khi có khung và khung đứng yên 3 giây, app xét
 (`AgvnFitMath.verdict`):
 
 | Khung game | App làm gì |
@@ -788,6 +928,28 @@ về màn hình cũ từ lần mở sau (`agvnFit`: 0), và báo một lần "Kh
 mọi máy, khung đặt ở đâu cũng được. Game có khung cỡ riêng (như Monster Black Market, 1288×746 trên 1280×720) thì vừa
 màn hình mới, nên không bị trả về.
 
+## Game đứng hẳn lúc nạp (game Windows, từ 29/12/2026, `AgvnStartHang`)
+
+Một game Unity 6000.3 (Mono) đứng mãi ở logo 1 trên 13 lần mở, các lần khác vào bình thường. Một game Unity 2022.3 (IL2CPP)
+đứng 5/5 lần. Cả hai đứng ở bộ dọn bộ nhớ của Unity: nó dừng các luồng khác của game, và có luồng không bao giờ trả lời.
+
+- **Dấu hiệu:** 8 lần đo liền nhau (40 giây) không có khung nào, luồng chính của game dùng dưới 0,5% một nhân, không luồng
+  nào khác bận, không nạp thêm gì. Game nạp chậm vẫn chạy trên luồng chính (Kameko đứng 3,5 phút: 10% một nhân) nên không
+  bị hỏi. Chỉ tính lúc game mới mở: chưa hiện gì, hoặc game Unity mới có hình chưa được một phút.
+- **Không hỏi** khi đã có lý do khác: hộp thông báo, game crash, Wine từ chối độ phân giải, app đang tạm dừng game.
+- **Hỏi, không tự làm:** thanh có "Mở lại game", "Chờ thêm" và "Để vậy, không hỏi lại". Mỗi lần chơi hỏi một lần. Bấm thì app
+  đóng game (chờ nhiều nhất 5 giây) rồi mở lại; cài đặt của game không đổi.
+- **Mở lại mà vẫn đứng** (game chưa chạy tốt lần nào ở giữa): thanh mời cách kế tiếp của `froze-waiting`, thử như mọi cách
+  khác của "Tự sửa lỗi" (không đỡ thì trả lại).
+- **"Không cho game dọn bộ nhớ lúc chơi" (`unity-gc-off`, `AgvnUnityGc`):** biến `GC_DONT_GC=1`. Tốn thêm khoảng 200 MB RAM
+  sau 5 phút và còn tăng, nên chỉ mời khi game Unity đã đứng, và không mời game từng hết RAM. Chỉ có với game IL2CPP và game
+  Mono của Unity 2019 đến 2021.1. Mono của Unity 2021.3 trở lên vẫn dọn dù có biến này rồi đứng ở chỗ khác: với game đó
+  chỉ có "Mở lại game".
+- Game Unity đang đứng hẳn thì thanh "Màn hình đen" nhường cho thanh này: cách sửa của nó đi kèm một lần mở lại, mà chỉ mở
+  lại thôi cũng thường đỡ, nên cách đó sẽ bị giữ oan.
+- Lần chơi đứng hẳn lúc nạp không tính là chạy tốt, dù người chơi không bấm gì.
+- **Test:** `AgvnStartHangTest`, `AgvnUnityGcTest`. **Chưa đo trên máy:** `GC_DONT_GC` với game IL2CPP (đọc từ DLL của game).
+
 ## Màn hình đen (game Windows)
 
 Game KiriKiri trên màn hình không lớn hơn khổ game (bằng cũng tính) đứng ở màn hình đen: KAG3 chuyển sang toàn màn
@@ -831,6 +993,13 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
   - Cũng ngày 05/10: Support Pregnancy School (Unreal) trên máy Mali-G615 (bản 0.1.17) đen cả màn hình 1280×720 sau 32
     giây, và thanh này đề nghị 1600×900. Game vào được khi người chơi bật "Đồng bộ khung hình" và "Tắt Present Wait",
     không nhờ màn hình lớn hơn.
+- Game 32-bit chạy bằng WOWBox64 mà không hiện gì, trong khi một luồng của nó bận hết một nhân 10 giây liền: thanh đề
+  nghị "Đổi bộ chạy phần 32-bit của game (sang FEXCore)" trước các cách dưới đây (`AgvnBox64Spin`, từ 29/12/2026).
+  Đo trên POCO: chương trình 32-bit gặp lỗi truy cập bộ nhớ mà không tự bắt thì WOWBox64 0.4.2 không tắt được nó. Một
+  luồng quay ở 99% một nhân, màn hình đen mãi, với cả mười cách đặt đã thử (bốn preset, WAIT, SAFEFLAGS, STRONGMEM,
+  X87DOUBLE, FORWARD). FEXCore tắt chương trình đó với mã 0xC0000005, và "Tự sửa lỗi" đọc được mã này. Game như vậy chưa
+  có cửa sổ nào cũng được hỏi. Thanh không mời cách này khi nó đã thử mà không giúp, hay khi WOWBox64 vừa được thử vì
+  game lỗi trên FEXCore. Người chơi tự báo "Màn hình đen dù game vẫn chạy" thì cách này đứng sau "bản 64-bit của game".
 - Game DirectX (DXVK) đen mà không có màn hình nào để đề nghị, và chưa bật cả hai mục trên: thanh đề nghị "Bật Đồng bộ
   khung hình" (`AgvnPresentSync`). Bấm thì cài đặt đồ họa của game có `syncFrame=1` và `disablePresentWait=1`, rồi "Mở
   lại game ngay". Người chơi tắt lại được trong cài đặt game. Bản 0.1.18 tự bật hai mục này cho mọi game DirectX trên
@@ -852,6 +1021,8 @@ màn hình thì Wine trả lỗi -2, và game không vẽ gì nữa. `AgvnBlackS
   một lần thử của "Tự sửa lỗi"; không đỡ thì app trả lại và thanh không hỏi cách đó nữa. App đọc thư mục game ở luồng
   riêng, xong mới hiện thanh.
 - Khung game lớn theo màn hình (xem trên) thì không được đề nghị màn hình cỡ khung nữa.
+- Game vẽ bằng DisplayX với "Bỏ qua X11" thì app không hỏi: cửa sổ của game luôn đen dù game chạy tốt
+  (`AgvnBlackScreenRules.held`, xem mục "Game đã hiện hình" ở trên).
 - Lúc app dừng game (người chơi rời app hoặc tắt màn hình, hay bấm nút tạm dừng ⏸ ở thanh bên), app không đọc hình,
   và khoảng đó không tính vào thời gian chờ và thời gian canh (`AgvnGamePause`). Trước đây, game đang đen lúc tải mà
   người chơi sang app khác thì quay lại có thể gặp ngay thanh "Màn hình game vẫn đen".
@@ -884,7 +1055,7 @@ bình thường. Wine không thiếu độ phân giải: trong màn nền ảo, 
 - Nếu không: cỡ đầu tiên trong 640×480, 800×600, 1024×768, 1280×1024, 1600×1200, 1920×1440, 2560×1920 có chiều ngang
   không nhỏ hơn game và chiều dọc hơn game ít nhất 64 điểm ảnh (chỗ cho thanh tiêu đề, thanh menu và viền cửa sổ). Ví
   dụ: game 1280×720 hoặc 1280×960 → 1280×1024; 800×600 → 1024×768; 1024×768 → 1280×1024; 1600×900 → 1600×1200.
-- Áp dụng khi thêm game (hộp xem trước ghi "Độ phân giải: 1280x1024 (lớn hơn khổ game, để game chạy trong cửa sổ,
+- Áp dụng khi thêm game (hộp xem trước, phần "Chi tiết", ghi "Độ phân giải: 1280x1024 (lớn hơn khổ game, để game chạy trong cửa sổ,
   không treo màn đen)"), khi đổi mức "Đồ họa" (và cách sửa "Đổi Đồ họa sang …"), và mỗi lần mở game: lối tắt cũ đang để
   màn hình bằng khổ game được nâng lên và lưu lại (`adb logcat -s AGVN`: `KiriKiri game 1280x720: screen 1280x720 ->
   1280x1024`).
@@ -996,8 +1167,9 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
     ở đó dùng chung luôn, như cài bản mới trên PC. Save nằm trong thư mục game cũ (RPG Maker, Ren'Py, KiriKiri...,
     `agvn-page-save.json` của game Tyrano, NW.js, Electron) và
     save Ren'Py 6/7 Chạy nhẹ trong thư mục của app được chép sang chỗ của bản mới, nhưng chỉ khi chỗ đó ở bản mới
-    chưa có save nào; save của bản mới không bao giờ bị ghi đè. Thông báo sau khi thêm: "Đây là bản mới của …: game
-    dùng chung save với bản cũ." Save được chép bằng `AgvnSaveCopy`: so đủ dung lượng từng file, giữ ngày giờ của nó
+    chưa có save nào; save của bản mới không bao giờ bị ghi đè. Thêm xong, app nói đúng chuyện đã xảy ra với save: hai
+    bản dùng chung, đã chép sang, hay còn nằm ở bản cũ (bản mới có sẵn save riêng) kèm cách chuyển, để người chơi không
+    xóa bản cũ rồi mất save. Save được chép bằng `AgvnSaveCopy`: so đủ dung lượng từng file, giữ ngày giờ của nó
     (nhiều game mở "Chơi tiếp" theo file mới nhất), và chép không đủ thì không để lại file nào ở bản mới, app báo để
     người chơi chuyển lại bằng "Xuất save".
   - Cùng game: trùng tên file exe, và với Unity thì trùng hãng và tên game trong `app.info` (Unity lưu save theo hai tên
@@ -1110,7 +1282,7 @@ ví dụ):
   trình mở game 12 · DXVK, thành phần Windows 3 · menu Start, ổ đĩa 9 · registry, phông 140 · driver đồ họa 25 · âm thanh,
   chế độ màn hình 14 · môi trường, nhật ký 160 · X server, âm thanh 40 · giả lập x86 2 · chạy Wine 60 · cộng 950`;
 - khi game lên hình, phần của Wine và của game: `Game đã lên, tính từ lúc chạy Wine (ms): cửa sổ đầu tiên 4000 · khung hình
-  đầu tiên 9000`.
+  đầu tiên 9000`. Cả hai là của game; trước 29/12/2026 đó là màn nền của Wine, nên game nào cũng ghi dưới 1 giây.
 
 Cùng lúc đó app bỏ ba việc thừa ở mỗi lần mở: chạy `ldd` rồi chờ nó dù không ai đọc kết quả; chép lại `libfakeinput.so`
 (0,9 MB) dù không đổi (`AgvnLibCopy`); ghi lại cả `user.reg` cho từng giá trị đã có sẵn (`WineRegistryEditor`).
@@ -1128,7 +1300,9 @@ VKD3D, Godot, NW.js...). Trước bản 0.1.41 chỉ có loại đầu được 
 không vẽ khung nào". Dòng "Đang khởi động" cũng vậy: nó chỉ tắt khi game vẽ vào cửa sổ, nên game DXVK đã vào menu vẫn
 còn dòng này. Ví dụ ngày 14/10/2026: Legend Cleaner (Unreal) trên LG LM-V510N (Adreno 640) lần đầu mở mất hơn 1 phút
 ở màn hình đen, rồi menu chạy 25 FPS mà dòng vẫn ghi "Đang khởi động 3:16". Từ bản 0.1.41 cả hai đếm khung hình đưa
-ra qua Present (`AgvnInputHold.onGameFrame`).
+ra qua Present (`AgvnInputHold.onGameFrame`). Từ 29/12/2026 dòng "Đang khởi động" không tắt theo màn nền của Wine nữa
+(trước đó nó hay tắt sau 4 giây, lúc game chưa vẽ gì); nó cũng tắt khi cửa sổ game đã có hình mà cả Wine nghỉ 6 giây
+liền: game đang chờ người chơi.
 
 Lý do (bản 0.1.29): nhật ký thứ hai của Isekai NTR Inn và Rina (bản 0.1.28, cùng máy HONOR AAK-AN00, 07/10/2026) vẫn
 không cho biết game bị gì. Cả hai đều thử đủ 3 cách, mỗi cách chạy thật 1–2 phút (sửa lỗi của bản 0.1.27 đã có tác
@@ -1302,7 +1476,7 @@ Từ 29/12/2026 kết quả ghi ở [`phieu-thu-may.md`](./phieu-thu-may.md), ph
 - [ ] Bản 0.1.41, game DXVK mở chậm (như Legend Cleaner lần đầu): dòng "Đang khởi động" mất trong vài giây sau khi
       game vào menu. Thoát game: `su-kien.txt` có `Phút cuối của game … FPS` gần mức FPS của HUD, không có "không vẽ
       khung nào" khi game vẫn chạy.
-- [ ] Thêm một game KiriKiri 1280×720 (máy nào cũng vậy): hộp xem trước ghi "Độ phân giải: 1280x1024 (lớn hơn khổ game,
+- [ ] Thêm một game KiriKiri 1280×720 (máy nào cũng vậy): hộp xem trước, phần "Chi tiết", ghi "Độ phân giải: 1280x1024 (lớn hơn khổ game,
       …)"; `adb logcat -s AGVN` có `KiriKiri game size 1280x720 (data.xp3>system/Config.tjs)`. Vào game: không có dòng
       `DDSCL_ALLOWREBOOT` trong nhật ký Wine, plugin nạp ở `first.ks` có trong nhật ký, game vẽ hình trong cửa sổ, và
       vài giây sau khung game được phóng vừa màn hình điện thoại (thanh "Khung game nhỏ hơn màn hình"), không còn viền
@@ -2445,6 +2619,11 @@ Unhandled exception: page fault on execute access to 0x79811e80 in wow64 32-bit 
        bản bộ giả lập là thứ đã đổi;
     5. gửi nhật ký.
   - Module khác (`emulator-noexec`): WOWBox64, giả lập ổn định, dùng lại cấu hình đã chạy được, gửi nhật ký.
+  - Từ 29/12/2026 (`AgvnSmcFix`, chưa thử máy), cả hai lỗi có thêm hai cách cuối, ngay trước gửi nhật ký, chỉ cho game có
+    phần 32-bit chạy FEXCore: `emulator-smc-off` (`FEX_SMCCHECKS=none`: không theo dõi mã tự đổi, không chậm hơn, nhưng game
+    có tự đổi mã thì có thể chạy sai) rồi `emulator-smc-full` (`full`: kiểm mã mỗi lần chạy, rất chậm). Theo FEX issue 6197,
+    kiểu mặc định `mtrack` có thể làm một luồng thấy trang mã là "không được chạy" khi nhiều luồng cùng dùng trang đó; cả
+    hai kiểu kia đều qua. App không tự thử hai cách này.
   - Khi FEX 2611 được bật (`fex-new`): cả hai lỗi có thêm cách đó, ngay sau giả lập ổn định.
   - Chỉ đề nghị khi lỗi này hiện, cho game đang chạy FEXCore với Wine arm64ec. Game khác không đổi gì.
   - Giới hạn: các lần chạy tắt debug Wine (12:06 cùng ngày, và 19/10 trên Snapdragon 8+ Gen 1) cũng dừng 1–2 giây sau
@@ -2494,7 +2673,7 @@ kết thúc với mã 0. Không có báo cáo crash nào; các lần 08:12 và 0
   - Lần chạy dài 61 giây, game có lên hình và tự tắt, nên còn bị lưu là "chạy tốt".
 - **Sửa (`AgvnEvidence.closedOnStart`, `AgvnSessionTrack.lastStretchSecondsAtEnd`):**
   - App ghi lúc bắt đầu "đợt khung hình" cuối: khung đầu tiên sau ít nhất 10 giây không vẽ gì (game vừa nạp xong và
-    lên hình). App đếm số lần người chơi bấm trong đợt đó.
+    lên hình; khung đầu tiên của game thì tính từ lúc Wine chạy). App đếm số lần người chơi bấm trong đợt đó.
   - Game tự tắt (Wine kết thúc trước khi người chơi thoát) chưa tới 10 giây sau khi đợt đó bắt đầu, người chơi chưa bấm
     gì, và không có crash: game hỏng ngay lúc bắt đầu chạy.
     - Lần chạy đó không còn là "chạy tốt".
@@ -2670,6 +2849,27 @@ cách nhận engine lúc thêm game.
   1. Game Electron của báo cáo, không thêm lại: mở một lần. `su-kien.txt` có dòng "Engine đã lưu KIRIKIRI sai…", không
      còn engine KIRIKIRI. `moi-truong.txt` không còn `LC_ALL=ja_JP.UTF-8`.
   2. Hồi quy: một game KiriKiri thật vẫn ghi engine KIRIKIRI, vẫn chạy tiếng Nhật, vẫn vừa khung hình.
+
+## Game truyện Nhật của tám engine nữa: nhận ra và đặt sẵn tiếng Nhật (29/12/2026)
+
+- **Trước đó:** BGI (Ethornell), CatSystem2, YU-RIS, Majiro, Artemis, RealLive, AliceSoft và LiveMaker đều là "không rõ
+  loại". Chữ ra rác tới khi người chơi tự đặt tiếng Nhật, phím là của game PC, thư mục không có `.dll` thì "Thêm game"
+  không liệt kê.
+- **Nay (`AgvnNovelEngine`):** nhận bằng mấy byte đầu của tệp dữ liệu, không bằng tên tệp, vì `.arc`, `.int`, `.dat` thì
+  game nào cũng có thể có. Riêng RealLive cần đủ `Gameexe.ini` và `Seen.txt`; AliceSoft có thể chỉ cần `System40.ini`
+  hay `AliceStart.ini`. Game nhận ra thì có bộ phím đọc truyện, tiếng Nhật, và "Save của game" lấy thư mục `savedata`,
+  `save` hay `UserData` trong thư mục game khi có.
+- **Ngôn ngữ của exe (`AgvnExeLanguage`):** đọc trong menu, hộp thoại, bảng chữ và phần phiên bản của exe. Exe tiếng Trung
+  hay tiếng Hàn thì tám engine trên không bị đặt tiếng Nhật. Game "không rõ loại" mà exe chỉ có tiếng Nhật (và tiếng
+  Anh) thì được đặt tiếng Nhật. Engine đã biết khác (RPG Maker, Unity...) không theo mục này.
+- **Chỉ cho game mới thêm:** `GameExeResolver.detectEngine`, thứ được hỏi lại lúc mở game, vẫn trả "không rõ". Game đã có
+  trong thư viện giữ nguyên ngôn ngữ và bộ phím, cả khi bấm "Cập nhật" hay "Đổi file chạy"; chữ ra rác thì đặt "Ngôn ngữ"
+  trong cài đặt của game, hoặc xóa mục rồi thêm lại. Đặt nhầm thì đường về là "Ngôn ngữ" trong cài đặt của game,
+  hoặc `"locale": ""` trong hồ sơ.
+- **Bộ công cụ PC** nhận giống app (`agvn_profile_lib.py`, `_novel_engine`), trừ ngôn ngữ của exe.
+- **Test:** `AgvnNovelEngineTest`, `test_toolkit.py`. Chưa có game thật nào của tám engine được thử.
+- **Thử máy:** mỗi engine một game thật: "Thêm game" → "Chi tiết" ghi tiếng Nhật và phím đọc truyện → chữ trong game
+  đúng, lưu rồi mở lại còn save, "Save của game" thấy save.
 
 ## Game Electron đứng hình: chạy trang của game bằng "Chạy nhẹ" (bản 0.1.69)
 
@@ -3019,6 +3219,16 @@ Báo cáo ngày 27/10/2026 (Xiaomi 2510DPC44G và POCO F8 Pro, Snapdragon 8 Elit
     làm cho cả hai cách đổi (`AgvnRename`). Tên đã có game khác dùng thì app báo và giữ tên cũ.
   - File còn nhưng mất dòng chạy (`Exec`) thì thư viện mời "Chọn lại tệp chạy" bằng màn chọn thư mục của "Thêm game", rồi
     ghi lại đúng mục đó, trong đúng container đó (`AgvnPickProgram`).
+  - Bấm "Chơi" mà game không còn ở chỗ ghi trong mục của nó thì app nói rõ: thẻ nhớ chưa cắm, thư mục đã dời hay đổi tên,
+    hoặc mất tệp chạy (`AgvnGamePlace`). Trước đó Wine vẫn chạy: màn đen rồi tắt. Chỉ xét game trên bộ nhớ chung
+    (`/storage`), game cài trong ổ C: thì chạy như cũ.
+  - "Trỏ lại thư mục" (hộp trên, hoặc trang game → "Nâng cao", `AgvnMovedGame`): người chơi mở chỗ mới, app tìm game ở đó
+    và trong các thư mục con, rồi chỉ đổi đường dẫn trong mục cũ (`AgvnMovedCard`), nên phím (cả phím "Chạy nhẹ", nhớ theo thư mục), đồ họa, driver còn đủ. App
+    ghi cỡ của tệp chạy và của tệp dữ liệu lớn nhất lúc thêm game và mỗi lần chơi (`AgvnGameMark`): cả hai còn khớp thì
+    trỏ ngay, khớp một nửa hoặc chưa từng ghi thì hỏi, không khớp gì thì coi là game khác. Riêng tệp chạy không đủ: mọi
+    game RPG Maker VX Ace có chung một `Game.exe`.
+  - Save của Ren'Py 6/7 trên "Chạy nhẹ" (`AGVN-Player/renpy/<tên thư mục>`) được chép theo tên mới. Game chạy bằng trang
+    web (trừ RPG Maker MV/MZ) giữ save theo tên thư mục nên app nhắc khi tên đã đổi.
 - **Tham số chạy và biến môi trường (lỗi 3 của báo cáo):**
   - Đường đi đã kiểm: "Tham số chạy" trong cài đặt game (`execArgs`) → lệnh Wine (`getWineStartCommand`) →
     `agvn-winhandler.exe` chuyển từng tham số cho game, mỗi tham số trong ngoặc kép.
@@ -3040,8 +3250,8 @@ Báo cáo ngày 27/10/2026 (Xiaomi 2510DPC44G và POCO F8 Pro, Snapdragon 8 Elit
     lúc hình lệch, để có danh sách cửa sổ với vị trí và cỡ.
   - **SELinux chặn chạy `D3DCompiler_47.dll` nằm trên bộ nhớ chung** (`avc: denied { execute } … dev="fuse"`). Chưa
     đổi, vì với Proton 10 game đã chạy được.
-- **Test:** `AgvnStartContainerTest`; `AgvnStartCardTest`; `AgvnRenameTest`; `AgvnDoctorTest` và `AgvnRepairTest` (thứ
-  tự nút).
+- **Test:** `AgvnStartContainerTest`; `AgvnStartCardTest`; `AgvnGamePlaceTest`; `AgvnGameMarkTest`; `AgvnMovedGameTest`;
+  `AgvnRenameTest`; `AgvnDoctorTest` và `AgvnRepairTest` (thứ tự nút).
 - **Thử máy:**
   1. Game Electron của báo cáo trên Proton 9, đứng ở trang đầu rồi thoát: "Tự sửa lỗi" có "Chạy bằng Wine mới (Proton
      10)" đứng đầu. Bấm vào thì hộp cài Wine mới hiện ra (lần đầu), rồi game mở bằng Proton 10.
@@ -3246,6 +3456,11 @@ tưởng game đang tải. RAM trống thấp nhất 5,5 GB.
   - Màn desktop của container (`wfm.exe`) không đổi.
   - `su-kien.txt` ghi "Game và mọi tiến trình của game đã tắt, mã thoát …"; mã văng của Windows có kèm lời giải thích,
     ví dụ `0xC0000005 (lỗi truy cập bộ nhớ)`.
+  - Từ 29/12/2026 mã văng đó là đủ để "Tự sửa lỗi" hiện "Game bị lỗi và tự tắt" kèm mã, cả khi nhật ký Wine tắt nên không
+    có báo cáo crash (`AgvnEvidence.crashCode`). Nhiều game chơi tốt mà lần nào đóng cũng văng, nên chỉ tính khi game tự
+    tắt trong phút đầu và 15 giây cuối người chơi không chạm, không bấm gì (app biết game tắt chậm khoảng 5 giây). Game
+    chưa hiện gì thì chạm vào màn hình đen không tính. Không tính khi app có lúc dừng game. Game .NET, Electron, máy sắp
+    hết RAM, game tắt ngay khi vừa lên hình vẫn được hỏi bằng mục riêng như trước.
   - Thử trên PC (Wine 9.0): game tắt ở giây 2 thì Wine tắt ở giây 7. Launcher mở game con chạy 10 giây rồi tự thoát
     thì Wine tắt ở giây 14. App nhận đúng mã thoát (7, 0).
 - **Game Electron hay NW.js (`chromium-closed`):** tự tắt trong phút đầu thì "Tự sửa lỗi" hiện "Game tự tắt khi vừa
@@ -3288,7 +3503,8 @@ gốc của bản phát hành cũng y như vậy. Game không văng, chạm khô
     độ phân giải cho menu). Sau khối "Presenter: Actual swap chain properties" thứ hai, DXVK không ghi thêm dòng nào.
   - Một DLL chẩn đoán của người báo lỗi cho thấy luồng chính dừng hẳn sau lúc đó: không còn lượt Update nào, không có
     khung hình mới.
-- **Vì sao (giả thuyết, chưa đo trên máy):** DXVK 2.x chờ từng lần trình chiếu bằng `VK_KHR_present_wait`. Một luồng
+- **Vì sao:** bộ dọn bộ nhớ của Unity đứng (tắt nó thì game vào được menu; xem "Game đứng hẳn lúc nạp"). Giả thuyết đầu
+  tiên, đã bị loại khi thử trên máy: DXVK 2.x chờ từng lần trình chiếu bằng `VK_KHR_present_wait`. Một luồng
   của nó gọi `vkWaitForPresentKHR`, và luồng chính chờ luồng đó trước khi trình chiếu khung tiếp theo. Nếu Wrapper
   không bao giờ báo xong cho swapchain vừa dựng lại, luồng chính chờ mãi với 0% CPU. `WRAPPER_DISABLE_PRESENT_WAIT=1`
   giấu tiện ích này khỏi DXVK, nên DXVK không chờ kiểu đó nữa. DXVK 1.10.3 không dùng tiện ích này.
@@ -3301,8 +3517,8 @@ gốc của bản phát hành cũng y như vậy. Game không văng, chạm khô
     Wine và ghi chú của app thì không.
   - **"Game đứng hình ngay sau khi đổi chế độ hình" (`swapchain-frozen`):** khi game đứng hình (`froze`) và có dấu hiệu
     trên. Mục này đứng sau "Game bị khoá chết" (`deadlock`), vì một khoá app đã thấy là nguyên nhân rõ hơn.
-    - Thứ tự cách sửa: "Tắt Present Wait", rồi "Đồng bộ khung hình" (bật cả hai), rồi "Chạy nhẹ" nếu game có (từ
-      29/12/2026), giả lập ổn định, DXVK khác, driver khác, gửi nhật ký.
+    - Thứ tự cách sửa: từ 29/12/2026 "Mở lại game" và "Không cho game dọn bộ nhớ lúc chơi" trước tiên, rồi "Tắt Present
+      Wait", "Đồng bộ khung hình" (bật cả hai), "Chạy nhẹ" nếu game có, giả lập ổn định, DXVK khác, driver khác, gửi nhật ký.
   - **"Tắt Present Wait" (`present-wait-off`, `AgvnPresentSync.noWaitOfferable`):**
     - Chỉ bật `disablePresentWait` cho riêng game đó. Khác "Đồng bộ khung hình", nó không bắt mỗi lần trình chiếu phải
       chờ.
@@ -3314,8 +3530,8 @@ gốc của bản phát hành cũng y như vậy. Game không văng, chạm khô
 - **Test:** `AgvnSwapchainStuckTest` (đoạn cuối `wine-cuoi.txt` của báo cáo) và `AgvnDoctorTest`.
 - **Thử máy:**
   1. Game của báo cáo: đen sau logo, thoát game. "Tự sửa lỗi" hiện "Game đứng hình ngay sau khi đổi chế độ hình", nút
-     đầu là "Tắt Present Wait".
-  2. Bấm nút đó: game qua logo vào được menu, chạm ăn. `wine-cuoi.txt` vẫn có khối swapchain `FIFO`, và `Player.log`
+     đầu là "Mở lại game", kế đó "Không cho game dọn bộ nhớ lúc chơi".
+  2. Bấm nút thứ hai: game qua logo vào được menu, chạm ăn. `wine-cuoi.txt` vẫn có khối swapchain `FIFO`, và `Player.log`
      ghi tiếp sau đó.
   3. Nếu vẫn đen: thử "Đồng bộ khung hình", rồi gửi nhật ký.
   4. Hồi quy: vài game Unity D3D11 đã chạy được vẫn như cũ. Không game nào khác bị đổi cài đặt.
@@ -3402,7 +3618,11 @@ Báo cáo ngày 03/11/2026 (POCO F8 Pro, app 0.1.74).
     - Game được thêm với exe giữ chỗ `Game.exe`, không bao giờ chạy, và không có "Chạy bằng Windows".
     - "Thêm game" tìm thấy thư mục này dù không có hồ sơ (`AgvnGameScanner.isGameDir`).
     - Danh sách ghi loại "HTML" (`AgvnImportEntry.engineLabel`).
-  - Thư mục chỉ có `index.html` (không có `package.json`) vẫn không phải game, như trước.
+  - Thư mục chỉ có `index.html` (không có `package.json`): quét tự động vẫn không coi là game, vì có thể chỉ là một trang
+    hướng dẫn. Từ 29/12/2026, người chơi tự chạm vào tệp trong "Chọn thư mục khác" thì thêm được: trang `.html` (truyện
+    Twine tên gì cũng được), gói Godot `.pck`, `.xp3` của KiriKiri không kèm `.exe` (`AgvnFileGame`). Mục trong thư viện
+    mở đúng tệp đó và chỉ có "Chạy nhẹ"; tệp bị khoá hay loại app chưa đọc được thì app nói rõ và không thêm. Thư mục có
+    game thì chạm vào `index.html`, `.pck`, `.xp3` vẫn là game của thư mục đó, trừ thư mục chung như Download.
   - Người báo lỗi đang vá tạm phía game bằng một file `Game.exe` giữ chỗ cộng `"exe": "Game.exe"`. Cách đó vẫn chạy,
     nhưng từ bản này không cần nữa.
 - **Tên game có ký tự không đặt được trong tên file:**
@@ -4335,7 +4555,7 @@ Anh Sơn yêu cầu ngày 08/11/2026: thêm tiếng Anh, Thái, Indonesia, Filip
 - **Kiểm:**
   - `python3 tools/agvn/check_translations.py`: tên chuỗi, `%1$s`, dấu `\'`, số mục của mảng, `{placeholder}`.
   - `AgvnLanguageTest`: mỗi ngôn ngữ dịch đủ 78 mục "Tự sửa lỗi" và giữ đúng chỗ điền.
-  - Bản dịch do máy làm, chưa có người bản ngữ đọc lại.
+  - Bản dịch do máy làm, chưa có người bản ngữ đọc lại. 100 câu cần đọc trước: [`cau-quan-trong`](./cau-quan-trong/README.md).
 - **Chữ trong mã, đã tách ra file chuỗi và dịch:** `values*/agvn_ui_<vùng>_strings.xml`.
   - `library`: thư viện, chi tiết game, sửa lối tắt, sao lưu save.
   - `container`: môi trường chạy.
@@ -5124,8 +5344,25 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   Android (APK/OBB; có đúng một APK thì có nút "Cài APK" mở trình cài của Android), tệp nén lồng bên trong (đề nghị
   giải tiếp, thử mật khẩu ngoài trước, xoá thư mục ngoài khi xong), bản macOS/Linux, còn lại là hộp "Không thấy game".
 - **Trùng game** (`AgvnImportTwin`): bấm "Thêm" mà cùng game đã có ở thư mục khác (`AgvnGameVersions`) thì hỏi một
-  lần: Thêm cả hai / Xem bản đã có / Hủy. Thêm lại đúng thư mục cũ không hỏi. Có thể nhận nhầm hai game khác nhau
-  cùng tên thư mục và tên exe, nên lời hỏi là "Có vẻ…" và nêu cả hai đường dẫn.
+  lần: Đây là bản mới / Thêm cả hai / Hủy. Thêm lại đúng thư mục cũ không hỏi. Có thể nhận nhầm hai game khác nhau
+  cùng tên thư mục và tên exe, nên lời hỏi là "Có vẻ…" và nêu cả hai đường dẫn. Game của mục cũ không còn ở chỗ đã ghi thì
+  nút đầu là "Dùng lại mục cũ": mục đó trỏ sang thư mục đang thêm (`AgvnMovedGame`), không thêm mục mới.
+- **"Đây là bản mới"** (`AgvnNewVersion`): chỉ khi người chơi bấm. Ngoài save như trước, mục mới nhận của mục cũ: cài đặt
+  người chơi đã chỉnh (theo luật của `AgvnReimport`, thứ hồ sơ cũ cho thì theo hồ sơ mới), bộ phím, phím "Chạy nhẹ" (nhớ theo
+  thư mục), ảnh bìa và biểu tượng người chơi tự đặt, dấu yêu thích, giờ chơi, và "Chạy bằng Windows" nếu bản cũ đang để vậy.
+  Hồ sơ, biểu tượng lấy từ exe và ảnh app tự làm là của bản mới. Mục cũ giữ nguyên.
+  - Khi bản mới đã chạy tốt (Windows: có cấu hình tốt trong `AgvnGoodConfig`; "Chạy nhẹ": phiên cuối thoát bình thường, không
+    lỗi, đã chơi từ 2 phút), về thư viện app hỏi **một lần** có xóa bản cũ không (`AgvnOldVersion`, chờ trong
+    `files/agvn/new-versions.properties`).
+  - Chỉ đề nghị xóa thư mục khi trong đó chỉ có game này (`AgvnOldFolder.alone`): không phải Download, Games hay gốc bộ nhớ,
+    không có ảnh riêng của người chơi, không chứa hoặc nằm trong thư mục của mục khác. Còn lại chỉ đề nghị bỏ mục khỏi thư viện.
+    Save nằm trong thư mục được nén ra `AGVN-Player/Saves` trước; nén không được thì không xóa gì. Engine nào cũng tìm
+    thêm theo tên (`save`, `savedata`, `UserData`, `*.sav`..., sâu 3 cấp), vì mục cũ có thể thuộc engine app không biết. Không
+    thấy save nào ở đâu cả thì cũng chỉ đề nghị bỏ mục: save duy nhất có thể nằm trong thư mục dưới tên lạ.
+  - Không thấy save cũ để chép thì hộp "Đã thêm" nói rõ và nhắc đừng xóa bản cũ khi chưa chắc.
+  - Game lưu trong trình duyệt của app: save theo sang khi nhánh "web" (save trang thành tệp) đã gộp.
+  - **Test:** `AgvnNewVersionTest`. **Thử máy:** hai bản của một game mẫu, bản cũ đã đổi độ phân giải, phím, ảnh bìa và có save;
+    thêm bản mới → "Đây là bản mới" → đủ các thứ trên và save; chơi rồi thoát → hộp "Xóa bản cũ?" hiện một lần.
 - **Test:** `AgvnUriPathTest`, `AgvnUnpackSeriesTest`, `AgvnUnpackSeriesRarTest`, `AgvnUnpackedKindTest` (771 bài, 2
   bỏ qua). Chưa kiểm: các intent filter và việc đổi địa chỉ trên máy thật, hộp thoại, nút "Cài APK".
 - **Thử máy:**
@@ -5158,13 +5395,22 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   - `AgvnScreenFit` nhớ cỡ cửa sổ của lựa chọn (`agvnFitWindow`); cửa sổ lệch quá 10% so với cửa sổ đã từ chối là cửa
     sổ khác và được xét lại (`AgvnFitMath.otherWindow`). Lựa chọn cũ không có cỡ cửa sổ thì giữ nguyên.
 - **Không làm:** mục game đã thêm bằng `BootStrap.exe` mà không có hồ sơ ghi `exe` vẫn chạy BootStrap (không tự đổi
-  tệp chạy của game đang mở được); thêm lại game hoặc ghi `exe` vào hồ sơ. Không đặt `SkipBootStrap` trong registry.
-- **Test:** `AgvnProfileExeTest` (774 bài, 2 bỏ qua).
+  tệp chạy của game đang mở được); dùng "Đổi file chạy", hoặc ghi `exe` vào hồ sơ. Không đặt `SkipBootStrap` trong
+  registry.
+- **"Đổi file chạy" (29/12/2026, `AgvnExePick`):** thư mục có nhiều `.exe` thì phần "Chi tiết" của màn xem trước có
+  nút này, và trang "Chung" trong cài đặt của game có dòng "File chạy" với nút "Đổi". Danh sách ghi rõ tệp app tự
+  chọn, chọn lại tệp đó là về như cũ (kể cả "Chạy nhẹ"). Mục game nhớ tệp đã đổi (`agvnExeChosen`): "Cập nhật" giữ
+  nguyên, hồ sơ ghi `exe` khác cũng không đổi lại; game chạy bằng Windows, vì "Chạy nhẹ" đi theo thư mục chứ không
+  theo tệp. Tệp đã đổi mà mất thì app tự chọn lại. Game Unreal và thư mục nhiều game (mỗi game một mục) không có nút
+  này.
+- **Test:** `AgvnProfileExeTest` (774 bài, 2 bỏ qua); `AgvnExeChoiceTest`.
 - **Thử máy:**
   1. Mục Oppai Spy Gakuen đang chạy BootStrap, hồ sơ có `"exe": "hspy.exe"`: mở game vào thẳng game; `su-kien.txt` có
      dòng "Chạy file game chính: hspy.exe thay cho BootStrap.exe (theo exe trong agvn-profile.json)".
-  2. Xoá mục, bỏ `exe` khỏi hồ sơ, thêm lại: màn xem trước ghi tệp chạy `hspy.exe`.
-  3. Bản game không có đoạn `default.tjs` tự phóng: cửa sổ game được "Vừa màn hình" phóng kín sau khoảng 3 giây.
+  2. Xoá mục, bỏ `exe` khỏi hồ sơ, thêm lại: màn xem trước, phần "Chi tiết", ghi tệp chạy `hspy.exe`.
+  3. "Chi tiết" ở màn xem trước đó có nút "Đổi file chạy": chọn `BootStrap.exe`, thêm, mở: ra menu của hãng. Vào cài đặt của game →
+     "File chạy" → "Đổi" → tệp có ghi "app tự chọn" → "Cập nhật": game mở thẳng như trước. Thử cả khi cầm ngang máy.
+  4. Bản game không có đoạn `default.tjs` tự phóng: cửa sổ game được "Vừa màn hình" phóng kín sau khoảng 3 giây.
 
 ## "Thêm từ tệp nén" ngay ở thư viện (bản 0.1.103)
 
@@ -5173,8 +5419,42 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   và "Thêm từ tệp nén (ZIP, RAR, 7z)" (`AgvnImportDialog.showArchive` → `AgvnAddGameHost.show(activity, true)`: mở
   thẳng trình chọn tệp nén ở Download). Thư viện trống có thêm ô "Thêm từ tệp nén". Nút cuối màn "Thêm game" giữ nguyên.
 - **Đánh đổi:** thêm game từ thư mục giờ là hai lần bấm ("+" rồi chọn) thay vì một.
-- **Thử máy:** "+" → hai dòng; dòng hai mở trình chọn ở Download, chọn tệp thì giải nén; Back ở trình chọn về danh
-  sách "Thêm game". Thư viện trống: ba ô, ô giữa là tệp nén. Chưa cấp quyền tệp: hỏi quyền trước.
+- **Thêm xong (29/12/2026, `AgvnAdded`):** game mới có hộp "Đã thêm…" với "Chơi ngay" (mở luôn, như bấm "Chơi" ở thư
+  viện), "Thêm game khác" (màn "Thêm game" ở lại, danh sách vừa quét giữ nguyên, game vừa thêm sang "Đã có trong thư
+  viện") và "Đóng" (về thư viện như trước). "Cập nhật" game đã có thì vẫn chỉ báo một dòng rồi về thư viện.
+- **"Thêm tất cả" (29/12/2026, `AgvnAddAll`):** ở dòng "Chưa thêm" khi có từ hai game app đã nhận chắc: biết engine, có hồ
+  sơ, hoặc là game web "Chạy nhẹ" được. Hỏi một lần, kể tên từng game, rồi thêm lần lượt theo mức máy đang chọn. Để lại
+  trong danh sách, chạm từng game mới thêm: hai bản hay hai phiên bản của một game (cùng tên bỏ số phiên bản, hoặc Unity
+  cùng hãng và tên), game đã có trong thư viện hay vừa dời chỗ, thiếu tệp, hồ sơ có mục sai, thư mục nhiều game, engine lạ. Game nào
+  thêm hỏng thì bỏ qua, cuối cùng kể tên.
+- **Màn xem trước (29/12/2026, `AgvnImportDetails`):** hình của game, tên, chỗ để, điều cần biết (máy đang ít RAM trống, máy
+  có chơi được không, tệp cấu hình ghi sai) và nút "Thêm" (trước là "Nhập"). Mức máy, tệp chạy, FPS, độ phân giải, bộ phím,
+  cách chạy cùng nút "Đổi mức" và "Đổi file chạy" nằm trong "Chi tiết"; đóng "Chi tiết" thì màn xem trước vẫn còn đó.
+- **Thiếu tệp, nói ngay lúc thêm (29/12/2026, `AgvnGameMissing`):** màn xem trước kể tệp thiếu, rỗng hay toàn byte 0 mà
+  engine không mở game được nếu không có: `level0` và `globalgamemanagers` của Unity, `Content` và cặp `.utoc`/`.ucas` của
+  Unreal, tệp `Scripts=` ghi trong `Game.ini`, `RPG_RT.lmt`, `first.ks` của Tyrano, các gói `.rpa .xp3 .wolf .pck .nsa`…, kèm
+  những gì app vẫn soát lúc mở game (exe và dll bị cụt, `lib/` của Ren'Py, tệp chính của RPG Maker MV/MZ). Chỉ nhắc, vẫn thêm
+  được; "Thêm tất cả" để game đó lại trong danh sách. Tệp nào engine không chắc chắn cần thì không kể.
+- **Bộ cài (29/12/2026, `AgvnInstaller`):** thư mục hay tệp nén chỉ có `setup.exe`, `.msi` hoặc bộ cài Inno Setup, NSIS, WiX
+  mang tên khác (nhận bằng dấu bộ cài để lại trong exe): app nói đó là bộ cài và hai cách (cài trên PC rồi chép thư mục sang,
+  hoặc tải bản đã cài sẵn). Trong danh sách, thư mục như vậy ở nhóm "app chưa nhận ra là game", ghi "Bộ cài, chưa phải
+  game". Còn một tệp chạy khác trong đó hay trong thư mục con thì không coi là bộ cài. Tự chọn `setup.exe` vẫn thêm được
+  như trước, màn xem trước nhắc thêm đoạn này. NSIS cũng dùng để gói cả game vào một `.exe` chạy thẳng, nên tệp NSIS không
+  mang tên setup/install thì hộp đó có thêm nút "Vẫn thêm" (`AgvnInstaller.mayRun`).
+- **Không thêm được (29/12/2026, `AgvnProfileException.say`):** hộp "Chưa thêm được game" nói một trong bốn việc, đủ 6 thứ
+  tiếng: không có tệp chạy, tệp chạy đã mất, tên thư mục có chữ "wine" rồi dấu cách, tệp `agvn-profile.json` ghi sai. Lý do
+  đúng từng chữ (khoá nào, giá trị nào) chỉ vào nhật ký. Trước đó lỗi gì cũng mang tên "Profile game không hợp lệ".
+- **Test:** `AgvnAddAllTest` (10 thư mục giả; các loại để lại); `AgvnImportWordsTest`; `AgvnGameMissingTest`; `AgvnInstallerTest`.
+- **Thử máy:** màn xem trước của một game Unity, một game RPG Maker MV: có hình, chữ không bị cắt ở 6 thứ tiếng, cả
+  khi cầm ngang. "Chi tiết" → "Đổi mức": màn xem trước mở lại theo mức mới. Xoá `level0` của game Unity rồi thêm: có
+  dòng "Game có vẻ bị thiếu hoặc hỏng tệp"; vài game đang chơi tốt thì không có dòng đó. Tệp nén chỉ có `setup.exe` và
+  `data1.cab`: giải nén xong hộp nói là bộ cài; "Thêm game" có dòng "Bộ cài, chưa phải game", chạm vào thấy đúng hộp
+  đó. "+" → hai dòng; dòng hai mở trình chọn ở Download, chọn tệp thì giải nén; Back ở trình chọn về danh sách "Thêm
+  game". Thư viện trống: ba ô, ô giữa là tệp nén. Chưa cấp quyền tệp: hỏi quyền trước.
+  1. Thêm một game mới: "Chơi ngay" mở game; thoát game thấy nó trong thư viện. Thêm game nữa, "Thêm game khác": danh
+     sách ở nguyên chỗ, không quét lại; Back về thư viện có đủ hai game.
+  2. Ba thư mục game khác nhau và hai bản của một game: "Thêm tất cả" kể ba game, nói để lại hai. Bấm "Thêm", tắt màn hình
+     lúc đang thêm rồi mở lại: hộp kết quả còn đó, app không văng, thư viện có ba game chơi được.
 
 ## "Chạy nhẹ": video MP4 đọc lỗi, game RPG Maker MV đứng ở "Now Loading" (bản 0.1.104)
 
@@ -5520,7 +5800,9 @@ Báo cáo ngày 27/11/2026: Kim Dung Quần Hiệp Truyện 5 (RPG Maker chạy 
   - Khi dòng `failed to load driver: kgsl` có trong nhật ký Wine, app ghi nhớ cho máy đó (theo bản app) rằng freedreno
     không mở được GPU (`AgvnOpenGlCheck.freedrenoFailed`). Từ đó mọi game trên máy chạy OpenGL qua Vulkan bằng Zink
     (`GALLIUM_DRIVER=zink`, `MESA_LOADER_DRIVER_OVERRIDE=zink`), như trên các driver khác.
-  - Lần game tắt vì lỗi này (tắt trong vòng một phút), app tự mở lại game ngay, lần này với Zink, không hỏi.
+  - Lần game tắt vì lỗi này (tắt trong vòng một phút), app tự mở lại game ngay, lần này với Zink, không hỏi. Từ
+    29/12/2026 theo luật chung ở mục "Khi nào app tự làm" (nhiều nhất một lần cho mỗi lần bấm "Chơi", tắt được cho từng
+    game); không được tự mở lại thì lần bấm "Chơi" sau vẫn chạy bằng Zink.
   - Không bật theo tên GPU: Adreno nào mà freedreno mở được thì vẫn dùng freedreno như cũ. Bản app mới có thể mang Mesa
     nhận ra GPU, nên mỗi bản app thử lại freedreno một lần.
   - `su-kien.txt` ghi lý do: "OpenGL chạy qua Vulkan (Zink): driver OpenGL freedreno không mở được GPU của máy này".
@@ -5653,10 +5935,15 @@ Snapdragon 8 Elite (SM8735), Adreno 825, Android 16, Proton 9 arm64ec, FEX 2601,
     không có khung nào ở cuối. Lần đo mà game đứng giữa chừng bị bỏ, vì nó còn tính lúc đang nạp.
   - **Điều kiện mới `at-rest`:** mức đó đã đo được và dưới 30% một nhân. Game đang nạp hay chạy vòng lặp thì gần trọn
     một nhân (lần 23:31 còn nạp Mono: 67%).
+    - Từ 29/12/2026 (`AgvnEvidence.leftAlone`): không tính khi từ khung hình cuối người chơi không bấm gì rồi thoát bằng
+      app, hoặc game tự thoát với mã 0. Game chỉ vẽ khi có gì mới (chương trình Win32 cũ, game bài) lúc đó cũng đứng yên
+      và CPU cũng nghỉ: một game mẫu trên POCO mở 14 giây không bấm gì rồi "Thoát game" bị báo là các luồng chờ nhau mãi.
+      Lần chơi đó cũng chưa được tính là chạy tốt. Dấu hiệu khác (trang Electron, swapchain vừa dựng lại, dò tệp) vẫn
+      báo như cũ.
   - **Mục mới `froze-waiting`** ("Game đứng hình: các luồng của game chờ nhau mãi"): khi `froze`, `windows` và
     `at-rest`. Đứng sau `deadlock` và `swapchain-frozen`.
-    - Thứ tự cách sửa: "Chạy nhẹ" nếu game có (từ 29/12/2026: nó không qua giả lập CPU hay Wine), giả lập CPU giữ đúng
-      thứ tự bộ nhớ (`emulator-order`), tắt Esync (`esync-off`), giả lập ổn định, "Tắt Present Wait", Wine cũ, tắt mod,
+    - Thứ tự cách sửa: "Mở lại game" rồi "Không cho game dọn bộ nhớ lúc chơi" (game Unity; cả hai từ 29/12/2026), "Chạy
+      nhẹ" nếu game có (từ 29/12/2026: nó không qua giả lập CPU hay Wine), giả lập CPU giữ đúng thứ tự bộ nhớ (`emulator-order`), tắt Esync (`esync-off`), giả lập ổn định, "Tắt Present Wait", Wine cũ, tắt mod,
       gửi nhật ký.
     - Mỗi cách chỉ hiện khi đổi được gì cho game, và không hiện lại khi đã thử từ lần chạy tốt gần nhất.
   - Có đủ 6 ngôn ngữ.
@@ -5666,11 +5953,11 @@ Snapdragon 8 Elite (SM8735), Adreno 825, Android 16, Proton 9 arm64ec, FEX 2601,
   `wine-cuoi.txt` của game), `AgvnDoctorTest`.
 - **Thử máy:**
   1. Mở game, chờ nó đứng hình, bấm vài lần rồi thoát. "Tự sửa lỗi" hiện "Game đứng hình: các luồng của game chờ nhau
-     mãi", nút đầu là "Giả lập CPU giữ đúng thứ tự bộ nhớ (chậm hơn một chút)".
-  2. Bấm nút đó: `moi-truong.txt` của lần sau có `FEX_HALFBARRIERTSOENABLED=0`. Ghi lại game có qua chỗ đứng không.
+     mãi", nút đầu là "Mở lại game", kế đó "Giả lập CPU giữ đúng thứ tự bộ nhớ (chậm hơn một chút)".
+  2. Bấm nút thứ hai: `moi-truong.txt` của lần sau có `FEX_HALFBARRIERTSOENABLED=0`. Ghi lại game có qua chỗ đứng không.
   3. Nếu vẫn đứng: thoát, thử nút kế tiếp ("Tắt Esync: Wine đồng bộ các luồng theo cách cũ"), rồi gửi nhật ký.
   4. Hồi quy: một game Unity D3D11 chạy được vẫn như cũ; game đứng ngay sau khi đổi độ phân giải vẫn được đề nghị
-     "Tắt Present Wait".
+     "Tắt Present Wait" (sau hai cách mới).
 
 ## Game Unity đứng vài phút vì Mono dò một DLL không có: tra tệp nhanh trên bộ nhớ máy (bản 0.1.114)
 
@@ -5846,23 +6133,32 @@ Báo cáo ngày 01/12/2026: Wizard School Exchange Student 0.9.3 (Unity 2021.3, 
 4. Hồ sơ có `"env": {"AGVN_WSES_KIEM": "F:\\AGVN\\...\\_kiem"}`: `moi-truong.txt` ghi tệp đã đọc và biến đó, game đọc
    được biến. Đổi giá trị thành có dấu cách: `moi-truong.txt` ghi "KHÔNG ÁP ĐƯỢC" kèm lý do.
 
-## Game 32-bit hết bộ nhớ: mời dùng 4 GB địa chỉ thay vì 2 GB (đợt 1 học từ MTool, nhánh `agvn/p88-kirikiri-wolf`)
+## Game 32-bit: Wine của app cho sẵn 4 GB địa chỉ (đợt 1 học từ MTool, nhánh `agvn/p88-kirikiri-wolf`; sửa lại 29/12/2026)
 
 Mục A4 của `hoc-tu-app-khac.md`. Chưa thử máy.
 
 - **Vì sao:** Windows chỉ cho chương trình 32-bit 2 GB địa chỉ, trừ khi exe có dấu "large address aware". Game giữ nhiều
   hình trong bộ nhớ (KiriKiri, Wolf RPG, RPG Maker bản đồ lớn) dùng hết 2 GB đó dù máy còn RAM. MTool tự bật dấu đó
   trong exe của game ("anti-crash patch").
-- **Sửa:** `AgvnLargeAddress`. Hộp "Game hết RAM" (`memory`) có thêm nút "Cho game 32-bit này dùng tới 4 GB bộ nhớ", đặt
-  `WINE_LARGE_ADDRESS_AWARE=1` trong biến của game. AGVN không sửa exe của game.
-  - Chỉ mời khi exe là 32-bit và chưa có dấu đó (`AgvnPeFacts.smallAddressSpace`), và game chưa có biến này.
-  - Là lời mời, không tự bật cho mọi game 32-bit: chương trình chưa từng chạy trên 2 GB có thể không chịu được địa
-    chỉ cao.
-  - Tên biến có trong `ntdll.so` của Proton 9 và 10 mà app đang gói. Hiệu quả thật phải thử máy.
+- **Bản đầu làm sai:** nút "Cho game này dùng nhiều bộ nhớ hơn (tới 4 GB)" đứng đầu hộp "Game hết RAM" và đặt
+  `WINE_LARGE_ADDRESS_AWARE=1`. Nhưng Proton coi "không đặt biến" là đã bật: mã máy của `ntdll.so` trong cả ba gói Proton
+  9, 10, 11 của app đều vậy (đọc ngày 29/12/2026). Mọi game 32-bit đã có 4 GB từ đầu, bấm nút không khác gì và mất một
+  lượt thử.
+- **Giờ (`AgvnLargeAddress`):** chỉ mời khi có tác dụng thật, cho exe 32-bit không có dấu đó (`AgvnPeFacts.smallAddressSpace`).
+  AGVN không sửa exe của game.
+  - "Game hết RAM" (`memory`): cách đứng đầu là hạ Đồ họa. Lần mở sau app còn tự dùng mức tiết kiệm RAM cao nhất, có cả
+    bảng nhỏ của FEX (`giam-ram.md`). Nút 4 GB (`large-address`) chỉ hiện khi biến đang bị tắt (`=0`) trong game hay trong
+    container.
+  - "Game bị lỗi và tự tắt" (`crash`) và "Game tự tắt, văng ra" (`report-crash`): có thêm nút ngược lại, "Giới hạn bộ nhớ của
+    game ở 2 GB như trên Windows" (`address-2gb`, đặt `WINE_LARGE_ADDRESS_AWARE=0`). Chương trình chưa từng chạy trên 2 GB có
+    thể tính sai khi gặp địa chỉ cao. Đổi lại game nhiều hình có thể hết bộ nhớ sớm hơn, nên app không tự làm cách này.
 - **Thử máy:**
-  1. Một game 32-bit từng báo hết bộ nhớ (hộp "Game hết RAM"): hộp có nút mới ở trên cùng. Bấm, game mở lại,
-     `moi-truong.txt` có `WINE_LARGE_ADDRESS_AWARE=1`. Chơi tới chỗ từng hết bộ nhớ.
-  2. Một game 64-bit báo hết bộ nhớ: không có nút đó.
+  1. Một game 32-bit báo "Game hết RAM": hộp không có nút 4 GB, nút đầu là hạ Đồ họa (khi mức còn hạ được).
+  2. Đặt `WINE_LARGE_ADDRESS_AWARE=0` trong biến môi trường của game đó: hộp có nút 4 GB ở trên cùng.
+  3. Game 32-bit văng: hộp có nút "Giới hạn bộ nhớ…". Bấm, game mở lại, `moi-truong.txt` có
+     `WINE_LARGE_ADDRESS_AWARE=0`. Game 64-bit không có nút này.
+  4. Một chương trình 32-bit nhỏ in `ullTotalVirtual` của `GlobalMemoryStatusEx`: không đặt biến và đặt `=1` ra cùng một
+     số (gần 4 GB), đặt `=0` ra gần 2 GB.
 
 ## Game RPG Maker dừng với "mCrypto.scryptSync is not a function" (sau bản 0.1.116-thu122)
 
@@ -6420,6 +6716,8 @@ với `TypeError: mCrypto.scryptSync is not a function`.
   - Chỉ khi chắc là treo: lần mở đó có `libagvnfastdir.so`, esync đang bật (`WINEESYNC=1`), wineserver của bản Wine đó có
     dòng "esync: up and running" để ghi (Proton 9 và Proton 10 của app đều có), và Wine chưa mở cửa sổ nào. Lúc game bị
     tạm dừng hoặc người chơi đang ở app khác không tính vào 30 giây.
+  - Theo luật chung ở mục "Khi nào app tự làm": nhiều nhất một lần cho mỗi lần bấm "Chơi", và người chơi tắt được cho
+    từng game. Không được tự mở lại thì app chỉ ghi lại: lần bấm "Chơi" sau mở không có thư viện.
   - Lần mở lại lên hình: cả máy mở game không có thư viện từ đó (`agvn_fastdir_off_phone`, mục 0.1.139 bên dưới). Chưa
     lên hình thì chưa nhớ gì cho máy; lần mở kế vẫn không có thư viện, phòng khi người chơi thoát sớm
     (`agvnSafeStart=silent`).

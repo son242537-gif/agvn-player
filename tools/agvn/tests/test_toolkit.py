@@ -254,6 +254,24 @@ class EngineDetectionTest(unittest.TestCase):
         self.check("RENPY", "renpy3", "Game.exe", "game/script.rpyc")
         self.check("UNKNOWN", "plain", "Game.exe", "game/readme.txt")
 
+    def test_japanese_novel_engines_by_their_archives(self):
+        ald = bytes(32) + struct.pack("<IIQ", 0x014c4e, 16, 1)
+        for engine, name, data in (
+                ("BGI", "data01000.arc", b"PackFile    rest"), ("BGI", "sysprg.arc", b"BURIKO ARC20rest"),
+                ("MAJIRO", "data.arc", b"MajiroArcV3.000\0"), ("CATSYSTEM2", "scene.int", b"KIF\0\1\0\0\0"),
+                ("YURIS", "pac/data.ypf", b"YPF\0rest"), ("ARTEMIS", "root.pfs", b"pf8rest"),
+                ("ALICESOFT", "GameData.afa", b"AFAHrest"), ("ALICESOFT", "GameGA.ald", ald),
+                ("LIVEMAKER", "game.ext", b"vf\x66\0\0\0rest"), ("LIVEMAKER", "Start.exe", b"MZ..vf\x66\0\0\0rest\4\0\0\0lv")):
+            with self.subTest(name=name):
+                root = self.game(engine + name.replace("/", "_"), "Game.exe")
+                touch(root, name, data)
+                self.assertEqual(engine, detect_engine(root))
+                touch(root, name, b"of something else")
+                self.assertEqual("UNKNOWN", detect_engine(root))
+        self.check("REALLIVE", "reallive", "RealLive.exe", "REALLIVEDATA/Gameexe.ini", "REALLIVEDATA/Seen.txt")
+        self.check("UNKNOWN", "seen", "Game.exe", "seen.txt")
+        self.check("ALICESOFT", "alice", "System40.exe", "System40.ini")
+
     def test_renpy_runs_its_64bit_exe(self):
         def pe(machine):
             head = bytearray(0x100)
@@ -290,7 +308,7 @@ class EngineDetectionTest(unittest.TestCase):
     def test_controls_kind(self):
         self.assertEqual(("pc", "vn", "rpg", "2d", "action", "mouse"), CONTROLS)
         for engine, kind in (("RENPY", "vn"), ("KIRIKIRI", "vn"), ("TYRANO", "vn"), ("SIGLUS", "vn"), ("NSCRIPTER", "vn"),
-                             ("RPGMAKER", "rpg"), ("RPGMAKER_MV", "rpg"), ("WOLFRPG", "rpg"), ("GAMEMAKER", "2d"),
+                             ("BGI", "vn"), ("LIVEMAKER", "vn"), ("RPGMAKER", "rpg"), ("RPGMAKER_MV", "rpg"), ("WOLFRPG", "rpg"), ("GAMEMAKER", "2d"),
                              ("SRPG_STUDIO", "rpg"), ("GODOT", "2d"), ("UNREAL", "pc"), ("UNITY", "pc"),
                              ("UNKNOWN", "pc")):
             self.assertEqual(kind, controls_for(engine), engine)
