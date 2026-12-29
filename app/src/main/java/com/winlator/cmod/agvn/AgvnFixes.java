@@ -39,7 +39,7 @@ final class AgvnFixes {
             "bcn-full", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "mods-off", "raw-mouse", "ue-wait",
             AgvnExe64.FIX, AgvnExeMain.FIX, AgvnDllProxy.FIX, AgvnLockFixes.ORDER, AgvnLockFixes.ESYNC, AgvnEmulatorNoExec.FIX,
             AgvnMediaFoundation.FIX, AgvnWine10Fix.ID, AgvnWine11Fix.ID, AgvnGpuAlloc.FIX, AgvnPresentSync.FIX_NO_WAIT,
-            AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX,
+            AgvnMlangFix.FIX, AgvnRenpyWine.LIGHT, AgvnRenpyWine.ANGLE, AgvnLargeAddress.FIX, AgvnLargeAddress.LESS,
             AgvnTurnipChips.EARLY, AgvnTurnipChips.FLUSH, AgvnSmcFix.OFF, AgvnSmcFix.FULL);
     /** Fixes that put a game on Windows on "Chạy nhẹ": not when its profile says Windows, and no settings of Wine's. */
     static final List<String> TO_LIGHT = Arrays.asList(
@@ -160,8 +160,8 @@ final class AgvnFixes {
             case "rgss-frameskip":
                 return AgvnHtmlGame.RUNNER_RGSS.equals(runner) && !AgvnRgssFiles.frameSkip(a, s)
                         ? new Fix(id, a.getString(R.string.agvn_fix_rgss_frameskip), "1") : null;
-            case AgvnLargeAddress.FIX: // a 32-bit game out of memory: 4 GB of addresses instead of 2
-                return AgvnLargeAddress.fix(a, s);
+            case AgvnLargeAddress.FIX: case AgvnLargeAddress.LESS: // a 32-bit game's addresses: 4 GB again, or 2 GB
+                return AgvnLargeAddress.fix(a, s, id);
             case AgvnMediaFoundation.FIX: // a movie that needs Steam's converter: Wine's old media source plays it
                 return AgvnMediaFoundation.fix(a, s);
             case AgvnGpuAlloc.FIX: // the driver refused memory it could export: DXVK makes shared textures plain ones

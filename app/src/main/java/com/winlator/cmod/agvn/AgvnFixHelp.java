@@ -83,6 +83,8 @@ final class AgvnFixHelp {
                 return R.string.agvn_nc_help_parts;
             case AgvnLargeAddress.FIX: case AgvnUnityGc.FIX:
                 return R.string.agvn_nc_help_memory;
+            case AgvnLargeAddress.LESS:
+                return R.string.agvn_nc_help_address_2gb;
             case "ue-wait":
                 return R.string.agvn_nc_help_wait;
             case "rgss-frameskip":

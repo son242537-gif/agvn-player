@@ -69,4 +69,6 @@
     <string name="agvn_nc_help_smc">Aplikasi harus tahu saat game mengubah kodenya sendiri ketika berjalan. Cara biasa kadang membuat game tertutup karena keliru. Tanpa pemantauan cepat, tetapi beberapa game jadi salah. Memeriksa setiap kali benar, tetapi sangat lambat.</string>
     <string name="agvn_nc_help_rtp">Mengunduh gambar dan musik bersama yang dibutuhkan game dari situs pembuat RPG Maker. Anda membaca dan menyetujui lisensinya dulu, baru aplikasi mengunduh. Setelah itu game dibuka lagi. Cukup sekali untuk semua game sejenis.</string>
     <string name="agvn_nc_black_gpu_lost_detail">Game sudah berjalan %1$d detik tetapi belum tampil, karena bagian grafis ponsel berhenti bekerja untuk game ini. Di jenis ponsel ini, versi lama dari bagian DirectX bisa membuat game tampil. Anda bisa membatalkannya di \"Perbaikan Otomatis\" jika tidak membantu.</string>
+    <string name="agvn_nc_fix_address_2gb">Batasi memori game menjadi 2 GB seperti di Windows</string>
+    <string name="agvn_nc_help_address_2gb">Windows hanya memberi game lama 2 GB memori, sedangkan aplikasi memberi hingga 4 GB. Beberapa game lama error bila mendapat sebanyak itu. Sebagai gantinya, game dengan banyak gambar bisa lebih cepat kehabisan memori.</string>
 </resources>

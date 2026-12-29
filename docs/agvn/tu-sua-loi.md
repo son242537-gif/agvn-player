@@ -91,7 +91,7 @@ App nhận ra phần lớn lỗi nhưng chỉ hiện nút. Người chơi không
 
 App được tự làm (`AgvnAutoRules.FIXES`): dùng lại cấu hình đã chạy được, chạy như trước khi cập nhật app, đổi bản DXVK, đổi driver, về DXVK, để Turnip tự
 chọn, cách vẽ khác của Godot, tắt một bước sửa shader, WOWBox64 hay FEXCore cho phần 32-bit, bật thư viện Windows, cách đọc
-phim cũ, tắt bộ nhớ đồ họa chia sẻ, tắt Present Wait, cho Unreal chờ lâu hơn, 4 GB địa chỉ cho game 32-bit. Những cách làm
+phim cũ, tắt bộ nhớ đồ họa chia sẻ, tắt Present Wait, cho Unreal chờ lâu hơn, trả lại 4 GB địa chỉ cho game 32-bit đang bị giữ ở 2 GB. Những cách làm
 game chậm hơn hay tốn thêm RAM (`SLOWER`: giả lập CPU ổn định, giữ thứ tự bộ nhớ, tắt Esync, WineD3D, Đồng bộ khung hình,
 chất lượng của riêng game Unity, nâng Đồ họa, không cho game Unity dọn bộ nhớ) chỉ khi game chưa từng chạy tốt với đúng cài đặt này. **Không bao giờ tự làm:** về cấu hình
 gốc, chuyển Wine, "Chạy nhẹ" hay "Chạy bằng Windows" (save đi theo), tắt mod, đổi file chạy, hạ Đồ họa, tải thêm phần, ghi
@@ -5718,23 +5718,32 @@ Báo cáo ngày 01/12/2026: Wizard School Exchange Student 0.9.3 (Unity 2021.3, 
 4. Hồ sơ có `"env": {"AGVN_WSES_KIEM": "F:\\AGVN\\...\\_kiem"}`: `moi-truong.txt` ghi tệp đã đọc và biến đó, game đọc
    được biến. Đổi giá trị thành có dấu cách: `moi-truong.txt` ghi "KHÔNG ÁP ĐƯỢC" kèm lý do.
 
-## Game 32-bit hết bộ nhớ: mời dùng 4 GB địa chỉ thay vì 2 GB (đợt 1 học từ MTool, nhánh `agvn/p88-kirikiri-wolf`)
+## Game 32-bit: Wine của app cho sẵn 4 GB địa chỉ (đợt 1 học từ MTool, nhánh `agvn/p88-kirikiri-wolf`; sửa lại 29/12/2026)
 
 Mục A4 của `hoc-tu-app-khac.md`. Chưa thử máy.
 
 - **Vì sao:** Windows chỉ cho chương trình 32-bit 2 GB địa chỉ, trừ khi exe có dấu "large address aware". Game giữ nhiều
   hình trong bộ nhớ (KiriKiri, Wolf RPG, RPG Maker bản đồ lớn) dùng hết 2 GB đó dù máy còn RAM. MTool tự bật dấu đó
   trong exe của game ("anti-crash patch").
-- **Sửa:** `AgvnLargeAddress`. Hộp "Game hết RAM" (`memory`) có thêm nút "Cho game 32-bit này dùng tới 4 GB bộ nhớ", đặt
-  `WINE_LARGE_ADDRESS_AWARE=1` trong biến của game. AGVN không sửa exe của game.
-  - Chỉ mời khi exe là 32-bit và chưa có dấu đó (`AgvnPeFacts.smallAddressSpace`), và game chưa có biến này.
-  - Là lời mời, không tự bật cho mọi game 32-bit: chương trình chưa từng chạy trên 2 GB có thể không chịu được địa
-    chỉ cao.
-  - Tên biến có trong `ntdll.so` của Proton 9 và 10 mà app đang gói. Hiệu quả thật phải thử máy.
+- **Bản đầu làm sai:** nút "Cho game này dùng nhiều bộ nhớ hơn (tới 4 GB)" đứng đầu hộp "Game hết RAM" và đặt
+  `WINE_LARGE_ADDRESS_AWARE=1`. Nhưng Proton coi "không đặt biến" là đã bật: mã máy của `ntdll.so` trong cả ba gói Proton
+  9, 10, 11 của app đều vậy (đọc ngày 29/12/2026). Mọi game 32-bit đã có 4 GB từ đầu, bấm nút không khác gì và mất một
+  lượt thử.
+- **Giờ (`AgvnLargeAddress`):** chỉ mời khi có tác dụng thật, cho exe 32-bit không có dấu đó (`AgvnPeFacts.smallAddressSpace`).
+  AGVN không sửa exe của game.
+  - "Game hết RAM" (`memory`): cách đứng đầu là hạ Đồ họa. Lần mở sau app còn tự dùng mức tiết kiệm RAM cao nhất, có cả
+    bảng nhỏ của FEX (`giam-ram.md`). Nút 4 GB (`large-address`) chỉ hiện khi biến đang bị tắt (`=0`) trong game hay trong
+    container.
+  - "Game bị lỗi và tự tắt" (`crash`) và "Game tự tắt, văng ra" (`report-crash`): có thêm nút ngược lại, "Giới hạn bộ nhớ của
+    game ở 2 GB như trên Windows" (`address-2gb`, đặt `WINE_LARGE_ADDRESS_AWARE=0`). Chương trình chưa từng chạy trên 2 GB có
+    thể tính sai khi gặp địa chỉ cao. Đổi lại game nhiều hình có thể hết bộ nhớ sớm hơn, nên app không tự làm cách này.
 - **Thử máy:**
-  1. Một game 32-bit từng báo hết bộ nhớ (hộp "Game hết RAM"): hộp có nút mới ở trên cùng. Bấm, game mở lại,
-     `moi-truong.txt` có `WINE_LARGE_ADDRESS_AWARE=1`. Chơi tới chỗ từng hết bộ nhớ.
-  2. Một game 64-bit báo hết bộ nhớ: không có nút đó.
+  1. Một game 32-bit báo "Game hết RAM": hộp không có nút 4 GB, nút đầu là hạ Đồ họa (khi mức còn hạ được).
+  2. Đặt `WINE_LARGE_ADDRESS_AWARE=0` trong biến môi trường của game đó: hộp có nút 4 GB ở trên cùng.
+  3. Game 32-bit văng: hộp có nút "Giới hạn bộ nhớ…". Bấm, game mở lại, `moi-truong.txt` có
+     `WINE_LARGE_ADDRESS_AWARE=0`. Game 64-bit không có nút này.
+  4. Một chương trình 32-bit nhỏ in `ullTotalVirtual` của `GlobalMemoryStatusEx`: không đặt biến và đặt `=1` ra cùng một
+     số (gần 4 GB), đặt `=0` ra gần 2 GB.
 
 ## Game RPG Maker dừng với "mCrypto.scryptSync is not a function" (sau bản 0.1.116-thu122)
 

@@ -141,8 +141,8 @@ final class AgvnFixApply {
             case "easyrpg-light":
                 s.putExtra(AgvnHtmlGame.EXTRA_RUNNER, fix.to); // the next start is mkxp-z's or EasyRPG's
                 break;
-            case AgvnLargeAddress.FIX: // WINE_LARGE_ADDRESS_AWARE=1 among the game's own variables
-                AgvnLargeAddress.apply(s);
+            case AgvnLargeAddress.FIX: case AgvnLargeAddress.LESS: // among the game's own variables
+                s.putExtra("envVars", AgvnLockFixes.withVar(s.getExtra("envVars"), AgvnLargeAddress.ENV, fix.to));
                 break;
             case AgvnMediaFoundation.FIX: // WINE_OLD_MEDIA_SOURCE=1 among the game's own variables
                 AgvnMediaFoundation.useOldSource(s);

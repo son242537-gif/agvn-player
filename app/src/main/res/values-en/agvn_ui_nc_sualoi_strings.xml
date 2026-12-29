@@ -69,4 +69,6 @@
     <string name="agvn_nc_help_smc">The app has to notice when a game changes its own code while it runs. The usual way sometimes ends a game by mistake. Without watching it is fast, but some games go wrong. Checking each time is right, but very slow.</string>
     <string name="agvn_nc_help_rtp">Downloads the shared pictures and music the game needs from the site of RPG Maker\'s own maker. You read and accept the license first, and only then does the app download. The game opens again afterwards. Once is enough for every game of this kind.</string>
     <string name="agvn_nc_black_gpu_lost_detail">The game has run for %1$d seconds without showing anything, because the phone\'s graphics stopped working for it. On this kind of phone an older version of the DirectX part may get it to show. You can undo this in \"Auto Fix\" if it doesn\'t help.</string>
+    <string name="agvn_nc_fix_address_2gb">Limit the game to 2 GB of memory, as Windows does</string>
+    <string name="agvn_nc_help_address_2gb">Windows lets an old game use only 2 GB of memory, and the app gives it up to 4 GB. A few old games go wrong with that much. In return, a game with many pictures may run out of memory sooner.</string>
 </resources>

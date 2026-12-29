@@ -74,4 +74,7 @@
     <string name="agvn_nc_help_rtp">Tải bộ hình và nhạc dùng chung mà game cần từ trang của hãng làm ra RPG Maker. Bạn đọc và đồng ý giấy phép trước, rồi app mới tải. Tải xong game tự mở lại. Chỉ cần tải một lần cho mọi game cùng loại.</string>
     <!-- black screen: the GPU is lost -->
     <string name="agvn_nc_black_gpu_lost_detail">Game đã chạy %1$d giây mà chưa hiện hình, vì phần vẽ hình của máy đã dừng. Trên loại máy này, phần đồ họa DirectX bản cũ hơn có thể giúp game lên hình. Bạn bỏ được trong \"Tự sửa lỗi\" nếu không đỡ.</string>
+    <!-- a 32-bit game kept at the 2 GB of addresses Windows gives it -->
+    <string name="agvn_nc_fix_address_2gb">Giới hạn bộ nhớ của game ở 2 GB như trên Windows</string>
+    <string name="agvn_nc_help_address_2gb">Windows chỉ cho game cũ dùng 2 GB bộ nhớ, còn app cho tới 4 GB. Vài game cũ bị lỗi khi được nhiều như vậy. Đổi lại, game nhiều hình có thể hết bộ nhớ sớm hơn.</string>
 </resources>

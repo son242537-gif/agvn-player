@@ -69,4 +69,6 @@
     <string name="agvn_nc_help_smc">Kailangang mapansin ng app kapag binabago ng game ang sarili nitong code habang tumatakbo. Minsan nagsasara ang game dahil sa pagkakamali ng karaniwang paraan. Mabilis kapag walang bantay, pero may game na magkakamali. Tama kapag sinusuri palagi, pero napakabagal.</string>
     <string name="agvn_nc_help_rtp">Dina-download ang mga pinagsasaluhang larawan at musika na kailangan ng game mula sa site ng gumawa ng RPG Maker. Babasahin at tatanggapin mo muna ang lisensya bago mag-download ang app. Bubukas muli ang game pagkatapos. Isang beses lang para sa lahat ng ganitong game.</string>
     <string name="agvn_nc_black_gpu_lost_detail">%1$d segundo nang tumatakbo ang game pero wala pang lumalabas, dahil tumigil ang graphics ng phone para sa game na ito. Sa ganitong phone, puwedeng lumabas ang game sa mas lumang bersyon ng DirectX na bahagi. Puwede mo itong alisin sa \"Kusang Ayos\" kung hindi nakatulong.</string>
+    <string name="agvn_nc_fix_address_2gb">Limitahan sa 2 GB ang memory ng game, gaya sa Windows</string>
+    <string name="agvn_nc_help_address_2gb">2 GB na memory lang ang ibinibigay ng Windows sa lumang game, pero hanggang 4 GB ang ibinibigay ng app. May ilang lumang game na nagkakamali kapag ganoon karami. Kapalit nito, puwedeng mas maagang maubusan ng memory ang game na maraming larawan.</string>
 </resources>
