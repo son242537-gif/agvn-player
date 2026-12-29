@@ -1,10 +1,14 @@
 ﻿No.,About,English,The app says now (Simplified Chinese),Better sentence (leave empty when it is right),Name (do not change)
 1,"Deleting a game, its environment or files","Remove %1$d selected game(s) from the library?
-The game files and your saves stay on your phone. Only the settings you changed for these games are lost.","从游戏库移除已选的 %1$d 个游戏？
-游戏文件和存档仍保留在手机里，只会丢失你为这些游戏调整过的设置。",,agvn_ui_library_remove_many_question
+The game files and your saves stay on your phone. Only the settings you changed for these games are lost.
+To delete the game files too: Settings → Storage.","从游戏库移除已选的 %1$d 个游戏？
+游戏文件和存档仍保留在手机里，只会丢失你为这些游戏调整过的设置。
+要连同游戏文件一起删除：设置 → 存储空间。",,agvn_ui_library_remove_many_question
 2,"Deleting a game, its environment or files","Remove this game from the library?
-The game files and your saves stay on your phone. Only the settings you changed for this game are lost.","从游戏库中移除这个游戏？
-游戏文件和存档仍保留在手机里，只会丢失你为这个游戏调整过的设置。",,do_you_want_to_remove_this_shortcut
+The game files and your saves stay on your phone. Only the settings you changed for this game are lost.
+To delete the game files too: Settings → Storage.","从游戏库中移除这个游戏？
+游戏文件和存档仍保留在手机里，只会丢失你为这个游戏调整过的设置。
+要连同游戏文件一起删除：设置 → 存储空间。",,do_you_want_to_remove_this_shortcut
 3,"Deleting a game, its environment or files","The environment “%1$s” has %2$d game(s). If you delete it, they leave the library, and the settings you changed and the saves on its drive C: are lost.",运行环境“%1$s”里有 %2$d 个游戏。删除后，这些游戏会从游戏库消失，你调整过的设置和它 C: 盘里的存档也会丢失。,,agvn_nc_lib_env_games
 4,"Deleting a game, its environment or files","%3$d game(s) keep their saves there, or the app does not know where they are. Back up the saves first.",有 %3$d 个游戏的存档在那里，或者应用不知道它们存在哪里。请先备份存档。,,agvn_nc_lib_env_saves
 5,"Deleting a game, its environment or files","To keep a game with its saves and settings, move it to another environment first: open Configure on the game, then choose Environment.",想保留某个游戏及其存档和设置，请先把它移到其他运行环境：打开该游戏的“配置”，再选择“运行环境”。,,agvn_nc_lib_env_move
@@ -54,101 +58,95 @@ The app keeps the current saves before replacing them, so you can still get them
 35,Restoring or replacing saves,The game's saves will go back to the backup.,游戏存档将恢复为备份中的内容。,,agvn_nc_luu_restore_back
 36,Restoring or replacing saves,Note: the current saves are newer than the backup.,注意：当前存档比备份更新。,,agvn_nc_luu_restore_older
 37,Restoring or replacing saves,"The app is not sure this backup has saves of this game, so the game's saves may stay as they are.",应用不确定这个备份里有没有本游戏的存档，所以游戏里的存档可能不会变。,,agvn_nc_luu_unsure
-38,Restoring or replacing saves,"This game saves in its own folder, which ""Back up now"" does not take. To back up its saves, tap ⋮ on the game and pick ""Export saves"".",这个游戏把存档保存在自己的文件夹里，“立即备份”不包含那个文件夹。要备份它的存档，请点游戏上的 ⋮，再选择“导出存档”。,,agvn_nc_luu_unsure_folder
-39,Restoring or replacing saves,"The saves it replaced were kept. To get them back, tap ""Restore"", then ""Get replaced saves back"".",被替换的存档已保留。要取回，请点“恢复”，再选择“取回被替换的存档”。,,agvn_nc_luu_restore_kept
+38,Restoring or replacing saves,"This game saves in its own folder, and this backup does not have that folder.",这个游戏把存档放在自己的文件夹里，而这个备份里没有那个文件夹。,,agvn_nc_luu_unsure_folder
+39,Restoring or replacing saves,The saves it replaced were kept: they are first in the list of backups.,被替换的存档已保留，在备份列表的最上面。,,agvn_nc_luu_restore_kept
 40,Restoring or replacing saves,"This backup has no saves of this game, so nothing was changed.",这个备份里没有本游戏的存档，所以没有做任何更改。,,agvn_nc_luu_restore_none
 41,Restoring or replacing saves,"The saves in it are exactly the ones you have now, so nothing was changed.",里面的存档与当前存档完全相同，所以没有做任何更改。,,agvn_nc_luu_same
-42,Restoring or replacing saves,Get replaced saves back,取回被替换的存档,,agvn_nc_luu_undo
-43,Restoring or replacing saves,Get the replaced saves back?,取回被替换的存档？,,agvn_nc_luu_undo_title
-44,Restoring or replacing saves,"Replaced saves, last saved: %1$s
+42,Restoring or replacing saves,Get the earlier saves back?,取回之前的存档？,,agvn_nc_luu_undo_title
+43,Restoring or replacing saves,"Earlier saves, last saved: %1$s
 Current saves: %2$s
 
-The game's saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.","被替换的存档，最后保存于：%1$s
+The game's saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.","之前的存档，最后保存于：%1$s
 当前存档：%2$s
 
 游戏存档将回到当时的状态。应用会先保留当前存档再替换，之后仍可以换回来。",,agvn_nc_luu_undo_ask
-45,Restoring or replacing saves,Note: the current saves are newer than the replaced ones.,注意：当前存档比被替换的存档更新。,,agvn_nc_luu_undo_older
-46,Restoring or replacing saves,"The current saves are unchanged. If the phone is full, free up some space and try again.",当前存档没有变化。如果手机空间不足，请清理后重试。,,agvn_nc_luu_unchanged
-47,Restoring or replacing saves,Restore,恢复,,agvn_ui_library_restore
-48,Restoring or replacing saves,Restored %1$d file(s).,已恢复 %1$d 个文件。,,agvn_ui_library_restored
-49,Restoring or replacing saves,Restore failed: %1$s,恢复失败：%1$s,,agvn_ui_library_restore_failed
-50,Restoring or replacing saves,"The game has moved to the other Wine. It had saves there from before: the app replaced them with the newer ones and kept the old ones.
+44,Restoring or replacing saves,Note: the current saves are newer than the earlier ones.,注意：当前存档比之前的存档更新。,,agvn_nc_luu_undo_older
+45,Restoring or replacing saves,"The current saves are unchanged. If the phone is full, free up some space and try again.",当前存档没有变化。如果手机空间不足，请清理后重试。,,agvn_nc_luu_unchanged
+46,Restoring or replacing saves,Restore,恢复,,agvn_ui_library_restore
+47,Restoring or replacing saves,Restored %1$d file(s).,已恢复 %1$d 个文件。,,agvn_ui_library_restored
+48,Restoring or replacing saves,Restore failed: %1$s,恢复失败：%1$s,,agvn_ui_library_restore_failed
+49,Restoring or replacing saves,"The game has moved to the other Wine. It had saves there from before: the app replaced them with the newer ones and kept the old ones.
 
-To get the old saves back: Library → tap the game's cover → ""Saves"" → ""Restore"" → ""Get replaced saves back"".","游戏已换到另一个 Wine。那里有这个游戏以前的存档，应用已用较新的存档替换，并保留了旧存档。
+To get the old saves back: Library → tap the game's cover → ""Saves"", then tap ""Restore"" beside ""Kept before moving to the other Wine"".","游戏已换到另一个 Wine。那里有这个游戏以前的存档，应用已用较新的存档替换，并保留了旧存档。
 
-要取回旧存档：游戏库 → 点游戏封面 → “存档” → “恢复” → “取回被替换的存档”。",,agvn_nc_luu_moved_kept
-51,"Bringing saves in, taking them out, backing them up","Saves will be copied to:
+要取回旧存档：游戏库 → 点游戏封面 → “存档”，然后点“换到另一个 Wine 前保留”旁边的“恢复”。",,agvn_nc_luu_moved_kept
+50,"Bringing saves in, taking them out, backing them up","Saves will be copied to:
 %1$s
 
 Pick a save file or a .zip file on the phone. A .zip exported by AGVN goes back to its original place. Your current saves are backed up first.","存档将复制到：
 %1$s
 
 请选择手机中的存档文件或 .zip 文件。AGVN 导出的 .zip 文件会还原到原来的位置。复制前会先备份现有存档。",,agvn_save_import_where
-52,"Bringing saves in, taking them out, backing them up","The app doesn't know where this game keeps its saves yet. Open the game, save once, then try again.",还不知道这个游戏的存档位置。请打开游戏存一次档，然后重试。,,agvn_save_import_unknown
-53,"Bringing saves in, taking them out, backing them up",Nothing imported: the file you picked isn't a save of this game.,没有导入任何文件：所选文件不是这个游戏的存档。,,agvn_save_import_none
-54,"Bringing saves in, taking them out, backing them up","Imported %1$d save files to:
+51,"Bringing saves in, taking them out, backing them up","The app doesn't know where this game keeps its saves yet. Open the game, save once, then try again.",还不知道这个游戏的存档位置。请打开游戏存一次档，然后重试。,,agvn_save_import_unknown
+52,"Bringing saves in, taking them out, backing them up",Nothing imported: the file you picked isn't a save of this game.,没有导入任何文件：所选文件不是这个游戏的存档。,,agvn_save_import_none
+53,"Bringing saves in, taking them out, backing them up","Imported %1$d save files to:
 %2$s","已导入 %1$d 个存档文件到：
 %2$s",,agvn_save_imported
-55,"Bringing saves in, taking them out, backing them up","Old saves were backed up to:
+54,"Bringing saves in, taking them out, backing them up","Old saves were backed up to:
 %1$s","旧存档已备份到：
 %1$s",,agvn_save_imported_backup
-56,"Bringing saves in, taking them out, backing them up","Exported %1$d save files to:
+55,"Bringing saves in, taking them out, backing them up","Exported %1$d save files to:
 %2$s
 
 Copy this .zip to another phone and use ""Import saves"" to keep playing.","已导出 %1$d 个存档文件到：
 %2$s
 
 把这个 .zip 文件复制到另一台手机，然后用“导入存档”继续玩。",,agvn_save_exported
-57,"Bringing saves in, taking them out, backing them up",No saves to export yet. Play and save the game first.,还没有可导出的存档。请先玩游戏并存档。,,agvn_save_export_empty
-58,"Bringing saves in, taking them out, backing them up","No save files in the game folder yet. Saves made with AGVN before 0.1.24 are still in the app's browser: open the game once so the app copies them into the game's save folder, then export again.",游戏文件夹中还没有存档文件。用 0.1.24 之前的 AGVN 版本玩的存档仍在应用的浏览器中：打开一次游戏，让应用把它们复制到游戏的存档文件夹，然后再导出。,,agvn_save_export_empty_html
-59,"Bringing saves in, taking them out, backing them up","This game also keeps data in another part of the app's browser, which the app cannot export or import yet, so some saves may still be there. Do not clear the app's data, or you may lose them.",这个游戏还把数据存在应用浏览器的另一处，应用暂时无法导出或导入，那里可能还有存档。请不要清除应用数据，否则这些存档可能会丢失。,,agvn_save_html_note
-60,"Bringing saves in, taking them out, backing them up",Could not handle saves: %1$s,无法处理存档：%1$s,,agvn_save_error
-61,"Bringing saves in, taking them out, backing them up","If you have a .zip made by ""Back up now"" or ""Export saves"", you can pick it right away.",如果有“立即备份”或“导出存档”生成的 .zip 文件，可以直接选择。,,agvn_nc_luu_import_zip
-62,"Bringing saves in, taking them out, backing them up","Saves made in Lite Run open only in Lite Run, and ""%1$s"" now runs with Windows. To go on with them: Library → hold the game → ""Run mode"", then pick Lite Run.",在轻量运行中创建的存档只能在轻量运行中打开，而“%1$s”现在用 Windows 运行。想接着玩这些存档：游戏库 → 长按游戏 → “运行方式”，然后选择轻量运行。,,agvn_nc_luu_light_only
-63,"Bringing saves in, taking them out, backing them up",Import saves,导入存档,,agvn_save_import
-64,"Bringing saves in, taking them out, backing them up",Export saves,导出存档,,agvn_save_export
-65,"Bringing saves in, taking them out, backing them up",Auto backup,自动备份,,agvn_ui_library_auto_backup
-66,"Bringing saves in, taking them out, backing them up",On for every game in Settings. Every game is backed up when you quit it.,已在设置中为所有游戏开启。每个游戏退出时都会备份。,,agvn_ui_library_saves_global_on
-67,"Bringing saves in, taking them out, backing them up",Find and back up saves each time you quit a game,每次退出游戏时自动查找并备份存档,,agvn_settings_saves_all_summary
-68,"Bringing saves in, taking them out, backing them up",No backup yet,还没有备份,,agvn_ui_library_no_backup
-69,"Bringing saves in, taking them out, backing them up",The game's own save folder was not found yet. A manual backup will save the whole Wine profile.,还没找到游戏自己的存档文件夹。手动备份将保存整个 Wine 配置文件。,,agvn_ui_library_no_own_folder_whole
-70,"Bringing saves in, taking them out, backing them up",Backup done: %1$d file(s).,备份完成：%1$d 个文件。,,agvn_ui_library_backup_done
-71,"Bringing saves in, taking them out, backing them up","Backup done: %1$d file(s). The app is not sure which folder has the saves, so the whole Wine profile was backed up.",备份完成：%1$d 个文件。应用不确定存档在哪个文件夹，所以备份了整个 Wine 配置文件。,,agvn_ui_library_backup_done_whole
-72,"Bringing saves in, taking them out, backing them up",Backup failed: %1$s,备份失败：%1$s,,agvn_ui_library_backup_failed
-73,"Bringing saves in, taking them out, backing them up",Back up now,立即备份,,agvn_ui_library_backup_now
-74,Saves when a game moves or changes,"Added ""%1$s"". It is a new version of ""%2$s"": it shares saves with the old one.",已添加“%1$s”。这是“%2$s”的新版本：与旧版共用存档。,,agvn_import_new_version
-75,Saves when a game moves or changes,"The saves of ""%1$s"" could not be copied to the new version, maybe because the phone is full. They are all still in the old version.
+56,"Bringing saves in, taking them out, backing them up",No saves of this game yet. Play and save the game first.,还没找到这个游戏的存档。请先玩游戏并存档。,,agvn_save_export_empty
+57,"Bringing saves in, taking them out, backing them up","No save files in the game folder yet. Saves made with AGVN before 0.1.24 are still in the app's browser: open the game once so the app copies them into the game's save folder, then export again.",游戏文件夹中还没有存档文件。用 0.1.24 之前的 AGVN 版本玩的存档仍在应用的浏览器中：打开一次游戏，让应用把它们复制到游戏的存档文件夹，然后再导出。,,agvn_save_export_empty_html
+58,"Bringing saves in, taking them out, backing them up","This game also keeps data in another part of the app's browser, which the app cannot export or import yet, so some saves may still be there. Do not clear the app's data, or you may lose them.",这个游戏还把数据存在应用浏览器的另一处，应用暂时无法导出或导入，那里可能还有存档。请不要清除应用数据，否则这些存档可能会丢失。,,agvn_save_html_note
+59,"Bringing saves in, taking them out, backing them up",Could not handle saves: %1$s,无法处理存档：%1$s,,agvn_save_error
+60,"Bringing saves in, taking them out, backing them up","If you have a .zip made by ""Back up now"" or ""Export saves"", you can pick it right away.",如果有“立即备份”或“导出存档”生成的 .zip 文件，可以直接选择。,,agvn_nc_luu_import_zip
+61,"Bringing saves in, taking them out, backing them up","Saves made in Lite Run open only in Lite Run, and ""%1$s"" now runs with Windows. To go on with them: Library → hold the game → ""Run mode"", then pick Lite Run.",在轻量运行中创建的存档只能在轻量运行中打开，而“%1$s”现在用 Windows 运行。想接着玩这些存档：游戏库 → 长按游戏 → “运行方式”，然后选择轻量运行。,,agvn_nc_luu_light_only
+62,"Bringing saves in, taking them out, backing them up",Import saves,导入存档,,agvn_save_import
+63,"Bringing saves in, taking them out, backing them up",Export saves,导出存档,,agvn_save_export
+64,"Bringing saves in, taking them out, backing them up",Auto backup,自动备份,,agvn_ui_library_auto_backup
+65,"Bringing saves in, taking them out, backing them up","After each time you play, back up the game's saves if they changed",每次玩完后，如果存档有变化就自动备份,,agvn_settings_saves_all_summary
+66,"Bringing saves in, taking them out, backing them up",No backup yet,还没有备份,,agvn_ui_library_no_backup
+67,"Bringing saves in, taking them out, backing them up",Back up now,立即备份,,agvn_ui_library_backup_now
+68,Saves when a game moves or changes,"Added ""%1$s"". It is a new version of ""%2$s"": it shares saves with the old one.",已添加“%1$s”。这是“%2$s”的新版本：与旧版共用存档。,,agvn_import_new_version
+69,Saves when a game moves or changes,"The saves of ""%1$s"" could not be copied to the new version, maybe because the phone is full. They are all still in the old version.
 
 Free up some space, tap ⋮ on the old version and pick ""Export saves"", then use ""Import saves"" on the new one.","无法把“%1$s”的存档复制到新版本，可能是手机空间不足。存档仍完整保留在旧版本中。
 
 请先清理空间，点旧版本上的 ⋮，选择“导出存档”，然后在新版本中使用“导入存档”。",,agvn_nc_luu_version_failed
-76,Saves when a game moves or changes,"The saves could not be copied, so the game was not moved to the other Wine. It runs as before and no save is lost. Free up some space on the phone and try again.",无法复制存档，所以没有把游戏换到另一个 Wine。游戏照旧运行，存档没有丢失。请清理手机空间后重试。,,agvn_nc_luu_not_moved
-77,Saves when a game moves or changes,The game could not be moved. Your phone's storage may be full: free some space and try again. The game and your saves are still where they were.,没能移动这个游戏。手机存储可能已满，请清理一些空间后再试。游戏和存档仍在原处。,,agvn_nc_lib_move_failed
-78,Saves when a game moves or changes,"The game is in “%1$s” now. The app does not know where this game keeps its saves, so they may still be in “%2$s”. If the game starts without your saves, move it back there.",游戏已移到“%1$s”。应用不知道这个游戏的存档在哪里，存档可能还留在“%2$s”。如果打开游戏后看不到存档，请把游戏移回去。,,agvn_nc_lib_move_saves_unknown
-79,Saves when a game moves or changes,"“%2$s” in the environment “%1$s” keeps its saves in the same place as this game. If you move this game there, the two share their saves, and the saves of this game may replace those of “%2$s”. To keep them separate, choose another environment.",运行环境“%1$s”里的“%2$s”和这个游戏的存档在同一个位置。把这个游戏移过去后，两个游戏会共用存档，这个游戏的存档可能会替换“%2$s”的存档。想让它们各用各的存档，请选择其他运行环境。,,agvn_nc_lib_move_shared
-80,Saves when a game moves or changes,"The app's new Wine (Proton 10) can play this kind of movie. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).",应用的新版 Wine（Proton 10）能播放这类视频。选择“用新版 Wine 重新运行”：游戏会在新版 Wine 上重新打开，存档也会带过去（首次需要安装新版 Wine，约 1 分钟）。,,agvn_movie_wine10
-81,Saves when a game moves or changes,"The app's newest Wine (Proton 11) has newer movie code and may play this movie. Choose ""Run again with Proton 11"": the app downloads Proton 11 once (over 100 MB), installs it (about 1.3 GB free needed) and opens the game again on it; saves come along. If it is no better, the game can go back to the Wine it had.",应用最新的 Wine（Proton 11）的视频播放部分更新，可能可以播放这个视频。选择“用 Proton 11 重新运行”：应用会下载一次 Proton 11（100 MB 以上），安装（需要约 1.3 GB 可用空间），然后在上面重新打开游戏；存档会一起转过去。如果没有更好，游戏可以回到之前的 Wine。,,agvn_movie_wine11
-82,Saves when a game moves or changes,"The app's new Wine (Proton 10) may get past this. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).",应用的新版 Wine（Proton 10）也许能过这一段。选择“用新版 Wine 重新运行”：游戏会在新版 Wine 上重新打开，存档也会带过去（首次需要安装新版 Wine，约 1 分钟）。,,agvn_nc_movie_over_wine10
-83,What was not saved is lost,"Wine's old way of reading movies can open this kind. Pick ""Restart, read movies the old way"": the game closes and reopens; unsaved progress will be lost.",Wine 的旧视频解码方式能打开这类视频。选择“重新运行，用旧方式解码视频”：游戏会关闭并重新打开；未保存的进度将丢失。,,agvn_movie_open_old
-84,What was not saved is lost,"Usually the game marks its textures as ""shared"". Restarting with the driver's shared memory off makes the game create normal textures. Unsaved progress will be lost.",通常是游戏把纹理标记为“共享”。关闭驱动的共享内存后重新运行，游戏会创建普通纹理。未保存的进度将丢失。,,agvn_gpu_refused_fix
-85,What was not saved is lost,"Save your game first, then tap ""%1$s"". Anything not saved will be lost.",请先存档，再点“%1$s”。未存档的进度会丢失。,,agvn_nc_quality_save_first
-86,What was not saved is lost,The game starts over from its first screen. Anything you haven't saved is lost.,游戏会从头重新打开，未存档的进度会丢失。,,agvn_nc_reload_detail
-87,What was not saved is lost,The app kept the place where you were at %1$s. Your own saves are unchanged.,应用保留了你在 %1$s 玩到的位置。你自己的存档没有变化。,,agvn_nc_resume_detail
-88,What was not saved is lost,Could not go back to where you were. Please load your own save.,无法回到上次的位置，请读取你自己的存档。,,agvn_nc_resume_failed
-89,What was not saved is lost,You can't save here,这里还不能保存,,agvn_nc_read_no_save
-90,Updating or reinstalling the app,"New version: %1$s (%2$s)
+70,Saves when a game moves or changes,"The saves could not be copied, so the game was not moved to the other Wine. It runs as before and no save is lost. Free up some space on the phone and try again.",无法复制存档，所以没有把游戏换到另一个 Wine。游戏照旧运行，存档没有丢失。请清理手机空间后重试。,,agvn_nc_luu_not_moved
+71,Saves when a game moves or changes,The game could not be moved. Your phone's storage may be full: free some space and try again. The game and your saves are still where they were.,没能移动这个游戏。手机存储可能已满，请清理一些空间后再试。游戏和存档仍在原处。,,agvn_nc_lib_move_failed
+72,Saves when a game moves or changes,"The game is in “%1$s” now. The app does not know where this game keeps its saves, so they may still be in “%2$s”. If the game starts without your saves, move it back there.",游戏已移到“%1$s”。应用不知道这个游戏的存档在哪里，存档可能还留在“%2$s”。如果打开游戏后看不到存档，请把游戏移回去。,,agvn_nc_lib_move_saves_unknown
+73,Saves when a game moves or changes,"“%2$s” in the environment “%1$s” keeps its saves in the same place as this game. If you move this game there, the two share their saves, and the saves of this game may replace those of “%2$s”. To keep them separate, choose another environment.",运行环境“%1$s”里的“%2$s”和这个游戏的存档在同一个位置。把这个游戏移过去后，两个游戏会共用存档，这个游戏的存档可能会替换“%2$s”的存档。想让它们各用各的存档，请选择其他运行环境。,,agvn_nc_lib_move_shared
+74,Saves when a game moves or changes,"The app's new Wine (Proton 10) can play this kind of movie. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).",应用的新版 Wine（Proton 10）能播放这类视频。选择“用新版 Wine 重新运行”：游戏会在新版 Wine 上重新打开，存档也会带过去（首次需要安装新版 Wine，约 1 分钟）。,,agvn_movie_wine10
+75,Saves when a game moves or changes,"The app's newest Wine (Proton 11) has newer movie code and may play this movie. Choose ""Run again with Proton 11"": the app downloads Proton 11 once (over 100 MB), installs it (about 1.3 GB free needed) and opens the game again on it; saves come along. If it is no better, the game can go back to the Wine it had.",应用最新的 Wine（Proton 11）的视频播放部分更新，可能可以播放这个视频。选择“用 Proton 11 重新运行”：应用会下载一次 Proton 11（100 MB 以上），安装（需要约 1.3 GB 可用空间），然后在上面重新打开游戏；存档会一起转过去。如果没有更好，游戏可以回到之前的 Wine。,,agvn_movie_wine11
+76,Saves when a game moves or changes,"The app's new Wine (Proton 10) may get past this. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).",应用的新版 Wine（Proton 10）也许能过这一段。选择“用新版 Wine 重新运行”：游戏会在新版 Wine 上重新打开，存档也会带过去（首次需要安装新版 Wine，约 1 分钟）。,,agvn_nc_movie_over_wine10
+77,What was not saved is lost,"Wine's old way of reading movies can open this kind. Pick ""Restart, read movies the old way"": the game closes and reopens; unsaved progress will be lost.",Wine 的旧视频解码方式能打开这类视频。选择“重新运行，用旧方式解码视频”：游戏会关闭并重新打开；未保存的进度将丢失。,,agvn_movie_open_old
+78,What was not saved is lost,"Usually the game marks its textures as ""shared"". Restarting with the driver's shared memory off makes the game create normal textures. Unsaved progress will be lost.",通常是游戏把纹理标记为“共享”。关闭驱动的共享内存后重新运行，游戏会创建普通纹理。未保存的进度将丢失。,,agvn_gpu_refused_fix
+79,What was not saved is lost,"Save your game first, then tap ""%1$s"". Anything not saved will be lost.",请先存档，再点“%1$s”。未存档的进度会丢失。,,agvn_nc_quality_save_first
+80,What was not saved is lost,The game starts over from its first screen. Anything you haven't saved is lost.,游戏会从头重新打开，未存档的进度会丢失。,,agvn_nc_reload_detail
+81,What was not saved is lost,The app kept the place where you were at %1$s. Your own saves are unchanged.,应用保留了你在 %1$s 玩到的位置。你自己的存档没有变化。,,agvn_nc_resume_detail
+82,What was not saved is lost,Could not go back to where you were. Please load your own save.,无法回到上次的位置，请读取你自己的存档。,,agvn_nc_resume_failed
+83,What was not saved is lost,You can't save here,这里还不能保存,,agvn_nc_read_no_save
+84,Updating or reinstalling the app,"New version: %1$s (%2$s)
 Current version: %3$s
 
 %4$sYour games, saves and settings stay as they are. The file is large, so Wi-Fi is best.","新版本：%1$s（%2$s）
 当前版本：%3$s
 
 %4$s游戏、存档和设置都会保留。文件较大，建议使用 Wi-Fi。",,agvn_update_available
-91,Updating or reinstalling the app,"Install it now? Your games, saves and settings stay as they are.",现在安装吗？游戏、存档和设置都会保留。,,agvn_nc_update_ready_ask
-92,Updating or reinstalling the app,"You can leave the app or turn the screen off, the download goes on. Do not swipe AGVN Player away.",你可以离开应用或关闭屏幕，下载会继续。请不要从最近任务中划掉 AGVN Player。,,agvn_nc_update_note
-93,Updating or reinstalling the app,"The app's install package is damaged or incomplete. Download AGVN Player again and install it over this app, without uninstalling it. If it still fails, tap ""Send logs"".",应用的安装包已损坏或不完整。请重新下载 AGVN Player 并覆盖安装，不要卸载。如果仍然失败，请点“发送日志”。,,agvn_nc_setup_damaged
-94,Updating or reinstalling the app,Do you want to reinstall imagefs? This restores the system files; your environments won't change.,要重装 imagefs 吗？此操作会恢复系统文件，你的运行环境不会改变。,,do_you_want_to_reinstall_imagefs
-95,Updating or reinstalling the app,The phone has %1$s free; about %2$s is needed to download and install the new version. Free up some space and try again.,手机剩余 %1$s，下载并安装新版本需要约 %2$s。请删除一些数据后重试。,,agvn_update_no_space
-96,"Room on the phone, broken files","These game files are missing data, usually because copying or unzipping didn't finish. The game won't open:
+85,Updating or reinstalling the app,"Install it now? Your games, saves and settings stay as they are.",现在安装吗？游戏、存档和设置都会保留。,,agvn_nc_update_ready_ask
+86,Updating or reinstalling the app,"You can leave the app or turn the screen off, the download goes on. Do not swipe AGVN Player away.",你可以离开应用或关闭屏幕，下载会继续。请不要从最近任务中划掉 AGVN Player。,,agvn_nc_update_note
+87,Updating or reinstalling the app,"The app's install package is damaged or incomplete. Download AGVN Player again and install it over this app, without uninstalling it. If it still fails, tap ""Send logs"".",应用的安装包已损坏或不完整。请重新下载 AGVN Player 并覆盖安装，不要卸载。如果仍然失败，请点“发送日志”。,,agvn_nc_setup_damaged
+88,Updating or reinstalling the app,Do you want to reinstall imagefs? This restores the system files; your environments won't change.,要重装 imagefs 吗？此操作会恢复系统文件，你的运行环境不会改变。,,do_you_want_to_reinstall_imagefs
+89,Updating or reinstalling the app,The phone has %1$s free; about %2$s is needed to download and install the new version. Free up some space and try again.,手机剩余 %1$s，下载并安装新版本需要约 %2$s。请删除一些数据后重试。,,agvn_update_no_space
+90,"Room on the phone, broken files","These game files are missing data, usually because copying or unzipping didn't finish. The game won't open:
 
 %1$s
 
@@ -157,7 +155,7 @@ Delete the game folder, then copy or unzip it again. When unzipping, leave enoug
 %1$s
 
 请删除游戏文件夹，然后重新复制或解压。解压时请留出足够空间，保持屏幕常亮，等到 100%% 完成。",,agvn_broken_files_message
-97,"Room on the phone, broken files","The game's file %1$s is missing, empty or damaged, so the game may not run. The fault is in the downloaded game files (an incomplete download, or unpacking that was cut short), not in the app or the phone. To fix it: delete the game folder and the old archive, download again, unpack, then add the game again.",游戏的文件 %1$s 缺失、为空或已损坏，游戏可能无法运行。问题出在下载的游戏文件上（下载不完整，或解压中途中断），不是应用或手机的问题。解决方法：删除游戏文件夹和旧的压缩包，重新下载、解压，然后重新添加游戏。,,agvn_html_broken_message
-98,"Room on the phone, broken files","Not enough free space: about %1$s more is needed. Delete some apps, photos or videos, then try again.",可用空间不足：还差约 %1$s。请删除一些应用、照片或视频，然后重试。,,agvn_unpack_err_no_space
-99,"Room on the phone, broken files","Delete the old archive and download it again with Cốc Cốc or ADM. While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off.",删除旧的压缩包，然后用 Cốc Cốc 或 ADM 重新下载。下载时不要在标签页或其他应用之间来回切换，并保持屏幕常亮，以免下载中断。,,agvn_redownload
-100,"Room on the phone, broken files","The phone's storage is full, so the game couldn't write its files. Delete some files, then open the game again.",手机存储空间已满，游戏无法写入文件。请删除一些文件，然后重新打开游戏。,,agvn_nc_light_fail_storage
+91,"Room on the phone, broken files","The game's file %1$s is missing, empty or damaged, so the game may not run. The fault is in the downloaded game files (an incomplete download, or unpacking that was cut short), not in the app or the phone. To fix it: delete the game folder and the old archive, download again, unpack, then add the game again.",游戏的文件 %1$s 缺失、为空或已损坏，游戏可能无法运行。问题出在下载的游戏文件上（下载不完整，或解压中途中断），不是应用或手机的问题。解决方法：删除游戏文件夹和旧的压缩包，重新下载、解压，然后重新添加游戏。,,agvn_html_broken_message
+92,"Room on the phone, broken files","Not enough free space: about %1$s more is needed. Delete some apps, photos or videos, then try again.",可用空间不足：还差约 %1$s。请删除一些应用、照片或视频，然后重试。,,agvn_unpack_err_no_space
+93,"Room on the phone, broken files","Delete the old archive and download it again with Cốc Cốc or ADM. While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off.",删除旧的压缩包，然后用 Cốc Cốc 或 ADM 重新下载。下载时不要在标签页或其他应用之间来回切换，并保持屏幕常亮，以免下载中断。,,agvn_redownload
+94,"Room on the phone, broken files","The phone's storage is full, so the game couldn't write its files. Delete some files, then open the game again.",手机存储空间已满，游戏无法写入文件。请删除一些文件，然后重新打开游戏。,,agvn_nc_light_fail_storage

@@ -40,6 +40,7 @@ The release branch, what waits on the maintainer and what comes next: [`ban-giao
 | 0.1.121–0.1.135 | 9–13 Dec | Unreal movies; "Trái đi, phải xoay" in 3D games; a game that twice did not come up is started another way |
 | 0.1.143–0.1.147 | 15–19 Dec | Video recording; the fast file lookup made again (OPPO, OnePlus); map lines on Mali; screen sharing |
 | 0.1.148 | Test build, 22 Dec | The phone's own graphics driver where Turnip does not know the GPU yet |
+| 0.1.149 | Being prepared | Safer saves, a library with play time and search, tools while playing, more of web and Ren'Py games in "Chạy nhẹ", repairs that know more faults, small updates |
 
 | Open work | PR / branch | Status |
 |-----------|-------------|--------|

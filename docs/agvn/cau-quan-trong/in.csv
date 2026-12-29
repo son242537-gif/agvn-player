@@ -1,14 +1,18 @@
 ﻿No.,About,English,The app says now (Indonesian),Better sentence (leave empty when it is right),Name (do not change)
 1,"Deleting a game, its environment or files","Remove %1$d selected game(s) from the library?
-The game files and your saves stay on your phone. Only the settings you changed for these games are lost.","Hapus %1$d game yang dipilih dari pustaka?
-File game dan save tetap ada di ponsel. Yang hilang hanya pengaturan yang Anda ubah untuk game-game ini.",,agvn_ui_library_remove_many_question
+The game files and your saves stay on your phone. Only the settings you changed for these games are lost.
+To delete the game files too: Settings → Storage.","Hapus %1$d game yang dipilih dari pustaka?
+File game dan save tetap ada di ponsel. Yang hilang hanya pengaturan yang Anda ubah untuk game-game ini.
+Untuk menghapus file game juga: Pengaturan → Penyimpanan.",,agvn_ui_library_remove_many_question
 2,"Deleting a game, its environment or files","Remove this game from the library?
-The game files and your saves stay on your phone. Only the settings you changed for this game are lost.","Hapus game ini dari pustaka?
-File game dan save tetap ada di ponsel. Yang hilang hanya pengaturan yang Anda ubah untuk game ini.",,do_you_want_to_remove_this_shortcut
+The game files and your saves stay on your phone. Only the settings you changed for this game are lost.
+To delete the game files too: Settings → Storage.","Hapus game ini dari pustaka?
+File game dan save tetap ada di ponsel. Yang hilang hanya pengaturan yang Anda ubah untuk game ini.
+Untuk menghapus file game juga: Pengaturan → Penyimpanan.",,do_you_want_to_remove_this_shortcut
 3,"Deleting a game, its environment or files","The environment “%1$s” has %2$d game(s). If you delete it, they leave the library, and the settings you changed and the saves on its drive C: are lost.","Lingkungan “%1$s” berisi %2$d game. Jika dihapus, game-game ini hilang dari pustaka, beserta pengaturan yang Anda ubah dan save di drive C:-nya.",,agvn_nc_lib_env_games
 4,"Deleting a game, its environment or files","%3$d game(s) keep their saves there, or the app does not know where they are. Back up the saves first.","%3$d game menyimpan save di sana, atau aplikasi tidak tahu tempatnya. Cadangkan save dulu.",,agvn_nc_lib_env_saves
 5,"Deleting a game, its environment or files","To keep a game with its saves and settings, move it to another environment first: open Configure on the game, then choose Environment.","Untuk mempertahankan game beserta save dan pengaturannya, pindahkan dulu ke lingkungan lain: buka Konfigurasi pada game, lalu pilih Lingkungan.",,agvn_nc_lib_env_move
-6,"Deleting a game, its environment or files","The saves of %5$d game(s) are backed up. When you add a game again, give it the same name, then open Saves to restore them.","Save dari %5$d game sudah dicadangkan. Saat menambahkan game lagi, beri nama yang sama, lalu buka Save untuk memulihkannya.",,agvn_nc_lib_env_kept
+6,"Deleting a game, its environment or files","The saves of %5$d game(s) are backed up. When you add a game again, give it the same name, then open Saves to restore them.","Save dari %5$d game sudah dicadangkan. Saat menambahkan game lagi, beri nama yang sama, lalu buka ""Save"" untuk memulihkannya.",,agvn_nc_lib_env_kept
 7,"Deleting a game, its environment or files",The saves of these games could not be backed up: %6$s. Your phone's storage may be full: free some space and try again.,Save game ini gagal dicadangkan: %6$s. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi.,,agvn_nc_lib_env_not_kept
 8,"Deleting a game, its environment or files","“%1$s” is the only environment that still has games, so the app does not delete it. Move the games to another environment, or remove them from the library first.","“%1$s” adalah satu-satunya lingkungan yang masih berisi game, jadi aplikasi tidak menghapusnya. Pindahkan game ke lingkungan lain, atau hapus dulu dari pustaka.",,agvn_nc_lib_env_last
 9,"Deleting a game, its environment or files","The environment could not be deleted completely. Exit the running game, then try again.","Lingkungan ini tidak terhapus sepenuhnya. Keluar dari game yang sedang berjalan, lalu coba lagi.",,agvn_nc_lib_env_failed
@@ -54,101 +58,95 @@ Aplikasi menyimpan dulu save yang sekarang sebelum menggantinya, jadi masih bisa
 35,Restoring or replacing saves,The game's saves will go back to the backup.,Save game akan kembali seperti di cadangan.,,agvn_nc_luu_restore_back
 36,Restoring or replacing saves,Note: the current saves are newer than the backup.,Perhatian: save yang sekarang lebih baru daripada cadangan.,,agvn_nc_luu_restore_older
 37,Restoring or replacing saves,"The app is not sure this backup has saves of this game, so the game's saves may stay as they are.","Aplikasi tidak yakin cadangan ini berisi save game ini, jadi save di game mungkin tetap seperti sekarang.",,agvn_nc_luu_unsure
-38,Restoring or replacing saves,"This game saves in its own folder, which ""Back up now"" does not take. To back up its saves, tap ⋮ on the game and pick ""Export saves"".","Game ini menyimpan save di foldernya sendiri, dan ""Cadangkan sekarang"" tidak mengambil folder itu. Untuk mencadangkan save game ini, ketuk ⋮ pada game lalu pilih ""Ekspor save"".",,agvn_nc_luu_unsure_folder
-39,Restoring or replacing saves,"The saves it replaced were kept. To get them back, tap ""Restore"", then ""Get replaced saves back"".","Save yang diganti sudah disimpan. Untuk mengambilnya lagi, ketuk ""Pulihkan"" lalu pilih ""Ambil save yang diganti"".",,agvn_nc_luu_restore_kept
+38,Restoring or replacing saves,"This game saves in its own folder, and this backup does not have that folder.","Game ini menyimpan save di foldernya sendiri, dan cadangan ini tidak punya folder itu.",,agvn_nc_luu_unsure_folder
+39,Restoring or replacing saves,The saves it replaced were kept: they are first in the list of backups.,"Save yang diganti sudah disimpan, ada di urutan pertama daftar cadangan.",,agvn_nc_luu_restore_kept
 40,Restoring or replacing saves,"This backup has no saves of this game, so nothing was changed.","Cadangan ini tidak berisi save game ini, jadi tidak ada yang diubah.",,agvn_nc_luu_restore_none
 41,Restoring or replacing saves,"The saves in it are exactly the ones you have now, so nothing was changed.","Save di dalamnya sama persis dengan yang ada sekarang, jadi tidak ada yang diubah.",,agvn_nc_luu_same
-42,Restoring or replacing saves,Get replaced saves back,Ambil save yang diganti,,agvn_nc_luu_undo
-43,Restoring or replacing saves,Get the replaced saves back?,Ambil save yang diganti?,,agvn_nc_luu_undo_title
-44,Restoring or replacing saves,"Replaced saves, last saved: %1$s
+42,Restoring or replacing saves,Get the earlier saves back?,Ambil save sebelumnya?,,agvn_nc_luu_undo_title
+43,Restoring or replacing saves,"Earlier saves, last saved: %1$s
 Current saves: %2$s
 
-The game's saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.","Save yang diganti, terakhir disimpan: %1$s
+The game's saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.","Save sebelumnya, terakhir disimpan: %1$s
 Save sekarang: %2$s
 
 Save game akan kembali seperti saat itu. Aplikasi menyimpan dulu save yang sekarang sebelum menggantinya, jadi masih bisa ditukar lagi.",,agvn_nc_luu_undo_ask
-45,Restoring or replacing saves,Note: the current saves are newer than the replaced ones.,Perhatian: save yang sekarang lebih baru daripada save yang diganti.,,agvn_nc_luu_undo_older
-46,Restoring or replacing saves,"The current saves are unchanged. If the phone is full, free up some space and try again.","Save yang ada tidak berubah. Jika penyimpanan ponsel penuh, kosongkan ruang lalu coba lagi.",,agvn_nc_luu_unchanged
-47,Restoring or replacing saves,Restore,Pulihkan,,agvn_ui_library_restore
-48,Restoring or replacing saves,Restored %1$d file(s).,%1$d file dipulihkan.,,agvn_ui_library_restored
-49,Restoring or replacing saves,Restore failed: %1$s,Pemulihan gagal: %1$s,,agvn_ui_library_restore_failed
-50,Restoring or replacing saves,"The game has moved to the other Wine. It had saves there from before: the app replaced them with the newer ones and kept the old ones.
+44,Restoring or replacing saves,Note: the current saves are newer than the earlier ones.,Perhatian: save yang sekarang lebih baru daripada save sebelumnya.,,agvn_nc_luu_undo_older
+45,Restoring or replacing saves,"The current saves are unchanged. If the phone is full, free up some space and try again.","Save yang ada tidak berubah. Jika penyimpanan ponsel penuh, kosongkan ruang lalu coba lagi.",,agvn_nc_luu_unchanged
+46,Restoring or replacing saves,Restore,Pulihkan,,agvn_ui_library_restore
+47,Restoring or replacing saves,Restored %1$d file(s).,%1$d file dipulihkan.,,agvn_ui_library_restored
+48,Restoring or replacing saves,Restore failed: %1$s,Pemulihan gagal: %1$s,,agvn_ui_library_restore_failed
+49,Restoring or replacing saves,"The game has moved to the other Wine. It had saves there from before: the app replaced them with the newer ones and kept the old ones.
 
-To get the old saves back: Library → tap the game's cover → ""Saves"" → ""Restore"" → ""Get replaced saves back"".","Game sudah pindah ke Wine lain. Di sana ada save dari sebelumnya: aplikasi menggantinya dengan save yang lebih baru dan menyimpan save lamanya.
+To get the old saves back: Library → tap the game's cover → ""Saves"", then tap ""Restore"" beside ""Kept before moving to the other Wine"".","Game sudah pindah ke Wine lain. Di sana ada save dari sebelumnya: aplikasi menggantinya dengan save yang lebih baru dan menyimpan save lamanya.
 
-Untuk mengambil save lama: Pustaka → ketuk sampul game → ""Save"" → ""Pulihkan"" → ""Ambil save yang diganti"".",,agvn_nc_luu_moved_kept
-51,"Bringing saves in, taking them out, backing them up","Saves will be copied to:
+Untuk mengambil save lama: Pustaka → ketuk sampul game → ""Save"", lalu ketuk ""Pulihkan"" di samping ""Disimpan sebelum pindah ke Wine lain"".",,agvn_nc_luu_moved_kept
+50,"Bringing saves in, taking them out, backing them up","Saves will be copied to:
 %1$s
 
 Pick a save file or a .zip file on the phone. A .zip exported by AGVN goes back to its original place. Your current saves are backed up first.","Save akan disalin ke:
 %1$s
 
 Pilih file save atau file .zip di ponsel. File .zip yang diekspor AGVN akan dikembalikan ke tempat semula. Save yang ada dicadangkan dulu sebelum disalin.",,agvn_save_import_where
-52,"Bringing saves in, taking them out, backing them up","The app doesn't know where this game keeps its saves yet. Open the game, save once, then try again.","Belum diketahui di mana game ini menyimpan save. Buka game, simpan sekali, lalu coba lagi.",,agvn_save_import_unknown
-53,"Bringing saves in, taking them out, backing them up",Nothing imported: the file you picked isn't a save of this game.,Tidak ada file yang diimpor: file yang dipilih bukan save game ini.,,agvn_save_import_none
-54,"Bringing saves in, taking them out, backing them up","Imported %1$d save files to:
+51,"Bringing saves in, taking them out, backing them up","The app doesn't know where this game keeps its saves yet. Open the game, save once, then try again.","Belum diketahui di mana game ini menyimpan save. Buka game, simpan sekali, lalu coba lagi.",,agvn_save_import_unknown
+52,"Bringing saves in, taking them out, backing them up",Nothing imported: the file you picked isn't a save of this game.,Tidak ada file yang diimpor: file yang dipilih bukan save game ini.,,agvn_save_import_none
+53,"Bringing saves in, taking them out, backing them up","Imported %1$d save files to:
 %2$s","%1$d file save diimpor ke:
 %2$s",,agvn_save_imported
-55,"Bringing saves in, taking them out, backing them up","Old saves were backed up to:
+54,"Bringing saves in, taking them out, backing them up","Old saves were backed up to:
 %1$s","Save lama dicadangkan di:
 %1$s",,agvn_save_imported_backup
-56,"Bringing saves in, taking them out, backing them up","Exported %1$d save files to:
+55,"Bringing saves in, taking them out, backing them up","Exported %1$d save files to:
 %2$s
 
 Copy this .zip to another phone and use ""Import saves"" to keep playing.","%1$d file save diekspor ke:
 %2$s
 
 Salin file .zip ini ke perangkat lain lalu pakai ""Impor save"" untuk lanjut main.",,agvn_save_exported
-57,"Bringing saves in, taking them out, backing them up",No saves to export yet. Play and save the game first.,Belum ada save untuk diekspor. Main dan simpan game dulu.,,agvn_save_export_empty
-58,"Bringing saves in, taking them out, backing them up","No save files in the game folder yet. Saves made with AGVN before 0.1.24 are still in the app's browser: open the game once so the app copies them into the game's save folder, then export again.","Belum ada file save di folder game. Save dari versi AGVN sebelum 0.1.24 masih ada di browser aplikasi: buka game sekali agar aplikasi menyalinnya ke folder save game, lalu ekspor lagi.",,agvn_save_export_empty_html
-59,"Bringing saves in, taking them out, backing them up","This game also keeps data in another part of the app's browser, which the app cannot export or import yet, so some saves may still be there. Do not clear the app's data, or you may lose them.","Game ini juga menyimpan data di bagian lain browser aplikasi yang belum bisa diekspor atau diimpor, jadi mungkin masih ada save di sana. Jangan hapus data aplikasi, nanti save itu bisa hilang.",,agvn_save_html_note
-60,"Bringing saves in, taking them out, backing them up",Could not handle saves: %1$s,Gagal memproses save: %1$s,,agvn_save_error
-61,"Bringing saves in, taking them out, backing them up","If you have a .zip made by ""Back up now"" or ""Export saves"", you can pick it right away.","Jika ada file .zip dari ""Cadangkan sekarang"" atau ""Ekspor save"", file itu bisa langsung dipilih.",,agvn_nc_luu_import_zip
-62,"Bringing saves in, taking them out, backing them up","Saves made in Lite Run open only in Lite Run, and ""%1$s"" now runs with Windows. To go on with them: Library → hold the game → ""Run mode"", then pick Lite Run.","Save yang dibuat di Mode Ringan hanya bisa dibuka di Mode Ringan, sedangkan ""%1$s"" sekarang dijalankan dengan Windows. Untuk melanjutkannya: Pustaka → tahan game → ""Cara menjalankan"", lalu pilih Mode Ringan.",,agvn_nc_luu_light_only
-63,"Bringing saves in, taking them out, backing them up",Import saves,Impor save,,agvn_save_import
-64,"Bringing saves in, taking them out, backing them up",Export saves,Ekspor save,,agvn_save_export
-65,"Bringing saves in, taking them out, backing them up",Auto backup,Cadangan otomatis,,agvn_ui_library_auto_backup
-66,"Bringing saves in, taking them out, backing them up",On for every game in Settings. Every game is backed up when you quit it.,Aktif untuk semua game di Pengaturan. Setiap game dicadangkan saat Anda keluar.,,agvn_ui_library_saves_global_on
-67,"Bringing saves in, taking them out, backing them up",Find and back up saves each time you quit a game,Cari dan cadangkan save setiap kali Anda keluar dari game,,agvn_settings_saves_all_summary
-68,"Bringing saves in, taking them out, backing them up",No backup yet,Belum ada cadangan,,agvn_ui_library_no_backup
-69,"Bringing saves in, taking them out, backing them up",The game's own save folder was not found yet. A manual backup will save the whole Wine profile.,Folder save milik game ini belum ditemukan. Cadangan manual akan menyimpan seluruh profil Wine.,,agvn_ui_library_no_own_folder_whole
-70,"Bringing saves in, taking them out, backing them up",Backup done: %1$d file(s).,Cadangan selesai: %1$d file.,,agvn_ui_library_backup_done
-71,"Bringing saves in, taking them out, backing them up","Backup done: %1$d file(s). The app is not sure which folder has the saves, so the whole Wine profile was backed up.","Cadangan selesai: %1$d file. Aplikasi tidak yakin folder mana yang berisi save, jadi seluruh profil Wine dicadangkan.",,agvn_ui_library_backup_done_whole
-72,"Bringing saves in, taking them out, backing them up",Backup failed: %1$s,Pencadangan gagal: %1$s,,agvn_ui_library_backup_failed
-73,"Bringing saves in, taking them out, backing them up",Back up now,Cadangkan sekarang,,agvn_ui_library_backup_now
-74,Saves when a game moves or changes,"Added ""%1$s"". It is a new version of ""%2$s"": it shares saves with the old one.","""%1$s"" ditambahkan. Ini versi baru dari ""%2$s"": game memakai save yang sama dengan versi lama.",,agvn_import_new_version
-75,Saves when a game moves or changes,"The saves of ""%1$s"" could not be copied to the new version, maybe because the phone is full. They are all still in the old version.
+56,"Bringing saves in, taking them out, backing them up",No saves of this game yet. Play and save the game first.,Belum ada save game ini. Main dan simpan game dulu.,,agvn_save_export_empty
+57,"Bringing saves in, taking them out, backing them up","No save files in the game folder yet. Saves made with AGVN before 0.1.24 are still in the app's browser: open the game once so the app copies them into the game's save folder, then export again.","Belum ada file save di folder game. Save dari versi AGVN sebelum 0.1.24 masih ada di browser aplikasi: buka game sekali agar aplikasi menyalinnya ke folder save game, lalu ekspor lagi.",,agvn_save_export_empty_html
+58,"Bringing saves in, taking them out, backing them up","This game also keeps data in another part of the app's browser, which the app cannot export or import yet, so some saves may still be there. Do not clear the app's data, or you may lose them.","Game ini juga menyimpan data di bagian lain browser aplikasi yang belum bisa diekspor atau diimpor, jadi mungkin masih ada save di sana. Jangan hapus data aplikasi, nanti save itu bisa hilang.",,agvn_save_html_note
+59,"Bringing saves in, taking them out, backing them up",Could not handle saves: %1$s,Gagal memproses save: %1$s,,agvn_save_error
+60,"Bringing saves in, taking them out, backing them up","If you have a .zip made by ""Back up now"" or ""Export saves"", you can pick it right away.","Jika ada file .zip dari ""Cadangkan sekarang"" atau ""Ekspor save"", file itu bisa langsung dipilih.",,agvn_nc_luu_import_zip
+61,"Bringing saves in, taking them out, backing them up","Saves made in Lite Run open only in Lite Run, and ""%1$s"" now runs with Windows. To go on with them: Library → hold the game → ""Run mode"", then pick Lite Run.","Save yang dibuat di Mode Ringan hanya bisa dibuka di Mode Ringan, sedangkan ""%1$s"" sekarang dijalankan dengan Windows. Untuk melanjutkannya: Pustaka → tahan game → ""Cara menjalankan"", lalu pilih Mode Ringan.",,agvn_nc_luu_light_only
+62,"Bringing saves in, taking them out, backing them up",Import saves,Impor save,,agvn_save_import
+63,"Bringing saves in, taking them out, backing them up",Export saves,Ekspor save,,agvn_save_export
+64,"Bringing saves in, taking them out, backing them up",Auto backup,Cadangan otomatis,,agvn_ui_library_auto_backup
+65,"Bringing saves in, taking them out, backing them up","After each time you play, back up the game's saves if they changed","Setiap selesai bermain, cadangkan save game jika berubah",,agvn_settings_saves_all_summary
+66,"Bringing saves in, taking them out, backing them up",No backup yet,Belum ada cadangan,,agvn_ui_library_no_backup
+67,"Bringing saves in, taking them out, backing them up",Back up now,Cadangkan sekarang,,agvn_ui_library_backup_now
+68,Saves when a game moves or changes,"Added ""%1$s"". It is a new version of ""%2$s"": it shares saves with the old one.","""%1$s"" ditambahkan. Ini versi baru dari ""%2$s"": game memakai save yang sama dengan versi lama.",,agvn_import_new_version
+69,Saves when a game moves or changes,"The saves of ""%1$s"" could not be copied to the new version, maybe because the phone is full. They are all still in the old version.
 
 Free up some space, tap ⋮ on the old version and pick ""Export saves"", then use ""Import saves"" on the new one.","Save dari ""%1$s"" tidak bisa disalin ke versi baru, mungkin karena penyimpanan ponsel penuh. Semua save masih utuh di versi lama.
 
 Kosongkan ruang, ketuk ⋮ pada versi lama lalu pilih ""Ekspor save"", kemudian pakai ""Impor save"" di versi baru.",,agvn_nc_luu_version_failed
-76,Saves when a game moves or changes,"The saves could not be copied, so the game was not moved to the other Wine. It runs as before and no save is lost. Free up some space on the phone and try again.","Save tidak bisa disalin, jadi game belum dipindahkan ke Wine lain. Game berjalan seperti biasa dan save tidak hilang. Kosongkan ruang di ponsel lalu coba lagi.",,agvn_nc_luu_not_moved
-77,Saves when a game moves or changes,The game could not be moved. Your phone's storage may be full: free some space and try again. The game and your saves are still where they were.,Game gagal dipindahkan. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi. Game dan save tetap di tempat semula.,,agvn_nc_lib_move_failed
-78,Saves when a game moves or changes,"The game is in “%1$s” now. The app does not know where this game keeps its saves, so they may still be in “%2$s”. If the game starts without your saves, move it back there.","Game sudah dipindahkan ke “%1$s”. Aplikasi tidak tahu tempat game ini menyimpan save, jadi save mungkin masih ada di “%2$s”. Jika save tidak muncul saat game dibuka, pindahkan game kembali ke sana.",,agvn_nc_lib_move_saves_unknown
-79,Saves when a game moves or changes,"“%2$s” in the environment “%1$s” keeps its saves in the same place as this game. If you move this game there, the two share their saves, and the saves of this game may replace those of “%2$s”. To keep them separate, choose another environment.","“%2$s” di lingkungan “%1$s” menyimpan save di tempat yang sama dengan game ini. Jika game ini dipindahkan ke sana, keduanya memakai save yang sama, dan save game ini bisa menggantikan save “%2$s”. Agar save tetap terpisah, pilih lingkungan lain.",,agvn_nc_lib_move_shared
-80,Saves when a game moves or changes,"The app's new Wine (Proton 10) can play this kind of movie. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).","Wine baru di aplikasi (Proton 10) bisa memutar jenis video ini. Pilih ""Jalankan ulang dengan Wine baru"": game dibuka lagi di Wine baru, save ikut pindah (pertama kali aplikasi memasang Wine baru, sekitar 1 menit).",,agvn_movie_wine10
-81,Saves when a game moves or changes,"The app's newest Wine (Proton 11) has newer movie code and may play this movie. Choose ""Run again with Proton 11"": the app downloads Proton 11 once (over 100 MB), installs it (about 1.3 GB free needed) and opens the game again on it; saves come along. If it is no better, the game can go back to the Wine it had.","Wine terbaru aplikasi (Proton 11) punya pemutar film yang lebih baru dan mungkin bisa memutar film ini. Pilih ""Jalankan lagi dengan Proton 11"": aplikasi mengunduh Proton 11 sekali (lebih dari 100 MB), memasangnya (perlu sekitar 1,3 GB kosong), lalu membuka game lagi di sana; save ikut pindah. Kalau tidak lebih baik, game bisa kembali ke Wine sebelumnya.",,agvn_movie_wine11
-82,Saves when a game moves or changes,"The app's new Wine (Proton 10) may get past this. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).","Wine baru di aplikasi (Proton 10) mungkin bisa melewati bagian ini. Pilih ""Jalankan ulang dengan Wine baru"": game dibuka lagi di Wine baru, save ikut pindah (pertama kali aplikasi memasang Wine baru, sekitar 1 menit).",,agvn_nc_movie_over_wine10
-83,What was not saved is lost,"Wine's old way of reading movies can open this kind. Pick ""Restart, read movies the old way"": the game closes and reopens; unsaved progress will be lost.","Cara lama Wine membaca video bisa membuka jenis video ini. Pilih ""Jalankan ulang, baca video cara lama"": game ditutup lalu dibuka lagi; progres yang belum disimpan akan hilang.",,agvn_movie_open_old
-84,What was not saved is lost,"Usually the game marks its textures as ""shared"". Restarting with the driver's shared memory off makes the game create normal textures. Unsaved progress will be lost.","Biasanya texture yang ditandai game sebagai ""berbagi"". Jika dijalankan ulang dengan memori berbagi driver dimatikan, game membuat texture biasa. Progres yang belum disimpan akan hilang.",,agvn_gpu_refused_fix
-85,What was not saved is lost,"Save your game first, then tap ""%1$s"". Anything not saved will be lost.","Simpan game dulu, lalu ketuk ""%1$s"". Permainan yang belum disimpan akan hilang.",,agvn_nc_quality_save_first
-86,What was not saved is lost,The game starts over from its first screen. Anything you haven't saved is lost.,Game dibuka lagi dari awal. Permainan yang belum disimpan akan hilang.,,agvn_nc_reload_detail
-87,What was not saved is lost,The app kept the place where you were at %1$s. Your own saves are unchanged.,Aplikasi menyimpan posisi bermain Anda pada %1$s. File save Anda tidak berubah.,,agvn_nc_resume_detail
-88,What was not saved is lost,Could not go back to where you were. Please load your own save.,Tidak bisa kembali ke posisi terakhir. Muat save Anda sendiri.,,agvn_nc_resume_failed
-89,What was not saved is lost,You can't save here,Belum bisa menyimpan di sini,,agvn_nc_read_no_save
-90,Updating or reinstalling the app,"New version: %1$s (%2$s)
+70,Saves when a game moves or changes,"The saves could not be copied, so the game was not moved to the other Wine. It runs as before and no save is lost. Free up some space on the phone and try again.","Save tidak bisa disalin, jadi game belum dipindahkan ke Wine lain. Game berjalan seperti biasa dan save tidak hilang. Kosongkan ruang di ponsel lalu coba lagi.",,agvn_nc_luu_not_moved
+71,Saves when a game moves or changes,The game could not be moved. Your phone's storage may be full: free some space and try again. The game and your saves are still where they were.,Game gagal dipindahkan. Penyimpanan ponsel mungkin penuh: kosongkan sebagian lalu coba lagi. Game dan save tetap di tempat semula.,,agvn_nc_lib_move_failed
+72,Saves when a game moves or changes,"The game is in “%1$s” now. The app does not know where this game keeps its saves, so they may still be in “%2$s”. If the game starts without your saves, move it back there.","Game sudah dipindahkan ke “%1$s”. Aplikasi tidak tahu tempat game ini menyimpan save, jadi save mungkin masih ada di “%2$s”. Jika save tidak muncul saat game dibuka, pindahkan game kembali ke sana.",,agvn_nc_lib_move_saves_unknown
+73,Saves when a game moves or changes,"“%2$s” in the environment “%1$s” keeps its saves in the same place as this game. If you move this game there, the two share their saves, and the saves of this game may replace those of “%2$s”. To keep them separate, choose another environment.","“%2$s” di lingkungan “%1$s” menyimpan save di tempat yang sama dengan game ini. Jika game ini dipindahkan ke sana, keduanya memakai save yang sama, dan save game ini bisa menggantikan save “%2$s”. Agar save tetap terpisah, pilih lingkungan lain.",,agvn_nc_lib_move_shared
+74,Saves when a game moves or changes,"The app's new Wine (Proton 10) can play this kind of movie. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).","Wine baru di aplikasi (Proton 10) bisa memutar jenis video ini. Pilih ""Jalankan ulang dengan Wine baru"": game dibuka lagi di Wine baru, save ikut pindah (pertama kali aplikasi memasang Wine baru, sekitar 1 menit).",,agvn_movie_wine10
+75,Saves when a game moves or changes,"The app's newest Wine (Proton 11) has newer movie code and may play this movie. Choose ""Run again with Proton 11"": the app downloads Proton 11 once (over 100 MB), installs it (about 1.3 GB free needed) and opens the game again on it; saves come along. If it is no better, the game can go back to the Wine it had.","Wine terbaru aplikasi (Proton 11) punya pemutar film yang lebih baru dan mungkin bisa memutar film ini. Pilih ""Jalankan lagi dengan Proton 11"": aplikasi mengunduh Proton 11 sekali (lebih dari 100 MB), memasangnya (perlu sekitar 1,3 GB kosong), lalu membuka game lagi di sana; save ikut pindah. Kalau tidak lebih baik, game bisa kembali ke Wine sebelumnya.",,agvn_movie_wine11
+76,Saves when a game moves or changes,"The app's new Wine (Proton 10) may get past this. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).","Wine baru di aplikasi (Proton 10) mungkin bisa melewati bagian ini. Pilih ""Jalankan ulang dengan Wine baru"": game dibuka lagi di Wine baru, save ikut pindah (pertama kali aplikasi memasang Wine baru, sekitar 1 menit).",,agvn_nc_movie_over_wine10
+77,What was not saved is lost,"Wine's old way of reading movies can open this kind. Pick ""Restart, read movies the old way"": the game closes and reopens; unsaved progress will be lost.","Cara lama Wine membaca video bisa membuka jenis video ini. Pilih ""Jalankan ulang, baca video cara lama"": game ditutup lalu dibuka lagi; progres yang belum disimpan akan hilang.",,agvn_movie_open_old
+78,What was not saved is lost,"Usually the game marks its textures as ""shared"". Restarting with the driver's shared memory off makes the game create normal textures. Unsaved progress will be lost.","Biasanya texture yang ditandai game sebagai ""berbagi"". Jika dijalankan ulang dengan memori berbagi driver dimatikan, game membuat texture biasa. Progres yang belum disimpan akan hilang.",,agvn_gpu_refused_fix
+79,What was not saved is lost,"Save your game first, then tap ""%1$s"". Anything not saved will be lost.","Simpan game dulu, lalu ketuk ""%1$s"". Permainan yang belum disimpan akan hilang.",,agvn_nc_quality_save_first
+80,What was not saved is lost,The game starts over from its first screen. Anything you haven't saved is lost.,Game dibuka lagi dari awal. Permainan yang belum disimpan akan hilang.,,agvn_nc_reload_detail
+81,What was not saved is lost,The app kept the place where you were at %1$s. Your own saves are unchanged.,Aplikasi menyimpan posisi bermain Anda pada %1$s. File save Anda tidak berubah.,,agvn_nc_resume_detail
+82,What was not saved is lost,Could not go back to where you were. Please load your own save.,Tidak bisa kembali ke posisi terakhir. Muat save Anda sendiri.,,agvn_nc_resume_failed
+83,What was not saved is lost,You can't save here,Belum bisa menyimpan di sini,,agvn_nc_read_no_save
+84,Updating or reinstalling the app,"New version: %1$s (%2$s)
 Current version: %3$s
 
 %4$sYour games, saves and settings stay as they are. The file is large, so Wi-Fi is best.","Versi baru: %1$s (%2$s)
 Versi saat ini: %3$s
 
 %4$sGame, save, dan pengaturan tetap aman. File cukup besar, sebaiknya pakai Wi-Fi.",,agvn_update_available
-91,Updating or reinstalling the app,"Install it now? Your games, saves and settings stay as they are.","Pasang sekarang? Game, save, dan pengaturan Anda tetap ada.",,agvn_nc_update_ready_ask
-92,Updating or reinstalling the app,"You can leave the app or turn the screen off, the download goes on. Do not swipe AGVN Player away.","Anda boleh meninggalkan aplikasi atau mematikan layar, unduhan tetap berjalan. Jangan geser AGVN Player untuk menutupnya.",,agvn_nc_update_note
-93,Updating or reinstalling the app,"The app's install package is damaged or incomplete. Download AGVN Player again and install it over this app, without uninstalling it. If it still fails, tap ""Send logs"".","Paket pemasangan aplikasi rusak atau tidak lengkap. Unduh lagi AGVN Player dan pasang menimpa aplikasi ini, jangan dihapus dulu. Kalau masih gagal, ketuk ""Kirim log"".",,agvn_nc_setup_damaged
-94,Updating or reinstalling the app,Do you want to reinstall imagefs? This restores the system files; your environments won't change.,"Pasang ulang imagefs? Ini memulihkan file sistem, lingkungan Anda tidak akan berubah.",,do_you_want_to_reinstall_imagefs
-95,Updating or reinstalling the app,The phone has %1$s free; about %2$s is needed to download and install the new version. Free up some space and try again.,"Ruang kosong ponsel %1$s, perlu sekitar %2$s untuk mengunduh dan memasang versi baru. Hapus sebagian data lalu coba lagi.",,agvn_update_no_space
-96,"Room on the phone, broken files","These game files are missing data, usually because copying or unzipping didn't finish. The game won't open:
+85,Updating or reinstalling the app,"Install it now? Your games, saves and settings stay as they are.","Pasang sekarang? Game, save, dan pengaturan Anda tetap ada.",,agvn_nc_update_ready_ask
+86,Updating or reinstalling the app,"You can leave the app or turn the screen off, the download goes on. Do not swipe AGVN Player away.","Anda boleh meninggalkan aplikasi atau mematikan layar, unduhan tetap berjalan. Jangan geser AGVN Player untuk menutupnya.",,agvn_nc_update_note
+87,Updating or reinstalling the app,"The app's install package is damaged or incomplete. Download AGVN Player again and install it over this app, without uninstalling it. If it still fails, tap ""Send logs"".","Paket pemasangan aplikasi rusak atau tidak lengkap. Unduh lagi AGVN Player dan pasang menimpa aplikasi ini, jangan dihapus dulu. Kalau masih gagal, ketuk ""Kirim log"".",,agvn_nc_setup_damaged
+88,Updating or reinstalling the app,Do you want to reinstall imagefs? This restores the system files; your environments won't change.,"Pasang ulang imagefs? Ini memulihkan file sistem, lingkungan Anda tidak akan berubah.",,do_you_want_to_reinstall_imagefs
+89,Updating or reinstalling the app,The phone has %1$s free; about %2$s is needed to download and install the new version. Free up some space and try again.,"Ruang kosong ponsel %1$s, perlu sekitar %2$s untuk mengunduh dan memasang versi baru. Hapus sebagian data lalu coba lagi.",,agvn_update_no_space
+90,"Room on the phone, broken files","These game files are missing data, usually because copying or unzipping didn't finish. The game won't open:
 
 %1$s
 
@@ -157,7 +155,7 @@ Delete the game folder, then copy or unzip it again. When unzipping, leave enoug
 %1$s
 
 Hapus folder game lalu salin atau ekstrak ulang. Saat mengekstrak, sediakan ruang kosong yang cukup, biarkan layar menyala, dan tunggu sampai 100%%.",,agvn_broken_files_message
-97,"Room on the phone, broken files","The game's file %1$s is missing, empty or damaged, so the game may not run. The fault is in the downloaded game files (an incomplete download, or unpacking that was cut short), not in the app or the phone. To fix it: delete the game folder and the old archive, download again, unpack, then add the game again.","File %1$s milik game hilang, kosong, atau rusak, sehingga game mungkin tidak berjalan. Masalahnya ada pada file game yang diunduh (unduhan tidak lengkap, atau ekstraksi terputus), bukan pada aplikasi atau ponsel. Cara memperbaiki: hapus folder game dan arsip lama, unduh lagi, ekstrak, lalu tambahkan game lagi.",,agvn_html_broken_message
-98,"Room on the phone, broken files","Not enough free space: about %1$s more is needed. Delete some apps, photos or videos, then try again.","Ruang kosong tidak cukup: masih kurang sekitar %1$s. Hapus beberapa aplikasi, foto, atau video, lalu coba lagi.",,agvn_unpack_err_no_space
-99,"Room on the phone, broken files","Delete the old archive and download it again with Cốc Cốc or ADM. While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off.","Hapus file arsip lama, lalu unduh ulang dengan Cốc Cốc atau ADM. Selama mengunduh, jangan berpindah-pindah tab atau aplikasi lain, dan biarkan layar tetap menyala agar unduhan tidak terputus.",,agvn_redownload
-100,"Room on the phone, broken files","The phone's storage is full, so the game couldn't write its files. Delete some files, then open the game again.","Penyimpanan ponsel penuh, jadi game tidak bisa menulis file. Hapus beberapa file, lalu buka lagi gamenya.",,agvn_nc_light_fail_storage
+91,"Room on the phone, broken files","The game's file %1$s is missing, empty or damaged, so the game may not run. The fault is in the downloaded game files (an incomplete download, or unpacking that was cut short), not in the app or the phone. To fix it: delete the game folder and the old archive, download again, unpack, then add the game again.","File %1$s milik game hilang, kosong, atau rusak, sehingga game mungkin tidak berjalan. Masalahnya ada pada file game yang diunduh (unduhan tidak lengkap, atau ekstraksi terputus), bukan pada aplikasi atau ponsel. Cara memperbaiki: hapus folder game dan arsip lama, unduh lagi, ekstrak, lalu tambahkan game lagi.",,agvn_html_broken_message
+92,"Room on the phone, broken files","Not enough free space: about %1$s more is needed. Delete some apps, photos or videos, then try again.","Ruang kosong tidak cukup: masih kurang sekitar %1$s. Hapus beberapa aplikasi, foto, atau video, lalu coba lagi.",,agvn_unpack_err_no_space
+93,"Room on the phone, broken files","Delete the old archive and download it again with Cốc Cốc or ADM. While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off.","Hapus file arsip lama, lalu unduh ulang dengan Cốc Cốc atau ADM. Selama mengunduh, jangan berpindah-pindah tab atau aplikasi lain, dan biarkan layar tetap menyala agar unduhan tidak terputus.",,agvn_redownload
+94,"Room on the phone, broken files","The phone's storage is full, so the game couldn't write its files. Delete some files, then open the game again.","Penyimpanan ponsel penuh, jadi game tidak bisa menulis file. Hapus beberapa file, lalu buka lagi gamenya.",,agvn_nc_light_fail_storage

@@ -1,10 +1,14 @@
 ﻿No.,About,English,The app says now (Filipino),Better sentence (leave empty when it is right),Name (do not change)
 1,"Deleting a game, its environment or files","Remove %1$d selected game(s) from the library?
-The game files and your saves stay on your phone. Only the settings you changed for these games are lost.","Alisin sa library ang %1$d napiling game?
-Mananatili sa phone ang mga file ng game at ang mga save. Ang mawawala lang ay ang mga setting na binago mo para sa mga game na ito.",,agvn_ui_library_remove_many_question
+The game files and your saves stay on your phone. Only the settings you changed for these games are lost.
+To delete the game files too: Settings → Storage.","Alisin sa library ang %1$d napiling game?
+Mananatili sa phone ang mga file ng game at ang mga save. Ang mawawala lang ay ang mga setting na binago mo para sa mga game na ito.
+Para burahin din ang mga file ng game: Settings → Storage.",,agvn_ui_library_remove_many_question
 2,"Deleting a game, its environment or files","Remove this game from the library?
-The game files and your saves stay on your phone. Only the settings you changed for this game are lost.","Alisin ang game na ito sa library?
-Mananatili sa phone ang mga file ng game at ang mga save. Ang mawawala lang ay ang mga setting na binago mo para sa game na ito.",,do_you_want_to_remove_this_shortcut
+The game files and your saves stay on your phone. Only the settings you changed for this game are lost.
+To delete the game files too: Settings → Storage.","Alisin ang game na ito sa library?
+Mananatili sa phone ang mga file ng game at ang mga save. Ang mawawala lang ay ang mga setting na binago mo para sa game na ito.
+Para burahin din ang mga file ng game: Settings → Storage.",,do_you_want_to_remove_this_shortcut
 3,"Deleting a game, its environment or files","The environment “%1$s” has %2$d game(s). If you delete it, they leave the library, and the settings you changed and the saves on its drive C: are lost.","May %2$d game ang environment na “%1$s”. Kapag binura, mawawala ang mga ito sa library, pati ang mga setting na binago mo at ang mga save sa drive C: nito.",,agvn_nc_lib_env_games
 4,"Deleting a game, its environment or files","%3$d game(s) keep their saves there, or the app does not know where they are. Back up the saves first.","%3$d game ang may save doon, o hindi alam ng app kung nasaan ang save. I-back up muna ang mga save.",,agvn_nc_lib_env_saves
 5,"Deleting a game, its environment or files","To keep a game with its saves and settings, move it to another environment first: open Configure on the game, then choose Environment.","Para manatili ang game kasama ang mga save at setting nito, ilipat muna ito sa ibang environment: buksan ang Config ng game, saka piliin ang Environment.",,agvn_nc_lib_env_move
@@ -45,110 +49,104 @@ Current saves: %2$s
 
 %3$s
 
-The app keeps the current saves before replacing them, so you can still get them back.","Back up: %1$s
+The app keeps the current saves before replacing them, so you can still get them back.","Backup: %1$s
 Kasalukuyang save: %2$s
 
 %3$s
 
 Itatabi muna ng app ang kasalukuyang save bago ito palitan, kaya mababawi mo pa rin ito.",,agvn_nc_luu_restore_ask
-35,Restoring or replacing saves,The game's saves will go back to the backup.,Babalik ang save ng game sa nasa back up.,,agvn_nc_luu_restore_back
-36,Restoring or replacing saves,Note: the current saves are newer than the backup.,Paalala: mas bago ang kasalukuyang save kaysa sa back up.,,agvn_nc_luu_restore_older
-37,Restoring or replacing saves,"The app is not sure this backup has saves of this game, so the game's saves may stay as they are.","Hindi sigurado ang app kung may save ng game na ito sa back up, kaya baka hindi magbago ang save sa game.",,agvn_nc_luu_unsure
-38,Restoring or replacing saves,"This game saves in its own folder, which ""Back up now"" does not take. To back up its saves, tap ⋮ on the game and pick ""Export saves"".","Sa sariling folder nagse-save ang game na ito, at hindi iyon kinukuha ng ""I-back up ngayon"". Para i-back up ang save nito, pindutin ang ⋮ sa game at piliin ang ""I-export ang save"".",,agvn_nc_luu_unsure_folder
-39,Restoring or replacing saves,"The saves it replaced were kept. To get them back, tap ""Restore"", then ""Get replaced saves back"".","Itinabi ang napalitang save. Para mabawi ito, pindutin ang ""Ibalik"" at piliin ang ""Bawiin ang napalitang save"".",,agvn_nc_luu_restore_kept
-40,Restoring or replacing saves,"This backup has no saves of this game, so nothing was changed.","Walang save ng game na ito sa back up, kaya walang binago.",,agvn_nc_luu_restore_none
+35,Restoring or replacing saves,The game's saves will go back to the backup.,Babalik ang save ng game sa nasa backup.,,agvn_nc_luu_restore_back
+36,Restoring or replacing saves,Note: the current saves are newer than the backup.,Paalala: mas bago ang kasalukuyang save kaysa sa backup.,,agvn_nc_luu_restore_older
+37,Restoring or replacing saves,"The app is not sure this backup has saves of this game, so the game's saves may stay as they are.","Hindi sigurado ang app kung may save ng game na ito sa backup, kaya baka hindi magbago ang save sa game.",,agvn_nc_luu_unsure
+38,Restoring or replacing saves,"This game saves in its own folder, and this backup does not have that folder.","Sa sariling folder nito nagse-save ang game na ito, at wala ang folder na iyon sa backup na ito.",,agvn_nc_luu_unsure_folder
+39,Restoring or replacing saves,The saves it replaced were kept: they are first in the list of backups.,Itinabi ang napalitang save: nasa unahan ito ng listahan ng mga backup.,,agvn_nc_luu_restore_kept
+40,Restoring or replacing saves,"This backup has no saves of this game, so nothing was changed.","Walang save ng game na ito sa backup, kaya walang binago.",,agvn_nc_luu_restore_none
 41,Restoring or replacing saves,"The saves in it are exactly the ones you have now, so nothing was changed.","Kaparehong-kapareho ng kasalukuyang save ang nasa loob nito, kaya walang binago.",,agvn_nc_luu_same
-42,Restoring or replacing saves,Get replaced saves back,Bawiin ang napalitang save,,agvn_nc_luu_undo
-43,Restoring or replacing saves,Get the replaced saves back?,Bawiin ang napalitang save?,,agvn_nc_luu_undo_title
-44,Restoring or replacing saves,"Replaced saves, last saved: %1$s
+42,Restoring or replacing saves,Get the earlier saves back?,Bawiin ang dating save?,,agvn_nc_luu_undo_title
+43,Restoring or replacing saves,"Earlier saves, last saved: %1$s
 Current saves: %2$s
 
-The game's saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.","Napalitang save, huling na-save: %1$s
+The game's saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.","Dating save, huling na-save: %1$s
 Kasalukuyang save: %2$s
 
-Babalik ang save ng game sa dati nito noon. Itatabi muna ng app ang kasalukuyang save bago ito palitan, kaya maibabalik mo pa rin ito.",,agvn_nc_luu_undo_ask
-45,Restoring or replacing saves,Note: the current saves are newer than the replaced ones.,Paalala: mas bago ang kasalukuyang save kaysa sa napalitang save.,,agvn_nc_luu_undo_older
-46,Restoring or replacing saves,"The current saves are unchanged. If the phone is full, free up some space and try again.","Walang nagbago sa kasalukuyang save. Kung puno na ang storage ng phone, magbakante ng espasyo at subukan ulit.",,agvn_nc_luu_unchanged
-47,Restoring or replacing saves,Restore,Ibalik,,agvn_ui_library_restore
-48,Restoring or replacing saves,Restored %1$d file(s).,Naibalik ang %1$d file.,,agvn_ui_library_restored
-49,Restoring or replacing saves,Restore failed: %1$s,Hindi naibalik: %1$s,,agvn_ui_library_restore_failed
-50,Restoring or replacing saves,"The game has moved to the other Wine. It had saves there from before: the app replaced them with the newer ones and kept the old ones.
+Babalik ang save ng game sa kung ano ito noon. Itatabi muna ng app ang kasalukuyang save bago ito palitan, kaya maibabalik mo pa rin ito.",,agvn_nc_luu_undo_ask
+44,Restoring or replacing saves,Note: the current saves are newer than the earlier ones.,Paalala: mas bago ang kasalukuyang save kaysa sa dating save.,,agvn_nc_luu_undo_older
+45,Restoring or replacing saves,"The current saves are unchanged. If the phone is full, free up some space and try again.","Walang nagbago sa kasalukuyang save. Kung puno na ang storage ng phone, magbakante ng espasyo at subukan ulit.",,agvn_nc_luu_unchanged
+46,Restoring or replacing saves,Restore,Ibalik,,agvn_ui_library_restore
+47,Restoring or replacing saves,Restored %1$d file(s).,Naibalik ang %1$d file.,,agvn_ui_library_restored
+48,Restoring or replacing saves,Restore failed: %1$s,Hindi naibalik: %1$s,,agvn_ui_library_restore_failed
+49,Restoring or replacing saves,"The game has moved to the other Wine. It had saves there from before: the app replaced them with the newer ones and kept the old ones.
 
-To get the old saves back: Library → tap the game's cover → ""Saves"" → ""Restore"" → ""Get replaced saves back"".","Nailipat na ang game sa ibang Wine. May dati itong save doon: pinalitan iyon ng app ng mas bagong save at itinabi ang luma.
+To get the old saves back: Library → tap the game's cover → ""Saves"", then tap ""Restore"" beside ""Kept before moving to the other Wine"".","Nailipat na ang game sa ibang Wine. May dati itong save doon: pinalitan iyon ng app ng mas bagong save at itinabi ang luma.
 
-Para mabawi ang lumang save: Library → i-tap ang cover ng game → ""Saves"" → ""Ibalik"" → ""Bawiin ang napalitang save"".",,agvn_nc_luu_moved_kept
-51,"Bringing saves in, taking them out, backing them up","Saves will be copied to:
+Para mabawi ang lumang save: Library → i-tap ang cover ng game → ""Saves"", saka pindutin ang ""Ibalik"" sa tabi ng ""Itinabi bago lumipat sa ibang Wine"".",,agvn_nc_luu_moved_kept
+50,"Bringing saves in, taking them out, backing them up","Saves will be copied to:
 %1$s
 
 Pick a save file or a .zip file on the phone. A .zip exported by AGVN goes back to its original place. Your current saves are backed up first.","Kokopyahin ang save sa:
 %1$s
 
 Pumili ng save file o .zip file sa phone. Ibabalik sa dating lugar ang .zip file na na-export ng AGVN. Iba-backup muna ang kasalukuyang save bago kopyahin.",,agvn_save_import_where
-52,"Bringing saves in, taking them out, backing them up","The app doesn't know where this game keeps its saves yet. Open the game, save once, then try again.","Hindi pa alam kung saan sine-save ng game na ito ang save. Buksan ang game, mag-save nang isang beses, at subukan ulit.",,agvn_save_import_unknown
-53,"Bringing saves in, taking them out, backing them up",Nothing imported: the file you picked isn't a save of this game.,Walang na-import na file: hindi save ng game na ito ang napiling file.,,agvn_save_import_none
-54,"Bringing saves in, taking them out, backing them up","Imported %1$d save files to:
+51,"Bringing saves in, taking them out, backing them up","The app doesn't know where this game keeps its saves yet. Open the game, save once, then try again.","Hindi pa alam kung saan sine-save ng game na ito ang save. Buksan ang game, mag-save nang isang beses, at subukan ulit.",,agvn_save_import_unknown
+52,"Bringing saves in, taking them out, backing them up",Nothing imported: the file you picked isn't a save of this game.,Walang na-import na file: hindi save ng game na ito ang napiling file.,,agvn_save_import_none
+53,"Bringing saves in, taking them out, backing them up","Imported %1$d save files to:
 %2$s","Na-import ang %1$d save file sa:
 %2$s",,agvn_save_imported
-55,"Bringing saves in, taking them out, backing them up","Old saves were backed up to:
+54,"Bringing saves in, taking them out, backing them up","Old saves were backed up to:
 %1$s","Na-backup ang lumang save sa:
 %1$s",,agvn_save_imported_backup
-56,"Bringing saves in, taking them out, backing them up","Exported %1$d save files to:
+55,"Bringing saves in, taking them out, backing them up","Exported %1$d save files to:
 %2$s
 
 Copy this .zip to another phone and use ""Import saves"" to keep playing.","Na-export ang %1$d save file sa:
 %2$s
 
 Kopyahin ang .zip file na ito sa ibang phone at gamitin ang ""I-import ang save"" para ituloy ang laro.",,agvn_save_exported
-57,"Bringing saves in, taking them out, backing them up",No saves to export yet. Play and save the game first.,Wala pang save na mae-export. Maglaro at mag-save muna.,,agvn_save_export_empty
-58,"Bringing saves in, taking them out, backing them up","No save files in the game folder yet. Saves made with AGVN before 0.1.24 are still in the app's browser: open the game once so the app copies them into the game's save folder, then export again.","Wala pang save file sa folder ng game. Ang saves mula sa AGVN na mas luma sa 0.1.24 ay nasa browser pa ng app: buksan ang game nang isang beses para kopyahin ng app ang mga ito sa save folder ng game, saka i-export ulit.",,agvn_save_export_empty_html
-59,"Bringing saves in, taking them out, backing them up","This game also keeps data in another part of the app's browser, which the app cannot export or import yet, so some saves may still be there. Do not clear the app's data, or you may lose them.","May data rin ang game na ito sa ibang bahagi ng browser ng app na hindi pa kayang i-export o i-import ng app, kaya baka may save pa roon. Huwag burahin ang data ng app para hindi mawala ang mga iyon.",,agvn_save_html_note
-60,"Bringing saves in, taking them out, backing them up",Could not handle saves: %1$s,Hindi maproseso ang save: %1$s,,agvn_save_error
-61,"Bringing saves in, taking them out, backing them up","If you have a .zip made by ""Back up now"" or ""Export saves"", you can pick it right away.","Kung may .zip file ka mula sa ""I-back up ngayon"" o ""I-export ang save"", puwede mo na itong piliin.",,agvn_nc_luu_import_zip
-62,"Bringing saves in, taking them out, backing them up","Saves made in Lite Run open only in Lite Run, and ""%1$s"" now runs with Windows. To go on with them: Library → hold the game → ""Run mode"", then pick Lite Run.","Sa Magaang Takbo lang mabubuksan ang mga save na ginawa roon, pero sa Windows ngayon tumatakbo ang ""%1$s"". Para ituloy ang mga iyon: Library → pindutin nang matagal ang game → ""Paraan ng pagtakbo"", saka piliin ang Magaang Takbo.",,agvn_nc_luu_light_only
-63,"Bringing saves in, taking them out, backing them up",Import saves,I-import ang save,,agvn_save_import
-64,"Bringing saves in, taking them out, backing them up",Export saves,I-export ang save,,agvn_save_export
-65,"Bringing saves in, taking them out, backing them up",Auto backup,Auto back up,,agvn_ui_library_auto_backup
-66,"Bringing saves in, taking them out, backing them up",On for every game in Settings. Every game is backed up when you quit it.,Naka-on para sa lahat ng game sa Settings. Bina-back up ang bawat game paglabas mo rito.,,agvn_ui_library_saves_global_on
-67,"Bringing saves in, taking them out, backing them up",Find and back up saves each time you quit a game,Hanapin at i-back up ang saves tuwing aalis ka sa game,,agvn_settings_saves_all_summary
-68,"Bringing saves in, taking them out, backing them up",No backup yet,Wala pang back up,,agvn_ui_library_no_backup
-69,"Bringing saves in, taking them out, backing them up",The game's own save folder was not found yet. A manual backup will save the whole Wine profile.,Hindi pa nakikita ang sariling save folder ng game. Ise-save ng manual na back up ang buong Wine profile.,,agvn_ui_library_no_own_folder_whole
-70,"Bringing saves in, taking them out, backing them up",Backup done: %1$d file(s).,Tapos ang back up: %1$d file.,,agvn_ui_library_backup_done
-71,"Bringing saves in, taking them out, backing them up","Backup done: %1$d file(s). The app is not sure which folder has the saves, so the whole Wine profile was backed up.",Tapos ang back up: %1$d file. Hindi sigurado ang app kung aling folder ang may save kaya bina-back up ang buong Wine profile.,,agvn_ui_library_backup_done_whole
-72,"Bringing saves in, taking them out, backing them up",Backup failed: %1$s,Hindi na-back up: %1$s,,agvn_ui_library_backup_failed
-73,"Bringing saves in, taking them out, backing them up",Back up now,I-back up ngayon,,agvn_ui_library_backup_now
-74,Saves when a game moves or changes,"Added ""%1$s"". It is a new version of ""%2$s"": it shares saves with the old one.","Naidagdag ang ""%1$s"". Bagong bersyon ito ng ""%2$s"": parehong save ang gamit nito at ng luma.",,agvn_import_new_version
-75,Saves when a game moves or changes,"The saves of ""%1$s"" could not be copied to the new version, maybe because the phone is full. They are all still in the old version.
+56,"Bringing saves in, taking them out, backing them up",No saves of this game yet. Play and save the game first.,Wala pang nakitang save ng game na ito. Maglaro at mag-save muna.,,agvn_save_export_empty
+57,"Bringing saves in, taking them out, backing them up","No save files in the game folder yet. Saves made with AGVN before 0.1.24 are still in the app's browser: open the game once so the app copies them into the game's save folder, then export again.","Wala pang save file sa folder ng game. Ang saves mula sa AGVN na mas luma sa 0.1.24 ay nasa browser pa ng app: buksan ang game nang isang beses para kopyahin ng app ang mga ito sa save folder ng game, saka i-export ulit.",,agvn_save_export_empty_html
+58,"Bringing saves in, taking them out, backing them up","This game also keeps data in another part of the app's browser, which the app cannot export or import yet, so some saves may still be there. Do not clear the app's data, or you may lose them.","May data rin ang game na ito sa ibang bahagi ng browser ng app na hindi pa kayang i-export o i-import ng app, kaya baka may save pa roon. Huwag burahin ang data ng app para hindi mawala ang mga iyon.",,agvn_save_html_note
+59,"Bringing saves in, taking them out, backing them up",Could not handle saves: %1$s,Hindi maproseso ang save: %1$s,,agvn_save_error
+60,"Bringing saves in, taking them out, backing them up","If you have a .zip made by ""Back up now"" or ""Export saves"", you can pick it right away.","Kung may .zip file ka mula sa ""I-back up ngayon"" o ""I-export ang save"", puwede mo na itong piliin.",,agvn_nc_luu_import_zip
+61,"Bringing saves in, taking them out, backing them up","Saves made in Lite Run open only in Lite Run, and ""%1$s"" now runs with Windows. To go on with them: Library → hold the game → ""Run mode"", then pick Lite Run.","Sa Magaang Takbo lang mabubuksan ang mga save na ginawa roon, pero sa Windows ngayon tumatakbo ang ""%1$s"". Para ituloy ang mga iyon: Library → pindutin nang matagal ang game → ""Paraan ng pagtakbo"", saka piliin ang Magaang Takbo.",,agvn_nc_luu_light_only
+62,"Bringing saves in, taking them out, backing them up",Import saves,I-import ang save,,agvn_save_import
+63,"Bringing saves in, taking them out, backing them up",Export saves,I-export ang save,,agvn_save_export
+64,"Bringing saves in, taking them out, backing them up",Auto backup,Auto backup,,agvn_ui_library_auto_backup
+65,"Bringing saves in, taking them out, backing them up","After each time you play, back up the game's saves if they changed","Pagkatapos ng bawat laro, kusang bina-back up ng app ang save ng game kung nagbago",,agvn_settings_saves_all_summary
+66,"Bringing saves in, taking them out, backing them up",No backup yet,Wala pang backup,,agvn_ui_library_no_backup
+67,"Bringing saves in, taking them out, backing them up",Back up now,I-back up ngayon,,agvn_ui_library_backup_now
+68,Saves when a game moves or changes,"Added ""%1$s"". It is a new version of ""%2$s"": it shares saves with the old one.","Naidagdag ang ""%1$s"". Bagong bersyon ito ng ""%2$s"": parehong save ang gamit nito at ng luma.",,agvn_import_new_version
+69,Saves when a game moves or changes,"The saves of ""%1$s"" could not be copied to the new version, maybe because the phone is full. They are all still in the old version.
 
 Free up some space, tap ⋮ on the old version and pick ""Export saves"", then use ""Import saves"" on the new one.","Hindi nakopya ang mga save ng ""%1$s"" sa bagong bersyon, baka puno na ang storage ng phone. Nasa lumang bersyon pa rin ang lahat ng save.
 
 Magbakante ng espasyo, pindutin ang ⋮ sa lumang bersyon at piliin ang ""I-export ang save"", saka gamitin ang ""I-import ang save"" sa bagong bersyon.",,agvn_nc_luu_version_failed
-76,Saves when a game moves or changes,"The saves could not be copied, so the game was not moved to the other Wine. It runs as before and no save is lost. Free up some space on the phone and try again.",Hindi nakopya ang save kaya hindi nailipat ang game sa ibang Wine. Tatakbo pa rin ang game tulad ng dati at walang nawalang save. Magbakante ng espasyo sa phone at subukan ulit.,,agvn_nc_luu_not_moved
-77,Saves when a game moves or changes,The game could not be moved. Your phone's storage may be full: free some space and try again. The game and your saves are still where they were.,"Hindi nailipat ang game. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit. Nasa dati pa ring lugar ang game at ang mga save.",,agvn_nc_lib_move_failed
-78,Saves when a game moves or changes,"The game is in “%1$s” now. The app does not know where this game keeps its saves, so they may still be in “%2$s”. If the game starts without your saves, move it back there.","Nailipat na ang game sa “%1$s”. Hindi alam ng app kung saan nagse-save ang game na ito, kaya maaaring nasa “%2$s” pa ang mga save. Kung wala ang save mo pagbukas ng game, ibalik ang game doon.",,agvn_nc_lib_move_saves_unknown
-79,Saves when a game moves or changes,"“%2$s” in the environment “%1$s” keeps its saves in the same place as this game. If you move this game there, the two share their saves, and the saves of this game may replace those of “%2$s”. To keep them separate, choose another environment.","Nasa iisang lugar ang save ng game na ito at ng “%2$s” sa environment na “%1$s”. Kapag inilipat doon ang game na ito, iisang save na ang gagamitin ng dalawa, at maaaring mapalitan ng save ng game na ito ang save ng “%2$s”. Para manatiling hiwalay ang mga save, pumili ng ibang environment.",,agvn_nc_lib_move_shared
-80,Saves when a game moves or changes,"The app's new Wine (Proton 10) can play this kind of movie. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).","Kaya ng bagong Wine ng app (Proton 10) ang ganitong video. Piliin ang ""Patakbuhin ulit sa bagong Wine"": bubuksan ulit ang game sa bagong Wine, kasama ang saves (sa unang beses, ii-install ng app ang bagong Wine, mga 1 minuto).",,agvn_movie_wine10
-81,Saves when a game moves or changes,"The app's newest Wine (Proton 11) has newer movie code and may play this movie. Choose ""Run again with Proton 11"": the app downloads Proton 11 once (over 100 MB), installs it (about 1.3 GB free needed) and opens the game again on it; saves come along. If it is no better, the game can go back to the Wine it had.","Mas bago ang pang-play ng video ng pinakabagong Wine ng app (Proton 11) at baka ma-play nito ang video na ito. Piliin ang ""Patakbuhin ulit sa Proton 11"": ida-download ng app ang Proton 11 nang isang beses (higit 100 MB), i-install (kailangan ng mga 1.3 GB na bakante), saka bubuksan ulit ang game doon; kasama ang save. Kung hindi gumanda, puwedeng bumalik ang game sa dating Wine.",,agvn_movie_wine11
-82,Saves when a game moves or changes,"The app's new Wine (Proton 10) may get past this. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).","Baka makalampas dito ang bagong Wine ng app (Proton 10). Piliin ang ""Patakbuhin ulit sa bagong Wine"": bubuksan ulit ang game sa bagong Wine, kasama ang saves (sa unang beses, ii-install ng app ang bagong Wine, mga 1 minuto).",,agvn_nc_movie_over_wine10
-83,What was not saved is lost,"Wine's old way of reading movies can open this kind. Pick ""Restart, read movies the old way"": the game closes and reopens; unsaved progress will be lost.","Kaya ng lumang paraan ng Wine sa pagbasa ng video ang ganitong video. Piliin ang ""Patakbuhin ulit, lumang paraan ng video"": magsasara at magbubukas ulit ang game; mawawala ang hindi pa na-save na laro.",,agvn_movie_open_old
-84,What was not saved is lost,"Usually the game marks its textures as ""shared"". Restarting with the driver's shared memory off makes the game create normal textures. Unsaved progress will be lost.","Kadalasan, texture ito na minarkahan ng game na ""shared"". Kapag pinatakbo ulit nang naka-off ang shared memory ng driver, karaniwang texture ang gagawin ng game. Mawawala ang hindi pa na-save na laro.",,agvn_gpu_refused_fix
-85,What was not saved is lost,"Save your game first, then tap ""%1$s"". Anything not saved will be lost.","I-save muna ang game, saka i-tap ang ""%1$s"". Mawawala ang hindi pa nase-save.",,agvn_nc_quality_save_first
-86,What was not saved is lost,The game starts over from its first screen. Anything you haven't saved is lost.,Magbubukas ulit ang laro mula sa simula. Mawawala ang hindi mo pa nai-save.,,agvn_nc_reload_detail
-87,What was not saved is lost,The app kept the place where you were at %1$s. Your own saves are unchanged.,Itinabi ng app kung nasaan ka noong %1$s. Walang nagbago sa mga save mo.,,agvn_nc_resume_detail
-88,What was not saved is lost,Could not go back to where you were. Please load your own save.,Hindi mabalikan kung saan ka huminto. I-load ang sarili mong save.,,agvn_nc_resume_failed
-89,What was not saved is lost,You can't save here,Hindi pa puwedeng mag-save dito,,agvn_nc_read_no_save
-90,Updating or reinstalling the app,"New version: %1$s (%2$s)
+70,Saves when a game moves or changes,"The saves could not be copied, so the game was not moved to the other Wine. It runs as before and no save is lost. Free up some space on the phone and try again.",Hindi nakopya ang save kaya hindi nailipat ang game sa ibang Wine. Tatakbo pa rin ang game tulad ng dati at walang nawalang save. Magbakante ng espasyo sa phone at subukan ulit.,,agvn_nc_luu_not_moved
+71,Saves when a game moves or changes,The game could not be moved. Your phone's storage may be full: free some space and try again. The game and your saves are still where they were.,"Hindi nailipat ang game. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit. Nasa dati pa ring lugar ang game at ang mga save.",,agvn_nc_lib_move_failed
+72,Saves when a game moves or changes,"The game is in “%1$s” now. The app does not know where this game keeps its saves, so they may still be in “%2$s”. If the game starts without your saves, move it back there.","Nailipat na ang game sa “%1$s”. Hindi alam ng app kung saan nagse-save ang game na ito, kaya maaaring nasa “%2$s” pa ang mga save. Kung wala ang save mo pagbukas ng game, ibalik ang game doon.",,agvn_nc_lib_move_saves_unknown
+73,Saves when a game moves or changes,"“%2$s” in the environment “%1$s” keeps its saves in the same place as this game. If you move this game there, the two share their saves, and the saves of this game may replace those of “%2$s”. To keep them separate, choose another environment.","Nasa iisang lugar ang save ng game na ito at ng “%2$s” sa environment na “%1$s”. Kapag inilipat doon ang game na ito, iisang save na ang gagamitin ng dalawa, at maaaring mapalitan ng save ng game na ito ang save ng “%2$s”. Para manatiling hiwalay ang mga save, pumili ng ibang environment.",,agvn_nc_lib_move_shared
+74,Saves when a game moves or changes,"The app's new Wine (Proton 10) can play this kind of movie. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).","Kaya ng bagong Wine ng app (Proton 10) ang ganitong video. Piliin ang ""Patakbuhin ulit sa bagong Wine"": bubuksan ulit ang game sa bagong Wine, kasama ang saves (sa unang beses, ii-install ng app ang bagong Wine, mga 1 minuto).",,agvn_movie_wine10
+75,Saves when a game moves or changes,"The app's newest Wine (Proton 11) has newer movie code and may play this movie. Choose ""Run again with Proton 11"": the app downloads Proton 11 once (over 100 MB), installs it (about 1.3 GB free needed) and opens the game again on it; saves come along. If it is no better, the game can go back to the Wine it had.","Mas bago ang pang-play ng video ng pinakabagong Wine ng app (Proton 11) at baka ma-play nito ang video na ito. Piliin ang ""Patakbuhin ulit sa Proton 11"": ida-download ng app ang Proton 11 nang isang beses (higit 100 MB), i-install (kailangan ng mga 1.3 GB na bakante), saka bubuksan ulit ang game doon; kasama ang save. Kung hindi gumanda, puwedeng bumalik ang game sa dating Wine.",,agvn_movie_wine11
+76,Saves when a game moves or changes,"The app's new Wine (Proton 10) may get past this. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).","Baka makalampas dito ang bagong Wine ng app (Proton 10). Piliin ang ""Patakbuhin ulit sa bagong Wine"": bubuksan ulit ang game sa bagong Wine, kasama ang saves (sa unang beses, ii-install ng app ang bagong Wine, mga 1 minuto).",,agvn_nc_movie_over_wine10
+77,What was not saved is lost,"Wine's old way of reading movies can open this kind. Pick ""Restart, read movies the old way"": the game closes and reopens; unsaved progress will be lost.","Kaya ng lumang paraan ng Wine sa pagbasa ng video ang ganitong video. Piliin ang ""Patakbuhin ulit, lumang paraan ng video"": magsasara at magbubukas ulit ang game; mawawala ang hindi pa na-save na laro.",,agvn_movie_open_old
+78,What was not saved is lost,"Usually the game marks its textures as ""shared"". Restarting with the driver's shared memory off makes the game create normal textures. Unsaved progress will be lost.","Kadalasan, texture ito na minarkahan ng game na ""shared"". Kapag pinatakbo ulit nang naka-off ang shared memory ng driver, karaniwang texture ang gagawin ng game. Mawawala ang hindi pa na-save na laro.",,agvn_gpu_refused_fix
+79,What was not saved is lost,"Save your game first, then tap ""%1$s"". Anything not saved will be lost.","I-save muna ang game, saka i-tap ang ""%1$s"". Mawawala ang hindi pa nase-save.",,agvn_nc_quality_save_first
+80,What was not saved is lost,The game starts over from its first screen. Anything you haven't saved is lost.,Magbubukas ulit ang laro mula sa simula. Mawawala ang hindi mo pa nai-save.,,agvn_nc_reload_detail
+81,What was not saved is lost,The app kept the place where you were at %1$s. Your own saves are unchanged.,Itinabi ng app kung nasaan ka noong %1$s. Walang nagbago sa mga save mo.,,agvn_nc_resume_detail
+82,What was not saved is lost,Could not go back to where you were. Please load your own save.,Hindi mabalikan kung saan ka huminto. I-load ang sarili mong save.,,agvn_nc_resume_failed
+83,What was not saved is lost,You can't save here,Hindi pa puwedeng mag-save dito,,agvn_nc_read_no_save
+84,Updating or reinstalling the app,"New version: %1$s (%2$s)
 Current version: %3$s
 
 %4$sYour games, saves and settings stay as they are. The file is large, so Wi-Fi is best.","Bagong bersyon: %1$s (%2$s)
 Kasalukuyang bersyon: %3$s
 
 %4$sMananatili ang mga game, save at settings. Malaki ang file, mas mabuting gumamit ng Wi-Fi.",,agvn_update_available
-91,Updating or reinstalling the app,"Install it now? Your games, saves and settings stay as they are.","I-install na ngayon? Mananatili ang mga laro, save at setting mo.",,agvn_nc_update_ready_ask
-92,Updating or reinstalling the app,"You can leave the app or turn the screen off, the download goes on. Do not swipe AGVN Player away.","Puwede kang umalis sa app o patayin ang screen, tuloy pa rin ang download. Huwag i-swipe palayo ang AGVN Player.",,agvn_nc_update_note
-93,Updating or reinstalling the app,"The app's install package is damaged or incomplete. Download AGVN Player again and install it over this app, without uninstalling it. If it still fails, tap ""Send logs"".","Sira o kulang ang install package ng app. I-download ulit ang AGVN Player at i-install ito sa ibabaw ng app na ito, huwag i-uninstall. Kung ayaw pa rin, pindutin ang ""Ipadala ang logs"".",,agvn_nc_setup_damaged
-94,Updating or reinstalling the app,Do you want to reinstall imagefs? This restores the system files; your environments won't change.,Gusto mo bang i-reinstall ang imagefs? Ibinabalik nito ang system files; hindi mababago ang mga environment mo.,,do_you_want_to_reinstall_imagefs
-95,Updating or reinstalling the app,The phone has %1$s free; about %2$s is needed to download and install the new version. Free up some space and try again.,"%1$s na lang ang bakante sa phone, kailangan ng mga %2$s para i-download at i-install ang bagong bersyon. Magbura ng ilang data at subukan ulit.",,agvn_update_no_space
-96,"Room on the phone, broken files","These game files are missing data, usually because copying or unzipping didn't finish. The game won't open:
+85,Updating or reinstalling the app,"Install it now? Your games, saves and settings stay as they are.","I-install na ngayon? Mananatili ang mga laro, save at setting mo.",,agvn_nc_update_ready_ask
+86,Updating or reinstalling the app,"You can leave the app or turn the screen off, the download goes on. Do not swipe AGVN Player away.","Puwede kang umalis sa app o patayin ang screen, tuloy pa rin ang download. Huwag i-swipe palayo ang AGVN Player.",,agvn_nc_update_note
+87,Updating or reinstalling the app,"The app's install package is damaged or incomplete. Download AGVN Player again and install it over this app, without uninstalling it. If it still fails, tap ""Send logs"".","Sira o kulang ang install package ng app. I-download ulit ang AGVN Player at i-install ito sa ibabaw ng app na ito, huwag i-uninstall. Kung ayaw pa rin, pindutin ang ""Ipadala ang logs"".",,agvn_nc_setup_damaged
+88,Updating or reinstalling the app,Do you want to reinstall imagefs? This restores the system files; your environments won't change.,Gusto mo bang i-reinstall ang imagefs? Ibinabalik nito ang system files; hindi mababago ang mga environment mo.,,do_you_want_to_reinstall_imagefs
+89,Updating or reinstalling the app,The phone has %1$s free; about %2$s is needed to download and install the new version. Free up some space and try again.,"%1$s na lang ang bakante sa phone, kailangan ng mga %2$s para i-download at i-install ang bagong bersyon. Magbura ng ilang data at subukan ulit.",,agvn_update_no_space
+90,"Room on the phone, broken files","These game files are missing data, usually because copying or unzipping didn't finish. The game won't open:
 
 %1$s
 
@@ -157,7 +155,7 @@ Delete the game folder, then copy or unzip it again. When unzipping, leave enoug
 %1$s
 
 Burahin ang folder ng game at kopyahin o i-extract ulit. Kapag nag-e-extract, maglaan ng sapat na espasyo, panatilihing bukas ang screen at hintaying umabot sa 100%%.",,agvn_broken_files_message
-97,"Room on the phone, broken files","The game's file %1$s is missing, empty or damaged, so the game may not run. The fault is in the downloaded game files (an incomplete download, or unpacking that was cut short), not in the app or the phone. To fix it: delete the game folder and the old archive, download again, unpack, then add the game again.","Ang file na %1$s ng game ay kulang, walang laman o sira, kaya maaaring hindi tumakbo ang game. Nasa na-download na mga file ng game ang problema (hindi kumpleto ang download, o naputol ang pag-unpack), hindi sa app o sa phone. Para ayusin: burahin ang folder ng game at ang lumang archive, i-download ulit, i-unpack, saka idagdag ulit ang game.",,agvn_html_broken_message
-98,"Room on the phone, broken files","Not enough free space: about %1$s more is needed. Delete some apps, photos or videos, then try again.","Kulang ang bakanteng espasyo: mga %1$s pa ang kailangan. Magbura ng ilang app, larawan o video, saka subukan ulit.",,agvn_unpack_err_no_space
-99,"Room on the phone, broken files","Delete the old archive and download it again with Cốc Cốc or ADM. While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off.","Burahin ang lumang archive at i-download ulit gamit ang Cốc Cốc o ADM. Habang nagda-download, huwag magpalipat-lipat ng tab o app, at panatilihing bukas ang screen para hindi maputol ang download.",,agvn_redownload
-100,"Room on the phone, broken files","The phone's storage is full, so the game couldn't write its files. Delete some files, then open the game again.","Puno na ang storage ng phone kaya hindi makapagsulat ng file ang game. Magbura ng ilang file, saka buksan ulit ang game.",,agvn_nc_light_fail_storage
+91,"Room on the phone, broken files","The game's file %1$s is missing, empty or damaged, so the game may not run. The fault is in the downloaded game files (an incomplete download, or unpacking that was cut short), not in the app or the phone. To fix it: delete the game folder and the old archive, download again, unpack, then add the game again.","Ang file na %1$s ng game ay kulang, walang laman o sira, kaya maaaring hindi tumakbo ang game. Nasa na-download na mga file ng game ang problema (hindi kumpleto ang download, o naputol ang pag-unpack), hindi sa app o sa phone. Para ayusin: burahin ang folder ng game at ang lumang archive, i-download ulit, i-unpack, saka idagdag ulit ang game.",,agvn_html_broken_message
+92,"Room on the phone, broken files","Not enough free space: about %1$s more is needed. Delete some apps, photos or videos, then try again.","Kulang ang bakanteng espasyo: mga %1$s pa ang kailangan. Magbura ng ilang app, larawan o video, saka subukan ulit.",,agvn_unpack_err_no_space
+93,"Room on the phone, broken files","Delete the old archive and download it again with Cốc Cốc or ADM. While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off.","Burahin ang lumang archive at i-download ulit gamit ang Cốc Cốc o ADM. Habang nagda-download, huwag magpalipat-lipat ng tab o app, at panatilihing bukas ang screen para hindi maputol ang download.",,agvn_redownload
+94,"Room on the phone, broken files","The phone's storage is full, so the game couldn't write its files. Delete some files, then open the game again.","Puno na ang storage ng phone kaya hindi makapagsulat ng file ang game. Magbura ng ilang file, saka buksan ulit ang game.",,agvn_nc_light_fail_storage

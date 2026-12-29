@@ -1,14 +1,18 @@
 ﻿No.,About,English,The app says now (Thai),Better sentence (leave empty when it is right),Name (do not change)
 1,"Deleting a game, its environment or files","Remove %1$d selected game(s) from the library?
-The game files and your saves stay on your phone. Only the settings you changed for these games are lost.","ลบ %1$d เกมที่เลือกออกจากคลังเกม?
-ไฟล์เกมและเซฟยังอยู่ในเครื่อง จะหายไปเฉพาะการตั้งค่าที่คุณปรับไว้สำหรับเกมเหล่านี้",,agvn_ui_library_remove_many_question
+The game files and your saves stay on your phone. Only the settings you changed for these games are lost.
+To delete the game files too: Settings → Storage.","ลบ %1$d เกมที่เลือกออกจากคลังเกม?
+ไฟล์เกมและเซฟยังอยู่ในเครื่อง จะหายไปเฉพาะการตั้งค่าที่คุณปรับไว้สำหรับเกมเหล่านี้
+ถ้าจะลบไฟล์เกมด้วย: ตั้งค่า → พื้นที่จัดเก็บ",,agvn_ui_library_remove_many_question
 2,"Deleting a game, its environment or files","Remove this game from the library?
-The game files and your saves stay on your phone. Only the settings you changed for this game are lost.","ลบเกมนี้ออกจากคลังเกม?
-ไฟล์เกมและเซฟยังอยู่ในเครื่อง จะหายไปเฉพาะการตั้งค่าที่คุณปรับไว้สำหรับเกมนี้",,do_you_want_to_remove_this_shortcut
+The game files and your saves stay on your phone. Only the settings you changed for this game are lost.
+To delete the game files too: Settings → Storage.","ลบเกมนี้ออกจากคลังเกม?
+ไฟล์เกมและเซฟยังอยู่ในเครื่อง จะหายไปเฉพาะการตั้งค่าที่คุณปรับไว้สำหรับเกมนี้
+ถ้าจะลบไฟล์เกมด้วย: ตั้งค่า → พื้นที่จัดเก็บ",,do_you_want_to_remove_this_shortcut
 3,"Deleting a game, its environment or files","The environment “%1$s” has %2$d game(s). If you delete it, they leave the library, and the settings you changed and the saves on its drive C: are lost.",สภาพแวดล้อม “%1$s” มี %2$d เกม หากลบ เกมเหล่านี้จะหายไปจากคลังเกม พร้อมการตั้งค่าที่คุณปรับไว้และเซฟในไดรฟ์ C: ของมัน,,agvn_nc_lib_env_games
 4,"Deleting a game, its environment or files","%3$d game(s) keep their saves there, or the app does not know where they are. Back up the saves first.",มี %3$d เกมที่เก็บเซฟไว้ที่นั่น หรือแอปไม่ทราบว่าเก็บไว้ที่ไหน โปรดสำรองเซฟก่อน,,agvn_nc_lib_env_saves
 5,"Deleting a game, its environment or files","To keep a game with its saves and settings, move it to another environment first: open Configure on the game, then choose Environment.",หากต้องการเก็บเกมพร้อมเซฟและการตั้งค่า ให้ย้ายเกมไปยังสภาพแวดล้อมอื่นก่อน: เปิดการตั้งค่าของเกม แล้วเลือกสภาพแวดล้อม,,agvn_nc_lib_env_move
-6,"Deleting a game, its environment or files","The saves of %5$d game(s) are backed up. When you add a game again, give it the same name, then open Saves to restore them.",สำรองเซฟของ %5$d เกมแล้ว เมื่อเพิ่มเกมอีกครั้ง ให้ใช้ชื่อเดิม แล้วเปิดไฟล์เซฟเพื่อกู้คืน,,agvn_nc_lib_env_kept
+6,"Deleting a game, its environment or files","The saves of %5$d game(s) are backed up. When you add a game again, give it the same name, then open Saves to restore them.","สำรองเซฟของ %5$d เกมแล้ว เมื่อเพิ่มเกมอีกครั้ง ให้ใช้ชื่อเดิม แล้วเปิด ""ไฟล์เซฟ"" เพื่อกู้คืน",,agvn_nc_lib_env_kept
 7,"Deleting a game, its environment or files",The saves of these games could not be backed up: %6$s. Your phone's storage may be full: free some space and try again.,สำรองเซฟของเกมเหล่านี้ไม่สำเร็จ: %6$s ที่เก็บข้อมูลของเครื่องอาจเต็ม ลองลบบางอย่างออกแล้วลองใหม่,,agvn_nc_lib_env_not_kept
 8,"Deleting a game, its environment or files","“%1$s” is the only environment that still has games, so the app does not delete it. Move the games to another environment, or remove them from the library first.",“%1$s” เป็นสภาพแวดล้อมเดียวที่ยังมีเกมอยู่ แอปจึงไม่ลบ ย้ายเกมไปยังสภาพแวดล้อมอื่น หรือลบเกมออกจากคลังเกมก่อน,,agvn_nc_lib_env_last
 9,"Deleting a game, its environment or files","The environment could not be deleted completely. Exit the running game, then try again.",ลบสภาพแวดล้อมนี้ได้ไม่หมด โปรดออกจากเกมที่กำลังเล่นอยู่ แล้วลองใหม่,,agvn_nc_lib_env_failed
@@ -54,101 +58,95 @@ The app keeps the current saves before replacing them, so you can still get them
 35,Restoring or replacing saves,The game's saves will go back to the backup.,เซฟของเกมจะกลับไปเหมือนในข้อมูลสำรอง,,agvn_nc_luu_restore_back
 36,Restoring or replacing saves,Note: the current saves are newer than the backup.,โปรดทราบ: เซฟปัจจุบันใหม่กว่าข้อมูลสำรอง,,agvn_nc_luu_restore_older
 37,Restoring or replacing saves,"The app is not sure this backup has saves of this game, so the game's saves may stay as they are.",แอปไม่แน่ใจว่าข้อมูลสำรองนี้มีเซฟของเกมนี้หรือไม่ เซฟในเกมจึงอาจยังเหมือนเดิม,,agvn_nc_luu_unsure
-38,Restoring or replacing saves,"This game saves in its own folder, which ""Back up now"" does not take. To back up its saves, tap ⋮ on the game and pick ""Export saves"".","เกมนี้เก็บเซฟไว้ในโฟลเดอร์ของเกมเอง ซึ่ง ""สำรองตอนนี้"" ไม่ได้เก็บไปด้วย ถ้าต้องการสำรองเซฟของเกมนี้ กด ⋮ บนเกมแล้วเลือก ""ส่งออกเซฟ""",,agvn_nc_luu_unsure_folder
-39,Restoring or replacing saves,"The saves it replaced were kept. To get them back, tap ""Restore"", then ""Get replaced saves back"".","เซฟที่ถูกแทนที่ถูกเก็บไว้แล้ว ถ้าต้องการเอากลับมา กด ""กู้คืน"" แล้วเลือก ""เอาเซฟที่ถูกแทนที่กลับมา""",,agvn_nc_luu_restore_kept
+38,Restoring or replacing saves,"This game saves in its own folder, and this backup does not have that folder.",เกมนี้เก็บเซฟไว้ในโฟลเดอร์ของตัวเอง แต่ข้อมูลสำรองนี้ไม่มีโฟลเดอร์นั้น,,agvn_nc_luu_unsure_folder
+39,Restoring or replacing saves,The saves it replaced were kept: they are first in the list of backups.,เซฟที่ถูกแทนที่ถูกเก็บไว้แล้ว อยู่บนสุดในรายการข้อมูลสำรอง,,agvn_nc_luu_restore_kept
 40,Restoring or replacing saves,"This backup has no saves of this game, so nothing was changed.",ข้อมูลสำรองนี้ไม่มีเซฟของเกมนี้ จึงไม่มีอะไรเปลี่ยนแปลง,,agvn_nc_luu_restore_none
 41,Restoring or replacing saves,"The saves in it are exactly the ones you have now, so nothing was changed.",เซฟในนั้นเหมือนกับเซฟปัจจุบันทุกอย่าง จึงไม่มีอะไรเปลี่ยนแปลง,,agvn_nc_luu_same
-42,Restoring or replacing saves,Get replaced saves back,เอาเซฟที่ถูกแทนที่กลับมา,,agvn_nc_luu_undo
-43,Restoring or replacing saves,Get the replaced saves back?,เอาเซฟที่ถูกแทนที่กลับมาหรือไม่,,agvn_nc_luu_undo_title
-44,Restoring or replacing saves,"Replaced saves, last saved: %1$s
+42,Restoring or replacing saves,Get the earlier saves back?,เอาเซฟก่อนหน้านั้นกลับมาหรือไม่,,agvn_nc_luu_undo_title
+43,Restoring or replacing saves,"Earlier saves, last saved: %1$s
 Current saves: %2$s
 
-The game's saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.","เซฟที่ถูกแทนที่ เซฟล่าสุดเมื่อ: %1$s
+The game's saves will go back to what they were then. The app keeps the current saves before replacing them, so you can still switch back.","เซฟก่อนหน้านั้น ซึ่งบันทึกไว้เมื่อ: %1$s
 เซฟปัจจุบัน: %2$s
 
 เซฟของเกมจะกลับไปเหมือนตอนนั้น แอปจะเก็บเซฟปัจจุบันไว้ก่อนแทนที่ คุณจึงยังสลับกลับได้",,agvn_nc_luu_undo_ask
-45,Restoring or replacing saves,Note: the current saves are newer than the replaced ones.,โปรดทราบ: เซฟปัจจุบันใหม่กว่าเซฟที่ถูกแทนที่,,agvn_nc_luu_undo_older
-46,Restoring or replacing saves,"The current saves are unchanged. If the phone is full, free up some space and try again.",เซฟที่มีอยู่ไม่เปลี่ยนแปลง ถ้าพื้นที่ในเครื่องเต็ม โปรดลบข้อมูลบางส่วนแล้วลองอีกครั้ง,,agvn_nc_luu_unchanged
-47,Restoring or replacing saves,Restore,กู้คืน,,agvn_ui_library_restore
-48,Restoring or replacing saves,Restored %1$d file(s).,กู้คืน %1$d ไฟล์แล้ว,,agvn_ui_library_restored
-49,Restoring or replacing saves,Restore failed: %1$s,กู้คืนไม่สำเร็จ: %1$s,,agvn_ui_library_restore_failed
-50,Restoring or replacing saves,"The game has moved to the other Wine. It had saves there from before: the app replaced them with the newer ones and kept the old ones.
+44,Restoring or replacing saves,Note: the current saves are newer than the earlier ones.,โปรดทราบ: เซฟปัจจุบันใหม่กว่าเซฟก่อนหน้านั้น,,agvn_nc_luu_undo_older
+45,Restoring or replacing saves,"The current saves are unchanged. If the phone is full, free up some space and try again.",เซฟที่มีอยู่ไม่เปลี่ยนแปลง ถ้าพื้นที่ในเครื่องเต็ม โปรดลบข้อมูลบางส่วนแล้วลองอีกครั้ง,,agvn_nc_luu_unchanged
+46,Restoring or replacing saves,Restore,กู้คืน,,agvn_ui_library_restore
+47,Restoring or replacing saves,Restored %1$d file(s).,กู้คืน %1$d ไฟล์แล้ว,,agvn_ui_library_restored
+48,Restoring or replacing saves,Restore failed: %1$s,กู้คืนไม่สำเร็จ: %1$s,,agvn_ui_library_restore_failed
+49,Restoring or replacing saves,"The game has moved to the other Wine. It had saves there from before: the app replaced them with the newer ones and kept the old ones.
 
-To get the old saves back: Library → tap the game's cover → ""Saves"" → ""Restore"" → ""Get replaced saves back"".","ย้ายเกมไปใช้ Wine ตัวอื่นแล้ว ที่นั่นมีเซฟเดิมของเกมอยู่ แอปจึงแทนที่ด้วยเซฟที่ใหม่กว่าและเก็บเซฟเดิมไว้ให้
+To get the old saves back: Library → tap the game's cover → ""Saves"", then tap ""Restore"" beside ""Kept before moving to the other Wine"".","ย้ายเกมไปใช้ Wine ตัวอื่นแล้ว ที่นั่นมีเซฟเดิมของเกมอยู่ แอปจึงแทนที่ด้วยเซฟที่ใหม่กว่าและเก็บเซฟเดิมไว้ให้
 
-ถ้าต้องการเซฟเดิมกลับมา: คลังเกม → แตะปกเกม → ""ไฟล์เซฟ"" → ""กู้คืน"" → ""เอาเซฟที่ถูกแทนที่กลับมา""",,agvn_nc_luu_moved_kept
-51,"Bringing saves in, taking them out, backing them up","Saves will be copied to:
+ถ้าต้องการเซฟเดิมกลับมา: คลังเกม → แตะปกเกม → ""ไฟล์เซฟ"" แล้วกด ""กู้คืน"" ที่ ""เก็บไว้ก่อนย้ายไปใช้ Wine ตัวอื่น""",,agvn_nc_luu_moved_kept
+50,"Bringing saves in, taking them out, backing them up","Saves will be copied to:
 %1$s
 
 Pick a save file or a .zip file on the phone. A .zip exported by AGVN goes back to its original place. Your current saves are backed up first.","เซฟจะถูกคัดลอกไปที่:
 %1$s
 
 เลือกไฟล์เซฟหรือไฟล์ .zip ในเครื่อง ไฟล์ .zip ที่ AGVN ส่งออกจะถูกคืนไปที่เดิม เซฟที่มีอยู่จะถูกสำรองไว้ก่อนคัดลอก",,agvn_save_import_where
-52,"Bringing saves in, taking them out, backing them up","The app doesn't know where this game keeps its saves yet. Open the game, save once, then try again.",ยังไม่รู้ว่าเกมนี้เก็บเซฟไว้ที่ไหน โปรดเปิดเกม เซฟหนึ่งครั้ง แล้วลองอีกครั้ง,,agvn_save_import_unknown
-53,"Bringing saves in, taking them out, backing them up",Nothing imported: the file you picked isn't a save of this game.,ไม่มีไฟล์ถูกนำเข้า: ไฟล์ที่เลือกไม่ใช่เซฟของเกมนี้,,agvn_save_import_none
-54,"Bringing saves in, taking them out, backing them up","Imported %1$d save files to:
+51,"Bringing saves in, taking them out, backing them up","The app doesn't know where this game keeps its saves yet. Open the game, save once, then try again.",ยังไม่รู้ว่าเกมนี้เก็บเซฟไว้ที่ไหน โปรดเปิดเกม เซฟหนึ่งครั้ง แล้วลองอีกครั้ง,,agvn_save_import_unknown
+52,"Bringing saves in, taking them out, backing them up",Nothing imported: the file you picked isn't a save of this game.,ไม่มีไฟล์ถูกนำเข้า: ไฟล์ที่เลือกไม่ใช่เซฟของเกมนี้,,agvn_save_import_none
+53,"Bringing saves in, taking them out, backing them up","Imported %1$d save files to:
 %2$s","นำเข้าไฟล์เซฟ %1$d ไฟล์แล้ว ไปที่:
 %2$s",,agvn_save_imported
-55,"Bringing saves in, taking them out, backing them up","Old saves were backed up to:
+54,"Bringing saves in, taking them out, backing them up","Old saves were backed up to:
 %1$s","เซฟเก่าถูกสำรองไว้ที่:
 %1$s",,agvn_save_imported_backup
-56,"Bringing saves in, taking them out, backing them up","Exported %1$d save files to:
+55,"Bringing saves in, taking them out, backing them up","Exported %1$d save files to:
 %2$s
 
 Copy this .zip to another phone and use ""Import saves"" to keep playing.","ส่งออกไฟล์เซฟ %1$d ไฟล์แล้ว ไปที่:
 %2$s
 
 คัดลอกไฟล์ .zip นี้ไปยังเครื่องอื่น แล้วใช้ ""นำเข้าเซฟ"" เพื่อเล่นต่อ",,agvn_save_exported
-57,"Bringing saves in, taking them out, backing them up",No saves to export yet. Play and save the game first.,ยังไม่มีเซฟให้ส่งออก โปรดเล่นและเซฟเกมก่อน,,agvn_save_export_empty
-58,"Bringing saves in, taking them out, backing them up","No save files in the game folder yet. Saves made with AGVN before 0.1.24 are still in the app's browser: open the game once so the app copies them into the game's save folder, then export again.",ยังไม่มีไฟล์เซฟในโฟลเดอร์เกม เซฟที่เล่นด้วย AGVN ก่อนเวอร์ชัน 0.1.24 ยังอยู่ในเบราว์เซอร์ของแอป: เปิดเกมหนึ่งครั้งเพื่อให้แอปคัดลอกไปไว้ในโฟลเดอร์เซฟของเกม แล้วส่งออกอีกครั้ง,,agvn_save_export_empty_html
-59,"Bringing saves in, taking them out, backing them up","This game also keeps data in another part of the app's browser, which the app cannot export or import yet, so some saves may still be there. Do not clear the app's data, or you may lose them.",เกมนี้ยังเก็บข้อมูลไว้อีกที่หนึ่งในเบราว์เซอร์ของแอป ซึ่งแอปยังส่งออกหรือนำเข้าไม่ได้ จึงอาจยังมีเซฟอยู่ที่นั่น อย่าล้างข้อมูลของแอป ไม่เช่นนั้นเซฟเหล่านี้อาจหาย,,agvn_save_html_note
-60,"Bringing saves in, taking them out, backing them up",Could not handle saves: %1$s,จัดการเซฟไม่สำเร็จ: %1$s,,agvn_save_error
-61,"Bringing saves in, taking them out, backing them up","If you have a .zip made by ""Back up now"" or ""Export saves"", you can pick it right away.","ถ้ามีไฟล์ .zip จาก ""สำรองตอนนี้"" หรือ ""ส่งออกเซฟ"" เลือกได้เลย",,agvn_nc_luu_import_zip
-62,"Bringing saves in, taking them out, backing them up","Saves made in Lite Run open only in Lite Run, and ""%1$s"" now runs with Windows. To go on with them: Library → hold the game → ""Run mode"", then pick Lite Run.","เซฟที่เล่นในโหมดเบาเปิดได้เฉพาะในโหมดเบา แต่ตอนนี้ ""%1$s"" รันด้วย Windows ถ้าต้องการเล่นต่อจากเซฟนั้น: คลัง → กดค้างที่เกม → ""วิธีรัน"" แล้วเลือกโหมดเบา",,agvn_nc_luu_light_only
-63,"Bringing saves in, taking them out, backing them up",Import saves,นำเข้าเซฟ,,agvn_save_import
-64,"Bringing saves in, taking them out, backing them up",Export saves,ส่งออกเซฟ,,agvn_save_export
-65,"Bringing saves in, taking them out, backing them up",Auto backup,สำรองอัตโนมัติ,,agvn_ui_library_auto_backup
-66,"Bringing saves in, taking them out, backing them up",On for every game in Settings. Every game is backed up when you quit it.,เปิดไว้สำหรับทุกเกมในตั้งค่า ทุกเกมจะถูกสำรองเมื่อออกจากเกม,,agvn_ui_library_saves_global_on
-67,"Bringing saves in, taking them out, backing them up",Find and back up saves each time you quit a game,ค้นหาและสำรองเซฟทุกครั้งที่ออกจากเกม,,agvn_settings_saves_all_summary
-68,"Bringing saves in, taking them out, backing them up",No backup yet,ยังไม่มีข้อมูลสำรอง,,agvn_ui_library_no_backup
-69,"Bringing saves in, taking them out, backing them up",The game's own save folder was not found yet. A manual backup will save the whole Wine profile.,ยังไม่พบโฟลเดอร์เซฟของเกมนี้ การสำรองเองจะบันทึกโปรไฟล์ Wine ทั้งหมด,,agvn_ui_library_no_own_folder_whole
-70,"Bringing saves in, taking them out, backing them up",Backup done: %1$d file(s).,สำรองเสร็จ: %1$d ไฟล์,,agvn_ui_library_backup_done
-71,"Bringing saves in, taking them out, backing them up","Backup done: %1$d file(s). The app is not sure which folder has the saves, so the whole Wine profile was backed up.",สำรองเสร็จ: %1$d ไฟล์ แอปไม่แน่ใจว่าเซฟอยู่ในโฟลเดอร์ไหน จึงสำรองโปรไฟล์ Wine ทั้งหมด,,agvn_ui_library_backup_done_whole
-72,"Bringing saves in, taking them out, backing them up",Backup failed: %1$s,สำรองไม่สำเร็จ: %1$s,,agvn_ui_library_backup_failed
-73,"Bringing saves in, taking them out, backing them up",Back up now,สำรองตอนนี้,,agvn_ui_library_backup_now
-74,Saves when a game moves or changes,"Added ""%1$s"". It is a new version of ""%2$s"": it shares saves with the old one.","เพิ่ม ""%1$s"" แล้ว นี่คือเวอร์ชันใหม่ของ ""%2$s"": เกมใช้เซฟร่วมกับเวอร์ชันเก่า",,agvn_import_new_version
-75,Saves when a game moves or changes,"The saves of ""%1$s"" could not be copied to the new version, maybe because the phone is full. They are all still in the old version.
+56,"Bringing saves in, taking them out, backing them up",No saves of this game yet. Play and save the game first.,ยังไม่พบเซฟของเกมนี้ โปรดเล่นและเซฟเกมก่อน,,agvn_save_export_empty
+57,"Bringing saves in, taking them out, backing them up","No save files in the game folder yet. Saves made with AGVN before 0.1.24 are still in the app's browser: open the game once so the app copies them into the game's save folder, then export again.",ยังไม่มีไฟล์เซฟในโฟลเดอร์เกม เซฟที่เล่นด้วย AGVN ก่อนเวอร์ชัน 0.1.24 ยังอยู่ในเบราว์เซอร์ของแอป: เปิดเกมหนึ่งครั้งเพื่อให้แอปคัดลอกไปไว้ในโฟลเดอร์เซฟของเกม แล้วส่งออกอีกครั้ง,,agvn_save_export_empty_html
+58,"Bringing saves in, taking them out, backing them up","This game also keeps data in another part of the app's browser, which the app cannot export or import yet, so some saves may still be there. Do not clear the app's data, or you may lose them.",เกมนี้ยังเก็บข้อมูลไว้อีกที่หนึ่งในเบราว์เซอร์ของแอป ซึ่งแอปยังส่งออกหรือนำเข้าไม่ได้ จึงอาจยังมีเซฟอยู่ที่นั่น อย่าล้างข้อมูลของแอป ไม่เช่นนั้นเซฟเหล่านี้อาจหาย,,agvn_save_html_note
+59,"Bringing saves in, taking them out, backing them up",Could not handle saves: %1$s,จัดการเซฟไม่สำเร็จ: %1$s,,agvn_save_error
+60,"Bringing saves in, taking them out, backing them up","If you have a .zip made by ""Back up now"" or ""Export saves"", you can pick it right away.","ถ้ามีไฟล์ .zip จาก ""สำรองตอนนี้"" หรือ ""ส่งออกเซฟ"" เลือกได้เลย",,agvn_nc_luu_import_zip
+61,"Bringing saves in, taking them out, backing them up","Saves made in Lite Run open only in Lite Run, and ""%1$s"" now runs with Windows. To go on with them: Library → hold the game → ""Run mode"", then pick Lite Run.","เซฟที่เล่นในโหมดเบาเปิดได้เฉพาะในโหมดเบา แต่ตอนนี้ ""%1$s"" รันด้วย Windows ถ้าต้องการเล่นต่อจากเซฟนั้น: คลังเกม → กดค้างที่เกม → ""วิธีรัน"" แล้วเลือกโหมดเบา",,agvn_nc_luu_light_only
+62,"Bringing saves in, taking them out, backing them up",Import saves,นำเข้าเซฟ,,agvn_save_import
+63,"Bringing saves in, taking them out, backing them up",Export saves,ส่งออกเซฟ,,agvn_save_export
+64,"Bringing saves in, taking them out, backing them up",Auto backup,สำรองอัตโนมัติ,,agvn_ui_library_auto_backup
+65,"Bringing saves in, taking them out, backing them up","After each time you play, back up the game's saves if they changed",หลังเล่นทุกครั้ง สำรองเซฟของเกมถ้ามีการเปลี่ยนแปลง,,agvn_settings_saves_all_summary
+66,"Bringing saves in, taking them out, backing them up",No backup yet,ยังไม่มีข้อมูลสำรอง,,agvn_ui_library_no_backup
+67,"Bringing saves in, taking them out, backing them up",Back up now,สำรองตอนนี้,,agvn_ui_library_backup_now
+68,Saves when a game moves or changes,"Added ""%1$s"". It is a new version of ""%2$s"": it shares saves with the old one.","เพิ่ม ""%1$s"" แล้ว นี่คือเวอร์ชันใหม่ของ ""%2$s"": เกมใช้เซฟร่วมกับเวอร์ชันเก่า",,agvn_import_new_version
+69,Saves when a game moves or changes,"The saves of ""%1$s"" could not be copied to the new version, maybe because the phone is full. They are all still in the old version.
 
 Free up some space, tap ⋮ on the old version and pick ""Export saves"", then use ""Import saves"" on the new one.","คัดลอกเซฟของ ""%1$s"" ไปเวอร์ชันใหม่ไม่ได้ อาจเพราะพื้นที่ในเครื่องเต็ม เซฟยังอยู่ครบในเวอร์ชันเก่า
 
 โปรดลบข้อมูลบางส่วน กด ⋮ บนเวอร์ชันเก่าแล้วเลือก ""ส่งออกเซฟ"" จากนั้นใช้ ""นำเข้าเซฟ"" ที่เวอร์ชันใหม่",,agvn_nc_luu_version_failed
-76,Saves when a game moves or changes,"The saves could not be copied, so the game was not moved to the other Wine. It runs as before and no save is lost. Free up some space on the phone and try again.",คัดลอกเซฟไม่ได้ จึงยังไม่ได้ย้ายเกมไปใช้ Wine ตัวอื่น เกมยังรันเหมือนเดิมและเซฟไม่หาย โปรดลบข้อมูลบางส่วนให้เครื่องมีที่ว่างเพิ่มแล้วลองอีกครั้ง,,agvn_nc_luu_not_moved
-77,Saves when a game moves or changes,The game could not be moved. Your phone's storage may be full: free some space and try again. The game and your saves are still where they were.,ย้ายเกมไม่สำเร็จ ที่เก็บข้อมูลของเครื่องอาจเต็ม ลองลบบางอย่างออกแล้วลองใหม่ เกมและเซฟยังอยู่ที่เดิม,,agvn_nc_lib_move_failed
-78,Saves when a game moves or changes,"The game is in “%1$s” now. The app does not know where this game keeps its saves, so they may still be in “%2$s”. If the game starts without your saves, move it back there.",ย้ายเกมไปที่ “%1$s” แล้ว แอปไม่ทราบว่าเกมนี้เก็บเซฟไว้ที่ไหน เซฟจึงอาจยังอยู่ใน “%2$s” หากเปิดเกมแล้วไม่พบเซฟ ให้ย้ายเกมกลับไปที่นั่น,,agvn_nc_lib_move_saves_unknown
-79,Saves when a game moves or changes,"“%2$s” in the environment “%1$s” keeps its saves in the same place as this game. If you move this game there, the two share their saves, and the saves of this game may replace those of “%2$s”. To keep them separate, choose another environment.",“%2$s” ในสภาพแวดล้อม “%1$s” เก็บเซฟไว้ที่เดียวกับเกมนี้ หากย้ายเกมนี้ไปที่นั่น ทั้งสองเกมจะใช้เซฟร่วมกัน และเซฟของเกมนี้อาจแทนที่เซฟของ “%2$s” หากต้องการให้แต่ละเกมมีเซฟของตัวเอง ให้เลือกสภาพแวดล้อมอื่น,,agvn_nc_lib_move_shared
-80,Saves when a game moves or changes,"The app's new Wine (Proton 10) can play this kind of movie. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).","Wine ใหม่ของแอป (Proton 10) เล่นวิดีโอแบบนี้ได้ เลือก ""รันอีกครั้งด้วย Wine ใหม่"": เกมจะเปิดใหม่บน Wine ใหม่ เซฟจะตามไปด้วย (ครั้งแรกแอปต้องติดตั้ง Wine ใหม่ ประมาณ 1 นาที)",,agvn_movie_wine10
-81,Saves when a game moves or changes,"The app's newest Wine (Proton 11) has newer movie code and may play this movie. Choose ""Run again with Proton 11"": the app downloads Proton 11 once (over 100 MB), installs it (about 1.3 GB free needed) and opens the game again on it; saves come along. If it is no better, the game can go back to the Wine it had.","Wine รุ่นใหม่สุดของแอป (Proton 11) มีส่วนเล่นวิดีโอที่ใหม่กว่า และอาจเล่นวิดีโอนี้ได้ เลือก ""รันใหม่ด้วย Proton 11"": แอปจะดาวน์โหลด Proton 11 หนึ่งครั้ง (มากกว่า 100 MB) ติดตั้ง (ต้องมีที่ว่างประมาณ 1.3 GB) แล้วเปิดเกมใหม่บนนั้น เซฟจะตามไปด้วย ถ้าไม่ดีขึ้น เกมกลับไปใช้ Wine ตัวก่อนหน้าได้",,agvn_movie_wine11
-82,Saves when a game moves or changes,"The app's new Wine (Proton 10) may get past this. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).","Wine ใหม่ของแอป (Proton 10) อาจผ่านจุดนี้ไปได้ เลือก ""รันอีกครั้งด้วย Wine ใหม่"": เกมจะเปิดใหม่บน Wine ใหม่ เซฟจะตามไปด้วย (ครั้งแรกแอปต้องติดตั้ง Wine ใหม่ ประมาณ 1 นาที)",,agvn_nc_movie_over_wine10
-83,What was not saved is lost,"Wine's old way of reading movies can open this kind. Pick ""Restart, read movies the old way"": the game closes and reopens; unsaved progress will be lost.","วิธีอ่านวิดีโอแบบเก่าของ Wine เปิดวิดีโอแบบนี้ได้ เลือก ""รันอีกครั้ง อ่านวิดีโอแบบเก่า"": เกมจะปิดแล้วเปิดใหม่ ส่วนที่เล่นไปแต่ยังไม่เซฟจะหายไป",,agvn_movie_open_old
-84,What was not saved is lost,"Usually the game marks its textures as ""shared"". Restarting with the driver's shared memory off makes the game create normal textures. Unsaved progress will be lost.","มักเป็นเท็กซ์เจอร์ที่เกมทำเครื่องหมายว่า ""แชร์"" ถ้ารันใหม่โดยปิดหน่วยความจำแชร์ของไดรเวอร์ เกมจะสร้างเท็กซ์เจอร์แบบปกติแทน ส่วนที่เล่นไปแต่ยังไม่เซฟจะหายไป",,agvn_gpu_refused_fix
-85,What was not saved is lost,"Save your game first, then tap ""%1$s"". Anything not saved will be lost.","เซฟเกมก่อน แล้วแตะ ""%1$s"" ส่วนที่ยังไม่เซฟจะหายไป",,agvn_nc_quality_save_first
-86,What was not saved is lost,The game starts over from its first screen. Anything you haven't saved is lost.,เกมจะเปิดใหม่ตั้งแต่ต้น ส่วนที่ยังไม่ได้เซฟจะหายไป,,agvn_nc_reload_detail
-87,What was not saved is lost,The app kept the place where you were at %1$s. Your own saves are unchanged.,แอปเก็บจุดที่คุณเล่นอยู่เมื่อ %1$s ไว้ให้ เซฟของคุณยังอยู่ครบเหมือนเดิม,,agvn_nc_resume_detail
-88,What was not saved is lost,Could not go back to where you were. Please load your own save.,กลับไปจุดที่ค้างไว้ไม่ได้ โปรดโหลดเซฟของคุณเอง,,agvn_nc_resume_failed
-89,What was not saved is lost,You can't save here,ช่วงนี้ยังบันทึกไม่ได้,,agvn_nc_read_no_save
-90,Updating or reinstalling the app,"New version: %1$s (%2$s)
+70,Saves when a game moves or changes,"The saves could not be copied, so the game was not moved to the other Wine. It runs as before and no save is lost. Free up some space on the phone and try again.",คัดลอกเซฟไม่ได้ จึงยังไม่ได้ย้ายเกมไปใช้ Wine ตัวอื่น เกมยังรันเหมือนเดิมและเซฟไม่หาย โปรดลบข้อมูลบางส่วนให้เครื่องมีที่ว่างเพิ่มแล้วลองอีกครั้ง,,agvn_nc_luu_not_moved
+71,Saves when a game moves or changes,The game could not be moved. Your phone's storage may be full: free some space and try again. The game and your saves are still where they were.,ย้ายเกมไม่สำเร็จ ที่เก็บข้อมูลของเครื่องอาจเต็ม ลองลบบางอย่างออกแล้วลองใหม่ เกมและเซฟยังอยู่ที่เดิม,,agvn_nc_lib_move_failed
+72,Saves when a game moves or changes,"The game is in “%1$s” now. The app does not know where this game keeps its saves, so they may still be in “%2$s”. If the game starts without your saves, move it back there.",ย้ายเกมไปที่ “%1$s” แล้ว แอปไม่ทราบว่าเกมนี้เก็บเซฟไว้ที่ไหน เซฟจึงอาจยังอยู่ใน “%2$s” หากเปิดเกมแล้วไม่พบเซฟ ให้ย้ายเกมกลับไปที่นั่น,,agvn_nc_lib_move_saves_unknown
+73,Saves when a game moves or changes,"“%2$s” in the environment “%1$s” keeps its saves in the same place as this game. If you move this game there, the two share their saves, and the saves of this game may replace those of “%2$s”. To keep them separate, choose another environment.",“%2$s” ในสภาพแวดล้อม “%1$s” เก็บเซฟไว้ที่เดียวกับเกมนี้ หากย้ายเกมนี้ไปที่นั่น ทั้งสองเกมจะใช้เซฟร่วมกัน และเซฟของเกมนี้อาจแทนที่เซฟของ “%2$s” หากต้องการให้แต่ละเกมมีเซฟของตัวเอง ให้เลือกสภาพแวดล้อมอื่น,,agvn_nc_lib_move_shared
+74,Saves when a game moves or changes,"The app's new Wine (Proton 10) can play this kind of movie. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).","Wine ใหม่ของแอป (Proton 10) เล่นวิดีโอแบบนี้ได้ เลือก ""รันอีกครั้งด้วย Wine ใหม่"": เกมจะเปิดใหม่บน Wine ใหม่ เซฟจะตามไปด้วย (ครั้งแรกแอปต้องติดตั้ง Wine ใหม่ ประมาณ 1 นาที)",,agvn_movie_wine10
+75,Saves when a game moves or changes,"The app's newest Wine (Proton 11) has newer movie code and may play this movie. Choose ""Run again with Proton 11"": the app downloads Proton 11 once (over 100 MB), installs it (about 1.3 GB free needed) and opens the game again on it; saves come along. If it is no better, the game can go back to the Wine it had.","Wine รุ่นใหม่สุดของแอป (Proton 11) มีส่วนเล่นวิดีโอที่ใหม่กว่า และอาจเล่นวิดีโอนี้ได้ เลือก ""รันใหม่ด้วย Proton 11"": แอปจะดาวน์โหลด Proton 11 หนึ่งครั้ง (มากกว่า 100 MB) ติดตั้ง (ต้องมีที่ว่างประมาณ 1.3 GB) แล้วเปิดเกมใหม่บนนั้น เซฟจะตามไปด้วย ถ้าไม่ดีขึ้น เกมกลับไปใช้ Wine ตัวก่อนหน้าได้",,agvn_movie_wine11
+76,Saves when a game moves or changes,"The app's new Wine (Proton 10) may get past this. Pick ""Restart with the new Wine"": the game reopens on the new Wine and your saves come along (the first time, the app installs the new Wine, about 1 minute).","Wine ใหม่ของแอป (Proton 10) อาจผ่านจุดนี้ไปได้ เลือก ""รันอีกครั้งด้วย Wine ใหม่"": เกมจะเปิดใหม่บน Wine ใหม่ เซฟจะตามไปด้วย (ครั้งแรกแอปต้องติดตั้ง Wine ใหม่ ประมาณ 1 นาที)",,agvn_nc_movie_over_wine10
+77,What was not saved is lost,"Wine's old way of reading movies can open this kind. Pick ""Restart, read movies the old way"": the game closes and reopens; unsaved progress will be lost.","วิธีอ่านวิดีโอแบบเก่าของ Wine เปิดวิดีโอแบบนี้ได้ เลือก ""รันอีกครั้ง อ่านวิดีโอแบบเก่า"": เกมจะปิดแล้วเปิดใหม่ ส่วนที่เล่นไปแต่ยังไม่เซฟจะหายไป",,agvn_movie_open_old
+78,What was not saved is lost,"Usually the game marks its textures as ""shared"". Restarting with the driver's shared memory off makes the game create normal textures. Unsaved progress will be lost.","มักเป็นเท็กซ์เจอร์ที่เกมทำเครื่องหมายว่า ""แชร์"" ถ้ารันใหม่โดยปิดหน่วยความจำแชร์ของไดรเวอร์ เกมจะสร้างเท็กซ์เจอร์แบบปกติแทน ส่วนที่เล่นไปแต่ยังไม่เซฟจะหายไป",,agvn_gpu_refused_fix
+79,What was not saved is lost,"Save your game first, then tap ""%1$s"". Anything not saved will be lost.","เซฟเกมก่อน แล้วแตะ ""%1$s"" ส่วนที่ยังไม่เซฟจะหายไป",,agvn_nc_quality_save_first
+80,What was not saved is lost,The game starts over from its first screen. Anything you haven't saved is lost.,เกมจะเปิดใหม่ตั้งแต่ต้น ส่วนที่ยังไม่ได้เซฟจะหายไป,,agvn_nc_reload_detail
+81,What was not saved is lost,The app kept the place where you were at %1$s. Your own saves are unchanged.,แอปเก็บจุดที่คุณเล่นอยู่เมื่อ %1$s ไว้ให้ เซฟของคุณยังอยู่ครบเหมือนเดิม,,agvn_nc_resume_detail
+82,What was not saved is lost,Could not go back to where you were. Please load your own save.,กลับไปจุดที่ค้างไว้ไม่ได้ โปรดโหลดเซฟของคุณเอง,,agvn_nc_resume_failed
+83,What was not saved is lost,You can't save here,ช่วงนี้ยังบันทึกไม่ได้,,agvn_nc_read_no_save
+84,Updating or reinstalling the app,"New version: %1$s (%2$s)
 Current version: %3$s
 
 %4$sYour games, saves and settings stay as they are. The file is large, so Wi-Fi is best.","เวอร์ชันใหม่: %1$s (%2$s)
 เวอร์ชันที่ใช้อยู่: %3$s
 
 %4$sเกม เซฟ และการตั้งค่าจะยังอยู่ครบ ไฟล์ค่อนข้างใหญ่ ควรใช้ Wi-Fi",,agvn_update_available
-91,Updating or reinstalling the app,"Install it now? Your games, saves and settings stay as they are.",ติดตั้งตอนนี้เลยไหม เกม เซฟ และการตั้งค่ายังอยู่เหมือนเดิม,,agvn_nc_update_ready_ask
-92,Updating or reinstalling the app,"You can leave the app or turn the screen off, the download goes on. Do not swipe AGVN Player away.",คุณออกจากแอปหรือปิดหน้าจอได้ การดาวน์โหลดจะทำงานต่อ อย่าปัด AGVN Player ทิ้ง,,agvn_nc_update_note
-93,Updating or reinstalling the app,"The app's install package is damaged or incomplete. Download AGVN Player again and install it over this app, without uninstalling it. If it still fails, tap ""Send logs"".","ไฟล์ติดตั้งของแอปเสียหายหรือไม่ครบ ดาวน์โหลด AGVN Player ใหม่แล้วติดตั้งทับแอปนี้ โดยไม่ต้องถอนแอป ถ้ายังไม่ได้ ให้กด ""ส่งล็อก""",,agvn_nc_setup_damaged
-94,Updating or reinstalling the app,Do you want to reinstall imagefs? This restores the system files; your environments won't change.,ต้องการติดตั้ง imagefs ใหม่ไหม? การทำเช่นนี้จะกู้คืนไฟล์ระบบ สภาพแวดล้อมของคุณจะไม่ถูกเปลี่ยนแปลง,,do_you_want_to_reinstall_imagefs
-95,Updating or reinstalling the app,The phone has %1$s free; about %2$s is needed to download and install the new version. Free up some space and try again.,เครื่องเหลือพื้นที่ว่าง %1$s ต้องใช้ประมาณ %2$s เพื่อดาวน์โหลดและติดตั้งเวอร์ชันใหม่ โปรดลบข้อมูลบางส่วนแล้วลองใหม่,,agvn_update_no_space
-96,"Room on the phone, broken files","These game files are missing data, usually because copying or unzipping didn't finish. The game won't open:
+85,Updating or reinstalling the app,"Install it now? Your games, saves and settings stay as they are.",ติดตั้งตอนนี้เลยไหม เกม เซฟ และการตั้งค่ายังอยู่เหมือนเดิม,,agvn_nc_update_ready_ask
+86,Updating or reinstalling the app,"You can leave the app or turn the screen off, the download goes on. Do not swipe AGVN Player away.",คุณออกจากแอปหรือปิดหน้าจอได้ การดาวน์โหลดจะทำงานต่อ อย่าปัด AGVN Player ทิ้ง,,agvn_nc_update_note
+87,Updating or reinstalling the app,"The app's install package is damaged or incomplete. Download AGVN Player again and install it over this app, without uninstalling it. If it still fails, tap ""Send logs"".","ไฟล์ติดตั้งของแอปเสียหายหรือไม่ครบ ดาวน์โหลด AGVN Player ใหม่แล้วติดตั้งทับแอปนี้ อย่าถอนการติดตั้งแอป ถ้ายังไม่ได้ ให้กด ""ส่งล็อก""",,agvn_nc_setup_damaged
+88,Updating or reinstalling the app,Do you want to reinstall imagefs? This restores the system files; your environments won't change.,ต้องการติดตั้ง imagefs ใหม่ไหม? การทำเช่นนี้จะกู้คืนไฟล์ระบบ สภาพแวดล้อมของคุณจะไม่ถูกเปลี่ยนแปลง,,do_you_want_to_reinstall_imagefs
+89,Updating or reinstalling the app,The phone has %1$s free; about %2$s is needed to download and install the new version. Free up some space and try again.,เครื่องเหลือพื้นที่ว่าง %1$s ต้องใช้ประมาณ %2$s เพื่อดาวน์โหลดและติดตั้งเวอร์ชันใหม่ โปรดลบข้อมูลบางส่วนแล้วลองใหม่,,agvn_update_no_space
+90,"Room on the phone, broken files","These game files are missing data, usually because copying or unzipping didn't finish. The game won't open:
 
 %1$s
 
@@ -157,7 +155,7 @@ Delete the game folder, then copy or unzip it again. When unzipping, leave enoug
 %1$s
 
 โปรดลบโฟลเดอร์เกมแล้วคัดลอกหรือแตกไฟล์ใหม่ ระหว่างแตกไฟล์ ให้มีพื้นที่ว่างพอ เปิดหน้าจอค้างไว้ และรอจนเสร็จ 100%%",,agvn_broken_files_message
-97,"Room on the phone, broken files","The game's file %1$s is missing, empty or damaged, so the game may not run. The fault is in the downloaded game files (an incomplete download, or unpacking that was cut short), not in the app or the phone. To fix it: delete the game folder and the old archive, download again, unpack, then add the game again.",ไฟล์ %1$s ของเกมหายไป ว่างเปล่า หรือเสียหาย เกมจึงอาจรันไม่ได้ ปัญหาอยู่ที่ไฟล์เกมที่ดาวน์โหลดมา (ดาวน์โหลดไม่ครบ หรือแตกไฟล์ค้างกลางคัน) ไม่ใช่ที่แอปหรือเครื่อง วิธีแก้: ลบโฟลเดอร์เกมและไฟล์บีบอัดเดิม ดาวน์โหลดใหม่ แตกไฟล์ แล้วเพิ่มเกมอีกครั้ง,,agvn_html_broken_message
-98,"Room on the phone, broken files","Not enough free space: about %1$s more is needed. Delete some apps, photos or videos, then try again.",พื้นที่ว่างไม่พอ ยังขาดอีกประมาณ %1$s ลบแอป รูป หรือวิดีโอบางส่วนแล้วลองใหม่,,agvn_unpack_err_no_space
-99,"Room on the phone, broken files","Delete the old archive and download it again with Cốc Cốc or ADM. While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off.",ลบไฟล์บีบอัดเดิม แล้วดาวน์โหลดใหม่ด้วย Cốc Cốc หรือ ADM ระหว่างดาวน์โหลด อย่าสลับไปมาระหว่างแท็บหรือแอปอื่น และเปิดหน้าจอค้างไว้เพื่อไม่ให้การดาวน์โหลดถูกตัด,,agvn_redownload
-100,"Room on the phone, broken files","The phone's storage is full, so the game couldn't write its files. Delete some files, then open the game again.",พื้นที่เก็บข้อมูลของเครื่องเต็ม เกมจึงเขียนไฟล์ไม่ได้ ลบไฟล์บางส่วนแล้วเปิดเกมใหม่,,agvn_nc_light_fail_storage
+91,"Room on the phone, broken files","The game's file %1$s is missing, empty or damaged, so the game may not run. The fault is in the downloaded game files (an incomplete download, or unpacking that was cut short), not in the app or the phone. To fix it: delete the game folder and the old archive, download again, unpack, then add the game again.",ไฟล์ %1$s ของเกมหายไป ว่างเปล่า หรือเสียหาย เกมจึงอาจรันไม่ได้ ปัญหาอยู่ที่ไฟล์เกมที่ดาวน์โหลดมา (ดาวน์โหลดไม่ครบ หรือแตกไฟล์ค้างกลางคัน) ไม่ใช่ที่แอปหรือเครื่อง วิธีแก้: ลบโฟลเดอร์เกมและไฟล์บีบอัดเดิม ดาวน์โหลดใหม่ แตกไฟล์ แล้วเพิ่มเกมอีกครั้ง,,agvn_html_broken_message
+92,"Room on the phone, broken files","Not enough free space: about %1$s more is needed. Delete some apps, photos or videos, then try again.",พื้นที่ว่างไม่พอ ยังขาดอีกประมาณ %1$s ลบแอป รูป หรือวิดีโอบางส่วนแล้วลองใหม่,,agvn_unpack_err_no_space
+93,"Room on the phone, broken files","Delete the old archive and download it again with Cốc Cốc or ADM. While downloading, don't switch between tabs or other apps, and keep the screen on so the download isn't cut off.",ลบไฟล์บีบอัดเดิม แล้วดาวน์โหลดใหม่ด้วย Cốc Cốc หรือ ADM ระหว่างดาวน์โหลด อย่าสลับไปมาระหว่างแท็บหรือแอปอื่น และเปิดหน้าจอค้างไว้เพื่อไม่ให้การดาวน์โหลดถูกตัด,,agvn_redownload
+94,"Room on the phone, broken files","The phone's storage is full, so the game couldn't write its files. Delete some files, then open the game again.",พื้นที่เก็บข้อมูลของเครื่องเต็ม เกมจึงเขียนไฟล์ไม่ได้ ลบไฟล์บางส่วนแล้วเปิดเกมใหม่,,agvn_nc_light_fail_storage
