@@ -70,6 +70,7 @@ final class AgvnFixApply {
             case "dxvk-arm64ec":
             case AgvnSarek.ID: // the start from the library downloads and installs it first (AgvnSarek.prepare)
                 s.putExtra("dxwrapperConfig", AgvnFixEdits.withConfigValue(AgvnFixes.dxvkConfig(s), "version", fix.to, ','));
+                AgvnBcnLayer.follow(s, AgvnDeviceFacts.gpu(a), fix.to); // on a Mali: what unpacks this one's textures
                 break;
             case "driver-other":
                 s.putExtra("graphicsDriverConfig", AgvnFixEdits.withConfigValue(AgvnFixes.driverConfig(s), "version", fix.to, ';'));

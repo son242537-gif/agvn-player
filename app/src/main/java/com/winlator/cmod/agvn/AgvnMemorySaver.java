@@ -72,9 +72,9 @@ public final class AgvnMemorySaver {
     }
 
     /** The Unreal texture pool (MB, 0: the game's own) for a step's {@code poolMb}: Siêu nhẹ's if tight, BCn's part. */
-    static int ueTexturePool(int poolMb, boolean tight, boolean bcnUnpacked) {
+    static int ueTexturePool(int poolMb, boolean tight, int bcnGrows) {
         int lowest = AgvnQuality.Level.LOWEST.texturePool;
-        return AgvnBcn.texturePool(tight ? (poolMb > 0 ? Math.min(poolMb, lowest) : lowest) : poolMb, bcnUnpacked);
+        return AgvnBcn.texturePool(tight ? (poolMb > 0 ? Math.min(poolMb, lowest) : lowest) : poolMb, bcnGrows);
     }
 
     /** True when {@code why} ({@link #EXTRA_RAM_SHORT_WHY}) is the GPU's tiler memory: the phone had RAM left. */

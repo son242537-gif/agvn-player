@@ -91,7 +91,7 @@ app ghi được từ bên ngoài game cho phần này.
   - Còn hai mục bớt được bộ nhớ thật, app cố ý không dùng. `d3d11.disableMsaa` bỏ khử răng cưa, hình xấu đi, và chỉ game
     có bật khử răng cưa mới bớt. `d3d9.evictManagedOnUnlock` bỏ bản sao texture ở RAM, rồi chép ngược từ GPU về khi game
     cần lại: trên Mali, texture nén đã được giải ra lớn gấp 4–8 lần mà hai bộ giải của app chỉ lo chiều chép lên, nên chép
-    ngược sẽ ghi tràn ra ngoài vùng nhớ của game.
+    ngược sẽ ghi tràn ra ngoài vùng nhớ của game (bộ giải mới `libagvnbcn.so` thì bỏ lệnh chép ngược đó).
   - Trên máy Mali, phần bớt RAM còn lại là của engine (Unity, Unreal, Ren'Py) và của FEX. Muốn bớt ở lớp DirectX thì phải
     đổi DXVK: DXVK-Sarek có cách chia bộ nhớ mới, đang chờ đăng (`hieu-nang-moi-may.md`).
 - **Ren'Py:**
@@ -107,8 +107,8 @@ app ghi được từ bên ngoài game cho phần này.
 - **Unreal trên driver của máy:**
   - Unreal tính texture theo cỡ nén BCn. Driver của máy (Mali, và Qualcomm khi không dùng Turnip) không đọc được BCn,
     nên wrapper giải nén texture ra lớn gấp 4–8 lần. Texture pool vì vậy chiếm RAM gấp ít nhất 4 lần con số đặt.
-  - AGVN đặt pool bằng một phần tư mức của thanh, ít nhất 64 MB và không lớn hơn mức gốc (`AgvnBcn.texturePool`).
-    Turnip đọc BCn trực tiếp nên giữ nguyên mức.
+  - AGVN đặt pool bằng một phần tư mức của thanh, ít nhất 64 MB và không lớn hơn mức gốc (`AgvnBcn.texturePool`). Game
+    dùng "Kiểu giả lập BCn: astc" thì bằng một nửa. Turnip đọc BCn trực tiếp nên giữ nguyên mức.
   - Ví dụ ngày 05/10: Legend Cleaner (Unreal) trên máy Mali-G610 7,2 GB lên 4,1 GB khi đang tải rồi bị tắt vì hết RAM.
   - Đổi lại, texture của game Unreal trên các máy này mờ hơn. Mức mới chưa được đo trên máy thật.
 - **FEX (bộ dịch lệnh CPU), chỉ cho game từng hết RAM:**
@@ -204,7 +204,8 @@ khi đã tiết kiệm như vậy thì "Tự sửa lỗi" không đề nghị h�
     (`libvulkan_wrapper.so`, bằng CPU) và lớp `libbcn_layer.so` (bằng compute shader, bật khi `ENABLE_BCN_COMPUTE=1`).
     BC1 lớn gấp 8, BC2, BC3, BC7 gấp 4 ở cả hai. BC4, BC5 gấp 2 ở wrapper (ra R8, RG8), nhưng lớp compute giải mọi
     loại ra 4 kênh (RGBA8, BC6H ra RGBA16F). Phần này chỉ bớt khi game nạp ít texture hơn, hoặc texture nhỏ hơn (nửa
-    cỡ là một phần tư số điểm ảnh). Texture không nén (RGBA32) trên Mali tốn bằng BCn đã giải nén.
+    cỡ là một phần tư số điểm ảnh). Texture không nén (RGBA32) trên Mali tốn bằng BCn đã giải nén. Bộ giải thứ ba,
+    `libagvnbcn.so` (29/12/2026), chỉ chạy khi người chơi chọn; xem "Texture nén BCn với DXVK 2.x" trong `tu-sua-loi.md`.
   - Trong game, GPU Mali có `SystemInfo.graphicsDeviceVendor` là `ARM` (Player.log ghi `Vendor: ARM`). RAM của máy là
     `SystemInfo.systemMemorySize`.
   - `QualitySettings.masterTextureLimit` chỉ thu nhỏ texture có mipmap. Ảnh CG và sprite thường không có mipmap nên vẫn
@@ -225,8 +226,11 @@ khi đã tiết kiệm như vậy thì "Tự sửa lỗi" không đề nghị h�
   - `samplerLodBias` vẫn giữ nguyên texture đầy đủ trong bộ nhớ.
 - **VKD3D-Proton, Mesa, Turnip:** không có biến môi trường nào giới hạn bộ nhớ.
 - **Chưa làm, cần máy thật để đo:**
-  - Wrapper của GameNative đổi BCn sang ASTC thay vì giải nén ra RGBA8 (lớn gấp 4–8 lần). Cách này chỉ có ích với
-    driver không hỗ trợ BCn, như driver Qualcomm và Mali. Turnip hỗ trợ BCn sẵn.
+  - Đổi BCn sang ASTC thay vì giải nén ra RGBA8 (lớn gấp 4–8 lần), như wrapper của GameNative: app có rồi, từ 29/12/2026,
+    ở bộ giải `libagvnbcn.so` ("Kiểu giả lập BCn: astc"). Người chơi bật bằng nút "Nén lại ảnh của game" (`bcn-astc`) khi
+    game hết RAM trên máy Mali; không game nào tự bật. Cỡ của ảnh 256×256 (đo trên PC): BC1 32 KB, giải ra 256 KB, ASTC
+    64 KB; BC3 và BC7 64 KB, 256 KB, 64 KB; BC4 và BC5 gấp 2 ở cả hai kiểu của bộ giải này. Cần đo trên máy Mali: RAM và
+    FPS cùng một cảnh với `compute` và `astc`. Bớt RAM rõ mà không chậm thì mới tính tới việc đặt sẵn cho game mới.
   - Trên Mali, bộ giải BCn bằng compute và bộ giải BCn của wrapper đang cùng bật (`ENABLE_BCN_COMPUTE` và
     `WRAPPER_EMULATE_BCN=3`). Lớp compute giải BC4, BC5 ra RGBA8, tốn gấp đôi hoặc gấp bốn bộ giải của wrapper. Từ
     29/12/2026, game Windows bị tắt vì hết RAM trên máy Mali có thêm nút "Đổi cách giải nén ảnh" trong "Tự sửa lỗi"
@@ -235,8 +239,8 @@ khi đã tiết kiệm như vậy thì "Tự sửa lỗi" không đề nghị h�
     - Chỉ game có nhiều BC4, BC5 (thường là normal map của game 3D) mới bớt được RAM. Texture loại khác tốn bằng nhau.
     - Lúc nạp cảnh, bộ giải của wrapper giữ thêm một vùng đệm bằng cỡ đã giải nén cho mỗi lần chép, tới khi GPU chép
       xong. RAM lúc đó có thể cao hơn, và game nạp lâu hơn.
-    - Nút chỉ hiện khi game chạy DXVK 1.x. Cả hai bộ giải chỉ bắt lệnh `vkCmdCopyBufferToImage`, còn DXVK 2.3.1 chép
-      texture bằng `vkCmdCopyBufferToImage2`.
+    - Nút chỉ hiện khi game chạy DXVK 1.x với kiểu `compute`. Hai bộ giải này chỉ bắt lệnh `vkCmdCopyBufferToImage`, còn
+      DXVK 2.3.1 chép texture bằng `vkCmdCopyBufferToImage2`.
     - Cần đo: cùng một game 3D, cùng một cảnh, với từng kiểu: RAM khi đã vào màn chơi, RAM cao nhất lúc nạp, thời gian
       nạp. Bớt RAM rõ thì giữ nút; không bớt thì bỏ.
   - Cờ V8 `--optimize-for-size` cho game NW.js (RPG Maker MV/MZ, Tyrano).

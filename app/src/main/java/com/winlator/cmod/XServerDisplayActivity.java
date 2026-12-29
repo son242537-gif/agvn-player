@@ -2824,6 +2824,8 @@ public class XServerDisplayActivity extends AppCompatActivity {
         // AGVN: Turnip reads BCn textures itself; the wrapper's emulation only slows loading and costs RAM
         String bcnEmulation = com.winlator.cmod.agvn.AgvnBcn.effective(graphicsDriverConfig.get("bcnEmulation"), adrenoToolsDriverId);
         String bcnEmulationType = graphicsDriverConfig.get("bcnEmulationType");
+        // AGVN: a game set to the app's own unpacker (libagvnbcn.so): the two below stay off
+        if (com.winlator.cmod.agvn.AgvnBcnLayer.on(this, envVars, rootDir, bcnEmulation, bcnEmulationType)) bcnEmulation = "none";
 
         switch (bcnEmulation) {
             case "auto" -> {

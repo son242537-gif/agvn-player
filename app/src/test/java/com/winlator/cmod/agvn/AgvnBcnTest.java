@@ -24,19 +24,21 @@ public class AgvnBcnTest {
     }
 
     @Test
-    public void unpackedTexturesGetAQuarterOfTheUnrealPool() {
+    public void unpackedTexturesGetTheirPartOfTheUnrealPool() {
         // Legend Cleaner (Unreal) on a Mali-G610 with 7.2 GB, System driver: 4.1 GB while loading, then ended for memory
-        assertTrue(AgvnBcn.unpacked("auto", "System"));
-        assertTrue(AgvnBcn.unpacked("", "System")); // unset: the default, auto
-        assertTrue(AgvnBcn.unpacked("full", "v863"));
-        assertFalse(AgvnBcn.unpacked("auto", "turnip26.2.0"));
-        assertFalse(AgvnBcn.unpacked("none", "System"));
-        assertEquals(128, AgvnBcn.texturePool(512, true)); // Thấp
-        assertEquals(96, AgvnBcn.texturePool(384, true)); // Siêu nhẹ
-        assertEquals(AgvnBcn.MIN_POOL_MB, AgvnBcn.texturePool(200, true));
-        assertEquals("never larger", 48, AgvnBcn.texturePool(48, true));
-        assertEquals(512, AgvnBcn.texturePool(512, false)); // Turnip reads BCn as it is
-        assertEquals("the game's own pool", 0, AgvnBcn.texturePool(0, true));
+        assertEquals(4, AgvnBcn.grows("auto", "compute", "System"));
+        assertEquals("unset: the default, auto", 4, AgvnBcn.grows("", "", "System"));
+        assertEquals(4, AgvnBcn.grows("full", "compute2", "v863"));
+        assertEquals("packed again as ASTC", 2, AgvnBcn.grows("auto", "astc", "System"));
+        assertEquals("Turnip reads BCn as it is", 1, AgvnBcn.grows("auto", "astc", "turnip26.2.0"));
+        assertEquals(1, AgvnBcn.grows("none", "compute", "System"));
+        assertEquals(128, AgvnBcn.texturePool(512, 4)); // Thấp
+        assertEquals(96, AgvnBcn.texturePool(384, 4)); // Siêu nhẹ
+        assertEquals(192, AgvnBcn.texturePool(384, 2));
+        assertEquals(AgvnBcn.MIN_POOL_MB, AgvnBcn.texturePool(200, 4));
+        assertEquals("never larger", 48, AgvnBcn.texturePool(48, 4));
+        assertEquals(512, AgvnBcn.texturePool(512, 1));
+        assertEquals("the game's own pool", 0, AgvnBcn.texturePool(0, 4));
     }
 
     @Test

@@ -103,9 +103,9 @@ public final class PreLaunchCheck {
             File gameDir = new File(gameDirPath);
             String exe = shortcut.path.replace("\"", "");
             String relative = exe.startsWith(gameDir.getPath() + "/") ? exe.substring(gameDir.getPath().length() + 1) : exe;
-            boolean unpacked = unpacksBcn(ctx, shortcut);
+            int grows = bcnGrows(ctx, shortcut);
             int stepPool = parseInt(shortcut.getExtra(AgvnGameImporter.EXTRA_TEXTURE_POOL, "0"));
-            int pool = AgvnMemorySaver.ueTexturePool(stepPool, AgvnMemorySaver.ranOut(shortcut), unpacked);
+            int pool = AgvnMemorySaver.ueTexturePool(stepPool, AgvnMemorySaver.ranOut(shortcut), grows);
             File wineUser = new File(shortcut.container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
             for (File ini : UeIniWriter.apply(wineUser, UeIniWriter.projectName(gameDir, relative), UeIniWriter.overrides(profile, pool)))
                 Log.i(TAG, "Engine.ini updated (texture pool " + pool + " MB): " + ini);
@@ -114,12 +114,13 @@ public final class PreLaunchCheck {
         }
     }
 
-    /** True when the game's Vulkan driver, as it will really start, unpacks BCn textures ({@link AgvnBcn#unpacked}). */
-    static boolean unpacksBcn(Context ctx, Shortcut s) {
+    /** How much larger BCn textures get with the game's Vulkan driver, as it will really start ({@link AgvnBcn#grows}). */
+    static int bcnGrows(Context ctx, Shortcut s) {
         String config = AgvnFixes.driverConfig(s);
         String chosen = AgvnFixEdits.configValue(config, "version", ';');
         String driver = DriverSafety.resolveUsable(ctx, chosen.isEmpty() ? AgvnFixes.SYSTEM : chosen);
-        return AgvnBcn.unpacked(AgvnFixEdits.configValue(config, "bcnEmulation", ';'), driver);
+        return AgvnBcn.grows(AgvnFixEdits.configValue(config, "bcnEmulation", ';'),
+                AgvnFixEdits.configValue(config, "bcnEmulationType", ';'), driver);
     }
 
     private static int parseInt(String value) {

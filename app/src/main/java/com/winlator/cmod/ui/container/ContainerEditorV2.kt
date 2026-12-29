@@ -947,7 +947,7 @@ private fun ContainerCategoryV2(
                     s.bcn = it; s.graphics("bcnEmulation", it)
                 }
                 SettingsDivider()
-                SettingChoice(stringResource(R.string.agvn_ui_container_bcn_type), s.bcnType, listOf("software", "compute")) {
+                SettingChoice(stringResource(R.string.agvn_ui_container_bcn_type), s.bcnType, com.winlator.cmod.agvn.AgvnBcnLayer.TYPES) {
                     s.bcnType = it; s.graphics("bcnEmulationType", it)
                 }
                 SettingsDivider()

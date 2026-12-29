@@ -30,7 +30,7 @@ public class AgvnDoctorTest {
             "render-gmem", "render-auto", "emulator-stable", "emulator-fast", "wincomponent", "power-save-settings",
             "app-settings", "send-logs", "run-windows", "rgss-frameskip", "rgss-light", "renpy-volume", "easyrpg-light", "wrapper-constants", "wrapper-clip", "wine-mono",
             "wine-old", "dxvk-back", "render-sysmem", "turnip-nolrz", "turnip-noubwc", "async-off", "present-sync",
-            "bcn-full", "bcn-cpu", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "godot-light",
+            "bcn-full", "bcn-astc", "bcn-cpu", "unity-quality-own", "audio-other", "locale-ja", "locale-zh", "godot-light",
             "godot-light-renderer", "mods-off", "raw-mouse", "ue-wait", "exe-64", "exe-main", "dll-wine", "emulator-order",
             "esync-off", "emulator-wowbox64", "page-light", "media-old", "wine-new", "wine-11", "vk-no-shared",
             "present-wait-off", "gdiplus-text", "renpy-light", "renpy-angle", "large-address", "memory-opaque", "memory-ahb",
@@ -239,7 +239,7 @@ public class AgvnDoctorTest {
                 "err:     View plane:      0"));
         AgvnProblemCatalog.Finding f = catalog.find(ev);
         assertEquals("dxvk-view", f.id());
-        assertEquals(Arrays.asList("dxvk-old", "driver-other", "send-logs"), f.fixes());
+        assertEquals(Arrays.asList("dxvk-old", "bcn-astc", "driver-other", "send-logs"), f.fixes());
         ev.endedByGame = false; // the player quit a game that was still running: nothing to ask
         ev.playerQuit = true;
         assertNull(found(ev));
@@ -723,7 +723,7 @@ public class AgvnDoctorTest {
         AgvnProblemCatalog.Finding f = catalog.find(ev);
         assertEquals("low-ram-end", f.id());
         assertTrue(f.cause(), f.cause().contains("chỉ còn trống 641 MB RAM"));
-        assertEquals(Arrays.asList("restore-good", "quality-down", "bcn-cpu", "dxvk-sarek", "send-logs"), f.fixes());
+        assertEquals(Arrays.asList("restore-good", "quality-down", "bcn-astc", "bcn-cpu", "dxvk-sarek", "send-logs"), f.fixes());
         ev.endedByGame = false;
         ev.playerQuit = true;
         assertNull("the player quit with AGVN's own button", found(ev));
@@ -806,7 +806,7 @@ public class AgvnDoctorTest {
         assertEquals("low-ram-saved", f.id());
         assertTrue(f.cause(), f.cause().contains("chỉ còn trống 242 MB RAM"));
         assertTrue(f.cause(), f.cause().contains("đã chạy với mức tiết kiệm RAM cao nhất"));
-        assertEquals(Arrays.asList("restore-good", "bcn-cpu", "dxvk-sarek", "send-logs"), f.fixes());
+        assertEquals(Arrays.asList("restore-good", "bcn-astc", "bcn-cpu", "dxvk-sarek", "send-logs"), f.fixes());
         assertTrue(AgvnMemorySaver.ranOutOfRam(f.id()));
         ev.lowRamFreeMb = -1;
         assertEquals("RAM to spare", "low-resolution", found(ev));

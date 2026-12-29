@@ -1,0 +1,99 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+/* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
+// BC6H: colours brighter than white, without alpha, to RGBA16F
+#include "block.glsl"
+#include "subsets.glsl"
+
+// Where each layout keeps the bits of its ends, in the order they come: the value (0-2 the first end's red, green and
+// blue, 3-5 the second's, 6-11 the second subset's ends), the bit in it (<< 4), how many less one (<< 8), and whether
+// they come highest first (<< 12); two a word. The layouts are the format's own, packed from Granite's decoder too.
+const uint FIELDS[116] = uint[](
+    0x00480047u, 0x0900004bu, 0x09020901u, 0x004a0403u, 0x04040307u, 0x030a000bu, 0x001b0405u, 0x04060308u,
+    0x0409002bu, 0x0057003bu, 0x0600014au, 0x0048010bu, 0x00580601u, 0x0047002bu, 0x003b0602u, 0x004b005bu,
+    0x03070503u, 0x030a0504u, 0x03080505u, 0x05090506u, 0x09010900u, 0x04030902u, 0x030700a0u, 0x00a10304u,
+    0x030a000bu, 0x00a20305u, 0x0308001bu, 0x002b0406u, 0x003b0409u, 0x09010900u, 0x09030902u, 0x09050904u,
+    0x09010900u, 0x03030902u, 0x004a00a0u, 0x04040307u, 0x030a00a1u, 0x00a20305u, 0x0308001bu, 0x000b0306u,
+    0x0309002bu, 0x003b0047u, 0x09010900u, 0x08030902u, 0x080400a0u, 0x080500a1u, 0x090000a2u, 0x09020901u,
+    0x00a00303u, 0x03070048u, 0x00a10304u, 0x030a000bu, 0x00a20405u, 0x03060308u, 0x0309011bu, 0x003b004bu,
+    0x09010900u, 0x07030902u, 0x070411a0u, 0x070511a1u, 0x080011a2u, 0x08010048u, 0x08020047u, 0x0403004bu,
+    0x0307004au, 0x000b0404u, 0x0405030au, 0x0308001bu, 0x002b0406u, 0x003b0409u, 0x09010900u, 0x03030902u,
+    0x030415a0u, 0x030515a1u, 0x070015a2u, 0x0048004au, 0x002b0701u, 0x07020047u, 0x0503013bu, 0x04040307u,
+    0x030a000bu, 0x001b0405u, 0x05060308u, 0x07000509u, 0x0048000bu, 0x00570701u, 0x07020047u, 0x004b005au,
+    0x004a0403u, 0x05040307u, 0x0405030au, 0x0308001bu, 0x002b0406u, 0x003b0409u, 0x001b0700u, 0x07010048u,
+    0x00470058u, 0x005b0702u, 0x0403004bu, 0x0307004au, 0x000b0404u, 0x0505030au, 0x04060308u, 0x0409002bu,
+    0x0500003bu, 0x010b004au, 0x05010048u, 0x00580057u, 0x0047002bu, 0x005a0502u, 0x005b003bu, 0x0503004bu,
+    0x05040307u, 0x0505030au, 0x05060308u, 0x00000509u);
+
+// By layout: its number, its first field (<< 8), its fields (<< 16); then the bits of the first end, and of the red,
+// green and blue of the others, which count from the first unless they have as many (a digit each; 16 is 0)
+const uvec2 LAYOUT[14] = uvec2[](
+    uvec2(0x130000u, 0xa555u), uvec2(0x151301u, 0x7666u), uvec2(0x122802u, 0xb544u), uvec2(0x063a03u, 0xaaaau),
+    uvec2(0x144006u, 0xb454u), uvec2(0x095407u, 0xb999u), uvec2(0x135d0au, 0xb445u), uvec2(0x09700bu, 0xc888u),
+    uvec2(0x13790eu, 0x9555u), uvec2(0x098c0fu, 0x0444u), uvec2(0x129512u, 0x8655u), uvec2(0x15a716u, 0x8565u),
+    uvec2(0x15bc1au, 0x8556u), uvec2(0x16d11eu, 0x6666u));
+
+bool negative = KIND == 1u; // values below zero, too
+
+int signedOf(int v, int n) {
+    return bitfieldExtract(v, 0, n);
+}
+
+// An end as stored, stretched to the 16 bits the colours between two ends are counted in
+int stretch(int v, int n) {
+    if (!negative) return n >= 15 || v == 0 ? v : v == (1 << n) - 1 ? 0xffff : ((v << 15) + 0x4000) >> (n - 1);
+    if (n >= 16 || v == 0) return v;
+    int size = abs(v);
+    size = size >= (1 << (n - 1)) - 1 ? 0x7fff : ((size << 15) + 0x4000) >> (n - 1);
+    return v < 0 ? -size : size;
+}
+
+void main() {
+    if (any(greaterThanEqual(at, strip.size))) return;
+    readBlock(4u);
+    uint number = (block.x & 2u) == 0u ? block.x & 1u : block.x & 31u;
+    int v[12] = int[](0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    bool known = false, two = false;
+    for (uint l = 0u; l < 14u; l++) {
+        if ((LAYOUT[l].x & 31u) != number) continue;
+        known = true;
+        two = number < 2u || (number & 1u) == 0u;
+        uint first = LAYOUT[l].x >> 8 & 0xffu, count = LAYOUT[l].x >> 16, next = number < 2u ? 2u : 5u;
+        for (uint f = first; f < first + count; f++) {
+            uint field = FIELDS[f >> 1u] >> (16u * (f & 1u)), size = (field >> 8 & 15u) + 1u;
+            uint value = bits(next, size);
+            if ((field >> 12 & 1u) != 0u) value = bitfieldReverse(value) >> (32u - size);
+            v[field & 15u] |= int(value << (field >> 4 & 15u));
+            next += size;
+        }
+        int n = int(LAYOUT[l].y >> 12);
+        if (n == 0) n = 16;
+        for (uint i = 0u; i < 12u; i++) {
+            int base = v[i % 3u], own = int(LAYOUT[l].y >> (8u - 4u * (i % 3u)) & 15u);
+            if (i < 3u) {
+                if (negative) v[i] = signedOf(v[i], n);
+                continue;
+            }
+            if (own != n) v[i] = base + signedOf(v[i], own) & (1 << n) - 1;
+            if (negative) v[i] = signedOf(v[i], n);
+        }
+        for (uint i = 0u; i < 12u; i++) v[i] = stretch(v[i], n);
+    }
+
+    uint pattern = two ? bits(77u, 5u) : 0u, n = two ? 3u : 4u, next = two ? 82u : 65u;
+    uint anchor = two ? nibble(ANCHOR[pattern >> 3u], pattern) : 0u;
+    for (uint i = 0u; i < 16u; i++) {
+        uint size = i == 0u || i == anchor ? n - 1u : n;
+        int w = weight(bits(next, size), n);
+        next += size;
+        uint end = two ? 6u * subsetOfTwo(pattern, i) : 0u;
+        ivec3 rgb = (ivec3(v[end], v[end + 1u], v[end + 2u]) * (64 - w)
+                + ivec3(v[end + 3u], v[end + 4u], v[end + 5u]) * w + 32) >> 6;
+        // to half floats, below infinity
+        if (negative) rgb = mix((rgb * 31) >> 5, ((-rgb * 31) >> 5) | 0x8000, lessThan(rgb, ivec3(0)));
+        else rgb = (rgb * 31) >> 6;
+        if (!known) rgb = ivec3(0);
+        writeWord(i >> 2u, 8u, 2u * (i & 3u), uint(rgb.r) | uint(rgb.g) << 16);
+        writeWord(i >> 2u, 8u, 2u * (i & 3u) + 1u, uint(rgb.b) | 0x3c000000u);
+    }
+}

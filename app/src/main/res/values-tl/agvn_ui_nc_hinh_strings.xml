@@ -12,6 +12,7 @@
     <string name="agvn_nc_ram_limit_message">Kailangan ng game ng mga %1$d MB na RAM, pero mga %2$d MB na lang ang puwedeng idagdag ng app sa phone na ito, kahit may bakante pang RAM. Hindi ito maitataas ng app, at hindi makakatulong ang pagsara ng ibang app.\n\nKung itutuloy, puwedeng bumagal ang game o magsara habang naglalaro. Mag-save nang madalas, o ibaba ang \"Graphics\" ng game para mas kaunting RAM ang kailangan.</string>
     <string name="agvn_nc_memory_type">Palitan ang uri ng graphics memory (opsyon %1$d)</string>
     <string name="agvn_nc_bcn_cpu">Palitan ang paraan ng pag-decompress ng mga larawan (posibleng mas kaunting RAM, mas matagal mag-load)</string>
+    <string name="agvn_nc_bcn_astc">I-compress ulit ang mga larawan ng game (posibleng mas kaunting RAM)</string>
     <string name="agvn_nc_dxvk_sarek">Lumipat sa %1$s (isang beses lang ida-download, %2$s)</string>
     <string name="agvn_nc_dxvk_sarek_failed">Hindi na-install ang na-download na bahagi. Tatakbo pa rin ang game gaya ng dati.</string>
 </resources>
