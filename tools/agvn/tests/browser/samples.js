@@ -120,4 +120,4 @@ const rpg = (plugin, files, body = '') => ({
   'js/rpg_core.js': ENGINE, 'js/plugins/sample.js': plugin,
   'js/main.js': 'window.onload = function () { SceneManager.run(); };', 'data/System.json': SYSTEM, ...files });
 
-module.exports = { KEY, NWJS, encrypted, page, png, rpg, wav };
+module.exports = { KEY, NWJS, crc32, encrypted, page, png, rpg, wav };

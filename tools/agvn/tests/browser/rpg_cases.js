@@ -27,6 +27,16 @@ module.exports = [{
     assert.deepStrictEqual(server.told.standIns.sort(), ['/img/pictures/Cut.rpgmvp', '/img/pictures/None.rpgmvp']);
   },
 }, {
+  name: 'a picture encrypted with another key than the game\'s is shown too',
+  files: rpg(`Decrypter.key = '${KEY}'; var all = ['pictures/Scene.rpgmvp', 'pictures/Scene.png', 'system/IconSet.rpgmvp']
+    .map(n => new Bitmap('img/' + n));`,
+    { 'img/pictures/Scene.rpgmvp': encrypted(png(40, 30), 'c0ffee'.padEnd(32, '7')), 'img/system/IconSet.rpgmvp': encrypted(png(8, 8)) }),
+  async run(p, server) {
+    await p.until('all.every(b => b.state)');
+    assert.deepStrictEqual(await p.eval('all.map(b => b.state + " " + b._image.naturalWidth)'), ['loaded 40', 'loaded 40', 'loaded 8']);
+    assert.deepStrictEqual(server.told.standIns, ['/img/pictures (wrong key, repaired)']);
+  },
+}, {
   name: 'a plugin that tries the names of pictures hears which are missing', without: 'html-pictures.js',
   files: rpg('var none = new Bitmap("img/pictures/none.png");', { 'img/pictures/there.png': png(5, 5) }),
   async run(p) {

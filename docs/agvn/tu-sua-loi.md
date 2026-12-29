@@ -1017,6 +1017,20 @@ trống là ảnh thật, nên cả nhân vật không hiện (báo cáo 26/12/2
 - **Test:** `tools/agvn/tests/html_pictures_sim.js`, `html_pictures_back_sim.js` (trong `test_toolkit.py`),
   `AgvnHtmlStandInTest`.
 
+Ảnh mã hoá có đủ trên máy nhưng **sai khoá** (gói ghép từ hai bản phát hành, hoặc công cụ dịch mã hoá lại bằng khoá
+khác): engine giải ra rác rồi game dừng ở "Failed to load", trên PC cũng vậy (hai game, 08/10 và 12/10/2026). Từ
+29/12/2026 app trả ảnh đó cho game với 16 byte đầu theo đúng khoá của game, còn tệp trên máy giữ nguyên
+(`AgvnHtmlWrongKey`):
+
+- Khoá chỉ che 16 byte đầu của ảnh, và 16 byte đó ở ảnh PNG nào cũng giống nhau. App biết bên trong là PNG nhờ mã kiểm
+  (CRC) của đoạn ghi cỡ ảnh, nằm ngay sau 16 byte đó. WebP, JPEG, GIF hay dữ liệu khác để tên mã hoá thì trả nguyên.
+- Chỉ sửa khi khoá trong `data/System.json` mở được ít nhất một ảnh của game: một game có thể ghi khoá giả ở đó để
+  chống lấy ảnh, còn khoá thật nằm trong plugin.
+- `chay-nhe.txt` ghi thư mục ở dòng `standIn=`: `/img/pictures (wrong key, repaired)`; logcat ghi từng ảnh. Người chơi
+  không thấy thông báo nào.
+- **Đo (chỉ đọc):** 42.800 ảnh mã hoá của 9 game trên máy tính, không ảnh nào đang đúng khoá bị coi là sai.
+- **Test:** `AgvnHtmlWrongKeyTest`, `tools/agvn/tests/html_browser.js`.
+
 Game HTML (RPG Maker MV/MZ, Tyrano): một thông báo của trang lặp lại chỉ được ghi vào logcat lần đầu, rồi lần thứ 10,
 100, 1000… kèm số lần (`AgvnHtmlConsole.repeat`, bản 0.1.28). Lý do: nhật ký Train45 gửi ngày 07/10/2026 có `logcat.txt`
 toàn một dòng của một game RPG Maker khác chạy trước đó ("The provided value 'undefined' is not a valid enum value of

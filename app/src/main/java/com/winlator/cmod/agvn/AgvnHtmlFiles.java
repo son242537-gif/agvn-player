@@ -8,7 +8,6 @@ import com.winlator.cmod.core.FileUtils;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -66,7 +65,8 @@ public final class AgvnHtmlFiles {
      * the one {@link AgvnHtmlPages} names, with {@code compatJs} loaded first, see assets/agvn/html-compat.js), a
      * transparent picture for a missing .png so the game does not stop (also for a missing or broken encrypted one,
      * {@link AgvnHtmlStandIn}, whose plain file goes instead when the game has it), told to {@code standIn}, or 404,
-     * told to {@code missing} (a font, a data file, a sound...). Either may be null.
+     * told to {@code missing} (a font, a data file, a sound...). Either may be null. An encrypted picture made with
+     * another key than the game's goes out as the game's key opens it ({@link AgvnHtmlWrongKey}).
      */
     public static WebResourceResponse serve(File root, String entry, String urlPath, String compatJs, Consumer<String> standIn,
                                             Consumer<String> missing) {
@@ -110,7 +110,7 @@ public final class AgvnHtmlFiles {
             if (bytes != null) return AgvnHtmlResponse.text(mime, page ? AgvnHtmlViewport.screenWide(root, bytes) : bytes, page);
         }
         try {
-            return AgvnHtmlResponse.file(mime, isText(mime) ? "UTF-8" : null, new FileInputStream(file));
+            return AgvnHtmlResponse.file(mime, isText(mime) ? "UTF-8" : null, AgvnHtmlWrongKey.open(root, urlPath, file, standIn));
         } catch (IOException e) {
             return blocked();
         }

@@ -1,10 +1,11 @@
 /* A page game answered as "Chạy nhẹ" answers its WebView, over http on this computer. Copyright (c) 2026 agvn.io -
- * MIT License. The rules of AgvnHtmlActivity.intercept, AgvnHtmlFiles, AgvnHtmlStandIn, AgvnHtmlResponse,
- * AgvnHtmlViewport, AgvnHtmlPages and AgvnHtmlFs for a game in a folder, written again here: a rule changed there is
- * changed here too. Types, pairs of formats, headers and the list of scripts are read from the Java, so they cannot
- * differ. Not here: a game packed in app.asar, and requests to other hosts (AgvnHtmlOutside).
+ * MIT License. The rules of AgvnHtmlActivity.intercept, AgvnHtmlFiles, AgvnHtmlStandIn, AgvnHtmlWrongKey, AgvnHtmlPages
+ * and AgvnHtmlFs for a game in a folder, written again here, and in page_text.js what the app does to a page's text: a
+ * rule changed there is changed here too. Types, pairs of formats, headers and the list of scripts are read from the
+ * Java, so they cannot differ. Not here: a game packed in app.asar, and requests to other hosts (AgvnHtmlOutside).
  * A game by hand, in any browser: node tools/agvn/tests/browser/app_server.js <folder of its page> [port] */
 const fs = require('fs'), http = require('http'), path = require('path');
+const { crc32 } = require('./samples.js'), { charsetOf, screenWide, withCompat } = require('./page_text.js');
 const MAIN = path.join(__dirname, '..', '..', '..', '..', 'app', 'src', 'main');
 const asset = name => fs.readFileSync(path.join(MAIN, 'assets', name), 'utf8');
 
@@ -24,6 +25,7 @@ const TRIED = constant('AgvnHtmlStandIn', 'TRIED')[0].toLowerCase();
 const HEADERS = { 'Access-Control-Allow-Origin': '*', 'Content-Security-Policy': constant('AgvnHtmlResponse', 'CSP')[0] };
 const TO_FOLDER = constant('AgvnHtmlPages', 'TO_FOLDER').join('');
 const HEADER = Buffer.from('5250474d560000000003010000000000', 'hex'), SHORTEST = 32, MAX_CHECKED = 4 << 20;
+const PNG = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex'); // the first 16 bytes of every PNG
 
 const mimeType = name => MIME[(/\.([^.]*)$/.exec(name) || ['', ''])[1].toLowerCase()] || 'application/octet-stream';
 const ends = (p, ...list) => list.some(e => p.toLowerCase().endsWith(e));
@@ -42,40 +44,6 @@ function walk(root, p, folders) {
     at = path.join(at, name);
   }
   return folders || fs.statSync(at).isFile() ? at : null;
-}
-
-/** AgvnHtmlResponse.charset and named: what the answer names, null for nothing. */
-function charsetOf(type, bytes) {
-  try { new TextDecoder('utf-8', { fatal: true }).decode(bytes); return 'UTF-8'; } catch (e) { /* not UTF-8 */ }
-  const m = /charset\s*=\s*["']?\s*([a-z0-9_.:-]+)/.exec(bytes.toString('latin1', 0, 4096).toLowerCase());
-  return type !== 'text/html' || m && m[1] !== 'utf-8' && m[1] !== 'utf8' ? null : 'UTF-8';
-}
-
-/** AgvnHtmlFiles.inject: the app's script in the head or before the first one, else after the doctype. */
-function inject(html) {
-  const tags = [...html.matchAll(/<!--[\s\S]*?-->|<!doctype[^>]*>|<head(?:\s[^>]*)?>|<script/gi)].filter(m => m[0][2] !== '-');
-  const tag = tags.find(m => m[0][1] !== '!') || tags.pop();
-  const at = tag ? tag.index + (/^<script/i.test(tag[0]) ? 0 : tag[0].length) : html.startsWith('\uFEFF') ? 1 : 0;
-  return html.slice(0, at) + '<script src="' + COMPAT + '"></script>' + html.slice(at);
-}
-
-/** AgvnHtmlResponse.withCompat. */
-function withCompat(bytes, charset) {
-  const mark = bytes.toString('hex', 0, 2), as = mark === 'fffe' ? 'utf16le' : charset ? 'utf8' : 'latin1';
-  if (mark === 'feff') return withCompat(Buffer.from(bytes).swap16()).swap16();
-  return Buffer.from(inject(bytes.toString(as)), as);
-}
-
-/** AgvnHtmlViewport.screenWide, for an RPG Maker page. */
-function screenWide(html) {
-  const page = html.toString('latin1'), tags = [...page.matchAll(/<!--[\s\S]*?-->|<meta\b[^>]*>|<head(?:\s[^>]*)?>/gi)];
-  const own = tags.find(m => /^<meta[\s\S]*name\s*=\s*["']?viewport/i.test(m[0])), head = tags.find(m => /^<head/i.test(m[0]));
-  const content = own && /content\s*=\s*("[^"]*"|'[^']*')/i.exec(own[0]);
-  if (own ? !content || /\b(?:width|initial-scale)\s*=/i.test(content[1]) : !head) return html;
-  const at = own ? own.index + content.index + content[0].length - content[1].length + 1 : head.index + head[0].length;
-  const line = !own ? '<meta name="viewport" content="width=device-width, user-scalable=no">'
-    : content[1].length > 2 ? 'width=device-width, ' : 'width=device-width';
-  return Buffer.from(page.slice(0, at) + line + page.slice(at), 'latin1');
 }
 
 const frame = () => 'window.__agvnMaxFps = 60;\n' + asset('agvn/html-frame.js');
@@ -117,7 +85,22 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
   };
   const decryptedFor = p => { // the encrypted file of a plain name, decrypted
     const packed = !key ? [] : PLAIN.filter(x => ends(p, x[1])).map(x => fileFor(p.slice(0, -x[1].length) + x[0]));
-    return packed.some(whole) ? xor(fs.readFileSync(packed.find(whole)).subarray(HEADER.length)) : null;
+    if (!packed.some(whole)) return null;
+    const plain = xor(fs.readFileSync(packed.find(whole)).subarray(HEADER.length));
+    return isPng(plain) ? Buffer.concat([PNG, plain.subarray(16)]) : plain;
+  };
+
+  // AgvnHtmlWrongKey: a PNG whatever its first 16 bytes, a picture the key opens, and whether it opens any of the game's
+  const isPng = b => b.length > 32 && crc32(Buffer.concat([PNG.subarray(12), b.subarray(16, 29)])) === b.readUInt32BE(29);
+  const opened = file => /^(\x89PNG\r\n\x1a\n\0{3}\rIHDR|RIFF.{4}WEBP|\xff\xd8\xff)/s.test(xor(file.subarray(16, 32)).toString('latin1'));
+  const isPicture = p => ends(p, '.rpgmvp', '.png_');
+  const pictures = dir => fs.readdirSync(dir).filter(isPicture).slice(0, 20).map(name => fs.readFileSync(path.join(dir, name)));
+  const opensAny = () => fs.readdirSync(path.join(root, 'img'), { withFileTypes: true }).filter(e => e.isDirectory())
+    .some(e => pictures(path.join(root, 'img', e.name)).some(opened));
+  const repaired = (p, bytes) => {
+    if (!key || !isPicture(p) || !bytes.subarray(0, 16).equals(HEADER) || opened(bytes) || !isPng(bytes.subarray(16)) || !opensAny()) return bytes;
+    told.standIns.push(decode(p).replace(/\/[^/]*$/, ' (wrong key, repaired)'));
+    return Buffer.concat([HEADER, xor(PNG), bytes.subarray(32)]);
   };
 
   const answer = (status, type, body, charset) => ({ status, type, body, charset });
@@ -131,7 +114,7 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
     if (p === COMPAT && compat) return answer(200, 'application/javascript', Buffer.from(script()), 'UTF-8');
     const file = fileFor(p), plain = plainFor(p, file);
     if (plain) return answer(200, 'application/octet-stream', plain);
-    if (ends(p, '.rpgmvp', '.png_') && !whole(file) && key)
+    if (isPicture(p) && !whole(file) && key)
       return shownEmpty('application/octet-stream', Buffer.concat([HEADER, xor(EMPTY)]), p, tried);
     const clear = file ? null : decryptedFor(p);
     if (clear) return answer(200, mimeType(p), clear);
@@ -141,9 +124,9 @@ function game(root, { entry = 'index.html', without = [] } = {}) {
     const first = compat && (name === 'index.html' || name === page.toLowerCase());
     if (first || bytes.length <= MAX_CHECKED && /^text\/(html|css)$|\/javascript$/.test(type)) {
       const charset = charsetOf(type, bytes);
-      return answer(200, type, first ? withCompat(rpg ? screenWide(bytes) : bytes, charset) : bytes, charset);
+      return answer(200, type, first ? withCompat(rpg ? screenWide(bytes) : bytes, charset, COMPAT) : bytes, charset);
     }
-    return answer(200, type, bytes, /^text\/|\/(javascript|json|svg\+xml)$/.test(type) ? 'UTF-8' : null);
+    return answer(200, type, repaired(p, bytes), /^text\/|\/(javascript|json|svg\+xml)$/.test(type) ? 'UTF-8' : null);
   }
 
   function fsAnswer(p) { // AgvnHtmlFs
