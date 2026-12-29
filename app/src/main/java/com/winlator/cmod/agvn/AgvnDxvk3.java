@@ -23,7 +23,7 @@ import java.util.Set;
  * DXVK 3 with VKD3D-Proton 3 (both of December 2026), only for a game on Proton 11 whose graphics driver is new enough.
  * DXVK 3 asks for Vulkan 1.4 and Wine 10.1: on Proton 9 it crashed (gdi32 there lacks D3DKMTOpenResource2), and Proton
  * 10 is Wine 10.0. So the pair is locked ({@link #fits}) twice: when "Tự sửa lỗi" offers it, and at each start, where a
- * game set to it that has since moved to another Wine or driver gets the app's own versions again ({@link #atLaunch}).
+ * game set to it that has since moved to another Wine or driver gets the DXVK it had before again ({@link #atLaunch}).
  * <p>The two are parts the app downloads ({@link AgvnParts#DXVK3}, {@link AgvnParts#VKD3D3}); a game that uses no DirectX
  * 12 gets the first alone. Neither is offered, or in any list of versions, before it is published. The versions' names
  * hold "proton11", which tells them from a DXVK 3 the player installed: that one is never touched.
@@ -35,7 +35,9 @@ public final class AgvnDxvk3 {
     /** What both need beyond Vulkan 1.4 (the projects' "Driver support" pages, 12/2026). */
     static final List<String> NEEDS =
             Arrays.asList("VK_EXT_robustness2", "VK_EXT_transform_feedback", "VK_EXT_depth_clip_enable");
-    private static final String OTHER = "dxvk-other";
+    /** The DXVK the game had before the fix and, on a Mali, what unpacked its textures ({@link #kept}). */
+    static final String EXTRA_BEFORE = "agvnDxvkBefore";
+    private static final String OTHER = "dxvk-other", TYPE = "bcnEmulationType";
     private static final long UNPACKED_BYTES = 128L << 20;
 
     private AgvnDxvk3() {}
@@ -80,7 +82,7 @@ public final class AgvnDxvk3 {
 
     /**
      * Before a library start (PreLaunchCheck): the DLLs for a game set to the pair, downloaded with the player's yes and
-     * installed once. When DXVK does not come the game goes back to the app's; the fix never ran.
+     * installed once. When they do not come the game goes back to the DXVK it had; the fix never ran.
      */
     static void prepare(Activity a, Shortcut s, Runnable next) {
         if (AgvnHtmlGame.isLight(s.getExtra(AgvnHtmlGame.EXTRA_RUNNER)) || !AgvnFixes.dxvk(s)
@@ -107,9 +109,35 @@ public final class AgvnDxvk3 {
                 && AgvnPartDialog.await(a, part, UNPACKED_BYTES) && AgvnSarek.install(a, part, type, version);
     }
 
+    /** {@link AgvnFixApply}, before it sets the version ({@link #prepare} brings it): what {@link #setBack} needs. */
+    static void keepBefore(Shortcut s) {
+        s.putExtra(EXTRA_BEFORE, kept(AgvnFixes.dxvkConfig(s), AgvnFixes.driverConfig(s)));
+    }
+
+    /** Pure: "1.10.3;compute" of a game's DXVK and driver settings. */
+    static String kept(String dxvkConfig, String driverConfig) {
+        return AgvnFixEdits.configValue(dxvkConfig, "version", ',') + ";" + AgvnFixEdits.configValue(driverConfig, TYPE, ';');
+    }
+
+    /** Pure: the DXVK in {@code kept}, the app's own when none is known. */
+    static String dxvkBefore(String kept) {
+        String version = kept.split(";", -1)[0];
+        return version.isEmpty() ? AgvnDxvkPick.NEW : version;
+    }
+
+    /** Pure: {@code driverConfig} with the unpacker in {@code kept}, unless the player chose another since the fix. */
+    static String driverBefore(String driverConfig, String kept) {
+        String type = kept.substring(kept.indexOf(';') + 1);
+        boolean ours = AgvnBcnLayer.UNPACK.equals(AgvnFixEdits.configValue(driverConfig, TYPE, ';')); // AgvnBcnLayer.follow
+        return type.isEmpty() || !ours ? driverConfig : AgvnFixEdits.withConfigValue(driverConfig, TYPE, type, ';');
+    }
+
     private static void setBack(Shortcut s) {
+        String kept = s.getExtra(EXTRA_BEFORE), driver = AgvnFixes.driverConfig(s), was = driverBefore(driver, kept);
         s.putExtra("dxwrapperConfig",
-                AgvnFixEdits.withConfigValue(AgvnFixes.dxvkConfig(s), "version", AgvnDxvkPick.NEW, ','));
+                AgvnFixEdits.withConfigValue(AgvnFixes.dxvkConfig(s), "version", dxvkBefore(kept), ','));
+        if (!was.equals(driver)) s.putExtra("graphicsDriverConfig", was);
+        s.putExtra(EXTRA_BEFORE, null);
     }
 
     /**
@@ -121,7 +149,8 @@ public final class AgvnDxvk3 {
         boolean dxvk = DXVK.equals(config.get("version"));
         if (!dxvk && !VKD3D.equals(config.get(AgvnVkd3d.KEY))) return;
         boolean fits = fits(ctx, c, DriverSafety.resolveUsable(ctx, driver.get("version")));
-        fit(config, driver, fits && contents.getProfileByEntryName("dxvk-" + DXVK) != null,
+        fit(config, driver, dxvkBefore(s == null ? "" : s.getExtra(EXTRA_BEFORE)),
+                fits && contents.getProfileByEntryName("dxvk-" + DXVK) != null,
                 fits && contents.getProfileByEntryName("vkd3d-" + VKD3D) != null);
         String now = config.get("version");
         Log.i("AGVN", "DXVK 3 " + (fits ? "may run here" : "needs Proton 11 and a driver with Vulkan 1.4") + ": using "
@@ -129,10 +158,13 @@ public final class AgvnDxvk3 {
         if (dxvk && !DXVK.equals(now) && s != null && !s.getExtra("dxwrapperConfig").isEmpty()) setBack(s);
     }
 
-    /** Pure: {@code config} and {@code driver} of a start on which DXVK 3 and VKD3D 3 may run and are there, or not. */
-    static void fit(KeyValueSet config, Map<String, String> driver, boolean dxvk, boolean vkd3d) {
+    /**
+     * Pure: {@code config} and {@code driver} of a start on which DXVK 3 and VKD3D 3 may run and are there, or not:
+     * then with the DXVK from {@code before}.
+     */
+    static void fit(KeyValueSet config, Map<String, String> driver, String before, boolean dxvk, boolean vkd3d) {
         boolean three = DXVK.equals(config.get("version"));
-        if (three && !dxvk) config.put("version", AgvnDxvkPick.NEW);
+        if (three && !dxvk) config.put("version", before);
         if (three && dxvk) driver.put("vulkanVersion", "1.4");
         String twelve = config.get(AgvnVkd3d.KEY);
         if (VKD3D.equals(twelve) && !vkd3d) config.put(AgvnVkd3d.KEY, AgvnVkd3d.VERSION);

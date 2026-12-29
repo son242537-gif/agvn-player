@@ -152,8 +152,8 @@ là Wine 10.0. Nên cặp này bị khóa ở hai nơi (`AgvnDxvk3`):
 - **Lúc mời:** "Tự sửa lỗi" chỉ hiện "Đổi sang DXVK 3.2.1" cho game ở Proton 11, driver có Vulkan 1.4 và đủ
   `VK_EXT_robustness2`, `VK_EXT_transform_feedback`, `VK_EXT_depth_clip_enable`, và cho lỗi mà đổi DXVK có thể chữa. Khi hai gói
   chưa đăng thì không hiện ở đâu.
-- **Mỗi lần mở:** game đã đặt bản này mà sang Wine khác, đổi driver, hoặc gói bị gỡ thì lần mở đó dùng lại DXVK 2.3.1 và VKD3D
-  2.14.1. DXVK 3 người chơi tự cài (tên khác) thì app không động tới.
+- **Mỗi lần mở:** game đã đặt bản này mà sang Wine khác, đổi driver, hoặc gói bị gỡ thì lần mở đó dùng lại bản DXVK
+  trước khi đổi (không biết thì 2.3.1) và VKD3D 2.14.1. DXVK 3 người chơi tự cài (tên khác) thì app không động tới.
 
 Game chỉ có DirectX 11 trở xuống tải một gói; game DirectX 12 tải thêm VKD3D 3.2. Không hơn thì "Tự sửa lỗi" đưa nút về 2.3.1
 lên đầu. Lớp trung gian (wrapper) bình thường báo Vulkan 1.3 cho game; ở bản này app bảo nó báo 1.4. Theo mã nguồn thì nó
