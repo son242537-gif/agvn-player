@@ -56,13 +56,13 @@ public final class PreLaunchCheck {
             return;
         }
         Log.w(TAG, "pre-launch: " + available + " MB free, " + requiredMb + " MB wanted");
-        new AlertDialog.Builder(activity)
+        AgvnWholeButtons.show(new AlertDialog.Builder(activity)
                 .setTitle(R.string.agvn_prelaunch_title)
                 .setMessage(activity.getString(R.string.agvn_prelaunch_message, requiredMb, available))
                 .setPositiveButton(R.string.agvn_prelaunch_recheck, (d, w) -> check(activity, shortcut, requiredMb, launch))
                 .setNeutralButton(R.string.agvn_prelaunch_play_anyway, (d, w) -> launch.run())
                 .setNegativeButton(R.string.agvn_cancel, null)
-                .show();
+                .create());
     }
 
     /**

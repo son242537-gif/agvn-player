@@ -177,7 +177,7 @@
             android:theme="@style/AppThemeFullscreen.Dark"
             android:screenOrientation="sensorLandscape"
             android:hardwareAccelerated="true"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation|uiMode"
             android:exported="false" />
 
         <!-- AGVN: Ren'Py 8 games on "Chạy nhẹ" (agvn/AgvnRenpyActivity), in their own process, which Ren'Py ends on quit -->
@@ -400,7 +400,7 @@
             android:launchMode="singleTask"
             android:supportsPictureInPicture="true"
             android:screenOrientation="sensorLandscape"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation|uiMode"
             android:exported="true" />
 
         <!-- AGVN: another app opens a game through XServerDisplayActivity: the player is asked once (agvn/AgvnOutsideStart) -->

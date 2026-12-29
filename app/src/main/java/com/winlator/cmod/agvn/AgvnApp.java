@@ -3,7 +3,7 @@ package com.winlator.cmod.agvn;
 
 import android.app.Application;
 
-/** Application entry point: the app's language (AgvnLanguage), and the crash recorder before any activity runs. */
+/** Application entry point: the app's language (AgvnLanguage), light or dark (AgvnNight), and the crash recorder before any activity runs. */
 public class AgvnApp extends Application {
     @Override
     protected void attachBaseContext(android.content.Context base) {
@@ -14,6 +14,7 @@ public class AgvnApp extends Application {
     public void onCreate() {
         super.onCreate();
         CrashRecorder.install(this);
+        AgvnNight.apply(this);
         AgvnLanguage.sync(this); // Android 13+: Android's language for the app is the one picked
         AgvnLanguageGuard.install(this); // and every screen's texts, on a phone that keeps to neither
     }
