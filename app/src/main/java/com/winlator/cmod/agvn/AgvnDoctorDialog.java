@@ -99,7 +99,9 @@ public final class AgvnDoctorDialog {
                 dialog.dismiss();
                 if (AgvnFixApply.apply(a, s, fix, state)) {
                     AgvnFixMemory.pressed(state, f.id(), fix);
+                    AgvnAutoRules.unplan(s::putExtra, state);
                     AgvnGoodConfig.save(a, s, state);
+                    s.saveData();
                     if (!fix.id.equals(AgvnStartHang.FIX)) // that one mends nothing
                         Toast.makeText(a, a.getString(R.string.agvn_doctor_fixed, fix.label), Toast.LENGTH_LONG).show();
                     AgvnRelaunch.start(a, s);

@@ -56,7 +56,7 @@ abstract class AgvnAutoFixGame {
 
     /** A session that ended with {@code problem}: the fix the library's box then names for the next start, or null. */
     String fails(String problem, AgvnEvidence ev) {
-        AgvnAutoRules.count(state, problem, Collections.emptyMap(), AgvnAutoRules.atStart(ev), settings());
+        AgvnAutoRules.count(state, problem, Collections.emptyMap(), AgvnAutoRules.surelyAtStart(ev), settings());
         return box(problem);
     }
 

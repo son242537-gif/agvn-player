@@ -51,6 +51,18 @@ final class AgvnAutoRules {
                 && ev.seconds - ev.frozenS < AgvnEvidence.GOOD_AFTER_S;
     }
 
+    /**
+     * {@link #atStart}, and surely so: what the app counts before it changes a game's settings unasked. Not one that
+     * showed its picture for some seconds, then nothing new while the player pressed a few times and left, or closed
+     * with exit code 0: a game that draws only when it has something new looks the same ({@link AgvnEvidence#leftAlone}).
+     * The library still asks about that one.
+     */
+    static boolean surelyAtStart(AgvnEvidence ev) {
+        boolean waits = ev.loadingOnly() && !ev.frozeAtEnd() && (ev.started || ev.bigWindowSeen)
+                && (ev.playerQuit || ev.exitClean);
+        return atStart(ev) && (!waits || ev.endedEarly() || AgvnGpuLost.atStart(ev));
+    }
+
     /** A session ended with {@code problem}; another one, other settings or a game that had got going begin anew. */
     static void count(Properties state, String problem, Map<String, String> params, boolean atStart, String settings) {
         int times = problem.equals(problem(state)) && settings.equals(state.getProperty(SETTINGS)) ? times(state) + 1 : 1;
@@ -102,6 +114,13 @@ final class AgvnAutoRules {
         state.setProperty(LABEL, fix.label);
         state.setProperty(TO, fix.to != null ? fix.to : "");
         put.accept(EXTRA, DUE);
+    }
+
+    /** The player took a button of the box that names the plan: the next start does what that one says, and only that. */
+    static void unplan(BiConsumer<String, String> put, Properties state) {
+        if (!planned(state)) return;
+        for (String key : new String[]{NEXT, LABEL, TO}) state.remove(key);
+        put.accept(EXTRA, null);
     }
 
     /** The next start tries a fix ({@link #plan}). */

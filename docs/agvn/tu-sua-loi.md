@@ -82,9 +82,12 @@ App nhận ra phần lớn lỗi nhưng chỉ hiện nút. Người chơi không
 
 1. Cùng một lỗi làm hỏng cùng một game Windows ở hai lần mở liền nhau, cài đặt của game không đổi. Chỉ tính lần game hỏng
    lúc mở: không lên, tự tắt trong phút đầu, hay đứng hình khi chưa chơi được một phút. Không tính: người chơi vừa bấm gì
-   đó rồi game mới tắt, app đang dừng game, Android tắt app, game còn đang tải.
+   đó rồi game mới tắt, app đang dừng game, Android tắt app, game còn đang tải, game đã có hình rồi đứng yên mà người chơi
+   mới bấm 1 đến 4 lần đã thoát (`surelyAtStart`): game chỉ vẽ khi có gì mới, như game bài, trông cũng y như vậy. Lần đó
+   app vẫn hỏi, nhưng không tự đổi cài đặt.
 2. Hộp hỏi ở thư viện vẫn hiện các nút như trước, thêm một dòng "Bấm Chơi lần nữa, app sẽ tự thử: …" và nút "Đừng tự thử
-   với game này" (tắt luôn như "Tắt tự thử").
+   với game này" (tắt luôn như "Tắt tự thử"). Người chơi bấm một nút sửa trong hộp, kể cả "Mở lại game", thì lần mở đó
+   chỉ làm đúng nút đó, app không tự thử kèm.
 3. Lần bấm "Chơi" sau, app đặt cách đầu tiên trong danh sách của lỗi mà app được tự làm, và hiện một dòng nói rõ.
    - Game chạy được một phút: giữ cách đó.
    - Game lại hỏng lúc mở: trả mọi cài đặt về như trước, hộp hỏi nói "App đã tự thử: …" và cách tiếp theo.
@@ -101,7 +104,8 @@ file vào thư mục game. Cách mới không có tên trong hai danh sách đó
 
 Lần thử này nằm ở `report.*` như lần thử của lỗi người chơi báo, có thêm `report.auto`: thanh trong game không hỏi "Còn lỗi
 không?", và "Tự sửa lỗi" vẫn mở danh sách lỗi như thường. Người chơi báo một lỗi khác lúc game đang chạy được nhờ cách này
-thì cách này ở lại. Test: `AgvnAutoFixTest` (thử, giữ, trả lại, và năm game hay hỏng).
+thì cách này ở lại. Test: `AgvnAutoFixTest` (thử, giữ, trả lại, và năm game hay hỏng), `AgvnAutoRulesTest`
+(lần nào được đếm, cách nào app được tự làm).
 
 ## Lỗi app nhận ra (`assets/agvn/game-problems.json`)
 

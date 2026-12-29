@@ -40,7 +40,7 @@ final class AgvnAutoFix {
             boolean timed) {
         boolean up = !"1".equals(s.getExtra(AgvnSafeStart.EXTRA_PENDING));
         if (!AgvnRepair.trying(state).isEmpty() || !timed && (up || ev.killedReason >= 0)) return;
-        boolean start = !timed || AgvnAutoRules.atStart(ev);
+        boolean start = !timed || AgvnAutoRules.surelyAtStart(ev);
         AgvnAutoRules.count(state, f.id(), f.params, start && unchanged(s, ran), settings(s));
     }
 

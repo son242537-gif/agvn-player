@@ -126,6 +126,9 @@ public class AgvnAutoFixTest extends AgvnAutoFixGame {
         assertTrue(read(dir + "AgvnRepairEnd.java").contains("if (AgvnAutoRules.on(state)) return false;"));
         assertTrue("one place for all the app does by itself", read(dir + "AgvnAutoStart.java").contains("AgvnAutoFix.atLaunch(a, s, own)"));
         assertTrue("the player can say no in the same box", read(dir + "AgvnDoctorDialog.java").contains("AgvnAutoStart.set(a, s, false);"));
+        assertTrue("any other button of it is what the next start does", read(dir + "AgvnDoctorDialog.java")
+                .contains("AgvnAutoRules.unplan(s::putExtra, state);"));
+        assertTrue(read(dir + "AgvnAutoFix.java").contains("!timed || AgvnAutoRules.surelyAtStart(ev);"));
     }
 
     private static String read(String file) throws IOException {

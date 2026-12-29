@@ -33,6 +33,48 @@ public class AgvnAutoRulesTest extends AgvnAutoFixGame {
         assertEquals("dxvk-other", fails("crash", crash(12)));
     }
 
+    /** An old Win32 program or a card game draws only when it has something new: pressed a few times and left, it runs. */
+    @Test
+    public void aGameThatMayOnlyWaitForThePlayerIsNotCounted() {
+        for (int presses = 1; presses < AgvnEvidence.FROZEN_PRESSES; presses++) {
+            AgvnEvidence ev = quiet(presses);
+            assertEquals("the library asks", "froze-waiting", catalog.find(ev).id());
+            assertNull(fails("froze-waiting", ev));
+            assertNull("and the app tries nothing by itself", fails("froze-waiting", quiet(presses)));
+        }
+        fails("froze-waiting", quiet(AgvnEvidence.FROZEN_PRESSES));
+        assertEquals("the player tapped on", AgvnUnityGc.FIX, fails("froze-waiting", quiet(AgvnEvidence.FROZEN_PRESSES)));
+
+        AgvnEvidence hung = quiet(2);
+        hung.hung = true;
+        assertTrue("its main thread did nothing at all", AgvnAutoRules.surelyAtStart(hung));
+        AgvnEvidence blank = quiet(2);
+        blank.started = blank.windowSeen = blank.bigWindowSeen = false;
+        assertTrue("it had shown nothing", AgvnAutoRules.surelyAtStart(blank));
+        AgvnEvidence closed = quiet(2);
+        closed.playerQuit = false;
+        closed.endedByGame = true;
+        assertTrue("it closed by itself in its first minute", AgvnAutoRules.surelyAtStart(closed));
+    }
+
+    /** "Mở lại game" in the box that names what the next "Chơi" tries: the game starts again, and nothing else. */
+    @Test
+    public void aButtonOfTheBoxTakesThePlaceOfThePlan() {
+        fails("froze-waiting", froze(5));
+        assertEquals(AgvnUnityGc.FIX, fails("froze-waiting", froze(5)));
+        Map<String, String> before = new HashMap<>(game);
+        before.remove(AgvnAutoRules.EXTRA);
+        AgvnAutoRules.unplan(this::put, state);
+        assertFalse(AgvnAutoRules.planned(state));
+        assertEquals(0, tap());
+        assertEquals("all as it was", before, game);
+        assertEquals("a third failure names it again", AgvnUnityGc.FIX, fails("froze-waiting", froze(5)));
+        assertEquals(1, tap());
+        game.put(AgvnAutoRules.EXTRA, AgvnAutoRules.RUNS);
+        AgvnAutoRules.unplan(this::put, state);
+        assertEquals("a fix on trial is no plan", AgvnAutoRules.RUNS, game.get(AgvnAutoRules.EXTRA));
+    }
+
     @Test
     public void whatThePlayerSetsIsNeverOverruled() {
         fails("directx", crash(12));
@@ -78,6 +120,16 @@ public class AgvnAutoRulesTest extends AgvnAutoFixGame {
                 AgvnAutoRules.next(state, "crash", "s", fixes, true).id);
         assertNull("the box is about another problem", AgvnAutoRules.next(state, "no-start", "s", fixes, false));
         assertNull("other settings", AgvnAutoRules.next(state, "crash", "t", fixes, false));
+    }
+
+    /** Its picture changed for 6 s, then stood still for 14 s while the player pressed {@code presses} times and left. */
+    private static AgvnEvidence quiet(int presses) {
+        AgvnEvidence ev = good(20);
+        ev.shownS = 6;
+        ev.frozenS = 14;
+        ev.frozenPresses = presses;
+        ev.frozenCpu = 0.01;
+        return ev;
     }
 
     @Test
