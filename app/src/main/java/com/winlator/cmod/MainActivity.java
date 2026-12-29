@@ -114,6 +114,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         com.winlator.cmod.agvn.AgvnOpenArchiveActivity.onResume(this); // AGVN: an archive opened with the app from another app
         com.winlator.cmod.agvn.AgvnGuideActivity.onResume(this); // AGVN: a button of "Hướng dẫn" opens its screen here
         com.winlator.cmod.agvn.AgvnNewArchive.onResume(this); // AGVN: a game archive that has just arrived in Download
+        com.winlator.cmod.agvn.AgvnSaveKeeper.onResume(this); // AGVN: copies the saves of the games played since
     }
 
     @Override

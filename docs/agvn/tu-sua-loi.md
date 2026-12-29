@@ -661,7 +661,7 @@ có `create_local_cached_stream Failed to open … C:\windows\fonts\tahoma.ttf` 
   - Phím ảo và HUD: người chơi đổi cả trong lúc chơi, nên app nhớ như lúc lần chơi đó kết thúc và trả lại cùng các mục
     khác, nhưng chỉ đổi phím hay HUD thì không tính là đổi cấu hình. Bộ phím người chơi đã sửa thì ở lại trên game.
     Phím và HUD đổi trong lúc đang thử một cách sửa cũng ở lại khi app trả cấu hình về như trước.
-  - Không trả lại: hai công tắc sao lưu save. Trả về "tắt" thì mất bản sao lưu người chơi mới bật.
+  - Không trả lại: công tắc "Tự động sao lưu" trong "Save của game". Trả về thì mất lựa chọn người chơi vừa đổi.
   - "Về cấu hình gốc của AGVN" cũng đưa các mục này về như lúc thêm game. Phím ảo, HUD, ảnh bìa và save giữ nguyên.
   - Thêm mục mới vào màn Cấu hình thì thêm vào cuối `AgvnGoodConfig.KEYS`, vào `AgvnGoodConfig.asRun` (giá trị của môi
     trường) và vào `AgvnReimport.PLAYER`: `AgvnSettingsKeptTest` đọc mã của màn đó và báo hỏng khi thiếu.
@@ -973,15 +973,16 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
 - **Chuyển game giữa hai bản** (`AgvnGameMove`): app ghi `agvnMoveTo` vào lối tắt, và lần mở sau, trước khi đọc game,
   app chuyển lối tắt sang container kia: file lối tắt, biểu tượng, save trong thư mục Windows (`AgvnSaveLocations`,
   phần `profile/`) và PlayerPrefs của Unity (`AgvnSavePrefs`). Thư mục game không đổi, save nằm trong đó giữ nguyên. Chuyển
-  lúc mở chứ không lúc đang chơi, vì game đang chạy ghi lại cài đặt vào file của nó khi tắt. Mở từ thư viện thì app chuyển
-  ở luồng nền, có hộp "Đang xử lý save…", xong mới mở màn chơi (`AgvnGameMove.prepare`, bước cuối của `PreLaunchCheck`); mở
-  từ biểu tượng ngoài màn hình chính hay Big Picture thì chuyển ngay trong màn chơi (`pending`). `agvnMoveTo` chỉ được xóa
+  lúc mở chứ không lúc đang chơi, vì game đang chạy ghi lại cài đặt vào file của nó khi tắt. App chuyển ở luồng nền, có hộp
+  "Đang xử lý save…", xong mới mở màn chơi: mở từ thư viện thì đó là bước cuối của `PreLaunchCheck` (`AgvnGameMove.prepare`),
+  mở từ biểu tượng ngoài màn hình chính hay Big Picture thì màn chơi nhường cho `AgvnMoveActivity` trước. `Engine.ini` của
+  game Unreal được ghi sau khi chuyển, ở container game sẽ chạy. `agvnMoveTo` chỉ được xóa
   khi chuyển xong, nên app bị tắt giữa chừng thì lần mở sau làm lại. Save không chép được đủ (máy hết chỗ trống) thì không
   chuyển: game chạy tiếp ở chỗ cũ, app báo, và cách sửa đó không tính là đã thử. Bên kia đã có save của game thì save nào
   mới hơn được giữ, và trước khi thay save cũ hơn app cất tất cả vào file `<game>_truoc-khi-chuyen_<giờ>.zip`. Mới hơn
-  chưa chắc là đi xa hơn (khách có thể đã chơi lại từ đầu), nên có thay thì app báo và chỉ đường lấy lại: "Bản lưu" →
-  "Khôi phục" → "Lấy lại save đã thay". Nút đó bật cả khi game chưa có bản sao lưu; hộp hỏi ghi giờ của save mới nhất
-  trong bản giữ và nhắc khi save đang có mới hơn.
+  chưa chắc là đi xa hơn (khách có thể đã chơi lại từ đầu), nên có thay thì app báo và chỉ đường lấy lại: "Save của
+  game", rồi "Khôi phục" ở bản "Giữ lại trước khi chuyển sang Wine khác". Hộp hỏi ghi giờ của save mới nhất trong bản giữ
+  và nhắc khi save đang có mới hơn.
 - **PlayerPrefs của game có tên chữ Nhật, Trung** (`AgvnSavePrefs`, dùng cho chuyển Wine, xuất, nhập và khôi phục save):
   Wine ghi chữ ngoài ASCII trong `user.reg` thành `\x30bb`. App đọc và ghi đúng dạng đó, chỉ đụng các dòng của game, và
   giữ file cũ ở `user.reg.agvn-before`. Khoá của game lấy từ hai tên trong `app.info`; game Unity không có file này thì

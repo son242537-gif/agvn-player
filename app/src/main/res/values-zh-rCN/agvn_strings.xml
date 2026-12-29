@@ -320,7 +320,7 @@
     <string name="agvn_save_imported">已导入 %1$d 个存档文件到：\n%2$s</string>
     <string name="agvn_save_imported_backup">\n\n旧存档已备份到：\n%1$s</string>
     <string name="agvn_save_exported">已导出 %1$d 个存档文件到：\n%2$s\n\n把这个 .zip 文件复制到另一台手机，然后用“导入存档”继续玩。</string>
-    <string name="agvn_save_export_empty">还没有可导出的存档。请先玩游戏并存档。</string>
+    <string name="agvn_save_export_empty">还没找到这个游戏的存档。请先玩游戏并存档。</string>
     <string name="agvn_save_export_empty_html">游戏文件夹中还没有存档文件。用 0.1.24 之前的 AGVN 版本玩的存档仍在应用的浏览器中：打开一次游戏，让应用把它们复制到游戏的存档文件夹，然后再导出。</string>
     <string name="agvn_save_html_note">这个游戏还把数据存在应用浏览器的另一处，应用暂时无法导出或导入，那里可能还有存档。请不要清除应用数据，否则这些存档可能会丢失。</string>
     <string name="agvn_save_error">无法处理存档：%1$s</string>

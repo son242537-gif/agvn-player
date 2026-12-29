@@ -81,7 +81,6 @@ import com.winlator.cmod.R
 import com.winlator.cmod.ShortcutsFragment
 import com.winlator.cmod.XrActivity
 import com.winlator.cmod.XServerDisplayActivity
-import com.winlator.cmod.agvn.AgvnSaveRestore
 import com.winlator.cmod.agvn.AgvnScreenSize
 import com.winlator.cmod.box64.Box64PresetManager
 import com.winlator.cmod.container.Container
@@ -90,12 +89,12 @@ import com.winlator.cmod.container.Shortcut
 import com.winlator.cmod.core.DefaultVersion
 import com.winlator.cmod.core.FileUtils
 import com.winlator.cmod.core.GPUInformation
-import com.winlator.cmod.core.GameSaveManager
 import com.winlator.cmod.core.OpenGLDriverDefaults
 import com.winlator.cmod.core.StringUtils
 import com.winlator.cmod.fexcore.FEXCorePresetManager
 import com.winlator.cmod.inputcontrols.InputControlsManager
 import com.winlator.cmod.midi.MidiManager
+import com.winlator.cmod.ui.library.GameSavesComposeDialog
 import com.winlator.cmod.ui.settings.ContainersSettingsActivity
 import com.winlator.cmod.ui.settings.CpuSelectorRow
 import com.winlator.cmod.ui.settings.DriverOption
@@ -104,6 +103,7 @@ import com.winlator.cmod.ui.settings.EnvironmentVariablesEditor
 import com.winlator.cmod.ui.settings.DDrawWrapperChoice
 import com.winlator.cmod.ui.settings.SettingChoice
 import com.winlator.cmod.ui.settings.SettingDriverChoice
+import com.winlator.cmod.ui.settings.SettingHelpButton
 import com.winlator.cmod.ui.settings.SettingInstallChoice
 import com.winlator.cmod.ui.settings.SettingMappedChoice
 import com.winlator.cmod.ui.settings.SettingText
@@ -129,14 +129,8 @@ import com.winlator.cmod.ui.settings.normalizeResolution
 import com.winlator.cmod.ui.settings.readConfig
 import com.winlator.cmod.ui.settings.writeConfig
 import com.winlator.cmod.winhandler.WinHandler
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.json.JSONArray
-import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import kotlin.math.roundToInt
 
 private val shortcutComponentRowsV2 = listOf(
@@ -255,8 +249,6 @@ private class ShortcutEditorStateV2(val shortcut: Shortcut) {
     var sharpnessDenoise by mutableStateOf(shortcut.getExtra("sharpnessDenoise", "100"))
     var lcAll by mutableStateOf(shortcut.getExtra("lc_all", container.getLC_ALL()))
     var midiSoundFont by mutableStateOf(shortcut.getExtra("midiSoundFont", container.getMIDISoundFont()))
-    var gameSavesEnabled by mutableStateOf(GameSaveManager.isEnabled(shortcut))
-    var autoSaveBackup by mutableStateOf(GameSaveManager.isAutoBackupEnabled(shortcut))
     var execArgs by mutableStateOf(shortcut.getExtra("execArgs"))
     var autoMesaGlVersionOverride by mutableStateOf(
         shortcut.getExtra(
@@ -622,184 +614,22 @@ internal fun ShortcutEditorV2(fragment: Fragment, shortcut: Shortcut, close: () 
     }
 }
 
+/** AGVN: the saves have a screen of their own, the one the game's page opens too. */
 @Composable
 private fun ShortcutGameSavesCard(s: ShortcutEditorStateV2, context: Context) {
-    val globalEnabled = GameSaveManager.isGlobalAutoBackupEnabled(context)
-    val active = globalEnabled || s.gameSavesEnabled
-    val scope = rememberCoroutineScope()
-    var roots by remember(s.shortcut.file.path) { mutableStateOf<List<String>>(emptyList()) }
-    var latestBackup by remember(s.shortcut.file.path) {
-        mutableStateOf(GameSaveManager.getLatestBackup(s.shortcut))
-    }
-    val undoable by produceState(false, s.shortcut.file.path) { // AGVN: saves a change of Wine replaced
-        value = withContext(Dispatchers.IO) { AgvnSaveRestore.undoable(s.shortcut) }
-    }
-    var busy by remember { mutableStateOf(false) }
-    var message by remember { mutableStateOf<String?>(null) }
-    var refreshKey by remember { mutableIntStateOf(0) }
-
-    LaunchedEffect(active, refreshKey) {
-        if (active) {
-            roots = withContext(Dispatchers.IO) { GameSaveManager.getSaveRoots(s.shortcut) }
-            latestBackup = GameSaveManager.getLatestBackup(s.shortcut)
-        } else {
-            roots = emptyList()
-            latestBackup = GameSaveManager.getLatestBackup(s.shortcut)
-        }
-    }
-
+    val label = stringResource(R.string.agvn_ui_library_saves_title)
     SettingsCard {
-        SettingToggle(
-            stringResource(R.string.agvn_ui_library_game_saves),
-            active,
-            enabled = !globalEnabled
-        ) { enabled ->
-            s.gameSavesEnabled = enabled
-            if (!enabled) s.autoSaveBackup = false
-            GameSaveManager.setEnabled(s.shortcut, enabled)
-        }
-
-        if (globalEnabled) {
-            SettingsDivider()
-            Text(
-                stringResource(R.string.agvn_ui_library_saves_global_on),
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-
-        if (active) {
-            SettingsDivider()
-            SettingToggle(
-                stringResource(R.string.agvn_ui_library_auto_backup),
-                globalEnabled || s.autoSaveBackup,
-                enabled = !globalEnabled
-            ) { enabled ->
-                s.autoSaveBackup = enabled
-                GameSaveManager.setAutoBackupEnabled(s.shortcut, enabled)
-            }
-
-            SettingsDivider()
-            Column(
-                Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(5.dp)
-            ) {
-                Text(stringResource(R.string.agvn_ui_library_backup_folder), style = MaterialTheme.typography.labelLarge)
-                Text(
-                    "AGVN-Player/Saves/${GameSaveManager.getGameDir(s.shortcut).name}/",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(stringResource(R.string.agvn_ui_library_latest_backup), style = MaterialTheme.typography.labelLarge)
-                Text(
-                    latestBackup?.let(::shortcutBackupLabel) ?: stringResource(R.string.agvn_ui_library_no_backup),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(stringResource(R.string.agvn_ui_library_game_save_locations), style = MaterialTheme.typography.labelLarge)
-                if (roots.isEmpty()) {
-                    Text(
-                        stringResource(R.string.agvn_ui_library_no_own_folder),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                } else {
-                    roots.forEach { root ->
-                        Text("• $root", style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-            }
-
-            SettingsDivider()
-            OutlinedButton(
-                onClick = {
-                    if (!busy) {
-                        busy = true
-                        message = context.getString(R.string.agvn_ui_library_scanning_game)
-                        scope.launch {
-                            roots = withContext(Dispatchers.IO) {
-                                GameSaveManager.rediscoverSaveRoots(s.shortcut)
-                            }
-                            message = if (roots.isEmpty()) {
-                                context.getString(R.string.agvn_ui_library_no_own_folder_game)
-                            } else {
-                                context.getString(R.string.agvn_ui_library_saves_found, roots.size)
-                            }
-                            refreshKey++
-                            busy = false
-                        }
-                    }
-                },
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
-                enabled = !busy
-            ) {
-                Text(stringResource(R.string.agvn_ui_library_rescan_game))
-            }
-
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Button(
-                    onClick = {
-                        if (!busy) {
-                            busy = true
-                            message = context.getString(R.string.agvn_ui_library_backing_up)
-                            scope.launch {
-                                val result = withContext(Dispatchers.IO) {
-                                    GameSaveManager.backup(s.shortcut, false)
-                                }
-                                message = when {
-                                    result.ok && result.wholeProfile ->
-                                        context.getString(R.string.agvn_ui_library_backup_done_whole_game, result.fileCount)
-                                    result.ok -> context.getString(R.string.agvn_ui_library_backup_done, result.fileCount)
-                                    else -> context.getString(R.string.agvn_ui_library_backup_failed, result.error ?: context.getString(R.string.agvn_ui_library_unknown_error))
-                                }
-                                refreshKey++
-                                busy = false
-                            }
-                        }
-                    },
-                    modifier = Modifier.weight(1f),
-                    enabled = !busy
-                ) {
-                    Text(stringResource(R.string.agvn_ui_library_backup_now))
-                }
-
-                OutlinedButton(
-                    // AGVN: asks first, and keeps the saves the backup replaces
-                    onClick = {
-                        if (!busy) {
-                            busy = true
-                            AgvnSaveRestore.ask(context as Activity, s.shortcut) {
-                                refreshKey++
-                                busy = false
-                            }
-                        }
-                    },
-                    modifier = Modifier.weight(1f),
-                    enabled = !busy && (latestBackup != null || undoable)
-                ) {
-                    Text(stringResource(R.string.agvn_ui_library_restore))
-                }
-            }
-
-            message?.let {
-                Text(
-                    it,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 9.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            SettingHelpButton(label)
+            OutlinedButton(onClick = { GameSavesComposeDialog.show(context as Activity, s.shortcut) }) {
+                Text(stringResource(R.string.agvn_nc_luu_open))
             }
         }
     }
-}
-
-private fun shortcutBackupLabel(file: File): String {
-    val date = SimpleDateFormat("dd MMM yyyy • HH:mm", Locale.getDefault()).format(Date(file.lastModified()))
-    return "${file.name}\n$date"
 }
 
 @Composable

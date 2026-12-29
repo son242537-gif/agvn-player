@@ -35,7 +35,7 @@ final class AgvnHtmlStorePlace {
 
     /** Adds it to {@code places} for the first page {@code index}: before all on "Chạy nhẹ", last on Windows. */
     static void add(List<AgvnSaveLocations.Location> places, File index, File agvnPlayer, boolean light) {
-        if (index != null) places.add(light ? 0 : places.size(), of(index, agvnPlayer));
+        if (index != null) places.add(light ? 0 : places.size(), of(index, agvnPlayer, light));
     }
 
     /**
@@ -50,9 +50,10 @@ final class AgvnHtmlStorePlace {
     }
 
     /** Where the game whose first page is {@code index} has its saves in files. */
-    private static AgvnSaveLocations.Location of(File index, File agvnPlayer) {
+    private static AgvnSaveLocations.Location of(File index, File agvnPlayer, boolean light) {
         File gameDir = AgvnLightGame.folderOf(index), root = index.getParentFile();
-        if (!rpgMaker(index)) return new AgvnSaveLocations.Location(folder(gameDir, agvnPlayer), ZIP, FILE);
+        if (!rpgMaker(index)) return new AgvnSaveLocations.Location(folder(gameDir, agvnPlayer), ZIP, FILE,
+                light); // on Windows the game reads others, which the app may not know
         String inGame = root.getPath().substring(gameDir.getPath().length()).replace(File.separatorChar, '/'); // /resources/app
         return new AgvnSaveLocations.Location(new File(root, AgvnHtmlSaves.FOLDER), "game" + inGame + "/" + AgvnHtmlSaves.FOLDER, null);
     }

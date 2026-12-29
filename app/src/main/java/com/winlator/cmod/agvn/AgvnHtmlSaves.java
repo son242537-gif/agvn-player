@@ -28,6 +28,9 @@ final class AgvnHtmlSaves {
      */
     static final Pattern FILE = Pattern.compile("[\\p{L}\\p{N}_-][\\p{L}\\p{M}\\p{N} _.()\\[\\]-]{0,59}\\.(?:rpgsave|rmmzsave)");
 
+    /** In the folder after "Xóa save": it is empty because the player wants it so. Named so that no copy takes it for a save. */
+    private static final String EMPTIED = "browser" + AgvnSaveCopy.PART;
+
     private final File dir;
 
     /** {@code indexDir}: the folder of the game's index.html (www/ for an MV game made for PC). */
@@ -101,11 +104,19 @@ final class AgvnHtmlSaves {
         }
     }
 
-    /** True when the folder holds a save: the game's saves are then these files, not what the browser kept before. */
+    /**
+     * True when the folder holds a save, or was {@link #emptied}: the game's saves are then these files, not what the
+     * browser kept before.
+     */
     @JavascriptInterface
     public boolean any() {
         String[] names = dir.list();
-        if (names != null) for (String n : names) if (valid(n)) return true;
+        if (names != null) for (String n : names) if (valid(n) || EMPTIED.equals(n)) return true;
         return false;
+    }
+
+    /** {@code place} was emptied to play from the start: what the browser kept before does not come back ({@link #any}). */
+    static void emptied(AgvnSaveLocations.Location place) throws IOException {
+        if (place.zipPath.matches("game/(?:www/)?" + FOLDER) && place.dir.isDirectory()) new File(place.dir, EMPTIED).createNewFile();
     }
 }

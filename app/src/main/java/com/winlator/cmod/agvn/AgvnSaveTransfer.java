@@ -81,6 +81,7 @@ final class AgvnSaveTransfer {
                 }
             }
             AgvnSaveCopy.replace(part, zip);
+            AgvnSaveBackups.tidy(zip.getParentFile());
         } finally {
             part.delete();
         }
@@ -194,7 +195,7 @@ final class AgvnSaveTransfer {
         return target.getPath().startsWith(base.getPath() + File.separator) ? target : null;
     }
 
-    private static byte[] readAll(InputStream in) throws IOException {
+    static byte[] readAll(InputStream in) throws IOException {
         java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
         byte[] buffer = new byte[16 * 1024];
         for (int n; (n = in.read(buffer)) != -1; ) out.write(buffer, 0, n);

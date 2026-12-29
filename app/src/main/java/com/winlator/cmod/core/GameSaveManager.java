@@ -1,13 +1,9 @@
 package com.winlator.cmod.core;
 
-import android.content.Context;
 import android.os.Environment;
 import android.util.Log;
 
-import androidx.preference.PreferenceManager;
-
-import com.winlator.cmod.agvn.AgvnSaveBackups;
-import com.winlator.cmod.agvn.AgvnSaveCopy;
+import com.winlator.cmod.agvn.AgvnSaveFolder;
 import com.winlator.cmod.agvn.AgvnSaveOwners;
 import com.winlator.cmod.container.Shortcut;
 import com.winlator.cmod.xenvironment.ImageFs;
@@ -15,41 +11,29 @@ import com.winlator.cmod.xenvironment.ImageFs;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
-import java.util.zip.ZipOutputStream;
 
 /**
- * Per-game save discovery, backup and restore.
+ * Per-game save discovery.
  *
  * Backups live beside the public artwork directories:
  *   /storage/emulated/0/AGVN-Player/Saves/<Game Name>/
  *
  * Save locations are discovered under the Wine user's common save roots, then persisted in
- * save.json so discovery only has to succeed once. Automatic backups are intentionally scoped:
- * if no per-game root is known they do nothing instead of archiving the whole Wine profile.
- * AGVN: a backup is put back by agvn/AgvnSaveRestore, which asks first and keeps the saves it replaces.
+ * save.json so discovery only has to succeed once.
+ * AGVN: what is copied is in agvn/AgvnSaveSet, by itself after a game was played (AgvnSaveKeeper) or when the player asks;
+ * a copy is put back by AgvnSaveRestore, which asks first and keeps the saves it replaces.
  */
 public final class GameSaveManager {
     private static final String TAG = "GameSaveManager";
-    public static final String EXTRA_ENABLED = "gameSavesEnabled";
     public static final String EXTRA_AUTO_BACKUP = "autoSaveBackup";
     public static final String PREF_ALL_SHORTCUTS = "game_saves_all_shortcuts";
-    private static final String AUTO_FILE = "auto-latest.zip";
     private static final String MAP_FILE = "save.json";
 
     private static final String[] SAVE_ROOTS = {
@@ -61,28 +45,12 @@ public final class GameSaveManager {
             "AppData/LocalLow"
     };
 
-    private static final String[] IDENTITY_ROOTS = {
+    public static final String[] IDENTITY_ROOTS = { // AGVN: public for AgvnSaveSet
             "AppData/Roaming/FLT",
             "AppData/Roaming/GSE Saves/settings"
     };
 
     private GameSaveManager() {}
-
-    public static final class BackupResult {
-        public final boolean ok;
-        public final String path;
-        public final int fileCount;
-        public final boolean wholeProfile;
-        public final String error;
-
-        BackupResult(boolean ok, String path, int fileCount, boolean wholeProfile, String error) {
-            this.ok = ok;
-            this.path = path;
-            this.fileCount = fileCount;
-            this.wholeProfile = wholeProfile;
-            this.error = error;
-        }
-    }
 
     private static final class Candidate {
         final String relPath;
@@ -94,43 +62,9 @@ public final class GameSaveManager {
         }
     }
 
+    /** AGVN: by the game's id: two games of one name had one folder. Reads files. */
     public static File getGameDir(Shortcut shortcut) {
-        File root = new File(com.winlator.cmod.SettingsFragment.DEFAULT_WINLATOR_PATH, "Saves");
-        return new File(root, sanitize(shortcut.name));
-    }
-
-    public static boolean isEnabled(Shortcut shortcut) {
-        return "1".equals(shortcut.getExtra(EXTRA_ENABLED, "0"));
-    }
-
-    public static void setEnabled(Shortcut shortcut, boolean enabled) {
-        shortcut.putExtra(EXTRA_ENABLED, enabled ? "1" : "0");
-        if (!enabled) shortcut.putExtra(EXTRA_AUTO_BACKUP, "0");
-        shortcut.saveData();
-    }
-
-    public static boolean isAutoBackupEnabled(Shortcut shortcut) {
-        return "1".equals(shortcut.getExtra(EXTRA_AUTO_BACKUP, "0"));
-    }
-
-    public static void setAutoBackupEnabled(Shortcut shortcut, boolean enabled) {
-        shortcut.putExtra(EXTRA_AUTO_BACKUP, enabled ? "1" : "0");
-        if (enabled) shortcut.putExtra(EXTRA_ENABLED, "1");
-        shortcut.saveData();
-    }
-
-    public static boolean isGlobalAutoBackupEnabled(Context context) {
-        return PreferenceManager.getDefaultSharedPreferences(context)
-                .getBoolean(PREF_ALL_SHORTCUTS, false);
-    }
-
-    public static boolean shouldAutoBackup(Context context, Shortcut shortcut) {
-        return isGlobalAutoBackupEnabled(context)
-                || (isEnabled(shortcut) && isAutoBackupEnabled(shortcut));
-    }
-
-    public static File getLatestBackup(Shortcut shortcut) {
-        return AgvnSaveBackups.latest(getGameDir(shortcut)); // AGVN: not whichever zip is the newest there
+        return AgvnSaveFolder.of(shortcut).dir();
     }
 
     public static List<String> getSaveRoots(Shortcut shortcut) {
@@ -142,117 +76,12 @@ public final class GameSaveManager {
 
     public static List<String> rediscoverSaveRoots(Shortcut shortcut) {
         List<String> roots = discover(shortcut);
-        if (!roots.isEmpty()) saveMap(shortcut, roots);
+        if (!roots.isEmpty() && !roots.equals(loadMap(shortcut))) saveMap(shortcut, roots);
         return roots;
-    }
-
-    public static BackupResult backup(Shortcut shortcut, boolean automatic) {
-        try {
-            File profile = profileDir(shortcut);
-            if (!profile.isDirectory()) {
-                return new BackupResult(false, null, 0, false, "Không tìm thấy hồ sơ Wine");
-            }
-
-            List<String> roots = getSaveRoots(shortcut);
-            // AGVN: a folder only called much like the game may be a wrong guess, and the player's own backup misses nothing
-            if (!automatic) roots = AgvnSaveOwners.of(shortcut).keep(roots);
-            boolean wholeProfile = roots.isEmpty();
-            if (automatic && wholeProfile) {
-                return new BackupResult(false, null, 0, false, "Không tìm thấy vị trí lưu riêng của game");
-            }
-
-            File gameDir = getGameDir(shortcut);
-            if (!gameDir.exists() && !gameDir.mkdirs()) {
-                return new BackupResult(false, null, 0, wholeProfile, "Không tạo được thư mục lưu");
-            }
-
-            File out = automatic
-                    ? new File(gameDir, AUTO_FILE)
-                    : new File(gameDir, sanitize(shortcut.name) + "_" + System.currentTimeMillis() + ".zip");
-            File tmp = new File(gameDir, out.getName() + ".tmp");
-            if (tmp.exists()) tmp.delete();
-
-            List<String> effectiveRoots = wholeProfile ? null : new ArrayList<>(roots);
-            if (effectiveRoots != null) {
-                for (String identityRoot : IDENTITY_ROOTS) {
-                    if (new File(profile, identityRoot).exists() && !effectiveRoots.contains(identityRoot)) {
-                        effectiveRoots.add(identityRoot);
-                    }
-                }
-            }
-
-            int count;
-            try {
-                count = writeZip(profile, effectiveRoots, tmp);
-                if (count == 0) {
-                    return new BackupResult(false, null, 0, wholeProfile, "Không có file lưu nào để sao lưu");
-                }
-                AgvnSaveCopy.replace(tmp, out); // AGVN: the backup from before stays until this one is in its place
-            } finally {
-                tmp.delete();
-            }
-
-            return new BackupResult(true, out.getAbsolutePath(), count, wholeProfile, null);
-        } catch (Exception e) {
-            Log.e(TAG, "Backup failed", e);
-            return new BackupResult(false, null, 0, false,
-                    e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
-        }
     }
 
     private static File profileDir(Shortcut shortcut) {
         return new File(shortcut.container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
-    }
-
-    public static int writeZip(File profile, List<String> roots, File out) throws IOException { // AGVN: public for a test
-        // AGVN: the roots below are canonical too, and relative() compares lengths: on Android 9 and 10 /data/user/0 is
-        // a link to /data/data, so every name in the zip had lost its first letter ("ppData/Roaming/...")
-        profile = profile.getCanonicalFile();
-        List<File> starts = new ArrayList<>();
-        if (roots == null) {
-            starts.add(profile);
-        } else {
-            File profileCanon = profile.getCanonicalFile();
-            String base = profileCanon.getPath() + File.separator;
-            for (String rel : roots) {
-                File f = new File(profileCanon, rel).getCanonicalFile();
-                if ((f.getPath().equals(profileCanon.getPath()) || f.getPath().startsWith(base))
-                        && f.exists()) starts.add(f);
-            }
-        }
-
-        int count = 0;
-        Set<String> seen = new HashSet<>();
-        try (ZipOutputStream zos = new ZipOutputStream(
-                new BufferedOutputStream(new FileOutputStream(out)))) {
-            ArrayDeque<File> stack = new ArrayDeque<>(starts);
-            while (!stack.isEmpty()) {
-                File f = stack.removeLast();
-                if (!f.exists() || Files.isSymbolicLink(f.toPath())) continue;
-                String rel = relative(profile, f);
-                if (f.isDirectory()) {
-                    if (isNoiseDir(rel)) continue;
-                    File[] children = f.listFiles();
-                    if (children != null) {
-                        for (File child : children) stack.addLast(child);
-                    }
-                    continue;
-                }
-                if (isFrontendShortcut(rel)) continue;
-                if (roots == null && AgvnSaveBackups.stray(rel)) continue; // AGVN: an old restore left it there
-                if (!seen.add(rel)) continue;
-
-                zos.putNextEntry(AgvnSaveCopy.zipEntry(rel, f));
-                try (BufferedInputStream in = new BufferedInputStream(new FileInputStream(f))) {
-                    byte[] buffer = new byte[64 * 1024];
-                    int read;
-                    while ((read = in.read(buffer)) != -1) zos.write(buffer, 0, read);
-                }
-                zos.closeEntry();
-                count++;
-            }
-        }
-        return count;
     }
 
     private static List<String> loadMap(Shortcut shortcut) {
@@ -349,20 +178,6 @@ public final class GameSaveManager {
         return rel.replace(File.separatorChar, '/');
     }
 
-    private static boolean isNoiseDir(String rel) {
-        String p = rel.replace('\\', '/').toLowerCase(Locale.ROOT);
-        return p.equals("appdata/local/temp")
-                || p.startsWith("appdata/local/temp/")
-                || p.equals("appdata/local/crashdumps")
-                || p.startsWith("appdata/local/crashdumps/");
-    }
-
-    private static boolean isFrontendShortcut(String rel) {
-        String p = rel.replace('\\', '/').toLowerCase(Locale.ROOT);
-        if (!p.startsWith("desktop/")) return false;
-        return p.endsWith(".lnk") || p.endsWith(".desktop") || p.endsWith(".url");
-    }
-
     public static boolean isIdentityPath(String rel) {
         String p = rel.replace('\\', '/');
         for (String root : IDENTITY_ROOTS) {
@@ -386,11 +201,5 @@ public final class GameSaveManager {
         }
         if (p.equals("..") || p.startsWith("../") || p.contains("/../")) return null;
         return p;
-    }
-
-    private static String sanitize(String name) {
-        if (name == null) return "Game";
-        String safe = name.replaceAll("[/\\\\:*?\"<>|]", "_").trim();
-        return safe.isEmpty() ? "Game" : safe;
     }
 }

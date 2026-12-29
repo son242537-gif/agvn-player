@@ -9,7 +9,7 @@
     <string name="agvn_settings_fullscreen_all_summary">Kéo giãn hình game cho kín màn hình, không còn viền đen hai bên</string>
     <string name="agvn_settings_saves">BẢN LƯU GAME</string>
     <string name="agvn_settings_saves_all">Sao lưu bản lưu cho mọi game</string>
-    <string name="agvn_settings_saves_all_summary">Tự tìm và sao lưu bản lưu mỗi khi thoát game</string>
+    <string name="agvn_settings_saves_all_summary">Sau mỗi lần chơi, app tự sao lưu save của game nếu có thay đổi</string>
     <string name="agvn_settings_about_section">GIỚI THIỆU</string>
     <string name="agvn_settings_about">Giới thiệu</string>
     <string name="agvn_settings_advanced_section">Nâng cao (cho người rành)</string>

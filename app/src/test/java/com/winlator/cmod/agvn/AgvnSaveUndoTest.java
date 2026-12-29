@@ -17,7 +17,7 @@ import java.nio.file.Files;
 import java.util.Collections;
 import java.util.List;
 
-/** "Lấy lại save đã thay": what is offered, and what its question says of the saves that are kept. */
+/** A copy of saves that others took the place of: what the question of its "Khôi phục" says of them. */
 public class AgvnSaveUndoTest {
     private static final String REL = "AppData/LocalLow/Studio/Game", KEY = "Software\\Studio\\Game";
     private static final long THEN = 1_700_000_000_000L;
@@ -57,7 +57,7 @@ public class AgvnSaveUndoTest {
     /** The game goes from one Wine to the other; what it replaced there, or null. */
     private File change() throws Exception {
         AgvnGameMove.copySaves(places(from), from, to, KEY, "Game", () -> new File(saves, "Game_truoc-khi-chuyen_20261229-010203.zip"));
-        return AgvnSaveBackups.latestKept(saves);
+        return AgvnOldBackup.latestKept(saves);
     }
 
     @Test
@@ -65,7 +65,7 @@ public class AgvnSaveUndoTest {
         level(to, "dword:00000063", THEN); // left behind by an app that did not take it along
         level(from, "dword:00000001", THEN + 86_400_000); // so the game was begun again
         File kept = change();
-        assertNull(AgvnSaveBackups.latest(saves)); // the button was grey: nothing had been backed up
+        assertNull(AgvnOldBackup.latest(saves)); // the button was grey: nothing had been backed up
         AgvnSavePutBack game = game();
         long last = game.lastPlayed(kept);
         assertEquals(THEN, game.saved, 2_000); // not the time of the change, as if they were the last ones played
@@ -95,7 +95,7 @@ public class AgvnSaveUndoTest {
         long played = System.currentTimeMillis() - 3_600_000;
         File sav = save(to, "1.sav", "played on", played);
         assertEquals(1, game().restore(backup, new File(saves, "Game_truoc-khi-khoi-phuc_20261229-020304.zip")));
-        File kept = AgvnSaveBackups.latestKept(saves);
+        File kept = AgvnOldBackup.latestKept(saves);
         AgvnSavePutBack game = game();
         long last = game.lastPlayed(kept);
         assertEquals(played, game.saved, 2_000);

@@ -170,24 +170,70 @@ Anh Sơn quyết định ngày 02/10/2026:
       chưa được đổi sang.
     - Thư mục game chép về từ điện thoại có file này: bỏ nó ra trước khi đóng gói cho khách, không thì máy của khách lấy
       save của người thử.
-  - "Khôi phục" (Bản lưu game, và thẻ "Lưu game" trong "Cấu hình") lấy bản mới nhất của "Sao lưu ngay" hay "Xuất save", bỏ qua
-    file .zip khác trong thư mục. Nút hỏi lại kèm ngày giờ hai bản, giữ save đang có trước khi thay
-    (`<game>_truoc-khi-khoi-phuc_<giờ>.zip`), và "Lấy lại save đã thay" trả nó về (`AgvnSaveRestore`). Save trong file giống
-    hệt save đang có thì app không thay và không giữ thêm bản nào, để nút đó vẫn đưa đúng save đã thay. "Sao lưu ngay" chưa
-    lấy save nằm trong thư mục game (RPG Maker, Wolf, KiriKiri, Ren'Py...): bản sao lưu không có gì ở chỗ game đọc save thì
-    hộp hỏi và kết quả đều nói ra, và chỉ sang "Xuất save".
-  - "Sao lưu ngay" và "Xuất save" ghi file .zip theo hai kiểu khác nhau. "Khôi phục" và "Nhập save" đọc được cả hai, và
-    trả file về đúng chỗ của nó (`AgvnSavePutBack`).
+  - Màn "Save của game" (mở từ trang của game, và từ "Cấu hình"; `AgvnGameSaves`, `AgvnSaveScreen`) là chỗ duy nhất cho save
+    của một game, dù game chạy cách nào: save đang có, đã có bản sao lưu nào giống nó chưa, công tắc "Tự động sao lưu",
+    "Sao lưu ngay", "Nhập save", và mọi bản sao lưu theo ngày giờ. File .zip khác trong thư mục không hiện.
+  - "Khôi phục" ở một bản hỏi lại kèm ngày giờ hai bên và giữ save đang có trước khi thay
+    (`<game>_truoc-khi-khoi-phuc_<giờ>.zip`, `AgvnSaveRestore`). Bản giữ lại nằm ngay đầu danh sách, nên đổi lại cũng bằng
+    nút đó. Save trong file giống hệt save đang có thì app không thay và không giữ thêm bản nào. Bản sao lưu không có gì ở
+    chỗ game đọc save (bản của app trước 12/2026 không lấy thư mục game) thì hộp hỏi và kết quả đều nói ra.
+  - "Tự động sao lưu" (`AgvnSaveKeeper`) bật sẵn cho mọi game. Lúc game mở, app ghi một dấu trong `files/agvn/saves`. Khi
+    thư viện hay Big Picture hiện lại, 3 giây sau, một luồng ưu tiên thấp chép save của các game có dấu, nếu chưa bản sao lưu
+    nào giống nó (so cỡ và giờ của file, rồi mã kiểm CRC). Vì vậy game bị văng, bị Android tắt hay app bị vuốt tắt vẫn có bản
+    sao. Đang có game chạy thì app không chép. Game mở lại trước khi kịp chép thì app chép song song lúc mở, và chỉ khi save
+    không quá 20 MB. Save đổi trong lúc chép thì app bỏ bản đó, lần sau chép lại.
+    - Giữ 3 bản `<game>_tu-dong_<giờ>.zip` mới nhất, tổng không quá 200 MB. `auto-latest.zip` của app cũ vẫn để nguyên.
+    - Không tự chép: save trên 100 MB, máy còn dưới 500 MB trống, game chưa biết lưu ở đâu. Màn "Save của game" nói lý do.
+    - Trước 12/2026 chỉ game chạy bằng Windows có, khi người chơi đã bật và thoát game bằng menu.
+  - Thư mục bản sao lưu (`AgvnSaveFolder`) là `AGVN-Player/Saves/<tên game>`; file `.agvn-game` trong đó ghi mã (uuid) của
+    game. Hai game trùng tên ở hai môi trường thì game sau dùng thư mục `<tên>-<8 ký tự đầu của mã>`. Bản sao lưu từ trước đó
+    hiện ở cả hai, kèm câu "Có thể là save của game khác cùng tên". Thêm lại game đúng tên cũ thì thấy lại các bản cũ.
+  - "Xóa save, chơi lại từ đầu" (cuối màn đó, `AgvnSaveReset`): chép save ra `<game>_truoc-khi-xoa_<giờ>.zip`, đọc lại bản
+    đó từng byte, đúng hết mới xóa. "Khôi phục" ở bản đó lấy lại được.
+    - Chỉ xóa file save ở chỗ chắc chắn là của game (`Location.sure`) và PlayerPrefs của game. Thư mục chỉ có tên gần giống thì
+      để nguyên và nói ra; nhật ký, cỡ màn hình và mức hình của Unity cũng để nguyên. Có file không xóa được thì trả lại hết.
+    - Ren'Py chạy bằng Windows ghi mỗi save ở hai nơi: thư mục trong `AppData/Roaming/RenPy` có save giống hệt save trong
+      `game/saves` cũng bị xóa, nếu không game chơi tiếp bằng save ở đó.
+    - RPG Maker MV/MZ: file `browser.agvn-part` trong thư mục save báo rằng thư mục trống là do người chơi muốn, để save cũ
+      trong trình duyệt không bị chép ra lại (`AgvnHtmlSaves.any`). Game HTML khác
+      thì có `agvn-page-save.take`: lần mở sau trang cũng xóa save của nó.
+  - Các file `<game>_truoc-khi-*.zip` app giữ 5 bản mới nhất, và mọi bản trong 7 ngày (`AgvnSaveBackups.tidy`). Bản người
+    chơi tự sao lưu và bản `truoc-khi-xoa` app không bao giờ xóa.
+  - "Sao lưu ngay" và "Xuất save" ghi cùng một kiểu file .zip (`AgvnSaveSet`): save trong thư mục game (RPG Maker, Wolf,
+    KiriKiri, Ren'Py...), save trong thư mục Windows và PlayerPrefs của Unity. Bộ đệm và báo cáo lỗi không lấy
+    (`AgvnSaveNoise`). App không chắc game lưu ở đâu thì lấy mọi file game có thể đã ghi trong thư mục Windows, trừ file của
+    Windows, bộ đệm, nhật ký và file của game khác, và nói ra điều đó. Bản sao lưu kiểu cũ (đường dẫn tính từ thư mục Windows,
+    không có `agvn-save.txt`) vẫn dùng được: "Khôi phục" và "Nhập save" trả file về đúng chỗ của nó (`AgvnSavePutBack`).
   - Thư mục Windows (`AppData`, `Documents`, `Saved Games`) là của chung mọi game cùng container. Một thư mục trong đó
     là của game khi engine nói rõ chỗ (Unity, Unreal, Godot), hoặc khi tên nó đúng là tên game, tên thư mục game hay tên
     file chạy, sau khi bỏ dấu, số phiên bản và chữ nhóm phát hành thêm vào (`AgvnSaveNames`). Tên file chạy mà nhiều
     game có (`Game.exe`, `nw.exe`...) không được tính. Không có thư mục nào chắc chắn thì lấy tạm thư mục tên gần giống
-    ("GTA San Andreas User Files"), trừ "Sao lưu ngay": nút đó lấy cả thư mục Windows cho khỏi sót. Thư mục của game khác
+    ("GTA San Andreas User Files"), còn "Sao lưu ngay" thì lấy mọi file game có thể đã ghi cho khỏi sót. Thư mục của game khác
     trong thư viện thì không lấy, cả lúc khôi phục bản sao lưu cả thư mục Windows: khi engine, tên game, tên file chạy của
     game kia nói vậy, hoặc tên thư mục giống game kia hơn (`AgvnSaveOwners`).
   - Khôi phục bản sao lưu cả thư mục Windows thì trả lại mọi file, trừ file của Windows, file tạm, lối tắt của thư viện, và
     những gì "Khôi phục" của bản 0.1.147 trở về trước từng bung nhầm vào đó (`agvn-save.txt`, `game/`, `profile/`,
     `registry/`; `AgvnSaveBackups`).
+  - Game của engine app chưa biết chỗ save: chơi xong một lần, cùng lúc với "Tự động sao lưu", `AgvnSaveFind` tìm file game đã ghi
+    trong thư mục game và trong thư mục Windows (giờ sửa từ lúc mở game trở đi; không đọc nội dung), bỏ nhật ký, bộ đệm, file chạy
+    và file của game khác. Màn "Save của game" hiện các chỗ đó và hỏi chỗ nào là save; người chơi chưa trả lời thì chưa chỗ nào
+    được tính. "Chỉ thư mục save" (`AgvnSavePickDir`) để chọn tay một thư mục trong hai nơi đó; thư mục có file của chính
+    game (file chạy, script, dữ liệu của engine) hoặc quá 200 MB thì app không nhận. "Xóa save" nêu các file ở chỗ đã chỉ trước khi xóa.
+    - Chỗ đã chỉ nằm ở `agvnSavePlaces` trên thẻ game (`AgvnSaveSpots`), ghi kiểu đường dẫn trong file .zip: `game/data/save`,
+      hoặc `game/*save#.dat` khi file save nằm lẫn với file game (`#` là số bất kỳ). Từ đó mọi nút save chạy như với engine
+      app biết. Chỗ này đi theo khi thêm lại game, thêm bản mới của game và trong file "Sao lưu cả thư viện".
+  - "Sao lưu cả thư viện" (Cài đặt, phần save; `AgvnWholeMake`) ghi một file .zip ở chỗ người chơi chọn (`AgvnWholeCopy`): save
+    của từng game (cùng kiểu "Xuất save"), bìa và biểu tượng người chơi tự đặt, cài đặt và mọi bộ phím. Không có
+    file game, driver, bộ đệm hay nhật ký. Ghi xong app đọc lại file, thiếu thì bỏ. Save của game chưa biết lưu ở đâu
+    mà quá 50 MB, và IndexedDB của game HTML, thì không có trong file, app nói tên các game đó.
+  - "Khôi phục cả thư viện" (`AgvnWholeBack`, `AgvnWholePut`) tìm game của file trong thư viện và trong các thư mục "Thêm game"
+    tìm thấy (`AgvnWholeMatch`): đúng tên thư mục và đúng file chạy thì nhận. Tên thư mục nhiều game cùng có (`Game`), bản khác số
+    phiên bản, hoặc có hai nơi giống nhau thì app hỏi. Game chưa có trên máy thì để đó: chép thư mục game sang rồi mở lại file.
+    - Save trên máy mới hơn thì giữ, save trong file thành một bản sao lưu của game. Game vừa thêm trên máy khác thì lấy save của file
+      (ngày của file trong thư mục game có thể chỉ là ngày chép); save bị thay mà ngày mới hơn thì app nêu tên game và chỗ lấy lại.
+    - Bản DXVK, VKD3D, D7VK, FEXCore, Box64 người chơi tự tải không có trong file. Máy chưa có bản đó thì game dùng bản có sẵn, app
+      nêu tên bản cần tải lại (`AgvnWholeVersions`).
+    - File làm trên máy khác thì bỏ các cài đặt tùy máy: cỡ màn hình, FPS, driver, mức chất lượng (`AgvnWholeGame.PHONE`).
 - **Nhận diện:** `GameExeResolver` đã nhận ra engine (`RENPY`, `RPGMAKER`). Cần thêm phần đọc phiên bản:
   - Ren'Py: `renpy/__init__.py` hoặc thư mục `lib/py3-*` / `lib/py2-*`.
   - RPG Maker: RGSS1, 2 hay 3, theo `Game.ini` và `RGSS*.dll`.

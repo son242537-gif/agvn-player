@@ -78,6 +78,7 @@ final class AgvnGameVersions {
     static boolean copyFolderSaves(Activity a, Shortcut from, Shortcut to) {
         String text = null;
         try {
+            AgvnSaveFind.tell(to, AgvnSaveSpots.split(from.getExtra(AgvnSaveSpots.EXTRA))); // it saves where the old one did
             AgvnHtmlStoreVisit.copy(a, from); // a page game's saves, from its page to their file
             List<AgvnSaveLocations.Location> targets = AgvnSaveLocations.find(to);
             AgvnHtmlStorePlace.addNext(targets, from, to);

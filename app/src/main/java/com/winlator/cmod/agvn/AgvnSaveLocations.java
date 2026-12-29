@@ -23,7 +23,8 @@ import java.util.regex.Pattern;
  * Unreal AppData/Local/&lt;project&gt;/Saved/SaveGames, Godot's user:// ({@link AgvnGodotUserDir}, the same on "Chạy
  * nhẹ"), and those {@link GameSaveManager} finds by the game's name. Ren'Py 8 and RPG Maker games on "Chạy nhẹ" save in
  * the game folder as on a PC, RPG Maker MV/MZ ones through {@link AgvnHtmlSaves}; Ren'Py 6 and 7 ones in folders of the
- * app ({@link AgvnRenpySaves}); other page games have what their page keeps in a file ({@link AgvnHtmlStorePlace}).
+ * app ({@link AgvnRenpySaves}); other page games have what their page keeps in a file ({@link AgvnHtmlStorePlace}). Of an
+ * engine the app does not know, what the player has told ({@link AgvnSaveSpots}).
  * Unity PlayerPrefs, which live in the registry, are handled by {@link AgvnSavePrefs}.
  */
 final class AgvnSaveLocations {
@@ -37,11 +38,18 @@ final class AgvnSaveLocations {
         /** Where the files go in an exported zip: "game/...", "profile/..." or a folder of {@link AgvnRenpySaves}. */
         final String zipPath;
         final Pattern files;
+        /** False for a folder that is only called much like the game ({@link AgvnSaveOwners#keep}). */
+        final boolean sure;
 
         Location(File dir, String zipPath, Pattern files) {
+            this(dir, zipPath, files, true);
+        }
+
+        Location(File dir, String zipPath, Pattern files, boolean sure) {
             this.dir = dir;
             this.zipPath = zipPath;
             this.files = files;
+            this.sure = sure;
         }
 
         boolean takes(String name) {
@@ -63,10 +71,13 @@ final class AgvnSaveLocations {
         if (gameDir != null && "RENPY".equals(engine)) AgvnRenpySaves.add(out, gameDir,
                 AgvnRenpyGame.publicDir(new File(SettingsFragment.DEFAULT_WINLATOR_PATH), gameDir), AgvnRunMode.isLight(shortcut));
         File profile = new File(shortcut.container.getRootDir(), ".wine/drive_c/users/" + ImageFs.USER);
-        for (String rel : inProfile(exe, gameDir, engine, GameSaveManager.getSaveRoots(shortcut)))
-            out.add(new Location(new File(profile, rel), "profile/" + rel, null));
+        List<String> found = GameSaveManager.getSaveRoots(shortcut);
+        List<String> sure = found.isEmpty() ? found : AgvnSaveOwners.of(shortcut).keep(found);
+        for (String rel : inProfile(exe, gameDir, engine, found))
+            out.add(new Location(new File(profile, rel), "profile/" + rel, null, !found.contains(rel) || sure.contains(rel)));
         AgvnHtmlStorePlace.add(out, AgvnHtmlStorePlace.pageOf(shortcut), new File(SettingsFragment.DEFAULT_WINLATOR_PATH),
                 AgvnRunMode.isLight(shortcut));
+        AgvnSaveSpots.add(out, AgvnSaveSpots.places(shortcut.getExtra(AgvnSaveSpots.EXTRA), gameDir, profile)); // the player knows
         return out;
     }
 

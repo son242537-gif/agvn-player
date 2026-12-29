@@ -1,5 +1,6 @@
 package com.winlator.cmod.core;
 
+import com.winlator.cmod.agvn.AgvnRegText;
 import com.winlator.cmod.math.Mathf;
 
 import org.json.JSONArray;
@@ -54,11 +55,11 @@ public class WineRegistryEditor implements Closeable {
     }
 
     private static String escape(String str) {
-        return str.replace("\\", "\\\\").replace("\"", "\\\"");
+        return AgvnRegText.ascii(str.replace("\\", "\\\\").replace("\"", "\\\"")); // AGVN: past ASCII as Wine writes it
     }
 
     private static String unescape(String str) {
-        return str.replace("\\\"", "\"").replace("\\\\", "\\");
+        return AgvnRegText.plain(str); // AGVN
     }
 
     private static boolean lineHasName(String line) {
@@ -114,10 +115,8 @@ public class WineRegistryEditor implements Closeable {
             }
 
             offset = totalLength;
-            long ticks1601To1970 = 86400L * (369 * 365 + 89) * 10000000;
-            long currentTime = System.currentTimeMillis() + ticks1601To1970;
-            String content = "\n[" + escape(key) + "] " + ((currentTime - ticks1601To1970) / 1000) +
-                    String.format(Locale.ENGLISH, "\n#time=%x%08x", currentTime >> 32, (int) currentTime) + "\n";
+            long now = System.currentTimeMillis();
+            String content = "\n[" + AgvnRegText.key(key) + "] " + now / 1000 + "\n" + AgvnRegText.time(now) + "\n"; // AGVN: it said 1970
             writer.write(content);
             totalLength += content.length() - 1;
 
@@ -323,10 +322,10 @@ public class WineRegistryEditor implements Closeable {
     private Location getKeyLocation(String key, boolean keyAsPrefix) {
         try (BufferedReader reader = new BufferedReader(new FileReader(cloneFile), StreamUtils.BUFFER_SIZE)) {
             int lastIndex = key.lastIndexOf("\\");
-            String parentKey = lastParentKeyPosition == 0 && lastIndex != -1 ? "[" + escape(key.substring(0, lastIndex)) : null;
+            String parentKey = lastParentKeyPosition == 0 && lastIndex != -1 ? "[" + AgvnRegText.key(key.substring(0, lastIndex)) : null; // AGVN
 
             if (lastParentKeyPosition > 0) reader.skip(lastParentKeyPosition);
-            key = "[" + escape(key) + (!keyAsPrefix ? "]" : "");
+            key = "[" + AgvnRegText.key(key) + (!keyAsPrefix ? "]" : ""); // AGVN
             int totalLength = lastParentKeyPosition;
             int start = -1;
             int end = -1;

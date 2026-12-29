@@ -70,6 +70,22 @@ public class AgvnHtmlStorePlaceTest extends AgvnHtmlStoreFixture {
         return game;
     }
 
+    /** "Xóa save, chơi lại từ đầu": the page would write its saves to the file again, so it is to have nothing either. */
+    @Test
+    public void savesDeletedLeaveThePageToo() throws Exception {
+        play(game, new TreeMap<>(), "\"slot\"", "\"1\"");
+        File zip = new File(tmp.getRoot(), "Vn_truoc-khi-xoa_20261229-010203.zip"), reg = new File(tmp.getRoot(), "user.reg");
+        AgvnSaveSet saves = new AgvnSaveSet("Vn", game(game).places, tmp.getRoot(), null, reg, null);
+        assertTrue(saves.known && !saves.isEmpty());
+        assertTrue(AgvnSaveReset.erase(saves, zip, () -> saves, reg, null));
+        assertFalse(file.exists());
+        assertEquals("{\"data\":{}}", open(game).read(false));
+        // on Windows the game has other saves, which the app does not know: the file is none to delete
+        List<AgvnSaveLocations.Location> windows = new ArrayList<>();
+        AgvnHtmlStorePlace.add(windows, new File(game, "index.html"), player, false);
+        assertFalse(new AgvnSaveSet("Vn", windows, tmp.getRoot(), null, reg, null).known);
+    }
+
     @Test
     public void anExportGoesToAnotherPhone() throws Exception {
         Map<String, String> page = new TreeMap<>();
