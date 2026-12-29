@@ -407,7 +407,7 @@
       "when": ["reported"],
       "title": "Hình có đốm đen, mảng đen, sọc hoặc sai màu",
       "cause": "Đốm đen và mảng đen thường do driver đồ họa vẽ sai một bước (bộ đệm độ sâu LRZ, nén hình UBWC hay bộ nhớ tile của Turnip), do texture nén mà GPU không đọc được, hoặc do bản DXVK chưa hợp với driver. Sọc và hình xé cũng có thể do khung hình hiện lên khi GPU chưa vẽ xong; \"Đồng bộ khung hình\" cho game chờ từng khung, nên có thể chậm hơn một chút.",
-      "fixes": ["turnip-noearly", "wine-new", "godot-light-renderer", "godot-light", "turnip-nolrz", "turnip-noubwc", "render-sysmem", "bcn-full", "present-sync", "godot-angle", "godot-renderer", "dxvk-other", "driver-other", "unity-quality-own", "wined3d", "wine-11", "turnip-flush", "reset", "run-windows", "send-logs"] },
+      "fixes": ["turnip-noearly", "wine-new", "godot-light-renderer", "godot-light", "turnip-nolrz", "turnip-noubwc", "render-sysmem", "bcn-full", "present-sync", "godot-angle", "godot-renderer", "dxvk-other", "driver-other", "unity-quality-own", "wined3d", "turnip-flush", "wine-11", "reset", "run-windows", "send-logs"] },
     { "id": "report-black",
       "when": ["reported"],
       "title": "Màn hình đen dù game vẫn chạy",
