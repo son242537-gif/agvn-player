@@ -333,6 +333,10 @@ public class XServerDisplayActivity extends AppCompatActivity {
             finish();
             return;
         }
+        if (com.winlator.cmod.agvn.AgvnMoveActivity.stop(this)) { // AGVN: a game that is to run on the other Wine moves first
+            finish();
+            return;
+        }
         AppUtils.hideSystemUI(this);
         AppUtils.keepScreenOn(this);
 

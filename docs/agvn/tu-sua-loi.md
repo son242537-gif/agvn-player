@@ -872,9 +872,10 @@ App có hai bản Wine. Mỗi bản có môi trường chạy (container) riêng
 - **Chuyển game giữa hai bản** (`AgvnGameMove`): app ghi `agvnMoveTo` vào lối tắt, và lần mở sau, trước khi đọc game,
   app chuyển lối tắt sang container kia: file lối tắt, biểu tượng, save trong thư mục Windows (`AgvnSaveLocations`,
   phần `profile/`) và PlayerPrefs của Unity (`AgvnSavePrefs`). Thư mục game không đổi, save nằm trong đó giữ nguyên. Chuyển
-  lúc mở chứ không lúc đang chơi, vì game đang chạy ghi lại cài đặt vào file của nó khi tắt. Mở từ thư viện thì app chuyển
-  ở luồng nền, có hộp "Đang xử lý save…", xong mới mở màn chơi (`AgvnGameMove.prepare`, bước cuối của `PreLaunchCheck`); mở
-  từ biểu tượng ngoài màn hình chính hay Big Picture thì chuyển ngay trong màn chơi (`pending`). `agvnMoveTo` chỉ được xóa
+  lúc mở chứ không lúc đang chơi, vì game đang chạy ghi lại cài đặt vào file của nó khi tắt. App chuyển ở luồng nền, có hộp
+  "Đang xử lý save…", xong mới mở màn chơi: mở từ thư viện thì đó là bước cuối của `PreLaunchCheck` (`AgvnGameMove.prepare`),
+  mở từ biểu tượng ngoài màn hình chính hay Big Picture thì màn chơi nhường cho `AgvnMoveActivity` trước. `Engine.ini` của
+  game Unreal được ghi sau khi chuyển, ở container game sẽ chạy. `agvnMoveTo` chỉ được xóa
   khi chuyển xong, nên app bị tắt giữa chừng thì lần mở sau làm lại. Save không chép được đủ (máy hết chỗ trống) thì không
   chuyển: game chạy tiếp ở chỗ cũ, app báo, và cách sửa đó không tính là đã thử. Bên kia đã có save của game thì save nào
   mới hơn được giữ, và trước khi thay save cũ hơn app cất tất cả vào file `<game>_truoc-khi-chuyen_<giờ>.zip`. Mới hơn
