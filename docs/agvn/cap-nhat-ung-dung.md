@@ -25,6 +25,9 @@ cần bấm "Cập nhật", rồi bấm "Cập nhật" thêm một lần trên h
 - **Trong lúc tải:** hộp tải ghi số MB đã tải và tổng số MB. Bấm "Tải ở nền", rời app hay tắt màn hình thì vẫn tải tiếp;
   thanh thông báo có số MB và nút "Hủy". Tải xong lúc người chơi không nhìn hộp đó thì app báo bằng thông báo, và hỏi "Cài
   ngay" khi thư viện hiện lên, không tự mở trình cài đè lên game hay app khác. Vuốt tắt app thì việc tải dừng.
+- **Chỉ tải phần thay đổi:** máy đang ở một trong vài bản gần nhất chỉ tải tệp vá, vài MB tới vài chục MB, và hộp mời ghi số
+  đó. Tải xong app ghép nó với bản đang cài thành đúng tệp APK mới, không cần mạng (trên PC một, hai giây; điện thoại chưa đo). Máy ở bản cũ hơn,
+  hoặc ghép không ra đúng tệp, thì tải trọn gói; đang dùng mạng di động thì app hỏi lại trước. Xem "Tệp vá" ở dưới.
 - **Mạng di động:** máy đang dùng dữ liệu di động thì app nói còn phải tải bao nhiêu và hỏi trước. Đang tải mà mất Wi-Fi thì
   app chờ Wi-Fi, trong hộp có nút "Dùng mạng di động".
 - **Mất mạng giữa chừng:** app chờ tới mười phút, có mạng lại thì tự tải tiếp. Lâu hơn, hoặc bấm "Hủy", thì phần đã tải
@@ -100,6 +103,29 @@ powershell -ExecutionPolicy Bypass -File .\tools\agvn\doi-ti-le.ps1 -Ban 0.1.149
   số thì app coi như 100.
 - **Máy ở bản mang mã 162 trở về trước** không hiểu hai dòng này nên vẫn được báo ngay. Vì vậy bản đầu tiên có tính năng
   này còn tới mọi máy cùng lúc, từ bản kế tiếp mới ra từng đợt được.
+
+## Tệp vá
+
+Hai bản liền nhau giống nhau gần hết: bộ hệ thống, Proton, engine không đổi từng byte. Đo ngày 29/12/2026 trên các APK dựng thử
+(593 tới 643 MB), tệp vá gồm cả chữ ký mới:
+
+| Đổi gì giữa hai bản | Tệp vá |
+|---|---|
+| Chỉ mã của app | 3,1 MB |
+| Mã, bộ chạy Ren'Py 7 và 8, EasyRPG | 28,5 MB |
+| 0.1.148 lên bản dựng ngày 29/12 (việc của hai tuần, 372 tệp) | 34,5 MB |
+
+- **Script đăng bản tự làm** (`ban-va.ps1`, `ban-va.py`): cho bản thử đang đăng và bốn bản gần nhất, kể cả bản đã rút. Làm xong
+  nó ghép lại rồi so với APK mới, khác một byte thì bỏ. Tệp `ban-va-tu-ma-<mã cũ>.bin` nằm cạnh APK trên release, mỗi tệp
+  một dòng `patch=<mã cũ> <cỡ APK cũ> <cỡ tệp vá> <SHA-256 tệp vá>` trong `agvn-update.txt`.
+- **APK của các bản cũ** cần để so nằm ở `app\agvn-downloads\ban-cu`. Chưa có thì script tải về, mỗi bản khoảng 600 MB, một
+  lần. Đăng xong, script giữ APK vừa đăng ở đó và bỏ những bản không dùng nữa. `-DryRun` cũng làm tệp vá.
+- **Không làm được thì không sao:** script nhắc, vẫn đăng, máy ở bản đó tải trọn gói. Tệp vá nặng quá nửa APK cũng bỏ.
+- **Trên máy** (`AgvnUpdatePatch`): đúng mã, đúng cỡ APK đang cài và còn đủ chỗ mới dùng tệp vá. APK ghép xong phải đúng
+  SHA-256 ghi trong `agvn-update.txt`, nếu không thì bỏ và tải trọn gói. Chỗ trống cần lúc cập nhật vẫn khoảng hai lần cỡ APK.
+- **Từ bản nào:** app mang mã 162 trở về trước không biết tệp vá. Bản đầu tiên có tính năng này vẫn phải tải trọn, từ bản kế
+  tiếp mới nhẹ.
+- **Đổi gói nền** (imagefs, Proton) hay một engine thì tệp vá lớn thêm bằng cỡ gói đó.
 
 ## Quay về bản cũ khi bản mới lỗi
 
@@ -212,11 +238,11 @@ Script làm những việc sau:
    tệp nằm trong `C:\_gamesafe_work` (Dev Drive) thì Defender báo sạch mà không xem. Kiểm kỹ rồi và chắc là báo nhầm thì
    chạy lại, thêm `-ChoQuaQuet "<tên cảnh báo>"`; cảnh báo tên khác vẫn làm script dừng.
 6. Tạo `build\agvn-update\AGVN-Player.apk` và `agvn-update.txt` (mã, tên, đường tải, dung lượng,
-   SHA-256, ghi chú, thêm tỉ lệ số máy và các bản lỗi nếu có).
-7. Đăng release `v<phiên bản>`. Release được tạo ở dạng nháp, tải đủ hai file lên rồi mới công bố. Nhờ vậy điện
+   SHA-256, ghi chú, thêm tỉ lệ số máy và các bản lỗi nếu có), cùng các tệp vá (mục "Tệp vá").
+7. Đăng release `v<phiên bản>`. Release được tạo ở dạng nháp, tải đủ các file lên rồi mới công bố. Nhờ vậy điện
    thoại không bao giờ thấy thông tin trỏ tới một APK chưa có.
 8. Kiểm lại như một điện thoại (`kiem-ban-dang.ps1`): đọc `agvn-update.txt` ở địa chỉ công khai, tải APK nó chỉ, so
-   dung lượng, SHA-256, khoá ký, mã phiên bản, và link tải chung. Hỏng thì script nói hỏng gì và lệnh rút bản đó.
+   dung lượng, SHA-256, khoá ký, mã phiên bản, các tệp vá, và link tải chung. Hỏng thì script nói hỏng gì và lệnh rút bản đó.
 
 Bước nào từ 1 tới 6 hỏng thì script dừng ngay, chưa có gì lên GitHub. `-DryRun` cũng qua đủ các bước đó.
 
@@ -367,14 +393,14 @@ Chữ đặt cạnh nút tải trên agvn.io, chép nguyên sang trang đó. Ph�
 Trước khi hỏi Android cài, app kiểm tra:
 
 - `agvn-update.txt` chỉ được trỏ tới APK nằm trong release của chính kho này, qua https;
-- APK tải về đúng dung lượng và SHA-256 ghi trong `agvn-update.txt`;
+- APK tải về, hay ghép từ tệp vá, đúng dung lượng và SHA-256 ghi trong `agvn-update.txt`;
 - APK đúng là AGVN Player (`com.agvn.player`), đúng mã phiên bản, và mới hơn bản đang cài;
 - APK ký cùng khoá với app đang cài. Android cũng tự từ chối bản khác khoá; app kiểm trước để báo lỗi dễ hiểu hơn.
 
 Khoá ký chỉ nằm trên PC của anh Sơn. Kẻ xấu có sửa được file trên GitHub cũng không ký được APK hợp lệ, nên điện
 thoại không cài.
 
-App không gửi gì về máy điện thoại, chỉ tải hai file công khai. Đây là ngoại lệ đã được anh Sơn đồng ý, ghi ở quy
+App không gửi gì về máy điện thoại, chỉ tải các file công khai. Đây là ngoại lệ đã được anh Sơn đồng ý, ghi ở quy
 định 3 trong `CLAUDE.md`. Lần kiểm tra ngầm mỗi ngày (`AgvnUpdateJob`) cũng chỉ đọc `agvn-update.txt` như vậy. Bản ra
 từng đợt thì máy tự xét đã tới lượt mình chưa, không hỏi ai.
 
@@ -385,6 +411,7 @@ từng đợt thì máy tự xét đã tới lượt mình chưa, không hỏi a
   - `AgvnUpdateTurn`: bản ra từng đợt đã tới lượt máy này chưa;
   - `AgvnUpdater`: đọc bản mới, kiểm APK, dọn file;
   - `AgvnUpdateDownload`, `AgvnUpdateFetch`, `AgvnUpdateService`: tải ở nền, chờ mạng, tải tiếp (bằng `AgvnPartFetch`);
+  - `AgvnUpdatePatch`: ghép APK mới từ bản đang cài và tệp vá;
   - `AgvnUpdateDialogs`: mục Cài đặt và kiểm tra mỗi ngày;
   - `AgvnUpdateBox`: hộp tải; `AgvnUpdateEnd`: tải xong hay hỏng thì nói ở đâu;
   - `AgvnUpdateInstall`: hỏi trước khi dùng mạng di động, và mở trình cài của Android;
@@ -394,7 +421,8 @@ từng đợt thì máy tự xét đã tới lượt mình chưa, không hỏi a
   - `AgvnUpdateJob`: kiểm tra ngầm mỗi ngày (JobScheduler) và thông báo.
 - Quyền `REQUEST_INSTALL_PACKAGES` và `cache-path` `updates/` trong `res/xml/file_paths.xml` (FileProvider có sẵn).
 - `tools/agvn/dang-ban-cap-nhat.ps1`: script đăng bản. `kiem-ban-dang.ps1` kiểm bản đang đăng (chỉ đọc, chạy lúc nào
-  cũng được), `doi-ti-le.ps1` đổi tỉ lệ số máy được báo, `rut-ban.ps1` rút bản lỗi, `ham-chung.ps1` là phần dùng chung.
+  cũng được), `doi-ti-le.ps1` đổi tỉ lệ số máy được báo, `rut-ban.ps1` rút bản lỗi, `ban-va.ps1` và `ban-va.py` làm tệp vá,
+  `ham-chung.ps1` là phần dùng chung.
   Bài thử `test_dang_ban.py`, `test_doi_ti_le.py` và `test_rut_ban.py` chạy chúng với một thư mục đóng vai trang
   Releases, không đụng tới GitHub.
 

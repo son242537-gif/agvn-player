@@ -21,6 +21,9 @@
   ghi trong scripts\agvn\pins.txt, nặng hơn bản đang đăng quá -TangToiDa MB, hoặc Windows Defender báo gì trong APK và
   các gói tải thêm. -DryRun cũng qua đủ các bước này.
 
+  Cùng APK, script đăng các tệp vá: máy đang ở bản thử hay một trong bốn bản gần nhất chỉ tải phần thay đổi. Lần đầu nó tải
+  APK của các bản đó về để so, mỗi bản khoảng 600 MB, rồi giữ lại trong app\agvn-downloads\ban-cu.
+
   Đăng xong, script tải lại bản đó như một điện thoại để kiểm (kiem-ban-dang.ps1). Bản lỗi thì rút: rut-ban.ps1.
 
   Ra bản từng đợt: thêm -TiLe 20 thì app chỉ tự báo bản này cho 20% số máy. Một hai ngày sau không ai báo lỗi thì báo
@@ -53,6 +56,7 @@ param(
 # Errors are checked one by one: with "Stop", Windows PowerShell 5.1 turns any stderr line of git/gh into a failure
 $ErrorActionPreference = "Continue"
 . "$PSScriptRoot\ham-chung.ps1"
+. "$PSScriptRoot\ban-va.ps1"
 
 if (-not (Test-Path gradlew.bat)) { Stop-With "Hãy chạy script trong thư mục mã nguồn (C:\AGVN\ap)." }
 if ($TiLe -lt 0 -or $TiLe -gt 100) { Stop-With "-TiLe là một số từ 0 tới 100." }
@@ -198,8 +202,9 @@ if ($wrong) { Stop-With "Không đăng được APK này: $wrong." }
 # An APK that grew this much was most likely given something by mistake: a package twice, a library with its debug data
 $more = $(if ($before) { [math]::Ceiling(($size - $before.Size) / 1MB) } else { 0 })
 if ($more -gt $TangToiDa) { Stop-With "APK nặng hơn bản $($before.Name) đang đăng $more MB, quá mức $TangToiDa MB. Xem trong APK có gì mới. Nếu đúng là cần thì chạy lại, thêm: -TangToiDa $more" }
+$patches = @(New-Patches $apk $code $out)
 # What players download is scanned before it goes out: the APK, and the packages the app fetches later (thanh-phan-1)
-$goods = @($apk)
+$goods = @($apk) + @($patches | ForEach-Object { $_.File })
 $later = @(foreach ($part in $offered) {
     $file = "app\agvn-downloads\$part"
     # made or fetched on this PC before it went up; on another PC it comes from the release, as a phone gets it
@@ -229,6 +234,7 @@ $lines = @("# AGVN Player: thông tin bản cập nhật cho mục Cập nhật 
 if ($TiLe -lt 100) { $lines += "share=$TiLe" }
 $bad = @($bad | Where-Object { $_ } | Select-Object -Unique)
 if ($bad) { $lines += "bad=$($bad -join ',')" }
+$lines += @($patches | ForEach-Object { $_.Line })
 foreach ($line in ($Notes -split "`r?`n")) { if ($line.Trim()) { $lines += "notes=$($line.Trim())" } }
 $lines += $translated
 $manifest = Join-Path $out "agvn-update.txt"
@@ -252,7 +258,7 @@ if ($DryRun) {
     $stand = Join-Path (Resolve-Path $out).Path "trang-thu"
     foreach ($folder in "$stand\latest\download", "$stand\download\$tag") {
         New-Item -ItemType Directory -Force $folder | Out-Null
-        Copy-Item $apk, $manifest $folder -Force
+        Copy-Item (@($apk, $manifest) + @($patches | ForEach-Object { $_.File })) $folder -Force
     }
     & "$PSScriptRoot\kiem-ban-dang.ps1" -BanThu:$BanThu -SoVoi $manifest -MayChu $stand
     $checked = $LASTEXITCODE
@@ -262,13 +268,14 @@ if ($DryRun) {
     exit 0
 }
 
-# A draft first, published once both files are in: phones never see agvn-update.txt pointing to a missing APK
+# A draft first, published once all files are in: phones never see agvn-update.txt pointing to a missing APK
+$files = @($apk, $manifest) + @($patches | ForEach-Object { $_.File })
 if ($BanThu) {
     # the test build before this one goes, with its tag: the tag is made again on the commit built now
     cmd /c "gh release delete $tag --repo $Repo --yes --cleanup-tag >nul 2>&1"
-    gh release create $tag $apk $manifest --repo $Repo --target $commit --title $title --notes-file $notesFile --draft --prerelease
+    gh release create $tag $files --repo $Repo --target $commit --title $title --notes-file $notesFile --draft --prerelease
 } else {
-    gh release create $tag $apk $manifest --repo $Repo --target $commit --title $title --notes-file $notesFile --draft
+    gh release create $tag $files --repo $Repo --target $commit --title $title --notes-file $notesFile --draft
 }
 if ($LASTEXITCODE -ne 0) {
     # the upload broke off: the draft this run made goes, so that the next run starts clean
@@ -284,6 +291,7 @@ foreach ($try in 1..5) {
     Start-Sleep -Seconds 6
 }
 if ($LASTEXITCODE -ne 0) { Stop-With "Đã tải lên nhưng chưa công bố được release ${tag}: mở trang Releases trên GitHub và bấm Publish." }
+Save-OldApk $apk $code $patches
 & "$PSScriptRoot\kiem-ban-dang.ps1" -BanThu:$BanThu -SoVoi $manifest -MayChu $MayChu
 if ($LASTEXITCODE -ne 0) {
     Stop-With "Bản $buildName ĐÃ ĐĂNG, nhưng tải lại để kiểm thì hỏng (xem ở trên). Nghi do mạng thì kiểm lần nữa: kiem-ban-dang.ps1$(if ($BanThu) { ' -BanThu' }). Hỏng thật thì rút nó ngay: powershell -ExecutionPolicy Bypass -File .\tools\agvn\rut-ban.ps1 -Ban $buildName"

@@ -4,6 +4,7 @@ package com.winlator.cmod.agvn;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.text.format.Formatter;
 import android.util.Log;
 import android.util.TypedValue;
 import android.widget.CheckBox;
@@ -129,9 +130,12 @@ public final class AgvnUpdateDialogs {
         String notes = said.isEmpty() ? "" : said + "\n\n";
         if (info.isBad(AgvnUpdater.installedName(activity)))
             notes = activity.getString(R.string.agvn_nc_update_bad) + "\n\n" + notes;
+        AgvnUpdateInfo.Patch patch = AgvnUpdateInstall.patchFor(activity, info);
         new AlertDialog.Builder(activity)
                 .setTitle(activity.getString(R.string.agvn_update_available_title, info.versionName))
-                .setMessage(activity.getString(R.string.agvn_update_available, info.versionName, info.sizeText(),
+                .setMessage(patch != null ? activity.getString(R.string.agvn_nc_update_available_small, info.versionName,
+                        AgvnUpdater.installedName(activity), notes, Formatter.formatShortFileSize(activity, patch.size))
+                        : activity.getString(R.string.agvn_update_available, info.versionName, info.sizeText(),
                         AgvnUpdater.installedName(activity), notes))
                 .setPositiveButton(R.string.agvn_update_now, (d, w) -> AgvnUpdateInstall.start(activity, info))
                 .setNegativeButton(R.string.agvn_update_later, null)

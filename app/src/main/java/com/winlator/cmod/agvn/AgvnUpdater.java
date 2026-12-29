@@ -92,27 +92,35 @@ public final class AgvnUpdater {
         File[] files = new File(context.getCacheDir(), DIR).listFiles();
         if (files == null) return;
         for (File f : files) {
-            java.util.regex.Matcher m = java.util.regex.Pattern.compile("AGVN-Player-(\\d{1,9})\\.apk").matcher(f.getName());
-            if (!m.matches() || Long.parseLong(m.group(1)) <= installed) f.delete();
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("AGVN-Player-(\\d{1,9})\\.apk(\\.va|\\.moi)?").matcher(f.getName());
+            boolean leftOver = f.getName().endsWith(".moi") && AgvnUpdateDownload.running() == null; // AgvnUpdatePatch.built
+            if (!m.matches() || Long.parseLong(m.group(1)) <= installed || leftOver) f.delete();
         }
     }
 
-    /** Before a download: other versions' files go, so only one APK takes space. */
+    /** Before a download: all but this version's own go, so only one APK takes space. */
     static void cleanupExcept(Context context, File keep) {
         File[] files = new File(context.getCacheDir(), DIR).listFiles();
         if (files == null) return;
-        for (File f : files) if (!f.equals(keep)) f.delete();
+        for (File f : files) if (!f.equals(keep) && !f.equals(AgvnUpdatePatch.file(keep))) f.delete();
+    }
+
+    /** The APK of the version on the phone: Android keeps the file it was given. */
+    static File installedApk(Context context) {
+        return new File(context.getPackageCodePath());
     }
 
     /**
-     * Downloads (resuming a cut-off download) and checks the APK. Throws with a message for the player, or
-     * {@link AgvnPartFetch.Stopped} when the player cancelled it.
+     * Downloads (resuming a cut-off download) and checks the APK; with {@code patch}, only that, and the whole APK when
+     * the patch does not do. Throws with a message for the player, or {@link AgvnPartFetch.Stopped} when the player
+     * cancelled it.
      */
-    static void download(Context context, AgvnUpdateInfo info, File apk, AgvnUpdateFetch fetch,
-            AgvnPartFetch.Progress progress) throws IOException {
+    static void download(Context context, AgvnUpdateInfo info, AgvnUpdateInfo.Patch patch, File apk, AgvnUpdateFetch fetch,
+            AgvnUpdatePatch.Steps steps) throws IOException {
         apk.getParentFile().mkdirs();
         try {
-            fetch.download(info.apkUrl, info.size, apk, progress);
+            if (patch != null) AgvnUpdatePatch.build(installedApk(context), patch, info, apk, fetch, steps);
+            fetch.download(info.apkUrl, info.size, apk, steps); // brings nothing when the patch made it whole
         } catch (AgvnPartFetch.Stopped e) {
             throw e;
         } catch (AgvnPartFetch.Refused e) {

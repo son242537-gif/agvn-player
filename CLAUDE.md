@@ -74,7 +74,8 @@ A Vietnamese-first emulation environment for PC games on weak Android phones (Ad
      `nhat-ky.agvn.io`, a relay to the maintainer's Discord channel (`tools/agvn/nhat-ky-worker`). No key or token
      for it is ever in the APK. See [`docs/agvn/gui-nhat-ky.md`](./docs/agvn/gui-nhat-ky.md).
    - Exception, approved by the maintainer: the in-app updater (`agvn/AgvnUpdater`).
-     - It reads `agvn-update.txt` and the APK named there, only from this repository's GitHub Releases.
+     - It reads `agvn-update.txt` and the APK named there, or the patch beside it that makes that APK of the installed one
+       (`agvn/AgvnUpdatePatch`), only from this repository's GitHub Releases.
      - It sends nothing about the device.
      - Updates are never forced: the player chooses "Cập nhật" or "Để sau", can turn the checks off, and an older
        version keeps working. Nothing downloads or installs by itself (maintainer's rule, 2026-10-09).

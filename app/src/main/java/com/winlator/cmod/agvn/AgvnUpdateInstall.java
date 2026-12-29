@@ -33,8 +33,9 @@ final class AgvnUpdateInstall {
         }
         File apk = AgvnUpdater.apkFile(activity, info);
         AgvnUpdater.cleanupExcept(activity, apk);
-        long left = info.size - Math.min(apk.length(), info.size);
-        long need = left + info.size + SPARE_BYTES;
+        AgvnUpdateInfo.Patch patch = patchFor(activity, info);
+        long left = patch != null ? AgvnUpdatePatch.left(AgvnUpdatePatch.file(apk), patch.size) : AgvnUpdatePatch.left(apk, info.size);
+        long need = left + (patch != null ? info.size : 0) + info.size + SPARE_BYTES;
         long free = activity.getCacheDir().getUsableSpace();
         if (free < need) {
             AgvnUpdateDialogs.message(activity, activity.getString(R.string.agvn_update_no_space,
@@ -42,19 +43,26 @@ final class AgvnUpdateInstall {
             return;
         }
         if (left == 0 || !AgvnPartDialog.metered(activity)) {
-            begin(activity, info, apk, false);
+            begin(activity, info, patch, apk, false);
             return;
         }
         new AlertDialog.Builder(activity)
                 .setTitle(activity.getString(R.string.agvn_update_available_title, info.versionName))
                 .setMessage(activity.getString(R.string.agvn_nc_update_metered, Formatter.formatShortFileSize(activity, left)))
-                .setPositiveButton(R.string.agvn_nc_update_use_mobile, (d, w) -> begin(activity, info, apk, true))
+                .setPositiveButton(R.string.agvn_nc_update_use_mobile, (d, w) -> begin(activity, info, patch, apk, true))
                 .setNegativeButton(R.string.agvn_update_later, null)
                 .show();
     }
 
-    private static void begin(Activity activity, AgvnUpdateInfo info, File apk, boolean mobileAgreed) {
-        if (AgvnUpdateDownload.running() == null) AgvnUpdateDownload.begin(activity, info, apk, mobileAgreed);
+    /** The patch that spares this phone most of the download, or null: the whole APK, also when only that has room. */
+    static AgvnUpdateInfo.Patch patchFor(Activity activity, AgvnUpdateInfo info) {
+        AgvnUpdateInfo.Patch patch = AgvnUpdatePatch.choose(info, AgvnUpdater.installedCode(activity),
+                AgvnUpdater.installedApk(activity), AgvnUpdater.apkFile(activity, info));
+        return patch != null && activity.getCacheDir().getUsableSpace() > patch.size + 2 * info.size + SPARE_BYTES ? patch : null;
+    }
+
+    private static void begin(Activity activity, AgvnUpdateInfo info, AgvnUpdateInfo.Patch patch, File apk, boolean mobileAgreed) {
+        if (AgvnUpdateDownload.running() == null) AgvnUpdateDownload.begin(activity, info, patch, apk, mobileAgreed);
         AgvnUpdateBox.show(activity);
     }
 

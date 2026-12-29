@@ -305,7 +305,8 @@ Anh Sơn đưa báo cáo của một phiên khác (dựa trên ghi chú phát h�
 - **Đã lấy sau bản 0.1.148:** cò L2/R2 của tay cầm gửi bằng phím, như Switch Pro (`387e33c4`).
 - **Chưa lấy:** D-pad của tay cầm nguồn hỗn hợp (`8fd8ec0`), phím từ thiết bị lai (`6479646`). AGVN đã có cách riêng
   (`AgvnInputDevices.gamepadKey`, `AgvnGamepadCheck`) và chưa có báo cáo nào về các lỗi này.
-- **Không cần:** kho GOG/itch/Steam, LSFG/WFG (sinh khung hình), cập nhật gia tăng, PulseAudio 17.
+- **Không cần:** kho GOG/itch/Steam, LSFG/WFG (sinh khung hình), PulseAudio 17. Cập nhật gia tăng đã làm
+  ngày 29/12/2026, sau khi đo trên APK thật: mục "Tệp vá" trong `cap-nhat-ung-dung.md` (mã viết riêng).
 - Ludashi đổi sang GPLv3 từ 11/11/2026 (`7fbbe7c`); commit trước đó vẫn MIT. Lấy mã sau mốc đó phải ghi trong
   `LICENSES.md`.
 

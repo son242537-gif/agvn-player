@@ -152,6 +152,9 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 5. Làm lại khi chỉ có dữ liệu di động: app hỏi trước khi tải. Đang tải bằng Wi-Fi mà tắt Wi-Fi: hộp ghi đang chờ Wi-Fi, bấm "Dùng
    mạng di động" thì tải tiếp. Vừa giải nén game vừa tải: hai thông báo, "Hủy" cái nào dừng cái đó.
 6. Cập nhật xong: Cài đặt → "Cập nhật ứng dụng" → "Bản này có gì mới" có ghi chú. Đổi app sang tiếng Anh: ghi chú tiếng Anh.
+7. Máy đang ở bản liền trước (mã trên 162): hộp mời ghi "Chỉ cần tải khoảng … MB". Bấm "Cập nhật": tải vài chục MB, hộp ghi "Đang
+   ghép bản mới" dưới một phút, rồi trình cài hiện như thường, cài được. Làm lại trên máy 4 GB RAM: app không văng. Bấm "Hủy" lúc
+   đang ghép, rồi "Cập nhật" lần nữa: ghép lại từ đầu, cài được.
 
 ## 15. Máy Mali, PowerVR, máy yếu
 

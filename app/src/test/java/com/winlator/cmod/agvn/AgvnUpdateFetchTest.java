@@ -139,7 +139,7 @@ public class AgvnUpdateFetchTest {
     public void mobileDataNeedsAYesAndTheServiceIsDeclared() throws Exception {
         String dir = "src/main/java/com/winlator/cmod/agvn/";
         String start = source(dir + "AgvnUpdateInstall.java");
-        assertTrue(start.contains("AgvnPartDialog.metered(activity)") && start.contains("begin(activity, info, apk, false)"));
+        assertTrue(start.contains("AgvnPartDialog.metered(activity)") && start.contains("begin(activity, info, patch, apk, false)"));
         assertTrue(source("src/main/AndroidManifest.xml").contains("com.winlator.cmod.agvn.AgvnUpdateService"));
         assertTrue(source("src/main/java/com/winlator/cmod/MainActivity.java").contains("AgvnUpdateEnd.onResume(this)"));
     }

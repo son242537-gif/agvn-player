@@ -22,6 +22,11 @@
     <string name="agvn_nc_update_again">Coba lagi</string>
     <string name="agvn_nc_update_cut">jaringan terputus atau GitHub tidak bisa dihubungi. Bagian yang sudah diunduh disimpan, lain kali aplikasi melanjutkannya.</string>
     <string name="agvn_nc_update_no_write">aplikasi tidak bisa menulis ke penyimpanan ponsel. Periksa sisa ruang yang kosong.</string>
+    <!-- An update that downloads only what changed (agvn/AgvnUpdatePatch) -->
+    <string name="agvn_nc_update_available_small">Versi baru: %1$s\nVersi saat ini: %2$s\n\n%3$sGame, save, dan pengaturan tetap aman. Hanya perlu mengunduh sekitar %4$s, sisanya sudah ada di ponsel Anda.</string>
+    <string name="agvn_nc_update_building">Menyusun versi baru, tidak perlu jaringan…</string>
+    <!-- %1$s: the size of the whole new version -->
+    <string name="agvn_nc_update_whole_wait">Kali ini aplikasi harus mengunduh seluruh versi baru (%1$s). Aplikasi menunggu Wi-Fi agar tidak memakai data seluler.</string>
     <!-- The notes of the installed version, again (agvn/AgvnReleaseNotes) -->
     <string name="agvn_nc_update_notes">Yang baru di versi ini</string>
     <string name="agvn_nc_update_notes_title">Yang baru di versi %1$s</string>

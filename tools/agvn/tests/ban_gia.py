@@ -38,10 +38,12 @@ def sha256(path):
         return hashlib.sha256(f.read()).hexdigest()
 
 
-def make_apk(path, code, name, key=KEY, megabytes=0, holds=""):
+def make_apk(path, code, name, key=KEY, megabytes=0, holds="", engine=b""):
     """A zip whose comment holds what the made-up apksigner and aapt2 say of it."""
     with zipfile.ZipFile(path, "w") as z:
         z.writestr("assets/data.bin", os.urandom(1024) + bytes(megabytes << 20) + holds.encode())
+        if engine:  # what two versions have in common
+            z.writestr("assets/engine.bin", engine)
         z.comment = json.dumps({"code": code, "name": name, "key": key, "package": "com.agvn.player"}).encode()
 
 
@@ -60,7 +62,7 @@ class World:
         self.source, self.page = os.path.join(root, "nguon"), os.path.join(root, "trang")
         self.apk = os.path.join(root, "moi.apk")  # what the made-up Gradle builds
         shutil.copytree(os.path.dirname(HERE), os.path.join(self.source, "tools", "agvn"),
-                        ignore=lambda folder, names: [n for n in names if n[-4:] != ".ps1" and n != "chay-thu-nhe.py"])
+                        ignore=lambda folder, names: [n for n in names if n[-4:] != ".ps1" and n not in ("chay-thu-nhe.py", "ban-va.py")])
         self.file("tools/agvn/check_translations.py", "print('ok')\n")
         self.file("tools/agvn/tests/test_ok.py", "print('ok')\n")
         self.version(code, name)
@@ -122,13 +124,13 @@ class World:
         state["releases"][tag] = {"draft": False, "pre": False, "title": tag, "files": files}
         cong_cu_gia.save(self.root, state)
 
-    def publish(self, code, name, tag=None):
+    def publish(self, code, name, tag=None, engine=b""):
         """A version that is out already, as the release script leaves one."""
         tag = tag or "v" + name
         folder = os.path.join(self.root, "tep", tag)
         os.makedirs(folder)
         apk = os.path.join(folder, "AGVN-Player.apk")
-        make_apk(apk, code, name)
+        make_apk(apk, code, name, engine=engine)
         url = "%s/download/%s/AGVN-Player.apk" % (RELEASES, tag)
         write(os.path.join(folder, "agvn-update.txt"), "versionCode=%d\nversionName=%s\napk=%s\nsize=%d\nsha256=%s\n"
               "notes=x\n" % (code, name, url, os.path.getsize(apk), sha256(apk)))

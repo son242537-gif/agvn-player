@@ -69,6 +69,18 @@ try {
             Show-Result $wrong "APK tải về đúng dung lượng và SHA-256 ghi trong tệp phiên bản"
             Show-Result (Test-Apk $apk $version.Code $version.Name) "APK ký đúng khoá, đúng tên gói và mã phiên bản"
         }
+        # A phone that cannot use its patch downloads the whole APK: worth a word, no reason to take the version back
+        foreach ($patch in $version.Patches) {
+            $path = $version.Apk.Substring("$Releases/".Length) -replace '[^/]+$', "ban-va-tu-ma-$($patch.From).bin"
+            foreach ($try in 1..3) {
+                $wrong = Get-Public $path "$box\ban-va.bin"
+                if (-not $wrong) { break }
+            }
+            if (-not $wrong -and (Get-FileHash "$box\ban-va.bin").Hash -ne $patch.Sha256) { $wrong = "tệp khác SHA-256 đã ghi" }
+            if ($wrong) {
+                Write-Host "Nhắc: tệp vá cho máy ở mã $($patch.From) hỏng, máy đó sẽ tải trọn gói: $wrong" -ForegroundColor Yellow
+            } else { Show-Result "" "máy ở mã $($patch.From) chỉ phải tải $([math]::Ceiling($patch.Size / 1e6)) MB" }
+        }
         if (-not $BanThu) {
             $link = "link tải chung cho người chơi"
             $same = (Get-PublicSize "latest/download/AGVN-Player.apk") -eq $version.Size
