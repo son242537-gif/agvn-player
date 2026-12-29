@@ -56,6 +56,14 @@ public class AgvnBox64PresetTest {
         assertEquals(0, (int) read(Box64Preset.STABILITY).get("DYNAREC_BIGBLOCK"));
     }
 
+    /** WAIT=0 lets a thread go on in Box64's interpreter while code is translated: a 32-bit game died there, or hung. */
+    @Test
+    public void noPresetLeavesTheTranslatedCodeForTheInterpreter() {
+        for (String preset : new String[]{Box64Preset.STABILITY, Box64Preset.COMPATIBILITY, Box64Preset.INTERMEDIATE,
+                Box64Preset.PERFORMANCE})
+            assertEquals(preset, "1", Box64PresetManager.getEnvVars("box64", null, preset).get("BOX64_DYNAREC_WAIT"));
+    }
+
     @Test
     public void gamesOnTheOtherPresetsRunAsBefore() {
         for (String preset : new String[]{Box64Preset.COMPATIBILITY, Box64Preset.INTERMEDIATE, Box64Preset.PERFORMANCE})

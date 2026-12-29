@@ -17,6 +17,8 @@ import com.winlator.cmod.xserver.XLock;
 import com.winlator.cmod.xserver.XServer;
 
 import java.util.Arrays;
+import java.util.Map;
+import java.util.Properties;
 
 /**
  * "Vừa màn hình" for a Windows game whose own window does not suit the screen. Every second it finds the game's window
@@ -30,7 +32,7 @@ import java.util.Arrays;
  * </ul>
  * [⛶] on the top bar turns it on or off ({@link #toggle}). The game keeps the choice (extra agvnFit: 1 on, 0 off and
  * not asked again). The other renderer (the game's "native rendering") cannot redraw a part of the screen: there a
- * small frame gets the screen change too. UI thread.
+ * small frame gets the screen change too. A container opened without a game is left as it is, but for [⛶]. UI thread.
  */
 public final class AgvnScreenFit {
     static final String EXTRA_FIT = "agvnFit", EXTRA_WINDOW = "agvnFitWindow"; // the window the choice was made for
@@ -49,9 +51,9 @@ public final class AgvnScreenFit {
     AgvnScreenFit(XServerDisplayActivity activity) {
         this.activity = activity;
         Shortcut s = activity.agvnShortcut();
-        String saved = s != null ? s.getExtra(EXTRA_FIT) : "";
+        String saved = s != null ? s.getExtra(EXTRA_FIT) : null;
         on = "1".equals(saved);
-        asked = !saved.isEmpty();
+        asked = AgvnFitMath.settled(saved);
         refused = "0".equals(saved) ? s.getExtra(EXTRA_WINDOW) : null;
         handler.postDelayed(poll, POLL_MS);
     }
@@ -128,15 +130,20 @@ public final class AgvnScreenFit {
 
     /**
      * The game gets {@code screen} at its next start, now or later ({@link AgvnSlowBar#offerRestart}), for its window
-     * ({x, y, width, height}, null when unknown): {@link AgvnScreenGrowth} notes how far past the screen it reached.
+     * ({x, y, width, height}, null when unknown): {@link AgvnScreenGrowth} notes how far past the screen it reached,
+     * {@link AgvnFailedFix} whether the game ends on the new one: the black-screen bar then does not offer it again.
      */
     static void resize(XServerDisplayActivity activity, String screen, String label, int[] window) {
         Shortcut s = activity.agvnShortcut();
         if (s == null) return;
         AgvnScreenGrowth.remember(activity, s, window, screen);
+        Map<String, String> was = AgvnGoodConfig.snapshot(s);
         s.putExtra("screenSize", screen);
         s.putExtra(EXTRA_FIT, null); // checked again on the new screen
         s.saveData();
+        Properties state = AgvnGoodConfig.load(activity, s);
+        AgvnFailedFix.putOn(state, AgvnFailedFix.screen(screen), was, AgvnGoodConfig.snapshot(s));
+        AgvnGoodConfig.save(activity, s, state);
         Log.i(TAG, "screen fit: screen " + screen);
         AgvnSlowBar.offerRestart(activity, s, label, activity::agvnExit);
     }

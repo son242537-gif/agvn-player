@@ -1,17 +1,23 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 
 /**
  * The "agvn-update.txt" that tools/agvn/dang-ban-cap-nhat.ps1 attaches to a GitHub release: one "key=value" per
- * line, "#" for comments, one "notes=" line per line of release notes. Example:
+ * line, "#" for comments, one "notes=" line per line of release notes. "share" and "bad" may be missing: then every
+ * phone is told of the version at once, and no version is known to be bad. An app passes over a line it does not know.
+ * Example:
  * <pre>
  * versionCode=5
  * versionName=0.1.3
  * apk=https://github.com/son242537-gif/agvn-player/releases/download/v0.1.3/AGVN-Player-0.1.3.apk
  * size=452345678
  * sha256=64 hex digits
+ * share=20
+ * bad=0.1.1,0.1.2-thu4
  * notes=Sửa 9 cài đặt
  * </pre>
  */
@@ -37,22 +43,29 @@ public final class AgvnUpdateInfo {
     public final long size;
     public final String sha256;
     public final String notes;
+    /** Of 100 phones, how many the app tells of this version by itself ({@link AgvnUpdateTurn}). */
+    private final int share;
+    /** The names of versions known to be bad. */
+    private final List<String> bad;
 
-    private AgvnUpdateInfo(int versionCode, String versionName, String apkUrl, long size, String sha256, String notes) {
+    private AgvnUpdateInfo(int versionCode, String versionName, String apkUrl, long size, String sha256, String notes,
+                           int share, List<String> bad) {
         this.versionCode = versionCode;
         this.versionName = versionName;
         this.apkUrl = apkUrl;
         this.size = size;
         this.sha256 = sha256;
         this.notes = notes;
+        this.share = share;
+        this.bad = bad;
     }
 
     /** The update described by {@code text}, or null when a field is missing or wrong. */
     public static AgvnUpdateInfo parse(String text) {
         if (text == null) return null;
-        int code = 0;
+        int code = 0, share = 100;
         long size = 0;
-        String name = null, apk = null, sha = null;
+        String name = null, apk = null, sha = null, bad = "";
         StringBuilder notes = new StringBuilder();
         for (String raw : text.split("\r?\n")) {
             String line = raw.trim();
@@ -66,6 +79,8 @@ public final class AgvnUpdateInfo {
                     case "apk": apk = value; break;
                     case "size": size = Long.parseLong(value); break;
                     case "sha256": sha = value.toLowerCase(Locale.ROOT); break;
+                    case "share": if (value.matches("\\d{1,3}")) share = Integer.parseInt(value); break;
+                    case "bad": bad = value; break;
                     case "notes": if (notes.length() > 0) notes.append('\n'); notes.append(value); break;
                     default: break;
                 }
@@ -76,7 +91,8 @@ public final class AgvnUpdateInfo {
         boolean ok = code > 0 && name != null && !name.isEmpty() && size > 0
                 && apk != null && apk.startsWith(APK_PREFIX) && apk.endsWith(".apk") && !apk.contains("..")
                 && sha != null && sha.matches("[0-9a-f]{64}");
-        return ok ? new AgvnUpdateInfo(code, name, apk, size, sha, notes.toString()) : null;
+        return ok ? new AgvnUpdateInfo(code, name, apk, size, sha, notes.toString(), share,
+                Arrays.asList(bad.split("\\s*,\\s*"))) : null;
     }
 
     /**
@@ -92,6 +108,19 @@ public final class AgvnUpdateInfo {
     /** True for a test build: its APK is the one attached to the {@link #BETA_TAG} pre-release. */
     public boolean isBeta() {
         return apkUrl.startsWith(APK_PREFIX + BETA_TAG + "/");
+    }
+
+    /** True when the version of this name, the one on the phone, is known to be bad. */
+    boolean isBad(String installedName) {
+        return bad.contains(installedName);
+    }
+
+    /**
+     * Whether it is the turn of a phone that drew {@code draw} (0-99). A larger share keeps the phones that are in, and
+     * each version starts with other phones, so that the same ones do not find every fault.
+     */
+    boolean isTurnOf(int draw) {
+        return Math.floorMod(draw + versionCode * 37L, 100L) < share;
     }
 
     public boolean isNewerThan(long installedVersionCode) {

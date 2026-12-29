@@ -143,6 +143,23 @@ public class AgvnBlackScreenTest {
     }
 
     @Test
+    public void aGameThatLoadsWhileItShowsIsNotWatchedLonger() {
+        // its picture is up from 8 s, and every 50 s it takes in a scene, "loading" for 15 s each time: it was watched
+        // until 620 s, and a dark scene in all that time got the bar when Wine had refused a resolution at the start
+        for (boolean refused : new boolean[]{false, true}) {
+            AgvnBlackScreenRules rules = new AgvnBlackScreenRules(0);
+            AgvnBlackScreenRules.Step step = WAIT;
+            long t = 0;
+            while (step == WAIT) {
+                t += AgvnBlackScreenRules.POLL_MS;
+                step = rules.next(t < 8000 ? BLACK : PICTURE, t, refused, false, t % 50_000 < 16_000);
+            }
+            assertEquals(STOP, step);
+            assertEquals(80_000, t);
+        }
+    }
+
+    @Test
     public void noWindowCountsOnlyWithARefusedResolution() {
         assertEquals(STOP, run(new AgvnBlackScreenRules(0), NO_WINDOW, 2000, 200_000, false)); // still loading
         assertEquals(OFFER, run(new AgvnBlackScreenRules(0), NO_WINDOW, 2000, 30_000, true));

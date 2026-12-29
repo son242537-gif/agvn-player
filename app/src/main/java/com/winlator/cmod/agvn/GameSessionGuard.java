@@ -11,14 +11,14 @@ import androidx.appcompat.app.AlertDialog;
 import com.winlator.cmod.R;
 
 /**
- * Polls temperature every 2 s while a game is in the foreground and shows a gentle warning with a 30 s countdown.
+ * Polls temperature every 10 s while a game is in the foreground and shows a gentle warning with a 30 s countdown.
  * Never closes the game or other apps by itself. The heat warning's "Máy bố, bố biết" keeps heat quiet for a day
  * ({@link AgvnHeatAck}). Free RAM is {@link AgvnMemoryWatch}'s bar alone: its level follows the phone's RAM and it keeps
  * the player's "Để sau", while this dialog's "Sắp hết RAM" under 300 MB came back every 5 minutes (14/10/2026).
  */
 public final class GameSessionGuard {
     private static final String TAG = "AGVN";
-    private static final long POLL_MS = 2000;
+    static final long POLL_MS = ThermalMonitor.HEADROOM_EVERY_MS; // no reading counts twice
     private static final int COUNTDOWN_S = 30;
 
     private final Activity activity;

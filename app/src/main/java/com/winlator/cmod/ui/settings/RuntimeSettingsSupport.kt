@@ -47,8 +47,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.preference.PreferenceManager
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnFexNew
+import com.winlator.cmod.agvn.AgvnGithubFile
+import com.winlator.cmod.agvn.AgvnMoreItem
+import com.winlator.cmod.agvn.AgvnMoreList
 import com.winlator.cmod.contents.AdrenotoolsManager
 import com.winlator.cmod.contents.ContentProfile
 import com.winlator.cmod.contents.ContentsManager
@@ -74,7 +77,8 @@ internal data class DriverOption(
     val id: String,
     val label: String,
     val installed: Boolean,
-    val remoteUrl: String? = null
+    val remoteUrl: String? = null,
+    val remoteFile: AgvnGithubFile? = null
 )
 internal data class WineRuntimeOption(
     val id: String,
@@ -93,24 +97,19 @@ internal data class SettingsCatalog(
     val rendererDrivers: Map<String, String>
 )
 
-private suspend fun syncRemoteContents(context: Context, manager: ContentsManager) {
+/** AGVN: what is on the phone, the app's FEX 2611, what the player asked for with "Tải thêm"; nobody is asked here. */
+private suspend fun syncRemoteContents(manager: ContentsManager) {
     withContext(Dispatchers.IO) {
         runCatching {
             manager.syncContents()
-            val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-            val url = prefs.getString("downloadable_contents_url", ContentsManager.REMOTE_PROFILES)
-                ?: ContentsManager.REMOTE_PROFILES
-            OkHttpClient().newCall(Request.Builder().url(url).build()).execute().use { response ->
-                if (response.isSuccessful) response.body?.string()?.let(manager::setRemoteProfiles)
-            }
-            manager.syncContents()
+            AgvnFexNew.versions(AgvnMoreList.VERSIONS.found)?.let(manager::setRemoteProfiles)
         }
     }
 }
 
 internal suspend fun loadWineRuntimeOptions(context: Context): List<WineRuntimeOption> = withContext(Dispatchers.IO) {
     val manager = ContentsManager(context)
-    syncRemoteContents(context, manager)
+    syncRemoteContents(manager)
     val out = LinkedHashMap<String, WineRuntimeOption>()
 
     listOf(
@@ -200,7 +199,7 @@ internal suspend fun loadSettingsCatalog(
     selectedDriver: String = ""
 ): SettingsCatalog = withContext(Dispatchers.IO) {
     val manager = ContentsManager(context)
-    syncRemoteContents(context, manager)
+    syncRemoteContents(manager)
 
     fun versions(
         type: ContentProfile.ContentType,
@@ -241,13 +240,13 @@ internal suspend fun loadSettingsCatalog(
         rendererDrivers[id] = label
         driverOptions[id.lowercase()] = DriverOption(id, label, true)
     }
-    runCatching { RemoteDriverCatalog.load(context) }.getOrNull().orEmpty().forEach { remote ->
+    AgvnMoreList.DRIVERS.found.orEmpty().forEach { remote ->
         val alreadyInstalled = driverOptions.values.any {
             it.id.equals(remote.name, ignoreCase = true) || it.label.equals(remote.name, ignoreCase = true)
         }
         if (!alreadyInstalled) {
             driverOptions["remote:${remote.name}:${remote.url}"] =
-                DriverOption(remote.name, remote.name, false, remote.url)
+                DriverOption(remote.name, remote.name, false, remote.url, remote.file)
         }
     }
     if (selectedDriver.isNotBlank() && driverOptions.values.none { it.id.equals(selectedDriver, ignoreCase = true) }) {
@@ -290,7 +289,7 @@ internal suspend fun installRuntimeComponent(
     val manager = ContentsManager(context)
     val profile = withContext(Dispatchers.IO) {
         try {
-            syncRemoteContents(context, manager)
+            syncRemoteContents(manager)
             val type = ContentProfile.ContentType.getTypeByName(typeName) ?: return@withContext null
             manager.getProfiles(type).orEmpty().firstOrNull {
                 it.verName == version && it.remoteUrl != null
@@ -300,7 +299,21 @@ internal suspend fun installRuntimeComponent(
         }
     } ?: return null
 
+    // AGVN: the download goes too when it failed or the player left meanwhile
     val archive = File(context.cacheDir, "winz-${System.nanoTime()}")
+    try {
+        return installRuntimeArchive(context, manager, profile, archive)
+    } finally {
+        archive.delete()
+    }
+}
+
+private suspend fun installRuntimeArchive(
+    context: Context,
+    manager: ContentsManager,
+    profile: ContentProfile,
+    archive: File
+): String? {
     val downloaded = withContext(Dispatchers.IO) {
         try {
             OkHttpClient().newCall(Request.Builder().url(profile.remoteUrl).build()).execute().use { response ->
@@ -310,7 +323,7 @@ internal suspend fun installRuntimeComponent(
                     response.body!!.byteStream().use { input ->
                         FileOutputStream(archive).use { output -> input.copyTo(output, 64 * 1024) }
                     }
-                    true
+                    AgvnGithubFile.ask(profile.remoteUrl).matches(archive)
                 }
             }
         } catch (_: Exception) {
@@ -340,7 +353,6 @@ internal suspend fun installRuntimeComponent(
             }
         })
     }
-    archive.delete()
     ContentsManager.cleanTmpDir(context)
     manager.syncContents()
     return result
@@ -349,7 +361,8 @@ internal suspend fun installRuntimeComponent(
 internal suspend fun installAdrenoDriver(context: Context, option: DriverOption): String? =
     withContext(Dispatchers.IO) {
         if (option.remoteUrl != null) {
-            RemoteDriverCatalog.install(context, option.remoteUrl).takeIf { it.isNotBlank() }
+            RemoteDriverCatalog.install(context, option.remoteUrl, option.remoteFile).takeIf { it.isNotBlank() }
+                .also { if (it == null) AgvnMoreList.DRIVERS.mayBeOld() }
         } else {
             option.id.takeIf { option.installed }
         }
@@ -592,6 +605,7 @@ internal fun SettingWineRuntimeChoice(
                     }
                 )
             }
+            AgvnMoreItem(AgvnMoreList.VERSIONS)
         }
     }
 }
@@ -651,6 +665,7 @@ internal fun SettingInstallChoice(
                     }
                 )
             }
+            AgvnMoreItem(AgvnMoreList.VERSIONS)
         }
     }
 }
@@ -714,6 +729,7 @@ internal fun SettingDriverChoice(
                     }
                 )
             }
+            AgvnMoreItem(AgvnMoreList.DRIVERS)
         }
     }
 }

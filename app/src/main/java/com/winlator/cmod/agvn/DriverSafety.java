@@ -11,6 +11,7 @@ import com.winlator.cmod.core.DefaultVersion;
 import com.winlator.cmod.core.FileUtils;
 import com.winlator.cmod.core.GPUInformation;
 
+import java.io.File;
 import java.util.Arrays;
 import java.util.function.BooleanSupplier;
 
@@ -94,6 +95,7 @@ public final class DriverSafety {
     public static boolean isUsable(Context ctx, String id) {
         if (id == null || id.isEmpty() || isDenylisted(ctx, id)) return false;
         String driverName = SYSTEM.equalsIgnoreCase(id) ? SYSTEM : id;
+        if (!onPhone(new File(ctx.getFilesDir(), "contents/adrenotools"), driverName)) return false;
         SharedPreferences prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String key = driverName + "@" + appVersionCode(ctx);
         String state = prefs.getString(key, null);
@@ -117,6 +119,15 @@ public final class DriverSafety {
         }
         prefs.edit().putString(key, ok ? "ok" : failedState(failures)).commit();
         return ok;
+    }
+
+    /**
+     * True when {@code id} is System or its files are in {@code drivers}. A game's settings may name a driver that is not:
+     * removed since, or picked on another phone. One that had worked before it was removed still passed for usable, and
+     * the game started on System under its name. Asked each time and never kept: the player may install it later.
+     */
+    static boolean onPhone(File drivers, String id) {
+        return SYSTEM.equals(id) || new File(drivers, id + "/meta.json").isFile();
     }
 
     /** Failures recorded so far: "bad1" = 1, "probing:<pid>:<n>" = n, anything else = 0. */

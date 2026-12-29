@@ -11,6 +11,7 @@ import com.winlator.cmod.R;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Collections;
 
 /**
  * "Gửi nhật ký" where the app's system is not in place: the first start had no way to say what had stopped it. It is
@@ -40,7 +41,7 @@ final class AgvnSetupLogs {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 working.dismiss();
                 if (made != null) {
-                    AgvnLogSend.ask(activity, made, "Cài bộ chạy game", after);
+                    AgvnLogSend.ask(activity, made, "Cài bộ chạy game", Collections.emptyList(), after);
                     return;
                 }
                 new AlertDialog.Builder(activity).setMessage(activity.getString(R.string.agvn_export_failed, why))

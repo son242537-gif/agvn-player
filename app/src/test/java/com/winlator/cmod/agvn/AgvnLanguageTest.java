@@ -92,5 +92,7 @@ public class AgvnLanguageTest {
         assertEquals("one it lacks stays Vietnamese", "Game chậm", catalog.finding("slow", Collections.emptyMap()).title());
         catalog.localize(new StringReader("not json"));
         assertTrue("a broken file changes nothing", catalog.finding("crash", Collections.emptyMap()).title().startsWith("The"));
+        assertEquals("a log says it in Vietnamese all the same", "Game bị lỗi", catalog.byId("crash").vietnameseTitle());
+        assertEquals("Game chậm", catalog.byId("slow").vietnameseTitle());
     }
 }

@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 agvn.io — MIT License (see LICENSE). */
 package com.winlator.cmod.agvn;
 
+import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -17,8 +18,8 @@ import java.util.concurrent.atomic.AtomicInteger;
  *   frozen;</li>
  *   <li>when free RAM last fell under the RAM bar's level ({@link AgvnMemoryWatch}): a game that ends just after it
  *   most likely ran out of memory, since Android or the kernel ends it without a word in any log;</li>
- *   <li>how much memory the app and the game took at the memory watch's last two samples: a game whose memory still
- *   grows fast is still loading ({@link AgvnBlackScreen});</li>
+ *   <li>how much memory the app and the game took lately, and how much the game read: one that still takes in data is
+ *   loading ({@link AgvnStillLoading});</li>
  *   <li>a crash the game's engine caught itself, as Unity does ({@link AgvnUnityCrashWatch}): Wine goes on, the game
  *   does not.</li>
  * </ul>
@@ -37,11 +38,14 @@ public final class AgvnSessionTrack {
     private static volatile boolean bigSeen, wineEnded, playerQuit, exiting;
     private static volatile long firstFrameMs, stretchMs, lastFrameMs, endMs, stoppedAtStartNs;
     private static final AtomicInteger pressesSinceFrame = new AtomicInteger(), framesSeen = new AtomicInteger();
-    private static final AtomicInteger pressesInStretch = new AtomicInteger();
+    private static final AtomicInteger pressesInStretch = new AtomicInteger(), presses = new AtomicInteger();
     private static long lowRamAtMs, lowRamFreeMb = -1;
     /** The RAM bar's level, and the level under which free RAM is all but gone ({@link AgvnMemoryRules#floorMb}). */
     private static long lowRamLevelMb, lowRamFloorMb;
-    private static long usedAtMs, usedMb = -1, usedBeforeMb = -1;
+    /** Samples kept: a minute of them. */
+    private static final int KEPT = 12;
+    /** {time, MB}: what the app and the game take (RSS and DMA-BUF), and what the game has read so far. */
+    private static final ArrayDeque<long[]> used = new ArrayDeque<>(), read = new ArrayDeque<>();
 
     private AgvnSessionTrack() {}
 
@@ -63,14 +67,15 @@ public final class AgvnSessionTrack {
         framesSeen.set(0);
         lowRamAtMs = 0;
         lowRamFreeMb = -1;
-        usedAtMs = 0;
-        usedMb = usedBeforeMb = -1;
+        used.clear();
+        read.clear();
         engineCrash = null;
         AgvnGameEnd.reset();
         AgvnMovieEnd.reset();
         AgvnUnrealBox.reset();
         AgvnFrozenRest.reset();
         AgvnClosing.reset();
+        AgvnRamLimit.gameStarts();
         AgvnGamePause.reset(System.nanoTime());
         stoppedAtStartNs = AgvnGamePause.pausedNs(System.nanoTime());
     }
@@ -123,6 +128,7 @@ public final class AgvnSessionTrack {
     static void onPress() {
         pressesSinceFrame.incrementAndGet();
         pressesInStretch.incrementAndGet();
+        presses.incrementAndGet();
     }
 
     static boolean big(int width, int height, int screenWidth, int screenHeight) {
@@ -221,6 +227,11 @@ public final class AgvnSessionTrack {
         return pressesSinceFrame.get();
     }
 
+    /** Presses so far, this game and those before it. */
+    static int presses() {
+        return presses.get();
+    }
+
     /** A memory sample while the game plays: {@code freeMb} under {@code lowFreeMb}, the RAM bar's level, is kept. */
     static synchronized void memory(long nowMs, long freeMb, long lowFreeMb) {
         lowRamLevelMb = lowFreeMb;
@@ -250,14 +261,38 @@ public final class AgvnSessionTrack {
 
     /** A memory watch sample: {@code mb} is what the app and the game take (RSS and DMA-BUF). */
     static synchronized void used(long nowMs, long mb) {
-        usedBeforeMb = usedMb;
-        usedMb = mb;
-        usedAtMs = nowMs;
+        sample(used, nowMs, mb);
     }
 
-    /** MB the app and the game grew by between the last two samples, if the last is within {@code withinMs}; else 0. */
-    static synchronized long grewMb(long nowMs, long withinMs) {
-        return usedBeforeMb >= 0 && nowMs - usedAtMs <= withinMs ? usedMb - usedBeforeMb : 0;
+    /** A slow watch sample: {@code mb} is what the game's processes have read so far ({@link AgvnLoadProbe#readMb}). */
+    static synchronized void read(long nowMs, long mb) {
+        sample(read, nowMs, mb);
+    }
+
+    /** MB the app and the game grew by over the samples within {@code withinMs} before {@code atMs}; 0 for none. */
+    static synchronized long grewMb(long atMs, long withinMs) {
+        return grew(used, atMs, withinMs);
+    }
+
+    /** MB the game read over the samples within {@code withinMs} before {@code atMs}; 0 when not known. */
+    static synchronized long readMb(long atMs, long withinMs) {
+        return grew(read, atMs, withinMs);
+    }
+
+    private static void sample(ArrayDeque<long[]> samples, long nowMs, long mb) {
+        samples.addLast(new long[]{nowMs, mb});
+        if (samples.size() > KEPT) samples.removeFirst();
+    }
+
+    /** From the least of the samples within {@code withinMs} before {@code atMs} to the last of them. */
+    private static long grew(Iterable<long[]> samples, long atMs, long withinMs) {
+        long least = Long.MAX_VALUE, last = Long.MAX_VALUE;
+        for (long[] s : samples) {
+            if (s[0] > atMs || atMs - s[0] > withinMs) continue;
+            last = s[1];
+            least = Math.min(least, last);
+        }
+        return last - least;
     }
 
     /** The game's engine caught a crash and said so in its log ({@link AgvnUnityCrash#describe}'s words). */
@@ -300,8 +335,10 @@ public final class AgvnSessionTrack {
         return startMs;
     }
 
+    /** Seconds from the game's start to {@code nowMs}, or to its end ({@link #noteEnd}): not the app's wait after it. */
     static long seconds(long nowMs) {
-        return startMs > 0 ? Math.max(0, nowMs - startMs) / 1000 : 0;
+        long end = endMs != 0 ? Math.min(endMs, nowMs) : nowMs;
+        return startMs > 0 ? Math.max(0, end - startMs) / 1000 : 0;
     }
 
     /** Frames the game drew into its window or presented since the last call. */

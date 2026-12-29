@@ -48,7 +48,7 @@ public final class AgvnLibraryIndex {
     void add(String gameDir, String execPath, Existing e) {
         String exe = unixExe(execPath);
         if (!gameDir.isEmpty() && (exe == null || GameExeResolver.isExe(exe)))
-            byGameDir.put(AgvnGameScanner.canonical(new File(gameDir)), e);
+            byGameDir.putIfAbsent(AgvnGameScanner.canonical(new File(gameDir)), e); // X before its copy "X (2)"
         if (exe != null) {
             exePaths.add(AgvnGameScanner.canonical(new File(exe)));
             exeOwners.add(e);

@@ -7,7 +7,6 @@ import com.winlator.cmod.xenvironment.ImageFs;
 import com.winlator.cmod.xenvironment.ImageFsInstaller;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.security.MessageDigest;
@@ -26,7 +25,8 @@ public abstract class ProtonPackageManager {
     private static final String RELEASE_BASE_URL = "https://github.com/Other-backup/winlator-imagefs/releases/download/protons-zst-latest/";
     private static final String RELEASE_NEW_BASE_URL = "https://github.com/Other-backup/winlator-imagefs-v2/releases/download/c/";
     private static final String RELEASE_D_BASE_URL = "https://github.com/Other-backup/winlator-imagefs-v2/releases/download/d/";
-    private static final OkHttpClient HTTP = new OkHttpClient();
+    private static final OkHttpClient HTTP = new OkHttpClient.Builder()
+            .addInterceptor(new com.winlator.cmod.agvn.AgvnOwnCopy()).build(); // AGVN
 
     public static class PackageInfo {
         public final String identifier;
@@ -34,18 +34,11 @@ public abstract class ProtonPackageManager {
         public final String fileName;
         public final long[] partSizes;
         public final String directUrl;
-        public final String sha256;
-
-        public PackageInfo(String identifier, String title, String fileName, long[] partSizes) {
-            this(identifier, title, fileName, partSizes, null, null);
-        }
-
-        public PackageInfo(String identifier, String title, String fileName, long[] partSizes, String directUrl) {
-            this(identifier, title, fileName, partSizes, directUrl, null);
-        }
+        /** AGVN: one for each part. */
+        public final String[] sha256;
 
         public PackageInfo(String identifier, String title, String fileName, long[] partSizes,
-                           String directUrl, String sha256) {
+                           String directUrl, String... sha256) {
             this.identifier = identifier;
             this.title = title;
             this.fileName = fileName;
@@ -72,7 +65,12 @@ public abstract class ProtonPackageManager {
                     new long[]{127896076L}, RELEASE_D_BASE_URL + "proton-wine-11.0-1-arm64ec.wcp.xz",
                     "a360f849f0ce3a808dacec854f25a641735a62ecc0eca8e09b7b7f7ff44041ff"),
             new PackageInfo("proton-10-arm64ec", "Proton 10 arm64ec (Legacy)", "proton-10-arm64ec.tar.zst",
-                    new long[]{52428800L, 52428800L, 52428800L, 52428800L, 7195940L})
+                    new long[]{52428800L, 52428800L, 52428800L, 52428800L, 7195940L}, null,
+                    "f351cdd71ca154eba93a20d672ca7a4ea49e3b3089aad2140cf3fed3bb20952a",
+                    "537fc54a64e6e063a42e149e8536bdb104f602624f80b09eead4d182e3556082",
+                    "4b6af2ef309d11dd5c4b2b92a3c7de3d4263fb60df4bfc17f9d3e6c5fedcc5aa",
+                    "ce7eada9ddf1a52874f434f63a9c0f12b98a542f6a3d9852856f399c9a41010e",
+                    "93432503725e3fa7182cdfa733b22051cc7cf2be6ff4203c30dbd6d763c7f7f8")
     );
 
     public static List<PackageInfo> getPackages() {
@@ -122,6 +120,7 @@ public abstract class ProtonPackageManager {
                         : RELEASE_BASE_URL + packageInfo.fileName + "." + String.format("%02d", i);
                 long expectedPartSize = packageInfo.partSizes[i];
                 long downloadedPartSize = 0;
+                MessageDigest digest = MessageDigest.getInstance("SHA-256");
 
                 Request request = new Request.Builder().url(address).build();
                 try (Response response = HTTP.newCall(request).execute()) {
@@ -135,6 +134,7 @@ public abstract class ProtonPackageManager {
                         int count;
                         while ((count = inputStream.read(data)) != -1) {
                             outputStream.write(data, 0, count);
+                            digest.update(data, 0, count);
                             downloadedPartSize += count;
                             downloadedSize += count;
                             if (progressCallback != null && totalSize > 0) {
@@ -149,6 +149,11 @@ public abstract class ProtonPackageManager {
                             "Size mismatch for " + packageInfo.fileName + " part " + i
                                     + ": expected " + expectedPartSize + ", got " + downloadedPartSize
                     );
+                }
+                StringBuilder hex = new StringBuilder();
+                for (byte value : digest.digest()) hex.append(String.format("%02x", value & 0xff));
+                if (!packageInfo.sha256[i].equalsIgnoreCase(hex.toString())) {
+                    throw new IllegalStateException("SHA-256 mismatch for " + packageInfo.fileName + " part " + i);
                 }
             }
             outputStream.flush();
@@ -166,32 +171,8 @@ public abstract class ProtonPackageManager {
             return false;
         }
 
-        if (packageInfo.sha256 != null && !packageInfo.sha256.isEmpty()
-                && !verifySha256(output, packageInfo.sha256)) {
-            Log.e(TAG, "SHA-256 mismatch for " + packageInfo.identifier);
-            FileUtils.delete(output);
-            return false;
-        }
-
         if (progressCallback != null) progressCallback.call(100);
         return true;
-    }
-
-    private static boolean verifySha256(File file, String expected) {
-        try (InputStream input = new FileInputStream(file)) {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] buffer = new byte[64 * 1024];
-            int read;
-            while ((read = input.read(buffer)) != -1) digest.update(buffer, 0, read);
-            byte[] hash = digest.digest();
-            StringBuilder hex = new StringBuilder(hash.length * 2);
-            for (byte value : hash) hex.append(String.format("%02x", value & 0xff));
-            return expected.equalsIgnoreCase(hex.toString());
-        }
-        catch (Exception e) {
-            Log.e(TAG, "Unable to verify SHA-256 for " + file, e);
-            return false;
-        }
     }
 
     public static boolean installPackage(Context context, String identifier, File archiveFile) {

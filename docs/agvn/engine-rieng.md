@@ -393,8 +393,8 @@ Anh Sơn chốt ngày 02/10/2026:
       được mà không cần khoá.
     - RPG Maker XP/VX/VX Ace: ảnh tiêu đề (`Graphics/Titles`, `Graphics/System/Title`, `Graphics/Titles1`), cả khi nằm
       trong gói `.rgssad/.rgss2a/.rgss3a`. Ảnh `Data/System` chỉ định được ưu tiên.
-    - Icon của những game này là ô vuông giữa ảnh đó. Không có ảnh nào thì ảnh bìa vẽ tên game, không vẽ icon mặc định
-      của RPG Maker. Game đã nhập từ trước tự đổi ảnh bìa và icon một lần sau khi cập nhật app.
+    - Icon của những game này là ô vuông giữa ảnh đó. Không có ảnh nào thì ảnh bìa vẽ chữ cái đầu của tên game, không vẽ
+      icon mặc định của RPG Maker. Game đã nhập từ trước tự đổi ảnh bìa và icon một lần sau khi cập nhật app.
 - **Thử máy:** cần một game XP, một game VX, một game VX Ace (tốt nhất một game dùng nhạc MIDI và một game cần RTP).
   1. Cài đè bản đang dùng. Nhập 3 game; bảng xem trước ghi "Cách chạy: Chạy nhẹ".
   2. Mỗi game:
@@ -1003,8 +1003,8 @@ mở bằng "Chạy nhẹ" đều văng khoảng 70 ms sau khi SDL gọi `SDL_ma
   `rgss-light`, xem "DLL ở bộ nhớ chung" trong `tu-sua-loi.md`).
 - **Runner văng vì lỗi mã máy thì có nhật ký (`AgvnTombstone`):** trước đây tiến trình `:rgss` chết vì tín hiệu thì
   không để lại gì trong `AGVN-Player/logs/`, vì mkxp-z chưa kịp ghi lỗi. Nay khi thư viện mở lại, "Tự sửa lỗi" đọc lý do
-  Android ghi lại. Runner Chạy nhẹ (mkxp-z, Ren'Py, Godot) bị crash thì app ghi một phiên vào
-  `AGVN-Player/logs/<tên game>/<giờ mở>/`:
+  Android ghi lại. Runner Chạy nhẹ (mkxp-z, Ren'Py, Godot) bị crash thì phiên của nó trong
+  `AGVN-Player/logs/<tên game>/<giờ mở>/` (từ 29/12/2026 lần chơi nào cũng có, `AgvnLightLog`) có:
   - `tom-tat.txt`: runner, thư mục game, đã lên màn đầu chưa, lý do kết thúc;
   - `loi-ma-may.txt` (Android 12 trở lên, crash mã máy): tín hiệu, địa chỉ lỗi, thông báo abort, rồi tối đa 16 dòng
     `#00 pc …` của luồng bị crash, đọc từ tombstone Android giữ lại.

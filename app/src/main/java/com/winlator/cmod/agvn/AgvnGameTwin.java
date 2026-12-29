@@ -12,6 +12,7 @@ import com.winlator.cmod.container.Shortcut;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
@@ -45,8 +46,9 @@ public final class AgvnGameTwin {
             for (Shortcut o : new ContainerManager(ctx).loadShortcuts()) {
                 if (runsOnWine(o.getExtra(AgvnHtmlGame.EXTRA_RUNNER))) library.add(o);
             }
-            Shortcut twin = AgvnGameVersions.twin(library, s);
-            return twin != null && differ(AgvnGoodConfig.snapshot(twin), AgvnGoodConfig.snapshot(s)) ? twin : null;
+            Shortcut twin = AgvnGameVersions.twin(library, s); // its settings as they would run here, once taken
+            return twin != null && differ(AgvnGoodConfig.asRun(AgvnGoodConfig.snapshot(twin), s.container),
+                    AgvnGoodConfig.asRun(AgvnGoodConfig.snapshot(s), s.container)) ? twin : null;
         } catch (RuntimeException e) {
             Log.w(TAG, "same game's other entry not looked for", e);
             return null;
@@ -74,7 +76,8 @@ public final class AgvnGameTwin {
     /** True when the other entry has run well with the settings it has now: its fix then goes first. */
     static boolean ranWell(Context ctx, Shortcut twin) {
         Properties state = AgvnGoodConfig.load(ctx, twin);
-        return ranWell(AgvnGoodConfig.hasGood(state), AgvnGoodConfig.good(state), AgvnGoodConfig.snapshot(twin));
+        return ranWell(AgvnGoodConfig.hasGood(state), AgvnGoodConfig.asRun(AgvnGoodConfig.good(state), twin.container),
+                AgvnGoodConfig.asRun(AgvnGoodConfig.snapshot(twin), twin.container));
     }
 
     static boolean ranWell(boolean hasGood, Map<String, String> good, Map<String, String> now) {
@@ -86,9 +89,16 @@ public final class AgvnGameTwin {
         Shortcut twin = fix.twin == null ? byFile(ctx, fix.to)
                 : fix.twin.file.isFile() ? new Shortcut(fix.twin.container, fix.twin.file) : null;
         if (twin == null) return false;
-        AgvnGoodConfig.restore(s, AgvnGoodConfig.snapshot(twin));
+        AgvnGoodConfig.restore(s, taken(AgvnGoodConfig.snapshot(twin)));
         Log.i(TAG, "settings of " + twin.name + " taken for " + s.name);
         return true;
+    }
+
+    /** What an entry takes of the other's settings: all but its keys and HUD (edited keys are one game's own copy). */
+    static Map<String, String> taken(Map<String, String> twin) {
+        Map<String, String> settings = new LinkedHashMap<>(twin);
+        settings.keySet().removeAll(AgvnGoodConfig.IN_GAME);
+        return settings;
     }
 
     /** The entry in {@code file}, by its folder: the one container whose entries are there, and no other file read. */

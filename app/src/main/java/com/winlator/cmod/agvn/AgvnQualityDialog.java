@@ -26,7 +26,7 @@ public final class AgvnQualityDialog {
     public static void show(Activity activity, Shortcut shortcut, Runnable onChanged) {
         float dp = activity.getResources().getDisplayMetrics().density;
         AgvnQuality.Level saved = AgvnQuality.current(shortcut);
-        AgvnQuality.Level suggested = AgvnQuality.recommended(activity);
+        AgvnQuality.Level suggested = AgvnQuality.recommended(activity, shortcut);
         boolean[] auto = {saved == AgvnQuality.Level.AUTO};
         java.util.Properties doctor = AgvnGoodConfig.load(activity, shortcut); // a screen this game refused ("Tự sửa lỗi")
 

@@ -8,14 +8,26 @@
     <string name="agvn_guide_close">Tutup</string>
 
     <string name="agvn_guide_add_title">Tambah game</string>
-    <string name="agvn_guide_add_summary">Salin folder game ke ponsel, ketuk + dan aplikasi mencarinya sendiri</string>
+    <string name="agvn_guide_add_summary">Pilih file arsip yang diunduh, aplikasi mengekstrak dan menambahkan game</string>
     <string-array name="agvn_guide_add_steps">
-        <item>Salin seluruh folder game (sudah diekstrak, ada file .exe) dari komputer ke ponsel, misalnya: Penyimpanan internal/AGVN/Nama game. Jangan salin file .zip atau file instalasi (setup).</item>
-        <item>Sebaiknya taruh game di folder AGVN atau Download (di penyimpanan internal atau kartu SD). Jangan taruh di folder Documents karena aplikasi tidak mencari di sana.</item>
-        <item>Ketuk tombol + di pustaka (atau \"Tambah game\" di Pengaturan). Aplikasi mencari game sendiri dan menampilkan daftar: game \"Belum ditambahkan\" di atas, game yang sudah ada di pustaka di bawah (bertanda centang). Ketik beberapa huruf di kotak \"Cari game\" untuk menyaring cepat, tidak perlu mengetik huruf beraksen.</item>
-        <item>Ketuk nama game lalu ketuk \"Impor\" (jika game sudah ada, tombolnya \"Perbarui\"). Aplikasi memilih sendiri tombol layar dan grafis yang cocok dengan game dan ponsel Anda.</item>
+        <item>Game yang diunduh berupa file ZIP, RAR, 7z tidak perlu Anda ekstrak sendiri. Ketuk + di pustaka, pilih \"Tambah dari file arsip\", lalu ketuk filenya (biasanya ada di Download). Jika Anda membuka aplikasi tepat setelah unduhan selesai, aplikasi menawarkan untuk mengekstraknya.</item>
+        <item>Jika aplikasi meminta kata sandi, masukkan kata sandi yang tertulis di halaman unduhan game. Untuk arsip yang dibagi beberapa bagian, unduh dulu semua bagian ke folder yang sama.</item>
+        <item>Setelah diekstrak, aplikasi menampilkan pengaturan game. Ketuk \"Impor\" dan game masuk ke pustaka, dengan tombol layar dan grafis yang cocok dengan ponsel Anda.</item>
+        <item>Game sudah diekstrak (folder berisi file .exe game, bukan file instalasi setup)? Taruh seluruh folder di AGVN atau Download, di penyimpanan internal atau kartu SD. Jangan di Documents karena aplikasi tidak mencari di sana.</item>
+        <item>Lalu ketuk +, aplikasi mencari game sendiri (jika muncul dua pilihan, pilih \"Tambah game yang sudah ada di ponsel\"). Ketuk game di bagian \"Belum ditambahkan\", lalu ketuk \"Impor\".</item>
         <item>Game ada di tempat lain? Ketuk \"Pilih folder lain\", buka folder berisi game lalu ketuk \"Pindai folder ini\". Aplikasi mengingat folder itu untuk lain kali.</item>
         <item>Jika aplikasi bilang belum diizinkan membaca penyimpanan: ketuk \"Beri izin\", lalu aktifkan Izinkan akses untuk mengelola semua file (Android 11 ke atas) atau buka Izin → Penyimpanan → Izinkan (Android 9, 10).</item>
+    </string-array>
+
+    <string name="agvn_guide_pc_title">Salin game dari komputer</string>
+    <string name="agvn_guide_pc_summary">Lewat Wi-Fi dengan Quick Share, atau dengan kabel</string>
+    <string-array name="agvn_guide_pc_steps">
+        <item>Kirim saja file arsipnya (ZIP, RAR, 7z), tidak perlu diekstrak di komputer. Satu file lebih cepat disalin daripada ribuan file kecil, dan aplikasi bisa mengekstraknya sendiri.</item>
+        <item>Tanpa kabel: di komputer Windows 10 atau 11 (64-bit), pasang Quick Share dari Google lalu buka. Nyalakan Bluetooth di komputer dan ponsel, dan sambungkan keduanya ke Wi-Fi yang sama.</item>
+        <item>Di ponsel, usap ke bawah dari tepi atas, buka Quick Share dan izinkan semua orang di sekitar mengirim ke ponsel Anda.</item>
+        <item>Di komputer, seret file ke jendela Quick Share dan pilih ponsel Anda, lalu terima di ponsel.</item>
+        <item>File yang diterima ada di Download, di folder Quick Share. Di aplikasi, ketuk +, pilih \"Tambah dari file arsip\", buka folder Quick Share, lalu ketuk filenya.</item>
+        <item>Dengan kabel: colokkan ponsel ke komputer, pilih Transfer file di ponsel, lalu salin file ke folder Download di ponsel.</item>
     </string-array>
 
     <string name="agvn_guide_play_title">Main dan keluar game</string>
@@ -23,8 +35,9 @@
     <string-array name="agvn_guide_play_steps">
         <item>Di pustaka, ketuk tombol ▶ di sampul game (atau ketuk sampul lalu ketuk \"Main\"). Pertama kali membuka game akan sedikit lebih lama.</item>
         <item>Di dalam game, tekan tombol Kembali ponsel untuk membuka menu di kiri. Tombol ☰ di bilah kecil di tepi atas juga membukanya, begitu juga ketukan 4 jari sekaligus.</item>
-        <item>Untuk keluar game: simpan game dulu, buka menu lalu ketuk \"Keluar\" (tombol daya merah di paling bawah). Aplikasi bertanya sekali lagi sebelum menutup game.</item>
+        <item>Untuk keluar game: simpan game dulu, buka menu, ketuk \"Keluar\" (tombol merah di paling bawah), lalu pilih \"Keluar game\".</item>
         <item>Tombol jeda di menu menghentikan game sementara: layar meredup dan bertuliskan \"Game dijeda\". Untuk lanjut main, ketuk layar.</item>
+        <item>Lupa caranya saat sedang main? Buka menu, gulir ke paling bawah, lalu ketuk \"Panduan\" untuk melihat halaman ini lagi.</item>
     </string-array>
 
     <string name="agvn_guide_graphics_title">Atur grafis (ponsel panas, game tersendat)</string>
@@ -55,21 +68,36 @@
         <item>Tahan lalu seret = tahan klik kiri dan seret (seret lepas benda, seret kotak pilihan…).</item>
         <item>Usap ke atas atau ke bawah dengan 2 jari untuk menggulir (scroll halaman).</item>
         <item>Untuk mengarahkan mouse dan membaca keterangan di game: buka menu, bagian Kontrol, lalu \"Cara sentuh\".</item>
+        <item>Di game 3D yang memutar pandangan dengan mouse: seret 1 jari untuk memutar, ketuk cepat untuk klik kiri.</item>
     </string-array>
 
     <string name="agvn_guide_trouble_title">Game error atau tidak bisa dibuka</string>
-    <string name="agvn_guide_trouble_summary">Turunkan grafis, tutup aplikasi lain, kirim log error</string>
+    <string name="agvn_guide_trouble_summary">Biarkan aplikasi memperbaiki, turunkan grafis, ganti cara menjalankan, kirim log</string>
     <string-array name="agvn_guide_trouble_steps">
-        <item>Turunkan grafis ke \"Super ringan\" (⋮ pada game, \"Atur grafis\") lalu buka lagi game.</item>
-        <item>Tutup aplikasi lain yang sedang berjalan agar game punya cukup RAM.</item>
-        <item>Pastikan folder game sudah disalin lengkap, tidak ada file yang kurang.</item>
-        <item>Masih error: buka Pengaturan, ketuk \"Ekspor log error\". File log ada di folder Download, kirim file itu ke AGVN untuk mendapat bantuan.</item>
+        <item>Di pustaka, ketuk ⋮ pada game, pilih \"Perbaikan Otomatis\", lalu pilih masalah gamenya. Aplikasi mencoba cara satu per satu: game dibuka ulang, Anda mencoba main, lalu menjawab apakah masih bermasalah. Cara yang tidak membantu dikembalikan seperti semula.</item>
+        <item>Ponsel panas, game tersendat atau tertutup sendiri: ketuk ⋮ pada game, pilih \"Atur grafis\", lalu geser ke \"Super ringan\". Tutup aplikasi lain agar game punya cukup RAM.</item>
+        <item>Game di \"Mode Ringan\" bermasalah: ketuk ⋮ pada game, pilih \"Cara menjalankan\", lalu pilih Windows. Saat sedang main, buka menu lalu ketuk \"Game error? Jalankan dengan Windows\".</item>
+        <item>Gambar atau suara hilang, atau ada pesan file tidak ditemukan: unduhan atau salinannya mungkin belum lengkap. Unduh lagi file arsipnya, atau salin lagi seluruh folder game.</item>
+        <item>Masih bermasalah: ketuk ⋮ pada game, pilih \"Kirim log\", ketuk \"Kirim ke AGVN\" dan tulis masalah gamenya.</item>
+        <item>Butuh bantuan lagi? Buka agvn.io: ada panduan dan cara menghubungi tim dukungan.</item>
+    </string-array>
+
+    <string name="agvn_guide_install_title">Ponsel memblokir pemasangan</string>
+    <string name="agvn_guide_install_summary">Alasannya, cara melanjutkan, dan apakah aplikasi ini aman</string>
+    <string-array name="agvn_guide_install_steps">
+        <item>Apakah aplikasi ini aman? AGVN Player tidak punya iklan, tidak meminta akun, dan tidak membaca foto atau pesan Anda. Ponsel memperingatkan Anda karena aplikasi ini tidak ada di Google Play.</item>
+        <item>Unduh aplikasi hanya dari agvn.io, jangan dari situs lain. Pembaruan yang diunduh di dalam aplikasi sudah diperiksa keasliannya sebelum Anda diminta memasangnya.</item>
+        <item>Ponsel Samsung menyebut Pemblokir Otomatis, atau tidak bisa mengaktifkan izin memasang aplikasi: buka Pengaturan ponsel → Keamanan dan privasi → Pemblokir Otomatis, lalu matikan. Setelah aplikasi terpasang, aktifkan lagi agar ponsel tetap terlindungi. Lakukan hal yang sama saat pembaruan berikutnya.</item>
+        <item>Play Protect bilang aplikasi dibuat untuk versi Android yang lebih lama: memang begitu, kalau tidak, aplikasi tidak bisa menjalankan game Windows. Ketuk untuk melihat detail lainnya, lalu pilih Tetap instal. Jika Play Protect menawarkan pemindaian, biarkan memindai, lalu lanjutkan memasang.</item>
+        <item>Ponsel bilang developer belum diverifikasi (Google memeriksanya mulai 2027): buka informasi ponsel di Pengaturan ponsel, lalu ketuk Nomor build 7 kali. Setelah itu buka Sistem → Opsi developer dan aktifkan Izinkan aplikasi dari developer yang tidak terverifikasi.</item>
+        <item>Setelah itu ponsel meminta Anda menunggu 24 jam, hanya untuk pertama kali. Jika sudah, buka lagi opsi yang sama, konfirmasi dengan sidik jari atau PIN, lalu pilih 7 hari atau tanpa batas waktu. Kemudian pasang lagi aplikasinya dan pilih Tetap instal. Lakukan ini hanya untuk aplikasi yang Anda percaya.</item>
+        <item>Untuk melanjutkan pembaruan: buka Pengaturan di AGVN Player, ketuk \"Pembaruan aplikasi\", lalu \"Periksa pembaruan\". Yang sudah diunduh tidak perlu diunduh lagi, game dan save tetap ada.</item>
     </string-array>
 
     <string name="agvn_guide_expert_title">Untuk yang paham</string>
     <string name="agvn_guide_expert_summary">Unduh Wine, driver lain, atur detail</string>
     <string-array name="agvn_guide_expert_steps">
-        <item>Aplikasi sudah memasang semua yang dibutuhkan untuk main, Anda tidak perlu mengunduh apa pun.</item>
+        <item>Aplikasi sudah berisi semua yang dibutuhkan untuk main. Beberapa game perlu bagian tambahan, aplikasi akan bertanya dulu sebelum mengunduhnya.</item>
         <item>Jika Anda paham Wine/driver: buka Pengaturan, buka \"Lanjutan (untuk yang paham)\" untuk mengunduh Wine, Proton, DXVK, driver grafis lain dan mengelola lingkungan.</item>
         <item>Ingin mengatur detail satu game: ketuk ⋮ pada game lalu pilih \"Konfigurasi\".</item>
     </string-array>

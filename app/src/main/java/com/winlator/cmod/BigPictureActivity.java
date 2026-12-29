@@ -3,10 +3,8 @@ package com.winlator.cmod;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.app.AlertDialog;
-import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.res.AssetFileDescriptor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -374,6 +372,9 @@ public class BigPictureActivity extends AppCompatActivity {
 
             if (newBgMusicState) {
                 onResume(); // Restart music based on the current selection (MP3 or YouTube)
+                // AGVN: onResume leaves out the default music, which this button turns on too
+                if (preferences.getString("selected_mp3_path", null) == null
+                        && "mp3".equals(preferences.getString("music_source", "mp3"))) playDefaultMp3FromAssets();
             } else {
                 stopBackgroundMusic(); // Stop both YouTube and MP3
             }
@@ -855,11 +856,7 @@ public class BigPictureActivity extends AppCompatActivity {
 
         gameTitleView.setText(shortcut.name);
 
-        SharedPreferences playtimePrefs = getSharedPreferences("playtime_stats", Context.MODE_PRIVATE);
-        long totalPlaytime = playtimePrefs.getLong(shortcut.name + "_playtime", 0);
-        int playCount = playtimePrefs.getInt(shortcut.name + "_play_count", 0);
-        playCountView.setText(getString(R.string.agvn_ui_library_play_count, playCount));
-        playtimeView.setText(getString(R.string.agvn_ui_library_playtime, formatPlaytime(totalPlaytime)));
+        showPlayed();
 
         Container container = manager.getContainerForShortcut(shortcut);
         String graphicsDriver = shortcut.getExtra("graphicsDriver");
@@ -896,6 +893,17 @@ public class BigPictureActivity extends AppCompatActivity {
         });
     }
 
+
+    /** AGVN: how often and how long the game shown was played, light games too: read again when the player is back from one. */
+    private void showPlayed() {
+        Shortcut shown = currentShortcut;
+        if (shown == null) return;
+        com.winlator.cmod.agvn.AgvnPlayTime.read(this, shown, played -> {
+            if (currentShortcut != shown) return;
+            playCountView.setText(getString(R.string.agvn_ui_library_play_count, played.starts));
+            playtimeView.setText(getString(R.string.agvn_ui_library_playtime, formatPlaytime(played.time)));
+        });
+    }
 
     private void runFromShortcut(Shortcut shortcut) {
         Intent intent = new Intent(this, XServerDisplayActivity.class);
@@ -1345,6 +1353,7 @@ public class BigPictureActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         com.winlator.cmod.agvn.AgvnDoctorDialog.checkAsync(this); // AGVN: ask about the last game's problem ("Tự sửa lỗi")
+        showPlayed();
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
         boolean isBgMusicEnabled = preferences.getBoolean("bg_music_enabled", true);
         String musicSource = preferences.getString("music_source", "mp3"); // Default to "mp3"
@@ -1401,12 +1410,11 @@ public class BigPictureActivity extends AppCompatActivity {
 
         mediaPlayer = new MediaPlayer();
         try {
-            AssetFileDescriptor afd = getAssets().openFd("default_music.mp3"); // Ensure the MP3 file is named "default_music.mp3" in assets
-            mediaPlayer.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
+            // AGVN: from the APK or from its download; asked for when the phone has neither
+            if (!com.winlator.cmod.agvn.AgvnSmallParts.music(this, mediaPlayer, this::playDefaultMp3FromAssets)) return;
             mediaPlayer.setLooping(true); // Loop the music
             mediaPlayer.prepare();
             mediaPlayer.start();
-            afd.close();
         } catch (IOException e) {
             e.printStackTrace();
         }

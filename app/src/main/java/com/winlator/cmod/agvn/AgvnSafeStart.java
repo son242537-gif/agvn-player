@@ -27,13 +27,21 @@ import com.winlator.cmod.core.EnvVars;
  * phone has confirmed. So a phone, or a game, that the old library was turned off for gives the new one a single
  * start ({@link #PREF_RETEST}): it comes up, and the library is back for every game; it does not, and the next
  * start is without it again, for good, with what {@link AgvnSilentStart} wrote in that session's events.
+ *
+ * <p>A start in which Wine writes nothing at all, as on those phones, is no longer waited out: {@link AgvnSilentStart}
+ * has the game started again without the library after half a minute, at the first such start ({@link #hung}). Two
+ * starts in a row that only do not come up still bring the trial, as before.
  */
 public final class AgvnSafeStart {
     /** "1" from a launch until the game shows frames: still there at the next launch, that start did not come up. */
     static final String EXTRA_PENDING = "agvnStartPending";
     /** Starts in a row that did not come up. */
     static final String EXTRA_MISSES = "agvnStartMisses";
-    /** "" (never tried), "try" (this start is the trial), "keep" (it helped), "no" (it did not). */
+    /**
+     * "" (never tried), "try" (this start is the trial), "silent" (Wine hung with the library in: the next starts are the
+     * trial), "keep" (it helped), "no" (one start without it did not come up, or the player left it early: for good up
+     * to 0.1.147, now until a hang brings "silent"), "no:2" (the two starts after a hang did not come up either).
+     */
     static final String EXTRA_STATE = "agvnSafeStart";
     static final int MISSES = 2;
     /** App preference, true once a trial came up on this phone: every game starts without the library. */
@@ -43,6 +51,8 @@ public final class AgvnSafeStart {
     /** App preference: "" (not tried), "try:2" (this start is the new library's), "ok:2", "bad:2". */
     public static final String PREF_RETEST = "agvn_fastdir_retest";
     private static volatile String note;
+    /** This start is the new library's one start ({@link #retest}). */
+    private static volatile boolean retesting;
 
     private AgvnSafeStart() {}
 
@@ -57,16 +67,30 @@ public final class AgvnSafeStart {
                 return new String[]{"keep", String.valueOf(now), "1"};
             case "try": // the trial itself did not come up (had it, up() made it "keep"): not tried again
                 return lastMissed ? new String[]{"no", String.valueOf(now), "0"} : new String[]{"try", "0", "1"};
+            case "silent": // two starts, so that a player who leaves the first one early does not lose the way out
+                return now >= MISSES ? new String[]{"no:2", String.valueOf(now), "0"}
+                        : new String[]{"silent", String.valueOf(now), "1"};
             case "no":
-                return new String[]{"no", String.valueOf(now), "0"};
+            case "no:2":
+                return new String[]{state, String.valueOf(now), "0"};
             default:
                 return now >= MISSES ? new String[]{"try", String.valueOf(now), "1"} : new String[]{"", String.valueOf(now), "0"};
         }
     }
 
+    /** True when a start in state {@code state} is the game's own trial without the library. */
+    static boolean trial(String state) {
+        return "try".equals(state) || "silent".equals(state);
+    }
+
+    /** The state after a start that hung with the library in; null once two starts without it did no better. */
+    static String afterHang(String state) {
+        return "no:2".equals(state) ? null : "silent";
+    }
+
     /** True when this start runs without the library: by the game's own state, or by the phone's. */
     static boolean without(String[] next, boolean phoneOff) {
-        return "1".equals(next[2]) || phoneOff && !"no".equals(next[0]);
+        return "1".equals(next[2]) || phoneOff && !next[0].startsWith("no");
     }
 
     /**
@@ -86,21 +110,26 @@ public final class AgvnSafeStart {
     /** Before the game's environment is made (XServerDisplayActivity), ahead of {@link AgvnFastDir#apply}. Never throws. */
     public static void atLaunch(android.content.Context context, Shortcut s, EnvVars env) {
         note = null;
-        if (s == null) return;
+        retesting = false;
         try {
             android.content.SharedPreferences prefs = context == null ? null
                     : androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
             boolean phoneOff = prefs != null && prefs.getBoolean(PREF_PHONE, false);
+            if (s == null) { // Wine's desktop, no game: it hangs on such a phone as the games did
+                if (phoneOff && !env.has(AgvnFastDir.ENV)) env.put(AgvnFastDir.ENV, "0");
+                return;
+            }
             String was = s.getExtra(EXTRA_STATE);
             String[] next = next(was, number(s.getExtra(EXTRA_MISSES)), "1".equals(s.getExtra(EXTRA_PENDING)));
             s.putExtra(EXTRA_STATE, next[0].isEmpty() ? null : next[0]);
             s.putExtra(EXTRA_MISSES, "0".equals(next[1]) ? null : next[1]);
             s.putExtra(EXTRA_PENDING, "1");
             // not on a game's own trial start, which is there to run without the library
-            boolean affected = phoneOff && !"no".equals(next[0]) && !"try".equals(next[0]) || "keep".equals(next[0]);
+            boolean affected = phoneOff && !next[0].startsWith("no") && !trial(next[0]) || "keep".equals(next[0]);
             String had = prefs == null ? "" : prefs.getString(PREF_RETEST, "");
             String[] again = retest(had, affected && prefs != null && !env.has(AgvnFastDir.ENV));
             if (prefs != null && !again[0].equals(had)) prefs.edit().putString(PREF_RETEST, again[0]).apply();
+            retesting = "try".equals(again[2]);
             if ("ok".equals(again[2])) { // the new library ran here: nothing is kept against it
                 prefs.edit().remove(PREF_PHONE).apply();
                 if ("keep".equals(next[0])) s.putExtra(EXTRA_STATE, null);
@@ -115,13 +144,39 @@ public final class AgvnSafeStart {
                     + " mở game không có nó, không thử nữa. Hãy gửi nhật ký cho AGVN";
             else if (safe && "try".equals(next[0])) note = "Game không lên hình " + next[1] + " lần mở liên tiếp: lần này app tự"
                     + " mở không có \"Tra tệp nhanh\" (libagvnfastdir.so) để thử; không lên hình thì lần sau bật lại";
+            else if (safe && "silent".equals(next[0])) note = "Ở lần mở trước Wine bị treo khi có \"Tra tệp nhanh\""
+                    + " (libagvnfastdir.so): lần này mở không có nó";
             else if (safe && !"1".equals(next[2])) note = "Trên máy này một game từng chỉ lên hình khi không có \"Tra tệp"
                     + " nhanh\" (libagvnfastdir.so): mọi game mở như vậy";
             else if (safe) note = "Game này từng chỉ lên hình khi không có \"Tra tệp nhanh\" (libagvnfastdir.so): app mở như vậy";
-            else if ("no".equals(next[0]) && "try".equals(was)) note = "Lần mở thử không có \"Tra tệp nhanh\" cũng không"
+            else if (next[0].startsWith("no") && trial(was)) note = "Lần mở thử không có \"Tra tệp nhanh\" cũng không"
                     + " lên hình: bật lại, không thử nữa";
         } catch (RuntimeException e) {
             android.util.Log.w("AGVN", "safe start not decided", e);
+        }
+    }
+
+    /**
+     * Wine hung in this start, with the library in ({@link AgvnSilentStart}): true when the game is to start again without
+     * it. Not when it did not come up without it either, so the app never ends a start of the same game over and over.
+     */
+    static boolean hung(android.content.Context context, Shortcut s) {
+        try {
+            if (retesting) { // the new library's one start here: it is off again, for every game
+                androidx.preference.PreferenceManager.getDefaultSharedPreferences(context).edit()
+                        .putString(PREF_RETEST, "bad:" + LIB).apply();
+            } else {
+                String state = afterHang(s.getExtra(EXTRA_STATE));
+                if (state == null) return false;
+                s.putExtra(EXTRA_STATE, state);
+            }
+            s.putExtra(EXTRA_PENDING, null); // the app ends this start itself: no miss to count
+            s.putExtra(EXTRA_MISSES, null);
+            s.saveData();
+            return true;
+        } catch (RuntimeException e) {
+            android.util.Log.w("AGVN", "hung start not noted", e);
+            return false;
         }
     }
 
@@ -131,8 +186,8 @@ public final class AgvnSafeStart {
         try {
             android.content.SharedPreferences prefs = context == null ? null
                     : androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
-            boolean retested = prefs != null && ("try:" + LIB).equals(prefs.getString(PREF_RETEST, ""));
-            boolean trial = !retested && "try".equals(s.getExtra(EXTRA_STATE));
+            boolean retested = prefs != null && retesting; // not by the preference: a trial may start while it is "try:2"
+            boolean trial = !retested && trial(s.getExtra(EXTRA_STATE));
             // a trial that came up was against the library as it is now: it gets no second start here
             if (trial && prefs != null) {
                 prefs.edit().putBoolean(PREF_PHONE, true).putString(PREF_RETEST, "bad:" + LIB).apply();

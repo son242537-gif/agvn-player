@@ -93,10 +93,13 @@ final class AgvnUpdateInstall {
                         }
                         // shown under the Settings screen, so it is there when the player comes back
                         new AlertDialog.Builder(activity)
-                                .setMessage(R.string.agvn_update_allow_done)
+                                .setMessage(activity.getString(R.string.agvn_update_allow_done) + "\n\n" + activity.getString(R.string.agvn_nc_install_hint))
                                 .setPositiveButton(R.string.agvn_update_continue,
                                         (d2, w2) -> install(activity, apk, code, session))
                                 .setNegativeButton(R.string.agvn_cancel, null)
+                                // Samsung's Auto Blocker keeps the switch off
+                                .setNeutralButton(R.string.agvn_ui_library_view_guide,
+                                        (d2, w2) -> AgvnGuideActivity.open(activity, AgvnGuideContent.INSTALL))
                                 .show();
                     })
                     .setNegativeButton(R.string.agvn_cancel, null)

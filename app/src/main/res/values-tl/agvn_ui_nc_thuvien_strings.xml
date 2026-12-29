@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AGVN Player (agvn.io): texts of the library: a game's card, its name, removing it, its environment. -->
+<resources>
+    <string name="agvn_nc_lib_gone">Wala na sa library ang game na ito. Baka naalis na ito o napalitan ang pangalan.</string>
+    <string name="agvn_nc_lib_no_program_start">Walang file na bubuksan ang game na ito. I-tap ang game sa library para piliin ulit ang file.</string>
+    <string name="agvn_nc_lib_no_program">Hindi na alam ng app kung aling file ang magpapatakbo sa game na ito. Hanapin ang folder ng game, saka i-tap ang file na nagpapatakbo rito (kadalasan ay .exe file). Nandoon pa rin ang mga save mo.</string>
+    <string name="agvn_nc_lib_pick_program">Piliin ulit ang file</string>
+    <string name="agvn_nc_lib_copy_failed">Hindi na-duplicate ang game. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit.</string>
+    <string name="agvn_nc_lib_installed_there">Naka-install ang game na ito sa drive C: ng environment na “%1$s”, kaya doon lang ito tumatakbo.</string>
+    <string name="agvn_nc_lib_move_taken">May game nang tinatawag na “%2$s” sa environment na “%1$s”. Palitan ang pangalan ng isa sa dalawang game, saka ilipat ulit.</string>
+    <string name="agvn_nc_lib_moving">Inililipat ang game at ang mga save…</string>
+    <string name="agvn_nc_lib_move_failed">Hindi nailipat ang game. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit. Nasa dati pa ring lugar ang game at ang mga save.</string>
+    <string name="agvn_nc_lib_rename_taken">May game nang tinatawag na “%1$s” sa library, kaya “%2$s” pa rin ang pangalan ng game na ito. Pumili ng ibang pangalan.</string>
+    <string name="agvn_nc_lib_rename_failed">Hindi napalitan ang pangalan ng game. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit.</string>
+    <string name="agvn_nc_lib_env_games">May %2$d game ang environment na “%1$s”. Kapag binura, mawawala ang mga ito sa library, pati ang mga setting na binago mo at ang mga save sa drive C: nito.</string>
+    <string name="agvn_nc_lib_env_saves">%3$d game ang may save doon, o hindi alam ng app kung nasaan ang save. I-back up muna ang mga save.</string>
+    <string name="agvn_nc_lib_env_files_stay">Mananatili sa phone ang mga file ng game, kaya maidadagdag mo ulit ang mga ito.</string>
+    <string name="agvn_nc_lib_env_installed">%4$d game ang naka-install sa drive C: ng environment na ito, kaya mawawala rin ang mga file ng mga ito. Mananatili sa phone ang mga file ng ibang game.</string>
+    <string name="agvn_nc_lib_env_installed_all">Mawawala rin ang mga file ng game, dahil naka-install ito sa drive C: ng environment na ito. Para makapaglaro ulit, kailangan mong i-install ulit ang game.</string>
+    <string name="agvn_nc_lib_env_move">Para manatili ang game kasama ang mga save at setting nito, ilipat muna ito sa ibang environment: buksan ang Config ng game, saka piliin ang Environment.</string>
+    <string name="agvn_nc_lib_env_keep">I-back up ang mga save</string>
+    <string name="agvn_nc_lib_env_kept">Na-back up na ang mga save ng %5$d game. Kapag idinagdag mo ulit ang game, gamitin ang dating pangalan, saka buksan ang Saves para ibalik ang mga ito.</string>
+    <string name="agvn_nc_lib_env_not_kept">Hindi na-back up ang mga save ng mga game na ito: %6$s. Maaaring puno na ang storage ng phone: magbakante muna, saka subukan ulit.</string>
+    <string name="agvn_nc_lib_env_last">Ang “%1$s” na lang ang environment na may mga game, kaya hindi ito binubura ng app. Ilipat muna ang mga game sa ibang environment, o alisin ang mga ito sa library.</string>
+    <string name="agvn_nc_lib_env_removing">Binubura ang environment…</string>
+    <string name="agvn_nc_lib_env_failed">Hindi nabura nang buo ang environment na ito. Lumabas sa tumatakbong game, saka subukan ulit.</string>
+    <string name="agvn_nc_lib_move_saves_unknown">Nailipat na ang game sa “%1$s”. Hindi alam ng app kung saan nagse-save ang game na ito, kaya maaaring nasa “%2$s” pa ang mga save. Kung wala ang save mo pagbukas ng game, ibalik ang game doon.</string>
+    <string name="agvn_nc_lib_move_shared">Nasa iisang lugar ang save ng game na ito at ng “%2$s” sa environment na “%1$s”. Kapag inilipat doon ang game na ito, iisang save na ang gagamitin ng dalawa, at maaaring mapalitan ng save ng game na ito ang save ng “%2$s”. Para manatiling hiwalay ang mga save, pumili ng ibang environment.</string>
+    <string name="agvn_nc_lib_move_anyway">Ilipat pa rin</string>
+    <string name="agvn_nc_lib_mode_light">Magaang Takbo</string>
+    <string name="agvn_nc_lib_mode_windows">Tumatakbo sa Windows</string>
+    <string name="agvn_nc_lib_played_never">Hindi pa nalalaro</string>
+    <string name="agvn_nc_lib_played_today">Nilaro ngayong araw</string>
+    <string name="agvn_nc_lib_played_yesterday">Nilaro kahapon</string>
+    <string name="agvn_nc_lib_played_days">Nilaro %1$d araw ang nakalipas</string>
+    <string name="agvn_nc_lib_played_on">Nilaro noong %1$s</string>
+    <string name="agvn_nc_lib_total_minutes">kabuuang %1$d minuto</string>
+    <string name="agvn_nc_lib_total_hours">kabuuang %1$d oras</string>
+    <string name="agvn_nc_lib_total_hours_minutes">kabuuang %1$d oras %2$d minuto</string>
+    <string name="agvn_nc_lib_menu_trouble">Kapag may problema o mabagal ang game</string>
+    <string name="agvn_nc_lib_menu_settings">Settings at save</string>
+    <string name="agvn_nc_lib_menu_library">Sa library</string>
+    <string name="agvn_nc_lib_sort">Ayos ng mga game</string>
+    <string name="agvn_nc_lib_sort_name">Ayon sa pangalan</string>
+    <string name="agvn_nc_lib_sort_played">Huling nilaro muna</string>
+    <string name="agvn_nc_lib_sort_added">Huling idinagdag muna</string>
+    <string name="agvn_nc_install_hint">Hinaharang ba ng phone ang pag-install (gaya ng Auto Blocker ng Samsung o Play Protect)? Pindutin ang \"Tingnan ang gabay\" para malaman kung paano magpatuloy.</string>
+    <string name="agvn_nc_install_not_checked">hindi masuri ng phone kung sino ang gumawa ng app, i-on ang internet at i-install ulit</string>
+    <string name="agvn_nc_install_developer">hindi pa na-verify ng Google ang gumawa ng app kaya hindi ito in-install ng phone</string>
+    <string name="agvn_nc_install_scanner">hindi ito pinayagan ng safety scan ng phone (Play Protect)</string>
+    <string name="agvn_nc_fit_good">Malamang na tatakbo nang maayos ang game na ito sa phone na ito.</string>
+    <string name="agvn_nc_fit_lower">Malamang na tatakbo ang game na ito sa phone na ito. Kung mag-lag o kusang magsara, ibaba nang isang antas ang \"Graphics\".</string>
+    <string name="agvn_nc_fit_heavy">Malamang na mabigat ang game na ito para sa phone na ito: puwedeng mag-lag, o kusang magsara dahil kulang ang RAM. Panatilihing mababa ang \"Graphics\".</string>
+    <string name="agvn_nc_fit_no_driver">Malamang na hindi tatakbo ang game na ito sa phone na ito: kulang ang graphics chip nito ng feature na kailangan ng game. Puwede mo pa rin itong idagdag at subukan.</string>
+    <string name="agvn_nc_fit_no_32bit">Malamang na hindi tatakbo sa phone na ito ang 32-bit na bersyong ito ng game. Kung may 64-bit na bersyon ang game, iyon ang gamitin. Puwede mo pa rin itong idagdag at subukan.</string>
+</resources>

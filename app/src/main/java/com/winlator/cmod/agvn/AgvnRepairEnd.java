@@ -68,6 +68,7 @@ final class AgvnRepairEnd {
         Properties state = AgvnGoodConfig.load(ctx, s);
         if (!ranWithTrial(s, state, ran) || !endedTooSoon(ev, AgvnDoctor.catalog(ctx).find(ev) != null)) return false;
         String label = putBack(s, state);
+        AgvnFailedFix.ended(state, ran, true, AgvnUpdater.installedCode(ctx));
         AgvnGoodConfig.save(ctx, s, state);
         AgvnSessionLog.event("Tự sửa lỗi: game tự tắt sau " + ev.seconds + " giây khi đang thử " + label
                 + ": tính là không giúp, trả cấu hình về như trước");
@@ -105,15 +106,26 @@ final class AgvnRepairEnd {
      * player had gone on to another fix (audit of 20/11/2026). The caller saves.
      */
     static void goBack(Shortcut s, Properties state) {
-        AgvnRepair.restore(s, AgvnRepair.before(state));
+        AgvnRepair.restore(s, goingBack(state));
         for (String extra : moveExtras(AgvnRepair.trying(state))) s.putExtra(extra, null);
     }
 
-    /** The extras fix {@code trying} left on the game besides its settings: the move to Proton 10 not done yet. */
+    /**
+     * The settings from before the first try. Keys and HUD the player changed while a fix was on trial are no part of
+     * it, and stay; "Dùng lại cấu hình đã chạy được" alone sets them itself, so with it they go back too.
+     */
+    static Map<String, String> goingBack(Properties state) {
+        Map<String, String> before = AgvnRepair.before(state);
+        if (!"restore-good".equals(AgvnRepair.trying(state))) before.keySet().removeAll(AgvnGoodConfig.IN_GAME);
+        return before;
+    }
+
+    /**
+     * The extras fix {@code trying} left on the game besides its settings: the move to Proton 10 or 11 not done yet. Not
+     * where the game came from: once it did move, that is its way back.
+     */
     static List<String> moveExtras(String trying) {
-        if (AgvnWine11Fix.ID.equals(trying)) {
-            return Arrays.asList(AgvnGameMove.EXTRA_TO, AgvnWine11Fix.EXTRA_WANTED, AgvnWine11.EXTRA_FROM);
-        }
+        if (AgvnWine11Fix.ID.equals(trying)) return Arrays.asList(AgvnGameMove.EXTRA_TO, AgvnWine11Fix.EXTRA_WANTED);
         return AgvnWine10Fix.ID.equals(trying) ? Arrays.asList(AgvnGameMove.EXTRA_TO, AgvnWine10Fix.EXTRA_WANTED)
                 : Collections.emptyList();
     }

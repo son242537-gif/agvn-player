@@ -26,6 +26,11 @@ public final class AgvnLoadAway {
         return true;
     }
 
+    /** True while the game loads on with the player away. */
+    static synchronized boolean away() {
+        return pauseWhenUp != null;
+    }
+
     /** The player is back, or a new game starts: nothing to stop later. */
     public static synchronized void back() {
         pauseWhenUp = null;

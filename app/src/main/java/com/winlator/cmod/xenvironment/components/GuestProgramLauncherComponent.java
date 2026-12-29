@@ -328,7 +328,7 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
         execEnvVars.put("PREFIX", rootDir.getPath() + "/usr");
         execEnvVars.put("DISPLAY", ":0");
         execEnvVars.put("WINE_DISABLE_FULLSCREEN_HACK", "1");
-        execEnvVars.put("GST_PLUGIN_FEATURE_RANK", "ximagesink:3000");
+        execEnvVars.put("GST_PLUGIN_FEATURE_RANK", "ximagesink:3000," + com.winlator.cmod.agvn.AgvnWine10.WMA_RANKS); // AGVN
         execEnvVars.put("ALSA_CONFIG_PATH", rootDir.getPath() + "/usr/share/alsa/alsa.conf" + ":" + rootDir.getPath() + "/usr/etc/alsa/conf.d/android_aserver.conf");
         execEnvVars.put("ALSA_PLUGIN_DIR", rootDir.getPath() + "/usr/lib/alsa-lib");
         execEnvVars.put("OPENSSL_CONF", rootDir.getPath() + "/usr/etc/tls/openssl.cnf");
@@ -391,6 +391,7 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
         }
 
         ld_preload = com.winlator.cmod.agvn.AgvnFastDir.preload(ld_preload, nativeLibDir, imageFs.getLibDir(), this.envVars); // AGVN
+        com.winlator.cmod.agvn.AgvnSilentStart.starts(ld_preload, this.envVars, imageFs.getWinePath()); // AGVN: a Wine that hangs starts again
 
         File[] jpegCandidates = new File[] {
             new File("/system/lib64/libjpeg.so"),

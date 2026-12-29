@@ -102,7 +102,7 @@
     },
     "froze-loading": {
       "title": "Hindi naka-freeze ang game: napakabagal lang nitong mag-load ng data",
-      "cause": "Wala pang ipinapakita ang game pero binubuksan pa nito ang mga data file nito, isa-isa (mga Wolf RPG at RPG Maker game na may libu-libong hiwalay na file). Mas mabagal nang husto ang bawat pagbukas ng file sa shared storage ng Android kaysa sa PC, kaya maaaring umabot ng 1-3 minuto bago lumabas ang game. Buksan ulit at maghintay nang mas matagal; kung itim pa rin pagkalipas ng 5 minuto, ipadala ang mga log sa AGVN."
+      "cause": "Wala pang ipinapakita ang game pero naglo-load pa ito ng data: patuloy itong nagbubukas ng mga file, nagbabasa sa storage ng phone, o gumagamit ng dagdag na RAM (madalas sa mga Wolf RPG at RPG Maker game na maraming data). Mas mabagal ito nang husto sa phone kaysa sa PC, kaya maaaring umabot ng 1-5 minuto bago lumabas ang game. Buksan ulit at maghintay nang mas matagal; kung itim pa rin pagkalipas ng 10 minuto, ipadala ang mga log sa AGVN."
     },
     "froze-probing": {
       "title": "Libu-libong beses hinanap ng laro ang isang file na wala",
@@ -114,7 +114,7 @@
     },
     "dxvk-map-32": {
       "title": "Hindi magamit ng 32-bit na bersyon ng game ang graphics memory",
-      "cause": "32-bit na bersyon ng game ang tumatakbo. Sa napiling graphics driver, hindi maipasok ng DXVK (ang bahaging nagsasalin ng DirectX sa Vulkan) ang graphics memory sa 32-bit na program, kaya hindi makagawa ng DirectX at walang maiguhit ang game, kahit bukas pa ang window. Ganoon din ang Ren'Py game: kapag hindi gumana ang OpenGL, DirectX ang gamit nito sa pagguhit. Walang ganitong limitasyon ang 64-bit na bersyon ng game, kung mayroon ang game. Hindi makakatulong ang pagpalit ng bersyon ng DXVK."
+      "cause": "32-bit na bersyon ng game ang tumatakbo. Sa napiling graphics driver, hindi maipasok ng DXVK (ang bahaging nagsasalin ng DirectX sa Vulkan) ang graphics memory sa 32-bit na program, kaya hindi makagawa ng DirectX at walang maiguhit ang game, kahit bukas pa ang window. Ganoon din ang Ren'Py game: kapag hindi gumana ang OpenGL, DirectX ang gamit nito sa pagguhit. Walang ganitong limitasyon ang 64-bit na bersyon ng game, kung mayroon ang game. Hindi makakatulong ang pagpalit ng bersyon ng DXVK. Puwedeng makatulong ang pagpalit ng uri ng graphics memory: hihingi ang app ng memory sa driver sa ibang paraan. Subukan ang mga opsyon nang isa-isa."
     },
     "gpu-refused": {
       "title": "Ayaw magbigay ng memory ang graphics driver sa game, kahit mayroon pa",
@@ -179,6 +179,14 @@
     "bad-exe": {
       "title": "Mali ang format ng executable ng game",
       "cause": "Sabi ng Wine, \"Bad EXE format\": hindi Windows program na kayang patakbuhin ng Wine ang binuksang file. Maaaring sira ito o hindi natapos makopya, napakalumang program (16-bit o DOS), o hindi ito executable ng game. Kopyahin ulit ang folder ng game mula sa orihinal, o idagdag ulit ang game gamit ang tamang executable nito: \"Magdagdag ng game\" → \"Pumili ng ibang folder\", buksan ang folder ng game at i-tap ang file na iyon."
+    },
+    "killed-ram-limit-saved": {
+      "title": "Lumampas ang game sa RAM na pinapayagan ng phone",
+      "cause": "Isinara ng Android ang game dahil may limit ang RAM na puwedeng gamitin ng bawat app sa phone na ito, kahit may bakante pang RAM, at lumampas pa rin ang game kahit tumakbo na ito sa pinakatipid sa RAM na antas na kaya ng app. Hindi maitataas ng app ang limit na ito, at hindi makakatulong ang pagsara ng ibang app. Mas mababa pa ang limit kapag lumipat ka sa ibang app. Mag-save nang madalas, lalo na bago lumipat ng app."
+    },
+    "killed-ram-limit": {
+      "title": "Lumampas ang game sa RAM na pinapayagan ng phone",
+      "cause": "Isinara ng Android ang game dahil may limit ang RAM na puwedeng gamitin ng bawat app sa phone na ito, kahit may bakante pang RAM. Hindi maitataas ng app ang limit na ito, at hindi makakatulong ang pagsara ng ibang app. Mas mababa pa ang limit kapag lumipat ka sa ibang app, kaya i-save muna ang game bago lumipat. Simula sa susunod na pagbukas, kusang gagamitin ng app ang pinakatipid sa RAM na antas na mayroon ang game na ito."
     },
     "killed-low-memory-saved": {
       "title": "Naubusan ng RAM ang phone kaya isinara ang game",
@@ -294,7 +302,7 @@
     },
     "report-artifacts": {
       "title": "May itim na tuldok, itim na bahagi, guhit o maling kulay",
-      "cause": "Kadalasan, may itim na tuldok at itim na bahagi dahil mali ang isang hakbang ng graphics driver sa pagguhit (ang LRZ depth buffer, ang UBWC compression o ang tile memory ng Turnip), dahil sa compressed texture na hindi mabasa ng GPU, o dahil hindi pa bagay ang bersyon ng DXVK sa driver."
+      "cause": "Kadalasan, may itim na tuldok at itim na bahagi dahil mali ang isang hakbang ng graphics driver sa pagguhit (ang LRZ depth buffer, ang UBWC compression o ang tile memory ng Turnip), dahil sa compressed texture na hindi mabasa ng GPU, o dahil hindi pa bagay ang bersyon ng DXVK sa driver. Puwede ring magkaroon ng guhit o punit na larawan kapag lumabas ang frame bago pa ito matapos iguhit ng GPU; ipinaghihintay ng \"Frame sync\" ang game sa bawat frame, kaya puwede itong bumagal nang kaunti."
     },
     "report-black": {
       "title": "Itim ang screen kahit tumatakbo ang game",

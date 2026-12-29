@@ -55,7 +55,7 @@
     <string name="agvn_prelaunch_message">Game butuh sekitar %1$d MB RAM kosong, ponsel sedang punya %2$d MB.\n\nBuka daftar aplikasi terbaru dan tutup beberapa aplikasi lain, lalu ketuk \"Periksa lagi\". Jika tetap main, game bisa lambat dimuat (sekitar 30–60 detik) atau tertutup di tengah jalan.</string>
     <string name="agvn_prelaunch_recheck">Periksa lagi</string>
     <string name="agvn_prelaunch_play_anyway">Tetap main</string>
-    <string name="agvn_about_message">Versi %1$s\n\nMain game PC di ponsel, edisi Vietnam.\nagvn.io\n\nPerangkat lunak bebas dengan lisensi GNU GPL 3, berbasis Winlator.</string>
+    <string name="agvn_about_message">Versi %1$s\n\nMain game PC di ponsel, edisi Vietnam.\nagvn.io\n\nPerangkat lunak bebas dengan lisensi GNU GPL 3, berbasis Winlator.\nKode sumber lengkap setiap rilis: https://github.com/son242537-gif/agvn-player</string>
     <string name="agvn_licenses">Lisensi open source</string>
     <string name="agvn_notification_running">Game sedang berjalan, jangan tutup notifikasi ini</string>
     <string name="agvn_notification_game">Menjalankan %1$s, jangan tutup notifikasi ini</string>
@@ -295,7 +295,7 @@
     <string name="agvn_add_engine_unsure">Game Windows (engine belum jelas)</string>
     <string name="agvn_add_sd_card">Kartu SD</string>
     <string name="agvn_add_empty_title">Belum ada game yang ditemukan</string>
-    <string name="agvn_add_empty_body">Salin seluruh folder game (sudah diekstrak, ada file .exe) dari komputer ke Penyimpanan internal/AGVN atau Download, lalu ketuk \"Cari lagi\". Jika game ada di tempat lain, ketuk \"Pilih folder lain\".</string>
+    <string name="agvn_add_empty_body">Jika game masih berupa file arsip (ZIP, RAR, 7z), ketuk \"Tambah dari file arsip\". Jika sudah diekstrak (folder berisi file .exe), taruh seluruh folder di Penyimpanan internal/AGVN atau Download, lalu ketuk \"Cari lagi\". Jika game ada di tempat lain, ketuk \"Pilih folder lain\".</string>
     <string name="agvn_add_no_match">Tidak ada game yang cocok dengan \"%1$s\"</string>
     <string name="agvn_add_pick_folder">Pilih folder lain</string>
     <string name="agvn_add_pick_exe">Pilih file .exe sendiri (lanjutan)</string>
@@ -362,7 +362,7 @@
     <string name="agvn_logs_share">Bagikan</string>
     <string name="agvn_logs_to_agvn">Kirim ke AGVN</string>
     <string name="agvn_logs_to_agvn_title">Kirim log ke AGVN</string>
-    <string name="agvn_logs_to_agvn_message">Paket log %1$s akan dikirim ke AGVN melalui agvn.io.\n\nIsinya hanya file log: model ponsel, versi Android, GPU dan RAM; nama dan folder game; log aplikasi dan log game. Tidak ada foto, kontak, pesan, atau file pribadi Anda.\n\nFile dalam paket:\n%2$s</string>
+    <string name="agvn_logs_to_agvn_message">Paket log %1$s akan dikirim ke AGVN melalui agvn.io.\n\nIsinya hanya file log: model ponsel, versi Android, GPU dan RAM; nama dan folder game; log aplikasi dan log game. Tidak ada foto, kontak, pesan, atau file pribadi Anda.\n\nPaket ini, beberapa baris ringkasan dari isinya, dan catatan Anda masuk ke saluran Discord tempat tim dukungan AGVN menerima dan membaca log untuk mencari masalahnya. Jika ingin paket yang sudah dikirim dihapus, berikan kepada AGVN kode log yang ditampilkan aplikasi setelah terkirim.\n\nFile dalam paket:\n%2$s</string>
     <string name="agvn_logs_to_agvn_more">… dan %1$d file lainnya</string>
     <string name="agvn_logs_to_agvn_note">Catatan (opsional): apa masalahnya, cara menghubungi Anda</string>
     <string name="agvn_logs_to_agvn_sending">Mengirim log…</string>
@@ -370,7 +370,7 @@
     <string name="agvn_logs_to_agvn_failed">Belum terkirim: %1$s.\n\nFile log masih ada di:\n%2$s\n\nKetuk \"Bagikan\" untuk mengirim dengan cara lain.</string>
     <string name="agvn_logs_to_agvn_big">file log lebih besar dari 9 MB</string>
     <string name="agvn_logs_to_agvn_no_network">tidak ada jaringan, atau agvn.io tidak dapat dijangkau</string>
-    <string name="agvn_logs_to_agvn_often">ponsel ini baru saja mengirim beberapa kali, coba lagi satu jam lagi</string>
+    <string name="agvn_logs_to_agvn_often">baru saja ada terlalu banyak log yang dikirim, coba lagi satu jam lagi</string>
     <string name="agvn_logs_to_agvn_refused">penerima log menjawab dengan kesalahan %1$d</string>
     <string name="agvn_logs_send">Kirim log</string>
     <string name="agvn_logs_error">Gagal mengumpulkan log: %1$s</string>
@@ -499,7 +499,7 @@
     <string name="agvn_camera_done">Selesai</string>
     <string name="agvn_camera_on_drag">Putar kamera saat diseret</string>
     <!-- "Lưu hồ sơ game" (AgvnProfileSettings) -->
-    <string name="agvn_profile_save_action">Simpan profil game (agvn-profile.json)</string>
+    <string name="agvn_profile_save_action">Simpan profil game</string>
     <string name="agvn_profile_saved">Pengaturan game disimpan ke %1$s. Tambahkan lagi game di ponsel ini dan semua pengaturan yang Anda buat tetap sama. Salin folder game ke ponsel lain dan game memakai pengaturan yang cocok untuk ponsel mana pun (DXVK, pustaka Windows, suara, emulator, variabel, argumen peluncuran).</string>
     <string name="agvn_profile_save_failed">Tidak bisa menulis agvn-profile.json ke folder game.</string>
     <!-- "Cách chạy" (AgvnRunModeDialog) -->

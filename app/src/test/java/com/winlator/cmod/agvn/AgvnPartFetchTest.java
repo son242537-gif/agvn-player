@@ -180,7 +180,7 @@ public class AgvnPartFetchTest {
         if (eleven.isFile()) assertEquals(AgvnParts.PROTON11.size, eleven.length());
         assertFalse(new File("src/main/assets/" + AgvnParts.PROTON11.asset).exists());
         assertEquals("proton-11.0-3-arm64ec.wcp", AgvnParts.PROTON11.file);
-        for (AgvnParts.Part p : new AgvnParts.Part[]{AgvnParts.PROTON10, AgvnParts.MONO, AgvnParts.PROTON11}) {
+        for (AgvnParts.Part p : AgvnParts.ALL) {
             File asset = new File("src/main/assets/" + p.asset);
             if (asset.isFile()) assertEquals(p.file, p.size, asset.length());
             String releases = "https://github.com/son242537-gif/agvn-player/releases/download/";
@@ -188,5 +188,9 @@ public class AgvnPartFetchTest {
         }
         assertEquals("proton-10.0-4-arm64ec.wcp", AgvnParts.PROTON10.file);
         assertEquals("wine-mono-9.3.1-x86.tar.xz", AgvnParts.MONO.file);
+        // the two small ones are kept in this repository: their files are what the app will accept
+        for (AgvnParts.Part p : new AgvnParts.Part[]{AgvnParts.MUSIC, AgvnParts.PREFIX_X86_64}) {
+            assertTrue(p.file, AgvnPartFetch.verify(new File("src/main/assets/" + p.asset), p.size, p.sha256, go));
+        }
     }
 }

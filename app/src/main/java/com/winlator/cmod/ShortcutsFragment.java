@@ -32,7 +32,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.SearchView;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
@@ -195,7 +194,9 @@ public class ShortcutsFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        if (manager != null && libraryController != null) loadShortcutsList();
+        if (manager == null || libraryController == null) return;
+        manager = new ContainerManager(getContext()); // AGVN: with an environment made meanwhile, whose games were not shown
+        loadShortcutsList();
     }
 
     @Nullable
@@ -259,38 +260,13 @@ public class ShortcutsFragment extends Fragment {
     public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
         super.onCreateOptionsMenu(menu, inflater);
 
-        MenuItem viewItem = menu.add(0, MENU_VIEW_MODE, 0, isGridView ? R.string.agvn_ui_library_view_list : R.string.agvn_ui_library_view_grid);
-        viewItem.setIcon(R.drawable.ui_ic_view);
-        viewItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-
         MenuItem searchItem = menu.add(0, MENU_SEARCH, 1, R.string.agvn_ui_library_search);
         searchItem.setIcon(R.drawable.ui_ic_search);
-        searchItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS |
-                MenuItem.SHOW_AS_ACTION_COLLAPSE_ACTION_VIEW);
-        SearchView searchView = new SearchView(requireContext());
-        searchView.setQueryHint(getString(R.string.agvn_ui_library_search_hint));
-        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-            @Override
-            public boolean onQueryTextSubmit(String query) {
-                if (libraryController != null) libraryController.setSearchQuery(query);
-                return true;
-            }
-
-            @Override
-            public boolean onQueryTextChange(String query) {
-                if (libraryController != null) libraryController.setSearchQuery(query);
-                return true;
-            }
-        });
-        searchItem.setActionView(searchView);
+        searchItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS); // AGVN: the field itself: AgvnLibraryList
 
         MenuItem addItem = menu.add(0, MENU_FILE_MANAGER, 2, R.string.agvn_ui_library_add_game);
         addItem.setIcon(R.drawable.ui_ic_add);
         addItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-
-        MenuItem helpItem = menu.add(0, MENU_HELP, 2, R.string.agvn_ui_library_guide); // AGVN
-        helpItem.setIcon(R.drawable.ui_ic_help);
-        helpItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
 
         MainActivity activity = (MainActivity) requireActivity();
         SubMenu moreMenu = menu.addSubMenu(0, MENU_MORE, 3, R.string.agvn_ui_library_more);
@@ -298,6 +274,9 @@ public class ShortcutsFragment extends Fragment {
         moreItem.setIcon(R.drawable.ui_ic_more);
         moreItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
 
+        // AGVN: in ⋮ (OrientationOverflowView): with five buttons beside it the title was cut to "Th…"
+        moreMenu.add(0, MENU_HELP, 0, R.string.agvn_ui_library_guide);
+        moreMenu.add(0, MENU_VIEW_MODE, 0, isGridView ? R.string.agvn_ui_library_view_list : R.string.agvn_ui_library_view_grid);
         moreMenu.add(MENU_GROUP_LOCK, MENU_LOCK_ORIENTATION, 0, R.string.agvn_ui_library_lock_orientation)
                 .setCheckable(true)
                 .setChecked(activity.isOrientationLocked());
@@ -315,6 +294,10 @@ public class ShortcutsFragment extends Fragment {
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == MENU_VIEW_MODE) {
             setGridView(!isGridView);
+            return true;
+        }
+        if (item.getItemId() == MENU_SEARCH) {
+            if (libraryController != null) libraryController.toggleSearch();
             return true;
         }
         if (item.getItemId() == MENU_FILE_MANAGER) {
@@ -342,7 +325,11 @@ public class ShortcutsFragment extends Fragment {
         return super.onOptionsItemSelected(item);
     }
 
-    private void setGridView(boolean gridView) {
+    public boolean isGridView() { // AGVN: for ⋮ on the bar
+        return isGridView;
+    }
+
+    public void setGridView(boolean gridView) {
         isGridView = gridView;
         preferences.edit().putBoolean("shortcuts_grid_view", isGridView).apply();
         if (libraryController != null) libraryController.setGridView(isGridView);
@@ -525,10 +512,11 @@ public class ShortcutsFragment extends Fragment {
             File cover = new File(getImagesDir(true), baseName + ".png");
             File banner = new File(getBannerDir(), baseName + ".png");
             if (artworkChecked.add(baseName)) { // AGVN: redraw artwork made by an older AGVN version
-                com.winlator.cmod.agvn.AgvnCovers.dropIfOutdated(cover);
-                com.winlator.cmod.agvn.AgvnCovers.dropIfOutdated(banner);
+                File exe = resolveExeFile(shortcut);
+                com.winlator.cmod.agvn.AgvnCovers.dropIfOutdated(cover, shortcut.getExtra("agvnGameDir"), exe);
+                com.winlator.cmod.agvn.AgvnCovers.dropIfOutdated(banner, shortcut.getExtra("agvnGameDir"), exe);
                 // AGVN: a Ren'Py/RPG Maker game imported earlier gets its icon from its own art instead of the engine's
-                com.winlator.cmod.agvn.AgvnGameIcons.refreshAsync(shortcut, resolveExeFile(shortcut), autoIcon, () -> {
+                com.winlator.cmod.agvn.AgvnGameIcons.refreshAsync(shortcut, exe, autoIcon, () -> {
                     if (getActivity() != null) getActivity().runOnUiThread(() -> refreshArtworkAndLauncherShortcuts(shortcut));
                 });
             }
@@ -539,13 +527,16 @@ public class ShortcutsFragment extends Fragment {
                     shortcut.file.getPath(),
                     shortcut.file.getPath(),
                     shortcut.name,
-                    shortcut.container != null ? shortcut.container.getName() : "",
+                    com.winlator.cmod.agvn.AgvnHtmlGame.isLight(shortcut.getExtra("agvnRunner")),
                     cover.exists() ? cover.getPath() : null,
                     banner.exists() ? banner.getPath() : null,
                     iconPath,
                     shortcut.icon,
                     "1".equals(shortcut.getExtra("favorite", "0")),
-                    parseLastRunAt(shortcut)
+                    parseLastRunAt(shortcut),
+                    shortcut.getExtra("uuid"),
+                    0,
+                    com.winlator.cmod.agvn.AgvnLibrarySort.addedAt(shortcut)
             ));
         }
         libraryController.setItems(items);
@@ -720,13 +711,7 @@ public class ShortcutsFragment extends Fragment {
     private void runFromShortcut(Shortcut shortcut) {
         Activity activity = getActivity();
         if (activity == null) return;
-        shortcut.putExtra("lastRunAt", String.valueOf(System.currentTimeMillis()));
-        shortcut.saveData();
-        syncDynamicAppShortcuts();
-        if (libraryController != null) {
-            libraryController.setSelectedShortcutPath(shortcut.file.getPath());
-            publishLibraryItems();
-        }
+        if (libraryController != null) libraryController.setSelectedShortcutPath(shortcut.file.getPath());
         if (!XrActivity.isEnabled(getContext())) {
             Intent intent = new Intent(activity, XServerDisplayActivity.class);
             intent.putExtra("container_id", shortcut.container.id);
@@ -759,6 +744,9 @@ public class ShortcutsFragment extends Fragment {
         else if (LibraryComposeHost.ACTION_RUNNER.equals(action)) { // AGVN: "Cách chạy"
             com.winlator.cmod.agvn.AgvnRunModeDialog.show(requireActivity(), shortcut, this::loadShortcutsList);
         }
+        else if (LibraryComposeHost.ACTION_RENAME.equals(action)) { // AGVN: "Đổi tên"
+            com.winlator.cmod.agvn.AgvnRename.ask(requireActivity(), shortcut, this::follow);
+        }
         else if (LibraryComposeHost.ACTION_SAVE_PROFILE.equals(action)) { // AGVN: "Lưu hồ sơ game"
             java.io.File saved = com.winlator.cmod.agvn.AgvnProfileSettings.save(shortcut);
             Toast.makeText(context, saved != null ? getString(R.string.agvn_profile_saved, saved.getPath())
@@ -788,7 +776,7 @@ public class ShortcutsFragment extends Fragment {
         }
         else if (LibraryComposeHost.ACTION_REMOVE.equals(action)) {
             ContentDialog.confirm(context, R.string.do_you_want_to_remove_this_shortcut, () -> {
-                if (removeShortcut(shortcut)) {
+                if (removeShortcut(context, shortcut)) {
                     loadShortcutsList();
                     Toast.makeText(context, R.string.agvn_ui_library_shortcut_removed, Toast.LENGTH_SHORT).show();
                 }
@@ -803,12 +791,10 @@ public class ShortcutsFragment extends Fragment {
             for (int i = 0; i < containers.size(); i++) {
                 containerNames[i] = containers.get(i).getName();
             }
-            builder.setItems(containerNames, (dialog, which) -> {
-                if (shortcut.cloneToContainer(containers.get(which))) {
-                    Toast.makeText(context, R.string.agvn_ui_library_cloned, Toast.LENGTH_SHORT).show();
-                    loadShortcutsList();
-                }
-            });
+            builder.setItems(containerNames, (dialog, which) -> // AGVN: a game of its own, "name (2)"
+                    com.winlator.cmod.agvn.AgvnDuplicate.start(requireActivity(), shortcut, containers.get(which), () -> {
+                        if (isAdded()) loadShortcutsList();
+                    }));
             builder.show();
         }
         else if (LibraryComposeHost.ACTION_HOME.equals(action)) {
@@ -1110,7 +1096,7 @@ public class ShortcutsFragment extends Fragment {
     }
 
     /** Deletes the game's entry (.desktop, with its .lnk and .bat) and its home-screen shortcut; its files stay. */
-    private boolean removeShortcut(Shortcut shortcut) {
+    public static boolean removeShortcut(Context context, Shortcut shortcut) {
         boolean fileDeleted = shortcut.file.delete();
         try {
             String basePath = shortcut.file.getPath().substring(0, shortcut.file.getPath().lastIndexOf("."));
@@ -1118,9 +1104,17 @@ public class ShortcutsFragment extends Fragment {
             new File(basePath + ".bat").delete();
         } catch (Exception ignored) {}
 
-        if (fileDeleted) disableShortcutOnScreen(requireContext(), shortcut);
-        if (fileDeleted) com.winlator.cmod.agvn.AgvnGoodConfig.forget(requireContext(), shortcut); // AGVN: no "Tự sửa lỗi" state left for a game added under this name later
+        if (fileDeleted) DYNAMIC_SHORTCUT_EXECUTOR.execute(() -> { // AGVN: not the icon of a copy that shares its id
+            if (!com.winlator.cmod.agvn.AgvnDuplicate.hasTwin(context, shortcut)) disableShortcutOnScreen(context, shortcut);
+        });
+        if (fileDeleted) com.winlator.cmod.agvn.AgvnGoodConfig.forget(context, shortcut); // AGVN: no "Tự sửa lỗi" state left for a game added under this name later
         return fileDeleted;
+    }
+
+    /** AGVN: the card of {@code game} has another environment or name now: the library shows it, picked as before. */
+    public void follow(Shortcut game) {
+        if (libraryController != null) libraryController.setSelectedShortcutPath(game.file.getPath());
+        if (isAdded()) loadShortcutsList();
     }
 
     /** AGVN: the games picked in the library ("Chọn nhiều game"), removed after one question. */
@@ -1131,7 +1125,7 @@ public class ShortcutsFragment extends Fragment {
             int removed = 0;
             for (String path : shortcutPaths) {
                 Shortcut shortcut = findShortcut(path);
-                if (shortcut != null && removeShortcut(shortcut)) removed++;
+                if (shortcut != null && removeShortcut(context, shortcut)) removed++;
             }
             loadShortcutsList();
             Toast.makeText(context, context.getString(R.string.agvn_ui_library_removed_many, removed), Toast.LENGTH_SHORT).show();

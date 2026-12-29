@@ -189,7 +189,7 @@
     <string name="agvn_ui_app_duplicate">ทำสำเนา</string>
     <string name="agvn_ui_app_env_duplicated">ทำสำเนาสภาพแวดล้อมแล้ว</string>
     <string name="agvn_ui_app_env_remove_title">ลบสภาพแวดล้อม?</string>
-    <string name="agvn_ui_app_env_remove_message">%1$s และไฟล์ทั้งหมดจะถูกลบ</string>
+    <string name="agvn_ui_app_env_remove_message">สภาพแวดล้อม “%1$s” ไม่มีเกม สิ่งที่เหลืออยู่ในไดรฟ์ C: ของมัน เช่น โปรแกรมที่ติดตั้งไว้หรือเซฟเก่า จะถูกลบไปด้วย</string>
     <string name="agvn_ui_app_env_removed">ลบสภาพแวดล้อมแล้ว</string>
     <string name="agvn_ui_app_env_title">สภาพแวดล้อม</string>
     <string name="agvn_ui_app_env_new">สภาพแวดล้อมใหม่</string>

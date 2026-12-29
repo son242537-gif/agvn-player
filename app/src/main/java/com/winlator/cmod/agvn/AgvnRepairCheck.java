@@ -24,7 +24,7 @@ final class AgvnRepairCheck {
     /** True when the game's settings {@code ran} have the fix on trial in {@code state}. */
     static boolean on(Shortcut s, Properties state, Map<String, String> ran) {
         String id = AgvnRepair.trying(state);
-        if (!onWine(id, AgvnWine10.runs(s.container), AgvnWine11.runs(s.container))) return false;
+        if (!onWine(id, AgvnWine10.current(s.container), AgvnWine11.current(s.container))) return false;
         return on(id, state.getProperty(AgvnRepair.TO, ""), ran, s.container.getDXWrapper(),
                 s.container.getDXWrapperConfig(), s.container.getGraphicsDriverConfig());
     }
@@ -40,7 +40,7 @@ final class AgvnRepairCheck {
     }
 
     /**
-     * At the library, before a start: fix {@code id} needed a Wine that did not come (the player said "Để sau" to
+     * At the library, before a start: fix {@code id} needed a part that did not come (the player said "Để sau" to
      * its download, there was no network or no room). It never ran, so when it is the fix on trial it is let go
      * ({@link #letGo}): nothing is asked about it, and "Tự sửa lỗi" may offer it again.
      */
@@ -49,7 +49,7 @@ final class AgvnRepairCheck {
         if (!id.equals(AgvnRepair.trying(state))) return;
         String label = letGo(state);
         AgvnGoodConfig.save(a, s, state);
-        AgvnSessionLog.event("Tự sửa lỗi: " + label + " chưa chạy (chưa có bản Wine nó cần), chưa tính là đã thử");
+        AgvnSessionLog.event("Tự sửa lỗi: " + label + " chưa chạy (chưa có thành phần nó cần), chưa tính là đã thử");
     }
 
     /**
@@ -67,12 +67,15 @@ final class AgvnRepairCheck {
             case "dxvk-other":
             case "dxvk-old":
             case "dxvk-arm64ec":
+            case AgvnSarek.ID:
                 return dx.contains("dxvk") && (to.isEmpty() || to.equals(
                         AgvnFixEdits.configValue(value(ran, "dxwrapperConfig", envDxConfig), "version", ',')));
             case "driver-other": {
                 String driver = AgvnFixEdits.configValue(value(ran, "graphicsDriverConfig", envDriver), "version", ';');
                 return to.isEmpty() || to.equals(driver.isEmpty() ? AgvnFixes.SYSTEM : driver);
             }
+            case AgvnFexNew.FIX:
+                return to.equals(ran.get(AgvnFexNew.EXTRA));
             default:
                 return true;
         }

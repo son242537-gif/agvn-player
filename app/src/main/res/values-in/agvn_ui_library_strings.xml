@@ -17,7 +17,7 @@
     <string name="agvn_ui_library_no_match">Tidak ada game yang cocok</string>
     <string name="agvn_ui_library_none_here">Belum ada game di bagian ini</string>
     <string name="agvn_ui_library_empty_title">Belum ada game</string>
-    <string name="agvn_ui_library_empty_body">Salin folder game ke ponsel (misalnya Penyimpanan internal/AGVN/Nama game), lalu ketuk \"Tambah game\". Aplikasi akan mencari game dan mengatur tombol serta grafis untuk Anda.</string>
+    <string name="agvn_ui_library_empty_body">Baru mengunduh game (ZIP, RAR, 7z)? Ketuk \"Tambah dari file arsip\". Jika game sudah diekstrak di ponsel, ketuk \"Tambah game\". Aplikasi akan mencari game dan mengatur tombol serta grafis untuk Anda.</string>
     <string name="agvn_ui_library_empty_add_subtitle">Cari game di ponsel secara otomatis</string>
     <string name="agvn_ui_library_view_guide">Lihat panduan</string>
     <string name="agvn_ui_library_empty_guide_subtitle">Tambah game, main game, atur grafis dan tombol layar</string>
@@ -46,17 +46,13 @@
     <string name="agvn_ui_library_remove">Hapus</string>
     <string name="agvn_ui_library_picked">Dipilih</string>
     <string name="agvn_ui_library_not_picked">Belum dipilih</string>
-    <string name="agvn_ui_library_remove_many_question">Hapus %1$d game yang dipilih dari pustaka?\nFile game tetap ada di ponsel.</string>
+    <string name="agvn_ui_library_remove_many_question">Hapus %1$d game yang dipilih dari pustaka?\nFile game dan save tetap ada di ponsel. Yang hilang hanya pengaturan yang Anda ubah untuk game-game ini.</string>
     <string name="agvn_ui_library_removed_many">%1$d game dihapus dari pustaka.</string>
     <string name="agvn_ui_library_shortcut_removed">Game dihapus.</string>
     <string name="agvn_ui_library_pick_environment">Pilih lingkungan</string>
-    <string name="agvn_ui_library_cloned">Selesai digandakan.</string>
+    <string name="agvn_ui_library_cloned">Digandakan menjadi “%1$s”.</string>
     <string name="agvn_ui_library_icon_updated">Ikon diperbarui!</string>
     <string name="agvn_ui_library_icon_save_error">Gagal menyimpan ikon</string>
-    <string name="agvn_ui_library_device_unsupported">Maaf, perangkat Anda mungkin tidak didukung</string>
-    <string name="agvn_ui_library_shortcut_add_failed">Gagal menambahkan pintasan.</string>
-    <string name="agvn_ui_library_shortcut_added_pin">Pintasan ditambahkan!</string>
-    <string name="agvn_ui_library_shortcut_added">Pintasan ditambahkan.</string>
     <string name="agvn_ui_library_back">Kembali</string>
     <string name="agvn_ui_library_open_environment">Buka lingkungan</string>
     <string name="agvn_ui_library_saves">Save</string>
@@ -116,7 +112,7 @@
     <string name="agvn_ui_library_environment">Lingkungan</string>
     <string name="agvn_ui_library_cat_advanced">Lanjutan</string>
     <string name="agvn_ui_library_install_failed">Gagal memasang %1$s</string>
-    <string name="agvn_ui_library_copied_to">Game disalin ke %1$s</string>
+    <string name="agvn_ui_library_moved_to">Game dipindahkan ke %1$s</string>
     <string name="agvn_ui_library_name">Nama</string>
     <string name="agvn_ui_library_create_environment">Buat lingkungan</string>
     <string name="agvn_ui_library_enter_environment">Masuk ke lingkungan</string>

@@ -33,11 +33,29 @@ public class AgvnLogSendTest {
         assertEquals("cut to the length the relay keeps", "aaaaa", AgvnLogSend.header("aaaaaaaa", 5));
         assertEquals("", AgvnLogSend.header(null, 80));
         assertEquals("0.1.116-thu118%20%28118%29", AgvnLogSend.header("0.1.116-thu118 (118)", 40));
+        assertEquals("the summary keeps its lines", "GPU%3A%20Adreno%0Aend%3D1", AgvnLogSend.encoded("GPU: Adreno\nend=1"));
+    }
+
+    @Test
+    public void theRelaysAnswerHoldsTheCodeOfTheLog() {
+        assertEquals("K7M2QX", AgvnLogSend.code("ok K7M2QX"));
+        assertEquals("K7M2QX", AgvnLogSend.code("ok K7M2QX\n"));
+        assertEquals("a relay from before the codes", "", AgvnLogSend.code("ok"));
+        assertEquals("a page of some network's own", "", AgvnLogSend.code("<html><body>ok LOGIN</body></html>"));
+        assertEquals("", AgvnLogSend.code(""));
+    }
+
+    @Test
+    public void whatIsWrongWithTheGameLeadsTheNote() {
+        assertEquals("Game đứng hình, treo. Zalo 09xx", AgvnLogSend.note("Game đứng hình, treo", " Zalo 09xx "));
+        assertEquals("Game đứng hình, treo", AgvnLogSend.note("Game đứng hình, treo", " "));
+        assertEquals("the app's set-up: not asked", "dừng ở 60%", AgvnLogSend.note("", "dừng ở 60%"));
+        assertEquals("", AgvnLogSend.note("", ""));
     }
 
     @Test
     public void thePlayerSeesTheFilesThatGo() throws Exception {
-        File zip = tmp.newFile("AGVN-nhat-ky-Game-20261201-163005.zip");
+        File zip = tmp.newFile("AGVN-nhat-ky-20261201-163005.zip");
         List<String> files = new ArrayList<>();
         for (int i = 1; i <= 11; i++) files.add("20261201-1630" + String.format("%02d", i) + "/su-kien.txt");
         try (ZipOutputStream out = new ZipOutputStream(new FileOutputStream(zip))) {
@@ -64,7 +82,7 @@ public class AgvnLogSendTest {
         assertEquals("no network, or the relay is not there", R.string.agvn_logs_to_agvn_no_network,
                 AgvnLogSend.reason(AgvnLogSend.NO_ANSWER));
         assertEquals(R.string.agvn_logs_to_agvn_big, AgvnLogSend.reason(413));
-        assertEquals("six logs an hour from one address", R.string.agvn_logs_to_agvn_often, AgvnLogSend.reason(429));
+        assertEquals("too many logs this hour", R.string.agvn_logs_to_agvn_often, AgvnLogSend.reason(429));
         assertEquals("Discord refused, or the relay has no webhook", R.string.agvn_logs_to_agvn_refused,
                 AgvnLogSend.reason(502));
         assertEquals(R.string.agvn_logs_to_agvn_refused, AgvnLogSend.reason(503));

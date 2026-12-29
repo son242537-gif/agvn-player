@@ -17,12 +17,25 @@ APK nặng 718 MB, và mỗi lần cập nhật người chơi tải lại cả 
 Bỏ hai tệp này khỏi APK thì APK và mỗi lần cập nhật nhẹ đi 151 MB (đã đo trên bản dựng: phần assets từ 625 MB còn
 474 MB). Máy nào cần thì tải riêng thành phần đó, một lần.
 
+**Sau bản 0.1.148 có thêm hai tệp nhỏ** (`AgvnSmallParts`), cùng công tắc, cùng cách tải:
+
+| Tệp | Dung lượng trong APK | Khi nào cần |
+|---|---|---|
+| `default_music.mp3` | 7,9 MB | Nhạc nền của Big Picture, màn hình này mặc định tắt |
+| `proton-9.0-x86_64_container_pattern.tzst` | 8,7 MB | Tạo môi trường chạy mới bằng Proton 9 x86_64, bản Wine mà người chơi tự tải thêm |
+
+- Mở Big Picture khi nhạc đang bật mà máy chưa có tệp: app hỏi tải một lần. Bấm "Để sau" thì nhạc nền tắt; bấm "Bật nhạc
+  nền" thì app hỏi lại. Ai đã chọn MP3 riêng thì không bị hỏi.
+- Tạo môi trường Proton 9 x86_64: app hỏi tải trước khi tạo. Bấm "Để sau" thì app báo không tạo được môi trường. Môi
+  trường đã có từ trước không cần tệp này.
+- Cả hai tệp tải về được giữ lại trên máy.
+
 ## Cách chạy
 
 - **Công tắc:** `AGVN_OPTIONAL_PARTS` trong `gradle.properties`.
-  - `bundled`: APK gói sẵn hai tệp. App không hỏi, không tải gì. Chạy y như các bản tới 0.1.118.
-  - `download` (đang dùng từ 0.1.119): bản dựng vẫn tải và kiểm hai tệp theo `pins.txt`, nhưng không đưa vào APK.
-    Script phát hành dừng nếu `thanh-phan-1` thiếu một trong hai tệp.
+  - `bundled`: APK gói sẵn cả bốn tệp. App không hỏi, không tải gì. Chạy y như các bản tới 0.1.118.
+  - `download` (đang dùng từ 0.1.119): bản dựng vẫn có đủ bốn tệp (hai tệp lớn tải về và kiểm theo `pins.txt`, hai tệp
+    nhỏ nằm trong kho mã), nhưng không đưa vào APK. Script phát hành dừng nếu `thanh-phan-1` thiếu một trong bốn tệp.
 - **Khi APK không có thành phần mà game cần** (`AgvnParts`, `AgvnPartDialog`, `AgvnPartFetch`):
   1. App kiểm chỗ trống **trước khi hỏi**: đủ cho tệp tải về và cho cả việc giải nén (Proton 10 khoảng 1 GB, Wine
      Mono khoảng 330 MB). Thiếu thì báo ngay, không tải gì.
@@ -30,8 +43,8 @@ Bỏ hai tệp này khỏi APK thì APK và mỗi lần cập nhật nhẹ đi 1
   3. Bấm "Tải": hộp tiến độ có nút "Hủy". Đứt mạng thì app tự thử lại 5 lần, lần sau tải tiếp phần còn thiếu.
   4. Tải xong app so dung lượng và SHA-256 với số ghi sẵn trong app (cùng số với `scripts/agvn/pins.txt`). Sai thì xóa.
      Tệp trên GitHub có dung lượng khác số ghi sẵn thì app từ chối ngay từ đầu, không tải.
-  5. App giải nén như trước. Tệp Proton 10 (và Proton 11) tải về được xóa sau khi giải nén. Tệp Wine Mono (42 MB) được
-     **giữ lại**: Wine Mono phải giải nén riêng cho từng bản Wine, và lại lần nữa mỗi khi app cài lại hệ tệp gốc; giữ
+  5. App giải nén như trước. Tệp Proton 10, Proton 11 và DXVK Sarek tải về được xóa sau khi giải nén. Tệp Wine Mono (42 MB)
+     được **giữ lại**: Wine Mono phải giải nén riêng cho từng bản Wine, và lại lần nữa mỗi khi app cài lại hệ tệp gốc; giữ
      tệp thì những lần đó không phải hỏi và tải lại.
 - **Chỉ tải từ GitHub Releases của kho này**, ở bản phát hành có tag `thanh-phan-1` (`AgvnParts.TAG`). App chỉ gửi tên
   "AGVN-Player", không gửi đi thông tin gì của máy.
@@ -41,6 +54,7 @@ Bỏ hai tệp này khỏi APK thì APK và mỗi lần cập nhật nhẹ đi 1
   - Proton 10 (và Proton 11): game chạy tiếp trên bản Wine đang dùng. **App không hỏi lại ở mỗi lần mở.** Cách sửa
     "Chạy bằng Wine mới" coi như chưa thử (nó chưa chạy lần nào), nên "Tự sửa lỗi" sẽ mời lại khi lỗi còn; người chơi
     bấm lại thì app hỏi tải lại.
+  - DXVK Sarek: như Proton 10, game chạy tiếp trên DXVK 1.10.3.
   - Wine Mono: game vẫn mở, và báo thiếu .NET như khi chưa cài. Lần mở sau app hỏi lại, vì game .NET không chạy được
     khi thiếu nó.
 - **Tệp tải dở** không ai tải tiếp trong 7 ngày thì app xóa lúc khởi động, trả chỗ cho máy.
@@ -48,6 +62,153 @@ Bỏ hai tệp này khỏi APK thì APK và mỗi lần cập nhật nhẹ đi 1
 Tám điểm trên do một lượt soát mã độc lập ngày 03/12/2026 tìm ra trước khi bật công tắc (bản đầu tải xong mới báo
 hết chỗ, hỏi tải lại mãi sau "Để sau", và tải lặp vô hạn khi tệp trên GitHub sai dung lượng); đã sửa trên nhánh
 `agvn/p107-c1-bat-c5-giay-phep`.
+
+## Bản mới hơn, chưa bật
+
+Sau bản 0.1.148 app nhận được bản cũ và bản mới của một thành phần cùng lúc, và có sẵn những phần dưới đây. Tất cả đang
+**tắt**: chưa máy nào của mình chạy thử, và `thanh-phan-1` chưa có tệp. Khi tắt, app tải và cài đúng những bản như trước.
+
+| Công tắc (`AgvnNewParts`) | Tệp trên `thanh-phan-1` | Dung lượng | Lấy ở đâu |
+|---|---|---|---|
+| `PROTON10` | `proton-10.0-4-arm64ec-21.wcp` | 94 825 553 byte | `The412Banner/proton-wine`, bản phát hành `build-bionic-layers-20261222-v21`, tệp `proton-10.0-4-arm64ec.wcp` |
+| `PROTON11` | `proton-11.0-3-arm64ec-21.wcp` | 101 776 046 byte | cùng bản phát hành đó, tệp `proton-11.0-3-arm64ec.wcp` |
+| `MONO` | `wine-mono-10.4.1-x86.tar.xz` | 39 590 692 byte | `wine-mono/wine-mono`, bản phát hành `wine-mono-10.4.1`, tệp cùng tên |
+| `FEX` | `FEXCore-2611-gn-14.wcp` | 1 829 000 byte | `GameNative/FEX`, bản phát hành `gn-14`, tệp cùng tên |
+
+Địa chỉ đầy đủ nằm trong `app/agvn-wine.gradle` (`newParts`), SHA-256 trong `scripts/agvn/pins.txt` và `AgvnNewParts`. SHA-256
+lấy từ số GitHub tính cho tệp; với hai gói Proton, ghi chú phát hành ghi cùng số đó.
+
+**Thử và bật, mỗi lần một phần:**
+
+1. `.\gradlew.bat :app:downloadNewParts` tải tệp về `app\agvn-downloads` và kiểm SHA-256.
+2. Dựng bản thử: đổi công tắc đó thành `true` và chép tệp vào thư mục `app\src\main\assets\agvn`. APK có sẵn tệp thì app
+   không hỏi tải, nên thử được khi `thanh-phan-1` chưa có nó. Test `AgvnNewPartsTest` mở tệp thật ra đo.
+3. Thử máy theo danh sách của phần đó ở dưới. Không ổn thì đổi công tắc về `false`.
+4. Ổn thì xóa tệp khỏi `assets\agvn`, đưa lên Releases, rồi phát hành với công tắc `true`:
+   `gh release upload thanh-phan-1 app\agvn-downloads\<tên tệp> --repo son242537-gif/agvn-player`. Đừng đổi tên tệp và đừng
+   xóa tệp cũ trên đó: các bản app đã phát hành vẫn tải tệp cũ. Script phát hành dừng nếu công tắc đang bật mà
+   `thanh-phan-1` chưa có tệp.
+
+### Proton 10, bản dựng 21
+
+Bản đang dùng là bản 9 (30/09/2026). Theo ghi chú của người dựng, từ đó tới bản 21 (22/12/2026): game nhận đúng ngôn ngữ của
+nó (bản 9 bỏ qua `LC_ALL`), phát được thêm phim WMV và WMA, và save mã hóa không có IV không làm game tắt nữa. Tải về nhẹ hơn
+(95 MB thay vì 114 MB); giải nén ra ước chừng vẫn 394 MB.
+
+Bật rồi thì: game đang ở bản 9 **ở yên đó**, và chỉ khi gặp lỗi mới được mời bản 21 (`AgvnWineBuild`). Game đồng ý chuyển vào
+container riêng "AGVN Proton 10 (21)" cùng save, và về lại đúng bản 9 được. Game ở Proton 9 được mời "Wine mới" thì vào thẳng
+bản 21.
+
+Bản 21 và 20 phần lớn chưa được người dựng thử trên máy; bản 19 (29/11/2026) thì đã, trên một máy Snapdragon 8 Elite. Muốn
+bản 19: thay số 21, dung lượng, SHA-256 và địa chỉ trong `AgvnNewParts`, `AgvnWine10.BUILDS`, `pins.txt`, `agvn-wine.gradle`,
+`AgvnWine10Test` và `AgvnNewPartsTest`. Tệp cùng tên ở bản phát hành `build-bionic-layers-20261129-v19`, 109 809 262 byte,
+SHA-256 `6ef9e4f2d7b51d36ef9220698624daf03d3dee497aaaf35295db8db3f7d3f33f`.
+
+Thử trên POCO, bản 21 rồi bản 19 nếu cần (`winever=` trong `tom-tat.txt` cho biết game chạy bản nào):
+
+- [ ] Game Nhật đời cũ (chữ Shift-JIS) và game Trung đời cũ (GBK) đang ở bản 9 và bị chữ lạ: "Tự sửa lỗi" → "Chữ lỗi, ô
+      vuông, ký tự lạ" → "Chạy bằng bản Proton 10 mới hơn". Chữ và tên tệp đúng, save còn.
+- [ ] Game có phim WMV3 hoặc WMV9 cùng tiếng WMA, ở Proton 9: thanh phim → "Chạy lại bằng Wine mới". Phim chạy, có tiếng, bấm bỏ
+      qua được, hết phim game đi tiếp.
+- [ ] Một game Electron hoặc NW.js, một game DirectX 9 và một game DirectX 11 đang chạy tốt ở bản 9: chuyển sang bản 21, FPS
+      không thấp hơn, cửa sổ và thanh tiêu đề bình thường (bản 19 trở đi vẽ kiểu Windows 10).
+- [ ] Game ở bản 21 gặp lỗi: "Quay về Wine trước đó" đưa về bản 9 cùng save, và bản 21 không được mời lại cho game đó.
+- [ ] Game đang ở bản 9 mà không bị lỗi: mở như cũ, không có câu hỏi nào.
+
+### Proton 11, bản dựng 21
+
+Bản đang dùng là bản 18 (24/11/2026), chưa chạy trên máy nào của mình. Theo ghi chú của người dựng, bản 21 tải về 102 MB thay
+vì 117 MB, giải nén ra nhẹ hơn khoảng 290 MB (app ước chừng 456 MB thay vì 746 MB; `AgvnNewPartsTest` đo khi có tệp), và cũng
+có cách sửa save mã hóa không có IV. Game ở bản 18 được mời bản 21 và quay về như với Proton 10 ở trên. Nên bật cùng lúc với
+`PROTON10`: cùng nguồn, cùng một buổi thử.
+
+Bản 19 của gói này: `build-bionic-layers-20261129-v19`, 117 664 240 byte, SHA-256
+`bebf3122330d0df9ab98da3b9c79a9a5ac6af186e3e34f2fbc6e9f68eb4b0e04`.
+
+Thử trên POCO, thêm vào danh sách trong [`proton-11.md`](./proton-11.md):
+
+- [ ] Một game DirectX 11 (3D) hiện hình. Người dựng báo gói DroidDeck-Proton cùng bản 21 đen màn trong một game khi vẽ qua X11,
+      là cách app mình vẽ; gói Proton 11.0-3 thì chưa ai thử.
+- [ ] Máy có trang nhớ 4 KB (gần như mọi máy hiện nay) và, nếu mượn được, máy trang nhớ 16 KB: game vào được.
+- [ ] FPS khi có và không có `WINE_FAST_YIELD=1` (xem [`proton-11.md`](./proton-11.md)).
+
+### Wine Mono 10.4.1, cho Proton 10 và Proton 11
+
+Game .NET (C#, Bakin, XNA) cần đúng bản Wine Mono mà Wine của nó tìm: Proton 9 tìm 9.3.1, Proton 10 và 11 tìm 10.4.1, ở mọi bản
+dựng nói trên. Bật `MONO` không cần bật `PROTON10` hay `PROTON11`. Khi bật: game .NET được mời sang Proton 10 và 11 như game
+khác, và lần mở đầu ở đó app hỏi tải tệp này rồi giải nén vào Wine đó. Tệp được giữ lại như bản 9.3.1. Dung lượng giải nén
+chưa đo, app tính bằng bản 9.3.1 (235 MB); `AgvnNewPartsTest` đo khi có tệp.
+
+Thử trên POCO, với hai game .NET 32-bit (một game Bakin, một game XNA hoặc WinForms):
+
+- [ ] Ở Proton 10: lần mở đầu màn hình khởi động ghi "Đang cài .NET cho game", game vào được, `su-kien.txt` có "Đã cài Wine
+      Mono 10.4.1 cho game cần .NET". Lần mở sau không cài lại. Bản phát hành thì hỏi tải "Wine Mono 10.4.1" trước; bản thử
+      có sẵn tệp thì không hỏi.
+- [ ] Cũng vậy ở Proton 11, và không hỏi tải lần nữa: tệp đã tải còn trên máy.
+- [ ] Cùng game đó ở Proton 9: chạy như cũ với bản 9.3.1, không hỏi gì.
+- [ ] Một chương trình .NET 64-bit, thứ chưa chạy được ở Proton 9 (`Could not load Mono into this process`): có chạy được ở
+      Proton 10 với bản này không. Được thì hộp "Wine chưa chạy được phần .NET của game" nên mời Wine mới.
+
+### FEX 2611, giả lập CPU
+
+FEX dịch mã x86 của game sang mã của điện thoại. Mọi game đang chạy bản 2601 (07/01/2026), nằm sẵn trong APK. Gói này là
+FEX 2611.1 cùng 26 bản vá của GameNative (22/12/2026, giấy phép MIT). Nó được dựng cho mọi chip ARMv8: một app khác từng
+gói bản FEX dựng cho chip đời mới, và game văng trên Snapdragon 680 và 888. Theo ghi chú của người làm FEX và người làm
+bản vá:
+
+- Đoạn mã từng bị coi là "không được chạy" (lỗi của The Agnietta trong [`tu-sua-loi.md`](./tu-sua-loi.md)) được thử lại.
+- DLL 32-bit nén mà FEX từ bản 2508 không nạp được thì nạp được.
+- Từ bản 2604, FEX tốn ít RAM hơn, có game bớt vài trăm MB. Bản 2609 sửa mấy chỗ khoá chết.
+
+Chưa máy nào của mình chạy gói này. Cũng chưa tìm thấy ai thử FEX từ bản 2609 trở lên với Proton 9, bản Wine app đang
+dùng.
+
+Bật `FEX` rồi thì:
+
+- Cấu hình game và cấu hình môi trường, mục "Phiên bản FEXCore", có thêm `2611-gn` với chữ "Tải về". Chạm thì app tải và
+  cài.
+- "Tự sửa lỗi" và hộp hỏi sau khi game crash, tắt ngay hay đứng hình có thêm "Dùng giả lập CPU bản mới hơn (phải tải
+  thêm)" (`fex-new`, `AgvnFexNew`), sau các cách không phải tải gì. Chỉ hiện khi FEX chạy mã của game: game 32-bit đang
+  dùng WOWBox64 thì không.
+- Chỉ riêng game đó đổi. Không giúp được, hoặc bấm "Để sau" lúc app hỏi tải, thì nó về đúng phiên bản nó dùng trước đó.
+  Game khác và game mới thêm vẫn chạy 2601.
+
+Lựa chọn trong cấu hình luôn tải từ `thanh-phan-1`, không lấy tệp nằm trong APK. Vì vậy với riêng phần này, nên đưa tệp
+lên trước rồi mới dựng bản thử có `FEX = true`: các bản app đã phát hành không bao giờ hỏi tới tệp này.
+
+Thử trên POCO:
+
+- [ ] Cấu hình một game 32-bit: "Phiên bản FEXCore" → `2611-gn`, tải, lưu, mở game. Game vào được và `su-kien.txt` có
+      "Giả lập 32-bit: FEXCore 2611-gn (libwow64fex.dll)". Mở một game khác cùng môi trường: dòng đó ghi 2601, game chạy
+      như cũ.
+- [ ] Game đang ở 2601: "Tự sửa lỗi" → "Game tự tắt, văng ra", đi tới cách này. App hỏi tải "FEX 2611" (1,8 MB). Bấm "Để
+      sau": game mở bằng bản cũ, và lần mở sau không bị hỏi. Chọn lại cách này rồi bấm "Tải": game chạy bản mới. Bấm
+      "Vẫn còn lỗi": game về bản cũ.
+- [ ] Game ở báo cáo `emulator-noexec` (Pixel Game Maker MV 32-bit) qua được chỗ từng văng không.
+
+**Phải đo gì trước khi game mới được dùng bản này làm mặc định.** Lấy 10 game, mỗi game chạy cả 2601 và 2611 ở cùng một
+chỗ trong game, với cài đặt mặc định của app. Đo trên POCO và trên ít nhất một máy chip đời cũ (Snapdragon 6xx, tốt nhất
+là 680, hoặc 888). Chạy máy đời cũ trước: bản dựng sai loại chip thì game văng ngay lúc mở.
+
+| Game | Vì sao chọn |
+|---|---|
+| Unity 32-bit có phim | FEX #6216: game 32-bit có thể đứng khi phát phim. Bản sửa (#6220) chưa có trong gói này |
+| Unity IL2CPP 64-bit từng đứng lúc nạp | lỗi khoá chết của mình (`deadlock` trong [`tu-sua-loi.md`](./tu-sua-loi.md)); FEX #6228: đếm lệch số nhân CPU làm game Unity văng, tới 2612.1 mới sửa |
+| Unity Mono 64-bit nặng | RAM và FPS |
+| Game 32-bit nhiều luồng, tự tạo mã khi chạy (Pixel Game Maker MV, NW.js 32-bit) | FEX #6197: bản 2611 văng với cách dò mã mà app đang dùng. Văng thì thử thêm `FEX_SMCCHECKS=full` trong biến môi trường của game |
+| Game 32-bit đời cũ, DirectX 8 hoặc 9 | FEX #6180: có game đứng khi `FEX_X87REDUCEDPRECISION=1`, giá trị app đang đặt |
+| Game 32-bit có DLL nén (ví dụ `bassmix.dll`) | bản vá mới cho loại này |
+| KiriKiri 32-bit | loại game hay gặp |
+| Electron hoặc NW.js 64-bit | Chromium |
+| Unreal 64-bit | nhiều luồng, mã lớn |
+| Game .NET 32-bit (Bakin hoặc XNA) | .NET tự tạo mã khi chạy |
+
+Mỗi game ghi: số giây từ lúc bấm mở tới màn tiêu đề, FPS trung bình và thấp nhất trong 5 phút, RAM cao nhất (`ram.txt`),
+số lần văng hay đứng trong 30 phút. Làm trên Proton 9; ba game đầu làm thêm trên Proton 10.
+
+Chỉ đổi mặc định khi không game nào văng hay đứng mà 2601 không bị, không game nào chậm hơn hay tốn RAM hơn thấy rõ, và
+máy chip đời cũ chạy được cả 10. Khi đó mới đổi `DefaultVersion.FEXCORE`, và đưa gói vào APK. Không đạt thì để nguyên là
+lựa chọn. Hộp "No access to memory location" của RPG Maker VX Ace không tính: lỗi đó có ở mọi bản FEX (#5652).
 
 ## Việc anh Sơn cần làm trước khi bật
 
@@ -70,8 +231,19 @@ Lệnh trong tệp đó tạo `thanh-phan-1` với cả ba tệp; chạy lệnh 
 2. **Báo em bật công tắc** cho một bản thử (`AGVN_OPTIONAL_PARTS=download`), rồi thử theo mục dưới. Ổn thì mới bật cho bản
    phát hành.
 
-Đổi phiên bản của một thành phần sau này: đưa tệp mới lên một tag mới (`thanh-phan-2`), sửa `AgvnParts.TAG`, dung
-lượng và SHA-256. Test `thePartsAreTheOnesTheBuildPins` so các số đó với `pins.txt` và với tệp thật.
+**Hai tệp nhỏ: chưa đưa lên.** Bản kế tiếp sau 0.1.148 chỉ đăng được sau khi anh chạy lệnh này một lần (hai tệp có sẵn
+trong kho mã, đừng đổi tên):
+
+```powershell
+cd C:\AGVN\ap
+gh release upload thanh-phan-1 `
+  app\src\main\assets\default_music.mp3 `
+  app\src\main\assets\proton-9.0-x86_64_container_pattern.tzst `
+  --repo son242537-gif/agvn-player
+```
+
+Đổi phiên bản của một thành phần sau này: làm như "Bản mới hơn, chưa bật" ở trên, tệp mới mang tên mới trên cùng
+`thanh-phan-1`. Test `thePartsAreTheOnesTheBuildPins` và `AgvnNewPartsTest` so các số với `pins.txt` và với tệp thật.
 
 ## Thử máy (bản dựng với `download`)
 
@@ -92,15 +264,23 @@ lượng và SHA-256. Test `thePartsAreTheOnesTheBuildPins` so các số đó v�
     không có câu hỏi "lỗi còn không" về Wine mới. Mở lại game: **không** bị hỏi tải nữa. Vào "Tự sửa lỗi" với cùng lỗi:
     "Chạy bằng Wine mới" vẫn còn trong danh sách.
 11. Tắt mạng, bấm "Tải": hộp báo không có mạng hiện và **ở lại** tới khi bấm OK, rồi game mới mở.
+12. Bật "Mở chế độ Big Picture khi khởi động", mở lại app: app hỏi tải "Nhạc nền Big Picture" (khoảng 8 MB). Bấm "Tải":
+    nhạc phát. Đóng rồi mở lại: nhạc phát ngay, không hỏi. Xóa dữ liệu app, làm lại và bấm "Để sau": im lặng, nút trong
+    phần cài đặt của Big Picture ghi "Bật nhạc nền"; bấm nút đó thì app hỏi lại.
+13. Tạo môi trường mới, chọn và tải "Proton 9 x86_64", bấm tạo: app hỏi tải "Gói khởi tạo Proton 9 x86_64" (khoảng 9 MB),
+    tải xong thì môi trường được tạo và mở được. Tạo cái thứ hai: không hỏi nữa.
 
 ## Mã
 
-- `AgvnParts`: hai thành phần (tên, tệp, dung lượng, SHA-256, địa chỉ), kiểm APK có gói không, giải nén từ APK hoặc từ
-  tệp đã tải.
+- `AgvnParts`: các thành phần (tên, tệp, dung lượng, SHA-256, địa chỉ), kiểm APK có gói không, giải nén từ APK hoặc từ
+  tệp đã tải. `AgvnSmallParts`: hai tệp nhỏ.
 - `AgvnPartFetch`: tải có nối tiếp và thử lại, kiểm SHA-256 (Java thuần). Test `AgvnPartFetchTest` với máy chủ giả
   `AgvnPartHost`: cắt mạng, từ chối, tệp sai.
 - `AgvnPartDialog`: hộp hỏi, hộp tiến độ, lý do lỗi.
-- Chỗ nối: `AgvnWine10.fetched` (gọi từ `AgvnMovieWatch` và `AgvnWine10Fix`), `AgvnWineMono.install`.
+- `AgvnOwnCopy`: các bản Proton người chơi tự tải thêm cũng được hỏi ở `thanh-phan-1` trước, không có mới lấy ở kho cũ
+  ([`cap-nhat-ung-dung.md`](./cap-nhat-ung-dung.md), mục "Gói nền").
+- Chỗ nối: `AgvnWine10.fetched` (gọi từ `AgvnMovieWatch` và `AgvnWine10Fix`), `AgvnWineMono.install`,
+  `BigPictureActivity.playDefaultMp3FromAssets`, `ContainerManager.extractContainerPatternFile`.
 - `app/build.gradle`: `ignoreAssetsPattern` khi `AGVN_OPTIONAL_PARTS=download`.
 
 ## Thành phần tiếp theo có thể tách
@@ -108,3 +288,10 @@ lượng và SHA-256. Test `thePartsAreTheOnesTheBuildPins` so các số đó v�
 Chưa làm, ghi lại để tính sau: bộ tiếng GeneralUser GS cho nhạc MIDI (32 MB, hiện chưa có trong APK, xem
 [`nhac-midi.md`](./nhac-midi.md)); engine Godot (23 MB) và Ren'Py cho người chỉ chơi game Windows. Hệ tệp gốc của Wine
 (185 MB) và Proton 9 (70 MB) thì mọi game Windows đều cần.
+
+DXVK 2.7.1 cũng sẽ là một thành phần tải khi cần, nếu đo thấy hơn bản đang dùng. Script làm gói đã có, app chưa mời tải:
+xem "DXVK 2.7.1 và bản arm64ec" trong [`hieu-nang-moi-may.md`](./hieu-nang-moi-may.md).
+
+DXVK Sarek 1.15 (từ 29/12/2026) đã có đủ trong app: script làm gói, mục trong `AgvnParts` và cách sửa `dxvk-sarek`. App chưa
+mời tải vì gói chưa đăng: `AgvnParts.SAREK` còn để dung lượng 0. Cách đăng: xem "DXVK-Sarek cho máy Mali" trong
+[`hieu-nang-moi-may.md`](./hieu-nang-moi-may.md).
