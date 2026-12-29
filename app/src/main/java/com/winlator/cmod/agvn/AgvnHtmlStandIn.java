@@ -159,10 +159,23 @@ final class AgvnHtmlStandIn {
         if (at.equals(keyRoot)) return keyBytes;
         File system = AgvnHtmlFiles.resolve(root, "/data/System.json");
         String json = system != null ? FileUtils.readString(system) : null;
-        Matcher m = json != null ? KEY.matcher(json) : null;
         keyRoot = at;
-        keyBytes = m != null && m.find() ? hex(m.group(1)) : null;
+        keyBytes = json != null ? keyIn(json) : null;
         return keyBytes;
+    }
+
+    /** The key that {@code json}, a System.json, names; null for none. */
+    static byte[] keyIn(String json) {
+        Matcher m = KEY.matcher(json);
+        return m.find() ? hex(m.group(1)) : null;
+    }
+
+    /** {@code urlPath} with the other ending of its pairs ({@link #PLAIN}): of an encrypted name (0) or of a plain one (1). */
+    static java.util.List<String> swapped(String urlPath, int from) {
+        java.util.List<String> names = new java.util.ArrayList<>();
+        for (String[] pair : PLAIN) if (urlPath.toLowerCase(Locale.ROOT).endsWith(pair[from]))
+            names.add(urlPath.substring(0, urlPath.length() - pair[from].length()) + pair[1 - from]);
+        return names;
     }
 
     /** {@code png} as RPG Maker MV/MZ stores it: the header, then the picture, its first 16 bytes XOR-ed by the key. */

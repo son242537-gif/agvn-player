@@ -1360,7 +1360,9 @@ khác): engine giải ra rác rồi game dừng ở "Failed to load", trên PC c
 - `chay-nhe.txt` ghi thư mục ở dòng `standIn=`: `/img/pictures (wrong key, repaired)`; logcat ghi từng ảnh. Người chơi
   không thấy thông báo nào.
 - **Đo (chỉ đọc):** 42.800 ảnh mã hoá của 9 game trên máy tính, không ảnh nào đang đúng khoá bị coi là sai.
-- **Test:** `AgvnHtmlWrongKeyTest`, `AgvnHtmlTrueHeadTest`, `tools/agvn/tests/html_browser.js`.
+- Game RPG Maker đóng trong `app.asar` (Electron) cũng được sửa như vậy, và cũng được đưa ảnh trống hay tệp ở dạng kia
+  (thường hoặc mã hoá) cho ảnh thiếu, hỏng (`AgvnHtmlAsarStandIn`). Trước đây game loại này dừng ở "Failed to load".
+- **Test:** `AgvnHtmlAsarStandInTest`, `AgvnHtmlWrongKeyTest`, `AgvnHtmlTrueHeadTest`, `tools/agvn/tests/html_browser.js`.
 
 Game RPG Maker dùng plugin **DKTools** (thường kèm `DKTools_Localization`, chữ nằm trong `locales/`) mà không có
 `data/Stamp.json`: game chạy trên PC nhưng "Chạy nhẹ" dừng ở "Localization file does not exist: locales/vi.json"

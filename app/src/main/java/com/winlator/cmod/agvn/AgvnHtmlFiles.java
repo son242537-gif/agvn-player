@@ -126,7 +126,7 @@ public final class AgvnHtmlFiles {
      * status goes on with the empty one, as before. A name that is only tried is no file the game lacks, so it is not
      * told, but for a system picture, whose loss the player sees.
      */
-    private static WebResourceResponse shownEmpty(String mime, byte[] png, String item, Consumer<String> standIn, boolean tried) {
+    static WebResourceResponse shownEmpty(String mime, byte[] png, String item, Consumer<String> standIn, boolean tried) {
         if (standIn != null && (!tried || AgvnHtmlStandIn.systemPicture(item))) standIn.accept(item);
         return new WebResourceResponse(mime, null, tried ? 404 : 200, tried ? "Not Found" : "OK", CORS, new ByteArrayInputStream(png));
     }
