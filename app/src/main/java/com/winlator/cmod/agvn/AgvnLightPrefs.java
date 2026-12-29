@@ -81,6 +81,7 @@ final class AgvnLightPrefs {
     }
 
     void setUpright(String game, boolean on) {
+        if (on == upright(game)) return; // told at every pause: what another game's process kept since would be lost
         if (on) props.setProperty("upright." + game, "1");
         else props.remove("upright." + game);
         save();

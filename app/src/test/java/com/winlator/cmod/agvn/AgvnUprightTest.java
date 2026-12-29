@@ -145,6 +145,16 @@ public class AgvnUprightTest {
         assertFalse(new AgvnLightPrefs(folder.getRoot()).upright("/sdcard/Games/A"));
     }
 
+    /** Each engine has a process of its own, which knows the settings as they were when it started. */
+    @Test
+    public void aGameLeftOnceMoreKeepsWhatAnotherGameWroteMeanwhile() {
+        AgvnLightPrefs prefs = new AgvnLightPrefs(folder.getRoot());
+        prefs.setUpright("/sdcard/Games/A", true);
+        new AgvnLightPrefs(folder.getRoot()).setLayout("/sdcard/Games/B", "{\"elements\":[{}]}", 0);
+        prefs.setUpright("/sdcard/Games/A", true);
+        assertEquals("{\"elements\":[{}]}", new AgvnLightPrefs(folder.getRoot()).layout("/sdcard/Games/B"));
+    }
+
     @Test
     public void aPageThatAnswersNothingUsefulHasNoPicture() {
         assertEquals(1.3077f, AgvnHtmlKeys.number("1.3076923076923077"), 0.0001f);
