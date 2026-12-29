@@ -142,6 +142,11 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
             return false;
         }
 
+        /** True for a runner whose picture can go to another screen while the game runs ({@link AgvnTvScreen}). */
+        default boolean canTv() {
+            return false;
+        }
+
         /** Tells how wide the game's picture is for its height; 0 while it has none, or none with a shape of its own. */
         default void askPicture(Consumer<Float> told) {}
     }
@@ -182,6 +187,8 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
     final AgvnZoomView zoom;
     /** "Xoay dọc"; null for a runner without it. */
     final AgvnUpright upright;
+    /** "Đưa hình ra TV"; null for a runner without it. */
+    final AgvnTvScreen tv;
     private final AgvnLightEditor editor = new AgvnLightEditor(this);
     private final AgvnLightSets sets = new AgvnLightSets(this);
 
@@ -241,6 +248,7 @@ public final class AgvnLightTools implements AgvnPadPlay.Keys {
         clock = new AgvnClock(activity, prefs);
         bar = new AgvnLightBar(this);
         cool = host.canCool() ? new AgvnLightCool(this) : null;
+        tv = host.canTv() ? new AgvnTvScreen(this) : null;
         menu = new AgvnLightMenu(this, this.gameName);
         if (prefs.hud()) hud.start();
         bar.update(keysShown());

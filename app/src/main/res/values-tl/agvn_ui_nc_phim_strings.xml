@@ -117,4 +117,9 @@
     <string name="agvn_nc_wheel_on">I-slide ang dalawang daliri para paikutin ang mouse wheel, i-tap ang dalawang daliri para mag-right-click.</string>
     <string name="agvn_nc_record_plain">Katamtamang larawan (720p), mga %1$d MB kada minuto</string>
     <string name="agvn_nc_record_sharp">Mas malinaw na larawan (1080p), mga %1$d MB kada minuto. Maaaring mag-lag ang mahinang phone</string>
+    <string name="agvn_nc_tv">Ipakita ang laro sa TV</string>
+    <string name="agvn_nc_tv_pad">Nasa TV ang laro\n\nMag-slide para igalaw ang pointer, mag-tap para mag-click\nPindutin nang matagal saka i-drag para mag-drag sa laro\nMag-tap gamit ang dalawang daliri para mag-right-click, mag-slide gamit ang dalawa para mag-scroll</string>
+    <string name="agvn_nc_tv_failed">Hindi maipakita ang laro sa TV na ito. Nasa phone pa rin ang laro.</string>
+    <string name="agvn_nc_tv_lost">Naputol ang koneksyon sa TV kaya bumalik sa phone ang laro.</string>
+    <string name="agvn_nc_tv_typing">Hinihintay ng laro na mag-type ka kaya bumalik ito sa phone. Babalik ito sa TV kapag tapos ka na.</string>
 </resources>

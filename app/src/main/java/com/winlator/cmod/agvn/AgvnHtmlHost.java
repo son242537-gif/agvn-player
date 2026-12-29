@@ -105,6 +105,11 @@ final class AgvnHtmlHost implements AgvnLightTools.Host {
     }
 
     @Override
+    public boolean canTv() {
+        return true;
+    }
+
+    @Override
     public void askPicture(Consumer<Float> told) {
         web.evaluateJavascript(AgvnHtmlKeys.PICTURE, shape -> told.accept(AgvnHtmlKeys.number(shape)));
     }

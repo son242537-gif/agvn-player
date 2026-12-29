@@ -87,6 +87,17 @@ Anh Sơn quyết định ngày 02/10/2026:
       tiếp trong ô nhỏ của Android, chỉ còn hình game, không vẽ phím, thanh, HUD. Chỉ vào khi người chơi bấm. Đóng ô nhỏ
       hay tắt màn hình thì game dừng, cả game Windows. Ô nhỏ còn mở mà mở game khác: app đưa game trước ra lại và báo một
       dòng, vì mỗi engine chỉ chạy được một game một lúc.
+    - "Đưa hình ra TV" (29/12/2026, `AgvnTvScreen`; chỉ game web, chỉ hiện khi máy đang nối TV hay màn hình khác, bằng dây hoặc
+      bằng "Truyền màn hình" của máy): TV chỉ có hình game, điện thoại còn phím ảo trên một bàn di chuột màu đen
+      (`AgvnTvPad`, `AgvnTvPointer`). Vuốt là đưa con trỏ, chạm nhanh là bấm chỗ con trỏ, giữ yên 0,3 giây rồi kéo là kéo trong
+      game, hai ngón là chuột phải và lăn.
+      - Trang được chuyển nguyên sang cửa sổ `Presentation` trên TV, không nạp lại. Cửa sổ đó không nhận tiêu điểm, nên tay
+        cầm và bàn phím thật vẫn vào điện thoại rồi được chuyển cho trang.
+      - Trang có ô gõ chữ đang chờ thì hình về điện thoại, gõ xong tự ra lại. TV ngắt thì hình về điện thoại, game chạy tiếp.
+      - Lúc hình ở TV thì ẩn "Phóng to", "Hai ngón như chuột", "Cửa sổ nổi", "Chụp ảnh game" và "Quay video", vì các mục đó làm
+        việc với hình trên điện thoại.
+      - Chưa thử trên máy nào. Ren'Py, RPG Maker và Godot vẽ lên một surface, đổi cửa sổ thì engine mất surface; game Windows
+        phải có bộ vẽ thứ hai: chưa làm.
     - "Tự ẩn phím ảo khi không chạm" (`AgvnKeysFade`, mặc định tắt, một công tắc cho mọi game Chạy nhẹ; game Windows có
       công tắc riêng): 5 giây không chạm thì phím mờ hẳn đi, chạm lại thì hiện. Ngón chạm trúng một nút đang ẩn chỉ làm
       phím hiện lại, không bấm nút đó và không tới game; chạm chỗ khác vẫn tới game như thường.

@@ -117,4 +117,9 @@
     <string name="agvn_nc_wheel_on">Slide two fingers to turn the mouse wheel, tap with two fingers to right-click.</string>
     <string name="agvn_nc_record_plain">Medium picture (720p), about %1$d MB a minute</string>
     <string name="agvn_nc_record_sharp">Sharper picture (1080p), about %1$d MB a minute. A weak phone may stutter</string>
+    <string name="agvn_nc_tv">Show the game on the TV</string>
+    <string name="agvn_nc_tv_pad">The game is on the TV\n\nSlide to move the pointer, tap to click\nHold still, then drag to drag things in the game\nTap with two fingers to right-click, slide two fingers to scroll</string>
+    <string name="agvn_nc_tv_failed">The game could not be shown on this TV. It is still on the phone.</string>
+    <string name="agvn_nc_tv_lost">The TV was disconnected, so the game is back on the phone.</string>
+    <string name="agvn_nc_tv_typing">The game is waiting for you to type, so it is back on the phone. It returns to the TV when you are done.</string>
 </resources>

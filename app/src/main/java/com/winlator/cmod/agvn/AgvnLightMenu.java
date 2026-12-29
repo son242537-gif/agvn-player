@@ -22,7 +22,7 @@ import com.winlator.cmod.R;
 /**
  * The menu Back (or [☰]) opens on a "Chạy nhẹ" game: a panel on the left, dark as the Windows games' sidebar, with
  * the game's own menu, the keyboard, the on-screen keys (show, opacity, vibration, fading, move, key sets, the speed of "Tua
- * nhanh"), a gamepad's buttons, the zoom, two fingers as a mouse, "Xoay dọc", the HUD, the time, "Khóa chạm", the small window, a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and
+ * nhanh"), a gamepad's buttons, the zoom, two fingers as a mouse, "Xoay dọc", the HUD, the time, "Khóa chạm", the small window, the TV, a picture or a video of the game, "Gửi nhật ký", "Chạy bằng Windows" and
  * quitting. The game waits behind it, or keeps running when its engine cannot wait ({@link AgvnLightTools.Host#canPause});
  * Back or a tap beside the panel closes it.
  */
@@ -38,8 +38,10 @@ final class AgvnLightMenu {
     private final FrameLayout root;
     private final ScrollView scroll;
     private final LinearLayout panel, sets;
-    /** {@link #wheel}, {@link #upright} and {@link #cool} are null for a runner without them. */
-    private final Switch keys, vibrates, zoom, wheel, upright, hud, clock, cool, fade;
+    /** {@link #wheel}, {@link #upright}, {@link #tv} and {@link #cool} are null for a runner without them. */
+    private final Switch keys, vibrates, zoom, wheel, upright, hud, clock, tv, cool, fade;
+    /** Rows for the picture on the phone, which are not there while it is on the TV. */
+    private final View[] onPhone;
     private final SeekBar opacity;
     /** True while {@link #open} sets the switches, so their listeners do nothing. */
     private boolean filling, open;
@@ -88,14 +90,17 @@ final class AgvnLightMenu {
         hud = switchRow("📊", R.string.agvn_light_hud, (b, on) -> { if (!filling) tools.setHud(on); });
         clock = switchRow("🕒", R.string.agvn_nc_clock, (b, on) -> { if (!filling) tools.clock.set(on); });
         row("🔒", R.string.agvn_nc_lock, TEXT, () -> after(() -> AgvnTouchLock.lock(a)));
-        if (tools.host.canFloat() && AgvnSmallWindow.has(a))
-            row("⧉", R.string.agvn_ui_layout_floating_window, TEXT, () -> after(() -> AgvnSmallWindow.enter(tools)));
+        View floats = !tools.host.canFloat() || !AgvnSmallWindow.has(a) ? null
+                : row("⧉", R.string.agvn_ui_layout_floating_window, TEXT, () -> after(() -> AgvnSmallWindow.enter(tools)));
+        tv = tools.tv == null ? null : switchRow("📺", R.string.agvn_nc_tv, (b, on) -> { if (!filling) after(() -> tools.tv.set(on)); });
         cool = tools.cool == null ? null : switchRow("❄", R.string.agvn_nc_cool, (b, on) -> { if (!filling) tools.cool.set(on); });
-        row("📷", R.string.agvn_nc_shot, TEXT, () -> after(() -> AgvnShot.take(a))).setOnLongClickListener(v -> {
+        View shot = row("📷", R.string.agvn_nc_shot, TEXT, () -> after(() -> AgvnShot.take(a)));
+        shot.setOnLongClickListener(v -> {
             after(() -> AgvnShot.askWhere(a, null));
             return true;
         });
-        row("⏺", R.string.agvn_record_toggle, TEXT, () -> after(() -> AgvnRecordActivity.toggle(tools.activity)));
+        View record = row("⏺", R.string.agvn_record_toggle, TEXT, () -> after(() -> AgvnRecordActivity.toggle(tools.activity)));
+        onPhone = new View[]{(View) zoom.getParent(), wheel != null ? (View) wheel.getParent() : null, floats, shot, record};
         row("📋", R.string.agvn_logs_send, TEXT, () -> after(tools::sendLogs));
         row("📖", R.string.agvn_guide_title, TEXT, () -> after(() -> AgvnGuideActivity.open(a, AgvnGuideContent.PLAY)));
         Runnable reload = tools.host.reload();
@@ -132,8 +137,13 @@ final class AgvnLightMenu {
         hud.setChecked(hudOn);
         clock.setChecked(tools.clock.on());
         if (cool != null) cool.setChecked(tools.cool.on());
+        if (tv != null) tv.setChecked(tools.tv.on());
         opacity.setProgress(Math.round(keyOpacity * 100) - Math.round(AgvnLightPrefs.MIN_OPACITY * 100));
         filling = false;
+        if (tv != null) {
+            ((View) tv.getParent()).setVisibility(tools.tv.there() ? View.VISIBLE : View.GONE);
+            for (View row : onPhone) if (row != null) row.setVisibility(tools.tv.on() ? View.GONE : View.VISIBLE);
+        }
         sets.setVisibility(tools.isUpright() ? View.GONE : View.VISIBLE);
         int screen = tools.activity.getResources().getDisplayMetrics().widthPixels;
         width = Math.min(px(330), (int) (screen * (tools.isUpright() ? 0.9f : 0.48f)));

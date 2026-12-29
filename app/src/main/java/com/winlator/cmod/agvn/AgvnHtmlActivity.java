@@ -339,6 +339,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     @Override
     protected void onStop() {
         super.onStop();
+        if (tools != null) tools.tv.shown(false);
         if (!paused) pause(true); // the timers are those of every page here, of a game just started too
     }
 
@@ -346,6 +347,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
+        if (tools != null) tools.tv.shown(true);
         if (isInPictureInPictureMode()) pause(false);
     }
 
@@ -382,6 +384,7 @@ public class AgvnHtmlActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         if (resume != null) resume.close();
+        if (tools != null) tools.tv.close();
         if (webView != null) {
             webView.destroy();
             webView = null;

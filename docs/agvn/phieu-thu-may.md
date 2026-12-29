@@ -23,7 +23,7 @@ thử trên máy thì thêm một dòng vào lượt hợp với nó.
 | 9 | Chữ, khung hình, thư mục có dấu | | | | |
 | 10 | KiriKiri | | | | |
 | 11 | Unreal, Godot | | | | |
-| 12 | Quay video, Big Picture | | | | |
+| 12 | Quay video, TV, Big Picture | | | | |
 | 13 | Bàn phím, chuột, tay cầm thật | | | | |
 | 14 | Bản mới của game, mod, tệp nén, gói tải thêm | | | | |
 | 15 | Máy Mali, PowerVR, máy yếu | | | | |
@@ -144,7 +144,7 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 3. Godot chạy bằng Windows: "Game chậm, giật, lag" → cách đầu là "Chạy nhẹ". Save còn; "Vẫn còn lỗi" thì về Windows.
 4. Godot "Chạy nhẹ" có đốm đen: cách đầu là đổi giữa Vulkan và OpenGL. Game có Spine: nhân vật Spine cử động.
 
-## 12. Quay video, Big Picture
+## 12. Quay video, TV, Big Picture
 
 1. Quay 30 giây ở một game Windows, một game web, một game KiriKiri (nút nằm trong thông báo). Dừng bằng app, bằng thông
    báo, bằng nút của Android: tệp nào trong `Movies/AGVN-Player` cũng mở được, hình khớp tiếng. Chưa có kết quả máy nào.
@@ -154,6 +154,15 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
    trên HUD lúc quay kém lúc không quay bao nhiêu. Lần sau mở hộp: vẫn chọn như trước. Từ PC,
    `ffprobe -v error -select_streams v -show_entries stream=width,height,avg_frame_rate <tệp>` cho số khung thật mỗi giây.
    Mọi bước 1, 2, 4 tốt rồi mới làm tiếp phần thu micro và lưu 30 giây vừa chơi.
+5. "Đưa hình ra TV", một game MV, một game MZ, một game Tyrano hoặc Twine. Chưa nối TV: menu không có mục này. Nối bằng dây
+   HDMI, rồi bằng "Truyền màn hình" của máy: mục hiện ra. Không có TV thì thử trước bằng màn hình giả:
+   `adb shell settings put global overlay_display_devices 1920x1080/240`, xong thì `adb shell settings delete global overlay_display_devices`.
+   - Bật: TV chỉ có hình game, đầy màn; điện thoại có phím ảo trên nền đen. Game chạy tiếp, không nạp lại, có tiếng.
+   - Phím ảo và tay cầm thật ăn. Vuốt: vòng tròn trên TV đi theo; chạm nhanh: bấm đúng chỗ vòng tròn; giữ yên rồi kéo: kéo
+     được; chạm hai ngón: Hủy (MV, MZ) hoặc chuột phải; trượt hai ngón: lăn.
+   - Mở menu, đóng menu. Sang app khác rồi quay lại: TV soi gương rồi lại có game. Tắt mục này: hình về điện thoại.
+   - Rút dây khi đang chơi: hình về điện thoại, có dòng báo, game chạy tiếp. Bật lại rồi "Thoát game": app không văng.
+   - Chỗ game cho gõ chữ trong ô của trang: hình về điện thoại kèm bàn phím, gõ xong hình tự ra lại TV.
 
 ## 13. Bàn phím, chuột, tay cầm thật
 

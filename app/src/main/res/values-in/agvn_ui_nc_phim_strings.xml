@@ -117,4 +117,9 @@
     <string name="agvn_nc_wheel_on">Geser dua jari untuk memutar roda mouse, ketuk dua jari untuk klik kanan.</string>
     <string name="agvn_nc_record_plain">Gambar sedang (720p), sekitar %1$d MB per menit</string>
     <string name="agvn_nc_record_sharp">Gambar lebih tajam (1080p), sekitar %1$d MB per menit. HP lemah bisa tersendat</string>
+    <string name="agvn_nc_tv">Tampilkan game di TV</string>
+    <string name="agvn_nc_tv_pad">Game sedang tampil di TV\n\nGeser untuk menggerakkan penunjuk, ketuk untuk klik\nTahan diam lalu geser untuk menyeret benda di game\nKetuk dua jari untuk klik kanan, geser dua jari untuk menggulir</string>
+    <string name="agvn_nc_tv_failed">Game tidak bisa ditampilkan di TV ini. Game tetap di HP.</string>
+    <string name="agvn_nc_tv_lost">TV terputus, jadi game kembali ke HP.</string>
+    <string name="agvn_nc_tv_typing">Game menunggu kamu mengetik, jadi gambarnya kembali ke HP. Setelah selesai, gambar tampil lagi di TV.</string>
 </resources>

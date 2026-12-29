@@ -117,4 +117,9 @@
     <string name="agvn_nc_wheel_on">เลื่อนสองนิ้วคือหมุนล้อเมาส์ แตะสองนิ้วคือคลิกขวา</string>
     <string name="agvn_nc_record_plain">ภาพปานกลาง (720p) ประมาณ %1$d MB ต่อนาที</string>
     <string name="agvn_nc_record_sharp">ภาพคมชัดขึ้น (1080p) ประมาณ %1$d MB ต่อนาที เครื่องไม่แรงอาจกระตุก</string>
+    <string name="agvn_nc_tv">แสดงเกมบนทีวี</string>
+    <string name="agvn_nc_tv_pad">เกมกำลังแสดงอยู่บนทีวี\n\nเลื่อนนิ้วเพื่อขยับตัวชี้ แตะเร็ว ๆ เพื่อคลิก\nแตะค้างไว้แล้วลากเพื่อลากของในเกม\nแตะสองนิ้วคือคลิกขวา เลื่อนสองนิ้วคือหมุนล้อเมาส์</string>
+    <string name="agvn_nc_tv_failed">แสดงเกมบนทีวีเครื่องนี้ไม่ได้ เกมยังอยู่บนโทรศัพท์</string>
+    <string name="agvn_nc_tv_lost">ทีวีหลุดการเชื่อมต่อ เกมจึงกลับมาที่โทรศัพท์</string>
+    <string name="agvn_nc_tv_typing">เกมกำลังรอให้คุณพิมพ์ ภาพจึงกลับมาที่โทรศัพท์ พิมพ์เสร็จแล้วภาพจะกลับไปที่ทีวีเอง</string>
 </resources>

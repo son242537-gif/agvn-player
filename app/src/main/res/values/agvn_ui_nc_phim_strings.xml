@@ -117,4 +117,9 @@
     <string name="agvn_nc_wheel_on">Trượt hai ngón là lăn chuột, chạm hai ngón là chuột phải.</string>
     <string name="agvn_nc_record_plain">Hình vừa (720p), khoảng %1$d MB mỗi phút</string>
     <string name="agvn_nc_record_sharp">Hình nét hơn (1080p), khoảng %1$d MB mỗi phút. Máy yếu có thể bị giật</string>
+    <string name="agvn_nc_tv">Đưa hình ra TV</string>
+    <string name="agvn_nc_tv_pad">Hình đang ở trên TV\n\nVuốt để đưa con trỏ, chạm nhanh để bấm\nGiữ yên rồi kéo để kéo đồ trong game\nChạm hai ngón là chuột phải, trượt hai ngón là lăn chuột</string>
+    <string name="agvn_nc_tv_failed">Không đưa được hình ra TV này. Game vẫn ở trên điện thoại.</string>
+    <string name="agvn_nc_tv_lost">TV đã ngắt kết nối nên hình về lại điện thoại.</string>
+    <string name="agvn_nc_tv_typing">Game đang chờ bạn gõ chữ nên hình về điện thoại. Gõ xong, hình tự ra lại TV.</string>
 </resources>
