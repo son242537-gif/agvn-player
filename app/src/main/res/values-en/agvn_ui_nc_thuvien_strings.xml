@@ -183,4 +183,7 @@
     <string name="agvn_nc_sys_title">Files for running Windows games are missing</string>
     <string name="agvn_nc_sys_missing">\"%1$s\" was opened twice and showed no picture, because some files the app needs for Windows games are missing on this phone.\n\nInstalling them again fixes it and takes a few minutes. Your games, saves and settings stay as they are.</string>
     <string name="agvn_nc_sys_again">Install again now</string>
+    <string name="agvn_nc_lib_card_small">Small covers</string>
+    <string name="agvn_nc_lib_card_medium">Medium covers</string>
+    <string name="agvn_nc_lib_card_large">Large covers</string>
 </resources>

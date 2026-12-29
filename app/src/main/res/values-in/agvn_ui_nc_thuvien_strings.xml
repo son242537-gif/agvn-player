@@ -183,4 +183,7 @@
     <string name="agvn_nc_sys_title">File untuk menjalankan game Windows hilang</string>
     <string name="agvn_nc_sys_missing">Game \"%1$s\" dibuka dua kali tanpa gambar, karena beberapa file yang dibutuhkan aplikasi untuk game Windows hilang dari ponsel ini.\n\nPasang ulang bagian ini, hanya beberapa menit. Game, save, dan pengaturan Anda tetap ada.</string>
     <string name="agvn_nc_sys_again">Pasang ulang sekarang</string>
+    <string name="agvn_nc_lib_card_small">Sampul kecil</string>
+    <string name="agvn_nc_lib_card_medium">Sampul sedang</string>
+    <string name="agvn_nc_lib_card_large">Sampul besar</string>
 </resources>

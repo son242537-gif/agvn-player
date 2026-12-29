@@ -183,4 +183,7 @@
     <string name="agvn_nc_sys_title">缺少运行 Windows 游戏的文件</string>
     <string name="agvn_nc_sys_missing">“%1$s”连续两次打开都没有画面，因为手机上缺少应用运行 Windows 游戏所需的一些文件。\n\n重新安装这部分即可，需要几分钟。你的游戏、存档和设置保持不变。</string>
     <string name="agvn_nc_sys_again">立即重新安装</string>
+    <string name="agvn_nc_lib_card_small">小封面</string>
+    <string name="agvn_nc_lib_card_medium">中等封面</string>
+    <string name="agvn_nc_lib_card_large">大封面</string>
 </resources>

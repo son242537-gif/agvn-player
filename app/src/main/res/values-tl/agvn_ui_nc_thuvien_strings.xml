@@ -183,4 +183,7 @@
     <string name="agvn_nc_sys_title">Kulang ang mga file para sa Windows games</string>
     <string name="agvn_nc_sys_missing">Dalawang beses binuksan ang \"%1$s\" pero walang lumabas, dahil kulang sa phone na ito ang ilang file na kailangan ng app para sa Windows games.\n\nI-install lang ulit ang mga ito, ilang minuto lang. Mananatili ang mga game, save at settings mo.</string>
     <string name="agvn_nc_sys_again">I-install ulit ngayon</string>
+    <string name="agvn_nc_lib_card_small">Maliit na cover</string>
+    <string name="agvn_nc_lib_card_medium">Katamtamang cover</string>
+    <string name="agvn_nc_lib_card_large">Malaking cover</string>
 </resources>

@@ -106,6 +106,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.winlator.cmod.MainActivity
 import com.winlator.cmod.R
+import com.winlator.cmod.agvn.AgvnCardSize
 import com.winlator.cmod.agvn.AgvnCardText
 import com.winlator.cmod.agvn.AgvnGameTitle
 import com.winlator.cmod.agvn.AgvnLibraryList
@@ -218,7 +219,8 @@ private fun LibraryRootBody(
             Spacer(Modifier.height(7.dp))
         } else if (list.searching) AgvnLibrarySearchField(list, Modifier.fillMaxWidth().padding(top = 10.dp))
         if (selection.active) LibrarySelectionBar(selection, visible, cb::onRemoveMany)
-        LibraryFilterRow(filter, list, MaterialTheme.colorScheme.onSurfaceVariant, Modifier.padding(vertical = 6.dp)) { filterName = it.name }
+        LibraryFilterRow(filter, list, MaterialTheme.colorScheme.onSurfaceVariant, Modifier.padding(vertical = 6.dp),
+            covers = grid && AgvnCardSize.wide(configuration.smallestScreenWidthDp)) { filterName = it.name }
         if (visible.isEmpty()) {
             if (list.query.isNotBlank() || (filter != LibraryFilter.All && items.isNotEmpty())) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -262,7 +264,7 @@ private fun LibraryRootBody(
                 if (last != null && place.firstVisibleItemIndex <= 1 && place.firstVisibleItemScrollOffset == 0) place.scrollToItem(0)
             }
             LazyVerticalGrid(
-                columns = GridCells.Adaptive(if (grid) coverWidth(configuration.fontScale) else 360.dp),
+                columns = GridCells.Adaptive(list.size.cell(grid, configuration.smallestScreenWidthDp, configuration.fontScale).dp),
                 state = place,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 112.dp),
@@ -283,9 +285,6 @@ private fun LibraryRootBody(
     }
 }
 
-/** AGVN: a cover's words lie on the cover: in large letters they need a larger one. */
-private fun coverWidth(fontScale: Float) = if (fontScale > 1.3f) 240.dp else 172.dp
-
 /** "Gần đây" is an order of its own: the games played last first. */
 private fun orderOf(filter: LibraryFilter, list: AgvnLibraryList): AgvnLibrarySort.Order =
     if (filter == LibraryFilter.Recent) AgvnLibrarySort.Order.PLAYED else list.order
@@ -299,6 +298,7 @@ private fun LibraryFilterRow(
     modifier: Modifier,
     changed: () -> Unit = {},
     beside: (@Composable () -> Unit)? = null,
+    covers: Boolean = false, // AGVN: their size may be chosen
     onFilter: (LibraryFilter) -> Unit
 ) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
@@ -313,7 +313,7 @@ private fun LibraryFilterRow(
             }
         }
         beside?.invoke()
-        AgvnLibrarySortMenu(orderOf(filter, list), sortTint) { order ->
+        AgvnLibrarySortMenu(orderOf(filter, list), sortTint, list.takeIf { covers }) { order ->
             changed()
             if (filter == LibraryFilter.Recent) onFilter(LibraryFilter.All)
             list.sort(order)
