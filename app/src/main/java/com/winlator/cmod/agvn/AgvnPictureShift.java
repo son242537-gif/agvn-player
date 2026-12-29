@@ -85,6 +85,18 @@ public final class AgvnPictureShift {
         return new float[]{left, top};
     }
 
+    /**
+     * As {@link #centred} for "Vừa màn hình", in the Vulkan renderer: {@code usual} is {ox, oy, sx, sy} of the window drawn
+     * over the view ({@link AgvnFitMath#render}), {@code h} the height of the game's screen. The magnifier leaves the
+     * pointer where it is. Noted as {@link #drawn}.
+     */
+    public synchronized float[] fitted(float[] usual, float zoom, boolean keyboard, int h) {
+        float up = keyboard ? Mathf.clamp(usual[1] + typingY * usual[3] - h * 0.25f, 0, h * 0.5f) : 0;
+        float ox = usual[0] + x * usual[2] * (1 - zoom), oy = usual[1] - up + y * usual[3] * (1 - zoom);
+        drawn(keyboard || zoom != 1, ox, oy, usual[2] * zoom, usual[3] * zoom);
+        return new float[]{ox, oy, usual[2] * zoom, usual[3] * zoom};
+    }
+
     /** The game's point that shows at (x, y) of the view, both as for {@link #drawn}; null with the picture in its usual place. */
     public synchronized float[] shown(float x, float y) {
         return drawn == null ? null : new float[]{(x - drawn[0]) / drawn[2], (y - drawn[1]) / drawn[3]};
