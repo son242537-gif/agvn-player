@@ -51,7 +51,7 @@ final class AgvnConfigRules {
         put(SETTINGS, "rendererDriverId", VERSION);
         put(SETTINGS, "graphicsDriver", "wrapper|freedreno");
         put(SETTINGS, "dxwrapper", "wined3d|dxvk|dxvk\\+vkd3d");
-        put(SETTINGS, "audioDriver", "alsa|pulseaudio|pulse-audio-gn|oboe");
+        put(SETTINGS, "audioDriver", "alsa|pulseaudio|pulse-audio-gn|oboe|" + AgvnDirectAudio.DRIVER); // the last goes back by itself on a Wine without it
         put(SETTINGS, "emulator", "(?i)fexcore|box64|wowbox64");
         put(SETTINGS, "fexcoreVersion", VERSION);
         put(SETTINGS, "box64Version", VERSION);
