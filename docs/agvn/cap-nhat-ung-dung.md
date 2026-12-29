@@ -179,9 +179,10 @@ App không gửi gì về máy điện thoại, chỉ tải hai file công khai.
 - **"Chưa có bản cập nhật nào được đăng":** chưa có release nào có `agvn-update.txt`.
 - **HyperOS/MIUI** có thể hiện thêm màn hình quét an toàn của Xiaomi trước khi cài. Chỉ cần bấm tiếp.
 - **Google xác minh nhà phát triển:** từ tháng 1/2027, Google mở dần ra mọi nước, cho mọi cách cài. App của người chưa
-  đăng ký thì máy không cho cài lẫn cập nhật, trừ khi người chơi tự bật một mục trong Tuỳ chọn cho nhà phát triển rồi
-  chờ 24 giờ. Hết hẳn chỉ khi anh Sơn đăng ký tên gói `com.agvn.player` và khoá ký với Google (Android Developer
-  Console: xác minh danh tính, 25 USD). Đăng ký rồi thì bỏ hai bước về việc này ở `agvn_guide_install_steps`.
+  đăng ký thì máy không cho cài lẫn cập nhật, trừ khi người chơi tự bật một mục trong Tuỳ chọn cho nhà phát triển, chờ
+  24 giờ, rồi mở lại mục đó để xác nhận và chọn 7 ngày hoặc vô thời hạn. Hết hẳn chỉ khi anh Sơn đăng ký tên gói
+  `com.agvn.player` và khoá ký với Google (Android Developer Console: xác minh danh tính, 25 USD). Đăng ký rồi thì bỏ hai
+  bước về việc này ở `agvn_guide_install_steps`.
 - **"App not installed as package appears to be invalid" hoặc "APK contains no signature files" khi cài từ file:**
   - Thường do file APK trên máy hỏng hoặc chưa tải đủ: tải bằng app tăng tốc, mạng chập chờn, hoặc chép qua Zalo, Drive,
     thẻ nhớ. Trình cài vẫn đọc được tên và biểu tượng app, nhưng khi kiểm chữ ký trên cả file thì sai.

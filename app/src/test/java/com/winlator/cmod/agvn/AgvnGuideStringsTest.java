@@ -104,6 +104,16 @@ public class AgvnGuideStringsTest {
         }
     }
 
+    /** After its 24 hours the phone wants the player back in that setting; one who only installs again is blocked again. */
+    @Test
+    public void theWaitForAnUnverifiedDeveloperEndsWithAConfirmation() throws Exception {
+        for (String language : LANGUAGES) {
+            String wait = "";
+            for (String step : steps(parse(new File("src/main/res/" + language, GUIDE)), "install")) if (step.contains("24")) wait = step;
+            assertTrue(language, wait.contains("PIN") && wait.contains(" 7 "));
+        }
+    }
+
     @Test
     public void itHasNoLinks() throws IOException { // the site's name is plain text here: CLAUDE.md, hard rule 3
         for (String language : LANGUAGES) assertFalse(language, read(new File("src/main/res/" + language, GUIDE)).contains("://"));

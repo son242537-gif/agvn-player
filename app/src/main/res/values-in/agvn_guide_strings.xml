@@ -89,7 +89,7 @@
         <item>Ponsel Samsung menyebut Pemblokir Otomatis, atau tidak bisa mengaktifkan izin memasang aplikasi: buka Pengaturan ponsel → Keamanan dan privasi → Pemblokir Otomatis, lalu matikan. Setelah aplikasi terpasang, aktifkan lagi agar ponsel tetap terlindungi. Lakukan hal yang sama saat pembaruan berikutnya.</item>
         <item>Play Protect bilang aplikasi dibuat untuk versi Android yang lebih lama: memang begitu, kalau tidak, aplikasi tidak bisa menjalankan game Windows. Ketuk untuk melihat detail lainnya, lalu pilih Tetap instal. Jika Play Protect menawarkan pemindaian, biarkan memindai, lalu lanjutkan memasang.</item>
         <item>Ponsel bilang developer belum diverifikasi (Google memeriksanya mulai 2027): buka informasi ponsel di Pengaturan ponsel, lalu ketuk Nomor build 7 kali. Setelah itu buka Sistem → Opsi developer dan aktifkan Izinkan aplikasi dari developer yang tidak terverifikasi.</item>
-        <item>Setelah itu ponsel meminta Anda menunggu 24 jam, hanya untuk pertama kali. Jika sudah, pasang lagi aplikasinya dan pilih Tetap instal. Lakukan ini hanya untuk aplikasi yang Anda percaya.</item>
+        <item>Setelah itu ponsel meminta Anda menunggu 24 jam, hanya untuk pertama kali. Jika sudah, buka lagi opsi yang sama, konfirmasi dengan sidik jari atau PIN, lalu pilih 7 hari atau tanpa batas waktu. Kemudian pasang lagi aplikasinya dan pilih Tetap instal. Lakukan ini hanya untuk aplikasi yang Anda percaya.</item>
         <item>Untuk melanjutkan pembaruan: buka Pengaturan di AGVN Player, ketuk \"Pembaruan aplikasi\", lalu \"Periksa pembaruan\". Yang sudah diunduh tidak perlu diunduh lagi, game dan save tetap ada.</item>
     </string-array>
 
