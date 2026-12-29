@@ -10,6 +10,7 @@ rồi họ phải tự tìm tệp và tự chọn app để gửi. Nhiều ngư�
 2. Hộp "Đã lưu nhật ký của game vào…" có ba nút: OK, "Gửi cho AGVN", "Chia sẻ".
    Tên tệp chỉ có ngày giờ (`AGVN-nhat-ky-20261229-101500.zip`): người khác mượn máy không thấy tên game. Tên game nằm
    ở dòng đầu của `app/thiet-bi.txt` trong gói.
+   Đã từng gửi thì hộp này có thêm mã của 5 nhật ký gửi gần nhất, kèm ngày giờ và tên game (từ 29/12/2026).
 3. Bấm "Gửi cho AGVN": app hỏi "Game đang bị gì?", người chơi chọn một dòng trong danh sách của "Tự sửa lỗi" (từ
    29/12/2026). Rồi một hộp nói rõ gói có gì, liệt kê 8 tệp đầu trong gói, và có ô ghi chú không bắt buộc (game
    lỗi gì, liên lạc qua đâu, tối đa 500 ký tự). Bấm huỷ thì không có gì được gửi. Gói lớn hơn 9 MB thì app gửi một
@@ -17,7 +18,9 @@ rồi họ phải tự tìm tệp và tự chọn app để gửi. Nhiều ngư�
    (`tom-tat.txt`, `su-kien.txt`…) của mọi lần chơi vẫn còn. Hộp ghi tên các tệp bị bỏ, trong gói gửi đi có
    `app/bo-bot.txt` ghi lại, và gói đầy đủ vẫn ở Download (`AgvnLogFit`).
 4. Bấm "Gửi cho AGVN" lần nữa: app gửi, rồi báo "Đã gửi nhật ký cho AGVN" và hiện **mã nhật ký** (6 chữ và số, ví dụ
-   `K7M2QX`) với nút "Chép mã". Khi nhờ hỗ trợ, người chơi đưa mã này. Hộp đó cũng hỏi có xóa tệp vừa gửi khỏi máy
+   `K7M2QX`) với nút "Chép mã". Khi nhờ hỗ trợ, người chơi đưa mã này. App giữ mã ngay khi trạm trả lời
+   (`AgvnLogCodes`), nên quên chép, hay xoay máy lúc đang gửi ở Big Picture (màn hình bị tạo lại, hộp này không hiện),
+   thì bấm "Gửi nhật ký" lần nữa là thấy lại ở hộp bước 2. Hộp có mã cũng hỏi có xóa tệp vừa gửi khỏi máy
    không: "Giữ lại" (hay nút Back) thì tệp còn nguyên, "Xóa tệp" chỉ xóa đúng tệp đó. Nhật ký của game trong
    `AGVN-Player/logs/` vẫn còn, cần thì gom lại được. Chữ "agvn.io" trong hộp bấm được: mở trang "Hướng dẫn & Hỗ trợ"
    (`https://agvn.io/huong-dan`) bằng trình duyệt của máy. Luật dự án chỉ cho đường dẫn này ở hai chỗ, hộp này và màn
@@ -67,11 +70,12 @@ app quyền đọc tệp, gói nằm trong `Android/data/com.agvn.player/files` 
 - `agvn/AgvnLogSend.java`: hộp hỏi, việc gửi, lý do lỗi. `agvn/AgvnLogShare.java`: thêm nút vào hộp "Đã lưu nhật ký".
   `agvn/AgvnSetupLogs.java`: nút khi app chưa cài xong. `agvn/AgvnLogFit.java`: bớt gói quá cỡ.
   `agvn/AgvnLogSummary.java`: bản tóm tắt chữ. `agvn/AgvnLogSent.java`: hộp có mã sau khi gửi.
+  `agvn/AgvnLogCodes.java`: mã của các gói gửi gần nhất (`files/agvn/log-codes.properties`).
   `agvn/AgvnSiteLink.java`: chữ "agvn.io" bấm được.
   `agvn/AgvnLightLog.java`: nhật ký riêng của từng game "Chạy nhẹ" (xem `tu-sua-loi.md`, mục "Game HTML không có chữ").
 - `tools/agvn/nhat-ky-worker/worker.mjs`: trạm. Thử bằng `node tools/agvn/tests/nhat_ky_worker_sim.mjs`.
-- Test: `AgvnLogSendTest`, `AgvnLogShareTest`, `AgvnLogFitTest`, `AgvnLogSummaryTest`, `AgvnLightLogTest`,
-  `AgvnSiteLinkTest`.
+- Test: `AgvnLogSendTest`, `AgvnLogShareTest`, `AgvnLogFitTest`, `AgvnLogSummaryTest`, `AgvnLogCodesTest`,
+  `AgvnLightLogTest`, `AgvnSiteLinkTest`.
 
 ## Thứ tự phát hành
 
@@ -89,7 +93,9 @@ trạm mới vẫn chạy như trước (không hiện mã). App mới gửi t�
    kiếm của kênh Discord: ra đúng một tin gồm tên game, mã, bản app, tên máy, ghi chú (mở đầu bằng dòng vừa chọn), bản
    tóm tắt trong khung chữ, không nhắc tên ai, kèm tệp .zip mở ra được. Đổi app sang tiếng Anh, gửi lại: dòng vừa chọn
    trong tin vẫn là tiếng Việt.
-   Cũng hộp đó: bấm "Xóa tệp", mở Quản lý tệp xem Download: tệp vừa gửi đã mất, tệp khác còn nguyên. Gửi lần nữa rồi
+   Đóng hộp mà không chép mã, bấm "Gửi nhật ký" lần nữa: hộp "Đã lưu nhật ký" có mã đó. Ở Big Picture, xoay máy lúc đang
+   gửi: hộp mã không hiện, nhưng bấm "Gửi nhật ký" lần nữa thì thấy mã của gói vừa gửi.
+   Hộp có mã: bấm "Xóa tệp", mở Quản lý tệp xem Download: tệp vừa gửi đã mất, tệp khác còn nguyên. Gửi lần nữa rồi
    bấm "Giữ lại": tệp vẫn còn, tên tệp chỉ có ngày giờ.
    Bấm chữ "agvn.io" trong hộp đó, rồi trong menu ☰ → "Giới thiệu": trình duyệt mở trang "Hướng dẫn & Hỗ trợ", quay lại app
    thì hộp vẫn còn. Tắt mạng rồi bấm lại: trình duyệt báo mất mạng, app không văng.

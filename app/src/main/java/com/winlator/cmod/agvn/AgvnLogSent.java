@@ -23,7 +23,7 @@ import java.io.File;
  * writes it into its message too, tools/agvn/nhat-ky-worker). A relay from before the codes gives none: the thanks alone
  * then. Where to ask for more help ({@link AgvnSiteLink}). The zip has done its work, and one more stayed in Download
  * with each send: it asks whether to delete it. The platform's dialog, for the "Chạy nhẹ" engines' plain activities
- * ({@link AgvnLogShare}).
+ * ({@link AgvnLogShare}). {@link AgvnLogCodes} keeps the code for later.
  */
 final class AgvnLogSent {
     private AgvnLogSent() {}
@@ -67,7 +67,7 @@ final class AgvnLogSent {
                     a.runOnUiThread(() -> Toast.makeText(a, said, Toast.LENGTH_LONG).show());
                 }, "AgvnLogSent").start())
                 .setOnDismissListener(d -> done.run()).create();
-        dialog.setCanceledOnTouchOutside(false); // the code is shown this once
+        dialog.setCanceledOnTouchOutside(false); // a tap beside it would take the code away unread
         dialog.show();
     }
 

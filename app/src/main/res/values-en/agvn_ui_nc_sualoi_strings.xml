@@ -4,7 +4,8 @@
     <string name="agvn_nc_silent_start_again">The game got stuck while starting. The app is opening it again in another way, just a moment.</string>
     <string name="agvn_nc_logs_left_out">The package is too large to send, so the app leaves out the oldest and biggest files below. The full package stays on your phone.\n%1$s</string>
     <string name="agvn_nc_log_code">Log code: %1$s</string>
-    <string name="agvn_nc_log_code_use">When you ask for help, give this code so that support finds the very log you just sent.</string>
+    <string name="agvn_nc_log_code_use">When you ask for help, give this code so that support finds the very log you just sent. To see the code again, tap \"Send logs\".</string>
+    <string name="agvn_nc_log_codes">Codes of the logs you sent recently:\n%1$s</string>
     <string name="agvn_nc_log_code_copy">Copy the code</string>
     <string name="agvn_nc_log_code_copied">Code copied</string>
     <string name="agvn_nc_log_delete_question">The file you just sent is still on your phone:\n%1$s\nDo you want to delete it?</string>

@@ -76,12 +76,14 @@ public final class AgvnLogShare {
             String failed = error;
             boolean none = entries == 0;
             List<AgvnProblemCatalog.Problem> problems = AgvnRepairDialog.reported(activity); // "Game đang bị gì?"
+            String sent = AgvnLogCodes.recent(activity);
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 if (working.isShowing()) working.dismiss();
                 String text = failed != null ? activity.getString(R.string.agvn_logs_error, failed)
                         : none ? activity.getString(R.string.agvn_logs_none)
                         : activity.getString(R.string.agvn_logs_saved, AgvnSaveDialogs.readable(zip));
+                if (!sent.isEmpty()) text += "\n\n" + activity.getString(R.string.agvn_nc_log_codes, sent);
                 // "Gửi cho AGVN" takes over: what comes after waits until the player is done there
                 boolean[] sending = {false};
                 Runnable toAgvn = () -> {

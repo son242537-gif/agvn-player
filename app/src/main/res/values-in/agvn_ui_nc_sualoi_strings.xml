@@ -4,7 +4,8 @@
     <string name="agvn_nc_silent_start_again">Game macet saat dibuka. Aplikasi sedang membukanya lagi dengan cara lain, tunggu sebentar.</string>
     <string name="agvn_nc_logs_left_out">Paket terlalu besar untuk dikirim, jadi aplikasi tidak menyertakan file terlama dan terbesar di bawah ini. Paket lengkap tetap ada di ponsel Anda.\n%1$s</string>
     <string name="agvn_nc_log_code">Kode log: %1$s</string>
-    <string name="agvn_nc_log_code_use">Saat meminta bantuan, berikan kode ini agar tim dukungan menemukan log yang baru saja Anda kirim.</string>
+    <string name="agvn_nc_log_code_use">Saat meminta bantuan, berikan kode ini agar tim dukungan menemukan log yang baru saja Anda kirim. Untuk melihat kodenya lagi, ketuk \"Kirim log\".</string>
+    <string name="agvn_nc_log_codes">Kode log yang baru-baru ini Anda kirim:\n%1$s</string>
     <string name="agvn_nc_log_code_copy">Salin kode</string>
     <string name="agvn_nc_log_code_copied">Kode disalin</string>
     <string name="agvn_nc_log_delete_question">File yang baru saja Anda kirim masih ada di ponsel Anda:\n%1$s\nApakah Anda ingin menghapusnya?</string>

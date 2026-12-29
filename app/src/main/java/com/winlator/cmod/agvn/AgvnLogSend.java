@@ -206,6 +206,7 @@ final class AgvnLogSend {
         new Thread(() -> {
             String[] code = {""};
             int status = post(send, gameName, app, note, code);
+            if (status == SENT) AgvnLogCodes.keep(a, code[0], gameName);
             a.runOnUiThread(() -> {
                 if (a.isFinishing() || a.isDestroyed()) return;
                 if (working.isShowing()) working.dismiss();

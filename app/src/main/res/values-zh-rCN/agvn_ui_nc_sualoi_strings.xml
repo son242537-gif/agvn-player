@@ -4,7 +4,8 @@
     <string name="agvn_nc_silent_start_again">游戏启动时卡住了。应用正在换一种方式重新打开，请稍候。</string>
     <string name="agvn_nc_logs_left_out">日志包太大，无法发送，所以应用去掉了下面这些最旧、最大的文件。完整的日志包仍在你的手机上。\n%1$s</string>
     <string name="agvn_nc_log_code">日志编号：%1$s</string>
-    <string name="agvn_nc_log_code_use">寻求帮助时，请提供这个编号，帮你的人就能找到你刚发送的日志。</string>
+    <string name="agvn_nc_log_code_use">寻求帮助时，请提供这个编号，帮你的人就能找到你刚发送的日志。想再次查看编号，请点击“发送日志”。</string>
+    <string name="agvn_nc_log_codes">最近发送的日志编号：\n%1$s</string>
     <string name="agvn_nc_log_code_copy">复制编号</string>
     <string name="agvn_nc_log_code_copied">已复制编号</string>
     <string name="agvn_nc_log_delete_question">刚发送的文件仍在你的手机上：\n%1$s\n要删除这个文件吗？</string>
