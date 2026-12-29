@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGVN thử phim</title>
+<style>
+body { margin: 12px; background: #14181c; color: #eee; font: 15px sans-serif; }
+table { border-collapse: collapse; margin: 8px 0; }
+td, th { border: 1px solid #556; padding: 4px 8px; text-align: left; }
+.dat { color: #7e7; } .hong { color: #f88; }
+video { width: 160px; height: 90px; background: #000; }
+</style>
+</head>
+<body>
+<!-- AGVN Player: how this phone's WebView reads a film, and jumps in it, for each way the app could answer it. Made for a
+     phone check (docs/agvn/phieu-thu-may.md); tao-thu-phim.py makes the films. Copyright (c) 2026 agvn.io - MIT License. -->
+<b id="o">Đang thử, đừng chạm vào màn hình (khoảng 3 phút)…</b>
+<div id="may"></div>
+<table id="bang"></table>
+<table id="byte"></table>
+<div id="cho"></div>
+<script>
+'use strict';
+var FILMS = ['dau.mp4', 'cuoi.mp4', 'phim.webm', 'lap.webm']; // index at the start, at the end; WebM; a short one that repeats
+var WAYS = [['Đang dùng', ''], ['Nạp cả phim trước', null], ['Từng khúc, WebView cắt', '?agvn-part=whole'], ['Từng khúc, app cắt', '?agvn-part=cut']];
+var LONGEST = window.LONGEST || 10000, said = [];
+var by = function (id) { return document.getElementById(id); };
+
+function row(table, cells, head) {
+    var tr = by(table).insertRow();
+    cells.forEach(function (c) {
+        var td = tr.appendChild(document.createElement(head ? 'th' : 'td'));
+        td.textContent = c;
+        if (/^(ĐẠT|HỎNG)/.test(c)) td.className = /^ĐẠT/.test(c) ? 'dat' : 'hong';
+    });
+    said.push(cells.join(' | '));
+}
+
+/** Resolves with the milliseconds until {ready}() holds; fails with {what} when it does not in time or the film ends in an error. */
+function until(video, ready, what) {
+    var from = Date.now();
+    return new Promise(function (done, failed) {
+        (function look() {
+            if (ready()) return done(Date.now() - from);
+            if (video.error) return failed(what + ', lỗi ' + video.error.code + ' ' + (video.error.message || ''));
+            if (Date.now() - from > LONGEST) return failed(what + ', quá ' + LONGEST / 1000 + ' giây');
+            setTimeout(look, 50);
+        })();
+    });
+}
+
+function jump(video, part) {
+    var to = video.duration * part;
+    video.currentTime = to;
+    return until(video, function () { return !video.seeking && video.currentTime > to + 0.2 && video.currentTime < to + 8; },
+        'nhảy tới ' + Math.round(100 * part) + '%');
+}
+
+async function film(name, query) {
+    var video = document.createElement('video'), blob = null, times = [];
+    video.muted = true; // or it may not play without a tap
+    video.loop = name === 'lap.webm';
+    by('cho').appendChild(video);
+    try {
+        if (query === null) {
+            blob = URL.createObjectURL(await (await fetch(name)).blob());
+            video.src = blob;
+        } else video.src = name + query;
+        video.play().catch(function () {});
+        times.push(await until(video, function () { return video.currentTime > 0.2; }, 'phát'));
+        if (video.loop) {
+            for (var i = 0, last = 0; i < 2; i++) // two rounds
+                await until(video, function () { var back = video.currentTime < last; last = video.currentTime; return back; }, 'lặp lại');
+        } else {
+            times.push(await jump(video, 0.8), await jump(video, 0.2), await jump(video, 0.9));
+        }
+        return 'ĐẠT ' + times.join(', ') + ' ms';
+    } catch (e) {
+        return 'HỎNG ' + e;
+    } finally {
+        video.removeAttribute('src');
+        video.load();
+        video.remove();
+        if (blob) URL.revokeObjectURL(blob);
+    }
+}
+
+/** What a page gets of 256 bytes, each as large as its place: which side drops those before the first one asked for. */
+async function bytes(query, range) {
+    try {
+        var r = await fetch('byte.bin' + query, { headers: { Range: range }, cache: 'no-store' }), b = new Uint8Array(await r.arrayBuffer());
+        return r.status + ': từ ' + b[0] + ', ' + b.length + ' byte';
+    } catch (e) {
+        return String(e);
+    }
+}
+
+(async function () {
+    var chrome = /Chrome\/[\d.]+/.exec(navigator.userAgent), android = /Android [^;]+;[^;)]+/.exec(navigator.userAgent);
+    by('may').textContent = (chrome || navigator.userAgent) + ' · ' + (android || '');
+    said.push(by('may').textContent);
+    row('bang', ['Cách'].concat(FILMS), true);
+    for (var way of WAYS) {
+        var cells = [way[0]];
+        for (var name of FILMS) cells.push(await film(name, way[1]));
+        row('bang', cells);
+    }
+    row('byte', ['Byte', 'từ 1', 'từ 100 tới 109'], true);
+    for (way of WAYS) if (way[1] !== null) row('byte', [way[0], await bytes(way[1], 'bytes=1-'), await bytes(way[1], 'bytes=100-109')]);
+    by('o').textContent = 'Xong. Chụp màn hình này gửi AGVN.';
+    window.KET_QUA = said;
+    said.forEach(function (line) { console.warn('[AGVN] thử phim: ' + line); });
+})();
+</script>
+</body>
+</html>

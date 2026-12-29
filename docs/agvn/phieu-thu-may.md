@@ -99,6 +99,11 @@ Cần một game Ren'Py 8, hai game Ren'Py 7 (mới có một game chạy thử 
 2. Phim vẫn lỗi → "Chạy lại bằng Proton 11", rồi các bước ở `proton-11.md`. Chưa có kết quả máy nào.
 3. Game đen hoặc tự tắt ở Proton 10 → "Chạy bằng Wine cũ (Proton 9)": game về Proton 9, save còn.
 4. Game .NET: lần đầu "Đang cài .NET cho game", lần sau không cài lại. Nhạc MIDI: các bước ở `nhac-midi.md`.
+5. Nhảy tới giữa phim trong game web, trên một máy WebView mới và một máy WebView cũ nhất đang có. Trên PC:
+   `python tools\agvn\thu-phim\tao-thu-phim.py C:\AGVN\thu-phim --ffmpeg <ffmpeg.exe>`, chép thư mục đó vào máy, thêm vào app như
+   một game web, mở, đợi 3 phút, chụp bảng. Dòng "Đang dùng" HỎNG ở ba phim đầu là đúng như dự đoán. Dòng "Từng khúc, WebView
+   cắt" ĐẠT cả bốn ô trên mọi máy thì đổi `AgvnHtmlResponse.file` sang cách đó được; máy cũ HỎNG dòng này mà ĐẠT dòng "app
+   cắt" thì phải đo lúc mở game rồi mới chọn. Sau khi đổi phải thử lại một game MV có phim ở màn tiêu đề.
 
 ## 8. Hết RAM, nóng, hết pin
 

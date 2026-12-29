@@ -5419,6 +5419,11 @@ Ngày 20/11/2026 toàn bộ mã AGVN được rà theo 5 mảng; danh sách lỗ
   1. Thiếu Nữ Tu Tiên Truyện bằng Chạy nhẹ: qua "Now Loading", tới màn tiêu đề có video nền.
   2. Một game MV/MZ khác có phim (`movies/*.mp4` hoặc `.webm`): phim phát, tua được nếu game cho tua.
   3. Nhạc nền `.ogg`/`.m4a` dài vẫn phát và lặp như trước.
+- **Đã dựng lại trên PC (29/12/2026, `tools/agvn/thu-phim`):** trang gọi giữa tệp mà cả app lẫn WebView cùng bỏ các byte
+  đầu thì ra đúng `PIPELINE_ERROR_READ` như trên. App báo 206 nhưng đưa luồng từ byte đầu của tệp để WebView tự cắt thì phim
+  phát và nhảy được. Cách đang dùng (200, cả tệp) không nhảy tới chỗ chưa nạp được. WebView 154 tự cắt (đo trên POCO ở một app
+  khác, 26/09/2026); WebView cũ thì chưa đo trong AGVN Player. Chưa game nào được trả từng khúc: chỉ địa chỉ có
+  `?agvn-part=` của trang thử mới có (`AgvnHtmlFilm`). Bước thử máy: `phieu-thu-may.md`, lượt 7.
 
 ## Game chỉ chạy bằng DirectX 12, và engine Magine (bản 0.1.105)
 

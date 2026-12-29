@@ -263,6 +263,8 @@ public class AgvnHtmlActivity extends AppCompatActivity {
         // stand-in, and its absence is no problem to report
         if ("HEAD".equalsIgnoreCase(request.getMethod()))
             return asar != null ? asar.head(path) : AgvnHtmlFiles.head(root, path);
+        WebResourceResponse part = asar == null ? AgvnHtmlFilm.serve(root, path, url.getEncodedQuery(), request.getRequestHeaders()) : null;
+        if (part != null) return part; // the film test page only
         boolean opens = AgvnHtmlPages.opens(request.isForMainFrame(), request.getRequestHeaders());
         if (opens && pages.folder(path)) return AgvnHtmlPages.toFolder(); // "/x" goes to "/x/"
         String page = opens ? pages.compatPage(path, entry) : entry;

@@ -208,6 +208,13 @@ function start(root, options, port = 0) {
     if (bench) return req.on('data', d => sent.push(d)).on('end', () => res.end(String(g.asked(bench[1], decode(bench[2]), Buffer.concat(sent)))));
     const a = g.intercept(req.method, p, req.headers), from = /^bytes=(\d+)-$/.exec(req.headers.range);
     asked.push(req.method + ' ' + decode(p) + ' ' + a.status);
+    const film = /\?agvn-part=(whole|cut)$/.exec(req.url), at = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range); // AgvnHtmlFilm
+    if (film && at && a.status === 200 && +at[1] < a.body.length) {
+      const last = Math.min(a.body.length - 1, at[2] ? +at[2] : Infinity), cut = film[1] === 'cut' ? 2 : 1; // WebView 154 cuts too
+      res.writeHead(206, { ...g.headers, 'Content-Type': a.type, 'Accept-Ranges': 'bytes',
+        'Content-Range': 'bytes ' + at[1] + '-' + last + '/' + a.body.length });
+      return res.end(a.body.subarray(at[1] * cut, last + 1));
+    }
     res.writeHead(a.status, { ...g.headers, 'Content-Type': a.type + (a.charset ? '; charset=' + a.charset : '') });
     if (req.method === 'HEAD') res.end();
     else res.end(from && req.headers['sec-fetch-dest'] === 'empty' ? a.body.subarray(+from[1]) : a.body); // WebView skips, still 200
